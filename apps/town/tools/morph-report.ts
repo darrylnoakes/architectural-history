@@ -8,8 +8,9 @@ import { plotSchedule } from '@ah/engine';
 import england from '@ah/england';
 import italy from '@ah/italy';
 import france from '@ah/france';
+import usa from '@ah/usa';
 
-const regions: Record<string, Region> = { england, italy, france };
+const regions: Record<string, Region> = { england, italy, france, usa };
 const only = process.argv[2];
 const byPlot = process.argv[3] === 'plots';
 const onlyLineage = byPlot ? process.argv[4] : process.argv[3];

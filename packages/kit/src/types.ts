@@ -85,7 +85,8 @@ export type BuildingKind =
   | 'defence'
   | 'transport'
   | 'castle'
-  | 'monastery';
+  | 'monastery'
+  | 'office';
 
 export const KINDS: Record<BuildingKind, { label: string; blurb: string }> = {
   home: { label: 'Family home', blurb: 'The house of an ordinary, middling household' },
@@ -103,6 +104,7 @@ export const KINDS: Record<BuildingKind, { label: string; blurb: string }> = {
   transport: { label: 'Station', blurb: 'Where the railway and its successors arrive' },
   castle: { label: 'Castle and château', blurb: 'The lord’s stronghold, and the country house it turned into' },
   monastery: { label: 'Abbey', blurb: 'A religious community and its buildings' },
+  office: { label: 'Bank and office', blurb: 'Where money is kept and business is done' },
 };
 
 export interface Lineage {
@@ -147,6 +149,11 @@ export interface Era {
     extent: number;
     /** Size of one field in the farmland, [width, length] in metres. Long thin cells read as strips. */
     fieldSize?: [number, number];
+    /**
+     * How much of the open land round the settlement is laid out in fields, 0..1 (default 1). Low for
+     * people who garden in clearings and do not plough: the land then stays grass and woodland.
+     */
+    farmed?: number;
   };
 }
 
@@ -208,7 +215,8 @@ export interface Road {
   id: string;
   /** Polyline of [x, z] points. */
   pts: [number, number][];
-  kind: 'main' | 'lane';
+  /** main = a through street; lane = a side street; highway = four lanes with a divider down the middle. */
+  kind: 'main' | 'lane' | 'highway';
   /** Laid out in this year (omit for roads as old as the town). */
   since?: number;
   /** Built over or closed in this year. */

@@ -75,9 +75,15 @@ async function main() {
   const lines: string[] = [];
   const cuts: Cut[] = [];
 
+  // build them all first: a stage on a larger plot of its own is given the room it needs in the row
+  const builts = defs.map((entry) => construct(entry.def, seed, variant, cutaway, year));
+  const slots = builts.map((b) => Math.max(spacing, b.bounds.isEmpty() ? 0 : b.bounds.max.x - b.bounds.min.x + 8));
+  const rowWidth = slots.reduce((a, w) => a + w, 0);
+  let cursor = -rowWidth / 2;
   defs.forEach((entry, i) => {
-    const built = construct(entry.def, seed, variant, cutaway, year);
-    const x = (i - (defs.length - 1) / 2) * spacing;
+    const built = builts[i];
+    const x = cursor + slots[i] / 2 - (slots[i] > spacing && !built.bounds.isEmpty() ? (built.bounds.max.x + built.bounds.min.x) / 2 : 0);
+    cursor += slots[i];
     built.object.position.x = x;
     scene.add(built.object);
     cuts.push(...built.cuts.map((c) => placeCut(c, { x, z: 0, rotY: 0 })));
@@ -112,7 +118,7 @@ async function main() {
 
   // ground (with a river channel where the lineage expects one)
   const ground = new Builder(1);
-  const W = Math.max(160, defs.length * spacing + 80);
+  const W = Math.max(160, rowWidth + 80);
   if (band) {
     const [z0, z1] = band;
     ground.box(W, 3, 80 + z0, P.grass, { at: [0, -3, (z0 - 80) / 2], jitter: false });

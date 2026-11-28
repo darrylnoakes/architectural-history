@@ -1,6 +1,7 @@
 import england from '@ah/england';
 import france from '@ah/france';
 import italy from '@ah/italy';
+import usa from '@ah/usa';
 import { TimeScale, formatYear } from '@ah/engine';
 import type { Region } from '@ah/kit';
 
@@ -28,7 +29,7 @@ function hasTown(region: Region | undefined): region is Region {
  * Regions whose content is built and loaded. A region joins the list when its town plan is laid out;
  * until then its buildings can be worked on in the gallery without showing here.
  */
-export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france].filter(hasTown).map((r) => [r.id, r]));
+export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa].filter(hasTown).map((r) => [r.id, r]));
 
 const scales = new Map<string, TimeScale>();
 /** The timeline of a region: its eras laid out on a 0..1 bar. */
@@ -58,6 +59,7 @@ export const REGION_LIST: RegionInfo[] = [
   built(england, 'Roundhouses, a Roman town and its ruin, Saxon timber, Norman stone, Gothic, Tudor, Georgian, Victorian and modern, all on the same plots.'),
   built(italy, 'Etruscan and Roman beginnings, the classical orders at their source, the communes and their towers, the Renaissance, the Baroque and after: a city that was never abandoned.'),
   built(france, 'A Gaulish stronghold and a Gallo-Roman town, the birthplace of Gothic, châteaux and Vauban’s bastions, the Revolution, a centre shelled in 1914 and rebuilt in Art Deco, and the slab blocks of the boom years.'),
+  built(usa, 'A Lenape hamlet of bark houses, a colonial town on a grid, Greek temples and a coal canal, iron and steel, the skyscraper, the suburb, the strip and the mall, and what a city does when its mills close.'),
   {
     id: 'greece',
     name: 'Greece',
@@ -75,15 +77,6 @@ export const REGION_LIST: RegionInfo[] = [
     location: [51.2, 10.4],
     status: 'planned',
     blurb: 'Roman frontier, Romanesque cathedrals, brick Gothic and timber-framed streets, Baroque, the Bauhaus and post-war rebuilding.',
-  },
-  {
-    id: 'usa',
-    name: 'United States',
-    subtitle: 'A town that becomes a city',
-    span: 'AD 1000 to today',
-    location: [40.6, -75.4],
-    status: 'planned',
-    blurb: 'Indigenous building, colonial and Federal houses, Greek Revival, the balloon frame, the skyscraper, the suburb and the mall.',
   },
   {
     id: 'china',
