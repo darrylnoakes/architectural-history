@@ -20,7 +20,7 @@ export const victorianCourthouse: BuildingDef = {
     { label: 'Arched window hoods', note: 'Brownstone hoods over tall two-over-two windows: by 1871 big panes of glass were cheap enough for the small panes to go.', at: [-(WING.x1 - 2.4), PODIUM + 4.3, WING.z1 + 0.2] },
   ],
   modelledOn:
-    'No single building. The kept older courthouse enlarged with new wings follows the story of the old Lehigh County Courthouse in Allentown (begun 1814, enlarged in 1864 and again in 1880 to 1881 and 1914 to 1916), though its forms differ; the mansard wings and clock tower are generic Second Empire',
+    'No single building. The kept older courthouse enlarged with new wings follows the story of the old Lehigh County Courthouse in Allentown (begun 1814, enlarged in 1864 in the Italianate manner and again in 1880 to 1881 and 1914 to 1916), though its forms differ; the mansard wings and clock tower are generic Second Empire',
   influences: ['mansard'],
   build(b) {
     courthouseCore(b);

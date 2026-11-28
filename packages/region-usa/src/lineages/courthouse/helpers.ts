@@ -125,7 +125,7 @@ export function archOutline(w: number, h: number, shape: ArchShape, n = 4): XZ[]
 /**
  * A sash window on a wall, drawn as flat faces: a painted frame, dark glass, and glazing bars
  * [cols, rows] across both sashes (a twelve-over-twelve is [3, 8], a six-over-six [3, 4], a
- * two-over-two [1, 2]... rows counts the panes of both sashes together). Optional shutters either
+ * one-over-one [1, 2], two-over-two [2, 2]... rows counts the panes of both sashes together). Optional shutters either
  * side, a stone lintel or hood over it and a sill under it.
  */
 export function sash(
@@ -484,7 +484,7 @@ function dormer(b: Builder, f: Flat, at: V3, facing: Facing, slate: number): voi
     b.box(1.5, 1.9, 1.6, slate, { at: [0, 0, -0.8] });
     b.extrude(archOutline(1.8, 0.55, 'segmental', 4).map(([x, y]) => [x, y] as [number, number]).slice(1).concat([[-0.9, 0]]), 1.9, slate, { at: [0, 1.9, -0.75], jitter: false });
   });
-  sash(f, [at[0] + Math.sin(a) * 0.01, at[1] + 0.25, at[2] + Math.cos(a) * 0.01], facing, 0.9, 1.4, { bars: [1, 2], shape: 'segmental', frame: P.cream });
+  sash(f, [at[0] + Math.sin(a) * 0.01, at[1] + 0.25, at[2] + Math.cos(a) * 0.01], facing, 0.9, 1.4, { bars: [2, 2], shape: 'segmental', frame: P.cream });
 }
 
 /**
@@ -545,14 +545,14 @@ export function victorianWings(b: Builder): void {
     // windows: tall two-over-two under arched brownstone hoods
     for (const x of [x0 + 2.4, (x0 + x1) / 2, x1 - 2.4]) {
       for (const [z, fz] of [[z1, '+z'], [z0, '-z']] as [number, Facing][]) {
-        sash(f, [s * x, PODIUM + 0.8, z], fz, 1.25, 2.9, { bars: [1, 2], shape: 'segmental', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
-        sash(f, [s * x, FLOOR2 + 0.9, z], fz, 1.3, 3.4, { bars: [1, 2], shape: 'round', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
+        sash(f, [s * x, PODIUM + 0.8, z], fz, 1.25, 2.9, { bars: [2, 2], shape: 'segmental', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
+        sash(f, [s * x, FLOOR2 + 0.9, z], fz, 1.3, 3.4, { bars: [2, 2], shape: 'round', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
       }
     }
     const endZ = [z0 + 2.2, z0 + 5, z1 - 5, z1 - 2.2];
     for (const z of endZ) {
-      sash(f, [xo, PODIUM + 0.8, z], fo, 1.25, 2.9, { bars: [1, 2], shape: 'segmental', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
-      sash(f, [xo, FLOOR2 + 0.9, z], fo, 1.3, 3.4, { bars: [1, 2], shape: 'round', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
+      sash(f, [xo, PODIUM + 0.8, z], fo, 1.25, 2.9, { bars: [2, 2], shape: 'segmental', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
+      sash(f, [xo, FLOOR2 + 0.9, z], fo, 1.3, 3.4, { bars: [2, 2], shape: 'round', frame: P.cream, lintel: WING_STONE, sill: WING_STONE });
     }
     // the side entrance in the middle of the end, with a round-arched window over it
     f.arch(WING_STONE, [xo, PODIUM, zc], fo, 0, 0, 2.5, 3.7, 'round', 0.03);

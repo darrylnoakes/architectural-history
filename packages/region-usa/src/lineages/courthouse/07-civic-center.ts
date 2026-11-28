@@ -36,7 +36,7 @@ export const civicCenter: BuildingDef = {
   style: 'Modernist',
   date: '1967',
   summary:
-    'Urban renewal clears blocks of old houses and shops, and federal money helps the city build a civic center in their place, as Bethlehem did in 1967. ' +
+    'Urban renewal, with federal money for buying and clearing the land, sweeps away blocks of old houses and shops, and the city builds a civic center in their place, as Bethlehem did in 1967. ' +
     'Instead of one palace it is a group of separate modern buildings on an open paved plaza: an office slab for the city’s departments, a round council chamber where the public can watch the council at work, and a new public library. ' +
     'The forms are plain and the materials industrial, precast concrete, glass in aluminium frames and steel, with a large abstract sculpture in the middle of the plaza. ' +
     'Planners hoped the plaza would become the town’s new square; on most days it stood windswept, and what had been cleared for it is still argued over.',
@@ -46,10 +46,10 @@ export const civicCenter: BuildingDef = {
     { label: 'Council chamber drum', note: 'The council meets in a round building of its own, so its most public room is the easiest to find.', at: [ROT.x + ROT.r * 0.7, PLAZA + 4.6, ROT.z + ROT.r * 0.75] },
     { label: 'Library pavilion', note: 'A low library under a deep flat roof that shades a glass ground floor.', at: [LIB.x1 - 2, PLAZA + 2.4, LIB.z1 + 0.3] },
     { label: 'Plaza', note: 'An open paved square with planters and a fountain, laid over the streets and blocks that urban renewal swept away.', at: [-2, PLAZA + 0.3, 16] },
-    { label: 'Abstract sculpture', note: 'Welded steel shapes that stand for nothing in particular: the plaza’s monument is to modernity itself.', at: [1.0, PLAZA + 5.5, 13] },
+    { label: 'Abstract sculpture', note: 'Welded steel shapes with no figure in them, whose meaning is left to the title: the plaza’s monument is to modernity itself.', at: [1.0, PLAZA + 5.5, 13] },
   ],
   modelledOn:
-    'The City Center of Bethlehem, Pennsylvania (1967): a city hall, a round council chamber (now the Rotunda) and a public library on a plaza with a large steel sculpture; the forms here are generic',
+    'The City Center of Bethlehem, Pennsylvania (1967): a city hall, a round council chamber (the Town Hall Rotunda) and a public library on a plaza with a steel sculpture about 18 m high, Symbol of Progress by Joseph J. Greenberg (1967); the forms here are generic',
   build(b) {
     const conc = tint(P.concreteWhite, b.range(-0.02, 0.01));
     const concD = tint(conc, -0.12);

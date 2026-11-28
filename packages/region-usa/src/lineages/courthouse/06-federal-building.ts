@@ -41,9 +41,9 @@ export const federalBuilding: BuildingDef = {
   style: 'Stripped Classical (PWA Moderne)',
   date: '1934',
   summary:
-    'In the Depression almost nobody builds but the federal government, which spends on public works to make jobs. The Treasury’s architects put up a post office in nearly every town, and in county seats a federal courthouse over it. ' +
+    'In the Depression almost nobody builds but the federal government, which spends on public works to make jobs. The Treasury’s architects put up new post offices in hundreds of towns, and in cities where the federal courts sat, a courtroom over the post office. ' +
     'The style is classicism with the ornament stripped away: the rhythm of a colonnade is kept, but the columns have become flat fluted piers with no capitals or bases, and the pediment has gone. ' +
-    'Decoration is concentrated where it can be afforded: bronze doors and window grilles, eagles, and lettering cut into the stone. Inside, the public lobby usually had a mural of local history, painted under the Treasury’s art programme.',
+    'Decoration is concentrated where it can be afforded: bronze doors and window grilles, eagles, and lettering cut into the stone. Inside, the public lobby often had a mural of local history, painted under the Treasury’s art programme (the Section of Painting and Sculpture, later the Section of Fine Arts, set up in October 1934).',
   materials: ['Indiana limestone', 'granite base and steps', 'bronze doors, grilles and spandrel panels', 'steel frame', 'terrazzo and marble inside'],
   lookFor: [
     { label: 'Fluted piers', note: 'Flat pillars with vertical grooves but no capitals or bases: a colonnade reduced to its rhythm.', at: [PIERS[2], 9, Z1 - RECESS + 0.5] },

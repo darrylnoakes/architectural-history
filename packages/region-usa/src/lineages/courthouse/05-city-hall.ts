@@ -38,7 +38,7 @@ export const cityHall: BuildingDef = {
   materials: ['Indiana limestone', 'granite base and steps', 'steel frame', 'copper dome', 'bronze and glass doors'],
   lookFor: [
     { label: 'Corinthian portico', note: 'Six giant columns with leafy capitals rise through both main floors to carry a pediment, the grandest of the classical orders.', at: [PORT.cols[1], 9, PORT.z1 - 0.4] },
-    { label: 'Dome', note: 'A copper-covered dome on a drum ringed with columns, raised over the council chamber so it can be seen from the end of every street.', at: [0, DOME.drum1 + 2.2, DOME.z + DOME.r * 0.75] },
+    { label: 'Dome', note: 'A copper-covered dome on a drum ringed with piers, raised over the council chamber so it can be seen from the end of every street.', at: [0, DOME.drum1 + 2.2, DOME.z + DOME.r * 0.75] },
     { label: 'Rusticated ground floor', note: 'The stone of the lower storey is cut in deep horizontal channels so the building looks as if it stands on a solid base.', at: [-11, 4.5, Z1 + 0.15] },
     { label: 'Balustrade', note: 'A row of short stone posts (balusters) along the roof line hides the flat roof behind it.', at: [12, BAL - 0.4, Z1 + PAV_OUT + 0.2] },
     { label: 'Broad steps and flagpole', note: 'A wide granite stair rises to the doors, and the flag flies over the forecourt in front.', at: [3, 1.3, (PORT.z1 + STEP_Z) / 2] },

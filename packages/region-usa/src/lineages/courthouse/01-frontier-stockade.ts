@@ -79,20 +79,20 @@ export const frontierStockade: BuildingDef = {
   style: 'Frontier fortification',
   date: '1756',
   summary:
-    'In the French and Indian War the frontier of Pennsylvania burned: in November 1755 a war party allied with the French, many of them Lenape pushed out of this valley after the Walking Purchase, destroyed the Moravian mission at Gnadenhütten up the Lehigh. ' +
+    'In the French and Indian War the frontier of Pennsylvania burned: on 24 November 1755 a small war party allied with the French (Shawnee or Munsee Lenape; the reports disagree) destroyed the Moravian mission at Gnadenhütten up the Lehigh, and many of the Lenape who raided that winter came from families pushed out of this valley after the Walking Purchase. ' +
     'The Quaker-led province, which until that winter had no militia law, raised companies and built a chain of forts along the Blue Mountain; Benjamin Franklin himself built Fort Allen at Gnadenhütten in a week in January 1756. ' +
-    'The town fences its square in the same way: a ring of upright logs, a board step inside to fire from, two blockhouses at the corners to cover the walls, a well, and a swivel gun. ' +
+    'Bethlehem put a stockade round its principal buildings, and the town fences its square in the same way: a ring of upright logs, a board step inside to fire from, two blockhouses at the corners to cover the walls, a well, and a swivel gun. ' +
     'It is built in days by men with axes, and once the war moves west it is left to rot and cut up for firewood.',
   materials: ['upright oak and chestnut logs', 'hewn logs', 'sawn boards', 'oak shingles'],
   lookFor: [
-    { label: 'Palisade', note: 'Logs set upright in a trench, about twelve feet out of the ground and pointed at the top, as Franklin described those of Fort Allen.', at: [6, H - 0.4, PZ + 0.3] },
+    { label: 'Palisade', note: 'Logs set upright in a trench, about twelve feet out of the ground and pointed at the top, as Franklin described those of Fort Allen in a letter from the fort.', at: [6, H - 0.4, PZ + 0.3] },
     { label: 'Firing step', note: 'A platform of boards about six feet up all round the inside, so the defenders could fire through the loopholes.', at: [PX - 0.9, STAGE + 0.3, 2] },
     { label: 'Blockhouse', note: 'A log tower whose upper storey juts out, so that men could shoot down along the foot of the walls.', at: [-PX + 3.6, BH.lowH + 1.4, PZ + 2.4] },
     { label: 'Swivel gun', note: 'A small cannon on a pivot that one man could aim; Franklin fired his as soon as it was mounted, to let any war party nearby know the fort had guns.', at: [PX - 1.0, STAGE + 1.5, PZ - 1.0] },
     { label: 'Well', note: 'A fort without its own water could not hold out; Fort Allen’s well is the only part of it that survives.', at: [6, 1.4, 3] },
   ],
   modelledOn:
-    'Fort Allen on the Lehigh at Gnadenhütten (now Weissport), built under Benjamin Franklin in January 1756 and usually given as about 125 by 50 feet; the square plan with two corner blockhouses here is the common pattern of the Pennsylvania frontier forts, not a copy of it',
+    'Fort Allen on the Lehigh at Gnadenhütten (now Weissport), built under Benjamin Franklin in January 1756 and given in his letter of 25 January as 125 by 50 feet, with one swivel gun on an angle in his Autobiography (two in the letter); the square plan with two corner blockhouses here is the common pattern of the Pennsylvania frontier forts, not a copy of it',
   build(b) {
     const wood = mix(P.oakSilver, P.hewnLog, 0.45);
     const logC = P.hewnLog;
