@@ -199,8 +199,8 @@ export const longhouse: BuildingDef = {
         const x = -8 + i * 2.6 + (j % 2) * 1.3;
         const z = -6.8 - j * 2.0;
         b.blob(0.45, P.soil, { at: [x, 0, z], stretch: [1, 0.35, 1], detail: 0 });
-        for (let c = 0; c < 3; c++) {
-          const a = (c / 3) * Math.PI * 2;
+        for (let c = 0; c < 2; c++) {
+          const a = c * Math.PI + 0.6;
           b.beam([x + Math.cos(a) * 0.12, 0.1, z + Math.sin(a) * 0.12], [x + Math.cos(a) * 0.22, 1.8, z + Math.sin(a) * 0.22], 0.06, 0.06, 0x8aa04a, { jitter: false });
           b.box(0.7, 0.04, 0.12, P.leaf, { at: [x + Math.cos(a) * 0.17, 0.9 + c * 0.25, z + Math.sin(a) * 0.17], rotY: a, rot: [0, 0, 0.5] });
         }

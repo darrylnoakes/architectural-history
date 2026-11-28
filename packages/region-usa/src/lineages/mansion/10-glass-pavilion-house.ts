@@ -156,8 +156,8 @@ export const glassPavilionHouse: BuildingDef = {
       const z = b.range(6, 13);
       b.cone(0.35, b.range(0.6, 1.0), b.pick([P.grassDry, P.crop, P.meadow]), { at: [x, 0, z], segs: 5 });
     }
-    b.tree(10, { at: [-10.8, 0, -2.6], kind: 'round', color: P.leafDark });
-    b.tree(8, { at: [10.2, 0, -5.0], kind: 'round' });
+    b.tree(9, { at: [-9.7, 0, -2.6], kind: 'round', color: P.leafDark });
+    b.tree(8, { at: [10.0, 0, -5.0], kind: 'round' });
     b.tree(7, { at: [-9.0, 0, 9.0], kind: 'round', color: P.leaf });
     b.collider(wx1 - wx0, 0.6, { at: [(wx0 + wx1) / 2, 0, wz] });
     b.collider(gx1 - gx0, gz1 - gz0, { at: [0, 0, (gz0 + gz1) / 2] });

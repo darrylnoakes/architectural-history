@@ -158,8 +158,8 @@ export const greekRevivalMansion: BuildingDef = {
       b.box(0.6, 0.9, 0.6, marble, { at: [s * 4.6, 0, 13.0] });
       b.lathe([[0.15, 0], [0.32, 0.15], [0.2, 0.32], [0.38, 0.65], [0.08, 0.72]], marble, { at: [s * 4.6, 0.9, 13.0], segs: 8 });
     }
-    b.tree(10, { at: [-10.0, 0, 5.0], kind: 'round', color: P.leafDark });
-    b.tree(9, { at: [10.0, 0, 1.5], kind: 'round' });
+    b.tree(9, { at: [-9.6, 0, 5.0], kind: 'round', color: P.leafDark });
+    b.tree(9, { at: [9.6, 0, 1.5], kind: 'round' });
     b.tree(7, { at: [11.2, 0, -10.8], kind: 'conifer' });
   },
 };

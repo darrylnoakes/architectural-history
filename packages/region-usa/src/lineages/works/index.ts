@@ -8,6 +8,7 @@ import { silkMill } from './05-silk-mill';
 import { blastFurnaces } from './06-blast-furnaces';
 import { daylightFactory } from './07-daylight-factory';
 import { steelStacks } from './08-steel-stacks';
+import { fulfilmentCenter } from './09-fulfilment-center';
 
 const lineage: Lineage = {
   id: 'works',
@@ -46,6 +47,7 @@ const lineage: Lineage = {
     },
     { from: 1917, builtUntil: 1930, def: daylightFactory },
     { from: 2011, def: steelStacks },
+    { from: 2016, def: fulfilmentCenter },
   ],
 };
 

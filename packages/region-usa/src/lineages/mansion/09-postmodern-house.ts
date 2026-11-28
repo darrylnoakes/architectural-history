@@ -123,8 +123,8 @@ export const postmodernHouse: BuildingDef = {
     b.box(4.4, 0.05, 3.6, P.gravel, { at: [-8.2, 0, 3.4] });
     b.box(1.4, 0.05, 13.4 - sz, P.paving, { at: [0, 0, (13.4 + sz) / 2 + 0.2] });
     car(b, 'sixties', b.pick([P.cladBlue, P.cream, P.cladRed]), [-8.4, 0, 3.6], Math.PI);
-    b.tree(9, { at: [10.6, 0, -0.6], kind: 'round', color: P.leafDark });
-    b.tree(10, { at: [-10.0, 0, -9.4], kind: 'round' });
+    b.tree(9, { at: [9.6, 0, -0.6], kind: 'round', color: P.leafDark });
+    b.tree(9, { at: [-9.6, 0, -9.4], kind: 'round' });
     b.tree(9, { at: [9.0, 0, -8.0], kind: 'conifer' });
     b.tree(1.6, { at: [-6.6, 0, 6.0], kind: 'bush', color: P.hedge });
     b.collider(W + 0.6, D + 1.0, { at: [0, 0, zc + 0.3] });

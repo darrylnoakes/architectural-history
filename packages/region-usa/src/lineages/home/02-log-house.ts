@@ -96,7 +96,7 @@ export const logHouse: BuildingDef = {
     win(xc - W / 2, 1.2, zc + 1.0, '-x', 1);
 
     // kitchen garden in a worm fence, at the side
-    const gx = m * 5.3;
+    const gx = m * 4.9;
     garden(b, gx, -4.2, 3.4, 5.0, { rows: 5 });
     wormFence(b, gx - 2.3, -7.5, gx - 2.3, -1.0);
     wormFence(b, gx + 2.3, -7.5, gx + 2.3, -1.0);
