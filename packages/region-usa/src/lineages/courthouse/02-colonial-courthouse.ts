@@ -24,7 +24,7 @@ export const colonialCourthouse: BuildingDef = {
     'When the county is set off, the proprietors give it the middle of the square for its courthouse, as in York, Lancaster and Easton. ' +
     'It is a plain Georgian box of brick laid in Flemish bond, taken from English pattern books: five bays of small-paned sash windows, a pedimented doorway, a hipped roof and a cupola with the court bell. ' +
     'The courtroom fills the ground floor, with the judges’ bench at the back; the jury and the county commissioners meet in rooms upstairs. Outside stand the pillory and the whipping post, for punishment was public. ' +
-    'On 8 July 1776 the Declaration of Independence was read to the people of Easton from the steps of a courthouse like this one, one of the first three public readings.',
+    'On 8 July 1776 the Declaration of Independence was read to the people of Easton from the steps of a courthouse like this one, on the same day as the readings in Philadelphia and Trenton, among the first anywhere.',
   materials: ['red brick in Flemish bond', 'limestone water table and belt course', 'cedar shingles', 'painted sash windows'],
   lookFor: [
     { label: 'Cupola and bell', note: 'An open lantern on the roof holds the bell that rang to open the court and to call the town together.', at: [0, BELFRY + 1.0, CUP.w / 2 + 0.2] },

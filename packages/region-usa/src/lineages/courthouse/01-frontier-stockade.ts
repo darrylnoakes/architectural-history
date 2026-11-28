@@ -79,8 +79,8 @@ export const frontierStockade: BuildingDef = {
   style: 'Frontier fortification',
   date: '1756',
   summary:
-    'In the French and Indian War the frontier of Pennsylvania burned: in November 1755 Lenape warriors, driven from this valley twenty years before and now allied with the French, destroyed the Moravian mission at Gnadenhütten up the Lehigh. ' +
-    'The province, which had never had a militia, raised companies and built a chain of forts along the Blue Mountain; Benjamin Franklin himself built Fort Allen at Gnadenhütten in a week in January 1756. ' +
+    'In the French and Indian War the frontier of Pennsylvania burned: in November 1755 a war party allied with the French, many of them Lenape pushed out of this valley after the Walking Purchase, destroyed the Moravian mission at Gnadenhütten up the Lehigh. ' +
+    'The Quaker-led province, which until that winter had no militia law, raised companies and built a chain of forts along the Blue Mountain; Benjamin Franklin himself built Fort Allen at Gnadenhütten in a week in January 1756. ' +
     'The town fences its square in the same way: a ring of upright logs, a board step inside to fire from, two blockhouses at the corners to cover the walls, a well, and a swivel gun. ' +
     'It is built in days by men with axes, and once the war moves west it is left to rot and cut up for firewood.',
   materials: ['upright oak and chestnut logs', 'hewn logs', 'sawn boards', 'oak shingles'],
