@@ -34,7 +34,7 @@ export const ironFurnace: BuildingDef = {
     { label: 'Stone stack', note: 'A tapering tower of limestone lined with firebrick, about 14 m high, with a short chimney, the tunnel head, on top.', at: [-4.5, 9.0, 0.0] },
     { label: 'Casting arch and pig beds', note: 'Iron tapped from the arch at the foot runs into channels pressed in sand: a main channel, the sow, and side moulds, the pigs.', at: [0.0, 3.0, 6.0] },
     { label: 'Charging bridge', note: 'Barrows of coal, ore and limestone came up the hoist tower and were wheeled across the bridge to be tipped into the top.', at: [-6.5, 14.6, -5.0] },
-    { label: 'Hot-blast oven', note: 'The air for the furnace passes through iron pipes in this coal-fired oven: the hot blast that made anthracite iron possible.', at: [-9.0, 3.2, 3.4] },
+    { label: 'Hot-blast oven', note: 'The air for the furnace passes through iron pipes in this coal-fired oven: the hot blast that made anthracite iron possible.', at: [-9.2, 3.2, 4.7] },
     { label: 'Blowing house and wheel', note: 'A waterwheel in the race works the great blowing cylinders that drive air into the furnace.', at: [10.0, 4.6, -14.4] },
   ],
   influences: ['anthracite-iron', 'coal-canal'],

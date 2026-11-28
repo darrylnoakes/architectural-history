@@ -79,6 +79,9 @@ const roads: Road[] = [
   { id: 'polk-street', kind: 'lane', pts: [[-108, 134], [-108, 262]], since: 1888 },
   { id: 'fourth-street', kind: 'lane', pts: [[-200, 262], [200, 262]], since: 1888 },
   { id: 'works-street', kind: 'lane', pts: [[96, THIRD_Z], [96, 262]], since: 1900 },
+  // back alleys behind the streetcar lots, for the garages
+  { id: 'alley-east', kind: 'lane', pts: [[29, -222], [29, -314]], since: 1911 },
+  { id: 'alley-west', kind: 'lane', pts: [[-29, -254], [-29, -298]], since: 1911 },
   // --- the motor age: the strip, the bypass, the subdivisions
   { id: 'drive-in-lane', kind: 'lane', pts: [[268, 0], [268, -38]], since: 1948 },
   { id: 'airport-road', kind: 'lane', pts: [[440, 0], [440, -175]], since: 1950 },

@@ -12,7 +12,7 @@ export const greekRevivalMansion: BuildingDef = {
     'The walls behind are stuccoed and painted to look like stone, and the ground-floor windows reach to the floor so the rooms open on to the porch. The older, plainer house is kept at the back.',
   materials: ['stucco on brick or rubble, scored to look like stone', 'painted wooden columns', 'tin roof', 'marble steps'],
   modelledOn:
-    'Andalusia, Bensalem, Bucks County: Thomas U. Walter’s temple front for Nicholas Biddle (1834 to 1836), a colonnade of Doric columns modelled on the Theseum at Athens, wrapped round the front and both sides of an older house. Reduced in size, with six columns across the front; the older wings behind are generic',
+    'Andalusia, Bensalem, Bucks County: Thomas U. Walter’s temple front for Nicholas Biddle (about 1834 to 1836), a colonnade of Doric columns modelled on the Theseum at Athens, wrapped round the front and both sides of an older house. Reduced in size, with six columns across the front; the older wings behind are generic',
   influences: ['greek-revival'],
   lookFor: [
     { label: 'Giant Doric colonnade', note: 'Plain Greek columns with no base, rising the full height of two storeys, along the front and both sides.', at: [-4.35, 5.0, 11.5] },

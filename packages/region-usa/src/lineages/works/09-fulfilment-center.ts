@@ -35,7 +35,7 @@ export const fulfilmentCenter: BuildingDef = {
   style: 'Contemporary logistics',
   date: 'c. 2016',
   summary:
-    'The valley lies within a day’s truck drive of about a third of the people of the United States and Canada, on Interstate 78 and the turnpike, and when the mills had gone its farmland along the highways filled with warehouses. Online shopping made them fulfilment centers, where goods are stored, picked from shelves by people and robots, packed and sent out within hours. ' +
+    'The valley lies on Interstate 78 and the turnpike, within a day’s truck drive, it is often said, of a third of the people of the United States, and when the mills had gone its farmland along the highways filled with warehouses. Online shopping made them fulfilment centers, where goods are stored, picked from shelves by people and robots, packed and sent out within hours. ' +
     'They are among the biggest buildings ever put up in the valley, larger than the steel works’ sheds, and the plainest: walls of concrete panels cast flat on the floor slab and tilted up into place by crane, a flat roof on steel joists, a coloured stripe for the operator, and a row of truck docks. ' +
     'The only windows are in the small glass office at the corner; the great tank holds water for the sprinklers that a building full of cardboard needs.',
   materials: ['tilt-up concrete panels', 'steel columns and roof joists', 'single-ply roof membrane', 'glass', 'asphalt'],
@@ -64,7 +64,7 @@ export const fulfilmentCenter: BuildingDef = {
     // ---- the warehouse: tilt-up walls with their joints, a stripe, a flat roof with vents and plant
     b.box(W, H, D, panel, { at: [mx, 0, mz] });
     for (const y of [9.6, 10.6]) b.box(W + 0.06, y === 9.6 ? 0.7 : 0.25, D + 0.06, stripe, { at: [mx, y, mz], jitter: false });
-    b.box(W + 0.3, 0.3, D + 0.3, tint(panel, -0.06), { at: [mx, H, mz] }); // the coping
+    b.box(W, 0.3, D, tint(panel, -0.06), { at: [mx, H, mz] }); // the coping
     for (const x of lin(Math.round(W / 9.5) + 1, X0, X1).slice(1, -1)) {
       for (const s of [-1, 1]) b.box(0.1, H, 0.08, joint, { at: [x, 0, mz + s * (D / 2 + 0.01)], jitter: false });
     }
@@ -127,9 +127,9 @@ export const fulfilmentCenter: BuildingDef = {
     // ---- the car park in front, with light poles, and the guard hut and barrier at the truck gate
     for (const [i, x] of lin(6, -28.0, -8.0).entries()) {
       if (i === 2) continue;
-      car(b, 'modern', b.pick([P.white, P.cladGrey, P.black, P.cladRed, P.cladBlue, P.aluminium]), [x, 0, 19.6], Math.PI);
+      car(b, 'modern', b.pick([P.white, P.cladGrey, P.black, P.cladRed, P.cladBlue, P.aluminium]), [x, 0, 19.2], Math.PI);
     }
-    for (const x of lin(7, -29.0, -7.0)) b.box(0.12, 0.02, 5.0, P.white, { at: [x, 0.04, 19.6], jitter: false });
+    for (const x of lin(7, -29.0, -7.0)) b.box(0.12, 0.02, 4.8, P.white, { at: [x, 0.04, 19.2], jitter: false });
     for (const x of [-23.0, -12.0]) lamp(b, 'modern', [x, 0, 16.8], 0);
     b.group({ at: [25.0, 0, 18.6] }, () => {
       b.box(3.0, 2.8, 2.4, panel, {});

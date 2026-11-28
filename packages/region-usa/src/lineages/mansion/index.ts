@@ -15,7 +15,7 @@ const lineage: Lineage = {
   id: 'mansion',
   name: 'The Mansion',
   kind: 'elite',
-  role: 'The largest household in the place, where each new fashion arrives first.',
+  role: 'The largest household in the place, from a Lenape longhouse of several families to an architect’s glass house: where each new fashion arrives first.',
   plotSize: [26, 28],
   stages: [
     { from: 1000, builtUntil: 1730, end: dispossession, def: longhouse },

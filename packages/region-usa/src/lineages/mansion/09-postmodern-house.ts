@@ -17,9 +17,9 @@ export const postmodernHouse: BuildingDef = {
   lookFor: [
     { label: 'Split gable', note: 'One wide gable, like a child’s drawing of a house, cut down the middle by a slot over the door.', at: [0, 8.0, 5.0] },
     { label: 'Big chimney', note: 'A chimney as broad as the slot it rises through, out of scale on purpose.', at: [0, 9.6, 3.0] },
-    { label: 'Applied arch', note: 'An arch drawn in a thin moulding above the flat lintel of the entrance. It carries nothing: it is a sign.', at: [-1.2, 4.0, 5.1] },
-    { label: 'Strip window', note: 'A long horizontal window of five panes for the kitchen, the modernist’s window, set beside old-fashioned squares.', at: [4.4, 1.9, 5.1] },
-    { label: 'Square windows', note: 'Windows like holes cut in a cardboard house, sized for the bedroom and bathroom behind them.', at: [-4.6, 2.2, 5.1] },
+    { label: 'Applied arch', note: 'An arch drawn in a thin moulding above the flat lintel of the entrance. It carries nothing: it is a sign.', at: [-1.2, 4.35, 5.35] },
+    { label: 'Strip window', note: 'A long horizontal window of five panes for the kitchen, the modernist’s window, set beside old-fashioned squares.', at: [4.4, 1.9, 5.35] },
+    { label: 'Square windows', note: 'Windows like holes cut in a cardboard house, sized for the bedroom and bathroom behind them.', at: [-4.6, 2.2, 5.35] },
   ],
   build(b) {
     const green = b.pick([mix(P.cladGreen, P.white, 0.55), mix(P.cladGreen, P.cream, 0.5), mix(P.olive, P.white, 0.45)]);

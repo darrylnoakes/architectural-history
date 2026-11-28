@@ -57,7 +57,7 @@ export const plots: Plot[] = [
   { id: 'highway-bridge', lineage: 'crossing', x: 345, z: 116, rotY: S, seed: 13, since: 1958 },
 
   // the fishing place, then the mill, the waterworks and the iron furnace, on the bank below Front Street
-  { id: 'works', lineage: 'works', x: 40, z: 91, rotY: N, seed: 14, hero: true, keep: 'iron-furnace' },
+  { id: 'works', lineage: 'works', x: 40, z: 91, rotY: N, seed: 14, hero: true, skip: ['silk-mill', 'blast-furnaces', 'daylight-factory', 'steel-stacks', 'fulfilment-center'] },
   { id: 'silk-mill', lineage: 'works', x: 150, z: 91, rotY: N, seed: 15, since: 1886, keep: 'silk-mill' },
   { id: 'daylight-factory', lineage: 'works', x: 250, z: 91, rotY: N, seed: 16, since: 1917, keep: 'daylight-factory' },
   // the steel works south of the tracks: cold from 1995, a monument from 2011

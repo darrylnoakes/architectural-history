@@ -18,8 +18,8 @@ export const federalMansion: BuildingDef = {
     { label: 'Elliptical fanlight', note: 'A half-ellipse of glass over the door and its sidelights, its bars spreading like a fan: the signature of the Federal style.', at: [0, 3.8, 7.3] },
     { label: 'Three-part window', note: 'Over the door, a tall arched window between two narrow ones: a lighter cousin of the Venetian window of the Palladians.', at: [0, 6.6, 7.1] },
     { label: 'Balustrade', note: 'A low rail of turned balusters along the top of the walls hides the shallow roof, so the house looks like a crisp box.', at: [4.0, 11.4, 7.3] },
-    { label: 'Bowed oval room', note: 'On the garden side a curved bay rises through all three floors, holding an oval room on each.', at: [2.6, 5.5, -7.2] },
-    { label: 'Marble lintels', note: 'Flat white lintels with keystones over every window, sharp against the red brick.', at: [-4.2, 3.6, 7.1] },
+    { label: 'Bowed oval room', note: 'On the garden side a curved bay rises through all three floors, holding an oval room on each.', at: [1.6, 5.5, -6.8] },
+    { label: 'Marble lintels', note: 'Flat white lintels with keystones over every window, sharp against the red brick.', at: [-5.2, 3.8, 7.1] },
   ],
   build(b) {
     const brick = b.pick([P.brickRed, tint(P.brickRed, -0.03), P.brickOrange]);

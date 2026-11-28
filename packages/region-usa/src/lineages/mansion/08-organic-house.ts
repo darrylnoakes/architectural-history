@@ -54,7 +54,6 @@ export const organicHouse: BuildingDef = {
   materials: ['reinforced concrete, painted light ochre', 'local sandstone laid rough', 'steel window frames painted red', 'plate glass'],
   modelledOn:
     'Fallingwater, Mill Run, Pennsylvania (Frank Lloyd Wright for Edgar J. Kaufmann, designed 1935, main house built 1936 to 1937, guest wing 1939), over Bear Run: the stone core and chimney, the cantilevered trays crossing at right angles, the ochre concrete, the red steel window frames, the hanging stair to the water and the bridge on the drive. Much reduced and rearranged to fit the plot',
-  influences: ['wright-in-europe'],
   lookFor: [
     { label: 'Cantilevered trays', note: 'Concrete terraces reach far out over the stream with no posts under their ends, held by the weight of the house behind them.', at: [7.0, 2.5, 4.0] },
     { label: 'Stone core and chimney', note: 'Walls of roughly laid local sandstone rise through the house like the rock ledges of the stream.', at: [-4.0, 11.0, -2.3] },

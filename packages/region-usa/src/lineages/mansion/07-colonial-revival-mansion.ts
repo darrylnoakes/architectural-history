@@ -29,7 +29,7 @@ export const colonialRevivalMansion: BuildingDef = {
   date: 'c. 1914',
   summary:
     'America looks back at itself. After the Centennial of 1876 the houses of the colonial gentry came to stand for good taste and old American roots, and by 1914 the rich were building them again. Set it beside the stone house of 1768: the same five bays, centre door, pediment, cornice, three dormers and paired end chimneys. ' +
-    'But it is larger, by half again, and built of brick with white trim and a slate roof, its six-over-six windows bigger and dressed with green shutters the colonists rarely had. ' +
+    'But it is larger, by half again, and built of brick with white trim and a slate roof, its six-over-six windows bigger and dressed with louvred green shutters on every window. ' +
     'Modern life fills the old shape: steel beams, electric light and central heating inside, a glazed sun porch where the kitchen wing used to be, a porte-cochère for the motor car at the other end, and behind it a garage with a flat above for the chauffeur.',
   materials: ['red brick', 'limestone lintels and sills', 'painted wood trim', 'slate', 'glass'],
   influences: ['centennial', 'georgian-pattern-books'],

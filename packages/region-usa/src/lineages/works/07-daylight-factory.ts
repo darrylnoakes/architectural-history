@@ -65,7 +65,7 @@ export const daylightFactory: BuildingDef = {
   date: 'c. 1917',
   summary:
     'In Detroit from 1905 the architect Albert Kahn, with his brother Julius, an engineer, built car factories of reinforced concrete: a frame of columns and floor slabs that carried all the weight, so the walls between could be almost all glass. ' +
-    'The daylight factory is fireproof, cheap to build and bright enough to work in without lamps, and it spread to every industrial town; the machine shops of the valley’s truck, cement and steel firms were built like this. ' +
+    'The daylight factory is fireproof, cheap to build and bright enough to work in without lamps, and it spread to industrial towns across the country, this valley among them. ' +
     'The bare concrete grid is the whole facade, filled with steel sash; inside, columns flare out at the top like mushrooms to carry the floors without beams. A tower holds the stairs and a water tank for the sprinklers, a painted sign runs along the parapet, and goods go out by rail and, more and more, by motor truck.',
   materials: ['reinforced concrete', 'steel window sash', 'glass', 'brick', 'steel water tank'],
   modelledOn:
@@ -74,7 +74,7 @@ export const daylightFactory: BuildingDef = {
     { label: 'Exposed concrete frame', note: 'Columns and floor edges of bare concrete make a grid; the walls carry no weight at all.', at: [X0 + 2 * BX, 8.0, Z1 + 0.5] },
     { label: 'Steel sash', note: 'Every bay is filled with steel windows of many small panes, some of them pivoting open for air.', at: [4.0, 6.0, Z1 + 0.2] },
     { label: 'Mushroom columns', note: 'Inside, each column spreads into a wide capital so the floor slab needs no beams: open, well-lit floors for machines.', at: [X0 + BX, 15.6, Z1 - BZ] },
-    { label: 'Stair and tank tower', note: 'The stair is kept in a tower at the corner, with the steel tank that feeds the sprinklers on top.', at: [13.8, 33.5, 6.6] },
+    { label: 'Stair and tank tower', note: 'The stair is kept in a tower at the corner, with the steel tank that feeds the sprinklers on top.', at: [13.6, 33.0, 8.9] },
     { label: 'Loading dock and siding', note: 'Boxcars on the siding are loaded straight from a dock at their floor height; a motor truck waits beside it.', at: [-9.0, 1.4, 6.6] },
   ],
   influences: ['american-factories'],

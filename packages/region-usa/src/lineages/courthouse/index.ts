@@ -1,5 +1,6 @@
 import type { Lineage } from '@ah/kit';
 import { frontierStockade } from './01-frontier-stockade';
+import { colonialCourthouse } from './02-colonial-courthouse';
 import { greekRevivalCourthouse } from './03-greek-revival-courthouse';
 import { victorianCourthouse } from './04-victorian-courthouse';
 
@@ -11,6 +12,19 @@ const lineage: Lineage = {
   plotSize: [44, 44],
   stages: [
     { from: 1756, builtUntil: 1758, def: frontierStockade },
+    // the square's courthouse outlived its use: pulled down once the county moved out
+    {
+      from: 1766,
+      builtUntil: 1790,
+      end: {
+        year: 1862,
+        fate: 'cleared',
+        note:
+          'The county had long since moved its courts to the new courthouse on Main Street, and in 1862 the old courthouse in the square was pulled down, over the protests of people who held that a building from whose steps the Declaration had been read should be kept. ' +
+          'The middle of the square was left open, and after the Civil War the county raised a monument there to its soldiers.',
+      },
+      def: colonialCourthouse,
+    },
     { from: 1839, def: greekRevivalCourthouse },
     { from: 1871, def: victorianCourthouse },
   ],

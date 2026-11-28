@@ -52,11 +52,11 @@ export const longhouse: BuildingDef = {
     'This is not a rich family’s house: Lenape society had no class of the rich. It is simply the largest household in the hamlet, several families related through the mothers, each with its own section of bench along the walls and sharing a fire with the family opposite. ' +
     'Saplings were set in the ground, bent over and tied into arches, then sheathed in big sheets of elm or chestnut bark held down by outer poles; a row of hearths ran down the middle under holes in the roof. ' +
     'Lenape longhouses were generally smaller than those of the Iroquois to the north, and their hamlets were not walled. A house like this was also a natural place for the community to meet, though how councils were held here is known mostly from later accounts.',
-  materials: ['sapling frame', 'elm and chestnut bark', 'basswood bark lashing', 'rush mats', 'clay'],
+  materials: ['sapling frame', 'elm and chestnut bark', 'bark-fibre lashing', 'rush mats', 'clay'],
   lookFor: [
     { label: 'Bark sheathing', note: 'Sheets of bark peeled in spring, flattened and lapped like shingles, each course over the one below so that rain runs off.', at: [-4.5, 3.4, ZC + 1.6] },
     { label: 'Smoke holes', note: 'Openings along the top over each hearth, with a bark flap that could be pulled across in rain or wind.', at: [4.2, RY + 0.5, ZC] },
-    { label: 'Row of hearths', note: 'One fire for every two families, down the central aisle. The house was about 17 m long and had three.', at: [0, 0.6, ZC] },
+    { label: 'Row of hearths', note: 'One fire for every two families, down the central aisle. This one is about 17 m long and has three.', at: [0, 0.6, ZC] },
     { label: 'Sleeping benches', note: 'Raised platforms along both walls, covered with mats and furs, with storage shelves above and room for baskets underneath.', at: [-2.0, 0.7, ZC - 2.2] },
     { label: 'Storage pit', note: 'Corn, beans and dried food were kept in bark-lined pits dug in the floor and outside.', at: [-5.6, 0.2, ZC - 0.6] },
   ],
@@ -160,10 +160,10 @@ export const longhouse: BuildingDef = {
         b.box(0.06, 0.9, 1.1, P.barkOld, { at: [x + 1.4, 0.52, zb] });
       }
       // the storage shelf above, with baskets and bundles of corn
-      b.box(2 * L - 1.2, 0.08, 0.7, P.oak, { at: [0, 1.95, ZC + sz * 2.35] });
+      b.box(2 * L - 1.2, 0.08, 0.6, P.oak, { at: [0, 1.95, ZC + sz * 2.1] });
       for (let x = -L + 1.2; x < L - 0.8; x += 1.3) {
-        if (b.chance(0.6)) b.cyl(0.22, 0.32, P.wattle, { at: [x, 2.03, ZC + sz * 2.3], rTop: 0.27, segs: 7 });
-        else b.box(0.5, 0.18, 0.3, P.crop, { at: [x, 2.03, ZC + sz * 2.3] });
+        if (b.chance(0.6)) b.cyl(0.22, 0.32, P.wattle, { at: [x, 2.03, ZC + sz * 2.05], rTop: 0.25, segs: 7 });
+        else b.box(0.5, 0.18, 0.3, P.crop, { at: [x, 2.03, ZC + sz * 2.05] });
       }
     }
     for (const x of hx) hearth(b, x, ZC);

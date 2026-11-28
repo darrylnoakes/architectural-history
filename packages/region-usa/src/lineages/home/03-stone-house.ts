@@ -9,7 +9,7 @@ export const stoneHouse: BuildingDef = {
   summary:
     'Once the farm or the trade paid, the log house gave way to stone, and the fieldstone of the valley made Pennsylvania a country of stone houses where New England built in wood. ' +
     'The front is two full storeys and nearly symmetrical, after the Georgian fashion of Philadelphia, with sash windows of many small panes, chimneys in the gable ends and panelled shutters. ' +
-    'Running across the front between the storeys is a pent eave, a strip of roof that throws rain off the wall and shelters the door: a habit that came with the Welsh, English and German settlers of the Philadelphia countryside and is seldom seen elsewhere in America.',
+    'Running across the front between the storeys is a pent eave, a strip of roof that throws rain off the wall and shelters the door: a habit of the Welsh, English and German builders of the Philadelphia countryside, rarely seen outside the Delaware Valley.',
   materials: ['fieldstone laid in lime mortar', 'oak frame and floors', 'white pine sashes', 'riven shingles'],
   modelledOn:
     'The stone houses of Germantown and the Philadelphia countryside, such as Grumblethorpe, built for the merchant John Wister in 1744 of local stone. The model is a generic, smaller house of the kind, not a copy of any one.',

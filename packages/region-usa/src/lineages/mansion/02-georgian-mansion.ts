@@ -17,9 +17,9 @@ export const georgianMansion: BuildingDef = {
   lookFor: [
     { label: 'Five-bay front', note: 'Five evenly spaced openings on each floor with the door in the middle: the strict symmetry of the Georgian house.', at: [2.5, 5.6, 6.2] },
     { label: 'Pedimented doorway', note: 'Pilasters, an entablature and a triangular pediment frame the door, with a glazed transom above it to light the hall.', at: [2.5, 4.6, 6.4] },
-    { label: 'Twelve-over-twelve sash', note: 'Two sliding sashes of twelve small panes each: glass still came in small sheets, and the panes tell the date.', at: [-1.3, 2.6, 6.15] },
+    { label: 'Twelve-over-twelve sash', note: 'Two sliding sashes of twelve small panes each: glass still came in small sheets, and the panes tell the date.', at: [-0.28, 2.6, 6.15] },
     { label: 'Modillion cornice', note: 'A deep wooden cornice carried on a row of little blocks (modillions) runs along the eaves.', at: [7.5, 7.0, 6.5] },
-    { label: 'Kitchen wing', note: 'A lower stone wing with its own big cooking chimney keeps the heat, smells and servants of the kitchen apart from the house.', at: [-8.5, 4.2, 4.6] },
+    { label: 'Kitchen wing', note: 'A lower stone wing with its own big cooking chimney keeps the heat, smells and servants of the kitchen apart from the house.', at: [-8.5, 4.2, 3.9] },
   ],
   build(b) {
     const stone = b.pick([P.fieldstone, P.fieldstoneWarm, tint(P.fieldstone, 0.03)]);

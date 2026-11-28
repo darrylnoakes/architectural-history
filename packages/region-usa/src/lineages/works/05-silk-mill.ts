@@ -32,7 +32,7 @@ export const silkMill: BuildingDef = {
   style: 'Late Victorian industrial',
   date: 'c. 1886',
   summary:
-    'Silk came to the valley in 1881, when manufacturers from Paterson, New Jersey, came looking for cheaper hands: the wives and daughters of the miners, ironworkers and labourers, who worked the throwing frames and looms for less than the men earned at the furnaces. Towns raised the money to build the mills and rented them out. ' +
+    'Silk came to the valley in 1881, when manufacturers from Paterson, New Jersey, came looking for cheaper hands: the wives and daughters of the miners, ironworkers and labourers, who worked the throwing frames and looms for less than the men earned at the furnaces. Local businessmen often raised the money to build a mill to tempt a manufacturer. ' +
     'The mill is a long block of red brick three storeys high, its walls opened up in rows of tall segment-headed windows between brick piers, because the fine thread needs good, even light. ' +
     'A tower on the front holds the stair, out of the way of the work rooms, and a tank of water for fighting fire; an engine and boiler house at the end drives the shafts on every floor, and coal comes by railroad, so a mill no longer needs a river.',
   materials: ['red brick', 'brownstone sills and lintels', 'slate', 'cast iron', 'timber floors'],
@@ -40,7 +40,7 @@ export const silkMill: BuildingDef = {
     'The Adelaide Silk Mill, Allentown (1881), the first silk mill in the Lehigh Valley, built by Allentown businessmen for the Phoenix Manufacturing Company of Paterson. The real mill is larger, of three long brick ranges round a court; this shows one range, and the tower and engine house are generic',
   lookFor: [
     { label: 'Segment-headed windows', note: 'Rows of tall windows under shallow brick arches, as large as the wall can carry, to light the work.', at: [-12.0, 6.6, 3.2] },
-    { label: 'Stair and tank tower', note: 'The stair is kept in a tower so the floors stay open for machines; the tank at the top held water for fighting fire.', at: [-3.0, 17.0, 6.3] },
+    { label: 'Stair and tank tower', note: 'The stair is kept in a tower so the floors stay open for machines; the tank at the top held water for fighting fire.', at: [-3.0, 17.0, 7.8] },
     { label: 'Corbelled cornice', note: 'Courses of brick stepped out one over another make a cornice without any stone.', at: [6.0, 12.4, 3.4] },
     { label: 'Boiler house chimney', note: 'The engine and boilers stand in their own house at the end, with a tall round chimney to draw the fires.', at: [16.4, 24.0, -10.0] },
     { label: 'Railroad siding', note: 'Coal and raw silk arrive by rail at the mill’s own siding.', at: [8.0, 0.6, 9.8] },

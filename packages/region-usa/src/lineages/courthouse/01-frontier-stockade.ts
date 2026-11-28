@@ -2,7 +2,7 @@ import { P, mix, spread, tint, type BuildingDef, type Builder, type Facing } fro
 import { Flat, joints, pave, type V3, type XZ } from './helpers';
 
 /** The palisade's outer line: x -PX..PX, z -PZ..PZ; logs H out of the ground, T thick. */
-const PX = 15.5;
+const PX = 15.2;
 const PZ = 11;
 const H = 3.7;
 const T = 0.34;

@@ -37,12 +37,12 @@ export const italianateVilla: BuildingDef = {
     'The fortune now comes from coal and the railroads that carry it, and its owner builds a villa in the Italian manner, the most fashionable style of the 1850s and 1860s. ' +
     'It owes nothing to the symmetrical Georgian box: the house is tall, with a low roof on deep eaves carried by pairs of carved brackets, tall round-headed windows under heavy hoods, a lookout (belvedere) on the roof and a two-storey veranda trimmed with sawn wood. ' +
     'Pattern books such as Samuel Sloan’s The Model Architect (1852) spread the style; a balloon frame or brick walls and machine-sawn ornament made it affordable to copy. The windows are now two-over-two, because large panes of glass have become cheap.',
-  materials: ['brick, painted', 'machine-sawn and turned wood ornament', 'standing-seam tin roof painted red', 'cast-iron frame'],
+  materials: ['brick, painted', 'machine-sawn and turned wood ornament', 'standing-seam tin roof painted red'],
   modelledOn:
     'The Asa Packer Mansion, Mauch Chunk (now Jim Thorpe), completed 1861 to designs by Samuel Sloan for the coal and railroad magnate Asa Packer: a three-storey central block with lower side blocks ending in bowed segments, a cupola, bracketed eaves, a red tin roof and a two-storey veranda with arched valances and lacework. Proportions and details simplified; the colours are generic',
   lookFor: [
     { label: 'Bracketed eaves', note: 'The roof overhangs by a metre, carried on pairs of carved scroll brackets: the mark of the Italianate style.', at: [3.5, 10.6, 6.8] },
-    { label: 'Belvedere (cupola)', note: 'A little glazed room on the roof, for the view over the valley and to draw hot air up and out of the house.', at: [0, 15.0, 1.6] },
+    { label: 'Belvedere (cupola)', note: 'A little glazed room on the roof, for the view over the valley and to draw hot air up and out of the house.', at: [0, 13.4, 2.1] },
     { label: 'Round-headed windows', note: 'Tall, narrow windows with arched heads and heavy hood mouldings, of two-over-two panes.', at: [-3.4, 6.5, 6.15] },
     { label: 'Two-storey veranda', note: 'Turned posts, arched valances with sawn lacework, and a lacy railing round the upper porch.', at: [3.0, 7.6, 9.0] },
     { label: 'Bowed side wing', note: 'The lower blocks at each side end in a half-round bay with windows all round.', at: [-11.7, 4.0, -0.4] },

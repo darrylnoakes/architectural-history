@@ -28,7 +28,7 @@ export const gristMill: BuildingDef = {
     { label: 'Undershot waterwheel', note: 'Paddles dipped in the race are pushed round by the current; the wheel turns the millstones inside through wooden gears.', at: [5.0, 1.6, -14.4] },
     { label: 'Mill race and sluice', note: 'A crib wall of logs and stone built out in the river makes a channel; the gate at its head lets the miller start and stop the wheel.', at: [-17.5, 1.4, -14.3] },
     { label: 'Stone and log walls', note: 'A fieldstone ground storey takes the damp and the weight of the machinery; the upper storey is hewn logs, quicker to raise.', at: [8.6, 4.6, -5.1] },
-    { label: 'Up-and-down saw', note: 'A single blade in a sliding frame, cranked up and down by the wheel, cuts a log into boards on a moving carriage.', at: [-10.0, 3.2, -8.0] },
+    { label: 'Up-and-down saw', note: 'A single blade in a sliding frame, cranked up and down by the wheel, cuts a log into boards on a moving carriage.', at: [-8.4, 2.8, -7.9] },
     { label: 'Steep shake roof', note: 'Split cedar shakes on a steep roof, as the German-speaking settlers built at home.', at: [4.0, 9.0, -7.0] },
   ],
   influences: ['pennsylvania-germans'],

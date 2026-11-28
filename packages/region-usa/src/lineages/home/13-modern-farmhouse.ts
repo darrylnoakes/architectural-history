@@ -9,9 +9,8 @@ export const modernFarmhouse: BuildingDef = {
   summary:
     'The house of the 2010s looks back past the suburb to the barn and the farmhouse, made popular by television renovation shows: plain steep gables, white board-and-batten walls, black window frames and a porch roof of standing-seam metal. ' +
     'The boards are fibre cement, not wood, the walls are thick with insulation and the windows double or triple glazed, and solar panels on the roof feed a charger for an electric car. ' +
-    'Planners now favour building on narrower lots in the older pattern, so the garage has gone back where it was in 1920, at the end of the yard on an alley, and the front of the house is a porch and a door again.',
+    'Some new neighbourhoods are laid out again in the older pattern of narrow lots and back alleys, so the garage has gone back where it was in 1920, at the end of the yard, and the front of the house is a porch and a door again.',
   materials: ['fibre-cement board and batten', 'standing-seam steel', 'black-framed insulated windows', 'solar panels'],
-  influences: ['preservation'],
   lookFor: [
     { label: 'Board and batten', note: 'Wide vertical boards with narrow strips over the joints, borrowed from barns; here made of fibre cement.', at: [-3.2, 4.6, 4.45] },
     { label: 'Black window frames', note: 'Big windows with thin black frames and few or no glazing bars, the most recognisable touch of the style.', at: [3.2, 4.4, 5.65] },

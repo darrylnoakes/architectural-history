@@ -12,7 +12,7 @@ export const beauxArtsMansion: BuildingDef = {
     'The windows are now single large panes, one over one.',
   materials: ['Indiana limestone', 'steel and iron beams', 'slate', 'glass and cast iron (conservatory)', 'bronze and painted wood windows'],
   modelledOn:
-    'The houses of Horace Trumbauer round Philadelphia in the 1890s, such as Lynnewood Hall at Elkins Park (1897 to 1900) and Elstowe Manor nearby, both built for partners in streetcar and steel fortunes: from them the limestone, the rusticated base, the paired columns and the skyline balustrade. This is a much smaller, generic town house in their manner, not a copy of either',
+    'The houses of Horace Trumbauer round Philadelphia in the 1890s, such as Lynnewood Hall at Elkins Park (1897 to 1900) and Elstowe Manor nearby, both built for the Philadelphia streetcar magnates P. A. B. Widener and William L. Elkins: from them the limestone, the rusticated base, the paired columns and the skyline balustrade. This is a much smaller, generic town house in their manner, not a copy of either',
   influences: ['beaux-arts'],
   lookFor: [
     { label: 'Rusticated ground floor', note: 'The stone of the lower storey is cut with deep horizontal joints, so the house seems to stand on a heavy base.', at: [-5.2, 2.6, 7.6] },
