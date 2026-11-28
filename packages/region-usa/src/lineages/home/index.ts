@@ -12,6 +12,7 @@ import { bungalow } from './09-bungalow';
 import { levittowner } from './10-levittowner';
 import { splitLevel } from './11-split-level';
 import { mcmansion } from './12-mcmansion';
+import { modernFarmhouse } from './13-modern-farmhouse';
 
 const lineage: Lineage = {
   id: 'home',
@@ -29,9 +30,10 @@ const lineage: Lineage = {
     { from: 1890, builtUntil: 1905, def: queenAnneHouse },
     { from: 1911, builtUntil: 1925, def: foursquare },
     { from: 1921, builtUntil: 1932, def: bungalow },
-    { from: 1952, builtUntil: 1960, def: levittowner },
+    { from: 1952, builtUntil: 1958, def: levittowner },
     { from: 1966, builtUntil: 1980, def: splitLevel },
     { from: 1998, builtUntil: 2008, def: mcmansion },
+    { from: 2018, def: modernFarmhouse },
   ],
 };
 

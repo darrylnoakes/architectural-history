@@ -12,9 +12,10 @@ const lineage: Lineage = {
   id: 'culture',
   name: 'Leisure and Learning',
   kind: 'culture',
-  role: 'Where the town is taught and entertained: a schoolhouse, a college, an opera house, a library, a ballpark, the movies.',
+  role: 'Where the town is taught and entertained, each on a lot of its own: an eight-sided schoolhouse, the college hall, an opera house, a Carnegie library, a ballpark, a movie palace, a drive-in and a downtown arena.',
   plotSize: [40, 36],
   stages: [
+    // eight-sided schools were built by subscription until the Free School Act of 1834 brought township schools
     { from: 1810, builtUntil: 1835, def: eightSquareSchool },
     { from: 1868, def: oldMain },
     // opera houses went up in the towns of the valley from the 1870s; vaudeville houses and then movie theaters took over after 1900

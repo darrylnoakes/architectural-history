@@ -114,8 +114,8 @@ export const modernSynagogue: BuildingDef = {
     // ---------------- the three beams of the tripod, on concrete piers at the corners
     for (const k of [0, 2, 4]) {
       const a = (k * Math.PI) / 3;
-      const [px, pz] = corner(k, R0 + 1.5);
-      b.box(1.8, 2.4, 1.8, concrete, { at: [px, 0, pz], rotY: a });
+      const [px, pz] = corner(k, R0 + 1.3);
+      b.box(1.5, 2.4, 1.5, concrete, { at: [px, 0, pz], rotY: a });
       b.beam(ridge(k, R0 + 1.9, 0.55), ridge(k, 0.9, 0.55), 1.0, 1.2, steel);
       for (let i = 0; i < 7; i++) {
         const r = R0 - 1.2 - i * ((R0 - 2.6) / 6.5);
@@ -146,7 +146,7 @@ export const modernSynagogue: BuildingDef = {
       b.tree(h, { at: [x, 0, z], kind: x < 0 ? 'round' : 'conifer' });
     }
     for (const k of [5, 1]) {
-      const [x, z] = corner(k, R0 + 1.8);
+      const [x, z] = corner(k, rad(k) + 1.4);
       b.blob(0.9, P.hedge, { at: [x, 0.5, z], stretch: [2.2, 0.8, 1.2], rotY: (k * Math.PI) / 3 });
     }
 

@@ -9,6 +9,7 @@ import { beauxArtsMansion } from './06-beaux-arts-mansion';
 import { colonialRevivalMansion } from './07-colonial-revival-mansion';
 import { organicHouse } from './08-organic-house';
 import { postmodernHouse } from './09-postmodern-house';
+import { glassPavilionHouse } from './10-glass-pavilion-house';
 
 const lineage: Lineage = {
   id: 'mansion',
@@ -26,6 +27,7 @@ const lineage: Lineage = {
     { from: 1914, builtUntil: 1930, def: colonialRevivalMansion },
     { from: 1937, builtUntil: 1958, def: organicHouse },
     { from: 1964, builtUntil: 1990, def: postmodernHouse },
+    { from: 2012, def: glassPavilionHouse },
   ],
 };
 

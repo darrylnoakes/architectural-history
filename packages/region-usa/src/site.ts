@@ -155,7 +155,7 @@ for (const z of [-196, -164, -132, -100, -68, -44, 44, 64, 90, 146]) lampSpots.p
 for (const z of [-180, -148, -116, -84, -52, 54, 80, 140, 158]) lampSpots.push([-4.8, z, Math.PI / 2]);
 for (const x of [-196, -164, -132, -100, -68, -44, 44, 76, 108, 140, 172, 204]) lampSpots.push([x, 4.8, Math.PI]);
 for (const x of [-180, -148, -116, -84, -52, 56, 92, 124, 156, 188]) lampSpots.push([x, -4.8, 0]);
-for (const [x, z] of [[-33, -33], [33, -33], [-33, 33], [33, 33]]) lampSpots.push([x, z, Math.atan2(-x, -z)]);
+for (const [x, z] of [[-34, -34], [34, -34], [-34, 34], [34, 34]]) lampSpots.push([x, z, Math.atan2(-x, -z)]);
 
 /** Cars parked along the kerbs: [x, z, heading]. */
 const kerbCars: [number, number, number][] = [
@@ -163,7 +163,7 @@ const kerbCars: [number, number, number][] = [
   [2.6, 46, 0], [-2.6, 58, Math.PI], [2.6, 142, 0], [-2.6, 152, Math.PI],
   [48, 2.6, Math.PI / 2], [78, -2.6, -Math.PI / 2], [96, 2.6, Math.PI / 2], [128, -2.6, -Math.PI / 2], [150, 2.6, Math.PI / 2], [182, -2.6, -Math.PI / 2],
   [-50, -2.6, -Math.PI / 2], [-74, 2.6, Math.PI / 2], [-96, -2.6, -Math.PI / 2], [-132, 2.6, Math.PI / 2], [-160, -2.6, -Math.PI / 2], [-190, 2.6, Math.PI / 2],
-  [-30, 30, 0], [-30, 24, 0], [30, -26, Math.PI], [30, 28, Math.PI], [-24, -31, Math.PI / 2], [24, 31, -Math.PI / 2],
+  [-33.6, 6, 0], [33.6, -6, Math.PI], [-6, -33.6, Math.PI / 2], [6, 33.6, -Math.PI / 2],
   [-40, THIRD_Z + 2.6, Math.PI / 2], [30, THIRD_Z - 2.6, -Math.PI / 2], [-90, THIRD_Z + 2.6, Math.PI / 2], [70, THIRD_Z + 2.6, Math.PI / 2],
   [40, FRONT_Z + 2.2, Math.PI / 2], [-40, FRONT_Z - 2.2, -Math.PI / 2], [80, -218.4, -Math.PI / 2], [-70, -213.6, Math.PI / 2],
   [60, -342.2, -Math.PI / 2], [120, -337.8, Math.PI / 2],
@@ -354,10 +354,31 @@ const props: SiteProp[] = [
     },
   },
   {
+    // with the courthouse gone the square is planted: four lawns with shade trees, paths between them to the monument
+    id: 'square-green',
+    since: 1874,
+    build(b) {
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          b.box(19, 0.14, 19, tint(P.grass, 0.02), { at: [sx * 19.5, 0.02, sz * 19.5], jitter: false });
+          b.box(19.6, 0.1, 19.6, P.granite, { at: [sx * 19.5, 0, sz * 19.5], jitter: false });
+          b.tree(b.range(10, 13), { at: [sx * 23, 0.1, sz * 23] });
+          b.tree(b.range(8, 11), { at: [sx * 15, 0.1, sz * 24.5] });
+          // a bench facing the monument
+          b.group({ at: [sx * 11.2, 0.16, sz * 11.2], rotY: Math.atan2(-sx, -sz) }, () => {
+            b.box(1.8, 0.08, 0.5, P.oak, { at: [0, 0.4, 0] });
+            b.box(1.8, 0.5, 0.06, P.oak, { at: [0, 0.45, -0.26] });
+            for (const s of [-0.8, 0.8]) b.box(0.08, 0.4, 0.5, P.castIron, { at: [s, 0, 0] });
+          });
+        }
+      }
+    },
+  },
+  {
     id: 'flagpole',
     since: 1777,
     build(b) {
-      b.group({ at: [-22, 0, 24] }, () => {
+      b.group({ at: [-7, 0, 9] }, () => {
         b.cyl(0.09, 13, P.white, { segs: 6, rTop: 0.05 });
         b.sphere(0.14, P.gold, { at: [0, 13, 0], segs: 6 });
         b.box(2.6, 1.5, 0.04, 0xb5403a, { at: [1.35, 11.3, 0], jitter: false });

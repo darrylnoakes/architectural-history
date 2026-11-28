@@ -1,12 +1,12 @@
 import type { Lineage } from '@ah/kit';
 import { renewedBy } from '../../ends';
-import { logChurch } from './01-log-church';
-import { meetingHouse } from './02-meeting-house';
-import { steepledChurch } from './03-steepled-church';
-import { gothicRevivalChurch } from './04-gothic-revival-church';
-import { onionDomedChurch } from './05-onion-domed-church';
-import { modernSynagogue } from './06-modern-synagogue';
-import { megachurch } from './07-mc-2571';
+import { logChurch } from './_p18133/01-log-church';
+import { meetingHouse } from './_p18133/02-meeting-house';
+import { steepledChurch } from './_p18133/03-steepled-church';
+import { gothicRevivalChurch } from './_p18133/04-gothic-revival-church';
+import { onionDomedChurch } from './_p18133/05-onion-domed-church';
+import { modernSynagogue } from './_p18133/06-modern-synagogue';
+import { megachurch } from './_p18133/07-megachurch';
 
 /*
  * Not one church growing but seven congregations, each building in its own manner on its own lot.

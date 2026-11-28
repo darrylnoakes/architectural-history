@@ -31,7 +31,7 @@ export const publicLibrary: BuildingDef = {
     {
       label: 'Temple front',
       note: 'Four Ionic columns and a pediment over the door, with PUBLIC LIBRARY cut in the frieze: learning dressed as a Greek temple.',
-      at: [0, H + 1.4, COL_Z + 0.6],
+      at: [0, H + 1.0, COL_Z + 1.25],
     },
     {
       label: 'Flight of steps',
@@ -130,7 +130,7 @@ export const publicLibrary: BuildingDef = {
     b.sym((s) => b.box(0.9, H - 1.5 - BASE, 0.9, stone, { at: [s * (PX - 0.45), BASE, PZF + 0.35] })); // antae
     b.box(PX * 2 + 0.3, 1.5, pd + 0.4, stone, { at: [0, H - 1.5, PZF + pd / 2 - 0.1] });
     b.box(PX * 2 + 0.6, 0.3, pd + 0.7, stoneDk, { at: [0, H - 0.3, PZF + pd / 2 - 0.05] });
-    letters(b, 'PUBLIC LIBRARY', 0.66, mix(stone, P.black, 0.5), { at: [0, H - 1.15, COL_Z + 0.75], depth: 0.05 });
+    letters(b, 'PUBLIC LIBRARY', 0.66, mix(stone, P.black, 0.5), { at: [0, H - 1.15, COL_Z + 0.99], depth: 0.05 });
     b.gable(PX * 2 + 0.6, pd + 3.0, 2.0, roof, { at: [0, H, PZF + pd / 2 - 1.4], ridge: 'z', overhang: 0.2, wall: stone });
     b.extrude([[-PX - 0.3, 0], [PX + 0.3, 0], [0, 2.05]], 0.4, stone, { at: [0, H, COL_Z + 0.85] }); // the pediment face
     b.sym((s) => b.beam([s * (PX + 0.5), H + 0.1, COL_Z + 1.0], [0, H + 2.25, COL_Z + 1.0], 0.5, 0.3, stoneDk)); // raking cornice
