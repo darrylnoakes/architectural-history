@@ -58,6 +58,11 @@ the named features up close on foot.
   a plot near one, run `npx tsx tools/prop-clearance.ts <region>` from `apps/town`: it lists every
   place where a solid site prop and a plot's building share ground in the same years. Only the
   joins that are meant (a gate plot's own wall stubs) should be left.
+- Nor may two plots' buildings stand on the same ground in the same years, or a building on a
+  street. After laying out or moving plots, or changing a model's footprint, run
+  `npx tsx tools/plot-clearance.ts <region>` from `apps/town`: it lists every pair of plots whose
+  buildings share ground while both stand, and every building that reaches onto a carriageway.
+  Bridges cross their roads' ends and are listed too; nothing else should be.
 - A small dated alteration that does not make a new building (a drawbridge replaced by a fixed
   bridge, a road surfaced with asphalt, lettering removed) is a revision, not a stage: list
   `revisions: [{ year, note }]` on the definition and ask `b.since(year)` in `build`. The card keeps

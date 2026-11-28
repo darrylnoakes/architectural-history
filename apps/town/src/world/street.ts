@@ -50,7 +50,8 @@ export class Street implements Walkable {
       }
       builts.push(b);
       const s = b.bounds.isEmpty() ? pw * 0.6 : b.bounds.max.x - b.bounds.min.x;
-      widths.push(Math.max(10, Math.min(pw + 4, s)));
+      // (a stage on a larger plot of its own takes the room it needs)
+      widths.push(Math.max(10, s > pw + 4 && s <= pw * 3 ? s : Math.min(pw + 4, s)));
     }
     const total = widths.reduce((a, w) => a + w + gap, -gap);
     let x = -total / 2;

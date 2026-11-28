@@ -32,6 +32,9 @@ importers:
       '@ah/kit':
         specifier: workspace:*
         version: link:../../packages/kit
+      '@ah/usa':
+        specifier: workspace:*
+        version: link:../../packages/region-usa
       '@fontsource-variable/fraunces':
         specifier: ^5.2.0
         version: 5.3.0
@@ -153,6 +156,22 @@ importers:
         version: 5.9.3
 
   packages/region-italy:
+    dependencies:
+      '@ah/kit':
+        specifier: workspace:*
+        version: link:../kit
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/region-usa:
     dependencies:
       '@ah/kit':
         specifier: workspace:*

@@ -85,7 +85,8 @@ export type BuildingKind =
   | 'defence'
   | 'transport'
   | 'castle'
-  | 'monastery';
+  | 'monastery'
+  | 'office';
 
 export const KINDS: Record<BuildingKind, { label: string; blurb: string }> = {
   home: { label: 'Family home', blurb: 'The house of an ordinary, middling household' },
@@ -103,6 +104,7 @@ export const KINDS: Record<BuildingKind, { label: string; blurb: string }> = {
   transport: { label: 'Station', blurb: 'Where the railway and its successors arrive' },
   castle: { label: 'Castle and château', blurb: 'The lord’s stronghold, and the country house it turned into' },
   monastery: { label: 'Abbey', blurb: 'A religious community and its buildings' },
+  office: { label: 'Bank and office', blurb: 'Where money is kept and business is done' },
 };
 
 export interface Lineage {

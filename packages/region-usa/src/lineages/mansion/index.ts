@@ -1,0 +1,24 @@
+import type { Lineage } from '@ah/kit';
+import { dispossession } from '../../ends';
+import { longhouse } from './01-longhouse';
+import { georgianMansion } from './02-georgian-mansion';
+import { federalMansion } from './03-federal-mansion';
+import { greekRevivalMansion } from './04-greek-revival-mansion';
+import { italianateVilla } from './05-italianate-villa';
+
+const lineage: Lineage = {
+  id: 'mansion',
+  name: 'The Mansion',
+  kind: 'elite',
+  role: 'The largest household in the place, where each new fashion arrives first.',
+  plotSize: [26, 28],
+  stages: [
+    { from: 1000, builtUntil: 1730, end: dispossession, def: longhouse },
+    { from: 1768, builtUntil: 1790, def: georgianMansion },
+    { from: 1803, builtUntil: 1825, def: federalMansion },
+    { from: 1836, builtUntil: 1855, def: greekRevivalMansion },
+    { from: 1861, builtUntil: 1880, def: italianateVilla },
+  ],
+};
+
+export default lineage;
