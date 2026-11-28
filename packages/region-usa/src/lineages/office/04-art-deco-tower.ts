@@ -77,7 +77,7 @@ export const artDecoTower: BuildingDef = {
     { label: 'Limestone reliefs', note: 'Carved panels round the entrance, after the cubist reliefs Alexander Archipenko made for the PPL Building: wheels, waves and fish standing for water power.', at: [3.9, 6.6, H + 0.4] },
   ],
   modelledOn:
-    'The PPL Building, Allentown (Helmle, Corbett and Harrison, 1926 to 1928), 98 m and 23 storeys with reliefs by Alexander Archipenko, often lit at night; its silhouette is simplified here into a notched shaft and three setback stages, the reliefs are suggested only, and the plan is generic',
+    'The PPL Building, Allentown (Helmle, Corbett and Harrison, 1926 to 1928), 98 m tall and 23 or 24 storeys (sources count them differently), with reliefs by Alexander Archipenko, often lit at night; its silhouette is simplified here into a notched shaft and three setback stages, the reliefs are suggested only, and the plan is generic',
   influences: ['art-deco', 'skyscraper', 'wide-flange-beam'],
   build(b) {
     const S = new Soup(b);

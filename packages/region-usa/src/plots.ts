@@ -97,7 +97,8 @@ export const plots: Plot[] = [
   // ================================================================ banks and offices
   { id: 'bank-2', lineage: 'office', x: -85, z: 18.5, rotY: N, seed: 41, since: 1834, lag: 0.5, keep: 'victorian-bank' },
   { id: 'office-3', lineage: 'office', x: 170, z: 18.5, rotY: N, seed: 42, since: 1903, keep: 'tall-office-building' },
-  { id: 'corporate-tower', lineage: 'office', x: -290, z: -60, rotY: S, seed: 43, since: 1972, keep: 'corporate-tower' },
+  // (brought down in 2019: the stage's own `end` clears the plot)
+  { id: 'corporate-tower', lineage: 'office', x: -290, z: -60, rotY: S, seed: 43, since: 1972, skip: ['glass-office'] },
   { id: 'glass-office', lineage: 'office', x: -185, z: -18.5, rotY: S, seed: 44, since: 2015 },
 
   // ================================================================ mansions
@@ -120,7 +121,8 @@ export const plots: Plot[] = [
   { id: 'corner-saloon', lineage: 'tavern', x: 17.5, z: 146.5, rotY: S, seed: 57, since: 1895, skip: ['diner', 'motel', 'hamburger-stand'] },
   { id: 'diner', lineage: 'tavern', x: 283, z: -17.5, rotY: S, seed: 58, since: 1941, keep: 'diner' },
   { id: 'motel', lineage: 'tavern', x: 250, z: 22.5, rotY: N, seed: 59, since: 1956, keep: 'motel' },
-  { id: 'hamburger-stand', lineage: 'tavern', x: 312, z: -17.5, rotY: S, seed: 60, since: 1962, keep: 'hamburger-stand' },
+  // (pulled down in 1984, like nearly all of its kind: the stage's own `end` clears the plot)
+  { id: 'hamburger-stand', lineage: 'tavern', x: 312, z: -17.5, rotY: S, seed: 60, since: 1962, skip: ['brewpub'] },
 
   // ================================================================ leisure and learning
   { id: 'schoolhouse', lineage: 'culture', x: -64, z: -131.5, rotY: S, seed: 61, since: 1810, hero: true, keep: 'eight-square-school' },
@@ -134,7 +136,7 @@ export const plots: Plot[] = [
 
   // ================================================================ the railroad, the road and the air
   { id: 'depot', lineage: 'depot', x: 40, z: 190.5, rotY: N, seed: 69, since: 1855, hero: true, keep: 'victorian-station' },
-  { id: 'gas-station', lineage: 'depot', x: 245, z: -17.5, rotY: S, seed: 70, since: 1934, keep: 'gas-station' },
+  { id: 'gas-station', lineage: 'depot', x: 245, z: -17.5, rotY: S, seed: 70, since: 1937, keep: 'gas-station' },
   { id: 'airport-terminal', lineage: 'depot', x: 440, z: -195, rotY: S, seed: 71, since: 1950 },
 
   // ================================================================ shopping moves out

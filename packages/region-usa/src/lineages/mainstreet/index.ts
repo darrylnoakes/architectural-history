@@ -5,13 +5,15 @@ import { generalStore } from './03-general-store';
 import { castIronBlock1868 } from './04-cast-iron-block';
 import { marketHall } from './05-market-hall';
 import { departmentStore } from './06-department-store';
+import { shoppingCenter } from './07-shopping-center';
+import { shoppingMall } from './08-shopping-mall';
 import { mainStreetToday } from './09-main-street-today';
 
 const lineage: Lineage = {
   id: 'mainstreet',
   name: 'Main Street',
   kind: 'market',
-  role: 'Where the town buys and sells: a trading post, a market house, the store, the department store, and then the shopping center out by the highway.',
+  role: 'Where the town buys and sells: a trading post, a market house in the street, the store and the department store, then the shopping center and the mall out by the highway, and back to a restored Main Street.',
   plotSize: [30, 24],
   stages: [
     {
@@ -28,8 +30,13 @@ const lineage: Lineage = {
     { from: 1755, def: marketHouse },
     { from: 1800, def: generalStore },
     { from: 1868, def: castIronBlock1868 },
-    { from: 1889, def: marketHall },
-    { from: 1904, def: departmentStore },
+    // indoor market houses went up in Pennsylvania towns from the 1880s until about the First World War
+    { from: 1889, builtUntil: 1915, def: marketHall },
+    { from: 1904, builtUntil: 1930, def: departmentStore },
+    { from: 1957, def: shoppingCenter },
+    // the last enclosed malls in the country were opened in the middle 2000s
+    { from: 1976, builtUntil: 2006, def: shoppingMall },
+    // the same building as the block of 1868, restored (shares its geometry, see shared.ts)
     { from: 2014, def: mainStreetToday },
   ],
 };

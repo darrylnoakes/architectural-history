@@ -37,7 +37,7 @@ function domeOn(b: Builder, x: number, y: number, z: number, r: number, h: numbe
 export const onionDomedChurch: BuildingDef = {
   id: 'onion-domed-church',
   name: 'Greek Catholic church',
-  style: 'Carpatho-Rusyn Byzantine Revival',
+  style: 'Byzantine Revival, Carpatho-Rusyn',
   date: '1906',
   summary:
     'From the 1880s the steel works and the mines drew tens of thousands of workers from the Carpathian mountains of Austria-Hungary: Rusyns, Slovaks and Ukrainians who worshipped in the Byzantine rite. ' +

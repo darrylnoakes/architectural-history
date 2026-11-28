@@ -1,9 +1,9 @@
 import { P, linspace, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
 import { cresting, frustum, ground, horse, railing, sash, wheel } from './shared';
 
-const X0 = -11.6;
+const X0 = -11.1;
 const X1 = 6.4; // beyond it, the carriage drive where the omnibus waits
-const ZF = 8.8; // front wall
+const ZF = 8.2; // front wall
 const ZB = -1.6;
 const PL = 0.7; // raised basement
 const G = 4.2; // lobby, dining room and sample rooms
@@ -175,7 +175,7 @@ export const railroadHotel: BuildingDef = {
     // ---------------- the kitchen and dining wing behind
     const KX0 = -9.0;
     const KX1 = -1.0;
-    const KZ0 = -11.4;
+    const KZ0 = -11.2;
     const kw = KX1 - KX0;
     const kd = ZB - KZ0;
     const kx = (KX0 + KX1) / 2;

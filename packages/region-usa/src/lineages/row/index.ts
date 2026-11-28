@@ -7,6 +7,8 @@ import { rowHouses } from './04-row-houses';
 import { warHousing } from './05-war-housing';
 import { publicHousing } from './06-public-housing';
 import { trailerCourt } from './07-trailer-court';
+import { gardenApartments } from './08-garden-apartments';
+import { fiveOverOne } from './09-five-over-one';
 
 const lineage: Lineage = {
   id: 'row',
@@ -22,6 +24,8 @@ const lineage: Lineage = {
     { from: 1918, builtUntil: 1920, def: warHousing },
     { from: 1939, builtUntil: 1950, def: publicHousing },
     { from: 1955, builtUntil: 1970, def: trailerCourt },
+    { from: 1972, builtUntil: 1985, def: gardenApartments },
+    { from: 2019, def: fiveOverOne },
   ],
 };
 

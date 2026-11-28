@@ -89,15 +89,15 @@ export const warHousing: BuildingDef = {
   summary:
     'In 1918 the steel works was making guns and shells for the war, and there was nowhere left for new workers to live. For the first time the federal government built houses itself, through the United States Housing Corporation, and its architects borrowed the planning of the English garden suburb. ' +
     'Instead of a straight row on a grid, short rows and pairs are grouped round a green, the end houses brought forward under gables, with gardens, trees and paths. ' +
-    'The houses are in a plain Colonial Revival manner, brick or stucco with slate roofs, small-paned sash windows and shutters, and every one has a bathroom, running water and electric light. The war ended before most such projects were finished, and the government sold off what it had built.',
+    'The houses are in a plain Colonial Revival manner, brick or stucco with slate roofs, small-paned sash windows and shutters, and each was built with a bathroom, running water and electric light. The war ended before most such projects were finished, and the government sold off what it had built.',
   materials: ['brick', 'stucco', 'slate', 'painted wood sashes and shutters', 'concrete paths'],
   modelledOn: 'Pembroke Village, Bethlehem (begun 1918 by the United States Housing Corporation; architect Milton B. Medary, landscape architect Thomas W. Sears), in general terms; also Yorkship Village, Camden',
   lookFor: [
     { label: 'Houses round a green', note: 'The rows face a shared lawn rather than the street, as in the English garden suburbs the planners admired.', at: [0, 0.4, 2.5] },
     { label: 'Cross gables', note: 'The end houses of the row step forward under gables of their own, breaking the long front into a picturesque group.', at: [-7.2, EAVE + 1.4, -1.0] },
     { label: 'Small-paned sashes', note: 'Six-over-six and eight-over-eight windows with shutters: the Colonial Revival look, modest and reassuring.', at: [-2.4, PL + G1 + 1.3, -1.6] },
-    { label: 'Slate roof', note: 'Slate from the quarries of the county gave the government houses a lasting roof.', at: [3.0, EAVE + 1.6, -4.7] },
-    { label: 'Stucco pair', note: 'Pairs of houses in pale stucco flank the entrance to the green, like lodges.', at: [-7.5, 2.5, 4.0] },
+    { label: 'Slate roof', note: 'Slate from the quarries of the county gave the government houses a lasting roof.', at: [3.0, EAVE + 2.65, -4.7] },
+    { label: 'Stucco pair', note: 'Pairs of houses in pale stucco flank the entrance to the green, like lodges.', at: [-7.0, 2.5, 4.0] },
   ],
   influences: ['garden-suburb'],
   build(b) {

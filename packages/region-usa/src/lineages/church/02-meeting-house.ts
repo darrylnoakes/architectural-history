@@ -29,7 +29,7 @@ export const meetingHouse: BuildingDef = {
   summary:
     'Quakers worship in silence until someone is moved to speak, with no minister, no altar and no music, and they held that a building should be plain and useful and nothing more: no steeple, no cross, no coloured glass. ' +
     'This one is a two-storey box of local stone with galleries inside, built like a large farmhouse, down to the pent eave and door hoods of Pennsylvania houses. ' +
-    'It is doubled: two equal rooms side by side, each with its own doors, so that men and women could hold their business meetings apart behind a sliding partition and open it up for worship. ' +
+    'It is doubled: two equal rooms side by side, each with its own doors, so that men and women could hold their business meetings apart behind a movable partition and open it up for worship. ' +
     'Outside are sheds where the horses waited and a burial ground of low stones, all alike.',
   materials: ['fieldstone', 'split cedar shingles', 'painted timber'],
   modelledOn:
@@ -38,7 +38,7 @@ export const meetingHouse: BuildingDef = {
     { label: 'Two front doors', note: 'One for each half of the doubled plan: men and women sat apart, and met separately to do business.', at: [DOOR_X[0], 2.4, FZ + 0.3] },
     { label: 'No steeple, no cross', note: 'Quakers called a church building a meeting house, and refused anything that set it apart from ordinary buildings.', at: [0, H + RISE + 0.6, ZC] },
     { label: 'Pent eave', note: 'A little roof across the front between the storeys, borrowed from Pennsylvania farmhouses, that throws rain off the wall and the doors.', at: [BAYS[3], PENT_Y + 0.5, FZ + 0.9] },
-    { label: 'Horse sheds', note: 'Families came to meeting from farms miles away, and their horses and carriages waited here out of the weather.', at: [-4, 2.6, -14.6] },
+    { label: 'Horse sheds', note: 'Families came to meeting from farms miles away, and their horses and carriages waited here out of the weather.', at: [-4, 2.9, -13.9] },
     { label: 'Burial ground', note: 'Low plain stones all of one size, for Friends held that all are equal in death; many early graves were left unmarked.', at: [5.5, 0.8, -8.5] },
   ],
   build(b) {

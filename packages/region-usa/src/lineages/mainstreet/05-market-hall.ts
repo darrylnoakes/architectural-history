@@ -80,7 +80,7 @@ export const marketHall: BuildingDef = {
       if (open && s > 0) continue;
       const xe = s * (HX + 0.3);
       slab(b, [[xe, ye, zf], [xe, ye, zb], [0, yr, ZR], [0, yr, zf]], 0.2, slate);
-      for (const t of [0.22, 0.44, 0.66]) b.beam([xe * (1 - t), ye + (yr - ye) * t + 0.02, zf], [xe * (1 - t), ye + (yr - ye) * t + 0.02, zb + (ZR - zb) * t], 0.06, 0.04, tint(slate, -0.08));
+      for (const t of [0.33, 0.66]) b.beam([xe * (1 - t), ye + (yr - ye) * t + 0.02, zf], [xe * (1 - t), ye + (yr - ye) * t + 0.02, zb + (ZR - zb) * t], 0.06, 0.04, tint(slate, -0.08));
       // three dormers on each slope
       for (const z of [4.4, 0.0, -4.4]) {
         const xf = s * 8.4;
@@ -112,7 +112,6 @@ export const marketHall: BuildingDef = {
         ['+z', tx, tz + TW / 2],
         [s > 0 ? '+x' : '-x', tx + (s * TW) / 2, tz],
         ['-z', tx, tz - TW / 2],
-        [s > 0 ? '-x' : '+x', tx - (s * TW) / 2, tz],
       ];
       for (const [f, fx, fz] of faces) {
         const along = f === '+z' || f === '-z';

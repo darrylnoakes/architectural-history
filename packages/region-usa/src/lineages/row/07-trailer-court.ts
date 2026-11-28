@@ -94,7 +94,6 @@ export const trailerCourt: BuildingDef = {
     { label: 'Gas bottles', note: 'Bottled gas for cooking and heating, fixed on the tow bar at the front.', at: [8.7, 1.6, Z1 + 0.5] },
     { label: 'Mailboxes and sign', note: 'A row of mailboxes at the entrance and a sign for passing drivers.', at: [-4.5, 1.5, 6.9] },
   ],
-  influences: ['roadside'],
   build(b) {
     const hero = b.variant === 0;
     const colours = [mix(P.copperGreen, P.cladBlue, 0.25), P.pinkWash, P.cladYellow, mix(P.cladBlue, P.white, 0.35), P.cladGreen, P.cladRed];

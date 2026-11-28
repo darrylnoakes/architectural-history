@@ -71,9 +71,9 @@ export const gasStation: BuildingDef = {
 
     // ------------------------------------------------ the lot: a concrete apron, grass at the back and the corner
     b.box(40, 0.04, 24, P.grass, { at: [0, 0, 0], jitter: false });
-    b.box(34, 0.06, 21, P.concrete, { at: [3, 0, 1.5], jitter: false });
-    for (const x of [-10, 0, 10]) b.box(0.06, 0.005, 21, tint(P.concrete, -0.08), { at: [x, 0.06, 1.5], jitter: false });
-    b.box(34, 0.12, 0.3, P.concreteWhite, { at: [3, 0, 11.85], jitter: false }); // the kerb, with gaps for the drives
+    b.box(30, 0.06, 21, P.concrete, { at: [3, 0, 1.5], jitter: false });
+    for (const x of [-6, 4, 13]) b.box(0.06, 0.005, 21, tint(P.concrete, -0.08), { at: [x, 0.06, 1.5], jitter: false });
+    b.box(30, 0.12, 0.3, P.concreteWhite, { at: [3, 0, 11.75], jitter: false }); // the kerb, with gaps for the drives
     b.tree(6.5, { kind: 'round', at: [-17, 0, -9] });
     b.tree(5.0, { kind: 'round', at: [17.5, 0, -10.5] });
 
@@ -164,7 +164,7 @@ export const gasStation: BuildingDef = {
     }
     b.box(3.0, 0.5, 0.18, white, { at: [sx, 5.6, sz] });
     b.box(2.6, 0.2, 0.22, green, { at: [sx, 5.75, sz] });
-    for (const x of [-4, 9, 17]) {
+    for (const x of [-11, 17]) {
       b.cyl(0.07, 5.0, P.steel, { at: [x, 0, 11.2], segs: 6 });
       b.box(0.3, 0.15, 0.8, P.white, { at: [x, 5.0, 10.9] });
     }

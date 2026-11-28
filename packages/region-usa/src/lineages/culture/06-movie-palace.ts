@@ -10,7 +10,7 @@ const FH = 15.5; // height of the front block to its eaves
 const AX = 16.0; // half width of the auditorium
 const ZP = -10.0; // proscenium wall
 const AH = 18.0; // height of the auditorium walls
-const ZB = -17.5; // back of the stage house
+const ZB = -16.8; // back of the stage house
 const SX = 14.0;
 const SH = 23.0;
 const BAL_Y = 6.4; // underside of the balcony
@@ -28,7 +28,6 @@ export const moviePalace: BuildingDef = {
   modelledOn:
     'The State Theatre, Northampton Street, Easton: a vaudeville house of 1910 rebuilt in 1925 to 1927 by the Philadelphia architect William H. Lee with a larger auditorium and balcony and interiors after Old Spain and the Palazzo Davanzati in Florence; it reopened as the State in 1926 or 1927 (sources differ). ' +
     'The narrow street front leading to a wide auditorium behind, the vertical sign and the Spanish and Florentine dress follow it; the State in fact kept the granite front of an 1873 bank, and the cream terracotta front here is generic.',
-  influences: ['art-deco'],
   lookFor: [
     {
       label: 'Vertical sign',
@@ -196,7 +195,6 @@ export const moviePalace: BuildingDef = {
       b.box(0.1, 5.0, 0.12, gold, { at: [x, 6.8, ZF + 0.16], jitter: false });
       b.box(2.6, 0.5, 0.6, creamDk, { at: [x, 6.4, ZF + 0.3] }); // balconette
     }
-    b.panel(3.2, 1.6, tint(P.cladBlue, 0.1), { at: [0, FH - 5.6, ZF], shape: 'circle', depth: 0.1 }); // a tiled medallion
     // the side and back walls of the front block above the auditorium roof
     b.sym((s) => {
       for (const z of [ZL + 1.5, ZF - 1.5]) b.window(1.2, 1.8, { at: [s * FX, 10.5, z], facing: s > 0 ? '+x' : '-x', frame: creamDk });
@@ -220,11 +218,11 @@ export const moviePalace: BuildingDef = {
       b.cyl(1.1, 0.25, tint(P.bronze, 0.05), { at: [0, 2.4, 0], segs: 8 });
       b.dome(1.0, gold, { at: [0, 2.65, 0], squash: 0.6, segs: 8 });
     });
-    b.box(FX * 2 + 3.0, 0.08, 3.0, tint(P.paving, -0.03), { at: [0, 0, ZF + 1.5], jitter: false }); // the sidewalk
+    b.box(FX * 2 + 3.0, 0.08, 2.6, tint(P.paving, -0.03), { at: [0, 0, ZF + 1.3], jitter: false }); // the sidewalk
 
     // ------------------------------------------------ the marquee
     const mz0 = ZF;
-    const mz1 = ZF + 2.8;
+    const mz1 = ZF + 2.5;
     const mw = 15.0;
     const my = 4.5;
     const mh = 1.5;

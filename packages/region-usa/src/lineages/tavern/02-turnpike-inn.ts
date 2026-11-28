@@ -60,7 +60,7 @@ export const turnpikeInn: BuildingDef = {
   style: 'Federal',
   date: 'c. 1815',
   summary:
-    'Turnpike companies built hard-surfaced toll roads across Pennsylvania after 1792, and the produce of the valley went to Philadelphia in Conestoga wagons, often six horses to a team. Every few miles a wagon stand fed the drivers and stabled their horses; drovers and stagecoaches stopped too. ' +
+    'After the Philadelphia and Lancaster Turnpike (begun 1792), private companies built hard-surfaced toll roads across Pennsylvania, and the produce of the valley went to Philadelphia in Conestoga wagons, often six horses to a team. Every few miles a wagon stand fed the drivers and stabled their horses; drovers and stagecoaches stopped too. ' +
     'This one is a long red-brick inn in the plain Federal manner, its bricks laid in Flemish bond, with six-over-six sash windows, chimneys paired in the gable ends and a porch of two storeys across the whole front. ' +
     'Behind it is the business end: a wagon yard big enough to turn a team, a pump and trough, and a stable for dozens of horses. Upstairs, one end of the house is a ballroom, used for dances, militia dinners and meetings.',
   materials: ['red brick in Flemish bond', 'limestone', 'painted pine', 'wood shingles'],
@@ -169,9 +169,9 @@ export const turnpikeInn: BuildingDef = {
     b.collider(0.4, 0.4, { at: [9.6, 0, 10.6] });
 
     // ---------------- the stable: stone below, barn-red boards and a hayloft above
-    const SX0 = -11.8;
+    const SX0 = -11.4;
     const SX1 = 3.6;
-    const SZ0 = -11.8;
+    const SZ0 = -11.4;
     const SZ1 = -5.6;
     const sw = SX1 - SX0;
     const sd = SZ1 - SZ0;

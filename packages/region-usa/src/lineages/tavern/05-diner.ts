@@ -40,12 +40,14 @@ export const diner: BuildingDef = {
     'By 1941 the makers sold the look of the streamlined trains: rounded ends, sides of fluted stainless steel banded with coloured porcelain enamel, a long strip of windows over the booths, a vestibule of glass block and a neon sign on the roof. ' +
     'Inside are a counter with stools, a row of booths and the grill in full view; the kitchen is in a plain block built on behind. It stands alone on the highway out of town, open all night for drivers and the shift workers of the mills.',
   materials: ['stainless steel', 'porcelain enamel', 'glass block', 'concrete', 'neon'],
+  modelledOn:
+    'The streamlined stainless-steel diners built around 1940 by the Jerry O’Mahony Diner Company of Elizabeth and the Kullman Dining Car Company of Newark, New Jersey: a generic example, not a copy of any one diner.',
   lookFor: [
     { label: 'Rounded ends', note: 'The ends curve like the observation car of a streamlined train: speed and modernity in a building that never moves again.', at: [-L / 2 - 0.1, 2.3, ZC] },
     { label: 'Enamel bands', note: 'Stripes of coloured porcelain enamel on stainless steel: easy to wipe clean and bright from the road.', at: [3.5, 1.3, ZF + 0.12] },
     { label: 'Glass block vestibule', note: 'The entrance porch of glass blocks keeps the draught out and glows when the lights are on.', at: [-1.1, 2.0, ZF + 1.0] },
     { label: 'Roof sign', note: 'A neon sign on the roof, to be read from a car a long way off at night.', at: [3.4, EV + 2.4, ZC + 0.2] },
-    { label: 'Kitchen block', note: 'The kitchen in a plain block built on site behind the factory-made dining car.', at: [3.2, 2.4, ZC - Wd / 2 - 2.0] },
+    { label: 'Kitchen block', note: 'The kitchen in a plain block built on site behind the factory-made dining car.', at: [6.7, 2.2, ZC - Wd / 2 - 2.4] },
   ],
   influences: ['roadside', 'art-deco'],
   build(b) {

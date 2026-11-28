@@ -213,15 +213,15 @@ export const threeSistersGarden: BuildingDef = {
 
     // the woods round the clearing: oak, chestnut and hemlock
     const trees: [number, number, 'round' | 'conifer', number][] = [
-      [-13.6, -12.4, 'round', 8.5],
-      [-8.4, -12.6, 'conifer', 10],
-      [-3.4, -12.4, 'round', 8.5],
-      [1.8, -12.6, 'round', 8],
-      [6.6, -12.3, 'conifer', 10.5],
-      [11.8, -12.0, 'round', 8.5],
-      [14.6, -7.6, 'conifer', 9.5],
-      [-15.2, -6.8, 'conifer', 9.5],
-      [-14.6, 6.0, 'round', 8],
+      [-13.4, -11.8, 'round', 8],
+      [-8.4, -12.2, 'conifer', 9.5],
+      [-3.4, -11.8, 'round', 8],
+      [1.8, -11.8, 'round', 8],
+      [6.6, -12.0, 'conifer', 9.5],
+      [11.8, -11.8, 'round', 8],
+      [14.2, -7.6, 'conifer', 9],
+      [-14.4, -6.8, 'conifer', 9],
+      [-13.8, 6.0, 'round', 7.5],
     ];
     for (const [x, z, kind, h] of trees) {
       const hh = h + b.range(-1, 1);

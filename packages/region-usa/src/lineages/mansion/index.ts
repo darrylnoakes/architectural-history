@@ -6,6 +6,9 @@ import { federalMansion } from './03-federal-mansion';
 import { greekRevivalMansion } from './04-greek-revival-mansion';
 import { italianateVilla } from './05-italianate-villa';
 import { beauxArtsMansion } from './06-beaux-arts-mansion';
+import { colonialRevivalMansion } from './07-colonial-revival-mansion';
+import { organicHouse } from './08-organic-house';
+import { postmodernHouse } from './09-postmodern-house';
 
 const lineage: Lineage = {
   id: 'mansion',
@@ -20,6 +23,9 @@ const lineage: Lineage = {
     { from: 1836, builtUntil: 1855, def: greekRevivalMansion },
     { from: 1861, builtUntil: 1880, def: italianateVilla },
     { from: 1897, builtUntil: 1912, def: beauxArtsMansion },
+    { from: 1914, builtUntil: 1930, def: colonialRevivalMansion },
+    { from: 1937, builtUntil: 1958, def: organicHouse },
+    { from: 1964, builtUntil: 1990, def: postmodernHouse },
   ],
 };
 

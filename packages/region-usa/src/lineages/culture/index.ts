@@ -4,6 +4,9 @@ import { oldMain } from './02-old-main';
 import { operaHouse } from './03-opera-house';
 import { publicLibrary } from './04-public-library';
 import { ballpark } from './05-ballpark';
+import { moviePalace } from './06-movie-palace';
+import { driveIn } from './07-drive-in';
+import { arena } from './08-arena';
 
 const lineage: Lineage = {
   id: 'culture',
@@ -19,6 +22,11 @@ const lineage: Lineage = {
     // Carnegie made his last library grants in 1917, and most of his libraries were built by about 1920
     { from: 1904, builtUntil: 1917, def: publicLibrary },
     { from: 1909, def: ballpark },
+    // the movie palaces went up between the war and the Depression; after 1930 almost none were begun
+    { from: 1927, builtUntil: 1931, def: moviePalace },
+    // the boom in drive-ins ran from the end of the war to the late 1950s; few were opened after the early 1960s
+    { from: 1948, builtUntil: 1962, def: driveIn },
+    { from: 2014, def: arena },
   ],
 };
 

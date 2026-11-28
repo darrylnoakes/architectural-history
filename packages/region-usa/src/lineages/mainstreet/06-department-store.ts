@@ -19,7 +19,7 @@ const bx = (i: number) => -HX + BAY / 2 + i * BAY;
 function rail(b: Builder, x0: number, z0: number, x1: number, z1: number, y: number, color: number): void {
   b.beam([x0, y + 1.0, z0], [x1, y + 1.0, z1], 0.07, 0.07, color);
   b.beam([x0, y + 0.15, z0], [x1, y + 0.15, z1], 0.05, 0.05, color);
-  const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.2));
+  const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 2.4));
   for (let i = 0; i <= n; i++) b.box(0.05, 1.0, 0.05, color, { at: [x0 + ((x1 - x0) * i) / n, y, z0 + ((z1 - z0) * i) / n], jitter: false });
 }
 
@@ -59,6 +59,7 @@ export const departmentStore: BuildingDef = {
     const well: [number, number][] = [[-WX, WZ0], [WX, WZ0], [WX, WZ1], [-WX, WZ1]];
     planSolid(b, outer.map(([x, z]) => [x * 0.995, z < 0 ? z * 0.995 : z - 0.08] as [number, number]), YT, party, 0, undefined, [well]);
     b.collider(2 * HX, Z1 - Z0, { at: [0, 0, (Z0 + Z1) / 2] });
+    planSolid(b, outer.map(([x, z]) => [x * 0.98, z < 0 ? z * 0.98 : z - 0.4] as [number, number]), 0.05, P.asphalt, YT, undefined, [well.map(([x, z]) => [x * 1.12, z < 0 ? z - 0.5 : z + 0.5] as [number, number])]);
 
     // ---- the street front
     const zf = Z1;
@@ -113,10 +114,10 @@ export const departmentStore: BuildingDef = {
       }
       for (const f of [3, 4]) {
         const y = LV[f] + 0.7;
-        for (const dx of [-0.8, 0.8]) b.window(1.3, 2.6, { at: [x + dx, y, zw], frame: P.cream, glass, bars: [1, 2] });
+        for (const dx of [-0.8, 0.8]) b.window(1.3, 2.6, { at: [x + dx, y, zw], frame: P.cream, glass });
         b.panel(3.0, 0.5, tint(terra, -0.06), { at: [x, LV[f] + 3.45, zw], depth: 0.06 }); // spandrel
       }
-      for (const dx of [-0.8, 0.8]) b.window(1.2, 2.5, { at: [x + dx, LV[5] + 0.6, zw], frame: P.cream, glass, shape: 'round', bars: [1, 2] });
+      for (const dx of [-0.8, 0.8]) b.window(1.2, 2.5, { at: [x + dx, LV[5] + 0.6, zw], frame: P.cream, glass, shape: 'round' });
     }
     // piers standing proud through the terracotta floors, belt courses, the cornice and parapet
     for (let i = 0; i <= 7; i++) b.box(0.7, LV[5] - LV[3], 0.25, tint(terra, 0.03), { at: [-HX + i * BAY + (i === 0 ? 0.35 : i === 7 ? -0.35 : 0), LV[3], zw + 0.12] });
@@ -126,7 +127,7 @@ export const departmentStore: BuildingDef = {
     b.box(2 * HX, 0.8, 0.35, tint(terra, -0.04), { at: [0, YT - 0.8, zf + 0.15] }); // frieze, with the name
     letters(b, 18, 0.5, tint(P.bronze, -0.1), [0, YT - 0.66, zf + 0.33], '+z', [8]);
     b.box(2 * HX + 1.6, 0.5, 1.6, terra, { at: [0, YT, zf - 0.2] });
-    for (let k = 0; k < 28; k++) b.box(0.25, 0.3, 0.9, terra, { at: [-HX + 0.5 + k * 1.0, YT - 0.3, zf + 0.25] }); // modillions
+    for (let k = 0; k < 15; k++) b.box(0.3, 0.3, 0.9, terra, { at: [-HX + 0.4 + k * 1.94, YT - 0.3, zf + 0.25] }); // modillions
     b.box(2 * HX + 0.4, 1.0, 0.4, terra, { at: [0, YT + 0.5, zf - 0.1] }); // parapet
     // flags on the parapet
     for (const x of [-9.0, 0, 9.0]) {
@@ -145,8 +146,8 @@ export const departmentStore: BuildingDef = {
       b.panel(12.0, 8.0, tint(P.barnRed, 0.05), { at: [xf, 12.5, -2.0], facing, depth: 0.03 });
       b.panel(11.0, 1.6, P.cream, { at: [xf, 18.0, -2.0], facing, depth: 0.04 });
       b.panel(11.0, 1.2, P.cream, { at: [xf, 13.2, -2.0], facing, depth: 0.04 });
-      letters(b, 12, 1.0, P.barnRed, [xf + s * 0.04, 18.3, -2.0], facing, [5]);
-      letters(b, 16, 0.6, P.doorBlack, [xf + s * 0.04, 15.6, -2.0], facing, [4, 10]);
+      letters(b, 9, 1.0, P.barnRed, [xf + s * 0.04, 18.3, -2.0], facing, [4]);
+      letters(b, 11, 0.6, P.doorBlack, [xf + s * 0.04, 13.4, -2.0], facing, [5]);
       b.box(0.5, 0.4, Z1 - Z0, lime, { at: [xf - s * 0.2, YT, (Z0 + Z1) / 2] });
     }
 
@@ -154,8 +155,7 @@ export const departmentStore: BuildingDef = {
     for (let i = 0; i < 7; i++) {
       const x = bx(i);
       for (let f = 1; f < 6; f++) {
-        b.panel(1.6, 2.3, P.cream, { at: [x, LV[f] + 0.8, Z0], facing: '-z', depth: 0.04 });
-        b.panel(1.4, 2.1, P.windowDark, { at: [x, LV[f] + 0.9, Z0], facing: '-z', depth: 0.06 });
+        b.panel(1.4, 2.2, P.windowDark, { at: [x, LV[f] + 0.85, Z0], facing: '-z', depth: 0.06 });
       }
       if (i === 1 || i === 2) b.panel(3.0, 3.4, P.doorGreen, { at: [x, 0, Z0], facing: '-z', depth: 0.08 });
       else if (i !== 5) b.panel(1.6, 2.3, P.windowDark, { at: [x, 1.2, Z0], facing: '-z', depth: 0.06 });

@@ -303,3 +303,77 @@ export function cropField(b: Builder, x0: number, x1: number, z0: number, z1: nu
   }
   soup(b, side, tint(color, -0.08));
 }
+
+/**
+ * A gambrel roof over a w (X) × d (Z) block, ridge along X: a steep lower slope rising `hLow` while
+ * stepping in `inset`, then a shallow upper slope rising `hUp` to the ridge. `at` is the wall-top
+ * centre. The gable ends are filled with `wall`. `ribs` draws standing seams every so many metres.
+ */
+export function gambrel(
+  b: Builder,
+  w: number,
+  d: number,
+  hLow: number,
+  inset: number,
+  hUp: number,
+  color: number,
+  o: { at: Vec3; overhang?: number; ends?: number; wall: number; thick?: number; ribs?: number },
+): void {
+  const [x0, y0, z0] = o.at;
+  const half = d / 2;
+  const ov = o.overhang ?? 0.35;
+  const oe = o.ends ?? 0.3;
+  const t = o.thick ?? 0.14;
+  const L = w + oe * 2;
+  b.extrude([[-half, 0], [-half + inset, hLow], [0, hLow + hUp], [half - inset, hLow], [half, 0]], w, o.wall, { at: [x0, y0, z0], rotY: Math.PI / 2 });
+  const rib = tint(color, -0.08);
+  const ribsOut: number[] = [];
+  for (const s of [1, -1]) {
+    // profile points in (z, y), from eave to ridge
+    const e: [number, number] = [s * half, 0];
+    const k: [number, number] = [s * (half - inset), hLow];
+    const r: [number, number] = [0, hLow + hUp];
+    const segs: [[number, number], [number, number], number][] = [
+      [e, k, ov],
+      [k, r, 0],
+    ];
+    for (const [p, q, ext] of segs) {
+      const dz = q[0] - p[0];
+      const dy = q[1] - p[1];
+      const len = Math.hypot(dz, dy);
+      const uz = dz / len;
+      const uy = dy / len;
+      // outward normal (away from the roof's inside)
+      const nz = s * Math.abs(uy);
+      const ny = Math.abs(uz);
+      const pa: [number, number] = [p[0] - uz * ext + nz * t * 0.5, p[1] - uy * ext + ny * t * 0.5];
+      const qb: [number, number] = [q[0] + uz * 0.08 + nz * t * 0.5, q[1] + uy * 0.08 + ny * t * 0.5];
+      b.beam([x0, y0 + pa[1], z0 + pa[0]], [x0, y0 + qb[1], z0 + qb[0]], L, t, color);
+      if (o.ribs) {
+        const n = Math.round(L / o.ribs);
+        for (let i = 0; i <= n; i++) {
+          const x = x0 - L / 2 + 0.05 + ((L - 0.1) * i) / n;
+          const a = [x, y0 + pa[1] + ny * t * 0.52, z0 + pa[0] + nz * t * 0.52];
+          const c = [x, y0 + qb[1] + ny * t * 0.52, z0 + qb[0] + nz * t * 0.52];
+          quad(ribsOut, [a[0] - 0.03, a[1], a[2]], [a[0] + 0.03, a[1], a[2]], [c[0] + 0.03, c[1], c[2]], [c[0] - 0.03, c[1], c[2]]);
+        }
+      }
+    }
+  }
+  if (ribsOut.length) soup(b, ribsOut, rib);
+  b.box(L, 0.12, 0.3, tint(color, -0.1), { at: [x0, y0 + hLow + hUp + t * 0.3, z0], jitter: false });
+}
+
+/** A ten-gallon milk can, upright or upside down on a rack. */
+export function milkCan(b: Builder, at: Vec3, down = false): void {
+  const c = P.aluminium;
+  if (!down) {
+    b.cyl(0.17, 0.48, c, { at, segs: 8 });
+    b.cyl(0.17, 0.12, c, { at: [at[0], at[1] + 0.48, at[2]], rTop: 0.09, segs: 8 });
+    b.cyl(0.1, 0.1, tint(c, -0.06), { at: [at[0], at[1] + 0.6, at[2]], segs: 8 });
+  } else {
+    b.cyl(0.1, 0.1, tint(c, -0.06), { at, segs: 8 });
+    b.cyl(0.09, 0.12, c, { at: [at[0], at[1] + 0.1, at[2]], rTop: 0.17, segs: 8 });
+    b.cyl(0.17, 0.48, c, { at: [at[0], at[1] + 0.22, at[2]], segs: 8 });
+  }
+}

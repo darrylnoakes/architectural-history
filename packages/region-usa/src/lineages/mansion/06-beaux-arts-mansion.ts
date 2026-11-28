@@ -56,11 +56,11 @@ export const beauxArtsMansion: BuildingDef = {
       sash(b, x, plinth + 0.8, 1.3, 2.4, { bars: [1, 2], frame, shape: 'segmental', border: 0.1 });
       b.box(0.36, 0.55, 0.12, stone, { at: [x, plinth + 3.05, 0.06], jitter: false });
     };
-    const mainWin = (x: number, ped: boolean) => {
+    const mainWin = (x: number, ped: boolean, rail = true) => {
       sash(b, x, yN + 0.7, 1.4, 2.9, { bars: [1, 2], frame, border: 0.1, sill: stone });
       // architrave, a small balcony rail and a pediment over each window of the main floor
       quads(b, [[x - 0.95, yN + 0.5, x + 0.95, yN + 0.62], [x - 0.95, yN + 3.75, x + 0.95, yN + 3.85]], 0.04, tint(stone, 0.03));
-      balustrade(b, x - 0.9, x + 0.9, yN + 0.1, stone, { z: 0.2, h: 0.55, step: 0.22, t: 0.24 });
+      if (rail) balustrade(b, x - 0.9, x + 0.9, yN + 0.1, stone, { z: 0.2, h: 0.55, step: 0.22, t: 0.24 });
       if (ped) pediment(b, x, yN + 3.85, 2.1, 0.55, stone, 0.22);
       else b.box(2.1, 0.22, 0.3, stone, { at: [x, yN + 3.85, 0.15], jitter: false });
     };
@@ -70,7 +70,7 @@ export const beauxArtsMansion: BuildingDef = {
         rustic(W);
         for (const x of bays) {
           lowWin(x);
-          mainWin(x, Math.abs(x) > 5);
+          mainWin(x, Math.abs(x) > 5, f === '+z');
           atticWin(x);
         }
         if (f === '-z') {
@@ -85,7 +85,7 @@ export const beauxArtsMansion: BuildingDef = {
         rustic(D);
         for (const x of [-3.3, 3.3]) {
           if (!(s > 0 && x > 0)) lowWin(x);
-          mainWin(x, false);
+          mainWin(x, false, false);
           atticWin(x);
         }
       });
@@ -123,7 +123,7 @@ export const beauxArtsMansion: BuildingDef = {
       ['-x', [-W / 2, 0, zc], D],
     ] as const) {
       onFace(b, f, at as [number, number, number], () => {
-        cornice(b, -len / 2, len / 2, H + 0.1, stone, { out: 0.55, h: 0.45, step: 0.6, block: 0.14 });
+        cornice(b, -len / 2, len / 2, H + 0.1, stone, { out: 0.55, h: 0.45, step: f === '+z' ? 0.6 : undefined, block: 0.14 });
         balustrade(b, -len / 2 + 0.25, len / 2 - 0.25, H + 0.1, stone, { z: 0.2, h: 1.0, step: 0.32, t: 0.3, posts: Math.round(len / 3) });
       });
     }

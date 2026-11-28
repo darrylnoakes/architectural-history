@@ -5,6 +5,8 @@ import { gristMill } from './02-grist-mill';
 import { waterworks } from './03-waterworks';
 import { ironFurnace } from './04-iron-furnace';
 import { silkMill } from './05-silk-mill';
+import { blastFurnaces } from './06-blast-furnaces';
+import { steelStacks } from './08-steel-stacks';
 
 const lineage: Lineage = {
   id: 'works',
@@ -30,6 +32,18 @@ const lineage: Lineage = {
       def: ironFurnace,
     },
     { from: 1886, builtUntil: 1925, def: silkMill },
+    {
+      from: 1907,
+      builtUntil: 1955,
+      end: {
+        year: 1995,
+        fate: 'ruin',
+        note:
+          'Foreign steel, new mini-mills and old plant ran Bethlehem Steel down through the 1980s. On 18 November 1995 the last iron was cast at the Bethlehem furnaces, and the works stood cold, rusting, while the town argued over what to do with them.',
+      },
+      def: blastFurnaces,
+    },
+    { from: 2011, def: steelStacks },
   ],
 };
 

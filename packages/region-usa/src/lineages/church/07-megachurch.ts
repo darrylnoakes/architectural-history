@@ -26,13 +26,14 @@ export const megachurch: BuildingDef = {
   summary:
     'The newest congregation belongs to no old denomination and meets out by the highway, where land is cheap and everyone arrives by car. ' +
     'Its builders borrowed from the shopping mall and the theater rather than from any church: a plain shed with no windows round an auditorium for three thousand, raked seats facing a stage with a band and giant video screens, a glass lobby with a café and a bookshop, and a parking lot bigger than the building. ' +
-    'Nothing outside says church except a cross on a steel mast. The aim was to look familiar, not holy, to people who had never been to church: the opposite of the Gothic church, and closer to the meeting house than it looks.',
+    'Nothing outside says church except a cross on a steel mast. The aim was to look familiar, not holy, to people who had never been to church: the opposite of the Gothic church and, in its plain room built for hearing, closer to the meeting house than it looks.',
   materials: ['steel frame', 'tilt-up concrete', 'synthetic stucco', 'glass curtain wall', 'asphalt'],
   modelledOn:
     'A generic megachurch of the 1990s, of the kind spread by Willow Creek Community Church in South Barrington, Illinois (1981): the auditorium, lobby and parking are typical, not a portrait of any one church.',
+  influences: ['shopping-mall'],
   lookFor: [
     { label: 'Auditorium', note: 'Rows of seats raked up in a fan round a stage, like a concert hall: everyone can see the band, the preacher and the screens.', at: [6, 3.2, -14] },
-    { label: 'Video screens', note: 'Giant screens show the words of the songs and the preacher\'s face close up, so that the back row of three thousand feels near the front.', at: [-6.5, 8.5, -23.2] },
+    { label: 'Video screens', note: 'Giant screens show the words of the songs and the preacher\'s face close up, so that the back row of three thousand feels near the front.', at: [-5.6, 8.0, -23.2] },
     { label: 'Glass lobby', note: 'A bright glass hall where people meet before and after the service, with a café and a bookshop, planned like the court of a mall.', at: [-12, LOBBY_H * 0.55, LOBBY_Z1 + 0.4] },
     { label: 'Cross on a mast', note: 'The one sign of a church on the outside, set up where drivers on the highway will see it, like the sign of a store.', at: [MAST[0] + 0.6, 22.5, MAST[1]] },
     { label: 'Parking lot', note: 'Larger than the building itself, because almost everyone drives here, often from twenty or thirty kilometres away.', at: [-13, 0.6, IZ + 5.2] },
@@ -79,6 +80,10 @@ export const megachurch: BuildingDef = {
       }
     }
 
+    // a service door and a loading door at the back, for the band's equipment
+    b.panel(3.4, 3.6, P.aluminium, { at: [3.0, 0, -24.2], facing: '-z', depth: 0.06 });
+    b.panel(1.0, 2.2, tint(eifs, -0.15), { at: [-2.5, 0, -24.2], facing: '-z', depth: 0.06 });
+    b.box(4.4, 0.25, 0.7, tint(eifs, -0.06), { at: [3.0, 3.9, -24.55] });
     // ---------------- inside: raked rows of seats in a fan, a stage, screens and a lighting truss
     for (let i = 0; i < 11; i++) {
       const r0 = 7.5 + i * 1.3;
@@ -100,7 +105,7 @@ export const megachurch: BuildingDef = {
     b.box(1.6, 0.9, 0.5, P.black, { at: [-3.6, 1.1, -21.5] });
     b.box(0.6, 1.2, 0.4, mix(P.glass, P.white, 0.5), { at: [0, 1.1, -19.4], mat: 'glass' });
     // three screens on the back wall and a truss of lights over the stage
-    for (const [x, w, y] of [[-6.5, 5.0, 6.0], [0, 6.4, 6.6], [6.5, 5.0, 6.0]] as [number, number, number][]) {
+    for (const [x, w, y] of [[-5.6, 4.0, 6.2], [0, 6.0, 6.6], [5.6, 4.0, 6.2]] as [number, number, number][]) {
       b.box(w + 0.3, w * 0.6 + 0.3, 0.2, P.black, { at: [x, y, -23.6] });
       b.box(w, w * 0.6, 0.1, mix(P.neonBlue, P.white, 0.35), { at: [x, y + 0.15, -23.45], jitter: false });
     }
@@ -173,3 +178,4 @@ export const megachurch: BuildingDef = {
     b.collider(1.6, 1.6, { at: [MAST[0], 0, MAST[1]] });
   },
 };
+

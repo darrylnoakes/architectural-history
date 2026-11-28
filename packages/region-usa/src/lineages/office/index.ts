@@ -6,6 +6,13 @@ import { artDecoTower } from './04-art-deco-tower';
 import { corporateTower } from './05-corporate-tower';
 import { glassOffice } from './06-glass-office';
 
+/*
+ * Six different buildings, nothing kept from one to the next. The first four stand on the downtown
+ * plot (24 x 26, street on +Z). corporate-tower stands alone on a 40 x 40 site of lawn and parking at
+ * the edge of town (road on +Z, parking along both sides) and is imploded in 2019 (its `end`); a plot
+ * that should show it standing empty afterwards needs `skip: ['glass-office']`. glass-office stands
+ * alone downtown, inside 24 x 26, street on +Z.
+ */
 const lineage: Lineage = {
   id: 'office',
   name: 'The Bank and the Tower',

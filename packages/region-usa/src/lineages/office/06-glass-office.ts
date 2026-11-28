@@ -25,7 +25,7 @@ export const glassOffice: BuildingDef = {
   date: 'c. 2015',
   summary:
     'After the mills closed, offices and shops followed the people out to the highways, and downtown emptied. ' +
-    'From 2009 a state law let Allentown set aside a small zone in which state taxes paid by new businesses go to pay off the buildings they move into, and from 2014 office towers of clear glass went up along Hamilton Street, with arenas, flats and parking garages beside them. ' +
+    'From 2009 a state law let Allentown set aside a small zone in which state taxes paid by new businesses go to pay off the buildings they move into, and from about 2014 office towers of clear glass went up along Hamilton Street, with arenas, flats and parking garages beside them. ' +
     'This one is a glass box of ten storeys whose aluminium fins cut the low sun, with a core clad in terracotta-red panels, a planted roof that soaks up rain and keeps the building cool, and restaurants on the sidewalk to bring people back on foot. ' +
     'Whether such schemes revive a town or only move its offices around is still argued over.',
   materials: ['steel frame', 'low-iron glass curtain wall', 'aluminium fins', 'terracotta rainscreen panels', 'planted roof'],

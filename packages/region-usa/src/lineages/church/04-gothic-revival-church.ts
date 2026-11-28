@@ -63,9 +63,9 @@ export const gothicRevivalChurch: BuildingDef = {
   id: 'gothic-revival-church',
   name: 'Episcopal church',
   style: 'Gothic Revival',
-  date: '1869',
+  date: '1867 to 1869',
   summary:
-    'The railroad and coal fortunes of the valley were made by Episcopalians, and their church is the opposite of the meeting house: built to look as old and as holy as an English parish church. ' +
+    'Many of the coal and railroad fortunes of the valley belonged to Episcopalians, and their church is the opposite of the meeting house: built to look as old and as holy as an English parish church. ' +
     'Church reformers in England, followed by American Episcopalians, taught that only Gothic was truly Christian, and Richard Upjohn, born in England, was the architect who built that belief across America. ' +
     'So the plan is a cross of nave, transepts and chancel, the walls are dark local stone trimmed with red, the windows are pointed lancets, the roofs are steep and slated in bands, and a square tower stands at the corner with a turret for its stair.',
   materials: ['grey local stone', 'red sandstone trim', 'slate in coloured bands', 'oak', 'stained glass'],
@@ -74,7 +74,7 @@ export const gothicRevivalChurch: BuildingDef = {
     'St Mark\'s stands on a terrace cut into a steep hillside; here it is on level ground, and the front with its rose window and the banded roofs are generic.',
   lookFor: [
     { label: 'Corner tower and stair turret', note: 'A square tower with battlements; the stair climbs inside the octagonal turret at its corner, which rises above it to a pointed roof.', at: [TOX + TOW / 2 + 0.4, TOH + 1.6, TOZ + TOW / 2 + 0.4] },
-    { label: 'Lancet windows', note: 'Tall narrow windows with pointed heads, filled with coloured glass, here grouped in pairs between buttresses.', at: [-NW / 2 - 0.3, 3.6, 2.0] },
+    { label: 'Lancet windows', note: 'Tall narrow windows with pointed heads, filled with coloured glass, here grouped in pairs between buttresses.', at: [-NW / 2 - 0.3, 3.6, 2.7] },
     { label: 'Polychrome slate roof', note: 'A steep roof laid with slates of two colours in bands, a fashion of the 1860s that shows off the quarries of the north of the county.', at: [-2.8, NH + NR * 0.55, 6.0] },
     { label: 'Transept', note: 'The arms of the cross: the plan is the medieval one of nave, transepts and chancel, which the reformers insisted on.', at: [-TX - 0.3, 4.4, (TZ0 + TZ1) / 2] },
     { label: 'Rose window', note: 'A round window high in the front gable, with stone spokes like a wheel.', at: [0, NH + 2.4, NZ1 + 0.3] },

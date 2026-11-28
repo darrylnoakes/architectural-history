@@ -165,7 +165,7 @@ export function finCar(b: Builder, color: number, at: Vec3, rotY: number, roof?:
     b.box(W - 0.05, 0.08, 2.5, roof ?? tint(color, 0.06), { at: [0, 1.34, -0.25] });
     for (const s of [-1, 1]) {
       b.panel(2.0, 0.34, P.windowDark, { at: [s * (W / 2 - 0.07), 0.94, -0.25], facing: s > 0 ? '+x' : '-x' });
-      b.extrude([[0, 0], [1.2, 0], [1.2, 0.34]], 0.08, color, { at: [s * (W / 2 - 0.06), 0.88, -L / 2 + 0.1], rotY: Math.PI / 2 }); // fin
+      b.extrude([[0, 0], [1.4, 0], [0, 0.32]], 0.08, color, { at: [s * (W / 2 - 0.06), 0.88, -L / 2 + 0.05], rotY: -Math.PI / 2 }); // fin
       b.box(0.2, 0.1, 0.06, P.neonRed, { at: [s * (W / 2 - 0.15), 0.8, -L / 2 - 0.01] });
     }
     b.panel(W - 0.35, 0.36, P.windowDark, { at: [0, 0.93, 0.9], facing: '+z' });
@@ -262,7 +262,7 @@ export function castIronBlock(b: Builder, restored: boolean): void {
   const cols = [-7, -5, -1.05, 1.05, 5, 7];
   for (const x of [...cols, -9.6, 9.6, -3.3, 3.3]) {
     b.cyl(0.2, 0.3, iron, { at: [x, 0, zf - 0.2], segs: 6 });
-    b.cyl(0.12, G - 1.15, iron, { at: [x, 0.3, zf - 0.2], segs: 8 });
+    b.cyl(0.12, G - 1.15, iron, { at: [x, 0.3, zf - 0.2], segs: 6 });
     b.cyl(0.13, 0.3, iron, { at: [x, G - 0.85, zf - 0.2], rTop: 0.24, segs: 6 });
   }
   // the two stores: display windows either side of a recessed door, transom lights above
@@ -337,7 +337,7 @@ export function castIronBlock(b: Builder, restored: boolean): void {
 
   // ---- the back: plain segmental windows, a door to the yard, iron shutters on the ground floor
   for (const x of [-8.25, -2.75, 2.75, 8.25]) {
-    for (const y of [G + 1.0, F2 + 1.0]) b.window(1.05, 2.2, { at: [x, y, Z0], facing: '-z', frame: sash, glass: upGlass, shape: 'segmental', bars: [1, 2] });
+    for (const y of [G + 1.0, F2 + 1.0]) b.window(1.05, 2.2, { at: [x, y, Z0], facing: '-z', frame: sash, glass: upGlass });
     b.panel(1.1, 2.0, tint(iron, 0.04), { at: [x, 1.0, Z0], facing: '-z', depth: 0.08 });
   }
   for (const x of [-5.5, 5.5]) b.panel(1.1, 2.3, P.oakDark, { at: [x, 0, Z0], facing: '-z' });

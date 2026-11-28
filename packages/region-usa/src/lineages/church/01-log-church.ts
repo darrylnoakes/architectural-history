@@ -102,7 +102,7 @@ export const logChurch: BuildingDef = {
       }
     }
     // an oak left standing at the corner of the lot, and a hitching rail by the path
-    b.tree(11, { at: [-9.2, 0, 13.5], kind: 'round' });
+    b.tree(10.5, { at: [-8.4, 0, 13.5], kind: 'round' });
     b.tree(8, { at: [10.6, 0, 17.0], kind: 'round' });
     for (const x of [3.2, 6.6]) b.box(0.14, 1.0, 0.14, P.oak, { at: [x, 0, 15.5] });
     b.box(3.6, 0.1, 0.1, P.oak, { at: [4.9, 0.95, 15.5] });

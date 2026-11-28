@@ -46,9 +46,11 @@ export const colonialTavern: BuildingDef = {
   date: '1758',
   summary:
     'The first inn of the new town stands on the King’s road: two storeys of grey limestone, 20 by 12 m, under a broad double-pitched roof with a row of dormers lighting the rooms in its lower slope. ' +
-    'It is modelled on the Sun Inn at Bethlehem, which the Moravian community began in 1758 to lodge outsiders and keep them away from the settlement’s own houses. Its masons built in stone as they had in central Europe, with thick walls, small-paned sash windows and a hood over the door rather than a porch. ' +
-    'Behind lies the stable yard with its pump and trough, where travellers’ horses were watered and fed. From 1763 a stage wagon left the door every week for Philadelphia, about two days away.',
+    'It is modelled on the Sun Inn at Bethlehem, which the Moravian community began in 1758 and opened in 1760 to lodge travellers who were not members of the community. Its masons built in stone as they had in central Europe, with thick walls, small-paned sash windows and a hood over the door rather than a porch. ' +
+    'Behind lies the stable yard with its pump and trough, where travellers’ horses were watered and fed. From 1763 a stage wagon left the door every week for Philadelphia.',
   materials: ['limestone rubble', 'oak', 'clay roof tiles', 'glass in small panes'],
+  modelledOn:
+    'The Sun Inn, Bethlehem, begun by the Moravians in 1758 and opened in 1760: two storeys of stone, about 66 by 40 ft (20 by 12 m), under a double-pitched roof. It was raised and enlarged in the nineteenth century and restored to its eighteenth-century look in the late twentieth. The yard, stable, sign and wagon here are generic.',
   lookFor: [
     { label: 'Gambrel roof', note: 'Two slopes on each side, steep below and flatter above, give a full storey of rooms in the roof; records of the time call this a mansard.', at: [6.5, TOP + KNEE + 0.4, ZF - INSET - 0.2] },
     { label: 'Signboard', note: 'Few travellers could read, so the inn was known by its painted sign: here a golden sun.', at: [-8.0, 3.4, 11.0] },

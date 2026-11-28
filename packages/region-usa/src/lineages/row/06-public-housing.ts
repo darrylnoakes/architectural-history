@@ -127,15 +127,15 @@ export const publicHousing: BuildingDef = {
   date: 'c. 1939',
   summary:
     'In the Depression Washington paid for housing for the first time in peacetime: first through the Public Works Administration, then, after the Housing Act of 1937, through local housing authorities. Old rows judged to be slums were cleared and replaced by new estates. ' +
-    'The architects had studied the workers’ housing of Germany and the Netherlands, and they built in its manner: plain flat-roofed blocks of two and three storeys, one room deep so that every flat had light and air from both sides, set in open courts instead of along the street. ' +
-    'Steel casement windows, concrete door canopies and wrap-round corner windows are the modern touches; the courts held playgrounds and drying yards. The first of these in Pennsylvania, the Carl Mackley Houses in Philadelphia, was built for a hosiery workers’ union in 1933 to 1935.',
+    'The architects had studied the workers’ housing of Germany and the Netherlands, and they built in its manner: plain flat-roofed blocks of two and three storeys, narrow, so that most flats had windows on two sides for light and air, set in open courts instead of along the street. ' +
+    'Steel casement windows, concrete door canopies and wrap-round corner windows are the modern touches; the courts held playgrounds and drying yards. One of the first, the Carl Mackley Houses in Philadelphia, was built with federal money for a hosiery workers’ union in 1933 to 1935.',
   materials: ['brick', 'concrete', 'steel casement windows', 'tar and gravel roofs'],
   modelledOn: 'The Carl Mackley Houses, Philadelphia (Oskar Stonorov and Alfred Kastner, with W. Pope Barney, 1933 to 1935), for the flat roofs, open courts and roof terrace, in general terms',
   lookFor: [
     { label: 'Flat roof and parapet', note: 'No pitched roof at all: a flat roof behind a concrete coping, the sign of the new, European-inspired architecture.', at: [-4.0, 9.2, -0.7] },
     { label: 'Steel casements', note: 'Wide windows of thin steel bars, mass-produced, opening outward like doors.', at: [-8.4, 4.4, -0.6] },
-    { label: 'Corner windows', note: 'Windows that turn the corner with no post, showing that the walls carry no weight there.', at: [-11.8, 6.2, -0.6] },
-    { label: 'Concrete canopy', note: 'A thin flat slab cantilevered over each entrance, instead of a porch.', at: [-2.0, 3.1, 0.4] },
+    { label: 'Corner windows', note: 'Windows that turn the corner with no post, showing that the walls carry no weight there.', at: [-11.85, 4.7, -0.6] },
+    { label: 'Concrete canopy', note: 'A thin flat slab cantilevered over each entrance, instead of a porch.', at: [-3.7, 3.1, 0.0] },
     { label: 'Playground and drying yard', note: 'The open court between the blocks gave the children somewhere to play and every household a place to hang washing.', at: [-6.8, 1.0, 4.4] },
   ],
   influences: ['modernists-arrive'],

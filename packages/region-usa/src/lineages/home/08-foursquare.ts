@@ -1,4 +1,4 @@
-import { P, tint, type BuildingDef } from '@ah/kit';
+import { P, mix, tint, type BuildingDef } from '@ah/kit';
 import { alleyGarage, courses, garageSide, modelT, pave, sash, shrub, xFace } from './shared';
 
 export const foursquare: BuildingDef = {
@@ -26,7 +26,7 @@ export const foursquare: BuildingDef = {
     const m = b.variant === 0 ? 1 : b.chance(0.5) ? 1 : -1; // the door side
     const finish = b.variant === 0 ? 'clap' : b.pick(['clap', 'clap', 'shingle', 'stucco']);
     const wall = tint(
-      finish === 'stucco' ? b.pick([P.stucco, P.pebbledash]) : b.pick([P.clapboardBuff, P.clapboardGrey, tint(P.leaf, 0.12), P.clapboard, tint(P.clapboardBuff, -0.12)]),
+      finish === 'stucco' ? b.pick([P.stucco, P.pebbledash]) : b.pick([mix(P.leaf, P.clapboardGrey, 0.55), P.clapboardBuff, P.clapboardGrey, P.clapboard, tint(P.clapboardBuff, -0.12)]),
       b.range(-0.03, 0.02),
     );
     const upperWall = finish === 'shingle' ? tint(P.cedarShake, 0.12) : wall;

@@ -49,7 +49,7 @@ export const tradingPost: BuildingDef = {
   materials: ['hewn oak and chestnut logs', 'clay chinking', 'riven boards', 'deerskins'],
   lookFor: [
     { label: 'Hewn logs and chinking', note: 'Logs squared with an axe, notched together at the corners, the gaps packed with clay and stones.', at: [-7.25, 1.6, -1.0] },
-    { label: 'Shuttered counter', note: 'Trade passed through a window whose shutters open up as a hood and down as a shelf, so the door could stay barred.', at: [-1.6, 1.4, 1.0] },
+    { label: 'Shuttered counter', note: 'Trade passed through a window whose shutters open up as a hood and down as a shelf, so the door could stay barred.', at: [-1.6, 1.5, 1.7] },
     { label: 'Deerskins on frames', note: 'Hides laced into pole frames to dry. Deerskins were what the Lenape brought to trade above all.', at: [4.6, 1.8, -1.9] },
     { label: 'Packs and kegs', note: 'Bales of skins pressed for the journey to Philadelphia, and kegs of powder and rum that had come the other way.', at: [-5.2, 0.7, 1.9] },
     { label: 'Pack horses', note: 'Goods came and went on pack horses along the Lenape footpaths. There was no road for a wagon yet.', at: [9.4, 2.0, 6.6] },
@@ -163,7 +163,7 @@ export const tradingPost: BuildingDef = {
 
     // ---- stumps of the cleared trees, the woods behind
     for (const [x, z] of [[-9.6, 5.8], [6.5, 3.6], [-1.0, 7.4], [10.2, -6.0]] as [number, number][]) b.cyl(0.28, 0.4, P.bark, { at: [x, 0, z], segs: 6, rTop: 0.24 });
-    for (const [x, z, h] of [[-11.4, -8.6, 7.5], [11.6, -8.8, 7], [12.0, 2.4, 6]] as [number, number, number][]) {
+    for (const [x, z, h] of [[-11.4, -8.6, 7.5], [11.6, -8.8, 7], [-11.8, 3.6, 6]] as [number, number, number][]) {
       b.tree(h, { at: [x, 0, z], kind: 'round', color: b.pick([P.leaf, P.leafDark]) });
     }
   },

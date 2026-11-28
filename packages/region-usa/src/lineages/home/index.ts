@@ -8,6 +8,10 @@ import { greekRevivalHouse } from './05-greek-revival-house';
 import { italianateHouse } from './06-italianate-house';
 import { queenAnneHouse } from './07-queen-anne-house';
 import { foursquare } from './08-foursquare';
+import { bungalow } from './09-bungalow';
+import { levittowner } from './10-levittowner';
+import { splitLevel } from './11-split-level';
+import { mcmansion } from './12-mcmansion';
 
 const lineage: Lineage = {
   id: 'home',
@@ -24,6 +28,10 @@ const lineage: Lineage = {
     { from: 1868, builtUntil: 1885, def: italianateHouse },
     { from: 1890, builtUntil: 1905, def: queenAnneHouse },
     { from: 1911, builtUntil: 1925, def: foursquare },
+    { from: 1921, builtUntil: 1932, def: bungalow },
+    { from: 1952, builtUntil: 1960, def: levittowner },
+    { from: 1966, builtUntil: 1980, def: splitLevel },
+    { from: 1998, builtUntil: 2008, def: mcmansion },
   ],
 };
 

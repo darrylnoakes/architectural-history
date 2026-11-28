@@ -3,6 +3,7 @@ import { canalLock } from './01-canal-lock';
 import { railroadDepot } from './02-railroad-depot';
 import { victorianStation } from './03-victorian-station';
 import { gasStation } from './04-gas-station';
+import { airportTerminal } from './05-airport-terminal';
 
 const lineage: Lineage = {
   id: 'depot',
@@ -16,6 +17,8 @@ const lineage: Lineage = {
     { from: 1889, builtUntil: 1910, def: victorianStation },
     // on a plot of its own by the highway; the station of 1889 stays in use on the main plot
     { from: 1937, builtUntil: 1960, def: gasStation },
+    // on a plot of its own at the airfield outside the town
+    { from: 1950, def: airportTerminal },
   ],
 };
 

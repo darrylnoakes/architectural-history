@@ -46,7 +46,7 @@ export const modernSynagogue: BuildingDef = {
   style: 'Organic modernism',
   date: '1959',
   summary:
-    'Jewish families from eastern Europe had come with the mills, and by the 1950s their children were moving out to the suburbs and building anew there, as everyone else was. ' +
+    'Jewish families from eastern Europe had come with the same tide of immigrants as the mill hands, many as peddlers and storekeepers; by the 1950s their children were moving out to the suburbs and building anew there, as everyone else was. ' +
     'Frank Lloyd Wright gave one such congregation a building like no church in the valley: a mountain of light for a people who received their law on a mountain. ' +
     'A tripod of three great steel beams carries walls of wire glass outside and corrugated plastic within, so that the whole hall glows by day and shines like a lantern at night, over a hexagonal base of buff concrete. ' +
     'There is no tower and no cross; the only signs are the seven-branched lamps that climb the beams.',
@@ -142,7 +142,7 @@ export const modernSynagogue: BuildingDef = {
     b.box(5.0, 0.04, 20 - fz - 1.0, P.paving, { at: [0, 0, (fz + 1.0 + 20) / 2], jitter: false });
 
     // ---------------- grounds: lawn, low planting, a lamp at two corners of the base
-    for (const [x, z, h] of [[-9.4, 14.5, 8.5], [9.6, 15.5, 7.5], [-9.6, -15.0, 9], [9.8, -15.5, 8]] as [number, number, number][]) {
+    for (const [x, z, h] of [[-8.8, 14.5, 8.0], [9.0, 15.5, 7.5], [-8.8, -15.0, 8.5], [9.0, -15.5, 8]] as [number, number, number][]) {
       b.tree(h, { at: [x, 0, z], kind: x < 0 ? 'round' : 'conifer' });
     }
     for (const k of [5, 1]) {
