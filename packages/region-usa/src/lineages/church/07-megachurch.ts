@@ -11,6 +11,7 @@ const LOBBY_Z1 = 0.5;
 const LOBBY_W = 40;
 const LOBBY_H = 7.2;
 const MAST: [number, number] = [16.5, 6.0];
+const IZ = 13.6; // the planted island down the middle of the parking
 
 /** A white parking stripe from (x, z) running `len` along Z. */
 function stripes(b: Builder, x0: number, x1: number, z: number, len: number, step: number) {
@@ -142,7 +143,6 @@ export const megachurch: BuildingDef = {
     b.box(44, 0.04, pz1 - pz0, P.tarmac, { at: [0, 0, (pz0 + pz1) / 2], jitter: false });
     b.box(16, 0.05, 2.4, P.concrete, { at: [0, 0, LOBBY_Z1 + 7.9], jitter: false });
     // a double row of bays either side of the entrance drive, nose to nose across a planted island
-    const IZ = 13.6;
     for (const s of [1, -1]) {
       stripes(b, s > 0 ? 4.6 : -21.6, s > 0 ? 21.6 : -4.6, IZ - 2.95, 4.9, 2.7);
       stripes(b, s > 0 ? 4.6 : -21.6, s > 0 ? 21.6 : -4.6, IZ + 2.95, 4.9, 2.7);

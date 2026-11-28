@@ -45,7 +45,7 @@ export const coveredBridge: BuildingDef = {
     { label: 'Arch-truss', note: 'A timber truss of upright posts and diagonal braces, with a laminated timber arch bolted on, springing from the piers: open the bridge to see it.', at: [-3.6, 3.0, 8.1] },
     { label: 'Weatherboarding', note: 'The sides are boarded to keep the trusses dry. The boarding dips in shallow curves between the piers, where the arches spring low.', at: [-4.3, 1.6, -8.3] },
     { label: 'Stone pier and cutwater', note: 'Cut-stone piers with pointed ends upstream and down split the current and ice floes.', at: [-5.3, -0.9, 4.6] },
-    { label: 'Portal', note: 'Each end is boarded round a wide opening, two lanes wide and high enough for a loaded hay wagon.', at: [0, 4.4, 13.9] },
+    { label: 'Portal', note: 'Each end is boarded round a wide opening, high enough for a loaded hay wagon.', at: [0, 4.4, 13.9] },
     { label: 'Toll house', note: 'The bridge company’s keeper lives here and takes the toll; the rates for a walker, a horse, a wagon or a drove of cattle are posted on the board by the door.', at: [4.3, 1.7, 14.85] },
   ],
   influences: ['covered-bridge'],

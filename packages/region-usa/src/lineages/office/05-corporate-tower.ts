@@ -13,7 +13,7 @@ const FLOORS = 20; // office floors over the lobby; the 21st is the executive fl
 const Y_CAP = LOBBY + FLOORS * FL; // 90
 const TOP = 101.2;
 
-const pale = mix(P.clapboardBuff, P.concrete, 0.35); // beige porcelain-enamelled steel
+const pale = mix(P.cladGrey, P.clapboardBuff, 0.5); // grey-beige porcelain-enamelled steel
 const white = P.porcelainEnamel;
 const dark = mix(P.cladGrey, P.black, 0.2); // grey enamelled spandrel panels
 const glass = mix(P.glassDark, P.black, 0.2);
