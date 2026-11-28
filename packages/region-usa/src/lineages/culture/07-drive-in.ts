@@ -25,13 +25,13 @@ export const driveIn: BuildingDef = {
   style: 'Postwar roadside',
   date: 'c. 1948',
   summary:
-    'The first drive-in opened in Camden, New Jersey, in 1933, and the second, Shankweiler’s, the next year in a field outside Allentown; but the type took off only after the war, when families with a car, small children and little money for a babysitter filled thousands of them across the country. ' +
+    'The first drive-in opened just outside Camden, New Jersey, in 1933, and the second, Shankweiler’s, the next year in a field outside Allentown; but the type took off only after the war, when families with a car, small children and little money for a babysitter filled thousands of them across the country. ' +
     'There is hardly a building at all: a tall screen at the back of a field, ramps laid out in arcs so that every car tips its nose up toward it, a post with a loudspeaker to hang on the car window at every space, and a low block in the middle for the projectors and the snack bar. ' +
     'The movie palace needed downtown land and two thousand seats under one roof; this needs only cheap land at the edge of town, a road and a sign that can be read from a moving car.',
   materials: ['gravel and turf ramps', 'timber and steel screen tower', 'concrete block', 'neon'],
   modelledOn:
     'Shankweiler’s Drive-In, Orefield, near Allentown: opened by Wilson Shankweiler on 15 April 1934 behind his hotel, the second drive-in in the country and now generally counted the oldest still operating. ' +
-    'It got speaker posts in 1948 and a new screen and snack bar and projection booth after a flood in 1955. The layout here is the generic postwar plan, not a survey of Shankweiler’s.',
+    'It got speaker posts in 1948 and a new screen and snack bar and projection booth after Hurricane Diane wrecked the old ones in 1955. The layout here is the generic postwar plan, not a survey of Shankweiler’s.',
   influences: ['roadside'],
   lookFor: [
     {

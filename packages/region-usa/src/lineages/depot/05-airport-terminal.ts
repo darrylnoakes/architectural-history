@@ -113,9 +113,9 @@ export const airportTerminal: BuildingDef = {
   style: 'Postwar modern, brick and glass',
   date: '1950',
   summary:
-    'Airliners had been calling at the valley’s shared airport since before the war, and by 1948 TWA was flying from Allentown-Bethlehem-Easton to Newark and Pittsburgh. A new passenger terminal, built from 1948 to 1950, is a low building of brick and plate glass with a flat roof. ' +
+    'Airliners had been calling at the valley’s shared airport since before the war, and by 1948 TWA was flying from Allentown-Bethlehem-Easton to Newark and Pittsburgh. A new passenger terminal went up there from 1948 to 1950; this one, like most small-city terminals of its day, is a low building of brick and plate glass with a flat roof. ' +
     'Inside are a waiting room, a counter for each airline and a lunch counter; the roof is an observation deck, where families came out on Sunday afternoons to watch the planes; on top sits the glass cab from which the tower talks to pilots by radio. ' +
-    'On the apron passengers walk out to a twin-engined airliner of the Douglas DC-3 kind, the plane that made airlines pay in the 1930s, carrying about two dozen people. The railroad had brought the valley the world in 1855; now the businessman flies, and within a few years the passenger trains are gone.',
+    'On the apron passengers walk out to a twin-engined airliner of the Douglas DC-3 kind, the plane that made airlines pay in the 1930s, carrying about two dozen people. The railroad had brought the valley the world in 1855; now the businessman flies, and within about ten years the passenger trains are going.',
   materials: ['buff brick', 'plate glass', 'steel', 'concrete apron'],
   modelledOn:
     'The passenger terminal of 1948 to 1950 at Allentown-Bethlehem-Easton Airport, in general terms only: the model is the typical small-city terminal of its day, not a copy',

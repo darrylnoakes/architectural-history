@@ -22,7 +22,7 @@ const lineage: Lineage = {
         year: 1740,
         fate: 'cleared',
         note:
-          'After the Walking Purchase of 1737 the Lenape of the Forks of the Delaware were ordered out, and the trade went west with them. ' +
+          'After the Walking Purchase of 1737 the land of the Forks of the Delaware was surveyed and sold to settlers, the Lenape were pushed off it (in 1742 they were ordered to leave altogether), and the trade went west with them. ' +
           'Posts like this one were abandoned or pulled down, and the land was surveyed for the new town.',
       },
       def: tradingPost,
@@ -34,7 +34,7 @@ const lineage: Lineage = {
     { from: 1889, builtUntil: 1915, def: marketHall },
     { from: 1904, builtUntil: 1930, def: departmentStore },
     { from: 1957, def: shoppingCenter },
-    // the last enclosed malls in the country were opened in the middle 2000s
+    // after the middle 2000s hardly any new enclosed malls were opened in the country
     { from: 1976, builtUntil: 2006, def: shoppingMall },
     // the same building as the block of 1868, restored (shares its geometry, see shared.ts)
     { from: 2014, def: mainStreetToday },

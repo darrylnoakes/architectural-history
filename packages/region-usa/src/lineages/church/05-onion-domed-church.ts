@@ -40,7 +40,7 @@ export const onionDomedChurch: BuildingDef = {
   style: 'Byzantine Revival, Carpatho-Rusyn',
   date: '1906',
   summary:
-    'From the 1880s the steel works and the mines drew tens of thousands of workers from the Carpathian mountains of Austria-Hungary: Rusyns, Slovaks and Ukrainians who worshipped in the Byzantine rite. ' +
+    'From the 1880s the steel works and the mines drew tens of thousands of workers from the Carpathian mountains of Austria-Hungary: among them Rusyns, Ukrainians and eastern Slovaks who worshipped in the Byzantine rite. ' +
     'They saved from mill wages to build churches like the ones they had left, with onion domes over the towers and a bigger one over the middle of the nave, but built them in the yellow factory brick of the American town. ' +
     'Each dome carries the three-barred cross of the Eastern churches. Inside, a screen of icons divides the people from the altar. ' +
     'Many parishes passed to the Orthodox Church after quarrels with Roman Catholic bishops in America, and the church looked the same either way.',
@@ -49,7 +49,7 @@ export const onionDomedChurch: BuildingDef = {
     'A composite of the Greek Catholic and Orthodox churches of the Pennsylvania steel and coal towns, built from the 1890s to the 1920s: twin front towers, a central dome and an apse, in local brick. Not a portrait of any one church.',
   lookFor: [
     { label: 'Onion domes', note: 'Bulbous domes swelling out and drawn up to a point, the sign of the Slavic churches; the three domes are often said to stand for the Trinity.', at: [TX + DRUM_R * 1.3, TH + DRUM_H + 1.2, TZ + 0.6] },
-    { label: 'Three-barred cross', note: 'The short top bar is the board nailed over Christ\'s head, the long one his arms, and the slanted footrest points up to the thief who repented.', at: [0.7, CBASE + 0.3 + CDRUM_H + CDRUM_R * 2.35 + 1.6, DOME_Z + 0.4] },
+    { label: 'Three-barred cross', note: 'The short top bar is the board nailed over Christ\'s head, the long one his arms, and the slanted footrest, by tradition, points up to the thief who repented.', at: [0.7, CBASE + 0.3 + CDRUM_H + CDRUM_R * 2.35 + 1.6, DOME_Z + 0.4] },
     { label: 'Twin towers', note: 'Two towers frame the front, as on the churches of the Austro-Hungarian towns the parishioners came from.', at: [-TX - TW / 2 - 0.2, TH - 3.0, TZ + TW / 2 + 0.2] },
     { label: 'Yellow brick', note: 'Hard, pale brick made by the million for the mill towns: the domes came from home, the brick from the brickyard down the road.', at: [W / 2 + 0.2, 2.2, -2.0] },
     { label: 'Apse', note: 'The rounded east end holds the altar, behind the icon screen; only the priest and his servers go in.', at: [APSE_R * 0.75, 4.0, Z0 - APSE_R * 0.75] },

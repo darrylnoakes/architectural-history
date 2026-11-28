@@ -17,7 +17,7 @@ export const steelBridge: BuildingDef = {
   summary:
     'The covered bridge, nearly ninety years old, is too narrow for the electric trolley, so the bridge company pulls it down and puts up steel. ' +
     'It looks like a suspension bridge, its chains of eyebars slung over two tall towers, but it is a cantilever truss: each tower carries an arm reaching out over the river and an arm reaching back to the bank, and a short span hangs between the two river arms. The eyebars carry the pull, the stiff riveted posts the push. ' +
-    'Ornament is part of the commission: finials on the towers, a gilded coat of arms over the road, electric lights, sidewalks outside the trusses. The trolley track runs down the middle of the roadway.',
+    'Ornament is part of the commission: finials on the towers, a gilded shield and plaque over the road, electric lights, sidewalks outside the trusses. The trolley track runs down the middle of the roadway.',
   materials: ['steel eyebars and riveted members', 'cut stone piers and abutments', 'timber deck', 'cast iron', 'gilding'],
   modelledOn:
     'The Northampton Street Bridge between Easton and Phillipsburg (James Madison Porter III, built by the Union Bridge Company, 1895 to 1896): a cantilever eyebar truss of 125, 300 and 125 feet dressed as a suspension bridge, with finialled towers on stone piers. Much shortened here; the colour and details are simplified',
@@ -26,7 +26,7 @@ export const steelBridge: BuildingDef = {
     { label: 'Tower with finials', note: 'Each tower stands on a stone pier and carries the chains over its top; spiky finials make it look taller and lighter.', at: [3.7, 11.3, 8.0] },
     { label: 'Cantilever arms', note: 'Posts and diagonals tie the chain to the bottom chord, so each half is a stiff truss balanced on its tower, with a short span hung between the two halves.', at: [-3.7, 2.6, -2.0] },
     { label: 'Trolley track', note: 'Electric streetcars ran across the bridge between the two towns, on rails set in the middle of the road.', at: [0, 0.6, 5.0] },
-    { label: 'Coat of arms', note: 'A gilded shield with rearing horses and an eagle crowns the girder over the road, with a plaque for the bridge company’s first hundred years.', at: [0, 10.4, 8.2] },
+    { label: 'Coat of arms', note: 'A gilded shield crowns the girder over the road, above a plaque for the bridge company’s first hundred years, 1795 to 1895. On the real bridge the shield stands between gilded figures of Liberty and Prosperity; the horses and eagle here are borrowed from the arms of Pennsylvania.', at: [0, 10.4, 8.2] },
   ],
   build(b) {
     b.noCollide();

@@ -45,7 +45,7 @@ export const tradingPost: BuildingDef = {
     'Before there was a town there was trade. In the early 1700s traders licensed by the province came up the Delaware and its rivers with woollen cloth, brass kettles, knives, guns, powder and rum, and took deerskins and furs from the Lenape in return. ' +
     'Traders are recorded in this valley from the early eighteenth century; this post is a typical one, not a known one. ' +
     'It is a storehouse of squared logs notched at the corners, the way Swedish and Finnish settlers had built on the lower Delaware, with a heavy door that could be barred and a shuttered opening to trade through. ' +
-    'It stands here because the Lenape hamlet by the ford is here, and the debts the trade ran up helped prepare the loss of the land itself.',
+    'It stands here because the Lenape hamlet by the ford is here, and the traders were the first of the newcomers who would soon take the land itself.',
   materials: ['hewn oak and chestnut logs', 'clay chinking', 'riven boards', 'deerskins'],
   lookFor: [
     { label: 'Hewn logs and chinking', note: 'Logs squared with an axe, notched together at the corners, the gaps packed with clay and stones.', at: [-7.25, 1.6, -1.0] },

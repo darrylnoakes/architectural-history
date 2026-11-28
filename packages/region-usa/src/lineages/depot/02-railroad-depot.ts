@@ -47,7 +47,7 @@ export const railroadDepot: BuildingDef = {
     { label: 'Bracketed eaves', note: 'The roof overhangs more than two metres on every side, held up by big sawn brackets, so passengers and freight stay dry.', at: [X0 + 6.2, E - 0.4, ZB - 1.4] },
     { label: 'Agent’s bay window', note: 'The station agent’s office pushes out towards the track so that he can watch the line both ways for trains.', at: [-3.0, 2.3, ZB - 1.1] },
     { label: 'Freight room', note: 'Wide sliding doors on both sides: goods come off the cars on the track side and go out to wagons from the raised dock on the street.', at: [(XF + X1) / 2, 2.0, ZF + 1.3] },
-    { label: '4-4-0 locomotive', note: 'The “American” type: four small guiding wheels in front, four big driving wheels, a balloon stack to catch the sparks of the wood fire, and a cowcatcher.', at: [-16.0, 4.0, TRACKS[0] + 1.5] },
+    { label: '4-4-0 locomotive', note: 'The “American” type: four small guiding wheels in front, four big driving wheels, a balloon stack to catch the sparks of the wood fire, and a cowcatcher. The first passenger engines here burned wood, though the coal engines already burned anthracite.', at: [-16.0, 4.0, TRACKS[0] + 1.5] },
   ],
   build(b) {
     const wall = b.pick([mix(P.clapboardBuff, P.ochreWash, 0.3), mix(P.clapboardBuff, P.barnRed, 0.25), mix(P.clapboardBuff, P.oak, 0.25)]);

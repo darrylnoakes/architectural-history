@@ -44,12 +44,12 @@ export const victorianStation: BuildingDef = {
   style: 'High Victorian, in the manner of Frank Furness',
   date: '1889',
   summary:
-    'By the 1880s the railroads were rich and competing for passengers, and a growing town expected a proper station. This one is in the strong, rough manner of the Philadelphia architect Frank Furness, architect to the Philadelphia and Reading Railroad from 1878 to the mid-1880s and designer of well over a hundred of its stations. ' +
+    'By the 1880s the railroads were rich and competing for passengers, and a growing town expected a proper station. This one is in the strong, rough manner of the Philadelphia architect Frank Furness, architect to the Philadelphia and Reading Railroad from the late 1870s to the mid-1880s and designer of about 130 of its stations and other buildings. ' +
     'A base of brownstone, walls of red brick and round arches carry a great hipped roof of slate that sweeps far out over the low platform on heavy brackets, and a clock tower marks the station from the end of the street. Freight now has a house of its own down the line; passengers arrive by carriage under the porte-cochère. ' +
-    'At the platform stands a camelback locomotive: the wide firebox that let the Reading burn cheap anthracite waste left no room for a cab behind, so the engineer rides astride the boiler.',
+    'At the platform stands a camelback locomotive: the wide firebox that let the Reading burn cheap anthracite waste would have blocked the view ahead from a cab behind it, so the engineer rides astride the boiler.',
   materials: ['red brick', 'brownstone', 'slate', 'cast iron', 'brick platform'],
   modelledOn:
-    'The stations Frank Furness designed for the Philadelphia and Reading Railroad (1878 to the mid-1880s), and his clock-towered Baltimore and Ohio station in Philadelphia (1886 to 1888, demolished), in general terms; no single station is copied',
+    'The stations Frank Furness designed for the Philadelphia and Reading Railroad (late 1870s to the mid-1880s), and his clock-towered Baltimore and Ohio station in Philadelphia (1886 to 1888, demolished), in general terms; no single station is copied',
   revisions: [
     {
       year: 1961,
@@ -67,7 +67,7 @@ export const victorianStation: BuildingDef = {
     { label: 'Clock tower', note: 'A square brick tower with a clock on every face and a steep slate spire, so the station can be found from anywhere in town.', at: [TX, TH + 1.0, TZ + TW / 2 + 0.3] },
     { label: 'Porte-cochère', note: 'A roof on stout piers over the drive, where carriages and cabs set down passengers in the dry.', at: [PX, RY + 0.4, ZF + PD] },
     { label: 'Brick and brownstone', note: 'A base and arches of dark brownstone with red brick above: Furness liked strong colours and heavy, blunt shapes.', at: [-2.6, 1.0, ZF + 0.2] },
-    { label: 'Camelback locomotive', note: 'The cab sits astride the middle of the boiler, because the very wide firebox for burning anthracite fills the space behind; the fireman works on an open deck at the back.', at: [-12.8, 4.4, TRACKS[0] + 1.6] },
+    { label: 'Camelback locomotive', note: 'The cab sits astride the middle of the boiler, because the very wide firebox for burning anthracite would block the engineer’s view from a cab behind it; the fireman works on an open deck at the back.', at: [-12.8, 4.4, TRACKS[0] + 1.6] },
   ],
   build(b) {
     const brick = b.pick([P.brickRed, tint(P.brickRed, -0.03), mix(P.brickRed, P.brickDark, 0.3)]);

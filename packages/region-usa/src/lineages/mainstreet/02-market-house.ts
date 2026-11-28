@@ -32,7 +32,7 @@ export const marketHouse: BuildingDef = {
   lookFor: [
     { label: 'Brick piers', note: 'Square piers of brick carry the roof. Between them the shed is open on every side.', at: [4.0, 1.6, 3.4] },
     { label: 'Stalls', note: 'Each farmer rented a bench between two piers, and butchers hung meat from hooks on the beams overhead.', at: [-1.2, 1.2, -2.3] },
-    { label: 'Head house and cupola', note: 'The bell in the cupola rang the market open and shut; the town’s clerk of the market kept weights and measures here.', at: [-10.0, 9.6, 0] },
+    { label: 'Head house and cupola', note: 'A bell in the cupola could ring the market open and shut or call out the fire company, whose engine was kept below.', at: [-10.0, 9.6, 0] },
     { label: 'Fire engine', note: 'A hand pump on wheels, worked by men on the long handles either side and filled by a line of leather buckets.', at: [-13.6, 1.9, 0.2] },
     { label: 'Market in the street', note: 'The shed stands in the roadway itself, and farmers’ wagons draw up on either side of it.', at: [6.0, 1.6, 7.6] },
   ],

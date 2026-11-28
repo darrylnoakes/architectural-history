@@ -22,7 +22,7 @@ Four regions are built:
   1915 and come back in the Art Deco of the 1920s. It adds two things the others lack: an abbey,
   and a castle on a hill that gives way to a château with a formal garden.
 - **United States**: a town in eastern Pennsylvania that becomes a city, AD 1000 to today.
-  US_COUNT buildings. For seven centuries it is a Lenape hamlet of bark houses by a ford; then the
+  101 buildings. For seven centuries it is a Lenape hamlet of bark houses by a ford; then the
   land is taken, a town is surveyed over it on a grid round a central square, and in under three
   hundred years it goes from log houses to steel mills and skyscrapers. There is no wall, castle or
   cathedral: every congregation builds its own church, and the tallest building belongs to a power
@@ -74,7 +74,7 @@ packages/
                      generator function plus its card text.
   region-italy/      The same for Italy: 129 buildings in thirteen lineages.
   region-france/     And for France: 132 buildings in fourteen lineages.
-  region-usa/        And for the United States: US_COUNT buildings in thirteen lineages.
+  region-usa/        And for the United States: 101 buildings in thirteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.

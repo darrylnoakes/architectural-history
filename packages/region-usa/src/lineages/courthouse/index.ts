@@ -5,6 +5,7 @@ import { greekRevivalCourthouse } from './03-greek-revival-courthouse';
 import { victorianCourthouse } from './04-victorian-courthouse';
 import { cityHall } from './05-city-hall';
 import { federalBuilding } from './06-federal-building';
+import { civicCenter } from './07-civic-center';
 
 const lineage: Lineage = {
   id: 'courthouse',
@@ -31,6 +32,7 @@ const lineage: Lineage = {
     { from: 1871, builtUntil: 1890, def: victorianCourthouse },
     { from: 1908, builtUntil: 1920, def: cityHall },
     { from: 1934, builtUntil: 1942, def: federalBuilding },
+    { from: 1967, builtUntil: 1975, def: civicCenter },
   ],
 };
 

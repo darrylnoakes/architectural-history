@@ -15,7 +15,7 @@ export const eras: Era[] = [
     traits: ['Frames of bent saplings covered with bark', 'Wigwams and small longhouses', 'Unwalled hamlets, moved as soil and firewood ran out', 'Gardens of maize, beans and squash', 'Fish weirs and dugout canoes'],
     materials: ['Saplings and bark cord', 'Elm and chestnut bark', 'Rush mats', 'Stone, bone and fired clay'],
     color: 0x7f9461,
-    env: { streets: 'track', treeCover: 0.95, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30] },
+    env: { streets: 'track', treeCover: 0.95, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30], farmed: 0.12 },
   },
   {
     id: 'contact',
@@ -31,7 +31,7 @@ export const eras: Era[] = [
     traits: ['The same bark houses, with iron tools and brass kettles', 'Fur traders’ log posts', 'Log building arrives on the Delaware', 'Fewer and smaller hamlets', 'Land sold, and land taken'],
     materials: ['Saplings and bark', 'Trade iron, brass and cloth', 'Notched logs', 'Clay and stone'],
     color: 0x9a8f5c,
-    env: { streets: 'track', treeCover: 0.93, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30] },
+    env: { streets: 'track', treeCover: 0.93, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30], farmed: 0.12 },
   },
   {
     id: 'colonial',

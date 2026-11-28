@@ -29,7 +29,7 @@ export const megachurch: BuildingDef = {
     'Nothing outside says church except a cross on a steel mast. The aim was to look familiar, not holy, to people who had never been to church: the opposite of the Gothic church and, in its plain room built for hearing, closer to the meeting house than it looks.',
   materials: ['steel frame', 'tilt-up concrete', 'synthetic stucco', 'glass curtain wall', 'asphalt'],
   modelledOn:
-    'A generic megachurch of the 1990s, of the kind spread by Willow Creek Community Church in South Barrington, Illinois (1981): the auditorium, lobby and parking are typical, not a portrait of any one church.',
+    'A generic megachurch of the 1990s, of the kind spread by Willow Creek Community Church, founded in 1975, whose building in South Barrington, Illinois, opened in 1981: the auditorium, lobby and parking are typical, not a portrait of any one church.',
   influences: ['shopping-mall'],
   lookFor: [
     { label: 'Auditorium', note: 'Rows of seats raked up in a fan round a stage, like a concert hall: everyone can see the band, the preacher and the screens.', at: [6, 3.2, -14] },

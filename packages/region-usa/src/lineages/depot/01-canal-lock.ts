@@ -103,7 +103,7 @@ export const canalLock: BuildingDef = {
   style: 'Canal engineering, Federal-period stone',
   date: '1829',
   summary:
-    'In 1829 Josiah White and Erskine Hazard’s Lehigh Coal and Navigation Company finished its canal down the Lehigh from the coal landings at Mauch Chunk to the Delaware at Easton, and boats of anthracite began to float to Philadelphia. ' +
+    'In 1829 Josiah White and Erskine Hazard’s Lehigh Coal and Navigation Company finished its canal down the Lehigh from the coal landings at Mauch Chunk to the Delaware at Easton, and boats of anthracite began to come down it; from 1832 the Delaware Canal carried them on to Philadelphia. ' +
     'Where the canal has to step down it passes through a lock: a stone chamber shut at each end by a pair of timber gates. A boat glides in, the gates close behind it, and paddles in the lower gates let the water out until it floats at the lower level. ' +
     'Mules on the towpath pull the boats; the lock-keeper lives beside his lock in a solid stone house, ready at any hour to swing the gates by leaning on their long balance beams.',
   materials: ['dressed stone', 'fieldstone', 'oak gates', 'cedar shingles'],
@@ -114,7 +114,7 @@ export const canalLock: BuildingDef = {
     {
       year: 1932,
       note:
-        'Through traffic on the Lehigh Canal ended after the 1931 season: the railroads carried the coal, and the Depression took what was left. The lock stands idle with its lower gates left open and no boats waiting. A few stretches saw local boats until a flood in 1942 wrecked the canal for good.',
+        'Through traffic on the Lehigh Canal ended in the early 1930s: the Delaware Canal, the boats’ road on to Philadelphia, closed after the 1931 season, and the last coal loads came down the Lehigh in 1932. The railroads carried the coal, and the Depression took what was left. The lock stands idle with its lower gates left open and no boats waiting. A few stretches saw local boats until a flood in 1942 wrecked the canal for good.',
     },
   ],
   lookFor: [

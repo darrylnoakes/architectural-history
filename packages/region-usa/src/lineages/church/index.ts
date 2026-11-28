@@ -21,7 +21,8 @@ const lineage: Lineage = {
   plotSize: [26, 40],
   stages: [
     { from: 1745, def: logChurch, end: renewedBy(1806) },
-    { from: 1768, builtUntil: 1800, def: meetingHouse },
+    // Friends built meeting houses on the doubled plan for nearly a century after Buckingham (1768)
+    { from: 1768, builtUntil: 1860, def: meetingHouse },
     { from: 1806, builtUntil: 1850, def: steepledChurch },
     { from: 1867, builtUntil: 1900, def: gothicRevivalChurch },
     { from: 1906, builtUntil: 1930, def: onionDomedChurch },

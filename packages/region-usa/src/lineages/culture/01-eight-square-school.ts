@@ -19,7 +19,7 @@ export const eightSquareSchool: BuildingDef = {
   style: 'Pennsylvania vernacular',
   date: 'c. 1810',
   summary:
-    'Before the Free School Act of 1834 there were no public schools in Pennsylvania: neighbours clubbed together to build a schoolhouse and hire a master, and parents paid by the quarter. ' +
+    'Before the Free School Act of 1834 Pennsylvania had no common schools outside Philadelphia, and the county paid only for the children of the poor: neighbours clubbed together to build a schoolhouse and hire a master, and parents paid by the quarter. ' +
     'In the farm country of Bucks and Chester counties some of these one-room schools were built with eight sides, of fieldstone, under a shingled roof rising to a point. ' +
     'Inside, the stove usually stood in the middle with its pipe running up to the chimney at the top, and the pupils sat at desks along the walls facing the windows, so that one master could see every child at once.',
   materials: ['fieldstone laid in lime mortar', 'cedar shingles', 'painted timber sash and door', 'brick chimney'],
@@ -29,7 +29,7 @@ export const eightSquareSchool: BuildingDef = {
   lookFor: [
     {
       label: 'Eight-sided plan',
-      note: 'Eight short stone walls instead of four long ones: cheaper to roof without long timbers, and every wall close to the stove in the middle.',
+      note: 'Eight short stone walls instead of four long ones. Why is not recorded, but the roof needs no long timbers and every wall is close to the stove in the middle.',
       at: [R * Math.sin(OCT * 5), 1.6, R * Math.cos(OCT * 5)],
     },
     {

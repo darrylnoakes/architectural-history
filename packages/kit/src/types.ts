@@ -149,6 +149,11 @@ export interface Era {
     extent: number;
     /** Size of one field in the farmland, [width, length] in metres. Long thin cells read as strips. */
     fieldSize?: [number, number];
+    /**
+     * How much of the open land round the settlement is laid out in fields, 0..1 (default 1). Low for
+     * people who garden in clearings and do not plough: the land then stays grass and woodland.
+     */
+    farmed?: number;
   };
 }
 

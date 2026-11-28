@@ -50,11 +50,11 @@ export const hamburgerStand: BuildingDef = {
   style: 'Googie roadside',
   date: 'c. 1962',
   summary:
-    'In 1948 the McDonald brothers of San Bernardino, California, cut their menu to hamburgers, fries and shakes, made them on a kitchen line like a factory and sold them over a counter with no carhops and no plates. In 1953 the architect Stanley Meston drew them a stand to match, and franchisees across the country built it to his plans until the later 1960s. ' +
+    'In 1948 the McDonald brothers of San Bernardino, California, cut their menu to a few items built round a fifteen-cent hamburger (fries and shakes soon among them), made them on a kitchen line like a factory and sold them over a counter with no carhops and no plates. In 1952 and 1953 the architect Stanley Meston drew them a stand to match; the first opened at Phoenix in May 1953, and franchisees across the country built it to his plans until the later 1960s. ' +
     'It is a glass box on a base of red and white tile, its front leaning out, under a roof that slants up towards the order windows; a yellow parabolic arch, lined with neon, rises through the roof on each side. There are no seats inside: you queue at the windows and eat in the car, and the kitchen is on show through the glass. ' +
     'Built to the same drawings everywhere and easy to spot at speed, it was a building as advertisement, and the forerunner of the fast-food chains that now line every highway.',
   materials: ['red and white ceramic tile', 'plate glass', 'stainless steel', 'painted sheet metal', 'neon'],
-  modelledOn: 'The walk-up stand designed by Stanley Meston, with his draughtsman Charles Fish, for the McDonald brothers in 1953 (the oldest survivor opened at Downey, California, in August 1953). The model is a generic version, without names or emblems.',
+  modelledOn: 'The walk-up stand designed by Stanley Meston, with his draughtsman Charles Fish, for the McDonald brothers in 1952 and 1953 (the first was built at Phoenix, Arizona, in May 1953; the oldest survivor opened at Downey, California, in August 1953). The model is a generic version, without names or emblems.',
   lookFor: [
     { label: 'Parabolic arches', note: 'Two tall yellow arches of sheet metal edged in neon, one each side, rising through the roof: structure as sign.', at: [AX + 0.2, AH - 0.3, OZ + AZ] },
     { label: 'Slanted roof', note: 'The roof rises towards the front over the order windows, so the whole stand seems to lean towards the road.', at: [-2.4, YF + 0.5, OZ + RZF - 0.4] },

@@ -47,7 +47,7 @@ export const modernSynagogue: BuildingDef = {
   date: '1959',
   summary:
     'Jewish families from eastern Europe had come with the same tide of immigrants as the mill hands, many as peddlers and storekeepers; by the 1950s their children were moving out to the suburbs and building anew there, as everyone else was. ' +
-    'Frank Lloyd Wright gave one such congregation a building like no church in the valley: a mountain of light for a people who received their law on a mountain. ' +
+    'At Elkins Park outside Philadelphia, Frank Lloyd Wright gave one such congregation the building this one follows: a mountain of light for a people who received their law on a mountain. ' +
     'A tripod of three great steel beams carries walls of wire glass outside and corrugated plastic within, so that the whole hall glows by day and shines like a lantern at night, over a hexagonal base of buff concrete. ' +
     'There is no tower and no cross; the only signs are the seven-branched lamps that climb the beams.',
   materials: ['steel', 'wire glass', 'corrugated fibreglass', 'reinforced concrete', 'aluminium'],

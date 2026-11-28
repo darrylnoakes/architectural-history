@@ -57,7 +57,7 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   hex(tone, c1);
   hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
   const farmR = env.extent + 60 + 330 * (1 - env.treeCover * 0.85);
-  const farmed = 1 - smoothstep(farmR * 0.8, farmR * 1.15, r + nz * 60);
+  const farmed = (env.farmed ?? 1) * (1 - smoothstep(farmR * 0.8, farmR * 1.15, r + nz * 60));
   c2.lerp(c1, farmed * 0.85);
 
   // the built-up area

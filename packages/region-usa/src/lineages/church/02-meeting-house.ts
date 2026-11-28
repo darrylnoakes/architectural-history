@@ -33,7 +33,7 @@ export const meetingHouse: BuildingDef = {
     'Outside are sheds where the horses waited and a burial ground of low stones, all alike.',
   materials: ['fieldstone', 'split cedar shingles', 'painted timber'],
   modelledOn:
-    'Buckingham Friends Meeting House, Lahaska, Bucks County (1768): the first meeting house built to the doubled plan, which Friends copied for a century. Taken from it are the six-bay, two-storey stone front, the paired doors for the two halves, the pent eave and door hoods and the date stone in the gable; the sheds, burial ground and roof covering are generic.',
+    'Buckingham Friends Meeting House, Lahaska, Bucks County (1768): the first, or one of the first, meeting houses built to the doubled plan, which Friends copied for nearly a century. Taken from it are the six-bay, two-storey stone front, the paired doors for the two halves, the pent eave and door hoods and the date stone in the gable; the sheds, burial ground and roof covering are generic.',
   lookFor: [
     { label: 'Two front doors', note: 'One for each half of the doubled plan: men and women sat apart, and met separately to do business.', at: [DOOR_X[0], 2.4, FZ + 0.3] },
     { label: 'No steeple, no cross', note: 'Quakers called a church building a meeting house, and refused anything that set it apart from ordinary buildings.', at: [0, H + RISE + 0.6, ZC] },

@@ -21,7 +21,7 @@ export const moviePalace: BuildingDef = {
   style: 'Spanish and Florentine revival',
   date: '1926 to 1927',
   summary:
-    'In the 1920s every American went to the movies once a week or more, and the theater chains built palaces to show them in: two thousand seats, an orchestra or a mighty organ to accompany the silent films, and live vaudeville acts on the stage between them. ' +
+    'In the 1920s Americans went to the movies on average about once a week, and the theater chains built palaces to show them in: two thousand seats, an orchestra or a mighty organ to accompany the silent films, and live vaudeville acts on the stage between them. ' +
     'Downtown land was dear, so the street front is only a narrow lobby block, dressed in cream terracotta and given a tall vertical sign and a marquee edged with light bulbs to be seen down the street. ' +
     'Behind it the auditorium is a huge plain brick box, which no one looks at from outside. Inside, Spanish and Italian ornament, a balcony and a gilded proscenium make an ordinary evening feel like a trip abroad. Select it to see inside.',
   materials: ['cream glazed terracotta', 'common brick', 'steel trusses', 'plaster and gilt', 'electric bulbs'],

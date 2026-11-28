@@ -25,7 +25,7 @@ export const mainStreetToday: BuildingDef = {
   materials: ['red brick, cleaned and repointed', 'cast iron, repaired and painted', 'new glass', 'brick paving'],
   lookFor: [
     { label: 'The iron front, repaired', note: 'The 1868 columns and lintel, stripped of later cladding and painted again.', at: [-3.3, 2.4, 8.45] },
-    { label: 'Apartments upstairs', note: 'Offices and the lodge hall are now flats, which put people living downtown again.', at: [-4.1, 6.4, 8.6] },
+    { label: 'Apartments upstairs', note: 'Offices and the lodge hall are now apartments, which put people living downtown again.', at: [-4.1, 6.4, 8.6] },
     { label: 'Coffee shop', note: 'A café spills out onto the sidewalk under a new awning, with a sign hung out over the street.', at: [-6.0, 1.2, 10.3] },
     { label: 'Brick sidewalk and street trees', note: 'The sidewalk is relaid in brick and planted with trees, in imitation of an older Main Street than this one ever was.', at: [3.8, 0.4, 10.4] },
     { label: 'Cornice of 1868', note: 'The cornice with the owner’s name and the date survives, repaired and repainted.', at: [0, 14.0, 9.1] },

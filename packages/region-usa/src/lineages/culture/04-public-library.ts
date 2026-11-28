@@ -20,7 +20,7 @@ export const publicLibrary: BuildingDef = {
   date: 'c. 1904',
   summary:
     'Andrew Carnegie, who had made a fortune in Pittsburgh steel, offered towns a public library if they would give the site and pay a tenth of the cost every year to run it. ' +
-    'Hundreds of American towns accepted, and most built the same thing: after the Chicago fair of 1893 a public building was expected to be a white classical temple, so the library is a small one, up a flight of steps that lifts the reader above the street. ' +
+    'More than fourteen hundred American towns accepted, and most built the same thing: after the Chicago fair of 1893 a public building was expected to be a white classical temple, so the library is a small one, up a flight of steps that lifts the reader above the street. ' +
     'Inside, a reading room for adults and one for children open off a central hall under a dome, where the delivery desk stood and one librarian could watch both. Where the opera house let its street floor to shops, this building is paid for by a gift and by the town’s taxes, and is free to all.',
   materials: ['buff brick', 'Indiana limestone', 'granite steps', 'copper dome', 'bronze lamp standards'],
   modelledOn:

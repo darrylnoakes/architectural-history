@@ -29,7 +29,7 @@ export const departmentStore: BuildingDef = {
   style: 'Commercial Beaux-Arts on a steel frame',
   date: 'c. 1904',
   summary:
-    'Steel from the valley’s own mills lets a merchant build six storeys on a frame of columns and beams, so the outer walls carry only themselves and can open into wide windows. ' +
+    'Steel from the mills of Pennsylvania lets a merchant build six storeys on a frame of columns and beams, so the outer walls carry only themselves and can open into wide windows. ' +
     'Everything is sold under one roof at marked prices, and electric light, passenger elevators and a light court under a skylight draw customers up through the floors. ' +
     'The street front is dressed like a palace in limestone and terracotta, with plate-glass show windows under a marquee at the sidewalk. ' +
     'It is modelled, much reduced, on Wanamaker’s in Philadelphia, built round its Grand Court, and on hometown stores like Hess Brothers in Allentown.',

@@ -15,7 +15,7 @@ export const highwayBridge: BuildingDef = {
   lookFor: [
     { label: 'Plate girders', note: 'Deep steel I-beams welded from plate, stiffened by upright plates along their webs; six lines of them carry the deck.', at: [6.45, -0.3, -8.5] },
     { label: 'Concrete pier', note: 'A plain wall of reinforced concrete with rounded ends, its cap carrying the girders: no cutwaters of cut stone, no mouldings.', at: [-5.4, -0.9, 4.1] },
-    { label: 'Median barrier', note: 'A low concrete wall down the middle with sloping faces, which turns a car back into its own lane instead of letting it cross into oncoming traffic.', at: [0, 1.4, 6.0] },
+    { label: 'Median barrier', note: 'A low concrete wall down the middle with sloping faces, which turns a car back into its own lane instead of letting it cross into oncoming traffic. New Jersey worked out the shape in the 1950s; most states took it up only in the 1960s, so on a bridge of 1958 it is an early one.', at: [0, 1.4, 6.0] },
     { label: 'Aluminium railing', note: 'Light extruded rails on posts along a concrete curb: aluminium was cheap and plentiful after the war and never needs painting.', at: [7.5, 1.9, 2.0] },
     { label: 'Overhead sign', note: 'White letters on green, the colour chosen for the new interstate highways in 1958, on a steel gantry over the lanes.', at: [5.5, 7.2, -9.0] },
   ],

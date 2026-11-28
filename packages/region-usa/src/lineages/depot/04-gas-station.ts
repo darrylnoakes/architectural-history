@@ -45,7 +45,7 @@ export const gasStation: BuildingDef = {
   date: 'c. 1937',
   summary:
     'By the 1930s the car had taken the valley’s passengers from the railroad, and the oil companies fought for drivers along the main roads with stations that could be recognised in a second from a moving car. ' +
-    'In the mid-1930s Texaco hired the industrial designer Walter Dorwin Teague, and his standard station, a crisp white box sheathed in porcelain-enamelled steel with three green stripes running round it, was put up in hundreds of copies. ' +
+    'In the mid-1930s Texaco hired the industrial designer Walter Dorwin Teague, and his standard station, a crisp white box sheathed in porcelain-enamelled steel with three green stripes running round it, was put up in hundreds of copies by 1940 and thousands more after the war. ' +
     'The office has a wide corner window so the attendant sees every car pull in; beside it are two bays for greasing and repairs, and in front an island of pumps under a flat canopy, their glass globes lit at night. Washable, factory-made and the same everywhere, it was as much an advertisement as a building.',
   materials: ['porcelain-enamelled steel panels', 'steel frame', 'plate glass', 'concrete'],
   modelledOn:

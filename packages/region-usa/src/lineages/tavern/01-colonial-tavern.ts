@@ -52,8 +52,8 @@ export const colonialTavern: BuildingDef = {
   modelledOn:
     'The Sun Inn, Bethlehem, begun by the Moravians in 1758 and opened in 1760: two storeys of stone, about 66 by 40 ft (20 by 12 m), under a double-pitched roof. It was raised and enlarged in the nineteenth century and restored to its eighteenth-century look in the late twentieth. The yard, stable, sign and wagon here are generic.',
   lookFor: [
-    { label: 'Gambrel roof', note: 'Two slopes on each side, steep below and flatter above, give a full storey of rooms in the roof; records of the time call this a mansard.', at: [6.5, TOP + KNEE + 0.4, ZF - INSET - 0.2] },
-    { label: 'Signboard', note: 'Few travellers could read, so the inn was known by its painted sign: here a golden sun.', at: [-8.0, 3.4, 11.0] },
+    { label: 'Gambrel roof', note: 'Two slopes on each side, steep below and flatter above, give a full storey of rooms in the roof; descriptions of the Sun Inn call it a mansard.', at: [6.5, TOP + KNEE + 0.4, ZF - INSET - 0.2] },
+    { label: 'Signboard', note: 'Not every traveller could read, and an inn was known by its painted sign: here a golden sun.', at: [-8.0, 3.4, 11.0] },
     { label: 'Door hood', note: 'A small roof on brackets over the door keeps the rain off; front porches did not come until about 1800.', at: [0, PL + 2.75, ZF + 0.55] },
     { label: 'Stable yard', note: 'Stalls for travellers’ horses, a pump and a stone trough behind the inn.', at: [6.4, 1.2, -5.8] },
     { label: 'Stage wagon', note: 'From 1763 a wagon with benches under a canvas cover ran weekly from the door to Philadelphia, the first public coach service from the town.', at: [3.2, 2.6, 10.4] },

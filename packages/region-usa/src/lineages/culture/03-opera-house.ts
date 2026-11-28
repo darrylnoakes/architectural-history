@@ -36,7 +36,7 @@ export const operaHouse: BuildingDef = {
     'Inside there is a flat floor of seats, a horseshoe balcony on iron columns and a proscenium with a painted drop curtain. Select it to see in: the roof over the hall lifts off.',
   materials: ['red brick', 'brownstone trim', 'cast-iron shopfront', 'slate roof', 'pine floors and plaster'],
   modelledOn:
-    'The Mauch Chunk Opera House, Jim Thorpe (Addison Hutton; cornerstone laid 1881, opened 1882), built by local subscription with a farmers’ market on the ground floor and a hall of about 900 seats above. ' +
+    'The Mauch Chunk Opera House, Jim Thorpe (Addison Hutton; cornerstone laid 1881, opened 1882), built with a farmers’ market on the ground floor and a hall of about 900 seats above. ' +
     'The arrangement of market below and hall above follows it; the front, the balcony and the curtain are generic.',
   lookFor: [
     {
