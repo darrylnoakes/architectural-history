@@ -124,6 +124,12 @@ Recorded here so they are not lost; none of this is built.
   with driving as well as walking and flying.
 - **More regions.** China, Japan, India, Egypt, Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
+- **Let the older towns grow.** The American town spreads into a city of some 240 plots, with
+  streetcar streets, subdivisions and a highway strip. England, Italy and France stop at 70 to 100
+  plots and stay close to their old centres, though towns like them also grew many times over
+  after 1850. Extend them outward with more plots of the stages they already have (terraces and
+  semis, council estates and tower blocks; the quarter of united Italy and the edge estates; the
+  lotissements and grands ensembles), with by-passes, retail parks and ring roads in their sites.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.
 - **A date-range filter in the library**, beside the era filter.

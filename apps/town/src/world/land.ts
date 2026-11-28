@@ -23,6 +23,11 @@ export const STREET_STYLES: Record<StreetSurface, StreetStyle> = {
   tarmac: { color: 0x4c4e52, main: 7, lane: 5, pavement: 1.7, pavementColor: 0xbfbcb3, lines: true },
 };
 
+/** The carriageway of a highway: twice a main street and a divider. */
+export function highwayWidth(st: StreetStyle): number {
+  return st.main * 2 + 0.4;
+}
+
 /**
  * A region's site turned into the questions the renderer and the walker ask: how high is the
  * ground here, where is the river, how far is the nearest road. Everything is a pure function of

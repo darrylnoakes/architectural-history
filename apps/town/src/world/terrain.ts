@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { P, hash2, smoothstep, valueNoise, type CutSample, type Era } from '@ah/kit';
-import { STREET_STYLES, WATER_Y, type Land } from './land';
+import { STREET_STYLES, WATER_Y, highwayWidth, type Land } from './land';
 
 // Heights of the street layers above the ground. They must stack in this order: the depth offsets on
 // their materials only settle ties at a distance and cannot be relied on to reorder them close up.
@@ -79,6 +79,16 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
     c2.lerp(c1, 1 - smoothstep(half - 1.5, half + 3, d));
   }
   out.copy(c2);
+}
+
+/** A polyline moved sideways by `d` metres (to its left for positive d), segment by segment. */
+function offsetLine(pts: [number, number][], d: number): [number, number][] {
+  return pts.map(([x, z], i) => {
+    const [ax, az] = pts[Math.max(0, i - 1)];
+    const [bx, bz] = pts[Math.min(pts.length - 1, i + 1)];
+    const len = Math.hypot(bx - ax, bz - az) || 1;
+    return [x - ((bz - az) / len) * d, z + ((bx - ax) / len) * d] as [number, number];
+  });
 }
 
 function ribbon(
@@ -454,10 +464,30 @@ export class Terrain {
     const lines = { pos: [] as number[], idx: [] as number[] };
     const land = this.land;
     for (const r of land.roadsAt(year)) {
-      const w = r.kind === 'main' ? st.main : st.lane;
+      const w = r.kind === 'highway' ? highwayWidth(st) : r.kind === 'main' ? st.main : st.lane;
       // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
       if (st.pavement) ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
       ribbon(land, r.pts, w, ROAD_Y, road, 0, w + st.pavement * 2);
+      if (r.kind === 'highway') {
+        // four lanes: a solid divider down the middle and a dashed line between the two lanes each way
+        const span = w + st.pavement * 2;
+        ribbon(land, r.pts, 0.5, LINE_Y, lines, 0, span);
+        for (const side of [-1, 1]) {
+          const off = offsetLine(r.pts, (side * w) / 4);
+          for (let i = 0; i < off.length - 1; i++) {
+            const [ax, az] = off[i];
+            const [bx, bz] = off[i + 1];
+            const len = Math.hypot(bx - ax, bz - az);
+            const n = Math.floor(len / 9);
+            for (let k = 0; k < n; k++) {
+              const t0 = (k * 9 + 2) / len;
+              const t1 = (k * 9 + 5) / len;
+              ribbon(land, [[ax + (bx - ax) * t0, az + (bz - az) * t0], [ax + (bx - ax) * t1, az + (bz - az) * t1]], 0.16, LINE_Y, lines, 0, span);
+            }
+          }
+        }
+        continue;
+      }
       if (st.lines && r.kind === 'main') {
         // dashed centre line
         for (let i = 0; i < r.pts.length - 1; i++) {

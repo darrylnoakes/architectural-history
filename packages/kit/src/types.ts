@@ -215,7 +215,8 @@ export interface Road {
   id: string;
   /** Polyline of [x, z] points. */
   pts: [number, number][];
-  kind: 'main' | 'lane';
+  /** main = a through street; lane = a side street; highway = four lanes with a divider down the middle. */
+  kind: 'main' | 'lane' | 'highway';
   /** Laid out in this year (omit for roads as old as the town). */
   since?: number;
   /** Built over or closed in this year. */

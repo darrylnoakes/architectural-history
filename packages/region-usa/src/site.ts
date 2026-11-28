@@ -87,8 +87,8 @@ const roads: Road[] = [
   { id: 'airport-road', kind: 'lane', pts: [[440, 0], [440, -175]], since: 1950 },
   { id: 'sycamore-lane', kind: 'lane', pts: [[0, -340], [200, -340]], since: 1952 },
   { id: 'third-street-east', kind: 'main', pts: [[250, THIRD_Z], [BYPASS_X, THIRD_Z]], since: 1955 },
-  { id: 'bypass-north', kind: 'main', pts: [[BYPASS_X, -520], [BYPASS_X, 99]], since: 1958 },
-  { id: 'bypass-south', kind: 'main', pts: [[BYPASS_X, 133], [BYPASS_X, THIRD_Z]], since: 1958 },
+  { id: 'bypass-north', kind: 'highway', pts: [[BYPASS_X, -520], [BYPASS_X, 99]], since: 1958 },
+  { id: 'bypass-south', kind: 'highway', pts: [[BYPASS_X, 133], [BYPASS_X, THIRD_Z]], since: 1958 },
   { id: 'cherry-lane', kind: 'lane', pts: [[-25, -402], [110, -402]], since: 1964 },
   { id: 'walnut-street-far-east', kind: 'lane', pts: [[216, -108], [300, -108]], since: 1970 },
   { id: 'tower-drive', kind: 'lane', pts: [[-290, 4], [-290, -40]], since: 1972 },
@@ -409,7 +409,7 @@ const props: SiteProp[] = [
     id: 'utility-poles-strip',
     since: 1930,
     build(b) {
-      poleLine(b, 5.9, 222, 480, true, (t) => Math.abs(t - BYPASS_X) < 14);
+      poleLine(b, 5.9, 222, 480, true, (t) => Math.abs(t - BYPASS_X) < 20);
       poleLine(b, -216 + 5.9, -210, 210, true);
     },
   },
@@ -438,7 +438,7 @@ const props: SiteProp[] = [
     build(b) {
       for (const [x, z, r] of lampSpots.filter((_, i) => i % 2 === 0)) lamp(b, 'modern', [x, 0, z], r);
       for (const x of [240, 290, 330, 380, 430]) lamp(b, 'modern', [x, 0, -5.4], 0);
-      for (const z of [-160, -80, 40, 150]) lamp(b, 'modern', [BYPASS_X + 5.4, 0, z], -Math.PI / 2);
+      for (const z of [-160, -80, 40, 150]) lamp(b, 'modern', [BYPASS_X + 9.3, 0, z], -Math.PI / 2);
     },
   },
   {
@@ -532,7 +532,7 @@ const props: SiteProp[] = [
     since: 1950,
     build(b) {
       billboard(b, 226, 12, -Math.PI / 2, 0xc9483a);
-      billboard(b, 336, -12, Math.PI / 2, 0x3f6f9c);
+      billboard(b, 330, -12, Math.PI / 2, 0x3f6f9c);
       billboard(b, 470, 16, -Math.PI / 2, 0xd9a43a);
     },
   },
@@ -543,8 +543,8 @@ const props: SiteProp[] = [
     build(b) {
       for (const [z, r] of [[-30, 0], [30, Math.PI]] as [number, number][]) {
         b.group({ at: [BYPASS_X, 0, z], rotY: r }, () => {
-          for (const s of [-1, 1]) b.cyl(0.16, 6.6, P.steel, { at: [s * 6.2, 0, 0], segs: 6 });
-          b.box(12.6, 0.3, 0.3, P.steel, { at: [0, 6.3, 0] });
+          for (const s of [-1, 1]) b.cyl(0.16, 6.6, P.steel, { at: [s * 9.4, 0, 0], segs: 6 });
+          b.box(19, 0.3, 0.3, P.steel, { at: [0, 6.3, 0] });
           b.box(4.6, 1.8, 0.1, 0x2f6a4a, { at: [-2.6, 4.5, 0.12] });
           b.box(3.2, 1.8, 0.1, 0x2f6a4a, { at: [3.2, 4.5, 0.12] });
         });
