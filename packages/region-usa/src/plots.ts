@@ -37,12 +37,12 @@ const ELSEWHERE_STORES = ['trading-post', 'market-house', 'market-hall', 'shoppi
 
 export const plots: Plot[] = [
   // ================================================================ the Lenape hamlet (to 1742)
-  { id: 'wigwam-1', lineage: 'home', x: -30, z: 55, rotY: 0.5, seed: 101, until: GONE },
-  { id: 'wigwam-2', lineage: 'home', x: -58, z: 90, rotY: 2.7, seed: 102, until: GONE },
-  { id: 'wigwam-3', lineage: 'home', x: 30, z: 52, rotY: -0.5, seed: 103, until: GONE },
-  { id: 'wigwam-4', lineage: 'home', x: 66, z: 50, rotY: 3.6, seed: 104, until: GONE },
-  { id: 'wigwam-5', lineage: 'home', x: -70, z: 46, rotY: 1.2, seed: 105, until: GONE },
-  { id: 'wigwam-6', lineage: 'home', x: -24, z: 18, rotY: -0.9, seed: 106, until: GONE },
+  { id: 'wigwam-1', lineage: 'home', x: -30, z: 55, rotY: 0.5, seed: 101, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-2', lineage: 'home', x: -58, z: 90, rotY: 2.7, seed: 102, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-3', lineage: 'home', x: 30, z: 52, rotY: -0.5, seed: 103, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-4', lineage: 'home', x: 66, z: 50, rotY: 3.6, seed: 104, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-5', lineage: 'home', x: -70, z: 46, rotY: 1.2, seed: 105, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-6', lineage: 'home', x: -24, z: 18, rotY: -0.9, seed: 106, skip: ['log-house'], until: GONE },
   { id: 'longhouse', lineage: 'mansion', x: 38, z: 14, rotY: 0.35, seed: 107, until: GONE },
   { id: 'longhouse-2', lineage: 'mansion', x: -64, z: 21, rotY: -0.3, seed: 108, until: GONE },
   { id: 'garden-1', lineage: 'farm', x: -118, z: 34, rotY: 0.2, seed: 109, until: GONE },
@@ -203,7 +203,7 @@ export const plots: Plot[] = [
   { id: 'home-31', lineage: 'home', x: -15.5, z: -268, rotY: E, seed: 231, since: 1921, keep: 'bungalow' },
   { id: 'home-32', lineage: 'home', x: 15.5, z: -286, rotY: W, seed: 232, since: 1921, lag: 0.3, keep: 'bungalow' },
   { id: 'home-33', lineage: 'home', x: -15.5, z: -286, rotY: E, seed: 233, since: 1921, lag: 0.6, keep: 'bungalow' },
-  { id: 'home-34', lineage: 'home', x: 15.5, z: -304, rotY: W, seed: 234, since: 1921, lag: 0.8, keep: 'bungalow' },
+  { id: 'home-34', lineage: 'home', x: 15.5, z: -304, rotY: W, seed: 234, since: 1921, lag: 0.8, skip: ['foursquare'], keep: 'bungalow' },
   // --- Sycamore Lane: the Levitt houses of 1952 on the farm's fields
   { id: 'levitt-1', lineage: 'home', x: 40, z: -324.5, rotY: N, seed: 241, since: 1952, keep: 'levittowner' },
   { id: 'levitt-2', lineage: 'home', x: 62, z: -324.5, rotY: N, seed: 242, since: 1952, lag: 0.1, keep: 'levittowner' },
@@ -239,7 +239,20 @@ let seed = 300;
 /** One house plot: [x, z, rotY, since, keep, lag?, until?]. */
 type Lot = [x: number, z: number, rotY: number, since: number, keep: string, lag?: number, until?: number];
 function lots(prefix: string, lineage: string, list: Lot[]): Plot[] {
-  return list.map(([x, z, rotY, since, keep, lag, until], i) => ({ id: `${prefix}-${i + 1}`, lineage, x, z, rotY, seed: seed++, since, keep, lag, until }));
+  return list.map(([x, z, rotY, since, keep, lag, until], i) => ({
+    id: `${prefix}-${i + 1}`,
+    lineage,
+    x,
+    z,
+    rotY,
+    seed: seed++,
+    since,
+    keep,
+    lag,
+    until,
+    // (nobody pulled down a ten-year-old foursquare for a bungalow)
+    skip: keep === 'bungalow' ? ['foursquare'] : undefined,
+  }));
 }
 
 plots.push(

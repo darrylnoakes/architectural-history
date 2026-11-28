@@ -36,7 +36,7 @@ export const fulfilmentCenter: BuildingDef = {
   date: 'c. 2016',
   summary:
     'The valley lies on Interstate 78 and the turnpike, within a day’s truck drive, it is often said, of a third of the people of the United States, and when the mills had gone its farmland along the highways filled with warehouses. Online shopping made them fulfilment centers, where goods are stored, picked from shelves by people and robots, packed and sent out within hours. ' +
-    'They are among the biggest buildings ever put up in the valley, larger than the steel works’ sheds, and the plainest: walls of concrete panels cast flat on the floor slab and tilted up into place by crane, a flat roof on steel joists, a coloured stripe for the operator, and a row of truck docks. ' +
+    'They are among the biggest buildings ever put up in the valley, some covering more than nine hectares (a million square feet), and the plainest: walls of concrete panels cast flat on the floor slab and tilted up into place by crane, a flat roof on steel joists, a coloured stripe for the operator, and a row of truck docks. ' +
     'The only windows are in the small glass office at the corner; the great tank holds water for the sprinklers that a building full of cardboard needs.',
   materials: ['tilt-up concrete panels', 'steel columns and roof joists', 'single-ply roof membrane', 'glass', 'asphalt'],
   modelledOn: 'Generic. The large warehouses and fulfilment centers built along Interstate 78 in the Lehigh Valley from the 2000s; this shows one corner of such a building',

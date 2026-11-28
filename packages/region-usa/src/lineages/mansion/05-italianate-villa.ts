@@ -39,7 +39,7 @@ export const italianateVilla: BuildingDef = {
     'Pattern books such as Samuel Sloan’s The Model Architect (1852) spread the style; a balloon frame or brick walls and machine-sawn ornament made it affordable to copy. The windows are now two-over-two, because large panes of glass have become cheap.',
   materials: ['brick, painted', 'machine-sawn and turned wood ornament', 'standing-seam tin roof painted red'],
   modelledOn:
-    'The Asa Packer Mansion, Mauch Chunk (now Jim Thorpe), completed 1861 to designs by Samuel Sloan for the coal and railroad magnate Asa Packer: a three-storey central block with lower side blocks ending in bowed segments, a cupola, bracketed eaves, a red tin roof and a two-storey veranda with arched valances and lacework. Proportions and details simplified; the colours are generic',
+    'The Asa Packer Mansion, Mauch Chunk (now Jim Thorpe), completed 1861 for the coal and railroad magnate Asa Packer, usually credited to Samuel Sloan and close to a villa in his Model Architect: a central block with a lower one-room wing at each end finished in a bow, an octagonal belvedere on a low roof, bracketed eaves, and verandas and balustraded porches with arched wooden trim. Its windows have ogee heads under Gothic drip moulds, where the model has round heads; it was plain brick, now painted pale yellow. Proportions and details simplified; the colours are generic',
   lookFor: [
     { label: 'Bracketed eaves', note: 'The roof overhangs by a metre, carried on pairs of carved scroll brackets: the mark of the Italianate style.', at: [3.5, 10.6, 6.8] },
     { label: 'Belvedere (cupola)', note: 'A little glazed room on the roof, for the view over the valley and to draw hot air up and out of the house.', at: [0, 13.4, 2.1] },

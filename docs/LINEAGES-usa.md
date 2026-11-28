@@ -254,7 +254,8 @@ skyscraper. Front (+Z) on the street; the towers are seen from everywhere, so fi
 ## works: "The Works"
 
 `plotSize: [40, 26]`, kind `work`, `river: [-29, -13]`. Front (+Z) faces the street; **the river
-runs along the back, its near bank at local z = -13** (water at y = -1.2), so weirs, wheels and
+runs along the back, its near bank at local z = -13** (water at y = -1.2; the plot is on the north bank
+facing north, so downstream is -X), so weirs, wheels and
 quays go at the back and may project a few metres over the water. Only the stages to 1840 use the
 river; the later ones stand elsewhere and **must keep everything in front of z = -13**.
 
@@ -265,7 +266,7 @@ river; the later ones stand elsewhere and **must keep everything in front of z =
 | 1762 | `waterworks` | A stone waterworks and tannery of the German kind: thick limestone walls, steep roofs with kicked eaves, small windows under brick arches; an undershot wheel drives pumps that force spring water uphill to the town in wooden pipes. Cameo: the Waterworks (1762) and Tannery (1761), Bethlehem |
 | 1840 | `iron-furnace` | An anthracite iron furnace: a tall tapering stone stack with arched openings at its foot, a casting house with pig beds in sand, a bridge from the bank to the furnace top for charging, hot-blast ovens, an engine house and its chimney, heaps of coal, ore and limestone, a coal boat at the quay. Cameo: the Lehigh Crane Iron Works, Catasauqua (David Thomas, 1840); Lock Ridge Furnace, Alburtis (1868), which survives |
 | 1886 | `silk-mill` | **(stands alone)** A silk mill: a long four-storey brick block of segment-headed windows in rows, a stair and water-tank tower, a corbelled cornice, an engine and boiler house with a chimney. Cameo: the Adelaide Silk Mill, Allentown (1881) |
-| 1907 | `blast-furnaces` | **(stands alone, up to 60 × 40)** The steel works: a blast furnace seventy metres high with its ring of pipes, a row of domed hot-blast stoves, a skip hoist climbing to the top, a dust catcher, a cast house, the ore trestle. Carries a custom `end`: the last cast is made in November 1995 and the works stand cold (fate `ruin`). Cameo: the blast furnaces of Bethlehem Steel |
+| 1907 | `blast-furnaces` | **(stands alone, up to 60 × 40)** The steel works: a blast furnace seventy metres high with its ring of pipes, a row of domed hot-blast stoves, a skip hoist climbing to the top, a dust catcher, a cast house, the ore trestle. Revision (1995): the last cast is made on 18 November 1995 and the works stand cold, complete but with an empty yard (a revision, not a ruin: the furnaces were never pulled down). Cameo: the blast furnaces of Bethlehem Steel |
 | 1917 | `daylight-factory` | **(stands alone)** A concrete factory that is all window: five storeys of exposed concrete frame filled with steel sash, mushroom columns inside, stair and tank towers, a painted sign on the parapet, a siding and loading dock. Cameo: Albert Kahn's factories for Packard and Ford in Detroit |
 | 2011 | `steel-stacks` | The blast furnaces kept as a monument, rusted and lit at night, with a glass arts centre in front, an outdoor stage and a public walkway along the old ore trestle. **The same structure as `blast-furnaces`** (share it). Cameo: SteelStacks, Bethlehem (2011) and the Hoover-Mason Trestle (2015) |
 | 2016 | `fulfilment-center` | **(stands alone, up to 60 × 44)** One corner of a warehouse for online orders: tilt-up concrete panels with a coloured stripe, a row of truck docks with trailers backed in, a small glass office, a sprinkler tank and a guard hut |

@@ -8,8 +8,8 @@ export const splitLevel: BuildingDef = {
   date: 'c. 1966',
   summary:
     'In the 1960s the family that had started in a Levitt house moved up, to a bigger lot further out, reached by the new highways. ' +
-    'The split-level was the builder\'s answer to a sloping lot and a growing family: three floors set half a storey apart, the living room and kitchen at the middle level, the bedrooms up a short flight over the garage, and a "family room" for the television down a short flight beside it. ' +
-    'Brick veneer below and aluminium siding above, which never needs painting, a picture window to the street, and the two-car garage built into the house. The lawn is wide and open and there is no porch: the family now spends its evenings at the back, on the patio.',
+    'The split-level was the builder\'s answer to a sloping lot and a growing family: three floors set half a storey apart, the living room and kitchen at the middle level, the bedrooms up a short flight over the garage, and a "family room" for the television behind the garage, down a short flight from the kitchen. ' +
+    'Brick veneer below and aluminium siding above, sold as never needing paint, a picture window to the street, and the two-car garage built into the house. The lawn is wide and open and there is no porch: the family now spends its evenings at the back, on the patio.',
   materials: ['timber frame', 'brick veneer', 'aluminium siding', 'asphalt shingles', 'sliding and picture windows'],
   lookFor: [
     { label: 'Three levels', note: 'The living wing is half a storey above the garage level and half a storey below the bedrooms: hence the name.', at: [-3.2, 4.4, 3.1] },

@@ -8,11 +8,11 @@ export const foursquare: BuildingDef = {
   date: 'c. 1911',
   summary:
     'The plainest big house America ever built: a two-storey box nearly as deep as it is wide, four rooms to a floor, under a hipped roof with one dormer, and a porch the full width of the front on thick square piers. ' +
-    'After the fuss of the Queen Anne it was a relief, cheap to heat and easy to build, and it could be ordered whole from a catalogue: from 1908 Sears, Roebuck and its rivals sent every stud and rafter, cut and numbered, with the nails, paint and plans, by rail to the station in a boxcar or two. ' +
+    'After the fuss of the Queen Anne it was a relief, cheap to heat and easy to build, and it could be ordered whole from a catalogue: from 1908 Sears, Roebuck sent the plans and every board, nail and can of paint by rail to the station in a boxcar or two, and from about 1916 it cut and numbered the timbers too, as its rival Aladdin had done since 1906.' +
     'The trolley line let a steel company foreman live on a new street at the edge of town, and behind the house, on the alley, stands something new: a garage for the family\'s first car.',
-  materials: ['pre-cut timber frame', 'clapboards', 'rock-faced concrete block foundation', 'wood shingles', 'one-over-one sash'],
+  materials: ['mail-order timber frame', 'clapboards', 'rock-faced concrete block foundation', 'wood shingles', 'one-over-one sash'],
   modelledOn:
-    'The foursquare designs of the Sears, Roebuck Modern Homes catalogue (sold 1908 to 1940) and of other mail-order firms; the model is a generic foursquare, not a particular catalogue number.',
+    'The foursquare designs of the Sears, Roebuck Modern Homes catalogue (sold 1908 to 1940, some 70,000 houses in all) and of other mail-order firms; the model is a generic foursquare, not a particular catalogue number.',
   influences: ['houses-by-mail'],
   lookFor: [
     { label: 'Hipped roof and dormer', note: 'A roof sloping on all four sides, with one dormer at the front to light the attic.', at: [0, 9.0, 3.0] },

@@ -65,11 +65,11 @@ export const daylightFactory: BuildingDef = {
   date: 'c. 1917',
   summary:
     'In Detroit from 1905 the architect Albert Kahn, with his brother Julius, an engineer, built car factories of reinforced concrete: a frame of columns and floor slabs that carried all the weight, so the walls between could be almost all glass. ' +
-    'The daylight factory is fireproof, cheap to build and bright enough to work in without lamps, and it spread to industrial towns across the country, this valley among them. ' +
+    'The daylight factory is fireproof, cheap to build and bright enough to work in by day without lamps, and it spread to industrial towns across the country, this valley among them. ' +
     'The bare concrete grid is the whole facade, filled with steel sash; inside, columns flare out at the top like mushrooms to carry the floors without beams. A tower holds the stairs and a water tank for the sprinklers, a painted sign runs along the parapet, and goods go out by rail and, more and more, by motor truck.',
   materials: ['reinforced concrete', 'steel window sash', 'glass', 'brick', 'steel water tank'],
   modelledOn:
-    'Generic. The type follows Albert Kahn’s Packard plant, Detroit (Building No. 10, 1905) and Ford’s Highland Park plant (1910); the mushroom columns are the flat-slab system patented by C. A. P. Turner, used in many such factories. Select it to see inside',
+    'Generic. The type follows Albert Kahn’s Packard plant, Detroit (Building No. 10, 1905) and Ford’s Highland Park plant (1910); the mushroom columns are the flat-slab system developed by C. A. P. Turner of Minneapolis from 1905, used in many such factories. Select it to see inside',
   lookFor: [
     { label: 'Exposed concrete frame', note: 'Columns and floor edges of bare concrete make a grid; the walls carry no weight at all.', at: [X0 + 2 * BX, 8.0, Z1 + 0.5] },
     { label: 'Steel sash', note: 'Every bay is filled with steel windows of many small panes, some of them pivoting open for air.', at: [4.0, 6.0, Z1 + 0.2] },

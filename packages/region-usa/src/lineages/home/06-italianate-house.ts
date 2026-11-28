@@ -19,14 +19,14 @@ export const italianateHouse: BuildingDef = {
   summary:
     'After the Civil War the railroad and the iron furnaces made the town rich, and the house of a prosperous shopkeeper or furnace clerk took its fashion from the villas of Tuscany by way of the pattern books of A. J. Downing and Samuel Sloan of Philadelphia. ' +
     'It is a tall square block under a low hipped roof that hardly shows, with deep eaves carried on pairs of carved brackets. ' +
-    'The windows are tall and narrow, with two big panes to each sash now that plate glass was cheap, and heavy hoods over them; a pair of doors opens onto a front porch with chamfered posts, and a bay window pushes out from the parlour at the side.',
-  materials: ['red brick', 'cast-iron window hoods', 'sawn and turned wooden brackets', 'standing-seam tin roof', 'plate glass'],
+    'The windows are tall and narrow, with two big panes to each sash now that sheet glass came larger and cheaper, and heavy hoods over them; a pair of doors opens onto a front porch with chamfered posts, and a bay window pushes out from the parlour at the side.',
+  materials: ['red brick', 'cast-iron window hoods', 'sawn and turned wooden brackets', 'standing-seam tin roof', 'large panes of sheet glass'],
   influences: ['balloon-frame'],
   lookFor: [
     { label: 'Paired brackets', note: 'Big scrolled brackets set two by two under the deep eaves: the mark of the Italianate style.', at: [2.4, 7.0, 4.7] },
     { label: 'Low hipped roof', note: 'The roof slopes gently on all four sides and is almost hidden by the eaves, unlike the steep gables before it.', at: [0, 9.0, 0.5] },
     { label: 'Two-over-two sash', note: 'Larger, cheaper panes of glass mean each sash now has just two, divided by one upright bar.', at: [0.0, 5.6, 4.35] },
-    { label: 'Window hoods', note: 'Arched hoods of cast iron or carved wood over each window, made in a foundry and bought by the dozen.', at: [-2.6, 6.75, 4.5] },
+    { label: 'Window hoods', note: 'Arched hoods over each window, cast in a foundry or cut at a planing mill, and bought by the dozen.', at: [-2.6, 6.75, 4.5] },
     { label: 'Bay window', note: 'A three-sided bay pushes the parlour out into the side yard for more light.', at: [-5.5, 2.4, -2.3] },
   ],
   build(b) {

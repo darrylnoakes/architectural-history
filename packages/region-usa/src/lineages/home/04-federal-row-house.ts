@@ -17,7 +17,7 @@ export const federalRowHouse: BuildingDef = {
   influences: ['adam-style', 'penn-grid'],
   lookFor: [
     { label: 'Fanlight', note: 'A half-round window over the door lights the narrow hall; its fan of glazing bars is the mark of the Federal style.', at: [-1.15, 3.55, 7.5] },
-    { label: 'Marble steps', note: 'White marble from quarries near Philadelphia; scrubbing the steps every morning was a famous city habit.', at: [-1.15, 0.6, 8.0] },
+    { label: 'Marble steps', note: 'White marble from quarries near Philadelphia; scrubbing the steps every morning was a famous habit of Philadelphia and Baltimore.', at: [-1.15, 0.6, 8.0] },
     { label: 'Six-over-six sash', note: 'Glass now came in larger sheets, so each sash has six panes instead of twelve.', at: [1.15, 5.0, 7.45] },
     { label: 'Shutters', note: 'Solid panelled shutters on the ground floor for safety at night, louvred ones above to let air in on hot nights.', at: [2.0, 2.0, 7.45] },
     { label: 'Alley door', note: 'A narrow door at the party wall opens on a covered passage through to the yards behind, so coal, wood and the privy cart need not go through the house.', at: [2.6, 1.6, 7.45] },

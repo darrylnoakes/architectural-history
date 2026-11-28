@@ -47,11 +47,11 @@ export const longhouse: BuildingDef = {
   id: 'longhouse',
   name: 'Lenape longhouse',
   style: 'Lenape (Delaware)',
-  date: 'c. 1000 to 1740',
+  date: 'c. 1000 to 1742',
   summary:
     'This is not a rich family’s house: Lenape society had no class of the rich. It is simply the largest household in the hamlet, several families related through the mothers, each with its own section of bench along the walls and sharing a fire with the family opposite. ' +
     'Saplings were set in the ground, bent over and tied into arches, then sheathed in big sheets of elm or chestnut bark held down by outer poles; a row of hearths ran down the middle under holes in the roof. ' +
-    'Lenape longhouses were generally smaller than those of the Iroquois to the north, and their hamlets were not walled. A house like this was also a natural place for the community to meet, though how councils were held here is known mostly from later accounts.',
+    'Lenape longhouses were generally smaller than those of the Iroquois to the north, and their hamlets in this valley, as far as archaeology shows, were not walled. A house like this was also a natural place for the community to meet, though how councils were held here is known mostly from later accounts.',
   materials: ['sapling frame', 'elm and chestnut bark', 'bark-fibre lashing', 'rush mats', 'clay'],
   lookFor: [
     { label: 'Bark sheathing', note: 'Sheets of bark peeled in spring, flattened and lapped like shingles, each course over the one below so that rain runs off.', at: [-4.5, 3.4, ZC + 1.6] },

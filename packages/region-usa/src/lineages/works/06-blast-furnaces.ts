@@ -294,18 +294,18 @@ export const blastFurnaces: BuildingDef = {
   style: 'Industrial steel',
   date: 'c. 1907',
   summary:
-    'By 1900 iron was made in furnaces of steel plate lined with firebrick, ten times the size of the old stone stacks, and burning coke instead of anthracite. In 1904 Charles Schwab took over the Bethlehem works and built them into the second largest steel company in the country. ' +
-    'Each furnace is a tower of plant about seventy metres high: the furnace shell itself, the skip hoist that tips coke, ore and limestone into the top, the hot-blast stoves that heat the air, the bustle pipe that rings the furnace and feeds the blast into it, and the pipes that carry its gas away to a dust catcher to be cleaned and burnt again in the stoves. ' +
-    'The ore came in on a high trestle and was dropped into bins beneath. The furnaces were relined and rebuilt again and again inside the same frame; the model shows one as it stood at its largest, about mid-century.',
+    'By 1900 iron was made in furnaces of steel plate lined with firebrick, many times the size of the old stone stacks, and burning coke instead of anthracite. In 1904 Charles Schwab made the Bethlehem works the heart of a new Bethlehem Steel Corporation and built it into the second largest steel company in the country. ' +
+    'Each furnace is a tower of plant sixty to seventy metres high to the tops of its pipes: the furnace shell itself, the skip hoist that tips coke, ore and limestone into the top, the hot-blast stoves that heat the air, the bustle pipe that rings the furnace and feeds the blast into it, and the pipes that carry its gas away to a dust catcher to be cleaned and then burnt in the stoves. ' +
+    'Ore, coke and limestone came in on a high trestle and were dropped into bins beneath. The furnaces were relined, rebuilt and enlarged again and again; the model shows one as it stood at its largest, about mid-century.',
   materials: ['steel plate', 'riveted and rolled steel sections', 'firebrick', 'reinforced concrete bins', 'corrugated iron'],
   modelledOn:
-    'The blast furnaces of Bethlehem Steel, Bethlehem, where furnaces D and E were built in 1906 and 1907, the ore trestle (named after Hoover and Mason, its engineers) in about 1907, and five furnaces still stand. The layout of one furnace with its four stoves, skip, dust catcher and trestle follows them; the details are simplified',
+    'The blast furnaces of Bethlehem Steel, Bethlehem, where five furnaces, A to E, still stand, rebuilt and enlarged again and again between 1910 and 1955, beside the ore trestle of about 1907 (named after Hoover and Mason, the engineers who designed it). The layout of one furnace with its four stoves, skip, dust catcher and trestle follows them; the details are simplified',
   lookFor: [
     { label: 'Blast furnace and bustle pipe', note: 'A steel shell lined with firebrick; the ring of pipe round its waist feeds hot air in through the tuyeres at the foot.', at: [-1.8, 20.0, 0.2] },
-    { label: 'Hot-blast stoves', note: 'Four domed towers full of firebrick: each is heated by burning furnace gas, then blows its heat into the air for the furnace.', at: [6.0, 22.0, -4.6] },
+    { label: 'Hot-blast stoves', note: 'Four domed towers full of firebrick: each in turn is heated by burning furnace gas, then the blast is passed through it and carries the heat to the furnace.', at: [6.0, 22.0, -4.6] },
     { label: 'Skip hoist', note: 'Little cars run up the inclined bridge and tip coke, ore and limestone into the top of the furnace, day and night.', at: [-6.0, 24.0, 6.4] },
     { label: 'Downcomer and dust catcher', note: 'Gas leaves the top through the uptakes, falls down the great pipe and drops its dust in the drum before it is burnt in the stoves.', at: [-21.0, 20.0, 0.4] },
-    { label: 'Ore trestle', note: 'A railway on steel legs high above the yard: cars of ore and coke dropped their loads into the bins below.', at: [-24.0, 14.8, 15.5] },
+    { label: 'Ore trestle', note: 'A railroad on steel legs high above the yard: cars of ore and coke dropped their loads into the bins below.', at: [-24.0, 14.8, 15.5] },
   ],
   revisions: [
     {

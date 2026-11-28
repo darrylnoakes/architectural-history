@@ -37,7 +37,7 @@ export const silkMill: BuildingDef = {
     'A tower on the front holds the stair, out of the way of the work rooms, and a tank of water for fighting fire; an engine and boiler house at the end drives the shafts on every floor, and coal comes by railroad, so a mill no longer needs a river.',
   materials: ['red brick', 'brownstone sills and lintels', 'slate', 'cast iron', 'timber floors'],
   modelledOn:
-    'The Adelaide Silk Mill, Allentown (1881), the first silk mill in the Lehigh Valley, built by Allentown businessmen for the Phoenix Manufacturing Company of Paterson. The real mill is larger, of three long brick ranges round a court; this shows one range, and the tower and engine house are generic',
+    'The Adelaide Silk Mill, Allentown (1881), the first silk mill in the Lehigh Valley, built by Allentown businessmen for the Phoenix Manufacturing Company of Paterson. The real mill, once among the largest silk mills in the world, is a three-storey building of three long brick wings; this shows one wing, and the tower and engine house are generic',
   lookFor: [
     { label: 'Segment-headed windows', note: 'Rows of tall windows under shallow brick arches, as large as the wall can carry, to light the work.', at: [-12.0, 6.6, 3.2] },
     { label: 'Stair and tank tower', note: 'The stair is kept in a tower so the floors stay open for machines; the tank at the top held water for fighting fire.', at: [-3.0, 17.0, 7.8] },

@@ -29,7 +29,7 @@ const lineage: Lineage = {
         fate: 'ruin',
         note:
           'By the 1890s the coke-fired steel works, with far bigger furnaces, could undersell the old anthracite stacks, and one by one they were blown out. ' +
-          'Lock Ridge, at Alburtis, one of the last to burn anthracite alone, made its last iron in 1921; its stone stacks still stand in a park.',
+          'Lock Ridge, at Alburtis, reputedly the last anthracite furnace at work in the country, made its last iron in 1921; its stone furnace base and casting house still stand in a park.',
       },
       def: ironFurnace,
     },

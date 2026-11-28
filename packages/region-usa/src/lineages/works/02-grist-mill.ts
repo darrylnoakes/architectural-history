@@ -18,12 +18,12 @@ export const gristMill: BuildingDef = {
   date: 'c. 1743',
   summary:
     'The first thing a new settlement needed after shelter was a mill: grain ground by hand takes hours a day, and boards sawn by hand take two men a day for a few planks. ' +
-    'So within months of laying out their town the settlers dammed off a race along the river bank and built a grist mill, its ground storey of fieldstone and its upper storey of hewn logs, with an undershot wheel turning one pair of millstones. ' +
+    'So within a year or two of laying out their town the settlers dammed off a race along the river bank and built a grist mill, its ground storey of fieldstone and its upper storey of hewn logs, with an undershot wheel turning one pair of millstones. ' +
     'Beside it an open shed holds an up-and-down saw: the wheel cranks a frame with a single upright blade, and a log on a carriage creeps forward a little at each stroke. ' +
     'The ground had been the Lenape fishing place; the stones of the weir were left in the river, or taken up for the mill.',
   materials: ['fieldstone', 'hewn oak logs with lime chinking', 'cedar shakes', 'oak frame', 'millstones'],
   modelledOn:
-    'Generic. The Moravians of Bethlehem built their first grist mill on the Monocacy Creek in 1743 and soon added a sawmill beside it; the form here is the common Pennsylvania country mill of the period',
+    'Generic. The Moravians of Bethlehem, who arrived in 1741, built their first grist mill, of wood, on the Monocacy Creek in 1743 and had a sawmill by the same year; the form here is the common Pennsylvania country mill of the period',
   lookFor: [
     { label: 'Undershot waterwheel', note: 'Paddles dipped in the race are pushed round by the current; the wheel turns the millstones inside through wooden gears.', at: [5.0, 1.6, -14.4] },
     { label: 'Mill race and sluice', note: 'A crib wall of logs and stone built out in the river makes a channel; the gate at its head lets the miller start and stop the wheel.', at: [-17.5, 1.4, -14.3] },

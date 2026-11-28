@@ -42,9 +42,9 @@ export const fishWeir: BuildingDef = {
   date: 'c. 1000',
   summary:
     'Every spring the shad came up the river from the sea to spawn, so many that a few weeks of fishing could feed a hamlet for months. ' +
-    'Where the water ran shallow the Lenape built a weir: two low walls of river stones laid across the stream in a V pointing downstream, with stakes and brush along their tops, so that the current carried the fish to a long basket trap at the point. ' +
+    'Where the water ran shallow the Lenape built a weir: two low walls of river stones laid across the stream in a V pointing downstream, with stakes and brush along their tops; fish moving downstream, or driven down by people wading with a long net, were carried by the current into a long basket trap at the point. ' +
     'On the bank the catch was split, dried and smoked on racks of poles and packed away for the lean months. Families camped beside it in a bark shelter during the run, with dugout canoes, burnt and scraped out of a single tulip tree trunk, and nets of plant fibre. ' +
-    'The stones were repaired season after season; weirs like this survive in the Delaware and its branches, though many were rebuilt by later fishermen and are hard to date.',
+    'The stones were repaired season after season. Stone V-weirs can still be seen in the Delaware and its branches, but most of those that survive were built or rebuilt by later eel fishermen, and which, if any, go back to the Lenape is hard to tell.',
   materials: ['river stones', 'wooden stakes and brush', 'woven splint basket', 'tulip tree dugouts', 'bark sheets on a sapling frame', 'plant-fibre nets'],
   modelledOn:
     'Generic. Based on the V-shaped stone fish weirs recorded in the Delaware and its tributaries and on early accounts of Lenape shad fishing; the details of the trap and camp are a reconstruction',
@@ -63,7 +63,7 @@ export const fishWeir: BuildingDef = {
     // the gravel shore sloping into the river
     b.extrude([[1.6, 0.03], [-0.5, BED + 0.3], [-0.9, BED], [1.6, BED]], 40, tint(P.sand, -0.08), { at: [0, 0, BANK], rotY: -Math.PI / 2 });
 
-    // ---- the weir: two arms of stones from each bank, meeting downstream (+X) in mid-river
+    // ---- the weir: two arms of stones from each bank, meeting downstream (-X on this plot) in mid-river
     const apex: [number, number] = [-6.0, -21.0]; // downstream is -X on this plot
     const arms: [number, number][] = [
       [10.5, BANK - 0.6],

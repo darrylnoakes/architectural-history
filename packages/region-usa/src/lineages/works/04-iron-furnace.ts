@@ -23,13 +23,13 @@ export const ironFurnace: BuildingDef = {
   style: 'Early industrial',
   date: 'c. 1840',
   summary:
-    'For a century American iron had been smelted with charcoal in furnaces deep in the woods. Anthracite, the hard coal that had been coming down the canal since 1829, would not burn hot enough in a cold blast, until the Welsh ironmaster David Thomas showed that it would if the air blown into the furnace was first heated. ' +
+    'For a century American iron had been smelted with charcoal in furnaces deep in the woods. Anthracite, the hard coal that had been coming down the canal since 1829, would not burn well in a cold blast, until in 1837, at George Crane’s Yniscedwyn works in Wales, the ironmaster David Thomas showed that it would if the air blown into the furnace was first heated. ' +
     'Brought over by the Lehigh Crane Iron Company, he blew in the first successful furnace of the kind in the valley at Catasauqua in July 1840, and within twenty years the river was lined with them. ' +
     'The stack is a tapering tower of limestone, filled from the top with layers of coal, ore and limestone wheeled across a bridge; air from blowing cylinders worked by a waterwheel is heated in a coal-fired oven and forced in at the foot. ' +
     'Twice a day the furnace is tapped and the iron runs out across a bed of sand into moulds that branch from a main channel like piglets from a sow, which is why it is called pig iron.',
   materials: ['limestone', 'firebrick', 'cast and wrought iron', 'oak frame', 'cedar shingles', 'sand'],
   modelledOn:
-    'Furnace No. 1 of the Lehigh Crane Iron Company, Catasauqua (David Thomas, blown in July 1840): a limestone stack about 14 m (45 ft) high with a short chimney on top, blown by a waterwheel and heated by coal-fired ovens. The casting house, bridge and yard follow Lock Ridge Furnace, Alburtis (1868), which survives, and other furnaces of the valley; the details are generic',
+    'Furnace No. 1 of the Lehigh Crane Iron Company, Catasauqua (David Thomas, blown in July 1840): a limestone stack about 14 m (45 ft) high with a short chimney on top, blown by a waterwheel and heated by coal-fired ovens. The casting house, bridge and yard follow Lock Ridge Furnace, Alburtis (1868), whose casting house and furnace base survive, and other furnaces of the valley; the details are generic',
   lookFor: [
     { label: 'Stone stack', note: 'A tapering tower of limestone lined with firebrick, about 14 m high, with a short chimney, the tunnel head, on top.', at: [-4.5, 9.0, 0.0] },
     { label: 'Casting arch and pig beds', note: 'Iron tapped from the arch at the foot runs into channels pressed in sand: a main channel, the sow, and side moulds, the pigs.', at: [0.0, 3.0, 6.0] },

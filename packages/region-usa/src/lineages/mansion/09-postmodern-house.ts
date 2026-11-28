@@ -12,7 +12,7 @@ export const postmodernHouse: BuildingDef = {
     'Its message, that buildings may be ambiguous, witty and full of memories, went round the world as Postmodernism. It is much smaller than the mansions before it: the richest household now spends its money on ideas.',
   materials: ['timber frame', 'painted stucco', 'asphalt shingles', 'wood windows'],
   modelledOn:
-    'The Vanna Venturi House, Chestnut Hill, Philadelphia (Robert Venturi, for his mother, designed from 1959, built 1962 to 1964): the split gable on the long front, the chimney rising through the split, the applied arch and lintel over the recessed entrance, the strip window on one side and square windows on the other, and the soft green paint. Proportions approximate; the back and the garden are simplified',
+    'The Vanna Venturi House, Chestnut Hill, Philadelphia (Robert Venturi, for his mother, designed from 1959, built 1962 to 1964): the split gable on the long front, the chimney rising through the split, the applied arch and lintel over the recessed entrance, the strip window on one side and square windows on the other, and the soft green paint it was given after a first coat of taupe grey. Proportions approximate; the back and the garden are simplified',
   influences: ['postmodernism'],
   lookFor: [
     { label: 'Split gable', note: 'One wide gable, like a child’s drawing of a house, cut down the middle by a slot over the door.', at: [0, 8.0, 5.0] },

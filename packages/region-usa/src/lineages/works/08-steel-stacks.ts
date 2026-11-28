@@ -74,10 +74,10 @@ export const steelStacks: BuildingDef = {
     'A casino built on another part of the old works brought money and crowds. Nothing of the furnace is new: it is the same structure as the working plant, only rusted, lit and visited.',
   materials: ['rusting steel of the old furnaces', 'glass curtain wall', 'dark metal cladding', 'concrete', 'planting on the trestle'],
   modelledOn:
-    'SteelStacks, Bethlehem: the blast furnaces of Bethlehem Steel kept as a monument, the ArtsQuest Center (Spillman Farmer Architects, 2011) with its glass wall toward them, the Levitt Pavilion stage, the lighting of the furnaces by Hervé Descottes, and the Hoover-Mason Trestle walkway (Wallace Roberts & Todd, opened 2015). The furnace is this plot’s own of 1907; the arts centre and stage are simplified',
+    'SteelStacks, Bethlehem: the blast furnaces of Bethlehem Steel kept as a monument, the ArtsQuest Center (Spillman Farmer Architects, 2011) with its glass wall toward them, the Levitt Pavilion stage, the lighting of the furnaces by L’Observatoire International (Hervé Descottes), and the Hoover-Mason Trestle walkway (Wallace Roberts & Todd, opened 2015). The furnace is this plot’s own of 1907; the arts centre and stage are simplified',
   lookFor: [
     { label: 'The furnace kept', note: 'The same furnace, stoves and pipes as the working plant, left to rust: nothing has been rebuilt or painted.', at: [-1.8, 20.0, 0.2] },
-    { label: 'Glass wall to the furnaces', note: 'The arts centre turns its whole north side, three storeys of glass, toward the furnaces.', at: [19.8, 8.0, 4.3] },
+    { label: 'Glass wall to the furnaces', note: 'The arts centre turns its whole north side, glass from the ground to the roof, toward the furnaces.', at: [19.8, 8.0, 4.3] },
     { label: 'Outdoor stage', note: 'Free concerts are played here with the lit furnaces as the backdrop.', at: [-19.0, 4.0, 19.6] },
     { label: 'Floodlights', note: 'Coloured lights at the foot of the furnace and stoves wash the rusting steel red, blue and violet after dark.', at: [3.2, 1.2, 4.0] },
     { label: 'Trestle walkway', note: 'From 2015 the old ore trestle carries a public walkway 14 m up, with planting, beside the furnaces.', at: [-22.0, 15.2, 15.5] },
@@ -85,7 +85,7 @@ export const steelStacks: BuildingDef = {
   revisions: [
     {
       year: 2015,
-      note: 'The Hoover-Mason Trestle, the high railway that brought ore to the furnaces, reopens as a public walkway with planting and a lift, looking straight into the furnaces.',
+      note: 'The Hoover-Mason Trestle, the high railroad that brought ore to the furnaces, reopens as a public walkway with planting and a lift, looking straight into the furnaces.',
     },
   ],
   influences: ['industrial-heritage', 'preservation'],

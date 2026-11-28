@@ -24,7 +24,7 @@ export const wigwam: BuildingDef = {
   id: 'wigwam',
   name: 'Lenape bark house (wigwam)',
   style: 'Lenape (Delaware)',
-  date: 'c. 1000 to 1740',
+  date: 'c. 1000 to 1742',
   revisions: [
     {
       year: 1660,

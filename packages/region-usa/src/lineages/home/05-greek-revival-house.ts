@@ -12,7 +12,7 @@ export const greekRevivalHouse: BuildingDef = {
     'The front door, at one side of the front with the stair hall behind it, has glass sidelights and a transom and a small porch on square columns; the windows are six over six with green louvred shutters. ' +
     'Such temple-fronted frame houses are most common in New England, upstate New York and the Midwest; in Pennsylvania towns the same taste was as often built in brick, as some houses on these plots are.',
   materials: ['sawn timber frame', 'painted clapboards', 'pine trim boards', 'wood shingles'],
-  influences: ['greek-revival', 'balloon-frame'],
+  influences: ['greek-revival'],
   lookFor: [
     { label: 'Gable to the street', note: 'The house is turned end on, so the front reads as the end of a temple, with the roof as its pediment.', at: [0, 7.8, 4.25] },
     { label: 'Frieze board', note: 'A wide flat board under the eaves stands for the frieze of a Greek temple, and closes the pediment across the front.', at: [-2.0, 6.0, 4.3] },

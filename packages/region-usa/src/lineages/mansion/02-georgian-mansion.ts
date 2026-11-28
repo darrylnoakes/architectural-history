@@ -12,7 +12,7 @@ export const georgianMansion: BuildingDef = {
     'Twelve-over-twelve sash windows, a cornice of small carved brackets and a pediment over the door are the marks of a gentleman’s house; the cooking is done in a lower stone wing at the side, out of the way of the rooms where guests are received.',
   materials: ['fieldstone (rubble masonry)', 'dressed sandstone quoins and lintels', 'cedar shingles', 'painted pine trim'],
   modelledOn:
-    'The George Taylor House, Catasauqua (built 1768 for George Taylor, later a signer of the Declaration of Independence), and Trout Hall, Allentown (1768 to 1770, for James Allen). From them: the size, the two storeys over a raised basement, the five-bay stone front, the dormers and the end chimneys. The Taylor House is lime-stuccoed white and its kitchen wing was added about 1800; Trout Hall is four bays wide. The exposed fieldstone and the details are generic',
+    'The George Taylor House, Catasauqua (built 1768 for George Taylor, later a signer of the Declaration of Independence), and Trout Hall, Allentown (1768 to 1770, for James Allen). From the Taylor House: the size, the two storeys over a raised basement and the five-bay stone front; from Trout Hall, the dormers. The Taylor House is lime-stuccoed white, under a truncated hipped roof, and its kitchen wing was added about 1800; Trout Hall is four bays wide. The exposed fieldstone and the details are generic',
   influences: ['georgian-pattern-books'],
   lookFor: [
     { label: 'Five-bay front', note: 'Five evenly spaced openings on each floor with the door in the middle: the strict symmetry of the Georgian house.', at: [2.5, 5.6, 6.2] },

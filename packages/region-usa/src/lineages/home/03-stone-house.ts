@@ -17,7 +17,7 @@ export const stoneHouse: BuildingDef = {
   lookFor: [
     { label: 'Pent eave', note: 'A narrow roof across the front between the storeys, which keeps the rain off the wall and the doorway.', at: [2.6, 3.6, 2.6] },
     { label: 'Door hood', note: 'Over the door the pent rises into a little pediment, the one piece of show on the front.', at: [0, 4.0, 2.75] },
-    { label: 'Twelve-over-twelve sash', note: 'Each sliding sash holds twelve small panes, the most that could be had from the crown glass of the day; above, nine over six.', at: [-2.6, 2.0, 2.1] },
+    { label: 'Twelve-over-twelve sash', note: 'Each sliding sash holds twelve small panes, because crown glass could only be cut into small sheets; above, nine over six.', at: [-2.6, 2.0, 2.1] },
     { label: 'Gable-end chimneys', note: 'A fireplace in each end wall, with the stacks built into the stone gables.', at: [-4.2, 9.6, -1.6] },
     { label: 'Cellar door', note: 'Sloping wooden doors over the steps down to the cellar, where apples, cider and potatoes kept cool.', at: [5.0, 0.6, 0.4] },
   ],

@@ -9,11 +9,11 @@ export const levittowner: BuildingDef = {
   style: 'Postwar tract house',
   date: 'c. 1952',
   summary:
-    'After the war millions of families needed houses, and federally insured mortgages let them buy with little down. In 1952 William Levitt began building a whole new town of some 17,000 houses in the fields of Bucks County, the work done in a fixed sequence by gangs who moved from lot to lot as on an assembly line turned inside out. ' +
+    'After the war millions of families needed houses, and federally insured mortgages let them buy with little down. In 1952 William Levitt began building a whole new town of some 17,300 houses in the fields of Bucks County, the work done in a fixed sequence by gangs who moved from lot to lot as on an assembly line turned inside out. ' +
     'This is his commonest model there, the Levittowner: one storey on a concrete slab with the heating pipes cast into it, so there is no cellar to dig, walls clad in asbestos-cement shingles, a carport instead of a garage. ' +
     'The kitchen is at the front, so a parent can watch the children in the yard, and the living room is at the back, with a wall of glass on the garden. ' +
-    'Levitt sold the houses to white buyers only. When the first Black family, Daisy and William Myers, bought one second-hand in 1957, crowds gathered outside for weeks.',
-  materials: ['concrete slab with radiant heating pipes', 'asbestos-cement shingles', 'asphalt shingle roof', 'insulating double glass'],
+    'Levitt sold the houses to white buyers only. When the first Black family, Daisy and William Myers, bought one second-hand in 1957, crowds gathered outside night after night and the harassment went on for a year, until the state took the ringleaders to court.',
+  materials: ['concrete slab with radiant heating pipes', 'asbestos-cement shingles', 'asphalt shingle roof', 'large panes of glass'],
   modelledOn:
     'The "Levittowner", the most numerous of the six models built by Levitt and Sons at Levittown, Pennsylvania (1952 to 1958): one storey, slab floor with radiant heating, carport, kitchen at the front and a glass wall to the back garden. Simplified; the colour of each house was one of a few set by the builder.',
   influences: ['levittown'],
@@ -21,8 +21,8 @@ export const levittowner: BuildingDef = {
     { label: 'Slab on the ground', note: 'The house sits on a concrete slab with hot-water pipes cast in it: no cellar, no footings to dig, and warm floors.', at: [-5.2, 0.2, 2.5] },
     { label: 'Carport', note: 'A roof on posts for the car, cheaper than a garage: by now nearly every family here has one.', at: [5.4, 2.5, 2.5] },
     { label: 'Kitchen at the front', note: 'The kitchen window looks onto the street and the front lawn, where the children play.', at: [0.4, 1.8, 2.5] },
-    { label: 'Picture window', note: 'At the back the living room opens onto the garden through a wall of big panes of double glass.', at: [-3.4, 1.4, -5.3] },
-    { label: 'Young tree', note: 'Levitt planted fruit and shade trees on every lot of what had been open farmland.', at: [-3.4, 1.8, 6.6] },
+    { label: 'Picture window', note: 'At the back the living room opens onto the garden through a wall of big panes of glass.', at: [-3.4, 1.4, -5.3] },
+    { label: 'Young tree', note: 'Levitt planted trees on the lots of what had been open farmland.', at: [-3.4, 1.8, 6.6] },
   ],
   build(b) {
     const wall = tint(b.variant === 0 ? PASTELS[0] : b.pick(PASTELS), b.range(-0.02, 0.02));

@@ -12,10 +12,10 @@ export const greekRevivalMansion: BuildingDef = {
     'The walls behind are stuccoed and painted to look like stone, and the ground-floor windows reach to the floor so the rooms open on to the porch. The older, plainer house is kept at the back.',
   materials: ['stucco on brick or rubble, scored to look like stone', 'painted wooden columns', 'tin roof', 'marble steps'],
   modelledOn:
-    'Andalusia, Bensalem, Bucks County: Thomas U. Walter’s temple front for Nicholas Biddle (about 1834 to 1836), a colonnade of Doric columns modelled on the Theseum at Athens, wrapped round the front and both sides of an older house. Reduced in size, with six columns across the front; the older wings behind are generic',
+    'Andalusia, Bensalem, Bucks County: Thomas U. Walter’s temple front for Nicholas Biddle (about 1834 to 1836), a colonnade of Doric columns modelled on the Theseum at Athens, wrapped round the front and both sides of an older house. Reduced in size and simplified (the model has six columns across the front); the older wings behind are generic',
   influences: ['greek-revival'],
   lookFor: [
-    { label: 'Giant Doric colonnade', note: 'Plain Greek columns with no base, rising the full height of two storeys, along the front and both sides.', at: [-4.35, 5.0, 11.5] },
+    { label: 'Giant Doric colonnade', note: 'Greek columns with plain cushion capitals and no base, rising the full height of two storeys, along the front and both sides.', at: [-4.35, 5.0, 11.5] },
     { label: 'Pediment', note: 'The low triangular gable of a Greek temple, here the end of the roof turned to face the street.', at: [0, 12.2, 11.6] },
     { label: 'Triglyph frieze', note: 'Above the columns, a band divided by grooved blocks (triglyphs): the Doric order, copied from Athenian temples.', at: [4.35, 10.4, 11.7] },
     { label: 'Floor-length windows', note: 'The ground-floor windows run down to the porch floor and open like doors on to the colonnade.', at: [-4.5, 2.6, 9.2] },
