@@ -260,17 +260,32 @@ export function steelWorks(b: Builder, o: SteelWorksOpts = {}): void {
 
 /** A hot-metal ladle car: a steel bowl on a four-wheeled frame. */
 function ladleCar(b: Builder, x: number, z: number, full: boolean) {
-  b.box(5.0, 0.6, 2.4, P.castIron, { at: [x, 0.7, z] });
-  for (const dx of [-1.6, 1.6]) b.sym((s) => b.log(0.42, 0.2, P.timberBlack, { at: [x + dx, 0.2, z + s * 0.75], axis: 'x', segs: 8 }));
-  b.cyl(1.4, 2.0, P.iron, { at: [x, 1.3, z], rTop: 1.8, segs: 10 });
-  if (full) b.cyl(1.7, 0.1, 0xe0702c, { at: [x, 3.2, z], segs: 10, jitter: false });
+  const q = { jitter: false as const };
+  b.box(5.0, 0.6, 2.4, P.castIron, { at: [x, 0.7, z], ...q });
+  for (const dx of [-1.6, 1.6]) b.sym((s) => b.log(0.42, 0.2, P.timberBlack, { at: [x + dx, 0.2, z + s * 0.75], axis: 'x', segs: 8, ...q }));
+  b.cyl(1.4, 2.0, P.iron, { at: [x, 1.3, z], rTop: 1.8, segs: 10, ...q });
+  if (full) b.cyl(1.7, 0.1, 0xe0702c, { at: [x, 3.2, z], segs: 10, ...q });
 }
 
 /** A small hopper car of ore on the trestle. */
 function oreCar(b: Builder, x: number, y: number, z: number) {
-  b.extrude([[-2.2, 0], [2.2, 0], [2.6, 1.4], [-2.6, 1.4]], 2.2, P.castIron, { at: [x, y + 0.5, z] });
-  b.box(4.6, 0.4, 1.8, 0x7a4a32, { at: [x, y + 1.7, z] });
-  b.sym((s) => b.log(0.32, 0.2, P.timberBlack, { at: [x + s * 1.6, y, z], axis: 'z', segs: 6 }));
+  const q = { jitter: false as const };
+  b.extrude([[-2.2, 0], [2.2, 0], [2.6, 1.4], [-2.6, 1.4]], 2.2, P.castIron, { at: [x, y + 0.5, z], ...q });
+  b.box(4.6, 0.4, 1.8, 0x7a4a32, { at: [x, y + 1.7, z], ...q });
+  b.sym((s) => b.log(0.32, 0.2, P.timberBlack, { at: [x + s * 1.6, y, z], axis: 'z', segs: 6, ...q }));
+}
+
+/** A saddle-tank locomotive for the hot-metal cars. */
+function locomotive(b: Builder, x: number, z: number) {
+  const q = { jitter: false as const };
+  b.group({ at: [x, 0.3, z] }, () => {
+    b.box(6.0, 0.6, 2.4, P.castIron, { at: [0, 0.5, 0], ...q });
+    b.log(0.9, 3.4, P.iron, { at: [0.8, 1.1, 0], segs: 10, ...q });
+    b.box(2.0, 2.6, 2.4, P.iron, { at: [-1.8, 1.1, 0], ...q });
+    b.box(2.3, 0.15, 2.6, P.timberBlack, { at: [-1.8, 3.7, 0], ...q });
+    b.cyl(0.25, 1.1, P.timberBlack, { at: [2.0, 2.6, 0], segs: 6, ...q });
+    for (const xx of [-1.6, 0.4, 2.0]) b.sym((s) => b.log(0.5, 0.15, P.timberBlack, { at: [xx, -0.3, s * 0.75], axis: 'x', segs: 8, ...q }));
+  });
 }
 
 export const blastFurnaces: BuildingDef = {
@@ -292,29 +307,30 @@ export const blastFurnaces: BuildingDef = {
     { label: 'Downcomer and dust catcher', note: 'Gas leaves the top through the uptakes, falls down the great pipe and drops its dust in the drum before it is burnt in the stoves.', at: [-21.0, 20.0, 0.4] },
     { label: 'Ore trestle', note: 'A railway on steel legs high above the yard: cars of ore and coke dropped their loads into the bins below.', at: [-24.0, 14.8, 15.5] },
   ],
+  revisions: [
+    {
+      year: 1995,
+      note: 'The last iron was cast here on 18 November 1995. The furnaces have stood cold since: no ore comes in on the trestle, no hot metal goes out, and the steel is left to rust while the town decides what to do with them.',
+    },
+  ],
   build(b) {
     b.box(60, 0.04, 33, tint(P.gravel, -0.12), { at: [0, 0, 3.5], jitter: false });
     steelWorks(b, {});
-    // ---- the working yard: hot-metal ladles under the cast house, ore cars on the trestle, the ore yard
-    track(b, -30, 30, 11.0);
-    ladleCar(b, -21.0, 11.0, true);
-    ladleCar(b, -14.6, 11.0, false);
-    // a saddle-tank locomotive
-    b.group({ at: [1.0, 0.3, 11.0] }, () => {
-      b.box(6.0, 0.6, 2.4, P.castIron, { at: [0, 0.5, 0] });
-      b.log(0.9, 3.4, P.iron, { at: [0.8, 1.1, 0], segs: 10 });
-      b.box(2.0, 2.6, 2.4, P.iron, { at: [-1.8, 1.1, 0] });
-      b.box(2.3, 0.15, 2.6, P.timberBlack, { at: [-1.8, 3.7, 0] });
-      b.cyl(0.25, 1.1, P.timberBlack, { at: [2.0, 2.6, 0], segs: 6 });
-      for (const x of [-1.6, 0.4, 2.0]) b.sym((s) => b.log(0.5, 0.15, P.timberBlack, { at: [x, -0.3, s * 0.75], axis: 'x', segs: 8 }));
-    });
+    // the tracks stay when the works close; only what moved on them goes
     const tr = SW.trestle;
+    track(b, -30, 30, 11.0);
     b.group({ at: [0, tr.y, 0] }, () => track(b, tr.x0, tr.x1, tr.z, 0.91, { ties: 2.4, ballast: tint(P.iron, 0.1) }));
-    oreCar(b, -24.0, tr.y + 0.2, tr.z);
-    oreCar(b, -18.6, tr.y + 0.2, tr.z);
-    // the ore yard: long stockpiles of ore and limestone
-    longHeap(b, [19.0, 0, 6.0], 16, 5.0, 3.6, 0x7a4a32);
-    longHeap(b, [19.0, 0, 15.0], 16, 5.0, 3.0, 0xc4c0b2);
-    longHeap(b, [-17.0, 0, 19.0], 14, 2.0, 1.2, 0x2a2a2c);
+    // ---- the working yard (built last, so the furnace is untouched when the works go cold in 1995):
+    // hot-metal ladles under the cast house, their locomotive, ore cars on the trestle, the ore yard
+    if (!b.since(1995)) {
+      ladleCar(b, -21.0, 11.0, true);
+      ladleCar(b, -14.6, 11.0, false);
+      locomotive(b, 1.0, 11.0);
+      oreCar(b, -24.0, tr.y + 0.2, tr.z);
+      oreCar(b, -18.6, tr.y + 0.2, tr.z);
+      longHeap(b, [19.0, 0, 6.0], 16, 5.0, 3.6, 0x7a4a32, false);
+      longHeap(b, [19.0, 0, 15.0], 16, 5.0, 3.0, 0xc4c0b2, false);
+      longHeap(b, [-17.0, 0, 19.0], 14, 2.0, 1.2, 0x2a2a2c, false);
+    }
   },
 };

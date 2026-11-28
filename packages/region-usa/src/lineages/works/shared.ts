@@ -130,10 +130,10 @@ export function heap(b: Builder, at: Vec3, r: number, h: number, color: number, 
 }
 
 /** A long heap (a stockpile) along X: a ridge of material w long, d wide and h high. */
-export function longHeap(b: Builder, at: Vec3, w: number, d: number, h: number, color: number): void {
-  b.extrude([[-d / 2, 0], [d / 2, 0], [d * 0.12, h], [-d * 0.12, h]], w, color, { at, rotY: Math.PI / 2 });
-  b.cone(d / 2, h, color, { at: [at[0] - w / 2, at[1], at[2]], segs: 6 });
-  b.cone(d / 2, h, color, { at: [at[0] + w / 2, at[1], at[2]], segs: 6 });
+export function longHeap(b: Builder, at: Vec3, w: number, d: number, h: number, color: number, jitter = true): void {
+  b.extrude([[-d / 2, 0], [d / 2, 0], [d * 0.12, h], [-d * 0.12, h]], w, color, { at, rotY: Math.PI / 2, jitter });
+  b.cone(d / 2, h, color, { at: [at[0] - w / 2, at[1], at[2]], segs: 6, jitter });
+  b.cone(d / 2, h, color, { at: [at[0] + w / 2, at[1], at[2]], segs: 6, jitter });
 }
 
 /** A river or canal boat: hull of length L and beam w along X, floating at the water line. */

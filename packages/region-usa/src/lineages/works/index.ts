@@ -34,17 +34,7 @@ const lineage: Lineage = {
       def: ironFurnace,
     },
     { from: 1886, builtUntil: 1925, def: silkMill },
-    {
-      from: 1907,
-      builtUntil: 1955,
-      end: {
-        year: 1995,
-        fate: 'ruin',
-        note:
-          'Foreign steel, new mini-mills and old plant ran Bethlehem Steel down through the 1980s. On 18 November 1995 the last iron was cast at the Bethlehem furnaces, and the works stood cold, rusting, while the town argued over what to do with them.',
-      },
-      def: blastFurnaces,
-    },
+    { from: 1907, builtUntil: 1955, def: blastFurnaces },
     { from: 1917, builtUntil: 1930, def: daylightFactory },
     { from: 2011, def: steelStacks },
     { from: 2016, def: fulfilmentCenter },

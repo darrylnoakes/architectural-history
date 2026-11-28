@@ -645,6 +645,8 @@ export const site: Site = {
   detailPatches: [
     // the canal, from the dam to its tail below the lock
     { x0: -362, z0: 82, x1: -141, z1: 112 },
+    // the stream under the house in the woods
+    { x0: -168, z0: -414, x1: -132, z1: -378 },
   ],
   clearings: [
     { x: 0, z: RAIL_Z, r: 70 },

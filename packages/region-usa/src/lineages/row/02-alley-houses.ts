@@ -76,12 +76,12 @@ export const alleyHouses: BuildingDef = {
   style: 'Federal-period city vernacular',
   date: 'c. 1808',
   summary:
-    'In Philadelphia the poorest tenants lived behind the streets, in alleys and courts filled with "trinity" houses: one room on each of three floors, joined by a winding stair in a corner, the whole house hardly four metres square. ' +
+    'In Philadelphia the poorest tenants lived behind the streets, in alleys and courts filled with "trinity" houses: one room on each of three floors, joined by a winding stair in a corner, each floor only four or five metres square. ' +
     'The name is usually explained as three rooms for the Father, the Son and the Holy Ghost. ' +
-    'Landlords packed them into back lots in short rows round a paved court, which shared one pump and a row of privies; carters, labourers, sailors and widows rented them by the week. ' +
-    'Here the city form comes to a town that is growing, in brick laid in Flemish bond, with marble steps and shuttered sash windows that copy, at a third of the size, the row houses on the main street.',
+    'Landlords packed them into back lots in short rows round a paved court, which shared one pump and a row of privies; carters, labourers, sailors and widows rented them. ' +
+    'Here the city form, rare outside Philadelphia, comes to a town that is growing, in brick laid in Flemish bond, with marble steps and shuttered sash windows that copy, at a third of the size, the row houses on the main street.',
   materials: ['brick', 'marble steps and lintels', 'cedar shingles', 'painted pine sashes and shutters'],
-  modelledOn: 'The trinity houses in the courts and alleys of Philadelphia, such as those around Elfreth’s Alley, in general terms',
+  modelledOn: 'The trinity houses in the courts and alleys of Philadelphia, such as those on and off Elfreth’s Alley (Bladen’s Court), in general terms',
   lookFor: [
     { label: 'Trinity house', note: 'Three storeys of one room each, one above the other, each house one window wide.', at: [-6.6, 5.4, BACK_Z + HD + 0.3] },
     { label: 'Paved court', note: 'The houses face a shared court of brick paving, not a street; a gutter down the middle carried off the waste water.', at: [-3.0, 0.3, 0.0] },

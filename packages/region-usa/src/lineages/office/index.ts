@@ -31,7 +31,7 @@ const lineage: Lineage = {
         year: 2019,
         fate: 'cleared',
         note:
-          'The steel company went bankrupt in 2001, and its tower stood empty from 2007. Early on 19 May 2019 it was brought down with explosives in about sixteen seconds, as Martin Tower was in Bethlehem, and the site was sold for building.',
+          'The steel company went bankrupt in 2001, and its tower stood empty from 2007. Early on 19 May 2019 it was brought down with explosives in about sixteen seconds, as Martin Tower was in Bethlehem, and the site was cleared for new building.',
       },
       def: corporateTower,
     },

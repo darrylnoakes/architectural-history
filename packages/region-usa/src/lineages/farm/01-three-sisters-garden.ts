@@ -145,10 +145,10 @@ export const threeSistersGarden: BuildingDef = {
   style: 'Lenape (Late Woodland)',
   date: 'c. 1000 to 1740',
   summary:
-    'Lenape women owned and worked the fields of the hamlet, planting maize, beans and squash together in low hills of hoed earth: the beans climb the maize, ' +
+    'Lenape women held and worked the fields of the hamlet, planting maize, beans and squash together in low hills of hoed earth: the beans climb the maize, ' +
     'and the broad squash leaves shade out the weeds. "Three Sisters" is the Haudenosaunee name for the three crops; the Lenape grew them in the same way. ' +
     'Men cleared the ground by girdling and burning trees, and when after some years the soil tired, the field was left to go back to woods and a new one was made. ' +
-    'Maize reached the Delaware valley around AD 1000 or a little later, and archaeologists still debate how far the Lenape relied on it rather than on fishing, hunting and gathering.',
+    'Maize reached the Delaware valley around AD 1000 or a little later; beans seem to have come only around 1300, so the three crops grown together belong to the later centuries of this stage, and archaeologists still debate how far the Lenape relied on them rather than on fishing, hunting and gathering.',
   materials: ['earth', 'maize, beans and squash', 'saplings', 'chestnut and elm bark'],
   modelledOn:
     'A generic reconstruction. The watch platform follows the hut on posts in a maize field that John White drew at the Algonquian town of Secotan, in what is now North Carolina, in 1585; early colonists in the Delaware valley describe the same planting in hills.',
@@ -156,7 +156,7 @@ export const threeSistersGarden: BuildingDef = {
     { label: 'Maize hills', note: 'Low mounds of earth, hoed up round several stalks each; the hills were reused year after year until the field was let go.', at: [-4.4, 1.6, 4.6] },
     { label: 'Climbing beans', note: 'Planted once the maize was knee high, the beans twine up its stalks and put back into the soil some of what the maize takes out.', at: [-8.4, 1.0, 1.1] },
     { label: 'Squash between the hills', note: 'Big leaves on long vines cover the ground, keep the soil moist and smother weeds.', at: [-2.4, 0.4, -0.7] },
-    { label: 'Watch platform', note: 'A shelter on posts where children and older people sat to scare off crows, deer and raccoons as the maize ripened.', at: [9.0, 2.6, -1.0] },
+    { label: 'Watch platform', note: 'A shelter on posts where a watcher sat to scare off crows, deer and raccoons as the maize ripened, like the one John White drew in a cornfield in North Carolina in 1585.', at: [9.0, 2.6, -1.0] },
     { label: 'Storage pit', note: 'Dug into the ground, lined with bark and grass and capped with earth, it kept dried maize and beans through the winter.', at: [11.0, 0.3, 6.8] },
   ],
   build(b) {

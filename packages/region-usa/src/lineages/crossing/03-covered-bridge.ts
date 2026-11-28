@@ -37,10 +37,10 @@ export const coveredBridge: BuildingDef = {
     'A turnpike-age bridge company, chartered by the state and paid by tolls, throws a timber bridge across the river in three spans on two stone piers. ' +
     'Each side is a great arch-truss: a timber truss of posts and braces stiffened by a curved arch of timbers bolted to it, which springs from the piers well below the road and rises almost to the roof. ' +
     'The whole is boarded in and roofed with shingles, not for the travellers but to keep rain off the joints, where rot starts; covered, the timbers lasted generations. ' +
-    'Timothy Palmer of Newburyport, who had covered his Permanent Bridge at Philadelphia the year before, built the bridge at Easton that this one follows, and covered bridges became the usual American river crossing for most of a century.',
+    'Timothy Palmer of Newburyport, whose Permanent Bridge at Philadelphia, finished in 1805, had just been roofed and boarded in as the first covered bridge in the country, built the bridge at Easton that this one follows, and covered bridges became the usual American river crossing for most of a century.',
   materials: ['white pine and oak timber', 'pine weatherboards', 'cedar shingles', 'cut stone piers', 'iron bolts'],
   modelledOn:
-    'Timothy Palmer’s bridge over the Delaware at Easton (opened 1806, replaced 1895): three timber arch-truss spans on two stone piers with pointed cutwaters, boarded and roofed, with a row of small windows under the eaves. Much shorter here, and the truss shown is the arch-truss as Palmer and Theodore Burr built it, simplified',
+    'Timothy Palmer’s bridge over the Delaware at Easton (opened 1806, replaced 1895): three timber spans of about 155 ft on two stone piers, boarded and roofed. Much shorter here; the cutwaters and the row of small windows under the eaves are generic, and the truss shown is the arch-truss as Palmer and Theodore Burr built it, simplified',
   lookFor: [
     { label: 'Arch-truss', note: 'A timber truss of upright posts and diagonal braces, with a laminated timber arch bolted on, springing from the piers: open the bridge to see it.', at: [-3.6, 3.0, 8.1] },
     { label: 'Weatherboarding', note: 'The sides are boarded to keep the trusses dry. The boarding dips in shallow curves between the piers, where the arches spring low.', at: [-4.3, 1.6, -8.3] },

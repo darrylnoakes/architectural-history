@@ -30,7 +30,7 @@ export const templeBank: BuildingDef = {
     'Marble is spent on the front alone: the sides are brick, stuccoed and ruled to look like stone.',
   materials: ['Pennsylvania marble', 'stuccoed brick', 'tin roof', 'cast iron'],
   lookFor: [
-    { label: 'Doric portico', note: 'Six fat columns with no bases and plain cushion capitals: the Greek Doric of the Parthenon, the order Americans thought the most manly and republican.', at: [-3.6, POD + 3.2, ZP - 0.1] },
+    { label: 'Doric portico', note: 'Six fat columns with no bases and plain round capitals under a square slab: the Greek Doric of the Parthenon, the sternest and plainest of the orders.', at: [-3.6, POD + 3.2, ZP - 0.1] },
     { label: 'Pediment', note: 'The low triangular gable of a temple front, its slope copied from Greek measured drawings rather than the steeper Roman pitch.', at: [0, ROOF + 0.55, ZP + 0.3] },
     { label: 'Triglyph frieze', note: 'The band of grooved blocks above the columns, the ends of beams in a timber temple, faithfully copied in stone.', at: [2.9, TOP + 0.9, ZP + 0.2] },
     { label: 'Blind front', note: 'No windows face the street: a bank wanted to look like a strongbox. The light comes in from the sides.', at: [3.6, POD + 2.6, ZB1 + 0.2] },

@@ -127,8 +127,8 @@ export const publicHousing: BuildingDef = {
   date: 'c. 1939',
   summary:
     'In the Depression Washington paid for housing for the first time in peacetime: first through the Public Works Administration, then, after the Housing Act of 1937, through local housing authorities. Old rows judged to be slums were cleared and replaced by new estates. ' +
-    'The architects had studied the workers’ housing of Germany and the Netherlands, and they built in its manner: plain flat-roofed blocks of two and three storeys, narrow, so that most flats had windows on two sides for light and air, set in open courts instead of along the street. ' +
-    'Steel casement windows, concrete door canopies and wrap-round corner windows are the modern touches; the courts held playgrounds and drying yards. One of the first, the Carl Mackley Houses in Philadelphia, was built with federal money for a hosiery workers’ union in 1933 to 1935.',
+    'The architects had studied the workers’ housing of Germany and the Netherlands, and they built in its manner: plain flat-roofed blocks of two and three storeys, narrow, so that most apartments had windows on two sides for light and air, set in open courts instead of along the street. ' +
+    'Steel casement windows, concrete door canopies and wrap-round corner windows are the modern touches; the courts held playgrounds and drying yards. One of the first, the Carl Mackley Houses in Philadelphia, was built with federal money for a hosiery workers’ union in 1933 to 1934 and opened in 1935.',
   materials: ['brick', 'concrete', 'steel casement windows', 'tar and gravel roofs'],
   modelledOn: 'The Carl Mackley Houses, Philadelphia (Oskar Stonorov and Alfred Kastner, with W. Pope Barney, 1933 to 1935), for the flat roofs, open courts and roof terrace, in general terms',
   lookFor: [

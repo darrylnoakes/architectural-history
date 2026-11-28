@@ -13,7 +13,7 @@ const N = Math.PI; // front faces north (-z)
  * Four things shape which plot holds what.
  *
  * The Lenape hamlet stands on the river terrace by the ford, at no particular angle to anything,
- * and every plot of it is cleared for good in 1741 (`until`): the town that follows is surveyed
+ * and every plot of it is cleared for good in 1742 (`until`): the town that follows is surveyed
  * over it on a grid and nothing is built on what was there.
  *
  * In the old town some plots stop at a durable building (`keep`), which is how a stone house of
@@ -28,7 +28,7 @@ const N = Math.PI; // front faces north (-z)
  */
 
 /** The year the Lenape plots are cleared. */
-const GONE = 1741;
+const GONE = 1742;
 /** The year the urban renewal authority's bulldozers arrived. */
 const RENEWAL = 1965;
 
@@ -36,7 +36,7 @@ const RENEWAL = 1965;
 const ELSEWHERE_STORES = ['trading-post', 'market-house', 'market-hall', 'shopping-center', 'shopping-mall'];
 
 export const plots: Plot[] = [
-  // ================================================================ the Lenape hamlet (to 1741)
+  // ================================================================ the Lenape hamlet (to 1742)
   { id: 'wigwam-1', lineage: 'home', x: -30, z: 55, rotY: 0.5, seed: 101, until: GONE },
   { id: 'wigwam-2', lineage: 'home', x: -58, z: 90, rotY: 2.7, seed: 102, until: GONE },
   { id: 'wigwam-3', lineage: 'home', x: 30, z: 52, rotY: -0.5, seed: 103, until: GONE },
@@ -44,7 +44,7 @@ export const plots: Plot[] = [
   { id: 'wigwam-5', lineage: 'home', x: -70, z: 46, rotY: 1.2, seed: 105, until: GONE },
   { id: 'wigwam-6', lineage: 'home', x: -24, z: 18, rotY: -0.9, seed: 106, until: GONE },
   { id: 'longhouse', lineage: 'mansion', x: 38, z: 14, rotY: 0.35, seed: 107, until: GONE },
-  { id: 'longhouse-2', lineage: 'mansion', x: -62, z: 8, rotY: -0.3, seed: 108, until: GONE },
+  { id: 'longhouse-2', lineage: 'mansion', x: -64, z: 21, rotY: -0.3, seed: 108, until: GONE },
   { id: 'garden-1', lineage: 'farm', x: -118, z: 34, rotY: 0.2, seed: 109, until: GONE },
   { id: 'garden-2', lineage: 'farm', x: 112, z: 28, rotY: -0.15, seed: 110, until: GONE },
   // a trader's storehouse beside the hamlet, in its last decades

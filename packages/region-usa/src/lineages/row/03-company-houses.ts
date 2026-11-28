@@ -93,7 +93,7 @@ export const companyHouses: BuildingDef = {
     'Company houses were plain and built to a pattern: double houses, two dwellings under one roof sharing a party wall and a chimney, two rooms deep, with a lean-to kitchen behind, a garden and a privy at the back and a pump in the street. ' +
     'They were of stone, brick or frame, whatever was cheapest locally. The rent came out of the wages, so a man who left the company could lose his home with his job.',
   materials: ['fieldstone or brick', 'cedar shingles or slate', 'painted pine sashes', 'board privies'],
-  modelledOn: 'The Lehigh Crane Iron Company’s houses for its workers on Wood and Church Streets, Catasauqua (from the 1840s), in general terms',
+  modelledOn: 'The Lehigh Crane Iron Company’s houses for its workers on Wood and Church Streets, Catasauqua (built under David Thomas from the 1840s; the exact years are not recorded), in general terms',
   lookFor: [
     { label: 'Double house', note: 'Two houses built as one, mirror images either side of a shared party wall: cheaper than two separate houses.', at: [-6.4, 3.2, ZF + 0.3] },
     { label: 'Shared chimney', note: 'One central stack on the ridge carries the flues of both houses.', at: [-6.4, EAVE + RISE + 1.2, ZF - DD / 2] },

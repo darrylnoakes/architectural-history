@@ -105,7 +105,7 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 - `builtUntil`: the last year the type was still being newly built, if well before the next stage.
 - `end`: what became of the type if it did not simply last until replaced. Use `dispossession` from
-  `packages/region-usa/src/ends.ts` for every Lenape stage (cleared, 1740), `renewedBy(year)` for
+  `packages/region-usa/src/ends.ts` for every Lenape stage (cleared, 1742), `renewedBy(year)` for
   flimsy types that were always rebuilt (cabins, the first log buildings), or a custom
   `{ year, fate: 'ruin' | 'cleared', note }` for a datable event (the briefs name them). Durable
   types that could still stand today get no `end`.

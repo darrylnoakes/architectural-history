@@ -42,7 +42,7 @@ export const tallOfficeBuilding: BuildingDef = {
     { label: 'Elevator house and water tank', note: 'On the roof, the room for the elevator’s winding machinery, and a timber tank that keeps water under pressure for the upper floors and the fire hoses.', at: [5.5, TOP + CORN + 4.0, -6.5] },
   ],
   modelledOn:
-    'The Wainwright Building, St Louis (Adler and Sullivan, 1890 to 1891), for the base, the piers, the terracotta spandrels, the attic with round windows and the cornice slab, with the light court at the back; the Land Title Building, Philadelphia (D. H. Burnham and Company, 1897 to 1898), as the type reached Pennsylvania. Ten storeys and the granite base are generic',
+    'The Wainwright Building, St Louis (Adler and Sullivan, 1890 to 1891), for the base, the piers, the terracotta spandrels, the attic with round windows and the cornice slab, with the light court at the back; the Land Title Building, Philadelphia (D. H. Burnham and Company, 1897 to 1898), as the type reached Pennsylvania; for the date, Allentown’s first tall building, the Allentown National Bank on Center Square (Jacoby, Weishampel and Biggin, begun 1903, opened 1905), eight storeys on a steel frame with the bank on the ground floor. Ten storeys and the granite base are generic',
   influences: ['skyscraper'],
   build(b) {
     const S = new Soup(b);

@@ -133,7 +133,7 @@ export const rowHouses: BuildingDef = {
     { label: 'Front porch', note: 'Each house has its own wooden porch with turned posts and a spindle frieze, joined to the next in one long run.', at: [-10.0, PL + 2.4, ZF + PORCH] },
     { label: 'Corner store', note: 'The end house is a store, its door set on the cut-off corner so that it faces both streets.', at: [X0 + 5 * HW + SW - 0.5, 2.0, ZF - 0.5] },
     { label: 'Narrow fronts', note: 'Each house is one door and one window wide, little more than four metres: the builder fitted as many to the block as he could.', at: [X0 + 1.5 * HW, PL + G1 + 1.2, ZF + 0.1] },
-    { label: 'Back buildings and alley', note: 'Narrow two-storey kitchens run back from each house; the yards behind open on to an alley for coal and rubbish.', at: [-8.8, EAVE - 0.6, ZB - ELL_D] },
+    { label: 'Back buildings and alley', note: 'Narrow two-storey kitchens run back from each house; the yards behind open on to an alley for coal deliveries and ashes.', at: [-8.8, EAVE - 0.6, ZB - ELL_D] },
   ],
   build(b) {
     const brick = b.pick([P.brickRed, tint(P.brickRed, -0.05), P.brickOrange, mix(P.brickRed, P.brickDark, 0.35)]);

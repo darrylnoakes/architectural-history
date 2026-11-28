@@ -11,8 +11,8 @@ export const eras: Era[] = [
       'The valley is part of the homeland of the Lenape, which their descendants call Lenapehoking. They live in small unwalled hamlets on the ' +
       'terraces above the river, moving with the seasons between fishing places, gardens and hunting camps. Houses are frames of bent saplings ' +
       'covered with sheets of bark: round or oval wigwams for one family, longer houses for several related families. Nothing is built to outlast ' +
-      'its poles, and nothing needs to. The most durable things the Lenape make are their paths, and many of those are roads today.',
-    traits: ['Frames of bent saplings covered with bark', 'Wigwams and small longhouses', 'Unwalled hamlets, moved every generation or so', 'Gardens of maize, beans and squash', 'Fish weirs and dugout canoes'],
+      'its poles, and nothing needs to. The most durable things the Lenape make are their paths, and some of those are roads today.',
+    traits: ['Frames of bent saplings covered with bark', 'Wigwams and small longhouses', 'Unwalled hamlets, moved as soil and firewood ran out', 'Gardens of maize, beans and squash', 'Fish weirs and dugout canoes'],
     materials: ['Saplings and bark cord', 'Elm and chestnut bark', 'Rush mats', 'Stone, bone and fired clay'],
     color: 0x7f9461,
     env: { streets: 'track', treeCover: 0.95, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30] },
@@ -75,7 +75,7 @@ export const eras: Era[] = [
       'Americans see their republic as the heir of ancient Greece, and the temple becomes the fashion for everything: banks, courthouses, churches ' +
       'and houses put on columns, pediments and white paint. In 1829 a canal reaches the town, bringing anthracite coal down from the mountains; ' +
       'from 1840 that coal smelts iron in tall stone furnaces on the river bank, and the iron company builds rows of houses for its men. Far to ' +
-      'the west carpenters begin nailing houses together from thin sawn studs, the balloon frame, though builders here keep to brick and stone.',
+      'the west carpenters begin nailing houses together from thin sawn studs, the balloon frame, though builders here keep to brick, stone and heavy timber.',
     traits: ['Temple fronts with columns and pediments', 'White paint and green shutters', 'Houses turned gable end to the street', 'Canal locks and coal boats', 'Stone blast furnaces and company houses'],
     materials: ['Brick, often painted or stuccoed', 'Marble and granite', 'White pine boards', 'Cast iron', 'The first local slate'],
     color: 0xd8d2bd,
@@ -104,11 +104,11 @@ export const eras: Era[] = [
     to: 1900,
     tagline: 'Turrets, porches and the first steel',
     summary:
-      'The Centennial Exhibition of 1876 in Philadelphia shows Americans the newest machinery and, for the first time, their own colonial past. ' +
+      'The Centennial Exhibition of 1876 in Philadelphia shows Americans the newest machinery and reminds them of their own colonial past.' +
       'Houses grow irregular and ornamental: turrets, wraparound porches and shingles cut in patterns, all made cheap by the balloon frame and ' +
       'the jigsaw. Fortunes from iron, coal and silk build stone mansions, and thousands of families newly arrived from central and southern ' +
       'Europe fill rows of brick houses beside the mills. In Chicago and New York the steel frame and the elevator produce the first ' +
-      'skyscrapers; the steel is rolled in towns like this one.',
+      'skyscrapers, much of their steel rolled in Pennsylvania.',
     traits: ['Asymmetry, turrets and wraparound porches', 'Patterned shingles and turned spindlework', 'Round arches in rough-faced stone', 'Brick row houses by the hundred', 'Electric streetcars from the 1890s'],
     materials: ['Balloon frames of sawn lumber', 'Pressed brick and terracotta', 'Rock-faced stone', 'Slate', 'Steel beams'],
     color: 0xa0704a,
@@ -122,7 +122,7 @@ export const eras: Era[] = [
     tagline: 'Skyscrapers, bungalows and the motor car',
     summary:
       'The town is now a city, and from 1908 its mill rolls the wide-flange beams that make tall buildings cheaper everywhere. Since the Chicago ' +
-      'fair of 1893 public buildings have been white classical palaces by architects trained in Paris: city halls, libraries, banks and stations. ' +
+      'fair of 1893 public buildings have been white classical palaces in the manner of the Paris École des Beaux-Arts: city halls, libraries, banks and stations. ' +
       'Office buildings pass ten storeys and by the late 1920s reach a stepped Art Deco tower. Families move out along the streetcar lines to ' +
       'foursquares and bungalows, some delivered by rail as kits, and the first garages appear on the back alleys.',
     traits: ['Steel-framed office buildings', 'Beaux-Arts classicism for anything public', 'Foursquares and bungalows', 'Concrete factories that are all window', 'Movie palaces', 'The first garages and gas stations'],
@@ -137,7 +137,7 @@ export const eras: Era[] = [
     to: 1945,
     tagline: 'Streamlines and public works',
     summary:
-      'Private building almost stops in 1930. What gets built is paid for by the federal government: post offices and courthouses in a stripped, ' +
+      'Private building all but stops in the early 1930s. What gets built is paid for by the federal government: post offices and courthouses in a stripped, ' +
       'modern classicism, schools, bridges, parks and the first public housing. What private money there is goes into small things with a ' +
       'streamlined look borrowed from trains and aeroplanes: diners, gas stations, shopfronts faced in glass and enamel. European modernists ' +
       'arrive as refugees and begin to teach. From 1940 the mills run day and night for the war.',
@@ -157,7 +157,7 @@ export const eras: Era[] = [
       'farmland, dozens a day, and shops, motels, drive-ins and hamburger stands follow along the highway, each with a sign big enough to read ' +
       'at speed. The new suburbs are for white families: lenders’ rules and builders’ covenants keep most Black families out. Downtown answers ' +
       'the shopping mall with urban renewal: whole blocks cleared for parking, glass office slabs and concrete civic plazas.',
-    traits: ['Ranch and split-level houses with a picture window and a lawn', 'The strip: signs larger than buildings', 'Glass-walled office slabs', 'Shopping centres in a sea of parking', 'Blocks of the old town cleared'],
+    traits: ['Ranch and split-level houses with a picture window and a lawn', 'The strip: signs larger than buildings', 'Glass-walled office slabs', 'Shopping centers in a sea of parking', 'Blocks of the old town cleared'],
     materials: ['Platform frames and plywood', 'Aluminium siding', 'Plate glass and curtain walls', 'Concrete block', 'Asphalt'],
     color: 0xd49a4a,
     env: { streets: 'tarmac', treeCover: 0.24, ground: P.gravel, fields: P.crop, extent: 390, fieldSize: [60, 80] },

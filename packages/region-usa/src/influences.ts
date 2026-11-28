@@ -39,7 +39,7 @@ export const influences: Influence[] = [
     region: 'germany',
     at: [49.4, 8.2],
     title: 'The Pennsylvania Germans',
-    text: 'German-speaking farmers from the Palatinate, Switzerland and Alsace settle inland Pennsylvania from 1683, and in great numbers after 1710. They bring the house planned round a central kitchen chimney, steep roofs with kicked eaves and, from the Alpine foothills, the barn built into a bank with an overhanging forebay, which becomes the Pennsylvania barn.',
+    text: 'German-speaking farmers from the Palatinate, Switzerland and Alsace settle inland Pennsylvania from 1683, Swiss Mennonites in Lancaster County from 1710, and in great numbers from the 1720s. They bring the house planned round a central kitchen chimney, steep roofs with kicked eaves and, from the Alpine foothills, the barn built into a bank with an overhanging forebay, which becomes the Pennsylvania barn.',
   },
   {
     id: 'georgian-pattern-books',
@@ -49,7 +49,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [51.5, -0.1],
     title: 'Georgian by the book',
-    text: 'Builders’ handbooks printed in London, such as James Gibbs’s Book of Architecture (1728), give colonial carpenters the symmetrical Georgian front, the sash window, the pedimented doorway and the church steeple. Philadelphia’s master builders work straight from them.',
+    text: 'Books printed in London, from James Gibbs’s Book of Architecture (1728) to cheap builders’ handbooks, give colonial carpenters the symmetrical Georgian front, the sash window, the pedimented doorway and the church steeple. Philadelphia’s master builders copy freely from them.',
   },
   {
     id: 'adam-style',
@@ -68,7 +68,7 @@ export const influences: Influence[] = [
     place: 'Philadelphia',
     at: [39.95, -75.18],
     title: 'The covered bridge',
-    text: 'Timothy Palmer’s Permanent Bridge over the Schuylkill at Philadelphia (1805) is the first in America to be given walls and a roof, to keep the rain off its timber trusses. Theodore Burr and Lewis Wernwag span wider rivers with arches and trusses combined, and for most of a century the covered bridge is the usual American river crossing.',
+    text: 'Timothy Palmer’s Permanent Bridge over the Schuylkill at Philadelphia (1805) is generally counted the first in America to be given walls and a roof, to keep the rain off its timber trusses. Theodore Burr and Lewis Wernwag span wider rivers with arches and trusses combined, and for most of a century the covered bridge is the usual American river crossing.',
   },
   {
     id: 'greek-revival',
@@ -87,7 +87,7 @@ export const influences: Influence[] = [
     place: 'the Lehigh Valley',
     at: [40.86, -75.74],
     title: 'Coal by canal',
-    text: 'The Erie Canal (1825) sets off a canal fever. On the Lehigh, Josiah White and Erskine Hazard finish a navigation from the coal landings at Mauch Chunk to the Delaware in 1829, and anthracite, the hard coal that burns almost without smoke, begins to heat the cities of the coast and to fire furnaces and forges.',
+    text: 'The Erie Canal (1825) sets off a canal fever. On the Lehigh, Josiah White and Erskine Hazard, who have floated coal down in one-way arks since 1820, finish a canal for boats both ways from Mauch Chunk to the Delaware in 1829, and anthracite, the hard coal that burns almost without smoke, comes down in bulk to heat the cities of the coast and fire furnaces and forges.',
   },
   {
     id: 'balloon-frame',
@@ -96,7 +96,7 @@ export const influences: Influence[] = [
     place: 'Chicago',
     at: [41.88, -87.63],
     title: 'The balloon frame',
-    text: 'In Chicago in the early 1830s carpenters stop cutting heavy posts and joints and nail a building together from thin sawn studs running the full height of the wall. With machine-cut nails and sawmill lumber a small crew can frame a house in days. It makes possible the fast growth of American towns and the ornate wooden houses of the later century.',
+    text: 'In Chicago in the early 1830s (and perhaps elsewhere in the Midwest at the same time) carpenters stop cutting heavy posts and joints and nail a building together from thin sawn studs running the full height of the wall. With machine-cut nails and sawmill lumber a small crew can frame a house in days. It makes possible the fast growth of American towns and the ornate wooden houses of the later century.',
   },
   {
     id: 'anthracite-iron',
@@ -105,7 +105,7 @@ export const influences: Influence[] = [
     place: 'Wales',
     at: [51.78, -3.76],
     title: 'Hot blast from Wales',
-    text: 'David Thomas, an ironmaster at Ynyscedwyn in south Wales, has learned to smelt iron with hard anthracite coal by blowing heated air into the furnace. The Lehigh Crane Iron Company brings him over, and his furnace at Catasauqua goes into blast on 4 July 1840. Within a few years the Lehigh Valley is one of the country’s great iron districts.',
+    text: 'At Ynyscedwyn in south Wales in 1837 the ironmaster George Crane and his furnace manager David Thomas smelt iron with hard anthracite coal by blowing heated air into the furnace. The Lehigh Crane Iron Company brings Thomas over, and his furnace at Catasauqua goes into blast on 4 July 1840. Within a few years the Lehigh Valley is one of the country’s great iron districts.',
   },
   {
     id: 'gothic-revival',
@@ -143,7 +143,7 @@ export const influences: Influence[] = [
     place: 'Philadelphia',
     at: [39.98, -75.21],
     title: 'The Centennial',
-    text: 'Some ten million visitors to the Centennial Exhibition in Philadelphia see the Corliss engine, the telephone and, among the exhibits, relics of colonial days. Interest in the country’s own early buildings begins here and grows into the Colonial Revival, the most lasting of American house styles.',
+    text: 'Nearly ten million admissions are counted at the Centennial Exhibition in Philadelphia. Visitors see the Corliss engine, the telephone and, among the exhibits, relics of colonial days. Interest in the country’s own early buildings begins here and grows into the Colonial Revival, the most lasting of American house styles.',
   },
   {
     id: 'skyscraper',
@@ -153,7 +153,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [51.51, -0.14],
     title: 'The steel frame and the skyscraper',
-    text: 'After the fire of 1871 Chicago rebuilds upward. William Le Baron Jenney’s Home Insurance Building (1885) hangs its walls on a metal skeleton, the safety elevator makes upper floors worth renting, and Louis Sullivan gives the tall office building a form of its own. By the 1900s steel frames are going up in London, and later in every large city.',
+    text: 'After the fire of 1871 Chicago rebuilds upward. William Le Baron Jenney’s Home Insurance Building (1885), often called the first skyscraper though historians now doubt it, carries much of its weight on a metal frame, the safety elevator makes upper floors worth renting, and Louis Sullivan gives the tall office building a form of its own. By the 1900s steel frames are going up in London, and later in every large city.',
   },
   {
     id: 'beaux-arts',
@@ -182,7 +182,7 @@ export const influences: Influence[] = [
     place: 'Chicago',
     at: [41.87, -87.71],
     title: 'Houses by mail',
-    text: 'From 1908 Sears, Roebuck sells whole houses from a catalogue: every stud and rafter cut to length and numbered, with nails, paint and a book of instructions, delivered by rail in a boxcar or two. Sears, Aladdin and their rivals ship well over a hundred thousand before 1940.',
+    text: 'From 1908 Sears, Roebuck sells whole houses from a catalogue, and from about 1916 every stud and rafter comes cut to length and numbered, with nails, paint and a book of instructions, delivered by rail in a boxcar or two. Sears alone sells some 70,000 by 1940, and Aladdin and other rivals many more.',
   },
   {
     id: 'wide-flange-beam',
@@ -209,7 +209,7 @@ export const influences: Influence[] = [
     dir: 'out',
     place: 'Germany and France',
     region: 'germany',
-    at: [51.84, 12.23],
+    at: [51.98, 9.83],
     title: 'Factories and grain elevators',
     text: 'In 1913 Walter Gropius publishes photographs of American concrete factories and grain elevators, and Le Corbusier reprints them ten years later. Buildings put up by engineers with no thought of style become models for the Modern Movement, which America will import again in the 1930s.',
   },
@@ -240,7 +240,7 @@ export const influences: Influence[] = [
     place: 'the American roadside',
     at: [35.28, -120.66],
     title: 'Buildings for the motorist',
-    text: 'The car calls up building types of its own: the gas station, the motel (the word is first used in California in 1925), the diner hauled to its site from a factory, the drive-in. Each has to be understood in a few seconds from a moving car, so the sign grows until it matters more than the building.',
+    text: 'The car calls up building types of its own: the gas station, the motel (the word is said to have been coined at San Luis Obispo, California, in 1925), the diner hauled to its site from a factory, the drive-in. Each has to be understood in a few seconds from a moving car, so the sign grows until it matters more than the building.',
   },
   {
     id: 'modernists-arrive',
@@ -259,7 +259,7 @@ export const influences: Influence[] = [
     place: 'Pennsylvania',
     at: [40.05, -78.5],
     title: 'The superhighway',
-    text: 'The Pennsylvania Turnpike opens in 1940 on the bed of an unfinished railroad: four lanes, no crossroads, no traffic lights, gentle curves and service plazas. It is the model for the interstate highways begun in 1956, which let the city spread as far as a car can drive in half an hour.',
+    text: 'The Pennsylvania Turnpike opens in 1940, largely on the bed and through the tunnels of an unfinished railroad: four lanes, no crossroads, no traffic lights, gentle curves and service plazas. It is the model for the interstate highways begun in 1956, which let the city spread as far as a car can drive in half an hour.',
   },
   {
     id: 'levittown',
@@ -307,6 +307,6 @@ export const influences: Influence[] = [
     region: 'germany',
     at: [51.48, 6.78],
     title: 'Furnaces as monuments',
-    text: 'When the blast furnaces at Duisburg-Meiderich close in 1985, the landscape architect Peter Latz keeps them standing in a public park, lit at night. American steel towns facing the same closures study it: do not clear the works, make them the monument.',
+    text: 'When the blast furnaces at Duisburg-Meiderich close in 1985, the landscape architect Peter Latz keeps them standing in a public park, lit at night. American steel towns facing the same closures take note: in Bethlehem, the founder of the arts group ArtsQuest brings the idea home from the Ruhr for what becomes SteelStacks. Do not clear the works; make them the monument.',
   },
 ];

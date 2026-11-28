@@ -46,7 +46,7 @@ export const corporateTower: BuildingDef = {
     'At its height the steel company is the second largest in the country, and in 1969 it begins a headquarters to match: not downtown but in a park on the edge of town, ringed with lawns and parking, for staff who now drive to work. ' +
     'Twenty-one storeys rise on a frame of some 14,000 tonnes of steel, faced with panels of porcelain-enamelled steel in grey and beige that make tall vertical stripes. ' +
     'The plan is a cross rather than a square, so that every arm has corners: more corner offices for the managers. ' +
-    'Within five years the company is laying off its office staff by the thousand; the tower outlives it.',
+    'Within five years the company is losing money and laying off its office staff by the thousand; the tower outlives it.',
   materials: ['steel frame', 'porcelain-enamelled steel panels', 'tinted glass', 'concrete', 'asphalt'],
   lookFor: [
     { label: 'Cross-shaped plan', note: 'Each corner of the tower is cut deeply back, so the floor is a cross with eight outside corners: more corner offices for the company’s managers.', at: [TX + A - NOTCH + 0.4, 55, TZ + A - NOTCH + 0.4] },

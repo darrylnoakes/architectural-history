@@ -49,8 +49,8 @@ export const fishWeir: BuildingDef = {
   modelledOn:
     'Generic. Based on the V-shaped stone fish weirs recorded in the Delaware and its tributaries and on early accounts of Lenape shad fishing; the details of the trap and camp are a reconstruction',
   lookFor: [
-    { label: 'Stone weir', note: 'Two low walls of river stones in a V across the shallows, pointing downstream so the current gathers the fish toward the point.', at: [-3.0, -0.6, -16.6] },
-    { label: 'Basket trap', note: 'A long woven basket set in the gap at the point of the V: fish swept in by the current cannot swim back out against it.', at: [8.0, -0.4, -21.0] },
+    { label: 'Stone weir', note: 'Two low walls of river stones in a V across the shallows, pointing downstream so the current gathers the fish toward the point.', at: [3.0, -0.6, -16.9] },
+    { label: 'Basket trap', note: 'A long woven basket set in the gap at the point of the V: fish swept in by the current cannot swim back out against it.', at: [-8.0, -0.4, -21.0] },
     { label: 'Drying racks', note: 'Split shad hung on racks of poles to dry in the wind and smoke over slow fires, so they keep through the winter.', at: [-6.0, 2.3, -4.0] },
     { label: 'Dugout canoes', note: 'Each is one tulip tree trunk, hollowed by burning and scraping with stone tools.', at: [6.5, 0.8, -9.8] },
     { label: 'Bark shelter', note: 'A frame of bent saplings covered with sheets of bark: shelter for a family during the weeks of the run.', at: [-13.5, 2.6, 4.0] },
@@ -64,10 +64,10 @@ export const fishWeir: BuildingDef = {
     b.extrude([[1.6, 0.03], [-0.5, BED + 0.3], [-0.9, BED], [1.6, BED]], 40, tint(P.sand, -0.08), { at: [0, 0, BANK], rotY: -Math.PI / 2 });
 
     // ---- the weir: two arms of stones from each bank, meeting downstream (+X) in mid-river
-    const apex: [number, number] = [6.0, -21.0];
+    const apex: [number, number] = [-6.0, -21.0]; // downstream is -X on this plot
     const arms: [number, number][] = [
-      [-10.5, BANK - 0.6],
-      [-10.5, -28.6],
+      [10.5, BANK - 0.6],
+      [10.5, -28.6],
     ];
     for (const [ax, az] of arms) {
       const len = Math.hypot(apex[0] - ax, apex[1] - az);
@@ -96,13 +96,13 @@ export const fishWeir: BuildingDef = {
       b.box(0.1, 0.6, seg, P.wattle, { at: [mx, WATER - 0.1, mz], rotY: ang });
     }
     // the basket trap in the gap at the point, its mouth upstream, held by stakes
-    b.group({ at: [apex[0] + 0.2, WATER - 0.1, apex[1]], rot: [0, 0, -Math.PI / 2] }, () => {
+    b.group({ at: [apex[0] - 0.2, WATER - 0.1, apex[1]], rot: [0, 0, Math.PI / 2] }, () => {
       b.cone(0.75, 3.6, P.reed, { segs: 8 });
       for (const y of [0.6, 1.5, 2.4]) b.cyl(0.75 * (1 - y / 3.6) + 0.03, 0.08, P.oak, { at: [0, y, 0], segs: 8, jitter: false });
     });
-    b.sym((s) => b.cyl(0.07, 3.2, P.oakDark, { at: [apex[0] + 0.3, BED, apex[1] + s * 0.95], segs: 4 }));
-    b.cyl(0.07, 3.0, P.oakDark, { at: [apex[0] + 3.5, BED, apex[1]], segs: 4 });
-    b.log(0.05, 2.2, P.oakSilver, { at: [apex[0] + 0.3, 0.7, apex[1]], axis: 'z', segs: 4 });
+    b.sym((s) => b.cyl(0.07, 3.2, P.oakDark, { at: [apex[0] - 0.3, BED, apex[1] + s * 0.95], segs: 4 }));
+    b.cyl(0.07, 3.0, P.oakDark, { at: [apex[0] - 3.5, BED, apex[1]], segs: 4 });
+    b.log(0.05, 2.2, P.oakSilver, { at: [apex[0] - 0.3, 0.7, apex[1]], axis: 'z', segs: 4 });
 
     // ---- the bank: canoes pulled up, one afloat by the weir
     dugout(b, [5.5, 0.04, -10.0], 7.0, 0.12);

@@ -87,11 +87,11 @@ export const warHousing: BuildingDef = {
   style: 'Colonial Revival garden suburb',
   date: 'c. 1918',
   summary:
-    'In 1918 the steel works was making guns and shells for the war, and there was nowhere left for new workers to live. For the first time the federal government built houses itself, through the United States Housing Corporation, and its architects borrowed the planning of the English garden suburb. ' +
+    'In 1918 the steel works was making guns and shells for the war, and there was nowhere left for new workers to live. For the first time the federal government built houses itself, through the United States Housing Corporation and the Shipping Board’s Emergency Fleet Corporation, and their architects borrowed the planning of the English garden suburb. ' +
     'Instead of a straight row on a grid, short rows and pairs are grouped round a green, the end houses brought forward under gables, with gardens, trees and paths. ' +
     'The houses are in a plain Colonial Revival manner, brick or stucco with slate roofs, small-paned sash windows and shutters, and each was built with a bathroom, running water and electric light. The war ended before most such projects were finished, and the government sold off what it had built.',
   materials: ['brick', 'stucco', 'slate', 'painted wood sashes and shutters', 'concrete paths'],
-  modelledOn: 'Pembroke Village, Bethlehem (begun 1918 by the United States Housing Corporation; architect Milton B. Medary, landscape architect Thomas W. Sears), in general terms; also Yorkship Village, Camden',
+  modelledOn: 'Pembroke Village, Bethlehem (planned and begun 1918 by the United States Housing Corporation; architect Milton B. Medary, landscape architect Thomas W. Sears; only a few houses were under way at the armistice and it was finished by others), in general terms; also Yorkship Village, Camden (Electus D. Litchfield, 1918, for the Emergency Fleet Corporation)',
   lookFor: [
     { label: 'Houses round a green', note: 'The rows face a shared lawn rather than the street, as in the English garden suburbs the planners admired.', at: [0, 0.4, 2.5] },
     { label: 'Cross gables', note: 'The end houses of the row step forward under gables of their own, breaking the long front into a picturesque group.', at: [-7.2, EAVE + 1.4, -1.0] },

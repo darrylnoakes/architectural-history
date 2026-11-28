@@ -74,7 +74,7 @@ export const artDecoTower: BuildingDef = {
     { label: 'Piers and dark spandrels', note: 'Unbroken pale piers from the base to the top, with the windows and the dark panels between them set back: the eye runs up, not across.', at: [-2.25, 42, H + 0.6] },
     { label: 'Notched corners', note: 'Each corner of the shaft is cut back, giving more corner offices and a crisper silhouette from afar.', at: [H - 1.75, 50, H - 3.1] },
     { label: 'Lit crown', note: 'The top stages are faced with glass and pale stone and floodlit after dark, so the power company’s tower glows over the town.', at: [0, CROWN.y0 + 4.5, CROWN.h + 0.4] },
-    { label: 'Limestone reliefs', note: 'Carved panels round the entrance, after the cubist reliefs Alexander Archipenko made for the PPL Building: wheels, waves and fish standing for water power.', at: [3.9, 6.6, H + 0.4] },
+    { label: 'Limestone reliefs', note: 'Carved panels round the entrance, after the cubist reliefs Alexander Archipenko made for the PPL Building, where gears and fish are thought to stand for water power.', at: [3.9, 6.6, H + 0.4] },
   ],
   modelledOn:
     'The PPL Building, Allentown (Helmle, Corbett and Harrison, 1926 to 1928), 98 m tall and 23 or 24 storeys (sources count them differently), with reliefs by Alexander Archipenko, often lit at night; its silhouette is simplified here into a notched shaft and three setback stages, the reliefs are suggested only, and the plan is generic',

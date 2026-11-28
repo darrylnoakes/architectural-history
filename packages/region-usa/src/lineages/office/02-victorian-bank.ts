@@ -40,9 +40,9 @@ export const victorianBank: BuildingDef = {
   style: 'High Victorian Gothic (Furness)',
   date: 'c. 1878',
   summary:
-    'The National Banking Act of 1863 turned the town’s bank into the First National Bank, and with the iron furnaces and the railroad booming it pulled down its quiet temple to build something that would be noticed. ' +
+    'The national banking acts of 1863 and 1864 turned the town’s bank into the First National Bank, and with the iron furnaces and the railroad booming it pulled down its quiet temple to build something that would be noticed. ' +
     'Frank Furness of Philadelphia made banks that shout: red brick striped with black brick and brownstone, squat polished granite columns that look too short for their load, an arch far too big for the door, heavy brackets and glittering tile. ' +
-    'The model follows his Centennial National Bank of 1876, whose entrance arch rises into a gable faced with gold-backed glass tiles. Inside it is still one tall banking room, now lit by big, wide windows.',
+    'The model follows his Centennial National Bank of 1876, whose entrance arch rises into a crooked gable and frames a tympanum of gold-backed glass tiles. Inside it is still one tall banking room, now lit by big, wide windows.',
   materials: ['red and black brick', 'brownstone', 'polished granite', 'slate', 'glazed and gilded tile'],
   lookFor: [
     { label: 'Oversized arch', note: 'A great round arch rising almost to the eaves frames a modest door: Furness liked to exaggerate one thing until it could not be missed.', at: [0, AH - 0.3, PZ + 0.5] },
@@ -52,7 +52,7 @@ export const victorianBank: BuildingDef = {
     { label: 'Heavy brackets', note: 'A row of deep brackets props the cornice all round, more weight than it needs, to look strong.', at: [-5.2, WALL - 0.4, Z1 + 0.6] },
   ],
   modelledOn:
-    'The banks of Frank Furness in Philadelphia, especially the Centennial National Bank (1876, now Drexel University’s alumni centre), with the squat columns of his Provident Life and Trust Company (1876 to 1879, demolished); the corner entrance of the Centennial bank is moved here to the middle of the front',
+    'The banks of Frank Furness in Philadelphia, especially the Centennial National Bank (1876, now Drexel University’s Paul Peck Alumni Center), with the squat columns of his Provident Life and Trust Company (1876 to 1879, demolished); the corner entrance of the Centennial bank is moved here to the middle of the front',
   influences: ['centennial', 'gothic-revival'],
   build(b) {
     const S = new Soup(b);

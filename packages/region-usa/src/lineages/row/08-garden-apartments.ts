@@ -64,16 +64,16 @@ export const gardenApartments: BuildingDef = {
   style: 'Suburban vernacular of the 1970s',
   date: 'c. 1972',
   summary:
-    'By the 1970s the mills were still working but their hands no longer lived beside them. Young families, single workers and pensioners rented flats in "garden apartment" complexes put up by developers on cheap land at the edge of town, where zoning allowed them and a car was taken for granted. ' +
-    'The blocks are three-storey walk-ups with no lift: brick below, and the top floor tucked inside a false mansard of asphalt shingles that gives a flat-roofed box the look of a pitched roof. ' +
-    'Each flat has a balcony or patio with a sliding glass door and an air conditioner set through the wall. The parking lot takes up as much ground as the building, and the rubbish goes in a dumpster.',
+    'By the 1970s the mills were still working but their hands no longer lived beside them. Young families, single workers and retirees rented apartments in "garden apartment" complexes put up by developers on cheap land at the edge of town, where zoning allowed them and a car was taken for granted. ' +
+    'The blocks are three-storey walk-ups with no elevator: brick below, and the top floor tucked inside a false mansard of asphalt shingles that gives a flat-roofed box the look of a pitched roof. ' +
+    'Each apartment has a balcony or patio with a sliding glass door and an air conditioner set through the wall. The parking lot takes up as much ground as the building, and the trash goes in a dumpster.',
   materials: ['brick veneer', 'asphalt shingles', 'aluminium sliding doors and railings', 'asphalt paving'],
   lookFor: [
     { label: 'False mansard', note: 'A steep skirt of asphalt shingles round the top storey: it looks like a roof but hides a flat one.', at: [-6.0, BRICK_TOP + 1.2, ZF + 0.4] },
-    { label: 'Balconies and sliding doors', note: 'Each flat gets a small outdoor room with an aluminium railing and a sliding glass door.', at: [4.8, BASE + FH + 0.9, ZF + 1.4] },
+    { label: 'Balconies and sliding doors', note: 'Each apartment gets a small outdoor room with an aluminium railing and a sliding glass door.', at: [4.8, BASE + FH + 0.9, ZF + 1.4] },
     { label: 'Through-wall air conditioners', note: 'A box under the window cools one room: cheaper than central air.', at: [-9.0, BASE + FH + 0.5, ZF + 0.35] },
-    { label: 'Parking lot', note: 'A space for every flat, in front of the door: the complex is built for people who drive.', at: [2.0, 0.2, 5.4] },
-    { label: 'Dumpster', note: 'A steel bin emptied by a truck with forks replaced the dustbins of the row.', at: [11.6, 1.5, 3.6] },
+    { label: 'Parking lot', note: 'A space for every apartment, in front of the door: the complex is built for people who drive.', at: [2.0, 0.2, 5.4] },
+    { label: 'Dumpster', note: 'A steel bin emptied by a truck with forks replaced the garbage cans of the row.', at: [11.6, 1.5, 3.6] },
   ],
   build(b) {
     const brick = b.pick([P.brickRed, mix(P.brickRed, P.brickBuff, 0.35), P.brickDark, P.brickBuff]);
