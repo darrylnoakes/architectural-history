@@ -69,7 +69,7 @@ export const meetingHouse: BuildingDef = {
         b.window(1.1, 2.0, { at: [x, 1.0, FZ], facing: '+z', frame: P.white, bars: [3, 8] });
         for (const s of [1, -1]) b.panel(0.55, 2.0, leaf, { at: [x + s * 0.86, 1.0, FZ], facing: '+z', depth: 0.08 });
       }
-      b.window(1.1, 1.6, { at: [x, 4.4, FZ], facing: '+z', frame: P.white, bars: [3, 6] });
+      b.window(1.1, 1.6, { at: [x, 4.4, FZ], facing: '+z', frame: P.white, bars: [4, 4] });
     }
 
     // the back: the same rhythm, its two doors under hoods on brackets
@@ -80,13 +80,13 @@ export const meetingHouse: BuildingDef = {
         b.shed(2.6, 0.9, 0.45, roof, { at: [x, 3.25, BZ - 0.45], high: '+z' });
         for (const s of [1, -1]) b.beam([x + s * 1.1, 2.75, BZ], [x + s * 1.1, 3.25, BZ - 0.8], 0.08, 0.08, P.white);
       } else b.window(1.1, 2.0, { at: [x, 1.0, BZ], facing: '-z', frame: P.white, bars: [3, 8] });
-      b.window(1.1, 1.6, { at: [x, 4.4, BZ], facing: '-z', frame: P.white, bars: [3, 6] });
+      b.window(1.1, 1.6, { at: [x, 4.4, BZ], facing: '-z', frame: P.white, bars: [4, 4] });
     }
     // the ends: two windows a storey
     for (const s of [1, -1]) {
       for (const z of [ZC - 2.6, ZC + 2.6]) {
         b.window(1.1, 2.0, { at: [s * (W / 2), 1.0, z], facing: s > 0 ? '+x' : '-x', frame: P.white, bars: [3, 8] });
-        b.window(1.1, 1.6, { at: [s * (W / 2), 4.4, z], facing: s > 0 ? '+x' : '-x', frame: P.white, bars: [3, 6] });
+        b.window(1.1, 1.6, { at: [s * (W / 2), 4.4, z], facing: s > 0 ? '+x' : '-x', frame: P.white, bars: [4, 4] });
       }
     }
 

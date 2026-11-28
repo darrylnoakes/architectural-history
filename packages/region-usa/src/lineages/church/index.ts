@@ -24,8 +24,8 @@ const lineage: Lineage = {
     // Friends built meeting houses on the doubled plan for nearly a century after Buckingham (1768)
     { from: 1768, builtUntil: 1860, def: meetingHouse },
     { from: 1806, builtUntil: 1850, def: steepledChurch },
-    { from: 1867, builtUntil: 1900, def: gothicRevivalChurch },
-    { from: 1906, builtUntil: 1930, def: onionDomedChurch },
+    { from: 1867, builtUntil: 1930, def: gothicRevivalChurch },
+    { from: 1906, builtUntil: 1955, def: onionDomedChurch },
     { from: 1959, builtUntil: 1975, def: modernSynagogue },
     { from: 1996, def: megachurch },
   ],

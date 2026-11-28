@@ -19,7 +19,7 @@ const lineage: Lineage = {
     {
       from: 1705,
       end: {
-        year: 1740,
+        year: 1742,
         fate: 'cleared',
         note:
           'After the Walking Purchase of 1737 the land of the Forks of the Delaware was surveyed and sold to settlers, the Lenape were pushed off it (in 1742 they were ordered to leave altogether), and the trade went west with them. ' +

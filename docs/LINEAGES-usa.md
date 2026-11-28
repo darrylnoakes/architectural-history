@@ -227,7 +227,7 @@ on Main Street, front (+Z) on the sidewalk, side walls blank.
 
 | from | id | building |
 |---|---|---|
-| 1705 | `trading-post` | A fur trader's log storehouse near the Lenape hamlet: a heavy door, a shuttered counter, deerskins stretched on frames, bales and kegs, pack horses. Hedge it: traders are recorded in the valley from the early eighteenth century, but not this post. Carries a custom `end`: cleared about 1740 |
+| 1705 | `trading-post` | A fur trader's log storehouse near the Lenape hamlet: a heavy door, a shuttered counter, deerskins stretched on frames, bales and kegs, pack horses. Hedge it: traders are recorded in the valley from the early eighteenth century, but not this post. Carries a custom `end`: cleared in 1742 |
 | 1755 | `market-house` | The market house in the middle of the street: an open shed on brick piers under a long roof, where farmers sell from stalls twice a week, with a small head house and cupola at one end for the fire engine. Seen from all sides; colliders on the piers only. Cameo: the New Market and Head House, Philadelphia (1745 and 1804) |
 | 1800 | `general-store` | A general store: small-paned shop windows, a counter and shelves, a pent roof on posts over the sidewalk, hitching posts and barrels, the post office in a corner and the family upstairs |
 | 1868 | `cast-iron-block` | A three-storey commercial block: a shopfront of thin cast-iron columns and plate glass, brick above with cast-iron window hoods, a deep bracketed cornice of pressed metal with the owner's name and the date, awnings, a lodge hall on the top floor. Cameo: the cast-iron fronts sold by catalogue from New York |
