@@ -140,7 +140,7 @@ export const civicCenter: BuildingDef = {
     b.box(9, 0.5, 4.4, conc, { at: [-10, PLAZA, 15.5] });
     b.box(8.4, 0.05, 3.8, P.water, { at: [-10, PLAZA + 0.42, 15.5], mat: 'glass', jitter: false });
     for (const x of [-12.5, -10, -7.5]) b.cyl(0.08, 1.4, P.white, { at: [x, PLAZA + 0.45, 15.5], segs: 4, rTop: 0.02 });
-    for (const x of [10, 13, 16]) flagpole(b, [x, PLAZA, 17.5], 12, { w: 2.2, h: 1.3 });
+    for (const x of [-19.5, -17, -14.5]) flagpole(b, [x, PLAZA, 19.2], 12, { w: 2.2, h: 1.3 });
     for (const [x, z] of [
       [-18, 9],
       [-18, 15],

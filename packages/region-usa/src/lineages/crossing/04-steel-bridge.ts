@@ -26,7 +26,7 @@ export const steelBridge: BuildingDef = {
     { label: 'Tower with finials', note: 'Each tower stands on a stone pier and carries the chains over its top; spiky finials make it look taller and lighter.', at: [3.7, 11.3, 8.0] },
     { label: 'Cantilever arms', note: 'Posts and diagonals tie the chain to the bottom chord, so each half is a stiff truss balanced on its tower, with a short span hung between the two halves.', at: [-3.7, 2.6, -2.0] },
     { label: 'Trolley track', note: 'Electric streetcars ran across the bridge between the two towns, on rails set in the middle of the road.', at: [0, 0.6, 5.0] },
-    { label: 'Coat of arms', note: 'A gilded shield crowns the girder over the road, above a plaque for the bridge company’s first hundred years, 1795 to 1895. On the real bridge the shield stands between gilded figures of Liberty and Prosperity; the horses and eagle here are borrowed from the arms of Pennsylvania.', at: [0, 10.4, 8.2] },
+    { label: 'Coat of arms', note: 'A gilded shield crowns the girder over the road, above a plaque for the bridge company’s first hundred years, 1795 to 1895. As on the real bridge, the shield stands between gilded figures of Liberty and Prosperity.', at: [0, 10.4, 8.2] },
   ],
   build(b) {
     b.noCollide();
@@ -131,13 +131,13 @@ export const steelBridge: BuildingDef = {
       b.sym((k) => bar(b, [k * (TX - 1.3), st, zt], [k * TX, st - 1.2, zt], 0.12, 0.12, steelD));
       // the gilded arms over the road, and the plaque
       b.group({ at: [0, YT, zt] }, () => {
-        // a shield, two rearing horses as supporters, and an eagle with spread wings
+        // a shield between two standing figures, Liberty and Prosperity
         b.extrude([[-0.5, 0.15], [0.5, 0.15], [0.5, 0.75], [0.35, 0.95], [-0.35, 0.95], [-0.5, 0.75]], 0.12, P.gold);
         b.sym((k) => {
-          b.extrude([[0, 0], [0.22, 0], [0.18, 0.45], [0.38, 0.8], [0.3, 0.92], [0.05, 0.62]], 0.1, P.gold, { at: [k * 0.55, 0, 0], rotY: k > 0 ? 0 : Math.PI });
-          b.beam([0, 1.12, 0], [k * 0.55, 1.32, 0], 0.4, 0.06, P.gold);
+          b.cyl(0.17, 0.82, P.gold, { at: [k * 0.9, 0, 0], rTop: 0.1, segs: 6 });
+          b.sphere(0.11, P.gold, { at: [k * 0.9, 0.82, 0], segs: 6 });
+          b.beam([k * 0.9, 0.7, 0], [k * 0.62, 0.95, 0], 0.07, 0.07, P.gold);
         });
-        b.box(0.18, 0.28, 0.12, P.gold, { at: [0, 0.95, 0] });
       });
       b.panel(1.2, 0.5, mix(P.gold, P.cream, 0.4), { at: [0, g0 + 0.24, zt + s * 0.16], facing: s > 0 ? '+z' : '-z' });
     });
