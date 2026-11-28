@@ -5,6 +5,7 @@ import { georgianMansion } from './02-georgian-mansion';
 import { federalMansion } from './03-federal-mansion';
 import { greekRevivalMansion } from './04-greek-revival-mansion';
 import { italianateVilla } from './05-italianate-villa';
+import { beauxArtsMansion } from './06-beaux-arts-mansion';
 
 const lineage: Lineage = {
   id: 'mansion',
@@ -18,6 +19,7 @@ const lineage: Lineage = {
     { from: 1803, builtUntil: 1825, def: federalMansion },
     { from: 1836, builtUntil: 1855, def: greekRevivalMansion },
     { from: 1861, builtUntil: 1880, def: italianateVilla },
+    { from: 1897, builtUntil: 1912, def: beauxArtsMansion },
   ],
 };
 

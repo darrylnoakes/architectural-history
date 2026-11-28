@@ -7,6 +7,7 @@ import { federalRowHouse } from './04-federal-row-house';
 import { greekRevivalHouse } from './05-greek-revival-house';
 import { italianateHouse } from './06-italianate-house';
 import { queenAnneHouse } from './07-queen-anne-house';
+import { foursquare } from './08-foursquare';
 
 const lineage: Lineage = {
   id: 'home',
@@ -22,6 +23,7 @@ const lineage: Lineage = {
     { from: 1842, builtUntil: 1860, def: greekRevivalHouse },
     { from: 1868, builtUntil: 1885, def: italianateHouse },
     { from: 1890, builtUntil: 1905, def: queenAnneHouse },
+    { from: 1911, builtUntil: 1925, def: foursquare },
   ],
 };
 

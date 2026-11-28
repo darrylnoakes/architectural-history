@@ -88,10 +88,10 @@ export const trailerCourt: BuildingDef = {
     'The trailer court rented the ground, ran the water and power, and put up a row of mailboxes and a sign. Many towns zoned them out, so they gathered on cheap land at the edge, by the highway or the railroad.',
   materials: ['ribbed aluminium sheet', 'steel chassis', 'concrete blocks', 'aluminium awnings'],
   lookFor: [
-    { label: 'Ten-wide mobile home', note: 'Ten feet (about three metres) wide and some forty feet long, built in a factory and delivered on its own wheels.', at: [-9.6, 3.6, Z1 + 0.1] },
-    { label: 'Skirting', note: 'A panel round the bottom hides the blocks and wheels and makes the home look as if it had foundations.', at: [-3.2 + TW / 2 + 0.05, 0.35, -5.5] },
-    { label: 'Aluminium awning', note: 'Striped awnings over the door made a shaded outdoor room on the concrete pad.', at: [3.2 + TW / 2 + 1.2, 2.6, -0.5] },
-    { label: 'Gas bottles', note: 'Bottled gas for cooking and heating, fixed on the tow bar at the front.', at: [9.6, 1.6, Z1 + 0.5] },
+    { label: 'Ten-wide mobile home', note: 'Ten feet (about three metres) wide and some forty feet long, built in a factory and delivered on its own wheels.', at: [-10.2, 3.6, Z1 + 0.1] },
+    { label: 'Skirting', note: 'A panel round the bottom hides the blocks and wheels and makes the home look as if it had foundations.', at: [-3.9 + TW / 2 + 0.05, 0.35, -5.5] },
+    { label: 'Aluminium awning', note: 'Striped awnings over the door made a shaded outdoor room on the concrete pad.', at: [2.4 + TW / 2 + 1.2, 2.6, -0.5] },
+    { label: 'Gas bottles', note: 'Bottled gas for cooking and heating, fixed on the tow bar at the front.', at: [8.7, 1.6, Z1 + 0.5] },
     { label: 'Mailboxes and sign', note: 'A row of mailboxes at the entrance and a sign for passing drivers.', at: [-4.5, 1.5, 6.9] },
   ],
   influences: ['roadside'],
@@ -100,14 +100,14 @@ export const trailerCourt: BuildingDef = {
     const colours = [mix(P.copperGreen, P.cladBlue, 0.25), P.pinkWash, P.cladYellow, mix(P.cladBlue, P.white, 0.35), P.cladGreen, P.cladRed];
     const awnings = [P.cladGreen, P.cladRed, P.cladBlue, P.cladYellow];
     const four = hero || b.chance(0.6);
-    const xs = four ? [-9.6, -3.2, 3.2, 9.6] : [-8.6, 0.0, 8.6];
+    const xs = four ? [-10.2, -3.9, 2.4, 8.7] : [-9.6, -1.0, 7.6];
 
     // the ground: grass, a gravel lane along the front, gravel standings between the homes
     patch(b, 25.6, 15.6, mix(P.grass, P.grassDry, 0.35), [0, 0], 0.03);
     patch(b, 25.6, 2.2, P.gravel, [0, 6.6], 0.05);
     xs.forEach((x, i) => {
-      const side: 1 | -1 = i === xs.length - 1 ? -1 : 1;
-      mobileHome(b, x, side, { colour: colours[(i * 2 + (hero ? 0 : b.variant)) % colours.length], skin: P.aluminiumSiding, awning: awnings[(i + b.variant) % awnings.length], antenna: i % 2 === 0 });
+      const side = 1 as const;
+      mobileHome(b, x, side, { colour: colours[(i * 5 + b.variant) % colours.length], skin: P.aluminiumSiding, awning: awnings[(i + b.variant) % awnings.length], antenna: i % 2 === 0 });
     });
 
     // mailboxes on a plank, the court's sign on two posts, a lamp
@@ -127,7 +127,7 @@ export const trailerCourt: BuildingDef = {
     const tx = four ? 0 : -4.3;
     boxes(b, [[tx, 0.7, -4.6, 0.8, 0.06, 1.8], [tx - 0.6, 0.42, -4.6, 0.3, 0.05, 1.8], [tx + 0.6, 0.42, -4.6, 0.3, 0.05, 1.8]], P.oak);
     boxes(b, [[tx, 0, -3.9, 1.4, 0.7, 0.08], [tx, 0, -5.3, 1.4, 0.7, 0.08]], P.oakDark);
-    for (const [cx, cz] of [[6.4 - 0.3, -2.0], [-0.5 + (four ? -5.9 : 5), 0.4]] as const) {
+    for (const [cx, cz] of [[xs[2] + 2.8, -0.6], [xs[0] + 3.2, 0.4]] as const) {
       b.box(0.55, 0.06, 0.55, P.cladGreen, { at: [cx, 0.4, cz] });
       b.box(0.55, 0.6, 0.06, P.cladGreen, { at: [cx, 0.45, cz - 0.28] });
       boxes(b, [[cx - 0.25, 0, cz, 0.03, 0.42, 0.5], [cx + 0.25, 0, cz, 0.03, 0.42, 0.5]], P.aluminium);

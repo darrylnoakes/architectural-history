@@ -5,16 +5,24 @@ type Face = '+z' | '-z' | '+x' | '-x';
 const ANG: Record<Face, number> = { '+z': 0, '-z': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 };
 
 /**
- * A mill window kept cheap: a segment-headed glazed opening, the meeting rail of its two sashes, a
- * stone sill, and (on the show fronts) a brick arch of headers over it.
+ * A mill window kept cheap: a segment-headed glazed opening (one extruded outline with a three-point
+ * arch), the meeting rail of its two sashes, and on the show fronts a mullion and a stone sill.
  */
-function millWindow(b: Builder, x: number, y: number, z: number, facing: Face, w: number, h: number, brick: number, dress: number, full: boolean) {
+function millWindow(b: Builder, x: number, y: number, z: number, facing: Face, w: number, h: number, dress: number, full: boolean) {
+  const r = w * 0.16;
+  const hs = h - r;
   b.group({ at: [x, y, z], rotY: ANG[facing] }, () => {
-    if (full) b.panel(w + 0.3, h + 0.16, tint(brick, -0.12), { shape: 'segmental', depth: 0.03 });
-    b.panel(w, h, P.windowDark, { shape: 'segmental', depth: 0.06 });
-    b.box(w, 0.07, 0.1, P.cream, { at: [0, h * 0.48, 0.05], jitter: false });
-    if (full) b.box(0.06, h * 0.8, 0.1, P.cream, { at: [0, 0.05, 0.05], jitter: false });
-    b.box(w + 0.2, 0.12, 0.2, dress, { at: [0, -0.1, 0.06], jitter: false });
+    b.extrude(
+      [[-w / 2, 0], [w / 2, 0], [w / 2, hs], [w / 4, hs + r * 0.8], [0, h], [-w / 4, hs + r * 0.8], [-w / 2, hs]],
+      0.12,
+      P.windowDark,
+      { at: [0, 0, 0.02], jitter: false },
+    );
+    b.box(w, 0.07, 0.1, P.cream, { at: [0, h * 0.48, 0.06], jitter: false });
+    if (full) {
+      b.box(0.06, hs, 0.1, P.cream, { at: [0, 0, 0.06], jitter: false });
+      b.box(w + 0.2, 0.12, 0.22, dress, { at: [0, -0.1, 0.08], jitter: false });
+    }
   });
 }
 
@@ -34,7 +42,7 @@ export const silkMill: BuildingDef = {
     { label: 'Segment-headed windows', note: 'Rows of tall windows under shallow brick arches, as large as the wall can carry, to light the work.', at: [-12.0, 6.6, 3.2] },
     { label: 'Stair and tank tower', note: 'The stair is kept in a tower so the floors stay open for machines; the tank at the top held water for fighting fire.', at: [-3.0, 17.0, 6.3] },
     { label: 'Corbelled cornice', note: 'Courses of brick stepped out one over another make a cornice without any stone.', at: [6.0, 12.4, 3.4] },
-    { label: 'Boiler house chimney', note: 'The engine and boilers stand in their own house at the end, with a tall round chimney to draw the fires.', at: [16.4, 26.0, -8.0] },
+    { label: 'Boiler house chimney', note: 'The engine and boilers stand in their own house at the end, with a tall round chimney to draw the fires.', at: [16.4, 24.0, -10.0] },
     { label: 'Railroad siding', note: 'Coal and raw silk arrive by rail at the mill’s own siding.', at: [8.0, 0.6, 9.8] },
   ],
   build(b) {
@@ -70,15 +78,15 @@ export const silkMill: BuildingDef = {
       const x = mx - W / 2 + (i + 0.5) * pitch;
       for (const y of fl) {
         if (i === 5 && y === 0) continue; // the tower door
-        millWindow(b, x, 0.7 + y + 0.9, front, '+z', 1.7, 2.7, brick, dress, true);
-        millWindow(b, x, 0.7 + y + 0.9, back, '-z', 1.7, 2.7, brick, dress, false);
+        millWindow(b, x, 0.7 + y + 0.9, front, '+z', 1.7, 2.7, dress, true);
+        millWindow(b, x, 0.7 + y + 0.9, back, '-z', 1.7, 2.7, dress, false);
       }
     }
     // the gable ends: three bays of windows each, a round window in the gable
     for (const sx of [-1, 1]) {
       const x = mx + sx * (W / 2);
       const f: Face = sx > 0 ? '+x' : '-x';
-      for (const z of lin(3, mz - 4.2, mz + 4.2)) for (const y of fl) millWindow(b, x, 0.7 + y + 0.9, z, f, 1.6, 2.6, brick, dress, sx < 0);
+      for (const z of lin(3, mz - 4.2, mz + 4.2)) for (const y of fl) millWindow(b, x, 0.7 + y + 0.9, z, f, 1.6, 2.6, dress, sx < 0);
     }
     // floor bands of brownstone between the storeys
     for (const y of [4.6, 8.5]) b.box(W + 0.12, 0.18, D + 0.12, dress, { at: [mx, 0.7 + y, mz] });
@@ -93,7 +101,7 @@ export const silkMill: BuildingDef = {
     b.panel(1.8, 3.0, P.doorGreen, { at: [tx, 0.7, tz + tw / 2], facing: '+z', shape: 'segmental' });
     b.panel(2.3, 0.3, dress, { at: [tx, 3.9, tz + tw / 2], facing: '+z' });
     b.panel(2.6, 0.7, dress, { at: [tx, 4.6, tz + tw / 2], facing: '+z' }); // the name stone
-    for (const y of [6.4, 10.3]) millWindow(b, tx, y, tz + tw / 2, '+z', 1.0, 2.0, brick, dress, true);
+    for (const y of [6.4, 10.3]) millWindow(b, tx, y, tz + tw / 2, '+z', 1.0, 2.0, dress, true);
     // the tank room at the top: corbelled out, round windows, a pyramid roof with a finial
     b.box(tw + 0.5, 0.3, tw + 0.5, tint(brick, -0.05), { at: [tx, 0.7 + tH - 3.6, tz] });
     for (const f of ['+z', '-x', '+x'] as Face[]) {
@@ -116,9 +124,9 @@ export const silkMill: BuildingDef = {
     b.box(EW + 0.2, 0.25, ED + 0.2, tint(brick, -0.06), { at: [ex, eH - 0.25, ez] });
     b.gable(EW + 0.2, ED + 0.2, rise(EW, 22), slate, { at: [ex, eH, ez], ridge: 'z', overhang: 0.2, wall: brick });
     b.box(1.6, 1.0, ED * 0.6, P.slate, { at: [ex, eH + rise(EW, 22) - 0.2, ez] }); // a ventilator on the ridge
-    for (const z of lin(3, ez - 2.8, ez + 2.8)) millWindow(b, ex + EW / 2, 1.6, z, '+x', 1.4, 3.2, brick, dress, true);
+    for (const z of lin(3, ez - 2.8, ez + 2.8)) millWindow(b, ex + EW / 2, 1.6, z, '+x', 1.4, 3.2, dress, true);
     b.panel(2.6, 3.6, P.doorBlack, { at: [ex, 0, ez + ED / 2], facing: '+z', shape: 'segmental' });
-    millWindow(b, ex, 1.4, ez - ED / 2, '-z', 1.4, 3.0, brick, dress, false);
+    millWindow(b, ex, 1.4, ez - ED / 2, '-z', 1.4, 3.0, dress, false);
     const cx = ex + 1.0;
     const cz = ez - ED / 2 - 1.6; // keeps clear of the river line at z = -13
     b.box(3.0, 3.4, 3.0, tint(brick, -0.05), { at: [cx, 0, cz] });

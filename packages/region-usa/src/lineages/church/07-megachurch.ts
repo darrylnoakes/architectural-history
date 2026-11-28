@@ -44,7 +44,7 @@ export const megachurch: BuildingDef = {
     const seat = b.pick([P.brickDark, mix(P.cladBlue, P.black, 0.35), mix(P.porphyry, P.cladRed, 0.3)]);
 
     // ---------------- the auditorium shell: a windowless fan of stucco-faced panels
-    b.box(42, 0.02, 30, tint(P.concrete, 0.04), { at: [0, 0, -12], jitter: false });
+    b.box(42, 0.02, 25, tint(P.concrete, 0.04), { at: [0, 0, -12], jitter: false });
     // walls drawn as thin slabs round the outline so the inside can be seen when the roof is off
     for (let i = 0; i < AUD.length; i++) {
       const [x0, z0] = AUD[i];
@@ -141,22 +141,23 @@ export const megachurch: BuildingDef = {
     const pz1 = 25.0;
     b.box(44, 0.04, pz1 - pz0, P.tarmac, { at: [0, 0, (pz0 + pz1) / 2], jitter: false });
     b.box(16, 0.05, 2.4, P.concrete, { at: [0, 0, LOBBY_Z1 + 7.9], jitter: false });
-    // two double rows of bays either side of the entrance drive
-    for (const zr of [12.5, 20.5]) {
-      stripes(b, -21.6, -4.6, zr, 5.0, 2.7);
-      stripes(b, 4.6, 21.6, zr, 5.0, 2.7);
-      // a planted island down the middle of each double row
-      for (const s of [1, -1]) {
-        b.box(16.0, 0.18, 1.2, P.concrete, { at: [s * 13.1, 0, zr], jitter: false });
-        b.box(15.6, 0.22, 0.9, P.grass, { at: [s * 13.1, 0, zr], jitter: false });
-      }
+    // a double row of bays either side of the entrance drive, nose to nose across a planted island
+    const IZ = 13.6;
+    for (const s of [1, -1]) {
+      stripes(b, s > 0 ? 4.6 : -21.6, s > 0 ? 21.6 : -4.6, IZ - 2.95, 4.9, 2.7);
+      stripes(b, s > 0 ? 4.6 : -21.6, s > 0 ? 21.6 : -4.6, IZ + 2.95, 4.9, 2.7);
+      b.box(17.4, 0.18, 1.0, P.concrete, { at: [s * 13.1, 0, IZ], jitter: false });
+      b.box(17.0, 0.22, 0.7, P.grass, { at: [s * 13.1, 0, IZ], jitter: false });
+      b.tree(6.5, { at: [s * 5.6, 0.2, IZ], kind: 'round' });
+      b.tree(6.0, { at: [s * 20.6, 0.2, IZ], kind: 'round' });
+      lamp(b, 'modern', [s * 13.1, 0.2, IZ], s > 0 ? Math.PI / 2 : -Math.PI / 2);
     }
-    for (const [x, z] of [[-8.5, 12.5], [17.5, 12.5], [-17.5, 20.5], [8.5, 20.5]] as [number, number][]) b.tree(6.5, { at: [x, 0.2, z], kind: 'round' });
-    lamp(b, 'modern', [-13.1, 0.2, 16.5], 0);
-    lamp(b, 'modern', [13.1, 0.2, 16.5], Math.PI);
+    // a stop line and arrows on the drive
+    b.box(5.6, 0.02, 0.3, P.white, { at: [0, 0.05, 21.0], jitter: false });
     // cars: a weekday, so only a few near the doors
     const cars: [number, number, number][] = [
-      [-6.0, 10.2, 0], [-8.7, 10.2, 0], [-14.1, 10.2, 0], [7.3, 14.8, Math.PI], [10.0, 14.8, Math.PI], [-6.0, 18.2, 0], [15.4, 10.2, 0], [-11.4, 22.8, Math.PI],
+      [-6.0, IZ - 2.95, 0], [-8.7, IZ - 2.95, 0], [-16.8, IZ - 2.95, 0], [7.3, IZ + 2.95, Math.PI], [10.0, IZ + 2.95, Math.PI],
+      [-6.0, IZ + 2.95, Math.PI], [15.4, IZ - 2.95, 0], [-11.4, IZ + 2.95, Math.PI],
     ];
     const colours = [P.cladRed, P.white, P.doorBlue, P.aluminium, P.doorGreen, P.black, mix(P.sand, P.white, 0.3), P.cladGrey];
     for (const [i, [x, z, r]] of cars.entries()) car(b, 'modern', colours[(i + b.variant) % colours.length], [x, 0.04, z], r);

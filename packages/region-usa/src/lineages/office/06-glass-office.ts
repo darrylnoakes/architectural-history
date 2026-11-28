@@ -13,7 +13,7 @@ const N = 9; // office floors above
 const ROOF = G + N * FL; // 41.6
 const SET = 4.0; // the top floor is set back from the front, behind a planted terrace
 
-const glassC = mix(P.glass, P.glassDark, 0.35);
+const glassC = mix(P.glass, P.glassDark, 0.15);
 const slab = P.concreteWhite;
 const fin = P.aluminium;
 const core = mix(P.brickRed, P.terracotta, 0.25); // terracotta rainscreen panels, in the colour of the old downtown
@@ -49,7 +49,7 @@ export const glassOffice: BuildingDef = {
     patch(b, 23.8, HZ - Z1 + 0.2, mix(P.brickRed, P.paving, 0.35), [0, (Z1 - 0.2 + HZ) / 2], 0.1);
     b.box(23.8, 0.16, 0.25, P.granite, { at: [0, 0, HZ - 0.25], jitter: false });
     patch(b, 23.8, Z1 - Z0 + 1.0, P.paving, [0, (Z0 - 1.0 + Z1) / 2], 0.06);
-    for (const x of [-8.5, 3.5]) streetTree(b, [x, HZ - 1.4], 6.5);
+    for (const x of [-8.5, 3.5]) streetTree(b, [x, HZ - 2.2], 5.5);
 
     // ---- the ground floor: restaurants behind glass, set back under the floor above
     S.box(glassC, X0 + 0.8, X1, 0.1, G, Z0, Z1 - 1.2, ['bottom', 'top'], 'glass');
