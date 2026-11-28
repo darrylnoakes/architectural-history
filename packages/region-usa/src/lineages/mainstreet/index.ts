@@ -4,6 +4,7 @@ import { marketHouse } from './02-market-house';
 import { generalStore } from './03-general-store';
 import { castIronBlock1868 } from './04-cast-iron-block';
 import { marketHall } from './05-market-hall';
+import { departmentStore } from './06-department-store';
 import { mainStreetToday } from './09-main-street-today';
 
 const lineage: Lineage = {
@@ -28,6 +29,7 @@ const lineage: Lineage = {
     { from: 1800, def: generalStore },
     { from: 1868, def: castIronBlock1868 },
     { from: 1889, def: marketHall },
+    { from: 1904, def: departmentStore },
     { from: 2014, def: mainStreetToday },
   ],
 };

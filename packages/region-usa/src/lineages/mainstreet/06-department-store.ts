@@ -213,7 +213,10 @@ export const departmentStore: BuildingDef = {
     b.panel(0.6, 0.6, P.white, { at: [0, 3.35, -1.75], shape: 'circle', depth: 0.03 });
     b.panel(0.6, 0.6, P.white, { at: [0, 3.35, -2.25], facing: '-z', shape: 'circle', depth: 0.03 });
     // the skylight over the court
-    b.box(2 * WX + 0.8, 0.5, WZ1 - WZ0 + 0.8, party, { at: [0, YT, (WZ0 + WZ1) / 2] });
+    for (const s of [-1, 1]) {
+      b.box(2 * WX + 0.8, 0.5, 0.4, party, { at: [0, YT, s > 0 ? WZ1 + 0.2 : WZ0 - 0.2] });
+      b.box(0.4, 0.5, WZ1 - WZ0, party, { at: [s * (WX + 0.2), YT, (WZ0 + WZ1) / 2] });
+    }
     if (!open) b.hip(2 * WX + 0.6, WZ1 - WZ0 + 0.6, 1.6, P.glass, { at: [0, YT + 0.5, (WZ0 + WZ1) / 2], mat: 'glass' });
     for (let x = -WX; x <= WX + 0.01; x += 1.5) b.box(0.1, 0.12, WZ1 - WZ0 + 0.6, P.castIron, { at: [x, YT + 0.5, (WZ0 + WZ1) / 2] });
   },

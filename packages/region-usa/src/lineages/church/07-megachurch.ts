@@ -34,7 +34,7 @@ export const megachurch: BuildingDef = {
     { label: 'Video screens', note: 'Giant screens show the words of the songs and the preacher\'s face close up, so that the back row of three thousand feels near the front.', at: [-6.5, 8.5, -23.2] },
     { label: 'Glass lobby', note: 'A bright glass hall where people meet before and after the service, with a café and a bookshop, planned like the court of a mall.', at: [-12, LOBBY_H * 0.55, LOBBY_Z1 + 0.4] },
     { label: 'Cross on a mast', note: 'The one sign of a church on the outside, set up where drivers on the highway will see it, like the sign of a store.', at: [MAST[0] + 0.6, 22.5, MAST[1]] },
-    { label: 'Parking lot', note: 'Larger than the building itself, because almost everyone drives here, often from twenty or thirty kilometres away.', at: [-11, 0.6, 15] },
+    { label: 'Parking lot', note: 'Larger than the building itself, because almost everyone drives here, often from twenty or thirty kilometres away.', at: [-13, 0.6, IZ + 5.2] },
   ],
   build(b) {
     const eifs = b.pick([mix(P.stucco, P.sand, 0.45), mix(P.stucco, P.pinkWash, 0.3), mix(P.concreteWhite, P.sand, 0.3)]);
@@ -149,7 +149,7 @@ export const megachurch: BuildingDef = {
       b.box(17.4, 0.18, 1.0, P.concrete, { at: [s * 13.1, 0, IZ], jitter: false });
       b.box(17.0, 0.22, 0.7, P.grass, { at: [s * 13.1, 0, IZ], jitter: false });
       b.tree(6.5, { at: [s * 5.6, 0.2, IZ], kind: 'round' });
-      b.tree(6.0, { at: [s * 20.6, 0.2, IZ], kind: 'round' });
+      b.tree(5.5, { at: [s * 19.8, 0.2, IZ], kind: 'round' });
       lamp(b, 'modern', [s * 13.1, 0.2, IZ], s > 0 ? Math.PI / 2 : -Math.PI / 2);
     }
     // a stop line and arrows on the drive
