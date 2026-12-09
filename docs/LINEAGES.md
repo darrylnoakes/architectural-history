@@ -32,6 +32,46 @@ Three things in the data make that so (the logic is `plotSchedule` in `packages/
   Georgian town house comes to stand among newer neighbours today. Only durable types (those with
   no `end`) can be kept.
 
+## The town plan
+
+`packages/region-england/src/site.ts` is the ground and `plots.ts` says which lineage stands where:
+about 200 plots by 2025. World axes: +x east, +z south. The market square is at the origin; the
+High Street runs north and south from it (becoming the North Road beyond the church, and London
+Road over the bridge), Cross Street east and west, and the river west to east along z = 78. The
+castle and then the town hall stand north-west of the square, the church north-east, the works on
+the bank below Mill Lane. A knoll with a stone circle rises to the north-west, wind turbines stand
+on the hills to the north-east from 2001, and from 1848 a railway viaduct crosses the valley south
+of the town. The old town (the first 34 plots) is as it was; everything after it is new ground,
+each plot appearing in the year its first building went up:
+
+- **The railway age (1850 to 1914).** Mill End, east of the works: back-to-backs along Mill Lane
+  facing the mill, terraces along Cross Street East, and a steam mill on the bank (1870). The
+  railway quarter on the south bank between Station Road and the viaduct: terraces along Station
+  Road, Albert Street and London Road, in a block closed by East and West Streets, a nonconformist chapel (1863), a
+  corner pub (1890) and a gasworks by the line (a site prop, 1860 to 2016). Victorian villas and then
+  Arts and Crafts houses along the North Road, the better road out. Terraces along Cross Street West.
+- **Between the wars.** Haig Avenue, the council's cottages off the North Road (1921 to 1938);
+  four of the six Mill Lane back-to-back blocks rebuilt as council cottages in the slum clearances;
+  semis in ribbons along every main road out (Cross Street West, the North Road, London Road beyond
+  the viaduct, Cross Street East); a roadhouse pub on the road east (1934); the Art Deco factory on
+  the river (1933); a white Modernist villa on the hill road north (1936).
+- **After the war.** The private estates of Beech Drive, Larch Close and Rowan Way (1962 to 1973);
+  the council's estate road with a tower block, a parade of shops (the precinct stage) and an
+  estate pub; a second tower where the worst of Mill End stood (1967), and another block of Mill
+  End cleared in 1964 for a car park; the riverside industrial estate of 1960s sheds downstream;
+  and in 1972 the by-pass, a four-lane `highway` round the north of the town from Cross Street West
+  to Cross Street East, passing well clear of the knoll and meeting the road east beside the
+  roadhouse. There is nothing between 1945 and 1962: no stage of the lineages was being built then.
+- **Since 2000.** Low-energy houses in Orchard Close, Willow Close and Meadow Way and on gap sites;
+  flats on the old coal yard (2016), on the Mill End car park (2018) and where the estate's second
+  tower came down (2020); one of the 1960s sheds rebuilt as a maker space (2017); an architect's
+  glass house on the hill (2004).
+
+Most new plots keep the building they were built as: a terrace of 1870 is still a terrace of 1870.
+The hills begin 215 m from the centre only to the south, where the viaduct runs from hillside to
+hillside, and 140 m further out everywhere else, which leaves the town level ground to grow on.
+The railway has no station: it is only the viaduct prop, and England has no station lineage.
+
 ---
 
 ## home: "The Family Home"

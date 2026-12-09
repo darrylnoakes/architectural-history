@@ -119,7 +119,7 @@ export const eras: Era[] = [
     traits: ['Gothic Revival pointed arches', 'Polychrome brickwork', 'Bay windows', 'Iron and glass roofs', 'Clock towers and chimneys'],
     materials: ['Machine-made brick', 'Welsh slate', 'Cast and wrought iron', 'Plate glass', 'Terracotta'],
     color: 0x7a3f33,
-    env: { streets: 'setts', treeCover: 0.27, ground: P.cobble, fields: P.meadow, extent: 175 },
+    env: { streets: 'setts', treeCover: 0.27, ground: P.cobble, fields: P.meadow, extent: 205 },
   },
   {
     id: 'interwar',
@@ -134,7 +134,7 @@ export const eras: Era[] = [
     traits: ['Semi-detached houses with bay windows', 'Mock-Tudor gables', 'Streamlined Art Deco fronts', 'Steel frames behind stone', 'Flat roofs and strip windows'],
     materials: ['Brick and pebbledash', 'Steel frame', 'Faience tiles', 'Reinforced concrete', 'Crittall steel windows'],
     color: 0xb9a36a,
-    env: { streets: 'macadam', treeCover: 0.27, ground: P.paving, fields: P.meadow, extent: 205 },
+    env: { streets: 'macadam', treeCover: 0.27, ground: P.paving, fields: P.meadow, extent: 250 },
   },
   {
     id: 'postwar',
@@ -149,7 +149,7 @@ export const eras: Era[] = [
     traits: ['Exposed board-marked concrete', 'Flat roofs', 'Ribbon windows', 'Towers and slabs', 'Raised walkways and precincts'],
     materials: ['Reinforced and precast concrete', 'Curtain-wall glazing', 'Dark engineering brick', 'Aluminium'],
     color: 0x8e8b84,
-    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.meadow, extent: 220 },
+    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.meadow, extent: 300 },
   },
   {
     id: 'contemporary',
@@ -164,6 +164,6 @@ export const eras: Era[] = [
     traits: ['Glass walls and atria', 'Exposed steel structure', 'Timber cladding', 'Solar panels and green roofs', 'Old buildings reused'],
     materials: ['Glass and steel', 'Engineered timber (CLT)', 'Zinc and aluminium cladding', 'Insulated render'],
     color: 0x4f8fa8,
-    env: { streets: 'tarmac', treeCover: 0.31, ground: P.paving, fields: P.meadow, extent: 230 },
+    env: { streets: 'tarmac', treeCover: 0.31, ground: P.paving, fields: P.meadow, extent: 320 },
   },
 ];
