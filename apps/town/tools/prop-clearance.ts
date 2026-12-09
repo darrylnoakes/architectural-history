@@ -38,12 +38,21 @@ function footprint(object: THREE.Object3D, place: (x: number, z: number) => [num
       const j0 = Math.floor(Math.min(az, bz, cz) / CELL);
       const j1 = Math.floor(Math.max(az, bz, cz) / CELL);
       const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+      if (Math.abs(d) < 1e-9) {
+        // an upright face covers only its line on the ground: walk the longest of its three edges
+        // (not the box round it, which for a wall at an angle would be a whole rectangle)
+        let best: [number, number, number, number] = [ax, az, bx, bz];
+        for (const e of [[bx, bz, cx, cz], [cx, cz, ax, az]] as [number, number, number, number][]) {
+          if (Math.hypot(e[2] - e[0], e[3] - e[1]) > Math.hypot(best[2] - best[0], best[3] - best[1])) best = e;
+        }
+        const steps = Math.max(1, Math.ceil(Math.hypot(best[2] - best[0], best[3] - best[1]) / (CELL / 2)));
+        for (let k = 0; k <= steps; k++) {
+          g.add(key(Math.floor((best[0] + ((best[2] - best[0]) * k) / steps) / CELL), Math.floor((best[1] + ((best[3] - best[1]) * k) / steps) / CELL)));
+        }
+        continue;
+      }
       for (let i = i0; i <= i1; i++) {
         for (let j = j0; j <= j1; j++) {
-          if (Math.abs(d) < 1e-9) {
-            g.add(key(i, j)); // an upright face: its line on the ground
-            continue;
-          }
           const x = (i + 0.5) * CELL;
           const z = (j + 0.5) * CELL;
           const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d;

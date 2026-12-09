@@ -37,7 +37,11 @@ export const STATION_SQUARE = { x0: -26, x1: 26, z0: 156, z1: 172, since: 1864 }
 /** Centre line of the river: straight through the city, swinging away in broad bends beyond it. */
 function riverZ(x: number): number {
   if (x > 190) return RIVER_Z - 110 * smoothstep(0, 560, x - 190) - 0.03 * (x - 190);
-  if (x < -180) return RIVER_Z + 80 * smoothstep(0, 480, -180 - x) + 0.02 * (-180 - x);
+  if (x < -180) {
+    // (it swings south and then runs on beside the railway, never under it)
+    const u = Math.min(-180 - x, 300);
+    return RIVER_Z + 80 * smoothstep(0, 480, u) + 0.02 * u;
+  }
   return RIVER_Z;
 }
 
@@ -52,7 +56,16 @@ function relief(x: number, z: number): number {
   const valley = smoothstep(20, 190, Math.abs(z - riverZ(x)));
   // the railway keeps to a side valley
   const cutting = smoothstep(10, 70, Math.abs(z - RAIL_Z));
-  let h = hills * (10 + 50 * n + 16 * n2) * valley * cutting;
+  // and so does the ring road, on a shelf cut across the feet of the southern hills
+  let off = Infinity;
+  for (let i = 0; i < TANGENZIALE.length - 1; i++) {
+    const [ax, az] = TANGENZIALE[i];
+    const [bx, bz] = TANGENZIALE[i + 1];
+    const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)));
+    off = Math.min(off, Math.hypot(x - (ax + t * (bx - ax)), z - (az + t * (bz - az))));
+  }
+  const shelf = smoothstep(14, 90, off);
+  let h = hills * (10 + 50 * n + 16 * n2) * valley * cutting * shelf;
   const k = Math.hypot(x - ROCCA.x, z - ROCCA.z);
   h += ROCCA.h * (1 - smoothstep(0, ROCCA.r, k));
   return h;

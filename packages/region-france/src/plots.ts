@@ -130,7 +130,7 @@ export const plots: Plot[] = [
   { id: 'musee', lineage: 'spectacles', x: 131, z: 159.5, rotY: N, seed: 33, since: 1862, keep: 'museum' },
   { id: 'cirque', lineage: 'spectacles', x: -128, z: 159.5, rotY: N, seed: 34, since: 1889, keep: 'cirque' },
   { id: 'bibliotheque', lineage: 'spectacles', x: -80, z: -165.5, rotY: S, seed: 35, since: 1927, keep: 'carnegie-library' },
-  { id: 'maison-de-la-culture', lineage: 'spectacles', x: -172, z: 159.5, rotY: N, seed: 36, since: 1966, keep: 'maison-de-la-culture' },
+  { id: 'maison-de-la-culture', lineage: 'spectacles', x: -176, z: 159.5, rotY: N, seed: 36, since: 1966, keep: 'maison-de-la-culture' },
   { id: 'centre-d-art', lineage: 'spectacles', x: 170, z: 62, rotY: W, seed: 37, since: 2010 },
 
   // --- food, drink and a bed; the Hôtel-Dieu is a separate foundation and survives

@@ -47,7 +47,7 @@ each plot appearing in the year its first building went up:
 - **The railway age (1850 to 1914).** Mill End, east of the works: back-to-backs along Mill Lane
   facing the mill, terraces along Cross Street East, and a steam mill on the bank (1870). The
   railway quarter on the south bank between Station Road and the viaduct: terraces along Station
-  Road, Albert Street and London Road, in a block closed by East and West Streets, a nonconformist chapel (1863), a
+  Road, Albert Street and London Road, in a block closed by East and West Streets, a
   corner pub (1890) and a gasworks by the line (a site prop, 1860 to 2016). Victorian villas and then
   Arts and Crafts houses along the North Road, the better road out. Terraces along Cross Street West.
 - **Between the wars.** Haig Avenue, the council's cottages off the North Road (1921 to 1938);

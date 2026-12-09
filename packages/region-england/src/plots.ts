@@ -27,7 +27,7 @@ const N = Math.PI; // front faces north (-z)
  * each plot appearing (`since`) in the year its first building went up:
  *  - the railway age, 1850 to 1914: Mill End, back-to-backs along Mill Lane facing the works and
  *    terraces along Cross Street East, with a steam mill on the bank; the railway quarter on the
- *    south bank (Station Road, Albert Street and London Road up to the viaduct), with a chapel and a
+ *    south bank (Station Road, Albert Street and London Road up to the viaduct), with a
  *    corner pub; Victorian and Arts and Crafts villas along the North Road;
  *  - between the wars: the council's cottages on Haig Avenue, the slums of Mill Lane rebuilt as
  *    council cottages, semis in ribbons along every road out, a roadhouse pub on the road east, an
@@ -174,7 +174,6 @@ plots.push(
     [18, SEMI, 1935], [33, TERRACE, 1893], [48, TERRACE, 1882], [63, TERRACE, 1876], [93, TERRACE, 1869], [108, TERRACE, 1867],
     [172, TERRACE, 1866], [187, TERRACE, 1868], [202, TERRACE, 1871], [217, TERRACE, 1875], [232, TERRACE, 1880], [247, TERRACE, 1887], [262, TERRACE, 1898],
   ]),
-  lot('albert-chapel', chapel, beside(STREETS.albert, 78, 13), 'georgian-chapel', 1863),
   ...row('albert-s', home, STREETS.albert, -13, [
     [18, ECO, 2015], [33, TERRACE, 1901], [48, TERRACE, 1889], [63, TERRACE, 1883], [78, TERRACE, 1877], [93, TERRACE, 1872], [108, TERRACE, 1869],
     [176, TERRACE, 1867], [191, TERRACE, 1870], [206, TERRACE, 1874], [221, TERRACE, 1878], [236, TERRACE, 1885], [251, TERRACE, 1895], [266, SIXTIES, 1966],
