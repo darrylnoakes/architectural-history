@@ -1,4 +1,9 @@
-import type { Plot } from '@ah/kit';
+import type { Lineage, Plot } from '@ah/kit';
+import home from './lineages/home';
+import tenement from './lineages/tenement';
+import palazzo from './lineages/palazzo';
+import work from './lineages/work';
+import osteria from './lineages/osteria';
 
 const E = Math.PI / 2; // front faces east (+x)
 const W = -Math.PI / 2; // front faces west (-x)
@@ -16,6 +21,14 @@ const N = Math.PI; // front faces north (-z)
  * beyond the river, the housing estates at the edge. `lag` makes a plot adopt each type late, but
  * always within the years it was really being built. The rules that keep every year of every plot
  * plausible are in `plotSchedule` (packages/engine/src/time.ts).
+ *
+ * The first list is the city as it stood until about 1880, with the first buildings of each later
+ * story. After it (`lots`) the city grows outward on new ground, the old centre unchanged, much as a
+ * provincial capital of central Italy did: the quarter by the station from the 1880s, the villini
+ * outside the north gate from 1905, the housing institute's suburb west of the west gate from 1926,
+ * the factories down the river, and from the mid 1950s the INA-Casa neighbourhoods and the palazzine
+ * of the boom, which by 1980 cover more ground than everything before them, out to the tangenziale.
+ * The last decades add only a few low-energy and social housing blocks and two villas.
  */
 export const plots: Plot[] = [
   // --- the seat of power: on the north side of Piazza Grande, with the fountain in front of it
@@ -116,3 +129,264 @@ export const plots: Plot[] = [
   { id: 'megastructure', lineage: 'tenement', x: 205, z: -13.5, rotY: S, seed: 86, since: 1978, keep: 'megastructure' },
   { id: 'social-housing', lineage: 'tenement', x: 205, z: 13.5, rotY: N, seed: 87, since: 2018 },
 ];
+
+// ================================================================ the city grows
+// From the 1880s the old city stops growing inside its walls and the new one is built round it, on
+// new ground: the quarter of united Italy by the station, the villini outside the north gate, the
+// public housing of the 1920s and 1950s and the private blocks of the boom west of the west gate and
+// beyond the railway, the factories down the river. Each lot below is first built on in its year, as
+// the stage named, and stops there (`keep`) unless it says otherwise.
+
+const LINEAGES: Record<string, Lineage> = { home, tenement, palazzo, work, osteria };
+
+/**
+ * The plot opens in `year` and takes up `stage` that same year: it lags behind that stage's fashion
+ * by just the right amount (see `plotSchedule` in packages/engine/src/time.ts).
+ */
+function builtIn(lineage: string, stage: string, year: number): { since: number; lag: number } {
+  const stages = LINEAGES[lineage].stages;
+  const i = stages.findIndex((s) => s.def.id === stage);
+  if (i < 0) throw new Error(`no stage ${stage} in ${lineage}`);
+  const st = stages[i];
+  const window = (st.builtUntil ?? stages[i + 1]?.from ?? 2025) - st.from;
+  if (year < st.from || year > st.from + window) throw new Error(`${stage} was not being built in ${year}`);
+  return { since: year, lag: window > 0 ? (year - st.from) / window : 0 };
+}
+
+let seed = 400;
+/** One lot: where it is, which way it faces, what is first built on it and when; `more` overrides the rest. */
+type Lot = [x: number, z: number, rotY: number, stage: string, year: number, more?: Partial<Plot>];
+function lots(prefix: string, lineage: string, list: Lot[]): Plot[] {
+  return list.map(([x, z, rotY, stage, year, more], i) => ({
+    id: `${prefix}-${i + 1}`,
+    lineage,
+    x,
+    z,
+    rotY,
+    seed: seed++,
+    ...builtIn(lineage, stage, year),
+    keep: stage,
+    ...more,
+  }));
+}
+
+const UMB = 'umbertine-apartments';
+const PAL = 'palazzina';
+const LOW = 'low-energy-flats';
+
+plots.push(
+  // ---------------------------------------------------------------- 1880 to 1914: the quarter by the station
+  // East of the boulevard bridge, between the river and the railway: a grid of apartment houses on the
+  // new viale and the cross streets, gallery tenements for the railwaymen and mill hands along the
+  // tracks, and a silk-reeling mill on the river bank. A few lots wait for the boom, and one block is
+  // pulled down for a palazzina in the 1970s.
+  ...lots('umbertino', 'home', [
+    // the north side of the viale, backing onto the river
+    [160, 121.5, S, UMB, 1887],
+    [174, 121.5, S, UMB, 1893],
+    [188, 121.5, S, UMB, 1899],
+    [202, 121.5, S, PAL, 1964],
+    [232, 121.5, S, UMB, 1890],
+    [288, 121.5, S, UMB, 1905],
+    // the south side of the viale
+    [160, 150.5, N, UMB, 1886],
+    [174, 150.5, N, UMB, 1888],
+    [188, 150.5, N, UMB, 1891],
+    [202, 150.5, N, UMB, 1896],
+    [232, 150.5, N, UMB, 1894],
+    [246, 150.5, N, UMB, 1898],
+    [260, 150.5, N, UMB, 1902, { keep: PAL }],
+    [274, 150.5, N, UMB, 1907],
+    [288, 150.5, N, UMB, 1911],
+    // Via della Ferrovia, along the tracks
+    [259, 169.5, S, UMB, 1904],
+    [273, 169.5, S, UMB, 1909],
+    [287, 169.5, S, PAL, 1967],
+  ]),
+  ...lots('ferrovia', 'tenement', [
+    [166, 170.5, S, 'casa-di-ringhiera', 1889],
+    [194, 170.5, S, 'casa-di-ringhiera', 1895],
+    [238, 170.5, S, 'casa-di-ringhiera', 1901],
+  ]),
+  // (its back on the bank, square to the river where it starts to bend)
+  ...lots('filanda', 'work', [[260.8, 112.3, 0.153, 'filanda', 1886]]),
+
+  // ---------------------------------------------------------------- 1905 to 1942: the villini
+  // Outside the north gate, on a street of villas west of the consular road: Stile Liberty before the
+  // Great War, white Rationalism in the late 1930s. In the boom some gardens are built over with
+  // palazzine and one villa is pulled down for one; the last lots, at the foot of the hills, get
+  // houses of today.
+  ...lots('villino', 'palazzo', [
+    [-20, -222, S, 'liberty-villa', 1906],
+    [-48, -188, N, 'liberty-villa', 1909],
+    [-50, -222, S, 'liberty-villa', 1912, { until: 1964 }],
+    [-78, -188, N, 'liberty-villa', 1915],
+    [-80, -222, S, 'liberty-villa', 1919],
+    [-108, -188, N, 'rationalist-villa', 1937],
+    [-110, -222, S, 'rationalist-villa', 1939],
+    [-138, -188, N, 'rationalist-villa', 1941],
+    [-200, -222, S, 'contemporary-villa', 2011],
+    [-198, -188, N, 'contemporary-villa', 2019],
+  ]),
+  ...lots('villini-palazzina', 'home', [
+    [-50, -222, S, PAL, 1965],
+    [-140, -222, S, PAL, 1963],
+    [-168, -188, N, PAL, 1967],
+    [-170, -222, S, PAL, 1970],
+  ]),
+
+  // ---------------------------------------------------------------- 1926 to 1940: public housing outside the west gate
+  // The housing institute's garden suburb north of the road: courtyard blocks in the modest
+  // barocchetto of the 1920s and 1930s, finished off after the war in the INA-Casa manner.
+  ...lots('borgata', 'tenement', [
+    [-252, -48.5, N, 'case-popolari', 1927],
+    [-252, -71.5, S, 'case-popolari', 1929],
+    [-280, -48.5, N, 'case-popolari', 1931],
+    [-280, -71.5, S, 'case-popolari', 1933],
+    [-328, -48.5, N, 'case-popolari', 1935],
+    [-328, -71.5, S, 'case-popolari', 1937],
+    [-356, -48.5, N, 'case-popolari', 1939],
+    [-356, -71.5, S, 'ina-casa', 1955],
+    [-384, -48.5, N, 'ina-casa', 1958],
+    [-384, -71.5, S, 'ina-casa', 1961],
+  ]),
+
+  // ---------------------------------------------------------------- 1926 to 1975: the factories down the river
+  // On the south bank where the river bends north, each with its back on the water: a car factory of
+  // the 1920s, and two light-industry works of the economic miracle, one of them reused in the 2010s.
+  ...lots('industria', 'work', [
+    [401.7, 78.4, 0.295, 'car-factory', 1929],
+    [447, 64.2, 0.311, 'glass-factory', 1960, { keep: undefined }],
+    [492.1, 49.6, 0.313, 'glass-factory', 1966],
+  ]),
+
+  // ---------------------------------------------------------------- 1954 to 1980: the boom
+  // An INA-Casa neighbourhood on a loop of road between the western road and the river.
+  ...lots('ina', 'tenement', [
+    [-281.9, 54.9, 0.178, 'ina-casa', 1954],
+    [-311.5, 60.2, 0.178, 'ina-casa', 1955],
+    [-277.5, 79.5, -2.964, 'ina-casa', 1956],
+    [-307, 84.8, -2.964, 'ina-casa', 1957],
+    [-364.4, 71.4, 0.252, 'ina-casa', 1958],
+    [-391.5, 78.3, 0.252, 'ina-casa', 1959],
+    [-358.2, 95.6, -2.89, 'ina-casa', 1960],
+    [-385.3, 102.6, -2.89, 'ina-casa', 1962],
+  ]),
+  // Palazzine along the western road, both sides...
+  ...lots('via-ovest', 'home', [
+    [-260.2, 2.4, 0.154, PAL, 1962],
+    [-278, 5.2, 0.154, PAL, 1966],
+    [-295.8, 7.9, 0.154, PAL, 1969],
+    [-333.3, 13.8, 0.154, PAL, 1972],
+    [-357.9, 18.5, 0.278, PAL, 1975],
+    [-377.1, 24, 0.278, PAL, 1978],
+    [-273.4, 34.8, -2.987, PAL, 1963],
+    [-349.1, 49.2, -2.863, PAL, 1976],
+  ]),
+  // ...and the eastern road beyond the sports hall, with two low-energy blocks of today
+  ...lots('via-est', 'home', [
+    [238.7, 17.6, 2.944, PAL, 1962],
+    [255.9, 21, 2.944, PAL, 1965],
+    [273, 24.4, 2.944, PAL, 1968],
+    [244.8, -12.8, -0.197, PAL, 1963],
+    [262, -9.4, -0.197, PAL, 1967],
+    [279.1, -6, -0.197, PAL, 1973],
+    [376.3, -5.4, -3.05, PAL, 1970],
+    [392.2, -6.8, -3.05, PAL, 1974],
+    [408.1, -8.3, -3.05, PAL, 1977],
+    [373.5, -35.2, 0.092, LOW, 2017],
+    [389.4, -36.7, 0.092, LOW, 2021],
+  ]),
+  // The viale carried on east to the factories, built up in the 1960s, with a bar on the corner.
+  ...lots('viale-est', 'home', [
+    [308, 121.5, S, PAL, 1963],
+    [326, 121.5, S, PAL, 1966],
+    [344, 121.5, S, PAL, 1974],
+    [362, 121.5, S, PAL, 1969],
+    [308, 150.5, N, PAL, 1962],
+    [326, 150.5, N, PAL, 1965],
+  ]),
+  ...lots('bar', 'osteria', [
+    [358, 152.5, N, 'bar-and-pensione', 1961],
+    [9, 224.5, N, 'bar-and-pensione', 1960],
+  ]),
+  // Beyond the railway, reached by a level crossing west of the station: INA-Casa blocks along the
+  // tracks, then street after street of palazzine on Viale Europa and the streets behind it.
+  ...lots('binari', 'tenement', [
+    [-236, 221.5, N, 'ina-casa', 1955],
+    [-208, 221.5, N, 'ina-casa', 1956],
+    [-180, 221.5, N, 'ina-casa', 1957],
+    [-152, 221.5, N, 'ina-casa', 1958],
+    [-124, 221.5, N, 'ina-casa', 1960],
+    [-96, 221.5, N, 'ina-casa', 1962],
+  ]),
+  ...lots('oltre', 'home', [
+    // Via dei Binari
+    [-47, 222.5, N, PAL, 1963],
+    [-29, 222.5, N, PAL, 1965],
+    [-11, 222.5, N, PAL, 1968],
+    [31, 222.5, N, PAL, 1964],
+    // Viale Europa, north side
+    [-246, 247.5, S, PAL, 1962],
+    [-228, 247.5, S, PAL, 1963],
+    [-210, 247.5, S, PAL, 1965],
+    [-192, 247.5, S, PAL, 1966],
+    [-174, 247.5, S, PAL, 1968],
+    [-150, 247.5, S, PAL, 1970],
+    [-132, 247.5, S, PAL, 1972],
+    [-114, 247.5, S, PAL, 1973],
+    [-96, 247.5, S, PAL, 1975],
+    [-78, 247.5, S, PAL, 1977],
+    [-40, 247.5, S, PAL, 1963],
+    [-22, 247.5, S, PAL, 1964],
+    [-4, 247.5, S, PAL, 1965],
+    [14, 247.5, S, PAL, 1967],
+    [62, 247.5, S, PAL, 1964],
+    [80, 247.5, S, PAL, 1967],
+    [98, 247.5, S, PAL, 1972],
+    [116, 247.5, S, PAL, 1974],
+    // Viale Europa, south side
+    [-246, 276.5, N, PAL, 1968],
+    [-228, 276.5, N, PAL, 1971],
+    [-210, 276.5, N, PAL, 1975],
+    [-192, 276.5, N, PAL, 1977],
+    [-146, 276.5, N, PAL, 1969],
+    [-128, 276.5, N, PAL, 1971],
+    [-110, 276.5, N, PAL, 1973],
+    [-92, 276.5, N, PAL, 1974],
+    [-74, 276.5, N, PAL, 1976],
+    [-40, 276.5, N, PAL, 1962],
+    [-22, 276.5, N, PAL, 1963],
+    [-4, 276.5, N, PAL, 1964],
+    [14, 276.5, N, PAL, 1966],
+    [62, 276.5, N, PAL, 1966],
+    [80, 276.5, N, PAL, 1970],
+    [98, 276.5, N, PAL, 1973],
+    // the street behind
+    [-146, 309.5, S, PAL, 1977],
+    [-128, 309.5, S, PAL, 1979],
+    [-40, 309.5, S, PAL, 1976],
+    [-22, 309.5, S, PAL, 1978],
+    [62, 309.5, S, PAL, 1975],
+    [80, 309.5, S, PAL, 1979],
+  ]),
+
+  // ---------------------------------------------------------------- 1978 to today: the edge
+  // A housing megastructure at the edge of the fields, by the new tangenziale; then, after a long
+  // pause, low-energy flats and social housing on the last open lots.
+  ...lots('margine', 'tenement', [
+    [-146, 369.5, N, 'megastructure', 1978],
+    [-116, 369.5, N, 'social-housing-today', 2018],
+    [-86, 369.5, N, 'social-housing-today', 2020],
+    [-30, 369.5, N, 'social-housing-today', 2023],
+  ]),
+  ...lots('margine-flats', 'home', [
+    [-40, 334.5, N, LOW, 2016],
+    [-22, 334.5, N, LOW, 2018],
+    [-4, 334.5, N, LOW, 2020],
+    [62, 334.5, N, LOW, 2017],
+    [80, 334.5, N, LOW, 2022],
+    [40, 370.5, N, LOW, 2019],
+    [58, 370.5, N, LOW, 2024],
+  ]),
+);

@@ -150,7 +150,7 @@ export const eras: Era[] = [
     traits: ['Temple fronts and plain walls', 'The horseshoe opera house', 'Iron and glass arcades', 'Stuccoed apartment blocks with iron balconies', 'Boulevards in place of the walls'],
     materials: ['Stucco over brick', 'Cast and wrought iron', 'Glass', 'Travertine and marble for show'],
     color: 0x7a5a6a,
-    env: { streets: 'setts', treeCover: 0.24, ground: P.cobble, fields: P.meadow, extent: 175, fieldSize: [28, 60] },
+    env: { streets: 'setts', treeCover: 0.24, ground: P.cobble, fields: P.meadow, extent: 240, fieldSize: [28, 60] },
   },
   {
     id: 'liberty-fascist',
@@ -165,7 +165,7 @@ export const eras: Era[] = [
     traits: ['Whiplash ironwork and floral ceramics', 'Reinforced concrete frames', 'Stripped classical arcades in travertine', 'White rational grids', 'Party headquarters, post offices and stations'],
     materials: ['Reinforced concrete', 'Travertine and marble cladding', 'Glass block', 'Wrought iron and ceramic'],
     color: 0xb9a36a,
-    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.meadow, extent: 205, fieldSize: [34, 64] },
+    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.meadow, extent: 330, fieldSize: [34, 64] },
   },
   {
     id: 'postwar',
@@ -180,7 +180,7 @@ export const eras: Era[] = [
     traits: ['Ribbed concrete domes and shells', 'The palazzina: a small block of flats with balconies', 'Roller shutters and strip balconies', 'Low-rise public housing with pitched roofs', 'Large housing megastructures'],
     materials: ['Reinforced and prestressed concrete', 'Brick infill', 'Travertine and klinker cladding', 'Aluminium and glass'],
     color: 0x8e8b84,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.meadow, extent: 225, fieldSize: [58, 70] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.meadow, extent: 440, fieldSize: [58, 70] },
   },
   {
     id: 'contemporary',
@@ -195,6 +195,6 @@ export const eras: Era[] = [
     traits: ['Old buildings restored and reused', 'Pedestrian historic centres', 'Glass and steel inserted into old fabric', 'Shading screens and solar roofs', 'A few sculptural public buildings'],
     materials: ['Glass and steel', 'Corten steel', 'Insulated render', 'Engineered timber', 'Lead and zinc cladding'],
     color: 0x4f8fa8,
-    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.meadow, extent: 235 },
+    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.meadow, extent: 470 },
   },
 ];

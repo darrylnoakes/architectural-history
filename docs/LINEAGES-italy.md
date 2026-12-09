@@ -54,6 +54,29 @@ of each lineage stand on plots that appear later (`since`): villas outside the n
 theatre and prefecture on the boulevard, the quarter of united Italy and the station south of the
 river, the housing estates beyond the east gate. Every stage of every lineage stands somewhere.
 
+From the 1880s the old centre stays as it is and the city grows round it, as the provincial
+capitals of central Italy did, to about 210 plots by today. Each new quarter keeps to its own bank
+(no new crossing is built) and stands on new ground:
+
+- **1885 to 1914, the quarter by the station.** The viale runs on east of the boulevard bridge
+  through a grid of Umbertine apartment houses in continuous rows, gallery tenements (`casa di
+  ringhiera`) along the street by the tracks, and a silk-reeling mill (`filanda`) on the river bank.
+- **1905 to 1942, the villini.** A street of villas leaves the consular road north of the gate:
+  Stile Liberty before the Great War, white Rationalist houses in the late 1930s.
+- **1926 to 1940, public housing and industry.** The housing institute's garden suburb of `case
+  popolari` west of the west gate; a car factory where the river bends north downstream.
+- **1954 to 1980, the boom.** Two INA-Casa neighbourhoods (a loop between the western road and the
+  river, and a row along the tracks beyond the station), two light-industry works beside the car
+  factory, and then palazzine by the dozen: along the western and eastern roads, at the end of the
+  viale, in the gardens of the villini (one villa is pulled down for one), and street after street
+  beyond the railway, reached by a level crossing. By 1980 they cover more ground than everything
+  before them. A megastructure goes up at the edge in 1978, beside the tangenziale of 1972, which
+  swings round the south of the city.
+- **1980 to today, the edge.** Little but low-energy flats and social housing on the last lots
+  beyond the railway and on the eastern road, two contemporary villas at the end of the villini, and
+  one of the 1960s works reused. The lineages have no stage for the housing of 1985 to 2010, nor for
+  the retail parks and warehouses of the edge, so those decades are quieter here than they were.
+
 The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs between the three gate
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)
 and replaced in the same years, so wall and gates always match. After 1870 the east side and most
