@@ -38,6 +38,9 @@ What you can do in any of them:
   Italy's forum and amphitheatre after the Gothic War, its bridges in 1944; and only durable buildings
   survive as old neighbours in the modern town. In France a disaster can strike one plot and not
   its neighbour.
+- **Day and night.** The moon button (or N) takes the town from daylight through dusk to night:
+  lamps throw pools of light, windows are lit as brightly as the age could light them, from
+  firelight to electricity, and signs glow.
 - **Three ways to move.** Turn the model like a diorama, walk the streets in first person, or fly a drone.
   Touch screens get an on-screen stick.
 - **Click any building** for what it is, why it looks that way and what to look for, with the named
@@ -110,7 +113,7 @@ shadows and thins the trees for weak devices, and the choice is remembered. If t
 slowly at Full, it offers the switch itself.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france` or `?r=usa` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit.
+`?r=italy`, `?r=france` or `?r=usa` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?n=1` opens it at night.
 
 ## Ideas for later
 

@@ -6,6 +6,7 @@ export * from './noise';
 export * from './props';
 export * from './circuit';
 export * from './cut';
+export * from './night';
 
 import { Builder, type Built } from './builder';
 import type { BuildingDef } from './types';

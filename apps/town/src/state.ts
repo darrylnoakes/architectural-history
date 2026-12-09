@@ -58,12 +58,16 @@ export interface AppState {
   /** Which full-screen view is showing over the town, if any. */
   screen: Screen;
   intro: boolean;
+  /** The town after dark: lamps and windows lit, under a moon. */
+  night: boolean;
   locked: boolean;
   touch: boolean;
   ready: boolean;
 
   /** Change the graphics quality and remember it on this device. */
   setQuality(q: Quality): void;
+  /** Go from day to night or back. */
+  toggleNight(): void;
   /** Go to another region's town, keeping the year where the two stories overlap. */
   setRegion(id: string): void;
   setYear(year: number): void;
@@ -107,6 +111,7 @@ export const useApp = create<AppState>((set, get) => ({
   ideasOpen: false,
   screen: { kind: 'town' },
   intro: !params.has('y'),
+  night: params.get('n') === '1',
   locked: false,
   touch: typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches,
   ready: false,
@@ -119,6 +124,7 @@ export const useApp = create<AppState>((set, get) => ({
     }
     set({ quality: q, slow: false });
   },
+  toggleNight: () => set((s) => ({ night: !s.night })),
   setRegion: (id) => {
     const region = REGIONS[id];
     if (!region || id === get().regionId) return;

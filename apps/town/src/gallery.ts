@@ -5,11 +5,11 @@
  *   /gallery.html?lineage=home            (every stage side by side)
  *   /gallery.html?extra=georgian-chapel
  *
- * view = iso | front | back | side | top | eye     seed = any integer
+ * view = iso | front | back | side | top | eye     seed = any integer     night = 1 for after dark
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { Builder, P, construct, type BuildingDef, type Lineage, cutGround, getMaterials, placeCut, type Cut } from '@ah/kit';
+import { Builder, P, construct, lampLevel, type BuildingDef, type Lineage, cutGround, getMaterials, placeCut, type Cut } from '@ah/kit';
 import { createStage } from '@ah/engine';
 
 const lineageModules = import.meta.glob<{ default: Lineage }>('../../../packages/region-*/src/lineages/*/index.ts');
@@ -68,6 +68,9 @@ async function main() {
   } else {
     return fail('Give ?lineage=<id>[&id=<building>] or ?extra=<building>');
   }
+
+  // &night=1 shows the buildings after dark, lit as brightly as the first one's date allows
+  if (q.get('night') === '1') stage.setNight(1, lampLevel(Number.isFinite(year) ? year : (defs[0].from ?? 2000)));
 
   const single = defs.length === 1;
   const spacing = plot ? plot[0] + 8 : 30;

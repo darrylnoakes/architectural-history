@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Navigator, createStage, formatYear, type Stage3D, type TimeScale, type Walkable } from '@ah/engine';
-import type { BuildingDef, Lineage, Region } from '@ah/kit';
+import { lampLevel, type BuildingDef, type Lineage, type Region } from '@ah/kit';
 import { REGIONS, scaleOf } from '../regions';
 import { useApp } from '../state';
 import { activeTimeline } from '../timeline';
@@ -58,6 +58,8 @@ export class Engine {
   private plotLabels: { el: HTMLElement; plot: PlotState; world: THREE.Vector3 }[] = [];
   private savedOrbit: { pos: THREE.Vector3; target: THREE.Vector3 } | null = null;
   private elapsed = 0;
+  /** How far into the night the picture is, 0..1, easing toward what the app asks for. */
+  private night = useApp.getState().night ? 1 : 0;
   private hoverPlot: string | null = null;
   private streetIndex = -1;
   /** The part of the screen not covered by panels, in CSS pixels. */
@@ -254,6 +256,9 @@ export class Engine {
       case 'Escape':
         if (s.helpOpen) useApp.setState({ helpOpen: false });
         else if (!this.nav.isLocked && s.selected && !s.street) s.select(null);
+        break;
+      case 'KeyN':
+        s.toggleNight();
         break;
       case 'KeyH':
       case 'Slash':
@@ -632,6 +637,12 @@ export class Engine {
     const cam = this.stage.camera;
     const focus = this.nav.mode === 'orbit' ? this.nav.orbit.target : cam.position;
     this.stage.setShadowCentre(Math.round(focus.x / 16) * 16, Math.round(focus.z / 16) * 16);
+
+    // day turns to night, and back, over a couple of seconds; the lamps burn as the year allows
+    const dark = s.night ? 1 : 0;
+    if (this.night !== dark) this.night = dark > this.night ? Math.min(1, this.night + dt / 1.8) : Math.max(0, this.night - dt / 1.8);
+    const k = this.night * this.night * (3 - 2 * this.night);
+    this.stage.setNight(k, lampLevel(year));
 
     this.updateOverlays();
     this.stage.renderer.render(this.stage.scene, cam);
