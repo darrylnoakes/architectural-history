@@ -1,4 +1,4 @@
-import { P, car, lamp, smoothstep, tint, type Road, type Site, type SiteProp } from '@ah/kit';
+import { P, car, lamp, smoothstep, tint, type Builder, type Road, type Site, type SiteProp } from '@ah/kit';
 import { wallClearings, wallDetail, wallProps } from './town-walls';
 
 /**
@@ -10,7 +10,17 @@ import { wallClearings, wallDetail, wallProps } from './town-walls';
  * A wall runs round the town on three sides between three gates (`town-walls.ts`). Outside it are
  * the abbey to the east, the castle on its hill to the west, and across the river the faubourg,
  * the station and the quarters of the last two centuries.
- * The plots that line these streets are in `plots.ts`.
+ *
+ * The streets of the growing town are laid out with the years they were made: the rue des
+ * Filatures along the mills on the south bank (1849); beyond the railway, which they cross at
+ * grade, the rue du Faubourg and the workers' streets along the line (1860 to 1885); the avenue de
+ * l'Esplanade and the rue des Jardins north of the boulevard that replaced the northern rampart
+ * (1895, 1900); the garden suburb's lane round its green (1922); the street of the zone
+ * industrielle along the north bank below the abbey (1956); the avenue and allées of the ZUP
+ * beyond the tracks (1962); the lotissements' streets and cul-de-sacs (1968 to 1984); and the
+ * rocade (1978), a four-lane by-pass in an arc round the north from the road from the west to the
+ * road to Reims, which never has to cross the river or the railway. The low swells of the plain
+ * begin beyond it. The plots that line these streets are in `plots.ts`.
  */
 
 export const RIVER_Z = 96;
@@ -29,7 +39,7 @@ export const MARKET_PLACE = { x0: -68, x1: -28, z0: 36, z1: 74 };
 export const STATION_SQUARE = { x0: -26, x1: 26, z0: 156, z1: 172, since: 1849 };
 
 /** Centre line of the river: straight through the town, winding away across the plain beyond it. */
-function riverZ(x: number): number {
+export function riverZ(x: number): number {
   if (x > 250) return RIVER_Z + 70 * smoothstep(0, 520, x - 250) + 0.04 * (x - 250);
   if (x < -180) return RIVER_Z - 60 * smoothstep(0, 480, -180 - x) - 0.02 * (-180 - x);
   return RIVER_Z;
@@ -37,8 +47,9 @@ function riverZ(x: number): number {
 
 function relief(x: number, z: number): number {
   const r = Math.hypot(x - CENTRE[0], z - CENTRE[1]);
-  // open chalk country: long low swells, nothing steep
-  const hills = smoothstep(260, 560, r);
+  // open chalk country: long low swells, nothing steep (and the swells begin beyond the rocade, so
+  // the faubourgs, the estates and the lotissements of the last two centuries stand on level ground)
+  const hills = smoothstep(470, 760, r);
   const n = 0.5 + 0.5 * Math.sin(x * 0.007 + 1.1) * Math.cos(z * 0.008 + 0.3);
   const n2 = 0.5 + 0.5 * Math.sin(x * 0.019 + z * 0.013 + 1.9);
   const valley = smoothstep(20, 200, Math.abs(z - riverZ(x)));
@@ -50,9 +61,43 @@ function relief(x: number, z: number): number {
   return h;
 }
 
+/** The road north to Flanders, outside the north gate (the plots along it are placed by it). */
+export const ROUTE_DE_FLANDRE: [number, number][] = [[-50, -480], [-30, -340], [-8, -240], [0, -150]];
+
+/**
+ * The rocade of 1978: a four-lane by-pass in an arc round the north of the town, from the road
+ * from the west to the road to Reims, so that it never has to cross the river or the railway.
+ */
+export const ROCADE = { cx: 0, cz: 15, r: 390 };
+const rocadePts: [number, number][] = [];
+for (let a = 180; a <= 360; a += 10) {
+  const t = (a * Math.PI) / 180;
+  rocadePts.push([Math.round(ROCADE.cx + ROCADE.r * Math.cos(t)), Math.round(ROCADE.cz + ROCADE.r * Math.sin(t))]);
+}
+// (its ends meet the two old roads where they are)
+rocadePts[0] = [-390, 17.7];
+rocadePts[rocadePts.length - 1] = [390, 13.6];
+export const ROCADE_PTS = rocadePts;
+
+/** The garden suburb of the 1920s: a lane all round a green, entered from the road to Paris. */
+export const CITE_JARDIN = { x0: -45, x1: 35, z0: 360, z1: 430 };
+const CJ = CITE_JARDIN;
+const citeJardinRing: [number, number][] = [[CJ.x0, CJ.z0], [CJ.x1, CJ.z0], [CJ.x1, CJ.z1], [CJ.x0, CJ.z1], [CJ.x0, CJ.z0]];
+
+/**
+ * The zone industrielle of the late 1950s, on the north bank below the town where the river turns
+ * south: a street along the gates of the works, each with its quay on the water behind.
+ */
+export const ZI = { x0: 276, x1: 440, back: 28.5 };
+const ziPts: [number, number][] = [];
+for (let x = ZI.x0; x < ZI.x1 + 12; x += 12) {
+  const xx = Math.min(x, ZI.x1);
+  ziPts.push([xx, Math.round((riverZ(xx) - 12 - ZI.back) * 10) / 10]);
+}
+
 const roads: Road[] = [
   // the road from Paris to Flanders: in over the bridge, through the town, out by the north gate
-  { id: 'route-de-flandre', kind: 'main', pts: [[-50, -480], [-30, -340], [-8, -240], [0, -150]] },
+  { id: 'route-de-flandre', kind: 'main', pts: ROUTE_DE_FLANDRE },
   // (through the north gate, kept as a monument after 1885, it is a narrow street)
   { id: 'grande-rue-porte', kind: 'main', pts: [[0, -150], [0, -108]], until: 1885 },
   { id: 'rue-de-la-porte-nord', kind: 'lane', pts: [[0, -150], [0, -108]], since: 1885 },
@@ -97,6 +142,46 @@ const roads: Road[] = [
   { id: 'avenue-de-la-gare-tgv', kind: 'main', pts: [[290, 136], [300, 136], [300, 171]], since: 2007 },
   { id: 'rue-des-lilas', kind: 'lane', pts: [[-2, -210], [156, -210]], since: 1930 },
   { id: 'rue-du-centre-d-art', kind: 'lane', pts: [[128, 55], [150, 55]], since: 2010 },
+
+  // ---- the railway age (1849 to 1914)
+  // the spinning mills on the south bank below the town, with a street along their gates (the
+  // avenue of the grand ensemble takes it over in 1962)
+  { id: 'rue-des-filatures', kind: 'lane', pts: [[146, 136], [290, 136]], since: 1849, until: 1962 },
+  // the workers' faubourg beyond the line: its high street crosses the tracks and runs on to the
+  // villages, and two streets of courées and small houses run along the line behind the station
+  { id: 'rue-du-faubourg', kind: 'main', pts: [[-95, 136], [-95, 350], [-102.4, 365]], since: 1860 },
+  { id: 'rue-de-la-voie', kind: 'lane', pts: [[-147.5, 212], [164, 212]], since: 1865 },
+  { id: 'rue-des-tisserands', kind: 'lane', pts: [[-137, 270], [164, 270]], since: 1875 },
+  { id: 'rue-des-ecoles', kind: 'lane', pts: [[30, 212], [30, 330]], since: 1885 },
+  { id: 'rue-des-ecoles-sud', kind: 'lane', pts: [[30, 330], [30, 360]], since: 1922 },
+  // after the ramparts: an avenue of bourgeois houses out from the north boulevard, and a street
+  // across to the road to Flanders behind the château's park
+  { id: 'avenue-de-l-esplanade', kind: 'main', pts: [[-128, -128], [-128, -300]], since: 1895 },
+  { id: 'rue-des-jardins', kind: 'lane', pts: [[-128, -245], [-9.1, -245]], since: 1900 },
+
+  // ---- between the wars: the garden suburb on its ring round a green
+  { id: 'cite-jardin-entree', kind: 'lane', pts: [[-95.1, 395], [CJ.x0, 395]], since: 1922 },
+  { id: 'cite-jardin-ring', kind: 'lane', pts: citeJardinRing, since: 1922 },
+
+  // ---- the Trente Glorieuses
+  // the zone industrielle on the north bank below the abbey
+  { id: 'rue-du-port', kind: 'lane', pts: [[276, -6], ziPts[0]], since: 1956 },
+  { id: 'rue-de-l-industrie', kind: 'lane', pts: ziPts, since: 1956 },
+  { id: 'rue-de-l-industrie-est', kind: 'lane', pts: [ziPts[ziPts.length - 1], [440, 22.7]], since: 1956 },
+  // the ZUP beyond the tracks: its avenue over a level crossing, and two allées between the slabs
+  { id: 'avenue-de-l-europe', kind: 'main', pts: [[164, 136], [164, 300]], since: 1962 },
+  { id: 'allee-des-peupliers', kind: 'lane', pts: [[164, 240], [345, 240], [345, 300]], since: 1963 },
+  { id: 'allee-des-tilleuls', kind: 'lane', pts: [[164, 300], [345, 300]], since: 1964 },
+  // the lotissements of pavillons, north of the town and out past the castle hill
+  { id: 'rue-des-acacias', kind: 'lane', pts: [[-15.7, -275], [160, -275]], since: 1968 },
+  { id: 'rue-des-coquelicots', kind: 'lane', pts: [[-350, 30], [-350, -62]], since: 1970 },
+  // the rocade, and the avenue of the Esplanade carried out to meet it
+  { id: 'rocade', kind: 'highway', pts: ROCADE_PTS, since: 1978 },
+  { id: 'avenue-de-l-esplanade-nord', kind: 'main', pts: [[-128, -300], [-128, -353]], since: 1978 },
+
+  // ---- the last fifty years: cul-de-sacs off the lotissement
+  { id: 'impasse-des-erables', kind: 'lane', pts: [[60, -275], [60, -332]], since: 1980 },
+  { id: 'impasse-des-charmes', kind: 'lane', pts: [[120, -275], [120, -332]], since: 1984 },
 ];
 
 // ---------------------------------------------------------------- street furniture
@@ -115,6 +200,24 @@ for (const q of [GRAND_PLACE, MARKET_PLACE]) {
   }
 }
 
+/**
+ * Lamps on the streets laid out beyond the old town between 1860 and 1900: gas until the 1950s
+ * like the rest (they are lit from 1895, when the avenue de l'Esplanade is), electric after.
+ */
+const faubourgLampSpots: [number, number, number][] = [];
+for (const z of [222, 252, 282, 312, 340]) faubourgLampSpots.push([-90.3, z, -Math.PI / 2]);
+for (const z of [237, 267, 297, 327]) faubourgLampSpots.push([-99.7, z, Math.PI / 2]);
+for (const z of [-150, -180, -210, -240, -270, -296]) faubourgLampSpots.push([-123.3, z, -Math.PI / 2]);
+for (const z of [-165, -195, -225, -255, -283]) faubourgLampSpots.push([-132.7, z, Math.PI / 2]);
+for (const x of [-136, -100, -64, -28]) faubourgLampSpots.push([x, -132.7, 0]);
+for (const x of [-60, -6, 52, 110, 150]) faubourgLampSpots.push([x, 216.4, Math.PI]);
+for (const x of [174, 210, 246, 282]) faubourgLampSpots.push([x, 131.6, 0]);
+/** Lamps of the post-war streets: the avenue and allées of the ZUP and the lotissement des Acacias. */
+const lateLampSpots: { since: number; spots: [number, number, number][] } [] = [
+  { since: 1962, spots: [[168.7, 222, -Math.PI / 2], [168.7, 262, -Math.PI / 2], [168.7, 293, -Math.PI / 2], [159.3, 242, Math.PI / 2], [159.3, 282, Math.PI / 2], [200, 244.4, Math.PI], [270, 244.4, Math.PI], [235, 295.6, 0], [305, 295.6, 0]] },
+  { since: 1968, spots: [[20, -279.4, 0], [70, -270.6, Math.PI], [110, -279.4, 0], [145, -270.6, Math.PI]] },
+];
+
 const carSpots: [number, number, number][] = [
   [2.5, -64, 0], [-2.5, -90, Math.PI], [2.5, 46, 0], [-2.5, 20, Math.PI], [2.5, 128, 0], [-2.5, 146, Math.PI],
   [44, 2.5, Math.PI / 2], [-78, -2.5, -Math.PI / 2], [92, -2.5, -Math.PI / 2], [-104, 2.5, Math.PI / 2],
@@ -122,6 +225,18 @@ const carSpots: [number, number, number][] = [
   [MARKET_PLACE.x0 + 4, 42, 0], [MARKET_PLACE.x0 + 4, 47, 0], [MARKET_PLACE.x1 - 4, 66, Math.PI],
   [30, 57.4, Math.PI / 2], [78, 52.6, -Math.PI / 2], [-70, 133.6, -Math.PI / 2], [60, 138.4, Math.PI / 2], [100, 133.6, -Math.PI / 2],
   [-18, 160, 0], [18, 164, Math.PI], [125.6, 66, Math.PI], [130.4, 124, 0],
+  // the streets of the faubourg and the avenue de l'Esplanade
+  [-92.5, 246, 0], [-97.5, 262, Math.PI], [-92.5, 300, 0], [-97.5, 318, Math.PI], [-92.5, 333, 0],
+  [-125.5, -168, 0], [-130.5, -186, Math.PI], [-125.5, -232, 0], [-130.5, -262, Math.PI], [-125.5, -280, 0],
+  [-40, 213.6, Math.PI / 2], [96, 213.6, Math.PI / 2], [-30, 271.6, Math.PI / 2], [60, 268.4, -Math.PI / 2],
+  [-120, -129.5, Math.PI / 2], [-60, -126.5, -Math.PI / 2], [-80, -246.6, Math.PI / 2],
+];
+/** Cars in the streets of the ZUP, the lotissements and the zone industrielle, which have none before. */
+const lateCarSpots: [number, number, number][] = [
+  [166.5, 230, 0], [161.5, 258, Math.PI], [166.5, 292, 0], [161.5, 274, Math.PI],
+  [214, 241.6, Math.PI / 2], [244, 238.4, -Math.PI / 2], [282, 241.6, Math.PI / 2], [228, 301.6, Math.PI / 2], [290, 298.4, -Math.PI / 2],
+  [20, -273.4, -Math.PI / 2], [36, -276.6, Math.PI / 2], [86, -273.4, -Math.PI / 2], [140, -276.6, Math.PI / 2],
+  [58.4, -300, Math.PI], [121.6, -318, 0], [-348.4, -8, Math.PI], [-351.6, -26, 0],
 ];
 
 /** A post mill: a timber body that turns on a trestle to face the wind, with four cloth sails. */
@@ -148,6 +263,60 @@ function postMill(b: Parameters<SiteProp['build']>[0], x: number, y: number, z: 
   });
 }
 
+/**
+ * The poplars along the king's highways, planted from 1750. Where a street laid out later runs
+ * across a line of them, the trees in its way are felled in the year it is made.
+ */
+function roadTrees(): SiteProp[] {
+  const lines: [number, number][][] = [
+    [[0, -160], [-8, -240], [-30, -340], [-42, -420]],
+    [[262, 0], [310, -14], [370, 10], [430, 22]],
+  ];
+  const HALF = { main: 3.5, lane: 2.5, highway: 7.2 };
+  const felled = (x: number, z: number): number | undefined => {
+    let year: number | undefined;
+    for (const r of roads) {
+      if (!r.since || r.since <= 1750) continue;
+      for (let i = 0; i < r.pts.length - 1; i++) {
+        const [ax, az] = r.pts[i];
+        const [bx, bz] = r.pts[i + 1];
+        const dx = bx - ax;
+        const dz = bz - az;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+        if (Math.hypot(x - ax - t * dx, z - az - t * dz) < HALF[r.kind] + 4) year = Math.min(year ?? Infinity, r.since);
+      }
+    }
+    return year;
+  };
+  const groups = new Map<number, [number, number][]>();
+  for (const pts of lines) {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [ax, az] = pts[i];
+      const [bx, bz] = pts[i + 1];
+      const len = Math.hypot(bx - ax, bz - az);
+      const nx = -(bz - az) / len;
+      const nz = (bx - ax) / len;
+      for (let d = 0; d < len; d += 11) {
+        for (const s of [-1, 1]) {
+          const x = ax + ((bx - ax) * d) / len + nx * s * 6.5;
+          const z = az + ((bz - az) * d) / len + nz * s * 6.5;
+          const year = felled(x, z) ?? 0;
+          if (!groups.has(year)) groups.set(year, []);
+          groups.get(year)!.push([x, z]);
+        }
+      }
+    }
+  }
+  return [...groups].map(([year, spots]) => ({
+    id: year ? `road-trees-to-${year}` : 'road-trees',
+    since: 1750,
+    until: year || undefined,
+    build(b: Builder, ground: (x: number, z: number) => number) {
+      for (const [x, z] of spots) b.tree(b.range(12, 16), { at: [x, ground(x, z) - 0.1, z], kind: 'poplar' });
+    },
+  }));
+}
+
 const props: SiteProp[] = [
   {
     // post mills on the swell of the plain, from the thirteenth century until steam and rollers
@@ -158,31 +327,58 @@ const props: SiteProp[] = [
       for (const [x, z, r] of [[250, -150, 0.6], [310, -200, 0.9], [-120, -290, 0.4]] as [number, number, number][]) postMill(b, x, ground(x, z), z, r);
     },
   },
+  // the king's highways were planted with trees from the eighteenth century (those in the way of a
+  // later street are felled when it is laid out: see `roadTrees`)
+  ...roadTrees(),
   {
-    // the king's highways were planted with trees from the eighteenth century
-    id: 'road-trees',
-    since: 1750,
-    build(b, ground) {
-      const lines: [number, number][][] = [
-        [[0, -160], [-8, -240], [-30, -340], [-42, -420]],
-        [[262, 0], [310, -14], [370, 10], [430, 22]],
-      ];
-      for (const pts of lines) {
-        for (let i = 0; i < pts.length - 1; i++) {
-          const [ax, az] = pts[i];
-          const [bx, bz] = pts[i + 1];
-          const len = Math.hypot(bx - ax, bz - az);
-          const nx = -(bz - az) / len;
-          const nz = (bx - ax) / len;
-          for (let d = 0; d < len; d += 11) {
-            for (const s of [-1, 1]) {
-              const x = ax + ((bx - ax) * d) / len + nx * s * 6.5;
-              const z = az + ((bz - az) * d) / len + nz * s * 6.5;
-              b.tree(b.range(12, 16), { at: [x, ground(x, z) - 0.1, z], kind: 'poplar' });
-            }
+    // allotments (jardins ouvriers) behind the rue des Tisserands: a garden and a shed for each family
+    id: 'jardins-ouvriers',
+    since: 1905,
+    build(b) {
+      for (let i = 0; i < 7; i++) {
+        for (let j = 0; j < 2; j++) {
+          const x = 85 + i * 6.6;
+          const z = 251.5 + j * 8;
+          b.box(5.6, 0.12, 7, b.pick([P.soil, P.soil, P.crop, P.leaf]), { at: [x, 0.02, z], jitter: false });
+          for (let k = 0; k < 4; k++) b.box(4.4, 0.35, 0.4, P.leafDark, { at: [x, 0.1, z - 2.4 + k * 1.6] });
+          if ((i + j) % 2 === 0) {
+            b.box(1.6, 1.9, 1.3, b.pick([P.weatherboard, P.oakSilver, P.tinRoof]), { at: [x + 1.8, 0, z + (j ? 2.6 : -2.6)] });
           }
         }
       }
+    },
+  },
+  {
+    // the green in the middle of the garden suburb, planted with limes round its edge
+    id: 'cite-jardin-green',
+    since: 1925,
+    build(b, ground) {
+      for (let i = 0; i < 5; i++) {
+        for (const z of [CJ.z0 + 8, CJ.z1 - 8]) {
+          const x = CJ.x0 + 10 + i * 15;
+          b.tree(b.range(7, 9), { at: [x, ground(x, z), z], kind: 'round' });
+        }
+      }
+      for (const z of [CJ.z0 + 25, CJ.z1 - 25]) {
+        for (const x of [CJ.x0 + 8, CJ.x1 - 8]) b.tree(b.range(7, 9), { at: [x, ground(x, z), z], kind: 'round' });
+      }
+    },
+  },
+  {
+    // the farmers' co-operative's grain silo by the line beyond the faubourg, landmark of the plain
+    id: 'grain-silo',
+    since: 1955,
+    solid: true,
+    build(b) {
+      const x0 = -205;
+      const z0 = 214;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) b.cyl(3.4, 30, P.concrete, { at: [x0 + i * 6.8, 0, z0 + j * 6.8], segs: 12 });
+      b.box(27.2, 3, 13.6, P.concreteWhite, { at: [x0 + 10.2, 30, z0 + 3.4] });
+      b.box(6, 42, 7, P.concrete, { at: [x0 - 7.4, 0, z0 + 3.4] });
+      b.box(6.6, 1, 7.6, P.concreteDark, { at: [x0 - 7.4, 42, z0 + 3.4] });
+      // the siding along the main line
+      b.box(60, 0.2, 2.3, 0x8a8377, { at: [x0 + 6, 0, z0 - 9], jitter: false });
+      b.collider(41, 14.6, { at: [x0 + 6.8, 0, z0 + 3.4] });
     },
   },
   {
@@ -282,6 +478,30 @@ const props: SiteProp[] = [
     },
   },
   {
+    id: 'gas-lamps-faubourgs',
+    since: 1895,
+    until: 1958,
+    build(b) {
+      for (const [x, z, r] of faubourgLampSpots) lamp(b, 'gas', [x, 0, z], r);
+    },
+  },
+  {
+    id: 'street-lights-faubourgs',
+    since: 1958,
+    build(b) {
+      for (const [x, z, r] of faubourgLampSpots.filter((_, i) => i % 2 === 0)) lamp(b, 'modern', [x, 0, z], r);
+    },
+  },
+  ...lateLampSpots.map(
+    ({ since, spots }): SiteProp => ({
+      id: `street-lights-${since}`,
+      since,
+      build(b) {
+        for (const [x, z, r] of spots) lamp(b, 'modern', [x, 0, z], r);
+      },
+    }),
+  ),
+  {
     // the war cemetery beyond the town: rows of white crosses, one for each of the dead of 1914 to 1918
     id: 'war-cemetery',
     since: 1920,
@@ -368,6 +588,23 @@ const props: SiteProp[] = [
     },
   },
   {
+    id: 'cars-sixties-estates',
+    since: 1968,
+    until: 1988,
+    build(c) {
+      lateCarSpots
+        .filter((_, i) => i % 3 !== 1)
+        .forEach(([x, z, r]) => car(c, 'sixties', c.pick([0xd9d4c6, 0x8fa9b8, P.cream, 0xa33a34, 0x5d7a52, 0x9aa3a8, 0x34495e]), [x, 0.05, z], r));
+    },
+  },
+  {
+    id: 'cars-modern-estates',
+    since: 1988,
+    build(m) {
+      lateCarSpots.forEach(([x, z, r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, 0.05, z], r));
+    },
+  },
+  {
     // the Grand'Place is closed to cars at the end of the century
     id: 'cars-modern',
     since: 1988,
@@ -381,7 +618,7 @@ const props: SiteProp[] = [
 
 export const site: Site = {
   centre: CENTRE,
-  radius: 450,
+  radius: 540,
   river: { z: riverZ, half: 12 },
   relief,
   roads,

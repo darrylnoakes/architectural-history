@@ -87,6 +87,34 @@ south-west; the abbey is outside the east gate, the castle on its hill beyond th
 château at the end of an avenue to the north, and the faubourg, the station and the quarters of the
 last two centuries across the river. Every stage of every lineage stands somewhere.
 
+After 1840 the town grows out of its walls to about 200 plots, on new ground in the order such
+towns did (each plot has its `since`):
+
+- **The railway age (1840 to 1914).** Spinning mills on the south bank below the town, along the
+  rue des Filatures. Beyond the line, crossed at grade, a workers' faubourg: courées, flats over
+  shops, houses of 1900, an iron market hall and a brasserie at the level crossing, along the rue
+  du Faubourg, the rue de la Voie and the rue des Tisserands, with allotments behind. A few houses
+  on the road to Reims past the abbey. After 1885, where the western and northern ramparts stood,
+  blocks of flats, houses of 1900 and Art Nouveau villas on the boulevards and the new avenue de
+  l'Esplanade north of them.
+- **War and Reconstruction.** The new quarters nearest the old town (the boulevards, the avenue,
+  the station side) and the road to Reims, on the side of the front, are struck in 1915 like the
+  centre and rebuilt in the 1920s; a shelled courée behind the station comes back as cottages. The
+  rue des Jardins behind the château's park and the empty lots of the avenue fill with the houses
+  of the Reconstruction, a white villa goes up at the end of the avenue, and a garden suburb
+  (cité-jardin) is laid out round a green beyond the faubourg.
+- **The Trente Glorieuses.** A zone industrielle of concrete works on the north bank below the
+  abbey (late 1950s); the ZUP beyond the tracks, slabs and towers along two allées (1962 to 1974);
+  courées cleared for blocks of flats or a car park; the lotissements of pavillons north of the
+  town and out past the castle hill; a lorry drivers' stop on the road to Flanders; and in 1978 the
+  rocade, a four-lane by-pass in an arc round the north between the road from the west and the
+  road to Reims, so that it crosses neither the river nor the railway.
+- **The last fifty years.** Cul-de-sacs off the lotissement in the 1980s; a second hypermarket by
+  the rocade (1988); in the ZUP one tower blown up (2006) and three slabs replaced by low housing
+  after 2012; the shelled mill nearest the station turned into studios and a concert hall; an
+  écoquartier on the ground of the mill demolished in 1988; and a glass house on the last empty
+  lot of the avenue.
+
 - Plots marked `struck: greatWar` are ruins from 1915 until their next stage in the 1920s: the town
   hall, the works, the covered market, the station and a third of the houses. The bridges are
   `struck` in 1940.
