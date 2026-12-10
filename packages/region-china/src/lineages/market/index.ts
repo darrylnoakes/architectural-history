@@ -7,6 +7,7 @@ import { canalArcade } from './04-canal-arcade';
 import { pawnshop } from './05-pawnshop';
 import { republicanBlock } from './06-republican-block';
 import { stateStore } from './07-state-store';
+import { mall } from './08-mall';
 
 const lineage: Lineage = {
   id: 'market',
@@ -22,6 +23,8 @@ const lineage: Lineage = {
     { from: 1760, builtUntil: 1910, def: pawnshop },
     { from: 1925, builtUntil: 1937, def: republicanBlock },
     { from: 1956, builtUntil: 1978, def: stateStore },
+    // stands alone: a 70 x 60 m plot in the new district
+    { from: 2010, def: mall },
   ],
 };
 

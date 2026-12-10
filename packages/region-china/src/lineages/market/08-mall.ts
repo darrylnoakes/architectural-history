@@ -64,7 +64,7 @@ export const mall: BuildingDef = {
     const hole = rect(AT.x0, AT.x1, AT.z0, AT.z1);
 
     // ---- the plaza: paving, planters with trees, benches
-    b.box(70, 0.05, 30 - ZF, P.paving, { at: [0, 0, (30 + ZF) / 2], jitter: false });
+    b.box(63, 0.05, 30 - ZF, P.paving, { at: [-3.5, 0, (30 + ZF) / 2], jitter: false });
     for (let x = -32; x <= 26; x += 4.5) b.box(0.08, 0.06, 30 - ZF, tint(P.paving, -0.07), { at: [x, 0, (30 + ZF) / 2], jitter: false });
     for (const x of [-22, -8, 8, 22]) {
       b.box(3.2, 0.5, 3.2, P.concreteWhite, { at: [x, 0, 24] });
