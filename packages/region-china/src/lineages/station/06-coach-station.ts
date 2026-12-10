@@ -6,22 +6,22 @@ import { boxes, clock, quad, soup, strokes } from './shared';
  * (x ±23, z ±15). The ring road runs along the front (+Z), where taxis and buses set down at the
  * forecourt. The ticket hall fills the front of the plot; behind it a canopy covers the departure
  * bays and the coach yard, which the coaches leave and enter by a gate in the east end (+X) at the
- * back of the plot, so a side road must meet the plot there (around z = -9).
+ * back of the plot, so a side road must meet the plot there (between z = -9 and z = -5).
  */
 
 const HXS = 23;
 const HZS = 15;
-const HZ0 = 0.6; // the ticket hall's back wall, on the departure concourse
-const HZ1 = 10.0; // its front wall
+const HZ0 = 1.4; // the ticket hall's back wall, on the departure concourse
+const HZ1 = 10.4; // its front wall
 const HW = 34.0;
 const FL = 4.0;
 const HH = FL * 3 + 0.8; // top of its parapet
-const CANOPY = { z0: -5.2, z1: HZ0, y: 4.6 };
+const CANOPY = { z0: -3.8, z1: HZ0, y: 4.6 };
 
 /** A 1990s long-distance coach, nose toward local +Z: white, a coloured band, a long dark window band. */
 function coach(b: Builder, x: number, z: number, band: number): void {
   b.group({ at: [x, 0, z] }, () => {
-    const L = 11.2;
+    const L = 10.4;
     const W = 2.5;
     b.box(W, 2.9, L, P.white, { at: [0, 0.45, 0] });
     b.box(W - 0.2, 0.25, L - 0.6, tint(P.white, -0.06), { at: [0, 3.35, -0.2] });
@@ -33,7 +33,7 @@ function coach(b: Builder, x: number, z: number, band: number): void {
     b.box(W - 0.4, 0.3, 0.03, P.black, { at: [0, 3.0, L / 2 + 0.01], jitter: false });
     for (const wz of [-L / 2 + 2.4, L / 2 - 2.2]) b.sym((s) => b.log(0.5, 0.3, P.black, { at: [s * (W / 2 - 0.1), 0, wz], axis: 'x', segs: 8 }));
   });
-  b.collider(2.5, 11.2, { at: [x, 0, z] });
+  b.collider(2.5, 10.4, { at: [x, 0, z] });
 }
 
 export const coachStation: BuildingDef = {
@@ -52,7 +52,7 @@ export const coachStation: BuildingDef = {
     { label: 'Neon sign', note: 'The name of the station in red neon tubes on a frame on the roof, lit at night (abstract strokes here).', at: [0, HH + 1.8, HZ1 - 1.2] },
     { label: 'Clock', note: 'A big clock over the entrance, for passengers running for the next coach.', at: [0, FL * 2 + 1.2, HZ1 + 0.6] },
     { label: 'Departure bays', note: 'Coaches stand nose-in under a long steel canopy, each bay numbered for its route.', at: [-8.0, CANOPY.y + 0.4, CANOPY.z0 + 0.5] },
-    { label: 'Coaches', note: 'Long-distance coaches with reclining seats, for the new expressways: the first, from Shanghai to Nanjing through Suzhou, opened in 1996.', at: [-14.0, 3.6, -11.0] },
+    { label: 'Coaches', note: 'Long-distance coaches with reclining seats, built for the new expressways; the one from Shanghai to Nanjing through Suzhou opened in 1996.', at: [-14.0, 3.6, -11.0] },
   ],
   build(b) {
     const tile = P.tileWhite;
@@ -132,16 +132,16 @@ export const coachStation: BuildingDef = {
     const bands = [P.cladBlue, P.cladRed, P.cladGreen, P.cladBlue, P.cladRed];
     for (let i = 0; i < 5; i++) {
       if (i === 3) continue;
-      coach(b, -18.6 + i * 3.6, CANOPY.z0 - 6.2, bands[i]);
+      coach(b, -18.6 + i * 3.6, CANOPY.z0 - 5.5, bands[i]);
     }
-    coach(b, 12.0, -10.0, P.cladGreen);
+    coach(b, 12.0, -9.2, P.cladGreen);
     // the yard wall along the back, the gate and its barrier at the east end
     b.box(HXS * 2 - 6.0, 2.2, 0.3, mix(P.white, P.concrete, 0.3), { at: [-3.0, 0, -HZS + 0.3] });
-    b.box(0.3, 2.2, 6.0, mix(P.white, P.concrete, 0.3), { at: [HXS - 0.3, 0, -HZS + 3.3] });
+    b.box(0.3, 2.2, 5.6, mix(P.white, P.concrete, 0.3), { at: [HXS - 0.3, 0, -HZS + 3.1] });
     b.collider(HXS * 2 - 6.0, 0.4, { at: [-3.0, 0, -HZS + 0.3] });
-    b.box(1.6, 2.6, 1.8, P.tileWhite, { at: [HXS - 1.8, 0, -4.2] });
-    b.box(2.0, 0.15, 2.2, P.cladBlue, { at: [HXS - 1.8, 2.6, -4.2] });
-    b.box(0.08, 0.08, 5.0, P.sloganRed, { at: [HXS - 0.8, 1.0, -7.0] });
+    b.box(1.6, 2.6, 1.8, P.tileWhite, { at: [HXS - 1.8, 0, -6.0] });
+    b.box(2.0, 0.15, 2.2, P.cladBlue, { at: [HXS - 1.8, 2.6, -6.0] });
+    b.box(0.08, 0.08, 4.0, P.sloganRed, { at: [HXS - 0.6, 1.0, -9.0] });
     // the forecourt: taxis, a bus shelter, lamps
     car(b, 'modern', P.cladRed, [-14.0, 0.05, 12.6], Math.PI / 2);
     car(b, 'modern', mix(P.cladRed, P.white, 0.2), [-9.0, 0.05, 12.6], Math.PI / 2);
