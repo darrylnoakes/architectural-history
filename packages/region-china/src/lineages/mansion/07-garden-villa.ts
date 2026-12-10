@@ -101,7 +101,9 @@ export const gardenVilla: BuildingDef = {
       for (let i = 0; i <= n; i++) b.box(0.45, 1.9, 0.45, P.pebbledash, { at: [x0 + (i * len) / n, 0, H - 0.2] });
       b.collider(len, 0.4, { at: [(x0 + x1) / 2, 0, H - 0.2] });
     };
-    fence(-H, 7.6);
+    fence(-H, -0.6);
+    fence(1.4, 7.6);
+    b.box(1.9, 1.5, 0.05, P.castIron, { at: [0.4, 0.1, H - 0.2], jitter: false });
     fence(15.4, H);
     b.box(7.4, 1.6, 0.05, P.castIron, { at: [11.5, 0.1, H - 0.2], jitter: false });
     b.sym((s) => b.box(0.7, 2.4, 0.7, P.pebbledash, { at: [11.5 + s * 3.9, 0, H - 0.2] }));
@@ -120,9 +122,9 @@ export const gardenVilla: BuildingDef = {
     b.box(3.4, 0.04, 12.4, P.concrete, { at: [12.4, 0, 11.4] });
     car(b, 'thirties', 0x1d2a3a, [12.4, 0, 9.4], 0);
     // ---- the lawn, paths, flower borders, the rockery and trees
-    b.box(16.0, 0.03, 9.4, tint(P.grass, 0.06), { at: [-6.0, 0, 11.2] });
-    b.box(1.6, 0.04, 6.2, P.gravel, { at: [0.4, 0, 14.6] });
-    b.box(22.0, 0.08, 0.9, tint(P.leafAutumn, -0.1), { at: [-4.0, 0, 16.9] });
+    b.box(16.0, 0.03, 9.4, tint(P.grass, 0.03), { at: [-6.0, 0, 11.2] });
+    b.box(1.6, 0.04, 12.4, P.gravel, { at: [0.4, 0, 11.6] });
+    b.box(16.6, 0.08, 0.9, tint(P.leafAutumn, -0.1), { at: [-9.4, 0, 16.9] });
     const [rx, rz] = [-12.6, 10.4];
     for (let i = 0; i < 7; i++) {
       const a = i * 0.9;

@@ -1,6 +1,7 @@
 import type { Lineage } from '@ah/kit';
 import { renewedBy } from '../../ends';
 import { hanLodge } from './01-han-lodge';
+import { wineShop } from './02-wine-shop';
 
 const lineage: Lineage = {
   id: 'inn',
@@ -10,6 +11,7 @@ const lineage: Lineage = {
   plotSize: [24, 22],
   stages: [
     { from: -100, end: renewedBy(700), def: hanLodge },
+    { from: 780, end: renewedBy(1100), def: wineShop },
   ],
 };
 

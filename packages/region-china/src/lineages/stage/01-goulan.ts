@@ -11,9 +11,12 @@ import { banner, lantern, plaque, strokes } from './shared';
 const HX = 13; // half width of the booth
 const ZF = 11; // its front (south) wall
 const ZB = -13; // its back wall
-const EAVE = 4.4; // top of the posts
+const EAVE = 4.4; // top of the posts round the stands
+const EAVE2 = 7.2; // top of the posts round the stage end
+const HIGH = 4.2; // the boarding round the stage end
+const Z2 = -3.6; // the tall row of posts across the hall at the stage front
 const FENCE = 2.4; // the plank fence; railings above it
-const SZF = -3.2; // front edge of the stage
+const SZF = -3.0; // front edge of the stage
 const SZB = -9; // the back of the stage, the partition with the ghost doors
 const SX = 5.2; // half width of the stage
 const SH = 1.3; // stage height
@@ -68,51 +71,92 @@ export const goulan: BuildingDef = {
     const clothB = b.pick([P.templeYellow, tint(P.glazeGreen, 0.1)]);
 
     const xs = linspace(7, -HX, HX);
-    const zs = linspace(7, ZB, ZF);
+    // the tall row across the hall at the stage front: its middle two posts are the stage posts
+    const xsMid = [-HX, xs[1], -SX, SX, xs[5], HX];
+    const zsRear = linspace(3, ZB, Z2);
+    const zsFront = linspace(5, Z2, ZF);
 
     // ---- the floor of beaten earth, and the forecourt
     b.box(HX * 2, 0.05, ZF - ZB, earth, { at: [0, 0, (ZF + ZB) / 2], jitter: false });
     b.box(HX * 2 + 6, 0.03, 6.5, mix(P.earth, P.gravel, 0.55), { at: [0, 0, ZF + 3.25], jitter: false });
 
-    // ---- the posts round the edge, the plank fence between them and a railing over it
-    for (const x of xs) for (const z of [ZB, ZF]) b.cyl(0.16, EAVE, timber, { at: [x, 0, z], segs: 6 });
-    for (const z of zs.slice(1, -1)) for (const x of [-HX, HX]) b.cyl(0.16, EAVE, timber, { at: [x, 0, z], segs: 6 });
-    b.sym((s) => {
-      b.box(0.12, FENCE, ZF - ZB, board, { at: [s * HX, 0, (ZF + ZB) / 2] });
-      b.box(0.14, 0.1, ZF - ZB, timber, { at: [s * HX, FENCE + 0.7, (ZF + ZB) / 2] });
-      for (const z of linspace(19, ZB + 0.6, ZF - 0.6)) b.box(0.06, 0.7, 0.06, timber, { at: [s * HX, FENCE, z], jitter: false });
-    });
-    b.box(HX * 2, FENCE, 0.12, board, { at: [0, 0, ZB] });
-    b.box(HX * 2, 0.1, 0.14, timber, { at: [0, FENCE + 0.7, ZB] });
-    b.sym((s) => {
-      b.box(HX - 1.6, FENCE, 0.12, board, { at: [s * (HX + 1.6) / 2, 0, ZF] });
-      b.box(HX - 1.6, 0.1, 0.14, timber, { at: [s * (HX + 1.6) / 2, FENCE + 0.7, ZF] });
-    });
-    for (const x of linspace(21, -HX + 0.6, HX - 0.6)) {
-      b.box(0.06, 0.7, 0.06, timber, { at: [x, FENCE, ZB], jitter: false });
-      if (Math.abs(x) > 2.0) b.box(0.06, 0.7, 0.06, timber, { at: [x, FENCE, ZF], jitter: false });
+    // ---- the posts: tall round the stage end, low round the stands
+    for (const x of xs) {
+      b.cyl(0.18, EAVE2, timber, { at: [x, 0, ZB], segs: 6 });
+      b.cyl(0.16, EAVE, timber, { at: [x, 0, ZF], segs: 6 });
     }
+    for (const x of xsMid) {
+      const onStage = x === -SX || x === SX;
+      b.cyl(0.18, onStage ? EAVE2 - SH : EAVE2, onStage ? red : timber, { at: [x, onStage ? SH : 0, Z2], segs: 6 });
+    }
+    for (const x of [-HX, HX]) {
+      for (const z of zsRear.slice(1, -1)) b.cyl(0.18, EAVE2, timber, { at: [x, 0, z], segs: 6 });
+      for (const z of zsFront.slice(1, -1)) b.cyl(0.16, EAVE, timber, { at: [x, 0, z], segs: 6 });
+    }
+    // ---- the plank fence between them, and a railing over it; the stage end is boarded higher
+    const balusters = (x0: number, z0: number, x1: number, z1: number, y: number, skip = 0) => {
+      const n = Math.max(2, Math.round(Math.hypot(x1 - x0, z1 - z0) / 1.2));
+      b.beam([x0, y + 0.7, z0], [x1, y + 0.7, z1], 0.14, 0.1, timber);
+      for (let i = 1; i < n; i++) {
+        const t = i / n;
+        const x = x0 + (x1 - x0) * t;
+        if (skip && Math.abs(x) < skip) continue;
+        b.box(0.06, 0.7, 0.06, timber, { at: [x, y, z0 + (z1 - z0) * t], jitter: false });
+      }
+    };
+    b.sym((s) => {
+      b.box(0.12, FENCE, ZF - Z2, board, { at: [s * HX, 0, (ZF + Z2) / 2] });
+      b.box(0.12, HIGH, Z2 - ZB, board, { at: [s * HX, 0, (Z2 + ZB) / 2] });
+      balusters(s * HX, Z2, s * HX, ZF, FENCE);
+      balusters(s * HX, ZB, s * HX, Z2, HIGH);
+    });
+    b.box(HX * 2, HIGH, 0.12, board, { at: [0, 0, ZB] });
+    balusters(-HX, ZB, HX, ZB, HIGH);
+    b.sym((s) => b.box(HX - 1.6, FENCE, 0.12, board, { at: [s * (HX + 1.6) / 2, 0, ZF] }));
+    b.sym((s) => balusters(s * 1.8, ZF, s * HX, ZF, FENCE));
     // the beams along the post tops
-    b.sym((s) => b.box(0.22, 0.3, ZF - ZB + 0.3, timber, { at: [s * HX, EAVE - 0.3, (ZF + ZB) / 2] }));
-    for (const z of [ZB, ZF]) b.box(HX * 2 + 0.3, 0.3, 0.22, timber, { at: [0, EAVE - 0.3, z] });
+    b.sym((s) => {
+      b.box(0.22, 0.3, ZF - Z2 + 0.3, timber, { at: [s * HX, EAVE - 0.3, (ZF + Z2) / 2] });
+      b.box(0.24, 0.34, Z2 - ZB + 0.3, timber, { at: [s * HX, EAVE2 - 0.34, (Z2 + ZB) / 2] });
+    });
+    b.box(HX * 2 + 0.3, 0.3, 0.22, timber, { at: [0, EAVE - 0.3, ZF] });
+    b.box(HX * 2 + 0.3, 0.3, 0.22, timber, { at: [0, EAVE - 0.3, Z2] });
+    for (const z of [ZB, Z2]) b.box(HX * 2 + 0.3, 0.34, 0.24, timber, { at: [0, EAVE2 - 0.34, z] });
 
-    // ---- the roof: one big tiled shed, gabled at the ends; lifted off in the cut-away
+    // ---- the roofs: a tall hip-and-gable over the stage end, a long low shed over the stands;
+    // both lifted off in the cut-away
     if (cutaway) {
-      for (const x of xs.slice(1, -1)) b.box(0.24, 0.3, ZF - ZB, timber, { at: [x, EAVE - 0.3, (ZF + ZB) / 2] });
+      for (const x of xs.slice(1, -1)) {
+        b.box(0.24, 0.3, ZF - Z2, timber, { at: [x, EAVE - 0.3, (ZF + Z2) / 2] });
+        b.box(0.26, 0.34, Z2 - ZB, timber, { at: [x, EAVE2 - 0.34, (Z2 + ZB) / 2] });
+      }
     } else {
-      b.curvedRoof(HX * 2, ZF - ZB, 5.0, tile, {
-        at: [0, EAVE, (ZF + ZB) / 2],
-        form: 'xuanshan',
+      b.curvedRoof(HX * 2, Z2 - ZB, 3.3, tile, {
+        at: [0, EAVE2, (Z2 + ZB) / 2],
+        form: 'xieshan',
         ridge: 'x',
-        overhang: 1.2,
-        verge: 0.8,
+        overhang: 1.3,
         sag: 0.3,
-        upturn: 0.35,
+        upturn: 0.9,
         sweep: 0.6,
-        ridgeEnds: 'curl',
+        ridgeEnds: 'owl',
+        ridgeH: 0.5,
         ridgeColor: P.greyTileLight,
         wall: board,
-        segs: 4,
+      });
+      b.curvedRoof(HX * 2, ZF - Z2, 2.6, tile, {
+        at: [0, EAVE, (ZF + Z2) / 2],
+        form: 'xuanshan',
+        ridge: 'x',
+        overhang: 1.1,
+        verge: 0.7,
+        sag: 0.3,
+        upturn: 0.3,
+        sweep: 0.6,
+        ridgeEnds: 'none',
+        ridgeColor: P.greyTileLight,
+        wall: board,
+        segs: 3,
       });
     }
 
@@ -149,9 +193,8 @@ export const goulan: BuildingDef = {
     rail(SX, SZF, SX, SZB + 1.6);
     for (const x of [-SX, SX]) for (const z of [SZF]) b.box(0.14, 1.0, 0.14, red, { at: [x, SH, z] });
     // the stage posts and a valance between them
-    b.sym((s) => b.cyl(0.14, EAVE - SH - 0.3, red, { at: [s * SX, SH, SZF + 0.05], segs: 6 }));
-    b.box(SX * 2, 0.5, 0.06, clothA, { at: [0, EAVE - 1.0, SZF + 0.05] });
-    b.box(SX * 2 + 0.2, 0.2, 0.2, red, { at: [0, EAVE - 0.5, SZF + 0.05] });
+    b.box(SX * 2, 0.7, 0.06, clothA, { at: [0, EAVE + 0.2, Z2 + 0.15] });
+    b.box(SX * 2, 0.24, 0.22, red, { at: [0, EAVE + 0.9, Z2] });
     // steps down from the dressing room side
     b.sym((s) => b.stairs(1.1, SH, 1.6, 4, timber, { at: [s * (SX + 0.75), 0, SZB + 1.5], rotY: s * Math.PI / 2 }));
     // the musicians' drum and bench at the back of the stage
@@ -188,7 +231,7 @@ export const goulan: BuildingDef = {
     plaque(b, [3.6, 0.5, ZF + 0.08], '+z', 1.4, 1.9, tint(P.whitewash, -0.04), P.lacquerBlack, 3, true);
     lantern(b, [-1.7, 2.2, ZF + 0.55], 0.2, 2.6);
     lantern(b, [1.7, 2.2, ZF + 0.55], 0.2, 0);
-    lantern(b, [0, EAVE - 1.5, SZF + 0.3], 0.2, 0);
+    lantern(b, [0, EAVE - 0.6, Z2 + 0.3], 0.2, 0);
 
     // ---- banners on poles in front, of two colours, and a pair of stalls selling food and medicines
     for (const [x, c] of [[-7.5, clothA], [-4.2, clothB], [4.2, clothA], [7.5, clothB]] as const) {

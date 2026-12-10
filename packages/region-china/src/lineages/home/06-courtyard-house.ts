@@ -165,10 +165,12 @@ export const courtyardHouse: BuildingDef = {
     for (const z of [6.5, -4.5]) b.box(0.5, 0.06, 0.8, P.windowDark, { at: [lx - s * 0.15, 4.0, z], jitter: false, glow: false });
 
     // ---- planting in the main skywell: a sweet osmanthus, a rock, stone tubs
-    const treeH = b.range(3.4, 4.2);
-    if (!b.since(COURTYARD_REVISION)) b.tree(treeH, { at: [X(-s * 4.0), 0, (MW + MF) / 2 - 0.2], kind: 'round', color: P.leafDark }); // felled for a kitchen
     b.box(0.8, 0.9, 0.6, P.taihuStone, { at: [X(s * 4.0), 0, (MW + MF) / 2] });
     jar(b, [X(s * 2.6), 0, (SB + MW) / 2], 0.32, tint(P.greyBrickDark, 0.04));
+    // the tree is felled for a kitchen in 1956: it is the last piece of the house, so leaving it
+    // out shifts nothing that comes before it
+    const treeH = b.range(3.4, 4.2);
+    if (!b.since(COURTYARD_REVISION)) b.tree(treeH, { at: [X(-s * 4.0), 0, (MW + MF) / 2 - 0.2], kind: 'round', color: P.leafDark });
 
     // ---- 1956: the many families (built last, so nothing above shifts)
     if (b.since(COURTYARD_REVISION)) manyFamilies(b, X, W, s);

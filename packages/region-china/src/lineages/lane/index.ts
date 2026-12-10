@@ -2,6 +2,7 @@ import type { Lineage } from '@ah/kit';
 import { renewedBy } from '../../ends';
 import { rentalRow } from './01-rental-row';
 import { weaversRow } from './02-weavers-row';
+import { shikumenLane } from './03-shikumen-lane';
 
 const lineage: Lineage = {
   id: 'lane',
@@ -12,6 +13,7 @@ const lineage: Lineage = {
   stages: [
     { from: 1135, builtUntil: 1270, end: renewedBy(1500), def: rentalRow },
     { from: 1550, builtUntil: 1860, def: weaversRow },
+    { from: 1922, builtUntil: 1937, def: shikumenLane },
   ],
 };
 
