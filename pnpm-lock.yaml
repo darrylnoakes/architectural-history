@@ -17,6 +17,9 @@ importers:
 
   apps/town:
     dependencies:
+      '@ah/china':
+        specifier: workspace:*
+        version: link:../../packages/region-china
       '@ah/engine':
         specifier: workspace:*
         version: link:../../packages/engine
@@ -112,6 +115,22 @@ importers:
 
   packages/kit:
     dependencies:
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/region-china:
+    dependencies:
+      '@ah/kit':
+        specifier: workspace:*
+        version: link:../kit
       three:
         specifier: ^0.187.0
         version: 0.187.0
