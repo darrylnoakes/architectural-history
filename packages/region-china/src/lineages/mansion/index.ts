@@ -2,6 +2,7 @@ import type { Lineage } from '@ah/kit';
 import { renewedBy } from '../../ends';
 import { hanManor } from './01-han-manor';
 import { aristocratVilla } from './02-aristocrat-villa';
+import { scholarRetreat } from './03-scholar-retreat';
 import { mingGarden1530 } from './04-ming-garden';
 import { merchantMansion } from './05-merchant-mansion';
 import { westernWing } from './06-western-wing';
@@ -15,6 +16,7 @@ const lineage: Lineage = {
   stages: [
     { from: 100, end: renewedBy(350), def: hanManor },
     { from: 380, end: renewedBy(700), def: aristocratVilla },
+    { from: 1045, def: scholarRetreat },
     { from: 1530, def: mingGarden1530 },
     { from: 1770, builtUntil: 1850, def: merchantMansion },
     { from: 1899, def: westernWing },

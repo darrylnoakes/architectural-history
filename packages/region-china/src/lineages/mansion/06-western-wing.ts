@@ -1,5 +1,5 @@
 import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { MERCHANT, PLAN, broadTree, dividingWall, gardenWalls, merchantFront, mingGarden, paving, theatreCourt, wallX, wallZ } from './shared';
+import { MERCHANT, PLAN, broadTree, dividingWall, gardenWalls, merchantFront, mingGarden, paving, wallX, wallZ } from './shared';
 
 /**
  * The Western house behind the halls: two storeys of red brick with white dressings, a deep veranda
@@ -37,7 +37,7 @@ function westernHouse(b: Builder): void {
   b.box(W + 0.2, 0.25, vd + 0.45, trim, { at: [x, base + g - 0.25, z1 + vd / 2 + 0.1] });
   for (let i = 0; i <= 5; i++) {
     const px = x - W / 2 + 0.25 + (i * (W - 0.5)) / 5;
-    b.column(0.18, f - 0.3, trim, { at: [px, base + g, zv], order: 'tuscan' });
+    b.column(0.18, f - 0.3, trim, { at: [px, base + g, zv], order: 'tuscan', segs: 6 });
   }
   b.box(W + 0.2, 0.06, 0.08, iron, { at: [x, base + g + 1.0, zv] });
   b.box(W, 0.9, 0.03, iron, { at: [x, base + g + 0.1, zv], jitter: false });
@@ -67,7 +67,6 @@ function westernHouse(b: Builder): void {
   };
   side('+x', (u) => [x + W / 2, zc + u], 2, D);
   side('-x', (u) => [x - W / 2, zc + u], 2, D);
-  side('-z', (u) => [x + u, z0], 3, W);
   // cast-iron balconies on the upper side windows facing the garden and the lane
   for (const sd of [1, -1]) {
     const bx = x + sd * (W / 2 + 0.33);
@@ -92,7 +91,7 @@ export const westernWing: BuildingDef = {
   summary:
     'The fortunes of the late nineteenth century were made in raw silk sold to the foreign firms of Shanghai. A silk magnate keeps the Chinese halls at the front for ceremony and family rites, and behind them builds a house in the Western manner of the Shanghai concessions: two storeys of red brick with white dressings, deep verandas on arcades, tall French windows, cast-iron railings, coloured tiles on the floors. ' +
     'Window glass appears here for the first time in the lineage. ' +
-    'Seen from the street nothing has changed: the blank white wall and the black gate still hide everything.',
+    'The family stage has gone and bamboo grows where it stood. Seen from the street nothing has changed: the blank white wall and the black gate still hide everything.',
   materials: ['red brick', 'plaster dressings', 'window glass', 'cast iron', 'coloured floor tiles', 'grey clay tiles', 'whitewashed brick and timber halls'],
   modelledOn:
     'The house of Zhang Shiming (the Yide Tang), Nanxun, built from 1899 to about 1905 for a grandson of the silk and salt merchant Zhang Songxian: Chinese halls in front and Western-style buildings with imported fittings behind. Much reduced; the Western house here is generic',
@@ -105,10 +104,9 @@ export const westernWing: BuildingDef = {
   ],
   build(b) {
     const { DIV, LANE, X1, Z0, HOUSE_H } = PLAN;
-    mingGarden(b, { waterPavilion: false, frontPlanting: false, frontWalk: false, belvedere: false });
+    mingGarden(b, { waterPavilion: false, frontWalk: false, belvedere: false });
     gardenWalls(b);
     merchantFront(b);
-    theatreCourt(b);
     westernHouse(b);
     // the walls of the rear part: the dividing wall with its leak windows, the lane wall, the back wall
     dividingWall(b, [[Z0, MERCHANT.WALL_B]], [0, 0]);

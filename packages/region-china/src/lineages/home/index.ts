@@ -8,6 +8,7 @@ import { skywellHouse } from './05-skywell-house';
 import { courtyardHouse } from './06-courtyard-house';
 import { rebuiltHouse } from './07-rebuilt-house';
 import { walkUp } from './08-walk-up';
+import { tower } from './09-tower';
 
 const lineage: Lineage = {
   id: 'home',
@@ -24,6 +25,7 @@ const lineage: Lineage = {
     { from: 1742, def: courtyardHouse },
     { from: 1870, builtUntil: 1895, def: rebuiltHouse },
     { from: 1996, def: walkUp },
+    { from: 2012, def: tower },
   ],
 };
 

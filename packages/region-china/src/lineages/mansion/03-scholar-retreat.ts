@@ -31,9 +31,9 @@ export const scholarRetreat: BuildingDef = {
   materials: ['timber frame', 'lattice doors with paper', 'lime plaster', 'grey clay tiles', 'earth mound', 'stone'],
   modelledOn:
     'The Canglang Pavilion garden in Suzhou, made in the mid-1040s by the poet Su Shunqin after he was dismissed from office (sources give 1044 or 1045). He named it from an old song about washing in the waters of the Canglang. What stands there now is a Qing rebuilding of the 1690s and the 1870s; the Song house and garden here are a reconstruction from descriptions',
-  influences: ['yingzao-fashi'],
+  influences: [],
   lookFor: [
-    { label: 'Pavilion on the mound', note: 'An open pavilion on a planted mound in the middle of the water, for looking out: the Canglang Pavilion still stands on its hill, though the present one is Qing.', at: [-9.0, 6.4, -1.0] },
+    { label: 'Pavilion on the mound', note: 'An open pavilion on a planted mound in the middle of the water, for looking out: the Canglang Pavilion still stands on its hill, though the present one is Qing.', at: [-9.0, 5.8, -1.0] },
     { label: 'Lattice doors', note: 'Three bays of tall doors with paper behind the lattice, opened in summer to make the hall a pavilion.', at: [AX, 2.4, 3.0] },
     { label: 'Upswept corners', note: 'The roof is steeper than before, and its corners sweep up. Song builders set out the curve by rule.', at: [AX + 6.6, 5.0, 3.4] },
     { label: 'Water round a mound', note: 'Water on three sides of a small hill: a landscape in a few metres.', at: [-17.6, 0.2, -1.0] },
@@ -87,15 +87,15 @@ export const scholarRetreat: BuildingDef = {
     // ---- the garden: water on three sides of a mound, an open pavilion on top, bamboo, rocks
     pond(b, ring(), { depth: 1.0, water: -0.4, rocks: 2.6, rockSize: 0.9, seed: 1045 });
     const [mx, mz] = MOUND;
-    b.blob(6.0, tint(P.grass, -0.04), { at: [mx, -2.6, mz], stretch: [1.0, 0.9, 1.12], detail: 2 });
-    b.deck(5.2, 5.2, 2.6, { at: [mx, 0, mz] });
-    pavilion(b, { at: [mx, 2.55, mz], w: 3.0, colH: 2.7, rise: 1.7, upturn: 0.8, timber, seats: true, open: '+x', floor: 0.3 });
+    b.blob(5.7, tint(P.grass, -0.04), { at: [mx, -0.5, mz], stretch: [1.0, 0.5, 1.12], detail: 2 });
+    b.deck(4.6, 4.6, 2.3, { at: [mx, 0, mz] });
+    pavilion(b, { at: [mx, 2.0, mz], w: 3.0, colH: 2.7, rise: 1.7, upturn: 0.8, timber, seats: true, open: '+x', floor: 0.3 });
     rock(b, [mx + 3.6, 0.6, mz - 2.2], 1.1, [1.3, 0.8, 1.0], 0.4);
-    rock(b, [mx - 2.6, 1.6, mz + 3.4], 0.9, [1.2, 0.9, 1.0], 1.9);
-    rock(b, [mx + 1.8, 1.4, mz + 4.0], 0.8, [1.3, 0.8, 1.0], 2.8);
+    rock(b, [mx - 2.6, 1.1, mz + 3.4], 0.9, [1.2, 0.9, 1.0], 1.9);
+    rock(b, [mx + 1.8, 0.9, mz + 4.0], 0.8, [1.3, 0.8, 1.0], 2.8);
     bamboo(b, mx - 3.4, mz - 2.6, 1.6, 2.2, 10, 1047, 5.0);
-    pine(b, mx + 2.6, 1.6, mz - 3.6, 5.0, 1048);
-    for (let i = 0; i < 5; i++) b.box(1.0, 0.25, 0.7, P.jinshanGranite, { at: [mx + 4.6 - i * 0.6, i * 0.5, mz], jitter: false });
+    pine(b, mx + 2.6, 1.2, mz - 3.6, 5.0, 1048);
+    for (let i = 0; i < 5; i++) b.box(1.0, 0.25, 0.7, P.jinshanGranite, { at: [mx + 4.8 - i * 0.6, i * 0.42, mz], jitter: false });
     // a slab bridge over the water from the house side, and paths
     b.box(1.3, 0.16, 4.6, P.jinshanGranite, { at: [mx + 2.0, -0.04, mz + 9.0] });
     b.deck(1.3, 4.6, 0.12, { at: [mx + 2.0, 0, mz + 9.0] });

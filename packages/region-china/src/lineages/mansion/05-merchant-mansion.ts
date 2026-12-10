@@ -33,8 +33,6 @@ export function merchantRear(b: Builder): void {
     roof: { rise: 2.6, overhang: 0.8, sag: 0.42, upturn: 0.2 },
     front: 'mixed',
     back: 'windows',
-    fire: 'horse',
-    fireSteps: 3,
     leaves: [2, 2],
     cells: [2, 4],
     timber,

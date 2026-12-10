@@ -10,6 +10,14 @@ import { revivalOffice } from './07-revival-office';
 import { peoplesCommittee } from './08-peoples-committee';
 import { civicCentre } from './09-civic-centre';
 
+/*
+ * Stages one to five and the revival office of 1930 stand on the hero plot at the centre of the
+ * town (44 x 60, front to the south, +Z). The Taiping palace stands alone (44 x 60) on garden
+ * ground in the north-east of the walled town; the People's Committee offices stand alone (44 x 30)
+ * on a road; the civic centre stands alone (80 x 60) facing its square in the new district.
+ * The revival office carries no `end`: the planner may strike a plot with `bombing1937`.
+ */
+
 const lineage: Lineage = {
   id: 'yamen',
   name: 'Yamen',
@@ -34,8 +42,10 @@ const lineage: Lineage = {
     { from: 1370, def: mingYamen },
     { from: 1860, builtUntil: 1863, def: taipingPalace },
     { from: 1930, builtUntil: 1937, def: revivalOffice },
-    { from: 1955, builtUntil: 1957, def: peoplesCommittee },
-    { from: 2008, builtUntil: 2010, def: civicCentre },
+    // flat-roofed offices of this kind went up until the mid 1960s
+    { from: 1955, builtUntil: 1965, def: peoplesCommittee },
+    // in 2013 the central government restricted new government office buildings
+    { from: 2008, builtUntil: 2013, def: civicCentre },
   ],
 };
 

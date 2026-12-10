@@ -45,8 +45,8 @@ export const civicCentre: BuildingDef = {
   build(b) {
     const stone = mix(P.concreteWhite, P.jinshanGranite, 0.35);
     const stoneD = tint(stone, -0.1);
-    const glass = mix(P.glassDark, P.glassBlue, 0.35);
-    const glassA = mix(P.glass, P.glassBlue, 0.3);
+    const glass = P.glassDark;
+    const glassA = P.glass;
     const f = new Flat(b);
 
     // ------------------------------------------------ the podium and the steps all along the front
@@ -117,7 +117,7 @@ export const civicCentre: BuildingDef = {
       const fx = s * 15;
       const fz = 15;
       b.box(9.4, 0.5, 15.4, stone, { at: [fx, 0, fz] });
-      b.box(8.6, 0.06, 14.6, P.water, { at: [fx, 0.42, fz], mat: 'glass', jitter: false });
+      b.box(8.6, 0.06, 14.6, P.water, { at: [fx, 0.47, fz], mat: 'glass', jitter: false });
       b.collider(9.4, 15.4, { at: [fx, 0, fz] });
       for (const dx of [-2.4, 0, 2.4]) {
         for (const dz of spread(5, -6, 6)) {
