@@ -1,13 +1,20 @@
 import type { Lineage } from '@ah/kit';
+import { earthWall } from './01-earth-wall';
+import { hanGate } from './02-han-gate';
+import { brickWall } from './03-brick-wall';
+import { yuanRazing } from '../../ends';
 
-/** Stub: the author fills `stages` from docs/LINEAGES-china.md. */
 const lineage: Lineage = {
   id: 'wall',
   name: 'Walls and Gates',
   kind: 'defence',
   role: 'A gate by land and a gate by water through the town wall: rammed earth, Wuyue brick, slighted by the Mongols, rebuilt with a barbican, pulled down in 1958 and, at one gate, built again.',
   plotSize: [40, 28],
-  stages: [],
+  stages: [
+    { from: -514, def: earthWall },
+    { from: -200, def: hanGate },
+    { from: 922, end: yuanRazing, def: brickWall },
+  ],
 };
 
 export default lineage;
