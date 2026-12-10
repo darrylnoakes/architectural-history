@@ -99,12 +99,12 @@ export const workersVillage: BuildingDef = {
     };
     const L = 26;
     const D = 7.6;
-    const A: [number, number] = [-8.4, -7.6];
+    const A: [number, number] = [-8.4, -7.45];
     const B: [number, number] = [8.4, 6.6];
 
     // ---- the ground: grass between cinder paths, the paved drying yard
     patch(b, 43.8, 23.8, mix(P.grass, P.grassDry, 0.3), [0, 0], 0.02);
-    patch(b, 43.8, 1.5, mix(P.gravel, P.asphalt, 0.3), [0, 11.2], 0.04);
+    patch(b, 43.8, 1.4, mix(P.gravel, P.asphalt, 0.3), [0, 11.15], 0.04);
     patch(b, L, 1.6, mix(P.gravel, P.asphalt, 0.2), [A[0], A[1] + D / 2 + 1.3], 0.04);
     patch(b, L, 1.6, mix(P.gravel, P.asphalt, 0.2), [B[0], B[1] + D / 2 + 1.3 - 0.2], 0.04);
     patch(b, 1.6, 7.2, mix(P.gravel, P.asphalt, 0.2), [-5.2, 3.0], 0.04);

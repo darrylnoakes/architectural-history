@@ -42,7 +42,7 @@ function tier(b: Builder, y: number, ax: number, az: number, wood: number, plast
 
 /** A round-headed window with a stucco surround and keystone, on a wall facing `facing`. */
 function arched(b: Builder, at: Vec3, facing: '+z' | '-z' | '-x' | '+x', w: number, h: number, trim: number, glass: number): void {
-  b.panel(w + 0.4, h + 0.25, trim, { at: [at[0], at[1] - 0.1, at[2]], facing, shape: 'round', depth: 0.08 });
+  b.panel(w + 0.4, h + 0.25, trim, { at: [at[0], at[1] - 0.1, at[2]], facing, shape: 'round', depth: 0.03 });
   b.window(w, h, { at, facing, shape: 'round', frame: P.white, glass, bars: [2, 3] });
 }
 
