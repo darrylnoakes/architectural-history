@@ -13,6 +13,10 @@ const W = -Math.PI / 2; // front faces west (-x)
 const S = 0; // front faces south (+z)
 const N = Math.PI; // front faces north (-z)
 
+/** Stages of the Row that went up on new ground and not where older housing stood, unless a plot says so. */
+const POSTWAR = ['prefab-bungalows', 'postwar-council-houses'];
+const LATER = ['low-rise-estate', 'housing-association-homes'];
+
 /**
  * The town plan. World axes: +x east, +z south. The market square is at the origin, the High Street
  * runs north-south along x = 0, Cross Street east-west along z = 0, and the river flows west to east
@@ -44,7 +48,8 @@ const N = Math.PI; // front faces north (-z)
  */
 export const plots: Plot[] = [
   // --- one of each civic plot
-  { id: 'market', lineage: 'market', x: 0, z: 0, rotY: S, seed: 11, hero: true },
+  // (the superstore and the retail park were built at the edge of town, never on the square)
+  { id: 'market', lineage: 'market', x: 0, z: 0, rotY: S, seed: 11, hero: true, skip: ['superstore', 'retail-park'] },
   { id: 'church', lineage: 'worship', x: 56, z: -53, rotY: W, seed: 12, hero: true },
   { id: 'power', lineage: 'power', x: -62, z: -60, rotY: S, seed: 13, hero: true },
   { id: 'works', lineage: 'work', x: 58, z: 58, rotY: N, seed: 14, hero: true },
@@ -83,7 +88,7 @@ export const plots: Plot[] = [
   { id: 'home-18', lineage: 'home', x: -76, z: -15.5, rotY: S, seed: 48, since: 2012, lag: 0.15 },
 
   // --- the row: labourers' housing on the edges of town
-  { id: 'row-1', lineage: 'cottage', x: 74, z: -12.5, rotY: S, seed: 51, hero: true, skip: ['council-cottages'] },
+  { id: 'row-1', lineage: 'cottage', x: 74, z: -12.5, rotY: S, seed: 51, hero: true, skip: ['council-cottages', ...POSTWAR, ...LATER] },
   { id: 'row-2', lineage: 'cottage', x: -12.5, z: -92, rotY: E, seed: 52, since: 450, lag: 0.25, keep: 'tudor-almshouses' },
   { id: 'row-3', lineage: 'cottage', x: -44, z: 112, rotY: N, seed: 53, since: 1850, lag: 0.05, keep: 'council-cottages' },
   { id: 'row-4', lineage: 'cottage', x: 88, z: 12.5, rotY: N, seed: 54, since: 1350, lag: 0.2, keep: 'weavers-cottages' },
@@ -146,7 +151,7 @@ plots.push(
   // one was cleared in 1964 for a car park, where flats went up in 2018.
   lot('mill-lane-1', cottage, beside(MILL_LANE, 65, 11), BACK, 1876, { keep: COUNCIL }),
   lot('mill-lane-2', cottage, beside(MILL_LANE, 91, 11), BACK, 1868, { keep: COUNCIL }),
-  lot('mill-end-1', cottage, beside(STREETS.millEnd, 21.5, 11), BACK, 1858, { skip: [COUNCIL], keep: TOWER }),
+  lot('mill-end-1', cottage, beside(STREETS.millEnd, 21.5, 11), BACK, 1858, { skip: [COUNCIL, ...POSTWAR], keep: TOWER }),
   lot('mill-end-2', cottage, beside(STREETS.millEnd, 48, 11), BACK, 1862, { keep: COUNCIL }),
   lot('mill-end-3', cottage, beside(STREETS.millEnd, MILL_END_CAR_PARK, 12), BACK, 1872, { skip: [COUNCIL, TOWER, 'apartment-block'], until: 1964 }),
   lot('mill-end-flats', cottage, beside(STREETS.millEnd, MILL_END_CAR_PARK, 12), 'apartment-block', 2018),
@@ -230,7 +235,7 @@ plots.push(
   ...row('rowan-n', home, STREETS.rowan, -13, [[40.5, SIXTIES, 1965], [56.5, SIXTIES, 1966], [72.5, SIXTIES, 1969], [88.5, SIXTIES, 1973]]),
   // the council's estate road: a tower, a parade of shops and a pub; a second tower came down for flats
   lot('estate-tower', cottage, beside(STREETS.estate, 46.4, -11.5), TOWER, 1966),
-  lot('estate-tower-2', cottage, beside(STREETS.estate, 91.4, -11.5), TOWER, 1969, { keep: undefined }),
+  lot('estate-tower-2', cottage, beside(STREETS.estate, 91.4, -11.5), TOWER, 1969, { keep: undefined, skip: LATER }),
   lot('estate-parade', market, beside(STREETS.estate, 36.4, 13.5), 'shopping-precinct', 1966),
   lot('estate-pub', inn, beside(STREETS.estate, 73.4, 15.5), 'estate-pub', 1968),
   // the riverside industrial estate; one shed is a maker space by 2017

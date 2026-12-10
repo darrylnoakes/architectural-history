@@ -10,7 +10,10 @@ import { tudorJettiedHouse } from './07-tudor-jettied-house';
 import { georgianTownhouse } from './08-georgian-townhouse';
 import { victorianTerrace } from './09-victorian-terrace';
 import { interwarSemi } from './10-interwar-semi';
+import { fiftiesBungalow } from './10b-fifties-bungalow';
 import { sixtiesHouse } from './11-sixties-house';
+import { eightiesEstateHouse } from './11b-eighties-estate-house';
+import { noughtiesTownhouse } from './11c-noughties-townhouse';
 import { ecoHouse } from './12-eco-house';
 
 const lineage: Lineage = {
@@ -30,7 +33,10 @@ const lineage: Lineage = {
     { from: 1720, builtUntil: 1830, def: georgianTownhouse },
     { from: 1860, builtUntil: 1905, def: victorianTerrace },
     { from: 1934, builtUntil: 1939, def: interwarSemi },
+    { from: 1954, builtUntil: 1962, def: fiftiesBungalow },
     { from: 1962, builtUntil: 1975, def: sixtiesHouse },
+    { from: 1978, builtUntil: 1996, def: eightiesEstateHouse },
+    { from: 1998, builtUntil: 2010, def: noughtiesTownhouse },
     { from: 2012, def: ecoHouse },
   ],
 };
