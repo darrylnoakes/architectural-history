@@ -79,9 +79,9 @@ export const workersVillage: BuildingDef = {
     'At first a family had one or two rooms and shared a kitchen and a lavatory with the other households on its landing; rent was low and the flats were allotted, not sold.',
   materials: ['brick', 'red clay tiles', 'concrete floors and door hoods', 'timber casement windows', 'plane trees'],
   lookFor: [
-    { label: 'Hipped roof of red tile', note: 'The villages kept the pitched tiled roof of the old houses, but in machine-made red tiles and with no curve at all.', at: [-8.4, BASE + FLOORS * FH + 2.0, -7.6] },
+    { label: 'Hipped roof of red tile', note: 'The villages kept the pitched tiled roof of the old houses, but in machine-made red tiles and with no curve at all.', at: [-8.4, BASE + FLOORS * FH + 2.0, -7.45] },
     { label: 'Shared kitchen windows', note: 'The small windows beside each staircase lit the kitchen and lavatory that all the households on that landing shared.', at: [8.4 - 8.6 + 1.55, BASE + FH + 1.75, 6.6 + 3.8 + 0.1] },
-    { label: 'Rows facing south', note: 'The blocks stand in staggered rows, all facing south for the winter sun, with open ground between: a plan learned from European and Soviet estates.', at: [12.0, 5.0, 6.6 + 3.8 + 0.2] },
+    { label: 'Rows facing south', note: 'The blocks stand in staggered rows, all facing south for the winter sun, with open ground between: a plan learned from European and Soviet estates.', at: [12.0, 5.0, 6.45 + 3.8 + 0.2] },
     { label: 'Drying yard', note: 'Washing was hung on lines and bamboo poles in a shared yard: few flats had a balcony.', at: [-15.5, 2.0, 5.2] },
     { label: 'Notice board', note: 'A board for the residents’ committee: notices, newspapers and blackboard bulletins in chalk.', at: [-15.6, 2.0, 10.2] },
   ],
@@ -100,11 +100,11 @@ export const workersVillage: BuildingDef = {
     const L = 26;
     const D = 7.6;
     const A: [number, number] = [-8.4, -7.45];
-    const B: [number, number] = [8.4, 6.6];
+    const B: [number, number] = [8.4, 6.45];
 
     // ---- the ground: grass between cinder paths, the paved drying yard
     patch(b, 43.8, 23.8, mix(P.grass, P.grassDry, 0.3), [0, 0], 0.02);
-    patch(b, 43.8, 1.4, mix(P.gravel, P.asphalt, 0.3), [0, 11.15], 0.04);
+    patch(b, 43.8, 1.3, mix(P.gravel, P.asphalt, 0.3), [0, 11.1], 0.04);
     patch(b, L, 1.6, mix(P.gravel, P.asphalt, 0.2), [A[0], A[1] + D / 2 + 1.3], 0.04);
     patch(b, L, 1.6, mix(P.gravel, P.asphalt, 0.2), [B[0], B[1] + D / 2 + 1.3 - 0.2], 0.04);
     patch(b, 1.6, 7.2, mix(P.gravel, P.asphalt, 0.2), [-5.2, 3.0], 0.04);
@@ -141,7 +141,7 @@ export const workersVillage: BuildingDef = {
     // ---- young plane trees along the paths, bicycles at the doors
     const trees: [number, number, number][] = [
       [-20.0, -1.4, 6.2], [-12.0, -1.0, 7.0], [-2.0, -1.4, 6.8], [11.8, -2.0, 7.2], [19.4, -3.2, 6.4],
-      [18.8, -9.0, 6.8], [10.6, -9.0, 6.4], [-20.3, 9.4, 4.8],
+      [18.8, -8.5, 6.8], [10.6, -8.5, 6.4], [-20.3, 9.4, 4.8],
     ];
     for (const [x, z, h] of trees) plane(b, x, z, hero ? h : h * b.range(0.85, 1.1));
     for (const [i, x] of [-2.4, -1.6].entries()) bicycle(b, [B[0] + x, 0, B[1] + D / 2 + 1.3], 0.15 - i * 0.2, i ? P.doorGreen : P.black);

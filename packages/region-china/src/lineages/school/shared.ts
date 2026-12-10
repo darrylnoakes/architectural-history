@@ -248,7 +248,7 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
     const proj = bo.projection ?? (bo.size ?? 0.3) * (0.5 + 0.7 * (bo.tiers ?? 2));
     roofY += (h * (1 - (roof.sag ?? 0.3)) * 0.8 * proj) / (Math.min(W, D) / 2) + 0.06;
   }
-  b.curvedRoof(W, D, h, P.greyTile, { at: [0, roofY, 0], ridgeColor: P.greyTileLight, wall: o.wall ?? P.whitewash, ...roof });
+  b.curvedRoof(W, D, h, P.greyTile, { at: [0, roofY, 0], ridgeColor: P.greyTileLight, wall: o.wall ?? P.whitewash, segs: 3, ...roof });
   return { xs, zs, W, D, roofY, beamY, ridgeY: roofY + h };
 }
 
@@ -655,7 +655,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
     const IW = ix[ix.length - 1] - ix[0];
     const ID = iz[iz.length - 1] - iz[0];
     const skirtDepth = (W - IW) / 2 + 1.25;
-    b.eaveSkirt(IW, ID, skirtDepth, 1.5, P.greyTile, { at: [0, ly - 0.15, 0], sag: 0.35, upturn: 0.9, sweep: 0.5, ridgeColor: P.greyTileLight });
+    b.eaveSkirt(IW, ID, skirtDepth, 1.5, P.greyTile, { at: [0, ly - 0.15, 0], sag: 0.35, upturn: 0.9, sweep: 0.5, ridgeColor: P.greyTileLight, segs: 3 });
     // the clerestory wall of the inner frame between the eaves, red, with a board for the name
     const cy = ly + 1.35 - 0.15;
     const ch = base + innerH - cy;
@@ -678,6 +678,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
       ridgeH: 0.55,
       ridgeEnds: 'dragon',
       ridgeColor: P.greyTileLight,
+      segs: 3,
     });
   });
   return ridge;

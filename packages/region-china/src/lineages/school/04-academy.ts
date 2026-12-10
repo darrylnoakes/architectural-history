@@ -42,7 +42,7 @@ function library(b: Builder, timber: number, plaster: number): void {
       else paperWindow(b, 2.2, 1.6, timber, [x, y1 + 0.95, (D - 0.6) / 2]);
     }
     b.sym((s) => b.panel(1.4, 1.1, P.paperWindow, { at: [s * ((W - 0.6) / 2), y1 + 1.1, 0], facing: s > 0 ? '+x' : '-x', depth: 0.05 }));
-    b.curvedRoof(W - 0.6, D - 0.6, 1.9, P.greyTile, { at: [0, y1 + 0.4 + h2, 0], form: 'xieshan', overhang: 1.0, ...MING, upturn: 0.85, ridgeColor: P.greyTileLight, wall: plaster });
+    b.curvedRoof(W - 0.6, D - 0.6, 1.9, P.greyTile, { at: [0, y1 + 0.4 + h2, 0], form: 'xieshan', overhang: 1.0, ...MING, upturn: 0.85, ridgeColor: P.greyTileLight, wall: plaster, segs: 3 });
   });
   b.collider(W + 1.4, D + 1.4, { at: [LIB_X, 0, LIB_Z] });
 }

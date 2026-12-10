@@ -344,7 +344,7 @@ export function rickshaw(b: Builder, at: Vec3, rotY: number, hood: number = P.la
     b.sym((s) => b.log(0.55, 0.06, P.lacquerBlack, { at: [s * 0.55, 0, 0], segs: 10 }));
     b.box(0.9, 0.12, 0.7, P.lacquerBlack, { at: [0, 0.6, 0] });
     b.box(0.9, 0.5, 0.12, P.lacquerBlack, { at: [0, 0.72, -0.35] });
-    b.box(0.95, 0.06, 0.8, hood, { at: [0, 1.5, -0.15] });
+    b.box(0.95, 0.06, 0.75, hood, { at: [0, 1.22, -0.05], rot: [-0.25, 0, 0] });
     b.sym((s) => b.beam([s * 0.4, 0.62, 0.3], [s * 0.4, 0.1, 2.0], 0.05, 0.05, P.tungOilWood));
   });
 }
