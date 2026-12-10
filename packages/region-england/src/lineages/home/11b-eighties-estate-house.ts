@@ -8,7 +8,7 @@ export const eightiesEstateHouse: BuildingDef = {
   summary:
     'From the late 1970s the big volume builders covered the edges of towns with estates of detached houses on winding cul-de-sacs. ' +
     'After the tower blocks and flat roofs of the 1960s, buyers and planners alike wanted houses that looked traditional, and the ' +
-    'Essex Design Guide of 1973 showed councils how to ask for them: steep pitched roofs, brick, tile-hanging and small windows, after ' +
+    'Essex Design Guide of 1973 showed councils how to ask for them: steep pitched roofs, brick, render, weatherboarding and small windows, after ' +
     'the old cottages of the county. Behind the cottage dress is a standard plan repeated across the estate, with the garage built into ' +
     'the house, an open lawn in front and a drive of concrete blocks. The shared, unfenced landscape of the 1960s has shrunk to the front ' +
     'lawn, and the back garden is fenced in.',

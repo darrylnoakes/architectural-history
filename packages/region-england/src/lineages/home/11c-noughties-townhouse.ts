@@ -9,7 +9,7 @@ export const noughtiesTownhouse: BuildingDef = {
   date: 'c. 2003',
   summary:
     'In 2000 the government’s planning guidance on housing, PPG3, told councils to build first on brownfield land, old yards, depots ' +
-    'and factory sites, and to stop approving schemes of fewer than 30 dwellings to the hectare. Builders answered with the three-storey ' +
+    'and factory sites, and to avoid building at fewer than 30 dwellings to the hectare, aiming for 30 to 50. Builders answered with the three-storey ' +
     'town house: narrow, deep and tall, with a garage or a kitchen at street level, the living room on the first floor behind a Juliet ' +
     'balcony and the bedrooms above. The brick is broken up with panels of render and timber boarding so that each house in the row looks ' +
     'a little different, and small gables rise over the fronts of a shallow roof. After twenty years of detached houses on lawns the family ' +

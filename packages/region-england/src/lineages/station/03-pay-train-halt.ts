@@ -110,6 +110,7 @@ export const payTrainHalt: BuildingDef = {
       const zs = l.y >= PLAT_Y - 0.01 ? [l.z1 - 0.25] : [l.z0 + 0.25, l.z1 - 0.25];
       for (const z of zs) b.box(0.35, l.y - 0.3, 0.35, concrete, { at: [xo, 0, z] });
       railing(b, l.x0, l.x1, l.z1 - 0.05, l.y, steel, { h: 1.0, step: 1.6, rails: 2 });
+      if (zs.length > 1) railing(b, l.x0, l.x1, l.z0 + 0.05, l.y, steel, { h: 1.0, step: 1.6, rails: 2 });
       b.group({ at: [xo + (cx > 14 ? 0.2 : -0.2), 0, 0], rotY: Math.PI / 2 }, () => railing(b, -l.z1, -l.z0, 0, l.y, steel, { h: 1.0, step: 1.6, rails: 2 }));
     }
 

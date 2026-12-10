@@ -45,7 +45,7 @@ export const industrialUnits: BuildingDef = {
     { label: 'Profiled steel cladding', note: 'Thin steel sheet rolled into ribs for stiffness and coated in coloured plastic at the factory, quick to fix and cheap to buy.', at: [W / 2 + 0.2, 3.4, T.z + 2] },
     { label: 'Brick plinth', note: 'A low brick wall round the foot of the building takes the knocks from vans and forklifts that would dent the sheet above.', at: [ux(5) + 2.4, 0.9, FRONT + 0.2] },
     { label: 'Portal frame', note: 'Each unit is one bay of a steel frame: two columns and two sloping rafters joined rigidly at the corners, so no walls inside need to carry the roof.', at: [ux(3) - 2.6, 4.6, FRONT - 1.0] },
-    { label: 'Rooflights', note: 'Panels of translucent plastic sheet in the roof light the workshops by day without any windows to break into.', at: [ux(1), T.h + 0.5, T.z + 3.2] },
+    { label: 'Rooflights', note: 'Panels of translucent plastic sheet in the roof light the workshops by day, so the walls need only a few small windows.', at: [ux(1), T.h + 0.5, T.z + 3.2] },
   ],
   build(b) {
     const blue = b.chance(0.5);

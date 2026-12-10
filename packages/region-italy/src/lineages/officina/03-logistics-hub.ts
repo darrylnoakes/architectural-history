@@ -33,7 +33,7 @@ export const logisticsHub: BuildingDef = {
     'By the 2000s the biggest new sheds at the edge of town made nothing at all: they stored and sorted goods for shops and supermarkets, and later for online orders, and they were built where lorries could reach the motorway fastest, beside the tangenziale. ' +
     'The building is a vast box with hardly a window, a steel or precast frame clad in sandwich panels (two skins of steel round a core of insulating foam), with a row of loading docks whose floor stands at the height of a lorry’s trailer. ' +
     'A glazed office block with fins against the sun, a guard house at the gate and a high fence are all the architecture it is given. ' +
-    'Its flat roof is covered with solar panels, paid for by the state’s Conto Energia, which for installations made between 2005 and 2013 paid a fixed tariff on solar electricity for twenty years.',
+    'Its flat roof was later covered with solar panels, helped by the state’s Conto Energia, which for installations made between 2005 and 2013 paid a fixed tariff on solar electricity for twenty years.',
   materials: ['steel frame', 'insulated sandwich panels', 'precast concrete', 'glass', 'asphalt', 'photovoltaic panels'],
   lookFor: [
     { label: 'Loading docks', note: 'Each door is raised to the height of a trailer floor, with a hinged steel plate to bridge the gap and a rubber seal to close round the lorry.', at: [-15, 4.6, 2.9] },

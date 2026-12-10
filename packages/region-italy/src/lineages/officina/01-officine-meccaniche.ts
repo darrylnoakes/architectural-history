@@ -141,19 +141,19 @@ function shed(b: Builder, cx: number, brick: number, trim: number, roof: number,
 export const officineMeccaniche: BuildingDef = {
   id: 'officine-meccaniche',
   name: 'Engineering works by the station (officine meccaniche)',
-  style: 'Brick industrial, with an office in Stile Liberty',
+  style: 'Brick industrial, with a later office in Stile Liberty',
   date: 'c. 1898',
   summary:
     'Industry no longer had to sit by the river: steam engines, and after about 1900 electric motors, could drive machines anywhere, and the railway brought coal and iron and took away what was made. ' +
     'So engineering works were built by the station, repairing locomotives and making boilers, pumps and farm machinery in plain brick sheds roofed on light iron trusses. ' +
     'Even a shed was given some dignity: pilaster strips, a brick cornice and a great half-round window in each gable, borrowed from the baths of ancient Rome. ' +
-    'Works like this went up from the 1890s to the 1920s, and after 1900 the office at the gate often took the new floral Stile Liberty.',
+    'Works like this went up from the 1890s to the 1920s, and from about 1902 the office at the gate, as here, was often rebuilt in the new floral Stile Liberty.',
   materials: ['brick', 'cast and wrought iron', 'Marseille roof tiles', 'lime plaster', 'glass'],
   lookFor: [
     { label: 'Thermal window', note: 'A half-round window split in three by two mullions, called a thermal window because it copies the great windows of the Roman baths.', at: [-11, 8.6, 7.2] },
     { label: 'Ridge lantern', note: 'A raised, louvred strip along the ridge let the heat and smoke of the forges escape.', at: [4, 12.2, -1.5] },
     { label: 'Iron roof trusses', note: 'Light trusses of iron bars and rods, of the type devised by the French engineer Camille Polonceau, span the shed without any posts in the way of the machines.', at: [7.5, 9.6, 3.6] },
-    { label: 'Office in Stile Liberty', note: 'The clerks and the owner worked at the gate, behind plaster and wrought iron dressed with tiles painted with flowers.', at: [15.4, 5.8, 12.9] },
+    { label: 'Office in Stile Liberty', note: 'The clerks and the owner worked at the gate, in an office rebuilt a few years after the sheds, behind plaster and wrought iron dressed with tiles painted with flowers.', at: [15.4, 5.8, 12.9] },
     { label: 'Railway siding', note: 'A short branch from the station line ran along the back, so wagons could be loaded straight from the loading platform.', at: [-11, 2.6, -12.4] },
   ],
   influences: ['liberty-style'],
