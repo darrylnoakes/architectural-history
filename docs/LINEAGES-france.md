@@ -408,10 +408,12 @@ two tracks at z = -8.5 and -10.75, a platform, rails that the open line will joi
 `plotSize: [40, 28]`, kind `work`. Industry that never needed the river: on steam beside the
 railway, then on the roads. A second workplace lineage beside "L'Atelier", which keeps its river
 wall. No stage has a river side: all four sides are dry ground and the street front is +Z. Each
-stage **stands alone** (the three are different works on different ground).
+stage **stands alone** (they are different works on different ground), except that the rebuilt
+mill of 1921 stands where a mill of 1882 was shelled.
 
 | from | id | building |
 |---|---|---|
 | 1882 | `tissage` | A steam weaving mill of the woollen trade (Reims and its country): a low brick shed under rows of north-light roofs ("sheds", the French word for them, borrowed from English), an engine house with tall round-arched windows, a tall round brick chimney banded in pale brick, offices and a porter's lodge at the gate, a wall along the street. `builtUntil` 1912 |
+| 1921 | `tissage-reconstruit` | The same trade rebuilt after the Great War with the State's war-damage payments (law of 17 April 1919): a weaving shed on a reinforced-concrete frame with brick infill panels, under rows of north-light roofs; looms driven by electric motors, so no engine house and no great chimney, only a short boiler stack for heating and steaming; a street front of brick and concrete with a stepped Art Deco gable, the firm's name and the date of rebuilding in raised letters, steel-framed windows, a porter's lodge and gate; a lorry in the yard. Stands on the ground of a mill shelled in 1915. `builtUntil` 1930 |
 | 1976 | `zone-artisanale` | Small works of a zone d'activités: two units of steel portal frames clad in coloured ribbed steel sheet (bac acier), each with a low flat-roofed office of rendered blockwork, sectional doors, a board at the entrance listing the firms, vans and pallets. `builtUntil` 1998 |
 | 2005 | `plateforme-logistique` | **(footprint up to 64 by 44)** A logistics platform near the rocade: one end of a vast box of grey and white panels with a row of loading docks and lorries, a sprinkler tank, an office block at the corner, a guard post and a fence |

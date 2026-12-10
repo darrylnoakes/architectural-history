@@ -1,4 +1,4 @@
-import { P, car, lamp, smoothstep, tint, type Builder, type Road, type Site, type SiteProp } from '@ah/kit';
+import { P, car, lamp, mix, smoothstep, tint, type Builder, type Road, type Site, type SiteProp } from '@ah/kit';
 import { wallClearings, wallDetail, wallProps } from './town-walls';
 
 /**
@@ -393,6 +393,17 @@ const props: SiteProp[] = [
       for (const z of [CJ.z0 + 25, CJ.z1 - 25]) {
         for (const x of [CJ.x0 + 8, CJ.x1 - 8]) b.tree(b.range(7, 9), { at: [x, ground(x, z), z], kind: 'round' });
       }
+    },
+  },
+  {
+    // the zone commerciale stands out among the fields beyond the rocade: a levelled apron of mown
+    // grass round its car park, on every side but the road's (the plot is at -14, -422.5, front west)
+    id: 'zone-commerciale-verge',
+    since: ZONE_COMMERCIALE.since,
+    build(b, ground) {
+      const rotY = -1.429;
+      const [x, z] = [-14 + 3 * Math.sin(-rotY), -422.5 - 3 * Math.cos(rotY)];
+      b.box(74, 0.4, 52, mix(P.grass, P.paving, 0.25), { at: [x, ground(-14, -422.5) - 0.37, z], rotY, jitter: false });
     },
   },
   {
