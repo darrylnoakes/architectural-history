@@ -228,12 +228,12 @@ export const plots: Plot[] = [
   { id: 'filature-3', lineage: 'atelier', x: 248, z: 119, rotY: S, seed: 103, since: 1872, lag: 0.3, skip: ['reused-works'], until: 1988 },
   // --- the steam weaving mills of the woollen trade, on dry ground away from the river. The one at
   // the end of the rue des Tisserands stands today, closed in the decline of the 1960s; the one on the
-  // rue des Filatures, its back to the railway, was shelled in 1915 and its ruin cleared, the firm
-  // rebuilding at Reims with its war damages (the ZUP took the ground in 1962); the one on the road
-  // to Paris by the line ran down after 1950 and was cleared in 1980 for the zone d'activités.
+  // rue des Filatures, its back to the railway, was shelled in 1915 and rebuilt in concrete with its
+  // war damages in 1924, then pulled down for the ZUP, which took the ground in 1962; the one on the
+  // road to Paris by the line ran down after 1950 and was cleared in 1980 for the zone d'activités.
   { id: 'tissage', lineage: 'usine', x: 128, z: 287.5, rotY: N, seed: 221, since: 1884, lag: 0.07, hero: true, keep: 'tissage' },
-  { id: 'tissage-2', lineage: 'usine', x: 232, z: 153.5, rotY: N, seed: 222, since: 1892, lag: 0.34, struck: greatWar, until: 1922 },
-  { id: 'tissage-3', lineage: 'usine', ...beside(NEW_PARIS_ROAD, 97, 1, 18.5), seed: 223, since: 1888, lag: 0.2, keep: 'zone-artisanale' },
+  { id: 'tissage-2', lineage: 'usine', x: 232, z: 153.5, rotY: N, seed: 222, since: 1892, lag: 0.34, struck: greatWar, until: 1961 },
+  { id: 'tissage-3', lineage: 'usine', ...beside(NEW_PARIS_ROAD, 97, 1, 18.5), seed: 223, since: 1888, lag: 0.2, skip: ['tissage-reconstruit'], keep: 'zone-artisanale' },
   // a block of flats at the end of the boulevard, by the suspension bridge: shelled, rebuilt in the 1920s
   { id: 'maison-25', lineage: 'maison', x: 108, z: 122.5, rotY: S, seed: 104, since: 1868, lag: 0.5, skip: ['maison-1900'], struck: greatWar, keep: 'reconstruction-house' },
 
