@@ -186,7 +186,13 @@ export function onFlight(f: Flight, t: number, dy = 0, dz = 0): Vec3 {
   return [f.xa + (f.xb - f.xa) * t, f.ya + (f.yb - f.ya) * t + dy, f.z + dz];
 }
 
+/** The stair where the stair tower stood, from 1971: three flights up to the platform's east end. */
+export const OPEN_STAIR: Stair = { x0: 8.6, x1: 20.6, zBack: OUTER, lanes: 3, laneW: 1.6, landing: 1.6, start: 'west' };
+
 // ------------------------------------------------------------------ the yard
+
+/** Where the double-arrow sign has stood since 1971, at the foot of the stair. */
+export const SIGN_AT: Vec3 = [7.7, 0, 3.5];
 
 /**
  * The car park that replaced the forecourt in the 1960s and is still there: tarmac from the stair

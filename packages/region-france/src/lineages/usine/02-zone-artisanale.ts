@@ -86,7 +86,7 @@ export const zoneArtisanale: BuildingDef = {
   date: 'c. 1976',
   summary:
     'From the late 1960s town after town laid out a zone d’activités on farmland by a main road: plots served with a road, drains and power, sold or let to small firms (builders, joiners, plumbers, printers, a garage) moving out of cramped yards in the old town. ' +
-    'A firm paid its business tax, the patente and from 1976 the taxe professionnelle, mostly to the commune where it stood, so every commune wanted a zone of its own. ' +
+    'A firm paid its business tax, the patente and from 1976 the taxe professionnelle, much of it to the commune where it stood, so every commune wanted a zone of its own. ' +
     'Each firm built the cheapest large room there is: a row of steel portal frames clad in ribbed steel sheet (bac acier), coloured in the factory, with a low office of rendered concrete block in front and a wide door for vans. ' +
     'Nothing here needs the railway or a chimney: power comes by cable and goods by road.',
   materials: ['steel portal frames', 'ribbed steel sheet (bac acier)', 'translucent roof sheets', 'rendered concrete block', 'asphalt'],

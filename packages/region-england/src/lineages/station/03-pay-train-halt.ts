@@ -1,7 +1,9 @@
 import { P, car, mix, type Builder, type BuildingDef } from '@ah/kit';
 import {
   EDGE,
+  OPEN_STAIR,
   OUTER,
+  SIGN_AT,
   PLAT_Y,
   RAIL_TOP,
   TRACK,
@@ -15,13 +17,7 @@ import {
   switchback,
   viaduct,
   wheels,
-  type Stair,
 } from './shared';
-
-/** The open stair of concrete where the stair tower stood: three flights up to the platform's east end. */
-export const OPEN_STAIR: Stair = { x0: 8.6, x1: 20.6, zBack: OUTER, lanes: 3, laneW: 1.6, landing: 1.6, start: 'west' };
-/** Where the double-arrow sign stands at the foot of the stair. */
-export const SIGN_AT: [number, number, number] = [7.7, 0, 3.5];
 
 /** A first-generation diesel railcar of about 1960 in rail blue with a yellow warning panel, facing -X. */
 function railcar(b: Builder, x: number): void {
