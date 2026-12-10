@@ -1,6 +1,7 @@
 import type { Lineage } from '@ah/kit';
 import { mingGarden1530 } from './04-ming-garden';
 import { merchantMansion } from './05-merchant-mansion';
+import { westernWing } from './06-western-wing';
 
 const lineage: Lineage = {
   id: 'mansion',
@@ -11,6 +12,7 @@ const lineage: Lineage = {
   stages: [
     { from: 1530, def: mingGarden1530 },
     { from: 1770, builtUntil: 1850, def: merchantMansion },
+    { from: 1899, def: westernWing },
   ],
 };
 

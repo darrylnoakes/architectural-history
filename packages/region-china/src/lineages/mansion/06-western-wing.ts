@@ -1,4 +1,4 @@
-import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
 import { MERCHANT, PLAN, broadTree, dividingWall, gardenWalls, merchantFront, mingGarden, paving, theatreCourt, wallX, wallZ } from './shared';
 
 /**
@@ -11,7 +11,7 @@ function westernHouse(b: Builder): void {
   const trim = P.shanghaiPlaster;
   const iron = P.castIron;
   const x = 11.2;
-  const W = 12.4;
+  const W = 11.0;
   const z0 = -20.6; // back wall
   const z1 = -10.8; // front wall, behind the veranda
   const D = z1 - z0;
@@ -29,7 +29,7 @@ function westernHouse(b: Builder): void {
   b.box(W + 0.12, 0.2, D + 0.12, trim, { at: [x, base + g - 0.1, zc] });
   b.box(W + 0.24, 0.3, D + 0.24, trim, { at: [x, H - 0.3, zc] });
   // coloured tiles on the veranda floor, in a chequer of two colours
-  b.box(W - 0.4, 0.03, vd - 0.3, mix2(P.terracotta, P.cream), { at: [x, base, z1 + vd / 2] });
+  b.box(W - 0.4, 0.03, vd - 0.3, mix(P.terracotta, P.cream, 0.45), { at: [x, base, z1 + vd / 2] });
   for (let i = 0; i < 6; i++) b.box(0.9, 0.035, vd - 0.9, tint(P.terracotta, -0.08), { at: [x - W / 2 + 1.2 + i * 2.0, base, z1 + vd / 2] });
 
   // ---- the two-storey veranda across the front: brick arcade below, columns and iron railing above
@@ -49,8 +49,8 @@ function westernHouse(b: Builder): void {
   // ---- tall French windows under the veranda, glazed in small panes
   for (const y of [base, base + g]) {
     for (let i = 0; i < 5; i++) {
-      const px = x - W / 2 + 1.24 + (i * (W - 2.48)) / 4;
-      b.window(1.3, 2.9, { at: [px, y + 0.1, z1], facing: '+z', frame: P.white, glass: P.windowDark, bars: [2, 4], border: 0.1 });
+      const px = x - W / 2 + 1.1 + (i * (W - 2.2)) / 4;
+      b.window(1.2, 2.9, { at: [px, y + 0.1, z1], facing: '+z', frame: P.white, glass: P.windowDark, bars: [2, 4], border: 0.1 });
     }
   }
   // the side and back walls: tall sash windows with segmental heads and white keystones
@@ -70,11 +70,11 @@ function westernHouse(b: Builder): void {
   side('-z', (u) => [x + u, z0], 4, W);
   // cast-iron balconies on the upper side windows facing the garden and the lane
   for (const sd of [1, -1]) {
-    const bx = x + sd * (W / 2 + 0.45);
-    b.box(0.9, 0.12, 1.8, trim, { at: [bx, base + g + 0.45, zc] });
-    b.box(0.04, 0.9, 1.8, iron, { at: [bx + sd * 0.43, base + g + 0.57, zc], jitter: false });
-    b.box(0.86, 0.9, 0.04, iron, { at: [bx, base + g + 0.57, zc - 0.88], jitter: false });
-    b.box(0.86, 0.9, 0.04, iron, { at: [bx, base + g + 0.57, zc + 0.88], jitter: false });
+    const bx = x + sd * (W / 2 + 0.33);
+    b.box(0.66, 0.12, 1.8, trim, { at: [bx, base + g + 0.45, zc] });
+    b.box(0.04, 0.9, 1.8, iron, { at: [bx + sd * 0.31, base + g + 0.57, zc], jitter: false });
+    b.box(0.62, 0.9, 0.04, iron, { at: [bx, base + g + 0.57, zc - 0.88], jitter: false });
+    b.box(0.62, 0.9, 0.04, iron, { at: [bx, base + g + 0.57, zc + 0.88], jitter: false });
   }
 
   // ---- a hipped roof of Chinese tiles over the house and its veranda, and two chimneys
@@ -82,11 +82,6 @@ function westernHouse(b: Builder): void {
   b.sym((sd) => b.chimney(0.7, 2.6, 0.7, brick, { at: [x + sd * 3.2, H + 0.8, zc - 1.6] }));
   // steps up to the veranda
   b.stairs(2.4, base, 1.2, 4, P.jinshanGranite, { at: [x, 0, zv + 0.6] });
-}
-
-/** A blend of two colours, without importing `mix` into this file twice. */
-function mix2(a: number, c: number): number {
-  return tint(a === c ? a : a, 0.08);
 }
 
 export const westernWing: BuildingDef = {
@@ -105,7 +100,7 @@ export const westernWing: BuildingDef = {
   lookFor: [
     { label: 'Two-storey veranda', note: 'A deep veranda on brick arches below and columns above, the colonial house of the treaty ports, built for shade in a hot summer.', at: [11.2, 4.5, -7.9] },
     { label: 'French windows', note: 'Tall glazed doors of small panes opening on the veranda: glass, imported or from Shanghai, is new here.', at: [8.9, 2.2, -10.7] },
-    { label: 'Cast-iron balcony', note: 'Railings of cast iron, a material that came with the foreign firms.', at: [17.9, 5.6, -15.7] },
+    { label: 'Cast-iron balcony', note: 'Railings of cast iron, a material that came with the foreign firms.', at: [17.1, 5.6, -15.7] },
     { label: 'The Chinese halls kept in front', note: 'The gate-room, sedan hall and main hall of the old house still face the street, with the carved brick gate-towers.', at: [11.2, 8.4, 0.6] },
   ],
   build(b) {
