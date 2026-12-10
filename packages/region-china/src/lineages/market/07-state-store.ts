@@ -33,9 +33,9 @@ export const stateStore: BuildingDef = {
   style: 'Early People’s Republic',
   date: '1956',
   summary:
-    'In 1956 private trade was taken into joint state-private ownership, and every town’s chief shops were gathered into a state department store (baihuo dalou) on the main street. ' +
+    'In 1956 private trade was taken into joint state-private ownership, and in many towns the chief shops were gathered into a state department store (baihuo dalou) on the main street. ' +
     'It is four storeys of brick and concrete, rendered, and strictly symmetrical, with plate glass along the sales floor, a taller entrance bay carrying a red star, and a band of slogan along the parapet; there is no curved roof, the "big roof" having just been condemned as waste in 1955. ' +
-    'Goods were rationed and bought with coupons, and people came by bicycle.',
+    'Many goods were rationed and bought with coupons, and people came by bicycle.',
   materials: ['brick', 'reinforced concrete', 'cement render', 'plate glass', 'steel windows'],
   revisions: [
     {

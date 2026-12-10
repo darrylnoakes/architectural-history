@@ -59,9 +59,9 @@ export const taipingPalace: BuildingDef = {
   style: 'Taiping Heavenly Kingdom',
   date: '1860',
   summary:
-    'In June 1860 the Taiping army took the city, and its commander, Li Xiucheng, the Loyal King (Zhong Wang), made it the capital of a new province of the Heavenly Kingdom. He had a palace built in haste on the garden and the houses of a rich family: a gate and halls in a row on an axis, the old garden kept beside them. ' +
+    'In June 1860 the Taiping army took the city, and its commander, Li Xiucheng, the Loyal King (Zhong Wang), made it the capital of a new province of the Heavenly Kingdom. He had a palace built in haste on the garden and houses of rich families: a gate and halls in a row on an axis, the old garden kept beside them. ' +
     'The plan is the ordinary one of a great Jiangnan house; what is Taiping is the paint: beams in bright blue, green and yellow, and walls painted with landscapes, birds and flowers, which, it is usually said, avoided human figures in keeping with the movement’s ban on images. ' +
-    'Qing forces retook the city in December 1863. The palace was spared and became an office of the provincial government; it is the most complete Taiping building to survive.',
+    'Qing forces retook the city in December 1863. The palace was spared: Li Hongzhang, governor of Jiangsu, took it over, and from 1872 it was a guild hall. It is the most complete Taiping building to survive.',
   materials: ['timber, lacquered red and painted', 'whitewashed brick', 'grey tile', 'granite', 'Lake Tai rock'],
   lookFor: [
     { label: 'Painted beams (caihua)', note: 'The beams over the gate are painted in bright blue, green and yellow, far brighter than anything the sumptuary rules had allowed a private house.', at: [AX, 4.4, FRONT + 2.3] },

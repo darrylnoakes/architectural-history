@@ -15,7 +15,7 @@ export const aristocratVilla: BuildingDef = {
   style: 'Eastern Jin',
   date: 'c. 380',
   summary:
-    'After the north fell in 317 the great families followed the court south to Jiankang and the Wu country, and built low houses of halls with verandas round a court. The eaves have begun to lift a little at the ends. ' +
+    'After the north fell in 316 the great families followed the Jin court south to Jiankang and the Wu country, and built low houses of halls with verandas round a court. The eaves have begun to lift a little at the ends. ' +
     'Beside the house is something new: a garden made for looking at, with a pond, groves of bamboo and rocks stood upright like mountains in small, the taste of men who wrote poems about retreat. Nothing of the kind survives; the house and garden are pieced together from writings and later paintings.',
   materials: ['timber frame', 'lime plaster', 'grey clay tiles', 'rammed earth', 'bamboo'],
   modelledOn:
@@ -24,7 +24,7 @@ export const aristocratVilla: BuildingDef = {
   lookFor: [
     { label: 'Halls with verandas', note: 'Low halls open to the court behind a row of posts, with bamboo blinds against the sun.', at: [AX, 2.4, -2.6] },
     { label: 'Eaves beginning to curve', note: 'Look along the eave of the main hall: the ends lift a little. Han roofs were straight.', at: [AX + 7.0, 4.4, -1.2] },
-    { label: 'Upright rocks', note: 'Single stones stood on end as mountains in small, the start of a long Chinese taste for strange rocks.', at: [-6.4, 1.6, -6.6] },
+    { label: 'Upright rocks', note: 'Single stones stood on end as mountains in small, an early form of the Chinese taste for strange rocks, which flowered under the Tang.', at: [-6.4, 1.6, -6.6] },
     { label: 'Bamboo grove', note: 'Bamboo, the plant of the gentleman who bends and does not break, planted in groves to walk among.', at: [-17.0, 3.0, -14.0] },
   ],
   build(b) {

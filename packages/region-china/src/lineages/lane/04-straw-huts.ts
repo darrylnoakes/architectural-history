@@ -1,5 +1,5 @@
 import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { CANAL, boxes, canal, patch, sampan, washing, type BoxSpec } from './shared';
+import { CANAL, boxes, canal, patch, quad, sampan, soup, washing, type BoxSpec } from './shared';
 
 /*
  * Shanties of migrant mill hands on a canal bank outside the walls: low arched huts of bamboo hoops
@@ -12,10 +12,18 @@ const SLOPE = 2.6;
 
 /** An arched hut of mats over bamboo hoops, its door at local +Z. */
 function matHut(b: Builder, x: number, z: number, len: number, w: number, rotY: number, mat: number, lamp = false): void {
-  const squash = 1.25;
+  const squash = b.range(0.95, 1.1);
   const h = (w / 2) * squash;
-  b.group({ at: [x, 0, z], rotY }, () => {
+  b.group({ at: [x, 0, z], rotY: rotY + b.range(-0.08, 0.08) }, () => {
     b.vault(w, len, mat, { axis: 'z', squash, segs: 7 });
+    // patches of newer and older mat, and a strip of tarred paper over the ridge
+    for (let i = 0; i < 2; i++) {
+      const t = b.range(0.5, 2.6);
+      const ang = Math.atan2(Math.cos(t) * h, -Math.sin(t) * (w / 2));
+      const pc = b.pick([tint(mat, 0.08), tint(mat, -0.1), mix(mat, P.cream, 0.3)]);
+      b.box(0.9, 0.04, b.range(0.7, 1.3), pc, { at: [Math.cos(t) * (w / 2) * 1.01, Math.sin(t) * h * 1.01 - 0.02, b.range(-len / 3, len / 3)], rot: [0, 0, ang] });
+    }
+    if (b.chance(0.5)) b.box(0.7, 0.04, len * 0.7, mix(P.asphalt, P.mud, 0.2), { at: [0, h - 0.005, b.range(-0.3, 0.3)] });
     // the hoops show as darker ribs, and an end of mats at each end with a low door
     const ribs: BoxSpec[] = [];
     for (const k of [-0.33, 0, 0.33]) ribs.push([0, h + 0.02, k * len, 0.16, 0.04, 0.09]);
@@ -40,13 +48,16 @@ function matHut(b: Builder, x: number, z: number, len: number, w: number, rotY: 
 /** A hut of reed mats on a bamboo frame, with a low gable roof of mats weighted by bamboo, door at +Z. */
 function boxHut(b: Builder, x: number, z: number, w: number, d: number, rotY: number, mat: number, roof: number): void {
   b.group({ at: [x, 0, z], rotY }, () => {
-    b.box(w, 1.55, d, mat);
-    b.gable(w, d, 0.55, roof, { at: [0, 1.55, 0], ridge: 'z', overhang: 0.18, wall: mat, thick: 0.08 });
+    b.box(w, 1.4, d, mat);
+    b.gable(w, d, 0.42, roof, { at: [0, 1.4, 0], ridge: 'z', overhang: 0.18, wall: mat, thick: 0.08 });
+    // old boards and a sheet of tin nailed over the worst of the mats
+    b.panel(w * 0.4, 0.8, mix(P.oakSilver, P.oak, 0.5), { at: [w * 0.15, 0.1, -d / 2], facing: '-z', depth: 0.03 });
+    b.panel(d * 0.35, 0.7, P.tinRoof, { at: [w / 2, 0.4, d * 0.1], facing: '+x', depth: 0.03 });
     const posts: BoxSpec[] = [];
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) posts.push([(sx * w) / 2, 0, (sz * d) / 2, 0.08, 1.6, 0.08]);
-    posts.push([0, 1.55 + 0.5, 0, 0.06, 0.06, d + 0.3]);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) posts.push([(sx * w) / 2, 0, (sz * d) / 2, 0.08, 1.45, 0.08]);
+    posts.push([0, 1.4 + 0.42, 0, 0.06, 0.06, d + 0.3]);
     boxes(b, posts, P.bamboo);
-    b.panel(0.7, 1.35, P.lacquerBlack, { at: [-w * 0.2, 0, d / 2], facing: '+z', depth: 0.03, glow: false });
+    b.panel(0.7, 1.25, P.lacquerBlack, { at: [-w * 0.2, 0, d / 2], facing: '+z', depth: 0.03, glow: false });
     b.panel(0.45, 0.35, mix(P.paperWindow, P.reed, 0.3), { at: [w * 0.22, 0.8, d / 2], facing: '+z', depth: 0.03 });
   });
 }
@@ -93,16 +104,37 @@ export const strawHuts: BuildingDef = {
 
     // ---- the upturned boat on low mud walls
     b.group({ at: [5.6, 0, -1.6] }, () => {
-      boxes(b, [[0, 0, 0.72, 6.0, 0.85, 0.3], [0, 0, -0.72, 6.0, 0.85, 0.3], [-2.85, 0, 0, 0.3, 0.85, 1.2]], P.mudPlaster);
-      const L = 7.0;
-      b.extrude(
-        [[-L / 2, 0.55], [-L / 2 + 1.0, 0], [L / 2 - 1.2, 0], [L / 2, 0.65], [L / 2 - 0.1, 0.8], [-L / 2 + 0.05, 0.75]],
-        1.85,
-        mix(P.tungOilWood, P.timberBlack, 0.45),
-        { at: [0, 0.85 + 0.8, 0], rot: [Math.PI, 0, 0] },
-      );
-      b.panel(0.7, 0.8, P.lacquerBlack, { at: [3.0, 0.05, 0], facing: '+x', depth: 0.03, glow: false });
-      b.box(0.08, 1.5, 0.08, P.bamboo, { at: [3.2, 0, 0.6] });
+      boxes(b, [[-0.1, 0, 0.66, 3.8, 0.88, 0.3], [-0.1, 0, -0.66, 3.8, 0.88, 0.3], [-2.0, 0, 0, 0.3, 0.88, 1.0]], P.mudPlaster);
+      const L = 6.6;
+      const hull = mix(P.tungOilWood, P.timberBlack, 0.7);
+      // the hull keel-up: sections along it of [x, keel height, half-width of the bottom, gunwale height, half-beam]
+      const sec: [number, number, number, number, number][] = [
+        [-L / 2, 1.2, 0.22, 1.0, 0.32],
+        [-L / 2 + 1.3, 1.72, 0.62, 0.85, 0.92],
+        [L / 2 - 1.5, 1.72, 0.62, 0.85, 0.92],
+        [L / 2, 1.1, 0.28, 0.98, 0.38],
+      ];
+      const pos: number[] = [];
+      for (let i = 0; i < sec.length - 1; i++) {
+        const [x0, t0, b0, g0, h0] = sec[i];
+        const [x1, t1, b1, g1, h1] = sec[i + 1];
+        quad(pos, [x0, t0, -b0], [x0, t0, b0], [x1, t1, b1], [x1, t1, -b1]);
+        quad(pos, [x0, t0, b0], [x0, g0, h0], [x1, g1, h1], [x1, t1, b1]);
+        quad(pos, [x0, g0, -h0], [x0, t0, -b0], [x1, t1, -b1], [x1, g1, -h1]);
+      }
+      for (const [x, t, bw, g, hb] of [sec[0], sec[sec.length - 1]]) quad(pos, [x, g, -hb], [x, g, hb], [x, t, bw], [x, t, -bw]);
+      soup(b, pos, hull);
+      // the planking along the sides, the rubbing strake, stones to hold it down in a wind
+      const strakes: BoxSpec[] = [];
+      for (const s of [-1, 1]) {
+        strakes.push([-0.1, 0.86, s * 0.93, L - 2.6, 0.08, 0.05]);
+        strakes.push([-0.1, 1.3, s * 0.78, L - 2.8, 0.05, 0.04]);
+      }
+      boxes(b, strakes, tint(hull, 0.12));
+      b.box(L - 2.8, 0.06, 0.2, tint(hull, 0.1), { at: [-0.1, 1.72, 0] });
+      for (const sx of [-1.2, 0.9]) b.blob(0.22, P.granite, { at: [sx, 1.78, 0], stretch: [1.2, 0.7, 1] });
+      b.panel(0.75, 0.85, P.lacquerBlack, { at: [1.85, 0.0, 0], facing: '+x', depth: 0.03, glow: false });
+      b.box(0.08, 1.5, 0.08, P.bamboo, { at: [2.3, 0, 0.75] });
     });
 
     // ---- the stove, a water jar, firewood, a bucket
@@ -129,7 +161,7 @@ export const strawHuts: BuildingDef = {
 
     // ---- the plank walk along the top of the bank, and a landing out to the water on posts
     const planks: BoxSpec[] = [];
-    for (let x = -12.6; x < 12.6; x += 2.3) planks.push([x + 1.1 + b.range(-0.05, 0.05), 0, EDGE + 0.45, 2.15, 0.07, 0.45]);
+    for (let x = -12.85; x + 2.2 < 12.9; x += 2.3) planks.push([x + 1.08 + b.range(-0.05, 0.05), 0, EDGE + 0.45, 2.15, 0.07, 0.45]);
     const lx = 3.6;
     const z0 = EDGE - 0.1;
     const z1 = -6.6;

@@ -41,7 +41,7 @@ function westernHouse(b: Builder): void {
   }
   b.box(W + 0.2, 0.06, 0.08, iron, { at: [x, base + g + 1.0, zv] });
   b.box(W, 0.9, 0.03, iron, { at: [x, base + g + 0.1, zv], jitter: false });
-  for (let i = 0; i < 12; i++) b.box(0.03, 0.9, 0.06, iron, { at: [x - W / 2 + 0.25 + (i * (W - 0.5)) / 11, base + g + 0.1, zv + 0.04], jitter: false });
+  for (let i = 0; i < 9; i++) b.box(0.03, 0.9, 0.06, iron, { at: [x - W / 2 + 0.25 + (i * (W - 0.5)) / 8, base + g + 0.1, zv + 0.04], jitter: false });
   b.box(W + 0.3, 0.3, vd + 0.5, trim, { at: [x, H - 0.3, z1 + vd / 2 + 0.1] });
   b.collider(W + 0.3, D + vd + 0.3, { at: [x, 0, zc + vd / 2] });
   b.deck(W, vd, base, { at: [x, 0, z1 + vd / 2] });
@@ -116,6 +116,5 @@ export const westernWing: BuildingDef = {
     b.collider(X1 - DIV, 0.4, { at: [(X1 + DIV) / 2, 0, Z0] });
     paving(b, DIV + 0.18, LANE - 0.18, -7.6, -5.0, P.jinshanGranite);
     broadTree(b, 6.6, 0, -22.6, 5.5, P.leaf);
-    broadTree(b, 16.0, 0, -22.4, 4.8, P.leafDark);
   },
 };

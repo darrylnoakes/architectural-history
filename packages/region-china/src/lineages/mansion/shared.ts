@@ -723,8 +723,8 @@ export function door(b: Builder, at: Vec3, face: '+z' | '-z' | '+x' | '-x', w = 
 
 /** A well: a granite curb with a stone lid half drawn. */
 export function well(b: Builder, x: number, z: number): void {
-  b.cyl(0.45, 0.55, P.jinshanGranite, { at: [x, 0, z], segs: 8 });
-  b.cyl(0.32, 0.03, P.windowDark, { at: [x, 0.54, z], segs: 8, glow: false });
+  b.cyl(0.45, 0.55, P.jinshanGranite, { at: [x, 0, z], segs: 6 });
+  b.cyl(0.32, 0.03, P.windowDark, { at: [x, 0.54, z], segs: 6, glow: false });
 }
 
 // ------------------------------------------------------------------ the Ming plan (kept by the later stages)
@@ -802,7 +802,7 @@ export function mingGarden(b: Builder, keep: GardenParts = {}): void {
   const { DIV } = PLAN;
 
   // ---- the pond, dug out of the ground, with Lake Tai rocks round its edge
-  pond(b, POND, { depth: 1.1, water: -0.45, rocks: 1.8, seed: 15, rockSize: 1.15 });
+  pond(b, POND, { depth: 1.1, water: -0.45, rocks: 2.4, seed: 15, rockSize: 1.3 });
 
   // ---- the rock mountain north of the pond: two masses with a cleft between them
   const mass = (cx: number, cz: number, rx: number, rz: number, top: number, n: number) => {
@@ -1021,7 +1021,7 @@ export function merchantFront(b: Builder): void {
   });
   door(b, [AX, 0, gate.zf + 0.18], '+z', 1.8, 2.6);
   // drum-shaped stones either side of the gate, and a lintel with two door bosses
-  b.sym((s) => b.cyl(0.32, 0.75, P.jinshanGranite, { at: [AX + s * 1.3, 0.15, gate.zf + 0.45], segs: 8 }));
+  b.sym((s) => b.cyl(0.32, 0.75, P.jinshanGranite, { at: [AX + s * 1.3, 0.15, gate.zf + 0.45], segs: 6 }));
   b.box(3.0, 0.3, 0.2, P.jinshanGranite, { at: [AX, 2.95, gate.zf + 0.26] });
   hall(b, {
     at: [AX, 13.6],
@@ -1044,7 +1044,7 @@ export function merchantFront(b: Builder): void {
     base: 0.6,
     colH: 4.9,
     veranda: 1.5,
-    roof: { rise: 3.3, overhang: 0.9, sag: 0.45, upturn: 0.25, sweep: 0.45 },
+    roof: { rise: 3.3, overhang: 0.9, sag: 0.45, upturn: 0.25, sweep: 0.45, segs: 2 },
     front: 'doors',
     back: 'door',
     fire: 'horse',
@@ -1094,7 +1094,6 @@ export function theatreCourt(b: Builder): void {
   });
   // an open "four-sided hall": seats with curved backs between the columns, facing the stage and the pond
   b.box(8.2, 0.45, 0.3, timber, { at: [x, 0.45, 11.1] });
-  b.box(8.2, 0.06, 0.06, timber, { at: [x, 1.3, 10.95] });
   // the stage on its platform, open to the north
   const sz = 20.6;
   b.terrace(5.0, 4.6, 1.1, P.jinshanGranite, { at: [x, 0, sz], top: P.lacquerBrown });

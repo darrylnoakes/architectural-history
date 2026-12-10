@@ -22,7 +22,7 @@ export const walkUp: BuildingDef = {
   summary:
     'In the 1990s housing becomes something to buy: the allocation of flats by the work unit is wound down and ends in 1998, and developers build estates (xiaoqu) of walk-up blocks on the farmland outside the old town. ' +
     'This block of six storeys has two stair entries, each serving two flats a floor, on a concrete frame faced in white tile. Residents fit steel security grilles over every window and balcony, and air-conditioner boxes hang beside them. ' +
-    'On top sits a grey pitched "hat" roof, of the kind the city came to require on blocks near the old town so that they would not look like flat concrete boxes beside its tiled roofs. A gatehouse and a bicycle shed complete the estate.',
+    'On top sits a grey pitched "hat" roof, of the kind put on blocks near the old town so that they would not look like flat concrete boxes beside its tiled roofs. A gatehouse and a bicycle shed complete the estate.',
   materials: ['reinforced concrete frame', 'white ceramic tile', 'cement render', 'steel security grilles', 'aluminium windows', 'grey concrete roof tiles'],
   modelledOn: 'Generic: the walk-up estates built round Suzhou and the other Jiangnan cities in the 1990s.',
   lookFor: [

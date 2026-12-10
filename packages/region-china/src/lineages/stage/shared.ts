@@ -211,3 +211,140 @@ export function letters(b: Builder, text: string, size: number, color: number, o
   });
   b.group({ at: o.at, rotY: o.rotY }, () => addTris(b, tris, color, { jitter: false }));
 }
+
+// ------------------------------------------------------------------ flat shapes and ponds
+
+export type Pt = [number, number];
+
+function signedArea(pts: Pt[]): number {
+  let a = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, z0] = pts[i];
+    const [x1, z1] = pts[(i + 1) % pts.length];
+    a += x0 * z1 - x1 * z0;
+  }
+  return a / 2;
+}
+
+/** The outline moved `d` metres inwards (corners mitred). Fine for gentle outlines. */
+export function insetPoly(pts: Pt[], d: number): Pt[] {
+  const s = signedArea(pts) > 0 ? 1 : -1;
+  const n = pts.length;
+  return pts.map((p, i) => {
+    const a = pts[(i - 1 + n) % n];
+    const c = pts[(i + 1) % n];
+    const e1 = [p[0] - a[0], p[1] - a[1]];
+    const e2 = [c[0] - p[0], c[1] - p[1]];
+    const l1 = Math.hypot(e1[0], e1[1]) || 1;
+    const l2 = Math.hypot(e2[0], e2[1]) || 1;
+    const n1 = [(-e1[1] / l1) * s, (e1[0] / l1) * s];
+    const n2 = [(-e2[1] / l2) * s, (e2[0] / l2) * s];
+    let mx = n1[0] + n2[0];
+    let mz = n1[1] + n2[1];
+    const ml = Math.hypot(mx, mz) || 1;
+    mx /= ml;
+    mz /= ml;
+    const cos = Math.max(0.35, mx * n1[0] + mz * n1[1]);
+    return [p[0] + (mx * d) / cos, p[1] + (mz * d) / cos] as Pt;
+  });
+}
+
+/** A level outline at height y (water, a paved floor): one piece of upward-facing triangles. */
+export function flatPoly(b: Builder, pts: Pt[], y: number, color: number, o?: { mat?: 'matte' | 'glass'; glow?: boolean }): void {
+  const faces = THREE.ShapeUtils.triangulateShape(pts.map(([x, z]) => new THREE.Vector2(x, z)), []);
+  const pos: number[] = [];
+  for (const [i, j, k] of faces) {
+    const A = pts[i];
+    const B = pts[j];
+    const C = pts[k];
+    const up = (B[1] - A[1]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[1] - A[1]) > 0;
+    for (const p of up ? [A, B, C] : [A, C, B]) pos.push(p[0], y, p[1]);
+  }
+  addTris(b, pos, color, { mat: o?.mat, jitter: false, glow: o?.glow });
+}
+
+/**
+ * A pond dug into the ground (`b.dig`), its water at `water` (below 0), and Lake Tai rocks round the
+ * edge every `rocks` metres (0 for none).
+ */
+export function pond(b: Builder, outline: Pt[], o: { depth?: number; water?: number; rocks?: number } = {}): void {
+  const depth = o.depth ?? 1.1;
+  const water = o.water ?? -0.45;
+  const slope = 1.5;
+  b.dig(outline, depth, { slope, color: tint(P.soil, -0.05) });
+  flatPoly(b, insetPoly(outline, (-water / depth) * slope - 0.05), water, P.water, { mat: 'glass' });
+  if (o.rocks) {
+    const ring = insetPoly(outline, 0.35);
+    for (let i = 0; i < ring.length; i++) {
+      const p = ring[i];
+      const q = ring[(i + 1) % ring.length];
+      const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / o.rocks));
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.25 + b.rand() * 0.5) / n;
+        const r = 0.38 + b.rand() * 0.3;
+        b.blob(r, tint(P.taihuStone, (b.rand() - 0.5) * 0.1), { at: [p[0] + (q[0] - p[0]) * t, -0.2 + r * 0.25, p[1] + (q[1] - p[1]) * t], stretch: [1.3, 0.75, 1.0], rotY: b.rand() * 6.28, detail: 0 });
+      }
+    }
+  }
+}
+
+// ------------------------------------------------------------------ auditoria
+
+/** A thin upright wall standing on a polyline of [x, z, yBottom, yTop] points (a balcony front). */
+export function strip(b: Builder, pts: [number, number, number, number][], color: number): void {
+  const t: number[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x0, z0, b0, t0] = pts[i];
+    const [x1, z1, b1, t1] = pts[i + 1];
+    t.push(x0, b0, z0, x1, b1, z1, x1, t1, z1, x0, b0, z0, x1, t1, z1, x0, t0, z0);
+  }
+  addTris(b, t, color);
+}
+
+/** A level band between two matching polylines at height y (a balcony floor). */
+export function band(b: Builder, a: Pt[], c: Pt[], y: number, color: number): void {
+  const t: number[] = [];
+  for (let i = 0; i < a.length - 1; i++) {
+    t.push(a[i][0], y, a[i][1], a[i + 1][0], y, a[i + 1][1], c[i + 1][0], y, c[i + 1][1]);
+    t.push(a[i][0], y, a[i][1], c[i + 1][0], y, c[i + 1][1], c[i][0], y, c[i][1]);
+  }
+  addTris(b, t, color);
+}
+
+/** A horseshoe in plan: straight along the sides from z0, round the back about a centre at zc. */
+export function horseshoe(ax: number, az: number, z0: number, zc: number, segs = 10): Pt[] {
+  const pts: Pt[] = [[ax, z0]];
+  for (let i = 0; i <= segs; i++) {
+    const t = (i / segs) * Math.PI;
+    pts.push([ax * Math.cos(t), zc + az * Math.sin(t)]);
+  }
+  pts.push([-ax, z0]);
+  return pts;
+}
+
+/** A row of bulbs from p0 to p1: small bright boxes, one piece. */
+export function bulbs(b: Builder, p0: Vec3, p1: Vec3, n: number, size = 0.12): void {
+  const t: number[] = [];
+  const h = size / 2;
+  for (let i = 0; i < n; i++) {
+    const k = n === 1 ? 0.5 : i / (n - 1);
+    const x = p0[0] + (p1[0] - p0[0]) * k;
+    const y = p0[1] + (p1[1] - p0[1]) * k;
+    const z = p0[2] + (p1[2] - p0[2]) * k;
+    // an octahedron: eight triangles
+    const v: Vec3[] = [[x + h, y, z], [x - h, y, z], [x, y + h, z], [x, y - h, z], [x, y, z + h], [x, y, z - h]];
+    for (const [a, c, d] of [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]]) t.push(...v[a], ...v[c], ...v[d]);
+  }
+  addTris(b, t, P.windowLit, { jitter: false });
+}
+
+/** A rickshaw parked with its shafts toward local +Z. */
+export function rickshaw(b: Builder, at: Vec3, rotY: number, hood: number = P.lacquerBlack): void {
+  b.group({ at, rotY }, () => {
+    b.sym((s) => b.log(0.55, 0.06, P.lacquerBlack, { at: [s * 0.55, 0, 0], segs: 10 }));
+    b.box(0.9, 0.12, 0.7, P.lacquerBlack, { at: [0, 0.6, 0] });
+    b.box(0.9, 0.5, 0.12, P.lacquerBlack, { at: [0, 0.72, -0.35] });
+    b.box(0.95, 0.06, 0.8, hood, { at: [0, 1.5, -0.15] });
+    b.sym((s) => b.beam([s * 0.4, 0.62, 0.3], [s * 0.4, 0.1, 2.0], 0.05, 0.05, P.tungOilWood));
+  });
+}

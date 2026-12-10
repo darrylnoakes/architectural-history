@@ -40,7 +40,7 @@ export const peoplesCommittee: BuildingDef = {
   style: 'Early People’s Republic (Soviet-influenced)',
   date: '1955',
   summary:
-    'After 1949 the county was governed by a People’s Committee, and in the first years its offices went wherever there was room, often in the old ones. When it built for itself, it built like this: three storeys of brick rendered grey, strictly symmetrical, the middle bays brought forward round the entrance and carried up above the parapet to hold a red star. ' +
+    'After 1949 the county was governed by a People’s Government, from 1955 by a People’s Committee, and in the first years its offices went wherever there was room, often in the old ones. When it built for itself, it built like this: three storeys of brick rendered grey, strictly symmetrical, the middle bays brought forward round the entrance and carried up above the parapet to hold a red star. ' +
     'The windows are tall, the ornament is a cornice and a few bands, and the roof is flat. In 1955 the “big roof” of the revival manner was attacked in the press as a waste of the people’s money, and offices of the following years went without one. ' +
     'In front, a forecourt with a flagpole, a gate with the committee’s name board, and the bicycles of the staff.',
   materials: ['brick', 'grey cement render', 'reinforced concrete floors and canopy', 'timber windows', 'terrazzo steps'],

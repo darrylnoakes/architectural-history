@@ -1,6 +1,10 @@
 import type { Lineage } from '@ah/kit';
 import { renewedBy } from '../../ends';
 import { canalWharf } from './01-canal-wharf';
+import { customsBarrier } from './02-customs-barrier';
+import { launchWharf } from './03-launch-wharf';
+import { railwayStation } from './04-railway-station';
+import { rebuiltStation } from './05-rebuilt-station';
 
 const lineage: Lineage = {
   id: 'station',
@@ -10,6 +14,12 @@ const lineage: Lineage = {
   plotSize: [40, 24],
   stages: [
     { from: 610, end: renewedBy(1100), def: canalWharf },
+    { from: 1429, def: customsBarrier },
+    { from: 1896, def: launchWharf },
+    // stands alone, 46 x 26, north of the moat (tracks along the back, see 04-railway-station.ts)
+    { from: 1906, builtUntil: 1912, def: railwayStation },
+    // stands alone on the same ground as the station of 1906
+    { from: 1976, builtUntil: 1985, def: rebuiltStation },
   ],
 };
 

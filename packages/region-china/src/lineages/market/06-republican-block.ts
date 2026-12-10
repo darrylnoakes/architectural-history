@@ -27,7 +27,7 @@ export const republicanBlock: BuildingDef = {
   materials: ['brick', 'reinforced concrete', 'cement render', 'steel windows', 'plate glass'],
   lookFor: [
     { label: 'Parapet and pediment', note: 'A Western parapet hides the flat roof; the pediment over the middle carries the year of building.', at: [0, 13.2, ZF + 0.3] },
-    { label: 'Steel windows', note: 'Tall windows of rolled-steel sections and glass, made in Shanghai, replace lattice and paper.', at: [-8.4, 7.0, ZF + 0.1] },
+    { label: 'Steel windows', note: 'Tall windows of rolled-steel sections and glass replace lattice and paper.', at: [-8.4, 7.0, ZF + 0.1] },
     { label: 'Glazed shopfront', note: 'Plate-glass display windows either side of a recessed door, closed at night with folding boards.', at: [0, 1.8, ZF + 0.1] },
     { label: 'Signboards', note: 'Long boards with the shop’s name in large characters hung on the front and out over the pavement; here abstract strokes stand for them.', at: [4.2, 7.5, ZF + 0.6] },
     { label: 'Widened street', note: 'A concrete pavement and an electric street lamp on the street widened for rickshaws and buses.', at: [11.2, 4.8, ZF + 1.9] },

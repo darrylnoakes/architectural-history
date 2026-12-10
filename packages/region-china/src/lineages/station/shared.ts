@@ -400,7 +400,7 @@ export function rickshaw(b: Builder, at: Vec3, rotY: number): void {
 }
 
 /** A bicycle standing on its stand, along local X. */
-export function bicycle(b: Builder, at: Vec3, rotY: number, color = P.black): void {
+export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
   b.group({ at, rotY }, () => {
     for (const x of [-0.5, 0.5]) b.cyl(0.34, 0.04, color, { at: [x, 0.34, 0], rot: [Math.PI / 2, 0, 0], segs: 8 });
     b.beam([-0.5, 0.36, 0], [0.1, 0.85, 0], 0.04, 0.04, color);
@@ -411,7 +411,7 @@ export function bicycle(b: Builder, at: Vec3, rotY: number, color = P.black): vo
 }
 
 /** A row of bicycles parked side by side along X, as one cheap piece of frames and wheels. */
-export function bicycleRow(b: Builder, x0: number, x1: number, z: number, color = P.black): void {
+export function bicycleRow(b: Builder, x0: number, x1: number, z: number, color: number = P.black): void {
   const list: [number, number, number, number, number, number][] = [];
   for (let x = x0; x <= x1; x += 0.6) {
     list.push([x, 0, z - 0.5, 0.05, 0.68, 0.06], [x, 0, z + 0.5, 0.05, 0.68, 0.06], [x, 0.4, z, 0.05, 0.4, 1.0], [x, 0.85, z + 0.35, 0.45, 0.05, 0.05]);

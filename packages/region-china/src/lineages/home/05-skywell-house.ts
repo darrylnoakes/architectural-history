@@ -1,5 +1,7 @@
 import { P, bays, spread, tint, type BuildingDef } from '@ah/kit';
-import { hebu, jar, laneSide, pave, wideHouse } from './shared';
+import { flatLattice, hebu, jar, laneSide, pave, wideHouse } from './shared';
+
+type R = [number, number, number, number];
 
 const FRONT = 15.0; // the street wall
 const HF = 12.6; // the front hall: front and back
@@ -19,7 +21,7 @@ export const skywellHouse: BuildingDef = {
     'The walls are now of grey brick washed white, the gables flush, the roofs of small dark tiles, the timber oiled dark, and the windows lattice backed with paper or panes of oyster shell. Unlike the timber houses before it, a house of this kind can last: Ming houses still stand in the villages of Lake Tai.',
   materials: ['grey brick, lime-washed', 'small dark grey tiles', 'fir frame oiled dark', 'granite door frame and steps', 'paper and oyster-shell lattice'],
   modelledOn:
-    'Late Ming houses of the Dongshan peninsula on Lake Tai, such as those of Yangwan village, which include halls traditionally dated to the Ming (the Mingshan Hall among them), in their plain form. The better-known Ming houses of Huizhou, with horse-head gables and carved galleries, are a different tradition and are not the model.',
+    'Late Ming houses of the Dongshan peninsula on Lake Tai, such as those of Yangwan village, which include halls of the late Ming and early Qing (the Mingshan Hall among them), in their plain form. The better-known Ming houses of Huizhou, with horse-head gables and carved galleries, are a different tradition and are not the model.',
   influences: ['sumptuary-law'],
   lookFor: [
     { label: 'Blank street wall', note: 'Hardly a window to the street: the family lives facing inward, and its wealth is not on show.', at: [3.0, 3.0, FRONT + 0.25] },
@@ -63,13 +65,17 @@ export const skywellHouse: BuildingDef = {
     b.pillars(hx.map(X), [HF - 0.15], 0.15, colH, wood, { at: [0, 0.3, 0], baseH: 0.14, segs: 6 });
     b.box(W, 0.28, 0.24, wood, { at: [X(0), 0.3 + colH - 0.28, HF - 0.15] });
     const dz = HF - 1.0;
-    for (const x of spread(6, hx[1], hx[2])) b.lattice((hx[2] - hx[1] - 0.2) / 6, 2.8, wood, { at: [X(x), 0.3, dz], facing: '+z', pattern: 'grid', cells: [3, 9], lower: 0.35 });
+    // the lattice is drawn flat (`flatLattice`): it is seen from above or across a narrow court
+    const lw = (hx[2] - hx[1] - 0.2) / 6;
+    flatLattice(b, spread(6, hx[1], hx[2]).map((x) => [X(x), 0.3, lw - 0.03, 2.8] as R), [0, 0, dz], '+z', wood, { cells: [3, 9], lower: 0.35 });
+    const hallWins: R[] = [];
     for (const k of [0, 2]) {
       const a = hx[k];
       const c = hx[k + 1];
       b.box(c - a - 0.3, 1.0, 0.1, tint(wood, -0.04), { at: [X((a + c) / 2), 0.3, dz + 0.02] });
-      for (const x of spread(2, a + 0.2, c - 0.2)) b.lattice((c - a - 0.5) / 2, 1.6, wood, { at: [X(x), 1.3, dz], facing: '+z', pattern: 'grid', cells: [3, 5] });
+      for (const x of spread(2, a + 0.2, c - 0.2)) hallWins.push([X(x), 1.3, (c - a - 0.5) / 2 - 0.03, 1.6]);
     }
+    flatLattice(b, hallWins, [0, 0, dz], '+z', wood, { cells: [3, 5] });
     b.curvedRoof(W, hd, 2.1, tile, { at: [X(0), 0.3 + colH, hc], form: 'yingshan', ...ming });
     // its back wall on the skywell: a door through the middle
     b.panel(1.3, 2.3, tint(wood, -0.08), { at: [X(0), 0.3, HB], facing: '-z', depth: 0.05 });
@@ -99,23 +105,25 @@ export const skywellHouse: BuildingDef = {
     b.pillars(hx.map(X), [RF - 0.15], 0.14, eave - 0.3, wood, { at: [0, 0.3, 0], baseH: 0.14, segs: 6 });
     b.box(W, 0.24, 0.6, wood, { at: [X(0), f1, RF - 0.3] }); // the floor beam
     b.box(W, 0.2, 0.24, wood, { at: [X(0), eave - 0.2, RF - 0.15] });
-    for (const x of spread(4, hx[1], hx[2])) b.lattice((hx[2] - hx[1] - 0.2) / 4, 2.7, wood, { at: [X(x), 0.3, rz], facing: '+z', pattern: 'grid', cells: [3, 8], lower: 0.35 });
+    const rlw = (hx[2] - hx[1] - 0.2) / 4;
+    flatLattice(b, spread(4, hx[1], hx[2]).map((x) => [X(x), 0.3, rlw - 0.03, 2.7] as R), [0, 0, rz], '+z', wood, { cells: [3, 8], lower: 0.35 });
+    const rearWins: R[] = [];
     for (const k of [0, 2]) {
       const a = hx[k];
       const c = hx[k + 1];
       b.box(c - a - 0.3, 1.0, 0.1, tint(wood, -0.04), { at: [X((a + c) / 2), 0.3, rz + 0.02] });
-      b.lattice(c - a - 0.5, 1.5, wood, { at: [X((a + c) / 2), 1.4, rz], facing: '+z', pattern: 'grid', cells: [6, 5] });
+      rearWins.push([X((a + c) / 2), 1.4, c - a - 0.5, 1.5]);
     }
+    flatLattice(b, rearWins, [0, 0, rz], '+z', wood, { cells: [6, 5] });
     // upstairs: a run of shell-paned windows over a boarded apron
     b.box(W - 0.3, 0.9, 0.1, tint(wood, 0.04), { at: [X(0), f1 + 0.24, rz + 0.02] });
     for (let k = 0; k < 3; k++) {
-      for (const x of spread(2, hx[k] + 0.15, hx[k + 1] - 0.15)) {
-        b.lattice((hx[k + 1] - hx[k] - 0.4) / 2, 1.6, wood, { at: [X(x), f1 + 1.14, rz], facing: '+z', pattern: k === 1 ? 'diamond' : 'grid', cells: [3, 6], backing: P.shellWindow });
-      }
+      const up: R[] = spread(2, hx[k] + 0.15, hx[k + 1] - 0.15).map((x) => [X(x), f1 + 1.14, (hx[k + 1] - hx[k] - 0.4) / 2 - 0.03, 1.6]);
+      flatLattice(b, up, [0, 0, rz], '+z', wood, { cells: k === 1 ? [5, 7] : [3, 6], backing: P.shellWindow });
     }
     b.curvedRoof(W, rd, 2.4, tile, { at: [X(0), eave, rc], form: 'yingshan', ...ming });
     // the back of the rear range: a small window up and down, a back door to the yard
-    b.lattice(0.9, 0.9, wood, { at: [X(-hx[3] + 1.8), 4.4, RB], facing: '-z', pattern: 'grid', cells: [3, 3] });
+    flatLattice(b, [[-X(-hx[3] + 1.8), 4.4, 0.9, 0.9]], [0, 0, RB], '-z', wood, { cells: [3, 3] }); // the wall frame's x runs west
     b.panel(1.1, 2.1, P.lacquerBlack, { at: [X(1.2), 0.3, RB], facing: '-z', depth: 0.06 });
 
     // ---- the side yard along one party wall: a narrow paved strip with a well

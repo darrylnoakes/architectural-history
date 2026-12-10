@@ -312,13 +312,12 @@ export function mulberry(b: Builder, at: Vec3, s = 1, o: { leaf?: boolean; stump
     b.cyl(0.13 * s, 0.5 * s, trunk, { at, segs: 5, rTop: 0.1 * s });
     return;
   }
-  b.cyl(0.12 * s, 1.1 * s, trunk, { at, segs: 5, rTop: 0.09 * s });
-  // the knuckled heads where the shoots are cut each year
-  b.sphere(0.17 * s, tint(trunk, -0.05), { at: [at[0], at[1] + 1.12 * s, at[2]], segs: 5 });
+  // a short trunk swelling at the top into the knuckled head where the shoots are cut each year
+  b.cyl(0.11 * s, 1.0 * s, trunk, { at, segs: 4, rTop: 0.2 * s });
   if (o.leaf ?? true) {
-    b.blob(0.95 * s, tint(P.mulberry, b.range(-0.03, 0.03)), { at: [at[0], at[1] + 1.75 * s, at[2]], stretch: [1.1, 0.85, 1.1], detail: 0 });
+    b.blob(1.0 * s, tint(P.mulberry, b.range(-0.03, 0.03)), { at: [at[0], at[1] + 1.45 * s, at[2]], stretch: [1.25, 0.62, 1.25], detail: 0 });
   } else {
-    for (const a of [0.4, 2.5, 4.4]) b.beam([at[0], at[1] + 1.1 * s, at[2]], [at[0] + Math.cos(a) * 0.5 * s, at[1] + 2.1 * s, at[2] + Math.sin(a) * 0.5 * s], 0.04, 0.04, trunk, { jitter: false });
+    for (const a of [0.4, 2.5, 4.4]) b.beam([at[0], at[1] + 1.0 * s, at[2]], [at[0] + Math.cos(a) * 0.5 * s, at[1] + 2.0 * s, at[2] + Math.sin(a) * 0.5 * s], 0.04, 0.04, trunk, { jitter: false });
   }
 }
 

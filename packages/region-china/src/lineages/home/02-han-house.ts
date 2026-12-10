@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
 import { grille, jar, laneSide, pave, vegetables } from './shared';
 
@@ -13,13 +14,24 @@ const SH = 2.7;
 
 /** A row of round end-tiles (wadang) along an eave running along X at height y, line z. */
 function endTiles(b: Builder, x0: number, x1: number, y: number, z: number, along: 'x' | 'z' = 'x'): void {
+  // each tile a flat disc of six sides (4 triangles), the whole row one piece
   const n = Math.round(Math.abs(x1 - x0) / 0.7);
-  const c = tint(P.greyTile, 0.08);
+  const r = 0.1;
+  const pos: number[] = [];
+  const pt = (p: number, a: number) => {
+    const u = p + Math.cos(a) * r;
+    const v = y + r + Math.sin(a) * r;
+    return along === 'x' ? [u, v, z] : [z, v, u];
+  };
   for (let i = 0; i <= n; i++) {
     const p = x0 + ((x1 - x0) * i) / n;
-    if (along === 'x') b.log(0.1, 0.08, c, { at: [p, y, z], axis: 'z', segs: 5, jitter: false });
-    else b.log(0.1, 0.08, c, { at: [z, y, p], segs: 5, jitter: false });
+    const h = [0, 1, 2, 3, 4, 5].map((k) => pt(p, (k * Math.PI) / 3));
+    for (const [a, c, d] of [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]]) pos.push(...h[a], ...h[c], ...h[d]);
   }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  b.add(g, tint(P.greyTile, 0.08), { jitter: false });
 }
 
 export const hanHouse: BuildingDef = {
@@ -48,7 +60,8 @@ export const hanHouse: BuildingDef = {
     const plaster = tint(P.mudPlaster, b.range(-0.02, 0.04));
     const wood = b.pick([P.oakDark, tint(P.oakDark, 0.05), tint(P.tungOilWood, -0.15)]);
     const tile = P.greyTile;
-    const han = { sag: 0, upturn: 0, overhang: 0.85, ridgeEnds: 'none' as const, ridgeColor: P.greyTileLight, ridgeH: 0.3, wall: plaster };
+    // straight slopes with no upturn: one row a slope draws them as well as four
+    const han = { sag: 0, upturn: 0, overhang: 0.85, ridgeEnds: 'none' as const, ridgeColor: P.greyTileLight, ridgeH: 0.3, wall: plaster, segs: 1 };
 
     // ---- the yard of beaten earth, and the lane in front
     pave(b, XW * 2 - T, ZF - ZB - T, tint(P.earth, 0.05), [0, 0, (ZF + ZB) / 2]);

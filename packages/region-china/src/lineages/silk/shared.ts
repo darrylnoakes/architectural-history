@@ -174,15 +174,11 @@ export function mulberryTree(b: Builder, at: Vec3, h = 2.8): void {
 /** A black roadster bicycle along local X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
   b.group({ at, rotY }, () => {
-    for (const x of [-0.52, 0.52]) b.log(0.33, 0.04, 0x1d1d1f, { at: [x, 0, -0.02], axis: 'z', segs: 8, jitter: false });
-    b.beam([-0.52, 0.33, 0], [-0.1, 0.82, 0], 0.04, 0.04, color);
-    b.beam([-0.1, 0.82, 0], [0.4, 0.86, 0], 0.04, 0.04, color);
-    b.beam([0.4, 0.95, 0], [0.52, 0.33, 0], 0.04, 0.04, color);
-    b.beam([-0.52, 0.33, 0], [0.0, 0.35, 0], 0.04, 0.04, color);
-    b.beam([0.0, 0.35, 0], [-0.1, 0.82, 0], 0.04, 0.04, color);
-    b.beam([0.0, 0.35, 0], [0.4, 0.86, 0], 0.04, 0.04, color);
-    b.box(0.08, 0.04, 0.55, color, { at: [0.38, 0.97, 0] });
-    b.box(0.22, 0.05, 0.12, P.black, { at: [-0.12, 0.84, 0] });
+    for (const x of [-0.52, 0.52]) b.log(0.33, 0.04, 0x1d1d1f, { at: [x, 0, -0.02], axis: 'z', segs: 7, jitter: false });
+    b.beam([-0.52, 0.33, 0], [-0.1, 0.84, 0], 0.04, 0.04, color);
+    b.beam([-0.1, 0.84, 0], [0.45, 0.95, 0], 0.04, 0.04, color);
+    b.beam([0.45, 0.95, 0], [0.52, 0.33, 0], 0.04, 0.04, color);
+    b.beam([-0.52, 0.33, 0], [0.45, 0.88, 0], 0.04, 0.04, color);
   });
 }
 
@@ -261,10 +257,10 @@ const WALL = { x: 24.6, zb: -19.6, zf: 19.4, h: 2.4, gate: 4.2 };
  * when it is false. Stands alone on ground 50 × 40.
  */
 export function stateFactory(b: Builder, reused: boolean): void {
-  const brick = reused ? mix(P.greyBrick, P.cladWhite, 0.15) : P.greyBrick;
-  const render = reused ? P.cladWhite : P.cementRender;
-  const roof = P.concreteDark;
-  const shedWall = reused ? 0xd8d3c8 : P.cementRender;
+  const brick = reused ? tint(P.brickRed, 0.03) : P.brickRed;
+  const render = reused ? mix(P.cementRender, P.cladWhite, 0.6) : P.cementRender;
+  const roof = tint(P.greyTile, 0.08);
+  const shedWall = reused ? 0xe4ddd0 : P.greyBrick;
   const steelSash = reused ? P.castIron : tint(P.doorGreen, 0.05);
 
   // ---- the ground: an earth and cinder yard, a concrete drive from the gate
@@ -319,11 +315,11 @@ export function stateFactory(b: Builder, reused: boolean): void {
   for (let f = 0; f < o.n; f++) {
     const y = f * o.fl + 1.0;
     for (const dx of ox) {
-      b.window(1.4, 1.8, { at: [o.x + dx, y, of], facing: '+z', frame: steelSash, bars: [2, 3] });
-      b.window(1.4, 1.8, { at: [o.x + dx, y, o.z - o.D / 2], facing: '-z', frame: steelSash, bars: [2, 3] });
+      b.window(1.4, 1.8, { at: [o.x + dx, y, of], facing: '+z', frame: steelSash, bars: [2, 2] });
+      b.window(1.4, 1.8, { at: [o.x + dx, y, o.z - o.D / 2], facing: '-z', frame: steelSash });
     }
-    if (f > 0) b.window(1.2, 1.8, { at: [o.x, y, of + 0.4], facing: '+z', frame: steelSash, bars: [2, 3] });
-    for (const dz of [-2.2, 2.2]) b.window(1.4, 1.8, { at: [o.x + o.W / 2, y, o.z + dz], facing: '+x', frame: steelSash, bars: [2, 3] });
+    if (f > 0) b.window(1.2, 1.8, { at: [o.x, y, of + 0.4], facing: '+z', frame: steelSash, bars: [2, 2] });
+    for (const dz of [-2.2, 2.2]) b.window(1.4, 1.8, { at: [o.x + o.W / 2, y, o.z + dz], facing: '+x', frame: steelSash });
   }
   plaque(b, 2.8, 0.55, P.sloganRed, P.gold, { at: [o.x, oh - 0.8, of + 0.4], facing: '+z', n: 5 });
 
@@ -349,16 +345,16 @@ export function stateFactory(b: Builder, reused: boolean): void {
     b.beam([sxc, S.H + S.t + 0.06, zn - 0.1], [sxc, S.H + 0.06, zn + step + 0.05], sw + 0.3, 0.14, roof);
     // the north light: a band of steel-framed glazing in each upright face
     b.box(sw - 0.8, S.t - 0.35, 0.06, P.glass, { at: [sxc, S.H + 0.1, zn - 0.04], mat: 'glass' });
-    for (const x of linspace(12, S.x0 + 0.4, S.x1 - 0.4)) b.box(0.08, S.t - 0.3, 0.1, steelSash, { at: [x, S.H + 0.1, zn - 0.06], jitter: false });
+    for (const x of linspace(8, S.x0 + 0.4, S.x1 - 0.4)) b.box(0.08, S.t - 0.3, 0.1, steelSash, { at: [x, S.H + 0.1, zn - 0.06], jitter: false });
     b.box(sw - 0.6, 0.18, 0.4, steelSash, { at: [sxc, S.H + S.t - 0.22, zn - 0.1], jitter: false });
   }
   // windows along the front of the sheds and doors to the yard
   for (const x of linspace(9, S.x0 + 2.5, S.x1 - 2.5)) {
     if (Math.abs(x) < 1) continue;
-    b.window(2.6, 2.2, { at: [x, 1.4, S.z1], facing: '+z', frame: steelSash, bars: [4, 3] });
+    b.window(2.6, 2.2, { at: [x, 1.4, S.z1], facing: '+z', frame: steelSash, bars: [3, 2] });
   }
   b.panel(3.4, 3.4, tint(steelSash, -0.05), { at: [0, 0, S.z1], facing: '+z' });
-  for (const z of linspace(3, S.z0 + 2.5, S.z1 - 2.5)) b.sym((s) => b.window(2.4, 2.2, { at: [s * (sw / 2) + sxc, 1.4, z], facing: s > 0 ? '+x' : '-x', frame: steelSash, bars: [4, 3] }));
+  for (const z of linspace(3, S.z0 + 2.5, S.z1 - 2.5)) b.sym((s) => b.window(2.4, 2.2, { at: [s * (sw / 2) + sxc, 1.4, z], facing: s > 0 ? '+x' : '-x', frame: steelSash, bars: [3, 2] }));
 
   // ---- the water tower: a concrete shaft and a round tank
   const t = TOWER;
@@ -371,7 +367,10 @@ export function stateFactory(b: Builder, reused: boolean): void {
 
   // ---- the bicycle shed along the inside of the front wall, east of the gate
   const bz = WALL.zf - 1.6;
-  for (const x of linspace(5, 7.5, 22.5)) b.box(0.12, 2.3, 0.12, P.castIron, { at: [x, 0, bz - 1.1] });
+  for (const x of linspace(5, 7.5, 22.5)) {
+    b.box(0.12, 2.3, 0.12, P.castIron, { at: [x, 0, bz - 1.1] });
+    b.box(0.1, 2.05, 0.1, P.castIron, { at: [x, 0, bz + 1.0] });
+  }
   b.beam([15, 2.45, bz - 1.5], [15, 2.1, bz + 1.3], 15.8, 0.06, reused ? tint(P.steelRoofBlue, 0.1) : P.concreteWhite);
 
   // ---- plane trees along the drive
@@ -388,7 +387,7 @@ export function stateFactory(b: Builder, reused: boolean): void {
     b.box(26, 1.3, 0.12, P.white, { at: [0, S.H - 1.5, S.z1 + 0.06] });
     strokes(b, 24, 1.0, P.sloganRed, { at: [0, S.H - 1.35, S.z1 + 0.13], n: 12 });
     // black bicycles in the shed
-    for (const x of linspace(12, 8.2, 21.8)) bicycle(b, [x, 0, bz - 0.2], Math.PI / 2 + 0.05 * Math.sin(x * 7), P.black);
+    for (const x of linspace(10, 8.2, 21.8)) bicycle(b, [x, 0, bz - 0.2], Math.PI / 2 + 0.05 * Math.sin(x * 7), P.black);
     // a blackboard of notices by the office
     b.box(2.6, 1.6, 0.1, P.black, { at: [o.x + 6, 0.8, of + 1.8] });
     b.sym((s) => b.box(0.08, 0.8, 0.08, P.castIron, { at: [o.x + 6 + s * 1.2, 0, of + 1.8] }));

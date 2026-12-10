@@ -81,9 +81,9 @@ export const mingYamen: BuildingDef = {
   style: 'Ming',
   date: 'c. 1400',
   summary:
-    'The Ming built every county and prefectural office to one plan, from Jiangnan to the frontier: a screen wall across the street, a gate between splayed walls, a ceremonial gate, a long court with the six offices of the clerks down its sides, the great hall where the magistrate heard cases and the second hall behind it, and at the back the house where he lived with his family. ' +
-    'The gaol stood in the south-west corner. Gates and halls carry hip-and-gable roofs, which marked them as offices of the state; the colours are sober, and the wealth of the empire is not in show but in the order of the courts. ' +
-    'No yamen survives in Jiangnan; this follows the standard plan and the county yamen at Neixiang in Henan, first built in 1304 and mostly rebuilt in the 1890s.',
+    'The Ming built county and prefectural offices to much the same plan, from Jiangnan to the frontier: a screen wall across the street, a gate between splayed walls, a ceremonial gate, a long court with the six offices of the clerks down its sides, the great hall where the magistrate heard cases and the second hall behind it, and at the back the house where he lived with his family. ' +
+    'The gaol stood in the south-west corner. The colours are sober, and the wealth of the empire is not in show but in the order of the courts. ' +
+    'Little survives of the yamen of Jiangnan; this follows the standard plan and the county yamen at Neixiang in Henan, first built in 1304 and mostly rebuilt in the 1890s.',
   materials: ['China fir, lacquered dark', 'whitewashed brick', 'grey brick', 'grey tile', 'granite', 'paper panes'],
   lookFor: [
     { label: 'Screen wall (zhaobi)', note: 'A blank wall across the street in front of the gate, which kept the gaze and the bad influences of the street off the office.', at: [5, 3.6, 29.5] },
@@ -93,7 +93,7 @@ export const mingYamen: BuildingDef = {
     { label: 'Gaol', note: 'Behind its own high wall in the south-west corner, where by custom the prison of every yamen stood.', at: [-17, 5.8, 21.6] },
   ],
   modelledOn:
-    'The standard Ming plan of a county yamen. No yamen survives in Jiangnan; the best-preserved county yamen is at Neixiang, Henan (first built 1304, the present buildings mostly of the 1890s), and the prefectural office at Huozhou, Shanxi, keeps buildings of the Yuan, Ming and Qing. The roofs and walls here are those of Jiangnan',
+    'The standard Ming plan of a county yamen. Little survives of the yamen of Jiangnan; the best-preserved county yamen is at Neixiang, Henan (first built 1304, the present buildings mostly of the 1890s), and the prefectural office at Huozhou, Shanxi, keeps buildings of the Yuan, Ming and Qing. The roofs and walls here are those of Jiangnan',
   build(b) {
     const timber = b.pick([P.lacquerBrown, tint(P.lacquerBrown, -0.03)]);
     const plaster = P.whitewash;

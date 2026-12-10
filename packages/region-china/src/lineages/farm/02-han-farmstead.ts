@@ -17,7 +17,7 @@ const GATE_X = -6;
 const GATE_W = 2.6;
 
 const HXc = -6; // the house
-const HZc = 0.6;
+const HZc = 1.1;
 const HW = 10.2;
 const HD = 5.0;
 const PLINTH = 0.35;
@@ -73,7 +73,7 @@ export const hanFarmstead: BuildingDef = {
     { label: 'Round end-tiles (wadang)', note: 'Each row of tiles ends at the eave in a round disc, often stamped with a motif or a lucky phrase.', at: [HXc + 2, PLINTH + EAVE - 0.4, HZc + HD / 2 + 0.95] },
     { label: 'Raised granary', note: 'Grain is kept off the ground on posts, under a tiled roof, with small vents high up: the commonest of all Han tomb models.', at: [-12.3, 2.6, 9.9] },
     { label: 'Pigsty and privy', note: 'The privy is a little hut on posts over the corner of the sty; the pigs ate the waste and their dung manured the fields.', at: [2.3, 2.6, 8.4] },
-    { label: 'Well-head with pulley', note: 'A frame over the well carries a pulley for the rope and bucket, under its own little roof.', at: [-2.4, 2.3, 4.8] },
+    { label: 'Well-head with pulley', note: 'A frame over the well carries a pulley for the rope and bucket, under its own little roof.', at: [-2.4, 2.3, 6.0] },
   ],
   build(b) {
     const earth = tint(P.rammedEarth, b.range(-0.03, 0.03));
@@ -153,7 +153,7 @@ export const hanFarmstead: BuildingDef = {
 
     // ---- the well-head: a curb, a frame with a pulley, a little tiled roof
     const wx = -2.4;
-    const wz = 4.6;
+    const wz = 5.8;
     b.cyl(0.6, 0.6, tint(P.greyBrick, 0.04), { at: [wx, 0, wz], segs: 10 });
     b.cyl(0.45, 0.02, P.windowDark, { at: [wx, 0.6, wz], segs: 10, glow: false });
     b.sym((s) => b.box(0.14, 2.1, 0.14, timber, { at: [wx + s * 0.72, 0, wz] }));

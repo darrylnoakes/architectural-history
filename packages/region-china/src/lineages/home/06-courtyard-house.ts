@@ -34,7 +34,7 @@ export const courtyardHouse: BuildingDef = {
   revisions: [
     {
       year: COURTYARD_REVISION,
-      note: 'After 1949 the house was taken over and let room by room, and by the mid-1950s many families lived in what had been one family’s house: a "big mixed courtyard" (dazayuan). They built lean-to kitchens of brick and asbestos-cement sheet in the skywells, cooked on coal stoves, dried their washing on bamboo poles across the courts and kept their bicycles in the gate-room.',
+      note: 'After 1949, and above all once private rented housing was put under state management from 1956, the house was let room by room, and in the following years many families lived in what had been one family’s house: a "big mixed courtyard" (dazayuan). They built lean-to kitchens of brick and asbestos-cement sheet in the skywells, cooked on coal stoves, dried their washing on bamboo poles across the courts and kept their bicycles in the gate-room.',
     },
   ],
   lookFor: [

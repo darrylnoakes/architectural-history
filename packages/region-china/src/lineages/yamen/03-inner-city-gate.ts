@@ -26,8 +26,8 @@ export const innerCityGate: BuildingDef = {
   materials: ['rammed earth faced with grey brick', 'timber painted red-brown', 'lime plaster', 'grey tile'],
   lookFor: [
     { label: 'Gate tower', note: 'A five-bay hall raised on the wall over the gate, from which officials could watch the road and be seen.', at: [7, WALL_H + 4.5, WZ + 4.3] },
-    { label: 'Bracket sets (dougong)', note: 'Tang brackets are large and few: three tiers of arms on each column and one set between, nearly half as tall as the columns.', at: [2.0, 12.1, WZ + 4.9] },
-    { label: 'Gate passage', note: 'A square-headed passage framed in timber: the brick arch only replaced it from about the Song and Yuan.', at: [0, 5.4, WZ + GD + 0.2] },
+    { label: 'Bracket sets (dougong)', note: 'Tang brackets are large and few: several tiers of arms on each column and one set between, nearly half as tall as the columns.', at: [2.0, 12.1, WZ + 4.9] },
+    { label: 'Gate passage', note: 'A passage framed in timber posts with raking struts at its head: the brick arch only replaced it from about the Song and Yuan.', at: [0, 5.4, WZ + GD + 0.2] },
     { label: 'Owl-tail ridge ends (chiwei)', note: 'Tall curved ornaments close each end of the main ridge.', at: [-7.6, 15.6, WZ] },
     { label: 'Straight-barred windows', note: 'Windows of plain upright bars (zhiling chuang), the usual Tang window.', at: [-9.3, 2.6, HZ + 6.3] },
   ],

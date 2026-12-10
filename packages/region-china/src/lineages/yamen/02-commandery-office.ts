@@ -44,7 +44,7 @@ export const commanderyOffice: BuildingDef = {
   style: 'Qin and Han',
   date: 'c. 100 BC',
   summary:
-    'After the Qin conquest of 221 BC the old Wu capital became the seat of Kuaiji commandery, and later of Wu commandery, governed by officials sent out from the capital. ' +
+    'After the Qin conquest of 222 BC the old Wu capital became the seat of Kuaiji commandery, and later of Wu commandery, governed by officials sent out from the capital. ' +
     'Their office is reconstructed here from Han tomb reliefs, paintings and pottery models, since no Han building stands: a walled compound entered between a pair of gate towers (que), a hall raised on an earth platform, long side ranges for the clerks. ' +
     'Roofs are now of grey fired tile, but still straight from ridge to eave, with round tile-ends along the eaves; timber is painted red against white plaster.',
   materials: ['rammed earth', 'timber painted red', 'lime plaster', 'grey fired tile with round end-tiles'],

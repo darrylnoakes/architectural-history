@@ -16,8 +16,8 @@ export const wardHouse: BuildingDef = {
   style: 'Tang',
   date: 'c. 700',
   summary:
-    'The Tang city is divided into walled wards (fang) whose gates shut at the evening drum, and this house stands inside one, its back against the ward’s own earth wall. ' +
-    'By the Tang building rules a commoner’s hall may have three bays and four purlins, and his gate-room one bay: so a low three-bay hall faces south across a yard behind a one-bay gate. ' +
+    'The Tang city is divided into walled wards (fang) whose gates, by the rules, shut at the evening drum, and this house stands inside one, its back against the ward’s own earth wall. ' +
+    'By the Tang building rules a commoner’s hall may be three bays wide and four rafter spans (jia) deep, and his gate-room one bay: so a low three-bay hall faces south across a yard behind a one-bay gate. ' +
     'Red-brown columns and beams stand against white plaster, the windows are of plain upright bars, and a low tiled roof with deep eaves has the first slight lift at its corners; brackets were not for commoners. ' +
     'Nothing of the kind survives in Jiangnan: the house follows the Dunhuang murals, the Tang regulations and the excavated wards of Chang’an.',
   materials: ['timber frame painted red-brown', 'white lime plaster on earth and brick', 'grey tile', 'rammed earth (the ward wall)'],

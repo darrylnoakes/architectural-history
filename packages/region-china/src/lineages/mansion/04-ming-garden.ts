@@ -118,7 +118,7 @@ export const mingGarden1530: BuildingDef = {
   revisions: [
     {
       year: 1952,
-      note: 'After 1949 the garden passed to the city. It was repaired and opened to the public as a park in 1952, as most of the Suzhou gardens were in the 1950s; a ticket window was cut beside the gate and a name board hung over it.',
+      note: 'After 1949 the garden passed to the city. It was repaired and opened to the public as a park in 1952, as many of the Suzhou gardens were in the 1950s; a ticket window was cut beside the gate and a name board hung over it.',
     },
     {
       year: 1997,

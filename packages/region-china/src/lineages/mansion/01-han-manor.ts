@@ -42,7 +42,7 @@ function watchtower(b: Builder, x: number, z: number): void {
   b.sym((s) => b.window(1.4, 1.1, { at: [x + s * 1.7, 9.4, z], facing: s > 0 ? '+x' : '-x', frame: timber, glass: P.windowDark, bars: [5, 1], border: 0.08 }));
   b.window(1.4, 1.1, { at: [x, 9.4, z + 1.7], facing: '+z', frame: timber, glass: P.windowDark, bars: [5, 1], border: 0.08 });
   b.bracketBand(3.4, 3.4, timber, { at: [x, 10.85, z], tiers: 1, size: 0.28, spacing: 1.7, height: 0.4 });
-  b.curvedRoof(3.4, 3.4, 1.8, P.greyTile, { at: [x, 11.2, z], form: 'xuanshan', overhang: 1.3, verge: 0.8, sag: 0, upturn: 0, ridgeEnds: 'none', segs: 1 });
+  b.curvedRoof(3.4, 3.4, 1.8, P.greyTile, { at: [x, 11.2, z], form: 'pyramid', sides: 4, overhang: 1.3, sag: 0, upturn: 0, finial: 0, segs: 1 });
   b.collider(5.4, 5.4, { at: [x, 0, z] });
 }
 
@@ -71,7 +71,7 @@ export const hanManor: BuildingDef = {
     'Glazed and painted pottery models of manors, courtyard houses and watchtowers from Eastern Han tombs, mostly in Henan and around Guangzhou. No Han manor survives above ground, so the plan and proportions are a reading of the models',
   influences: ['rammed-earth', 'ganlan'],
   lookFor: [
-    { label: 'Watchtower', note: 'Three storeys of look-out over the wall, the proudest thing in the tomb models; the household could see trouble coming across the fields.', at: [-16.8, 11.5, 18.6] },
+    { label: 'Watchtower', note: 'Three storeys of look-out over the wall under straight four-sloped roofs, the proudest thing in the tomb models; the household could see trouble coming across the fields.', at: [-16.8, 11.5, 18.6] },
     { label: 'Bracket arms', note: 'Timber arms stacked out from the walls carry the eaves and the balcony: the bracket set in its early, simple form.', at: [-14.2, 8.0, 18.6] },
     { label: 'Straight roofs', note: 'Tiled roofs with straight slopes and no lift at the corners. The curve comes later.', at: [AX, 7.2, -3.0] },
     { label: 'Granary on stilts', note: 'Raised on posts against damp and rats, as in the models from the south.', at: [13.0, 3.2, -16.0] },

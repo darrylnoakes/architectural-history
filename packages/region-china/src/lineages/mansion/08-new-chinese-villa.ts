@@ -1,5 +1,5 @@
 import { P, car, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { bamboo, broadTree, peak, pine, pond, type Pt } from './shared';
+import { bamboo, broadTree, pine, pond, rock, type Pt } from './shared';
 
 const HALF = 15; // the villa's own plot, 30 × 30
 const ALU = P.aluminium;
@@ -83,13 +83,13 @@ export const newChineseVilla: BuildingDef = {
     'After 2000 the rich move again, to gated estates of villas by the lakes on the edge of town, and many want them to look Chinese. The answer is the "new Chinese style": white walls and grey roofs of a very low pitch with thin eaves, as in the old town, but with glass to the floor and screens of grey aluminium cut in the patterns of old lattice. ' +
     'The garden is walled, as gardens always were here, with a long pond and a single rock: the scholar’s garden pared down to a sign.',
   materials: ['concrete frame', 'white render', 'grey aluminium', 'glass', 'grey tiles', 'limestone paving'],
-  modelledOn: 'Generic: the villas of the gated estates round Suzhou and the other Jiangnan cities after about 2005. The style descends from I. M. Pei’s Suzhou Museum (2006)',
+  modelledOn: 'Generic: the villas of the gated estates round Suzhou and the other Jiangnan cities after about 2005. The style owes much to I. M. Pei’s Suzhou Museum (2006)',
   influences: ['new-chinese-style'],
   lookFor: [
     { label: 'Aluminium lattice screens', note: 'Screens of grey aluminium in front of the glass, the old lattice window made in metal.', at: [4.1, 5.6, -4.0] },
     { label: 'Low grey roofs', note: 'Roofs of a very low pitch with thin projecting eaves, a sketch of the old grey tiled roof.', at: [1.5, 8.0, -8.6] },
     { label: 'Glass to the floor', note: 'The ground floor opens on the garden through glass from floor to ceiling.', at: [3.5, 1.8, -4.3] },
-    { label: 'Pond and a single rock', note: 'One upright rock beside a long pond with a crisp stone edge: all that is left of the rock mountain.', at: [-5.4, 1.6, 3.6] },
+    { label: 'Pond and a single rock', note: 'One upright rock beside a long pond with a crisp stone edge: all that is left of the rock mountain.', at: [-5.4, 1.1, 3.6] },
   ],
   build(b) {
     house(b);
@@ -125,7 +125,10 @@ export const newChineseVilla: BuildingDef = {
       b.box(alongX ? x1 - x0 + 0.5 : 0.5, 0.12, alongX ? 0.5 : z1 - z0 + 0.5, P.qingLimestone, { at: [(x0 + x1) / 2, 0, (z0 + z1) / 2] });
     }
     b.box(4.0, 0.04, 4.0, P.gravel, { at: [-6.6, 0, 3.6] });
-    peak(b, -5.4, 3.6, 2.8, 2010);
+    // a single Lake Tai rock, broad and pitted, laid low on the gravel
+    rock(b, [-5.4, 0.45, 3.6], 0.95, [1.6, 0.75, 1.05], 0.3);
+    rock(b, [-5.0, 1.05, 3.4], 0.62, [1.25, 1.2, 0.85], 1.4, tint(P.taihuStone, 0.04));
+    rock(b, [-6.1, 0.3, 4.1], 0.5, [1.5, 0.6, 1.1], 2.2, tint(P.taihuStone, -0.03));
     slabs(b);
     broadTree(b, 9.6, 0, 3.4, 5.4, P.leafAutumn);
     pine(b, -12.2, 0, 8.6, 5.0, 2011);

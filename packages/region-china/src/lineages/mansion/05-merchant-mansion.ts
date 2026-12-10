@@ -30,7 +30,7 @@ export function merchantRear(b: Builder): void {
     colH: 6.8,
     upper: 3.6,
     skirt: true,
-    roof: { rise: 2.6, overhang: 0.8, sag: 0.42, upturn: 0.2 },
+    roof: { rise: 2.6, overhang: 0.8, sag: 0.42, upturn: 0.2, segs: 2 },
     front: 'mixed',
     back: 'windows',
     leaves: [2, 2],
@@ -46,7 +46,7 @@ export function merchantRear(b: Builder): void {
     colH: 6.4,
     upper: 3.4,
     upperFront: 'balcony',
-    roof: { rise: 2.1, overhang: 0.6, sag: 0.4 },
+    roof: { rise: 2.1, overhang: 0.6, sag: 0.4, segs: 2 },
     front: 'mixed',
     back: 'blank',
     leaves: [2, 2],
@@ -82,7 +82,7 @@ export const merchantMansion: BuildingDef = {
     'The front of the old garden is built over with a stage for family performances of opera and a hall to watch from; the pond, the rock mountain and the walks are kept as a side garden.',
   materials: ['whitewashed brick', 'carved grey brick', 'China fir, lacquered', 'grey clay tiles', 'granite', 'Lake Tai limestone'],
   modelledOn:
-    'The house of the Master of the Nets Garden (Wangshi Yuan), Suzhou, rebuilt by the retired official Song Zongyuan from about 1770: halls on one axis, each facing a carved brick gate-tower, with the garden to the west. Much reduced; the stage, the galleries of the rear court and the garden here are generic',
+    'The house of the Master of the Nets Garden (Wangshi Yuan), Suzhou, rebuilt by the retired official Song Zongyuan from about 1765: halls on one axis, each facing a carved brick gate-tower, with the garden to the west. Much reduced; the stage, the galleries of the rear court and the garden here are generic',
   influences: ['scholar-garden'],
   lookFor: [
     { label: 'Carved brick gate-tower (menlou)', note: 'A gateway faced with brick carved into mouldings, panels, brackets and a little tiled roof, turned to face the hall behind it so that only the household and its guests saw it.', at: [11.2, 4.4, 9.2] },

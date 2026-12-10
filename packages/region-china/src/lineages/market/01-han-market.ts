@@ -40,7 +40,7 @@ export const hanMarket: BuildingDef = {
     'Under the Han a town did its buying and selling in an official market (shi): a square enclosed by a high earth wall, with gates that were opened and shut at fixed hours, and streets inside lined with rows of stalls (lie) grouped by trade. ' +
     'In the middle stood the market tower, from which the market officials kept order, checked prices and collected tax; a drum on its upper floor opened and closed the market and a flag flew over it. ' +
     'The roofs are of grey fired tile, straight from ridge to eave: the curved roof is still centuries away. ' +
-    'The model follows stamped tomb bricks from Sichuan (Xindu and Guanghan) that show such markets; nothing of the kind has been found in Jiangnan, but a commandery seat here would have had one.',
+    'The model follows stamped tomb bricks from Sichuan (from Xindu and Pengxian, among others) that show such markets; nothing of the kind has been found in Jiangnan, but a commandery seat here would have had one.',
   materials: ['rammed earth', 'grey fired roof tile', 'timber posts', 'trestle counters'],
   lookFor: [
     { label: 'Market tower', note: 'The two-storey tower at the crossing of the market streets, where the officials sat; tomb bricks show it with a drum in the upper storey.', at: [0, 7.2, 1.6] },
@@ -50,7 +50,7 @@ export const hanMarket: BuildingDef = {
     { label: 'Straight roofs', note: 'Han roofs run straight from ridge to eave, with no sag and no lifted corners.', at: [7.5, 3.0, -6.8] },
   ],
   modelledOn:
-    'Eastern Han stamped tomb bricks showing markets, from Xindu and Guanghan, Sichuan (Sichuan Museum): the walls, gates, stall rows and central tower are taken from them; the plan and size here are generic',
+    'Eastern Han stamped tomb bricks showing markets, from Xindu and Pengxian, Sichuan (Sichuan Museum, Xindu Museum): the walls, gates, stall rows and central tower are taken from them; the plan and size here are generic',
   influences: ['rammed-earth'],
   build(b) {
     const earth = tint(P.rammedEarth, 0.05);

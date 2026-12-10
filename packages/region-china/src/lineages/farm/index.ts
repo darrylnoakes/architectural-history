@@ -1,7 +1,10 @@
 import type { Lineage } from '@ah/kit';
-import { renewedBy } from '../../ends';
+import { renewedBy, taipingWar } from '../../ends';
 import { pileFarm } from './01-pile-farm';
 import { hanFarmstead } from './02-han-farmstead';
+import { polderFarm } from './03-polder-farm';
+import { mulberryFarm } from './04-mulberry-farm';
+import { resettledFarm } from './05-resettled-farm';
 
 const lineage: Lineage = {
   id: 'farm',
@@ -12,6 +15,9 @@ const lineage: Lineage = {
   stages: [
     { from: -600, end: renewedBy(-100), def: pileFarm },
     { from: 100, end: renewedBy(850), def: hanFarmstead },
+    { from: 880, end: renewedBy(1550), def: polderFarm },
+    { from: 1550, end: taipingWar, def: mulberryFarm },
+    { from: 1866, def: resettledFarm },
   ],
 };
 

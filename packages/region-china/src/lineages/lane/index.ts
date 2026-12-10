@@ -4,6 +4,8 @@ import { rentalRow } from './01-rental-row';
 import { weaversRow } from './02-weavers-row';
 import { shikumenLane } from './03-shikumen-lane';
 import { strawHuts } from './04-straw-huts';
+import { workersVillage } from './05-workers-village';
+import { workUnitBlock } from './06-work-unit-block';
 
 const lineage: Lineage = {
   id: 'lane',
@@ -25,6 +27,10 @@ const lineage: Lineage = {
       },
       def: strawHuts,
     },
+    // stands alone: 44 x 24 m on new ground north or west of the old town
+    { from: 1953, builtUntil: 1960, def: workersVillage },
+    // stands alone: 44 x 14 m inside a factory compound north or west of the old town
+    { from: 1975, builtUntil: 1988, def: workUnitBlock },
   ],
 };
 

@@ -21,9 +21,9 @@ export const revivalOffice: BuildingDef = {
   style: 'Chinese Renaissance (Nationalist)',
   date: '1930',
   summary:
-    'The Nationalist government, in power from 1927, wanted its offices to look modern and Chinese at once. County and city governments pulled down the old yamen and built in reinforced concrete under a tiled hip-and-gable roof: the frame, the steel windows and the plan are those of any office of the day, the roof, the red columns and the painted brackets are a quotation of the palace. ' +
+    'The Nationalist government, in power from 1927, wanted its offices to look modern and Chinese at once. Some city and county governments replaced the old yamen with offices in reinforced concrete under a tiled hip-and-gable roof: the frame, the steel windows and the plan are those of any office of the day, the roof, the red columns and the painted brackets are a quotation of the palace. ' +
     'Here a portico on red concrete columns marks the entrance, a flagpole stands in a forecourt behind iron railings, and the glazed roof tiles are green. ' +
-    'The manner was set by the Shanghai civic centre and the new buildings of Nanjing; it was condemned as waste in 1955, but the buildings were kept.',
+    'The manner was set by the new ministries of Nanjing and the Shanghai civic centre; it was condemned as waste in 1955, but the buildings were kept.',
   materials: ['reinforced concrete', 'cement render', 'granite base', 'green glazed tiles', 'steel windows', 'painted concrete brackets'],
   lookFor: [
     { label: 'Concrete under a Chinese roof', note: 'A two-storey concrete office wearing the hip-and-gable roof of a palace hall, with glazed green tiles and ridge ornaments.', at: [10, TOP + 3.0, ZC + 4] },

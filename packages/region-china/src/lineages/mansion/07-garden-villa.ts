@@ -84,7 +84,7 @@ export const gardenVilla: BuildingDef = {
   influences: ['treaty-ports'],
   lookFor: [
     { label: 'Veranda on round columns', note: 'A veranda across the front carried on plain round columns, with a balcony on its flat roof.', at: [0.4, 2.4, 3.6] },
-    { label: 'Red machine tiles', note: 'Interlocking clay tiles pressed by machine, a new product of the 1920s, on a hipped roof of Western type.', at: [-2.0, 9.8, -3.5] },
+    { label: 'Red machine tiles', note: 'Interlocking clay tiles pressed by machine, made in China by the 1920s, on a hipped roof of Western type.', at: [-2.0, 9.8, -3.5] },
     { label: 'Steel windows', note: 'Thin steel frames in small panes, made in Shanghai by the 1930s.', at: [-5.8, 2.2, 3.4] },
     { label: 'Rockery', note: 'A few Lake Tai rocks heaped in a corner of the lawn: the scholar’s garden in miniature.', at: [-12.6, 1.2, 10.4] },
     { label: 'Garage', note: 'A garage for the family car, with a drive from the road.', at: [12.4, 1.6, 4.0] },

@@ -28,7 +28,7 @@ export const civicCentre: BuildingDef = {
   style: 'Contemporary civic',
   date: '2008',
   summary:
-    'In the 2000s county and city governments across China left their old offices in the town and moved to new administrative centres in the development districts, laid out on axes with a square in front. ' +
+    'In the 2000s many county and city governments across China left their old offices in the town and moved to new administrative centres in the development districts, laid out on axes with a square in front. ' +
     'This one is generic: a long block faced in pale stone over glass, a full-height glass atrium in the middle, a canopy reaching out over the entrance, and before it a paved square with the flag on the axis, fountains, lawns and rows of young trees. ' +
     'The size of such buildings drew criticism, and from 2013 the central government restricted the building of new government offices.',
   materials: ['steel and reinforced concrete frame', 'pale granite cladding', 'glass curtain wall', 'aluminium', 'granite paving'],

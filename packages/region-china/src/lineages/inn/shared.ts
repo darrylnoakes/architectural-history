@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { P, facingAngle, tint, type Builder, type Facing, type Vec3 } from '@ah/kit';
 
 /*
@@ -338,4 +339,21 @@ export function pine(b: Builder, at: Vec3, h: number): void {
     b.blob(h * 0.24, P.leafDark, { at: [0.3, h * 0.62, 0.1], stretch: [1.5, 0.45, 1.2] });
     b.blob(h * 0.19, P.leafDark, { at: [0.45, h * 0.86, 0.05], stretch: [1.4, 0.45, 1.2] });
   });
+}
+
+/**
+ * A row of thin upright bars drawn as flat strips (two triangles each), merged into one piece: the
+ * balusters of a railing, the slats of a screen. They run along local X from x0 to x1 at z, from y0
+ * up to y1, `n` of them, each `t` wide. Wrap in `b.group` to place and turn them.
+ */
+export function strips(b: Builder, x0: number, x1: number, y0: number, y1: number, z: number, n: number, t: number, color: number): void {
+  const pos: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = x0 + ((x1 - x0) * (i + 0.5)) / n;
+    pos.push(x - t / 2, y0, z, x + t / 2, y0, z, x + t / 2, y1, z, x - t / 2, y0, z, x + t / 2, y1, z, x - t / 2, y1, z);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  g.computeVertexNormals();
+  b.add(g, color, { jitter: false });
 }
