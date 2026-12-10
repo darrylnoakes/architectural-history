@@ -13,3 +13,6 @@ export const jiangnanHall: BuildingDef = {
     b.box(10, 4, 7, P.white);
   },
 };
+
+// TEMPORARY while the preview server has not seen kit-demo.ts (remove before finishing)
+export * from './kit-demo';
