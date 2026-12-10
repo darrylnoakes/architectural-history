@@ -10,6 +10,7 @@ import { ironHalles } from './07-iron-halles';
 import { grandMagasin } from './08-grand-magasin';
 import { concreteMarket1929 } from './09-concrete-market';
 import { hypermarket } from './10-hypermarket';
+import { zoneCommerciale } from './10b-zone-commerciale';
 import { marketToday } from './11-market-today';
 
 const lineage: Lineage = {
@@ -34,7 +35,10 @@ const lineage: Lineage = {
     // Paris had its great stores by the 1870s; a provincial town of the north got one in the 1890s
     { from: 1895, def: grandMagasin },
     { from: 1929, def: concreteMarket1929 },
-    { from: 1969, def: hypermarket },
+    // the second hypermarket of 1988 by the rocade falls within this
+    { from: 1969, builtUntil: 1990, def: hypermarket },
+    // on plots of its own along the rocade: the big boxes that followed the hypermarkets
+    { from: 1990, builtUntil: 2008, def: zoneCommerciale },
     { from: 2012, def: marketToday },
   ],
 };

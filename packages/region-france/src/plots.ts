@@ -112,7 +112,7 @@ export const plots: Plot[] = [
   { id: 'halles', lineage: 'halles', x: -48, z: 55, rotY: S, seed: 21, hero: true, keep: 'timber-halle' },
   { id: 'halle-au-ble', lineage: 'halles', x: -46, z: 18.5, rotY: N, seed: 22, since: 1767, keep: 'grain-hall' },
   { id: 'passage', lineage: 'halles', x: 16.5, z: 38.5, rotY: W, seed: 23, since: 1826, keep: 'passage' },
-  { id: 'marche-couvert', lineage: 'halles', x: 104, z: 71.5, rotY: N, seed: 24, since: 1866, skip: ['grand-magasin', 'hypermarket'], struck: greatWar },
+  { id: 'marche-couvert', lineage: 'halles', x: 104, z: 71.5, rotY: N, seed: 24, since: 1866, skip: ['grand-magasin', 'hypermarket', 'zone-commerciale'], struck: greatWar },
   { id: 'grand-magasin', lineage: 'halles', x: -16.5, z: 20, rotY: E, seed: 25, since: 1895, keep: 'grand-magasin' },
   { id: 'hypermarche', lineage: 'halles', x: 190, z: 152.5, rotY: N, seed: 26, since: 1969, keep: 'hypermarket' },
 
@@ -367,7 +367,7 @@ export const plots: Plot[] = [
 
   // --- the road to Flanders: a lorry drivers' stop, and by the rocade a second hypermarket
   { id: 'relais-nord', lineage: 'auberge', ...beside(ROUTE_DE_FLANDRE, 182, 1, 21), seed: 212, since: 1956, lag: 0.2, keep: 'relais-routier' },
-  { id: 'hypermarche-nord', lineage: 'halles', ...beside(ROUTE_DE_FLANDRE, 146, -1, 21), seed: 213, since: 1985, lag: 0.45, keep: 'hypermarket' },
+  { id: 'hypermarche-nord', lineage: 'halles', ...beside(ROUTE_DE_FLANDRE, 146, -1, 21), seed: 213, since: 1985, lag: 0.905, keep: 'hypermarket' },
 
   // ================================================================ the last fifty years
   // --- an écoquartier on the ground of the demolished mill

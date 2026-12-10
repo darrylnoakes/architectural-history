@@ -12,6 +12,7 @@ import pouvoir from './lineages/pouvoir';
 import chateau from './lineages/chateau';
 import halles from './lineages/halles';
 import atelier from './lineages/atelier';
+import usine from './lineages/usine';
 import pont from './lineages/pont';
 import spectacles from './lineages/spectacles';
 import auberge from './lineages/auberge';
@@ -35,7 +36,7 @@ export const france: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [maison, faubourg, hotel, cathedrale, abbaye, pouvoir, chateau, halles, atelier, pont, spectacles, auberge, remparts, gare],
+  lineages: [maison, faubourg, hotel, cathedrale, abbaye, pouvoir, chateau, halles, atelier, usine, pont, spectacles, auberge, remparts, gare],
   plots,
   site,
 };

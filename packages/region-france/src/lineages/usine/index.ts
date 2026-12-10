@@ -1,0 +1,22 @@
+import type { Lineage } from '@ah/kit';
+import { tissage } from './01-tissage';
+import { zoneArtisanale } from './02-zone-artisanale';
+import { plateformeLogistique } from './03-plateforme-logistique';
+
+const lineage: Lineage = {
+  id: 'usine',
+  name: 'L’Usine',
+  kind: 'work',
+  role: 'Industry that never needed the river: a steam weaving mill by the railway, the coloured sheds of a zone artisanale and a logistics box by the rocade, each on ground of its own.',
+  plotSize: [40, 28],
+  stages: [
+    // the woollen trade of Reims built its steam weaving sheds until the eve of the war
+    { from: 1882, builtUntil: 1912, def: tissage },
+    // on a plot of its own in the zone d'activités by the main road
+    { from: 1976, builtUntil: 1998, def: zoneArtisanale },
+    // on a plot of its own near the rocade
+    { from: 2005, def: plateformeLogistique },
+  ],
+};
+
+export default lineage;
