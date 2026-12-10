@@ -1,5 +1,5 @@
 import { P, bays, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
-import { HALL_Z, MING, TX, hallAt, mingCompound, mingRevisions, paving, rangeAt } from './shared';
+import { HALL_Z, MING, TX, hallAt, mingCompound, mingRevisions, paperWindow, paving, rangeAt } from './shared';
 
 /*
  * The Qing academy, built over the school garden behind the temple and the prefectural school
@@ -31,16 +31,17 @@ function library(b: Builder, timber: number, plaster: number): void {
     b.box(W, h1, D, plaster, { at: [0, base, 0] });
     b.pillars(xs, [D / 2 + 0.05], 0.16, h1, timber, { at: [0, base, 0], base: null, segs: 5 });
     b.box(1.5, 2.2, 0.1, tint(timber, -0.05), { at: [0, base, D / 2 + 0.02] });
-    b.sym((s) => b.lattice(1.3, 1.0, timber, { at: [s * 2.9, base + 1.2, D / 2 + 0.02], facing: '+z', pattern: 'grid', cells: [4, 3], backing: P.paperWindow }));
+    b.sym((s) => paperWindow(b, 1.3, 1.0, timber, [s * 2.9, base + 1.2, D / 2 + 0.02]));
     // the pent eave round the ground storey, and the upper storey set on it
     const y1 = base + h1;
     b.eaveSkirt(W - 0.6, D - 0.6, 1.3, 0.75, P.greyTile, { at: [0, y1 - 0.25, 0], ...MING, upturn: 0.6, ridgeColor: P.greyTileLight, segs: 2 });
     b.box(W - 0.6, h2, D - 0.6, plaster, { at: [0, y1 + 0.4, 0] });
     b.box(W - 0.4, 0.3, D - 0.4, timber, { at: [0, y1 + 0.4 + h2 - 0.3, 0] });
     for (const x of spread(3, -(W - 0.6) / 2, (W - 0.6) / 2)) {
-      b.lattice(2.2, 1.6, timber, { at: [x, y1 + 0.95, (D - 0.6) / 2], facing: '+z', pattern: 'diamond', cells: [5, 4], backing: P.paperWindow });
+      if (Math.abs(x) < 0.01) b.lattice(2.2, 1.6, timber, { at: [x, y1 + 0.95, (D - 0.6) / 2], facing: '+z', pattern: 'diamond', cells: [4, 3], backing: P.paperWindow });
+      else paperWindow(b, 2.2, 1.6, timber, [x, y1 + 0.95, (D - 0.6) / 2]);
     }
-    b.sym((s) => b.lattice(1.6, 1.3, timber, { at: [s * ((W - 0.6) / 2), y1 + 1.1, 0], facing: s > 0 ? '+x' : '-x', pattern: 'grid', cells: [4, 3], backing: P.paperWindow }));
+    b.sym((s) => b.panel(1.4, 1.1, P.paperWindow, { at: [s * ((W - 0.6) / 2), y1 + 1.1, 0], facing: s > 0 ? '+x' : '-x', depth: 0.05 }));
     b.curvedRoof(W - 0.6, D - 0.6, 1.9, P.greyTile, { at: [0, y1 + 0.4 + h2, 0], form: 'xieshan', overhang: 1.0, ...MING, upturn: 0.85, ridgeColor: P.greyTileLight, wall: plaster });
   });
   b.collider(W + 1.4, D + 1.4, { at: [LIB_X, 0, LIB_Z] });
@@ -63,9 +64,10 @@ function kuixingTower(b: Builder, timber: number, plaster: number): void {
       b.cyl(r6(wf), h, plaster, { at: [0, y, 0], segs: 6, rotY: Math.PI / 6 });
       // a door below, lattice windows above, on the face to the court
       if (i === 0) b.box(0.9, 2.0, 0.1, tint(timber, -0.05), { at: [0, y, wf / 2 + 0.02] });
-      else b.lattice(0.9, 1.1, timber, { at: [0, y + 0.7, wf / 2], facing: '+z', pattern: 'grid', cells: [3, 3], backing: P.paperWindow });
-      b.lattice(0.8, 1.0, timber, { at: [Math.sin(Math.PI / 3) * (wf / 2), y + 0.8, Math.cos(Math.PI / 3) * (wf / 2)], facing: Math.PI / 3, pattern: 'grid', cells: [3, 3], backing: P.paperWindow });
-      b.lattice(0.8, 1.0, timber, { at: [-Math.sin(Math.PI / 3) * (wf / 2), y + 0.8, Math.cos(Math.PI / 3) * (wf / 2)], facing: -Math.PI / 3, pattern: 'grid', cells: [3, 3], backing: P.paperWindow });
+      else paperWindow(b, 0.9, 1.1, timber, [0, y + 0.7, wf / 2]);
+      for (const a of [Math.PI / 3, -Math.PI / 3, Math.PI]) {
+        b.panel(0.7, 0.9, P.paperWindow, { at: [Math.sin(a) * (wf / 2), y + 0.8, Math.cos(a) * (wf / 2)], facing: a, depth: 0.05 });
+      }
       y += h;
       if (i < 2) {
         b.eaveSkirt(wf, wf, 0.9, 0.6, P.greyTile, { at: [0, y - 0.2, 0], sides: 6, ...MING, upturn: 0.55, ridgeColor: P.greyTileLight, segs: 2 });
@@ -147,7 +149,7 @@ export const academy: BuildingDef = {
 
     // ---- the lecture hall: five bays, open to the court, a flush gable roof between fire walls
     const lect = hallAt(b, LECT_X, LECT_Z, 0, {
-      xw: [2.4, 2.8, 3.2, 2.8, 2.4],
+      xw: [3.8, 4.4, 3.8],
       zw: [1.8, 2.6, 1.8],
       base: 0.5,
       colH: 4.0,
@@ -179,9 +181,9 @@ export const academy: BuildingDef = {
       const back = LECT_Z + lect.zs[0] + 0.16;
       b.box(3.2, 1.2, 0.06, mix(P.lacquerBlack, P.glazeGreen, 0.25), { at: [LECT_X, 1.4, back], ...q });
       for (const z of [-0.6, 0.4, 1.4]) {
-        for (const x of [-3.6, -1.2, 1.2, 3.6]) {
-          b.box(1.6, 0.75, 0.5, P.tungOilWood, { at: [LECT_X + x, 0.5, LECT_Z + z], ...q });
-          b.box(1.4, 0.45, 0.3, tint(P.tungOilWood, -0.08), { at: [LECT_X + x, 0.5, LECT_Z + z - 0.55], ...q });
+        for (const x of [-3.2, 0, 3.2]) {
+          b.box(2.2, 0.75, 0.5, P.tungOilWood, { at: [LECT_X + x, 0.5, LECT_Z + z], ...q });
+          b.box(2.0, 0.45, 0.3, tint(P.tungOilWood, -0.08), { at: [LECT_X + x, 0.5, LECT_Z + z - 0.55], ...q });
         }
       }
       // a flagpole in the court

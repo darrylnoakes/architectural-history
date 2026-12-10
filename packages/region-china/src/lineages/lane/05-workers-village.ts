@@ -141,7 +141,7 @@ export const workersVillage: BuildingDef = {
     // ---- young plane trees along the paths, bicycles at the doors
     const trees: [number, number, number][] = [
       [-20.0, -1.4, 6.2], [-12.0, -1.0, 7.0], [-2.0, -1.4, 6.8], [11.8, -2.0, 7.2], [19.4, -3.2, 6.4],
-      [18.8, -9.4, 6.8], [10.6, -9.4, 6.4], [-20.3, 9.8, 4.8],
+      [18.8, -9.0, 6.8], [10.6, -9.0, 6.4], [-20.3, 9.4, 4.8],
     ];
     for (const [x, z, h] of trees) plane(b, x, z, hero ? h : h * b.range(0.85, 1.1));
     for (const [i, x] of [-2.4, -1.6].entries()) bicycle(b, [B[0] + x, 0, B[1] + D / 2 + 1.3], 0.15 - i * 0.2, i ? P.doorGreen : P.black);

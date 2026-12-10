@@ -18,6 +18,7 @@ import {
   panchi,
   paving,
   studentRooms,
+  wallGate,
 } from './shared';
 
 /*
@@ -130,20 +131,7 @@ export const templeAndSchool: BuildingDef = {
     b.collider(13.6, 5.6, { at: [TX, 0, GATE_Z] });
 
     // ---- school: its gate, the students' rooms, the lecture hall
-    hallAt(b, SX, FRONT_Z, 0, {
-      xw: [2.0, 3.0, 2.0],
-      zw: [1.8, 1.8],
-      base: 0.45,
-      colH: 3.4,
-      r: 0.18,
-      timber,
-      wall: plaster,
-      stone,
-      pad: 0.5,
-      terrace: { stairs: ['+z', '-z'], stairW: 2.6 },
-      front: 'gate',
-      roof: { h: 1.3, form: 'xuanshan', overhang: 0.9, verge: 0.5, ...SONG, upturn: 0.3, ridgeEnds: 'none' },
-    });
+    wallGate(b, SX, FRONT_Z, 7.4, 4.0, timber, plaster, { roof: { ...SONG, upturn: 0.4 } });
     studentRooms(b, timber, plaster);
     paving(b, SX, 10.0, 2.0, 18.4, tint(P.greyBrick, 0.1));
     hallAt(b, SX, -3.6, 0, {
@@ -161,7 +149,6 @@ export const templeAndSchool: BuildingDef = {
       roof: { h: 2.2, form: 'xieshan', overhang: 0.95, ...SONG, upturn: 0.6, ridgeEnds: 'curl' },
     });
     b.collider(11.4, 7.8, { at: [SX, 0, -3.6] });
-    b.collider(7.6, 4.2, { at: [SX, 0, FRONT_Z] });
 
     // ---- the garden behind
     garden(b);

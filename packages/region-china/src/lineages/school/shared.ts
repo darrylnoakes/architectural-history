@@ -201,7 +201,7 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
         }
       } else {
         b.box(bw, 0.95, 0.24, P.greyBrick, { at: [cx, base, fz] });
-        b.lattice(bw, leafH - 0.95, timber, { at: [cx, base + 0.95, fz], facing: '+z', pattern: o.pattern ?? 'grid', backing: o.backing ?? P.paperWindow, cells: [Math.max(3, Math.round(bw / 0.45)), 3] });
+        paperWindow(b, bw, leafH - 0.95, timber, [cx, base + 0.95, fz], o.backing ?? P.paperWindow);
       }
       b.box(bw, wallH - leafH, 0.14, tint(timber, 0.06), { at: [cx, base + leafH, fz] });
     } else if (o.front === 'bars') {
@@ -250,6 +250,44 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
   }
   b.curvedRoof(W, D, h, P.greyTile, { at: [0, roofY, 0], ridgeColor: P.greyTileLight, wall: o.wall ?? P.whitewash, ...roof });
   return { xs, zs, W, D, roofY, beamY, ridgeY: roofY + h };
+}
+
+/**
+ * A cheap paper window filling a bay on a wall surface facing +Z: a timber frame, the paper, and a
+ * few upright mullions. `at` is the bottom centre on the surface.
+ */
+export function paperWindow(b: Builder, w: number, h: number, timber: number, at: V3, paper: number = P.paperWindow): void {
+  b.panel(w, h, timber, { at, facing: '+z', depth: 0.04 });
+  b.panel(w - 0.16, h - 0.16, paper, { at: [at[0], at[1] + 0.08, at[2]], facing: '+z', depth: 0.06 });
+  const n = Math.max(2, Math.round(w / 0.55));
+  for (let k = 1; k < n; k++) b.box(0.05, h - 0.16, 0.06, timber, { at: [at[0] - (w - 0.16) / 2 + ((w - 0.16) * k) / n, at[1] + 0.08, at[2] + 0.06], jitter: false });
+  b.box(w - 0.16, 0.05, 0.06, timber, { at: [at[0], at[1] + h * 0.55, at[2] + 0.06], jitter: false });
+}
+
+/** A cheap door leaf on a surface facing +Z: a timber leaf, paper in the upper part, a cross bar. */
+export function doorLeaf(b: Builder, w: number, h: number, timber: number, at: V3): void {
+  b.panel(w, h, timber, { at, facing: '+z', depth: 0.04 });
+  b.panel(w - 0.14, h * 0.56, P.paperWindow, { at: [at[0], at[1] + h * 0.38, at[2]], facing: '+z', depth: 0.06 });
+  b.box(0.04, h * 0.56, 0.06, timber, { at: [at[0], at[1] + h * 0.38, at[2] + 0.06], jitter: false });
+}
+
+/**
+ * A gateway in a compound wall: two plastered piers, a doorway with leaves, and a little gable roof
+ * over it, facing +Z at (x, z). Cheaper than a gate hall, for the school's own gate.
+ */
+export function wallGate(b: Builder, x: number, z: number, w: number, h: number, leaves: number, plaster: number, o?: { roof?: CurvedRoofOpts; t?: number }): void {
+  const t = o?.t ?? 1.4;
+  b.group({ at: [x, 0, z] }, () => {
+    b.box(w + 0.6, 0.25, t + 0.8, P.jinshanGranite, { jitter: false });
+    b.sym((s) => b.box(0.9, h, t, plaster, { at: [s * (w / 2 - 0.45), 0.25, 0] }));
+    b.box(w, h - 2.75, t, plaster, { at: [0, 2.75 + 0.25, 0] });
+    b.box(w - 1.8, 0.2, t - 0.2, P.jinshanGranite, { at: [0, 2.55 + 0.25, 0] });
+    b.box(w - 1.9, 2.5, 0.12, leaves, { at: [0, 0.25, 0] });
+    b.box(0.04, 2.5, 0.14, tint(leaves, -0.2), { at: [0, 0.25, 0.01], jitter: false });
+    b.box(1.6, 0.5, 0.06, P.lacquerBlack, { at: [0, 2.95 + 0.25, t / 2 + 0.03], jitter: false });
+    b.curvedRoof(w, t, 1.0, P.greyTile, { at: [0, h + 0.25, 0], form: 'xuanshan', overhang: 0.6, verge: 0.4, sag: 0.35, upturn: 0.35, sweep: 0.5, ridgeEnds: 'curl', ridgeColor: P.greyTileLight, wall: plaster, segs: 2, ...(o?.roof ?? {}) });
+  });
+  b.sym((s) => b.collider(0.9, t, { at: [x + s * (w / 2 - 0.45), 0, z] }));
 }
 
 /** A hall built in its own frame at (x, z), turned to face `rotY` (0 faces +Z). */
@@ -485,7 +523,7 @@ export function lingxingGate(b: Builder, x: number, z: number, w: number, o: { s
       b.box(ow, 0.36, 0.34, col, { at: [cx, 0.5 + ph - 1.2, 0] });
       b.box(ow, 0.3, 0.3, col, { at: [cx, 0.5 + ph - 0.3, 0] });
       // the lattice that gives the gate its name, between the two lintels
-      b.lattice(ow - 0.1, 0.5, timber, { at: [cx, 0.5 + ph - 0.84, 0.02], facing: '+z', pattern: 'bars', cells: [Math.round(ow / 0.22), 1], backing: null });
+      b.lattice(ow - 0.1, 0.5, timber, { at: [cx, 0.5 + ph - 0.84, 0.02], facing: '+z', pattern: 'bars', cells: [Math.round(ow / 0.4), 1], backing: null });
       // low lattice leaves in the opening
       // a low rail across the opening
       b.box(ow, 0.12, 0.14, timber, { at: [cx, 1.4, 0], jitter: false });
@@ -573,7 +611,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
       railH: 0.8,
     });
     // columns: the outer ring short, the inner frame tall
-    b.pillars(xs, zs, 0.2, outerH, timber, { at: [0, base, 0], only: 'perimeter', segs: 6 });
+    b.pillars(xs, zs, 0.2, outerH, timber, { at: [0, base, 0], only: 'perimeter', segs: 5 });
     const ix = xs.slice(1, -1);
     const iz = zs.slice(1, -1);
     // (the inner columns stand inside the walls and under the clerestory, unseen)
@@ -597,13 +635,14 @@ export function dachengHall(b: Builder, x: number, z: number): number {
       } else {
         if (i === 1 || i === 5) {
           b.box(bw, 0.9, 0.26, red, { at: [cx, base, fz] });
-          b.lattice(bw, 1.8, timber, { at: [cx, base + 0.9, fz], facing: '+z', pattern: 'grid', cells: [6, 4], backing: P.paperWindow });
+          paperWindow(b, bw, 1.8, timber, [cx, base + 0.9, fz]);
           b.box(bw, wh - 2.7, 0.14, tint(timber, 0.05), { at: [cx, base + 2.7, fz] });
           continue;
         }
         const n = i === 3 ? 4 : 2;
         for (const lx of spread(n, x0 + 0.11, x1 - 0.11)) {
-          b.lattice(bw / n - 0.04, 2.7, timber, { at: [lx, base, fz], facing: '+z', pattern: 'grid', lower: 0.36, backing: P.paperWindow, cells: [2, 5] });
+          if (i === 3) b.lattice(bw / n - 0.04, 2.7, timber, { at: [lx, base, fz], facing: '+z', pattern: 'grid', lower: 0.36, backing: P.paperWindow, cells: [2, 5] });
+          else doorLeaf(b, bw / n - 0.04, 2.7, timber, [lx, base, fz]);
         }
         b.box(bw, wh - 2.7, 0.14, tint(timber, 0.05), { at: [cx, base + 2.7, fz] });
       }
@@ -767,21 +806,7 @@ export function mingCompound(b: Builder, o: { garden: boolean }): void {
 
   // ---- school: a stone archway outside the gate, the gate, the students' rooms, the Minglun hall
   paifang(b, SX, 26.2, 7.6, 7.2, P.qingLimestone, { n: 3 });
-  hallAt(b, SX, FRONT_Z, 0, {
-    xw: [2.0, 3.0, 2.0],
-    zw: [1.8, 1.8],
-    base: 0.45,
-    colH: 3.6,
-    r: 0.18,
-    timber: brown,
-    wall: plaster,
-    stone,
-    pad: 0.5,
-    terrace: { stairs: ['+z', '-z'], stairW: 2.6 },
-    front: 'gate',
-    roof: { h: 1.5, form: 'xieshan', overhang: 0.9, ...MING, upturn: 0.7, segs: 3 },
-  });
-  b.collider(7.6, 4.2, { at: [SX, 0, FRONT_Z] });
+  wallGate(b, SX, FRONT_Z, 7.4, 4.4, brown, plaster, { roof: { ...MING, upturn: 0.6 } });
   studentRooms(b, brown, plaster);
   paving(b, SX, 10.0, 2.0, 18.4, tint(P.greyBrick, 0.1));
   hallAt(b, SX, -3.6, 0, {

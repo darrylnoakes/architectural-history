@@ -121,13 +121,13 @@ export const parkFactory: BuildingDef = {
     // ---- the office: two storeys of blue glass in a frame of white tile
     b.box(OW, 0.35, OD + 0.6, tile, { at: [OXC, 0, OZC + 0.3] });
     b.box(OW - 0.6, OFL * 2, OD - 0.6, P.glassBlue, { at: [OXC, 0.35, OZC], mat: 'glass' });
-    b.sym((s) => b.box(0.9, OFL * 2 + 0.35, OD, tile, { at: [OXC + s * (OW / 2 - 0.45), 0.35, OZC] }));
+    for (const z of [OZ0 + 0.45, OZ1 - 0.45]) b.sym((s) => b.box(0.9, OFL * 2, 0.9, tile, { at: [OXC + s * (OW / 2 - 0.45), 0.35, z] }));
     b.box(OW, 0.45, OD, tile, { at: [OXC, OFL + 0.1, OZC] });
     b.box(OW, 1.3, OD, tile, { at: [OXC, OFL * 2 + 0.35, OZC] }); // the parapet
     for (const x of linspace(9, OX0 + 0.9, OX1 - 0.9).slice(1, -1)) {
       b.box(0.1, OFL * 2, 0.1, tile, { at: [x, 0.35, OZ1 - 0.3] });
     }
-    for (const z of linspace(4, OZ0 + 0.3, OZ1 - 0.3).slice(1, -1)) b.sym((s) => b.box(0.1, OFL * 2, 0.1, tile, { at: [OXC + s * (OW / 2 - 0.92), 0.35, z] }));
+    for (const z of linspace(4, OZ0 + 0.3, OZ1 - 0.3).slice(1, -1)) b.sym((s) => b.box(0.1, OFL * 2, 0.1, tile, { at: [OXC + s * (OW / 2 - 0.3), 0.35, z] }));
     // the porch: a flat slab on two round columns over the doors, the name on the parapet
     const DX = OXC + 5;
     b.box(6.4, 0.4, 3.4, tile, { at: [DX, 3.6, OZ1 + 1.5] });
@@ -140,7 +140,7 @@ export const parkFactory: BuildingDef = {
 
     // ---- the lawn and the flags
     flagpoles(b, [0, 0, 16.4], [0x1f5fa8, P.sloganRed, 0x2f8f6a], 11);
-    for (const [x, z] of [[-9, 15.4], [-6, 17.6], [9, 15.2], [13, 17.2], [-10.5, 6.6]] as [number, number][]) b.tree(b.range(5.5, 7), { at: [x, 0, z], kind: 'round' });
+    for (const [x, z] of [[-10.4, 16.6], [-7, 17.9], [13.6, 15.2], [11.2, 17.9], [-10.5, 6.6]] as [number, number][]) b.tree(b.range(5.5, 7), { at: [x, 0, z], kind: 'round' });
     for (const x of linspace(9, -11, 2)) b.tree(1.0, { at: [x, 0, OZ1 + 3.6], kind: 'bush' });
     for (const x of [-28.6, -12.4]) for (const z of [9.0, 16.8]) lamp(b, 'modern', [x, 0, z], x < -20 ? Math.PI / 2 : -Math.PI / 2);
 
@@ -157,7 +157,7 @@ export const parkFactory: BuildingDef = {
       const xc = (x0 + x1) / 2, w = x1 - x0;
       b.box(w, 0.5, 0.3, P.concreteWhite, { at: [xc, 0, FZ - 0.9] });
       b.box(w, 0.06, 0.06, P.castIron, { at: [xc, 1.75, FZ - 0.9] });
-      for (const x of linspace(Math.max(2, Math.round(w / 0.9)), x0 + 0.3, x1 - 0.3)) b.box(0.04, 1.3, 0.04, P.castIron, { at: [x, 0.5, FZ - 0.9], jitter: false });
+      for (const x of linspace(Math.max(2, Math.round(w / 1.4)), x0 + 0.3, x1 - 0.3)) b.box(0.04, 1.3, 0.04, P.castIron, { at: [x, 0.5, FZ - 0.9], jitter: false });
       for (const x of linspace(Math.max(2, Math.round(w / 6)), x0, x1)) b.box(0.45, 2.0, 0.45, P.concreteWhite, { at: [x, 0, FZ - 0.9] });
     };
     rail(-30, 1.6);
@@ -168,8 +168,8 @@ export const parkFactory: BuildingDef = {
       const L = Math.hypot(x1 - x0, z1 - z0);
       b.beam([x0, 1.8, z0], [x1, 1.8, z1], 0.04, 0.04, P.castIron);
       b.beam([x0, 0.3, z0], [x1, 0.3, z1], 0.04, 0.04, P.castIron);
-      for (let i = 0; i <= Math.round(L / 4); i++) {
-        const t = i / Math.round(L / 4);
+      for (let i = 0; i <= Math.round(L / 5); i++) {
+        const t = i / Math.round(L / 5);
         b.box(0.08, 1.9, 0.08, tint(P.doorGreen, -0.1), { at: [x0 + (x1 - x0) * t, 0, z0 + (z1 - z0) * t], jitter: false });
       }
     };

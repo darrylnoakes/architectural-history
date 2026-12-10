@@ -1,5 +1,5 @@
 import { P, linspace, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { CANAL, canalStrip, plaque, rickshaw, strokes } from './shared';
+import { CANAL, canalStrip, plaque, rickshaw, strips, strokes } from './shared';
 
 /*
  * A Republican hotel for travellers off the train: three storeys in the Shanghai manner, a rendered
@@ -11,23 +11,22 @@ import { CANAL, canalStrip, plaque, rickshaw, strokes } from './shared';
 
 const X0 = -10.0;
 const X1 = 10.0;
-const ZF = 8.0; // the street front
-const ZB = -1.6; // the back
+const ZF = 7.5; // the street front
+const ZB = -2.1; // the back
 const H0 = 0.45; // ground-floor level (a few steps up)
 const F1 = 4.2; // ground storey
 const F2 = 3.6; // upper storeys
 const TOP = H0 + F1 + 2 * F2; // the roof
 const PAR = 1.1; // parapet
 
-/** A balustrade along X from x0 to x1 on a ledge at y, line z: plinth, rail and turned balusters (as little boxes). */
+/** A balustrade along X (or Z) from x0 to x1 on a ledge at y, line z: plinth, rail and flat balusters. */
 function balustrade(b: Builder, x0: number, x1: number, y: number, z: number, color: number, h = 1.0, along: 'x' | 'z' = 'x'): void {
   const len = Math.abs(x1 - x0);
   const c = (x0 + x1) / 2;
   b.group({ at: along === 'x' ? [c, y, z] : [z, y, c], rotY: along === 'x' ? 0 : Math.PI / 2 }, () => {
     b.box(len, 0.16, 0.34, color);
     b.box(len + 0.06, 0.14, 0.38, color, { at: [0, h - 0.14, 0] });
-    const n = Math.round(len / 0.32);
-    for (let i = 0; i < n; i++) b.cyl(0.07, h - 0.3, color, { at: [-len / 2 + (len * (i + 0.5)) / n, 0.16, 0], rTop: 0.05, segs: 4, jitter: false });
+    strips(b, -len / 2, len / 2, 0.16, h - 0.14, 0, Math.round(len / 0.3), 0.12, color);
   });
 }
 
@@ -94,7 +93,7 @@ export const hotel: BuildingDef = {
         b.panel(1.7, 0.22, trim, { at: [x, y + 2.28, ZF], facing: '+z', depth: 0.12 });
       });
       for (const x of spread(6, X0 + 0.8, X1 - 0.8)) {
-        b.window(1.1, 1.9, { at: [x, y, ZB - 0.02], facing: '-z', frame: P.white, bars: [2, 2] });
+        b.window(1.1, 1.9, { at: [x, y, ZB - 0.02], facing: '-z', frame: P.white });
       }
       for (const z of spread(3, ZB + 0.5, ZF - 0.5)) {
         b.window(1.0, 1.9, { at: [X0 - 0.02, y, z], facing: '-x', frame: P.white });
@@ -150,7 +149,7 @@ export const hotel: BuildingDef = {
       b.cyl(0.45, 0.72, P.white, { at: [x, RG, z], segs: 6 });
       for (const s of [-1, 1]) b.box(0.4, 0.45, 0.4, P.lacquerBrown, { at: [x + s * 0.8, RG, z] });
     }
-    for (const [x, z] of [[-6.5, 6.8], [-3.6, 6.8], [7.5, 6.8], [8.6, 4.0], [-8.6, 5.6]] as const) {
+    for (const [x, z] of [[-6.5, 6.3], [7.5, 6.3], [-8.6, 3.6]] as const) {
       b.cyl(0.32, 0.5, P.terracotta, { at: [x, RG, z], rTop: 0.4, segs: 6 });
       b.blob(0.55, P.leafDark, { at: [x, RG + 0.9, z], stretch: [1, 1.1, 1] });
     }
@@ -162,8 +161,10 @@ export const hotel: BuildingDef = {
     b.window(1.0, 1.2, { at: [X0 + 3.6, 1.2, ZB - 3.82], facing: '-z', frame: P.white });
     b.panel(1.0, 2.1, P.lacquerBrown, { at: [X0 + 5.02, 0, ZB - 1.9], facing: '+x' });
     for (const s of [-1, 1]) b.box(0.3, 2.2, ZB - CANAL.edge, render, { at: [s * 11.85, 0, (ZB + CANAL.edge) / 2] });
-    b.box(9.0, 2.2, 0.3, render, { at: [-5.5 + 2.0 + 3.6, 0, CANAL.edge + 0.15] });
-    b.box(3.5, 2.2, 0.3, render, { at: [10.1, 0, CANAL.edge + 0.15] });
+    b.box(16.45, 2.2, 0.3, render, { at: [-3.625, 0, CANAL.edge + 0.15] });
+    b.box(5.25, 2.2, 0.3, render, { at: [9.225, 0, CANAL.edge + 0.15] });
+    b.box(16.6, 0.12, 0.42, P.greyTile, { at: [-3.625, 2.2, CANAL.edge + 0.15] });
+    b.box(5.4, 0.12, 0.42, P.greyTile, { at: [9.225, 2.2, CANAL.edge + 0.15] });
     b.box(0.08, 0.08, 6.0, P.castIron, { at: [3.0, 2.0, ZB - 2.5], rotY: Math.PI / 2 });
     for (const x of [0.4, 5.6]) b.box(0.1, 2.0, 0.1, P.castIron, { at: [x, 0, ZB - 2.5] });
     for (const x of [1.2, 2.2, 3.5, 4.6]) b.box(0.7, 0.9, 0.03, b.pick([P.white, P.cream, P.doorBlue]), { at: [x, 1.1, ZB - 2.5] });

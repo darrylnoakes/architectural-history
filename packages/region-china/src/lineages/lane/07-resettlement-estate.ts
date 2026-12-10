@@ -17,8 +17,8 @@ const H = GF + UP * FH;
 const BAL = 1.15; // enclosed balconies project this far
 const STAIRS = [-L / 3, 0, L / 3];
 const AX = -4.0; // both blocks are centred here in x
-const AZ = 8.8; // the front block, on the road
-const BZ = -9.2; // the back block
+const AZ = 8.5; // the front block, on the road
+const BZ = -9.3; // the back block
 
 interface Style {
   wall: number;
@@ -60,7 +60,7 @@ function block(b: Builder, s: Style, ground: 'shops' | 'garages'): void {
       mull.push([bx, y + 0.95 + 1.0, 3.2, 0.05]);
       const wx = x + (i % 2 ? -2.0 : 2.0);
       beds.push([wx, y + 0.9, 1.4, 1.5]);
-      ac.push([wx + (i % 2 ? -1.15 : 1.15), y + 0.35, zf + 0.25, 0.8, 0.55, 0.32]);
+      if (b.chance(0.55)) ac.push([wx + (i % 2 ? -1.15 : 1.15), y + 0.35, zf + 0.25, 0.8, 0.55, 0.32]);
       if (f === 0) for (let k = 0; k <= 8; k++) grille.push([bx - 1.6 + k * 0.4, y + 0.9, 0.035, 1.7]);
     }
   }
@@ -75,19 +75,21 @@ function block(b: Builder, s: Style, ground: 'shops' | 'garages'): void {
   // ---- the back: kitchen and bathroom windows, the stair windows, the stair doors
   const back: Rect[] = [];
   const stair: Rect[] = [];
+  const small: Rect[] = [];
   const bac: BoxSpec[] = [];
   for (const x of STAIRS) {
     for (let f = 0; f < UP; f++) {
       const y = GF + f * FH;
       for (const k of [-1, 1]) {
         back.push([-(x + k * 3.6), y + 1.0, 1.4, 1.2]);
-        back.push([-(x + k * 1.9), y + 1.4, 0.7, 0.8]);
-        bac.push([x + k * 4.7, y + 0.6, -D / 2 - 0.2, 0.8, 0.55, 0.32]);
+        small.push([-(x + k * 1.9), y + 1.4, 0.7, 0.8]);
+        if (b.chance(0.35)) bac.push([x + k * 4.7, y + 0.6, -D / 2 - 0.2, 0.8, 0.55, 0.32]);
       }
       stair.push([-x, y + 1.6, 1.0, 1.1]);
     }
   }
   windows(b, [0, 0, -D / 2], '-z', back, { frame: P.aluminium, glass: P.glassDark, bars: [2, 1], border: 0.06, sill: s.trim });
+  wallRects(b, small, P.glassDark, [0, 0, -D / 2], '-z', 0.02);
   windows(b, [0, 0, -D / 2], '-z', stair, { frame: P.aluminium, glass: P.glassDark, bars: [1, 2], border: 0.06 });
   boxes(b, bac, P.porcelainEnamel);
   // the ends: one window a floor and two air-conditioners
@@ -209,7 +211,7 @@ export const resettlementEstate: BuildingDef = {
     const hang: [number, number, number][] = [[AX - 14.9, 2, AZ], [AX + 2.5, 4, AZ], [AX + 8.4, 1, AZ], [AX - 8.4, 3, BZ], [AX - 2.5, 1, BZ], [AX + 14.0, 2, BZ]];
     for (const [x, f, z] of hang) {
       const y = GF + f * FH + 2.65;
-      washing(b, [x - 1.6, y, z + D / 2 + BAL + 0.5], [x + 1.6, y, z + D / 2 + BAL + 0.5], 5);
+      washing(b, [x - 1.6, y, z + D / 2 + BAL + 0.3], [x + 1.6, y, z + D / 2 + BAL + 0.3], 5);
     }
 
     // ---- the yard: cars, scooters, a camphor tree

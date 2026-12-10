@@ -4,6 +4,7 @@ import { goulan } from './01-goulan';
 import { templeStage } from './02-temple-stage';
 import { kunquPavilion } from './03-kunqu-pavilion';
 import { guildTheatre } from './04-guild-theatre';
+import { newStage } from './05-new-stage';
 
 const lineage: Lineage = {
   id: 'stage',
@@ -16,6 +17,7 @@ const lineage: Lineage = {
     { from: 1300, def: templeStage },
     { from: 1580, def: kunquPavilion },
     { from: 1765, def: guildTheatre },
+    { from: 1915, def: newStage },
   ],
 };
 

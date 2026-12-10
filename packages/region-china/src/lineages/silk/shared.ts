@@ -413,6 +413,7 @@ export function stateFactory(b: Builder, reused: boolean): void {
       b.box(6.4, 3.4, 0.08, P.glassDark, { at: [x, 0.5, S.z1 + 0.05], mat: 'glass' });
       b.box(6.8, 0.5, 0.2, P.castIron, { at: [x, 3.9, S.z1 + 0.1] });
       b.box(6.6, 0.2, 1.6, P.castIron, { at: [x, 4.4, S.z1 + 0.8] }); // a thin steel canopy
+      b.box(6.0, 0.04, 0.1, P.windowLit, { at: [x, 4.36, S.z1 + 1.2], jitter: false }); // downlights under it
     }
     plaque(b, 3.0, 0.5, P.castIron, P.white, { at: [-8.5, 3.92, S.z1 + 0.22], facing: '+z', n: 4 });
     plaque(b, 3.0, 0.5, tint(P.cladYellow, -0.05), P.black, { at: [8.5, 3.92, S.z1 + 0.22], facing: '+z', n: 4 });
