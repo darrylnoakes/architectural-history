@@ -53,15 +53,24 @@ The England process, which worked and should be repeated:
 
 ## Kit work other traditions will need
 
-The kit was written with European buildings in mind. Known gaps:
+The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
+roofs and details" in `docs/BUILDING_GUIDE.md`):
 
-- **Curved roofs.** Upturned eaves and sagging ridge lines (China, Japan) need a roof primitive
-  with a curved profile; `gable` and `hip` are straight.
-- **Bracket sets.** Dougong under the eaves, at least as a repeated block.
-- **Pointed and bulbous domes, minarets.** `lathe` covers the forms; a ribbed or tiled surface may
-  need help.
-- **Screens and lattices.** Jali, mashrabiya, shoji: a pierced panel primitive.
-- **Terraced platforms and stepped pyramids.** Possible with boxes; a helper would save effort.
+- **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
+  gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
+  `b.eaveSkirt` (pent eaves round a core: pagoda storeys, lower eaves, verandas). Japan should
+  manage with the same options (straighter eaves, deeper overhangs); a hipped roof with a
+  separate gable roof above (irimoya proportions) may want its own `gableAt` and `verge` settings.
+- **Bracket sets.** Done: `b.bracketBand`, sets on column lines or evenly spaced, 1 to 3 tiers.
+- **Pointed and bulbous domes, minarets.** Still open. `lathe` covers the forms; a ribbed or tiled
+  surface may need help.
+- **Screens and lattices.** Partly done: `b.lattice` (grid, diamond, upright bars, cracked ice;
+  paper, shell, dark or open backing) covers Chinese lattice and shoji. Jali and mashrabiya need
+  star and turned-baluster patterns it does not have.
+- **Terraced platforms and stepped pyramids.** Platforms done: `b.terrace` (plain or moulded
+  Sumeru base, flights of steps, balustrade). Stepped pyramids are still boxes.
+- Also added for China: `b.moonGate`, `b.stepGable` (fire gables), `b.coping`, `b.pillars` and
+  `bays()`, and a Chinese palette.
 
 These are platform fixes, to be made as the first region that needs them is written.
 
