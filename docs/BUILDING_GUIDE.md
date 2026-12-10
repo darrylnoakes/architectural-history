@@ -63,6 +63,11 @@ the named features up close on foot.
   `npx tsx tools/plot-clearance.ts <region>` from `apps/town`: it lists every pair of plots whose
   buildings share ground while both stand, and every building that reaches onto a carriageway.
   Bridges cross their roads' ends and are listed too; nothing else should be.
+- A new stage in a lineage changes every plot of that lineage that does not `keep` an older one:
+  such a plot adopts the stage, and a stage without `builtUntil` also changes the dates of the one
+  before it. Before adding a stage, save `npx tsx tools/plot-schedule.ts <region>` (from
+  `apps/town`), which prints what stands on every plot and when; afterwards compare. Give the plots
+  that should not change a `skip` for the new stage, until only the plots meant to change differ.
 - The town can be seen at night, and the palette decides what a model does then. Anything painted
   `P.windowLit`, `P.neonRed` or `P.neonBlue` is a light and shines; of the panes painted
   `P.windowDark` or `P.glassDark` about four in ten have a light on behind them (each separate pane
