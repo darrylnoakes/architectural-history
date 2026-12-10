@@ -1,5 +1,6 @@
 import { P, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
-import { archWindow, lettering, sawtooth, sawtoothEnds } from './shared';
+import { archWindow, sawtooth, sawtoothEnds } from './shared';
+import { lettering as sign } from '../market/retail';
 
 /** The parts of the works: office range on the street, erecting shop, machine shop, foundry. */
 const O = { x: -8, z: 10, w: 22, d: 6.8, h: 8.6 };
@@ -74,7 +75,7 @@ export const engineeringWorks: BuildingDef = {
     b.stairs(2.4, 0.36, 0.6, 2, stone, { at: [O.x, 0, of + 0.3] });
     // the firm's name painted in a band under the cornice
     b.panel(O.w - 2.2, 0.9, P.cream, { at: [O.x, 7.3, of], facing: '+z', depth: 0.03 });
-    lettering(b, [6, 1, 4, 9], 0.62, P.black, [O.x, 7.44, of + 0.03], '+z');
+    sign(b, 'TREMLOW ENGINEERS', 0.62, P.black, [O.x, 7.44, of + 0.03]);
     // side and back windows
     archWindow(b, 1.2, 2.2, { at: [O.x - O.w / 2, 1.0, O.z], facing: '-x', head: 'round', frame, glass });
     archWindow(b, 1.4, 2.4, { at: [O.x - O.w / 2, 4.4, O.z], facing: '-x', head: 'round', frame, glass });

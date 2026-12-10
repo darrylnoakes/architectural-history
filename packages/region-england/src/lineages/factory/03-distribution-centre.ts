@@ -1,5 +1,6 @@
 import { P, car, lamp, linspace, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
-import { bays, fence, lettering, tractorUnit, trailer } from './shared';
+import { bays, fence, tractorUnit, trailer } from './shared';
+import { lettering as sign } from '../market/retail';
 
 /** The shed: its ends, back and front (where the docks are), eaves height and the rise of the roof. */
 const S = { x0: -31, x1: 31, z0: -21.7, z1: -1, h: 13, rise: 1.6 };
@@ -102,7 +103,7 @@ export const distributionCentre: BuildingDef = {
     // ---- the company's name high on the front, lit at night
     b.box(2.6, 2.6, 0.12, brand, { at: [-7.6, 9.6, S.z1 + 0.06] });
     b.box(1.2, 1.2, 0.06, white, { at: [-7.6, 10.3, S.z1 + 0.14], rotY: Math.PI / 4, jitter: false });
-    lettering(b, [6, 9], 1.3, P.neonBlue, [3.4, 10.2, S.z1 + 0.02], '+z');
+    sign(b, 'MERETON FREIGHT', 1.3, P.neonBlue, [3.4, 10.2, S.z1 + 0.02]);
 
     // ---- the docks: door, rubber shelter, leveller, bumpers and a stop-go light at each
     DOCKS.forEach((x, k) => {
