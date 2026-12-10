@@ -205,7 +205,8 @@ export const eras: Era[] = [
     summary:
       'The tower blocks fall from favour and some are blown up; the old centre is cleaned, pedestrianised and listed. The state and the ' +
       'cities compete in showpiece buildings, from the Pompidou Centre onward, and the high-speed train puts the town an hour from Paris. New ' +
-      'housing is low, timber-clad and thrifty with energy, and old factories and markets are kept and given new uses.',
+      'housing is low, timber-clad and thrifty with energy, and old factories and markets are kept and given new uses. Out on the edge, by the ' +
+      'main roads and the by-pass, grow the sheds of the zone d’activités, the big boxes of the zone commerciale and the warehouses of logistics.',
     traits: ['Old buildings restored and reused', 'Glass and steel showpieces', 'Pedestrian streets and trams', 'Low-energy timber housing', 'Slabs demolished or remodelled'],
     materials: ['Glass and steel', 'Timber cladding', 'Exposed concrete', 'Zinc', 'Photovoltaic panels'],
     color: 0x5b9bb5,

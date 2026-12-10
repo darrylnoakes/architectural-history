@@ -55,7 +55,7 @@ theatre and prefecture on the boulevard, the quarter of united Italy and the sta
 river, the housing estates beyond the east gate. Every stage of every lineage stands somewhere.
 
 From the 1880s the old centre stays as it is and the city grows round it, as the provincial
-capitals of central Italy did, to about 210 plots by today. Each new quarter keeps to its own bank
+capitals of central Italy did, to about 235 plots by today. Each new quarter keeps to its own bank
 (no new crossing is built) and stands on new ground:
 
 - **1885 to 1914, the quarter by the station.** The viale runs on east of the boulevard bridge
@@ -72,10 +72,22 @@ capitals of central Italy did, to about 210 plots by today. Each new quarter kee
   beyond the railway, reached by a level crossing. By 1980 they cover more ground than everything
   before them. A megastructure goes up at the edge in 1978, beside the tangenziale of 1972, which
   swings round the south of the city.
-- **1980 to today, the edge.** Little but low-energy flats and social housing on the last lots
-  beyond the railway and on the eastern road, two contemporary villas at the end of the villini, and
-  one of the 1960s works reused. The lineages have no stage for the housing of 1985 to 2010, nor for
-  the retail parks and warehouses of the edge, so those decades are quieter here than they were.
+- **1906 onward, the works by the tracks.** East of the road south, just over the level crossing, a
+  lane (via delle Officine) leads to an engineering works (`officine-meccaniche`, the hero plot of
+  `officina`) with its siding along the main line. It is kept: the brick sheds and the chimney are
+  still standing today.
+- **1970 to 2010, the south-east edge.** Between the railway and the tangenziale, east of the road
+  south, the town lays out an artisans' zone in 1970: via delle Officine carried on along the tracks
+  and via dell'Artigianato down to the ring road, with five `capannone` sheds of small firms built
+  between 1971 and 1988. From 1985 the fields between it and the road south fill with the housing of
+  the edge: ten rows of `villette-a-schiera` on a close, via dei Ciliegi (1985 to 2005), and seven
+  `cooperative-flats` on PEEP land along via dei Tigli, carried on east of the road south (1987 to
+  2006). On the corner where via dei Tigli meets the road south, backing onto the ring road, a
+  `centro-commerciale` opens in 1993; where via dell'Artigianato reaches the tangenziale a
+  `logistics-hub` follows in 2008.
+- **1980 to today, the last lots.** Low-energy flats and social housing on the last lots beyond the
+  railway and on the eastern road, two contemporary villas at the end of the villini, and one of the
+  1960s works reused.
 
 The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs between the three gate
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)

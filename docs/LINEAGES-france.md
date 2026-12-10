@@ -93,13 +93,19 @@ towns did (each plot has its `since`):
 - **The railway age (1840 to 1914).** Spinning mills on the south bank below the town, along the
   rue des Filatures. Beyond the line, crossed at grade, a workers' faubourg: courées, flats over
   shops, houses of 1900, an iron market hall and a brasserie at the level crossing, along the rue
-  du Faubourg, the rue de la Voie and the rue des Tisserands, with allotments behind. A few houses
-  on the road to Reims past the abbey. After 1885, where the western and northern ramparts stood,
-  blocks of flats, houses of 1900 and Art Nouveau villas on the boulevards and the new avenue de
-  l'Esplanade north of them.
+  du Faubourg, the rue de la Voie and the rue des Tisserands, with allotments behind. From the
+  1880s three steam weaving mills of the woollen trade (`usine`), which burn coal and do not need
+  the river, on dry ground by the railway: one on the rue des Filatures opposite the spinning mills,
+  its back to the line (1892); one at the end of the rue des Tisserands (1884, the lineage's hero);
+  one on the road to Paris by the line west of the faubourg, opposite the end of the rue de la Voie
+  (1888). A few houses on the road to Reims past the abbey. After 1885, where the western and
+  northern ramparts stood, blocks of flats, houses of 1900 and Art Nouveau villas on the
+  boulevards and the new avenue de l'Esplanade north of them.
 - **War and Reconstruction.** The new quarters nearest the old town (the boulevards, the avenue,
   the station side) and the road to Reims, on the side of the front, are struck in 1915 like the
   centre and rebuilt in the 1920s; a shelled courée behind the station comes back as cottages. The
+  weaving mill on the rue des Filatures is shelled too and not rebuilt: its ruin is cleared in 1922
+  (the firm rebuilt at Reims with its war damages) and the ground lies empty until the ZUP. The
   rue des Jardins behind the château's park and the empty lots of the avenue fill with the houses
   of the Reconstruction, a white villa goes up at the end of the avenue, and a garden suburb
   (cité-jardin) is laid out round a green beyond the faubourg.
@@ -108,15 +114,25 @@ towns did (each plot has its `since`):
   courées cleared for blocks of flats or a car park; the lotissements of pavillons north of the
   town and out past the castle hill; a lorry drivers' stop on the road to Flanders; and in 1978 the
   rocade, a four-lane by-pass in an arc round the north between the road from the west and the
-  road to Reims, so that it crosses neither the river nor the railway.
-- **The last fifty years.** Cul-de-sacs off the lotissement in the 1980s; a second hypermarket by
-  the rocade (1988); in the ZUP one tower blown up (2006) and three slabs replaced by low housing
-  after 2012; the shelled mill nearest the station turned into studios and a concert hall; an
-  écoquartier on the ground of the mill demolished in 1988; and a glass house on the last empty
-  lot of the avenue.
+  road to Reims, so that it crosses neither the river nor the railway. The textile trade declines
+  from the 1950s: the weaving mill at the end of the rue des Tisserands closes but stands to this
+  day; the one on the road to Paris stands empty.
+- **The last fifty years.** A zone d'activités beyond the faubourg (1976 to 1988): the rue des
+  Tisserands carried on west across the road to Paris as the rue de l'Artisanat, with three plots
+  of small coloured sheds (`zone-artisanale`) on it, south of the grain silo, and a fourth on the
+  ground of the closed weaving mill at its corner, cleared in 1980; one lot is still empty.
+  Cul-de-sacs off the lotissement in the 1980s; a second hypermarket by the rocade on the road to
+  Flanders (1988), and facing it across the rocade, at the entrée de ville, the zone commerciale of
+  big boxes and a fast-food restaurant (1995; the poplars along the road in front of it are
+  felled). In 2006 a logistics platform by the rocade where it meets the road to Reims, its back to
+  the by-pass, on a new spur, the rue des Entrepôts. In the ZUP one tower blown up (2006) and three
+  slabs replaced by low housing after 2012; the shelled mill nearest the station turned into
+  studios and a concert hall; an écoquartier on the ground of the mill demolished in 1988; and a
+  glass house on the last empty lot of the avenue.
 
 - Plots marked `struck: greatWar` are ruins from 1915 until their next stage in the 1920s: the town
-  hall, the works, the covered market, the station and a third of the houses. The bridges are
+  hall, the works, the covered market, the station and a third of the houses. The weaving mill on
+  the rue des Filatures is struck too, but its plot is cleared (`until`) instead. The bridges are
   `struck` in 1940.
 - The wall is drawn by the site between the three gate plots (`town-walls.ts`), from the pieces in
   `lineages/remparts/curtain.ts`. There is none before about 120 BC or between about 20 BC and 290. The late Roman wall of 290 to 1200 is not on this line: it is a much smaller circuit round the forum and the cathedral (`castrumProps` in `town-walls.ts`), with four plain gates, the west one on a plot of its own (`porte-du-castrum`); the triumphal arches stand on the outer gate plots, outside it, and fall into ruin. The count's hall and the first cathedrals draw the stretches of it they stand against.

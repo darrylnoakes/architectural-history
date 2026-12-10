@@ -191,8 +191,10 @@ export const eras: Era[] = [
     summary:
       'Italy turns to the care of what it has: historic centres are closed to traffic and restored, and factories, markets and barracks ' +
       'find new uses. Aldo Rossi’s writing on the memory of cities shapes architects everywhere. New building is rarer and often by ' +
-      'international names, while energy rules bring external insulation, shading and solar roofs to ordinary housing.',
-    traits: ['Old buildings restored and reused', 'Pedestrian historic centres', 'Glass and steel inserted into old fabric', 'Shading screens and solar roofs', 'A few sculptural public buildings'],
+      'international names, while energy rules bring external insulation, shading and solar roofs to ordinary housing. ' +
+      'At the edge the towns go on spreading: rows of terraced villette and cooperative flats, the precast sheds of small firms, ' +
+      'and from the late 1980s shopping centres and warehouses beside the ring roads.',
+    traits: ['Old buildings restored and reused', 'Pedestrian historic centres', 'Glass and steel inserted into old fabric', 'Shading screens and solar roofs', 'A few sculptural public buildings', 'Villette, shopping centres and sheds at the edge'],
     materials: ['Glass and steel', 'Corten steel', 'Insulated render', 'Engineered timber', 'Lead and zinc cladding'],
     color: 0x4f8fa8,
     env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.meadow, extent: 470 },

@@ -30,7 +30,10 @@ const N = Math.PI; // front faces north (-z)
  * outside the north gate from 1905, the housing institute's suburb west of the west gate from 1926,
  * the factories down the river, and from the mid 1950s the INA-Casa neighbourhoods and the palazzine
  * of the boom, which by 1980 cover more ground than everything before them, out to the tangenziale.
- * The last decades add only a few low-energy and social housing blocks and two villas.
+ * East of the road south an engineering works stands by the tracks from 1906; from 1970 an artisans'
+ * zone of small firms' sheds grows along the lane to it and down to the ring road, and from the mid
+ * 1980s the fields beside it fill with cooperative flats, terraced villette, a shopping centre and,
+ * in 2008, a logistics warehouse. The last decades add low-energy and social housing blocks and two villas.
  */
 export const plots: Plot[] = [
   // --- the seat of power: on the north side of Piazza Grande, with the fountain in front of it

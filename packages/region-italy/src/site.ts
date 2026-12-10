@@ -17,7 +17,11 @@ import { wallClearings, wallDetail, wallProps } from './town-walls';
  * west gate, and in the 1950s an INA-Casa loop between the western road and the river; from 1954 a
  * level crossing west of the station leads to a grid of boom streets beyond the railway (Viale
  * Europa and the streets behind it); and in 1972 the tangenziale, a dual carriageway, swings round
- * the south of it all. No new street crosses the river: each new quarter keeps to its own bank.
+ * the south of it all. East of the road south, just over the level crossing, a lane leads from 1906
+ * to an engineering works by the tracks; from 1970 it runs on through an artisans' zone and down
+ * via dell'Artigianato to the ring road, and from 1985 via dei Tigli is carried on east of the road
+ * south and via dei Ciliegi laid out beside it for the cooperative flats and villette of the edge.
+ * No new street crosses the river: each new quarter keeps to its own bank.
  * The plots that line these streets are in `plots.ts`.
  */
 

@@ -108,7 +108,7 @@ export const NEW_PARIS_ROAD: [number, number][] = [[-150, 136], [-153, 200], [-1
  */
 export const ARTISANAT = { z: 270, x0: -136.9, x1: -262, since: 1976 };
 /** The rue des Entrepôts (2005): a spur north off the road to Reims, along the inside of the rocade. */
-export const ENTREPOTS = { x: 315, z0: -12, z1: -100, since: 2005 };
+export const ENTREPOTS = { x: 315, z0: -12, z1: -92, since: 2005 };
 /**
  * The zone commerciale of the 1990s on the road to Flanders just outside the rocade, opposite the
  * second hypermarket: the poplars along the road in front of it are felled when it is built.
@@ -241,7 +241,7 @@ const lateLampSpots: { since: number; spots: [number, number, number][] } [] = [
   { since: 1968, spots: [[20, -279.4, 0], [70, -270.6, Math.PI], [110, -279.4, 0], [145, -270.6, Math.PI]] },
   // the rue de l'Artisanat, on the side of the street the works leave open (each works has its own lamp)
   { since: ARTISANAT.since, spots: [[-150, 265.6, 0], [-180, 265.6, 0], [-245, 265.6, 0], [-240, 274.4, Math.PI]] },
-  { since: ENTREPOTS.since, spots: [[310.3, -32, Math.PI / 2], [310.3, -62, Math.PI / 2], [310.3, -92, Math.PI / 2]] },
+  { since: ENTREPOTS.since, spots: [[310.3, -32, Math.PI / 2], [310.3, -62, Math.PI / 2], [310.3, -86, Math.PI / 2]] },
 ];
 
 const carSpots: [number, number, number][] = [
