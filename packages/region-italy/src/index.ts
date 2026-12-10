@@ -10,6 +10,7 @@ import duomo from './lineages/duomo';
 import power from './lineages/power';
 import market from './lineages/market';
 import work from './lineages/work';
+import officina from './lineages/officina';
 import bridge from './lineages/bridge';
 import spectacle from './lineages/spectacle';
 import osteria from './lineages/osteria';
@@ -34,7 +35,7 @@ export const italy: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, tenement, palazzo, duomo, power, market, work, bridge, spectacle, osteria, walls, station, fountain],
+  lineages: [home, tenement, palazzo, duomo, power, market, work, officina, bridge, spectacle, osteria, walls, station, fountain],
   plots,
   site,
 };

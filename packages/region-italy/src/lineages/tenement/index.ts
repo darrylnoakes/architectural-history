@@ -11,6 +11,7 @@ import { casaDiRinghiera } from './08-casa-di-ringhiera';
 import { casePopolari } from './09-case-popolari';
 import { inaCasa } from './10-ina-casa';
 import { megastructure } from './11-megastructure';
+import { cooperativeFlats } from './11b-cooperative-flats';
 import { socialHousingToday } from './12-social-housing-today';
 
 const lineage: Lineage = {
@@ -31,6 +32,7 @@ const lineage: Lineage = {
     { from: 1926, builtUntil: 1940, def: casePopolari },
     { from: 1954, builtUntil: 1963, def: inaCasa },
     { from: 1978, builtUntil: 1985, def: megastructure },
+    { from: 1986, builtUntil: 2008, def: cooperativeFlats },
     { from: 2018, def: socialHousingToday },
   ],
 };
