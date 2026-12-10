@@ -7,24 +7,29 @@ without leaving the spot.
 
 Four regions are built:
 
-- **England**: a market town on a river, 500 BC to today. 109 buildings. The Roman town falls into
+- **England**: a market town on a river, 500 BC to today. 128 buildings. The Roman town falls into
   ruin and is forgotten; almost everything is rebuilt again and again. From 1850 it spreads:
-  terraces by the railway, council cottages and ribbons of semis, estates and a tower, a by-pass.
-- **Italy**: a city on a river in central Italy, 750 BC to today. 129 buildings. The city is never
+  terraces and an engineering works by the railway, whose viaduct carries a station; council
+  cottages and ribbons of semis; prefabs, council houses and bungalows after 1945; estates and a
+  tower; closes of 1980s houses; and a by-pass with its superstore, retail park and sheds. A farm
+  in the fields is followed from enclosure to today.
+- **Italy**: a city on a river in central Italy, 750 BC to today. 135 buildings. The city is never
   abandoned and keeps what it builds in stone, so the old centre stops rebuilding in the Middle
   Ages, the Renaissance and the Baroque, and the newer stages of each story stand on new ground:
   the villas outside the gate, the quarter of united Italy beyond the river, and street after
-  street of apartment blocks from the boom years, out to the ring road.
+  street of apartment blocks from the boom years, out to the ring road, where an engineering
+  works, the sheds of small firms, a shopping centre and rows of villette now stand.
   A wall runs round it between three gates and changes with them, from earth rampart to angled
   bastions, until most of it comes down for a boulevard after 1870.
 - **France**: a cathedral city of the north, between Paris and the Belgian border, 300 BC to today.
-  132 buildings. Its breaks are disasters with dates: sacked in 275 and shrunk behind a wall of its
+  136 buildings. Its breaks are disasters with dates: sacked in 275 and shrunk behind a wall of its
   own ruins; the cathedral rebuilt in the Gothic that began at the abbey outside its gate; stripped
   by the Revolution; and shelled between 1914 and 1918, so that chosen plots stand in ruins from
   1915 and come back in the Art Deco of the 1920s. It adds two things the others lack: an abbey,
   and a castle on a hill that gives way to a château with a formal garden. Round the old town
   grow the mills and workers' streets of the faubourg, a garden suburb, slabs and towers,
-  pavillons, and a rocade with its hypermarket.
+  pavillons, a zone d'activités, and a rocade with its hypermarket, zone commerciale and
+  logistics platform.
 - **United States**: a town in eastern Pennsylvania that becomes a city, AD 1000 to today.
   101 buildings. For seven centuries it is a Lenape hamlet of bark houses by a ford; then the
   land is taken, a town is surveyed over it on a grid round a central square, and in under three
@@ -77,10 +82,10 @@ packages/
   kit/               Procedural low-poly building kit: the Builder, the palette, shared types.
   engine/            Renderer set-up, sky and sun, camera modes (model / walk / fly), the time scale.
   region-england/    A region: eras, cross-pollination, the site (river, relief, roads, scenery), the
-                     town plan, and 109 buildings in ten lineages (plus one-off extras), each a
+                     town plan, and 128 buildings in fourteen lineages, each a
                      generator function plus its card text.
-  region-italy/      The same for Italy: 129 buildings in thirteen lineages.
-  region-france/     And for France: 132 buildings in fourteen lineages.
+  region-italy/      The same for Italy: 135 buildings in fourteen lineages.
+  region-france/     And for France: 136 buildings in fifteen lineages.
   region-usa/        And for the United States: 101 buildings in thirteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
@@ -131,12 +136,10 @@ Recorded here so they are not lost; none of this is built.
   with driving as well as walking and flying.
 - **More regions.** China, Japan, India, Egypt, Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
-- **Buildings the grown towns still lack.** All four towns now spread to about two hundred plots,
-  from the railway age to ring roads, using the buildings they had. That showed what is missing:
-  ordinary housing of about 1945 to 1962 and 1975 to 2012 in England, and of about 1985 to 2010
-  in Italy; edge-of-town shops and warehouses in the three European towns; factories that can
-  stand away from the river (every works stage there has a river wall); a station and a later
-  farm for England, whose railway is still only a viaduct.
+- **Factories between the wars.** The works that stand away from the river (England's factory,
+  Italy's officina, France's usine) each go from an engineering works or mill of about 1900
+  straight to the sheds of the 1970s. So the French mill shelled in 1915 cannot be rebuilt, and
+  the English works' ground lies empty from 1981 until houses are built on it in 1999.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.
 - **A date-range filter in the library**, beside the era filter.
