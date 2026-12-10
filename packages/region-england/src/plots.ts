@@ -57,7 +57,8 @@ export const plots: Plot[] = [
   { id: 'culture', lineage: 'culture', x: -66, z: 27, rotY: N, seed: 16, hero: true },
   { id: 'inn', lineage: 'inn', x: -18, z: -36, rotY: S, seed: 17, hero: true },
   { id: 'chapel', lineage: 'chapel', x: 29, z: 58, rotY: N, seed: 18, hero: true },
-  { id: 'farm', lineage: 'farm', x: -128, z: 44, rotY: N, seed: 19, hero: true },
+  // (the longhouse's holding was given up after the Black Death; the later farm stands out in the fields)
+  { id: 'farm', lineage: 'farm', x: -128, z: 44, rotY: N, seed: 19, hero: true, until: 1400 },
 
   // --- the big house, and later villas
   { id: 'merchant-1', lineage: 'merchant', x: -42, z: -18.5, rotY: S, seed: 21, hero: true },
