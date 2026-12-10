@@ -1,4 +1,7 @@
 import type { Lineage } from '@ah/kit';
+import { renewedBy } from '../../ends';
+import { hanManor } from './01-han-manor';
+import { aristocratVilla } from './02-aristocrat-villa';
 import { mingGarden1530 } from './04-ming-garden';
 import { merchantMansion } from './05-merchant-mansion';
 import { westernWing } from './06-western-wing';
@@ -10,6 +13,8 @@ const lineage: Lineage = {
   role: 'The richest household in town and the garden behind its blank white walls, from a Han manor to the Ming scholar’s garden that became a public park, a merchant’s Western wing and a new-Chinese-style villa.',
   plotSize: [44, 50],
   stages: [
+    { from: 100, end: renewedBy(350), def: hanManor },
+    { from: 380, end: renewedBy(700), def: aristocratVilla },
     { from: 1530, def: mingGarden1530 },
     { from: 1770, builtUntil: 1850, def: merchantMansion },
     { from: 1899, def: westernWing },

@@ -1130,3 +1130,88 @@ export function theatreCourt(b: Builder): void {
   b.collider(0.4, PLAN.Z1 - 11, { at: [-15.6, 0, (11 + PLAN.Z1) / 2] });
   paving(b, -15.4, -3.6, 15.6, 18.2, P.jinshanGranite);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Early halls (Han, Jin): a plain timber-framed hall on a low platform, built facing +z in its own
+// frame and turned into place, with an optional open veranda of posts, a door, barred windows and
+// a straight or gently curved roof.
+
+export interface PlainHallSpec {
+  at: Pt;
+  /** Turn about Y (0: the front faces +z). */
+  rotY?: number;
+  /** Width and depth of the walled body. */
+  w: number;
+  d: number;
+  /** Wall height above the platform. */
+  h: number;
+  base?: number;
+  baseColor?: number;
+  /** Depth of an open veranda in front of the body (0 for none). */
+  veranda?: number;
+  /** Posts across the front (corners included). */
+  posts?: number;
+  rise: number;
+  form?: RoofForm;
+  sag?: number;
+  upturn?: number;
+  overhang?: number;
+  ridgeEnds?: RidgeEnd;
+  wall?: number;
+  timber?: number;
+  roof?: number;
+  /** A door in the middle of the front (default true). */
+  door?: boolean;
+  /** Windows of plain upright bars either side of the door. */
+  windows?: number;
+  /** Bamboo blinds rolled half down between the veranda posts. */
+  blinds?: boolean;
+}
+
+export function plainHall(b: Builder, s: PlainHallSpec): void {
+  const base = s.base ?? 0.3;
+  const v = s.veranda ?? 0;
+  const timber = s.timber ?? P.tungOilWood;
+  const wall = s.wall ?? P.whitewash;
+  const D = s.d + v;
+  const zf = (s.d - v) / 2; // front of the walled body
+  const zv = D / 2; // front of the veranda
+  const n = s.posts ?? 4;
+  b.group({ at: [s.at[0], 0, s.at[1]], rotY: s.rotY ?? 0 }, () => {
+    b.box(s.w + 0.6, base, D + 0.6, s.baseColor ?? P.rammedEarth, { at: [0, 0, 0] });
+    b.box(s.w, s.h, s.d, wall, { at: [0, base, -v / 2] });
+    // posts and a lintel across the front
+    for (let i = 0; i < n; i++) {
+      const px = -s.w / 2 + 0.12 + (i * (s.w - 0.24)) / (n - 1);
+      b.box(0.24, s.h, 0.24, timber, { at: [px, base, (v > 0 ? zv : zf) - 0.1] });
+    }
+    b.box(s.w + 0.1, 0.3, 0.26, timber, { at: [0, base + s.h - 0.3, (v > 0 ? zv : zf) - 0.1] });
+    if (v > 0) b.deck(s.w, v, base, { at: [0, 0, zf + v / 2] });
+    if (s.door ?? true) b.panel(1.5, Math.min(2.3, s.h - 0.4), timber, { at: [0, base, zf], facing: '+z', depth: 0.06 });
+    const nw = s.windows ?? 0;
+    for (let i = 0; i < nw; i++) {
+      const off = 1.6 + ((i + 0.5) * (s.w / 2 - 2.0)) / nw;
+      for (const sd of [-1, 1]) b.window(1.1, 0.9, { at: [sd * off, base + 1.1, zf], facing: '+z', frame: timber, glass: P.paperWindow, bars: [5, 1], border: 0.08 });
+    }
+    if (s.blinds && v > 0) {
+      for (let i = 0; i < n - 1; i++) {
+        const x0 = -s.w / 2 + 0.12 + (i * (s.w - 0.24)) / (n - 1);
+        const x1 = -s.w / 2 + 0.12 + ((i + 1) * (s.w - 0.24)) / (n - 1);
+        if (i === Math.floor((n - 1) / 2)) continue;
+        b.box(x1 - x0 - 0.3, 1.0, 0.03, P.bamboo, { at: [(x0 + x1) / 2, base + s.h - 1.3, zv - 0.1] });
+      }
+    }
+    b.curvedRoof(s.w, D, s.rise, s.roof ?? P.greyTile, {
+      at: [0, base + s.h, 0],
+      form: s.form ?? 'xuanshan',
+      overhang: s.overhang ?? 0.9,
+      sag: s.sag ?? 0,
+      upturn: s.upturn ?? 0,
+      ridgeEnds: s.ridgeEnds ?? 'none',
+      ridge: 'x',
+      wall,
+      segs: 2,
+    });
+  });
+  b.collider(s.w, D, { at: [s.at[0], 0, s.at[1]], rotY: s.rotY ?? 0 });
+}

@@ -271,7 +271,7 @@ function wallLamps(b: Builder, x0: number, x1: number, y: number, z: number): vo
     b.box(0.14, 1.4, 0.14, P.castIron, { at: [x, y, z], ...NJ });
     b.box(0.3, 0.32, 0.3, P.windowLit, { at: [x, y + 1.4, z], ...NJ });
     b.box(0.38, 0.06, 0.38, P.castIron, { at: [x, y + 1.72, z], ...NJ });
-    b.light([x, y, z], 5, 0xfff0d8);
+    b.light([x, y, z], 3.2, 0xfff0d8);
   }
 }
 

@@ -31,7 +31,7 @@ const UP_BR = { size: 0.24, tiers: 2, perBay: 1, xs: CORE_X, zs: CORE_Z };
 const UP_Y = roofSeat(BASE + COREH + bracketBandHeight(UP_BR), UP_RISE, UP_SAG, CD / 2, UP_BR);
 
 /** A two-storey tower for the bell or the drum: a plastered brick lower storey, a timber upper storey, a hip-and-gable roof. */
-export function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', timber: number, plaster: number, tile: number = P.greyTile, ridge: number = P.greyTileLight): void {
+function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', timber: number, plaster: number, tile: number = P.greyTile, ridge: number = P.greyTileLight): void {
   b.collider(5.6, 5.6, { at });
   b.group({ at }, () => {
     const s = 5.2;

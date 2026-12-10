@@ -4,6 +4,8 @@ import { hanGate } from './02-han-gate';
 import { brickWall } from './03-brick-wall';
 import { yuanGate } from './04-yuan-gate';
 import { qingGate } from './05-qing-gate';
+import { cutGate } from './06-cut-gate';
+import { rebuiltGate } from './07-rebuilt-gate';
 import { yuanRazing } from '../../ends';
 
 const lineage: Lineage = {
@@ -18,6 +20,8 @@ const lineage: Lineage = {
     { from: 922, end: yuanRazing, def: brickWall },
     { from: 1351, def: yuanGate },
     { from: 1662, def: qingGate },
+    { from: 1931, def: cutGate },
+    { from: 2012, def: rebuiltGate },
   ],
 };
 

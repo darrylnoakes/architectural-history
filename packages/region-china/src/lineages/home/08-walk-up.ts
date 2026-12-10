@@ -159,8 +159,9 @@ export const walkUp: BuildingDef = {
     b.panel(1.4, 1.1, P.windowDark, { at: [gx, 1.0, -0.5], facing: '+z', depth: 0.04 });
     b.panel(0.9, 2.1, P.aluminium, { at: [gx + 0.5, 0, -3.5], facing: '-z', depth: 0.04 });
     b.box(0.3, 1.0, 0.3, P.cladYellow, { at: [gx - 1.5, 0, -4.3] });
-    b.box(0.1, 0.1, 3.4, P.sloganRed, { at: [gx - 1.5, 0.95, -6.0], jitter: false });
-    b.tree(b.range(4.0, 5.0), { at: [-8.0, 0, 6.2], kind: 'round', color: P.leafDark });
-    b.tree(b.range(4.0, 5.0), { at: [7.0, 0, 6.2], kind: 'round', color: P.leaf });
+    b.box(0.1, 0.1, 2.5, P.sloganRed, { at: [gx - 1.5, 0.95, -5.55], jitter: false });
+    // two camphor trees at the south corners, kept small enough to stay inside the plot
+    b.tree(b.range(3.6, 4.0), { at: [-14.4, 0, 4.9], kind: 'round', color: P.leafDark });
+    b.tree(b.range(3.6, 4.0), { at: [14.4, 0, 4.6], kind: 'round', color: P.leaf });
   },
 };

@@ -237,6 +237,10 @@ export interface HallFrame {
   segs?: number;
   /** Leave the perimeter columns to the caller (to draw them some other way). */
   noPillars?: boolean;
+  /** Leaves of lattice doors in each door bay (default 6 in a wide bay, else 4). */
+  leaves?: number;
+  /** Cells of the window lattice (default by the width of the bay). */
+  windowCells?: [number, number];
   /** Leave the middle bay of the back wall open (a gate hall or a hall that is walked through). */
   openBack?: boolean;
 }
@@ -302,7 +306,7 @@ export function hallFrame(b: Builder, f: HallFrame): number {
       b.box(bw, wallH - dh, t * 0.8, plaster, { at: [xm, base + dh, doorZ] });
       b.lattice(bw * 0.7, (wallH - dh) * 0.6, timber, { at: [xm, base + dh + (wallH - dh) * 0.2, doorZ + t * 0.4], facing: '+z', pattern: 'bars', cells: [Math.round(bw * 3), 1] });
     } else if (isDoor) {
-      const leaves = bw > 3.6 ? 6 : 4;
+      const leaves = f.leaves ?? (bw > 3.6 ? 6 : 4);
       const lh = Math.min(3.3, wallH * 0.78);
       for (const x of spread(leaves, x0, x1)) {
         b.lattice(bw / leaves - 0.02, lh, timber, { at: [x, base, doorZ], facing: '+z', pattern: 'grid', lower: 0.36, cells: [2, 5] });
@@ -322,7 +326,7 @@ export function hallFrame(b: Builder, f: HallFrame): number {
         at: [xm, base + sill, doorZ + t * 0.4],
         facing: '+z',
         pattern: f.windows,
-        cells: f.windows === 'bars' ? [Math.round(bw * 3.2), 1] : [Math.max(3, Math.round(bw * 1.6)), 4],
+        cells: f.windowCells ?? (f.windows === 'bars' ? [Math.round(bw * 3.2), 1] : [Math.max(3, Math.round(bw * 1.6)), 4]),
       });
     }
   }

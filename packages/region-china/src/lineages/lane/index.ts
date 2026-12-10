@@ -1,13 +1,14 @@
 import type { Lineage } from '@ah/kit';
+import { renewedBy } from '../../ends';
+import { rentalRow } from './01-rental-row';
 
-/** Stub: the author fills `stages` from docs/LINEAGES-china.md. */
 const lineage: Lineage = {
   id: 'lane',
   name: 'Lane and Block',
   kind: 'workers',
   role: 'Rooms built in rows to rent or to allot: Song street rooms, a Ming weavers’ row over the canal, a Shanghai-style lane, mill workers’ shanties, and the blocks of the work unit and the resettled village.',
   plotSize: [26, 18],
-  stages: [],
+  stages: [{ from: 1135, builtUntil: 1270, end: renewedBy(1500), def: rentalRow }],
 };
 
 export default lineage;
