@@ -129,12 +129,12 @@ export const lowRiseEstate: BuildingDef = {
     b.box(0.08, 0.9, 1.2, stain, { at: [bx0, BY, bz] });
     b.box(0.08, 0.9, 1.2, stain, { at: [bx1, BY, bz] });
     const sz0 = ZFC + 1.2;
-    const run = 5.0;
-    b.stairs(1.1, BY, run, 18, P.concrete, { at: [3.75, 0, sz0 + run / 2] });
+    const run = 6.4; // 28 steps of 19 cm rise and 23 cm going
+    b.stairs(1.1, BY, run, 28, P.concrete, { at: [3.75, 0, sz0 + run / 2] });
     b.beam([4.32, 1.0, sz0 + run], [4.32, BY + 0.9, sz0], 0.08, 0.08, stain);
-    for (let i = 0; i <= 4; i++) {
-      const z = sz0 + run - (run * i) / 4;
-      const y = (BY * i) / 4;
+    for (let i = 0; i <= 6; i++) {
+      const z = sz0 + run - (run * i) / 6;
+      const y = (BY * i) / 6;
       b.box(0.06, 0.95, 0.06, tint(stain, -0.05), { at: [4.32, y, z] });
     }
     // back of the middle

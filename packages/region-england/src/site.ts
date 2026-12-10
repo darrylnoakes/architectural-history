@@ -25,8 +25,9 @@ import { P, car, lamp, smoothstep, tint, type Builder, type Road, type Site, typ
  * Heron and Wren Closes (1978), Northfield Road inside the by-pass and Northgate outside it (1982,
  * 1984), Foundry Close (1999) and Depot Road (2004).
  * The railway is the viaduct and its station. The viaduct is a prop in two lengths that stop at the
- * ends of the station plot (`VIADUCT.station`), whose stages lay the three bays between them; the
- * station is reached by Station Approach from Albert Street.
+ * ends of the station plot (`VIADUCT.station`), whose stages lay the three bays between them, the
+ * joins hidden inside two stouter piers; the station is reached by Station Approach from Albert
+ * Street.
  * The hills stand back from the town on every side but the south, where the viaduct still crosses
  * the valley from one hillside to the other.
  */
@@ -435,6 +436,17 @@ const props: SiteProp[] = [
         b.box(len, 0.9, 0.3, brick, { at: [cx, h + 0.5, z + 2.8], ...Q });
         b.box(len, 0.12, 0.14, P.iron, { at: [cx, h + 0.5, z - 0.75], ...Q });
         b.box(len, 0.12, 0.14, P.iron, { at: [cx, h + 0.5, z + 0.75], ...Q });
+      }
+      // The station plot's bays are another mesh, and where two meshes butt a hairline shows. So the
+      // two piers at the ends of the station are stouter than the rest: a pilaster up each face, a
+      // stone band across the deck and a capped pier in each parapet, with the joins inside them.
+      for (const x of VIADUCT.station) {
+        b.box(1.6, h, 5.6, brick, { at: [x, 0, z], ...Q });
+        b.box(1.6, 0.54, 6.2, P.sandstone, { at: [x, h, z], ...Q });
+        for (const s of [-1, 1]) {
+          b.box(1.6, 1.0, 0.5, brick, { at: [x, h + 0.54, z + s * 2.8], ...Q });
+          b.box(1.8, 0.12, 0.7, P.gritstone, { at: [x, h + 1.54, z + s * 2.8], ...Q });
+        }
       }
       for (const s of [-1, 1]) {
         b.extrude([[0, 0], [90, 0], [0, h + 0.5]], 7, P.grass, { at: [s * half, 0, z], rotY: s > 0 ? 0 : Math.PI });

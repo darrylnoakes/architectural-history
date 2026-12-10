@@ -57,7 +57,7 @@ everything after them is new ground, each plot appearing in the year its first b
   stands at the foot of the viaduct just east of London Road, in place of three of its bays, at
   the head of Station Approach, a short street down from Albert Street; it is rebuilt in
   1885, cut to a halt in 1971 and rebuilt again in 2012. The engineering works (1878) stands by the
-  viaduct at the end of East Street, which is carried on south to it; it closes in 1981. Victorian
+  viaduct at the end of East Street, which is carried on south to it; it is pulled down in 1997. Victorian
   villas and then Arts and Crafts houses along the North Road, the better road out. Terraces along
   Cross Street West.
 - **Between the wars.** Haig Avenue, the council's cottages off the North Road (1921 to 1938);
@@ -86,12 +86,14 @@ everything after them is new ground, each plot appearing in the year its first b
   1960s sheds rebuilt as a maker space (2017); an architect's glass house on the hill (2004).
 
 Most new plots keep the building they were built as: a terrace of 1870 is still a terrace of 1870.
-The prefabs do not (they were built to last ten years), nor does the engineering works.
+The prefabs do not (built to last ten years, they stand for nearly thirty, as many did), nor does the engineering works.
 The hills begin 215 m from the centre only to the south, where the viaduct runs from hillside to
 hillside, and 140 m further out everywhere else, which leaves the town level ground to grow on;
 the ground has been levelled where the engineering works and Foundry Close, and the superstore and
 retail park, reach the foot of the hills. The viaduct is a site prop in two lengths, which stop at
-the station plot's ends: the plot lays the three bays between them.
+the station plot's ends: the plot lays the three bays between them. The two piers where they meet
+are stouter than the rest, with a pilaster up each face and a capped pier in each parapet, so that
+the joins between the prop and the plot lie inside them.
 
 ---
 

@@ -105,7 +105,7 @@ export const prefabBungalows: BuildingDef = {
     'Bombing had destroyed or damaged hundreds of thousands of homes, and the men coming home from the war needed somewhere to live at once. ' +
     'Under the Housing (Temporary Accommodation) Act of 1944 the government had bungalows made in factories, some of which had built aircraft in the war, and about 156,000 were put up between 1945 and 1949, each on a concrete slab in its own garden. ' +
     'This one is the Arcon Mark V: a light steel frame bolted together on site and clad in corrugated asbestos-cement sheet, which curves over at the eaves into the shallow roof. ' +
-    'They were meant to last ten years, yet with a fitted kitchen, a fridge, a bathroom and hot water they were better homes than many of the terraces they replaced, and their tenants were often sorry to see them go.',
+    'They were meant to last ten years, but many stood for twenty or thirty, as these do, and a few are lived in still. With a fitted kitchen, a fridge, a bathroom and hot water they were better homes than many of the terraces they replaced, and their tenants were often sorry to see them go.',
   materials: ['steel frame', 'corrugated asbestos-cement sheet', 'concrete slab', 'steel windows'],
   modelledOn: 'The Arcon Mark V at the Avoncroft Museum of Historic Buildings, Bromsgrove; the gardens after the Excalibur Estate, Catford',
   lookFor: [

@@ -135,7 +135,7 @@ export const fiftiesBungalow: BuildingDef = {
     // a pair of side-hung timber doors
     b.panel(gw - 0.3, 2.0, door, { at: [gx, 0.1, gzf], facing: '+z' });
     b.panel(0.04, 2.0, tint(door, -0.15), { at: [gx, 0.1, gzf + 0.05], facing: '+z' });
-    b.window(1.0, 0.6, { at: [gx + gw / 2, 1.1, gzc - 0.8], facing: '+x', frame: P.white, glass, bars: [2, 1], border: 0.05 });
+    b.window(1.0, 0.6, { at: [gx + gw / 2, 1.1, gzc - 0.8], facing: '+x', frame: P.white, glass, bars: [2, 1], border: 0.05, glow: false });
 
     // drive of two concrete strips, then the front garden: path, lawn, rose bed, low wall and privet
     const fz = 8.7;

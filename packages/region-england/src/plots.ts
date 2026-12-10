@@ -29,7 +29,7 @@ const LATER = ['low-rise-estate', 'housing-association-homes'];
  * every year of every plot plausible are in `plotSchedule` (packages/engine/src/time.ts).
  *
  * The first list is the old town, which stays as it was, and the plots that stand alone: one of each
- * civic lineage, the station on the viaduct (1848) and the engineering works by it (1878 to 1981).
+ * civic lineage, the station on the viaduct (1848) and the engineering works by it (1878 to 1997).
  * After it the town grows on new ground, each plot appearing (`since`) in the year its first
  * building went up:
  *  - the railway age, 1850 to 1914: Mill End, back-to-backs along Mill Lane facing the works and
@@ -71,9 +71,9 @@ export const plots: Plot[] = [
   // the station, high on the viaduct: the plot lays three bays of it between the piers at x = 14
   // and x = 56, its track (local z = -9.4) on the viaduct's centre line, its yard facing the town
   { id: 'station', lineage: 'station', x: (VIADUCT.station[0] + VIADUCT.station[1]) / 2, z: VIADUCT.z - 9.4, rotY: N, seed: 24, hero: true },
-  // the engineering works by the viaduct, at the end of East Street; it closed in 1981 and its
-  // ground lay empty until the town houses of Foundry Close were built on it
-  { id: 'factory', lineage: 'factory', x: 157.5, z: 178, rotY: W, seed: 25, hero: true, keep: 'engineering-works', until: 1981 },
+  // the engineering works by the viaduct, at the end of East Street; it was pulled down in 1997 and
+  // the town houses of Foundry Close were built on its ground
+  { id: 'factory', lineage: 'factory', x: 157.5, z: 178, rotY: W, seed: 25, hero: true, keep: 'engineering-works', until: 1997 },
 
   // --- the big house, and later villas
   { id: 'merchant-1', lineage: 'merchant', x: -42, z: -18.5, rotY: S, seed: 21, hero: true },
