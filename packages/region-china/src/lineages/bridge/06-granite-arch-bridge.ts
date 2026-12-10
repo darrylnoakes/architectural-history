@@ -16,7 +16,7 @@ export const graniteArchBridge: BuildingDef = {
   lookFor: [
     { label: 'Semicircular arch', note: 'A full half circle ten metres across, its crown about seven metres above the water.', at: [2.05, 5.8, 0] },
     { label: 'Couplet stones', note: 'Upright slabs either side of the arch carry a carved couplet, shown here as abstract strokes.', at: [2.05, 3.2, 6.1] },
-    { label: 'Long flights of steps', note: 'Forty-odd steps each way: the bridge is for people on foot, sedan chairs and porters.', at: [0, 3.6, -8.0] },
+    { label: 'Long flights of steps', note: 'Forty-odd steps each way: the bridge is for people on foot, sedan chairs and porters.', at: [0, 4.1, -8.0] },
     { label: 'Drum stone', note: 'A round-ended stone props the last post of the balustrade at the foot of the steps.', at: [1.9, 0.6, 17.6] },
     { label: 'Creepers', note: 'Plants rooted in the joints of the stone, a familiar sight on the old bridges.', at: [-2.05, 3.0, -6.6] },
   ],

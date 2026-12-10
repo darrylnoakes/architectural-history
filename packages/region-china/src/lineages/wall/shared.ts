@@ -481,6 +481,9 @@ export function masonGateway(b: Builder, stage: 'yuan' | 'qing', o: { timber: nu
   foot(a1, water.x0, front.z0 - 0.1, front.z1 + 0.1);
   foot(land.x0 - 0.1, court.x0 + 0.1, land.z1, front.z0);
   foot(court.x1 - 0.1, water.x0, land.z1, front.z0);
+  foot(water.x0, chamber.x0, front.z0 - 0.1, front.z1 + 0.1);
+  foot(chamber.x1, water.x1 + 0.1, front.z0 - 0.1, front.z1 + 0.1);
+  foot(chamber.x1, water.x1 + 0.1, front.z0 - 0.1, water.z1);
   const w0 = CANAL.x - water.w / 2;
   const w1 = CANAL.x + water.w / 2;
   const springY = CANAL.bed + water.spring;

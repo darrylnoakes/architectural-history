@@ -31,7 +31,7 @@ const UP_BR = { size: 0.24, tiers: 2, perBay: 1, xs: CORE_X, zs: CORE_Z };
 const UP_Y = roofSeat(BASE + COREH + bracketBandHeight(UP_BR), UP_RISE, UP_SAG, CD / 2, UP_BR);
 
 /** A two-storey tower for the bell or the drum: a plastered brick lower storey, a timber upper storey, a hip-and-gable roof. */
-function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', timber: number, plaster: number): void {
+export function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', timber: number, plaster: number, tile: number = P.greyTile, ridge: number = P.greyTileLight): void {
   b.collider(5.6, 5.6, { at });
   b.group({ at }, () => {
     const s = 5.2;
@@ -40,7 +40,7 @@ function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', 
     b.box(s, 3.6, s, plaster, { at: [0, 0.4, 0] });
     b.panel(1.4, 2.4, P.windowDark, { at: [-s / 2, 0.4, 0], facing: kind === 'bell' ? '-x' : '+x', shape: 'round', glow: false });
     b.panel(1.4, 2.4, P.windowDark, { at: [s / 2, 0.4, 0], facing: kind === 'bell' ? '+x' : '-x', shape: 'round', glow: false });
-    b.eaveSkirt(s - 0.4, s - 0.4, 1.3, 0.8, P.greyTile, { at: [0, 3.65, 0], sag: 0.35, upturn: 0.7, sweep: 0.5, ridgeColor: P.greyTileLight, segs: 2 });
+    b.eaveSkirt(s - 0.4, s - 0.4, 1.3, 0.8, tile, { at: [0, 3.65, 0], sag: 0.35, upturn: 0.7, sweep: 0.5, ridgeColor: ridge, segs: 2 });
     // the upper storey: four timber posts, a railing, the bell or drum hung inside
     const xs = [-1.9, 1.9];
     b.pillars(xs, xs, 0.16, 3.0, timber, { at: [0, 4.0, 0], base: null, segs: 6 });
@@ -60,7 +60,7 @@ function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', 
       b.log(0.9, 1.0, P.lacquerRed, { at: [0, 4.4, -0.5], axis: 'z', segs: 10 });
       b.box(1.8, 0.4, 0.3, timber, { at: [0, 4.25, 0] });
     }
-    b.curvedRoof(3.8, 3.8, 2.0, P.greyTile, { at: [0, 7.05, 0], form: 'xieshan', overhang: 1.2, sag: 0.42, upturn: 1.0, sweep: 0.5, segs: 2, ridgeColor: P.greyTileLight, ridgeEnds: 'curl', ridgeH: 0.3, wall: plaster });
+    b.curvedRoof(3.8, 3.8, 2.0, tile, { at: [0, 7.05, 0], form: 'xieshan', overhang: 1.2, sag: 0.42, upturn: 1.0, sweep: 0.5, segs: 2, ridgeColor: ridge, ridgeEnds: 'curl', ridgeH: 0.3, wall: plaster });
   });
 }
 

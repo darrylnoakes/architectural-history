@@ -34,10 +34,10 @@ export const concreteBridge: BuildingDef = {
   materials: ['reinforced concrete', 'cement render', 'cast-iron lamp brackets', 'stone canal walls (older)'],
   modelledOn: 'Generic: the concrete bridges of Suzhou’s new roads of the 1920s and 1930s',
   lookFor: [
-    { label: 'Concrete beams', note: 'Reinforced-concrete beams, steel bars cast inside concrete, span from pier to pier and carry a flat slab.', at: [-4.3, 0.4, -5.6] },
-    { label: 'Column pier', note: 'Each pier is a row of concrete columns under a cross beam, so the water flows between them.', at: [4.4, -0.4, -3.8] },
+    { label: 'Concrete beams', note: 'Reinforced-concrete beams, steel bars cast inside concrete, span from pier to pier and carry a flat slab.', at: [-3.3, 0.5, -5.6] },
+    { label: 'Column pier', note: 'Each pier is a row of concrete columns under a cross beam, so the water flows between them.', at: [3.6, -0.4, -3.8] },
     { label: 'Panelled railing', note: 'Cast concrete panels with openings, between square posts.', at: [4.3, 2.3, 1.5] },
-    { label: 'Electric lamp', note: 'Electric street lighting reached the town early in the twentieth century; the globes are lit at night.', at: [4.0, 5.8, -7.2] },
+    { label: 'Electric lamp', note: 'Electric street lighting reached the town early in the twentieth century; the globes are lit at night.', at: [4.13, 6.6, -7.2] },
     { label: 'Rickshaw', note: 'Rickshaws, pulled by a man running between the shafts, were the town’s taxis from the 1890s; the flat bridge was built for wheels.', at: [-1.6, 2.6, 4.6] },
   ],
   build(b) {

@@ -354,7 +354,7 @@ export function eaveLine(h: number, c: number, overhang: number, sag: number): {
 }
 
 /** A row of round tile-ends (wadang) along an eave from u0 to u1 on a face looking along `facing`. */
-export function tileEnds(f: Flat, at: V3, facing: Facing, u0: number, u1: number, color = P.greyTileLight, step = 0.45, r = 0.09): void {
+export function tileEnds(f: Flat, at: V3, facing: Facing, u0: number, u1: number, color: number = P.greyTileLight, step = 0.45, r = 0.09): void {
   const n = Math.max(1, Math.floor((u1 - u0) / step));
   for (let i = 0; i <= n; i++) f.disc(color, at, facing, u0 + ((u1 - u0) * i) / n, 0, r, 5, 0.06);
 }
@@ -395,7 +395,7 @@ export function lantern(b: Builder, at: V3, r = 0.24, ground = 0): void {
 }
 
 /** A stone lion (a crouched blob on a plinth), looking along +Z of its frame. */
-export function lion(b: Builder, at: V3, rotY = 0, stone = P.jinshanGranite): void {
+export function lion(b: Builder, at: V3, rotY = 0, stone: number = P.jinshanGranite): void {
   b.group({ at, rotY }, () => {
     b.box(0.9, 0.7, 1.2, tint(stone, -0.04), {});
     b.blob(0.42, stone, { at: [0, 1.1, -0.15], stretch: [1, 1.05, 1.25], detail: 0 });
@@ -404,7 +404,7 @@ export function lion(b: Builder, at: V3, rotY = 0, stone = P.jinshanGranite): vo
 }
 
 /** A flagpole with a flag streaming toward +X. */
-export function flagpole(b: Builder, at: V3, h: number, flag = P.sloganRed, base = P.concrete): void {
+export function flagpole(b: Builder, at: V3, h: number, flag: number = P.sloganRed, base: number = P.concrete): void {
   b.cyl(0.55, 0.4, base, { at, segs: 8 });
   b.cyl(0.07, h, P.steel, { at: [at[0], at[1] + 0.4, at[2]], rTop: 0.04, segs: 6 });
   b.box(2.1, 1.4, 0.03, flag, { at: [at[0] + 1.08, at[1] + h - 1.2, at[2]], rot: [0, 0.18, 0] });

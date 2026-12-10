@@ -13,7 +13,8 @@ const ZF = 12; // its front
 const ZB = -26; // its back
 const FL = 5.5; // storey height
 const TOP = 3 * FL; // 16.5
-const AT = { x0: -9, x1: 9, z0: -15, z1: 3 }; // the atrium
+const AT = { x0: -7, x1: 7, z0: -13, z1: 1 }; // the atrium
+const RING = 5; // depth of the galleries round it
 
 /** A flat slab on a plan outline [x, z], from y0 up h, with holes. */
 function planSolid(b: Builder, pts: [number, number][], h: number, color: number, y0 = 0, holes?: [number, number][][], mat?: 'glass'): void {
@@ -52,7 +53,7 @@ export const mall: BuildingDef = {
   lookFor: [
     { label: 'LED wall', note: 'A screen of light-emitting diodes wrapped round the corner, showing advertisements; it lights the plaza at night.', at: [-X - 0.2, 10, ZF - 4] },
     { label: 'Atrium', note: 'A void through all three floors under a glass roof, lined with galleries of shops and crossed by escalators.', at: [0, TOP + 1, -6] },
-    { label: 'Cinema on the roof', note: 'A windowless box of the cinema halls on top, where the auditoriums need no daylight.', at: [3, TOP + 7, 4.4] },
+    { label: 'Cinema on the roof', note: 'A windowless box of the cinema halls on top, where the auditoriums need no daylight.', at: [20.5, TOP + 7, 9.3] },
     { label: 'Car park ramp', note: 'A ramp down to the parking under the mall and the plaza.', at: [31.8, -1.2, 14] },
     { label: 'Electric scooters', note: 'The ordinary way to get about a Chinese city since the middle 2000s.', at: [-14, 1.0, 22.6] },
   ],
@@ -112,7 +113,9 @@ export const mall: BuildingDef = {
     b.light([-X + 6, 0, ZF + 6], 12, 0xa0c8ff);
 
     // ---- the roof: a slab with the atrium hole, the skylight (off in the cut-away), the cinema, plant
-    planSolid(b, rect(-X, X, ZB, ZF), 0.4, P.concreteDark, TOP, [hole]);
+    const gal = rect(AT.x0 - RING, AT.x1 + RING, AT.z0 - RING, AT.z1 + RING);
+    planSolid(b, rect(-X, X, ZB, ZF), 0.4, P.concreteDark, TOP, [gal]);
+    if (!b.cutaway) planSolid(b, gal, 0.4, P.concreteDark, TOP, [hole]);
     b.box(2 * X, 1.0, 0.3, panel, { at: [0, TOP, ZF - 0.15] });
     b.box(2 * X, 1.0, 0.3, panel, { at: [0, TOP, ZB + 0.15] });
     for (const s of [-1, 1]) b.box(0.3, 1.0, D, panel, { at: [s * (X - 0.15), TOP, zc] });
@@ -121,17 +124,19 @@ export const mall: BuildingDef = {
       for (let z = AT.z0; z <= AT.z1; z += 3) b.beam([AT.x0, TOP + 0.45, z], [0, TOP + 2.45, z], 0.15, 0.2, P.steel);
     }
     // the cinema: a dark box on the front half of the roof, its name sign facing the plaza
-    const CZ0 = -4;
-    const CZ1 = 10;
-    b.box(26, 8.5, CZ1 - CZ0, dark, { at: [13, TOP + 0.4, (CZ0 + CZ1) / 2] });
-    b.box(26.4, 0.4, CZ1 - CZ0 + 0.4, tint(dark, 0.08), { at: [13, TOP + 8.9, (CZ0 + CZ1) / 2] });
-    b.box(12, 2.2, 0.3, P.lacquerBlack, { at: [13, TOP + 4.5, CZ1 + 0.15] });
-    strokes(b, 10, 1.6, P.neonBlue, { at: [13, TOP + 4.8, CZ1 + 0.32], n: 4, weight: 0.11 });
+    const CZ0 = -22;
+    const CZ1 = 9;
+    const CX = (AT.x1 + RING + 0.6 + X - 0.5) / 2;
+    const CW = X - 0.5 - (AT.x1 + RING + 0.6);
+    b.box(CW, 8.5, CZ1 - CZ0, dark, { at: [CX, TOP + 0.4, (CZ0 + CZ1) / 2] });
+    b.box(CW + 0.4, 0.4, CZ1 - CZ0 + 0.4, tint(dark, 0.08), { at: [CX, TOP + 8.9, (CZ0 + CZ1) / 2] });
+    b.box(CW - 3, 2.2, 0.3, P.lacquerBlack, { at: [CX, TOP + 4.5, CZ1 + 0.15] });
+    strokes(b, CW - 4.5, 1.6, P.neonBlue, { at: [CX, TOP + 4.8, CZ1 + 0.32], n: 3, weight: 0.11 });
     for (const x of [-20, -14]) b.box(4, 2.5, 6, P.steel, { at: [x, TOP + 0.4, -20] });
 
     // ---- the atrium, seen in the cut-away: floors as galleries round the void, glass balustrades, escalators
     for (let f = 1; f < 3; f++) {
-      planSolid(b, rect(AT.x0 - 6, AT.x1 + 6, AT.z0 - 6, AT.z1 + 6), 0.35, P.concreteWhite, f * FL - 0.35, [hole]);
+      planSolid(b, rect(AT.x0 - RING, AT.x1 + RING, AT.z0 - RING, AT.z1 + RING), 0.35, P.concreteWhite, f * FL - 0.35, [hole]);
       for (const [x0, z0, x1, z1] of [
         [AT.x0, AT.z0, AT.x1, AT.z0],
         [AT.x0, AT.z1, AT.x1, AT.z1],
@@ -142,13 +147,20 @@ export const mall: BuildingDef = {
         b.box(x0 === x1 ? 0.05 : len, 1.0, x0 === x1 ? len : 0.05, P.glassGreen, { at: [(x0 + x1) / 2, f * FL, (z0 + z1) / 2], mat: 'glass', glow: false });
       }
     }
-    b.box(AT.x1 - AT.x0, 0.1, AT.z1 - AT.z0, P.marble, { at: [0, 0.01, (AT.z0 + AT.z1) / 2], jitter: false });
+    b.box(AT.x1 - AT.x0, 0.1, AT.z1 - AT.z0, tint(P.granite, -0.1), { at: [0, 0.01, (AT.z0 + AT.z1) / 2], jitter: false });
     // shopfronts round the void on each floor, in bright panels
     for (let f = 0; f < 3; f++) {
-      for (let k = 0; k < 6; k++) {
+      for (let k = 0; k < 5; k++) {
         const c = b.pick([P.cladRed, P.cladYellow, P.cladBlue, P.cladWhite, P.cladGreen]);
-        b.box(4.0, 3.6, 0.2, c, { at: [AT.x0 - 3 + k * 4.4 - 0.4, f * FL, AT.z0 - 5.6] });
-        b.box(4.0, 3.6, 0.2, c, { at: [AT.x0 - 3 + k * 4.4 - 0.4, f * FL, AT.z1 + 5.6] });
+        const x = AT.x0 - RING + 2.4 + k * 4.8;
+        b.box(4.2, 3.6, 0.2, c, { at: [x, f * FL, AT.z0 - RING + 0.1] });
+        b.box(4.2, 3.6, 0.2, c, { at: [x, f * FL, AT.z1 + RING - 0.1] });
+      }
+      for (const s of [-1, 1]) {
+        for (let k = 0; k < 4; k++) {
+          const c = b.pick([P.cladRed, P.cladYellow, P.cladBlue, P.cladWhite, P.cladGreen]);
+          b.box(0.2, 3.6, 4.2, c, { at: [s * (AT.x1 + RING - 0.1), f * FL, AT.z0 - RING + 2.5 + k * 4.75] });
+        }
       }
     }
     for (let f = 0; f < 2; f++) {

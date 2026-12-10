@@ -18,14 +18,18 @@ const lineage: Lineage = {
   plotSize: [16, 40],
   river: [-8, 8],
   stages: [
+    // timber over water rots within a generation or two: renewed until the Tang bridge replaces it
     { from: -500, end: renewedBy(620), def: pileBridge },
     { from: 620, end: renewedBy(1100), def: redRailedBridge },
+    // stone from the Song on: durable, each kept until the next rebuilding
     { from: 1050, def: stoneBeamBridge },
     { from: 1250, def: songArchBridge },
     { from: 1500, def: threeArchBridge },
     { from: 1750, def: graniteArchBridge },
-    { from: 1930, def: concreteBridge },
-    { from: 1966, def: doubleCurvedArch },
+    // the new roads were cut and their bridges flattened in the decade before the war of 1937
+    { from: 1930, builtUntil: 1937, def: concreteBridge },
+    // stands alone on a road crossing outside the walls; built in numbers until about 1980
+    { from: 1966, builtUntil: 1980, def: doubleCurvedArch },
     { from: 2008, def: heritageArch },
   ],
 };

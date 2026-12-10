@@ -12,7 +12,7 @@ import { Flat, hall, lantern, plaque, wallRun, type V3 } from './shared';
  *   garden: pond, rock, pavilion, zigzag bridge, garden hall
  */
 const AX = 9.5;
-const WX = 21.6;
+const WX = 21.5;
 const FRONT = 24;
 const BACK = -29.4;
 const DIV = -1.0; // the wall between the palace and the garden runs along x = DIV

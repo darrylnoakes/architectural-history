@@ -15,9 +15,9 @@ export const redRailedBridge: BuildingDef = {
   lookFor: [
     { label: 'Red railings', note: 'Posts and rails lacquered red, with a lattice of crossed bars low down: the “red railings” of Bai Juyi’s Suzhou.', at: [1.95, 2.5, -4.6] },
     { label: 'Stone pier', note: 'Two piers of dressed stone, pointed up and down stream, carry the timber spans.', at: [2.6, -0.5, -3.4] },
-    { label: 'Timber beams', note: 'Five beams lie side by side across each span, capped by a timber sill on each pier.', at: [-1.9, 0.9, 6.0] },
+    { label: 'Timber beams', note: 'Five beams lie side by side across each span, capped by a timber sill on each pier.', at: [-1.9, 1.15, 6.0] },
     { label: 'Humped deck', note: 'The plank deck rises gently to the middle so that a covered boat can pass under the central span.', at: [0, 1.8, 0] },
-    { label: 'Covered boat', note: 'A boat with an awning of bamboo matting, the canal’s carriage and cart.', at: [-3.6, -0.1, -0.4] },
+    { label: 'Covered boat', note: 'A boat with an awning of bamboo matting, the canal’s carriage and cart.', at: [-3.2, -0.5, -0.4] },
   ],
   influences: ['grand-canal'],
   build(b) {

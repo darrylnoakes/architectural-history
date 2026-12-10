@@ -28,8 +28,8 @@ export const rebuiltHouse: BuildingDef = {
   ],
   lookFor: [
     { label: 'Boarded front', note: 'The street front is all fir boards, the lower ones lifted out by day for a shop or a workshop.', at: [3.0, 2.0, FRONT + 0.15] },
-    { label: 'Reused bricks', note: 'Bricks of every tone, picked out of the ruins, show through where the thin whitewash has worn away.', at: [-6.0, 2.2, 8.0] },
-    { label: 'Plain doorway', note: 'A timber door frame and plain doors: no granite frame and no carved gate-tower now.', at: [-1.3, 1.3, FRONT + 0.15] },
+    { label: 'Reused bricks', note: 'Bricks of every tone, picked out of the ruins, show through where the thin whitewash has worn away.', at: [4.05, 3.5, 11.0] },
+    { label: 'Plain doorway', note: 'A timber door frame and plain doors: no granite frame and no carved gate-tower now.', at: [-5.1, 1.3, FRONT + 0.15] },
     { label: 'Vegetable garden', note: 'Where the back halls stood before 1860 the ground is dug for vegetables, among the stumps of the old walls.', at: [-1.5, 0.5, -7.5] },
   ],
   build(b) {
@@ -38,7 +38,7 @@ export const rebuiltHouse: BuildingDef = {
     const W = hx[3] - hx[0];
     const xc = -s * (6.8 - W / 2);
     const X = (x: number) => xc + x;
-    const wood = b.pick([tint(P.tungOilWood, -0.12), tint(P.lacquerBrown, 0.1), tint(P.oak, -0.1)]);
+    const wood = b.pick([mix(P.tungOilWood, P.greyBrickDark, 0.35), tint(P.lacquerBrown, 0.08), mix(P.oak, P.greyBrickDark, 0.3)]);
     const white = b.pick([P.whitewashAged, tint(P.whitewashAged, -0.03), tint(P.whitewash, -0.05)]);
     const tile = b.pick([P.greyTile, tint(P.greyTile, 0.04)]);
     const plain = { sag: 0.35, upturn: 0.1, overhang: 0.55, ridgeEnds: 'none' as const, ridgeColor: P.greyTileLight, ridgeH: 0.32, wall: white };
@@ -96,8 +96,8 @@ export const rebuiltHouse: BuildingDef = {
     b.panel(1.1, 2.0, tint(wood, -0.1), { at: [X(s * 2.0), 0.25, BB], facing: '-z', depth: 0.05 });
 
     // ---- reused bricks showing through the worn whitewash: on the side walls and the back
-    worn(b, X(-s * W / 2) - s * 0.01, s > 0 ? '-x' : '+x', [[8.0, 2.2], [12.5, 4.4], [3.0, 1.6], [13.6, 1.0]]);
-    worn(b, X(s * W / 2) + s * 0.01, s > 0 ? '+x' : '-x', [[11.0, 3.4], [2.4, 2.6], [7.2, 1.2]]);
+    worn(b, X(s * W / 2) + s * 0.01, s > 0 ? '+x' : '-x', [[11.0, 3.4], [13.4, 1.4], [2.4, 2.6], [7.2, 1.2], [4.2, 4.6]]);
+    worn(b, BB - 0.01, '-z', [[X(-2.5), 1.2], [X(3.0), 2.6]], 'z');
 
     // ---- the side passage to the garden, behind a plain gate in the street
     const sx0 = X(s * W / 2);
@@ -109,7 +109,6 @@ export const rebuiltHouse: BuildingDef = {
     b.coping(FRONT - YB, 0.3, tile, { at: [sx1 - s * 0.15, 3.0, (FRONT + YB) / 2], rotY: Math.PI / 2, ridge: P.greyTileLight, curl: false });
     b.box(sw - 0.3, 3.0, 0.3, white, { at: [scx - s * 0.15, 0, FRONT - 0.15] });
     b.panel(1.0, 2.0, tint(wood, -0.05), { at: [scx - s * 0.15, 0, FRONT], facing: '+z', depth: 0.05 });
-    worn(b, sx1 + s * 0.01, s > 0 ? '+x' : '-x', [[-4.0, 1.4], [-10.0, 2.0], [5.0, 1.0]]);
 
     // ---- the garden where the back halls stood: vegetables, the stumps of old walls, a well
     const far = -s * 6.8;

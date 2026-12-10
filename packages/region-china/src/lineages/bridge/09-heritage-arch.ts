@@ -27,9 +27,9 @@ export const heritageArch: BuildingDef = {
   lookFor: [
     { label: 'Granite facing', note: 'A skin of granite slabs with even, machine-cut joints over a concrete arch: the old look on a new structure.', at: [2.35, 2.4, 6.4] },
     { label: 'LED arch light', note: 'A strip of lights follows the arch and doubles in the water at night.', at: [2.4, 4.6, -1.6] },
-    { label: 'Bicycle strip', note: 'A smooth ramp beside the steps for wheeling a bicycle or a pram.', at: [1.6, 3.0, -8.0] },
+    { label: 'Bicycle strip', note: 'A smooth ramp beside the steps for wheeling a bicycle or a pram.', at: [1.75, 3.55, -8.0] },
     { label: 'Lantern lamps', note: 'Lamps in the shape of old lanterns, though the light is electric.', at: [3.4, 3.0, 17.5] },
-    { label: 'Tour boat', note: 'Covered boats now carry visitors along the restored canals.', at: [-3.6, -0.1, 0.4] },
+    { label: 'Tour boat', note: 'Covered boats now carry visitors along the restored canals.', at: [-2.4, -0.25, 0.4] },
   ],
   build(b) {
     b.noCollide();

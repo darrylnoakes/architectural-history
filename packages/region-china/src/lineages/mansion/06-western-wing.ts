@@ -41,7 +41,7 @@ function westernHouse(b: Builder): void {
   }
   b.box(W + 0.2, 0.06, 0.08, iron, { at: [x, base + g + 1.0, zv] });
   b.box(W, 0.9, 0.03, iron, { at: [x, base + g + 0.1, zv], jitter: false });
-  for (let i = 0; i < 24; i++) b.box(0.03, 0.9, 0.06, iron, { at: [x - W / 2 + 0.25 + (i * (W - 0.5)) / 23, base + g + 0.1, zv + 0.04], jitter: false });
+  for (let i = 0; i < 12; i++) b.box(0.03, 0.9, 0.06, iron, { at: [x - W / 2 + 0.25 + (i * (W - 0.5)) / 11, base + g + 0.1, zv + 0.04], jitter: false });
   b.box(W + 0.3, 0.3, vd + 0.5, trim, { at: [x, H - 0.3, z1 + vd / 2 + 0.1] });
   b.collider(W + 0.3, D + vd + 0.3, { at: [x, 0, zc + vd / 2] });
   b.deck(W, vd, base, { at: [x, 0, z1 + vd / 2] });
@@ -50,7 +50,7 @@ function westernHouse(b: Builder): void {
   for (const y of [base, base + g]) {
     for (let i = 0; i < 5; i++) {
       const px = x - W / 2 + 1.1 + (i * (W - 2.2)) / 4;
-      b.window(1.2, 2.9, { at: [px, y + 0.1, z1], facing: '+z', frame: P.white, glass: P.windowDark, bars: [2, 4], border: 0.1 });
+      b.window(1.2, 2.9, { at: [px, y + 0.1, z1], facing: '+z', frame: P.white, glass: P.windowDark, bars: [1, 3], border: 0.1 });
     }
   }
   // the side and back walls: tall sash windows with segmental heads and white keystones
@@ -59,15 +59,15 @@ function westernHouse(b: Builder): void {
       for (let i = 0; i < n; i++) {
         const u = -len / 2 + ((i + 0.5) * len) / n;
         const [wx, wz] = at(u);
-        b.window(1.1, 2.3, { at: [wx, y, wz], facing: face, frame: P.white, glass: P.windowDark, bars: [2, 3], shape: 'segmental' });
+        b.window(1.1, 2.3, { at: [wx, y, wz], facing: face, frame: P.white, glass: P.windowDark, bars: [1, 2], shape: 'segmental' });
         const k = face === '-z' ? [0, -0.05] : face === '+x' ? [0.05, 0] : [-0.05, 0];
         b.box(face === '-z' ? 1.5 : 0.1, 0.22, face === '-z' ? 0.1 : 1.5, trim, { at: [wx + k[0], y + 2.38, wz + k[1]] });
       }
     }
   };
-  side('+x', (u) => [x + W / 2, zc + u], 3, D);
-  side('-x', (u) => [x - W / 2, zc + u], 3, D);
-  side('-z', (u) => [x + u, z0], 4, W);
+  side('+x', (u) => [x + W / 2, zc + u], 2, D);
+  side('-x', (u) => [x - W / 2, zc + u], 2, D);
+  side('-z', (u) => [x + u, z0], 3, W);
   // cast-iron balconies on the upper side windows facing the garden and the lane
   for (const sd of [1, -1]) {
     const bx = x + sd * (W / 2 + 0.33);

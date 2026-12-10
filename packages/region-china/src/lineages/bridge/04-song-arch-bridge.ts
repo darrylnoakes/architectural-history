@@ -17,7 +17,7 @@ export const songArchBridge: BuildingDef = {
     { label: 'Segmental arch', note: 'The arch is less than a half circle, so it rises less for its span and meets the abutments at an angle.', at: [1.95, 3.0, -4.0] },
     { label: 'Thin voussoirs', note: 'The arch ring is made of many thin, long stones of Wukang stone, each wedged against the next.', at: [1.95, 4.0, 0.8] },
     { label: 'Stepped roadway', note: 'The street climbs over the arch in steps: fine for people, porters and sedan chairs, impossible for carts.', at: [0, 3.0, -8.0] },
-    { label: 'Solid parapet', note: 'Low walls of stone slabs, not railings, line the roadway.', at: [1.75, 4.9, 2.4] },
+    { label: 'Solid parapet', note: 'Low walls of stone slabs, not railings, line the roadway.', at: [1.8, 4.4, 2.4] },
     { label: 'Name stone', note: 'A slab at the crown carries the bridge’s name, shown here as abstract strokes.', at: [1.95, 4.5, 0] },
   ],
   build(b) {

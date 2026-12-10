@@ -35,7 +35,7 @@ export function merchantRear(b: Builder): void {
     back: 'windows',
     fire: 'horse',
     fireSteps: 3,
-    leaves: [4, 2],
+    leaves: [2, 2],
     cells: [2, 4],
     timber,
   });
@@ -51,7 +51,7 @@ export function merchantRear(b: Builder): void {
     roof: { rise: 2.1, overhang: 0.6, sag: 0.4 },
     front: 'mixed',
     back: 'blank',
-    leaves: [4, 2],
+    leaves: [2, 2],
     cells: [2, 4],
     timber,
   });

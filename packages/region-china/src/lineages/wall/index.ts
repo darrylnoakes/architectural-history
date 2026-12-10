@@ -2,6 +2,8 @@ import type { Lineage } from '@ah/kit';
 import { earthWall } from './01-earth-wall';
 import { hanGate } from './02-han-gate';
 import { brickWall } from './03-brick-wall';
+import { yuanGate } from './04-yuan-gate';
+import { qingGate } from './05-qing-gate';
 import { yuanRazing } from '../../ends';
 
 const lineage: Lineage = {
@@ -14,6 +16,8 @@ const lineage: Lineage = {
     { from: -514, def: earthWall },
     { from: -200, def: hanGate },
     { from: 922, end: yuanRazing, def: brickWall },
+    { from: 1351, def: yuanGate },
+    { from: 1662, def: qingGate },
   ],
 };
 
