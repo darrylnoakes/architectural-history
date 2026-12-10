@@ -1,6 +1,6 @@
 import type { Plot } from '@ah/kit';
 import { greatWar } from './ends';
-import { CITE_JARDIN, ROUTE_DE_FLANDRE, riverZ } from './site';
+import { ARTISANAT, CITE_JARDIN, ENTREPOTS, NEW_PARIS_ROAD, ROUTE_DE_FLANDRE, ZONE_COMMERCIALE, riverZ } from './site';
 
 const E = Math.PI / 2; // front faces east (+x)
 const W = -Math.PI / 2; // front faces west (-x)
@@ -30,16 +30,23 @@ const blown1940 = {
  *    market hall along the rue du Faubourg, the rue de la Voie and the rue des Tisserands; a few
  *    houses on the road to Reims; and after 1885, where the western and northern ramparts were,
  *    the bourgeois blocks, houses and villas of the boulevards and the avenue de l'Esplanade.
- *    The plots of these quarters nearest the old town, and on the road to Reims, were shelled too.
+ *    From the 1880s steam weaving mills, which need coal and not the river, go up on dry ground:
+ *    one on the rue des Filatures with its back to the railway, one at the end of the rue des
+ *    Tisserands, one on the road to Paris by the line west of the faubourg.
+ *    The plots of these quarters nearest the old town, and on the road to Reims, were shelled too
+ *    (and the weaving mill on the rue des Filatures, which was never rebuilt).
  *  - between the wars: the Reconstruction's houses on the rue des Jardins and the empty lots of
  *    the avenue, cottages where a shelled courée had been, and a garden suburb on a green.
  *  - the Trente Glorieuses: the zone industrielle on the north bank below the abbey; the ZUP of
  *    slabs and towers beyond the tracks; courées cleared for blocks of flats; the lotissements of
  *    pavillons to the north and out past the castle hill; a lorry drivers' stop on the road to
  *    Flanders. The rocade of 1978 (`site.ts`) rings the north.
- *  - the last fifty years: cul-de-sacs off the lotissement, a second hypermarket by the rocade,
- *    slabs replaced by low housing or blown up, an écoquartier on the ground of a demolished mill,
- *    and a glass house on the last empty lot of the avenue.
+ *  - the last fifty years: cul-de-sacs off the lotissement; a zone d'activités of small coloured
+ *    sheds off the road to Paris, on the ground of the closed weaving mill there and beside it; a
+ *    second hypermarket by the rocade, and a zone commerciale of big boxes facing it across the
+ *    rocade on the road to Flanders; a logistics platform by the rocade where it meets the road to
+ *    Reims; slabs replaced by low housing or blown up, an écoquartier on the ground of a
+ *    demolished mill, and a glass house on the last empty lot of the avenue.
  */
 /**
  * For house plots outside the late Roman wall: when the town shrank behind it after 275 they were
@@ -219,6 +226,14 @@ export const plots: Plot[] = [
   { id: 'filature-1', lineage: 'atelier', x: 168, z: 119, rotY: S, seed: 101, since: 1840, lag: 0.15, skip: ['iron-frame-mill'], struck: greatWar },
   { id: 'filature-2', lineage: 'atelier', x: 210, z: 119, rotY: S, seed: 102, since: 1855, lag: 0.55, keep: 'spinning-mill' },
   { id: 'filature-3', lineage: 'atelier', x: 248, z: 119, rotY: S, seed: 103, since: 1872, lag: 0.3, skip: ['reused-works'], until: 1988 },
+  // --- the steam weaving mills of the woollen trade, on dry ground away from the river. The one at
+  // the end of the rue des Tisserands stands today, closed in the decline of the 1960s; the one on the
+  // rue des Filatures, its back to the railway, was shelled in 1915 and its ruin cleared, the firm
+  // rebuilding at Reims with its war damages (the ZUP took the ground in 1962); the one on the road
+  // to Paris by the line ran down after 1950 and was cleared in 1980 for the zone d'activités.
+  { id: 'tissage', lineage: 'usine', x: 128, z: 287.5, rotY: N, seed: 221, since: 1884, lag: 0.07, hero: true, keep: 'tissage' },
+  { id: 'tissage-2', lineage: 'usine', x: 232, z: 153.5, rotY: N, seed: 222, since: 1892, lag: 0.34, struck: greatWar, until: 1922 },
+  { id: 'tissage-3', lineage: 'usine', ...beside(NEW_PARIS_ROAD, 97, 1, 18.5), seed: 223, since: 1888, lag: 0.2, keep: 'zone-artisanale' },
   // a block of flats at the end of the boulevard, by the suspension bridge: shelled, rebuilt in the 1920s
   { id: 'maison-25', lineage: 'maison', x: 108, z: 122.5, rotY: S, seed: 104, since: 1868, lag: 0.5, skip: ['maison-1900'], struck: greatWar, keep: 'reconstruction-house' },
 
@@ -370,6 +385,16 @@ export const plots: Plot[] = [
   { id: 'hypermarche-nord', lineage: 'halles', ...beside(ROUTE_DE_FLANDRE, 146, -1, 21), seed: 213, since: 1985, lag: 0.905, keep: 'hypermarket' },
 
   // ================================================================ the last fifty years
+  // --- the zone d'activités off the road to Paris (1976): small works on the rue de l'Artisanat,
+  // and the third weaving mill's ground at its corner (above); one lot is still for sale
+  { id: 'za-1', lineage: 'usine', x: -207, z: ARTISANAT.z - 17.75, rotY: S, seed: 224, since: ARTISANAT.since, keep: 'zone-artisanale' },
+  { id: 'za-2', lineage: 'usine', x: -165, z: ARTISANAT.z + 17.75, rotY: N, seed: 225, since: ARTISANAT.since, lag: 0.3, keep: 'zone-artisanale' },
+  { id: 'za-3', lineage: 'usine', x: -207, z: ARTISANAT.z + 17.75, rotY: N, seed: 226, since: ARTISANAT.since, lag: 0.55, keep: 'zone-artisanale' },
+  // --- the zone commerciale (1995) on the road to Flanders, just outside the rocade, facing the
+  // second hypermarket across it (lag: built in the year `site.ts` fells the poplars in front of it)
+  { id: 'zone-commerciale', lineage: 'halles', ...beside(ROUTE_DE_FLANDRE, ZONE_COMMERCIALE.s, -1, 27.5), seed: 227, since: 1990, lag: 0.28, keep: 'zone-commerciale' },
+  // --- the logistics platform (2006) on the rue des Entrepôts, its back to the rocade
+  { id: 'plateforme-logistique', lineage: 'usine', x: ENTREPOTS.x + 26.5, z: -56, rotY: W, seed: 228, since: ENTREPOTS.since, lag: 0.05 },
   // --- an écoquartier on the ground of the demolished mill
   { id: 'eco-3', lineage: 'maison', x: 234, z: 121.5, rotY: S, seed: 214, since: 2014 },
   { id: 'eco-4', lineage: 'maison', x: 250, z: 121.5, rotY: S, seed: 215, since: 2014, lag: 0.25 },

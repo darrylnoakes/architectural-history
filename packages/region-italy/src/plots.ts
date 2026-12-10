@@ -4,6 +4,8 @@ import tenement from './lineages/tenement';
 import palazzo from './lineages/palazzo';
 import work from './lineages/work';
 import osteria from './lineages/osteria';
+import market from './lineages/market';
+import officina from './lineages/officina';
 
 const E = Math.PI / 2; // front faces east (+x)
 const W = -Math.PI / 2; // front faces west (-x)
@@ -137,7 +139,7 @@ export const plots: Plot[] = [
 // beyond the railway, the factories down the river. Each lot below is first built on in its year, as
 // the stage named, and stops there (`keep`) unless it says otherwise.
 
-const LINEAGES: Record<string, Lineage> = { home, tenement, palazzo, work, osteria };
+const LINEAGES: Record<string, Lineage> = { home, tenement, palazzo, work, osteria, market, officina };
 
 /**
  * The plot opens in `year` and takes up `stage` that same year: it lags behind that stage's fashion
@@ -388,5 +390,56 @@ plots.push(
     [80, 334.5, N, LOW, 2022],
     [40, 370.5, N, LOW, 2019],
     [58, 370.5, N, LOW, 2024],
+  ]),
+
+  // ---------------------------------------------------------------- 1906 to 2010: the works by the tracks and the south-east edge
+  // East of the road south, between the railway and the tangenziale. An engineering works goes up in
+  // 1906 just over the level crossing, its siding along the main line, and is still standing. From
+  // 1970 the town lays out an artisans' zone along the lane to it and down a new road to the ring
+  // road (via dell'Artigianato), where small firms put up their precast sheds; in the late 1980s the
+  // fields between it and the road south become a PEEP zone of cooperative flats on via dei Tigli,
+  // carried on east of the road south, and a close of terraced villette (via dei Ciliegi); a shopping
+  // centre opens in 1993 on the corner where via dei Tigli meets the road south, backing onto the
+  // ring road, and a logistics warehouse in 2008 where via dell'Artigianato reaches it.
+  ...lots('officine', 'officina', [
+    // (back to the main line: the siding runs along it from the station side)
+    [200, 211, S, 'officine-meccaniche', 1906, { hero: true }],
+  ]),
+  ...lots('artigiani', 'officina', [
+    // via delle Officine, backing onto the tracks
+    [243, 211, S, 'capannone', 1971],
+    [286, 211, S, 'capannone', 1974],
+    // via dell'Artigianato, both sides
+    [310.5, 254.5, E, 'capannone', 1977],
+    [310.5, 296, E, 'capannone', 1983],
+    [349.5, 249.5, W, 'capannone', 1988],
+  ]),
+  // (its lorry gate at the south end of its front, nearest the ring road)
+  ...lots('logistica', 'officina', [[357.5, 302.5, W, 'logistics-hub', 2008]]),
+  ...lots('centro', 'market', [[152, 351.5, N, 'centro-commerciale', 1993]]),
+  ...lots('peep', 'tenement', [
+    // via dei Tigli, north side, then the south side east of the shopping centre
+    [147, 308.5, S, 'cooperative-flats', 1987],
+    [177, 308.5, S, 'cooperative-flats', 1989],
+    [207, 308.5, S, 'cooperative-flats', 1991],
+    [237, 308.5, S, 'cooperative-flats', 1994],
+    [200, 335.5, N, 'cooperative-flats', 1997],
+    [230, 335.5, N, 'cooperative-flats', 2001],
+    [260, 335.5, N, 'cooperative-flats', 2006],
+  ]),
+  // (the street right at the front edge of each lot: the garage ramps are dug into the front yards)
+  ...lots('villette', 'home', [
+    // via dei Ciliegi, north side
+    [160, 253.8, S, 'villette-a-schiera', 1985],
+    [185, 253.8, S, 'villette-a-schiera', 1987],
+    [210, 253.8, S, 'villette-a-schiera', 1989],
+    [235, 253.8, S, 'villette-a-schiera', 1992],
+    [260, 253.8, S, 'villette-a-schiera', 1995],
+    // south side
+    [160, 280.2, N, 'villette-a-schiera', 1990],
+    [185, 280.2, N, 'villette-a-schiera', 1993],
+    [210, 280.2, N, 'villette-a-schiera', 1997],
+    [235, 280.2, N, 'villette-a-schiera', 2001],
+    [260, 280.2, N, 'villette-a-schiera', 2005],
   ]),
 );

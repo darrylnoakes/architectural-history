@@ -140,6 +140,15 @@ const roads: Road[] = [
   { id: 'via-del-passaggio-3', kind: 'lane', pts: [[-57.5, 322], [-57.5, 358]], since: 1976 },
   { id: 'via-dei-campi', kind: 'lane', pts: [[-164, 358], [101.4, 358]], since: 1976 },
   { id: 'tangenziale', kind: 'highway', pts: TANGENZIALE, since: 1972 },
+  // --- the south-east edge, east of the road south: a lane from just over the level crossing to the
+  // engineering works by the tracks (it bends round the corner the petrol station later takes), carried
+  // on through the artisans' zone and down via dell'Artigianato to the ring road; then the streets
+  // of the PEEP zone and the villette, via dei Tigli carried on east of the road south
+  { id: 'via-delle-officine', kind: 'lane', pts: [[145.3, 216], [172, 216], [172, 229.5], [228, 229.5]], since: 1906 },
+  { id: 'via-delle-officine-2', kind: 'lane', pts: [[228, 229.5], [330, 229.5]], since: 1970 },
+  { id: 'via-dell-artigianato', kind: 'main', pts: [[330, 229.5], [330, 359]], since: 1970 },
+  { id: 'via-dei-ciliegi', kind: 'lane', pts: [[133.6, 267], [288, 267]], since: 1985 },
+  { id: 'via-dei-tigli-est', kind: 'main', pts: [[116.65, 322], [330, 322]], since: 1986 },
 ];
 
 // ---------------------------------------------------------------- street furniture
@@ -227,6 +236,12 @@ const newStreets: NewStreet[] = [
   newStreet(1956, [[-258, 262], [131, 262]], { main: true, step: 30 }),
   newStreet(1965, [[-160, 322], [113, 322]], { step: 34, carStep: 31 }),
   newStreet(1976, [[-160, 358], [98, 358]], { lamps: 'right', step: 40, carStep: 37 }),
+  // the south-east edge: the lane to the works, the artisans' zone, the PEEP zone and the villette
+  newStreet(1906, [[148.5, 216], [172, 216], [172, 229.5], [226, 229.5]], { lamps: 'right', step: 36, carStep: 31 }),
+  newStreet(1970, [[230, 229.5], [326, 229.5]], { lamps: 'right', step: 34, carStep: 29 }),
+  newStreet(1970, [[330, 234], [330, 352]], { main: true, step: 34, carStep: 29 }),
+  newStreet(1985, [[138, 267], [286, 267]], { step: 30, carStep: 27 }),
+  newStreet(1986, [[122, 322], [326, 322]], { main: true, step: 32, carStep: 29 }),
 ];
 
 /** Gas lamps until 1958 and street lights after, and the cars of each age, for the streets laid out since 1880. */
@@ -508,6 +523,9 @@ const props: SiteProp[] = [
       [344, 121.5, 1969, 1974, 1.2],
       [-210, 276.5, 1970, 1975, 5.1],
       [-349.1, 49.2, 1971, 1976, 4.0],
+      // (and the cooperatives' flats on via dei Tigli, twenty years on)
+      [237, 308.5, 1991, 1994, 0.9],
+      [230, 335.5, 1998, 2001, 2.6],
     ] as [number, number, number, number, number][]
   ).map(
     ([x, z, since, until, turn], i): SiteProp => ({

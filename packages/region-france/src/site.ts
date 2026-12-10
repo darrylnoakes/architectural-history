@@ -17,10 +17,13 @@ import { wallClearings, wallDetail, wallProps } from './town-walls';
  * l'Esplanade and the rue des Jardins north of the boulevard that replaced the northern rampart
  * (1895, 1900); the garden suburb's lane round its green (1922); the street of the zone
  * industrielle along the north bank below the abbey (1956); the avenue and allées of the ZUP
- * beyond the tracks (1962); the lotissements' streets and cul-de-sacs (1968 to 1984); and the
- * rocade (1978), a four-lane by-pass in an arc round the north from the road from the west to the
- * road to Reims, which never has to cross the river or the railway. The low swells of the plain
- * begin beyond it. The plots that line these streets are in `plots.ts`.
+ * beyond the tracks (1962); the lotissements' streets and cul-de-sacs (1968 to 1984); the rocade
+ * (1978), a four-lane by-pass in an arc round the north from the road from the west to the road to
+ * Reims, which never has to cross the river or the railway; the rue de l'Artisanat of the zone
+ * d'activités off the road to Paris beyond the faubourg (1976); and the rue des Entrepôts, a spur
+ * off the road to Reims inside the rocade for the logistics platform (2005). The low swells of the
+ * plain begin beyond the rocade, where the zone commerciale stands on the road to Flanders. The
+ * plots that line these streets are in `plots.ts`.
  */
 
 export const RIVER_Z = 96;
@@ -95,6 +98,23 @@ for (let x = ZI.x0; x < ZI.x1 + 12; x += 12) {
   ziPts.push([xx, Math.round((riverZ(xx) - 12 - ZI.back) * 10) / 10]);
 }
 
+/** The road to Paris as it was laid out again with the railway, west of the faubourg (1849). */
+export const NEW_PARIS_ROAD: [number, number][] = [[-150, 136], [-153, 200], [-130, 300], [-96, 380], [-90, 480]];
+
+/**
+ * The zone d'activités of 1976 beyond the faubourg, west of the road to Paris and south of the
+ * grain silo: the rue des Tisserands carried on across the main road as a lane, with the small
+ * works on both sides of it.
+ */
+export const ARTISANAT = { z: 270, x0: -136.9, x1: -262, since: 1976 };
+/** The rue des Entrepôts (2005): a spur north off the road to Reims, along the inside of the rocade. */
+export const ENTREPOTS = { x: 315, z0: -12, z1: -100, since: 2005 };
+/**
+ * The zone commerciale of the 1990s on the road to Flanders just outside the rocade, opposite the
+ * second hypermarket: the poplars along the road in front of it are felled when it is built.
+ */
+export const ZONE_COMMERCIALE = { s: 62, since: 1995 };
+
 const roads: Road[] = [
   // the road from Paris to Flanders: in over the bridge, through the town, out by the north gate
   { id: 'route-de-flandre', kind: 'main', pts: ROUTE_DE_FLANDRE },
@@ -122,7 +142,7 @@ const roads: Road[] = [
   // the railway age: an avenue to the station along the south bank, and a second bridge
   { id: 'chemin-du-faubourg', kind: 'lane', pts: [[-60, 136], [128, 136]], until: 1849 },
   { id: 'boulevard-de-la-gare', kind: 'main', pts: [[-150, 136], [146, 136]], since: 1849 },
-  { id: 'new-paris-road', kind: 'main', pts: [[-150, 136], [-153, 200], [-130, 300], [-96, 380], [-90, 480]], since: 1849 },
+  { id: 'new-paris-road', kind: 'main', pts: NEW_PARIS_ROAD, since: 1849 },
   { id: 'rue-du-pont-neuf', kind: 'main', pts: [[128, 55], [128, 79]], since: 1830 },
   { id: 'rue-du-pont-neuf-sud', kind: 'main', pts: [[128, 113], [128, 136]], since: 1830 },
   // after 1885: boulevards on the line of the western and north-western ramparts. At each kept
@@ -182,6 +202,9 @@ const roads: Road[] = [
   // ---- the last fifty years: cul-de-sacs off the lotissement
   { id: 'impasse-des-erables', kind: 'lane', pts: [[60, -275], [60, -332]], since: 1980 },
   { id: 'impasse-des-charmes', kind: 'lane', pts: [[120, -275], [120, -332]], since: 1984 },
+  // the zone d'activités off the road to Paris (1976), and the spur to the logistics platform (2005)
+  { id: 'rue-de-l-artisanat', kind: 'lane', pts: [[ARTISANAT.x0, ARTISANAT.z], [ARTISANAT.x1, ARTISANAT.z]], since: ARTISANAT.since },
+  { id: 'rue-des-entrepots', kind: 'main', pts: [[ENTREPOTS.x, ENTREPOTS.z0], [ENTREPOTS.x, ENTREPOTS.z1]], since: ENTREPOTS.since },
 ];
 
 // ---------------------------------------------------------------- street furniture
@@ -216,6 +239,9 @@ for (const x of [174, 210, 246, 282]) faubourgLampSpots.push([x, 131.6, 0]);
 const lateLampSpots: { since: number; spots: [number, number, number][] } [] = [
   { since: 1962, spots: [[168.7, 222, -Math.PI / 2], [168.7, 262, -Math.PI / 2], [168.7, 293, -Math.PI / 2], [159.3, 242, Math.PI / 2], [159.3, 282, Math.PI / 2], [200, 244.4, Math.PI], [270, 244.4, Math.PI], [235, 295.6, 0], [305, 295.6, 0]] },
   { since: 1968, spots: [[20, -279.4, 0], [70, -270.6, Math.PI], [110, -279.4, 0], [145, -270.6, Math.PI]] },
+  // the rue de l'Artisanat, on the side of the street the works leave open (each works has its own lamp)
+  { since: ARTISANAT.since, spots: [[-150, 265.6, 0], [-180, 265.6, 0], [-245, 265.6, 0], [-240, 274.4, Math.PI]] },
+  { since: ENTREPOTS.since, spots: [[310.3, -32, Math.PI / 2], [310.3, -62, Math.PI / 2], [310.3, -92, Math.PI / 2]] },
 ];
 
 const carSpots: [number, number, number][] = [
@@ -238,6 +264,8 @@ const lateCarSpots: [number, number, number][] = [
   [20, -273.4, -Math.PI / 2], [36, -276.6, Math.PI / 2], [86, -273.4, -Math.PI / 2], [140, -276.6, Math.PI / 2],
   [58.4, -300, Math.PI], [121.6, -318, 0], [-348.4, -8, Math.PI], [-351.6, -26, 0],
 ];
+/** Vans and cars on the rue de l'Artisanat, which is laid out only in 1976. */
+const artisanatCarSpots: [number, number, number][] = [[-168, 268.4, Math.PI / 2], [-236, 271.6, -Math.PI / 2], [-252, 268.4, Math.PI / 2]];
 
 /** A post mill: a timber body that turns on a trestle to face the wind, with four cloth sails. */
 function postMill(b: Parameters<SiteProp['build']>[0], x: number, y: number, z: number, rotY: number) {
@@ -265,16 +293,19 @@ function postMill(b: Parameters<SiteProp['build']>[0], x: number, y: number, z: 
 
 /**
  * The poplars along the king's highways, planted from 1750. Where a street laid out later runs
- * across a line of them, the trees in its way are felled in the year it is made.
+ * across a line of them, the trees in its way are felled in the year it is made; so are those on
+ * the east side of the road to Flanders outside the rocade, in front of the zone commerciale.
  */
 function roadTrees(): SiteProp[] {
   const lines: [number, number][][] = [
     [[0, -160], [-8, -240], [-30, -340], [-42, -420]],
     [[262, 0], [310, -14], [370, 10], [430, 22]],
   ];
+  const cleared = [{ x0: -38, x1: -20, z0: -460, z1: -382, year: ZONE_COMMERCIALE.since }];
   const HALF = { main: 3.5, lane: 2.5, highway: 7.2 };
   const felled = (x: number, z: number): number | undefined => {
     let year: number | undefined;
+    for (const c of cleared) if (x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1) year = c.year;
     for (const r of roads) {
       if (!r.since || r.since <= 1750) continue;
       for (let i = 0; i < r.pts.length - 1; i++) {
@@ -602,6 +633,21 @@ const props: SiteProp[] = [
     since: 1988,
     build(m) {
       lateCarSpots.forEach(([x, z, r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, 0.05, z], r));
+    },
+  },
+  {
+    id: 'cars-artisanat-sixties',
+    since: ARTISANAT.since,
+    until: 1988,
+    build(c) {
+      artisanatCarSpots.forEach(([x, z, r]) => car(c, 'sixties', c.pick([0xd9d4c6, P.cream, 0xa33a34, 0x9aa3a8]), [x, 0.05, z], r));
+    },
+  },
+  {
+    id: 'cars-artisanat-modern',
+    since: 1988,
+    build(m) {
+      artisanatCarSpots.forEach(([x, z, r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x7b8086]), [x, 0.05, z], r));
     },
   },
   {
