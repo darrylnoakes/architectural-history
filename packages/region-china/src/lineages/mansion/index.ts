@@ -6,6 +6,7 @@ import { scholarRetreat } from './03-scholar-retreat';
 import { mingGarden1530 } from './04-ming-garden';
 import { merchantMansion } from './05-merchant-mansion';
 import { westernWing } from './06-western-wing';
+import { gardenVilla } from './07-garden-villa';
 
 const lineage: Lineage = {
   id: 'mansion',
@@ -20,6 +21,7 @@ const lineage: Lineage = {
     { from: 1530, def: mingGarden1530 },
     { from: 1770, builtUntil: 1850, def: merchantMansion },
     { from: 1899, def: westernWing },
+    { from: 1930, def: gardenVilla },
   ],
 };
 

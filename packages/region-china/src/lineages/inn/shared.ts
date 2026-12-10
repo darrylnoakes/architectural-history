@@ -312,6 +312,15 @@ export function tileEnds(b: Builder, x0: number, x1: number, y: number, z: numbe
   });
 }
 
+/** A weeping willow of height h by the water: a short leaning trunk and a crown that hangs down. */
+export function willow(b: Builder, at: Vec3, h: number, lean = 0.3): void {
+  b.group({ at, rotY: b.range(0, 6.28) }, () => {
+    b.beam([0, 0, 0], [lean, h * 0.55, 0], 0.26, 0.26, P.bark);
+    b.blob(h * 0.3, tint(P.leaf, 0.06), { at: [lean, h * 0.62, 0], stretch: [1.25, 0.8, 1.25] });
+    b.blob(h * 0.26, tint(P.leaf, 0.1), { at: [lean * 1.3, h * 0.42, 0.1], stretch: [1.1, 1.35, 1.1] });
+  });
+}
+
 /** A small pine of height h (a trunk that leans and two flat layers of needles), on `at`. */
 export function pine(b: Builder, at: Vec3, h: number): void {
   b.group({ at, rotY: b.range(0, 6.28) }, () => {

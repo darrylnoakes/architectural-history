@@ -131,19 +131,19 @@ export const hanLodge: BuildingDef = {
       b.box(run / Math.cos(a), 0.16, SL + 0.6, tile, { at: [0.15, 2.45 + drop / 2 - 0.05, 0], rot: [0, 0, -a] });
     });
     // stalls: a manger along the back wall, two horses, straw
-    b.box(SL - 0.6, 0.6, 0.5, tint(wood, -0.1), { at: [-WX + WT + 0.3, 0, szc], rotY: Math.PI / 2 });
-    b.box(SL - 0.4, 0.06, SW - 0.2, P.thatch, { at: [sx, 0, szc], jitter: false });
+    b.box(0.5, 0.6, SL - 0.6, tint(wood, -0.1), { at: [-WX + WT + 0.3, 0, szc] });
+    b.box(SW - 0.4, 0.06, SL - 0.4, P.thatch, { at: [sx - 0.05, 0, szc], jitter: false });
     horse(b, [sx - 0.2, 0, szc - 1.6], -Math.PI / 2, b.pick([0x7a5a3a, 0x5a4232, 0x9a7a58]));
     horse(b, [sx - 0.2, 0, szc + 1.4], -Math.PI / 2, b.pick([0x4a3a2e, 0x8a6a4a]));
-    b.box(SL * 0.4, 0.8, 0.12, wood, { at: [sx + SW / 2 - 0.1, 0.2, szc], rotY: Math.PI / 2 });
+    b.box(0.12, 0.12, SL, wood, { at: [sx + SW / 2 - 0.1, 0.9, szc] });
 
     // ---- the court: a well with a pulley frame, a covered cart, jars
     well(b, [-1.8, 0, 1.2], tint(P.greyBrick, 0.05), wood, tile);
     cart(b, [2.8, 0, 3.6], -0.4, tint(wood, 0.04), P.lacquerBlack);
     for (const [x, z] of [[4.2, -1.0], [4.8, -0.6], [4.3, -0.2]] as const) jar(b, [x, 0, z], 0.9, b.pick([P.terracotta, tint(P.terracotta, -0.1), P.greyBrickDark]));
 
-    // ---- outside: a tree by the road
-    b.tree(7.0, { at: [WX + 0.4, 0, WZF + 0.9], kind: 'round' });
+    // ---- a shade tree in the court
+    b.tree(6.5, { at: [-4.6, 0, -1.4], kind: 'round' });
 
     // walls and ranges are solid; the court is open to walk in
     b.collider(2 * WX, WT, { at: [0, 0, WZB + WT / 2] });
