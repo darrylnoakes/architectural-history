@@ -249,7 +249,12 @@ export const commune: BuildingDef = {
     // the slogan along the granary and the name board of the office
     const later = b.since(1983);
     strokes(b, later ? 8 : 6, later ? 1.0 : 1.4, P.sloganRed, [GX, GPL + 1.3, gfz + 0.02], '+z', later ? 11 : 5, later ? 0.4 : 0.35);
-    b.panel(2.6, 0.6, P.white, { at: [OX, 2.95, ofz], facing: '+z', depth: 0.05, jitter: false });
-    strokes(b, later ? 5 : 4, 0.36, later ? P.sloganRed : P.black, [OX, 3.07, ofz + 0.02], '+z', later ? 9 : 2, 0.25);
+    // the name board hung upright beside the door: white with black strokes (red for the village committee)
+    const nx = OX + (OXS[2] + OXS[3]) / 2 + 1.05;
+    b.panel(0.42, 1.9, P.white, { at: [nx, 0.8, ofz], facing: '+z', depth: 0.05, jitter: false });
+    for (let i = 0; i < (later ? 5 : 4); i++) {
+      const sz = later ? 0.28 : 0.32;
+      strokes(b, 1, sz, later ? P.sloganRed : P.black, [nx, 2.55 - (i + 1) * (sz + 0.08), ofz + 0.02], '+z', (later ? 20 : 30) + i, 0);
+    }
   },
 };

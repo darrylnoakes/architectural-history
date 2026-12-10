@@ -6,6 +6,7 @@ import { shikumenLane } from './03-shikumen-lane';
 import { strawHuts } from './04-straw-huts';
 import { workersVillage } from './05-workers-village';
 import { workUnitBlock } from './06-work-unit-block';
+import { resettlementEstate } from './07-resettlement-estate';
 
 const lineage: Lineage = {
   id: 'lane',
@@ -31,6 +32,8 @@ const lineage: Lineage = {
     { from: 1953, builtUntil: 1960, def: workersVillage },
     // stands alone: 44 x 14 m inside a factory compound north or west of the old town
     { from: 1975, builtUntil: 1988, def: workUnitBlock },
+    // stands alone: 44 x 30 m at the edge of the new district, road along +Z, gate at the +X end
+    { from: 2006, def: resettlementEstate },
   ],
 };
 

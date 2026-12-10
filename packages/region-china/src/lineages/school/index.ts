@@ -3,6 +3,7 @@ import { renewedBy } from '../../ends';
 import { countySchool } from './01-county-school';
 import { templeAndSchool } from './02-temple-and-school';
 import { greatCompletionHall } from './03-great-completion-hall';
+import { academy } from './04-academy';
 
 const lineage: Lineage = {
   id: 'school',
@@ -14,6 +15,7 @@ const lineage: Lineage = {
     { from: 700, end: renewedBy(1035), def: countySchool },
     { from: 1035, def: templeAndSchool },
     { from: 1474, def: greatCompletionHall },
+    { from: 1713, def: academy },
   ],
 };
 

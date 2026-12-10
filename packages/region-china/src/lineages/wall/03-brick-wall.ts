@@ -18,16 +18,16 @@ export const brickWall: BuildingDef = {
   style: 'Wuyue and Song',
   date: '922, as rebuilt after 1130',
   summary:
-    'In 922 the kingdom of Wuyue, which held the lower Yangtze while the north fought, faced the old earth wall with grey brick on the outside, leaving the town side a slope of earth. ' +
+    'In 922 the kingdom of Wuyue, which held the lower Yangtze while the north fought, faced the old earth wall with grey brick on the outside, probably leaving the town side a slope of earth. ' +
     'Crenellations ran along the top, and over the land gate rose a gate tower of three bays with bracket sets and corners swept up in the southern manner. ' +
     'The gate passages were still timber-lined: brick arches only became usual in the Yuan. The Song city kept this wall, and after the Jin sack of 1130 rebuilt its gates; the Pingjiang map engraved in 1229 shows them paired by land and by water, the plan followed here. ' +
-    'After the Mongol conquest the new rulers had the walls of the south pulled down.',
+    'After the Mongol conquest the walls of the south were pulled down or left to decay.',
   materials: ['grey brick over an earth core', 'stone quays', 'timber, painted red', 'grey tiles', 'paper windows'],
   influences: ['pingjiang-map'],
   modelledOn:
     'Generic, laid out after the paired land and water gates of the Pingjiang map (1229, Suzhou); the gate tower follows Song building practice as set out in the Yingzao Fashi (1103), not a surviving gate.',
   lookFor: [
-    { label: 'Brick facing', note: 'A skin of grey brick over the old earth core makes the outer face steep and hard to climb; on the town side the earth was left as a grassy slope.', at: [-18.6, 3.5, zo(3.5) + 0.2] },
+    { label: 'Brick facing', note: 'A skin of grey brick over the old earth core makes the outer face steep and hard to climb; on the town side the earth was probably left as a grassy slope.', at: [-18.6, 3.5, zo(3.5) + 0.2] },
     { label: 'Crenellations', note: 'Merlons along the parapet, with gaps between to shoot through.', at: [17.5, H + 1.4, BRICK.outer[1] + 0.2] },
     { label: 'Gate tower', note: 'Three bays of red-painted timber with lattice doors and windows, bracket sets under the eaves and corners swept up, as Song gate towers were.', at: [ROAD_X + 5.6, H + 6.6, WZ + 3.6] },
     { label: 'Timber-lined passage', note: 'Close-set posts and angled struts still carry the masonry over the road, giving the passage its flat-topped trapezoid shape.', at: [ROAD_X, 4.2, GP.z1 - 0.2] },

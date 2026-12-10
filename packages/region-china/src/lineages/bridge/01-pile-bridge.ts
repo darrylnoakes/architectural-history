@@ -16,7 +16,7 @@ export const pileBridge: BuildingDef = {
     { label: 'Paired piles', note: 'Each support is a pair of logs driven into the canal bed with a log laid across their heads.', at: [1.1, -0.6, -1.8] },
     { label: 'Log beams', note: 'Three logs run from one pair of piles to the next and carry the walkway.', at: [-1.0, 0.25, 3.6] },
     { label: 'Split-log walkway', note: 'Half-logs laid across the beams, their gaps packed with earth; there is no railing.', at: [0, 0.85, -0.6] },
-    { label: 'Dugout', note: 'A canoe hollowed from one log; one about 8,000 years old was dug up at Kuahuqiao, south of Hangzhou bay.', at: [3.6, -0.8, 2.6] },
+    { label: 'Dugout', note: 'A canoe hollowed from one log; one about 8,000 years old was dug up at Kuahuqiao, by the Qiantang River near Hangzhou.', at: [3.6, -0.8, 2.6] },
   ],
   influences: ['ganlan'],
   build(b) {

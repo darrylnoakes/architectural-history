@@ -9,13 +9,16 @@ import { boxes, patch, plane, strokes, wallRects, washing, windows, type BoxSpec
  */
 
 const L = 34; // block length
-const D = 10.5; // block depth
+const D = 10; // block depth
 const GF = 3.0; // ground floor (shops or garages)
 const FH = 2.9; // the five floors of flats above
 const UP = 5;
 const H = GF + UP * FH;
 const BAL = 1.15; // enclosed balconies project this far
 const STAIRS = [-L / 3, 0, L / 3];
+const AX = -4.0; // both blocks are centred here in x
+const AZ = 8.8; // the front block, on the road
+const BZ = -9.2; // the back block
 
 interface Style {
   wall: number;
@@ -174,10 +177,10 @@ export const resettlementEstate: BuildingDef = {
     'The former farmers made them their own: garages became workshops, stores and rooms to let, washing went out on poles, and vegetables grew on any spare ground.',
   materials: ['reinforced concrete frame', 'brick and block infill', 'coloured render', 'clay or concrete roof tiles', 'aluminium windows', 'stainless-steel grilles'],
   lookFor: [
-    { label: 'Pitched “hat” roof', note: 'A tiled roof with little gables, put on flat-roofed blocks at the planners’ wish to keep some likeness to the old houses.', at: [-4.0, H + 2.4, 8.4] },
-    { label: 'Glazed balconies and grilles', note: 'Each flat closes its balcony in aluminium and glass, and the lower floors cage theirs in stainless-steel bars against burglars.', at: [-14.0 + 0.6 - 4.0, GF + 1.6, 8.4 + D / 2 + BAL + 0.1] },
-    { label: 'Shops along the road', note: 'The ground floor facing the road is let as shops, under lit signboards.', at: [6.0, 2.7, 8.4 + D / 2 + 0.2] },
-    { label: 'Garages used as workshops', note: 'Every household got a garage; few had cars, so most became workshops, stores or rooms to let.', at: [-9.0, 1.2, -8.4 + D / 2 + 0.3] },
+    { label: 'Pitched “hat” roof', note: 'A tiled roof with little gables, put on flat-roofed blocks at the planners’ wish to keep some likeness to the old houses.', at: [AX, H + 2.4, AZ] },
+    { label: 'Glazed balconies and grilles', note: 'Each flat closes its balcony in aluminium and glass, and the lower floors cage theirs in stainless-steel bars against burglars.', at: [AX - L / 3 - 3.5, GF + 1.6, AZ + D / 2 + BAL + 0.1] },
+    { label: 'Shops along the road', note: 'The ground floor facing the road is let as shops, under lit signboards.', at: [AX + 8.0, 2.7, AZ + D / 2 + 0.2] },
+    { label: 'Garages used as workshops', note: 'Every household got a garage; few had cars, so most became workshops, stores or rooms to let.', at: [AX - 5.0, 1.2, BZ + D / 2 + 0.3] },
     { label: 'Gate and guard house', note: 'The estate (xiaoqu) is walled, with one gate, a barrier and a guard in a little house beside it.', at: [19.6, 2.6, 12.0] },
   ],
   influences: ['industrial-park'],
@@ -188,15 +191,12 @@ export const resettlementEstate: BuildingDef = {
       roof: b.pick([P.tileRed, mix(P.tileRed, P.terracotta, 0.4), P.slate]),
       frame: P.aluminium,
     };
-    const AX = -4.0;
-    const AZ = 8.4;
-    const BZ = -8.6;
 
     // ---- the ground: the pavement along the road, the yard between the blocks, the estate road
     patch(b, 43.8, 29.8, mix(P.concrete, P.paving, 0.5), [0, 0], 0.02);
     patch(b, 43.8, 1.2, P.paving, [0, AZ + D / 2 + 0.7], 0.05);
     patch(b, 7.0, 29.8, mix(P.tarmac, P.concrete, 0.3), [17.6, 0], 0.035);
-    patch(b, L, BZ - AZ + D + 0.2 + 2 * (AZ - BZ - D) - (AZ - BZ - D), mix(P.tarmac, P.concrete, 0.3), [AX, (AZ + BZ) / 2], 0.035);
+    patch(b, L, AZ - BZ - D, mix(P.tarmac, P.concrete, 0.3), [AX, (AZ + BZ) / 2], 0.035);
     // strips of vegetables grown along the back fence
     patch(b, 9.0, 0.6, P.soil, [AX - 10, BZ - D / 2 - 0.35], 0.05);
 
@@ -206,18 +206,18 @@ export const resettlementEstate: BuildingDef = {
     b.collider(L, D + BAL, { at: [AX, 0, BZ + BAL / 2] });
 
     // ---- washing on poles out from the balconies
-    const hang: [number, number, number][] = [[-14.9, 2, AZ], [2.5, 4, AZ], [8.4, 1, AZ], [-8.4, 3, BZ], [-2.5, 1, BZ], [14.0 - 4.0, 2, BZ]];
+    const hang: [number, number, number][] = [[AX - 14.9, 2, AZ], [AX + 2.5, 4, AZ], [AX + 8.4, 1, AZ], [AX - 8.4, 3, BZ], [AX - 2.5, 1, BZ], [AX + 14.0, 2, BZ]];
     for (const [x, f, z] of hang) {
       const y = GF + f * FH + 2.65;
-      washing(b, [AX + x + 4.0 - 1.6, y, z + D / 2 + BAL + 0.5], [AX + x + 4.0 + 1.6, y, z + D / 2 + BAL + 0.5], 5);
+      washing(b, [x - 1.6, y, z + D / 2 + BAL + 0.5], [x + 1.6, y, z + D / 2 + BAL + 0.5], 5);
     }
 
     // ---- the yard: cars, scooters, a camphor tree
-    car(b, 'modern', P.white, [AX - 9.0, 0, -0.4], Math.PI / 2);
-    car(b, 'modern', P.cladGrey, [AX + 5.0, 0, 0.1], -Math.PI / 2);
+    car(b, 'modern', P.white, [AX - 9.0, 0, 0.6], Math.PI / 2);
+    car(b, 'modern', P.cladGrey, [AX + 5.0, 0, 1.2], -Math.PI / 2);
     const sc = [P.cladRed, P.white, P.cladBlue, P.black, P.cladRed];
     for (let i = 0; i < 5; i++) scooter(b, AX - 15 + i * 1.0 + (i > 2 ? 9 : 0), BZ + D / 2 + BAL + 0.9, Math.PI / 2 + b.range(-0.2, 0.2), sc[i]);
-    plane(b, AX + 12.0, -0.2, 6.0);
+    plane(b, AX + 12.0, -0.6, 6.0);
     plane(b, AX - 15.5, -0.8, 5.4);
 
     // ---- the gate: two pillars with the estate's name, a sliding gate, a barrier, the guard house

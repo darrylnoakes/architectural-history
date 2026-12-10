@@ -11,7 +11,7 @@ export const redRailedBridge: BuildingDef = {
     'The deck rises in a slight hump so that boats can pass under the middle span, and the railings are lacquered red: Bai Juyi, prefect of Suzhou in 825 and 826, wrote of the city’s “three hundred and ninety red-railed bridges”. ' +
     'No Tang bridge stands in Jiangnan; the model follows the poem and the timber bridges of Tang painting, and like every timber bridge it was renewed as it rotted.',
   materials: ['rough-dressed stone piers', 'timber beams and planks', 'red lacquer', 'earth approaches'],
-  modelledOn: 'Generic. The red railings are from Bai Juyi’s poem on the bridges of Suzhou (825 or 826)',
+  modelledOn: 'Generic. The red railings are from Bai Juyi’s poem on the bridges of Suzhou (826)',
   lookFor: [
     { label: 'Red railings', note: 'Posts and rails lacquered red, with a lattice of crossed bars low down: the “red railings” of Bai Juyi’s Suzhou.', at: [1.95, 2.5, -4.6] },
     { label: 'Stone pier', note: 'Two piers of dressed stone, pointed up and down stream, carry the timber spans.', at: [2.6, -0.5, -3.4] },

@@ -9,7 +9,7 @@ export const stoneBeamBridge: BuildingDef = {
   summary:
     'Under the Song the town rebuilds its bridges in stone. Long slabs of purplish Wukang stone, quarried at Deqing in Zhejiang and brought by boat, lie across slender stone piers in three spans; the middle span is level and the highest, and the side spans rise to it in long, low steps. ' +
     'The canal itself is now walled in squared stone, with steps down to the water. ' +
-    'Wukang stone was the first stone Suzhou built its bridges of, and the Pingjiang map, cut in 1229, shows 359 bridges in the city. Stone beam bridges of the Song still stand in Jiangnan, among them the Bazi Bridge at Shaoxing, rebuilt in 1256.',
+    'Wukang stone is the stone of Suzhou’s oldest bridges, and the Pingjiang map, cut in 1229, shows 359 bridges in the city. Stone beam bridges of the Song still stand in Jiangnan, among them the Bazi Bridge at Shaoxing, rebuilt in 1256.',
   materials: ['Wukang stone (a purplish volcanic tuff)', 'squared stone canal walls', 'stone paving'],
   modelledOn: 'Generic: the stone beam bridges of the Song in Suzhou and Shaoxing',
   lookFor: [

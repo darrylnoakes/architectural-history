@@ -102,12 +102,12 @@ export const qingGate: BuildingDef = {
   id: 'qing-gate',
   name: 'Water and land gate with gate tower',
   style: 'Qing',
-  date: '1662, the gate tower rebuilt 1986',
+  date: 'c. 1662, the gate tower rebuilt 1986',
   summary:
     'The Qing kept the gateway of 1351 and its barbican, repairing it more than once: they raised the wall with new courses, gave it a parapet of crenellations pierced with arrow slits and a low wall on the town side, cut drains through the walk, and built a stair up from the town. ' +
     'Over the land gate stood a gate tower of two storeys and three bays, the lower storey wrapped in its own eave, the upper under a hip-and-gable roof whose corners sweep up in the manner of the south. ' +
     'The water gate still worked as before: boats passed through two arches with a chamber between, each closed by a gate let down in grooves. ' +
-    'When the other gates of the town were pulled down from the 1950s, this one was kept; in the 1980s it was repaired and in 1986 its gate tower was built again on the old platform.',
+    'When most of the wall and its gates were pulled down from the 1950s, this one was kept; in the 1980s it was repaired and in 1986 its gate tower was built again on the old platform.',
   materials: ['grey brick', 'granite footing, arch rings and quays', 'timber, lacquered red', 'grey tiles', 'paper windows'],
   influences: [],
   modelledOn:

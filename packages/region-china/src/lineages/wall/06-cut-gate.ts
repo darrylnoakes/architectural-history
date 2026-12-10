@@ -21,7 +21,7 @@ export const cutGate: BuildingDef = {
   materials: ['grey brick', 'concrete, rendered', 'granite plinth', 'tarmac road'],
   influences: ['treaty-ports'],
   modelledOn:
-    'Jin Gate (Jinmen), Suzhou, opened through the west wall in the Republican years (begun 1922 and, by most accounts, finished 1931): one large and two small arches with Western-style crenellations. Jin Gate itself still stands; this plot follows the town plan, which loses its cut gate with the wall in 1958.',
+    'Jin Gate (Jinmen), Suzhou, opened through the west wall in the Republican years (first opened in 1922 and soon bricked up, then rebuilt from 1929 and reopened in 1931): one large and two small arches with Western-style crenellations. Jin Gate itself still stands; this plot follows the town plan, which loses its cut gate with the wall in 1958.',
   lookFor: [
     { label: 'Classical frame', note: 'Pilasters, a cornice and a keystone: the language of Western classical building, done in concrete over brick.', at: [4.0, 5.0, G.z1 + 0.4] },
     { label: 'Three arches', note: 'A wide arch for motor traffic, rickshaws and carts, and a narrow one either side for people on foot.', at: [SIDE[1].x, 2.6, G.z1 + 0.3] },

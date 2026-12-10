@@ -23,7 +23,7 @@ export const rebuiltGate: BuildingDef = {
   materials: ['concrete core', 'new grey brick', 'granite', 'timber and concrete, lacquered red', 'grey tiles'],
   influences: ['new-chinese-style'],
   modelledOn:
-    'The rebuilt wall and gate at Xiang Gate (Xiangmen), on the east side of old Suzhou, put up in the early 2010s (the year is not confirmed here). The arrangement here is generic.',
+    'The rebuilt wall and gate at Xiang Gate (Xiangmen), on the east side of old Suzhou, completed in 2012. The arrangement here is generic.',
   lookFor: [
     { label: 'New gate tower', note: 'A copy of a Qing gate tower: two storeys and three bays with a lower eave, built new on the gate.', at: [4.6, TOP + 6.4, WZ + 2.6] },
     { label: 'Clean new brick', note: 'Even, unweathered brick and crisp granite over a concrete core: the look of the old wall without its age.', at: [-16, 4.0, masonFace(4)[0] + 0.1] },

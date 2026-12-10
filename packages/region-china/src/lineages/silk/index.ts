@@ -7,6 +7,7 @@ import { dyeWorks } from './04-dye-works';
 import { filature } from './05-filature';
 import { stateSilkFactory } from './06-state-silk-factory';
 import { townshipWorkshop } from './07-township-workshop';
+import { parkFactory } from './08-park-factory';
 import { creativePark } from './09-creative-park';
 
 const lineage: Lineage = {
@@ -26,6 +27,8 @@ const lineage: Lineage = {
     { from: 1958, builtUntil: 1978, def: stateSilkFactory },
     // stands alone: 36 x 26 among the fields
     { from: 1985, builtUntil: 1998, def: townshipWorkshop },
+    // stands alone: 60 x 40 in the industrial park
+    { from: 1998, def: parkFactory },
     // the state factory of 1958 reused (the same compound)
     { from: 2012, def: creativePark },
   ],

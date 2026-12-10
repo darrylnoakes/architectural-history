@@ -11,7 +11,7 @@ export const earthWall: BuildingDef = {
   date: 'traditionally 514 BC',
   summary:
     'By tradition the minister Wu Zixu laid out the capital of King Helü of Wu in 514 BC, with eight gates by land and eight by water, because in this country of lakes and canals boats were the carts. ' +
-    'The wall is earth rammed hard between boards, layer on layer, about 8 m high and much wider at the foot than the top. ' +
+    'The wall is earth rammed hard between boards, layer on layer, perhaps 8 m high and much wider at the foot than the top. ' +
     'The road passes through a broader platform of earth in a passage lined with timber posts, under a gate-house; beside it the canal runs through a gap in the wall under a timber frame, from which a grid of bars was lowered into the water at night. ' +
     'Nothing of it stands: the picture comes from excavated walls of the period, among them the great walled site at Mudu west of Suzhou, which may be a Wu capital.',
   materials: ['rammed earth', 'timber posts, beams and planks', 'thatch'],

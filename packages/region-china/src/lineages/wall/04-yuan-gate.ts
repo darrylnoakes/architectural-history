@@ -77,8 +77,8 @@ export const yuanGate: BuildingDef = {
   style: 'Yuan',
   date: '1351, the barbican 1356',
   summary:
-    'The Mongols had pulled the southern walls down, but in 1351, with rebellion spreading, the Yuan court let the cities rebuild them. ' +
-    'The new wall was brick on both faces over a granite footing, and its gates were now true arches of brick with granite rings, no longer timber-lined passages. ' +
+    'Under the Mongols the southern walls had been pulled down or left to decay, but in 1351, with rebellion spreading, the Yuan court let the cities rebuild them. ' +
+    'The new wall was faced in brick over a stone footing, and its gates were now true arches of brick with granite rings, no longer timber-lined passages. ' +
     'In front of the land gate a barbican closed off a small court, so that an enemy who forced the outer gate was trapped under the walls; at Suzhou this was added in 1356 by the rebel Zhang Shicheng. ' +
     'Beside it the water gate is two arches one behind the other with a chamber open to the sky between, each closed by a timber gate let down in grooves in the stone.',
   materials: ['grey brick', 'granite footing and arch rings', 'timber gates with bronze studs', 'grey tiles'],

@@ -51,7 +51,7 @@ export const bombing1937: StageEnd = {
   year: 1937,
   fate: 'ruin',
   note:
-    'From August 1937 Japanese aircraft bombed the town and its railway, destroying houses and shops round the station. ' +
+    'From August 1937 Japanese aircraft bombed the town and its railway, destroying many houses and shops. ' +
     'Japanese troops occupied it on 19 November 1937 and held it until 1945.',
 };
 
@@ -60,7 +60,7 @@ export const wallDemolished: StageEnd = {
   year: 1958,
   fate: 'cleared',
   note:
-    'In 1958, the year of the Great Leap Forward, the town began pulling down its wall, as an obstacle to traffic and a relic of the old society, and took the bricks for building and for backyard furnaces. ' +
+    'In 1958, the year of the Great Leap Forward, the town began pulling down its wall, seen as an obstacle to traffic and a relic of the old society, and took the bricks for building. ' +
     'Most of the circuit was gone within twenty years; the moat was kept.',
 };
 

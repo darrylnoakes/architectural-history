@@ -4,6 +4,7 @@ import { hanLodge } from './01-han-lodge';
 import { wineShop } from './02-wine-shop';
 import { wineTower } from './03-wine-tower';
 import { teahouse } from './04-teahouse';
+import { hotel } from './05-hotel';
 
 const lineage: Lineage = {
   id: 'inn',
@@ -16,6 +17,7 @@ const lineage: Lineage = {
     { from: 780, end: renewedBy(1100), def: wineShop },
     { from: 1140, end: renewedBy(1500), def: wineTower },
     { from: 1700, def: teahouse },
+    { from: 1925, def: hotel },
   ],
 };
 

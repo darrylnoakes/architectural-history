@@ -38,7 +38,7 @@ export const concreteBridge: BuildingDef = {
     { label: 'Column pier', note: 'Each pier is a row of concrete columns under a cross beam, so the water flows between them.', at: [3.6, -0.4, -3.8] },
     { label: 'Panelled railing', note: 'Cast concrete panels with openings, between square posts.', at: [4.3, 2.3, 1.5] },
     { label: 'Electric lamp', note: 'Electric street lighting reached the town early in the twentieth century; the globes are lit at night.', at: [4.13, 6.6, -7.2] },
-    { label: 'Rickshaw', note: 'Rickshaws, pulled by a man running between the shafts, were the town’s taxis from the 1890s; the flat bridge was built for wheels.', at: [-1.6, 2.6, 4.6] },
+    { label: 'Rickshaw', note: 'Rickshaws, pulled by a man running between the shafts, were the town’s taxis by the early twentieth century; the flat bridge was built for wheels.', at: [-1.6, 2.6, 4.6] },
   ],
   build(b) {
     b.noCollide();
