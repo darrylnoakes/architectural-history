@@ -5,6 +5,7 @@ import { hanFarmstead } from './02-han-farmstead';
 import { polderFarm } from './03-polder-farm';
 import { mulberryFarm } from './04-mulberry-farm';
 import { resettledFarm } from './05-resettled-farm';
+import { commune } from './06-commune';
 
 const lineage: Lineage = {
   id: 'farm',
@@ -18,6 +19,7 @@ const lineage: Lineage = {
     { from: 880, end: renewedBy(1550), def: polderFarm },
     { from: 1550, end: taipingWar, def: mulberryFarm },
     { from: 1866, def: resettledFarm },
+    { from: 1958, def: commune },
   ],
 };
 

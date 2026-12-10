@@ -23,7 +23,7 @@ export const houseTemple: BuildingDef = {
   date: 'c. 330',
   summary:
     'When Buddhism took hold in the south, a rich family often gave its house to the monks, and the house simply became a temple: the hall became the image hall, the side rooms the monks\' cells, and a bell was hung in the court. ' +
-    'Several Suzhou temples claim to have been founded this way in the third and fourth centuries; the claims are tradition, written down centuries later, but the practice is well recorded. ' +
+    'Several Suzhou temples claim to have been founded this way from the fourth century on; the claims are tradition, written down centuries later, but the practice is well recorded. ' +
     'The building is still a house of timber and earth under tiled gable roofs whose eaves are only just beginning to curve up at the ends. Nothing of the kind survives: the model follows tomb models, reliefs and texts.',
   materials: ['timber frame', 'rammed earth and mud plaster, limewashed', 'grey clay tiles', 'bronze'],
   lookFor: [

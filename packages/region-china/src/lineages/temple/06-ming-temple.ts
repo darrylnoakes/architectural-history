@@ -72,7 +72,7 @@ export const mingTemple: BuildingDef = {
   summary:
     'The temple as Jiangnan knew it for five hundred years, laid out on a plan that the Ming made standard: an ochre-yellow wall along the street, a gate hall with two guardian figures, a bell tower to the east and a drum tower to the west of the first court, then the main hall, the Mahavira hall (daxiongbaodian), and a dharma hall behind for preaching. ' +
     'The main hall stands on a moulded stone platform under a double-eaved hip-and-gable roof, the eaves now steep and swept sharply up at the corners; the bracket sets have shrunk to a small decorative band. ' +
-    'Like almost every timber temple in the region it was burnt in the Taiping war in 1860.',
+    'Like most of the temples of Suzhou and the towns round it, it was burnt in the Taiping war in 1860.',
   materials: ['timber frame (fir), lacquered', 'brick walls, limewashed and ochre-washed', 'grey clay tiles', 'granite', 'bronze'],
   modelledOn: 'Generic: the standard Ming plan of the Chan monasteries of Jiangnan (gate hall, bell and drum towers, main hall, dharma hall on one axis). No Ming temple of the region survives complete; most were burnt in 1860.',
   lookFor: [

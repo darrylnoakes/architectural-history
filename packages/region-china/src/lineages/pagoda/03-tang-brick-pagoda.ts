@@ -25,7 +25,7 @@ export const tangBrickPagoda: BuildingDef = {
   style: 'Tang',
   date: 'c. 700',
   summary:
-    'After centuries of timber towers burning down, Tang builders made the pagoda of brick: seven square storeys, each a little lower and narrower than the one below, with a stair inside and a small arched opening on every side. ' +
+    'After centuries of timber towers burning down, builders turned to brick, and under the Tang the brick pagoda became the usual kind: seven square storeys, each a little lower and narrower than the one below, with a stair inside and a small arched opening on every side. ' +
     'They kept the look of the timber tower by drawing it in brick on the faces, with flat pilasters for columns, a lintel and the blocks of the bracket arms, while each eave is only courses of brick corbelled out one over another and stepped back again. ' +
     'The result is plain, massive and dateable at a glance: no curves and no timber at all, crowned by a simple finial.',
   materials: ['brick, laid in clay mortar', 'brick platform', 'iron and bronze finial'],
@@ -35,7 +35,7 @@ export const tangBrickPagoda: BuildingDef = {
     { label: 'Corbelled brick eaves', note: 'Courses of brick stepping out one over another to make each eave, then stepping back in for the storey above.', at: face(4, W[2], 0)(0, LEVELS[2].yW + EAVE_H * 0.4, 0.7) },
     { label: 'Pilasters drawn in brick', note: 'Flat brick strips standing for the columns of a timber tower, with a lintel and bracket blocks over them.', at: face(4, W[0], 0)(bays([2.2, 2.2, 2.2, 2.2, 2.2])[2], LEVELS[0].y0 + 2.5, 0.12) },
     { label: 'Arched openings', note: 'A small round-headed opening in the middle of every face lights the stair inside.', at: face(4, W[3], 0)(0, LEVELS[3].y0 + 1.2, 0.1) },
-    { label: 'Square plan', note: 'Like the timber pagodas before it, the Tang brick pagoda is square; octagonal pagodas come later.', at: face(4, W[5], 1)(0, LEVELS[5].y0 + 1.5, 0.1) },
+    { label: 'Square plan', note: 'Like the timber pagodas before it, the Tang brick pagoda is usually square; octagonal pagodas become the rule later.', at: face(4, W[5], 1)(0, LEVELS[5].y0 + 1.5, 0.1) },
   ],
   influences: ['stupa'],
   build(b) {

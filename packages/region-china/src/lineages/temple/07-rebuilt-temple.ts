@@ -43,10 +43,10 @@ export const rebuiltTemple: BuildingDef = {
   summary:
     'The Ming temple burnt in 1860, and in the decades after the war abbots raised money from merchants and officials and rebuilt, often grander than before. ' +
     'The new halls have the steepest roofs of all, their corners flung up in the late-Qing Jiangnan manner, fronts of lattice behind an open veranda, and dark chestnut timber; the compound wall is washed ochre and written with the name of the Buddha in characters taller than a man, and a white-and-ochre screen wall faces the gate across the street. ' +
-    'Most of the temples a visitor sees in Jiangnan today are buildings of these years, standing on sites that claim a founding fifteen centuries earlier.',
+    'Many of the older temple halls a visitor sees in Jiangnan today are buildings of these years, standing on sites that claim a founding fifteen centuries earlier.',
   materials: ['timber frame (fir), lacquered dark brown', 'brick walls, limewashed and ochre-washed', 'grey clay tiles', 'granite'],
   modelledOn:
-    'Generic. The ochre walls written with the name of the Buddha, the screen wall and the steep upswept roofs follow Xiyuan Temple, Suzhou, burnt in 1860 and rebuilt after the war (much of it in the Guangxu reign, from 1875), and Hanshan Temple, Suzhou, whose present halls date mostly from its rebuilding of 1906.',
+    'Generic. The ochre walls written with the name of the Buddha, the screen wall and the steep upswept roofs follow Xiyuan Temple, Suzhou, burnt in 1860 and rebuilt after the war in the Tongzhi and Guangxu reigns, and Hanshan Temple, Suzhou, whose older halls date mostly from its rebuilding of 1906 to 1911.',
   revisions: [
     {
       year: 1966,

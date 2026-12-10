@@ -33,7 +33,7 @@ export const steelPagoda: BuildingDef = {
     'It copies the form of a Song pagoda, not its making: the curved eaves are pressed metal, and nothing in it is timber or brick.',
   materials: ['steel frame', 'copper sheet, bronze-coloured', 'glass', 'granite podium'],
   modelledOn:
-    'Leifeng Pagoda, Hangzhou: built in 975, its timber burnt in the Jiajing reign, collapsed on 25 September 1924, and rebuilt over its excavated base, opening in October 2002. The original stands about 72 m from the foot of its base hall to the tip of its spire; this one is smaller, to fit its plot.',
+    'Leifeng Pagoda, Hangzhou: built in 975, its timber burnt in the Jiajing reign, collapsed on 25 September 1924, and rebuilt over its excavated base, opening in October 2002. The new pagoda stands about 72 m from the foot of its base hall to the tip of its spire; this one is smaller, to fit its plot.',
   lookFor: [
     { label: 'Copper cladding', note: 'Eaves, tiles, columns and bracket sets are pressed copper sheet on a steel frame, coloured like bronze.', at: [0, LEVELS[1].yR - 0.8, W[1] / 2 + 1.9] },
     { label: 'Base hall over the ruin', note: 'The broken brick base of the old pagoda is kept inside this hall under a glass floor.', at: face(8, HALL_W, 0)(0, POD + 2.4, 0.15) },

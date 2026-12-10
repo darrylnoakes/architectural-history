@@ -46,10 +46,10 @@ export const tangHall: BuildingDef = {
   summary:
     'Under the Tang the temple is rebuilt round one great hall: five bays wide on a stone-faced platform, its roof carried far out on bracket sets almost half as tall as the columns, so that the eaves reach four metres beyond the walls. ' +
     'The roof is low and broad and curves gently up to the corners, with a tall fin, the owl\'s tail (chiwei), at each end of the ridge; the timber is painted red ochre, the walls are white, and the windows are plain upright bars. ' +
-    'In 845 the emperor Wuzong closed most of the empire\'s monasteries, and many temples stood empty for years before they were allowed to rebuild. Nothing of the Tang stands in Jiangnan: the hall is modelled on the two Tang timber halls that survive in Shanxi, far to the north.',
+    'In 845 the emperor Wuzong closed most of the empire\'s monasteries, and many temples stood empty for years before they were allowed to rebuild. No Tang timber building stands in Jiangnan: the hall is modelled on two of the few Tang timber halls that survive, in Shanxi, far to the north.',
   materials: ['timber frame painted red ochre', 'lime-plastered walls', 'grey clay tiles', 'stone-faced earth platform'],
   modelledOn:
-    'Generic. The proportions, the bracket sets, the plank doors and barred windows and the owl\'s-tail ridge ends follow the main hall of Nanchan Temple (782) and the East Hall of Foguang Temple (857) on Mount Wutai, Shanxi, the two oldest timber buildings in China; neither is in Jiangnan, and the Nanchan hall is smaller (three bays).',
+    'Generic. The proportions, the bracket sets, the plank doors and barred windows and the owl\'s-tail ridge ends follow the main hall of Nanchan Temple (782) and the East Hall of Foguang Temple (857) in Wutai county, Shanxi, the oldest and the best known of the few Tang timber buildings in China; neither is in Jiangnan, and the Nanchan hall is smaller (three bays).',
   influences: ['timber-to-japan'],
   lookFor: [
     { label: 'Bracket sets (dougong)', note: 'Three tiers of arms stepping out from each column head and one set between columns: nearly half the height of the column, they carry the eaves far out over the platform.', at: [XS[1], BAND + 1.0, HZ + D / 2 + 1.0] },

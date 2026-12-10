@@ -49,7 +49,7 @@ export const songHall: BuildingDef = {
     'Halls like it were built across the region for two centuries: the Sanqing Hall of the Xuanmiao Daoist temple in Suzhou (1179), nine bays and double-eaved, is the largest Song timber hall south of the Yangtze.',
   materials: ['timber frame (fir), oiled and painted', 'lime-plastered walls', 'grey clay tiles', 'granite'],
   modelledOn:
-    'The main hall of Baoguo Temple, Ningbo (1013): three bays by three, deeper than wide, lobed columns, three-tiered bracket sets, a single hip-and-gable roof, as built. Its interior ceilings and exact dimensions are not modelled. ' +
+    'The main hall of Baoguo Temple, Ningbo (1013): three bays by three, deeper than wide, lobed columns, tall bracket sets of several tiers, a single hip-and-gable roof, as built. Its interior ceilings and exact dimensions are not modelled. ' +
     'The revision of 1684 follows Baoguo too, where a lower eave and an outer aisle were added round the front and sides in the Kangxi reign.',
   influences: ['yingzao-fashi'],
   revisions: [

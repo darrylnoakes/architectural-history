@@ -11,7 +11,7 @@ export const bareCore: BuildingDef = {
   summary:
     'The same tower after fire has taken all its timber: the eaves, the balconies, the veranda and the roof are gone, and what is left is the brick core that always carried the load. ' +
     'Rows of square holes show where the joists of the balconies and the rafters of the eaves were set into the brick, grass and saplings root in the corbelled cornices, and the iron mast on top is bent. ' +
-    'Leifeng Pagoda in Hangzhou lost its timber this way in the Jiajing reign (sources give 1545 or the 1550s; tradition blames Japanese pirates), and the Yunyan Pagoda in Suzhou has stood bare for centuries. With no money to rebuild the timber, a town lived with its pagoda like this, sometimes for hundreds of years.',
+    'Leifeng Pagoda in Hangzhou lost its timber this way in the Jiajing reign (usually dated 1555, when Japanese pirates raided Hangzhou; tradition blames them for the fire), and the Yunyan Pagoda in Suzhou has stood bare for more than a century. With no money to rebuild the timber, a town lived with its pagoda like this, sometimes for hundreds of years.',
   materials: ['brick, the plaster weathered away', 'granite platform', 'iron'],
   modelledOn:
     'The bare cores of the Yunyan Pagoda, Suzhou (finished 961), with the columns, bracket sets and corbelled cornices of brick it still shows, and of Leifeng Pagoda, Hangzhou, as painted and photographed before it fell in 1924. ' +
@@ -19,7 +19,7 @@ export const bareCore: BuildingDef = {
   revisions: [
     {
       year: 1957,
-      note: 'In 1956 and 1957 the tower was repaired to stop it cracking further: iron hoops were bound round the storeys, the cracks grouted and the foundation strengthened, as was done at the Yunyan Pagoda; during that work a box of sutras deposited in 961 was found inside.',
+      note: 'In 1956 and 1957 the tower was repaired to stop it cracking further, as the Yunyan Pagoda was in those years: iron hoops were bound round the storeys and the cracks grouted with cement. At Yunyan that work found a stone casket holding a box of sutras deposited in 961.',
     },
   ],
   lookFor: [

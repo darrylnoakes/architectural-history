@@ -32,7 +32,7 @@ export const stupaTower: BuildingDef = {
     'No such tower survives; it is built here from that description and from the pottery models of towers found in Han tombs. The story that Sun Quan built a pagoda at Suzhou\'s Ruiguang Temple in 247 is a later legend.',
   materials: ['timber frame, painted red', 'earth-and-lime plastered walls', 'grey clay tiles', 'rammed-earth platform faced with brick', 'gilded bronze'],
   modelledOn:
-    'No building survives. The account of Ze Rong\'s temple at Xuzhou in the Sanguozhi (Records of the Three Kingdoms) and Han pottery tower models from tombs, most of them from the Central Plain, not Jiangnan.',
+    'No building survives. The accounts of Ze Rong\'s temple at Xuzhou in the Sanguozhi (Records of the Three Kingdoms) and the Hou Hanshu (which gives the nine discs), and Han pottery tower models from tombs, most of them from the Central Plain, not Jiangnan.',
   lookFor: [
     { label: 'Mast of discs', note: 'The crown of the Indian stupa, its parasols turned into a stack of gilded bronze discs on a mast.', at: [0.7, TOP + 2.6 + 3.0, 0] },
     { label: 'Straight eaves', note: 'Each storey has its own tiled eave, straight as on Han tomb models: curved roofs had not yet arrived.', at: [0, LEVELS[0].yR - 0.85, W[0] / 2 + 1.5] },
