@@ -1,5 +1,5 @@
 import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { CANAL, HX, QUAY_STONE, boxes, canalBoat, canalQuay, quaySteps, bollards } from './shared';
+import { BOLLARDS, CANAL, HX, QUAY_STONE, boxes, canalBoat, canalQuay, quaySteps, bollards } from './shared';
 
 /*
  * The Grand Canal wharf of the Sui: the stone quay along the canal at the back of the plot (its face
@@ -66,7 +66,7 @@ function granary(b: Builder, timber: number, wall: number): void {
     overhang: 1.5,
     verge: 0.7,
     sag: 0.16,
-    upturn: 0.25,
+    upturn: 0.35,
     sweep: 1,
     reach: 0.4,
     ridgeEnds: 'none',
@@ -128,7 +128,7 @@ export const canalWharf: BuildingDef = {
     canalQuay(b, QUAY_STONE);
     quaySteps(b, -11.0, -1, QUAY_STONE);
     quaySteps(b, 9.0, 1, QUAY_STONE);
-    bollards(b, [-17.5, -6.5, 3.5, 16.5], QUAY_STONE);
+    bollards(b, BOLLARDS, QUAY_STONE);
 
     // the yard of beaten earth between the quay and the street
     b.box(HX * 2, 0.03, CANAL.edge * -1 + 11.6, mix(P.earth, P.gravel, 0.35), { at: [0, 0, (CANAL.edge + 11.6) / 2], jitter: false });
@@ -150,7 +150,7 @@ export const canalWharf: BuildingDef = {
     // the boats: one loaded beside the quay with a gangplank, one with a mast waiting further out
     canalBoat(b, [-2, -8.6], 15, 3.6, { load: sack, loadH: 0.8, cabin: mix(P.bamboo, P.reed, 0.6) });
     b.beam([-0.5, 0.05, CANAL.face + 0.4], [-0.5, CANAL.water + 0.5, -7.2], 0.6, 0.06, tint(timber, 0.1));
-    canalBoat(b, [12.5, -10.2], 12.5, 3.0, { mast: true, cabin: mix(P.bamboo, P.reed, 0.6), load: sack, loadH: 0.5 });
+    canalBoat(b, [11.2, -10.2], 12.5, 3.0, { mast: true, cabin: mix(P.bamboo, P.reed, 0.6), load: sack, loadH: 0.5 });
 
     // porters with carrying poles
     for (const [x, z] of [[-0.4, -4.6], [-2.6, -2.2], [GX + 5.5, GZ + GD / 2 + 2.5], [6.4, -4.0]] as const) {

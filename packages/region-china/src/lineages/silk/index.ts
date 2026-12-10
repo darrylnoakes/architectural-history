@@ -3,6 +3,7 @@ import { renewedBy } from '../../ends';
 import { loomShed } from './01-loom-shed';
 import { drawloomHouse } from './02-drawloom-house';
 import { weavingBureau } from './03-weaving-bureau';
+import { dyeWorks } from './04-dye-works';
 
 const lineage: Lineage = {
   id: 'silk',
@@ -14,6 +15,7 @@ const lineage: Lineage = {
     { from: 250, end: renewedBy(800), def: loomShed },
     { from: 1145, builtUntil: 1270, end: renewedBy(1450), def: drawloomHouse },
     { from: 1400, builtUntil: 1700, def: weavingBureau },
+    { from: 1720, def: dyeWorks },
   ],
 };
 

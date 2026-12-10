@@ -3,6 +3,7 @@ import { renewedBy } from '../../ends';
 import { rentalRow } from './01-rental-row';
 import { weaversRow } from './02-weavers-row';
 import { shikumenLane } from './03-shikumen-lane';
+import { strawHuts } from './04-straw-huts';
 
 const lineage: Lineage = {
   id: 'lane',
@@ -14,6 +15,16 @@ const lineage: Lineage = {
     { from: 1135, builtUntil: 1270, end: renewedBy(1500), def: rentalRow },
     { from: 1550, builtUntil: 1860, def: weaversRow },
     { from: 1922, builtUntil: 1937, def: shikumenLane },
+    {
+      from: 1934,
+      builtUntil: 1949,
+      end: {
+        year: 1958,
+        fate: 'cleared',
+        note: 'In the late 1950s the huts by the mills were pulled down and their people moved, in stages, into the new workers’ villages and into rooms in the old lanes.',
+      },
+      def: strawHuts,
+    },
   ],
 };
 

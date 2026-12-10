@@ -8,7 +8,7 @@ import { HZ, boxes, patch, quad, soup, strokes, wallBoxes, wallRects, washing, w
  * At the east end the lane's mouth: an arch with the lane's name, a room bridging it above.
  */
 
-const XL = -12.9; // west end of the row
+const XL = -12.72; // west end of the row
 const XR = 7.7; // east end of the row, on the lane
 const LX0 = 7.7; // the lane running back from the arch
 const LX1 = 11.5;
@@ -72,7 +72,7 @@ export const shikumenLane: BuildingDef = {
     // ---- the main houses: one long brick block, the court walls in front, the kitchens behind
     const HD = ZH - ZK;
     b.box(W, EH, HD, grey, { at: [cx, 0, (ZH + ZK) / 2] });
-    b.gable(W, HD, RISE, P.greyTile, { at: [cx, EH, (ZH + ZK) / 2], overhang: 0.35, wall: grey, thick: 0.14 });
+    b.gable(W, HD, RISE, P.greyTile, { at: [cx, EH, (ZH + ZK) / 2], overhang: 0.26, wall: grey, thick: 0.14 });
     b.box(W, 0.12, 0.42, mould, { at: [cx, EH - 0.12, ZH + 0.18] }); // the eave cornice
     // the party walls stand up through the roof
     for (const x of xs.slice(1, -1)) {
@@ -170,7 +170,8 @@ export const shikumenLane: BuildingDef = {
     }
 
     // ---- the west end: the gable of the row's last house, blank but banded
-    bands(b, ZW - ZT, 0, EH, red, [XL, 0, (ZW + ZT) / 2], '-x');
+    bands(b, ZH - ZT, 0, EH, red, [XL, 0, (ZH + ZT) / 2], '-x');
+    bands(b, ZW - ZH, 0, WALL, red, [XL, 0, (ZW + ZH) / 2], '-x');
     // the east end on the lane: a few windows on the end house
     windows(b, [XR, 0, (ZH + ZK) / 2], '+x', [[-1.2, G + 0.75, 0.9, 1.5], [1.2, G + 0.75, 0.9, 1.5]], { frame, bars: [2, 3], border: 0.07, sill: stone });
     bands(b, ZW - ZT, 0, WALL, red, [XR, 0, (ZW + ZT) / 2], '+x');
@@ -187,7 +188,7 @@ export const shikumenLane: BuildingDef = {
     const ex = (LX1 + 12.88) / 2;
     const ew = 12.88 - LX1;
     b.box(ew, EH, ZW - 0.02 - ZT, grey, { at: [ex, 0, (ZW - 0.02 + ZT) / 2] });
-    b.gable(ew, ZW - GD - ZT, 1.4, P.greyTile, { at: [ex, EH, (ZW - GD + ZT) / 2], ridge: 'x', overhang: 0.2, wall: grey, thick: 0.12 });
+    b.gable(ew, ZW - GD - ZT, 1.4, P.greyTile, { at: [ex, EH, (ZW - GD + ZT) / 2], ridge: 'x', overhang: 0.08, wall: grey, thick: 0.12 });
     bands(b, ZW - GD - ZT, 0, EH, red, [LX1, 0, (ZW - GD + ZT) / 2], '-x');
     b.panel(0.9, 2.0, tint(frame, -0.1), { at: [LX1, 0.05, ZW - GD - 1.0], facing: '-x', depth: 0.05 });
     // the room bridging the lane, with a parapet and a pediment
@@ -200,7 +201,7 @@ export const shikumenLane: BuildingDef = {
     // the name plaque over the arch
     b.box(2.2, 0.62, 0.1, stone, { at: [ax, 3.72, ZW + 0.05] });
     strokes(b, 1.9, 0.48, P.lacquerBlack, { at: [ax, 3.79, ZW + 0.1], facing: '+z', n: 3, push: 0.02 });
-    bands(b, AW, 0, AH - 0.2, red, [afx, 0, ZW], '+z');
+    bands(b, ew, 0, AH - 0.2, red, [ex, 0, ZW - 0.02], '+z');
     windows(b, [afx, 0, ZW], '+z', [[-0.8, AH + 0.6, 1.0, 1.55], [0.8, AH + 0.6, 1.0, 1.55]], { frame, bars: [2, 3], border: 0.08, sill: stone, head: red });
     windows(b, [ax, 0, ZW - GD], '-z', [[0, AH + 0.6, 1.2, 1.5]], { frame, bars: [2, 3], border: 0.08 });
     // an electric lamp under the arch

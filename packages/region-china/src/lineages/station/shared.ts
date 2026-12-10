@@ -189,6 +189,9 @@ export function quaySteps(b: Builder, x0: number, dir: 1 | -1, stone: number, w 
   boxes(b, out, stone);
 }
 
+/** Where the mooring posts stand on the quay, the same in every canal stage. */
+export const BOLLARDS = [-17.5, -6.5, 3.5, 18.6];
+
 /** Mooring posts of stone along the coping. */
 export function bollards(b: Builder, xs: number[], stone: number): void {
   boxes(b, xs.map((x) => [x, 0.05, CANAL.face + 0.35, 0.32, 0.55, 0.32] as [number, number, number, number, number, number]), stone);
@@ -206,7 +209,7 @@ export function canalBoat(
   at: [number, number],
   L: number,
   W: number,
-  o: { hull?: number; cabin?: number; mast?: boolean; load?: number; loadH?: number; rotY?: number } = {},
+  o: { hull?: number; cabin?: number; mast?: boolean; load?: number; loadH?: number; rotY?: number; oar?: boolean } = {},
 ): void {
   const wl = CANAL.water;
   const hull = o.hull ?? mix(P.tungOilWood, P.oakDark, 0.45);
@@ -228,7 +231,7 @@ export function canalBoat(
       b.box(0.3, 2.6, 0.3, mix(P.reed, P.oakDark, 0.3), { at: [L * 0.22 + 0.2, top + 0.9, 0] });
     }
     // the long stern oar (yuloh)
-    b.beam([-h + 0.3, top + 0.4, 0], [-h - 2.0, wl + 0.05, 0.4], 0.08, 0.08, P.oakDark);
+    if (o.oar !== false) b.beam([-h + 0.3, top + 0.4, 0], [-h - 2.0, wl + 0.05, 0.4], 0.08, 0.08, P.oakDark);
   });
 }
 

@@ -37,7 +37,7 @@ function house(b: Builder): void {
   b.box(MW + 0.4, base, MD + 0.4, P.qingLimestone, { at: [mx, 0, mz] });
   b.box(MW, g + f, MD, wall, { at: [mx, base, mz] });
   b.box(MW + 0.06, 0.12, MD + 0.06, P.greyTile, { at: [mx, base + g - 0.1, mz] });
-  b.gable(MW, MD, 1.5, ROOF, { at: [mx, base + g + f, mz], ridge: 'x', overhang: 0.9, wall, thick: 0.12 });
+  b.gable(MW, MD, 1.1, ROOF, { at: [mx, base + g + f, mz], ridge: 'x', overhang: 0.9, wall, thick: 0.12 });
   b.collider(MW, MD, { at: [mx, 0, mz] });
   const zf = mz + MD / 2;
   glassWall(b, 9.6, g - 0.2, [mx + 2.0, base, zf]);
@@ -59,7 +59,7 @@ function house(b: Builder): void {
   const [wx, wz, WW, WD] = [-8.4, -4.6, 6.0, 10.4];
   b.box(WW + 0.4, base, WD + 0.4, P.qingLimestone, { at: [wx, 0, wz] });
   b.box(WW, g, WD, wall, { at: [wx, base, wz] });
-  b.gable(WW, WD, 1.1, ROOF, { at: [wx, base + g, wz], ridge: 'z', overhang: 0.8, wall, thick: 0.12 });
+  b.gable(WW, WD, 0.8, ROOF, { at: [wx, base + g, wz], ridge: 'z', overhang: 0.8, wall, thick: 0.12 });
   b.collider(WW, WD, { at: [wx, 0, wz] });
   glassWall(b, WW - 1.0, g - 0.3, [wx, base, wz + WD / 2]);
   glassWall(b, 6.0, g - 0.4, [wx + WW / 2, base, wz + 0.8], Math.PI / 2);
@@ -87,7 +87,7 @@ export const newChineseVilla: BuildingDef = {
   influences: ['new-chinese-style'],
   lookFor: [
     { label: 'Aluminium lattice screens', note: 'Screens of grey aluminium in front of the glass, the old lattice window made in metal.', at: [4.1, 5.6, -4.0] },
-    { label: 'Low grey roofs', note: 'Roofs of a very low pitch with thin projecting eaves, a sketch of the old grey tiled roof.', at: [1.5, 8.4, -8.6] },
+    { label: 'Low grey roofs', note: 'Roofs of a very low pitch with thin projecting eaves, a sketch of the old grey tiled roof.', at: [1.5, 8.0, -8.6] },
     { label: 'Glass to the floor', note: 'The ground floor opens on the garden through glass from floor to ceiling.', at: [3.5, 1.8, -4.3] },
     { label: 'Pond and a single rock', note: 'One upright rock beside a long pond with a crisp stone edge: all that is left of the rock mountain.', at: [-5.4, 1.6, 3.6] },
   ],

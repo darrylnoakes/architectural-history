@@ -205,7 +205,7 @@ export function strokes(
         a = 0.6;
       }
       const u = cu + b.range(-0.22, 0.22) * c;
-      const y = cy + b.range(-0.25, 0.25) * c;
+      const y = o.at[1] + cy + b.range(-0.25, 0.25) * c;
       const du = (Math.cos(a) * len) / 2;
       const dy = (Math.sin(a) * len) / 2;
       const nu = (-Math.sin(a) * t) / 2;

@@ -628,8 +628,6 @@ export function pavilion(b: Builder, s: PavilionSpec): void {
   } else {
     const R = s.w / 2 / Math.cos(Math.PI / sides);
     if (fl > 0) b.cyl(R + 0.35, fl, P.jinshanGranite, { at: [x, y, z], segs: sides, rotY: Math.PI / sides });
-    const cols = new THREE.BufferGeometry();
-    void cols;
     for (let k = 0; k < sides; k++) {
       const a = (k / sides) * Math.PI * 2 + Math.PI / sides;
       b.cyl(r, s.colH, timber, { at: [x + Math.sin(a) * R, y1, z + Math.cos(a) * R], segs: 5 });

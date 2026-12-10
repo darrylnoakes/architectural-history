@@ -1,5 +1,7 @@
 import { P, bays, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { bicycle, grille, hebu, jar, laneSide, leanTo, pave, stove, washing } from './shared';
+import { bicycle, flatLattice, flats, grille, hebu, jar, laneSide, leanTo, pave, stove, washing } from './shared';
+
+type R = [number, number, number, number];
 
 // along the axis, front (+Z) to back
 const FRONT = 15.4; // the street front of the gate-room
@@ -58,32 +60,52 @@ export const courtyardHouse: BuildingDef = {
     const LX1 = s * BX; // to the boundary wall
 
     /** A range across the axis: walls, columns along its front, a flush-gabled roof, fire gables. */
-    const range = (zf: number, zb: number, eave: number, rise: number, fire: 0 | 3 | 5, roofOpts = qing) => {
+    const range = (zf: number, zb: number, eave: number, rise: number, fire: 0 | 3 | 5, roofOpts = qing, segs = 3) => {
       const zc = (zf + zb) / 2;
       const d = zf - zb;
       b.box(W, 0.3, d, P.jinshanGranite, { at: [X(0), 0, zc] });
       b.box(W, eave - 0.3, d, white, { at: [X(0), 0.3, zc] });
-      b.curvedRoof(W, d, rise, tile, { at: [X(0), eave, zc], form: 'yingshan', ...roofOpts });
+      b.curvedRoof(W, d, rise, tile, { at: [X(0), eave, zc], form: 'yingshan', ...roofOpts, segs });
       if (fire) {
         for (const k of [-1, 1]) {
           b.stepGable(d, eave, eave + rise, white, { at: [X(k * (W / 2 + 0.02)), 0, zc], facing: k > 0 ? '+x' : '-x', form: gableForm, steps: fire, sag: roofOpts.sag, coping: tile, t: 0.38 });
         }
       }
     };
-    /** A front of lattice between the columns of a range: door leaves in the middle bay, windows on sill walls beside. */
-    const front = (z: number, y0: number, h: number, leaves: number, facing: '+z' | '-z', side: 'lattice' | 'plain' = 'lattice') => {
-      for (const x of spread(leaves, hx[1], hx[2])) b.lattice((hx[2] - hx[1] - 0.2) / leaves, h, wood, { at: [X(x), y0, z], facing, pattern: 'grid', cells: [2, 7], lower: 0.35 });
+    /**
+     * A front of lattice between the columns of a range (all face +z): door leaves in the middle bay,
+     * windows on sill walls beside. Drawn flat (`flatLattice`): every front faces a narrow skywell
+     * and is seen from above or across it, where relief does not show.
+     */
+    const front = (z: number, y0: number, h: number, leaves: number, side: 'lattice' | 'plain' = 'lattice') => {
+      const lw = (hx[2] - hx[1] - 0.2) / leaves;
+      const doors: R[] = spread(leaves, hx[1], hx[2]).map((x) => [X(x), y0, lw - 0.03, h]);
+      flatLattice(b, doors, [0, 0, z], '+z', wood, { cells: [2, 7], lower: 0.35 });
+      const sills: R[] = [];
+      const boards: R[] = [];
+      const wins: R[] = [];
+      const bars: R[] = [];
       for (const k of [0, 2]) {
         const a = hx[k];
         const c = hx[k + 1];
-        b.panel(c - a - 0.3, 1.0, tint(wood, -0.05), { at: [X((a + c) / 2), y0, z], facing, depth: 0.06 });
+        sills.push([X((a + c) / 2), y0, c - a - 0.3, 1.0]);
         if (side === 'lattice') {
-          for (const x of spread(2, a + 0.2, c - 0.2)) b.lattice((c - a - 0.5) / 2, h - 1.0, wood, { at: [X(x), y0 + 1.0, z], facing, pattern: 'grid', cells: [2, 5] });
+          for (const x of spread(2, a + 0.2, c - 0.2)) wins.push([X(x), y0 + 1.0, (c - a - 0.5) / 2 - 0.03, h - 1.0]);
         } else {
           // boarded walls with one barred window
-          b.panel(c - a - 0.3, h - 1.0, tint(wood, 0.03), { at: [X((a + c) / 2), y0 + 1.0, z], facing, depth: 0.05 });
-          b.lattice(1.2, 0.9, wood, { at: [X((a + c) / 2), y0 + 1.5, z], facing, pattern: 'bars', cells: [6, 1] });
+          boards.push([X((a + c) / 2), y0 + 1.0, c - a - 0.3, h - 1.0]);
+          const wx = X((a + c) / 2);
+          bars.push([wx, y0 + 1.5, 1.2, 0.07], [wx, y0 + 2.33, 1.2, 0.07], [wx - 0.57, y0 + 1.5, 0.07, 0.9], [wx + 0.57, y0 + 1.5, 0.07, 0.9]);
+          for (let i = 1; i < 6; i++) bars.push([wx - 0.6 + i * 0.2, y0 + 1.5, 0.045, 0.9]);
+          wins.push([wx, y0 + 1.5, 1.2, 0.9]);
         }
+      }
+      flats(b, sills, tint(wood, -0.05), [0, 0, z], '+z', 0.06);
+      if (side === 'lattice') flatLattice(b, wins, [0, 0, z], '+z', wood, { cells: [2, 5] });
+      else {
+        flats(b, boards, tint(wood, 0.03), [0, 0, z], '+z', 0.05);
+        flats(b, wins, P.paperWindow, [0, 0, z], '+z', 0.07);
+        flats(b, bars, wood, [0, 0, z], '+z', 0.1);
       }
     };
     /** A skywell between zf and zb: paved, the high walls along its sides. */
@@ -106,8 +128,8 @@ export const courtyardHouse: BuildingDef = {
 
     // ---- skywell 1, the sedan-chair hall
     skywell(GB, SF, 4.2);
-    range(SF, SB, 4.1, 1.7, 0);
-    front(SF, 0.3, 3.0, 4, '+z', 'plain');
+    range(SF, SB, 4.1, 1.7, 0, qing, 2);
+    front(SF, 0.3, 3.0, 4, 'plain');
     b.panel(1.3, 2.2, tint(wood, -0.06), { at: [X(0), 0.3, SB], facing: '-z', depth: 0.06 });
 
     // ---- the wall with the carved brick gate-tower, facing the main hall
@@ -127,25 +149,25 @@ export const courtyardHouse: BuildingDef = {
     b.box(W, 4.8, MF - MB - 1.2, white, { at: [X(0), 0.45, mc - 0.6] });
     b.pillars(hx.map(X), [MF - 0.2], 0.17, 4.6, wood, { at: [0, 0.45, 0], baseH: 0.16, segs: 6 });
     b.box(W, 0.3, 0.26, wood, { at: [X(0), 4.75, MF - 0.2] });
-    front(MF - 1.2, 0.45, 3.4, 6, '+z');
-    b.curvedRoof(W, MF - MB, 2.5, tile, { at: [X(0), 5.05, mc], form: 'yingshan', ...qingFire });
+    front(MF - 1.2, 0.45, 3.4, 6, 'lattice');
+    b.curvedRoof(W, MF - MB, 2.5, tile, { at: [X(0), 5.05, mc], form: 'yingshan', ...qingFire, segs: 3 });
     b.sym((k) => b.stepGable(MF - MB, 5.05, 7.55, white, { at: [X(k * (W / 2 + 0.02)), 0, mc], facing: k > 0 ? '+x' : '-x', form: gableForm, steps: 3, sag: 0.4, coping: tile, t: 0.38 }));
     b.panel(1.3, 2.3, tint(wood, -0.06), { at: [X(0), 0.45, MB], facing: '-z', depth: 0.06 });
 
     // ---- skywell 3, and the women's quarters: two storeys, shell windows above
     skywell(MB, QF, 5.0);
-    range(QF, QB, 6.6, 2.2, 5, qingFire);
+    range(QF, QB, 6.6, 2.2, 5, qingFire, 2);
     const f1 = 3.5;
     b.box(W - 0.3, 0.24, 0.5, wood, { at: [X(0), f1, QF + 0.1] });
-    front(QF, 0.3, 2.9, 4, '+z', 'plain');
+    front(QF, 0.3, 2.9, 4, 'plain');
     b.panel(W - 0.6, 0.85, tint(wood, 0.04), { at: [X(0), f1 + 0.24, QF], facing: '+z', depth: 0.06 });
     for (let k = 0; k < 3; k++) {
-      for (const x of spread(2, hx[k] + 0.15, hx[k + 1] - 0.15)) {
-        b.lattice((hx[k + 1] - hx[k] - 0.4) / 2, 1.7, wood, { at: [X(x), f1 + 1.09, QF], facing: '+z', pattern: k === 1 ? 'diamond' : 'grid', cells: [2, 5], backing: P.shellWindow });
-      }
+      const up: R[] = spread(2, hx[k] + 0.15, hx[k + 1] - 0.15).map((x) => [X(x), f1 + 1.09, (hx[k + 1] - hx[k] - 0.4) / 2 - 0.03, 1.7]);
+      flatLattice(b, up, [0, 0, QF], '+z', wood, { cells: k === 1 ? [4, 6] : [2, 5], backing: P.shellWindow });
     }
     // the back wall on the canal: two small windows high up, a back door, the water steps
-    for (const x of [-3.0, 3.0]) b.window(0.8, 0.8, { at: [X(x), 4.4, QB], facing: '-z', frame: wood, glass: P.paperWindow, bars: [3, 3] });
+    // (seen from the canal side the wall frame's x runs the other way)
+    flatLattice(b, [-3.0, 3.0].map((x) => [-X(x), 4.4, 0.8, 0.8] as R), [0, 0, QB], '-z', wood, { cells: [3, 3] });
     b.panel(1.1, 2.1, P.lacquerBlack, { at: [X(-s * 2.5), 0.3, QB], facing: '-z', depth: 0.06 });
     pave(b, 13.6, QB + 16 - 0.9, P.jinshanGranite, [0, 0, (QB - 15.1) / 2]);
     hebu(b, X(-s * 2.5), -16, { boat: b.chance(0.5), dir: s > 0 ? 1 : -1 });
@@ -196,7 +218,7 @@ function menlou(b: Builder, x: number, z: number, gw: number, wood: number): voi
   // the brick brackets and the roof over them
   const br = { size: 0.13, tiers: 1, spacing: 0.45, only: ['-z' as const], plate: false, corners: false };
   b.bracketBand(w, 0.5, brick, { at: [x, 3.76, z - 0.05], ...br });
-  b.curvedRoof(w + 0.1, 0.6, 0.9, P.greyTile, { at: [x, 3.76 + 0.32, z - 0.05], form: 'xieshan', overhang: 0.45, sag: 0.4, upturn: 0.45, sweep: 0.5, ridgeEnds: 'curl', ridgeColor: P.greyTileLight, ridgeH: 0.22, ridgeW: 0.2, wall: brick, segs: 3 });
+  b.curvedRoof(w + 0.1, 0.6, 0.9, P.greyTile, { at: [x, 3.76 + 0.32, z - 0.05], form: 'xieshan', overhang: 0.45, sag: 0.4, upturn: 0.45, sweep: 0.5, ridgeEnds: 'curl', ridgeColor: P.greyTileLight, ridgeH: 0.22, ridgeW: 0.2, wall: brick, segs: 2 });
   // the plain outer face toward the sedan hall
   b.panel(gw, 2.6, tint(wood, -0.1), { at: [x, 0, z + 0.2], facing: '+z', depth: 0.05 });
 }

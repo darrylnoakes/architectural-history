@@ -181,7 +181,6 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
   }
 
   // the front
-  const mid = (xs.length - 1) / 2; // index of the middle bay
   const fz = doorZ;
   const timber = o.timber;
   const leafH = Math.min(2.9, wallH - 0.5);
@@ -190,7 +189,6 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
     const x1 = xs[i + 1];
     const cx = (x0 + x1) / 2;
     const bw = x1 - x0 - 0.22;
-    const isMid = i === mid - 0.5 || Math.abs(i - (mid - 0.5)) < 0.01;
     const central = Math.abs(cx) < 0.01;
     if (o.front === 'lattice') {
       if (central || (xs.length > 6 && Math.abs(i - (xs.length - 2) / 2) <= 1)) {
@@ -215,7 +213,7 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
         b.lattice(Math.min(2.2, bw * 0.7), 1.2, timber, { at: [cx, base + 1.0, fz + 0.08], facing: '+z', pattern: 'bars', cells: [7, 1], backing: P.paperWindow });
       }
     } else if (o.front === 'gate') {
-      if (central || isMid) {
+      if (central) {
         b.box(bw * 0.86, 3.0, 0.12, P.lacquerRed, { at: [cx, base, 0] });
         b.box(0.04, 3.0, 0.14, tint(P.lacquerRed, -0.2), { at: [cx, base, 0.01], jitter: false });
         b.box(bw, wallH - 3.0, 0.14, tint(timber, 0.05), { at: [cx, base + 3.0, 0] });
@@ -229,19 +227,22 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
     }
   }
   if (o.plaque) {
-    const pw = Math.min(2.6, o.xw[mid - 0.5 < 0 ? 0 : Math.floor(mid)] * 0.6);
+    const pw = Math.min(2.6, o.xw[Math.floor(o.xw.length / 2)] * 0.6);
     b.box(pw, 0.8, 0.08, P.lacquerBlack, { at: [0, beamY - 0.95, front + 0.16] });
     for (const x of [-0.5, 0, 0.5]) b.box(0.12, 0.42, 0.04, P.gold, { at: [x * pw * 0.55, beamY - 0.78, front + 0.22], jitter: false });
   }
 
   // brackets and roof
   let roofY = base + o.colH;
+  const { h, ...roof } = o.roof;
   if (o.bracket) {
     const bo: BracketOpts = { xs, zs: [zs[0], zs[zs.length - 1]], ...o.bracket };
     b.bracketBand(W, D, o.timber, { at: [0, roofY, 0], ...bo });
     roofY += bracketBandHeight(bo);
+    // the eave drops below `at` beyond the wall line: lift the roof so the outer beam stays under the tiles
+    const proj = bo.projection ?? (bo.size ?? 0.3) * (0.5 + 0.7 * (bo.tiers ?? 2));
+    roofY += (h * (1 - (roof.sag ?? 0.3)) * 0.8 * proj) / (Math.min(W, D) / 2) + 0.06;
   }
-  const { h, ...roof } = o.roof;
   b.curvedRoof(W, D, h, P.greyTile, { at: [0, roofY, 0], ridgeColor: P.greyTileLight, wall: o.wall ?? P.whitewash, ...roof });
   return { xs, zs, W, D, roofY, beamY, ridgeY: roofY + h };
 }
@@ -551,6 +552,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
   const base = 1.35;
   const outerH = 3.6; // the veranda columns, carrying the lower eave
   const innerH = 7.0; // the inner columns, carrying the upper roof
+  let ridge = 0;
   b.group({ at: [x, 0, z] }, () => {
     // the terrace on its moulded base, with a balustrade; the moon terrace (yuetai) in front, lower
     b.terrace(W + 3.2, D + 3.2, base, stone, { profile: 'sumeru', top: tint(P.jinshanGranite, 0.02), stairs: [{ side: '+z', w: 3.6 }], balustrade: rail, railH: 0.8 });
@@ -610,7 +612,8 @@ export function dachengHall(b: Builder, x: number, z: number): number {
     // the upper eave: a band on the inner frame and the hip roof (wudian)
     const upper: BracketOpts = { size: 0.24, tiers: 2, xs: ix, zs: [iz[0], iz[iz.length - 1]], perBay: 1 };
     b.bracketBand(IW, ID, timber, { at: [0, base + innerH, 0], ...upper });
-    const ry = base + innerH + bracketBandHeight(upper);
+    const ry = base + innerH + bracketBandHeight(upper) + 0.25;
+    ridge = ry + 3.3;
     b.curvedRoof(IW, ID, 3.3, P.greyTile, {
       at: [0, ry, 0],
       form: 'hip',
@@ -624,8 +627,73 @@ export function dachengHall(b: Builder, x: number, z: number): number {
       ridgeColor: P.greyTileLight,
     });
   });
-  return base + innerH + bracketBandHeight(upper()) + 3.3;
-  function upper(): BracketOpts {
-    return { size: 0.24, tiers: 2 };
-  }
+  return ridge;
+}
+
+// ------------------------------------------------------------------ the compound of stages 2 to 4
+
+/** A round broadleaf tree, placed without randomness so that it stays put from stage to stage. */
+export function roundTree(b: Builder, x: number, z: number, h: number, color: number = P.leaf): void {
+  b.cyl(h * 0.045, h * 0.45, P.bark, { at: [x, 0, z], rTop: h * 0.03, segs: 5 });
+  b.blob(h * 0.3, color, { at: [x, h * 0.66, z], stretch: [1.15, 0.95, 1.15] });
+  b.blob(h * 0.2, tint(color, -0.03), { at: [x + h * 0.16, h * 0.56, z + h * 0.06], detail: 0 });
+}
+
+/**
+ * The enclosure: an outer wall round the plot, a wall between the temple (east) and the school
+ * (west), and a cross wall closing both off from the garden behind, with a door on the school's axis.
+ * The front wall leaves gaps for the temple's lattice-star gate and the school gate.
+ */
+export function enclosure(b: Builder, h: number, t: number, color: number, gateHalf: number, schoolGateHalf: number, rear = color): void {
+  const E = HALF_W - 0.4;
+  wall(b, -E, FRONT_Z, SX - schoolGateHalf, FRONT_Z, h, t, color);
+  wall(b, SX + schoolGateHalf, FRONT_Z, T_WEST, FRONT_Z, h, t, color);
+  wall(b, T_WEST, FRONT_Z, TX - gateHalf, FRONT_Z, h, t, color);
+  wall(b, TX + gateHalf, FRONT_Z, E, FRONT_Z, h, t, color);
+  wall(b, -E, FRONT_Z, -E, BACK_Z, h, t, color);
+  wall(b, E, FRONT_Z, E, BACK_Z, h, t, color);
+  wall(b, T_WEST, FRONT_Z, T_WEST, BACK_Z, h, t, color);
+  wall(b, -E, BACK_Z, SX - 1.0, BACK_Z, h, t, color);
+  wall(b, SX + 1.0, BACK_Z, E, BACK_Z, h, t, color);
+  // the garden behind, walled in plain white
+  wall(b, -E, BACK_Z, -E, REAR_Z, 3.0, 0.5, rear);
+  wall(b, E, BACK_Z, E, REAR_Z, 3.0, 0.5, rear);
+  wall(b, -E, REAR_Z, E, REAR_Z, 3.0, 0.5, rear);
+  b.collider(2 * E, 0.8, { at: [0, 0, FRONT_Z] });
+  b.collider(0.8, FRONT_Z - REAR_Z, { at: [-E, 0, (FRONT_Z + REAR_Z) / 2] });
+  b.collider(0.8, FRONT_Z - REAR_Z, { at: [E, 0, (FRONT_Z + REAR_Z) / 2] });
+  b.collider(0.8, FRONT_Z - BACK_Z, { at: [T_WEST, 0, (FRONT_Z + BACK_Z) / 2] });
+  b.collider(2 * E, 0.8, { at: [0, 0, BACK_Z] });
+  b.collider(2 * E, 0.8, { at: [0, 0, REAR_Z] });
+}
+
+/** The covered galleries (wu) down both sides of the temple court, where the followers of Confucius had tablets. */
+export function galleries(b: Builder, timber: number, plaster: number): void {
+  rangeAt(b, T_WEST + 1.9, 6.6, Math.PI / 2, 3, 2.7, 2.9, 2.9, timber, plaster, { open: true });
+  rangeAt(b, T_EAST - 1.9, 6.6, -Math.PI / 2, 3, 2.7, 2.9, 2.9, timber, plaster, { open: true });
+  b.collider(3.4, 8.4, { at: [T_WEST + 1.9, 0, 6.6] });
+  b.collider(3.4, 8.4, { at: [T_EAST - 1.9, 0, 6.6] });
+}
+
+/** The students' rooms down both sides of the school court. */
+export function studentRooms(b: Builder, timber: number, plaster: number): void {
+  const W0 = -HALF_W + 0.4;
+  rangeAt(b, W0 + 2.0, 12.4, Math.PI / 2, 4, 3.0, 3.2, 2.9, timber, plaster);
+  rangeAt(b, T_WEST - 2.0, 12.4, -Math.PI / 2, 4, 3.0, 3.2, 2.9, timber, plaster);
+  b.collider(3.8, 12.4, { at: [W0 + 2.0, 0, 12.4] });
+  b.collider(3.8, 12.4, { at: [T_WEST - 2.0, 0, 12.4] });
+}
+
+/** The school garden behind the halls: a walk, old trees, a small square pond. */
+export function garden(b: Builder): void {
+  paving(b, SX, -16.0, 1.6, 4.6, tint(P.greyBrick, 0.1));
+  paving(b, -2.0, -18.6, 24.0, 1.4, tint(P.greyBrick, 0.1));
+  roundTree(b, -16.6, -22.5, 7.5);
+  roundTree(b, -5.5, -24.6, 8.5, P.leafDark);
+  roundTree(b, 8.0, -23.0, 7.0);
+  roundTree(b, 15.6, -17.4, 8.0, P.leafDark);
+  b.cyl(0.2, 5.2, P.bark, { at: [1.8, 0, -16.2], rTop: 0.14, segs: 5 });
+  b.blob(2.2, P.leafDark, { at: [1.8, 6.0, -16.2], stretch: [1.25, 0.42, 1.25] });
+  b.box(6.0, 0.3, 4.0, P.jinshanGranite, { at: [-7.0, 0, -22.2], jitter: false });
+  b.box(5.4, 0.04, 3.4, P.water, { at: [-7.0, 0.28, -22.2], mat: 'glass', jitter: false });
 }

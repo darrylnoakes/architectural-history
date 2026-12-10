@@ -65,6 +65,39 @@ export function grille(b: Builder, w: number, h: number, at: Vec3, facing: Facin
   flats(b, r, color, at, facing, off);
 }
 
+/**
+ * Lattice leaves drawn flat, for faces seen mostly from above or across a skywell: about 30
+ * triangles a leaf against 80 to 130 for `b.lattice`, and every leaf on one wall in three pieces.
+ * `leaves` are [x, y, w, h] in the wall's frame (see `flats`); `cells` are openings across and up;
+ * `lower` is the fraction of the height boarded solid below a waist rail.
+ */
+export function flatLattice(
+  b: Builder,
+  leaves: [number, number, number, number][],
+  at: Vec3,
+  facing: Facing,
+  wood: number,
+  o: { cells?: [number, number]; lower?: number; backing?: number } = {},
+): void {
+  const [cx, cy] = o.cells ?? [2, 5];
+  const lower = o.lower ?? 0;
+  const fr = 0.06;
+  const bar = 0.03;
+  const back: [number, number, number, number][] = [];
+  const bars: [number, number, number, number][] = [];
+  for (const [x, y, w, h] of leaves) {
+    const yl = y + lower * h; // top of the boarding
+    back.push([x, yl, w, y + h - yl]);
+    if (lower > 0) bars.push([x, y, w, yl - y + fr / 2]);
+    else bars.push([x, y, w, fr]);
+    bars.push([x, y + h - fr, w, fr], [x - w / 2 + fr / 2, y, fr, h], [x + w / 2 - fr / 2, y, fr, h]);
+    for (let i = 1; i < cx; i++) bars.push([x - w / 2 + (w * i) / cx, yl, bar, y + h - yl]);
+    for (let j = 1; j < cy; j++) bars.push([x, yl + ((y + h - yl) * j) / cy - bar / 2, w, bar]);
+  }
+  flats(b, back, o.backing ?? P.paperWindow, at, facing, 0.02);
+  flats(b, bars, wood, at, facing, 0.06);
+}
+
 /** Vertical boards across an opening (the removable shutter boards of a shop, a plank wall): one piece. */
 export function boards(b: Builder, w: number, h: number, at: Vec3, facing: Facing, color: number, width = 0.28): void {
   const n = Math.max(2, Math.round(w / width));
@@ -199,7 +232,10 @@ export function leanTo(b: Builder, l: LeanTo): void {
   b.panel(0.75, 1.75, tint(P.oak, -0.12), { at: [l.x + dx + ax, 0, l.z + dz + az], facing: door, depth: 0.05, jitter: false });
   if (along > 1.8) {
     const [wx, wz] = shift(sh * 0.9);
-    b.window(0.6, 0.5, { at: [l.x + dx + wx, 1.0, l.z + dz + wz], facing: door, frame: tint(P.oak, -0.05), bars: [2, 1] });
+    const wat: Vec3 = [l.x + dx + wx, 1.0, l.z + dz + wz];
+    flats(b, [[0, 0, 0.6, 0.5]], tint(P.oak, -0.05), wat, door, 0.02);
+    flats(b, [[0, 0.05, 0.5, 0.4]], P.windowDark, wat, door, 0.035);
+    flats(b, [[0, 0.05, 0.04, 0.4]], tint(P.oak, -0.05), wat, door, 0.05);
   }
   b.cyl(0.06, 1.2, P.iron, { at: [l.x - off * 2, h - 0.2, l.z - offz * 2], segs: 5, jitter: false });
 }
@@ -233,10 +269,9 @@ export function washing(b: Builder, p0: Vec3, p1: Vec3, n = 4): void {
 export function bicycle(b: Builder, at: Vec3, rotY: number): void {
   const c = 0x1f2124;
   b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, -0.02], axis: 'z', segs: 8, jitter: false });
+    for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, -0.02], axis: 'z', segs: 6, jitter: false });
     b.beam([-0.55, 0.33, 0], [0.1, 0.85, 0], 0.04, 0.04, c, { jitter: false });
     b.beam([-0.15, 0.85, 0], [0.55, 0.33, 0], 0.04, 0.04, c, { jitter: false });
     b.box(0.05, 0.05, 0.5, c, { at: [0.45, 1.0, 0], jitter: false });
-    b.box(0.4, 0.03, 0.16, c, { at: [-0.5, 0.72, 0], jitter: false });
   });
 }
