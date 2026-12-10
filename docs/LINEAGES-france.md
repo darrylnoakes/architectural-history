@@ -276,6 +276,7 @@ piers only.
 | 1895 | `grand-magasin` | A department store: an iron frame, a great glazed front, a corner dome, a light well with galleries and a grand stair. Cameo: Au Bon Marché, Paris (Boileau and Eiffel) |
 | 1929 | `concrete-market` | A covered market under a thin parabolic concrete vault only a few centimetres thick. Cameo: the Halles du Boulingrin, Reims (Maigrot and Freyssinet, 1927 to 1929) |
 | 1969 | `hypermarket` | A hypermarket: one vast flat shed with a canopy, a sign on a mast and a car park. Cameo: the first Carrefour, Sainte-Geneviève-des-Bois (1963) |
+| 1990 | `zone-commerciale` | **(stands alone, footprint up to 62 by 46)** The "shoe boxes" of the entrée de ville along the rocade: three big-box stores of coloured metal cladding with huge signs (do-it-yourself, furniture, sport: invent the names), a fast-food restaurant with a drive-through lane, poster hoardings, flagpoles and a car park. They spread after the hypermarkets, slowed by the Royer law (1973) and the Raffarin law (1996) |
 | 2012 | `market-today` | The concrete market of 1929 restored and reopened, with a market square outside. **The same building as `concrete-market`** (share the geometry with a `restored` flag). Cameo: the Boulingrin, reopened 2012 |
 
 ## atelier: "L'Atelier"
@@ -385,3 +386,16 @@ two tracks at z = -8.5 and -10.75, a platform, rails that the open line will joi
 | 1893 | `grande-gare` | A Belle Époque station: a stone front with a great glazed arch and a clock between sculpted figures, a wide iron and glass train shed. Cameo: the station of Tours (Laloux, 1898) |
 | 1928 | `reconstruction-station` | Rebuilt after the war in concrete and brick: an Art Deco clock tower, mosaics, a low wide hall. Kept on the main station plot to the present. Revisions: the line electrified, with an electric locomotive in place of the steam Pacific (1959); regional trains only once the high-speed station opens (2007). Cameo: the stations of Lens (1927) and Rouen (1928) |
 | 2007 | `gare-tgv` | The high-speed station, on a plot of its own on open ground along the line east of the town (the old station stays in use): a long canopy of steel and glass over the platform, a glass hall, a TGV at the platform, and in front a bus station and car parks. Cameo: Champagne-Ardenne TGV (2007) |
+
+## usine: "L'Usine"
+
+`plotSize: [40, 28]`, kind `work`. Industry that never needed the river: on steam beside the
+railway, then on the roads. A second workplace lineage beside "L'Atelier", which keeps its river
+wall. No stage has a river side: all four sides are dry ground and the street front is +Z. Each
+stage **stands alone** (the three are different works on different ground).
+
+| from | id | building |
+|---|---|---|
+| 1882 | `tissage` | A steam weaving mill of the woollen trade (Reims and its country): a low brick shed under rows of north-light roofs ("sheds", the French word for them, borrowed from English), an engine house with tall round-arched windows, a tall round brick chimney banded in pale brick, offices and a porter's lodge at the gate, a wall along the street. `builtUntil` 1912 |
+| 1976 | `zone-artisanale` | Small works of a zone d'activités: two units of steel portal frames clad in coloured ribbed steel sheet (bac acier), each with a low flat-roofed office of rendered blockwork, sectional doors, a board at the entrance listing the firms, vans and pallets. `builtUntil` 1998 |
+| 2005 | `plateforme-logistique` | **(footprint up to 64 by 44)** A logistics platform near the rocade: one end of a vast box of grey and white panels with a row of loading docks and lorries, a sprinkler tank, an office block at the corner, a guard post and a fence |
