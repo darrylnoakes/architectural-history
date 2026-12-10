@@ -20,7 +20,13 @@ import { P, car, lamp, smoothstep, tint, type Builder, type Road, type Site, typ
  *    West to Cross Street East, clear of the knoll and its stone circle;
  *  - since 2000: low-energy houses in Orchard Close, Willow Close and Meadow Way, and flats where a
  *    tower and a car park were.
- * The railway is only the viaduct: the town has no station building.
+ * Later streets fill in between: Farm Lane on from Station Road (1790); Victory Road and Ashfield
+ * Road on the south bank west of the railway quarter (1946, 1949), Coronation Avenue (1954), Kestrel,
+ * Heron and Wren Closes (1978), Northfield Road inside the by-pass and Northgate outside it (1982,
+ * 1984), Foundry Close (1999) and Depot Road (2004).
+ * The railway is the viaduct and its station. The viaduct is a prop in two lengths that stop at the
+ * ends of the station plot (`VIADUCT.station`), whose stages lay the three bays between them; the
+ * station is reached by Station Approach from Albert Street.
  * The hills stand back from the town on every side but the south, where the viaduct still crosses
  * the valley from one hillside to the other.
  */
@@ -104,8 +110,12 @@ export const STREETS = {
   /** The by-pass of 1972, round the north of the town from Cross Street West to Cross Street East. */
   bypass: [[-330, -28.8], [-322, -90], [-300, -165], [-250, -232], [-150, -262], [-21, -262], [100, -262], [230, -212], [300, -120], [325, -40], [330, 16.6]] as Pt[],
   // --- the railway
-  /** From London Road along the foot of the viaduct to the station yard. */
-  stationApproach: [[1.9, 181], [27, 181]] as Pt[],
+  /**
+   * Down from Albert Street to the station yard. Until Albert Street was laid out in 1865 the way to
+   * the station ran along its line from London Road (`stationWay`).
+   */
+  stationApproach: [[33, 158], [33, 182]] as Pt[],
+  stationWay: [[0, 158], [33, 158]] as Pt[],
   /** East Street carried on to the engineering works by the viaduct. */
   eastStreetSouth: [[140, 158], [140, 197]] as Pt[],
   /** Town houses on the ground of the engineering works, from the end of the 1990s. */
@@ -120,9 +130,9 @@ export const STREETS = {
   /** Private bungalows of the 1950s: Row Lane carried on west behind the town hall. */
   coronation: [[-62, -84], [-150, -84]] as Pt[],
   /** Cul-de-sacs of the 1980s north of Cross Street West: Kestrel Close and its two arms. */
-  kestrel: [[-240.7, -18.1], [-243, -66]] as Pt[],
-  heron: [[-243, -66], [-300, -66]] as Pt[],
-  wren: [[-243, -66], [-184, -66]] as Pt[],
+  kestrel: [[-240.7, -18.1], [-243, -68]] as Pt[],
+  heron: [[-243, -68], [-300, -68]] as Pt[],
+  wren: [[-243, -68], [-184, -68]] as Pt[],
   /** Small industrial units on a service road along the inside of the by-pass, either side of the North Road. */
   northfield: [[-150, -248], [-17.5, -248], [98, -248]] as Pt[],
   /** Out past the by-pass on the North Road: the superstore and the retail park. */
@@ -145,6 +155,7 @@ const roads: Road[] = [
   { id: 'farm-lane', kind: 'lane', pts: STREETS.farmLane, since: 1790 },
   // --- the railway age
   { id: 'station-approach', kind: 'lane', pts: STREETS.stationApproach, since: 1848 },
+  { id: 'station-way', kind: 'lane', pts: STREETS.stationWay, since: 1848, until: 1865 },
   { id: 'east-street-south', kind: 'lane', pts: STREETS.eastStreetSouth, since: 1878 },
   { id: 'mill-end', kind: 'lane', pts: STREETS.millEnd, since: 1850 },
   { id: 'station-road-west', kind: 'lane', pts: [[-110, 98], [-140, 98]], since: 1865 },
@@ -276,6 +287,40 @@ const estateLamps = [
   ...lampsAlong(STREETS.estate, 30, 3.4),
   ...lampsAlong(STREETS.riverside, 36, 3.4),
 ];
+/** The station approach and East Street's run down to the works: gas, like the rest of the railway quarter. */
+const railwayLamps = [...lampsAlong(STREETS.stationApproach, 12, 3.4, 8), ...lampsAlong(STREETS.eastStreetSouth, 30, 3.4, 14)];
+/** The council's estate and the bungalows of the 1950s. */
+const postwarLamps = [
+  ...lampsAlong(STREETS.victory.slice(0, 2), 30, 3.4, 15),
+  ...lampsAlong(STREETS.ashfield, 32, 3.4),
+  ...lampsAlong(STREETS.coronation, 30, 3.4),
+];
+/** The closes, the service roads and the shops of the 1980s. */
+const eightiesLamps = [
+  ...lampsAlong(STREETS.kestrel, 24, 3.4),
+  ...lampsAlong(STREETS.heron, 28, 3.4),
+  ...lampsAlong(STREETS.wren, 28, 3.4),
+  ...lampsAlong(STREETS.northfield, 36, 3.4),
+  ...lampsAlong(STREETS.northgate, 36, 4.6),
+];
+/** Housing association homes, town houses and the depot. */
+const laterLamps = [
+  ...lampsAlong(STREETS.victory.slice(1), 32, 3.4),
+  ...lampsAlong(STREETS.foundry, 26, 3.4),
+  ...lampsAlong(STREETS.depot, 30, 3.4),
+];
+const postwarCars = [
+  ...carsAlong(STREETS.ashfield, [40, 100], 1.5),
+  ...carsAlong(STREETS.victory, [30, 120], 1.5),
+  ...carsAlong(STREETS.coronation, [35, 70], 1.5),
+];
+const laterCars = [
+  ...carsAlong(STREETS.heron, [25], 1.5),
+  ...carsAlong(STREETS.wren, [30], 1.5),
+  ...carsAlong(STREETS.foundry, [20, 40], 1.5),
+  ...carsAlong(STREETS.stationApproach, [12], 1.5),
+];
+
 const olderStreetCars = [
   ...carsAlong(STREETS.albert, [40, 95, 150, 200, 250], 1.5),
   ...carsAlong(STREETS.millEnd, [30, 80], 1.5),
@@ -291,6 +336,12 @@ const estateCars = [
   ...carsAlong(STREETS.estate, [40, 90], 1.5),
   ...carsAlong(STREETS.riverside, [30, 80], 1.5),
 ];
+
+/**
+ * The railway viaduct: its centre line, and the two piers (x) between which the station plot lays
+ * its own three bays. The station plot stands with its track (local z = -9.4) on z, facing north.
+ */
+export const VIADUCT = { z: 205, station: [14, 56] as [number, number] };
 
 /** The gasworks by the railway: one column-guided holder, its bell rising and falling inside the frame. */
 const GASHOLDER = { x: -172, z: 180, r: 12.5 };
@@ -360,22 +411,33 @@ const props: SiteProp[] = [
     },
   },
   {
-    // the railway crosses the valley south of the town
+    // the railway crosses the valley south of the town, 40 bays of 14 m from hillside to hillside.
+    // Three of them, between the piers at x = 14 and x = 56, belong to the station plot, which lays
+    // them itself with the same numbers; the viaduct here is the two lengths either side of it, each
+    // ending on the middle of a pier, so the arches keep their spacing and the piers meet whole.
     id: 'viaduct',
     since: 1848,
     build(b) {
-      const z = 205;
-      const len = 560;
+      const z = VIADUCT.z;
+      const half = 280;
       const h = 15;
       const brick = P.brickDark;
-      b.archWall(len, h, 5.2, brick, { at: [0, 0, z], openings: 40, openW: 10.4, openH: 12.6, shape: 'round' });
-      b.box(len + 2, 0.5, 6, P.sandstone, { at: [0, h, z] });
-      b.box(len, 0.9, 0.3, brick, { at: [0, h + 0.5, z - 2.8] });
-      b.box(len, 0.9, 0.3, brick, { at: [0, h + 0.5, z + 2.8] });
-      b.box(len, 0.12, 0.14, P.iron, { at: [0, h + 0.5, z - 0.75] });
-      b.box(len, 0.12, 0.14, P.iron, { at: [0, h + 0.5, z + 0.75] });
+      const Q = { jitter: false } as const;
+      for (const [x0, x1] of [[-half, VIADUCT.station[0]], [VIADUCT.station[1], half]]) {
+        const len = x1 - x0;
+        const cx = (x0 + x1) / 2;
+        b.archWall(len, h, 5.2, brick, { at: [cx, 0, z], openings: Math.round(len / 14), openW: 10.4, openH: 12.6, shape: 'round', ...Q });
+        // the deck runs a metre past each abutment, but stops dead at the station
+        const d0 = x0 === -half ? x0 - 1 : x0;
+        const d1 = x1 === half ? x1 + 1 : x1;
+        b.box(d1 - d0, 0.5, 6, P.sandstone, { at: [(d0 + d1) / 2, h, z], ...Q });
+        b.box(len, 0.9, 0.3, brick, { at: [cx, h + 0.5, z - 2.8], ...Q });
+        b.box(len, 0.9, 0.3, brick, { at: [cx, h + 0.5, z + 2.8], ...Q });
+        b.box(len, 0.12, 0.14, P.iron, { at: [cx, h + 0.5, z - 0.75], ...Q });
+        b.box(len, 0.12, 0.14, P.iron, { at: [cx, h + 0.5, z + 0.75], ...Q });
+      }
       for (const s of [-1, 1]) {
-        b.extrude([[0, 0], [90, 0], [0, h + 0.5]], 7, P.grass, { at: [(s * len) / 2, 0, z], rotY: s > 0 ? 0 : Math.PI });
+        b.extrude([[0, 0], [90, 0], [0, h + 0.5]], 7, P.grass, { at: [s * half, 0, z], rotY: s > 0 ? 0 : Math.PI });
       }
     },
   },
@@ -525,6 +587,65 @@ const props: SiteProp[] = [
       [...olderStreetCars, ...estateCars].forEach(([x, z, r]) =>
         car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, ground(x, z) + 0.05, z], r),
       );
+    },
+  },
+  // --- lamps and cars along the streets of the station, the post-war estates and the edge of town
+  {
+    id: 'gas-lamps-railway',
+    since: 1866,
+    until: 1958,
+    build(b, ground) {
+      for (const [x, z, r] of railwayLamps) lamp(b, 'gas', [x, ground(x, z), z], r);
+    },
+  },
+  {
+    id: 'street-lights-railway',
+    since: 1958,
+    build(b, ground) {
+      for (const [x, z, r] of railwayLamps) lamp(b, 'modern', [x, ground(x, z), z], r);
+    },
+  },
+  {
+    id: 'street-lights-postwar',
+    since: 1950,
+    build(b, ground) {
+      for (const [x, z, r] of postwarLamps) lamp(b, 'modern', [x, ground(x, z), z], r);
+    },
+  },
+  {
+    id: 'street-lights-eighties',
+    since: 1984,
+    build(b, ground) {
+      for (const [x, z, r] of eightiesLamps) lamp(b, 'modern', [x, ground(x, z), z], r);
+    },
+  },
+  {
+    id: 'street-lights-later',
+    since: 2004,
+    build(b, ground) {
+      for (const [x, z, r] of laterLamps) lamp(b, 'modern', [x, ground(x, z), z], r);
+    },
+  },
+  {
+    id: 'cars-postwar-sixties',
+    since: 1960,
+    until: 1988,
+    build(c, ground) {
+      postwarCars.forEach(([x, z, r]) => car(c, 'sixties', c.pick([P.cladRed, 0x7fa3b8, P.cream, 0x5d7a52, 0xd9d4c6, 0x34495e]), [x, ground(x, z) + 0.05, z], r));
+    },
+  },
+  {
+    id: 'cars-new-streets-modern',
+    since: 1988,
+    build(m, ground) {
+      postwarCars.forEach(([x, z, r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, ground(x, z) + 0.05, z], r));
+    },
+  },
+  {
+    id: 'cars-later-streets',
+    since: 2005,
+    build(m, ground) {
+      laterCars.forEach(([x, z, r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, ground(x, z) + 0.05, z], r));
     },
   },
   {
