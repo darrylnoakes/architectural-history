@@ -237,6 +237,8 @@ export interface HallFrame {
   segs?: number;
   /** Leave the perimeter columns to the caller (to draw them some other way). */
   noPillars?: boolean;
+  /** Leave the middle bay of the back wall open (a gate hall or a hall that is walked through). */
+  openBack?: boolean;
 }
 
 export function hallFrame(b: Builder, f: HallFrame): number {
@@ -258,7 +260,14 @@ export function hallFrame(b: Builder, f: HallFrame): number {
   // screen walls between the columns: back and sides (they carry nothing)
   const wallH = beamY - base;
   const t = r * 1.3;
-  b.box(W, wallH, t, plaster, { at: [0, base, zb] });
+  if (f.openBack) {
+    const m = Math.floor((xs.length - 1) / 2);
+    const xl = xs[m] - r;
+    const xr = xs[m + 1] + r;
+    b.box(xl - xs[0], wallH, t, plaster, { at: [(xs[0] + xl) / 2, base, zb] });
+    b.box(xs[xs.length - 1] - xr, wallH, t, plaster, { at: [(xr + xs[xs.length - 1]) / 2, base, zb] });
+    b.box(xr - xl, wallH * 0.28, t, plaster, { at: [(xl + xr) / 2, base + wallH * 0.72, zb] });
+  } else b.box(W, wallH, t, plaster, { at: [0, base, zb] });
   const sideLen = doorZ - zb;
   b.sym((s) => b.box(t, wallH, sideLen, plaster, { at: [s * xs[xs.length - 1], base, zb + sideLen / 2] }));
   if (f.backWindow) {

@@ -119,9 +119,7 @@ export const newTemple: BuildingDef = {
       b.group({ at: [0, 0, GATE_CZ] }, () => {
         b.terrace(W + 1.6, D + 1.6, 0.9, marble, { stairs: [{ side: '+z', w: 6.4 }, { side: '-z', w: 6.4 }] });
         const br = { size: 0.26, tiers: 2, perBay: 1, only: ['+z', '-z'] as ('+z' | '-z')[] };
-        const top = hallFrame(b, { xs: GATE_X, zs: GATE_Z, base: 0.9, colH: 5.6, r: 0.3, timber: red, plaster: wallC, doors: 'boards', windows: 'ice', doorBays: 1, openMiddle: true, bracket: { ...br }, segs: 8 });
-        // the back of the middle bay stands open to the court
-        b.box(GATE_X[3] - GATE_X[2] - 0.6, 4.0, 0.5, P.tarmac, { at: [0, 0.9, GATE_Z[0]], jitter: false });
+        const top = hallFrame(b, { xs: GATE_X, zs: GATE_Z, base: 0.9, colH: 5.6, r: 0.3, timber: red, plaster: wallC, doors: 'boards', windows: 'ice', doorBays: 1, openMiddle: true, openBack: true, bracket: { ...br }, segs: 8 });
         b.panel(3.0, 1.0, P.lacquerBlack, { at: [0, 5.0, GATE_Z[2] + 0.2], facing: '+z' });
         strokes(b, [0, 5.1, GATE_Z[2] + 0.26], '+z', 3, 0.45, P.gold);
         b.curvedRoof(W, D, 2.8, tile, { at: [0, roofSeat(top, 2.8, 0.45, D / 2, br), 0], ridge: 'x', form: 'xieshan', overhang: 1.5, sag: 0.45, upturn: 1.3, sweep: 0.5, segs: 3, ridgeColor: ridge, ridgeEnds: 'dragon', ridgeH: 0.6, wall: wallC });
@@ -141,8 +139,7 @@ export const newTemple: BuildingDef = {
       b.group({ at: [0, 0, KING_CZ] }, () => {
         b.terrace(W + 2.4, D + 2.4, 1.2, marble, { stairs: [{ side: '+z', w: 7.4 }, { side: '-z', w: 7.4 }], balustrade: marble });
         const br = { size: 0.28, tiers: 2, perBay: 2, only: ['+z'] as '+z'[] };
-        const top = hallFrame(b, { xs: KING_X, zs: KING_Z, base: 1.2, colH: 6.2, r: 0.34, timber: red, plaster: wallC, doors: 'boards', windows: 'grid', doorBays: 1, openMiddle: true, bracket: br, beamColor: paint, segs: 8 });
-        b.box(KING_X[3] - KING_X[2] - 0.7, 4.4, 0.5, P.tarmac, { at: [0, 1.2, KING_Z[0]], jitter: false });
+        const top = hallFrame(b, { xs: KING_X, zs: KING_Z, base: 1.2, colH: 6.2, r: 0.34, timber: red, plaster: wallC, doors: 'boards', windows: 'grid', doorBays: 1, openMiddle: true, openBack: true, bracket: br, beamColor: paint, segs: 8 });
         b.panel(3.2, 1.1, P.lacquerBlack, { at: [0, 5.6, KING_Z[3] + 0.22], facing: '+z' });
         strokes(b, [0, 5.72, KING_Z[3] + 0.28], '+z', 3, 0.48, P.gold);
         b.curvedRoof(W, D, 3.5, tile, { at: [0, roofSeat(top, 3.5, 0.45, D / 2, br), 0], ridge: 'x', form: 'xieshan', overhang: 1.7, sag: 0.45, upturn: 1.3, sweep: 0.5, segs: 3, ridgeColor: ridge, ridgeEnds: 'dragon', ridgeH: 0.7, wall: wallC });
