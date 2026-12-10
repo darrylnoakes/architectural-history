@@ -48,7 +48,7 @@ export const plots: Plot[] = [
   // --- markets: the loggia in the old market square, the arcade by the cathedral, the market hall beyond the river
   { id: 'market', lineage: 'market', x: -46, z: 55, rotY: S, seed: 15, hero: true, keep: 'renaissance-loggia' },
   { id: 'galleria', lineage: 'market', x: -92, z: -16.5, rotY: S, seed: 16, since: 1877, keep: 'galleria' },
-  { id: 'market-hall', lineage: 'market', x: -76, z: 152.5, rotY: N, seed: 17, since: 1936 },
+  { id: 'market-hall', lineage: 'market', x: -76, z: 152.5, rotY: N, seed: 17, since: 1936, skip: ['centro-commerciale'] },
 
   // --- work: the mills on the north bank, the factories on the south
   { id: 'works', lineage: 'work', x: 60, z: 73, rotY: N, seed: 18, hero: true, keep: 'hydro-plant' },
