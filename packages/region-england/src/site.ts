@@ -40,12 +40,32 @@ export function riverZ(x: number): number {
   return RIVER_Z;
 }
 
+/**
+ * Ground at the foot of the hills that the town has had to level: [x0, z0, x1, z1] each, flat inside
+ * and rising back to the hills over `LEVEL_EDGE` metres. The engineering works and Foundry Close by
+ * the viaduct; the superstore and the retail park outside the by-pass on the North Road.
+ */
+const LEVELLED: [number, number, number, number][] = [
+  [140, 150, 196, 204],
+  [-10, -342, 150, -262],
+];
+const LEVEL_EDGE = 40;
+
+function levelled(x: number, z: number): number {
+  let m = 0;
+  for (const [x0, z0, x1, z1] of LEVELLED) {
+    const d = Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(z0 - z, 0, z - z1));
+    m = Math.max(m, 1 - smoothstep(0, LEVEL_EDGE, d));
+  }
+  return m;
+}
+
 function relief(x: number, z: number): number {
   const r = Math.hypot(x - CENTRE[0], z - CENTRE[1]);
   // the hills begin 215 m out to the south, where the viaduct crosses the valley between them, and
   // stand 140 m further back everywhere else, leaving room for the town of the last 150 years
   const back = 140 * (1 - smoothstep(110, 200, z));
-  const hills = smoothstep(215 + back, 560, r);
+  const hills = smoothstep(215 + back, 560, r) * (1 - levelled(x, z));
   const n = 0.5 + 0.5 * Math.sin(x * 0.009 + 1.7) * Math.cos(z * 0.011 - 0.6);
   const n2 = 0.5 + 0.5 * Math.sin(x * 0.021 + z * 0.017 + 2.1);
   const d = Math.abs(z - riverZ(x));
@@ -83,6 +103,32 @@ export const STREETS = {
   meadow: [[205, -125], [205, -192]] as Pt[],
   /** The by-pass of 1972, round the north of the town from Cross Street West to Cross Street East. */
   bypass: [[-330, -28.8], [-322, -90], [-300, -165], [-250, -232], [-150, -262], [-21, -262], [100, -262], [230, -212], [300, -120], [325, -40], [330, 16.6]] as Pt[],
+  // --- the railway
+  /** From London Road along the foot of the viaduct to the station yard. */
+  stationApproach: [[1.9, 181], [27, 181]] as Pt[],
+  /** East Street carried on to the engineering works by the viaduct. */
+  eastStreetSouth: [[140, 158], [140, 197]] as Pt[],
+  /** Town houses on the ground of the engineering works, from the end of the 1990s. */
+  foundry: [[140, 178], [193, 178]] as Pt[],
+  /** The track out along the south bank to the farm, older than the railway quarter it now runs past. */
+  farmLane: [[140, 98], [180, 103], [200, 108.5], [252, 109.5]] as Pt[],
+  // --- after the war
+  /** The council's prefab site of 1946, and on from 1990 to meet Ashfield Road. */
+  victory: [[-140, 135], [-200, 135], [-290, 135], [-290, 98]] as Pt[],
+  /** The council estate of 1949 to 1961, west of the railway quarter. */
+  ashfield: [[-140, 98], [-290, 98]] as Pt[],
+  /** Private bungalows of the 1950s: Row Lane carried on west behind the town hall. */
+  coronation: [[-62, -84], [-150, -84]] as Pt[],
+  /** Cul-de-sacs of the 1980s north of Cross Street West: Kestrel Close and its two arms. */
+  kestrel: [[-240.7, -18.1], [-243, -66]] as Pt[],
+  heron: [[-243, -66], [-300, -66]] as Pt[],
+  wren: [[-243, -66], [-184, -66]] as Pt[],
+  /** Small industrial units on a service road along the inside of the by-pass, either side of the North Road. */
+  northfield: [[-150, -248], [-17.5, -248], [98, -248]] as Pt[],
+  /** Out past the by-pass on the North Road: the superstore and the retail park. */
+  northgate: [[-26.6, -282], [148, -282]] as Pt[],
+  /** Into the distribution centre inside the by-pass, off Cross Street East by the junction. */
+  depot: [[246.5, -11.8], [246.5, -104]] as Pt[],
 };
 
 const roads: Road[] = [
@@ -96,23 +142,39 @@ const roads: Road[] = [
   { id: 'castle-lane', kind: 'lane', pts: [[-62, 0], [-62, -36]] },
   { id: 'row-lane', kind: 'lane', pts: [[-5, -92], [-34, -92], [-62, -84]], since: 1500 },
   { id: 'station-road', kind: 'lane', pts: [[-110, 98], [110, 98]], since: 1780 },
+  { id: 'farm-lane', kind: 'lane', pts: STREETS.farmLane, since: 1790 },
   // --- the railway age
+  { id: 'station-approach', kind: 'lane', pts: STREETS.stationApproach, since: 1848 },
+  { id: 'east-street-south', kind: 'lane', pts: STREETS.eastStreetSouth, since: 1878 },
   { id: 'mill-end', kind: 'lane', pts: STREETS.millEnd, since: 1850 },
   { id: 'station-road-west', kind: 'lane', pts: [[-110, 98], [-140, 98]], since: 1865 },
-  { id: 'station-road-east', kind: 'lane', pts: [[110, 98], [140, 98]], since: 1865 },
+  // (the first stretch of the farm track before it was a street of the railway quarter)
+  { id: 'station-road-east', kind: 'lane', pts: [[110, 98], [140, 98]], since: 1790 },
   { id: 'west-street', kind: 'lane', pts: [[-140, 98], [-140, 158]], since: 1865 },
   { id: 'east-street', kind: 'lane', pts: [[140, 98], [140, 158]], since: 1865 },
   { id: 'albert-street', kind: 'lane', pts: STREETS.albert, since: 1865 },
   // --- between the wars
   { id: 'haig-avenue', kind: 'lane', pts: STREETS.haig, since: 1921 },
   // --- after the war
+  { id: 'victory-road', kind: 'lane', pts: STREETS.victory.slice(0, 2), since: 1946 },
+  { id: 'ashfield-road', kind: 'lane', pts: STREETS.ashfield, since: 1949 },
+  { id: 'coronation-avenue', kind: 'lane', pts: STREETS.coronation, since: 1954 },
   { id: 'beech-drive', kind: 'lane', pts: STREETS.beech, since: 1962 },
   { id: 'larch-close', kind: 'lane', pts: STREETS.larch, since: 1962 },
   { id: 'rowan-way', kind: 'lane', pts: STREETS.rowan, since: 1963 },
   { id: 'riverside-way', kind: 'lane', pts: STREETS.riverside, since: 1965 },
   { id: 'estate-road', kind: 'lane', pts: STREETS.estate, since: 1966 },
   { id: 'bypass', kind: 'highway', pts: STREETS.bypass, since: 1972 },
+  // --- the 1980s and 1990s
+  { id: 'kestrel-close', kind: 'lane', pts: STREETS.kestrel, since: 1978 },
+  { id: 'heron-close', kind: 'lane', pts: STREETS.heron, since: 1978 },
+  { id: 'wren-close', kind: 'lane', pts: STREETS.wren, since: 1983 },
+  { id: 'northfield-road', kind: 'lane', pts: STREETS.northfield, since: 1982 },
+  { id: 'northgate', kind: 'main', pts: STREETS.northgate, since: 1984 },
+  { id: 'victory-road-west', kind: 'lane', pts: STREETS.victory.slice(1), since: 1990 },
   // --- since 2000
+  { id: 'foundry-close', kind: 'lane', pts: STREETS.foundry, since: 1999 },
+  { id: 'depot-road', kind: 'lane', pts: STREETS.depot, since: 2004 },
   { id: 'orchard-close', kind: 'lane', pts: STREETS.orchard, since: 2012 },
   { id: 'willow-close', kind: 'lane', pts: STREETS.willow, since: 2012 },
   { id: 'meadow-way', kind: 'lane', pts: STREETS.meadow, since: 2014 },
