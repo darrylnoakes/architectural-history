@@ -104,8 +104,9 @@ towns did (each plot has its `since`):
 - **War and Reconstruction.** The new quarters nearest the old town (the boulevards, the avenue,
   the station side) and the road to Reims, on the side of the front, are struck in 1915 like the
   centre and rebuilt in the 1920s; a shelled courée behind the station comes back as cottages. The
-  weaving mill on the rue des Filatures is shelled too and not rebuilt: its ruin is cleared in 1922
-  (the firm rebuilt at Reims with its war damages) and the ground lies empty until the ZUP. The
+  weaving mill on the rue des Filatures is shelled too and rebuilt in 1924 with its war damages, in
+  concrete and brick behind an Art Deco front (`tissage-reconstruit`); it is pulled down in 1961
+  and the ZUP takes its ground. The
   rue des Jardins behind the château's park and the empty lots of the avenue fill with the houses
   of the Reconstruction, a white villa goes up at the end of the avenue, and a garden suburb
   (cité-jardin) is laid out round a green beyond the faubourg.
@@ -132,7 +133,8 @@ towns did (each plot has its `since`):
 
 - Plots marked `struck: greatWar` are ruins from 1915 until their next stage in the 1920s: the town
   hall, the works, the covered market, the station and a third of the houses. The weaving mill on
-  the rue des Filatures is struck too, but its plot is cleared (`until`) instead. The bridges are
+  the rue des Filatures is struck too and comes back as the rebuilt mill, the only plot that takes
+  that stage; it is cleared (`until`) for the ZUP. The bridges are
   `struck` in 1940.
 - The wall is drawn by the site between the three gate plots (`town-walls.ts`), from the pieces in
   `lineages/remparts/curtain.ts`. There is none before about 120 BC or between about 20 BC and 290. The late Roman wall of 290 to 1200 is not on this line: it is a much smaller circuit round the forum and the cathedral (`castrumProps` in `town-walls.ts`), with four plain gates, the west one on a plot of its own (`porte-du-castrum`); the triumphal arches stand on the outer gate plots, outside it, and fall into ruin. The count's hall and the first cathedrals draw the stretches of it they stand against.

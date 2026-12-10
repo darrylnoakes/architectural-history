@@ -1,4 +1,4 @@
-import { P, mix, tint, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
+import { P, facingAngle, mix, tint, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
 import { word } from '../auberge/shared';
 import { lin } from './shared';
 
@@ -21,12 +21,18 @@ const GX = (SX0 + SX1) / 2; // centre of the street front, its door and its step
 const NAME = 'TISSAGE VERNOT FRERES';
 const YEAR = '1924';
 const STEEL = P.iron;
+const BARS = mix(P.iron, P.voletGris, 0.45); // the painted steel of the window bars
 
 type Face = '+z' | '-z' | '+x' | '-x';
 
-/** A window of rolled-steel sections: a thin dark frame and many small panes. */
+/** A window of rolled-steel sections filling its opening: dark glass divided into many small panes. */
 function steelWin(b: Builder, w: number, h: number, at: Vec3, facing: Face, bars: [number, number]): void {
-  b.window(w, h, { at, facing, frame: STEEL, glass: P.windowDark, bars, border: 0.07 });
+  const [cols, rows] = bars;
+  b.group({ at, rotY: facingAngle(facing) }, () => {
+    b.panel(w, h, P.windowDark, { depth: 0.05 });
+    for (let i = 1; i < cols; i++) b.panel(0.06, h, BARS, { at: [-w / 2 + (w * i) / cols, 0, 0], depth: 0.08 });
+    for (let j = 1; j < rows; j++) b.panel(w, 0.06, BARS, { at: [0, (h * j) / rows, 0], depth: 0.08 });
+  });
 }
 
 /** A power loom of the 1920s with its own electric motor on a bracket at the side. Faces +Z. */
@@ -83,12 +89,12 @@ export const tissageReconstruit: BuildingDef = {
   id: 'tissage-reconstruit',
   name: 'Rebuilt weaving mill',
   style: 'Reconstruction: concrete frame and Art Deco',
-  date: 'c. 1921',
+  date: 'c. 1924',
   summary:
-    'Reims and its country were shelled from 1914 to 1918, and the woollen mills came out of the war roofless and burnt, their looms wrecked. ' +
-    'The law of 17 April 1919, the charter of the war-damaged (charte des sinistrés), gave everyone whose property the war had destroyed a right to full compensation from the State, paying the extra cost of rebuilding to those who spent the money on rebuilding; so the firm put up a new mill on the old ground and the old lines, but in the materials of the day: a frame of reinforced concrete filled in with brick, steel windows, and north-light roofs ("sheds") of concrete and glass. ' +
+    'Reims and its country were shelled from 1914 to 1918, and many of the woollen mills came out of the war roofless and burnt, their looms wrecked. ' +
+    'The law of 17 April 1919, the charter of the war-damaged (charte des sinistrés), gave those whose property the war had damaged or destroyed a right to full reparation from the State: the value of the loss in 1914 and, to those who spent the money on rebuilding, the extra cost of rebuilding at post-war prices as well; so the firm put up a new mill on the old ground and the old lines, but in the materials of the day: a frame of reinforced concrete filled in with brick, steel windows, and north-light roofs ("sheds") of concrete and glass. ' +
     'The looms now run on electric motors fed by an overhead line through a transformer house, so there is no engine house and no great chimney, only a small boiler house with a short stack for heating and steam. ' +
-    'Its face to the street is a block of offices with a stepped gable in the new Art Deco taste, carrying the firm’s name and the year it was rebuilt. The woollen trade of Reims came back, though it never regained its size before the war.',
+    'Its face to the street is a block of offices with a stepped gable in the new taste later called Art Deco, carrying the firm’s name and the year it was rebuilt. The woollen trade of Reims came back, though it never regained its size before the war.',
   materials: ['reinforced concrete', 'red brick infill', 'rolled-steel windows', 'glass', 'asphalt'],
   lookFor: [
     { label: 'Stepped gable and raised lettering', note: 'Over the door the street front rises in steps, a favourite Art Deco form, with the firm’s name and the year of rebuilding cast in raised letters.', at: [GX, PAR + 1.6, SZ1 + 0.4] },
@@ -213,7 +219,7 @@ export const tissageReconstruit: BuildingDef = {
     b.panel(2.5, 3.0, conc, { at: [GX, 0.15, SZ1], facing: '+z', depth: 0.05 });
     b.panel(1.9, 2.6, P.oakDark, { at: [GX, 0.15, SZ1], facing: '+z', depth: 0.09 });
     b.panel(0.06, 2.6, P.castIron, { at: [GX, 0.15, SZ1], facing: '+z', depth: 0.11 });
-    b.box(3.2, 0.18, 1.2, conc, { at: [GX, 3.05, SZ1 + 0.6] });
+    b.box(3.2, 0.18, 0.9, conc, { at: [GX, 3.05, SZ1 + 0.45] });
     b.box(2.6, 0.15, 0.6, conc, { at: [GX, 0, SZ1 + 0.3] });
     // the name in raised letters along the parapet
     word(b, NAME, 0.15, P.concreteWhite, { at: [GX, 7.12, SZ1], facing: '+z', depth: 0.07 });

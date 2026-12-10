@@ -22,7 +22,7 @@ Four regions are built:
   A wall runs round it between three gates and changes with them, from earth rampart to angled
   bastions, until most of it comes down for a boulevard after 1870.
 - **France**: a cathedral city of the north, between Paris and the Belgian border, 300 BC to today.
-  136 buildings. Its breaks are disasters with dates: sacked in 275 and shrunk behind a wall of its
+  137 buildings. Its breaks are disasters with dates: sacked in 275 and shrunk behind a wall of its
   own ruins; the cathedral rebuilt in the Gothic that began at the abbey outside its gate; stripped
   by the Revolution; and shelled between 1914 and 1918, so that chosen plots stand in ruins from
   1915 and come back in the Art Deco of the 1920s. It adds two things the others lack: an abbey,
@@ -85,7 +85,7 @@ packages/
                      town plan, and 128 buildings in fourteen lineages, each a
                      generator function plus its card text.
   region-italy/      The same for Italy: 135 buildings in fourteen lineages.
-  region-france/     And for France: 136 buildings in fifteen lineages.
+  region-france/     And for France: 137 buildings in fifteen lineages.
   region-usa/        And for the United States: 101 buildings in thirteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
@@ -136,10 +136,6 @@ Recorded here so they are not lost; none of this is built.
   with driving as well as walking and flying.
 - **More regions.** China, Japan, India, Egypt, Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
-- **Factories between the wars.** The works that stand away from the river (England's factory,
-  Italy's officina, France's usine) each go from an engineering works or mill of about 1900
-  straight to the sheds of the 1970s. So the French mill shelled in 1915 cannot be rebuilt, and
-  the English works' ground lies empty from 1981 until houses are built on it in 1999.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.
 - **A date-range filter in the library**, beside the era filter.

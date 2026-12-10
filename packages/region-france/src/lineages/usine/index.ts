@@ -8,7 +8,7 @@ const lineage: Lineage = {
   id: 'usine',
   name: 'L’Usine',
   kind: 'work',
-  role: 'Industry that never needed the river: a steam weaving mill by the railway, the coloured sheds of a zone artisanale and a logistics box by the rocade, each on ground of its own.',
+  role: 'Industry that never needed the river: a steam weaving mill by the railway and the mill rebuilt in concrete after the Great War, then the coloured sheds of a zone artisanale and a logistics box by the rocade.',
   plotSize: [40, 28],
   stages: [
     // the woollen trade of Reims built its steam weaving sheds until the eve of the war
