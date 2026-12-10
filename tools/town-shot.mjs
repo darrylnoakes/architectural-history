@@ -2,13 +2,14 @@
 /**
  * Screenshot the town itself (not one building on its own), to check how a building sits in it.
  *
- *   node tools/town-shot.mjs <region> <year> <out.png> [--select=<plotId>] [--orbit=x,y,z,dist,azimuth,polar]
+ *   node tools/town-shot.mjs <region> <year> <out.png> [--select=<plotId>] [--orbit=x,y,z,dist,azimuth,polar] [--night] [--full]
  *
  * Uses the dev server (GALLERY_URL, default http://127.0.0.1:5174). --select opens a plot's card and
  * frames it; --orbit then puts the camera where you want it: looking at (x, y, z) from `dist` metres,
  * `azimuth` radians (0 puts the camera south of the point, looking north; 1.57 puts it to the east,
  * looking west; 3.14 to the north), `polar` radians down from straight overhead (1.45 is near
- * ground level). Several --orbit flags give several shots, numbered.
+ * ground level). Several --orbit flags give several shots, numbered. --night shows the town after
+ * dark; --full uses full graphics (shadows, all the trees) where the default is the simple ones.
  */
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -29,7 +30,9 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
-await page.goto(`${base}/?r=${region}&y=${year}&q=low`, { waitUntil: 'load' });
+const night = flags.includes('--night');
+const quality = flags.includes('--full') ? 'high' : 'low';
+await page.goto(`${base}/?r=${region}&y=${year}&q=${quality}${night ? '&n=1' : ''}`, { waitUntil: 'load' });
 await page.waitForFunction('window.__app && window.__app.getState().ready', null, { timeout: 300000 });
 await page.evaluate(() => window.__app.setState({ intro: false }));
 await page.waitForTimeout(5000);

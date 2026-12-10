@@ -16,7 +16,7 @@ export const apartmentBlock: BuildingDef = {
   style: 'Contemporary (new London vernacular)',
   date: 'c. 2014',
   summary:
-    'The tower came down and the plot was rebuilt at the scale of a street again: five storeys of flats over a shop, built by a housing association and a developer together, with some homes for social rent and the rest for sale. ' +
+    'Where a tower came down, or a yard or a car park had stood empty, the plot was built up at the scale of a street again: five storeys of flats over a shop, built by a housing association and a developer together, with some homes for social rent and the rest for sale. ' +
     'Behind the brick is a concrete or timber frame; the brick is a thin skin chosen to fit in with the older town, and the top floor is set back and clad in metal so the block looks lower from the pavement. ' +
     'On the street front the balconies are cut into the building rather than hung off it, and the roof becomes a shared terrace. ' +
     'Blocks like this can house as many people to the hectare as the towers did, in a form that meets the street.',

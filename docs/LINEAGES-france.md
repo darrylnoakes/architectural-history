@@ -87,8 +87,54 @@ south-west; the abbey is outside the east gate, the castle on its hill beyond th
 château at the end of an avenue to the north, and the faubourg, the station and the quarters of the
 last two centuries across the river. Every stage of every lineage stands somewhere.
 
+After 1840 the town grows out of its walls to about 200 plots, on new ground in the order such
+towns did (each plot has its `since`):
+
+- **The railway age (1840 to 1914).** Spinning mills on the south bank below the town, along the
+  rue des Filatures. Beyond the line, crossed at grade, a workers' faubourg: courées, flats over
+  shops, houses of 1900, an iron market hall and a brasserie at the level crossing, along the rue
+  du Faubourg, the rue de la Voie and the rue des Tisserands, with allotments behind. From the
+  1880s three steam weaving mills of the woollen trade (`usine`), which burn coal and do not need
+  the river, on dry ground by the railway: one on the rue des Filatures opposite the spinning mills,
+  its back to the line (1892); one at the end of the rue des Tisserands (1884, the lineage's hero);
+  one on the road to Paris by the line west of the faubourg, opposite the end of the rue de la Voie
+  (1888). A few houses on the road to Reims past the abbey. After 1885, where the western and
+  northern ramparts stood, blocks of flats, houses of 1900 and Art Nouveau villas on the
+  boulevards and the new avenue de l'Esplanade north of them.
+- **War and Reconstruction.** The new quarters nearest the old town (the boulevards, the avenue,
+  the station side) and the road to Reims, on the side of the front, are struck in 1915 like the
+  centre and rebuilt in the 1920s; a shelled courée behind the station comes back as cottages. The
+  weaving mill on the rue des Filatures is shelled too and rebuilt in 1924 with its war damages, in
+  concrete and brick behind an Art Deco front (`tissage-reconstruit`); it is pulled down in 1961
+  and the ZUP takes its ground. The
+  rue des Jardins behind the château's park and the empty lots of the avenue fill with the houses
+  of the Reconstruction, a white villa goes up at the end of the avenue, and a garden suburb
+  (cité-jardin) is laid out round a green beyond the faubourg.
+- **The Trente Glorieuses.** A zone industrielle of concrete works on the north bank below the
+  abbey (late 1950s); the ZUP beyond the tracks, slabs and towers along two allées (1962 to 1974);
+  courées cleared for blocks of flats or a car park; the lotissements of pavillons north of the
+  town and out past the castle hill; a lorry drivers' stop on the road to Flanders; and in 1978 the
+  rocade, a four-lane by-pass in an arc round the north between the road from the west and the
+  road to Reims, so that it crosses neither the river nor the railway. The textile trade declines
+  from the 1950s: the weaving mill at the end of the rue des Tisserands closes but stands to this
+  day; the one on the road to Paris stands empty.
+- **The last fifty years.** A zone d'activités beyond the faubourg (1976 to 1988): the rue des
+  Tisserands carried on west across the road to Paris as the rue de l'Artisanat, with three plots
+  of small coloured sheds (`zone-artisanale`) on it, south of the grain silo, and a fourth on the
+  ground of the closed weaving mill at its corner, cleared in 1980; one lot is still empty.
+  Cul-de-sacs off the lotissement in the 1980s; a second hypermarket by the rocade on the road to
+  Flanders (1988), and facing it across the rocade, at the entrée de ville, the zone commerciale of
+  big boxes and a fast-food restaurant (1995; the poplars along the road in front of it are
+  felled). In 2006 a logistics platform by the rocade where it meets the road to Reims, its back to
+  the by-pass, on a new spur, the rue des Entrepôts. In the ZUP one tower blown up (2006) and three
+  slabs replaced by low housing after 2012; the shelled mill nearest the station turned into
+  studios and a concert hall; an écoquartier on the ground of the mill demolished in 1988; and a
+  glass house on the last empty lot of the avenue.
+
 - Plots marked `struck: greatWar` are ruins from 1915 until their next stage in the 1920s: the town
-  hall, the works, the covered market, the station and a third of the houses. The bridges are
+  hall, the works, the covered market, the station and a third of the houses. The weaving mill on
+  the rue des Filatures is struck too and comes back as the rebuilt mill, the only plot that takes
+  that stage; it is cleared (`until`) for the ZUP. The bridges are
   `struck` in 1940.
 - The wall is drawn by the site between the three gate plots (`town-walls.ts`), from the pieces in
   `lineages/remparts/curtain.ts`. There is none before about 120 BC or between about 20 BC and 290. The late Roman wall of 290 to 1200 is not on this line: it is a much smaller circuit round the forum and the cathedral (`castrumProps` in `town-walls.ts`), with four plain gates, the west one on a plot of its own (`porte-du-castrum`); the triumphal arches stand on the outer gate plots, outside it, and fall into ruin. The count's hall and the first cathedrals draw the stretches of it they stand against.
@@ -248,6 +294,7 @@ piers only.
 | 1895 | `grand-magasin` | A department store: an iron frame, a great glazed front, a corner dome, a light well with galleries and a grand stair. Cameo: Au Bon Marché, Paris (Boileau and Eiffel) |
 | 1929 | `concrete-market` | A covered market under a thin parabolic concrete vault only a few centimetres thick. Cameo: the Halles du Boulingrin, Reims (Maigrot and Freyssinet, 1927 to 1929) |
 | 1969 | `hypermarket` | A hypermarket: one vast flat shed with a canopy, a sign on a mast and a car park. Cameo: the first Carrefour, Sainte-Geneviève-des-Bois (1963) |
+| 1990 | `zone-commerciale` | **(stands alone, footprint up to 62 by 46)** The "shoe boxes" of the entrée de ville along the rocade: three big-box stores of coloured metal cladding with huge signs (do-it-yourself, furniture, sport: invent the names), a fast-food restaurant with a drive-through lane, poster hoardings, flagpoles and a car park. They spread after the hypermarkets, slowed by the Royer law (1973) and the Raffarin law (1996) |
 | 2012 | `market-today` | The concrete market of 1929 restored and reopened, with a market square outside. **The same building as `concrete-market`** (share the geometry with a `restored` flag). Cameo: the Boulingrin, reopened 2012 |
 
 ## atelier: "L'Atelier"
@@ -357,3 +404,18 @@ two tracks at z = -8.5 and -10.75, a platform, rails that the open line will joi
 | 1893 | `grande-gare` | A Belle Époque station: a stone front with a great glazed arch and a clock between sculpted figures, a wide iron and glass train shed. Cameo: the station of Tours (Laloux, 1898) |
 | 1928 | `reconstruction-station` | Rebuilt after the war in concrete and brick: an Art Deco clock tower, mosaics, a low wide hall. Kept on the main station plot to the present. Revisions: the line electrified, with an electric locomotive in place of the steam Pacific (1959); regional trains only once the high-speed station opens (2007). Cameo: the stations of Lens (1927) and Rouen (1928) |
 | 2007 | `gare-tgv` | The high-speed station, on a plot of its own on open ground along the line east of the town (the old station stays in use): a long canopy of steel and glass over the platform, a glass hall, a TGV at the platform, and in front a bus station and car parks. Cameo: Champagne-Ardenne TGV (2007) |
+
+## usine: "L'Usine"
+
+`plotSize: [40, 28]`, kind `work`. Industry that never needed the river: on steam beside the
+railway, then on the roads. A second workplace lineage beside "L'Atelier", which keeps its river
+wall. No stage has a river side: all four sides are dry ground and the street front is +Z. Each
+stage **stands alone** (they are different works on different ground), except that the rebuilt
+mill of 1921 stands where a mill of 1882 was shelled.
+
+| from | id | building |
+|---|---|---|
+| 1882 | `tissage` | A steam weaving mill of the woollen trade (Reims and its country): a low brick shed under rows of north-light roofs ("sheds", the French word for them, borrowed from English), an engine house with tall round-arched windows, a tall round brick chimney banded in pale brick, offices and a porter's lodge at the gate, a wall along the street. `builtUntil` 1912 |
+| 1921 | `tissage-reconstruit` | The same trade rebuilt after the Great War with the State's war-damage payments (law of 17 April 1919): a weaving shed on a reinforced-concrete frame with brick infill panels, under rows of north-light roofs; looms driven by electric motors, so no engine house and no great chimney, only a short boiler stack for heating and steaming; a street front of brick and concrete with a stepped Art Deco gable, the firm's name and the date of rebuilding in raised letters, steel-framed windows, a porter's lodge and gate; a lorry in the yard. Stands on the ground of a mill shelled in 1915. `builtUntil` 1930 |
+| 1976 | `zone-artisanale` | Small works of a zone d'activités: two units of steel portal frames clad in coloured ribbed steel sheet (bac acier), each with a low flat-roofed office of rendered blockwork, sectional doors, a board at the entrance listing the firms, vans and pallets. `builtUntil` 1998 |
+| 2005 | `plateforme-logistique` | **(footprint up to 64 by 44)** A logistics platform near the rocade: one end of a vast box of grey and white panels with a row of loading docks and lorries, a sprinkler tank, an office block at the corner, a guard post and a fence |

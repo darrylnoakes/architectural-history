@@ -10,9 +10,11 @@ import worship from './lineages/worship';
 import power from './lineages/power';
 import market from './lineages/market';
 import work from './lineages/work';
+import factory from './lineages/factory';
 import crossing from './lineages/crossing';
 import culture from './lineages/culture';
 import inn from './lineages/inn';
+import station from './lineages/station';
 import { chapel, farm } from './extras';
 
 export { eras, influences, plots };
@@ -32,7 +34,7 @@ export const england: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, cottage, merchant, worship, power, market, work, crossing, culture, inn, chapel, farm],
+  lineages: [home, cottage, merchant, worship, power, market, work, factory, crossing, culture, inn, station, chapel, farm],
   plots,
   site,
 };

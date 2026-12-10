@@ -9,6 +9,19 @@ import { wallClearings, wallDetail, wallProps } from './town-walls';
  * south-west. A wall runs round the city on three sides, between three gates (`town-walls.ts`); the
  * river closes the fourth. The quarters of united Italy, the station and the railway are south of
  * the river.
+ *
+ * Outside the walls the city grows on a plain that the hills only close in on far out (nearer on
+ * the north): from 1885 the viale runs on east of the boulevard bridge through a grid of apartment
+ * houses to the factories where the river bends north; from 1905 a street of villini leaves the
+ * consular road north of the gate; from 1926 the housing institute lays out streets west of the
+ * west gate, and in the 1950s an INA-Casa loop between the western road and the river; from 1954 a
+ * level crossing west of the station leads to a grid of boom streets beyond the railway (Viale
+ * Europa and the streets behind it); and in 1972 the tangenziale, a dual carriageway, swings round
+ * the south of it all. East of the road south, just over the level crossing, a lane leads from 1906
+ * to an engineering works by the tracks; from 1970 it runs on through an artisans' zone and down
+ * via dell'Artigianato to the ring road, and from 1985 via dei Tigli is carried on east of the road
+ * south and via dei Ciliegi laid out beside it for the cooperative flats and villette of the edge.
+ * No new street crosses the river: each new quarter keeps to its own bank.
  * The plots that line these streets are in `plots.ts`.
  */
 
@@ -28,24 +41,42 @@ export const STATION_SQUARE = { x0: -26, x1: 26, z0: 156, z1: 172, since: 1864 }
 /** Centre line of the river: straight through the city, swinging away in broad bends beyond it. */
 function riverZ(x: number): number {
   if (x > 190) return RIVER_Z - 110 * smoothstep(0, 560, x - 190) - 0.03 * (x - 190);
-  if (x < -180) return RIVER_Z + 80 * smoothstep(0, 480, -180 - x) + 0.02 * (-180 - x);
+  if (x < -180) {
+    // (it swings south and then runs on beside the railway, never under it)
+    const u = Math.min(-180 - x, 300);
+    return RIVER_Z + 80 * smoothstep(0, 480, u) + 0.02 * u;
+  }
   return RIVER_Z;
 }
 
 function relief(x: number, z: number): number {
   const r = Math.hypot(x - CENTRE[0], z - CENTRE[1]);
-  // steeper, more broken country than the English vale: rounded clay hills on every side
-  const hills = smoothstep(235, 520, r);
+  // steeper, more broken country than the English vale: rounded clay hills on every side, beyond the
+  // plain the modern city spreads over, and nearer on the north, where the villas climb towards them
+  const start = 500 - 230 * (1 - smoothstep(-330, -190, z));
+  const hills = smoothstep(start, start + 300, r);
   const n = 0.5 + 0.5 * Math.sin(x * 0.012 + 0.4) * Math.cos(z * 0.01 + 1.1);
   const n2 = 0.5 + 0.5 * Math.sin(x * 0.027 - z * 0.019 + 0.7);
   const valley = smoothstep(20, 190, Math.abs(z - riverZ(x)));
   // the railway keeps to a side valley
   const cutting = smoothstep(10, 70, Math.abs(z - RAIL_Z));
-  let h = hills * (10 + 50 * n + 16 * n2) * valley * cutting;
+  // and so does the ring road, on a shelf cut across the feet of the southern hills
+  let off = Infinity;
+  for (let i = 0; i < TANGENZIALE.length - 1; i++) {
+    const [ax, az] = TANGENZIALE[i];
+    const [bx, bz] = TANGENZIALE[i + 1];
+    const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)));
+    off = Math.min(off, Math.hypot(x - (ax + t * (bx - ax)), z - (az + t * (bz - az))));
+  }
+  const shelf = smoothstep(14, 90, off);
+  let h = hills * (10 + 50 * n + 16 * n2) * valley * cutting * shelf;
   const k = Math.hypot(x - ROCCA.x, z - ROCCA.z);
   h += ROCCA.h * (1 - smoothstep(0, ROCCA.r, k));
   return h;
 }
+
+/** The ring road of the 1970s, round the south of the city beyond the last estates. */
+const TANGENZIALE: [number, number][] = [[-700, 282], [-480, 352], [-260, 393], [-60, 407], [120, 399], [300, 368], [460, 320], [600, 264], [700, 230]];
 
 const roads: Road[] = [
   // the consular road: in from the north, through the city, over the bridge
@@ -81,6 +112,47 @@ const roads: Road[] = [
   { id: 'boulevard-south', kind: 'main', pts: [[146, 113], [146, 136]], since: 1880 },
   { id: 'footbridge-path-north', kind: 'lane', pts: [[-36, 74], [-36, 79]], since: 2008 },
   { id: 'footbridge-path-south', kind: 'lane', pts: [[-36, 113], [-36, 136]], since: 2008 },
+
+  // --- the quarter by the station east of the boulevard bridge: the viale carried on east, two cross
+  // streets and a street along the tracks; then on to the factories down the river
+  { id: 'viale-east', kind: 'main', pts: [[146, 136], [300, 136]], since: 1885 },
+  { id: 'via-cavour', kind: 'lane', pts: [[222, 136], [222, 182]], since: 1885 },
+  { id: 'via-mazzini', kind: 'lane', pts: [[298, 136], [298, 182]], since: 1890 },
+  { id: 'via-della-ferrovia', kind: 'lane', pts: [[148.2, 182], [298, 182]], since: 1890 },
+  { id: 'viale-east-2', kind: 'main', pts: [[300, 136], [372, 136]], since: 1926 },
+  { id: 'via-dell-industria', kind: 'main', pts: [[372, 136], [393, 105], [522, 64]], since: 1926 },
+  // --- the villini outside the north gate, and a lane from them down to the western road
+  { id: 'viale-dei-villini', kind: 'lane', pts: [[3.6, -205], [-235, -205]], since: 1905 },
+  { id: 'via-delle-mura', kind: 'lane', pts: [[-235, -205], [-235, 12.9]], since: 1905 },
+  // --- the housing institute's suburb west of the west gate, and the INA-Casa loop south of the road
+  { id: 'via-della-borgata', kind: 'lane', pts: [[-235, -60], [-405, -60]], since: 1926 },
+  { id: 'via-della-borgata-1', kind: 'lane', pts: [[-310, -60], [-310, 25.3]], since: 1926 },
+  { id: 'via-della-borgata-2', kind: 'lane', pts: [[-405, -60], [-405, 48.6]], since: 1926 },
+  { id: 'via-ina-casa', kind: 'lane', pts: [[-262, 17.9], [-262, 64], [-340, 78], [-410, 96], [-410, 50]], since: 1954 },
+  // --- beyond the railway: a level crossing west of the station, a street along the tracks, Viale
+  // Europa and the streets behind it, and the tangenziale round the south of the city
+  { id: 'via-del-passaggio', kind: 'lane', pts: [[-57.5, 136], [-57.5, 262]], since: 1954 },
+  { id: 'via-dei-binari', kind: 'lane', pts: [[-262, 210], [146.7, 210]], since: 1954 },
+  { id: 'via-ovest-sud', kind: 'lane', pts: [[-262, 210], [-262, 262]], since: 1954 },
+  { id: 'viale-europa', kind: 'main', pts: [[-262, 262], [134.7, 262]], since: 1956 },
+  { id: 'via-dei-pini', kind: 'lane', pts: [[50, 210], [50, 262]], since: 1960 },
+  { id: 'via-dei-pini-2', kind: 'lane', pts: [[50, 262], [50, 322]], since: 1965 },
+  { id: 'via-del-passaggio-2', kind: 'lane', pts: [[-57.5, 262], [-57.5, 322]], since: 1965 },
+  { id: 'via-dei-gelsi', kind: 'lane', pts: [[-164, 262], [-164, 322]], since: 1965 },
+  { id: 'via-dei-tigli', kind: 'lane', pts: [[-164, 322], [116.7, 322]], since: 1965 },
+  { id: 'via-dei-gelsi-2', kind: 'lane', pts: [[-164, 322], [-164, 358]], since: 1976 },
+  { id: 'via-del-passaggio-3', kind: 'lane', pts: [[-57.5, 322], [-57.5, 358]], since: 1976 },
+  { id: 'via-dei-campi', kind: 'lane', pts: [[-164, 358], [101.4, 358]], since: 1976 },
+  { id: 'tangenziale', kind: 'highway', pts: TANGENZIALE, since: 1972 },
+  // --- the south-east edge, east of the road south: a lane from just over the level crossing to the
+  // engineering works by the tracks (it bends round the corner the petrol station later takes), carried
+  // on through the artisans' zone and down via dell'Artigianato to the ring road; then the streets
+  // of the PEEP zone and the villette, via dei Tigli carried on east of the road south
+  { id: 'via-delle-officine', kind: 'lane', pts: [[145.3, 216], [172, 216], [172, 229.5], [228, 229.5]], since: 1906 },
+  { id: 'via-delle-officine-2', kind: 'lane', pts: [[228, 229.5], [330, 229.5]], since: 1970 },
+  { id: 'via-dell-artigianato', kind: 'main', pts: [[330, 229.5], [330, 359]], since: 1970 },
+  { id: 'via-dei-ciliegi', kind: 'lane', pts: [[133.6, 267], [288, 267]], since: 1985 },
+  { id: 'via-dei-tigli-est', kind: 'main', pts: [[116.65, 322], [330, 322]], since: 1986 },
 ];
 
 // ---------------------------------------------------------------- street furniture
@@ -107,6 +179,113 @@ const carSpots: [number, number, number][] = [
   [30, 57.4, Math.PI / 2], [78, 52.6, -Math.PI / 2], [-70, 133.6, -Math.PI / 2], [60, 138.4, Math.PI / 2], [100, 133.6, -Math.PI / 2],
   [-18, 160, 0], [18, 164, Math.PI], [143.6, 44, Math.PI], [148.4, 64, 0],
 ];
+
+/**
+ * Spots every `step` metres along a street, `off` metres to the right of its direction of travel
+ * (negative: to the left), each with two angles: the one that turns a lamp to face the street, and
+ * the one that sets a parked car along it.
+ */
+function streetSpots(pts: [number, number][], off: number, step: number, start = step / 2): [number, number, number, number][] {
+  const out: [number, number, number, number][] = [];
+  let carry = start;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [ax, az] = pts[i];
+    const [bx, bz] = pts[i + 1];
+    const len = Math.hypot(bx - ax, bz - az);
+    const ux = (bx - ax) / len;
+    const uz = (bz - az) / len;
+    const s = Math.sign(off);
+    for (let d = carry; d < len; d += step) {
+      out.push([ax + ux * d - uz * off, az + uz * d + ux * off, Math.atan2(s * uz, -s * ux), Math.atan2(ux, uz) + (off > 0 ? 0 : Math.PI)]);
+      carry = d + step - len;
+    }
+    if (carry >= len) carry -= len;
+  }
+  return out;
+}
+
+/** The lamps and parked cars of a street laid out in `since`: [x, z, lamp angle, car angle]. */
+interface NewStreet {
+  since: number;
+  lamps: [number, number, number, number][];
+  cars: [number, number, number, number][];
+}
+
+function newStreet(since: number, pts: [number, number][], o: { main?: boolean; lamps?: 'both' | 'right' | 'left'; step?: number; cars?: boolean; carStep?: number }): NewStreet {
+  const lo = o.main ? 4.7 : 3.7;
+  const co = o.main ? 2.5 : 1.6;
+  const step = o.step ?? 28;
+  const sides = o.lamps === 'right' ? [1] : o.lamps === 'left' ? [-1] : [1, -1];
+  const lamps = sides.flatMap((s) => streetSpots(pts, s * lo, step, s > 0 ? step / 2 : step));
+  const cars = o.cars === false ? [] : [...streetSpots(pts, co, o.carStep ?? 23, 9), ...streetSpots(pts, -co, o.carStep ?? 23, 20)];
+  return { since, lamps, cars };
+}
+
+const newStreets: NewStreet[] = [
+  // the quarter by the station
+  newStreet(1885, [[150, 136], [300, 136]], { main: true }),
+  newStreet(1890, [[152, 182], [296, 182]], { lamps: 'right', step: 36 }),
+  newStreet(1926, [[300, 136], [370, 136], [393, 105], [518, 65.3]], { main: true, step: 34, carStep: 37 }),
+  // the villini
+  newStreet(1905, [[0, -205], [-232, -205]], { step: 32, carStep: 41 }),
+  // the western road and the housing institute's streets
+  newStreet(1926, [[-176, 0.8], [-250, 16], [-340, 30], [-410, 50]], { main: true, step: 30, carStep: 29 }),
+  newStreet(1926, [[-238, -60], [-402, -60]], { step: 30, carStep: 41 }),
+  newStreet(1954, [[-262, 22], [-262, 64], [-340, 78], [-410, 96], [-410, 55]], { lamps: 'left', step: 34, carStep: 37 }),
+  // the eastern road, built up in the boom
+  newStreet(1962, [[164, 0], [230, 0], [290, 12], [350, -18], [420, -24.5]], { main: true, step: 32, carStep: 31 }),
+  // beyond the railway
+  newStreet(1954, [[-258, 210], [143, 210]], { lamps: 'right', step: 34, carStep: 29 }),
+  newStreet(1954, [[-57.5, 140], [-57.5, 258]], { lamps: 'left', step: 36, cars: false }),
+  newStreet(1956, [[-258, 262], [131, 262]], { main: true, step: 30 }),
+  newStreet(1965, [[-160, 322], [113, 322]], { step: 34, carStep: 31 }),
+  newStreet(1976, [[-160, 358], [98, 358]], { lamps: 'right', step: 40, carStep: 37 }),
+  // the south-east edge: the lane to the works, the artisans' zone, the PEEP zone and the villette
+  newStreet(1906, [[148.5, 216], [172, 216], [172, 229.5], [226, 229.5]], { lamps: 'right', step: 36, carStep: 31 }),
+  newStreet(1970, [[230, 229.5], [326, 229.5]], { lamps: 'right', step: 34, carStep: 29 }),
+  newStreet(1970, [[330, 234], [330, 352]], { main: true, step: 34, carStep: 29 }),
+  newStreet(1985, [[138, 267], [286, 267]], { step: 30, carStep: 27 }),
+  newStreet(1986, [[122, 322], [326, 322]], { main: true, step: 32, carStep: 29 }),
+];
+
+/** Gas lamps until 1958 and street lights after, and the cars of each age, for the streets laid out since 1880. */
+function newStreetProps(): SiteProp[] {
+  const out: SiteProp[] = [];
+  const years = [...new Set(newStreets.map((s) => s.since))].sort((a, b) => a - b);
+  for (const since of years) {
+    const lamps = newStreets.filter((s) => s.since === since).flatMap((s) => s.lamps);
+    const cars = newStreets.filter((s) => s.since === since).flatMap((s) => s.cars);
+    if (since < 1958) {
+      out.push({ id: `gas-lamps-${since}`, since, until: 1958, build: (b, ground) => lamps.forEach(([x, z, r]) => lamp(b, 'gas', [x, ground(x, z), z], r)) });
+    }
+    out.push({
+      id: `street-lights-${since}`,
+      since: Math.max(1958, since),
+      build: (b, ground) => lamps.filter((_, i) => i % 2 === 0).forEach(([x, z, r]) => lamp(b, 'modern', [x, ground(x, z), z], r)),
+    });
+    if (since < 1957) {
+      out.push({
+        id: `cars-thirties-${since}`,
+        since: Math.max(1932, since),
+        until: 1957,
+        build: (a, ground) => cars.filter((_, i) => i % 5 === 0).forEach(([x, z, , r]) => car(a, 'thirties', a.pick([0x1c1c1e, 0x2a2420, 0x40302a, 0x26303a]), [x, ground(x, z) + 0.05, z], r)),
+      });
+    }
+    out.push({
+      id: `cars-sixties-${since}`,
+      since: Math.max(1957, since),
+      until: 1988,
+      build: (c, ground) =>
+        cars.filter((_, i) => i % 3 !== 2).forEach(([x, z, , r]) => car(c, 'sixties', c.pick([0xd9d4c6, 0x9fc0cf, P.cream, 0xb7453a, 0x5d7a52, 0xe0c060, 0x34495e]), [x, ground(x, z) + 0.05, z], r)),
+    });
+    out.push({
+      id: `cars-modern-${since}`,
+      since: Math.max(1988, since),
+      build: (m, ground) => cars.forEach(([x, z, , r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, ground(x, z) + 0.05, z], r)),
+    });
+  }
+  return out;
+}
 
 /** One stretch of aqueduct: a row of tall round arches carrying a covered channel. */
 function arcade(b: Parameters<SiteProp['build']>[0], ground: (x: number, z: number) => number, from: [number, number], to: [number, number], top: number) {
@@ -187,6 +366,8 @@ const props: SiteProp[] = [
         const nz = (bx - ax) / len;
         for (let d = i === 0 ? 34 : 0; d < len; d += 9.5) {
           for (const s of [-1, 1]) {
+            // (the one that stood where the street of villas comes in is drawn below, until it is felled)
+            if (i === 0 && d === 53 && s === -1) continue;
             const x = ax + ((bx - ax) * d) / len + nx * s * 6.5;
             const z = az + ((bz - az) * d) / len + nz * s * 6.5;
             b.tree(b.range(10, 13.5), { at: [x, ground(x, z) - 0.1, z], kind: 'cypress' });
@@ -196,12 +377,21 @@ const props: SiteProp[] = [
     },
   },
   {
+    id: 'cypress-at-the-corner',
+    since: 1560,
+    until: 1905,
+    build(b, ground) {
+      const [x, z] = [-0.6, -203.4];
+      b.tree(b.range(10, 13.5), { at: [x, ground(x, z) - 0.1, z], kind: 'cypress' });
+    },
+  },
+  {
     // straw stacked round a pole, the haystack of the sharecropping farms
     id: 'pagliai',
     since: 850,
     until: 1960,
     build(b, ground) {
-      for (const [x, z] of [[170, -120], [-190, -110], [200, 150], [-170, 230], [240, 30], [-250, 90]] as [number, number][]) {
+      for (const [x, z] of [[170, -120], [-190, -110], [215, 265], [-330, 240], [240, 30], [-300, -130]] as [number, number][]) {
         b.group({ at: [x, ground(x, z), z] }, () => {
           b.cyl(2, 1.6, P.thatch, { segs: 9, rTop: 2.3 });
           b.cone(2.4, 3.4, P.thatchOld, { at: [0, 1.6, 0], segs: 9 });
@@ -315,6 +505,87 @@ const props: SiteProp[] = [
     },
   },
   {
+    // the tangenziale is lit by tall masts along its divider
+    id: 'tangenziale-lights',
+    since: 1972,
+    build(b, ground) {
+      for (const [x, z, , r] of streetSpots(TANGENZIALE, 0.01, 64)) {
+        if (Math.abs(x) > 640) continue;
+        b.group({ at: [x, ground(x, z), z], rotY: r }, () => {
+          b.cyl(0.14, 11, P.steel, { segs: 6 });
+          b.sym((s) => b.box(3.4, 0.12, 0.12, P.steel, { at: [s * 1.7, 10.8, 0] }));
+          b.sym((s) => b.box(0.9, 0.18, 0.5, 0xd9dcd6, { at: [s * 3.3, 10.62, 0] }));
+        });
+      }
+    },
+  },
+  // the boom: tower cranes over lots about to be built on (each stands until its block goes up)
+  ...(
+    [
+      [-132, 247.5, 1966, 1972, 0.6],
+      [98, 247.5, 1967, 1972, 2.2],
+      [344, 121.5, 1969, 1974, 1.2],
+      [-210, 276.5, 1970, 1975, 5.1],
+      [-349.1, 49.2, 1971, 1976, 4.0],
+      // (and the cooperatives' flats on via dei Tigli, twenty years on)
+      [237, 308.5, 1991, 1994, 0.9],
+      [230, 335.5, 1998, 2001, 2.6],
+    ] as [number, number, number, number, number][]
+  ).map(
+    ([x, z, since, until, turn], i): SiteProp => ({
+      id: `crane-${i + 1}`,
+      since,
+      until,
+      build(b, ground) {
+        b.group({ at: [x, ground(x, z), z], rotY: turn }, () => {
+          const steel = 0xd7a32a;
+          b.box(2, 0.6, 2, P.concrete);
+          for (const [u, v] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) b.box(0.14, 30, 0.14, steel, { at: [u, 0.6, v], jitter: false });
+          for (let y = 3; y < 30; y += 3) b.box(1.5, 0.1, 1.5, steel, { at: [0, y, 0], jitter: false });
+          b.box(1.7, 2.2, 1.6, 0x3a3f44, { at: [0, 29, 1.3] });
+          b.box(1.1, 1, 26, steel, { at: [0, 30.6, 8], jitter: false });
+          b.box(1.1, 1, 8, steel, { at: [0, 30.6, -6], jitter: false });
+          b.box(1.6, 1.8, 2.4, P.concrete, { at: [0, 29.8, -8.6] });
+          b.box(0.06, 12, 0.06, P.steel, { at: [0, 18.6, 15] });
+        });
+      },
+    }),
+  ),
+  {
+    // a water tower on its concrete stem, the landmark of the estates beyond the railway
+    id: 'water-tower',
+    since: 1962,
+    solid: true,
+    build(b, ground) {
+      const [x, z] = [-106, 299];
+      b.group({ at: [x, ground(x, z), z] }, () => {
+        b.cyl(1.8, 24, P.concrete, { segs: 12 });
+        b.cyl(2.2, 6, P.concrete, { at: [0, 22, 0], rTop: 7.5, segs: 16 });
+        b.cyl(7.5, 3, P.concreteWhite, { at: [0, 28, 0], segs: 16 });
+        b.cone(7.8, 1.2, P.concrete, { at: [0, 31, 0], segs: 16 });
+      });
+      b.collider(4, 4, { at: [x, 0, z] });
+    },
+  },
+  {
+    // a petrol station on the road south, just over the level crossing
+    id: 'distributore',
+    since: 1960,
+    build(b, ground) {
+      const [x, z] = [158, 236];
+      b.group({ at: [x, ground(x, z), z], rotY: -0.23 }, () => {
+        b.box(9, 0.15, 5, P.concrete);
+        for (const u of [-2.5, 2.5]) b.box(0.3, 4.2, 0.3, P.concreteWhite, { at: [u, 0.15, 0] });
+        b.box(10, 0.6, 6, 0xe8e4da, { at: [0, 4.3, 0] });
+        b.box(10.1, 0.25, 6.1, 0xb8352e, { at: [0, 4.5, 0] });
+        for (const u of [-1, 1]) b.box(0.6, 1.4, 0.4, 0xb8352e, { at: [u, 0.15, 0] });
+        b.box(4, 3, 3.5, P.cladWhite, { at: [0, 0, -5] });
+        b.cyl(0.08, 6, P.steel, { at: [-5.5, 0, 2.5], segs: 6 });
+        b.cyl(0.9, 0.2, 0xe8c840, { at: [-5.5, 6, 2.5], segs: 12 });
+      });
+    },
+  },
+  {
     // the squares in the centre are closed to traffic at the end of the century
     id: 'cars-modern',
     since: 1988,
@@ -328,7 +599,7 @@ const props: SiteProp[] = [
 
 export const site: Site = {
   centre: CENTRE,
-  radius: 440,
+  radius: 600,
   river: { z: riverZ, half: 12 },
   relief,
   roads,
@@ -344,7 +615,7 @@ export const site: Site = {
     { x: 0, z: RAIL_Z, r: 60 },
     ...wallClearings,
   ],
-  props: [...wallProps, ...props],
+  props: [...wallProps, ...props, ...newStreetProps()],
   detail: wallDetail,
   view: { target: [4, 4, 14], distance: 250, azimuth: 0.55, polar: 0.98 },
 };

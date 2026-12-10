@@ -55,7 +55,7 @@ export const victorianPub: BuildingDef = {
   style: 'Late Victorian "gin palace"',
   date: 'c. 1895',
   summary:
-    'Railways killed the coaching trade, and the old inn was pulled down for a public house built by a brewery to catch the drinkers of a growing town. ' +
+    'Railways killed the coaching trade, and breweries built public houses to catch the drinkers of a growing town: on new streets, and in the old centre where the inn itself was pulled down for one. ' +
     'Breweries competed in show: a ground floor of glazed tiles that could be washed clean, huge windows of etched and cut glass, gilded lettering and big gas lamps, with a corner turret and shaped gables to be seen from both streets. ' +
     'Inside, the bar was split into separate rooms for different classes of customer, each with its own door.',
   materials: ['red brick', 'glazed faience tiles', 'terracotta', 'etched plate glass', 'Welsh slate'],

@@ -24,6 +24,12 @@ export const IconWalk = () => (
 export const IconDrone = () => (
   <svg {...base}><path d="M5 7h4M15 7h4M7 7v3l3 2h4l3-2V7M10 12v3h4v-3" /><path d="M3 7h1M20 7h1" /></svg>
 );
+export const IconSun = () => (
+  <svg {...base}><circle cx="12" cy="12" r="4" /><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800" /></svg>
+);
+export const IconMoon = () => (
+  <svg {...base}><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" /></svg>
+);
 export const IconHelp = () => (
   <svg {...base}><circle cx="12" cy="12" r="9.5" /><path d="M9.300 9a2.800 2.800 0 1 1 3.900 2.600c-.8.400-1.200 1-1.200 1.900M12 17.200v.1" /></svg>
 );

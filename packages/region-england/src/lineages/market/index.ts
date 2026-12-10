@@ -10,6 +10,8 @@ import { georgianMarketHouse } from './07-georgian-market-house';
 import { victorianMarketHall } from './08-victorian-market-hall';
 import { artDecoStore } from './09-art-deco-store';
 import { shoppingPrecinct } from './10-shopping-precinct';
+import { superstore } from './10b-superstore';
+import { retailPark } from './10c-retail-park';
 import { marketPavilion } from './11-market-pavilion';
 
 const lineage: Lineage = {
@@ -29,6 +31,8 @@ const lineage: Lineage = {
     { from: 1865, def: victorianMarketHall },
     { from: 1932, def: artDecoStore },
     { from: 1964, def: shoppingPrecinct },
+    { from: 1984, builtUntil: 1996, def: superstore },
+    { from: 1993, builtUntil: 2004, def: retailPark },
     { from: 2005, def: marketPavilion },
   ],
 };

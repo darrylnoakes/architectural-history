@@ -1,6 +1,9 @@
 import type { Lineage } from '@ah/kit';
 import { georgianChapel } from './georgian-chapel';
 import { longhouse } from './longhouse';
+import { enclosureFarm } from './enclosure-farm';
+import { modelFarm } from './model-farm';
+import { modernFarm } from './modern-farm';
 
 /** One-off buildings that appear at a point in the story and stay. */
 export const chapel: Lineage = {
@@ -12,13 +15,19 @@ export const chapel: Lineage = {
   stages: [{ from: 1790, def: georgianChapel }],
 };
 
-/** A peasant holding beyond the last houses: the rural building the town plots never had. */
+/**
+ * A farm beyond the last houses: the rural building the town plots never had. The medieval longhouse
+ * is cleared after the Black Death; the later farmstead stands alone on a plot of its own out in the
+ * enclosed fields (46 by 38 m, hence the plot size), and keeps its house and barn through every change.
+ */
 export const farm: Lineage = {
   id: 'farm',
   kind: 'farm',
   name: 'The Farm',
-  role: 'A peasant holding at the edge of the town fields, where a family and its cattle shared one roof.',
-  plotSize: [14, 18],
+  role:
+    'Farming at the edge of the town: a longhouse shared by a family and its cattle, then a farmstead out in the enclosed fields, ' +
+    'improved by the Victorians and mechanised after the Second World War.',
+  plotSize: [46, 38],
   stages: [
     {
       from: 1150,
@@ -32,5 +41,8 @@ export const farm: Lineage = {
       },
       def: longhouse,
     },
+    { from: 1790, builtUntil: 1840, def: enclosureFarm },
+    { from: 1862, builtUntil: 1878, def: modelFarm },
+    { from: 1968, def: modernFarm },
   ],
 };

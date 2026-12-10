@@ -11,6 +11,7 @@ import { renaissanceHouse } from './08-renaissance-house';
 import { baroqueTownhouse } from './09-baroque-townhouse';
 import { umbertineApartments } from './10-umbertine-apartments';
 import { palazzina } from './11-palazzina';
+import { villetteASchiera } from './11b-villette-a-schiera';
 import { lowEnergyFlats } from './12-low-energy-flats';
 
 const lineage: Lineage = {
@@ -43,6 +44,7 @@ const lineage: Lineage = {
     { from: 1680, builtUntil: 1780, def: baroqueTownhouse },
     { from: 1885, builtUntil: 1914, def: umbertineApartments },
     { from: 1962, builtUntil: 1980, def: palazzina },
+    { from: 1984, builtUntil: 2008, def: villetteASchiera },
     { from: 2016, def: lowEnergyFlats },
   ],
 };

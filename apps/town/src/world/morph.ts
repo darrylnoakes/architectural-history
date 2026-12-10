@@ -106,6 +106,9 @@ function movingDepth(src: THREE.Material | undefined): THREE.Material {
   return m;
 }
 
+/** What every vertex of a model carries: where it is, which way it faces, its colour, and what it does at night. */
+const SHARED = ['position', 'normal', 'color', 'glow'];
+
 function meshOf(b: Built, kind: MatKind): THREE.Mesh | undefined {
   return b.object.children.find((c) => c.userData.kind === kind) as THREE.Mesh | undefined;
 }
@@ -122,21 +125,22 @@ function subset(b: Built, kind: MatKind, parts: Part[]): { mesh: THREE.Mesh; lis
   const g = new THREE.BufferGeometry();
   const whole = n === src.geometry.attributes.position.count;
   if (whole) list.sort((p, q) => p.start - q.start);
-  for (const name of ['position', 'normal', 'color']) {
+  for (const name of SHARED) {
     const attr = src.geometry.attributes[name] as THREE.BufferAttribute | undefined;
     if (!attr) continue;
     if (whole) {
       g.setAttribute(name, attr);
       continue;
     }
+    const size = attr.itemSize;
     const from = attr.array as Float32Array;
-    const to = new Float32Array(n * 3);
+    const to = new Float32Array(n * size);
     let k = 0;
     for (const p of list) {
-      to.set(from.subarray(p.start * 3, (p.start + p.count) * 3), k);
-      k += p.count * 3;
+      to.set(from.subarray(p.start * size, (p.start + p.count) * size), k);
+      k += p.count * size;
     }
-    g.setAttribute(name, new THREE.BufferAttribute(to, 3));
+    g.setAttribute(name, new THREE.BufferAttribute(to, size));
   }
   const mesh = new THREE.Mesh(g, src.material);
   mesh.customDepthMaterial = src.customDepthMaterial;
@@ -224,8 +228,8 @@ export class Morph {
   dispose() {
     for (const o of this.group.children) {
       const g = (o as THREE.Mesh).geometry;
-      // a borrowed model's positions, normals and colours are not ours to free
-      if (this.borrowed.includes(g)) for (const name of ['position', 'normal', 'color']) g.deleteAttribute(name);
+      // a borrowed model's own data is not ours to free
+      if (this.borrowed.includes(g)) for (const name of SHARED) g.deleteAttribute(name);
       g.dispose();
     }
   }

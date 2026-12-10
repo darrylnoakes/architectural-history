@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Cut } from './cut';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { P } from './palette';
+import { GLOW_PANE, GLOW_SELF, GLOW_WALL, addGlow, getPoolMaterial } from './night';
 import { mulberry32 } from './rng';
 import type { Vec3 } from './types';
 
@@ -20,6 +21,13 @@ export interface Opts {
   mat?: MatKind;
   /** Set false to stop the tiny per-piece lightness variation. */
   jitter?: boolean;
+  /**
+   * What the piece does at night. By default the palette decides: anything painted `P.windowLit`,
+   * `P.neonRed` or `P.neonBlue` shines; of the panes painted `P.windowDark` or `P.glassDark` some
+   * have a light on behind them; walls of `'glass'` are lit bay by bay. Give true to make a piece
+   * of any other colour shine as a light, or false to keep one dark (the windows of a parked car).
+   */
+  glow?: boolean;
 }
 
 export interface Collider {
@@ -123,6 +131,66 @@ export function facingAngle(f: Facing | undefined): number {
 
 let _materials: Record<MatKind, THREE.Material> | null = null;
 
+/** The colours that are lights in themselves, the colours of glazing, and the colours of glass walls. */
+const SELF_LIT = new Set<number>([P.windowLit, P.neonRed, P.neonBlue]);
+const PANES = new Set<number>([P.windowDark, P.glassDark]);
+const GLASS_WALLS = new Set<number>([P.glass, P.glassDark, P.glassGreen, P.windowDark]);
+/** The share of windows with a light on at night. */
+const LIT_SHARE = 0.4;
+
+/**
+ * Light the windows of a piece painted as glazing: each separate pane in it (the triangles that
+ * touch one another) is lit or dark as a whole, chosen from where it is, so the same building is
+ * always lit the same way.
+ */
+function litPanes(g: THREE.BufferGeometry, seed: number): Float32Array {
+  const pos = g.attributes.position.array as ArrayLike<number>;
+  const n = pos.length / 3;
+  const parent = new Int32Array(n);
+  const first = new Map<string, number>();
+  for (let i = 0; i < n; i++) {
+    const key = `${Math.round(pos[i * 3] * 100)},${Math.round(pos[i * 3 + 1] * 100)},${Math.round(pos[i * 3 + 2] * 100)}`;
+    const j = first.get(key);
+    if (j === undefined) {
+      first.set(key, i);
+      parent[i] = i;
+    } else parent[i] = j;
+  }
+  const find = (i: number): number => {
+    while (parent[i] !== i) {
+      parent[i] = parent[parent[i]];
+      i = parent[i];
+    }
+    return i;
+  };
+  for (let t = 0; t + 2 < n; t += 3) {
+    const a = find(t);
+    const b = find(t + 1);
+    const c = find(t + 2);
+    parent[b] = a;
+    parent[c] = a;
+  }
+  // the middle of each pane decides it
+  const sum = new Map<number, [number, number, number, number]>();
+  for (let i = 0; i < n; i++) {
+    const r = find(i);
+    let s = sum.get(r);
+    if (!s) sum.set(r, (s = [0, 0, 0, 0]));
+    s[0] += pos[i * 3];
+    s[1] += pos[i * 3 + 1];
+    s[2] += pos[i * 3 + 2];
+    s[3]++;
+  }
+  const lit = new Map<number, boolean>();
+  for (const [r, [x, y, z, k]] of sum) {
+    const h = Math.sin(Math.round((x / k) * 10) * 12.9898 + Math.round((y / k) * 10) * 78.233 + Math.round((z / k) * 10) * 37.719 + seed * 4.37) * 43758.5453;
+    lit.set(r, h - Math.floor(h) < LIT_SHARE);
+  }
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) if (lit.get(find(i))) out[i] = GLOW_PANE;
+  return out;
+}
+
 /** The two shared materials every building uses. One draw call per material per building. */
 export function getMaterials(): Record<MatKind, THREE.Material> {
   if (!_materials) {
@@ -143,6 +211,8 @@ export function getMaterials(): Record<MatKind, THREE.Material> {
         side: THREE.DoubleSide,
       }),
     };
+    addGlow(_materials.matte, 'kit-matte');
+    addGlow(_materials.glass, 'kit-glass');
   }
   return _materials;
 }
@@ -276,6 +346,7 @@ export class Builder {
   private _decks: Deck[] = [];
   private _cuts: Cut[] = [];
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
+  private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
 
   constructor(
@@ -397,6 +468,14 @@ export class Builder {
       if (name !== 'position' && name !== 'normal' && name !== 'color') g.deleteAttribute(name);
     }
     const kind = o?.mat ?? 'matte';
+    // what the piece does after dark (see `Opts.glow`)
+    let glow: Float32Array;
+    if (o?.glow === false) glow = new Float32Array(n);
+    else if (o?.glow === true || SELF_LIT.has(color)) glow = new Float32Array(n).fill(GLOW_SELF);
+    else if (kind === 'glass') glow = new Float32Array(n).fill(GLASS_WALLS.has(color) ? GLOW_WALL : 0);
+    else if (PANES.has(color)) glow = litPanes(g, this.seed);
+    else glow = new Float32Array(n);
+    g.setAttribute('glow', new THREE.BufferAttribute(glow, 1));
     this._parts[kind].push(fingerprint(g, kind));
     this.buckets[kind].push(g);
     if (g !== geom) geom.dispose();
@@ -1003,6 +1082,16 @@ export class Builder {
   }
 
   /**
+   * A lamp's pool of light on the ground at night: a soft disc of radius `r` centred on `at`
+   * (give the point on the ground under the lamp). It shows only after dark.
+   */
+  light(at: Vec3, r: number, color: number = 0xffd9a0): this {
+    const v = new THREE.Vector3(at[0], at[1], at[2]).applyMatrix4(this.top());
+    this._lights.push({ x: v.x, y: v.y, z: v.z, r, color });
+    return this;
+  }
+
+  /**
    * Dig a hollow into the ground: a ditch, a moat, a sunken yard. `pts` is its outline (x, z) in the
    * current frame; the ground inside is lowered by `depth`, sloping down from the edges over `slope`
    * metres (default 1.5). Wherever the model is shown the ground is reshaped to match, so build
@@ -1036,6 +1125,45 @@ export class Builder {
       depth,
       { slope: o?.slope, color: o?.color, open: o?.closed ? undefined : [1, 3] },
     );
+  }
+
+  /** The pools of light the model's lamps throw on the ground: one mesh, drawn only at night. */
+  private pools(): THREE.Mesh {
+    const SEGS = 16;
+    // brightest under the lamp, fading fast and then slowly out to nothing at the edge
+    const RINGS: [number, number][] = [[0, 1], [0.28, 0.55], [0.6, 0.16], [1, 0]];
+    const pos: number[] = [];
+    const col: number[] = [];
+    const c = new THREE.Color();
+    for (const l of this._lights) {
+      c.setHex(l.color, THREE.SRGBColorSpace).multiplyScalar(0.34);
+      const y = l.y + 0.16;
+      const at = (ring: number, i: number) => {
+        const a = (i / SEGS) * Math.PI * 2;
+        const [f, k] = RINGS[ring];
+        pos.push(l.x + Math.sin(a) * l.r * f, y, l.z + Math.cos(a) * l.r * f);
+        col.push(c.r * k, c.g * k, c.b * k);
+      };
+      for (let ring = 0; ring < RINGS.length - 1; ring++) {
+        for (let i = 0; i < SEGS; i++) {
+          at(ring, i);
+          at(ring + 1, i);
+          at(ring + 1, i + 1);
+          if (ring === 0) continue;
+          at(ring, i);
+          at(ring + 1, i + 1);
+          at(ring, i + 1);
+        }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    const mesh = new THREE.Mesh(g, getPoolMaterial());
+    mesh.userData.kind = 'light';
+    mesh.renderOrder = 3;
+    mesh.raycast = () => {};
+    return mesh;
   }
 
   // ---------------------------------------------------------------- output
@@ -1073,6 +1201,7 @@ export class Builder {
       mesh.receiveShadow = true;
       object.add(mesh);
     }
+    if (this._lights.length) object.add(this.pools());
     let colliders = this._colliders;
     if (this._noCollide) colliders = [];
     else if (!colliders.length && !bounds.isEmpty()) {

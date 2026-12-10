@@ -7,20 +7,29 @@ without leaving the spot.
 
 Four regions are built:
 
-- **England**: a market town on a river, 500 BC to today. 109 buildings. The Roman town falls into
-  ruin and is forgotten; almost everything is rebuilt again and again.
-- **Italy**: a city on a river in central Italy, 750 BC to today. 129 buildings. The city is never
+- **England**: a market town on a river, 500 BC to today. 128 buildings. The Roman town falls into
+  ruin and is forgotten; almost everything is rebuilt again and again. From 1850 it spreads:
+  terraces and an engineering works by the railway, whose viaduct carries a station; council
+  cottages and ribbons of semis; prefabs, council houses and bungalows after 1945; estates and a
+  tower; closes of 1980s houses; and a by-pass with its superstore, retail park and sheds. A farm
+  in the fields is followed from enclosure to today.
+- **Italy**: a city on a river in central Italy, 750 BC to today. 135 buildings. The city is never
   abandoned and keeps what it builds in stone, so the old centre stops rebuilding in the Middle
   Ages, the Renaissance and the Baroque, and the newer stages of each story stand on new ground:
-  the villas outside the gate, the quarter of united Italy beyond the river, the estates at the edge.
+  the villas outside the gate, the quarter of united Italy beyond the river, and street after
+  street of apartment blocks from the boom years, out to the ring road, where an engineering
+  works, the sheds of small firms, a shopping centre and rows of villette now stand.
   A wall runs round it between three gates and changes with them, from earth rampart to angled
   bastions, until most of it comes down for a boulevard after 1870.
 - **France**: a cathedral city of the north, between Paris and the Belgian border, 300 BC to today.
-  132 buildings. Its breaks are disasters with dates: sacked in 275 and shrunk behind a wall of its
+  137 buildings. Its breaks are disasters with dates: sacked in 275 and shrunk behind a wall of its
   own ruins; the cathedral rebuilt in the Gothic that began at the abbey outside its gate; stripped
   by the Revolution; and shelled between 1914 and 1918, so that chosen plots stand in ruins from
   1915 and come back in the Art Deco of the 1920s. It adds two things the others lack: an abbey,
-  and a castle on a hill that gives way to a château with a formal garden.
+  and a castle on a hill that gives way to a château with a formal garden. Round the old town
+  grow the mills and workers' streets of the faubourg, a garden suburb, slabs and towers,
+  pavillons, a zone d'activités, and a rocade with its hypermarket, zone commerciale and
+  logistics platform.
 - **United States**: a town in eastern Pennsylvania that becomes a city, AD 1000 to today.
   101 buildings. For seven centuries it is a Lenape hamlet of bark houses by a ford; then the
   land is taken, a town is surveyed over it on a grid round a central square, and in under three
@@ -38,6 +47,9 @@ What you can do in any of them:
   Italy's forum and amphitheatre after the Gothic War, its bridges in 1944; and only durable buildings
   survive as old neighbours in the modern town. In France a disaster can strike one plot and not
   its neighbour.
+- **Day and night.** The moon button (or N) takes the town from daylight through dusk to night:
+  lamps throw pools of light, windows are lit as brightly as the age could light them, from
+  firelight to electricity, and signs glow.
 - **Three ways to move.** Turn the model like a diorama, walk the streets in first person, or fly a drone.
   Touch screens get an on-screen stick.
 - **Click any building** for what it is, why it looks that way and what to look for, with the named
@@ -70,10 +82,10 @@ packages/
   kit/               Procedural low-poly building kit: the Builder, the palette, shared types.
   engine/            Renderer set-up, sky and sun, camera modes (model / walk / fly), the time scale.
   region-england/    A region: eras, cross-pollination, the site (river, relief, roads, scenery), the
-                     town plan, and 109 buildings in ten lineages (plus one-off extras), each a
+                     town plan, and 128 buildings in fourteen lineages, each a
                      generator function plus its card text.
-  region-italy/      The same for Italy: 129 buildings in thirteen lineages.
-  region-france/     And for France: 132 buildings in fourteen lineages.
+  region-italy/      The same for Italy: 135 buildings in fourteen lineages.
+  region-france/     And for France: 137 buildings in fifteen lineages.
   region-usa/        And for the United States: 101 buildings in thirteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
@@ -110,7 +122,7 @@ shadows and thins the trees for weak devices, and the choice is remembered. If t
 slowly at Full, it offers the switch itself.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france` or `?r=usa` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit.
+`?r=italy`, `?r=france` or `?r=usa` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?n=1` opens it at night.
 
 ## Ideas for later
 
@@ -124,12 +136,6 @@ Recorded here so they are not lost; none of this is built.
   with driving as well as walking and flying.
 - **More regions.** China, Japan, India, Egypt, Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
-- **Let the older towns grow.** The American town spreads into a city of some 240 plots, with
-  streetcar streets, subdivisions and a highway strip. England, Italy and France stop at 70 to 100
-  plots and stay close to their old centres, though towns like them also grew many times over
-  after 1850. Extend them outward with more plots of the stages they already have (terraces and
-  semis, council estates and tower blocks; the quarter of united Italy and the edge estates; the
-  lotissements and grands ensembles), with by-passes, retail parks and ring roads in their sites.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.
 - **A date-range filter in the library**, beside the era filter.

@@ -4,7 +4,7 @@ import { useApp } from '../state';
 import { formatYear } from '@ah/engine';
 import { Engine } from '../world/engine';
 import { useRegion } from './useRegion';
-import { IconClose, IconDown, IconDrone, IconHelp, IconLeft, IconLibrary, IconOrbit, IconPlay, IconWalk } from './icons';
+import { IconClose, IconDown, IconDrone, IconHelp, IconLeft, IconLibrary, IconMoon, IconOrbit, IconPlay, IconSun, IconWalk } from './icons';
 
 export function Brand() {
   const { region } = useRegion();
@@ -27,6 +27,7 @@ const MODES: { id: NavMode; label: string; icon: React.ReactNode; hint: string }
 
 export function ModeSwitch() {
   const mode = useApp((s) => s.mode);
+  const night = useApp((s) => s.night);
   return (
     <div className="modes panel">
       {MODES.map((m) => (
@@ -40,6 +41,15 @@ export function ModeSwitch() {
           <span>{m.label}</span>
         </button>
       ))}
+      <button
+        className={`help-btn${night ? ' on' : ''}`}
+        title={night ? 'Back to daylight (N)' : 'See the town at night (N)'}
+        aria-label={night ? 'Back to daylight' : 'See the town at night'}
+        aria-pressed={night}
+        onClick={() => useApp.getState().toggleNight()}
+      >
+        {night ? <IconSun /> : <IconMoon />}
+      </button>
       <button className="help-btn" title="Library of every building" onClick={() => useApp.getState().openLibrary()}>
         <IconLibrary />
       </button>
@@ -147,6 +157,8 @@ export function Help() {
               <dd>{touch ? 'The round button' : 'P, or Space in Model view'}</dd>
               <dt>Scrub</dt>
               <dd>Drag along the coloured bar</dd>
+              <dt>Day or night</dt>
+              <dd>{touch ? 'The moon button' : 'N, or the moon button'}: lamps and windows light up as each age could light them</dd>
               {!touch && (
                 <>
                   <dt>Step through time</dt>

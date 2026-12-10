@@ -9,7 +9,11 @@ import { tudorAlmshouses } from './06-tudor-almshouses';
 import { weaversCottages } from './07-weavers-cottages';
 import { backToBacks } from './08-back-to-backs';
 import { councilCottages } from './09-council-cottages';
+import { prefabBungalows } from './09b-prefab-bungalows';
+import { postwarCouncilHouses } from './09c-postwar-council-houses';
 import { towerBlock } from './10-tower-block';
+import { lowRiseEstate } from './10b-low-rise-estate';
+import { housingAssociationHomes } from './10c-housing-association-homes';
 import { apartmentBlock } from './11-apartment-block';
 
 const lineage: Lineage = {
@@ -28,7 +32,11 @@ const lineage: Lineage = {
     { from: 1770, builtUntil: 1830, def: weaversCottages },
     { from: 1850, builtUntil: 1890, end: renewedBy(1970), def: backToBacks },
     { from: 1921, builtUntil: 1939, def: councilCottages },
+    { from: 1946, builtUntil: 1949, end: renewedBy(1970), def: prefabBungalows },
+    { from: 1949, builtUntil: 1961, def: postwarCouncilHouses },
     { from: 1966, builtUntil: 1972, def: towerBlock },
+    { from: 1975, builtUntil: 1982, def: lowRiseEstate },
+    { from: 1990, builtUntil: 2008, def: housingAssociationHomes },
     { from: 2014, def: apartmentBlock },
   ],
 };

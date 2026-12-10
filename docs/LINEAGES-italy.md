@@ -54,6 +54,41 @@ of each lineage stand on plots that appear later (`since`): villas outside the n
 theatre and prefecture on the boulevard, the quarter of united Italy and the station south of the
 river, the housing estates beyond the east gate. Every stage of every lineage stands somewhere.
 
+From the 1880s the old centre stays as it is and the city grows round it, as the provincial
+capitals of central Italy did, to about 235 plots by today. Each new quarter keeps to its own bank
+(no new crossing is built) and stands on new ground:
+
+- **1885 to 1914, the quarter by the station.** The viale runs on east of the boulevard bridge
+  through a grid of Umbertine apartment houses in continuous rows, gallery tenements (`casa di
+  ringhiera`) along the street by the tracks, and a silk-reeling mill (`filanda`) on the river bank.
+- **1905 to 1942, the villini.** A street of villas leaves the consular road north of the gate:
+  Stile Liberty before the Great War, white Rationalist houses in the late 1930s.
+- **1926 to 1940, public housing and industry.** The housing institute's garden suburb of `case
+  popolari` west of the west gate; a car factory where the river bends north downstream.
+- **1954 to 1980, the boom.** Two INA-Casa neighbourhoods (a loop between the western road and the
+  river, and a row along the tracks beyond the station), two light-industry works beside the car
+  factory, and then palazzine by the dozen: along the western and eastern roads, at the end of the
+  viale, in the gardens of the villini (one villa is pulled down for one), and street after street
+  beyond the railway, reached by a level crossing. By 1980 they cover more ground than everything
+  before them. A megastructure goes up at the edge in 1978, beside the tangenziale of 1972, which
+  swings round the south of the city.
+- **1906 onward, the works by the tracks.** East of the road south, just over the level crossing, a
+  lane (via delle Officine) leads to an engineering works (`officine-meccaniche`, the hero plot of
+  `officina`) with its siding along the main line. It is kept: the brick sheds and the chimney are
+  still standing today.
+- **1970 to 2010, the south-east edge.** Between the railway and the tangenziale, east of the road
+  south, the town lays out an artisans' zone in 1970: via delle Officine carried on along the tracks
+  and via dell'Artigianato down to the ring road, with five `capannone` sheds of small firms built
+  between 1971 and 1988. From 1985 the fields between it and the road south fill with the housing of
+  the edge: ten rows of `villette-a-schiera` on a close, via dei Ciliegi (1985 to 2005), and seven
+  `cooperative-flats` on PEEP land along via dei Tigli, carried on east of the road south (1987 to
+  2006). On the corner where via dei Tigli meets the road south, backing onto the ring road, a
+  `centro-commerciale` opens in 1993; where via dell'Artigianato reaches the tangenziale a
+  `logistics-hub` follows in 2008.
+- **1980 to today, the last lots.** Low-energy flats and social housing on the last lots beyond the
+  railway and on the eastern road, two contemporary villas at the end of the villini, and one of the
+  1960s works reused.
+
 The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs between the three gate
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)
 and replaced in the same years, so wall and gates always match. After 1870 the east side and most
@@ -83,6 +118,7 @@ clerk. Front (+Z) on the street. From the Middle Ages the house is one of a row 
 | 1680 | `baroque-townhouse` | A small town house (palazzetto): ochre plaster, moulded window surrounds, a big arched street door, mezzanine windows, an altana (roof terrace under a tiled canopy) |
 | 1885 | `umbertine-apartments` | Apartment building of united Italy: four or five storeys, stucco rustication below, iron balconies, louvred shutters, a bracketed cornice, a courtyard |
 | 1962 | `palazzina` | Boom-years palazzina: concrete frame, strip balconies, roller shutters, travertine or klinker cladding, garages under, a set-back penthouse with a roof terrace |
+| 1984 | `villette-a-schiera` | **(stands alone)** The edge of town in the 1980s and 1990s: a row of three terraced houses (villette a schiera) of two storeys and an attic over half-sunk garages reached by a ramp, pitched roofs of clay coppi with deep eaves, render in ochre and salmon, small brick arches to the porches, balconies with iron railings, roller shutters, and little front gardens behind a wall, a gate and a laurel hedge. `builtUntil` 2008 |
 | 2016 | `low-energy-flats` | Low-energy apartment house: external insulation, deep loggias with sliding shading, a photovoltaic roof, timber structure |
 
 ## tenement: "The Tenement"
@@ -102,6 +138,7 @@ clerk. Front (+Z) on the street. From the Middle Ages the house is one of a row 
 | 1926 | `case-popolari` | Early public housing: courtyard blocks in a modest "barocchetto" style with gardens and wash-houses. Cameo: Garbatella, Rome |
 | 1954 | `ina-casa` | An INA-Casa neighbourhood: three and four-storey blocks set at angles, pitched tile roofs, balconies, exposed brick in a concrete frame. Cameo: Tiburtino, Rome |
 | 1978 | `megastructure` | A system-built slab of social housing with a raised internal street. Cameo: Corviale, Rome (reduced) |
+| 1986 | `cooperative-flats` | **(stands alone)** After the great estates, subsidised housing went back to a small scale, built by cooperatives on the council's PEEP land (law 167 of 1962; the ten-year plan of law 457, 1978): two four-storey palazzine in line, faced in brick between concrete bands, with pitched tiled roofs, loggias, garages on the ground floor, gabled stair towers with a round window, and a court with a playground between them. `builtUntil` 2008 |
 | 2018 | `social-housing-today` | Contemporary social housing: low-rise, insulated, coloured loggias, shared ground floor |
 
 ## palazzo: "The Palazzo"
@@ -186,6 +223,7 @@ later market halls stand on new plots.
 | 1550 | `renaissance-loggia` | An open arcaded hall on columns for silk and gold dealers, with a bronze fountain. Cameo: the Loggia del Mercato Nuovo, Florence |
 | 1877 | `galleria` | An iron-and-glass shopping arcade entered through a triumphal arch, with a glazed dome at the crossing. Cameo: the Galleria Vittorio Emanuele II, Milan (reduced) |
 | 1936 | `rationalist-market` | A covered market of reinforced concrete: parabolic arches, glass-block walls, a clock |
+| 1992 | `centro-commerciale` | **(stands alone, footprint up to 62 by 48)** A shopping centre beside the tangenziale: a hypermarket and a gallery of shops under one roof, a long low box of precast panels with a postmodern entrance (a glazed gable on coloured steel tubes), a sign on a tall mast, trolley shelters, and part of a car park planted with young pines. The first Italian hypermarkets opened in the early 1970s; they multiplied from the late 1980s |
 | 2014 | `food-hall` | The covered market restored: stalls below, a new mezzanine of places to eat under the old roof. Cameo: the Mercato Centrale, Florence |
 
 ## work: "The Workshop and the Factory"
@@ -308,3 +346,16 @@ about z = -9, on the ground).
 |---|---|---|
 | 1278 | `civic-fountain` | A many-sided medieval fountain of two stacked marble basins with carved panels and a bronze bowl. Cameo: the Fontana Maggiore, Perugia |
 | 1643 | `baroque-fountain` | A Baroque fountain: figures, shells and rockwork round a jet of water. Cameo: Bernini's fountains in Rome |
+
+## officina: "The Factory Shed"
+
+`plotSize: [40, 28]`, kind `work`. Industry that never needed the river: beside the railway and
+then the tangenziale. A second workplace lineage beside "The Workshop and the Factory", which keeps
+its river bank. No stage has a river side: all four sides are dry ground and the street front is
++Z. Each stage **stands alone** (the three are different works on different ground).
+
+| from | id | building |
+|---|---|---|
+| 1898 | `officine-meccaniche` | Engineering works by the station: two parallel brick sheds with gabled fronts, each gable with a wide lunette (thermal) window, pilaster strips and a brick cornice, iron trusses and a raised roof vent along the ridge; an office building in a sober Liberty manner at the gate, a square brick chimney, a siding with a wagon. `builtUntil` 1925 |
+| 1968 | `capannone` | The shed of the small firms of the economic miracle and after: a precast concrete frame, walls of ribbed concrete panels with a strip window under the eaves, a saw-tooth or double-pitch roof of precast beams, a two-storey office front with the owner's flat above it, a sliding gate, a forklift and pallets in the yard. Built by the thousand in the artisans' zones (PIP, law 865 of 1971) of the "Third Italy". `builtUntil` 2000 |
+| 2006 | `logistics-hub` | **(footprint up to 64 by 44)** A logistics warehouse by the tangenziale: one end of a vast box of grey sandwich panels with a row of loading docks and lorries, a roof covered in photovoltaic panels (the Conto Energia incentives ran from 2005), an office block with sun-shading fins, a guard house and a fence |

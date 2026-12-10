@@ -167,8 +167,12 @@ export class Town {
         o.userData.plotId = p.plot.id;
         const mesh = o as THREE.Mesh;
         if (ruin && mesh.isMesh) {
-          mesh.material = ruin.surface;
-          mesh.customDepthMaterial = ruin.depth;
+          // (a ruin's lamps are out)
+          if (mesh.userData.kind === 'light') mesh.visible = false;
+          else {
+            mesh.material = ruin.surface;
+            mesh.customDepthMaterial = ruin.depth;
+          }
         }
       });
       // nobody walks along the top of a ruin

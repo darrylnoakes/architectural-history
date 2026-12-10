@@ -149,7 +149,7 @@ export const eras: Era[] = [
     traits: ['Temple-front public buildings', 'Iron and glass halls', 'Boulevards lined with uniform blocks', 'Mills with tall chimneys', 'Medieval buildings restored'],
     materials: ['Cut stone and plaster', 'Cast and wrought iron', 'Sheet glass', 'Zinc and slate', 'Brick'],
     color: 0x7c6a8c,
-    env: { streets: 'setts', treeCover: 0.24, ground: P.cobble, fields: P.crop, extent: 180, fieldSize: [18, 120] },
+    env: { streets: 'setts', treeCover: 0.24, ground: P.cobble, fields: P.crop, extent: 220, fieldSize: [18, 120] },
   },
   {
     id: 'belle-epoque',
@@ -164,7 +164,7 @@ export const eras: Era[] = [
     traits: ['Beaux-Arts public buildings', 'Polychrome brick and ceramic', 'Art Nouveau curves in iron and stone', 'Department stores and brasseries', 'The first reinforced concrete'],
     materials: ['Brick and cut stone', 'Iron and steel', 'Glazed ceramic', 'Zinc and slate', 'Reinforced concrete'],
     color: 0xb9a46a,
-    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.crop, extent: 205, fieldSize: [20, 130] },
+    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.crop, extent: 300, fieldSize: [20, 130] },
   },
   {
     id: 'wars',
@@ -179,7 +179,7 @@ export const eras: Era[] = [
     traits: ['Art Deco: stepped gables, zigzags, sunbursts', 'Concrete frames behind brick and stone', 'Monuments rebuilt as they were', 'Garden suburbs', 'White modern villas on stilts'],
     materials: ['Reinforced concrete', 'Brick', 'Artificial stone and mosaic', 'Wrought iron', 'Clay tile'],
     color: 0x9d7f6b,
-    env: { streets: 'macadam', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 215, fieldSize: [24, 140] },
+    env: { streets: 'macadam', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 340, fieldSize: [24, 140] },
   },
   {
     id: 'trente-glorieuses',
@@ -194,7 +194,7 @@ export const eras: Era[] = [
     traits: ['Slab and tower blocks', 'Prefabricated concrete panels', 'Buildings set in open space', 'Hypermarkets and car parks', 'The detached pavillon'],
     materials: ['Reinforced and prestressed concrete', 'Steel and aluminium', 'Plate glass', 'Asphalt'],
     color: 0x8d8d86,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 240, fieldSize: [70, 150] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 380, fieldSize: [70, 150] },
   },
   {
     id: 'contemporary',
@@ -205,10 +205,11 @@ export const eras: Era[] = [
     summary:
       'The tower blocks fall from favour and some are blown up; the old centre is cleaned, pedestrianised and listed. The state and the ' +
       'cities compete in showpiece buildings, from the Pompidou Centre onward, and the high-speed train puts the town an hour from Paris. New ' +
-      'housing is low, timber-clad and thrifty with energy, and old factories and markets are kept and given new uses.',
+      'housing is low, timber-clad and thrifty with energy, and old factories and markets are kept and given new uses. Out on the edge, by the ' +
+      'main roads and the by-pass, grow the sheds of the zone d’activités, the big boxes of the zone commerciale and the warehouses of logistics.',
     traits: ['Old buildings restored and reused', 'Glass and steel showpieces', 'Pedestrian streets and trams', 'Low-energy timber housing', 'Slabs demolished or remodelled'],
     materials: ['Glass and steel', 'Timber cladding', 'Exposed concrete', 'Zinc', 'Photovoltaic panels'],
     color: 0x5b9bb5,
-    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.crop, extent: 250, fieldSize: [70, 150] },
+    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.crop, extent: 410, fieldSize: [70, 150] },
   },
 ];

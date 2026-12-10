@@ -32,6 +32,69 @@ Three things in the data make that so (the logic is `plotSchedule` in `packages/
   Georgian town house comes to stand among newer neighbours today. Only durable types (those with
   no `end`) can be kept.
 
+## The town plan
+
+`packages/region-england/src/site.ts` is the ground and `plots.ts` says which lineage stands where:
+about 250 plots by 2025. World axes: +x east, +z south. The market square is at the origin; the
+High Street runs north and south from it (becoming the North Road beyond the church, and London
+Road over the bridge), Cross Street east and west, and the river west to east along z = 78. The
+castle and then the town hall stand north-west of the square, the church north-east, the works on
+the bank below Mill Lane. A knoll with a stone circle rises to the north-west, wind turbines stand
+on the hills to the north-east from 2001, and from 1848 a railway viaduct crosses the valley south
+of the town, with the station on it. The first 36 plots are the old town, which is as it was, and
+the plots that stand alone (one of each civic lineage, the station and the engineering works);
+everything after them is new ground, each plot appearing in the year its first building went up:
+
+- **Before the railway.** Lower Farm (1790), an enclosure farm out in the fields on the south
+  bank east of the town, on Farm Lane, the track that runs on from the east end of Station Road.
+  It goes on to a model farm and a modern farm, and is still farmed in 2025. (The `farm`
+  hero plot is the medieval longhouse west of the square, given up in 1400.)
+- **The railway age (1850 to 1914).** Mill End, east of the works: back-to-backs along Mill Lane
+  facing the mill, terraces along Cross Street East, and a steam mill on the bank (1870). The
+  railway quarter on the south bank between Station Road and the viaduct: terraces along Station
+  Road, Albert Street and London Road, in a block closed by East and West Streets, a
+  corner pub (1890) and a gasworks by the line (a site prop, 1860 to 2016). The station (1848)
+  stands at the foot of the viaduct just east of London Road, in place of three of its bays, at
+  the head of Station Approach, a short street down from Albert Street; it is rebuilt in
+  1885, cut to a halt in 1971 and rebuilt again in 2012. The engineering works (1878) stands by the
+  viaduct at the end of East Street, which is carried on south to it; it is pulled down in 1997. Victorian
+  villas and then Arts and Crafts houses along the North Road, the better road out. Terraces along
+  Cross Street West.
+- **Between the wars.** Haig Avenue, the council's cottages off the North Road (1921 to 1938);
+  four of the six Mill Lane back-to-back blocks rebuilt as council cottages in the slum clearances;
+  semis in ribbons along every main road out (Cross Street West, the North Road, London Road beyond
+  the viaduct, Cross Street East); a roadhouse pub on the road east (1934); the Art Deco factory on
+  the river (1933); a white Modernist villa on the hill road north (1936).
+- **After the war.** Prefabs on Victory Road, south of the river at the west end of the town
+  (1946 to 1948), replaced by a low-rise council estate in 1975; council houses on Ashfield Road
+  beside it (1949 to 1960); private bungalows on Coronation Avenue, Row Lane carried on
+  west behind the town hall (1955 to 1961); the private estates of Beech Drive, Larch Close and
+  Rowan Way (1962 to 1973); the council's estate road with a tower block, a parade of shops (the
+  precinct stage) and an estate pub; a second tower where the worst of Mill End stood (1967), and another block of Mill
+  End cleared in 1964 for a car park; the riverside industrial estate of 1960s sheds downstream;
+  and in 1972 the by-pass, a four-lane `highway` round the north of the town from Cross Street West
+  to Cross Street East, passing well clear of the knoll and meeting the road east beside the
+  roadhouse. Then the estate houses of Kestrel Close, Heron Close and Wren Close off Cross Street
+  West (1979 to 1993); four industrial units on Northfield Road, inside the by-pass to the north
+  (1982 to 1990); and outside it, on Northgate, the road that leaves the North Road just beyond the
+  by-pass junction, a superstore (1985) and a retail park (1995).
+- **Since 1990.** Housing association homes along the rest of Victory Road (1991 to 2003);
+  the town houses of Foundry Close on the site of the engineering works (1999 to 2006); a
+  distribution centre on Depot Road, off Cross Street East just inside the by-pass (2005);
+  low-energy houses in Orchard Close, Willow Close and Meadow Way and on gap sites; flats on the old coal yard (2016), on
+  the Mill End car park (2018) and where the estate's second tower came down (2020); one of the
+  1960s sheds rebuilt as a maker space (2017); an architect's glass house on the hill (2004).
+
+Most new plots keep the building they were built as: a terrace of 1870 is still a terrace of 1870.
+The prefabs do not (built to last ten years, they stand for nearly thirty, as many did), nor does the engineering works.
+The hills begin 215 m from the centre only to the south, where the viaduct runs from hillside to
+hillside, and 140 m further out everywhere else, which leaves the town level ground to grow on;
+the ground has been levelled where the engineering works and Foundry Close, and the superstore and
+retail park, reach the foot of the hills. The viaduct is a site prop in two lengths, which stop at
+the station plot's ends: the plot lays the three bays between them. The two piers where they meet
+are stouter than the rest, with a pilaster up each face and a capped pier in each parapet, so that
+the joins between the prop and the plot lie inside them.
+
 ---
 
 ## home: "The Family Home"
@@ -53,7 +116,10 @@ build what stands on the plot honestly (a pair of semis, two or three houses of 
 | 1720 | `georgian-townhouse` | Georgian town house: red brick, sash windows shrinking upward, doorcase with fanlight, parapet |
 | 1860 | `victorian-terrace` | Victorian terraced house: bay window, polychrome brick bands, slate roof, chimney pots, back extension |
 | 1934 | `interwar-semi` | 1930s semi-detached: two-storey bow windows, mock-Tudor gable, pebbledash, hipped roof, garage |
+| 1954 | `fifties-bungalow` | **(stands alone)** A private bungalow of the 1950s, the first houses built for sale once building licences ended in November 1954: one storey under a hipped roof of concrete tiles, brick below and roughcast above, a square bay, steel windows with horizontal bars, a flat concrete canopy over the door, a prefabricated concrete garage, a privet hedge and a low front wall. `builtUntil` 1962 |
 | 1962 | `sixties-house` | 1960s modern house (Span-style): mono-pitch or flat roof, tile-hanging or timber panels, picture windows, carport |
+| 1978 | `eighties-estate-house` | **(stands alone)** A developer's detached house on a cul-de-sac, in the neo-vernacular the Essex Design Guide (1973) made the rule: brick with a tile-hung or mock-timbered front gable, small-paned windows, an integral garage with an up-and-over door, a porch on posts, an open-plan front lawn with no fence and a block-paved drive. `builtUntil` 1996 |
+| 1998 | `noughties-townhouse` | **(stands alone)** Three-storey town houses in a short terrace on a brownfield site, at the densities that planning guidance PPG3 (2000) asked for: narrow fronts, a garage or kitchen at street level, the living room above behind a Juliet balcony, brick with panels of render and timber boarding, a shallow roof with small gables, bin and cycle stores, no front garden. `builtUntil` 2010 |
 | 2012 | `eco-house` | Contemporary low-energy house: timber cladding, asymmetric roof with solar panels, triple-glazed tall windows, heat pump |
 
 ## cottage: "The Row"
@@ -73,7 +139,11 @@ housing changed, and ends by going up.
 | 1770 | `weavers-cottages` | Three-storey weavers' cottages with long "weavers' windows" lighting the top-floor loomshop |
 | 1850 | `back-to-backs` | Victorian back-to-back terrace: one room per floor, tunnel entry to a court with shared privies and wash-house, corner shop |
 | 1921 | `council-cottages` | "Homes fit for heroes": cottage-style council houses in blocks of four with gardens (Tudor Walters standard) |
+| 1946 | `prefab-bungalows` | **(stands alone)** Temporary bungalows of the Temporary Housing Programme (Act of 1944; about 156,000 built by 1949): two or three factory-made prefabs on concrete slabs, each in its own garden with a shed. Model the Arcon Mark V: a steel frame clad in corrugated asbestos-cement sheet, a shallow curved-eaved roof, a central door and steel windows wrapping the corners. Meant to last ten years, so not durable: `builtUntil` 1949, `end` renewed by about 1970. Cameo: the Arcon Mark V at the Avoncroft Museum; the Excalibur Estate, Catford |
+| 1949 | `postwar-council-houses` | **(stands alone)** Council houses of the Bevan and Macmillan years: a terrace of four plain brick houses in the manner of the new towns, with a shallow roof of concrete tiles, metal windows, flat concrete door canopies, a passage through the middle to the back gardens, and long gardens with a shed and a washing line. Built to the generous Dudley Report standards (1944), cut back to the smaller "People's House" from 1951. `builtUntil` 1961 |
 | 1966 | `tower-block` | System-built tower block of flats, about 14 storeys, with balconies and a podium. Cameo: Balfron/Trellick Tower spirit, simplified |
+| 1975 | `low-rise-estate` | **(stands alone)** Low-rise, high-density council housing, built in reaction against the towers after Ronan Point (1968): two and three storeys of dark brick houses and maisonettes stepping round a paved court, monopitch roofs, stained timber, small walled yards, a pedestrian way through and the cars kept at the edge. `builtUntil` 1982. Cameo: the low-rise estates of the 1970s (Lillington Gardens, Pimlico, for the brick; the housing of the later new towns) |
+| 1990 | `housing-association-homes` | **(stands alone)** After the Right to Buy (1980) and the Housing Act of 1988 councils all but stopped building, and new social housing came from housing associations: a short terrace of small two-storey brick starter homes with shallow front gables, porch canopies on brackets, white plastic windows, a shared parking court in front and close-boarded fences behind. `builtUntil` 2008 |
 | 2014 | `apartment-block` | Contemporary mid-rise apartments, 5 or 6 storeys: brick and metal cladding, inset balconies, ground-floor shop, roof terrace |
 
 ## merchant: "The Big House"
@@ -151,6 +221,8 @@ face matters. Trade is why the town exists.
 | 1865 | `victorian-market-hall` | Victorian covered market: cast-iron and glass roof behind a polychrome brick front with a big arched entrance |
 | 1932 | `art-deco-store` | Art Deco department store: faience-tiled front, long bands of metal windows, rounded corner, fin sign, flat roof |
 | 1964 | `shopping-precinct` | Post-war shopping precinct: two-storey concrete range with a canopy, upper walkway, mosaic panel, clock |
+| 1984 | `superstore` | **(stands alone, footprint up to 60 by 50)** The edge-of-town superstore of the 1980s in the "Essex barn" manner: a vast single-storey shed dressed as a group of barns, under big pitched roofs of red tile with gables and a clock turret over the entrance, brick walls, a glazed lobby with trolley bays, a petrol station and part of a car park of several hundred spaces |
+| 1993 | `retail-park` | **(stands alone, footprint up to 60 by 44)** A retail park: a row of three "sheds" of steel portal frames clad in profiled metal, each with a glazed entrance under a big coloured sign gable (do-it-yourself, carpets, electricals: invent the names), a shared walkway canopy, service yards behind and a car park in front. Built until national guidance (PPG6, 1996) turned back to town centres |
 | 2005 | `market-pavilion` | Contemporary market pavilion: timber-and-glass hall with a sweeping roof, open stalls spilling into the square |
 
 ## work: "The Works"
@@ -230,12 +302,19 @@ varied lineage, with several landmark cameos.
 
 ## farm: "The Farm"
 
-`plotSize: [14, 18]`. A one-off at the edge of the town fields: the rural building the town plots
-never had. It is given up after the Black Death and the ground cleared.
+A peasant holding at the edge of the town fields: the rural building the town plots never had. The
+longhouse (`plotSize` [14, 18]) is given up after the Black Death and the ground cleared. The later
+farms **stand alone** on a plot of their own out in the fields, a farmstead of up to 46 by 38 m
+with the house at the front (+Z) and the yard behind; write them in `extras/` beside the longhouse
+and build the house and the barn that survive from a shared function, so that each stage alters the
+farm in place.
 
 | from | id | building |
 |---|---|---|
 | 1150 | `longhouse` | Peasant longhouse: low cob walls, people at one end and cattle at the other, thatch, smoke gablet, no chimney |
+| 1790 | `enclosure-farm` | A farm built out in its own new fields after the parish was enclosed by Act of Parliament: a square Georgian farmhouse of brick (three bays, sash windows, a hipped roof) with its back to a yard of a threshing barn with tall cart doors, an open-fronted cart shed, a stable and shelter sheds for cattle round a fold yard; a pond, and hawthorn hedges round a rickyard. `builtUntil` 1840 |
+| 1862 | `model-farm` | "High farming": the same farm improved by its landlord on a planned layout. The house and the threshing barn are kept; ranges of brick and slate now close the yard, part of it roofed over as a covered cattle yard, and an engine house with a tall chimney drives the barn machinery by steam. Built until the farming depression that began in the 1870s. `builtUntil` 1878 |
+| 1968 | `modern-farm` | The farm today: the house and the old barn kept, beside wide-span portal-frame sheds of steel and fibre-cement sheet with spaced boarding, a grain store with round steel bins, a tall blue glass-lined silo, a concrete yard, a stack of big bales and a tractor. A revision (2011) puts solar panels on the big shed and turns the old barn into a house |
 
 ## chapel: "The Chapel"
 
@@ -244,3 +323,38 @@ never had. It is given up after the Black Death and the ground cleared.
 | from | id | building |
 |---|---|---|
 | 1790 | `georgian-chapel` | Nonconformist chapel: a plain brick preaching box with a pedimented front and round-headed windows |
+
+## station: "The Station"
+
+`plotSize: [42, 24]`, kind `transport`. The railway crosses the valley on a brick viaduct 15 m
+high, so this is a high-level station: the building stands at street level at the foot of the
+arches and the platform is up beside the track. The street front is +Z. **The plot lays its own
+three bays of the viaduct** and the site's viaduct stops at the plot's edges, so the bays must be
+exactly these in every stage, built by one shared function with `jitter: false`:
+`b.archWall(42, 15, 5.2, P.brickDark, { at: [0, 0, -9.4], openings: 3, openW: 10.4, openH: 12.6, shape: 'round' })`;
+a deck `b.box(42, 0.5, 6, P.sandstone, { at: [0, 15, -9.4] })`; the south parapet
+`b.box(42, 0.9, 0.3, P.brickDark, { at: [0, 15.5, -12.2] })` (the north one, at z = -6.6, wherever
+there is no platform); and two rails `b.box(42, 0.12, 0.14, P.iron, …)` at y = 15.5, z = -10.15 and
+-8.65. One track, so one platform, on the north (town) side, carried beside the viaduct from about
+z = -6.8 forward on its own brackets, columns or arches, at y = 16.4. Give stairs and platform a
+`b.deck`. A train stands at the platform in each stage.
+
+| from | id | building |
+|---|---|---|
+| 1848 | `viaduct-station` | The first station, opened with the line: a small booking office of brick with stone dressings in the Tudor manner the early companies liked, at the foot of the viaduct; a roofed timber stair up to a short timber platform bracketed off the arches, with a plain waiting shelter and a signal; a cab yard in front. `builtUntil` 1865 |
+| 1885 | `victorian-station` | Rebuilt as traffic grew: a longer building of red and yellow brick with a glazed awning over the pavement, a stair tower, and the platform widened on iron columns and roofed by a ridge-and-furrow canopy on cast-iron columns with a sawtooth timber valance; a signal box at the platform end, enamel signs, gas lamps, a tank engine and two short coaches. `builtUntil` 1910 |
+| 1971 | `pay-train-halt` | After the Beeching report (1963) the line survived but the station was stripped to a halt: the staff withdrawn (tickets are sold on the "pay train"), the Victorian building and canopy pulled down, leaving a bare platform with a glazed bus shelter, concrete lamp posts, the double-arrow sign of 1965 and an open stair; the yard a car park; a diesel railcar. `builtUntil` 1985 |
+| 2012 | `station-today` | Passengers have doubled since the mid-1990s and the station is rebuilt for step-free access: a lift tower and stair in glass and steel, a light canopy of steel and timber, ticket machines and departure screens, a cycle store and a bus stop, the arches below let as workshops and a café; a modern diesel unit |
+
+## factory: "The Factory"
+
+`plotSize: [40, 28]`, kind `work`. Works that never needed the river: on steam and then mains
+electricity, beside the railway and then the by-pass. A second workplace lineage beside "The
+Works", which keeps its river wall. No stage has a river side: all four sides are dry ground and
+the street front is +Z.
+
+| from | id | building |
+|---|---|---|
+| 1878 | `engineering-works` | A foundry and engineering works by the railway: on the street a two-storey office and pattern shop of brick with round-arched windows, the firm's name in a painted band and a gateway under a works clock; behind, an erecting shop with a high gabled bay for the travelling crane, a lower saw-tooth (north-light) roof, a foundry cupola stack and a square brick chimney; castings in the yard. `builtUntil` 1912 |
+| 1982 | `industrial-units` | **(stands alone)** A terrace of small "nursery" units on an industrial estate, built on spec by the council and the development agencies for new small firms as the old works closed: a steel portal frame, a low brick plinth, profiled steel cladding in brown or blue, each unit with a roller shutter and an office door, a number board, forecourt parking, vans and a skip. `builtUntil` 2000 |
+| 2004 | `distribution-centre` | **(stands alone, footprint up to 64 by 44)** A "big box" by the by-pass: one end of a vast shed of white and grey composite panels under a shallow curved roof, a row of dock doors with lorries backed on to them, a glazed two-storey office at one corner, a yard of trailers, a security fence and a gatehouse |
