@@ -45,7 +45,7 @@ const CZ0 = -7.72;
 const CZ1 = -1.6;
 const CY = 19.8; // the foot of its glass ridges
 
-/** A four-wheeled bogie-less tank engine of the 1880s (0-4-4T) and two six-wheeled coaches, facing -X. */
+/** A tank engine of the 1880s (an 0-4-4T: four coupled wheels and a trailing bogie) and two six-wheeled coaches, facing -X. */
 function tankTrain(b: Builder, x: number): void {
   const green = mix(P.doorGreen, P.black, 0.2);
   const lining = P.gold;
