@@ -123,7 +123,7 @@ export const stationToday: BuildingDef = {
     { label: 'Steel and glass stair', note: 'Three flights with glass balustrades under a light roof, where the stair tower of the 1880s stood.', at: [14.6, 12.6, 3.6] },
     { label: 'Arches let as a café and workshops', note: 'The spaces under the viaduct, open since 1848, are glazed in and rented out, as railway arches all over Britain are.', at: [0, 3.4, FACE + 0.4] },
     { label: 'Tactile paving', note: 'A strip of studded paving and a yellow line warn people, especially those who cannot see well, of the platform edge.', at: [-15, PLAT_Y + 0.3, -7.0] },
-    { label: 'Diesel unit', note: 'Two cars with engines under the floor and a cab at each end, with the yellow front required on British trains.', at: [-19.6, 19.2, TRACK + 1.6] },
+    { label: 'Diesel unit', note: 'Two cars with engines under the floor and a cab at each end, with the yellow front long required on British trains.', at: [-19.6, 19.2, TRACK + 1.6] },
   ],
   build(b) {
     const steel = mix(P.cladGrey, P.black, 0.25);

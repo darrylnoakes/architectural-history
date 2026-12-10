@@ -112,7 +112,7 @@ export const victorianStation: BuildingDef = {
     { label: 'Polychrome brick', note: 'Red brick with bands and arch heads of yellow brick: the High Victorian taste for colour built into the wall, cheap once the railways carried bricks from anywhere.', at: [-5.4, 6.4, PAV.z1 + 0.3] },
     { label: 'Glazed awning', note: 'A glass roof on cast-iron columns over the pavement, so that passengers stepping out of a cab stay dry.', at: [-14.2, 4.4, 8.6] },
     { label: 'Stair tower and clock', note: 'Three flights of stairs inside climb fifteen metres from the booking hall to the platform; the clock on the tower can be seen from the street.', at: [TCX, 17.2, TZ1 + 0.4] },
-    { label: 'Ridge-and-furrow canopy', note: 'Small glass roofs side by side, the system Joseph Paxton patented and used at the Crystal Palace, edged with a saw-tooth valance of boards that sheds the rain.', at: [-2.0, CY + 1.0, CZ1 + 0.4] },
+    { label: 'Ridge-and-furrow canopy', note: 'Small glass roofs side by side, the system Joseph Paxton developed and used at the Crystal Palace, edged with a saw-tooth valance of boards that sheds the rain.', at: [-2.0, CY + 1.0, CZ1 + 0.4] },
     { label: 'Signal box', note: 'The signalman works every point and signal from a frame of levers, interlocked so that he cannot set conflicting routes.', at: [-19.3, 19.5, -2.0] },
   ],
   build(b) {

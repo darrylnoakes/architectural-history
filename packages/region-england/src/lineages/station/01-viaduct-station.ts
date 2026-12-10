@@ -147,14 +147,14 @@ export const viaductStation: BuildingDef = {
   summary:
     'The railway reached the town in 1848, at the end of the Railway Mania, on a brick viaduct that crosses the valley at the height of the chimneys. ' +
     'The company put a small station where the line passed over the road: a booking office at the foot of the arches, of red brick with stone dressings, steep coped gables, mullioned windows and tall chimneys, in the Tudor manner the early companies liked for country stations, and a covered timber stair climbing fifteen metres to a short platform of planks bracketed out from the viaduct. ' +
-    'A semaphore signal, a kind first used in 1842, guards the line, and the cabs wait in the yard below. The railways ran on London time from the late 1840s, decades before the law made Greenwich time the nation’s in 1880.',
+    'A semaphore signal, a kind first used in the early 1840s, guards the line, and the cabs wait in the yard below. The railways ran on London time from the late 1840s, decades before the law made Greenwich time the nation’s in 1880.',
   materials: ['red brick', 'sandstone dressings', 'Welsh slate', 'timber stair and platform', 'wrought-iron rails', 'brick viaduct'],
   influences: ['industrial-export'],
   lookFor: [
     { label: 'Tudor booking office', note: 'Steep gables with stone copings and finials, stone-mullioned windows with hood moulds and clustered chimneys: the picturesque Tudor that early companies used to make the railway look respectable.', at: [OX + OW / 2 + 0.4, OH + 1.6, OZ] },
     { label: 'Covered stair', note: 'Two flights of timber steps under a slated roof, on tall timber legs, climbing from the booking office to the platform fifteen metres up.', at: [-9.7, 13.2, ZO + 0.75] },
     { label: 'Bracketed platform', note: 'Only a strip of planks beside the track, carried on raking timber brackets fixed to the spandrels of the arches.', at: [-6.2, 14.6, -5.6] },
-    { label: 'Semaphore signal', note: 'An arm on a post: level means stop. The type was first used on the London and Croydon Railway in 1842.', at: [14, 22.4, -6.4] },
+    { label: 'Semaphore signal', note: 'An arm on a post: level means stop. The type was first used on the London and Croydon Railway, at New Cross, in about 1842.', at: [14, 22.4, -6.4] },
     { label: 'A “single” locomotive', note: 'One pair of tall driving wheels for speed, a polished brass dome, and no cab: the crew stood behind a weatherboard in all weathers.', at: [-12.4, 18.8, TRACK + 1.4] },
   ],
   build(b) {
