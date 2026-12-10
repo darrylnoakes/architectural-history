@@ -96,7 +96,6 @@ export const yuanGate: BuildingDef = {
     const timber = mix(P.lacquerBrown, P.lacquerRed, 0.3);
     const plaster = P.whitewashAged;
     masonGateway(b, 'yuan', { timber, quay: P.wukangStone });
-    yuanTower(b, timber, plaster);
     waterHoists(b, TOP, timber, plaster);
     // a name plaque over the outer land arch
     plaque(b, [ROAD_X, 6.2, MG.front.z1 + 0.02], 1.8, 0.6, P.jinshanGranite, P.greyTile);
@@ -104,7 +103,8 @@ export const yuanGate: BuildingDef = {
     sampan(b, CANAL.x - 1.5, -10.8, 7.0, P.tungOilWood, true);
     sampan(b, CANAL.x + 1.6, 5.8, 6.0, tint(P.tungOilWood, -0.05), false);
     b.tree(6, { kind: 'round', at: [-18.2, 0, -11.6] });
-    b.tree(5.5, { kind: 'round', at: [2.4, 0, -11.8] });
+    b.tree(5.5, { kind: 'round', at: [-2.6, 0, -12.0] });
     masonColliders(b);
+    yuanTower(b, timber, plaster);
   },
 };

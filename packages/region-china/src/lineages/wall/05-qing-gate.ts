@@ -139,7 +139,7 @@ export const qingGate: BuildingDef = {
     sampan(b, CANAL.x - 1.5, -10.8, 7.0, P.tungOilWood, true);
     sampan(b, CANAL.x + 1.6, 5.8, 6.0, tint(P.tungOilWood, -0.05), false);
     b.tree(6, { kind: 'round', at: [-18.2, 0, -11.6] });
-    b.tree(5.5, { kind: 'round', at: [6.0, 0, -12.2] });
+    b.tree(5.5, { kind: 'round', at: [-2.6, 0, -12.0] });
     masonColliders(b);
     for (const x of [MG.stair.x0 - 0.2, MG.stair.x1 + 0.2]) b.collider(0.4, ST.z1 - ST.z0, { at: [x, 0, (ST.z0 + ST.z1) / 2] });
 

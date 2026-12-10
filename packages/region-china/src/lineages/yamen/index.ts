@@ -8,6 +8,7 @@ import { mingYamen } from './05-ming-yamen';
 import { taipingPalace } from './06-taiping-palace';
 import { revivalOffice } from './07-revival-office';
 import { peoplesCommittee } from './08-peoples-committee';
+import { civicCentre } from './09-civic-centre';
 
 const lineage: Lineage = {
   id: 'yamen',
@@ -34,6 +35,7 @@ const lineage: Lineage = {
     { from: 1860, builtUntil: 1863, def: taipingPalace },
     { from: 1930, builtUntil: 1937, def: revivalOffice },
     { from: 1955, builtUntil: 1957, def: peoplesCommittee },
+    { from: 2008, builtUntil: 2010, def: civicCentre },
   ],
 };
 

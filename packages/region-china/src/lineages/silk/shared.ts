@@ -163,8 +163,12 @@ export function trayRack(b: Builder, at: Vec3, rotY: number, n = 5): void {
 
 /** A mulberry tree pruned low for picking: a short thick trunk, knuckled heads and a round crown. */
 export function mulberryTree(b: Builder, at: Vec3, h = 2.8): void {
-  b.cyl(0.13, h * 0.45, P.bark, { at, segs: 5, rTop: 0.1 });
-  b.blob(h * 0.33, P.mulberry, { at: [at[0], at[1] + h * 0.66, at[2]], stretch: [1.2, 0.85, 1.2] });
+  b.cyl(0.14, h * 0.36, P.bark, { at, segs: 5, rTop: 0.12 });
+  b.sphere(0.2, P.bark, { at: [at[0], at[1] + h * 0.36, at[2]], segs: 5 });
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2 + at[0];
+    b.blob(h * 0.2, P.mulberry, { at: [at[0] + Math.cos(a) * h * 0.14, at[1] + h * 0.6 + i * 0.12, at[2] + Math.sin(a) * h * 0.14], stretch: [1, 0.8, 1], detail: 0 });
+  }
 }
 
 /** A black roadster bicycle along local X. */

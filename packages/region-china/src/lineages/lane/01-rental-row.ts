@@ -116,20 +116,27 @@ export const rentalRow: BuildingDef = {
     b.cyl(0.3, 0.02, P.windowDark, { at: [wx, 0.63, wz], segs: 8, glow: false });
     b.cyl(0.17, 0.3, P.oak, { at: [wx + 0.75, 0.08, wz + 0.5], rTop: 0.2, segs: 6 });
     b.box(1.2, 0.4, 0.5, tint(stone, -0.05), { at: [wx - 0.2, 0.08, wz - 0.85] });
-    b.tree(6.5, { kind: 'round', at: [11.4, 0, 7.6], color: P.leaf });
+    b.tree(5.2, { kind: 'round', at: [-10.9, 0, 6.6], color: P.leaf });
 
     // ---- the yards behind: a low earth wall with a tile coping, a lean-to stove shed, vegetables
     const yb = -HZ + 0.4;
     b.box(23.6, 1.7, 0.4, plaster, { at: [0, 0, yb] });
     b.coping(23.6, 0.4, P.greyTile, { at: [0, 1.7, yb], ridge: P.greyTileLight });
-    const sx = RX + 4.2;
+    // split-bamboo fences between the tenants' yards
+    const fence: BoxSpec[] = [];
+    for (const x of xs.slice(1, 4)) {
+      fence.push([x, 0, (ZB + yb) / 2, 0.06, 1.2, ZB - yb - 0.6]);
+      fence.push([x, 0.95, (ZB + yb) / 2, 0.08, 0.06, ZB - yb - 0.6]);
+    }
+    boxes(b, fence, P.bamboo);
+    const sx = (xs[3] + xs[4]) / 2;
     b.box(2.2, 1.9, 1.6, P.mudPlaster, { at: [sx, 0, -3.4] });
     b.shed(2.6, 2.0, 0.5, P.thatchOld, { at: [sx, 1.9, -3.4], high: '+z' });
     b.box(0.3, 0.9, 0.3, P.greyBrickDark, { at: [sx + 0.6, 2.2, -3.2] });
     const rows: number[] = [];
     for (let i = 0; i < 4; i++) {
       const z = -5.4 - i * 0.7;
-      quad(rows, [RX - 6.5, 0.07, z - 0.18], [RX - 1.5, 0.07, z - 0.18], [RX - 1.5, 0.07, z + 0.18], [RX - 6.5, 0.07, z + 0.18]);
+      quad(rows, [xs[0] + 0.4, 0.07, z - 0.18], [xs[1] - 0.4, 0.07, z - 0.18], [xs[1] - 0.4, 0.07, z + 0.18], [xs[0] + 0.4, 0.07, z + 0.18]);
     }
     soup(b, rows, P.leafDark);
     b.blob(1.2, P.bamboo, { at: [-11.6, 2.6, -6.5], stretch: [0.9, 2.4, 0.9] });
