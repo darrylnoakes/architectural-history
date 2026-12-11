@@ -24,7 +24,7 @@ const lineage: Lineage = {
       end: {
         year: 1958,
         fate: 'cleared',
-        note: 'In the late 1950s the huts by the mills were pulled down and their people moved, in stages, into the new workers’ villages and into rooms in the old lanes.',
+        note: 'From the late 1950s the huts by the mills were pulled down and their people moved, in stages, into the new workers’ villages and into rooms in the old lanes; here they go in 1958, though in many towns some lasted into the 1960s.',
       },
       def: strawHuts,
     },

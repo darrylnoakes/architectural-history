@@ -29,7 +29,7 @@ export const china: Region = {
   intro: {
     title: 'A town on the Grand Canal',
     text:
-      'This is a town of Jiangnan, the wet, rich country south of the lower Yangtze, on the Grand Canal. For two and a half thousand years its people build in timber on platforms, round courtyards, under tiled roofs that curve from about the Tang,' +
+      'This is a town of Jiangnan, the wet, rich country south of the lower Yangtze, on the Grand Canal. For two and a half thousand years its people build in timber on platforms, round courtyards, under tiled roofs that begin to curve after the Han, ' +
       'and rebuild the same types each time fire, war or decay takes them, so that a temple founded in the sixth century stands in a hall of the 1880s. ' +
       'Then, within a lifetime, the walls come down, the work units go up, and the town becomes a city of towers that restores its old streets.',
   },
