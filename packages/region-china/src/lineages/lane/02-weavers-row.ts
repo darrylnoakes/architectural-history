@@ -32,7 +32,7 @@ export const weaversRow: BuildingDef = {
   summary:
     'By the sixteenth century Suzhou was the silk-weaving capital of China, and late Ming writers say that the households of the eastern half of the city lived by the loom. The loom owners put up the capital and hired weavers worked for a day wage; men without a regular master waited at dawn at certain bridges to be taken on. ' +
     'Their houses were rows of one-bay units built as one: a shop or workroom behind shutter boards on the lane with a lattice-fronted room above, a narrow skywell for light, a tall loom room high enough for a drawloom, and a rear range over the canal, its upper floor jutting over the water on struts. ' +
-    'In 1601, when the eunuch tax commissioner Sun Long laid a new tax on every loom and every bolt of cloth, the weavers rose under Ge Cheng, attacked his tax collectors and drove him from the city; Ge Cheng gave himself up and was later pardoned.',
+    'In 1601, when the eunuch tax commissioner Sun Long laid a new tax on every loom and every bolt of cloth, the weavers rose under Ge Cheng, attacked his tax collectors and drove him from the city; Ge Cheng gave himself up and was held in prison for years before he was freed.',
   materials: ['China fir, oiled and lacquered', 'grey brick, whitewashed', 'small grey tiles', 'grey limestone canal wall', 'paper and oyster-shell panes'],
   lookFor: [
     { label: 'Shutter boards', note: 'Boards slotted between a sill and a head beam close the ground floor at night and are lifted out by day to open the room to the lane.', at: [-9.6, 1.4, ZF + 0.15] },

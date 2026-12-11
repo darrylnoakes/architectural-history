@@ -30,7 +30,7 @@ export const townshipWorkshop: BuildingDef = {
   style: 'Reform era, vernacular industrial',
   date: 'c. 1985',
   summary:
-    'After 1978 the townships and villages of southern Jiangsu set up their own factories, owned by the collective and run by local cadres (the “Sunan model”), and by the mid-1980s they were out-producing the state mills in many trades, silk reeling and weaving among them. ' +
+    'After 1978 the townships and villages of southern Jiangsu set up their own factories, owned by the collective and run by local cadres (the “Sunan model”), and by the mid-1980s they rivalled the state mills in many trades, silk reeling and weaving among them. ' +
     'They were built quickly and cheaply by local builders, among the paddy fields: brick walls, floors of precast concrete planks, steel windows, a flat roof, the enterprise’s name painted large across the front. ' +
     'Cocoons came from the farms round about, machines were often second-hand from the state factories, and the workers were the farmers’ sons and daughters, “leaving the land but not the village”.',
   materials: ['brick', 'precast concrete planks', 'cement render', 'steel-framed windows', 'asbestos-cement sheet'],

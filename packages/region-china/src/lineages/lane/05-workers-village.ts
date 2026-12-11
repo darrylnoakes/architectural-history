@@ -74,7 +74,7 @@ export const workersVillage: BuildingDef = {
   style: 'Early People’s Republic',
   date: 'c. 1953',
   summary:
-    'The first housing the People’s Republic built was for industrial workers. In 1951 Shanghai began Caoyang New Village on farmland at the edge of the city, planned by Wang Dingzeng as a neighbourhood of low blocks among trees with a school, shops and a clinic, and in 1952 its first model workers moved in. ' +
+    'Much of the first new housing the People’s Republic built was for industrial workers. In 1951 Shanghai began Caoyang New Village on farmland at the edge of the city, planned by Wang Dingzeng as a neighbourhood of low blocks among trees with a school, shops and a clinic, and in 1952 its first model workers moved in. ' +
     'Towns all over Jiangnan copied it for the workers of their mills: walk-up blocks of brick under pitched tiled roofs, in rows facing south, with lawns, plane trees and drying yards between. ' +
     'At first a family had one or two rooms and shared a kitchen and a lavatory with the other households on its landing; rent was low and the flats were allotted, not sold.',
   materials: ['brick', 'red clay tiles', 'concrete floors and door hoods', 'timber casement windows', 'plane trees'],
@@ -86,7 +86,7 @@ export const workersVillage: BuildingDef = {
     { label: 'Notice board', note: 'A board for the residents’ committee: notices, newspapers and blackboard bulletins in chalk.', at: [-15.6, 2.0, 10.2] },
   ],
   modelledOn:
-    'Caoyang New Village, Shanghai (planned by Wang Dingzeng, begun 1951; the first blocks, finished in 1952, were of two storeys under red-tiled roofs), in general terms; three-storey blocks like these followed in the villages of the mid-1950s',
+    'Caoyang New Village, Shanghai (planned by Wang Dingzeng, begun 1951; the first blocks, finished in 1952, were of two storeys under red-tiled roofs), in general terms; three-storey blocks like these followed in Shanghai’s workers’ villages from about 1954, as at Kongjiang New Village',
   influences: ['workers-village'],
   build(b) {
     const hero = b.variant === 0;

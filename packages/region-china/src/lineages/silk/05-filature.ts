@@ -27,7 +27,7 @@ export const filature: BuildingDef = {
   style: 'Late Qing industrial, brick',
   date: 'c. 1904',
   summary:
-    'Reeling silk by machine came to China through Shanghai, where foreign firms and then Chinese merchants set up steam filatures from the 1860s to the 1890s; from about 1904 they spread up the canals to Wuxi, Suzhou and the cocoon country round Lake Tai. ' +
+    'Reeling silk by machine came to China through Shanghai, where foreign firms and then Chinese merchants set up steam filatures from the 1860s to the 1890s; in the 1890s and 1900s they spread up the canals to Suzhou, Wuxi and the cocoon country round Lake Tai. ' +
     'Hundreds of women and girls sat at basins of water heated by steam from the boilers, finding the ends of the cocoons’ filaments and feeding them to reels turned by a steam engine, in long brick halls lit from above by a raised clerestory. ' +
     'Cocoons bought from the farms each spring were dried to kill the pupae and stored for the year in a tall warehouse with many small windows to air them. ' +
     'Wuxi became the filature town of China; in 1937 many of its mills were bombed or shut by the war.',

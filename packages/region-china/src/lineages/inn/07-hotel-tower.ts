@@ -59,7 +59,7 @@ export const hotelTower: BuildingDef = {
     b.box(36, 0.05, 36, P.grass, { jitter: false });
     b.box(PX1 - PX0 + 2, 0.08, 12.6, P.paving, { at: [pc, 0, PZF + 6.3], jitter: false });
     b.box(16, 0.1, 5.2, P.tarmac, { at: [TCX, 0, PZF + 4.0], jitter: false });
-    for (const s of [-1, 1]) b.box(4.4, 0.1, 9.4, P.tarmac, { at: [TCX + s * 6.0, 0, PZF + 9.9], jitter: false });
+    for (const s of [-1, 1]) b.box(4.4, 0.1, 8.0, P.tarmac, { at: [TCX + s * 6.0, 0, PZF + 9.9], jitter: false });
     b.box(7.0, 0.1, 36, P.tarmac, { at: [14.5, 0, 0], jitter: false });
     for (const z of linspace(8, -15, 11)) b.box(2.4, 0.12, 0.1, P.white, { at: [15.9, 0, z], jitter: false });
     for (const z of linspace(8, -15, 11)) b.box(2.4, 0.12, 0.1, P.white, { at: [12.4, 0, z], jitter: false });

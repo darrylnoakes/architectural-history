@@ -175,14 +175,14 @@ export const resettlementEstate: BuildingDef = {
   date: 'c. 2006',
   summary:
     'From the 1990s the development zones spread over the fields round every Jiangnan town, and the villages in their way were pulled down. Their families were rehoused in estates built for them (anzhi xiaoqu, “resettlement estates”), usually with a flat or two for each household according to the size of the house they had lost. ' +
-    'The estates went up by the thousand and look alike: six-storey walk-ups on a concrete frame, rendered pale, under the pitched tiled roofs that planners asked for, with glazed balconies, air-conditioners and steel grilles, shops along the road and a garage under the flats for each household. ' +
+    'The estates went up by the thousand and look alike: six-storey walk-ups on a concrete frame, rendered pale, under the pitched tiled roofs that planners asked for, with glazed balconies, air-conditioners and steel grilles, shops along the road and, often, a garage under the flats for each household. ' +
     'The former farmers made them their own: garages became workshops, stores and rooms to let, washing went out on poles, and vegetables grew on any spare ground.',
   materials: ['reinforced concrete frame', 'brick and block infill', 'coloured render', 'clay or concrete roof tiles', 'aluminium windows', 'stainless-steel grilles'],
   lookFor: [
     { label: 'Pitched “hat” roof', note: 'A tiled roof with little gables, put on flat-roofed blocks at the planners’ wish to keep some likeness to the old houses.', at: [AX, H + 2.4, AZ] },
     { label: 'Glazed balconies and grilles', note: 'Each flat closes its balcony in aluminium and glass, and the lower floors cage theirs in stainless-steel bars against burglars.', at: [AX - L / 3 - 3.5, GF + 1.6, AZ + D / 2 + BAL + 0.1] },
     { label: 'Shops along the road', note: 'The ground floor facing the road is let as shops, under lit signboards.', at: [AX + 8.0, 2.7, AZ + D / 2 + 0.2] },
-    { label: 'Garages used as workshops', note: 'Every household got a garage; few had cars, so most became workshops, stores or rooms to let.', at: [AX - 5.0, 1.2, BZ + D / 2 + 0.3] },
+    { label: 'Garages used as workshops', note: 'Each household here got a garage; few had cars, so most became workshops, stores or rooms to let.', at: [AX - 5.0, 1.2, BZ + D / 2 + 0.3] },
     { label: 'Gate and guard house', note: 'The estate (xiaoqu) is walled, with one gate, a barrier and a guard in a little house beside it.', at: [19.6, 2.6, 12.0] },
   ],
   influences: ['industrial-park'],

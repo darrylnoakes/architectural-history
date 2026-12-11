@@ -26,7 +26,7 @@ export const drawloomHouse: BuildingDef = {
     'The evidence is the Gengzhi tu, pictures of tilling and weaving that Lou Shou presented to the emperor Gaozong about 1145, known only from later copies, which show the drawloom with its drawboy.',
   materials: ['China fir frame', 'lime plaster on wattle and brick', 'grey clay tiles', 'paper-backed lattice', 'granite'],
   modelledOn:
-    'Generic. The drawloom follows the weaving scenes of the Gengzhi tu (Lou Shou, about 1145, in later copies); the house follows Song paintings and the rules that kept commoners to three bays and plain gables',
+    'Generic. The drawloom follows the weaving scenes of the Gengzhi tu (Lou Shou, about 1145, in later copies); the house follows Song paintings and the Song rules that kept commoners’ houses plain, with no bracket sets or painted decoration',
   influences: ['sumptuary-law'],
   lookFor: [
     { label: 'Drawloom (hualouji)', note: 'The loom with a “flower tower”: the warp runs from the beam at the back to the weaver at the front, and the pattern harness hangs from the tower above it.', at: [LX, 2.0, LZ + 1.8] },
