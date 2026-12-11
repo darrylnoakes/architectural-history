@@ -31,7 +31,7 @@ export const influences: Influence[] = [
     region: 'india',
     at: [25.3, 83.0],
     title: 'The stupa becomes the pagoda',
-    text: 'Buddhism reaches China along the Silk Road in the first century AD. The Indian stupa, a domed relic mound with a mast of parasols, meets the storeyed timber tower of Han China: the earliest recorded Chinese temple, built by Ze Rong at Xuzhou in the 190s, has a tower of several storeys crowned by a mast of bronze discs. That is the pagoda.',
+    text: 'Buddhism reaches China along the Silk Road in the first century AD. The Indian stupa, a domed relic mound with a mast of parasols, meets the storeyed timber tower of Han China: one of the earliest Chinese temples described in any detail, built by Ze Rong at Xuzhou in the 190s, has a tower of several storeys crowned by nine tiers of bronze discs. That is the pagoda.',
   },
   {
     id: 'grand-canal',
@@ -50,7 +50,7 @@ export const influences: Influence[] = [
     region: 'japan',
     at: [34.68, 135.78],
     title: 'Chinese timber building goes east',
-    text: 'Korea and Japan take the Chinese hall, its brackets, its tiled roof and its temple plan with Buddhism. The monk Jianzhen, who sails from Yangzhou, founds Tōshōdai-ji at Nara in 759, whose main hall is the best surviving picture of a Tang hall. In the 1190s Japanese monks bring back the building manners of the Southern Song monasteries of Zhejiang, which become the Zen style of Japan.',
+    text: 'Korea and Japan take the Chinese hall, its brackets, its tiled roof and its temple plan with Buddhism. The monk Jianzhen, who sails from Yangzhou, founds Tōshōdai-ji at Nara in 759, whose main hall (late eighth century) is one of the closest surviving pictures of a Tang hall. From the late twelfth century Japanese monks bring back the building manners of the Southern Song monasteries of Zhejiang, which become the Zen style of Japan.',
   },
   {
     id: 'champa-rice',
@@ -77,7 +77,7 @@ export const influences: Influence[] = [
     place: 'Suzhou',
     at: [31.32, 120.62],
     title: 'The Pingjiang map',
-    text: 'In 1229 the rebuilt city of Pingjiang (Suzhou) is engraved on a stone stele about two metres high: its wall and gates by land and water, its canals and streets running side by side, its bridges, temples, yamen and wards. It is one of the oldest surviving city plans in the world, and many of its canals and bridges are where it shows them.',
+    text: 'In 1229 the rebuilt city of Pingjiang (Suzhou) is engraved on a stone stele nearly three metres high: its wall and gates by land and water, its canals and streets running side by side, its bridges, temples, yamen and wards. It is one of the oldest surviving city plans in the world, and many of its canals and bridges are where it shows them.',
   },
   {
     id: 'sumptuary-law',
@@ -95,7 +95,7 @@ export const influences: Influence[] = [
     place: 'Suzhou',
     at: [31.32, 120.63],
     title: 'The scholar’s garden',
-    text: 'Retired officials and rich families of Suzhou build gardens behind their houses: a pond, rocks from Lake Tai, pavilions and covered walks with lattice windows, made to be walked through like a scroll painting. The Humble Administrator’s Garden is begun in 1509; Ji Cheng writes the first book on the art, the Yuanye, in 1631. Nine Suzhou gardens are now World Heritage.',
+    text: 'Retired officials and rich families of Suzhou build gardens behind their houses: a pond, rocks from Lake Tai, pavilions and covered walks with lattice windows, made to be walked through like a scroll painting. The Humble Administrator’s Garden is begun in 1509; Ji Cheng finishes the earliest surviving book on the art, the Yuanye, in 1631. Nine Suzhou gardens are now World Heritage.',
   },
   {
     id: 'chinoiserie',
@@ -181,7 +181,7 @@ export const influences: Influence[] = [
     region: 'usa',
     at: [40.75, -73.99],
     title: 'Pei and the new Chinese style',
-    text: 'I. M. Pei, born in Guangzhou, raised partly in Suzhou and trained in America, builds the Fragrant Hill Hotel near Beijing (1982) and the Suzhou Museum (2006) in white walls, grey stone lines and abstracted roofs and lattices. Developers adopt the look as the “new Chinese style” for villas, offices and public buildings.',
+    text: 'I. M. Pei, born in Guangzhou to a Suzhou family and trained in America, builds the Fragrant Hill Hotel near Beijing (1982) and the Suzhou Museum (2006) in white walls, grey stone lines and abstracted roofs and lattices. Developers adopt the look as the “new Chinese style” for villas, offices and public buildings.',
   },
   {
     id: 'recycled-tiles',
@@ -199,6 +199,6 @@ export const influences: Influence[] = [
     place: 'Indonesia and the world',
     at: [-6.2, 106.85],
     title: 'High-speed rail',
-    text: 'The Beijing to Shanghai high-speed line opens in 2011, after the Shanghai to Nanjing intercity line of 2010. Within a decade China builds more high-speed railway than the rest of the world together, with stations the size of airports, and Chinese builders take the technology abroad, from Indonesia (2023) to Africa.',
+    text: 'The Beijing to Shanghai high-speed line opens in 2011, after the Shanghai to Nanjing intercity line of 2010. Within a decade China builds more high-speed railway than the rest of the world together, with stations the size of airports, and Chinese builders take it abroad, as to Indonesia (2023), and build railways across Africa.',
   },
 ];

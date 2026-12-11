@@ -28,7 +28,7 @@ export const eras: Era[] = [
     to: 220,
     tagline: 'A commandery seat under one empire',
     summary:
-      'The First Emperor unifies China in 221 BC and makes the old capital of Wu the seat of Kuaiji commandery. Under the Han the empire builds in timber frames on ' +
+      'Qin takes Wu in 222 BC, the year before the First Emperor unifies China, and makes the old capital of Wu the seat of Kuaiji commandery. Under the Han the empire builds in timber frames on ' +
       'platforms with walls of earth, roofs of grey fired tile with round end-tiles, and roofs still straight from ridge to eave. Almost nothing of it stands: ' +
       'what we know comes from pottery models of houses, towers, granaries and farmyards buried in tombs, and from carved and stamped tomb bricks.',
     traits: ['Straight tiled roofs with round end-tiles', 'Timber frames on earth platforms', 'Storeyed watchtowers', 'Walled markets with a drum tower', 'Tomb models of houses and farms'],
@@ -60,7 +60,7 @@ export const eras: Era[] = [
     summary:
       'The Sui reunite China in 589 and in 610 cut the southern section of the Grand Canal, through this town to Hangzhou: from now on the grain and silk of Jiangnan feed the north by water. ' +
       'Tang cities are divided into walled wards whose gates shut at the evening drum, with trade kept to official markets. Halls are low and broad under deep eaves on large, simple brackets. ' +
-      'In 845 the Huichang suppression closes most Buddhist monasteries for two years.',
+      'In 845 the Huichang suppression closes and wrecks most Buddhist monasteries, until the next emperor allows them back from 846.',
     traits: ['The Grand Canal', 'Walled wards and official markets', 'Large simple brackets and deep eaves', 'Low roof pitch', 'Square brick pagodas', 'Timber bridges with red railings'],
     materials: ['Timber painted red-brown', 'White plaster walls', 'Grey tile', 'Brick for pagodas'],
     color: 0xb0543c,
@@ -74,7 +74,7 @@ export const eras: Era[] = [
     tagline: 'Streets of shops, stone bridges and the Pingjiang map',
     summary:
       'The kingdom of Wuyue (907 to 978) keeps the region at peace, faces the town wall in brick and builds octagonal brick pagodas. Under the Song the ward walls disappear: shops open straight onto streets ' +
-      'and canals, and from 1127, with the court at Hangzhou, Jiangnan is the centre of China. The Jin army burns the city in 1130; rebuilt, it is engraved on stone in 1229 as the Pingjiang map, ' +
+      'and canals, and from 1127, with the court soon settled at Hangzhou, Jiangnan is the centre of China. The Jin army burns the city in 1130; rebuilt, it is engraved on stone in 1229 as the Pingjiang map, ' +
       'streets and canals side by side. Roofs grow steeper with strongly upswept corners, and the official building manual, the Yingzao Fashi, is printed in 1103.',
     traits: ['Streets of open shops instead of walled wards', 'Canals beside streets in a double grid', 'Upswept roof corners and slender brackets', 'Lattice doors and windows', 'Stone beam and arch bridges', 'Octagonal pagodas of brick with timber eaves'],
     materials: ['Timber', 'Grey brick and tile', 'Purplish Wukang stone', 'Lime plaster'],
@@ -161,8 +161,8 @@ export const eras: Era[] = [
     to: 1978,
     tagline: 'Work units, workers’ villages and a wall pulled down',
     summary:
-      'The People’s Republic nationalises land, factories and houses; old houses are shared among many families and the work unit provides housing, canteens and schools. ' +
-      'Soviet planning shapes the 1950s until the “big roof” is condemned as waste in 1955. The town wall is pulled down from 1958 and many canals are filled for roads. ' +
+      'In the 1950s the People’s Republic takes factories, shops and most rented houses into public hands; old houses are shared among many families and the work unit provides housing, canteens and schools. ' +
+      'Soviet planning shapes the 1950s, and the “big roof” is condemned as waste in 1955. The town wall is pulled down from 1958 and many canals are filled for roads. ' +
       'From 1966 the Cultural Revolution closes temples and damages carved and painted work across the town.',
     traits: ['Workers’ new villages of three-storey blocks', 'Factories with north-light sheds', 'Brick blocks with gallery access', 'Slogans on walls', 'Courtyard houses divided among families', 'The town wall demolished'],
     materials: ['Grey and red brick', 'Precast concrete', 'Cement render', 'Steel windows', 'Asbestos-cement sheet'],
@@ -176,7 +176,7 @@ export const eras: Era[] = [
     to: 2000,
     tagline: 'White tile, blue glass and township factories',
     summary:
-      'From 1978 land goes back to households and southern Jiangsu grows rich on township and village factories. Farmers build new houses of two and then three storeys; towns build in white ceramic tile ' +
+      'After 1978 land goes back to households and southern Jiangsu grows rich on township and village factories. Farmers build new houses of two and then three storeys; towns build in white ceramic tile ' +
       'and blue mirror glass. The old gardens and temples reopen and are repaired for tourists, and in 1994 an industrial park planned with Singapore begins east of the old city.',
     traits: ['White tile and blue glass', 'Township and village factories', 'Farmers’ new houses', 'Gardens and temples reopened', 'An industrial park on the paddies'],
     materials: ['White ceramic tile', 'Blue reflective glass', 'Concrete frame', 'Aluminium windows', 'Steel roof sheet'],
@@ -191,7 +191,7 @@ export const eras: Era[] = [
     tagline: 'The tower city and the restored old town',
     summary:
       'In twenty years the town becomes a city of towers in gated compounds, ringed by expressways, with a new district on the drained paddies and a high-speed station far to the north. ' +
-      'The old city inside the moat is kept low by law: its streets are restored, its houses turned into hotels and cafés, and a stretch of wall is rebuilt. ' +
+      'The old city inside the moat is kept low by planning rules: its streets are restored, its houses turned into hotels and cafés, and a stretch of wall is rebuilt. ' +
       'New public buildings speak a “new Chinese style” of white walls, grey stone lines and abstracted roofs.',
     traits: ['Residential towers in gated compounds', 'Malls and LED screens', 'A high-speed railway station', '“New Chinese style” white walls and grey lines', 'Restored historic streets'],
     materials: ['Reinforced concrete', 'Glass curtain walls', 'Grey stone cladding', 'Aluminium', 'Steel'],

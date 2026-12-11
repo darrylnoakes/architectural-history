@@ -44,7 +44,7 @@ export const hotelTower: BuildingDef = {
     { label: 'Revolving restaurant', note: 'The round drum on the roof turns on a ring of rollers once in about an hour; the view of the old town is the point.', at: [TCX, TOP + 4.5, (TZB + TZF) / 2 + 7.2] },
     { label: 'Blue reflective glass', note: 'Bands of mirrored blue glass between bands of white tile: the look of the new China in the 1990s.', at: [TCX + 6.0, PH + 30, TZF + 0.1] },
     { label: 'Porte-cochère', note: 'A canopy over the drive where taxis set down guests at the revolving door.', at: [TCX, 5.6, PZF + 4.0] },
-    { label: 'Flags of many nations', note: 'A row of flagpoles along the road, flying the flags of the guests’ countries; here plain bands of colour.', at: [-8.0, 9.0, 16.8] },
+    { label: 'Flags of many nations', note: 'A row of flagpoles along the road, flying the flags of the guests’ countries; here plain bands of colour.', at: [-2.6, 9.0, 16.8] },
     { label: 'Neon name', note: 'The hotel’s name in red neon along the podium and in large characters at the top of the tower; here abstract strokes.', at: [TCX, TOP - 2.0, TZF + 0.4] },
   ],
   influences: ['modern-movement'],
@@ -59,9 +59,9 @@ export const hotelTower: BuildingDef = {
     b.box(36, 0.05, 36, P.grass, { jitter: false });
     b.box(PX1 - PX0 + 2, 0.08, 12.6, P.paving, { at: [pc, 0, PZF + 6.3], jitter: false });
     b.box(16, 0.1, 5.2, P.tarmac, { at: [TCX, 0, PZF + 4.0], jitter: false });
-    for (const s of [-1, 1]) b.box(4.4, 0.1, 9.0, P.tarmac, { at: [TCX + s * 6.0, 0, PZF + 10.6], jitter: false });
+    for (const s of [-1, 1]) b.box(4.4, 0.1, 9.4, P.tarmac, { at: [TCX + s * 6.0, 0, PZF + 9.9], jitter: false });
     b.box(7.0, 0.1, 36, P.tarmac, { at: [14.5, 0, 0], jitter: false });
-    for (const z of linspace(8, -15, 11)) b.box(2.4, 0.12, 0.1, P.white, { at: [16.6, 0, z], jitter: false });
+    for (const z of linspace(8, -15, 11)) b.box(2.4, 0.12, 0.1, P.white, { at: [15.9, 0, z], jitter: false });
     for (const z of linspace(8, -15, 11)) b.box(2.4, 0.12, 0.1, P.white, { at: [12.4, 0, z], jitter: false });
     // a round fountain in the island
     b.cyl(2.4, 0.6, P.granite, { at: [TCX, 0, PZF + 10.6], segs: 12 });
@@ -142,12 +142,12 @@ export const hotelTower: BuildingDef = {
       [P.postRed, P.white],
       [P.doorGreen, P.glazeYellow, P.doorBlue],
     ];
-    spread(flags.length, -15.5, 8.5).forEach((x, i) => flag(b, x, 16.8, flags[i]));
+    [-15.6, -14.0, -12.4, -5.0, -2.6, -0.2, 6.9, 8.5, 10.1].forEach((x, i) => flag(b, x, 16.8, flags[i]));
 
     // ---- taxis at the door, cars in the car park, a tour coach at the side
     car(b, 'modern', P.postRed, [TCX - 3.2, 0, PZF + 4.0], Math.PI / 2);
     car(b, 'modern', tint(P.glazeYellow, -0.1), [TCX + 3.4, 0, PZF + 4.0], Math.PI / 2);
-    for (const [z, c] of [[-13.6, P.black], [-9.2, P.white], [-4.6, P.cladGrey], [3.2, P.white], [7.4, P.postRed]] as const) car(b, 'modern', c, [16.6, 0, z + 1.2], -Math.PI / 2);
+    for (const [z, c] of [[-13.6, P.black], [-9.2, P.white], [-4.6, P.cladGrey], [3.2, P.white], [7.4, P.postRed]] as const) car(b, 'modern', c, [15.8, 0, z + 1.2], -Math.PI / 2);
     for (const [z, c] of [[-11.2, P.doorBlue], [-2.4, P.black]] as const) car(b, 'modern', c, [12.4, 0, z + 1.2], Math.PI / 2);
     b.group({ at: [12.4, 0, 9.6] }, () => {
       b.box(2.5, 3.0, 11.0, P.white, { at: [0, 0.5, 0] });
