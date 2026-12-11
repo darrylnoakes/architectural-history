@@ -1,6 +1,7 @@
 # Regions: plan
 
-England was the first region, Italy the second, France the third and the United States the fourth.
+England was the first region, Italy the second, France the third, the United States the fourth and
+China the fifth.
 This is how regions fit into the platform, and the plan for adding more.
 
 ## What already works across regions
@@ -83,8 +84,8 @@ Suggested, with reasons. Each is a town followed through time, like England.
 | built | **Italy**: a city on a river, 750 BC to today | The source of half of what arrives in England: the Roman town, the Renaissance, Palladio, the Baroque. The strongest single comparison, and it needed no new kit primitives. |
 | built | **France**: a cathedral city, 300 BC to today | The birthplace of Gothic, and England's nearest neighbour in every century. With Italy it completes the main European exchanges already named in England's influences. It added abbeys, castles and plot-by-plot war damage to the platform. |
 | built | **United States**: a town that becomes a city, AD 1000 to today | The other end of England's exports (the Georgian house, the factory) and the source of the steel frame, the suburb and the mall. It added the bank-and-office kind (the lineage of the skyscraper), a canal dug into the ground, plots cleared for good, and a break at the beginning of the story: the Lenape hamlet and the surveyed town share no plots. |
-| 1 | **China**: a walled town on a canal | The first tradition that owes nothing to Rome: timber frame, courtyard plan, the roof as the main event. Needs the curved-roof and bracket work above. |
-| 2 | **Japan**, **India**, **Egypt**, **Israel** | Each a distinct tradition with its own logic; order by interest. Egypt and Israel between them also carry the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
+| built | **China**: a walled town on a canal, 600 BC to today | The first tradition that owes nothing to Rome: timber frame, courtyard plan, the roof as the main event. It added the curved roofs, bracket sets, lattices and the other Chinese pieces listed above to the kit, a town that stands on dug canals as much as on streets, and a wall that closes on all four sides. |
+| 1 | **Japan**, **India**, **Egypt**, **Israel** | Each a distinct tradition with its own logic; order by interest. Egypt and Israel between them also carry the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
 | later | **Greece**, **Germany**, **Mesoamerica** | Greece could instead be folded into Italy's early stages; Germany overlaps France and England more than the others. |
 
 A region does not have to be complete to be useful. A first pass with five or six lineages (home,
