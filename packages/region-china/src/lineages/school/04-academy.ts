@@ -17,7 +17,7 @@ const LIB_Z = -22.6;
 const KUI_X = 16.0;
 const KUI_Z = -17.8;
 
-/** The two-storey library (cangshu lou): a plastered ground storey, a pent eave, an upper storey of lattice, a hip-and-gable roof. */
+/** The two-storey library (cangshu lou): a plastered ground storey, a pent eave, an upper storey of paper windows, a hip-and-gable roof. */
 function library(b: Builder, timber: number, plaster: number): void {
   const xs = bays([2.6, 3.2, 2.6]);
   const W = 8.4;
@@ -38,13 +38,38 @@ function library(b: Builder, timber: number, plaster: number): void {
     b.box(W - 0.6, h2, D - 0.6, plaster, { at: [0, y1 + 0.4, 0] });
     b.box(W - 0.4, 0.3, D - 0.4, timber, { at: [0, y1 + 0.4 + h2 - 0.3, 0] });
     for (const x of spread(3, -(W - 0.6) / 2, (W - 0.6) / 2)) {
-      if (Math.abs(x) < 0.01) b.lattice(2.2, 1.6, timber, { at: [x, y1 + 0.95, (D - 0.6) / 2], facing: '+z', pattern: 'diamond', cells: [4, 3], backing: P.paperWindow });
-      else paperWindow(b, 2.2, 1.6, timber, [x, y1 + 0.95, (D - 0.6) / 2]);
+      paperWindow(b, 2.2, 1.6, timber, [x, y1 + 0.95, (D - 0.6) / 2]);
     }
     b.sym((s) => b.panel(1.4, 1.1, P.paperWindow, { at: [s * ((W - 0.6) / 2), y1 + 1.1, 0], facing: s > 0 ? '+x' : '-x', depth: 0.05 }));
-    b.curvedRoof(W - 0.6, D - 0.6, 1.9, P.greyTile, { at: [0, y1 + 0.4 + h2, 0], form: 'xieshan', overhang: 1.0, ...MING, upturn: 0.85, ridgeColor: P.greyTileLight, wall: plaster, segs: 3 });
+    b.curvedRoof(W - 0.6, D - 0.6, 1.9, P.greyTile, { at: [0, y1 + 0.4 + h2, 0], form: 'xieshan', overhang: 1.0, ...MING, upturn: 0.85, ridgeColor: P.greyTileLight, wall: plaster, segs: 2 });
   });
   b.collider(W + 1.4, D + 1.4, { at: [LIB_X, 0, LIB_Z] });
+}
+
+/**
+ * A stepped "horse-head" fire gable of three levels standing above a flush-gabled roof, d deep, its
+ * eave and ridge at eaveH and ridgeH, at x across the hall: one extruded wall and a tiled coping on
+ * each level with a raised end. A cheap version of the kit's `stepGable`.
+ */
+function fireGable(b: Builder, x: number, d: number, eaveH: number, ridgeH: number, plaster: number): void {
+  const hd = d / 2 + 0.9;
+  const rise = 0.75;
+  const c0 = hd * (1.2 / 2.2);
+  const roofAt = (z: number) => eaveH + (ridgeH - eaveH) * (1 - Math.abs(z) / (d / 2)) * 0.85;
+  const yTop = ridgeH + rise;
+  const yLow = roofAt(c0) + rise;
+  const pts: [number, number][] = [[-hd, 0], [hd, 0], [hd, yLow], [c0, yLow], [c0, yTop], [-c0, yTop], [-c0, yLow], [-hd, yLow]];
+  b.group({ at: [x, 0, 0], rotY: Math.PI / 2 }, () => {
+    b.extrude(pts, 0.36, plaster);
+    const cap = (x0: number, x1: number, y: number) => b.box(x1 - x0 + 0.24, 0.2, 0.6, P.greyTile, { at: [(x0 + x1) / 2, y, 0], jitter: false });
+    cap(-c0, c0, yTop);
+    cap(c0, hd, yLow);
+    cap(-hd, -c0, yLow);
+    // the raised ends of the copings (the "horse heads")
+    for (const [ex, y] of [[hd, yLow], [-hd, yLow], [c0, yTop], [-c0, yTop]] as [number, number][]) {
+      b.box(0.3, 0.42, 0.62, P.greyTile, { at: [ex + Math.sign(ex) * 0.02, y + 0.1, 0], jitter: false });
+    }
+  });
 }
 
 /**
@@ -70,12 +95,18 @@ function kuixingTower(b: Builder, timber: number, plaster: number): void {
       }
       y += h;
       if (i < 2) {
-        b.eaveSkirt(wf, wf, 0.9, 0.6, P.greyTile, { at: [0, y - 0.2, 0], sides: 6, ...MING, upturn: 0.55, ridgeColor: P.greyTileLight, segs: 2 });
+        // the pent eave: a turned hexagonal skirt of tiles, cheaper than the kit's, with a raised tile at each corner
+        const ro = r6(wf + 1.8);
+        b.lathe([[r6(wf), y - 0.1], [ro, y - 0.3], [ro + 0.05, y - 0.16], [r6(wf + 0.9), y + 0.04], [r6(wf), y + 0.4]], P.greyTile, { segs: 6, start: Math.PI / 6 });
+        for (let k = 0; k < 6; k++) {
+          const a = Math.PI / 6 + (k * Math.PI) / 3;
+          b.box(0.14, 0.34, 0.3, P.greyTileLight, { at: [Math.sin(a) * (ro - 0.05), y - 0.2, Math.cos(a) * (ro - 0.05)], rotY: a, rot: [-0.5, 0, 0], jitter: false });
+        }
         y += 0.2;
         wf -= 0.35;
       }
     }
-    b.curvedRoof(wf, wf, 2.0, P.greyTile, { at: [0, y, 0], form: 'pyramid', sides: 6, overhang: 1.0, ...MING, upturn: 0.7, ridgeColor: P.greyTileLight, finial: 1.0 });
+    b.curvedRoof(wf, wf, 2.0, P.greyTile, { at: [0, y, 0], form: 'pyramid', sides: 6, overhang: 1.0, ...MING, upturn: 0.7, ridgeColor: P.greyTileLight, finial: 1.0, segs: 2 });
   });
   b.collider(4.6, 4.6, { at: [KUI_X, 0, KUI_Z] });
 }
@@ -163,7 +194,7 @@ export const academy: BuildingDef = {
       roof: { h: 2.3, form: 'yingshan', overhang: 0.8, sag: 0.38, upturn: 0, ridgeEnds: 'none' },
     });
     b.group({ at: [LECT_X, 0, LECT_Z] }, () => {
-      b.sym((s) => b.stepGable(lect.D, lect.roofY, lect.ridgeY, plaster, { at: [s * (lect.W / 2 - 0.12), 0, 0], facing: s > 0 ? '+x' : '-x', steps: 3, sag: 0.38, extend: 0.9 }));
+      b.sym((s) => fireGable(b, s * (lect.W / 2 - 0.02), lect.D, lect.roofY, lect.ridgeY, plaster));
     });
     b.collider(lect.W + 1.2, lect.D + 1.0, { at: [LECT_X, 0, LECT_Z] });
 
@@ -171,7 +202,7 @@ export const academy: BuildingDef = {
     library(b, brown, plaster);
     kuixingTower(b, mix(brown, P.lacquerRed, 0.4), plaster);
     // an osmanthus in the court
-    b.blob(1.6, P.leafDark, { at: [3.2, 1.9, -16.4], stretch: [1, 1.1, 1] });
+    b.blob(1.6, P.leafDark, { at: [3.2, 1.9, -16.4], stretch: [1, 1.1, 1], detail: 0 });
     b.cyl(0.12, 1.0, P.bark, { at: [3.2, 0, -16.4], segs: 5 });
 
     // ---- revisions, built last: 1904 the normal school, then the temple's fortunes
@@ -180,16 +211,15 @@ export const academy: BuildingDef = {
       // desks in rows in the lecture hall, a blackboard on its back wall
       const back = LECT_Z + lect.zs[0] + 0.16;
       b.box(3.2, 1.2, 0.06, mix(P.lacquerBlack, P.glazeGreen, 0.25), { at: [LECT_X, 1.4, back], ...q });
+      // (each row of desks, and its bench, one long piece)
       for (const z of [-0.6, 0.4, 1.4]) {
-        for (const x of [-3.2, 0, 3.2]) {
-          b.box(2.2, 0.75, 0.5, P.tungOilWood, { at: [LECT_X + x, 0.5, LECT_Z + z], ...q });
-          b.box(2.0, 0.45, 0.3, tint(P.tungOilWood, -0.08), { at: [LECT_X + x, 0.5, LECT_Z + z - 0.55], ...q });
-        }
+        b.box(8.6, 0.75, 0.5, P.tungOilWood, { at: [LECT_X, 0.5, LECT_Z + z], ...q });
+        b.box(8.4, 0.45, 0.3, tint(P.tungOilWood, -0.08), { at: [LECT_X, 0.5, LECT_Z + z - 0.55], ...q });
       }
       // a flagpole in the court
       b.box(0.8, 0.3, 0.8, P.jinshanGranite, { at: [-12.6, 0, -16.6], ...q });
       b.cyl(0.07, 9.0, P.white, { at: [-12.6, 0.3, -16.6], segs: 6, ...q });
-      b.sphere(0.12, P.gold, { at: [-12.6, 9.35, -16.6], segs: 6, ...q });
+      b.box(0.2, 0.2, 0.2, P.gold, { at: [-12.6, 9.3, -16.6], ...q });
     }
     if (b.since(1966)) {
       b.box(0.02, 1.0, 1.5, P.sloganRed, { at: [-12.6, 8.0, -15.8], jitter: false });

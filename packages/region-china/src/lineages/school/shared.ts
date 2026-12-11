@@ -92,7 +92,6 @@ export function wall(
     // a tiled cap: two short slopes and a ridge (a cheap section of the kit's coping)
     const hw = t / 2 + 0.14;
     b.extrude([[-hw, -0.05], [hw, -0.05], [hw, 0.04], [0, 0.3], [-hw, 0.04]], len + 0.12, o?.coping ?? P.greyTile, { at: [0, h, 0], rotY: Math.PI / 2 });
-    b.box(len + 0.2, 0.12, 0.16, o?.ridge ?? P.greyTileLight, { at: [0, h + 0.24, 0] });
   });
 }
 
@@ -199,7 +198,7 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
       if (central) {
         const n = bw > 3 ? 4 : 2;
         for (const x of spread(n, x0 + 0.11, x1 - 0.11)) {
-          b.lattice(bw / n - 0.04, leafH, timber, { at: [x, base, fz], facing: '+z', pattern: o.pattern ?? 'grid', lower: 0.36, backing: o.backing ?? P.paperWindow, cells: [2, 5] });
+          b.lattice(bw / n - 0.04, leafH, timber, { at: [x, base, fz], facing: '+z', pattern: o.pattern ?? 'grid', lower: 0.36, backing: o.backing ?? P.paperWindow, cells: [2, 3] });
         }
       } else {
         b.box(bw, 0.95, 0.24, P.greyBrick, { at: [cx, base, fz] });
@@ -250,7 +249,8 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
     const proj = bo.projection ?? (bo.size ?? 0.3) * (0.5 + 0.7 * (bo.tiers ?? 2));
     roofY += (h * (1 - (roof.sag ?? 0.3)) * 0.8 * proj) / (Math.min(W, D) / 2) + 0.06;
   }
-  b.curvedRoof(W, D, h, P.greyTile, { at: [0, roofY, 0], ridgeColor: P.greyTileLight, wall: o.wall ?? P.whitewash, segs: 3, ...roof });
+  if (roof.form === 'yingshan' && !roof.upturn) plainRoof(b, W, D, h, roof.sag ?? 0.3, roof.overhang ?? 1.0, P.greyTile, o.wall ?? P.whitewash, [0, roofY, 0]);
+  else b.curvedRoof(W, D, h, P.greyTile, { at: [0, roofY, 0], ridgeColor: P.greyTileLight, wall: o.wall ?? P.whitewash, segs: 2, ...roof });
   return { xs, zs, W, D, roofY, beamY, ridgeY: roofY + h };
 }
 
@@ -332,9 +332,13 @@ export function range(
       const x = -L / 2 + bay * (k + 0.5);
       b.box(0.9, 2.0, 0.08, tint(timber, -0.06), { at: [x - bay * 0.22, base, fz] });
       const ww = Math.min(1.1, bay * 0.36);
-      b.panel(ww + 0.14, 1.04, timber, { at: [x + bay * 0.22, base + 0.98, fz], facing: '+z', depth: 0.03 });
-      b.panel(ww, 0.9, P.paperWindow, { at: [x + bay * 0.22, base + 1.05, fz], facing: '+z', depth: 0.05 });
+      b.box(ww, 0.9, 0.08, P.paperWindow, { at: [x + bay * 0.22, base + 1.05, fz], jitter: false });
     }
+  }
+  if ((o?.form ?? 'yingshan') === 'yingshan' && !(o?.upturn)) {
+    // no upturn, flush gables: a cheap extruded section does as well as a curved roof
+    plainRoof(b, L, depth, depth * 0.36, o?.sag ?? 0.35, 0.7, o?.roofColor ?? P.greyTile, plaster, [0, base + eave, 0]);
+    return;
   }
   b.curvedRoof(L, depth, depth * 0.36, o?.roofColor ?? P.greyTile, {
     at: [0, base + eave, 0],
@@ -348,6 +352,26 @@ export function range(
     wall: plaster,
     segs: 2,
   });
+}
+
+/**
+ * A cheap sagging gable roof with flush gables (yingshan) over an L (X) × d (Z) range, rising h from
+ * `at` at the wall line: one extruded section of tiles, a ridge, and the two plastered gable
+ * triangles. About 80 triangles, for the low side ranges that need no upturned corners.
+ */
+export function plainRoof(b: Builder, L: number, d: number, h: number, sag: number, overhang: number, color: number, gable: number, at: V3): void {
+  const hd = d / 2;
+  const ym = h * (0.5 - sag * 0.32);
+  const drop = (h * (1 - sag) * 0.8 * overhang) / hd;
+  const E = hd + overhang;
+  const t = 0.16;
+  const top: [number, number][] = [[-E, -drop], [-hd, 0], [-hd / 2, ym], [0, h], [hd / 2, ym], [hd, 0], [E, -drop]];
+  const bottom = top.map(([z, y]) => [z, y - t] as [number, number]).reverse();
+  b.group({ at, rotY: Math.PI / 2 }, () => {
+    b.extrude([...top, ...bottom], L + 0.2, color);
+    b.sym((s) => b.extrude([[-hd, 0], [hd, 0], [hd / 2, ym - 0.05], [0, h - 0.08], [-hd / 2, ym - 0.05]], 0.3, gable, { at: [0, 0, s * (L / 2 - 0.15)] }));
+  });
+  b.box(L + 0.3, 0.2, 0.26, P.greyTileLight, { at: [at[0], at[1] + h - 0.06, at[2]] });
 }
 
 /** A range at (x, z) turned to face `rotY`. */
@@ -495,7 +519,11 @@ export function paifang(b: Builder, x: number, z: number, w: number, h: number, 
       });
     }
     if (o?.roofs !== false) {
-      b.curvedRoof(midW, 0.6, 0.7, tint(stone, -0.06), { at: [0, y1 + 1.72, 0], form: 'hip', overhang: 0.55, sag: 0.3, upturn: 0.3, sweep: 0.6, ridgeEnds: 'curl', ridgeH: 0.2, ridgeW: 0.18, segs: 2 });
+      // a small hipped stone roof with a ridge and turned-up ridge ends (cut from stone, so straight)
+      const rc = tint(stone, -0.06);
+      b.hip(midW + 1.1, 1.7, 0.7, rc, { at: [0, y1 + 1.72, 0] });
+      b.box(midW * 0.62, 0.2, 0.18, rc, { at: [0, y1 + 2.38, 0] });
+      b.sym((s) => b.box(0.18, 0.42, 0.2, rc, { at: [s * midW * 0.31, y1 + 2.38, 0], jitter: false }));
     }
   });
 }
@@ -555,8 +583,8 @@ export function stele(b: Builder, x: number, z: number, h: number, o?: { rotY?: 
     if (o?.tortoise) {
       b.blob(0.7, stone, { at: [0, 0.35, 0], stretch: [1, 0.55, 1.5], detail: 0 });
       b.box(0.3, 0.25, 0.4, stone, { at: [0, 0.2, 0.95] });
-    } else b.box(1.2, 0.35, 0.6, stone, { jitter: false });
-    const y0 = o?.tortoise ? 0.6 : 0.35;
+    }
+    const y0 = o?.tortoise ? 0.6 : 0;
     b.box(0.9, h, 0.24, stone, { at: [0, y0, 0] });
     b.box(1.0, 0.45, 0.28, tint(stone, 0.04), { at: [0, y0 + h, 0] });
   });
@@ -665,7 +693,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
     }
     // the lower eave: brackets on the outer ring, then the skirt round the inner frame
     const lower: BracketOpts = { size: 0.24, tiers: 2, xs, zs: [zs[0], zs[zs.length - 1]], perBay: 1 };
-    b.bracketBand(W, D, timber, { at: [0, base + outerH, 0], ...lower, only: ['+z'] });
+    b.bracketBand(W, D, timber, { at: [0, base + outerH, 0], ...lower, tiers: 1, height: bracketBandHeight(lower), only: ['+z'] });
     b.bracketBand(W, D, timber, { at: [0, base + outerH, 0], ...lower, perBay: 0, tiers: 1, height: bracketBandHeight(lower), only: ['+x', '-x'] });
     const ly = base + outerH + bracketBandHeight(lower);
     // the back, never seen from the court: a plain timber plate where the brackets would be
@@ -682,7 +710,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
     for (const sx of [-0.7, 0, 0.7]) b.box(0.16, 0.6, 0.05, P.gold, { at: [sx, cy + 0.4, ID / 2 + 0.12], jitter: false });
     // the upper eave: a band on the inner frame and the hip roof (wudian)
     const upper: BracketOpts = { size: 0.24, tiers: 2, xs: ix, zs: [iz[0], iz[iz.length - 1]], perBay: 0 };
-    b.bracketBand(IW, ID, timber, { at: [0, base + innerH, 0], ...upper, only: ['+z', '+x', '-x'] });
+    b.bracketBand(IW, ID, timber, { at: [0, base + innerH, 0], ...upper, tiers: 1, height: bracketBandHeight(upper), only: ['+z', '+x', '-x'] });
     b.box(IW + 0.3, bracketBandHeight(upper), 0.5, tint(timber, -0.05), { at: [0, base + innerH, iz[0] - 0.1] });
     const ry = base + innerH + bracketBandHeight(upper) + 0.25;
     ridge = ry + 3.3;
@@ -697,7 +725,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
       ridgeH: 0.55,
       ridgeEnds: 'dragon',
       ridgeColor: P.greyTileLight,
-      segs: 3,
+      segs: 2,
     });
   });
   return ridge;
@@ -811,7 +839,7 @@ export function mingCompound(b: Builder, o: { garden: boolean }): void {
     terrace: { stairs: ['+z', '-z'], stairW: 3.0 },
     front: 'gate',
     plaque: true,
-    roof: { h: 1.9, form: 'xieshan', overhang: 1.1, ...MING, upturn: 0.9, segs: 3 },
+    roof: { h: 1.9, form: 'xieshan', overhang: 1.1, ...MING, upturn: 0.9, segs: 2 },
   });
   rangeAt(b, T_WEST + 1.9, 7.0, Math.PI / 2, 3, 2.5, 2.9, 2.9, timber, red, { open: true });
   rangeAt(b, T_EAST - 1.9, 7.0, -Math.PI / 2, 3, 2.5, 2.9, 2.9, timber, red, { open: true });
@@ -863,7 +891,7 @@ export function mingRevisions(b: Builder): void {
     b.sym((s) => {
       const cx = TX + s * 9.6;
       b.box(6.2, 1.1, 0.12, P.sloganRed, { at: [cx, 3.9, FRONT_Z + 0.4], ...q });
-      for (let k = 0; k < 5; k++) b.box(0.5, 0.6, 0.04, P.glazeYellow, { at: [cx - 2.4 + k * 1.2, 4.15, FRONT_Z + 0.48], ...q });
+      for (let k = 0; k < 3; k++) b.box(1.1, 0.6, 0.04, P.glazeYellow, { at: [cx - 1.8 + k * 1.8, 4.15, FRONT_Z + 0.48], ...q });
       for (const px of [-2.8, 2.8]) b.box(0.1, 3.9, 0.1, P.castIron, { at: [cx + px, 0, FRONT_Z + 0.4], ...q });
     });
     // the hall's doors boarded up, stores stacked in the court
