@@ -5,7 +5,7 @@ town followed through its whole history. Every plot keeps its purpose while its 
 in the manner of each age, so you can watch a family home go from Iron Age hut to low-energy flats
 without leaving the spot.
 
-Four regions are built:
+Five regions are built:
 
 - **England**: a market town on a river, 500 BC to today. 128 buildings. The Roman town falls into
   ruin and is forgotten; almost everything is rebuilt again and again. From 1850 it spreads:
@@ -38,6 +38,15 @@ Four regions are built:
   company. A canal, a railroad and a branch line arrive in turn; after 1945 the new stages of
   almost every story stand out along the highway, blocks of the old centre are cleared for
   parking, and the blast furnaces go cold in 1995 and are kept as a monument.
+- **China**: a walled town on the Grand Canal in Jiangnan, the country south of the Yangtze,
+  600 BC to today. 119 buildings. The first town here that owes nothing to Rome: a timber frame
+  on a platform under a roof that is the main event, halls round courtyards, and rank read from
+  the number of bays and the tiers of brackets. It stands on water as much as on land: a canal
+  runs behind every street, a moat round the wall, and the Grand Canal past the west gate.
+  Timber and plaster do not last, so the town is rebuilt after each of its wars (1130, 1276,
+  1860, 1937) on the same plots, and what looks ancient is often a rebuilding of the 1870s. The
+  wall comes down in 1958 but for one gate; the workers' villages, the factories and, after
+  1990, a new district of towers stand outside the moat, and the old town inside it is kept low.
 
 What you can do in any of them:
 
@@ -87,12 +96,14 @@ packages/
   region-italy/      The same for Italy: 135 buildings in fourteen lineages.
   region-france/     And for France: 137 buildings in fifteen lineages.
   region-usa/        And for the United States: 101 buildings in thirteen lineages.
+  region-china/      And for China: 119 buildings in fifteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.
   LINEAGES-italy.md  The brief for Italy.
   LINEAGES-france.md The brief for France, with the rules learned from the first two regions.
   LINEAGES-usa.md    The brief for the United States.
+  LINEAGES-china.md  The brief for China.
   REGIONS.md         How regions fit the platform, and the plan for further ones.
 tools/
   shot.mjs           Screenshots of buildings from the gallery page, for authoring.
@@ -100,7 +111,7 @@ tools/
 
 A **region** is data: a list of eras, a list of lineages (a plot of land and the sequence of buildings
 on it), the site the town stands on, and a town plan saying where each lineage stands, which plots stop
-rebuilding and survive, and which appear late. A new region (China, Japan) is a new
+rebuilding and survive, and which appear late. A new region (Japan, India) is a new
 `packages/region-*`, registered in `apps/town/src/regions.ts`; a new presentation (for example a long road where distance is time) is a new
 `apps/*` that reads the same regions.
 
@@ -122,7 +133,7 @@ shadows and thins the trees for weak devices, and the choice is remembered. If t
 slowly at Full, it offers the switch itself.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france` or `?r=usa` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?n=1` opens it at night.
+`?r=italy`, `?r=france`, `?r=usa` or `?r=china` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?n=1` opens it at night.
 
 ## Ideas for later
 
@@ -134,7 +145,7 @@ Recorded here so they are not lost; none of this is built.
   and vegetation. The kit already tags every surface with a named material, which is the hook for it.
 - **The long road.** A second app where distance is time: one road, each era a district along it,
   with driving as well as walking and flying.
-- **More regions.** China, Japan, India, Egypt, Israel and others, each as its own town. The
+- **More regions.** Japan, India, Egypt, Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.

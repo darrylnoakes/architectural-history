@@ -1,0 +1,1401 @@
+import * as THREE from 'three';
+import { Builder, facingAngle, type Facing, type Opts } from './builder';
+import { P } from './palette';
+import { mulberry32 } from './rng';
+
+/**
+ * Chinese roofs and details: the curved roof, eave skirts, bracket sets, lattice, moon gates, fire
+ * gables, terraces, timber columns and tiled copings. They are methods of `Builder` like the rest
+ * (`b.curvedRoof(...)`); this file only keeps them apart from the European primitives. Every one of
+ * them builds its triangles by hand and adds them as one or two pieces, so they stay cheap.
+ *
+ * Shared vocabulary (see docs/BUILDING_GUIDE.md, "Chinese roofs and details"):
+ *  - `sag`: how much the slope sinks below a straight line ("raise and fold"): 0 straight (Han),
+ *    about 0.2 gentle (Tang), 0.35 to 0.5 steep at the top and flat at the eave (Ming and Qing).
+ *  - `upturn`: how far the eave corners rise above the straight eave line, in metres (0 for Han).
+ *  - `sweep`: how much of each eave the rise spreads over: 1 = the whole eave curves (Tang), 0.4 =
+ *    only the outer fifths each side, steep at the tip (the Jiangnan "tender corner").
+ *  - `flare`: how far the corners also reach out in plan, in metres (default half the upturn).
+ */
+
+type V = [number, number, number];
+type V2 = [number, number];
+
+// ------------------------------------------------------------------ hand-built triangles
+
+/** A bag of triangles, turned into one geometry (one piece) at the end. */
+class Tris {
+  readonly p: number[] = [];
+  tri(a: V, b: V, c: V): void {
+    this.p.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+  }
+  quad(a: V, b: V, c: V, d: V): void {
+    this.tri(a, b, c);
+    this.tri(a, c, d);
+  }
+  get empty(): boolean {
+    return this.p.length === 0;
+  }
+  geometry(): THREE.BufferGeometry {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
+    g.computeVertexNormals();
+    return g;
+  }
+}
+
+/** A local frame: maps (x, y, z) in a frame at `o`, turned `yaw` about Y, to its parent. */
+type Frame = (x: number, y: number, z: number) => V;
+function frame(o: V, yaw: number): Frame {
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  return (x, y, z) => [o[0] + c * x + s * z, o[1] + y, o[2] - s * x + c * z];
+}
+const IDENT: Frame = (x, y, z) => [x, y, z];
+
+/** An axis-aligned box in a frame. `back` (the -z face) and `bottom` can be left off when hidden. */
+function tbox(T: Tris, f: Frame, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, back = true, bottom = true) {
+  const a = f(x0, y0, z1), b = f(x1, y0, z1), c = f(x1, y1, z1), d = f(x0, y1, z1);
+  const e = f(x0, y0, z0), g = f(x1, y0, z0), h = f(x1, y1, z0), k = f(x0, y1, z0);
+  T.quad(a, b, c, d);
+  T.quad(d, c, h, k);
+  T.quad(b, g, h, c);
+  T.quad(e, a, d, k);
+  if (back) T.quad(g, e, k, h);
+  if (bottom) T.quad(e, g, b, a);
+}
+
+/** A flat outline `pts` (u, v) with no thickness, at w; `pt` places (u, v, w). Seen from both sides. */
+function tflat(T: Tris, pt: (u: number, v: number, w: number) => V, pts: V2[], w: number) {
+  const faces = THREE.ShapeUtils.triangulateShape(pts.map(([u, v]) => new THREE.Vector2(u, v)), []);
+  for (const [i, j, k] of faces) T.tri(pt(pts[i][0], pts[i][1], w), pt(pts[j][0], pts[j][1], w), pt(pts[k][0], pts[k][1], w));
+}
+
+/** A flat outline `pts` (u, v) given thickness from w0 to w1; `pt` places (u, v, w). */
+function tprism(T: Tris, pt: (u: number, v: number, w: number) => V, pts: V2[], w0: number, w1: number) {
+  const faces = THREE.ShapeUtils.triangulateShape(pts.map(([u, v]) => new THREE.Vector2(u, v)), []);
+  for (const [i, j, k] of faces) {
+    T.tri(pt(pts[i][0], pts[i][1], w0), pt(pts[j][0], pts[j][1], w0), pt(pts[k][0], pts[k][1], w0));
+    T.tri(pt(pts[i][0], pts[i][1], w1), pt(pts[j][0], pts[j][1], w1), pt(pts[k][0], pts[k][1], w1));
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    T.quad(pt(a[0], a[1], w0), pt(b[0], b[1], w0), pt(b[0], b[1], w1), pt(a[0], a[1], w1));
+  }
+}
+
+/**
+ * A ridge of tiles along a line of points: a low triangular section `w` wide and `hgt` tall,
+ * its foot `drop` below the points so it beds into the slopes on either side.
+ */
+function tstrip(T: Tris, pts: V[], w: number, hgt: number, drop: number) {
+  const n = pts.length;
+  if (n < 2) return;
+  const L: V[] = [];
+  const R: V[] = [];
+  const top: V[] = [];
+  let px = 1;
+  let pz = 0;
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(0, i - 1)];
+    const b = pts[Math.min(n - 1, i + 1)];
+    const dx = b[0] - a[0];
+    const dz = b[2] - a[2];
+    const l = Math.hypot(dx, dz);
+    if (l > 1e-3) {
+      px = -dz / l;
+      pz = dx / l;
+    }
+    const p = pts[i];
+    L.push([p[0] + (px * w) / 2, p[1] - drop, p[2] + (pz * w) / 2]);
+    R.push([p[0] - (px * w) / 2, p[1] - drop, p[2] - (pz * w) / 2]);
+    top.push([p[0], p[1] + hgt, p[2]]);
+  }
+  for (let i = 0; i + 1 < n; i++) {
+    T.quad(L[i], L[i + 1], top[i + 1], top[i]);
+    T.quad(top[i], top[i + 1], R[i + 1], R[i]);
+  }
+  T.tri(L[0], top[0], R[0]);
+  T.tri(L[n - 1], top[n - 1], R[n - 1]);
+}
+
+/** A flat bar from (x1, y1) to (x2, y2) on a wall plane, `bw` wide, standing from z0 to z1: face and two long sides. */
+function tbar(T: Tris, f: Frame, x1: number, y1: number, x2: number, y2: number, bw: number, z0: number, z1: number) {
+  const l = Math.hypot(x2 - x1, y2 - y1);
+  if (l < 1e-4) return;
+  const px = (-(y2 - y1) / l) * (bw / 2);
+  const py = ((x2 - x1) / l) * (bw / 2);
+  const A: V2 = [x1 + px, y1 + py], B: V2 = [x2 + px, y2 + py], C: V2 = [x2 - px, y2 - py], D: V2 = [x1 - px, y1 - py];
+  T.quad(f(A[0], A[1], z1), f(B[0], B[1], z1), f(C[0], C[1], z1), f(D[0], D[1], z1));
+  T.quad(f(A[0], A[1], z0), f(B[0], B[1], z0), f(B[0], B[1], z1), f(A[0], A[1], z1));
+  T.quad(f(D[0], D[1], z1), f(C[0], C[1], z1), f(C[0], C[1], z0), f(D[0], D[1], z0));
+}
+
+// ------------------------------------------------------------------ the curved slope
+
+/** Height of a slope (0 at the wall line, 1 at the ridge) at u, sinking by `sag`; flatter beyond the wall (u < 0). */
+function prof(u: number, sag: number): number {
+  return u >= 0 ? (1 - sag) * u + sag * u * u : (1 - sag) * 0.8 * u;
+}
+
+/**
+ * How much of the corner rise a point gets, from its distance `dc` (metres, along its row) from the
+ * corner: 1 at the corner, falling to 0 at `len` from it. Measured in metres, so the two eaves that
+ * meet at a corner curve alike however long each is.
+ */
+function cornerE(dc: number, len: number): number {
+  if (dc >= len) return 0;
+  return Math.pow(1 - Math.max(0, dc) / len, 2.2);
+}
+
+/** How much of the corner rise reaches a row at u: all of it at the eave (u0), none from `reach` up. */
+function band(u: number, u0: number, reach: number): number {
+  if (u <= u0) return 1;
+  if (u >= reach) return 0;
+  const k = (reach - u) / (reach - u0);
+  return k * k;
+}
+
+interface SlopeCtx {
+  h: number;
+  t: number;
+  sag: number;
+  up: number;
+  /** Length of eave over which the corner rise spreads, in metres. */
+  sweep: number;
+  reach: number;
+  flare: number;
+  u0: number;
+}
+
+/** One row of a slope: its height parameter u, the middle of the row in plan, and how far it runs each way. */
+interface Row {
+  u: number;
+  c: V2;
+  hl: number;
+  hr: number;
+}
+
+/**
+ * One face of a curved roof, as a grid of rows (eave first) by columns. `n` is its outward normal
+ * in plan, `tv` the direction along its rows, `tan` the slope of its corners (1 for a rectangle,
+ * tan(π/N) for an N-gon); `lift` says which ends are corners that rise. Every point's height and
+ * corner lift depend only on (u, s), so two faces meeting on a hip agree exactly and leave no gap.
+ */
+function slope(T: Tris, X: SlopeCtx, n: V2, tv: V2, tan: number, rows: Row[], cols: number, lift: [boolean, boolean], ext = 0): V[][] {
+  const grid: V[][] = [];
+  for (const r of rows) {
+    const line: V[] = [];
+    for (let j = 0; j <= cols; j++) {
+      // columns gather towards the corners, where the eave curves most
+      const s = Math.sin((((j / cols) * 2 - 1) * Math.PI) / 2);
+      const half = s < 0 ? r.hl : r.hr;
+      const along = s * half;
+      const e = (s < 0 ? lift[0] : lift[1]) ? cornerE((1 - Math.abs(s)) * half, X.sweep) * band(r.u, X.u0, X.reach) : 0;
+      const k = X.flare * e;
+      const ox = n[0] + tv[0] * s * tan;
+      const oz = n[1] + tv[1] * s * tan;
+      line.push([
+        r.c[0] + tv[0] * along + k * ox + n[0] * ext,
+        X.h * prof(r.u, X.sag) + X.t + X.up * e,
+        r.c[1] + tv[1] * along + k * oz + n[1] * ext,
+      ]);
+    }
+    grid.push(line);
+  }
+  for (let i = 0; i + 1 < grid.length; i++) {
+    for (let j = 0; j < cols; j++) T.quad(grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]);
+  }
+  return grid;
+}
+
+/** The eave board: a strip hanging `fh` below the first row of a slope grid. */
+function fascia(T: Tris, line: V[], fh: number) {
+  for (let j = 0; j + 1 < line.length; j++) {
+    const a = line[j];
+    const b = line[j + 1];
+    T.quad(a, b, [b[0], b[1] - fh, b[2]], [a[0], a[1] - fh, a[2]]);
+  }
+}
+
+/** The tip of a hip ridge carried on past the corner and up: the upswept corner horn. */
+function horned(pts: V[], horn: number): V[] {
+  if (horn <= 0 || pts.length < 2) return pts;
+  const p = pts[pts.length - 1];
+  const q = pts[pts.length - 2];
+  const dx = p[0] - q[0];
+  const dz = p[2] - q[2];
+  const l = Math.hypot(dx, dz) || 1;
+  return [...pts, [p[0] + (dx / l) * horn * 0.45, p[1] + horn, p[2] + (dz / l) * horn * 0.45]];
+}
+
+/** Ridge-end ornaments, as outlines in ridge heights: x outward from the ridge end, y up from the ridge foot. */
+const RIDGE_ENDS: Record<'curl' | 'owl' | 'dragon', V2[]> = {
+  // Jiangnan: the ridge's end sweeps up into a horn
+  curl: [[-1.1, 0], [0.3, 0], [0.75, 0.45], [1.1, 1.35], [1.15, 2.3], [0.85, 2.15], [0.55, 1.35], [0.15, 1.0], [-1.1, 1.0]],
+  // chiwei, "owl's tail" (Tang to Song): a tall fin whose tip curls back over the ridge
+  owl: [[-0.9, 0], [0.45, 0], [0.62, 1.2], [0.58, 2.4], [0.38, 3.2], [0.05, 3.6], [-0.3, 3.35], [-0.15, 2.95], [-0.45, 2.65], [-0.6, 1.9], [-0.9, 1.0]],
+  // chiwen, "dragon mouth" (Ming and Qing): a block biting the ridge with a tail curled outward
+  dragon: [[-1.0, 0], [0.5, 0], [0.5, 2.4], [0.9, 2.85], [0.6, 3.3], [0.15, 3.0], [-0.35, 3.1], [-0.8, 2.6], [-0.55, 2.1], [-1.0, 1.75], [-0.6, 1.35], [-1.0, 1.0]],
+};
+
+export type RoofForm = 'hip' | 'xieshan' | 'xuanshan' | 'yingshan' | 'pyramid';
+export type RidgeEnd = 'none' | 'curl' | 'owl' | 'dragon';
+
+/** Options shared by the curved roof and the eave skirt (see the file comment). */
+export interface CurveOpts {
+  /** How much the slope sinks below straight: 0 (Han) to about 0.5 (late Qing). */
+  sag?: number;
+  /** Rise of the eave corners in metres. 0 for Han; 0.3 to 0.5 Tang; 0.8 to 1.6 Jiangnan from the Song. */
+  upturn?: number;
+  /** How much of each eave the rise spreads over, 0.1 to 1 (default 0.6). */
+  sweep?: number;
+  /** How far up the slope the corner lift reaches, as a fraction of the rise (default 0.15; 0.4 for Tang). */
+  reach?: number;
+  /** How far the corners reach out in plan, in metres (default half the upturn). */
+  flare?: number;
+  /** Covering thickness (default 0.18). */
+  thick?: number;
+  /** Rows along each slope (default 4). */
+  segs?: number;
+  /** Colour of the ridges (default the roof colour). */
+  ridgeColor?: number;
+  /** Tiled ridges on the hips (default true, except a flush gable). */
+  hips?: boolean;
+  /** Height of the horn the hip ridges end in at each upswept corner (default 0.4 × upturn). */
+  horn?: number;
+}
+
+export interface CurvedRoofOpts extends Opts, CurveOpts {
+  /**
+   * 'hip' (wudian), 'xieshan' (hip-and-gable, the default), 'xuanshan' (gable with overhanging
+   * ends), 'yingshan' (flush gable: the ends are walls), 'pyramid' (cuanjian, see `sides`).
+   */
+  form?: RoofForm;
+  /** Direction of the main ridge (default along the longer side). */
+  ridge?: 'x' | 'z';
+  /** Eave overhang beyond the wall line, horizontally (default 1.0; Tang 2 to 3). */
+  overhang?: number;
+  /** Overhang of the roof past the gable at the ends ('xuanshan', 'xieshan'; default 0.45). */
+  verge?: number;
+  /** 'xieshan': the fraction of the rise at which the hipped skirt gives way to the gable (default 0.42). */
+  gableAt?: number;
+  /** 'hip': length of the main ridge (default: the hips all have the pitch of the long slopes). */
+  ridgeLen?: number;
+  /** Main ridge height and width (defaults 0.42 and 0.3). */
+  ridgeH?: number;
+  ridgeW?: number;
+  /** Ornaments at the ends of the main ridge (default 'curl'). */
+  ridgeEnds?: RidgeEnd;
+  /** Colour of the gable triangles of 'xieshan' and 'xuanshan', and the gable walls of 'yingshan' (default the roof colour). */
+  wall?: number;
+  /** Thickness of the 'yingshan' gable walls (default 0.36). */
+  gableT?: number;
+  /** 'pyramid': number of sides, 4 (over w × d) or 5 to 12 (regular, w across the flats). */
+  sides?: number;
+  /** 'pyramid': height of the finial (default 0.15 × w, at least 0.5; 0 for none). */
+  finial?: number;
+}
+
+export interface SkirtOpts extends Opts, CurveOpts {
+  /** Number of sides of a regular core (w across the flats); default 4: a w × d rectangle. */
+  sides?: number;
+  /** Rectangle only: build these sides and no others (default all four). Corners between two chosen sides are mitred and rise. */
+  only?: ('+z' | '-z' | '+x' | '-x')[];
+}
+
+export interface BracketOpts extends Opts {
+  /** Number of sides of a regular ring (w across the flats); default 4: a w × d rectangle. */
+  sides?: number;
+  /** Rectangle only: these sides only (default all four). */
+  only?: ('+z' | '-z' | '+x' | '-x')[];
+  /** 1 to 3 tiers of projecting arms (default 2). */
+  tiers?: number;
+  /** Width of the bearing block, which scales the whole set (default 0.3; Tang 0.5 to 0.6, Qing 0.2 to 0.25). */
+  size?: number;
+  /** Target distance between sets; each side is divided evenly, corner to corner (default 5 × size). */
+  spacing?: number;
+  /**
+   * Rectangle only: the column lines (as from `bays`) along X for the front and back, and along Z
+   * for the sides. A set then stands on every column ("column-head sets") with `perBay` more spaced
+   * evenly in each bay ("intercolumnar sets"), instead of following `spacing`.
+   */
+  xs?: number[];
+  zs?: number[];
+  /** Intercolumnar sets in each bay when `xs`/`zs` are given (default 1). */
+  perBay?: number;
+  /** How far the top tier reaches out from the line (default size × (0.5 + 0.7 × tiers)). */
+  projection?: number;
+  /** A flat plate under the sets (default true). */
+  plate?: boolean;
+  /** The outer beam the top tier carries, which the eave rests on (default true). */
+  beam?: boolean;
+  /** Diagonal sets at the corners where two chosen sides meet (default true). */
+  corners?: boolean;
+  /** Scale the band to this total height. */
+  height?: number;
+}
+
+export interface LatticeOpts extends Opts {
+  facing?: Facing;
+  /** 'grid' (square), 'diamond', 'bars' (upright bars, the Tang window), 'ice' (cracked ice). Default 'grid'. */
+  pattern?: 'grid' | 'diamond' | 'bars' | 'ice';
+  /** Openings across and up the lattice (default from the size, about 0.17 m each). */
+  cells?: [number, number];
+  /** What fills the openings: `P.paperWindow` (default), `P.shellWindow`, `P.windowDark` for a dark void, or null to see through. */
+  backing?: number | null;
+  /** 'rect' (w × h, the default) or 'circle' (w across; h is ignored). */
+  shape?: 'rect' | 'circle';
+  /** Width of the frame (default 0.07). */
+  border?: number;
+  /** Width of the lattice bars (default 0.025; 0.045 for 'bars'). */
+  bar?: number;
+  /** The fraction of the height that is solid boarding below a waist rail: about 0.35 for a door leaf (default 0). */
+  lower?: number;
+  /** Seed of the 'ice' pattern (default 1): leaves with the same seed match. */
+  seed?: number;
+}
+
+export interface MoonGateOpts extends Opts {
+  facing?: Facing;
+  /** 'round' (default), 'octagon' or 'vase'. */
+  shape?: 'round' | 'octagon' | 'vase';
+  /** Width of the opening (default 0.75 × h, at most 2.4). */
+  open?: number;
+  /** Height of the opening: 'vase' only (default 1.25 × open). */
+  openH?: number;
+  /**
+   * Height of the bottom of the opening above the ground. Below 0 the opening is cut off flat by the
+   * ground, leaving a threshold: the default, -0.06 × open for 'round' (a threshold about half the
+   * opening wide), 0 for the others.
+   */
+  sill?: number;
+  /** Colour of a stone or brick surround to the opening (none if not given). */
+  surround?: number;
+  /** Width of the surround (default 0.14). */
+  surroundW?: number;
+  /** Colour of a tiled coping along the top (none if not given). */
+  coping?: number;
+}
+
+export interface CopingOpts extends Opts {
+  /** Colour of the ridge along the top (default the coping colour). */
+  ridge?: number;
+  /** How far the cap overhangs the wall each side (default 0.12) and how high it rises (default 0.16). */
+  overhang?: number;
+  rise?: number;
+  /** Small upturned ends to the ridge (default true). */
+  curl?: boolean;
+}
+
+export interface StepGableOpts extends Opts {
+  facing?: Facing;
+  /** 'horse' (stepped "horse-head" wall, default) or 'guanyin' (the curved "Guanyin's hood"). */
+  form?: 'horse' | 'guanyin';
+  /** 'horse': number of levels, odd: 3 (default) or 5. */
+  steps?: number;
+  /** How far the wall stands above the roof behind it (default 0.75 horse, 1.1 guanyin). */
+  rise?: number;
+  /** Sag of the roof it covers, so it clears it (default 0.3). */
+  sag?: number;
+  /** Wall thickness (default 0.36). */
+  t?: number;
+  /** How far the wall runs on past the front and back walls, to close the ends of the eaves (default 0.45). */
+  extend?: number;
+  /** Colour of the tiled copings (default `P.greyTile`). */
+  coping?: number;
+}
+
+export interface TerraceOpts extends Opts {
+  /** 'plain' (a box with a paved top) or 'sumeru' (the moulded base with a waist). Default 'plain'. */
+  profile?: 'plain' | 'sumeru';
+  /** Colour of the paving on top (default `color`). */
+  top?: number;
+  /** Flights of steps down from these sides, centred (or `{ side, w, at }` with an offset along the side). */
+  stairs?: (Facing | { side: '+z' | '-z' | '+x' | '-x'; w?: number; at?: number })[];
+  /** Width of the flights (default the smaller of 3 m and 40% of the side). */
+  stairW?: number;
+  /** Colour of the steps (default `color`). */
+  stairColor?: number;
+  /** Colour of a balustrade round the edge, open at the stairs (none if not given). */
+  balustrade?: number;
+  /** Balustrade height (default 0.85). */
+  railH?: number;
+}
+
+export interface PillarOpts extends Opts {
+  /** Colour of the stone base under each column (default `P.jinshanGranite`; null for none). */
+  base?: number | null;
+  /** Height of the drum base (default 0.22). */
+  baseH?: number;
+  /** 'all' columns of the grid (default) or the 'perimeter' only. */
+  only?: 'all' | 'perimeter';
+  /** Facets of each column (default 8). */
+  segs?: number;
+}
+
+declare module './builder' {
+  interface Builder {
+    /**
+     * The Chinese roof over a w (X) × d (Z) rectangle at the wall line, rising h from `at` (the top of
+     * the columns or walls, where the eave purlin sits) to the ridge. The slopes sag (`sag`), the eaves
+     * overhang (`overhang`) and turn up at the corners (`upturn`, `sweep`, `flare`); `form` picks
+     * hip, hip-and-gable (default), overhanging gable, flush gable or pyramid. One piece for the
+     * covering, one for the ridges and ornaments (`ridgeColor`), one for the gables (`wall`).
+     * About 450 to 700 triangles with the default `segs`.
+     */
+    curvedRoof(w: number, d: number, h: number, color: number, o?: CurvedRoofOpts): this;
+    /**
+     * A pent roof projecting `depth` from the faces of a core and falling h: the eaves of each pagoda
+     * storey, the lower eave of a double-eaved hall, a veranda, a canal-side arcade. The core is a w × d
+     * rectangle (choose sides with `only`) or a regular polygon (`sides`, w across the flats). `at` is
+     * the centre of the core at the height of the skirt's eave edge; it meets the core h higher.
+     * Curves as `curvedRoof`. About 50 to 90 triangles per side.
+     */
+    eaveSkirt(w: number, d: number, depth: number, h: number, color: number, o?: SkirtOpts): this;
+    /**
+     * Bracket sets (dougong) standing on a w × d rectangle (or a ring of `sides`) of beams, each set
+     * projecting outward from the line: a bearing block, `tiers` of crossed arms stepping out, and a
+     * beam along the top for the eave. `at` is the centre at the foot of the band. Choose sides with
+     * `only`. One piece; each set costs 30 to 70 triangles. Total height: `bracketBandHeight(o)`.
+     */
+    bracketBand(w: number, d: number, color: number, o?: BracketOpts): this;
+    /**
+     * A lattice window or door leaf w × h on a wall surface (`at` is the bottom centre on the
+     * surface, `facing` the way it faces): a frame in `color`, a pattern of bars, and a backing of
+     * paper, shell, a dark void or nothing. Backings of `P.paperWindow`, `P.shellWindow` and
+     * `P.windowDark` are panes: some are lit at night. `lower` gives a door leaf its boarded lower part.
+     */
+    lattice(w: number, h: number, color: number, o?: LatticeOpts): this;
+    /**
+     * A garden wall w long, h high and t thick with a round (or octagonal, or vase-shaped) opening
+     * through it, standing on `at` and facing `facing`. `surround` frames the opening, `coping` caps
+     * the wall with tiles.
+     */
+    moonGate(w: number, h: number, t: number, color: number, o?: MoonGateOpts): this;
+    /**
+     * The fire-break gable wall of a Jiangnan house, rising above the roof it ends: stepped
+     * "horse-head" levels with a tiled coping and an upturned end on each, or the curved "Guanyin's
+     * hood". d is the depth of the house it closes (front wall to back wall), eaveH and ridgeH the
+     * heights of its eaves and ridge above `at`. The wall's face looks along `facing`.
+     */
+    stepGable(d: number, eaveH: number, ridgeH: number, color: number, o?: StepGableOpts): this;
+    /**
+     * A platform w × d, h high, standing on the ground at `at`: plain, or the moulded "Sumeru" base;
+     * flights of steps on chosen sides; a balustrade round the edge. The top is walkable.
+     */
+    terrace(w: number, d: number, h: number, color: number, o?: TerraceOpts): this;
+    /**
+     * Round timber columns of radius r and height h on drum-shaped stone bases, one at every crossing
+     * of the column lines `xs` and `zs` (see `bays`), or only round the edge. `at` is the floor
+     * level at the centre.
+     */
+    pillars(xs: number[], zs: number[], r: number, h: number, color: number, o?: PillarOpts): this;
+    /**
+     * A tiled cap along the top of a wall `len` long (along X) and `w` thick: two small slopes and a
+     * ridge with turned-up ends. `at` is the middle of the wall top.
+     */
+    coping(len: number, w: number, color: number, o?: CopingOpts): this;
+  }
+}
+
+/**
+ * Column lines for bays of the given widths, centred on 0: `bays([3.6, 4.4, 3.6])` gives
+ * [-5.8, -2.2, 2.2, 5.8]. Use them for `pillars`, and for the doors and walls between.
+ */
+export function bays(widths: number[]): number[] {
+  const total = widths.reduce((a, b) => a + b, 0);
+  const out = [-total / 2];
+  for (const w of widths) out.push(out[out.length - 1] + w);
+  return out;
+}
+
+/** The height of a bracket band built with these options (see `Builder.bracketBand`). */
+export function bracketBandHeight(o?: BracketOpts): number {
+  if (o?.height) return o.height;
+  const s = o?.size ?? 0.3;
+  const k = Math.min(3, Math.max(1, Math.round(o?.tiers ?? 2)));
+  return s * ((o?.plate ?? true ? 0.28 : 0) + 0.45 + (k - 1) * 0.5 + 0.42 + (o?.beam ?? true ? 0.4 : 0));
+}
+
+const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow });
+const SIDE_ORDER = ['+z', '+x', '-z', '-x'] as const;
+
+/** The current matrix of a builder (for decks, which are stored in the building's own frame). */
+function topMatrix(b: Builder): THREE.Matrix4 {
+  return (b as unknown as { top(): THREE.Matrix4 }).top();
+}
+
+// ------------------------------------------------------------------ curvedRoof
+
+function curvedRoof(this: Builder, w: number, d: number, h: number, color: number, o?: CurvedRoofOpts): Builder {
+  const form = o?.form ?? 'xieshan';
+  const alongZ = (o?.ridge ?? (d > w ? 'z' : 'x')) === 'z';
+  const L = alongZ ? d : w;
+  const S = alongZ ? w : d;
+  const a = L / 2;
+  const c = S / 2;
+  const ov = o?.overhang ?? 1.0;
+  const up = o?.upturn ?? 0;
+  const t = o?.thick ?? 0.18;
+  const segs = Math.max(2, Math.round(o?.segs ?? 4));
+  const rH = o?.ridgeH ?? 0.42;
+  const rW = o?.ridgeW ?? 0.3;
+  const ridgeColor = o?.ridgeColor ?? color;
+  const wallColor = o?.wall ?? color;
+  const hips = o?.hips ?? form !== 'yingshan';
+  const horn = up > 0 ? (o?.horn ?? up * 0.4) : 0;
+  const sides = form === 'pyramid' ? Math.max(4, Math.round(o?.sides ?? 4)) : 4;
+  const X: SlopeCtx = {
+    h,
+    t,
+    sag: Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
+    up,
+    sweep: Math.min(1, Math.max(0.05, o?.sweep ?? 0.6)) * (form === 'pyramid' && sides > 4 ? (w / 2 + ov) * Math.tan(Math.PI / sides) : Math.min(a, c) + ov),
+    reach: o?.reach ?? 0.15,
+    flare: o?.flare ?? up * 0.5,
+    u0: 0,
+  };
+  const fh = t * 0.9 + 0.06; // depth of the eave board
+  /** Points of a hip line for its ridge: every row at and below the wall line, every other one above. */
+  const hipDrop = 0.06 + (X.sag * h) / (segs * segs); // the ridge skips rows, so bed it deeper into the sagging slope
+  const thin = (pts: V[], us: number[]) => pts.filter((_, i) => us[i] <= 1e-6 || i === pts.length - 1 || (i - us.findIndex((u) => u > 1e-6)) % 2 === 1);
+  const roof = new Tris();
+  const ridges = new Tris();
+  const gables = new Tris();
+  const rowsU = (u0: number, top = 1) => {
+    const us = u0 < 0 ? [u0, u0 * 0.5] : [];
+    for (let i = 0; i <= segs; i++) us.push((i / segs) * top);
+    return us;
+  };
+  const yRidge = h + t; // top of the covering at the ridge
+  const sink = Math.min(0.3, rW * 0.5 * ((h * (1 + X.sag)) / c) + 0.02);
+  let ridgeEnd = 0; // half-length of the main ridge, 0 for none
+  let finial = 0;
+
+  this.group({ at: o?.at, rotY: (o?.rotY ?? 0) + (alongZ ? Math.PI / 2 : 0), rot: o?.rot }, () => {
+    if (form === 'pyramid' && sides > 4) {
+      // a regular polygon: w across the flats at the wall line
+      const N = sides;
+      const Rw = w / 2;
+      const tan = Math.tan(Math.PI / N);
+      X.u0 = -ov / Rw;
+      const us = rowsU(X.u0);
+      const cols = Math.max(2, segs - 1);
+      for (let i = 0; i < N; i++) {
+        const phi = (i / N) * Math.PI * 2;
+        const n: V2 = [Math.sin(phi), Math.cos(phi)];
+        const tv: V2 = [Math.cos(phi), -Math.sin(phi)];
+        const rows = us.map((u) => {
+          const rho = Rw * (1 - u);
+          return { u, c: [n[0] * rho, n[1] * rho] as V2, hl: rho * tan, hr: rho * tan };
+        });
+        const g = slope(roof, X, n, tv, tan, rows, cols, [true, true]);
+        fascia(roof, g[0], fh);
+        if (hips) tstrip(ridges, horned(thin(g.map((r) => r[cols]), us).reverse(), horn), rW * 0.7, rH * 0.55, hipDrop);
+      }
+      finial = o?.finial ?? Math.max(0.5, w * 0.15);
+    } else {
+      const pyramid = form === 'pyramid';
+      const gableForm = form === 'xuanshan' || form === 'yingshan';
+      X.u0 = -ov / c;
+      // the end slopes: their run e (from the end wall in to the end of the ridge)
+      const r = pyramid ? 0 : form === 'hip' && o?.ridgeLen !== undefined ? Math.min(a, o.ridgeLen / 2) : Math.max(0, a - c);
+      const e = Math.max(1e-3, a - r);
+      const verge = form === 'yingshan' ? 0 : o?.verge ?? 0.45;
+      const ug = form === 'xieshan' ? Math.min(0.85, Math.max(0.15, o?.gableAt ?? 0.42)) : 1;
+      const xg = a - ug * e; // xieshan: where the gable stands
+      const colsLong = Math.max(4, segs * 2 + 1);
+      const colsEnd = Math.max(3, segs + 1);
+
+      if (gableForm) {
+        // two slopes running the full length; the ends do not rise unless asked
+        const xe = a + verge;
+        const us = rowsU(X.u0);
+        for (const side of [1, -1]) {
+          const n: V2 = [0, side];
+          const tv: V2 = [side, 0];
+          const rows = us.map((u) => ({ u, c: [0, side * c * (1 - u)] as V2, hl: xe, hr: xe }));
+          const g = slope(roof, X, n, tv, 1, rows, colsLong, [true, true]);
+          fascia(roof, g[0], fh);
+          for (const j of form === 'yingshan' ? [] : [0, colsLong]) {
+            // the verge board, and (xuanshan) a tiled ridge down the verge
+            const line = g.map((row) => row[j]);
+            for (let i = 0; i + 1 < line.length; i++) {
+              const p0 = line[i], p1 = line[i + 1];
+              roof.quad(p0, p1, [p1[0], p1[1] - fh, p1[2]], [p0[0], p0[1] - fh, p0[2]]);
+            }
+            if (hips) {
+              const inset = Math.sign(line[0][0]) * rW * 0.4;
+              tstrip(ridges, line.slice(1).map((p) => [p[0] - inset, p[1], p[2]] as V).reverse(), rW * 0.7, rH * 0.5, 0.06);
+            }
+          }
+        }
+        ridgeEnd = xe;
+        // the ends: a gable infill under an overhanging roof, or a flush gable wall rising through it
+        const lip = form === 'yingshan' ? t + 0.08 : 0;
+        const curve: V2[] = [];
+        for (const u of rowsU(0)) curve.push([c * (1 - u), h * prof(u, X.sag) + lip]);
+        for (const u of rowsU(0).reverse().slice(1)) curve.push([-c * (1 - u), h * prof(u, X.sag) + lip]);
+        const zE = c + 0.12;
+        const prof2: V2[] = form === 'yingshan' ? [[-zE, 0], [zE, 0], [zE, lip], ...curve, [-zE, lip]] : curve;
+        const gt = form === 'yingshan' ? o?.gableT ?? 0.36 : 0.12;
+        const xo = form === 'yingshan' ? a : a - 0.06;
+        for (const side of [1, -1]) {
+          if (form === 'yingshan') tprism(gables, (u, v, ww) => [side * ww, v, u], prof2, xo - gt, xo);
+          else tflat(gables, (u, v, ww) => [side * ww, v, u], prof2, xo);
+        }
+      } else {
+        const us = rowsU(X.u0, 1).filter((u) => u < ug - 1e-6);
+        us.push(ug);
+        // the long slopes: hipped up to ug, then (xieshan) running out over the gable to the verge
+        for (const side of [1, -1]) {
+          const n: V2 = [0, side];
+          const tv: V2 = [side, 0];
+          const lower = us.map((u) => ({ u, c: [0, side * c * (1 - u)] as V2, hl: a - u * e, hr: a - u * e }));
+          const g = slope(roof, X, n, tv, 1, lower, colsLong, [true, true]);
+          fascia(roof, g[0], fh);
+          if (form === 'xieshan') {
+            const upper = [ug, ...rowsU(0).filter((u) => u > ug + 1e-6)].map((u) => ({ u, c: [0, side * c * (1 - u)] as V2, hl: xg + verge, hr: xg + verge }));
+            const gu = slope(roof, X, n, tv, 1, upper, 4, [false, false]);
+            for (const j of [0, 4]) {
+              const line = gu.map((row) => row[j]);
+              for (let i = 0; i + 1 < line.length; i++) {
+                const p0 = line[i], p1 = line[i + 1];
+                roof.quad(p0, p1, [p1[0], p1[1] - fh, p1[2]], [p0[0], p0[1] - fh, p0[2]]);
+              }
+              if (hips) {
+                const inset = Math.sign(line[0][0]) * rW * 0.45;
+                tstrip(ridges, line.map((p) => [p[0] - inset, p[1], p[2]] as V).reverse(), rW * 0.7, rH * 0.5, 0.06);
+              }
+            }
+          }
+        }
+        // the end slopes, hipped
+        for (const side of [1, -1]) {
+          const n: V2 = [side, 0];
+          const tv: V2 = [0, -side];
+          const rows = us.map((u) => ({ u, c: [side * (a - u * e), 0] as V2, hl: c * (1 - u), hr: c * (1 - u) }));
+          const g = slope(roof, X, n, tv, 1, rows, colsEnd, [true, true]);
+          fascia(roof, g[0], fh);
+          if (hips) {
+            for (const j of [0, colsEnd]) {
+              const line = thin(g.map((row) => row[j]), us).reverse();
+              if (form === 'xieshan') {
+                // carry the hip ridge out to the foot of the verge ridge, under the overhanging gable
+                const p = line[0];
+                line.unshift([side * (xg + verge - rW * 0.45), p[1], p[2]]);
+              }
+              tstrip(ridges, horned(line, horn), rW * 0.7, rH * 0.55, hipDrop);
+            }
+          }
+          if (form === 'xieshan') {
+            // the gable triangle standing on the top of the hipped end, under the long slopes
+            const zg = c * (1 - ug);
+            const yb = h * prof(ug, X.sag);
+            const pts: V2[] = [[-zg, yb], [zg, yb]];
+            const ups = rowsU(0).filter((u) => u > ug + 1e-6);
+            for (const u of ups) pts.push([c * (1 - u), h * prof(u, X.sag)]);
+            for (const u of ups.reverse().slice(1)) pts.push([-c * (1 - u), h * prof(u, X.sag)]);
+            tflat(gables, (u, v, ww) => [side * ww, v, u], pts, xg);
+          }
+        }
+        ridgeEnd = form === 'xieshan' ? xg + verge : r > 0.3 ? r : 0;
+        if (pyramid || ridgeEnd === 0) finial = o?.finial ?? (pyramid ? Math.max(0.5, Math.min(w, d) * 0.15) : 0);
+      }
+    }
+
+    // the main ridge and its end ornaments
+    if (ridgeEnd > 0) {
+      const y0 = yRidge - sink;
+      tbox(ridges, IDENT, -ridgeEnd, ridgeEnd, y0, yRidge + rH * 0.75, -rW / 2, rW / 2, true, false);
+      const ends = o?.ridgeEnds ?? 'curl';
+      if (ends !== 'none') {
+        const shape = RIDGE_ENDS[ends];
+        const k = rH * 0.75 + sink;
+        const th = ends === 'curl' ? rW / 2 : rW * 0.6;
+        for (const side of [1, -1]) {
+          tprism(ridges, (u, v, ww) => [side * (ridgeEnd + u * k), y0 + v * k, ww], shape, -th, th);
+        }
+      }
+    }
+    if (finial > 0) {
+      const fp: V2[] = [[0.26, 0], [0.12, 0.28], [0.3, 0.5], [0.06, 0.8], [0, 1]];
+      const steps = 6;
+      for (let i = 0; i + 1 < fp.length; i++) {
+        for (let j = 0; j < steps; j++) {
+          const a0 = (j / steps) * Math.PI * 2, a1 = ((j + 1) / steps) * Math.PI * 2;
+          const p = (k: number, ang: number): V => [Math.sin(ang) * fp[k][0] * finial * 0.5, yRidge - 0.1 + fp[k][1] * finial, Math.cos(ang) * fp[k][0] * finial * 0.5];
+          ridges.quad(p(i, a0), p(i, a1), p(i + 1, a1), p(i + 1, a0));
+        }
+      }
+    }
+    this.add(roof.geometry(), color, q(o));
+    if (!ridges.empty) this.add(ridges.geometry(), ridgeColor, q(o));
+    if (!gables.empty) this.add(gables.geometry(), wallColor, q(o));
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ eaveSkirt
+
+interface Side {
+  n: V2;
+  tv: V2;
+  dist: number;
+  hl: number;
+  tan: number;
+  mitreL: boolean;
+  mitreR: boolean;
+}
+
+/** The faces of a rectangular (with `only`) or regular polygonal core, in order round it. */
+function coreSides(w: number, d: number, sides: number | undefined, only: string[] | undefined): Side[] {
+  const N = Math.max(3, Math.round(sides ?? 4));
+  if (N === 4) {
+    const sel = new Set<string>(only ?? SIDE_ORDER);
+    const out: Side[] = [];
+    SIDE_ORDER.forEach((name, i) => {
+      if (!sel.has(name)) return;
+      const phi = (i * Math.PI) / 2;
+      out.push({
+        n: [Math.round(Math.sin(phi)), Math.round(Math.cos(phi))],
+        tv: [Math.round(Math.cos(phi)), -Math.round(Math.sin(phi))],
+        dist: i % 2 === 0 ? d / 2 : w / 2,
+        hl: i % 2 === 0 ? w / 2 : d / 2,
+        tan: 1,
+        mitreL: sel.has(SIDE_ORDER[(i + 3) % 4]),
+        mitreR: sel.has(SIDE_ORDER[(i + 1) % 4]),
+      });
+    });
+    return out;
+  }
+  const tan = Math.tan(Math.PI / N);
+  const out: Side[] = [];
+  for (let i = 0; i < N; i++) {
+    const phi = (i / N) * Math.PI * 2;
+    out.push({ n: [Math.sin(phi), Math.cos(phi)], tv: [Math.cos(phi), -Math.sin(phi)], dist: w / 2, hl: (w / 2) * tan, tan, mitreL: true, mitreR: true });
+  }
+  return out;
+}
+
+function eaveSkirt(this: Builder, w: number, d: number, depth: number, h: number, color: number, o?: SkirtOpts): Builder {
+  const up = o?.upturn ?? 0;
+  const segs = Math.max(2, Math.round(o?.segs ?? 4));
+  const X: SlopeCtx = {
+    h,
+    t: o?.thick ?? 0.16,
+    sag: Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
+    up,
+    sweep: 0,
+    reach: o?.reach ?? 0.4,
+    flare: o?.flare ?? up * 0.5,
+    u0: 0,
+  };
+  const horn = up > 0 ? (o?.horn ?? up * 0.4) : 0;
+  const hips = o?.hips ?? true;
+  const fh = X.t * 0.9 + 0.05;
+  const us: number[] = [];
+  for (let i = 0; i <= segs; i++) us.push(Math.pow(i / segs, 1.35));
+  const roof = new Tris();
+  const ridges = new Tris();
+  const all = coreSides(w, d, o?.sides, o?.only);
+  X.sweep = Math.min(1, Math.max(0.05, o?.sweep ?? 0.6)) * (Math.min(...all.map((s) => s.hl)) + depth);
+  this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
+    for (const s of all) {
+      const rows = us.map((u) => {
+        const off = depth * (1 - u);
+        return {
+          u,
+          c: [s.n[0] * (s.dist + off), s.n[1] * (s.dist + off)] as V2,
+          hl: s.hl + (s.mitreL ? off * s.tan : 0),
+          hr: s.hl + (s.mitreR ? off * s.tan : 0),
+        };
+      });
+      const cols = Math.max(4, Math.min(12, Math.round((s.hl * 2 + depth) / 1.2)));
+      const g = slope(roof, X, s.n, s.tv, s.tan, rows, cols, [s.mitreL, s.mitreR]);
+      fascia(roof, g[0], fh);
+      if (hips && s.mitreR) tstrip(ridges, horned(g.map((r) => r[cols]).reverse(), horn), 0.2, 0.16, 0.05);
+    }
+    this.add(roof.geometry(), color, q(o));
+    if (!ridges.empty) this.add(ridges.geometry(), o?.ridgeColor ?? color, q(o));
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ bracketBand
+
+function bracketBand(this: Builder, w: number, d: number, color: number, o?: BracketOpts): Builder {
+  const s = o?.size ?? 0.3;
+  const k = Math.min(3, Math.max(1, Math.round(o?.tiers ?? 2)));
+  const proj = o?.projection ?? s * (0.5 + 0.7 * k);
+  const spacing = o?.spacing ?? s * 5;
+  const plate = o?.plate ?? true;
+  const beam = o?.beam ?? true;
+  const corners = o?.corners ?? true;
+  const vs = o?.height ? o.height / bracketBandHeight({ ...o, height: undefined }) : 1;
+  const pH = (plate ? 0.28 * s : 0) * vs;
+  const douH = 0.45 * s * vs;
+  const tierH = 0.5 * s * vs;
+  const armH = 0.42 * s * vs;
+  const yTier = (i: number) => pH + douH + i * tierH;
+  const yTop = yTier(k - 1) + armH;
+  const beamH = 0.4 * s * vs;
+  const T = new Tris();
+
+  const cluster = (f: Frame, pj: number) => {
+    // the bearing block (its foot on the plate, its back in the wall: neither is drawn)
+    const a = f(-0.5 * s, pH, 0.5 * s), b2 = f(0.5 * s, pH, 0.5 * s), c2 = f(0.5 * s, pH + douH, 0.5 * s), d2 = f(-0.5 * s, pH + douH, 0.5 * s);
+    const e2 = f(-0.5 * s, pH, -0.5 * s), g2 = f(0.5 * s, pH, -0.5 * s), h2 = f(0.5 * s, pH + douH, -0.5 * s), k2 = f(-0.5 * s, pH + douH, -0.5 * s);
+    T.quad(a, b2, c2, d2);
+    T.quad(b2, g2, h2, c2);
+    T.quad(e2, a, d2, k2);
+    // the crosswise arms, wider tier by tier: face, top and underside only
+    for (let i = 0; i < k; i++) {
+      const hw = s * (0.85 + 0.45 * i);
+      const y0 = yTier(i), y1 = y0 + armH, z0 = -0.22 * s, z1 = 0.22 * s;
+      T.quad(f(-hw, y0, z1), f(hw, y0, z1), f(hw, y1, z1), f(-hw, y1, z1));
+      T.quad(f(-hw, y1, z1), f(hw, y1, z1), f(hw, y1, z0), f(-hw, y1, z0));
+      T.quad(f(-hw, y0, z0), f(hw, y0, z0), f(hw, y0, z1), f(-hw, y0, z1));
+    }
+    // the arms stepping out tier by tier, seen from the side
+    const pts: V2[] = [[-0.2 * s, yTier(0)]];
+    for (let i = 0; i < k; i++) {
+      const z = (pj * (i + 1)) / k;
+      pts.push([z, yTier(i)]);
+      pts.push([z, i + 1 < k ? yTier(i + 1) : yTop]);
+    }
+    pts.push([-0.2 * s, yTop]);
+    tprism(T, (u, v, ww) => f(ww, v, u), pts, -0.22 * s, 0.22 * s);
+  };
+
+  this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
+    for (const side of coreSides(w, d, o?.sides, o?.only)) {
+      const yaw = Math.atan2(side.n[0], side.n[1]);
+      const c: V = [side.n[0] * side.dist, 0, side.n[1] * side.dist];
+      const f = frame(c, yaw);
+      const len = side.hl * 2;
+      const n = Math.max(1, Math.round(len / spacing));
+      // plate and outer beam along the side, mitred into the corners that turn
+      const eL = side.mitreL ? s * 0.55 : 0;
+      const eR = side.mitreR ? s * 0.55 : 0;
+      if (plate) tbox(T, f, -side.hl - eL, side.hl + eR, 0, pH, -0.55 * s, 0.55 * s, true, true);
+      if (beam) {
+        const z0 = proj - 0.35 * s;
+        const bL = side.mitreL ? (proj - 0.35 * s) * side.tan : 0;
+        const bR = side.mitreR ? (proj + 0.0 * s) * side.tan : 0;
+        tbox(T, f, -side.hl - bL, side.hl + bR, yTop, yTop + beamH, z0, proj, true, true);
+      }
+      // where the sets stand along this side, left corner to right corner
+      let at: number[] = [];
+      const lines = side.n[0] === 0 ? o?.xs : o?.zs;
+      if (lines && lines.length > 1 && !o?.sides) {
+        const k2 = side.n[0] === 0 ? side.tv[0] : side.tv[1];
+        const ls = lines.map((v) => v * k2).sort((p, r) => p - r);
+        const per = Math.max(0, Math.round(o?.perBay ?? 1));
+        ls.forEach((v, i) => {
+          at.push(v);
+          if (i + 1 < ls.length) for (let j = 1; j <= per; j++) at.push(v + ((ls[i + 1] - v) * j) / (per + 1));
+        });
+        at = at.filter((v) => Math.abs(v) < side.hl - 0.05);
+        at = [-side.hl, ...at, side.hl];
+      } else for (let i = 0; i <= n; i++) at.push(-side.hl + (i * len) / n);
+      for (let i = 0; i < at.length; i++) {
+        const x = at[i];
+        if (i === 0 && side.mitreL) continue; // the previous side's corner set stands here
+        if (i === at.length - 1 && side.mitreR) {
+          if (!corners) continue;
+          // a corner set, projecting along the diagonal
+          const dir: V2 = [side.n[0] + side.tv[0] * side.tan, side.n[1] + side.tv[1] * side.tan];
+          const l = Math.hypot(dir[0], dir[1]);
+          cluster(frame(f(x, 0, 0), Math.atan2(dir[0], dir[1])), proj * l);
+          continue;
+        }
+        cluster(frame(f(x, 0, 0), yaw), proj);
+      }
+    }
+    this.add(T.geometry(), color, q(o));
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ lattice
+
+/** The part of the line q + t·v inside the box or circle, as a pair of points, or null. */
+function clipLine(qx: number, qy: number, vx: number, vy: number, box: [number, number, number, number] | null, circle: [number, number, number] | null): [number, number, number, number] | null {
+  let t0 = -Infinity;
+  let t1 = Infinity;
+  if (box) {
+    const [x0, x1, y0, y1] = box;
+    for (const [p, v, lo, hi] of [[qx, vx, x0, x1], [qy, vy, y0, y1]] as const) {
+      if (Math.abs(v) < 1e-9) {
+        if (p < lo || p > hi) return null;
+      } else {
+        let a = (lo - p) / v;
+        let b = (hi - p) / v;
+        if (a > b) [a, b] = [b, a];
+        t0 = Math.max(t0, a);
+        t1 = Math.min(t1, b);
+      }
+    }
+  }
+  if (circle) {
+    const [cx, cy, R] = circle;
+    const dx = qx - cx, dy = qy - cy;
+    const A = vx * vx + vy * vy;
+    const B = 2 * (dx * vx + dy * vy);
+    const C = dx * dx + dy * dy - R * R;
+    const disc = B * B - 4 * A * C;
+    if (disc <= 0) return null;
+    const sq = Math.sqrt(disc);
+    t0 = Math.max(t0, (-B - sq) / (2 * A));
+    t1 = Math.min(t1, (-B + sq) / (2 * A));
+  }
+  if (!(t1 > t0)) return null;
+  return [qx + vx * t0, qy + vy * t0, qx + vx * t1, qy + vy * t1];
+}
+
+function lattice(this: Builder, w: number, h: number, color: number, o?: LatticeOpts): Builder {
+  const pattern = o?.pattern ?? 'grid';
+  const round = o?.shape === 'circle';
+  if (round) h = w;
+  const border = o?.border ?? Math.min(0.07, w * 0.1);
+  const bw = o?.bar ?? (pattern === 'bars' ? 0.045 : 0.025);
+  const backing = o?.backing === undefined ? P.paperWindow : o.backing;
+  const lower = round ? 0 : Math.min(0.7, Math.max(0, o?.lower ?? 0));
+  const F = new Tris();
+  const B = new Tris();
+  const zF0 = -0.03, zF1 = 0.085; // frame
+  const zB0 = 0.032, zB1 = 0.068; // bars, clear in front of the backing
+  // the opening the pattern fills
+  const x0 = -w / 2 + border, x1 = w / 2 - border;
+  const y0 = lower > 0 ? lower * h + border / 2 : border;
+  const y1 = h - border;
+  const R = w / 2 - border;
+  const cy = h / 2;
+  const box: [number, number, number, number] | null = round ? null : [x0, x1, y0, y1];
+  const circ: [number, number, number] | null = round ? [0, cy, R] : null;
+  const ow = round ? 2 * R : x1 - x0;
+  const oh = round ? 2 * R : y1 - y0;
+  const cell = pattern === 'bars' ? 0.13 : pattern === 'ice' ? 0.26 : 0.17;
+  const [cols, rows] = o?.cells ?? [Math.max(2, Math.round(ow / cell)), Math.max(2, Math.round(oh / cell))];
+  const bx0 = round ? -R : x0, by0 = round ? cy - R : y0;
+
+  this.group({ at: o?.at, rotY: facingAngle(o?.facing) + (o?.rotY ?? 0), rot: o?.rot }, () => {
+    // frame
+    if (round) {
+      const N = 18;
+      for (let i = 0; i < N; i++) {
+        const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
+        const p = (r: number, a: number, z: number): V => [Math.sin(a) * r, cy + Math.cos(a) * r, z];
+        F.quad(p(R, a0, zF1), p(w / 2, a0, zF1), p(w / 2, a1, zF1), p(R, a1, zF1));
+        F.quad(p(w / 2, a0, zF0), p(w / 2, a1, zF0), p(w / 2, a1, zF1), p(w / 2, a0, zF1));
+        F.quad(p(R, a0, zF0), p(R, a1, zF0), p(R, a1, zF1), p(R, a0, zF1));
+      }
+    } else {
+      tbox(F, IDENT, -w / 2, x0, 0, h, zF0, zF1, false, true);
+      tbox(F, IDENT, x1, w / 2, 0, h, zF0, zF1, false, true);
+      tbox(F, IDENT, x0, x1, y1, h, zF0, zF1, false, false);
+      tbox(F, IDENT, x0, x1, 0, border, zF0, zF1, false, true);
+      if (lower > 0) {
+        // the boarded lower part, a waist rail over it, and a raised panel in it
+        tbox(F, IDENT, x0, x1, lower * h - border / 2, y0, zF0, zF1, false, true);
+        tbox(F, IDENT, x0, x1, border, lower * h - border / 2, zF0, 0.03, false, false);
+        const m = Math.min(0.08, (x1 - x0) * 0.15);
+        tbox(F, IDENT, x0 + m, x1 - m, border + m, lower * h - border / 2 - m, 0.02, 0.05, false, false);
+      }
+    }
+    // the pattern
+    const line = (qx: number, qy: number, vx: number, vy: number) => {
+      const seg = clipLine(qx, qy, vx, vy, box, circ);
+      if (seg) tbar(B, IDENT, seg[0], seg[1], seg[2], seg[3], bw, zB0, zB1);
+    };
+    const dx = ow / cols, dy = oh / rows;
+    if (pattern === 'grid' || pattern === 'bars') {
+      for (let i = 1; i < cols; i++) line(bx0 + i * dx, by0, 0, 1);
+      if (pattern === 'grid') for (let j = 1; j < rows; j++) line(bx0, by0 + j * dy, 1, 0);
+    } else if (pattern === 'diamond') {
+      for (let i = -rows - 1; i <= cols + 1; i++) {
+        line(bx0 + (i + 0.5) * dx, by0, dx, dy);
+        line(bx0 + (i + 0.5) * dx + rows * dx, by0, -dx, dy);
+      }
+    } else {
+      // cracked ice: a jittered net of points, each cell split by a random diagonal or none
+      const rnd = mulberry32((o?.seed ?? 1) * 4099 + 7);
+      const P2: V2[][] = [];
+      for (let i = 0; i <= cols; i++) {
+        P2.push([]);
+        for (let j = 0; j <= rows; j++) {
+          const ex = i === 0 || i === cols, ey = j === 0 || j === rows;
+          let u = (i + (ex ? 0 : (rnd() - 0.5) * 0.7)) / cols;
+          let v = (j + (ey ? 0 : (rnd() - 0.5) * 0.7)) / rows;
+          if (ex && !ey) v = (j + (rnd() - 0.5) * 0.5) / rows;
+          if (ey && !ex) u = (i + (rnd() - 0.5) * 0.5) / cols;
+          if (round) {
+            const a = u * 2 - 1, b = v * 2 - 1;
+            P2[i].push([a * Math.sqrt(1 - (b * b) / 2) * R, cy + b * Math.sqrt(1 - (a * a) / 2) * R]);
+          } else P2[i].push([x0 + u * ow, y0 + v * oh]);
+        }
+      }
+      const seg = (p: V2, r: V2) => tbar(B, IDENT, p[0], p[1], r[0], r[1], bw, zB0, zB1);
+      for (let i = 0; i <= cols; i++) {
+        for (let j = 0; j <= rows; j++) {
+          if (i < cols && j > 0 && j < rows) seg(P2[i][j], P2[i + 1][j]);
+          if (j < rows && i > 0 && i < cols) seg(P2[i][j], P2[i][j + 1]);
+          if (i < cols && j < rows) {
+            const r = rnd();
+            if (r < 0.35) seg(P2[i][j], P2[i + 1][j + 1]);
+            else if (r < 0.7) seg(P2[i + 1][j], P2[i][j + 1]);
+          }
+        }
+      }
+    }
+    this.add(F.geometry(), color, { jitter: false, mat: o?.mat });
+    if (!B.empty) this.add(B.geometry(), color, { jitter: false, mat: o?.mat });
+    if (backing !== null) {
+      const K = new Tris();
+      if (round) {
+        const N = 18;
+        for (let i = 0; i < N; i++) {
+          const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
+          K.tri([0, cy, 0.02], [Math.sin(a0) * (R + 0.02), cy + Math.cos(a0) * (R + 0.02), 0.02], [Math.sin(a1) * (R + 0.02), cy + Math.cos(a1) * (R + 0.02), 0.02]);
+        }
+      } else tbox(K, IDENT, x0 - 0.01, x1 + 0.01, y0 - 0.01, y1 + 0.01, -0.02, 0.02, true, true);
+      this.add(K.geometry(), backing, { jitter: false, mat: o?.mat, glow: o?.glow });
+    }
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ moonGate
+
+/** Keep the part of a polygon at or above y = 0. */
+function clipGround(pts: V2[]): V2[] {
+  const out: V2[] = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % pts.length];
+    if (a[1] >= 0) out.push(a[1] < 1e-4 ? [a[0], 0] : a);
+    if (a[1] >= 0 !== b[1] >= 0 && Math.abs(a[1]) > 1e-4 && Math.abs(b[1]) > 1e-4) {
+      const t = a[1] / (a[1] - b[1]);
+      out.push([a[0] + (b[0] - a[0]) * t, 0]);
+    }
+  }
+  return out;
+}
+
+/** For an anticlockwise outline standing on the ground: its edge from the left foot, over the top, to the right foot. */
+function overTop(pts: V2[]): V2[] {
+  let iL = -1, iR = -1;
+  pts.forEach((p, i) => {
+    if (p[1] > 1e-6) return;
+    if (iL < 0 || p[0] < pts[iL][0]) iL = i;
+    if (iR < 0 || p[0] > pts[iR][0]) iR = i;
+  });
+  const out: V2[] = [];
+  for (let i = iR; ; i = (i + 1) % pts.length) {
+    out.push(pts[i]);
+    if (i === iL) break;
+  }
+  return out.reverse();
+}
+
+function moonGate(this: Builder, w: number, h: number, t: number, color: number, o?: MoonGateOpts): Builder {
+  const shape = o?.shape ?? 'round';
+  const ow = o?.open ?? Math.min(2.4, h * 0.75);
+  const sill = o?.sill ?? (shape === 'round' ? -0.06 * ow : 0);
+  const sw = o?.surroundW ?? 0.14;
+  const outline = (grow: number): V2[] => {
+    const pts: V2[] = [];
+    if (shape === 'vase') {
+      const oh = o?.openH ?? ow * 1.25;
+      // half-widths up the height of the opening: foot, body, shoulder, neck, lip
+      const vp: V2[] = [[0.3, 0], [0.36, 0.08], [0.5, 0.33], [0.44, 0.56], [0.22, 0.72], [0.2, 0.8], [0.27, 0.9], [0.22, 1]];
+      const k = 1 + (2 * grow) / ow;
+      const cyv = sill + oh / 2;
+      const P1 = vp.map(([x, y]) => [x * ow * k, cyv + (y * oh - oh / 2) * k] as V2);
+      for (const p of P1) pts.push(p);
+      for (const p of [...P1].reverse()) pts.push([-p[0], p[1]]);
+      return pts;
+    }
+    const N = shape === 'octagon' ? 8 : 24;
+    const r = ow / 2 + grow;
+    const rr = shape === 'octagon' ? r / Math.cos(Math.PI / 8) : r;
+    const off = shape === 'octagon' ? Math.PI / 8 : 0;
+    for (let i = 0; i < N; i++) {
+      const a = -Math.PI / 2 + off + (i / N) * Math.PI * 2;
+      pts.push([Math.cos(a) * rr, sill + ow / 2 + Math.sin(a) * rr]);
+    }
+    return pts;
+  };
+  const raw = outline(0);
+  const grounded = Math.min(...raw.map((p) => p[1])) <= 0.01;
+  // an opening that only touches the ground at a point needs a threshold to stand in
+  const drop = grounded && clipGround(raw).filter((p) => p[1] < 1e-4).length < 2 ? 0.03 * ow : 0;
+  const shape2 = (grow: number) => outline(grow).map(([x, y]) => [x, y - drop] as V2);
+  const hole = shape2(0);
+  this.group({ at: o?.at, rotY: facingAngle(o?.facing) + (o?.rotY ?? 0), rot: o?.rot }, () => {
+    const Q = q(o);
+    if (grounded) {
+      const cut = overTop(clipGround(hole));
+      this.extrude([[-w / 2, 0], ...cut, [w / 2, 0], [w / 2, h], [-w / 2, h]], t, color, Q);
+      if (o?.surround !== undefined) {
+        const outer = overTop(clipGround(shape2(sw)));
+        this.extrude([...outer, ...[...cut].reverse()], t + 0.06, o.surround, Q);
+      }
+    } else {
+      this.extrude([[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]], t, color, { ...Q, holes: [hole] });
+      if (o?.surround !== undefined) this.extrude(shape2(sw), t + 0.06, o.surround, { ...Q, holes: [hole] });
+    }
+    if (o?.coping !== undefined) this.coping(w, t, o.coping, { at: [0, h, 0], mat: o?.mat, jitter: o?.jitter });
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ coping
+
+/** The cap's section across a wall `w` thick: a low gable over an overhang, from its eaves up. */
+function capSection(w: number, ov: number, rise: number): V2[] {
+  const W = w / 2 + ov;
+  return [[-W, -0.02], [-W, 0.05], [0, 0.05 + rise], [W, 0.05], [W, -0.02], [w / 2, -0.06], [-w / 2, -0.06]];
+}
+
+/** A small upturned tile end, as an outline: x outward from where it starts, y up. */
+const TILE_END: V2[] = [[-0.3, 0], [0.12, 0], [0.32, 0.12], [0.44, 0.36], [0.4, 0.46], [0.24, 0.3], [0.06, 0.2], [-0.3, 0.16]];
+
+function coping(this: Builder, len: number, w: number, color: number, o?: CopingOpts): Builder {
+  const ov = o?.overhang ?? 0.12;
+  const rise = o?.rise ?? 0.16;
+  const cap = new Tris();
+  const ridge = new Tris();
+  const end = 0.08;
+  this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
+    tprism(cap, (u, v, ww) => [ww, v, u], capSection(w, ov, rise), -len / 2 - end, len / 2 + end);
+    const ry = 0.05 + rise - 0.03;
+    tbox(ridge, IDENT, -len / 2 - end, len / 2 + end, ry, ry + 0.12, -0.07, 0.07, true, false);
+    if (o?.curl ?? true) {
+      for (const side of [1, -1]) tprism(ridge, (u, v, ww) => [side * (len / 2 + end + u * 0.8), ry + v * 0.8, ww], TILE_END, -0.07, 0.07);
+    }
+    this.add(cap.geometry(), color, q(o));
+    this.add(ridge.geometry(), o?.ridge ?? color, q(o));
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ stepGable
+
+function stepGable(this: Builder, d: number, eaveH: number, ridgeH: number, color: number, o?: StepGableOpts): Builder {
+  const form = o?.form ?? 'horse';
+  const t = o?.t ?? 0.36;
+  const sag = o?.sag ?? 0.3;
+  const cop = o?.coping ?? P.greyTile;
+  const hd = d / 2 + (o?.extend ?? 0.45);
+  const roofAt = (x: number) => eaveH + (ridgeH - eaveH) * prof(1 - Math.min(1, Math.abs(x) / (d / 2)), sag);
+  const caps = new Tris();
+  const ov = 0.12, capRise = 0.16;
+  const section = capSection(t, ov, capRise);
+  this.group({ at: o?.at, rotY: facingAngle(o?.facing) + (o?.rotY ?? 0), rot: o?.rot }, () => {
+    if (form === 'guanyin') {
+      const rise = o?.rise ?? 1.1;
+      const yLow = eaveH + 0.35;
+      const yTop = ridgeH + rise;
+      const N = 18;
+      const top: V2[] = [];
+      for (let i = 0; i <= N; i++) {
+        const x = hd - (i / N) * d;
+        const v = 1 - Math.abs(x) / hd;
+        const g = (1 - Math.cos(v * Math.PI)) / 2;
+        top.push([x, Math.max(yLow + (yTop - yLow) * g, roofAt(x) + 0.4)]);
+      }
+      this.extrude([[-hd, 0], [hd, 0], ...top], t, color, q(o));
+      // the coping follows the curve, set square to it
+      const W = t / 2 + ov;
+      const pts: { e: V; r: V; l: V; lo: V; ro: V }[] = top.map((p, i) => {
+        const a = top[Math.max(0, i - 1)], b = top[Math.min(N, i + 1)];
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const l = Math.hypot(dx, dy);
+        const nx = -dy / l, ny = dx / l;
+        const s = ny < 0 ? -1 : 1; // normal pointing up
+        const nX = nx * s, nY = ny * s;
+        return {
+          e: [p[0] + nX * (0.05 + capRise), p[1] + nY * (0.05 + capRise), 0],
+          l: [p[0] + nX * 0.05, p[1] + nY * 0.05, -W],
+          r: [p[0] + nX * 0.05, p[1] + nY * 0.05, W],
+          lo: [p[0] - nX * 0.02, p[1] - nY * 0.02, -W],
+          ro: [p[0] - nX * 0.02, p[1] - nY * 0.02, W],
+        };
+      });
+      for (let i = 0; i < N; i++) {
+        const A = pts[i], Bp = pts[i + 1];
+        caps.quad(A.l, Bp.l, Bp.e, A.e);
+        caps.quad(A.e, Bp.e, Bp.r, A.r);
+        caps.quad(A.lo, Bp.lo, Bp.l, A.l);
+        caps.quad(A.r, Bp.r, Bp.ro, A.ro);
+      }
+      for (const side of [1, -1]) {
+        tprism(caps, (u, v, ww) => [side * (hd - 0.1 + u * 0.7), yLow - 0.05 + v * 0.7, ww], TILE_END, -0.1, 0.1);
+      }
+    } else {
+      const m = Math.max(1, Math.round(((o?.steps ?? 3) - 1) / 2));
+      const rise = o?.rise ?? 0.75;
+      const c0 = hd * (1.2 / (m + 1.2));
+      const zs: number[] = [];
+      for (let k = 0; k <= m; k++) zs.push(k === 0 ? c0 : c0 + (k * (hd - c0)) / m);
+      const ys: number[] = zs.map((_, k) => roofAt(k === 0 ? 0 : zs[k - 1]) + rise);
+      const pts: V2[] = [[-hd, 0], [hd, 0]];
+      for (let k = m; k >= 1; k--) pts.push([zs[k], ys[k]], [zs[k - 1], ys[k]]);
+      pts.push([zs[0], ys[0]], [-zs[0], ys[0]]);
+      for (let k = 1; k <= m; k++) pts.push([-zs[k - 1], ys[k]], [-zs[k], ys[k]]);
+      this.extrude(pts, t, color, q(o));
+      // a tiled coping on each level, with a horse head at each free end
+      const W2 = t / 2 + 0.02;
+      const level = (x0: number, x1: number, y: number, heads: number[]) => {
+        tprism(caps, (u, v, ww) => [ww, y + v, u], section, x0, x1);
+        for (const side of heads) {
+          const xe = side > 0 ? x1 : x0;
+          tbox(caps, IDENT, xe - 0.16 * side - 0.12, xe - 0.16 * side + 0.12, y - 0.28, y, -t / 2 - 0.04, t / 2 + 0.04, true, true);
+          tprism(caps, (u, v, ww) => [xe + side * (u - 0.1) * 0.85, y + 0.04 + v * 0.85, ww], TILE_END, -W2, W2);
+        }
+      };
+      level(-zs[0] - ov, zs[0] + ov, ys[0], [1, -1]);
+      for (let k = 1; k <= m; k++) {
+        level(zs[k - 1], zs[k] + ov, ys[k], [1]);
+        level(-zs[k] - ov, -zs[k - 1], ys[k], [-1]);
+      }
+    }
+    this.add(caps.geometry(), cop, q(o));
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ terrace
+
+function terrace(this: Builder, w: number, d: number, h: number, color: number, o?: TerraceOpts): Builder {
+  const top = o?.top ?? color;
+  const profile = o?.profile ?? 'plain';
+  const stairColor = o?.stairColor ?? color;
+  const railH = o?.railH ?? 0.85;
+  const Q = q(o);
+  // the flights: side, width, offset along the side
+  const flights = (o?.stairs ?? []).map((s) => {
+    const side = (typeof s === 'object' ? s.side : s) as string;
+    const across = side === '+z' || side === '-z' ? w : d;
+    const sw = (typeof s === 'object' ? s.w : undefined) ?? o?.stairW ?? Math.min(3, across * 0.4);
+    return { side, sw, at: (typeof s === 'object' ? s.at : undefined) ?? 0 };
+  });
+  this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
+    const T = new Tris();
+    const slab = Math.min(0.16, h * 0.25);
+    if (profile === 'sumeru') {
+      // foot, lower moulding, the deep waist, upper moulding, top slab
+      const bands: [number, number][] = [[0.14, 0], [0.16, 0.06], [0.36, 0.16], [0.16, 0.06], [0.18, -0.03]];
+      let y = 0;
+      for (const [f, inset] of bands) {
+        const hh = f * h;
+        tbox(T, IDENT, -w / 2 + inset, w / 2 - inset, y, y + hh, -d / 2 + inset, d / 2 - inset, true, false);
+        y += hh;
+      }
+      this.add(T.geometry(), color, Q);
+    } else {
+      tbox(T, IDENT, -w / 2, w / 2, 0, h - slab, -d / 2, d / 2, true, false);
+      this.add(T.geometry(), color, Q);
+      const U = new Tris();
+      tbox(U, IDENT, -w / 2 - 0.04, w / 2 + 0.04, h - slab, h, -d / 2 - 0.04, d / 2 + 0.04, true, false);
+      this.add(U.geometry(), top, Q);
+    }
+    if (profile === 'sumeru') {
+      const U = new Tris();
+      tbox(U, IDENT, -w / 2 + 0.02, w / 2 - 0.02, h - 0.01, h + 0.005, -d / 2 + 0.02, d / 2 - 0.02, false, false);
+      this.add(U.geometry(), top, Q);
+    }
+    // flights of steps with sloping side stones
+    const steps = Math.max(1, Math.round(h / 0.15));
+    const run = steps * 0.3;
+    for (const fl of flights) {
+      const ang = facingAngle(fl.side as Facing);
+      const edge = fl.side === '+z' || fl.side === '-z' ? d / 2 : w / 2;
+      this.group({ rotY: ang }, () => {
+        this.stairs(fl.sw, h, run, steps, stairColor, { at: [fl.at, 0, edge + run / 2], ...Q });
+        const S = new Tris();
+        for (const s of [1, -1]) {
+          const x = fl.at + s * (fl.sw / 2 + 0.15);
+          tprism(S, (u, v, ww) => [ww, v, u], [[edge - 0.02, 0], [edge + run + 0.1, 0], [edge + run + 0.1, 0.12], [edge, h + 0.02], [edge - 0.02, h + 0.02]], x - 0.15, x + 0.15);
+        }
+        this.add(S.geometry(), stairColor, Q);
+      });
+    }
+    // balustrade: posts and panels, open where the stairs come up
+    if (o?.balustrade !== undefined) {
+      const R = new Tris();
+      const inset = 0.15;
+      for (const side of SIDE_ORDER) {
+        const ang = facingAngle(side);
+        const along = side === '+z' || side === '-z' ? w / 2 - inset : d / 2 - inset;
+        const edge = (side === '+z' || side === '-z' ? d / 2 : w / 2) - inset;
+        const gaps = flights.filter((f) => f.side === side).map((f) => [f.at - f.sw / 2 - 0.15, f.at + f.sw / 2 + 0.15]).sort((p, r) => p[0] - r[0]);
+        const runs: [number, number][] = [];
+        let x = -along;
+        for (const [g0, g1] of gaps) {
+          if (g0 > x + 0.3) runs.push([x, g0]);
+          x = Math.max(x, g1);
+        }
+        if (along > x + 0.3) runs.push([x, along]);
+        const f = frame([0, h, 0], ang);
+        const fe: Frame = (px, py, pz) => f(px, py, pz + edge);
+        for (const [r0, r1] of runs) {
+          const n = Math.max(1, Math.ceil((r1 - r0) / 1.7));
+          for (let i = 0; i <= n; i++) {
+            const px = r0 + ((r1 - r0) * i) / n;
+            // corner posts are shared with the next side
+            if (i === 0 && Math.abs(px + along) < 1e-6) continue;
+            tbox(R, fe, px - 0.1, px + 0.1, 0, railH + 0.14, -0.1, 0.1, true, false);
+          }
+          tbox(R, fe, r0, r1, railH - 0.1, railH, -0.07, 0.07, true, true);
+          tbox(R, fe, r0, r1, 0.08, railH * 0.62, -0.04, 0.04, true, true);
+        }
+      }
+      this.add(R.geometry(), o.balustrade, Q);
+    }
+    // the top can be walked on: decks live in the building's own frame
+    const m = topMatrix(this);
+    const p = new THREE.Vector3(0, 0, 0).applyMatrix4(m);
+    const e = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m), 'YXZ');
+    this.deck(w, d, p.y + h, { at: [p.x, 0, p.z], rotY: e.y });
+  });
+  return this;
+}
+
+// ------------------------------------------------------------------ pillars
+
+function pillars(this: Builder, xs: number[], zs: number[], r: number, h: number, color: number, o?: PillarOpts): Builder {
+  const segs = o?.segs ?? 8;
+  const base = o?.base === undefined ? P.jinshanGranite : o.base;
+  const bh = o?.baseH ?? 0.22;
+  const perim = o?.only === 'perimeter';
+  const Q = q(o);
+  this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
+    const cols = new Tris();
+    const bases = new Tris();
+    const ring = (T: Tris, x: number, z: number, y0: number, y1: number, r0: number, r1: number, cap: boolean) => {
+      for (let j = 0; j < segs; j++) {
+        const a0 = ((j + 0.5) / segs) * Math.PI * 2, a1 = ((j + 1.5) / segs) * Math.PI * 2;
+        const p = (rr: number, a: number, y: number): V => [x + Math.sin(a) * rr, y, z + Math.cos(a) * rr];
+        T.quad(p(r0, a0, y0), p(r0, a1, y0), p(r1, a1, y1), p(r1, a0, y1));
+        if (cap) T.tri([x, y1, z], p(r1, a0, y1), p(r1, a1, y1));
+      }
+    };
+    xs.forEach((x, i) =>
+      zs.forEach((z, j) => {
+        if (perim && i > 0 && i < xs.length - 1 && j > 0 && j < zs.length - 1) return;
+        if (base !== null) ring(bases, x, z, 0, bh, r * 1.5, r * 1.22, true);
+        ring(cols, x, z, base !== null ? bh - 0.02 : 0, h, r, r * 0.94, false);
+      }),
+    );
+    if (base !== null) this.add(bases.geometry(), base, Q);
+    this.add(cols.geometry(), color, Q);
+  });
+  return this;
+}
+
+Object.assign(Builder.prototype, { curvedRoof, eaveSkirt, bracketBand, lattice, moonGate, stepGable, terrace, pillars, coping });

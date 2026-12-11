@@ -113,6 +113,211 @@ For shapes the primitives do not cover, `b.extrude(points, depth, …)` (any sil
 any THREE geometry (region packages depend on `three`, so `import * as THREE from 'three'` works).
 Write local helper functions freely inside your lineage folder.
 
+## Chinese roofs and details
+
+The kit has a set of primitives for Chinese building (they live in `packages/kit/src/chinese.ts`
+and are called like the rest: `b.curvedRoof(...)`). Read the China exemplar
+`packages/region-china/src/extras/jiangnan-hall.ts` first, then the test pieces in
+`packages/region-china/src/extras/kit-demo.ts` (`roof-forms-demo`, `pagoda-demo`,
+`garden-wall-demo`), which use every option worth knowing.
+
+Build a hall in the order the carpenter did: `terrace`, `pillars`, the beams on the column tops
+(`box`), `bracketBand` on the beams, `curvedRoof` on the brackets; then the walls and the `lattice`,
+which carry nothing. `bays([3.6, 4.6, 3.6])` turns bay widths into column lines centred on 0
+(`[-5.9, -2.3, 2.3, 5.9]`); use the same lines for the columns, the brackets and the doors.
+
+### The curved roof
+
+`b.curvedRoof(w, d, h, colour, o)`. `w` × `d` is the rectangle of the **column (or wall) lines**,
+not of the eaves, and `at` is the level the slopes start from: the top of the bracket band, or of
+the walls. The roof rises `h` from there to the ridge, and the eaves reach `overhang` further out
+(and drop a little below `at`). Forms (`form`):
+
+- `'xieshan'` (default): hip-and-gable. Hipped slopes below, a gable set back from the end above
+  (`gableAt`, default 0.42 of the rise, sets where; `verge` is the overhang past the gable; `wall`
+  colours the gable). The roof of temple halls, gate towers and official halls.
+- `'hip'` (wudian): four slopes. `ridgeLen` lengthens the main ridge.
+- `'xuanshan'`: a gable whose roof overhangs the ends by `verge`. `wall` colours the gable infill.
+- `'yingshan'`: a flush gable. The ends are walls `gableT` thick that rise just through the tiles,
+  painted `wall`. The ordinary Jiangnan house; add `stepGable` walls for fire gables.
+- `'pyramid'` (cuanjian): pavilions. `sides: 4` covers w × d; `sides: 6` or `8` is a regular
+  polygon with `w` across the flats. `finial` sets the height of the knob on top (0 for none).
+
+The shape: `sag` sinks the slope below a straight line, steep at the ridge and flat at the eave
+(the "raise and fold"); `upturn` raises the eave corners by that many metres, and the whole eave
+curves up to them over `sweep` (a fraction of the shorter half-side: 1 curves the whole eave, 0.4
+only the outer part, steeply); `reach` is how far up the slope the lift is felt (fraction of the
+rise; default 0.15); `flare` pushes the corners out in plan (default half the upturn); `horn` is
+the spur the hip ridges end in at an upswept corner (default 0.4 × upturn). `thick` is the tile
+thickness, `segs` the rows per slope (default 4). Ridges: `ridgeH`, `ridgeW`, `ridgeColor`,
+`ridgeEnds` (`'curl'` Jiangnan upturned ends, `'owl'` the chiwei of Tang and Song, `'dragon'` the
+chiwen of Ming and Qing, `'none'`), and `hips: false` to leave the hip and verge ridges off.
+
+```ts
+b.curvedRoof(11.8, 9.6, 3.4, P.greyTile, {
+  at: [0, roofY, 0], form: 'xieshan', overhang: 1.3, sag: 0.42, upturn: 1.3, sweep: 0.5,
+  ridgeColor: P.greyTileLight, ridgeEnds: 'curl', wall: P.whitewash,
+});
+```
+
+Settings by period (for d of 6 to 10 m; scale `overhang` and `upturn` with the building):
+
+| | h (rise) | sag | upturn | sweep | reach | overhang | ridge ends |
+|---|---|---|---|---|---|---|---|
+| Han (tomb models) | 0.25 to 0.3 × d | 0 | 0 | | | 0.8 to 1.2 | `'none'` |
+| Tang | about 0.2 × d (Foguang Temple is about 1:4.8) | 0.15 to 0.25 | 0.3 to 0.5 | 1 | 0.4 | 2 to 3 | `'owl'` |
+| Song, Jiangnan | about 0.3 × d | 0.3 | 0.8 to 1.0 | 0.6 | 0.15 | 1.2 to 1.6 | `'owl'` or `'curl'` |
+| Ming and Qing, Jiangnan | 0.33 to 0.36 × d | 0.4 to 0.5 | 1.0 to 1.6 | 0.4 to 0.55 | 0.15 | 1.0 to 1.4 | `'curl'` (`'dragon'` on big temples) |
+| Ming and Qing house | 0.3 to 0.35 × d | 0.35 | 0 to 0.3 | | | 0.5 to 0.8 | `'none'` or `'curl'` |
+
+These are model settings that give the right look, not measurements; check the real building when
+there is one. Hip roofs (`'hip'`) are rare outside palaces and the biggest temples; ordinary houses
+have gables (rank rules: see the region brief).
+
+### Eave skirts
+
+`b.eaveSkirt(w, d, depth, h, colour, o)`: a pent roof projecting `depth` from the faces of a core
+and falling `h`, curved like the roof (same `sag`, `upturn`, `sweep`, `reach`, `flare`, `horn`,
+`thick`, `segs`, `ridgeColor`, `hips`). The core is a w × d rectangle, or a regular polygon with
+`sides` (w across the flats). `only: ['+z']` builds the front only (a veranda, a canal arcade), and
+corners between two chosen sides are mitred and rise. `at` is the centre of the core at the height
+of the skirt's **eave edge**; the skirt meets the core `h` higher. Uses: each storey of a pagoda,
+the lower eave of a double-eaved hall, a veranda round a hall.
+
+```ts
+b.eaveSkirt(wf, wf, 1.6, 1.1, P.greyTile, { at: [0, y, 0], sides: 8, sag: 0.35, upturn: 0.7 });
+```
+
+### Bracket sets
+
+`b.bracketBand(w, d, colour, o)`: dougong standing on the beams of a w × d rectangle of column lines
+(or a ring of `sides`), each set projecting outward: a bearing block, `tiers` (1 to 3) of crossed
+arms stepping out, a flat plate under them (`plate`) and a beam along the top for the eave
+(`beam`). `size` (the width of the block) scales everything; `projection` is how far the top tier
+reaches. Sets are spread evenly at about `spacing`, or, better for a hall, give the column lines
+`xs` and `zs` (from `bays`): a set then stands on every column with `perBay` more between. Corner
+sets project diagonally (`corners`). `bracketBandHeight(o)` gives the band's height, so the roof
+can sit on it; `height` forces one. `only` chooses sides.
+
+```ts
+const bracket = { size: 0.28, tiers: 2, xs, zs, perBay: 1 };
+b.bracketBand(W, D, timber, { at: [0, bandY, 0], ...bracket });
+const roofY = bandY + bracketBandHeight(bracket);
+```
+
+| | size | tiers | sets between columns | band height |
+|---|---|---|---|---|
+| Tang | 0.5 to 0.6 | 3 | 1 | 0.4 to 0.5 of the column height |
+| Song | 0.35 to 0.45 | 2 or 3 | 1 or 2 | about a third |
+| Ming and Qing | 0.2 to 0.3 | 2 | 2 to 4 (Jiangnan 1 or 2) | a small band |
+| ordinary houses | none: rank rules forbade them | | | |
+
+### Lattice, moon gates and copings
+
+`b.lattice(w, h, frameColour, o)`: a lattice window or door leaf on a wall surface, placed like
+`window` (`at` the bottom centre on the surface, `facing`). `pattern`: `'grid'`, `'diamond'`,
+`'bars'` (plain upright bars, the Tang window) or `'ice'` (cracked ice; `seed` varies it, and
+leaves with the same seed match). `cells: [across, up]` sets the density. `backing`:
+`P.paperWindow` (default), `P.shellWindow` (oyster shell), `P.windowDark` (a dark void, for a
+blind window or an open door seen into), or `null` to see through (garden "leak windows").
+`lower: 0.35` makes a door leaf with a boarded lower part; `shape: 'circle'` makes a round window
+`w` across. Paper and shell panes behave like `P.windowDark` at night: each leaf's pane is lit or
+dark as a whole, about four in ten lit. Window glass only arrives in the late nineteenth century.
+
+`b.moonGate(w, h, t, colour, o)`: a wall `w` long, `h` high, `t` thick, standing on `at`, facing
+`facing`, with an opening: `shape` `'round'` (default; cut flat by the ground to leave a threshold
+unless `sill` is given), `'octagon'` or `'vase'` (`openH` sets its height), `open` its width.
+`surround` (a colour) frames the opening in stone or brick; `coping` (a colour) caps the wall.
+
+`b.coping(len, w, colour, o)`: a tiled cap on a wall top `len` long (along X) and `w` thick, with
+turned-up ends (`curl: false` for none) and a ridge in `ridge` colour. `at` is the middle of the
+wall top.
+
+### Fire gables
+
+`b.stepGable(d, eaveH, ridgeH, colour, o)`: the gable wall of a Jiangnan house that rises above its
+roof as a fire break. `d` is the depth of the house (front wall to back wall), `eaveH` and `ridgeH`
+the heights of its eaves and ridge above `at`; the wall's face looks along `facing` (`'+x'` for the
+right-hand end). `form: 'horse'` (default) is the stepped "horse-head" wall: `steps` 3 or 5
+levels, each with a tiled coping and an upturned end; `form: 'guanyin'` is the curved "Guanyin's
+hood". `rise` is how far it stands above the roof, `t` its thickness, `coping` the tile colour,
+`extend` how far it runs past the front and back walls to close the eave ends (default 0.45).
+Give it the same `sag` as the roof.
+
+```ts
+b.curvedRoof(10, 6, 2.6, P.greyTile, { at: [0, 3.6, 0], form: 'yingshan', ridgeEnds: 'none', wall: P.whitewash });
+b.stepGable(6, 3.6, 6.2, P.whitewash, { at: [4.85, 0, 0], facing: '+x', steps: 5 });
+```
+
+### Terraces and columns
+
+`b.terrace(w, d, h, colour, o)`: a platform standing on the ground (plots are not levelled, so the
+ground stays flat around it): `profile: 'plain'` (a box with a paved top, `top` colour) or
+`'sumeru'` (the moulded base with a deep waist, for temples). `stairs` lists sides (`'+z'`) or
+`{ side, w, at }` (`at` offsets the flight to the right as seen from outside); the flights stand
+outside the w × d footprint and have sloping side stones. `balustrade` (a colour) puts a stone
+railing round the edge, open at the stairs. The top is made walkable.
+
+`b.pillars(xs, zs, r, h, colour, o)`: round timber columns at every crossing of the lines `xs` and
+`zs`, each on a stone drum (`base` colour, default `P.jinshanGranite`; `baseH`), or
+`only: 'perimeter'`. `at` is the floor level.
+
+### Palette
+
+Earth, plaster and stone: `rammedEarth`, `mudPlaster`, `whitewash`, `whitewashAged`, `greyBrick`,
+`greyBrickDark`, `taihuStone`, `jinshanGranite`, `wukangStone`, `qingLimestone`. Roofs: `greyTile`,
+`greyTileLight` (ridges), `glazeYellow`, `glazeGreen`. Timber and paint: `lacquerRed`,
+`lacquerBrown` (the dark chestnut of Jiangnan), `lacquerBlack`, `tungOilWood`, `templeYellow`,
+`templeRed`. Windows: `paperWindow`, `shellWindow`. Land: `bamboo`, `paddy`, `paddyWater`,
+`mulberry`. Twentieth century: `brickShikumenRed`, `shanghaiPlaster`, `cementRender`, `tileWhite`,
+`tileMosaic`, `glassBlue` (with `mat: 'glass'`, lit bay by bay at night), `sloganRed`,
+`steelRoofBlue`.
+
+### Triangle costs
+
+| use | triangles |
+|---|---|
+| `curvedRoof` hip-and-gable, hall 12 × 10 m, default `segs` | about 580 |
+| `curvedRoof` hip / overhanging gable / flush gable | about 550 / 480 / 420 |
+| `curvedRoof` pyramid, 4 / 6 / 8 sides | about 530 / 430 / 560 |
+| `eaveSkirt` octagon, or a rectangle all round | about 500 |
+| `eaveSkirt` one side | about 120 |
+| `bracketBand`, each set of 1 / 2 / 3 tiers | 24 / 38 / 52, plus about 20 a side |
+| `bracketBand` round a three-bay hall, one set between columns | about 1,150 |
+| `lattice` leaf 0.6 × 1.8: bars / grid / ice / diamond | 70 / 115 / 195 / 205 |
+| `lattice` door leaf with boarded lower part | about 140 |
+| `moonGate` with surround and coping | 170 to 370 |
+| `stepGable` horse-head 3 / 5 levels, Guanyin | 260 / 400 / 280 |
+| `terrace` plain with a flight / Sumeru with two flights and a balustrade | 100 / 780 |
+| `pillars`, each column with its base | 40 |
+
+The bracket band is the expensive part: a ring of sets on a hall costs as much as two roofs, and
+a pagoda with a band at every storey quickly passes 10,000. On a small building, or a building
+seen mostly from the front, set fewer sets (`perBay: 1`, or `only: ['+z']`).
+
+### Pitfalls
+
+- The roof's `w` and `d` are the column lines. The eaves reach `overhang` plus `flare` beyond
+  them, so a 12 m hall with a 1.3 m overhang and a 1.3 m upturn is over 15 m wide: check the plot.
+- The overhang drops below `at` (more with less `sag`), so it hides the top of the walls and the
+  bracket band from above; that is right, but keep windows and lattice below the beams.
+- The roof is a single surface seen from both sides: from below you see the underside of the tiles.
+  Do not add a ceiling box at eave level; it would show through the overhang.
+- Under a polygonal roof or skirt the sides are across the flats and a flat faces +Z. A matching
+  `cyl` needs `segs: N`, `rotY: Math.PI / N` and radius `(w / 2) / Math.cos(Math.PI / N)`; a square
+  box under a hexagonal roof pokes its corners through.
+- `eaveSkirt`'s `at` is its eave edge: the skirt meets the core `h` higher, so start the next
+  storey's wall a little below that.
+- A `reach` above `gableAt` on a hip-and-gable leaves a step at the foot of the gable.
+- With `stepGable`, use a `'yingshan'` roof with `ridgeEnds: 'none'` (ornaments would poke through
+  the fire wall) and set the fire wall 2 or 3 cm proud of the roof's own gable wall, or the two
+  faces flicker.
+- `lattice` stands about 8 cm proud of the surface at `at`. Leaves in an open frame need no wall
+  behind them; a backing of `null` is see-through.
+- Corners that rise need `upturn`; a gable roof's ends rise too if you give it one, which is right
+  for a slight lift on a Jiangnan house and wrong for anything big.
+- No upturned roofs on twentieth-century buildings except deliberate revival (the region brief).
+
 ## Accuracy
 
 This is a learning tool. Dates, terms and claims on the card must be right for **the region**:

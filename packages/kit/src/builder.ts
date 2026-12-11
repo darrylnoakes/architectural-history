@@ -133,8 +133,8 @@ let _materials: Record<MatKind, THREE.Material> | null = null;
 
 /** The colours that are lights in themselves, the colours of glazing, and the colours of glass walls. */
 const SELF_LIT = new Set<number>([P.windowLit, P.neonRed, P.neonBlue]);
-const PANES = new Set<number>([P.windowDark, P.glassDark]);
-const GLASS_WALLS = new Set<number>([P.glass, P.glassDark, P.glassGreen, P.windowDark]);
+const PANES = new Set<number>([P.windowDark, P.glassDark, P.paperWindow, P.shellWindow, P.glassBlue]);
+const GLASS_WALLS = new Set<number>([P.glass, P.glassDark, P.glassGreen, P.windowDark, P.glassBlue]);
 /** The share of windows with a light on at night. */
 const LIT_SHARE = 0.4;
 
