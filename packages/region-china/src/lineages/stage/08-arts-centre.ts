@@ -19,15 +19,15 @@ const PODIUM = 0.6;
 const TX = -8.0; // centre of the grand theatre
 const TZ = 4.0; // centre of its auditorium drum
 const TR = 9.0; // the drum's radius
-const TH = 15.0; // the drum's height
+const TH = 13.5; // the drum's height
 const FZ0 = -12.0; // back of the fly tower
 const FZ1 = -3.5; // the proscenium
-const FH = 21.0; // fly tower height
+const FH = 15.0; // fly tower height
 const SF = PODIUM + 1.1; // stage floor
 
 /** The roof's height at a point: high over the theatre, falling to both ends and to the front and back. */
 function roofY(x: number, z: number): number {
-  const h = 11 + 14 * Math.exp(-(((x - TX) / 11) ** 2));
+  const h = 10.5 + 11 * Math.exp(-(((x - TX) / 15) ** 2));
   const t = Math.min(1, Math.abs(z - ZC) / RZ);
   return h - (h - 7.5) * 0.5 * t * t;
 }
@@ -89,15 +89,26 @@ export const artsCentre: BuildingDef = {
     for (let i = 0; i < gpts.length - 1; i++) {
       const [x0, z0] = gpts[i];
       const [x1, z1] = gpts[i + 1];
-      const t0 = roofY(x0, z0) - 0.5;
-      const t1 = roofY(x1, z1) - 0.5;
+      const t0 = roofY(x0, z0) - 0.7;
+      const t1 = roofY(x1, z1) - 0.7;
       gt.push(x0, PODIUM, z0, x1, PODIUM, z1, x1, t1, z1, x0, PODIUM, z0, x1, t1, z1, x0, t0, z0);
     }
     addTris(b, gt, glass, { mat: 'glass', jitter: false });
     for (let i = 0; i < glassLine.length; i++) {
       const [x, z] = glassLine[i];
-      const h = roofY(x, z) - 0.4 - PODIUM;
+      const h = roofY(x, z) - 0.9 - PODIUM;
       b.box(0.18, h, 0.18, tint(P.steel, 0.1), { at: [x, PODIUM, z], jitter: false });
+    }
+    // the ground storey's glass, darker, with the lit foyer behind it by night (some panes lit after dark)
+    for (let i = 0; i < glassLine.length; i++) {
+      const [x0, z0] = glassLine[i];
+      const [x1, z1] = glassLine[(i + 1) % glassLine.length];
+      const k = 1 + 0.08 / Math.hypot((x0 + x1) / 2, (z0 + z1) / 2 - ZC);
+      const mx = ((x0 + x1) / 2) * k;
+      const mz = ZC + ((z0 + z1) / 2 - ZC) * k;
+      if (Math.abs(mx) < 6.5 && mz > 0) continue; // the doors
+      const len = Math.hypot(x1 - x0, z1 - z0);
+      b.box(len - 0.25, 3.4, 0.05, P.glassDark, { at: [mx, PODIUM, mz], rotY: Math.atan2(-(z1 - z0), x1 - x0), jitter: false });
     }
     // the glass doors in the middle of the front
     for (const x of [-4.5, -1.5, 1.5, 4.5]) b.box(2.4, 3.0, 0.12, P.glassDark, { at: [x, PODIUM, ZC + GZ + 0.1], mat: 'glass' });
@@ -126,7 +137,7 @@ export const artsCentre: BuildingDef = {
         const c = horseshoe(3.95 + r * 0.95, 3.55 + r * 0.95, FZ1 + 1.6, zc, 12);
         band(b, a, c, PODIUM + 0.3 + r * 0.32, r % 2 ? seat : tint(seat, -0.06));
       }
-      for (const [y, ai] of [[6.4, 6.2], [10.0, 6.8]] as [number, number][]) {
+      for (const [y, ai] of [[5.8, 6.2], [9.0, 6.8]] as [number, number][]) {
         const edge = horseshoe(ai, ai - 0.4, FZ1 + 2.6, zc, 12);
         const back = horseshoe(TR - 0.6, TR - 1.0, FZ1 + 2.6, zc, 12);
         band(b, edge, back, y, seat);
@@ -172,7 +183,7 @@ export const artsCentre: BuildingDef = {
 
     // ------------------------------------------------ the roof: a skin of metal over everything, lifted when selected
     if (!cutaway) {
-      const rings = 5;
+      const rings = 8;
       const top: number[] = [];
       const under: number[] = [];
       const pt = (i: number, k: number): [number, number] => {

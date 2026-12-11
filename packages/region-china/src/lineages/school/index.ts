@@ -6,6 +6,7 @@ import { greatCompletionHall } from './03-great-completion-hall';
 import { academy } from './04-academy';
 import { missionCollege } from './05-mission-college';
 import { bigRoofBlock } from './06-big-roof-block';
+import { museum } from './07-museum';
 
 const lineage: Lineage = {
   id: 'school',
@@ -20,6 +21,7 @@ const lineage: Lineage = {
     { from: 1713, def: academy },
     { from: 1903, builtUntil: 1930, def: missionCollege },
     { from: 1954, builtUntil: 1955, def: bigRoofBlock },
+    { from: 2006, def: museum },
   ],
 };
 
