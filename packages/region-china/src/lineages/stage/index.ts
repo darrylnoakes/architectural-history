@@ -7,6 +7,7 @@ import { guildTheatre } from './04-guild-theatre';
 import { newStage } from './05-new-stage';
 import { artDecoCinema } from './06-art-deco-cinema';
 import { workersClub } from './07-workers-club';
+import { artsCentre } from './08-arts-centre';
 
 const lineage: Lineage = {
   id: 'stage',
@@ -23,6 +24,8 @@ const lineage: Lineage = {
     { from: 1932, def: artDecoCinema },
     // stands alone: 40 x 36 to the north of the old town, its front (+Z) on a road
     { from: 1953, def: workersClub },
+    // stands alone: 60 x 50 by the lake in the new district, glass front and plaza to +Z (the lake side), service yard and car park at -Z
+    { from: 2007, def: artsCentre },
   ],
 };
 
