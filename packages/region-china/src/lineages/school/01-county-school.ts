@@ -23,7 +23,7 @@ export const countySchool: BuildingDef = {
   style: 'Tang',
   date: 'c. 700',
   summary:
-    'In 630 the Tang emperor Taizong ordered every prefectural and county school to put up a temple to Confucius, so that the students who learned the classics also honoured their author. ' +
+    'In 630 the Tang emperor Taizong ordered every prefectural and county school to put up a temple to Confucius, so that the students who learned the classics also honoured the sage who taught them. ' +
     'A county school was small: a walled court of rammed earth, a gate, a shrine hall with the image of Confucius and his disciples, a lecture hall behind it, and rows of rooms where the students lived. ' +
     'No Tang timber building survives in Jiangnan, so the halls are drawn from the oldest survivors in Shanxi (the halls of the Nanchan and Foguang temples, 782 and 857) and from Dunhuang wall paintings: big bracket sets, a low roof with very deep eaves, plain barred windows, red-brown timber and white plaster.',
   materials: ['rammed earth', 'China fir, painted red-brown', 'lime plaster', 'grey tiles', 'granite'],

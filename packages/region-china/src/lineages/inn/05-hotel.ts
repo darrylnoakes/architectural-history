@@ -42,7 +42,7 @@ export const hotel: BuildingDef = {
   materials: ['red brick', 'cement render', 'reinforced concrete floors', 'plate and sheet glass', 'cast iron', 'timber'],
   lookFor: [
     { label: 'Porch and balcony', note: 'A porch on paired columns where rickshaws set travellers down, with a balcony above it for the best room.', at: [0, 4.7, ZF + 2.4] },
-    { label: 'Tall glazed windows', note: 'Sash and casement windows of glass, which had replaced paper and shell in the towns by the 1920s.', at: [-6.4, 7.0, ZF + 0.15] },
+    { label: 'Tall glazed windows', note: 'Sash and casement windows of glass, which were replacing paper and shell in the towns by the 1920s.', at: [-6.4, 7.0, ZF + 0.15] },
     { label: 'Roof garden', note: 'A flat roof behind a balustrade, with a pergola, potted plants and tables, for summer evenings above the town.', at: [4.0, TOP + 2.4, 3.0] },
     { label: 'Name-board', note: 'The hotel’s name in large characters on the pediment and down the corner; here they are abstract strokes.', at: [X0 + 0.5, 8.0, ZF + 0.3] },
     { label: 'Rickshaws', note: 'The rickshaw, brought from Japan by way of Shanghai in the 1870s, carried travellers from the station.', at: [-3.8, 1.2, ZF + 2.6] },

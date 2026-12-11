@@ -32,16 +32,16 @@ export const artDecoCinema: BuildingDef = {
   summary:
     'In the early 1930s Shanghai was the film capital of Asia, with its own studios and stars and dozens of picture houses showing Hollywood and Chinese films. The newest of them were Art Deco: a front of dark brick with a stepped tower over the entrance, vertical fins and bands of stone running up it, the name in Latin capitals for the foreign settlements and in brushed characters for everyone else, and neon at night. ' +
     'Behind the front is a plain box: the auditorium needs no windows, only a raked floor, a balcony and a screen. ' +
-    'From 1966, in the Cultural Revolution, only a handful of approved films and filmed model operas were shown, and red boards with slogans went up across the front. Select it to see in: the roof lifts off.',
+    'From 1966, in the Cultural Revolution, only a handful of approved films were shown, later with filmed model operas among them, and red boards with slogans went up across the front. Select it to see in: the roof lifts off.',
   materials: ['dark brown brick', 'artificial stone bands', 'steel windows', 'neon tubing', 'reinforced concrete', 'rendered brick auditorium'],
   modelledOn:
     'The Cathay Theatre on Huaihai Road, Shanghai (C. H. Gonda, opened on 1 January 1932), a dark brick cinema with a stepped sign tower and vertical lines. ' +
-    'The name here is generic (many Shanghai cinemas had English names such as Grand, Capitol and Cathay); the plan and the auditorium are generic too.',
+    'The sign here says only CINEMA (many Shanghai cinemas had English names, such as Grand, Capitol and Cathay); the plan and the auditorium are generic too.',
   influences: ['art-deco', 'treaty-ports'],
   revisions: [
     {
       year: 1966,
-      note: 'From 1966, in the Cultural Revolution, cinemas showed only approved films: a few Chinese features, newsreels and filmed versions of the model operas. The Latin name and the film posters came down, and red boards with slogans in white and yellow went up across the front.',
+      note: 'From 1966, in the Cultural Revolution, cinemas showed only approved films: a few Chinese features, newsreels and, from about 1970, filmed versions of the model operas. The Latin name and the film posters came down, and red boards with slogans in white and yellow went up across the front.',
     },
   ],
   lookFor: [
@@ -198,7 +198,7 @@ export const artDecoCinema: BuildingDef = {
 
 /** The name in neon capitals down the tower, the Chinese name in strokes on the canopy, and the film posters. */
 function names(b: Builder, brick: number): void {
-  letters(b, 'GRAND', 1.15, P.neonRed, { at: [0, CANOPY + 1.5, TZ + 0.22], vertical: true, depth: 0.14 });
+  letters(b, 'CINEMA', 0.96, P.neonRed, { at: [0, CANOPY + 1.5, TZ + 0.22], vertical: true, depth: 0.14 });
   strokes(b, [0, CANOPY - 0.08, ZF + 2.94], '+z', 4, 0.6, P.neonRed, { glow: true });
   const colours = [P.glassBlue, P.templeYellow, tint(P.lacquerRed, 0.1), P.glazeGreen];
   b.sym((s) => {

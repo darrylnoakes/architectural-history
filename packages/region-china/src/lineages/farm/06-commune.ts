@@ -65,7 +65,7 @@ export const commune: BuildingDef = {
   summary:
     'In the autumn of 1958 the collective farms of the whole country were merged into people’s communes. Each was divided into production brigades of a village or two, and the brigade into production teams; the land, the buffalo and the tools were held in common and work was paid in work points. ' +
     'This is a brigade’s centre in the canal country of southern Jiangsu: a plain office of whitewashed brick with a loudspeaker on a pole, the collective granary with a slogan painted along its wall, a threshing floor where the teams thresh and dry the grain, and an electric pumping station on the canal feeding a concrete channel out to the fields. ' +
-    'The old ancestral hall of the village has become the public canteen, where everyone ate free from 1958 until the famine years forced the canteens to close in 1961.',
+    'The old ancestral hall of the village has become the public canteen, where at first everyone ate free, from 1958 until the famine years forced the canteens to close in 1961.',
   materials: ['brick, whitewashed', 'grey clay tiles', 'concrete', 'China fir', 'glass in timber frames'],
   modelledOn:
     'No particular brigade. The layout follows the brigade headquarters, granaries, threshing floors and electric drainage and irrigation stations described in county and village histories of the Wuxi and Suzhou countryside; the canteen in an ancestral hall follows the common practice of the time.',

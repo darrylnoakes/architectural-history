@@ -166,7 +166,9 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
   if (o.terrace !== false && base > 0) {
     b.terrace(W + pad * 2, D + pad * 2, base, stone, { stairs: [{ side: '+z', w: Math.min(3.2, o.xw[(o.xw.length - 1) / 2] + 0.4) }], top: tint(stone, 0.04), ...(o.terrace ?? {}) });
   }
-  b.pillars(xs, zs, r, o.colH, o.timber, { at: [0, base, 0], only: 'perimeter', base: stone, segs: 5 });
+  // the columns of the back and sides stand inside the plastered walls: build only the free ones
+  if (o.wall === null) b.pillars(xs, zs, r, o.colH, o.timber, { at: [0, base, 0], only: 'perimeter', base: stone, segs: 5 });
+  else b.pillars(xs, [front], r, o.colH, o.timber, { at: [0, base, 0], base: stone, segs: 5 });
   if (o.porch) b.pillars(xs.slice(1, -1), [doorZ], r, o.colH, o.timber, { at: [0, base, 0], base: stone, segs: 5 });
 
   const beamH = 0.32;
@@ -607,11 +609,25 @@ export function dachengHall(b: Builder, x: number, z: number): number {
       profile: 'sumeru',
       top: tint(P.jinshanGranite, 0.02),
       stairs: [{ side: '+z', w: 3.0 }],
-      balustrade: rail,
-      railH: 0.8,
     });
+    // its balustrade, cheap: solid stone panels between posts on the front and sides
+    {
+      const ty = base - 0.15;
+      const z0 = (D + 3.2) / 2;
+      const z1 = z0 + yd;
+      const q = { jitter: false };
+      b.sym((s) => {
+        b.box(0.14, 0.6, yd - 0.2, rail, { at: [s * 5.93, ty, (z0 + z1) / 2], ...q });
+        b.box(0.18, 0.08, yd - 0.1, rail, { at: [s * 5.93, ty + 0.6, (z0 + z1) / 2], ...q });
+        const fl = 6.0 - 1.6;
+        b.box(fl, 0.6, 0.14, rail, { at: [s * (1.6 + fl / 2), ty, z1 - 0.07], ...q });
+        b.box(fl + 0.1, 0.08, 0.18, rail, { at: [s * (1.6 + fl / 2), ty + 0.6, z1 - 0.07], ...q });
+        for (const [px, pz] of [[5.93, z1 - 0.07], [1.6, z1 - 0.07], [3.8, z1 - 0.07], [5.93, z0 + 0.1]]) b.box(0.2, 0.82, 0.2, rail, { at: [s * px, ty, pz], ...q });
+      });
+    }
     // columns: the outer ring short, the inner frame tall
-    b.pillars(xs, zs, 0.2, outerH, timber, { at: [0, base, 0], only: 'perimeter', segs: 5 });
+    // (the columns of the back and sides stand inside the red walls: only the front row is built)
+    b.pillars(xs, [zs[zs.length - 1]], 0.2, outerH, timber, { at: [0, base, 0], segs: 5 });
     const ix = xs.slice(1, -1);
     const iz = zs.slice(1, -1);
     // (the inner columns stand inside the walls and under the clerestory, unseen)
@@ -641,7 +657,7 @@ export function dachengHall(b: Builder, x: number, z: number): number {
         }
         const n = i === 3 ? 4 : 2;
         for (const lx of spread(n, x0 + 0.11, x1 - 0.11)) {
-          if (i === 3) b.lattice(bw / n - 0.04, 2.7, timber, { at: [lx, base, fz], facing: '+z', pattern: 'grid', lower: 0.36, backing: P.paperWindow, cells: [2, 5] });
+          if (i === 3) b.lattice(bw / n - 0.04, 2.7, timber, { at: [lx, base, fz], facing: '+z', pattern: 'grid', lower: 0.36, backing: P.paperWindow, cells: [2, 3] });
           else doorLeaf(b, bw / n - 0.04, 2.7, timber, [lx, base, fz]);
         }
         b.box(bw, wh - 2.7, 0.14, tint(timber, 0.05), { at: [cx, base + 2.7, fz] });
@@ -650,12 +666,14 @@ export function dachengHall(b: Builder, x: number, z: number): number {
     // the lower eave: brackets on the outer ring, then the skirt round the inner frame
     const lower: BracketOpts = { size: 0.24, tiers: 2, xs, zs: [zs[0], zs[zs.length - 1]], perBay: 1 };
     b.bracketBand(W, D, timber, { at: [0, base + outerH, 0], ...lower, only: ['+z'] });
-    b.bracketBand(W, D, timber, { at: [0, base + outerH, 0], ...lower, perBay: 0, tiers: 1, height: bracketBandHeight(lower), only: ['-z', '+x', '-x'] });
+    b.bracketBand(W, D, timber, { at: [0, base + outerH, 0], ...lower, perBay: 0, tiers: 1, height: bracketBandHeight(lower), only: ['+x', '-x'] });
     const ly = base + outerH + bracketBandHeight(lower);
+    // the back, never seen from the court: a plain timber plate where the brackets would be
+    b.box(W + 0.3, ly - (base + outerH), 0.5, tint(timber, -0.05), { at: [0, base + outerH, zs[0] - 0.1] });
     const IW = ix[ix.length - 1] - ix[0];
     const ID = iz[iz.length - 1] - iz[0];
     const skirtDepth = (W - IW) / 2 + 1.25;
-    b.eaveSkirt(IW, ID, skirtDepth, 1.5, P.greyTile, { at: [0, ly - 0.15, 0], sag: 0.35, upturn: 0.9, sweep: 0.5, ridgeColor: P.greyTileLight, segs: 3 });
+    b.eaveSkirt(IW, ID, skirtDepth, 1.5, P.greyTile, { at: [0, ly - 0.15, 0], sag: 0.35, upturn: 0.9, sweep: 0.5, ridgeColor: P.greyTileLight, segs: 2 });
     // the clerestory wall of the inner frame between the eaves, red, with a board for the name
     const cy = ly + 1.35 - 0.15;
     const ch = base + innerH - cy;
@@ -664,7 +682,8 @@ export function dachengHall(b: Builder, x: number, z: number): number {
     for (const sx of [-0.7, 0, 0.7]) b.box(0.16, 0.6, 0.05, P.gold, { at: [sx, cy + 0.4, ID / 2 + 0.12], jitter: false });
     // the upper eave: a band on the inner frame and the hip roof (wudian)
     const upper: BracketOpts = { size: 0.24, tiers: 2, xs: ix, zs: [iz[0], iz[iz.length - 1]], perBay: 0 };
-    b.bracketBand(IW, ID, timber, { at: [0, base + innerH, 0], ...upper });
+    b.bracketBand(IW, ID, timber, { at: [0, base + innerH, 0], ...upper, only: ['+z', '+x', '-x'] });
+    b.box(IW + 0.3, bracketBandHeight(upper), 0.5, tint(timber, -0.05), { at: [0, base + innerH, iz[0] - 0.1] });
     const ry = base + innerH + bracketBandHeight(upper) + 0.25;
     ridge = ry + 3.3;
     b.curvedRoof(IW, ID, 3.3, P.greyTile, {

@@ -59,14 +59,14 @@ export const rebuiltStation: BuildingDef = {
     'Nothing is left of the station of 1906.',
   materials: ['brick, cement-rendered', 'reinforced concrete', 'steel windows', 'terrazzo', 'asphalt'],
   modelledOn:
-    'Generic: the rebuilt stations of the main lines of the 1960s and 1970s. Suzhou’s own station was rebuilt a little later, from 1979, and opened in 1982',
+    'Generic: the rebuilt stations of the main lines of the 1960s and 1970s. Suzhou’s own station was rebuilt from 1976 and opened in 1982',
   influences: ['soviet-model'],
   lookFor: [
     { label: 'Clock tower', note: 'The tower in the middle of a strictly symmetrical front, with a clock on each face and a red star on top.', at: [0, TH - 2.6, BZ1 + 0.9] },
     { label: 'Slogan boards', note: 'Big boards of red with pale characters stood along the roofs of public buildings (here abstract strokes stand for the writing).', at: [-11.0, TOP + 1.0, BZ1 - 0.6] },
     { label: 'Bicycles', note: 'Rows of bicycles in the forecourt: in the 1970s almost everyone came to the station by bicycle, on foot or by bus.', at: [-12.0, 1.0, 8.3] },
     { label: 'Platform canopy', note: 'A long slab of reinforced concrete on a single row of columns: no iron, no timber.', at: [6.0, 4.0, BZ0 - 2.0] },
-    { label: 'Diesel engine', note: 'A Dongfeng diesel, built in China from 1969 (here in general terms), hauling green carriages with yellow lines.', at: [-15.0, 3.6, RAIL.tracks[0]] },
+    { label: 'Diesel engine', note: 'A Dongfeng 4 diesel, built in China from 1969 (here in general terms), hauling green carriages with yellow lines.', at: [-15.0, 3.6, RAIL.tracks[0]] },
   ],
   build(b) {
     const render = b.pick([mix(P.cementRender, P.cream, 0.35), mix(P.cementRender, P.concreteWhite, 0.3)]);

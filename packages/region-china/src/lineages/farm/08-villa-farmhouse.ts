@@ -70,7 +70,7 @@ export const villaFarmhouse: BuildingDef = {
   summary:
     'In the 1990s the villages of southern Jiangsu grew rich on their township and village factories, and families who had built two storeys in the 1980s built again, higher and grander, often with the money of sons in the factories. ' +
     'The "villa" (bieshu) is three storeys of brick and concrete faced in white ceramic tile, with windows of blue mirror glass in aluminium, Roman columns at the door carrying balconies, and a hipped roof of glazed tile crowned with a polished steel ball. ' +
-    'It stands in a walled yard behind a steel gate guarded by a pair of stone lions. Many such houses were pulled down about 2008, when the land was taken for development zones and the families moved into flats.',
+    'It stands in a walled yard behind a steel gate guarded by a pair of stone lions. From the 2000s many such houses were pulled down when the land was taken for development zones and the families moved into flats.',
   materials: ['brick and reinforced concrete', 'white ceramic tile', 'blue reflective glass', 'aluminium window frames', 'blue glazed roof tiles', 'stainless steel'],
   modelledOn:
     'No particular house. The type is the third generation of rural housing in the Wuxi, Suzhou and Changzhou countryside, built from the late 1980s to the early 2000s.',

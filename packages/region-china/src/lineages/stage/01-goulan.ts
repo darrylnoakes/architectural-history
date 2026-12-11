@@ -36,7 +36,7 @@ export const goulan: BuildingDef = {
   lookFor: [
     {
       label: 'Railed stage',
-      note: 'The stage stands about a metre and a half high, fenced along its edge by the low railing (goulan) that gave the whole booth its name.',
+      note: 'The stage stands raised above the crowd, fenced along its edge by the low railing (goulan) that gave the whole booth its name.',
       at: [-3.6, SH + 0.6, SZF + 0.2],
     },
     {
@@ -46,7 +46,7 @@ export const goulan: BuildingDef = {
     },
     {
       label: 'Stands',
-      note: 'Benches rising in tiers along both sides and across the back; the audience paid at the door, sat or stood, and was asked for more money during the show.',
+      note: 'Benches rising in tiers along both sides and across the back; the audience paid at the door and sat or stood.',
       at: [-HX + 1.6, 1.5, 4],
     },
     {

@@ -24,7 +24,7 @@ export const wineShop: BuildingDef = {
     'A wine shop (jiusi) on a street that runs down to the water, selling rice wine brewed on the premises and drawn from big pottery jars. Its sign is a long cloth flag on a pole, high enough to be seen over the roofs: Du Mu (803 to 852) put the scene into one line of his poem on spring in Jiangnan, “wine flags in the wind by the water villages and the hill walls”. ' +
     'The building is a commoner’s: three bays, no bracket sets, red-brown posts and white plaster, windows of plain upright bars, and a low tiled roof with deep eaves just beginning to lift at the corners. The front stands open, with the counter (lu) of earth and the wine jars set into it facing the street. ' +
     'Nothing of the kind survives; the model is generic, after Tang poems and stories and the buildings in Tang paintings and the Dunhuang murals.',
-  materials: ['timber posts, painted red-brown', 'lime plaster on earth and wattle', 'grey clay tiles', 'pottery wine jars', 'cotton and hemp cloth'],
+  materials: ['timber posts, painted red-brown', 'lime plaster on earth and wattle', 'grey clay tiles', 'pottery wine jars', 'hemp cloth'],
   lookFor: [
     { label: 'Wine flag (jiuqi)', note: 'A long blue-and-white cloth on a tall pole: the sign of a wine shop for two thousand years, seen from far off across the water and the fields.', at: [-6.1, 7.2, 10.0] },
     { label: 'Wine counter (lu)', note: 'A raised counter of earth with the wine jars sunk into it, open to the street; serving at the lu was the wine-seller’s trade.', at: [4.0, 1.4, ZF - 0.2] },

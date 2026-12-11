@@ -170,7 +170,7 @@ export const launchWharf: BuildingDef = {
   influences: ['treaty-ports'],
   lookFor: [
     { label: 'Customs house', note: 'Grey brick in a Western manner, with quoins, a cornice and a porch on columns: the look that came to the canal towns from Shanghai.', at: [CX - 4.5, EAVE + 1.0, CZ + CD / 2 + 0.4] },
-    { label: 'Sash windows', note: 'Tall windows of glass panes in sliding frames under shallow arches: window glass reaches the town with the treaty ports.', at: [CX + 3.0, PLINTH + STOREY + 1.8, CZ + CD / 2 + 0.2] },
+    { label: 'Sash windows', note: 'Tall windows of glass panes in sliding frames under shallow arches: window glass becomes common in the town with the treaty ports.', at: [CX + 3.0, PLINTH + STOREY + 1.8, CZ + CD / 2 + 0.2] },
     { label: 'Steam launch', note: 'A small steamer with a tall funnel that towed strings of boats; the passengers rode in the boats behind.', at: [3.2, 2.2, -10.85] },
     { label: 'Pontoon and gangway', note: 'A timber landing stage that rises and falls with the water, reached from the quay by a hinged gangway.', at: [PX - 3.0, 0.3, PZ + 1.2] },
     { label: 'Godown', note: 'A warehouse (the treaty-port word for one) with sliding doors on the street and on the quay, for silk and cotton bales.', at: [GX + 4.0, 3.0, GZ + GD / 2 + 0.2] },

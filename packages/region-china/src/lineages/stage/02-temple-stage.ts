@@ -37,8 +37,8 @@ export const templeStage: BuildingDef = {
   date: 'c. 1300',
   summary:
     'Under the Yuan, plays with sung arias (zaju) became the great popular art, and temples built permanent stages for the festivals of their gods. The stage stands at the south end of the court with its back to the street and its open front facing the god\'s hall, so that the god in the hall is the guest of honour and the villagers stand in the court between. ' +
-    'It is a square pavilion on a stone base about head high: four corner columns carry a great lintel, a ring of big bracket sets and a broad hip-and-gable roof. The back is walled, and a curtain hung across the rear divides the stage from the dressing space behind. ' +
-    'Yuan stages survive only in southern Shanxi, far to the north; Jiangnan temples had stages too, but none older than the Qing still stands.',
+    'It is a square pavilion on a high stone base: four corner columns carry a great lintel, a ring of big bracket sets and a broad hip-and-gable roof. The back is walled, and a curtain hung across the rear divides the stage from the dressing space behind. ' +
+    'Yuan stages survive only in southern Shanxi, far to the north; Jiangnan temples had stages too, but few if any older than the Qing still stand.',
   materials: ['timber frame', 'stone base', 'lime-plastered brick walls', 'grey clay tiles', 'a painted cloth curtain'],
   modelledOn:
     'Generic. The stage follows the Yuan stages of southern Shanxi, above all that of the Niuwang (Ox King) Temple at Weicun near Linfen, built in 1283 and recorded as repaired in 1321; the troupe\'s curtain with its painted valance is taken from the mural of a theatre company dated 1324 in the Guangsheng Temple, Hongtong, Shanxi. None of this is Jiangnan.',

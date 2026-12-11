@@ -57,7 +57,7 @@ export const guesthouse: BuildingDef = {
   style: 'Early People’s Republic',
   date: 'c. 1956',
   summary:
-    'After 1949 the old hotels were taken over, and every city of any standing set up a guesthouse for officials on business and for foreign delegations, usually in a walled garden away from the street; in Suzhou, by the hotel’s own account, the Nanyuan guesthouse opened in 1952 in the gardens of three former private villas. ' +
+    'After 1949 the old hotels were taken over, and every city of any standing set up a guesthouse for officials on business and for foreign delegations, usually in a walled garden away from the street; in Suzhou the Nanyuan guesthouse was set up in 1952 in the gardens of former private villas. ' +
     'This one is a pair of two-storey blocks of grey brick with two-storey verandas, plain hipped roofs of grey tile and painted casement windows, set round a lawn with pines and a straight drive to the porch, where a black car waits. ' +
     'Grand roofs with upturned eaves had been built in the early 1950s and condemned as waste in 1955; a guesthouse built after that kept to a plain roof. Admission was by introduction letter, and the gatekeeper kept the register. Generic.',
   materials: ['grey brick', 'grey tiles', 'reinforced concrete floors and verandas', 'cement render', 'painted timber windows'],

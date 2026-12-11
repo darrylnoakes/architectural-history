@@ -59,7 +59,7 @@ export const resettledFarm: BuildingDef = {
   style: 'Late Qing, after the Taiping war',
   date: 'c. 1866',
   summary:
-    'The Taiping war of 1860 to 1864 burnt the farmhouses round the town and killed or drove off most of the people of the countryside. After it the land was resettled by migrants from elsewhere, many of them from Henan and Hubei and from poorer parts of Zhejiang, who took up abandoned fields on easy terms. ' +
+    'The Taiping war, fought here from 1860 to 1864, burnt the farmhouses round the town and killed or drove off most of the people of the countryside. After it the land was resettled by migrants from elsewhere, among them people from Henan and Hubei, from northern Jiangsu and from poorer parts of Zhejiang, who took up abandoned fields on easy terms. ' +
     'This family lives in a hut of bamboo and reed thatched to the ground, beside the burnt shell of the old house, with one field back in rice, the mulberries on the dykes cut down to stumps or growing wild, the pond silting up and the rest gone to scrub. The buffalo is borrowed from a neighbour. ' +
     'The ruin is left standing, because its walls will be useful.',
   materials: ['bamboo frame', 'reed mats', 'rice-straw thatch', 'burnt and reused brick'],

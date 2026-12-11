@@ -39,7 +39,7 @@ export const templeAndSchool: BuildingDef = {
   date: '1035, rebuilt from the 1140s',
   summary:
     'In 1035 Fan Zhongyan, then prefect of Suzhou, gave the land he had bought for his own house to found a prefectural school, and set the temple of Confucius and the school side by side in one compound, the temple to the east and the school to the west. ' +
-    'Other prefectures copied the "temple-school" (miaoxue), and it became the plan of government schools across China. ' +
+    'Temple and school had shared one compound since the Tang; the Suzhou plan, with the two side by side, was copied by other prefectures and became a common plan for government schools. ' +
     'The Jin army burnt this one with the rest of the city in 1130; it was rebuilt from the 1140s, and the rebuilt school is drawn on the Pingjiang map engraved in 1229. ' +
     'The halls follow the Song building manual (Yingzao Fashi, 1103) and the few Song halls that survive in the south: slenderer than the Tang, with steeper roofs, corners swept up hard, lattice doors and smaller bracket sets.',
   materials: ['China fir, lacquered red', 'lime-plastered brick', 'grey tiles', 'granite', 'Lake Tai limestone'],

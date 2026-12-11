@@ -32,7 +32,7 @@ export const workersClub: BuildingDef = {
   style: 'Early People’s Republic (Soviet-influenced classical)',
   date: '1953',
   summary:
-    'In the 1950s the trade unions built a workers’ club or cultural palace in every industrial town, on the Soviet model: a place for meetings, lectures, film shows, amateur opera and spoken drama, with a library, reading rooms, classrooms and rooms for chess and table tennis. ' +
+    'In the 1950s the trade unions built workers’ clubs and cultural palaces in the industrial towns, on the Soviet model: a place for meetings, lectures, film shows, amateur opera and spoken drama, with a library, reading rooms, classrooms and rooms for chess and table tennis. ' +
     'It is a symmetrical brick building with a portico of square columns on a podium, a red star over the entrance and a flagpole, reading rooms in the wings, and an auditorium with a proper stage behind, where the unions held rallies by day and shows by night. Select it to see in: the roof lifts off.',
   materials: ['red brick', 'cement render', 'reinforced concrete columns', 'grey tiled roofs', 'timber floors and seats'],
   modelledOn:

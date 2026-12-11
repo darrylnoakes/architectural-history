@@ -28,7 +28,7 @@ export const pileFarm: BuildingDef = {
   date: 'c. 600 BC',
   summary:
     'A rice-growing family of the kingdom of Wu: a house raised on piles out of the wet ground (ganlan, "dry rail"), a granary on four posts, and small paddies flooded from the creek and divided by low banks of earth. ' +
-    'The house is one room of mud-plastered bamboo and reed under a steep thatch; the granary stands clear of the ground with a disc on each post to stop rats climbing. The water buffalo pulls and treads the fields, and the dugout is the cart of a country of creeks. ' +
+    'The house is one room of mud-plastered bamboo and reed under a steep thatch; the granary stands clear of the ground with a disc on each post to stop rats climbing. The water buffalo treads the fields, and the dugout is the cart of a country of creeks. ' +
     'Nothing of such a farm stands: it is pieced together from the waterlogged posts, joints and stored rice excavated at Hemudu and later sites of the lower Yangtze, and from rice paddies of the Neolithic found round Lake Tai.',
   materials: ['round timber piles and posts', 'split bamboo and reed mats, plastered with mud', 'rice-straw thatch', 'earth banks', 'a dugout of one log'],
   modelledOn:
@@ -39,7 +39,7 @@ export const pileFarm: BuildingDef = {
     { label: 'Granary with rat guards', note: 'The rice is kept on a raised floor; a flat disc on each post stops rats and mice climbing up to it.', at: [GX + 1.0, GH - 0.25, GZ + 0.85] },
     { label: 'Paddy fields', note: 'Small fields kept flooded for the young rice and drained for the harvest, each ringed by a low bank of earth that holds the water and serves as a path.', at: [-4.1, 0.4, -2.2] },
     { label: 'Dugout', note: 'A canoe hollowed out of one log: in a country of creeks and lakes the boat, not the cart, carries the harvest.', at: [-6, CREEK.water + 0.4, -12.2] },
-    { label: 'Water buffalo', note: 'Already the beast of the rice country: it tramples and later pulls the plough through the mud of the paddies, and cools itself in the creek.', at: [10.2, -0.3, -12.5] },
+    { label: 'Water buffalo', note: 'Becoming the beast of the rice country, though when the domestic buffalo reached the lower Yangtze is uncertain: it tramples and later pulls the plough through the mud of the paddies, and cools itself in the creek.', at: [10.2, -0.3, -12.5] },
   ],
   build(b) {
     const post = tint(P.bark, b.range(-0.02, 0.03));

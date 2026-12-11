@@ -134,11 +134,11 @@ export const wineTower: BuildingDef = {
   date: 'c. 1140',
   summary:
     'In the Song the great wine houses were the showiest buildings of a commercial street. The licensed “principal shops” (zhengdian) brewed under government licence and supplied the smaller taverns: Meng Yuanlao counted seventy-two in Kaifeng, and Wu Zimu’s Mengliang lu (1274) describes those of Hangzhou, with painted gateways, red-and-green barriers and lanterns of red gauze at the door, a main corridor and small private rooms (gezi) on either side. ' +
-    'Every wine house of the capital, Meng Yuanlao says, had a festive gateway (caimen huanmen) bound up at its door: a frame of poles lashed together and hung with coloured silk and lanterns, sometimes as high as the building behind it. ' +
+    'Every wine house of the capital, Meng Yuanlao says, had a festive gateway (cailou huanmen) bound up at its door: a frame of poles lashed together and hung with coloured silk and lanterns, sometimes as high as the building behind it. ' +
     'This one is rebuilt after the Jin army burnt the city in 1130: a two-storey tower with a pent eave and a balcony, a steeper roof than the Tang with corners swept well up, and lattice in place of barred windows. Nothing of the kind survives; the model follows the Qingming scroll, which shows Kaifeng in the early twelfth century (not Jiangnan), and the written accounts.',
   materials: ['China fir', 'lime plaster', 'grey clay tiles', 'Wukang stone', 'bamboo poles', 'silk and gauze'],
   lookFor: [
-    { label: 'Festive gateway (caimen huanmen)', note: 'Poles lashed into a tall frame in front of the door and hung with silk swags, streamers and lanterns: the sign of a great wine house, put up anew for festivals.', at: [0, 7.6, 9.4] },
+    { label: 'Festive gateway (cailou huanmen)', note: 'Poles lashed into a tall frame in front of the door and hung with silk swags, streamers and lanterns: the sign of a great wine house, put up anew for festivals.', at: [0, 7.6, 9.4] },
     { label: 'Gardenia lanterns', note: 'Lanterns of red gauze shaped like the fruit of the gardenia hung at the doors of wine houses; the Mengliang lu speaks of them at the door of a Hangzhou wine shop.', at: [1.65, 1.9, 9.6] },
     { label: 'Balcony (pingzuo)', note: 'A gallery round the upper floor, where drinkers sat above the street behind a railing.', at: [-6.0, BAL + 1.1, ZF + BALD] },
     { label: 'Pent eave and upswept roof', note: 'A skirt of tiles round the ground floor and a hip-and-gable roof whose corners sweep up much more than the Tang roofs did.', at: [-9.4, 8.6, ZF + 1.6] },

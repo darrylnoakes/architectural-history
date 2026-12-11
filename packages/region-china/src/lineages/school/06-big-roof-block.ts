@@ -24,7 +24,7 @@ export const bigRoofBlock: BuildingDef = {
   style: 'National form (1950s)',
   date: '1954',
   summary:
-    'In 1952 and 1953 the new government reorganised the colleges, the mission colleges among them, and under the first Five-Year Plan (1953 to 1957) built teaching blocks for them in their thousands. ' +
+    'In 1952 and 1953 the new government reorganised the colleges, the mission colleges among them, and under the first Five-Year Plan (1953 to 1957) built many new teaching blocks for them. ' +
     'With Soviet advice came the demand that architecture be "socialist in content, national in form", and the national form most often meant this: a modern brick block, symmetrical, with steel windows and concrete floors, under a big Chinese roof of grey tile on brackets cast in concrete. ' +
     'It was the third answer in fifty years to what a Chinese public building should look like, after the mission colleges in plain red brick and the Nationalist buildings of the 1930s. ' +
     'In 1955 the campaign against waste condemned the "big roof" as extravagant and backward-looking, and most blocks built after it have flat roofs behind a parapet.',

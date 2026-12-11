@@ -13,9 +13,9 @@ export const greatCompletionHall: BuildingDef = {
   style: 'Ming',
   date: '1474',
   summary:
-    'The prefectural temple and school rebuilt in the Ming manner. The hall of Confucius, called the Hall of Great Completion (Dacheng dian) since 1104, was rebuilt in 1474: seven bays wide under a double-eaved hip roof, the roof of the highest rank, which rank rules kept for palaces, the greatest temples and the hall of Confucius. ' +
+    'The prefectural temple and school rebuilt in the Ming manner. The hall of Confucius, called the Hall of Great Completion (Dacheng dian) since 1104, was rebuilt in 1474: seven bays wide under a double-eaved hip roof, the roof of the highest rank, which rank rules kept for palaces and the greatest temples; few halls of Confucius have it. ' +
     'The temple took the colours of state worship: red walls and red columns, a terrace with a stone balustrade, a stone lattice-star gate (built here in 1373), and a stone archway at the school gate for the town’s successful examination candidates. ' +
-    'The school (west) kept its own axis, with the students’ rooms and the Hall of Illuminating Relations (Minglun tang) where the prefect lectured, in the dark timber and white plaster of Jiangnan.',
+    'The school (west) kept its own axis, with the students’ rooms and the Hall of Illuminating Relations (Minglun tang) where the students were taught, in the dark timber and white plaster of Jiangnan.',
   materials: ['China fir, lacquered red and brown', 'red-washed brick', 'grey tiles', 'Lake Tai limestone', 'granite'],
   modelledOn:
     'The Suzhou Confucian temple and prefectural school, whose Dacheng hall (seven bays, double-eaved hip roof) was rebuilt in 1474 and whose stone lattice-star gate dates from 1373. Reduced and simplified; the positions of the buildings are generic.',
@@ -33,7 +33,7 @@ export const greatCompletionHall: BuildingDef = {
   lookFor: [
     {
       label: 'Double-eaved hip roof',
-      note: 'Two tiers of eaves and four hipped slopes (wudian): the highest rank of roof, kept for palaces, the greatest temples and the hall of Confucius.',
+      note: 'Two tiers of eaves and four hipped slopes (wudian): the highest rank of roof, kept for palaces and the greatest temples, and rare even for a hall of Confucius.',
       at: [TX + 6.2, 11.0, HALL_Z + 1.4],
     },
     {
