@@ -189,38 +189,78 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-`packages/region-china/src/site.ts` is the ground (a flat placeholder for now) and `plots.ts` says
-which lineage stands where (empty for now: the planner lays it out once the buildings exist). World
-axes: +x east, +z south. Flat ground at water level: the canals are dug a metre or so into it, water
-at about y = -1.2.
+`packages/region-china/src/site.ts` is the ground and the scenery, `plots.ts` says which lineage
+stands where, and `town-walls.ts` draws the wall circuit. Shared numbers live in
+`src/town/plan.ts`; the water, the streets, the bridges, the scenery and the fine ground have their
+own files beside it (`water.ts`, `roads.ts`, `bridges.ts`, `scenery.ts`, `ground.ts`). World axes:
++x east, +z south. The ground is flat at y = 0 and all water stands at y = -1.2 (`WATER_Y` in
+`apps/town/src/world/land.ts`, which the buildings' own canals use too); every channel is dug
+2.4 m.
 
-A rectangular walled city, longer north to south, with a moat all round; the Grand Canal comes down
-the west side and turns east along the south, doubling as the moat there. Inside, streets and canals
-run side by side in a grid (the "double chessboard" of the Pingjiang map): one main canal east to
-west through the middle, with the `bridge` lineage on it, and smaller ones. The yamen at the centre,
-north of the main canal; the temple and pagoda in the north-west; the Confucian temple and school in
-the south-east; the market at the central crossing and out through the west gate to the canal
-wharves; silk weaving in the north-east quarter; the mansion and garden in the north-east; gate
-plots on each side, the west gate with its water gate as the hero. Outside: farms to the south and
-east; from 1906 the railway east to west north of the moat, with the station, the filature and the
-straw huts beside it; from the 1950s workers' villages and work-unit factories north and west;
-from the 1990s the new district to the east (industrial park, civic centre, towers, mall, arts
-centre, resettlement estates) and the high-speed station far to the north. The Pei-style museum
-stands inside the walls, in the north-east by the garden, as Suzhou's does. Inside the moat nothing
-after 1990 is higher than about 24 m: the old city is held low by planning rules, so towers stand
-outside.
+**The walled city.** The wall's centre line runs x -200 to 200 and z -243.5 to 223.5 (400 by
+467 m, longer north to south). Gates: west (-200, -96), the hero with its water gate; east
+(200, 79); north (-64, -243.5); south (54, 223.5); a gap cut through the north wall in 1931 at
+(45, -243.5); the east gate rebuilt in 2012 at (200, -105). The moat is 30 m wide all round, 14 m
+outside the wall. Along the south the moat is the Grand Canal, which comes down the west side
+(x -328 to -298) from the north, turns east along the south moat and leaves to the east (z 237.5
+to 267.5). Inside, a ring canal (9 m) runs inside each side wall and inside the north and south
+walls. The main canal runs east to west at z 0 and is the site's `river` (half-width 8, stone
+quays from 1050); the six bridge plots stand on it at the street crossings and outside the walls.
+Lesser canals run beside the east-west streets, at z -65, -145 and -225 to the north and z 55, 128
+and 206 to the south, some only part of the way across (a canal that stops short ends in a basin).
+North-south streets: x -145, -55 (the north gate street), 45 (the south gate street) and 135. East-west
+streets: the two canal banks (z -25 and 22), N2 (z -105, from the west gate to the Ming garden), S2
+(z 88, the market street to the east gate) and lanes at z -185 and 167. Houses stand in rows back
+to back on the lesser canals, 15 m apart.
 
-Notes for the planner (not for the building authors):
+**Where things stand.** The yamen in the middle north of the main canal (-5, -58.5); the temple
+and the pagoda north-west (-121, -140.5 and -84, -121.5), the later temple and pagoda in the
+south-west; the guild theatre (-33.5, -129.5); the Confucian temple and academy south-east
+(68, 136.5) beside the merchant's mansion (110.5, 116.5); the market and the inns along both banks
+of the canal south of the main canal, with the hero market at the central crossing (-38.2, 39.5);
+the Ming garden north-east (103.5, -100.5) with the museum of 2006 south of it, its blank north wall
+to the garden; the weaving bureau and the dye works north-east (64.5 and 157, -127.5). Outside the
+west gate the suburb street (x -270) and the wharves and the customs house on the Grand Canal
+(x -286). North of the moat from 1906: the station road (z -334), the railway (z -360), the
+station (-55, -350.5), the filatures and the straw huts (z about -300). Further north from the
+1950s: the state silk factory, the workers' villages and their club along lanes at z -400 and
+-470; the high-speed station (0, -590) on its viaduct from 2011. East of the moat: farms along the
+east road (x 255) until about 2008, the mission college (1903), then from the 1990s the new
+district: the industrial park (z -275), the coach station, the towers, the civic centre and its
+square (2008), the mall, the arts centre, the new temple and the lake (470 to 620, 85 to 185).
+South of the Grand Canal the farms, which stay.
 
-- The kit's `wallCircuit` draws a wall from three gate plots (north, east, west) down to a river
-  that closes the fourth side. Here the fourth side is the Grand Canal along the south, but a
-  Chinese town is walled on that side too: either treat the southern canal as the "river" and give
-  the south wall its own props, or extend `wallCircuit` with a fourth side. The gate plot is 40 m
-  wide, so `WallBounds.gate` is 20.
-- The site has one `river`. The natural choice is the main east-west canal inside the walls (the
-  bridge plots sit on it); the moat, the Grand Canal and the lesser canals are dug with `b.dig` by
-  site props, and the gate plot carries its own stretch of canal through the water gate.
-- Stand-alone stages are listed in each lineage section, with the ground they need.
+**Through time.** A village on the creek from -600; the earth wall and moat in -514, with the
+ring canals and the main lesser canals; the Grand Canal and the Tang wards in 610; stone banks
+from 1050 (moat 1351); the Jin sack of 1130 strikes about a quarter of the houses then standing
+inside the walls; no wall from 1276 to 1351 (the Yuan); the densest years are the Ming and Qing; the
+Taiping war of 1860 strikes about a third of the houses and two shops (one in the suburb), and ends the
+scholar's retreat (the Taiping king's palace is built on its site); the bombing of 1937
+strikes the market crossing and a shop, an inn, the yamen and a filature. In 1958 the wall comes down:
+the north, east and south gates go (`until: 1958`) and boulevards are laid on the wall line, but a
+stretch either side of the west gate is kept and the gate stands. Gates and wall are rebuilt on
+the east side in 2012. Farms are cleared about 2006 to 2008. Inside the moat nothing built after
+1990 is taller than about 24 m.
+
+**How the wall is drawn.** `town-walls.ts` is its own circuit rather than the kit's
+`wallCircuit` (which closes on a river): each side is drawn in its own frame from corner to gate to
+corner, broken at the main canal (the wall ends at z -20 and 20 on the east and west sides, where
+the canal passes between the bridge plots), with corner towers and end towers. Each age has its
+own phase: earth (-514), Han (-200), brick (922), none 1276 to 1351, Yuan and Ming (1351), Qing
+(1662), Qing with the 1931 gap, the stretch kept from 1958, the stretch rebuilt in 2012.
+
+**Water and ground, for whoever edits it.** There is exactly one `river` (the main canal). All
+other water is dug by props (`water.ts`): each channel is an open-ended rectangle 2.4 m deep with a
+water sheet at y -1.2 (kept clear of the river's own ribbon, which spans z -11.5 to 11.5) and, from
+its stone year, a bank wall and coping along every edge that is not a plot's own canal side. The
+ground is fine only where it has to be (`ground.ts`). The main sheet's fine band covers the main
+canal; everything dug is in detail patches, and a patch's rim is never dug. So the moat, the ring
+canals, the city's canals and the Grand Canal beside the city, being one body of water, lie in a
+single patch (x -330.7 to 252.5, z -308.1 to 277.7), which is drawn in cells of 2.5 m where other
+patches use 1.5 (its water is all square to the axes and edged with quays, and at 1.5 m it alone
+was 300,000 triangles). The Grand Canal leaves that patch in two
+places, and a stone sluice stands over each seam, 610 onwards. Patch edges sit on the main sheet's
+grid lines: if you move the site's `centre` or `detail`, work the edges out again.
 
 ---
 
