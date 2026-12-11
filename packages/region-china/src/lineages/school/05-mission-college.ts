@@ -86,7 +86,7 @@ export const missionCollege: BuildingDef = {
       // doors and windows on the wall behind the arcade, one to each arch
       for (let i = 0; i < 3; i++) {
         for (const x of spread(4, cx - wingW / 2, cx + wingW / 2)) {
-          b.window(1.1, i === 0 ? 2.4 : 2.0, { at: [x, PL + FH * i + (i === 0 ? 0.1 : 0.7), ZF], facing: '+z', frame, shape: 'segmental', bars: [2, 2] });
+          b.window(1.1, i === 0 ? 2.4 : 2.0, { at: [x, PL + FH * i + (i === 0 ? 0.1 : 0.7), ZF], facing: '+z', frame, shape: 'segmental' });
         }
       }
     });
@@ -94,7 +94,7 @@ export const missionCollege: BuildingDef = {
     // ---- the back and the ends: round-arched windows in rows
     for (let i = 0; i < 3; i++) {
       const y = PL + FH * i + 0.8;
-      for (const x of spread(9, -L / 2, L / 2)) {
+      for (const x of spread(7, -L / 2, L / 2)) {
         b.window(1.1, 2.1, { at: [x, y, ZB], facing: '-z', frame, shape: 'round' });
       }
       b.sym((s) => {
@@ -108,16 +108,12 @@ export const missionCollege: BuildingDef = {
     b.sym((s) => b.chimney(0.9, 3.4, 0.6, brick, { at: [s * 9.0, TOP + 1.6, ZB + 3.4] }));
 
     // ---- the clock tower, its front a little proud of the verandas
-    const tz = (ZB + VZ + 0.6) / 2;
-    const td = VZ + 0.6 - ZB;
     const tTop = TOP + 5.6;
     b.box(TW, tTop - PL, 6.2, brick, { at: [0, PL, VZ + 0.6 - 3.1] });
-    void tz;
-    void td;
     const fz = VZ + 0.6;
     // entrance: a deep round arch, steps, the name-board above
     b.panel(2.6, 3.6, granite, { at: [0, PL, fz], facing: '+z', shape: 'round', depth: 0.08 });
-    b.panel(2.0, 3.2, P.doorBrown ?? P.oakDark, { at: [0, PL, fz], facing: '+z', shape: 'round', depth: 0.12 });
+    b.panel(2.0, 3.2, P.oakDark, { at: [0, PL, fz], facing: '+z', shape: 'round', depth: 0.12 });
     b.stairs(3.6, PL, 1.6, 4, granite, { at: [0, 0, fz + 0.8] });
     b.box(3.6, 1.1, 0.1, P.lacquerBlack, { at: [0, PL + 3.9, fz] });
     for (const x of [-1.2, -0.4, 0.4, 1.2]) b.box(0.3, 0.36, 0.04, P.gold, { at: [x, PL + 4.55, fz + 0.08], jitter: false });
@@ -144,7 +140,7 @@ export const missionCollege: BuildingDef = {
     b.cyl(0.05, 1.6, P.iron, { at: [0, tTop + 5.6, fz - 3.1], segs: 4 });
 
     // ---- trees on the lawn
-    for (const [x, z] of [[-14, 13], [14, 13], [-17.5, -12.5], [17.5, -12.5]] as [number, number][]) b.tree(b.range(7, 9), { at: [x, 0, z] });
+    for (const [x, z] of [[-14, 13], [14, 13], [-16.2, -12.5], [16.2, -12.5]] as [number, number][]) b.tree(b.range(7, 9), { at: [x, 0, z] });
     b.collider(L + 0.4, VZ - ZB + 0.4, { at: [0, 0, (ZB + VZ) / 2] });
     lamps(b, fz);
   },

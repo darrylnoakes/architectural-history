@@ -6,6 +6,7 @@ import { launchWharf } from './03-launch-wharf';
 import { railwayStation } from './04-railway-station';
 import { rebuiltStation } from './05-rebuilt-station';
 import { coachStation } from './06-coach-station';
+import { highSpeedStation } from './07-high-speed-station';
 
 const lineage: Lineage = {
   id: 'station',
@@ -23,6 +24,8 @@ const lineage: Lineage = {
     { from: 1976, builtUntil: 1985, def: rebuiltStation },
     // stands alone, 46 x 30, on the ring road
     { from: 1994, def: coachStation },
+    // stands alone, 90 x 50, on new ground at the edge of town (viaduct along the back, ramps at both ends of the front)
+    { from: 2011, def: highSpeedStation },
   ],
 };
 

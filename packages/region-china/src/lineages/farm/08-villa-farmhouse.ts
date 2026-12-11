@@ -1,5 +1,5 @@
 import { P, bays, car, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { flats, patch } from './shared';
+import { field, flats, patch } from './shared';
 
 /*
  * The rich farmer's "villa" of the 1990s, on a plot of its own (30 × 26: x from -15 to 15, z from -13
@@ -193,12 +193,14 @@ export const villaFarmhouse: BuildingDef = {
     };
     railing(wx0, -gw / 2 - 0.5, wallZ, wallZ);
     railing(gw / 2 + 0.5, wx1, wallZ, wallZ);
-    railing(wx0, wx0, wallZ, BZ + 1.0);
-    railing(wx1, wx1, wallZ, BZ + 1.0);
-    b.box(wx1 - wx0, 2.2, 0.3, render, { at: [0, 0, BZ - 0.4] });
-    b.sym((s) => {
-      b.box(wx1 - wx0 > 0 ? Math.abs(s * (wx1 - X - W / 2)) : 0, 0, 0, render);
-    });
+    const backZ = -11.2;
+    railing(wx0, wx0, wallZ, backZ);
+    railing(wx1, wx1, wallZ, backZ);
+    railing(wx0, wx1, backZ, backZ);
+    // behind the house, the family still keeps a vegetable plot and a path round to the back door
+    patch(b, 1.6, 2.4, concrete, [X + XS[0] + 1.2, BZ - 1.2], 0.05);
+    field(b, X + XS[0] + 2.4, X + XS[3] - 0.6, backZ + 0.8, BZ - 0.9, 'ploughed');
+    for (let i = 0; i < 10; i++) b.blob(0.3, tint(P.leaf, 0.06 + (i % 2) * 0.05), { at: [X + XS[0] + 3.0 + i * 0.9, 0.28, BZ - 1.4 - (i % 2) * 0.9], stretch: [1, 0.6, 1], detail: 0 });
     // the gate piers, the lamps on them, the steel gate leaves standing open, the lions in front
     b.sym((s) => {
       const px = s * (gw / 2 + 0.35);

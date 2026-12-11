@@ -108,7 +108,7 @@ export const artDecoCinema: BuildingDef = {
     // ------------------------------------------------ the tower: three stages stepping back, fins up its face
     const stages: [number, number, number, number][] = [
       // half width, bottom, top, front face z
-      [TW, 0, 12.6, TZ],
+      [TW, CANOPY + 0.5, 12.6, TZ],
       [TW - 1.2, 12.6, 15.2, TZ - 0.7],
       [TW - 2.2, 15.2, 17.2, TZ - 1.3],
       [TW - 3.0, 17.2, 18.4, TZ - 1.8],

@@ -86,7 +86,10 @@ export const stateStore: BuildingDef = {
     b.box(W, 0.6, 0.12, P.concreteDark, { at: [0, 0, ZF + 0.02] });
 
     // ---- the windows: steel casements on the wings, a tall glazed stair window in the middle
-    for (const [x, y, w, h] of frontWindows()) b.window(w, h, { at: [x, y, x === 0 ? ZF + 0.5 : ZF], frame: steel, bars: x === 0 ? [3, 8] : [2, 3] });
+    // (from 1988 they are replaced by blue glass in aluminium frames, built with the tile skin below)
+    if (!b.since(1988)) {
+      for (const [x, y, w, h] of frontWindows()) b.window(w, h, { at: [x, y, x === 0 ? ZF + 0.5 : ZF], frame: steel, bars: x === 0 ? [3, 8] : [2, 3] });
+    }
     // the sales floor: plate glass between piers, the doors under a canopy
     for (const s of [-1, 1]) {
       for (let k = 0; k < 3; k++) {
@@ -161,10 +164,8 @@ export const stateStore: BuildingDef = {
       wing(1);
       b.box(CB + 0.04, TOP + 2.0 - G, 0.06, P.tileWhite, { at: [0, G, ZF + 0.53], jitter: false });
       for (const [x, y, w, h] of frontWindows()) {
-        if (x === 0) continue;
-        b.box(w - 0.04, h - 0.04, 0.04, P.glassBlue, { at: [x, y + 0.02, ZF + 0.12], mat: 'glass', jitter: false });
+        b.window(w, h, { at: [x, y, x === 0 ? ZF + 0.56 : ZF + 0.1], frame: P.tileWhite, glass: P.glassBlue, border: 0.06, bars: x === 0 ? [3, 4] : [2, 1] });
       }
-      b.box(3.6, 3 * F - 1.0, 0.04, P.glassBlue, { at: [0, G + 0.6, ZF + 0.58], mat: 'glass', jitter: false });
       // the neon sign on its steel frame along the roof
       for (const s of [-1, 1]) {
         const x = s * (CB / 2 + (W / 2 - CB / 2) / 2);

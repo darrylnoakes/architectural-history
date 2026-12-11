@@ -5,6 +5,8 @@ import { wineShop } from './02-wine-shop';
 import { wineTower } from './03-wine-tower';
 import { teahouse } from './04-teahouse';
 import { hotel } from './05-hotel';
+import { guesthouse } from './06-guesthouse';
+import { hotelTower } from './07-hotel-tower';
 
 const lineage: Lineage = {
   id: 'inn',
@@ -18,6 +20,9 @@ const lineage: Lineage = {
     { from: 1140, end: renewedBy(1500), def: wineTower },
     { from: 1700, def: teahouse },
     { from: 1925, def: hotel },
+    { from: 1956, def: guesthouse },
+    // stands alone: 36 x 36 outside the walls, front on the main road, car park on the east side
+    { from: 1996, def: hotelTower },
   ],
 };
 

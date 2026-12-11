@@ -83,7 +83,7 @@ export const guesthouse: BuildingDef = {
     b.box(AX1 - BVX + 0.4, 0.08, 1.4, P.paving, { at: [(AX1 + BVX) / 2, 0, VZ + 0.7], jitter: false });
     b.cyl(1.5, 0.2, P.soil, { at: [-0.6, 0, 6.4], segs: 10 });
     b.blob(0.9, P.leaf, { at: [-0.6, 0.35, 6.4], stretch: [1.3, 0.35, 1.3] });
-    for (const [x, z, h] of [[-2.6, 9.0, 7.5], [0.4, 9.3, 6.8], [8.6, 6.2, 7.2], [10.6, 3.6, 8.0], [-9.6, 9.6, 6.4]] as const) pine(b, [x, 0, z], h);
+    for (const [x, z, h] of [[-2.8, 8.2, 5.6], [0.1, 8.7, 4.8], [8.6, 5.4, 5.8], [-2.2, 4.0, 4.4]] as const) pine(b, [x, 0, z], h);
     b.tree(6.5, { at: [9.8, 0, -6.0 + 0.2], kind: 'round' });
 
     // ---- the walls: grey brick with a tile coping, a gateway with square piers
@@ -93,12 +93,12 @@ export const guesthouse: BuildingDef = {
     };
     wall(GATE[0] + 11.8 - 0.6, 0.3, (GATE[0] - 0.6 - 11.8) / 2, WALLZ);
     wall(11.8 - GATE[1] - 0.6, 0.3, (GATE[1] + 0.6 + 11.8) / 2, WALLZ);
-    wall(0.3, WALLZ - CANAL.edge, -11.85, (WALLZ + CANAL.edge) / 2);
-    wall(0.3, WALLZ - CANAL.edge, 11.85, (WALLZ + CANAL.edge) / 2);
+    wall(0.3, WALLZ - CANAL.edge, -11.75, (WALLZ + CANAL.edge) / 2);
+    wall(0.3, WALLZ - CANAL.edge, 11.75, (WALLZ + CANAL.edge) / 2);
     wall(23.4, 0.3, 0, CANAL.edge + 0.15);
     for (const x of [GATE[0] - 0.3, GATE[1] + 0.3]) {
       b.box(0.8, 3.0, 0.8, pier, { at: [x, 0, WALLZ] });
-      b.box(0.95, 0.18, 0.95, P.cementRender, { at: [x, 3.0, WALLZ] });
+      b.box(0.86, 0.18, 0.86, P.cementRender, { at: [x, 3.0, WALLZ] });
     }
     // iron gates folded back, and the vertical name-board on the west pier
     for (const s of [-1, 1]) {
@@ -110,7 +110,7 @@ export const guesthouse: BuildingDef = {
         strips(b, -s * 0.05, -s * 1.85, 0.15, 1.95, 0, 12, 0.04, P.castIron);
       });
     }
-    b.group({ at: [GATE[0] - 0.3, 0.4, WALLZ + 0.42] }, () => {
+    b.group({ at: [GATE[0] - 0.3, 0.4, WALLZ + 0.38] }, () => {
       b.box(0.5, 2.4, 0.06, P.white, { jitter: false });
       strokes(b, 0.36, 2.1, P.lacquerBlack, { at: [0, 0.15, 0.04], n: 5, vertical: true });
     });

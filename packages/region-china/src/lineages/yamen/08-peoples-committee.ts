@@ -152,8 +152,17 @@ export const peoplesCommittee: BuildingDef = {
       b.box(10.9, 0.22, 0.2, P.concreteWhite, { at: [s * (CW / 2 + 2 + 5.25 + 0.5), 0, 12.9] });
     }
     flagpole(b, [0, 0, 9.2], 14, P.sloganRed, P.concreteWhite);
-    // the five yellow stars of the national flag, as one star in the canton
-    b.extrude(star(0.2), 0.06, P.gold, { at: [0.41, 0.4 + 14 - 0.65, 9.2 + 0.09], rot: [0, 0.18, 0] });
+    // the five yellow stars of the national flag in the canton: one large, four small in an arc beside it.
+    // The flag is 2.1 by 1.4 m, centred 1.08 m from the pole and turned 0.18 rad; the stars sit in its plane.
+    const FLAG_TOP = 14 - 1.2 + 1.4;
+    const onFlag = (lx: number, down: number, r: number): void => {
+      b.extrude(star(r), 0.06, P.gold, {
+        at: [1.08 + lx * Math.cos(0.18), FLAG_TOP - down, 9.2 - lx * Math.sin(0.18) - 0.03],
+        rot: [0, 0.18, 0],
+      });
+    };
+    onFlag(-0.7, 0.35, 0.21);
+    for (const [lx, down] of [[-0.35, 0.14], [-0.21, 0.28], [-0.21, 0.49], [-0.35, 0.63]]) onFlag(lx, down, 0.075);
     // bicycles in a row on the west side, under a pent shelter
     const bx = -W / 2 + 1.2;
     b.box(9.2, 0.12, 2.0, P.steelRoofBlue, { at: [bx + 4.6, 2.2, 4.0], rot: [0.08, 0, 0] });

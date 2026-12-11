@@ -61,7 +61,7 @@ export const songHall: BuildingDef = {
   lookFor: [
     { label: 'Upswept corners', note: 'The eave rises steeply to each corner, much more than on a Tang roof: the southern way, which later Jiangnan roofs pushed further still.', at: [W / 2 + 1.9, ROOF_Y + 0.3, HZ + D / 2 + 2.0] },
     { label: 'Lobed columns', note: 'The columns are made of several pieces bound together, giving a fluted section like a melon; Baoguo\'s were built this way because whole logs of the size were scarce.', at: [XS[1] - 0.35, BASE + 2.0, HZ + D / 2 + 0.3] },
-    { label: 'Bracket sets', note: 'Three tiers of arms on each column and between them, slenderer than the Tang sets, set out by the module system of the Yingzao Fashi.', at: [XS[2] + 1.4, BAND + 0.7, HZ + D / 2 + 0.7] },
+    { label: 'Bracket sets', note: 'Tiers of arms on each column and one set between each pair, slenderer than the Tang sets. The module system that sets out such brackets was written down ninety years after Baoguo, in the Yingzao Fashi of 1103.', at: [XS[2] + 1.4, BAND + 0.7, HZ + D / 2 + 0.7] },
     { label: 'Lattice doors', note: 'Leaves of square lattice over boarded panels fill the middle bay: the Song brought fine lattice where the Tang had plank doors.', at: [0, BASE + 1.6, HZ + D / 2 + 0.3] },
     { label: 'Steeper roof', note: 'The roof rises about a third of the depth of the hall, against a fifth on the Tang hall, and sags more towards the eaves.', at: [-2.2, ROOF_Y + RISE * 0.6, HZ + 1.5] },
   ],

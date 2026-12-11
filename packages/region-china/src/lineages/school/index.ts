@@ -4,6 +4,7 @@ import { countySchool } from './01-county-school';
 import { templeAndSchool } from './02-temple-and-school';
 import { greatCompletionHall } from './03-great-completion-hall';
 import { academy } from './04-academy';
+import { missionCollege } from './05-mission-college';
 
 const lineage: Lineage = {
   id: 'school',
@@ -16,6 +17,7 @@ const lineage: Lineage = {
     { from: 1035, def: templeAndSchool },
     { from: 1474, def: greatCompletionHall },
     { from: 1713, def: academy },
+    { from: 1903, def: missionCollege },
   ],
 };
 

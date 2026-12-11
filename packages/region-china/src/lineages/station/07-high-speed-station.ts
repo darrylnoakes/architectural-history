@@ -106,7 +106,7 @@ export const highSpeedStation: BuildingDef = {
   ],
   build(b) {
     const steel = mix(P.white, P.steel, 0.25);
-    const glass = mix(P.glass, P.glassDark, 0.25);
+    const glass = P.glass; // a glass wall of the kit's own colour, so that it lights up after dark
     const metal = mix(P.aluminium, P.white, 0.35);
     const soffit = mix(P.white, P.aluminium, 0.5);
     const concrete = mix(P.concrete, P.concreteWhite, 0.4);
@@ -212,8 +212,12 @@ export const highSpeedStation: BuildingDef = {
     boxes(b, [[-18, LEVEL + 3.4, HALL.z0 + 0.4, 8.0, 1.2, 0.2], [18, LEVEL + 3.4, HALL.z0 + 0.4, 8.0, 1.2, 0.2]], P.black);
     boxes(b, [[-18, LEVEL + 3.55, HALL.z0 + 0.52, 7.4, 0.9, 0.04], [18, LEVEL + 3.55, HALL.z0 + 0.52, 7.4, 0.9, 0.04]], P.cladRed, { glow: true });
     // the name of the station along the top of the front, lit at night
-    strokes(b, 20.0, 3.4, P.sloganRed, { at: [0, yf - 4.4, HALL.z1 + 0.12], facing: '+z', n: 4, glow: true });
+    b.box(24.0, 4.4, 0.3, mix(P.cladGrey, P.black, 0.5), { at: [0, yf - 5.6, HALL.z1 + 0.3] });
+    strokes(b, 21.0, 3.6, P.sloganRed, { at: [0, yf - 5.2, HALL.z1 + 0.46], facing: '+z', n: 4, glow: true });
     for (const x of [-16, 0, 16]) b.light([x, LEVEL, hzc], 10, 0xfff1dc);
+    // the lit interior, seen through the glass: the soffit of the departure floor and the inner walls
+    boxes(b, [[0, LEVEL + 0.4, HALL.z0 + 0.35, hw - 1.0, yb - LEVEL - 2.0, 0.1], [0, 0.1, HALL.z0 + 0.35, hw - 1.0, LEVEL - 1.0, 0.1]], mix(P.white, P.cream, 0.4), { glow: true });
+    boxes(b, [[0, LEVEL - 0.75, hzc, hw - 0.6, 0.04, hd - 0.6]], mix(P.white, P.cream, 0.3), { glow: true });
 
     // ---------------------------------------------------- the roof: one long curved span, overhanging the road in front
     const NZ = 12;
