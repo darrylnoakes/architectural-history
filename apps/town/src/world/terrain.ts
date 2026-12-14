@@ -402,7 +402,8 @@ export class Terrain {
     // earthworks beyond the fine part of the land get a fine sheet of their own, let into it
     for (const want of land.site.detailPatches ?? []) {
       const r = main.open(want);
-      this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, 1.5), evenLines(r.z0, r.z1, 1.5), this.groundMat, (x, z) => main.edgeHeight(x, z)));
+      const step = want.step ?? 1.5;
+      this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, step), evenLines(r.z0, r.z1, step), this.groundMat, (x, z) => main.edgeHeight(x, z)));
     }
     for (const sh of this.sheets) this.group.add(sh.mesh);
 

@@ -2,6 +2,7 @@ export * from './types';
 export * from './palette';
 export * from './rng';
 export * from './builder';
+export * from './chinese';
 export * from './noise';
 export * from './props';
 export * from './circuit';

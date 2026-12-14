@@ -270,8 +270,10 @@ export interface Site {
   /**
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
+   * `step` is the size of the patch's cells in metres (1.5 if not given): a large patch whose digs
+   * all have straight edges square to the axes can afford a coarser one.
    */
-  detailPatches?: { x0: number; z0: number; x1: number; z1: number }[];
+  detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number }[];
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];

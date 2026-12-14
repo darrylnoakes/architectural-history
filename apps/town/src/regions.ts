@@ -2,6 +2,7 @@ import england from '@ah/england';
 import france from '@ah/france';
 import italy from '@ah/italy';
 import usa from '@ah/usa';
+import china from '@ah/china';
 import { TimeScale, formatYear } from '@ah/engine';
 import type { Region } from '@ah/kit';
 
@@ -29,7 +30,7 @@ function hasTown(region: Region | undefined): region is Region {
  * Regions whose content is built and loaded. A region joins the list when its town plan is laid out;
  * until then its buildings can be worked on in the gallery without showing here.
  */
-export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa].filter(hasTown).map((r) => [r.id, r]));
+export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china].filter(hasTown).map((r) => [r.id, r]));
 
 const scales = new Map<string, TimeScale>();
 /** The timeline of a region: its eras laid out on a 0..1 bar. */
@@ -78,15 +79,7 @@ export const REGION_LIST: RegionInfo[] = [
     status: 'planned',
     blurb: 'Roman frontier, Romanesque cathedrals, brick Gothic and timber-framed streets, Baroque, the Bauhaus and post-war rebuilding.',
   },
-  {
-    id: 'china',
-    name: 'China',
-    subtitle: 'A walled town on a canal',
-    span: '1000 BC to today',
-    location: [31.3, 120.6],
-    status: 'planned',
-    blurb: 'Rammed earth and timber frame, the courtyard house, bracketed roofs, pagodas, gardens, treaty-port buildings and the modern high-rise city.',
-  },
+  built(china, 'Houses on piles and rammed-earth walls, the timber hall and the courtyard, roofs and brackets dynasty by dynasty, pagodas, gardens and stone bridges, the Taiping war, treaty-port Shanghai, the work unit, white tile and the tower city.'),
   {
     id: 'japan',
     name: 'Japan',
