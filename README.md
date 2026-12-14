@@ -41,8 +41,8 @@ Five regions are built:
 - **China**: a walled town on the Grand Canal in Jiangnan, the country south of the Yangtze,
   600 BC to today. 119 buildings. The first town here that owes nothing to Rome: a timber frame
   on a platform under a roof that is the main event, halls round courtyards, and rank read from
-  the number of bays and the tiers of brackets. It stands on water as much as on land: a canal
-  runs behind every street, a moat round the wall, and the Grand Canal past the west gate.
+  the number of bays and the tiers of brackets. It stands on water as much as on land: canals
+  run behind the rows of houses, a moat round the wall, and the Grand Canal past the west gate.
   Timber and plaster do not last, so the town is rebuilt after each of its wars (1130, 1276,
   1860, 1937) on the same plots, and what looks ancient is often a rebuilding of the 1870s. The
   wall comes down in 1958 but for one gate; the workers' villages, the factories and, after

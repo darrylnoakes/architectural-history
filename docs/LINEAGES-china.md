@@ -191,8 +191,9 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 `packages/region-china/src/site.ts` is the ground and the scenery, `plots.ts` says which lineage
 stands where, and `town-walls.ts` draws the wall circuit. Shared numbers live in
-`src/town/plan.ts`; the water, the streets, the bridges, the scenery and the fine ground have their
-own files beside it (`water.ts`, `roads.ts`, `bridges.ts`, `scenery.ts`, `ground.ts`). World axes:
+`src/town/plan.ts`; the water, the streets, the bridges, the fields, the scenery and the fine ground
+have their own files beside it (`water.ts`, `roads.ts`, `bridges.ts`, `fields.ts`, `scenery.ts`,
+`ground.ts`). World axes:
 +x east, +z south. The ground is flat at y = 0 and all water stands at y = -1.2 (`WATER_Y` in
 `apps/town/src/world/land.ts`, which the buildings' own canals use too); every channel is dug
 2.4 m.
@@ -206,8 +207,14 @@ outside the wall. Along the south the moat is the Grand Canal, which comes down 
 to 267.5). Inside, a ring canal (9 m) runs inside each side wall and inside the north and south
 walls. The main canal runs east to west at z 0 and is the site's `river` (half-width 8, stone
 quays from 1050); the six bridge plots stand on it at the street crossings and outside the walls.
-Lesser canals run beside the east-west streets, at z -65, -145 and -225 to the north and z 55, 128
-and 206 to the south, some only part of the way across (a canal that stops short ends in a basin).
+Lesser canals run behind the rows of houses. Three run the whole width of the town: the two inside
+the north and south walls (z -225 and 206) and the one behind the market (z 55). The others are
+branches that come in from the ring canals and stop at a street, because the yamen, the temples and
+the great houses stand across their lines further in: the one at z -65 comes in from both sides and
+stops at the north-gate and south-gate streets either side of the yamen's block; those at z -145
+(both sides) and z 128 (west side) are one block long. A dead-end branch is a *bang*, and Suzhou
+has many. Each ends at the street in a landing: a timber staging at first, stone steps from the
+Song. Every piece of water joins the rest.
 North-south streets: x -145, -55 (the north gate street), 45 (the south gate street) and 135. East-west
 streets: the two canal banks (z -25 and 22), N2 (z -105, from the west gate to the Ming garden), S2
 (z 88, the market street to the east gate) and lanes at z -185 and 167. Houses stand in rows back
@@ -218,8 +225,10 @@ and the pagoda north-west (-121, -140.5 and -84, -121.5), the later temple and p
 south-west; the guild theatre (-33.5, -129.5); the Confucian temple and academy south-east
 (68, 136.5) beside the merchant's mansion (110.5, 116.5); the market and the inns along both banks
 of the canal south of the main canal, with the hero market at the central crossing (-38.2, 39.5);
-the Ming garden north-east (103.5, -100.5) with the museum of 2006 south of it, its blank north wall
-to the garden; the weaving bureau and the dye works north-east (64.5 and 157, -127.5). Outside the
+the Ming garden north-east (103.5, -100.5) with the museum of 2006 north of it (105, -156.5; a Kunqu
+pavilion stands there from 1580 until it is cleared for the museum), the museum's garden court
+against the old garden's back wall, as the Suzhou Museum lies beside the Humble Administrator's
+Garden; the weaving bureau and the dye works north-east (64.5 and 157, -127.5). Outside the
 west gate the suburb street (x -270) and the wharves and the customs house on the Grand Canal
 (x -286). North of the moat from 1906: the station road (z -334), the railway (z -360), the
 station (-55, -350.5), the filatures and the straw huts (z about -300). Further north from the
@@ -242,6 +251,19 @@ stretch either side of the west gate is kept and the gate stands. Gates and wall
 the east side in 2012. Farms are cleared about 2006 to 2008. Inside the moat nothing built after
 1990 is taller than about 24 m.
 
+**Open ground.** The wall takes in far more land than the first town needs, and what is not yet
+built on is farmed (`fields.ts`). The ground between the streets and the canals is cut into small
+fields; each is a paddy from the year it is reclaimed (the bands nearest the main canal first, the
+rest by 300 BC) until the Tang, a kitchen garden from 700 until the wall comes down, and a few trees
+after 1958 on the little never built on. A field goes in the year the first plot that touches it is
+built: the file works that out from `plots.ts` and the lineages, so a new or moved plot clears its
+own ground. Fields stop 2 m short of every street and canal line.
+
+**Checking the plan.** `cd apps/town && npx tsx tools/site-audit.ts china - <dir>` draws the plan of
+a spread of years as PNGs and lists every place where a building, a field, a tree, water or a
+street lies on another. Run it after moving a plot, a street or a channel. What it still lists is
+meant: house steps and gates meeting the water at their edge, an official car in the yamen's court.
+
 **How the wall is drawn.** `town-walls.ts` is its own circuit rather than the kit's
 `wallCircuit` (which closes on a river): each side is drawn in its own frame from corner to gate to
 corner, broken at the main canal (the wall ends at z -20 and 20 on the east and west sides, where
@@ -250,7 +272,8 @@ own phase: earth (-514), Han (-200), brick (922), none 1276 to 1351, Yuan and Mi
 (1662), Qing with the 1931 gap, the stretch kept from 1958, the stretch rebuilt in 2012.
 
 **Water and ground, for whoever edits it.** There is exactly one `river` (the main canal). All
-other water is dug by props (`water.ts`): each channel is an open-ended rectangle 2.4 m deep with a
+other water is dug by props (`water.ts`): each channel is a rectangle 2.4 m deep, open at every edge
+where it meets other water and closed at the head of a dead-end branch, with a
 water sheet at y -1.2 (kept clear of the river's own ribbon, which spans z -11.5 to 11.5) and, from
 its stone year, a bank wall and coping along every edge that is not a plot's own canal side. The
 ground is fine only where it has to be (`ground.ts`). The main sheet's fine band covers the main

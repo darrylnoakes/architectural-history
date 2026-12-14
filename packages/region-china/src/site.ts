@@ -1,14 +1,22 @@
 import { P, mix, smoothstep, type Site, type SiteProp } from '@ah/kit';
 import bridgeLineage from './lineages/bridge';
 import farm from './lineages/farm';
+import home from './lineages/home';
 import inn from './lineages/inn';
 import lane from './lineages/lane';
+import mansion from './lineages/mansion';
 import market from './lineages/market';
+import pagoda from './lineages/pagoda';
+import school from './lineages/school';
 import silk from './lineages/silk';
+import stage from './lineages/stage';
 import station from './lineages/station';
+import temple from './lineages/temple';
 import wall from './lineages/wall';
+import yamen from './lineages/yamen';
 import { plots } from './plots';
 import { bridgeProps } from './town/bridges';
+import { builtGround, fieldProps } from './town/fields';
 import { DETAIL, PATCHES } from './town/ground';
 import { CANAL, GRAND, MOAT, RING, STREET, WATER, WALL } from './town/plan';
 import { roads } from './town/roads';
@@ -28,7 +36,8 @@ import { wallClearings, wallProps } from './town-walls';
  * lesser canals run east-west behind the rows of houses: every channel but the river is dug by a prop
  * (town/water.ts). Streets run between the rows, with bridge props where they cross a canal
  * (town/bridges.ts). The plan's numbers are in town/plan.ts; the streets, with their years, in
- * town/roads.ts; the wall circuit in town-walls.ts; the scenery of each age in town/scenery.ts.
+ * town/roads.ts; the wall circuit in town-walls.ts; the fields and gardens on the ground not yet
+ * built on in town/fields.ts; the rest of the scenery of each age in town/scenery.ts.
  *
  * The ground is level at y = 0 everywhere the town reaches (all water stands at y = -1.2, the river's
  * level); the only relief is a range of low hills far to the south-west, towards Lake Tai.
@@ -39,6 +48,10 @@ const STRIPS = ['market', 'inn', 'lane', 'station', 'silk', 'wall', 'farm'];
 const sizes: Record<string, [number, number]> = Object.fromEntries(
   [market, inn, lane, station, silk, wall, farm, bridgeLineage].map((l) => [l.id, l.plotSize]),
 );
+
+/** The ground each plot takes and from when, for the fields that are farmed until then (the museum is wider than its plot). */
+const LINEAGES = [home, lane, mansion, temple, pagoda, yamen, market, silk, bridgeLineage, school, inn, stage, wall, station, farm];
+const BUILT = builtGround(plots, LINEAGES, 2025, { 'school-museum': [50, 50] });
 
 /** The main canal's stone quays inside the walls (and in the west suburb), from 1050, broken at the bridge plots. */
 const BRIDGES_X = plots.filter((p) => p.lineage === 'bridge').map((p) => p.x);
@@ -119,6 +132,7 @@ export const site: Site = {
     lake,
     ...wallProps,
     ...bridgeProps,
+    ...fieldProps(BUILT),
     ...sceneryProps,
   ],
   view: { target: [-10, 0, -20], distance: 560, azimuth: 0.55, polar: 0.92 },

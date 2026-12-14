@@ -1,5 +1,5 @@
 import { P, mix, tint, type Builder, type Plot, type SiteProp } from '@ah/kit';
-import { CANAL, DEPTH, GRAND, MOAT, RING, RIVER_HALF, WATER } from './plan';
+import { BLOCK, CANAL, DEPTH, GRAND, MOAT, RING, RIVER_HALF, WATER } from './plan';
 
 /*
  * The water the site digs. There is one river in the engine, and it is the main east-west canal
@@ -15,6 +15,12 @@ import { CANAL, DEPTH, GRAND, MOAT, RING, RIVER_HALF, WATER } from './plan';
  * none overlaps another. From 1050 (the Song) the banks inside the walls are faced with stone; the
  * moat from 1351, when the wall was rebuilt. The stone is left off wherever a plot's own canal strip
  * carries on from the bank (it is worked out from the plots, below).
+ *
+ * Every channel joins the rest of the water. The canals behind the rows north of the main canal (N1,
+ * N3) and the one south of it (S3) are branches that come in from the canals inside the wall and stop
+ * at a street: the yamen, the temples and the great houses stand across their lines further in. A
+ * branch like this is a "bang", a dead-end creek, and Suzhou has many. Its head is a closed end with
+ * a landing: a timber staging at first, stone steps down to the water from the Song.
  */
 
 export type Rect = { x0: number; x1: number; z0: number; z1: number };
@@ -32,6 +38,8 @@ interface Channel {
   stone?: number;
   /** Rectangles of water surface. Left out: the dig less the river band. */
   water?: Rect[];
+  /** The end at which a dead-end branch stops (the other end joins a canal). */
+  head?: 'west' | 'east';
 }
 
 /** The dig less the band of the river's own water. */
@@ -68,16 +76,13 @@ export const CHANNELS: Channel[] = [
   { id: 'canal-n5', since: -514, stone: 1050, dig: R(RING.west[0], RING.east[1], CANAL.N5[0], CANAL.N5[1]) },
   { id: 'canal-s5', since: -514, stone: 1050, dig: R(RING.west[0], RING.east[1], CANAL.S5[0], CANAL.S5[1]) },
   { id: 'canal-s1', since: -514, stone: 1050, dig: R(RING.west[1], RING.east[0], CANAL.S1[0], CANAL.S1[1]) },
-  { id: 'canal-n1-west', since: -514, stone: 1050, dig: R(RING.west[1], -30, CANAL.N1[0], CANAL.N1[1]) },
-  { id: 'canal-n1-centre', since: -514, stone: 1050, dig: R(20, 79, CANAL.N1[0], CANAL.N1[1]) },
-  { id: 'canal-n1-east', since: -514, stone: 1050, dig: R(138.5, RING.east[0], CANAL.N1[0], CANAL.N1[1]) },
-  // ---- the canals of the Sui and Tang city
-  { id: 'canal-n3-west', since: 610, stone: 1050, dig: R(RING.west[1], -148.5, CANAL.N3[0], CANAL.N3[1]) },
-  { id: 'canal-n3-east', since: 610, stone: 1050, dig: R(138.5, RING.east[0], CANAL.N3[0], CANAL.N3[1]) },
-  { id: 'canal-s3-west', since: 610, stone: 1050, dig: R(RING.west[1], -148.5, CANAL.S3[0], CANAL.S3[1]) },
-  { id: 'canal-s3-temple', since: 610, stone: 1050, dig: R(-101, -58.5, CANAL.S3[0], CANAL.S3[1]) },
-  { id: 'canal-s3-centre', since: 610, stone: 1050, dig: R(-5, 41.5, CANAL.S3[0], CANAL.S3[1]) },
-  { id: 'canal-s3-east', since: 610, stone: 1050, dig: R(138.5, RING.east[0], CANAL.S3[0], CANAL.S3[1]) },
+  // N1 comes in from both sides and stops at the streets either side of the yamen's block
+  { id: 'canal-n1-west', since: -514, stone: 1050, head: 'east', dig: R(RING.west[1], BLOCK.W1[1], CANAL.N1[0], CANAL.N1[1]) },
+  { id: 'canal-n1-east', since: -514, stone: 1050, head: 'west', dig: R(BLOCK.E1[0], RING.east[0], CANAL.N1[0], CANAL.N1[1]) },
+  // ---- the branches of the Sui and Tang city, one block deep
+  { id: 'canal-n3-west', since: 610, stone: 1050, head: 'east', dig: R(RING.west[1], BLOCK.W0[1], CANAL.N3[0], CANAL.N3[1]) },
+  { id: 'canal-n3-east', since: 610, stone: 1050, head: 'west', dig: R(BLOCK.E0[0], RING.east[0], CANAL.N3[0], CANAL.N3[1]) },
+  { id: 'canal-s3-west', since: 610, stone: 1050, head: 'east', dig: R(RING.west[1], BLOCK.W0[1], CANAL.S3[0], CANAL.S3[1]) },
 ];
 
 /**
@@ -174,6 +179,57 @@ function drawBank(b: Builder, k: Bank, stone: number): void {
   place(face, k.at - k.water * 1.5, 0.0, 0.1, tint(stone, 0.06));
 }
 
+// ------------------------------------------------------------------ the landings at the heads of the branches
+
+const STAGING = mix(P.oak, P.tungOilWood, 0.4);
+
+/**
+ * The landing at the head of a dead-end branch, where boats tie up at the street: a timber staging
+ * on posts until the banks are faced, then stone steps down along the head wall to a slab just above
+ * the water.
+ */
+function landings(c: Channel): SiteProp[] {
+  const d = c.dig;
+  const hx = c.head === 'east' ? d.x1 : d.x0;
+  const w = c.head === 'east' ? -1 : 1; // the water lies this way from the head
+  const zc = (d.z0 + d.z1) / 2;
+  const out: SiteProp[] = [];
+  const timber: SiteProp = {
+    id: `water-landing-${c.id}-timber`,
+    build(b) {
+      const x = hx + w * 1.5;
+      b.box(1.7, 0.1, 3.2, STAGING, { at: [x, WATER + 0.35, zc], jitter: false });
+      for (const sx of [-0.7, 0.7]) for (const sz of [-1.4, 1.4]) b.cyl(0.09, DEPTH - 0.75, tint(STAGING, -0.12), { at: [x + sx, -DEPTH, zc + sz], segs: 5, jitter: false });
+      // two plank steps up the bank
+      b.box(0.9, 0.08, 1.0, STAGING, { at: [hx + w * 0.75, WATER + 0.62, zc], jitter: false });
+      b.box(0.7, 0.08, 1.0, STAGING, { at: [hx + w * 0.25, WATER + 0.92, zc], jitter: false });
+    },
+  };
+  if (c.since !== undefined) timber.since = c.since;
+  if (c.stone !== undefined) timber.until = c.stone;
+  out.push(timber);
+  if (c.stone !== undefined) {
+    const stone = c.stone < 1300 ? mix(P.wukangStone, P.qingLimestone, 0.5) : mix(P.jinshanGranite, P.qingLimestone, 0.35);
+    out.push({
+      id: `water-landing-${c.id}-stone`,
+      since: c.stone,
+      build(b) {
+        // the flight runs along the head wall from the north bank down to a slab in the middle
+        const x = hx + w * 1.6;
+        const z0 = d.z0 + 0.3;
+        for (let k = 0; k < 4; k++) {
+          const top = -0.2 * (k + 1);
+          b.box(1.4, top + 2.1, 0.6, tint(stone, k % 2 ? 0.03 : -0.02), { at: [x, -2.1, z0 + 0.3 + k * 0.6], jitter: false });
+        }
+        b.box(1.4, 1.1, 3.0, stone, { at: [x, -2.1, z0 + 2.4 + 1.5], jitter: false });
+        // a mooring stone on the coping at each corner
+        for (const z of [d.z0 - 0.6, d.z1 + 0.6]) b.box(0.3, 0.55, 0.3, tint(stone, -0.08), { at: [hx - w * 0.5, 0.1, z], jitter: false });
+      },
+    });
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------ the props
 
 const BED = mix(P.mud, P.paddyWater, 0.3);
@@ -188,12 +244,15 @@ export function waterProps(plots: Plot[], sizes: Record<string, [number, number]
       until: c.until,
       build(b) {
         const d = c.dig;
-        b.dig([[d.x0, d.z0], [d.x1, d.z0], [d.x1, d.z1], [d.x0, d.z1]], DEPTH, { color: BED, open: [0, 1, 2, 3] });
+        // edges run north, east, south, west; a branch's head is a closed end, sloped like a bank
+        const closed = c.head === 'east' ? 1 : c.head === 'west' ? 3 : -1;
+        b.dig([[d.x0, d.z0], [d.x1, d.z0], [d.x1, d.z1], [d.x0, d.z1]], DEPTH, { color: BED, open: [0, 1, 2, 3].filter((e) => e !== closed) });
         for (const w of sheets(c)) {
           b.box(w.x1 - w.x0, 0.04, w.z1 - w.z0, P.water, { at: [(w.x0 + w.x1) / 2, WATER - 0.04, (w.z0 + w.z1) / 2], mat: 'glass', jitter: false });
         }
       },
     });
+    if (c.head) props.push(...landings(c));
   }
   // the stone banks, by the year they were faced
   const byYear = new Map<number, Channel[]>();

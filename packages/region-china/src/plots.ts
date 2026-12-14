@@ -8,13 +8,14 @@ import { BLOCK, E, GATE, N, ROW, S, W } from './town/plan';
  *
  * A walled city in Jiangnan, longer north to south, with a moat all round. The Grand Canal comes
  * down the west side and turns east along the south, where it is the moat. Inside, a grid of streets
- * with a canal behind every row of houses; the main east-west canal is the site's river, and the
- * bridge plots stand on it where the four north-south streets cross.
+ * with canals behind the rows of houses wherever a great compound does not stand across their line;
+ * the main east-west canal is the site's river, and the bridge plots stand on it where the four
+ * north-south streets cross.
  *
  * Inside the walls:
  *  - north of the main canal, the yamen faces the canal at the centre; the temple and its pagoda stand
  *    in the north-west, the theatre and (from 1860) the Taiping palace behind the yamen, the silk
- *    works and the Ming garden with (from 2006) the museum in the north-east;
+ *    works and the Ming garden in the north-east, with the museum (from 2006) north of the garden;
  *  - south of it, the commercial band: shops, inns and lanes back to back on the canal S1, with the
  *    market at the central crossing (the hero bridge at x = -55 and the street to the north gate);
  *    behind them more house rows, the second temple and pagoda, the merchant's mansion, the
@@ -165,6 +166,17 @@ const homePlots: Plot[] = [
   ...[555, 590].map((x, i) => plot('home', `home-tower-${i + 4}`, x, -93.5, S, { since: 2012, lag: 0.3 + 0.3 * i })),
 ];
 
+/*
+ * Three Ming houses on the north bank east of the south-gate road, backing on the canal N1. They are
+ * written out with their own seeds and lags, and listed last, so that adding them moves no other
+ * plot's seed or lag.
+ */
+const bankHomes: Plot[] = [
+  { id: 'home-a-14', lineage: 'home', x: 85.9, z: ROW.A - SET_BACK, rotY: S, seed: 4127, since: 1450, lag: 0.35, keep: 'skywell-house' },
+  { id: 'home-a-15', lineage: 'home', x: 100.9, z: ROW.A - SET_BACK, rotY: S, seed: 7309, since: 1450, lag: 0.6, struck: struck.taiping, keep: 'rebuilt-house' },
+  { id: 'home-a-16', lineage: 'home', x: 115.9, z: ROW.A - SET_BACK, rotY: S, seed: 2853, since: 1450, lag: 0.2, keep: 'courtyard-house' },
+];
+
 // ================================================================== the commercial band south of the main canal
 
 // rows A' (facing north onto the south bank street) and B' (facing south onto S2), back to back on S1
@@ -269,14 +281,15 @@ const schoolPlots: Plot[] = [
   plot('school', 'school-academy', 68.0, 136.5, S, { hero: true, keep: 'academy' }),
   plot('school', 'school-mission', 310, -96.5, S, { since: 1903, keep: 'mission-college' }),
   plot('school', 'school-big-roof', 40, -489.3, S, { since: 1954, keep: 'big-roof-block' }),
-  plot('school', 'school-museum', 103.5, -53.5, S, { since: 2006 }),
+  // the museum north of the Ming garden, its garden court against the old garden's back wall
+  plot('school', 'school-museum', 105, -156.5, N, { since: 2006 }),
 ];
 
 const stagePlots: Plot[] = [
   // the theatre behind the yamen, kept as the guild theatre of 1765
   plot('stage', 'stage-guild', -33.5, -129.5, S, { hero: true, keep: 'guild-theatre' }),
-  // a Kunqu pavilion on the north bank, cleared for the museum
-  plot('stage', 'stage-kunqu', 106.5, -46.5, S, { since: 1580, keep: 'kunqu-pavilion', until: 2005 }),
+  // a Kunqu pavilion in the gardens north of the Ming garden, cleared for the museum
+  plot('stage', 'stage-kunqu', 105.5, -163.5, N, { since: 1580, keep: 'kunqu-pavilion', until: 2005 }),
   // the new stage of 1915, a cinema from 1932
   plot('stage', 'stage-cinema', 158, 115, N, { since: 1915, keep: 'art-deco-cinema' }),
   plot('stage', 'stage-club', -45, -490.9, S, { since: 1953, keep: 'workers-club' }),
@@ -376,6 +389,7 @@ export const plots: Plot[] = [
   ...wallPlots,
   ...stationPlots,
   ...farmPlots,
+  ...bankHomes,
 ];
 
 /** The commercial blocks, for the site's scenery (kept here so the two agree). */

@@ -63,6 +63,15 @@ the named features up close on foot.
   `npx tsx tools/plot-clearance.ts <region>` from `apps/town`: it lists every pair of plots whose
   buildings share ground while both stand, and every building that reaches onto a carriageway.
   Bridges cross their roads' ends and are listed too; nothing else should be.
+- Those two tools look only at what stands more than 0.3 m high, so they cannot see a field laid
+  across a street, a house built in a paddy, or a canal that stops in the middle of a block. After
+  laying out or changing a site's water, streets or scenery, run
+  `npx tsx tools/site-audit.ts <region> - <dir>` from `apps/town`: for a spread of years (or a comma
+  list in place of `-`) it draws everything that stands, flat or tall, into a plan, writes the plan
+  of each year to `<dir>` as a PNG with every clash in red, and lists the clashes: building on
+  building, building on scenery or in water, scenery in water or on a street, a street crossing
+  water with no bridge. Look at the plans as well as the list: a canal that joins nothing is not a
+  clash, but it is plain on the plan.
 - A new stage in a lineage changes every plot of that lineage that does not `keep` an older one:
   such a plot adopts the stage, and a stage without `builtUntil` also changes the dates of the one
   before it. Before adding a stage, save `npx tsx tools/plot-schedule.ts <region>` (from
