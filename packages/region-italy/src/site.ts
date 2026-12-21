@@ -119,8 +119,8 @@ const roads: Road[] = [
   // behind the villas, to join the old road well north of the gate
   { id: 'boulevard-ring', kind: 'main', pts: [[146, -128], [132, -142], [52, -142], [42, -152], [42, -212], [8.7, -228]], since: 1880 },
   { id: 'boulevard-south', kind: 'main', pts: [[146, 113], [146, 136]], since: 1880 },
-  { id: 'footbridge-path-north', kind: 'lane', pts: [[-36, 74], [-36, 79]], since: 2008 },
-  { id: 'footbridge-path-south', kind: 'lane', pts: [[-36, 113], [-36, 136]], since: 2008 },
+  { id: 'footbridge-path-north', kind: 'path', pts: [[-36, 74], [-36, 79]], since: 2008 },
+  { id: 'footbridge-path-south', kind: 'path', pts: [[-36, 113], [-36, 136]], since: 2008 },
 
   // --- the quarter by the station east of the boulevard bridge: the viale carried on east, two cross
   // streets and a street along the tracks; then on to the factories down the river

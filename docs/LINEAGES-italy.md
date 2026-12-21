@@ -193,7 +193,7 @@ town the central plot will keep its Baroque palace; the villas of 1790 onward st
 | 1790 | `neoclassical-villa` | A villa at the edge of town with a temple-front portico and a landscape garden |
 | 1905 | `liberty-villa` | A Stile Liberty villino: asymmetry, a turret, flowing ironwork, ceramic friezes of flowers. Cameo: Villino Ruggeri, Pesaro; Basile in Palermo |
 | 1936 | `rationalist-villa` | A white Rationalist villa: flat roof, strip windows, a terrace, thin columns. Cameo: Figini's house in the Villaggio dei Giornalisti, Milan |
-| 2008 | `contemporary-villa` | A contemporary house of stone, glass and weathering steel set into the hillside |
+| 2008 | `contemporary-villa` | A contemporary house of stone, glass and weathering steel with earth banked against its back |
 
 ## duomo: "The Temple and the Cathedral"
 
