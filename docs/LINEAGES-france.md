@@ -87,11 +87,33 @@ south-west; the abbey is outside the east gate, the castle on its hill beyond th
 château at the end of an avenue to the north, and the faubourg, the station and the quarters of the
 last two centuries across the river. Every stage of every lineage stands somewhere.
 
+Nothing stands without a way to it. Before the Roman streets the forge on the river bank and the
+sanctuary each have a track off the Grande Rue (the sanctuary's becomes the cathedral's parvis). A
+close runs along the north flank of the cathedral from the corner of the parvis; the bishop's palace
+of 1180 has its gate on it, and from 1760 the rue Royale, which leaves the road to Reims between
+the last house and the foot of the rampart and passes the intendance and the prefecture, comes out
+at its east end. The lane to the market place keeps to the foot of the late Roman wall, clear of its
+towers, until that wall comes down in 1200, and is then straightened onto its line. Through each of
+the three outer gates the road is the full width of the country road while the gate is the Gaulish
+one or the Roman arch; from the wall of 1200 on it narrows a few paces short of the gate to a lane
+as wide as the gate's passage and the bridge over its ditch. The library of 1927 stands back from
+the boulevard behind a paved forecourt.
+
+The railway of 1849 runs east and west along the valley, south of the river and never across it:
+below the zone industrielle the river swings south towards the line and then runs on east beside
+it. Three roads cross the line on the level (`CROSSINGS` in `site.ts`): the road to Paris, the rue
+du Faubourg, and a field lane east of the mills, the chemin des Prés, which the avenue of the ZUP
+follows from 1962. Each has a floor between the rails, and gates and a keeper's cabin until the
+1960s, then automatic half barriers and lights; the trains that stop at the TGV station of 2007 run
+on this old line at its speed, so the crossings stay. The grain silo's siding leaves the line by a
+turnout.
+
 After 1840 the town grows out of its walls to about 200 plots, on new ground in the order such
 towns did (each plot has its `since`):
 
 - **The railway age (1840 to 1914).** Spinning mills on the south bank below the town, along the
-  rue des Filatures. Beyond the line, crossed at grade, a workers' faubourg: courées, flats over
+  rue des Filatures, which is laid out with the first of them (1840) from the end of the track
+  along the bank. Beyond the line, crossed at grade, a workers' faubourg: courées, flats over
   shops, houses of 1900, an iron market hall and a brasserie at the level crossing, along the rue
   du Faubourg, the rue de la Voie and the rue des Tisserands, with allotments behind. From the
   1880s three steam weaving mills of the woollen trade (`usine`), which burn coal and do not need

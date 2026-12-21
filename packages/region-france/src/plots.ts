@@ -101,7 +101,8 @@ const CJ = CITE_JARDIN;
 export const plots: Plot[] = [
   // --- the cathedral, with its west front on the parvis and the bishop's palace on its north side
   { id: 'cathedrale', lineage: 'cathedrale', x: 60, z: -40, rotY: W, seed: 11, hero: true },
-  { id: 'eveche', lineage: 'pouvoir', x: 60, z: -76, rotY: S, seed: 12, since: 1180, keep: 'bishops-palace' },
+  // (its gate opens on the close along the cathedral's north flank: `CLOSE` in `site.ts`)
+  { id: 'eveche', lineage: 'pouvoir', x: 60, z: -79, rotY: S, seed: 12, since: 1180, keep: 'bishops-palace' },
 
   // --- the town hall on the Grand'Place: the belfry stands from 1260, is ruined in 1915 and rebuilt
   { id: 'pouvoir', lineage: 'pouvoir', x: -32, z: -73, rotY: S, seed: 13, hero: true, skip: ['bishops-palace', 'intendance', 'prefecture', 'cite-administrative', 'civic-centre'], struck: greatWar },
@@ -293,7 +294,8 @@ export const plots: Plot[] = [
   { id: 'maison-bd-2', lineage: 'maison', x: -112, z: -142.5, rotY: S, seed: 139, since: 1900, lag: 0.1, struck: greatWar, keep: 'reconstruction-house' },
   { id: 'maison-bd-3', lineage: 'maison', x: -52, z: -142.5, rotY: S, seed: 140, since: 1900, lag: 0.3, struck: greatWar, keep: 'reconstruction-house' },
   { id: 'maison-bd-4', lineage: 'maison', x: -38, z: -142.5, rotY: S, seed: 141, since: 1890, lag: 0.85, keep: 'immeuble-bourgeois' },
-  { id: 'maison-bo-1', lineage: 'maison', x: -164.5, z: -105, rotY: E, seed: 142, since: 1890, lag: 0.8, keep: 'immeuble-bourgeois' },
+  // (on the town side of the west boulevard: across it the ground is already climbing the castle hill)
+  { id: 'maison-bo-1', lineage: 'maison', x: -135.5, z: -105, rotY: W, seed: 142, since: 1890, lag: 0.8, keep: 'immeuble-bourgeois' },
   { id: 'maison-bo-2', lineage: 'maison', x: -164.5, z: -119, rotY: E, seed: 143, since: 1900, lag: 0.4, struck: greatWar, keep: 'reconstruction-house' },
   // the avenue, east side
   { id: 'maison-av-1', lineage: 'maison', x: -113.5, z: -163, rotY: W, seed: 144, since: 1895, lag: 0.85, keep: 'immeuble-bourgeois' },
@@ -396,7 +398,7 @@ export const plots: Plot[] = [
   // --- the logistics platform (2006) on the rue des Entrepôts, its back to the rocade
   { id: 'plateforme-logistique', lineage: 'usine', x: ENTREPOTS.x + 26.5, z: -56, rotY: W, seed: 228, since: ENTREPOTS.since, lag: 0.05 },
   // --- an écoquartier on the ground of the demolished mill
-  { id: 'eco-3', lineage: 'maison', x: 234, z: 121.5, rotY: S, seed: 214, since: 2014 },
-  { id: 'eco-4', lineage: 'maison', x: 250, z: 121.5, rotY: S, seed: 215, since: 2014, lag: 0.25 },
-  { id: 'eco-5', lineage: 'maison', x: 266, z: 121.5, rotY: S, seed: 216, since: 2014, lag: 0.5 },
+  { id: 'eco-3', lineage: 'maison', x: 235.5, z: 121.5, rotY: S, seed: 214, since: 2014 },
+  { id: 'eco-4', lineage: 'maison', x: 251.5, z: 121.5, rotY: S, seed: 215, since: 2014, lag: 0.25 },
+  { id: 'eco-5', lineage: 'maison', x: 267.5, z: 121.5, rotY: S, seed: 216, since: 2014, lag: 0.5 },
 ];
