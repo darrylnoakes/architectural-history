@@ -16,11 +16,11 @@ import wall from './lineages/wall';
 import yamen from './lineages/yamen';
 import { plots } from './plots';
 import { bridgeProps } from './town/bridges';
-import { builtGround, fieldProps } from './town/fields';
+import { builtGround, fieldClearings, fieldProps } from './town/fields';
 import { DETAIL, PATCHES } from './town/ground';
 import { CANAL, GRAND, MOAT, RING, STREET, WATER, WALL } from './town/plan';
 import { roads } from './town/roads';
-import { sceneryProps } from './town/scenery';
+import { mulberryClearings, railClearings, sceneryProps } from './town/scenery';
 import { CHANNELS, riverQuays, waterProps } from './town/water';
 import { wallClearings, wallProps } from './town-walls';
 
@@ -102,6 +102,49 @@ function channelClearings(): { x: number; z: number; r: number }[] {
   return out;
 }
 
+/**
+ * The engine keeps its trees out of a circle round each plot that just covers the lineage's plot.
+ * These buildings are larger than that (a tower is 30 m square on a house plot, the high-speed
+ * station 90 m wide on a wharf's), so their real ground is cleared here: half the width and half the
+ * depth of each, in the plot's own frame, by the start of the plot's id.
+ */
+const OVERSIZE: [string, number, number][] = [
+  ['home-tower', 15, 15],
+  ['station-coach', 23, 15],
+  ['station-high-speed', 45, 26],
+  ['market-mall', 35, 30],
+  ['temple-new', 30, 40.5],
+  ['stage-arts', 28, 25.5],
+  ['yamen-civic', 40, 30],
+  ['silk-filature', 25, 18.6],
+  ['silk-state', 25, 20.3],
+  ['silk-park', 30.3, 20.5],
+  ['lane-unit', 22, 7],
+  ['lane-estate', 22, 15],
+  ['lane-village', 22.1, 12.2],
+  ['farm-commune', 22, 18],
+  ['inn-tower', 18, 18],
+];
+function oversizeClearings(): { x: number; z: number; r: number }[] {
+  const out: { x: number; z: number; r: number }[] = [];
+  for (const p of plots) {
+    const big = OVERSIZE.find(([id]) => p.id.startsWith(id));
+    if (!big) continue;
+    const [, hw, hd] = big;
+    // a row of circles along the longer side
+    const turned = Math.abs(Math.sin(p.rotY)) > 0.5;
+    const [hx, hz] = turned ? [hd, hw] : [hw, hd];
+    const n = Math.max(1, Math.round(Math.max(hx, hz) / Math.min(hx, hz)));
+    const long = Math.max(hx, hz);
+    const r = Math.hypot(Math.min(hx, hz), long / n) + 2;
+    for (let i = 0; i < n; i++) {
+      const t = -long + ((2 * i + 1) * long) / n;
+      out.push(hx >= hz ? { x: p.x + t, z: p.z, r } : { x: p.x, z: p.z + t, r });
+    }
+  }
+  return out;
+}
+
 export const site: Site = {
   centre: [60, -60],
   radius: 600,
@@ -124,7 +167,7 @@ export const site: Site = {
   // the walled city, its moat, the west suburb and the Grand Canal beside it, the farms east of the moat
   detail: DETAIL,
   detailPatches: PATCHES,
-  clearings: [...wallClearings, ...channelClearings()],
+  clearings: [...wallClearings, ...channelClearings(), ...fieldClearings(), ...railClearings, ...mulberryClearings, ...oversizeClearings()],
   props: [
     ...waterProps(plots, sizes, STRIPS),
     riverQuays(quaySpans(RING.west[1], RING.east[0]), 1050, 'quays-city'),

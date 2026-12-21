@@ -12,7 +12,11 @@ import { CANAL, GATE, GRAND, OUT, RING, STREET, WALL } from './plan';
  * few dozen cars.
  *
  * Nothing here may lie across a plot, a street or a canal: `tools/site-audit.ts` in apps/town draws
- * the plan of any year and lists what does.
+ * the plan of any year and lists what does. It cannot see a thin post, though, and it expects street
+ * furniture on streets, so the lamps, poles, cars and bicycles are placed by these rules: nothing
+ * stands along a street before that street is laid (roads.ts has the years) or after it has gone;
+ * posts stand on the pavement and boards behind it; nothing is parked across the mouth of a side
+ * street or the line of a crossing.
  */
 
 type XZ = [number, number];
@@ -71,6 +75,54 @@ const railway = prop('railway', 1906, undefined, (b) => {
   }
 });
 
+/**
+ * The level crossing where the north road of 1953 crosses the two tracks: a deck of concrete slabs
+ * level with the rail heads, ramped at each side, a boom on each approach (drawn raised) and the
+ * crossing keeper's hut.
+ */
+const RAIL_TOP = 0.43;
+const levelCrossing = prop('level-crossing-north-road', 1953, undefined, (b) => {
+  const x = OUT.northRoad;
+  const [zs, zn] = OUT.railZ; // the south track and the north one
+  const slab = mix(P.concrete, P.concreteDark, 0.45);
+  const W = 10.4; // the carriageway and both pavements
+  const z0 = zn - 1.5;
+  const z1 = zs + 1.5;
+  b.box(W, RAIL_TOP, z1 - z0, slab, { at: [x, 0, (z0 + z1) / 2], jitter: false });
+  for (const s of [-1, 1]) {
+    const edge = s > 0 ? z1 : z0;
+    b.box(W, RAIL_TOP * 0.66, 0.7, slab, { at: [x, 0, edge + s * 0.35], jitter: false });
+    b.box(W, RAIL_TOP * 0.33, 0.7, slab, { at: [x, 0, edge + s * 1.05], jitter: false });
+  }
+  // the rails run through the deck in their grooves
+  for (const z of OUT.railZ) for (const t of [-1, 1]) b.box(W, 0.02, 0.1, P.steel, { at: [x, RAIL_TOP, z + t * 0.7175], jitter: false });
+  // a boom on the left of each approach, raised, striped red and white
+  for (const s of [-1, 1]) {
+    const px = x - s * 4.6;
+    const pz = (s > 0 ? z1 : z0) + s * 2.2;
+    b.box(0.5, 1.1, 0.5, P.concreteWhite, { at: [px, 0, pz], jitter: false });
+    for (let i = 0; i < 6; i++) {
+      const a = [px + s * (0.25 + i * 0.35), 1.0 + i * 1.1, pz] as [number, number, number];
+      const c = [px + s * (0.25 + (i + 1) * 0.35), 1.0 + (i + 1) * 1.1, pz] as [number, number, number];
+      b.beam(a, c, 0.12, 0.12, i % 2 ? P.white : P.sloganRed);
+    }
+  }
+  // the keeper's hut, east of the road on the town side
+  const hx = x + 8.2;
+  const hz = z1 + 4.2;
+  b.box(2.8, 2.5, 2.6, P.cementRender, { at: [hx, 0, hz], jitter: false });
+  b.box(3.3, 0.14, 3.1, P.greyTile, { at: [hx, 2.5, hz], jitter: false });
+  b.panel(0.8, 1.9, mix(P.doorRed, P.castIron, 0.5), { at: [hx - 1.41, 0, hz + 0.5], facing: '-x' });
+  b.panel(0.9, 0.8, P.windowDark, { at: [hx - 1.41, 1.2, hz - 0.6], facing: '-x' });
+  b.panel(1.2, 0.8, P.windowDark, { at: [hx, 1.2, hz - 1.31], facing: '-z' });
+  b.collider(2.8, 2.6, { at: [hx, 0, hz] });
+});
+
+/** Keep the woods off the line: the engine's trees know the roads and the plots, not the tracks or the viaduct. */
+export const railClearings: { x: number; z: number; r: number }[] = [];
+for (let x = -560; x <= 680; x += 5) railClearings.push({ x, z: (OUT.railZ[0] + OUT.railZ[1]) / 2, r: 4.6 });
+for (let x = -330; x <= 450; x += 9) railClearings.push({ x, z: -607.3, r: 9.2 });
+
 const HSR = { z: -590, slab: 4.6, z0: -614.3, z1: -600.25, tracks: [-602, -607] };
 const viaduct = prop('high-speed-viaduct', 2011, undefined, (b) => {
   const concrete = mix(P.concrete, P.concreteWhite, 0.3);
@@ -122,7 +174,26 @@ function boats(b: Builder, list: [number, number, boolean][], kinds: Kind[]): vo
   });
 }
 
+/**
+ * The ferry over the main canal east of the moat, where the path along the moat's bank comes down to
+ * the water on each side: a timber staging on each bank and a sampan to scull across. It plies from
+ * the Han, when farms stand on both banks, until the road bridge of 1966.
+ */
+const FERRY_TIMBER = mix(P.oak, P.tungOilWood, 0.4);
+const ferry = prop('boats-ferry-east', 100, 1966, (b) => {
+  const x = OUT.eastRoad;
+  for (const s of [-1, 1]) {
+    b.box(2.2, 0.12, 4.6, FERRY_TIMBER, { at: [x, -0.75, s * 9.2], jitter: false });
+    for (const px of [-0.9, 0.9]) for (const pz of [7.3, 9.2, 11.1]) b.cyl(0.1, 1.7, tint(FERRY_TIMBER, -0.12), { at: [x + px, -2.4, s * pz], segs: 5, jitter: false });
+    // plank steps up the bank to the path
+    b.box(1.4, 0.1, 0.9, FERRY_TIMBER, { at: [x, -0.5, s * 11.9], jitter: false });
+    b.box(1.4, 0.1, 0.9, FERRY_TIMBER, { at: [x, -0.25, s * 12.7], jitter: false });
+  }
+  b.group({ at: [x + 2.1, 0, -4.2], rotY: Math.PI / 2 }, () => boat(b, 'sampan', [0, 0, 0]));
+});
+
 const boatProps: SiteProp[] = [
+  ferry,
   prop('boats-village', -600, -514, (b) => boats(b, [[-150, 0, true], [-30, -2, true], [80, 2, true]], ['dugout'])),
   prop('boats-early', -514, 610, (b) => {
     boats(b, MOAT_BOATS, ['dugout', 'sampan']);
@@ -148,17 +219,26 @@ const boatProps: SiteProp[] = [
 // ================================================================== mulberries
 
 /** Mulberry rows in the farmland, from the Ming boom in silk until the communes. */
-const mulberries = prop('mulberries', 1550, 1958, (b) => {
+const MULBERRY = {
   // south of the Grand Canal: between the farms that back on it, and beyond the farms across the road
-  for (const z of [277, 287]) {
-    for (const [x0, x1] of [[-330, -252], [-209, -181], [-139, -111], [-69, -41], [1, 38], [52, 89], [131, 159], [201, 250]] as XZ[]) mulberryRow(b, [x0, z], [x1, z], 3.0, { s: 0.9 });
-  }
-  for (const z of [339, 347]) {
-    for (const [x0, x1] of [[-180, -70], [-40, 38], [52, 130]] as XZ[]) mulberryRow(b, [x0, z], [x1, z], 3.0, { s: 0.9 });
-  }
+  near: { z: [277, 287], spans: [[-330, -252], [-209, -181], [-139, -111], [-69, -41], [1, 38], [52, 89], [131, 159], [201, 250]] as XZ[] },
+  far: { z: [339, 347], spans: [[-180, -70], [-40, 38], [52, 130]] as XZ[] },
   // east of the moat, behind the farms on the road: clear of the east gate's road and the mission college
-  for (const x of [296, 304, 312]) for (const [z0, z1] of [[-180, -128], [40, 82], [94, 175]] as XZ[]) mulberryRow(b, [x, z0], [x, z1], 3.2, { s: 0.9 });
+  east: { x: [296, 304, 312], spans: [[-180, -128], [40, 82], [94, 175]] as XZ[] },
+};
+const mulberries = prop('mulberries', 1550, 1958, (b) => {
+  for (const rows of [MULBERRY.near, MULBERRY.far]) for (const z of rows.z) for (const [x0, x1] of rows.spans) mulberryRow(b, [x0, z], [x1, z], 3.0, { s: 0.9 });
+  for (const x of MULBERRY.east.x) for (const [z0, z1] of MULBERRY.east.spans) mulberryRow(b, [x, z0], [x, z1], 3.2, { s: 0.9 });
 });
+
+/** Keep the woods out of the mulberry rows (the ground is the growers', before the rows and after). */
+export const mulberryClearings: { x: number; z: number; r: number }[] = [];
+for (const rows of [MULBERRY.near, MULBERRY.far]) {
+  const zc = (rows.z[0] + rows.z[1]) / 2;
+  const r = (rows.z[1] - rows.z[0]) / 2 + 4;
+  for (const [x0, x1] of rows.spans) for (let x = x0; x <= x1 + 3; x += 6) mulberryClearings.push({ x: Math.min(x, x1), z: zc, r });
+}
+for (const [z0, z1] of MULBERRY.east.spans) for (let z = z0; z <= z1 + 4; z += 8) mulberryClearings.push({ x: MULBERRY.east.x[1], z: Math.min(z, z1), r: 12.5 });
 
 // ================================================================== trees
 
@@ -190,26 +270,36 @@ const boulevardTrees = prop('trees-boulevards', 1958, undefined, (b) => {
   }
 });
 
-/** Street trees of the new district, 2000. */
-const districtTrees = prop('trees-district', 2000, undefined, (b) => {
-  for (let x = 270; x <= 640; x += 18) {
-    b.tree(b.range(6, 8), { kind: 'round', at: [x, 0, -245 + 6] });
-    if (x > 340) b.tree(b.range(6, 8), { kind: 'round', at: [x, 0, -75 + 6] });
-    if (x < 455) b.tree(b.range(6, 8), { kind: 'round', at: [x, 0, 184 - 6] });
-  }
-  for (let z = -235; z <= -85; z += 18) b.tree(b.range(6, 8), { kind: 'round', at: [526, 0, z] });
-});
+/** Street trees of the new district, each row planted with its street: the park road, the temple road, the avenue. */
+const districtTrees: SiteProp[] = [
+  prop('trees-district', 2000, undefined, (b) => {
+    // (a gap where the street east of the civic centre comes in, x 520)
+    for (let x = 270; x <= 640; x += 18) if (Math.abs(x - 520) > 7) b.tree(b.range(6, 8), { kind: 'round', at: [x, 0, -245 + 6] });
+  }),
+  prop('trees-temple-road', 2007, undefined, (b) => {
+    for (let x = 270; x < 455; x += 18) b.tree(b.range(6, 8), { kind: 'round', at: [x, 0, 184 - 6] });
+  }),
+  prop('trees-avenue', 2008, undefined, (b) => {
+    for (let x = 342; x <= 640; x += 18) b.tree(b.range(6, 8), { kind: 'round', at: [x, 0, -75 + 6] });
+    for (let z = -235; z <= -85; z += 18) b.tree(b.range(6, 8), { kind: 'round', at: [526, 0, z] });
+  }),
+];
 
 // ================================================================== the street furniture of each age
 
-/** Wells at the street corners inside the walls, from the Tang: each in the corner of a crossing, on the street. */
+/**
+ * Wells at the street corners inside the walls, from the Tang: each in the corner of a crossing, on
+ * the street, as public wells stood while the streets were for walkers and the freight went by
+ * boat. They are filled and metalled over when the streets are widened for wheels in 1912 (the
+ * corner houses leave no room for them beside the carriageway).
+ */
 const [sx1, sx2, sx3, sx4] = STREET.x;
 const WELLS: XZ[] = [
   [sx1, STREET.N2], [sx2, STREET.N2], [sx3, STREET.N2], [sx4, STREET.N2],
   [sx1, STREET.S2], [sx2, STREET.S2], [sx3, STREET.S2], [sx4, STREET.S2],
   [sx2, STREET.S4], [sx3, STREET.S4],
 ];
-const wells = prop('wells', 700, undefined, (b) => {
+const wells = prop('wells', 700, 1912, (b) => {
   for (const [cx, cz] of WELLS) {
     // the south-west corner of the crossing (the lanes are narrower)
     const x = cx - 2.6;
@@ -247,39 +337,53 @@ const archways: SiteProp[] = [
  * Street lamps: electric ones on the main streets from 1912, tall modern ones from the 1980s. In the
  * old town the houses come right up to the street, so the posts stand at its very edge.
  */
-function lampsAlongX(b: Builder, z: number, x0: number, x1: number, step: number, style: 'gas' | 'modern', side: number): void {
+/** `skip`: places where a house's eaves come out to the kerb. */
+function lampsAlongX(b: Builder, z: number, x0: number, x1: number, step: number, style: 'gas' | 'modern', side: number, skip: number[] = []): void {
   for (let x = x0; x <= x1; x += step) {
-    if (STREET.x.some((s) => Math.abs(s - x) < 6)) continue;
+    if (STREET.x.some((s) => Math.abs(s - x) < 6) || skip.includes(x)) continue;
     lamp(b, style, [x, 0, z + side], side > 0 ? Math.PI : 0);
   }
 }
+/** Not on the main canal's banks, in the mouth of a cross street or over a canal that the street bridges. */
+const CROSS_STREETS = [STREET.bankN, STREET.bankS, STREET.N2, STREET.N4, STREET.S2, STREET.S4];
+const CROSS_CANALS = [CANAL.N1, CANAL.N3, CANAL.N5, CANAL.S1, CANAL.S3, CANAL.S5];
 function lampsAlongZ(b: Builder, x: number, z0: number, z1: number, step: number, style: 'gas' | 'modern', side: number): void {
   for (let z = z0; z <= z1; z += step) {
     if (Math.abs(z) < 22) continue;
+    if (CROSS_STREETS.some((s) => Math.abs(s - z) < 7) || CROSS_CANALS.some(([a, c]) => z > a - 1.5 && z < c + 1.5)) continue;
     lamp(b, style, [x + side, 0, z], side > 0 ? -Math.PI / 2 : Math.PI / 2);
   }
 }
 const lamps: SiteProp[] = [
   prop('lamps-old-town', 1912, undefined, (b) => {
-    lampsAlongX(b, STREET.bankN, -170, 170, 24, 'gas', -3.6);
-    lampsAlongX(b, STREET.bankS, -170, 170, 24, 'gas', 3.6);
-    lampsAlongX(b, STREET.S2, -170, 170, 26, 'gas', -3.6);
-    lampsAlongX(b, STREET.N2, -170, 70, 26, 'gas', 3.6);
-    lampsAlongZ(b, -55, -225, 195, 26, 'gas', 3.6);
-    lampsAlongZ(b, 45, -215, 205, 26, 'gas', -3.6);
+    // (none in front of the yamen's gate, x -5)
+    lampsAlongX(b, STREET.bankN, -170, -26, 24, 'gas', -3.8);
+    lampsAlongX(b, STREET.bankN, 22, 170, 24, 'gas', -3.8, [118]);
+    lampsAlongX(b, STREET.bankS, -170, 170, 24, 'gas', 3.8);
+    lampsAlongX(b, STREET.S2, -170, 170, 26, 'gas', -3.8);
+    lampsAlongX(b, STREET.N2, -170, 70, 26, 'gas', 3.8, [64]);
+    lampsAlongZ(b, -55, -216, 195, 26, 'gas', 3.8);
+    lampsAlongZ(b, 45, -216, 205, 26, 'gas', -3.8);
   }),
   prop('lamps-station', 1912, undefined, (b) => lampsAlongX(b, OUT.stationRoad, -290, 250, 30, 'gas', 4.8)),
   prop('lamps-boulevards', 1980, undefined, (b) => {
     lampsAlongX(b, WALL.north, -195, 195, 32, 'modern', 4.8);
     lampsAlongX(b, WALL.south, -195, 195, 32, 'modern', -4.8);
-    lampsAlongZ(b, -55, -560, -340, 34, 'modern', 4.8);
-    lampsAlongZ(b, 0, -550, -340, 34, 'modern', -4.8);
+    // the north road as far as the workers' villages (the old road north from the station went in 1906)
+    lampsAlongZ(b, OUT.northRoad, -448, -340, 34, 'modern', -4.8);
   }),
-  prop('lamps-district', 2000, undefined, (b) => {
-    lampsAlongX(b, -245, 265, 650, 30, 'modern', 4.8);
-    lampsAlongX(b, -75, 340, 630, 30, 'modern', -4.8);
-    lampsAlongX(b, 184, 265, 455, 30, 'modern', -4.8);
-    lampsAlongX(b, -570, -195, 195, 34, 'modern', 4.8);
+  prop('lamps-district', 2000, undefined, (b) => lampsAlongX(b, -245, 265, 650, 30, 'modern', 4.8)),
+  prop('lamps-temple-road', 2007, undefined, (b) => lampsAlongX(b, 184, 265, 455, 30, 'modern', -4.8)),
+  prop('lamps-avenue', 2008, undefined, (b) => {
+    // not in the mouth of the street east of the civic centre (x 520)
+    lampsAlongX(b, -75, 340, 490, 30, 'modern', -4.8);
+    lampsAlongX(b, -75, 550, 630, 30, 'modern', -4.8);
+  }),
+  prop('lamps-high-speed', 2011, undefined, (b) => {
+    lampsAlongZ(b, OUT.northRoad, -550, -482, 34, 'modern', -4.8);
+    // along the station's two roads, clear of its front (x -45 to 45)
+    lampsAlongX(b, -570, -195, -60, 34, 'modern', 4.8);
+    lampsAlongX(b, -570, 77, 195, 34, 'modern', 4.8);
   }),
 ];
 
@@ -289,19 +393,28 @@ const poles = prop('poles', 1930, 2000, (b) => {
     b.cyl(0.12, 8.0, mix(P.oakDark, P.concreteDark, 0.3), { at: [x, 0, z], segs: 5, rTop: 0.09, jitter: false });
     b.box(1.6, 0.1, 0.1, P.oakDark, { at: [x, 7.4, z], jitter: false });
   };
-  for (let x = -165; x <= 165; x += 30) if (!STREET.x.some((s) => Math.abs(s - x) < 6)) pole(x, STREET.S2 + 4.4);
-  for (let z = -330; z >= -560; z -= 35) pole(-4.6, z);
-  for (let x = -280; x <= 240; x += 40) pole(x, OUT.stationRoad - 4.6);
+  for (let x = -165; x <= 165; x += 30) if (!STREET.x.some((s) => Math.abs(s - x) < 6)) pole(x, STREET.S2 + 3.8);
+  // the station road's north side, but not in front of the station (x -78 to -32) or where the north road leaves
+  for (let x = -280; x <= 240; x += 40) if ((x < -82 || x > -28) && Math.abs(x - OUT.northRoad) > 6) pole(x, OUT.stationRoad - 4.6);
+});
+/** And along the north road from 1953, clear of the tracks and the two lanes. */
+const polesNorthRoad = prop('poles-north-road', 1953, 2000, (b) => {
+  for (const z of [-352, -385, -418, -451]) {
+    b.cyl(0.12, 8.0, mix(P.oakDark, P.concreteDark, 0.3), { at: [OUT.northRoad - 4.6, 0, z], segs: 5, rTop: 0.09, jitter: false });
+    b.box(0.1, 0.1, 1.6, P.oakDark, { at: [OUT.northRoad - 4.6, 7.4, z], jitter: false });
+  }
 });
 
 /** Bicycles parked by the station, the market and the factories, 1958 to 2005. */
 const bicycles = prop('bicycles', 1958, 2005, (b) => {
-  bicycleRow(b, -76, -60, -332 + 0.5);
-  bicycleRow(b, -50, -34, -332 + 0.5);
+  // on the pavement across the road from the station
+  bicycleRow(b, -76, -60, OUT.stationRoad + 4.1);
+  bicycleRow(b, -48, -34, OUT.stationRoad + 4.1);
   bicycleRow(b, -50, -30, 27.4);
   bicycleRow(b, -24, -6, 83.6);
   bicycleRow(b, -235, -205, -400 + 4);
-  bicycleRow(b, -10, 8, -401 + 4.2);
+  // on the pavement in front of the workers' club
+  bicycleRow(b, -62, -46, -473.2);
 });
 
 /** Cars: a few from the 1990s, crowds of them from 2005. */
@@ -312,39 +425,48 @@ function parkRow(b: Builder, x0: number, x1: number, z: number, rotY: number, st
     if (b.chance(fill)) car(b, 'modern', CAR_COLOURS[i++ % CAR_COLOURS.length], [x, 0, z], rotY);
   }
 }
-function parkRowZ(b: Builder, x: number, z0: number, z1: number, rotY: number, step = 3.0, fill = 0.75): void {
+/** `mouths`: the z of side streets on this kerb, whose mouths are kept clear. */
+function parkRowZ(b: Builder, x: number, z0: number, z1: number, rotY: number, step = 3.0, fill = 0.75, mouths: number[] = []): void {
   let i = 0;
   for (let z = z0; z <= z1; z += step) {
+    if (mouths.some((m) => Math.abs(m - z) < 7.5)) continue;
     if (b.chance(fill)) car(b, 'modern', CAR_COLOURS[i++ % CAR_COLOURS.length], [x, 0, z], rotY);
   }
 }
 const cars: SiteProp[] = [
   prop('cars-early', 1990, 2005, (b) => {
-    car(b, 'sixties', 0x2f466b, [-40, 0, -330.6], Math.PI / 2);
-    car(b, 'sixties', P.black, [12, 0, -57], Math.PI / 2);
-    car(b, 'modern', 0xd8d2c4, [300, 0, -243.6], Math.PI / 2);
-    car(b, 'modern', P.white, [-262, 0, -40], 0);
+    // at the station road's kerb, west of the bicycles
+    car(b, 'sixties', 0x2f466b, [-100, 0, -330.6], Math.PI / 2);
+    // the committee's car, on the paving in front of its block
+    car(b, 'sixties', P.black, [12, 0, -58.2], Math.PI / 2);
+    // at the kerb of the road east of the moat (the park road is not laid until 1994) and of the suburb's street
+    car(b, 'modern', 0xd8d2c4, [OUT.eastRoad - 2.5, 0, -200], 0);
+    car(b, 'modern', P.white, [OUT.suburbX + 2.5, 0, -40], 0);
   }),
   prop('cars-new', 2005, undefined, (b) => {
     // at the kerb along the station road and the south boulevard, clear of the lamps on the verge
     parkRow(b, -200, -150, OUT.stationRoad + 2.5, Math.PI / 2, 5.5, 0.45);
     parkRow(b, -20, 36, OUT.stationRoad + 2.5, Math.PI / 2, 5.5, 0.45);
     parkRow(b, -180, -70, WALL.south - 2.5, -Math.PI / 2, 6, 0.5);
-    // the square of the civic centre
+    // at the kerb of the road along the east moat, clear of the streets that leave it
+    parkRowZ(b, OUT.eastRoad + 2.5, -320, -40, 0, 8, 0.3, [-245, -211, -150, -75]);
+    parkRowZ(b, OUT.eastRoad - 2.5, 30, 230, Math.PI, 8, 0.3, [STREET.S2]);
+  }),
+  // the arts centre's car park, north of it, 2007
+  prop('cars-arts-centre', 2007, undefined, (b) => parkRow(b, 486, 534, 31.5 + 1.8, 0, 2.8, 0.7)),
+  // the square of the civic centre, 2008
+  prop('cars-civic-square', 2008, undefined, (b) => {
     parkRow(b, 434, 506, -30, 0, 2.8, 0.5);
     parkRow(b, 434, 506, -36, Math.PI, 2.8, 0.4);
-    // the arts centre's car park, north of it
-    parkRow(b, 486, 534, 31.5 + 2, 0, 2.8, 0.7);
-    // the forecourt of the high-speed station
-    parkRow(b, -150, -60, -570 + 5, 0, 2.8, 0.45);
-    parkRow(b, 60, 150, -570 + 5, 0, 2.8, 0.45);
-    // at the kerb of the road along the east moat
-    parkRowZ(b, OUT.eastRoad + 2.5, -320, -40, 0, 8, 0.3);
-    parkRowZ(b, OUT.eastRoad - 2.5, 30, 230, Math.PI, 8, 0.3);
+  }),
+  // the forecourt of the high-speed station, 2011: bays behind the pavement of its two roads
+  prop('cars-high-speed', 2011, undefined, (b) => {
+    parkRow(b, -150, -60, -570 + 7.6, 0, 2.8, 0.45);
+    parkRow(b, 60, 150, -570 + 7.6, 0, 2.8, 0.45);
   }),
 ];
 
-/** Advertising hoardings and a red slogan board, by age. */
+/** Advertising hoardings and a red slogan board, by age: behind the pavement, facing the road. */
 function board(b: Builder, at: XZ, rotY: number, w: number, h: number, color: number, y = 4, glow = false): void {
   b.group({ at: [at[0], 0, at[1]], rotY }, () => {
     for (const x of [-w / 3, w / 3]) b.box(0.25, y, 0.25, P.steel, { at: [x, 0, 0], jitter: false });
@@ -353,12 +475,12 @@ function board(b: Builder, at: XZ, rotY: number, w: number, h: number, color: nu
   });
 }
 const signs: SiteProp[] = [
-  prop('slogan-board', 1966, 1979, (b) => board(b, [-30, -330.5], 0, 12, 2.4, P.sloganRed, 3)),
+  prop('slogan-board', 1966, 1979, (b) => board(b, [-30, -328.4], 0, 12, 2.4, P.sloganRed, 3)),
   prop('hoardings', 1995, undefined, (b) => {
     board(b, [262, -290], -Math.PI / 2, 10, 4, P.cladBlue, 6, true);
     board(b, [600, -251], 0, 12, 4, P.cladRed, 7, true);
     board(b, [262, 200], -Math.PI / 2, 10, 4, P.cladYellow, 6, true);
-    board(b, [-150, -330.5], 0, 10, 3.5, P.cladGreen, 5, true);
+    board(b, [-150, -328.4], 0, 10, 3.5, P.cladGreen, 5, true);
   }),
 ];
 
@@ -371,21 +493,38 @@ const civicSquare = prop('civic-square', 2008, undefined, (b) => {
   for (let x = 436; x <= 504; x += 12) b.tree(5, { kind: 'round', at: [x, 0, -42] });
 });
 
+/**
+ * The way in to the People's Committee. Its compound of 1955 is half as deep as the old yamen's
+ * ground and stands in the middle of it, so its gate is 15 m back from the bank street: a paved
+ * approach as wide as the gateway's splay runs from the street's pavement to the gate, between
+ * two pairs of plane trees.
+ */
+const committeeApproach = prop('forecourt-committee', 1955, undefined, (b) => {
+  const x = -5; // the centre line of the yamen's plot
+  const z0 = -44.5; // the front of the compound
+  const z1 = STREET.bankN - 5.1; // the back of the pavement
+  b.box(12, 0.06, z1 - z0, P.concrete, { at: [x, 0, (z0 + z1) / 2], jitter: false });
+  for (const s of [-1, 1]) for (const z of [-40.5, -34.5]) b.tree(6.5, { at: [x + s * 9, 0, z] });
+});
+
 export const sceneryProps: SiteProp[] = [
   railway,
+  levelCrossing,
   viaduct,
   ...boatProps,
   mulberries,
   canalTrees,
   boulevardTrees,
-  districtTrees,
+  ...districtTrees,
   wells,
   ...archways,
   ...lamps,
   poles,
+  polesNorthRoad,
   bicycles,
   ...cars,
   ...signs,
   civicSquare,
+  committeeApproach,
 ];
 

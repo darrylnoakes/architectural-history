@@ -98,10 +98,10 @@ const crossings: Crossing[] = [
   // the lesser canals at the street crossings
   // (N1 is two branches that stop at the streets of the north and south gates, either side of the yamen)
   { id: `n1-${x1}`, along: 'z', at: x1, a: CANAL.N1[0], b: CANAL.N1[1], width: W_MAIN, ages: OLD(-514) },
-  { id: `n1-${x4}`, along: 'z', at: x4, a: CANAL.N1[0], b: CANAL.N1[1], width: W_MAIN, ages: OLD(610) },
+  { id: `n1-${x4}`, along: 'z', at: x4, a: CANAL.N1[0], b: CANAL.N1[1], width: W_MAIN, ages: OLD(100) }, // with the lane to the Han manor
   { id: 'n5-north-gate', along: 'z', at: x2, a: CANAL.N5[0], b: CANAL.N5[1], width: W_MAIN, ages: OLD(-514) },
   { id: 'n5-cut-gate', along: 'z', at: x3, a: CANAL.N5[0], b: CANAL.N5[1], width: W_MAIN, ages: [{ since: 1931, style: 'concrete' }] },
-  ...[x1, x2, x3, x4].map((x): Crossing => ({ id: `s1-${x}`, along: 'z', at: x, a: CANAL.S1[0], b: CANAL.S1[1], width: W_MAIN, ages: OLD(x === x4 ? 610 : -514) })),
+  ...[x1, x2, x3, x4].map((x): Crossing => ({ id: `s1-${x}`, along: 'z', at: x, a: CANAL.S1[0], b: CANAL.S1[1], width: W_MAIN, ages: OLD(x === x4 ? 1130 : -514) })), // the eastern street reaches S1 with its bridge over the main canal
   { id: 's5-south-gate', along: 'z', at: x3, a: CANAL.S5[0], b: CANAL.S5[1], width: W_MAIN, ages: OLD(-514) },
   // the ring canals inside the west and east gates
   { id: 'ring-west-gate', along: 'x', at: STREET.N2, a: RING.west[0], b: RING.west[1], width: W_MAIN, ages: OLD(-514) },
