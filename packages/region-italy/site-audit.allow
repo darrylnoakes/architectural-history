@@ -34,11 +34,16 @@ street/water | decumanus-east-gate | gate-east | 9 | the road is carried over th
 # ---- the walls at the river
 # The bastioned circuit and its two river ends are one work drawn as two props: each one's scarp stands
 # on the lip of the ditch that the other digs to carry the same ditch on.
-wall/water | walls-bastion-river-ends | site:walls-bastion | 110 | the half-bastion that ends the wall on the river bank rises from the ditch of the wall it ends: one continuous ditch, dug by the two pieces
+wall/water | walls-bastion-river-ends | site:walls-bastion | 111 | the half-bastion that ends the wall on the river bank, and the brick wall that closes the cut end of the rampart beside it, rise from the ditch of the wall they end: one continuous ditch, dug by the two pieces
 wall/water | walls-bastion | site:walls-bastion-river-ends | 101 | the last stretch of the bastioned wall rises from the ditch that the half-bastion on the river bank carries round its point: one continuous ditch, dug by the two pieces
 wall/water | walls-etruscan-river-ends | river | 7 | the wall ends at the river in a tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
 wall/water | walls-roman-river-ends | river | 8 | the wall ends at the river in a round tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
 wall/water | walls-communal-river-ends | river | 26 | the wall ends at the river in a tall tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
+
+# ---- the kept north gate
+# From 1870 the gate's ditch stops at the eastern edge of its plot, where the wall beyond was pulled
+# down: a brick revetment is built across it there, from the bottom of the ditch up to the ground.
+wall/water | walls-north-gate-ditch-end | gate-north | 16 | the revetment that closes the cut end of the kept gate's ditch stands in that ditch, across it from the scarp to the counterscarp: that is what it is for
 
 # ---- the railway
 rail/street | railway | new-south-road | 46 | a level crossing: the road south crosses the two tracks on a deck level with the rails, between gates shut by the keeper who lives in the casello beside it (automatic barriers from 1958)

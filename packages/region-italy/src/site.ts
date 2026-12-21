@@ -1,5 +1,5 @@
 import { P, car, lamp, smoothstep, tint, type Road, type Site, type SiteProp } from '@ah/kit';
-import { WALL, wallClearings, wallDetail, wallProps } from './town-walls';
+import { WALL, wallClearings, wallDetail, wallEndProps, wallProps } from './town-walls';
 
 /**
  * The ground the Italian city stands on. +x east, +z south. Two Roman streets cross at the origin:
@@ -221,12 +221,41 @@ interface NewStreet {
   cars: [number, number, number, number][];
 }
 
+/**
+ * Lamp posts are set out at even steps along a street, and now and then a step falls in the mouth of a
+ * side street or against the front of a house built later. Such a post is put up a few metres along
+ * instead, as the men who set them out would: clear of the corner, or between two houses. Each line is
+ * the post's place by the even steps, and where it stands. (A post keeps its turn in the row, so the
+ * street lights of 1958, which take every second post of the gas lamps, are not shuffled.)
+ */
+const LAMP_MOVES: [from: [number, number], to: [number, number]][] = [
+  // viale della stazione: the mouth of via Cavour
+  [[220, 140.7], [213.5, 140.7]],
+  // the western road: the mouths of the borgata's street and of via INA-Casa
+  [[-309.47, 20.49], [-317.37, 21.72]],
+  [[-263.56, 22.87], [-270.48, 23.95]],
+  // via del Passaggio: the carriageway of via dei Binari, which it crosses
+  [[-53.8, 212], [-53.8, 204.5]],
+  // via dei Binari: the door of the palazzina of 1964
+  [[31, 213.7], [22, 213.7]],
+  // via dei Tigli: the fronts of the palazzine of 1979 and of the flats of 2017, and the mouth of via del Passaggio
+  [[-126, 318.3], [-117, 318.3]],
+  [[-58, 318.3], [-50, 318.3]],
+  [[78, 318.3], [71, 318.3]],
+  [[61, 325.7], [53, 325.7]],
+];
+
 function newStreet(since: number, pts: [number, number][], o: { main?: boolean; lamps?: 'both' | 'right' | 'left'; step?: number; cars?: boolean; carStep?: number }): NewStreet {
   const lo = o.main ? 4.7 : 3.7;
   const co = o.main ? 2.5 : 1.6;
   const step = o.step ?? 28;
   const sides = o.lamps === 'right' ? [1] : o.lamps === 'left' ? [-1] : [1, -1];
-  const lamps = sides.flatMap((s) => streetSpots(pts, s * lo, step, s > 0 ? step / 2 : step));
+  const lamps = sides
+    .flatMap((s) => streetSpots(pts, s * lo, step, s > 0 ? step / 2 : step))
+    .map((spot): [number, number, number, number] => {
+      const move = LAMP_MOVES.find(([from]) => Math.hypot(from[0] - spot[0], from[1] - spot[1]) < 0.3);
+      return move ? [move[1][0], move[1][1], spot[2], spot[3]] : spot;
+    });
   const cars = o.cars === false ? [] : [...streetSpots(pts, co, o.carStep ?? 23, 9), ...streetSpots(pts, -co, o.carStep ?? 23, 20)];
   return { since, lamps, cars };
 }
@@ -523,16 +552,20 @@ const props: SiteProp[] = [
     },
   },
   {
-    // the tangenziale is lit by tall masts along its divider
+    // the tangenziale is lit by tall masts on its verges, beyond the hard shoulder: the two carriageways
+    // are parted only by a painted line, where nothing can stand. The masts of the two sides alternate
+    // (set out so that the road south passes between two of them where it crosses), and each reaches an
+    // arm out over its own carriageway.
     id: 'tangenziale-lights',
     since: 1972,
     build(b, ground) {
-      for (const [x, z, , r] of streetSpots(TANGENZIALE, 0.01, 64)) {
+      for (const [x, z, , r] of [...streetSpots(TANGENZIALE, 9.7, 64, 20), ...streetSpots(TANGENZIALE, -9.7, 64, 52)]) {
         if (Math.abs(x) > 640) continue;
+        // turned as a parked car on that side would be, which puts +X towards the road
         b.group({ at: [x, ground(x, z), z], rotY: r }, () => {
           b.cyl(0.14, 11, P.steel, { segs: 6 });
-          b.sym((s) => b.box(3.4, 0.12, 0.12, P.steel, { at: [s * 1.7, 10.8, 0] }));
-          b.sym((s) => b.box(0.9, 0.18, 0.5, 0xd9dcd6, { at: [s * 3.3, 10.62, 0] }));
+          b.box(3.4, 0.12, 0.12, P.steel, { at: [1.7, 10.8, 0] });
+          b.box(0.9, 0.18, 0.5, 0xd9dcd6, { at: [3.3, 10.62, 0] });
         });
       }
     },
@@ -792,7 +825,7 @@ export const site: Site = {
     ...sceneryClearings,
   ],
   // (new scenery goes at the end: a prop's place in the list seeds its colours)
-  props: [...wallProps, ...props, ...newStreetProps(), ...levelCrossings],
+  props: [...wallProps, ...props, ...newStreetProps(), ...levelCrossings, ...wallEndProps],
   detail: wallDetail,
   view: { target: [4, 4, 14], distance: 250, azimuth: 0.55, polar: 0.98 },
 };

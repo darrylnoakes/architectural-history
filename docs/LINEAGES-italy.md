@@ -93,7 +93,11 @@ The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs betw
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)
 and replaced in the same years, so wall and gates always match. After 1870 the east side and most
 of the rest come down for the boulevard; the north-western stretch is kept. Each masonry wall ends at
-the river in a tower whose river side is carried down the bank on a footing into the water.
+the river in a tower whose river side is carried down the bank on a footing into the water. A bastioned
+rampart that is cut off square is closed with a brick wall under a stone coping: at the river bank
+beside the half-bastion, either side of the west gate (which keeps its medieval tower and has no
+bastions of its own), and from 1870 along the eastern edge of the kept north gate, where the same wall
+crosses the end of the ditch as a revetment and runs on as a parapet past the glacis.
 
 Some smaller things the plan means, which `apps/town/tools/site-audit.ts italy` checks (what it
 finds and is meant is listed, with reasons, in `packages/region-italy/site-audit.allow`):
@@ -116,6 +120,10 @@ finds and is meant is listed, with reasons, in `packages/region-italy/site-audit
   cypresses of the old avenue left in its front garden.
 - **The woods keep off the scenery**: clearings follow the tracks, the aqueduct and the ditches and
   outworks of the bastioned walls (`sceneryClearings` in `site.ts`).
+- **Lamp posts keep off the carriageway and the house fronts.** The posts of the streets laid since
+  1880 are set out at even steps, and one that would fall in the mouth of a side street or against a
+  later house stands a few metres along instead (`LAMP_MOVES` in `site.ts`). The ring road is parted
+  only by a painted line, so its masts stand on the verges, alternately on either side.
 
 Three stages of the power lineage (`prefecture`, `casa-del-fascio`, `regional-offices`) are modelled
 beside the old civic palace when they are on the main plot and as free-standing buildings anywhere
