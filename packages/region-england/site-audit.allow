@@ -1,0 +1,8 @@
+# What the site audit finds in the English town that is meant (apps/town/tools/site-audit.ts).
+# type | a | b | up to m² | why it is meant
+
+# The two big sheds outside the by-pass belong to the market lineage, whose plot is the 22 by 18 m of
+# a market hall. The audit measures a plot's front from that; the buildings are 60 m wide and 44 to
+# 50 m deep, and what lies between each store and the road is its own car park.
+plot/no-street | superstore | * | - | the store stands at the back of its car park, which fills the ground between it and Northgate and opens on the road
+plot/no-street | retail-park | * | - | the terrace of shops stands at the back of its car park, which fills the ground between it and Northgate and opens on the road

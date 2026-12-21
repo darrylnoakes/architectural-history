@@ -90,9 +90,11 @@ export const plots: Plot[] = [
   { id: 'home-6', lineage: 'home', x: 38, z: -14.5, rotY: S, seed: 36, lag: 0.35, keep: 'wealden-hall-house' },
   { id: 'home-7', lineage: 'home', x: -36, z: 14.5, rotY: N, seed: 37, since: 80, lag: 0.25, keep: 'victorian-terrace' },
   { id: 'home-8', lineage: 'home', x: 64, z: 14.5, rotY: N, seed: 38, since: 1080, lag: 0.5, keep: 'interwar-semi' },
-  { id: 'home-9', lineage: 'home', x: -14.5, z: -62, rotY: E, seed: 39, since: 80, lag: 0.1, keep: 'tudor-jettied-house' },
-  { id: 'home-10', lineage: 'home', x: 14.5, z: -55, rotY: W, seed: 40, since: 1250, lag: 0.4, keep: 'georgian-townhouse' },
-  { id: 'home-11', lineage: 'home', x: 14.5, z: -74, rotY: W, seed: 41, since: 1560, lag: 0.2, keep: 'victorian-terrace' },
+  // (home-9 and the Row beyond it stand side by side from the inn to the corner of Row Lane)
+  { id: 'home-9', lineage: 'home', x: -14.5, z: -54.5, rotY: E, seed: 39, since: 80, lag: 0.1, keep: 'tudor-jettied-house' },
+  // (home-10 stands on the north corner of Church Lane, and home-11 next to it)
+  { id: 'home-10', lineage: 'home', x: 14.5, z: -64.5, rotY: W, seed: 40, since: 1250, lag: 0.4, keep: 'georgian-townhouse' },
+  { id: 'home-11', lineage: 'home', x: 14.5, z: -79, rotY: W, seed: 41, since: 1560, lag: 0.2, keep: 'victorian-terrace' },
   // south of the river: a suburb that grows from the eighteenth century
   { id: 'home-12', lineage: 'home', x: -14.5, z: 110, rotY: E, seed: 42, since: 1720, lag: 0.3, keep: 'victorian-terrace' },
   { id: 'home-13', lineage: 'home', x: 14.5, z: 110, rotY: W, seed: 43, since: 1860, lag: 0.1, keep: 'interwar-semi' },
@@ -105,7 +107,8 @@ export const plots: Plot[] = [
 
   // --- the row: labourers' housing on the edges of town
   { id: 'row-1', lineage: 'cottage', x: 74, z: -12.5, rotY: S, seed: 51, hero: true, skip: ['council-cottages', ...POSTWAR, ...LATER] },
-  { id: 'row-2', lineage: 'cottage', x: -12.5, z: -92, rotY: E, seed: 52, since: 450, lag: 0.25, keep: 'tudor-almshouses' },
+  // (it faces the High Street; Row Lane, named after it, runs past its north end)
+  { id: 'row-2', lineage: 'cottage', x: -12.5, z: -74.8, rotY: E, seed: 52, since: 450, lag: 0.25, keep: 'tudor-almshouses' },
   { id: 'row-3', lineage: 'cottage', x: -44, z: 112, rotY: N, seed: 53, since: 1850, lag: 0.05, keep: 'council-cottages' },
   { id: 'row-4', lineage: 'cottage', x: 88, z: 12.5, rotY: N, seed: 54, since: 1350, lag: 0.2, keep: 'weavers-cottages' },
 ];
@@ -175,7 +178,12 @@ plots.push(
   lot('mill-lane-2', cottage, beside(MILL_LANE, 91, 11), BACK, 1868, { keep: COUNCIL }),
   lot('mill-end-1', cottage, beside(STREETS.millEnd, 21.5, 11), BACK, 1858, { skip: [COUNCIL, ...POSTWAR], keep: TOWER }),
   lot('mill-end-2', cottage, beside(STREETS.millEnd, 48, 11), BACK, 1862, { keep: COUNCIL }),
-  lot('mill-end-3', cottage, beside(STREETS.millEnd, MILL_END_CAR_PARK, 12), BACK, 1872, { skip: [COUNCIL, TOWER, 'apartment-block'], until: 1964 }),
+  // (it keeps nothing: back-to-backs cannot be kept, and these were cleared, never rebuilt)
+  lot('mill-end-3', cottage, beside(STREETS.millEnd, MILL_END_CAR_PARK, 12), BACK, 1872, {
+    keep: undefined,
+    skip: [COUNCIL, ...POSTWAR, TOWER, ...LATER, 'apartment-block'],
+    until: 1964,
+  }),
   lot('mill-end-flats', cottage, beside(STREETS.millEnd, MILL_END_CAR_PARK, 12), 'apartment-block', 2018),
   lot('mill-end-4', cottage, beside(STREETS.millEnd, 99, 12), BACK, 1884, { keep: COUNCIL }),
   // the terraces of Cross Street East, south side backing on to Mill End, north side facing them
@@ -211,7 +219,8 @@ plots.push(
     [191, TERRACE, 1870], [206, TERRACE, 1874], [221, TERRACE, 1878], [236, TERRACE, 1885], [251, TERRACE, 1895], [266, SIXTIES, 1966],
   ], 9),
   // the corner pub where Albert Street meets London Road
-  lot('albert-arms', inn, { x: 17, z: 172, rotY: W }, 'victorian-pub', 1890),
+  // (half a metre back from where it was first drawn: London Road begins to bend east here)
+  lot('albert-arms', inn, { x: 17.5, z: 172, rotY: W }, 'victorian-pub', 1890),
   ...row('london-road-w', home, STREETS.london, -14.5, [[78, TERRACE, 1871], [93.2, TERRACE, 1878]]),
   // (the station yard has the ground opposite, where a terrace was once drawn: its seed is passed over)
   ...passOver(),
@@ -221,7 +230,7 @@ plots.push(
     [83, 'victorian-villa', 1868], [117, 'victorian-villa', 1880], [141, 'arts-and-crafts-house', 1906], [175, 'arts-and-crafts-house', 1912],
   ]),
   ...row('north-villa-w', merchant, STREETS.north, 18.5, [
-    [97, 'victorian-villa', 1872], [121, 'victorian-villa', 1889], [153, 'arts-and-crafts-house', 1909], [176, 'arts-and-crafts-house', 1913],
+    [97, 'victorian-villa', 1872], [121, 'victorian-villa', 1889], [153.8, 'arts-and-crafts-house', 1909], [176, 'arts-and-crafts-house', 1913],
   ]),
 
   // ---------------------------------------------------------------- between the wars
@@ -280,7 +289,8 @@ plots.push(
   // a last close inside the by-pass, at the top of the estate road
   ...row('meadow-e', home, STREETS.meadow, -13, [[16, ECO, 2016], [31, ECO, 2017], [46, ECO, 2019]]),
   ...row('meadow-w', home, STREETS.meadow, 13, [[16, ECO, 2017], [31, ECO, 2018], [46, ECO, 2021]]),
-  lot('hill-house', merchant, beside(STREETS.north, 272, -22), 'glass-house', 2004),
+  // (on the hill road beyond the Modernist villa, across the road from the back of the superstore)
+  lot('hill-house', merchant, beside(STREETS.north, 312, 22), 'glass-house', 2004),
 );
 
 const BUNGALOW = 'fifties-bungalow';
@@ -296,7 +306,7 @@ plots.push(
   // ---------------------------------------------------------------- the farm
   // the farmstead built out in its new fields after enclosure, down the track along the south bank,
   // improved in the 1860s and mechanised after the war; the town never reached it
-  lot('lower-farm', farm, beside(STREETS.farmLane, 84, -22), 'enclosure-farm', 1790, { keep: undefined }),
+  lot('lower-farm', farm, beside(STREETS.farmLane, 84, -22.6), 'enclosure-farm', 1790, { keep: undefined }),
 
   // ---------------------------------------------------------------- after the war
   // Victory Road: the council's prefabs of 1946, each plot two or three of them. Meant to last ten
@@ -340,4 +350,10 @@ plots.push(
   ...row('foundry-s', home, STREETS.foundry, -12.5, [[12, TOWNHOUSE, 2001], [26, TOWNHOUSE, 2002], [40, TOWNHOUSE, 2006]]),
   // the distribution centre inside the by-pass by its junction with Cross Street East
   lot('distribution-centre', factory, beside(STREETS.depot, 58.2, -25.5), 'distribution-centre', 2005),
+);
+
+// The plots below were added last of all, each with a seed of its own, so that every plot above keeps its seed.
+plots.push(
+  // the terrace that closes the north side of Albert Street, where a gap was left in the row
+  { ...lot('albert-n-14', home, beside(STREETS.albert, 78, 13), TERRACE, 1873), seed: 401 },
 );

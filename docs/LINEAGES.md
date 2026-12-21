@@ -41,23 +41,32 @@ Road over the bridge), Cross Street east and west, and the river west to east al
 castle and then the town hall stand north-west of the square, the church north-east, the works on
 the bank below Mill Lane. A knoll with a stone circle rises to the north-west, wind turbines stand
 on the hills to the north-east from 2001, and from 1848 a railway viaduct crosses the valley south
-of the town, with the station on it. The first 36 plots are the old town, which is as it was, and
-the plots that stand alone (one of each civic lineage, the station and the engineering works);
-everything after them is new ground, each plot appearing in the year its first building went up:
+of the town, with the station on it. The first 36 plots are the old town and the plots that stand
+alone (one of each civic lineage, the station and the engineering works). The old town's lanes have
+dates of their own: Church Lane is as old as the shrine it led to; Mill Lane stopped at the works'
+yard until Mill End was laid out beyond it in 1850; a cart track ran from Cross Street to the
+longhouse while it stood (1150 to 1400); and Row Lane was laid in 1575 along the outside of the
+castle moat, filled in that year, past the north end of the Row, which faces the High Street.
+Everything after the first 36 plots is new ground, each plot appearing in the year its first
+building went up:
 
 - **Before the railway.** Lower Farm (1790), an enclosure farm out in the fields on the south
-  bank east of the town, on Farm Lane, the track that runs on from the east end of Station Road.
+  bank east of the town, on Farm Lane. The track to it leaves London Road at the foot of the bridge:
+  its first stretch became Station Road, which was carried west of London Road for the
+  back-to-backs of 1852 and on to West Street in the 1860s.
   It goes on to a model farm and a modern farm, and is still farmed in 2025. (The `farm`
   hero plot is the medieval longhouse west of the square, given up in 1400.)
 - **The railway age (1850 to 1914).** Mill End, east of the works: back-to-backs along Mill Lane
   facing the mill, terraces along Cross Street East, and a steam mill on the bank (1870). The
   railway quarter on the south bank between Station Road and the viaduct: terraces along Station
   Road, Albert Street and London Road, in a block closed by East and West Streets, a
-  corner pub (1890) and a gasworks by the line (a site prop, 1860 to 2016). The station (1848)
+  corner pub (1890) and a gasworks by the line (a site prop, 1865 to 2016, with its own lane from
+  the corner of West Street and Albert Street). The station (1848)
   stands at the foot of the viaduct just east of London Road, in place of three of its bays, at
   the head of Station Approach, a short street down from Albert Street; it is rebuilt in
   1885, cut to a halt in 1971 and rebuilt again in 2012. The engineering works (1878) stands by the
-  viaduct at the end of East Street, which is carried on south to it; it is pulled down in 1997. Victorian
+  viaduct at the end of East Street, which is carried on south to it; it is pulled down in 1997,
+  and East Street has stopped at the corner of Foundry Close since. Victorian
   villas and then Arts and Crafts houses along the North Road, the better road out. Terraces along
   Cross Street West.
 - **Between the wars.** Haig Avenue, the council's cottages off the North Road (1921 to 1938);
@@ -83,7 +92,8 @@ everything after them is new ground, each plot appearing in the year its first b
   distribution centre on Depot Road, off Cross Street East just inside the by-pass (2005);
   low-energy houses in Orchard Close, Willow Close and Meadow Way and on gap sites; flats on the old coal yard (2016), on
   the Mill End car park (2018) and where the estate's second tower came down (2020); one of the
-  1960s sheds rebuilt as a maker space (2017); an architect's glass house on the hill (2004).
+  1960s sheds rebuilt as a maker space (2017); an architect's glass house on the hill road north,
+  beyond the Modernist villa and across the road from the back of the superstore (2004).
 
 Most new plots keep the building they were built as: a terrace of 1870 is still a terrace of 1870.
 The prefabs do not (built to last ten years, they stand for nearly thirty, as many did), nor does the engineering works.
@@ -94,6 +104,14 @@ retail park, reach the foot of the hills. The viaduct is a site prop in two leng
 the station plot's ends: the plot lays the three bays between them. The two piers where they meet
 are stouter than the rest, with a pilaster up each face and a capped pier in each parapet, so that
 the joins between the prop and the plot lie inside them.
+
+The site also says where no woodland grows beyond what the engine clears for itself (`clearings`:
+the knoll, the line of the viaduct and its embankments, the gasholder, and the superstore, the
+retail park and the distribution centre, which are far bigger than their lineages' plots), and where
+the ground outside the middle of the town is meshed finely (`detailPatches`: Lower Farm's pond, and
+the North Road where it climbs out of the hollow beside the levelled ground). What the site audit
+(`apps/town/tools/site-audit.ts`) finds here that is meant is listed, with the reason, in
+`packages/region-england/site-audit.allow`.
 
 ---
 
