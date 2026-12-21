@@ -132,6 +132,8 @@ const G = CASTRUM_GATE.half;
 const HANDOVER = 15;
 const castrumFrom = from('castrum-wall');
 const castrumUntil = from('philippian-gate');
+/** The years the late Roman wall stands: from its building to the wall of Philip Augustus. */
+export const CASTRUM_YEARS = { since: castrumFrom, until: castrumUntil };
 
 export const castrumProps: SiteProp[] = [
   {

@@ -96,7 +96,11 @@ at its east end. The lane to the market place keeps to the foot of the late Roma
 towers, until that wall comes down in 1200, and is then straightened onto its line. Through each of
 the three outer gates the road is the full width of the country road while the gate is the Gaulish
 one or the Roman arch; from the wall of 1200 on it narrows a few paces short of the gate to a lane
-as wide as the gate's passage and the bridge over its ditch. The library of 1927 stands back from
+as wide as the gate's passage and the bridge over its ditch. In the same way, while the late Roman
+wall stands (290 to 1200), the Grande Rue at its north and south gates, the road to Reims at its
+east gate and the rue de l'Ouest at its west gate each narrow to a lane through the one arch, 3.8 m
+wide, and widen again beyond the gate's towers; before that wall and after it the three streets are
+whole. The library of 1927 stands back from
 the boulevard behind a paved forecourt.
 
 The railway of 1849 runs east and west along the valley, south of the river and never across it:

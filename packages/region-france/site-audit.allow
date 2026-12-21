@@ -7,13 +7,11 @@ plot/street | porte-* | rue-de-la-porte-* | 100 | the gate stands across its str
 plot/pavement | porte-* | rue-de-la-porte-* | 14 | the lane's pavements run up to the jambs of the gate and stop there; only the carriageway goes through the passage
 street/water | rue-de-la-porte-* | porte-* | 6 | the gate's own bridges over its ditch (4 m of timber, 4.3 m of brick from 1890) are a little narrower than a macadam or tarmac lane: the lane stops at the ditch and the bridge carries the road on
 
-# ---- the late Roman wall and its gates
-plot/street | porte-du-castrum | rue-de-l-ouest | 75 | the west gate of the late Roman wall stands across the street, which runs through its passage
-street/wall | grande-rue | castrum | 19 | the late Roman wall's north and south gates stand across the Grande Rue (the wall prop draws them, with a passage 3.8 m wide): only their jambs meet the edges of the paved and cobbled carriageway
-street/wall | route-de-reims | castrum | 10 | the late Roman wall's east gate stands across the road to Reims (drawn by the wall prop): only its jambs meet the edges of the carriageway
+# ---- the late Roman wall's west gate, on a plot across its street
+plot/street | porte-du-castrum | passage-ouest-du-castrum | 64 | the west gate of the late Roman wall stands across the street, which runs through its passage as a lane no wider than the arch
 
 # ---- the bridges
-plot/street | pont | grande-rue | 5 | the ford's stone ramp laps over the end of the track that leads down to it
+plot/street | pont | cardo | 5 | the ford's stone ramp laps over the end of the track that leads down to it
 plot/street | pont | rue-de-paris | 5 | the ford's stone ramp laps over the end of the track that leads down to it
 plot/street | pont-suspendu | rue-du-pont-neuf* | 5 | the suspension bridge's towers and anchorages stand at the ends of its two approach streets, which run between them onto the deck
 plot/pavement | pont-suspendu | rue-du-pont-neuf* | 5 | the suspension bridge's towers stand on the pavements at the ends of its approach streets

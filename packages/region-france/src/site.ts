@@ -1,5 +1,5 @@
 import { P, car, lamp, mix, smoothstep, tint, type Builder, type Road, type Site, type SiteProp } from '@ah/kit';
-import { wallClearings, wallDetail, wallProps } from './town-walls';
+import { CASTRUM_BOX, CASTRUM_YEARS, wallClearings, wallDetail, wallProps } from './town-walls';
 
 /**
  * The ground the French city stands on. +x east, +z south. The Grande Rue, the old road from
@@ -134,6 +134,23 @@ export const ENTREPOTS = { x: 315, z0: -12, z1: -92, since: 2005 };
  */
 export const ZONE_COMMERCIALE = { s: 62, since: 1995 };
 
+/**
+ * The three streets from the crossing each pass through a gate of the late Roman wall, whose one
+ * passage is 3.8 m wide. While that wall stands each is a lane through its gate, from a few paces
+ * inside the wall to just beyond the gate's towers, and a main street on either side (`CITE` is
+ * those years); before the wall and after it the three streets are whole.
+ */
+const CITE = CASTRUM_YEARS;
+const GATE_LANE = { inside: 5, outside: 8 };
+/** Where the lane through each gate begins and ends along its street: [inside the wall, outside it]. */
+const THROUGH = {
+  north: [CASTRUM_BOX.north + GATE_LANE.inside, CASTRUM_BOX.north - GATE_LANE.outside],
+  south: [CASTRUM_BOX.south - GATE_LANE.inside, CASTRUM_BOX.south + GATE_LANE.outside],
+  east: [CASTRUM_BOX.east - GATE_LANE.inside, CASTRUM_BOX.east + GATE_LANE.outside],
+  // (the west gate stands on a plot of its own, `porte-du-castrum`: the lane runs the depth of it)
+  west: [CASTRUM_BOX.west + 8, CASTRUM_BOX.west - 8],
+};
+
 const roads: Road[] = [
   // the road from Paris to Flanders: in over the bridge, through the town, out by the north gate
   { id: 'route-de-flandre', kind: 'main', pts: ROUTE_DE_FLANDRE },
@@ -143,15 +160,29 @@ const roads: Road[] = [
   // through the kept gates)
   { id: 'grande-rue-porte', kind: 'main', pts: [[0, -150], [0, -116.5]], until: 1200 },
   { id: 'rue-de-la-porte-nord', kind: 'lane', pts: [[0, -150], [0, -116.5]], since: 1200 },
-  { id: 'grande-rue', kind: 'main', pts: [[0, -116.5], [0, 79]] },
+  { id: 'cardo', kind: 'main', pts: [[0, -116.5], [0, 79]], until: CITE.since },
+  { id: 'grande-rue-nord', kind: 'main', pts: [[0, -116.5], [0, THROUGH.north[1]]], ...CITE },
+  { id: 'passage-nord-du-castrum', kind: 'lane', pts: [[0, THROUGH.north[1]], [0, THROUGH.north[0]]], ...CITE },
+  { id: 'grande-rue-cite', kind: 'main', pts: [[0, THROUGH.north[0]], [0, THROUGH.south[0]]], ...CITE },
+  { id: 'passage-sud-du-castrum', kind: 'lane', pts: [[0, THROUGH.south[0]], [0, THROUGH.south[1]]], ...CITE },
+  { id: 'grande-rue-sud', kind: 'main', pts: [[0, THROUGH.south[1]], [0, 79]], ...CITE },
+  { id: 'grande-rue', kind: 'main', pts: [[0, -116.5], [0, 79]], since: CITE.until },
   { id: 'rue-de-paris', kind: 'main', pts: [[0, 113], [0, 156]] },
   { id: 'old-paris-road', kind: 'main', pts: [[0, 156], [0, 190], [14, 260], [50, 360], [90, 480]], until: 1849 },
   // the road from the west, bending round the foot of the castle hill, and on to Reims
-  { id: 'rue-de-l-ouest', kind: 'main', pts: [[0, 0], [-138.5, 0]] },
+  { id: 'decumanus-ouest', kind: 'main', pts: [[0, 0], [-138.5, 0]], until: CITE.since },
+  { id: 'rue-de-l-ouest-cite', kind: 'main', pts: [[0, 0], [THROUGH.west[0], 0]], ...CITE },
+  { id: 'passage-ouest-du-castrum', kind: 'lane', pts: [[THROUGH.west[0], 0], [THROUGH.west[1], 0]], ...CITE },
+  { id: 'rue-de-l-ouest-hors-les-murs', kind: 'main', pts: [[THROUGH.west[1], 0], [-138.5, 0]], ...CITE },
+  { id: 'rue-de-l-ouest', kind: 'main', pts: [[0, 0], [-138.5, 0]], since: CITE.until },
   { id: 'route-ouest-porte', kind: 'main', pts: [[-138.5, 0], [-172, 0]], until: 1200 },
   { id: 'rue-de-la-porte-ouest', kind: 'lane', pts: [[-138.5, 0], [-172, 0]], since: 1200 },
   { id: 'route-ouest', kind: 'main', pts: [[-172, 0], [-250, 40], [-350, 30], [-480, -10]] },
-  { id: 'route-de-reims', kind: 'main', pts: [[0, 0], [134.5, 0]] },
+  { id: 'decumanus-est', kind: 'main', pts: [[0, 0], [134.5, 0]], until: CITE.since },
+  { id: 'route-de-reims-cite', kind: 'main', pts: [[0, 0], [THROUGH.east[0], 0]], ...CITE },
+  { id: 'passage-est-du-castrum', kind: 'lane', pts: [[THROUGH.east[0], 0], [THROUGH.east[1], 0]], ...CITE },
+  { id: 'route-de-reims-hors-les-murs', kind: 'main', pts: [[THROUGH.east[1], 0], [134.5, 0]], ...CITE },
+  { id: 'route-de-reims', kind: 'main', pts: [[0, 0], [134.5, 0]], since: CITE.until },
   // (the east gate is kept with its bridges, so there the narrow street runs on over them to this day)
   { id: 'route-de-reims-porte', kind: 'main', pts: [[134.5, 0], [184, 0]], until: 1200 },
   { id: 'rue-de-la-porte-est', kind: 'lane', pts: [[134.5, 0], [184, 0]], since: 1200 },
