@@ -189,8 +189,8 @@ const roads: Road[] = [
   { id: 'route-de-reims-est', kind: 'main', pts: [[184, 0], [250, 0], [310, -14], [370, 10], [480, 30]] },
   // the first tracks off the two roads: to the forge on the river bank, and to the sanctuary, whose
   // approach becomes the cathedral's parvis
-  { id: 'chemin-de-la-forge', kind: 'lane', pts: [[0, 55], [78, 55]], until: 20 },
-  { id: 'chemin-du-sanctuaire', kind: 'lane', pts: [[0, -40], [27, -40]], until: PARVIS.since },
+  { id: 'chemin-de-la-forge', kind: 'path', pts: [[0, 55], [78, 55]], until: 20 },
+  { id: 'chemin-du-sanctuaire', kind: 'path', pts: [[0, -40], [27, -40]], until: PARVIS.since },
   // (the lane along the river bank stops past the last works on it until the suspension bridge of
   // 1830 is built at the far end)
   { id: 'rue-des-moulins', kind: 'lane', pts: [[0, 55], [90, 55]], since: 20 },
@@ -217,8 +217,8 @@ const roads: Road[] = [
   { id: 'boulevard-ouest', kind: 'main', pts: [[-150, 55], [-150, 30], [-157, 20], [-157, -20], [-150, -30], [-150, -128]], since: 1890 },
   { id: 'boulevard-nord', kind: 'main', pts: [[-150, -128], [-30, -128], [-20, -135], [0, -135]], since: 1890 },
   { id: 'rue-neuve', kind: 'lane', pts: [[-150, 55], [-66, 55]], since: 1890 },
-  { id: 'footbridge-path-north', kind: 'lane', pts: [[-62, 74], [-62, 79]], since: 2006 },
-  { id: 'footbridge-path-south', kind: 'lane', pts: [[-62, 113], [-62, 136]], since: 2006 },
+  { id: 'footbridge-path-north', kind: 'path', pts: [[-62, 74], [-62, 79]], since: 2006 },
+  { id: 'footbridge-path-south', kind: 'path', pts: [[-62, 113], [-62, 136]], since: 2006 },
   // the intendant's quarter of the 1760s, behind the cathedral
   // (it leaves the road to Reims between the last house and the foot of the rampart, and ends at
   // the east end of the cathedral close)
@@ -237,7 +237,7 @@ const roads: Road[] = [
   { id: 'rue-des-filatures', kind: 'lane', pts: [[146, 136], [290, 136]], since: 1840, until: 1962 },
   // a field lane off it, given a crossing when the line was built across it in 1849: the streets
   // along the line end on it, and the avenue of the grand ensemble is laid out along it in 1962
-  { id: 'chemin-des-pres', kind: 'lane', pts: [[164, 136], [164, 270]], since: 1840, until: 1962 },
+  { id: 'chemin-des-pres', kind: 'path', pts: [[164, 136], [164, 270]], since: 1840, until: 1962 },
   // the workers' faubourg beyond the line: its high street crosses the tracks and runs on to the
   // villages, and two streets of courées and small houses run along the line behind the station
   { id: 'rue-du-faubourg', kind: 'main', pts: [[-95, 136], [-95, 350], [-102.4, 365]], since: 1860 },
@@ -304,7 +304,8 @@ for (const z of [222, 252, 282, 312, 340]) faubourgLampSpots.push([-90.3, z, -Ma
 for (const z of [237, 267, 297, 327]) faubourgLampSpots.push([-99.7, z, Math.PI / 2]);
 for (const z of [-150, -180, -210, -240, -270, -296]) faubourgLampSpots.push([-123.3, z, -Math.PI / 2]);
 for (const z of [-165, -195, -225, -255, -283]) faubourgLampSpots.push([-132.7, z, Math.PI / 2]);
-for (const x of [-136, -100, -64, -28]) faubourgLampSpots.push([x, -132.7, 0]);
+// (the last one where the boulevard is still straight: east of x -30 it slants across this line)
+for (const x of [-136, -100, -64, -34]) faubourgLampSpots.push([x, -132.7, 0]);
 for (const x of [-60, -6, 52, 110, 150]) faubourgLampSpots.push([x, 216.4, Math.PI]);
 for (const x of [174, 210, 246, 282]) faubourgLampSpots.push([x, 131.6, 0]);
 /** Lamps of the post-war streets: the avenue and allées of the ZUP and the lotissement des Acacias. */
@@ -374,7 +375,7 @@ function roadTrees(): SiteProp[] {
     [[262, 0], [310, -14], [370, 10], [430, 22]],
   ];
   const cleared = [{ x0: -38, x1: -20, z0: -460, z1: -382, year: ZONE_COMMERCIALE.since }];
-  const HALF = { main: 3.5, lane: 2.5, highway: 7.2 };
+  const HALF = { main: 3.5, lane: 2.5, highway: 7.2, path: 2.5 };
   const felled = (x: number, z: number): number | undefined => {
     let year: number | undefined;
     for (const c of cleared) if (x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1) year = c.year;

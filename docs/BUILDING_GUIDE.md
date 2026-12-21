@@ -72,7 +72,9 @@ the named features up close on foot.
   era. It lists what shares ground and should not: building on building, a building or its yard on
   a carriageway or deep in a pavement, anything in water, a street or a railway crossing water with
   no bridge, a street through a wall with no gate, trees growing in a wall or on the tracks, a plot
-  with its front far from any street, a plot on a slope. Given a directory
+  with its front far from any street, a plot on a slope, and street furniture gone astray: a lamp
+  post, pole or street tree in a carriageway, in water or under a building's eaves, or a street lamp
+  standing where no street has been laid yet. Given a directory
   (`… <region> - <dir>`, or a comma list of years in place of `-`) it also writes the plans as
   PNGs with every clash in red. Look at the plans as well as the list: a canal that joins nothing is
   not a clash, but it is plain on the plan.
@@ -82,6 +84,12 @@ the named features up close on foot.
   `pnpm audit:sites` runs every region and fails if anything is left; run it before you push a
   change to a site, its plots or a building's footprint. A new finding is either fixed or, if it
   is right, added to the list with a reason a reader would accept.
+- A road is a `main` street, a `lane`, a `highway` or a `path`. Streets take the surface, width and
+  pavements of their era, so a lane laid as a cart track in 1750 is a kerbed tarmac street by 1960.
+  That is right for a street the town grows round and wrong for a farm track, a towpath or the path
+  to a footbridge: make those a `path`, which is never kerbed (trodden earth until roads are tarred,
+  a narrow tarred strip after). Where a track does become a street, end the path that year
+  (`until`) and begin a lane on the same line.
 - A new stage in a lineage changes every plot of that lineage that does not `keep` an older one:
   such a plot adopts the stage, and a stage without `builtUntil` also changes the dates of the one
   before it. Before adding a stage, save `npx tsx tools/plot-schedule.ts <region>` (from

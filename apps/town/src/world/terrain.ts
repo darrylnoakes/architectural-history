@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { P, hash2, smoothstep, valueNoise, type CutSample, type Era } from '@ah/kit';
-import { STREET_STYLES, WATER_Y, highwayWidth, type Land } from './land';
+import { STREET_STYLES, WATER_Y, pathColor, roadWidth, type Land } from './land';
 
 // Heights of the street layers above the ground. They must stack in this order: the depth offsets on
 // their materials only settle ties at a distance and cannot be relied on to reorder them close up.
@@ -418,6 +418,7 @@ export class Terrain {
   private roadMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
   private paveMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
   private lineMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xe9e6da, side: THREE.DoubleSide });
+  private pathMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
   private water: THREE.Mesh;
   private eraId = '';
   private roadKey = '';
@@ -504,11 +505,18 @@ export class Terrain {
     const road = { pos: [] as number[], idx: [] as number[] };
     const pave = { pos: [] as number[], idx: [] as number[] };
     const lines = { pos: [] as number[], idx: [] as number[] };
+    const paths = { pos: [] as number[], idx: [] as number[] };
+    this.pathMat.color.setHex(pathColor(era.env.streets), THREE.SRGBColorSpace);
     // A street lies on the ground as it is drawn: where the coarse mesh far from the town bridges a
     // hollow, on the mesh, so that it does not sink out of sight under it.
     const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)) };
     for (const r of this.land.roadsAt(year)) {
-      const w = r.kind === 'highway' ? highwayWidth(st) : r.kind === 'main' ? st.main : st.lane;
+      const w = roadWidth(r.kind, st);
+      if (r.kind === 'path') {
+        // a path has no kerbs; it lies just under the streets it meets
+        ribbon(land, r.pts, w, SQUARE_Y, paths);
+        continue;
+      }
       // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
       if (st.pavement) ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
       ribbon(land, r.pts, w, ROAD_Y, road, 0, w + st.pavement * 2);
@@ -568,11 +576,12 @@ export class Terrain {
     if (road.idx.length) this.roadGroup.add(meshFrom(road, this.roadMat));
     if (pave.idx.length) this.roadGroup.add(meshFrom(pave, this.paveMat));
     if (lines.idx.length) this.roadGroup.add(meshFrom(lines, this.lineMat));
+    if (paths.idx.length) this.roadGroup.add(meshFrom(paths, this.pathMat));
     // The layers lie at their own heights, so near the camera they order themselves. A constant
     // nudge in depth settles ties far away, where the depth buffer cannot tell centimetres apart.
     // (No slope-scaled offset: it pulls the streets in front of anything a model lays on the ground
     // within a hand's breadth of them, such as the cobbles of a market place.)
-    for (const [mat, units] of [[this.paveMat, -2], [this.roadMat, -4], [this.lineMat, -6]] as const) {
+    for (const [mat, units] of [[this.paveMat, -2], [this.pathMat, -3], [this.roadMat, -4], [this.lineMat, -6]] as const) {
       mat.polygonOffset = true;
       mat.polygonOffsetFactor = 0;
       mat.polygonOffsetUnits = units;
@@ -581,7 +590,7 @@ export class Terrain {
 
   dispose() {
     this.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-    for (const m of [this.roadMat, this.paveMat, this.lineMat, this.groundMat, this.water.material]) (m as THREE.Material).dispose();
+    for (const m of [this.roadMat, this.paveMat, this.lineMat, this.pathMat, this.groundMat, this.water.material]) (m as THREE.Material).dispose();
   }
 
   update(dt: number) {

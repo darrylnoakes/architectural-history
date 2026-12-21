@@ -31,3 +31,6 @@ plot/scenery | yamen-centre | cars-early | 4 | the People's Committee's official
 
 # ---- the railway
 rail/street | railway | north-road | 32 | the level crossing of 1953: a deck level with the rails, booms and the keeper's hut (level-crossing-north-road in town/scenery.ts)
+
+# ---- trees
+furniture/no-street | trees-canals | | 20 | willows and camphors on the banks of the canals stand where the water is, with or without a street beside it

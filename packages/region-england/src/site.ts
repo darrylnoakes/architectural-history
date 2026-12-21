@@ -163,7 +163,7 @@ const roads: Road[] = [
   { id: 'church-lane', kind: 'lane', pts: [[0, -53], [31, -53]] },
   { id: 'castle-lane', kind: 'lane', pts: [[-62, 0], [-62, -36]] },
   // the cart track from Cross Street to the longhouse, ploughed out when the holding was given up
-  { id: 'farm-track', kind: 'lane', pts: [[-128, 0], [-128, 34]], since: 1150, until: 1400 },
+  { id: 'farm-track', kind: 'path', pts: [[-128, 0], [-128, 34]], since: 1150, until: 1400 },
   // Row Lane passes the north end of the Row and round the back of the castle's ground: it was laid
   // along the outside of the moat once that was filled in, when the castle came down for the manor
   { id: 'row-lane', kind: 'lane', pts: [[-5, -92], [-34, -92], [-62, -84]], since: 1575 },
@@ -173,7 +173,7 @@ const roads: Road[] = [
   { id: 'station-road', kind: 'lane', pts: [[0, 98], [110, 98]], since: 1790 },
   { id: 'station-road-town', kind: 'lane', pts: [[0, 98], [-72, 98]], since: 1850 },
   { id: 'station-road-terraces', kind: 'lane', pts: [[-72, 98], [-110, 98]], since: 1863 },
-  { id: 'farm-lane', kind: 'lane', pts: STREETS.farmLane, since: 1790 },
+  { id: 'farm-lane', kind: 'path', pts: STREETS.farmLane, since: 1790 },
   // --- the railway age
   { id: 'station-approach', kind: 'lane', pts: STREETS.stationApproach, since: 1848 },
   { id: 'station-way', kind: 'lane', pts: STREETS.stationWay, since: 1848, until: 1865 },
@@ -253,7 +253,8 @@ export function beside(pts: Pt[], s: number, off: number): { x: number; z: numbe
 }
 
 const lampSpots: [number, number, number][] = [];
-for (const z of [-130, -100, -70, -42, 36, 56, 104, 130, 156]) lampSpots.push([4.6, z, -Math.PI / 2]);
+// (the last one short of the mouth of Albert Street)
+for (const z of [-130, -100, -70, -42, 36, 56, 104, 130, 150]) lampSpots.push([4.6, z, -Math.PI / 2]);
 for (const z of [-115, -85, -56, 30, 50, 116, 142]) lampSpots.push([-4.6, z, Math.PI / 2]);
 for (const x of [-120, -92, -64, -40, 42, 68, 96, 124]) lampSpots.push([x, 4.6, Math.PI]);
 for (const x of [-106, -78, -52, 34, 56, 82, 110]) lampSpots.push([x, -4.6, 0]);

@@ -215,8 +215,12 @@ export interface Road {
   id: string;
   /** Polyline of [x, z] points. */
   pts: [number, number][];
-  /** main = a through street; lane = a side street; highway = four lanes with a divider down the middle. */
-  kind: 'main' | 'lane' | 'highway';
+  /**
+   * main = a through street; lane = a side street; highway = four lanes with a divider down the
+   * middle; path = a footpath, towpath or farm track, which is never kerbed or flagged: bare earth
+   * until roads are tarred, then a narrow strip of that.
+   */
+  kind: 'main' | 'lane' | 'highway' | 'path';
   /** Laid out in this year (omit for roads as old as the town). */
   since?: number;
   /** Built over or closed in this year. */

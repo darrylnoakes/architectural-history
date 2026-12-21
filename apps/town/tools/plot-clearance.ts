@@ -145,7 +145,7 @@ for (let a = 0; a < all.length; a++) {
 
 // --- plot against street and river
 const site = region.site;
-const HALF = { main: 3.5, lane: 2.5, highway: 7.2 };
+const HALF = { main: 3.5, lane: 2.5, highway: 7.2, path: 1.2 };
 for (const A of all) {
   if (prefix && !A.plot.startsWith(prefix)) continue;
   for (const r of site.roads) {

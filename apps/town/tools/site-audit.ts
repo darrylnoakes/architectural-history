@@ -30,12 +30,18 @@
 //   tree/...        woodland trees (the engine keeps them off streets, plots and the river, but
 //                   knows nothing of props) standing in a prop, a wall, a railway or dug water
 //   bridge/dry      a bridge prop that never has water under it
+//   furniture/street  a lamp post, pole, sign, kiosk or street tree standing in a carriageway (more
+//                   than half a metre in from its edge)
+//   furniture/water a post, a tree, a parked car or anything else that stands in a street, in water
+//   furniture/plot  the same under the roof or eaves of a building
+//   furniture/no-street  a street lamp or street tree more than FAR metres (10 by default) from any
+//                   street or square open in those years: put up before its street, or left after it
 //   plot/no-street  a plot whose front is more than FRONT metres (14 by default) from any street
 //                   or square open in those years: a farm in its fields, or a house facing the wrong way
 //   plot/slope      a plot on ground that falls more than a metre from one side to the other
 // Of a site prop only what stands on or near the ground counts (a tree is its trunk, a viaduct its
-// piers); of a building, everything, eaves included. Street furniture is expected on streets and is
-// checked against buildings only. The other clearance tools look only at what stands more than
+// piers); of a building, everything, eaves included. Street furniture and trees are thin, so of
+// those every point near the ground counts, and one cell is a finding. The other clearance tools look only at what stands more than
 // 0.3 m high, so they miss a field laid across a street or a house built in a paddy; this one does
 // not. With `outDir` it also writes a plan as a PNG (2 px to the metre, north up, clashes in red)
 // for each year of a list, or for a spread of two dozen of the years otherwise. Read the list: a
@@ -49,7 +55,7 @@
 // so a contact that grows is listed again. Findings on the list are counted, not shown (ALL=1 shows
 // them with their reasons); lines of the list that match nothing are reported as stale. With
 // STRICT=1 the tool exits with an error if anything is left: `pnpm audit:sites` runs every region so.
-// Environment: MIN_AREA (m², default 2), MIN_GAP (years, default 0), FRONT (m), NO_TREES=1 to
+// Environment: MIN_AREA (m², default 2), MIN_GAP (years, default 0), FRONT (m), FAR (m), NO_TREES=1 to
 // leave the woodland out, ONLY=type[,type] to list only some types, ALL=1, STRICT=1.
 import { deflateSync } from 'node:zlib';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -62,7 +68,7 @@ import italy from '@ah/italy';
 import france from '@ah/france';
 import usa from '@ah/usa';
 import china from '@ah/china';
-import { Land, STREET_STYLES, highwayWidth } from '../src/world/land';
+import { Land, STREET_STYLES, roadWidth } from '../src/world/land';
 
 const regions: Record<string, Region> = { england, italy, france, usa, china };
 const region = regions[process.argv[2] ?? 'china'];
@@ -77,6 +83,7 @@ const bounds = process.argv[5] ? process.argv[5].split(',').map(Number) : null;
 const MIN_AREA = Number(process.env.MIN_AREA ?? 2);
 const MIN_GAP = Number(process.env.MIN_GAP ?? 0);
 const FRONT = Number(process.env.FRONT ?? 14);
+const FAR = Number(process.env.FAR ?? 10);
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 
 // ------------------------------------------------------------------ the grid
@@ -99,7 +106,7 @@ const same: Place = (x, z) => [x, z];
  * The ground a model covers: every triangle not wholly under water, seen from above. With `low`,
  * only the triangles that come down to within a metre of the ground.
  */
-function footprint(object: THREE.Object3D, place: Place, low = false): Int32Array {
+function footprint(object: THREE.Object3D, place: Place, low = false, tall?: Set<number>): Int32Array {
   const g = new Set<number>();
   object.updateMatrixWorld(true);
   const v = new THREE.Vector3();
@@ -121,6 +128,8 @@ function footprint(object: THREE.Object3D, place: Place, low = false): Int32Arra
       }
       if (Math.max(p[1], p[4], p[7]) < -0.3) continue;
       if (low && Math.min(p[1], p[4], p[7]) > 1.0) continue;
+      // what is overhead: a roof, its eaves, a canopy
+      const high = tall && Math.max(p[1], p[4], p[7]) >= 2;
       const [ax, az] = place(p[0], p[2]);
       const [bx, bz] = place(p[3], p[5]);
       const [cx, cz] = place(p[6], p[8]);
@@ -141,9 +150,30 @@ function footprint(object: THREE.Object3D, place: Place, low = false): Int32Arra
           if (u >= -eps && w >= -eps && u + w <= 1 + eps) {
             const k = cellAt(i, j);
             if (k >= 0) g.add(k);
+            if (k >= 0 && high) tall!.add(k);
           }
         }
       }
+    }
+  });
+  return Int32Array.from(g);
+}
+
+/** Where a model's thin things stand: the cell under every point of it within a metre of the ground. */
+function standingPoints(object: THREE.Object3D, place: Place): Int32Array {
+  const g = new Set<number>();
+  object.updateMatrixWorld(true);
+  const v = new THREE.Vector3();
+  object.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh || (mesh.material as THREE.Material).blending === THREE.AdditiveBlending) return;
+    const pos = mesh.geometry.attributes.position;
+    for (let n = 0; n < pos.count; n++) {
+      v.fromBufferAttribute(pos, n).applyMatrix4(mesh.matrixWorld);
+      if (v.y < -0.3 || v.y > 1) continue;
+      const [x, z] = place(v.x, v.z);
+      const k = cellAt(Math.floor(x / CELL), Math.floor(z / CELL));
+      if (k >= 0) g.add(k);
     }
   });
   return Int32Array.from(g);
@@ -189,7 +219,18 @@ interface Thing {
   /** For a plot: its cuts as a set, and whether its lineage has a river band. */
   own?: Set<number>;
   onRiver?: boolean;
+  /** For a plot: the ground under its roofs. */
+  tall?: Int32Array;
+  /** For street furniture and trees: where each stands. */
+  posts?: Int32Array;
 }
+
+/** Trees a site plants, by id. */
+const isTrees = (id: string) => /trees|cypress/.test(id);
+/** Furniture that stands beside a carriageway, never in it. */
+const standsBeside = (id: string) => /lamps|lights|poles|telegraph|catenary|pillar-box|kiosk|billboards|signs|hoardings|slogan|flagpole/.test(id) || isTrees(id);
+/** Lamps and trees that line a street, and so want one. */
+const linesAStreet = (id: string) => /lamps|lights/.test(id) || (isTrees(id) && !/subdivision/.test(id));
 
 /**
  * What a site prop is, from its id: the names the regions use. Water is what a prop digs and its
@@ -199,7 +240,7 @@ interface Thing {
 function propKind(id: string): Kind {
   if (/^(boats|ships|barges)/.test(id)) return 'afloat';
   if (/bridge|sluice|viaduct|aqueduct/.test(id)) return 'bridge';
-  if (/^(water|quays|canal|moat|lake|district-lake|river|pond)/.test(id)) return 'water';
+  if (/^(water(?!-tower)|quays|canal|moat|lake|district-lake|river|pond)/.test(id)) return 'water';
   if (/^(railway|railroad|branch-line|trolley|tram)/.test(id) && !/crossing/.test(id)) return 'rail';
   if (/wall|rampart|circuit|castrum/.test(id)) return 'wall';
   if (/lamps|lights|poles|telegraph|catenary|^cars|^carts|bicycles|pillar-box|kiosk|billboards|signs|hoardings|slogan|^wells|archway|flagpole|pump|stalls|crossing/.test(id)) return 'furniture';
@@ -218,7 +259,8 @@ site.props.forEach((prop, i) => {
   const built = b.finish();
   const kind = propKind(prop.id);
   // of a bridge the whole deck counts, since it is the deck that carries a street over
-  things.push({ id: prop.id, kind, from: prop.since ?? -Infinity, to: prop.until ?? Infinity, stuff: footprint(built.object, same, kind !== 'bridge'), cuts: cutGrid(built.cuts, same) });
+  const posts = kind === 'furniture' || (kind === 'scenery' && isTrees(prop.id)) ? standingPoints(built.object, same) : undefined;
+  things.push({ id: prop.id, kind, from: prop.since ?? -Infinity, to: prop.until ?? Infinity, stuff: footprint(built.object, same, kind !== 'bridge'), cuts: cutGrid(built.cuts, same), posts });
 });
 if (site.turbines) {
   const g = new Set<number>();
@@ -272,7 +314,9 @@ for (const plot of region.plots) {
       try {
         const built = construct(def, plot.seed, variant, false, from);
         const cuts = cutGrid(built.cuts, place);
-        things.push({ id: plot.id, kind: 'plot', from, to, stuff: footprint(built.object, place), cuts, own: new Set(cuts), onRiver: !!lin.river });
+        const tall = new Set<number>();
+        const stuff = footprint(built.object, place, false, tall);
+        things.push({ id: plot.id, kind: 'plot', from, to, stuff, cuts, own: new Set(cuts), onRiver: !!lin.river, tall: Int32Array.from(tall) });
       } catch (err) {
         console.log(`${plot.id}: ${def.id} failed to build: ${String(err).slice(0, 120)}`);
       }
@@ -324,7 +368,7 @@ function ribbon(n: number, half: number): Int32Array {
 }
 
 /** How far (x, z) is from the nearest street or square open in `year` (streets at a nominal width). */
-const HALF = { main: 3.5, lane: 2.5, highway: 7.2 };
+const HALF = { main: 3.5, lane: 2.5, highway: 7.2, path: 1.2 };
 function toStreet(x: number, z: number, year: number): number {
   let best = Infinity;
   for (const r of site.roads) {
@@ -457,7 +501,10 @@ const L = {
   dugSite: new Uint16Array(N),
   dugPlot: new Uint16Array(N),
   road: new Uint16Array(N),
+  core: new Uint16Array(N),
   pave: new Uint16Array(N),
+  post: new Uint16Array(N),
+  roofed: new Uint16Array(N),
   tree: new Uint8Array(N),
   square: new Uint8Array(N),
   red: new Uint8Array(N),
@@ -478,6 +525,7 @@ const reach = (k: number) => {
 for (const t of things) {
   for (const k of t.stuff) reach(k);
   for (const k of t.cuts) reach(k);
+  for (const k of t.posts ?? []) reach(k);
 }
 site.roads.forEach((_, n) => ribbon(n, 8).forEach(reach));
 for (const t of trees) if (t.k >= 0) reach(t.k);
@@ -515,6 +563,8 @@ for (const year of years) {
     const dug = t.kind === 'plot' ? L.dugPlot : L.dugSite;
     for (const k of t.cuts) dug[k] = id;
     if (t.kind === 'afloat') return;
+    for (const k of t.posts ?? []) L.post[k] = id;
+    for (const k of t.tall ?? []) L.roofed[k] = id;
     if (t.kind === 'plot') {
       for (const k of t.stuff) {
         const p = L.plot[k];
@@ -535,10 +585,11 @@ for (const year of years) {
   const st = STREET_STYLES[era.env.streets];
   site.roads.forEach((r, n) => {
     if ((r.since ?? -Infinity) > year || (r.until ?? Infinity) <= year) return;
-    const w = r.kind === 'highway' ? highwayWidth(st) : r.kind === 'main' ? st.main : st.lane;
-    // (the pavement, less the outer metre of it that fronts, steps and eaves may lap onto)
-    if (st.pavement > 1) for (const k of ribbon(n, w / 2 + st.pavement - 1)) L.pave[k] = n + 1;
+    const w = roadWidth(r.kind, st);
+    // (the pavement, less the outer metre of it that fronts, steps and eaves may lap onto; a path has none)
+    if (st.pavement > 1 && r.kind !== 'path') for (const k of ribbon(n, w / 2 + st.pavement - 1)) L.pave[k] = n + 1;
     for (const k of ribbon(n, w / 2)) L.road[k] = n + 1;
+    for (const k of ribbon(n, w / 2 - 0.5)) L.core[k] = n + 1;
   });
   for (const q of site.squares) {
     if ((q.since ?? -Infinity) > year) continue;
@@ -560,7 +611,8 @@ for (const year of years) {
       const rl = L.rail[k];
       const tr = L.tree[k];
       const d = L.deck[k];
-      if (!p && !s && !rd && !w && !rl && !tr && !d) continue;
+      const po = L.post[k];
+      if (!p && !s && !rd && !w && !rl && !tr && !d && !po) continue;
       const ds = L.dugSite[k];
       const dp = L.dugPlot[k];
       const water = ds ? 'site:' + name(ds) : dp ? name(dp) : river[k] ? 'river' : '';
@@ -592,7 +644,18 @@ for (const year of years) {
         if (rd && !/trolley|tram/.test(name(rl))) note('rail/street', name(rl), site.roads[rd - 1].id, k, year);
         if (w) note('rail/wall', name(rl), name(w), k, year);
       }
-      if (w && (river[k] || (ds && name(ds) !== name(w)) || dp)) note('wall/water', name(w), water, k, year);
+      if (w) {
+        // (a wall's own ditch is its own affair; where that ditch runs out into the river, it is the river the wall stands in)
+        const other = ds && name(ds) !== name(w) ? 'site:' + name(ds) : dp ? name(dp) : river[k] ? 'river' : '';
+        if (other) note('wall/water', name(w), other, k, year);
+      }
+      if (po) {
+        const f = name(po);
+        if (water && !d && !p && !L.bank[k]) note('furniture/water', f, water, k, year);
+        if (L.core[k] && standsBeside(f) && !/crossing/.test(f)) note('furniture/street', f, site.roads[L.core[k] - 1].id, k, year);
+        if (L.roofed[k]) note('furniture/plot', f, name(L.roofed[k]), k, year);
+        if (linesAStreet(f) && !p && !s && !d && !L.bank[k] && !L.square[k] && !rd && toStreet(cellX(k), cellZ(k), year) > FAR) note('furniture/no-street', f, '', k, year);
+      }
       if (tr) {
         if (p) note('tree/plot', 'woodland', name(p), k, year);
         else if (s) note('tree/scenery', 'woodland', name(s), k, year);
@@ -658,7 +721,7 @@ for (const year of years) {
           if (L.rail[k]) col = [120, 60, 60];
           if (L.deck[k]) col = [190, 150, 90];
           if (L.plot[k]) col = [70, 70, 90];
-          if (L.furniture[k]) col = [20, 20, 20];
+          if (L.furniture[k] || L.post[k]) col = [20, 20, 20];
           if (L.red[k]) col = [235, 30, 30];
         }
         // a 50 m graticule
@@ -705,13 +768,13 @@ for (const [id, ok] of wet) {
   found.push({ type: 'bridge/dry', a: id, b: '', area: 0, text: `${'bridge/dry'.padEnd(16)} ${id.padEnd(26)} never has water under it` });
 }
 const list = [...clashes.values()]
-  .filter((c) => c.type === 'plot/no-street' || c.area >= MIN_AREA)
+  .filter((c) => c.type === 'plot/no-street' || c.type.startsWith('furniture/') || c.area >= MIN_AREA)
   .sort((p, q) => (p.type === q.type ? q.area - p.area : p.type < q.type ? -1 : 1));
 for (const c of list) {
   const text =
     c.type === 'plot/no-street'
       ? `${c.type.padEnd(16)} ${c.a.padEnd(26)} ${c.note!.padEnd(46)} front at x ${c.x0.toFixed(0)} z ${c.z0.toFixed(0)}  ${when(c.years)}`
-      : `${c.type.padEnd(16)} ${c.a.padEnd(26)} x ${c.b.padEnd(30)} ${c.area.toFixed(0).padStart(5)} m²  x ${c.x0}..${c.x1} z ${c.z0}..${c.z1}  ${when(c.years)}`;
+      : `${c.type.padEnd(16)} ${c.a.padEnd(26)} x ${c.b.padEnd(30)} ${c.area.toFixed(c.area < 10 ? 1 : 0).padStart(5)} m²  x ${c.x0}..${c.x1} z ${c.z0}..${c.z1}  ${when(c.years)}`;
   found.push({ type: c.type, a: c.a, b: c.b, area: c.type === 'plot/no-street' ? 0 : c.area, text });
 }
 found.push(...slopes);

@@ -25,5 +25,4 @@ rail/street | railway | avenue-de-l-europe | 46 | the avenue of 1962 follows the
 # ---- the walls where they meet the river
 wall/water | walls-philippian | river | 6 | the wall of 1200 ends on the river bank with its last tower standing in the edge of the water, so that nobody can walk round the end of the wall
 wall/water | walls-fortified | river | 6 | the same end towers, kept when the wall was strengthened in the fifteenth century
-wall/water | walls-vauban | river | 9 | the Vauban front ends on the river with its last bastion faces standing in the edge of the water
-wall/water | walls-vauban | site:walls-vauban | 8 | the same place: the end of the Vauban front stands in the river where its own ditch runs out into it (the cells are in the river)
+wall/water | walls-vauban | river | 16 | the Vauban front ends on the river at both ends: its last bastion faces, and the mouths of its own ditch, stand in the edge of the water

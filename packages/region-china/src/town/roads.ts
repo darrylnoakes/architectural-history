@@ -55,7 +55,7 @@ export const roads: Road[] = [
   // the banks of the main canal; the north one was the village's path along the creek, and a
   // footpath ran along the south bank in front of the two farms there
   r('bank-north', 'main', [[IN_W, STREET.bankN], [10, STREET.bankN]]),
-  r('village-path-south', 'lane', [[-150, 17], [0, 17]], undefined, WALLED),
+  r('village-path-south', 'path', [[-150, 17], [0, 17]], undefined, WALLED),
   r('bank-north-east', 'main', [[10, STREET.bankN], [IN_E, STREET.bankN]], WALLED),
   r('bank-south', 'main', [[IN_W, STREET.bankS], [IN_E, STREET.bankS]], WALLED),
   // north-south streets, each broken at its bridge. A street runs from the bank street; the few
@@ -144,11 +144,11 @@ export const roads: Road[] = [
   // road south past the one farm there. With the Han farms it runs north to the main canal, where a
   // ferry crosses (scenery.ts), and on past the farms beyond; with the Grand Canal it runs south to
   // the sluice (bridges.ts) and over it to the farm road. The motor road takes its line.
-  r('moat-path-east', 'lane', [[OUT.eastRoad, STREET.S2], [OUT.eastRoad, 180]], WALLED, EAST_BRIDGE_ROAD),
-  r('moat-path-east-ferry', 'lane', [[OUT.eastRoad, FERRY_END], [OUT.eastRoad, STREET.S2]], MANOR, EAST_BRIDGE_ROAD),
-  r('moat-path-east-canal', 'lane', [[OUT.eastRoad, 180], [OUT.eastRoad, GRAND.south[0]]], WARDS, EAST_BRIDGE_ROAD),
-  r('moat-path-east-farms', 'lane', [[OUT.eastRoad, GRAND.south[1]], [OUT.eastRoad, OUT.farmRoad]], WARDS, EAST_BRIDGE_ROAD),
-  r('moat-path-east-north', 'lane', [[OUT.eastRoad, -185], [OUT.eastRoad, -FERRY_END]], MANOR, EAST_ROAD),
+  r('moat-path-east', 'path', [[OUT.eastRoad, STREET.S2], [OUT.eastRoad, 180]], WALLED, EAST_BRIDGE_ROAD),
+  r('moat-path-east-ferry', 'path', [[OUT.eastRoad, FERRY_END], [OUT.eastRoad, STREET.S2]], MANOR, EAST_BRIDGE_ROAD),
+  r('moat-path-east-canal', 'path', [[OUT.eastRoad, 180], [OUT.eastRoad, GRAND.south[0]]], WARDS, EAST_BRIDGE_ROAD),
+  r('moat-path-east-farms', 'path', [[OUT.eastRoad, GRAND.south[1]], [OUT.eastRoad, OUT.farmRoad]], WARDS, EAST_BRIDGE_ROAD),
+  r('moat-path-east-north', 'path', [[OUT.eastRoad, -185], [OUT.eastRoad, -FERRY_END]], MANOR, EAST_ROAD),
   r('east-road-north', 'main', [[OUT.eastRoad, OUT.stationRoad], [OUT.eastRoad, -BRIDGE_END]], EAST_ROAD),
   r('east-road-south', 'main', [[OUT.eastRoad, BRIDGE_END], [OUT.eastRoad, GRAND.south[0]]], EAST_BRIDGE_ROAD),
   r('east-road-farms', 'main', [[OUT.eastRoad, GRAND.south[1]], [OUT.eastRoad, OUT.farmRoad]], EAST_BRIDGE_ROAD),

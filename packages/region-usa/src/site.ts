@@ -71,8 +71,8 @@ const roads: Road[] = [
   { id: 'market-street-east', kind: 'main', pts: [[36, 0], [216, 0], [BYPASS_X, 0], [430, 0], [520, 10]], since: SURVEY },
   // --- the lanes to the first farms: one north from the road west, one east from the road north (Sycamore Lane
   // was laid out along it when the farm was sold for houses)
-  { id: 'farm-lane', kind: 'lane', pts: [[-326.3, 1], [-326.3, -215]], since: 1745 },
-  { id: 'farm-lane-north', kind: 'lane', pts: [[0, -340], [168, -340]], since: 1745, until: 1952 },
+  { id: 'farm-lane', kind: 'path', pts: [[-326.3, 1], [-326.3, -215]], since: 1745 },
+  { id: 'farm-lane-north', kind: 'path', pts: [[0, -340], [168, -340]], since: 1745, until: 1952 },
   // --- the grid fills in
   { id: 'second-street', kind: 'lane', pts: [[108, -108], [108, FRONT_Z]], since: 1770 },
   { id: 'west-street', kind: 'lane', pts: [[-108, -108], [-108, FRONT_Z]], since: 1770 },
@@ -201,7 +201,7 @@ function poleLine(b: B, fixed: number, a: number, c: number, alongX: boolean, sk
 const lampSpots: [number, number, number][] = [];
 for (const z of [-196, -164, -132, -100, -68, -44, 44, 64, 90, 146]) lampSpots.push([4.8, z, -Math.PI / 2]);
 for (const z of [-180, -148, -116, -84, -52, 54, 80, 140, 158]) lampSpots.push([-4.8, z, Math.PI / 2]);
-for (const x of [-196, -164, -132, -100, -68, -44, 44, 76, 114, 140, 172, 204]) lampSpots.push([x, 4.8, Math.PI]);
+for (const x of [-196, -164, -132, -100, -68, -44, 44, 70, 114, 140, 172, 204]) lampSpots.push([x, 4.8, Math.PI]);
 for (const x of [-180, -148, -116, -84, -52, 56, 92, 124, 156, 188]) lampSpots.push([x, -4.8, 0]);
 for (const [x, z] of [[-34, -34], [34, -34], [-34, 34], [34, 34]]) lampSpots.push([x, z, Math.atan2(-x, -z)]);
 
@@ -509,7 +509,6 @@ const props: SiteProp[] = [
     build(b) {
       for (const [x, z, r] of lampSpots.filter((_, i) => i % 2 === 0)) lamp(b, 'modern', [x, 0, z], r);
       for (const x of [240, 290, 330, 380, 430]) lamp(b, 'modern', [x, 0, -5.4], 0);
-      for (const z of [-160, -80, 40, 150]) lamp(b, 'modern', [BYPASS_X + 9.3, 0, z], -Math.PI / 2);
     },
   },
   {
@@ -734,6 +733,14 @@ const props: SiteProp[] = [
       for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) spots.push([250 + i * 9 + (j % 2) * 4, -300 + j * 9]);
       for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) spots.push([-360 + i * 9, 300 + j * 9]);
       for (const [x, z] of spots) b.cone(0.9, 2.1, tint(P.thatch, b.range(-0.05, 0.03)), { at: [x, ground(x, z), z], segs: 6 });
+    },
+  },
+  {
+    // the bypass is lit from the day it opens
+    id: 'street-lights-bypass',
+    since: 1958,
+    build(b) {
+      for (const z of [-160, -80, 40, 150]) lamp(b, 'modern', [BYPASS_X + 9.3, 0, z], -Math.PI / 2);
     },
   },
 ];

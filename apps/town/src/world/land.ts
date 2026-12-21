@@ -23,6 +23,20 @@ export const STREET_STYLES: Record<StreetSurface, StreetStyle> = {
   tarmac: { color: 0x4c4e52, main: 7, lane: 5, pavement: 1.7, pavementColor: 0xbfbcb3, lines: true },
 };
 
+/**
+ * A path (a footpath, a towpath, a farm track) is the same in every age: narrow and unkerbed, of
+ * trodden earth until the roads are tarred and of that afterwards.
+ */
+export const PATH_WIDTH = 2.4;
+export function pathColor(surface: StreetSurface): number {
+  return surface === 'macadam' || surface === 'tarmac' || surface === 'mud' ? STREET_STYLES[surface].color : STREET_STYLES.track.color;
+}
+
+/** The width of a road's carriageway in streets of a style. */
+export function roadWidth(kind: 'main' | 'lane' | 'highway' | 'path', st: StreetStyle): number {
+  return kind === 'path' ? Math.min(PATH_WIDTH, st.lane) : kind === 'highway' ? highwayWidth(st) : kind === 'main' ? st.main : st.lane;
+}
+
 /** The carriageway of a highway: twice a main street and a divider. */
 export function highwayWidth(st: StreetStyle): number {
   return st.main * 2 + 0.4;
