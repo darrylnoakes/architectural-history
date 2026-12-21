@@ -1,0 +1,50 @@
+# What `apps/town/tools/site-audit.ts italy` finds in the Italian town and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- the three gates, each across its own street
+# A gate's plot is the 30 m of wall with the gate in the middle, and the street runs through the arch:
+# on the track of the first town, over the bastioned gate's own bridge, and under the kept gates of
+# today. The street is narrowed to a lane through the kept gates from 1880, when the boulevards take
+# the traffic.
+plot/street | gate-north | cardo-gate | 111 | the north gate stands across the consular road, which runs through its arch (and over the gate's own bridge once the ditch is dug)
+plot/street | gate-north | cardo-gate-street | 100 | the kept north gate still stands across the old road, now a narrow street through its arch and over its bridge
+plot/street | gate-east | decumanus-east-gate | 109 | the east gate stands across the decumanus, which runs through its arch (and over the gate's own bridge once the ditch is dug)
+plot/street | gate-east | decumanus-east-gate-street | 55 | the east gate, kept as a monument, still has the old street running through its arch and across its little square
+plot/street | gate-west | decumanus-gate | 96 | the west gate stands across the decumanus, which runs through its arch
+plot/street | gate-west | decumanus-gate-street | 80 | the kept west gate tower still stands across the old street, now a narrow street through its arch
+plot/pavement | gate-north | cardo-gate | 21 | the pavements of the road stop against the piers of the north gate, whose plot spans the whole street: only the carriageway goes through the arch
+plot/pavement | gate-north | cardo-gate-street | 20 | the pavements of the street stop against the piers of the kept north gate, whose plot spans the whole street
+plot/pavement | gate-east | decumanus-east-gate | 32 | the pavements of the decumanus stop against the piers of the east gate, whose plot spans the whole street
+plot/pavement | gate-east | decumanus-east-gate-street | 11 | the pavements of the street run onto the paved square of the monument gate and stop at its piers
+plot/pavement | gate-west | decumanus-gate | 17 | the pavements of the decumanus stop against the west gate tower, whose plot spans the whole street
+plot/pavement | gate-west | decumanus-gate-street | 16 | the pavements of the street stop against the kept west gate tower, whose plot spans the whole street
+
+# ---- the boulevard in front of the east gate
+# The gate's plot from 1870 is the monument on its sett square with a carriageway of the boulevard
+# drawn across it between kerbs and plane trees. The site's boulevard narrows to a lane (boulevard-gate)
+# exactly on that carriageway, so what the audit sees is one roadway drawn twice.
+plot/street | gate-east | boulevard-gate | 150 | the boulevard passes in front of the kept gate on the carriageway that the gate's own square lays out between its kerbs: the same roadway, drawn by both
+plot/pavement | gate-east | boulevard-gate | 26 | beside that carriageway the pavement of the boulevard is the paved walk of the gate's square, under its plane trees
+
+# ---- the bridges of the bastioned gates
+street/water | cardo-gate | gate-north | 9 | the road is carried over the ditch by the gate's own bridge and drawbridge, 5.2 m wide: the street is wider than the bridge until 1880 and narrows onto it, so its edges overlap the ditch on paper
+street/water | decumanus-east-gate | gate-east | 9 | the road is carried over the ditch by the gate's own bridge and drawbridge, 5.2 m wide: the street is wider than the bridge and narrows onto it, so its edges overlap the ditch on paper
+
+# ---- the walls at the river
+# The bastioned circuit and its two river ends are one work drawn as two props: each one's scarp stands
+# on the lip of the ditch that the other digs to carry the same ditch on.
+wall/water | walls-bastion-river-ends | site:walls-bastion | 110 | the half-bastion that ends the wall on the river bank rises from the ditch of the wall it ends: one continuous ditch, dug by the two pieces
+wall/water | walls-bastion | site:walls-bastion-river-ends | 101 | the last stretch of the bastioned wall rises from the ditch that the half-bastion on the river bank carries round its point: one continuous ditch, dug by the two pieces
+wall/water | walls-etruscan-river-ends | river | 7 | the wall ends at the river in a tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
+wall/water | walls-roman-river-ends | river | 8 | the wall ends at the river in a round tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
+wall/water | walls-communal-river-ends | river | 26 | the wall ends at the river in a tall tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
+
+# ---- the railway
+rail/street | railway | new-south-road | 46 | a level crossing: the road south crosses the two tracks on a deck level with the rails, between gates shut by the keeper who lives in the casello beside it (automatic barriers from 1958)
+rail/street | railway | via-del-passaggio | 33 | a level crossing: the street made in 1954 for the quarters beyond the railway crosses the two tracks on an asphalt deck between automatic barriers
+
+# ---- the shopping centre
+# It belongs to the market lineage, whose plot is the 26 by 22 m of a market hall. The audit measures a
+# plot's front from that; the lot is 62 m by 48 m, and its car park comes up to the pavement.
+plot/no-street | centro-1 | | - | the shopping centre stands at the back of its own car park, which fills the ground between it and via dei Tigli and opens on that street

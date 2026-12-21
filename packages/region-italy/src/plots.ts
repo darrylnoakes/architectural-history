@@ -11,6 +11,8 @@ const E = Math.PI / 2; // front faces east (+x)
 const W = -Math.PI / 2; // front faces west (-x)
 const S = 0; // front faces south (+z)
 const N = Math.PI; // front faces north (-z)
+/** Front faces the consular road north of the gate from its east side: west, and a little north. */
+const ALONG_ROAD = W - Math.atan2(8.7, 78);
 
 /**
  * The city plan. World axes: +x east, +z south. The cardo runs north-south along x = 0 and the
@@ -76,7 +78,8 @@ export const plots: Plot[] = [
   { id: 'osteria', lineage: 'osteria', x: 16.5, z: 37, rotY: W, seed: 26, hero: true, skip: ['posting-inn', 'grand-cafe', 'grand-hotel', 'bar-and-pensione'] },
   { id: 'caffe', lineage: 'osteria', x: 69.5, z: -28, rotY: W, seed: 27, since: 1740, keep: 'grand-cafe' },
   { id: 'grand-hotel', lineage: 'osteria', x: 37, z: 164, rotY: W, seed: 28, since: 1898, keep: 'grand-hotel' },
-  { id: 'bar', lineage: 'osteria', x: -60, z: 119.5, rotY: S, seed: 29, since: 1958, keep: 'bar-and-pensione' },
+  // (its tables out on the pavement of the viale, so that the yard behind stops at the top of the river bank)
+  { id: 'bar', lineage: 'osteria', x: -60, z: 120.6, rotY: S, seed: 29, since: 1958, keep: 'bar-and-pensione' },
 
   // --- gates: north on the cardo, east and west on the decumanus (the river and the bridge guard the
   // south). All three change with the wall between them, which is drawn by the site (`site.ts`): the
@@ -96,8 +99,11 @@ export const plots: Plot[] = [
   { id: 'palazzo-3', lineage: 'palazzo', x: 66, z: 18.5, rotY: N, seed: 43, since: 1320, lag: 0.45, keep: 'renaissance-palazzo' },
   { id: 'villa', lineage: 'palazzo', x: -18.5, z: -165, rotY: E, seed: 44, since: 1790, keep: 'neoclassical-villa' },
   { id: 'villino', lineage: 'palazzo', x: -40, z: 154.5, rotY: N, seed: 45, since: 1905, keep: 'liberty-villa' },
-  { id: 'villa-moderna', lineage: 'palazzo', x: 18.5, z: -160, rotY: W, seed: 46, since: 1936, keep: 'rationalist-villa' },
-  { id: 'villa-oggi', lineage: 'palazzo', x: 18.5, z: -196, rotY: W, seed: 47, since: 2008 },
+  // (the two on the east side stand square to the consular road, which leaves the gate a little east of
+  // north: the first clear of the foot of the kept gate's glacis, the second with two cypresses of the
+  // old avenue left standing in its front garden)
+  { id: 'villa-moderna', lineage: 'palazzo', x: 19, z: -164.1, rotY: ALONG_ROAD, seed: 46, since: 1936, keep: 'rationalist-villa' },
+  { id: 'villa-oggi', lineage: 'palazzo', x: 22.6, z: -196.3, rotY: ALONG_ROAD, seed: 47, since: 2008 },
 
   // --- the family home: rows along the cardo and the decumanus, each stopping where its luck ran out
   { id: 'home-1', lineage: 'home', x: -14.5, z: 27, rotY: E, seed: 51, hero: true, keep: 'renaissance-house' },

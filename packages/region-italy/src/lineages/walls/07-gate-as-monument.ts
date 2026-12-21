@@ -69,7 +69,7 @@ export const gateAsMonument: BuildingDef = {
     { label: 'Freestanding gate', note: 'The walls have gone and the gate stands alone, kept as a monument to the town’s history and its new square.', at: [-GATE.w / 2 - 0.4, 5, (GATE.front + GATE.back) / 2] },
     { label: 'Toll-house', note: 'Officials of the dazio checked carts here and charged duty on wine, meat, flour and other goods entering the town.', at: [10.6, 4.6, -1] },
     { label: 'Boulevard (viale)', note: 'A wide avenue planted with plane trees laid out on the line of the demolished walls, for carriages and for walking.', at: [-12, 1.2, -6.3] },
-    { label: 'Gas lamps', note: 'Cast-iron lamps lit by town gas, part of the modern equipment of the new quarters.', at: [4.4, 4.6, 2.6] },
+    { label: 'Gas lamps', note: 'Cast-iron lamps lit by town gas, part of the modern equipment of the new quarters.', at: [7.2, 4.6, 0.6] },
   ],
   build(b) {
     const stone = mix(P.travertine, P.tufa, 0.35);
@@ -104,7 +104,8 @@ export const gateAsMonument: BuildingDef = {
       b.box(x1 - x0, 0.25, 0.3, P.limestone, { at: [s * (x0 + x1) / 2, 0, -3.6] });
       for (let x = x0; x <= x1 + 0.01; x += 0.25) b.box(0.04, 1.5, 0.04, P.castIron, { at: [s * x, 0.25, -3.6], jitter: false });
       b.box(x1 - x0, 0.06, 0.06, P.castIron, { at: [s * (x0 + x1) / 2, 1.65, -3.6], jitter: false });
-      lamp(b, s * 4.4, 2.6);
+      // (on the walk beside the gate, behind the kerb: not out in the carriageway of the boulevard)
+      lamp(b, s * 7.2, 0.6);
       lamp(b, s * 4.4, -8.0 + 0.6);
     });
     // ---------------------------------------------------------------- walking

@@ -92,7 +92,30 @@ capitals of central Italy did, to about 235 plots by today. Each new quarter kee
 The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs between the three gate
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)
 and replaced in the same years, so wall and gates always match. After 1870 the east side and most
-of the rest come down for the boulevard; the north-western stretch is kept.
+of the rest come down for the boulevard; the north-western stretch is kept. Each masonry wall ends at
+the river in a tower whose river side is carried down the bank on a footing into the water.
+
+Some smaller things the plan means, which `apps/town/tools/site-audit.ts italy` checks (what it
+finds and is meant is listed, with reasons, in `packages/region-italy/site-audit.allow`):
+
+- **Every plot has a way to it from the first year.** In the settlement of 750 BC a path (the later
+  via dei Mulini) leaves the cardo for the huts and the potters' yard by the river, and another (the
+  via sacra) climbs from the decumanus to the sacred enclosure and then to the temple, until the
+  cathedral square opens in front of it in 313.
+- **A gate stands across its street.** The street runs through the arch of each of the three gate
+  plots, and over the bastioned gate's own bridge, which is narrower than the street. The boulevard
+  of 1880 on the line of the east wall narrows to a lane (`boulevard-gate`) where it passes in front
+  of the kept east gate: the lane is the carriageway that the gate's little square draws between its
+  kerbs and plane trees.
+- **The railway is crossed on the level, twice.** The road south has had a level crossing since the
+  line opened in 1864: a planked deck between white gates, with the keeper's house (`casello`) beside
+  it, and from 1958 asphalt and automatic barriers. Via del Passaggio, west of the station, has had
+  the second since 1954. The railway crosses no other street and no water.
+- **The villas east of the consular road stand square to it**, which leaves the gate a little east
+  of north: the Rationalist villa clear of the kept gate's glacis, the contemporary one with two
+  cypresses of the old avenue left in its front garden.
+- **The woods keep off the scenery**: clearings follow the tracks, the aqueduct and the ditches and
+  outworks of the bastioned walls (`sceneryClearings` in `site.ts`).
 
 Three stages of the power lineage (`prefecture`, `casa-del-fascio`, `regional-offices`) are modelled
 beside the old civic palace when they are on the main plot and as free-standing buildings anywhere

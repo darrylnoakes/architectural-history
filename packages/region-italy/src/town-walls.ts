@@ -1,6 +1,6 @@
-import { wallCircuit, type Builder, type SiteProp, type WallPhase } from '@ah/kit';
+import { tint, wallCircuit, type Builder, type SiteProp, type WallPhase } from '@ah/kit';
 import walls from './lineages/walls';
-import { CURTAIN, bastionDitchEnd, corner, curtain, terminal, type WallStage } from './lineages/walls/curtain';
+import { CURTAIN, WALL_COLOURS, bastionDitchEnd, corner, curtain, terminal, type WallStage } from './lineages/walls/curtain';
 import { HALF } from './lineages/walls/shared';
 
 /**
@@ -57,6 +57,22 @@ const circuit = wallCircuit(
  * west wall, but on the east wall that puts the field side, and the half-bastion's ditch, inside the
  * town: there the piece has to be the mirror image, which no turn can give. So they are placed here.
  */
+/**
+ * The last tower of each masonry wall stands on the lip of the river bank, which falls away under its
+ * river side: so that side is carried down on a footing into the water, as a tower built to close the
+ * end of a wall against the river is (nobody is to wade round it when the river is low). In the
+ * terminal's own frame, +X is towards the river and +Z towards the field.
+ */
+function riverFooting(b: Builder, stage: WallStage): void {
+  const deep = 3.2;
+  const o = { jitter: false } as const;
+  if (stage === 'etruscan') b.box(7.3, deep, 7.3, shade(WALL_COLOURS.etruscan.stone), { at: [0, -deep - 0.02, 0], ...o });
+  if (stage === 'roman') b.cyl(4.0, deep, shade(WALL_COLOURS.roman.stone), { at: [0, -deep - 0.02, 0.6], segs: 16, ...o });
+  if (stage === 'aurelian') b.box(5.2, deep, 7.0, shade(WALL_COLOURS.aurelian.brick), { at: [0, -deep - 0.02, 1.5], ...o });
+  if (stage === 'communal') b.box(8.6, deep, 8.6, shade(WALL_COLOURS.communal.stone), { at: [0, -deep - 0.02, 0.85], ...o });
+}
+const shade = (c: number): number => tint(c, -0.1);
+
 const riverEnds: SiteProp[] = phases
   .filter((phase) => !phase.sides || phase.sides.includes('west-south') || phase.sides.includes('east-south'))
   .map((phase) => ({
@@ -65,9 +81,13 @@ const riverEnds: SiteProp[] = phases
     until: phase.until,
     build(b) {
       const has = (side: 'west-south' | 'east-south') => !phase.sides || phase.sides.includes(side);
-      if (has('west-south')) b.group({ at: [WALL.west, 0, WALL.river], rotY: -Math.PI / 2 }, () => terminal(b, phase.stage));
+      const end = () => {
+        terminal(b, phase.stage);
+        riverFooting(b, phase.stage);
+      };
+      if (has('west-south')) b.group({ at: [WALL.west, 0, WALL.river], rotY: -Math.PI / 2 }, end);
       // turned to face east and mirrored, so that the wall still arrives from the north
-      if (has('east-south')) b.group({ at: [WALL.east, 0, WALL.river], rotY: Math.PI / 2, scale: [-1, 1, 1] }, () => terminal(b, phase.stage));
+      if (has('east-south')) b.group({ at: [WALL.east, 0, WALL.river], rotY: Math.PI / 2, scale: [-1, 1, 1] }, end);
     },
   }));
 
