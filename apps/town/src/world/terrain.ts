@@ -92,7 +92,8 @@ function offsetLine(pts: [number, number][], d: number): [number, number][] {
 }
 
 function ribbon(
-  land: Land,
+  /** The ground the ribbon is laid on, and what has been dug out of it. */
+  land: Pick<Land, 'natural' | 'cuts'>,
   pts: [number, number][],
   width: number,
   lift: number,
@@ -260,6 +261,36 @@ class Sheet {
     const y = (ii: number, jj: number) => this.natY[jj * this.nx + ii];
     // on a grid line one of u, v is 0 or 1, so this is the straight edge between two vertices
     return (y(i, j) * (1 - u) + y(i + 1, j) * u) * (1 - v) + (y(i, j + 1) * (1 - u) + y(i + 1, j + 1) * u) * v;
+  }
+
+  /** Whether (x, z) lies on this sheet. */
+  covers(x: number, z: number): boolean {
+    return x >= this.xs[0] && x <= this.xs[this.nx - 1] && z >= this.zs[0] && z <= this.zs[this.nz - 1];
+  }
+
+  /** Height of this sheet's own surface at (x, z) before anything is dug: its triangles, not the land they approximate. */
+  surface(x: number, z: number): number {
+    const at = (a: Float32Array, v: number) => {
+      let lo = 0;
+      let hi = a.length - 2;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (a[mid] <= v) lo = mid;
+        else hi = mid - 1;
+      }
+      return lo;
+    };
+    const i = at(this.xs, x);
+    const j = at(this.zs, z);
+    const u = Math.min(1, Math.max(0, (x - this.xs[i]) / (this.xs[i + 1] - this.xs[i])));
+    const v = Math.min(1, Math.max(0, (z - this.zs[j]) / (this.zs[j + 1] - this.zs[j])));
+    const a = this.natY[j * this.nx + i];
+    const b = this.natY[j * this.nx + i + 1];
+    const c = this.natY[(j + 1) * this.nx + i];
+    const d = this.natY[(j + 1) * this.nx + i + 1];
+    // the same diagonal as triangulate() takes
+    if (Math.abs(a - d) < Math.abs(b - c)) return u > v ? a + (b - a) * u + (d - b) * v : a + (c - a) * v + (d - c) * u;
+    return u + v < 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
   }
 
   /** Work out the colours for an era and, if the ground has been dug or filled, its new heights. */
@@ -434,6 +465,16 @@ export class Terrain {
     this.group.add(this.roadGroup);
   }
 
+  /**
+   * Height of the ground as it is drawn at (x, z), before anything is dug. Far from the town the
+   * mesh is coarse and cuts the corners of the land it stands for: it lies above the true ground in
+   * a hollow and below it on a crest.
+   */
+  surface(x: number, z: number): number {
+    for (let i = this.sheets.length - 1; i > 0; i--) if (this.sheets[i].covers(x, z)) return this.sheets[i].surface(x, z);
+    return this.sheets[0].surface(x, z);
+  }
+
   /** Repaint the land and relay the streets for an era. `year` decides which lanes exist yet. */
   setEra(era: Era, year: number, instant: boolean) {
     const squares = this.land.site.squares.filter((q) => (q.since ?? -Infinity) <= year).length;
@@ -463,8 +504,10 @@ export class Terrain {
     const road = { pos: [] as number[], idx: [] as number[] };
     const pave = { pos: [] as number[], idx: [] as number[] };
     const lines = { pos: [] as number[], idx: [] as number[] };
-    const land = this.land;
-    for (const r of land.roadsAt(year)) {
+    // A street lies on the ground as it is drawn: where the coarse mesh far from the town bridges a
+    // hollow, on the mesh, so that it does not sink out of sight under it.
+    const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)) };
+    for (const r of this.land.roadsAt(year)) {
       const w = r.kind === 'highway' ? highwayWidth(st) : r.kind === 'main' ? st.main : st.lane;
       // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
       if (st.pavement) ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
@@ -516,9 +559,9 @@ export class Terrain {
       }
     }
     // the squares: once streets have pavements they are flagged over rather than left as carriageway
-    for (const sq of land.site.squares) {
+    for (const sq of this.land.site.squares) {
       if ((sq.since ?? -Infinity) > year) continue;
-      const y = land.height((sq.x0 + sq.x1) / 2, (sq.z0 + sq.z1) / 2);
+      const y = this.land.height((sq.x0 + sq.x1) / 2, (sq.z0 + sq.z1) / 2);
       if (st.pavement) quad(sq.x0 - 1, sq.z0 - 1, sq.x1 + 1, sq.z1 + 1, y + SQUARE_Y, pave);
       else quad(sq.x0, sq.z0, sq.x1, sq.z1, y + ROAD_Y, road);
     }

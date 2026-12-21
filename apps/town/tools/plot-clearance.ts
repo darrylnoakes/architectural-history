@@ -163,7 +163,11 @@ for (const A of all) {
         const [bx, bz] = r.pts[s + 1];
         const dx = bx - ax;
         const dz = bz - az;
-        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+        if (!dx && !dz) continue;
+        // square ends, as the street is drawn: it stops at its last point (a bend is rounded)
+        const u = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz);
+        if ((u < 0 && s === 0) || (u > 1 && s === r.pts.length - 2)) continue;
+        const t = Math.max(0, Math.min(1, u));
         if (Math.hypot(x - (ax + t * dx), z - (az + t * dz)) < half) {
           hit.push(k);
           break;
