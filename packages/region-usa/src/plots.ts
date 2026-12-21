@@ -40,15 +40,16 @@ export const plots: Plot[] = [
   { id: 'wigwam-1', lineage: 'home', x: -30, z: 55, rotY: 0.5, seed: 101, skip: ['log-house'], until: GONE },
   { id: 'wigwam-2', lineage: 'home', x: -58, z: 90, rotY: 2.7, seed: 102, skip: ['log-house'], until: GONE },
   { id: 'wigwam-3', lineage: 'home', x: 30, z: 52, rotY: -0.5, seed: 103, skip: ['log-house'], until: GONE },
-  { id: 'wigwam-4', lineage: 'home', x: 66, z: 50, rotY: 3.6, seed: 104, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-4', lineage: 'home', x: 66, z: 50, rotY: 0.4, seed: 104, skip: ['log-house'], until: GONE },
   { id: 'wigwam-5', lineage: 'home', x: -70, z: 46, rotY: 1.2, seed: 105, skip: ['log-house'], until: GONE },
-  { id: 'wigwam-6', lineage: 'home', x: -24, z: 18, rotY: -0.9, seed: 106, skip: ['log-house'], until: GONE },
+  { id: 'wigwam-6', lineage: 'home', x: -24, z: 18, rotY: 1.3, seed: 106, skip: ['log-house'], until: GONE },
   { id: 'longhouse', lineage: 'mansion', x: 38, z: 14, rotY: 0.35, seed: 107, until: GONE },
   { id: 'longhouse-2', lineage: 'mansion', x: -64, z: 21, rotY: -0.3, seed: 108, until: GONE },
   { id: 'garden-1', lineage: 'farm', x: -118, z: 34, rotY: 0.2, seed: 109, until: GONE },
   { id: 'garden-2', lineage: 'farm', x: 112, z: 28, rotY: -0.15, seed: 110, until: GONE },
-  // a trader's storehouse beside the hamlet, in its last decades
-  { id: 'trading-post', lineage: 'mainstreet', x: -26, z: 92, rotY: 2.9, seed: 111, since: 1705, until: GONE },
+  // a trader's storehouse beside the hamlet, in its last decades: on the terrace between the river path and the bank,
+  // its door to the path
+  { id: 'trading-post', lineage: 'mainstreet', x: -28, z: 88, rotY: 3.05, seed: 111, since: 1705, until: GONE },
 
   // ================================================================ the river
   // the ford, the ferry, the covered bridge and the steel bridge of 1896, all where the path crosses
@@ -71,7 +72,7 @@ export const plots: Plot[] = [
   // the stockade and the colonial courthouse stand in the middle of it until 1862
   { id: 'courthouse-square', lineage: 'courthouse', x: 0, z: 0, rotY: S, seed: 21, skip: ['greek-revival-courthouse', 'victorian-courthouse', 'city-hall', 'federal-building', 'civic-center'] },
   // (the market house stood in the square too, and went with the courthouse)
-  { id: 'market-house', lineage: 'mainstreet', x: 0, z: -26, rotY: S, seed: 22, since: 1755, until: 1862, keep: 'market-house' },
+  { id: 'market-house', lineage: 'mainstreet', x: 0, z: -24, rotY: S, seed: 22, since: 1755, until: 1862, keep: 'market-house' },
   // the courthouse of 1839, enlarged in 1871, on Main Street just north of the square
   { id: 'courthouse', lineage: 'courthouse', x: -27.5, z: -63, rotY: E, seed: 23, since: 1839, hero: true, keep: 'victorian-courthouse' },
   { id: 'city-hall', lineage: 'courthouse', x: 140, z: -27.5, rotY: S, seed: 24, since: 1908, keep: 'city-hall' },
@@ -108,7 +109,8 @@ export const plots: Plot[] = [
   { id: 'mansion-3', lineage: 'mansion', x: -19.5, z: -192, rotY: E, seed: 47, since: 1803, keep: 'federal-mansion' },
   { id: 'mansion-4', lineage: 'mansion', x: 19.5, z: -192, rotY: W, seed: 48, since: 1836, keep: 'greek-revival-mansion' },
   // the hill: College Avenue
-  { id: 'mansion-5', lineage: 'mansion', x: -40, z: -235.5, rotY: S, seed: 49, since: 1861, keep: 'italianate-villa' },
+  // (built with the avenue: the lots were not sold until it was laid out in 1865)
+  { id: 'mansion-5', lineage: 'mansion', x: -40, z: -235.5, rotY: S, seed: 49, since: 1865, lag: 0.22, keep: 'italianate-villa' },
   { id: 'mansion-6', lineage: 'mansion', x: -70, z: -235.5, rotY: S, seed: 50, since: 1914, keep: 'colonial-revival-mansion' },
   // and three houses out among the trees
   { id: 'organic-house', lineage: 'mansion', x: -150, z: -396, rotY: S, seed: 51, since: 1937, keep: 'organic-house' },
@@ -159,8 +161,9 @@ export const plots: Plot[] = [
   // ================================================================ farms
   { id: 'farm', lineage: 'farm', x: -330, z: -230, rotY: S, seed: 85, since: 1745, hero: true, keep: 'bank-barn-farm' },
   // the farm north of the town, sold in 1951 for a subdivision
-  { id: 'farm-2', lineage: 'farm', x: 150, z: -364, rotY: N, seed: 86, since: 1745, lag: 0.4, until: 1951, keep: 'bank-barn-farm' },
-  { id: 'dairy-farm', lineage: 'farm', x: -390, z: 30, rotY: N, seed: 87, since: 1925 },
+  { id: 'farm-2', lineage: 'farm', x: 150, z: -360, rotY: S, seed: 86, since: 1745, lag: 0.4, until: 1951, keep: 'bank-barn-farm' },
+  // (on the south side of the road west, square to it where it bends)
+  { id: 'dairy-farm', lineage: 'farm', x: -392, z: 13.5, rotY: N - 0.15, seed: 87, since: 1925 },
 
   // ================================================================ the family home
   // --- Main Street, by the square
@@ -321,8 +324,8 @@ plots.push(
     [-160, -92.5, N, 1868, 'queen-anne-house', 0.9],
     [-178, -92.5, N, 1890, 'queen-anne-house', 0.4],
     [-196, -92.5, N, 1890, 'queen-anne-house', 0.8],
-    [-200.5, -64, E, 1890, 'queen-anne-house', 0.1],
-    [-200.5, -46, E, 1911, 'foursquare', 0.5],
+    [-200.5, -64, W, 1890, 'queen-anne-house', 0.1],
+    [-200.5, -46, W, 1911, 'foursquare', 0.5],
   ]),
   ...lots('third', 'home', [
     [231.5, -90, W, 1890, 'queen-anne-house', 0.6],

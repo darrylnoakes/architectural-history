@@ -28,12 +28,18 @@ const BRANCH_X = -250;
 export const BYPASS_X = 345;
 const CENTRE: [number, number] = [0, 40];
 
-export const SQUARE = { x0: -36, x1: 36, z0: -36, z1: 36, since: 1741 };
+/** The first settler's log house goes up beside the old path in 1741; the square and Market Street are staked out the
+ * next year, when the Lenape hamlet they are surveyed across has been cleared (`GONE` in plots.ts). */
+const SURVEY = 1742;
+export const SQUARE = { x0: -36, x1: 36, z0: -36, z1: 36, since: SURVEY };
 
 /** The canal above the lock: its centre line, and where it leaves the river and reaches the lock plot. */
 const CANAL = { z: 93.5, half: 6, x0: -330, x1: -130, water: -0.3, depth: 1.8 };
-/** The dam that turns the river above it into slack water for the boats. */
-const DAM_X = -346;
+/** The dam that turns the river above it into slack water for the boats: just below the canal's mouth, its north end
+ * on the tongue of land between the canal and the river, so that the whole mouth opens off the pool. */
+const DAM_X = -333;
+/** Where the Star stands on South Mountain. */
+const STAR: [number, number] = [72, 452];
 
 /** Centre line of the river: straight past the town, bending away beyond it. */
 function riverZ(x: number): number {
@@ -55,14 +61,18 @@ function relief(x: number, z: number): number {
 const roads: Road[] = [
   // --- the Lenape paths, older than the town: north to the mountain gap, south over the ford, and along the river
   { id: 'north-road', kind: 'main', pts: [[-60, -520], [-30, -410], [0, -330], [0, -36]] },
-  { id: 'path-across-the-square', kind: 'main', pts: [[0, -36], [0, 36]], until: 1741 },
+  { id: 'path-across-the-square', kind: 'main', pts: [[0, -36], [0, 36]], until: SURVEY },
   { id: 'main-street-south', kind: 'main', pts: [[0, 36], [0, 99]] },
   { id: 'south-main', kind: 'main', pts: [[0, 133], [0, 300], [20, 380], [60, 520]] },
   { id: 'front-street-west', kind: 'main', pts: [[0, FRONT_Z], [-216, FRONT_Z], [-300, 66], [-400, 52], [-520, 44]] },
   { id: 'front-street-east', kind: 'main', pts: [[0, FRONT_Z], [216, FRONT_Z], [BYPASS_X, FRONT_Z], [430, 76], [520, 96]] },
-  // --- the town of 1741: Market Street, crossing Main Street at the square
-  { id: 'market-street-west', kind: 'main', pts: [[-36, 0], [-216, 0], [-300, 5], [-400, -10], [-520, -30]], since: 1741 },
-  { id: 'market-street-east', kind: 'main', pts: [[36, 0], [216, 0], [BYPASS_X, 0], [430, 0], [520, 10]], since: 1741 },
+  // --- the town surveyed in 1742: Market Street, crossing Main Street at the square
+  { id: 'market-street-west', kind: 'main', pts: [[-36, 0], [-216, 0], [-300, 5], [-400, -10], [-520, -30]], since: SURVEY },
+  { id: 'market-street-east', kind: 'main', pts: [[36, 0], [216, 0], [BYPASS_X, 0], [430, 0], [520, 10]], since: SURVEY },
+  // --- the lanes to the first farms: one north from the road west, one east from the road north (Sycamore Lane
+  // was laid out along it when the farm was sold for houses)
+  { id: 'farm-lane', kind: 'lane', pts: [[-326.3, 1], [-326.3, -215]], since: 1745 },
+  { id: 'farm-lane-north', kind: 'lane', pts: [[0, -340], [168, -340]], since: 1745, until: 1952 },
   // --- the grid fills in
   { id: 'second-street', kind: 'lane', pts: [[108, -108], [108, FRONT_Z]], since: 1770 },
   { id: 'west-street', kind: 'lane', pts: [[-108, -108], [-108, FRONT_Z]], since: 1770 },
@@ -79,6 +89,8 @@ const roads: Road[] = [
   { id: 'polk-street', kind: 'lane', pts: [[-108, 134], [-108, 262]], since: 1888 },
   { id: 'fourth-street', kind: 'lane', pts: [[-200, 262], [200, 262]], since: 1888 },
   { id: 'works-street', kind: 'lane', pts: [[96, THIRD_Z], [96, 262]], since: 1900 },
+  // (the gate of the steel works: the plant itself faces the railroad that feeds it)
+  { id: 'works-gate', kind: 'lane', pts: [[96, 232], [118.5, 232]], since: 1907 },
   // back alleys behind the streetcar lots, for the garages
   { id: 'alley-east', kind: 'lane', pts: [[29, -222], [29, -314]], since: 1911 },
   { id: 'alley-west', kind: 'lane', pts: [[-29, -254], [-29, -298]], since: 1911 },
@@ -94,9 +106,6 @@ const roads: Road[] = [
   { id: 'tower-drive', kind: 'lane', pts: [[-290, 4], [-290, -40]], since: 1972 },
   { id: 'orchard-lane', kind: 'lane', pts: [[-9, -362], [-200, -362]], since: 1937 },
   { id: 'warehouse-road', kind: 'lane', pts: [[-390, -9], [-390, -36]], since: 2016 },
-  // --- the branch railroad, lifted, as a trail (the bridge is a plot)
-  { id: 'rail-trail-north', kind: 'lane', pts: [[BRANCH_X, -520], [BRANCH_X, 86.5]], since: 2013 },
-  { id: 'rail-trail-south', kind: 'lane', pts: [[BRANCH_X, 133], [BRANCH_X, THIRD_Z]], since: 2013 },
 ];
 
 type B = Builder;
@@ -126,12 +135,48 @@ function trackZ(b: B, x: number, z0: number, z1: number, o: { sleepers?: boolean
   if (o.sleepers) for (let z = Math.min(z0, z1) + 1.2; z < Math.max(z0, z1); z += 2.4) b.box(2.2, 0.1, 0.24, 0x5a4c40, { at: [x, y + 0.18, z], jitter: false });
 }
 
+/** Where a street running east and west crosses the line x: its z there. */
+function zWhere(id: string, x: number): number {
+  const pts = roads.find((r) => r.id === id)!.pts;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [ax, az] = pts[i];
+    const [bx, bz] = pts[i + 1];
+    if ((x - ax) * (x - bx) <= 0) return az + ((x - ax) / (bx - ax)) * (bz - az);
+  }
+  return pts[0][1];
+}
+
 /** The American warning at a grade crossing: a white X on a post. */
 function crossbuck(b: B, x: number, z: number, rotY: number) {
   b.group({ at: [x, 0, z], rotY }, () => {
     b.cyl(0.07, 3.4, P.white, { segs: 6 });
     for (const a of [0.6, -0.6]) b.box(1.5, 0.2, 0.04, P.white, { at: [0, 2.9, 0.08], rot: [0, 0, a], jitter: false });
   });
+}
+
+// ---------------------------------------------------------------- the trolley
+
+const RAIL_IRON = 0x3a3c40;
+const WIRE = 0x2a2a2c;
+/** The trolley's swing round the east side of the monument in the square: how far out, and over what length each way. */
+const SWING = { out: 9.2, run: 28 };
+
+/** The swing, in short straight pieces: a strip `off` metres to the left of the track's centre line, at height y. */
+function swing(b: B, off: number, w: number, h: number, y: number, colour: number) {
+  const N = 28;
+  let prev: [number, number] | null = null;
+  for (let i = 0; i <= N; i++) {
+    const z = -SWING.run + (i / N) * 2 * SWING.run;
+    const t = (Math.PI * z) / SWING.run;
+    const dx = (-SWING.out * Math.PI * Math.sin(t)) / (2 * SWING.run);
+    const n = Math.hypot(dx, 1);
+    const p: [number, number] = [(SWING.out * (1 + Math.cos(t))) / 2 + off / n, z - (off * dx) / n];
+    if (prev) {
+      const len = Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+      b.box(w, h, len * 1.02, colour, { at: [(p[0] + prev[0]) / 2, y, (p[1] + prev[1]) / 2], rotY: Math.atan2(p[0] - prev[0], p[1] - prev[1]), jitter: false });
+    }
+    prev = p;
+  }
 }
 
 // ---------------------------------------------------------------- street furniture
@@ -156,7 +201,7 @@ function poleLine(b: B, fixed: number, a: number, c: number, alongX: boolean, sk
 const lampSpots: [number, number, number][] = [];
 for (const z of [-196, -164, -132, -100, -68, -44, 44, 64, 90, 146]) lampSpots.push([4.8, z, -Math.PI / 2]);
 for (const z of [-180, -148, -116, -84, -52, 54, 80, 140, 158]) lampSpots.push([-4.8, z, Math.PI / 2]);
-for (const x of [-196, -164, -132, -100, -68, -44, 44, 76, 108, 140, 172, 204]) lampSpots.push([x, 4.8, Math.PI]);
+for (const x of [-196, -164, -132, -100, -68, -44, 44, 76, 114, 140, 172, 204]) lampSpots.push([x, 4.8, Math.PI]);
 for (const x of [-180, -148, -116, -84, -52, 56, 92, 124, 156, 188]) lampSpots.push([x, -4.8, 0]);
 for (const [x, z] of [[-34, -34], [34, -34], [-34, 34], [34, 34]]) lampSpots.push([x, z, Math.atan2(-x, -z)]);
 
@@ -212,17 +257,19 @@ const props: SiteProp[] = [
     build(b) {
       const { z, half, x0, x1, water, depth } = CANAL;
       const bank = mix(P.earth, P.grassDry, 0.4);
-      // the cut: from the river to the lock plot, open at the plot's edge where its own cut takes over
-      b.dig([[x0 - 22, z - half + 2], [x0, z - half], [x0, z + half], [x0 - 8, z + half + 9], [x0 - 22, z + half + 9]], depth, { slope: 2, color: bank, open: [1] });
+      // the cut: from the river to the lock plot, open at the plot's edge where its own cut takes over. The mouth
+      // opens southward into the pool, west of the tongue of land that the dam's north end stands on
+      b.dig([[x0 - 22, z - half + 2], [x0, z - half], [x0, z + half], [x0 - 8, z + half], [x0 - 10, z + half + 9], [x0 - 22, z + half + 9]], depth, { slope: 2, color: bank, open: [1] });
       b.trench(x0, x1, z - half, z + half, depth, { slope: 2, color: bank });
       b.box(x1 - x0 + 24, 0.04, half * 2 - 0.7, P.water, { at: [(x0 + x1) / 2 - 12, water - 0.04, z], mat: 'glass', jitter: false });
-      b.box(15, 0.04, 9, P.water, { at: [x0 - 14, water - 0.04, z + half + 3.5], mat: 'glass', jitter: false });
+      // (the mouth: the strip between the canal's own water and the pool's, which the dam prop lays)
+      b.box(12.4, 0.04, 1.85, P.water, { at: [x0 - 16, water - 0.04, z + half + 0.575], mat: 'glass', jitter: false });
       // the towpath on the river side
       b.box(x1 - x0, 0.06, 2.2, P.gravel, { at: [(x0 + x1) / 2, 0.01, z + half + 1.4], jitter: false });
       // below the lock the tail of the canal swings into the river
-      b.dig([[-90, z - half], [-74, z - half + 1], [-56, 104], [-56, 112], [-80, 112], [-90, z + half]], 2.4, { slope: 2, color: bank, open: [5] });
-      b.box(17, 0.04, half * 2 - 0.9, P.water, { at: [-82, -1.24, z], mat: 'glass', jitter: false });
-      b.box(20, 0.04, 14, P.water, { at: [-68, -1.24, 101], rotY: -0.55, mat: 'glass', jitter: false });
+      b.dig([[-90, z - half], [-74, z - half + 1], [-56, 104], [-56, 106], [-84.8, 106], [-90, z + half]], 2.4, { slope: 2, color: bank, open: [5] });
+      // (its water at the river's level, as far as the river's own sheet, which lies 3.5 m under each bank)
+      b.box(34.5, 0.04, 12.55, P.water, { at: [-73.25, -1.24, 94.225], mat: 'glass', jitter: false });
     },
   },
   {
@@ -230,14 +277,15 @@ const props: SiteProp[] = [
     id: 'canal-dam',
     since: 1829,
     build(b) {
-      b.box(3.2, 2.2, 27, P.fieldstone, { at: [DAM_X, -2.5, RIVER_Z] });
-      b.box(3.6, 0.2, 27, P.oakSilver, { at: [DAM_X, -0.5, RIVER_Z] });
+      b.box(3.2, 2.2, 28, P.fieldstone, { at: [DAM_X, -2.5, RIVER_Z] });
+      // (the timber crest stands a hand above the pool)
+      b.box(3.6, 0.3, 28, P.oakSilver, { at: [DAM_X, -0.5, RIVER_Z] });
       b.box(1.2, 0.06, 26, P.white, { at: [DAM_X + 2.4, -1.16, RIVER_Z], jitter: false });
       for (let x = DAM_X - 10; x > -1100; x -= 20) {
-        b.box(20.4, 0.04, 30, P.water, { at: [x, CANAL.water - 0.04, riverZ(x)], mat: 'glass', jitter: false });
+        b.box(20, 0.04, 30, P.water, { at: [x, CANAL.water - 0.04, riverZ(x)], mat: 'glass', jitter: false });
       }
-      // a guard gate where the canal leaves the pool
-      for (const s of [-1, 1]) b.box(2.2, 2.4, 1.4, P.fieldstone, { at: [CANAL.x0 - 15, -1.8, CANAL.z + CANAL.half + 4 + s * 5.2] });
+      // the stone abutments of the guard gate, where the canal proper leaves its mouth
+      for (const s of [-1, 1]) b.box(2.2, 2.4, 1.4, P.fieldstone, { at: [CANAL.x0 + 2, -1.8, CANAL.z + s * 5.2] });
     },
   },
 
@@ -286,7 +334,8 @@ const props: SiteProp[] = [
       // rails over the canal
       for (const s of [-1, 1]) b.box(0.08, 0.15, 14, P.steel, { at: [BRANCH_X + s * 0.7175, 0.28, CANAL.z], jitter: false });
       for (let z = CANAL.z - 6.6; z <= CANAL.z + 6.6; z += 1.2) b.box(2.4, 0.16, 0.24, 0x5a4c40, { at: [BRANCH_X, 0.12, z], jitter: false });
-      for (const z of [0, FRONT_Z]) {
+      // planked crossings and crossbucks where Market Street, Front Street and Third Street cross at grade
+      for (const z of [zWhere('market-street-west', BRANCH_X), zWhere('front-street-west', BRANCH_X), THIRD_Z]) {
         b.box(2.8, 0.1, 7, 0x6a5a48, { at: [BRANCH_X, 0.3, z], jitter: false });
         crossbuck(b, BRANCH_X + 3.4, z + 5, Math.PI / 2);
         crossbuck(b, BRANCH_X - 3.4, z - 5, -Math.PI / 2);
@@ -303,6 +352,28 @@ const props: SiteProp[] = [
         b.box(4.2, 2.2, 1.2, P.fieldstone, { at: [BRANCH_X, -2.1, CANAL.z + s * 7.6] });
       }
       b.box(3.2, 0.14, 16, 0x6a5a48, { at: [BRANCH_X, -0.06, CANAL.z], jitter: false });
+    },
+  },
+  {
+    // the branch railroad, lifted, as a trail: three metres of stone dust on the old roadbed, the same that the
+    // railroad bridge (a plot) lays on its banks. It stops at the kerbs of the streets it crosses
+    id: 'rail-trail',
+    since: 2013,
+    build(b, ground) {
+      const dust = mix(P.gravel, P.sand, 0.35);
+      const gaps = [zWhere('market-street-west', BRANCH_X), zWhere('front-street-west', BRANCH_X)];
+      const run = (z0: number, z1: number) => {
+        const n = Math.ceil((z1 - z0) / 12);
+        for (let i = 0; i < n; i++) {
+          const a = z0 + ((z1 - z0) * i) / n;
+          const c = z0 + ((z1 - z0) * (i + 1)) / n;
+          b.box(3.0, 0.1, c - a + 0.05, dust, { at: [BRANCH_X, ground(BRANCH_X, (a + c) / 2), (a + c) / 2], jitter: false });
+        }
+      };
+      run(-540, gaps[0] - 5.4);
+      run(gaps[0] + 5.4, gaps[1] - 5.4);
+      run(gaps[1] + 5.4, 86.5);
+      run(136, THIRD_Z - 5.3);
     },
   },
   {
@@ -402,14 +473,14 @@ const props: SiteProp[] = [
       poleLine(b, 5.9, 44, 97, false);
       poleLine(b, -5.9, 44, 208, true);
       poleLine(b, 5.9, -208, -44, true);
-      poleLine(b, THIRD_Z - 5.9, -250, 240, true, (t) => Math.abs(t) < 12);
+      poleLine(b, THIRD_Z - 5.9, -232, 236, true, (t) => Math.abs(t) < 12);
     },
   },
   {
     id: 'utility-poles-strip',
     since: 1930,
     build(b) {
-      poleLine(b, 5.9, 222, 480, true, (t) => Math.abs(t - BYPASS_X) < 20);
+      poleLine(b, 5.9, 222, 402, true, (t) => Math.abs(t - BYPASS_X) < 20);
       poleLine(b, -216 + 5.9, -210, 210, true);
     },
   },
@@ -442,25 +513,35 @@ const props: SiteProp[] = [
     },
   },
   {
-    // electric streetcars, from the bridge up Main Street to College Avenue and out along Market Street
+    // electric streetcars, from the square up Main Street to College Avenue, out along Market Street and down to
+    // the river; in the square the track swings round the east side of the monument
     id: 'trolley',
     since: 1893,
     until: 1953,
     build(b) {
-      const rail = 0x3a3c40;
+      const { out, run } = SWING;
       for (const s of [-0.72, 0.72]) {
-        b.box(0.09, 0.03, 294, rail, { at: [s, 0.13, -183], jitter: false });
-        b.box(0.09, 0.03, 63, rail, { at: [s, 0.13, 67.5], jitter: false });
-        b.box(0.09, 0.03, 31, rail, { at: [s, 0.13, 148.5], jitter: false });
-        b.box(180, 0.03, 0.09, rail, { at: [126, 0.13, s], jitter: false });
+        b.box(0.09, 0.03, 330 - run, RAIL_IRON, { at: [s, 0.13, (-330 - run) / 2], jitter: false });
+        b.box(0.09, 0.03, 99 - run, RAIL_IRON, { at: [s, 0.13, (99 + run) / 2], jitter: false });
+        b.box(216 - out, 0.03, 0.09, RAIL_IRON, { at: [(216 + out) / 2, 0.13, s], jitter: false });
+        swing(b, s, 0.09, 0.03, 0.13, RAIL_IRON);
       }
-      // the wire, on span wires from poles each side
-      b.box(0.04, 0.04, 294, 0x2a2a2c, { at: [0, 5.6, -183], jitter: false });
-      b.box(0.04, 0.04, 63, 0x2a2a2c, { at: [0, 5.6, 67.5], jitter: false });
-      b.box(180, 0.04, 0.04, 0x2a2a2c, { at: [126, 5.6, 0], jitter: false });
+      // the wire, hung from bracket arms on poles beside the track
+      b.box(0.04, 0.04, 330 - run, WIRE, { at: [0, 5.6, (-330 - run) / 2], jitter: false });
+      b.box(0.04, 0.04, 99 - run, WIRE, { at: [0, 5.6, (99 + run) / 2], jitter: false });
+      b.box(216 - out, 0.04, 0.04, WIRE, { at: [(216 + out) / 2, 5.6, 0], jitter: false });
+      swing(b, 0, 0.04, 0.04, 5.6, WIRE);
       for (let z = -320; z <= -44; z += 46) {
-        b.box(11.4, 0.03, 0.03, 0x2a2a2c, { at: [0, 5.75, z], jitter: false });
+        b.box(5.7, 0.03, 0.03, WIRE, { at: [2.85, 5.75, z], jitter: false });
         b.cyl(0.08, 6, P.castIron, { at: [5.7, 0, z], segs: 5 });
+      }
+      // (south of the square and along Market Street the arms are on the poles of the electric company)
+      for (const z of [44, 80]) b.box(5.9, 0.03, 0.03, WIRE, { at: [2.95, 5.75, z], jitter: false });
+      for (const x of [44, 80, 116, 152, 188]) b.box(0.03, 0.03, 5.9, WIRE, { at: [x, 5.75, -2.95], jitter: false });
+      // (and in the square on two iron poles at the kerbs of the lawns, clear of the benches)
+      for (const s of [-1, 1]) {
+        b.cyl(0.08, 6, P.castIron, { at: [10.3, 0, s * 14], segs: 5 });
+        b.box(5.7, 0.03, 0.03, WIRE, { at: [7.45, 5.75, s * 14], jitter: false });
       }
       // one car on the line: a wooden body on a single truck, a pole on the roof
       b.group({ at: [0, 0, -150] }, () => {
@@ -474,11 +555,25 @@ const props: SiteProp[] = [
     },
   },
   {
+    // the covered bridge was too narrow for the cars: the line reaches Third Street when the steel bridge opens
+    // (the bridge lays its own track across the deck)
+    id: 'trolley-south-side',
+    since: 1896,
+    until: 1953,
+    build(b) {
+      for (const s of [-0.72, 0.72]) b.box(0.09, 0.03, 31, RAIL_IRON, { at: [s, 0.13, 148.5], jitter: false });
+      b.box(0.04, 0.04, 25, WIRE, { at: [0, 5.6, 151.5], jitter: false });
+      // (a bracket arm on the pole at the corner of Third Street)
+      b.cyl(0.08, 6, P.castIron, { at: [5.7, 0, 156], segs: 5 });
+      b.box(5.7, 0.03, 0.03, WIRE, { at: [2.85, 5.75, 156], jitter: false });
+    },
+  },
+  {
     id: 'cars-early',
     since: 1916,
     until: 1948,
     build(a) {
-      kerbCars.filter((_, i) => i % 4 === 0).forEach(([x, z, r]) => car(a, 'thirties', a.pick([0x1c1c1e, 0x2a2420, 0x40302a, 0x26303a]), [x, 0.05, z], r));
+      kerbCars.filter(([, z], i) => i % 4 === 0 && z > -330).forEach(([x, z, r]) => car(a, 'thirties', a.pick([0x1c1c1e, 0x2a2420, 0x40302a, 0x26303a]), [x, 0.05, z], r));
     },
   },
   {
@@ -572,9 +667,22 @@ const props: SiteProp[] = [
     build(b, ground) {
       for (let x = -204; x <= 204; x += 17) {
         if (Math.abs(x) < 12 || Math.abs(Math.abs(x) - 108) < 8) continue;
-        for (const s of [-1, 1]) b.tree(b.range(9, 12), { at: [x, ground(x, -216 + s * 6.3) - 0.1, -216 + s * 6.3] });
+        for (const s of [-1, 1]) {
+          // (none along the ballpark, whose grandstand stands on the street line)
+          if (s < 0 && x > 130 && x < 190) continue;
+          b.tree(b.range(9, 12), { at: [x, ground(x, -216 + s * 6.3) - 0.1, -216 + s * 6.3] });
+        }
       }
       for (let z = -226; z >= -322; z -= 16) for (const s of [-1, 1]) b.tree(b.range(9, 12), { at: [s * 6.3, ground(s * 6.3, z) - 0.1, z] });
+    },
+  },
+  {
+    // the gravel drive from Orchard Lane to the house in the woods, which stands back among the trees (the house
+    // lays the rest of it, over its own bridge)
+    id: 'house-drive',
+    since: 1937,
+    build(b) {
+      b.box(3.0, 0.05, 15.8, P.gravel, { at: [-160.4, 0, -374.1], jitter: false });
     },
   },
   {
@@ -590,8 +698,9 @@ const props: SiteProp[] = [
     id: 'mountain-star',
     since: 1937,
     build(b, ground) {
-      const x = 40;
-      const z = 452;
+      // (beside the road over the mountain, which climbs past its foot)
+      const x = STAR[0];
+      const z = STAR[1];
       const y = ground(x, z);
       b.group({ at: [x, y, z], rotY: Math.PI }, () => {
         for (const s of [-1, 1]) {
@@ -662,6 +771,17 @@ export const site: Site = {
     { x: 250, z: 22, r: 30 },
     { x: -200, z: 93, r: 30 },
     { x: -290, z: 93, r: 30 },
+    // the Star, the drive of the house in the woods
+    { x: STAR[0], z: STAR[1], r: 12 },
+    { x: -160.4, z: -375, r: 6 },
+    // the three cornfields
+    { x: -382, z: -136.5, r: 44 },
+    { x: 283.5, z: -286.5, r: 40 },
+    { x: -333, z: 309, r: 32 },
+    // the branch's right of way, and the trail's after it
+    ...Array.from({ length: 76 }, (_, i) => ({ x: BRANCH_X, z: -520 + i * 9, r: 6 })),
+    // the railroad's right of way, from one edge of the valley to the other
+    ...Array.from({ length: 107 }, (_, i) => ({ x: -636 + i * 12, z: RAIL_Z, r: 10 })),
   ],
   props,
   view: { target: [4, 4, 30], distance: 300, azimuth: 0.55, polar: 0.98 },
