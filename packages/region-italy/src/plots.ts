@@ -67,7 +67,9 @@ export const plots: Plot[] = [
   { id: 'footbridge', lineage: 'bridge', x: -36, z: 96, rotY: S, seed: 22, since: 2008 },
 
   // --- spectacle: the amphitheatre that becomes houses, the theatre, and the halls of the twentieth century
-  { id: 'arena', lineage: 'spectacle', x: -112, z: 24, rotY: N, seed: 23, hero: true, keep: 'arena-houses' },
+  // (the amphitheatre is built in AD 70 on open ground inside the wall; the Etruscan tomb that begins the lineage stands
+  // outside the town, as tombs did: plot `necropoli`, at the end of this list)
+  { id: 'arena', lineage: 'spectacle', x: -112, z: 24, rotY: N, seed: 23, hero: true, since: 70, keep: 'arena-houses' },
   { id: 'theatre', lineage: 'spectacle', x: 101, z: -23.5, rotY: S, seed: 24, since: 1585, keep: 'opera-house' },
   { id: 'cinema', lineage: 'spectacle', x: 166, z: -50, rotY: W, seed: 25, since: 1911, keep: 'liberty-cinema' },
   { id: 'stadium', lineage: 'spectacle', x: -128, z: 159.5, rotY: N, seed: 37, since: 1932, keep: 'stadium' },
@@ -451,4 +453,8 @@ plots.push(
     [235, 280.2, N, 'villette-a-schiera', 2001],
     [260, 280.2, N, 'villette-a-schiera', 2005],
   ]),
+  // The tomb that begins the spectacle lineage. Etruscans buried their dead outside the city, along the roads that
+  // left it, and so does this town: a tumulus beside the road north, 130 m beyond the wall. It is never built over.
+  // (Last in the list, with its own seed, so that no other plot's numbers change.)
+  { id: 'necropoli', lineage: 'spectacle', x: 46, z: -258, rotY: W, seed: 402, keep: 'tumulus' },
 );

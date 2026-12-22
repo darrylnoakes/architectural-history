@@ -305,7 +305,10 @@ In the town the old bridge with its shops will be kept; the later bridges stand 
 
 `plotSize: [40, 36]`, kind `culture`. Where the town goes to be entertained. The amphitheatre
 plot will keep its ring of houses; the theatres stand on a second plot, the stadium, sports hall and
-auditorium on new ground.
+auditorium on new ground. The tumulus that begins the lineage is a tomb, and Etruscans buried their dead
+outside the city, along the roads that left it: it has a plot of its own (`necropoli`) beside the
+road north, 130 m beyond the wall, and stands there to this day. The amphitheatre's plot is open
+ground inside the wall until AD 70.
 
 | from | id | building |
 |---|---|---|
