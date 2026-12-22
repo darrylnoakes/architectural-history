@@ -114,8 +114,8 @@ export const plots: Plot[] = [
   { id: 'mansion-6', lineage: 'mansion', x: -70, z: -235.5, rotY: S, seed: 50, since: 1914, keep: 'colonial-revival-mansion' },
   // and three houses out among the trees
   { id: 'organic-house', lineage: 'mansion', x: -150, z: -396, rotY: S, seed: 51, since: 1937, keep: 'organic-house' },
-  { id: 'postmodern-house', lineage: 'mansion', x: -186, z: -382, rotY: S, seed: 52, since: 1964, keep: 'postmodern-house' },
-  { id: 'glass-pavilion-house', lineage: 'mansion', x: -120, z: -382, rotY: S, seed: 53, since: 2012 },
+  { id: 'postmodern-house', lineage: 'mansion', x: -196, z: -382, rotY: S, seed: 52, since: 1964, keep: 'postmodern-house' },
+  { id: 'glass-pavilion-house', lineage: 'mansion', x: -100, z: -382, rotY: S, seed: 53, since: 2012 },
 
   // ================================================================ taverns, hotels and the strip
   { id: 'turnpike-inn', lineage: 'tavern', x: -126, z: 17.5, rotY: N, seed: 55, since: 1815, until: RENEWAL, keep: 'turnpike-inn' },

@@ -126,7 +126,12 @@ of the 1950s are beyond it, and the strip, the mall and the highway bridge are t
 first farms stand out in the fields at the ends of their own lanes, one off the road west and one
 off the road north (Sycamore Lane from 1952). The Lenape hamlet stands on the river terrace by the
 ford and is cleared in 1742; the square and Market Street are staked out across its ground that
-year, the first log house of 1741 having gone up beside the old path.
+year, the first log house of 1741 having gone up beside the old path. In the woods to the
+north-west a run comes down from a spring in the farmland, passes under the branch railroad in a
+stone culvert, falls over the ledge that the house of 1937 is built on and, sixty metres below it,
+goes to ground in a sink: its pool lies lower than the river, and the land rises on every side of
+the town but the river's, so it reaches the river only underground. The site digs the run above and
+below the house's lot (and across it before 1937) to meet the reach that the house digs for itself.
 
 ---
 

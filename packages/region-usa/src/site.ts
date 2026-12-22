@@ -12,7 +12,9 @@ import { P, car, lamp, mix, smoothstep, tint, type Builder, type Road, type Site
  * furnaces and the workers' rows beside it; from 1903 a branch crosses the river on a bridge of its
  * own to the west. College Avenue and the streetcar streets are on the rising ground to the north,
  * the subdivisions of the 1950s beyond them, and Market Street runs out east as the highway strip to
- * the bypass of 1958. South of everything is the long wooded ridge of South Mountain.
+ * the bypass of 1958. South of everything is the long wooded ridge of South Mountain. In the woods
+ * to the north-west a run comes down from a spring in the farmland, falls over a ledge (the house
+ * of 1937 is built on it) and sinks into the limestone a little below.
  * The plots that line these streets are in `plots.ts`.
  */
 
@@ -51,10 +53,11 @@ function riverZ(x: number): number {
 function relief(x: number, z: number): number {
   // South Mountain: one long ridge beyond the railroad and the last rows of houses
   const ridge = 48 * smoothstep(318, 540, z) * (0.78 + 0.22 * Math.sin(x * 0.011 + 0.7));
-  // rolling farmland far out to the north, east and west
+  // rolling farmland far out to the north, east and west. It ends at the river: south of that the floor of the valley
+  // is level as far as the foot of the mountain, and the railroad runs out along it both ways
   const r = Math.hypot(x - CENTRE[0], z - CENTRE[1]);
   const n = 0.5 + 0.5 * Math.sin(x * 0.008 + 1.3) * Math.cos(z * 0.009 - 0.4);
-  const far = smoothstep(520, 800, r) * (6 + 22 * n) * smoothstep(-200, 100, -z + 200);
+  const far = smoothstep(520, 800, r) * (6 + 22 * n) * smoothstep(10, 110, -z + 200);
   return ridge + far;
 }
 
@@ -133,6 +136,19 @@ function trackZ(b: B, x: number, z0: number, z1: number, o: { sleepers?: boolean
   b.box(2.3, 0.18, len, 0x8a8377, { at: [x, y, mid], jitter: false });
   for (const s of [-1, 1]) b.box(0.08, 0.15, len, P.steel, { at: [x + s * 0.7175, y + 0.28, mid], jitter: false });
   if (o.sleepers) for (let z = Math.min(z0, z1) + 1.2; z < Math.max(z0, z1); z += 2.4) b.box(2.2, 0.1, 0.24, 0x5a4c40, { at: [x, y + 0.18, z], jitter: false });
+}
+
+/** A single track along Z at x that climbs with the ground, in short straight lengths (no sleepers: it is seen from far off). */
+function trackUpZ(b: B, x: number, z0: number, z1: number, ground: Ground) {
+  const n = Math.ceil(Math.abs(z1 - z0) / 8);
+  for (let i = 0; i < n; i++) {
+    const a = z0 + ((z1 - z0) * i) / n;
+    const c = z0 + ((z1 - z0) * (i + 1)) / n;
+    const ya = ground(x, a);
+    const yc = ground(x, c);
+    b.beam([x, ya + 0.09, a], [x, yc + 0.09, c], 2.3, 0.18, 0x8a8377, { jitter: false });
+    for (const s of [-1, 1]) b.beam([x + s * 0.7175, ya + 0.355, a], [x + s * 0.7175, yc + 0.355, c], 0.08, 0.15, P.steel, { jitter: false });
+  }
 }
 
 /** Where a street running east and west crosses the line x: its z there. */
@@ -247,6 +263,92 @@ function billboard(b: B, x: number, z: number, rotY: number, colour: number) {
   });
 }
 
+// ---------------------------------------------------------------- the run
+
+type Pt = [number, number];
+
+/** A smooth line through `pts` (it passes through each of them), as points about `step` metres apart. */
+function curve(pts: Pt[], step: number): Pt[] {
+  const out: Pt[] = [];
+  const f = (a: number, c: number, d: number, e: number, t: number) => 0.5 * (2 * c + (d - a) * t + (2 * a - 5 * c + 4 * d - e) * t * t + (3 * c - a - 3 * d + e) * t * t * t);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const n = Math.max(1, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+    for (let k = 0; k < n; k++) out.push([f(p0[0], p1[0], p2[0], p3[0], k / n), f(p0[1], p1[1], p2[1], p3[1], k / n)]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/** Which way a line is heading at station i, as a unit vector. */
+function heading(line: Pt[], i: number): Pt {
+  const a = line[Math.max(0, i - 1)];
+  const c = line[Math.min(line.length - 1, i + 1)];
+  const len = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1;
+  return [(c[0] - a[0]) / len, (c[1] - a[1]) / len];
+}
+
+/** The point `off` metres to one side of station i of a line. */
+function beside(line: Pt[], i: number, off: number): Pt {
+  const [dx, dz] = heading(line, i);
+  return [line[i][0] - dz * off, line[i][1] + dx * off];
+}
+
+/** The outline of a strip along a line from station i0 to i1, `half(i)` wide each side: up one bank and back down the other. */
+function strip(line: Pt[], i0: number, i1: number, half: (i: number) => number): Pt[] {
+  const out: Pt[] = [];
+  for (let i = i0; i <= i1; i++) out.push(beside(line, i, half(i)));
+  for (let i = i1; i >= i0; i--) out.push(beside(line, i, -half(i)));
+  return out;
+}
+
+/** A ring of n points r metres round a centre. */
+function ring(c: Pt, r: number, n: number): Pt[] {
+  return Array.from({ length: n }, (_, k): Pt => [c[0] + r * Math.cos((k / n) * Math.PI * 2), c[1] + r * Math.sin((k / n) * Math.PI * 2)]);
+}
+
+/** A level sheet of water inside an outline, its underside at y. */
+function waterSheet(b: B, pts: Pt[], y: number) {
+  b.extrude(pts, 0.06, P.water, { at: [0, y + 0.03, 0], rot: [Math.PI / 2, 0, 0], mat: 'glass', jitter: false });
+}
+
+/**
+ * The run in the woods north-west of the town, which the house of 1937 (a plot at -150, -396) is built over. The
+ * house digs its own reach of it, 25 m from west to east: a shallow reach, a ledge the water falls over, and a pool
+ * below. `LEDGE` is that reach in the town's own numbers, so that what the site digs above and below it meets it.
+ */
+const LEDGE = { x0: -162.6, falls: -147, x1: -137.4, z: -392, up: 1.4, down: 3.4 };
+const RUN_BED = mix(P.gravel, P.gritstone, 0.5);
+const RUN_ROCK = tint(P.gritstone, 0.04);
+/**
+ * Above the house, going upstream. The run rises at a spring in a hollow of the farmland to the north-west, six
+ * metres above the town, comes down the slope to the plain, passes under the branch railroad of 1903 in a stone
+ * culvert and bends round behind the lot next door to reach the house from the west.
+ */
+const RUN_UP = curve(
+  [
+    [-160.5, -392], [-160.8, -392], [-163.8, -392], [-167, -392.1], [-170.5, -393], [-174, -395.3], [-178, -398.8], [-183, -402.8], [-190, -407],
+    [-200, -411.5], [-212, -416.5], [-224, -422], [-234, -427.5], [-241, -431], [-245, -432], [-248, -432], [-252, -432], [-255, -432], [-259, -433],
+    [-264, -436.5], [-269, -443], [-274, -452], [-279, -465], [-284, -480], [-289, -496], [-295, -513], [-301, -530], [-308, -547], [-315, -563],
+    [-322, -578], [-328, -590],
+  ],
+  1.5,
+);
+/**
+ * Below the house, going downstream. The pool under the falls lies lower than the river, and the land rises on every
+ * side of the town but the river's, so the run cannot reach it above ground: as runs do on the limestone of the
+ * valley floor, it goes on sixty metres in its gully and sinks at the foot of a rock face in the woods.
+ */
+const RUN_DOWN = curve(
+  [[-139.2, -392], [-138.6, -392], [-135.6, -392], [-132.6, -392.1], [-129.5, -393], [-125.5, -395.3], [-121.5, -399], [-117.5, -403.5], [-113.5, -408.5], [-109.5, -414], [-105.5, -419.5], [-102, -424.5], [-99, -428.8]],
+  1.5,
+);
+const SINK = RUN_DOWN[RUN_DOWN.length - 1];
+const SPRING = RUN_UP[RUN_UP.length - 1];
+
 const props: SiteProp[] = [
   // ============================================================ the canal (1829)
   {
@@ -326,8 +428,10 @@ const props: SiteProp[] = [
     id: 'branch-line',
     since: 1903,
     until: 2013,
-    build(b) {
-      trackZ(b, BRANCH_X, -540, 86.5, { sleepers: false });
+    build(b, ground) {
+      // (north of the run it climbs out of the valley with the ground)
+      trackUpZ(b, BRANCH_X, -540, -420, ground);
+      trackZ(b, BRANCH_X, -420, 86.5, { sleepers: false });
       trackZ(b, BRANCH_X, -330, 86.5, { sleepers: true });
       trackZ(b, BRANCH_X, 100.5, 99, { sleepers: true });
       trackZ(b, BRANCH_X, 133, TRACKS[0], { sleepers: true });
@@ -367,10 +471,12 @@ const props: SiteProp[] = [
         for (let i = 0; i < n; i++) {
           const a = z0 + ((z1 - z0) * i) / n;
           const c = z0 + ((z1 - z0) * (i + 1)) / n;
-          b.box(3.0, 0.1, c - a + 0.05, dust, { at: [BRANCH_X, ground(BRANCH_X, (a + c) / 2), (a + c) / 2], jitter: false });
+          b.beam([BRANCH_X, ground(BRANCH_X, a) + 0.05, a - 0.02], [BRANCH_X, ground(BRANCH_X, c) + 0.05, c + 0.02], 3.0, 0.1, dust, { jitter: false });
         }
       };
-      run(-540, gaps[0] - 5.4);
+      // (the culvert over the run has its own)
+      run(-540, -436.3);
+      run(-427.7, gaps[0] - 5.4);
       run(gaps[0] + 5.4, gaps[1] - 5.4);
       run(gaps[1] + 5.4, 86.5);
       run(136, THIRD_Z - 5.3);
@@ -530,7 +636,8 @@ const props: SiteProp[] = [
       b.box(0.04, 0.04, 99 - run, WIRE, { at: [0, 5.6, (99 + run) / 2], jitter: false });
       b.box(216 - out, 0.04, 0.04, WIRE, { at: [(216 + out) / 2, 5.6, 0], jitter: false });
       swing(b, 0, 0.04, 0.04, 5.6, WIRE);
-      for (let z = -320; z <= -44; z += 46) {
+      // (north of College Avenue they stand midway between the shade trees, and clear of the street lamps all the way)
+      for (const z of [-302, -266, -230, -184, -138, -92, -50]) {
         b.box(5.7, 0.03, 0.03, WIRE, { at: [2.85, 5.75, z], jitter: false });
         b.cyl(0.08, 6, P.castIron, { at: [5.7, 0, z], segs: 5 });
       }
@@ -660,19 +767,21 @@ const props: SiteProp[] = [
     },
   },
   {
-    // shade trees along the streetcar streets, planted when the lots were sold
+    // shade trees along the streetcar streets, planted when the lots were sold: on the verge, between the pavement and
+    // the lot line, two to each bay of the poles and nine metres from the nearest of them
     id: 'street-trees',
     since: 1895,
     build(b, ground) {
-      for (let x = -204; x <= 204; x += 17) {
+      const VERGE = 5.6;
+      for (let x = -201; x <= 195; x += 18) {
         if (Math.abs(x) < 12 || Math.abs(Math.abs(x) - 108) < 8) continue;
         for (const s of [-1, 1]) {
-          // (none along the ballpark, whose grandstand stands on the street line)
-          if (s < 0 && x > 130 && x < 190) continue;
-          b.tree(b.range(9, 12), { at: [x, ground(x, -216 + s * 6.3) - 0.1, -216 + s * 6.3] });
+          // (none along the ballpark, whose grandstand stands on the street line, or in the mouth of the alley)
+          if (s < 0 && ((x > 130 && x < 190) || Math.abs(x - 29) < 7)) continue;
+          b.tree(b.range(9, 12), { at: [x, ground(x, -216 + s * VERGE) - 0.1, -216 + s * VERGE] });
         }
       }
-      for (let z = -226; z >= -322; z -= 16) for (const s of [-1, 1]) b.tree(b.range(9, 12), { at: [s * 6.3, ground(s * 6.3, z) - 0.1, z] });
+      for (let z = -239; z >= -311; z -= 18) for (const s of [-1, 1]) b.tree(b.range(9, 12), { at: [s * VERGE, ground(s * VERGE, z) - 0.1, z] });
     },
   },
   {
@@ -743,6 +852,193 @@ const props: SiteProp[] = [
       for (const z of [-160, -80, 40, 150]) lamp(b, 'modern', [BYPASS_X + 9.3, 0, z], -Math.PI / 2);
     },
   },
+
+  // ============================================================ the run in the woods
+  {
+    // the run, older than the town: from its spring down to the lot of the house that is built over it in 1937, and
+    // from the lot on to the sink. (The reach across the lot is the house's own; before the house, `water-the-run-ledge`.)
+    id: 'water-the-run',
+    build(b, ground) {
+      // ---- above the house, going upstream: the bed lies 1.4 m under the ground all the way, as the house digs it
+      const up = RUN_UP;
+      const n = up.length - 1;
+      // (it is a smaller thing near its spring)
+      const depth = (i: number) => (i > n - 12 ? 0.8 : i > n - 28 ? 1.1 : LEDGE.up);
+      const bank = (i: number) => (1.5 * depth(i)) / LEDGE.up;
+      const half = (i: number) => 3 - 0.9 * smoothstep(n - 44, n - 10, i);
+      for (let i0 = 0; i0 < n; ) {
+        let i1 = Math.min(n, i0 + 8);
+        for (const c of [n - 28, n - 12]) if (i0 < c && c < i1) i1 = c;
+        const m = i1 - i0 + 1;
+        b.dig(strip(up, i0, i1, half), depth(i1), { slope: bank(i1), color: RUN_BED, open: i1 < n ? [m - 1, 2 * m - 1] : [2 * m - 1] });
+        i0 = i1;
+      }
+      // the water lies in level reaches, each as long as the bed under it stays covered, with a ledge of rock and a
+      // step of white water up to the next: one long reach across the plain, short ones down the slope
+      const bed = up.map(([x, z], i) => ground(x, z) - depth(i));
+      const wet = (i: number, y: number) => Math.max(0.4, half(i) - bank(i) + 0.667 * (y - bed[i]));
+      const last = n - 1;
+      let y = bed[1] + 0.3;
+      for (let a = 1; a < last; ) {
+        let c = a + 1;
+        while (c < last && bed[c + 1] + 0.1 <= y) c++;
+        const level = y;
+        waterSheet(b, strip(up, a, c, (i) => wet(i, level)), level);
+        if (c < last) {
+          const next = Math.max(level + 0.1, bed[c] + 0.36);
+          const [dx, dz] = heading(up, c);
+          // (none under the railroad: the culvert has a floor)
+          if (Math.abs(up[c][0] - BRANCH_X) > 4.5) {
+            b.group({ at: [up[c][0], 0, up[c][1]], rotY: Math.atan2(dx, dz) }, () => {
+              b.box(2 * wet(c, next) + 0.9, next - bed[c] + 0.28, 0.8, RUN_ROCK, { at: [0, bed[c] - 0.3, 0.42] });
+              b.box(2 * wet(c, next) - 0.2, next - level, 0.12, mix(P.water, P.white, 0.6), { at: [0, level + 0.03, -0.06], mat: 'glass', jitter: false });
+            });
+          }
+          y = next;
+        }
+        a = c;
+      }
+      for (let i = 6; i < n - 4; i += 5) {
+        if (Math.abs(up[i][0] - BRANCH_X) < 6 || !b.chance(0.6)) continue;
+        const r = b.range(0.3, 0.65);
+        const [x, z] = beside(up, i, b.range(-1, 1) * (half(i) - bank(i)));
+        b.blob(r, b.pick([RUN_ROCK, P.gritstone, tint(RUN_ROCK, -0.05)]), { at: [x, bed[i] + r * 0.45, z], stretch: [1.3, 0.7, 1.0], detail: 0 });
+      }
+      // the spring: the water wells from under a shelf of rock at the head of the hollow
+      {
+        const [dx, dz] = heading(up, n);
+        b.group({ at: [SPRING[0], bed[n], SPRING[1]], rotY: Math.atan2(dx, dz) }, () => {
+          b.box(3.4, 1.3, 1.6, RUN_ROCK, { at: [0, -0.3, -0.4] });
+          b.box(1.9, 0.5, 1.2, tint(RUN_ROCK, -0.05), { at: [-0.5, 1.0, -0.1] });
+          b.box(1.2, 0.4, 0.12, 0x1d1f1c, { at: [0.2, 0.02, -1.22], jitter: false });
+          b.blob(0.5, P.gritstone, { at: [1.9, 0.2, -1.6], stretch: [1.3, 0.7, 1.0], detail: 0 });
+          b.blob(0.4, RUN_ROCK, { at: [-1.8, 0.15, -2.0], stretch: [1.3, 0.7, 1.0], detail: 0 });
+        });
+      }
+
+      // ---- below the house, going downstream: the gully, 3.4 m deep like the pool, and the sink it ends in
+      const dn = RUN_DOWN;
+      const m = dn.length - 1;
+      for (let i0 = 0; i0 < m; i0 += 8) {
+        const i1 = Math.min(m, i0 + 8);
+        const k = i1 - i0 + 1;
+        b.dig(strip(dn, i0, i1, () => 3.5), LEDGE.down, { slope: 1.5, color: RUN_BED, open: [k - 1, 2 * k - 1] });
+      }
+      b.dig(ring(SINK, 6.5, 14), LEDGE.down, { slope: 1.5, color: RUN_BED });
+      const [fx, fz] = heading(dn, m);
+      // (the swallow hole itself, under the rock)
+      b.dig(ring([SINK[0] + fx * 2.6, SINK[1] + fz * 2.6], 2.5, 10), LEDGE.down + 1.5, { slope: 1.3, color: 0x4a4a44 });
+      // one level sheet from the pool under the house to the rock: the ground is flat here
+      const pool = -LEDGE.down + 0.35;
+      let e = 1;
+      while (e < m && Math.hypot(dn[e + 1][0] - SINK[0], dn[e + 1][1] - SINK[1]) > 4.2) e++;
+      const from = beside(dn, e, 2.2);
+      const to = beside(dn, e, -2.2);
+      const a0 = Math.atan2(from[1] - SINK[1], from[0] - SINK[0]);
+      const a1 = Math.atan2(to[1] - SINK[1], to[0] - SINK[0]);
+      const far = Math.atan2(fz, fx);
+      // (round the far side of the sink, whichever way that is)
+      const way = Math.sin(far - a0) < 0 ? -1 : 1;
+      const sweep = way * ((((way * (a1 - a0)) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2));
+      const sheet: Pt[] = [];
+      for (let i = 1; i <= e; i++) sheet.push(beside(dn, i, 2.2));
+      for (let k = 1; k < 12; k++) sheet.push([SINK[0] + 4.7 * Math.cos(a0 + (sweep * k) / 12), SINK[1] + 4.7 * Math.sin(a0 + (sweep * k) / 12)]);
+      for (let i = e; i >= 1; i--) sheet.push(beside(dn, i, -2.2));
+      waterSheet(b, sheet, pool);
+      // the rock face the gully ends against, the dark mouth at its foot, and what has fallen from it
+      for (const k of [-2, -1, 0, 1, 2]) {
+        const a = far + k * 0.44 + b.range(-0.05, 0.05);
+        const out = 6.3 + b.range(-0.25, 0.45);
+        const top = b.range(0.4, 1.2) - Math.abs(k) * 0.15;
+        b.box(b.range(2.9, 3.5), LEDGE.down + 0.3 + top, b.range(2.2, 2.9), b.pick([RUN_ROCK, P.gritstone, tint(RUN_ROCK, -0.05)]), {
+          at: [SINK[0] + out * Math.cos(a), -LEDGE.down - 0.3, SINK[1] + out * Math.sin(a)],
+          rotY: Math.atan2(Math.cos(a), Math.sin(a)) + b.range(-0.25, 0.25),
+        });
+      }
+      // (and the beds of rock above it, breaking out of the ground behind)
+      for (const k of [-1.6, -0.5, 0.7, 1.7]) {
+        const a = far + k * 0.44;
+        b.box(b.range(1.8, 2.6), b.range(0.7, 1.5), b.range(1.4, 2.0), b.pick([RUN_ROCK, P.gritstone]), {
+          at: [SINK[0] + 7.9 * Math.cos(a), -0.2, SINK[1] + 7.9 * Math.sin(a)],
+          rotY: Math.atan2(Math.cos(a), Math.sin(a)) + b.range(-0.4, 0.4),
+        });
+      }
+      b.group({ at: [SINK[0] + fx * 4.9, 0, SINK[1] + fz * 4.9], rotY: Math.atan2(fx, fz) }, () => {
+        b.box(2.6, 1.0, 0.3, 0x1d1f1c, { at: [0, -LEDGE.down + 0.1, 0.05], jitter: false });
+        b.box(3.4, 0.5, 1.0, RUN_ROCK, { at: [0, -LEDGE.down + 1.1, -0.2] });
+      });
+      for (const [i, off, r] of [[6, 1.2, 0.6], [13, -1.4, 0.5], [20, 0.9, 0.7], [27, -1.1, 0.55], [m - 1, 2.6, 0.8], [m, -3.2, 0.6]] as [number, number, number][]) {
+        const [x, z] = beside(dn, Math.min(m, i), off);
+        b.blob(r, b.pick([RUN_ROCK, P.gritstone, tint(RUN_ROCK, -0.05)]), { at: [x, -LEDGE.down + r * 0.45, z], stretch: [1.3, 0.7, 1.0], detail: 0 });
+      }
+    },
+  },
+  {
+    // the reach the house is built over in 1937, as it was before: the ledge, the falls and the pool below them (the
+    // same hollow, water and rock that the house lays from then on)
+    id: 'water-the-run-ledge',
+    until: 1937,
+    build(b) {
+      const { x0, falls, x1, z, up, down } = LEDGE;
+      b.dig([[x0, z - 3], [falls, z - 3], [falls, z + 3], [x0, z + 3]], up, { slope: 1.5, color: RUN_BED, open: [1, 3] });
+      b.dig([[falls, z - 3.5], [x1, z - 3.5], [x1, z + 3.5], [falls, z + 3.5]], down, { slope: 1.5, color: RUN_BED, open: [1, 3] });
+      b.box(falls - x0 - 2.4, 0.06, 3.4, P.water, { at: [(falls + x0 + 1.2) / 2, -up + 0.3, z], mat: 'glass', jitter: false });
+      b.box(x1 - falls - 1.4, 0.06, 4.4, P.water, { at: [(x1 + falls - 1.2) / 2 + 0.1, -down + 0.35, z], mat: 'glass', jitter: false });
+      b.box(0.25, down - up + 0.05, 3.4, mix(P.water, P.white, 0.6), { at: [falls + 0.15, -down + 0.35, z], mat: 'glass', jitter: false });
+      b.box(1.2, down - up, 4.8, RUN_ROCK, { at: [falls - 0.5, -down, z] });
+      for (const [x, dz, r] of [[-146.6, -1.6, 0.7], [-144.4, 1.8, 0.9], [-156, -1.4, 0.5], [-141, -0.4, 0.8], [-160, 1.4, 0.6], [-147.4, 1.9, 0.6]]) {
+        b.blob(r, b.pick([RUN_ROCK, P.gritstone, tint(RUN_ROCK, -0.05)]), { at: [x, (x > falls ? -down : -up) + r * 0.45, z + dz], stretch: [1.3, 0.7, 1.0], detail: 0 });
+      }
+    },
+  },
+  {
+    // sycamores and hemlocks along the run, thick about the spring and the sink (none on the lots of the three houses,
+    // on the house's drive or on the railroad)
+    id: 'run-sycamores',
+    build(b, ground) {
+      const kept = [[-166, -413, -134, -379], [-211, -398, -181, -366], [-115, -398, -85, -366], [-165, -384, -156, -364]];
+      const plant = (x: number, z: number) => {
+        if (Math.abs(x - BRANCH_X) < 12 || z > -372 || kept.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1)) return;
+        b.tree(b.range(9, 15), { at: [x, ground(x, z) - 0.1, z], kind: b.chance(0.25) ? 'conifer' : 'round' });
+      };
+      for (const [line, end] of [[RUN_UP, RUN_UP.length - 8], [RUN_DOWN, RUN_DOWN.length - 6]] as [Pt[], number][]) {
+        for (let i = 5; i < end; i += 7) plant(...beside(line, i, (Math.round(i / 7) % 2 ? 1 : -1) * b.range(6.5, 8.5)));
+      }
+      // (a wood round each end, open only where the water comes out of it or goes into it)
+      for (const [line, r0, r1] of [[RUN_UP, 5.5, 10.5], [RUN_DOWN, 10, 13.5]] as [Pt[], number, number][]) {
+        const c = line[line.length - 1];
+        const [dx, dz] = heading(line, line.length - 1);
+        const on = Math.atan2(dz, dx);
+        for (let k = -4; k <= 4; k++) {
+          const a = on + k * 0.56 + b.range(-0.12, 0.12);
+          const r = b.range(r0, r1);
+          plant(c[0] + r * Math.cos(a), c[1] + r * Math.sin(a));
+        }
+      }
+    },
+  },
+  {
+    // the stone culvert that carries the branch railroad over the run: two walls and a roof of slabs under the fill
+    // of the roadbed, and a headwall a course above the ground at each end
+    id: 'branch-run-bridge',
+    since: 1903,
+    build(b, ground) {
+      const z = -432;
+      const g = ground(BRANCH_X, z);
+      for (const s of [-1, 1]) b.box(6.4, LEDGE.up + 0.25, 2.2, P.fieldstone, { at: [BRANCH_X, g - LEDGE.up - 0.3, z + s * 2.4] });
+      b.box(6.4, 0.45, 7.0, P.fieldstone, { at: [BRANCH_X, g - 0.5, z] });
+      for (const s of [-1, 1]) b.box(0.5, 0.75, 8.2, tint(P.fieldstone, -0.04), { at: [BRANCH_X + s * 3.2, g - 0.5, z] });
+      b.box(5.9, 0.1, 7.0, 0x8d8778, { at: [BRANCH_X, g - 0.06, z], jitter: false });
+    },
+  },
+  {
+    // and the trail after it
+    id: 'trail-run-bridge',
+    since: 2013,
+    build(b, ground) {
+      b.box(3.0, 0.1, 8.6, mix(P.gravel, P.sand, 0.35), { at: [BRANCH_X, ground(BRANCH_X, -432) + 0.02, -432], jitter: false });
+    },
+  },
 ];
 
 export const site: Site = {
@@ -761,8 +1057,8 @@ export const site: Site = {
   detailPatches: [
     // the canal, from the dam to its tail below the lock
     { x0: -362, z0: 82, x1: -141, z1: 112 },
-    // the stream under the house in the woods
-    { x0: -168, z0: -414, x1: -132, z1: -378 },
+    // the run in the woods, from its spring to its sink (one sheet: a hollow cannot cross the rim of one)
+    { x0: -340, z0: -602, x1: -86, z1: -378 },
   ],
   clearings: [
     { x: 0, z: RAIL_Z, r: 70 },
@@ -787,6 +1083,10 @@ export const site: Site = {
     { x: -333, z: 309, r: 32 },
     // the branch's right of way, and the trail's after it
     ...Array.from({ length: 76 }, (_, i) => ({ x: BRANCH_X, z: -520 + i * 9, r: 6 })),
+    // the run and the trees that stand along it, its spring and its sink
+    ...[...RUN_UP, ...RUN_DOWN].filter((_, i) => i % 6 === 0).map(([x, z]) => ({ x, z, r: 10 })),
+    { x: SPRING[0], z: SPRING[1], r: 13 },
+    { x: SINK[0], z: SINK[1], r: 16 },
     // the railroad's right of way, from one edge of the valley to the other
     ...Array.from({ length: 107 }, (_, i) => ({ x: -636 + i * 12, z: RAIL_Z, r: 10 })),
   ],
