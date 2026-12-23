@@ -27,8 +27,34 @@ function storedQuality(): Quality | null {
   }
 }
 
+/**
+ * How one building takes the place of another as the year moves: 'full' piece by piece (what the two
+ * share stays put, the rest shrinks away or grows), 'minimal' the whole building at once (the old
+ * one sinks, the new one rises), 'none' with no movement at all.
+ */
+export type Motion = 'full' | 'minimal' | 'none';
+/** The setting: one of those always, or 'auto' for whichever the device keeps up with. */
+export type MotionChoice = 'auto' | Motion;
+
+const MOTIONS: readonly MotionChoice[] = ['auto', 'full', 'minimal', 'none'];
+const MOTION_KEY = 'ah.motion';
+function asMotion(v: string | null): MotionChoice | null {
+  return MOTIONS.includes(v as MotionChoice) ? (v as MotionChoice) : null;
+}
+function storedMotion(): MotionChoice | null {
+  try {
+    return asMotion(localStorage.getItem(MOTION_KEY));
+  } catch {
+    return null;
+  }
+}
+
 export interface AppState {
   quality: Quality;
+  /** How buildings change: the setting. */
+  motion: MotionChoice;
+  /** What 'auto' is using at the moment. */
+  motionAuto: Motion;
   /** Set when the town is drawing slowly at full quality, to offer the simpler graphics. */
   slow: boolean;
   /** The offer has been turned down: do not make it again. */
@@ -66,6 +92,8 @@ export interface AppState {
 
   /** Change the graphics quality and remember it on this device. */
   setQuality(q: Quality): void;
+  /** Change how buildings change and remember it on this device. */
+  setMotion(m: MotionChoice): void;
   /** Go from day to night or back. */
   toggleNight(): void;
   /** Go to another region's town, keeping the year where the two stories overlap. */
@@ -88,11 +116,14 @@ export interface AppState {
 const params = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
 const urlQuality = params.get('q');
 const startQuality: Quality = urlQuality === 'low' || urlQuality === 'high' ? urlQuality : (storedQuality() ?? 'high');
+const startMotion: MotionChoice = asMotion(params.get('a')) ?? storedMotion() ?? 'auto';
 const startRegion = REGIONS[params.get('r') ?? ''] ? params.get('r')! : 'england';
 const startYear = Number(params.get('y') ?? REGIONS[startRegion].start);
 
 export const useApp = create<AppState>((set, get) => ({
   quality: startQuality,
+  motion: startMotion,
+  motionAuto: startMotion === 'auto' ? 'full' : startMotion,
   slow: false,
   slowDismissed: false,
   regionId: startRegion,
@@ -123,6 +154,14 @@ export const useApp = create<AppState>((set, get) => ({
       // private windows and the like: the choice lasts for this visit only
     }
     set({ quality: q, slow: false });
+  },
+  setMotion: (m) => {
+    try {
+      localStorage.setItem(MOTION_KEY, m);
+    } catch {
+      // as above
+    }
+    set({ motion: m });
   },
   toggleNight: () => set((s) => ({ night: !s.night })),
   setRegion: (id) => {
