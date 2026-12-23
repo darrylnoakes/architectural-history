@@ -88,8 +88,9 @@ export const sixtiesFactory: BuildingDef = {
     b.box(ow + 0.6, 0.55, od + 0.6, P.cladWhite, { at: [ox, fh * 2, oz] }); // roof fascia
     // entrance: glazed doors under a thin concrete canopy, and a name board
     b.box(3.2, 2.4, 0.1, P.glass, { at: [ox + 3, 0, oz + od / 2 + 0.1], mat: 'glass' });
-    b.box(4.6, 0.18, 2.4, P.concreteWhite, { at: [ox + 3, 2.7, oz + od / 2 + 1.2] });
-    b.sym((s) => b.cyl(0.07, 2.7, P.steel, { at: [ox + 3 + s * 2.1, 0, oz + od / 2 + 2.2], segs: 6 }));
+    // (the canopy stops at the edge of the lawn, 0.7 m in front of the plot: it must not stand on the pavement)
+    b.box(4.6, 0.18, 1.5, P.concreteWhite, { at: [ox + 3, 2.7, oz + od / 2 + 0.75] });
+    b.sym((s) => b.cyl(0.07, 2.7, P.steel, { at: [ox + 3 + s * 2.1, 0, oz + od / 2 + 1.35], segs: 6 }));
     b.box(6.0, 0.6, 0.1, P.cladWhite, { at: [ox - 1.5, fh * 2 + 0.6, oz + od / 2 + 0.25] });
     for (let k = 0; k < 6; k++) b.box(0.5, 0.4, 0.06, span, { at: [ox - 3.6 + k * 0.85, fh * 2 + 0.7, oz + od / 2 + 0.32], jitter: false });
     // link to the shed

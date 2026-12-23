@@ -66,12 +66,30 @@ the named features up close on foot.
 - Those two tools look only at what stands more than 0.3 m high, so they cannot see a field laid
   across a street, a house built in a paddy, or a canal that stops in the middle of a block. After
   laying out or changing a site's water, streets or scenery, run
-  `npx tsx tools/site-audit.ts <region> - <dir>` from `apps/town`: for a spread of years (or a comma
-  list in place of `-`) it draws everything that stands, flat or tall, into a plan, writes the plan
-  of each year to `<dir>` as a PNG with every clash in red, and lists the clashes: building on
-  building, building on scenery or in water, scenery in water or on a street, a street crossing
-  water with no bridge. Look at the plans as well as the list: a canal that joins nothing is not a
-  clash, but it is plain on the plan.
+  `npx tsx tools/site-audit.ts <region>` from `apps/town`. For every year in which anything changes
+  it draws everything that stands, flat or tall, into a plan: buildings with their yards, site
+  props, the woodland, dug water, the river, walls, railways, and the streets at the width of their
+  era. It lists what shares ground and should not: building on building, a building or its yard on
+  a carriageway or deep in a pavement, anything in water, a street or a railway crossing water with
+  no bridge, a street through a wall with no gate, trees growing in a wall or on the tracks, a plot
+  with its front far from any street, a plot on a slope, and street furniture gone astray: a lamp
+  post, pole or street tree in a carriageway, in water or under a building's eaves, or a street lamp
+  standing where no street has been laid yet. Given a directory
+  (`… <region> - <dir>`, or a comma list of years in place of `-`) it also writes the plans as
+  PNGs with every clash in red. Look at the plans as well as the list: a canal that joins nothing is
+  not a clash, but it is plain on the plan.
+- Much of what the audit finds is meant: a gate stands across its street, a bridge on its river.
+  Each region lists those in `packages/region-<id>/site-audit.allow`, one to a line with the
+  largest area allowed and the reason, so the audit of a finished region prints nothing.
+  `pnpm audit:sites` runs every region and fails if anything is left; run it before you push a
+  change to a site, its plots or a building's footprint. A new finding is either fixed or, if it
+  is right, added to the list with a reason a reader would accept.
+- A road is a `main` street, a `lane`, a `highway` or a `path`. Streets take the surface, width and
+  pavements of their era, so a lane laid as a cart track in 1750 is a kerbed tarmac street by 1960.
+  That is right for a street the town grows round and wrong for a farm track, a towpath or the path
+  to a footbridge: make those a `path`, which is never kerbed (trodden earth until roads are tarred,
+  a narrow tarred strip after). Where a track does become a street, end the path that year
+  (`until`) and begin a lane on the same line.
 - A new stage in a lineage changes every plot of that lineage that does not `keep` an older one:
   such a plot adopts the stage, and a stage without `builtUntil` also changes the dates of the one
   before it. Before adding a stage, save `npx tsx tools/plot-schedule.ts <region>` (from

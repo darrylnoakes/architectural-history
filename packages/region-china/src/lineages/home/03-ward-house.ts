@@ -8,7 +8,6 @@ const HZC = -3.4; // centre line of the hall
 const BASE = 0.45; // its earth platform, faced in brick
 const COL = 3.5;
 const GZ = 13.6; // centre line of the gate-room
-const WALLZ = -15.0; // the ward wall
 
 export const wardHouse: BuildingDef = {
   id: 'ward-house',
@@ -16,25 +15,25 @@ export const wardHouse: BuildingDef = {
   style: 'Tang',
   date: 'c. 700',
   summary:
-    'The Tang city is divided into walled wards (fang) whose gates, by the rules, shut at the evening drum, and this house stands inside one, its back against the ward’s own earth wall. ' +
+    'The Tang city is divided into walled wards (fang) whose gates, by the rules, shut at the evening drum, and this house stands inside one: its gate opens on the ward’s lane, never on the street outside, and the ward’s wall of rammed earth runs past the end of its vegetable plot. ' +
     'By the Tang building rules a commoner’s hall may be three bays wide and four rafter spans (jia) deep, and his gate-room one bay: so a low three-bay hall faces south across a yard behind a one-bay gate. ' +
     'Red-brown columns and beams stand against white plaster, the windows are of plain upright bars, and a low tiled roof with deep eaves has the first slight lift at its corners; brackets were not for commoners. ' +
     'Nothing of the kind survives in Jiangnan: the house follows the Dunhuang murals, the Tang regulations and the excavated wards of Chang’an.',
-  materials: ['timber frame painted red-brown', 'white lime plaster on earth and brick', 'grey tile', 'rammed earth (the ward wall)'],
+  materials: ['timber frame painted red-brown', 'white lime plaster on earth and brick', 'grey tile'],
   modelledOn:
     'Houses in the Dunhuang cave murals, the Tang rules on the size of commoners’ houses, and excavations of the walled wards of Chang’an (Xi’an). Not a Jiangnan building: none of this date survives there.',
   lookFor: [
     { label: 'Three bays, no brackets', note: 'Four columns across the front make three bays, the most a commoner was allowed; the beam rests straight on the columns with no bracket sets.', at: [xs[1], BASE + COL - 0.2, HZC + D / 2 + 0.25] },
     { label: 'Straight-barred windows', note: 'Upright square bars set close together and backed with paper: the window of the Tang, before lattice patterns spread under the Song.', at: [xs[0] + 1.6, BASE + 1.8, HZC + D / 2 + 0.1] },
     { label: 'Low roof, deep eaves', note: 'The roof is low-pitched and runs far out beyond the walls, with only a slight lift at the corners: the Tang manner.', at: [xs[3] + 1.2, BASE + COL + 0.1, HZC + D / 2 + 1.3] },
-    { label: 'Gate-room', note: 'A single bay with doors through it, the only way in from the ward’s lane.', at: [0, 2.6, GZ + 1.6] },
-    { label: 'Ward wall', note: 'Rammed earth capped with tiles: the wall of the ward, which closed at night.', at: [3.0, 3.0, WALLZ + 0.7] },
+    { label: 'Gate-room', note: 'A single bay with doors through it, the only way in, and it opens on the ward’s lane: a commoner might not cut a gate through the ward wall to the street.', at: [0, 2.6, GZ + 1.6] },
+    { label: 'Kitchen garden', note: 'Behind the hall, a kitchen shed and beds of vegetables run back to the ward’s wall of rammed earth (in the town, the wall along the canal or the street behind).', at: [-2.6, 0.6, -10.6] },
   ],
   build(b) {
     const s = laneSide(b);
     const red = mix(P.lacquerRed, P.lacquerBrown, b.range(0.35, 0.55));
     const plaster = tint(P.whitewash, b.range(-0.04, 0));
-    const earth = tint(P.rammedEarth, b.range(-0.03, 0.03));
+    b.range(-0.03, 0.03); // (once the tint of a length of ward wall here; still drawn, so the rest of the house is as it was)
     const tile = P.greyTile;
     const tang = { sag: 0.2, upturn: 0.28, sweep: 1, reach: 0.4, ridgeEnds: 'none' as const, ridgeColor: P.greyTileLight, ridgeH: 0.34 };
 
@@ -115,8 +114,7 @@ export const wardHouse: BuildingDef = {
     b.curvedRoof(4.0, 3.0, 0.8, tile, { at: [kx, 2.5, kz], form: 'xuanshan', overhang: 0.7, verge: 0.35, wall: plaster, ...tang, upturn: 0 });
     b.cyl(0.16, 1.0, tint(P.greyBrick, -0.1), { at: [kx + s * 1.2, 2.9, kz - 0.6], segs: 6 });
     vegetables(b, -s * 2.6, -10.6, 6.4, 4.4);
-    // the ward wall: battered rammed earth with a tiled cap, the full width of the plot
-    b.extrude([[-0.6, 0], [0.6, 0], [0.38, 3.2], [-0.38, 3.2]], 14, earth, { at: [0, 0, WALLZ], rotY: Math.PI / 2 });
-    b.coping(14, 0.8, tile, { at: [0, 3.2, WALLZ], ridge: P.greyTileLight, curl: false });
+    // (the ward wall stands on the back line of the plot, 15 m behind its middle; it belongs to the
+    // ward and not to the house, so the town builds it: see town/wards.ts)
   },
 };

@@ -92,7 +92,38 @@ capitals of central Italy did, to about 235 plots by today. Each new quarter kee
 The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs between the three gate
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)
 and replaced in the same years, so wall and gates always match. After 1870 the east side and most
-of the rest come down for the boulevard; the north-western stretch is kept.
+of the rest come down for the boulevard; the north-western stretch is kept. Each masonry wall ends at
+the river in a tower whose river side is carried down the bank on a footing into the water. A bastioned
+rampart that is cut off square is closed with a brick wall under a stone coping: at the river bank
+beside the half-bastion, either side of the west gate (which keeps its medieval tower and has no
+bastions of its own), and from 1870 along the eastern edge of the kept north gate, where the same wall
+crosses the end of the ditch as a revetment and runs on as a parapet past the glacis.
+
+Some smaller things the plan means, which `apps/town/tools/site-audit.ts italy` checks (what it
+finds and is meant is listed, with reasons, in `packages/region-italy/site-audit.allow`):
+
+- **Every plot has a way to it from the first year.** In the settlement of 750 BC a path (the later
+  via dei Mulini) leaves the cardo for the huts and the potters' yard by the river, and another (the
+  via sacra) climbs from the decumanus to the sacred enclosure and then to the temple, until the
+  cathedral square opens in front of it in 313.
+- **A gate stands across its street.** The street runs through the arch of each of the three gate
+  plots, and over the bastioned gate's own bridge, which is narrower than the street. The boulevard
+  of 1880 on the line of the east wall narrows to a lane (`boulevard-gate`) where it passes in front
+  of the kept east gate: the lane is the carriageway that the gate's little square draws between its
+  kerbs and plane trees.
+- **The railway is crossed on the level, twice.** The road south has had a level crossing since the
+  line opened in 1864: a planked deck between white gates, with the keeper's house (`casello`) beside
+  it, and from 1958 asphalt and automatic barriers. Via del Passaggio, west of the station, has had
+  the second since 1954. The railway crosses no other street and no water.
+- **The villas east of the consular road stand square to it**, which leaves the gate a little east
+  of north: the Rationalist villa clear of the kept gate's glacis, the contemporary one with two
+  cypresses of the old avenue left in its front garden.
+- **The woods keep off the scenery**: clearings follow the tracks, the aqueduct and the ditches and
+  outworks of the bastioned walls (`sceneryClearings` in `site.ts`).
+- **Lamp posts keep off the carriageway and the house fronts.** The posts of the streets laid since
+  1880 are set out at even steps, and one that would fall in the mouth of a side street or against a
+  later house stands a few metres along instead (`LAMP_MOVES` in `site.ts`). The ring road is parted
+  only by a painted line, so its masts stand on the verges, alternately on either side.
 
 Three stages of the power lineage (`prefecture`, `casa-del-fascio`, `regional-offices`) are modelled
 beside the old civic palace when they are on the main plot and as free-standing buildings anywhere
@@ -162,7 +193,7 @@ town the central plot will keep its Baroque palace; the villas of 1790 onward st
 | 1790 | `neoclassical-villa` | A villa at the edge of town with a temple-front portico and a landscape garden |
 | 1905 | `liberty-villa` | A Stile Liberty villino: asymmetry, a turret, flowing ironwork, ceramic friezes of flowers. Cameo: Villino Ruggeri, Pesaro; Basile in Palermo |
 | 1936 | `rationalist-villa` | A white Rationalist villa: flat roof, strip windows, a terrace, thin columns. Cameo: Figini's house in the Villaggio dei Giornalisti, Milan |
-| 2008 | `contemporary-villa` | A contemporary house of stone, glass and weathering steel set into the hillside |
+| 2008 | `contemporary-villa` | A contemporary house of stone, glass and weathering steel with earth banked against its back |
 
 ## duomo: "The Temple and the Cathedral"
 
@@ -274,7 +305,10 @@ In the town the old bridge with its shops will be kept; the later bridges stand 
 
 `plotSize: [40, 36]`, kind `culture`. Where the town goes to be entertained. The amphitheatre
 plot will keep its ring of houses; the theatres stand on a second plot, the stadium, sports hall and
-auditorium on new ground.
+auditorium on new ground. The tumulus that begins the lineage is a tomb, and Etruscans buried their dead
+outside the city, along the roads that left it: it has a plot of its own (`necropoli`) beside the
+road north, 130 m beyond the wall, and stands there to this day. The amphitheatre's plot is open
+ground inside the wall until AD 70.
 
 | from | id | building |
 |---|---|---|

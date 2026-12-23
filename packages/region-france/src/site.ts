@@ -1,5 +1,5 @@
 import { P, car, lamp, mix, smoothstep, tint, type Builder, type Road, type Site, type SiteProp } from '@ah/kit';
-import { wallClearings, wallDetail, wallProps } from './town-walls';
+import { CASTRUM_BOX, CASTRUM_YEARS, wallClearings, wallDetail, wallProps } from './town-walls';
 
 /**
  * The ground the French city stands on. +x east, +z south. The Grande Rue, the old road from
@@ -40,10 +40,29 @@ export const GRAND_PLACE = { x0: -58, x1: -6, z0: -50, z1: -6 };
 export const PARVIS = { x0: 6, x1: 27, z0: -57, z1: -23, since: 380 };
 export const MARKET_PLACE = { x0: -68, x1: -28, z0: 36, z1: 74 };
 export const STATION_SQUARE = { x0: -26, x1: 26, z0: 156, z1: 172, since: 1849 };
+/**
+ * The close along the north flank of the cathedral, from the corner of the parvis to the gate of
+ * the bishop's palace, which stands on its far side (laid out with the palace, about 1180).
+ */
+export const CLOSE = { x0: 23.5, x1: 93, z0: -62.3, z1: -57, since: 1180 };
+/** The forecourt of the library of 1927, which stands back from the boulevard in a gap in the row. */
+export const LIBRARY_COURT = { x0: -98, x1: -62, z0: -148, z1: -133, since: 1927 };
 
+/** The river's swing to the south below the town, past the zone industrielle. */
+const bend = (x: number) => RIVER_Z + 70 * smoothstep(0, 520, x - 250) + 0.04 * (x - 250);
+/**
+ * Below the zone industrielle the river eases round to run east again beside the railway, its near
+ * bank some nine metres from the track bed (the line was laid along the valley and never crosses
+ * the water).
+ */
+const RIVER_EASES = { from: 470, by: 38 };
 /** Centre line of the river: straight through the town, winding away across the plain beyond it. */
 export function riverZ(x: number): number {
-  if (x > 250) return RIVER_Z + 70 * smoothstep(0, 520, x - 250) + 0.04 * (x - 250);
+  if (x > RIVER_EASES.from) {
+    const slope = bend(RIVER_EASES.from + 0.5) - bend(RIVER_EASES.from - 0.5);
+    return bend(RIVER_EASES.from) + RIVER_EASES.by * (1 - Math.exp((-(x - RIVER_EASES.from) * slope) / RIVER_EASES.by));
+  }
+  if (x > 250) return bend(x);
   if (x < -180) return RIVER_Z - 60 * smoothstep(0, 480, -180 - x) - 0.02 * (-180 - x);
   return RIVER_Z;
 }
@@ -115,32 +134,79 @@ export const ENTREPOTS = { x: 315, z0: -12, z1: -92, since: 2005 };
  */
 export const ZONE_COMMERCIALE = { s: 62, since: 1995 };
 
+/**
+ * The three streets from the crossing each pass through a gate of the late Roman wall, whose one
+ * passage is 3.8 m wide. While that wall stands each is a lane through its gate, from a few paces
+ * inside the wall to just beyond the gate's towers, and a main street on either side (`CITE` is
+ * those years); before the wall and after it the three streets are whole.
+ */
+const CITE = CASTRUM_YEARS;
+const GATE_LANE = { inside: 5, outside: 8 };
+/** Where the lane through each gate begins and ends along its street: [inside the wall, outside it]. */
+const THROUGH = {
+  north: [CASTRUM_BOX.north + GATE_LANE.inside, CASTRUM_BOX.north - GATE_LANE.outside],
+  south: [CASTRUM_BOX.south - GATE_LANE.inside, CASTRUM_BOX.south + GATE_LANE.outside],
+  east: [CASTRUM_BOX.east - GATE_LANE.inside, CASTRUM_BOX.east + GATE_LANE.outside],
+  // (the west gate stands on a plot of its own, `porte-du-castrum`: the lane runs the depth of it)
+  west: [CASTRUM_BOX.west + 8, CASTRUM_BOX.west - 8],
+};
+
 const roads: Road[] = [
   // the road from Paris to Flanders: in over the bridge, through the town, out by the north gate
   { id: 'route-de-flandre', kind: 'main', pts: ROUTE_DE_FLANDRE },
-  // (through the north gate, kept as a monument after 1885, it is a narrow street)
-  { id: 'grande-rue-porte', kind: 'main', pts: [[0, -150], [0, -108]], until: 1885 },
-  { id: 'rue-de-la-porte-nord', kind: 'lane', pts: [[0, -150], [0, -108]], since: 1885 },
-  { id: 'grande-rue', kind: 'main', pts: [[0, -108], [0, 79]] },
+  // (through each of the three gates the road is as wide as the country road while the gate is the
+  // Gaulish rampart's or the Roman arch; from the wall of 1200 on it narrows, a few paces short of
+  // the gate, to the gate's one passage and the bridge over its ditch, and it stays a narrow street
+  // through the kept gates)
+  { id: 'grande-rue-porte', kind: 'main', pts: [[0, -150], [0, -116.5]], until: 1200 },
+  { id: 'rue-de-la-porte-nord', kind: 'lane', pts: [[0, -150], [0, -116.5]], since: 1200 },
+  { id: 'cardo', kind: 'main', pts: [[0, -116.5], [0, 79]], until: CITE.since },
+  { id: 'grande-rue-nord', kind: 'main', pts: [[0, -116.5], [0, THROUGH.north[1]]], ...CITE },
+  { id: 'passage-nord-du-castrum', kind: 'lane', pts: [[0, THROUGH.north[1]], [0, THROUGH.north[0]]], ...CITE },
+  { id: 'grande-rue-cite', kind: 'main', pts: [[0, THROUGH.north[0]], [0, THROUGH.south[0]]], ...CITE },
+  { id: 'passage-sud-du-castrum', kind: 'lane', pts: [[0, THROUGH.south[0]], [0, THROUGH.south[1]]], ...CITE },
+  { id: 'grande-rue-sud', kind: 'main', pts: [[0, THROUGH.south[1]], [0, 79]], ...CITE },
+  { id: 'grande-rue', kind: 'main', pts: [[0, -116.5], [0, 79]], since: CITE.until },
   { id: 'rue-de-paris', kind: 'main', pts: [[0, 113], [0, 156]] },
   { id: 'old-paris-road', kind: 'main', pts: [[0, 156], [0, 190], [14, 260], [50, 360], [90, 480]], until: 1849 },
   // the road from the west, bending round the foot of the castle hill, and on to Reims
-  { id: 'rue-de-l-ouest', kind: 'main', pts: [[0, 0], [-128, 0]] },
-  { id: 'route-ouest-porte', kind: 'main', pts: [[-128, 0], [-172, 0]], until: 1885 },
-  { id: 'rue-de-la-porte-ouest', kind: 'lane', pts: [[-128, 0], [-172, 0]], since: 1885 },
+  { id: 'decumanus-ouest', kind: 'main', pts: [[0, 0], [-138.5, 0]], until: CITE.since },
+  { id: 'rue-de-l-ouest-cite', kind: 'main', pts: [[0, 0], [THROUGH.west[0], 0]], ...CITE },
+  { id: 'passage-ouest-du-castrum', kind: 'lane', pts: [[THROUGH.west[0], 0], [THROUGH.west[1], 0]], ...CITE },
+  { id: 'rue-de-l-ouest-hors-les-murs', kind: 'main', pts: [[THROUGH.west[1], 0], [-138.5, 0]], ...CITE },
+  { id: 'rue-de-l-ouest', kind: 'main', pts: [[0, 0], [-138.5, 0]], since: CITE.until },
+  { id: 'route-ouest-porte', kind: 'main', pts: [[-138.5, 0], [-172, 0]], until: 1200 },
+  { id: 'rue-de-la-porte-ouest', kind: 'lane', pts: [[-138.5, 0], [-172, 0]], since: 1200 },
   { id: 'route-ouest', kind: 'main', pts: [[-172, 0], [-250, 40], [-350, 30], [-480, -10]] },
-  { id: 'route-de-reims', kind: 'main', pts: [[0, 0], [124, 0]] },
-  // (through the kept east gate and over its bridges it is a narrow street in the motor age)
-  { id: 'route-de-reims-porte', kind: 'main', pts: [[124, 0], [184, 0]], until: 1885 },
-  { id: 'rue-de-la-porte-est', kind: 'lane', pts: [[124, 0], [184, 0]], since: 1885 },
+  { id: 'decumanus-est', kind: 'main', pts: [[0, 0], [134.5, 0]], until: CITE.since },
+  { id: 'route-de-reims-cite', kind: 'main', pts: [[0, 0], [THROUGH.east[0], 0]], ...CITE },
+  { id: 'passage-est-du-castrum', kind: 'lane', pts: [[THROUGH.east[0], 0], [THROUGH.east[1], 0]], ...CITE },
+  { id: 'route-de-reims-hors-les-murs', kind: 'main', pts: [[THROUGH.east[1], 0], [134.5, 0]], ...CITE },
+  { id: 'route-de-reims', kind: 'main', pts: [[0, 0], [134.5, 0]], since: CITE.until },
+  // (the east gate is kept with its bridges, so there the narrow street runs on over them to this day)
+  { id: 'route-de-reims-porte', kind: 'main', pts: [[134.5, 0], [184, 0]], until: 1200 },
+  { id: 'rue-de-la-porte-est', kind: 'lane', pts: [[134.5, 0], [184, 0]], since: 1200 },
   { id: 'route-de-reims-est', kind: 'main', pts: [[184, 0], [250, 0], [310, -14], [370, 10], [480, 30]] },
-  { id: 'rue-des-moulins', kind: 'lane', pts: [[0, 55], [128, 55]], since: 20 },
-  { id: 'rue-du-marche', kind: 'lane', pts: [[-64, 0], [-64, 36]], since: 20 },
+  // the first tracks off the two roads: to the forge on the river bank, and to the sanctuary, whose
+  // approach becomes the cathedral's parvis
+  { id: 'chemin-de-la-forge', kind: 'path', pts: [[0, 55], [78, 55]], until: 20 },
+  { id: 'chemin-du-sanctuaire', kind: 'path', pts: [[0, -40], [27, -40]], until: PARVIS.since },
+  // (the lane along the river bank stops past the last works on it until the suspension bridge of
+  // 1830 is built at the far end)
+  { id: 'rue-des-moulins', kind: 'lane', pts: [[0, 55], [90, 55]], since: 20 },
+  { id: 'rue-des-moulins-est', kind: 'lane', pts: [[90, 55], [128, 55]], since: 1830 },
+  // the lane to the market place: along the foot of the late Roman wall, clear of its towers, until
+  // that wall comes down in 1200, and then straightened onto the line the wall had stood on
+  { id: 'chemin-du-marche', kind: 'lane', pts: [[-66.5, 2], [-66.5, 36]], since: 20, until: 1200 },
+  { id: 'rue-du-marche', kind: 'lane', pts: [[-64, 0], [-64, 36]], since: 1200 },
   { id: 'chemin-du-chateau', kind: 'lane', pts: [[-222, 26], [-245, -2], [-245, -34]], since: 960 },
   { id: 'rue-de-l-abbaye', kind: 'lane', pts: [[187, 0], [187, -34]], since: 560 },
   { id: 'allee-du-chateau', kind: 'lane', pts: [[-5, -200], [-12, -200]], since: 1520 },
   // the railway age: an avenue to the station along the south bank, and a second bridge
-  { id: 'chemin-du-faubourg', kind: 'lane', pts: [[-60, 136], [128, 136]], until: 1849 },
+  // (the track along the south bank goes no further than the faubourg's last houses until the
+  // suspension bridge of 1830 and the first mill beyond it give it somewhere to go)
+  { id: 'chemin-du-faubourg', kind: 'lane', pts: [[-60, 136], [40, 136]], until: 1849 },
+  { id: 'chemin-du-faubourg-est', kind: 'lane', pts: [[40, 136], [146, 136]], since: 1830, until: 1849 },
   { id: 'boulevard-de-la-gare', kind: 'main', pts: [[-150, 136], [146, 136]], since: 1849 },
   { id: 'new-paris-road', kind: 'main', pts: NEW_PARIS_ROAD, since: 1849 },
   { id: 'rue-du-pont-neuf', kind: 'main', pts: [[128, 55], [128, 79]], since: 1830 },
@@ -151,22 +217,27 @@ const roads: Road[] = [
   { id: 'boulevard-ouest', kind: 'main', pts: [[-150, 55], [-150, 30], [-157, 20], [-157, -20], [-150, -30], [-150, -128]], since: 1890 },
   { id: 'boulevard-nord', kind: 'main', pts: [[-150, -128], [-30, -128], [-20, -135], [0, -135]], since: 1890 },
   { id: 'rue-neuve', kind: 'lane', pts: [[-150, 55], [-66, 55]], since: 1890 },
-  { id: 'footbridge-path-north', kind: 'lane', pts: [[-62, 74], [-62, 79]], since: 2006 },
-  { id: 'footbridge-path-south', kind: 'lane', pts: [[-62, 113], [-62, 136]], since: 2006 },
+  { id: 'footbridge-path-north', kind: 'path', pts: [[-62, 74], [-62, 79]], since: 2006 },
+  { id: 'footbridge-path-south', kind: 'path', pts: [[-62, 113], [-62, 136]], since: 2006 },
   // the intendant's quarter of the 1760s, behind the cathedral
-  { id: 'rue-royale', kind: 'lane', pts: [[128, 0], [128, -62], [96, -62]], since: 1760 },
+  // (it leaves the road to Reims between the last house and the foot of the rampart, and ends at
+  // the east end of the cathedral close)
+  { id: 'rue-royale', kind: 'lane', pts: [[133, 0], [133, -62], [CLOSE.x1, -62]], since: 1760 },
   // the edges of the twentieth-century town
   { id: 'route-nationale', kind: 'main', pts: [[-250, 136], [-150, 136]], since: 1955 },
   { id: 'avenue-de-la-zup', kind: 'main', pts: [[146, 136], [290, 136]], since: 1962 },
   // the approach to the high-speed station, beyond the grand ensemble
-  { id: 'avenue-de-la-gare-tgv', kind: 'main', pts: [[290, 136], [300, 136], [300, 171]], since: 2007 },
+  { id: 'avenue-de-la-gare-tgv', kind: 'main', pts: [[290, 136], [300, 136], [300, 170.5]], since: 2007 },
   { id: 'rue-des-lilas', kind: 'lane', pts: [[-2, -210], [156, -210]], since: 1930 },
   { id: 'rue-du-centre-d-art', kind: 'lane', pts: [[128, 55], [150, 55]], since: 2010 },
 
   // ---- the railway age (1849 to 1914)
-  // the spinning mills on the south bank below the town, with a street along their gates (the
-  // avenue of the grand ensemble takes it over in 1962)
-  { id: 'rue-des-filatures', kind: 'lane', pts: [[146, 136], [290, 136]], since: 1849, until: 1962 },
+  // the spinning mills on the south bank below the town, with a street along their gates, laid out
+  // with the first of them (the avenue of the grand ensemble takes it over in 1962)
+  { id: 'rue-des-filatures', kind: 'lane', pts: [[146, 136], [290, 136]], since: 1840, until: 1962 },
+  // a field lane off it, given a crossing when the line was built across it in 1849: the streets
+  // along the line end on it, and the avenue of the grand ensemble is laid out along it in 1962
+  { id: 'chemin-des-pres', kind: 'path', pts: [[164, 136], [164, 270]], since: 1840, until: 1962 },
   // the workers' faubourg beyond the line: its high street crosses the tracks and runs on to the
   // villages, and two streets of courées and small houses run along the line behind the station
   { id: 'rue-du-faubourg', kind: 'main', pts: [[-95, 136], [-95, 350], [-102.4, 365]], since: 1860 },
@@ -188,10 +259,11 @@ const roads: Road[] = [
   { id: 'rue-du-port', kind: 'lane', pts: [[276, -6], ziPts[0]], since: 1956 },
   { id: 'rue-de-l-industrie', kind: 'lane', pts: ziPts, since: 1956 },
   { id: 'rue-de-l-industrie-est', kind: 'lane', pts: [ziPts[ziPts.length - 1], [440, 22.7]], since: 1956 },
-  // the ZUP beyond the tracks: its avenue over a level crossing, and two allées between the slabs
+  // the ZUP beyond the tracks: its avenue over the field lane's level crossing, and two allées
+  // between the slabs
   { id: 'avenue-de-l-europe', kind: 'main', pts: [[164, 136], [164, 300]], since: 1962 },
-  { id: 'allee-des-peupliers', kind: 'lane', pts: [[164, 240], [345, 240], [345, 300]], since: 1963 },
-  { id: 'allee-des-tilleuls', kind: 'lane', pts: [[164, 300], [345, 300]], since: 1964 },
+  { id: 'allee-des-peupliers', kind: 'lane', pts: [[164, 240], [345, 240], [345, 300]], since: 1962 },
+  { id: 'allee-des-tilleuls', kind: 'lane', pts: [[164, 300], [345, 300]], since: 1962 },
   // the lotissements of pavillons, north of the town and out past the castle hill
   { id: 'rue-des-acacias', kind: 'lane', pts: [[-15.7, -275], [160, -275]], since: 1968 },
   { id: 'rue-des-coquelicots', kind: 'lane', pts: [[-350, 30], [-350, -62]], since: 1970 },
@@ -232,7 +304,8 @@ for (const z of [222, 252, 282, 312, 340]) faubourgLampSpots.push([-90.3, z, -Ma
 for (const z of [237, 267, 297, 327]) faubourgLampSpots.push([-99.7, z, Math.PI / 2]);
 for (const z of [-150, -180, -210, -240, -270, -296]) faubourgLampSpots.push([-123.3, z, -Math.PI / 2]);
 for (const z of [-165, -195, -225, -255, -283]) faubourgLampSpots.push([-132.7, z, Math.PI / 2]);
-for (const x of [-136, -100, -64, -28]) faubourgLampSpots.push([x, -132.7, 0]);
+// (the last one where the boulevard is still straight: east of x -30 it slants across this line)
+for (const x of [-136, -100, -64, -34]) faubourgLampSpots.push([x, -132.7, 0]);
 for (const x of [-60, -6, 52, 110, 150]) faubourgLampSpots.push([x, 216.4, Math.PI]);
 for (const x of [174, 210, 246, 282]) faubourgLampSpots.push([x, 131.6, 0]);
 /** Lamps of the post-war streets: the avenue and allées of the ZUP and the lotissement des Acacias. */
@@ -302,7 +375,7 @@ function roadTrees(): SiteProp[] {
     [[262, 0], [310, -14], [370, 10], [430, 22]],
   ];
   const cleared = [{ x0: -38, x1: -20, z0: -460, z1: -382, year: ZONE_COMMERCIALE.since }];
-  const HALF = { main: 3.5, lane: 2.5, highway: 7.2 };
+  const HALF = { main: 3.5, lane: 2.5, highway: 7.2, path: 2.5 };
   const felled = (x: number, z: number): number | undefined => {
     let year: number | undefined;
     for (const c of cleared) if (x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1) year = c.year;
@@ -346,6 +419,74 @@ function roadTrees(): SiteProp[] {
       for (const [x, z] of spots) b.tree(b.range(12, 16), { at: [x, ground(x, z) - 0.1, z], kind: 'poplar' });
     },
   }));
+}
+
+/**
+ * The three places where a road crosses the railway on the level, each `w` metres wide at x: the
+ * road to Paris as it was laid out again beside the station, the high street of the faubourg, and
+ * the field lane east of the mills that the avenue of the grand ensemble follows from 1962.
+ */
+const CROSSINGS: { id: string; x: number; w: number; since: number; until?: number; form: 'gates' | 'barriers' }[] = [
+  { id: 'paris', x: -152.7, w: 7.6, since: 1849, until: 1968, form: 'gates' },
+  { id: 'paris', x: -152.7, w: 7.6, since: 1968, form: 'barriers' },
+  { id: 'faubourg', x: -95, w: 7.6, since: 1860, until: 1968, form: 'gates' },
+  { id: 'faubourg', x: -95, w: 7.6, since: 1968, form: 'barriers' },
+  { id: 'pres', x: 164, w: 5.2, since: 1849, until: 1962, form: 'gates' },
+  { id: 'europe', x: 164, w: 7.6, since: 1962, form: 'barriers' },
+];
+
+/**
+ * A level crossing on a road running north and south across the two tracks. Until the 1960s it is
+ * kept by hand: a floor of oak planks between and beside the rails, white gates that the keeper
+ * swings across the road (drawn open, along the verges) and the keeper's cabin. After that it works
+ * itself: a floor of tarmac, and on each side a half barrier across the right-hand lane (drawn
+ * raised), with a flashing red light and a St Andrew's cross on a post.
+ */
+function levelCrossing(b: Builder, x: number, w: number, form: 'gates' | 'barriers') {
+  const old = form === 'gates';
+  const floor = old ? P.oakSilver : P.tarmac;
+  const half = 3.75; // from the middle of the line to the edge of the ballast, and a little over
+  b.group({ at: [x, 0, RAIL_Z] }, () => {
+    // the floor, level with the rail heads, which show through it; and a ramp up to it on each side
+    b.box(w, 0.4, 2 * half, floor, { at: [0, 0, 0], jitter: false });
+    for (const z of TRACKS) for (const s of [-1, 1]) b.box(w + 0.02, 0.03, 0.08, P.steel, { at: [0, 0.4, z - RAIL_Z + s * 0.7175], jitter: false });
+    if (old) for (let px = -w / 2 + 0.3; px < w / 2; px += 0.3) b.box(0.02, 0.01, 2 * half, tint(floor, -0.2), { at: [px, 0.4, 0], jitter: false });
+    for (const s of [-1, 1]) b.beam([0, 0.37, s * half], [0, -0.03, s * (half + 3.2)], w, 0.06, old ? mix(P.gravel, P.earth, 0.4) : P.tarmac, { jitter: false });
+    if (old) {
+      for (const s of [-1, 1]) {
+        for (const e of [-1, 1]) {
+          // a gate leaf hung on its post at the verge, swung back along the road
+          const gx = e * (w / 2 + 0.25);
+          const gz = s * (half + 0.5);
+          const len = w / 2 - 0.2;
+          b.box(0.2, 1.5, 0.2, P.white, { at: [gx, 0, gz] });
+          for (const y of [0.45, 0.85, 1.25]) b.box(0.07, 0.09, len, P.white, { at: [gx, y, gz + s * (len / 2 + 0.1)], jitter: false });
+          for (const d of [0.25, 0.5, 0.75, 1]) b.box(0.07, 0.9, 0.07, P.white, { at: [gx, 0.42, gz + s * (len * d + 0.1)], jitter: false });
+          b.box(0.09, 0.5, 0.5, P.postRed, { at: [gx, 0.62, gz + s * (len * 0.5 + 0.1)], jitter: false });
+        }
+      }
+      // the keeper's cabin, of brick with a tiled roof, on the town side
+      b.group({ at: [w / 2 + 2.6, 0, -half - 2.6] }, () => {
+        b.box(2.6, 2.3, 2.4, P.briqueNord);
+        b.gable(2.6, 2.4, 0.9, P.tuilePlate, { at: [0, 2.3, 0], ridge: 'x', overhang: 0.2, wall: P.briqueNord });
+        b.box(0.8, 1.8, 0.06, P.voletVert, { at: [0, 0, 1.2] });
+        b.box(0.7, 0.7, 0.06, P.windowDark, { at: [-1.31, 1.1, 0], rotY: Math.PI / 2 });
+      });
+    } else {
+      for (const s of [-1, 1]) {
+        // (traffic keeps to the right: going north it meets its barrier on the east side of the road)
+        const gx = s * (w / 2 + 0.6);
+        const gz = s * (half + 1.2);
+        b.box(0.5, 1.1, 0.5, P.cladGrey, { at: [gx, 0, gz] });
+        b.beam([gx, 1.0, gz], [gx - s * 0.7, 1.0 + w / 2 - 0.6, gz], 0.1, 0.1, P.white, { jitter: false });
+        for (const d of [0.3, 0.6, 0.9]) b.beam([gx - s * 0.7 * (d - 0.07), 1.0 + (w / 2 - 0.6) * (d - 0.07), gz], [gx - s * 0.7 * (d + 0.07), 1.0 + (w / 2 - 0.6) * (d + 0.07), gz], 0.11, 0.11, P.postRed, { jitter: false });
+        b.cyl(0.06, 3.2, P.steel, { at: [gx + s * 0.9, 0, gz], segs: 6 });
+        b.box(0.5, 0.5, 0.08, P.black, { at: [gx + s * 0.9, 2.1, gz + s * 0.06] });
+        b.box(0.2, 0.2, 0.05, P.neonRed, { at: [gx + s * 0.9, 2.25, gz + s * 0.12] });
+        for (const a of [-1, 1]) b.box(0.95, 0.12, 0.04, P.white, { at: [gx + s * 0.9, 2.9, gz + s * 0.06], rot: [0, 0, a * 0.6] });
+      }
+    }
+  });
 }
 
 const props: SiteProp[] = [
@@ -397,13 +538,18 @@ const props: SiteProp[] = [
   },
   {
     // the zone commerciale stands out among the fields beyond the rocade: a levelled apron of mown
-    // grass round its car park, on every side but the road's (the plot is at -14, -422.5, front west)
+    // grass round its car park, on every side but the road's (the plot is at -14, -422.5, front
+    // west; its buildings and car park cover 62 m by 46 m, and the apron is a frame six metres wide
+    // round that, not a sheet under it)
     id: 'zone-commerciale-verge',
     since: ZONE_COMMERCIALE.since,
     build(b, ground) {
-      const rotY = -1.429;
-      const [x, z] = [-14 + 3 * Math.sin(-rotY), -422.5 - 3 * Math.cos(rotY)];
-      b.box(74, 0.4, 52, mix(P.grass, P.paving, 0.25), { at: [x, ground(-14, -422.5) - 0.37, z], rotY, jitter: false });
+      const grass = mix(P.grass, P.paving, 0.25);
+      const [HW, HD, M] = [31, 23, 6];
+      b.group({ at: [-14, ground(-14, -422.5) - 0.37, -422.5], rotY: -1.429 }, () => {
+        b.box(2 * (HW + M), 0.4, M, grass, { at: [0, 0, -HD - M / 2], jitter: false });
+        for (const s of [-1, 1]) b.box(M, 0.4, 2 * HD, grass, { at: [s * (HW + M / 2), 0, 0], jitter: false });
+      });
     },
   },
   {
@@ -418,8 +564,19 @@ const props: SiteProp[] = [
       b.box(27.2, 3, 13.6, P.concreteWhite, { at: [x0 + 10.2, 30, z0 + 3.4] });
       b.box(6, 42, 7, P.concrete, { at: [x0 - 7.4, 0, z0 + 3.4] });
       b.box(6.6, 1, 7.6, P.concreteDark, { at: [x0 - 7.4, 42, z0 + 3.4] });
-      // the siding along the main line
-      b.box(60, 0.2, 2.3, 0x8a8377, { at: [x0 + 6, 0, z0 - 9], jitter: false });
+      // the siding along the main line, which it leaves by a turnout to the west
+      const zs = z0 - 9;
+      b.box(60, 0.2, 2.3, 0x8a8377, { at: [x0 + 6, 0, zs], jitter: false });
+      for (const s of [-1, 1]) b.box(60, 0.15, 0.08, P.steel, { at: [x0 + 6, 0.2, zs + s * 0.7175], jitter: false });
+      const lead: [number, number][] = [[x0 - 24, zs], [x0 - 40, zs - 1.4], [x0 - 62, zs - 6.6], [x0 - 82, TRACKS[1]]];
+      for (let i = 0; i < lead.length - 1; i++) {
+        const [ax, az] = lead[i];
+        const [bx, bz] = lead[i + 1];
+        const len = Math.hypot(bx - ax, bz - az);
+        const [nx, nz] = [-(bz - az) / len, (bx - ax) / len];
+        b.beam([ax, 0.1, az], [bx, 0.1, bz], 2.3, 0.2, 0x8a8377, { jitter: false });
+        for (const s of [-1, 1]) b.beam([ax + nx * s * 0.7175, 0.275, az + nz * s * 0.7175], [bx + nx * s * 0.7175, 0.275, bz + nz * s * 0.7175], 0.08, 0.15, P.steel, { jitter: false });
+      }
       b.collider(41, 14.6, { at: [x0 + 6.8, 0, z0 + 3.4] });
     },
   },
@@ -469,8 +626,10 @@ const props: SiteProp[] = [
     id: 'catenary',
     since: 1959,
     build(b) {
-      for (let x = -330; x <= 330; x += 44) {
-        if (Math.abs(x) < 30 || Math.abs(x - TGV.x) < 24) continue;
+      for (let at = -330; at <= 330; at += 44) {
+        if (Math.abs(at) < 30 || Math.abs(at - TGV.x) < 24) continue;
+        // (a mast that would stand in the roadway of a level crossing is set beside it)
+        const x = CROSSINGS.some((c) => Math.abs(at - c.x) < c.w / 2 + 1.5) ? at - 7 : at;
         b.cyl(0.13, 7.2, P.steel, { at: [x, 0, RAIL_Z - 3.6], segs: 6 });
         b.box(0.12, 0.12, 6.4, P.steel, { at: [x, 6.6, RAIL_Z - 0.6] });
       }
@@ -671,7 +830,23 @@ const props: SiteProp[] = [
         .forEach(([x, z, r]) => car(m, 'modern', m.pick([0xc9ced2, 0xf0efea, 0x30343a, 0x3f6f9c, 0xa33a34, 0x7b8086]), [x, 0.05, z], r));
     },
   },
+  // (the level crossings come last: a prop's place in this list seeds its builder)
+  ...CROSSINGS.map(
+    (c): SiteProp => ({
+      id: `level-crossing-${c.id}-${c.form}`,
+      since: c.since,
+      until: c.until,
+      build(b) {
+        levelCrossing(b, c.x, c.w, c.form);
+      },
+    }),
+  ),
 ];
+
+/** No woods on the railway, as far out as the woods go, nor on the silo's siding. */
+const lineClearings: { x: number; z: number; r: number }[] = [];
+for (let x = -666; x <= 666; x += 9) lineClearings.push({ x, z: RAIL_Z, r: 7.5 });
+for (let x = -292; x <= -168; x += 9) lineClearings.push({ x, z: 201, r: 7.5 });
 
 export const site: Site = {
   centre: CENTRE,
@@ -679,7 +854,7 @@ export const site: Site = {
   river: { z: riverZ, half: 12 },
   relief,
   roads,
-  squares: [GRAND_PLACE, PARVIS, MARKET_PLACE, STATION_SQUARE],
+  squares: [GRAND_PLACE, PARVIS, MARKET_PLACE, STATION_SQUARE, CLOSE, LIBRARY_COURT],
   trees: [
     { kind: 'round', share: 0.62 },
     { kind: 'poplar', share: 0.3 },
@@ -690,6 +865,7 @@ export const site: Site = {
     { x: 0, z: RAIL_Z, r: 60 },
     { x: 96, z: -236, r: 34 },
     ...wallClearings,
+    ...lineClearings,
   ],
   props: [...wallProps, ...props],
   detail: wallDetail,

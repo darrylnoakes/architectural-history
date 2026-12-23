@@ -7,7 +7,8 @@
     "dev": "pnpm --filter @ah/town dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "shot": "node tools/shot.mjs"
+    "shot": "node tools/shot.mjs",
+    "audit:sites": "pnpm --filter @ah/town audit:sites"
   },
   "devDependencies": {
     "turbo": "^2.5.0",

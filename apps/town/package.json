@@ -7,11 +7,12 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "audit:sites": "for r in england italy france usa china; do STRICT=1 tsx tools/site-audit.ts $r || exit 1; done"
   },
   "dependencies": {
-    "@ah/engine": "workspace:*",
     "@ah/china": "workspace:*",
+    "@ah/engine": "workspace:*",
     "@ah/england": "workspace:*",
     "@ah/france": "workspace:*",
     "@ah/italy": "workspace:*",
@@ -36,6 +37,7 @@
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^6.0.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.0",
     "vite": "^8.0.0"
   }

@@ -1,0 +1,40 @@
+# What `apps/town/tools/site-audit.ts china` finds and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- houses on the canals behind them
+plot/water | home-* | site:water-canal-n* | 3 | a house backs on its canal: its garden wall stands on the bank and its stone steps go down 1.5 m into the water, where the boats tie up
+plot/water | home-* | site:water-canal-s* | 3 | a house backs on its canal: its garden wall stands on the bank and its stone steps go down 1.5 m into the water, where the boats tie up
+plot/water | home-*-01 | site:water-canal-ring-west | 32 | the house at the west end of each row stands with its side wall in the canal inside the wall, rising straight from the water for the depth of the plot, as canal houses do (two houses are 1 m longer than their block)
+
+# ---- gates
+plot/no-street | wall-*-gate | | - | a gate stands across its street: the street stops at the gate's plot on the inside, runs through its arch, and leaves by the bridge over the moat that begins at the gate's front
+
+# ---- farms and others that stand off the street
+plot/no-street | farm-river-* | | - | a farm on the bank of the main canal east of the town: it faces the water, its landing is its front door and the boat is its road
+plot/no-street | farm-south-hero | | - | 600 to 514 BC only: a pile farm alone on the plain, before the wall and the farm road in front of it are made
+plot/no-street | farm-east-5 | | - | 600 to 514 BC only: a pile farm alone on the plain, before the moat is dug and the path along its bank passes the farm's front
+plot/no-street | lane-huts-* | | - | squatters' straw huts of the 1930s on the waste ground of the moat bank, 25 m behind the station road: nobody laid a street for them
+plot/no-street | lane-unit-2 | | - | the second slab of the silk factory's housing compound stands behind the first (lane-unit-1, which is on the lane) and is reached through the compound, as work-unit blocks are
+plot/no-street | home-walkup-* | | - | a walk-up block has its stair entries on its north side, 3 m from the lane behind it (lane-l2), and its balconies to the south over the estate's green: the lineage's front is the balcony side
+plot/no-street | stage-arts | | - | the arts centre turns its glass front and plaza to the lake and its promenade; the road reaches its car park and service yard at the back, as the building was designed
+plot/no-street | market-mall | | - | the mall is 70 m wide on a 26 m plot: its doors open on its own paved forecourt, which runs from the building to the back of the avenue's pavement
+plot/no-street | temple-new | | - | the new temple overruns the lineage's plot by 8 m at the front: its gate is 7 m from the temple road's pavement, across an open forecourt
+
+# ---- fronts on the pavement
+plot/pavement | home-* | * | 2 | in the old town a house's porch step is the kerb: the rows were built to the edge of streets that had no pavement, and the streets of 1912 were widened up to them
+plot/pavement | mansion-merchant | street-e-south-lane | 24 | the lane runs between the blank compound walls of the academy and the mansion, which fill the block between them: the wall is the lane's edge and there is no pavement on that side
+plot/pavement | station-railway | station-road | 23 | the station's open forecourt (gravel, then asphalt) runs from its front wall to the kerb of the station road: forecourt and pavement are one surface
+
+# ---- in the yamen's compound
+plot/scenery | yamen-centre | cars-early | 4 | the People's Committee's official car, parked on the paved strip in front of its block inside the compound wall (the car is site scenery because the 1955 building stands until now, and the car is of the 1990s)
+
+# ---- the railway
+rail/street | railway | north-road | 32 | the level crossing of 1953: a deck level with the rails, booms and the keeper's hut (level-crossing-north-road in town/scenery.ts)
+
+# ---- trees
+furniture/no-street | trees-canals | | 20 | willows and camphors on the banks of the canals stand where the water is, with or without a street beside it
+
+# ---- the Tang wards
+street/wall | * | ward-walls-* | 28 | a ward's gate stands across its lane where the lane meets the street outside: the gatehouse's roof and threshold cover the lane, and the way through is open (the gates shut at the evening drum)
+scenery/wall | gardens-700-730 | ward-walls-bank-east | 24 | the east wall of the ward on the north bank stands on the edge of its last house's plot, which is a kitchen garden until that house is built in 730

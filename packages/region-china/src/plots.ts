@@ -161,9 +161,10 @@ const homePlots: Plot[] = [
   ]),
   // walk-ups of the 1990s, north of the railway (road along their backs, -Z)
   ...[-160, 120, 160, 200].map((x, i) => plot('home', `home-walkup-${i + 1}`, x, -457.5, S, { since: 1996, keep: 'walk-up', lag: 0.1 * i })),
-  // towers of the new district, on its service lane and its front road (road along +Z)
-  ...[330, 365, 400].map((x, i) => plot('home', `home-tower-${i + 1}`, x, -167.5, S, { since: 2012, lag: 0.2 * i })),
-  ...[555, 590].map((x, i) => plot('home', `home-tower-${i + 4}`, x, -93.5, S, { since: 2012, lag: 0.3 + 0.3 * i })),
+  // towers of the new district, on its service lane and its front road (road along +Z): a tower is
+  // 30 m square on its 14 m plot, and stands behind the pavement
+  ...[330, 365, 400].map((x, i) => plot('home', `home-tower-${i + 1}`, x, -169.5, S, { since: 2012, lag: 0.2 * i })),
+  ...[555, 590].map((x, i) => plot('home', `home-tower-${i + 4}`, x, -95.5, S, { since: 2012, lag: 0.3 + 0.3 * i })),
 ];
 
 /*
@@ -199,8 +200,8 @@ const marketPlots: Plot[] = [
   // outside the west gate, on the suburb street with their backs on the moat
   plot('market', 'market-suburb-1', -255, -78, W, { since: 1135, lag: 0.5, keep: 'canal-arcade' }),
   plot('market', 'market-suburb-2', -255, -131, W, { since: 1135, lag: 0.8, struck: struck.taiping, keep: 'pawnshop' }),
-  // the mall of the new district
-  plot('market', 'market-mall', 380, -108.5, S, { since: 2010 }),
+  // the mall of the new district, its forecourt (30 m in front of the plot's centre) up to the avenue's pavement
+  plot('market', 'market-mall', 380, -110.2, S, { since: 2010 }),
 ];
 
 const innPlots: Plot[] = [
@@ -261,17 +262,18 @@ const mansionPlots: Plot[] = [
 const templePlots: Plot[] = [
   plot('temple', 'temple-north', -121, -140.5, S, { hero: true, keep: 'rebuilt-temple' }),
   plot('temple', 'temple-south', -121, 132.5, S, { since: 1013, keep: 'song-hall' }),
-  plot('temple', 'temple-new', 430, 131.3, S, { since: 2007 }),
+  plot('temple', 'temple-new', 430, 132.8, S, { since: 2007 }),
 ];
 
 const pagodaPlots: Plot[] = [
   plot('pagoda', 'pagoda-north', -84, -121.5, S, { hero: true, keep: 'qing-galleries' }),
-  plot('pagoda', 'pagoda-south', -86, 151.5, S, { since: 961, lag: 0.3, skip: ['qing-galleries'], struck: struck.pagoda }),
+  plot('pagoda', 'pagoda-south', -86, 150, S, { since: 961, lag: 0.3, skip: ['qing-galleries'], struck: struck.pagoda }),
 ];
 
 const yamenPlots: Plot[] = [
-  // the yamen at the centre, facing the main canal; its 1930 office bombed in 1937
-  plot('yamen', 'yamen-centre', -5, -58.5, S, { hero: true, skip: ['taiping-palace'], struck: struck.bomb, keep: 'peoples-committee' }),
+  // the yamen at the centre, facing the main canal, its gate a pavement's width back from the bank
+  // street as that is widened in 1912; its 1930 office bombed in 1937
+  plot('yamen', 'yamen-centre', -5, -59.7, S, { hero: true, skip: ['taiping-palace'], struck: struck.bomb, keep: 'peoples-committee' }),
   plot('yamen', 'yamen-taiping', 19, -141.5, S, { since: 1860, keep: 'taiping-palace' }),
   plot('yamen', 'yamen-civic', 470, -113, S, { since: 2008 }),
 ];
@@ -292,7 +294,7 @@ const stagePlots: Plot[] = [
   plot('stage', 'stage-kunqu', 105.5, -163.5, N, { since: 1580, keep: 'kunqu-pavilion', until: 2005 }),
   // the new stage of 1915, a cinema from 1932
   plot('stage', 'stage-cinema', 158, 115, N, { since: 1915, keep: 'art-deco-cinema' }),
-  plot('stage', 'stage-club', -45, -490.9, S, { since: 1953, keep: 'workers-club' }),
+  plot('stage', 'stage-club', -45, -492.6, S, { since: 1953, keep: 'workers-club' }),
   plot('stage', 'stage-arts', 510, 57.6, S, { since: 2007 }),
 ];
 
@@ -305,9 +307,9 @@ const silkPlots: Plot[] = [
   plot('silk', 'silk-filature-1', -125, -305.5, N, { since: 1904, keep: 'filature' }),
   plot('silk', 'silk-filature-2', -200, -305.5, N, { since: 1904, lag: 0.3, struck: struck.bomb, until: 1958 }),
   // the state factory of 1958, a creative park from 2012
-  plot('silk', 'silk-state', -215, -422.8, S, { since: 1958, skip: ['township-workshop', 'park-factory'] }),
+  plot('silk', 'silk-state', -215, -424.3, S, { since: 1958, skip: ['township-workshop', 'park-factory'] }),
   // a township workshop among the farms, and the industrial park
-  plot('silk', 'silk-township', -20, 315.5, N, { since: 1985, keep: 'township-workshop' }),
+  plot('silk', 'silk-township', -20, 316.7, N, { since: 1985, keep: 'township-workshop' }),
   ...[370, 450, 530].map((x, i) => plot('silk', `silk-park-${i + 1}`, x, -275.3, S, { since: 1998, lag: 0.2 * i, keep: 'park-factory' })),
 ];
 
@@ -316,8 +318,9 @@ const silkPlots: Plot[] = [
 const bridgePlots: Plot[] = [
   // on the main canal where the north-south streets cross it
   plot('bridge', 'bridge-crossing', -55, 0, S, { hero: true, skip: ['double-curved-arch'] }),
-  plot('bridge', 'bridge-west', -145, 0, S, { since: 620, lag: 0.3, keep: 'song-arch-bridge' }),
-  plot('bridge', 'bridge-south-gate', 45, 0, S, { since: 620, lag: 0.6, keep: 'three-arch-bridge' }),
+  // (the two streets of the first city each have a pile bridge from the start, like the crossing's)
+  plot('bridge', 'bridge-west', -145, 0, S, { lag: 0.3, keep: 'song-arch-bridge' }),
+  plot('bridge', 'bridge-south-gate', 45, 0, S, { lag: 0.6, keep: 'three-arch-bridge' }),
   plot('bridge', 'bridge-east', 135, 0, S, { since: 1050, lag: 0.4, keep: 'granite-arch-bridge' }),
   // the west suburb's street, and the road east of the moat
   plot('bridge', 'bridge-suburb', -270, 0, S, { since: 620, lag: 0.5, keep: 'concrete-bridge' }),
@@ -370,7 +373,7 @@ const farmPlots: Plot[] = [
   ...([-195, -125, -55, 75, 145] as number[]).map((x, i) =>
     plot('farm', `farm-south-${i + 7}`, x, 317.5, N, { since: 880, lag: farmLag(), skip: ORDINARY, keep: i % 2 ? 'resettled-farm' : 'new-farmhouse' }),
   ),
-  plot('farm', 'farm-commune', 215, 320.5, N, { since: 880, lag: 0.14, keep: 'commune' }),
+  plot('farm', 'farm-commune', 215, 322, N, { since: 880, lag: 0.14, keep: 'commune' }),
 ];
 
 export const plots: Plot[] = [

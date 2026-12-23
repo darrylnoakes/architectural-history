@@ -20,7 +20,8 @@ import { P, car, lamp, smoothstep, tint, type Builder, type Road, type Site, typ
  *    West to Cross Street East, clear of the knoll and its stone circle;
  *  - since 2000: low-energy houses in Orchard Close, Willow Close and Meadow Way, and flats where a
  *    tower and a car park were.
- * Later streets fill in between: Farm Lane on from Station Road (1790); Victory Road and Ashfield
+ * Later streets fill in between: Farm Lane (1790), the track to Lower Farm, whose first stretch from
+ * London Road became the east end of Station Road; Victory Road and Ashfield
  * Road on the south bank west of the railway quarter (1946, 1949), Coronation Avenue (1954), Kestrel,
  * Heron and Wren Closes (1978), Northfield Road inside the by-pass and Northgate outside it (1982,
  * 1984), Foundry Close (1999) and Depot Road (2004).
@@ -39,6 +40,14 @@ const CENTRE: [number, number] = [0, 25];
 const KNOLL = { x: -205, z: -150, r: 62, h: 11 };
 const SQUARE = { x0: -27, x1: 27, z0: -23, z1: 23 };
 const BRIDGE = { z0: 65, z1: 91 };
+/** Half the width of a lane at its widest (tarmac): how far a lane runs on to fill a corner with another. */
+const CORNER = 2.5;
+/** z of the corner where Foundry Close leaves East Street (the line of the close and half its width). */
+const FOUNDRY_CORNER = 178 + CORNER;
+/** The west end of Northfield Road, at the far side of the last industrial unit's yard. */
+const NORTHFIELD_WEST_END = -128;
+/** Where Mill Lane stopped, at the east side of the works' yard, until Mill End was laid out in 1850. */
+const MILL_LANE_END = 76;
 
 /** Centre line of the river: straight through the town, bending away beyond it. */
 export function riverZ(x: number): number {
@@ -148,23 +157,44 @@ const roads: Road[] = [
   { id: 'london-road', kind: 'main', pts: STREETS.london },
   { id: 'cross-street-west', kind: 'main', pts: STREETS.crossWest },
   { id: 'cross-street-east', kind: 'main', pts: STREETS.crossEast },
-  { id: 'mill-lane', kind: 'lane', pts: [[0, 43], [96, 43]] },
-  { id: 'church-lane', kind: 'lane', pts: [[0, -53], [31, -53]], since: 600 },
+  // Mill Lane ran as far as the works' yard and no further until Mill End was laid out beyond it
+  { id: 'mill-lane', kind: 'lane', pts: [[0, 43], [MILL_LANE_END, 43]] },
+  // the way to the shrine, the temple and then the church, as old as they are
+  { id: 'church-lane', kind: 'lane', pts: [[0, -53], [31, -53]] },
   { id: 'castle-lane', kind: 'lane', pts: [[-62, 0], [-62, -36]] },
-  { id: 'row-lane', kind: 'lane', pts: [[-5, -92], [-34, -92], [-62, -84]], since: 1500 },
-  { id: 'station-road', kind: 'lane', pts: [[-110, 98], [110, 98]], since: 1780 },
-  { id: 'farm-lane', kind: 'lane', pts: STREETS.farmLane, since: 1790 },
+  // the cart track from Cross Street to the longhouse, ploughed out when the holding was given up
+  { id: 'farm-track', kind: 'path', pts: [[-128, 0], [-128, 34]], since: 1150, until: 1400 },
+  // Row Lane passes the north end of the Row and round the back of the castle's ground: it was laid
+  // along the outside of the moat once that was filled in, when the castle came down for the manor
+  { id: 'row-lane', kind: 'lane', pts: [[-5, -92], [-34, -92], [-62, -84]], since: 1575 },
+  // Station Road began as the first stretch of the track to Lower Farm, east of London Road; the
+  // stretch west of it was laid out for the back-to-backs of 1852, and carried on for the terraces
+  // of the 1860s
+  { id: 'station-road', kind: 'lane', pts: [[0, 98], [110, 98]], since: 1790 },
+  { id: 'station-road-town', kind: 'lane', pts: [[0, 98], [-72, 98]], since: 1850 },
+  { id: 'station-road-terraces', kind: 'lane', pts: [[-72, 98], [-110, 98]], since: 1863 },
+  { id: 'farm-lane', kind: 'path', pts: STREETS.farmLane, since: 1790 },
   // --- the railway age
   { id: 'station-approach', kind: 'lane', pts: STREETS.stationApproach, since: 1848 },
   { id: 'station-way', kind: 'lane', pts: STREETS.stationWay, since: 1848, until: 1865 },
-  { id: 'east-street-south', kind: 'lane', pts: STREETS.eastStreetSouth, since: 1878 },
-  { id: 'mill-end', kind: 'lane', pts: STREETS.millEnd, since: 1850 },
+  // (East Street ran on to the gate of the engineering works; since the works came down it has
+  // stopped at the corner of Foundry Close)
+  { id: 'east-street-south', kind: 'lane', pts: [[140, 158], [140, FOUNDRY_CORNER]], since: 1878 },
+  { id: 'east-street-works-gate', kind: 'lane', pts: [[140, FOUNDRY_CORNER], STREETS.eastStreetSouth[1]], since: 1878, until: 1998 },
+  { id: 'mill-lane-east', kind: 'lane', pts: [[MILL_LANE_END, 43], [96, 43]], since: 1850 },
+  // (Mill End went as far as the bend at first, and on to its end when the gas was laid along it)
+  { id: 'mill-end', kind: 'lane', pts: STREETS.millEnd.slice(0, 2), since: 1850 },
+  { id: 'mill-end-east', kind: 'lane', pts: STREETS.millEnd.slice(1), since: 1866 },
   { id: 'station-road-west', kind: 'lane', pts: [[-110, 98], [-140, 98]], since: 1865 },
   // (the first stretch of the farm track before it was a street of the railway quarter)
   { id: 'station-road-east', kind: 'lane', pts: [[110, 98], [140, 98]], since: 1790 },
-  { id: 'west-street', kind: 'lane', pts: [[-140, 98], [-140, 158]], since: 1865 },
-  { id: 'east-street', kind: 'lane', pts: [[140, 98], [140, 158]], since: 1865 },
+  // (West Street and East Street each run half a lane's width past the streets they meet end to
+  // end, so that the corner is whole)
+  { id: 'west-street', kind: 'lane', pts: [[-140, 98 - CORNER], [-140, 158 + CORNER]], since: 1865 },
+  { id: 'east-street', kind: 'lane', pts: [[140, 98], [140, 158 + CORNER]], since: 1865 },
   { id: 'albert-street', kind: 'lane', pts: STREETS.albert, since: 1865 },
+  // the gasworks' own lane, from the corner of West Street and Albert Street to the foot of the holder
+  { id: 'gasworks-lane', kind: 'lane', pts: [[-140, 158], [-159, 171]], since: 1865, until: 2016 },
   // --- between the wars
   { id: 'haig-avenue', kind: 'lane', pts: STREETS.haig, since: 1921 },
   // --- after the war
@@ -181,7 +211,8 @@ const roads: Road[] = [
   { id: 'kestrel-close', kind: 'lane', pts: STREETS.kestrel, since: 1978 },
   { id: 'heron-close', kind: 'lane', pts: STREETS.heron, since: 1978 },
   { id: 'wren-close', kind: 'lane', pts: STREETS.wren, since: 1983 },
-  { id: 'northfield-road', kind: 'lane', pts: STREETS.northfield, since: 1982 },
+  // (it stops at the end of the last unit's yard: the line it is laid out along runs on a little further)
+  { id: 'northfield-road', kind: 'lane', pts: [[NORTHFIELD_WEST_END, -248], ...STREETS.northfield.slice(1)], since: 1982 },
   { id: 'northgate', kind: 'main', pts: STREETS.northgate, since: 1984 },
   { id: 'victory-road-west', kind: 'lane', pts: STREETS.victory.slice(1), since: 1990 },
   // --- since 2000
@@ -222,7 +253,8 @@ export function beside(pts: Pt[], s: number, off: number): { x: number; z: numbe
 }
 
 const lampSpots: [number, number, number][] = [];
-for (const z of [-130, -100, -70, -42, 36, 56, 104, 130, 156]) lampSpots.push([4.6, z, -Math.PI / 2]);
+// (the last one short of the mouth of Albert Street)
+for (const z of [-130, -100, -70, -42, 36, 56, 104, 130, 150]) lampSpots.push([4.6, z, -Math.PI / 2]);
 for (const z of [-115, -85, -56, 30, 50, 116, 142]) lampSpots.push([-4.6, z, Math.PI / 2]);
 for (const x of [-120, -92, -64, -40, 42, 68, 96, 124]) lampSpots.push([x, 4.6, Math.PI]);
 for (const x of [-106, -78, -52, 34, 56, 82, 110]) lampSpots.push([x, -4.6, 0]);
@@ -289,19 +321,19 @@ const estateLamps = [
   ...lampsAlong(STREETS.riverside, 36, 3.4),
 ];
 /** The station approach and East Street's run down to the works: gas, like the rest of the railway quarter. */
-const railwayLamps = [...lampsAlong(STREETS.stationApproach, 12, 3.4, 8), ...lampsAlong(STREETS.eastStreetSouth, 30, 3.4, 14)];
-/** The council's estate and the bungalows of the 1950s. */
-const postwarLamps = [
-  ...lampsAlong(STREETS.victory.slice(0, 2), 30, 3.4, 15),
-  ...lampsAlong(STREETS.ashfield, 32, 3.4),
-  ...lampsAlong(STREETS.coronation, 30, 3.4),
-];
+const stationLamps = lampsAlong(STREETS.stationApproach, 12, 3.4, 8);
+const worksGateLamps = lampsAlong(STREETS.eastStreetSouth, 30, 3.4, 14);
+const railwayLamps = [...stationLamps, ...worksGateLamps];
+/** The council's estate of the late 1940s. */
+const postwarLamps = [...lampsAlong(STREETS.victory.slice(0, 2), 30, 3.4, 15), ...lampsAlong(STREETS.ashfield, 32, 3.4)];
+/** The bungalows of the 1950s: lit when Coronation Avenue was made, four years after the estate. */
+const coronationLamps = lampsAlong(STREETS.coronation, 30, 3.4);
 /** The closes, the service roads and the shops of the 1980s. */
 const eightiesLamps = [
   ...lampsAlong(STREETS.kestrel, 24, 3.4),
   ...lampsAlong(STREETS.heron, 28, 3.4),
   ...lampsAlong(STREETS.wren, 28, 3.4),
-  ...lampsAlong(STREETS.northfield, 36, 3.4),
+  ...lampsAlong(STREETS.northfield, 36, 3.4, 54),
   ...lampsAlong(STREETS.northgate, 36, 4.6),
 ];
 /** Housing association homes, town houses and the depot. */
@@ -312,7 +344,8 @@ const laterLamps = [
 ];
 const postwarCars = [
   ...carsAlong(STREETS.ashfield, [40, 100], 1.5),
-  ...carsAlong(STREETS.victory, [30, 120], 1.5),
+  // (both on the first stretch of Victory Road: the rest was not made until 1990)
+  ...carsAlong(STREETS.victory.slice(0, 2), [30, 52], 1.5),
   ...carsAlong(STREETS.coronation, [35, 70], 1.5),
 ];
 const laterCars = [
@@ -320,6 +353,7 @@ const laterCars = [
   ...carsAlong(STREETS.wren, [30], 1.5),
   ...carsAlong(STREETS.foundry, [20, 40], 1.5),
   ...carsAlong(STREETS.stationApproach, [12], 1.5),
+  ...carsAlong(STREETS.victory.slice(1), [60], 1.5),
 ];
 
 const olderStreetCars = [
@@ -607,7 +641,8 @@ const props: SiteProp[] = [
     since: 1866,
     until: 1958,
     build(b, ground) {
-      for (const [x, z, r] of railwayLamps) lamp(b, 'gas', [x, ground(x, z), z], r);
+      // (the lamp on the way to the works' gate came with that street, twelve years later: see the end of the list)
+      for (const [x, z, r] of stationLamps) lamp(b, 'gas', [x, ground(x, z), z], r);
     },
   },
   {
@@ -661,9 +696,11 @@ const props: SiteProp[] = [
     },
   },
   {
-    // the town gasworks, by the railway on the south bank; the frames came down across the country in the 2010s
+    // the town gasworks, by the railway on the south bank, built with the streets of the railway
+    // quarter and reached by a lane from the corner of two of them; the frames came down across the
+    // country in the 2010s
     id: 'gasholder',
-    since: 1860,
+    since: 1865,
     until: 2016,
     solid: true,
     build: gasholder,
@@ -677,7 +714,8 @@ const props: SiteProp[] = [
     since: 900,
     until: 1935,
     build(b, ground) {
-      for (const [x, z] of [[150, 150], [-170, 120], [185, -110], [-130, -190], [230, 60]] as [number, number][]) {
+      // (all in fields the town had not reached by 1935; the first stands by Lower Farm's hedge)
+      for (const [x, z] of [[178, 130], [-170, 120], [185, -110], [-130, -190], [230, 60]] as [number, number][]) {
         b.group({ at: [x, ground(x, z), z], rotY: b.range(0, 3) }, () => {
           b.cyl(2.2, 2.2, P.thatch, { segs: 9 });
           b.cone(2.5, 2.2, P.thatchOld, { at: [0, 2.2, 0], segs: 9 });
@@ -685,7 +723,40 @@ const props: SiteProp[] = [
       }
     },
   },
+  // --- lamps that came with their streets, later than the rest of their kind (added at the end of
+  // the list, so that everything above keeps its place in it)
+  {
+    id: 'gas-lamps-works-gate',
+    since: 1878,
+    until: 1958,
+    build(b, ground) {
+      for (const [x, z, r] of worksGateLamps) lamp(b, 'gas', [x, ground(x, z), z], r);
+    },
+  },
+  {
+    id: 'street-lights-coronation',
+    since: 1954,
+    build(b, ground) {
+      for (const [x, z, r] of coronationLamps) lamp(b, 'modern', [x, ground(x, z), z], r);
+    },
+  },
 ];
+
+/**
+ * Where no woodland grows. The engine keeps trees off the streets, the river and the middle of every
+ * plot, but knows nothing of the props, nor of how far the three big sheds at the edge of the town
+ * reach beyond the plot their lineage is given.
+ */
+const CLEARINGS: { x: number; z: number; r: number }[] = [
+  { x: KNOLL.x, z: KNOLL.z, r: 26 },
+  { x: GASHOLDER.x, z: GASHOLDER.z, r: GASHOLDER.r + 5 },
+  // the superstore and the retail park with their car parks, and the distribution centre and its yard
+  { x: 42, z: -313, r: 42 },
+  { x: 112, z: -310, r: 40 },
+  { x: 252, z: -70, r: 41 },
+];
+// the line of the viaduct and of the embankments at its ends: a chain of rounds, each overlapping the next
+for (let x = -372; x <= 372; x += 8) CLEARINGS.push({ x, z: VIADUCT.z, r: 6 });
 
 export const site: Site = {
   centre: CENTRE,
@@ -696,11 +767,18 @@ export const site: Site = {
   squares: [SQUARE],
   // the town, finely enough meshed for the castle's ditches and moat to be dug
   detail: { x0: -110, z0: -100, x1: 110, z1: 100 },
+  // and Lower Farm's pond by the lane, which lies out beyond it; and the North Road where it climbs
+  // out of the hollow at the edge of the ground levelled for the superstore, which the coarse land
+  // out there would otherwise close over
+  detailPatches: [
+    { x0: 197, z0: 110, x1: 213, z1: 125 },
+    { x0: -85, z0: -480, x1: -15, z1: -314, step: 3 },
+  ],
   trees: [
     { kind: 'round', share: 0.88 },
     { kind: 'conifer', share: 0.12 },
   ],
-  clearings: [{ x: KNOLL.x, z: KNOLL.z, r: 26 }],
+  clearings: CLEARINGS,
   props,
   turbines: { since: 2001, at: [[330, -300], [395, -240], [300, -370]] },
   view: { target: [0, 4, 18], distance: 215, azimuth: 0.62, polar: 0.98 },

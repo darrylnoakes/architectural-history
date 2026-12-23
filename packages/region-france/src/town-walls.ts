@@ -65,6 +65,8 @@ const outerProps = circuit.props.map((p, i) => ({
 const outer: { x: number; z: number; r: number }[] = [];
 for (let z = WALL.north; z <= WALL.river; z += 14) outer.push({ x: WALL.west - 16, z, r: 10 }, { x: WALL.east + 16, z, r: 10 });
 for (let x = WALL.west; x <= WALL.east; x += 14) outer.push({ x, z: WALL.north - 16, r: 10 });
+// (and off the two ends on the river bank, where the Gaulish rampart's bank is at its broadest)
+outer.push({ x: WALL.west + 2, z: WALL.river - 3, r: 10 }, { x: WALL.east - 2, z: WALL.river - 3, r: 10 });
 const inner: { x: number; z: number; r: number }[] = [];
 for (let z = -98.5; z <= 34; z += 12) inner.push({ x: -58.5, z, r: 9 }, { x: 95, z, r: 9 });
 for (let x = -58.5; x <= 95; x += 12) inner.push({ x, z: -98.5, r: 9 }, { x, z: 34, r: 9 });
@@ -130,6 +132,8 @@ const G = CASTRUM_GATE.half;
 const HANDOVER = 15;
 const castrumFrom = from('castrum-wall');
 const castrumUntil = from('philippian-gate');
+/** The years the late Roman wall stands: from its building to the wall of Philip Augustus. */
+export const CASTRUM_YEARS = { since: castrumFrom, until: castrumUntil };
 
 export const castrumProps: SiteProp[] = [
   {

@@ -205,10 +205,12 @@ have their own files beside it (`water.ts`, `roads.ts`, `bridges.ts`, `fields.ts
 outside the wall. Along the south the moat is the Grand Canal, which comes down the west side
 (x -328 to -298) from the north, turns east along the south moat and leaves to the east (z 237.5
 to 267.5). Inside, a ring canal (9 m) runs inside each side wall and inside the north and south
-walls. The main canal runs east to west at z 0 and is the site's `river` (half-width 8, stone
+walls (the one inside the south wall is 8 m, z 201.5 to 209.5, so that the back of the south gate
+stands on its bank, as the north gate's does on its canal, and not in the water). The main canal
+runs east to west at z 0 and is the site's `river` (half-width 8, stone
 quays from 1050); the six bridge plots stand on it at the street crossings and outside the walls.
 Lesser canals run behind the rows of houses. Three run the whole width of the town: the two inside
-the north and south walls (z -225 and 206) and the one behind the market (z 55). The others are
+the north and south walls (z -225 and 205.5) and the one behind the market (z 55). The others are
 branches that come in from the ring canals and stop at a street, because the yamen, the temples and
 the great houses stand across their lines further in: the one at z -65 comes in from both sides and
 stops at the north-gate and south-gate streets either side of the yamen's block; those at z -145
@@ -220,7 +222,25 @@ streets: the two canal banks (z -25 and 22), N2 (z -105, from the west gate to t
 (z 88, the market street to the east gate) and lanes at z -185 and 167. Houses stand in rows back
 to back on the lesser canals, 15 m apart.
 
-**Where things stand.** The yamen in the middle north of the main canal (-5, -58.5); the temple
+**When the streets were laid** (`roads.ts`; a street is not drawn before there is something for it
+to reach, and none comes down to water before there is a bridge to carry it over). The village
+has the path along the north bank and a footpath in front of its two farms on the south bank. The
+first city (-514) has both banks, x -145 and x -55 from end to end, N2 from the west gate as far
+as x 45, S2, and x 45 south of the main canal and north of it only from the bank to N2, past the
+landing at the head of the canal at z -65. The pile bridges of the three streets over the main
+canal are of 500 BC (the bridge lineage's first stage), so the few metres from each bank street to
+its bridge (the `-bridgehead` pieces) are of 500 BC too. In AD 100 a lane is laid up x 135 from the
+north bank to the gate of the Han manor, with a timber bridge over the canal at z -65, and N2 is
+carried on from x 45 to the manor; in 250 N2 is laid east of x 135 for the loom shed. The wards of
+610 lay the rest: x 45 and x 135 north of N2, x 135 south of S2, and the lanes at z -185 and 167.
+x 135 has no bridge over the main canal until 1130 (`bridge-east`), and its stretch from the south
+bank to S2 and its bridge over the canal at z 55 are of that year. The suburb's street (x -270)
+is of 610 north of the main canal, stopping short of the bank, and crosses it in 835
+(`bridge-suburb`).
+
+**Where things stand.** The yamen in the middle north of the main canal (-5, -59.7; the People's
+Committee's compound of 1955 is half as deep as the old yamen's plot and stands in the middle of it,
+so a site prop, `forecourt-committee`, paves the way from the bank street to its gate); the temple
 and the pagoda north-west (-121, -140.5 and -84, -121.5), the later temple and pagoda in the
 south-west; the guild theatre (-33.5, -129.5); the Confucian temple and academy south-east
 (68, 136.5) beside the merchant's mansion (110.5, 116.5); the market and the inns along both banks
@@ -230,11 +250,20 @@ pavilion stands there from 1580 until it is cleared for the museum), the museum'
 against the old garden's back wall, as the Suzhou Museum lies beside the Humble Administrator's
 Garden; the weaving bureau and the dye works north-east (64.5 and 157, -127.5). Outside the
 west gate the suburb street (x -270) and the wharves and the customs house on the Grand Canal
-(x -286). North of the moat from 1906: the station road (z -334), the railway (z -360), the
+(x -286). North of the moat: the station road (z -334, laid in 1904 for the railway works and the
+first filature), the railway (z -360, 1906), the
 station (-55, -350.5), the filatures and the straw huts (z about -300). Further north from the
-1950s: the state silk factory, the workers' villages and their club along lanes at z -400 and
--470; the high-speed station (0, -590) on its viaduct from 2011. East of the moat: farms along the
-east road (x 255) until about 2008, the mission college (1903), then from the 1990s the new
+1950s: the north road (x 0, 1953, over the tracks by a level crossing with its booms and keeper's
+hut), the state silk factory, the workers' villages and their club along lanes at z -400 and
+-470; the high-speed station (0, -590) on its viaduct from 2011, the north road carried on to its
+front. East of the moat: farms along a path on the moat's bank (x 255). In the first city it runs
+from the east gate's road south past the one farm there; from AD 100, with the Han farms, north to
+the main canal and on past the farms beyond it, the two banks joined by a ferry (a staging on each
+bank and a sampan, 100 to 1966); from 610 south to the Grand Canal and over its sluice to the farm
+road. The motor road takes the path's line north of the main canal in 1906 and south of it with
+the bridge of 1966. The east gate's road ran on east into the country until the lake
+was dug across it in 2007, and the west gate's ran on west until the Grand Canal was dug across it
+in 610 (from then it stops at the wharves, until the bridge of 1100 and the road to the lake). The farms go about 2008. The mission college (1903), then from the 1990s the new
 district: the industrial park (z -275), the coach station, the towers, the civic centre and its
 square (2008), the mall, the arts centre, the new temple and the lake (470 to 620, 85 to 185).
 South of the Grand Canal the farms, which stay.
@@ -259,10 +288,48 @@ after 1958 on the little never built on. A field goes in the year the first plot
 built: the file works that out from `plots.ts` and the lineages, so a new or moved plot clears its
 own ground. Fields stop 2 m short of every street and canal line.
 
+**Woods and street furniture.** The engine scatters wild trees over the open ground, clear of
+streets, squares, the river and a circle round each plot, and of the `clearings` in `site.ts`. It
+knows nothing of props or of a building larger than its lineage's plot, so `site.ts` clears the
+dug water and the wall (as before) and also every field (`fieldClearings`), the railway and the
+viaduct, the mulberry rows, and the true ground of the buildings that overrun their plots (the
+`OVERSIZE` table: towers, factories, the stations, the mall, the new temple and so on; add a line
+for any new one). Any new clearing shifts every later tree, so run the audit after adding one.
+Lamps, poles, parked cars, bicycles and boards (`scenery.ts`) follow three rules the audit cannot
+check, because it does not see a thin post and expects furniture on streets: nothing stands along
+a street before that street is laid or after it has gone (so each street's lamps and trees are a
+prop of the street's own year); posts stand on the pavement and boards behind it; nothing is
+parked or planted in the mouth of a side street, on a crossing, or over a canal a street bridges.
+The public wells stand in the corners of the crossings, on the street, from 907 (while the wards
+are walled a crossing is the blank corner of two ward walls, and each house has its own well) until
+the streets are widened for wheels in 1912.
+
+**The wards (`town/wards.ts`).** From 610 to 907 the blocks that hold houses are walled wards
+(fang). A ward is one block of the grid: its lane is the east-west street its houses face; its long
+walls of rammed earth stand on the back lines of the rows (the canal bank, where a canal is dug);
+its short walls stand along the north-south streets, with the ward's gate across the lane in each.
+So the north-south streets and the bridges are the streets outside the wards, and every lane can be
+shut. The yamen, the temple and the aristocrat's villa close their wards with their own compound
+walls, and the villa's gate opens on the street outside, as rank allowed. The blocks beside the west
+wall are closed on that side by the canal inside the wall. Thirteen wards: four on the north bank
+street (the main canal closes their south side), four on the west gate road, one on the back lane
+north of the temple, three on the east gate road and one on the back lane south of it. The walls
+are a site prop and not part of the house, so they are continuous and stand before a ward's last
+house is built; they come down when the Song era begins and the houses are left open to the canals
+behind. Each ward's walls are solid to a walker: the way in is through a gate. Evidence: the
+excavated wards of Chang'an and its small two-gate wards; that Jiangnan wards were bounded by
+canals is an inference from Suzhou's sixty Tang wards in its canal grid. Nothing survives above
+ground.
+
 **Checking the plan.** `cd apps/town && npx tsx tools/site-audit.ts china - <dir>` draws the plan of
 a spread of years as PNGs and lists every place where a building, a field, a tree, water or a
-street lies on another. Run it after moving a plot, a street or a channel. What it still lists is
-meant: house steps and gates meeting the water at their edge, an official car in the yamen's court.
+street lies on another, and every plot with no street at its front. Run it after moving a plot, a
+street or a channel: it should end `nothing in N years`. What is meant is written down, with the
+reason, in `packages/region-china/site-audit.allow`, by group and with the largest area allowed:
+house steps going down into the canal behind (3 m²), the end house of a row standing in the canal
+inside the west wall, gates standing across their streets, riverside farms that face the water,
+buildings that front on their own forecourt or on the lake, the level crossing. A line there that
+no longer matches anything is reported as stale and should be removed.
 
 **How the wall is drawn.** `town-walls.ts` is its own circuit rather than the kit's
 `wallCircuit` (which closes on a river): each side is drawn in its own frame from corner to gate to
@@ -303,7 +370,7 @@ inside the walls.
 |---|---|---|
 | -600 | `ganlan-house` | A Wu farming family's house raised on piles (ganlan): a timber floor about 1.5 m up on round posts, one room about 8 × 5 m under a steep thatched gable roof whose ridge poles cross at the ends, walls of split bamboo and reed mats plastered with mud, a notched-log ladder, pigs and hens underneath, a dugout at the ditch, a strip of paddy. Evidence: the excavated posts and joints of Hemudu (about 5000 BC) and later lower-Yangtze sites, and a bronze house model from a Warring States tomb at Shaoxing *(verify)*. `end: renewedBy(-100)` |
 | -150 | `han-house` | A Han townsman's house as the pottery models in southern Han tombs show it: a timber frame filled with earth and plastered, a straight tiled gable roof with round end-tiles and no upturn, an L-shaped plan of two ranges round a small yard behind a walled gate, a raised granary or loft in one corner, a well. No brackets (only towers and great halls had them). Say on the card that it is built from tomb models and that no Han house stands. `end: renewedBy(650)` |
-| 700 | `ward-house` | A Tang house inside one of the walled wards (fang): a three-bay hall facing south across a yard behind a gate-room, red-brown timber and white plaster, a low-pitched tiled roof with deep eaves and a first slight lift at the corners, straight-barred windows, no brackets; a stretch of the ward's own tile-capped earth wall along the back of the plot. Evidence: Dunhuang murals, Tang regulations (commoners' halls of three bays and four rafter spans), excavated Chang'an; nothing in Jiangnan. `end: renewedBy(1100)` |
+| 700 | `ward-house` | A Tang house inside one of the walled wards (fang): a three-bay hall facing south across a yard behind a gate-room, red-brown timber and white plaster, a low-pitched tiled roof with deep eaves and a first slight lift at the corners, straight-barred windows, no brackets; a kitchen shed and vegetable beds behind, running back to the ward's wall (which the town builds, see "The wards"). Evidence: Dunhuang murals, Tang regulations (commoners' halls of three bays and four rafter spans), excavated Chang'an; nothing in Jiangnan. `end: renewedBy(1100)` |
 | 1135 | `canal-house` | A Song shop-house rebuilt after the Jin sack of 1130: a one-bay or two-bay front of removable boards opening the shop to the street, a second storey under a steeper roof with upswept corners, lattice doors, a skywell, the family hall behind, and at the back stone steps down to the canal (a hebu) with a moored boat. Evidence: the Pingjiang map (1229) for the canals behind the houses; the Qingming scroll (Kaifeng, early twelfth century: say so) for the shopfronts. `builtUntil: 1270`, `end: renewedBy(1480)` |
 | 1450 | `skywell-house` | The Ming house: three bays (the sumptuary limit), the front hall single-storey and the rear range two storeys round a small skywell, grey brick walls whitewashed, flush gables, small dark tiles, dark timber, paper and oyster-shell windows, a plain doorway in a blank wall with a black-lacquered door; no brackets, no paint. About 11 × 24 m. Cameo: the Ming halls that survive in the villages of Dongshan on Lake Tai, such as the Mingshan Hall (late Ming or early Qing); the better-known Ming houses of Huizhou differ (horse-head gables, carved lattice galleries) and are not the model. Durable |
 | 1742 | `courtyard-house` | The Qing house of a well-off family, three or four courts deep on one axis: a gate-room on the street, a sedan-chair hall, the main hall facing a carved brick gate-tower (menlou) across its skywell, the two-storey women's quarters behind; a narrow side fire lane (bilong) along one side; walls up to 7 m with stepped or curved gables (`b.stepGable`). Cameo: the Shen Hall, Zhouzhuang (built 1742 by Shen Benren: seven courts and five gate-towers), much reduced. Revision (1956): divided among many families: lean-to kitchens of brick and asbestos sheet in the skywells, coal stoves, washing on bamboo poles, bicycles in the gate-room (the "big mixed courtyard", dazayuan); write the lean-tos in `shared.ts` so the rebuilt house can use them too. Durable |

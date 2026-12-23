@@ -118,11 +118,20 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 World axes: +x east, +z south. Center Square is at the origin, with the courthouse in the middle of
 it; Main Street runs north-south through it and Market Street east-west, and the other streets
 make a grid. The river flows west to east south of the town and Main Street crosses it at the old
-ford. A canal comes in along the north bank from the west and locks down into the river; the
-railroad runs along the south bank, with the furnaces and the workers' rows beside it. The hill to
-the north has the mansions and the college; the suburbs of the 1950s are beyond it, and the strip,
-the mall and the highway bridge are to the east. The Lenape hamlet stands on the river terrace by
-the ford and is cleared in 1742.
+ford. A canal leaves the river above a dam west of the town, runs along the north bank and locks
+down into the river again; the railroad runs along the south bank, with the furnaces and the
+workers' rows beside it, and its branch crosses the river and the canal west of the town (a trail
+on the same roadbed from 2013). The hill to the north has the mansions and the college; the suburbs
+of the 1950s are beyond it, and the strip, the mall and the highway bridge are to the east. The two
+first farms stand out in the fields at the ends of their own lanes, one off the road west and one
+off the road north (Sycamore Lane from 1952). The Lenape hamlet stands on the river terrace by the
+ford and is cleared in 1742; the square and Market Street are staked out across its ground that
+year, the first log house of 1741 having gone up beside the old path. In the woods to the
+north-west a run comes down from a spring in the farmland, passes under the branch railroad in a
+stone culvert, falls over the ledge that the house of 1937 is built on and, sixty metres below it,
+goes to ground in a sink: its pool lies lower than the river, and the land rises on every side of
+the town but the river's, so it reaches the river only underground. The site digs the run above and
+below the house's lot (and across it before 1937) to meet the reach that the house digs for itself.
 
 ---
 

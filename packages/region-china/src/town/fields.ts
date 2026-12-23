@@ -169,6 +169,14 @@ function grove(b: Builder, f: Field): void {
 }
 
 /**
+ * Keep the woods out of the fields: the engine scatters its trees clear of streets and plots but
+ * knows nothing of props, and a wild tree does not grow in a paddy. One circle over each field.
+ */
+export function fieldClearings(): { x: number; z: number; r: number }[] {
+  return fields().map((f) => ({ x: (f.x0 + f.x1) / 2, z: (f.z0 + f.z1) / 2, r: Math.hypot(f.x1 - f.x0, f.z1 - f.z0) / 2 + 1.5 }));
+}
+
+/**
  * The fields, gardens and trees of the open ground inside the walls, as site props: one prop for
  * all the fields of a kind that come and go in the same years.
  */

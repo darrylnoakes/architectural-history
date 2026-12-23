@@ -11,6 +11,8 @@ const E = Math.PI / 2; // front faces east (+x)
 const W = -Math.PI / 2; // front faces west (-x)
 const S = 0; // front faces south (+z)
 const N = Math.PI; // front faces north (-z)
+/** Front faces the consular road north of the gate from its east side: west, and a little north. */
+const ALONG_ROAD = W - Math.atan2(8.7, 78);
 
 /**
  * The city plan. World axes: +x east, +z south. The cardo runs north-south along x = 0 and the
@@ -65,7 +67,9 @@ export const plots: Plot[] = [
   { id: 'footbridge', lineage: 'bridge', x: -36, z: 96, rotY: S, seed: 22, since: 2008 },
 
   // --- spectacle: the amphitheatre that becomes houses, the theatre, and the halls of the twentieth century
-  { id: 'arena', lineage: 'spectacle', x: -112, z: 24, rotY: N, seed: 23, hero: true, keep: 'arena-houses' },
+  // (the amphitheatre is built in AD 70 on open ground inside the wall; the Etruscan tomb that begins the lineage stands
+  // outside the town, as tombs did: plot `necropoli`, at the end of this list)
+  { id: 'arena', lineage: 'spectacle', x: -112, z: 24, rotY: N, seed: 23, hero: true, since: 70, keep: 'arena-houses' },
   { id: 'theatre', lineage: 'spectacle', x: 101, z: -23.5, rotY: S, seed: 24, since: 1585, keep: 'opera-house' },
   { id: 'cinema', lineage: 'spectacle', x: 166, z: -50, rotY: W, seed: 25, since: 1911, keep: 'liberty-cinema' },
   { id: 'stadium', lineage: 'spectacle', x: -128, z: 159.5, rotY: N, seed: 37, since: 1932, keep: 'stadium' },
@@ -76,7 +80,8 @@ export const plots: Plot[] = [
   { id: 'osteria', lineage: 'osteria', x: 16.5, z: 37, rotY: W, seed: 26, hero: true, skip: ['posting-inn', 'grand-cafe', 'grand-hotel', 'bar-and-pensione'] },
   { id: 'caffe', lineage: 'osteria', x: 69.5, z: -28, rotY: W, seed: 27, since: 1740, keep: 'grand-cafe' },
   { id: 'grand-hotel', lineage: 'osteria', x: 37, z: 164, rotY: W, seed: 28, since: 1898, keep: 'grand-hotel' },
-  { id: 'bar', lineage: 'osteria', x: -60, z: 119.5, rotY: S, seed: 29, since: 1958, keep: 'bar-and-pensione' },
+  // (its tables out on the pavement of the viale, so that the yard behind stops at the top of the river bank)
+  { id: 'bar', lineage: 'osteria', x: -60, z: 120.6, rotY: S, seed: 29, since: 1958, keep: 'bar-and-pensione' },
 
   // --- gates: north on the cardo, east and west on the decumanus (the river and the bridge guard the
   // south). All three change with the wall between them, which is drawn by the site (`site.ts`): the
@@ -96,8 +101,11 @@ export const plots: Plot[] = [
   { id: 'palazzo-3', lineage: 'palazzo', x: 66, z: 18.5, rotY: N, seed: 43, since: 1320, lag: 0.45, keep: 'renaissance-palazzo' },
   { id: 'villa', lineage: 'palazzo', x: -18.5, z: -165, rotY: E, seed: 44, since: 1790, keep: 'neoclassical-villa' },
   { id: 'villino', lineage: 'palazzo', x: -40, z: 154.5, rotY: N, seed: 45, since: 1905, keep: 'liberty-villa' },
-  { id: 'villa-moderna', lineage: 'palazzo', x: 18.5, z: -160, rotY: W, seed: 46, since: 1936, keep: 'rationalist-villa' },
-  { id: 'villa-oggi', lineage: 'palazzo', x: 18.5, z: -196, rotY: W, seed: 47, since: 2008 },
+  // (the two on the east side stand square to the consular road, which leaves the gate a little east of
+  // north: the first clear of the foot of the kept gate's glacis, the second with two cypresses of the
+  // old avenue left standing in its front garden)
+  { id: 'villa-moderna', lineage: 'palazzo', x: 19, z: -164.1, rotY: ALONG_ROAD, seed: 46, since: 1936, keep: 'rationalist-villa' },
+  { id: 'villa-oggi', lineage: 'palazzo', x: 22.6, z: -196.3, rotY: ALONG_ROAD, seed: 47, since: 2008 },
 
   // --- the family home: rows along the cardo and the decumanus, each stopping where its luck ran out
   { id: 'home-1', lineage: 'home', x: -14.5, z: 27, rotY: E, seed: 51, hero: true, keep: 'renaissance-house' },
@@ -445,4 +453,8 @@ plots.push(
     [235, 280.2, N, 'villette-a-schiera', 2001],
     [260, 280.2, N, 'villette-a-schiera', 2005],
   ]),
+  // The tomb that begins the spectacle lineage. Etruscans buried their dead outside the city, along the roads that
+  // left it, and so does this town: a tumulus beside the road north, 130 m beyond the wall. It is never built over.
+  // (Last in the list, with its own seed, so that no other plot's numbers change.)
+  { id: 'necropoli', lineage: 'spectacle', x: 46, z: -258, rotY: W, seed: 402, keep: 'tumulus' },
 );

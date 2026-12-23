@@ -49,7 +49,7 @@ export const GRAND = {
 };
 
 /** The canals just inside the wall on east and west, which the gates' water passages open into. */
-export const RING = { west: [-186, -177] as const, east: [177, 186] as const, z0: -229.5, z1: 210.5 };
+export const RING = { west: [-186, -177] as const, east: [177, 186] as const, z0: -229.5, z1: 209.5 };
 
 /** The lesser east-west canals inside the walls: [z0, z1]. */
 export const CANAL = {
@@ -58,7 +58,7 @@ export const CANAL = {
   N5: [-229.5, -220.5] as const,
   S1: [50.5, 59.5] as const,
   S3: [123.5, 132.5] as const,
-  S5: [201.5, 210.5] as const,
+  S5: [201.5, 209.5] as const, // a metre narrower than the rest: its south bank is the back of the south gate, as N5's north bank is the north gate's
 };
 
 /** Streets inside the walls. */
