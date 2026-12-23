@@ -300,8 +300,26 @@ check, because it does not see a thin post and expects furniture on streets: not
 a street before that street is laid or after it has gone (so each street's lamps and trees are a
 prop of the street's own year); posts stand on the pavement and boards behind it; nothing is
 parked or planted in the mouth of a side street, on a crossing, or over a canal a street bridges.
-The public wells stand in the corners of the crossings, on the street, from 700 until the streets
-are widened for wheels in 1912.
+The public wells stand in the corners of the crossings, on the street, from 907 (while the wards
+are walled a crossing is the blank corner of two ward walls, and each house has its own well) until
+the streets are widened for wheels in 1912.
+
+**The wards (`town/wards.ts`).** From 610 to 907 the blocks that hold houses are walled wards
+(fang). A ward is one block of the grid: its lane is the east-west street its houses face; its long
+walls of rammed earth stand on the back lines of the rows (the canal bank, where a canal is dug);
+its short walls stand along the north-south streets, with the ward's gate across the lane in each.
+So the north-south streets and the bridges are the streets outside the wards, and every lane can be
+shut. The yamen, the temple and the aristocrat's villa close their wards with their own compound
+walls, and the villa's gate opens on the street outside, as rank allowed. The blocks beside the west
+wall are closed on that side by the canal inside the wall. Thirteen wards: four on the north bank
+street (the main canal closes their south side), four on the west gate road, one on the back lane
+north of the temple, three on the east gate road and one on the back lane south of it. The walls
+are a site prop and not part of the house, so they are continuous and stand before a ward's last
+house is built; they come down when the Song era begins and the houses are left open to the canals
+behind. Each ward's walls are solid to a walker: the way in is through a gate. Evidence: the
+excavated wards of Chang'an and its small two-gate wards; that Jiangnan wards were bounded by
+canals is an inference from Suzhou's sixty Tang wards in its canal grid. Nothing survives above
+ground.
 
 **Checking the plan.** `cd apps/town && npx tsx tools/site-audit.ts china - <dir>` draws the plan of
 a spread of years as PNGs and lists every place where a building, a field, a tree, water or a
@@ -352,7 +370,7 @@ inside the walls.
 |---|---|---|
 | -600 | `ganlan-house` | A Wu farming family's house raised on piles (ganlan): a timber floor about 1.5 m up on round posts, one room about 8 × 5 m under a steep thatched gable roof whose ridge poles cross at the ends, walls of split bamboo and reed mats plastered with mud, a notched-log ladder, pigs and hens underneath, a dugout at the ditch, a strip of paddy. Evidence: the excavated posts and joints of Hemudu (about 5000 BC) and later lower-Yangtze sites, and a bronze house model from a Warring States tomb at Shaoxing *(verify)*. `end: renewedBy(-100)` |
 | -150 | `han-house` | A Han townsman's house as the pottery models in southern Han tombs show it: a timber frame filled with earth and plastered, a straight tiled gable roof with round end-tiles and no upturn, an L-shaped plan of two ranges round a small yard behind a walled gate, a raised granary or loft in one corner, a well. No brackets (only towers and great halls had them). Say on the card that it is built from tomb models and that no Han house stands. `end: renewedBy(650)` |
-| 700 | `ward-house` | A Tang house inside one of the walled wards (fang): a three-bay hall facing south across a yard behind a gate-room, red-brown timber and white plaster, a low-pitched tiled roof with deep eaves and a first slight lift at the corners, straight-barred windows, no brackets; a stretch of the ward's own tile-capped earth wall along the back of the plot. Evidence: Dunhuang murals, Tang regulations (commoners' halls of three bays and four rafter spans), excavated Chang'an; nothing in Jiangnan. `end: renewedBy(1100)` |
+| 700 | `ward-house` | A Tang house inside one of the walled wards (fang): a three-bay hall facing south across a yard behind a gate-room, red-brown timber and white plaster, a low-pitched tiled roof with deep eaves and a first slight lift at the corners, straight-barred windows, no brackets; a kitchen shed and vegetable beds behind, running back to the ward's wall (which the town builds, see "The wards"). Evidence: Dunhuang murals, Tang regulations (commoners' halls of three bays and four rafter spans), excavated Chang'an; nothing in Jiangnan. `end: renewedBy(1100)` |
 | 1135 | `canal-house` | A Song shop-house rebuilt after the Jin sack of 1130: a one-bay or two-bay front of removable boards opening the shop to the street, a second storey under a steeper roof with upswept corners, lattice doors, a skywell, the family hall behind, and at the back stone steps down to the canal (a hebu) with a moored boat. Evidence: the Pingjiang map (1229) for the canals behind the houses; the Qingming scroll (Kaifeng, early twelfth century: say so) for the shopfronts. `builtUntil: 1270`, `end: renewedBy(1480)` |
 | 1450 | `skywell-house` | The Ming house: three bays (the sumptuary limit), the front hall single-storey and the rear range two storeys round a small skywell, grey brick walls whitewashed, flush gables, small dark tiles, dark timber, paper and oyster-shell windows, a plain doorway in a blank wall with a black-lacquered door; no brackets, no paint. About 11 × 24 m. Cameo: the Ming halls that survive in the villages of Dongshan on Lake Tai, such as the Mingshan Hall (late Ming or early Qing); the better-known Ming houses of Huizhou differ (horse-head gables, carved lattice galleries) and are not the model. Durable |
 | 1742 | `courtyard-house` | The Qing house of a well-off family, three or four courts deep on one axis: a gate-room on the street, a sedan-chair hall, the main hall facing a carved brick gate-tower (menlou) across its skywell, the two-storey women's quarters behind; a narrow side fire lane (bilong) along one side; walls up to 7 m with stepped or curved gables (`b.stepGable`). Cameo: the Shen Hall, Zhouzhuang (built 1742 by Shen Benren: seven courts and five gate-towers), much reduced. Revision (1956): divided among many families: lean-to kitchens of brick and asbestos sheet in the skywells, coal stoves, washing on bamboo poles, bicycles in the gate-room (the "big mixed courtyard", dazayuan); write the lean-tos in `shared.ts` so the rebuilt house can use them too. Durable |

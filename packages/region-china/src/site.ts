@@ -21,6 +21,7 @@ import { DETAIL, PATCHES } from './town/ground';
 import { CANAL, GRAND, MOAT, RING, STREET, WATER, WALL } from './town/plan';
 import { roads } from './town/roads';
 import { mulberryClearings, railClearings, sceneryProps } from './town/scenery';
+import { wardProps } from './town/wards';
 import { CHANNELS, riverQuays, waterProps } from './town/water';
 import { wallClearings, wallProps } from './town-walls';
 
@@ -177,6 +178,8 @@ export const site: Site = {
     ...bridgeProps,
     ...fieldProps(BUILT),
     ...sceneryProps,
+    // (last, so that the props above keep their places in the list, and with them their seeds)
+    ...wardProps,
   ],
   view: { target: [-10, 0, -20], distance: 560, azimuth: 0.55, polar: 0.92 },
 };

@@ -299,7 +299,8 @@ const WELLS: XZ[] = [
   [sx1, STREET.S2], [sx2, STREET.S2], [sx3, STREET.S2], [sx4, STREET.S2],
   [sx2, STREET.S4], [sx3, STREET.S4],
 ];
-const wells = prop('wells', 700, 1912, (b) => {
+// (from the Song: while the wards were walled a crossing was a blank corner of two ward walls, and each house had its own well)
+const wells = prop('wells', 907, 1912, (b) => {
   for (const [cx, cz] of WELLS) {
     // the south-west corner of the crossing (the lanes are narrower)
     const x = cx - 2.6;

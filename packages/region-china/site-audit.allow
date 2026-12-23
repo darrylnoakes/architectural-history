@@ -34,3 +34,7 @@ rail/street | railway | north-road | 32 | the level crossing of 1953: a deck lev
 
 # ---- trees
 furniture/no-street | trees-canals | | 20 | willows and camphors on the banks of the canals stand where the water is, with or without a street beside it
+
+# ---- the Tang wards
+street/wall | * | ward-walls-* | 28 | a ward's gate stands across its lane where the lane meets the street outside: the gatehouse's roof and threshold cover the lane, and the way through is open (the gates shut at the evening drum)
+scenery/wall | gardens-700-730 | ward-walls-bank-east | 24 | the east wall of the ward on the north bank stands on the edge of its last house's plot, which is a kitchen garden until that house is built in 730
