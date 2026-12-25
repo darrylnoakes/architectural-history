@@ -1,0 +1,59 @@
+# What `apps/town/tools/site-audit.ts india` finds and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- plots whose building stands back behind its own ground, or was there before any street
+plot/no-street | farm-n1 | | - | the first farms stand in their fields; the village lane comes to them about AD 100
+plot/no-street | farm-n4 | | - | the first farms stand in their fields; the village lane comes to them about AD 100
+plot/no-street | farm-w1 | | - | the first farms stand in their fields; the lane to the west village is laid about AD 90
+plot/no-street | river-fort | | - | the fort's show front is over the river; its gate is on the fort road at the back
+plot/no-street | river-ghat | | - | the ghat's front is its steps into the river; the river lane runs along its back
+plot/no-street | indigo-vats | | - | a factory for dye stood among its fields, off the imperial road
+plot/no-street | dynastic-shrine | | - | the kings' shrine stood alone in the country over the river
+plot/no-street | refinery | | - | the plant stands behind its own fenced apron and gate, which reach the estate lane
+plot/no-street | marble-temple | | - | the temple stands behind its forecourt and car park, which reach the road from the bridge
+plot/no-street | cenotaph-tank | | - | the cenotaphs stand in the fields beside the tank; a path leads in from the tank lane
+plot/no-street | imperial-sarai | | - | the sarai stands back behind the open ground where the caravans waited to be let in
+plot/no-street | mall | | - | the doors open on the car park, which lies between the building and the highway
+plot/no-street | towers-* | | - | the towers stand behind their gate, wall and lawn, which reach the highway
+plot/no-street | hermitage-* | | - | the hermitages stand behind their groves, which reach the old street of the mound
+plot/no-street | colony-mosque | | - | the mosque's side wall is on the lane and its door is on its own court, to the east
+
+# ---- slopes
+plot/slope | old-tank | | - | the plot size is the lineage's largest; what stands here is 24 m across and level at the foot of the rampart
+plot/slope | hermitage-1 | | - | the plot size is the lineage's largest; what stands here is 40 m deep and level on the mound
+plot/slope | river-fort | | - | the fort stands on the bank with its river wall in the water's edge
+plot/slope | river-ghat | | - | the steps of the ghat go down the bank
+
+# ---- the river
+plot/water | river-ghat | river | 95 | the steps of the ghat and its kiosks go down into the river
+plot/water | river-fort | river | 8 | the feet of the fort's river towers stand in the water
+
+# ---- gates on their streets
+plot/street | rampart-gate | old-street* | 80 | the gate stands across the old street, which runs through it; later the street climbs through the gap
+street/water | old-street* | rampart-gate | 8 | the street crosses the rampart's ditch on the log causeway that is part of the gate
+plot/street | bazaar-gate | bazaar-street | 155 | the gate stands across the head of the bazaar street, which runs through its arch
+plot/pavement | bazaar-gate | bazaar-street | 10 | the piers of the gate stand on the pavements
+
+# ---- party walls and corners in the old town
+plot/plot | ganj | l2na-1 | 3 | the bazaar's back wall is the side wall of the first house of the lane
+plot/plot | bazaar-* | l*na-1 | 3 | the bazaar's back wall is the side wall of the first house of the lane
+plot/plot | chowk-east* | l3na-1 | 3 | the bazaar's back wall is the side wall of the first house of the lane
+plot/pavement | kotwali | national-highway | 3 | the steps of the police station were cut back to when the highway was widened in 1999
+
+# ---- the railway
+plot/scenery | gin-mill | railway-siding | 190 | the siding runs through the mill's yard to its press house
+rail/street | railway-first | * | 14 | a level crossing of the first single line, with a deck level with the rails (railway-crossing-* in town/railway.ts)
+rail/street | railway-main | * | 43 | a level crossing of the main line, with a deck and gates (railway-crossing-*)
+rail/street | railway-branch* | * | 72 | the branch to the river bridge crosses the roads on the level, on decks (railway-crossing-*)
+
+# ---- the ground, and what stands on it
+scenery/scenery | earth-* | yard-* | 330 | trodden earth between the houses, and the beasts, carts and lumber that stand on it
+scenery/scenery | woods-* | earth-* | 18 | trees standing in the trodden earth of the town
+scenery/scenery | sand-bank-* | burning-ground | 70 | the burning ground is on the sand of the far bank
+scenery/scenery | sand-bank-* | washing-stones | 10 | the washermen dry their cloth on the sand
+scenery/scenery | sand-bank-* | buffalo-river | 8 | the buffaloes come out of the river on the sand
+scenery/scenery | fields-* | woods-* | 52 | trees of the plain standing on the field bunds
+scenery/scenery | fields-* | yard-* | 50 | carts, stacks and beasts at the edges of the fields by the houses
+scenery/scenery | fields-* | well-bullock-* | 68 | a well with its ramp stands at the corner of the fields it waters
+scenery/scenery | fields-* | earth-* | 60 | the ragged edge of the town's bare ground against the fields

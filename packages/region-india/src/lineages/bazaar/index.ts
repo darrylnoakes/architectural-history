@@ -1,5 +1,5 @@
 import type { Lineage } from '@ah/kit';
-import { durrani1757, renewedBy } from '../../ends';
+import { renewedBy } from '../../ends';
 import { haat } from './01-haat';
 import { kushanShops } from './02-kushan-shops';
 import { ganj } from './03-ganj';
@@ -28,7 +28,8 @@ const lineage: Lineage = {
       def: kushanShops,
     },
     { from: 1310, end: renewedBy(1620), def: ganj },
-    { from: 1600, builtUntil: 1720, end: durrani1757, def: chowk },
+    // (the sack of 1757 is given to single plots by the town plan: most squares were patched up and traded on)
+    { from: 1600, builtUntil: 1780, end: renewedBy(1840), def: chowk },
     { from: 1815, builtUntil: 1910, def: carvedBazaar },
     // stands alone: 30 x 40, on the station road
     { from: 1938, builtUntil: 1960, def: cinema },

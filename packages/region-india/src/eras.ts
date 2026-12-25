@@ -110,7 +110,7 @@ export const eras: Era[] = [
     traits: ['Mosques of reused columns', 'Pointed arches, corbelled and then true', 'Low domes on squinches', 'Battered walls', 'Stepwells'],
     materials: ['Rubble in lime mortar', 'Lime plaster', 'Reused sandstone', 'Glazed tile, sparingly', 'Mud and thatch for houses'],
     color: 0x6f7f6a,
-    env: { streets: 'mud', treeCover: 0.4, ground: P.earth, fields: P.mustardField, extent: 120, fieldSize: [20, 28] },
+    env: { streets: 'mud', treeCover: 0.4, ground: P.earth, fields: P.mustardField, extent: 460, fieldSize: [20, 28] },
   },
   {
     id: 'mughal',
@@ -125,7 +125,7 @@ export const eras: Era[] = [
     traits: ['Domed kiosks (chhatri) and stone eaves (chhajja)', 'Framed portals', 'Vaulted temples', 'Caravanserais and kos minars', 'Stone ghats and gardens by the river'],
     materials: ['Red Sikri sandstone', 'Thin lakhauri bricks in lime', 'Polished lime plaster', 'White Makrana marble, very rarely', 'Glazed tile mosaic'],
     color: 0xa84a3c,
-    env: { streets: 'mud', treeCover: 0.34, ground: P.earth, fields: P.mustardField, extent: 200, fieldSize: [20, 30] },
+    env: { streets: 'mud', treeCover: 0.34, ground: P.earth, fields: P.mustardField, extent: 500, fieldSize: [20, 30] },
   },
   {
     id: 'eighteenth',
@@ -139,7 +139,7 @@ export const eras: Era[] = [
     traits: ['Curved bangla roofs', 'Cusped arches in rows', 'Cenotaphs beside tanks', 'Thick mud forts', 'Bulbous domes in plaster'],
     materials: ['Buff and red sandstone', 'Lime stucco', 'Lakhauri brick', 'Mud'],
     color: 0xc79a55,
-    env: { streets: 'mud', treeCover: 0.34, ground: P.earth, fields: P.mustardField, extent: 190, fieldSize: [20, 30] },
+    env: { streets: 'mud', treeCover: 0.34, ground: P.earth, fields: P.mustardField, extent: 500, fieldSize: [20, 30] },
   },
   {
     id: 'company',
@@ -154,7 +154,7 @@ export const eras: Era[] = [
     traits: ['Thatched and flat-roofed bungalows', 'Tuscan verandas', 'Barracks', 'Carved stone fronts over shops', 'Temples like mansions round a court'],
     materials: ['Sun-dried and fired brick', 'Lime plaster', 'Thatch', 'Carved Bharatpur sandstone'],
     color: 0xd0b070,
-    env: { streets: 'mud', treeCover: 0.32, ground: P.gravel, fields: P.mustardField, extent: 235, fieldSize: [22, 32] },
+    env: { streets: 'mud', treeCover: 0.32, ground: P.gravel, fields: P.mustardField, extent: 520, fieldSize: [22, 32] },
   },
   {
     id: 'raj',
@@ -169,7 +169,7 @@ export const eras: Era[] = [
     traits: ['Brick arcades and deep verandas', 'Domes and cusps on public buildings', 'Iron girders', 'Standard government plans', 'Ginning mills with chimneys'],
     materials: ['Machine-moulded red brick', 'Carved sandstone', 'Wrought and cast iron', 'Country and flat tiles', 'Corrugated iron'],
     color: 0x9c4f3c,
-    env: { streets: 'macadam', treeCover: 0.3, ground: P.gravel, fields: P.wheatGreen, extent: 270, fieldSize: [22, 34] },
+    env: { streets: 'macadam', treeCover: 0.3, ground: P.gravel, fields: P.wheatGreen, extent: 540, fieldSize: [22, 34] },
   },
   {
     id: 'late-raj',
@@ -184,7 +184,7 @@ export const eras: Era[] = [
     traits: ['Art Deco cinemas and houses', 'Flat concrete eaves', 'Electric poles', 'Temples by industrialists', 'National schools'],
     materials: ['Cement render', 'Brick with steel joists', 'Early reinforced concrete', 'Terrazzo', 'Coloured glass'],
     color: 0x5f8f8a,
-    env: { streets: 'macadam', treeCover: 0.28, ground: P.gravel, fields: P.wheatGreen, extent: 290, fieldSize: [22, 34] },
+    env: { streets: 'macadam', treeCover: 0.28, ground: P.gravel, fields: P.wheatGreen, extent: 560, fieldSize: [22, 34] },
   },
   {
     id: 'republic',
@@ -199,7 +199,7 @@ export const eras: Era[] = [
     traits: ['Concrete frames and sunshades', 'Brick and concrete screens (jali)', 'Walk-up flats', 'Tube wells and tractors', 'Bus stands'],
     materials: ['Reinforced concrete', 'Exposed or rendered brick', 'Terrazzo', 'Distemper in pale colours', 'Steel grilles'],
     color: 0x8c8f8a,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.wheatGreen, extent: 390, fieldSize: [26, 40] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.wheatGreen, extent: 600, fieldSize: [26, 40] },
   },
   {
     id: 'liberalised',
@@ -214,6 +214,6 @@ export const eras: Era[] = [
     traits: ['Tile and stone cladding', 'Mirror glass and metal panels', 'Marble temples lit at night', 'Overhead cables', 'Rooftop water tanks'],
     materials: ['Reinforced concrete', 'Polished stone slabs', 'Vitrified tile', 'Aluminium composite panel', 'Steel sheet'],
     color: 0xd9822b,
-    env: { streets: 'tarmac', treeCover: 0.16, ground: P.paving, fields: P.mustardField, extent: 500, fieldSize: [30, 50] },
+    env: { streets: 'tarmac', treeCover: 0.16, ground: P.paving, fields: P.mustardField, extent: 640, fieldSize: [30, 50] },
   },
 ];

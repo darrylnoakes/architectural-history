@@ -211,38 +211,66 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-Provisional: the planner fixes it in `site.ts` and `plots.ts` once the models exist. World axes: +x east, +z
-south. The plain is level at y = 0 and water stands at y = -1.2. Coordinates are not given yet.
+Fixed in `site.ts`, `plots.ts` and the files under `town/`: `plan.ts` holds the frame and the lie of the land,
+`roads.ts` the streets, `ground.ts` the finely drawn ground, `water.ts`, `rampart.ts` and `railway.ts` what
+their names say, `taken.ts` works out what ground is free and when, and `fields.ts` and `scenery.ts` fill it.
+World axes: +x east, +z south. The plain is level at y = 0 and water stands at y = -1.2.
 
-**The ground.** The river runs west to east along x across the middle of the map, with a high north bank and a
-wide sandy flood bank on the south side. (The real Yamuna runs south past Mathura with the town on its west
-bank; the map is turned a quarter.) The old town stands on the north bank on low mounds of its own ruins, a few
-metres high; the oldest and highest is in the north-west. The imperial road, later the Grand Trunk Road's
-branch and the national highway, runs east to west along the north edge of the old town. The main street runs
-north from the crossing to the highway.
+**The ground.** The river runs west to east along z = 0 and is 48 m wide. The town is all on the north bank
+(z below -27); the south bank is half a metre lower, sand and melon beds as far as z 85 and fields beyond.
+(The real Yamuna runs south past Mathura with the town on its west bank; the map is turned a quarter.) The
+first town stands on a broad mound 2.4 m high in the west, x -440 to -210. The imperial road, the national
+highway since 1999, runs east to west at z -330. The three towns stand side by side along the bank.
 
-**The first town, to about 1200**, is centred on the north-west mound: huts at the river landing (600 BC), the
-mud rampart round a crescent open to the river (from about 300 BC) with its `gate`, the stupa and monastery and
-the shrine of the serpent just outside it, the sculptors' yard, brick streets inside. It is largest from AD 100
-to 300; the planner must show it shrinking after that (empty plots, scrub on the mounds).
+**The first town, to about 1200.** Huts by the river landing at x -305, on both sides of the old street (600 BC).
+The rampart is a crescent open to the river, from x -455 to -195 and north to z -235, with its `gate` at
+(-305, -235); about 300 BC it is a palisaded bank, later higher, and it survives as a long grass bank. Inside
+are brick lanes, the citadel, the hall, the shops and the tank; outside, the stupa and monastery at (-360, -288),
+the temple quarter at (-267, -303) with its tank, the sculptors' yard and the rest-house on the road, and the
+kings' shrine alone over the river at (-400, 120). It is fullest between AD 100 and 300. Its houses then end one
+by one, and scrub, brickbats and wall stumps take their place; a few last into the seventeenth century.
 
-**The second town, from the 1540s**, moves east of the first, along the bank, as Mathura did: little stood on
-the present site before the great mosque of 1661. Ghats line the river, with the red temple a street behind and
-the Mughal river fort upstream at the west end. The bazaar street and lanes meet at the great mosque on its
-plinth. The sarai, the post-house and gardens lie along the imperial road; the great tank with its cenotaph
-among fields to the north-west; villages on the plain all round, with mustard and wheat.
+**The second town, from 1206**, begins east of the mound as a garrison: the qila on the bank at x -130, the
+pillared mosque at (-76, -192), mud houses along the weavers' lane and, from 1310, along the bazaar street, which
+runs up x 22 from the river to its gate at z -304. From the 1560s it grows along that street and five bent lanes
+east of it (z -262 to -70, 48 m apart) as far as the bank road at x 204. The red temple stands at (-61, -71), the
+river ghat below it at x -20, the great mosque at (-14, -205) with its steps to the bazaar. The great sarai is
+north of the imperial road at (105, -383), the post-house beside it, and the Lodi tomb, the stepwell and the
+Akbari mosque along the same side. The mud fort of the Jat rajas is at (-527, -290) and the great tank with its
+cenotaphs at (-417, -395). Most house sites have a mud house first and a brick one from about 1640 to 1780. The
+sack of 1757 strikes one house in four on many of the rows, one of the three market squares and both
+noblemen's houses; the houses and the square are built up again as they were between 1764 and 1791 (each is two
+plots on one site, the burnt one ending when the new one begins), the noblemen's houses in the Jat manner.
 
-**The third town, from 1803**: cantonment and civil lines to the east, downstream, on a wide grid of tree-lined
-roads: `fort` (barracks, church, parade ground), `bungalow`, `court`, `school`. The railway runs east to west
-north of the highway with the station, the gin mill and the lines; its branch crosses the river on the iron
-bridge. **After 1947** the refugee colony and the housing-board flats fill the ground between the old town and
-the railway; the industrial estate is north-east and the refinery well beyond it. **After 1991** the
-expressway runs on the far bank and the new temples, towers, mall and private college stand along the highway.
+**The third town, from 1803**, is east of the old one: a grid of tree-lined roads round the Mall (z -200), with
+`court`, `school`, nine bungalow compounds, and barracks, church and parade ground east of x 514. In 1857 two
+bungalows, the collectorate and the cantonment burn. The railway comes in 1875 along z -478, with the station at
+(112, -470), the gin mill and its lines to the west; the branch of 1884 runs down x 215, between the old town and
+the civil lines, to the iron bridge. The canal of 1874 runs along the north edge at z -631.
 
-**Kept for good**: the stupa's mound (`grass-mound`), the river fort's ruin, the pillared mosque and the Lodi
-tomb, the great mosque, the red temple, the mansion temple, the sarai (as a village inside its walls), the river ghat, the
-cenotaph tank, one stepwell, a dozen carved house fronts, the seth's haveli, the civic gate, the museum, two
-PWD bungalows, the barracks, the iron bridge.
+**After 1947** the refugee colony and the housing-board flats fill the ground between the highway and the railway
+west of the gin mill, a dozen or so old houses give way to wider ones of concrete, and the industrial estate and
+the refinery stand north of the railway at x 420 and x 592. The road bridge is at x 382. **After 1991** come the
+unplanned colony at (-15, -540), the mall, the private college and the towers along the highway, builder floors in
+the old lanes, and over the river the expressway (z 330) with its toll plaza, a new temple and a pilgrims' hotel.
+
+**The villages** are on the canal lane (z -589), on the west lane, on the south lane (z 170) and at its two ends;
+their farmsteads are renewed in place from 580 BC to the present.
+
+**The river crossings**, west to east: the ford and landing (x -305, to 1600), the bridge of boats (x 22, 1570 to
+1900), the iron bridge (x 215, 1884), the road bridge (x 382, 1962), the expressway bridge (x 660, 2012).
+
+**Which way things face.** The mosques have their entrance to the east and their prayer wall to the west; the
+Lodi tomb and the dargah are entered from the south. The temples and temple tanks of the first town, the red
+temple, the mansion temple and the later temples are entered from the east, except the tank beside the first
+temples, which opens west towards them. No plot carries both a mosque and a temple.
+
+**Kept for good**: the stupa's mound (`grass-mound`), the river fort's ruin, the pillared mosque, the Lodi tomb and
+the Akbari mosque, the great mosque, the red temple, the mansion temple, the sarai (as a village inside its walls),
+the river ghat, the cenotaph tank, the stepwell and the temple tank, the merchants' courts of the bazaar street
+and some thirty carved house fronts in the lanes, the seth's haveli, the civic gate, the museum, three PWD
+bungalows, the barracks, the iron bridge. About two thirds of the ordinary houses standing today are younger
+than 1960.
 
 **Height.** Before 1950 nothing in the old town but the temple towers, the mosque's minarets and domes and the
 civic gate stands above about 14 m.
@@ -442,7 +470,7 @@ keep the latter; `cinema` on the station road, `mall` on the highway.
 | -400 | `haat` | A weekly market under trees at the ferry: mats and awnings on poles, pots in stacks, grain in heaps, ox carts, a raised earth platform for the headman who takes the toll, a cloth-seller's frame. By about the fourth century BC goods were paid for with small punch-marked bits of silver. `end: renewedBy(120)` |
 | 100 | `kushan-shops` | A street of shops: six open-fronted brick rooms on a common platform 0.6 m high with steps, cloth awnings, shelves, a timber upper storey with railed balconies, a brick drain with cover slabs, a water-giver's jars at the corner. Evidence: streets and lanes at Sonkh; donors in inscriptions include merchants, goldsmiths, ironmongers and perfumers. `builtUntil: 350`, `end: { year: 600, fate: 'ruin' }` with your own note (the town has shrunk) |
 | 1310 | `ganj` | A walled grain market (mandi or ganj): a court about 30 x 26 m with a pointed gate, open sheds of thatch on brick piers, a scale on a tripod, heaps of grain and salt, pack bullocks of the Banjaras (the carriers), an inspector's platform. Alauddin Khalji fixed grain prices about 1300 and had country stocks watched. Generic. `end: renewedBy(1620)` |
-| 1600 | `chowk` | The Mughal square: a double-storey arcade of four-centred arches on two sides of a paved square, shops 3 m wide with raised floors, rooms above with screens, a gateway with a chhatri either side, a well and a platform for the town crier. Red sandstone and plaster. After the arcaded bazaars of Agra and Fatehpur Sikri. `builtUntil: 1720`, `end: durrani1757` |
+| 1600 | `chowk` | The Mughal square: a double-storey arcade of four-centred arches on two sides of a paved square, shops 3 m wide with raised floors, rooms above with screens, a gateway with a chhatri either side, a well and a platform for the town crier. Red sandstone and plaster. After the arcaded bazaars of Agra and Fatehpur Sikri. `builtUntil: 1780`, `end: renewedBy(1840)`; the sack of 1757 is given to one plot by the town plan |
 | 1815 | `carved-bazaar` | The street front of the pilgrim town: four shop-houses with one design: carved buff stone below in cusped arches with wooden shutters, projecting balconies with pierced panels above, painted eaves; sweets, brass, beads, saris and images for sale as blocks and colours; a white awning, a bull. By Growse's account the main streets were opened out in 1843 to an average of 24 feet and paved with stone flags from November 1857. Share details with `carved-house` in `home` if you can agree them. Revision (1890): kerosene lanterns, some iron sheets for awnings. Revision (1965): neon, steel shutters. Revision (2000): hoardings hide the first floors, a hundred cables, air-conditioners. Durable |
 | 1938 | `cinema` | **(stands alone, 30 x 40)** An Art Deco cinema with shops: a stepped cement front with vertical fins and a mast, a curved canopy, hand-painted hoardings (plain colour shapes), a booking window behind a cage with a women's queue, a tin-roofed hall behind, two bays of shops with rounded corners. Latin letters for a generic name. Talkies reached such towns in the 1930s. Revision (1975): a wide screen, a cycle stand for 300. Revision (2008): closed and shuttered, a mobile-phone mast on the roof. Durable |
 | 2015 | `mall` | **(stands alone, 74 x 58)** A mall on the highway: a three-storey box in silver aluminium panels and mirror glass with one large curved corner, a giant advertising screen, a multiplex on top, brands as plain coloured panels, a food court, basement ramps, security arch, half the shops empty after two years. Cheap facade. Durable |

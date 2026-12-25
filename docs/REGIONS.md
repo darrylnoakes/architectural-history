@@ -1,7 +1,7 @@
 # Regions: plan
 
 England was the first region, Italy the second, France the third, the United States the fourth,
-China the fifth and Japan the sixth.
+China the fifth, Japan the sixth and India the seventh.
 This is how regions fit into the platform, and the plan for adding more.
 
 ## What already works across regions
@@ -106,7 +106,8 @@ Suggested, with reasons. Each is a town followed through time, like England.
 | built | **United States**: a town that becomes a city, AD 1000 to today | The other end of England's exports (the Georgian house, the factory) and the source of the steel frame, the suburb and the mall. It added the bank-and-office kind (the lineage of the skyscraper), a canal dug into the ground, plots cleared for good, and a break at the beginning of the story: the Lenape hamlet and the surveyed town share no plots. |
 | built | **China**: a walled town on a canal, 600 BC to today | The first tradition that owes nothing to Rome: timber frame, courtyard plan, the roof as the main event. It added the curved roofs, bracket sets, lattices and the other Chinese pieces listed above to the kit, a town that stands on dug canals as much as on streets, and a wall that closes on all four sides. |
 | built | **Japan**: a castle town by a lake, 300 BC to today | The timber tradition taken somewhere else: thatch, bark and board roofs beside tile, raised floors, sliding walls, and a town planned in one go by rank. It added the Japanese pieces listed above to the kit, a lake to the site, moats and castle terraces cut into a hill, a town refounded on new ground about 1603, and ruins that are measured from their own ground. |
-| 1 | **India**, **Egypt**, **Israel** | Each a distinct tradition with its own logic; order by interest. Egypt and Israel between them also carry the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
+| built | **India**: a pilgrim town on a river, 600 BC to today | A tradition of stone and brick that begins with post and beam and takes in the arch and the dome: stupa, temple tower, mosque, haveli and bungalow in one town, which moves twice along its river. It added the Indian pieces listed above to the kit, and a tool that checks the colliders and decks placed inside groups. Its three towns stand side by side along the river, each on new ground, and what burnt in 1757 is built up again as it was. |
+| 1 | **Egypt**, **Israel** | Each a distinct tradition with its own logic; order by interest. Egypt and Israel between them also carry the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
 | later | **Greece**, **Germany**, **Mesoamerica** | Greece could instead be folded into Italy's early stages; Germany overlaps France and England more than the others. |
 
 A region does not have to be complete to be useful. A first pass with five or six lineages (home,
