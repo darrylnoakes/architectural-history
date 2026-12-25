@@ -49,9 +49,14 @@ async function main() {
   let band: [number, number] | null = null;
 
   if (q.get('extra')) {
-    for (const load of Object.values(extraModules)) {
-      const mod = await load();
-      for (const v of Object.values(mod)) if (v && (v as BuildingDef).id === q.get('extra')) defs.push({ def: v });
+    // the region's own extras first: two regions may use the same id (each has a roof-forms-demo)
+    const own = Object.entries(extraModules).filter(([k]) => k.includes(`/region-${regionId}/`));
+    for (const group of [own, Object.entries(extraModules)]) {
+      for (const [, load] of group) {
+        const mod = await load();
+        for (const v of Object.values(mod)) if (v && (v as BuildingDef).id === q.get('extra')) defs.push({ def: v });
+      }
+      if (defs.length) break;
     }
     if (!defs.length) return fail(`No extra building with id "${q.get('extra')}"`);
   } else if (lineageId) {
