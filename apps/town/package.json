@@ -16,6 +16,7 @@
     "@ah/england": "workspace:*",
     "@ah/france": "workspace:*",
     "@ah/italy": "workspace:*",
+    "@ah/japan": "workspace:*",
     "@ah/kit": "workspace:*",
     "@ah/usa": "workspace:*",
     "@fontsource-variable/fraunces": "^5.2.0",

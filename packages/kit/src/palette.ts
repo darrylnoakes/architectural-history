@@ -149,6 +149,64 @@ export const P = {
   glassBlue: 0x3f7fa8,
   sloganRed: 0xc0352b,
   steelRoofBlue: 0x3b679c,
+  // --- Japanese roofs, timber, plasters, stone, cloth and paint
+  /** Fresh reed or miscanthus thatch (kaya), and the same after twenty years. */
+  kayaThatch: 0xb79c66,
+  kayaThatchOld: 0x857860,
+  /** Cypress-bark roofing (hiwadabuki), dark chocolate brown. */
+  hiwada: 0x5c4737,
+  /** Thin split shingles (kokerabuki), weathered. */
+  kokera: 0x8c7c69,
+  /** Smoked grey clay tile, silvery when new, darker and duller with age. */
+  ibushiTile: 0x868d92,
+  ibushiTileOld: 0x6b7072,
+  hinoki: 0xe0c592,
+  hinokiAged: 0xa48e70,
+  /** Weathered cedar boarding, grey-brown. */
+  sugiBoard: 0x8c7865,
+  /** Charred cedar boarding. */
+  yakisugi: 0x393432,
+  keyaki: 0x8a5e3a,
+  shikkui: 0xf3f1ea,
+  shikkuiAged: 0xdbd7ca,
+  kuroShikkui: 0x35363b,
+  tsuchikabe: 0xb9996c,
+  jurakuWall: 0xc6ab7c,
+  /** Iron-oxide red on town-house timber: dull, brownish. */
+  bengara: 0x8b4335,
+  /** Shrine vermilion: orange-red. */
+  shuNuri: 0xd4512e,
+  ishigaki: 0x9d998e,
+  ishigakiMoss: 0x868b72,
+  /** The dark square tiles of a namako wall (the joints are `shikkui`). */
+  namako: 0x565c61,
+  tatami: 0xbcb87e,
+  /** Paper of shoji screens: a pane, so some are lit at night (see `Builder.lattice`). */
+  shojiPaper: 0xf4eedc,
+  norenIndigo: 0x2f3f61,
+  norenBrown: 0x7d4b2e,
+  haniwa: 0xc98b5e,
+  fukiishi: 0xa8a69c,
+  // --- Japanese twentieth century and landscape
+  mortarGrey: 0xb5b1a7,
+  totanBlue: 0x4b7596,
+  totanRed: 0x9c463a,
+  totanRust: 0x875840,
+  kawaraBlue: 0x305d90,
+  kawaraBrown: 0x6e4434,
+  tileBrownMansion: 0x95674d,
+  sidingBeige: 0xd8ccb4,
+  sidingGrey: 0xa8acac,
+  danchiCream: 0xe8e1ca,
+  giyofuWhite: 0xf2f0e7,
+  giyofuBlue: 0x87abc0,
+  vendingRed: 0xc9352d,
+  shinkansenWhite: 0xf1f2ec,
+  shinkansenBlue: 0x2d5096,
+  moss: 0x6e8444,
+  rakedGravel: 0xd4d0c5,
+  paddyGreen: 0x7eb144,
+  paddyStubble: 0xc9b475,
   // --- fired clay
   brickRed: 0xa9573f,
   brickOrange: 0xc0714a,

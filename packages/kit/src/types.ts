@@ -259,6 +259,12 @@ export interface Site {
     /** Half the width of the channel. */
     half: number;
   };
+  /**
+   * Open water beyond the river: a lake or the sea. A sheet of water at river level (-1.2 m) is
+   * laid over this rectangle, and it shows wherever the relief falls below that level inside it:
+   * the shore is the relief's to draw. The river runs into it without banks; no trees grow in it.
+   */
+  lake?: { x0: number; z0: number; x1: number; z1: number };
   /** Height of the natural ground in metres, before the river channel is cut into it. */
   relief(x: number, z: number): number;
   roads: Road[];

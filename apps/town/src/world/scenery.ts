@@ -68,6 +68,7 @@ export class Scenery {
       if (land.inSquare(x, z, 6)) return true;
       if (land.distToRoad(x, z) < 8) return true;
       if (land.riverDist(x, z) < land.riverHalf + 5) return true;
+      if (land.inLake(x, z, 1)) return true;
       for (const c of site.clearings ?? []) if (Math.hypot(x - c.x, z - c.z) < c.r) return true;
       for (const p of region.plots) {
         const lin = region.lineages.find((l) => l.id === p.lineage);
