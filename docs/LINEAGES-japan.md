@@ -197,7 +197,8 @@ plain is level at y = 0 and all water stands at y = -1.2. Coordinates are metres
 **The ground.** The lake fills the west side (`Site.lake`, its sheet ending at x -230); every plot on the
 water has its back edge on that line, and between the quays the shore wanders a few metres west of it. The
 river runs west along z = 0 to the lake. The highway runs north and south at x = 88 and crosses it at the
-great bridge. The castle's hill stands by the lake at (-170, -232): a level top of 84 x 96 m, 4 m high, with
+great bridge. Its line is straight because many castle towns re-cut their river into a straight channel when
+they were laid out; Hikone did so with the Seri river. The castle's hill stands by the lake at (-170, -232): a level top of 84 x 96 m, 4 m high, with
 slopes 14 m wide; the castle models bring their own terraces and stone walls. Wooded hills rise to the
 north-east and the east, and mountains stand across the lake.
 
@@ -243,6 +244,14 @@ tower (1989) stand on the shore road, and the shopping centre (1996) and the sec
 
 **The land.** The jori paddies are closed by whatever is built on them and are joined into large fields in
 1974; plastic houses follow, and solar panels from 2012.
+
+**The open ground** (`town/yards.ts`). From about 1640 to the 1890s the gaps hold kitchen gardens (chiefly along
+the foot soldiers' lane), drying yards, dyers' racks and timber stacks by the river, cloth bleaching on the
+bank, fire ladders, and rice bales and boats at the harbour. In the 20th century the gardens are taken one by
+one: a rented row (1927 to 1941), a block of stair flats (1973 to 2010) and twelve small detached houses on the
+foot soldiers' lane, two more by the Shinkansen street, and car parks let by the month, allotments, three small
+parks, tennis courts, a coin laundry and a path along the river. The old harbour is a boat yard from 1905 and a
+ramp with moorings from 1968.
 
 **What the twentieth century did.** The Anegawa earthquake of 1909 strikes one farm on the north road. In
 July 1945 a row by the station is cleared for a firebreak and becomes a car park, and the rayon works is hit;

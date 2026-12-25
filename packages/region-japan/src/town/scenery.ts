@@ -4,6 +4,7 @@ import { bicycles, marukoBune, smallBoat } from '../lineages/station/shared';
 import { roads } from './roads';
 import { CASTLE, FOUNDED, HIGHWAY, LAKE_X, MOAT, PYLONS, TOMB, WATER, X, Z, quay, relief, shore } from './plan';
 import { CHANNELS, FILLED, RING } from './water';
+import { parked } from './yards';
 
 /*
  * The things in the landscape that are not plots, water, rails or fields, by age: boats and fish traps
@@ -295,6 +296,16 @@ const pines: SiteProp[] = [
   }),
 ];
 
+/** The kitchen gardens along the foot soldiers' lane: [until, x0, x1, z0, z1]. */
+const GARDENS: [number, number, number, number, number][] = [
+  [1926, -184, -154, -60, -48],
+  [1978, -154, -72, -60, -48],
+  [1978, -48, -14, -60, -48],
+  [1972, -184, -154, -33, -20],
+  [1978, -154, -72, -33, -20],
+  [1978, -48, 12, -33, -20],
+];
+
 /** Trees and bamboo on the open ground of the town: the samurai quarter's gardens, the temples' yards, the river bank. */
 const townTrees: SiteProp[] = [
   prop('garden-quarter', FOUNDED, undefined, (b) => {
@@ -307,16 +318,15 @@ const townTrees: SiteProp[] = [
   prop('bamboo-river', 1000, undefined, (b) => {
     for (let x = -180; x < 270; x += 17) if (![-60, 88, 268].some((c) => Math.abs(x - c) < 16) && (x < 20 || x > 175)) bamboo(b, [x + b.range(-3, 3), 0, 15.5], b.range(5, 7.5), 3);
   }),
-  // the ground between the foot soldiers' lane and the lake is kitchen gardens
-  prop('gardens-foot-lane', FOUNDED, undefined, (b) => {
-    for (const [x0, x1, z0, z1] of [[-184, -72, -60, -48], [-48, -14, -60, -48], [-48, 12, -33, -20], [-184, -72, -33, -20]] as [number, number, number, number][]) {
+  // the ground between the foot soldiers' lane and the lake is kitchen gardens, built over bit by bit from the 1920s
+  ...GARDENS.map(([until, x0, x1, z0, z1], i) =>
+    prop(`gardens-foot-lane-${i + 1}`, FOUNDED, until, (b) => {
       for (let x = x0; x + 9 < x1; x += 10) {
-        const soil = tint(P.soil, 0.05);
-        b.box(8.6, 0.06, z1 - z0, soil, { at: [x + 4.5, 0, (z0 + z1) / 2], jitter: false });
-        for (let k = 0; k < 4; k++) if ((x + k * 3) % 5) b.box(1.2, 0.35, z1 - z0 - 1, [P.leaf, P.paddyGreen, tint(P.leafDark, 0.05)][(k + Math.abs(x)) % 3], { at: [x + 1.5 + k * 2.1, 0.05, (z0 + z1) / 2], jitter: false });
+        b.box(8.6, 0.1, z1 - z0, tint(P.soil, 0.05), { at: [x + 4.5, 0, (z0 + z1) / 2], jitter: false });
+        for (let k = 0; k < 4; k++) if ((x + k * 3) % 5) b.box(1.2, 0.35, z1 - z0 - 1, [P.leaf, P.paddyGreen, tint(P.leafDark, 0.05)][(k + Math.abs(x)) % 3], { at: [x + 1.5 + k * 2.1, 0.09, (z0 + z1) / 2], jitter: false });
       }
-    }
-  }),
+    }),
+  ),
   // when the retainers' houses have gone their ground is let for mulberries and tea, until the girls' school comes
   prop('mulberries-quarter', 1882, 1936, (b) => {
     for (let z = -228; z < -184; z += 4.4) {
@@ -501,16 +511,16 @@ const LOTS: { x: number; z: number; w: number; d: number; since: number; until?:
   { x: 247.5, z: -167, w: 26, d: 21, since: 1997 },
   { x: 347.7, z: -128, w: 52, d: 34, since: 1977, until: 2022 },
 ];
-function parking(b: Builder, style: 'sixties' | 'modern', l: (typeof LOTS)[number]): void {
-  b.box(l.w, 0.05, l.d, P.tarmac, { at: [l.x, 0, l.z], jitter: false });
+function parking(b: Builder, l: (typeof LOTS)[number]): void {
+  b.box(l.w, 0.1, l.d, P.tarmac, { at: [l.x, 0, l.z], jitter: false });
   const n = Math.floor(l.w / 5.4);
   const rows = Math.max(1, Math.floor(l.d / 7.5));
   for (let r = 0; r < rows; r++) {
     const z = l.z - l.d / 2 + (l.d * (r + 0.5)) / rows;
     for (let i = 0; i < n; i++) {
       const x = l.x - l.w / 2 + (l.w * (i + 0.5)) / n;
-      for (const s of [-1, 1]) b.box(4.4, 0.02, 0.12, P.white, { at: [x, 0.05, z + s * 1.35], jitter: false });
-      if ((i * 5 + r * 3 + Math.round(l.x)) % 7 < 3) car(b, style, PAINT[(i + 3 * r) % PAINT.length], [x, 0.05, z], Math.PI / 2);
+      for (const s of [-1, 1]) b.box(4.4, 0.02, 0.12, P.white, { at: [x, 0.1, z + s * 1.35], jitter: false });
+      if ((i * 5 + r * 3 + Math.round(l.x)) % 7 < 3) parked(b, x, z, true, PAINT[(i + 3 * r) % PAINT.length]);
     }
   }
 }
@@ -525,7 +535,7 @@ const wheels: SiteProp[] = [
   prop('cars-sixties-expressway', 1963, 1982, (b) => onTheExpressway(b, 'sixties', 12)),
   prop('cars-modern', 1982, undefined, (b) => [...RIDES, ...LATE_RIDES].forEach((r, i) => ride(b, 'modern', r, i))),
   prop('cars-modern-expressway', 1982, undefined, (b) => onTheExpressway(b, 'modern', 22)),
-  ...LOTS.map((l, i) => prop(`parking-${i + 1}`, l.since, l.until, (b) => parking(b, l.since < 1980 ? 'sixties' : 'modern', l))),
+  ...LOTS.map((l, i) => prop(`parking-${i + 1}`, l.since, l.until, (b) => parking(b, l))),
 ];
 
 const machines: SiteProp[] = [
@@ -551,10 +561,10 @@ const machines: SiteProp[] = [
   // the baseball ground by the river, on the spoil of the last moat to be filled, and trees along both banks
   prop('ball-ground', 1956, undefined, (b) => {
     const [x, z] = [234, -39];
-    b.box(52, 0.05, 44, mix(P.earth, P.gravel, 0.35), { at: [x, 0, z], jitter: false });
-    b.box(50, 0.03, 20, mix(P.grass, P.paddyGreen, 0.3), { at: [x, 0.05, z - 11], jitter: false });
-    b.box(9, 0.03, 9, tint(P.grass, 0.03), { at: [x, 0.05, z + 9], rotY: Math.PI / 4, jitter: false });
-    for (const [dx, dz] of [[0, 15.5], [6.4, 9], [0, 2.6], [-6.4, 9]]) b.box(0.5, 0.05, 0.5, P.white, { at: [x + dx, 0.05, z + dz], jitter: false });
+    b.box(52, 0.1, 44, mix(P.earth, P.gravel, 0.35), { at: [x, 0, z], jitter: false });
+    b.box(50, 0.04, 20, mix(P.grass, P.paddyGreen, 0.3), { at: [x, 0.1, z - 11], jitter: false });
+    b.box(9, 0.04, 9, tint(P.grass, 0.03), { at: [x, 0.1, z + 9], rotY: Math.PI / 4, jitter: false });
+    for (const [dx, dz] of [[0, 15.5], [6.4, 9], [0, 2.6], [-6.4, 9]]) b.box(0.5, 0.05, 0.5, P.white, { at: [x + dx, 0.11, z + dz], jitter: false });
     for (let k = -2; k <= 2; k++) b.cyl(0.08, 5, P.steel, { at: [x + k * 3, 0, z + 20 - Math.abs(k)], segs: 4, jitter: false });
     for (const y of [1.2, 2.6, 4.0, 5.0]) b.box(12, 0.05, 0.05, P.steel, { at: [x, y, z + 19.4], jitter: false });
     for (const s of [-1, 1]) b.box(7, 2.3, 2, P.concrete, { at: [x + s * 14, 0, z + 17], jitter: false }).box(7.6, 0.2, 2.8, P.totanBlue, { at: [x + s * 14, 2.3, z + 17], jitter: false });

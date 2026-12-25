@@ -25,7 +25,8 @@ import { CASTLE, E, FOUNDED, GATE, N, S, TOMB, W, X } from './town/plan';
  * 1889 passes 180 m east of the main street, with a station quarter on the filled moat; mills go up
  * beyond the tracks (1896, 1927), then the danchi, the schools of the 1960s and the estates; the
  * Shinkansen (1964) and the expressway run further east still; hotels stand on the shore south of the
- * river; the shopping centre and the second factory stand by the bypass of 1975.
+ * river; the shopping centre and the second factory stand by the bypass of 1975. Small houses take the
+ * gardens along the foot soldiers' lane from 1979 (the last plots in the list).
  *
  * Time: the wars of 1573 strike three houses and the market of the old settlement; the Anegawa
  * earthquake of 1909 strikes a farm on the north road; in July 1945 a row of houses by the station is
@@ -121,7 +122,7 @@ const oldHouses: Plot[] = [
 
 const houses: Plot[] = [
   // the harbour street, north and south sides
-  ...row('harbour-n', 'x', -135, -130.8, S, ['l', 't', 't', 'T', 'l', 't1978', 't1978', 'T', 'l', 't', 'T'], true),
+  ...row('harbour-n', 'x', -135, -130.8, S, ['l', 't', 't', 'T', 'l', 't1978', 't1978', 'T', 'l', 't', 'T'], true).map((p, i) => (i === 0 ? { ...p, hero: true } : p)),
   ...row('harbour-ne', 'x', -45, -130.8, S, ['t1931', 't1931', 't1931'], true),
   ...row('harbour-s', 'x', -152, -91.2, N, ['T', 't', 'l', 't1984', 't1984', 'l', 'T', 't', 't', 'l', 'T'], true),
   ...row('harbour-se', 'x', 27, -91.2, N, ['t', 'l', 'T', 't', 'T'], true),
@@ -286,4 +287,10 @@ export const plots: Plot[] = [
   // ------------------------------------------------ houses
   ...oldHouses,
   ...houses,
+
+  // ------------------------------------------------ the foot soldiers' lane fills up in the 20th century, and the street by the Shinkansen
+  // (at the end, so that the plots above keep their seeds)
+  plot('nagaya', 'lane-row', -171, -54, S, { since: 1927, lag: 0.15, keep: 'rented-row' }),
+  plot('nagaya', 'lane-flats', -171, -29, N, { since: 1973, lag: 0.1, skip: ['station-tower'] }),
+  ...estate([[-123, -52.6, S], [-110, -52.6, S], [-97, -52.6, S], [-84, -52.6, S], [-40, -52.6, S], [-27, -52.6, S], [-93, -29.4, N], [-80, -29.4, N], [-14, -29.4, N], [-1, -29.4, N], [177, -52.6, S], [125, -29.4, N], [488.8, -83, W], [488.8, -70, W]], 1979).map((p, i) => ({ ...p, lag: [0.04, 0.16, 0.08, 0.3, 0.12, 0.05, 0.22, 0.1, 0.06, 0.4, 0.05, 0.18, 0.09, 0.26][i] })),
 ];

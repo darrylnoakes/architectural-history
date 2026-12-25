@@ -24,6 +24,7 @@ import { railClearings, railProps } from './town/railway';
 import { roads } from './town/roads';
 import { sceneryClearings, sceneryProps } from './town/scenery';
 import { waterProps } from './town/water';
+import { yardProps } from './town/yards';
 
 /*
  * The ground the town stands on: the plain of eastern Omi, on the shore of Lake Biwa. World axes:
@@ -38,7 +39,8 @@ import { waterProps } from './town/water';
  *
  * The frame and the relief are in town/plan.ts, the streets in roads.ts, the moats and their bridges
  * in water.ts, the finely drawn ground in ground.ts, the paddies in fields.ts, the lines and viaducts
- * in railway.ts and the rest of each age's scenery in scenery.ts. The plan of the plots is plots.ts.
+ * in railway.ts the gardens, car parks and yards between the plots in yards.ts, and the rest of
+ * each age's scenery in scenery.ts. The plan of the plots is plots.ts.
  */
 const LINEAGES = [bank, bridge, castle, farm, gate, home, inn, market, nagaya, office, residence, school, shrine, station, temple, theatre, works];
 
@@ -60,6 +62,7 @@ export const site: Site = {
   ],
   clearings: [...fieldClearings, ...railClearings, ...sceneryClearings],
   // (each prop's random choices follow from its place in this list: add new ones at the end of their file's list)
-  props: [...waterProps, ...railProps, ...sceneryProps, ...fieldProps(builtGround(plots, LINEAGES, 2025, roads))],
-  view: { target: [-20, 0, -170], distance: 330, azimuth: 0.5, polar: 1.05 },
+  props: [...waterProps, ...railProps, ...sceneryProps, ...fieldProps(builtGround(plots, LINEAGES, 2025, roads)), ...yardProps],
+  // (the castle, the lake and the town; and in the first centuries the houses and fields south of the river)
+  view: { target: [-20, 0, -80], distance: 390, azimuth: 0.45, polar: 1.02 },
 };

@@ -90,10 +90,13 @@ export function builtGround(plots: Plot[], lineages: Lineage[], regionEnd: numbe
   take(1882, 1903, -232, -196, -760, -340); // the lake line
   take(1889, Infinity, 234, 316, -345, -14); // the station quarter
   take(1889, Infinity, 287, 304, -760, 760); // the railway
+  take(1660, Infinity, 234, 266, -38, -14); // the dyers' ground by the river
+  take(1915, Infinity, 366, 474, -50, -14); // the school's sports ground
   take(1895, Infinity, 316, 380, -128, -14); // the first mill
   take(1962, Infinity, SHINKANSEN - 9, SHINKANSEN + 9, -760, 760);
   take(1962, Infinity, EXPRESSWAY - 15, EXPRESSWAY + 15, -760, 760);
-  take(1978, Infinity, 316, 560, -345, -14); // the estates
+  take(1978, Infinity, 316, 480, -345, -14); // the estates
+  take(1978, Infinity, 478, 534, -250, -14); // the ground by the Shinkansen station
   take(1978, Infinity, 125, 200, 75, 125);
   take(1988, Infinity, -260, -170, 14, 325); // the shore of the hotels
   take(-Infinity, Infinity, 162, 402, -512, -404); // the shrine's grove
