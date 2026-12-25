@@ -36,7 +36,7 @@ function rails(b: Builder, path: (x: number) => number, xs: readonly number[]): 
       quad(rail, [a, y, za + r + s * 0.05], [c, y, zc + r + s * 0.05], [c, RAIL, zc + r + s * 0.05], [a, RAIL, za + r + s * 0.05]);
     }
   }
-  for (let x = xs[0] + 0.7; x < xs[xs.length - 1]; x += 1.5) {
+  for (let x = xs[0] + 0.7; x < xs[xs.length - 1]; x += 2) {
     const z = path(x);
     quad(tie, [x - 0.15, y + 0.1, z - 1.2], [x - 0.15, y + 0.1, z + 1.2], [x + 0.15, y + 0.1, z + 1.2], [x + 0.15, y + 0.1, z - 1.2]);
   }
@@ -60,7 +60,7 @@ export const shinkansenStation: BuildingDef = {
   influences: ['shinkansen', 'railway'],
   lookFor: [
     { label: 'Series 0 train', note: 'The round nose, shaped with the help of aircraft engineers, hides a coupler behind its cap. Every car had motors, so no heavy locomotive pounded the track.', at: [-37.6, 9.6, CZ + LOOP] },
-    { label: 'Passing tracks', note: 'Expresses run straight through the middle without slowing. Fences on the platforms and the width of the loops keep people away from the wind they make.', at: [30, 8.2, CZ] },
+    { label: 'Passing tracks', note: 'Expresses run straight through the middle without slowing. The loops set the platforms well back from them, out of the wind they make.', at: [30, 8.2, CZ] },
     { label: 'Viaduct', note: 'A frame of concrete columns and beams poured in place, the same bay repeated for kilometres. Roads and paddy water pass below, so nothing crosses the rails.', at: [-52, 5.6, CZ + 8.8] },
     { label: 'Overhead wires', note: 'Alternating current at 25,000 volts, far more than the 1,500 of the old line, feeds the trains through wires hung from steel frames.', at: [50, 14.9, CZ] },
     { label: 'Station hall', note: 'A wall of glass, a row of ticket windows and stairs to the platforms: cheap, quick to build and much the same at every small station.', at: [-6, 4.6, 12.2] },
@@ -84,7 +84,7 @@ export const shinkansenStation: BuildingDef = {
       const w = x1 - x0, d = z1 - z0, xc = (x0 + x1) / 2, zc = (z0 + z1) / 2;
       bed.push([xc, 0, zc, w - 0.8, 0.1, d - 0.8]);
       bund.push([xc, 0, z0 + 0.25, w, 0.32, 0.5], [xc, 0, z1 - 0.25, w, 0.32, 0.5], [x0 + 0.25, 0, zc, 0.5, 0.32, d], [x1 - 0.25, 0, zc, 0.5, 0.32, d]);
-      for (let z = z0 + 1.0; z < z1 - 0.7; z += 0.95) rows.push([xc, 0.1, z, w - 1.6, 0.38, 0.5]);
+      for (let z = z0 + 1.0; z < z1 - 0.7; z += 1.3) rows.push([xc, 0.1, z, w - 1.6, 0.38, 0.8]);
     }
     boxes(b, bed, mix(P.paddyWater, P.earth, 0.25));
     boxes(b, bund, mix(P.leaf, P.earth, 0.45));
@@ -100,7 +100,7 @@ export const shinkansenStation: BuildingDef = {
     for (let i = 0; i <= 12; i++) {
       const x = -57 + i * 9.5, h = half(x);
       const n = h > 10 ? 4 : h > 7 ? 3 : 2;
-      for (let k = 0; k < n; k++) col.push([x, 0, CZ + (n === 1 ? 0 : -1 + (2 * k) / (n - 1)) * (h - 1.6), 0.9, DECK - 1.2, 0.9]);
+      for (let k = 0; k < n; k++) col.push([x, 0, CZ + (-1 + (2 * k) / (n - 1)) * (h - 1.6), 0.9, DECK - 1.2, 0.9]);
       col.push([x, DECK - 1.5, CZ, 0.85, 1.1, h * 2 - 2.0]);
     }
     for (const s of [-1, 1]) col.push([0, DECK - 1.2, CZ + s * 4.0, X * 2, 0.8, 0.6]);
@@ -158,7 +158,7 @@ export const shinkansenStation: BuildingDef = {
       }
       for (const x of [-32, 32]) platformSign(b, x, PLAT, CZ + s * 11.4, { w: 3.0, board: P.white, band: P.shinkansenBlue, post: steel });
     }
-    // fences between the loops and the through tracks do not exist here: only a low walkway
+    // a low cable trough between the two through tracks
     b.box(X * 2, 0.35, 0.8, con, { at: [0, DECK, CZ], jitter: false });
 
     // ---- steel frames and wires

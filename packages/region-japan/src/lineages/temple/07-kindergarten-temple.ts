@@ -11,9 +11,10 @@ function sashes(b: Builder, x0: number, x1: number, y: number, h: number, n: num
   const F = new Tri();
   const w = (x1 - x0) / n;
   slab(b, (x0 + x1) / 2, y - 0.06, x1 - x0 + 0.12, h + 0.12, 0.05, P.aluminium);
-  for (let i = 0; i < n; i++) {
-    b.panel(w - 0.08, h, P.windowDark, { at: [x0 + (i + 0.5) * w, y, 0.03], facing: '+z', depth: 0.05 });
-    F.quad([x0 + (i + 0.5) * w - 0.03, y, 0.09], [x0 + (i + 0.5) * w + 0.03, y, 0.09], [x0 + (i + 0.5) * w + 0.03, y + h, 0.09], [x0 + (i + 0.5) * w - 0.03, y + h, 0.09]);
+  b.panel(x1 - x0 - 0.06, h, P.windowDark, { at: [(x0 + x1) / 2, y, 0.03], facing: '+z', depth: 0.05 });
+  for (let i = 0; i < 2 * n - 1; i++) {
+    const k = i % 2 ? 0.04 : 0.02;
+    F.quad([x0 + ((i + 1) * w) / 2 - k, y, 0.09], [x0 + ((i + 1) * w) / 2 + k, y, 0.09], [x0 + ((i + 1) * w) / 2 + k, y + h, 0.09], [x0 + ((i + 1) * w) / 2 - k, y + h, 0.09]);
   }
   F.put(b, P.aluminium);
 }

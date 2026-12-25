@@ -32,7 +32,7 @@ export const raisedShrine: BuildingDef = {
     const old = mix(P.hinoki, P.hinokiAged, 0.6);
 
     // ---- pebbled ground: the path, the two plots
-    gravel(b, 0, 13.5, 2.6, 33, P.gravel);
+    gravel(b, 0, 13.4, 2.6, 32.8, P.gravel);
     gravel(b, HX / 2, -2.2, HX + 2.6, 2.6, P.gravel, 0.045);
     gravel(b, HX, -3.7, 2.6, 3.4, P.gravel, 0.05);
     gravel(b, HX, HZ, 12.4, 12.4, P.gravel, 0.05);

@@ -9,11 +9,11 @@ import { FRONT, MARKS, bicycle, lantern, shopMark, strokes, well } from './share
 
 const KEN = 1.97;
 const ZF = FRONT;
-const X0 = -12.62; // the left wall of the shop
+const X0 = -12.54; // the left wall of the shop
 const N = 8;
 const W = N * KEN; // 15.76
 const XC = X0 + W / 2;
-const X1 = X0 + W; // 3.14
+const X1 = X0 + W; // 3.22
 const D = 10.4;
 const ZB = ZF - D;
 const H1 = 2.75;
@@ -166,7 +166,7 @@ export const plasteredShop: BuildingDef = {
     // ---- the garden wall to the street, boarded below, and the pine that looks over it
     const gw = 12.75 - (X1 + 0.15);
     b.plasterWall(gw, 2.15, { at: [X1 + 0.15 + gw / 2, 0, ZF - 0.05], t: 0.3, footing: 0.3, boards: P.yakisugi, boardsTo: 0.6 });
-    pine(b, 5.6, [6.6, 0, 8.9], { seed: pineSeed, rotY: -0.5, lean: 0.32 });
+    pine(b, 6.0, [6.6, 0, 7.4], { seed: pineSeed, rotY: -0.5, lean: 0.32 });
     b.box(8.2, 0.05, 9.4, P.moss, { at: [8.1, 0.01, 6.0], jitter: false });
     for (const [x, z] of [[4.8, 2.4], [5.7, 3.3], [6.7, 4.0], [7.9, 4.3], [9.1, 4.0]] as const) b.cyl(0.36, 0.09, P.ishigaki, { at: [x, 0.03, z], segs: 7 });
     stoneLantern(b, 'yukimi', [10.4, 0.05, 6.4], { lit: true });

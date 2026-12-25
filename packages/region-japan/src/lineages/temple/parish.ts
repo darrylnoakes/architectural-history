@@ -276,7 +276,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     }
     R.put(b, wood, q);
     b.bracketBand(w2, d2, wood, { at: [0, y2 + h2, 0], size: 0.32, tiers: 1, spacing: 1.6, ...q });
-    b.curvedRoof(w2, d2, 2.5, tileOld, { at: [0, y2 + h2 + 0.55, 0], ridge: 'x', overhang: 1.75, drop: 0.5, gableAt: 0.3, verge: 0.65, ...small, upturn: 0.16, ridgeForm: 'noshi', ridgeH: 0.5, soffit: wood, barge: wood, gableGrid: wood, wall: white, ...q });
+    b.curvedRoof(w2, d2, 2.5, tileOld, { at: [0, y2 + h2 + 0.55, 0], ridge: 'x', overhang: 1.75, drop: 0.5, gableAt: 0.3, verge: 0.65, ...small, upturn: 0.16, ridgeForm: 'noshi', ridgeH: 0.5, soffit: wood, barge: wood, wall: white, ...q });
   });
   b.sym((s) => b.collider(3.4, 4.6, { at: [s * 3.2, 0, GATE_Z] }));
 

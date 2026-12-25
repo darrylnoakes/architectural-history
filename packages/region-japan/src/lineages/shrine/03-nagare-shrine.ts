@@ -29,7 +29,7 @@ export const nagareShrine: BuildingDef = {
     holyGround(b);
     const wood = b.pick([P.hinokiAged, mix(P.hinokiAged, P.hinoki, 0.35)]);
 
-    gravel(b, 0, 14.5, 3.0, 31, P.gravel);
+    gravel(b, 0, 14.4, 3.0, 30.8, P.gravel);
     gravel(b, 0, -7, 11.5, 17, mix(P.rakedGravel, P.gravel, 0.55), 0.05);
     gravel(b, 11.1, -12.4, 7.2, 7, mix(P.rakedGravel, P.gravel, 0.75), 0.045);
 

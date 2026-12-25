@@ -24,7 +24,7 @@ export const voriesHouse: BuildingDef = {
   revisions: [
     { year: 2000, note: 'By about 2000 a trust looks after the house and opens it to visitors. There is a notice at the gate and a ramp with a rail to the front door.' },
   ],
-  modelledOn: 'Generic, after the houses of W. M. Vories and Company at Omihachiman, from the group at Ikeda-cho (from 1913) to the Vories Memorial House (1931), which itself is clad in boards, not stucco.',
+  modelledOn: 'Generic, after the houses of W. M. Vories and Company at Omihachiman, from the Western-style houses of the Ikeda-cho group (1910s and 1920s) to the Vories Memorial House (1931), which itself is clad in boards, not stucco.',
   influences: ['vories'],
   build(b) {
     const wall = P.cream, trim = P.white, roof = mix(P.brickRed, P.sugiBoard, 0.35);

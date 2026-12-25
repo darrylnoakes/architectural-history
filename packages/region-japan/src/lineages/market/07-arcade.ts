@@ -243,7 +243,7 @@ export const arcade: BuildingDef = {
         shutter(b, x, cw, i === 1 ? P.voletBleu : P.sidingGrey, i === 1 ? 1 : 0);
       } else {
         if (now !== 'cafe' && now !== 'store') {
-          b.box(cw, 2.6, 0.05, tint(P.cream, -0.06), { at: [x, 0.14, ZF - 1.64], ...j });
+          b.box(cw, 2.6, 0.05, tint(P.cream, -0.06), { at: [x, 0.14, ZF - 1.64], ...j, glow: true });
           for (const k of [-1, 1]) b.box(1.3, 0.05, 0.12, TUBE, { at: [x + k * 1.05, 2.72, ZF - 0.9], ...j, glow: true });
         }
         trade(b, now, x, w, c);
@@ -254,8 +254,8 @@ export const arcade: BuildingDef = {
       const ink = board === P.white || c === P.doorYellow ? P.doorBlue : P.white;
       b.box(w - 0.5, 0.72, 0.14, board, { at: [x, 3.02, ZF + 0.14], ...j, glow: closed ? false : true });
       if (store) {
-        b.box(w - 0.5, 0.17, 0.03, P.cladGreen, { at: [x, 3.1, ZF + 0.22], ...j, glow: true });
-        b.box(w - 0.5, 0.17, 0.03, P.brickOrange, { at: [x, 3.5, ZF + 0.22], ...j, glow: true });
+        b.box(w - 0.5, 0.17, 0.03, P.cladBlue, { at: [x, 3.1, ZF + 0.22], ...j, glow: true });
+        b.box(w - 0.5, 0.17, 0.03, P.doorYellow, { at: [x, 3.5, ZF + 0.22], ...j, glow: true });
       } else {
         shopMark(b, mark, 0.46, ink, { at: [x - w / 2 + 0.75, 3.38, ZF + 0.22] });
         strokes(b, w - 2.2, 0.5, ink, seed + i, { at: [x + 0.4, 3.13, ZF + 0.22], n: Math.round(w - 1.5) });
