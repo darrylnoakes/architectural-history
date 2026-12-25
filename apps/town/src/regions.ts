@@ -4,6 +4,7 @@ import italy from '@ah/italy';
 import usa from '@ah/usa';
 import china from '@ah/china';
 import japan from '@ah/japan';
+import india from '@ah/india';
 import { TimeScale, formatYear } from '@ah/engine';
 import type { Region } from '@ah/kit';
 
@@ -31,7 +32,7 @@ function hasTown(region: Region | undefined): region is Region {
  * Regions whose content is built and loaded. A region joins the list when its town plan is laid out;
  * until then its buildings can be worked on in the gallery without showing here.
  */
-export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china, japan].filter(hasTown).map((r) => [r.id, r]));
+export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china, japan, india].filter(hasTown).map((r) => [r.id, r]));
 
 const scales = new Map<string, TimeScale>();
 /** The timeline of a region: its eras laid out on a 0..1 bar. */
@@ -82,15 +83,7 @@ export const REGION_LIST: RegionInfo[] = [
   },
   built(china, 'Houses on piles and rammed-earth walls, the timber hall and the courtyard, roofs and brackets dynasty by dynasty, pagodas, gardens and stone bridges, the Taiping war, treaty-port Shanghai, the work unit, white tile and the tower city.'),
   built(japan, 'Pit houses and raised granaries, a keyhole tomb, shrines and temples in timber, bark and tile, the castle and its planned town, machiya and storehouses, Meiji westernising, danchi and the Shinkansen, and the shuttered arcade.'),
-  {
-    id: 'india',
-    name: 'India',
-    subtitle: 'A city on a sacred river',
-    span: '500 BC to today',
-    location: [25.3, 82.9],
-    status: 'planned',
-    blurb: 'Stupas and rock-cut halls, the temple tower, Sultanate and Mughal domes, the haveli, colonial bungalows and Chandigarh.',
-  },
+  built(india, 'Round huts and mud ramparts, stupas and the first Buddhas, the temple tower, Sultanate arches and Mughal domes, a caravanserai, ghats and carved havelis, the bungalow and the railway, refugee colonies, a refinery and marble temples on the highway.'),
   {
     id: 'egypt',
     name: 'Egypt',
