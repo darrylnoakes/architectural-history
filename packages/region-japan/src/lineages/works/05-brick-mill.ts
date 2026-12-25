@@ -108,7 +108,8 @@ export const brickMill: BuildingDef = {
     for (let i = 1; i < S.n; i++) {
       const x = S.x0 + i * S.tooth;
       b.box(0.4, 0.3, D - 0.8, P.oakDark, { at: [x, S.h - 0.3, ZC] });
-      for (const z of linspace(4, S.z0 + 4, S.z1 - 4)) b.cyl(0.1, S.h - 0.3, P.castIron, { at: [x, 0, z], segs: 6 });
+      // under the closed teeth no one can see them
+      if (i >= S.n - 3) for (const z of linspace(4, S.z0 + 4, S.z1 - 4)) b.cyl(0.1, S.h - 0.3, P.castIron, { at: [x, 0, z], segs: 6 });
     }
     // the ring frames under the three teeth on the right (or, in the craft hall, benches and looms)
     for (let i = S.n - 3; i < S.n; i++) {
@@ -173,8 +174,10 @@ export const brickMill: BuildingDef = {
     b.box(dw + 0.12, 0.3, dz1 - dz0 + 0.12, P.ishigaki, { at: [dx, 0, dzc] });
     b.curvedRoof(dw, dz1 - dz0, 2.3, tile, { at: [dx, dh, dzc], form: 'xieshan', ridge: 'z', overhang: 0.75, sag: 0.12, upturn: 0, gableAt: 0.3, verge: 0.5, thick: 0.13, ridgeEnds: 'oni', ridgeH: 0.32, ridgeW: 0.26, ridgeColor: P.ibushiTileOld, wall: P.shikkuiAged, segs: 2 });
     for (const q of [1, -1]) for (const y of [0.85, 3.5]) for (const z of linspace(7, dz0 + 2, dz1 - 2)) {
-      if (q < 0) b.panel(2.0, 1.3, P.windowDark, { at: [dx - dw / 2, y, z], facing: '-x' });
-      else b.window(2.0, 1.3, { at: [dx + (q * dw) / 2, y, z], facing: q > 0 ? '+x' : '-x', frame: P.hinokiAged, bars: [2, 1], border: 0.08 });
+      const wall = { at: [dx + (q * dw) / 2, y, z] as [number, number, number], facing: (q > 0 ? '+x' : '-x') as Facing };
+      if (q > 0) b.panel(2.2, 1.5, P.hinokiAged, { ...wall, at: [wall.at[0], y - 0.1, z], depth: 0.05 });
+      b.panel(2.0, 1.3, P.windowDark, { ...wall, depth: 0.08 });
+      if (q > 0) b.panel(0.08, 1.3, P.hinokiAged, { ...wall, depth: 0.11 });
     }
     b.panel(1.7, 2.1, P.oakDark, { at: [dx + 1.6, 0.1, dz1], facing: '+z' });
     b.beam([dx + 1.6, 2.35, dz1 + 1.3], [dx + 1.6, 2.75, dz1], 3.0, 0.1, tile);
@@ -189,7 +192,7 @@ export const brickMill: BuildingDef = {
     b.sym((q) => b.sym((r) => b.box(0.25, 3.9, 0.25, P.giyofuBlue, { at: [ox + q * 5.42, 0, oz + r * 3.12] })));
     b.hip(11, 6.4, 2.0, tile, { at: [ox, 3.9, oz], overhang: 0.6 });
     for (const x of [-4, -2, 2, 4]) b.window(1.0, 1.9, { at: [ox + x, 1.1, oz + 3.2], facing: '+z', frame: P.giyofuBlue, bars: [2, 3] });
-    for (const x of [-3.6, 0, 3.6]) b.window(1.0, 1.9, { at: [ox + x, 1.1, oz - 3.2], facing: '-z', frame: P.giyofuBlue, bars: [2, 1] });
+    for (const x of [-3.6, 0, 3.6]) b.panel(1.0, 1.9, P.windowDark, { at: [ox + x, 1.1, oz - 3.2], facing: '-z' });
     b.window(1.0, 1.9, { at: [ox + 5.5, 1.1, oz], facing: '+x', frame: P.giyofuBlue, bars: [2, 3] });
     b.panel(1.4, 2.4, P.doorGreen, { at: [ox, 0.35, oz + 3.2], facing: '+z' });
     b.gable(2.8, 1.7, 0.8, tile, { at: [ox, 3.0, oz + 4.0], ridge: 'z', overhang: 0.15, thick: 0.1, wall: P.giyofuWhite });
@@ -220,7 +223,7 @@ export const brickMill: BuildingDef = {
       if (b.cutaway && i >= S.n - 3) continue;
       const x = S.x0 + i * S.tooth;
       if (i > 0) b.box(0.1, S.t, D - 0.4, P.glass, { at: [x + 0.1, S.h, ZC], mat: 'glass' });
-      for (const z of linspace(7, S.z0 + 0.4, S.z1 - 0.4)) b.box(0.08, S.t, 0.1, P.white, { at: [x + 0.04, S.h, z], jitter: false });
+      for (const z of linspace(5, S.z0 + 0.4, S.z1 - 0.4)) b.box(0.08, S.t, 0.1, P.white, { at: [x + 0.04, S.h, z], jitter: false });
       b.box(0.3, 0.12, D, P.zinc, { at: [x + 0.15, S.h + S.t - 0.02, ZC], jitter: false });
       b.extrude([[x - 0.12, S.h + S.t], [x + S.tooth, S.h - 0.02], [x + S.tooth, S.h + 0.16], [x + 0.1, S.h + S.t + 0.2], [x - 0.12, S.h + S.t + 0.2]], D + 0.5, tile, { at: [0, 0, ZC] });
     }

@@ -160,11 +160,11 @@ export const plasteredShop: BuildingDef = {
     b.gable(1.3, 1.2, 0.35, P.ibushiTile, { at: [-11.4, 2.0, -7.4], overhang: 0.2, thick: 0.1 });
     for (let r = 0; r < 3; r++) b.box(2.6, 0.28, 0.5, tint(P.bark, r * 0.03), { at: [-7.6, 0.03 + r * 0.28, -11.8] });
     b.plasterWall(25.2, 1.8, { at: [0, 0, -12.45], t: 0.3, footing: 0.25, color: P.shikkuiAged });
-    b.plasterWall(22.4, 1.8, { at: [12.6, 0, -0.9], facing: '+x', t: 0.3, footing: 0.25, color: P.shikkuiAged });
-    b.plasterWall(7.2, 1.8, { at: [-12.6, 0, -8.8], facing: '-x', t: 0.3, footing: 0.25, color: P.shikkuiAged });
+    b.plasterWall(22.4, 1.8, { at: [12.52, 0, -0.9], facing: '+x', t: 0.3, footing: 0.25, color: P.shikkuiAged });
+    b.plasterWall(7.2, 1.8, { at: [-12.52, 0, -8.8], facing: '-x', t: 0.3, footing: 0.25, color: P.shikkuiAged });
 
     // ---- the garden wall to the street, boarded below, and the pine that looks over it
-    const gw = 12.75 - (X1 + 0.15);
+    const gw = 12.67 - (X1 + 0.15);
     b.plasterWall(gw, 2.15, { at: [X1 + 0.15 + gw / 2, 0, ZF - 0.05], t: 0.3, footing: 0.3, boards: P.yakisugi, boardsTo: 0.6 });
     pine(b, 6.0, [6.6, 0, 7.4], { seed: pineSeed, rotY: -0.5, lean: 0.32 });
     b.box(8.2, 0.05, 9.4, P.moss, { at: [8.1, 0.01, 6.0], jitter: false });
@@ -213,10 +213,10 @@ export const plasteredShop: BuildingDef = {
     }
     if (b.since(1926) && !b.since(1999)) {
       // the electric age: a pole with a lamp, a glass globe at the door, enamelled signs, a bicycle
-      utilityPole(b, 'timber', [3.9, 0, 12.55], Math.PI / 2, { h: 8, lamp: false });
-      b.beam([3.9, 4.6, 12.55], [3.2, 4.9, 12.75], 0.05, 0.05, P.castIron, j);
-      b.cone(0.26, 0.14, P.castIron, { at: [3.2, 4.72, 12.75], segs: 7, ...j });
-      b.sphere(0.13, P.windowLit, { at: [3.2, 4.68, 12.75], segs: 6, ...j });
+      utilityPole(b, 'timber', [3.9, 0, 12.2], Math.PI / 2, { h: 8, lamp: false });
+      b.beam([3.9, 4.6, 12.2], [3.2, 4.9, 12.5], 0.05, 0.05, P.castIron, j);
+      b.cone(0.26, 0.14, P.castIron, { at: [3.2, 4.72, 12.5], segs: 7, ...j });
+      b.sphere(0.13, P.windowLit, { at: [3.2, 4.68, 12.5], segs: 6, ...j });
       b.light([3.2, 0, 12.7], 6, 0xffd9a0);
       b.box(0.05, 0.05, 0.9, P.castIron, { at: [X0 + 5 * KEN, H1 - 0.2, ZF + 0.6], ...j });
       b.sphere(0.2, P.windowLit, { at: [X0 + 5 * KEN, H1 - 0.45, ZF + 0.95], segs: 7, ...j });

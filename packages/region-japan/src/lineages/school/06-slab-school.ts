@@ -37,7 +37,7 @@ export const slabSchool: BuildingDef = {
   ],
   revisions: [
     { year: 2002, note: 'Steel frames with crossed braces have been bolted to the front. The Kobe earthquake of January 1995 showed how concrete buildings designed before the code of 1981 could fail, and schools were strengthened one after another.' },
-    { year: 2016, note: 'There are fewer than half as many children as in 1980, and half the rooms are empty. The left end of the ground floor is now a day centre for old people, with its own door, porch and garden.' },
+    { year: 2016, note: 'The school has about half as many children as it had in 1980, and half its rooms are empty. The left end of the ground floor is now a day centre for old people, with its own door, porch and garden.' },
   ],
   build(b) {
     const wall = P.danchiCream;

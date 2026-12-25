@@ -27,7 +27,7 @@ export const lakeStation: BuildingDef = {
   date: '1882',
   summary:
     'The railway reached the lake in 1882, before there was money to carry it on along the shore, so for seven years the lake was part of the line: passengers left the train here, walked across to the pier and went on to Otsu by steamer. ' +
-    'The station was put up by the government railway, whose engineers were British or trained by them. Its walls are of lime concrete half a metre thick, cheaper than brick, which is kept for the edges of the doors and windows; granite blocks strengthen the corners. ' +
+    'The station was put up by the government railway, whose engineers were British or trained by them. Its walls are of lime concrete half a metre thick, with brick kept for the edges of the doors and windows; granite blocks strengthen the corners. ' +
     'With its glass windows, chimneys and fireplaces it was the most foreign thing in the town. When the line along the shore opened on 1 July 1889 the trains no longer needed the boats, but the building was solid enough to be useful, and so it is still here.',
   materials: ['lime concrete on a timber frame', 'granite quoins', 'brick surrounds', 'grey pantiles', 'glass', 'timber landing stage'],
   modelledOn:
@@ -42,7 +42,7 @@ export const lakeStation: BuildingDef = {
   ],
   revisions: [
     { year: 1903, note: 'In 1903 a new station opened a little inland and the trains left this one. It became a warehouse: some of the windows were shuttered, the train and the travellers have gone, and a line of goods stands on the platform.' },
-    { year: 1983, note: 'In 1983 it was opened to the public as a museum of the railway, repaired and repainted, with an old steam engine on a length of track outside. It had been one of the first group of railway monuments, named in 1958.' },
+    { year: 1983, note: 'In 1983 it was opened to the public as a museum of the railway. It had already been named a railway monument in 1958. The small tank engine on the track here stands in for the museum’s collection.' },
   ],
   build(b) {
     const store = b.since(1903) && !b.since(1983);
