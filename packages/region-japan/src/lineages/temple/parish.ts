@@ -45,7 +45,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     const { W, D, floor: f, H } = HALL;
     const xs = bays([2.6, 2.8, 2.9, 3.0, 2.9, 2.8, 2.6]), zs = bays([2.75, 2.75, 2.75, 2.75, 2.75, 2.75]);
     b.box(W + 3.8, 0.24, D + 3.8, stone);
-    b.veranda(W, D, 1.65, wood, { only: ['+z', '+x', '-x'], h: f - 0.05, spacing: 2.7, stones: null });
+    b.veranda(W, D, 1.65, wood, { only: ['+z', '+x', '-x'], h: f - 0.05, spacing: 3.3, stones: null });
     b.box(W - 0.2, f - 0.15, D - 0.2, tint(P.sugiBoard, -0.2), { at: [0, 0.1, 0] });
     b.box(W, H, D, white, { at: [0, f, 0] });
     posts(b, ringPts(xs, zs), 0.19, f, H, wood, 5);
@@ -54,7 +54,7 @@ export function parish(b: Builder, o: ParishOpts): void {
       for (let i = 0; i < 7; i++) {
         const c = (xs[i] + xs[i + 1]) / 2, w = xs[i + 1] - xs[i] - 0.4;
         if (i >= 2 && i <= 4) panelDoors(b, c, f + 0.22, w, 2.2, wood);
-        else for (const s of [-1, 1]) shoji(b, c + (s * w) / 4, f + 0.22, w / 2, 2.2, wood, s > 0 ? 0.09 : 0.05);
+        else for (const s of [-1, 1]) shoji(b, c + (s * w) / 4, f + 0.22, w / 2, 2.2, wood, s > 0 ? 0.09 : 0.05, 0.3, [3, 3]);
       }
     });
     for (const s of ['+x', '-x'] as const) {
@@ -101,7 +101,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     b.box(w, 0.35, d, stone);
     b.box(w, h - 0.35, d, white, { at: [0, 0.35, 0] });
     b.box(w + 0.08, 1.2, d + 0.08, tint(P.sugiBoard, -0.05), { at: [0, 0.3, 0] });
-    posts(b, ringPts([-4.6, -2.3, 0, 2.3, 4.6], [-7, -3.5, 0, 3.5, 7]), 0.12, 0.3, h - 0.3, wood, 4);
+    posts(b, ringPts([-4.6, -2.3, 0, 2.3, 4.6], [-7, -3.5, 0, 3.5, 7]).filter(([x, z]) => z > -7 || Math.abs(x) > 4), 0.12, 0.3, h - 0.3, wood, 4);
     for (const y of [2.35, h - 0.22]) b.box(w + 0.2, 0.2, d + 0.2, wood, { at: [0, y, 0] });
     onSide(b, '+z', w, d, () => {
       slab(b, -1.15, 0.35, 1.9, 2.0, 0.03, P.black);
@@ -150,7 +150,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     for (const s of SIDES) onSide(b, s, 4.2, 4.2, () => {
       slab(b, 0, 4.45, 1.9, 1.0, 0.03, P.black);
       const T = new Tri();
-      for (let i = 0; i < 7; i++) T.box(-0.95 + i * 0.29, -0.87 + i * 0.29, 4.45, 5.45, 0.03, 0.1, false);
+      for (let i = 0; i < 6; i++) T.box(-0.95 + i * 0.36, -0.85 + i * 0.36, 4.45, 5.45, 0.03, 0.1, false);
       T.put(b, white);
     });
     b.box(4.4, 0.2, 4.4, wood, { at: [0, 5.7, 0] });
@@ -272,6 +272,8 @@ export function parish(b: Builder, o: ParishOpts): void {
     posts(b, ringPts(bays([2.3, 2.8, 2.3]), [-d2 / 2, 0, d2 / 2]), 0.14, y2, h2, wood, 4);
     b.box(w2 + 0.24, 0.2, d2 + 0.24, wood, { at: [0, y2 + h2 - 0.2, 0], ...q });
     for (const s of ['+z', '-z'] as const) onSide(b, s, w2, d2, () => {
+      // towards the temple the upper room is plainly shuttered
+      if (s === '-z') return slab(b, 0, y2 + 0.28, 2.3, 1.45, 0.06, tint(wood, -0.08));
       panelDoors(b, 0, y2 + 0.28, 2.3, 1.45, wood);
       for (const x of [-2.55, 2.55]) shoji(b, x, y2 + 0.5, 1.5, 1.1, wood, 0.05, 0, [5, 4]);
     });

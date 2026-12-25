@@ -1,6 +1,6 @@
 import { P, stoneLantern, tint, type BuildingDef } from '@ah/kit';
 import {
-  FRONT, Geo, acUnit, aerial, backFence, bench, doorway, kura, look, machiyaInside, pent, plate, posts, privy, sheet, shrub, sideWall, sign, slipGate, slopeY, tileRoof, well, wings,
+  FRONT, Geo, acUnit, aerial, backFence, bench, doorRow, doorway, kura, look, machiyaInside, pent, plate, posts, privy, sheet, shrub, sideWall, sign, slipGate, slopeY, tileRoof, well, wings,
   type Shell,
 } from './shared';
 
@@ -62,12 +62,11 @@ export const tiledMachiya: BuildingDef = {
     b.box(room, 0.14, 0.16, dark, { at: [X(room / 2), 2.25, ZB], jitter: false });
     if (L.style !== 1) b.lattice(1.5, 0.75, dark, { at: [X(room / 2), 3.0, ZB], facing: '-z', pattern: 'bars', cells: [8, 1] });
     // the doors to the court garden: paper, later glass
-    const lw = (room - 0.3) / 4;
-    for (let i = 0; i < 4; i++) b.lattice(lw, 1.78, dark, { at: [X(0.15 + lw * (i + 0.5)), 0.45, ZB - (i % 2) * 0.045], facing: '-z', preset: 'shoji', lower: 0.25, cells: electric ? [1, 2] : [3, 4], backing: electric ? P.windowDark : P.shojiPaper });
+    doorRow(b, X(room / 2), ZB, '-z', room - 0.3, 1.78, 4, dark, electric ? [1, 2] : [3, 4], electric ? P.windowDark : P.shojiPaper);
     b.box(room - 0.1, 0.09, 0.75, P.hinokiAged, { at: [X(room / 2), 0.36, ZB - 0.42], jitter: false });
 
     // darkness behind the shop front, so that the street is not seen through its joints
-    if (!cut) b.box(W - 0.2, 2.6, 0.04, P.black, { at: [xc, 0, FRONT - 0.3], jitter: false });
+    if (!cut) new Geo().quad([xc - W / 2 + 0.1, 0, FRONT - 0.3], [xc + W / 2 - 0.1, 0, FRONT - 0.3], [xc + W / 2 - 0.1, 2.6, FRONT - 0.3], [xc - W / 2 + 0.1, 2.6, FRONT - 0.3]).put(b, P.black);
     // ---- the upper front, plastered to the soffit
     plate(b, X(0), X(W), 2.7, o.eave, UP, plaster, 0.14);
     if (!boxed) {
@@ -110,7 +109,7 @@ export const tiledMachiya: BuildingDef = {
       for (let i = 0; i < 3; i++) LV.box(lx - 0.6, lx + 0.6, y + 0.12 + i * 0.16, y + 0.18 + i * 0.16, zl - 0.6, zl + 0.6, true);
       LV.put(b, dark);
       const l2: Shell = { zf: zl + 0.6, zb: zl - 0.6, eave: y + 0.55, h: 0.36, ovF: 0.25, ovB: 0.25, thick: 0.09 };
-      tileRoof(b, l2, lx - 0.85, lx + 0.85, { n: 1, ridgeH: 0.1, color: tile });
+      tileRoof(b, l2, lx - 0.85, lx + 0.85, { n: 1, ridgeH: 0.1, roll: 0.85, color: tile });
     }
 
     // ---- inside
@@ -170,7 +169,8 @@ export const tiledMachiya: BuildingDef = {
     for (const [z, f] of [[GB, '+z'], [RB, '-z']] as const) {
       const d = f === '+z' ? 1 : -1;
       posts(b, [X(0.09), X(room), X(W - 0.09)], 0, 2.4, z + (d > 0 ? 0 : 0.12), dark, 0.13, 0.12);
-      for (let i = 0; i < 4; i++) b.lattice(lw, 1.82, dark, { at: [X(0.15 + lw * (i + 0.5)), 0.45, z + d * (i % 2) * 0.045], facing: f, preset: 'shoji', lower: d < 0 ? 0.25 : 0.16, cells: electric && d < 0 ? [1, 2] : [2, 3], backing: electric && d < 0 ? P.windowDark : P.shojiPaper });
+      const glazed = electric && d < 0;
+      doorRow(b, X(room / 2), z, f, room - 0.3, 1.82, 4, dark, glazed ? [1, 2] : [3, 4], glazed ? P.windowDark : P.shojiPaper);
       b.box(room - 0.1, 0.09, d > 0 ? 0.6 : 0.9, P.hinokiAged, { at: [X(room / 2), 0.36, z + d * (d > 0 ? 0.32 : 0.48)], jitter: false });
     }
     tileRoof(b, o2, ...mm(-0.15, W + 0.15), { roll: 0.65, n: 1, ridgeH: 0.18, color: P.ibushiTileOld });

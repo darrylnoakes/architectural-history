@@ -27,7 +27,7 @@ function terraces(b: Builder, ground: number, court: number) {
   const stone = { style: 'uchikomi' as const, moss: P.ishigakiMoss, corner: tint(P.ishigaki, 0.04) };
   // the front, seen close from the approach, in smaller stones than the long sides
   b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, 0, -17.75], ...stone, stone: 2.0, only: ['+z'], top: ground });
-  b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, 0, -17.75], ...stone, stone: 2.9, only: ['+x', '-x', '-z'], top: false, seed: 9 });
+  b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, -0.03, -17.75], ...stone, stone: 2.9, only: ['+x', '-x', '-z'], top: ground, seed: 9 });
   b.stoneBase(22, 18, MAIN, P.ishigaki, { at: [23, 0, 29], ...stone, stone: 1.9, top: ground, seed: 5 });
   b.stoneBase(66, 32, INNER - MAIN, ROCK, { at: [1, MAIN, -25], style: 'nozura', batter: 0.55, stone: 3.0, top: court, moss: P.ishigakiMoss, seed: 7 });
   // steps up to the inner bailey, and the long stair to the gate bailey

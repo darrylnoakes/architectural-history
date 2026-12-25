@@ -35,6 +35,17 @@ export class Geo {
     if (bottom) this.quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]);
     return this;
   }
+  /** A strip standing `d` proud of a wall in the plane x = x: its face, two edges and top, none of what lies against the wall. */
+  strip(x: number, out: 1 | -1, d: number, y0: number, y1: number, z0: number, z1: number, top = true): this {
+    const q = x + out * d;
+    const face: [V3, V3, V3, V3] = [[q, y0, z1], [q, y0, z0], [q, y1, z0], [q, y1, z1]];
+    if (out > 0) this.quad(...face);
+    else this.quad(face[3], face[2], face[1], face[0]);
+    this.quad([x, y0, z1], [q, y0, z1], [q, y1, z1], [x, y1, z1]);
+    this.quad([q, y0, z0], [x, y0, z0], [x, y1, z0], [q, y1, z0]);
+    if (top) this.quad([x, y1, z1], [q, y1, z1], [q, y1, z0], [x, y1, z0]);
+    return this;
+  }
   /** A section of [z, y] points carried from x0 to x1, closed at both ends. */
   prismX(sec: [number, number][], x0: number, x1: number): this {
     const faces = THREE.ShapeUtils.triangulateShape(sec.map(([z, y]) => new THREE.Vector2(z, y)), []);
@@ -241,14 +252,14 @@ export function sideWall(b: Builder, o: Shell, x: number, out: 1 | -1, color: nu
   const G = new Geo();
   const xo = x + out * t;
   if (boards !== null) {
-    new Geo().box(Math.min(xo, xo + out * 0.03), Math.max(xo, xo + out * 0.03), 0, 1.9, o.zb, o.zf).put(b, boards);
+    new Geo().strip(xo, out, 0.03, 0, 1.9, o.zb, o.zf).put(b, boards);
   }
   const n = Math.max(2, Math.round((o.zf - o.zb) / 2));
   for (let i = 0; i <= n; i++) {
     const z = o.zb + 0.08 + ((o.zf - o.zb - 0.16) * i) / n;
-    G.box(Math.min(xo, xo + out * 0.045), Math.max(xo, xo + out * 0.045), 0, slopeY(o, z), z - 0.06, z + 0.06);
+    G.strip(xo, out, 0.045, 0, slopeY(o, z), z - 0.06, z + 0.06, false);
   }
-  G.box(Math.min(xo, xo + out * 0.045), Math.max(xo, xo + out * 0.045), o.eave - 0.3, o.eave - 0.14, o.zb, o.zf);
+  G.strip(xo, out, 0.045, o.eave - 0.3, o.eave - 0.14, o.zb, o.zf);
   G.put(b, P.sugiBoard);
 }
 
@@ -292,7 +303,7 @@ export function plate(b: Builder, x0: number, x1: number, y0: number, y1: number
 /** Upright bars at each x, all as one piece. */
 export function posts(b: Builder, xs: number[], y0: number, y1: number, z: number, color: number, w = 0.14, t = 0.18): void {
   const G = new Geo();
-  for (const x of xs) G.box(x - w / 2, x + w / 2, y0, y1, z - t, z + 0.03, true);
+  for (const x of xs) G.box(x - w / 2, x + w / 2, y0, y1, z - t, z + 0.03, y0 > 0);
   G.put(b, color);
 }
 
@@ -314,6 +325,38 @@ export function doorway(b: Builder, x: number, z: number, w: number, h: number, 
     b.box(lw, h - 0.04, 0.05, wood, { at: [x + s * (w - lw) / 2, 0.04, z - 0.07], jitter: false });
     b.panel(lw - 0.16, 0.05, tint(wood, -0.1), { at: [x + s * (w - lw) / 2, h * 0.5, z - 0.045], depth: 0.03 });
   } else b.lattice(lw, h - 0.06, wood, { at: [x + s * (w - lw) / 2, 0.04, z - 0.1], facing: '+z', pattern: 'bars', cells: [5, 1], lower: 0.3, backing: leaf === 'glass' ? P.windowDark : P.shojiPaper });
+}
+
+/**
+ * A row of n sliding doors seen from a yard, w wide in all, 0.45 above the ground, as flat strips:
+ * the frames, a boarded foot and the bars over paper or glass. About 25 triangles a leaf, where
+ * b.lattice takes 100: for the backs and gardens of houses that stand in dozens.
+ */
+export function doorRow(b: Builder, x: number, z: number, facing: Facing, w: number, h: number, n: number, wood: number, cells: [number, number], backing: number): void {
+  const at: Vec3 = [x, 0.45, z];
+  const o = { at, rotY: facingAngle(facing) };
+  const F = new Geo();
+  const K = new Geo();
+  const lw = w / n;
+  const y0 = h * 0.25;
+  const face = (xa: number, xb: number, ya: number, yb: number, zz: number) => F.quad([xa, ya, zz], [xb, ya, zz], [xb, yb, zz], [xa, yb, zz]);
+  for (let i = 0; i < n; i++) {
+    const xa = -w / 2 + i * lw;
+    const xb = xa + lw;
+    const q = (i % 2) * 0.045 + 0.05;
+    K.quad([xa, y0, q - 0.03], [xb, y0, q - 0.03], [xb, h, q - 0.03], [xa, h, q - 0.03]);
+    face(xa, xb, 0, y0 + 0.05, q);
+    face(xa, xb, h - 0.07, h, q);
+    face(xa, xa + 0.06, y0 + 0.05, h - 0.07, q);
+    face(xb - 0.06, xb, y0 + 0.05, h - 0.07, q);
+    for (let c = 1; c < cells[0]; c++) face(xa + (lw * c) / cells[0] - 0.013, xa + (lw * c) / cells[0] + 0.013, y0 + 0.05, h - 0.07, q - 0.01);
+    for (let c = 1; c < cells[1]; c++) {
+      const y = y0 + ((h - y0) * c) / cells[1];
+      face(xa + 0.06, xb - 0.06, y - 0.013, y + 0.013, q - 0.01);
+    }
+  }
+  F.put(b, wood, o);
+  K.put(b, backing, o);
 }
 
 // ------------------------------------------------------------------ inside
@@ -415,17 +458,22 @@ export function fence(b: Builder, p0: [number, number], p1: [number, number], h:
       new Geo().box(-len / 2, len / 2, 0.08, h, -0.02, 0.02).put(b, P.sugiBoard);
       const G = new Geo().box(-len / 2, len / 2, h, h + 0.06, -0.1, 0.1, true);
       const n = Math.max(1, Math.round(len / 1.9));
-      for (let i = 0; i <= n; i++) G.box(-len / 2 + (len * i) / n - 0.05, -len / 2 + (len * i) / n + 0.05, 0, h, -0.06, 0.06);
+      for (let i = 0; i <= n; i++) {
+        const [xa, xb] = [-len / 2 + (len * i) / n - 0.05, -len / 2 + (len * i) / n + 0.05];
+        // four sides only: the cap covers the top
+        G.quad([xa, 0, 0.06], [xb, 0, 0.06], [xb, h, 0.06], [xa, h, 0.06]).quad([xb, 0, -0.06], [xa, 0, -0.06], [xa, h, -0.06], [xb, h, -0.06]);
+        G.quad([xb, 0, 0.06], [xb, 0, -0.06], [xb, h, -0.06], [xb, h, 0.06]).quad([xa, 0, -0.06], [xa, 0, 0.06], [xa, h, 0.06], [xa, h, -0.06]);
+      }
       G.put(b, tint(P.sugiBoard, -0.08));
       return;
     }
-    const step = kind === 'bamboo' ? 0.16 : 0.2;
+    const step = kind === 'bamboo' ? 0.27 : 0.2;
     const n = Math.round(len / step);
     const A = [new Geo(), new Geo()];
     for (let i = 0; i < n; i++) {
       const x = -len / 2 + (i + 0.5) * (len / n);
       const top = h * (kind === 'bamboo' ? 0.95 + rnd() * 0.08 : 0.82 + rnd() * 0.3);
-      const w = kind === 'bamboo' ? 0.055 : 0.1;
+      const w = kind === 'bamboo' ? 0.08 : 0.1;
       const lean = kind === 'bamboo' ? 0 : (rnd() - 0.5) * 0.12;
       const z = i % 2 ? 0.02 : -0.02;
       A[i % 2].quad([x - w, 0, z], [x + w, 0, z], [x + w + lean, top, z], [x - w + lean, top, z]);
@@ -491,7 +539,7 @@ export function kura(b: Builder, x: number, zf: number, w: number, d: number, o:
     new Geo().prismX(sec, -d / 2, d / 2).put(b, white);
     // a thick moulded band of plaster under the eaves
     new Geo().box(-d / 2 - 0.05, d / 2 + 0.05, eave - 0.25, eave - 0.02, -w / 2 - 0.12, w / 2 + 0.12, true).put(b, tint(white, -0.03));
-    tileRoof(b, o2, -d / 2 - 0.3, d / 2 + 0.3, { color: o.tile, n: 1, ridgeH: 0.2 });
+    tileRoof(b, o2, -d / 2 - 0.3, d / 2 + 0.3, { color: o.tile, n: 1, ridgeH: 0.2, roll: 0.9 });
   });
   const foot = o.boards ?? P.yakisugi;
   const G = new Geo();

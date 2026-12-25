@@ -604,7 +604,7 @@ export function lightRoof(b: Builder, w0: number, d0: number, h: number, color: 
         for (const e of S) {
           f(R, mid, p(e, 0), p(e, t), top, n);
           f(R, lower(mid, th), lower(p(e, 0), th), p(e, 0), mid, out);
-          f(U, lower(mid, th), lower(p(e, 0), th), lower(p(e, t), 0.06), lower(top, 0.06), [0, -1, 0]);
+          f(U, lower(mid, th), lower(p(e, 0), th), lower(p(e, t), th), lower(top, th), [0, -1, 0]);
         }
       }
     }
@@ -624,7 +624,7 @@ export function lightRoof(b: Builder, w0: number, d0: number, h: number, color: 
       for (const x of S) {
         for (const e of S) f(V, p(x * X, k), p(x * X, k + 1), lower(p(x * X, k + 1), barge), lower(p(x * X, k), barge), [x * e, 0, 0]);
         if (form === 'irimoya' || k) {
-          const y0 = form === 'gable' ? -0.02 : prof(sg) - 0.1;
+          const y0 = form === 'gable' ? -0.18 : prof(sg) - 0.1;
           const a = p(x * xg, k), c = p(x * xg, k + 1);
           f(G, [a[0], y0, a[2]], [c[0], y0, c[2]], c, a, [x, 0, 0]);
         }
@@ -637,7 +637,8 @@ export function lightRoof(b: Builder, w0: number, d0: number, h: number, color: 
     K.box(-0.3, 0.3, h - 0.1, h + 0.28, -0.3, 0.3);
     K.box(-0.13, 0.13, h + 0.28, h + 0.85, -0.13, 0.13);
   }
-  b.group({ at: o.at, rotY: turn ? Math.PI / 2 : 0 }, () => {
+  // the tiles lie their own thickness above the plate, clear of the beams
+  b.group({ at: [o.at[0], o.at[1] + 0.16, o.at[2]], rotY: turn ? Math.PI / 2 : 0 }, () => {
     const q = o.jitter === undefined ? undefined : { jitter: o.jitter };
     R.put(b, color, q);
     U.put(b, o.soffit ?? tint(color, -0.12), q);

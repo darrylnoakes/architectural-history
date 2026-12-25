@@ -179,12 +179,12 @@ export const stoneCastle: BuildingDef = {
     const w = { color: P.shikkui, capColor: TILE, footing: 0.3 };
     b.plasterWall(28.6, 2.1, { at: [-14.6, LOW, 25.3], ...w, loopholes: 'mixed', loopSpacing: 3.6 });
     b.plasterWall(19, 2.1, { at: [20, LOW, 25.3], ...w, loopholes: 'mixed', loopSpacing: 3.6 });
-    b.plasterWall(26, 2.1, { at: [36.3, LOW, 6], facing: '+x', ...w });
-    b.plasterWall(25.6, 2.1, { at: [-36.3, LOW, 5.6], facing: '-x', ...w });
+    b.plasterWall(24.6, 2.1, { at: [36.3, LOW, 6.7], facing: '+x', ...w });
+    b.plasterWall(24, 2.1, { at: [-36.3, LOW, 6.4], facing: '-x', ...w });
     b.plasterWall(16, 2.0, { at: [-22.2, HIGH, -8.7], ...w });
     b.plasterWall(41, 2.0, { at: [10.9, HIGH, -8.7], ...w });
     gatelet(b, 3.8, 2.9, [-12, HIGH, -8.8], TIMBER, TILE, RIDGE);
-    for (const [W, D, x, z] of [[28.6, 0.6, -14.6, 25.3], [19, 0.6, 20, 25.3], [0.6, 26, 36.3, 6], [0.6, 25.6, -36.3, 5.6], [16, 0.6, -22.2, -8.7], [41, 0.6, 10.9, -8.7]]) b.collider(W, D, { at: [x, 0, z] });
+    for (const [W, D, x, z] of [[28.6, 0.6, -14.6, 25.3], [19, 0.6, 20, 25.3], [0.6, 24.6, 36.3, 6.7], [0.6, 24, -36.3, 6.4], [16, 0.6, -22.2, -8.7], [41, 0.6, 10.9, -8.7]]) b.collider(W, D, { at: [x, 0, z] });
     const back: Pt[][] = [[[31.3, -8.7], [31.3, -42.3], [-22, -42.3]], [[-29.3, -36], [-29.3, -8.7]]];
     for (const l of back) {
       plankWall(b, l, HIGH, 1.9, TIMBER, { cap: TILE });

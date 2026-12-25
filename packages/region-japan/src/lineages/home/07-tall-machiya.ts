@@ -54,7 +54,7 @@ export const tallMachiya: BuildingDef = {
     posts(b, [X(0.08), X(room), X(W - 0.08)], 0, o.eave, ZB, wood, 0.14, 0.06);
     for (const u of [1.35, 3.35]) b.window(1.6, 1.25, { at: [X(u), 3.9, ZB], facing: '-z', frame: wood, border: 0.06, bars: [2, 2] });
     // darkness behind the shop front, so that the street is not seen through its joints
-    if (!cut) b.box(W - 0.2, 2.85, 0.04, P.black, { at: [xc, 0, FRONT - 0.3], jitter: false });
+    if (!cut) new Geo().quad([xc - W / 2 + 0.1, 0, FRONT - 0.3], [xc + W / 2 - 0.1, 0, FRONT - 0.3], [xc + W / 2 - 0.1, 2.85, FRONT - 0.3], [xc - W / 2 + 0.1, 2.85, FRONT - 0.3]).put(b, P.black);
     // ---- the upper front
     plate(b, X(0), X(W), 2.8, o.eave, UP, plaster, 0.14);
     if (!mortar) {

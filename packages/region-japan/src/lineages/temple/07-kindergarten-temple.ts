@@ -12,9 +12,9 @@ function sashes(b: Builder, x0: number, x1: number, y: number, h: number, n: num
   const w = (x1 - x0) / n;
   F.quad([x0 - 0.06, y - 0.06, 0.05], [x1 + 0.06, y - 0.06, 0.05], [x1 + 0.06, y + h + 0.06, 0.05], [x0 - 0.06, y + h + 0.06, 0.05]);
   b.panel(x1 - x0 - 0.06, h, P.windowDark, { at: [(x0 + x1) / 2, y, 0.03], facing: '+z', depth: 0.05 });
-  for (let i = 0; i < 2 * n - 1; i++) {
-    const k = i % 2 ? 0.04 : 0.02;
-    F.quad([x0 + ((i + 1) * w) / 2 - k, y, 0.09], [x0 + ((i + 1) * w) / 2 + k, y, 0.09], [x0 + ((i + 1) * w) / 2 + k, y + h, 0.09], [x0 + ((i + 1) * w) / 2 - k, y + h, 0.09]);
+  for (let i = 0; i < n - 1; i++) {
+    const k = 0.035;
+    F.quad([x0 + (i + 1) * w - k, y, 0.09], [x0 + (i + 1) * w + k, y, 0.09], [x0 + (i + 1) * w + k, y + h, 0.09], [x0 + (i + 1) * w - k, y + h, 0.09]);
   }
   F.put(b, P.aluminium);
 }
@@ -114,8 +114,8 @@ export const kindergartenTemple: BuildingDef = {
     for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) {
       const u = -6.9 + i * 0.9, v = 12.0 + k * 0.9, t = 0.025;
       J.box(u - t, u + t, 0, 1.8, v - t, v + t, false);
-      if (i === 0) for (const y of [0.6, 1.2, 1.8]) J.box(-6.9, -5.1, y - t, y + t, v - t, v + t);
-      if (k === 0) for (const y of [0.6, 1.2, 1.8]) J.box(u - t, u + t, y - t, y + t, 12.0, 13.8);
+      if (i === 0) for (const y of [0.9, 1.8]) J.box(-6.9, -5.1, y - t, y + t, v - t, v + t);
+      if (k === 0) for (const y of [0.9, 1.8]) J.box(u - t, u + t, y - t, y + t, 12.0, 13.8);
     }
     J.put(b, P.cladBlue);
     b.box(2.8, 0.3, 2.6, P.concrete, { at: [-10.6, 0, 13.2] });
