@@ -232,7 +232,9 @@ float ruinHeight(vec3 p) {
 function ruinVertex(shader: { vertexShader: string }) {
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', '#include <common>\nvarying vec3 vRuinPos;')
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    // the ragged cut is drawn across the world (so neighbours differ) but measured from the building's
+    // own ground: a ruin on a hill or a terrace must not be cut away whole
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvRuinPos.y = transformed.y;');
 }
 
 let _ruin: { surface: THREE.Material; depth: THREE.Material } | null = null;
