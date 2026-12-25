@@ -14,7 +14,7 @@ export const tallMachiya: BuildingDef = {
   style: 'Meiji, vernacular',
   date: 'c. 1895',
   summary:
-    'The same plan as the house it stands beside, with the lid lifted. The rules that had kept townsmen’s houses low went with the old order after 1868, and in the following decades the loft over the shop became a full second storey with mat rooms, tall enough to receive guests in. ' +
+    'The same plan as the house it stands beside, with the lid lifted. The rules and customs that had kept townsmen’s houses low went with the old order after 1868, and in the following decades the loft over the shop became a full second storey with mat rooms, tall enough to receive guests in. ' +
     'Glass stands behind the lattice, a railing runs along the upper windows, brick lines the stoves and an iron pump covers the well, but carpenters and customers were the same and so are the timbers. ' +
     'Houses like this were built until the war. After the Building Standards Act of 1950, with its concrete footings, braced walls and fireproof fronts, a new one could no longer be put up in the old way.',
   materials: ['cedar and cypress', 'grey pantiles', 'window glass', 'lime plaster', 'brick and iron'],
@@ -23,7 +23,7 @@ export const tallMachiya: BuildingDef = {
     { year: 2015, note: 'The last owner has died or moved away, and the house is one of the millions of empty homes (akiya) in Japan, about one in seven. Slipped tiles are covered with a blue tarpaulin held down by sandbags. Next it will be sold, or cleared for two parked cars.' },
   ],
   lookFor: [
-    { label: 'Full second storey (hon-nikai)', note: 'The upper rooms are as high as the lower ones, and the eaves stand about 6 m above the street, half as high again as next door’s.', at: [-0.4, 5.45, UP + 0.45] },
+    { label: 'Full second storey (hon-nikai)', note: 'The upper rooms are as high as the lower ones, and the eaves stand about 6 m above the street, about a third higher than next door’s.', at: [-0.4, 5.45, UP + 0.45] },
     { label: 'Railed upper window', note: 'Sliding windows of lattice and glass the width of the room, with a low rail to lean on. Looking down on the street is allowed now.', at: [-1.1, 3.95, UP + 0.4] },
     { label: 'Glass behind the lattice', note: 'Window glass was imported and dear until about 1900. The bars stay, because the street still passes a pace away.', at: [-1.9, 1.7, FRONT + 0.15] },
     { label: 'Door lamp', note: 'First an oil lamp in a glass case; the town had electric light from about 1900.', at: [1.65, 2.5, FRONT + 0.4] },
@@ -53,6 +53,8 @@ export const tallMachiya: BuildingDef = {
     plate(b, X(room), X(W), 2.1, o.eave, ZB + 0.12, plaster);
     posts(b, [X(0.08), X(room), X(W - 0.08)], 0, o.eave, ZB, wood, 0.14, 0.06);
     for (const u of [1.35, 3.35]) b.window(1.6, 1.25, { at: [X(u), 3.9, ZB], facing: '-z', frame: wood, border: 0.06, bars: [2, 2] });
+    // darkness behind the shop front, so that the street is not seen through its joints
+    if (!cut) b.box(W - 0.2, 2.85, 0.04, P.black, { at: [xc, 0, FRONT - 0.3], jitter: false });
     // ---- the upper front
     plate(b, X(0), X(W), 2.8, o.eave, UP, plaster, 0.14);
     if (!mortar) {

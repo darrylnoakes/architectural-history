@@ -122,8 +122,13 @@ export function shitomi(b: Builder, x: number, y: number, w: number, h: number, 
   const n = Math.max(4, Math.round(w / 0.34));
   const half = h * 0.5;
   if (!up) {
-    b.lattice(w, half - 0.02, wood, { at: [x, y, 0], facing: '+z', pattern: 'grid', cells: [n, 3], bar: 0.045, backing: back });
-    b.lattice(w, half - 0.02, wood, { at: [x, y + half + 0.02, 0], facing: '+z', pattern: 'grid', cells: [n, 3], bar: 0.045, backing: back });
+    // both leaves in one piece: boards behind, the grid standing off them
+    const F = new Tri();
+    const q = (x0: number, x1: number, y0: number, y1: number, z: number) => F.quad([x + x0, y + y0, z], [x + x1, y + y0, z], [x + x1, y + y1, z], [x + x0, y + y1, z]);
+    slab(b, x, y, w, h, 0.03, back);
+    for (let i = 0; i <= n; i++) q((i / n - 0.5) * (w - 0.05) - 0.025, (i / n - 0.5) * (w - 0.05) + 0.025, 0, h, 0.065);
+    for (const l of [0, half + 0.02]) for (let i = 0; i <= 3; i++) q(-w / 2, w / 2, l + (i / 3) * (half - 0.07), l + (i / 3) * (half - 0.07) + 0.05, 0.075);
+    F.put(b, wood);
     return;
   }
   slab(b, x, y, w, h, 0.03, P.black);
@@ -507,4 +512,137 @@ export function fanRafters(b: Builder, w: number, d: number, h: number, o: Curve
     }
   }
   T.put(b, color);
+}
+
+// ------------------------------------------------------------------ light roofs for the lesser buildings
+
+export interface LightRoofOpts {
+  at: Vec3;
+  form?: 'irimoya' | 'gable' | 'pyramid';
+  ridge?: 'x' | 'z';
+  overhang: number;
+  drop: number;
+  sag?: number;
+  upturn?: number;
+  gableAt?: number;
+  verge?: number;
+  ridgeH?: number;
+  ridgeColor: number;
+  /** Colour under the eaves (default the roof colour). */
+  soffit?: number;
+  barge?: number;
+  bargeH?: number;
+  wall?: number;
+  jitter?: boolean;
+}
+
+/**
+ * A curved tile roof with ridges and end tiles for towers, gates and side buildings: the outline of the
+ * kit's `curvedRoof` for about 250 triangles in place of 650 to 850. `at` is the wall plate, as there.
+ */
+export function lightRoof(b: Builder, w0: number, d0: number, h: number, color: number, o: LightRoofOpts): void {
+  const form = o.form ?? 'irimoya', turn = o.ridge === 'z';
+  const w = turn ? d0 : w0, d = turn ? w0 : d0;
+  const ov = o.overhang, sag = o.sag ?? 0.24, up = o.upturn ?? 0.1, verge = o.verge ?? 0.5, rh = o.ridgeH ?? 0.34;
+  const A = w / 2 + ov, B = d / 2 + ov, th = 0.16;
+  const prof = (s: number): number => {
+    if (s <= ov) return -o.drop * (1 - s / ov);
+    const v = (s - ov) / (d / 2);
+    return h * (v - sag * 1.6 * v * (1 - v));
+  };
+  const R = new Tri(), U = new Tri(), G = new Tri(), V = new Tri(), K = new Tri();
+  // a quad turned to face along n
+  const f = (T: Tri, a: Vec3, c: Vec3, e: Vec3, g: Vec3, n: Vec3) => {
+    const p = [0, 1, 2].map((i) => e[i] - a[i]), q = [0, 1, 2].map((i) => g[i] - c[i]);
+    const m = (p[1] * q[2] - p[2] * q[1]) * n[0] + (p[2] * q[0] - p[0] * q[2]) * n[1] + (p[0] * q[1] - p[1] * q[0]) * n[2];
+    if (m >= 0) T.quad(a, c, e, g);
+    else T.quad(g, e, c, a);
+  };
+  const lower = (v: Vec3, y: number): Vec3 => [v[0], v[1] - y, v[2]];
+  /** A tile ridge along a line: two sides and a top on each length. */
+  const ridge = (pts: Vec3[], hw: number, hh: number, end: boolean) => {
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [p, q] = [pts[i], pts[i + 1]];
+      const l = Math.hypot(q[0] - p[0], q[2] - p[2]), nx = (-(q[2] - p[2]) / l) * hw, nz = ((q[0] - p[0]) / l) * hw;
+      const m = (v: Vec3, s: number, y: number): Vec3 => [v[0] + s * nx, v[1] + y, v[2] + s * nz];
+      f(K, m(p, 1, hh), m(q, 1, hh), m(q, -1, hh), m(p, -1, hh), [0, 1, 0]);
+      for (const s of [1, -1]) f(K, m(p, s, -0.06), m(q, s, -0.06), m(q, s, hh), m(p, s, hh), [s * nx, 0, s * nz]);
+    }
+    if (end) {
+      const [x, y, z] = pts[0], e = hw * 1.25;
+      K.box(x - e, x + e, y - 0.08, y + hh * 1.7, z - e, z + e);
+    }
+  };
+  const S = [1, -1];
+
+  let sg = B; // where the hipped part ends
+  if (form === 'irimoya') {
+    let lo = ov, hi = B;
+    for (let i = 0; i < 24; i++) {
+      const m = (lo + hi) / 2;
+      if (prof(m) < h * (o.gableAt ?? 0.3)) lo = m;
+      else hi = m;
+    }
+    sg = lo;
+  }
+  if (form !== 'gable') {
+    const steps = form === 'pyramid' ? [0, ov, ov + d / 4, B] : [0, ov, sg];
+    const ring = (s: number, x: number, z: number): Vec3 => [x * Math.max(0, A - s), prof(s) + (s ? 0 : up), z * Math.max(0, B - s)];
+    for (let k = 0; k + 1 < steps.length; k++) {
+      const s = steps[k], t = steps[k + 1];
+      for (const c of S) for (const long of [true, false]) {
+        const p = (u: number, r: number): Vec3 => (long ? ring(r, u, c) : ring(r, c, u));
+        const n: Vec3 = long ? [0, 1, c * 0.4] : [c * 0.4, 1, 0];
+        const out: Vec3 = long ? [0, 0, c] : [c, 0, 0];
+        if (k) {
+          f(R, p(-1, s), p(1, s), p(1, t), p(-1, t), n);
+          continue;
+        }
+        // the eave: lowest in the middle, rising to the corners
+        const mid: Vec3 = long ? [0, prof(0), c * B] : [c * A, prof(0), 0];
+        const top: Vec3 = long ? [0, prof(t), c * (B - t)] : [c * (A - t), prof(t), 0];
+        for (const e of S) {
+          f(R, mid, p(e, 0), p(e, t), top, n);
+          f(R, lower(mid, th), lower(p(e, 0), th), p(e, 0), mid, out);
+          f(U, lower(mid, th), lower(p(e, 0), th), lower(p(e, t), 0.06), lower(top, 0.06), [0, -1, 0]);
+        }
+      }
+    }
+    for (const x of S) for (const z of S) ridge(steps.map((s) => ring(s, x, z)), 0.12, 0.17, true);
+  }
+  const barge = o.bargeH ?? 0.28;
+  if (form !== 'pyramid') {
+    const steps = form === 'gable' ? [0, ov, ov + d / 4, B] : [sg, (sg + B) / 2, B];
+    const xg = form === 'gable' ? w / 2 : A - sg, X = xg + verge;
+    for (const z of S) for (let k = 0; k + 1 < steps.length; k++) {
+      const p = (x: number, i: number): Vec3 => [x, prof(steps[i]), z * (B - steps[i])];
+      f(R, p(-X, k), p(X, k), p(X, k + 1), p(-X, k + 1), [0, 1, z * 0.4]);
+      if (form === 'gable') {
+        f(U, lower(p(-X, k), 0.1), lower(p(X, k), 0.1), lower(p(X, k + 1), 0.1), lower(p(-X, k + 1), 0.1), [0, -1, 0]);
+        if (!k) f(R, lower(p(-X, 0), 0.1), lower(p(X, 0), 0.1), p(X, 0), p(-X, 0), [0, 0, z]);
+      }
+      for (const x of S) {
+        for (const e of S) f(V, p(x * X, k), p(x * X, k + 1), lower(p(x * X, k + 1), barge), lower(p(x * X, k), barge), [x * e, 0, 0]);
+        if (form === 'irimoya' || k) {
+          const y0 = form === 'gable' ? -0.02 : prof(sg) - 0.1;
+          const a = p(x * xg, k), c = p(x * xg, k + 1);
+          f(G, [a[0], y0, a[2]], [c[0], y0, c[2]], c, a, [x, 0, 0]);
+        }
+      }
+    }
+    for (const x of S) for (const z of S) ridge(steps.map((s): Vec3 => [x * (X - 0.14), prof(s), z * (B - s)]), 0.12, 0.16, form === 'gable');
+    K.box(-X, X, h - 0.1, h + rh, -0.15, 0.15);
+    for (const x of S) K.box(x * X - 0.12, x * X + 0.12, h - 0.16, h + rh * 1.6, -0.24, 0.24);
+  } else {
+    K.box(-0.3, 0.3, h - 0.1, h + 0.28, -0.3, 0.3);
+    K.box(-0.13, 0.13, h + 0.28, h + 0.85, -0.13, 0.13);
+  }
+  b.group({ at: o.at, rotY: turn ? Math.PI / 2 : 0 }, () => {
+    const q = o.jitter === undefined ? undefined : { jitter: o.jitter };
+    R.put(b, color, q);
+    U.put(b, o.soffit ?? tint(color, -0.12), q);
+    G.put(b, o.wall ?? color, q);
+    V.put(b, o.barge ?? color, q);
+    K.put(b, o.ridgeColor, q);
+  });
 }

@@ -10,7 +10,7 @@ const MEET = { x: 18.1, z: -2.6, w: 8.6, d: 9.4 };
 function sashes(b: Builder, x0: number, x1: number, y: number, h: number, n: number): void {
   const F = new Tri();
   const w = (x1 - x0) / n;
-  slab(b, (x0 + x1) / 2, y - 0.06, x1 - x0 + 0.12, h + 0.12, 0.05, P.aluminium);
+  F.quad([x0 - 0.06, y - 0.06, 0.05], [x1 + 0.06, y - 0.06, 0.05], [x1 + 0.06, y + h + 0.06, 0.05], [x0 - 0.06, y + h + 0.06, 0.05]);
   b.panel(x1 - x0 - 0.06, h, P.windowDark, { at: [(x0 + x1) / 2, y, 0.03], facing: '+z', depth: 0.05 });
   for (let i = 0; i < 2 * n - 1; i++) {
     const k = i % 2 ? 0.04 : 0.02;
@@ -77,14 +77,14 @@ export const kindergartenTemple: BuildingDef = {
         }
       });
       onSide(b, '-x', w, d, () => {
-        for (const y of [0, h]) for (let i = 0; i < 4; i++) sashes(b, -d / 2 + i * 3.6 + 0.7, -d / 2 + i * 3.6 + 2.9, y + 1.2, 1.1, 2);
+        for (const y of [0, h]) for (const c of [-3.6, 3.6]) sashes(b, c - 2.6, c + 2.6, y + 1.2, 1.1, 4);
       });
       for (const s of ['+z', '-z'] as const) onSide(b, s, w, d, () => {
         for (const y of [0, h]) sashes(b, -2.6, 0.6, y + 1.1, 1.2, 3);
         if (s === '+z') for (const [x, y, c] of [[2.6, 4.5, P.postRed], [3.2, 3.6, P.cladYellow], [2.0, 3.5, P.cladBlue]] as const) b.panel(0.8, 0.8, c, { at: [x, y, 0], facing: '+z', shape: 'circle' });
       });
       // the outside stair at the hall end
-      b.stairs(1.4, h, 4.4, 14, P.concrete, { at: [w / 2 - 1.0, 0, -d / 2 - 0.75], rotY: -Math.PI / 2 });
+      b.stairs(1.4, h, 4.4, 9, P.concrete, { at: [w / 2 - 1.0, 0, -d / 2 - 0.75], rotY: -Math.PI / 2 });
       b.box(1.0, 0.18, 1.5, P.concrete, { at: [w / 2 + 1.2, h - 0.18, -d / 2 - 0.75] });
     });
     b.collider(KG.w, KG.d, { at: [KG.x, 0, KG.z] });
@@ -111,8 +111,8 @@ export const kindergartenTemple: BuildingDef = {
     });
     // a climbing frame of steel bars, and a sandpit
     const J = new Tri();
-    for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) {
-      const u = -6.9 + i * 0.6, v = 12.0 + k * 0.6, t = 0.025;
+    for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) {
+      const u = -6.9 + i * 0.9, v = 12.0 + k * 0.9, t = 0.025;
       J.box(u - t, u + t, 0, 1.8, v - t, v + t, false);
       if (i === 0) for (const y of [0.6, 1.2, 1.8]) J.box(-6.9, -5.1, y - t, y + t, v - t, v + t);
       if (k === 0) for (const y of [0.6, 1.2, 1.8]) J.box(u - t, u + t, y - t, y + t, 12.0, 13.8);
@@ -122,7 +122,11 @@ export const kindergartenTemple: BuildingDef = {
     b.box(2.4, 0.06, 2.2, tint(P.sand, 0.05), { at: [-10.6, 0.26, 13.2] });
     // a low painted fence between the playground and the way to the hall
     const R = new Tri();
-    for (let i = 0; i < 22; i++) R.box(-4.62, -4.54, 0, 0.95, 5.1 + i * 0.72, 5.3 + i * 0.72);
+    for (let i = 0; i < 22; i++) {
+      const z = 5.1 + i * 0.72;
+      R.quad([-4.56, 0, z + 0.2], [-4.56, 0, z], [-4.56, 0.95, z], [-4.56, 0.95, z + 0.2]);
+      R.quad([-4.58, 0, z], [-4.58, 0, z + 0.2], [-4.58, 0.95, z + 0.2], [-4.58, 0.95, z]);
+    }
     R.put(b, P.white);
     for (const y of [0.3, 0.72]) b.box(0.06, 0.09, 15.5, P.white, { at: [-4.52, y, 12.75] });
 

@@ -1,5 +1,5 @@
 import { P, bays, bracketBandHeight, mix, stoneLantern, tint, type BuildingDef, type Vec3 } from '@ah/kit';
-import { SIDES, Tri, onSide, pagoda, pagodaLevels, pagodaTop, plankDoors, posts, ringPts, shitomi, stepStones, sugi, type PagodaOpts } from './shared';
+import { SIDES, Tri, onSide, pagoda, pagodaLevels, pagodaTop, plankDoors, posts, ringPts, shoji, shitomi, stepStones, sugi, type PagodaOpts } from './shared';
 
 const W = 19.0, D = 16.8, HZ = -14.2, HX = -3.4;
 const FL = 1.15, H = 3.75;
@@ -111,7 +111,7 @@ export const wayoHall: BuildingDef = {
         const c = -6 + i * 4;
         b.group({ at: [0, 0, d / 2] }, () => {
           plankDoors(b, c - 0.95, f + 0.12, 1.5, 1.75, tint(wood, -0.05), wood);
-          b.lattice(1.5, 1.0, dark, { at: [c + 0.95, f + 0.75, 0], facing: '+z', pattern: 'grid', cells: [5, 3], backing: P.shojiPaper });
+          shoji(b, c + 0.95, f + 0.75, 1.5, 1.0, dark, 0.05, 0, [5, 3]);
         });
       }
       b.gable(w, d, 1.75, P.kokera, { at: [0, f + h, 0], ridge: 'x', overhang: 0.95, thick: 0.12, wall: white });

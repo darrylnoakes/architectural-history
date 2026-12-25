@@ -66,6 +66,8 @@ export const tiledMachiya: BuildingDef = {
     for (let i = 0; i < 4; i++) b.lattice(lw, 1.78, dark, { at: [X(0.15 + lw * (i + 0.5)), 0.45, ZB - (i % 2) * 0.045], facing: '-z', preset: 'shoji', lower: 0.25, cells: electric ? [1, 2] : [3, 4], backing: electric ? P.windowDark : P.shojiPaper });
     b.box(room - 0.1, 0.09, 0.75, P.hinokiAged, { at: [X(room / 2), 0.36, ZB - 0.42], jitter: false });
 
+    // darkness behind the shop front, so that the street is not seen through its joints
+    if (!cut) b.box(W - 0.2, 2.6, 0.04, P.black, { at: [xc, 0, FRONT - 0.3], jitter: false });
     // ---- the upper front, plastered to the soffit
     plate(b, X(0), X(W), 2.7, o.eave, UP, plaster, 0.14);
     if (!boxed) {

@@ -52,6 +52,8 @@ export const latticeMachiya: BuildingDef = {
     // the back room opens on the yard with paper screens and a step of boards
     for (const e of [0, 1]) b.lattice(1.05, 1.7, wood, { at: [X(room / 2 + 0.65 + e * 1.02), 0.45, ZB - e * 0.04], facing: '-z', preset: 'shoji', lower: 0.2, cells: [3, 5] });
     b.box(room - 0.2, 0.08, 0.8, P.hinokiAged, { at: [X(room / 2), 0.36, ZB - 0.42], jitter: false });
+    // darkness behind the shop front, so that the street is not seen through its joints
+    if (!cut) b.box(W - 0.2, 2.3, 0.04, P.black, { at: [xc, 0, FRONT - 0.3], jitter: false });
     // ---- the front: posts and rails, plaster above with its slots
     posts(b, [X(0.09), X(room), X(W - 0.09)], 0, 2.45, FRONT, wood, 0.17);
     plate(b, X(0), X(W), 2.3, o.eave, FRONT, boxed ? P.shikkuiAged : P.shikkui, 0.14);

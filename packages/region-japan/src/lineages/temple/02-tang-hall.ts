@@ -1,5 +1,5 @@
 import { P, bays, bracketBandHeight, mix, stoneLantern, tint, type BuildingDef } from '@ah/kit';
-import { CL_X, EARLY, HAKUHO_PAGODA, HAKUHO_PAGODA_AT, SIDES, Tri, barWindow, bonsho, cloisterFront, onSide, pagoda, plankDoors, posts, ringPts, sugi, walk } from './shared';
+import { CL_X, EARLY, HAKUHO_PAGODA, HAKUHO_PAGODA_AT, SIDES, Tri, barWindow, bonsho, cloisterFront, onSide, pagoda, lightRoof, plankDoors, posts, ringPts, sugi, walk } from './shared';
 
 const KZ = -8.2, PLAT = 1.2, H = 4.3;
 const xs = bays([3.0, 3.3, 3.6, 4.0, 3.6, 3.3, 3.0]), zs = bays([2.9, 2.9, 2.9, 2.9]);
@@ -44,7 +44,7 @@ export const tangHall: BuildingDef = {
       b.box(W, H, bd, white, { at: [0, PLAT, -1.45] });
       const front: [number, number][] = xs.map((x) => [x, D / 2]);
       posts(b, front, 0.29, PLAT, H, red, 8, 0.05);
-      posts(b, [...ringPts(xs, zs.slice(0, 4))], 0.25, PLAT, H, red, 7);
+      posts(b, [...ringPts(xs, zs.slice(0, 4))], 0.25, PLAT, H, red, 5);
       b.box(W + 0.34, 0.34, 0.3, red, { at: [0, PLAT + H - 0.34, D / 2] });
       b.box(W + 0.3, 0.34, bd + 0.3, red, { at: [0, PLAT + H - 0.34, -1.45] });
       b.sym((s) => b.box(0.28, 0.34, 3, red, { at: [(s * W) / 2, PLAT + H - 0.34, D / 2 - 1.4] }));
@@ -90,7 +90,7 @@ export const tangHall: BuildingDef = {
           for (const x of [-10.2, -3.5, 3.5, 10.2]) barWindow(b, x, base + 1.2, 1.9, 1.1, red);
         });
       }
-      b.curvedRoof(w, d, 3.0, tile, { at: [0, base + h + 0.1, 0], overhang: 1.9, drop: 0.55, gableAt: 0.36, verge: 0.8, sag: 0.18, upturn: 0.2, sweep: 1, horn: 0, segs: 2, ridgeEnds: 'oni', ridgeH: 0.46, ridgeColor: EARLY.tileRidge, barge: red, gegyo: false, wall: white });
+      lightRoof(b, w, d, 3.0, tile, { at: [0, base + h + 0.1, 0], overhang: 1.9, drop: 0.55, gableAt: 0.36, verge: 0.8, sag: 0.18, upturn: 0.2, ridgeH: 0.46, ridgeColor: EARLY.tileRidge, barge: red, wall: white });
       b.collider(w, d, { at: [0, 0, -24.9] });
     });
 
@@ -119,7 +119,7 @@ export const tangHall: BuildingDef = {
       }
       b.box(4.1, 0.24, 3.5, red, { at: [0, 5.26, 0] });
       bonsho(b, [0, 3.6, 0], 1.4, mix(P.bronze, P.copperGreen, 0.3));
-      b.curvedRoof(3.8, 3.2, 1.7, tile, { at: [0, 5.5, 0], overhang: 1.3, drop: 0.4, gableAt: 0.34, verge: 0.5, sag: 0.16, upturn: 0.14, sweep: 1, horn: 0, segs: 2, ridgeEnds: 'oni', ridgeH: 0.32, ridgeColor: EARLY.tileRidge, barge: red, gegyo: false, wall: white });
+      lightRoof(b, 3.8, 3.2, 1.7, tile, { at: [0, 5.5, 0], overhang: 1.3, drop: 0.4, gableAt: 0.34, verge: 0.5, sag: 0.16, upturn: 0.14, ridgeH: 0.32, ridgeColor: EARLY.tileRidge, barge: red, wall: white });
     });
     b.collider(3.8, 3.2, { at: [-18.8, 0, -22.4] });
     // a bronze lantern on the middle line

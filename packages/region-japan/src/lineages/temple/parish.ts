@@ -1,5 +1,5 @@
 import { P, bays, bracketBandHeight, curvedRoofHeight, mix, pine, stoneLantern, tint, type Builder, type CurvedRoofOpts, type Vec3 } from '@ah/kit';
-import { SIDES, Tri, bonsho, onSide, panelDoors, plankDoors, posts, ringPts, shoji, slab, stepStones } from './shared';
+import { SIDES, Tri, bonsho, lightRoof, onSide, panelDoors, plankDoors, posts, ringPts, shoji, slab, stepStones } from './shared';
 
 /*
  * The parish temple of 1652: the hall, bell tower, drum tower, gate, priests' house, scripture store,
@@ -38,7 +38,7 @@ const tileOld = mix(P.ibushiTileOld, P.ibushiTile, 0.35);
 const ridgeOld = tint(P.ibushiTileOld, -0.05);
 
 export function parish(b: Builder, o: ParishOpts): void {
-  const small = { sag: 0.24, upturn: 0.1, sweep: 1, horn: 0, segs: 2, ridgeEnds: 'oni' as const, ridgeColor: ridgeOld };
+  const small = { sag: 0.24, upturn: 0.1, ridgeColor: ridgeOld };
 
   // ---- the main hall: a wide veranda, seven bays of sliding screens and doors, white plaster above
   b.group({ at: [HALL.x, 0, HALL.z] }, () => {
@@ -62,7 +62,7 @@ export function parish(b: Builder, o: ParishOpts): void {
         const k = s === '+x' ? -1 : 1; // towards the front
         for (let i = 0; i < 6; i++) {
           const c = k * (6.875 - i * 2.75);
-          if (i < 3) for (const u of [-1, 1]) shoji(b, c + u * 0.58, f + 0.22, 1.16, 2.2, wood, u > 0 ? 0.09 : 0.05);
+          if (i < 3) shoji(b, c, f + 0.22, 2.32, 2.2, wood, 0.06, 0.3, [6, 4]);
           else if (i === 4) plankDoors(b, c, f + 0.2, 1.9, 2.2, tint(wood, -0.06), wood);
         }
       });
@@ -71,7 +71,11 @@ export function parish(b: Builder, o: ParishOpts): void {
       plankDoors(b, 0, f + 0.2, 2.2, 2.2, tint(wood, -0.06), wood);
       for (const x of [-5.7, 5.7]) shoji(b, x, f + 1.0, 1.9, 1.1, wood, 0.05, 0, [5, 4]);
     });
-    b.bracketBand(W, D, wood, { at: [0, f + H, 0], ...br, xs, zs: [zs[0], zs[2], zs[4], zs[6]], perBay: 0, only: ['+z', '+x', '-x'] });
+    b.bracketBand(W, D, wood, { at: [0, f + H, 0], ...br, xs, zs: [zs[0], zs[2], zs[4], zs[6]], perBay: 0, only: ['+z'] });
+    // along the sides, deep in the shadow of the eave, only the beam the brackets carry and a plate
+    const by0 = f + H, bh = bracketBandHeight(br);
+    b.sym((s) => b.box(0.18, 0.2, D + 1.0, wood, { at: [s * (W / 2 + 0.55), by0 + bh - 0.22, 0] }));
+    for (const z of [zs[2], zs[4], zs[6]]) b.box(W + 1.2, bh - 0.3, 0.26, wood, { at: [0, by0 + 0.08, z] });
     b.box(W - 0.1, 0.65, D - 0.1, white, { at: [0, f + H, 0] });
     // the porch over the steps (kohai): two posts, a bowed beam with elephant-nosed ends, wide timber steps
     const pz = D / 2 + 3.9, px = 4.35;
@@ -102,14 +106,14 @@ export function parish(b: Builder, o: ParishOpts): void {
     onSide(b, '+z', w, d, () => {
       slab(b, -1.15, 0.35, 1.9, 2.0, 0.03, P.black);
       for (const s of [-1, 1]) shoji(b, -1.15 + s * 0.72, 0.38, 0.5, 1.95, wood, 0.05, 0.4, [2, 4]);
-      for (const c of [1.15, 3.45, -3.45]) for (const s of [-1, 1]) shoji(b, c + s * 0.5, 0.9, 1.0, 1.42, wood, s > 0 ? 0.13 : 0.1, 0.2, [3, 4]);
+      for (const c of [1.15, 3.45, -3.45]) shoji(b, c, 0.9, 2.0, 1.42, wood, 0.11, 0.2, [6, 4]);
     });
     for (const s of ['+x', '-x'] as const) onSide(b, s, w, d, () => {
       for (const c of [-5.2, -1.75, 1.75, 5.2]) shoji(b, c, 1.3, 2.0, 1.0, wood, 0.1, 0, [6, 3]);
     });
     onSide(b, '-z', w, d, () => plankDoors(b, 1.15, 0.35, 1.5, 1.95, tint(wood, -0.06), wood));
     const rise = 3.5;
-    b.curvedRoof(w, d, rise, tileOld, { at: [0, h, 0], form: 'xuanshan', ridge: 'z', overhang: 0.95, drop: 0.3, verge: 0.95, ...small, upturn: 0, sag: 0.14, ridgeH: 0.4, barge: wood, bargeH: 0.36, wall: white });
+    lightRoof(b, w, d, rise, tileOld, { at: [0, h, 0], form: 'gable', ridge: 'z', overhang: 0.95, drop: 0.3, verge: 0.95, ...small, upturn: 0, sag: 0.14, ridgeH: 0.4, barge: wood, bargeH: 0.36, wall: white });
     // the beams and struts of the kitchen roof, seen in the front gable
     const T = new Tri();
     const z = d / 2 + 0.02;
@@ -133,7 +137,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     b.box(1.8, 0.4, 0.8, stone, { at: [0, 0, 3.4] });
     onSide(b, '+z', 4.8, 4.8, () => plankDoors(b, 0, 0.65, 1.5, 2.1, tint(P.sugiBoard, -0.08), wood));
     for (const s of ['+x', '-x', '-z'] as const) onSide(b, s, 4.8, 4.8, () => slab(b, 0, 2.2, 0.8, 0.8, 0.08, wood));
-    b.curvedRoof(4.8, 4.8, 2.3, tileOld, { at: [0, 4.25, 0], form: 'pyramid', overhang: 1.2, drop: 0.35, ...small, finial: 0.9, soffit: white });
+    lightRoof(b, 4.8, 4.8, 2.3, tileOld, { at: [0, 4.25, 0], form: 'pyramid', overhang: 1.2, drop: 0.35, ...small, soffit: white });
   });
   b.collider(4.8, 4.8, { at: [18.2, 0, -13.5] });
 
@@ -150,7 +154,7 @@ export function parish(b: Builder, o: ParishOpts): void {
       T.put(b, white);
     });
     b.box(4.4, 0.2, 4.4, wood, { at: [0, 5.7, 0] });
-    b.curvedRoof(4.2, 4.2, 1.9, tileOld, { at: [0, 5.95, 0], ridge: 'x', overhang: 1.0, drop: 0.3, gableAt: 0.3, verge: 0.45, ...small, ridgeH: 0.34, barge: wood, gegyo: false, wall: white });
+    lightRoof(b, 4.2, 4.2, 1.9, tileOld, { at: [0, 5.95, 0], ridge: 'x', overhang: 1.0, drop: 0.3, gableAt: 0.3, verge: 0.45, ...small, ridgeH: 0.34, barge: wood, wall: white });
   });
   b.collider(4.4, 4.4, { at: DRUM_AT });
 
@@ -163,7 +167,7 @@ export function parish(b: Builder, o: ParishOpts): void {
       b.box(0.14, 0.2, 2 * r + 0.7, wood, { at: [s * r, y, 0] });
     }
     b.box(3.3, 0.3, 0.3, wood, { at: [0, 4.35, 0] });
-    b.curvedRoof(3.0, 3.0, 1.9, tileOld, { at: [0, 4.65, 0], ridge: 'x', overhang: 1.5, drop: 0.42, gableAt: 0.3, verge: 0.5, ...small, ridgeH: 0.34, soffit: wood, barge: wood, wall: white });
+    lightRoof(b, 3.0, 3.0, 1.9, tileOld, { at: [0, 4.65, 0], ridge: 'x', overhang: 1.5, drop: 0.42, gableAt: 0.3, verge: 0.5, ...small, ridgeH: 0.34, soffit: wood, barge: wood, wall: white });
   });
   b.collider(4.4, 4.4, { at: BELL_AT });
 
@@ -183,8 +187,10 @@ export function parish(b: Builder, o: ParishOpts): void {
   const F = new Tri();
   for (let i = 0; i < 13; i++) for (const s of [-1, 1]) {
     const z0 = PORCH_F + 0.2 + i * 1.42;
-    F.box(s > 0 ? 0.04 : -1.3, s > 0 ? 1.3 : -0.04, 0, 0.07, z0, z0 + 1.34);
+    const x0 = s > 0 ? 0.04 : -1.3;
+    F.quad([x0, 0.07, z0 + 1.34], [x0 + 1.26, 0.07, z0 + 1.34], [x0 + 1.26, 0.07, z0], [x0, 0.07, z0]);
   }
+  b.box(2.6, 0.05, 13 * 1.42 - 0.08, tint(stone, -0.12), { at: [0, 0, PORCH_F + 0.2 + 6.5 * 1.42 - 0.04] });
   F.put(b, tint(stone, 0.07));
   for (const s of [1, -1]) stoneLantern(b, 'kasuga', [s * 5.2, 0, 5.2], { h: 2.3, lit: true });
   pine(b, 6, [6.8, 0, 19.2], { seed: 12, lean: 0.2 });
@@ -193,7 +199,7 @@ export function parish(b: Builder, o: ParishOpts): void {
   const K = new Tri(), G1 = new Tri(), G2 = new Tri();
   const row = (x0: number, x1: number, z: number) => {
     K.box(x0 - 0.5, x1 + 0.5, 0, 0.22, z - 0.45, z + 0.45);
-    const n = Math.round((x1 - x0) / 1.25);
+    const n = Math.round((x1 - x0) / 1.4);
     for (let i = 0; i <= n; i++) {
       const x = x0 + ((x1 - x0) * i) / n, h = 0.85 + ((i * 7 + Math.round(z * 3)) % 5) * 0.12, w = 0.17;
       ((i * 3 + Math.round(z)) % 4 ? G1 : G2).box(x - w, x + w, 0.22, 0.22 + h, z - w, z + w);
@@ -237,7 +243,7 @@ export function parish(b: Builder, o: ParishOpts): void {
       b.sym((s) => b.box(0.18, 0.24, 2.9, wood, { at: [s * 1.7, 3.2, -0.5], ...q }));
       b.sym((s) => b.box(0.1, 2.7, 1.45, tint(wood, -0.06), { at: [s * 1.42, 0.1, -0.55], ...q }));
       b.box(3.4, 0.12, 0.6, stone, { at: [0, 0, 0.3], ...q });
-      b.curvedRoof(4.0, 2.6, 1.4, tileOld, { at: [0, 3.5, -0.45], form: 'xuanshan', ridge: 'x', overhang: 0.95, drop: 0.32, verge: 0.6, ...small, ridgeH: 0.36, barge: wood, wall: white, ...q });
+      lightRoof(b, 4.0, 2.6, 1.4, tileOld, { at: [0, 3.5, -0.45], form: 'gable', ridge: 'x', overhang: 0.95, drop: 0.32, verge: 0.6, ...small, ridgeH: 0.36, barge: wood, wall: white, ...q });
       b.sym((s) => b.plasterWall(3.5, 1.9, { at: [s * 3.6, 0, 0], ...wall, ...q }));
       return;
     }
@@ -245,7 +251,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     const w = 8.4, d = 4.6, base = 0.4, h = 3.7;
     const xs = bays([2.6, 3.2, 2.6]), zs = [-d / 2, 0, d / 2];
     b.terrace(w + 1.8, d + 1.6, base, stone, { stairs: ['+z', '-z'], stairW: 4, ...q });
-    posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as [number, number])), 0.21, base, h, wood, 6);
+    posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as [number, number])), 0.21, base, h, wood, 5);
     for (const z of zs) for (const y of [base + h - 0.32, base + h - 0.95]) b.box(w + 0.5, 0.24, 0.2, wood, { at: [0, y, z], ...q });
     b.sym((s) => b.box(0.2, 0.24, d + 0.5, wood, { at: [(s * w) / 2, base + h - 0.32, 0], ...q }));
     b.sym((s) => b.box(2.4, h - 1, 0.1, tint(P.sugiBoard, -0.04), { at: [s * 2.9, base, 0], ...q }));
@@ -275,8 +281,18 @@ export function parish(b: Builder, o: ParishOpts): void {
       R.box(s * (w2 / 2 + 0.6) - 0.04, s * (w2 / 2 + 0.6) + 0.04, y2 + y, y2 + y + 0.07, -d2 / 2 - 0.75, d2 / 2 + 0.75);
     }
     R.put(b, wood, q);
-    b.bracketBand(w2, d2, wood, { at: [0, y2 + h2, 0], size: 0.32, tiers: 1, spacing: 1.6, ...q });
-    b.curvedRoof(w2, d2, 2.5, tileOld, { at: [0, y2 + h2 + 0.55, 0], ridge: 'x', overhang: 1.75, drop: 0.5, gableAt: 0.3, verge: 0.65, ...small, upturn: 0.16, ridgeForm: 'noshi', ridgeH: 0.5, soffit: wood, barge: wood, wall: white, ...q });
+    // brackets: a block on an arm at each post and between, under one beam
+    const Bk = new Tri();
+    const yb = y2 + h2;
+    for (const s of [1, -1]) {
+      Bk.box(-w2 / 2 - 0.45, w2 / 2 + 0.45, yb + 0.36, yb + 0.5, s * (d2 / 2 + 0.36) - 0.07, s * (d2 / 2 + 0.36) + 0.07);
+      Bk.box(s * (w2 / 2 + 0.36) - 0.07, s * (w2 / 2 + 0.36) + 0.07, yb + 0.36, yb + 0.5, -d2 / 2 - 0.45, d2 / 2 + 0.45);
+      for (let i = 0; i < 6; i++) Bk.box(-w2 / 2 + (i * w2) / 5 - 0.12, -w2 / 2 + (i * w2) / 5 + 0.12, yb + 0.05, yb + 0.36, Math.min(s * d2 / 2, s * (d2 / 2 + 0.44)), Math.max(s * d2 / 2, s * (d2 / 2 + 0.44)), false);
+      for (const z of [-0.6, 0.6]) Bk.box(Math.min(s * w2 / 2, s * (w2 / 2 + 0.44)), Math.max(s * w2 / 2, s * (w2 / 2 + 0.44)), yb + 0.05, yb + 0.36, z - 0.12, z + 0.12, false);
+    }
+    Bk.put(b, wood, q);
+    b.box(w2 - 0.05, 0.55, d2 - 0.05, white, { at: [0, yb, 0], ...q });
+    lightRoof(b, w2, d2, 2.5, tileOld, { at: [0, y2 + h2 + 0.55, 0], ridge: 'x', overhang: 1.75, drop: 0.5, gableAt: 0.3, verge: 0.65, ...small, upturn: 0.16, ridgeH: 0.5, soffit: wood, barge: wood, wall: white, ...q });
   });
   b.sym((s) => b.collider(3.4, 4.6, { at: [s * 3.2, 0, GATE_Z] }));
 
