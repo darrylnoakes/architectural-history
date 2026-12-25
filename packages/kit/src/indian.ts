@@ -2261,8 +2261,10 @@ function ghatSteps(this: Builder, w: number, drop: number, o?: GhatOpts): Builde
     }
     if (o?.dig) {
       // the ground can only slope, so the cut starts behind the masonry and paving hides the gap
-      const m = 2, X = w / 2 + wt + m, front = run + (o.sheet ?? 0) + (o.walls ? 0 : 0);
-      this.dig([[-X, -m], [X, -m], [X, front], [-X, front]], foot, { slope: 1.5, color: P.mud, open: [2] });
+      const m = 2, X = w / 2 + wt + m, front = run + (o.sheet ?? 0);
+      // on a river bank the far edge is open; between walls (a stepwell) it is closed and paved like the rest
+      const far = o.walls ? front + m : front;
+      this.dig([[-X, -m], [X, -m], [X, far], [-X, far]], foot, { slope: 1.5, color: P.mud, open: o.walls ? undefined : [2] });
       const pave = tint(color, 0.04);
       this.box(X * 2 + 0.3, 0.3, m + 0.15, pave, { at: [0, -0.22, -m / 2 - 0.07], ...q(o) });
       for (const s of [1, -1]) {
@@ -2270,6 +2272,10 @@ function ghatSteps(this: Builder, w: number, drop: number, o?: GhatOpts): Builde
         if (!o.walls) this.box(0.3, foot, front, color, { at: [s * (w / 2 + 0.15), -foot, front / 2], ...q(o) });
       }
       deckHere(this, 0, -m / 2, X * 2, m, 0.08);
+      if (o.walls) {
+        this.box(X * 2 + 0.3, 0.3, m + 0.15, pave, { at: [0, -0.22, front + m / 2 + 0.07], ...q(o) });
+        deckHere(this, 0, front + m / 2, X * 2, m, 0.08);
+      }
       for (const s of [1, -1]) deckHere(this, s * (w / 2 + wt + m / 2), front / 2, m, front, 0.08);
     }
     if (o?.sheet) this.box(w + (o.dig ? wt * 2 + 0.6 : 0), 0.03, run + o.sheet - 0.02, P.water, { at: [0, -water - 0.03, (run + o.sheet) / 2], mat: 'glass', jitter: false });
