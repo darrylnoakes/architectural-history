@@ -32,9 +32,9 @@ export const india: Region = {
   intro: {
     title: 'A pilgrim town on the Yamuna',
     text:
-      'This is a town of Braj, the country on the river Yamuna between Delhi and Agra. It begins about 600 BC as a few round huts on the high bank, and becomes in turn a walled city of the Mauryas, the southern capital of the Kushan kings, a holy place of Krishna, a halt on the Mughal highway and a British district town. ' +
-      'Two ways of building meet here: posts, beams and carved stone, and after 1200 the arch and the dome. Most of what the world calls Indian architecture comes from their marriage. ' +
-      'Stupas, temples, mosques, bungalows and marble towers stand within a walk of each other; wars and orders have pulled many down, and pilgrims have never stopped coming.',
+      'This is a town of Braj, the country on the river Yamuna between Delhi and Agra. It begins about 600 BC as a few round huts on the high bank, and becomes in turn a walled city under the Mauryas, a capital of the Kushan kings, a holy place of Krishna, a halt on the Mughal highway and a British district town. ' +
+      'Two ways of building meet here: posts, beams and carved stone, and after 1200 the arch and the dome. Much of what the world calls Indian architecture comes from their marriage. ' +
+      'Stupas, temples, mosques, bungalows and marble towers stand within a walk of each other; wars and orders have pulled many down, and pilgrims have kept coming back.',
   },
   start: -600,
   end: 2025,

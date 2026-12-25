@@ -12,7 +12,7 @@ export const influences: Influence[] = [
     place: 'Achaemenid Persia',
     at: [29.93, 52.89],
     title: 'Polished pillars and bell capitals',
-    text: 'The north-west of the subcontinent had belonged to the Persian empire until Alexander. Under Ashoka stone is suddenly worked on a large scale: single polished shafts with bell-shaped capitals and animals, and a hall of eighty pillars at Pataliputra. How much came with masons from Persia, and how much from Indian work in wood, is still debated.',
+    text: 'Much of the north-west of the subcontinent had belonged to the Persian empire until Alexander. Under Ashoka stone is suddenly worked on a large scale: single polished shafts with bell-shaped capitals and animals, and a hall of some eighty pillars at Pataliputra. How much came with masons from Persia, and how much from Indian work in wood, is still debated.',
   },
   {
     id: 'hellenistic-gandhara',
@@ -22,7 +22,7 @@ export const influences: Influence[] = [
     region: 'greece',
     at: [33.75, 72.8],
     title: 'Greek forms by way of Gandhara',
-    text: 'Greek kings ruled in Bactria and the Punjab in the second and first centuries BC, and Roman trade followed. The Kushan kings hold both Gandhara and this town, and through them come vine scrolls, garlands, Corinthian leaves and draped figures. Here they are mixed into a local style that stays heavier, rounder and Indian.',
+    text: 'Greek kings ruled in Bactria from the third century BC and in the Punjab in the second and first, and Roman trade followed. The Kushan kings hold both Gandhara and this town, and through them come vine scrolls, garlands, Corinthian leaves and draped figures. Here they are mixed into a local style that stays heavier, rounder and Indian.',
   },
   {
     id: 'buddha-image',
@@ -31,7 +31,7 @@ export const influences: Influence[] = [
     place: 'Mathura',
     at: [27.5, 77.68],
     title: 'The image of the Buddha',
-    text: 'Early Buddhist art shows the Buddha only by signs: a footprint, an empty seat, a wheel. In the first and second centuries AD he is carved as a man, in Gandhara and at Mathura; which came first has been argued for a century. Mathura’s red stone Buddhas are sent to Sarnath, Sanchi and Shravasti, and shrines are planned round images from then on.',
+    text: 'Early Buddhist art shows the Buddha only by signs: a footprint, an empty seat, a wheel. In the first and second centuries AD he is carved as a man, in Gandhara and at Mathura; which came first has been argued for a century. Mathura’s red stone Buddhas are sent to Sarnath, Sanchi and Shravasti, and more and more shrines are planned round images.',
   },
   {
     id: 'stupa-to-china',
@@ -41,7 +41,7 @@ export const influences: Influence[] = [
     region: 'china',
     at: [34.27, 117.19],
     title: 'The stupa becomes the pagoda',
-    text: 'Buddhism travels to China along the roads through the Kushan empire. By about 190 a Chinese official at Xuzhou has built a storeyed tower crowned with bronze discs, the parasols of an Indian stupa set on a Chinese watchtower. China’s own story tells the other half.',
+    text: 'Buddhism travels to China along the roads through the Kushan empire. About 190, a Chinese history says, an official in the Xuzhou region built a storeyed pavilion topped with tiers of bronze discs: in effect, the parasols of an Indian stupa on a Chinese tower. China’s own story tells the other half.',
   },
   {
     id: 'stupa-to-japan',
@@ -51,7 +51,7 @@ export const influences: Influence[] = [
     region: 'japan',
     at: [34.48, 135.82],
     title: 'Parasols on a Japanese roof',
-    text: 'From China the pagoda goes on to Korea and in the sixth century to Japan. The metal spire on a Japanese pagoda, with its nine rings and an upturned bowl at the foot, is still a small Indian stupa with its parasols, and relics are still buried beneath.',
+    text: 'From China the pagoda goes on to Korea and in the sixth century to Japan. The metal spire on a Japanese pagoda, with its nine rings and an inverted bowl near the foot, is still a small Indian stupa with its parasols, and relics were buried beneath the early ones.',
   },
   {
     id: 'temple-overseas',
@@ -60,7 +60,7 @@ export const influences: Influence[] = [
     place: 'Java and Cambodia',
     at: [-7.61, 110.2],
     title: 'Temple mountains over the sea',
-    text: 'Traders, priests and texts carry Buddhism, the Hindu gods and the idea of the temple as a mountain across the Bay of Bengal. Borobudur on Java (about 800), Prambanan (ninth century) and Angkor Wat (twelfth) grow from Indian plans, mostly by way of the south and east of India, into something no Indian builder ever made.',
+    text: 'Traders, priests and texts carry Buddhism, the Hindu gods and the idea of the temple as a mountain across the Bay of Bengal. Borobudur on Java (about 800), Prambanan (ninth century) and Angkor Wat (twelfth) grow from Indian ideas, mostly by way of the south and east of India, into something no Indian builder ever made.',
   },
   {
     id: 'arch-and-dome',
@@ -78,7 +78,7 @@ export const influences: Influence[] = [
     place: 'Kabul and Samarkand',
     at: [39.65, 66.97],
     title: 'The garden in four quarters',
-    text: 'Babur, a descendant of Timur who has lost Samarkand and won Delhi, complains that Hindustan has no running water or order, and lays out a walled garden with channels across the river at Agra. The four-part garden (charbagh), the high double dome and the tomb with halls round a centre all come with his family from Timurid Central Asia.',
+    text: 'Babur, a descendant of Timur who has lost Samarkand and won Delhi, complains that Hindustan has no running water or order, and lays out a walled garden with channels across the river at Agra. The four-part garden (charbagh), whose roots are in Persia, and the tomb with rooms round a central hall come with his family from Timurid Central Asia; so does the high double dome, which the Lodis had already tried at Delhi.',
   },
   {
     id: 'akbari-synthesis',
@@ -87,7 +87,7 @@ export const influences: Influence[] = [
     place: 'Fatehpur Sikri',
     at: [27.09, 77.66],
     title: 'Two traditions, one style',
-    text: 'At Akbar’s new city, fifty kilometres from here, masons from Gujarat, Rajasthan and the Doab build in the red stone they stand on: posts, brackets, stone eaves and domed kiosks from Indian halls, with arches, portals and vaults from Iran. The same hands serve mosque, palace and temple; the great temple at Vrindavan of 1590 is vaulted like a Mughal hall.',
+    text: 'At Akbar’s new city, fifty kilometres from here, masons whose work recalls Gujarat, Rajasthan and Gwalior build in the red stone they stand on: posts, brackets, stone eaves and domed kiosks from Indian halls, with arches, portals and vaults from Iran. The same hands serve mosque, palace and temple; the great temple at Vrindavan of 1590 is vaulted like a Mughal hall.',
   },
   {
     id: 'pietra-dura',
@@ -97,7 +97,7 @@ export const influences: Influence[] = [
     region: 'italy',
     at: [43.78, 11.26],
     title: 'Flowers of coloured stone',
-    text: 'The marble of the Agra tombs is inlaid with flowers cut from carnelian, jasper and lapis. Florentine panels of the kind did reach the court and can be seen behind the throne at Delhi (1648), and Europeans claimed the whole craft for Italy. India had inlaid stone in stone long before; most scholars now see an old skill taking up a new fashion.',
+    text: 'The marble of the Agra tombs is inlaid with flowers cut from carnelian, jasper and lapis. Florentine panels of the kind did reach the court and can be seen behind the throne at Delhi (1648), and Europeans claimed the whole craft for Italy. India had inlaid stone in stone long before; many scholars now see an old skill taking up a new fashion.',
   },
   {
     id: 'cotton-cloth',
@@ -107,7 +107,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [53.48, -2.24],
     title: 'Calico, and the mills that copied it',
-    text: 'Printed Indian cottons are so popular in England that Parliament restricts them in 1700 and 1721. Lancashire learns to spin and print its own by machine, and after 1813 its cloth comes back to India and undersells the hand weavers. By the 1880s the steam gins of this town bale raw cotton for other people’s mills.',
+    text: 'Printed Indian cottons are so popular in England that Parliament restricts them in 1700 and 1721. Lancashire learns to spin and print its own by machine, and after 1813 its cloth comes back to India and undersells the hand weavers. By 1911 ten steam gins and presses in this district, two of them in the town, are cleaning and baling raw cotton for mills elsewhere.',
   },
   {
     id: 'company-classical',
@@ -117,7 +117,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [51.51, -0.13],
     title: 'Columns in plaster',
-    text: 'The Company’s military engineers bring the Georgian pattern book: Tuscan columns, pediments, symmetrical fronts, all in brick and polished lime. Heat changes it. Porticoes become verandas on every side, ceilings go up to five or six metres, and church and court alike are shuttered in green.',
+    text: 'The Company’s military engineers bring the Georgian pattern book: Tuscan columns, pediments, symmetrical fronts, all in brick and polished lime. Heat changes it. Porticoes become verandas on every side, ceilings go up to five or six metres, and doors and windows get louvred shutters.',
   },
   {
     id: 'pavilion-brighton',
@@ -127,7 +127,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [50.82, -0.14],
     title: 'Mughal domes at the English seaside',
-    text: 'The Daniells’ coloured prints of Indian buildings, published from 1795, set off a fashion. Sezincote in Gloucestershire has a copper dome and chhatris by about 1810, and between 1815 and 1822 John Nash wraps the Prince Regent’s villa at Brighton in bulbous domes, minarets and pierced screens, over an iron frame.',
+    text: 'The Daniells’ coloured prints of Indian buildings, published from 1795, set off a fashion. Sezincote in Gloucestershire has a copper dome and chhatris by about 1810, and between 1815 and 1822 John Nash wraps the Prince Regent’s villa at Brighton in bulbous domes, minarets and pierced screens, partly over an iron frame.',
   },
   {
     id: 'railway',
@@ -137,7 +137,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [51.51, -0.12],
     title: 'The railway',
-    text: 'The first public passenger line in India runs from Bombay to Thane in April 1853. Rails, girders and engines come from Britain, paid for by guaranteed interest out of Indian revenue. It reaches this town in 1875 on a cheap metre gauge, and pilgrims, not soldiers or cotton, turn out to be its best customers.',
+    text: 'The first public passenger line in India runs from Bombay to Thane in April 1853. Rails, girders and engines come from Britain, paid for by guaranteed interest out of Indian revenue. It reaches this town in 1875 on a cheap metre gauge, and from 1889 a branch takes pilgrims on to Vrindavan.',
   },
   {
     id: 'bungalow-out',
@@ -165,7 +165,7 @@ export const influences: Influence[] = [
     place: 'Mathura',
     at: [27.5, 77.68],
     title: 'The collector and the stone carvers',
-    text: 'F. S. Growse, collector of Mathura in the 1870s, thinks the public works department’s buildings a disgrace beside what the bazaar’s own masons can do. He gives them a gate, a museum and a Catholic church to build in their own manner, says so in print, and is moved to another district. Later champions of Indian craft take up his argument.',
+    text: 'F. S. Growse, collector of Mathura in the 1870s, thinks the public works department’s buildings a disgrace beside what the bazaar’s own masons can do. A gate begun by an earlier collector, a museum and a Catholic church are built or finished in their manner, and he says in print what he thinks of the engineers. In 1877 the government moves him to another district. Later champions of Indian craft take up his argument.',
   },
   {
     id: 'bungalow-america',
@@ -175,7 +175,7 @@ export const influences: Influence[] = [
     region: 'usa',
     at: [34.15, -118.14],
     title: 'The California bungalow',
-    text: 'By way of England and the Arts and Crafts movement the word and the deep porch reach the United States, where from about 1905 the bungalow becomes the first mass-produced suburban house, sold from catalogues. Little is left of Bengal in it but the low roof, the veranda and the name.',
+    text: 'By way of England and the Arts and Crafts movement the word and the deep porch reach the United States, where from about 1905 the bungalow becomes one of the first mass-produced suburban houses, sold from catalogues. Little is left of Bengal in it but the low roof, the veranda and the name.',
   },
   {
     id: 'art-deco',
@@ -185,7 +185,7 @@ export const influences: Influence[] = [
     region: 'france',
     at: [18.94, 72.82],
     title: 'Stepped fronts from Bombay',
-    text: 'Bombay takes to Art Deco in the early 1930s: cinemas such as the Regal (1933) and whole terraces of flats on the new sea front, by Indian architects for Indian owners. Film posters, cement and returning students carry it inland, and soon every railway town has a cinema with fins and a lawyer’s house with a rounded corner.',
+    text: 'Bombay takes to Art Deco in the early 1930s: cinemas such as the Regal (1933) and whole rows of flats on the new sea front, many by Indian architects for Indian owners. Film posters, cement and returning students carry it inland, and by the 1940s many railway towns have a cinema with fins or a lawyer’s house with a rounded corner.',
   },
   {
     id: 'chandigarh',
@@ -195,7 +195,7 @@ export const influences: Influence[] = [
     region: 'france',
     at: [48.85, 2.33],
     title: 'Chandigarh and Ahmedabad',
-    text: 'Partition leaves Indian Punjab without a capital, and in 1951 Le Corbusier takes over the plan of Chandigarh, with Pierre Jeanneret, Maxwell Fry and Jane Drew. Raw concrete, sun-breakers and brick screens are worked out there for the climate, and at Ahmedabad in the same years; in reduced form they reach every government building in the north.',
+    text: 'Partition leaves Indian Punjab without a capital, and in 1951 Le Corbusier takes over the plan of Chandigarh, with Pierre Jeanneret, Maxwell Fry and Jane Drew. Raw concrete, sun-breakers and brick screens are worked out there for the climate, and at Ahmedabad in the same years; in reduced form they reach government buildings all over the north.',
   },
   {
     id: 'indian-modernism',
@@ -204,7 +204,7 @@ export const influences: Influence[] = [
     place: 'Ahmedabad and Delhi',
     at: [23.03, 72.55],
     title: 'A modernism of courts and terraces',
-    text: 'Achyut Kanvinde, trained at Harvard, Balkrishna Doshi, who had worked for Le Corbusier, and Charles Correa turn the imported manner towards shade, courts, steps and the open sky, in brick and concrete that poor builders can handle. Correa’s memorial at Gandhi’s ashram (1963) and Doshi’s low-cost housing are among the results.',
+    text: 'Achyut Kanvinde, trained at Harvard, Balkrishna Doshi, who had worked for Le Corbusier, and Charles Correa turn the imported manner towards shade, courts, steps and the open sky, in brick and concrete that ordinary builders can handle. Correa’s memorial at Gandhi’s ashram (1963) and Doshi’s low-cost housing are among the results.',
   },
   {
     id: 'kahn-ahmedabad',
@@ -214,7 +214,7 @@ export const influences: Influence[] = [
     region: 'usa',
     at: [39.95, -75.17],
     title: 'Louis Kahn’s brick arches',
-    text: 'Invited through Doshi, Louis Kahn designs the Indian Institute of Management at Ahmedabad from 1962: great round openings and flat arches in plain load-bearing brick, tied with concrete. For Indian architects it makes exposed brick respectable again, and housing boards find it saves plaster.',
+    text: 'Invited through Doshi, Louis Kahn designs the Indian Institute of Management at Ahmedabad from 1962: great round openings and flat arches in plain load-bearing brick, tied with concrete. Exposed brick had been used in the city before, but this makes it the pride of a great institution, and many Indian architects follow.',
   },
   {
     id: 'krishna-abroad',
@@ -224,7 +224,7 @@ export const influences: Influence[] = [
     region: 'usa',
     at: [40.72, -73.99],
     title: 'Krishna in New York, and back',
-    text: 'A. C. Bhaktivedanta Swami, who had been living in a temple room at Vrindavan, sails to America in 1965 and founds the International Society for Krishna Consciousness in New York in 1966. In 1975 its marble temple opens at Vrindavan, with foreign devotees among its residents. Hindu temples built by emigrants now stand in most large Western cities.',
+    text: 'A. C. Bhaktivedanta Swami, who had been living in a temple room at Vrindavan, sails to America in 1965 and founds the International Society for Krishna Consciousness in New York in 1966. In 1975 its marble temple opens at Vrindavan, with foreign devotees among its residents. Hindu temples built by emigrants now stand in many large Western cities.',
   },
   {
     id: 'glass-box',
@@ -234,6 +234,6 @@ export const influences: Influence[] = [
     region: 'usa',
     at: [37.39, -122.08],
     title: 'The mirror-glass front',
-    text: 'After 1991 software companies in Bangalore and Gurgaon want offices that look like their clients’. Sealed glass and aluminium panels, unkind to a climate of forty-five degrees, become the sign of success, and are glued to colleges, hospitals and sweet shops in every highway town.',
+    text: 'After 1991 software companies in Bangalore and Gurgaon want offices that look like their clients’. Sealed glass and aluminium panels, unkind to a climate of forty-five degrees, become the sign of success, and are glued to colleges, hospitals and sweet shops in highway towns.',
   },
 ];

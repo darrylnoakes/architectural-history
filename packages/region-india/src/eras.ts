@@ -44,7 +44,7 @@ export const eras: Era[] = [
     to: 320,
     tagline: 'A capital of stupas and sculptors',
     summary:
-      'Saka governors and then the Kushan kings, whose empire reaches from here to the Oxus, make the town their chief seat in India. Its workshops carve images in red spotted sandstone for shrines all over the north, among them some of the first figures of the Buddha. ' +
+      'Saka governors and then the Kushan kings, whose empire stretches from beyond the Oxus to the Ganges plain, make the town their chief seat in India. Its workshops carve images in red spotted sandstone for shrines all over the north, among them some of the first figures of the Buddha. ' +
       'Buddhist and Jain stupas, shrines of nagas and of Vasudeva-Krishna, monasteries and a hall of royal portraits stand in and round it. ' +
       'Streets of brick houses fill the mounds, and the mud rampart is raised again with a smaller fort inside it.',
     traits: ['Stone railings and gateways', 'Stupas on square terraces with tall drums', 'Monasteries of cells round a court', 'Apsidal brick temples', 'Courtyard houses with drains'],
@@ -76,7 +76,7 @@ export const eras: Era[] = [
     summary:
       'The Chinese pilgrim Xuanzang, here about 635, still finds twenty monasteries but fewer monks, and five temples of the gods; after that the monasteries fade and Krishna’s town grows round its temples. ' +
       'Under the Pratihara kings of Kannauj, in the eighth to tenth centuries, the Nagara temple is perfected: a cell under a curved spire crowned by a ribbed stone disc. ' +
-      'Chiefs hold forts of earth and stone. Everything is still posts, beams and corbels: there is no true arch and no lime-built dome.',
+      'Chiefs hold forts of earth and stone. Stone is still built as posts, beams and corbels: the true arch is rare, hidden in a little brickwork, and there is no lime-built dome.',
     traits: ['The curved spire (shikhara) with its amalaka', 'Bases of many mouldings', 'Stepped tanks beside temples', 'Forts of chiefs', 'Monasteries shrinking'],
     materials: ['Red and buff sandstone', 'Iron cramps', 'Mud and reused brick', 'Thatch'],
     color: 0xa06a3a,
@@ -104,7 +104,7 @@ export const eras: Era[] = [
     to: 1526,
     tagline: 'The arch, the dome and lime mortar',
     summary:
-      'The Sultans of Delhi rule the plain through garrisons and land grants. Indian masons build the first mosques from old temple columns, with corbelled arches; within a century they are turning true arches and domes in lime mortar. ' +
+      'The Sultans of Delhi rule the plain through garrisons and officers paid from the land tax of a district. Indian masons build the first mosques from old temple columns, with corbelled arches; within a century they are turning true arches and domes in lime mortar. ' +
       'The Tughluqs like plain battered walls under white plaster, the Lodis fine tombs with touches of blue tile, and stepwells. ' +
       'The town is small and little is recorded of it. In the years after 1500 followers of Chaitanya and of Vallabha come to Braj to find the places of Krishna’s childhood.',
     traits: ['Mosques of reused columns', 'Pointed arches, corbelled and then true', 'Low domes on squinches', 'Battered walls', 'Stepwells'],
@@ -121,7 +121,7 @@ export const eras: Era[] = [
     summary:
       'The town now lies on the imperial road between Agra and Delhi, with walled inns, wells and pillars at every kos (about 3 to 4 km). Under Akbar (1556 to 1605) the two ways of building become one: stone posts, brackets and deep eaves beside arches and domes, all in red sandstone, for mosques, palaces and temples alike. ' +
       'Shah Jahan’s court prefers white marble and cusped arches. ' +
-      'Aurangzeb’s governor builds the great mosque in 1661; in 1669 the emperor orders temples pulled down, and in 1670 the greatest one in the town is demolished.',
+      'Aurangzeb’s governor builds the great mosque in 1661; in 1669, his court chronicle says, the emperor orders temples pulled down, and in 1670 the greatest one in the town is demolished.',
     traits: ['Domed kiosks (chhatri) and stone eaves (chhajja)', 'Framed portals', 'Vaulted temples', 'Caravanserais and kos minars', 'Stone ghats and gardens by the river'],
     materials: ['Red Sikri sandstone', 'Thin lakhauri bricks in lime', 'Polished lime plaster', 'White Makrana marble, very rarely', 'Glazed tile mosaic'],
     color: 0xa84a3c,
@@ -149,8 +149,8 @@ export const eras: Era[] = [
     tagline: 'A second town beside the first',
     summary:
       'The East India Company takes the country from Sindhia in 1803 and lays out a cantonment, and from 1832 a district headquarters, on open ground downstream: straight roads, parade ground, thatched bungalows in wide compounds. ' +
-      'In the old town, now safe from armies, bankers and temple founders build as never before, in brick faced with buff stone carved like lace. ' +
-      'The rising of 1857 burns the offices and bungalows of the new town.',
+      'In the old town, held for a few days by a Maratha army in 1804 and then at peace for fifty years, bankers and temple founders build as never before, in brick faced with buff stone carved like lace. ' +
+      'The rising of 1857 burns the offices and some of the houses of the new town.',
     traits: ['Thatched and flat-roofed bungalows', 'Tuscan verandas', 'Barracks', 'Carved stone fronts over shops', 'Temples like mansions round a court'],
     materials: ['Sun-dried and fired brick', 'Lime plaster', 'Thatch', 'Carved Bharatpur sandstone'],
     color: 0xd0b070,
@@ -208,9 +208,9 @@ export const eras: Era[] = [
     to: 2025,
     tagline: 'Marble, mirror glass and cables',
     summary:
-      'After the reforms of 1991 private money rebuilds the town: concrete houses of four floors on old plots, showrooms, private colleges, apartment towers, and white marble temples by the highway that draw millions of visitors. An expressway passes across the river in 2012. ' +
-      'Cables hang over the bazaar and black water tanks stand on every roof. ' +
-      'The river, its water taken upstream and replaced by sewage, is too dirty to bathe in safely, and people still bathe.',
+      'After the reforms of 1991 private money rebuilds the town: concrete houses of four floors on old plots, showrooms, private colleges, apartment towers, and white marble temples by the highway that draw millions of visitors. An expressway opens on the far bank of the river in 2012. ' +
+      'Cables hang over the bazaar and black water tanks stand on the roofs. ' +
+      'The river, much of its water taken upstream and replaced by sewage, is too dirty to bathe in safely, and people still bathe.',
     traits: ['Tile and stone cladding', 'Mirror glass and metal panels', 'Marble temples lit at night', 'Overhead cables', 'Rooftop water tanks'],
     materials: ['Reinforced concrete', 'Polished stone slabs', 'Vitrified tile', 'Aluminium composite panel', 'Steel sheet'],
     color: 0xd9822b,

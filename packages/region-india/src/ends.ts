@@ -21,8 +21,8 @@ export const mahmud1018: StageEnd = {
   year: 1018,
   fate: 'ruin',
   note:
-    'In December 1018 the army of Mahmud of Ghazni, on its way to Kannauj, took the fort of a chief called Kulchand and then a holy city of stone houses and temples by the river. Mahmud’s secretary al-Utbi, who was not there, says he admired its great temple and had the temples burnt. ' +
-    'Al-Utbi does not name the city; later historians identify it as Mathura.',
+    'In December 1018 the army of Mahmud of Ghazni, on its way to Kannauj, took the fort of a chief called Kulchand and then a walled holy city of stone houses and temples by the river. Mahmud’s secretary al-Utbi, who was not there, says he admired its great temple and had the temples burnt. ' +
+    'The name he gives the city is not plainly Mathura, but later historians identify it so.',
 };
 
 /** The Ghurid conquest of the Doab: battle of Chandawar 1194, Bayana taken a year or two later. */
@@ -30,7 +30,7 @@ export const ghurid1194: StageEnd = {
   year: 1194,
   fate: 'ruin',
   note:
-    'In 1192 the Ghurid army from what is now Afghanistan won the battle of Tarain, north of Delhi, and in 1194 that of Chandawar, on the Yamuna below Agra. Bayana, whose rulers probably held this country, fell a year or two later. ' +
+    'In 1192 the Ghurid army from what is now Afghanistan won the battle of Tarain, north of Delhi, and in 1194 that of Chandawar, on the Yamuna below Agra. Bayana, whose rulers probably held this country, fell a year or two later. When Mathura itself was taken is not recorded in the accounts generally used. ' +
     'Garrisons were placed in the towns, and the first mosques were built with columns from older buildings.',
 };
 
@@ -39,7 +39,7 @@ export const sikandarLodi: StageEnd = {
   year: 1500,
   fate: 'ruin',
   note:
-    'The Tarikh-i-Daudi, written about a century later, says that Sultan Sikandar Lodi (1489 to 1517) had the temples of Mathura ruined and bathing at its ghats forbidden. It gives no year, and no document of his own time is known: about 1500 is a convention.',
+    'The Tarikh-i-Daudi, written about a century later, says that Sultan Sikandar Lodi (1489 to 1517) had the temples of Mathura ruined and forbade Hindus to bathe or be shaved there. It gives no year, and the claim rests mainly on this later account: about 1500 is a convention.',
 };
 
 /** The demolitions that followed Aurangzeb's order of April 1669. */
@@ -47,7 +47,7 @@ export const order1670: StageEnd = {
   year: 1670,
   fate: 'ruin',
   note:
-    'In April 1669 the emperor Aurangzeb ordered provincial governors to pull down temples and schools of the Hindus. The court chronicle Maasir-i-Alamgiri records the demolition of the great Keshava Deva temple at Mathura, built by Bir Singh Deo of Orchha about fifty years before, early in 1670. ' +
+    'The court chronicle Maasir-i-Alamgiri says that in April 1669 the emperor Aurangzeb ordered provincial governors to pull down schools and temples of the Hindus. It also records the demolition, by his order, of the great Keshava Deva temple at Mathura, built by Bir Singh Deo of Orchha about fifty years before, early in 1670. ' +
     'The country round was then in revolt, and its governor had been killed the year before.',
 };
 
@@ -56,8 +56,8 @@ export const durrani1757: StageEnd = {
   year: 1757,
   fate: 'ruin',
   note:
-    'At the beginning of March 1757 a force sent by Ahmad Shah Durrani, the ruler of Afghanistan, broke through the Jats who barred the Delhi road and entered Mathura during the Holi festival. It plundered and burnt the town and killed a great many of its people; Vrindavan and Mahaban suffered in the days after. ' +
-    'Cholera then broke out in the Afghan camp, and the army turned back.',
+    'About 1 March 1757 a force sent by Ahmad Shah Durrani, the ruler of Afghanistan, broke through the Jats who barred the Delhi road and entered Mathura in the days of the Holi festival. It plundered and burnt the town and killed a great many of its people; Vrindavan and the country round Mahaban and Gokul suffered in the two weeks after. ' +
+    'Disease, by most accounts cholera, then broke out in the Afghan camp, and the army turned back at the end of March.',
 };
 
 /** The Company's conquest from Sindhia, September to December 1803, and what was cleared for the new station. */
@@ -73,16 +73,16 @@ export const quake1803: StageEnd = {
   year: 1803,
   fate: 'ruin',
   note:
-    'In the night of 31 August to 1 September 1803 a great earthquake, centred in the Himalaya, shook the plain as far as Calcutta. At Mathura it cracked the domes and gateway of the great mosque of 1661 and threw down houses.',
+    'In the night of 31 August to 1 September 1803 a great earthquake, centred in the Himalaya, shook the plain as far as Calcutta. At Mathura it cracked the gateway of the great mosque of 1661 from top to bottom, threw down the top of one of its minarets and brought down many houses.',
 };
 
-/** The rising of 1857 at Mathura: the night of 29 to 30 May. */
+/** The rising of 1857 at Mathura: 29 May in the district gazetteer, 30 May on Burlton's tombstone. */
 export const rising1857: StageEnd = {
   year: 1857,
   fate: 'ruin',
   note:
-    'At the end of May 1857 the sepoys guarding the treasury at Mathura shot their officer, Lieutenant Burlton, and marched for Delhi with the money. The court offices and bungalows were burnt and the station was plundered; the magistrate, Mark Thornhill, had to leave. ' +
-    'British rule was restored that autumn, and hangings, shootings and confiscations of villages followed.',
+    'On 29 or 30 May 1857 the sepoys guarding the treasury at Mathura shot their officer, Lieutenant Burlton, and marched for Delhi with the money. The court offices and some houses were burnt, the jail was opened and the station was plundered; the magistrate, Mark Thornhill, was away that day and fled to Agra in July. ' +
+    'British rule was restored in October and November, with hangings, shootings and the confiscation of villages.',
 };
 
 /** A date that altered buildings without ending them. */
@@ -103,12 +103,12 @@ export const partition1947: Dated = {
 export const zamindari1952: Dated = {
   year: 1952,
   note:
-    'The Uttar Pradesh Zamindari Abolition and Land Reforms Act, passed in 1951 and in force from July 1952, ended the estates of the landlords (zamindars) and gave most tenants a direct title from the state. Many large houses lost the rents that had kept them up.',
+    'The Uttar Pradesh Zamindari Abolition and Land Reforms Act of 1950, which became law in January 1951 and took effect in July 1952, ended the estates of the landlords (zamindars) and made most of their tenants hold directly from the state. Many large houses lost the rents that had kept them up.',
 };
 
 /** The new economic policy of July 1991. */
 export const liberalisation1991: Dated = {
   year: 1991,
   note:
-    'In July 1991, short of foreign exchange, the government ended most industrial licensing, cut import duties and invited foreign capital. Private cars, cement, tile, glass and bank loans for houses soon became easy to get.',
+    'In July 1991, short of foreign exchange, the government ended most industrial licensing, cut import duties and invited foreign capital. Over the next ten years private cars, tile, glass and bank loans for houses became much easier to get.',
 };
