@@ -112,11 +112,11 @@ export const imperialSarai: BuildingDef = {
     { label: 'Well and ox ramp', note: 'Oxen walk down the slope, hauling a leather bag of water up over a pulley into the trough.', at: [14, 3.0, 8] },
   ],
   modelledOn:
-    'The sarai at Chhata, north of Mathura, which still stands: the two gates with kiosks, the battlements and the eight-sided corner towers. Growse gives its walls as 732 by 694 feet (223 by 212 m), so this one is under half as long and wide and the number of rooms is cut to match. The mosque, the well and the mid-wall towers are generic. Its date is argued over: a recent survey puts the finished building in 1611 to 1615.',
+    'The sarai at Chhata, north of Mathura, which still stands: the two gates with kiosks, the battlements and the eight-sided corner towers. Growse gives its walls as 732 by 694 feet (223 by 212 m), so this one is under half as long and wide and the number of rooms is cut to match. The mosque, the well and the mid-wall towers are generic. Its date is argued over: the district gazetteer of 1911 preferred Akbar’s reign, and a recent survey puts the building in 1611 to 1615, under Jahangir.',
   influences: ['arch-and-dome', 'akbari-synthesis'],
   revisions: [
     { year: 1857, note: 'In 1857 landholders in revolt held the sarai at Chhata. The troops that came up in the autumn blew in one of its corner bastions to get in, set the town on fire and shot twenty-two of its leading men.' },
-    { year: 1876, note: 'A village now lives inside the walls. In 1876 the magistrate, F. S. Growse, had a broad street laid out from gate to gate, which became the bazaar; the fallen bastion has been built up again, square, and many of the old arches are closed with mud to make houses.' },
+    { year: 1876, note: 'A village now lives inside the walls. In 1876 the magistrate, F. S. Growse, had a broad street laid out from gate to gate, which became the bazaar; the fallen bastion has been built up again, square, and here many of the old arches are closed with mud to make houses, as Growse saw in the sarai at Mathura.' },
     { year: 1990, note: 'Brick and concrete houses of two and three storeys now fill much of the court, with water tanks on their roofs. The walls and gates are a protected monument; people still live in some of the rooms.' },
   ],
   build(b) {

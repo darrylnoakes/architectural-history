@@ -19,7 +19,7 @@ export const templeKund: BuildingDef = {
     'Braj counts its kunds in hundreds, nearly all of them rebuilt since.',
   materials: ['buff and red sandstone', 'brick behind the stone', 'lime mortar'],
   modelledOn:
-    'The great stepped tank of Abhaneri in Rajasthan (about the ninth century), at a fraction of its depth, on the plan of a kund of Braj. Potara Kund at Mathura, which Growse described as a very large tank of solid masonry whose steps were dry in every season but the rains, was last restored in his time in 1850, at the cost of the Gwalior state.',
+    'The great stepwell of Abhaneri in Rajasthan (eighth or ninth century, dated by its style), at a fraction of its depth, on the plan of a kund of Braj. Potara Kund at Mathura, which Growse described as a very large tank of solid masonry whose steps were dry in every season but the rains, was last restored in his time in 1850, at the cost of the Gwalior state.',
   revisions: [
     { year: 1850, note: 'About 1850 the worn steps were refaced in new red stone at a raja’s expense, and an arcade with cusped arches was built along one side for pilgrims to rest in.' },
     { year: 1990, note: 'By about 1990 wells and drains had lowered the water under the town. The kund was dry outside the rains, with rubbish on its floor and an electric pump to fill it for festivals.' },

@@ -16,7 +16,7 @@ export const colonyMosque: BuildingDef = {
   style: 'Reinforced concrete with revived forms',
   date: 'c. 1986',
   summary:
-    'A mosque for the families of a new colony, built bit by bit as money came in: from the Friday collection, from shops let on the street front, and from men of the quarter working in the Gulf. ' +
+    'A mosque for the families of a new colony, built bit by bit as money came in: from the Friday collection, from shops let on the street front, and sometimes from men of the quarter working in the Gulf. ' +
     'The structure is an ordinary concrete frame filled with brick, two floors of hall one above the other because the plot is small. The arch, dome and minarets hold nothing up; they are there so that everyone can see what the building is. ' +
     'Paint, glazed bathroom tiles and terrazzo take the place of carved stone, and loudspeakers that of the man who climbed the tower.',
   materials: ['reinforced concrete', 'brick infill, cement plaster and paint', 'glazed ceramic tile', 'terrazzo', 'steel shutters'],

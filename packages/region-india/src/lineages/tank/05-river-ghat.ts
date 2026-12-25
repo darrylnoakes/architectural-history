@@ -28,7 +28,7 @@ export const riverGhat: BuildingDef = {
   summary:
     'The town meets its river on stone steps, broad enough for hundreds to bathe at once and reaching below the lowest water. Eight-sided bastions stiffen them against the flood and carry kiosks for shade. ' +
     'At the most sacred landing, where Krishna is said to have rested after killing the tyrant Kansa, priests sit under straw umbrellas on wooden platforms, and at dusk lamps are swung before the river. ' +
-    'The turtles that Growse saw fed here in the 1870s are few now.',
+    'In the 1870s Growse found the water here swarming with huge turtles, which nearly every visitor fed.',
   materials: ['red sandstone', 'brick', 'lime plaster', 'marble, from the 1700s'],
   modelledOn:
     'Vishram Ghat at Mathura, the middle one of the traditional row of twenty-four. Growse describes its small open court with marble arches facing the water, and buildings put up round it over a century and a half by princely families. The arrangement here is simplified and its first state is a reconstruction.',
@@ -36,13 +36,13 @@ export const riverGhat: BuildingDef = {
   revisions: [
     { year: 1790, note: 'In the 1700s princes paid for new work at the ghat: a row of marble arches facing the water, more kiosks, and a gateway of the kind from which a raja was weighed against gold or grain to be given away.' },
     { year: 1925, note: 'About 1925 the municipality added changing rooms for women, iron rails to hold in the current, and electric lamps.' },
-    { year: 2018, note: 'In the 2010s the ghats were given new red stone, steel railings and floodlights. A pumping station catches part of the sewage that ran into the river, not all of it. The water is unsafe to bathe in, and full of bathers.' },
+    { year: 2018, note: 'By the 2010s this ghat has new red stone, steel railings and floodlights. Pumping stations catch part of the town’s sewage, but some drains still run into the river. Official tests find the water unfit for bathing; pilgrims bathe in it all the same.' },
   ],
   lookFor: [
     { label: 'Steps', note: 'Broad treads broken by landings. In the rains the river climbs most of them; in May it leaves a strip of mud below the last.', at: [-14.5, -0.35, 6.4] },
     { label: 'Bastion (burj)', note: 'A solid eight-sided pier that turns the current away from the steps. Its flat top is a platform for a kiosk.', at: [8.5, -0.3, BZ + 2.4] },
     { label: 'Kiosk (chhatri)', note: 'A dome on eight pillars. On a ghat it is simply shade and a seat above the water.', at: [-8.5, 4.4, BZ] },
-    { label: 'Arch of the lamps', note: 'The arch marks the middle of the ghat, where each evening a priest swings a many-wicked brass lamp towards the river.', at: [0, 5.2, 1.9] },
+    { label: 'Arch of the lamps', note: 'The arch marks the middle of the ghat, where each evening a priest swings a many-wicked brass lamp towards the river. Growse, describing the ghat in the 1870s, does not mention the ceremony, and its age in this form is uncertain.', at: [0, 5.2, 1.9] },
     { label: 'Priests’ platforms', note: 'Wooden seats under umbrellas of straw, passed from father to son. The priest minds the bathers’ clothes and keeps books of the families he serves.', at: [15.5, 1.9, 5.4] },
   ],
   build(b) {

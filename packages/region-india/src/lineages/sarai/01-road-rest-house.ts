@@ -30,7 +30,7 @@ export const roadRestHouse: BuildingDef = {
   date: 'c. 245 BC',
   summary:
     'A halt on a highway of the Mauryan empire: a long mud-walled house under thatch, open in front as a deep veranda where travellers could spread their mats, with a well, a trough and young shade trees. ' +
-    'It is known from words, not from remains. In the seventh of his pillar edicts, of about 242 BC, the emperor Ashoka says that he has had banyans planted along the roads to shade beasts and men, and mango groves, and wells dug and rest houses built at intervals. ' +
+    'It is known from words, not from remains. In the seventh of his pillar edicts, of about 242 BC, the emperor Ashoka says that he has had banyans planted along the roads to shade beasts and men, and mango groves, and wells dug at intervals, and has built what many translators read as rest houses. Others take the word to mean steps down to the water. ' +
     'He adds that earlier kings had done the same, and that he did it so that people would follow the moral law. No such house has been identified on the ground, so the building here is drawn from the common village architecture of the time.',
   materials: ['mud walls with a dung and clay finish', 'timber posts', 'grass thatch', 'stone well kerb', 'polished sandstone post'],
   lookFor: [

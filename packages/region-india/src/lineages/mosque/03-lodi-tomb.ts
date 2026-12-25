@@ -22,7 +22,7 @@ export const lodiTomb: BuildingDef = {
     'The dome is now the point of the building: it stands up on a drum so that it can be seen across the fields. No tomb of this date is known at Mathura itself, so this is a likely one, not a real one.',
   materials: ['rubble and brick in lime mortar', 'lime plaster', 'red and grey sandstone dressings', 'blue glazed tile'],
   modelledOn:
-    'The square tombs of the Lodi period at Delhi (1451 to 1526), especially the Bara Gumbad and Shish Gumbad in the Lodi Gardens, where the mosque beside the first is dated 1494. The orchard and enclosure are generic.',
+    'The square tombs of the Lodi period at Delhi (1451 to 1526), especially the Shish Gumbad in the Lodi Gardens, and the Bara Gumbad near it, which has the same form but no grave and may have been a gate; the mosque beside it is dated 1494. The orchard and enclosure are generic.',
   influences: ['arch-and-dome'],
   lookFor: [
     { label: 'Blind niches in two storeys', note: 'Shallow arched panels in two rows pretend there are two floors. The room inside goes straight up to the dome.', at: [4.4, 7.2, 6.15] },

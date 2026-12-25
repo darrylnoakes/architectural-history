@@ -26,7 +26,7 @@ export const pilgrimsHotel: BuildingDef = {
     { label: 'Mirrored lift shaft', note: 'Reflective glass over the lift and stair. It marks the entrance and says that the building is new.', at: [SX, 19, ZF + 1.8] },
     { label: 'Balconies too small to use', note: 'Each is deep enough to stand on, or to dry a towel. They mostly give the front something to do and hide the air-conditioners.', at: [-9.5, G + 3 * ST + 1.2, ZF + 1.0] },
     { label: 'Lotus and flute', note: 'Plaster signs of Krishna, whose country this is, in place of a name in lights.', at: [SX, TOP + 4.3, ZF + 1.2] },
-    { label: 'Banquet lawn', note: 'Artificial grass, a canopy and a stage behind a wall. Weddings of several hundred guests are the best business of the year.', at: [10, 4.6, -7] },
+    { label: 'Banquet lawn', note: 'Artificial grass, a canopy and a stage behind a wall. Weddings of several hundred guests are often the best business of the year.', at: [10, 4.6, -7] },
     { label: 'Tanks on the roof', note: 'Town water comes for a few hours a day, so every building stores its own in black plastic tanks.', at: [-13.8, TOP + 2.4, -11.5] },
   ],
   modelledOn: 'Generic, after the hotels and guest houses built along the roads to Vrindavan since about 2005.',

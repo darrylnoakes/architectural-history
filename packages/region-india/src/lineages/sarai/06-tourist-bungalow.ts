@@ -20,14 +20,14 @@ export const touristBungalow: BuildingDef = {
   summary:
     'A hotel run by the state for the new kind of traveller: the family, the clerk on his leave allowance, the coach party and the foreign student. Uttar Pradesh set up its tourism corporation in 1974, and it ran plain, cheap hotels, called tourist bungalows, in the towns people wanted to see. ' +
     'The name is all that is left of the bungalow. This is a concrete frame of two storeys filled in with brick, with twenty rooms opening off corridors in the open air, a flat porch, a lawn and a restaurant with a painted frieze. ' +
-    'The brick screens and deep slabs come from the public buildings of Chandigarh and Ahmedabad, in the reduced form that a state engineer could build anywhere.',
+    'The brick screens and deep slabs follow the public buildings of Chandigarh and Ahmedabad, in the reduced form that a state engineer could build anywhere.',
   materials: ['reinforced concrete', 'exposed brick', 'brick screens', 'terrazzo floors', 'steel windows'],
   lookFor: [
     { label: 'Brick screen (jali)', note: 'Bricks laid with gaps shade the stair and let the air through: an old idea in a cheap new material.', at: [-8.4, 5.6, ZC + 0.7] },
     { label: 'Open corridors', note: 'Rooms are reached from a gallery in the open air, which costs little and shades the doors.', at: [4, G + ST + 2.4, ZC] },
     { label: 'Porch slab', note: 'A flat sheet of concrete on four thin posts, reaching out to the drive so that guests step down in the shade.', at: [-8.4, 3.9, 0.6] },
     { label: 'Mural band', note: 'A frieze of coloured shapes along the restaurant: cows, peacocks and lotuses were the usual subjects, and are only hinted at here.', at: [15, 3.7, 4.2] },
-    { label: 'Tour coach', note: 'Corporation coaches ran day trips from Delhi and Agra to the temples.', at: [6, 3.2, 12] },
+    { label: 'Tour coach', note: 'Coaches brought parties from Delhi and Agra to see the temples in a day.', at: [6, 3.2, 12] },
   ],
   modelledOn: 'Generic, after the tourist bungalows that the state corporations of north India built in the 1970s.',
   influences: ['chandigarh', 'indian-modernism'],

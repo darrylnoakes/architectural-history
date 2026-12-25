@@ -2,7 +2,7 @@ import { P, handPump, lamp, mix, neem, tint, type Builder, type BuildingDef } fr
 import { Bag, boxes, deckRing, digRect, floor, pot, sheet, strokes, type Bx, type Rect } from './shared';
 
 /*
- * Stands alone, 30 x 30, its gate on the road at +z. Only the filter bed is dug: 1.6 m deep over
+ * Stands alone, 30 x 30, its gate on the road at +z. Only the ground reservoir is dug: 1.6 m deep over
  * x -14.2 to -2.2, z 1.4 to 11.2; its water stands at y = -0.4, its floor at -1.2.
  */
 const BED: Rect = [-12.2, -4.2, 3.4, 9.2];
@@ -18,17 +18,17 @@ export const waterworks: BuildingDef = {
     'Few houses are connected at first. Most people queue with their pots at a standpost in the street, and castes who may not touch the same well argue over the same tap.',
   materials: ['riveted steel plate', 'rolled steel lattice', 'red pressed brick', 'cast-iron pipes', 'lime mortar and cement'],
   modelledOn:
-    'A general example of the small-town works of the United Provinces. A trial tube well was sunk in Mathura district in 1913, and the town’s supply is said to have begun about 1916 with four of them.',
+    'A general example of the small-town works of the United Provinces. The district gazetteer of 1968 says that Mathura’s own waterworks began in 1916 with four tube wells.',
   influences: ['railway'],
   revisions: [
-    { year: 1965, note: 'By the 1960s the town had outgrown the steel tank. A reinforced concrete tower shaped like a mushroom was built beside it, of the kind that then rose in every Indian town.' },
+    { year: 1965, note: 'By the 1960s the town had outgrown the steel tank. A reinforced concrete tower shaped like a mushroom was built beside it, of the kind that then rose in many Indian towns.' },
     { year: 2000, note: 'About 2000 the old tank was rented out as an advertisement, and plastic pipes ran from the main to houses in the lanes. Water came for an hour or two a day, so every roof had its own tank.' },
   ],
   lookFor: [
     { label: 'Steel tank', note: 'Curved plates riveted together at the works, sent by rail and put up on the spot. The height of the water, not a pump, drives it through the town.', at: [-7.6, 12.2, -3.4] },
     { label: 'Lattice legs', note: 'Columns of light steel braced with rods, the same engineering as a railway bridge.', at: [-4.7, 5.0, -4.1] },
     { label: 'Pump house', note: 'Red brick with round windows and a tall chimney for the boiler that drove the first pumps.', at: [7.4, 5.4, -2.4] },
-    { label: 'Filter bed', note: 'Water sinks slowly through sand, and a living film on its surface removes most of the germs.', at: [-8.2, 0.4, 6.3] },
+    { label: 'Reservoir', note: 'Water pumped from the tube wells stands in an open brick tank before the engine lifts it to the tank overhead. It is in two halves, so that one can be emptied and cleaned while the other serves.', at: [-8.2, 0.4, 6.3] },
     { label: 'Standpost', note: 'A public tap on the road. Fetching water stays the work of women and girls, but the walk is shorter.', at: [4.4, 1.6, 14.1] },
   ],
   build(b) {
@@ -36,7 +36,7 @@ export const waterworks: BuildingDef = {
     const later = b.since(1965), last = b.since(2000);
     const steel = mix(P.steel, P.giSheet, 0.4);
 
-    // ---- the filter bed
+    // ---- the ground reservoir, in two halves
     digRect(b, [BED[0] - 2, BED[1] + 2, BED[2] - 2, BED[3] + 2], 1.6);
     const pave: Rect = [BED[0] - 2.1, BED[1] + 2.1, BED[2] - 2.1, BED[3] + 2.1];
     floor(b, pave, 0.08, 0.3, P.kotaStone, [BED]);

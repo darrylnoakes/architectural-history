@@ -25,12 +25,12 @@ export const dargah: BuildingDef = {
     'The forms are those of the great Mughal tombs brought down to this scale: a slightly swelling dome, cusped arches, pierced screens. Round it grow the things a living shrine collects: other graves, an old banyan, a tank, a pavilion for the singers.',
   materials: ['small lakhauri brick', 'burnished lime plaster', 'pierced sandstone screens', 'cloth, thread and flags'],
   modelledOn:
-    'A generic shrine of the 1700s. The saint’s tomb at Fatehpur Sikri (1580 to 1581, later faced in marble) gives the plan of a square chamber inside a screened veranda. Growse’s District Memoir (third edition 1883) mentions Muslim shrines at several places in the district, among them Noh Jhil, but describes none like this in detail.',
+    'A generic shrine of the 1700s. The saint’s tomb at Fatehpur Sikri (1580 to 1581, later faced in marble) gives the plan of a square chamber inside a screened veranda. Growse’s District Memoir (third edition 1883) mentions Muslim shrines at several places in the district, among them one at Noh Jhil and one at Mahaban built, he says, about a century before by Nawab Sulaiman Beg, but describes none like this in detail.',
   revisions: [
     { year: 1930, note: 'About 1930 the keepers of the shrine cover the forecourt with corrugated iron sheet on iron posts, to shade the crowd at the fair, and put up a clock to show the hours of prayer.' },
   ],
   lookFor: [
-    { label: 'Swelling dome', note: 'The dome bulges a little beyond its drum before it closes to a point, with a collar of petals under the finial. By now every small tomb has this shape.', at: [1.5, 9.9, -3.55] },
+    { label: 'Swelling dome', note: 'The dome bulges a little beyond its drum before it closes to a point, with a collar of petals under the finial. By now many small tombs have this shape.', at: [1.5, 9.9, -3.55] },
     { label: 'Pierced screen (jali)', note: 'Stone cut through in a pattern, so that visitors can see in to the grave. They tie a coloured thread to it with a wish and come back to untie one if it is granted.', at: [4.0, 2.4, -0.65] },
     { label: 'Cusped arch', note: 'The arch has a scalloped edge. The form belonged to Shah Jahan’s palaces in the 1630s and is common property a century later.', at: [1.5, 4.2, -0.6] },
     { label: 'Singers’ pavilion', note: 'An open hall facing the tomb, where qawwali, the devotional song of the Sufis, is sung on Thursdays and at the fair.', at: [11.6, 3.6, 1.2] },

@@ -22,13 +22,13 @@ export const pillaredMosque: BuildingDef = {
   style: 'Early Sultanate, built with reused columns',
   date: 'c. 1210',
   summary:
-    'The first Friday mosque of the town, built for a garrison and its converts within a few years of the Ghurid conquest of 1192 to 1196. The plan is new here: a court for the whole congregation, cloisters round it, and a deeper hall against the wall that faces Mecca. ' +
+    'The first Friday mosque of the town, built for the garrison and the first Muslims of the town within a generation of the Ghurid conquest of 1192 to 1196. The plan is new here: a court for the whole congregation, cloisters round it, and a deeper hall against the wall that faces Mecca. ' +
     'The way of building is the old one. Local masons set stone pillars one on another to gain height and laid brackets, beams and flat slabs across them. ' +
     'The pillars came from temples: at Kaman, some 50 km from Mathura, where such a mosque still stands, they carry carved Hindu figures, with the faces and limbs mostly cut away, and one is inscribed with a salutation to Siva. ' +
-    'Arches were asked for before anyone here knew how to build them, so the screen in front of the hall only has their shape.',
+    'Arches were asked for before the masons here were used to building them, so the screen in front of the hall only has their shape.',
   materials: ['reused sandstone pillars and slabs', 'red and grey sandstone blocks', 'lime mortar', 'lime plaster on the small domes'],
   modelledOn:
-    'The Chaurasi Khamba mosque at Kaman in Braj (about 1200): the pillared court open on the north side, hall three aisles deep, plain high entrance, niche and pulpit. The screen of corbelled arches is not at Kaman; it is taken, much reduced, from the Quwwat al-Islam mosque at the Qutb, Delhi (screen of 1198).',
+    'The Chaurasi Khamba mosque at Kaman in Braj (usually dated about 1200; Alexander Cunningham thought he read on its gate the name of Iltutmish, sultan from 1211): the pillared court open on the north side, hall three aisles deep, plain high entrance, niche and pulpit. The screen of corbelled arches is not at Kaman; it is taken, much reduced, from the Quwwat al-Islam mosque at the Qutb, Delhi (screen of 1198).',
   influences: ['arch-and-dome'],
   lookFor: [
     { label: 'Pillars set in two tiers', note: 'Each support is two short reused pillars, one standing on the other. A temple hall was low; a mosque was wanted higher.', at: [14.9, 2.9, 3.05] },

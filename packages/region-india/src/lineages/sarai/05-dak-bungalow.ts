@@ -43,7 +43,7 @@ export const dakBungalow: BuildingDef = {
   date: 'c. 1872',
   summary:
     'A rest house kept by the government on a main road, first for the post (dak) and its passengers and then for any officer or European traveller. It is the plainest kind of bungalow: a dining room in the middle, a bedroom with dressing room and bath on each side, and a deep veranda all round under a tiled roof. ' +
-    'A cook, the khansama, lived behind and served dinner, which by every traveller’s account was a chicken that had been alive when the guest arrived. ' +
+    'A cook, the khansama, lived behind and served dinner, which by many a traveller’s account was a chicken that had been alive when the guest arrived. ' +
     'Guests paid a fixed fee and moved on when others needed the room. In practice it served officials and Europeans; pilgrims and ordinary travellers went to the sarai or the dharamshala.',
   materials: ['brick with lime plaster', 'country tiles on timber', 'lime and brick-dust floors', 'teak doors with slats'],
   lookFor: [

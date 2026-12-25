@@ -15,7 +15,7 @@ export const kushanTank: BuildingDef = {
   summary:
     'Water is now a gift with a name on it. A donor has had a square tank built of the big flat bricks of the age, its walls stepped inwards as they go down so that the earth behind cannot push them over, and a slab at the edge records the good deed. ' +
     'On the bank a platform with a stone railing holds an upright stone with a cobra’s hood: the serpent spirit, or naga, who guards the water and sends the rain. ' +
-    'An inscription of the time of the governor Sodasa, about the beginning of our era, tells of a Brahmin of Mathura who gave tanks, a well, a garden and a hall.',
+    'An inscription of the time of the governor Sodasa, about the beginning of our era, tells of the wife of his treasurer, a Brahmin, who gave a tank, a well, a garden and a hall.',
   materials: ['large fired bricks', 'red spotted sandstone', 'timber', 'clay tiles'],
   modelledOn:
     'A general reconstruction from the inscribed gifts of tanks at Mathura, the brick tanks reported from Kankali Tila and beside the royal shrine at Mat, and the carved serpent stones in the museum there. The hall is imagined from the reliefs.',

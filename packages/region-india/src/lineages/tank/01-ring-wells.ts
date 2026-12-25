@@ -19,7 +19,7 @@ export const ringWells: BuildingDef = {
   date: 'c. 250 BC',
   summary:
     'A yard where a quarter of the town fetches its water. The soil of the river bank is soft, so a shaft dug in it falls in unless it is lined: here a potter has fired hoops of clay, and they are stacked one on another from the bottom to the top. ' +
-    'Some of these ring wells gave water; others, close to houses, were soak-pits that took dirty water away. ' +
+    'What each ring well was for is argued over: some gave water, while others, above all those close to houses, are read as soak-pits that took dirty water away. Both uses are shown here. ' +
     'Beside them is a pond edged with fired brick, still a costly material, with a ramp for the cattle.',
   materials: ['fired clay rings', 'clay and dung floor', 'large fired bricks', 'bamboo', 'mud and thatch'],
   modelledOn:

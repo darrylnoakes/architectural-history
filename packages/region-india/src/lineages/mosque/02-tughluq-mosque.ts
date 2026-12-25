@@ -24,12 +24,12 @@ export const tughluqMosque: BuildingDef = {
     'There is almost no carving: five arches, three low domes, a row of plaster roundels. Since the pillared mosque, the arch has changed from a shape into a structure.',
   materials: ['rubble in lime mortar', 'white lime plaster', 'grey stone lintels and brackets'],
   modelledOn:
-    'The mosques of Delhi from the reign of Firoz Shah Tughluq (1351 to 1388) and just before, above all Khirki (plinth with cells, tapering towers) and Begumpur (arcaded prayer hall), at about a fifth of their size. No mosque of this date is known to stand at Mathura; this is what a small town might have had.',
+    'The mosques of Delhi from the reign of Firoz Shah Tughluq (1351 to 1388) and just before, above all Khirki (plinth with cells, tapering towers) and Begumpur (arcaded prayer hall), at a fraction of their size. No mosque of this date is known to stand at Mathura, and F. S. Growse in the 1870s found no building there to fill the years from about 1200 to the 1500s; this is what a small town might have had.',
   influences: ['arch-and-dome'],
   lookFor: [
     { label: 'Leaning (battered) wall', note: 'The walls are thicker at the foot than at the top, so their outer faces slope. It steadies a wall of rough stone, and became the mark of the period.', at: [13.25, 5.2, -13.4] },
-    { label: 'Tapering corner tower', note: 'A solid round buttress, not a minaret: there is no stair inside. The call to prayer was given from the roof.', at: [-13.3, 7.4, -7.3] },
-    { label: 'True arch with a lintel', note: 'A pointed arch of wedge-shaped stones spans the bay, and a flat stone beam crosses it at the springing. The old way and the new way share the load.', at: [0, 5.75, -7.2] },
+    { label: 'Tapering corner tower', note: 'A solid round buttress, not a minaret: there is no stair inside. The call to prayer was probably given from the roof.', at: [-13.3, 7.4, -7.3] },
+    { label: 'True arch with a lintel', note: 'A pointed arch of stones set on edge, each leaning on the next, spans the bay, and a flat stone beam crosses it at the springing. The old way and the new way share the load.', at: [0, 5.75, -7.2] },
     { label: 'Low dome', note: 'Three shallow domes of rubble and mortar sit straight on the roof on short eight-sided drums.', at: [0, 10.8, -9.2] },
     { label: 'Plaster roundels', note: 'A line of plain discs is the only ornament. Plaster work like this was often coloured; the colour has nearly always gone.', at: [-5, 7.6, -7.3] },
   ],

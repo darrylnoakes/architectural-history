@@ -25,7 +25,7 @@ export const stepwell: BuildingDef = {
     'A small mosque and a tomb on the terrace share in the merit of giving water.',
   materials: ['rubble masonry', 'lime plaster', 'grey-red dressed stone', 'strong lime mortar'],
   modelledOn:
-    'Rajon ki Baoli at Mehrauli, Delhi, credited to Daulat Khan and dated 1506 by an inscription there: the long stair, arcaded walls, shaft, mosque and pillared tomb, here at about half the depth. Nearer by, Growse saw a very deep stepwell of seventy steps or more, with a ruined mosque and tomb beside it, by the road at Akbarpur; it was said to be some two centuries old in his time.',
+    'Rajon ki Baoli at Mehrauli, Delhi, credited to Daulat Khan and dated 1506 by an inscription there: the long stair, arcaded walls, shaft, mosque and pillared tomb, here at about half the depth. Nearer by, Growse saw a very deep stepwell of seventy steps, with a ruined mosque and tomb beside it, by the road at Akbarpur; it was said to be some two centuries old in his time.',
   influences: ['arch-and-dome'],
   lookFor: [
     { label: 'The stair', note: 'Thirty-five steps here, broken by landings. As the water sinks through the dry months, the way down to it simply grows longer.', at: [0, -1.4, 14.5] },
