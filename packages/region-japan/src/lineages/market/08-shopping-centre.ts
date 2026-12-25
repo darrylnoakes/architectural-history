@@ -19,7 +19,7 @@ const WHITE = 0xf1f5ff;
 
 /** A town bus about 10 m long, nose toward local +X. */
 function bus(b: Builder, x: number, z: number, rotY: number): void {
-  b.group({ at: [x, 0.06, z], rotY }, () => {
+  b.group({ at: [x, 0.11, z], rotY }, () => {
     b.box(9.8, 2.5, 2.35, P.white, { at: [0, 0.4, 0] });
     b.box(9.84, 0.5, 2.39, P.cladRed, { at: [0, 0.75, 0], ...j });
     b.box(9.2, 0.9, 2.41, P.windowDark, { at: [-0.1, 1.6, 0], ...j });
@@ -57,7 +57,7 @@ export const shoppingCentre: BuildingDef = {
     const zc = (ZF + ZB) / 2;
 
     // ---- the ground: asphalt, a planted edge to the road, the pavement before the shops
-    b.box(120, 0.05, 84, P.tarmac, { at: [0, 0, 0], ...j });
+    b.box(120, 0.1, 84, P.tarmac, { at: [0, 0, 0], ...j }); // (thick enough not to flicker against the ground from far off)
     b.box(w + 6, 0.16, 5.4, P.paving, { at: [xc, 0, ZF + 2.7], ...j });
     for (const [x0, x1] of [[-59.5, -39], [-31, 26], [34, 59.5]] as const) {
       b.box(x1 - x0, 0.2, 2.2, P.concrete, { at: [(x0 + x1) / 2, 0, 40.6], ...j });
@@ -70,7 +70,7 @@ export const shoppingCentre: BuildingDef = {
     const line = (lx: number, lz: number, len: number, along = false) => {
       const g = new THREE.PlaneGeometry(along ? len : 0.12, along ? 0.12 : len);
       g.rotateX(-Math.PI / 2);
-      g.translate(lx, 0.075, lz);
+      g.translate(lx, 0.125, lz);
       paint.push(g);
     };
     const cars = [P.white, P.aluminium, P.black, P.cladGrey, P.white, P.cladBlue, P.cladRed, P.sidingBeige];
@@ -80,7 +80,7 @@ export const shoppingCentre: BuildingDef = {
       for (const s of [-1, 1]) {
         for (let i = 0; i < n; i++) {
           if (!b.chance(full)) continue;
-          simpleCar(b, [x0 + (i + 0.5) * 2.6, 0.06, z + s * 2.6], b.chance(0.5) ? 0 : Math.PI, b.pick(cars), b.chance(0.4) ? 'van' : 'car');
+          simpleCar(b, [x0 + (i + 0.5) * 2.6, 0.11, z + s * 2.6], b.chance(0.5) ? 0 : Math.PI, b.pick(cars), b.chance(0.4) ? 'van' : 'car');
         }
       }
       for (const ex of [x0 - 1.4, x0 + n * 2.6 + 1.4]) {
@@ -91,10 +91,10 @@ export const shoppingCentre: BuildingDef = {
     row(17.6, -42, 30, 0.42);
     row(33.0, -29, 25, 0.24);
     for (let i = 0; i < 9; i++) line(47, -18 + i * 2.6, 9, true);
-    for (let i = 0; i < 8; i++) if (b.chance(0.4)) simpleCar(b, [44.6 + (i % 2) * 5, 0.06, -16.7 + i * 2.6], Math.PI / 2, b.pick(cars), 'car');
+    for (let i = 0; i < 8; i++) if (b.chance(0.4)) simpleCar(b, [44.6 + (i % 2) * 5, 0.11, -16.7 + i * 2.6], Math.PI / 2, b.pick(cars), 'car');
     for (const g of paint) b.add(g, P.white, j);
     // arrows on the lanes
-    for (const [x, z, r] of [[-20, 25.2, 1], [12, 25.2, -1], [-35, 36, 0], [30, 36, 2]] as const) b.add(new THREE.ConeGeometry(0.7, 0.02, 3).scale(1, 1, 1.6), P.white, { at: [x, 0.08, z], rotY: (r * Math.PI) / 2, ...j });
+    for (const [x, z, r] of [[-20, 25.2, 1], [12, 25.2, -1], [-35, 36, 0], [30, 36, 2]] as const) b.add(new THREE.ConeGeometry(0.7, 0.02, 3).scale(1, 1, 1.6), P.white, { at: [x, 0.13, z], rotY: (r * Math.PI) / 2, ...j });
     for (const [x, z] of [[-24, 25.3], [4, 25.3], [32, 25.3], [48, 8]] as const) {
       b.cyl(0.12, 8, P.steel, { at: [x, 0, z], rTop: 0.08, segs: 6 });
       b.box(2.6, 0.12, 0.4, P.steel, { at: [x, 8, z] });

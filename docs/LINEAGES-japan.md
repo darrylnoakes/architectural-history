@@ -191,59 +191,70 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-The planner finalises this; authors need it to know what stands beside them. World axes: +x east, +z
-south. The ground is near level at y = 0 and all water stands at y = -1.2.
+As built in `packages/region-japan/src/site.ts`, `plots.ts` and `town/`. World axes: +x east, +z south. The
+plain is level at y = 0 and all water stands at y = -1.2. Coordinates are metres.
 
-**The ground.** The lake fills the west edge (`Site.lake`). The river runs from the hills in the east to
-the lake in the west along the engine's one `river`, channel half-width 8 at the bridge plots, and the
-highway runs north to south across it. A low hill stands by the lake north of the river mouth, its top
-levelled for the `castle` plot; the castle models carry their own terraces and stone walls, so the hill
-itself need rise only a few metres. The wooded hills begin at the north-east edge.
+**The ground.** The lake fills the west side (`Site.lake`, its sheet ending at x -230); every plot on the
+water has its back edge on that line, and between the quays the shore wanders a few metres west of it. The
+river runs west along z = 0 to the lake. The highway runs north and south at x = 88 and crosses it at the
+great bridge. The castle's hill stands by the lake at (-170, -232): a level top of 84 x 96 m, 4 m high, with
+slopes 14 m wide; the castle models bring their own terraces and stone walls. Wooded hills rise to the
+north-east and the east, and mountains stand across the lake.
 
-**Before 1603** the settlement is smaller and somewhere else: on the highway at the river crossing,
-south-east of the later castle.
-- Yayoi: the ditched village (`gate` first stage), three or four pit houses, two farms, the first paddies
-  on the wet ground towards the lake, and from AD 100 the chief's hall.
-- Kofun: the chief's moated house near the crossing, and the keyhole tomb on a rise among the fields to
-  the south-east, which stays for good.
-- Asuka and Nara: the district office, the tiled temple east of it, the post station and the market on the
-  straight state road, the timber bridge, fields on the square jori grid.
-- Heian to Muromachi: office and post station gone, the temple refounded in the hills to the north-east
-  above the shrine; the shinden house, later the warrior's, on the chief's old ground; the market and a
-  short street of board-roofed houses at the crossing; a self-governing village with its gate to the south;
-  the fort on the hill by the lake.
-- 1571 to 1600: shrine and hill temple struck in 1571 to 1573, the stone castle on the hill from 1578 and in
-  ruins from 1600.
+**The old settlement, to 1603**, is south of the river on both sides of the highway.
+- From 300 BC a few pit houses, a farm and small uneven paddies near the river mouth. From 200 BC to AD 250
+  three ring ditches about (8, 78), with nine houses, two raised stores and a watchtower inside.
+- The chief's hall of 100 and the moated hall of 450 stand at (120, 52), across the highway. The keyhole
+  tomb of 360 lies at (200, 250) with two round mounds beside it, and stays for good.
+- From 675 the tiled temple at (172, 100), from 710 the district office at (116, 102), the post station and
+  the market on the highway, and the land grid: country lanes on lines 109 m apart, square paddies between
+  them, kept until 1974.
+- In the middle ages the temple is refounded on the hill road at (355, -440), east of the shrine at
+  (230, -440); the shinden house, the warrior's and the shoin house follow each other at (120, 52); boats
+  land at (-215, -38); a village of four farms closes itself in with a moat (1380 to 1612) on the old ring's
+  ground; forts and then the stone castle stand on the hill by the lake.
+- The wars of 1573 strike three houses and the market; the shrine burns in 1571 by its own history.
 
-**The refounding, 1603 to 1622, must be visible.** Give the old crossing's houses, market and warrior's
-house `until: 1603`, and let the new streets start as cleared, laid-out ground, with the first new plots in
-1606 to 1622. What stays put: the shrine, the hill temple, the tomb, the bridge (rebuilt on its line), the
-farms outside the new outer moat. New: three moats fed from the lake, the inner round the hill, the middle
-round the retainers' houses and the lord's garden, the outer round the merchants' streets; the harbour on
-the lake beside the castle; the masugata gate where the highway crosses the outer moat; merchants' and
-craftsmen's streets in deep narrow plots east and south of the castle (`home`, `market`, `bank`, `inn`,
-`theatre`, `works` in its craft stages), with every second crossing staggered; the town office at the main
-crossing; the parish temple in a temple row on the east edge; foot soldiers' rows (`nagaya`) south of the
-outer moat. At Hikone a river was moved into a new bed for this; the engine's river keeps one line, so
-here it is only banked.
+**The refounding, 1603.** The houses, market, lord's house and landing are cleared, and the town moves over
+the river.
+- Three moats fed from the lake: the inner round the hill (z -300 and -164, x -108), the middle carrying its
+  south side east and turning north at x 58, the outer round the town (z -329, x 225, z -70).
+- The masugata gate stands where the highway meets the outer moat, at (88, -81). Its trap turns the road east
+  to the main street (x 112), which runs north and rejoins the old line beyond the moat.
+- The harbour street (z -111) runs from the castle harbour at (-215, -111) to the main crossing, with the town
+  office. The streets east of the main street do not meet those west of it: the crossings are staggered.
+- The retainers' houses, the lord's garden and later the domain school lie between the inner and middle moats
+  (samurai street, z -176); the temple row in the north-east corner; the foot soldiers' rows on a lane outside
+  the outer moat (z -41).
+- Plank-roofed houses go up between 1603 and 1614 on the harbour and main streets; the streets behind fill
+  from 1640 to about 1720; from 1650 houses return along the highway south of the bridge.
 
-**After 1868.** The outer moat is filled in parts for streets from the 1870s and the gate's trap of stone
-walls is left empty. The railway runs north to south along the east edge of the old town from 1889, with
-the station, the mill, the station inn and the bank street towards it; the first station of 1882 stands
-apart, at the harbour, because trains met boats there. From the 1920s the rayon works and long school lie
-east of the line; from the 1950s danchi, factories and schools spread among the paddies; the Shinkansen
-viaduct (1964) and the expressway run further east, with the clean plant at the interchange (1991); the
-bypass and the shopping centre (1996) lie to the south; the lake hotel, the resort tower and the flood
-gate stand on the shore south of the river mouth, away from the castle.
+**After 1868.** The gate goes in 1873 and its stone walls stay; a road round it follows in 1885. The first
+station (1882) stands on the shore north of the castle at (-220, -360), where trains met steamers, and its
+line closes in 1903. The main line of 1889 runs north and south at x 295, with the station at (289, -184) on
+its own street over the filled north part of the outer moat's east side. The rest of the north side goes in
+1935 and the south-east corner in 1955; the inner and middle moats and the stretches by the gate remain.
+Mulberries and tea grow where the retainers' houses stood until the girls' school of 1937. The brick mill
+(1896) and the rayon works (1927) lie east of the line, then the long school, the danchi (1958), the slab
+school (1966) and the estates of the 1980s; the Shinkansen viaduct (1964) at x 541 and the expressway (1963)
+at x 648, with the clean plant beside its interchange. South of the river the lake hotel (1934) and the resort
+tower (1989) stand on the shore road, and the shopping centre (1996) and the second factory on the bypass of
+1975 (z 320). The arcade covers part of the harbour street from 1961; one plastered shop stays.
 
-**What the war did.** In 1945 strike one mill or factory plot (`airRaid1945`) and clear one short row of
-houses by the station (`firebreak1945`), which rebuilds as `estate-house` or becomes a street. Nothing
-else burns.
+**The land.** The jori paddies are closed by whatever is built on them and are joined into large fields in
+1974; plastic houses follow, and solar panels from 2012.
 
-**Kept for good** (one plot each, unless a paragraph below says more): the keyhole tomb, a medieval temple
-hall, the momoyama shrine, the keep, a lattice machiya, three or four tiled machiya, a foot soldier's house,
-the stroll garden, a merchant's house, the honjin, the playhouse, the lake station, the tower school, the
-black bank, a brick mill, the Vories house, a thatched farmhouse.
+**What the twentieth century did.** The Anegawa earthquake of 1909 strikes one farm on the north road. In
+July 1945 a row by the station is cleared for a firebreak and becomes a car park, and the rayon works is hit;
+it is a ruin until the food factory of 1962. About fifteen town houses are pulled down between 1965 and 1997
+and leave car parks or small detached houses.
+
+**Kept for good**: the keyhole tomb, the medieval hall on the hill, the zen temple, a parish temple, the noh
+stage, the castle, the lattice, tiled and tall town houses in roughly equal thirds, four foot soldiers' rows,
+the stroll garden, a merchant's house, the honjin and three other inns, two breweries, the float store, the
+playhouse, the cinema, the lake station, the tower school, the town hall, the column bank, the brick mill,
+the Vories school and house, the glass bank, two thatched farmhouses and one with a gatehouse. The shrine has
+one plot and goes through all its stages.
 
 **Height.** Nothing in the old town but the keep stands above about 12 m before 1925, or above about 20 m
 after; the two tall towers belong to the station (2014) and the shore (1989).
