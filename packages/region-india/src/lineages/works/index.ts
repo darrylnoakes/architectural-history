@@ -34,7 +34,7 @@ const lineage: Lineage = {
       end: {
         year: 1890,
         fate: 'ruin',
-        note: 'From the later seventeenth century indigo from other countries undercut that of Bayana and the Doab, and in the nineteenth Bengal and Bihar took what was left of the trade. The vats crack, fill with silt and are ploughed round.',
+        note: 'From the later seventeenth century indigo from other countries undercut that of Bayana and the Doab, and in the nineteenth Bengal and Bihar led the trade. Planting revived in the Doab for a time, but in newer factories. These old vats crack, fill with silt and are ploughed round.',
       },
       def: indigoVats,
     },

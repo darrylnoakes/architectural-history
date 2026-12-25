@@ -133,17 +133,17 @@ export const refugeeColony: BuildingDef = {
   summary:
     'In August 1947 British India was divided into India and Pakistan, and millions of people crossed the new borders in both directions. The census of 1951 counted 12,299 displaced persons in the district of Mathura, 73.5 per cent of whom had come in 1947. ' +
     'These quarters are for such families, from West Punjab, Sind and the North-West Frontier. Each has one room or two, a veranda and a walled yard, in plain brick on straight streets, and shops with a flat above stand on the road so that traders can start again. Until the quarters were ready families lived in camps and tents, and one tent is still up. ' +
-    'It is the first housing on this plot laid out as a grid by an office. The families were soon owners, and they began to build upward.',
+    'It is the first housing on this plot laid out as a grid by an office. In time many of the families became owners, and they began to build upward.',
   materials: ['plain brick', 'stone roofing slabs', 'lime and cement mortar'],
   lookFor: [
     { label: 'One room and a veranda', note: 'Eighteen quarters to nearly the same plan. The small differences to begin with are a second room at the end of the veranda.', at: [10, 1.9, 7.6] },
     { label: 'Walled yard', note: 'Cooking, washing and sleeping in summer went on here, behind a wall high enough for privacy.', at: [5.8, 1.9, -0.6] },
-    { label: 'Shop with a flat over it', note: 'The gazetteer calls them shop-cum-flats: a trade below and a home above, on the road.', at: [-15.6, 3.2, 15.6] },
+    { label: 'Shop with a flat over it', note: 'The gazetteer calls them shops-cum-flats: a trade below and a home above, on the road.', at: [-15.6, 3.2, 15.6] },
     { label: 'Slab roof', note: 'Slabs of stone laid flat from wall to wall. It is cool to sleep on in summer, and it is a floor waiting for another room.', at: [14.2, 3.3, 3.8] },
     { label: 'Hand pump', note: 'One for the whole lane at first.', at: [3.4, 1.5, 11.2] },
   ],
   modelledOn:
-    'Generic. The district gazetteer of 1968 records what was built here: the Shri Krishna co-operative housing society at Mathura was lent Rs 610,000 and built 171 quarters, and 19 shop-cum-flats, 91 shops and 16 tenements went up at Vrindavan between 1949 and 1953.',
+    'Generic. The district gazetteer of 1968 records what was built here: the Shri Krishna co-operative housing society at Mathura was lent Rs 610,000 and built 171 quarters. Between 1949 and 1953, 19 shops-cum-flats and 91 shops were put up as well, and 16 tenements at the refugee colony in Vrindavan.',
   revisions: [
     { year: 1968, note: 'After twenty years no two quarters are alike. As each family found the money it added a room on the roof, a whole upper floor or a new front, and painted it. The last tent went long ago.' },
     { year: 1998, note: 'The road has become a main shopping street. One shop has been pulled down for a four-storey showroom in mirror glass, and water tanks, dish aerials and third floors stand on the quarters behind.' },

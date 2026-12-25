@@ -37,7 +37,7 @@ export const museum: BuildingDef = {
     { label: 'Sculptures in the yard', note: 'Pieces of red stone from the ruins of the Kushan city, shown here as plain blocks. Growse wrote that many were still lying about in the garden of his old bungalow.', at: [-11.6, 1.5, 4.6] },
   ],
   revisions: [
-    { year: 1930, note: 'In 1930 the sculptures moved to a new and much larger museum in red sandstone in Dampier Park, built round a garden. The old rooms went to other uses, with electric light and a notice board; in recent years they have again held part of the collection.' },
+    { year: 1930, note: 'In 1930 the sculptures moved to a new and much larger museum in red sandstone in Dampier Park, built round a garden. The old rooms went to other uses, with electric light and a notice board; later they were used to store part of the collection.' },
   ],
   build(b) {
     const stone = mix(P.buffSandstone, P.sikriRed, b.range(0.13, 0.18));

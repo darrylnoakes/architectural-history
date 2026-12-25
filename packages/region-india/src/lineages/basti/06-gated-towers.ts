@@ -81,8 +81,8 @@ export const gatedTowers: BuildingDef = {
   date: 'c. 2014',
   summary:
     'Flats on the highway behind a wall, sold from a brochure with a name from the stories of Krishna. A company buys fields, stacks a hundred or more flats over a floor of parking, and offers what the town does not: lifts, a guard, a generator, a lawn and water from its own borehole. ' +
-    'Many of the buyers live in or near Delhi and want a second home for festivals and weekends, so on most nights few windows are lit. ' +
-    'Here the third tower has stopped at its frame. Developers often sell flats before they are built and use the money elsewhere, and all over northern India buyers have waited years for theirs.',
+    'Such flats are advertised to people in and near Delhi as a second home for festivals and weekends. How many stand empty is not recorded; in this model few windows are lit. ' +
+    'Here the third tower has stopped at its frame. Flats are commonly sold before they are built. Some developers have run short or used the money elsewhere, and round Delhi above all many buyers have waited years for theirs.',
   materials: ['reinforced concrete frame', 'concrete block', 'textured exterior paint', 'aluminium windows', 'moulded plaster and glass-fibre ornament'],
   lookFor: [
     { label: 'Guarded gate', note: 'A cabin, a barrier and a register for visitors. The domes are thin shells for show.', at: [0, 7.2, 24.4] },

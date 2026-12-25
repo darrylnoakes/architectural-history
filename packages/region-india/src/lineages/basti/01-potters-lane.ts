@@ -91,7 +91,7 @@ export const pottersLane: BuildingDef = {
     { label: 'Country tile', note: 'Small clay tiles (khaprail) last longer than thatch and do not catch fire.', at: [-12, 3.6, 7.9] },
   ],
   modelledOn:
-    'Generic. No such lane of the seventeenth century survives here. The houses are taken from mud houses of the district in later times. Separate leather workers’ quarters are mentioned in British accounts of the region, such as William Crooke’s of 1896.',
+    'Generic. No such lane of the seventeenth century survives here. The houses are taken from mud houses of the district in later times. Separate leather workers’ quarters are mentioned in British accounts of the region, such as William Crooke’s of 1896, and a well of their own in G. W. Briggs’s book of 1920.',
   revisions: [
     { year: 1980, note: 'The constitution of 1950 abolished untouchability, and an act of 1955 made it an offence to keep anyone from a well or a tap on that ground. In many places separate wells went on for decades. By about 1980 there is a steel hand pump on each side of the drain and electric wire has reached the lane.' },
   ],

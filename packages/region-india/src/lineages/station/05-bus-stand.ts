@@ -135,7 +135,7 @@ function build(b: Builder): void {
   people(b, [[-7.6, 0.06, 9.0], [-9.2, 0.06, 9.3], [2.4, 0.3, 0.2], [9.8, 0.06, 16.9], [-14, 0.3, -1], [11.6, 0.3, -3]]);
   bundles(b, [[3.1, 0.3, 0.5], [-8.4, 0.06, 8.7], [12.3, 0.3, -3]]);
 
-  // the yard wall behind; from about 1990 shops take its place on three sides
+  // the yard wall behind; from about 1990 shops take its place on two sides
   if (!up) {
     boxes(b, [[0, 0, -19.6, 49.4, 1.9, 0.24], [-24.6, 0, -6, 0.24, 1.9, 27], [24.6, 0, -6, 0.24, 1.9, 27]], P.pwdYellow);
     boxes(b, [[0, 1.9, -19.6, 49.6, 0.1, 0.34], [-24.6, 1.9, -6, 0.34, 0.1, 27.2], [24.6, 1.9, -6, 0.34, 0.1, 27.2]], conc);

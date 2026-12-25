@@ -121,7 +121,7 @@ export const unauthorisedColony: BuildingDef = {
   summary:
     'A farmer or a dealer has cut a field into plots of about 4.6 metres by 9 and sold them, one by one, without permission to build and without drains, sewers or a proper road. The buyers are masons, drivers, clerks and shop hands who cannot pay for land inside the plan. ' +
     'Each builds what he can afford and stops: one storey this year, rods left standing for the next. Nobody has drawn the lane, yet it comes out much like a lane of the old town, narrow, shaded and walled with blank sides. ' +
-    'Colonies of this kind house a large part of every Indian city. They are often recognised, and given water and sewers, only many years later, and until then the owner’s title is uncertain.',
+    'Colonies of this kind house a large part of the people of many Indian cities. They are often recognised, and given water and sewers, only many years later, and until then the owner’s title is uncertain.',
   materials: ['machine-made brick', 'reinforced concrete slabs', 'cement plaster', 'pressed steel doors', 'brick on edge paving'],
   lookFor: [
     { label: 'Rods for the next floor', note: 'The steel is left sticking out of each column so that another storey can be tied to it when there is money.', at: [-4.1, 4.9, 1.4] },

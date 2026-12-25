@@ -55,7 +55,7 @@ export const sculptorsYard: BuildingDef = {
     { year: 420, note: 'Under the Gupta kings the Mathura yards were still sending out standing images with great round haloes, along with moulded pillars for the new stone shrines. A halo roughed out as a plain disc, and new pillars, lie in the yard.' },
   ],
   lookFor: [
-    { label: 'Spotted red sandstone', note: 'Dull red with cream flecks. The colour is so plain a sign that a Mathura image can be told at once wherever it is dug up.', at: [11.2, 1.5, 6.6] },
+    { label: 'Spotted red sandstone', note: 'Dull red with cream flecks. The colour is so plain a sign that a Mathura image can usually be told by it wherever it is dug up.', at: [11.2, 1.5, 6.6] },
     { label: 'Railing trial', note: 'Posts and lens-shaped crossbars are cut to fit like carpentry and put together here first. The form copies a wooden fence.', at: [-3.2, 1.95, 9.2] },
     { label: 'Stone umbrella (chattra)', note: 'A single disc about 3 m across, to stand on a shaft over a holy place or an image.', at: [3.4, 1.2, 1.6] },
     { label: 'Pillar on trestles', note: 'Raised to a height where two men can turn it as they cut the square block to eight sides.', at: [-4.2, 1.45, 3.0] },

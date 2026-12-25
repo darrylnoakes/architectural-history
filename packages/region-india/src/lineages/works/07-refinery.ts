@@ -48,12 +48,12 @@ export const refinery: BuildingDef = {
   summary:
     'A state company’s refinery changes the scale of the country round it: crude oil comes by pipeline from the coast of Gujarat and leaves as petrol, diesel, kerosene and cooking gas for Delhi and the north-west. Nothing here is a building in the old sense. It is plant in the open air, with walls only for the people who watch it. ' +
     'It is drawn on a much reduced footprint: the real one covers several square kilometres, with many more tanks and units and taller stacks. ' +
-    'It stands some 50 km from the Taj Mahal. A government committee on its effect there, under S. Varadarajan, sat from 1974 to 1977, before it was built out; a petition of 1984 named the refinery, with foundries and other works, as a source of the sulphur dioxide said to harm the marble.',
+    'It stands about 40 km from the Taj Mahal in a straight line. A government committee on its effect there, under S. Varadarajan, sat from 1974 to 1977, before it was finished; a petition of 1984 named the refinery, with foundries and other works, as a source of the sulphur dioxide said to harm the marble.',
   materials: ['welded steel plate', 'lagged and painted steel pipe', 'reinforced concrete', 'earth bunds', 'corrugated sheet'],
   modelledOn:
-    'After the Mathura Refinery of Indian Oil. Work began in October 1972; it was commissioned on 19 January 1982 for six million tonnes a year, and its catalytic cracker and sulphur-recovery units followed in January 1983. The arrangement of the units, their number and their heights are simplified.',
+    'After the Mathura Refinery of Indian Oil. The government approved it in August 1973; it was commissioned on 19 January 1982 for six million tonnes a year, and its catalytic cracker and sulphur-recovery units followed in January 1983. The arrangement of the units, their number and their heights are simplified.',
   revisions: [
-    { year: 2000, note: 'In the 1990s the Supreme Court dealt with the refinery in the case brought in 1984. An official institute recommended natural gas as its fuel, a hydrocracker, better sulphur recovery and a belt of trees, and the court kept watch on the work. On 30 December 1996 it ordered 292 other coal-burning works round Agra to change to gas or leave. Here a unit to take sulphur out of diesel (1999) and a hydrocracker (2000) have been added, and the trees have grown.' },
+    { year: 2000, note: 'In the 1990s the Supreme Court dealt with the refinery in the case brought in 1984. An official institute recommended natural gas as its fuel, a hydrocracker, better sulphur recovery and a belt of trees, and the court kept watch on the work. On 30 December 1996 it ordered 292 other works in Agra that burnt coke or coal to change to gas or leave. Here a unit to take sulphur out of diesel (1999) and a hydrocracker (2000) have been added, and the trees have grown.' },
   ],
   lookFor: [
     { label: 'Distillation column', note: 'Heated crude goes in near the foot and its vapours rise. Petrol is drawn off near the top, diesel lower down, and fuel oil and bitumen stay at the bottom.', at: [2, 43, -12] },

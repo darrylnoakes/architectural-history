@@ -14,10 +14,10 @@ export const canalFarm: BuildingDef = {
   summary:
     'The house is the old one with a veranda added. What has changed is at the back of the fields: a channel of canal water, let on to the land through a small brick outlet. ' +
     'The Agra Canal, which leaves the Yamuna below Delhi, was opened on 5 March 1874 and watered its first fields here within two years. It served the west of the district; most of the east bank waited for a branch of the Ganges canal, opened in 1904, and some villages never had a channel at all. ' +
-    'Near the canal farmers sowed cotton before the rains broke, and wheat and barley where there had been only millet. Many bullock wells stood idle. The water had its price: a fee to the government for each field, rent to the landlord (zamindar), and in some low places wells that turned salt as the ground filled.',
+    'Near the canal farmers sowed cotton before the rains broke, and wheat and barley where there had been little but millet. Many bullock wells stood idle. The water had its price: a fee to the government for each field, rent to the landlord (zamindar), and in some low places wells that turned salt as the ground filled.',
   materials: ['mud and chopped straw', 'country tile or thatch on the veranda', 'small bricks and lime at the outlet', 'carved wood'],
   lookFor: [
-    { label: 'Field channel', note: 'The last and smallest branch of a system 140 miles (225 km) long. Boats used the main canal as well until 1904.', at: [-6, 0.4, CZ] },
+    { label: 'Field channel', note: 'The last and smallest branch of a canal 140 miles (225 km) long. Boats used the main line as well until 1904.', at: [-6, 0.4, CZ] },
     { label: 'Outlet with a gate', note: 'A brick wall with a wooden shutter. An official decided how many days it could stand open.', at: [4.9, 1.0, -14.5] },
     { label: 'Veranda', note: 'A sloping roof of half-round and flat country tiles on wooden posts gives a shaded place to work, in front of the same mud rooms.', at: [-4.6, 2.5, 7.6] },
     { label: 'Idle well', note: 'The leather bucket has gone from the wheel. Canal water flows by itself, and the bullocks are free for the plough.', at: [WELL.x, 3.1, 3.7] },

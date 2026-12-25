@@ -15,7 +15,7 @@ export const indigoVats: BuildingDef = {
   style: 'Mughal rural industry',
   date: 'c. 1605',
   summary:
-    'Blue for the cloth of half the world is made in the fields round here. Cut indigo plants are pressed down under water in a square plastered vat for about sixteen hours, then the liquor runs into a round vat below, where men beat it until the blue separates and sinks as mud. ' +
+    'Blue for the cloth of Asia and Europe is made in the fields round here. Cut indigo plants are pressed down under water in a square plastered vat for about sixteen hours, then the liquor runs into a round vat below, where men beat it until the blue separates and sinks as mud. ' +
     'The best came from round Bayana, 80 km to the south-west, and in the 1620s the Dutch factor Francisco Pelsaert described the work there: these vats follow him. ' +
     'Merchants of Agra, then the Dutch and English companies, bought it for the wool dyers of Europe, until cheaper indigo from the West Indies, and at the end of the 1700s from Bengal, took the trade.',
   materials: ['small brick in lime mortar', 'waterproof lime plaster', 'mud walls and thatch', 'indigo plant, water and ashes'],
@@ -29,7 +29,7 @@ export const indigoVats: BuildingDef = {
     { label: 'Steeping vat', note: 'About a man’s height deep and plastered with lime. Beams and stones hold the leaves under water while they ferment.', at: [VX[1], 2.0, SQ] },
     { label: 'Beating vat', note: 'Lower than the first, so that the liquor runs down into it. Men stir and beat it for hours, and air turns the green water blue.', at: [VX[1], 0.6, RZ] },
     { label: 'Bowl in the floor', note: 'When the beating stops the blue sinks into a small hollow in the middle, the water is let off, and the mud is scooped out.', at: [VX[0], -0.4, RZ] },
-    { label: 'Drying ground', note: 'The mud is drained in cloth, rolled into balls the size of an egg or a fist and dried on a bed of ashes.', at: [10.8, 0.45, 6.4] },
+    { label: 'Drying ground', note: 'The mud is drained in cloth, rolled into balls and dried on a bed of ashes.', at: [10.8, 0.45, 6.4] },
     { label: 'Well and bullock ramp', note: 'Two bullocks walk down a slope and haul up a leather bag of water. The vats swallow hundreds of bags.', at: [9.6, 2.4, -7.6] },
   ],
   build(b) {

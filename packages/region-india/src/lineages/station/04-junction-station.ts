@@ -229,7 +229,7 @@ export const junctionStation: BuildingDef = {
   summary:
     'The broad gauge came with the Agra to Delhi chord, a state line worked by the Great Indian Peninsula Railway and opened in 1904. In 1909 a second main line, from Nagda, joined it here and gave Bombay a shorter road to Delhi. The town became a junction, and its station a small town of its own. ' +
     'It is a long, symmetrical building in exposed brick, with an arcade against the sun, a porch for carriages and a clock, and ironwork made to standard patterns. ' +
-    'The railway also sorted its passengers. By class there were first, second, intermediate and third, and until after 1947 refreshment rooms and drinking water were kept separate for Europeans, Hindus and Muslims.',
+    'The railway also sorted its passengers. By class there were first, second, intermediate and third, and until after 1947 many stations kept refreshment rooms and drinking water separate for Europeans, Hindus and Muslims.',
   materials: ['exposed brick', 'sandstone dressings', 'wrought and cast iron', 'corrugated iron', 'stone paving'],
   modelledOn: 'Generic: a junction of the 1900s on the main lines of the north. The lines and dates are those of Mathura; the building does not copy the one there',
   influences: ['railway'],

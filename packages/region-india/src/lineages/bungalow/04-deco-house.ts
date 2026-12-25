@@ -19,7 +19,7 @@ export const decoHouse: BuildingDef = {
   date: '1936',
   summary:
     'An Indian lawyer or doctor has made his career and moves his family out of the lanes of the old town to the civil lines, where until lately nearly everyone was an official. He does not want an official’s bungalow. He wants what he has seen in the cinema and in Bombay: cement, a rounded corner, steel windows, a stair tower like the bridge of a liner. ' +
-    'Cement was now made in India, and its makers gave away books of house plans to sell it. ' +
+    'Cement was now made in India, and its makers put out books of new houses to help sell it. ' +
     'Behind the new front the old house goes on. The men’s visitors and clients come to the office door; the women of the family have a court of their own at the back; the kitchen is indoors, because it is the family’s own and kept ritually clean; there is a prayer room on the roof. The servants, fewer now, still live in the old lines behind.',
   materials: ['brick walls with cement render', 'reinforced concrete slabs and eaves', 'steel windows', 'terrazzo and cement-tile floors', 'iron grilles'],
   lookFor: [
@@ -31,7 +31,7 @@ export const decoHouse: BuildingDef = {
     { label: 'Prayer room', note: 'A small room on the roof with a stepped spire and a flag, close to nobody’s feet.', at: [6.6, 10.7, -6.5] },
   ],
   modelledOn:
-    'Generic. Houses like it, built between about 1935 and 1955, can be found in the civil lines of most towns between Delhi and Kanpur. The fashion came from Bombay by way of films, magazines and plan books such as The Modern House in India, put out by the Cement Marketing Company of India from the 1930s',
+    'Generic. Houses like it, built between about 1935 and 1955, can be found in the civil lines of most towns between Delhi and Kanpur. The fashion came from Bombay by way of films, magazines and picture books such as The Modern House in India, put out by the Cement Marketing Company of India in the 1930s',
   influences: ['art-deco'],
   revisions: [
     { year: 1988, note: 'A son has added a clinic with its own signboard on the side towards the road. There are black plastic tanks on the roof, and half the windows have air coolers.' },

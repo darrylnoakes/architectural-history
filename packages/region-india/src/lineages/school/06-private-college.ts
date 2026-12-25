@@ -19,7 +19,7 @@ export const privateCollege: BuildingDef = {
   style: 'Glass-fronted concrete frame',
   date: '2008',
   summary:
-    'A college of engineering and management beside the highway, owned by a private society and paid for by fees. The state of Uttar Pradesh set up one technical university for such colleges on 8 May 2000; in August 2008 about 98 in every 100 of its colleges were privately run. ' +
+    'A college of engineering and management beside the highway, owned by a private society and paid for by fees. The state of Uttar Pradesh set up one technical university for such colleges on 8 May 2000; within a few years most of its colleges were privately run. ' +
     'This one stands among fields, where land costs less than in town and the road brings both the coaches and the notice of passers-by. A mirrored drum, a porch with columns and a globe tell parents that this is a modern and international place; behind the front is the ordinary concrete frame with brick walls. ' +
     'Within some years there were more seats than students; reports from about 2019 speak of more than 50 colleges giving up engineering.',
   materials: ['reinforced concrete frame', 'brick infill and render', 'mirrored curtain glass', 'aluminium composite panels', 'steel pipe'],

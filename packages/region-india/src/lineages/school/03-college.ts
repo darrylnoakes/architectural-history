@@ -38,7 +38,7 @@ export const college: BuildingDef = {
     { label: 'Bulbous dome', note: 'The swelling Mughal dome of the 1600s, now a light shell over a roof carried by iron. It keeps nothing under it but air: it is there to be seen from the road.', at: [0, 18.4, -9.6] },
     { label: 'Scalloped arcades', note: 'Verandas shade both floors of classrooms, as in any government building of the time. Only the outline of the arch has changed.', at: [15, 4.6, -5.9] },
     { label: 'Glazed windows', note: 'Large panes light the desks at the back of a deep room. Lessons were timed by the bell, at desks, facing one teacher and a blackboard.', at: [-11, 2.9, -17.7] },
-    { label: 'Cricket ground', note: 'Games were part of the English school that the founders were copying. Aligarh had a cricket club almost from its first year.', at: [4, 0.6, 9.5] },
+    { label: 'Cricket ground', note: 'Games were part of the English school that the founders were copying. Aligarh had a cricket club from its early years.', at: [4, 0.6, 9.5] },
     { label: 'Hostel', note: 'Students came from other districts and boarded, two or three to a room, in a plain block with its own kitchen.', at: [28.6, 5.2, -8] },
   ],
   revisions: [

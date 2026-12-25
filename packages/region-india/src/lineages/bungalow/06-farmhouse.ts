@@ -14,13 +14,13 @@ export const farmhouse: BuildingDef = {
   style: 'Contemporary eclectic',
   date: '2014',
   summary:
-    'Nobody farms here. The land is still a field in the revenue papers, where a small house for the cultivator is allowed; what stands on it is the weekend house of a rich family from Delhi, Agra or the town, behind a wall three metres high. The fashion spread from the southern edge of Delhi, where such places have been called farmhouses since the 1970s or so. ' +
+    'Nobody farms here. The land is still a field in the revenue papers, where a small house for the cultivator is allowed; what stands on it is the weekend house of a rich family from Delhi, Agra or the town, behind a wall three metres high. The fashion spread from the southern edge of Delhi, where such places have multiplied since the 1970s and 1980s. ' +
     'It is a bungalow again, one storey alone in a great garden with a porch in front. The differences are the pool, the machines and the wall. Water comes from a deep borehole, and power, when the line fails, from a diesel generator. ' +
     'The family comes a few days a month. A caretaker, whose own family is often in a village some way off, lives by the gate all year in a room of ten square metres and keeps the grass green.',
   materials: ['reinforced concrete and brick', 'terracotta-coloured roof tiles', 'stone cladding and vitrified floor tiles', 'toughened glass', 'fibre-glass and plaster mouldings'],
   lookFor: [
     { label: 'Porch with columns', note: 'Tuscan again, a carriage porch for a car: the same idea as on the bungalow of 1840, with a lamp from a catalogue.', at: [0, 5.6, -12.2] },
-    { label: 'Pool', note: 'It shows that there is a borehole, and a pump to fill it. The water table in this district has been falling for decades.', at: [-20.6, 0.7, -4] },
+    { label: 'Pool', note: 'It shows that there is a borehole, and a pump to fill it. About 2012 the Central Ground Water Board counted three of the ten blocks of this district as over-exploited.', at: [-20.6, 0.7, -4] },
     { label: 'Lawn', note: 'Turf bought by the square metre and watered daily, in a climate where grass is brown for half the year.', at: [16, 0.4, 14] },
     { label: 'Generator', note: 'A diesel set in its steel hood, with a chimney, big enough for every air conditioner at once.', at: [26.5, 2.6, -36.4] },
     { label: 'Caretaker’s room', note: 'One room, a tap and a string bed by the gate. The bungalow of 1806 kept some ten households behind the house; here one man is left in front.', at: [-27.4, 3.1, 36.6] },

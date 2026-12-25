@@ -17,11 +17,11 @@ export const smithsYard: BuildingDef = {
   date: 'c. 550 BC',
   summary:
     'Two trades that live by fire share a yard on the edge of the village. One family smelts and forges iron for hoes, knives and arrowheads; the other throws pots and fires them in a small round kiln. ' +
-    'Diggers find the hard parts of such a yard: iron tools, lumps of slag, the burnt bases of small clay furnaces, and great numbers of grey dishes and later glossy black ones. ' +
+    'Diggers find the hard parts of such a yard: iron tools, lumps of slag, now and then the burnt base of a small clay furnace, and great numbers of grey dishes and later glossy black ones. ' +
     'The roofs, the goatskin bellows and the way the work is laid out are supplied from smiths and potters who still worked in this way in recent centuries.',
   materials: ['clay and chaff for furnace and kiln', 'charcoal and brushwood', 'wattle, mud and thatch', 'iron', 'grey and black pottery'],
   modelledOn:
-    'A general reconstruction, not one excavated yard. Iron and slag are known from sites of the Painted Grey Ware people in the upper Ganges and Yamuna country, such as Atranjikhera and Jakhera; the lowest levels dug at Mathura are dated from about 600 BC. The potter’s kiln and the bellows follow later village practice.',
+    'A general reconstruction, not one excavated yard. Iron tools are known from sites of the Painted Grey Ware people in the upper Ganges and Yamuna country, such as Atranjikhera and Jakhera, and slag from the first of these; the lowest levels dug at Mathura are dated from about 600 BC. The potter’s kiln and the bellows follow later village practice.',
   revisions: [
     { year: -180, note: 'In the second century BC the town was making copper things as well, and casting coins in clay moulds. A coppersmith has set up under a lean-to here, with a little furnace, crucibles and a row of moulds. The arrangement is imagined.' },
   ],

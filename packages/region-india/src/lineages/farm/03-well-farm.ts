@@ -11,7 +11,7 @@ export const wellFarm: BuildingDef = {
   summary:
     'Flat-roofed rooms of mud round a yard, and beside them the thing that decides what the farm can grow: a wide well lined with brick, standing on its own mound. ' +
     'A pair of bullocks walks down the ramp and hauls a leather bucket (charsa) up on a rope over a wheel. The bucket is tipped into a cistern, the bullocks back up the slope, and it goes down again. ' +
-    'It takes two people and two beasts all day: one drives, one empties. In 1911, when the district counted such things, a well watered some five acres (two hectares) on average, and one of brick cost 200 to 300 rupees, so neighbours often shared. ' +
+    'It takes two people and two beasts all day: one drives, one empties. In 1911, when the district counted such things, a well watered some five acres (two hectares) on average, and one of brick cost 200 to 300 rupees, so neighbours might share. ' +
     'About 1300, the chronicler Barani says, Sultan Alauddin Khalji set the land tax of the country round Delhi and between the rivers at half the crop. A peasant with a well had a chance of paying it and still eating.',
   materials: ['mud and chopped straw', 'earth roofs on branches', 'brick and lime mortar for the well', 'leather and rope'],
   lookFor: [

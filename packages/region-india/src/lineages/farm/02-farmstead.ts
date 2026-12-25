@@ -17,12 +17,12 @@ export const farmstead: BuildingDef = {
     { label: 'Ring well', note: 'Rings of baked clay stacked one on another line a narrow shaft. Many have been found in this district. Water comes up by hand in a pot, enough for the house, the animals and a garden plot.', at: [5.4, 0.75, 12.2] },
     { label: 'Clay granary', note: 'A bin of mud and straw on legs, with a thatched cap, out of reach of damp and rats.', at: [-1.2, 2.2, 7] },
     { label: 'Threshing floor', note: 'A circle plastered with mud and dung. Oxen tied to the post walk round and round, treading the grain out of the straw.', at: [10.9, 0.3, 6.2] },
-    { label: 'Thatched gable', note: 'Carved reliefs of the time, at Sanchi above all, show huts and houses under curved and pitched roofs, though in this dry country the flat earth roof wins in the end.', at: [-8, 4.4, 5.4] },
+    { label: 'Thatched gable', note: 'Carved reliefs of about this time or a little earlier, at Sanchi above all, show huts and houses under curved and pitched roofs, though in this dry country the flat earth roof wins in the end.', at: [-8, 4.4, 5.4] },
     { label: 'Solid-wheeled cart', note: 'Wheels of three planks pegged together. Heavy, slow, and within the skill of any village carpenter.', at: [-1.2, 1.25, 13.4] },
   ],
   modelledOn: 'A generic farm: no complete one is known here. Ring wells are common finds at Mathura and Sonkh.',
   revisions: [
-    { year: 700, note: 'The town has shrunk to a part of its old size, and its ruins are a quarry. Big ancient bricks, carried home from the mounds, now ring the well and frame the door.' },
+    { year: 700, note: 'The town seems to have shrunk to a part of its old size, and its ruins are a quarry. Big ancient bricks, carried home from the mounds, now ring the well and frame the door.' },
   ],
   build(b) {
     const m = mirror(b);

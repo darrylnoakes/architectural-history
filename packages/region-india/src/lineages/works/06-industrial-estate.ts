@@ -30,7 +30,7 @@ export const industrialEstate: BuildingDef = {
     { label: 'Office box', note: 'A flat-roofed front room with a concrete sunshade and a screen of open bricks: the owner sits here, the noise stays behind.', at: [-6.4, 3.5, 11.6] },
     { label: 'Printed saris', note: 'Cloth is printed by hand with screens on long padded tables, washed, and hung out on bamboo to dry.', at: [19, 3.4, 21.2] },
     { label: 'Tea stall', note: 'A brick counter, a stove and two benches: canteen, labour exchange and post office in one.', at: [-7.4, 2.9, 20.4] },
-    { label: 'Acid waste', note: 'Brass castings and plated ornaments are cleaned in acid. For years the spent acid went into an open pit behind the shed, and from there into the ground.', at: [-28.0, 0.8, -1.6] },
+    { label: 'Acid waste', note: 'Brass castings and plated ornaments are cleaned in acid. Here the spent acid goes into an open pit behind the shed, and from there into the ground.', at: [-28.0, 0.8, -1.6] },
     { label: 'Substation', note: 'A transformer behind a fence. Cheap power was the estate’s main attraction, and power cuts its main complaint.', at: [-25.6, 3.4, 20.4] },
   ],
   build(b) {

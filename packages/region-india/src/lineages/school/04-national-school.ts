@@ -22,20 +22,20 @@ export const nationalSchool: BuildingDef = {
   date: '1909',
   summary:
     'A school outside the government’s system. The national education movement began in Bengal, where a council founded in 1906, during the protests at the partition of that province, opened schools and a college that took no government money, taught in Indian languages as well as English and gave crafts and science a place beside letters. ' +
-    'Prem Mahavidyalaya at Vrindavan was founded on 24 May 1909 by a young landowner, Mahendra Pratap, who gave his own house for it and endowed it with villages. The building is an Indian one by choice as well as by economy: classes sit on the floor of a court and its verandas, the day opens with prayer in the open air, and looms, a forge and a printing press work in the arcades. ' +
+    'Prem Mahavidyalaya at Vrindavan was founded on 24 May 1909 by a young landowner, Mahendra Pratap, who gave his own house for it and endowed it with villages. The building is an Indian one by choice as well as by economy: classes sit on the floor of a court and its verandas, prayers are said in the open air, and crafts are taught in the arcades. The school had its own printing press; the looms and the forge are assumed from other schools of the kind. ' +
     'Many of its teachers and students took part in the campaigns of the Indian National Congress and were jailed.',
   materials: ['old brick and lime plaster', 'buff sandstone arches and eaves', 'red brick (new wing)', 'timber workshop fittings'],
   modelledOn:
-    'Prem Mahavidyalaya, Vrindavan, for its history and for what was taught there. The arrangement of house, wing and yard is a reconstruction of the type: no plan of the buildings of 1909 was found.',
+    'Prem Mahavidyalaya, Vrindavan, for its history. The gazetteers say that crafts were taught without naming them all, and the arrangement of house, wing and yard is a reconstruction of the type: no plan of the buildings of 1909 was found.',
   lookFor: [
     { label: 'Court used for classes', note: 'The house turned inward round a court long before it was a school. Its verandas now hold classes, pupils on mats and the teacher on a low seat.', at: [-10.5, 0.7, -5.2] },
-    { label: 'Workshops in the arcades', note: 'Looms stand on the left of the court, carpenters’ benches and a printing press on the right. The aim was that each pupil could live by his hands as well as by his letters.', at: [-15.2, 1.9, -3.4] },
-    { label: 'Prayer ground', note: 'A platform round a tree, with mats laid before it. The whole school met here morning and evening.', at: [12.6, 1.0, 12.0] },
+    { label: 'Workshops in the arcades', note: 'The model puts looms on the left of the court, a carpenter’s bench and a printing press on the right. Only the press is recorded. The aim was that each pupil could live by his hands as well as by his letters.', at: [-15.2, 1.9, -3.4] },
+    { label: 'Prayer ground', note: 'A platform round a tree, with mats laid before it. The whole school would have met here for prayers.', at: [12.6, 1.0, 12.0] },
     { label: 'Flagstaff and drill yard', note: 'Pupils drilled here as in any school of the time. The flag is shown plain, because what this school flew in 1909 is not recorded in the sources used.', at: [-15.7, 7.5, 15.1] },
     { label: 'New brick wing', note: 'Workshops for iron and wood, built in the cheap manner of the day: machine-made brick, round arches, a flat roof on iron joists.', at: [13.8, 3.6, -6] },
   ],
   revisions: [
-    { year: 1932, note: 'In 1932, during the civil disobedience campaign, the government closed the school and confiscated its property. The doors were sealed and a police notice was put up.' },
+    { year: 1932, note: 'In 1932, during the civil disobedience campaign, the government closed the school and confiscated its property, according to the district gazetteer; other accounts say the attempts to close it failed. The boards and the notice shown here are imagined.' },
     { year: 1938, note: 'The school began again in 1938, when a Congress ministry elected under the new constitution was in office in the province. In that year its engineering section moved to Mathura, where it grew into a polytechnic; other work went on here.' },
   ],
   build(b) {

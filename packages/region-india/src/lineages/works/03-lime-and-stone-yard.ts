@@ -29,9 +29,9 @@ export const limeAndStoneYard: BuildingDef = {
   style: 'Sultanate and Mughal building craft',
   date: 'c. 1400',
   summary:
-    'Before 1200 builders here piled stone on stone, bonded brick with mud and spanned with beams. The arch and the dome of the Sultans need something else: a mortar that sets hard and holds many small pieces together. ' +
-    'So every town now has a yard like this. Nodules of lime from the river plain are burnt in a kiln, slaked in water, ground with pounded brick under a stone wheel, and carted to the walls while masons cut arch stones to a full-size drawing on the floor. ' +
-    'The craft hardly changed for some four hundred and fifty years, and Hindu and Muslim masons worked in it side by side.',
+    'Before 1200 builders here mostly piled stone on stone, bonded brick with mud and spanned with beams. The arch and the dome of the Sultans need something else: a mortar that sets hard and holds many small pieces together. ' +
+    'So a town that builds in this way needs a yard like this. Nodules of lime from the river plain are burnt in a kiln, slaked in water, ground with pounded brick under a stone wheel, and carted to the walls while masons cut arch stones to a full-size drawing on the floor. ' +
+    'The craft changed little for some four hundred and fifty years, and both Hindu and Muslim masons worked in it.',
   materials: ['kankar (lime nodules dug from the plain)', 'slaked lime', 'pounded brick (surkhi)', 'thin bricks', 'red and buff sandstone', 'mud-mortared brick for the kiln'],
   modelledOn:
     'A general reconstruction. The kiln, the ring mill and the pounded-brick mortar follow Indian practice as described in the nineteenth century and still used by lime workers on monuments; drawing arches full size on a plaster floor is an old and widespread masons’ method. No yard of this date in the district has been excavated that we could find.',

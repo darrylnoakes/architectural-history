@@ -154,9 +154,9 @@ export const branchStation: BuildingDef = {
   style: 'Railway engineer’s Gothic and vernacular, brick',
   date: '1875',
   summary:
-    'The first railway to the town was a cheap one: a provincial line of 29 miles on the metre gauge from Hathras Road, where it met the broad gauge of the East Indian Railway, opened in October 1875. It was paid for by the provincial government, and passed later to the Rajputana-Malwa system and the Bombay, Baroda and Central India Railway. ' +
+    'The first railway to the town was a cheap one: a provincial line of 47 km on the metre gauge from Hathras Road, where it met the broad gauge of the East Indian Railway, opened in October 1875. It was built by the provincial government, with about a third of the money from local shareholders, and passed later to the Rajputana-Malwa system and the Bombay, Baroda and Central India Railway. ' +
     'Its station is a low range of red brick with arched openings and the tiled roof of a bungalow, the platform hardly above the rails. Pilgrims filled it from the start: before, the journey had been days on foot or by cart. ' +
-    'The line was carried south-west to Achnera in 1881, over the river by the iron bridge of 1884, and to Vrindavan in 1889.',
+    'A line south-west to Achnera followed in 1881, an iron bridge over the river joined the two in 1884, and a branch reached Vrindavan in 1889.',
   materials: ['machine-moulded brick', 'country tiles', 'old rails as posts', 'cast and wrought iron', 'teak doors'],
   modelledOn: 'Generic: a small metre-gauge station of the 1870s. The line is the Mathura to Hathras provincial railway; the first station building here is not copied, for want of a drawing',
   influences: ['railway'],

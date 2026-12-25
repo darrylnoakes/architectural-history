@@ -19,7 +19,7 @@ export const pwdBungalow: BuildingDef = {
   style: 'Public Works Department',
   date: '1878',
   summary:
-    'The house of a district officer after the Crown took over from the Company in 1858, built from a standard drawing by the engineers of the Public Works Department (PWD). It is a machine for keeping one family cool, and it makes no pretence of being anything else: bare red brick, round arches, a big roof with vents along its ridge. Growse, the collector here in the 1870s, thought the department’s work a disgrace beside what the bazaar’s own masons could do. ' +
+    'The house of a district officer after the Crown took over from the Company in 1858, built from a standard drawing by the engineers of the Public Works Department (PWD). It is a machine for keeping one family cool, and it makes no pretence of being anything else: bare red brick, round arches, a big roof with vents along its ridge. Growse, the collector here in the 1870s, complained of its “standard plans and other stereotyped conventionalities” and thought that Indian builders, left to themselves, would do better for less. ' +
     'The officer was British, posted here for two or three years; Indians came into these posts slowly, and in numbers only after the First World War. Behind the house lived the people who ran it. The sweeper, whose caste was held to be untouchable, came and went by the outside doors of the bathrooms and was not to be seen in the rooms.',
   materials: ['machine-pressed or slop-moulded red brick, left bare', 'sandstone or plaster trim', 'clay tiles or iron sheet on timber trusses', 'glazed doors with wire gauze', 'terracotta pots'],
   lookFor: [
@@ -27,7 +27,7 @@ export const pwdBungalow: BuildingDef = {
     { label: 'Two roofs', note: 'A steep one over the rooms and a lower one over the veranda, with a strip of wall between them for small high windows.', at: [6.4, 5.4, 5.4] },
     { label: 'Ridge vent', note: 'A little raised roof along the top lets the hot air out of the space above the ceiling.', at: [2.5, 11.3, -1] },
     { label: 'Bathroom doors', note: 'There were no drains. Each bathroom had a tin tub, a wooden commode, and its own door to the yard for the water carrier and the sweeper.', at: [-10.4, 2.6, -10.3] },
-    { label: 'Chimneys', note: 'January nights here can fall to 3 or 4 degrees, and the rooms had coal or wood fires.', at: [-5.2, 11.0, -3.4] },
+    { label: 'Chimneys', note: 'January nights here average about 7 degrees and now and then touch freezing, and the rooms had coal or wood fires.', at: [-5.2, 11.0, -3.4] },
   ],
   modelledOn:
     'Generic: an officer’s bungalow of the 1870s to the 1900s on the standard plans of the Public Works Department. Many still stand in the civil lines and cantonments of north India, a good part of them as the houses of judges, collectors and officers of the army',

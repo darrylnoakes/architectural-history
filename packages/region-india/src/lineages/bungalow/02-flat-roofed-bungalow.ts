@@ -32,7 +32,7 @@ export const flatRoofedBungalow: BuildingDef = {
     { label: 'Flat terraced roof', note: 'Lime and broken brick beaten for days until watertight. A stair at the back leads up to the beds.', at: [6.8, 9.2, -5] },
   ],
   modelledOn:
-    'Generic: the type of the Company’s stations in north India. The life inside is described by the magistrate Mark Thornhill, whose house at Mathura in May 1857 had darkened rooms, swinging punkahs, Venetian blinds and water splashed on frames of scented grass. His offices, a large one-storeyed house with immense rooms and a wide massive veranda, had once been the residence of the general',
+    'Generic: the type of the Company’s stations in north India. The life inside is described by the magistrate Mark Thornhill, whose house at Mathura in May 1857 had darkened rooms, swinging punkahs, Venetian blinds and water splashed on frames of scented grass. His offices, a large one-storeyed house with immense rooms and a wide massive veranda, had once been the residence of the general. The date of the electric fans, about 1930, is an estimate',
   influences: ['company-classical'],
   revisions: [
     { year: 1930, note: 'Electric fans have put the punkah pullers out of work, wires come in on poles, and a garage stands where the carriage house was.' },

@@ -195,7 +195,7 @@ export const tollPlaza: BuildingDef = {
   modelledOn: 'Generic: toll plazas of the expressways of the 2010s; the Yamuna Expressway has three on its main carriageway. The number of lanes and the layout are simplified',
   lookFor: [
     { label: 'Space frame', note: 'Short steel tubes joined into pyramids. The load spreads through all of them, so a light roof can span several lanes between columns.', at: [7, 7.4, 6.4] },
-    { label: 'Toll booth', note: 'Traffic keeps left and the driver sits on the right, so each booth is on the right-hand side of its lane. Electronic tags became compulsory on this road in June 2021.', at: [isle(1), 2.4, -2.0] },
+    { label: 'Toll booth', note: 'Traffic keeps left and the driver sits on the right, so each booth is on the right-hand side of its lane. Electronic tags came into use on this road in June 2021.', at: [isle(1), 2.4, -2.0] },
     { label: 'Boom barrier', note: 'A motor-driven pole of glass fibre or aluminium: the turnpike in its latest form.', at: [lane(1), 1.7, 2.4] },
     { label: 'Crash cushion', note: 'A soft yellow block on the nose of each island, meant to crumple before the car does.', at: [isle(2), 1.5, -7.6] },
     { label: 'Food court', note: 'Glass, orange panels and a tall sign, designed to be read from a moving car.', at: [24.1, 5.4, 11.5] },

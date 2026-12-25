@@ -23,7 +23,7 @@ export const kothi: BuildingDef = {
   date: 'c. 1992',
   summary:
     'The old compound has been sold and cut in four, and one large house fills most of a quarter of it. Kothi once meant a merchant’s or a European’s house of business; now it is any big house on its own plot. The owner may be a contractor, a sweet-maker, a factory owner or a surgeon. After 1991 there was more money about, and marble, tile, tinted glass and bank loans were easier to get. ' +
-    'The porch has giant columns with gilded capitals, two centuries after the Company’s engineers brought such columns here; these are cast in plaster and fixed round concrete posts. ' +
+    'The porch has giant columns with gilded capitals, more than a century and a half after the Company’s engineers brought classical columns here; these are cast in plaster and fixed round concrete posts. ' +
     'Three generations live inside, with a cook, a cleaner, a driver and a watchman, most of whom go home at night or sleep in a room on the roof. The garden that once lay round the house is a strip of lawn, and the street is shut out by a high wall.',
   materials: ['reinforced concrete frame with brick infill', 'textured paint and stone slabs', 'marble floors and steps', 'reflective glass in aluminium frames', 'fibre-plaster mouldings'],
   lookFor: [

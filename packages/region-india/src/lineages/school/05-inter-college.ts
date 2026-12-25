@@ -17,11 +17,11 @@ export const interCollege: BuildingDef = {
   style: 'Public works concrete',
   date: '1962',
   summary:
-    'A school for the last classes before university: the “intermediate” examination at about eighteen, set for the whole state by a board founded in 1921. After independence the number of pupils grew faster than the number of rooms, so a school such as this ran two shifts a day. ' +
-    'In 1963 and 1964 the higher secondary schools of Mathura district had some 21,200 boys and 4,000 girls, most of them in colleges run by private committees with a grant from the state. Girls usually had a smaller building of their own behind a high wall. ' +
+    'A school for the last classes before university: the “intermediate” examination at about eighteen, set for the whole state by a board founded in 1921. After independence the number of pupils grew faster than the number of rooms, so a school such as this might run two shifts a day. ' +
+    'In the school year 1963 to 1964 the higher secondary schools of Mathura district had some 21,200 boys and 4,000 girls, most of them in colleges run by private committees with a grant from the state. Girls often had a smaller building of their own behind a high wall. ' +
     'The building is the cheapest that would do: a concrete frame filled with brick, one room deep, with an open corridor in place of a passage.',
   materials: ['reinforced concrete frame', 'brick infill', 'yellow distemper', 'pierced brick', 'steel windows'],
-  modelledOn: 'A type found in every town of Uttar Pradesh, not one building. The numbers come from the district gazetteer; the Kishori Raman college in Mathura had 2,203 pupils in 1964 and 1965.',
+  modelledOn: 'A type found in every town of Uttar Pradesh, not one building. The numbers come from the district gazetteer; the Kishori Raman college in Mathura had 2,203 pupils in 1964 to 1965.',
   influences: ['indian-modernism'],
   lookFor: [
     { label: 'Open corridor', note: 'It serves as passage, sunshade and waiting room at once. Rooms open to the air on both sides, so they need no fan as long as there is a wind.', at: [2, 5.6, -10.4] },
