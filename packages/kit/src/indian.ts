@@ -71,7 +71,7 @@ export interface ShikharaOpts extends Opts {
   top?: number;
   /** How the faces bow: 1 is a straight pyramid, 2.3 (the default) stands nearly upright and then turns in fast. */
   curve?: number;
-  /** Smaller half-spires leaning on the faces: 1 on the middle of each face, 2 at the corners as well. */
+  /** Smaller half-spires leaning on the faces: 1 on the middle of each face, 2 at the corners as well. The plan, walls too, is then 1.4 w across. */
   shekhari?: 0 | 1 | 2;
   /** The modern version: no storey grooves, crisp smooth bands. */
   smooth?: boolean;
@@ -193,7 +193,7 @@ export interface ChhatriOpts extends Opts {
   plinth?: number;
   /** How far the eave reaches out (default 0.2 w). */
   eave?: number;
-  /** Width of a pillar (default 0.09 w). */
+  /** Width of a pillar (default 0.1 w, or 0.085 w with six or eight). */
   post?: number;
   /** More facets, brackets under the eave, bases (default when w is 2.4 m or more). */
   detailed?: boolean;
@@ -266,7 +266,7 @@ export interface MinaretOpts extends Opts {
   balconies?: number;
   /** 'tapered': the shaft's section: 'mixed' (round and angular flutes in turn, the default), 'angular', 'round' or 'plain'. */
   flutes?: 'mixed' | 'angular' | 'round' | 'plain';
-  /** 'mughal' and 'modern': facets of the shaft (default 8 and 12). */
+  /** 'mughal' and 'modern': facets of the shaft (default 8 and 12; 12 also for a 'turret'). */
   segs?: number;
   /** Colour of rings round the shaft, and how many to a stage (default 3). */
   bands?: number;
@@ -286,7 +286,7 @@ export interface JaliOpts extends Opts {
   pattern?: 'hex' | 'star' | 'diagonal' | 'brick';
   /** Size of one unit of the pattern in metres (default grows with the screen, so that a big one stays cheap). */
   cell?: number;
-  /** Width of the stone between the holes (default 0.16 of a cell; for 'brick' the size of the openings follows the cell). */
+  /** Width of the stone between the holes (default 0.16 of a cell, 0.085 for 'star'; for 'brick' the size of the openings follows the cell). */
   bar?: number;
   /** Width of the frame (default 0.07; 0 for none). */
   border?: number;
@@ -368,7 +368,7 @@ export interface GhatOpts extends Opts {
   walls?: { t?: number; h?: number; color?: number };
   /** Water level below `at` (default 1.2, the river's): steps below it are stained green. */
   water?: number;
-  /** Cut the ground away for the flight, with a paved strip along the top. Its lower end is left open. */
+  /** Cut the ground away for the flight, with a paved strip round it. The lower end is left open to the river, or with `walls` closed (a stepwell). */
   dig?: boolean;
   /** Draw a sheet of water this far out from the foot of the flight. */
   sheet?: number;
@@ -412,6 +412,8 @@ export interface BracketPillarOpts extends Opts {
   /** Height of the square base (default 0.9 × w; 0 for none) and its colour. */
   base?: number;
   baseColor?: number;
+  /** A plainer shaft and capital at under half the triangles, for a hall full of pillars. */
+  low?: boolean;
 }
 
 declare module './builder' {
@@ -754,6 +756,16 @@ function dressArch(b: Builder, A: ReturnType<typeof archOver>, f: Frame, x: numb
 // ------------------------------------------------------------------ posts
 
 /** A square, octagonal or balustered post with a bracket capital, into one bag. (x, z) its centre. */
+/** `tprism` without its last `hidden` edges, which lie against a wall or under a slab. */
+function bracketPrism(T: Tris, pt: (u: number, v: number, w: number) => V, pts: V2[], w0: number, w1: number, hidden = 2) {
+  tflat(T, pt, pts, w0);
+  tflat(T, pt, pts, w1);
+  for (let i = 0; i + hidden < pts.length; i++) {
+    const a = pts[i], b = pts[i + 1];
+    T.quad(pt(a[0], a[1], w0), pt(b[0], b[1], w0), pt(b[0], b[1], w1), pt(a[0], a[1], w1));
+  }
+}
+
 function post(T: Tris, x: number, z: number, w: number, y0: number, h: number, o: { section?: BracketPillarOpts['section']; arms?: BracketPillarOpts['arms']; reach?: number; capH?: number; base?: number; low?: boolean }) {
   const sec = o.section ?? 'square';
   const arms = o.arms ?? 'cross';
@@ -790,7 +802,7 @@ function post(T: Tris, x: number, z: number, w: number, y0: number, h: number, o
     const yaws = arms === 'cross' ? [0, 1, 2, 3] : arms === 'z' ? [0, 2] : [1, 3];
     for (const k of yaws) {
       const g = frame([x, y0 + y, z], (k * Math.PI) / 2);
-      tprism(T, (u, v, ww) => g(ww, v, u), side, -hw, hw);
+      bracketPrism(T, (u, v, ww) => g(ww, v, u), side, -hw, hw);
     }
   }
 }
@@ -1427,7 +1439,7 @@ function eaveBracket(T: Tris, f: Frame, x: number, top: (z: number) => number, r
     const e = reach, y0 = top(0) - h, y1 = top(e);
     const k = h * 0.16;
     tprism(T, pt, [[0, y0], [e * 0.26, y0 + (y1 - y0) * 0.1], [e * 0.5, y0 + (y1 - y0) * 0.52], [e * 0.94, y1 - k * 0.5], [e, y1], [e * 0.6, top(e * 0.6)], [e * 0.3, y0 + (y1 - y0) * 0.52], [0, y0 + k * 1.6]], -w / 2, w / 2);
-  } else tprism(T, pt, [[0, top(0) - h], [reach * 0.2, top(0) - h * 0.94], [reach * 0.42, top(0) - h * 0.58], [reach * 0.72, top(reach) - h * 0.3], [reach, top(reach) - h * 0.16], [reach, top(reach)], [0, top(0)]], -w / 2, w / 2);
+  } else bracketPrism(T, pt, [[0, top(0) - h], [reach * 0.2, top(0) - h * 0.94], [reach * 0.42, top(0) - h * 0.58], [reach * 0.72, top(reach) - h * 0.3], [reach, top(reach) - h * 0.16], [reach, top(reach)], [0, top(0)]], -w / 2, w / 2);
 }
 
 function chhajja(this: Builder, len: number, depth: number, color: number, o?: ChhajjaOpts): Builder {
@@ -1475,7 +1487,7 @@ function banglaRoof(this: Builder, w: number, d: number, h: number, color: numbe
   const droop = o?.droop ?? w * 0.16, bow = o?.bow ?? w * 0.09;
   const th = o?.thick ?? Math.max(0.05, Math.min(0.14, w * 0.03));
   const small = w < 2.2;
-  const N = o?.segs ?? (small ? 8 : 12), M = small ? 4 : 6;
+  const N = o?.segs ?? (small ? 8 : w < 7 ? 10 : 14), M = small ? 4 : w < 7 ? 5 : 6;
   const X = w / 2 + ov, Z = d / 2 + ov;
   // the ridge: nearly the whole length on two slopes, pulled in on four
   const R = four ? Math.max(X - Z * 0.72, X * 0.3) : X;
@@ -1510,7 +1522,9 @@ function banglaRoof(this: Builder, w: number, d: number, h: number, color: numbe
       const hx = w / 2, hz = d / 2;
       const base = (s: number): V => (k === 0 ? [s * hx, 0, hz] : k === 2 ? [-s * hx, 0, -hz] : k === 1 ? [hx, 0, -s * hz] : [-hx, 0, s * hz]);
       const A = base(a), C = base(c);
-      const ta = pt(k, 0, a, -th * 0.4)[1], tc = pt(k, 0, c, -th * 0.4)[1];
+      // (the wall is shorter than the eave, so at the same place along it the eave is less far round its curve)
+      const m = k % 2 ? hz / Z : hx / X;
+      const ta = y(0, a * m) - th * 0.4, tc = y(0, c * m) - th * 0.4;
       if (ta > 0.005 || tc > 0.005) W.quad(A, C, [C[0], Math.max(0, tc), C[2]], [A[0], Math.max(0, ta), A[2]]);
     }
   }
@@ -1534,7 +1548,7 @@ function banglaRoof(this: Builder, w: number, d: number, h: number, color: numbe
     const s = nf === 1 ? 0 : (i / (nf - 1)) * 2 - 1;
     const x = s * R * (four ? 0.94 : 0.8);
     const k = i === (nf - 1) / 2 ? 1.15 : 1;
-    turn(F, scaled(small ? KALASH_LOW : KALASH, fh * 0.2 * k, fh * k), small ? 5 : 8, x, 0, y(1, x / (R || 1)) - 0.03);
+    turn(F, scaled(small || k === 1 ? KALASH_LOW : KALASH, fh * 0.2 * k, fh * k), small || k === 1 ? 6 : 8, x, 0, y(1, x / (R || 1)) - 0.03);
   }
   place(this, o, () => {
     put(this, T, color, o);
@@ -2129,7 +2143,7 @@ function kangura(this: Builder, len: number, h: number, color: number, o?: Kangu
     if (form === 'stepped') return [[-a, 0], [a, 0], [a, mh * 0.42], [a * 0.62, mh * 0.42], [a * 0.62, mh * 0.72], [a * 0.26, mh * 0.72], [a * 0.26, mh], [-a * 0.26, mh], [-a * 0.26, mh * 0.72], [-a * 0.62, mh * 0.72], [-a * 0.62, mh * 0.42], [-a, mh * 0.42]];
     if (form === 'rounded') return [[-a, 0], [a, 0], [a, mh * 0.58], [a * 0.76, mh * 0.86], [a * 0.3, mh], [-a * 0.3, mh], [-a * 0.76, mh * 0.86], [-a, mh * 0.58]];
     // narrow at the foot, full at the shoulder, drawn to a point
-    return h < 0.6 ? [[-a * 0.8, 0], [a * 0.8, 0], [a, mh * 0.42], [0, mh], [-a, mh * 0.42]] : [[-a * 0.78, 0], [a * 0.78, 0], [a, mh * 0.34], [a * 0.72, mh * 0.62], [0, mh], [-a * 0.72, mh * 0.62], [-a, mh * 0.34]];
+    return h < 0.7 ? [[-a * 0.8, 0], [a * 0.8, 0], [a, mh * 0.42], [0, mh], [-a, mh * 0.42]] : [[-a * 0.78, 0], [a * 0.78, 0], [a, mh * 0.34], [a * 0.72, mh * 0.62], [0, mh], [-a * 0.72, mh * 0.62], [-a, mh * 0.34]];
   };
   const merlon = (f: Frame, s: number, z0: number, z1: number) => {
     const pts = outline(s);
@@ -2182,7 +2196,7 @@ function treads(drop: number, o?: { riser?: number; tread?: number; every?: numb
   return out;
 }
 
-/** How far out from its top edge a flight of `ghatSteps` (or a side of a `tank`) reaches. Give the same options. */
+/** How far out from its top edge a flight of `ghatSteps` reaches. Give the same options. (A `tank` has its own defaults: riser 0.2, tread 0.34, every 6, landing 1.2.) */
 export function ghatRun(drop: number, o?: { riser?: number; tread?: number; every?: number; landing?: number }): number {
   const T = treads(drop, o);
   return T[T.length - 1].z1;

@@ -99,7 +99,7 @@ export function banyan(b: Builder, h: number, at: At, o?: { seed?: number; rotY?
   });
 }
 
-/** A neem of height h (8 to 14 m): a short straight trunk that forks, and a tall, full, rounded crown. About 170 triangles. */
+/** A neem of height h (8 to 14 m): a short straight trunk that forks, and a tall, full, rounded crown. About 180 triangles. */
 export function neem(b: Builder, h: number, at: At, o?: { seed?: number; rotY?: number; color?: number }) {
   const rnd = mulberry32((o?.seed ?? 1) * 57 + 3);
   const col = o?.color ?? mix(P.leaf, P.leafDark, 0.35);
@@ -119,7 +119,7 @@ export function neem(b: Builder, h: number, at: At, o?: { seed?: number; rotY?: 
   });
 }
 
-/** A date palm of height h (6 to 12 m): a rough, slightly leaning trunk and a round head of arching fronds. About 160 triangles. */
+/** A date palm of height h (6 to 12 m): a rough, slightly leaning trunk and a round head of arching fronds. About 200 triangles. */
 export function datePalm(b: Builder, h: number, at: At, o?: { seed?: number; rotY?: number; fronds?: number }) {
   const rnd = mulberry32((o?.seed ?? 1) * 83 + 11);
   b.group({ at, rotY: o?.rotY ?? rnd() * 6 }, () => {
@@ -180,7 +180,7 @@ function zebu(T: Tris, H: Tris, f: (x: number, y: number, z: number) => V, lying
   T.tri(f(-0.02, 1.14 + y, -0.79), f(0.02, 1.14 + y, -0.79), f(0, 0.45 + (lying ? -0.4 : 0), -0.84));
 }
 
-/** A hump-backed cow, 1.4 m at the shoulder, nose toward local +Z, standing or lying. About 120 triangles. */
+/** A hump-backed cow, 1.4 m at the shoulder, nose toward local +Z, standing or lying. About 105 triangles. */
 export function cow(b: Builder, at: At, rotY: number, o?: { lying?: boolean; color?: number }) {
   const T = new Tris(), H = new Tris();
   zebu(T, H, IDENT, o?.lying ?? false);
@@ -190,7 +190,7 @@ export function cow(b: Builder, at: At, rotY: number, o?: { lying?: boolean; col
   });
 }
 
-/** A two-wheeled country cart with a pair of bullocks (or resting on its pole: `team: false`), about 5 m long, facing local +Z. `load` heaps something on it. About 480 triangles. */
+/** A two-wheeled country cart with a pair of bullocks (or resting on its pole: `team: false`), about 5 m long, facing local +Z. `load` heaps something on it. About 650 triangles. */
 export function bullockCart(b: Builder, at: At, rotY: number, o?: { team?: boolean; load?: number }) {
   b.group({ at, rotY }, () => {
     const W = new Tris(), T = new Tris();
@@ -217,7 +217,7 @@ export function bullockCart(b: Builder, at: At, rotY: number, o?: { team?: boole
   });
 }
 
-/** A tonga: a light two-wheeled carriage with a hood, drawn by one horse (or standing on its shafts: `horse: false`), about 4.5 m long, facing local +Z. About 340 triangles. */
+/** A tonga: a light two-wheeled carriage with a hood, drawn by one horse (or standing on its shafts: `horse: false`), about 4.5 m long, facing local +Z. About 470 triangles. */
 export function tonga(b: Builder, at: At, rotY: number, o?: { horse?: boolean; color?: number; hood?: number }) {
   const col = o?.color ?? P.doorGreen;
   b.group({ at, rotY }, () => {
@@ -297,7 +297,7 @@ export function cycleRickshaw(b: Builder, at: At, rotY: number, o?: { color?: nu
   });
 }
 
-/** A three-wheeled autorickshaw, 2.7 m long, facing local +Z: black below and yellow above (default), or `color` below and `top` above (green for gas after about 2000). About 170 triangles. */
+/** A three-wheeled autorickshaw, 2.7 m long, facing local +Z: black below and yellow above (default), or `color` below and `top` above (green for gas after about 2000). About 390 triangles. */
 export function autoRickshaw(b: Builder, at: At, rotY: number, o?: { color?: number; top?: number }) {
   b.group({ at, rotY }, () => {
     const L = new Tris(), U = new Tris(), G = new Tris(), W = new Tris();
@@ -325,7 +325,7 @@ export function autoRickshaw(b: Builder, at: At, rotY: number, o?: { color?: num
   });
 }
 
-/** The black plastic water tank of every roof since about 1985, on a low brick or steel stand. `r` its radius (default 0.55), `stand` the stand's height (default 0.5). About 130 triangles. */
+/** The black plastic water tank of every roof since about 1985, on a low brick or steel stand. `r` its radius (default 0.55), `stand` the stand's height (default 0.5). About 220 triangles. */
 export function roofTank(b: Builder, at: At, o?: { r?: number; h?: number; stand?: number; color?: number; standColor?: number }) {
   const r = o?.r ?? 0.55, h = o?.h ?? r * 2.1, st = o?.stand ?? 0.5;
   b.group({ at }, () => {
@@ -367,7 +367,7 @@ export function charpoy(b: Builder, at: At, rotY = 0, o?: { up?: boolean; color?
   });
 }
 
-/** A tall pole with a triangular pennant blowing toward local +X: h to the top of the pole. On a spire set `at` beside the amalaka. About 40 triangles. */
+/** A tall pole with a triangular pennant blowing toward local +X: h to the top of the pole. On a spire set `at` beside the amalaka. About 30 triangles. */
 export function templeFlag(b: Builder, h: number, at: At, o?: { rotY?: number; color?: number; len?: number; pole?: number; r?: number }) {
   const l = o?.len ?? Math.max(0.9, h * 0.2), r = o?.r ?? Math.max(0.025, h * 0.008);
   b.group({ at, rotY: o?.rotY }, () => {
@@ -386,7 +386,7 @@ export function templeFlag(b: Builder, h: number, at: At, o?: { rotY?: number; c
 /**
  * A polished pillar of the Mauryan kind, h high in all (real ones 12 to 15 m): a smooth, slightly
  * tapering shaft with no base, a bell of drooping petals, a round abacus and, if `beast`, a seated animal as a
- * plain mass. About 230 triangles.
+ * plain mass. About 350 triangles.
  */
 export function ashokanPillar(b: Builder, h: number, at: At, o?: { color?: number; beast?: boolean; rotY?: number }) {
   const c = o?.color ?? P.buffSandstone;
@@ -416,7 +416,7 @@ export function ashokanPillar(b: Builder, h: number, at: At, o?: { color?: numbe
   });
 }
 
-/** A kos minar: the plastered brick milestone tower of the Mughal roads, about 9 m high: an octagonal lower part, a moulding, and a tapering round shaft with a rounded top. About 190 triangles. */
+/** A kos minar: the plastered brick milestone tower of the Mughal roads, about 9 m high: an octagonal lower part, a moulding, and a tapering round shaft with a rounded top. About 350 triangles. */
 export function kosMinar(b: Builder, at: At, o?: { h?: number; color?: number; brick?: number }) {
   const h = o?.h ?? 9, c = o?.color ?? P.limewashOld, br = o?.brick ?? P.lakhauri;
   const r = h * 0.15;

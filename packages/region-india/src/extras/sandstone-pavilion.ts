@@ -35,12 +35,12 @@ export const sandstonePavilion: BuildingDef = {
     'Akbar’s builders at Agra and at Fatehpur Sikri, begun about 1571, used the two together. This is an invented example in their manner, not a copy of any one building.',
   materials: ['red sandstone', 'paler sandstone for inlay', 'lime mortar', 'lime plaster on the domes', 'gilt copper finials'],
   lookFor: [
-    { label: 'Bracket capitals', note: 'Stone arms spread from the head of each pillar to shorten the gap the beam must cross. It is a way of building with posts and beams that was old in India long before the Mughals.', at: [1.2, 4.55, 3.6] },
-    { label: 'Stone eave (chhajja)', note: 'Thin sloping slabs, held on brackets, keep high summer sun and monsoon rain off the hall.', at: [5.4, 5.35, 4.75] },
-    { label: 'Pierced screen (jali)', note: 'A sheet of stone cut through in a pattern of stars. It lets in air and broken light, and people inside can look out without being seen.', at: [6.0, 2.9, -2.4] },
+    { label: 'Bracket capitals', note: 'Stone arms spread from the head of each pillar to shorten the gap the beam must cross. It is a way of building with posts and beams that was old in India long before the Mughals.', at: [1.2, 4.55, 3.95] },
+    { label: 'Stone eave (chhajja)', note: 'Thin sloping slabs, held on brackets, keep high summer sun and monsoon rain off the hall.', at: [4.8, 4.95, 4.75] },
+    { label: 'Pierced screen (jali)', note: 'A sheet of stone cut through in a pattern of stars. It lets in air and broken light, and people inside can look out without being seen.', at: [6.12, 2.9, -2.4] },
     { label: 'Roof kiosks (chhatris)', note: 'Small domed shelters on pillars. They had long been used in India, above all as memorials; Mughal builders set them on rooftops.', at: [-5.2, 7.9, 2.8] },
-    { label: 'Arched portal', note: 'On the garden side a deep pointed arch stands in a tall rectangular frame. Its upper sides are almost straight, the shape called four-centred.', at: [0, 4.6, -5.5] },
-    { label: 'Merlons (kangura)', note: 'A row of leaf-shaped points along the parapet. The form comes from fortress walls, but here it is only an edge to the sky.', at: [2.4, 6.5, 4.0] },
+    { label: 'Arched portal', note: 'On the garden side a deep pointed arch stands in a tall rectangular frame. Its upper sides are almost straight, the shape called four-centred.', at: [0, 6.3, -5.2] },
+    { label: 'Merlons (kangura)', note: 'A row of leaf-shaped points along the parapet. The form comes from fortress walls, but here it is only an edge to the sky.', at: [2.4, 6.0, 3.95] },
   ],
   build(b) {
     // ---- dimensions (metres). Set the bay first: it is the length of a stone beam
@@ -68,7 +68,9 @@ export const sandstonePavilion: BuildingDef = {
     });
 
     // ---- TRABEATE: the hall. Pillars at every crossing except along the back, where there is a wall
-    b.bracketPillar(post, pillarH, red, { at: [0, base, 0], xs, zs: zs.slice(1), reach: 0.78, capH: 0.5 });
+    // (`low` draws the ones inside the hall, which are always in shade, with fewer triangles)
+    b.bracketPillar(post, pillarH, red, { at: [0, base, 0], xs, zs: [Z], reach: 0.78, capH: 0.5 });
+    b.bracketPillar(post, pillarH, red, { at: [0, base, 0], xs, zs: zs.slice(1, 3), reach: 0.78, capH: 0.5, low: true });
     // beams along every pillar line, one way over the other
     for (const z of zs) b.box(X * 2 + post, beam, post * 0.95, light, { at: [0, base + pillarH, z] });
     for (const x of xs) b.box(post * 0.9, beam * 0.92, Z * 2, light, { at: [x, base + pillarH, 0] });
@@ -83,13 +85,13 @@ export const sandstonePavilion: BuildingDef = {
       // blind arches face the garden and the hall alike
       for (const x of [-0.95, 0.95])
         for (const [facing, z] of [['-z', -Z - 0.27], ['+z', -Z + 0.27]] as const)
-          b.archway(1.5, 2.6, red, { at: [cx + x, base + 0.45, z], facing, t: 0.14, open: 0.95, openH: 2.1, blind: tint(red, -0.03), frame: true, boss: inlay });
+          b.archway(1.5, 2.6, light, { at: [cx + x, base + 0.45, z], facing, t: 0.14, open: 0.95, openH: 2.1, blind: tint(red, -0.03), frame: facing === '-z' });
     });
 
     // ---- the side bays next to the wall are closed with pierced screens; the rest stays open
     b.sym((s) => {
-      // the same screen shows on both faces, so it has no backing and its bars have thickness
-      b.jali(bay - post, pillarH - 0.55, light, { at: [s * X, base + 0.5, -Z + bay / 2], facing: s > 0 ? '+x' : '-x', pattern: 'star', backing: null, deep: true });
+      // seen from both faces, so it has no backing: the light comes through
+      b.jali(bay - post, pillarH - 0.55, light, { at: [s * X, base + 0.5, -Z + bay / 2], facing: s > 0 ? '+x' : '-x', pattern: 'star', backing: null, cell: 0.62 });
       b.box(post * 0.8, 0.5, bay - post, red, { at: [s * X, base, -Z + bay / 2] });
       b.box(post * 0.8, 0.06, bay - post, red, { at: [s * X, base + pillarH - 0.06, -Z + bay / 2] });
     });
@@ -97,19 +99,20 @@ export const sandstonePavilion: BuildingDef = {
     // ---- ARCUATE: the portal (pishtaq). It is a piece of thick wall, and carries its own arch
     b.pishtaq(pw, 6.6, 1.7, red, {
       at: [0, base, -Z - 0.6], facing: '-z', shape: 'four-centred',
-      open: 2.4, openH: 4.6, recess: 1.0, door: { w: 1.3, h: 2.5, through: true },
+      open: 2.4, openH: 5.2, recess: 1.0, door: { w: 1.3, h: 2.5, through: true },
       spandrel: light, surround: inlay, boss: P.makrana, inside: light, shafts: true, kangura: true, window: false,
     });
 
     // ---- the eave: continuous round the hall, broken only by the portal
     const eave = 1.35;
     const ey = roof + 0.02;
-    b.chhajja(X * 2 + post + 0.1, eave, light, { at: [0, ey, 0], d: Z * 2 + post + 0.1, only: ['+z', '+x', '-x'], spacing: 1.2, bracketH: 0.85 });
-    b.sym((s) => b.chhajja(wallW + 0.05, eave * 0.7, light, { at: [s * (pw / 2 + wallW / 2 + 0.03), ey, -Z - post / 2 - 0.05], facing: '-z', spacing: 1.2, bracketH: 0.6 }));
+    // its brackets are no taller than the beam behind them: between pillars there is nothing else to hold them
+    b.chhajja(X * 2 + post + 0.1, eave, light, { at: [0, ey, 0], d: Z * 2 + post + 0.1, only: ['+z', '+x', '-x'], spacing: 1.2, bracketH: beam });
+    b.sym((s) => b.chhajja(wallW + 0.05, eave * 0.7, light, { at: [s * (pw / 2 + wallW / 2 + 0.03), ey, -Z - post / 2 - 0.05], facing: '-z', spacing: 1.2, bracketH: beam }));
 
     // ---- the roof terrace: a moulding, the merlons, and the kiosks
     b.box(X * 2 + post + 0.3, 0.16, Z * 2 + post + 0.3, light, { at: [0, top, 0] });
-    b.kangura(X * 2 + post + 0.1, 0.62, red, { at: [0, top + 0.16, 0], d: Z * 2 + post + 0.1 });
+    b.kangura(X * 2 + post + 0.1, 0.62, red, { at: [0, top + 0.16, 0], d: Z * 2 + post + 0.1, spacing: 0.6 });
     const deck = top + 0.16;
     for (const x of [-1, 1])
       for (const z of [-1, 1]) {

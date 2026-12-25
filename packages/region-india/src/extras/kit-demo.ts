@@ -149,7 +149,8 @@ export const mosqueDemo: BuildingDef = {
       b.box(W, H, 0.7, red, { at: [0, 0, -D / 2 + 0.35] });
       b.sym((s) => b.box(0.7, H, D - 0.7, red, { at: [s * (W / 2 - 0.35), 0, 0.35] }));
       const pw = 6.4, wing = (W - pw) / 2;
-      b.sym((s) => b.arcade(wing, H, 2, red, { at: [s * (pw / 2 + wing / 2), 0, D / 2 - 0.35], t: 0.7, shape: 'cusped', openH: 3.9, back: P.windowDark, frame: true, spandrel: tint(red, 0.05), boss: white }));
+      // the arches are open: a dark tint of the wall behind them, since a window colour would light up at night
+      b.sym((s) => b.arcade(wing, H, 2, red, { at: [s * (pw / 2 + wing / 2), 0, D / 2 - 0.35], t: 0.7, shape: 'cusped', openH: 3.9, back: tint(red, -0.24), frame: true, spandrel: tint(red, 0.05), boss: white }));
       b.box(W, 0.3, D, red, { at: [0, H, 0] });
       b.sym((s) => b.chhajja(wing, 0.9, tint(red, 0.03), { at: [s * (pw / 2 + wing / 2), H - 0.35, D / 2], spacing: 0.85 }));
       b.kangura(W, 0.7, red, { at: [0, H + 0.3, 0], d: D });

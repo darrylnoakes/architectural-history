@@ -56,7 +56,8 @@ The England process, which worked and should be repeated:
 ## Kit work other traditions will need
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
-roofs and details" and "Japanese roofs and details" in `docs/BUILDING_GUIDE.md`):
+roofs and details", "Japanese roofs and details" and "Indian domes, towers and details" in
+`docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
@@ -66,20 +67,31 @@ roofs and details" and "Japanese roofs and details" in `docs/BUILDING_GUIDE.md`)
 - **Thatch.** Done: `b.thatchRoof` (hipped, gabled, with smoke gables, pit houses, thatch cased in
   sheet metal). It should also serve thatch elsewhere in Asia.
 - **Bracket sets.** Done: `b.bracketBand`, sets on column lines or evenly spaced, 1 to 3 tiers.
-- **Pointed and bulbous domes, minarets.** Still open. `lathe` covers the forms; a ribbed or tiled
-  surface may need help.
+- **Pointed and bulbous domes, minarets.** Done for India: `b.indoDome` (hemispherical, shallow,
+  pointed and bulbous, ribbed, on round or octagonal drums with a tile band), `b.minaret` (four
+  forms), `b.archway`, `b.arcade` and `b.pishtaq` (corbelled, pointed, four-centred, ogee, cusped and
+  round arches). They should also serve Egypt and Israel, which may still need a Mamluk minaret of
+  square, octagonal and round stages, carved stone domes, and striped (ablaq) masonry.
 - **Screens and lattices.** Partly done: `b.lattice` (grid, diamond, upright bars, cracked ice;
-  paper, shell, dark or open backing) covers Chinese lattice and shoji. Jali and mashrabiya need
-  star and turned-baluster patterns it does not have. Presets for shoji, shop-front bars and plastered
+  paper, shell, dark or open backing) covers Chinese lattice and shoji. `b.jali` adds stars,
+  honeycomb, a diagonal grid and open brickwork, and will do for pierced screens in Egypt and Israel.
+  The turned balusters of mashrabiya are still missing. Presets for shoji, shop-front bars and plastered
   slot windows were added for Japan.
 - **Terraced platforms and stepped pyramids.** Platforms done: `b.terrace` (plain or moulded
   Sumeru base, flights of steps, balustrade). Stepped pyramids are still boxes.
+- **Steps to water.** Done for India: `b.ghatSteps` (a river bank or a stepwell) and `b.tank` (a pool
+  stepped on one to four sides). Both should serve the pools and cisterns of Egypt and Israel.
 - Also added for China: `b.moonGate`, `b.stepGable` (fire gables), `b.coping`, `b.pillars` and
   `bays()`, and a Chinese palette.
 - Also added for Japan: `b.karahafu` and `b.chidori` (gables on porches and roofs), `b.torii`,
   `b.stoneBase` (battered castle and moat walls), `b.plasterWall` and `b.namako`, `b.veranda` and
   `b.raisedFloor`, `b.noren`, the props `stoneLantern`, `pine`, `utilityPole`, `vendingMachine` and
   `keiTruck`, and a Japanese palette. Battered stonework and raised floors have uses in other regions.
+- Also added for India: `b.shikhara` (temple towers), `b.bracketPillar`, `b.chhatri`, `b.chhajja`,
+  `b.jharokha`, `b.banglaRoof`, `b.vedika` and `b.torana` (stupa railings and gateways), `b.kangura`
+  (merlons, straight, round a roof or round a bastion), the props `banyan`, `neem`, `datePalm`, `cow`,
+  `bullockCart`, `tonga`, `cycleRickshaw`, `autoRickshaw`, `roofTank`, `handPump`, `charpoy`, `templeFlag`,
+  `ashokanPillar` and `kosMinar`, and an Indian palette. The palm, merlons and fort walls travel west.
 
 These are platform fixes, to be made as the first region that needs them is written.
 
