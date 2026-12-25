@@ -18,12 +18,12 @@ export function worker(b: Builder, at: Vec3, rotY: number, color: number = P.nor
   b.group({ at, rotY, rot: [o?.bow ?? 0, 0, 0], scale: o?.seated ? [1, 0.68, 1] : 0.94 }, () => b.figure({ color }));
 }
 
-/** A drift of smoke or steam from a chimney's mouth, leaning with the wind towards +X. */
-export function smoke(b: Builder, at: Vec3, size: number, color: number = 0xb9b7b2, n = 5): void {
+/** A drift of smoke or steam from a chimney's mouth, leaning with the wind towards +X (`dir` 1) or -X (-1): inward over the plot. */
+export function smoke(b: Builder, at: Vec3, size: number, color: number = 0xb9b7b2, n = 5, dir: 1 | -1 = 1): void {
   for (let i = 0; i < n; i++) {
     const r = size * (0.5 + i * 0.27);
     b.blob(r, tint(color, i * 0.02), {
-      at: [at[0] + size * i * i * 0.22, at[1] + size * (0.35 + i * 0.95), at[2] + (i % 2 ? 0.15 : -0.1) * size],
+      at: [at[0] + dir * size * i * i * 0.22, at[1] + size * (0.35 + i * 0.95), at[2] + (i % 2 ? 0.15 : -0.1) * size],
       stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3,
     });
   }

@@ -1,4 +1,4 @@
-import { P, lamp, mix, tint, type BuildingDef } from '@ah/kit';
+import { P, mix, tint, type BuildingDef } from '@ah/kit';
 import { Soup, flagpole, type Face, type V3 } from './shared';
 
 /*
@@ -17,7 +17,7 @@ export const townHall: BuildingDef = {
     'Round-headed windows and a clock tower keep something of an older idea of a town hall; the steel windows, the flat roof and the plain walls belong to the decade.',
   materials: ['reinforced concrete', 'scored brown tile (scratch tile)', 'stone facing at the foot', 'steel windows', 'terracotta trim', 'iron railings (until 1942)'],
   lookFor: [
-    { label: 'Scratch tile', note: 'Brown tiles with fine grooves combed into the face, which break up the light so that the wall looks soft and deep.', at: [-14.4, 6.6, 15.1] },
+    { label: 'Scratch tile', note: 'Brown tiles with fine grooves combed into the face, which break up the light so that the wall looks soft and deep.', at: [-14.9, 6.6, 15.3] },
     { label: 'Corner tower with a clock', note: 'Set at the corner to be seen along the street. Public time was still something a town provided.', at: [12.4, 16.4, 16.8] },
     { label: 'Round-headed windows', note: 'Grouped in threes on the top storey, the one historical touch on the front.', at: [-6.4, 11.4, 15.2] },
     { label: 'Hall with a stage', note: 'An assembly room two storeys high over the offices at the back, lit by tall windows down both sides.', at: [0, 8.2, -8] },
@@ -31,8 +31,8 @@ export const townHall: BuildingDef = {
     { year: 2010, note: 'By 2010 the offices have long moved out. Strengthened and refitted, the building has a restaurant with tables outside on the ground floor and rooms upstairs that anyone may hire.' },
   ],
   build(b) {
-    const tile = P.tileBrownMansion;
-    const dark = tint(tile, -0.06);
+    const tile = mix(P.tileBrownMansion, P.sugiBoard, 0.45);
+    const dark = tint(tile, -0.04);
     const trim = mix(P.limestone, tile, 0.18);
     const stone = P.ragstone;
     const steel = mix(P.doorGreen, P.iron, 0.4);
@@ -47,13 +47,13 @@ export const townHall: BuildingDef = {
     // the scoring: thin darker courses round the tiled walls
     const course = (x0: number, x1: number, z0: number, z1: number, ya: number, yb: number, step: number) => {
       for (let y = ya; y < yb; y += step) {
-        s.quad(dark, [x0, y, z1 + 0.012], [x1, y, z1 + 0.012], [x1, y + 0.09, z1 + 0.012], [x0, y + 0.09, z1 + 0.012]);
-        s.quad(dark, [x1, y, z0 - 0.012], [x0, y, z0 - 0.012], [x0, y + 0.09, z0 - 0.012], [x1, y + 0.09, z0 - 0.012]);
-        s.quad(dark, [x1 + 0.012, y, z1], [x1 + 0.012, y, z0], [x1 + 0.012, y + 0.09, z0], [x1 + 0.012, y + 0.09, z1]);
-        s.quad(dark, [x0 - 0.012, y, z0], [x0 - 0.012, y, z1], [x0 - 0.012, y + 0.09, z1], [x0 - 0.012, y + 0.09, z0]);
+        s.quad(dark, [x0, y, z1 + 0.012], [x1, y, z1 + 0.012], [x1, y + 0.05, z1 + 0.012], [x0, y + 0.05, z1 + 0.012]);
+        s.quad(dark, [x1, y, z0 - 0.012], [x0, y, z0 - 0.012], [x0, y + 0.05, z0 - 0.012], [x1, y + 0.05, z0 - 0.012]);
+        s.quad(dark, [x1 + 0.012, y, z1], [x1 + 0.012, y, z0], [x1 + 0.012, y + 0.05, z0], [x1 + 0.012, y + 0.05, z1]);
+        s.quad(dark, [x0 - 0.012, y, z0], [x0 - 0.012, y, z1], [x0 - 0.012, y + 0.05, z1], [x0 - 0.012, y + 0.05, z0]);
       }
     };
-    course(fx0, fx1, fz0, fz1, y1 + 0.4, top, 0.6);
+    course(fx0, fx1, fz0, fz1, y1 + 0.4, top, 0.45);
     // bands of terracotta and the parapet
     s.box(trim, fx0 - 0.1, fx1 + 0.1, y1 + F1 + F2 - 0.1, y1 + F1 + F2 + 0.14, fz0 - 0.1, fz1 + 0.1, true);
     s.box(trim, fx0 - 0.22, fx1 + 0.22, top, top + 0.22, fz0 - 0.1, fz1 + 0.22, true);
@@ -101,7 +101,7 @@ export const townHall: BuildingDef = {
     s.box(tile, tx0, tx1, 0, T, tz0, tz1);
     s.box(stone, tx0 - 0.15, tx1 + 0.15, 0, y1 + 3.9, tz0 - 0.1, tz1 + 0.15);
     for (let y = 0.9; y < 4.9; y += 0.8) s.box(tint(stone, -0.1), tx0 - 0.16, tx1 + 0.16, y, y + 0.05, tz0 - 0.1, tz1 + 0.16);
-    course(tx0, tx1, tz0, tz1, y1 + 4.3, T, 0.6);
+    course(tx0, tx1, tz0, tz1, y1 + 4.3, T, 0.45);
     s.box(trim, tx0 - 0.25, tx1 + 0.25, T, T + 0.3, tz0 - 0.25, tz1 + 0.25, true);
     s.box(tile, tx0 + 0.6, tx1 - 0.6, T + 0.3, T + 1.1, tz0 + 0.6, tz1 - 0.6);
     s.box(trim, tx0 + 0.45, tx1 - 0.45, T + 1.1, T + 1.3, tz0 + 0.45, tz1 - 0.45, true);
@@ -152,7 +152,7 @@ export const townHall: BuildingDef = {
     s.box(tile, hx0, hx0 + t, hy, ht, hz0, hz1);
     s.box(tile, hx1 - t, hx1, hy, ht, hz0, hz1);
     s.box(tile, hx0, hx1, hy, ht, hz0, hz0 + t);
-    course(hx0, hx1, hz0, hz1 + 8, hy + 0.5, ht, 0.6);
+    course(hx0, hx1, hz0, hz1 + 8, hy + 0.5, ht, 0.45);
     s.box(trim, hx0 - 0.1, hx1 + 0.1, hy - 0.12, hy + 0.12, hz0 - 0.1, hz1 - 0.1, true);
     for (const x of [hx0 + 0.1, hx1 - 0.1]) s.box(trim, x - 0.32, x + 0.32, ht, ht + 0.22, hz0 - 0.22, hz1, true);
     s.box(trim, hx0, hx1, ht, ht + 0.22, hz0 - 0.22, hz0 + 0.42, true);
@@ -191,6 +191,11 @@ export const townHall: BuildingDef = {
       i.quad(cr, [hx1 - t - 0.02, hy, hz0], [hx1 - t - 0.02, hy, hz1], [hx1 - t - 0.02, ht, hz1], [hx1 - t - 0.02, ht, hz0]);
       i.quad(cr, [hx0, hy, hz1 - 0.02], [hx1, hy, hz1 - 0.02], [hx1, ht, hz1 - 0.02], [hx0, ht, hz1 - 0.02]);
       i.quad(cr, [hx0, hy, hz0 + t + 0.02], [hx1, hy, hz0 + t + 0.02], [hx1, ht, hz0 + t + 0.02], [hx0, ht, hz0 + t + 0.02]);
+      for (const e of [1, -1]) for (const z of [-8.2 - 4.6, -8.2 - 0.6, -8.2 + 3.4, -8.2 + 7.4]) {
+        const at: V3 = [e * 11.1 + hcx - e * (t + 0.02), 0, z];
+        i.arch(trim, at, e > 0 ? '-x' : '+x', 0, 6.9, 2.0, 4.8, 0.02);
+        i.arch(P.windowDark, at, e > 0 ? '-x' : '+x', 0, 7.0, 1.76, 4.55, 0.04);
+      }
       // the stage at the back, its proscenium wall and curtain
       const sz = hz0 + 6.2;
       i.box(P.pine, hx0 + t, hx1 - t, hy, hy + 1.05, hz0 + t, sz);
@@ -213,7 +218,10 @@ export const townHall: BuildingDef = {
     b.box(37.4, 0.05, 4.6, P.paving, { at: [0, 0, 19.2], jitter: false });
     b.box(4.6, 0.05, 34, P.gravel, { at: [16.4, 0, -4], jitter: false });
     flagpole(b, [-16.9, 0, 17.4], 9, { pole: P.steel, flag: b.since(1942) && !b.since(2010) ? 'hinomaru' : 'none' });
-    lamp(b, 'gas', [15.6, 0, 18.6], 0);
+    // an electric street lamp with a globe
+    b.cyl(0.08, 3.4, P.castIron, { at: [15.6, 0, 18.6], segs: 6, jitter: false });
+    b.sphere(0.24, P.windowLit, { at: [15.6, 3.6, 18.6], segs: 7, jitter: false });
+    b.light([15.6, 0, 18.6], 6, 0xffe2b0);
     b.collider(fx1 - fx0, fz1 - fz0, { at: [(fx0 + fx1) / 2, 0, (fz0 + fz1) / 2] });
     b.collider(tx1 - tx0, tz1 - tz0, { at: [tx, 0, tz] });
     b.collider(hx1 - hx0, hz1 - hz0, { at: [hcx, 0, hcz] });

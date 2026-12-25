@@ -1,5 +1,5 @@
 import { P, bays, mix, pine, spread, stoneLantern, tint, type BuildingDef } from '@ah/kit';
-import { Bars, boardFence, kura } from './shared';
+import { Bars, boardFence, kura, yardWall } from './shared';
 
 const W = 12.6; // the shop and living part: six bays along the street
 const XC = -2.9;
@@ -45,7 +45,7 @@ export const merchantHouse: BuildingDef = {
     const board = mix(P.bengara, P.sugiBoard, 0.35);
     const earth = P.tsuchikabe;
     const tile = P.ibushiTile;
-    const roof = { form: 'xuanshan' as const, mukuri: 0.07, overhang: 0.8, thick: 0.13, ridgeEnds: 'oni' as const, ridgeH: 0.34, ridgeW: 0.26, ridgeColor: P.ibushiTileOld, soffit: P.sugiBoard };
+    const roof = { form: 'xuanshan' as const, mukuri: 0.07, overhang: 0.8, thick: 0.13, ridgeEnds: 'oni' as const, ridgeH: 0.34, ridgeW: 0.26, ridgeColor: P.ibushiTileOld, soffit: P.sugiBoard, segs: 3 };
 
     // ---- ground: trodden earth, stone at the front, the yard
     b.box(19.6, 0.03, 29.4, mix(P.earth, P.gravel, 0.5), { at: [0, 0, 0], jitter: false });
@@ -60,7 +60,7 @@ export const merchantHouse: BuildingDef = {
     b.box(W, EAVE - H1, D, earth, { at: [XC, H1, ZC] });
     b.curvedRoof(W, D, RISE, tile, { at: [XC, EAVE, ZC], ridge: 'x', verge: 0.35, wall: P.shikkuiAged, ...roof });
     // the pent roofs over the front and the back are still shingled
-    b.eaveSkirt(W, D, 1.1, 0.42, P.kokera, { at: [XC, H1 - 0.22, ZC], only: ['+z', '-z'], sag: 0, thick: 0.07, soffit: P.sugiBoard, rafters: 0.7, segs: 1 });
+    b.eaveSkirt(W, D, 1.1, 0.42, P.kokera, { at: [XC, H1 - 0.22, ZC], only: ['+z', '-z'], sag: 0, thick: 0.07, soffit: P.sugiBoard, segs: 1 });
 
     // ---- the frame of the front, and the boarded upper storey with its low lattices
     const F = new Bars(b, wood);
@@ -87,7 +87,7 @@ export const merchantHouse: BuildingDef = {
     const zi = ZF - ROOM / 2;
     b.box(4.15, FLOOR, ROOM - 0.1, P.hinokiAged, { at: [XC, 0, zi] });
     b.box(4.0, 0.05, ROOM - 0.5, P.tatami, { at: [XC, FLOOR, zi - 0.15] });
-    for (const u of spread(4, -1.5, 1.5)) b.lattice(0.98, 1.9, wood, { at: [XC + u, FLOOR + 0.05, ZF - ROOM], facing: '+z', preset: 'shoji', cells: [3, 6] });
+    b.lattice(4.0, 1.9, wood, { at: [XC, FLOOR + 0.05, ZF - ROOM], facing: '+z', preset: 'shoji', cells: [8, 4] });
     // the shutters by day are slid up behind the lintel; their lower edges show
     b.box(4.0, 0.34, 0.07, board, { at: [XC, H1 - 0.74, ZF + 0.02] });
     const f = FLOOR + 0.05;
@@ -128,10 +128,7 @@ export const merchantHouse: BuildingDef = {
     }
     // ---- the back: the kitchen passage opens on the yard, rooms with paper screens beside it
     b.box(1.9, 2.2, 0.1, P.black, { at: [px, 0.1, ZB], jitter: false });
-    for (const i of [1, 2, 3]) {
-      const x = (xs[i] + xs[i + 1]) / 2;
-      b.sym((s) => b.lattice(0.98, 1.8, wood, { at: [x + s * 0.5, 0.5, ZB - 0.02], facing: '-z', preset: 'shoji', lower: 0.16, cells: [3, 6] }));
-    }
+    b.lattice(6.1, 1.8, wood, { at: [(xs[1] + xs[4]) / 2, 0.5, ZB - 0.02], facing: '-z', preset: 'shoji', lower: 0.16, cells: [18, 5] });
     b.box(6.4, 0.1, 0.9, P.hinokiAged, { at: [xs[2] + 1.05, 0.42, ZB - 0.45] });
     b.box(1.6, 0.22, 0.45, P.ishigaki, { at: [xs[2] + 1.05, 0, ZB - 1.15] });
     for (const i of [1, 3]) b.lattice(1.5, 0.7, wood, { at: [(xs[i] + xs[i + 1]) / 2, H1 + 0.6, ZB], facing: '-z', pattern: 'bars', cells: [8, 1], backing: P.shojiPaper });
@@ -145,10 +142,10 @@ export const merchantHouse: BuildingDef = {
     const rd = RZ1 - ZB;
     const rc = (X1 + RX1) / 2;
     b.box(rw, 3.1, rd, P.jurakuWall, { at: [rc, 0.2, (RZ1 + ZB) / 2] });
-    b.curvedRoof(rw, rd, 1.3, tile, { at: [rc, 3.3, (RZ1 + ZB) / 2], ridge: 'z', verge: 0.6, wall: P.shikkui, ...roof, overhang: 0.7, segs: 2 });
+    b.curvedRoof(rw, rd, 1.3, tile, { at: [rc, 3.3, (RZ1 + ZB) / 2], ridge: 'z', verge: 0.6, wall: P.shikkui, ...roof, overhang: 0.7, segs: 2, hips: false });
     for (const [z, fc] of [[RZ1, '+z'], [ZB, '-z']] as const) {
       const e = fc === '+z' ? 1 : -1;
-      for (const u of spread(4, -1.42, 1.42)) b.lattice(0.94, 1.85, P.hinokiAged, { at: [rc + u, 0.55, z + e * 0.02], facing: fc, preset: 'shoji', lower: 0.18, cells: [3, 6] });
+      b.lattice(3.8, 1.85, P.hinokiAged, { at: [rc, 0.55, z + e * 0.02], facing: fc, preset: 'shoji', lower: 0.18, cells: [12, 5] });
       b.box(rw, 0.12, 0.16, P.hinokiAged, { at: [rc, 2.42, z + e * 0.02] });
       b.box(rw, 0.1, 0.9, P.hinokiAged, { at: [rc, 0.42, z + e * 0.45] });
       b.box(1.2, 0.24, 0.5, P.ishigaki, { at: [rc, 0, z + e * 1.15] });
@@ -163,7 +160,7 @@ export const merchantHouse: BuildingDef = {
     b.sym((s) => b.box(0.2, 2.5, 0.2, wood, { at: [gx + s * 0.95, 0, ZF - 0.1] }));
     b.box(1.75, 2.05, 0.08, board, { at: [gx, 0.1, ZF - 0.14] });
     b.box(0.06, 2.05, 0.12, wood, { at: [gx, 0.1, ZF - 0.12] });
-    b.curvedRoof(1.9, 0.9, 0.42, tile, { at: [gx, 2.5, ZF - 0.1], ridge: 'x', verge: 0.25, ...roof, overhang: 0.35, segs: 2, ridgeH: 0.2, ridgeW: 0.18 });
+    b.curvedRoof(1.9, 0.9, 0.42, tile, { at: [gx, 2.5, ZF - 0.1], ridge: 'x', verge: 0.25, ...roof, overhang: 0.35, segs: 1, hips: false, ridgeH: 0.2, ridgeW: 0.18 });
     for (const [x, z] of [[gx, 12.3], [gx + 0.25, 11.6], [gx, 10.9], [rc - 0.1, 10.3]]) b.cyl(0.32, 0.09, P.ishigaki, { at: [x, 0, z], segs: 7 });
     pine(b, 5.0, [7.0, 0, 11.6], { seed: 3, rotY: -0.7, lean: 0.24 });
     b.tree(0.9, { kind: 'bush', at: [8.9, 0, 10.4], color: P.leafDark });
@@ -193,10 +190,9 @@ export const merchantHouse: BuildingDef = {
     b.group({ at: [7.1, 0, -11.2], rotY: -Math.PI / 2 }, () => kura(b, 5.0, 3.6, 5.0, { boards: 1.3, rise: 1.15 }));
 
     // ---- the walls round the yard
-    const plain = { color: earth, boards: P.sugiBoard, boardsTo: 0.5, t: 0.28 };
-    b.plasterWall(14.2, 1.9, { at: [-9.5, 0, -7.3], facing: '+x', ...plain });
-    b.plasterWall(23.0, 1.9, { at: [9.5, 0, -2.85], facing: '+x', ...plain });
-    b.plasterWall(18.8, 1.9, { at: [0, 0, -14.35], ...plain });
+    yardWall(b, 14.2, 1.9, [-9.5, 0, -7.3], '+x', earth, P.sugiBoard, 0.28);
+    yardWall(b, 23.0, 1.9, [9.5, 0, -2.85], '+x', earth, P.sugiBoard, 0.28);
+    yardWall(b, 18.8, 1.9, [0, 0, -14.35], '+z', earth, P.sugiBoard, 0.28);
 
     // ---- a pedlar setting out, his goods on a pole
     b.figure({ at: [-0.6, 0, 14.4], color: P.norenBrown });

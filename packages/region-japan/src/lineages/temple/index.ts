@@ -5,6 +5,8 @@ import { tangHall } from './02-tang-hall';
 import { hillHall } from './03-hill-hall';
 import { wayoHall } from './04-wayo-hall';
 import { zenTemple } from './05-zen-temple';
+import { parishTemple } from './06-parish-temple';
+import { kindergartenTemple } from './07-kindergarten-temple';
 
 /** The temples of the plain fail with the provincial state. */
 const tangEnd: StageEnd = {
@@ -27,6 +29,8 @@ const lineage: Lineage = {
     { from: 1096, builtUntil: 1200, def: hillHall, end: renewedBy(1290) },
     { from: 1250, builtUntil: 1390, def: wayoHall },
     { from: 1400, builtUntil: 1520, def: zenTemple },
+    { from: 1652, builtUntil: 1800, def: parishTemple },
+    { from: 1968, def: kindergartenTemple },
   ],
 };
 

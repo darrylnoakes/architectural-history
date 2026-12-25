@@ -20,7 +20,7 @@ export const teaHouse: BuildingDef = {
   lookFor: [
     { label: 'Balcony over the water', note: 'The best rooms are at the back, with rails low enough to lean on while seated on the floor. In summer the screens were taken out for the breeze.', at: [-3.6, 4.3, -13.2] },
     { label: 'Tea room of four and a half mats', note: 'A hut about 2.7 m square with a thatched roof, detached from the house and approached through the garden.', at: [6.6, 3.0, 6.6] },
-    { label: 'Crawl-in door (nijiriguchi)', note: 'About 65 cm square. Host and guest, whatever their rank, went in on their knees, and a sword was left on the rack outside.', at: [5.35, 0.9, 7.3] },
+    { label: 'Crawl-in door (nijiriguchi)', note: 'About 65 cm square. Host and guest, whatever their rank, went in on their knees, and a sword was left on the rack outside.', at: [5.8, 0.95, 6.75] },
     { label: 'Dewy path (roji)', note: 'Stepping stones lead guests from the gate, past a stone basin for rinsing hands and mouth, slowly enough to leave the street behind.', at: [1.9, 0.3, 6.8] },
     { label: 'Thin eaves of tile and board', note: 'A light house wants a light edge: the tiles stop short and thin boards carry the eave on.', at: [-9.0, 5.7, -3.2] },
   ],

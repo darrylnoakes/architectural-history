@@ -1,5 +1,5 @@
-import { P, mix, spread, tint, type BuildingDef } from '@ah/kit';
-import { Bars, bicycle, crest, scored } from './shared';
+import { P, mix, spread, tint, type BuildingDef, type Facing } from '@ah/kit';
+import { Bars, Sashes, bicycle, crest, scored } from './shared';
 
 const W = 16.4;
 const X = W / 2;
@@ -76,7 +76,7 @@ export const columnBank: BuildingDef = {
     b.box(W + 0.1, 0.55, 1.6, tint(granite, 0.03), { at: [0, TOP + 0.55, ZF + 0.02] });
     b.box(W + 0.12, 0.4, hd - 0.4, tint(render, -0.05), { at: [0, CORN - 0.6, hc - 0.4] });
     const D = new Bars(b, dark);
-    for (const x of spread(27, -X + 0.1, X - 0.1)) D.box(0.26, 0.2, 0.3, x, TOP + 0.92, ZF + 0.92);
+    for (const x of spread(27, -X + 0.1, X - 0.1)) D.box(0.26, 0.2, 0.3, x, TOP + 0.92, ZF + 0.92, 'tb');
     D.flush();
     b.box(W + 0.9, 0.36, 2.2, granite, { at: [0, TOP + 1.12, ZF + 0.2] });
     b.box(W + 0.5, 0.25, hd, tint(render, -0.03), { at: [0, CORN - 0.25, hc - 0.2] });
@@ -95,10 +95,11 @@ export const columnBank: BuildingDef = {
     b.box(2.4, 1.6, 2.0, render, { at: [-5.2, 8.3, -9.0] });
 
     // ---- the bays: tall steel windows below, a panel, square ones above
-    const glaze = (x: number, z: number, f: '+z' | '+x' | '-x', w: number) => {
-      b.window(w, 3.3, { at: [x, PL + 0.35, z], facing: f, frame: P.iron, bars: [4, 6], border: 0.07 });
+    const steel = new Sashes(b, P.iron, 0.07, dark);
+    const glaze = (x: number, z: number, f: Facing, w: number, c = 4) => {
+      steel.add([x, PL + 0.35, z], f, w, 3.3, [c, 6]);
       b.panel(w + 0.1, 0.7, dark, { at: [x, PL + 3.8, z], facing: f, depth: 0.1 });
-      b.window(w, 1.5, { at: [x, PL + 4.65, z], facing: f, frame: P.iron, bars: [4, 3], border: 0.07 });
+      steel.add([x, PL + 4.65, z], f, w, 1.5, [c, 3], false);
     };
     for (const s of [-1, 1]) glaze(s * 3.35, ZF, '+z', 1.95);
     // the doorway in its granite frame, a hood on consoles, and the clock above
@@ -116,15 +117,15 @@ export const columnBank: BuildingDef = {
     // ---- the sides: flat pilasters in render, tall windows between; the offices' two rows behind
     const zs = [-3.2, 0.1, 3.4, 6.4];
     for (const s of [-1, 1] as const) {
-      const f = s > 0 ? '+x' : '-x';
+      const f: Facing = s > 0 ? '+x' : '-x';
       for (const z of [-4.85, -1.55, 1.75, 5.0, 7.75]) b.box(0.26, TOP - PL, 0.7, tint(render, 0.03), { at: [s * (X + 0.05), PL, z] });
       for (const z of zs.slice(0, 3)) glaze(s * X, z, f, 1.7);
-      b.window(0.95, 3.3, { at: [s * X, PL + 0.35, zs[3]], facing: f, frame: P.iron, bars: [2, 6], border: 0.07 });
-      b.window(0.95, 1.5, { at: [s * X, PL + 4.65, zs[3]], facing: f, frame: P.iron, bars: [2, 3], border: 0.07 });
-      for (const y of [1.3, 5.1]) for (const z of [-9.3, -6.9]) b.window(1.2, 1.8, { at: [s * (X - 0.5), y, z], facing: f, frame: P.iron, bars: [2, 3], border: 0.07 });
+      glaze(s * X, zs[3], f, 0.95, 2);
+      for (const y of [1.3, 5.1]) for (const z of [-9.3, -6.9]) steel.add([s * (X - 0.5), y, z], f, 1.2, 1.8, [2, 3]);
     }
-    for (const x of [-5.4, -2.7, 2.7, 5.4]) for (const y of [1.3, 5.1]) b.window(1.5, 1.8, { at: [x, y, ZB], facing: '-z', frame: P.iron, bars: [3, 3], border: 0.07 });
-    b.window(1.5, 1.8, { at: [0, 5.1, ZB], facing: '-z', frame: P.iron, bars: [3, 3], border: 0.07 });
+    for (const x of [-5.4, -2.7, 2.7, 5.4]) for (const y of [1.3, 5.1]) steel.add([x, y, ZB], '-z', 1.5, 1.8, [3, 3]);
+    steel.add([0, 5.1, ZB], '-z', 1.5, 1.8, [3, 3]);
+    steel.flush();
     b.panel(1.3, 2.3, P.doorGreen, { at: [0, 0.1, ZB], facing: '-z', depth: 0.08 });
     b.box(2.0, 0.14, 1.0, P.concrete, { at: [0, 2.7, ZB - 0.45] });
     bicycle(b, [3.6, 0, -11.2], Math.PI / 2);
@@ -138,10 +139,10 @@ export const columnBank: BuildingDef = {
       b.panel(0.05, 3.0, P.black, { at: [0, 0.6, ZF + 0.35], depth: 0.05 });
       const R = new Bars(b, P.castIron);
       for (const s of [-1, 1]) {
-        for (const u of spread(8, -0.9, 0.9)) R.box(0.045, 3.2, 0.045, s * 3.35 + u, PL + 0.4, ZF + 0.18);
+        for (const u of spread(8, -0.9, 0.9)) R.box(0.045, 3.2, 0.045, s * 3.35 + u, PL + 0.4, ZF + 0.18, 'btd');
         for (const y of [0.55, 1.6, 2.65, 3.4]) R.box(1.95, 0.06, 0.05, s * 3.35, PL + y, ZF + 0.18);
         for (const z of zs.slice(0, 3)) {
-          for (const u of spread(7, -0.78, 0.78)) R.box(0.045, 3.2, 0.045, s * (X + 0.16), PL + 0.4, z + u);
+          for (const u of spread(7, -0.78, 0.78)) R.box(0.045, 3.2, 0.045, s * (X + 0.16), PL + 0.4, z + u, s < 0 ? 'rtd' : 'ltd');
           for (const y of [0.55, 1.6, 2.65, 3.4]) R.box(0.05, 0.06, 1.7, s * (X + 0.16), PL + y, z);
         }
       }

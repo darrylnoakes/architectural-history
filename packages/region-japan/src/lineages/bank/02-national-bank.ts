@@ -1,5 +1,5 @@
-import { P, lamp, mix, spread, tint, type BuildingDef } from '@ah/kit';
-import { Bars, crest, kura, rickshaw, scored, signboard } from './shared';
+import { P, lamp, mix, spread, tint, type BuildingDef, type Facing, type Vec3 } from '@ah/kit';
+import { Bars, Sashes, crest, kura, rickshaw, scored, signboard } from './shared';
 
 const W = 11.2;
 const D = 8.8;
@@ -48,27 +48,26 @@ export const nationalBank: BuildingDef = {
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
         const w = long ? 0.85 : 0.5;
         const d = long ? 0.5 : 0.85;
-        Q.box(w, 0.5, d, XC + sx * (W / 2 + 0.05 - w / 2), PL + 0.02 + k * 0.55, ZC + sz * (D / 2 + 0.05 - d / 2));
+        Q.box(w, 0.5, d, XC + sx * (W / 2 + 0.05 - w / 2), PL + 0.02 + k * 0.55, ZC + sz * (D / 2 + 0.05 - d / 2), (sx < 0 ? 'r' : 'l') + (sz < 0 ? 'f' : 'b') + 'td');
       }
     }
     Q.flush();
     b.box(W + 0.2, 0.2, D + 0.2, P.mortarGrey, { at: [XC, 3.95, ZC], jitter: false }); // string course
     b.box(W + 0.3, 0.3, D + 0.3, white, { at: [XC, EAVE - 0.5, ZC] });
     b.box(W + 0.7, 0.22, D + 0.7, white, { at: [XC, EAVE - 0.2, ZC] });
-    b.curvedRoof(W, D, 2.7, tile, { at: [XC, EAVE, ZC], form: 'hip', overhang: 0.85, drop: 0.25, sag: 0.12, upturn: 0.05, sweep: 1, thick: 0.14, segs: 3, ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeH: 0.45, ridgeW: 0.3, ridgeColor: P.ibushiTileOld, soffit: white });
+    b.curvedRoof(W, D, 2.7, tile, { at: [XC, EAVE, ZC], form: 'hip', overhang: 0.85, drop: 0.25, sag: 0.12, upturn: 0.05, sweep: 1, thick: 0.14, segs: 3, ridgeEnds: 'oni', ridgeH: 0.45, ridgeW: 0.3, ridgeColor: P.ibushiTileOld, soffit: white });
 
     // ---- sash windows with a pair of iron shutters folded back
-    const win = (x: number, y: number, z: number, facing: '+z' | '-z' | '+x' | '-x', h: number, round = false) => {
-      b.group({ at: [x, y, z], rotY: { '+z': 0, '-z': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 }[facing] }, () => {
-        b.window(1.15, h, { shape: round ? 'round' : 'rect', frame: P.giyofuBlue, bars: [2, 4] });
-        b.box(1.4, 0.12, 0.2, stone, { at: [0, -0.12, 0.06] });
-        const S = new Bars(b, iron);
-        for (const s of [-1, 1]) {
-          S.box(0.56, h - 0.05, 0.05, s * 0.89, 0.03, 0.08);
-          for (const k of [0.15, 0.5, 0.82]) S.box(0.56, 0.07, 0.08, s * 0.89, h * k, 0.09);
-        }
-        S.flush();
-      });
+    const sashes = new Sashes(b, P.giyofuBlue, 0.09, stone);
+    const S = new Bars(b, iron);
+    const win = (x: number, y: number, z: number, facing: Facing, h: number, round = false) => {
+      const at: Vec3 = [x, y, z];
+      if (round) b.window(1.15, h, { at, facing, shape: 'round', frame: P.giyofuBlue, bars: [2, 4] });
+      else sashes.add(at, facing, 1.15, h, [2, 4]);
+      for (const s of [-1, 1]) {
+        S.on(at, facing, s * 0.89, 0.03, 0.56, h - 0.05, 0.1, true);
+        for (const k of [0.15, 0.5, 0.82]) S.on(at, facing, s * 0.89, h * k, 0.56, 0.07, 0.13);
+      }
     };
     for (const s of [-1, 1]) {
       win(XC + s * 3.35, 1.35, ZF, '+z', 2.0);
@@ -81,6 +80,8 @@ export const nationalBank: BuildingDef = {
     }
     win(XC, 4.45, ZF, '+z', 1.85, true);
     win(XC - 3.35, 1.35, ZB, '-z', 2.0);
+    sashes.flush();
+    S.flush();
 
     // ---- the double door, and the porch: a round arch on slim posts under a little tiled roof
     b.panel(2.3, 3.0, P.mortarGrey, { at: [XC, PL - 0.1, ZF], depth: 0.08 });
@@ -122,7 +123,7 @@ export const nationalBank: BuildingDef = {
       const c = (x0 + x1) / 2;
       b.box(x1 - x0, 0.3, 0.3, stone, { at: [c, 0, gz] });
       const F = new Bars(b, P.giyofuWhite);
-      for (const x of spread(Math.round((x1 - x0) / 0.32), x0 + 0.12, x1 - 0.12)) F.box(0.09, 0.85, 0.05, x, 0.3, gz);
+      for (const x of spread(Math.round((x1 - x0) / 0.32), x0 + 0.12, x1 - 0.12)) F.box(0.09, 0.85, 0.05, x, 0.3, gz, 'dlr');
       F.box(x1 - x0, 0.07, 0.07, c, 0.5, gz - 0.05).box(x1 - x0, 0.07, 0.07, c, 0.95, gz - 0.05);
       F.flush();
     };
@@ -155,8 +156,8 @@ export const nationalBank: BuildingDef = {
     const hx = -5.6;
     const hz = -8.6;
     b.box(6.6, 2.9, 7.6, P.jurakuWall, { at: [hx, 0.2, hz] });
-    b.curvedRoof(6.6, 7.6, 2.0, tile, { at: [hx, 3.1, hz], form: 'xuanshan', ridge: 'x', mukuri: 0.07, overhang: 0.75, verge: 0.35, thick: 0.13, segs: 2, ridgeEnds: 'oni', ridgeH: 0.3, ridgeW: 0.24, ridgeColor: P.ibushiTileOld, soffit: P.sugiBoard, wall: P.jurakuWall });
-    for (const u of spread(4, -1.5, 1.5)) b.lattice(0.98, 1.85, P.sugiBoard, { at: [hx + u, 0.5, hz + 3.8], facing: '+z', preset: 'shoji', lower: 0.16, cells: [3, 6] });
+    b.curvedRoof(6.6, 7.6, 2.0, tile, { at: [hx, 3.1, hz], form: 'xuanshan', ridge: 'x', mukuri: 0.07, overhang: 0.75, verge: 0.35, thick: 0.13, segs: 2, hips: false, ridgeEnds: 'oni', ridgeH: 0.3, ridgeW: 0.24, ridgeColor: P.ibushiTileOld, soffit: P.sugiBoard, wall: P.jurakuWall });
+    b.lattice(3.95, 1.85, P.sugiBoard, { at: [hx, 0.5, hz + 3.8], facing: '+z', preset: 'shoji', lower: 0.16, cells: [12, 5] });
     b.box(4.4, 0.1, 0.85, P.hinokiAged, { at: [hx, 0.42, hz + 4.2] });
     b.box(1.2, 0.2, 0.4, stone, { at: [hx, 0, hz + 4.85] });
     b.box(6.7, 1.1, 7.7, P.yakisugi, { at: [hx, 0.15, hz], jitter: false });

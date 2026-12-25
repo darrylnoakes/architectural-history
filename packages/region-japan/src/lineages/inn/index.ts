@@ -3,6 +3,8 @@ import { postStation } from './01-post-station';
 import { honjin } from './02-honjin';
 import { hatago } from './03-hatago';
 import { teaHouse } from './04-tea-house';
+import { stationRyokan } from './05-station-ryokan';
+import { lakeHotel } from './06-lake-hotel';
 
 const lineage: Lineage = {
   id: 'inn',
@@ -18,6 +20,9 @@ const lineage: Lineage = {
     { from: 1700, builtUntil: 1870, def: hatago },
     // needs water along its back (-Z) edge: a shore or moat plot
     { from: 1790, def: teaHouse },
+    { from: 1890, builtUntil: 1930, end: { year: 1996, fate: 'cleared' }, def: stationRyokan },
+    // stands alone, 66 x 38: drive on +Z, the lake along -Z
+    { from: 1934, def: lakeHotel },
   ],
 };
 

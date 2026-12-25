@@ -45,8 +45,8 @@ export const blackBankDef: BuildingDef = {
     const hz = -8.6;
     b.box(6.6, 2.9, 7.4, P.tsuchikabe, { at: [hx, 0, hz] });
     b.box(6.7, 1.3, 7.5, P.yakisugi, { at: [hx, 0.1, hz] });
-    b.curvedRoof(6.6, 7.4, 1.9, P.ibushiTileOld, { at: [hx, 2.9, hz], form: 'xuanshan', ridge: 'x', mukuri: 0.07, overhang: 0.7, verge: 0.35, thick: 0.13, segs: 2, ridgeEnds: 'oni', ridgeH: 0.3, ridgeW: 0.24, ridgeColor: tint(P.ibushiTileOld, -0.06), soffit: P.sugiBoard, wall: P.tsuchikabe });
-    for (const u of spread(4, -1.5, 1.5)) b.lattice(0.98, 1.85, P.sugiBoard, { at: [hx + u, 0.45, hz + 3.76], facing: '+z', preset: 'shoji', lower: 0.2, cells: [3, 6] });
+    b.curvedRoof(6.6, 7.4, 1.9, P.ibushiTileOld, { at: [hx, 2.9, hz], form: 'xuanshan', ridge: 'x', mukuri: 0.07, overhang: 0.7, verge: 0.35, thick: 0.13, segs: 2, hips: false, ridgeEnds: 'oni', ridgeH: 0.3, ridgeW: 0.24, ridgeColor: tint(P.ibushiTileOld, -0.06), soffit: P.sugiBoard, wall: P.tsuchikabe });
+    b.lattice(3.95, 1.85, P.sugiBoard, { at: [hx, 0.45, hz + 3.76], facing: '+z', preset: 'shoji', lower: 0.2, cells: [12, 5] });
     b.box(4.4, 0.1, 0.8, P.hinokiAged, { at: [hx, 0.36, hz + 4.15] });
     b.lattice(1.5, 0.9, P.sugiBoard, { at: [hx, 1.55, hz - 3.72], facing: '-z', preset: 'koshi' });
     b.lattice(1.5, 0.9, P.sugiBoard, { at: [hx + 3.32, 1.55, hz], facing: '+x', preset: 'koshi' });

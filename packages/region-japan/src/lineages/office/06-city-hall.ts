@@ -12,8 +12,8 @@ const NB = 7;
 const X1 = X0 + BAY * NB; // 16.8
 const ZB = -14.2;
 const ZF = -4.4;
-const G = 4.4; // the open ground floor
-const F = 3.55; // the four storeys above it
+const G = 4.2; // the open ground floor
+const F = 3.4; // the four storeys above it
 const TOP = G + F * 4;
 const OUT = 1.7; // depth of the balconies
 
@@ -103,12 +103,12 @@ export const cityHall: BuildingDef = {
     // the roof: a parapet, the lift tower, a water tank and an aerial
     for (const z of [ZF + OUT - 0.2, ZB - OUT + 0.2]) s.box(con, X0 - 1.0, X1 + 1.0, TOP, TOP + 0.75, z - 0.2, z + 0.2);
     for (const x of [X0 - 0.8, X1 + 0.8]) s.box(con, x - 0.2, x + 0.2, TOP, TOP + 0.75, ZB - OUT, ZF + OUT);
-    s.box(P.asphalt, X0 - 0.6, X1 + 0.6, TOP, TOP + 0.04, ZB - OUT + 0.4, ZF + OUT - 0.4);
-    s.box(con, X0 + 5.8, X0 + 12.6, TOP, TOP + 3.6, ZB + 1.2, ZF - 2.6);
-    s.box(lt, X0 + 5.5, X0 + 12.9, TOP + 3.6, TOP + 3.85, ZB + 0.9, ZF - 2.3, true);
+    s.box(P.asphalt, X0 - 0.6, X1 + 0.6, TOP, TOP + 0.12, ZB - OUT + 0.4, ZF + OUT - 0.4);
+    s.box(con, X0 + 5.8, X0 + 12.6, TOP, TOP + 2.8, ZB + 1.2, ZF - 2.6);
+    s.box(lt, X0 + 5.5, X0 + 12.9, TOP + 2.8, TOP + 3.05, ZB + 0.9, ZF - 2.3, true);
     s.box(con, 4, 9.5, TOP, TOP + 1.9, ZB + 2, ZF - 4);
     s.flush();
-    b.cyl(1.0, 1.9, P.cladGrey, { at: [X0 + 9.2, TOP + 3.85, -10.4], segs: 10, jitter: false });
+    b.cyl(1.0, 1.2, P.cladGrey, { at: [X0 + 9.2, TOP + 3.05, -10.4], segs: 10, jitter: false });
     b.collider(X1 - X0 + 1, lz - ZB + 0.4, { at: [cx, 0, (lz + ZB) / 2] });
     for (const x of xs) b.collider(0.8, 0.8, { at: [x, 0, ZF] });
 

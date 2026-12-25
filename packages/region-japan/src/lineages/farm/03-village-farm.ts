@@ -102,6 +102,7 @@ export const villageFarm: BuildingDef = {
     strawStack(b, [-14.8, 0, 3.6]);
     well(b, [-12.4, 0, 8.6]);
     vegetables(b, -16.2, -8.2, 10.8, 15.0);
+    vegetables(b, -4.0, 2.6, 11.2, 14.4); // greens inside the fence, off the yard
     jar(b, [-12.0, 0, 3.2], 0.36, 0x8a5a40); // a big jar of Shigaraki ware
     jar(b, [-11.2, 0, 3.3], 0.28, 0x94644a);
     farmer(b, [-7.4, 0, 5.4], 2.2);
@@ -139,6 +140,6 @@ export const villageFarm: BuildingDef = {
       farmer(b, [0.5, 0, 4.2], -2.9, { color: P.norenBrown, hat: false });
     });
     b.collider(6.2, 4.6, { at: [10.0, 0, 9.6] });
-    b.tree(8.5, { at: [15.2, 0, 13.6], kind: 'conifer', color: tint(P.leafDark, -0.03) });
+    b.tree(8.5, { at: [14.8, 0, 4.4], kind: 'conifer', color: tint(P.leafDark, -0.03) });
   },
 };

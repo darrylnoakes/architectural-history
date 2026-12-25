@@ -50,7 +50,7 @@ export const glassShop: BuildingDef = {
     b.box(ww, 0.5, 0.2, P.sugiBoard, { at: [wx, 2.8, wz + wd / 2] });
     for (const u of [-3.4, 0.2, 3.4]) b.box(0.18, 2.9, 0.18, P.sugiBoard, { at: [wx + u, 0, wz + wd / 2] });
     b.box(ww - 0.2, 0.06, wd - 0.2, P.concrete, { at: [wx, 0, wz] });
-    b.curvedRoof(ww, wd, 1.9, P.ibushiTileOld, { at: [wx, 3.3, wz], form: 'xuanshan', ridge: 'x', sag: 0.05, overhang: 0.7, verge: 0.35, thick: 0.13, segs: 2, ridgeEnds: 'oni', ridgeH: 0.3, ridgeW: 0.24, ridgeColor: tint(P.ibushiTileOld, -0.06), soffit: P.sugiBoard, wall: brd });
+    b.curvedRoof(ww, wd, 1.9, P.ibushiTileOld, { at: [wx, 3.3, wz], form: 'xuanshan', ridge: 'x', sag: 0.05, overhang: 0.7, verge: 0.35, thick: 0.13, segs: 2, hips: false, ridgeEnds: 'oni', ridgeH: 0.3, ridgeW: 0.24, ridgeColor: tint(P.ibushiTileOld, -0.06), soffit: P.sugiBoard, wall: brd });
     // furnace, flue, bench, a blower with his pipe
     b.cyl(1.0, 1.35, P.brickBuff, { at: [wx - 1.6, 0.05, wz + 1.4], segs: 10 });
     b.dome(1.0, P.brickBuff, { at: [wx - 1.6, 1.4, wz + 1.4], segs: 10, squash: 0.7 });

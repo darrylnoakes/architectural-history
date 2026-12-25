@@ -17,11 +17,12 @@ const ZC = (S.z0 + S.z1) / 2;
 const STACK = { x: 31, z: -13.4, h: 25 };
 
 /** A round-headed window with small panes under a brick arch, on a wall facing `facing`. */
-function win(b: Builder, x: number, y: number, z: number, facing: Facing, w: number, h: number, arch: number): void {
+function win(b: Builder, x: number, y: number, z: number, facing: Facing, w: number, h: number, arch: number, plain = false): void {
   b.group({ at: [x, y, z], rotY: facingAngle(facing) }, () => {
-    b.panel(w + 0.4, h + 0.2, arch, { shape: 'round', depth: 0.05 });
+    if (!plain) b.panel(w + 0.4, h + 0.2, arch, { shape: 'round', depth: 0.05 });
     b.panel(w, h, P.windowDark, { shape: 'round', depth: 0.08 });
     b.panel(0.07, h - 0.1, P.white, { depth: 0.1 });
+    if (plain) return;
     b.panel(w, 0.07, P.white, { at: [0, h * 0.5, 0], depth: 0.1 });
     b.box(w + 0.5, 0.14, 0.2, P.ishigaki, { at: [0, -0.14, 0.08], jitter: false });
   });
@@ -47,7 +48,7 @@ export const brickMill: BuildingDef = {
   ],
   lookFor: [
     { label: 'Saw-tooth roof', note: 'Each tooth has a steep side of glass towards the north, for an even light without sun on the thread, and a long side of tile.', at: [-8.8, 6.6, 9.8] },
-    { label: 'Ring frames', note: 'Long machines carrying hundreds of spindles; a girl walked up and down between two of them, joining broken threads.', at: [15, 1.7, 2] },
+    { label: 'Ring frames', note: 'Long machines carrying hundreds of spindles; a girl walked up and down between two of them, joining broken threads. Since 2014 workbenches have stood in their place.', at: [15, 1.7, 2] },
     { label: 'Chimney', note: 'Twenty-five metres of tapering brick, bound with iron: the first thing in the town to stand higher than the castle trees.', at: [STACK.x, 21, STACK.z + 1.3] },
     { label: 'Engine house', note: 'Tall round-headed windows light the hall of the steam engine, which turned every machine in the mill by belts.', at: [30.5, 3.6, 8.2] },
     { label: 'Buttresses', note: 'Piers of brick against the thrust and tremble of the roof and shafting. Plain brick stands up badly to earthquakes, as the Nobi earthquake of 1891 showed.', at: [-6, 3.0, 10.4] },
@@ -95,12 +96,13 @@ export const brickMill: BuildingDef = {
             b.panel(3.0, 3.5, arch, { at: [x, 0, q], facing: f, shape: 'round', depth: 0.05 });
             b.panel(2.5, 3.2, P.doorGreen, { at: [x, 0, q], facing: f, shape: 'round', depth: 0.1 });
           }
-        } else for (const s of [-1.35, 1.35]) win(b, x + s, 1.2, q, f, 1.35, 2.6, arch);
+        } else for (const s of [-1.35, 1.35]) win(b, x + s, 1.2, q, f, 1.35, 2.6, arch, q === S.z0);
+        if (q === S.z0) continue;
         b.panel(0.9, 0.9, pale, { at: [x - 1.55, S.h + 0.35, q], facing: f, shape: 'circle', depth: 0.05 });
         b.panel(0.66, 0.66, P.windowDark, { at: [x - 1.55, S.h + 0.47, q], facing: f, shape: 'circle', depth: 0.08 });
       }
     }
-    for (const z of linspace(5, S.z0 + 3, S.z1 - 3)) win(b, S.x0, 1.2, z, '-x', 1.35, 2.6, arch);
+    for (const z of linspace(5, S.z0 + 3, S.z1 - 3)) win(b, S.x0, 1.2, z, '-x', 1.35, 2.6, arch, true);
     b.box(0.1, S.t, D - 0.4, P.glass, { at: [S.x0 + 0.1, S.h, ZC], mat: 'glass' }); // the outermost row of glass
     // cast-iron columns in the valleys, with the gutter beams they carry
     for (let i = 1; i < S.n; i++) {
@@ -169,9 +171,10 @@ export const brickMill: BuildingDef = {
     b.box(dw + 0.04, 0.9, dz1 - dz0 + 0.04, P.shikkuiAged, { at: [dx, 2.35, dzc] });
     b.box(dw + 0.04, 0.55, dz1 - dz0 + 0.04, P.shikkuiAged, { at: [dx, dh - 0.55, dzc] });
     b.box(dw + 0.12, 0.3, dz1 - dz0 + 0.12, P.ishigaki, { at: [dx, 0, dzc] });
-    b.curvedRoof(dw, dz1 - dz0, 2.3, tile, { at: [dx, dh, dzc], form: 'xieshan', ridge: 'z', overhang: 0.75, sag: 0.12, upturn: 0, gableAt: 0.3, verge: 0.5, thick: 0.13, ridgeEnds: 'oni', ridgeH: 0.32, ridgeW: 0.26, ridgeColor: P.ibushiTileOld, wall: P.shikkuiAged, segs: 3 });
+    b.curvedRoof(dw, dz1 - dz0, 2.3, tile, { at: [dx, dh, dzc], form: 'xieshan', ridge: 'z', overhang: 0.75, sag: 0.12, upturn: 0, gableAt: 0.3, verge: 0.5, thick: 0.13, ridgeEnds: 'oni', ridgeH: 0.32, ridgeW: 0.26, ridgeColor: P.ibushiTileOld, wall: P.shikkuiAged, segs: 2 });
     for (const q of [1, -1]) for (const y of [0.85, 3.5]) for (const z of linspace(7, dz0 + 2, dz1 - 2)) {
-      b.window(2.0, 1.3, { at: [dx + (q * dw) / 2, y, z], facing: q > 0 ? '+x' : '-x', frame: P.hinokiAged, bars: [2, 1], border: 0.08 });
+      if (q < 0) b.panel(2.0, 1.3, P.windowDark, { at: [dx - dw / 2, y, z], facing: '-x' });
+      else b.window(2.0, 1.3, { at: [dx + (q * dw) / 2, y, z], facing: q > 0 ? '+x' : '-x', frame: P.hinokiAged, bars: [2, 1], border: 0.08 });
     }
     b.panel(1.7, 2.1, P.oakDark, { at: [dx + 1.6, 0.1, dz1], facing: '+z' });
     b.beam([dx + 1.6, 2.35, dz1 + 1.3], [dx + 1.6, 2.75, dz1], 3.0, 0.1, tile);
@@ -210,14 +213,14 @@ export const brickMill: BuildingDef = {
     b.box(0.5, 1.7, 0.08, P.hinoki, { at: [gx - 3, 1.1, 22.74] });
     signBars(b, 0.42, 0.42, P.black, [gx - 3, 1.95, 22.8], '+z', 1);
     signBars(b, 0.42, 0.42, P.black, [gx - 3, 1.35, 22.8], '+z', 1);
-    for (const [x, z] of [[-33.8, 10.6], [-20.4, 15], [8, 19.6], [33.4, 13]] as [number, number][]) b.tree(7, { at: [x, 0, z] });
+    for (const [x, z] of [[-33.8, 10.6], [8, 19.6], [33.4, 13]] as [number, number][]) b.tree(7, { at: [x, 0, z] });
 
     // ---- the roof of the shed: the glass and the tiles, tooth by tooth
     for (let i = 0; i < S.n; i++) {
       if (b.cutaway && i >= S.n - 3) continue;
       const x = S.x0 + i * S.tooth;
       if (i > 0) b.box(0.1, S.t, D - 0.4, P.glass, { at: [x + 0.1, S.h, ZC], mat: 'glass' });
-      for (const z of linspace(9, S.z0 + 0.4, S.z1 - 0.4)) b.box(0.08, S.t, 0.1, P.white, { at: [x + 0.04, S.h, z], jitter: false });
+      for (const z of linspace(7, S.z0 + 0.4, S.z1 - 0.4)) b.box(0.08, S.t, 0.1, P.white, { at: [x + 0.04, S.h, z], jitter: false });
       b.box(0.3, 0.12, D, P.zinc, { at: [x + 0.15, S.h + S.t - 0.02, ZC], jitter: false });
       b.extrude([[x - 0.12, S.h + S.t], [x + S.tooth, S.h - 0.02], [x + S.tooth, S.h + 0.16], [x + 0.1, S.h + S.t + 0.2], [x - 0.12, S.h + S.t + 0.2]], D + 0.5, tile, { at: [0, 0, ZC] });
     }
@@ -237,7 +240,7 @@ export const brickMill: BuildingDef = {
       goodsVan(b, [0.4, 0, -19.6], tint(P.oakDark, 0.05));
       b.cone(2.4, 1.6, 0x26262a, { at: [22, 0, -17.6], segs: 9 });
       b.cone(1.6, 1.0, 0x2c2b2e, { at: [18.6, 0, -17.4], segs: 8 });
-      smoke(b, [c.x, c.h + 0.2, c.z], 1.3, 0x8d8a86, 6);
+      smoke(b, [c.x, c.h + 0.2, c.z], 1.3, 0x8d8a86, 6, -1);
       for (let i = 0; i < 6; i++) b.box(1.3, 0.8, 0.9, P.cream, { at: [2 + (i % 3) * 1.5, 0.8 * Math.floor(i / 3), 11.8] }); // bales at the door
       for (const [x, z] of [[-9.6, 14.4], [-8.7, 14.9], [-9.2, 15.6], [-14, 12.6]] as [number, number][]) worker(b, [x, 0, z], 2.8, P.norenBrown);
     } else if (!craft) {

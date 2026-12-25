@@ -4,6 +4,8 @@ import { villageGate } from './02-village-gate';
 import { masugataGate } from './03-masugata-gate';
 import { wardGate } from './04-ward-gate';
 import { fireTower } from './05-fire-tower';
+import { fireStation } from './06-fire-station';
+import { floodGate } from './07-flood-gate';
 import { renewedBy } from '../../ends';
 
 const lineage: Lineage = {
@@ -18,6 +20,8 @@ const lineage: Lineage = {
     { from: 1608, builtUntil: 1640, def: masugataGate },
     { from: 1720, builtUntil: 1860, end: renewedBy(1930), def: wardGate },
     { from: 1928, builtUntil: 1955, end: renewedBy(1975), def: fireTower },
+    { from: 1965, builtUntil: 1990, def: fireStation },
+    { from: 2004, def: floodGate },
   ],
 };
 

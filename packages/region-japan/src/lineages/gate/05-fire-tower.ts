@@ -173,7 +173,7 @@ export const fireTower: BuildingDef = {
 
     // ---- the yard: a cistern, a fence, a pole
     b.box(3.2, 0.7, 2.6, P.concrete, { at: [-13.4, 0, 7.6] });
-    b.box(2.8, 0.03, 2.2, P.water, { at: [-13.4, 0.66, 7.6], mat: 'glass', ...NJ });
+    b.box(2.7, 0.03, 2.1, P.water, { at: [-13.4, 0.7, 7.6], mat: 'glass', ...NJ });
     b.collider(3.2, 2.6, { at: [-13.4, 0, 7.6] });
     b.box(0.1, 1.5, 21, P.sugiBoard, { at: [-16.4, 0, 1.4] });
     b.box(10.8, 1.5, 0.1, P.sugiBoard, { at: [-11, 0, -9] });
@@ -198,7 +198,7 @@ export const fireTower: BuildingDef = {
       b.box(0.05, 0.05, 0.5, P.iron, { at: [-0.75, 2.62, d / 2 + 0.2] });
       b.sphere(0.19, P.neonRed, { at: [-0.75, 2.5, d / 2 + 0.45], segs: 8, ...NJ });
       b.light([-0.75, 0, d / 2 + 0.7], 2.4, 0xff7050);
-      b.box(0.6, 1.0, 0.08, P.sugiBoard, { at: [0.85, 2.0 - 1.9, d / 2 + 0.35] });
+      b.box(0.6, 1.0, 0.08, P.sugiBoard, { at: [0.85, 0.1, d / 2 + 0.35] });
       // quarters
       b.box(3.6, 2.6, 3.0, P.tsuchikabe, { at: [0, 0, -3.3] });
       b.box(3.7, 1.2, 3.1, P.sugiBoard, { at: [0, 0, -3.3] });
@@ -216,7 +216,7 @@ export const fireTower: BuildingDef = {
       for (let i = 0; i < 6; i++) b.cyl(0.19, 0.34, i % 2 ? P.tinRoof : P.sugiBoard, { at: [-5.75, 0.04, -7.9 + i * 0.44], rTop: 0.23, segs: 8, ...NJ });
       for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r; i++) b.blob(0.3, mix(P.sand, P.earth, 0.4), { at: [6.0, 0.17 + r * 0.27, 6.9 + (i - (4 - r) / 2) * 0.55 + 0.6], stretch: [0.75, 0.5, 1], detail: 0, ...NJ });
       b.box(1.6, 0.75, 0.9, P.concrete, { at: [-6.6, 0, 6.3], ...NJ });
-      b.box(1.3, 0.03, 0.6, P.water, { at: [-6.6, 0.74, 6.3], mat: 'glass', ...NJ });
+      b.box(1.3, 0.03, 0.6, P.water, { at: [-6.6, 0.75, 6.3], mat: 'glass', ...NJ });
       // fire-beaters: rope mops on poles by the door
       for (let i = 0; i < 3; i++) {
         b.beam([-5.85, 0.05, -5.9 + i * 0.3], [-6.0, 2.0, -5.9 + i * 0.3], 0.04, 0.04, P.bamboo, NJ);

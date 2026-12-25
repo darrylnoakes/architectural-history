@@ -220,7 +220,7 @@ export const brewery: BuildingDef = {
       b.cyl(0.92, 13, P.brickRed, { at: [cx, 1.2, cz], rTop: 0.62, segs: 4, rotY: Math.PI / 4, jitter: false });
       b.box(1.1, 0.35, 1.1, tint(P.brickRed, -0.08), { at: [cx, 14.0, cz], jitter: false });
       for (const y of [5, 9]) b.box(1.3 - (y - 1.2) * 0.033 + 0.06, 0.12, 1.3 - (y - 1.2) * 0.033 + 0.06, P.iron, { at: [cx, y, cz], jitter: false });
-      smoke(b, [cx, 14.4, cz], 0.55, 0xa8a5a0, 5);
+      smoke(b, [cx, 14.4, cz], 0.55, 0xa8a5a0, 5, -1);
     }
   },
 };

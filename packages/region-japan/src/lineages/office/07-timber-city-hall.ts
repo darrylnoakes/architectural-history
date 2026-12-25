@@ -22,8 +22,8 @@ export const timberCityHall: BuildingDef = {
   materials: ['steel frame', 'cross-laminated timber (CLT) walls', 'slats of cedar and of aluminium finished like timber', 'insulating glass', 'sheet metal roof', 'solar panels'],
   lookFor: [
     { label: 'Long eaves', note: 'Every storey has one, thin at the edge and lined with timber, to keep high summer sun off the glass and let low winter sun in: the oldest device in Japanese building.', at: [-20, F * 2 + 0.2, 4.1] },
-    { label: 'Slats', note: 'Upright slats screen the glass and make a big office look light and close-grained. On outside walls they are often aluminium with a timber finish, because real cedar greys and needs renewing.', at: [-13.4, F * 1.5, 2.2] },
-    { label: 'Walls of cross-laminated timber', note: 'Solid timber panels, left bare on the inside behind the glass, stiffen the steel frame against earthquakes.', at: [-3.4, 1.9, 1.8] },
+    { label: 'Slats', note: 'Upright slats screen the glass and make a big office look light and close-grained. On outside walls they are often aluminium with a timber finish, because real cedar greys and needs renewing.', at: [-18, F * 1.5, 2.4] },
+    { label: 'Walls of cross-laminated timber', note: 'Solid timber panels, left bare on the inside behind the glass, stiffen the steel frame against earthquakes.', at: [-4.5, 1.9, 1.8] },
     { label: 'Roofed square', note: 'A public place under one big roof on slim posts, open day and night, that belongs to whoever is using it.', at: [18, 4.6, 18.4] },
     { label: 'Disaster store', note: 'Water, food, blankets and folding lavatories for people who cannot go home, with tanks and a generator beside it.', at: [22.6, 2.4, -7.7] },
   ],
@@ -31,7 +31,7 @@ export const timberCityHall: BuildingDef = {
     'After Moriyama City Hall, Shiga, reduced and simplified: basic design by Kengo Kuma and Associates with Yasui Architects, detailed design and construction by Takenaka, opened in August 2023. It has four storeys, a steel frame with CLT walls and timber-finish aluminium louvres outside. The arrangement here, the roofed square and the store are generic',
   influences: ['pritzker-generation'],
   build(b) {
-    const wood = P.cedar, pale = mix(P.pine, P.hinoki, 0.5), metal = P.cladGrey;
+    const wood = mix(P.cedar, P.hinokiAged, 0.45), pale = mix(P.pine, P.hinoki, 0.5), metal = P.cladGrey;
     const s = new Soup(b);
 
     // ------------------------------------------------ four storeys, the upper ones drawn in, each under its own eave
@@ -44,7 +44,7 @@ export const timberCityHall: BuildingDef = {
     lv.forEach((l, k) => {
       const y = F * k;
       const w = l.x1 - l.x0, d = l.z1 - l.z0, cx = (l.x0 + l.x1) / 2, cz = (l.z0 + l.z1) / 2;
-      s.box(P.white, l.x0, l.x1, y, y + F, l.z0, l.z1);
+      s.box(P.white, l.x0, l.x1, y, y + F - 0.08, l.z0, l.z1);
       const sides: [Face, V3, number][] = [['+z', [cx, y, l.z1], w], ['-z', [cx, y, l.z0], w], ['+x', [l.x1, y, cz], d], ['-x', [l.x0, y, cz], d]];
       for (const [face, at, len] of sides) {
         const n = Math.round(len / 3);

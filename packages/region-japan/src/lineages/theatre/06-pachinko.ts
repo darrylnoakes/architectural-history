@@ -111,6 +111,8 @@ export const pachinko: BuildingDef = {
     b.group({ at: [-9.4, 0, ZF + 0.8] }, () => {
       const th = 13.6;
       b.box(2.6, th, 1.2, P.timberBlack, J);
+      b.box(2.5, th - 0.1, 0.08, wall, { at: [0, 0, -0.62], ...J });
+      for (let i = 0; i < 6; i++) b.box(2.5, 0.12, 0.1, P.steel, { at: [0, 1.4 + i * 2.2, -0.63], ...J });
       for (let i = 0; i < 9; i++) {
         const c = [P.neonRed, P.neonBlue, P.windowLit][i % 3];
         b.box(2.2, 0.14, 0.08, c, { at: [0, 3.2 + i * 0.78, 0.64], ...J });
@@ -160,8 +162,8 @@ export const pachinko: BuildingDef = {
       b.cyl(0.28, 13.4, P.white, { segs: 10, ...J });
       b.box(3.6, 4.2, 0.9, P.cladYellow, { at: [0, 9.2, 0], glow: true, ...J });
       b.box(3.3, 1.2, 0.96, accent, { at: [0, 9.35, 0], glow: true, ...J });
-      b.cyl(1.15, 1.0, P.neonRed, { at: [0, 11.9, 0], rot: [Math.PI / 2, 0, 0], segs: 18, ...J }).cyl(0.8, 1.06, P.white, { at: [0, 11.9, 0], rot: [Math.PI / 2, 0, 0], segs: 16, glow: true, ...J });
-      b.cyl(0.42, 1.12, P.neonBlue, { at: [0, 11.9, 0], rot: [Math.PI / 2, 0, 0], segs: 12, ...J });
+      b.cyl(1.15, 1.0, P.neonRed, { at: [0, 11.9, -0.5], rot: [Math.PI / 2, 0, 0], segs: 18, ...J }).cyl(0.8, 1.06, P.white, { at: [0, 11.9, -0.53], rot: [Math.PI / 2, 0, 0], segs: 16, glow: true, ...J });
+      b.cyl(0.42, 1.12, P.neonBlue, { at: [0, 11.9, -0.56], rot: [Math.PI / 2, 0, 0], segs: 12, ...J });
       b.box(2.2, 1.1, 0.6, P.white, { at: [0, 7.6, 0], glow: true, ...J });
       b.box(1.3, 0.16, 0.7, P.neonRed, { at: [-0.1, 8.05, 0], ...J }); // a bar with a point: this way in
       b.extrude([[-0.75, 0.13], [-0.45, 0.42], [-0.45, -0.16]], 0.7, P.neonRed, { at: [-0.1, 8.0, 0], ...J });

@@ -6,6 +6,8 @@ import { shindenHall } from './03-shinden-hall';
 import { warriorHouse } from './04-warrior-house';
 import { shoinHouse1490 } from './05-shoin-house';
 import { retainerHouse } from './06-retainer-house';
+import { strollGarden } from './07-stroll-garden';
+import { voriesHouse } from './08-vories-house';
 
 const lineage: Lineage = {
   id: 'residence',
@@ -40,6 +42,8 @@ const lineage: Lineage = {
       },
       def: retainerHouse,
     },
+    { from: 1679, def: strollGarden },
+    { from: 1931, def: voriesHouse },
   ],
 };
 

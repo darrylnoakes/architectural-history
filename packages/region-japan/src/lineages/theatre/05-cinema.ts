@@ -127,7 +127,7 @@ export const cinema: BuildingDef = {
 
     // the canopy, following the curve
     const canopy = (o: number, y: number, h: number, c: number) =>
-      prism(b, [[-3.0, ZF], [-3.0, ZF + o], ...front(o), [XR + o, 7.2], [XR, 7.2], ...front(0).reverse()], y, h, c, { jitter: false });
+      prism(b, [[-3.0, ZF], [-3.0, ZF + o], ...front(o), [XR + o, 5.4], [XR, 5.4], ...front(0).reverse()], y, h, c, { jitter: false });
     canopy(1.9, CAN, 0.3, trim);
     canopy(1.96, CAN + 0.1, 0.1, P.cladRed);
     for (const x of [-1.6, 1.0, 3.6, 6.2]) {
@@ -143,10 +143,10 @@ export const cinema: BuildingDef = {
     b.cyl(0.05, 2.2, steel, { at: [-4.6, 13.6, ZF + 0.2], segs: 4 });
 
     // ================================================= the yard and street
-    b.box(29.4, 0.06, 1.6, P.paving, { at: [0, 0, 14.0], jitter: false });
+    b.box(29.4, 0.06, 3.9, P.paving, { at: [0, 0, 12.85], jitter: false });
     b.collider(hw, hd, { at: [hx, 0, hz] });
     b.collider(XR - XL, ZF - ZH, { at: [(XL + XR) / 2, 0, (ZF + ZH) / 2] });
-    b.box(7.4, 0.05, 26, P.gravel, { at: [-10.4, 0, 0.2], jitter: false });
+    b.box(8.6, 0.05, 25.6, P.gravel, { at: [-10.1, 0, -1.9], jitter: false });
     b.box(0.12, 1.7, 26.6, P.sugiBoard, { at: [-14.3, 0, -0.2] });
     b.box(20, 1.7, 0.12, P.sugiBoard, { at: [-4.4, 0, -14.8] });
 
@@ -171,14 +171,14 @@ function signs(b: Builder, cream: number, trim: number): void {
     tube(0.06, 0.08, 1.88, P.neonBlue, [x, 12.8, ZF + 0.6]);
     for (let i = 0; i < 5; i++) {
       const y = 11.8 - i * 1.55;
-      b.cyl(0.52, 0.07, lit ? (i % 2 ? P.windowLit : P.neonRed) : P.concreteDark, { at: [x - 0.035, y, ZF + 0.6], rot: [0, 0, Math.PI / 2], segs: 12, ...(lit ? J : dead) });
-      b.cyl(0.3, 0.09, cream, { at: [x - 0.045, y, ZF + 0.6], rot: [0, 0, Math.PI / 2], segs: 10, ...J });
+      b.cyl(0.52, 0.07, lit ? (i % 2 ? P.windowLit : P.neonRed) : P.concreteDark, { at: [-4.6 + s * 0.3, y, ZF + 0.6], rot: [0, 0, (-s * Math.PI) / 2], segs: 12, ...(lit ? J : dead) });
+      b.cyl(0.3, 0.09, cream, { at: [-4.6 + s * 0.3, y, ZF + 0.6], rot: [0, 0, (-s * Math.PI) / 2], segs: 10, ...J });
     }
   });
   for (let i = 0; i < 4; i++) tube(0.34, 0.1, 0.06, P.neonRed, [-4.6, 5.0 + i * 2.2, ZF + 1.83]);
   if (lit) b.light([-4.6, 0, ZF + 1.8], 4.5, 0xff9a8a);
   // a line of tube along the canopy's edge
-  if (lit) b.box(9.8, 0.07, 0.07, P.neonRed, { at: [1.9, CAN + 0.36, ZF + 1.88], ...J });
+  if (lit) prism(b, [[-3.0, ZF + 1.8], [-3.0, ZF + 1.92], ...front(1.92), [XR + 1.92, 5.4], [XR + 1.8, 5.4], ...front(1.8).reverse()], CAN + 0.31, 0.07, P.neonRed, J);
 
   // posters: panels of plain colour with a face and a disc
   const sets = saved

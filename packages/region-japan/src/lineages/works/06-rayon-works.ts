@@ -16,10 +16,10 @@ const HALLS = [2.5, -18.5]; // z of the two halls
 const H = FL * 4;
 const PARA = 0.9;
 
-function spinningHall(b: Builder, zc: number, wall: number, frame: number): void {
+function spinningHall(b: Builder, zc: number, inner: 1 | -1, wall: number, frame: number): void {
   b.box(HW, H + PARA, HD, wall, { at: [HX, 0, zc] });
   b.box(HW + 0.3, 0.6, HD + 0.3, tint(frame, -0.1), { at: [HX, 0, zc] });
-  b.box(HW - 1, 0.05, HD - 1, tint(P.asphalt, 0.12), { at: [HX, H + PARA, zc], jitter: false });
+  b.box(HW - 0.6, 0.05, HD - 0.6, tint(P.asphalt, 0.2), { at: [HX, H + PARA + 0.16, zc], jitter: false });
   b.box(HW + 0.5, 0.3, HD + 0.5, frame, { at: [HX, H + PARA - 0.15, zc] });
   const n = 13;
   const x0 = HX - HW / 2 + 5;
@@ -31,6 +31,11 @@ function spinningHall(b: Builder, zc: number, wall: number, frame: number): void
     for (let f = 0; f < 4; f++) {
       const y = f * FL + 1.0;
       b.box(x1 - x0, 0.4, 0.24, frame, { at: [(x0 + x1) / 2, f * FL + FL - 0.4, z + q * 0.06], jitter: false });
+      // the two faces that look at each other across the yard have one long pane to a floor
+      if (q === inner) {
+        b.panel(x1 - x0 - 0.3, 2.15, P.windowDark, { at: [(x0 + x1) / 2, y, z], facing: q > 0 ? '+z' : '-z', depth: 0.04 });
+        continue;
+      }
       for (let i = 0; i < n; i++) b.panel(bay - 0.6, 2.15, P.windowDark, { at: [x0 + (i + 0.5) * bay, y, z], facing: q > 0 ? '+z' : '-z', depth: 0.04 });
       // the thin steel bars of the sashes, run through from end to end between the piers
       for (const k of [0.7, 1.4]) b.box(x1 - x0, 0.06, 0.12, tint(P.steel, -0.05), { at: [(x0 + x1) / 2, y + k, z], jitter: false });
@@ -43,9 +48,9 @@ function spinningHall(b: Builder, zc: number, wall: number, frame: number): void
   // on the roof: the stair head and rows of ventilators that draw the fumes off the spinning
   b.box(5, 3, HD - 5, wall, { at: [HX - HW / 2 + 2.6, H + PARA, zc] });
   b.box(5.4, 0.25, HD - 4.6, frame, { at: [HX - HW / 2 + 2.6, H + PARA + 3, zc] });
-  for (const x of linspace(9, x0 + 2.5, x1 - 2.5)) for (const z of [-3, 3]) {
-    b.cyl(0.6, 1.5, P.zinc, { at: [x, H + PARA, zc + z], segs: 7 });
-    b.cone(0.95, 0.55, tint(P.zinc, -0.08), { at: [x, H + PARA + 1.55, zc + z], segs: 7 });
+  for (const x of linspace(7, x0 + 2.5, x1 - 2.5)) for (const z of [-3, 3]) {
+    b.cyl(0.65, 1.6, P.zinc, { at: [x, H + PARA, zc + z], segs: 6 });
+    b.cone(0.95, 0.55, tint(P.zinc, -0.08), { at: [x, H + PARA + 1.6, zc + z], segs: 6 });
   }
 }
 
@@ -66,9 +71,9 @@ export const rayonWorks: BuildingDef = {
   ],
   lookFor: [
     { label: 'Spinning hall', note: 'A concrete frame does the work, so the walls between the piers can be nearly all steel-framed glass.', at: [-10, 9, 9.9] },
-    { label: 'Roof ventilators', note: 'Fans and cowls drew off the fumes of the spinning, though never well enough.', at: [-6, 17.6, 5.5] },
-    { label: 'Acid towers', note: 'Lead-lined towers in timber frames, where sulphuric acid for the spinning bath was made.', at: [20.5, 12, -7.2] },
-    { label: 'Chimneys', note: 'Two concrete stacks 40 m high over the power house, which made the works its own steam and electricity.', at: [40.5, 32, -13] },
+    { label: 'Roof ventilators', note: 'Fans and cowls drew off the fumes of the spinning, though never well enough.', at: [-7, 17.5, 6.3] },
+    { label: 'Acid towers', note: 'Lead-lined towers in timber frames, where sulphuric acid for the spinning bath was made. They went when rayon did, in the early 1960s.', at: [18, 9, -1.6] },
+    { label: 'Chimneys', note: 'Two concrete stacks 40 m high over the power house, which made the works its own steam and electricity.', at: [41.4, 32, -14.3] },
     { label: 'Canteen and playing field', note: 'Large firms housed and fed their hands, thousands of young women among them, and gave them sports days, music and sewing classes.', at: [30, 5.6, 19] },
   ],
   build(b) {
@@ -77,7 +82,8 @@ export const rayonWorks: BuildingDef = {
     const nylon = b.since(1963);
     ground(b, [[-45.6, 30.6], [-45.6, -30.6], [45.6, -30.6], [45.6, 30.6]], tint(P.gravel, -0.06));
 
-    for (const z of HALLS) spinningHall(b, z, wall, frame);
+    spinningHall(b, HALLS[0], -1, wall, frame);
+    spinningHall(b, HALLS[1], 1, wall, frame);
     // bridges between the two halls
     for (const x of [-32, 4]) {
       b.box(3, 3, 7.2, wall, { at: [x, FL * 2 + 0.3, -8] });
@@ -132,7 +138,7 @@ export const rayonWorks: BuildingDef = {
     b.box(20, 4.2, 9, P.stucco, { at: [30, 0, 17] });
     b.box(20.2, 0.5, 9.2, P.concreteDark, { at: [30, 0, 17] });
     b.hip(20, 9, 2.6, P.tileRed, { at: [30, 4.2, 17], overhang: 0.6 });
-    for (const x of linspace(6, -8, 8)) for (const q of ['+z', '-z'] as const) b.window(2.0, 2.0, { at: [30 + x, 1.3, 17 + (q === '+z' ? 4.5 : -4.5)], facing: q, bars: [3, 2] });
+    for (const x of linspace(6, -8, 8)) for (const q of ['+z', '-z'] as const) b.window(2.0, 2.0, { at: [30 + x, 1.3, 17 + (q === '+z' ? 4.5 : -4.5)], facing: q, bars: [2, 2] });
     b.panel(2, 2.5, P.doorGreen, { at: [20, 0.2, 17], facing: '-x' });
 
     // ---- the gate and gatehouse, the wall and hedge, the office porch on the first hall
@@ -162,7 +168,7 @@ export const rayonWorks: BuildingDef = {
     const pond = (k: number): [number, number][] => linspace(14, 0, (Math.PI * 2 * 13) / 14).map((a) => [13.8 + Math.cos(a) * 3.6 * k, 18 + Math.sin(a) * 4.8 * k * (1 + 0.12 * Math.sin(a * 3))]);
     ground(b, pond(1.1), P.ishigaki, { y: 0.03, t: 0.2 });
     b.group({ at: [0, 0.18, 0] }, () => ground(b, pond(0.95), P.water, { y: 0.02 }));
-    for (const [x, z, h] of [[10, 13.4, 5], [17.4, 13.6, 6], [17.6, 23.6, 5], [42.6, 24.4, 7], [42.8, 11, 6], [-0.8, 26.6, 6], [18.4, 27.4, 5]] as [number, number, number][]) b.tree(h, { at: [x, 0, z], kind: 'round' });
+    for (const [x, z, h] of [[10, 13.4, 5], [17.4, 13.6, 6], [42.6, 24.4, 7], [42.8, 11, 6], [-0.8, 26.6, 6]] as [number, number, number][]) b.tree(h, { at: [x, 0, z], kind: 'round' });
 
     // ---- the playing field: a diamond of clay on grass, a net, a race
     ground(b, [[-43, 13], [-6, 13], [-6, 28.4], [-43, 28.4]], P.grassDry, { y: 0.02 });
@@ -172,7 +178,7 @@ export const rayonWorks: BuildingDef = {
     for (const z of [16.5, 25]) b.box(0.08, 1.9, 0.08, P.oak, { at: [-14, 0, z] });
     b.beam([-14, 1.6, 16.5], [-14, 1.6, 25], 0.02, 0.5, P.cream);
     for (const [x, z, r] of [[-17, 20, 1.5], [-11, 22, -1.5], [-17.4, 23, 1.5], [-10.6, 18.6, -1.5]] as [number, number, number][]) worker(b, [x, 0.06, z], r, P.cream);
-    for (let i = 0; i < 8; i++) bicycle(b, [-40 + i * 0.8, 0.03, 11.2], Math.PI / 2 + 0.1);
+    for (let i = 0; i < 5; i++) bicycle(b, [-40 + i * 0.8, 0.03, 11.2], Math.PI / 2 + 0.1);
 
     for (const z of HALLS) b.collider(HW, HD, { at: [HX, 0, z] });
     b.collider(pw, pd, { at: [px, 0, pz] });
@@ -195,7 +201,7 @@ export const rayonWorks: BuildingDef = {
           b.box(0.14, 0.2, 3.5, P.oakDark, { at: [x + s * 1.65, y, -3.4], jitter: false });
         });
       }
-      for (const z of [-25.4, -15.6]) smoke(b, [41.4, 40.4, z], 1.5, 0x8b8884, 5);
+      for (const z of [-25.4, -15.6]) smoke(b, [41.4, 40.4, z], 1.5, 0x8b8884, 5, -1);
     } else {
       for (const x of [18.6, 24.4]) {
         b.sphere(2.3, P.aluminium, { at: [x, 4.2, -3.2], segs: 12, jitter: false });

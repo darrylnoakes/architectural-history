@@ -1,5 +1,5 @@
 import { P, car, mix, spread, tint, utilityPole, type BuildingDef } from '@ah/kit';
-import { Bars, bicycle, crest } from './shared';
+import { Bars, Sashes, bicycle, crest } from './shared';
 
 const X0 = -10.2;
 const X1 = 7.0; // the curtain-walled block; the car park is to its right
@@ -73,28 +73,29 @@ export const glassBank: BuildingDef = {
     for (let f = 0; f < 4; f++) {
       const y = G + f * FH;
       for (let i = 0; i < n; i++) {
-        V.box(cw - 0.06, FH - 1.0, 0.06, XCORE + (i + 0.5) * cw, y + 0.95, ZF);
-        S.box(cw - 0.06, 0.9, 0.07, XCORE + (i + 0.5) * cw, y, ZF);
+        V.on([XCORE + (i + 0.5) * cw, y, ZF], '+z', 0, 0.95, cw - 0.06, FH - 1.0, 0.03);
+        S.on([XCORE + (i + 0.5) * cw, y, ZF], '+z', 0, 0, cw - 0.06, 0.9, 0.035);
       }
       for (let i = 0; i < m; i++) {
-        V.box(0.06, FH - 1.0, dw - 0.06, X1, y + 0.95, ZB + (i + 0.5) * dw);
-        S.box(0.07, 0.9, dw - 0.06, X1, y, ZB + (i + 0.5) * dw);
+        V.on([X1, y, ZB + (i + 0.5) * dw], '+x', 0, 0.95, dw - 0.06, FH - 1.0, 0.03);
+        S.on([X1, y, ZB + (i + 0.5) * dw], '+x', 0, 0, dw - 0.06, 0.9, 0.035);
       }
-      for (const h of [0, 0.92]) M.box(X1 - XCORE, 0.07, 0.12, (X1 + XCORE) / 2, y + h - 0.03, ZF + 0.02).box(0.12, 0.07, D, X1 + 0.02, y + h - 0.03, ZC);
+      for (const h of [0, 0.92]) M.box(X1 - XCORE, 0.07, 0.12, (X1 + XCORE) / 2, y + h - 0.03, ZF + 0.02, 'blr').box(0.12, 0.07, D, X1 + 0.02, y + h - 0.03, ZC, 'lfb');
     }
-    for (let i = 0; i <= n; i++) M.box(0.08, TOP - G, 0.2, XCORE + i * cw, G, ZF + 0.05);
-    for (let i = 0; i <= m; i++) M.box(0.2, TOP - G, 0.08, X1 + 0.05, G, ZB + i * dw);
+    for (let i = 0; i <= n; i++) M.box(0.08, TOP - G, 0.2, XCORE + i * cw, G, ZF + 0.05, 'btd');
+    for (let i = 0; i <= m; i++) M.box(0.2, TOP - G, 0.08, X1 + 0.05, G, ZB + i * dw, 'ltd');
     V.flush();
     S.flush();
     M.flush();
 
     // ---- the back and the left side are plain: render, strip windows, the drains and the stair lights
     b.box(X1 - XCORE, TOP - G, 0.3, conc, { at: [(X1 + XCORE) / 2, G, ZB + 0.02] });
+    const W2 = new Sashes(b, alu, 0.07);
     for (let f = 0; f < 4; f++) {
       const y = G + f * FH + 1.0;
-      for (const x of spread(4, XCORE + 1.7, X1 - 1.7)) b.window(2.4, 1.4, { at: [x, y, ZB - 0.13], facing: '-z', frame: alu, bars: [3, 1], border: 0.07 });
-      b.window(0.7, 1.7, { at: [X0 + 2.1, y - 1.0, ZB - 0.05], facing: '-z', frame: alu, border: 0.07 });
-      for (const z of [-5.6, 0, 5.0]) b.window(1.6, 1.3, { at: [X0, y, z], facing: '-x', frame: alu, bars: [2, 1], border: 0.07 });
+      for (const x of spread(4, XCORE + 1.7, X1 - 1.7)) W2.add([x, y, ZB - 0.13], '-z', 2.4, 1.4, [3, 1]);
+      W2.add([X0 + 2.1, y - 1.0, ZB - 0.05], '-z', 0.7, 1.7, [1, 1]);
+      for (const z of [-5.6, 0, 5.0]) W2.add([X0, y, z], '-x', 1.6, 1.3, [2, 1]);
     }
     b.panel(1.2, 2.2, P.steel, { at: [2.0, 0.05, ZB + 0.8 - 0.6], facing: '-z', depth: 0.1 });
     for (const x of [XCORE + 0.5, X1 - 0.5]) b.box(0.14, TOP, 0.14, P.sidingGrey, { at: [x, 0, ZB - 0.2], jitter: false });
@@ -107,7 +108,7 @@ export const glassBank: BuildingDef = {
     for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) {
       const wave = Math.sin(i * 0.75 + 0.6) * 1.6 + 2.6;
       const k = j < wave - 1 ? (i + j) % 2 : j < wave + 0.5 ? 4 : j < wave + 1.6 ? 3 : (i * 2 + j) % 5 === 0 ? 0 : 5;
-      tiles[[1, 3, 0, 4, 2, 5][k]].box(0.36, 0.38, 0.03, X0 + 2.1 - 1.6 + i * 0.4, 0.72 + j * 0.41, ZF + 0.115);
+      tiles[[1, 3, 0, 4, 2, 5][k]].box(0.36, 0.38, 0.03, X0 + 2.1 - 1.6 + i * 0.4, 0.72 + j * 0.41, ZF + 0.115, 'dtblr');
     }
     tiles.forEach((t) => t.flush());
     crest(b, 0.95, [X0 + 2.1, TOP - 1.7, ZF + 0.05], '+z', P.kawaraBlue, conc);
@@ -148,7 +149,8 @@ export const glassBank: BuildingDef = {
     b.panel(0.05, 2.3, alu, { at: [cx[1] + bay / 2, 0.15, zp], depth: 0.1 });
 
     // ---- the car park side of the ground floor, and the street
-    for (const z of spread(4, ZB + 2, ZF - 3.2)) b.window(2.2, 1.6, { at: [X1 - 0.3, 1.3, z], facing: '+x', frame: alu, bars: [3, 1], border: 0.07 });
+    for (const z of spread(4, ZB + 2, ZF - 3.2)) W2.add([X1 - 0.3, 1.3, z], '+x', 2.2, 1.6, [3, 1]);
+    W2.flush();
     b.tree(4.5, { at: [10.4, 0.1, 9.6] });
     b.box(1.3, 0.3, 1.3, conc, { at: [10.4, 0, 9.6] });
     utilityPole(b, 'concrete', [-11.3, 0, 11.0], Math.PI / 2, { transformer: true, wires: 2, lamp: true });

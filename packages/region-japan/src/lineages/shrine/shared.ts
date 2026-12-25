@@ -130,7 +130,7 @@ function kashi(b: Builder, x: number, z: number, h: number, turn: number): void 
 
 const GROVE: [number, number, number, 's' | 'k'][] = [
   [-17.2, -27.2, 16, 's'], [-6.6, -27.6, 17.5, 's'], [-1.2, -27.9, 15, 's'], [4.4, -27.4, 17, 's'], [16.8, -27, 15.5, 's'],
-  [-17.8, -14.5, 14, 's'], [17.6, -19.6, 14.5, 's'], [17.9, -13.2, 7.5, 'k'], [-17.6, 1.9, 12.5, 's'], [-16.6, 26.4, 9.5, 'k'], [17.2, 26.6, 13, 's'],
+  [-17.8, -14.5, 14, 's'], [17.6, -19.6, 14.5, 's'], [17.9, -13.2, 7.5, 'k'], [-17.6, 1.9, 12.5, 's'], [-17.0, 26.6, 13, 's'], [17.2, 25.6, 8, 'k'],
 ];
 
 /** The rock, the roped cedar and the big trees: identical in every stage. About 1,500 triangles. */
@@ -396,7 +396,7 @@ export function honden(b: Builder, o: HondenOpts): void {
     b.box(W + 0.7, 0.28, D + 0.7, P.shikkuiAged, { at: [0, base, 0], ...Q });
     b.group({ at: [0, base, 0] }, () => {
       b.raisedFloor(W, D, floor, timber, { r: 0.14, stones: P.ishigaki, postsTo: floor + wallH, xs: o.xs, zs: [-Z, Z], ...Q });
-      b.veranda(W, D, 0.95, timber, { only: ['+z', '+x', '-x'], h: floor - 0.1, rail: o.rail, railH: 0.6, steps: [{ side: '+z', w: o.steps ?? 2, kind: 'timber' }], ...Q });
+      gallery(b, W, D, 0.95, floor - 0.1, timber, o.rail, o.steps ?? 2);
       // the screens that end the side verandas
       b.sym((s) => b.box(0.85, 1.5, 0.07, o.wall, { at: [s * (X + 0.5), floor - 0.1, -Z + 0.1], ...Q }));
       b.sym((s) => b.box(1.0, 0.1, 0.13, o.rail, { at: [s * (X + 0.5), floor + 1.4, -Z + 0.1], ...Q }));
@@ -416,7 +416,7 @@ export function honden(b: Builder, o: HondenOpts): void {
       for (let i = 0; i + 1 < o.xs.length; i++) {
         const w = o.xs[i + 1] - o.xs[i] - 0.26, cx = (o.xs[i] + o.xs[i + 1]) / 2;
         const dh = wallH * 0.68 - 0.2;
-        b.lattice(w, dh, o.door, { at: [cx, floor + 0.19, Z - 0.02], facing: '+z', pattern: 'grid', cells: [Math.round(w / 0.22), 7], backing: o.gilt ? P.lacquerBlack : P.sugiBoard, lower: 0.25, ...Q });
+        b.lattice(w, dh, o.door, { at: [cx, floor + 0.19, Z - 0.02], facing: '+z', pattern: 'grid', cells: [5, 5], backing: o.gilt ? P.lacquerBlack : P.sugiBoard, lower: 0.25, ...Q });
         if (o.gilt) b.panel(0.16, 0.34, P.gold, { at: [cx, floor + 0.75, Z + 0.09], facing: '+z', depth: 0.03, ...Q });
       }
       // one-step brackets with frog-leg struts between them, front and sides
@@ -576,7 +576,7 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
     for (const x of [-3.8, -1.3, 1.3, 3.8]) for (const s of [1, -1]) B.box(x, y2 + 0.76, s * (D / 2 + 0.7), 0.1, 0.68, 0.1);
     for (const s of [1, -1]) B.box(s * 3.8, y2 + 0.76, 0, 0.1, 0.68, 0.1);
     B.put(b, o.rail);
-    const y3 = y2 + 0.74, h2 = 1.75;
+    const y3 = y2 + 0.74, h2 = 2.05;
     b.box(W - 0.4, h2, D - 0.4, o.wall, { at: [0, y3, 0], ...Q });
     posts(b, xs.flatMap((x) => [-1.52, 1.52].map((z) => [x * 0.935, z] as Pt)), 0.14, y3, y3 + h2, o.timber);
     const R = new Bag();
@@ -588,8 +588,8 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
     for (const z of [1, -1]) b.sym((s) => b.panel(1.2, 0.85, tint(o.bars, 0.03), { at: [s * 2.05, y3 + 0.45, z * 1.5], facing: z > 0 ? '+z' : '-z', depth: 0.05, ...Q }));
     const y4 = y3 + h2;
     bracketBlocks(b, xs.map((x) => x * 0.935), [-1.5, 1.5], y4, 0.36, o.timber);
-    if (o.roof === 'thatch') b.thatchRoof(W - 0.4, D - 0.4, 2.5, P.kayaThatchOld, { at: [0, y4 + 0.36, 0], form: 'irimoya', overhang: 1.15, thick: 0.4, ridge: 'boards', wall: o.timber, ...Q });
-    else b.curvedRoof(W - 0.4, D - 0.4, 2.1, P.hiwada, { at: [0, y4 + 0.36, 0], form: 'xieshan', overhang: 1.5, drop: 0.4, sag: 0.28, upturn: 0.16, sweep: 1, gableAt: 0.28, verge: 0.6, edge: 0.26, hips: false, segs: 2, ridgeEnds: 'oni', ridgeH: 0.4, ridgeColor: P.ibushiTileOld, soffit: o.timber, barge: o.timber, wall: o.wall, ...Q });
+    if (o.roof === 'thatch') b.thatchRoof(W - 0.4, D - 0.4, 2.05, P.kayaThatchOld, { at: [0, y4 + 0.36, 0], form: 'irimoya', overhang: 0.95, thick: 0.38, ridge: 'boards', wall: o.timber, ...Q });
+    else plainRoof(b, { at: [0, y4 + 0.36, 0], w: W - 0.4, d: D - 0.4, rise: 2.2, overhang: 1.5, drop: 0.42, edge: 0.26, color: P.hiwada, under: o.timber, gable: o.wall, gableAt: 0.28, verge: 0.6, ridge: P.ibushiTileOld });
   });
   b.sym((s) => b.collider(1.8, 3.6, { at: [o.at[0] + s * 2.25, 0, o.at[2]] }));
 }
@@ -661,7 +661,7 @@ export function tahoto(b: Builder, o: { at: Vec3; timber: number; wall: number; 
         N.box(Math.sin(a) * 1.0, H + 1.9, Math.cos(a) * 1.0, 0.13, 0.95, 0.13);
       }
       N.put(b, o.timber);
-      b.lathe([[1.02, H + 2.75], [1.25, H + 2.9], [1.25, H + 3.0], [1.6, H + 3.15], [1.6, H + 3.25], [1.95, H + 3.4], [1.95, H + 3.5], [0.9, H + 3.5]], o.timber, { segs: 8, rotY: Math.PI / 8, ...Q });
+      b.lathe([[1.02, H + 2.75], [1.25, H + 2.9], [1.25, H + 3.0], [1.55, H + 3.15], [1.55, H + 3.35], [1.0, H + 3.4]], o.timber, { segs: 8, rotY: Math.PI / 8, ...Q });
       plainRoof(b, { at: [0, H + 3.45, 0], w: 2.9, d: 2.9, rise: 1.6, overhang: 1.35, ...tile });
       b.box(0.6, 0.35, 0.6, P.bronze, { at: [0, H + 5.1, 0], ...Q });
       b.cyl(0.05, 2.3, P.bronze, { at: [0, H + 5.4, 0], segs: 5, ...Q });
@@ -729,7 +729,7 @@ export function renewedPrecinct(b: Builder): void {
     for (let i = 0; i < 3; i++) carving(b, [[-1.95, 0, 1.95][i], 0.4, -1.7], '-z', 1.3, 0.9, cols, i + 1);
   });
   const fx = 6.1, zf = -11.4, zb = -21.6;
-  fence(b, [[[-1.3, zf], [-fx, zf], [-fx, zb], [fx, zb], [fx, zf], [1.3, zf]]], 1.5, vermilion, { cap: P.hiwada, gap: 0.22 });
+  fence(b, [[[-1.3, zf], [-fx, zf], [-fx, zb], [fx, zb], [fx, zf], [1.3, zf]]], 1.5, vermilion, { cap: P.hiwada, gap: 0.3, pale: 0.14 });
   // a small gate in the fence
   b.sym((s) => b.box(0.2, 2.6, 0.2, vermilion, { at: [s * 1.3, 0, zf], ...Q }));
   b.box(3.0, 0.18, 0.2, vermilion, { at: [0, 2.5, zf], ...Q });

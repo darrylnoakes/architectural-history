@@ -1,5 +1,5 @@
-import { P, mix, spread, tint, utilityPole, type BuildingDef, type Vec3 } from '@ah/kit';
-import { Bars, bicycle, crest } from './shared';
+import { P, mix, spread, tint, utilityPole, type BuildingDef, type Facing, type Vec3 } from '@ah/kit';
+import { Bars, Sashes, bicycle, crest } from './shared';
 
 // the plan: a two-storey wing at the left (its front nearest the street), the main range set back beside
 // it, and before the main range a one-storey public office behind a curved parapet
@@ -91,9 +91,8 @@ export const postOffice: BuildingDef = {
     b.box(2.1, 0.1, 1.0, white, { at: [wx, EAVE + 0.5, ZW - 0.42], jitter: false });
 
     // ---- windows: brown sashes; round heads on the ground floor
-    const up = (x: number, z: number, f: '+z' | '-z' | '+x' | '-x', w = 1.0, h = 1.35, y = 4.9) => {
-      b.window(w, h, { at: [x, y, z], facing: f, frame: brown, bars: [w > 1.2 ? 4 : 2, 3], border: 0.09 });
-    };
+    const S = new Sashes(b, brown, 0.09);
+    const up = (x: number, z: number, f: Facing, w = 1.0, h = 1.35, y = 4.9) => S.add([x, y, z], f, w, h, [w > 1.2 ? 4 : 2, 3]);
     up(wx, ZW, '+z', 1.5, 1.45);
     for (const u of [-2.7, 0, 2.7]) up(OX + u, ZM, '+z', 1.1, 1.3, 5.0);
     // the wing's great window: a pair of sashes under a blind arch with a heavy brown hood mould
@@ -112,14 +111,15 @@ export const postOffice: BuildingDef = {
     // sides and back
     for (const z of [-2.6, 0.2, 3.0]) {
       up(X0, z, '-x', 1.1, 1.35);
-      b.window(1.1, 1.5, { at: [X0, 1.1, z], facing: '-x', frame: brown, bars: [2, 3], border: 0.09 });
+      S.add([X0, 1.1, z], '-x', 1.1, 1.5, [2, 3]);
       if (z < 2.5) {
         up(X1, z, '+x', 1.1, 1.35);
-        b.window(1.1, 1.5, { at: [X1, 1.1, z], facing: '+x', frame: brown, bars: [2, 3], border: 0.09 });
+        S.add([X1, 1.1, z], '+x', 1.1, 1.5, [2, 3]);
       }
     }
     up(XW, 6.0, '+x', 0.7, 1.3);
     for (const x of [-5.2, -2.4, 0.4, 3.2]) up(x, ZB, '-z', 1.3, 1.35);
+    S.flush();
 
     // ---- the sorting room and the yard behind
     const sw = 8.4;

@@ -76,7 +76,7 @@ export const voriesSchool: BuildingDef = {
     block(b, -E - 0.1, E + 0.1, Z0 - 0.1, Z1 + 0.12, 0, PL, P.concrete, Q);
     wing(-E, -CX, Z0);
     wing(SX1, E, Z0);
-    wing(SX0, SX1, Z1 - 5.4 > Z0 ? Z0 : Z0); // behind and above the stair hall, see below
+    wing(SX0, SX1, Z0); // the stair hall, whose front is treated below
     // parapets
     for (const [x0, x1] of [[-E, -CX], [CX, E]]) {
       block(b, x0, x1, Z1 - 0.25, Z1 + 0.1, RF, RF + 0.75, white, Q);
@@ -139,7 +139,7 @@ export const voriesSchool: BuildingDef = {
     b.light([0, 0, CF + 3], 6, 0xffe6c0);
 
     // ---- the stair hall: a tall window to the front, off in the cut-away; the stair with its race inside
-    if (b.cutaway) stairHall(b, white, trim);
+    if (b.cutaway) stairHall(b);
     else {
       sash(b, 4.3, 6.2, steel, [(SX0 + SX1) / 2 + 0.2, PL + 0.95, Z1], '+z', { cols: 5, rows: 7, border: 0.09, bar: 0.06 });
     }
@@ -199,12 +199,10 @@ export const voriesSchool: BuildingDef = {
 };
 
 /** The stair behind the tall window: two flights to the upper floor, bronze animals racing up the rail. */
-function stairHall(b: Builder, white: number, trim: number): void {
+function stairHall(b: Builder): void {
   // the hall stands in front of the closed wall as a shallow stage, framed as if the glass had been lifted out
   const z = Z1 + 0.02, zf = Z1 + 0.32;
-  const w = SX1 - SX0;
   block(b, SX0 + 0.5, SX1 - 0.3, z, z + 0.04, PL + 0.1, RF - 0.4, tint(P.cream, 0.02), Q);
-  void trim; void white; void w;
   const wood = P.lacquerBrown;
   const flight = (y: number, dir: 1 | -1) => {
     const x0 = dir > 0 ? SX0 + 0.9 : SX1 - 0.7, x1 = dir > 0 ? SX1 - 1.4 : SX0 + 1.5;

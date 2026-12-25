@@ -119,12 +119,12 @@ export const stateShrine: BuildingDef = {
       b.box(W, H, D, P.shikkui, Q);
       b.box(W + 0.06, 1.0, D + 0.06, wood, { at: [0, 0, 0], ...Q });
       b.box(0.9, 0.42, 5.6, wood, { at: [-W / 2 - 0.45, 0, -1.6], ...Q });
-      for (let i = 0; i < 3; i++) b.window(1.7, 1.85, { at: [-W / 2 - 0.03, 0.45, -3.6 + i * 1.9], facing: '-x', bars: [2, 3], frame: wood, ...Q });
-      b.window(1.7, 1.95, { at: [-W / 2 - 0.03, 0.1, 3.0], facing: '-x', bars: [2, 3], frame: wood, ...Q });
+      for (let i = 0; i < 3; i++) b.window(1.7, 1.85, { at: [-W / 2 - 0.03, 0.45, -3.6 + i * 1.9], facing: '-x', bars: [2, 2], frame: wood, ...Q });
+      b.window(1.7, 1.95, { at: [-W / 2 - 0.03, 0.1, 3.0], facing: '-x', bars: [2, 2], frame: wood, ...Q });
       plainRoof(b, { at: [-W / 2 - 0.75, 2.45, 3.0], w: 2.2, d: 1.3, rise: 0.7, overhang: 0.35, edge: 0.08, color: P.ibushiTile, under: wood, gable: P.shikkui, gableAt: 0.2, verge: 0.2, ridge: P.ibushiTileOld, rotY: Math.PI / 2 });
       b.sym((s) => b.box(0.12, 2.4, 0.12, wood, { at: [-W / 2 - 1.3, 0, 3.0 + s * 1.0], ...Q }));
-      b.window(1.5, 1.0, { at: [0, 1.2, D / 2 + 0.03], facing: '+z', bars: [2, 2], frame: wood, ...Q });
-      for (const z of [-2.6, 1.6]) b.window(1.3, 1.0, { at: [W / 2 + 0.03, 1.2, z], facing: '+x', bars: [2, 2], frame: wood, ...Q });
+      b.window(1.5, 1.0, { at: [0, 1.2, D / 2 + 0.03], facing: '+z', bars: [2, 1], frame: wood, ...Q });
+      for (const z of [-2.6, 1.6]) b.window(1.3, 1.0, { at: [W / 2 + 0.03, 1.2, z], facing: '+x', bars: [2, 1], frame: wood, ...Q });
       plainRoof(b, { at: [0, H, 0], w: D, d: W, rise: 2.0, overhang: 0.9, edge: 0.1, color: P.ibushiTile, under: wood, gable: P.shikkui, gableAt: 0.35, verge: 0.4, ridge: P.ibushiTileOld, rotY: Math.PI / 2 });
     });
     b.collider(6, 9.2, { at: [13.4, 0, -4.4] });

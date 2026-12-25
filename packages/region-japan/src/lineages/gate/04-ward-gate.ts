@@ -134,9 +134,9 @@ export const wardGate: BuildingDef = {
       // rolled straw mats
       for (let i = 0; i < 4; i++) b.log(0.15, 1.3, P.rushMat, { at: [-0.8 + (i % 2) * 1.4, 0.02 + Math.floor(i / 2) * 0.28, -0.35 + Math.floor(i / 2) * 0.06], segs: 7 });
       // the ward's standard (matoi), a pole with strips of paper and leather
-      b.cyl(0.045, 2.9, P.lacquerBlack, { at: [-2.05, 0, 0.2], segs: 5 });
-      b.sphere(0.24, P.shikkui, { at: [-2.05, 3.05, 0.2], segs: 7 });
-      b.cyl(0.38, 0.55, P.shikkui, { at: [-2.05, 2.15, 0.2], rTop: 0.18, segs: 10 });
+      b.cyl(0.045, 2.9, P.lacquerBlack, { at: [-2.5, 0, 0.75], segs: 5 });
+      b.sphere(0.24, P.shikkui, { at: [-2.5, 3.05, 0.75], segs: 7 });
+      b.cyl(0.38, 0.55, P.shikkui, { at: [-2.5, 2.15, 0.75], rTop: 0.18, segs: 10 });
     });
     buckets(b, [4.5, 0, 3.2], -Math.PI / 2, tint(P.sugiBoard, -0.08), P.sugiBoard);
     buckets(b, [-4.6, 0, -2.0], Math.PI / 2, tint(P.sugiBoard, -0.08), P.sugiBoard);

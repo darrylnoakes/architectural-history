@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { P, facingAngle, mix, spread, tint, type Builder, type Facing, type MatKind, type Vec3 } from '@ah/kit';
 
 /*
@@ -8,21 +7,82 @@ import { P, facingAngle, mix, spread, tint, type Builder, type Facing, type MatK
  * The plot is 20 m along the street (X) by 30 m deep (Z), the street on +Z (z = +15).
  */
 
-/** Many small boxes of one colour merged into one piece: mullions, brackets, joints, bars. */
+/**
+ * Many small boxes and flat strips of one colour merged into one piece: mullions, brackets, joints,
+ * bars. Faces that can never be seen are left off.
+ */
 export class Bars {
-  private list: THREE.BufferGeometry[] = [];
+  private pos: number[] = [];
   constructor(private b: Builder, private color: number, private mat: MatKind = 'matte') {}
-  /** A box w × h × d on its base centre. */
-  box(w: number, h: number, d: number, x: number, y: number, z: number): this {
-    const g = new THREE.BoxGeometry(w, h, d);
-    g.translate(x, y + h / 2, z);
-    this.list.push(g);
+  private quad(...v: Vec3[]): void {
+    this.pos.push(...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]);
+  }
+  /**
+   * A box w × h × d on its base centre. `skip` names the faces to leave off: f(+z) b(-z) r(+x) l(-x)
+   * t(op) d(own); by default only the underside.
+   */
+  box(w: number, h: number, d: number, x: number, y: number, z: number, skip = 'd'): this {
+    const [x0, x1, y1, z0, z1] = [x - w / 2, x + w / 2, y + h, z - d / 2, z + d / 2];
+    const s = (f: string) => !skip.includes(f);
+    if (s('t')) this.quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]);
+    if (s('d')) this.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]);
+    if (s('f')) this.quad([x0, y, z1], [x1, y, z1], [x1, y1, z1], [x0, y1, z1]);
+    if (s('b')) this.quad([x1, y, z0], [x0, y, z0], [x0, y1, z0], [x1, y1, z0]);
+    if (s('r')) this.quad([x1, y, z1], [x1, y, z0], [x1, y1, z0], [x1, y1, z1]);
+    if (s('l')) this.quad([x0, y, z0], [x0, y, z1], [x0, y1, z1], [x0, y1, z0]);
+    return this;
+  }
+  /** On a wall point `at` facing `facing`: a rectangle w × h whose bottom centre is u along and y up, standing n proud. `solid` adds its edges. */
+  on(at: Vec3, facing: Facing, u: number, y: number, w: number, h: number, n: number, solid = false): this {
+    const a = facingAngle(facing);
+    const c = Math.round(Math.cos(a));
+    const k = Math.round(Math.sin(a));
+    const p = (uu: number, yy: number, nn: number): Vec3 => [at[0] + uu * c + nn * k, at[1] + yy, at[2] - uu * k + nn * c];
+    const [u0, u1, y1] = [u - w / 2, u + w / 2, y + h];
+    this.quad(p(u0, y, n), p(u1, y, n), p(u1, y1, n), p(u0, y1, n));
+    if (solid) {
+      this.quad(p(u0, y, 0), p(u0, y, n), p(u0, y1, n), p(u0, y1, 0));
+      this.quad(p(u1, y, n), p(u1, y, 0), p(u1, y1, 0), p(u1, y1, n));
+      this.quad(p(u0, y1, n), p(u1, y1, n), p(u1, y1, 0), p(u0, y1, 0));
+    }
     return this;
   }
   flush(glow?: boolean): void {
-    if (!this.list.length) return;
-    this.b.add(mergeGeometries(this.list, false)!, this.color, { jitter: false, mat: this.mat, glow });
-    this.list = [];
+    if (!this.pos.length) return;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
+    g.computeVertexNormals();
+    this.b.add(g, this.color, { jitter: false, mat: this.mat, glow });
+    this.pos = [];
+  }
+}
+
+/** Rectangular windows of one pattern, all merged: frames, panes, glazing bars and sills. */
+export class Sashes {
+  private f: Bars;
+  private g: Bars;
+  private s: Bars;
+  constructor(b: Builder, frame: number, private border = 0.1, sill = frame) {
+    this.f = new Bars(b, frame);
+    this.g = new Bars(b, P.windowDark);
+    this.s = new Bars(b, sill);
+  }
+  /** A window w × h, bottom centre at `at` on the wall, with [columns, rows] of panes. */
+  add(at: Vec3, facing: Facing, w: number, h: number, [c, r]: [number, number], sill = true): this {
+    const e = this.border;
+    const iw = w - e * 2;
+    const ih = h - e * 2;
+    this.f.on(at, facing, 0, 0, w, h, 0.05, true);
+    this.g.on(at, facing, 0, e, iw, ih, 0.06);
+    for (let i = 1; i < c; i++) this.f.on(at, facing, -iw / 2 + (iw * i) / c, e, 0.045, ih, 0.085);
+    for (let j = 1; j < r; j++) this.f.on(at, facing, 0, e + (ih * j) / r - 0.02, iw, j * 2 === r ? 0.07 : 0.045, 0.085);
+    if (sill) this.s.on(at, facing, 0, -0.1, w + 0.2, 0.1, 0.16, true);
+    return this;
+  }
+  flush(): void {
+    this.f.flush();
+    this.g.flush();
+    this.s.flush();
   }
 }
 
@@ -81,7 +141,7 @@ export function kura(b: Builder, w: number, d: number, h: number, o: KuraOpts = 
   b.box(w + 0.4, 0.2, d + 0.4, wall, { at: [0, h - 0.2, 0] });
   b.curvedRoof(w, d, o.rise ?? d * 0.3, tile, {
     at: [0, h, 0], form: 'xuanshan', ridge: 'x', overhang: 0.6, verge: 0.45, sag: 0.08, thick: 0.14, segs: 2,
-    ridgeEnds: 'oni', ridgeH: 0.34, ridgeW: 0.26, ridgeColor: tint(tile, -0.08), soffit: wall, wall,
+    ridgeEnds: 'oni', hips: false, ridgeH: 0.34, ridgeW: 0.26, ridgeColor: tint(tile, -0.08), soffit: wall, wall,
   });
   if (o.boards) {
     const brd = P.yakisugi;
@@ -110,22 +170,21 @@ export function kura(b: Builder, w: number, d: number, h: number, o: KuraOpts = 
     b.box(3.0, 0.14, 0.12, P.sugiBoard, { at: [0, 2.48, Z + 1.05] });
   }
   // small windows with their thick shutters folded back
-  const win = (x: number, y: number, z: number, facing: Facing) => {
-    b.group({ at: [x, y, z], rotY: facingAngle(facing) }, () => {
-      b.panel(0.95, 0.95, tint(wall, -0.05), { depth: 0.12 });
-      b.panel(0.55, 0.62, P.windowDark, { at: [0, 0.16, 0], depth: 0.14 });
-      b.panel(0.05, 0.62, P.castIron, { at: [0, 0.16, 0], depth: 0.17 });
-      b.sym((s) => b.box(0.42, 0.72, 0.1, wall, { at: [s * 0.52, 0.11, 0.2], rotY: s * 0.5 }));
-    });
-  };
+  const lip = new Bars(b, tint(wall, -0.05));
+  const leaf = new Bars(b, tint(wall, 0.02));
+  const hole = new Bars(b, P.windowDark);
+  const bar = new Bars(b, P.castIron);
   const sh = h / n;
   for (let i = 1; i < n; i++) {
     const y = i * sh + 0.5;
-    win(0, y, Z, '+z');
-    win(X, y, 0, '+x');
-    win(-X, y, 0, '-x');
-    win(0, y, -Z, '-z');
+    for (const [at, f] of [[[0, y, Z], '+z'], [[0, y, -Z], '-z'], [[X, y, 0], '+x'], [[-X, y, 0], '-x']] as [Vec3, Facing][]) {
+      lip.on(at, f, 0, 0, 0.95, 0.95, 0.12, true);
+      hole.on(at, f, 0, 0.16, 0.55, 0.62, 0.13);
+      bar.on(at, f, 0, 0.16, 0.05, 0.62, 0.15);
+      for (const s of [-1, 1]) leaf.on(at, f, s * 0.72, 0.1, 0.46, 0.75, 0.22, true);
+    }
   }
+  for (const p of [lip, leaf, hole, bar]) p.flush();
 }
 
 /** A fence of upright dark boards on a sill, capped with a narrow shingled board, along X. */
@@ -172,27 +231,33 @@ export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.bl
   });
 }
 
-/** Horizontal joints scored round a block w × d centred on (x, z), and upright ones on the faces asked for. */
-export function scored(b: Builder, w: number, d: number, x: number, z: number, y0: number, y1: number, course: number, color: number, faces: Facing[]): void {
+/** Joints ruled round a block w × d centred on (x, z), from y0 to y1: courses, and uprights breaking joint. */
+export function scored(b: Builder, w: number, d: number, x: number, z: number, y0: number, y1: number, course: number, color: number, faces: Facing[], stone = 1.5): void {
   const S = new Bars(b, color);
-  const e = 0.012;
-  let k = 0;
-  for (let y = y0 + course; y < y1 - 0.1; y += course, k++) S.box(w + e * 2, 0.03, d + e * 2, x, y, z);
-  k = 0;
-  for (let y = y0; y < y1 - 0.1; y += course, k++) {
-    const hh = Math.min(course, y1 - y);
-    for (const f of faces) {
-      const len = f === '+z' || f === '-z' ? w : d;
-      const n = Math.round(len / 1.5);
-      for (let i = 0; i < n; i++) {
-        const u = -len / 2 + ((i + (k % 2 ? 0.5 : 1)) * len) / n;
-        if (u > len / 2 - 0.1) continue;
-        if (f === '+z' || f === '-z') S.box(0.03, hh, e * 2, x + u, y, z + (f === '+z' ? d / 2 : -d / 2));
-        else S.box(e * 2, hh, 0.03, x + (f === '+x' ? w / 2 : -w / 2), y, z + u);
+  const n = 0.012;
+  for (const f of faces) {
+    const front = f === '+z' || f === '-z';
+    const len = front ? w : d;
+    const at: Vec3 = [x + (f === '+x' ? w / 2 : f === '-x' ? -w / 2 : 0), 0, z + (f === '+z' ? d / 2 : f === '-z' ? -d / 2 : 0)];
+    const m = Math.max(1, Math.round(len / stone));
+    let k = 0;
+    for (let y = y0; y < y1 - 0.1; y += course, k++) {
+      if (k) S.on(at, f, 0, y, len, 0.03, n);
+      for (let i = 0; i < m; i++) {
+        const u = -len / 2 + ((i + (k % 2 ? 0.5 : 1)) * len) / m;
+        if (u < len / 2 - 0.1) S.on(at, f, u, y, 0.03, Math.min(course, y1 - y), n);
       }
     }
   }
   S.flush();
+}
+
+/** A plain yard wall with a tiled coping and a dark boarded foot: the kit's wall, with the boards in one piece. */
+export function yardWall(b: Builder, len: number, h: number, at: Vec3, facing: Facing, color: number, boards: number | null, t = 0.3): void {
+  b.plasterWall(len, h, { at, facing, color, t });
+  if (boards === null) return;
+  const y = h * 0.55 - 0.33;
+  b.box(facing === '+z' ? len : t + 0.07, y, facing === '+z' ? t + 0.07 : len, boards, { at: [at[0], 0.33, at[2]], jitter: false });
 }
 
 // ------------------------------------------------------------------ the black bank
@@ -239,17 +304,18 @@ export function blackBank(b: Builder, o: BlackBankState): void {
 
   // ---- the pent roof between the storeys, on three sides, over a stepped plaster bracket course
   b.box(W + 0.24, 0.22, D + 0.24, trim, { at: [x, pent - 0.1, z], ...J });
-  b.eaveSkirt(W, D, 1.0, 0.55, tile, { at: [x, pent, z], only: ['+z', '+x', '-x'], sag: 0.05, thick: 0.12, segs: 2, ridgeColor: tint(tile, -0.08), soffit: trim, ...J });
+  b.eaveSkirt(W, D, 1.0, 0.55, tile, { at: [x, pent, z], only: ['+z', '+x', '-x'], sag: 0, thick: 0.12, segs: 1, ridgeColor: tint(tile, -0.08), soffit: trim, ...J });
   const dent = new Bars(b, trim);
-  for (const u of spread(17, -W / 2 + 0.3, W / 2 - 0.3)) {
-    dent.box(0.14, 0.16, 0.5, x + u, pent - 0.16, ZF + 0.22);
-    dent.box(0.16, 0.22, 0.42, x + u, eave - 0.42, ZF + 0.2);
-    dent.box(0.16, 0.22, 0.42, x + u, eave - 0.42, ZB - 0.2);
+  for (const u of spread(15, -W / 2 + 0.35, W / 2 - 0.35)) {
+    dent.box(0.18, 0.17, 0.5, x + u, pent - 0.17, ZF + 0.25, 'tb');
+    dent.box(0.18, 0.24, 0.45, x + u, eave - 0.44, ZF + 0.22, 'tb');
+    dent.box(0.18, 0.24, 0.45, x + u, eave - 0.44, ZB - 0.22, 'tf');
   }
-  for (const u of spread(15, -D / 2 + 0.3, D / 2 - 0.3)) {
+  for (const u of spread(13, -D / 2 + 0.35, D / 2 - 0.35)) {
     for (const s of [-1, 1]) {
-      dent.box(0.5, 0.16, 0.14, x + s * (W / 2 + 0.22), pent - 0.16, z + u);
-      dent.box(0.42, 0.22, 0.16, x + s * (W / 2 + 0.2), eave - 0.42, z + u);
+      const inner = s < 0 ? 'tr' : 'tl';
+      dent.box(0.5, 0.17, 0.18, x + s * (W / 2 + 0.25), pent - 0.17, z + u, inner);
+      dent.box(0.45, 0.24, 0.18, x + s * (W / 2 + 0.22), eave - 0.44, z + u, inner);
     }
   }
   dent.flush();
@@ -259,15 +325,13 @@ export function blackBank(b: Builder, o: BlackBankState): void {
   b.box(W + 0.95, 0.2, D + 0.95, trim, { at: [x, eave, z], ...J });
   b.box(W + 1.4, 0.24, D + 1.4, trim, { at: [x, eave + 0.2, z], ...J });
   b.curvedRoof(W + 1.3, D + 1.3, 2.9, tile, {
-    at: [x, eave + 0.44, z], form: 'hip', overhang: 0.2, drop: 0.06, sag: 0.05, thick: 0.14, segs: 3, ribs: 0.75, ribColor: tint(tile, 0.05),
+    at: [x, eave + 0.44, z], form: 'hip', overhang: 0.2, drop: 0.06, sag: 0.05, thick: 0.14, segs: 2,
     ridgeEnds: 'oni', ridgeH: 0.4, ridgeW: 0.32, ridgeColor: tint(tile, -0.08), ...J,
   });
 
   // ---- tall sash windows in pale surrounds: the Western part of the design
-  const sash = (px: number, y: number, pz: number, facing: Facing, h: number) => {
-    b.window(1.3, h, { at: [px, y, pz], facing, frame: surround, border: 0.15, bars: [3, 4], glass: P.windowDark });
-    b.group({ at: [px, y, pz], rotY: facingAngle(facing) }, () => b.box(1.42, 0.1, 0.24, surround, { at: [0, -0.08, 0.08], ...J }));
-  };
+  const win = new Sashes(b, surround, 0.16);
+  const sash = (px: number, y: number, pz: number, facing: Facing, h: number) => win.add([px, y, pz], facing, 1.32, h, [3, 4]);
   BAYS.forEach((px, i) => {
     sash(px, 5.05, ZF, '+z', 2.05);
     if (i !== 3) sash(px, 1.12, ZF, '+z', 2.35);
@@ -281,7 +345,8 @@ export function blackBank(b: Builder, o: BlackBankState): void {
   }
   for (const px of [BAYS[0], BAYS[2], BAYS[4]]) sash(px, 5.05, ZB, '-z', 2.05);
   sash(BAYS[0], 1.12, ZB, '-z', 2.35);
-  // the back door, and the covered way from it towards the strongroom
+  win.flush();
+  // the back door, and the way from it towards the strongroom
   b.panel(1.3, 2.4, P.castIron, { at: [BAYS[4], 0.15, ZB - 0.08], facing: '-z', depth: 0.1 });
   b.box(1.7, 0.15, 0.9, stone, { at: [BAYS[4], 0, ZB - 0.5], ...J });
   // copper rainwater pipes at the street corners
@@ -307,7 +372,7 @@ export function blackBank(b: Builder, o: BlackBankState): void {
     b.sym((s) => b.box(0.18, 2.95, 0.18, tint(P.kuroShikkui, -0.05), { at: [DOOR_X + s * 1.4, 0.15, ZF + 1.05], ...J }));
     b.box(3.3, 0.16, 1.3, tint(P.kuroShikkui, -0.05), { at: [DOOR_X, 3.1, ZF + 0.62], ...J });
     const h = new Bars(b, tint(P.kuroShikkui, 0.04));
-    for (const u of spread(9, -1.5, 1.5)) h.box(0.1, 0.1, 1.2, DOOR_X + u, 3.0, ZF + 0.62);
+    for (const u of spread(9, -1.5, 1.5)) h.box(0.1, 0.1, 1.2, DOOR_X + u, 3.0, ZF + 0.62, 'tb');
     h.flush();
   }
 
@@ -329,8 +394,7 @@ export function blackBank(b: Builder, o: BlackBankState): void {
   b.group({ at: [STRONG.x, 0, STRONG.z] }, () => kura(b, STRONG.w, STRONG.d, STRONG.h, { boards: 1.5, tile: P.ibushiTileOld }));
   // ---- the walls of the yard
   const wallH = 2.1;
-  const side = { color: P.shikkuiAged, boards: P.yakisugi, boardsTo: 0.55, t: 0.3 };
-  b.plasterWall(28 - 13.6, wallH, { at: [-9.45, 0, -6.95], facing: '+x', ...side });
-  b.plasterWall(28.6, wallH, { at: [9.45, 0, 0.1], facing: '+x', ...side });
-  b.plasterWall(18.6, wallH, { at: [0, 0, -14.3], ...side });
+  yardWall(b, 14.4, wallH, [-9.45, 0, -6.95], '+x', P.shikkuiAged, P.yakisugi);
+  yardWall(b, 28.6, wallH, [9.45, 0, 0.1], '+x', P.shikkuiAged, P.yakisugi);
+  yardWall(b, 18.6, wallH, [0, 0, -14.3], '+z', P.shikkuiAged, P.yakisugi);
 }

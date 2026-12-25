@@ -6,6 +6,7 @@ import { floatStore } from './03-float-store';
 import { playhouse } from './04-playhouse';
 import { cinema } from './05-cinema';
 import { pachinko } from './06-pachinko';
+import { cultureHall } from './07-culture-hall';
 
 const lineage: Lineage = {
   id: 'theatre',
@@ -20,10 +21,13 @@ const lineage: Lineage = {
     { from: 1835, def: playhouse },
     { from: 1936, def: cinema },
     {
+      // stands alone: 30 x 32, its car park open to the bypass at +Z
       from: 1979,
       def: pachinko,
       end: { year: 2019, fate: 'cleared', note: 'Closed and pulled down in 2019. Pachinko had been losing players for twenty years, to phones, to an ageing clientele and to tighter rules on machines and payouts, and the small parlours went first.' },
     },
+    // stands alone: 66 x 54, the square and its fountain to the road at +Z, the service yard at -Z
+    { from: 1988, def: cultureHall },
   ],
 };
 
