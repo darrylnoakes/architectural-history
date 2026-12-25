@@ -61,13 +61,17 @@ export function fence(b: Builder, x0: number, z0: number, x1: number, z1: number
   for (const y of o?.sheet === false ? [0.35, h * 0.65, h] : [h * 0.8]) b.beam([x0, y, z0], [x1, y, z1], o?.sheet === false ? 0.05 : 0.13, 0.06, post);
 }
 
+/** A hoop round a tub: a band with no top or bottom. */
+export function hoop(b: Builder, r: number, h: number, at: Vec3, color: number = P.bamboo, segs = 12): void {
+  b.add(new THREE.CylinderGeometry(r, r, h, segs, 1, true), color, { at: [at[0], at[1] + h / 2, at[2]] });
+}
+
 /** A coopered cedar tub, open at the top, bound with bamboo hoops. */
-export function tub(b: Builder, r: number, h: number, at: Vec3, o?: { fill?: number; color?: number; segs?: number }): void {
+export function tub(b: Builder, r: number, h: number, at: Vec3, o?: { fill?: number; color?: number; segs?: number; hoops?: number[] }): void {
   const segs = o?.segs ?? 12;
-  const c = o?.color ?? P.hinoki;
-  b.cyl(r * 0.9, h, c, { at, rTop: r, segs });
-  for (const k of [0.12, 0.45, 0.82]) b.cyl(r * (0.9 + 0.1 * k) + 0.03, 0.09, P.bamboo, { at: [at[0], at[1] + h * k, at[2]], segs });
-  b.cyl(r * 0.93, 0.03, o?.fill ?? P.oakDark, { at: [at[0], at[1] + h, at[2]], segs, jitter: false });
+  b.add(new THREE.CylinderGeometry(r, r * 0.9, h, segs, 1, true), o?.color ?? P.hinoki, { at: [at[0], at[1] + h / 2, at[2]] });
+  for (const k of o?.hoops ?? [0.12, 0.45, 0.82]) hoop(b, r * (0.9 + 0.1 * k) + 0.03, 0.09, [at[0], at[1] + h * k, at[2]], P.bamboo, segs);
+  b.add(new THREE.CircleGeometry(r * 0.99, segs), o?.fill ?? P.oakDark, { at: [at[0], at[1] + h - 0.06, at[2]], rot: [-Math.PI / 2, 0, 0], jitter: false });
 }
 
 /** Abstract strokes on a sign: plain bars, never characters. `at` is the bottom centre on the surface. */
@@ -182,4 +186,11 @@ export function railing(b: Builder, x0: number, z0: number, x1: number, z1: numb
   const n = Math.max(1, Math.round(L / step));
   for (let i = 0; i <= n; i++) b.box(0.1, h, 0.1, color, { at: [x0 + ((x1 - x0) * i) / n, 0, z0 + ((z1 - z0) * i) / n], jitter: false });
   for (const y of [0.25, h * 0.6, h - 0.05]) b.beam([x0, y, z0], [x1, y, z1], 0.05, 0.05, color, { jitter: false });
+}
+
+/** A flat patch of ground (trodden earth, gravel) of any outline of [x, z] points, with holes for pits. */
+export function ground(b: Builder, pts: [number, number][], color: number, o?: { holes?: [number, number][][]; y?: number; t?: number }): void {
+  const t = o?.t ?? 0.035;
+  const flip = (l: [number, number][]): [number, number][] => l.map(([x, z]) => [x, -z]);
+  b.group({ at: [0, (o?.y ?? 0) + t / 2, 0], rot: [-Math.PI / 2, 0, 0] }, () => b.extrude(flip(pts), t, color, { jitter: false, holes: o?.holes?.map(flip) }));
 }

@@ -61,8 +61,9 @@ const rockPoint = (i: number, k: number, grow = 1): Vec3 => {
 };
 
 /** A twisted straw rope along points, with tufts of straw and white strips hanging from it. */
-export function rope(b: Builder, pts: Vec3[], o?: { r?: number; strips?: number; hang?: number }): void {
+export function rope(b: Builder, pts: Vec3[], o?: { r?: number; strips?: number; hang?: number; out?: number }): void {
   const r = o?.r ?? 0.1;
+  const out = o?.out ?? 0;
   const T = new Bag(), S = new Bag();
   for (let i = 0; i + 1 < pts.length; i++) {
     const [p, q] = [pts[i], pts[i + 1]];
@@ -76,7 +77,7 @@ export function rope(b: Builder, pts: Vec3[], o?: { r?: number; strips?: number;
       const t = (k + 0.5) / m;
       const c: Vec3 = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - r, p[2] + (q[2] - p[2]) * t];
       const d: Pt = [(q[0] - p[0]) / l, (q[2] - p[2]) / l];
-      const at = (u: number, v: number, off: number): Vec3 => [c[0] + d[0] * u - n[0] * off, c[1] - v, c[2] + d[1] * u - n[1] * off];
+      const at = (u: number, v: number, off: number): Vec3 => [c[0] + d[0] * u + n[0] * (off + v * out), c[1] - v, c[2] + d[1] * u + n[1] * (off + v * out)];
       const h = o?.hang ?? 0.55, w = h * 0.16;
       // a zigzag of three folds
       S.quad(at(-w, 0, 0), at(w, 0, 0), at(w, h * 0.4, 0.02), at(-w, h * 0.4, 0.02));
@@ -103,7 +104,7 @@ export function sacredRock(b: Builder): void {
   b.group({ at: ROCK }, () => {
     const pts: Vec3[] = [];
     for (let i = 0; i <= n; i++) pts.push(rockPoint(i % n, 2, 1.05));
-    rope(b, pts, { r: 0.13, hang: 0.75 });
+    rope(b, pts, { r: 0.13, hang: 0.8, out: 0.42 });
   });
   b.collider(7, 5, { at: ROCK });
 }
@@ -114,11 +115,11 @@ export const SACRED_TREE: Vec3 = [10.2, 0, -23.2];
 /** A Japanese cedar (sugi): a bare lower trunk and a narrow dark crown. About 85 triangles. */
 export function sugi(b: Builder, x: number, z: number, h: number, turn: number, o?: { r?: number }): void {
   const r = o?.r ?? h * 0.024;
-  b.cyl(r * 1.15, h * 0.5, P.bark, { at: [x, 0, z], rTop: r * 0.7, segs: 6, rotY: turn, ...Q });
+  b.cyl(r * 1.15, h * 0.5, P.bark, { at: [x, 0, z], rTop: r * 0.7, segs: 5, rotY: turn, ...Q });
   b.lathe(
     [[h * 0.03, h * 0.3], [h * 0.15, h * 0.34], [h * 0.09, h * 0.56], [h * 0.125, h * 0.55], [h * 0.06, h * 0.78], [h * 0.085, h * 0.77], [0, h]],
     tint(P.leafDark, ((turn * 37) % 5) * 0.012 - 0.03),
-    { at: [x, 0, z], segs: 7, rotY: turn, ...Q },
+    { at: [x, 0, z], segs: 6, rotY: turn, ...Q },
   );
 }
 /** An evergreen oak or chinquapin: a broad dark dome. */
@@ -129,18 +130,20 @@ function kashi(b: Builder, x: number, z: number, h: number, turn: number): void 
 
 const GROVE: [number, number, number, 's' | 'k'][] = [
   [-17.2, -27.2, 16, 's'], [-6.6, -27.6, 17.5, 's'], [-1.2, -27.9, 15, 's'], [4.4, -27.4, 17, 's'], [16.8, -27, 15.5, 's'],
-  [-17.8, -14.5, 14, 's'], [17.6, -19.6, 14.5, 's'], [17.3, -9.8, 9.5, 'k'], [-17.6, 1.9, 12.5, 's'], [-16.6, 26.4, 9.5, 'k'], [17.2, 26.6, 13, 's'], [17.7, 4.2, 12, 's'],
+  [-17.8, -14.5, 14, 's'], [17.6, -19.6, 14.5, 's'], [17.9, -13.2, 7.5, 'k'], [-17.6, 1.9, 12.5, 's'], [-16.6, 26.4, 9.5, 'k'], [17.2, 26.6, 13, 's'],
 ];
 
 /** The rock, the roped cedar and the big trees: identical in every stage. About 1,500 triangles. */
 export function holyGround(b: Builder): void {
   sacredRock(b);
   GROVE.forEach(([x, z, h, k], i) => (k === 's' ? sugi(b, x, z, h, i * 1.3) : kashi(b, x, z, h, i * 1.3)));
+  // undergrowth at the edge of the wood
+  for (const [x, z, r] of [[-15.6, -28.2, 1.1], [-8.8, -28.4, 0.9], [1.7, -28.2, 1.0], [7.2, -28.3, 1.2], [14.3, -28, 1.1], [18.2, -23.4, 1.0], [-18.6, -18.4, 0.9], [-18.7, -9.6, 0.8]]) b.blob(r, mix(P.leafDark, P.moss, 0.4), { at: [x, r * 0.45, z], stretch: [1.2, 0.8, 1], detail: 0, rotY: x, ...Q });
   const [x, , z] = SACRED_TREE;
   sugi(b, x, z, 21, 0.7, { r: 0.85 });
   const pts: Vec3[] = [];
   for (let i = 0; i <= 8; i++) pts.push([x + Math.sin((i / 8) * Math.PI * 2) * 1.0, 1.9, z + Math.cos((i / 8) * Math.PI * 2) * 1.0]);
-  rope(b, pts, { r: 0.1, hang: 0.5 });
+  rope(b, pts, { r: 0.1, hang: 0.5, out: 0.12 });
   b.collider(2, 2, { at: SACRED_TREE });
 }
 
@@ -236,6 +239,106 @@ export function frogStrut(b: Builder, x: number, y: number, z: number, w: number
   }
 }
 
+// ------------------------------------------------------------------ cheap roofs and posts
+
+/** Upright round posts of six sides without ends, one piece: 12 triangles each. */
+export function posts(b: Builder, pts: Pt[], r: number, y0: number, y1: number, color: number): void {
+  const T = new Bag();
+  for (const [x, z] of pts) for (let j = 0; j < 6; j++) {
+    const p = (k: number, y: number): Vec3 => [x + Math.sin((k * Math.PI) / 3) * r, y, z + Math.cos((k * Math.PI) / 3) * r];
+    T.quad(p(j, y0), p(j + 1, y0), p(j + 1, y1), p(j, y1));
+  }
+  T.put(b, color);
+}
+
+export interface PlainRoof {
+  at: Vec3;
+  /** Post lines, as for the kit's `curvedRoof`; the ridge runs along X unless `rotY` turns it. */
+  w: number;
+  d: number;
+  rise: number;
+  overhang: number;
+  drop?: number;
+  sag?: number;
+  /** Depth of the bark or shingle edge. */
+  edge: number;
+  color: number;
+  under: number;
+  /** Colour of the gable; without it the roof is hipped to the ridge (or to a point if w = d). */
+  gable?: number;
+  /** Where the hips stop and the gable begins, as a fraction of the rise, and the overhang past it. */
+  gableAt?: number;
+  verge?: number;
+  barge?: number;
+  ridge?: number;
+  rotY?: number;
+}
+
+/** A hip-and-gable or hipped roof with a thick edge and a level eave, in about 100 triangles: for the lesser halls. */
+export function plainRoof(b: Builder, o: PlainRoof): void {
+  const A = o.w / 2, C = o.d / 2, ov = o.overhang, sag = o.sag ?? 0.28, drop = o.drop ?? ov * 0.32;
+  const yAt = (dist: number) => {
+    if (dist >= C) return (-drop * (dist - C)) / ov + o.edge;
+    const u = 1 - dist / C;
+    return o.rise * ((1 - sag) * u + sag * u * u) + o.edge;
+  };
+  const uOf = (f: number) => (-(1 - sag) + Math.sqrt((1 - sag) ** 2 + 4 * sag * f)) / (2 * sag);
+  const G = o.gable === undefined ? 0 : C * (1 - uOf(o.gableAt ?? 0.28));
+  const R = new Bag(), E = new Bag(), S = new Bag(), W = new Bag(), H = new Bag();
+  const low = o.gable === undefined ? [C + ov, C, C * 0.6, C * 0.25, 0] : [C + ov, C, (C + G) / 2, G];
+  for (let i = 0; i + 1 < low.length; i++) {
+    const [p, q] = [low[i], low[i + 1]];
+    const [yp, yq, ap, aq] = [yAt(p), yAt(q), A + p - C, A + q - C];
+    for (const s of [1, -1]) {
+      R.quad([-ap, yp, s * p], [ap, yp, s * p], [aq, yq, s * q], [-aq, yq, s * q]);
+      R.quad([s * ap, yp, -p], [s * ap, yp, p], [s * aq, yq, q], [s * aq, yq, -q]);
+    }
+  }
+  // the edge and the boarded underside
+  const [e, a, y] = [C + ov, A + ov, yAt(C + ov)];
+  const yb = y - o.edge, i0 = 0.07;
+  for (const s of [1, -1]) {
+    E.quad([-a, y, s * e], [a, y, s * e], [a - i0, yb, s * (e - i0)], [-a + i0, yb, s * (e - i0)]);
+    E.quad([s * a, y, -e], [s * a, y, e], [s * (a - i0), yb, e - i0], [s * (a - i0), yb, -e + i0]);
+    S.quad([-a + i0, yb, s * (e - i0)], [a - i0, yb, s * (e - i0)], [A, 0, s * C], [-A, 0, s * C]);
+    S.quad([s * (a - i0), yb, -e + i0], [s * (a - i0), yb, e - i0], [s * A, 0, C], [s * A, 0, -C]);
+  }
+  let top = A - C;
+  if (o.gable !== undefined) {
+    const g = A - (C - G), L = g + (o.verge ?? 0.5);
+    top = L;
+    const up = [G, G * 0.62, G * 0.28, 0];
+    for (let i = 0; i + 1 < up.length; i++) for (const s of [1, -1]) {
+      const [p, q] = [up[i], up[i + 1]];
+      R.quad([-L, yAt(p), s * p], [L, yAt(p), s * p], [L, yAt(q), s * q], [-L, yAt(q), s * q]);
+      for (const x of [L, -L]) {
+        E.quad([x, yAt(p), s * p], [x, yAt(q), s * q], [x, yAt(q) - o.edge * 0.6, s * q], [x, yAt(p) - o.edge * 0.6, s * p]);
+        const xb = x * (1 - 0.06 / L);
+        H.quad([xb, yAt(p) - 0.05, s * p], [xb, yAt(q) - 0.05, s * q], [xb, yAt(q) - o.edge * 0.6 - 0.24, s * q], [xb, yAt(p) - o.edge * 0.6 - 0.24, s * p]);
+      }
+    }
+    for (const x of [g, -g]) W.tri([x, yAt(G) - 0.05, G], [x, yAt(G) - 0.05, -G], [x, yAt(0) - 0.05, 0]);
+  }
+  const at = { at: o.at, rotY: o.rotY };
+  R.put(b, o.color, at);
+  E.put(b, tint(o.color, 0.05), at);
+  S.put(b, o.under, at);
+  W.put(b, o.gable ?? o.under, at);
+  H.put(b, o.barge ?? o.under, at);
+  if (o.ridge !== undefined && top > 0.1) {
+    const K = new Bag();
+    K.box(0, yAt(0) - 0.08, 0, top * 2 + 0.1, 0.3, 0.26);
+    for (const s of [1, -1]) K.box(s * (top + 0.02), yAt(0) - 0.1, 0, 0.12, 0.46, 0.36);
+    K.put(b, o.ridge, at);
+  }
+}
+
+/** The lopsided gabled roof of a small nagare hall as one curved slab: back eave, ridge, long front eave. About 70 triangles. */
+export function flowSlab(b: Builder, len: number, line: Pt[], t: number, color: number, at: Vec3): void {
+  const up: Pt[] = line.map(([z, y]) => [z, y + t]);
+  b.extrude([...line, ...up.reverse()], len, color, { at, rotY: -Math.PI / 2, ...Q });
+}
+
 // ------------------------------------------------------------------ halls
 
 export interface HondenOpts {
@@ -272,7 +375,7 @@ export function honden(b: Builder, o: HondenOpts): void {
   const br = { size: 0.2, tiers: 1, perBay: 0, xs: o.xs, zs: [-Z, Z], corners: false, plate: true, beam: true };
   const bh = bracketBandHeight(br);
   const roof: CurvedRoofOpts = {
-    form: 'xuanshan', edge: 0.3, overhang: 1.15, front: o.front, sag: 0.32, verge: 0.95, hips: false, segs: 4,
+    form: 'xuanshan', edge: 0.3, overhang: 1.15, front: o.front, sag: 0.32, verge: 0.95, hips: false, segs: 3,
     ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeH: 0.45, ridgeColor: P.ibushiTileOld, soffit: timber, rafters: o.rafters, barge: o.gilt ? P.lacquerBlack : timber, wall: o.wall, jitter: false,
   };
   b.group({ at: o.at }, () => {
@@ -342,22 +445,42 @@ export function honden(b: Builder, o: HondenOpts): void {
 /** A side shrine (sessha): a one-bay nagare hall in little, on a stone. About 330 triangles. */
 export function sideShrine(b: Builder, at: Vec3, timber: number, o?: { roof?: number; wall?: number; s?: number }): void {
   b.group({ at, scale: o?.s ?? 1 }, () => {
-    const roof: CurvedRoofOpts = { form: 'xuanshan', edge: 0.16, overhang: 0.45, front: 0.85, sag: 0.3, verge: 0.4, hips: false, segs: 3, ridgeEnds: 'none', ridgeH: 0.2, ridgeW: 0.22, ridgeColor: tint(timber, -0.12), barge: timber, bargeH: 0.14, wall: o?.wall ?? timber, soffit: timber, jitter: false };
     b.box(2.5, 0.4, 3.0, P.ishigaki, { at: [0, 0, 0.35], ...Q });
     const T = new Bag();
     for (const x of [-0.7, 0.7]) for (const z of [-0.55, 0.55]) T.box(x, 0.4, z, 0.14, 2.15, 0.14);
-    for (const x of [-0.7, 0.7]) T.box(x, 0.4, 1.45, 0.12, 1.68, 0.12);
-    T.box(0, 1.96, 1.45, 1.7, 0.14, 0.12);
+    for (const x of [-0.7, 0.7]) T.box(x, 0.4, 1.45, 0.12, 1.5, 0.12);
+    T.box(0, 1.76, 1.45, 1.7, 0.14, 0.12);
     T.box(0, 0.98, 0.15, 1.8, 0.1, 1.75);
     T.box(0, 0.7, 1.15, 1.0, 0.09, 0.28);
-    T.box(0, 2.42, 0.55, 1.7, 0.16, 0.16);
+    T.box(0, 2.35, 0.55, 1.7, 0.16, 0.16);
+    T.box(0, 2.35, -0.55, 1.7, 0.16, 0.16);
     T.put(b, timber);
     b.box(1.36, 1.4, 1.06, o?.wall ?? timber, { at: [0, 1.08, 0], ...Q });
     b.panel(0.9, 1.15, tint(timber, -0.1), { at: [0, 1.12, 0.55], facing: '+z', depth: 0.05, ...Q });
     b.panel(0.05, 1.15, P.gold, { at: [0, 1.12, 0.61], facing: '+z', depth: 0.02, ...Q });
-    b.curvedRoof(1.4, 1.1, 0.95, o?.roof ?? P.hiwada, { at: [0, 2.55, 0], ...roof });
+    // the roof, its bargeboards, the gables
+    const line: Pt[] = [[-1.05, 2.32], [-0.55, 2.58], [-0.2, 3.05], [0, 3.42], [0.2, 3.05], [0.55, 2.62], [1.1, 2.26], [1.85, 1.94]];
+    flowSlab(b, 2.2, line, 0.17, o?.roof ?? P.hiwada, [0, 0, 0]);
+    flowSlab(b, 2.08, line.map(([z, y]) => [z * 0.97, y - 0.11] as Pt), 0.12, timber, [0, 0, 0]);
+    b.extrude([[-0.52, 2.45], [0.52, 2.45], [0, 3.3]], 1.36, o?.wall ?? timber, { rotY: -Math.PI / 2, ...Q });
+    b.box(2.26, 0.2, 0.24, tint(timber, -0.12), { at: [0, 3.52, 0], ...Q });
   });
   b.collider(2.2, 2.4, { at });
+}
+
+/** A one-step bracket band in little: a block and a cross-arm on every post and a beam on top, 20 triangles a set. */
+export function bracketBlocks(b: Builder, xs: number[], zs: number[], y: number, h: number, color: number): void {
+  const T = new Bag();
+  const [x0, x1, z0, z1] = [xs[0], xs[xs.length - 1], zs[0], zs[zs.length - 1]];
+  const set = (x: number, z: number, alongX: boolean) => {
+    T.box(x, y, z, 0.26, h * 0.45, 0.26);
+    T.box(x, y + h * 0.4, z, alongX ? 0.85 : 0.2, h * 0.32, alongX ? 0.2 : 0.85);
+  };
+  for (const z of [z0, z1]) for (const x of xs) set(x, z, true);
+  for (const x of [x0, x1]) for (const z of zs) if (z !== z0 && z !== z1) set(x, z, false);
+  for (const z of [z0, z1]) T.box(0, y + h * 0.7, z, x1 - x0 + 0.5, h * 0.3, 0.2);
+  for (const x of [x0, x1]) T.box(x, y + h * 0.7, 0, 0.2, h * 0.3, z1 - z0 + 0.5);
+  T.put(b, color);
 }
 
 /** An open hall: posts, a low floor and a roof, no walls (worship hall or dance stage). */
@@ -387,7 +510,7 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
   const W = 6.2, D = 3.4, h1 = 3.3;
   b.group({ at: o.at }, () => {
     b.box(W + 1.6, 0.2, D + 1.6, P.ishigaki, Q);
-    b.pillars(xs, zs, 0.17, h1, o.timber, { at: [0, 0.2, 0], segs: 7, base: P.ishigaki, baseH: 0.12, ...Q });
+    posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as Pt)), 0.18, 0.2, 0.2 + h1, o.timber);
     const T = new Bag();
     for (const y of [h1 - 0.1, h1 * 0.76]) {
       for (const z of zs) if (z || y > 3) T.box(0, y, z, W + 0.5, 0.24, 0.2);
@@ -406,21 +529,30 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
     });
     // brackets carry the balcony
     const y2 = h1 + 0.4;
-    b.bracketBand(W, D, o.timber, { at: [0, y2 - 0.02, 0], size: 0.24, tiers: 2, xs, zs: [-1.7, 1.7], perBay: 0, height: 0.62, ...Q });
-    b.veranda(W - 0.3, D - 0.3, 0.95, o.timber, { at: [0, y2 + 0.42, 0], only: ['+z', '-z', '+x', '-x'], h: 0.34, rail: o.rail, railH: 0.6, stones: null, spacing: 9, ...Q });
+    bracketBlocks(b, xs, [-1.7, 1.7], y2 - 0.02, 0.3, o.timber);
+    bracketBlocks(b, xs.map((x) => x * 1.14), [-2.1, 2.1], y2 + 0.24, 0.36, o.timber);
+    b.box(W + 1.6, 0.16, D + 1.6, o.timber, { at: [0, y2 + 0.6, 0], ...Q });
+    const B = new Bag();
+    for (const y of [0.1, 0.34, 0.58]) for (const s of [1, -1]) {
+      B.box(0, y2 + 0.76 + y, s * (D / 2 + 0.7), W + 1.8, 0.07, 0.07);
+      B.box(s * (W / 2 + 0.7), y2 + 0.76 + y, 0, 0.07, 0.07, D + 1.8);
+    }
+    for (const x of [-3.8, -1.3, 1.3, 3.8]) for (const s of [1, -1]) B.box(x, y2 + 0.76, s * (D / 2 + 0.7), 0.1, 0.68, 0.1);
+    for (const s of [1, -1]) B.box(s * 3.8, y2 + 0.76, 0, 0.1, 0.68, 0.1);
+    B.put(b, o.rail);
     const y3 = y2 + 0.74, h2 = 1.75;
     b.box(W - 0.4, h2, D - 0.4, o.wall, { at: [0, y3, 0], ...Q });
-    b.pillars(xs.map((x) => x * 0.935), [-1.52, 1.52], 0.13, h2, o.timber, { at: [0, y3, 0], segs: 6, base: null, ...Q });
+    posts(b, xs.flatMap((x) => [-1.52, 1.52].map((z) => [x * 0.935, z] as Pt)), 0.14, y3, y3 + h2, o.timber);
     const R = new Bag();
     for (const y of [y3 + 0.05, y3 + h2 - 0.2]) for (const z of [-1.5, 1.5]) R.box(0, y, z, W, 0.18, 0.2);
     for (const y of [y3 + 0.05, y3 + h2 - 0.2]) for (const x of [-2.9, 2.9]) R.box(x, y, 0, 0.2, 0.18, D);
     R.box(0, y3 + 0.1, 1.5, 1.5, 1.45, 0.14);
     R.box(0, y3 + 0.1, -1.5, 1.5, 1.45, 0.14);
     R.put(b, o.timber);
-    for (const z of [1, -1]) b.sym((s) => b.lattice(1.2, 0.85, o.bars, { at: [s * 2.05, y3 + 0.45, z * 1.5], facing: z > 0 ? '+z' : '-z', pattern: 'bars', cells: [6, 1], backing: P.windowDark, glow: false, ...Q }));
+    for (const z of [1, -1]) b.sym((s) => b.panel(1.2, 0.85, tint(o.bars, 0.03), { at: [s * 2.05, y3 + 0.45, z * 1.5], facing: z > 0 ? '+z' : '-z', depth: 0.05, ...Q }));
     const y4 = y3 + h2;
-    b.bracketBand(W - 0.4, D - 0.4, o.timber, { at: [0, y4, 0], size: 0.2, tiers: 1, xs: xs.map((x) => x * 0.935), zs: [-1.5, 1.5], perBay: 0, height: 0.36, ...Q });
-    if (o.roof === 'thatch') b.thatchRoof(W - 0.4, D - 0.4, 2.5, P.kayaThatchOld, { at: [0, y4 + 0.36, 0], form: 'irimoya', overhang: 1.35, thick: 0.45, ridge: 'boards', wall: o.timber, ...Q });
+    bracketBlocks(b, xs.map((x) => x * 0.935), [-1.5, 1.5], y4, 0.36, o.timber);
+    if (o.roof === 'thatch') b.thatchRoof(W - 0.4, D - 0.4, 2.5, P.kayaThatchOld, { at: [0, y4 + 0.36, 0], form: 'irimoya', overhang: 1.15, thick: 0.4, ridge: 'boards', wall: o.timber, ...Q });
     else b.curvedRoof(W - 0.4, D - 0.4, 2.1, P.hiwada, { at: [0, y4 + 0.36, 0], form: 'xieshan', overhang: 1.5, drop: 0.4, sag: 0.28, upturn: 0.16, sweep: 1, gableAt: 0.28, verge: 0.6, edge: 0.26, hips: false, segs: 3, ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeH: 0.4, ridgeColor: P.ibushiTileOld, soffit: o.timber, barge: o.timber, wall: o.wall, ...Q });
   });
   b.sym((s) => b.collider(1.8, 3.6, { at: [o.at[0] + s * 2.25, 0, o.at[2]] }));
@@ -435,7 +567,7 @@ export function buddhistHall(b: Builder, o: { at: Vec3; timber: number; wall: nu
     b.box(8.6, 0.45, 8.0, P.ishigaki, Q);
     b.box(2.6, 0.24, 0.8, P.ishigaki, { at: [0, 0, 4.3], ...Q });
     b.group({ at: [0, 0.45, 0] }, () => {
-      b.pillars(xs, [-3, -1, 1, 3], 0.15, H, o.timber, { only: 'perimeter', segs: 6, base: P.ishigaki, baseH: 0.12, ...Q });
+      posts(b, [...xs.flatMap((x) => [[x, -3], [x, 3]] as Pt[]), ...[-1, 1].flatMap((z) => [[-3.3, z], [3.3, z]] as Pt[])], 0.16, 0, H, o.timber);
       b.box(6.5, H, 0.08, o.wall, { at: [0, 0, -3], ...Q });
       b.sym((s) => b.box(0.08, H, D, o.wall, { at: [s * 3.3, 0, 0], ...Q }));
       b.box(6.5, H * 0.3, 0.08, o.wall, { at: [0, H * 0.7, 3], ...Q });
@@ -447,12 +579,10 @@ export function buddhistHall(b: Builder, o: { at: Vec3; timber: number; wall: nu
       T.put(b, o.timber);
       for (const x of [-2.25, 2.25]) b.lattice(1.8, H * 0.6, o.timber, { at: [x, 0.28, 2.98], facing: '+z', pattern: 'grid', cells: [7, 6], backing: P.sugiBoard, ...Q });
       b.sym((s) => b.box(1.02, H * 0.6, 0.08, tint(o.timber, -0.05), { at: [s * 0.54, 0.28, 2.98], ...Q }));
-      b.bracketBand(6.6, 6, o.timber, { at: [0, H, 0], size: 0.2, tiers: 1, xs, zs: [-3, 3], perBay: 0, height: 0.36, ...Q });
-      const roof = o.roof === 'bark' ? { edge: 0.26 } : { thick: 0.2, ridgeForm: 'noshi' as const };
-      b.curvedRoof(6.6, 6, 2.7, o.roof === 'bark' ? P.hiwada : P.ibushiTile, {
-        at: [0, H + 0.36, 0], form: 'hip', ridgeLen: 1.7, overhang: 1.35, drop: 0.38, sag: 0.28, upturn: 0.18, sweep: 1, segs: 3, hips: o.roof === 'tile', horn: 0,
-        ridgeEnds: 'oni', ridgeColor: P.ibushiTileOld, soffit: o.timber, ...roof, ...Q,
-      });
+      bracketBlocks(b, xs, [-3, -1, 1, 3], H, 0.36, o.timber);
+      b.box(6.5, 0.36, 5.9, o.wall, { at: [0, H, 0], ...Q });
+      if (o.roof === 'bark') plainRoof(b, { at: [0, H + 0.36, 0], w: 6.6, d: 6, rise: 2.7, overhang: 1.35, edge: 0.26, color: P.hiwada, under: o.timber, ridge: P.ibushiTileOld });
+      else b.curvedRoof(6.6, 6, 2.7, P.ibushiTile, { at: [0, H + 0.36, 0], form: 'hip', ridgeLen: 1.7, overhang: 1.35, drop: 0.4, sag: 0.28, upturn: 0.1, sweep: 1, segs: 2, horn: 0, ridgeEnds: 'oni', ridgeColor: P.ibushiTileOld, soffit: o.timber, thick: 0.2, ...Q });
     });
   });
   b.collider(7, 6.4, { at: o.at });
@@ -467,7 +597,7 @@ export function tahoto(b: Builder, o: { at: Vec3; timber: number; wall: number; 
     b.group({ at: [0, 0.5, 0] }, () => {
       const xs = [-w / 2, -0.65, 0.65, w / 2];
       b.box(w - 0.1, H, w - 0.1, o.wall, Q);
-      b.pillars(xs, xs, 0.12, H, o.timber, { only: 'perimeter', segs: 6, base: null, ...Q });
+      posts(b, xs.flatMap((x) => xs.filter((z) => Math.abs(x) > 1 || Math.abs(z) > 1).map((z) => [x, z] as Pt)), 0.13, 0, H, o.timber);
       const T = new Bag();
       for (const y of [0.05, H * 0.72, H - 0.18]) {
         for (const s of [1, -1]) {
@@ -480,15 +610,15 @@ export function tahoto(b: Builder, o: { at: Vec3; timber: number; wall: number; 
         T.box(s * (w / 2 - 0.01), 0.2, 0, 0.12, H * 0.62, 1.1);
       }
       T.put(b, o.timber);
-      b.bracketBand(w, w, o.timber, { at: [0, H, 0], size: 0.2, tiers: 1, xs: [-w / 2, w / 2], zs: [-w / 2, w / 2], perBay: 2, height: 0.34, ...Q });
+      bracketBlocks(b, [-w / 2, 0, w / 2], [-w / 2, 0, w / 2], H - 0.02, 0.34, o.timber);
       const col = o.bark ? P.hiwada : P.ibushiTile;
-      const c = { sag: 0.25, upturn: 0.2, sweep: 1, segs: 2, hips: !o.bark, horn: 0, ridgeColor: P.ibushiTileOld, soffit: o.timber, ...(o.bark ? { edge: 0.18 } : {}), ...Q };
+      const c = { sag: 0.25, upturn: 0.08, flare: 0, sweep: 1, segs: 2, hips: !o.bark, horn: 0, ridgeColor: P.ibushiTileOld, soffit: o.timber, ...(o.bark ? { edge: 0.18 } : {}), ...Q };
       b.eaveSkirt(2.3, 2.3, 2.15, 1.15, col, { at: [0, H + 0.12, 0], ...c });
       // the dome, the neck with its railing, and the ring of brackets
-      b.dome(1.5, P.shikkui, { at: [0, H + 1.0, 0], squash: 0.6, segs: 12, ...Q });
+      b.dome(1.5, P.shikkui, { at: [0, H + 1.0, 0], squash: 0.6, segs: 10, ...Q });
       b.cyl(1.0, 1.5, o.wall, { at: [0, H + 1.6, 0], segs: 12, ...Q });
-      b.lathe([[1.3, H + 1.85], [1.3, H + 2.0], [1.0, H + 2.0]], o.timber, { segs: 12, ...Q });
-      b.lathe([[1.28, H + 2.25], [1.28, H + 2.32]], o.timber, { segs: 12, ...Q });
+      b.lathe([[1.3, H + 1.85], [1.3, H + 2.0], [1.0, H + 2.0]], o.timber, { segs: 8, ...Q });
+      b.lathe([[1.28, H + 2.25], [1.28, H + 2.32]], o.timber, { segs: 8, ...Q });
       const N = new Bag();
       for (let i = 0; i < 8; i++) {
         const a = ((i + 0.5) / 8) * Math.PI * 2;
@@ -496,10 +626,11 @@ export function tahoto(b: Builder, o: { at: Vec3; timber: number; wall: number; 
       }
       N.put(b, o.timber);
       b.lathe([[1.02, H + 2.75], [1.25, H + 2.9], [1.25, H + 3.0], [1.6, H + 3.15], [1.6, H + 3.25], [1.95, H + 3.4], [1.95, H + 3.5], [0.9, H + 3.5]], o.timber, { segs: 8, rotY: Math.PI / 8, ...Q });
-      b.curvedRoof(2.9, 2.9, 1.7, col, { at: [0, H + 3.5, 0], form: 'pyramid', overhang: 1.35, drop: 0.35, finial: 0, ...c });
+      if (o.bark) plainRoof(b, { at: [0, H + 3.45, 0], w: 2.9, d: 2.9, rise: 1.6, overhang: 1.35, edge: 0.2, color: col, under: o.timber });
+      else b.curvedRoof(2.9, 2.9, 1.7, col, { at: [0, H + 3.5, 0], form: 'pyramid', overhang: 1.35, drop: 0.35, finial: 0, ...c });
       b.box(0.6, 0.35, 0.6, P.bronze, { at: [0, H + 5.1, 0], ...Q });
       b.cyl(0.05, 2.3, P.bronze, { at: [0, H + 5.4, 0], segs: 5, ...Q });
-      for (let i = 0; i < 5; i++) b.cyl(0.24 - i * 0.025, 0.06, P.bronze, { at: [0, H + 5.75 + i * 0.26, 0], segs: 7, ...Q });
+      for (let i = 0; i < 5; i++) b.cyl(0.24 - i * 0.025, 0.06, P.bronze, { at: [0, H + 5.75 + i * 0.26, 0], segs: 5, ...Q });
       b.sphere(0.13, P.bronze, { at: [0, H + 7.65, 0], segs: 6, ...Q });
     });
   });
@@ -526,7 +657,7 @@ export function bellTower(b: Builder, o: { at: Vec3; timber: number; roof: numbe
     b.log(0.1, 1.5, P.hinokiAged, { at: [0, 1.9, 1.35], axis: 'z', segs: 6, ...Q });
     b.beam([0, 2.1, 0.9], [0, 3.4, 0.9], 0.03, 0.03, P.reed, Q);
     b.beam([0, 2.1, 1.7], [0, 3.6, 1.25], 0.03, 0.03, P.reed, Q);
-    b.curvedRoof(2.6, 2.6, 1.35, o.roof, { at: [0, 3.6, 0], form: 'xieshan', ridge: 'x', overhang: 1.0, verge: 0.35, sag: 0.25, upturn: 0.12, sweep: 1, segs: 2, hips: false, edge: 0.18, ridgeEnds: 'oni', ridgeH: 0.28, ridgeColor: P.ibushiTileOld, soffit: o.timber, barge: o.timber, wall: o.timber, ...Q });
+    plainRoof(b, { at: [0, 3.55, 0], w: 2.6, d: 2.6, rise: 1.5, overhang: 1.0, edge: 0.18, color: o.roof, under: o.timber, gable: o.timber, gableAt: 0.35, verge: 0.3, ridge: P.ibushiTileOld });
   });
   b.collider(4, 4, { at: o.at });
 }
@@ -577,11 +708,11 @@ export function renewedPrecinct(b: Builder): void {
   // the dance stage, its gable to the front
   openHall(b, {
     at: STAGE_AT, xs: [-2.4, 0, 2.4], zs: [-2.4, 0, 2.4], floor: 0.85, h: 2.75, timber: P.hinokiAged, steps: ['-z'], rail: P.hinokiAged,
-    roof: (at, w, d) => b.curvedRoof(w, d, 2.2, P.hiwada, { at, form: 'xieshan', ridge: 'z', overhang: 1.25, drop: 0.34, sag: 0.28, upturn: 0.14, sweep: 1, gableAt: 0.3, verge: 0.55, edge: 0.22, hips: false, segs: 2, ridgeEnds: 'oni', ridgeH: 0.36, ridgeColor: P.ibushiTileOld, soffit: P.hinokiAged, barge: P.hinokiAged, wall: P.shikkui, ...Q }),
+    roof: (at, w, d) => plainRoof(b, { at, w, d, rise: 2.4, overhang: 1.25, edge: 0.22, color: P.hiwada, under: P.hinokiAged, gable: P.shikkui, gableAt: 0.3, verge: 0.55, ridge: P.ibushiTileOld, rotY: Math.PI / 2 }),
   });
   b.collider(4.8, 4.8, { at: STAGE_AT });
 
-  basin(b, [8.2, 0, 21.4], P.hinokiAged, P.kokera);
+  basin(b, [9.4, 0, 21.4], P.hinokiAged, P.kokera);
   // the lanterns given in the first century of the new shrine
   b.sym((s) => {
     lantern(b, s * 3.4, 23.6, 2.3, true);

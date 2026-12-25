@@ -1,5 +1,5 @@
-import { P, bays, bracketBandHeight, curvedRoofHeight, mix, stoneLantern, tint, type BuildingDef, type Vec3 } from '@ah/kit';
-import { CL_X, EARLY, HAKUHO_PAGODA, HAKUHO_PAGODA_AT, SIDES, barWindow, cloisterFront, onSide, pagoda, pagodaTop, pagodaLevels, plankDoors, posts, ringPts, walk } from './shared';
+import { P, bays, bracketBandHeight, stoneLantern, tint, type BuildingDef, type Vec3 } from '@ah/kit';
+import { CL_X, EARLY, HAKUHO_PAGODA, HAKUHO_PAGODA_AT, SIDES, barWindow, cloudBand, cloisterFront, onSide, pagoda, pagodaTop, pagodaLevels, plankDoors, posts, ringPts, sugi, walk } from './shared';
 
 const KX = 9.9, KZ = 8.5; // the golden hall stands east of the pagoda
 const PLAT = 1.25;
@@ -38,9 +38,9 @@ export const hakuhoTemple: BuildingDef = {
     b.group({ at: [KX, 0, KZ] }, () => {
       const xs = bays([1.9, 2.3, 2.5, 2.3, 1.9]), zs = bays([1.9, 2.3, 2.3, 1.9]);
       const W = 10.9, D = 8.4, H = 3.6;
-      b.terrace(W + 3, D + 3, PLAT, EARLY.stone, { stairs: ['+z', '-z', '+x', '-x'], stairW: 2.3, top: tint(EARLY.stone, 0.03) });
+      b.terrace(W + 3, D + 3, PLAT, EARLY.stone, { stairs: ['+z', '-z'], stairW: 2.3, top: tint(EARLY.stone, 0.03) });
       b.box(W, H, D, white, { at: [0, PLAT, 0] });
-      posts(b, ringPts(xs, zs), 0.22, PLAT, H, red, 7, 0.05);
+      posts(b, ringPts(xs, zs), 0.22, PLAT, H, red, 6, 0.06);
       b.box(W + 0.3, 0.28, D + 0.3, red, { at: [0, PLAT + H - 0.28, 0] });
       b.box(W + 0.24, 0.16, D + 0.24, red, { at: [0, PLAT, 0] });
       for (const s of SIDES) {
@@ -54,14 +54,14 @@ export const hakuhoTemple: BuildingDef = {
           }
         });
       }
-      // broad arms on the columns only: the early sets were few and big
+      // cloud-shaped arms on the columns only: the early sets were few and big
       const br = { size: 0.42, tiers: 2 as const, xs, zs, perBay: 0 };
       const y1 = PLAT + H;
       const y1b = y1 + bracketBandHeight(br);
-      b.bracketBand(W, D, red, { at: [0, y1, 0], ...br });
+      cloudBand(b, xs, zs, y1, y1b - y1, 0.95, red);
       const W2 = 8.0, D2 = 5.5, over = 2.4;
-      const roof = { sag: 0.16, upturn: 0.24, sweep: 1, reach: 0.35, segs: 3, soffit: red, ridgeColor: EARLY.tileRidge, horn: 0, ribs: 0.75, ribColor: tint(tile, 0.05) };
-      const yE = y1b - 0.62;
+      const roof = { sag: 0.16, upturn: 0.24, sweep: 1, reach: 0.35, segs: 3, soffit: red, ridgeColor: EARLY.tileRidge, horn: 0 };
+      const yE = y1b - 0.48;
       b.eaveSkirt(W2, D2, (W - W2) / 2 + over, 1.85, tile, { at: [0, yE, 0], ...roof });
       const y2 = yE + 1.72, h2 = 1.5;
       b.box(W2, h2, D2, white, { at: [0, y2, 0] });
@@ -76,10 +76,10 @@ export const hakuhoTemple: BuildingDef = {
         }
       }
       const br2 = { size: 0.36, tiers: 2 as const, xs: x2, zs: z2, perBay: 0 };
-      b.bracketBand(W2, D2, red, { at: [0, y2 + h2, 0], ...br2 });
+      cloudBand(b, x2, z2, y2 + h2, bracketBandHeight(br2), 0.85, red);
       b.curvedRoof(W2, D2, 2.7, tile, {
-        at: [0, y2 + h2 + bracketBandHeight(br2), 0], ...roof, overhang: 2.2, drop: 0.55, gableAt: 0.34, verge: 0.7,
-        ridgeEnds: 'owl', ridgeH: 0.4, barge: red, gegyo: false, wall: white, ribs: undefined,
+        at: [0, y2 + h2 + bracketBandHeight(br2) + 0.25, 0], ...roof, overhang: 2.2, drop: 0.55, gableAt: 0.34, verge: 0.7,
+        ridgeEnds: 'owl', ridgeH: 0.4, barge: red, gegyo: false, wall: white,
       });
     });
     b.collider(13.9, 11.4, { at: [KX, 0, KZ] });
@@ -101,12 +101,11 @@ export const hakuhoTemple: BuildingDef = {
         });
       }
       const roof = { form: 'xuanshan' as const, ridge: 'x' as const, overhang: 1.9, drop: 0.55, verge: 1.2, sag: 0.16, upturn: 0.12, sweep: 1 };
-      b.curvedRoof(W, D, 2.7, tile, { at: [0, base + H + 0.1, 0], ...roof, segs: 3, ridgeEnds: 'oni', ridgeH: 0.42, ridgeColor: EARLY.tileRidge, soffit: red, barge: red, wall: white });
-      void curvedRoofHeight;
+      b.curvedRoof(W, D, 2.7, tile, { at: [0, base + H + 0.1, 0], ...roof, segs: 2, ridgeEnds: 'oni', ridgeH: 0.42, ridgeColor: EARLY.tileRidge, barge: red, wall: white });
       b.collider(W, D, { at: [0, 0, -21] });
     });
     // a stone lantern before the images, a few pines outside the walls
     stoneLantern(b, 'kasuga', [0, 0.05, 15] as Vec3, { h: 2.2, lit: true });
-    for (const [x, z, h] of [[-17, -26, 6.5], [17.5, -25, 7.5], [-19, -17, 5.5], [20, -16, 5]]) b.tree(h, { at: [x, 0, z], kind: 'round', color: mix(P.leafDark, P.leaf, 0.3) });
+    for (const [x, z, h] of [[-17, -27, 9], [18, -26, 10], [-20, -19, 8], [20.5, -18, 7.5]]) sugi(b, [x, 0, z], h);
   },
 };

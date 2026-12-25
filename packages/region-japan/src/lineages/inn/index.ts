@@ -1,5 +1,8 @@
 import type { Lineage } from '@ah/kit';
 import { postStation } from './01-post-station';
+import { honjin } from './02-honjin';
+import { hatago } from './03-hatago';
+import { teaHouse } from './04-tea-house';
 
 const lineage: Lineage = {
   id: 'inn',
@@ -8,7 +11,13 @@ const lineage: Lineage = {
   role: 'A bed and a meal on the great road between Kyoto and the east: post station, the inn of lords and the inn of everyone else, then hotels for the railway and the lake.',
   plotSize: [24, 30],
   stages: [
+    // the state road and its stations decline from the tenth century; nothing follows on this plot before 1635
     { from: 720, end: { year: 1000, fate: 'cleared' }, def: postStation },
+    // stands alone, 28 x 56, its short side on the highway
+    { from: 1635, def: honjin },
+    { from: 1700, builtUntil: 1870, def: hatago },
+    // needs water along its back (-Z) edge: a shore or moat plot
+    { from: 1790, def: teaHouse },
   ],
 };
 

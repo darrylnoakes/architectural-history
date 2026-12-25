@@ -147,7 +147,7 @@ export function longGable(b: Builder, x0: number, x1: number, z: number, d: numb
 
 /** Washing on a pole from p0 to p1. Always draws the same amount from `b.rand`, so later pieces do not shift. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n: number, cols: number[] = [P.white, P.shikkuiAged, P.norenIndigo, P.pinkWash, P.totanBlue, P.cream]): void {
-  b.beam(p0, p1, 0.04, 0.04, P.bamboo, { jitter: false });
+  b.beam(p0, p1, 0.04, 0.04, P.reed, { jitter: false });
   const l = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]);
   const ux = (p1[0] - p0[0]) / l;
   const uz = (p1[2] - p0[2]) / l;

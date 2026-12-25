@@ -7,22 +7,22 @@ import { Soup, type V3 } from './shared';
  */
 
 const WX = 19; // the earth wall, half its width
-const WZ1 = 20.2;
+const WZ1 = 19.6;
 const WZ0 = -21;
 const HALL_Z = -4.6;
 
-/** One of the two long side halls: thirteen posts long, open to the court along its inner side. */
+/** One of the two long side halls: eight posts long, open to the court along its inner side. */
 function sideHall(b: Builder, side: 1 | -1): void {
   const D = 15.6, W = 4.4, h = 2.9;
   const timber = P.hinokiAged;
   b.group({ at: [side * 14.2, 0, 8.0] }, () => {
     const s = new Soup(b);
     const zs = Array.from({ length: 8 }, (_, i) => -D / 2 + (D * i) / 7);
-    for (const z of zs) for (const x of [-W / 2, W / 2]) b.cyl(0.14, h, timber, { at: [x, 0, z], segs: 6, jitter: false });
+    for (const z of zs) for (const x of [-W / 2, W / 2]) s.block(timber, 0.24, h, 0.24, [x, 0, z]);
     for (const x of [-W / 2, W / 2]) s.block(timber, 0.18, 0.22, D + 0.4, [x, h - 0.22, 0]);
     // outer side and ends closed with upright boards; the court side open, with a low rail between the posts
     s.block(P.sugiBoard, 0.1, h - 0.25, D, [(side * W) / 2, 0.05, 0]);
-    for (const e of [1, -1]) s.block(P.sugiBoard, W, h - 0.25, 0.1, [0, 0.05, (e * D) / 2]);
+    for (const e of [1, -1]) s.block(P.sugiBoard, W, h + 0.25, 0.1, [0, 0.05, (e * D) / 2]);
     for (let i = 0; i < 7; i++) {
       const z = (zs[i] + zs[i + 1]) / 2;
       if (i === 1 || i === 5) continue;
@@ -34,7 +34,7 @@ function sideHall(b: Builder, side: 1 | -1): void {
     s.block(P.earth, W + 0.6, 0.06, D + 0.6, [0, 0, 0]);
     s.flush();
     b.curvedRoof(W, D, 1.75, P.hiwada, {
-      at: [0, h, 0], form: 'xuanshan', ridge: 'z', edge: 0.18, overhang: 0.95, verge: 0.7, sag: 0.12, segs: 3, ridgeEnds: 'none',
+      at: [0, h, 0], form: 'xuanshan', ridge: 'z', edge: 0.18, overhang: 0.95, verge: 0.7, sag: 0.12, segs: 2, ridgeEnds: 'none',
       ridgeH: 0.2, ridgeW: 0.5, ridgeColor: P.sugiBoard, wall: P.sugiBoard, soffit: timber,
     });
   });
@@ -74,11 +74,11 @@ export const districtOffice: BuildingDef = {
     'Vermilion posts, white plaster and roof tiles mark out the main hall alone; the rest is bare timber under bark and thatch, on posts set in the ground, and had to be renewed every generation. In the tenth century provincial governors took over the work and district offices were given up.',
   materials: ['timber posts, some painted vermilion', 'white plaster', 'grey clay tiles on the main hall', 'cypress bark and thatch', 'rammed earth', 'river gravel'],
   lookFor: [
-    { label: 'One axis', note: 'Gate, court and main hall stand in line and everything either side is paired. Buildings at the crossing had never been set out like this before.', at: [0, 3.9, 21.4] },
+    { label: 'One axis', note: 'Gate, court and main hall stand in line and everything either side is paired. Buildings at the crossing had never been set out like this before.', at: [0, 3.9, 20.8] },
     { label: 'Main hall (seiden)', note: 'The only tiled and painted building of the office, raised on a low platform at the head of the court; the officials sat inside facing south.', at: [0, 3.3, -0.6] },
     { label: 'Window bars', note: 'Upright green bars in a red frame, a Tang habit used on temples and offices alike.', at: [4.75, 2.1, -1.4] },
     { label: 'Long side halls (wakiden)', note: 'Clerks worked here at low tables, open to the court, writing on slips of wood (mokkan) that archaeologists still dig up.', at: [11.6, 2.2, 8] },
-    { label: 'Storehouses for tax rice (shoso)', note: 'Raised on posts against damp and rats. Their contents were the district’s wealth, and burning them was a crime the state wrote laws about.', at: [6.4, 3.2, -13.7] },
+    { label: 'Storehouses for tax rice (shoso)', note: 'Raised on posts against damp and rats. Their contents were the district’s wealth, and burning them was a crime the state wrote laws about.', at: [12.4, 3.0, -14.2] },
   ],
   modelledOn:
     'No building of a district office stands anywhere. The type is known from excavated post holes, in Omi at the Oka site in Ritto, thought to be the office of Kurita district. The layout here follows the excavated provincial office of Omi at Seta, Otsu (eighth to tenth century), which was much grander, with tiled halls on tile-faced platforms. Heights, roofs and paint are inferred, partly from temples of the time',
@@ -95,8 +95,8 @@ export const districtOffice: BuildingDef = {
     const zs = bays([2.2, 2.2, 2.2]);
     b.group({ at: [0, 0, HALL_Z] }, () => {
       b.terrace(W + 2.6, D + 2.6, base, P.hinokiAged, { top: P.earth, stairs: [{ side: '+z', w: 3.2 }, { side: '-z', w: 2 }], stairColor: P.ishigaki });
-      for (const x of xs) for (const z of [zs[0], zs[3]]) b.cyl(0.21, colH, red, { at: [x, base, z], segs: 7, jitter: false });
-      for (const x of [xs[0], xs[7]]) for (const z of [zs[1], zs[2]]) b.cyl(0.21, colH, red, { at: [x, base, z], segs: 7, jitter: false });
+      for (const x of xs) for (const z of [zs[0], zs[3]]) b.cyl(0.21, colH, red, { at: [x, base, z], segs: 6, jitter: false });
+      for (const x of [xs[0], xs[7]]) for (const z of [zs[1], zs[2]]) b.cyl(0.21, colH, red, { at: [x, base, z], segs: 6, jitter: false });
       const s = new Soup(b);
       const y = base;
       // tie beams, plates and white walls between the posts

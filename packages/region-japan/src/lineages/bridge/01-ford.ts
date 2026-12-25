@@ -28,7 +28,7 @@ export const ford: BuildingDef = {
 
     // the worn ramps in both banks, and the path beyond them
     for (const s of [-1, 1]) {
-      const ramp: ZY[] = [[s * 11.6, 0.03], [s * 9.6, -0.08], [s * 8.0, -0.45], [s * 6.0, WATER - 0.12], [s * 6.0, FOOT], [s * 9.4, FOOT], [s * 11.6, -0.5]];
+      const ramp: ZY[] = [[s * 11.6, 0.03], [s * 9.3, 0.05], [s * 8.1, -0.08], [s * 6.0, WATER - 0.12], [s * 6.0, FOOT], [s * 9.4, FOOT], [s * 11.6, -0.5]];
       side(b, s > 0 ? ramp : ramp.reverse(), 4.4, mix(gravel, mud, 0.6), 0.2);
       side(b, s > 0 ? ramp : ramp.reverse(), 2.0, mix(gravel, mud, 0.25), 0.1);
       b.box(1.7, 0.05, 8.2, mud, { at: [0, 0, s * 15.6], jitter: false });

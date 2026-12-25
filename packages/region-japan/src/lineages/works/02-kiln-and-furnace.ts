@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { P, linspace, tint, type BuildingDef, type Vec3 } from '@ah/kit';
-import { EMBER, boardRoof, fence, loft, smoke, worker } from './shared';
+import { EMBER, boardRoof, fence, ground, loft, smoke, worker } from './shared';
 
 /*
  * A state-run works, about 720. The hillside is part of the model: a bank of earth along the back,
@@ -35,7 +35,7 @@ export const kilnAndFurnace: BuildingDef = {
   build(b) {
     const post = P.sugiBoard;
     const turf = P.grass;
-    b.box(34, 0.03, 12.5, tint(P.earth, 0.02), { at: [0, 0, 5.4], jitter: false });
+    ground(b, [[-18.4, -2], [-12, 1], [6, -1], [10.5, -4], [12, -11], [17.5, -11], [18, 9], [13, 11.6], [6, 11.4], [4, 13.9], [-1, 13.9], [-4, 12.6], [-16, 12], [-18.6, 8]], tint(P.earth, 0.02));
 
     // ---- the bank: a ridge of earth rising from right to left
     const run = K.foot - K.top;
@@ -78,7 +78,7 @@ export const kilnAndFurnace: BuildingDef = {
     b.light([K.foot + 1.2, 0, K.z], 3.5, 0xff9a4a);
     b.cyl(0.65, 1.2, clay, { at: [K.top - 0.1, K.rise, K.z], rTop: 0.42, segs: 9 });
     b.cyl(0.32, 0.05, P.black, { at: [K.top - 0.1, K.rise + 1.18, K.z], segs: 9 });
-    smoke(b, [K.top - 0.1, K.rise + 1.3, K.z], 0.75, 0x9b9894, 5);
+    smoke(b, [K.top - 0.1, K.rise + 1.3, K.z], 0.6, 0xb4b1aa, 5);
     // split pine for the fire, and the stokers
     for (let r = 0; r < 4; r++) b.box(3.4, 0.28, 0.9, tint(P.pine, r % 2 ? -0.06 : 0), { at: [15.2, r * 0.28, K.z - 2.6] });
     worker(b, [12.6, 0, K.z + 0.2], -Math.PI / 2, P.daub, { bow: 0.25 });
@@ -150,9 +150,7 @@ export const kilnAndFurnace: BuildingDef = {
     for (let k = 0; k < 4; k++) b.box(1.0, 0.07, 0.12, P.iron, { at: [S.x + 1.9, k * 0.07, S.z + 3.2 + (k % 2) * 0.1] });
 
     fence(b, 18.8, -12.5, 18.8, 8, 1.5, P.sugiBoard, { step: 3 });
-    b.tree(8, { at: [-17.6, 0, -11.4], kind: 'pine' });
-    b.tree(7, { at: [4.8, 0, -12.6], kind: 'pine' });
-    b.tree(6.5, { at: [17.0, 0, -12.4], kind: 'pine' });
+    for (const [x, z, h] of [[-17.8, -11.6, 7], [5.4, -12.2, 7.5], [16.6, -12, 6.5], [9.4, -12.4, 5.5]] as [number, number, number][]) b.tree(h, { at: [x, 0, z], kind: 'conifer' });
     for (const [x, z] of [[-13, -12.8], [-2, -13]] as [number, number][]) b.tree(1.6, { at: [x, 0, z], kind: 'bush' });
     for (const [x, z] of [[-18.2, 3], [8.2, -3.4]] as [number, number][]) b.cyl(0.26, 0.45, P.bark, { at: [x, 0, z], segs: 6 }); // stumps
 

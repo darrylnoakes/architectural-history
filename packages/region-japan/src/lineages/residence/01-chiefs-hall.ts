@@ -18,7 +18,7 @@ export const chiefsHall: BuildingDef = {
     { label: 'Outward-leaning gable', note: 'The ridge is longer than the eaves, so the gable leans out and keeps rain off the end wall; the shape is taken from bronze bells and is a reconstruction.', at: [7.3, 7.9, -11] },
     { label: 'Raised floor', note: 'The boards are 2 m off the damp ground on posts, the form of the rice granary made large.', at: [-2.8, 2.1, -8.2] },
     { label: 'Notched-log ladder', note: 'One log with steps cut in it leads up to the door, and could be pulled up or turned over.', at: [0.2, 1.1, -7.3] },
-    { label: 'Double fence', note: 'Two lines of posts mark off the square from the village; their holes survive, but whether they carried rails, boards or brushwood is a guess.', at: [8, 1.4, 19.4] },
+    { label: 'Double fence', note: 'Two lines of posts mark off the square from the village; their holes survive, but whether they carried rails, boards or brushwood is a guess.', at: [8, 1.2, 20.4] },
   ],
   modelledOn:
     'The Ise site, Moriyama, Shiga (first and second centuries), where three large post-built halls stand in an L inside a fence, with others on a wide ring round them. The L is followed here; the sizes are rounded and everything above ground is a reconstruction.',
@@ -55,7 +55,7 @@ export const chiefsHall: BuildingDef = {
         const steps = Math.round(floor / 0.36);
         for (let i = 1; i < steps; i++) b.box(0.4, 0.09, 0.2, tint(post, 0.06), { at: [o.door, (floor * i) / steps + 0.07, zf + floor * 0.62 * (1 - i / steps) + 0.06] });
         const over = 0.55;
-        leaningThatch(b, w, d, rise, thatch, [0, floor + wallH, 0], { over, lean: o.lean, eave: 0.95, thick: 0.42, wall: P.sugiBoard, timber: post, billets: o.billets, finials: o.finials });
+        leaningThatch(b, w, d, rise, thatch, [0, floor + wallH, 0], { over, lean: o.lean, eave: 0.68, thick: 0.42, wall: P.sugiBoard, timber: post, billets: o.billets, finials: o.finials });
         if (o.ridge) b.sym((s) => b.cyl(o.r * 1.15, floor + wallH + rise - 0.05, post, { at: [s * (w / 2 + 1.35), 0, 0], segs: 8, rTop: o.r }));
       });
     };

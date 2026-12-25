@@ -1,5 +1,5 @@
 import { P, bays, pine, spread, tint, type Builder, type BuildingDef, type CurvedRoofOpts } from '@ah/kit';
-import { block, ground, person, screens } from './shared';
+import { barred, block, ground, person, screens } from './shared';
 
 /*
  * The lord's school (stands alone, 56 × 46 m, the street at +Z). Inside a plastered wall: the gate; the
@@ -42,8 +42,12 @@ export const domainSchool: BuildingDef = {
 
     // ---- the boundary: tiled plaster walls, with boards on the street side, and the gate
     const GX = HX, GZ = 20.8;
-    b.plasterWall(27.4 + GX - 3.1, 1.9, { at: [(-27.4 + GX - 3.1) / 2, 0, GZ], boards: P.yakisugi, boardsTo: 0.45 });
-    b.plasterWall(27.4 - GX - 3.1, 1.9, { at: [(27.4 + GX + 3.1) / 2, 0, GZ], boards: P.yakisugi, boardsTo: 0.45 });
+    b.plasterWall(27.4 + GX - 3.1, 1.9, { at: [(-27.4 + GX - 3.1) / 2, 0, GZ] });
+    b.plasterWall(27.4 - GX - 3.1, 1.9, { at: [(27.4 + GX + 3.1) / 2, 0, GZ] });
+    b.sym((s) => { // charred boards on the street face
+      const len = 27.4 - s * GX - 3.1;
+      b.box(len, 0.75, 0.56, P.yakisugi, { at: [s * (27.4 - len / 2), 0.35, GZ] });
+    });
     b.plasterWall(54.8, 1.9, { at: [0, 0, -22.2] });
     b.sym((s) => b.plasterWall(43, 1.9, { at: [s * 27.2, 0, -0.7], facing: '+x' }));
     gate(b, GX, GZ, timber);
@@ -61,7 +65,7 @@ export const domainSchool: BuildingDef = {
       for (const x of xs) screens(b, 2.45, 1.82, timber, [x, 0.52, 2.56], '+z', { cols: 6, rows: 4 });
       for (const x of [xs[1], xs[4], xs[6]]) screens(b, 1.5, 0.8, timber, [x, 1.45, -2.56], '-z', { cols: 4, rows: 2 });
       b.veranda(22, 5.2, 1.0, timber, { only: ['+z'], h: 0.46, spacing: 2.75, steps: [{ side: '+z', at: -5, w: 1.3, kind: 'stone' }, { side: '+z', at: 5, w: 1.3, kind: 'stone' }] });
-      b.curvedRoof(22, 5.2, 1.7, tile, { at: [0, 3.0, 0], form: 'xuanshan', overhang: 1.25, drop: 0.35, verge: 0.5, ridgeH: 0.3, ridgeW: 0.24, soffit: P.sugiBoard, barge: timber, gegyo: false, wall: plaster, segs: 3, ...quiet });
+      b.curvedRoof(22, 5.2, 1.7, tile, { at: [0, 3.0, 0], form: 'xuanshan', overhang: 1.25, drop: 0.35, verge: 0.5, ridgeH: 0.3, ridgeW: 0.24, barge: timber, gegyo: false, wall: plaster, segs: 2, ...quiet });
     });
 
     // ---- the hall for Confucius: three metres square on a dressed platform, painted doors
@@ -72,8 +76,8 @@ export const domainSchool: BuildingDef = {
       for (const x of [-w / 2, -0.75, 0.75, w / 2]) for (const z of [-d / 2, d / 2]) b.cyl(0.12, 2.9, P.shuNuri, { at: [x, y, z], segs: 6, jitter: false });
       b.box(w + 0.3, 0.24, d + 0.3, P.shuNuri, { at: [0, y + 2.55, 0] });
       b.lattice(1.35, 2.2, P.lacquerRed, { at: [0, y + 0.08, d / 2], facing: '+z', pattern: 'grid', lower: 0.4, backing: P.windowDark });
-      b.sym((s) => b.lattice(0.95, 1.3, P.glazeGreen, { at: [s * 1.42, y + 0.95, d / 2], facing: '+z', pattern: 'bars', cells: [5, 1], backing: P.windowDark }));
-      b.curvedRoof(w, d, 1.9, tile, { at: [0, y + 2.8, 0], form: 'xieshan', overhang: 1.2, drop: 0.35, gableAt: 0.3, verge: 0.5, ridgeForm: 'noshi', ridgeH: 0.34, soffit: timber, barge: timber, wall: plaster, segs: 3, ...quiet });
+      b.sym((s) => barred(b, 0.95, 1.3, P.glazeGreen, [s * 1.42, y + 0.95, d / 2], '+z', { bars: 5 }));
+      b.curvedRoof(w, d, 1.9, tile, { at: [0, y + 2.8, 0], form: 'xieshan', overhang: 1.2, drop: 0.35, gableAt: 0.3, verge: 0.5, ridgeH: 0.34, barge: timber, gegyo: false, wall: plaster, segs: 3, ...quiet });
     });
 
     // ---- the fencing and spear hall: boarded walls, high barred windows, a wide door to the court
@@ -88,13 +92,13 @@ export const domainSchool: BuildingDef = {
       for (let i = 0; i < 6; i++) b.sym((s) => {
         const z = -d / 2 + 1.25 + i * 2.5;
         if (s < 0 && (i === 2 || i === 3)) return;
-        b.lattice(2.1, 0.8, timber, { at: [s * (w / 2 - 0.05), 2.5, z], facing: s > 0 ? '+x' : '-x', pattern: 'bars', cells: [9, 1], backing: P.windowDark });
+        barred(b, 2.1, 0.8, timber, [s * (w / 2 - 0.05), 2.5, z], s > 0 ? '+x' : '-x', { bars: 9 });
       });
       b.box(0.08, 2.1, 4.6, P.black, { at: [-w / 2 - 0.02, 0.6, 0], jitter: false });
       b.sym((s) => b.box(0.1, 2.05, 1.15, boards, { at: [-w / 2 - 0.09, 0.62, s * 1.75] }));
       b.box(1.0, 0.3, 2.4, P.ishigaki, { at: [-w / 2 - 0.6, 0, 0] });
-      for (const f of [1, -1]) b.lattice(2.4, 0.8, timber, { at: [0, 2.5, f * (d / 2 - 0.05)], facing: f > 0 ? '+z' : '-z', pattern: 'bars', cells: [9, 1], backing: P.windowDark });
-      b.curvedRoof(w, d, 3.0, tile, { at: [0, h, 0], form: 'xieshan', ridge: 'z', overhang: 1.1, drop: 0.32, gableAt: 0.25, verge: 0.6, ridgeForm: 'noshi', ridgeH: 0.36, soffit: P.sugiBoard, barge: timber, gableGrid: timber, wall: plaster, segs: 3, ...quiet });
+      for (const f of [1, -1]) barred(b, 2.4, 0.8, timber, [0, 2.5, f * (d / 2 - 0.05)], f > 0 ? '+z' : '-z', { bars: 9 });
+      b.curvedRoof(w, d, 3.0, tile, { at: [0, h, 0], form: 'xieshan', ridge: 'z', overhang: 1.1, drop: 0.32, gableAt: 0.25, verge: 0.6, ridgeH: 0.36, barge: timber, gegyo: false, wall: plaster, segs: 3, ...quiet });
       // a rack of practice spears and swords by the door
       b.box(0.08, 0.08, 1.8, timber, { at: [-w / 2 - 0.3, 1.2, 4.6], jitter: false });
       for (let i = 0; i < 6; i++) b.beam([-w / 2 - 0.55, 0, 3.9 + i * 0.28], [-w / 2 - 0.15, i % 2 ? 2.7 : 1.5, 3.9 + i * 0.28], 0.045, 0.045, P.oak, { jitter: false });
@@ -131,8 +135,8 @@ export const domainSchool: BuildingDef = {
     b.box(6.5, 2.7, 4.4, plaster, { at: [13.4, 0, -14.6] });
     b.box(6.56, 1.1, 4.46, P.sugiBoard, { at: [13.4, 0, -14.6] });
     b.panel(1.7, 1.95, P.oakDark, { at: [12.2, 0, -12.4], facing: '+z' });
-    b.lattice(1.8, 0.8, timber, { at: [14.8, 1.3, -12.37], facing: '+z', pattern: 'bars', backing: P.windowDark });
-    b.lattice(1.8, 0.8, timber, { at: [13.4, 1.3, -16.83], facing: '-z', pattern: 'bars', backing: P.windowDark });
+    barred(b, 1.8, 0.8, timber, [14.8, 1.3, -12.37], '+z');
+    barred(b, 1.8, 0.8, timber, [13.4, 1.3, -16.83], '-z');
     b.curvedRoof(6.5, 4.4, 1.5, tile, { at: [13.4, 2.7, -14.6], form: 'xuanshan', overhang: 0.7, verge: 0.4, segs: 2, ridgeH: 0.28, ridgeW: 0.22, wall: plaster, ...quiet });
     b.box(1.2, 0.75, 1.2, P.ishigaki, { at: [9.6, 0, -18.6] });
     b.box(0.9, 0.02, 0.9, P.black, { at: [9.6, 0.75, -18.6], jitter: false });
@@ -171,7 +175,7 @@ function gate(b: Builder, x: number, z: number, timber: number): void {
     });
     b.box(4.6, 0.34, 0.34, timber, { at: [0, 2.75, 0.3] });
     b.box(4.4, 0.26, 0.24, timber, { at: [0, 3.1, -1.3] });
-    b.curvedRoof(4.4, 2.6, 1.45, tile, { at: [0, 3.3, -0.4], form: 'xuanshan', overhang: 0.8, verge: 0.55, ribs: 0.42, ribColor: P.ibushiTileOld, ridgeForm: 'noshi', ridgeH: 0.36, soffit: timber, barge: timber, wall: timber, segs: 2, ...quiet });
+    b.curvedRoof(4.4, 2.6, 1.45, tile, { at: [0, 3.3, -0.4], form: 'xuanshan', overhang: 0.8, verge: 0.55, ridgeH: 0.36, soffit: timber, barge: timber, wall: timber, segs: 2, ...quiet });
   });
 }
 
@@ -215,15 +219,16 @@ function lectureHall(b: Builder, timber: number, plaster: number): void {
     b.box(1.0, 0.1, 1.0, P.norenBrown, { at: [s0 + 1.4, fl + 0.29, -0.4], jitter: false });
     b.box(0.45, 0.4, 1.0, P.lacquerBlack, { at: [-X + 5.0, fl + 0.04, -0.4], jitter: false });
     for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) {
+      if (j < 5 && !b.cutaway) continue; // only the rows near the open screens can be seen from outside
       const x = -X + 7.1 + i * 1.75, z = -Z + 1.6 + j * 1.3;
       b.box(0.32, 0.3, 0.5, P.cedar, { at: [x, fl + 0.04, z], jitter: false });
     }
     if (b.cutaway) {
       person(b, -X + 4.4, -0.4, 1.05, P.norenBrown, fl + 0.04);
-      for (const [i, j] of [[0, 1], [0, 4], [1, 2], [1, 5], [2, 0], [2, 3], [3, 5], [3, 1], [4, 4], [4, 2], [5, 3], [5, 6]]) person(b, -X + 7.65 + i * 1.75, -Z + 1.6 + j * 1.3, 0.85, (i + j) % 2 ? P.norenIndigo : P.cladGrey, fl + 0.04);
+      for (const [i, j] of [[0, 1], [0, 4], [1, 2], [1, 5], [2, 3], [3, 5], [4, 2], [5, 4]]) person(b, -X + 7.65 + i * 1.75, -Z + 1.6 + j * 1.3, 0.85, (i + j) % 2 ? P.norenIndigo : P.cladGrey, fl + 0.04);
     }
 
-    const roof: CurvedRoofOpts = { form: 'xieshan', overhang: 1.75, drop: 0.55, gableAt: 0.26, verge: 0.85, ridgeForm: 'noshi', ridgeH: 0.55, soffit: timber, rafters: 1.0, barge: timber, gableGrid: timber, wall: plaster, ...quiet };
+    const roof: CurvedRoofOpts = { form: 'xieshan', overhang: 1.75, drop: 0.55, gableAt: 0.26, verge: 0.85, segs: 3, ridgeH: 0.55, ridgeW: 0.36, soffit: timber, barge: timber, gableGrid: timber, wall: plaster, ...quiet };
     if (!b.cutaway) b.curvedRoof(W, D, 4.4, tile, { at: [0, plate, 0], ...roof });
 
     // the formal entrance: a gabled porch on the right end of the front

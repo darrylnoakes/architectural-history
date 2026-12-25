@@ -1,21 +1,22 @@
 import { P, stoneLantern, tint, type Builder, type BuildingDef, type Vec3 } from '@ah/kit';
-import { basket, bales, boardRoof, boardPent, cloth, coil, drawers, fish, jar, lantern, matRolls, person, shopMark, strokes, MARKS, type Mark } from './shared';
+import { basket, bales, boardRoof, cloth, coil, drawers, fish, jar, lantern, matRolls, person, shopMark, strokes, MARKS, type Mark } from './shared';
 
 const KEN = 1.97;
 const LANE = 3.3; // half the width of the market street
 const DEEP = 6.6; // depth of a shop
-const EAVE = 2.75;
+
 
 /** A board-roofed shop `bays` ken wide; its open front is local +Z, the origin the middle of that front. */
 function shop(b: Builder, at: Vec3, rotY: number, bays: number, goods: number, o: { wall: number; cloth: number; mark: Mark; seed: number }): void {
   const w = bays * KEN;
+  const EAVE = 2.62 + (o.seed % 3) * 0.13; // neighbours never matched exactly
   const wood = P.hinokiAged;
   b.group({ at, rotY }, () => {
     const room = 2.7; // depth of the open shop room
     // the closed back part, the side walls of the shop room, the frame
     b.box(w - 0.1, EAVE, DEEP - room, o.wall, { at: [0, 0, -room - (DEEP - room) / 2] });
     for (const s of [-1, 1]) b.box(0.1, EAVE, room, o.wall, { at: [s * (w / 2 - 0.05), 0, -room / 2] });
-    b.box(w - 0.1, 0.9, DEEP - room + 0.06, P.sugiBoard, { at: [0, 0, -room - (DEEP - room) / 2] });
+    b.box(w - 0.02, 0.9, DEEP - room + 0.08, P.sugiBoard, { at: [0, 0, -room - (DEEP - room) / 2] });
     for (let i = 0; i <= bays; i++) {
       const x = -w / 2 + 0.07 + ((w - 0.14) * i) / bays;
       b.box(0.14, EAVE, 0.14, wood, { at: [x, 0, -0.07] });
@@ -85,6 +86,7 @@ export const freeMarket: BuildingDef = {
     const cloths = [P.norenIndigo, P.norenBrown, P.bengara, P.doorGreen];
     const shift = Math.floor(b.rand() * 5);
     // ---- the street, bare and drained by a gutter each side
+    b.box(25.4, 0.03, 24.6, tint(P.earth, -0.01), { at: [0, 0, 0], jitter: false });
     b.box(LANE * 2, 0.04, 25.6, tint(P.earth, 0.07), { at: [0, 0, 0], jitter: false });
     for (const s of [-1, 1]) b.box(0.3, 0.05, 25.6, P.soil, { at: [s * (LANE - 0.35), 0.01, 0], jitter: false });
 
@@ -128,7 +130,7 @@ export const freeMarket: BuildingDef = {
       b.beam([x, 1.95, z - 0.8], [x, 1.7, z + 0.8], 1.4, 0.07, P.kokera);
     }
     for (const z of [3.5, -6.5]) for (let r = 0; r < 3; r++) b.box(0.5, 0.28, 1.6, tint(P.bark, r * 0.03), { at: [-12.2, r * 0.28, z] });
-    b.tree(5.5, { at: [11.0, 0, -11.0], color: P.leaf });
+    b.tree(4.6, { at: [10.6, 0, -10.6], color: P.leaf });
 
     // ---- the gate at the end of the street: two posts, a tie, a small board roof, both leaves open
     const gz = 11.7;
@@ -165,14 +167,13 @@ export const freeMarket: BuildingDef = {
     b.box(1.3, 0.12, 0.05, P.thatch, { at: [0, 1.75, -8.4] });
     for (const x of [-0.4, 0, 0.4]) b.box(0.1, 0.3, 0.02, P.white, { at: [x, 1.45, -8.4], jitter: false });
     stoneLantern(b, 'kasuga', [1.6, 0, -8.6], { h: 1.5, lit: true });
-    b.tree(8.5, { at: [-1.9, 0, -11.6], color: P.leafDark });
+    b.tree(7, { at: [-4.4, 0, -10.2], color: P.leafDark });
 
     // ---- people in the street
     person(b, [-1.6, 0.04, 7.4], P.norenIndigo, { hat: true, load: P.reed, rotY: -1.5 });
     person(b, [-1.8, 0.04, 1.2], P.bengara, { rotY: -1.6 });
     person(b, [1.4, 0.04, 2.2], P.oakSilver, { rotY: 1.5 });
     person(b, [0.6, 0.04, -4.8], P.greyTileLight, { hat: true });
-    void boardPent;
 
     b.collider(DEEP, 19.8, { at: [-LANE - 0.35 - DEEP / 2, 0, 1.2] });
     b.collider(DEEP, 6, { at: [LANE + 0.35 + DEEP / 2, 0, 6.6] });

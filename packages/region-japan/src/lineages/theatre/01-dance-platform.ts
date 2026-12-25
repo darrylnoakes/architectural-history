@@ -129,10 +129,10 @@ export const dancePlatform: BuildingDef = {
     fireBasket(b, [3.9, 0, 1.2]);
 
     // ---- the grove: old cedars behind and at the sides, and a brushwood fence at the back
-    for (const [x, z, h] of [[-11.5, -11.5, 13], [2.0, -12.2, 14], [8.6, -11.0, 12], [12.4, -6.6, 11], [-12.6, -3.0, 12], [-12.2, 6.8, 10]] as const) b.tree(h, { kind: 'conifer', at: [x, 0, z], color: tint(P.leafDark, -0.04) });
-    b.tree(6, { at: [12.0, 0, 9.0], color: P.leaf });
-    b.box(25, 1.1, 0.16, tint(P.wattle, -0.1), { at: [0, 0, -14.2] });
-    for (let i = 0; i <= 8; i++) b.cyl(0.06, 1.35, P.bark, { at: [-12.5 + i * 3.125, 0, -14.1], segs: 4 });
+    for (const [x, z, h] of [[-12.0, -11.6, 12], [2.6, -12.2, 12.5], [8.8, -11.4, 10.5], [12.6, -7.2, 9], [-12.4, -3.6, 10.5]] as const) b.tree(h, { kind: 'conifer', at: [x, 0, z], color: tint(P.leafDark, -0.04) });
+    b.tree(4.6, { at: [-12.0, 0, 7.6], color: P.leaf });
+    b.box(26, 1.1, 0.16, tint(P.wattle, -0.1), { at: [0, 0, -14.2] });
+    for (let i = 0; i <= 8; i++) b.cyl(0.06, 1.35, P.bark, { at: [-13 + i * 3.25, 0, -14.1], segs: 4 });
 
     b.collider(S * 2, S * 2, { at: [0, 0, PZ] });
     b.collider(4.6, 3.0, { at: [-4.6, 0, -10.6] });

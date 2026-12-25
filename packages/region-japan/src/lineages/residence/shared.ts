@@ -251,8 +251,8 @@ export function bamboo(b: Builder, x0: number, x1: number, z0: number, z1: numbe
       const a = p[k], c = p[(k + 1) % 3];
       canes.quad([x + a[0], 0, z + a[1]], [x + c[0], 0, z + c[1]], [x + l + c[0], hh, z + m + c[1]], [x + l + a[0], hh, z + m + a[1]]);
     }
-    if (i % 2 === 0) {
-      b.blob(0.75 + R() * 0.35, tint(mix(P.leaf, P.bamboo, 0.45), (R() - 0.5) * 0.12), { at: [x + l * 0.8, hh * (0.72 + R() * 0.28), z + m * 0.8], stretch: [1, 1.7, 1], rotY: R() * 6.28, detail: 0 });
+    if (i % 4 !== 3) {
+      b.blob(0.95 + R() * 0.45, tint(mix(P.leaf, P.bamboo, 0.45), (R() - 0.5) * 0.12), { at: [x + l * 0.8, hh * (0.55 + R() * 0.45), z + m * 0.8], stretch: [1.1, 1.35, 1.1], rotY: R() * 6.28, detail: 0 });
     }
   }
   canes.add(b, P.bamboo);
@@ -541,12 +541,13 @@ export function room(b: Builder, s: RoomSpec): void {
           for (let k = 1; k < 3; k++) wood.rect(f, a + ((c - a) * k) / 3 - 0.025, a + ((c - a) * k) / 3 + 0.025, floor, waist, 0.045);
         }
         if (waist < top) plaster.rect(f, a, c, waist, top, 0);
-        wood.box(f, a, c, waist - 0.05, waist + 0.05, -0.02, 0.05);
+        wood.rect(f, a, c, waist - 0.05, waist + 0.05, 0.05);
         continue;
       }
       // everything else has a lintel with plaster over it
       if (lintel < top - 0.05) plaster.rect(f, a, c, lintel, top, 0);
-      wood.box(f, a, c, lintel - 0.02, lintel + 0.1, -0.03, 0.06, true);
+      wood.rect(f, a, c, lintel - 0.02, lintel + 0.1, 0.07);
+      wood.quad(f(a, lintel - 0.02, 0), f(c, lintel - 0.02, 0), f(c, lintel - 0.02, 0.07), f(a, lintel - 0.02, 0.07));
       if (fill === 'dark') dark.rect(f, a, c, 0.04, lintel, -0.12);
       if (fill === 'shoji' || fill === 'glass') {
         const low = fill === 'shoji' ? 0.3 : 0.55;
@@ -575,8 +576,8 @@ export function room(b: Builder, s: RoomSpec): void {
         const tilt = (k: number): [number, number] => [y1 + 0.16 * k, 0.06 + L * k];
         const [ya, wa] = tilt(0), [yb, wb] = tilt(1);
         board.quad(f(a, ya, wa), f(c, ya, wa), f(c, yb, wb), f(a, yb, wb));
-        for (let k = 0; k <= 5; k++) {
-          const u = a + ((c - a - 0.05) * k) / 5;
+        for (let k = 0; k <= 4; k++) {
+          const u = a + ((c - a - 0.05) * k) / 4;
           wood.rect(f, u, u + 0.05, floor, floor + hh, 0.045);
           wood.quad(f(u, ya - 0.03, wa), f(u + 0.05, ya - 0.03, wa), f(u + 0.05, yb - 0.03, wb), f(u, yb - 0.03, wb));
         }
@@ -669,4 +670,34 @@ export function bridge(b: Builder, p: Pt, q: Pt, o: { w: number; rise?: number; 
     R.add(b, o.rail ?? o.color);
   });
   b.deck(o.w, len, y0 + rise, { at, rotY, ...(rise ? { yEnds: y0 } : {}) });
+}
+
+/** Tatami laid on a floor: pale green mats with dark cloth edges, two mats' length to a course. */
+export function mats(b: Builder, x0: number, x1: number, z0: number, z1: number, y: number): void {
+  const M = new Bag(), E = new Bag();
+  const nz = Math.max(1, Math.round((z1 - z0) / 0.97)), nx = Math.max(1, Math.round((x1 - x0) / 1.94));
+  M.quad([x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0]);
+  const line = (a: number, c: number, p: number, q: number) => E.quad([a, y + 0.012, p], [a, y + 0.012, q], [c, y + 0.012, q], [c, y + 0.012, p]);
+  for (let j = 0; j <= nz; j++) line(x0, x1, z0 + ((z1 - z0) * j) / nz - 0.03, z0 + ((z1 - z0) * j) / nz + 0.03);
+  for (let j = 0; j < nz; j++) for (let i = 1; i < nx + (j % 2); i++) {
+    const x = x0 + ((x1 - x0) * (i - (j % 2) * 0.5)) / nx;
+    line(x - 0.03, x + 0.03, z0 + ((z1 - z0) * j) / nz, z0 + ((z1 - z0) * (j + 1)) / nz);
+  }
+  M.add(b, P.tatami, { jitter: false });
+  E.add(b, mix(P.norenIndigo, P.black, 0.4), { jitter: false });
+}
+
+/** Stepping stones along a line. */
+export function steppingStones(b: Builder, pts: Pt[], every = 0.75, seed = 3, y = 0.0): void {
+  const R = rng(seed);
+  let left = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [p, q] = [pts[i], pts[i + 1]];
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    for (; left < len; left += every) {
+      const t = left / len, r = 0.24 + R() * 0.1;
+      b.cyl(r, 0.09, tint(P.ishigaki, (R() - 0.5) * 0.08), { at: [p[0] + (q[0] - p[0]) * t + (R() - 0.5) * 0.25, y, p[1] + (q[1] - p[1]) * t + (R() - 0.5) * 0.25], segs: 6, rTop: r * 0.9, rotY: R() * 6 });
+    }
+    left -= len;
+  }
 }

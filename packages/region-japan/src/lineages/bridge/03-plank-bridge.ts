@@ -9,7 +9,7 @@ export const plankBridge: BuildingDef = {
   summary:
     'When the state stopped keeping up its roads, bridges fell to whoever needed them: estates, temples collecting alms, villages. ' +
     'What they could afford was a walkway three planks wide on pairs of posts driven into the bed, without a rail, laid again after each flood. Horses, and anyone with a heavy load, went over beside it in a flat boat hauled along a rope. ' +
-    'Picture scrolls of the twelfth to fourteenth centuries show many bridges of this sort, and the summary here rests on them. ' +
+    'Picture scrolls of the twelfth to fourteenth centuries show bridges of this sort, and the model follows them. ' +
     'The great bridge at Seta was a partial exception: it mattered too much to every army that marched on Kyoto, and was broken and rebuilt again and again.',
   materials: ['driven log posts', 'split planks', 'straw and bast rope', 'boat planks'],
   modelledOn: 'Generic, after plank bridges in medieval picture scrolls',
@@ -60,7 +60,7 @@ export const plankBridge: BuildingDef = {
     b.sym((s) => {
       b.box(1.4, 0.05, 8.6, mud, { at: [xb * 0.55, 0, s * 15.4], rotY: s * 0.12, jitter: false });
       b.box(1.8, 0.04, 6.4, mud, { at: [3.0, 0, s * 13.9], rotY: -s * 0.55, jitter: false });
-      const ramp: ZY[] = [[s * 11.4, 0.03], [s * 9.4, -0.12], [s * 8.0, -0.5], [s * 6.0, WATER - 0.1], [s * 6.0, FOOT], [s * 9.4, FOOT], [s * 11.4, -0.5]];
+      const ramp: ZY[] = [[s * 11.4, 0.03], [s * 9.3, 0.05], [s * 8.1, -0.08], [s * 6.0, WATER - 0.1], [s * 6.0, FOOT], [s * 9.4, FOOT], [s * 11.4, -0.5]];
       side(b, s > 0 ? ramp : ramp.reverse(), 3.2, mix(P.gravel, mud, 0.45), 4.7);
       // the posts of the rope, stayed with a stake
       b.cyl(0.14, 2.0, log, { at: [6.0, -0.3, s * 11.0], segs: 6 });
@@ -88,7 +88,7 @@ export const plankBridge: BuildingDef = {
       b.sym((k) => { for (const z of [-0.95, 0.95]) b.cyl(0.08, 1.9, log, { at: [k * 1.25, 0, z], segs: 5 }); });
       b.box(2.4, 1.6, 0.06, mix(P.reed, P.sugiBoard, 0.4), { at: [0, 0.1, -0.95] });
       b.box(2.2, 0.35, 0.7, timber, { at: [0, 0, -0.5] });
-      b.thatchRoof(2.5, 1.9, 1.25, P.kayaThatchOld, { at: [0, 1.85, 0], thick: 0.28, form: 'kirizuma', ridge: 'bamboo', overhang: 0.4 });
+      b.thatchRoof(2.5, 1.9, 1.1, mix(P.kayaThatchOld, P.kayaThatch, 0.4), { at: [0, 1.85, 0], thick: 0.28, form: 'kirizuma', ridge: 'none', overhang: 0.4 });
     });
 
     for (const [x, z] of [[-6.8, 8.8], [-4.6, 9.0], [1.4, 9.1], [-6.6, -8.9], [1.2, -9.0], [7.4, -8.8]]) reeds(b, x, z);

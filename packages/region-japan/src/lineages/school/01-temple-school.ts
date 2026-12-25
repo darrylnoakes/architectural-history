@@ -1,5 +1,5 @@
 import { P, spread, tint, type BuildingDef } from '@ah/kit';
-import { PLUM, block, blossomTree, ground, hedge, person, railFence, screens } from './shared';
+import { PLUM, barred, block, blossomTree, ground, hedge, person, railFence, screens } from './shared';
 
 /*
  * A writing school in the house of a priest or a masterless samurai: a thatched house of two parts, the
@@ -30,7 +30,7 @@ export const templeSchool: BuildingDef = {
     { label: 'Low desks (tenjin-zukue)', note: 'About thirty small desks, each with its ink box. The children sat on their heels, each working from a copy book chosen for the trade of the family.', at: [-3.6, 1.0, -2.0] },
     { label: 'Practice papers drying', note: 'Paper was dear, so a sheet was written over until it was black, hung out to dry and used again.', at: [-9.3, 1.75, 6.0] },
     { label: 'Sandals on the step', note: 'Everyone left straw sandals or clogs on the stone before stepping up to the matted floor.', at: [-4.05, 0.4, 3.0] },
-    { label: 'Thatched roof', note: 'Reed from the lake shore, steep and thick. Tile was spreading on town houses in these years but was unusual on a small house at the edge.', at: [-1.3, 5.6, 0.2] },
+    { label: 'Thatched roof', note: 'Reed from the lake shore, steep and thick. Tile was spreading on town houses in these years but was unusual on a small house at the edge.', at: [2.6, 2.95, 1.75] },
     { label: 'Plum tree', note: 'The flower of Sugawara no Michizane, worshipped as Tenjin, the god of learning, whose picture many schoolrooms hung up.', at: [5.2, 3.0, 7.2] },
   ],
   build(b) {
@@ -85,13 +85,13 @@ export const templeSchool: BuildingDef = {
     // side and back windows of paper and bars
     for (const z of [-4.9, -0.4]) screens(b, 1.3, 0.95, timber, [X0, 1.15, z - 0.3], '-x', { cols: 3, rows: 3 });
     screens(b, 1.6, 0.95, timber, [-4.05, 1.15, Z0], '-z', { cols: 3, rows: 3 });
-    b.lattice(1.5, 0.9, timber, { at: [2.9, 1.2, Z0], facing: '-z', pattern: 'bars', backing: P.windowDark });
-    b.lattice(1.5, 0.9, timber, { at: [X2, 1.2, -3], facing: '+x', pattern: 'bars', backing: P.windowDark });
+    barred(b, 1.5, 0.9, timber, [2.9, 1.2, Z0], '-z');
+    barred(b, 1.5, 0.9, timber, [X2, 1.2, -3], '+x');
 
     // ---- the house side: the door to the earth-floored kitchen, a barred window, a back door
     b.box(1.9, 2.05, 0.05, P.black, { at: [0.15, 0.08, Z1 - 0.12], jitter: false });
     b.box(1.0, 2.0, 0.06, P.sugiBoard, { at: [-0.25, 0.1, Z1 - 0.04] });
-    b.lattice(1.9, 1.0, timber, { at: [2.9, 1.05, Z1], facing: '+z', pattern: 'bars', backing: P.shojiPaper });
+    barred(b, 1.9, 1.0, timber, [2.9, 1.05, Z1], '+z', { pane: P.shojiPaper });
     b.panel(0.95, 1.85, P.oakDark, { at: [0.4, 0.1, Z0], facing: '-z' });
     // inside it: a boarded living floor and the clay stove
     block(b, 1.5, X2 - t, Z0 + t, -1.6, 0.08, FL, timber);

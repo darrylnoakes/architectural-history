@@ -71,10 +71,10 @@ export const sacredRock: BuildingDef = {
 
     // ---- the bank with the bells: an earth slope cut open, one bell laid in it, two waiting
     const [x0, , z0] = BANK;
-    const earth = P.earth, turf = mix(P.moss, P.grass, 0.5);
-    b.blob(3.4, turf, { at: [x0 - 3.3, 0, z0 - 1.6], stretch: [1, 0.5, 0.95], detail: 1, rotY: 0.3 });
-    b.blob(3.6, turf, { at: [x0 + 3.5, 0, z0 - 1.8], stretch: [1, 0.55, 0.95], detail: 1, rotY: 1.1 });
-    b.blob(3.8, turf, { at: [x0, 0, z0 - 3.7], stretch: [1.2, 0.52, 0.75], detail: 1, rotY: 2.1 });
+    const earth = P.earth, turf = mix(P.leaf, P.grass, 0.4);
+    b.blob(3.4, turf, { at: [x0 - 3.3, 0, z0 - 1.6], stretch: [1.1, 0.4, 0.95], detail: 1, rotY: 0.3 });
+    b.blob(3.6, turf, { at: [x0 + 3.5, 0, z0 - 1.8], stretch: [1.05, 0.43, 0.95], detail: 1, rotY: 1.1 });
+    b.blob(3.8, turf, { at: [x0, 0, z0 - 3.7], stretch: [1.4, 0.42, 0.75], detail: 1, rotY: 2.1 });
     b.box(3.4, 0.35, 3.4, earth, { at: [x0, 0, z0 - 0.2] });
     b.box(2.5, 0.04, 2.0, P.soil, { at: [x0, 0.35, z0 + 0.1] });
     b.blob(1.0, P.soil, { at: [x0 + 2.4, 0, z0 + 2.4], stretch: [1.2, 0.6, 0.9], detail: 1 });

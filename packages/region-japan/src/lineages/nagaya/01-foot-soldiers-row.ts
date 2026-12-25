@@ -1,4 +1,4 @@
-import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
 import { hedge, patch, slope, vegetables, wallRects, windows, boxes } from './shared';
 
 /*
@@ -15,6 +15,7 @@ const FRONT = 8.3; // face of the earth-floored strip, on the lane
 const EAVE = 2.9;
 const TILED = 1800;
 const SHEET = 1965;
+const SHEETING = mix(P.totanRust, P.sidingGrey, 0.4);
 
 function house(b: Builder, post: boolean): void {
   const cx = X0 + W / 2;
@@ -91,8 +92,8 @@ function house(b: Builder, post: boolean): void {
     // corrugated sheet nailed over the weather gable, an aluminium window, a television aerial
     const top = EAVE + 1.45;
     const F: number[][] = [[X0 + 0.02, EAVE - 0.25, Z1 + 0.09], [X1 - 0.02, EAVE - 0.25, Z1 + 0.09]];
-    b.extrude([[F[0][0], F[0][1]], [F[1][0], F[1][1]], [X1 - 0.3, EAVE + 0.1], [cx, top], [X0 + 0.3, EAVE + 0.1]], 0.05, P.totanRust, { at: [0, 0, Z1 + 0.1], jitter: false });
-    wallRects(b, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [X0 + 0.65 + i * 0.64, EAVE - 0.24, 0.05, 0.3 + (4 - Math.abs(i - 4)) * 0.31]), tint(P.totanRust, -0.07), [0, 0, Z1 + 0.13], '+z', 0.01);
+    b.extrude([[F[0][0], F[0][1]], [F[1][0], F[1][1]], [X1 - 0.3, EAVE + 0.1], [cx, top], [X0 + 0.3, EAVE + 0.1]], 0.05, SHEETING, { at: [0, 0, Z1 + 0.1], jitter: false });
+    wallRects(b, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [X0 + 0.65 + i * 0.64, EAVE - 0.24, 0.05, 0.3 + (4 - Math.abs(i - 4)) * 0.31]), tint(SHEETING, -0.07), [0, 0, Z1 + 0.13], '+z', 0.01);
     windows(b, [0, 0, FRONT + 0.06], '+z', [[cx + 1.3, 1.2, 1.4, 0.8]], { frame: P.aluminium, glass: P.windowDark, bars: [2, 1] });
     b.cyl(0.025, 2.2, P.steel, { at: [cx, EAVE + 1.8, 0.4], segs: 4, jitter: false });
     boxes(b, [0, 0.3, 0.6].map((k) => [cx, EAVE + 3.3 + k, 0.4, 1.1 - k * 0.7, 0.03, 0.03]), P.steel);

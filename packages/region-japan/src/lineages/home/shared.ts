@@ -376,7 +376,7 @@ export function well(b: Builder, at: Vec3, o: { hood?: boolean; pump?: boolean; 
       for (const e of [-1, 1]) b.box(0.09, 2.0, 0.09, P.sugiBoard, { at: [e * 0.6, 0, 0], jitter: false });
       b.box(1.45, 0.1, 0.1, P.sugiBoard, { at: [0, 2.0, 0], jitter: false });
       b.log(0.12, 0.08, P.oakDark, { at: [0, 1.72, 0], axis: 'z', segs: 6 });
-      b.box(0.02, 1.1, 0.02, P.rope ?? P.kayaThatch, { at: [0.11, 0.7, 0], jitter: false });
+      b.box(0.02, 1.1, 0.02, P.reed, { at: [0.11, 0.7, 0], jitter: false });
     }
   });
 }
@@ -429,7 +429,7 @@ export function fence(b: Builder, p0: [number, number], p1: [number, number], h:
     const c = kind === 'bamboo' ? P.bamboo : P.bark;
     A[0].put(b, tint(c, kind === 'bamboo' ? -0.04 : 0.08));
     A[1].put(b, tint(c, kind === 'bamboo' ? -0.12 : 0.02));
-    new Geo().box(-len / 2, len / 2, h * 0.3, h * 0.3 + 0.05, -0.05, 0.05).box(-len / 2, len / 2, h * 0.75, h * 0.75 + 0.05, -0.05, 0.05).put(b, tint(c, -0.16));
+    new Geo().box(-len / 2, len / 2, h * 0.3, h * 0.3 + 0.05, -0.05, 0.05).box(-len / 2, len / 2, h * 0.75, h * 0.75 + 0.05, -0.05, 0.05).put(b, tint(c, -0.08));
   });
 }
 

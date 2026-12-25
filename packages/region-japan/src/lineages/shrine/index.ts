@@ -2,6 +2,10 @@ import type { Lineage } from '@ah/kit';
 import { hieizanBurnt, renewedBy } from '../../ends';
 import { sacredRock } from './01-sacred-rock';
 import { raisedShrine } from './02-raised-shrine';
+import { nagareShrine } from './03-nagare-shrine';
+import { shrineTemple } from './04-shrine-temple';
+import { momoyamaShrine } from './05-momoyama-shrine';
+import { stateShrine } from './06-state-shrine';
 
 const lineage: Lineage = {
   id: 'shrine',
@@ -12,6 +16,11 @@ const lineage: Lineage = {
   stages: [
     { from: -100, def: sacredRock, end: renewedBy(720) },
     { from: 690, def: raisedShrine, end: renewedBy(1110) },
+    { from: 1080, def: nagareShrine, end: renewedBy(1330) },
+    { from: 1308, def: shrineTemple, end: hieizanBurnt },
+    { from: 1602, builtUntil: 1700, def: momoyamaShrine },
+    // the same building as momoyama-shrine
+    { from: 1915, def: stateShrine },
   ],
 };
 

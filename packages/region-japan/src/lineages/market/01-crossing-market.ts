@@ -64,16 +64,16 @@ export const crossingMarket: BuildingDef = {
   modelledOn: 'Texts of the eighth century that mention country markets, and the well-documented East and West Markets of the capital at Nara. No provincial market of this kind has been excavated here.',
   lookFor: [
     { label: 'Mat stalls', note: 'Four poles and a sloping reed mat, put up in the morning and carried away at night.', at: [-5.0, 2.2, 6.2] },
-    { label: 'Post with a sacred branch', note: 'A post dressed with an evergreen branch and strips of cloth marks the ground as the market’s; the god of the place was asked to witness fair dealing.', at: [0, 3.2, 2.0] },
+    { label: 'Post with a sacred branch', note: 'A post dressed with an evergreen branch and strips of cloth marks the ground as the market’s; the god of the place was asked to witness fair dealing.', at: [0, 3.2, 2.6] },
     { label: 'Grey jars (Sue ware)', note: 'Hard grey pottery, fired hot in tunnel kilns in the hills and used for storing water, seed and drink.', at: [4.4, 0.7, 5.4] },
     { label: 'Bales of rice', note: 'Rice in straw bales was food, tax and money at once: prices were reckoned in sheaves of rice or lengths of cloth.', at: [-9.0, 0.8, 5.6] },
-    { label: 'Officer’s hut', note: 'A small thatched shelter for the man the district office sent to keep the peace and check the measures.', at: [9.0, 3.2, -8.4] },
+    { label: 'Officer’s hut', note: 'A small thatched shelter for the man the district office sent to keep the peace and check the measures.', at: [8.6, 2.6, -7.0] },
   ],
   influences: ['grid-capital'],
   build(b) {
     const robes = [P.daub, P.oakSilver, P.norenIndigo, P.bengara, P.greyTileLight, P.cream];
     // ---- the trodden ground, irregular at the edges, and the track worn across it from the front
-    b.extrude([[-12.6, -9], [-10, -12.4], [2, -11.6], [9, -12.6], [12.7, -8], [12.2, 4], [12.8, 11], [8, 12.6], [-3, 12.2], [-11, 12.7], [-12.8, 7], [-11.9, -1]], 0.04, tint(P.earth, 0.04), { at: [0, 0.02, 0], rot: [Math.PI / 2, 0, 0], ...{ jitter: false } });
+    b.extrude([[-12.6, -9], [-10, -12.4], [2, -11.6], [9, -12.6], [12.7, -8], [12.2, 4], [12.8, 11], [8, 12.6], [-3, 12.2], [-11, 12.7], [-12.8, 7], [-11.9, -1]], 0.04, tint(P.earth, 0.04), { at: [0, 0.02, 0], rot: [Math.PI / 2, 0, 0], jitter: false });
     b.extrude([[-1.7, 12.6], [1.6, 12.6], [2.1, 4], [1.3, -4], [2.0, -12], [-1.2, -12], [-1.9, -4], [-1.2, 4]], 0.03, tint(P.earth, 0.1), { at: [0, 0.035, 0], rot: [Math.PI / 2, 0, 0], jitter: false });
 
     // ---- the stalls: two loose rows facing the road and a double row behind, never quite in line

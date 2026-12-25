@@ -106,7 +106,7 @@ export function approach(b: Builder, s: 1 | -1, f: Line, o: { w: number; z0: num
   if (!o.stones) return;
   const size = o.stones;
   const bags: number[][] = [[], [], [], []];
-  const lay = (pt: (u: number, y: number, out: number) => Vec3, u0: number, u1: number, y0: number, hi: (u: number) => number, seed: number) => {
+  const lay = (pt: (u: number, y: number, out: number) => Vec3, u0: number, u1: number, y0: number, hi: (u: number) => number, seed: number, lowest?: Line) => {
     const h = size * 0.62;
     for (let r = 0; r < 12; r++) {
       const ya = y0 + r * h;
@@ -116,7 +116,7 @@ export function approach(b: Builder, s: 1 | -1, f: Line, o: { w: number; z0: num
         const a = Math.max(u, u0) + 0.02;
         const e = Math.min(u + w, u1) - 0.02;
         u += w;
-        if (e - a < 0.1) continue;
+        if (e - a < 0.1 || (lowest && ya + h < lowest(a) - 0.3)) continue;
         const ta = Math.min(ya + h - 0.035, hi(a) - 0.02);
         const te = Math.min(ya + h - 0.035, hi(e) - 0.02);
         if (ta - ya < 0.06 && te - ya < 0.06) continue;
@@ -127,7 +127,7 @@ export function approach(b: Builder, s: 1 | -1, f: Line, o: { w: number; z0: num
   };
   const half = (y: number) => o.w / 2 + o.batter * Math.max(0, f(zf) - y);
   lay((u, y, p) => [u * (half(y) / half(FOOT)), y, s * (zf - p)], -half(FOOT), half(FOOT), FOOT + 0.02, () => f(zf), 1);
-  for (const k of [-1, 1]) lay((u, y, p) => [k * (X(u, y) + p), y, s * u], zf, z1, FOOT + 0.02, (u) => f(u), k + 3);
+  for (const k of [-1, 1]) lay((u, y, p) => [k * (X(u, y) + p), y, s * u], zf, z1, FOOT + 0.02, (u) => f(u), k + 3, natural);
   const shade = [tint(o.color, -0.05), o.color, tint(o.color, 0.045), mix(o.color, P.ishigakiMoss, 0.6)];
   bags.forEach((g, i) => soup(b, g, shade[i]));
 }
@@ -148,11 +148,11 @@ export function reeds(b: Builder, x: number, z: number, n = 6): void {
  * A giboshi on a post of radius r: a collar, a pinched neck, and an onion drawn to a point, about
  * 5 r tall. `plain` is the turned wooden stand-in, with no collar or neck ring.
  */
-export function giboshi(b: Builder, at: Vec3, r: number, color: number, plain = false): void {
+export function giboshi(b: Builder, at: Vec3, r: number, color: number, plain = false, segs = 8): void {
   const p: [number, number][] = plain
     ? [[1.05, 0], [0.8, 0.5], [1.25, 1.6], [1.15, 2.4], [0.4, 3.3], [0, 3.8]]
     : [[1.12, 0], [1.12, 1.7], [0.74, 1.78], [0.74, 2.05], [1.2, 2.55], [1.3, 3.15], [1.0, 3.8], [0.35, 4.35], [0, 4.95]];
-  b.lathe(p.map(([x, y]) => [x * r, y * r] as [number, number]), color, { at, segs: 8, jitter: false });
+  b.lathe(p.map(([x, y]) => [x * r, y * r] as [number, number]), color, { at, segs, jitter: false });
 }
 
 export interface RailOpts {

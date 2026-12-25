@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { P, tint, type Builder } from '@ah/kit';
+import { P, pine, tint, type Builder } from '@ah/kit';
 
 export type V3 = [number, number, number];
 export type Face = '+z' | '-z' | '+x' | '-x';
@@ -85,6 +85,15 @@ export class Soup {
     for (let j = 1; j < ny; j++) this.rect(o.frame, at, face, u, v + e + ((top - e) * j) / ny, w - e * 2, 0.05, 0.09);
   }
 
+  /** A cheap paper screen (shoji): one lit or dark pane, a boarded foot and a few bars. */
+  shoji(at: V3, face: Face, u: number, v: number, w: number, h: number, frame: number, out = 0.04, foot = 0.3): void {
+    this.rect(frame, at, face, u, v, w, h, out);
+    this.rect(P.shojiPaper, at, face, u, v + foot, w - 0.1, h - foot - 0.06, out + 0.02);
+    this.rect(frame, at, face, u, v + foot, 0.025, h - foot, out + 0.035);
+    const n = Math.max(2, Math.round((h - foot) / 0.42));
+    for (let i = 1; i < n; i++) this.rect(frame, at, face, u, v + foot + ((h - foot) * i) / n, w - 0.08, 0.025, out + 0.035);
+  }
+
   /** Add everything gathered to the model. */
   flush(o?: { jitter?: boolean }): void {
     for (const [c, a] of this.by) {
@@ -117,6 +126,11 @@ export function flagpole(b: Builder, at: V3, h: number, o?: { flag?: 'hinomaru' 
     }
   }
   s.flush();
+}
+
+/** The pine by the magistrate's gate, which the county office also kept. */
+export function gatePine(b: Builder): void {
+  pine(b, 6.4, [14.6, 0, 7.6], { seed: 6, rotY: 2.6, lean: 0.28 });
 }
 
 /** Where the magistrate's storehouse stands. The county office took over the site and kept it. */

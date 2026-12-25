@@ -1,7 +1,7 @@
 import { P, tint, type Builder, type BuildingDef, type Vec3 } from '@ah/kit';
 import { bales, basket, cloth, dog, fish, horse, jar, matRolls, person, well } from './shared';
 
-const W = 5.6; // one shed along its row
+const W = 5.0; // one shed along its row
 const D = 2.7;
 const FL = 0.42;
 
@@ -16,7 +16,7 @@ function shed(b: Builder, at: Vec3, rotY: number, fill: (() => void) | null, scr
       b.box(W, 0.1, 0.08, P.oakSilver, { at: [0, FL - 0.17, D / 2 - 0.25] });
     }
     if (screen) b.box(W, 1.15, 0.05, P.wattle, { at: [0, FL, -D / 2 + 0.02] });
-    b.thatchRoof(W, D, 1.25, thatch, { at: [0, 2.08, 0], form: 'kirizuma', thick: 0.27, overhang: 0.5, verge: 0.3, ridge: 'boards', ridgeColor: P.oakSilver, wall: P.wattle });
+    b.thatchRoof(W, D, 1.25, thatch, { at: [0, 2.08, 0], form: 'kirizuma', thick: 0.27, overhang: 0.5, verge: 0.3, ridge: 'boards', ridgeColor: tint(P.sugiBoard, -0.03), wall: P.wattle });
     fill?.();
   });
 }
@@ -41,7 +41,7 @@ export const scrollMarket: BuildingDef = {
   ],
   build(b) {
     const robes = [P.daub, P.norenIndigo, P.bengara, P.greyTileLight, P.oakSilver];
-    const th = (i: number) => (i % 2 ? P.kayaThatchOld : tint(P.kayaThatch, -0.06));
+    const th = (i: number) => tint(P.kayaThatchOld, [0.05, 0, 0.08, -0.03][i]);
     // ---- the lane between the rows and the bare ground round them
     b.extrude([[-12.5, -11.5], [0, -12.6], [12.4, -11.8], [12.7, 0], [12.2, 12.6], [-12.4, 12.7], [-12.8, 2]], 0.04, tint(P.earth, -0.01), { at: [0, 0.02, 0], rot: [Math.PI / 2, 0, 0], jitter: false });
     b.box(5.4, 0.03, 25, tint(P.earth, 0.07), { at: [0, 0.03, 0], jitter: false });
@@ -58,7 +58,7 @@ export const scrollMarket: BuildingDef = {
       matRolls(b, [2.0, FL, -0.3], 5);
     }, true, th(0));
     shed(b, [L, 0, 3.0], Math.PI / 2, () => {
-      cloth(b, [-2.0, FL, 0.3], [P.norenIndigo, P.daub, P.bengara], 6, 0.6);
+      cloth(b, [-1.9, FL, 0.3], [P.norenIndigo, P.daub, P.bengara], 6, 0.6);
       cloth(b, [-1.2, FL, 0.4], [P.cream, P.kawaraBrown], 4, 0.6);
       for (const [x, c] of [[-1.6, P.norenIndigo], [-0.6, P.bengara], [0.4, P.daub]] as const) b.box(0.75, 1.0, 0.03, c, { at: [x, 0.98, -0.9] });
       person(b, [-0.3, FL, -0.2], robes[2], { sit: true });
@@ -67,7 +67,7 @@ export const scrollMarket: BuildingDef = {
       person(b, [1.6, FL, -0.4], robes[4], { sit: true });
     }, false, th(1));
     shed(b, [L, 0, -3.0], Math.PI / 2, () => {
-      for (let i = 0; i < 7; i++) jar(b, [-2.3 + i * 0.72, 0.02, 1.35 + (i % 2) * 0.12], 1.25 - (i % 3) * 0.14, tint(brown, (i % 3) * 0.03));
+      for (let i = 0; i < 7; i++) jar(b, [-2.15 + i * 0.7, 0.02, 1.35 + (i % 2) * 0.12], 1.25 - (i % 3) * 0.14, tint(brown, (i % 3) * 0.03));
       for (let i = 0; i < 5; i++) jar(b, [-2.0 + i * 0.9, FL, 0.2], 0.75, tint(brown, 0.05));
       person(b, [1.9, FL, -0.4], robes[1], { sit: true });
     }, true, th(2));

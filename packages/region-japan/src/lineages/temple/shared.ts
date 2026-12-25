@@ -45,7 +45,7 @@ export class Tri {
 }
 
 /** Round posts at the given (x, z) points, merged into one piece. `swell` bulges the lower part (entasis). */
-export function posts(b: Builder, pts: [number, number][], r: number, y0: number, h: number, color: number, segs = 6, swell = 0): void {
+export function posts(b: Builder, pts: [number, number][], r: number, y0: number, h: number, color: number, segs = 5, swell = 0): void {
   const T = new Tri();
   const prof: [number, number][] = swell ? [[r, 0], [r + swell, 0.36], [r * 0.78, 1]] : [[r, 0], [r, 1]];
   for (const [x, z] of pts) {
@@ -78,16 +78,35 @@ export function onSide(b: Builder, side: Side, w: number, d: number, fn: (len: n
 
 // ------------------------------------------------------------------ the filling of a bay (local frame of `onSide`)
 
+/** A flat slab standing `out` proud of the surface: its face and four edges, no back. 10 triangles. */
+export function slab(b: Builder, x: number, y: number, w: number, h: number, out: number, color: number): void {
+  const T = new Tri();
+  const a = x - w / 2, c = x + w / 2, d = y + h;
+  T.quad([a, y, out], [c, y, out], [c, d, out], [a, d, out]);
+  T.quad([a, y, 0], [a, y, out], [a, d, out], [a, d, 0]);
+  T.quad([c, y, out], [c, y, 0], [c, d, 0], [c, d, out]);
+  T.quad([a, d, out], [c, d, out], [c, d, 0], [a, d, 0]);
+  T.quad([a, y, 0], [c, y, 0], [c, y, out], [a, y, out]);
+  T.put(b, color);
+}
+
 /** A pair of plank doors in a frame. */
 export function plankDoors(b: Builder, x: number, y: number, w: number, h: number, leaf: number, frame: number): void {
-  b.panel(w, h, frame, { at: [x, y, 0], facing: '+z', depth: 0.07 });
-  for (const s of [-1, 1]) b.panel(w / 2 - 0.14, h - 0.16, leaf, { at: [x + s * (w / 4 - 0.03), y + 0.04, 0], facing: '+z', depth: 0.11 });
+  slab(b, x, y, w, h, 0.09, frame);
+  const T = new Tri();
+  for (const s of [-1, 1]) {
+    const c = x + s * (w / 4 - 0.03), k = w / 4 - 0.07;
+    T.quad([c - k, y + 0.04, 0.1], [c + k, y + 0.04, 0.1], [c + k, y + h - 0.12, 0.1], [c - k, y + h - 0.12, 0.1]);
+  }
+  T.put(b, leaf);
 }
 
 /** The window of early temples (renjimado): upright bars, painted green, in a red frame. */
 export function barWindow(b: Builder, x: number, y: number, w: number, h: number, frame: number, bar: number = P.glazeGreen, n = 6): void {
-  b.panel(w + 0.24, h + 0.24, frame, { at: [x, y - 0.12, 0], facing: '+z', depth: 0.06 });
-  b.panel(w, h, P.black, { at: [x, y, 0], facing: '+z', depth: 0.075, jitter: false });
+  slab(b, x, y - 0.12, w + 0.24, h + 0.24, 0.07, frame);
+  const D = new Tri();
+  D.quad([x - w / 2, y, 0.085], [x + w / 2, y, 0.085], [x + w / 2, y + h, 0.085], [x - w / 2, y + h, 0.085]);
+  D.put(b, P.black, { jitter: false });
   const T = new Tri();
   for (let i = 0; i < n; i++) {
     const c = x - w / 2 + ((i + 0.5) / n) * w;
@@ -103,18 +122,38 @@ export function shitomi(b: Builder, x: number, y: number, w: number, h: number, 
   const n = Math.max(4, Math.round(w / 0.34));
   const half = h * 0.5;
   if (!up) {
-    b.lattice(w, half - 0.02, wood, { at: [x, y, 0], facing: '+z', pattern: 'grid', cells: [n, 4], bar: 0.04, backing: back });
-    b.lattice(w, half - 0.02, wood, { at: [x, y + half + 0.02, 0], facing: '+z', pattern: 'grid', cells: [n, 4], bar: 0.04, backing: back });
+    b.lattice(w, half - 0.02, wood, { at: [x, y, 0], facing: '+z', pattern: 'grid', cells: [n, 3], bar: 0.045, backing: back });
+    b.lattice(w, half - 0.02, wood, { at: [x, y + half + 0.02, 0], facing: '+z', pattern: 'grid', cells: [n, 3], bar: 0.045, backing: back });
     return;
   }
-  b.panel(w, h, P.black, { at: [x, y, 0], facing: '+z', depth: 0.03, jitter: false });
-  b.panel(w * 0.94, h * 0.42, P.shojiPaper, { at: [x, y + 0.08, 0], facing: '+z', depth: 0.05 });
+  slab(b, x, y, w, h, 0.03, P.black);
+  // a reed blind (misu) rolled half-way down inside
+  slab(b, x, y + h * 0.5, w * 0.94, h * 0.42, 0.05, tint(P.tatami, -0.12));
+  slab(b, x, y + h * 0.48, w * 0.94, 0.07, 0.09, tint(P.tatami, -0.25));
   // the raised leaf, hung level from the lintel
   const T = new Tri();
   const yy = y + h - 0.05;
   T.box(x - w / 2, x + w / 2, yy - 0.06, yy, 0.05, half);
   T.quad([x - w / 2, yy - 0.06, 0.05], [x + w / 2, yy - 0.06, 0.05], [x + w / 2, yy - 0.06, half], [x - w / 2, yy - 0.06, half]);
   T.put(b, wood);
+}
+
+/** A sliding screen (shoji): paper behind a grid of thin bars on a boarded foot. About 25 triangles, flat. */
+export function shoji(b: Builder, x: number, y: number, w: number, h: number, wood: number, out = 0.04, lower = 0.3, cells: [number, number] = [3, 4]): void {
+  const D = new Tri(), F = new Tri();
+  const q = (T: Tri, x0: number, x1: number, y0: number, y1: number, z: number) => T.quad([x + x0, y + y0, z], [x + x1, y + y0, z], [x + x1, y + y1, z], [x + x0, y + y1, z]);
+  const k = w / 2;
+  q(D, -k, k, h * lower, h, out);
+  q(F, -k, k, 0, h * lower, out + 0.02);
+  for (const s of [-1, 1]) q(F, s * k - 0.035, s * k + 0.035, 0, h, out + 0.03);
+  q(F, -k, k, h - 0.07, h, out + 0.03);
+  for (let i = 1; i < cells[0]; i++) q(F, -k + (w * i) / cells[0] - 0.012, -k + (w * i) / cells[0] + 0.012, h * lower, h, out + 0.02);
+  for (let i = 1; i < cells[1]; i++) {
+    const c = h * (lower + ((1 - lower) * i) / cells[1]);
+    q(F, -k, k, c - 0.012, c + 0.012, out + 0.02);
+  }
+  D.put(b, P.shojiPaper);
+  F.put(b, wood);
 }
 
 /** The cusped window of the Zen manner (katomado): a bell-shaped opening in a dark frame. */
@@ -151,6 +190,38 @@ export function panelDoors(b: Builder, x: number, y: number, w: number, h: numbe
   T.put(b, wood);
 }
 
+// ------------------------------------------------------------------ the brackets of the seventh century
+
+/**
+ * Cloud-shaped brackets (kumo-hijiki): one broad arm of curling outline on each column, reaching
+ * `proj` out to an outer beam. `xs` and `zs` are the column lines; the corners get a diagonal arm.
+ * The band is `h` high from y. About 16 triangles an arm.
+ */
+export function cloudBand(b: Builder, xs: number[], zs: number[], y: number, h: number, proj: number, color: number): void {
+  const T = new Tri();
+  const X = xs[xs.length - 1], Z = zs[zs.length - 1];
+  const g = 0.13;
+  const prof: [number, number][] = [[0.05, 0], [0.4, 0.12], [0.62, 0.34], [0.94, 0.62], [1, 1]];
+  const arm = (x: number, z: number, nx: number, nz: number, k: number) => {
+    const at = (o: number, v: number, s: number): Vec3 => [x + nx * o * proj * k + nz * s * g, y + v * h, z + nz * o * proj * k - nx * s * g];
+    for (const s of [1, -1]) for (let i = 0; i + 1 < prof.length; i++) {
+      const p = at(prof[i][0], prof[i][1], s), q = at(prof[i + 1][0], prof[i + 1][1], s), c = at(0, 1, s);
+      if (s > 0) T.tri(p, q, c);
+      else T.tri(q, p, c);
+    }
+    for (let i = 0; i + 1 < prof.length; i++) T.quad(at(prof[i][0], prof[i][1], -1), at(prof[i][0], prof[i][1], 1), at(prof[i + 1][0], prof[i + 1][1], 1), at(prof[i + 1][0], prof[i + 1][1], -1));
+  };
+  for (const x of xs.slice(1, -1)) for (const s of [1, -1]) arm(x, s * Z, 0, s, 1);
+  for (const z of zs.slice(1, -1)) for (const s of [1, -1]) arm(s * X, z, s, 0, 1);
+  const q = Math.SQRT1_2;
+  for (const s of [1, -1]) for (const u of [1, -1]) arm(s * X, u * Z, s * q, u * q, Math.SQRT2);
+  for (const s of [1, -1]) {
+    T.box(-X - proj, X + proj, y + h * 0.82, y + h, s * (Z + proj) - 0.08, s * (Z + proj) + 0.08);
+    T.box(s * (X + proj) - 0.08, s * (X + proj) + 0.08, y + h * 0.82, y + h, -Z - proj, Z + proj);
+  }
+  T.put(b, color);
+}
+
 // ------------------------------------------------------------------ the pagoda
 
 export interface PagodaOpts {
@@ -163,6 +234,8 @@ export interface PagodaOpts {
   platform?: number;
   size: number;
   tiers: number;
+  /** Cloud-shaped arms of the seventh century in place of block-and-arm sets. */
+  cloud?: boolean;
   /** Bracket sets are this fraction of the storey's width apart. */
   setsPer: number;
   /** Fall of each eave, from the body above to its edge, and rise of the top roof. */
@@ -179,6 +252,9 @@ export interface PagodaOpts {
   upturn: number;
 }
 
+/** A roof starts this far above the brackets, so that their outer beam stays under the boards of the eave. */
+export const SEAT = 0.3;
+
 /** The levels of a pagoda's storeys: floor, wall top, bracket top, eave edge, and where the skirt meets the body above. */
 export function pagodaLevels(o: PagodaOpts): { y0: number; yW: number; yB: number; yE: number; yR: number }[] {
   const bh = bracketBandHeight({ size: o.size, tiers: o.tiers });
@@ -187,7 +263,7 @@ export function pagodaLevels(o: PagodaOpts): { y0: number; yW: number; yB: numbe
   for (let i = 0; i < 3; i++) {
     const yW = y0 + o.wall[i];
     const yB = yW + bh;
-    const yE = yB - 0.24 * o.over[i];
+    const yE = yB + 0.12 - 0.24 * o.over[i];
     const yR = yE + o.fall;
     out.push({ y0, yW, yB, yE, yR });
     y0 = yR - 0.12;
@@ -195,7 +271,7 @@ export function pagodaLevels(o: PagodaOpts): { y0: number; yW: number; yB: numbe
   return out;
 }
 /** The height of the tip of the finial. */
-export const pagodaTop = (o: PagodaOpts) => pagodaLevels(o)[2].yB + o.rise + o.finial;
+export const pagodaTop = (o: PagodaOpts) => pagodaLevels(o)[2].yB + SEAT + o.rise + o.finial;
 
 /** The bronze finial (sorin) h high standing at y: dew basin, bowl, nine rings, flame and jewels on the mast. */
 export function sorin(b: Builder, y: number, h: number, metal: number): void {
@@ -203,7 +279,7 @@ export function sorin(b: Builder, y: number, h: number, metal: number): void {
   b.box(0.95 * k, 0.5 * k, 0.95 * k, metal, { at: [0, y - 0.1, 0] });
   b.dome(0.46 * k, metal, { at: [0, y + 0.4 * k, 0], squash: 0.75, segs: 8 });
   b.cyl(0.08 * k, 6.4 * k, metal, { at: [0, y + 0.5 * k, 0], segs: 5 });
-  for (let i = 0; i < 9; i++) b.cyl((0.48 - 0.02 * i) * k, 0.09 * k, metal, { at: [0, y + (1.15 + 0.38 * i) * k, 0], segs: 8 });
+  for (let i = 0; i < 9; i++) b.cyl((0.48 - 0.02 * i) * k, 0.09 * k, metal, { at: [0, y + (1.15 + 0.38 * i) * k, 0], segs: 6 });
   for (const a of [0, Math.PI / 2]) b.extrude([[-0.12 * k, 0], [0.12 * k, 0], [0.42 * k, 0.55 * k], [0.2 * k, 1.05 * k], [0, 1.3 * k], [-0.2 * k, 1.05 * k], [-0.42 * k, 0.55 * k]], 0.04, metal, { at: [0, y + 4.7 * k, 0], rotY: a });
   b.sphere(0.17 * k, metal, { at: [0, y + 6.35 * k, 0], segs: 6 });
   b.sphere(0.2 * k, metal, { at: [0, y + 6.75 * k, 0], segs: 6 });
@@ -214,23 +290,23 @@ export function pagoda(b: Builder, at: Vec3, o: PagodaOpts): void {
   const lv = pagodaLevels(o);
   const roofing = { sag: 0.16, upturn: o.upturn, sweep: 1, reach: 0.35, segs: 2, ridgeColor: o.ridge, soffit: o.soffit, horn: 0, ...(o.bark ? { edge: 0.24, hips: false } : {}) };
   b.group({ at }, () => {
-    if (o.platform) b.terrace(o.w[0] + 3.6, o.w[0] + 3.6, o.base, o.platform, { stairs: ['+z', '-z', '+x', '-x'], stairW: 1.9, top: tint(o.platform, 0.03) });
+    if (o.platform) b.terrace(o.w[0] + 3.6, o.w[0] + 3.6, o.base, o.platform, { stairs: ['+z', '-z'], stairW: 1.9, top: tint(o.platform, 0.03) });
     else b.veranda(o.w[0], o.w[0], 1.05, o.wood, { only: SIDES, h: o.base, spacing: 2.2, steps: [{ side: '+z', w: 1.5, kind: 'timber' }] });
     lv.forEach((L, i) => {
       const w = o.w[i];
       const h = L.yW - L.y0;
       const xs = bays([w * 0.31, w * 0.38, w * 0.31]);
       b.box(w, h, w, o.wallColor, { at: [0, L.y0, 0] });
-      posts(b, ringPts(xs, xs), i === 0 ? 0.17 : 0.13, L.y0, h, o.wood);
+      posts(b, ringPts(xs, xs), i === 0 ? 0.17 : 0.13, L.y0, h, o.wood, i ? 4 : 6);
       b.box(w + 0.26, 0.2, w + 0.26, o.wood, { at: [0, L.yW - 0.2, 0] });
       const dh = i === 0 ? h - 0.65 : h - 0.45;
       for (const s of SIDES) {
         onSide(b, s, w, w, () => {
-          b.panel(w * 0.38 - 0.24, dh, tint(o.wood, -0.05), { at: [0, L.y0, 0], facing: '+z', depth: 0.08 });
+          slab(b, 0, L.y0, w * 0.38 - 0.24, dh, 0.08, tint(o.wood, -0.05));
           if (i > 0) return;
           for (const x of [-w * 0.345, w * 0.345]) {
             if (o.windows === 'green') barWindow(b, x, L.y0 + 1.05, w * 0.18, 1.05, o.wood, P.glazeGreen, 5);
-            else b.lattice(w * 0.2, 0.9, o.wood, { at: [x, L.y0 + 1.0, 0], facing: '+z', pattern: 'bars', cells: [5, 1], backing: P.black });
+            else barWindow(b, x, L.y0 + 1.0, w * 0.18, 0.95, o.wood, tint(o.wood, 0.05), 5);
           }
         });
       }
@@ -247,15 +323,16 @@ export function pagoda(b: Builder, at: Vec3, o: PagodaOpts): void {
         }
         R.put(b, o.wood);
       }
-      b.bracketBand(w, w, o.wood, { at: [0, L.yW, 0], size: o.size, tiers: o.tiers, spacing: w * o.setsPer });
+      if (o.cloud) cloudBand(b, [-w / 2, ...(i < 2 ? [xs[1], xs[2]] : []), w / 2], [-w / 2, ...(i < 2 ? [xs[1], xs[2]] : []), w / 2], L.yW, L.yB - L.yW, 0.85, o.wood);
+      else b.bracketBand(w, w, o.wood, { at: [0, L.yW, 0], size: o.size, tiers: o.tiers, spacing: i === 0 ? w * o.setsPer : w });
       if (i < 2) {
         const up = o.w[i + 1];
         b.eaveSkirt(up, up, (w - up) / 2 + o.over[i], o.fall, o.roof, { at: [0, L.yE, 0], ...roofing });
       }
     });
     const T = lv[2];
-    b.curvedRoof(o.w[2], o.w[2], o.rise, o.roof, { at: [0, T.yB, 0], form: 'pyramid', overhang: o.over[2], drop: 0.24 * o.over[2], finial: 0, ridgeEnds: 'none', ...roofing });
-    sorin(b, T.yB + o.rise, o.finial, mix(P.bronze, P.copperGreen, 0.35));
+    b.curvedRoof(o.w[2], o.w[2], o.rise, o.roof, { at: [0, T.yB + SEAT, 0], form: 'pyramid', overhang: o.over[2], drop: 0.24 * o.over[2], finial: 0, ridgeEnds: 'none', ...roofing });
+    sorin(b, T.yB + SEAT + o.rise, o.finial, mix(P.bronze, P.copperGreen, 0.35));
   });
 }
 
@@ -279,6 +356,7 @@ export const HAKUHO_PAGODA: PagodaOpts = {
   platform: EARLY.stone,
   size: 0.36,
   tiers: 2,
+  cloud: true,
   setsPer: 0.5,
   fall: 1.45,
   rise: 2.0,
@@ -316,20 +394,18 @@ export function walk(b: Builder, x0: number, z0: number, x1: number, z1: number,
       pts.push([Math.max(-len / 2 + 0.1, Math.min(len / 2 - 0.1, x)), -1.2], [Math.max(-len / 2 + 0.1, Math.min(len / 2 - 0.1, x)), 1.2]);
     }
     b.box(len, EAVE - 0.3, 0.14, EARLY.plaster, { at: [0, 0.3, 1.2] });
-    posts(b, pts, 0.14, 0.3, EAVE - 0.3, red, 5);
-    b.sym((s) => b.box(len, 0.2, 0.2, red, { at: [0, EAVE - 0.2, s * 1.2] }));
+    posts(b, pts, 0.15, 0.3, EAVE - 0.35, red, 4);
+    b.sym((s) => b.box(len, 0.2, 0.18, red, { at: [0, EAVE - 0.3, s * 1.2] }));
     b.box(len, 0.14, 0.24, red, { at: [0, 0.3, 1.2] });
-    // the barred windows, seen from both sides
+    // the barred windows
     const G = new Tri(), D = new Tri();
     for (let i = 0; i < n; i++) {
       const c = -len / 2 + ((i + 0.5) / n) * len;
-      D.box(c - 0.95, c + 0.95, 1.15, 2.1, 1.11, 1.29, false);
-      for (let k = 0; k < 6; k++) {
-        const x = c - 0.95 + ((k + 0.5) / 6) * 1.9;
-        for (const z of [1.31, 1.09]) {
-          const s = z > 1.2 ? 1 : -1;
-          G.quad([x - s * 0.09, 1.15, z], [x + s * 0.09, 1.15, z], [x + s * 0.09, 2.1, z], [x - s * 0.09, 2.1, z]);
-        }
+      D.quad([c - 0.95, 1.15, 1.29], [c + 0.95, 1.15, 1.29], [c + 0.95, 2.1, 1.29], [c - 0.95, 2.1, 1.29]);
+      D.quad([c + 0.95, 1.15, 1.11], [c - 0.95, 1.15, 1.11], [c - 0.95, 2.1, 1.11], [c + 0.95, 2.1, 1.11]);
+      for (let k = 0; k < 5; k++) {
+        const x = c - 0.95 + ((k + 0.5) / 5) * 1.9;
+        G.quad([x - 0.09, 1.15, 1.31], [x + 0.09, 1.15, 1.31], [x + 0.09, 2.1, 1.31], [x - 0.09, 2.1, 1.31]);
       }
     }
     D.put(b, P.black, { jitter: false });
@@ -361,9 +437,12 @@ export function cloisterFront(b: Builder, back: number): void {
     b.sym((s) => b.box(0.1, 2.9, 1.35, tint(red, -0.06), { at: [s * 1.36, 0.6, -0.72] }));
     b.sym((s) => b.box(0.14, h, gd, EARLY.plaster, { at: [(s * gw) / 2, 0.6, 0] }));
     for (const z of zs) b.box(gw + 0.4, 0.28, 0.24, red, { at: [0, 0.6 + h - 0.28, z] });
-    b.bracketBand(gw, gd, red, { at: [0, 0.6 + h, 0], size: 0.36, tiers: 1, xs, zs: [-gd / 2, gd / 2], perBay: 0 });
-    const y = 0.6 + h + bracketBandHeight({ size: 0.36, tiers: 1 });
-    b.curvedRoof(gw, gd, 1.9, EARLY.tile, { at: [0, y, 0], form: 'xuanshan', ridge: 'x', overhang: 1.6, drop: 0.5, verge: 1.1, sag: 0.16, upturn: 0.12, sweep: 1, segs: 3, ridgeEnds: 'oni', ridgeH: 0.4, ridgeColor: EARLY.tileRidge, soffit: red, barge: red, wall: EARLY.plaster });
+    // plain bearing blocks on the columns carry a purlin
+    b.box(gw + 2, 0.22, 0.24, red, { at: [0, 0.6 + h + 0.26, gd / 2] });
+    b.box(gw + 2, 0.22, 0.24, red, { at: [0, 0.6 + h + 0.26, -gd / 2] });
+    posts(b, xs.flatMap((x) => [[x, gd / 2], [x, -gd / 2]] as [number, number][]), 0.27, 0.6 + h, 0.27, red, 4);
+    const y = 0.6 + h + 0.5;
+    b.curvedRoof(gw, gd, 1.9, EARLY.tile, { at: [0, y, 0], form: 'xuanshan', ridge: 'x', overhang: 1.6, drop: 0.5, verge: 1.1, sag: 0.16, upturn: 0.12, sweep: 1, segs: 2, ridgeEnds: 'oni', ridgeH: 0.4, ridgeColor: EARLY.tileRidge, barge: red, gegyo: false, wall: EARLY.plaster });
   });
 }
 

@@ -172,8 +172,8 @@ export function boardRoof(b: Builder, w: number, d: number, h: number, at: Vec3,
 }
 
 /** A plain pantile gable roof (sangawara) with a slight bulge, as on town houses. */
-export function tileRoof(b: Builder, w: number, d: number, h: number, at: Vec3, o: CurvedRoofOpts = {}): void {
-  b.curvedRoof(w, d, h, P.ibushiTile, {
+export function tileRoof(b: Builder, w: number, d: number, h: number, at: Vec3, o: CurvedRoofOpts & { color?: number } = {}): void {
+  b.curvedRoof(w, d, h, o.color ?? P.ibushiTile, {
     at,
     form: 'xuanshan',
     mukuri: 0.06,
@@ -189,6 +189,73 @@ export function tileRoof(b: Builder, w: number, d: number, h: number, at: Vec3, 
   });
 }
 
+export interface PlainRoofOpts {
+  ridge?: 'x' | 'z';
+  overhang?: number;
+  verge?: number;
+  color?: number;
+  ridgeColor?: number;
+  /** Colour of the gable triangles. */
+  wall?: number;
+  /** Bulge (above 0) or sink (below 0) of the slopes at the middle, in metres. */
+  bulge?: number;
+  thick?: number;
+  ridgeH?: number;
+}
+
+/**
+ * A gable roof for wings and outbuildings at a tenth of the cost of `curvedRoof`: two facets to a
+ * slope, a box ridge with an end tile. About 70 triangles.
+ */
+export function plainRoof(b: Builder, w: number, d: number, h: number, at: Vec3, o: PlainRoofOpts = {}): void {
+  const alongZ = o.ridge === 'z';
+  const [L, S] = alongZ ? [d, w] : [w, d];
+  const ov = o.overhang ?? 0.6;
+  const col = o.color ?? P.ibushiTile;
+  const rc = o.ridgeColor ?? P.ibushiTileOld;
+  const t = o.thick ?? 0.14;
+  const c = S / 2;
+  const e = c + ov;
+  const drop = (ov * h) / c * 0.8;
+  const k = o.bulge ?? 0.06;
+  const X = L / 2 + (o.verge ?? 0.35);
+  const rh = o.ridgeH ?? 0.26;
+  b.group({ at, rotY: (alongZ ? Math.PI / 2 : 0) + Math.PI / 2 }, () => {
+    // section in XY, run along Z
+    const top: [number, number][] = [[e, -drop + t], [e * 0.5, (h - drop) / 2 + t + k], [0, h + t], [-e * 0.5, (h - drop) / 2 + t + k], [-e, -drop + t]];
+    b.extrude([[-e, -drop], [0, h - 0.02], [e, -drop], ...top], X * 2, col);
+    if (o.wall !== undefined) b.extrude([[-c, -0.05], [c, -0.05], [0, h - 0.02]], L, o.wall);
+    b.box(0.24, rh, X * 2 - 0.1, rc, { at: [0, h + t - 0.05, 0] });
+    b.sym((s) => b.box(0.36, rh + 0.22, 0.1, rc, { at: [0, h + t - 0.12, s * (X - 0.04)] }));
+  });
+}
+
+/** A lean-to roof along a wall: w along the wall, falling h over depth d. `at` is the middle of its top edge on the wall. */
+export function pent(b: Builder, w: number, d: number, h: number, color: number, at: Vec3, facing: Facing, o: { under?: number; thick?: number } = {}): void {
+  const t = o.thick ?? 0.1;
+  b.group({ at, rotY: facingAngle(facing) }, () => {
+    const X = w / 2;
+    const q = new Quads();
+    q.quad([-X, -h + t, d], [X, -h + t, d], [X, t, 0], [-X, t, 0]);
+    q.quad([-X, -h, d], [X, -h, d], [X, -h + t, d], [-X, -h + t, d]);
+    for (const s of [X, -X]) q.quad([s, 0, 0], [s, -h, d], [s, -h + t, d], [s, t, 0]);
+    b.add(q.geometry(), color);
+    b.add(new Quads().quad([-X, 0, 0], [X, 0, 0], [X, -h, d], [-X, -h, d]).geometry(), o.under ?? P.sugiBoard);
+    b.box(w, 0.12, 0.16, tint(color, -0.08), { at: [0, t - 0.02, 0.06] });
+  });
+}
+
+/** A low plastered window with thick upright bars (mushiko-mado), about 30 triangles. */
+export function slotWindow(b: Builder, w: number, h: number, at: Vec3, facing: Facing, color: number = P.shikkui): void {
+  const q = new Quads();
+  const n = Math.round(w / 0.17);
+  for (let i = 1; i < n; i++) q.rect(-w / 2 + (w * i) / n - 0.045, -w / 2 + (w * i) / n + 0.045, 0, h, 0.03);
+  b.group({ at, rotY: facingAngle(facing) }, () => {
+    b.add(new Quads().rect(-w / 2, w / 2, 0, h, 0.012).geometry(), P.windowDark, { jitter: false });
+    b.add(q.geometry(), color, { jitter: false });
+  });
+}
+
 /** A plastered storehouse (kura) with its ridge along Z, a boarded or namako foot and a door on +Z. */
 export function kura(b: Builder, w: number, d: number, h: number, at: Vec3, o: { rotY?: number; color?: number } = {}): void {
   b.group({ at, rotY: o.rotY }, () => {
@@ -196,11 +263,11 @@ export function kura(b: Builder, w: number, d: number, h: number, at: Vec3, o: {
     b.box(w + 0.2, 0.3, d + 0.2, P.ishigaki);
     b.box(w, h, d, wall, { at: [0, 0.2, 0] });
     b.box(w + 0.1, 1.3, d + 0.1, P.yakisugi, { at: [0, 0.3, 0] });
-    b.curvedRoof(w, d, w * 0.3, P.ibushiTile, { at: [0, h + 0.2, 0], form: 'xuanshan', ridge: 'z', sag: 0.05, overhang: 0.45, verge: 0.3, segs: 2, thick: 0.16, ridgeEnds: 'oni', ridgeH: 0.28, ridgeW: 0.24, ridgeColor: P.ibushiTileOld, wall });
+    plainRoof(b, w, d, w * 0.3, [0, h + 0.2, 0], { ridge: 'z', overhang: 0.45, verge: 0.3, thick: 0.18, wall });
     b.panel(1.3, 1.9, P.kuroShikkui, { at: [0, 0.3, d / 2 + 0.05], depth: 0.1 });
     b.panel(0.8, 0.7, P.kuroShikkui, { at: [0, h * 0.72, d / 2], depth: 0.1 });
     b.panel(0.8, 0.7, P.kuroShikkui, { at: [0, h * 0.72, -d / 2], facing: '-z', depth: 0.1 });
-    b.chidori(1.9, 0.9, 0.4, P.ibushiTile, { at: [0, 2.35, d / 2 + 0.45], barge: null, wall: null, soffit: P.sugiBoard });
+    pent(b, 1.9, 0.9, 0.35, P.ibushiTile, [0, 2.75, d / 2], '+z');
   });
 }
 
@@ -208,9 +275,9 @@ export function kura(b: Builder, w: number, d: number, h: number, at: Vec3, o: {
 export function lantern(b: Builder, at: Vec3, o: { h?: number; r?: number; color?: number; pool?: number } = {}): void {
   const h = o.h ?? 0.6;
   const r = o.r ?? h * 0.33;
-  b.lathe([[r * 0.6, 0], [r, h * 0.25], [r, h * 0.75], [r * 0.6, h]], o.color ?? P.shojiPaper, { at: [at[0], at[1] - h, at[2]], segs: 7, glow: true, jitter: false });
-  b.cyl(r * 0.62, 0.05, P.black, { at: [at[0], at[1] - 0.02, at[2]], segs: 7, jitter: false });
-  b.cyl(r * 0.62, 0.05, P.black, { at: [at[0], at[1] - h - 0.03, at[2]], segs: 7, jitter: false });
+  b.lathe([[r * 0.6, 0], [r, h * 0.25], [r, h * 0.75], [r * 0.6, h]], o.color ?? P.shojiPaper, { at: [at[0], at[1] - h, at[2]], segs: 6, glow: true, jitter: false });
+  b.box(r * 1.2, 0.05, r * 1.2, P.black, { at: [at[0], at[1] - 0.02, at[2]], jitter: false });
+  b.box(r * 1.2, 0.05, r * 1.2, P.black, { at: [at[0], at[1] - h - 0.03, at[2]], jitter: false });
   if (o.pool) b.light([at[0], 0, at[2]], o.pool, 0xffb060);
 }
 
@@ -223,7 +290,7 @@ export function andon(b: Builder, at: Vec3, h = 1.35): void {
   b.light([at[0], 0, at[2]], 2.6, 0xffb060);
 }
 
-/** Abstract strokes standing for writing: `n` marks in a column or a row filling w × h. Never real or false characters. */
+/** Plain dabs of ink standing for writing: `n` blocks in a column or a row filling w × h. Never real or false characters. */
 export function strokes(b: Builder, w: number, h: number, color: number, at: Vec3, facing: Facing, n: number, vertical = false, glow?: boolean): void {
   const q = new Quads();
   const L = vertical ? h : w;
@@ -231,20 +298,10 @@ export function strokes(b: Builder, w: number, h: number, color: number, at: Vec
   const step = L / n;
   for (let i = 0; i < n; i++) {
     const c = (i + 0.5) * step;
-    const e = step * 0.36;
-    const put = (a0: number, a1: number, s0: number, s1: number) => {
-      if (vertical) q.rect(s0 - S / 2, s1 - S / 2, h - a1, h - a0, 0.02);
-      else q.rect(a0 - w / 2, a1 - w / 2, s0, s1, 0.02);
-    };
-    if (vertical) {
-      put(c - e, c - e * 0.5, 0, S);
-      put(c + e * 0.4, c + e * 0.9, S * 0.1, S * 0.9);
-      if (i % 2 === 0) put(c - e * 0.5, c + e * 0.4, S * 0.4, S * 0.6);
-    } else {
-      put(c - e, c + e, S * 0.78, S);
-      put(c - e * 0.25, c + e * 0.2, 0, S * 0.78);
-      if (i % 2 === 0) put(c - e * 0.9, c + e * 0.9, S * 0.34, S * 0.5);
-    }
+    const e = step * [0.36, 0.28, 0.4][i % 3];
+    const k = [0, 0.12, 0.06][i % 3] * S;
+    if (vertical) q.rect(k - S / 2, S / 2 - k, h - c - e, h - c + e, 0.02);
+    else q.rect(c - e - w / 2, c + e - w / 2, k, S - k, 0.02);
   }
   b.group({ at, rotY: facingAngle(facing) }, () => b.add(q.geometry(), color, { jitter: false, glow }));
 }
@@ -264,12 +321,18 @@ export function sign(b: Builder, w: number, h: number, at: Vec3, facing: Facing,
 /** Flat stepping stones from point to point. */
 export function steppingStones(b: Builder, pts: [number, number][], r = 0.27): void {
   const c = tint(P.ishigaki, 0.03);
-  pts.forEach(([x, z], i) => b.cyl(r * (0.85 + ((i * 3) % 4) * 0.09), 0.07, c, { at: [x, 0, z], segs: 6, rotY: i * 0.7 }));
+  const q = new Quads();
+  pts.forEach(([x, z], i) => {
+    const R = r * (0.9 + ((i * 3) % 4) * 0.1);
+    const p = (k: number): Vec3 => [x + Math.cos(k * 1.05 + i) * R, 0.1, z + Math.sin(k * 1.05 + i) * R * 0.85];
+    q.quad(p(3), p(2), p(1), p(0)).quad(p(0), p(5), p(4), p(3));
+  });
+  b.add(q.geometry(), c);
 }
 
 /** A low round clipped bush, 20 triangles. */
 export function bush(b: Builder, x: number, z: number, r: number, color: number = P.hedge): void {
-  b.blob(r, color, { at: [x, r * 0.45, z], detail: 1, stretch: [1.1, 0.8, 1.1] });
+  b.blob(r, color, { at: [x, r * 0.45, z], detail: r > 0.9 ? 1 : 0, stretch: [1.1, 0.8, 1.1] });
 }
 
 /** The low stone basin (tsukubai) for rinsing the hands, with its bamboo ladle and flat stones. */
@@ -365,7 +428,7 @@ export function well(b: Builder, at: Vec3, o: { roof?: boolean; stone?: boolean 
 /** A boundary of upright boards between posts, capped with a plank. Its foot is on the line through `at`. */
 export function boardFence(b: Builder, len: number, h: number, at: Vec3, facing: Facing, color: number = P.sugiBoard): void {
   const q = new Quads();
-  const n = Math.max(1, Math.round(len / 1.9));
+  const n = Math.max(1, Math.round(len / 2.7));
   for (let i = 0; i <= n; i++) {
     const x = -len / 2 + (len * i) / n;
     q.slab(x - 0.06, x + 0.06, 0, h + 0.06, -0.07, 0.07);

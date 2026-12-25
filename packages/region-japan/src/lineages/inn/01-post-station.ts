@@ -29,7 +29,7 @@ export const postStation: BuildingDef = {
     const wood = P.hinokiAged;
     const dark = P.sugiBoard;
     const wall = P.tsuchikabe;
-    b.box(23, 0.04, 28.4, tint(P.earth, 0.04), { jitter: false });
+    b.box(23.5, 0.04, 28.4, tint(P.earth, 0.04), { at: [0, 0, -0.3], jitter: false });
 
     // ---- the fence, with the gate in the middle of the front
     const fence = tint(P.sugiBoard, -0.03);
@@ -60,7 +60,7 @@ export const postStation: BuildingDef = {
     const coats = [P.bark, tint(P.oak, 0.05), P.timberBlack, tint(P.cedar, -0.12)];
     bays.slice(0, -1).forEach((z, i) => {
       if (i === 3) return;
-      horse(b, coats[i % 4], [sx + 0.15, 0, z + 1.3], Math.PI / 2, { legs: false });
+      horse(b, coats[i % 4], [sx + 0.95, 0, z + 1.3], Math.PI / 2, { legs: false });
     });
 
     // ---- the officials' hall: raised floor, veranda, board roof

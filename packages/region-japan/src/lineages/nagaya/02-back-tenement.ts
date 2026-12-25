@@ -15,6 +15,7 @@ const ALLEY = 1.25; // half the width of the alley
 const Z1 = 8.0; // street end of the rows
 const Z0 = Z1 - N * UW; // -5.5
 const EAVE = 2.3;
+const CUT = 1.15; // height of the walls where the row is opened up
 const RISE = 0.95;
 
 function row(b: Builder, side: 1 | -1): void {
@@ -31,19 +32,20 @@ function row(b: Builder, side: 1 | -1): void {
   const fo = side > 0 ? '+x' : '-x';
 
   // ---- thin walls: the back, the ends and the party walls; the front is posts, doors and boards
-  b.box(0.09, EAVE, L, mud, { at: [xo, 0, cz] });
+  const H = open ? CUT : EAVE;
+  b.box(0.09, H, L, mud, { at: [xo, 0, cz] });
   for (let i = 0; i <= N; i++) {
     const z = Z0 + i * UW;
     const end = i === 0 || i === N;
-    b.box(UD, EAVE, 0.08, mud, { at: [xm, 0, z] });
-    if (end) soup(b, [xi, EAVE, z, xo, EAVE, z, xm, EAVE + RISE, z], mud);
+    b.box(UD, H, 0.08, mud, { at: [xm, 0, z] });
+    if (end && !open) soup(b, [xi, EAVE, z, xo, EAVE, z, xm, EAVE + RISE, z], mud);
   }
   boxes(b, Array.from({ length: N + 1 }, (_, i): BoxSpec => [xi, 0, Z0 + i * UW, 0.13, EAVE, 0.13]), dark);
   b.box(0.12, 0.16, L, dark, { at: [xi, 1.95, cz] });
   b.box(0.06, EAVE - 2.1, L, mud, { at: [xi, 2.1, cz] });
   // boarded weather skirts to the back and the street end
-  b.box(0.13, 1.2, L + 0.04, board, { at: [xo, 0, cz] });
-  b.box(UD + 0.1, 1.2, 0.14, board, { at: [xm, 0, Z1] });
+  b.box(0.13, CUT, L + 0.04, board, { at: [xo, 0, cz] });
+  b.box(UD + 0.1, CUT, 0.14, board, { at: [xm, 0, Z1] });
 
   for (let i = 0; i < N; i++) {
     const zc = Z0 + (i + 0.5) * UW;
@@ -51,7 +53,7 @@ function row(b: Builder, side: 1 | -1): void {
     b.lattice(0.95, 1.85, dark, { at: [xi, 0.08, zc + 0.62], facing: f, preset: 'shoji', cells: [3, 5], lower: 0.3 });
     b.box(0.07, 1.05, 1.45, board, { at: [xi, 0, zc - 0.6] });
     b.lattice(1.35, 0.85, dark, { at: [xi, 1.08, zc - 0.6], facing: f, pattern: 'bars', cells: [8, 1], backing: P.black });
-    b.panel(0.8, 0.6, dark, { at: [xo, 1.25, zc], facing: fo, depth: 0.05 });
+    if (!open) b.panel(0.8, 0.6, dark, { at: [xo, 1.25, zc], facing: fo, depth: 0.05 });
     if (open) {
       // earth floor and stove by the door, a board step, then the one mat room of 4½ mats
       const fx = (u: number) => side * (ALLEY + u);
@@ -67,9 +69,15 @@ function row(b: Builder, side: 1 | -1): void {
   }
   // tubs and pots under the eaves
   boxes(b, [0, 2, 3].map((i) => [side * (ALLEY - 0.25), 0, Z0 + i * UW + 0.35, 0.3, 0.45, 0.35]), P.hinokiAged);
+}
 
-  if (open) return;
-  // ---- the roof: boards held down by poles and stones, the eaves nearly meeting over the alley
+/** The roof of a row: boards held down by poles and stones, the eaves nearly meeting over the alley. */
+function rowRoof(b: Builder, side: 1 | -1): void {
+  const xm = side * (ALLEY + UD / 2);
+  const L = N * UW;
+  const cz = (Z0 + Z1) / 2;
+  const dark = tint(P.sugiBoard, -0.12);
+  const pole = tint(P.reed, -0.06);
   const roof = tint(P.kokera, side * 0.02);
   b.group({ at: [xm, 0, cz], rotY: Math.PI / 2 }, () => {
     const x0 = -L / 2 - 0.3, x1 = L / 2 + 0.3;
@@ -78,7 +86,7 @@ function row(b: Builder, side: 1 | -1): void {
       slope(b, x0, x1, 0, EAVE + RISE, s * (h + ov), EAVE - ov * k, roof, { thick: 0.07, lines: 0.62, lineColor: tint(P.kokera, -0.08) });
       for (const u of [0.45, 1.25, 2.05]) {
         const y = EAVE + RISE - u * k + 0.1;
-        b.beam([x0, y + 0.05, s * u], [x1, y + 0.05, s * u], 0.07, 0.07, P.bamboo, { jitter: false });
+        b.beam([x0, y + 0.05, s * u], [x1, y + 0.05, s * u], 0.07, 0.07, pole, { jitter: false });
         const st: BoxSpec[] = [];
         for (let i = 0; i < 8; i++) st.push([x0 + 0.9 + i * 1.8 + (u > 1 ? 0.5 : 0) + b.range(-0.2, 0.2), y + 0.02, s * (u - 0.13), 0.28, 0.16, 0.2]);
         boxes(b, st, P.ishigaki);
@@ -151,12 +159,17 @@ export const backTenement: BuildingDef = {
     // ---- outside the rows: strips of yard with washing and firewood, and the neighbours' fences
     for (const s of [-1, 1]) {
       washing(b, [s * 6.5, 2.0, -3.6], [s * 6.5, 2.0, 1.4], 6, [P.norenIndigo, P.shikkuiAged, P.norenBrown, P.totanBlue]);
-      boxes(b, [[s * 6.5, 0, -3.6, 0.09, 2.05, 0.09], [s * 6.5, 0, 1.4, 0.09, 2.05, 0.09]], P.bamboo);
-      b.box(0.8, 0.9, 1.9, P.bark, { at: [s * 5.6, 0, 5.4] });
+      boxes(b, [[s * 6.5, 0, -3.6, 0.09, 2.05, 0.09], [s * 6.5, 0, 1.4, 0.09, 2.05, 0.09]], P.oakSilver);
+      // split firewood stacked under the back eave
+      for (let i = 0; i < 4; i++) b.box(0.5, 0.21, 1.9 - i * 0.12, i % 2 ? P.oak : P.cedarShake, { at: [s * 5.25, 0.05 + i * 0.22, 5.4] });
       b.box(0.07, 1.6, 17.2, P.sugiBoard, { at: [s * 8.4, 0, 0.1] });
       boxes(b, Array.from({ length: 8 }, (_, i): BoxSpec => [s * 8.32, 0, -8.3 + i * 2.4, 0.1, 1.7, 0.1]), dark);
     }
     b.box(16.8, 1.6, 0.07, P.sugiBoard, { at: [0, 0, -8.75] });
+    // the roofs last, so that opening up the right-hand row shifts nothing else
+    rowRoof(b, -1);
+    if (!b.cutaway) rowRoof(b, 1);
+
     b.collider(UD, N * UW, { at: [ALLEY + UD / 2, 0, (Z0 + Z1) / 2] });
     b.collider(UD, N * UW, { at: [-ALLEY - UD / 2, 0, (Z0 + Z1) / 2] });
     b.collider(2.2, 1.3, { at: [-3.6, 0, -7.4] });

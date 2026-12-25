@@ -1,5 +1,5 @@
 import { P, tint, type Builder, type BuildingDef, type Vec3 } from '@ah/kit';
-import { EMBER, NEW_BRONZE, fence, smoke, worker } from './shared';
+import { EMBER, NEW_BRONZE, fence, ground, smoke, worker } from './shared';
 
 /*
  * A bronze-caster's yard at the edge of a village, about AD 50 to 200. In front, the casting pit (dug
@@ -7,7 +7,7 @@ import { EMBER, NEW_BRONZE, fence, smoke, worker } from './shared';
  * over the melting hearth; behind, two pit houses and a raised store.
  */
 
-const PIT = { x0: -9, x1: -2, z0: -0.6, z1: 4.6, d: 0.7 };
+const PIT = { x0: -9.4, x1: -2, z0: -1, z1: 4.8, d: 0.8 };
 
 /** A bell (dotaku): a flattened tapering body with a flat arched handle that runs down the sides as fins. */
 function dotaku(b: Builder, h: number, at: Vec3, rotY = 0): void {
@@ -44,7 +44,9 @@ export const bronzeYard: BuildingDef = {
   ],
   build(b) {
     const post = P.sugiBoard;
-    b.box(33, 0.03, 11, tint(P.earth, 0.03), { at: [-0.5, 0, 6.2], jitter: false });
+    ground(b, [[-17, 0.4], [-9.5, -4], [-3, -2.2], [1, -5], [9, -3], [13, -6], [17, -1], [17.5, 8], [12, 11.4], [4, 10.8], [2, 13.8], [-3, 13.8], [-5, 11.2], [-14, 10.6], [-17.6, 6]], tint(P.earth, 0.03), {
+      holes: [[[PIT.x0, PIT.z0], [PIT.x1, PIT.z0], [PIT.x1, PIT.z1], [PIT.x0, PIT.z1]]],
+    });
 
     // ---- the casting pit
     b.dig([[PIT.x0, PIT.z0], [PIT.x1, PIT.z0], [PIT.x1, PIT.z1], [PIT.x0, PIT.z1]], PIT.d, { slope: 1.5, color: P.soil });
@@ -80,7 +82,7 @@ export const bronzeYard: BuildingDef = {
     b.sym((s) => b.beam([-4.6 + s * 0.12, 1.4, 6.7], [-4.6, 1.2, 6.7], 0.05, 0.05, P.reed));
     worker(b, [-6.3, 0, 6.9], Math.PI / 2, P.daub);
     worker(b, [-2.9, 0, 6.9], Math.PI / 2, P.wattle);
-    worker(b, [-4.4, 0, 7.8], Math.PI, P.cob, { bow: 0.15 });
+    worker(b, [-4.6, 0, 5.7], 0, P.cob, { bow: 0.15 });
 
     // ---- the shelter over the hearth
     const S = { x: 4, z: 1.6, w: 6.2, d: 4.4, h: 2.4 };

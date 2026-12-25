@@ -138,37 +138,48 @@ export const nohStage: BuildingDef = {
       b.box(1.3, 0.25, 0.6, P.ishigaki, { at: [1.3, 0, 2.75] });
     });
 
-    // ---- the lord's seat, across the gravel and facing the stage; its back and the way in are to the street
-    b.group({ at: [SX, 0, 10.4] }, () => {
-      b.raisedFloor(5.6, 3.0, 0.75, timber, { square: true, r: 0.08, xs: [-2.7, 0, 2.7], zs: [-1.4, 1.4], stones: P.ishigaki, postsTo: 2.75 });
-      b.box(5.4, 0.05, 2.8, P.tatami, { at: [0, 0.75, 0], jitter: false });
-      b.box(5.4, 0.85, 0.05, P.sugiBoard, { at: [0, 0.8, 1.4] });
-      for (const s of [-1, 1]) b.box(5.6, 0.16, 0.14, timber, { at: [0, 2.7, s * 1.4] });
-      // a curtain with plain round crests hung over the open sides of the seat
-      for (const s of [-1, 1]) b.box(0.04, 0.55, 2.7, P.norenIndigo, { at: [s * 2.7, 2.1, 0], jitter: false });
-      b.box(5.3, 0.45, 0.04, P.norenIndigo, { at: [0, 2.22, 1.42], jitter: false });
-      for (const x of [-1.8, 0, 1.8]) b.panel(0.3, 0.3, P.shikkui, { at: [x, 2.29, 1.44], shape: 'circle', depth: 0.02 });
-      b.gable(5.6, 3.0, 0.95, shingle, { at: [0, 2.86, 0], overhang: 0.6, thick: 0.13, wall: timber });
-      b.box(6.8, 0.16, 0.24, P.ibushiTileOld, { at: [0, 3.92, 0] });
-      sitter(b, [0, 0.8, -0.2], P.shikkuiAged);
-      for (const x of [-1.6, 1.6]) sitter(b, [x, 0.8, 0.3], P.norenBrown);
-      b.stairs(1.2, 0.65, 0.6, 2, timber, { at: [0, 0, 1.85] });
+    // ---- the lord's seat, across the gravel and facing the stage: a matted dais with folding screens
+    //      behind it, inside a low curtain on stakes, so that nothing hides the stage from the street side
+    b.group({ at: [SX, 0, 9.6] }, () => {
+      b.raisedFloor(5.6, 2.8, 0.5, timber, { square: true, r: 0.08, xs: [-2.7, 0, 2.7], zs: [-1.3, 1.3] });
+      b.box(5.4, 0.05, 2.6, P.tatami, { at: [0, 0.5, 0], jitter: false });
+      for (let i = 0; i < 6; i++) b.box(0.62, 1.3, 0.05, P.gold, { at: [-1.5 + i * 0.6, 0.55, 0.95], rotY: i % 2 ? 0.3 : -0.3, jitter: false });
+      sitter(b, [0, 0.55, 0.1], P.shikkuiAged);
+      for (const x of [-1.9, 1.9]) sitter(b, [x, 0.55, 0.0], P.norenBrown);
+      const cloth = P.norenIndigo;
+      const run = (x0: number, z0: number, x1: number, z1: number, n: number) => {
+        b.beam([x0, 1.05, z0], [x1, 1.05, z1], 0.04, 1.0, cloth, { jitter: false });
+        b.beam([x0, 1.34, z0], [x1, 1.34, z1], 0.06, 0.12, P.shikkui, { jitter: false });
+        for (let i = 0; i <= n; i++) b.cyl(0.05, 1.75, timber, { at: [x0 + ((x1 - x0) * i) / n, 0, z0 + ((z1 - z0) * i) / n], segs: 4 });
+      };
+      run(-4.0, 2.7, -0.8, 2.7, 2);
+      run(0.8, 2.7, 4.0, 2.7, 2);
+      run(-4.0, 2.7, -4.0, -0.6, 2);
+      run(4.0, 2.7, 4.0, -0.6, 2);
+      for (const x of [-2.4, 2.4]) b.panel(0.55, 0.55, P.shikkui, { at: [x, 0.6, 2.73], shape: 'circle', depth: 0.02 });
     });
+
+    // ---- a fence of split bamboo round the back and side of the precinct
+    for (const [x0, z0, x1, z1] of [[-14.2, -13.6, 14.0, -13.6], [14.0, -13.6, 14.0, 5.0]] as const) {
+      b.beam([x0, 0.7, z0], [x1, 0.7, z1], 0.08, 1.2, tint(P.sugiBoard, 0.03));
+      b.beam([x0, 1.36, z0], [x1, 1.36, z1], 0.2, 0.1, timber);
+      for (let i = 0; i <= 7; i++) b.box(0.13, 1.45, 0.13, timber, { at: [x0 + ((x1 - x0) * i) / 7, 0, z0 + ((z1 - z0) * i) / 7] });
+    }
 
     // ---- townspeople on mats at the side, lanterns, trees behind
     b.box(4.6, 0.04, 3.4, P.tatami, { at: [-6.2, 0, 4.0], rotY: 0.42, jitter: false });
     for (const [x, z] of [[-7.4, 3.9], [-6.4, 3.2], [-5.3, 2.8], [-6.9, 5.0], [-5.8, 4.6], [-4.9, 4.0]]) sitter(b, [x, 0.04, z], b.pick([P.norenIndigo, P.norenBrown, tint(P.sugiBoard, -0.08)]));
     stoneLantern(b, 'kasuga', [-2.4, 0, 8.6], { lit: true });
     stoneLantern(b, 'kasuga', [9.8, 0, 6.6], { lit: true });
-    b.tree(11, { kind: 'conifer', at: [-3.2, 0, -13.2], color: P.leafDark });
-    b.tree(12, { kind: 'conifer', at: [12.0, 0, -11.6], color: P.leafDark });
+    b.tree(8, { kind: 'conifer', at: [-4.4, 0, -11.9], color: P.leafDark });
+    b.tree(10, { kind: 'conifer', at: [11.4, 0, -11.0], color: P.leafDark });
     b.tree(9, { kind: 'conifer', at: [-12.2, 0, 0.2], color: P.leafDark });
     pine(b, 4.6, [11.6, 0, 1.4], { seed: 5, rotY: 2.6 });
 
     b.collider(6.6, 8.4, { at: [SX + 0.4, 0, SZ - 1.3] });
     b.collider(5.0, 4.6, { at: [-10.7, 0, -10.3] });
     b.collider(len, 2.0, { at: [(B0[0] + B1[0]) / 2, 0, (B0[1] + B1[1]) / 2], rotY: ang });
-    b.collider(5.6, 3.0, { at: [SX, 0, 10.4] });
+    b.collider(5.6, 2.8, { at: [SX, 0, 9.6] });
 
     function mixAged(t: number): number {
       return tint(P.hinokiAged, t);

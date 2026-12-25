@@ -114,7 +114,7 @@ export const ringedDitch: BuildingDef = {
     const gap = [2.7, 2.7, 2.5];
     const bh = [0.8, 0.9, 1.1];
     BANK.forEach((r, i) => b.sym((s) => {
-      const p = arc(r, s * gap[i], s * X, 7);
+      const p = arc(r, s * gap[i], s * (X - 0.5), 7);
       sweep(b, p, [[-1.15, 0], [-0.45, bh[i]], [0.45, bh[i]], [1.15, 0]], tint(bankCol, i % 2 ? 0.02 : -0.02));
     }));
 
@@ -122,11 +122,11 @@ export const ringedDitch: BuildingDef = {
     const thorn: { p0: Vec3; p1: Vec3; r: number }[] = [];
     b.sym((s) => {
       for (let i = 0; i < 17; i++) {
-        const x = s * (3.4 + i * 0.86);
+        const x = s * (3.4 + i * 0.85);
         const r = BANK[0] + (i % 2 ? 0.55 : 0.2);
         const z = zAt(r, x);
         const lean = 0.28 * b.range(-1, 1);
-        thorn.push({ p0: [x, 0.35, z], p1: [x + lean + x * 0.03, 1.75 + b.range(-0.15, 0.15), z + 1.35], r: 0.075 });
+        thorn.push({ p0: [x, 0.35, z], p1: [x + lean, 1.75 + b.range(-0.15, 0.15), z + 1.35], r: 0.075 });
       }
     });
     stakes(b, thorn, P.hinokiAged);
@@ -135,18 +135,18 @@ export const ringedDitch: BuildingDef = {
     const fence = (r: number, y: number, h: number, step: number, rad: number, from: number, col: number) => {
       const list: { p0: Vec3; p1: Vec3; r: number }[] = [];
       b.sym((s) => {
-        for (let x = from; x < X - 0.05; x += step) list.push({ p0: [s * x, y, zAt(r, x)], p1: [s * x, y + h + b.range(-0.12, 0.12), zAt(r, x)], r: rad });
+        for (let x = from; x < X - 0.4; x += step) list.push({ p0: [s * x, y, zAt(r, x)], p1: [s * x, y + h + b.range(-0.12, 0.12), zAt(r, x)], r: rad });
       });
       stakes(b, list, col);
       b.sym((s) => {
         for (const k of [0.35, 0.78]) {
-          const p = arc(r - rad - 0.04, s * from, s * X, 7);
+          const p = arc(r - rad - 0.04, s * from, s * (X - 0.4), 7);
           sweep(b, p, [[-0.05, y + h * k], [-0.05, y + h * k + 0.1], [0.05, y + h * k + 0.1], [0.05, y + h * k]], P.wattle);
         }
       });
     };
     fence(BANK[1], bh[1] - 0.1, 1.1, 1.0, 0.07, 3.0, P.sugiBoard);
-    fence(BANK[2], bh[2] - 0.1, 2.2, 0.4, 0.13, 2.75, P.hinokiAged);
+    fence(BANK[2], bh[2] - 0.1, 2.2, 0.33, 0.125, 2.75, P.hinokiAged);
 
     // ---- fences beside the causeway, from the palisade out to the lip of the ditch
     const side: { p0: Vec3; p1: Vec3; r: number }[] = [];
