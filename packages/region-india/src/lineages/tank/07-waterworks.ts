@@ -82,7 +82,7 @@ export const waterworks: BuildingDef = {
       // the ladder
       for (const x of [-0.22, 0.22]) b.beam([x + 1.2, 0, 3.75], [x + 1.2, TY + 4, 3.55], 0.05, 0.05, P.iron);
       boxes(b, Array.from({ length: 22 }, (_, i) => [1.2, 0.5 + i * 0.6, 3.74 - i * 0.0085, 0.44, 0.04, 0.05] as Bx), P.iron);
-      b.collider(7, 7, {});
+      b.collider(7, 7, { at: [TX, 0, TZ] });
     });
 
     // ---- the pump house

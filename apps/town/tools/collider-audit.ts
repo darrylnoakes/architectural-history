@@ -4,6 +4,8 @@
 // the building's own coordinates. This lists every such call and counts the model's vertices inside
 // the rectangle where it is now and where the group would have put it; far more geometry at the
 // second place means the call is misplaced (walkers are blocked, or stand, in the wrong spot).
+// The verdict is a guess: a rectangle that lands on other geometry (the main block at the origin)
+// counts as right, so read the code of every call in a group when a building is new (-v).
 //   cd apps/town && npx tsx tools/collider-audit.ts [region] [-v] [lineage]
 //     -v lists every call inside a group, not only the doubtful ones
 import * as THREE from 'three';
@@ -25,7 +27,9 @@ for (const name of ['collider', 'deck']) {
     const m: THREE.Matrix4 = this.stack[this.stack.length - 1];
     const e = m.elements;
     const id = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-    if (e.some((v: number, i: number) => Math.abs(v - id[i]) > 1e-6)) {
+    // the kit's own helpers (deckHere in indian.ts) already convert to the building's frame
+    const fromKit = name === 'deck' && /deckHere/.test(new Error().stack ?? '');
+    if (!fromKit && e.some((v: number, i: number) => Math.abs(v - id[i]) > 1e-6)) {
       const o = name === 'collider' ? a[2] : a[3];
       const x = o?.at?.[0] ?? 0, z = o?.at?.[2] ?? 0, r = o?.rotY ?? 0;
       const v = new THREE.Vector3(x, name === 'deck' ? a[2] : 0, z).applyMatrix4(m);

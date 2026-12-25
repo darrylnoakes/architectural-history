@@ -21,7 +21,7 @@ function minor(b: Builder, x: number, z: number, stone: number, dark: number) {
     b.sym((s) => b.box(0.18, 1.6, 0.18, tint(stone, 0.03), { at: [s * 0.52, 0.5, 1.35] }));
     b.panel(0.55, 1.15, dark, { at: [0, 0.5, 0.88], facing: '+z', depth: 0.06 });
     b.stairs(1.1, 0.5, 0.6, 3, stone, { at: [0, 0, 2.2] });
-    b.collider(2, 2);
+    b.collider(2, 2, { at: [x, 0, z] });
   });
 }
 

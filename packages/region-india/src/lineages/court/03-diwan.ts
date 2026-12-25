@@ -107,7 +107,7 @@ export const diwan: BuildingDef = {
         b.box(0.5, 1.1, 0.24, 0x3a322c, { at: [3.55, y, s * 1.7] });
         b.box(0.24, 1.1, 0.5, 0x3a322c, { at: [s * 1.7, y, -3.55] });
       }
-      b.collider(8.9, 8.9);
+      b.collider(8.9, 8.9, { at: [14.6, 0, -11.6] });
     });
 
     // ---- clerks' cells along the right side: vaulted, each with its small arch
@@ -117,7 +117,7 @@ export const diwan: BuildingDef = {
       b.box(3.6, 3.2, L, wash, { at: [0.2, 0.4, 0] });
       b.arcade(L, 3.2, 5, wash, { at: [-1.75, 0.4, 0], facing: '-x', shape: 'pointed', t: 0.35, open: 1.5, openH: 2.4, back: shade, frame: tint(wash, 0.03) });
       for (let i = 0; i < 5; i++) b.vault(3.0, 3.4, worn, { at: [0.2, 3.6, -L / 2 + (L / 5) * (i + 0.5)], axis: 'x', squash: 0.42, segs: 10 });
-      b.collider(4.6, L, { at: [-0.4, 0, 0] });
+      b.collider(4.6, L, { at: [18 - 0.4, 0, 4.6] });
     });
 
     // ---- the stable along the left side: an open row of posts and a thatched roof, horses at the wall
@@ -130,7 +130,7 @@ export const diwan: BuildingDef = {
       horse(b, [0.4, 0, -6.1], -Math.PI / 2, 0x6a4a34);
       horse(b, [0.4, 0, -2.1], -Math.PI / 2, 0xd8d0c0);
       horse(b, [0.4, 0, 6.0], -Math.PI / 2, 0x4a342a);
-      b.collider(3, L);
+      b.collider(3, L, { at: [-18.0, 0, 5.6] });
     });
 
     // ---- the court wall and its gate: a pointed arch between two leaning piers

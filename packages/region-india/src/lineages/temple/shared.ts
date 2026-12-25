@@ -221,7 +221,7 @@ export function yardWall(b: Builder, w: number, d: number, h: number, t: number,
     const seg = (cx: number, cz: number, lx: number, lz: number) => {
       b.box(lx, h, lz, color, { at: [cx, 0, cz] });
       b.box(lx + 0.12, 0.12, lz + 0.12, coping, { at: [cx, h, cz] });
-      b.collider(lx, lz, { at: [cx, 0, cz] });
+      b.collider(lx, lz, { at: [at[0] + cx, 0, at[2] + cz] });
     };
     seg(0, -d / 2 + t / 2, w, t);
     b.sym((s) => seg(s * (w / 2 - t / 2), 0, t, d - t * 2));

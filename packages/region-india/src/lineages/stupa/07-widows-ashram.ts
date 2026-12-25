@@ -210,7 +210,7 @@ export const widowsAshram: BuildingDef = {
       b.gable(6.2, 5.4, 1.4, P.khaprail, { at: [0, 2.8, 0], overhang: 0.35, wall: wash });
       b.panel(0.9, 1.9, door, { at: [-1.2, 0, 2.7] });
       b.window(0.8, 0.9, { at: [1.2, 1.1, 2.7], frame: trim, glass: P.lacquerBlack });
-      b.collider(6.2, 5.4);
+      b.collider(6.2, 5.4, { at: [12.6, 0, -15.2] });
     });
     // walls that stop a walker; the court, the hall and the passage are free
     b.sym((s) => b.collider(fw, F, { at: [CX + s * (gw / 2 + fw / 2), 0, Z1 - F / 2] }));
@@ -258,7 +258,7 @@ export const widowsAshram: BuildingDef = {
           b.cyl(0.6, 1.3, P.sintexBlack, { at: [1.4, h * 3 + 0.5, z], segs: 10, ...J });
           b.box(1.3, 0.5, 1.3, P.rccGrey, { at: [1.4, h * 3, z], ...J });
         }
-        b.collider(w, d);
+        b.collider(w, d, { at: [12.3, 0, -1.6] });
       });
       // a tube light over its door
       b.box(0.9, 0.07, 0.07, P.windowLit, { at: [12.3, 2.45, 7.1], ...J });

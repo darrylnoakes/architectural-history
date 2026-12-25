@@ -103,7 +103,7 @@ export const vaishnavaHermitage: BuildingDef = {
       b.kangura(5.3, 0.4, tint(red, 0.03), { at: [0, 4.4, -0.5], d: 4.3, spacing: 0.85, form: 'rounded' });
       b.sym((s) => b.box(0.14, 0.1, 0.14, P.windowLit, { at: [s * 1.95, 1.98, 1.72], jitter: false }));
       b.light([0, 0.82, 2.5], 3.2, 0xffa850);
-      b.collider(5.2, 4.2, { at: [0, 0, -0.5] });
+      b.collider(5.2, 4.2, { at: [0, 0, -12.1] });
     });
     // a pennant on a bamboo beside the shrine
     b.beam([3.3, 0.8, -8.6], [3.3, 6.8, -8.6], 0.07, 0.07, P.bamboo);
@@ -118,7 +118,7 @@ export const vaishnavaHermitage: BuildingDef = {
       b.chhatri(2.5, 3.8, red, { at: [0, 0.72, 0], domeColor: P.chunam, finialColor: red, detailed: false });
       b.box(0.9, 0.35, 1.2, P.chunam, { at: [0, 0.94, 0] });
       b.stairs(1.4, 0.6, 0.8, 3, red, { at: [0, 0, 2.4] });
-      b.collider(2.2, 2.2);
+      b.collider(2.2, 2.2, { at: [9.6, 0, 7.6] });
     });
 
     // ---- the well with its two posts and pulley
@@ -129,7 +129,7 @@ export const vaishnavaHermitage: BuildingDef = {
       b.sym((s) => b.box(0.2, 2.1, 0.25, red, { at: [s * 1.3, 0.2, 0] }));
       b.beam([-1.5, 2.2, 0], [1.5, 2.2, 0], 0.13, 0.13, P.oakDark);
       b.sphere(0.18, P.kalashGold, { at: [1.6, 0.42, 0.9], segs: 6 });
-      b.collider(2.3, 2.3);
+      b.collider(2.3, 2.3, { at: [9.4, 0, -4.6] });
     });
     // a cooking place and wood pile, and the community's cow
     b.box(1.4, 0.35, 0.8, mud, { at: [9.8, 0, -11.4] });
@@ -164,8 +164,8 @@ export const vaishnavaHermitage: BuildingDef = {
         b.box(len + 0.3, 0.28, 5.0, P.limewashOld, { at: [0, 3.25, 0.45], ...J });
         b.box(len + 0.1, 0.4, 0.2, P.lakhauri, { at: [0, 3.53, 2.75], ...J });
       }
-      b.collider(len, 3.2, { at: [0, 0, -0.3] });
     });
+    b.collider(17, 3.2, { at: [-11.7, 0, 0.6], rotY: Math.PI / 2 });
     if (late) b.group({ at: [5.1, 0, 6.4] }, () => {
       b.box(2.6, 0.7, 2.6, tint(P.buffSandstone, -0.05), J);
       b.chhatri(2.1, 3.3, P.buffSandstone, { at: [0, 0.7, 0], roof: 'bangla', arches: 'cusped', finialColor: P.buffSandstone, ...J });

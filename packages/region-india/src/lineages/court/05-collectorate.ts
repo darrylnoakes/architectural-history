@@ -138,7 +138,7 @@ export const collectorate: BuildingDef = {
       panes(b, [-2.4, 2.4].map((z) => ({ x: -1.7, y: 0.3, z, w: 1.1, h: 2.1, f: '-x' as const })), green);
       // muskets in a stand
       for (const z of [-0.7, -0.35, 0, 0.35, 0.7]) b.beam([-3.0, 0.3, z], [-2.5, 1.7, z * 0.5], 0.05, 0.05, P.bark);
-      b.collider(5.4, 8.6, { at: [-0.4, 0, 0] });
+      b.collider(5.4, 8.6, { at: [24.6 - 0.4, 0, 6] });
     });
 
     // ---- the yard: a gravel sweep, trees, writers, carts, the horse shed behind
@@ -155,7 +155,7 @@ export const collectorate: BuildingDef = {
       b.box(3.6, 2.4, 7.4, tint(P.gobarPlaster, 0.04), { at: [-0.6, 0, 0] });
       b.gable(4.6, 7.4, 1.5, P.thatch, { at: [-0.2, 2.4, 0], ridge: 'z', overhang: 0.4, thick: 0.3, wall: P.gobarPlaster });
       panes(b, [-2, 0.6].map((z) => ({ x: 1.2, y: 0, z, w: 1.0, h: 1.9, f: '+x' as const })), P.bark);
-      b.collider(3.6, 7.4, { at: [-0.6, 0, 0] });
+      b.collider(3.6, 7.4, { at: [-24.6 - 0.6, 0, -8] });
     });
     compound(b, { x: 29.5, z0: -22.4, z1: Z, h: 1.3, t: 0.45, color: tint(P.gobarPlaster, 0.05), cap: terrace, gate: 5.6 });
     b.sym((s) => {

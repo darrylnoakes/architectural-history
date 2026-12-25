@@ -344,9 +344,9 @@ export function kushanStupa(b: Builder, c: StupaLook): void {
     b.indoDome(DOME, c.body, { at: [0, y, 0], profile: 'hemisphere', rise: DOME_RISE, segs: 26, rows: 6, finial: 'none' });
     crown(b, DOME_TOP - 0.25, 2.5, 7.0, 7, 1.75, c.stone);
     b.lathe([[DOME + 0.16, y], [DOME + 0.16, y + 0.35], [DOME - 0.05, y + 0.42]], c.trim, { segs: 26 });
-    b.deck(TERR, TERR, TERR_H);
-    b.collider(T1.r * 1.75, T1.r * 1.75);
   });
+  b.deck(TERR, TERR, TERR_H, { at: [0, 0, SZ] });
+  b.collider(T1.r * 1.75, T1.r * 1.75, { at: [0, 0, SZ] });
 }
 
 /** The little stupas round the great one, in the four corners outside the railing. */
@@ -506,12 +506,13 @@ export function vihara(b: Builder, c: ViharaLook): void {
     b.box(1.9, 2.2, 0.25, tint(c.stone, 0.06), { at: [0, y0 + 0.9, z0 + 1.0] });
     b.light([0, y0, -H + RANGE + 1.2], 3.2, 0xffb060);
     b.box(0.2, 0.16, 0.2, P.windowLit, { at: [1.0, y0 + 0.9, z0 + 1.9], jitter: false });
-
-    b.deck(V, V, FLOOR);
-    b.sym((s) => b.collider(RANGE, V, { at: [s * (H - RANGE / 2), 0, 0] }));
-    b.sym((s) => b.collider(H - 1.5, RANGE, { at: [s * (H + 1.5) / 2, 0, H - RANGE / 2] }));
-    b.collider(V, RANGE, { at: [0, 0, -H + RANGE / 2] });
   });
+  // decks and colliders are placed in the building's frame, so they stand outside the group
+  const H = V / 2;
+  b.deck(V, V, FLOOR, { at: [0, 0, VZ] });
+  b.sym((s) => b.collider(RANGE, V, { at: [s * (H - RANGE / 2), 0, VZ] }));
+  b.sym((s) => b.collider(H - 1.5, RANGE, { at: [s * (H + 1.5) / 2, 0, VZ + H - RANGE / 2] }));
+  b.collider(V, RANGE, { at: [0, 0, VZ - H + RANGE / 2] });
 }
 
 /** The brick-and-stone bathing tank beside the monastery, the same in both its stages. */

@@ -199,7 +199,7 @@ export const grassMound: BuildingDef = {
         b.box(4.0, 0.14, 3.7, P.rccGrey, { at: [0, 2.6, 0.1], jitter: false });
         b.panel(0.85, 1.95, P.doorGreen, { at: [-0.7, 0, 1.5], jitter: false });
         b.window(0.8, 0.8, { at: [0.8, 1.1, 1.5], frame: P.doorGreen });
-        b.collider(3.4, 3);
+        b.collider(3.4, 3, { at: [-21.5, 0, 30.4] });
       });
       handPump(b, [-17.8, 0, 31], 0.4);
     }

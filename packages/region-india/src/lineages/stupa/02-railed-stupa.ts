@@ -58,8 +58,8 @@ export const railedStupa: BuildingDef = {
       }
       S.put(b, tint(P.sandstone, 0.02));
       b.box(3.0, 0.75, 0.16, stone, { at: [0, DH, DR + 1.42] });
-      b.collider(DR * 1.7, DR * 1.7);
-      b.deck(3, 2.1, DH, { at: [0, 0, DR + 0.45] });
+      b.collider(DR * 1.7, DR * 1.7, { at: [0, 0, SZ] });
+      b.deck(3, 2.1, DH, { at: [0, 0, SZ + DR + 0.45] });
     });
     // little lamps at the foot of the drum by the gate
     for (const s of [-1, 1]) {
@@ -70,15 +70,16 @@ export const railedStupa: BuildingDef = {
 
     // the monks' quarters: thatched rooms round a yard on the ground where the monastery will stand
     b.box(19, 0.05, 15, P.dungFloor, { at: [0, 0, -14.5] });
-    const row = (x: number, z: number, w: number, rotY: number, th: number) =>
+    const row = (x: number, z: number, w: number, rotY: number, th: number) => {
       b.group({ at: [x, 0, z], rotY }, () => {
         b.box(w + 0.9, 0.3, 4.6, P.mudWall, { at: [0, 0, 0.3] });
         b.box(w, 2.1, 3, P.gobarPlaster, { at: [0, 0.3, 0] });
         const k = Math.round(w / 2.6);
         for (let i = 0; i < k; i++) b.panel(0.8, 1.7, P.oakDark, { at: [-w / 2 + ((i + 0.5) * w) / k, 0.3, 1.5] });
         b.thatchRoof(w, 3, 1.7, th, { at: [0, 2.35, 0], form: 'kirizuma', thick: 0.3, overhang: 0.75, verge: 0.4, ridge: 'none', wall: P.gobarPlaster });
-        b.collider(w, 3);
       });
+      b.collider(w, 3, { at: [x, 0, z], rotY });
+    };
     row(0, -21.6, 13, 0, P.thatch);
     row(-9.8, -13.6, 9, Math.PI / 2, P.thatchOld);
     row(9.8, -13.6, 9, -Math.PI / 2, mix(P.thatch, P.thatchOld, 0.5));

@@ -199,14 +199,14 @@ archSlab(b, w, h, open, openH, light, dark, [x, y, z], facing);
         b.box(5.0, 0.35, 5.0, light, { at: [0, FLOOR, -21.7], jitter: false });
         b.chhatri(4.0, 5.6, light, { at: [0, FLOOR + 0.35, -21.7], detailed: false, domeColor: light, finialColor: light, jitter: false });
       }
-
-      // ---- solid ground for walkers to go round
-      b.collider(24.6, 11, { at: [0, 0, 0] });
-      b.collider(18.4, 18.4, { at: [0, 0, 0] });
-      b.collider(11, 24.6, { at: [0, 0, 0] });
-      b.collider(9.4, 4, { at: [0, 0, 13.6] });
-      b.collider(8, 13, { at: [0, 0, -18.6] });
-      b.sym((s) => b.collider(6.2, 6.2, { at: [s * 7, 0, -21.6] }));
     });
+
+    // ---- solid ground for walkers to go round; colliders do not follow the group, so SHIFT is added here
+    b.collider(24.6, 11, { at: [0, 0, SHIFT] });
+    b.collider(18.4, 18.4, { at: [0, 0, SHIFT] });
+    b.collider(11, 24.6, { at: [0, 0, SHIFT] });
+    b.collider(9.4, 4, { at: [0, 0, SHIFT + 13.6] });
+    b.collider(8, 13, { at: [0, 0, SHIFT - 18.6] });
+    b.sym((s) => b.collider(6.2, 6.2, { at: [s * 7, 0, SHIFT - 21.6] }));
   },
 };

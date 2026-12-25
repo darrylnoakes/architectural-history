@@ -30,8 +30,8 @@ function thatchedBarrack(b: Builder, x: number, z: number, L: number) {
     // oil lamps in two of the doorways
     b.sym((s) => b.panel(0.6, 1.5, P.windowLit, { at: [s * (L / 2 - v - 1.9), 0.9, w + 0.03], depth: 0.02 }));
     b.light([L / 2 - v - 1.9, 2.4, D / 2 - 1], 3.2, 0xffa050);
-    b.collider(L - 2 * v, D - 2 * v);
   });
+  b.collider(L - 2 * v, D - 2 * v, { at: [x, 0, z] });
 }
 
 /** A bell of arms: the small round store where a company's muskets were locked. */
@@ -55,7 +55,7 @@ function magazine(b: Builder, x: number, z: number) {
       for (const k of [-1.5, 1.5]) b.box(0.7, 2.7, 0.8, P.chunam, { at: [s * 3.2, 0, k] });
     });
     b.panel(1.1, 2, P.iron, { at: [0, 0, 2.5], depth: 0.05 });
-    b.collider(15, 12.6);
+    b.collider(15, 12.6, { at: [x, 0, z] });
   });
 }
 

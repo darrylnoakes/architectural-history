@@ -193,7 +193,7 @@ export const worldAshram: BuildingDef = {
       fin.put(b, P.cream);
       b.box(4, 2.8, 4, P.dholpurBeige, { at: [-6, fh * 5 + 0.2, -1.6] });
       b.box(3.4, 1.5, 2.4, P.rccGrey, { at: [4, fh * 5 + 0.2, -2] }); // the concrete water tank of the 1970s
-      b.collider(gw, gd + 1.2, { at: [0, 0, 0.6] });
+      b.collider(gw, gd + 1.2, { at: [gx, 0, gz + 0.6] });
     });
 
     // ---- the school on the left, two storeys with an open gallery; the restaurant on the right
@@ -214,8 +214,8 @@ export const worldAshram: BuildingDef = {
       T.put(b, P.rccGrey);
       C.put(b, P.cream);
       W.put(b, P.windowDark, { jitter: false });
-      b.collider(w, d);
     });
+    b.collider(22, 8, { at: [-20.6, 0, -4.4], rotY: Math.PI / 2 });
     b.group({ at: [21.2, 0, 3], rotY: -Math.PI / 2 }, () => {
       const w = 15, d = 8.4;
       b.box(w, 4, d, P.distemperPink);
@@ -228,7 +228,7 @@ export const worldAshram: BuildingDef = {
       G.put(b, P.windowDark, { jitter: false });
       for (const x of [-4.6, 0, 4.6]) b.window(1.6, 1.3, { at: [x, 1.2, -d / 2], facing: '-z', frame: P.cream });
       b.sym((s) => b.window(1.6, 1.3, { at: [s * (w / 2), 1.2, 0], facing: s > 0 ? '+x' : '-x', frame: P.cream }));
-      b.collider(w, d);
+      b.collider(w, d, { at: [21.2, 0, 3], rotY: -Math.PI / 2 });
     });
     // trees and lamps in the forecourt
     b.tree(6, { at: [23.6, 0, 14.4] });
@@ -270,7 +270,7 @@ export const worldAshram: BuildingDef = {
       for (const x of [-1, 1]) for (const z of [-1, 1]) kiosk(b, 1.9, [x * 5.0, 0.9, z * 4.6], J);
       pot(b, [0, 6.2 + 1.3 + 3.5 * 1.5, 0], J);
       b.light([0, 0.92, 5.2], 4, 0xfff0d0);
-      b.collider(9, 9);
+      b.collider(9, 9, { at: [-18.6, 0, 22.2] });
     });
     if (b.since(2005)) {
       b.group({ at: [17.8, 0, -23] }, () => {
@@ -292,7 +292,7 @@ export const worldAshram: BuildingDef = {
         b.box(w - 4, 2.6, d - 6, P.cream, { at: [0, f * k, -1], ...J });
         for (const x of [-5.4, 5.4]) b.indoDome(1.0, white, { at: [x, f * k, 5], profile: 'bulb', drum: 0.6, finial: 'none', lotus: false, segs: 10, rows: 5, ...J });
         for (const [x, z] of [[-5.4, -4.8], [-3.6, -5]]) b.cyl(0.75, 1.7, P.sintexBlack, { at: [x, f * k, z], segs: 10, ...J });
-        b.collider(w, d);
+        b.collider(w, d, { at: [17.8, 0, -23] });
       });
       // the security gate: a shelter with two walk-through frames and a table for bags
       b.group({ at: [0, 0, 28] }, () => {

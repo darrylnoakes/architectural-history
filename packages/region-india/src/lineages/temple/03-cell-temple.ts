@@ -129,7 +129,7 @@ export const cellTemple: BuildingDef = {
       b.box(4.6, 2.1, 3.2, P.mudWall, { at: [0, 0.3, -0.2] });
       b.panel(0.9, 1.7, tint(P.mudWall, -0.3), { at: [0.6, 0.3, 1.4], facing: '+z' });
       b.gable(4.6, 3.6, 1.5, P.thatch, { at: [0, 2.35, 0], overhang: 0.5, thick: 0.3, wall: P.mudWall });
-      b.collider(4.8, 3.4);
+      b.collider(4.8, 3.4, { at: [9.6, 0, 11.4], rotY: -Math.PI / 2 });
     });
     neem(b, 10, [-9.6, 0, 17], { seed: 3 });
     templeFlag(b, 2.6, [1.7, y0 + H + 0.6, CZ - 1.7]);

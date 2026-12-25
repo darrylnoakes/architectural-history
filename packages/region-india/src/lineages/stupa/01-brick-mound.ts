@@ -77,7 +77,7 @@ export const brickMound: BuildingDef = {
       T.put(b, wood);
       C.put(b, tint(wood, 0.04));
       b.torana(2.3, 4.2, wood, { at: [0, 0, FENCE + 0.35], timber: true, beams: 2 });
-      b.collider(R * 1.8, R * 1.8);
+      b.collider(R * 1.8, R * 1.8, { at: [0, 0, SZ] });
     });
 
     // a trodden way in, and another back to the huts

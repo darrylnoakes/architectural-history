@@ -155,7 +155,7 @@ function build(b: Builder): void {
       boxes(b, [[0, 0.25, s * 2.2, 0.7, 1.7, 0.5]], P.hoardingRed);
       wallRects(b, [[0, 1.3, 0.4, 0.4]], P.windowLit, [-0.35, 0, s * 2.2], '-x', 0.02);
       wallRects(b, [[0, 1.3, 0.4, 0.4]], P.windowLit, [0.35, 0, s * 2.2], '+x', 0.02);
-      b.collider(1.2, 4, { at: [0, 0, s * 3.0] });
+      b.collider(1.2, 4, { at: [29, 0, -10.5 + s * 3.0] }); // in the building's frame: colliders do not follow a group
     });
     boxes(b, [[-2.6, 4.94, 0, 1.4, 0.07, 6], [2.6, 4.94, 0, 1.4, 0.07, 6]], P.windowLit, { under: true, glow: true });
     b.light([0, 0.1, 0], 8, 0xeaf2ff);

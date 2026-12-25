@@ -151,7 +151,7 @@ export const districtCourts: BuildingDef = {
       const w = (x: number, z: number, ww: number, d: number) => {
         b.box(ww, h, d, brick, { at: [x, 0, z] });
         b.box(ww + 0.14, 0.16, d + 0.14, band, { at: [x, h, z] });
-        b.collider(ww, d, { at: [x, 0, z] });
+        b.collider(ww, d, { at: [16 + x, 0, -19 + z] });
       };
       w(0, -hd, hw * 2 + 0.5, 0.5);
       w(-hw / 2 - 0.9, hd, hw - 1.6, 0.5);
@@ -166,7 +166,7 @@ export const districtCourts: BuildingDef = {
       b.box(9.4, 0.3, 5.6, band, { at: [0, 3.6, -0.8] });
       b.box(8.8, 0.5, 5.0, brick, { at: [0, 3.9, -0.8] });
       b.panel(1.3, 2.3, P.iron, { at: [0, 0, 1.8], depth: 0.08 });
-      b.collider(9, 5.2, { at: [0, 0, -0.8] });
+      b.collider(9, 5.2, { at: [16, 0, -19 - 0.8] });
     });
 
     // ---- the yard: drive, trees, sheds of the lawyers and writers

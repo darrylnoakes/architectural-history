@@ -150,7 +150,7 @@ export const touristBungalow: BuildingDef = {
         }
         for (const x of spread(12, -4.7, 4.7)) b.box(0.1, 0.1, 0.06, lamps[Math.abs(Math.round(x * 3)) % 4]!, { at: [x, 5.0, 4.94], jitter: false });
         b.light([0, 0, 7], 7, 0xffc0d0);
-        b.collider(9.6, 9.6, {});
+        b.collider(9.6, 9.6, { at: [-16.2, 0, 4.0] });
       });
     }
 

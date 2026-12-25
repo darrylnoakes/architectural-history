@@ -75,7 +75,7 @@ export const guptaMonastery: BuildingDef = {
       b.gable(W - 1, D - 1.4, 2.0, P.khaprail, { at: [0, 3.86, -0.1], overhang: 0.75, wall: P.oakDark, thick: 0.18 });
       b.box(1.8, 0.8, 1.2, stone, { at: [0, 0.6, -3.1] });
       b.sym((s) => b.box(0.7, 0.05, 5.4, P.rushMat, { at: [s * 2.6, 0.62, 1.2] }));
-      b.collider(W, 1, { at: [0, 0, -D / 2 + 0.7] });
+      b.collider(W, 1, { at: [-22.1 - D / 2 + 0.7, 0, -18], rotY: Math.PI / 2 });
     });
     b.box(3.4, 0.06, 4.0, P.sandstone, { at: [0, 0, -2.6] });
 

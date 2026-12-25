@@ -51,7 +51,7 @@ export const assemblyHall: BuildingDef = {
       b.box(22.4, FL, 14.6, P.gobarPlaster, { at: [0, 0, 0] });
       b.box(22.0, 0.04, 14.2, P.dungFloor, { at: [0, FL, 0] });
       b.stairs(3.4, FL, 1.2, 3, P.gobarPlaster, { at: [0, 0, 7.9] });
-      b.deck(22.4, 14.6, FL);
+      b.deck(22.4, 14.6, FL, { at: [-3, 0, HZ] });
 
       // ---- forty posts: the aisles low, the nave tall, the middle row up to the ridge
       for (const z of ZS) {
@@ -113,7 +113,7 @@ export const assemblyHall: BuildingDef = {
       b.box(1.8, 0.3, 1.2, tint(P.gobarPlaster, 0.05), { at: [0, FL + 0.55, -4.7] });
       b.box(1.7, 0.1, 1.1, P.saffron, { at: [0, FL + 0.85, -4.7] });
       for (const [x, z] of [[-3.4, -1.6], [0, -1.4], [3.4, -1.6], [-3.4, 1.4], [3.4, 1.4]]) b.box(2.0, 0.03, 1.3, P.sand, { at: [x, FL + 0.04, z] });
-      b.collider(4.2, 2, { at: [0, 0, -4.6] });
+      b.collider(4.2, 2, { at: [-3, 0, HZ - 4.6] });
     });
 
     // ---- the treasury: thick mud walls under a flat mud roof, one door, and the guard's shelter
@@ -127,7 +127,7 @@ export const assemblyHall: BuildingDef = {
       b.panel(1.05, 1.8, tint(wood, -0.08), { at: [0, 0.42, 2.42], depth: 0.12 });
       b.box(1.2, 0.12, 0.12, P.iron, { at: [0, 1.35, 2.6] });
       b.stairs(1.6, 0.4, 0.7, 2, P.gobarPlaster, { at: [0, 0, 3.2] });
-      b.collider(6.6, 5.8);
+      b.collider(6.6, 5.8, { at: [15.4, 0, -8] });
       // the guard's lean-to, with spears and a shield against the wall
       b.sym((s) => b.cyl(0.08, 2.1, wood, { at: [s * 1.1 + 4.0 - 6.4, 0, 5.0], segs: 5 }));
       b.beam([-2.4, 2.6, 2.4], [-2.4, 2.0, 5.4], 2.9, 0.2, thatch);

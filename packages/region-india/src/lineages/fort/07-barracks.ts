@@ -68,7 +68,7 @@ function range(b: Builder, x: number, z: number, L: number, core: number, floors
       b.panel(0.9, 1.8, P.windowDark, { at: [-L / 2 - 3.4, 5.8, 0], facing: '-x', shape: 'round', depth: 0.04 });
     }
     b.sym((s) => b.light([s * L * 0.28, 3.2, D / 2 - 1.2], 4, electric ? 0xffd9a0 : 0xffa858));
-    b.collider(L, D);
+    b.collider(L, D, { at: [x, 0, z] });
   });
 }
 
@@ -85,7 +85,7 @@ function horseLines(b: Builder, cx: number, cz: number, L: number, horses: boole
   b.box(L, 0.8, 0.7, P.limewashOld, { at: [0, 0, 0] });
   b.gable(L, 5, 1.4, P.khaprail, { at: [0, 2.6, 0], ridge: 'x', overhang: 0.4, wall: BRICK, thick: 0.16 });
   if (horses) for (let i = 0; i < 5; i++) horse(b, [-L / 2 + 3 + i * 5, 0, 1.5], Math.PI, [0x6b4630, 0x3f2c22, 0x7a5a3c][i % 3]);
-  b.collider(L, 5);
+  b.collider(L, 5, { at: [cx, 0, cz], rotY: -Math.PI / 2 });
   });
 }
 
@@ -110,7 +110,7 @@ function ridingSchool(b: Builder, x: number, z: number) {
     b.panel(4.3, 4.9, TRIM, { at: [0, 0, D / 2], shape: 'round', depth: 0.05 });
     b.panel(3.7, 4.6, P.doorGreen, { at: [0, 0, D / 2 + 0.05], shape: 'round', depth: 0.05 });
     b.panel(1.7, 1.7, P.windowDark, { at: [0, H + 0.9, D / 2 + 0.02], shape: 'circle', depth: 0.05 });
-    b.collider(W, D);
+    b.collider(W, D, { at: [x, 0, z] });
   });
 }
 
@@ -146,8 +146,8 @@ function indianGate(b: Builder) {
     b.box(2.8, 0.2, 2.8, P.rccGrey, { at: [7.6, 2.5, -1.4] });
     b.panel(0.9, 1.1, P.windowLit, { at: [7.6, 1, -0.3], depth: 0.03 });
     b.light([5.2, 2.4, 0.4], 4, 0xffe2b4);
-    b.collider(1.4, 1.4, { at: [3.2, 0, 0] });
-    b.collider(1.4, 1.4, { at: [-3.2, 0, 0] });
+    b.collider(1.4, 1.4, { at: [17.5 + 3.2, 0, 37.6] });
+    b.collider(1.4, 1.4, { at: [17.5 - 3.2, 0, 37.6] });
   });
   // the memorial: a plain tapering stone on steps at the edge of the parade ground
   b.group({ at: [6, 0, 19.5] }, () => {
@@ -155,7 +155,7 @@ function indianGate(b: Builder) {
     b.cyl(1.05, 4.8, P.buffSandstone, { at: [0, 0.9, 0], rTop: 0.7, segs: 4, rotY: Math.PI / 4 });
     b.pyramid(1, 1, 0.6, P.buffSandstone, { at: [0, 5.7, 0] });
     b.panel(0.8, 1.2, P.black, { at: [0, 1.7, 0.72], depth: 0.04 });
-    b.collider(3.4, 3.4);
+    b.collider(3.4, 3.4, { at: [6, 0, 19.5] });
   });
 }
 
@@ -176,7 +176,7 @@ function tankOnPlinth(b: Builder) {
       b.cyl(1.25, 0.75, tint(ol, 0.02), { at: [0, 1.12, -0.3], rTop: 0.85, segs: 8 });
       b.log(0.11, 4.4, dark, { at: [0, 1.4, 2.6], axis: 'z', segs: 6 });
     });
-    b.collider(5.2, 8.6);
+    b.collider(5.2, 8.6, { at: [6, 0, 28.6], rotY: Math.PI / 2 });
   });
   // low clipped blocks on a sloping bed facing the road, evenly spaced: no letters are meant
   const T = new Bag(), f = fr([-26, 0, 28.6]);
@@ -213,8 +213,8 @@ function build(b: Builder) {
     b.sym((s) => b.panel(1, 1.6, P.windowLit, { at: [s * 3, 1.3, 1.1], depth: 0.03 }));
     b.panel(1.2, 2.3, P.doorGreen, { at: [0, 0.5, 1.1], depth: 0.03 });
     b.light([0, 2.6, 2.6], 3.5, indian ? 0xffd9a0 : 0xffa858);
-    b.collider(9.4, 7.4);
   });
+  b.collider(9.4, 7.4, { at: [27, 0, 0.4], rotY: -Math.PI / 2 });
   well(b, 1.4, [22.6, 0, -9.4], P.lakhauri);
   // young trees in straight lines along the roads and between the ranges
   for (const [i, x] of [-38, -18, 2].entries()) neem(b, 7.5 + (i % 2) * 0.6, [x, 0, 5.2], { seed: 30 + i });

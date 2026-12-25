@@ -169,7 +169,7 @@ export const dynasticShrine: BuildingDef = {
       }
       b.cyl(0.11, 2.5, wood, { at: [2.3, 0.4, -8.3], segs: 6 });
       b.beam([1.2, 3.35, 0], [2.7, 2.75, 0], 17.4, 0.16, tile);
-      b.collider(5, 17.4);
+      b.collider(5, 17.4, { at: [-16.6, 0, -4] });
     });
     // the well: the inscription speaks of a garden, a tank and a well
     b.lathe([[0.95, 0], [1.35, 0], [1.35, 0.7], [0.95, 0.7], [0.95, 0.05]], brick, { at: [14.2, 0, 8.5], segs: 14 });
