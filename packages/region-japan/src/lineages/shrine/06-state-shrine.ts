@@ -85,7 +85,7 @@ export const stateShrine: BuildingDef = {
       b.box(W + 1.8, 0.3, D + 1.8, stone, Q);
       b.box(W, fl, D, tint(wood, -0.08), { at: [0, 0.3, 0], ...Q });
       posts(b, [...xs.flatMap((x) => [[x, -2.8], [x, 2.8]] as [number, number][]), [-6.2, 0], [6.2, 0]], 0.16, 0.3, y0 + h, wood);
-      gallery(b, W, D, 0.85, 0.3 + fl - 0.06, wood, undefined, 3.6, 0.3);
+      gallery(b, W, D, 0.85, 0.3 + fl - 0.06, wood, undefined, 3.6, 0.3, [0, 0, FZ]);
       const T = new Bag();
       for (const y of [y0 + h - 0.26, y0 + 2.05]) {
         for (const z of [-2.8, 2.8]) T.box(0, y, z, W + 0.4, 0.24, 0.22);

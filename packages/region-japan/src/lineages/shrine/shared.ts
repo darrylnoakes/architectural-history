@@ -400,7 +400,7 @@ export function honden(b: Builder, o: HondenOpts): void {
     b.group({ at: [0, base, 0] }, () => {
       b.box(W, 0.16, D, timber, { at: [0, floor - 0.16, 0], ...Q });
       posts(b, o.xs.flatMap((x) => [[x, -Z], [x, Z]] as Pt[]), 0.14, 0.28, floor + wallH, timber);
-      gallery(b, W, D, 0.95, floor - 0.1, timber, o.rail, o.steps ?? 2);
+      gallery(b, W, D, 0.95, floor - 0.1, timber, o.rail, o.steps ?? 2, 0, [o.at[0], o.at[1] + base, o.at[2]]);
       // the screens that end the side verandas
       b.sym((s) => b.box(0.85, 1.5, 0.07, o.wall, { at: [s * (X + 0.5), floor - 0.1, -Z + 0.1], ...Q }));
       b.sym((s) => b.box(1.0, 0.1, 0.13, o.rail, { at: [s * (X + 0.5), floor + 1.4, -Z + 0.1], ...Q }));
@@ -499,8 +499,11 @@ export function bracketBlocks(b: Builder, xs: number[], zs: number[], y: number,
   T.put(b, color);
 }
 
-/** A boarded walk with a railing along the front and sides of a w × d hall, its floor at y; open for `gap` in the middle, with steps. */
-export function gallery(b: Builder, w: number, d: number, depth: number, y: number, color: number, rail: number | undefined, gap: number, foot = 0): void {
+/**
+ * A boarded walk with a railing along the front and sides of a w × d hall, its floor at y; open for `gap` in the middle, with steps.
+ * `origin` is where the group it is drawn in stands in the building's frame: the walkable deck does not follow a group.
+ */
+export function gallery(b: Builder, w: number, d: number, depth: number, y: number, color: number, rail: number | undefined, gap: number, foot = 0, origin: Vec3 = [0, 0, 0]): void {
   const F = new Bag(), R = new Bag();
   const [X, Z] = [w / 2 + depth, d / 2 + depth];
   F.box(0, y - 0.14, Z - depth / 2, 2 * X, 0.14, depth);
@@ -520,7 +523,7 @@ export function gallery(b: Builder, w: number, d: number, depth: number, y: numb
   for (let i = 0; i < n; i++) F.box(0, foot, Z + 0.15 + i * 0.3, gap, (y - foot) * (1 - (i + 1) / (n + 1)), 0.32);
   F.put(b, color);
   R.put(b, rail ?? color);
-  b.deck(2 * X, 2 * Z - depth, y, { at: [0, 0, depth / 2] });
+  b.deck(2 * X, 2 * Z - depth, origin[1] + y, { at: [origin[0], 0, origin[2] + depth / 2] });
 }
 
 /** An open hall: posts, a low floor and a roof, no walls (worship hall or dance stage). */

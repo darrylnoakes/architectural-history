@@ -1183,7 +1183,6 @@ export function plainHall(b: Builder, s: PlainHallSpec): void {
       b.box(0.24, s.h, 0.24, timber, { at: [px, base, (v > 0 ? zv : zf) - 0.1] });
     }
     b.box(s.w + 0.1, 0.3, 0.26, timber, { at: [0, base + s.h - 0.3, (v > 0 ? zv : zf) - 0.1] });
-    if (v > 0) b.deck(s.w, v, base, { at: [0, 0, zf + v / 2] });
     if (s.door ?? true) b.panel(1.5, Math.min(2.3, s.h - 0.4), timber, { at: [0, base, zf], facing: '+z', depth: 0.06 });
     const nw = s.windows ?? 0;
     for (let i = 0; i < nw; i++) {
@@ -1211,4 +1210,10 @@ export function plainHall(b: Builder, s: PlainHallSpec): void {
     });
   });
   b.collider(s.w, D, { at: [s.at[0], 0, s.at[1]], rotY: s.rotY ?? 0 });
+  if (v > 0) {
+    // the veranda floor: decks do not follow a group, so it is placed in the building's own frame
+    const r = s.rotY ?? 0;
+    const lz = zf + v / 2;
+    b.deck(s.w, v, base, { at: [s.at[0] + lz * Math.sin(r), 0, s.at[1] + lz * Math.cos(r)], rotY: r });
+  }
 }

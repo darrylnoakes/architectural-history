@@ -285,7 +285,7 @@ export const macellum: BuildingDef = {
     b.group({ at: [0, 0, fz + 0.55] }, () => {
       for (const sx of [-1, 1]) {
         b.column(0.26, 4.4, P.marble, { at: [sx * 1.6, 0.3, 0.3], order: 'corinthian', segs: 6 });
-        b.collider(0.6, 0.6, { at: [sx * 1.6, 0, 0.3] });
+        b.collider(0.6, 0.6, { at: [sx * 1.6, 0, fz + 0.55 + 0.3] }); // colliders do not follow the group
         b.box(0.6, 6.4, 0.7, P.travertine, { at: [sx * 2.2, 0, -0.9] });
       }
       b.box(4.8, 0.6, 1.5, P.marble, { at: [0, 4.7, -0.1] });

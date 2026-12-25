@@ -162,7 +162,7 @@ export const throughStation: BuildingDef = {
       for (const face of ['+z', '-z'] as const) b.panel(2.6, 2.3, P.sugiBoard, { at: [face === '+z' ? -1.0 : 1.0, PLAT, face === '+z' ? d / 2 : -d / 2], facing: face, depth: 0.1 });
       b.curvedRoof(w, d, 1.7, P.ibushiTileOld, { at: [0, h, 0], form: 'xuanshan', overhang: 0.9, verge: 0.5, sag: 0, ridgeEnds: 'none', ridgeH: 0.26, wall: P.yakisugi, segs: 2 });
       bales(b, [2.2, PLAT, d / 2 + 0.05], 3, 2, 1);
-      b.collider(w + 1.2, d + 0.8, {});
+      b.collider(w + 1.2, d + 0.8, { at: [17.4, 0, 4.2] }); // colliders do not follow the group
     });
     b.group({ at: [-18.6, 0, 3.4] }, () => {
       b.box(2.9, 3.4, 2.9, brick, {});
@@ -174,8 +174,8 @@ export const throughStation: BuildingDef = {
       boxes(b, rib, tint(iron, 0.06));
       b.log(0.12, 2.6, iron, { at: [0, 3.3, -2.4], axis: 'z', segs: 6 });
       b.box(0.24, 1.2, 0.24, P.rushMat, { at: [0, 2.2, -3.6] });
-      b.collider(3.0, 3.0, {});
     });
+    b.collider(3.0, 3.0, { at: [-18.6, 0, 3.4] }); // colliders do not follow a group
     b.box(0.2, 6.6, 0.2, P.white, { at: [-20.6, 0, -2.3] });
     b.box(1.3, 0.26, 0.06, P.doorRed, { at: [-20.0, 5.9, -2.2] });
     b.box(0.22, 0.2, 0.2, P.windowLit, { at: [-20.75, 5.75, -2.3] });

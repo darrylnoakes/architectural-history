@@ -125,7 +125,7 @@ export const kunquPavilion: BuildingDef = {
       for (const x of [-SC, SC]) b.box(0.6, FLOOR + 1.0, 0.6, stone, { at: [x, -1.0, 0] });
       b.box(SC * 2 + 0.6, 0.3, SC * 2 + 0.6, stone, { at: [0, FLOOR - 0.3, 0] });
       b.box(SC * 2 + 0.2, 0.05, SC * 2 + 0.2, tint(P.tungOilWood, -0.05), { at: [0, FLOOR, 0], jitter: false });
-      b.deck(SC * 2 + 0.4, SC * 2 + 0.4, FLOOR + 0.05);
+      b.deck(SC * 2 + 0.4, SC * 2 + 0.4, FLOOR + 0.05, { at: [0, 0, SZ] }); // decks do not follow the group
       // a short bridge from the bank behind to the dressing room door
       b.box(2.2, 0.3, 1.2, stone, { at: [0, FLOOR - 0.3, SC + 0.9] });
       // columns, beams, and the lattice screen across the back with its two doors

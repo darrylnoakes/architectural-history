@@ -327,8 +327,8 @@ export const highSpeedStation: BuildingDef = {
       b.box(2.5, 2.9, L, mix(P.white, P.aluminium, 0.2), { at: [0, 0.35, 0] });
       b.sym((s) => b.box(0.04, 1.1, L - 1.6, P.glassDark, { at: [s * 1.26, 1.55, 0.4], mat: 'glass', jitter: false }));
       b.box(2.52, 0.35, L, P.cladGreen, { at: [0, 0.45, 0], jitter: false });
-      b.collider(2.5, L);
     });
+    b.collider(2.5, 11.8, { at: [-37.6, 0, 2.0] }); // the bus: colliders do not follow a group
     // lamps, figures with luggage, trees along the front and the ends
     for (const x of [-36, -18, 18, 36]) lamp(b, 'modern', [x, 0.05, 23.6], Math.PI);
     for (const x of [-12, 12]) b.light([x, 0, ROAD.z0 + 4.0], 7, 0xfff1dc);

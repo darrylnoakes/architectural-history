@@ -99,8 +99,6 @@ function block(b: Builder, court: 1 | -1, c: { brick: number; conc: number; rend
   b.box(2.6, 0.18, 1.3, conc, { at: [0, 2.55, TZ1 + 0.65] });
   b.panel(0.5, 0.3, P.windowLit, { at: [1.1, 2.0, TZ1], facing: '+z', depth: 0.04 });
   b.light([0, 0, TZ1 + 1.0], 3.0);
-  b.collider(W, Z1 - Z0, { at: [0, 0, ZC] });
-  b.collider(TW, TZ1 - Z1, { at: [0, 0, (Z1 + TZ1) / 2] });
 }
 
 export const cooperativeFlats: BuildingDef = {
@@ -160,6 +158,11 @@ export const cooperativeFlats: BuildingDef = {
 
     b.group({ at: [-BX, 0, 0] }, () => block(b, 1, c));
     b.group({ at: [BX, 0, 0] }, () => block(b, -1, c));
+    // colliders do not follow a group: each block and its stair tower in the building's own frame
+    for (const x of [-BX, BX]) {
+      b.collider(W, Z1 - Z0, { at: [x, 0, ZC] });
+      b.collider(TW, TZ1 - Z1, { at: [x, 0, (Z1 + TZ1) / 2] });
+    }
 
     // ---- the court: a path, a rubber-floored playground with swings, a slide and a sandpit, benches and trees
     const cx = BX - W / 2; // half width of the court

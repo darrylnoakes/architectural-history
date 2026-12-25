@@ -398,6 +398,9 @@ export function panchi(b: Builder, x: number, z: number, R: number, stone: numbe
   const depth = 1.3;
   const water = -0.75;
   const bw = o?.bridgeW ?? 2.2;
+  // the bridge: its length and the rise of its hump
+  const L = R + 1.2;
+  const rise = 0.9;
   b.group({ at: [x, 0, z], rotY: 0 }, () => {
     // the hollow: carried 2 m behind the stone sides, the strip over it paved
     const out: [number, number][] = [];
@@ -444,8 +447,6 @@ export function panchi(b: Builder, x: number, z: number, R: number, stone: numbe
       for (const px of [bw / 2 + 0.25, bw / 2 + 0.25 + l / 2, R]) b.box(0.18, 0.85, 0.18, rail, { at: [s * px, 0.12, 0.0], jitter: false });
     });
     // the bridge: a humped stone arch from the north edge to the curve
-    const L = R + 1.2;
-    const rise = 0.9;
     const prof: [number, number][] = [];
     const N = 8;
     for (let i = 0; i <= N; i++) {
@@ -475,8 +476,9 @@ export function panchi(b: Builder, x: number, z: number, R: number, stone: numbe
       }
       b.extrude(pts, 0.16, rail, { at: [s * (bw / 2 - 0.08), 0, L / 2 - 0.6], rotY: -Math.PI / 2 });
     });
-    b.deck(bw - 0.3, L, 0.12 + rise, { at: [0, 0, L / 2 - 0.6], yEnds: 0.12 });
   });
+  // decks do not follow a group: the bridge in the building's own frame
+  b.deck(bw - 0.3, L, 0.12 + rise, { at: [x, 0, z + L / 2 - 0.6], yEnds: 0.12 });
 }
 
 /**

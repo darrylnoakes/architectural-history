@@ -84,8 +84,8 @@ export const stallsInTheRuins: BuildingDef = {
     b.group({ at: [12.2, 0, 3.6] }, () => {
       for (const s of [-1, 1]) b.box(0.6, 3.0, 0.8, P.cotto, { at: [0, 0, s * 1.2] });
       b.archWall(3.2, 1.2, 0.6, P.cotto, { at: [0, 2.6, 0], facing: '+x', openings: 1, openW: 1.6, openH: 0.8, shape: 'round' });
-      b.collider(0.8, 3.2);
     });
+    b.collider(0.8, 3.2, { at: [12.2, 0, 3.6] });
 
     // weeds and trodden earth over the old paving
     for (let i = 0; i < 10; i++) {

@@ -82,7 +82,7 @@ export const gasStation: BuildingDef = {
       b.box(W + 0.1, 0.35, D + 0.1, green, { at: [xc, 0, zc] });
       b.box(W, H - 0.35, D, white, { at: [xc, 0.35, zc] });
       b.box(W + 0.1, 0.12, D + 0.1, tint(white, -0.04), { at: [xc, H, zc], jitter: false });
-      b.collider(W, D, { at: [xc, 0, zc] });
+      b.collider(W, D, { at: [DX + xc, 0, zc] }); // colliders do not follow the group
       // the raised sign panel over the office
       b.box(OX - BX0, 1.0, D * 0.6, white, { at: [(BX0 + OX) / 2, H, BZ1 - D * 0.3] });
       b.box(OX - BX0 + 0.08, 0.1, D * 0.6 + 0.08, tint(white, -0.04), { at: [(BX0 + OX) / 2, H + 1.0, BZ1 - D * 0.3], jitter: false });
@@ -143,7 +143,7 @@ export const gasStation: BuildingDef = {
       b.box(4.8, 0.18, 1.0, P.concreteWhite, { at: [(cx0 + cx1) / 2, 0, ISLAND] });
       pump(b, 1.8, ISLAND, red);
       pump(b, 4.4, ISLAND, red);
-      b.collider(4.8, 1.0, { at: [(cx0 + cx1) / 2, 0, ISLAND] });
+      b.collider(4.8, 1.0, { at: [DX + (cx0 + cx1) / 2, 0, ISLAND] });
       // an oil rack and a water can on the island, an air post at its end
       b.box(0.5, 0.9, 0.35, green, { at: [3.1, 0.18, ISLAND] });
       b.cyl(0.05, 1.1, red, { at: [5.7, 0, ISLAND], segs: 6 });
