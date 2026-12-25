@@ -398,7 +398,8 @@ export function honden(b: Builder, o: HondenOpts): void {
     if (base > 0.5) for (let i = 0; i < 3; i++) b.box(2.4, (base * (3 - i)) / 4, 0.34, P.ishigaki, { at: [0, 0, D / 2 + o.front + 2.17 + i * 0.32], ...Q });
     b.box(W + 0.7, 0.28, D + 0.7, P.shikkuiAged, { at: [0, base, 0], ...Q });
     b.group({ at: [0, base, 0] }, () => {
-      b.raisedFloor(W, D, floor, timber, { r: 0.14, stones: P.ishigaki, postsTo: floor + wallH, xs: o.xs, zs: [-Z, Z], ...Q });
+      b.box(W, 0.16, D, timber, { at: [0, floor - 0.16, 0], ...Q });
+      posts(b, o.xs.flatMap((x) => [[x, -Z], [x, Z]] as Pt[]), 0.14, 0.28, floor + wallH, timber);
       gallery(b, W, D, 0.95, floor - 0.1, timber, o.rail, o.steps ?? 2);
       // the screens that end the side verandas
       b.sym((s) => b.box(0.85, 1.5, 0.07, o.wall, { at: [s * (X + 0.5), floor - 0.1, -Z + 0.1], ...Q }));
@@ -423,7 +424,7 @@ export function honden(b: Builder, o: HondenOpts): void {
         if (o.gilt) b.panel(0.16, 0.34, P.gold, { at: [cx, floor + 0.75, Z + 0.09], facing: '+z', depth: 0.03, ...Q });
       }
       // one-step brackets with frog-leg struts between them, front and sides
-      b.bracketBand(W, D, timber, { at: [0, floor + wallH, 0], ...br, ...Q });
+      bracketBlocks(b, o.xs, [-Z, Z], floor + wallH, bh, timber);
       b.box(W - 0.05, bh, D - 0.05, o.wall, { at: [0, floor + wallH, 0], ...Q });
       const inner = (i: number) => (o.paint ? o.paint[i % o.paint.length] : undefined);
       for (let i = 0; i + 1 < o.xs.length; i++) frogStrut(b, (o.xs[i] + o.xs[i + 1]) / 2, floor + wallH + 0.05, Z + 0.1, Math.min(0.85, bh / 0.44), timber, inner(i));

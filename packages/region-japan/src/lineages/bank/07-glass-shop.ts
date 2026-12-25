@@ -8,7 +8,7 @@ export const glassShop: BuildingDef = {
   date: '1989',
   summary:
     'In 1987 the church decided to move out of town, and the old bank seemed certain to be pulled down. Townspeople campaigned for it, and in 1988 the city and a group of local businesses set up a company, named Kurokabe (黒壁, black wall) after the building, with 130 million yen, 40 million of it from the city. ' +
-    'They took off the white mortar and the church porch, made the walls black again, and opened it in 1989 as a shop for glass, a trade the town had never had. ' +
+    'They took off the white mortar and the church porch, made the walls black again, and opened it in 1989 as a shop for glass, a trade with no history in the town. ' +
     'Workshops, cafes and galleries followed in the empty shops round it. The old centre, almost deserted, was drawing about two million visitors a year by the early 2000s, and other towns with failing centres came to see how it was done.',
   materials: ['black lime plaster, renewed', 'granite base', 'grey clay tiles', 'blown glass', 'stone paving'],
   lookFor: [

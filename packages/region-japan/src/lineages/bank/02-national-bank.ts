@@ -16,7 +16,7 @@ export const nationalBank: BuildingDef = {
   style: 'Early Meiji, storehouse construction with Western trim (giyofu)',
   date: '1879',
   summary:
-    'The banking law of 1872, taken from the American one, let private companies issue notes, and after it was loosened in 1876 one hundred and fifty-three “national” banks opened within three years, each known by its number. They were private banks: many lived on the bonds that former samurai had been given for their stipends. ' +
+    'The banking law of 1872, taken from the American one, let private companies issue notes, and after it was loosened in 1876 there was a rush: by 1879 there were one hundred and fifty-three “national” banks, each known by its number. They were private banks: many lived on the bonds that former samurai had been given for their stipends. ' +
     'Local builders had no pattern for a bank, so they used the strongest thing they knew, the fireproof storehouse, and gave it a Western face: plaster ruled like blocks of stone, sash windows with iron shutters, an arched porch. ' +
     'Behind the counter the cash went into a storehouse of the old kind.',
   materials: ['timber frame in thick earth and lime plaster', 'granite', 'grey clay tiles', 'iron shutters', 'imported window glass'],

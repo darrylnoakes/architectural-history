@@ -23,7 +23,7 @@ export const tallMachiya: BuildingDef = {
     { year: 2015, note: 'The last owner has died or moved away, and the house is one of the millions of empty homes (akiya) in Japan, about one in seven. Slipped tiles are covered with a blue tarpaulin held down by sandbags. Next it will be sold, or cleared for two parked cars.' },
   ],
   lookFor: [
-    { label: 'Full second storey (hon-nikai)', note: 'The upper rooms are as high as the lower ones, and the eaves stand about 6 m above the street, half as high again as next door’s.', at: [-0.4, 5.6, UP + 0.15] },
+    { label: 'Full second storey (hon-nikai)', note: 'The upper rooms are as high as the lower ones, and the eaves stand about 6 m above the street, half as high again as next door’s.', at: [-0.4, 5.45, UP + 0.45] },
     { label: 'Railed upper window', note: 'Sliding windows of lattice and glass the width of the room, with a low rail to lean on. Looking down on the street is allowed now.', at: [-1.1, 3.95, UP + 0.4] },
     { label: 'Glass behind the lattice', note: 'Window glass was imported and dear until about 1900. The bars stay, because the street still passes a pace away.', at: [-1.9, 1.7, FRONT + 0.15] },
     { label: 'Door lamp', note: 'First an oil lamp in a glass case; the town had electric light from about 1900.', at: [1.65, 2.5, FRONT + 0.4] },
@@ -127,8 +127,8 @@ export const tallMachiya: BuildingDef = {
     if (mortar) {
       const col = [P.danchiCream, P.mortarGrey, P.sidingBeige][L.style];
       const [x0, x1] = mm(-0.02, W + 0.02);
-      const zf = FRONT + 0.12;
-      // a flat front up past the eave, in two tones
+      const zf = FRONT + 0.42; // far enough out to hide the old eave
+      // a flat front up past the eave
       new Geo().box(x0, x1, 2.55, 6.75, UP - 0.05, zf, true).put(b, empty ? tint(col, -0.09) : col);
       new Geo().box(x0 - 0.04, x1 + 0.04, 6.75, 6.85, UP - 0.1, zf + 0.05, true).box(x0, x1, 2.5, 2.62, FRONT, FRONT + 0.95, true).put(b, tint(col, -0.16));
       for (const u of [W * 0.27, W * 0.73]) {
@@ -152,7 +152,7 @@ export const tallMachiya: BuildingDef = {
         b.light([xc, 0, FRONT + 1.0], 3, 0xf4ecd8);
       }
       b.window(LW - 0.36, 2.1, { at: [lx, 0.03, FRONT - 0.04], facing: '+z', frame: P.aluminium, border: 0.05, bars: [2, 1], glass: empty ? P.cladGrey : P.windowDark });
-      acUnit(b, [X(room), 2.62, FRONT + 0.42]);
+      acUnit(b, [X(0.5), 2.62, FRONT + 0.68]);
     }
     // ---- the blue tarpaulin and its sandbags, on the part of the roof that is always drawn; weeds
     if (empty) {

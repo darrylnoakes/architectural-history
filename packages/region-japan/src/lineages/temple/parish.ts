@@ -21,7 +21,7 @@ export interface ParishOpts {
 export const HALL = { x: 0, z: -10, W: 19.6, D: 16.5, floor: 1.2, H: 3.9 };
 const br = { size: 0.32, tiers: 2 as const };
 export const HALL_ROOF_Y = HALL.floor + HALL.H + bracketBandHeight(br) + 0.2;
-const RISE = 5.7;
+const RISE = 5.2;
 const hallRoof: CurvedRoofOpts = { overhang: 2.4, drop: 0.7, sag: 0.3, upturn: 0.2, sweep: 1, gableAt: 0.36, verge: 1.0 };
 /** Front edge of the hall's wall and of the porch (kohai) roof. */
 export const HALL_F = HALL.z + HALL.D / 2;

@@ -19,7 +19,8 @@ const BAL = 1.15;
 const SX = -9.6; // both slabs are centred here
 const AZ = 10.2; // the front slab
 const BZ = -10.6; // the back slab
-const STAR: Vec3 = [20.4, 0, 5.2];
+const STAR: Vec3 = [22.2, 0, 6.5];
+const TURN = -Math.PI / 2; // one arm towards the slabs, the entrance towards the street
 const REPAINT = 1990;
 const SHRINK = 2018;
 
@@ -171,7 +172,7 @@ export const danchi: BuildingDef = {
   lookFor: [
     { label: 'Futons on the rail', note: 'Bedding is aired on the balconies on any dry morning, so all the balconies face south; the kitchens and stairs are on the cold side.', at: [-18.0, 7.0, AZ + D / 2 + BAL + 0.2] },
     { label: 'Painted block number', note: 'The blocks are all alike, so each has a large number on its gable end for postmen, visitors and children.', at: [SX + L / 2 + 0.2, H - 2.3, AZ] },
-    { label: 'Star house', note: 'Three flats to a floor round one stair, Y in plan. It gave every flat windows on three sides and broke the monotony of the slabs, but cost more, and few were built after the mid-1960s.', at: [24.5, 11.0, 6.4] },
+    { label: 'Star house', note: 'Three flats to a floor round one stair, Y in plan. It gave every flat windows on three sides and broke the monotony of the slabs, but cost more, and few were built after the mid-1960s.', at: [18.6, 12.2, 9.9] },
     { label: 'Stair entries', note: 'There is no corridor and no lift: each stair serves eight flats, and its landings are lit through pierced blocks.', at: [SX, 2.0, BZ - D / 2 - 1.2] },
     { label: 'Water tower', note: 'It gave the upper floors pressure from the estate’s own supply, and was visible across the paddies.', at: [21.0, 15.5, -14.5] },
   ],
@@ -191,18 +192,18 @@ export const danchi: BuildingDef = {
     // ---- the ground: lawns, the asphalt road in from the street, paths to the stairs
     patch(b, -29.8, 29.8, -21.8, 21.8, painted ? mix(P.grass, P.grassDry, 0.5) : P.grass, 0.02);
     const road = mix(P.tarmac, P.concrete, 0.25);
-    patch(b, -29.8, 13.5, -1.2, 2.6, road, 0.045);
-    patch(b, 10.4, 14.2, -20.0, 21.8, road, 0.04);
-    patch(b, -29.8, 14.0, -20.2, -17.6, road, 0.045);
+    patch(b, -29.8, 12.6, -1.2, 2.6, road, 0.045);
+    patch(b, 9.6, 12.6, -20.0, 21.8, road, 0.04);
+    patch(b, -29.8, 12.6, -20.2, -17.6, road, 0.045);
     for (const x of stairX) {
       patch(b, SX + x - 1.0, SX + x + 1.0, 2.6, AZ - D / 2, P.concrete, 0.05);
       patch(b, SX + x - 1.0, SX + x + 1.0, -17.6, BZ - D / 2, P.concrete, 0.05);
     }
-    patch(b, 14.2, 24.6, 9.6, 10.9, P.concrete, 0.035);
+    patch(b, 12.6, 20.2, 11.2, 12.5, P.concrete, 0.035);
 
     b.group({ at: [SX, 0, AZ] }, () => slab(b, 1, cA));
     b.group({ at: [SX, 0, BZ] }, () => slab(b, 2, cA));
-    b.group({ at: STAR }, () => star(b, cA));
+    b.group({ at: STAR, rotY: TURN }, () => star(b, cA));
 
     // ---- the water tower: a tank on four concrete legs
     const [wx, wz] = [21, -14.5];
@@ -231,7 +232,7 @@ export const danchi: BuildingDef = {
     }
     // young trees that have grown by the time the flats are old
     const g = painted ? 1.75 : 1;
-    for (const [x, z, h] of [[-27, 17.6, 3.4], [-4, 17.8, 3.3], [7.5, 18.2, 3.1], [-24, -3.8, 3.2], [3.5, -3.9, 3.0], [26.8, 16.5, 3.4], [16.6, 17.4, 3.0], [27.6, -3.2, 3.2]]) {
+    for (const [x, z, h] of [[-27, 17.6, 3.4], [-4, 17.8, 3.3], [7.5, 18.2, 3.1], [-24, -3.8, 3.2], [3.5, -3.9, 3.0], [28.0, 19.6, 3.4], [16.6, 17.4, 3.0], [28.0, 6.5, 3.0]]) {
       b.group({ at: [x, 0, z] }, () => {
         b.cyl(0.05 * h * g, 0.5 * h * g, P.bark, { segs: 5, jitter: false });
         b.blob(0.32 * h * g, P.leaf, { at: [0, 0.68 * h * g, 0], jitter: false });
@@ -269,7 +270,7 @@ export const danchi: BuildingDef = {
       const poles: BoxSpec[] = [];
       for (const z of [AZ, BZ]) for (const x of stairX) poles.push([SX + x, H + 0.2, z, 0.05, 2.0, 0.05], [SX + x, H + 2.1, z, 1.2, 0.04, 0.04], [SX + x, H + 1.8, z, 0.8, 0.04, 0.04]);
       boxes(b, poles, P.steel);
-      car(b, 'sixties', P.totanBlue, [12.2, 0.02, 4.4], 0);
+      car(b, 'sixties', P.totanBlue, [11.2, 0.05, 6.4], 0);
     } else {
       patch(b, -28, 8, -5.6, -1.2, mix(P.tarmac, P.concrete, 0.4), 0.035);
       const lines: number[] = [];
@@ -295,7 +296,7 @@ export const danchi: BuildingDef = {
 
     for (const z of [AZ, BZ]) b.collider(L, D + 1.0, { at: [SX, 0, z] });
     for (let k = 0; k < 3; k++) {
-      const a = (k * Math.PI * 2) / 3;
+      const a = TURN + (k * Math.PI * 2) / 3;
       b.collider(6.3, 9.4, { at: [STAR[0] + Math.sin(a) * 4.7, 0, STAR[2] + Math.cos(a) * 4.7], rotY: a });
     }
     b.collider(4, 4, { at: [wx, 0, wz] });

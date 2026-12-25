@@ -15,10 +15,10 @@ export const parishTemple: BuildingDef = {
   modelledOn:
     'Daitsu-ji at Nagahama, much reduced: its main hall and great reception hall were moved there between 1652 and 1654, by tradition from Higashi Hongan-ji in Kyoto and before that from Fushimi castle, with the support of the lord of Hikone. Work on its great two-storey gate began in 1808 and took a generation. The drum tower, common in temple towns of the sect, is a general type.',
   lookFor: [
-    { label: 'Tiled hip-and-gable roof', note: 'Rows of round tiles over flat ones, laid on clay: a load of many tonnes that helps to hold the frame down.', at: [4, HALL_ROOF_Y + 3.4, HALL.z + 4.6] },
+    { label: 'Tiled hip-and-gable roof', note: 'Rows of round tiles over flat ones, laid on clay: a load of many tonnes that helps to hold the frame down.', at: [4, HALL_ROOF_Y + 2.9, HALL.z + 4.6] },
     { label: 'Porch (kohai) with elephant-nosed beams', note: 'The roof runs out over the steps on two posts, and the beam ends are carved as curling trunks (kibana), a taste that came with the styles of the thirteenth century.', at: [5.5, 3.5, PORCH_F - 0.8] },
     { label: 'Bell tower (shoro)', note: 'An open frame of leaning posts; the bell has no clapper and is struck from outside by a swinging beam.', at: [BELL_AT[0] - 1.9, 3.3, BELL_AT[2] + 1.9] },
-    { label: 'Priests’ house (kuri)', note: 'The family of the priest, who in this school had always married, lives behind the big plastered gable of the kitchen.', at: [KURI.x, 4.6, KURI.z + KURI.d / 2 + 0.6] },
+    { label: 'Priests’ house (kuri)', note: 'The family of the priest, who in this school had long been free to marry, lives behind the big plastered gable of the kitchen.', at: [KURI.x, 4.6, KURI.z + KURI.d / 2 + 0.6] },
     { label: 'Drum tower', note: 'A small white turret like a castle’s: its drum called the parish to services.', at: [DRUM_AT[0] + 2.2, 5.0, DRUM_AT[2] + 0.5] },
   ],
   revisions: [

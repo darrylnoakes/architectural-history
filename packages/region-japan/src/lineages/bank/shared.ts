@@ -257,14 +257,14 @@ export function yardWall(b: Builder, len: number, h: number, at: Vec3, facing: F
   b.plasterWall(len, h, { at, facing, color, t });
   if (boards === null) return;
   const y = h * 0.55 - 0.33;
-  b.box(facing === '+z' ? len : t + 0.07, y, facing === '+z' ? t + 0.07 : len, boards, { at: [at[0], 0.33, at[2]], jitter: false });
+  b.box(facing === '+z' ? len + 0.05 : t + 0.07, y, facing === '+z' ? t + 0.07 : len + 0.05, boards, { at: [at[0], 0.33, at[2]], jitter: false });
 }
 
 // ------------------------------------------------------------------ the black bank
 
 /** The bank stands to the left of its plot, on a street corner; to the right a side court runs back to the yard. */
 export const BANK = {
-  W: 12.6, D: 11.4, x: -2.8, z: 7.0,
+  W: 12.6, D: 11.4, x: -2.7, z: 7.0,
   /** Base, pent roof, foot of the main eave. */
   base: 1.0, pent: 3.85, eave: 8.1,
   get ZF() { return this.z + this.D / 2; },
@@ -366,8 +366,8 @@ export function blackBank(b: Builder, o: BlackBankState): void {
     // a gabled porch of the 1950s with the cross on it
     b.sym((s) => b.box(0.26, 3.0, 0.26, P.whiteRender, { at: [DOOR_X + s * 1.45, 0, ZF + 1.5], ...J }));
     b.gable(3.3, 1.9, 1.35, P.totanRed, { at: [DOOR_X, 3.0, ZF + 0.9], ridge: 'z', overhang: 0.12, wall: P.whiteRender, thick: 0.08, ...J });
-    b.box(0.14, 1.35, 0.14, P.white, { at: [DOOR_X, 4.35, ZF + 1.75], ...J });
-    b.box(0.8, 0.14, 0.14, P.white, { at: [DOOR_X, 5.13, ZF + 1.75], ...J });
+    b.box(0.16, 1.35, 0.16, P.oakDark, { at: [DOOR_X, 4.35, ZF + 1.75], ...J });
+    b.box(0.85, 0.16, 0.16, P.oakDark, { at: [DOOR_X, 5.13, ZF + 1.75], ...J });
   } else {
     b.sym((s) => b.box(0.13, 2.95, 0.13, tint(P.kuroShikkui, -0.05), { at: [DOOR_X + s * 1.4, 0.15, ZF + 1.05], ...J }));
     b.box(3.3, 0.16, 1.3, tint(P.kuroShikkui, -0.05), { at: [DOOR_X, 3.1, ZF + 0.62], ...J });

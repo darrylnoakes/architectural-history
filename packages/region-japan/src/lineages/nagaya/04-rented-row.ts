@@ -78,7 +78,7 @@ function houses(b: Builder): void {
   for (let i = 0; i < N; i++) {
     const x = X0 + (i + (i % 2 ? 0.8 : 0.2)) * UW;
     privy.push([x, 0, ZB - 0.75, 1.0, 2.0, 1.4]);
-    if (i % 2 === 0) washing(b, [X0 + i * UW + 0.35, 2.15, -4.6], [X0 + (i + 1) * UW - 0.35, 2.15, -4.6], 4);
+    if (i % 2 === 0) washing(b, [X0 + i * UW + 0.35, 2.15, -5.3], [X0 + (i + 1) * UW - 0.35, 2.15, -5.3], 4);
   }
   boxes(b, privy, wall);
   for (let i = 0; i < N; i++) {

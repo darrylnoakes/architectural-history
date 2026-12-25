@@ -10,10 +10,10 @@ export const blackBankDef: BuildingDef = {
     'The branch of an Osaka bank in a silk and railway town, and an early example in Shiga of the storehouse banks that went up all over Japan. ' +
     'Its thick walls and tiled roofs are those of a merchant’s storehouse, but the moulded cornice and the tall sash windows are Western, and the plaster is black, so that everyone called it the Black Wall Bank. ' +
     'Black plaster cost more than white, since soot had to be mixed in and the surface rubbed smooth. ' +
-    'The bank had gone to another company within a few years, and half a century later its walls were white and it was a church.',
+    'It later passed to another bank, and half a century on its walls were white and it was a church.',
   materials: ['timber frame in thick earth walls', 'black lime plaster', 'granite base', 'grey clay tiles', 'sash windows'],
   lookFor: [
-    { label: 'Black plaster (kuro-shikkui)', note: 'Lime plaster coloured with soot or ink and rubbed until it shines, the most expensive finish a plasterer could give.', at: [(BAYS[0] + BAYS[1]) / 2, 5.6, BANK.ZF + 0.1] },
+    { label: 'Black plaster (kuro-shikkui)', note: 'Lime plaster coloured with soot or ink and rubbed until it shines, one of the most expensive finishes a plasterer could give.', at: [(BAYS[0] + BAYS[1]) / 2, 5.6, BANK.ZF + 0.1] },
     { label: 'Pent roof', note: 'A narrow tiled roof runs round the building between the floors, as on a storehouse or a town house, and throws the rain clear of the plaster.', at: [BANK.XL - 0.7, 4.2, 9.5] },
     { label: 'Moulded cornice', note: 'Under the eaves the plaster steps out in bands, a classical cornice made by a Japanese plasterer.', at: [BANK.x + 0.4, 8.3, BANK.ZF + 0.8] },
     { label: 'Sash windows', note: 'Tall upright windows that slide up and down, in pale frames: a sign of Western business in a street of sliding lattices.', at: [BAYS[1], 2.3, BANK.ZF + 0.15] },
@@ -27,7 +27,7 @@ export const blackBankDef: BuildingDef = {
     },
   ],
   build(b) {
-    const { ZF, ZB, XR } = BANK;
+    const { ZF, XR } = BANK;
     const church = b.since(1954);
     b.box(19.6, 0.03, 29.4, mix(P.gravel, P.earth, 0.35), { jitter: false });
     blackBank(b, { church });
@@ -58,8 +58,8 @@ export const blackBankDef: BuildingDef = {
 
     // ---- the street: a timber pole, a lamp at the corner
     utilityPole(b, 'timber', [6.4, 0, 14.1], Math.PI / 2, { h: 8, wires: 3 });
-    lamp(b, 'gas', [-9.3, 0, 14.3], 0);
     if (!church) {
+      lamp(b, 'gas', [-9.3, 0, 14.3], 0);
       signboard(b, 0.5, 2.0, P.hinokiAged, P.black, [DOOR_X - 1.75, 1.3, ZF]);
       rickshaw(b, [4.9, 0, 14.0], -Math.PI / 2);
       b.figure({ at: [DOOR_X - 0.5, 0, 14.4], color: P.black, jitter: false });

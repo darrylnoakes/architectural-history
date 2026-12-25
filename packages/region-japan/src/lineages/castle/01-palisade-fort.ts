@@ -23,7 +23,7 @@ export const palisadeFort: BuildingDef = {
   modelledOn:
     'Generic. No timber fort of the time survives: terraces, cut slopes and ditches can still be traced on many hills in Shiga, usually reshaped later, and the stakes, plank shields and lookouts follow picture scrolls and war tales of the thirteenth and fourteenth centuries.',
   lookFor: [
-    { label: 'Ditch across the ridge (horikiri)', note: 'The slopes on either side were hard to climb in armour, so the ditch closes the one easy way, along the ridge. The planks over it could be pulled in.', at: [16, 0.3, 27.6] },
+    { label: 'Ditch across the ridge (horikiri)', note: 'The slopes on either side were hard to climb in armour, so the ditch closes the one easy way, along the ridge. The planks over it could be pulled in.', at: [16, -0.5, 29.6] },
     { label: 'Cut terrace (kuruwa)', note: 'The hilltop is scraped level in steps, and the earth is thrown over the edge to steepen the slope below; the word later means any enclosure of a castle.', at: [-24, 1.2, 21.9] },
     { label: 'Brush barrier (sakamogi)', note: 'Whole branches laid with their sharpened ends outward, the barbed wire of the period.', at: [-19, 2.6, 22.6] },
     { label: 'Plank shields (tatedate)', note: 'Boards as tall as a man, each propped on a leg, that archers stood behind; they were carried to wherever they were needed.', at: [-7, 3.6, 17.8] },

@@ -91,13 +91,13 @@ export interface Look {
 export function look(b: Builder): Look {
   const rnd = mulberry32(b.seed * 131 + 17);
   if (b.variant === 0) return { s: 1, W: 6.9, xc: 0, slip: 0, kura: true, style: 0, rnd };
-  const r = mulberry32(b.seed * 977 + 5);
-  r();
-  const s = r() < 0.5 ? 1 : -1;
-  const k = Math.floor(r() * 4);
-  const W = [7.4, 5.9, 6.9, 7.4][k];
-  const slip = k === 1 ? 1.6 : 0;
-  return { s, W, xc: slip ? -s * 0.8 : 0, slip, kura: r() < 0.7, style: Math.floor(r() * 3), rnd };
+  // counted off the seed, not drawn at random, so that houses with neighbouring seeds always differ
+  const n = Math.abs(Math.round(b.seed));
+  const s = (n + (n >> 2)) % 2 ? 1 : -1;
+  const k = n % 5;
+  const W = [7.4, 6.9, 7.4, 5.9, 7.2][k];
+  const slip = k === 3 ? 1.6 : 0;
+  return { s, W, xc: slip ? -s * 0.8 : 0, slip, kura: n % 7 % 3 !== 2, style: n % 3, rnd };
 }
 
 // ------------------------------------------------------------------ the shell of a street house

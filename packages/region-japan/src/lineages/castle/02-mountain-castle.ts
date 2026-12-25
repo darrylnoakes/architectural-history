@@ -79,7 +79,7 @@ export const mountainCastle: BuildingDef = {
     { year: 1560, note: 'Guns are now made in Omi itself, at Kunitomo. The plank wall of the outer bailey is now daubed thickly with clay, which is slower to burn and stops more than an arrow.' },
   ],
   lookFor: [
-    { label: 'Dry moat (karabori)', note: 'The ridge is cut through between the outer and the main bailey. From the bottom an attacker looks up at the full height of the scarp with the wall on top of it.', at: [16, 1.2, 4.0] },
+    { label: 'Dry moat (karabori)', note: 'The ridge is cut through between the outer and the main bailey. From the bottom an attacker looks up at the full height of the scarp with the wall on top of it.', at: [16, 0.1, 6.7] },
     { label: 'Earth bank (dorui)', note: 'The earth from the ditch is heaped along the edge of the terrace and turfed, and the plank wall stands behind its crest.', at: [22, 5.3, 2.0] },
     { label: 'Gate with a fighting platform', note: 'Defenders stand on a boarded deck over the gate, screened by planks, and can shoot or drop stones on whoever is below.', at: [OX, 6.0, 30.6] },
     { label: 'Plank turret (yagura)', note: 'Two storeys of posts and boards at the corner of the main bailey, with shutters to shoot from; the board roof is held down by poles and stones.', at: [-28.5, 9.2, 3.0] },

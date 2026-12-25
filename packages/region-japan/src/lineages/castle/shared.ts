@@ -238,7 +238,7 @@ export function shuttered(b: Builder, xs: number[], w: number, h: number, at: Ve
   for (const x of xs) {
     const a = x - w / 2, c = x + w / 2;
     I.quad(f(a, 0, 0.09), f(c, 0, 0.09), f(c, h, 0.09), f(a, h, 0.09));
-    for (const u of [0.25, 0.5, 0.75]) S.quad(f(a + u * w - 0.04, 0, 0.11), f(a + u * w + 0.04, 0, 0.11), f(a + u * w + 0.04, h, 0.11), f(a + u * w - 0.04, h, 0.11));
+    for (const u of [0.33, 0.67]) S.quad(f(a + u * w - 0.05, 0, 0.11), f(a + u * w + 0.05, 0, 0.11), f(a + u * w + 0.05, h, 0.11), f(a + u * w - 0.05, h, 0.11));
     S.quad(f(a - 0.08, h + 0.06, 0.06), f(c + 0.08, h + 0.06, 0.06), f(c + 0.08, h - 0.22, 0.72), f(a - 0.08, h - 0.22, 0.72));
   }
   I.add(b, VOID, { jitter: false });
@@ -479,7 +479,9 @@ export interface TileLook {
 
 /** Lift of an eave towards its corners: 0 in the middle, 1 at the corner. */
 const lift = (s: number) => Math.pow(Math.abs(s), 3);
-const COLS = [-1, -0.72, 0, 0.72, 1];
+const COLS_FINE = [-1, -0.72, 0, 0.72, 1], COLS_PLAIN = [-1, -0.72, 0.72, 1];
+/** Columns along an eave: a middle one only where the lift is large enough to see. */
+const columns = (up: number) => (up > 0.12 ? COLS_FINE : COLS_PLAIN);
 
 /** The faces of a rectangle: the way each looks, and whether its length runs along X. */
 const FACES = [[0, 1], [1, 0], [0, -1], [-1, 0]] as const;
@@ -488,7 +490,6 @@ function ribOn(K: Bag, p: V, q: V, tx: number, tz: number) {
   const w = 0.085, h = 0.1;
   const o = (v: V, s: number, y: number): V => [v[0] + tx * s * w, v[1] + y, v[2] + tz * s * w];
   for (const s of [1, -1]) K.quad(o(p, s, 0), o(q, s, 0), o(q, 0, h), o(p, 0, h));
-  K.tri(o(p, 1, 0), o(p, -1, 0), o(p, 0, h));
 }
 
 function hipRidge(K: Bag, p: V, q: V, w = 0.17, h = 0.22) {
@@ -501,7 +502,7 @@ function hipRidge(K: Bag, p: V, q: V, w = 0.17, h = 0.22) {
 
 /** A pent roof round a w × d core: the eave `depth` out at the height of `at`, meeting the core `h` above. */
 export function pent(b: Builder, w: number, d: number, depth: number, h: number, at: Vec3, k: TileLook, up = 0.14) {
-  const R = new Bag(), S = new Bag(), K = new Bag(), t = 0.2;
+  const R = new Bag(), S = new Bag(), K = new Bag(), t = 0.2, COLS = columns(up);
   for (const [nx, nz] of FACES) {
     const hw = (nz ? w : d) / 2, dist = (nz ? d : w) / 2;
     const tx = nz, tz = -nx;
@@ -541,7 +542,7 @@ const SHACHI: Pt[] = [[-0.5, 0], [0.24, 0], [0.32, 0.6], [0.2, 1.15], [0.5, 1.7]
 export function irimoya(b: Builder, w: number, d: number, h: number, at: Vec3, k: TileLook, o?: { ridge?: 'x' | 'z'; overhang?: number; drop?: number; gableAt?: number; verge?: number; up?: number; wall?: number; barge?: number; ridgeH?: number; shachi?: number }) {
   const alongZ = o?.ridge === 'z';
   const a = (alongZ ? d : w) / 2, c = (alongZ ? w : d) / 2;
-  const ov = o?.overhang ?? 1, drop = o?.drop ?? ov * 0.32, ug = o?.gableAt ?? 0.26, up = o?.up ?? 0.1, t = 0.2;
+  const ov = o?.overhang ?? 1, drop = o?.drop ?? ov * 0.32, ug = o?.gableAt ?? 0.26, up = o?.up ?? 0.1, t = 0.2, COLS = columns(up);
   const xg = a - ug * c, xv = xg + (o?.verge ?? 0.5), uh = Math.max(0.02, (a - xv) / c);
   const Y = (u: number) => (u < 0 ? (drop * u * c) / ov : h * (0.78 * u + 0.22 * u * u));
   const R = new Bag(), S = new Bag(), K = new Bag(), B = new Bag(), W = new Bag();

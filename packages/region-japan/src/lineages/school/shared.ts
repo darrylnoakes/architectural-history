@@ -45,7 +45,7 @@ export function blossomTree(b: Builder, h: number, at: Vec3, color: number = BLO
       b.beam([0, h * 0.3, 0], [x, h * 0.58, z], h * 0.035, h * 0.035, P.oakDark, Q);
       b.blob(h * 0.28, tint(color, b.range(-0.02, 0.02)), { at: [x, h * 0.66, z], stretch: [1.15, 0.72, 1.15] });
     }
-    b.blob(h * 0.27, color, { at: [h * 0.1, h * 0.82, 0], stretch: [1.2, 0.7, 1.2] });
+    b.blob(h * 0.27, color, { at: [h * 0.17, h * 0.8, -h * 0.06], stretch: [1.2, 0.7, 1.2] });
   });
 }
 
