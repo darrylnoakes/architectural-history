@@ -12,7 +12,7 @@ export const influences: Influence[] = [
     place: 'the Korean peninsula',
     at: [35.8, 127.1],
     title: 'Rice, bronze and the raised granary',
-    text: 'Wet-rice farming crosses from the southern Korean peninsula to Kyushu some centuries before 300 BC, with bronze, iron and new kinds of storehouse, and spreads east; it has reached the shores of Lake Biwa well before this story starts. The harvest is kept off the damp ground on posts, and the raised storehouse later gives the Shinto shrine its form.',
+    text: 'Wet-rice farming crosses from the southern Korean peninsula to Kyushu some centuries before 300 BC, followed by bronze and iron, and spreads east; it has reached the shores of Lake Biwa well before this story starts. The harvest is kept off the damp ground on posts, and the raised storehouse is thought to have given some Shinto shrines, Ise above all, their form.',
   },
   {
     id: 'kiln-and-stove',
@@ -40,7 +40,7 @@ export const influences: Influence[] = [
     region: 'china',
     at: [34.27, 108.95],
     title: 'The Chinese state and its grid',
-    text: 'Japan models its laws, ranks and capitals on Tang China. Fujiwara (694), Nara (710) and Kyoto (794) are laid out on a grid with the palace at the north; provinces and districts get offices with halls round a court. The capitals never build the great walls of the Chinese model.',
+    text: 'Japan models its laws, ranks and capitals on Tang China. Fujiwara (694), Nara (710) and Kyoto (794) are laid out on a grid, the last two with the palace at the north; provinces and districts get offices with halls round a court. The capitals never build the great walls of the Chinese model.',
   },
   {
     id: 'tang-hall',
@@ -50,7 +50,7 @@ export const influences: Influence[] = [
     region: 'china',
     at: [32.39, 119.42],
     title: 'The Tang temple hall',
-    text: 'After five failed attempts the blind monk Jianzhen (Ganjin) of Yangzhou reaches Japan in 753 and founds Toshodai-ji at Nara in 759. Its main hall, of the late eighth century, with its row of columns, big three-stepped brackets and low roof, is one of the closest pictures left of a Tang hall. China’s own story tells the other half.',
+    text: 'After five failed attempts the blind monk Jianzhen (Ganjin) of Yangzhou reaches Japan in 753 and founds Toshodai-ji at Nara in 759. Its main hall, of the late eighth century, with its row of columns, big three-stepped brackets and broad roof (made steeper in the 1690s), is one of the closest pictures left of a Tang hall. China’s own story tells the other half.',
   },
   {
     id: 'wayo',
@@ -59,7 +59,7 @@ export const influences: Influence[] = [
     place: 'Kyoto',
     at: [34.89, 135.81],
     title: 'The Japanese manner',
-    text: 'With official embassies to China ended after the ninth century, builders make the continental hall over: board floors raised on posts, bark roofs, verandas, plain timber, thin elegant brackets, and a hidden upper roof (noyane) that lets the visible one run low and shallow. The Phoenix Hall at Uji (1053) is its most famous work; it is later called wayo, the Japanese manner.',
+    text: 'With official embassies to China ended in the ninth century, builders make the continental hall over: board floors raised on posts, bark roofs, verandas, plain timber, thin elegant brackets, and a second set of rafters hidden above the visible ones (noyane), which lets the eaves run low and shallow. The Phoenix Hall at Uji (1053), though tiled and painted, is the best known building of the age; the manner is later called wayo, the Japanese manner.',
   },
   {
     id: 'great-buddha-style',
@@ -69,7 +69,7 @@ export const influences: Influence[] = [
     region: 'china',
     at: [26.07, 119.3],
     title: 'The Great Buddha style',
-    text: 'To rebuild Todai-ji at Nara, burnt in the war of 1180 to 1181, the monk Chogen uses a bold, quick carpentry with tiers of bracket arms pushed straight through tall columns. Its nearest relatives are in Fujian, and a Chinese founder, Chen Heqing, works with him. The South Gate (1199) still stands; the manner (daibutsuyo) itself soon fades, leaving useful tricks behind.',
+    text: 'To rebuild Todai-ji at Nara, burnt in war in the winter of 1180 to 1181, the monk Chogen uses a bold, quick carpentry with tiers of bracket arms pushed straight through tall columns. Its nearest relatives are in Fujian, and a Chinese founder, Chen Heqing, works with him. The South Gate (1199) still stands; the manner (daibutsuyo) itself soon fades, leaving useful tricks behind.',
   },
   {
     id: 'zen-style',
@@ -88,7 +88,7 @@ export const influences: Influence[] = [
     place: 'Kyoto',
     at: [35.03, 135.8],
     title: 'The mat room and the tea house',
-    text: 'In the Togudo (1486), at the villa of the shogun Yoshimasa, a small room has mats wall to wall, sliding screens, a built-in desk and staggered shelves: the shoin, ancestor of the Japanese room. In the next century tea masters, last and most strictly Sen no Rikyu (died 1591), strip it down to a rustic hut of posts, clay and paper, and that taste (sukiya) spreads to whole houses.',
+    text: 'In the Togudo (1486), at the villa of the shogun Yoshimasa, a small room has mats wall to wall, sliding screens, a built-in desk and staggered shelves: the shoin, ancestor of the Japanese room. In the next century tea masters, above all Sen no Rikyu (died 1591), strip it down to a rustic hut of posts, clay and paper, and that taste (sukiya) spreads to whole houses.',
   },
   {
     id: 'guns-and-castles',
@@ -106,7 +106,7 @@ export const influences: Influence[] = [
     place: 'Azuchi, Omi',
     at: [35.16, 136.14],
     title: 'Azuchi and the castle town',
-    text: 'On this shore Oda Nobunaga builds Azuchi from 1576: stone walls laid by masons of Omi, a painted and gilded keep of several storeys, and below it a town with a free market. It burns in 1582, but castle, gathered samurai and planned merchant streets become the pattern for some hundreds of towns, and most large Japanese cities began as one of them.',
+    text: 'On this shore Oda Nobunaga builds Azuchi from 1576: stone walls, by tradition the work of masons of Omi, a painted and gilded keep of several storeys, and below it a town with a free market. It burns in 1582, but castle, gathered samurai and planned merchant streets become the pattern for some hundreds of towns, and many large Japanese cities began as one of them.',
   },
   {
     id: 'pantile',
@@ -124,7 +124,7 @@ export const influences: Influence[] = [
     place: 'the Netherlands, by way of Dejima',
     at: [52.37, 4.89],
     title: 'Dutch learning',
-    text: 'From 1641 the only Europeans allowed in Japan are the Dutch, on the island of Dejima at Nagasaki. Through their books some Japanese study medicine, surveying, gunnery and perspective: the translation of an anatomy book in 1774 makes the study respectable. In the 1850s the same readers build the first reverberatory furnaces and Western ships from Dutch manuals.',
+    text: 'From 1641 the only Europeans allowed in Japan are the Dutch, on the island of Dejima at Nagasaki. Through their books some Japanese study medicine, surveying, gunnery and perspective: the translation of an anatomy book in 1774 makes the study respectable. In the 1850s readers of Dutch manuals build the first reverberatory furnaces and some of the first Western-style ships.',
   },
   {
     id: 'japonisme',
@@ -144,7 +144,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [51.52, -0.13],
     title: 'Hired foreigners and their pupils',
-    text: 'The Meiji government hires foreign engineers and architects by the hundred. French engineers build the model silk filature at Tomioka in 1872; from 1877 the Londoner Josiah Conder teaches architecture in Tokyo, and his first pupils, among them Tatsuno Kingo, graduate in 1879 and take over the building of banks, ministries and stations in brick and stone.',
+    text: 'The Meiji government hires foreign engineers and architects by the hundred. French specialists set up the model silk filature at Tomioka in 1872; from 1877 the Londoner Josiah Conder teaches architecture in Tokyo, and his first pupils, among them Tatsuno Kingo, graduate in 1879 and in time take over the building of banks, ministries and stations in brick and stone.',
   },
   {
     id: 'railway',
@@ -154,7 +154,7 @@ export const influences: Influence[] = [
     region: 'england',
     at: [51.53, -0.12],
     title: 'The railway',
-    text: 'British engineers and a British loan build the first line, Tokyo to Yokohama, in 1872, on a gauge of 1,067 millimetres that Japan still uses. By 1882 trains reach Nagahama on Lake Biwa, where passengers change to a steamer; the station of that year, said to be designed by the engineer Edmund Holtham, is the oldest left in Japan. The main line is joined up in 1889.',
+    text: 'British engineers and a British loan build the first line, Tokyo to Yokohama, in 1872, on a gauge of 1,067 millimetres that most of Japan’s ordinary lines still use. By 1882 trains reach Nagahama on Lake Biwa, where passengers change to a steamer; the station of that year, said to be designed by the engineer Edmund Holtham, is the oldest left in Japan. The main line is joined up in 1889.',
   },
   {
     id: 'giyofu',
@@ -193,7 +193,7 @@ export const influences: Influence[] = [
     region: 'germany',
     at: [52.52, 13.4],
     title: 'Katsura and the modernists',
-    text: 'Bruno Taut, driven from Germany in 1933, is taken to the Katsura villa near Kyoto the day after he lands and praises it as pure architecture; his books, and later visits by Walter Gropius, make the plain shoin room with its modular mats and sliding walls an ancestor of modern design in Western eyes.',
+    text: 'Bruno Taut, driven from Germany in 1933, is taken to the Katsura villa near Kyoto the day after he lands and praises it as pure architecture; his books, and a visit by Walter Gropius in 1954, help to make the plain shoin room with its modular mats and sliding walls an ancestor of modern design in Western eyes.',
   },
   {
     id: 'corbusier-pupils',
@@ -212,7 +212,7 @@ export const influences: Influence[] = [
     place: 'Osaka and Tokyo',
     at: [34.57, 135.5],
     title: 'The danchi and the dining-kitchen',
-    text: 'The Japan Housing Corporation, founded in 1955, builds estates (danchi) of concrete flats for the families of salaried workers. Its standard flat, called 2DK, has two mat rooms and a kitchen big enough to eat in at a table, with a steel sink, a flush lavatory and a bath: a new way of living that private builders soon copy.',
+    text: 'The Japan Housing Corporation, founded in 1955, builds estates (danchi) of concrete flats for the families of salaried workers. Its standard flat, called 2DK, has two mat rooms and a kitchen big enough to eat in at a table, with a sink (soon of stainless steel), a flush lavatory and a bath: a new way of living that private builders soon copy.',
   },
   {
     id: 'metabolism',
@@ -221,7 +221,7 @@ export const influences: Influence[] = [
     place: 'Tokyo, then the world',
     at: [35.68, 139.77],
     title: 'Tange and Metabolism',
-    text: 'Tange Kenzo’s Peace Memorial Museum at Hiroshima (1955) and Kagawa prefectural office (1958) show concrete used with the clarity of a timber frame. In 1960 younger architects round him publish Metabolism: cities that grow by adding and replacing parts. Few of their megastructures are built, but the world looks to Japan for ideas for the first time.',
+    text: 'Tange Kenzo’s Peace Memorial Museum at Hiroshima (1955) and Kagawa prefectural office (1958) show concrete used with the clarity of a timber frame. In 1960 younger architects round him publish Metabolism: cities that grow by adding and replacing parts. Few of their megastructures are built, but the designs are published and discussed round the world.',
   },
   {
     id: 'shinkansen',
@@ -241,7 +241,7 @@ export const influences: Influence[] = [
     region: 'usa',
     at: [32.78, -96.8],
     title: 'The convenience store',
-    text: 'The American chain 7-Eleven opens in Tokyo in 1974 under a Japanese licence. The Japanese store, small, bright, restocked several times a day and by the 1980s usually open all night, becomes the corner shop, bank, post office and canteen of the country, with more than fifty thousand branches; the Japanese company later buys the American one.',
+    text: 'The American chain 7-Eleven opens in Tokyo in 1974 under a Japanese licence. The Japanese store, small, bright, restocked several times a day and by the 1980s usually open all night, becomes the corner shop, bank, post office and canteen of the country. By the 2010s the chains together have more than fifty thousand shops; the Japanese 7-Eleven takes control of the American one in 1991.',
   },
   {
     id: 'pritzker-generation',
@@ -250,7 +250,7 @@ export const influences: Influence[] = [
     place: 'the world',
     at: [40.72, -73.99],
     title: 'Architects to the world',
-    text: 'Ando Tadao, a self-taught builder of silent concrete walls, wins the Pritzker Prize in 1995, after Tange (1987) and Maki Fumihiko (1993). SANAA, Ito Toyo, Ban Shigeru, Isozaki Arata and Yamamoto Riken follow by 2024: more laureates than almost any other country. Kuma Kengo, with slats and screens of timber, builds on every continent.',
+    text: 'Ando Tadao, a self-taught architect known for walls of smooth bare concrete, wins the Pritzker Prize in 1995, after Tange (1987) and Maki Fumihiko (1993). SANAA, Ito Toyo, Ban Shigeru, Isozaki Arata and Yamamoto Riken follow by 2024: more laureates than almost any other country. Kuma Kengo, with slats and screens of timber, builds in many countries.',
   },
   {
     id: 'pei-miho',

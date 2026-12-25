@@ -16,8 +16,8 @@ export const eras: Era[] = [
     tagline: 'Rice, pit houses and granaries on stilts',
     summary:
       'Rice growing, bronze and iron, brought from the Korean peninsula to Kyushu some centuries earlier, are by now settled on the flat shore of the lake. People live in pit houses, sunk into the ground under a thatched roof, ' +
-      'and keep the harvest in granaries raised on posts. Large villages ring themselves with ditches, several deep at Shimonogo from about 220 BC. ' +
-      'By the first and second centuries AD chiefs have great raised halls, as at the Ise site, and bronze bells are buried on the hillsides.',
+      'and keep the harvest in granaries raised on posts. Large villages ring themselves with ditches, several deep at Shimonogo, where radiocarbon dates the digging to about the second century BC. ' +
+      'By the first and second centuries AD great halls on posts stand apart from the houses, as at the Ise site in Omi, and bronze bells are buried on the hillsides.',
     traits: ['Pit houses with thatch almost to the ground', 'Raised granaries with rat guards', 'Villages ringed with ditches', 'Small banked paddies', 'Bronze bells (dotaku)'],
     materials: ['Round timber posts set in the ground', 'Reed and miscanthus thatch', 'Earth', 'Split boards'],
     color: 0x8a9a55,
@@ -30,7 +30,7 @@ export const eras: Era[] = [
     to: 538,
     tagline: 'Keyhole tombs and moated chiefs',
     summary:
-      'Chiefs allied with the Yamato court, in what is now Nara, are buried under mounds shaped like a keyhole, faced in stone and ringed with clay cylinders and figures (haniwa). The largest in Omi, at Azuchi, is 134 metres long and of the mid fourth century. ' +
+      'Chiefs allied with the Yamato court, in what is now Nara, are buried under mounds shaped like a keyhole, faced in stone and ringed with clay cylinders and figures (haniwa). The largest in Omi, at Azuchi, is usually given as 134 metres long and dates from about the middle of the fourth century. ' +
       'Immigrants from the Korean peninsula bring stoneware kilns, horses, new ironworking and the clay cooking stove. ' +
       'Houses are still sunk in the ground and halls still thatched: what we know of the halls comes from house-shaped haniwa and from post-holes.',
     traits: ['Keyhole-shaped burial mounds', 'Haniwa in rows', 'Moated residences of chiefs', 'Clay stoves against the house wall', 'Grey stoneware (Sue ware)'],
@@ -60,7 +60,7 @@ export const eras: Era[] = [
     to: 1185,
     tagline: 'Bark roofs, raised floors and gardens with ponds',
     summary:
-      'The capital moves to Kyoto, a day’s walk away, in 794. The continental manner is made over: roofs of cypress bark instead of tile, plain timber instead of paint, raised board floors, verandas, and a second roof hidden above the first that lets the eaves run low and deep. ' +
+      'The capital moves to Kyoto, some 60 kilometres away by road and lake, in 794. The continental manner is made over: roofs of cypress bark instead of tile, plain timber instead of paint, raised board floors, verandas, and a second set of rafters hidden above the visible ones, which lets the eaves run low and deep. ' +
       'Nobles live in halls open to a garden with a pond. The provincial office falls out of use about the end of the tenth century as land passes to private estates of nobles and temples, ' +
       'above all to Enryaku-ji on Mount Hiei across the lake.',
     traits: ['Cypress-bark roofs', 'Raised floors and verandas', 'Shinden mansions round a pond', 'Temples in the hills', 'Shrine halls with a long front slope'],
@@ -75,7 +75,7 @@ export const eras: Era[] = [
     to: 1336,
     tagline: 'Warriors, markets and the main halls of Omi',
     summary:
-      'Warriors govern from Kamakura, and the Sasaki family holds Omi as its constables. Warriors live behind ditches and plank walls in thatched halls; markets of open stalls are held on a few fixed days a month, as the picture scroll of the monk Ippen shows (1299). ' +
+      'Warriors govern from Kamakura, and the Sasaki family holds Omi as its constables. Warriors live behind ditches and plank walls in thatched halls; markets are held on a few fixed days a month, in open stalls like those in the picture scroll of the monk Ippen (1299). ' +
       'Rich hill temples build main halls that join a hall for worshippers to the sanctuary under one bark roof: Omi still has a remarkable number. ' +
       'New building manners come from Song China, one for the rebuilding of Todai-ji after 1181, one with Zen.',
     traits: ['Temple main halls in the Japanese manner (wayo)', 'Three-storey pagodas', 'Warriors’ houses with gate and ditch', 'Markets on fixed days', 'Shrines and temples in one precinct'],
@@ -103,7 +103,7 @@ export const eras: Era[] = [
     name: 'Azuchi-Momoyama',
     from: 1568,
     to: 1603,
-    tagline: 'Guns, stone walls and the first keeps',
+    tagline: 'Guns, stone walls and the first great keeps',
     summary:
       'Oda Nobunaga marches through Omi in 1568. He burns Enryaku-ji and the shrine at its foot in 1571, destroys the Azai at Odani in 1573, and from 1576 builds Azuchi on this shore, with stone walls and a tall gilded keep that is burnt in 1582. ' +
       'His successor Hideyoshi unites the country, and the battle of Sekigahara in 1600, just over the pass, gives it to Tokugawa Ieyasu. ' +
@@ -180,7 +180,7 @@ export const eras: Era[] = [
     to: 1973,
     tagline: 'Danchi, arcades and the Shinkansen',
     summary:
-      'Land reform gives most tenants the fields they work. The Building Standards Act of 1950 sets rules for structure and fire, and from the late 1950s everything is built anew: concrete flats with a dining-kitchen, fireproof shopping streets, schools of one standard plan. ' +
+      'Land reform lets most tenants buy the fields they work. The Building Standards Act of 1950 sets rules for structure and fire, and from the late 1950s much is built anew: concrete flats with a dining-kitchen, fireproof shopping streets, schools of one standard plan. ' +
       'In 1963 the first length of the country’s first expressway opens from Ritto in Shiga, and in 1964 the Shinkansen crosses the plain. Factories stand in the rice fields. ' +
       'Old houses hide their fronts behind mortar and sheet metal; many are simply replaced.',
     traits: ['Danchi: concrete flats in rows', 'Covered shopping arcades', 'Standard concrete schools', 'Factories among the paddies', 'Sheet metal over thatch', 'The Shinkansen viaduct'],
@@ -195,8 +195,8 @@ export const eras: Era[] = [
     to: 1991,
     tagline: 'New suburbs, blue tiles and a tower by the lake',
     summary:
-      'After the oil crisis of 1973 growth slows but building does not. Estates of small detached houses spread over former paddies, the fields that remain are joined into large rectangles with concrete ditches, and every family has a car. ' +
-      'New earthquake rules take effect in 1981. In the late 1980s land and credit run wild: culture halls, resort hotels and marble lobbies. ' +
+      'After the oil crisis of 1973 growth slows, but the town goes on spreading. Estates of small detached houses spread over former paddies, the fields that remain are joined into large rectangles with concrete ditches, and most families have a car. ' +
+      'New earthquake rules take effect in 1981. In the late 1980s land prices and lending soar, and culture halls, resort hotels and marble lobbies are built. ' +
       'At the same time the castle’s palace is rebuilt as a museum (1987) and townspeople save an old black-walled bank (1989).',
     traits: ['Prefabricated and mortar-faced houses', 'Consolidated fields', 'Culture halls and pachinko parlours', 'Resort hotels', 'The first restorations of old streets'],
     materials: ['Glazed blue and brown roof tiles', 'Mortar and factory-made siding', 'Ceramic wall tile', 'Exposed concrete', 'Mirror glass'],
@@ -210,8 +210,8 @@ export const eras: Era[] = [
     to: 2025,
     tagline: 'Malls, shutters and saved streets',
     summary:
-      'Prices collapse from 1991 and the population of Japan begins to fall about 2008, though the towns of southern Shiga, within reach of Kyoto and Osaka by train, go on growing. Trade moves to malls on the bypass; half the shutters in the arcade stay down and schools and farmhouses fall empty. ' +
-      'What is left of the old town is now valued: machiya become cafés and guesthouses, a street is rebuilt in the Edo manner, and new public buildings show timber again. ' +
+      'Land prices fall from 1991 and the population of Japan begins to fall about 2008, though a few towns of southern Shiga, within reach of Kyoto and Osaka by train, go on growing. Trade moves to malls on the bypass; many shutters in the arcade stay down, and some schools and farmhouses fall empty. ' +
+      'What is left of the old town is put to new use: machiya become cafés and guesthouses, a street is rebuilt in the Edo manner, and new public buildings show timber again. ' +
       'After the Kobe earthquake of 1995 and that of 2011 much money goes into making buildings safe.',
     traits: ['Shopping centres and car parks', 'Shuttered arcades', 'Machiya as cafés and guesthouses', 'Seismic bracing', 'Timber screens on public buildings', 'Solar panels on former paddies'],
     materials: ['Steel frame and glass', 'Fibre-cement siding', 'Engineered timber', 'Restored plaster and lattice', 'Solar panels'],

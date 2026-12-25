@@ -37,7 +37,7 @@ export const sekigahara1600: StageEnd = {
   year: 1600,
   fate: 'ruin',
   note:
-    'On 21 October 1600 Tokugawa Ieyasu won the battle of Sekigahara, just over the pass from Omi. Three days later Sawayama, the castle by the lake that belonged to his chief opponent Ishida Mitsunari, was stormed and burnt. ' +
+    'On 21 October 1600 Tokugawa Ieyasu won the battle of Sekigahara, just over the pass from Omi. Within three days Sawayama, the castle by the lake that belonged to his chief opponent Ishida Mitsunari, was stormed and burnt. ' +
     'It was given up soon after, and stone and timber from it are said to have gone into the new castle at Hikone.',
 };
 
@@ -91,7 +91,7 @@ export const landConsolidation: StageEnd = {
   year: 1974,
   fate: 'cleared',
   note:
-    'In the 1970s the small paddies of the plain, some still on lines laid out in the eighth century, were joined into large rectangles with straight farm roads, pumped water and concrete ditches, so that machines could work them.',
+    'In the 1970s the small paddies of the plain, some still on the lines of the ancient grid (jori), were joined into large rectangles with straight farm roads, pumped water and concrete ditches, so that machines could work them.',
 };
 
 /** A date that altered buildings without ending them. */
@@ -119,5 +119,5 @@ export const metalCollection: Dated = {
 export const buildingLaw: Dated = {
   year: 1950,
   note:
-    'The Building Standards Act of 1950 set national rules for structure and fire. A new house now needed concrete footings and braced or solid walls, and in the centre of a town a front that would not catch fire, so the traditional town house could no longer be built as before.',
+    'The Building Standards Act of 1950 set national rules for structure and fire. A new house now needed footings with its posts tied to them by a sill, and enough braced or solid walls, and in the centre of a town a front that would not catch fire, so the traditional town house, with posts standing free on stones and an open timber front, could no longer be built as before.',
 };
