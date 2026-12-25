@@ -137,7 +137,7 @@ export const departmentStore: BuildingDef = {
       });
     }
     for (const [r, y] of [[1.25, 0.12], [0.85, 0.24]] as const) b.cyl(R + r, 0.12, P.granite, { at: [CX, y, CZ], segs: 28, ...j });
-    b.lathe([[R - 0.3, 0], [R + 1.5, 0.05], [R + 1.5, 0.28], [R - 0.3, 0.36]], trim, { at: [CX, G - 0.85, CZ], start: 0.05, sweep: Math.PI / 2 - 0.1, segs: 10 });
+    b.lathe([[R - 0.3, 0], [R + 1.25, 0.05], [R + 1.25, 0.28], [R - 0.3, 0.36]], trim, { at: [CX, G - 0.85, CZ], start: 0.05, sweep: Math.PI / 2 - 0.1, segs: 10 });
     b.light([CX + 4.2, 0.1, CZ + 4.2], 6.5, 0xffd9a0);
 
     // ---- the stair tower: a taller block, portholes down one side, a tall slot of glass blocks
@@ -234,7 +234,7 @@ export const departmentStore: BuildingDef = {
         strokes(b, 0.86, 8.6, peace ? P.neonRed : P.windowLit, signSeed, { at: [x, G + 1.9, Z1 + 0.62], facing: f, n: 7, vertical: true, weight: 0.2 });
       }
       for (const a of [0.5, 1.07]) {
-        b.sphere(0.2, P.windowLit, { at: [CX + Math.sin(a) * (R + 1.35), G - 0.98, CZ + Math.cos(a) * (R + 1.35)], segs: 7, ...j });
+        b.sphere(0.2, P.windowLit, { at: [CX + Math.sin(a) * (R + 1.1), G - 0.98, CZ + Math.cos(a) * (R + 1.1)], segs: 7, ...j });
       }
       b.group({ at: [CX, 0, CZ], rotY: Math.PI / 4 }, () => shopMark(b, 'diamond', 1.0, peace ? P.neonRed : P.gold, { at: [0, G + 0.38, R + 0.06] }));
       b.light([-1, 0.1, Z1 + 1.4], 5, 0xffd9a0);
