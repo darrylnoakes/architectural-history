@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { Navigator, createStage, formatYear, type Stage3D, type TimeScale, type Walkable } from '@ah/engine';
 import { lampLevel, type BuildingDef, type Lineage, type Region } from '@ah/kit';
 import { REGIONS, scaleOf } from '../regions';
-import { useApp } from '../state';
+import { useApp, type AppState, type Motion } from '../state';
 import { activeTimeline } from '../timeline';
 import { Land } from './land';
 import { Scenery } from './scenery';
 import { Street } from './street';
 import { Terrain } from './terrain';
+import { Pace } from './pace';
 import { Town, deckHeightAt, type PlotState } from './town';
 
 /** Seconds for the whole story at speed 1. */
@@ -37,6 +38,10 @@ export class Engine {
   private townWorld!: Walkable;
   private treeCount: number;
   private low = false;
+  /** Chooses how buildings change when the setting is 'auto'. */
+  private pace = new Pace('full');
+  /** The device has been asked for less motion: 'auto' then means none. */
+  private calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Frames and seconds counted towards the next reading of the frame rate. */
   private fps = { frames: 0, time: 0, warm: 0, bad: 0 };
   /** Where the camera was when the last engine was shut down, so a change of quality does not move it. */
@@ -168,6 +173,8 @@ export class Engine {
     this.region = region;
     this.timeScale = scaleOf(region);
     this.land = new Land(region.site);
+    // each town is judged afresh: one may be far heavier than the last
+    this.pace = new Pace(this.low ? 'minimal' : 'full');
     this.worldYear = NaN;
     this.lastT = NaN;
     this.cutsKey = '';
@@ -573,7 +580,8 @@ export class Engine {
   private loop = () => {
     this.raf = requestAnimationFrame(this.loop);
     const now = performance.now();
-    const dt = Math.min(0.1, (now - this.last) / 1000);
+    const frameMs = now - this.last;
+    const dt = Math.min(0.1, frameMs / 1000);
     this.last = now;
     this.elapsed += dt;
     const s = useApp.getState();
@@ -603,7 +611,11 @@ export class Engine {
 
     const era = this.timeScale.era(year);
     if (!s.street) {
-      this.scenery.setEra(era, year, this.first);
+      const motion = this.motion(s, frameMs);
+      this.town.motion = motion;
+      // with no animation the ground and the scenery change at once as well
+      const still = this.first || motion === 'none';
+      this.scenery.setEra(era, year, still);
       this.town.setYear(year, this.first);
       // the ground is dug to suit whatever stands now: ditches come and go with their walls
       const cutsKey = this.scenery.cutsKey() + '|' + this.town.cutsVersion;
@@ -611,7 +623,7 @@ export class Engine {
         this.cutsKey = cutsKey;
         this.land.setCuts([...this.scenery.cuts(), ...this.town.cuts()]);
       }
-      this.terrain.setEra(era, year, this.first);
+      this.terrain.setEra(era, year, still);
       this.terrain.update(dt);
       this.scenery.update(dt, this.elapsed);
       this.town.update(dt);
@@ -646,8 +658,17 @@ export class Engine {
 
     this.updateOverlays();
     this.stage.renderer.render(this.stage.scene, cam);
-    this.watchFrameRate(dt);
+    // (in real time: a frame that hangs for seconds must count for what it took)
+    this.watchFrameRate(Math.min(1, frameMs / 1000));
   };
+
+  /** How buildings are to change in this frame: the setting, or what 'auto' makes of the last frame. */
+  private motion(s: AppState, frameMs: number): Motion {
+    if (s.motion !== 'auto') return s.motion;
+    const m = this.calm ? 'none' : this.pace.frame(frameMs, this.town.busy);
+    if (m !== s.motionAuto) useApp.setState({ motionAuto: m });
+    return m;
+  }
 
   /** Lineage info for the UI. */
   lineage(id: string): Lineage | undefined {

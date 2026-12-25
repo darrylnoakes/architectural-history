@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { P, hash2, smoothstep, valueNoise, type CutSample, type Era } from '@ah/kit';
-import { STREET_STYLES, WATER_Y, pathColor, roadWidth, type Land } from './land';
+import { P, hash2, smoothstep, valueNoise, type CutSample, type Era, type Road } from '@ah/kit';
+import { STREET_STYLES, WATER_Y, pathColor, roadWidth, type Land, type Rect, type StreetStyle } from './land';
 
 // Heights of the street layers above the ground. They must stack in this order: the depth offsets on
 // their materials only settle ties at a distance and cannot be relied on to reorder them close up.
@@ -34,7 +34,13 @@ function gridLines(centre: number, a: number, b: number, fine: number, grow: num
 const c1 = new THREE.Color();
 const c2 = new THREE.Color();
 const c3 = new THREE.Color();
-const hex = (h: number, into: THREE.Color) => into.setHex(h, THREE.SRGBColorSpace);
+// (the land is painted from a dozen colours, at every vertex: each is worked out of its hex code once)
+const linear = new Map<number, THREE.Color>();
+const hex = (h: number, into: THREE.Color) => {
+  let c = linear.get(h);
+  if (!c) linear.set(h, (c = new THREE.Color().setHex(h, THREE.SRGBColorSpace)));
+  return into.copy(c);
+};
 
 function groundColour(land: Land, x: number, z: number, h: number, era: Era, out: THREE.Color) {
   const d = land.riverDist(x, z);
@@ -147,6 +153,27 @@ function ribbon(
   }
 }
 
+interface Strip {
+  pos: number[];
+  idx: number[];
+}
+
+/** One street as laid: its layers, and the box of ground it lies on. */
+interface Laid {
+  box: Rect;
+  road: Strip;
+  pave: Strip;
+  lines: Strip;
+  paths: Strip;
+}
+
+/** Add one strip's triangles to another. */
+function append(to: Strip, from: Strip) {
+  const base = to.pos.length / 3;
+  for (let i = 0; i < from.pos.length; i++) to.pos.push(from.pos[i]);
+  for (let i = 0; i < from.idx.length; i++) to.idx.push(from.idx[i] + base);
+}
+
 function quad(x0: number, z0: number, x1: number, z1: number, y: number, out: { pos: number[]; idx: number[] }) {
   const b = out.pos.length / 3;
   out.pos.push(x0, y, z0, x1, y, z0, x0, y, z1, x1, y, z1);
@@ -163,13 +190,6 @@ function meshFrom(data: { pos: number[]; idx: number[] }, mat: THREE.Material): 
   return m;
 }
 
-interface Rect {
-  x0: number;
-  z0: number;
-  x1: number;
-  z1: number;
-}
-
 /**
  * One gridded sheet of ground: its vertices, the colours it is fading between and, where the ground
  * is being dug or filled, the heights it is moving between. The land is one big sheet, with small
@@ -183,6 +203,14 @@ class Sheet {
   private colFrom: Float32Array;
   private colTo: Float32Array;
   private moving = false;
+  /**
+   * The vertices (first and last, in the order they are stored) that are part-way through a change
+   * of colour or height, or null when the sheet is at rest. A pond dug in one yard touches a few
+   * rows of one sheet: only those are worked each frame and sent to the graphics card.
+   */
+  private span: [number, number] | null = null;
+  /** Where each cell's two triangles are in the index, or -1 for a cell left out. */
+  private slot: Int32Array;
   private nx: number;
   private nz: number;
   /** Cells left out of this sheet (as index ranges), where a finer sheet is let in. */
@@ -223,6 +251,7 @@ class Sheet {
     g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.length), 3));
     this.mesh = new THREE.Mesh(g, material);
     this.mesh.receiveShadow = true;
+    this.slot = new Int32Array((NX - 1) * (NZ - 1));
     this.triangulate();
   }
 
@@ -308,10 +337,9 @@ class Sheet {
       const x = arr[i * 3];
       const z = arr[i * 3 + 2];
       groundColour(this.land, x, z, this.natY[i], era, c);
-      if (dug) {
-        this.yFrom[i] = arr[i * 3 + 1];
-        this.yTo[i] = this.natY[i];
-      }
+      // (ground still on its way to a new height carries on from where it has got to)
+      if (dug || this.moving) this.yFrom[i] = arr[i * 3 + 1];
+      if (dug) this.yTo[i] = this.natY[i];
       if (!cuts.empty && !this.rim[i] && cuts.sample(x, z, s).depth > 0) {
         // the bottom of a ditch takes its own colour, or lies in shade
         if (s.color !== undefined) c.lerp(cc.setHex(s.color, THREE.SRGBColorSpace), s.weight);
@@ -322,6 +350,7 @@ class Sheet {
       this.colTo[i * 3 + 1] = c.g;
       this.colTo[i * 3 + 2] = c.b;
     }
+    this.span = [0, pos.count - 1];
     if (dug) {
       this.moving = true;
       this.triangulate();
@@ -329,68 +358,156 @@ class Sheet {
   }
 
   /**
+   * The ground has been dug or filled inside `rects` and nowhere else: work out the heights and
+   * colours of the vertices there, and leave the rest of the sheet as it is. False if none of it is
+   * on this sheet.
+   */
+  dig(era: Era, rects: readonly Rect[]): boolean {
+    const NX = this.nx;
+    const NZ = this.nz;
+    // the grid lines either side of a stretch (a to b), so the cells along its edges are taken in
+    const range = (g: Float32Array, a: number, b: number): [number, number] | null => {
+      if (b < g[0] || a > g[g.length - 1]) return null;
+      let lo = 0;
+      while (lo < g.length - 1 && g[lo + 1] < a) lo++;
+      let hi = g.length - 1;
+      while (hi > 0 && g[hi - 1] > b) hi--;
+      return [lo, hi];
+    };
+    const spans: [number, number, number, number][] = [];
+    for (const r of rects) {
+      const ri = range(this.xs, r.x0, r.x1);
+      const rj = range(this.zs, r.z0, r.z1);
+      if (ri && rj) spans.push([ri[0], ri[1], rj[0], rj[1]]);
+    }
+    if (!spans.length) return false;
+    const pos = this.mesh.geometry.attributes.position as THREE.BufferAttribute;
+    const col = this.mesh.geometry.attributes.color as THREE.BufferAttribute;
+    const arr = pos.array as Float32Array;
+    // start the change from whatever is on screen now
+    this.colFrom.set(col.array as Float32Array);
+    for (let i = 0; i < pos.count; i++) this.yFrom[i] = arr[i * 3 + 1];
+    const c = new THREE.Color();
+    const cc = new THREE.Color();
+    const cuts = this.land.cuts;
+    const s: CutSample = { depth: 0, color: undefined, weight: 0 };
+    let lo = this.span ? this.span[0] : Infinity;
+    let hi = this.span ? this.span[1] : -Infinity;
+    for (const [i0, i1, j0, j1] of spans) {
+      for (let j = j0; j <= j1; j++) {
+        for (let i = i0; i <= i1; i++) {
+          const k = j * NX + i;
+          const x = this.xs[i];
+          const z = this.zs[j];
+          groundColour(this.land, x, z, this.natY[k], era, c);
+          this.yTo[k] = this.natY[k];
+          if (!cuts.empty && !this.rim[k] && cuts.sample(x, z, s).depth > 0) {
+            if (s.color !== undefined) c.lerp(cc.setHex(s.color, THREE.SRGBColorSpace), s.weight);
+            else c.multiplyScalar(1 - 0.22 * s.weight);
+            this.yTo[k] = this.natY[k] - s.depth;
+          }
+          this.colTo[k * 3] = c.r;
+          this.colTo[k * 3 + 1] = c.g;
+          this.colTo[k * 3 + 2] = c.b;
+        }
+      }
+      lo = Math.min(lo, j0 * NX + i0);
+      hi = Math.max(hi, j1 * NX + i1);
+      this.triangulate([Math.max(0, i0 - 1), Math.min(NX - 2, i1), Math.max(0, j0 - 1), Math.min(NZ - 2, j1)]);
+    }
+    this.span = [lo, hi];
+    this.moving = true;
+    return true;
+  }
+
+  /**
    * Split each cell along whichever diagonal is the more level in the ground as it is going to be, so
    * the lip of a ditch running across the grid comes out as a clean crease and not a row of steps.
    */
-  private triangulate() {
+  private triangulate(only?: [number, number, number, number]) {
     const index = this.mesh.geometry.index!;
     const idx = index.array as Uint32Array;
     const y = this.yTo;
     const NX = this.nx;
+    const write = (i: number, j: number, k: number) => {
+      const a = j * NX + i;
+      const b = a + 1;
+      const c = a + NX;
+      const d = c + 1;
+      if (Math.abs(y[a] - y[d]) < Math.abs(y[b] - y[c])) {
+        idx[k++] = a;
+        idx[k++] = c;
+        idx[k++] = d;
+        idx[k++] = a;
+        idx[k++] = d;
+        idx[k++] = b;
+      } else {
+        idx[k++] = a;
+        idx[k++] = c;
+        idx[k++] = b;
+        idx[k++] = b;
+        idx[k++] = c;
+        idx[k++] = d;
+      }
+    };
+    if (only) {
+      // a few cells only: each keeps its place in the index, and just those rows are sent again
+      const [i0, i1, j0, j1] = only;
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (let j = j0; j <= j1; j++) {
+        for (let i = i0; i <= i1; i++) {
+          const k = this.slot[j * (NX - 1) + i];
+          if (k < 0) continue;
+          write(i, j, k);
+          lo = Math.min(lo, k);
+          hi = Math.max(hi, k + 6);
+        }
+      }
+      if (hi > lo) {
+        index.addUpdateRange(lo, hi - lo);
+        index.needsUpdate = true;
+      }
+      return;
+    }
     let k = 0;
     for (let j = 0; j < this.nz - 1; j++) {
       for (let i = 0; i < NX - 1; i++) {
-        if (this.holes.some(([i0, i1, j0, j1]) => i >= i0 && i < i1 && j >= j0 && j < j1)) continue;
-        const a = j * NX + i;
-        const b = a + 1;
-        const c = a + NX;
-        const d = c + 1;
-        if (Math.abs(y[a] - y[d]) < Math.abs(y[b] - y[c])) {
-          idx[k++] = a;
-          idx[k++] = c;
-          idx[k++] = d;
-          idx[k++] = a;
-          idx[k++] = d;
-          idx[k++] = b;
-        } else {
-          idx[k++] = a;
-          idx[k++] = c;
-          idx[k++] = b;
-          idx[k++] = b;
-          idx[k++] = c;
-          idx[k++] = d;
-        }
+        const hole = this.holes.some(([i0, i1, j0, j1]) => i >= i0 && i < i1 && j >= j0 && j < j1);
+        this.slot[j * (NX - 1) + i] = hole ? -1 : k;
+        if (hole) continue;
+        write(i, j, k);
+        k += 6;
       }
     }
     this.mesh.geometry.setDrawRange(0, k);
+    index.clearUpdateRanges();
     index.needsUpdate = true;
   }
 
   /** Put the colours, and the heights if the ground is being dug or filled, where they are going. */
   settle() {
-    const g = this.mesh.geometry;
-    const col = g.attributes.color as THREE.BufferAttribute;
-    (col.array as Float32Array).set(this.colTo);
-    col.needsUpdate = true;
-    if (this.moving) {
-      const pos = g.attributes.position as THREE.BufferAttribute;
-      const arr = pos.array as Float32Array;
-      for (let i = 0; i < this.yTo.length; i++) arr[i * 3 + 1] = this.yTo[i];
-      pos.needsUpdate = true;
-      this.moving = false;
-    }
+    this.blend(1);
+    this.moving = false;
+    this.span = null;
   }
 
   /** Part-way (k from 0 to 1) between the old colours and heights and the new. */
   blend(k: number) {
+    if (!this.span) return;
+    const [lo, hi] = this.span;
+    const n = hi - lo + 1;
     const col = this.mesh.geometry.attributes.color as THREE.BufferAttribute;
     const arr = col.array as Float32Array;
-    for (let i = 0; i < arr.length; i++) arr[i] = this.colFrom[i] + (this.colTo[i] - this.colFrom[i]) * k;
+    if (k >= 1) arr.set(this.colTo.subarray(lo * 3, (hi + 1) * 3), lo * 3);
+    else for (let i = lo * 3; i < (hi + 1) * 3; i++) arr[i] = this.colFrom[i] + (this.colTo[i] - this.colFrom[i]) * k;
+    col.addUpdateRange(lo * 3, n * 3);
     col.needsUpdate = true;
     if (this.moving) {
       const pos = this.mesh.geometry.attributes.position as THREE.BufferAttribute;
       const p = pos.array as Float32Array;
-      for (let i = 0; i < this.yTo.length; i++) if (this.yFrom[i] !== this.yTo[i]) p[i * 3 + 1] = this.yFrom[i] + (this.yTo[i] - this.yFrom[i]) * k;
+      for (let i = lo; i <= hi; i++) p[i * 3 + 1] = k >= 1 ? this.yTo[i] : this.yFrom[i] + (this.yTo[i] - this.yFrom[i]) * k;
+      pos.addUpdateRange(lo * 3, n * 3);
       pos.needsUpdate = true;
     }
   }
@@ -422,6 +539,8 @@ export class Terrain {
   private water: THREE.Mesh;
   private eraId = '';
   private roadKey = '';
+  /** Each street as it was last laid, by id, so that a pond dug in a yard relays only the streets beside it. */
+  private laid = new Map<string, Laid>();
 
   constructor(private land: Land) {
     const [cx, cz] = land.site.centre;
@@ -476,25 +595,48 @@ export class Terrain {
     return this.sheets[0].surface(x, z);
   }
 
-  /** Repaint the land and relay the streets for an era. `year` decides which lanes exist yet. */
+  /**
+   * Repaint the land and relay the streets for an era. `year` decides which lanes exist yet. When
+   * only the digging has changed (a building with a pond or a ditch has come or gone), only the
+   * ground round it is worked again, and only the streets that pass it.
+   */
   setEra(era: Era, year: number, instant: boolean) {
     const squares = this.land.site.squares.filter((q) => (q.since ?? -Infinity) <= year).length;
     const lanes = this.land.roadsAt(year).map((r) => r.id).join(',');
-    const key = era.id + '|' + lanes + '|' + squares + '|' + this.land.cutsVersion;
+    const dug = this.land.cutsVersion !== this.cutsVersion;
+    this.cutsVersion = this.land.cutsVersion;
+    const where = dug ? this.land.dirty.splice(0) : [];
+    // (how finely a street is laid depends on the box round everything dug: if that moves, lay them all)
+    const key = era.id + '|' + lanes + '|' + squares + '|' + (this.land.cuts.bounds?.join(',') ?? '');
     if (key !== this.roadKey) {
       this.roadKey = key;
+      this.laid.clear();
       this.buildRoads(era, year);
+    } else if (dug) this.buildRoads(era, year, where);
+    if (era.id !== this.eraId) {
+      this.eraId = era.id;
+      for (const sh of this.sheets) sh.repaint(era, dug);
+    } else if (dug) {
+      let any = false;
+      for (const sh of this.sheets) any = sh.dig(era, where) || any;
+      if (!any) return;
+    } else {
+      // nothing new: but a change still under way is finished at once if asked
+      if (instant && this.blend < 1) {
+        this.blend = 1;
+        for (const sh of this.sheets) sh.settle();
+      }
+      return;
     }
-    const dug = this.land.cutsVersion !== this.cutsVersion;
-    if (era.id === this.eraId && !dug) return;
-    this.eraId = era.id;
-    this.cutsVersion = this.land.cutsVersion;
-    for (const sh of this.sheets) sh.repaint(era, dug);
     this.blend = instant ? 1 : 0;
     if (instant) for (const sh of this.sheets) sh.settle();
   }
 
-  private buildRoads(era: Era, year: number) {
+  /**
+   * Lay the streets. With `where`, the streets are as they were except that the ground has been dug
+   * or filled in those places: only the streets that pass them are laid again.
+   */
+  private buildRoads(era: Era, year: number, where?: readonly Rect[]) {
     for (const child of [...this.roadGroup.children]) {
       (child as THREE.Mesh).geometry.dispose();
       this.roadGroup.remove(child);
@@ -510,62 +652,20 @@ export class Terrain {
     // A street lies on the ground as it is drawn: where the coarse mesh far from the town bridges a
     // hollow, on the mesh, so that it does not sink out of sight under it.
     const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)) };
+    const standing = new Set<string>();
     for (const r of this.land.roadsAt(year)) {
-      const w = roadWidth(r.kind, st);
-      if (r.kind === 'path') {
-        // a path has no kerbs; it lies just under the streets it meets
-        ribbon(land, r.pts, w, SQUARE_Y, paths);
-        continue;
+      standing.add(r.id);
+      let part = this.laid.get(r.id);
+      if (!part || where?.some((q) => q.x1 >= part!.box.x0 && q.x0 <= part!.box.x1 && q.z1 >= part!.box.z0 && q.z0 <= part!.box.z1) || !where) {
+        part = this.layRoad(land, r, st);
+        this.laid.set(r.id, part);
       }
-      // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
-      if (st.pavement) ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
-      ribbon(land, r.pts, w, ROAD_Y, road, 0, w + st.pavement * 2);
-      if (r.kind === 'highway') {
-        // four lanes: a solid divider down the middle and a dashed line between the two lanes each way
-        const span = w + st.pavement * 2;
-        ribbon(land, r.pts, 0.5, LINE_Y, lines, 0, span);
-        for (const side of [-1, 1]) {
-          const off = offsetLine(r.pts, (side * w) / 4);
-          for (let i = 0; i < off.length - 1; i++) {
-            const [ax, az] = off[i];
-            const [bx, bz] = off[i + 1];
-            const len = Math.hypot(bx - ax, bz - az);
-            const n = Math.floor(len / 9);
-            for (let k = 0; k < n; k++) {
-              const t0 = (k * 9 + 2) / len;
-              const t1 = (k * 9 + 5) / len;
-              ribbon(land, [[ax + (bx - ax) * t0, az + (bz - az) * t0], [ax + (bx - ax) * t1, az + (bz - az) * t1]], 0.16, LINE_Y, lines, 0, span);
-            }
-          }
-        }
-        continue;
-      }
-      if (st.lines && r.kind === 'main') {
-        // dashed centre line
-        for (let i = 0; i < r.pts.length - 1; i++) {
-          const [ax, az] = r.pts[i];
-          const [bx, bz] = r.pts[i + 1];
-          const len = Math.hypot(bx - ax, bz - az);
-          const n = Math.floor(len / 9);
-          for (let k = 0; k < n; k++) {
-            const t0 = (k * 9 + 2) / len;
-            const t1 = (k * 9 + 5) / len;
-            ribbon(
-              land,
-              [
-                [ax + (bx - ax) * t0, az + (bz - az) * t0],
-                [ax + (bx - ax) * t1, az + (bz - az) * t1],
-              ],
-              0.16,
-              LINE_Y,
-              lines,
-              0,
-              w + st.pavement * 2,
-            );
-          }
-        }
-      }
+      append(road, part.road);
+      append(pave, part.pave);
+      append(lines, part.lines);
+      append(paths, part.paths);
     }
+    for (const id of [...this.laid.keys()]) if (!standing.has(id)) this.laid.delete(id);
     // the squares: once streets have pavements they are flagged over rather than left as carriageway
     for (const sq of this.land.site.squares) {
       if ((sq.since ?? -Infinity) > year) continue;
@@ -586,6 +686,79 @@ export class Terrain {
       mat.polygonOffsetFactor = 0;
       mat.polygonOffsetUnits = units;
     }
+  }
+
+  /** One street laid on the ground as it is now: its carriageway, pavements, painted lines, or the path it is. */
+  private layRoad(land: Pick<Land, 'natural' | 'cuts'>, r: Road, st: StreetStyle): Laid {
+    const road = { pos: [] as number[], idx: [] as number[] };
+    const pave = { pos: [] as number[], idx: [] as number[] };
+    const lines = { pos: [] as number[], idx: [] as number[] };
+    const paths = { pos: [] as number[], idx: [] as number[] };
+    // (the ground a street lies on, with room to spare: anything dug inside this box may break it)
+    const reach = roadWidth(r.kind, st) / 2 + st.pavement + 6;
+    const box = { x0: Infinity, z0: Infinity, x1: -Infinity, z1: -Infinity };
+    for (const [x, z] of r.pts) {
+      box.x0 = Math.min(box.x0, x - reach);
+      box.x1 = Math.max(box.x1, x + reach);
+      box.z0 = Math.min(box.z0, z - reach);
+      box.z1 = Math.max(box.z1, z + reach);
+    }
+    const part: Laid = { box, road, pave, lines, paths };
+    const w = roadWidth(r.kind, st);
+    if (r.kind === 'path') {
+      // a path has no kerbs; it lies just under the streets it meets
+      ribbon(land, r.pts, w, SQUARE_Y, paths);
+      return part;
+    }
+    // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
+    if (st.pavement) ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
+    ribbon(land, r.pts, w, ROAD_Y, road, 0, w + st.pavement * 2);
+    if (r.kind === 'highway') {
+      // four lanes: a solid divider down the middle and a dashed line between the two lanes each way
+      const span = w + st.pavement * 2;
+      ribbon(land, r.pts, 0.5, LINE_Y, lines, 0, span);
+      for (const side of [-1, 1]) {
+        const off = offsetLine(r.pts, (side * w) / 4);
+        for (let i = 0; i < off.length - 1; i++) {
+          const [ax, az] = off[i];
+          const [bx, bz] = off[i + 1];
+          const len = Math.hypot(bx - ax, bz - az);
+          const n = Math.floor(len / 9);
+          for (let k = 0; k < n; k++) {
+            const t0 = (k * 9 + 2) / len;
+            const t1 = (k * 9 + 5) / len;
+            ribbon(land, [[ax + (bx - ax) * t0, az + (bz - az) * t0], [ax + (bx - ax) * t1, az + (bz - az) * t1]], 0.16, LINE_Y, lines, 0, span);
+          }
+        }
+      }
+      return part;
+    }
+    if (st.lines && r.kind === 'main') {
+      // dashed centre line
+      for (let i = 0; i < r.pts.length - 1; i++) {
+        const [ax, az] = r.pts[i];
+        const [bx, bz] = r.pts[i + 1];
+        const len = Math.hypot(bx - ax, bz - az);
+        const n = Math.floor(len / 9);
+        for (let k = 0; k < n; k++) {
+          const t0 = (k * 9 + 2) / len;
+          const t1 = (k * 9 + 5) / len;
+          ribbon(
+            land,
+            [
+              [ax + (bx - ax) * t0, az + (bz - az) * t0],
+              [ax + (bx - ax) * t1, az + (bz - az) * t1],
+            ],
+            0.16,
+            LINE_Y,
+            lines,
+            0,
+            w + st.pavement * 2,
+          );
+        }
+      }
+    }
+    return part;
   }
 
   dispose() {

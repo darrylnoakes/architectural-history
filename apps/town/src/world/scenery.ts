@@ -226,12 +226,13 @@ export class Scenery {
     for (const p of this.props) {
       const want = year >= p.since && year < p.until ? 1 : 0;
       if (instant) {
+        if (p.cur === want) continue;
         p.cur = want;
         p.object.visible = want > 0;
         p.object.scale.setScalar(Math.max(0.0001, want));
       } else if (want && !p.object.visible) p.object.visible = true;
     }
-    if (instant) {
+    if (instant && this.settling) {
       for (const t of this.trees) {
         t.cur = t.score > 1 - this.cover ? 1 : 0;
         this.writeTree(t);

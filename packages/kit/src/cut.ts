@@ -40,6 +40,13 @@ export class CutField {
   private list: Prepared[];
   /** Bounding box of everything dug (x0, z0, x1, z1), or null if nothing is. */
   readonly bounds: [number, number, number, number] | null;
+  /**
+   * With many cuts (a town of canals and ponds), the cuts whose boxes reach each square of a coarse
+   * grid over `bounds`, in list order: a point is asked only of the few cuts near it.
+   */
+  private grid: Prepared[][] | null = null;
+  private cell = 1;
+  private across = 0;
 
   constructor(cuts: readonly Cut[]) {
     this.list = cuts
@@ -57,6 +64,27 @@ export class CutField {
           Math.max(...this.list.map((c) => c.z1)),
         ]
       : null;
+    const b = this.bounds;
+    if (b && this.list.length > 6) {
+      this.cell = Math.max(4, Math.max(b[2] - b[0], b[3] - b[1]) / 96);
+      this.across = Math.floor((b[2] - b[0]) / this.cell) + 1;
+      const down = Math.floor((b[3] - b[1]) / this.cell) + 1;
+      this.grid = Array.from({ length: this.across * down }, () => []);
+      for (const c of this.list) {
+        const i0 = Math.floor((c.x0 - b[0]) / this.cell);
+        const i1 = Math.floor((c.x1 - b[0]) / this.cell);
+        const j0 = Math.floor((c.z0 - b[1]) / this.cell);
+        const j1 = Math.floor((c.z1 - b[1]) / this.cell);
+        for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) this.grid[j * this.across + i].push(c);
+      }
+    }
+  }
+
+  /** The cuts that may reach (x, z), which lies inside `bounds`. */
+  private near(x: number, z: number): Prepared[] {
+    if (!this.grid) return this.list;
+    const b = this.bounds!;
+    return this.grid[Math.floor((z - b[1]) / this.cell) * this.across + Math.floor((x - b[0]) / this.cell)];
   }
 
   get empty(): boolean {
@@ -68,7 +96,7 @@ export class CutField {
     const b = this.bounds;
     if (!b || x < b[0] || x > b[2] || z < b[1] || z > b[3]) return 0;
     let best = 0;
-    for (const c of this.list) {
+    for (const c of this.near(x, z)) {
       const d = depthIn(c, x, z);
       if (d > best) best = d;
     }
@@ -82,7 +110,7 @@ export class CutField {
     out.weight = 0;
     const b = this.bounds;
     if (!b || x < b[0] || x > b[2] || z < b[1] || z > b[3]) return out;
-    for (const c of this.list) {
+    for (const c of this.near(x, z)) {
       const d = depthIn(c, x, z);
       if (d > out.depth) {
         out.depth = d;

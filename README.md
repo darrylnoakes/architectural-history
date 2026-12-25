@@ -132,8 +132,17 @@ building; add `&region=italy` for another region. `node tools/shot.mjs home roun
 shadows and thins the trees for weak devices, and the choice is remembered. If the town is drawing
 slowly at Full, it offers the switch itself.
 
+**Animation.** Beside it is the choice of how one building takes the place of another as the years
+pass: Full (piece by piece: what the two share stays put, the rest shrinks away or grows), Minimal
+(the whole building sinks and the next rises), None (swapped with no movement, and the ground and
+scenery change at once too), or Auto, the default, which uses the fullest of the three the device
+keeps up with in the town and at the speed being played. Auto judges only frames in which buildings
+are changing: a few slow ones together and it steps down, a good run of quick ones and it tries the
+next step up, waiting longer after each try that fails (`apps/town/src/world/pace.ts`). It uses None
+on a device set to reduce motion. Choosing one of the three by name holds to it.
+
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france`, `?r=usa` or `?r=china` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?n=1` opens it at night.
+`?r=italy`, `?r=france`, `?r=usa` or `?r=china` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
 
 ## Ideas for later
 

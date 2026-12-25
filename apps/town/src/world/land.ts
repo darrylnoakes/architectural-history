@@ -42,6 +42,14 @@ export function highwayWidth(st: StreetStyle): number {
   return st.main * 2 + 0.4;
 }
 
+/** A rectangle of ground, in metres. */
+export interface Rect {
+  x0: number;
+  z0: number;
+  x1: number;
+  z1: number;
+}
+
 /**
  * A region's site turned into the questions the renderer and the walker ask: how high is the
  * ground here, where is the river, how far is the nearest road. Everything is a pure function of
@@ -53,10 +61,40 @@ export class Land {
   cuts = new CutField([]);
   /** Goes up each time the cuts change, so the terrain and the roads know to follow. */
   cutsVersion = 0;
+  /** Where the ground has been dug or filled since the terrain last took the list (it empties it). */
+  dirty: Rect[] = [];
+  private cutBoxes = new Map<string, Rect>();
 
+  /**
+   * Say what is dug now. Most changes of building change nothing in the ground, or only a pond in
+   * one yard: so the cuts that have come or gone are found, and only the ground round them is marked
+   * to be worked again.
+   */
   setCuts(cuts: readonly Cut[]) {
+    const next = new Map<string, Rect>();
+    for (const c of cuts) {
+      let x0 = Infinity;
+      let z0 = Infinity;
+      let x1 = -Infinity;
+      let z1 = -Infinity;
+      let key = `${c.depth}|${c.slope}|${c.color ?? ''}|${c.open?.join('.') ?? ''}`;
+      for (const [x, z] of c.pts) {
+        key += `|${Math.round(x * 100)},${Math.round(z * 100)}`;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (z < z0) z0 = z;
+        if (z > z1) z1 = z;
+      }
+      next.set(key, { x0, z0, x1, z1 });
+    }
+    const changed: Rect[] = [];
+    for (const [k, r] of next) if (!this.cutBoxes.has(k)) changed.push(r);
+    for (const [k, r] of this.cutBoxes) if (!next.has(k)) changed.push(r);
+    this.cutBoxes = next;
+    if (!changed.length) return;
     this.cuts = new CutField(cuts);
     this.cutsVersion++;
+    this.dirty.push(...changed);
   }
 
   constructor(readonly site: Site) {

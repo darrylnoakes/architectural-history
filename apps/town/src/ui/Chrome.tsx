@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { NavMode } from '@ah/engine';
-import { useApp } from '../state';
+import { useApp, type Motion, type MotionChoice } from '../state';
 import { formatYear } from '@ah/engine';
 import { Engine } from '../world/engine';
 import { useRegion } from './useRegion';
@@ -101,6 +101,14 @@ export function Intro() {
   );
 }
 
+const MOTIONS: [MotionChoice, string][] = [
+  ['auto', 'Auto'],
+  ['full', 'Full'],
+  ['minimal', 'Minimal'],
+  ['none', 'None'],
+];
+const MOTION_NAMES: Record<Motion, string> = { full: 'Full', minimal: 'Minimal', none: 'None' };
+
 /** Shown once if the town is drawing slowly at full quality. */
 export function SlowNotice() {
   const slow = useApp((s) => s.slow);
@@ -127,6 +135,8 @@ export function Help() {
   const open = useApp((s) => s.helpOpen);
   const touch = useApp((s) => s.touch);
   const quality = useApp((s) => s.quality);
+  const motion = useApp((s) => s.motion);
+  const motionAuto = useApp((s) => s.motionAuto);
   if (!open) return null;
   return (
     <div className="modal-back" onClick={() => useApp.setState({ helpOpen: false })}>
@@ -149,6 +159,21 @@ export function Help() {
               </button>
             </div>
             <p>Simple leaves out the shadows and most of the trees. Choose it if the town moves in jerks; the choice is remembered on this device.</p>
+          </section>
+          <section className="help-graphics">
+            <h3>Animation</h3>
+            <div className="seg" role="group" aria-label="How buildings change">
+              {MOTIONS.map(([id, label]) => (
+                <button key={id} className={motion === id ? 'on' : ''} aria-pressed={motion === id} onClick={() => useApp.getState().setMotion(id)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p>
+              How one building takes the place of another. Full changes it piece by piece, Minimal moves the whole building at once, None swaps
+              it with no movement. Auto uses the fullest this device keeps up with
+              {motion === 'auto' ? ` (${MOTION_NAMES[motionAuto]} at the moment)` : ''}.
+            </p>
           </section>
           <section>
             <h3>Time</h3>

@@ -1,12 +1,23 @@
 import * as THREE from 'three';
 import { construct, getRuinMaterials, placeCut, revisionYear, type Built, type Cut, type BuildingDef, type Deck, type Lineage, type Plot, type Region, type Stage } from '@ah/kit';
 import { plotSchedule, scheduleAt, type PlotStage, type WorldCollider } from '@ah/engine';
+import type { Motion } from '../state';
 import { Morph, diffBuilt, tickMorphs } from './morph';
 
 export interface WorldDeck extends Deck {}
 
 /** Milliseconds a frame may spend building models for plots that have changed. */
 const BUILD_BUDGET = 7;
+
+/** Seconds for a whole building to sink away, and for the next to rise in its place. */
+const SINK = 0.3;
+const RISE = 0.55;
+
+function easeOutBack(t: number) {
+  const c1 = 1.4;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
 
 export type PlotStatus =
   | { kind: 'standing' | 'ruin'; entry: PlotStage; scheduleIndex: number; stage: Stage; def: BuildingDef }
@@ -25,7 +36,11 @@ export interface PlotState {
   rev: number;
   /** While one model is turning into the next: the pieces in motion, shown in place of `current`. */
   morph: Morph | null;
-  phase: 'idle' | 'morph';
+  /** While a whole building sinks away before the next rises: the one going. */
+  leaving: Built | null;
+  /** 'morph' piece by piece; 'sink' then 'rise' a whole building at a time. */
+  phase: 'idle' | 'morph' | 'sink' | 'rise';
+  /** Seconds into the phase. */
   t: number;
   /** Models already built, by schedule index, form (open or closed) and revision. */
   cache: Map<string, Built>;
@@ -64,8 +79,9 @@ export function deckHeightAt(d: WorldDeck, x: number, z: number): number {
 
 /**
  * The buildings of the town. Each plot owns a schedule of stages; as the year moves, the building
- * that should be standing takes the place of the last one piece by piece: what the two share stays
- * put, what is gone shrinks away and what is new grows in its place.
+ * that should be standing takes the place of the last one. How is `motion`: piece by piece (what
+ * the two share stays put, what is gone shrinks away and what is new grows in its place), a whole
+ * building at a time (the old one sinks, the new one rises), or at once with no movement.
  */
 export class Town {
   readonly group = new THREE.Group();
@@ -77,6 +93,14 @@ export class Town {
   private dirty = true;
   private openId: string | null = null;
   private lastDt = 0.016;
+  /** How one building takes the place of another. Changes already under way finish as they began. */
+  motion: Motion = 'full';
+  /** After `setYear`: changes left for a later frame, because this one had no more time for them. */
+  held = 0;
+  /** After `setYear`: whether any building was changing, began to, or was left waiting. */
+  busy = false;
+  /** Milliseconds `setYear` spent on changes in this frame. */
+  private spent = 0;
   /** Goes up whenever a plot's building changes, so the ground can be dug again to suit. */
   cutsVersion = 0;
   /** Fired when the building on a plot changes (after the swap). */
@@ -109,6 +133,7 @@ export class Town {
         current: null,
         rev: -Infinity,
         morph: null,
+        leaving: null,
         phase: 'idle',
         t: 0,
         cache: new Map(),
@@ -219,22 +244,57 @@ export class Town {
     return b.hasCutaway && p.plot.id === this.openId && p.schedule[i].state !== 'ruin' ? this.build(p, i, true, rev) : b;
   }
 
-  private endMorph(p: PlotState) {
+  /** Take away the building that was sinking out of a plot. */
+  private drop(p: PlotState) {
+    const b = p.leaving;
+    if (!b) return;
+    p.leaving = null;
+    if (b !== p.current) p.holder.remove(b.object);
+    b.object.scale.set(1, 1, 1);
+    // (a model no longer kept was only waiting to sink away)
+    if (![...p.cache.values()].includes(b)) b.object.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
+  }
+
+  /** End whatever change is under way on a plot: its building stands whole. */
+  private settle(p: PlotState) {
     if (p.morph) {
       p.holder.remove(p.morph.group);
       p.morph.dispose();
       p.morph = null;
     }
-    if (p.current) p.current.object.visible = true;
+    this.drop(p);
+    if (p.current) {
+      p.current.object.visible = true;
+      p.current.object.scale.set(1, 1, 1);
+    }
     p.phase = 'idle';
   }
 
   /**
-   * Put a different model on a plot, turning the one that stands there into it piece by piece: a new
-   * stage, a revision of the same building, or the same building opened up.
+   * Put a different model on a plot: a new stage, a revision of the same building, or the same
+   * building opened up. The plot holds the new model from this moment (what is solid, what can be
+   * walked on, what is dug); the movement on screen follows `motion`.
    */
   private change(p: PlotState, i: number, rev: number) {
     const prev = p.current;
+    if (this.motion === 'none') return this.place(p, i, rev);
+    if (this.motion === 'minimal') {
+      const other = i !== p.shown;
+      this.place(p, i, rev);
+      // the same building revised or opened up is simply swapped; another sinks and the next rises
+      if (!other || prev === p.current) return;
+      if (prev) {
+        p.leaving = prev;
+        p.holder.add(prev.object);
+        if (p.current) p.current.object.visible = false;
+        p.phase = 'sink';
+      } else if (p.current) {
+        p.current.object.scale.y = 0.001;
+        p.phase = 'rise';
+      }
+      p.t = 0;
+      return;
+    }
     const next = this.form(p, i, rev);
     const morph = prev !== next ? new Morph(prev, next, diffBuilt(prev, next)) : null;
     this.place(p, i, rev);
@@ -249,7 +309,8 @@ export class Town {
   }
 
   private place(p: PlotState, i: number, rev = -Infinity) {
-    this.endMorph(p);
+    this.settle(p);
+    const dug = p.current?.cuts.length ?? 0;
     if (p.current) p.holder.remove(p.current.object);
     p.shown = i;
     p.rev = rev;
@@ -268,7 +329,9 @@ export class Town {
       p.decks = [];
     }
     this.dirty = true;
-    this.cutsVersion++;
+    // (only a model that digs, coming or going, changes the ground: most do not, and digging the
+    // ground again relays every street and repaints the land)
+    if (dug || p.current?.cuts.length) this.cutsVersion++;
     this.trim(p);
     this.onSwap?.(p);
   }
@@ -278,6 +341,8 @@ export class Town {
     this.year = year;
     let spent = 0;
     let started = 0;
+    let moving = 0;
+    let held = 0;
     // a share of the frame, so a slow device still gets through them: never fewer than three a frame
     const budget = Math.min(30, Math.max(BUILD_BUDGET, this.lastDt * 400));
     for (const p of this.plots) {
@@ -285,37 +350,63 @@ export class Town {
       const same = i === p.shown && rev === p.rev;
       if (instant) {
         if (!same) this.place(p, i, rev);
-        else this.endMorph(p);
-      } else if (!same && p.phase === 'idle') {
-        // a big jump changes many plots at once: build the new models a few to a frame, so the
-        // town changes in a ripple and not after a long freeze
-        if (spent > budget && started >= 3) continue;
-        const t0 = performance.now();
-        this.change(p, i, rev);
-        spent += performance.now() - t0;
-        started++;
+        else this.settle(p);
+        continue;
       }
+      if (p.phase !== 'idle') {
+        // with no animation, one begun earlier is finished here and now
+        if (this.motion === 'none') this.settle(p);
+        else {
+          moving++;
+          continue;
+        }
+      }
+      if (same) continue;
+      // a big jump changes many plots at once: build the new models a few to a frame, so the
+      // town changes in a ripple and not after a long freeze
+      if (spent > budget && started >= 3) {
+        held++;
+        continue;
+      }
+      const t0 = performance.now();
+      this.change(p, i, rev);
+      spent += performance.now() - t0;
+      started++;
     }
+    this.spent = spent;
+    this.held = held;
+    this.busy = moving + started + held > 0;
   }
 
   update(dt: number) {
     this.lastDt = dt;
     tickMorphs(dt);
-    let built = false;
     for (const p of this.plots) {
-      if (p.phase !== 'morph' || !p.morph) continue;
+      if (p.phase === 'idle') continue;
       p.t += dt;
-      if (!p.morph.update(p.t)) continue;
-      this.endMorph(p);
-      // time may have moved on while the pieces were moving
-      const { i, rev } = this.target(p, this.year);
-      if (i !== p.shown || rev !== p.rev) {
-        this.change(p, i, rev);
-        built = true;
+      // (if time has moved on meanwhile, the next frame's `setYear` finds the plot free and out of date)
+      if (p.phase === 'morph') {
+        if (!p.morph || p.morph.update(p.t)) this.settle(p);
+      } else if (p.phase === 'sink') {
+        const k = Math.min(1, p.t / SINK);
+        if (p.leaving) p.leaving.object.scale.y = Math.max(0.001, 1 - k * k);
+        if (k < 1) continue;
+        this.drop(p);
+        if (p.current) {
+          p.current.object.visible = true;
+          p.current.object.scale.y = 0.001;
+          p.phase = 'rise';
+          p.t = 0;
+        } else p.phase = 'idle';
+      } else {
+        const k = Math.min(1, p.t / RISE);
+        if (p.current) p.current.object.scale.y = Math.max(0.001, easeOutBack(k));
+        if (k >= 1) this.settle(p);
       }
     }
-    // spread construction cost: quietly prepare one upcoming building per frame
-    if (!built) {
+    // spread construction cost: quietly prepare one upcoming building in a frame that has had
+    // little else to build
+    if (this.spent < 4) {
       for (const p of this.plots) {
         const next = p.shown + 1;
         if (next >= p.schedule.length || p.schedule[next].from - this.year >= 60) continue;
