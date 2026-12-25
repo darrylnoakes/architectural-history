@@ -18,7 +18,7 @@ export const nagareShrine: BuildingDef = {
   modelledOn:
     'Ujigami Shrine, Uji, south of Kyoto: its main hall, whose timbers are dated by their tree rings to about 1060, is the oldest shrine hall standing. There a wide outer hall in the flowing form covers three small ones; the single three-bay hall here is the ordinary form. Its open worship hall is generic.',
   lookFor: [
-    { label: 'Flowing roof (nagare-zukuri)', note: 'Seen from the side the gable is lopsided: the front slope is far longer than the back one and flattens as it goes.', at: [3.95, 5.9, HZ + 0.6] },
+    { label: 'Flowing roof (nagare-zukuri)', note: 'Seen from the side the gable is lopsided: the front slope is far longer than the back one and flattens as it goes.', at: [3.72, 5.9, HZ + 0.6] },
     { label: 'Cypress bark (hiwada)', note: 'Thin sheets of bark stripped from living trees, laid many layers deep and pegged with bamboo. The thick rounded edge shows how many.', at: [2.6, 4.3, HZ + 4.7] },
     { label: 'Main hall (honden)', note: 'The house of the god, small, raised and shut. An object such as a mirror stands inside for the god; worshippers never see it.', at: [0, 2.7, HZ + 1.8] },
     { label: 'Worship hall (haiden)', note: 'A floor and a roof with no walls, for prayers, music and offerings, looking straight at the main hall.', at: [3.2, 1.7, FZ + 2.3] },

@@ -28,7 +28,7 @@ export const momoyamaShrine: BuildingDef = {
       year: 1868,
       note:
         'In the spring of 1868 the new government ordered buddhas out of the shrines. Here the bell and the pagoda were sold, the images were carried off or burnt, the monks became laymen or Shinto priests, and a gap was left in the precinct with only the foundation stones in the grass. ' +
-        'At Hiyoshi, across the lake, a crowd led by Shinto priests burnt more than a thousand Buddhist objects.',
+        'At Hiyoshi, across the lake, a crowd led by Shinto priests burnt or smashed Buddhist images, scriptures and fittings in great number.',
     },
   ],
   build(b) {

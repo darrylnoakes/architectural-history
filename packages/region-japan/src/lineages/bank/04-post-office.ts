@@ -37,8 +37,8 @@ export const postOffice: BuildingDef = {
   modelledOn: 'The former Hachiman Post Office, Omihachiman (Vories’s firm, 1921), its street front after photographs; the depth and the rear buildings are simplified',
   influences: ['vories'],
   revisions: [
-    { year: 1961, note: 'The post office has moved to a new building. In the years that follow the old one is let as an office, a store and a shop, then stands empty, and its entrance is pulled down.' },
-    { year: 2004, note: 'Volunteers who began repairing the building in the 1990s have rebuilt the lost entrance. The old counter serves a small shop and cafe, and the exchange room is used for exhibitions.' },
+    { year: 1961, note: 'The post office has moved to a new building. In the years that follow the old one is used as offices, a store and a shop and falls into decay, and its entrance is pulled down.' },
+    { year: 2004, note: 'Volunteers who began repairing the building in the 1990s have rebuilt the lost entrance. The old sorting room is a small cafe, and the telephone exchange room is used for exhibitions.' },
   ],
   build(b) {
     const cream = mix(P.stucco, P.limestoneWarm, 0.45);
