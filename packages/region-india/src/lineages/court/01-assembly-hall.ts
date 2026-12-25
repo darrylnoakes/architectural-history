@@ -35,12 +35,12 @@ export const assemblyHall: BuildingDef = {
   lookFor: [
     { label: 'Posts in rows', note: 'Eight rows of five. In this century a wide floor could be roofed only by putting many posts under it: there is no arch and no truss.', at: [7.15, 2.4, 2.1] },
     { label: 'Barrel roof', note: 'Thatch over bent wooden ribs. Rock-cut halls in western India keep this shape in stone, with every rib copied.', at: [4, 7.75, -3.4] },
-    { label: 'Horseshoe gable', note: 'The curved end of the roof is left open for air. This arch-shaped gable, made of wood, becomes the favourite ornament of Indian stone building.', at: [-3, 5.4, 4.8] },
+    { label: 'Horseshoe gable', note: 'The curved end of the roof is left open for air. This arch-shaped gable, made of wood, becomes one of the commonest ornaments of early Indian stone building.', at: [-3, 5.4, 4.8] },
     { label: 'Timber railing', note: 'Posts with rails let into them. The stone railings round stupas are copies of a fence like this.', at: [-5.7, 1.2, 2.15] },
     { label: 'Treasury', note: 'A mud-walled store with one door and no window, and a guard beside it. The clay bins hold grain paid as tax.', at: [15.4, 1.9, -4.8] },
   ],
   modelledOn:
-    'No single building. The number of posts and the open sides recall the one pillared hall of the age that has been excavated, at Kumrahar (Pataliputra, now Patna), which had some eighty polished stone pillars and probably a timber roof; the roof shape comes from reliefs at Bharhut and Sanchi',
+    'No single building. The number of posts and the open sides recall the best-known pillared hall of the age to have been excavated, at Kumrahar (Pataliputra, now Patna), which had some eighty polished stone pillars and probably a timber roof; the roof shape comes from reliefs at Bharhut and Sanchi',
   build(b) {
     const wood = mix(P.bark, P.hinokiAged, 0.3);
     const thatch = b.pick([mix(P.thatch, P.kayaThatchOld, 0.5), mix(P.thatch, P.kayaThatchOld, 0.6)]);

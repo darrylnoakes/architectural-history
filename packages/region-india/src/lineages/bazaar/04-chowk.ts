@@ -20,9 +20,9 @@ export const chowk: BuildingDef = {
   style: 'Mughal, Akbar’s time',
   date: 'c. 1600',
   summary:
-    'The town lies on the road between two capitals, and trade gets a room of its own under the sky: a paved square (chowk) lined with one repeated cell, a shop below behind an arch, a dwelling above, all under one stone eave. Rows of this kind were built by the court, by governors and by pious founders, whose mosques and tombs lived on the rent. ' +
+    'The town lies on the road between Agra and Delhi, and trade gets a room of its own under the sky: a paved square (chowk) lined with one repeated cell, a shop below behind an arch, a dwelling above, all under one stone eave. Rows of this kind were built by the court, by governors and by pious founders, whose mosques and tombs lived on the rent. ' +
     'The parts are those of Agra and Fatehpur Sikri, where a bazaar road with stone shops ran through the new city: four-centred arches and plastered walls beside flat stone brackets and domed kiosks. ' +
-    'No Mughal square survives whole in Braj, so this one is typical and not a copy. The town was plundered and burnt in March 1757.',
+    'No Mughal market square is known to survive whole in the town, so this one is typical and not a copy. The town was plundered and burnt in March 1757.',
   materials: ['red sandstone', 'thin lakhauri brick', 'burnished lime plaster', 'timber shutters', 'cotton awnings'],
   lookFor: [
     { label: 'Four-centred arch', note: 'A low arch, tightly curved at the shoulders and nearly straight to the point. Every shop has one of the same size, so the row can be made as long as the ground allows.', at: [4.4, 3.35, ZR + 0.1] },

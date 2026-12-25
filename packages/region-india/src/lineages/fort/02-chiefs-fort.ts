@@ -144,10 +144,10 @@ export const chiefsFort: BuildingDef = {
   summary:
     'When the Pratihara empire breaks up, local chiefs hold the country from forts of their own. This one, on the old mound, has an earth core faced with rough stone laid in mud, square towers at the corners and in the middle of each side, and a gate squeezed between two more. ' +
     'Nobody here builds arches: the gate is spanned by corbels and a flat beam, and the chief’s hall stands on posts and brackets. ' +
-    'Al-Utbi, secretary to Mahmud of Ghazni, describes the fort of a chief named Kulchand on this river, in thick forest, taken in 1018; later writers place it at Mahaban. Nothing of that date stands above ground there now except reused pillars, so the plan is a reconstruction from the mound and from forts of the time elsewhere.',
+    'Al-Utbi, secretary to Mahmud of Ghazni, describes the fort of a chief named Kulchand on this river, in thick forest, taken in 1018; later writers place it at Mahaban. Little of that date is to be seen there now beyond reused pillars, so the plan is a reconstruction from the mound and from forts of the time elsewhere.',
   materials: ['earth core', 'rough stone in mud', 'buff and spotted red sandstone', 'timber', 'mud plaster', 'thatch'],
   lookFor: [
-    { label: 'Corbelled gate', note: 'Stones step inward from each side until one beam can bridge what is left. True arches were not used for gates here until after 1192.', at: [0, 4.3, 22.6] },
+    { label: 'Corbelled gate', note: 'Stones step inward from each side until one beam can bridge what is left. Pointed arches came to gates here only after 1192.', at: [0, 4.3, 22.6] },
     { label: 'Pointed battlements', note: 'Each merlon shelters one archer. The leaf shape later became an ornament on palaces and mosques.', at: [14, 7.9, 20.2] },
     { label: 'Square towers', note: 'Solid towers standing out from the straight curtain wall. Their corners are weak against a ram, and later forts round them off.', at: [28.4, 6, 22.4] },
     { label: 'Hall of posts and brackets', note: 'The chief sits in public in a pillared hall open to the court, with his private rooms behind.', at: [0, 5.4, -2.4] },

@@ -135,9 +135,9 @@ export const kushanCitadel: BuildingDef = {
   style: 'Saka and Kushan',
   date: 'c. AD 100',
   summary:
-    'The governors of the Saka and Kushan kings hold the town from an inner fort in its north-west corner. The wall is a bank of heaped mud, wide enough to walk on, with its foot cased in broken and overburnt brick, the waste of the kilns. ' +
-    'Everything inside is of large flat baked bricks, laid in mud, and timber. Excavations between 1973 and 1977 reported an inner enclosure here, roughly four-sided, with half-round bastions and a ditch on its outer sides; the find has never been fully published, and at least one later study doubts that all of it was fortification. ' +
-    'The height, the gate and the buildings inside are guesses from other sites and from carved reliefs, and the whole is shown at about a quarter of the real size.',
+    'The governors of the Saka and Kushan kings hold the town from an inner fort within its walls. The wall is a bank of heaped mud, wide enough to walk on, with its foot cased in broken and overburnt brick, the waste of the kilns. ' +
+    'Everything inside is of large flat baked bricks, laid in mud, and timber. Excavations between 1973 and 1977 reported an inner enclosure here, with a round bastion at one corner and perhaps a ditch on the west. The excavators thought it roughly four-sided, but could not trace its whole plan or its size. ' +
+    'The height, the gate and the buildings inside are guesses from other sites and from carved reliefs, and the whole is probably much smaller than the real one. The model is generic.',
   materials: ['heaped mud', 'large baked bricks in mud mortar', 'broken and overburnt brick', 'timber', 'clay tiles', 'thatch'],
   lookFor: [
     { label: 'Mud rampart', note: 'Earth from the ditch, heaped and beaten. It is thick, cheap and quickly mended, and needs repair after every rainy season.', at: [14, 4.2, 22.6] },
@@ -147,6 +147,6 @@ export const kushanCitadel: BuildingDef = {
     { label: 'Barrel roofs', note: 'Thatch bent over curved ribs. Reliefs show it on gates and halls until about the fifth century.', at: [-4, 11.8, 23.8] },
   ],
   modelledOn:
-    'Generic. The four-sided enclosure, half-round bastions and ditch follow short reports of the Archaeological Survey’s excavations at the Katra mound, Mathura (1973 to 1977); the gate follows city gates carved at Sanchi in the first century BC.',
+    'Generic. The four-sided enclosure, round bastions and ditch follow what M. C. Joshi reported of the Archaeological Survey’s excavations at the Katra mound, Mathura (1973 to 1977); the gate follows city gates carved at Sanchi in the first century BC.',
   build,
 };

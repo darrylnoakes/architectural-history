@@ -15,15 +15,15 @@ export const expresswayBridge: BuildingDef = {
   date: '2012',
   summary:
     'The expressway of 2012 runs from the edge of Delhi to Agra on new ground, clear of every old town: 165 km and six lanes, fenced and tolled, with few places to join it. ' +
-    'Where it crosses the river it hardly seems to notice. Two separate decks, one for each direction, are hollow boxes of concrete squeezed by steel cables pulled tight inside them, so that they can be long, thin and smooth. ' +
+    'The real road keeps to the east side of the Yamuna; the model takes it over the river at this town, on the kind of bridge such roads are given. Two separate decks, one for each direction, are hollow boxes of concrete squeezed by steel cables pulled tight inside them, so that they can be long, thin and smooth. ' +
     'Single stems carry them, with nothing in between to catch floating weed. ' +
     'The model squeezes six lanes and a central strip into 18 m; the real road is about twice as wide.',
   materials: ['prestressed concrete', 'steel cables and crash barriers', 'concrete paving', 'chain-link and barbed wire'],
-  modelledOn: 'Generic, of the kind on the Yamuna Expressway (Greater Noida to Agra, opened 9 August 2012); not a copy of its river bridge',
+  modelledOn: 'Generic, of the kind on the Yamuna Expressway (Greater Noida to Agra, opened 9 August 2012); that road runs along the east bank, so this river crossing is imagined',
   lookFor: [
     { label: 'Box girder', note: 'One hollow box with thin wings carries three lanes. Its smooth underside is a sign of prestressing: no row of ribs is needed.', at: [7.8, 1.4, 6.0] },
     { label: 'Hammerhead pier', note: 'One stem spreads into a wide head to hold the box, and leaves the water almost clear.', at: [6.9, 0.1, ZP + 0.7] },
-    { label: 'Six lanes', note: 'Three each way on separate decks, divided by a gap. In the first years they were often nearly empty.', at: [-4.65, 2.3, 2.0] },
+    { label: 'Six lanes', note: 'Three each way on separate decks, divided by a gap. In its early years traffic was light and the road struggled to pay.', at: [-4.65, 2.3, 2.0] },
     { label: 'Solar studs', note: 'Studs with a small solar cell and a lamp flash along the lane lines after dark.', at: [3.38, 2.1, -2.0] },
     { label: 'Cattle fence', note: 'Fences keep animals and walkers off a road made for 100 km an hour. Villages on both sides cross by underpasses.', at: [-8.8, 1.1, 27.5] },
   ],

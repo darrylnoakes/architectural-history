@@ -26,7 +26,7 @@ export const districtCourts: BuildingDef = {
   summary:
     'After the rising of 1857 the Crown took over from the Company, and the district’s courts and offices were rebuilt larger and stronger, the work finished in 1861. Red brick shows on the outside now, laid by the new public works department to plans that would serve in any station: a long symmetrical front, arcades on two floors for shade, a taller middle and an end pavilion at each side. ' +
     'The treasury stands apart behind, in a wall with loopholes for muskets. ' +
-    'At Mathura itself the new offices went up on another site, a mound beside the Agra road, where the men who dug the foundations in 1860 came on the pillars and statues of a Buddhist monastery of the Kushan age.',
+    'At Mathura itself the new offices went up on another site, a mound beside the Agra road, where the men who dug the foundations in 1860 came on the pillars and statues of Buddhist monasteries of the Kushan age.',
   materials: ['fired brick in lime', 'plaster bands and arches', 'country tile', 'flat lime terraces', 'timber doors and shutters'],
   lookFor: [
     { label: 'Two tiers of arches', note: 'A veranda below and another above, along the whole front. It is a corridor, a waiting room and a sunshade in one.', at: [-13.5, 7.2, 0.3] },

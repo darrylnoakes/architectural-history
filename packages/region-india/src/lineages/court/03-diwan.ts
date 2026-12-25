@@ -17,7 +17,7 @@ export const diwan: BuildingDef = {
   date: 'c. 1340',
   summary:
     'The office (diwan) of the officer who held a district for the Sultan of Delhi, took its land tax and paid his horsemen out of it. At the back of a walled court a deep hall opens through five pointed arches, so that the officer sat in shade and a crowd could stand in the sun before him. ' +
-    'The arch is a true one of wedge-shaped stones in lime mortar, new to India since the 1200s; the walls are rubble under thick plaster and lean inwards, in the manner of the Tughluq sultans, and nothing is carved. ' +
+    'The arch is a true one of wedge-shaped stones in lime mortar, rare in India before the later 1200s; the walls are rubble under thick plaster and lean inwards, in the manner of the Tughluq sultans, and nothing is carved. ' +
     'Nothing is known of such a building in this town: it is a likely one, put together from halls that stand in ruins at Delhi.',
   materials: ['rubble in lime mortar', 'lime plaster', 'some dressed quartzite and reused sandstone', 'timber doors'],
   lookFor: [

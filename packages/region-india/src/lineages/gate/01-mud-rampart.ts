@@ -62,16 +62,16 @@ export const mudRampart: BuildingDef = {
   style: 'Mauryan town defences',
   date: 'c. 300 BC',
   summary:
-    'By about the third century BC the town had shut itself in on the landward side behind an enormous bank of earth, some three kilometres round, with the river as its other wall. ' +
-    'The bank is real. At Mathura it is called the Dhulkot, the fort of dust, parts of it still stand, and excavators cut through it in 1974 and 1975. ' +
+    'By about the third century BC the town had shut itself in on the landward side behind an enormous bank of earth, curved like a crescent round more than three square kilometres, with the river as its other wall. ' +
+    'The bank is real. At Mathura it is called the Dhulkot, the fort of dust, parts of it still stand, and excavators cut through it in the 1970s. ' +
     'The gate in it is a reconstruction: no gate has been found, and this one follows the city gates carved in stone at Sanchi in the first century BC, which show timber towers with railed galleries under rounded roofs. ' +
     'The bank was not kept up without a break. By about 100 BC it had lost its use and people were building over its inner foot; in the first century AD, under the Sakas and Kushans, it was brought back and enlarged.',
   materials: ['rammed earth mixed with kankar (lime nodules)', 'sal and other hardwood timber', 'thatch', 'iron nails', 'mud plaster'],
   modelledOn:
-    'The bank: the Dhulkot of Mathura, cut through by M. C. Joshi and C. Margabandhu for the Archaeological Survey (Indian Archaeology 1974-75), who found the first phase still up to 6.45 m high, with a pronounced slope on the outside. The gate: the cities carved on the gateways of the Great Stupa at Sanchi. The ditch, the palisade and all sizes of the gate are assumed.',
+    'The bank: the Dhulkot of Mathura, cut through for the Archaeological Survey from 1973 by M. C. Joshi and others (Indian Archaeology 1973-74 and 1974-75), who found the first phase still up to 6.45 m high, with a pronounced slope on the outside. The gate: the cities carved on the gateways of the Great Stupa at Sanchi. The ditch, the palisade and all sizes of the gate are assumed.',
   influences: ['persian-stone'],
   lookFor: [
-    { label: 'Earth rampart', note: 'Compact layers of earth and lime nodules, six metres high and eighteen wide at the foot, steeper on the outside. Only its size makes it strong.', at: [11, 3.6, 2.2] },
+    { label: 'Earth rampart', note: 'Compact layers of earth and lime nodules, six metres high and eighteen wide at the foot. One cutting at Mathura found the real bank, after later enlargement, some 30 m wide. Only its size makes it strong.', at: [11, 3.6, 2.2] },
     { label: 'Barrel roof and horseshoe gable', note: 'Thatch laid over bent timber ribs ends in a gable shaped like a horseshoe. Cave temples and stone shrines copied that arch in rock for the next eight hundred years.', at: [TX, 10.2, TZ + 2.9] },
     { label: 'Railed gallery', note: 'A fence of posts and cross-rails guards the archers’ platform. The same fence, cut in stone, goes round the stupas.', at: [-TX, 6.1, TZ + 2.9] },
     { label: 'Ditch and log bridge', note: 'The hollow left by digging earth for the bank. A few logs carry the road over it and could be pulled away.', at: [2.6, 0.2, 10.2] },

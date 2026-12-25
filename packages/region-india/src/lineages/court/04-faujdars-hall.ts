@@ -22,7 +22,7 @@ export const faujdarsHall: BuildingDef = {
   style: 'Mughal, Akbar’s reign',
   date: 'c. 1585',
   summary:
-    'The hall where the faujdar, the emperor’s military governor of the district, sat in public, heard complaints and dealt with the revenue. It is an open hall of three aisles, about 24 by 14 metres, on pillars of red sandstone. ' +
+    'The hall where a faujdar, the emperor’s military officer in a district, could sit in public, hear complaints and lend his horsemen to the men who collected the revenue. It is an open hall of three aisles, about 24 by 14 metres, on pillars of red sandstone. ' +
     'Brackets spread from every pillar to help the stone beams across, and a deep stone eave throws shade on the floor: an old Indian way of building, cut to a new Mughal taste and as different as could be from the thick walls and arches of the Sultan’s officer. ' +
     'In front are a court, a public platform, a record room and a treasury.',
   materials: ['red Sikri sandstone', 'thin lakhauri bricks in lime', 'lime plaster', 'timber doors'],
@@ -34,7 +34,7 @@ export const faujdarsHall: BuildingDef = {
     { label: 'Record room and treasury', note: 'Closed rooms of brick and plaster beside the open hall: papers on one side, money behind an iron-bound door on the other.', at: [17.6, 3.0, -3.4] },
   ],
   modelledOn:
-    'The old hall of audience outside the fort at Mathura. F. S. Growse, collector in the 1870s, calls it “a handsome and substantial building divided into three aisles by ranges of red sand-stone pillars”. Its date is not recorded, and the elevation, the balcony, the kiosks and the court here are taken from other halls of Akbar’s time',
+    'The old hall of audience outside the fort at Mathura. F. S. Growse, collector in the 1870s, calls it “a handsome and substantial building divided into three aisles by ranges of red sand-stone pillars”. Its date is not recorded, nor whose hall it was: in Akbar’s time the town was one revenue district within the sarkar (division) of Agra, and the faujdars of Mathura whom Growse names held office from the 1640s on. The elevation, the balcony, the kiosks and the court here are taken from other halls of Akbar’s time',
   influences: ['akbari-synthesis'],
   revisions: [
     { year: 1785, note: 'About 1785, when Mahadji Sindhia’s officers governed the town, the front was brought up to date: cusped arches of brick and plaster between the pillars, whitewashed and painted. The year and the paint are a guess; the front arches are recorded later.' },

@@ -30,7 +30,7 @@ export const dynasticShrine: BuildingDef = {
   lookFor: [
     { label: 'Round chamber', note: 'Two rounded walls, one inside the other, were found at the north-west end. Their heavy footings suggest that they stood taller than the rest. How they were roofed is not known: the tiled cones are a guess.', at: [2.6, 8.1, -9.9] },
     { label: 'Closed cells', note: 'Rows of small brick boxes with no doors prop the round walls on three sides. They seem to have been only structure.', at: [6.9, 3.2, -11] },
-    { label: 'Empty pedestals', note: 'Where each statue stood is not known, except one: the lower half of a seated king was found in a niche of the round wall, on the main axis.', at: [2.4, 2.2, -1.2] },
+    { label: 'Empty pedestals', note: 'Where each statue stood is not known, except perhaps for one: the lower half of a seated king was found in a niche of the round wall, on the main axis.', at: [2.4, 2.2, -1.2] },
     { label: 'Brick plinth', note: 'The whole shrine, 100 feet by 59 (about 30 by 18 m), stood on a platform paved with flat bricks. A few are still in the ground.', at: [9.05, 0.7, 3] },
     { label: 'Entrance and steps', note: 'Traces of a stair or ramp, between two more blocks of closed cells, were found at the south-east end. The pillared porch is drawn from other buildings of the time.', at: [0, 4.9, 11.2] },
   ],

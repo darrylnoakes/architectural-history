@@ -20,7 +20,7 @@ export const kushanShops: BuildingDef = {
   date: 'c. AD 100',
   summary:
     'The market has moved indoors. Under the Kushan kings the town is one of the largest in northern India, where the roads from Taxila, the lower Ganges and the western ports meet, and its trades keep shop in rows: open rooms of big baked bricks on a shared platform above the mud, dwellings over some of them, yards behind. ' +
-    'Digging at Sonkh, west of the town, has shown streets and lanes of brick houses in level after level of these centuries. Inscriptions on gifts to shrines name the buyers and sellers: merchants, goldsmiths, ironmongers, perfumers. ' +
+    'Digging at Sonkh, about 20 km south-west of Mathura, has shown streets and lanes of brick houses in level after level of these centuries. Inscriptions on gifts to shrines name the buyers and sellers: merchants, goldsmiths, ironmongers, perfumers. ' +
     'Bricks and plan follow the excavations. The wooden gallery and the barrel-ended roof come from town scenes carved on railings of the time, and the arrangement as a row of shops is a reconstruction.',
   materials: ['large baked bricks in mud mortar', 'timber posts, beams and railings', 'flat clay roof tiles', 'cotton awnings'],
   lookFor: [

@@ -32,7 +32,7 @@ export const roadBridge: BuildingDef = {
   date: '1962',
   summary:
     'For nearly eighty years carts, buses and trains have shared one narrow floor on the railway’s bridge, stopping at its gates. The state’s Public Works Department now builds a crossing for the road alone. ' +
-    'The material is reinforced concrete: Indian cement, steel from Indian mills, and shuttering set up and filled by hand by hundreds of labourers. ' +
+    'The material is reinforced concrete: cement and steel, more and more of them made in India, and shuttering set up and filled by hand by hundreds of labourers. ' +
     'The beams grow deeper toward the piers, where the strain is greatest, which gives the long low curves under the deck. ' +
     'It carries lorries at once, and still far more bicycles, rickshaws and bullock carts.',
   materials: ['reinforced concrete', 'precast concrete railings', 'asphalt', 'steel lamp brackets'],

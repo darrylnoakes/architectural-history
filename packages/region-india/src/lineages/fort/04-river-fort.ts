@@ -397,7 +397,7 @@ function build(b: Builder) {
   b.box(6.4, 0.05, 15.4, mix(P.gravel, P.earth, 0.5), { at: [0, 0, -25], jitter: false });
   if (!b.since(1856)) {
     palace(b);
-    if (b.since(1728)) observatory(b);
+    if (b.since(1735)) observatory(b);
   } else {
     ruin(b);
     if (b.since(1970)) squatters(b);
@@ -416,7 +416,7 @@ export const riverFort: BuildingDef = {
   style: 'Mughal, Akbar’s reign',
   date: 'c. 1590',
   summary:
-    'Raja Man Singh of Amber, chief among the Hindu princes at Akbar’s court and builder of the great temple at Vrindavan, rebuilds an old fort on the high bank as a place to stay on the road between Agra and Delhi. Walls of thin brick faced with red sandstone hold up a platform of earth, and the prince’s rooms stand along its river edge, high above the water, where the air moves. ' +
+    'Raja Man Singh of Amber, chief among the Hindu princes at Akbar’s court and builder of the great temple at Vrindavan, rebuilds an old fort on the high bank between Agra and Delhi. Walls of thin brick faced with red sandstone hold up a platform of earth, and the prince’s rooms stand along its river edge, high above the water, where the air moves. ' +
     'Inside, posts, brackets and stone eaves carry the pavilions, while the gate is a tall framed arch: the mixed style of Agra Fort and Fatehpur Sikri. ' +
     'Outside the gate stands a hall of audience in three aisles. People call the place Kans ka Kila, the fort of Kans, the tyrant king of the Krishna story.',
   materials: ['thin brick (lakhauri) in lime mortar', 'red sandstone facing', 'earth fill', 'buff sandstone', 'lime plaster'],
@@ -429,13 +429,13 @@ export const riverFort: BuildingDef = {
     { label: 'Hall of audience', note: 'Two rows of red stone pillars make three aisles behind an arched front. It stands outside the fort proper, where the public could come.', at: [-19, 4.4, -31.6] },
   ],
   modelledOn:
-    'Kans ka Kila, Mathura, rebuilt by Raja Man Singh of Amber in Akbar’s reign. The site, the massive base, the observatory and the three-aisled hall outside it are recorded by Joseph Tieffenthaler (1745) and F. S. Growse (1883). No drawing of the palace is known to us, so the gate, pavilions and garden are taken, much reduced, from Agra Fort.',
+    'Kans ka Kila, Mathura, rebuilt by Raja Man Singh of Amber in Akbar’s reign. The site, the massive base, the observatory and the three-aisled hall outside it are recorded by Joseph Tieffenthaler (1740s) and F. S. Growse (1883). Thomas and William Daniell drew the fort from the river in 1789, but the model does not follow their view: the gate, pavilions and garden are taken, much reduced, from Agra Fort.',
   influences: ['akbari-synthesis'],
   revisions: [
     {
-      year: 1728,
+      year: 1735,
       note:
-        'Sawai Jai Singh of Jaipur, governor of the province of Agra from 1721 and the best-known astronomer of his age, has an observatory of plastered brick set up on top of the fort, one of five. The Jesuit Joseph Tieffenthaler, here in 1745, thought it a feeble imitation of the one at Jaipur but better placed, being so high. The year is that of Jai Singh’s star tables; the date of the instruments is not recorded, and their shapes here are borrowed from Jaipur and Delhi.',
+        'Sawai Jai Singh of Jaipur, governor of the province of Agra in the 1720s and the best-known astronomer of his age, has an observatory of plastered brick set up on top of the fort, one of five. The Jesuit Joseph Tieffenthaler, here in the 1740s, saw a gnomon about 4 m high and some smaller dials on the roof, and thought them a feeble imitation of those at Jaipur but better placed, being so high. The date of the instruments is not recorded. It is usually taken to be the last of his five observatories, set up in the 1730s, after his star tables of about 1728. Their shapes here are borrowed from Jaipur and Delhi.',
     },
     {
       year: 1856,
@@ -444,7 +444,7 @@ export const riverFort: BuildingDef = {
     },
     {
       year: 1970,
-      note: 'The platform has long been part of the town. Families have built brick and cement houses against the old walls, and there is a wrestling ground and a tea stall. The base still helps to keep the river out.',
+      note: 'The platform has long been part of the town. Families live on it, in brick and cement houses; the wrestling ground and the tea stall are the model’s own. The base still helps to keep the river out.',
     },
   ],
   build,

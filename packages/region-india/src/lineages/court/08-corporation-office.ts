@@ -29,7 +29,7 @@ export const corporationOffice: BuildingDef = {
     { label: 'Solar panels', note: 'Panels on frames cover much of the roof, among the lift room, the tanks and the mast of the camera control room.', at: [-9, TOP + 1.7, -9] },
   ],
   modelledOn:
-    'An invented example of a common type. The union of the two towns was decided by the state cabinet on 9 May 2017; the corporation’s real office, in an older municipal compound, has not been copied',
+    'An invented example of a common type. The union of the two towns was decided by the state cabinet on 9 May 2017; the corporation’s real office, at Bhuteshwar in Mathura, has not been copied',
   influences: ['glass-box'],
   build(b) {
     const stone = b.pick([P.claddingRed, tint(P.claddingRed, 0.02)]);

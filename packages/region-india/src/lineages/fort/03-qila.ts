@@ -143,17 +143,17 @@ export const qila: BuildingDef = {
   summary:
     'After the conquest the Sultans of Delhi hold the country with garrisons of horsemen, and one of them repairs the old fort on the mound. The new walls are rubble and old brick bound in strong lime mortar, leaning inward as they rise, with round bastions that have no corners to batter down. ' +
     'The gate is spanned by a pointed arch in red stone, a shape new to these masons, and the way in turns sharply so that no charge can carry through it. ' +
-    'The chronicler Minhaj-i Siraj names Mahaban as a gathering place for the army sent against Kalinjar in 1234. Its walls have since gone for building material, so this is a reconstruction from the mound there and from early Sultanate work at Delhi.',
+    'The chronicler Minhaj-i Siraj names Mahaban as a gathering place for the army sent against Kalinjar in 1234. No Sultanate fort is recorded at Mathura itself. Little is left of the walls at Mahaban, so this is a reconstruction from the mound there and from early Sultanate work at Delhi.',
   materials: ['rubble and reused brick', 'lime mortar', 'red sandstone', 'lime plaster', 'mud', 'thatch'],
   lookFor: [
-    { label: 'Pointed arch', note: 'Built with wedge-shaped stones that lock together, where the chief’s gate had needed a beam. In the early 1200s most local masons still imitated the shape with corbels.', at: [15, 5, 27.9] },
+    { label: 'Pointed arch', note: 'It spans the gate where the chief’s had needed a beam. In the early 1200s local masons made the shape by stepping stones inward; arches of wedge-shaped stones that lock together are known at Delhi only from about 1287.', at: [15, 5, 27.9] },
     { label: 'Bent entrance', note: 'Inside the outer arch the way is blocked by a blank wall and turns left, under the eyes of men on every side.', at: [13, 3, 18] },
     { label: 'Battered wall', note: 'The face leans inward. A wide foot steadies the wall and makes it harder to undermine.', at: [-18, 5, 22.1] },
     { label: 'Round bastions', note: 'Solid drums that taper upward, set close enough for each to cover the next with arrows.', at: [-7.5, 6.4, 24.6] },
     { label: 'Garrison mosque', note: 'Three bays under low domes. The prayer wall is on the west, the direction of Mecca from here, so the arches open to the east.', at: [-19.6, 4.6, -4.4] },
     { label: 'Horse lines', note: 'The Sultans’ power rested on cavalry. Good horses did not breed well in this climate and were brought from the north-west at great cost.', at: [10.6, 2.9, -5] },
   ],
-  modelledOn: 'Generic, on the site of Mahaban. The early Sultanate walls at Delhi (Lal Kot and Siri) are the nearest that survive.',
+  modelledOn: 'Generic, on the site of Mahaban. The walls of old Delhi (Lal Kot, begun before the Sultans, and Siri, of about 1303) are the nearest that survive.',
   influences: ['arch-and-dome'],
   build,
 };

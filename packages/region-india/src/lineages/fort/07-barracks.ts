@@ -236,7 +236,7 @@ export const barracks: BuildingDef = {
   style: 'British military, Public Works',
   date: 'c. 1862',
   summary:
-    'In 1857 the thatched lines burned, and after the rising was put down the British Crown took over the rule of India from the Company. The army was changed so that it should not happen again: about one soldier in three was now British, and nearly all the guns were in British hands. ' +
+    'In 1857 offices and houses of the station were burned, and after the rising was put down the British Crown took over the rule of India from the Company. The army was changed so that it should not happen again. As a commission advised in 1859, about one soldier in three in the north was now British, and most of the guns were in British hands. ' +
     'Mathura became a station for a regiment of British cavalry, drawn by the good grass of the country. More of these soldiers died of disease than of war, so the new barracks are built high, airy and far apart. F. S. Growse, who served here in the 1870s, thought the men’s good health was owed to that spacing.',
   materials: ['brick', 'lime plaster', 'clay tile', 'timber', 'iron'],
   lookFor: [

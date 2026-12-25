@@ -18,7 +18,7 @@ export const mall: BuildingDef = {
   date: '2015',
   summary:
     'After 2000 the bazaar got a rival with a car park. Malls spread from Delhi and Gurgaon to the highways of smaller towns: a concrete frame wrapped in aluminium-faced panels and mirror glass, cooled all year, with a guard and a metal detector at the door. ' +
-    'The builders sold many of the shops one by one to small investors, and often no tenant followed. This one, a type and not a particular building, opened in 2015, and two years later half of its shops stood empty. A property survey of 2025 found that of 365 centres in 32 Indian cities, 74 were more than 40 per cent vacant. ' +
+    'The builders sold many of the shops one by one to small investors, and often no tenant followed. This one, a type and not a particular building, opened in 2015, and two years later half of its shops stood empty. A survey by the property firm Knight Frank in 2025 counted 365 centres in 32 Indian cities, and found 74 that were over three years old and at least 40 per cent vacant. ' +
     'What fills it is the top: the multiplex and the food court, where a family can spend a hot evening for the price of a plate of noodles.',
   materials: ['reinforced concrete frame', 'aluminium composite panels', 'reflective glass', 'LED screen', 'printed flex hoardings'],
   lookFor: [

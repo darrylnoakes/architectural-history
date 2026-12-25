@@ -9,7 +9,7 @@ export const brickLanding: BuildingDef = {
   summary:
     'The town is now a chief seat of the Kushan kings, on the road from the north-west to the Ganges plain, and the river carries as much as it hinders: its red stone images went as far as Sarnath and Shravasti, and water is the likely way for such loads. ' +
     'The muddy track has become a paved slope of large bricks between low walls, so that carts can come down to the boats at any level of the river, with a platform beside it for unloading and a shed where the toll is taken. ' +
-    'There is still no bridge. A crossing of this kind served the town for more than a thousand years; Chinese pilgrims came along this river soon after AD 400 and about 635. ' +
+    'There is still no bridge. A crossing of this kind served the town for more than a thousand years; Chinese pilgrims came to the town soon after AD 400 and about 635. ' +
     'Brick steps and embankments of the Kushan age are known from excavations in north India, but no landing has been identified here, so the plan is an assumption.',
   materials: ['large flat baked bricks laid in mud', 'timber posts and rails', 'planked boats with matting cabins', 'red sandstone in transit'],
   modelledOn: 'Generic; a reconstruction from brickwork of the period, not a known site',

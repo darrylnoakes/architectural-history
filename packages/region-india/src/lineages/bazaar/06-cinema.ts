@@ -27,7 +27,7 @@ export const cinema: BuildingDef = {
     'The first Indian talking picture was shown in Bombay in 1931, and within a few years the talkies had reached towns of this size. The hall itself is a brick shed with a tin roof and rows of benches; the money went on the front. ' +
     'Its cement steps, fins and rounded corners follow the new cinemas of Bombay, such as the Regal of 1933, which had them from Paris and New York. ' +
     'Seats were sold by class, the cheapest nearest the screen, and women often had a queue of their own. No particular cinema is copied here: the records of those in Mathura have not been checked. ' +
-    'Of about 14,000 single screens said to have been open in India in the 1980s, only about 2,000 were left by 2021.',
+    'A report by Al Jazeera in 2021 put the single-screen cinemas of India at roughly 9,700 in 2009 and 6,300 in 2019.',
   materials: ['brick', 'cement render', 'reinforced concrete canopy', 'corrugated iron on steel trusses', 'painted canvas and board'],
   lookFor: [
     { label: 'Stepped front', note: 'The front rises in steps to the middle, like a skyscraper drawn small. Behind it is only a staircase and the projector room.', at: [4.2, 13.2, 12.6] },

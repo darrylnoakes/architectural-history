@@ -12,13 +12,13 @@ export const civicGate: BuildingDef = {
   style: 'Late Mughal manner, revived under the Raj',
   date: 'c. 1875',
   summary:
-    'A gate with nothing to shut and no wall on either side: the municipality built it as an ornament and a memorial, where the road from the civil station enters the bazaar. ' +
+    'A gate with nothing to shut and no wall on either side: the municipality built it as an ornament, where the road from the civil station enters the bazaar. ' +
     'It was designed not by the engineers but by Yusuf, the municipal architect, and cut by the town’s own stone carvers, whose usual work was the fronts of temples and rich men’s houses. ' +
     'The arch, begun at the wish of the collector Bradford Hardinge, was named after him; after his death came the cupola and four corner kiosks, and in 1875 the two shops. ' +
-    'His successor F. S. Growse held it up as proof that local craftsmen could do better than the Public Works Department, which had insisted on propping the arch with buttresses. The shops were built to hide them.',
+    'His successor F. S. Growse held it up as proof that local craftsmen could do better than the Public Works Department, which had thought it necessary to prop the arch with buttresses. The shops were built to hide them.',
   materials: ['carved buff sandstone', 'lime mortar', 'brick behind the stone', 'timber shutters'],
   modelledOn:
-    'The Hardinge Arch, or Holi Gate, Mathura, which still stands and was renamed Tilak Dwar in 1947. Growse’s Mathura: A District Memoir gives the designer and the cost: Rs 8,617 for the arch, Rs 3,493 for cupola and kiosks, Rs 1,621 for the shops, Rs 13,731 in all. The form follows an engraving and a photograph of the late nineteenth century; heights are estimated from them.',
+    'The Hardinge Arch, or Holi Gate, Mathura, which still stands and is now also called Tilak Dwar. Growse’s Mathura: A District Memoir gives the designer and the cost: Rs 8,617 for the arch, Rs 3,493 for cupola and kiosks, Rs 1,621 for the shops, Rs 13,731 in all. The form follows an engraving and a photograph of the late nineteenth century; heights are estimated from them.',
   influences: ['growse-craft'],
   lookFor: [
     { label: 'Cusped arch', note: 'One lofty opening with a scalloped edge, wide enough for carriages and tall enough for an elephant with a howdah. The form comes from Shah Jahan’s palaces.', at: [0, 8.4, 1.5] },
@@ -28,9 +28,9 @@ export const civicGate: BuildingDef = {
     { label: 'Shops that hide buttresses', note: 'Public works engineers added stepped props of masonry to the arch. In 1875 a small shop in the same style was wrapped round each.', at: [7.0, 1.9, 2.1] },
   ],
   revisions: [
-    { year: 1920, note: 'Electric light reaches the bazaar in these years, and a lamp hangs in the arch. The model also puts a clock in the cupola, as was intended in the 1870s; the sources used here do not say whether the real gate ever received one.' },
+    { year: 1920, note: 'The model hangs an electric lamp in the arch and puts a clock in the cupola, as was intended in the 1870s. The real gate has a clock today; when either came is not known to us.' },
     { year: 1985, note: 'Painted hoardings cover the shop fronts, wires and an old lamp bracket hang from the carving, and exhaust has blackened the stone.' },
-    { year: 2015, note: 'The hoardings are taken down, the stone is cleaned and coloured floodlights are set at its foot. The wires stay.' },
+    { year: 2015, note: 'In the model the hoardings are taken down, the stone is cleaned and coloured floodlights are set at its foot. The wires stay, and the real gate still had hoardings beside it in recent photographs.' },
   ],
   build(b) {
     const st = P.buffSandstone, light = tint(st, 0.045), deep = tint(st, -0.075), shade = tint(st, -0.12);

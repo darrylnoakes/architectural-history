@@ -22,12 +22,12 @@ export const ganj: BuildingDef = {
   style: 'Delhi Sultanate, Khalji period',
   date: 'c. 1310',
   summary:
-    'A yard for one trade, with a wall round it and one gate, so that everything going in or out can be counted. Between about 1296 and 1316 Sultan Alauddin Khalji, who had a large army to feed and pay, fixed the price of grain, had stocks held in the country near Delhi and set a controller over the market. ' +
+    'A yard for one trade, with a wall round it and one gate, so that everything going in or out can be counted. Between about 1296 and 1316 Sultan Alauddin Khalji, who had a large army to feed and pay, fixed the price of grain, had stocks laid up in royal granaries and set a controller over the market at Delhi. ' +
     'The historian Barani, writing some forty years later, says the carriers who brought grain on the backs of oxen were made to settle along the Yamuna, and gives the price of wheat as seven and a half jitals a man, the maund of the time. ' +
     'How far the rules reached down river is not clear, and no grain market of that date stands in Braj. This is a typical one of the kind (ganj or mandi), and its gate shows what the conquest had brought: a true pointed arch in rubble and lime.',
   materials: ['rubble and reused brick', 'lime mortar and plaster', 'red sandstone dressings', 'thatch on brick piers', 'earth floors'],
   lookFor: [
-    { label: 'Pointed arch', note: 'Wedge-shaped stones leaning on one another across the gap: the true arch, first built round Delhi in the later thirteenth century. Everything before it here was post and beam.', at: [0, 4.75, 13.6] },
+    { label: 'Pointed arch', note: 'Wedge-shaped stones leaning on one another across the gap: the true arch, rare in India until it came into use round Delhi in the later thirteenth century. Openings here before it were nearly all spanned by beams.', at: [0, 4.75, 13.6] },
     { label: 'Beam scale', note: 'A balance hung from three poles, big enough for sacks. By Barani’s account false weight was heavily punished in Delhi.', at: [-1.6, 3.2, 0.6] },
     { label: 'Inspector’s platform', note: 'The seat of the market’s controller, under a cloth, in sight of the gate, the heaps and the scale.', at: [5.4, 2.6, -4.4] },
     { label: 'Pack bullocks', note: 'Grain, salt and sugar moved on the backs of oxen in droves of hundreds. The carriers lived on the road with their herds; later centuries call them Banjaras.', at: [-5.4, 1.7, 6.4] },

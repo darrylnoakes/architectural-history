@@ -14,7 +14,7 @@ export const mughalGate: BuildingDef = {
     'The town now lay on the emperors’ road between Agra, Delhi and Lahore, and its gate was made to be admired as well as shut. ' +
     'A pointed arch in a tall frame of red sandstone stands between two half-octagons with balconies; behind and above it is a gallery where drums were beaten to mark the hours and greet the great. Clerks on a platform outside weighed goods for the town duty. ' +
     'Beside the road is a kos minar: in 1619 Jahangir ordered a pillar at every kos (about three kilometres) from Agra to Lahore. ' +
-    'Four quarters of Mathura still bore the names of gates in the 1880s, though the collector F. S. Growse could find no trace of a wall. This gate is generic.',
+    'The four main ways into Mathura were still called gates in the 1880s, though the collector F. S. Growse wrote that not a trace of a wall remained. This gate is generic.',
   materials: ['red sandstone', 'buff sandstone', 'small lakhauri brick', 'lime plaster', 'timber doors with iron spikes'],
   modelledOn:
     'No single building: the frame, half-octagons and roof kiosks follow the gates of Mughal Agra, Fatehpur Sikri and the walled inns on the road. The milestone follows the kos minars still standing between Agra and Delhi; the order is in Jahangir’s own memoirs.',

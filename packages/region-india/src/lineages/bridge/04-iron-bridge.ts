@@ -71,7 +71,7 @@ export const ironBridge: BuildingDef = {
     'One floor serves everyone: a metre-gauge line runs down the middle of a roadway for carts, and gates at each end shut out the road when a train is due. ' +
     'The bridge at Mathura has seven spans of 150 feet (45.7 m); the model shows one of them at full size, set lower over the water than in life.',
   materials: ['riveted wrought iron, painted', 'sandstone facing on sunk wells', 'timber decking', 'red brick'],
-  modelledOn: 'The Yamuna railway bridge at Mathura, opened 15 December 1884: seven spans of 150 feet, 1,146 feet (349 m) over all, sunk 71 feet below low water, Rs 849,000 (district gazetteer, 1911). The form of the girders, gates and toll houses is generic',
+  modelledOn: 'The Yamuna railway bridge at Mathura, opened 15 December 1884: seven spans of 150 feet, 1,146 feet (349 m) over all, sunk 71 feet below low water, Rs 849,000 (district gazetteer, 1911). The form of the girders, piers, gates and toll houses is generic',
   lookFor: [
     { label: 'Lattice girder', note: 'Many thin flat bars, crossed and riveted, do the work of a solid wall of iron for a fraction of its weight.', at: [3.2, 3.4, 5.0] },
     { label: 'Rails in the road', note: 'Two rails a metre apart lie level with the planks, so that carts and trains can use the same floor by turns.', at: [0.5, 1.1, 0.5] },
@@ -82,7 +82,7 @@ export const ironBridge: BuildingDef = {
   ],
   influences: ['railway'],
   revisions: [
-    { year: 1963, note: 'About 1963 the girders were renewed and strengthened, and painted grey. Most road traffic had by then moved to the new concrete bridge.' },
+    { year: 1963, note: 'The model has the girders strengthened and painted grey about this time; no record of such work at Mathura has been found. From 1962 the new concrete bridge took much of the road traffic.' },
   ],
   build(b) {
     b.noCollide();

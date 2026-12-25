@@ -106,8 +106,8 @@ export const cantonment: BuildingDef = {
   style: 'Company station',
   date: 'c. 1808',
   summary:
-    'After the war of 1803 the East India Company takes Mathura from the Maratha leader Daulat Rao Sindhia, and from 1804 it keeps troops here, near the edge of its new territory. They live apart from the town in a cantonment, a military settlement laid out in straight lines. ' +
-    'Most of the Company’s soldiers in northern India were Indian sepoys under British officers. Accounts of the time have them building and thatching their own mud huts in lanes behind the parade ground, while the larger barracks were the Company’s.',
+    'After the war of 1803 the East India Company takes Mathura from the Maratha leader Daulat Rao Sindhia, and makes it a military station, on what was then the edge of its territory. They live apart from the town in a cantonment, a military settlement laid out in straight lines. ' +
+    'Most of the Company’s soldiers in northern India were Indian sepoys under British officers. They built their own huts, with a small sum from the government towards the cost, in lanes behind the parade ground, while the larger barracks were the Company’s. The year 1808 is a convention.',
   materials: ['mud and sun-dried brick', 'brick', 'lime plaster', 'timber', 'thatch'],
   lookFor: [
     { label: 'Thatched barracks', note: 'Long rooms under one deep thatch. The roof keeps off the heat and burns easily.', at: [-32, 6.2, -2] },

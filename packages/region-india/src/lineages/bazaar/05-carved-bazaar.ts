@@ -27,13 +27,13 @@ export const carvedBazaar: BuildingDef = {
   style: 'Mathura street architecture',
   date: 'c. 1815',
   summary:
-    'The street front this town is known for. After 1803 the roads were safer and pilgrims came in greater numbers, and bankers and temples built shops to let in the buff sandstone of the Bharatpur quarries, which the local carvers cut like wood. ' +
+    'The street front this town is known for. After 1804 came a long peace in which the town grew richer, and bankers and temples built shops to let in the buff sandstone of the Bharatpur quarries, which the local carvers cut like wood. ' +
     'F. S. Growse, magistrate here in the 1870s, gives the recipe: “a grand central archway and arcades on both sides let out as shops on the ground floor”, and above them “projecting balconies supported on quaint corbels”, pierced tracery, and broad eaves painted underneath. ' +
     'By his account the main streets were first opened out in 1843, to an average of 24 feet, and paved with stone flags from November 1857; barefoot pilgrims complained that the flags were cold in winter and hot long after sunset in summer. ' +
     'Behind the stone are plain brick rooms round a court.',
   materials: ['buff sandstone from Bharatpur', 'lakhauri brick and lime plaster', 'timber shutters', 'painted lime under the eaves', 'cotton awnings'],
   lookFor: [
-    { label: 'Cusped arches', note: 'Each shop is one arch cut in scallops. A century and a half earlier the shape belonged to the emperor’s palaces.', at: [12.55, 3.2, ZF + 0.1] },
+    { label: 'Cusped arches', note: 'Each shop is one arch cut in scallops. In the seventeenth century the shape belonged above all to the emperor’s palaces.', at: [12.55, 3.2, ZF + 0.1] },
     { label: 'Balcony on corbels', note: 'Stone brackets carry the upper floor out over the platform, so that the house gains a gallery without using any of the street.', at: [-12.55, 3.6, 12.2] },
     { label: 'Pierced panels (jali)', note: 'Stone slabs cut through in small patterns let in air and let the household see out without being seen.', at: [-11.7, 4.5, BZ + 0.1] },
     { label: 'Painted eaves', note: 'The underside of the sloping eave, which people below look up at, is painted, here with bands of flowers.', at: [6, 7.4, 12.9] },
