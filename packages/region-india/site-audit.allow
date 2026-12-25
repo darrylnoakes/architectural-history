@@ -57,3 +57,9 @@ scenery/scenery | fields-* | woods-* | 52 | trees of the plain standing on the f
 scenery/scenery | fields-* | yard-* | 50 | carts, stacks and beasts at the edges of the fields by the houses
 scenery/scenery | fields-* | well-bullock-* | 68 | a well with its ramp stands at the corner of the fields it waters
 scenery/scenery | fields-* | earth-* | 60 | the ragged edge of the town's bare ground against the fields
+
+# ---- the first town's mound after 1500 (town/mound.ts)
+scenery/scenery | yard-mound-* | mound-turf-* | 14 | scrub and brickbats lying on the grass of the mound
+scenery/wall | mound-turf-* | rampart-* | 250 | the grass runs up to the inner foot of the old rampart, which is grown over itself
+plot/scenery | rampart-gate | mound-turf-* | 700 | grass has grown over the ground of the ruined gate
+scenery/water | mound-excavation | site:mound-excavation | 570 | the walls, finds and diggers in the dry trenches of 1873, which are dug by the same prop

@@ -1,10 +1,12 @@
-import { P, autoRickshaw, banyan, bullockCart, car, charpoy, cow, cycleRickshaw, datePalm, handPump, kosMinar, lamp, mix, neem, templeFlag, tint, tonga, type Builder, type SiteProp } from '@ah/kit';
+import { P, autoRickshaw, banyan, bullockCart, car, charpoy, cow, cycleRickshaw, datePalm, handPump, kosMinar, lamp, mix, neem, tint, tonga, type Builder, type SiteProp } from '@ah/kit';
 import { bicycle, wire } from '../lineages/bazaar/shared';
 import { boat as bigBoat, camel, person, soup } from '../lineages/bridge/shared';
 import { bitaura, bullockWell, buffalo, mirror, stack, tractor } from '../lineages/farm/shared';
 import { lorry, roadwaysBus } from '../lineages/station/shared';
 import { boat, umbrella } from '../lineages/tank/shared';
 import { FAR, WATER, X, Z, ground, relief } from './plan';
+import { moundProps } from './mound';
+import { qasbaProps } from './qasba';
 import { roads } from './roads';
 import { HALF, free, freeOfPlots, near, openYears, rng } from './taken';
 import { cover } from './water';
@@ -18,7 +20,9 @@ import { cover } from './water';
  * Nothing here has a place written down if it can help it. Trees and yard things are strewn at random
  * from a fixed seed and kept only where taken.ts says the ground is free in those years; street things
  * are set out along the roads by `roadside`, which leaves out the mouths of other roads. So nothing
- * here has to be moved when a plot is. Add new props at the end of a list.
+ * here has to be moved when a plot is. Add new props at the end of a list. The open ground of the
+ * sultans' town is in qasba.ts and the first town's mound after 1500 in mound.ts: both reserve their
+ * ground in taken.ts when they load, before the trees are planted here.
  */
 type P2 = [number, number];
 const flat = { jitter: false } as const;
@@ -145,7 +149,7 @@ const grounds: SiteProp[] = [
   ...earth('huts', [-600, -540, -450, -300], [[-428, -205, -130, -33]], DUST, 6),
   ...earth('mound', [-300, -150, 100, 330, 700, 1030], [MOUND], mix(DUST, P.rajBrick, 0.06), 8),
   ...earth('roadside', [-150, 100, 330], [ROADSIDE], DUST, 7),
-  ...earth('garrison', [1210, 1320, 1440, 1560], [[-112, 64, -326, -44]], DUST, 12),
+  ...earth('garrison', [1210, 1320, 1440, 1560], [[-112, 204, -326, -44]], DUST, 12),
   ...earth('town', [1560, 1640, 1720, 1806], [[-112, 212, -326, -32]], DUST, 17),
   ...earth('town-late', [1806, 1858, 1949], [[-112, 212, -326, -32], [-150, 58, -418, -336]], mix(DUST, P.gravel, 0.2), 13),
   ...earth('town-now', [1949, 1995, NOW], [[-180, 212, -326, -32], [-360, 58, -418, -336], [56, 212, -402, -336], [-345, -100, -468, -418]], mix(DUST, P.gravel, 0.45)),
@@ -179,6 +183,7 @@ const thing: Record<string, [number, Draw]> = {
   car: [2.3, (b, at, a, k) => car(b, k % 5 ? 'modern' : 'sixties', [P.white, P.steel, P.white, P.black, P.sindoor, P.distemperBlue][k % 6], at, a)],
   rubbish: [1.8, (b, at, a, k) => { b.blob(1, P.dungFloor, { at, stretch: [1.4, 0.3, 1.1], rotY: a, ...flat }); const r = rng(k); for (let i = 0; i < 6; i++) b.box(0.3, 0.12, 0.22, [P.white, P.tarpBlue, P.hoardingYellow, P.sindoor][i % 4], { at: [at[0] + (r() - 0.5) * 2, at[1] + 0.18, at[2] + (r() - 0.5) * 1.6], rotY: r() * 6, ...flat }); }],
   shed: [3, (b, at, a, k) => b.group({ at, rotY: a }, () => { b.box(3.6, 2.2, 2.8, k % 2 ? P.rajBrick : P.mudWall); b.box(4.1, 0.12, 3.3, k % 2 ? P.steel : P.thatch, { at: [0, 2.2, 0], ...flat }); b.box(0.9, 1.7, 0.08, P.oakDark, { at: [0.4, 0, 1.42], ...flat }); })],
+  hutch: [3, (b, at, a) => b.group({ at, rotY: a }, () => { b.box(3.6, 2.1, 2.8, P.mudWall); b.box(4.1, 0.2, 3.3, P.thatch, { at: [0, 2.1, 0], ...flat }); b.box(0.9, 1.7, 0.08, P.oakDark, { at: [0.4, 0, 1.42], ...flat }); })],
   tarp: [2.4, (b, at, a, k) => b.group({ at, rotY: a }, () => { for (const x of [-1.4, 1.4]) for (const z of [-1, 1]) b.box(0.08, 1.9 + z * 0.2, 0.08, P.bamboo, { at: [x, 0, z], ...flat }); b.box(3.2, 0.06, 2.5, k % 2 ? P.tarpBlue : P.hoardingYellow, { at: [0, 2, 0], rotX: -0.18, ...flat } as never); b.box(2.6, 0.7, 0.8, P.pine, { at: [0, 0, 0.4], ...flat }); })],
   tractor: [2.6, (b, at, a, k) => tractor(b, at, a, k % 2 ? P.sindoor : P.distemperBlue)],
 };
@@ -204,18 +209,18 @@ const OLD: [number, number, number, number] = [-420, -212, -204, -34];
 const NEW: [number, number, number, number] = [-110, 206, -322, -34];
 const yards: SiteProp[] = [
   strew('huts', -600, -300, 11, [[-420, -215, -130, -34, 42], [-230, -150, -160, -40, 8]], ['cow', 'scrub', 'heap', 'cow', 'pots', 'tree', 'buffalo', 'stack', 'cow', 'tree']),
-  strew('ancient-1', -300, 90, 12, [[...OLD, 40], [-180, -110, -320, -60, 14]], ['cow', 'pots', 'tree', 'cart', 'heap', 'stack', 'tree', 'buffalo', 'shed']),
-  strew('ancient-2', 90, 400, 13, [[...OLD, 44], [-180, -110, -320, -60, 18]], ['cow', 'pots', 'tree', 'cart', 'bricks', 'heap', 'shed', 'tree', 'well', 'cart']),
+  strew('ancient-1', -300, 90, 12, [[...OLD, 40], [-180, -110, -320, -60, 14]], ['cow', 'pots', 'tree', 'cart', 'heap', 'stack', 'tree', 'buffalo', 'hutch']),
+  strew('ancient-2', 90, 400, 13, [[...OLD, 44], [-180, -110, -320, -60, 18]], ['cow', 'pots', 'tree', 'cart', 'bricks', 'heap', 'hutch', 'tree', 'well', 'cart']),
   strew('shrunk-1', 400, 1030, 14, [[...OLD, 70], [-180, -110, -320, -60, 10]], ['scrub', 'sherds', 'stub', 'tree', 'scrub', 'heap', 'cow', 'sherds', 'stub', 'scrub']),
   strew('shrunk-2', 1030, 1560, 15, [[...OLD, 80]], ['scrub', 'sherds', 'scrub', 'tree', 'stub', 'scrub', 'heap', 'sherds', 'buffalo']),
-  strew('garrison', 1210, 1560, 16, [[-110, 60, -310, -45, 40]], ['cow', 'tree', 'cart', 'bed', 'well', 'stack', 'neem', 'heap', 'buffalo', 'pots', 'shed']),
-  strew('mound-late', 1560, 1949, 17, [[...OLD, 90]], ['scrub', 'sherds', 'tree', 'scrub', 'heap', 'scrub', 'tree', 'cow', 'stub']),
+  strew('garrison', 1210, 1560, 16, [[-110, 60, -310, -45, 40]], ['cow', 'tree', 'cart', 'bed', 'well', 'stack', 'neem', 'heap', 'buffalo', 'pots', 'hutch']),
+  strew('mound-late', 1560, 1949, 17, [[...OLD, 46]], ['scrub', 'sherds', 'tree', 'scrub', 'heap', 'scrub', 'tree', 'cow', 'stub']),
   strew('town-1', 1560, 1760, 18, [[...NEW, 72]], ['cow', 'tree', 'cart', 'bed', 'neem', 'stack', 'bricks', 'buffalo', 'pots', 'well', 'tree', 'heap']),
   strew('town-2', 1760, 1875, 19, [[...NEW, 62]], ['cow', 'tree', 'cart', 'bed', 'neem', 'bricks', 'buffalo', 'pots', 'well', 'tree', 'heap']),
   strew('town-3', 1875, 1949, 20, [[...NEW, 55], [-150, 50, -416, -340, 16]], ['cow', 'tree', 'cart', 'bed', 'neem', 'pump', 'bricks', 'buffalo', 'tree', 'well', 'shed']),
   strew('town-4', 1949, 1991, 21, [[...NEW, 55], [-355, 50, -466, -340, 40], [60, 205, -436, -340, 10]], ['cow', 'tree', 'pump', 'bed', 'rickshaw', 'neem', 'bricks', 'buffalo', 'tree', 'shed', 'heap']),
   strew('town-5', 1991, NOW, 22, [[...NEW, 50], [-355, 50, -466, -340, 34], [60, 205, -436, -340, 12], [-112, 50, -574, -490, 20]], ['car', 'tree', 'rubbish', 'cow', 'auto', 'tarp', 'neem', 'bricks', 'rickshaw', 'tree', 'shed', 'car', 'rubbish']),
-  strew('mound-now', 1949, NOW, 23, [[...OLD, 90]], ['scrub', 'sherds', 'tree', 'scrub', 'heap', 'scrub', 'tree', 'rubbish', 'stub']),
+  strew('mound-now', 1949, NOW, 23, [[...OLD, 40]], ['scrub', 'sherds', 'tree', 'scrub', 'heap', 'scrub', 'tree', 'rubbish', 'stub']),
   strew('civil', 1822, 1947, 24, [[220, 246, -320, -40, 10], [256, 600, -100, -30, 10], [324, 380, -285, -210, 6], [446, 505, -322, -210, 18]], ['tree', 'neem', 'tree', 'cow', 'tree', 'cart']),
   strew('civil-now', 1964, NOW, 25, [[220, 246, -320, -40, 12], [446, 640, -322, -210, 26], [384, 640, -480, -410, 16]], ['tree', 'neem', 'tree', 'car', 'tree', 'scrub', 'shed']),
   strew('villages', 700, 1949, 26, [[-240, -120, 130, 220, 12], [50, 145, 130, 215, 12], [-500, -230, -625, -550, 16], [-110, 170, -625, -555, 14], [-560, -480, -215, -100, 10], [410, 510, 130, 215, 10], [-420, -330, 160, 215, 8]], ['tree', 'cart', 'stack', 'cakes', 'buffalo', 'neem', 'cow', 'well']),
@@ -361,7 +366,6 @@ const streets: SiteProp[] = [
     for (const [i, x] of [-480, -380, -92, 6, 48, 206, 240, 384, 476, 540, 625].entries()) if (free(x, Z.highway - 9.6, 0.4, 1999, NOW)) hoarding(b, x, Z.highway - 9.6, 0, i, 6);
     for (const [i, x] of [-560, -300, -60, 60, 330, 480].entries()) hoarding(b, x, Z.express - 10.5, 0, i + 3, 7);
   }),
-  prop('flags-mound', 1950, undefined, (b) => templeFlag(b, 5, [-392, ground(-392, -120), -120])),
 ];
 function hoarding(b: Builder, x: number, z: number, rotY: number, k: number, w: number): void {
   b.group({ at: [x, 0, z], rotY }, () => {
@@ -372,6 +376,6 @@ function hoarding(b: Builder, x: number, z: number, rotY: number, k: number, w: 
   });
 }
 void umbrella;
-export const sceneryProps: SiteProp[] = [...planted, ...grounds, ...landmarks, ...yards, ...river, ...streets];
+export const sceneryProps: SiteProp[] = [...planted, ...grounds, ...landmarks, ...yards, ...river, ...streets, ...moundProps, ...qasbaProps];
 export { X };
 export type { P2 };

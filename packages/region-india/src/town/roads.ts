@@ -6,7 +6,7 @@ import { BENDS, FAR, LANES, X, Z } from './plan';
  *
  * The oldest is the northern road along z -330, with the street from its gate to the landing (x -305).
  * The second town has the bazaar street (x 22) from the bridge of boats to the gate, and lanes that
- * bend; footpaths cut between them. The civil lines have wide straight roads from 1803. Every road
+ * bend (the first stretch of each is trodden out in the sultanate); footpaths cut between them. The civil lines have wide straight roads from 1803. Every road
  * ends at a bridge plot's edge (z 30 either side of the river) or on another road. The highway is
  * widened in 1999, so everything along it stands 8 m back from the first.
  */
@@ -44,6 +44,8 @@ export const roads: Road[] = [
   r('mound-e1', 'path', [[X.landing, -165], [-226, -165]], -260, 1100),
   r('mound-e2', 'path', [[X.landing, -117], [-226, -117]], -300, 800),
   r('mound-e3', 'path', [[X.landing, -71], [-212, -71]]),
+  r('mound-road', 'path', [[X.landing, -165], [-226, -165]], 1964),
+  r('monument-path', 'path', [[-338.6, -124], [X.landing, -124]], 1906),
   r('temple-path', 'path', [[-240, Z.highway], [-240, -254]], -150),
   r('stupa-path', 'path', [[X.landing, -288], [-321, -288]], -240),
   // ---- the garrison town and the second town
@@ -59,6 +61,13 @@ export const roads: Road[] = [
   r('red-temple-lane', 'lane', [[X.temple, Z.river], [X.temple, -166]], NEW),
   r('mansion-lane', 'lane', [[X.temple, -105], [X.bazaar, -105]], 1600),
   ...LANES.map((z, i) => r(`lane-${i + 1}`, 'lane', bend(z, X.bazaar, X.bank), [1640, 1640, 1560, 1560, 1600][i])),
+  // the qasba's lanes, trodden out along the same lines before the town grew east
+  r('qasba-lane-3', 'lane', bend(LANES[2], X.bazaar, 124), 1255, NEW),
+  r('qasba-lane-2', 'lane', bend(LANES[1], X.bazaar, 116), 1320, 1640),
+  r('qasba-lane-4', 'lane', bend(LANES[3], X.bazaar, 124), 1345, NEW),
+  r('qasba-lane-1', 'lane', bend(LANES[0], X.bazaar, 116), 1395, 1640),
+  r('qasba-lane-5', 'lane', bend(LANES[4], X.bazaar, 116), 1420, 1600),
+  r('qasba-cut', 'path', [[116, -70], [116, -258]], 1450, 1600),
   r('cut-1', 'path', [[116, -70], [116, -258]], 1600),
   r('cut-2', 'path', [[116, Z.river], [116, -70]], 1600),
   r('bank-road', 'main', [[X.bank, Z.highway], [X.bank, -66], [X.rail, -46], [X.rail, -END]], 1700),

@@ -212,9 +212,11 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 ## The town plan
 
 Fixed in `site.ts`, `plots.ts` and the files under `town/`: `plan.ts` holds the frame and the lie of the land,
-`roads.ts` the streets, `ground.ts` the finely drawn ground, `water.ts`, `rampart.ts` and `railway.ts` what
-their names say, `taken.ts` works out what ground is free and when, and `fields.ts` and `scenery.ts` fill it.
-World axes: +x east, +z south. The plain is level at y = 0 and water stands at y = -1.2.
+`roads.ts` the streets, `ground.ts` the finely drawn ground, `water.ts`, `rampart.ts` and `railway.ts` what their
+names say, `taken.ts` works out what ground is free and when, and `fields.ts` and `scenery.ts` fill it; `qasba.ts` has
+the gardens, pens and yards of the second town before 1640, `mound.ts` what becomes of the first town's mound after
+1500, and `small.ts` the small things those two share. World axes: +x east, +z south. The plain is level at y = 0 and
+water stands at y = -1.2.
 
 **The ground.** The river runs west to east along z = 0 and is 48 m wide. The town is all on the north bank
 (z below -27); the south bank is half a metre lower, sand and melon beds as far as z 85 and fields beyond.
@@ -230,17 +232,36 @@ the temple quarter at (-267, -303) with its tank, the sculptors' yard and the re
 kings' shrine alone over the river at (-400, 120). It is fullest between AD 100 and 300. Its houses then end one
 by one, and scrub, brickbats and wall stumps take their place; a few last into the seventeenth century.
 
-**The second town, from 1206**, begins east of the mound as a garrison: the qila on the bank at x -130, the
-pillared mosque at (-76, -192), mud houses along the weavers' lane and, from 1310, along the bazaar street, which
-runs up x 22 from the river to its gate at z -304. From the 1560s it grows along that street and five bent lanes
-east of it (z -262 to -70, 48 m apart) as far as the bank road at x 204. The red temple stands at (-61, -71), the
-river ghat below it at x -20, the great mosque at (-14, -205) with its steps to the bazaar. The great sarai is
-north of the imperial road at (105, -383), the post-house beside it, and the Lodi tomb, the stepwell and the
-Akbari mosque along the same side. The mud fort of the Jat rajas is at (-527, -290) and the great tank with its
-cenotaphs at (-417, -395). Most house sites have a mud house first and a brick one from about 1640 to 1780. The
-sack of 1757 strikes one house in four on many of the rows, one of the three market squares and both
-noblemen's houses; the houses and the square are built up again as they were between 1764 and 1791 (each is two
-plots on one site, the burnt one ending when the new one begins), the noblemen's houses in the Jat manner.
+**The mound after the first town** is what such mounds are across the Doab: a town's rubbish and
+ruins. The only holdings on it with a religious use are the two walled hermitages of the 1560s in its south-east
+corner, by the old path to the east; nothing else of the kind is put on it.
+From about 1500 it is rough grass and thorn, grazed by cattle and goats, with bare patches red with potsherds and
+footpaths worn across it to the river. From 1612 brick diggers open pits in it for the new town's walls, and two
+farms take land along the old street: `farm-mound-w` at (-324, -178), 1612 to 1873, and `farm-mound-e` at
+(-286, -146), 1667 to 1951, each with its well and fields. From 1873 archaeologists cut two long trenches and a
+square through the west half (x -412 to -348, z -154 to -95), with spoil heaps, tents and a survey pole; the dig is
+invented and typical, not a particular one. In 1906 that ground is fenced as a protected monument
+(x -420 to -340, z -160 to -88): cut grass, one tidy pit (centre (-384, -126)) with the brick footings of old walls,
+a board, a watchman's hut, and iron railings from 1958. The east farm's land is a cricket ground from 1951, with
+two bamboo goals. From 1964 the town climbs the mound: six concrete houses on two rows (`mound-n` on a lane at
+z -165, `mound-s` on the old path at z -71), and in 1995 a small unplanned colony at (-320, -189).
+
+**The second town, from 1206**, begins east of the mound as a garrison: the qila on the bank at x -130, the pillared
+mosque at (-76, -192), mud houses along the weavers' lane and, from 1310, along the bazaar street, which runs up x 22
+from the river to its gate at z -304. East of that street the sultans' qasba is a loose town of mud houses: a little
+over thirty sites are built one at a time between 1262 and 1532 along the near ends of the lanes (as far as x 118),
+and the sites still empty are kitchen gardens, orchards, cattle pens, wells and straw yards. A weekly market meets
+under a banyan at (-25, -203) from 1290 until the great mosque takes the ground; at the edge of the town are a
+potters' kiln yard (150, -200), a threshing floor (150, -142), a pen for the town's cattle (150, -94) and a brick yard
+(88, -296). From the 1560s the town grows along the street and all five bent lanes east of it (z -262 to -70, 48 m
+apart) as far as the bank road at x 204. The red temple stands at (-61, -71), the river ghat below it at x -20, the
+great mosque at (-14, -205) with its steps to the bazaar. The great sarai is north of the imperial road at (105,
+-383), the post-house beside it, and the Lodi tomb, the stepwell and the Akbari mosque along the same side. The mud
+fort of the Jat rajas is at (-527, -290) and the great tank with its cenotaphs at (-417, -395). Most house sites have
+a mud house first and a brick one from about 1640 to 1780; a house of the qasba stands until its brick successor is
+built. The sack of 1757 strikes one house in four on many of the rows, one of the three market squares and both
+noblemen's houses; the houses and the square are built up again as they were between 1764 and 1791 (each is two plots
+on one site, the burnt one ending when the new one begins), the noblemen's houses in the Jat manner.
 
 **The third town, from 1803**, is east of the old one: a grid of tree-lined roads round the Mall (z -200), with
 `court`, `school`, nine bungalow compounds, and barracks, church and parade ground east of x 514. In 1857 two

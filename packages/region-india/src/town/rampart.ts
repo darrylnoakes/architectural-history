@@ -13,7 +13,7 @@ type P2 = [number, number];
 const V = (x: number, y: number, z: number): [number, number, number] => [x, y, z];
 
 /** The line moved outwards by `d`, corners mitred, the two ends square to the river. */
-function offset(d: number): P2[] {
+export function offset(d: number): P2[] {
   const n = RAMPART.length;
   const out: P2[] = [];
   const normal = (i: number): P2 => {

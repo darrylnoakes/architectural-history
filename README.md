@@ -69,8 +69,9 @@ Six regions are built:
   town is plundered in 1757 and built up again by bankers in carved buff stone. From 1803 a
   third town of bungalows in wide compounds, a cantonment, courts and a railway junction is
   laid out to the east, and after 1947 a refugee colony, housing board flats, a refinery,
-  unplanned colonies, towers and an expressway fill the plain. The mound is grass, the ghats and
-  the carved lanes are still in use, and the river runs low.
+  unplanned colonies, towers and an expressway fill the plain. The mound is grazed, dug for its
+  bricks, trenched by archaeologists and at last fenced as a monument with a cricket pitch
+  beside it; the ghats and the carved lanes are still in use, and the river runs low.
 
 What you can do in any of them:
 

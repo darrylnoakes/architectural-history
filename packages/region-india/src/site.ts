@@ -19,7 +19,8 @@ import { waterProps } from './town/water';
  *
  * The frame and the relief are in town/plan.ts, the streets in roads.ts, the finely drawn ground in
  * ground.ts, the rampart in rampart.ts, the canal, sand and ghats in water.ts, the lines in
- * railway.ts, the fields in fields.ts, and trees, yards, boats and street things in scenery.ts;
+ * railway.ts, the fields in fields.ts, the open ground of the sultans' town in qasba.ts, the first
+ * town's mound after 1500 in mound.ts, and trees, yards, boats and street things in scenery.ts;
  * taken.ts tells them what ground is free and when. The plan of the plots is plots.ts.
  */
 export const site: Site = {

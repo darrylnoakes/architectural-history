@@ -226,7 +226,18 @@ const firstTown: Plot[] = [
 /** Which of the three brick houses a site takes, by its place: the old fronts that stay, the plain houses and the tall ones. */
 type Kind = 'carved' | 'lakhauri' | 'tall' | 'tallOld';
 const KINDS: Kind[] = ['tall', 'carved', 'tallOld', 'lakhauri', 'tall', 'tallOld', 'tall', 'carved', 'tall', 'tallOld', 'lakhauri', 'tall'];
-/** A house of mud on the site from `since`, and a brick one from the seventeenth century on. */
+/**
+ * The qasba of the sultans east of the bazaar street: the sites with a mud house before their row begins, and
+ * from when. Nearest the mosque and the market first; the sites left out stay gardens and yards till later.
+ */
+const QASBA: Record<string, number> = {
+  'l3na-1': 1262, 'l3sa-1': 1275, 'l3nb-1': 1290, 'l3sb-1': 1318, 'l3na-2': 1330, 'l3sb-2': 1385, 'l3nb-2': 1415, 'l3sb-3': 1450, 'l3nb-4': 1478, 'l3sc-1': 1490,
+  'l2sa-1': 1325, 'l2na-1': 1345, 'l2sb-2': 1360, 'l2nb-1': 1370, 'l2sa-2': 1398, 'l2nb-2': 1440, 'l2sb-3': 1462, 'l2nb-4': 1532,
+  'l4na-1': 1352, 'l4sa-1': 1366, 'l4nb-2': 1390, 'l4sb-1': 1410, 'l4na-2': 1432, 'l4sb-3': 1475,
+  'l1sa-1': 1402, 'l1sb-2': 1437, 'l1sa-2': 1456,
+  'l5na-1': 1428, 'l5sa-1': 1446, 'l5nb-1': 1470, 'l5sa-2': 1498,
+};
+/** A house of mud on the site from `since` (or its year in `QASBA`) until the brick one that follows it. */
 const second = (since: number, o: { struck?: boolean; until?: number } = {}) => (id: string, x: number, z: number, rotY: number, i: number): Plot[] => {
   const k = HASH(id);
   const struck = !!o.struck && i % 4 === 1;
@@ -236,8 +247,10 @@ const second = (since: number, o: { struck?: boolean; until?: number } = {}) => 
   const start = 1640 + Math.round(lag * 150);
   const brick = Math.max(since, start);
   const out: Plot[] = [];
-  const mud = since + ((k * 11) % 60);
-  if (mud < brick - 15) out.push(only('home', `${id}m`, x, z, rotY, ['mud-house'], { since: mud, lag: (mud - 649.5) / 950, until: brick }));
+  const early = QASBA[id];
+  const mud = early ?? since + ((k * 11) % 60);
+  // (a house of the qasba stands until the year its brick successor is built, 1640 + 180 lag; the others come down a little before)
+  if (mud < brick - 15) out.push(only('home', `${id}m`, x, z, rotY, ['mud-house'], { since: mud, lag: (mud - 649.5) / 950, until: early ? 1640 + Math.round(lag * 180) : brick }));
   const h: Partial<Plot> = { since: 1640, lag };
   const stages = kind === 'carved' ? ['lakhauri-house', 'carved-house'] : kind === 'lakhauri' ? ['lakhauri-house'] : kind === 'tall' ? ['lakhauri-house', 'carved-house', 'builder-floor'] : ['lakhauri-house', 'builder-floor'];
   if (since > 1640) h.since = start;
@@ -311,6 +324,18 @@ const colony: Plot[] = [
   ...row('tank-lane-w', [X.tankLane, -582], [X.tankLane, -540], 1, { w: 12.3, d: 20 }, modern(1979)),
 ];
 
+// (their years are those in which the ground cover in town/mound.ts changes)
+/** Houses on the first town's mound, which the town climbs from the 1960s: along the old path by the hermitages and a new one across the top. */
+const onMound = (years: (number | null)[]) => (id: string, x: number, z: number, rotY: number, i: number): Plot[] => {
+  const year = years[i];
+  return year === null ? [] : [only('home', id, x, z, rotY, i === 3 ? ['terrazzo-house', 'builder-floor'] : ['terrazzo-house'], { since: year, lag: (year - 1962) / 48 })];
+};
+const moundHouses: Plot[] = [
+  ...row('mound-n', [-300, -165], [-226, -165], -1, { w: 12.4, d: 20, set: FOOTPATH, n: 5 }, onMound([1964, 1986, null, 1971, 1995])),
+  ...row('mound-s', [-300, -71], [-250, -71], 1, { w: 12.4, d: 20, set: FOOTPATH, n: 4 }, onMound([1971, null, 1978, null])),
+  only('basti', 'mound-colony', -319.9, -189, E, ['unauthorised-colony'], { since: 1995 }),
+];
+
 // ================================================================== the villages
 
 const farm = (id: string, x: number, z: number, rotY: number, o: Partial<Plot> = {}): Plot => plot('farm', id, x, z, rotY, { lag: (HASH(id) % 90) / 100, ...o });
@@ -326,6 +351,11 @@ const farms: Plot[] = [
   farm('farm-s1', -200, SN, S, { lag: 0.05 }), farm('farm-s2', -162, SN, S, late(160)), farm('farm-s3', -182, SS, N, late(400)), farm('farm-s4', -390, SS, N, late(1330)), farm('farm-s5', -350, SS, N, late(1450)),
   farm('farm-s6', 70, SS, N, late(100)), farm('farm-s7', 108, SS, N, { ...late(1200), until: 2009 }), farm('farm-s8', 90, SN, S, { lag: 0.4, hero: true }), farm('farm-s9', 440, SS, N, { ...late(220), until: 2010 }), farm('farm-s10', 478, SS, N, late(1340)), farm('farm-s11', 460, SN, S, late(1610)),
 ];
+/** Two holdings on the first town's mound, after its last houses: one until the archaeologists come, one until the houses of the 1960s. */
+const moundFarms: Plot[] = [
+  only('farm', 'farm-mound-w', X.landing - FOOTPATH - 17.1, -178, E, ['well-farm'], { since: 1612, lag: (1612 - 1300) / 580, until: 1873 }),
+  only('farm', 'farm-mound-e', X.landing + FOOTPATH + 17.1, -146, W, ['well-farm'], { since: 1667, lag: (1667 - 1300) / 580, until: 1951 }),
+];
 
 /*
  * The town plan: which lineage stands where. See town/plan.ts for the frame and "The town plan" in
@@ -333,9 +363,11 @@ const farms: Plot[] = [
  *
  *  - The first (600 BC to about 1200) is on the mound at x -455..-195: huts by the landing, then the
  *    crescent of the rampart with brick streets inside, the stupa and the temple quarter outside its
- *    north side. Its houses end one by one from the fourth century; a few last into the seventeenth.
- *  - The second begins as a garrison round the qila and the pillared mosque (1210 to 1340) and grows
- *    from the 1560s along the bazaar street and five bent lanes east of it. Each site there has a mud
+ *    north side. Its houses end one by one from the fourth century; a few last into the seventeenth. Then
+ *    it is two farms and grazing, and after 1960 a few houses beside the fenced monument (town/mound.ts).
+ *  - The second begins as a garrison round the qila and the pillared mosque (1210 to 1340), spreads as a
+ *    qasba of mud houses over the near ends of the lanes east of the bazaar street (`QASBA`), and fills
+ *    all five lanes from the 1560s. Each site there has a mud
  *    house and later a brick one; some fall in 1757, some come down in the 1960s for wider houses,
  *    and others become builder floors after 2010. About a third keep an old front.
  *  - The third is the civil station of 1803 beyond the railway's branch.
@@ -344,4 +376,4 @@ const farms: Plot[] = [
  * that share ground (a mud house and the brick house after it, the houses under the great mosque)
  * never stand in the same year. A mosque and a temple never have the same plot.
  */
-export const plots: Plot[] = [...pieces, ...civil, ...firstTown, ...secondTown, ...colony, ...farms];
+export const plots: Plot[] = [...pieces, ...civil, ...firstTown, ...secondTown, ...colony, ...farms, ...moundFarms, ...moundHouses];

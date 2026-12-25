@@ -117,7 +117,7 @@ export const eras: Era[] = [
     traits: ['Mosques of reused columns', 'Pointed arches, corbelled and then true', 'Low domes on squinches', 'Battered walls', 'Stepwells'],
     materials: ['Rubble in lime mortar', 'Lime plaster', 'Reused sandstone', 'Glazed tile, sparingly', 'Mud and thatch for houses'],
     color: 0x6f7f6a,
-    env: { streets: 'mud', treeCover: 0.4, ground: P.earth, fields: P.mustardField, extent: 460, built: [[-300, -170, 120], [0, -180, 250]], fieldSize: [20, 28] },
+    env: { streets: 'mud', treeCover: 0.4, ground: P.earth, fields: P.mustardField, extent: 460, built: [[-325, -150, 240], [0, -180, 250]], fieldSize: [20, 28] },
   },
   {
     id: 'mughal',

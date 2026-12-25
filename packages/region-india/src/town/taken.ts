@@ -51,6 +51,8 @@ export interface Taken {
   to: number;
   road?: boolean;
   wall?: boolean;
+  /** Ground kept for a prop (`reserve`), not for a plot. */
+  yard?: boolean;
 }
 
 /** The first year a plot is built on; this follows `plotSchedule` in the engine as far as its first stage. */
@@ -112,6 +114,11 @@ const lineages: Lineage[] = [bazaar, basti, bridge, bungalow, court, farm, fort,
   for (const [cx, cz, w, d, a] of [[-455, -100, 14, 71, 0], [-430, -202.5, 42, 14.5, Math.atan2(65, 50)], [-325, -235, 82, 14.5, 0], [-220, -210, 36, 14.5, -Math.PI / 4], [-195, -108, 14, 79, 0]]) list.push({ x: cx, z: cz, w, d, cos: Math.cos(a), sin: Math.sin(a), from: -300, to: Infinity, wall: true });
 }
 
+/** Keeps a piece of ground for a prop, so that fields, trees, bare earth and strewn things stay off it. */
+export const reserve = (x: number, z: number, w: number, d: number, rotY: number, from: number, to: number): void => {
+  list.push({ x, z, w: w / 2, d: d / 2, cos: Math.cos(rotY), sin: Math.sin(rotY), from, to, yard: true });
+};
+
 const hit = (t: Taken, x: number, z: number, m: number, trim = 0): boolean => {
   if (t.road && t.d > 2) m -= trim;
   const dx = x - t.x;
@@ -133,8 +140,15 @@ export function openYears(x: number, z: number, m: number, from: number, to: num
 }
 /** Is the ground free all through these years? `trim` narrows the streets, for the centuries before they had pavements. */
 export const free = (x: number, z: number, m: number, from: number, to: number, trim = 0): boolean => !list.some((t) => t.from < to && t.to > from && hit(t, x, z, m, trim));
+/** Free of plots, roads, water and walls, whatever a prop has reserved. */
+export const freeOfBuilt = (x: number, z: number, m: number, from: number, to: number): boolean => !list.some((t) => !t.yard && t.from < to && t.to > from && hit(t, x, z, m));
+/** The same for many points in one place and one span of years, `c` its middle and `r` its reach: it looks only at what is near. */
+export const freeOfBuiltIn = (c: [number, number], r: number, from: number, to: number): ((x: number, z: number, m: number) => boolean) => {
+  const here = list.filter((t) => !t.yard && t.from < to && t.to > from && hit(t, c[0], c[1], r));
+  return (x, z, m) => !here.some((t) => hit(t, x, z, m));
+};
 /** Free of plots; roads do not count. */
 export const freeOfPlots = (x: number, z: number, m: number, from: number, to: number): boolean => !list.some((t) => !t.road && t.from < to && t.to > from && hit(t, x, z, m));
 /** Is any plot standing within `m` of a point in these years? */
-export const near = (x: number, z: number, m: number, from: number, to: number): boolean => list.some((t) => !t.road && !t.wall && t.from < to && t.to > from && t.w < 60 && hit(t, x, z, m));
+export const near = (x: number, z: number, m: number, from: number, to: number): boolean => list.some((t) => !t.road && !t.wall && !t.yard && t.from < to && t.to > from && t.w < 60 && hit(t, x, z, m));
 export const rng = (seed: number) => mulberry32(seed);
