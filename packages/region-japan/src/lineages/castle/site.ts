@@ -1,6 +1,6 @@
-import { P, mix, pine, stoneLantern, tint, type Builder, type Vec3 } from '@ah/kit';
+import { P, mix, pine, tint, type Builder, type Vec3 } from '@ah/kit';
 import { FRESH, KEEP, ROCK, WORN, keep, type KeepLook } from './keep';
-import { Bag, VOID, boarding, cherry, flight, gablet, gatelet, irimoya, kirizuma, pent, screens, shuttered, signpost, timberBridge, wallFrame, type Pt } from './shared';
+import { Bag, VOID, boarding, cherry, flight, gablet, gatelet, irimoya, kirizuma, lantern, pent, screens, shuttered, signpost, timberBridge, wallFrame, type Pt } from './shared';
 
 /*
  * One castle in three stages: the keep of 1606, the park of 1874 and the museum of 1987. Everything
@@ -190,7 +190,6 @@ function palaceRest(b: Builder, k: Look, timber: number) {
     S.box(u - r, u + r, 0, 0.34 + ((i * 13) % 5) * 0.07, v - r * 0.8, v + r * 0.8);
   });
   S.add(b, P.ishigakiMoss, { at: [-34, 0, 27.4], jitter: false });
-  pine(b, 4.6, [-37.6, 0, 30.2], { seed: 3, pads: 3 });
   // the outer wall, its gate opposite the porch
   const wall = { color: k.wall, capColor: k.tile, footing: 0.4 };
   const gx = PALACE.hall[0];
@@ -214,7 +213,7 @@ function mainWalls(b: Builder, k: Look) {
   b.plasterWall(43, 2.1, { at: [-37.9, y, -21.6], facing: '-x', ...w });
   b.plasterWall(75.4, 2.1, { at: [0, y, -42.9], facing: '-z', ...w });
   // round the gate bailey, open at the bridge and the head of the stair
-  b.plasterWall(21, 2.0, { at: [23, y, 37.4], ...w, loopholes: 'mixed', loopSpacing: 5.2 });
+  b.plasterWall(21, 2.0, { at: [23, y, 37.4], ...w });
   b.plasterWall(17, 2.0, { at: [33.4, y, 29], facing: '+x', ...w });
   // round the inner bailey, with a gate at the head of the steps
   b.plasterWall(65, 1.9, { at: [1, INNER, -9.6], ...w, gate: { w: 3.4, at: 5.5, roof: false } });
@@ -283,7 +282,7 @@ function edo(b: Builder, k: Look) {
   b.collider(5.4, 9, { at: [27.5, 0, -26] });
   b.box(37.4, 0.05, 31.6, P.rakedGravel, { at: [-21, 0, 30.2], jitter: false });
   palaceFront(b, k, timber);
-  stoneLantern(b, 'kasuga', [-7.6, 0, 43.6], { lit: true });
+  lantern(b, [-7.6, 0, 43.6]);
   // finished by 1622: the plastered walls and the rest of the palace
   if (b.since(1622)) {
     mainWalls(b, k);
@@ -356,5 +355,5 @@ function museum(b: Builder, k: Look) {
     b.box(0.36, 0.06, 0.36, P.windowLit, { at: [x + dx, y + 0.35, z + dz], jitter: false });
     b.light([x + dx, y, z + dz], 6, 0xfff0d0);
   }
-  stoneLantern(b, 'kasuga', [-7.6, 0, 43.6], { lit: true });
+  lantern(b, [-7.6, 0, 43.6]);
 }

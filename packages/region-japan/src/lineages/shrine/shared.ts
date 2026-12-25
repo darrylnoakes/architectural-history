@@ -8,7 +8,7 @@ import { P, curvedRoofHeight, bracketBandHeight, mix, tint, type Builder, type C
  * no random positions, so it stays put while the halls come and go. `renewedPrecinct` is the shrine
  * of 1602, which the stages `momoyama-shrine` and `state-shrine` share.
  *
- * The plan, front (+Z) to back: torii at 26, gate at 18, dance stage at 8.5, worship hall at -4.5,
+ * The plan, front (+Z) to back: torii at 26.5, gate at 18, dance stage at 8.5, worship hall at -4.5,
  * main hall inside its fence at -17, trees behind; the Buddhist buildings on the left (-X), the
  * priests on the right.
  */
@@ -197,10 +197,10 @@ export function fence(b: Builder, runs: Pt[][], h: number, color: number, o?: { 
 export function lantern(b: Builder, x: number, z: number, h = 2.1, lit = false, color: number = P.ishigaki): void {
   const u = h / 2;
   b.group({ at: [x, 0, z] }, () => {
-    b.lathe([[0.36 * u, 0], [0.34 * u, 0.2 * u], [0.13 * u, 0.26 * u], [0.13 * u, 1.04 * u], [0.32 * u, 1.18 * u], [0.32 * u, 1.27 * u]], color, { segs: 6, ...Q });
-    b.box(0.32 * u, 0.33 * u, 0.32 * u, lit ? P.windowLit : P.black, { at: [0, 1.27 * u, 0], ...Q });
-    b.sym((s) => b.box(0.06 * u, 0.33 * u, 0.36 * u, color, { at: [s * 0.15 * u, 1.27 * u, 0], ...Q }));
-    b.lathe([[0.45 * u, 1.58 * u], [0.45 * u, 1.65 * u], [0.1 * u, 1.85 * u], [0, 2 * u]], color, { segs: 6, ...Q });
+    b.lathe([[0.36 * u, 0], [0.13 * u, 0.25 * u], [0.13 * u, 1.04 * u], [0.32 * u, 1.2 * u], [0.18 * u, 1.27 * u]], color, { segs: 5, ...Q });
+    b.box(0.34 * u, 0.07 * u, 0.34 * u, color, { at: [0, 1.53 * u, 0], ...Q });
+    b.box(0.3 * u, 0.28 * u, 0.3 * u, lit ? P.windowLit : P.black, { at: [0, 1.27 * u, 0], ...Q });
+    b.lathe([[0.45 * u, 1.6 * u], [0.12 * u, 1.84 * u], [0, 2 * u]], color, { segs: 5, ...Q });
     if (lit) b.light([0, 0, 0], 2.6, 0xffb060);
   });
 }
@@ -224,7 +224,7 @@ export function basin(b: Builder, at: Vec3, timber: number, roof?: number): void
     for (const z of [-0.95, 0.95]) T.box(0, 2.3, z, 3.2, 0.2, 0.16);
     for (const x of [-1.35, 1.35]) T.box(x, 2.18, 0, 0.14, 0.18, 2.3);
     T.put(b, timber);
-    b.curvedRoof(2.7, 1.9, 0.95, roof, { at: [0, 2.5, 0], form: 'xuanshan', overhang: 0.6, verge: 0.55, sag: 0.2, segs: 2, hips: false, ridgeEnds: 'none', ridgeH: 0.18, ridgeW: 0.2, edge: 0.14, wall: timber, soffit: timber, ...Q });
+    plainRoof(b, { at: [0, 2.5, 0], w: 2.7, d: 1.9, rise: 1.0, overhang: 0.6, edge: 0.13, color: roof, under: timber, gable: timber, gableAt: 0.3, verge: 0.3, ridge: P.ibushiTileOld });
   });
 }
 
@@ -271,6 +271,8 @@ export interface PlainRoof {
   verge?: number;
   barge?: number;
   ridge?: number;
+  /** Colour of tiled ridges down the hips. */
+  hips?: number;
   rotY?: number;
 }
 
@@ -320,6 +322,16 @@ export function plainRoof(b: Builder, o: PlainRoof): void {
     for (const x of [g, -g]) W.tri([x, yAt(G) - 0.05, G], [x, yAt(G) - 0.05, -G], [x, yAt(0) - 0.05, 0]);
   }
   const at = { at: o.at, rotY: o.rotY };
+  if (o.hips !== undefined) {
+    const N = new Bag();
+    for (let i = 0; i + 1 < low.length; i++) for (const sx of [1, -1]) for (const sz of [1, -1]) {
+      const [p, q] = [low[i], low[i + 1]];
+      const v = (dist: number, side: number, up: number): Vec3 => [sx * (A + dist - C) + sx * side * 0.1, yAt(dist) + up, sz * dist - sz * side * 0.1];
+      N.quad(v(p, 1, 0), v(q, 1, 0), v(q, 0, 0.17), v(p, 0, 0.17));
+      N.quad(v(p, -1, 0), v(q, -1, 0), v(q, 0, 0.17), v(p, 0, 0.17));
+    }
+    N.put(b, o.hips, at);
+  }
   R.put(b, o.color, at);
   E.put(b, tint(o.color, 0.05), at);
   S.put(b, o.under, at);
@@ -483,6 +495,30 @@ export function bracketBlocks(b: Builder, xs: number[], zs: number[], y: number,
   T.put(b, color);
 }
 
+/** A boarded walk with a railing along the front and sides of a w × d hall, its floor at y; open for `gap` in the middle, with steps. */
+export function gallery(b: Builder, w: number, d: number, depth: number, y: number, color: number, rail: number | undefined, gap: number, foot = 0): void {
+  const F = new Bag(), R = new Bag();
+  const [X, Z] = [w / 2 + depth, d / 2 + depth];
+  F.box(0, y - 0.14, Z - depth / 2, 2 * X, 0.14, depth);
+  for (const s of [1, -1]) {
+    F.box(s * (X - depth / 2), y - 0.14, 0, depth, 0.14, d);
+    for (let i = 0; i < 4; i++) F.box(s * (X - 0.12) * (1 - (i * 2) / 7), foot, Z - 0.12, 0.13, y - 0.14 - foot, 0.13);
+    F.box(s * (X - 0.12), foot, -d / 2 + 0.1, 0.13, y - 0.14 - foot, 0.13);
+    if (rail === undefined) continue;
+    for (const h of [0.08, 0.32, 0.56]) {
+      R.box((s * (X + gap / 2)) / 2, y + h, Z - 0.08, X - gap / 2 + 0.15, 0.06, 0.06);
+      R.box(s * (X - 0.08), y + h, depth / 2, 0.06, 0.06, d + depth + 0.15);
+    }
+    for (const x of [gap / 2, (X + gap / 2) / 2, X - 0.08]) R.box(s * x, y, Z - 0.08, 0.09, 0.66, 0.09);
+    for (const z of [0, -d / 2]) R.box(s * (X - 0.08), y, z, 0.09, 0.66, 0.09);
+  }
+  const n = 4;
+  for (let i = 0; i < n; i++) F.box(0, foot, Z + 0.15 + i * 0.3, gap, (y - foot) * (1 - (i + 1) / (n + 1)), 0.32);
+  F.put(b, color);
+  R.put(b, rail ?? color);
+  b.deck(2 * X, 2 * Z - depth, y, { at: [0, 0, depth / 2] });
+}
+
 /** An open hall: posts, a low floor and a roof, no walls (worship hall or dance stage). */
 export function openHall(b: Builder, o: { at: Vec3; xs: number[]; zs: number[]; floor: number; h: number; timber: number; rail?: number; roof: (at: Vec3, w: number, d: number) => void; steps?: ('+z' | '-z')[] }): void {
   const W = o.xs[o.xs.length - 1] - o.xs[0], D = o.zs[o.zs.length - 1] - o.zs[0];
@@ -553,7 +589,7 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
     const y4 = y3 + h2;
     bracketBlocks(b, xs.map((x) => x * 0.935), [-1.5, 1.5], y4, 0.36, o.timber);
     if (o.roof === 'thatch') b.thatchRoof(W - 0.4, D - 0.4, 2.5, P.kayaThatchOld, { at: [0, y4 + 0.36, 0], form: 'irimoya', overhang: 1.15, thick: 0.4, ridge: 'boards', wall: o.timber, ...Q });
-    else b.curvedRoof(W - 0.4, D - 0.4, 2.1, P.hiwada, { at: [0, y4 + 0.36, 0], form: 'xieshan', overhang: 1.5, drop: 0.4, sag: 0.28, upturn: 0.16, sweep: 1, gableAt: 0.28, verge: 0.6, edge: 0.26, hips: false, segs: 3, ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeH: 0.4, ridgeColor: P.ibushiTileOld, soffit: o.timber, barge: o.timber, wall: o.wall, ...Q });
+    else b.curvedRoof(W - 0.4, D - 0.4, 2.1, P.hiwada, { at: [0, y4 + 0.36, 0], form: 'xieshan', overhang: 1.5, drop: 0.4, sag: 0.28, upturn: 0.16, sweep: 1, gableAt: 0.28, verge: 0.6, edge: 0.26, hips: false, segs: 2, ridgeEnds: 'oni', ridgeH: 0.4, ridgeColor: P.ibushiTileOld, soffit: o.timber, barge: o.timber, wall: o.wall, ...Q });
   });
   b.sym((s) => b.collider(1.8, 3.6, { at: [o.at[0] + s * 2.25, 0, o.at[2]] }));
 }
@@ -581,8 +617,8 @@ export function buddhistHall(b: Builder, o: { at: Vec3; timber: number; wall: nu
       b.sym((s) => b.box(1.02, H * 0.6, 0.08, tint(o.timber, -0.05), { at: [s * 0.54, 0.28, 2.98], ...Q }));
       bracketBlocks(b, xs, [-3, -1, 1, 3], H, 0.36, o.timber);
       b.box(6.5, 0.36, 5.9, o.wall, { at: [0, H, 0], ...Q });
-      if (o.roof === 'bark') plainRoof(b, { at: [0, H + 0.36, 0], w: 6.6, d: 6, rise: 2.7, overhang: 1.35, edge: 0.26, color: P.hiwada, under: o.timber, ridge: P.ibushiTileOld });
-      else b.curvedRoof(6.6, 6, 2.7, P.ibushiTile, { at: [0, H + 0.36, 0], form: 'hip', ridgeLen: 1.7, overhang: 1.35, drop: 0.4, sag: 0.28, upturn: 0.1, sweep: 1, segs: 2, horn: 0, ridgeEnds: 'oni', ridgeColor: P.ibushiTileOld, soffit: o.timber, thick: 0.2, ...Q });
+      const bark = o.roof === 'bark';
+      plainRoof(b, { at: [0, H + 0.36, 0], w: 6.6, d: 6, rise: 2.7, overhang: 1.35, edge: bark ? 0.26 : 0.12, color: bark ? P.hiwada : P.ibushiTile, under: o.timber, ridge: P.ibushiTileOld, hips: bark ? undefined : P.ibushiTileOld });
     });
   });
   b.collider(7, 6.4, { at: o.at });
@@ -612,8 +648,8 @@ export function tahoto(b: Builder, o: { at: Vec3; timber: number; wall: number; 
       T.put(b, o.timber);
       bracketBlocks(b, [-w / 2, 0, w / 2], [-w / 2, 0, w / 2], H - 0.02, 0.34, o.timber);
       const col = o.bark ? P.hiwada : P.ibushiTile;
-      const c = { sag: 0.25, upturn: 0.08, flare: 0, sweep: 1, segs: 2, hips: !o.bark, horn: 0, ridgeColor: P.ibushiTileOld, soffit: o.timber, ...(o.bark ? { edge: 0.18 } : {}), ...Q };
-      b.eaveSkirt(2.3, 2.3, 2.15, 1.15, col, { at: [0, H + 0.12, 0], ...c });
+      const tile = o.bark ? { edge: 0.2, color: col, under: o.timber } : { edge: 0.1, color: col, under: o.timber, hips: P.ibushiTileOld };
+      plainRoof(b, { at: [0, H + 0.3, 0], w, d: w, rise: 1.3, overhang: 1.3, ...tile });
       // the dome, the neck with its railing, and the ring of brackets
       b.dome(1.5, P.shikkui, { at: [0, H + 1.0, 0], squash: 0.6, segs: 10, ...Q });
       b.cyl(1.0, 1.5, o.wall, { at: [0, H + 1.6, 0], segs: 12, ...Q });
@@ -626,8 +662,7 @@ export function tahoto(b: Builder, o: { at: Vec3; timber: number; wall: number; 
       }
       N.put(b, o.timber);
       b.lathe([[1.02, H + 2.75], [1.25, H + 2.9], [1.25, H + 3.0], [1.6, H + 3.15], [1.6, H + 3.25], [1.95, H + 3.4], [1.95, H + 3.5], [0.9, H + 3.5]], o.timber, { segs: 8, rotY: Math.PI / 8, ...Q });
-      if (o.bark) plainRoof(b, { at: [0, H + 3.45, 0], w: 2.9, d: 2.9, rise: 1.6, overhang: 1.35, edge: 0.2, color: col, under: o.timber });
-      else b.curvedRoof(2.9, 2.9, 1.7, col, { at: [0, H + 3.5, 0], form: 'pyramid', overhang: 1.35, drop: 0.35, finial: 0, ...c });
+      plainRoof(b, { at: [0, H + 3.45, 0], w: 2.9, d: 2.9, rise: 1.6, overhang: 1.35, ...tile });
       b.box(0.6, 0.35, 0.6, P.bronze, { at: [0, H + 5.1, 0], ...Q });
       b.cyl(0.05, 2.3, P.bronze, { at: [0, H + 5.4, 0], segs: 5, ...Q });
       for (let i = 0; i < 5; i++) b.cyl(0.24 - i * 0.025, 0.06, P.bronze, { at: [0, H + 5.75 + i * 0.26, 0], segs: 5, ...Q });

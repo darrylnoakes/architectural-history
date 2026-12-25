@@ -1,5 +1,5 @@
 import { P, car, mix, tint, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
-import { Bag, HONDEN_AT, Q, gravel, lantern, plainRoof, posts, renewedPrecinct } from './shared';
+import { Bag, HONDEN_AT, Q, gallery, gravel, lantern, plainRoof, posts, renewedPrecinct } from './shared';
 import { footings } from './05-momoyama-shrine';
 
 const FZ = -4.6;
@@ -71,7 +71,6 @@ export const stateShrine: BuildingDef = {
       komainu(b, [s * 4.6, 0, 22.0], s, s > 0);
       lantern(b, s * 5.2, 24.4, 2.9, true, stone);
       lantern(b, s * 4.7, 14.1, 2.5, true, stone);
-      lantern(b, s * 6.4, 14.1, 2.5, false, stone);
       lantern(b, s * 7.0, 1.2, 2.5, false, stone);
     });
     b.box(1.3, 0.4, 1.1, stone, { at: [5.4, 0, 28.3], ...Q });
@@ -86,7 +85,7 @@ export const stateShrine: BuildingDef = {
       b.box(W + 1.8, 0.3, D + 1.8, stone, Q);
       b.box(W, fl, D, tint(wood, -0.08), { at: [0, 0.3, 0], ...Q });
       posts(b, [...xs.flatMap((x) => [[x, -2.8], [x, 2.8]] as [number, number][]), [-6.2, 0], [6.2, 0]], 0.16, 0.3, y0 + h, wood);
-      b.veranda(W, D, 0.85, wood, { at: [0, 0.3, 0], only: ['+z', '+x', '-x'], h: fl - 0.06, spacing: 2.6, steps: [{ side: '+z', w: 3.6, kind: 'timber' }], ...Q });
+      gallery(b, W, D, 0.85, 0.3 + fl - 0.06, wood, undefined, 3.6, 0.3);
       const T = new Bag();
       for (const y of [y0 + h - 0.26, y0 + 2.05]) {
         for (const z of [-2.8, 2.8]) T.box(0, y, z, W + 0.4, 0.24, 0.22);
@@ -106,7 +105,7 @@ export const stateShrine: BuildingDef = {
       b.beam([0, 1.6, 4.15], [0, 3.75, 4.15], 0.1, 0.1, P.sloganRed, Q);
       b.sphere(0.2, P.gold, { at: [0, 3.75, 4.15], segs: 6, ...Q });
       b.curvedRoof(W, D, 3.3, P.ibushiTile, {
-        at: [0, y0 + h, 0], form: 'xieshan', overhang: 1.5, drop: 0.45, sag: 0.26, upturn: 0.12, sweep: 1, gableAt: 0.28, verge: 0.75, segs: 3, horn: 0,
+        at: [0, y0 + h, 0], form: 'xieshan', overhang: 1.5, drop: 0.45, sag: 0.26, upturn: 0.12, sweep: 1, gableAt: 0.28, verge: 0.75, segs: 2, horn: 0,
         ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeColor: P.ibushiTileOld, soffit: wood, barge: wood, wall: P.shikkui, ...Q,
       });
       b.karahafu(5.4, 3.6, 1.05, P.ibushiTile, { at: [0, 0.3 + 3.5, 4.3], wall: P.shikkui, barge: wood, posts: { h: 3.5, color: wood, r: 0.14 }, ...Q });

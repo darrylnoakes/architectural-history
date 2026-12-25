@@ -537,3 +537,119 @@ export function slipGate(b: Builder, L: Look, zEnd: number): void {
   b.panel(0.7, 1.7, tint(P.sugiBoard, -0.07), { at: [x, 0.05, FRONT - 0.265], depth: 0.03 });
   b.box(0.7, 0.04, FRONT - 0.4 - zEnd, tint(P.gravel, -0.05), { at: [x, 0.01, (FRONT - 0.4 + zEnd) / 2], jitter: false });
 }
+
+// ------------------------------------------------------------------ the machiya of the castle town
+
+/**
+ * The inside of a machiya, built only when it is cut open: mat rooms in a line, the passage with its
+ * stoves beside them, the floor of the low upper storey over the front room, posts and tie beams.
+ * `X` turns distances from the far side wall into plot x; `rooms` are the lines between the rooms from
+ * front to back; `uCut` is how far the roof still reaches.
+ */
+export function machiyaInside(
+  b: Builder,
+  L: Look,
+  X: (u: number) => number,
+  o: Shell,
+  p: { W: number; LW: number; front: number; rooms: number[]; uCut: number; upper: number; wood: number; stove: number; stoveZ: number; n: number; pipe?: boolean },
+): void {
+  const { s } = L;
+  const room = p.W - p.LW;
+  const back = p.rooms[p.rooms.length - 1];
+  b.box(p.LW, 0.02, p.front - back - 0.3, tint(P.earth, -0.03), { at: [X(p.W - p.LW / 2), 0, (p.front + back) / 2], jitter: false });
+  // the shop floor of boards at the street, mats behind
+  let z1 = p.front - 0.25;
+  p.rooms.forEach((z0, i) => {
+    mats(b, X(0.15), X(room - 0.05), z0 + 0.06, z1 - 0.02, 0.45, i === 0 ? 'boards' : 'tatami');
+    z1 = z0;
+  });
+  // sliding screens between the rooms, drawn half open
+  for (const z of p.rooms.slice(0, -1)) {
+    b.box(room * 0.52, 1.72, 0.05, P.shikkuiAged, { at: [X(0.15 + room * 0.26), 0.45, z], jitter: false });
+    b.box(room - 0.1, 0.36, 0.08, P.jurakuWall, { at: [X(room / 2), 2.27, z], jitter: false });
+    b.box(room - 0.1, 0.1, 0.13, p.wood, { at: [X(room / 2), 2.17, z], jitter: false });
+    b.box(0.4, 0.5, 0.02, P.norenIndigo, { at: [X(0.8), 0.6, z + 0.03], jitter: false });
+  }
+  // the timbers standing between the rooms and the passage, open to the roof
+  const T = new Geo();
+  const lines = [p.front - 0.95, ...p.rooms];
+  for (const z of lines) {
+    const zz = Math.min(o.zf - 0.1, Math.max(o.zb + 0.1, z));
+    const top = slopeY(o, zz) - 0.16;
+    T.box(X(room) - 0.08, X(room) + 0.08, 0, top, zz - 0.08, zz + 0.08);
+    T.box(X(p.W - 0.1) - 0.07, X(p.W - 0.1) + 0.07, 0, top, zz - 0.07, zz + 0.07);
+    T.box(Math.min(X(room), X(p.W)), Math.max(X(room), X(p.W)), o.eave - 0.5, o.eave - 0.26, zz - 0.09, zz + 0.09, true);
+  }
+  const zc = (o.zf + o.zb) / 2;
+  for (const z of [o.zf - 0.06, zc, o.zb + 0.06]) T.box(Math.min(X(p.uCut), X(p.W)), Math.max(X(p.uCut), X(p.W)), slopeY(o, z) - 0.2, slopeY(o, z) - 0.02, z - 0.08, z + 0.08, true);
+  T.put(b, p.wood);
+  // the floor of the upper storey over the front room, cut back to the line of the roof
+  if (p.rooms.length > 1) b.box(p.uCut - 0.15, 0.12, o.zf - p.rooms[0], P.hinokiAged, { at: [X(p.uCut / 2 + 0.07), p.upper, (o.zf + p.rooms[0]) / 2], jitter: false });
+  // the box stair up to it, its steps cupboards
+  const S = new Geo();
+  for (let i = 0; i < 6; i++) S.box(Math.min(X(room - 0.75), X(room - 0.1)), Math.max(X(room - 0.75), X(room - 0.1)), 0.45, 0.45 + (i + 1) * 0.32, p.rooms[0] + 1.9 - (i + 1) * 0.3, p.rooms[0] + 1.9 - i * 0.3);
+  S.put(b, P.keyaki);
+  // the stoves along the outer wall of the passage, a sink of stone, a water jar
+  const f: Facing = s > 0 ? '-x' : '+x';
+  stove(b, [X(p.W - 0.5), 0, p.stoveZ], f, p.n, p.stove);
+  if (p.pipe) b.cyl(0.09, o.eave + 0.6, P.iron, { at: [X(p.W - 0.22), 0.5, p.stoveZ + 0.9], segs: 6, jitter: false });
+  b.box(0.6, 0.6, 1.0, P.ishigaki, { at: [X(p.W - 0.48), 0, p.stoveZ - 1.9], jitter: false });
+  b.box(0.42, 0.02, 0.8, P.black, { at: [X(p.W - 0.48), 0.6, p.stoveZ - 1.9], jitter: false });
+  jar(b, [X(p.W - 0.42), 0, p.stoveZ - 2.85], 0.3, tint(P.bengara, -0.04));
+  // the living room: a sunken hearth or brazier, a low table
+  const zl = (p.rooms[0] + (p.rooms[1] ?? back)) / 2;
+  b.cyl(0.24, 0.22, P.tileBrown, { at: [X(room - 1.1), 0.46, zl - 0.5], segs: 8, jitter: false });
+  b.cyl(0.18, 0.02, P.windowLit, { at: [X(room - 1.1), 0.68, zl - 0.5], segs: 8, jitter: false });
+  b.light([X(room - 1.1), 0.46, zl - 0.5], 1.7, 0xffa860);
+}
+
+/** Wing walls (sodekabe) at the ends of an upper storey, under the eave: plastered, with a tile cap. */
+export function wings(b: Builder, xs: number[], zw: number, y0: number, y1: number, out: number): void {
+  for (const x of xs) {
+    new Geo().prismX([[zw, y0], [zw + out * 0.55, y0], [zw + out, y0 + 0.4], [zw + out, y1 - out * 0.4], [zw, y1]], x - 0.09, x + 0.09).put(b, P.shikkui);
+    b.box(0.2, 0.05, out * 0.7, P.sugiBoard, { at: [x, y0 - 0.02, zw + out * 0.3], jitter: false });
+  }
+}
+
+/** A flat modern sign with a few strokes for writing (never characters), on a surface facing +Z. */
+export function sign(b: Builder, x: number, y: number, z: number, w: number, h: number, ground: number, ink: number, lit = false): void {
+  b.panel(w, h, ground, { at: [x, y, z], depth: 0.07, glow: lit });
+  const G = new Geo();
+  const n = 4;
+  const c = Math.min(h * 0.6, (w / n) * 0.62);
+  for (let i = 0; i < n; i++) {
+    const cx = x - w * 0.36 + (i * w * 0.72) / (n - 1);
+    const y0 = y + (h - c) / 2;
+    G.box(cx - c / 2, cx + c / 2, y0 + c * 0.72, y0 + c * 0.86, z + 0.07, z + 0.09).box(cx - c * 0.07, cx + c * 0.07, y0, y0 + c, z + 0.07, z + 0.09);
+    if (i % 2) G.box(cx - c * 0.38, cx + c * 0.38, y0 + c * 0.2, y0 + c * 0.32, z + 0.07, z + 0.09);
+  }
+  G.put(b, ink);
+}
+
+/** Corrugated or ribbed sheet over a wall facing +Z: a flat sheet with thin upright ribs. */
+export function sheet(b: Builder, x0: number, x1: number, y0: number, y1: number, z: number, color: number, pitch = 0.3): void {
+  const G = new Geo();
+  const n = Math.round((x1 - x0) / pitch);
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + ((x1 - x0) * i) / n;
+    G.quad([x - 0.03, y0, z], [x, y0, z + 0.035], [x, y1, z + 0.035], [x - 0.03, y1, z]).quad([x, y0, z + 0.035], [x + 0.03, y0, z], [x + 0.03, y1, z], [x, y1, z + 0.035]);
+  }
+  G.put(b, tint(color, 0.05));
+}
+
+/** A television aerial on its mast. */
+export function aerial(b: Builder, at: Vec3): void {
+  b.group({ at }, () => {
+    const G = new Geo().box(-0.025, 0.025, 0, 1.9, -0.025, 0.025).box(-0.02, 0.02, 1.6, 1.64, -0.7, 0.7, true);
+    for (let i = 0; i < 6; i++) G.box(-0.42 + i * 0.03, 0.42 - i * 0.03, 1.62, 1.65, -0.62 + i * 0.24, -0.6 + i * 0.24, true);
+    G.put(b, P.steel);
+  });
+}
+
+/** An air-conditioner's outdoor unit, facing +Z in its frame. */
+export function acUnit(b: Builder, at: Vec3, facing: Facing = '+z'): void {
+  b.group({ at, rotY: facingAngle(facing) }, () => {
+    b.box(0.8, 0.6, 0.3, P.cladWhite, { jitter: false });
+    b.panel(0.44, 0.44, P.cladGrey, { at: [-0.1, 0.08, 0.15], shape: 'circle', depth: 0.02 });
+  });
+}

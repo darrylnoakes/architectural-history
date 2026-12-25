@@ -15,7 +15,7 @@ export const boardMachiya: BuildingDef = {
     'Houses like it fill the earliest painted screens of Kyoto (rakuchu rakugai-zu, from the 1520s and 1530s), and a street of the same century has been rebuilt over its excavated footings at Ichijodani in Fukui. We assume that market places in Omi, on the road between the two, looked much the same on a smaller scale.',
   materials: ['split boards', 'bamboo and stones', 'earth plaster', 'cedar posts on stones'],
   lookFor: [
-    { label: 'Gable parapet (udatsu)', note: 'The end wall carried up through the roof and capped with thatch. It protects the edge of the boards from wind and perhaps from sparks, and it soon becomes a sign of standing.', at: [2.75, 4.65, FRONT - 4.0] },
+    { label: 'Gable parapet (udatsu)', note: 'The end wall carried up through the roof and capped with thatch. It protects the edge of the boards from wind and perhaps from sparks, and it soon becomes a sign of standing.', at: [-2.8, 4.75, FRONT - 4.0] },
     { label: 'Board roof with stones', note: 'Still the ordinary roof of a town. Tiles are for temples, and thatch burns too easily in a street.', at: [-0.8, 4.0, FRONT - 2.2] },
     { label: 'Shop shelf (misedana)', note: 'Goods are set out on a fixed shelf open to the street. The word for a shop, mise, is said to come from this shelf for showing.', at: [-1.35, 0.85, FRONT + 0.4] },
     { label: 'Shop curtain (noren)', note: 'By now the curtain carries the mark of the house and tells customers the shop is open.', at: [1.75, 1.7, FRONT + 0.15] },

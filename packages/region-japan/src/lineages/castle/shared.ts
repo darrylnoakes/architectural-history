@@ -274,6 +274,8 @@ export interface GableOpts {
   wall?: number;
   /** Gilt fittings on the bargeboard. */
   gilt?: number;
+  /** The infill is floodlit. */
+  lit?: boolean;
 }
 
 /**
@@ -323,7 +325,7 @@ export function gablet(b: Builder, form: 'peak' | 'wave', w: number, h: number, 
   R.add(b, roof);
   K.add(b, o?.ridge ?? P.ibushiTileOld);
   B.add(b, barge);
-  W.add(b, o?.wall ?? P.shikkui);
+  W.add(b, o?.wall ?? P.shikkui, { glow: o?.lit });
   if (o?.gilt !== undefined) {
     const G = new Bag();
     // a pendant in the middle, butterflies on the flanks and shoes at the ends
@@ -359,7 +361,7 @@ export function cherry(b: Builder, h: number, at: Vec3, bloom: boolean, seed = 1
   const leaf = bloom ? mix(P.white, P.vendingRed, 0.2) : tint(P.leaf, -0.02);
   b.group({ at, rotY: rnd() * 6 }, () => {
     b.cyl(h * 0.045, h * 0.45, P.bark, { rTop: h * 0.03, segs: 5, jitter: false });
-    for (const [x, y, z, r] of [[0.2, 0.6, 0.06, 0.3], [-0.2, 0.57, 0.16, 0.28], [-0.02, 0.76, -0.04, 0.3], [-0.05, 0.58, -0.24, 0.26]] as const) {
+    for (const [x, y, z, r] of [[0.2, 0.6, 0.06, 0.3], [-0.2, 0.57, 0.16, 0.28], [-0.02, 0.72, -0.12, 0.31]] as const) {
       b.blob(h * r, tint(leaf, (rnd() - 0.5) * 0.04), { at: [h * x, h * y, h * z], stretch: [1.15, 0.75, 1.1], detail: 0, rotY: x * 9, jitter: false });
     }
   });
@@ -658,4 +660,17 @@ export function gatelet(b: Builder, w: number, h: number, at: Vec3, timber: numb
     T.add(b, timber, { jitter: false });
     kirizuma(b, w + 0.2, 1.4, 0.7, tile, { at: [0, h + 0.26, 0], overhang: 0.5, verge: 0.5, ridgeColor: ridge, soffit: timber, barge: timber, wall: timber, thick: 0.13 });
   });
+}
+
+/** A stone lantern in few pieces. */
+export function lantern(b: Builder, at: Vec3) {
+  const T = new Bag(), L = new Bag();
+  T.box(-0.32, 0.32, 0, 0.18, -0.32, 0.32);
+  T.box(-0.11, 0.11, 0.18, 1.0, -0.11, 0.11);
+  T.box(-0.27, 0.27, 1.0, 1.16, -0.27, 0.27, true);
+  L.box(-0.17, 0.17, 1.16, 1.5, -0.17, 0.17);
+  for (const [a, c] of [[[-0.42, -0.42], [0.42, -0.42]], [[0.42, -0.42], [0.42, 0.42]], [[0.42, 0.42], [-0.42, 0.42]], [[-0.42, 0.42], [-0.42, -0.42]]]) T.tri([a[0], 1.48, a[1]], [c[0], 1.48, c[1]], [0, 1.9, 0]);
+  T.add(b, P.ishigaki, { at, jitter: false });
+  L.add(b, P.windowLit, { at, jitter: false });
+  b.light(at, 2.4);
 }

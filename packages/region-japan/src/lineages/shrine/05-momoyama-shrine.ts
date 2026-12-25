@@ -1,5 +1,5 @@
 import { P, mix, type BuildingDef } from '@ah/kit';
-import { HONDEN_AT, Q, bellTower, buddhistHall, fence, gravel, plainRoof, posts, renewedPrecinct, tahoto, Bag } from './shared';
+import { HONDEN_AT, Q, bellTower, buddhistHall, fence, gallery, gravel, plainRoof, posts, renewedPrecinct, tahoto, Bag } from './shared';
 
 const FZ = -4.6;
 
@@ -34,6 +34,7 @@ export const momoyamaShrine: BuildingDef = {
   build(b) {
     renewedPrecinct(b);
     const wood = P.hinokiAged;
+    b.torii(4.4, 5.8, P.shuNuri, { at: [0, 0, 26.5], cap: P.black, base: P.black, tablet: P.lacquerBlack });
 
     // ---- the worship hall: three wide bays, shutters hung open, a porch with an undulating gable
     b.group({ at: [0, 0, FZ] }, () => {
@@ -42,7 +43,7 @@ export const momoyamaShrine: BuildingDef = {
       b.box(W + 1.8, 0.25, D + 1.8, P.ishigaki, Q);
       b.box(W, 0.16, D, wood, { at: [0, 0.25 + fl - 0.16, 0], ...Q });
       posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as [number, number])), 0.14, 0.25, 0.25 + fl + h, wood);
-      b.veranda(W, D, 0.9, wood, { at: [0, 0.25, 0], only: ['+z', '+x', '-x'], h: fl - 0.06, rail: P.lacquerBlack, railH: 0.55, spacing: 2.6, steps: [{ side: '+z', w: 2.6, kind: 'timber' }], ...Q });
+      gallery(b, W, D, 0.9, 0.25 + fl - 0.06, wood, P.lacquerBlack, 2.6, 0.25);
       const T = new Bag();
       const y0 = 0.25 + fl;
       for (const y of [y0 + h - 0.24, y0 + 1.95]) {

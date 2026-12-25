@@ -82,12 +82,12 @@ export const departmentStore: BuildingDef = {
   lookFor: [
     { label: 'Rounded corner', note: 'The front turns into the side street in a curve, which only a concrete frame makes easy; the entrance is under it.', at: [8.6, 9.4, 10.3] },
     { label: 'Ribbon windows', note: 'Bands of steel-framed glass running round the building, possible because the posts behind, and not the wall, carry the floors.', at: [-1.5, 9.2, 11.7] },
-    { label: 'Porthole windows', note: 'Round windows light the stair, a borrowing from ocean liners that was in fashion everywhere in the 1930s.', at: [-9.4, 10.6, 11.9] },
+    { label: 'Porthole windows', note: 'Round windows light the stair, a borrowing from ocean liners that was in fashion everywhere in the 1930s.', at: [-9.1, 12.5, 11.8] },
     { label: 'Vertical sign', note: 'A tall fin at the end of the front, lettered down its length and lit at night. Here loose strokes stand for the name.', at: [-6.1, 13.4, 12.6] },
     { label: 'Roof garden with a shrine', note: 'Benches, a pergola and a small shrine of Inari with its red gate: department stores made the roof a place for families.', at: [-6.4, 17.0, -5.6] },
   ],
   build(b) {
-    const body = b.pick([P.cream, tint(P.cementRender, 0.12), P.danchiCream]);
+    const body = b.variant === 0 ? P.danchiCream : b.pick([P.cream, tint(P.cementRender, 0.12), P.danchiCream]);
     const trim = tint(body, -0.1);
     const tile = P.tileBrown;
     const j = { jitter: false as const };
@@ -118,8 +118,7 @@ export const departmentStore: BuildingDef = {
       const x = X0 + TW + (i + 0.5) * w;
       b.panel(w - 0.5, 2.55, P.glassDark, { at: [x, 0.75, Z1], facing: '+z', depth: 0.04 });
       b.box(0.42, G - 0.75, 0.16, tile, { at: [x - w / 2 + 0.05, 0.12, Z1 + 0.04] });
-      // the display: a figure or a stand of goods against a lit back
-      b.panel(w - 0.8, 0.08, P.windowLit, { at: [x, 3.1, Z1], facing: '+z', depth: 0.06 });
+      // the display: a figure or a stand of goods 
       const c = [P.cladRed, P.doorBlue, P.cream, P.doorGreen][i];
       b.box(0.34, 1.2, 0.05, c, { at: [x - 0.35, 0.95, Z1 + 0.05], ...j });
       b.box(0.5, 0.6, 0.05, [P.white, P.doorYellow, P.bengara, P.gold][i], { at: [x + 0.35, 0.85, Z1 + 0.05], ...j });
@@ -193,7 +192,7 @@ export const departmentStore: BuildingDef = {
     for (const x of [-4.4, -1.6]) for (const z of [-1.4, 2.6]) b.box(0.14, 2.3, 0.14, P.white, { at: [x, y, z] });
     for (const x of [-4.4, -1.6]) b.box(0.12, 0.16, 5.0, P.white, { at: [x, y + 2.3, 0.6] });
     for (let i = 0; i < 6; i++) b.box(3.8, 0.12, 0.1, P.white, { at: [-3.0, y + 2.46, -1.5 + i * 0.84] });
-    b.box(2.0, 0.1, 3.4, P.leaf, { at: [-3.6, y + 2.56, 0.9] });
+    b.box(2.9, 0.12, 4.0, P.leaf, { at: [-3.0, y + 2.56, 0.6] });
     for (const z of [-0.6, 1.8]) b.box(1.7, 0.42, 0.4, P.sugiBoard, { at: [-3.0, y, z] });
     for (const [x, z] of [[-9.6, -2.0], [-9.6, 2.4], [0.6, -9.6], [7.8, -9.4], [8.7, -4.6], [8.7, 0.4]] as const) {
       b.box(0.9, 0.45, 0.9, P.terracotta, { at: [x, y, z] });
@@ -227,14 +226,14 @@ export const departmentStore: BuildingDef = {
       for (let i = 0; i < 4; i++) {
         const w = (CX - X0 - TW) / 4;
         const x = X0 + TW + (i + 0.5) * w;
+        b.panel(w - 0.8, 0.08, P.windowLit, { at: [x, 3.1, Z1], facing: '+z', depth: 0.06 });
         for (let k = 0; k < 4; k++) b.beam([x - w / 2 + 0.35 + (k + 0.5) * ((w - 0.5) / 4), 3.5, Z1 + 0.06], [x - w / 2 + 0.35 + (k + 0.5) * ((w - 0.5) / 4), 2.85, Z1 + 1.15], (w - 0.5) / 4, 0.04, aw[k % 2], j);
       }
       for (const f of ['+x', '-x'] as const) {
         const x = fx + (f === '+x' ? 0.17 : -0.17);
-        strokes(b, 0.86, 8.6, peace ? P.neonRed : P.windowLit, signSeed, { at: [x, G + 1.9, Z1 + 0.62], facing: f, n: 7, vertical: true, weight: 0.15 });
+        strokes(b, 0.86, 8.6, peace ? P.neonRed : P.windowLit, signSeed, { at: [x, G + 1.9, Z1 + 0.62], facing: f, n: 7, vertical: true, weight: 0.2 });
       }
       for (const a of [0.5, 1.07]) {
-        b.cyl(0.06, 0.5, P.castIron, { at: [CX + Math.sin(a) * (R + 1.0), 0.2, CZ + Math.cos(a) * (R + 1.0)], segs: 5, ...j });
         b.sphere(0.2, P.windowLit, { at: [CX + Math.sin(a) * (R + 1.35), G - 0.98, CZ + Math.cos(a) * (R + 1.35)], segs: 7, ...j });
       }
       b.group({ at: [CX, 0, CZ], rotY: Math.PI / 4 }, () => shopMark(b, 'diamond', 1.0, peace ? P.neonRed : P.gold, { at: [0, G + 0.38, R + 0.06] }));

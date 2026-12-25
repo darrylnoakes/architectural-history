@@ -22,7 +22,7 @@ export const pitHouse: BuildingDef = {
     },
   ],
   lookFor: [
-    { label: 'Thatch to the ground', note: 'There are no outside walls: the roof of reeds starts at the earth, with soil heaped round its foot to keep out rainwater.', at: [-2.6, 1.6, Z + 2.2] },
+    { label: 'Thatch to the ground', note: 'There are no outside walls: the roof of reeds starts at the earth, with soil heaped round its foot to keep out rainwater.', at: [-1.7, 1.6, Z + 1.75] },
     { label: 'Four posts and a ring beam', note: 'The frame is known from its post-holes. The beams on the posts carry the long poles of the roof, so the edge of the floor stays clear.', at: [1.35, 1.75, Z + 1.35] },
     { label: 'Sunken floor', note: 'The trodden floor lies about 0.6 m below the ground, lined at its edge with boards or wattle, and is reached by a notched log.', at: [2.2, -0.1, Z + 0.9] },
     { label: 'Smoke hole', note: 'A small gable left open at each end of the ridge lets out the smoke. No evidence for it survives; it is a sensible guess.', at: [1.15, 4.35, Z] },
@@ -124,7 +124,7 @@ export const pitHouse: BuildingDef = {
       hood.put(b, tint(thatch, 0.02));
       const F = new Geo();
       for (const e of [1, -1]) F.box(e * dw - 0.06, e * dw + 0.06, 0, dh + 0.05, zf - 0.32, zf - 0.2);
-      F.box(-dw - 0.15, dw + 0.15, dh, dh + 0.11, zf - 0.32, zf - 0.2, true);
+      F.box(-dw - 0.05, dw + 0.05, dh - 0.06, dh + 0.05, zf - 0.32, zf - 0.2, true);
       F.put(b, pole);
       const K = new Geo().quad([-dw, -0.3, zf - 0.55], [dw, -0.3, zf - 0.55], [dw, dh, zf - 0.55], [-dw, dh, zf - 0.55]).tri([-dw - 0.1, dh, zf - 0.55], [dw + 0.1, dh, zf - 0.55], [0, dh + 0.45, zf - 0.55]);
       K.put(b, P.black);

@@ -38,7 +38,7 @@ export function keep(b: Builder, k: KeepLook) {
   b.group({ at: [0, base, 0] }, () => {
     const wallOpt = { jitter: false as const, glow: k.lit };
     const roof = { color: k.tile, ridgeColor: k.tileOld, soffit: P.shikkui, ribs: 1.45 };
-    const g = { roof: k.tile, ridge: k.tileOld, barge: P.shikkui, wall: k.wall };
+    const g = { roof: k.tile, ridge: k.tileOld, barge: P.shikkui, wall: k.wall, lit: k.lit };
 
     // ---- the first storey: black boarding below, plaster above
     b.box(W1, eave[0] + 0.35, D1, k.wall, { ...wallOpt });
