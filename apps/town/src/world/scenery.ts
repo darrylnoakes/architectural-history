@@ -118,6 +118,10 @@ export class Scenery {
     const tintC = new THREE.Color();
     kinds.forEach((g, k) => {
       const m = new THREE.InstancedMesh(g, mat, Math.max(1, perKind[k]));
+      // (a kind with no tree placed still needs room for one instance, but must not draw it: its matrix is
+      // never written, so it would stand full size at the world's origin)
+      m.count = perKind[k];
+      m.visible = perKind[k] > 0;
       m.castShadow = true;
       m.receiveShadow = true;
       m.frustumCulled = false;
