@@ -30,7 +30,7 @@ export const bronzeYard: BuildingDef = {
     'A yard where bronze bells were cast. Metal brought from the continent was melted in a small clay hearth blown by skin bellows, and poured into a mould standing upright in a pit. ' +
     'The bells (dotaku) began as things to ring and grew into tall, thin, decorated ones that can hardly have been rung. They were buried, usually on hillsides outside the villages, and nobody knows quite why. ' +
     'Twenty-four of them were dug up on the hill of Oiwayama at Yasu, on this side of the lake, in 1881 and 1962; the tallest, 134.7 cm, is the largest known. ' +
-    'Few casting places have been found and none is certain here, so the yard is a reconstruction. The making of bells stopped about AD 200, and the yards with it.',
+    'Few casting places have been found. On this side of the lake there are only pieces of what seem to be clay moulds and some waste bronze, so the yard is a reconstruction. The making of bells stopped about AD 200, and the yards with it.',
   materials: ['thatch on set posts', 'clay moulds, hearth and bellows pipes', 'bronze', 'charcoal'],
   modelledOn:
     'Not one site. The bell follows the late tall type found at Oiwayama, Yasu, Shiga; the pit, the clay moulds and the bellows pipes follow finds from casting sites in the Kinai, and the skin bellows are an assumption, since only their clay nozzles survive',

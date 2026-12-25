@@ -15,7 +15,7 @@ export const teaHouse: BuildingDef = {
   summary:
     'By the late eighteenth century a prosperous townsman could pay for what lords and tea masters had at home: a meal served course by course in a private room with a view and a garden. ' +
     'The house borrows the manner of the tea hut (sukiya): slender posts, plain earth-coloured walls, thin eaves, and sliding paper on every side that opens to a railed balcony over the water. ' +
-    'The kitchen lived off the lake: carp, eel, salted crucian carp and, in winter, duck. In the garden stands the real thing, a tea room of four and a half mats, entered on one’s knees.',
+    'The kitchen lived off the lake: carp, eel, crucian carp fermented with salt and rice and, in winter, duck. In the garden stands the real thing, a tea room of four and a half mats, entered on one’s knees.',
   materials: ['cedar, some with the bark left on', 'grey pantiles, shingle and thatch', 'ochre earth plaster', 'paper screens', 'bamboo'],
   lookFor: [
     { label: 'Balcony over the water', note: 'The best rooms are at the back, with rails low enough to lean on while seated on the floor. In summer the screens were taken out for the breeze.', at: [-3.6, 4.3, -13.2] },

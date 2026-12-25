@@ -69,7 +69,7 @@ export const shoinHouse1490: BuildingDef = {
     { label: 'Shingle roof (kokerabuki)', note: 'Thin split boards laid close and pegged with bamboo give a light roof with a fine, sharp edge.', at: [CX - 3.5, 5.6, CZ + 3.2] },
   ],
   modelledOn:
-    'The room: the Dojinsai in the Togudo at Ginkaku-ji, Kyoto (1486), which has the desk and the shelves. The hall: the Kojo-in guest hall at Mii-dera, Otsu (1601), whose full set of alcove, shelves and desk, and whose projecting entrance corridor, this house of 1490 partly anticipates. The rest is generic.',
+    'The room: the Dojinsai in the Togudo at Ginkaku-ji, Kyoto (1485 or 1486), which has the desk and the shelves. The hall: the Kojo-in guest hall at Mii-dera, Otsu (1601), whose full set of alcove, shelves and desk, and whose projecting entrance corridor, this house of 1490 partly anticipates. The rest is generic.',
   influences: ['shoin-tea', 'zen-style'],
   build(b) {
     const timber = P.hinokiAged;

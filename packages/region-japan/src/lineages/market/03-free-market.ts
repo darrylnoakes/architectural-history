@@ -72,7 +72,7 @@ export const freeMarket: BuildingDef = {
     'Traders build permanent shops two or three bays wide, with earth-plastered walls and roofs of board weighted with stones, and still leave room for stalls between them. ' +
     'Omi has the earliest known mention of such a market: Ishidera, below the castle of Kannonji, already called a free market in a document of the Rokkaku house in 1549. Oda Nobunaga’s decree of 1577 for his new town at Azuchi, a few kilometres away, is the most famous.',
   materials: ['timber', 'earth plaster', 'roof boards', 'stones', 'bamboo'],
-  modelledOn: 'Generic. The setting is that of Ishidera and Azuchi, neither of which has a shop of the period standing; the form follows painted screens of Kyoto in the sixteenth century, where board roofs held by stones line every street.',
+  modelledOn: 'Generic. The setting is that of Ishidera and Azuchi, neither of which has a shop of the period standing; the form follows painted screens of Kyoto in the sixteenth century, where board roofs held by stones line the streets.',
   lookFor: [
     { label: 'Board roof with stones', note: 'Thin boards laid without nails, held down by poles and stones: the ordinary town roof of Japan until tile became cheap in the eighteenth century.', at: [-6.6, 4.2, 5.4] },
     { label: 'Let-down counter', note: 'The lower shutter swings down to make a shelf in front of the raised floor. The Japanese word for shop, mise, comes from “showing” goods on such a shelf.', at: [-3.0, 0.65, -5.2] },

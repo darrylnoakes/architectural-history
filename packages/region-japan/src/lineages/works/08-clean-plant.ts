@@ -19,7 +19,7 @@ export const cleanPlant: BuildingDef = {
   summary:
     'A plant for electronic parts, by an expressway interchange, planned at the height of the bubble and opened as it burst. A speck of dust ruins the work, so the factory is a box without windows: inside, air is blown down through filtered ceilings all day and night by fans whose machinery fills the roof and a building of its own. ' +
     'Workers in hooded white suits are the chief source of dirt. ' +
-    'From the road it shows a glazed lobby, an artificial stream and a lawn, to look like a laboratory. After the 1990s firms of this kind took on more and more hands through labour agencies on short contracts, among them Brazilians of Japanese descent, for whom entry to Japan was eased in 1990.',
+    'From the road it shows a glazed lobby, an artificial stream and a lawn, to look like a laboratory. From the 1990s firms of this kind took on more and more hands through labour agencies on short contracts, among them Brazilians of Japanese descent, for whom entry to Japan was eased in 1990.',
   materials: ['steel frame', 'insulated white metal panels', 'aluminium and glass', 'steel ducts and pipework', 'asphalt'],
   modelledOn: 'Generic, after the electronics and glass plants of the Koka, Yasu and Kusatsu industrial parks in Shiga',
   revisions: [

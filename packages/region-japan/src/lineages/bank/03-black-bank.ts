@@ -7,10 +7,10 @@ export const blackBankDef: BuildingDef = {
   style: 'Meiji, storehouse construction with Western details',
   date: '1900',
   summary:
-    'The branch of an Osaka bank in a silk and railway town, and an early example in Shiga of the storehouse banks that went up all over Japan. ' +
+    'The branch of an Osaka bank in a silk and railway town, one of the storehouse banks that went up in many parts of Japan. ' +
     'Its thick walls and tiled roofs are those of a merchant’s storehouse, but the moulded cornice and the tall sash windows are Western, and the plaster is black, so that everyone called it the Black Wall Bank. ' +
     'Black plaster cost more than white, since soot had to be mixed in and the surface rubbed smooth. ' +
-    'It later passed to another bank, and half a century on its walls were white and it was a church.',
+    'In 1906 it passed to another bank, and half a century on it was a church, and its walls were in time made white.',
   materials: ['timber frame in thick earth walls', 'black lime plaster', 'granite base', 'grey clay tiles', 'sash windows'],
   lookFor: [
     { label: 'Black plaster (kuro-shikkui)', note: 'Lime plaster coloured with soot or ink and rubbed until it shines, one of the most expensive finishes a plasterer could give.', at: [(BAYS[0] + BAYS[1]) / 2, 5.6, BANK.ZF + 0.1] },
@@ -23,7 +23,7 @@ export const blackBankDef: BuildingDef = {
   revisions: [
     {
       year: 1954,
-      note: 'The Catholic church in the town has bought the old bank. The black walls have been covered with white mortar, and a gabled porch with a cross stands before the door.',
+      note: 'The old bank has become the town’s Catholic church. The walls were still black when it opened; in the church years they were covered with white mortar, and a gabled porch with a cross was built before the door.',
     },
   ],
   build(b) {

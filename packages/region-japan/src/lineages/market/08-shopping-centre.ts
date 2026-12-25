@@ -36,11 +36,11 @@ export const shoppingCentre: BuildingDef = {
   summary:
     'A windowless box in cream and coral panels beside the bypass, with a supermarket and about a hundred shops round an indoor street, a food court, a cinema and room for a couple of thousand cars. ' +
     'It was built by a supermarket chain that had begun in 1957 as a shoe and bag shop in the old shopping street, and it took much of that street’s trade. ' +
-    'The large-store law that had let small shopkeepers hold up such plans was eased in the 1990s and replaced in 2000. By now nearly every household in the province had a car, and everything here is arranged for one.',
+    'The large-store law that had let small shopkeepers hold up such plans was eased in the 1990s and replaced in 2000. By now Japan had on average one car to a household, and everything here is arranged for it.',
   materials: ['steel frame', 'precast and metal panels', 'precast concrete decks', 'glass', 'asphalt'],
   modelledOn: 'Viva City in Hikone, opened in April 1996 by the Heiwado chain, for the date, the size and the mix of uses. The building itself is generic, not a copy of that one.',
   revisions: [
-    { year: 2023, note: 'Refitted for a town that shops online too: a national chain of household goods and a stationery store in place of a clothes floor, a clinic and play space, new fronts in white and timber tones, and, in this model, solar panels on the roof and chargers in the car park.' },
+    { year: 2023, note: 'Refitted for a town that shops online too: national chains selling household goods, stationery and things for babies, a play space, new fronts in white and timber tones, and, in this model, solar panels on the roof. Chargers for electric cars stand in the car park.' },
   ],
   lookFor: [
     { label: 'Glass entrance with a clock', note: 'The one piece of architecture on the front: a glazed hall that marks the way in and is lit through the evening.', at: [EN, 11.6, 8.2] },

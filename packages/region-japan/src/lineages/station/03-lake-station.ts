@@ -26,7 +26,7 @@ export const lakeStation: BuildingDef = {
   style: 'Early Meiji engineers’ Western style',
   date: '1882',
   summary:
-    'The railway reached the lake in 1882, before there was money to carry it on along the shore, so for seven years the lake was part of the line: passengers left the train here, walked across to the pier and went on to Otsu by steamer. ' +
+    'The railway reached the lake here in 1882, before there was money to carry it on along the shore, so for seven years the lake was part of the line: passengers left the train here, walked across to the pier and went on to Otsu by steamer. ' +
     'The station was put up by the government railway, whose engineers were British or trained by them. Its walls are of lime concrete half a metre thick, with brick kept for the edges of the doors and windows; granite blocks strengthen the corners. ' +
     'With its glass windows, chimneys and fireplaces it was the most foreign thing in the town. When the line along the shore opened on 1 July 1889 the trains no longer needed the boats, but the building was solid enough to be useful, and so it is still here.',
   materials: ['lime concrete on a timber frame', 'granite quoins', 'brick surrounds', 'grey pantiles', 'glass', 'timber landing stage'],
@@ -36,7 +36,7 @@ export const lakeStation: BuildingDef = {
   lookFor: [
     { label: 'Concrete walls', note: 'Lime concrete, about 50 cm thick, poured between boards. This is one of the earliest uses of concrete for a whole building in Japan.', at: [-5.1, 3.55, ZC + D / 2 + 0.15] },
     { label: 'Granite quoins', note: 'Long and short blocks of cut stone laid at the four corners, the weakest part of a wall of concrete.', at: [W / 2 + 0.2, 3.2, ZC + D / 2 + 0.2] },
-    { label: 'Brick surrounds', note: 'Brick frames the doors and the sash windows, where a clean edge is needed. The openings have shallow arches, a form no local carpenter had used.', at: [2.4, 2.9, ZC + D / 2 + 0.25] },
+    { label: 'Brick surrounds', note: 'Brick frames the doors and the sash windows, where a clean edge is needed. The openings have shallow arches, a form new to the town.', at: [2.4, 2.9, ZC + D / 2 + 0.25] },
     { label: 'Chimneys', note: 'They belong to the fireplaces that warmed the better waiting room and the offices; Japanese houses had braziers and an open hearth, and no chimneys.', at: [-7.6, 9.9, ZC] },
     { label: 'Landing stage', note: 'The steamers came alongside here, a few steps from the carriages. Boats of the Taiko company met the trains until 1889.', at: [4.0, 0.4, -8.6] },
   ],

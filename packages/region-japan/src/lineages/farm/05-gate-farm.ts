@@ -35,7 +35,7 @@ export const gateFarm: BuildingDef = {
     'Thick white storehouses keep rice, records and wedding goods from fire, a walled garden lies in front of the parlour, and the retired parents have a small house of their own.',
   materials: ['reed thatch', 'smoked grey pantiles', 'white lime plaster and black boarding', 'cedar and zelkova', 'granite'],
   modelledOn:
-    'No single house. The thatched core with tiled lower roofs on all four sides and the surviving walled yard follow the Nakamura house at Yagihama, Nagahama, whose family served as local magistrates; gatehouses with rooms on either side stand at many large farms of the province.',
+    'No single house. The thatched core with tiled lower roofs on all four sides and the wide yard with its front gate and storehouse follow the Nakamura house at Yagihama, Nagahama, whose family served the lord as local agents (daikan); gatehouses with rooms on either side stand at many large farms of the province.',
   influences: ['pantile'],
   lookFor: [
     { label: 'Row-house gate (nagaya-mon)', note: 'A gate passage through a long building, with a servant’s room and stores for tools and grain on either side. For a farmer it needed permission.', at: [-3.4, 2.0, 15.6] },

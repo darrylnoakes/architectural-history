@@ -26,7 +26,7 @@ export const villageFarm: BuildingDef = {
     'Better drained fields carry barley through the winter after the rice is cut.',
   materials: ['earth walls on a split-bamboo core', 'chestnut and pine posts', 'reed and straw thatch', 'board floors', 'shingles held by stones'],
   modelledOn:
-    'No farmhouse of this date survives in Omi. The form is drawn from picture scrolls and from the oldest farmhouses standing in the hills west and north of Kobe, of about the sixteenth century. The village life comes from the records of Imabori (now in Higashiomi) and Sugaura, on the north shore of the lake.',
+    'No farmhouse of this date survives in Omi. The form is drawn from picture scrolls and from the oldest farmhouses standing in the hills west and north of Kobe, of about the fourteenth to sixteenth centuries. The village life comes from the records of Imabori (now in Higashiomi) and Sugaura, on the north shore of the lake.',
   lookFor: [
     { label: 'Thatch to the ground', note: 'At the back the roof runs on down over a low earth wall, out of the wind, with straw heaped against its foot.', at: [HX + 1.5, 1.6, HZ - 5.2] },
     { label: 'Earth walls, few openings', note: 'Thick walls of mud on a lattice of split bamboo, with a boarded door and small barred windows: a dark, warm house, still without mats or paper screens.', at: [HX + 4.4, 1.2, HZ + D / 2 + 0.15] },

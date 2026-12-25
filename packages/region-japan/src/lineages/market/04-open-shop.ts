@@ -111,7 +111,7 @@ export const openShop: BuildingDef = {
   summary:
     'In the new castle town the merchants were given straight streets of deep, narrow plots, and drawn from the older markets with a promise of land free of ground rent. ' +
     'By day the whole front of the shop is open: shutters slide away, the floor of mats comes right to the street, and the customer sits on its edge while an assistant brings the goods out from the back. ' +
-    'The upper storey is a low loft, since it was not thought fit for a merchant to look down on a passing lord, and the roof is still of boards and stones. ' +
+    'The upper storey is a low loft, since, it is said, it was not thought fit for a merchant to look down on a passing lord, and the roof is still of boards and stones. ' +
     'Ropes and mats from the lake shore, hemp cloth, mosquito nets and medicine were the lines that Omi merchants carried all over Japan.',
   materials: ['cypress and cedar', 'earth plaster', 'roof boards and stones', 'tatami', 'hemp cloth'],
   modelledOn: 'A type, with no surviving example in Omi: the open front, the board roof and the long curtains follow screens of Kyoto and its streets painted in the first half of the seventeenth century.',

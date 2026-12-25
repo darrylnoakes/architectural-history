@@ -35,7 +35,7 @@ export const paddyFarm: BuildingDef = {
     'Nothing here is nailed, tiled or plastered: the posts are set in the ground, and the whole farm is rebuilt every generation or so.',
   materials: ['reed thatch', 'chestnut and oak posts set in the ground', 'split boards', 'earth banks', 'wooden stakes and planks'],
   modelledOn:
-    'No single farm. Pit houses and stores of the type have been rebuilt at Toro, Shizuoka (about the first century AD). In Omi, paddies, ditches edged with stakes and boards, and many wooden farm tools of the middle Yayoi were found at Onaka-no-konan, on the bed of a drained lagoon by Lake Biwa, in 1964.',
+    'No single farm. Pit houses and stores of the type have been rebuilt at Toro, Shizuoka (about the first century AD). In Omi, ditches edged with stakes and boards, ground thought to have been paddy, and many wooden farm tools of the middle Yayoi were found at Onaka-no-konan, on the bed of a drained lagoon by Lake Biwa, in 1964.',
   influences: ['wet-rice', 'kiln-and-stove'],
   revisions: [
     {

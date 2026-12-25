@@ -102,7 +102,7 @@ export const fireTower: BuildingDef = {
     'A police box (koban or chuzaisho) stands across the way, with a red lamp over its door.',
   materials: ['timber frame faced with cement mortar', 'steel angles, riveted', 'pantiles behind the parapet', 'concrete footings', 'glass'],
   modelledOn:
-    'The type, not one building: many towns and villages of Shiga put up steel fire towers between the 1920s and the 1950s, and some still stand unused. The hexagonal tin hat, the outside ladder and the hung bell are their usual form.',
+    'The type, not one building: many Japanese towns and villages put up steel fire towers between the 1920s and the 1950s, and some still stand unused. The hexagonal tin hat, the outside ladder and the hung bell are common features of them.',
   revisions: [
     { year: WAR, note: 'Under the wartime collection of metal many places gave up bells and ironwork, and here the steel tower is supposed to have gone too: a lookout of poles stands in its place, with a board to strike for a bell. The windows are screened for the blackout, and sand and water stand ready against incendiary bombs.' },
   ],

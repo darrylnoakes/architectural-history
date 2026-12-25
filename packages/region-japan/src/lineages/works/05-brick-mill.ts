@@ -44,8 +44,8 @@ export const brickMill: BuildingDef = {
   summary:
     'A spinning mill by the railway, in red brick, on the pattern of the mills of Lancashire: Japanese companies bought their machines, and often the drawings of the mill, from England. ' +
     'One storey of sheds, lit from the north through a saw-tooth roof, is filled with ring frames driven by belts from a steam engine. ' +
-    'The hands were mostly girls and young women from farming villages, on contracts of several years, sleeping in a dormitory inside the wall; many mills ran day and night in two shifts of about twelve hours, and tuberculosis was common. A factory law was passed in 1911, and night work for women ended in 1929. ' +
-    'Shiga’s first modern factory was a silk filature opened at Hikone in 1878, in timber, after the state’s model filature at Tomioka.',
+    'The hands were mostly girls and young women from farming villages, on contracts of several years, sleeping in a dormitory inside the wall; many mills ran day and night in two shifts of about twelve hours, and tuberculosis was common. A factory law was passed in 1911 and came into force in 1916, and night work for women ended in 1929. ' +
+    'Shiga’s first modern silk filature had opened at Hikone in 1878, with women who had learnt the work at the state’s model filature at Tomioka.',
   materials: ['red brick', 'grey tiles', 'timber trusses on cast-iron columns', 'window glass', 'steam engine and line shafts'],
   modelledOn:
     'A type, not one building: the sheds follow the brick cotton mills built round Osaka and in other towns of western Japan from the 1880s. The brickworks at Omihachiman, whose Hoffmann kiln of about 1916 still stands, is a reminder that Shiga later burnt its own',
@@ -57,7 +57,7 @@ export const brickMill: BuildingDef = {
   lookFor: [
     { label: 'Saw-tooth roof', note: 'Each tooth has a steep side of glass towards the north, for an even light without sun on the thread, and a long side of tile.', at: [-8.8, 6.6, 9.8] },
     { label: 'Ring frames', note: 'Long machines carrying hundreds of spindles; a girl walked up and down between two of them, joining broken threads. Since 2014 workbenches have stood in their place.', at: [15, 1.7, 2] },
-    { label: 'Chimney', note: 'Twenty-five metres of tapering brick, bound with iron: the first thing in the town to stand higher than the castle trees.', at: [STACK.x, 21, STACK.z + 1.3] },
+    { label: 'Chimney', note: 'Twenty-five metres of tapering brick, bound with iron: one of the tallest things the town below the castle had yet seen.', at: [STACK.x, 21, STACK.z + 1.3] },
     { label: 'Engine house', note: 'Tall round-headed windows light the hall of the steam engine, which turned every machine in the mill by belts.', at: [30.5, 3.6, 8.2] },
     { label: 'Buttresses', note: 'Piers of brick against the thrust and tremble of the roof and shafting. Plain brick stands up badly to earthquakes, as the Nobi earthquake of 1891 showed.', at: [-6, 3.0, 10.4] },
     { label: 'Dormitory (kishukusha)', note: 'Two storeys of shared rooms in timber, joined to the mill by a covered way.', at: [-26.4, 4.4, -4] },

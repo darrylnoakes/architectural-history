@@ -64,7 +64,7 @@ export const ringedDitch: BuildingDef = {
     'The way into a farming village that has dug rings of ditches round itself, a kind of settlement (kango shuraku) that came with rice growing and is found over much of western Japan. ' +
     'The earth from each ditch is heaped into a bank, stakes and a palisade stand on the banks, and the track crosses on planks to a gate of two posts under a watchtower. ' +
     'What the ditches were for is argued: weapons found near an entrance at Shimonogo point to fighting, but ditches also drained wet ground, held water and showed how many hands a village could command. ' +
-    'By about AD 250 villages of this kind had been given up, and later Japanese towns were not walled.',
+    'By about AD 250 villages of this kind had been given up, and later Japanese towns were seldom walled.',
   materials: ['earth', 'cedar and oak posts', 'plank bridges', 'reed thatch', 'rope'],
   influences: ['wet-rice'],
   modelledOn:

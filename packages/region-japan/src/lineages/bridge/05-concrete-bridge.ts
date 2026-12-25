@@ -26,18 +26,18 @@ export const concreteBridge: BuildingDef = {
   style: 'Taisho',
   date: '1924',
   summary:
-    'Buses and lorries were too much for posts and planks, and the first national road standards of 1919 asked for more width than timber could give. The new bridge is of reinforced concrete: haunched girders on two piers with pointed cutwaters, a surfaced roadway and a footway on each side. ' +
+    'Buses and lorries were too much for posts and planks, and the first national road standards of 1919 asked for wider, stronger bridges. The new bridge is of reinforced concrete: haunched girders on two piers with pointed cutwaters, a surfaced roadway and a footway on each side. ' +
     'But the old bridge was a famous sight, so the railing is cast in concrete to the shape of the timber one, and the bronze finials go back on its posts. ' +
     'Seta got its first concrete bridge in the same way in June 1924. Accounts of what sat on its posts differ: one says turned wooden finials, while some of those there today are said to have come down from that bridge. ' +
-    'The girders last for generations, but at under seven metres the roadway was soon too narrow again.',
+    'It was meant to last for generations, but lorries wore it hard, and at under seven metres the roadway was soon too narrow again.',
   materials: ['reinforced concrete', 'bronze finials from the timber bridge', 'cast-iron lamp standards', 'tar macadam'],
-  modelledOn: 'The Seta bridge of 1924, Otsu, for its material and its timber-shaped railing; the piers, spans and lamps are generic',
+  modelledOn: 'The Seta bridge of 1924, Otsu, for its material and its timber-shaped railing; the piers, girders and lamps are generic: the real bridge had more than twenty short spans, and accounts differ on whether its beams were of concrete or steel',
   lookFor: [
     { label: 'Haunched girders', note: 'The beams grow deeper towards the piers, where the bending is greatest: a shape easily made by pouring concrete into a mould.', at: [5.25, 0.45, -1.9] },
     { label: 'Pier with cutwaters', note: 'Pointed at both ends to part the current. One solid pier replaces two rows of posts.', at: [6.4, -0.4, 3.8] },
     { label: 'Timber shapes in concrete', note: 'Round posts, a rounded top rail and a flat middle rail, copied from joinery into a material that has no need of them.', at: [5.0, 2.35, 4.4] },
     { label: 'Finials (giboshi)', note: 'The onion-shaped caps of the timber bridge, put back on the posts of the new one.', at: [5.0, 3.4, 2.3] },
-    { label: 'Electric lamps', note: 'A glass globe on an iron standard over each pier. The town had electric light from about 1900.', at: [5.0, 5.7, -4.6] },
+    { label: 'Electric lamps', note: 'A glass globe on an iron standard over each pier. Electric light reached Otsu in the later 1890s and spread to the other towns of Omi after it.', at: [5.0, 5.7, -4.6] },
   ],
   revisions: [
     { year: 1942, note: 'In 1942 the bronze finials were given up to the wartime collection of metal, as happened to bells, statues and railings all over the country, and turned wooden ones took their place. This is what commonly happened, not a record of Seta, where old finials survive.' },

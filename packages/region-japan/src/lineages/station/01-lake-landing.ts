@@ -111,7 +111,7 @@ export const lakeLanding: BuildingDef = {
   style: 'Heian working shore',
   date: 'c. 900',
   summary:
-    'Before there was a town here there was a beach where boats could be drawn up. The lake was the best road in the country: tax rice, fish and timber from the provinces on the northern sea came over a short pass to its head, went down it by boat to Otsu, and so to the capital a day beyond. ' +
+    'Before there was a town here there was a beach where boats could be drawn up. The lake was the best road in the country: tax rice, fish and timber from the provinces on the northern sea came over a short pass to its head, went down it by boat to Otsu, and so over the hills to the capital, less than a day beyond. ' +
     'The landing needed little: a shelving shore, a jetty of poles, a thatched shed to keep the rice dry until a boat was ready, and a shrine to the god whose winds decided whether it arrived. ' +
     'Nothing here was meant to last, and nothing of the kind survives above ground.',
   materials: ['poles set in the ground', 'reed thatch', 'cedar boards', 'cypress bark (shrine roof)', 'straw and rope'],

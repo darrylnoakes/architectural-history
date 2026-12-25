@@ -21,7 +21,7 @@ export const columnBank: BuildingDef = {
   summary:
     'By the 1920s Japan had its own architects trained in the classical style and its own reinforced concrete, and a bank that meant to be trusted built both. ' +
     'Behind four giant columns is one tall hall with a counter down its length; the strongroom is now a concrete box with a steel door, and no storehouse is needed. ' +
-    'The money behind the front was less solid than it looked. After the panic of 1927 small banks failed or merged, and in 1933 the two chief banks of the province, the 133rd of Hikone and the Hachiman Bank, joined to form the Shiga Bank.',
+    'The money behind the front was less solid than it looked. In the panic of 1927 the largest bank with roots in the province, the Omi Bank, failed; others merged, and in 1933 two of the leading ones, the 133rd of Hikone and the Hachiman Bank, joined to form the Shiga Bank.',
   materials: ['reinforced concrete', 'granite facing', 'cement render', 'bronze doors', 'wrought-iron grilles', 'steel windows'],
   lookFor: [
     { label: 'Giant order', note: 'Columns rising the full height of the front make two storeys of offices look like one great hall. They are engaged, that is, half sunk in the wall.', at: [cols[0], 5.0, ZF + 0.75] },

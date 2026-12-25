@@ -23,7 +23,7 @@ export const glassBank: BuildingDef = {
     'In the years of high growth wages began to go into bank accounts, savings poured in, and every bank wanted a bright new branch near the station. ' +
     'This one hangs a skin of glass and aluminium on a concrete frame: the wall that had been thick and closed since the storehouses is now a few millimetres of glass, and passers-by look straight into the hall. ' +
     'The upper floors are let to an insurance company, and the roof carries a neon sign meant to be read from the platform. ' +
-    'The height is kept well within the general limit of 31 metres that stood until the 1960s.',
+    'The height is kept well within the limit of 31 metres that held in most towns until 1970.',
   materials: ['reinforced concrete', 'aluminium curtain wall', 'blue-green glass', 'mosaic tile', 'neon tube'],
   lookFor: [
     { label: 'Curtain wall', note: 'The glass and its aluminium frame carry nothing: they hang from the edges of the concrete floors like a curtain.', at: [2.5, 10.6, ZF + 0.2] },

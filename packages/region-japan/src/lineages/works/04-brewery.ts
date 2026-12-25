@@ -19,7 +19,7 @@ export const brewery: BuildingDef = {
   date: 'c. 1780',
   summary:
     'Rice, turned into money: a brewer bought in the rice of the plain and sold it as sake. His house stands on the street, and behind it is a long, high storehouse with thick walls of earth and white plaster, which keep out fire and hold the cold that slow brewing needs. ' +
-    'The work was done in winter, by gangs of men from the snow country north of the lake whose own fields were under snow. ' +
+    'The work was done in winter, by gangs of men from farming villages, some of them in the snow country to the north, whose own fields lay idle. ' +
     'The rice was steamed over a great kettle, fermented for about a month in cedar tubs taller than a man, and pressed in cloth bags under a beam hung with stones. ' +
     'The other trade of the district was weaving: silk crepe (hama-chirimen) was begun round Nagahama in the 1750s.',
   materials: ['timber frame', 'thick earth walls with lime plaster', 'charred cedar boards', 'grey pantiles', 'cedar tubs hooped with bamboo'],

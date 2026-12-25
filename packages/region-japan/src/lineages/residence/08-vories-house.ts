@@ -9,7 +9,7 @@ export const voriesHouse: BuildingDef = {
   style: 'Early Showa, American house adapted to Japan',
   date: '1931',
   summary:
-    'William Merrell Vories came to Omihachiman from the United States in 1905 to teach English, stayed, and from 1908 ran an architects’ office, though he had no training in the art, that built some 1,500 buildings across Japan. ' +
+    'William Merrell Vories came to Omihachiman from the United States in 1905 to teach English, stayed, and from 1908 ran an architects’ office, though he had taught himself the art, that designed some 1,500 buildings before the war. ' +
     'His houses bring the American suburb to Omi: rooms with a purpose each, a fireplace, big sash windows for light and air, and a porch upstairs to sleep in, thought good for the lungs. ' +
     'They keep one or two rooms with mats and paper screens, and he asked for steps, cupboards and seats to suit women, children and the old. ' +
     'Where the shoin house has one floor and rooms that change their use, this has two floors and a corridor.',

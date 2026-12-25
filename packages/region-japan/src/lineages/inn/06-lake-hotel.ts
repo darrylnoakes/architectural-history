@@ -32,13 +32,13 @@ export const lakeHotel: BuildingDef = {
     'In 1930 the government set up a tourist bureau in the Railway Ministry to bring in foreign money, and with cheap public loans a group of Western-style hotels went up at beauty spots. This one, on Lake Biwa, was built under the same policy. ' +
     'Inside were beds, baths, a ballroom and Western cooking. Outside, the reinforced concrete was dressed as Japan was expected to look: white walls, deep tiled roofs with great gables, and a curved gable over the door, borrowed from castles and palaces of about 1600. ' +
     'It was for foreigners and the well-to-do. After the surrender of 1945 it was requisitioned for the occupation forces for some years.',
-  materials: ['reinforced concrete', 'white render', 'grey clay tiles', 'steel windows', 'granite'],
+  materials: ['reinforced concrete', 'white render', 'grey clay tiles', 'timber windows', 'granite'],
   modelledOn:
     'The Biwako Hotel at Yanagasaki, Otsu (October 1934), designed by Okada Shin’ichiro and, after his death, finished by his brother Okada Shogoro; now the Biwako Otsukan. Its three storeys over a basement, long white block, tiled gables and place on the shore are followed; the plan, the terrace and the boathouse are simplified or generic.',
   lookFor: [
     { label: 'Curved gable over the entrance (karahafu)', note: 'The mark of a lord’s gate, here cast in concrete above a drive for motor cars.', at: [0, 6.0, 15.4] },
     { label: 'Hip-and-gable roofs', note: 'Real tiles on a concrete frame. The flat modern wall below has no use for such deep eaves: they are there for the look.', at: [-22.8, 13.2, 7.4] },
-    { label: 'Rows of steel windows', note: 'Behind the Japanese roof is a Western hotel: a corridor down the middle and a room with a bath behind each pair of windows.', at: [12.2, 5.8, 5.2] },
+    { label: 'Rows of tall windows', note: 'The first window frames were of timber. Behind the Japanese roof is a Western hotel: a corridor down the middle and a room with a bath behind each pair of windows.', at: [12.2, 5.8, 5.2] },
     { label: 'Sun terrace', note: 'Tea and dancing in summer on the lake side, in front of the ballroom.', at: [9.0, 2.0, -10.6] },
     { label: 'Boathouse', note: 'Rowing boats and a motor launch for the guests; a small tiled roof to match the hotel.', at: [-24.4, 4.2, -13.6] },
   ],

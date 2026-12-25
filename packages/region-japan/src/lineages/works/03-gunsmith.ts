@@ -19,7 +19,7 @@ export const gunsmith: BuildingDef = {
   summary:
     'The house and workshop of a maker of matchlock guns, on a craftsmen’s street. The gun came with Portuguese traders in 1543, and by their own chronicle the smiths of Kunitomo, near Nagahama on this lake, made their first in 1544. ' +
     'The work was divided: one man forged and welded the barrel round a rod, another made the lock, another carved the stock. ' +
-    'About 1615 some seventy smiths’ houses and 500 hands were at work there, chiefly for the shogunate. In the long peace that followed orders dwindled, and gunsmiths turned to locks, metal fittings and fireworks; one of them, Kunitomo Ikkansai (1778 to 1840), built reflecting telescopes and drew the spots on the sun.',
+    'About 1615 some seventy smiths’ houses and 500 hands were at work there, chiefly for the shogunate. In the long peace that followed orders dwindled, and gunsmiths turned to hunting guns, metalwork and fireworks; one of them, Kunitomo Ikkansai (1778 to 1840), built reflecting telescopes and drew the spots on the sun.',
   materials: ['timber posts and lattice', 'earth walls', 'split boards held down with stones', 'iron and charcoal', 'thick earth and plaster for the powder store'],
   modelledOn:
     'Generic, after Kunitomo in Nagahama, Shiga, where some later gunsmiths’ houses and a museum keep the memory. The workshop follows early modern pictures of smiths at work; the range and powder store are placed as they might have been',

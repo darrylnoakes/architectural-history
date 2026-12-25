@@ -19,11 +19,11 @@ export const glassShop: BuildingDef = {
     { label: 'Storehouse cafe', note: 'The old strongroom keeps its thick doors, now open under a curtain.', at: [STRONG.x, 2.2, STRONG.z + 3.6] },
   ],
   modelledOn:
-    'The Kurokabe Glass House, Nagahama (bank of 1900, reopened 1989), from photographs; in reality the furnace, cafe and galleries are in neighbouring buildings, and the yard shown here gathers them on one plot',
+    'The Kurokabe Glass House, Nagahama (bank of 1900, reopened 1989), from photographs; there the glass workshop opened in the former church hall behind the bank, and a restaurant in the bank’s own storehouse; the form of the yard and of the buildings round it is generic',
   revisions: [
     {
       year: 2021,
-      note: 'Reopened in March 2021 after a winter’s work: the roof has been laid with new tiles, the walls replastered black, and the frame strengthened against earthquakes.',
+      note: 'Reopened in March 2021 after a winter’s work: the roof has been relaid, the outside walls recoated to match their old colour, and the frame strengthened against earthquakes.',
     },
   ],
   build(b) {

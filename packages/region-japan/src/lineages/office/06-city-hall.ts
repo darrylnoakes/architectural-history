@@ -35,7 +35,7 @@ export const cityHall: BuildingDef = {
     { label: 'Flagpole square', note: 'Paved, open to the street and meant for gatherings; most days it is used for bicycles.', at: [-16.8, 6, 11.6] },
   ],
   modelledOn:
-    'The idea is that of Tange Kenzo’s Kagawa Prefectural Office at Takamatsu (1958), with its open ground floor and its concrete balconies on rows of small beams. The date and the occasion follow Otsu City Hall, by Sato Takeo (1967), which is on the modern movement society DOCOMOMO Japan’s list of buildings but has been judged too weak for a great earthquake; the city’s plan of 2025 was to pull it down',
+    'The idea is that of Tange Kenzo’s Kagawa Prefectural Office at Takamatsu (1958), with its open ground floor and its concrete balconies on rows of small beams. The date and the occasion follow Otsu City Hall, by Sato Takeo (1967), which is on the modern movement society DOCOMOMO Japan’s list of buildings but has been judged too weak for a great earthquake; the city’s plan of August 2025 is to build a new one near by and, in principle, to pull this one down',
   influences: ['corbusier-pupils', 'metabolism', 'katsura-modernism'],
   revisions: [
     { year: 1998, note: 'The Kobe earthquake of 17 January 1995 showed how badly concrete buildings from before the code of 1981 could fail, and a law of that year asked for the public ones to be checked. By 1998 steel braces have been bolted across the front and the back of this one.' },

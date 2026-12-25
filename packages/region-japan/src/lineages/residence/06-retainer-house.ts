@@ -61,7 +61,7 @@ export const retainerHouse: BuildingDef = {
   summary:
     'The new castle town is laid out by rank, and the lord’s chief retainers are given large plots beside the castle, inside the middle moat. ' +
     'The household faces the street with a long tiled gatehouse in white plaster and black boards, where servants and horses are lodged; behind it stands a low house in three parts: rooms for receiving, rooms for living, and a kitchen. ' +
-    'The ground and the main buildings belonged to the lord and went with the office, not the family. The house itself is a reconstruction of the type: at Hikone gatehouses survive, but not the great houses behind them.',
+    'As a rule the ground and the main buildings belonged to the lord and went with the office, not the family. The house itself is a reconstruction of the type: at Hikone gatehouses survive, but not the great houses behind them.',
   materials: ['white lime plaster', 'charred cedar boards', 'grey tile', 'thin shingles', 'boards', 'granite footings'],
   lookFor: [
     { label: 'Long gatehouse (nagaya-mon)', note: 'Gate, servants’ rooms and stable under one roof; its length told a passer-by the rank of the house.', at: [9, 2.7, 23.8] },
@@ -71,7 +71,7 @@ export const retainerHouse: BuildingDef = {
     { label: 'Smoke louvre', note: 'A small raised roof lets the smoke out of the kitchen, which has no chimney.', at: [-14, 5.95, -9] },
   ],
   modelledOn:
-    'Generic. The gatehouse follows the former Saigo house at Hikone, whose gatehouse, dated to 1742 and later moved, is some 44 m long and tiled, with a barred window standing out on either side; this one is given to an earlier generation.',
+    'Generic. The gatehouse follows the former Saigo house at Hikone, where the gatehouse, built in 1742 for the house next door and moved to its present place in 1883, is some 44 m long and tiled, with a window standing out on either side of the gate; this one is given to an earlier generation.',
   influences: ['castle-town'],
   build(b) {
     const timber = P.hinokiAged, ken = 1.97;

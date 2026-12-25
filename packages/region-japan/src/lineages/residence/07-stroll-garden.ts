@@ -38,14 +38,14 @@ export const strollGarden: BuildingDef = {
   style: 'Edo, pond stroll garden with sukiya rooms',
   date: '1679',
   summary:
-    'Below the castle hill, on ground won from the lagoon between the inner and middle moats, the fourth lord of the domain has a second residence and a garden made for walking. ' +
+    'Below the castle hill, beside the lagoon and between the inner and middle moats, the fourth lord of the domain has a second residence and a garden made for walking. ' +
     'The path goes round a pond with four islands, over bridges that are each of a different make, past a thatched tea house that stands half over the water, and every few steps the view changes; on one side the planting is kept low so that the castle keep, outside the garden, becomes part of it. ' +
     'The house is the opposite of the shinden’s symmetry: low rooms with paper screens and earth walls step back one behind the other toward the pond, a freer manner called sukiya, which took its taste from the tea hut. ' +
     'The rooms of 1679 are a reconstruction, for no plan of that date is known; the garden is drawn from later plans and from what can be walked in today.',
   materials: ['thin split shingles (kokera)', 'reed thatch', 'ochre earth plaster (juraku)', 'slender cedar and cypress posts', 'paper screens', 'rocks, moss and pines'],
   lookFor: [
     { label: 'Tea house over the water', note: 'Thatched and open on three sides, with half its floor on posts in the pond.', at: [4.6, 4.2, -14.2] },
-    { label: 'Four islands, many bridges', note: 'An earth-covered bridge, a stone slab, planks and a humped timber bridge; records of the Edo period count nine.', at: [9, 1.0, 1.5] },
+    { label: 'Four islands, many bridges', note: 'An earth-covered bridge, a stone slab, planks and a humped timber bridge; the garden at Hikone is said to have nine.', at: [9, 1.0, 1.5] },
     { label: 'Rooms stepping back (sukiya)', note: 'Each room is set back from the last, so each has two open sides, its own low roof and its own view of the pond.', at: [-24, 3.2, -0.4] },
     { label: 'Room over the water', note: 'The last room stands on posts in the edge of the pond.', at: [-12, 1.0, -9.5] },
     { label: 'Borrowed view (shakkei)', note: 'No wall on this side, only a clipped hedge: the hill and the keep beyond belong to the picture.', at: [40.6, 0.9, 4] },
@@ -53,11 +53,11 @@ export const strollGarden: BuildingDef = {
   ],
   revisions: [
     { year: 1813, note: 'The eleventh lord, Ii Naonaka, has retired here and has the residence greatly enlarged. A broad shoin hall with a hip-and-gable shingle roof now looks on to the garden, and a tea room is built on a bed of piled rocks, later known as the earthquake room.' },
-    { year: 1881, note: 'After the domain is gone the family lets the house, and from 1881 it is run as an inn and restaurant. Glass doors close the verandas, and there are new rooms for guests. The small Western-style wing painted pale blue stands for such additions of the time; it is not a record of one known building.' },
+    { year: 1881, note: 'After the domain is gone the family lets the house, and from 1881 it is run as an inn and restaurant. Glass doors close the verandas, and there are new rooms for guests. The small Western-style wing painted pale blue is an invention: rooms were added to the inn at Hikone, but no such wing is recorded.' },
     { year: 1951, note: 'The city has owned the ground since 1947, and in 1951 the garden is designated a national Place of Scenic Beauty and is open to all. An inn went on in part of the house until 1994. The blue wing is shown taken down, and the garden has benches and a notice board.' },
   ],
   modelledOn:
-    'Genkyu-en and the Rakuraku-en residence (Keyaki Goten), Hikone, made in 1677 to 1679 for the fourth lord, Ii Naooki; the hall and the tea room on rocks are of about 1813. The stepped plan of the first rooms follows Katsura, Kyoto (from about 1615), not evidence from Hikone. The pond is simplified.',
+    'Genkyu-en and the Rakuraku-en residence (Keyaki Goten), Hikone, made in 1677 to 1679 for the fourth lord, Ii Naooki; the hall and the tea room on rocks are of about 1813. The stepped plan of the first rooms follows Katsura, Kyoto (from about 1615), not evidence from Hikone. The tea house stands for Genkyu-en’s Rinchi-kaku, which is thatched today; its roof in 1679 is not known. The pond is simplified.',
   influences: ['shoin-tea', 'katsura-modernism'],
   build(b) {
     const timber = mix(P.hinokiAged, P.sugiBoard, 0.45);

@@ -74,7 +74,7 @@ export const departmentStore: BuildingDef = {
     'It was not a branch from Kyoto or Osaka but an answer to them: local shopkeepers put up the money and took counters in it. ' +
     'People came to ride the lift, eat Western food in the canteen and take the children up to the roof garden, where a little shrine to Inari, the god of trade, looked over the tiles to the castle. Customers by now kept their shoes on.',
   materials: ['reinforced concrete', 'cream render and tile', 'steel windows', 'plate glass', 'terrazzo'],
-  modelledOn: 'The idea and date are those of the Marubishi store in Hikone, opened in October 1933 by ten local shopkeepers and reckoned the first department store in Shiga; accounts give it three or four storeys, and it stood until 2008. The design here is generic for the 1930s, not a copy.',
+  modelledOn: 'The idea and date are those of the Marubishi store in Hikone, opened in October 1933 by ten local shopkeepers and reckoned the first department store in Shiga; it had three storeys, with a Western restaurant at the top, was used as a war workshop, reopened in December 1955 as a co-operative and stood until 2008. The design here is generic for the 1930s, not a copy.',
   revisions: [
     { year: 1942, note: 'War: the lift was stopped, the metal railings and the sign on the roof were given up for scrap, the awnings came down and paper was pasted across the glass against bomb blast. Goods were rationed, and by the end the floors were a war workshop.' },
     { year: 1955, note: 'Open again as a co-operative of small shops, with a neon sign, new railings and a merry-go-round on the roof.' },

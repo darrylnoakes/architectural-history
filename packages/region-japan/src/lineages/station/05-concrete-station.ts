@@ -51,7 +51,7 @@ export const concreteStation: BuildingDef = {
   modelledOn: 'Generic: the concrete stations built by the Ministry of Railways around 1930. It is not a portrait of Hikone or Nagahama. The wires follow the electrification between Maibara and Kyoto in November 1956, which completed that of the whole main line from Tokyo to Kobe',
   influences: ['railway'],
   lookFor: [
-    { label: 'Tall windows', note: 'Steel-framed windows run the full height of the hall and light it from both sides. Only a concrete frame could leave so little wall between them.', at: [-4.2, 5.4, 8.9] },
+    { label: 'Tall windows', note: 'Steel-framed windows run the full height of the hall and light it from both sides. The concrete frame carries the load, so little wall is needed between them.', at: [-4.2, 5.4, 8.9] },
     { label: 'Station clock', note: 'An electric clock over the entrance, set by a signal along the railway’s own wires.', at: [0, 7.0, 8.9] },
     { label: 'Canopy', note: 'A thin slab of concrete held out from the wall without posts, showing what the new material could do.', at: [5.6, 3.6, 11.0] },
     { label: 'Underpass', note: 'Stairs lead under the rails to the far platform, safer than the footbridge and dry in snow.', at: [6.4, 3.8, -11.3] },

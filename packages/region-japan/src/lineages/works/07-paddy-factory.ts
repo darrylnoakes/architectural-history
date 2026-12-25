@@ -29,7 +29,7 @@ export const paddyFactory: BuildingDef = {
   style: 'High-growth industrial, steel frame',
   date: 'c. 1965',
   summary:
-    'A refrigerator factory put down in the rice fields a few minutes from the new expressway. The first section of the Meishin Expressway, from Ritto in Shiga to Amagasaki, opened on 16 July 1963, and electrical, bearing, plastics and sanitary-ware firms bought flat land beside it. ' +
+    'A refrigerator factory put down in the rice fields a few minutes from the new expressway. The first section of the Meishin Expressway, from Ritto in Shiga to Amagasaki, opened on 16 July 1963, and firms from outside the province bought flat land near it: the province counted nearly 800 new factories in the ten years from 1965. ' +
     'The building is as plain as it could be made: one floor, so that the line can run straight, under a wide light steel roof of folded sheet that needs no boards or tiles. ' +
     'In front the firm shows its best face, with a lawn, flags and an office with a glazed stair. ' +
     'Buses brought in the hands from villages and new estates; many were farmers’ sons and daughters, and those who still had fields grew their rice on Sundays.',

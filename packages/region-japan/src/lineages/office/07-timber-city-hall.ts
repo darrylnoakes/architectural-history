@@ -21,14 +21,14 @@ export const timberCityHall: BuildingDef = {
     'It is planned first of all for a disaster: it should still work after a great earthquake, with a generator, stores of water and food and rooms that become a headquarters. The city of 1967 was growing; this one plans for fewer people and older ones.',
   materials: ['steel frame', 'cross-laminated timber (CLT) walls', 'slats of cedar and of aluminium finished like timber', 'insulating glass', 'sheet metal roof', 'solar panels'],
   lookFor: [
-    { label: 'Long eaves', note: 'Every storey has one, thin at the edge and lined with timber, to keep high summer sun off the glass and let low winter sun in: the oldest device in Japanese building.', at: [-20, F * 2 + 0.2, 4.1] },
+    { label: 'Long eaves', note: 'Every storey has one, thin at the edge and lined with timber, to keep high summer sun off the glass and let low winter sun in: one of the oldest devices in Japanese building.', at: [-20, F * 2 + 0.2, 4.1] },
     { label: 'Slats', note: 'Upright slats screen the glass and make a big office look light and close-grained. On outside walls they are often aluminium with a timber finish, because real cedar greys and needs renewing.', at: [-18, F * 1.5, 2.4] },
     { label: 'Walls of cross-laminated timber', note: 'Solid timber panels, left bare on the inside behind the glass, stiffen the steel frame against earthquakes.', at: [-4.5, 1.9, 1.8] },
     { label: 'Roofed square', note: 'A public place under one big roof on slim posts, open day and night, that belongs to whoever is using it.', at: [18, 4.6, 18.4] },
     { label: 'Disaster store', note: 'Water, food, blankets and folding lavatories for people who cannot go home, with tanks and a generator beside it.', at: [22.6, 2.4, -7.7] },
   ],
   modelledOn:
-    'After Moriyama City Hall, Shiga, reduced and simplified: basic design by Kengo Kuma and Associates with Yasui Architects, detailed design and construction by Takenaka, opened in August 2023. It has four storeys, a steel frame with CLT walls and timber-finish aluminium louvres outside. The arrangement here, the roofed square and the store are generic',
+    'After Moriyama City Hall, Shiga, reduced and simplified: basic design by Kengo Kuma and Associates with Yasui Architects, detailed design and construction by Takenaka, opened in August 2023. It has four storeys, a steel frame with CLT walls and wood-toned louvres outside, and a public square under a deep eave. The arrangement here, the form of the roofed square and the store are generic',
   influences: ['pritzker-generation'],
   build(b) {
     const wood = mix(P.cedar, P.hinokiAged, 0.45), pale = mix(P.pine, P.hinoki, 0.5), metal = P.cladGrey;

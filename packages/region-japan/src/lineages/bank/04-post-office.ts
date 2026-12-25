@@ -23,7 +23,7 @@ export const postOffice: BuildingDef = {
   date: '1921',
   summary:
     'Letters, savings and the telephone under one roof: post offices had taken small savings since 1875, and for many families this was the only bank they used. ' +
-    'It was designed by the firm of William Merrell Vories, an American missionary who had come to the town as a teacher in 1905; a recent survey says that the work enlarged and refaced an office of 1909. ' +
+    'It was designed by the firm of William Merrell Vories, an American missionary who had come to the town as a teacher in 1905; the work is now reported to have enlarged an office of 1909. ' +
     'The curved parapet, the arched windows and the rough cream walls are Spanish by way of California, but the frame is timber, the roof is tiled, and it stands in line with the merchants’ houses. ' +
     'Operators worked the telephone exchange in the long room upstairs.',
   materials: ['timber frame', 'rough-cast cement, cream', 'grey clay tiles', 'dark-painted sashes', 'white-painted trim'],

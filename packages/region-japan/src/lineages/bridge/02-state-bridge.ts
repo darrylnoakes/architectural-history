@@ -43,7 +43,7 @@ export const stateBridge: BuildingDef = {
     'So the first real bridge is a government work: a level deck wide enough for troops, on piers of heavy posts that stand in cribs of squared logs loaded with stones. ' +
     'Two such footings, boat-shaped in plan, were found in 1988 on the bed of the Seta River, about 80 m below the present bridge; tree rings date them to the seventh century, and their likeness to a bridge excavated at Gyeongju, the capital of Silla in Korea, has suggested where the method came from. ' +
     'In the war of 672 the defenders of the Seta bridge pulled up the planks in the middle, and lost it all the same. Only the footings survive, so the deck and railings here are conjecture. This river is a small one: the crossing at Seta is thought to have been about 250 m long.',
-  materials: ['squared logs', 'river stones', 'thick sawn-faced planks', 'rammed earth approaches'],
+  materials: ['squared logs', 'river stones', 'thick split and hewn planks', 'rammed earth approaches'],
   modelledOn: 'The seventh-century pier footings of the Seta bridge, Otsu (excavated 1988); everything above the water is conjecture',
   lookFor: [
     { label: 'Boat-shaped footing', note: 'A crib of crossed logs, pointed up and down stream. The real ones lay on the bed, out of sight; these are built up to the surface so that you can see them.', at: [4.6, -0.5, 3.6] },

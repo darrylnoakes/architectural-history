@@ -53,7 +53,7 @@ export const bridgeStation: BuildingDef = {
   date: '2007',
   summary:
     'For more than a century the railway cut the town in two: the old streets on one side, fields and later factories and supermarkets on the other. The new station is a bridge. Its concourse hangs over the tracks, with ticket gates in the middle and beside them a passage that anyone may use, day or night, to walk from one side of the town to the other. ' +
-    'Lifts and escalators, required in public buildings by laws of 2000 and 2006, mean that no one has to climb. ' +
+    'Lifts, which laws of 2000 and 2006 require in new stations, and escalators mean that no one has to climb. ' +
     'Below, each side has its own square for buses, taxis and parents collecting children, and there is a shop that never closes.',
   materials: ['steel frame', 'glass', 'coated steel roof', 'precast concrete', 'porcelain floor tile'],
   modelledOn: 'Generic, in the manner of rebuilt stations along the lake. Hikone’s east entrance and passage opened on 19 March 2007; Nagahama’s bridge station opened in October 2006 and was dressed to recall the station of 1882. The waved roof is invented',

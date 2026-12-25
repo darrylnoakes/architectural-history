@@ -52,7 +52,7 @@ export const moatedHall: BuildingDef = {
   summary:
     'A chief of the age of the great tombs no longer lives in the middle of his village. He has cut himself off from it, on a square island faced with stones, behind a moat and two fences, with a great hall, raised stores and a well where rites were held. ' +
     'The same labour and the same stone facing went into the keyhole tombs. ' +
-    'Such compounds were recognised only in 1981, when one was dug at Mitsudera in Gunma; the moat, fences, wells and posts are excavated fact, while the walls and roofs here follow the clay houses (haniwa) that were set up on tombs.',
+    'Such compounds were little understood until one was dug at Mitsudera in Gunma from 1981; the moat, fences, wells and posts are excavated fact, while the walls and roofs here follow the clay houses (haniwa) that were set up on tombs.',
   materials: ['heavy posts set in the ground', 'thatch', 'split boards', 'river cobbles', 'poles'],
   lookFor: [
     { label: 'Moat and stone-faced bank', note: 'The island’s edge is pitched with river stones, the same facing (fukiishi) that covers the tombs of these chiefs.', at: [8, -0.3, 19] },
@@ -62,7 +62,7 @@ export const moatedHall: BuildingDef = {
     { label: 'Raised stores', note: 'Board storehouses on posts with rat guards keep the chief’s rice, cloth and iron.', at: [10.5, 3.0, -12.4] },
   ],
   modelledOn:
-    'The Mitsudera I site, Takasaki, Gunma (late fifth century), a square of 86 m within its moat, here reduced to about a third in length. No compound of its completeness is known in Omi, so this one is an assumption for the district.',
+    'The Mitsudera I site, Takasaki, Gunma (late fifth century), a square of 86 m within its moat, with a stone-faced bank and two or three lines of fence, here reduced to less than half in length. No compound of its completeness is known in Omi, so this one is an assumption for the district.',
   influences: ['kiln-and-stove'],
   build(b) {
     const post = P.hinokiAged, thatch = P.kayaThatch;

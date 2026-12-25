@@ -34,12 +34,12 @@ export const gridFarm: BuildingDef = {
   date: 'c. 750',
   summary:
     'The new state has measured the plain and ruled it into squares about 109 metres a side, the jori grid, whose lines can still be followed in the fields and lanes of Omi. ' +
-    'In principle every man, woman and slave is lent a share of paddy for life and it goes back at death to be shared out again; in return the household owes rice, cloth and labour. ' +
-    'The house has come up out of the ground: posts set in holes carry the roof, and walls of board or mud stand between them, though poor families still live in pit houses. ' +
+    'In principle every man, woman and slave from the age of six is lent a share of paddy for life and it goes back at death to be shared out again; in return the household owes rice, cloth and labour. ' +
+    'The house has come up out of the ground: posts set in holes carry the roof, and walls of board or mud stand between them, though pit houses have not gone everywhere, least of all in the provinces to the east. ' +
     'The harvest is stored in a board-walled building on posts, as before, and the richer farms keep an ox for ploughing.',
   materials: ['posts set in the ground', 'boards and mud plaster', 'reed thatch', 'brushwood fence', 'earth banks'],
   modelledOn:
-    'No single farm: the houses follow post-hole plans from excavated villages of the period, and their walls and roofs are reconstructed. The fields follow the grid drawn on the map of the Minuma estate of Todai-ji, near present-day Hikone, dated 751.',
+    'No single farm: the houses follow post-hole plans from excavated villages of the period, and their walls and roofs are reconstructed. The fields follow the grid drawn on the map of the Minuma (or Mizunuma) estate of Todai-ji, thought to lie in present-day Taga, next to Hikone, dated 751.',
   influences: ['grid-capital'],
   lookFor: [
     { label: 'Fields on the grid (jori)', note: 'Straight banks and square corners in place of the crooked plots of before: the land has been surveyed, numbered and entered in a register.', at: [10.2, 0.4, 1.8] },

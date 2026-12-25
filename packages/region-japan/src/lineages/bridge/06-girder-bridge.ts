@@ -32,10 +32,10 @@ export const girderBridge: BuildingDef = {
   style: 'High growth and after',
   date: '1974 to 1979',
   summary:
-    'With a car in most households the bridge of 1924 was a bottleneck, and it was replaced by a road bridge of the standard kind: welded steel plate girders on concrete piles, a concrete deck, two lanes and a footway on each side. ' +
+    'With a car in about half of all households, and lorries besides, the bridge of 1924 was a bottleneck, and it was replaced by a road bridge of the standard kind: welded steel plate girders on concrete piles, a concrete deck, two lanes and a footway on each side. ' +
     'Finials had by now been part of the bridge, through every rebuilding, for four hundred years, so slender painted rails were shaped after the timber ones, with old finials and new castings on their posts. ' +
     'The bridge at Seta, begun in 1974 and finished in 1979, is about 224 m long in two parts and 12 m wide, and still gently arched. ' +
-    'Tens of thousands of vehicles a day cross it.',
+    'Published figures for its traffic run from about 12,000 to 30,000 vehicles a day.',
   materials: ['welded steel plate girders', 'concrete-filled pile piers', 'asphalt', 'painted steel railings', 'cast finials'],
   modelledOn: 'The present Seta bridge (Seta no Karahashi), Otsu, 1974 to 1979, simplified',
   lookFor: [

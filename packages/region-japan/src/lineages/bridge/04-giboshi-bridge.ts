@@ -10,7 +10,7 @@ export const giboshiBridge: BuildingDef = {
     'The castle town is laid out on the highway, and the highway needs a bridge fit for lords and their trains. A gently arched deck of thick planks runs on rows of three posts, between stone-faced abutments, with a railing on both sides whose main posts wear bronze finials in the form of an onion flower (giboshi, 擬宝珠). ' +
     'The pattern in Omi was the bridge at Seta as Oda Nobunaga had it rebuilt in 1575: his chronicle gives it as 180 ken by 4 (about 324 by 7.2 m), with railings on both sides. ' +
     'Timber in water does not last. Seta was renewed eighteen times in the century before 1894; the posts and planks were new each time, while finials were put back, and some there today carry dates of the Edo and Meiji periods. ' +
-    'It became one of the Eight Views of Omi, painted and printed at sunset. This river is about a tenth as wide.',
+    'It became one of the Eight Views of Omi, painted and printed at sunset. This river is far narrower.',
   materials: ['heavy timber posts and beams', 'thick planks', 'cast bronze finials', 'fitted stone abutments'],
   modelledOn: 'The Seta bridge, Otsu, as rebuilt in 1575 and as shown in Hiroshige’s Eight Views of Omi, at about a tenth of its length',
   lookFor: [

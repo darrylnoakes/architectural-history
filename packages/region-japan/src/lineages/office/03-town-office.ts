@@ -50,7 +50,7 @@ export const townOffice: BuildingDef = {
   materials: ['cedar and cypress, unpainted', 'grey clay tiles', 'white lime plaster over earth', 'charred cedar boards', 'paper screens', 'raked gravel'],
   lookFor: [
     { label: 'Notice-board place (kosatsu-ba)', note: 'The shogun’s and the lord’s laws, brushed on boards and hung under a roof at the busiest crossing, for all to read or have read to them.', at: [11.5, 2.5, 19.9] },
-    { label: 'Gatehouse (nagaya-mon)', note: 'A gate built through a row of small rooms for porters and guards. Townspeople were not allowed a gate of this kind.', at: [GATE_X, 3.6, 17.2] },
+    { label: 'Gatehouse (nagaya-mon)', note: 'A gate built through a row of small rooms for porters and guards. As a rule townspeople were not allowed a gate of this kind.', at: [GATE_X, 3.6, 17.2] },
     { label: 'Court for petitions (shirasu)', note: 'Named after its white gravel. Townsmen knelt on mats out here, below the officials on the veranda: rank was shown by height and by what was under one’s knees.', at: [3.6, 0.5, 6.0] },
     { label: 'Formal entrance (genkan)', note: 'A board step under its own gable, for samurai visitors only. Everyone else went round to the side.', at: [-6.9, 3.0, 4.7] },
     { label: 'Storehouse for the registers (dozo)', note: 'Thick earth walls plastered white, fireproof when the doors were shut, for the tax rolls and the registers of households.', at: [15, 3.9, -12.8] },

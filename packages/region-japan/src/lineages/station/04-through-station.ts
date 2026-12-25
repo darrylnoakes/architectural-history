@@ -63,7 +63,7 @@ export const throughStation: BuildingDef = {
   modelledOn: 'Generic: the small timber stations of the government railway in the 1880s and 1890s. The line through Hikone opened on 1 July 1889; the footbridge, goods shed and water tower stand for equipment added over the first twenty years or so',
   influences: ['railway', 'giyofu'],
   lookFor: [
-    { label: 'Weatherboards', note: 'Overlapping boards laid sideways and painted, a cheap foreign way of building a wall. Japanese carpenters set their boards upright or used plaster.', at: [-10.8, 1.2, Z1 + 0.2] },
+    { label: 'Weatherboards', note: 'Overlapping boards laid sideways and painted, a cheap foreign way of building a wall. Japanese houses had lapped boards too, but left them bare or blackened and held them with upright strips.', at: [-10.8, 1.2, Z1 + 0.2] },
     { label: 'Porch', note: 'A gabled porch on posts where rickshaws set their passengers down out of the rain; the clock over it kept a time that, since 1888, had been the same all over Japan.', at: [-3.0, 4.6, 9.0] },
     { label: 'Platform awning', note: 'A lean-to roof on slender posts, so that luggage and travellers stayed dry as far as the edge of the train.', at: [-8.0, 3.7, -1.6] },
     { label: 'Iron footbridge', note: 'Steps and a riveted lattice span carry passengers over the line to the trains going the other way.', at: [12.0, 6.6, -6.4] },

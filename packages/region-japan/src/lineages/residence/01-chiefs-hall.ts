@@ -8,7 +8,7 @@ export const chiefsHall: BuildingDef = {
   style: 'Late Yayoi, raised hall on posts',
   date: 'c. AD 100',
   summary:
-    'The centre of a big village of rice farmers: halls raised on heavy posts, set at right angles round an open square and shut in by a double fence, where a chief presided and the village met or feasted. ' +
+    'The centre of a big village of rice farmers: halls raised on heavy posts, set at right angles round an open square and shut in by a double fence, where a chief is thought to have presided and the village met or feasted. ' +
     'Everyone else still lives in pit houses with a thatched roof down to the ground, so a floor above head height was itself a sign of rank. ' +
     'Excavation finds only the post holes, so the plans are known and nothing above them is: walls, roof and fence are reconstructed from pictures on bronze bells and pots and from later clay models of houses. ' +
     'What each hall was for is not known; council, ritual and storage have all been proposed.',
@@ -18,7 +18,7 @@ export const chiefsHall: BuildingDef = {
     { label: 'Outward-leaning gable', note: 'The ridge is longer than the eaves, so the gable leans out and keeps rain off the end wall; the shape is taken from bronze bells and is a reconstruction.', at: [7.3, 7.9, -11] },
     { label: 'Raised floor', note: 'The boards are 2 m off the damp ground on posts, the form of the rice granary made large.', at: [-2.8, 2.1, -8.2] },
     { label: 'Notched-log ladder', note: 'One log with steps cut in it leads up to the door, and could be pulled up or turned over.', at: [0.2, 1.1, -7.3] },
-    { label: 'Double fence', note: 'Two lines of posts mark off the square from the village; their holes survive, but whether they carried rails, boards or brushwood is a guess.', at: [8, 1.2, 20.4] },
+    { label: 'Double fence', note: 'Two lines of posts mark off the square from the village; the holes of such fences survive, but whether they carried rails, boards or brushwood is a guess.', at: [8, 1.2, 20.4] },
   ],
   modelledOn:
     'The Ise site, Moriyama, Shiga (first and second centuries), where three large post-built halls stand in an L inside a fence, with others on a wide ring round them. The L is followed here; the sizes are rounded and everything above ground is a reconstruction.',

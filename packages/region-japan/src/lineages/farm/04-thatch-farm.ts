@@ -29,7 +29,7 @@ export const thatchFarm: BuildingDef = {
     'The farmer paid his lord in rice and was not allowed tile or show. The thatch had to be renewed every twenty or thirty years, a slope at a time, and the whole village turned out to do it.',
   materials: ['lake reed thatch (yoshi)', 'pine beams and cedar posts on foundation stones', 'earth walls with cedar boarding', 'paper screens', 'tatami in the best rooms'],
   modelledOn:
-    'A typical house of the plain, with its door in the long side and four rooms in a square. North-east of the lake the same roof more often has its door in the gable end, as in the Miyaji house, now in the open-air park at Azuchi. The Nakamura house at Yagihama, Nagahama, of the mid eighteenth century, is the grandest of that kind, 22.8 by 7.7 metres.',
+    'A typical house of the plain, with its door in the long side and four rooms in a square. North-east of the lake the same roof more often has its door in the gable end, as in the Miyaji house, now in the open-air park at Azuchi. The Nakamura house at Yagihama, Nagahama, of the mid eighteenth century, is one of the largest of that kind, 22.8 by 7.7 metres.',
   revisions: [
     {
       year: 1948,

@@ -70,8 +70,8 @@ export const plasteredShop: BuildingDef = {
   modelledOn: 'Generic, after the merchants’ streets of Omihachiman and Hino, where tiled houses with lattice fronts, plastered slot windows and pines looking over the garden wall still stand, many of them of the nineteenth century.',
   revisions: [
     { year: 1892, note: 'Two bays of the lattice were taken out for a glass show-case, plate glass being still an imported luxury, and an oil lamp in a glass box was hung over the front.' },
-    { year: 1926, note: 'Electric light had come about the turn of the century; now a pole stood at the kerb with a street lamp on it, enamelled signs were nailed to the front, and the shop delivered by bicycle.' },
-    { year: 1999, note: 'The street was widened and repaved, the wires were put away, and the houses along it were restored or rebuilt with lattice and white plaster in the Edo manner, as on Yumekyobashi Castle Road in Hikone, planned from 1985. The shop now sells to visitors.' },
+    { year: 1926, note: 'Electric light, first seen in the province at Otsu in 1897, had reached the street; now a pole stood at the kerb with a street lamp on it, enamelled signs were nailed to the front, and the shop delivered by bicycle.' },
+    { year: 1999, note: 'The street was widened and repaved, the wires were put away, and the houses along it were restored or rebuilt with lattice and white plaster in the Edo manner, as on Yumekyobashi Castle Road in Hikone, where the work began in 1985. The shop now sells to visitors.' },
   ],
   lookFor: [
     { label: 'Raised fire wall (udatsu)', note: 'A plastered gable wall carried up through the roof with its own tiled coping. It cost a good deal, and to be unable to “raise one’s udatsu” still means to get nowhere in life.', at: [3.14, 6.6, 9.6] },

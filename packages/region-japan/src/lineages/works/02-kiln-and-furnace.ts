@@ -22,7 +22,7 @@ export const kilnAndFurnace: BuildingDef = {
     'A works like this ate the woods round it and then moved on; most here had stopped by the ninth century.',
   materials: ['clay', 'charcoal and split pine', 'thatch and boards on set posts', 'grey tiles and Sue ware, drying and fired'],
   modelledOn:
-    'After the Bokewara site at Kusatsu, Shiga, excavated about 1990 in the hills south of the lake, where an iron furnace, a smithy, charcoal kilns, a Sue-ware kiln and a pit for casting a temple bell stood close together, dated to about the early eighth century. The arrangement here, the roofs and the bellows are reconstructed',
+    'After the Bokewara site at Kusatsu, Shiga, excavated from 1990 in the hills near the south-east shore of the lake, where an iron furnace, a smithy, charcoal kilns, a Sue-ware kiln and a pit for casting a temple bell stood close together, dated to the end of the seventh century and the early eighth. The arrangement here, the roofs and the bellows are reconstructed',
   influences: ['kiln-and-stove'],
   lookFor: [
     { label: 'Climbing kiln (anagama)', note: 'A single sloping tunnel, half sunk in the hillside and roofed with clay: fire at the foot, pots on the slope, smoke out at the top.', at: [2.5, 4.2, -6.4] },

@@ -45,7 +45,7 @@ export const wardGate: BuildingDef = {
   style: 'Late Edo townscape',
   date: 'c. 1720 to 1868',
   summary:
-    'In the towns of the Edo period each street was a ward (cho), run by its own householders, and could be shut off from the next by a wooden gate (kido) across the way. ' +
+    'In many towns of the Edo period each street was a ward (cho), run by its own householders, and could be shut off from the next by a wooden gate (kido) across the way. ' +
     'A guard living in a hut beside it closed the gate at about ten at night and afterwards let people through the wicket, striking wooden clappers to warn the next gate. ' +
     'The greater danger was fire. On the other side stand the ward’s watch-house, with a ladder and a bell on its roof, and its fire gear: tubs of water, buckets, hooks to pull burning houses down and wet mats to beat out sparks. ' +
     'Such gates are recorded best in Edo, Kyoto and Osaka; this one supposes that a castle town of Omi had them in the same form.',
@@ -56,7 +56,7 @@ export const wardGate: BuildingDef = {
   revisions: [{ year: OPENED, note: 'About 1870 the gates across the streets were taken away with the other barriers of the old order. The watch-house, its bell and the fire gear stay in use.' }],
   lookFor: [
     { label: 'Street gate (kido)', note: 'Two posts and a pair of lattice leaves, folded back by day and barred from about ten at night; there was a low wicket for doctors, midwives and anyone else with a reason.', at: [-2.75, 3.0, 0.3] },
-    { label: 'Guard’s hut', note: 'In Edo the guard eked out a small wage by selling straw sandals, paper, sweets and, from the late eighteenth century, roast sweet potatoes.', at: [-5.2, 1.5, 3.2] },
+    { label: 'Guard’s hut', note: 'In Edo the guard eked out a small wage by selling straw sandals, paper, candles, sweets and, in winter, roast sweet potatoes.', at: [-5.2, 1.5, 3.2] },
     { label: 'Fire ladder and bell', note: 'A lookout on a ladder strikes the bell: slow strokes for a fire far away, quick ones for a fire close by.', at: [7.2, 7.4, 0.6] },
     { label: 'Hooks and buckets', note: 'With little water to throw, firemen pulled down houses in the path of the fire with long hooks.', at: [6.0, 1.9, 7.8] },
     { label: 'Ward Jizo', note: 'A small shrine to the protector of children, kept by the households of the street.', at: [-5.0, 1.3, -5.2] },

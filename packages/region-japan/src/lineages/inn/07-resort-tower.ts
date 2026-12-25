@@ -57,7 +57,7 @@ export const resortTower: BuildingDef = {
     'It opened just before the crash, at a height nothing else in the town approaches. The model is reduced: about 60 m and 17 floors of rooms, where the real tower has 38 storeys and stands more than twice as high.',
   materials: ['steel frame', 'aluminium panels', 'glass', 'granite paving', 'concrete'],
   modelledOn:
-    'The Otsu Prince Hotel, now the Lake Biwa Otsu Prince Hotel, by Tange Kenzo (April 1989): 38 storeys and about 137 m, the tallest building in Shiga, with 529 rooms all facing the lake. The curved slab, the high lobby, the lake-shaped pool and the pier are taken from it; the height is roughly halved and the low wing is generic.',
+    'The Otsu Prince Hotel, now the Lake Biwa Otsu Prince Hotel, by Tange Kenzo (April 1989): 38 storeys and about 137 m, the tallest building in Shiga, with 529 rooms all facing the lake. The curved slab, the high lobby, the lake-shaped pool and the pier are taken from it; the height is roughly halved, and the cladding and the low wing are generic.',
   lookFor: [
     { label: 'Curved slab', note: 'One room deep, with the corridor on the landward side. Bending the slab gives each room a slightly different view of the lake.', at: [0, 34, -15.2] },
     { label: 'Curtain wall', note: 'Aluminium panels and bands of glass hung on the frame. They keep out the weather and carry nothing.', at: [9.0, 26, -3.0] },

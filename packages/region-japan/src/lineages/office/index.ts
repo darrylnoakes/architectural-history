@@ -31,7 +31,7 @@ const lineage: Lineage = {
         year: 960,
         fate: 'cleared',
         note:
-          'In the tenth century the court let each provincial governor raise the taxes as he saw fit, through his own men, and the district office had nothing left to do. The halls were not renewed when their posts rotted, and the ground went back to fields. Its written slips and roof tiles are still turned up there by the plough.',
+          'In the tenth century the court let each provincial governor raise the taxes as he saw fit, through his own men, and the district office had nothing left to do. The halls were not renewed when their posts rotted, and the ground went back to fields. Its roof tiles are still turned up there by the plough, and such sites are known today from their post holes and, where the ground stayed wet, from wooden slips with writing on them.',
       },
       def: districtOffice,
     },
