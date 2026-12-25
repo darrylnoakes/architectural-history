@@ -39,6 +39,10 @@ the named features up close on foot.
 - Walk collisions default to the bounding box. If the building has a courtyard, an open ground
   floor or separate blocks, call `b.collider(w, d, { at })` per solid block instead, or
   `b.noCollide()` for things you can wander through. Use `b.deck(...)` for walkable raised surfaces.
+  Both take positions in the building's own frame: unlike `b.light` and `b.dig` they do **not**
+  follow a `b.group()` they are called in, so call them outside groups or give them the building's
+  coordinates. `cd apps/town && npx tsx tools/collider-audit.ts <region> -v` lists every call made
+  inside a group and guesses which are misplaced.
 - If the inside is the point (a theatre's auditorium, the machine in a mill), build it, and leave the
   roof or a corner off only `if (b.cutaway)`. In the townscape that is false and the building must
   be whole; it is true when the building is selected or shown on its own (the gallery shows the

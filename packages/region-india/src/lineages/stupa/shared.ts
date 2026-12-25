@@ -509,7 +509,10 @@ export function vihara(b: Builder, c: ViharaLook): void {
   });
   // decks and colliders are placed in the building's frame, so they stand outside the group
   const H = V / 2;
-  b.deck(V, V, FLOOR, { at: [0, 0, VZ] });
+  // the raised floor is a ring (ranges and veranda): the court in the middle is at ground level
+  const R = H - COURT;
+  b.sym((k) => b.deck(V, R, FLOOR, { at: [0, 0, VZ + k * (H + COURT) / 2] }));
+  b.sym((k) => b.deck(R, COURT * 2, FLOOR, { at: [k * (H + COURT) / 2, 0, VZ] }));
   b.sym((s) => b.collider(RANGE, V, { at: [s * (H - RANGE / 2), 0, VZ] }));
   b.sym((s) => b.collider(H - 1.5, RANGE, { at: [s * (H + 1.5) / 2, 0, VZ + H - RANGE / 2] }));
   b.collider(V, RANGE, { at: [0, 0, VZ - H + RANGE / 2] });
