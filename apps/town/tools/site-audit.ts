@@ -68,9 +68,10 @@ import italy from '@ah/italy';
 import france from '@ah/france';
 import usa from '@ah/usa';
 import china from '@ah/china';
+import japan from '@ah/japan';
 import { Land, STREET_STYLES, roadWidth } from '../src/world/land';
 
-const regions: Record<string, Region> = { england, italy, france, usa, china };
+const regions: Record<string, Region> = { england, italy, france, usa, china, japan };
 const region = regions[process.argv[2] ?? 'china'];
 if (!region) throw new Error(`no region "${process.argv[2]}"`);
 const site = region.site;

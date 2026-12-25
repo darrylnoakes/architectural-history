@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { Builder, Opts } from './builder';
 
 /**
  * Hand-built triangles for the roofs and details of `chinese.ts` and `japanese.ts`. Internal to the
@@ -118,3 +119,61 @@ export function tbar(T: Tris, f: Frame, x1: number, y1: number, x2: number, y2: 
   T.quad(f(A[0], A[1], z0), f(B[0], B[1], z0), f(B[0], B[1], z1), f(A[0], A[1], z1));
   T.quad(f(D[0], D[1], z1), f(C[0], C[1], z1), f(C[0], C[1], z0), f(D[0], D[1], z0));
 }
+
+// ------------------------------------------------------------------ pieces of roof
+
+/** Height of a slope (0 at the wall line, 1 at the ridge) at u, sinking by `sag`; flatter beyond the wall (u < 0). */
+export function prof(u: number, sag: number): number {
+  return u >= 0 ? (1 - sag) * u + sag * u * u : (1 - sag) * 0.8 * u;
+}
+
+/**
+ * The thick, rounded edge of a bark or shingle covering, hanging `t` below a line of points.
+ * `out` is the way the edge faces; `outEnd` turns it outward at the ends so two edges meet.
+ */
+export function softEdge(T: Tris, line: V[], out: V2, t: number, ends: [V2 | null, V2 | null] = [null, null]) {
+  const S: V2[] = [[0, 0], [0.12, 0.16], [0.13, 0.4], [0.03, 0.88], [-0.06, 1]];
+  const n = line.length;
+  const at = (i: number, k: number): V => {
+    const e = i === 0 ? ends[0] : i === n - 1 ? ends[1] : null;
+    const dx = out[0] + (e ? e[0] : 0), dz = out[1] + (e ? e[1] : 0);
+    return [line[i][0] + dx * S[k][0] * t, line[i][1] - S[k][1] * t, line[i][2] + dz * S[k][0] * t];
+  };
+  for (let i = 0; i + 1 < n; i++) for (let k = 0; k + 1 < S.length; k++) T.quad(at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1));
+}
+
+/** A bargeboard under a verge: `line` (eave to ridge) on the outer face, `inset` in from the verge, hanging from `drop` below it. */
+export function bargeBoard(T: Tris, line: V[], side: number, inset: number, drop: number, hgt: number) {
+  const th = 0.08;
+  const p = (v: V, i: number, dx: number, dy: number): V => [v[0] - side * (inset + dx), v[1] - drop - dy, v[2]];
+  const n = line.length;
+  // the board widens a little on its way down, as a hafu does, and is cut back at the foot
+  const H = (i: number) => hgt * (i === 0 ? 0.45 : 1.15 - 0.3 * (i / (n - 1)));
+  for (let i = 0; i + 1 < n; i++) {
+    const a = line[i], b = line[i + 1];
+    T.quad(p(a, i, 0, 0), p(b, i, 0, 0), p(b, i, 0, H(i + 1)), p(a, i, 0, H(i)));
+    T.quad(p(a, i, 0, H(i)), p(b, i, 0, H(i + 1)), p(b, i, th, H(i + 1)), p(a, i, th, H(i)));
+    T.quad(p(a, i, th, 0), p(b, i, th, 0), p(b, i, th, H(i + 1)), p(a, i, th, H(i)));
+  }
+  T.quad(p(line[0], 0, 0, 0), p(line[0], 0, th, 0), p(line[0], 0, th, H(0)), p(line[0], 0, 0, H(0)));
+}
+
+/** The carved pendant (gegyo) that hangs under the peak of a gable, in units of its half-width. */
+export const GEGYO: V2[] = [[-0.55, 0], [0.55, 0], [0.62, -0.35], [1, -0.6], [0.8, -1.05], [0.42, -1.05], [0.3, -1.45], [0, -1.8], [-0.3, -1.45], [-0.42, -1.05], [-0.8, -1.05], [-1, -0.6], [-0.62, -0.35]];
+/** The end tile of a ridge (onigawara), seen from the end, in ridge heights. */
+export const ONI: V2[] = [[-0.72, -0.15], [0.72, -0.15], [0.62, 0.45], [0.72, 0.8], [0.4, 0.95], [0.3, 1.3], [0, 1.45], [-0.3, 1.3], [-0.4, 0.95], [-0.72, 0.8], [-0.62, 0.45]];
+
+/** An onigawara standing at p, facing the way (dx, dz). */
+export function oniPlaque(T: Tris, p: V, dx: number, dz: number, k: number) {
+  const l = Math.hypot(dx, dz) || 1;
+  const f = frame(p, Math.atan2(dx / l, dz / l));
+  tprism(T, (u, v, ww) => f(u, v, ww), ONI.map(([u, v]) => [u * k * 0.8, v * k] as V2), -0.06, 0.07);
+}
+
+/** The current matrix of a builder (for decks, which are stored in the building's own frame). */
+export function topMatrix(b: Builder): THREE.Matrix4 {
+  return (b as unknown as { top(): THREE.Matrix4 }).top();
+}
+
+/** The options every piece passes on to `Builder.add`. */
+export const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow });

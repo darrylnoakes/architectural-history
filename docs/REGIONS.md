@@ -55,23 +55,30 @@ The England process, which worked and should be repeated:
 ## Kit work other traditions will need
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
-roofs and details" in `docs/BUILDING_GUIDE.md`):
+roofs and details" and "Japanese roofs and details" in `docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
-  `b.eaveSkirt` (pent eaves round a core: pagoda storeys, lower eaves, verandas). Japan should
-  manage with the same options (straighter eaves, deeper overhangs); a hipped roof with a
-  separate gable roof above (irimoya proportions) may want its own `gableAt` and `verge` settings.
+  `b.eaveSkirt` (pent eaves round a core: pagoda storeys, lower eaves, verandas). Done for Japan with
+  options on the same two methods: boarded eaves with rafters, bark edges, tile ribs, bargeboards,
+  end tiles and castle fish, the long front slope of a shrine.
+- **Thatch.** Done: `b.thatchRoof` (hipped, gabled, with smoke gables, pit houses, thatch cased in
+  sheet metal). It should also serve thatch elsewhere in Asia.
 - **Bracket sets.** Done: `b.bracketBand`, sets on column lines or evenly spaced, 1 to 3 tiers.
 - **Pointed and bulbous domes, minarets.** Still open. `lathe` covers the forms; a ribbed or tiled
   surface may need help.
 - **Screens and lattices.** Partly done: `b.lattice` (grid, diamond, upright bars, cracked ice;
   paper, shell, dark or open backing) covers Chinese lattice and shoji. Jali and mashrabiya need
-  star and turned-baluster patterns it does not have.
+  star and turned-baluster patterns it does not have. Presets for shoji, shop-front bars and plastered
+  slot windows were added for Japan.
 - **Terraced platforms and stepped pyramids.** Platforms done: `b.terrace` (plain or moulded
   Sumeru base, flights of steps, balustrade). Stepped pyramids are still boxes.
 - Also added for China: `b.moonGate`, `b.stepGable` (fire gables), `b.coping`, `b.pillars` and
   `bays()`, and a Chinese palette.
+- Also added for Japan: `b.karahafu` and `b.chidori` (gables on porches and roofs), `b.torii`,
+  `b.stoneBase` (battered castle and moat walls), `b.plasterWall` and `b.namako`, `b.veranda` and
+  `b.raisedFloor`, `b.noren`, the props `stoneLantern`, `pine`, `utilityPole`, `vendingMachine` and
+  `keiTruck`, and a Japanese palette. Battered stonework and raised floors have uses in other regions.
 
 These are platform fixes, to be made as the first region that needs them is written.
 

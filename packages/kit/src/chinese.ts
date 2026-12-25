@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Builder, facingAngle, type Facing, type Opts } from './builder';
-import { P } from './palette';
-import { IDENT, Tris, frame, tbar, tbox, tflat, tprism, tstrip, type Frame, type V, type V2 } from './tris';
+import { P, tint } from './palette';
+import { IDENT, Tris, bargeBoard, frame, oniPlaque, GEGYO, prof, q, softEdge, tbar, tbox, tflat, topMatrix, tprism, tstrip, type Frame, type V, type V2 } from './tris';
 import { mulberry32 } from './rng';
 
 /**
@@ -20,11 +20,6 @@ import { mulberry32 } from './rng';
  */
 
 // ------------------------------------------------------------------ the curved slope
-
-/** Height of a slope (0 at the wall line, 1 at the ridge) at u, sinking by `sag`; flatter beyond the wall (u < 0). */
-function prof(u: number, sag: number): number {
-  return u >= 0 ? (1 - sag) * u + sag * u * u : (1 - sag) * 0.8 * u;
-}
 
 /**
  * How much of the corner rise a point gets, from its distance `dc` (metres, along its row) from the
@@ -54,6 +49,20 @@ interface SlopeCtx {
   reach: number;
   flare: number;
   u0: number;
+  /** Below the wall line, let the slope ease off towards the eave (the long front slope of a nagare roof). */
+  ease?: boolean;
+  /** Fall of the eave from the wall line to its edge, in metres, in place of carrying the slope on. */
+  drop?: number;
+}
+
+/** How a nagare roof's long front slope starts at the wall line and how much it flattens on the way out. */
+const EASE = [0.78, 0.36];
+
+/** Height of a slope's top surface at u, before any corner lift. */
+function slopeY(X: SlopeCtx, u: number): number {
+  if (X.ease && u < 0) return X.h * (1 - X.sag) * EASE[0] * (u - (EASE[1] / X.u0) * u * u) + X.t;
+  if (X.drop !== undefined && u < 0) return (-X.drop * u) / X.u0 + X.t;
+  return X.h * prof(u, X.sag) + X.t;
 }
 
 /** One row of a slope: its height parameter u, the middle of the row in plan, and how far it runs each way. */
@@ -85,7 +94,7 @@ function slope(T: Tris, X: SlopeCtx, n: V2, tv: V2, tan: number, rows: Row[], co
       const oz = n[1] + tv[1] * s * tan;
       line.push([
         r.c[0] + tv[0] * along + k * ox + n[0] * ext,
-        X.h * prof(r.u, X.sag) + X.t + X.up * e,
+        slopeY(X, r.u) + X.up * e,
         r.c[1] + tv[1] * along + k * oz + n[1] * ext,
       ]);
     }
@@ -118,7 +127,9 @@ function horned(pts: V[], horn: number): V[] {
 }
 
 /** Ridge-end ornaments, as outlines in ridge heights: x outward from the ridge end, y up from the ridge foot. */
-const RIDGE_ENDS: Record<'curl' | 'owl' | 'dragon', V2[]> = {
+const RIDGE_ENDS: Record<'curl' | 'owl' | 'dragon' | 'shachi', V2[]> = {
+  // shachi (Japanese castle keeps): a fish standing on its head, its body arched and its forked tail in the air
+  shachi: [[-0.95, 0.9], [-0.9, 0.35], [-0.6, 0], [0.4, 0], [0.62, 0.7], [0.6, 1.4], [0.4, 2.1], [0.62, 2.7], [0.98, 3.05], [0.6, 3.2], [0.22, 2.95], [0.1, 3.5], [-0.2, 3.75], [-0.18, 3.2], [-0.05, 2.6], [-0.1, 2.0], [0, 1.5], [-0.35, 1.35], [-0.25, 1.05]],
   // Jiangnan: the ridge's end sweeps up into a horn
   curl: [[-1.1, 0], [0.3, 0], [0.75, 0.45], [1.1, 1.35], [1.15, 2.3], [0.85, 2.15], [0.55, 1.35], [0.15, 1.0], [-1.1, 1.0]],
   // chiwei, "owl's tail" (Tang to Song): a tall fin whose tip curls back over the ridge
@@ -127,8 +138,76 @@ const RIDGE_ENDS: Record<'curl' | 'owl' | 'dragon', V2[]> = {
   dragon: [[-1.0, 0], [0.5, 0], [0.5, 2.4], [0.9, 2.85], [0.6, 3.3], [0.15, 3.0], [-0.35, 3.1], [-0.8, 2.6], [-0.55, 2.1], [-1.0, 1.75], [-0.6, 1.35], [-1.0, 1.0]],
 };
 
+// ------------------------------------------------------------------ Japanese options of the roofs
+
+/** One face of a roof, for what is laid on it or hung under it: where its rows lie and how far they run. */
+interface Face {
+  n: V2;
+  tv: V2;
+  tan: number;
+  /** Distance of the row at u from the centre, along n. */
+  dist: (u: number) => number;
+  /** How far the row at u runs to the left (-1) or right (1). */
+  half: (u: number, side: number) => number;
+  /** For a point beyond the wall's end at `along`, the u at which the row's end reaches it (its hip). */
+  hipU: (along: number) => number;
+  lift: [boolean, boolean];
+}
+
+/** A point on a face, at `along` metres from its middle: the same formula as `slope`, so it lies on it. */
+function facePoint(X: SlopeCtx, F: Face, along: number, u: number, dy: number): V {
+  const half = Math.max(1e-6, F.half(u, Math.sign(along)));
+  const s = Math.max(-1, Math.min(1, along / half));
+  const e = (s < 0 ? F.lift[0] : F.lift[1]) ? cornerE((1 - Math.abs(s)) * half, X.sweep) * band(u, X.u0, X.reach) : 0;
+  const k = X.flare * e;
+  const c = F.dist(u);
+  return [F.n[0] * c + F.tv[0] * along + k * (F.n[0] + F.tv[0] * s * F.tan), slopeY(X, u) + X.up * e + dy, F.n[1] * c + F.tv[1] * along + k * (F.n[1] + F.tv[1] * s * F.tan)];
+}
+
+/** Places for rafters or tile ribs along a face: evenly spaced, a half-space in from each end. */
+function rowOf(len: number, spacing: number): number[] {
+  const n = Math.max(1, Math.round(len / spacing));
+  return Array.from({ length: n }, (_, i) => ((i + 0.5) / n - 0.5) * len);
+}
+
+/** Rafters under an eave, parallel to one another (the Japanese way), each stopping at the hip near a corner. */
+function rafterRow(T: Tris, X: SlopeCtx, F: Face, len: number, spacing: number, fh: number, uIn: number, uOut: number, parts: number) {
+  const w = 0.045, hgt = 0.11;
+  for (const p of rowOf(len, spacing)) {
+    const u1 = Math.min(uIn, F.hipU(Math.abs(p)));
+    if (u1 - uOut < 0.02) continue;
+    const pts: V[] = [];
+    for (let i = 0; i <= parts; i++) pts.push(facePoint(X, F, p, u1 + ((uOut - u1) * i) / parts, -fh));
+    const o = (v: V, side: number, drop: number): V => [v[0] + F.tv[0] * side * w, v[1] - drop, v[2] + F.tv[1] * side * w];
+    for (let i = 0; i < parts; i++) {
+      const a = pts[i], b = pts[i + 1];
+      T.quad(o(a, -1, hgt), o(a, 1, hgt), o(b, 1, hgt), o(b, -1, hgt));
+      for (const s of [1, -1]) T.quad(o(a, s, 0), o(b, s, 0), o(b, s, hgt), o(a, s, hgt));
+    }
+    const b = pts[parts];
+    T.quad(o(b, -1, 0), o(b, 1, 0), o(b, 1, hgt), o(b, -1, hgt));
+  }
+}
+
+/** Raised ribs running down a slope: the rows of round cover tiles of a temple or castle roof. */
+function ribRow(T: Tris, X: SlopeCtx, F: Face, len: number, spacing: number, us: number[], uTop: (along: number) => number) {
+  const w = 0.075, hgt = 0.075;
+  for (const p of rowOf(len, spacing)) {
+    const top = uTop(Math.abs(p));
+    const rows = us.filter((u) => u < top - 0.02);
+    if (!rows.length || top - rows[0] < 0.03) continue;
+    rows.push(top);
+    const pts = rows.map((u) => facePoint(X, F, p, u, 0));
+    const o = (v: V, side: number, up: number): V => [v[0] + F.tv[0] * side * w, v[1] + up, v[2] + F.tv[1] * side * w];
+    for (let i = 0; i + 1 < pts.length; i++) {
+      for (const s of [1, -1]) T.quad(o(pts[i], s, 0), o(pts[i + 1], s, 0), o(pts[i + 1], 0, hgt), o(pts[i], 0, hgt));
+    }
+    T.tri(o(pts[0], -1, 0), o(pts[0], 1, 0), o(pts[0], 0, hgt));
+  }
+}
+
 export type RoofForm = 'hip' | 'xieshan' | 'xuanshan' | 'yingshan' | 'pyramid';
-export type RidgeEnd = 'none' | 'curl' | 'owl' | 'dragon';
+export type RidgeEnd = 'none' | 'curl' | 'owl' | 'dragon' | 'oni' | 'shachi';
 
 /** Options shared by the curved roof and the eave skirt (see the file comment). */
 export interface CurveOpts {
@@ -152,6 +231,24 @@ export interface CurveOpts {
   hips?: boolean;
   /** Height of the horn the hip ridges end in at each upswept corner (default 0.4 × upturn). */
   horn?: number;
+  // --- for Japanese roofs (see docs/BUILDING_GUIDE.md, "Japanese roofs and details")
+  /** Bulge the slope slightly outward instead of sagging (mukuri): 0.05 to 0.2, in place of `sag`. */
+  mukuri?: number;
+  /**
+   * A thick covering of bark or shingle with a rounded edge this deep (0.15 to 0.4 m) in place of
+   * the thin tile edge. Sets `thick` too unless that is given.
+   */
+  edge?: number;
+  /** Colour of that edge (default the roof colour, a little lighter: the cut ends of the bark). */
+  edgeColor?: number;
+  /** Colour of a boarded underside to the eaves, in timber or plaster (none: the tiles' underside shows). */
+  soffit?: number;
+  /** Rafters under the eaves this far apart (0.4 to 0.9 m); about 8 triangles each. Needs `soffit`, whose colour they take. */
+  rafters?: number;
+  /** Raised ribs down the slopes this far apart (0.5 to 0.9 m): the round cover tiles of a temple or castle roof. About 16 triangles each. */
+  ribs?: number;
+  /** Colour of the ribs (default the roof colour, a little lighter). */
+  ribColor?: number;
 }
 
 export interface CurvedRoofOpts extends Opts, CurveOpts {
@@ -173,7 +270,7 @@ export interface CurvedRoofOpts extends Opts, CurveOpts {
   /** Main ridge height and width (defaults 0.42 and 0.3). */
   ridgeH?: number;
   ridgeW?: number;
-  /** Ornaments at the ends of the main ridge (default 'curl'). */
+  /** Ornaments at the ends of the main ridge (default 'curl'). Japan: 'oni' (end tiles, on the hips too) or 'shachi' (the fish of a castle keep). */
   ridgeEnds?: RidgeEnd;
   /** Colour of the gable triangles of 'xieshan' and 'xuanshan', and the gable walls of 'yingshan' (default the roof colour). */
   wall?: number;
@@ -183,6 +280,26 @@ export interface CurvedRoofOpts extends Opts, CurveOpts {
   sides?: number;
   /** 'pyramid': height of the finial (default 0.15 × w, at least 0.5; 0 for none). */
   finial?: number;
+  // --- for Japanese roofs
+  /** Colour of bargeboards (hafu) under the verges of a gable ('xieshan', 'xuanshan'); none if not given. */
+  barge?: number;
+  /** Height of the bargeboards (default 0.3). */
+  bargeH?: number;
+  /** A carved pendant (gegyo) at the peak of the bargeboards (default true with `barge`). */
+  gegyo?: boolean;
+  /** Colour of a lattice of square timbers over the gable triangle (kitsune-goshi), 'xieshan' and 'xuanshan'. */
+  gableGrid?: number;
+  /**
+   * How far the eave edge falls below the wall line, in metres, instead of following the slope down:
+   * deep Japanese eaves lie flatter than the roof above them (default: about 0.8 of the slope's foot).
+   */
+  drop?: number;
+  /** 'xuanshan': carry the front (+Z) slope this much further out than `overhang`, easing off as it goes (the nagare shrine roof). */
+  front?: number;
+  /** Section of the main ridge: 'plain' (a box, the default) or 'noshi' (stacked flat tiles under a round cap). */
+  ridgeForm?: 'plain' | 'noshi';
+  /** Colour of the ridge-end ornaments (default the ridge colour): gold for the fish of a great keep. */
+  ridgeEndColor?: number;
 }
 
 export interface SkirtOpts extends Opts, CurveOpts {
@@ -242,6 +359,20 @@ export interface LatticeOpts extends Opts {
   lower?: number;
   /** Seed of the 'ice' pattern (default 1): leaves with the same seed match. */
   seed?: number;
+  /**
+   * Settings for the Japanese kinds, which anything given explicitly overrides: 'shoji' (a wide grid
+   * of thin bars on white paper), 'koshi' (the fine upright lattice of a town-house front, dark
+   * behind: give `backing: null` to see through it, `P.shojiPaper` for paper) and 'mushiko' (the thick
+   * plastered bars of a low upper storey's slot window, in the wall's colour).
+   */
+  preset?: 'shoji' | 'koshi' | 'mushiko';
+}
+
+/** The settings behind each `LatticeOpts.preset`, for a window or leaf w × h. */
+function latticePreset(name: 'shoji' | 'koshi' | 'mushiko', w: number, h: number): LatticeOpts {
+  if (name === 'shoji') return { pattern: 'grid', backing: P.shojiPaper, border: 0.05, bar: 0.018, cells: [Math.max(2, Math.round(w / 0.3)), Math.max(2, Math.round(h / 0.26))] };
+  if (name === 'koshi') return { pattern: 'bars', backing: P.windowDark, border: 0.06, bar: 0.04, cells: [Math.max(3, Math.round(w / 0.095)), 1] };
+  return { pattern: 'bars', backing: P.windowDark, border: 0.07, bar: 0.085, cells: [Math.max(2, Math.round(w / 0.2)), 1] };
 }
 
 export interface MoonGateOpts extends Opts {
@@ -398,6 +529,33 @@ export function bays(widths: number[]): number[] {
   return out;
 }
 
+/**
+ * How high the top of a `curvedRoof` stands above the roof's `at`, at a distance `z` from the ridge
+ * line, for a roof with half-span `d / 2` and rise h (give it the same options as the roof): for
+ * setting a dormer gable, a smoke vent or a chimney on a slope, or a post or a beam under an eave (take
+ * off the covering's depth: `edge`, or about 0.22 for tile). Beyond `d / 2` it follows the eave; on
+ * a roof with `front`, a positive z is the front. Ignores corner lift.
+ */
+export function curvedRoofHeight(d: number, h: number, z: number, o?: CurvedRoofOpts): number {
+  const c = d / 2;
+  const front = z > 0 ? (o?.front ?? 0) : 0;
+  return slopeY(
+    {
+      h,
+      t: o?.thick ?? o?.edge ?? 0.18,
+      sag: o?.mukuri ? -Math.min(0.4, o.mukuri) : Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
+      up: 0,
+      sweep: 1,
+      reach: 0,
+      flare: 0,
+      u0: -((o?.overhang ?? 1) + front) / c,
+      ease: front > 0,
+      drop: o?.drop,
+    },
+    1 - Math.abs(z) / c,
+  );
+}
+
 /** The height of a bracket band built with these options (see `Builder.bracketBand`). */
 export function bracketBandHeight(o?: BracketOpts): number {
   if (o?.height) return o.height;
@@ -406,13 +564,8 @@ export function bracketBandHeight(o?: BracketOpts): number {
   return s * ((o?.plate ?? true ? 0.28 : 0) + 0.45 + (k - 1) * 0.5 + 0.42 + (o?.beam ?? true ? 0.4 : 0));
 }
 
-const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow });
 const SIDE_ORDER = ['+z', '+x', '-z', '-x'] as const;
 
-/** The current matrix of a builder (for decks, which are stored in the building's own frame). */
-function topMatrix(b: Builder): THREE.Matrix4 {
-  return (b as unknown as { top(): THREE.Matrix4 }).top();
-}
 
 // ------------------------------------------------------------------ curvedRoof
 
@@ -425,7 +578,8 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
   const c = S / 2;
   const ov = o?.overhang ?? 1.0;
   const up = o?.upturn ?? 0;
-  const t = o?.thick ?? 0.18;
+  const edge = o?.edge;
+  const t = o?.thick ?? edge ?? 0.18;
   const segs = Math.max(2, Math.round(o?.segs ?? 4));
   const rH = o?.ridgeH ?? 0.42;
   const rW = o?.ridgeW ?? 0.3;
@@ -437,20 +591,81 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
   const X: SlopeCtx = {
     h,
     t,
-    sag: Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
+    sag: o?.mukuri ? -Math.min(0.4, o.mukuri) : Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
     up,
     sweep: Math.min(1, Math.max(0.05, o?.sweep ?? 0.6)) * (form === 'pyramid' && sides > 4 ? (w / 2 + ov) * Math.tan(Math.PI / sides) : Math.min(a, c) + ov),
     reach: o?.reach ?? 0.15,
     flare: o?.flare ?? up * 0.5,
     u0: 0,
+    drop: o?.drop,
   };
-  const fh = t * 0.9 + 0.06; // depth of the eave board
+  const fh = edge ?? t * 0.9 + 0.06; // depth of the eave board
   /** Points of a hip line for its ridge: every row at and below the wall line, every other one above. */
   const hipDrop = 0.06 + (X.sag * h) / (segs * segs); // the ridge skips rows, so bed it deeper into the sagging slope
   const thin = (pts: V[], us: number[]) => pts.filter((_, i) => us[i] <= 1e-6 || i === pts.length - 1 || (i - us.findIndex((u) => u > 1e-6)) % 2 === 1);
   const roof = new Tris();
   const ridges = new Tris();
   const gables = new Tris();
+  // Japanese options: soft edges, boarded eaves with rafters, tile ribs, bargeboards, gable lattice
+  const edges = new Tris();
+  const soffits = new Tris();
+  const ribs = new Tris();
+  const barges = new Tris();
+  const ends2 = new Tris();
+  const landed = edge !== undefined || o?.soffit !== undefined || o?.barge !== undefined;
+  const oni = o?.ridgeEnds === 'oni' || o?.ridgeEnds === 'shachi';
+  const onEave = (line: V[], n: V2, tv: V2) => {
+    if (edge === undefined) fascia(roof, line, fh);
+    else softEdge(edges, line, n, edge, [[-tv[0], -tv[1]], tv]);
+  };
+  /** The board under the eave rows (u <= 0) of a slope's grid. */
+  const under = (g: V[][], rows: number) => {
+    if (o?.soffit === undefined) return;
+    for (let i = 0; i < rows; i++) for (let j = 0; j + 1 < g[i].length; j++) {
+      const f = (v: V): V => [v[0], v[1] - fh, v[2]];
+      soffits.quad(f(g[i][j]), f(g[i][j + 1]), f(g[i + 1][j + 1]), f(g[i + 1][j]));
+    }
+  };
+  /** Everything at a gable's verge: its edge, the boarded strip under it, the bargeboard and its pendant. `line` runs eave to ridge. */
+  const verges = (line: V[], side: number, xWall: number, n: V2, fromEave: boolean) => {
+    if (edge !== undefined) softEdge(edges, line, [side, 0], edge, [fromEave ? n : null, null]);
+    if (o?.soffit !== undefined) {
+      for (let i = 0; i + 1 < line.length; i++) {
+        const a = line[i], b = line[i + 1];
+        soffits.quad([a[0], a[1] - fh, a[2]], [b[0], b[1] - fh, b[2]], [side * xWall, b[1] - fh, b[2]], [side * xWall, a[1] - fh, a[2]]);
+      }
+    }
+    if (o?.barge !== undefined) {
+      const bh = o.bargeH ?? 0.3;
+      const inset = edge !== undefined ? 0.1 : 0.04;
+      bargeBoard(barges, line, side, inset, fh - 0.02, bh);
+      const top = line[line.length - 1];
+      if ((o.gegyo ?? true) && n[1] > 0) {
+        const k = bh * 0.8;
+        tprism(barges, (u, v, ww) => [side * ww, v, u], GEGYO.map(([u, v]) => [u * k, top[1] - fh - bh * 0.45 + v * k] as V2), Math.abs(top[0]) - inset - 0.03, Math.abs(top[0]) - inset + 0.07);
+      }
+    }
+  };
+  /** The lattice over a gable triangle: `wallX` its plane, zg its half-width at height u0. */
+  const grid = (side: number, wallX: number, ub: number) => {
+    if (o?.gableGrid === undefined) return;
+    const zg = c * (1 - ub);
+    const yb = h * prof(ub, X.sag);
+    const yAt = (z: number) => h * prof(1 - Math.abs(z) / c, X.sag);
+    const f: Frame = (x, y, z) => [side * (wallX + z), y, x];
+    const nV = Math.max(2, Math.round((zg * 2) / 0.32));
+    for (let i = 1; i < nV; i++) {
+      const z = -zg + (i * 2 * zg) / nV;
+      tbar(barges, f, z, yb, z, yAt(z), 0.06, 0, 0.05);
+    }
+    const nH = Math.max(1, Math.floor((h - yb) / 0.36));
+    for (let j = 1; j <= nH; j++) {
+      const y = yb + (j * (h - yb)) / (nH + 1);
+      let z = zg;
+      while (z > 0 && yAt(z) < y) z -= 0.02;
+      tbar(barges, f, -z, y, z, y, 0.05, 0, 0.04);
+    }
+  };
   const rowsU = (u0: number, top = 1) => {
     const us = u0 < 0 ? [u0, u0 * 0.5] : [];
     for (let i = 0; i <= segs; i++) us.push((i / segs) * top);
@@ -479,7 +694,9 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
           return { u, c: [n[0] * rho, n[1] * rho] as V2, hl: rho * tan, hr: rho * tan };
         });
         const g = slope(roof, X, n, tv, tan, rows, cols, [true, true]);
-        fascia(roof, g[0], fh);
+        if (edge === undefined) fascia(roof, g[0], fh);
+        else softEdge(edges, g[0], n, edge, [[-tv[0] * tan, -tv[1] * tan], [tv[0] * tan, tv[1] * tan]]);
+        under(g, 2);
         if (hips) tstrip(ridges, horned(thin(g.map((r) => r[cols]), us).reverse(), horn), rW * 0.7, rH * 0.55, hipDrop);
       }
       finial = o?.finial ?? Math.max(0.5, w * 0.15);
@@ -499,23 +716,33 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
       if (gableForm) {
         // two slopes running the full length; the ends do not rise unless asked
         const xe = a + verge;
-        const us = rowsU(X.u0);
         for (const side of [1, -1]) {
+          const long = side === 1 && (o?.front ?? 0) > 0;
+          X.u0 = long ? -(ov + (o?.front ?? 0)) / c : -ov / c;
+          X.ease = long;
+          const us = long ? [X.u0, X.u0 * 0.75, X.u0 * 0.5, X.u0 * 0.25, ...rowsU(0)] : rowsU(X.u0);
           const n: V2 = [0, side];
           const tv: V2 = [side, 0];
           const rows = us.map((u) => ({ u, c: [0, side * c * (1 - u)] as V2, hl: xe, hr: xe }));
           const g = slope(roof, X, n, tv, 1, rows, colsLong, [true, true]);
-          fascia(roof, g[0], fh);
+          onEave(g[0], n, tv);
+          const F: Face = { n, tv, tan: 1, dist: (u) => c * (1 - u), half: () => xe, hipU: () => 1, lift: [true, true] };
+          under(g, long ? 4 : 2);
+          if (o?.soffit !== undefined && o.rafters) rafterRow(soffits, X, F, xe * 2 - 0.3, o.rafters, fh, 0, X.u0 * 0.94, long ? 4 : up > 0 ? 2 : 1);
+          if (o?.ribs) ribRow(ribs, X, F, xe * 2 - rW, o.ribs, us, () => 0.97);
+          for (const j of form === 'yingshan' ? [] : [0, colsLong]) verges(g.map((row) => row[j]), Math.sign(g[0][j][0]), a - 0.06, n, true);
           for (const j of form === 'yingshan' ? [] : [0, colsLong]) {
             // the verge board, and (xuanshan) a tiled ridge down the verge
             const line = g.map((row) => row[j]);
-            for (let i = 0; i + 1 < line.length; i++) {
+            for (let i = 0; i + 1 < line.length && edge === undefined; i++) {
               const p0 = line[i], p1 = line[i + 1];
               roof.quad(p0, p1, [p1[0], p1[1] - fh, p1[2]], [p0[0], p0[1] - fh, p0[2]]);
             }
             if (hips) {
               const inset = Math.sign(line[0][0]) * rW * 0.4;
-              tstrip(ridges, line.slice(1).map((p) => [p[0] - inset, p[1], p[2]] as V).reverse(), rW * 0.7, rH * 0.5, 0.06);
+              const down = line.slice(1).map((p) => [p[0] - inset, p[1], p[2]] as V).reverse();
+              tstrip(ridges, down, rW * 0.7, rH * 0.5, 0.06);
+              if (oni) oniPlaque(ends2, down[down.length - 1], 0, side, rH * 0.6);
             }
           }
         }
@@ -531,7 +758,10 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
         const xo = form === 'yingshan' ? a : a - 0.06;
         for (const side of [1, -1]) {
           if (form === 'yingshan') tprism(gables, (u, v, ww) => [side * ww, v, u], prof2, xo - gt, xo);
-          else tflat(gables, (u, v, ww) => [side * ww, v, u], prof2, xo);
+          else {
+            tflat(gables, (u, v, ww) => [side * ww, v, u], prof2, xo);
+            grid(side, xo, 0);
+          }
         }
       } else {
         const us = rowsU(X.u0, 1).filter((u) => u < ug - 1e-6);
@@ -542,13 +772,31 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
           const tv: V2 = [side, 0];
           const lower = us.map((u) => ({ u, c: [0, side * c * (1 - u)] as V2, hl: a - u * e, hr: a - u * e }));
           const g = slope(roof, X, n, tv, 1, lower, colsLong, [true, true]);
-          fascia(roof, g[0], fh);
+          onEave(g[0], n, tv);
+          const F: Face = { n, tv, tan: 1, dist: (u) => c * (1 - u), half: (u) => (form === 'xieshan' && u > ug ? xg + verge : a - u * e), hipU: (p) => (a - p) / e, lift: [true, true] };
+          under(g, 2);
+          if (o?.soffit !== undefined && o.rafters) rafterRow(soffits, X, F, (a - X.u0 * e) * 2, o.rafters, fh, 0, X.u0 * 0.94, up > 0 ? 2 : 1);
+          if (o?.ribs) ribRow(ribs, X, F, (a - X.u0 * e) * 2, o.ribs, rowsU(X.u0), (p) => (form === 'xieshan' && p <= xg + verge - rW * 1.4 ? 0.97 : Math.min(0.97, (a - p) / e)));
           if (form === 'xieshan') {
             const upper = [ug, ...rowsU(0).filter((u) => u > ug + 1e-6)].map((u) => ({ u, c: [0, side * c * (1 - u)] as V2, hl: xg + verge, hr: xg + verge }));
             const gu = slope(roof, X, n, tv, 1, upper, 4, [false, false]);
+            // Japanese verges come right down to the hips: fill the corner between the upper slope and the hip
+            const uh = landed ? Math.max(0, ug - verge / e) : ug;
+            const FU: Face = { n, tv, tan: 1, dist: (u) => c * (1 - u), half: () => xg + verge, hipU: () => 1, lift: [false, false] };
+            if (landed) {
+              const at = (p: number, u: number, dy = 0) => facePoint(X, FU, p, u, dy);
+              for (const k of [1, -1]) {
+                roof.tri(at(k * (a - ug * e), ug), at(k * (xg + verge), ug), at(k * (xg + verge), uh));
+                roof.tri(at(k * (xg - 0.3), ug, -0.02), at(k * (xg + verge - 0.03), ug, -0.02), at(k * (xg + verge - 0.03), Math.max(0, uh - 0.05), -0.02));
+              }
+              // a strip behind the joint of the two parts, whose columns do not match
+              roof.quad(at(-xg, ug - 0.05, -0.02), at(xg, ug - 0.05, -0.02), at(xg, ug + 0.05, -0.02), at(-xg, ug + 0.05, -0.02));
+            }
             for (const j of [0, 4]) {
               const line = gu.map((row) => row[j]);
-              for (let i = 0; i + 1 < line.length; i++) {
+              if (landed) line.unshift(facePoint(X, FU, (j === 0 ? -1 : 1) * (xg + verge), uh, 0));
+              verges(line, Math.sign(line[0][0]), xg, n, false);
+              for (let i = 0; i + 1 < line.length && edge === undefined; i++) {
                 const p0 = line[i], p1 = line[i + 1];
                 roof.quad(p0, p1, [p1[0], p1[1] - fh, p1[2]], [p0[0], p0[1] - fh, p0[2]]);
               }
@@ -565,16 +813,30 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
           const tv: V2 = [0, -side];
           const rows = us.map((u) => ({ u, c: [side * (a - u * e), 0] as V2, hl: c * (1 - u), hr: c * (1 - u) }));
           const g = slope(roof, X, n, tv, 1, rows, colsEnd, [true, true]);
-          fascia(roof, g[0], fh);
+          onEave(g[0], n, tv);
+          const F: Face = { n, tv, tan: 1, dist: (u) => a - u * e, half: (u) => c * (1 - u), hipU: (p) => 1 - p / c, lift: [true, true] };
+          under(g, 2);
+          if (o?.soffit !== undefined && o.rafters) rafterRow(soffits, X, F, (c + ov) * 2, o.rafters, fh, 0, X.u0 * 0.94, up > 0 ? 2 : 1);
+          if (o?.ribs) ribRow(ribs, X, F, (c + ov) * 2, o.ribs, us, (p) => Math.min(ug, 1 - p / c));
           if (hips) {
             for (const j of [0, colsEnd]) {
               const line = thin(g.map((row) => row[j]), us).reverse();
-              if (form === 'xieshan') {
+              if (form === 'xieshan' && landed) {
+                // start the hip ridge at the foot of the verge ridge, which stands on the hip
+                const uh = Math.max(0, ug - (verge - rW * 0.45) / e);
+                const k = Math.sign(line[line.length - 1][2]) || 1;
+                while (line.length > 2 && Math.abs(line[0][0]) < xg + verge - rW * 0.45) line.shift();
+                line.unshift([side * (a - uh * e), slopeY(X, uh), k * c * (1 - uh)]);
+              } else if (form === 'xieshan') {
                 // carry the hip ridge out to the foot of the verge ridge, under the overhanging gable
                 const p = line[0];
                 line.unshift([side * (xg + verge - rW * 0.45), p[1], p[2]]);
               }
               tstrip(ridges, horned(line, horn), rW * 0.7, rH * 0.55, hipDrop);
+              if (oni) {
+                const p = line[line.length - 1], r2 = line[line.length - 2];
+                oniPlaque(ends2, p, p[0] - r2[0], p[2] - r2[2], rH * 0.62);
+              }
             }
           }
           if (form === 'xieshan') {
@@ -586,6 +848,7 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
             for (const u of ups) pts.push([c * (1 - u), h * prof(u, X.sag)]);
             for (const u of ups.reverse().slice(1)) pts.push([-c * (1 - u), h * prof(u, X.sag)]);
             tflat(gables, (u, v, ww) => [side * ww, v, u], pts, xg);
+            grid(side, xg, ug);
           }
         }
         ridgeEnd = form === 'xieshan' ? xg + verge : r > 0.3 ? r : 0;
@@ -596,13 +859,22 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
     // the main ridge and its end ornaments
     if (ridgeEnd > 0) {
       const y0 = yRidge - sink;
-      tbox(ridges, IDENT, -ridgeEnd, ridgeEnd, y0, yRidge + rH * 0.75, -rW / 2, rW / 2, true, false);
+      if (o?.ridgeForm === 'noshi') {
+        // courses of flat tiles, stepping in, under a wider round cap
+        const y1 = yRidge + rH * 0.75, H = y1 - yRidge, w2 = rW / 2;
+        tprism(ridges, (u, v, ww) => [ww, v, u], [[-w2 * 1.15, y0], [w2 * 1.15, y0], [w2, yRidge + H * 0.55], [w2 * 1.25, yRidge + H * 0.6], [w2 * 0.85, y1], [0, y1 + H * 0.22], [-w2 * 0.85, y1], [-w2 * 1.25, yRidge + H * 0.6], [-w2, yRidge + H * 0.55]], -ridgeEnd, ridgeEnd);
+      } else tbox(ridges, IDENT, -ridgeEnd, ridgeEnd, y0, yRidge + rH * 0.75, -rW / 2, rW / 2, true, false);
       const ends = o?.ridgeEnds ?? 'curl';
-      if (ends !== 'none') {
+      if (ends === 'oni' || ends === 'shachi') {
+        for (const side of [1, -1]) oniPlaque(ends2, [side * (ridgeEnd + 0.02), yRidge - sink * 0.5, 0], side, 0, rH * 0.95);
+      }
+      if (ends !== 'none' && ends !== 'oni') {
         const shape = RIDGE_ENDS[ends];
         const k = rH * 0.75 + sink;
         const th = ends === 'curl' ? rW / 2 : rW * 0.6;
-        for (const side of [1, -1]) {
+        if (ends === 'shachi') {
+          for (const side of [1, -1]) tprism(ends2, (u, v, ww) => [side * (ridgeEnd - k * 0.35 + u * k * 0.8), yRidge + rH * 0.6 + v * k * 0.8, ww * (1.25 - v * 0.2)], shape, -th * 0.75, th * 0.75);
+        } else for (const side of [1, -1]) {
           tprism(ridges, (u, v, ww) => [side * (ridgeEnd + u * k), y0 + v * k, ww], shape, -th, th);
         }
       }
@@ -621,6 +893,11 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
     this.add(roof.geometry(), color, q(o));
     if (!ridges.empty) this.add(ridges.geometry(), ridgeColor, q(o));
     if (!gables.empty) this.add(gables.geometry(), wallColor, q(o));
+    if (!edges.empty) this.add(edges.geometry(), o?.edgeColor ?? tint(color, 0.06), q(o));
+    if (!soffits.empty) this.add(soffits.geometry(), o?.soffit ?? color, q(o));
+    if (!ribs.empty) this.add(ribs.geometry(), o?.ribColor ?? tint(color, 0.03), q(o));
+    if (!barges.empty) this.add(barges.geometry(), o?.barge ?? o?.gableGrid ?? color, q(o));
+    if (!ends2.empty) this.add(ends2.geometry(), o?.ridgeEndColor ?? ridgeColor, q(o));
   });
   return this;
 }
@@ -672,8 +949,8 @@ function eaveSkirt(this: Builder, w: number, d: number, depth: number, h: number
   const segs = Math.max(2, Math.round(o?.segs ?? 4));
   const X: SlopeCtx = {
     h,
-    t: o?.thick ?? 0.16,
-    sag: Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
+    t: o?.thick ?? o?.edge ?? 0.16,
+    sag: o?.mukuri ? -Math.min(0.4, o.mukuri) : Math.min(0.9, Math.max(0, o?.sag ?? 0.35)),
     up,
     sweep: 0,
     reach: o?.reach ?? 0.4,
@@ -682,11 +959,14 @@ function eaveSkirt(this: Builder, w: number, d: number, depth: number, h: number
   };
   const horn = up > 0 ? (o?.horn ?? up * 0.4) : 0;
   const hips = o?.hips ?? true;
-  const fh = X.t * 0.9 + 0.05;
+  const fh = o?.edge ?? X.t * 0.9 + 0.05;
   const us: number[] = [];
   for (let i = 0; i <= segs; i++) us.push(Math.pow(i / segs, 1.35));
   const roof = new Tris();
   const ridges = new Tris();
+  const edges = new Tris();
+  const soffits = new Tris();
+  const ribs = new Tris();
   const all = coreSides(w, d, o?.sides, o?.only);
   X.sweep = Math.min(1, Math.max(0.05, o?.sweep ?? 0.6)) * (Math.min(...all.map((s) => s.hl)) + depth);
   this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
@@ -702,11 +982,45 @@ function eaveSkirt(this: Builder, w: number, d: number, depth: number, h: number
       });
       const cols = Math.max(4, Math.min(12, Math.round((s.hl * 2 + depth) / 1.2)));
       const g = slope(roof, X, s.n, s.tv, s.tan, rows, cols, [s.mitreL, s.mitreR]);
-      fascia(roof, g[0], fh);
+      const endL: V2 = s.mitreL ? [-s.tv[0] * s.tan, -s.tv[1] * s.tan] : [-s.tv[0], -s.tv[1]];
+      const endR: V2 = s.mitreR ? [s.tv[0] * s.tan, s.tv[1] * s.tan] : s.tv;
+      if (o?.edge === undefined) fascia(roof, g[0], fh);
+      else {
+        softEdge(edges, g[0], s.n, o.edge, [endL, endR]);
+        if (!s.mitreL) softEdge(edges, g.map((r) => r[0]), endL, o.edge, [s.n, null]);
+        if (!s.mitreR) softEdge(edges, g.map((r) => r[cols]), endR, o.edge, [s.n, null]);
+      }
+      const F: Face = {
+        n: s.n,
+        tv: s.tv,
+        tan: s.tan,
+        dist: (u) => s.dist + depth * (1 - u),
+        half: (u, side) => s.hl + ((side < 0 ? s.mitreL : s.mitreR) ? depth * (1 - u) * s.tan : 0),
+        hipU: (p) => (p <= s.hl ? 1 : 1 - (p - s.hl) / (depth * s.tan)),
+        lift: [s.mitreL, s.mitreR],
+      };
+      if (o?.soffit !== undefined) {
+        const low = (v: V): V => [v[0], v[1] - fh, v[2]];
+        for (let i = 0; i + 1 < g.length; i++) for (let j = 0; j < cols; j++) soffits.quad(low(g[i][j]), low(g[i][j + 1]), low(g[i + 1][j + 1]), low(g[i + 1][j]));
+        if (!s.mitreL || !s.mitreR) {
+          // close the open end between the tiles and the boards
+          for (const j of [...(s.mitreL ? [] : [0]), ...(s.mitreR ? [] : [cols])]) {
+            for (let i = 0; i + 1 < g.length && o.edge === undefined; i++) roof.quad(g[i][j], g[i + 1][j], low(g[i + 1][j]), low(g[i][j]));
+          }
+        }
+        if (o.rafters) {
+          const over = (s.mitreL && s.mitreR ? depth * s.tan * 2 : 0);
+          rafterRow(soffits, X, F, s.hl * 2 + over - 0.2, o.rafters, fh, 1, 0.06, 2);
+        }
+      }
+      if (o?.ribs) ribRow(ribs, X, F, s.hl * 2 + (s.mitreL && s.mitreR ? depth * s.tan * 2 : 0) - 0.2, o.ribs, us, (p) => Math.min(1, F.hipU(p)));
       if (hips && s.mitreR) tstrip(ridges, horned(g.map((r) => r[cols]).reverse(), horn), 0.2, 0.16, 0.05);
     }
     this.add(roof.geometry(), color, q(o));
     if (!ridges.empty) this.add(ridges.geometry(), o?.ridgeColor ?? color, q(o));
+    if (!edges.empty) this.add(edges.geometry(), o?.edgeColor ?? tint(color, 0.06), q(o));
+    if (!soffits.empty) this.add(soffits.geometry(), o?.soffit ?? color, q(o));
+    if (!ribs.empty) this.add(ribs.geometry(), o?.ribColor ?? tint(color, 0.03), q(o));
   });
   return this;
 }
@@ -844,6 +1158,7 @@ function clipLine(qx: number, qy: number, vx: number, vy: number, box: [number, 
 }
 
 function lattice(this: Builder, w: number, h: number, color: number, o?: LatticeOpts): Builder {
+  if (o?.preset) o = { ...latticePreset(o.preset, w, h), ...o };
   const pattern = o?.pattern ?? 'grid';
   const round = o?.shape === 'circle';
   if (round) h = w;

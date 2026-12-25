@@ -166,16 +166,16 @@ export const P = {
   sugiBoard: 0x8c7865,
   /** Charred cedar boarding. */
   yakisugi: 0x393432,
-  keyaki: 0x8a5e3a,
+  keyaki: 0x84654b,
   shikkui: 0xf3f1ea,
   shikkuiAged: 0xdbd7ca,
   kuroShikkui: 0x35363b,
   tsuchikabe: 0xb9996c,
   jurakuWall: 0xc6ab7c,
   /** Iron-oxide red on town-house timber: dull, brownish. */
-  bengara: 0x8b4335,
+  bengara: 0x7d4a3c,
   /** Shrine vermilion: orange-red. */
-  shuNuri: 0xd4512e,
+  shuNuri: 0xd05636,
   ishigaki: 0x9d998e,
   ishigakiMoss: 0x868b72,
   /** The dark square tiles of a namako wall (the joints are `shikkui`). */
@@ -184,13 +184,13 @@ export const P = {
   /** Paper of shoji screens: a pane, so some are lit at night (see `Builder.lattice`). */
   shojiPaper: 0xf4eedc,
   norenIndigo: 0x2f3f61,
-  norenBrown: 0x7d4b2e,
+  norenBrown: 0x704c38,
   haniwa: 0xc98b5e,
   fukiishi: 0xa8a69c,
   // --- Japanese twentieth century and landscape
   mortarGrey: 0xb5b1a7,
   totanBlue: 0x4b7596,
-  totanRed: 0x9c463a,
+  totanRed: 0xa4594c,
   totanRust: 0x875840,
   kawaraBlue: 0x305d90,
   kawaraBrown: 0x6e4434,

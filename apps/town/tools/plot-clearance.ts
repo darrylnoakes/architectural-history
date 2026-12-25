@@ -14,8 +14,9 @@ import italy from '@ah/italy';
 import france from '@ah/france';
 import usa from '@ah/usa';
 import china from '@ah/china';
+import japan from '@ah/japan';
 
-const regions: Record<string, Region> = { england, italy, france, usa, china };
+const regions: Record<string, Region> = { england, italy, france, usa, china, japan };
 const region = regions[process.argv[2] ?? 'usa'];
 const prefix = process.argv[3] && process.argv[3] !== '-' ? process.argv[3] : '';
 const minArea = Number(process.argv[4] ?? 2);
