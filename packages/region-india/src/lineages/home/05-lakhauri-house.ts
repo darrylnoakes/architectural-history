@@ -31,12 +31,12 @@ export const lakhauriHouse: BuildingDef = {
   style: 'Mughal town building',
   date: 'c. 1640',
   summary:
-    'Peace and the traffic of the road between Agra and Delhi brought the town back to life, and by the 1600s a clerk, a priest or a shopkeeper could build in brick again. ' +
-    'The brick is lakhauri, small and hardly thicker than a finger, set in plenty of strong lime mortar and hidden under lime plaster. The house is thick-walled and closed to the lane, with its rooms round a court about three metres square and flat roofs for sleeping. ' +
+    'Peace and the traffic of the road between Agra and Delhi brought the town back to life, and by the 1600s a clerk, a priest or a shopkeeper who was doing well could build in brick again. Most people still lived in mud and thatch. ' +
+    'The brick is lakhauri, small and only 2 or 3 cm thick, set in plenty of strong lime mortar and hidden under lime plaster. The house is thick-walled and closed to the lane, with its rooms round a court about three metres square and flat roofs for sleeping. ' +
     'From the new masonry of the mosques and palaces the ordinary builder took the pointed arch, the lime and the little balcony over the street, and left the domes to the court. Many old houses in Mathura and Agra still have this plan, though few can be dated so early.',
   materials: ['thin lakhauri bricks', 'lime mortar with brick dust', 'lime plaster and limewash', 'sandstone brackets and platforms', 'timber doors and shutters'],
   lookFor: [
-    { label: 'Four-centred arch', note: 'The low pointed arch over the door, its upper sides nearly straight, is the usual arch of Mughal building. A true arch like this was unknown in the older houses.', at: [1.5, 2.7, 7.8] },
+    { label: 'Four-centred arch', note: 'The low pointed arch over the door, its upper sides nearly straight, is the usual arch of Mughal building. The older houses of the lane had flat lintels.', at: [1.5, 2.7, 7.8] },
     { label: 'Chabutra', note: 'Platforms either side of the door serve for sitting, selling and sleeping. They belong half to the house and half to the lane.', at: [-3.9, 0.7, 8.3] },
     { label: 'Balcony on brackets', note: 'A small jharokha lets the household see and catch the breeze without being much seen.', at: [0.2, 5.4, 8.3] },
     { label: 'Court', note: 'Every room opens to it. Arched rooms on the ground floor are cool by day.', at: [0, 0.6, 1.4] },
@@ -46,7 +46,7 @@ export const lakhauriHouse: BuildingDef = {
   influences: ['arch-and-dome'],
   revisions: [
     { year: 1760, note: 'About the middle of the eighteenth century the front was plastered afresh with rows of shallow blind arches cut in cusps, the fashion of the Mughal court brought down to a lane.' },
-    { year: 1935, note: 'By about 1935 there was a wire along the lane, an electric lamp on a bracket at the door, and glass in the upper windows.' },
+    { year: 1938, note: 'In the 1930s electricity reached the towns of the district; Vrindavan had it in 1938. The lane now has its wire and the door an electric lamp on a bracket, and there is glass in the upper windows.' },
   ],
   build(b) {
     const m = shellOf(b);
@@ -94,7 +94,7 @@ export const lakhauriHouse: BuildingDef = {
     for (const x of slots) {
       opening(b, 0.72, 1.45, 'four', wood, [x, H1 + 0.7, F], '+z', 0.03);
       band(b, 0.72, 1.45, 'four', 0.08, tint(wall, 0.04), [x, H1 + 0.7, F], '+z', 0.05);
-      if (!b.since(1935)) flats(b, [[0, 0.75, 0.42, 0.4]], P.windowDark, [x, H1 + 0.7, F], '+z', 0.045);
+      if (!b.since(1938)) flats(b, [[0, 0.75, 0.42, 0.4]], P.windowDark, [x, H1 + 0.7, F], '+z', 0.045);
     }
     // the cornice and front parapet
     eave(b, x0, x1, H2 - 0.02, F, 0.55, stone, { brackets: Math.round(w / 1.3) });
@@ -140,8 +140,8 @@ export const lakhauriHouse: BuildingDef = {
       bx(b, x0, x1, H1 + 0.12, H1 + 0.42, F, F + 0.05, sunk, Q);
     }
 
-    // ---- 1935: a wire, a lamp, glass
-    if (b.since(1935)) {
+    // ---- 1938: a wire, a lamp, glass
+    if (b.since(1938)) {
       const lx = dx + s * 0.95;
       b.beam([lx, 3.0, F], [lx, 3.25, F + 0.75], 0.04, 0.04, P.iron, Q);
       b.cone(0.2, 0.14, P.iron, { at: [lx, 3.12, F + 0.75], segs: 6, ...Q });

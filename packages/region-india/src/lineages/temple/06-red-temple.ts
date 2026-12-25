@@ -22,7 +22,7 @@ export const redTemple: BuildingDef = {
   style: 'Mughal and Nagara',
   date: '1590',
   summary:
-    'The largest temple the north had built for centuries, raised under a Muslim emperor by his Rajput general, Raja Man Singh of Amber. ' +
+    'Probably the largest temple the north had built for centuries, raised under a Muslim emperor by his Rajput general, Raja Man Singh of Amber. ' +
     'Its nave is a cross, vaulted with true pointed arches as a mosque or a palace of the time would be, under a central dome; behind it lie a choir and the cell of the god, each with a curved spire of the old kind. ' +
     'Bands of moulding take the place of figures. Five towers seem to have been planned, and it was probably never finished.',
   materials: ['red sandstone throughout', 'lime mortar', 'iron cramps', 'rubble core in walls about 3 m thick'],
@@ -35,13 +35,13 @@ export const redTemple: BuildingDef = {
     { label: 'Unfinished side chapel', note: 'One on each side of the cell. Growse saw cut blocks lying on top of the walls in the 1870s, ready to be set, as the masons had left them.', at: [8.8, 9.2, SHIFT - 20.4] },
   ],
   modelledOn:
-    'The temple of Govind Dev at Vrindavan, dated 1590 by one inscription and to Akbar’s thirty-fourth year by another, which names Kalyan Das as overseer and Gobind Das of Delhi as architect. It was built under the direction of the gurus Rupa and Sanatana. The plan and the lost parts follow F. S. Growse, who surveyed and repaired it; it is drawn here about a fifth smaller, and the form of the two spires is inferred from its neighbours: Madan Mohan, paid for by the merchant Ram Das Kapur, and Gopinath, by a Shekhawat chief.',
+    'The temple of Govind Dev at Vrindavan, dated 1590 by one inscription and to Akbar’s thirty-fourth year by another, which names Kalyan Das as overseer and Gobind Das of Delhi as architect. The first, as Growse read it, says it was built under the direction of the gurus Rupa and Sanatana, though by most accounts both had died before 1590. The plan and the lost parts follow F. S. Growse, who surveyed and repaired it; it is drawn here about a fifth smaller, and the form of the two spires is inferred from its neighbours: Madan Mohan, paid for by the merchant Ram Das Kapur, and Gopinath, by a Shekhawat chief.',
   influences: ['akbari-synthesis', 'arch-and-dome'],
   revisions: [
     {
       year: 1670,
       note:
-        'In April 1669 Aurangzeb ordered provincial governors to pull down temples. In 1670 the greatest temple of Mathura, Keshava Deva, was demolished by his order, as the court chronicle Maasir-i-Alamgiri records; Bir Singh Deo of Orchha had built it in Jahangir’s reign for 33 lakh (3.3 million) rupees. Here, ahead of the danger the image was carried away; it is now in Jaipur, and has never come back. The cell was razed to the ground and the spires and roof arcades were lost. By general belief it was the emperor’s men who did it and who ran the plain wall along the top of the dome, though Growse also heard that Hindus had built the wall for an illumination.',
+        'In April 1669 Aurangzeb ordered provincial governors to pull down temples. In 1670 the greatest temple of Mathura, Keshava Deva, was demolished by his order, as the court chronicle Maasir-i-Alamgiri records; it says that Bir Singh Deo of Orchha had built it in Jahangir’s reign for 33 lakh (3.3 million) rupees. Here, ahead of the danger the image was carried away; it is now in Jaipur, and has never come back. The cell was razed to the ground with its spire, and the choir spire lost its upper stages; the roof arcades have gone too. By general belief it was the emperor’s men who did it and who ran the plain wall along the top of the dome, though Growse also heard that Hindus had built the wall for an illumination.',
     },
     {
       year: 1873,

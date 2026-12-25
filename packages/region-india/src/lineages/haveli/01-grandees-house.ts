@@ -12,7 +12,7 @@ export const grandeesHouse: BuildingDef = {
     'Excavation has found only the lower parts of brick houses, at Mathura and at Sonkh nearby. Everything above the ground floor is taken from the town scenes carved on stone railings and gateways of the period.',
   materials: ['large baked bricks in mud mortar', 'timber posts, floors and roof ribs', 'red spotted sandstone for column bases', 'clay roof tiles', 'grass thatch', 'mud plaster'],
   modelledOn:
-    'No single building. The idea of brick rooms round courts follows the houses dug at Mathura and at Sonkh (excavated 1966 to 1974); the upper storeys, balconies and barrel roofs follow city scenes in relief from Mathura and from the gateways of the Great Stupa at Sanchi. The arrangement as a whole is a reconstruction',
+    'No single building. Brick rooms round a court were found at Sonkh (excavated 1966 to 1974), in levels just before the Kushans, and brick-paved courts at Mathura, though no house as large as this is known in full; the upper storeys, balconies and barrel roofs follow city scenes in relief from Mathura and from the gateways of the Great Stupa at Sanchi. The arrangement as a whole is a reconstruction',
   influences: ['hellenistic-gandhara'],
   revisions: [
     {
@@ -24,8 +24,8 @@ export const grandeesHouse: BuildingDef = {
     { label: 'Barrel roof with arched gable', note: 'Tiles laid over bent timber ribs, ending in a horseshoe arch. The same shape was copied in stone on the fronts of rock-cut Buddhist halls.', at: [0, 9.6, 21.3] },
     { label: 'Railed balcony', note: 'A fence of posts and thick crossbars, like the railing round a stupa. On the reliefs people lean over balconies of this kind to watch processions.', at: [0, 5.3, 21.6] },
     { label: 'Timber colonnade on stone bases', note: 'Wooden columns stand on blocks of the local red stone, which keep their feet out of the wet. Posts and beams carry everything: there is no arch.', at: [2.1, 3.0, 4.5] },
-    { label: 'Large Kushan bricks', note: 'Broad flat bricks, far bigger than those of later centuries. Villagers dug them out and used them again for two thousand years.', at: [9.5, 2.6, 20.1] },
-    { label: 'Bathing tank', note: 'A brick basin in the inner court, filled by hand from a well and drained through the wall.', at: [-4.2, 1.6, -8.2] },
+    { label: 'Large Kushan bricks', note: 'Broad flat bricks, far bigger than those of later centuries. Later builders dug them out of the ruins and used them again.', at: [9.5, 2.6, 20.1] },
+    { label: 'Bathing tank', note: 'A brick basin in the inner court, filled by hand from a well and drained through the wall. A small tank lined with brick was found in the Kushan levels at Mathura.', at: [-4.2, 1.6, -8.2] },
   ],
   build(b) {
     const brick = mix(tint(P.kushanBrick, b.pick([0, 0.02, -0.02])), P.mudPlaster, 0.2);

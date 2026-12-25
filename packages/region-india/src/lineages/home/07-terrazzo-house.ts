@@ -19,10 +19,10 @@ export const terrazzoHouse: BuildingDef = {
     { label: 'Steel grille', note: 'Flat bars welded into a simple pattern keep out thieves and monkeys and let in the air.', at: [-3.7, 1.9, 6.15] },
     { label: 'Sheet-steel gate', note: 'The garden wall and its gate are new things for a town house, which used to open straight on the lane.', at: [4.3, 1.0, 9.85] },
   ],
-  modelledOn: 'Generic. Houses of this pattern fill the post-Independence colonies of every town in western Uttar Pradesh.',
+  modelledOn: 'Generic. Houses of this pattern are common in the post-Independence colonies of north Indian towns.',
   influences: ['art-deco'],
   revisions: [
-    { year: 1984, note: 'In 1984, with a son married, a second floor was added, and a television aerial went up on the roof. Television was spreading out from Delhi to the towns round it in these years.' },
+    { year: 1984, note: 'In 1984, with a son married, a second floor was added, and a television aerial went up on the roof. The state broadcaster was building more than a hundred new transmitters in these years, most of them small ones to serve single towns.' },
     { year: 2004, note: 'By 2004 the front was faced with glazed tiles, a split air-conditioner hung on the wall, a dish and a black plastic tank stood on the roof, and a car filled the drive.' },
   ],
   build(b) {

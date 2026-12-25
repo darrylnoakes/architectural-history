@@ -40,7 +40,7 @@ export const worldAshram: BuildingDef = {
     'The Krishna Balaram temple of the International Society for Krishna Consciousness (ISKCON) at Vrindavan, opened in April 1975 on the festival of Rama’s birth. The open court with its tamal tree, the three altars and the guest house are taken from it; the arrangement and the details are simplified, and the school and restaurant are generic.',
   influences: ['krishna-abroad'],
   revisions: [
-    { year: 1990, note: 'The founder died here in November 1977 and was buried beside the gate. The white marble memorial over his grave, with its domes, was built with gifts from many countries in the years that followed; the date shown is approximate.' },
+    { year: 1984, note: 'The founder died here in November 1977 and was buried beside the gate. The white marble memorial over his grave, with its domes, was dedicated in November 1983.' },
     { year: 2005, note: 'Visitors now come in tens of thousands at a festival. A tall block of rooms has gone up behind the temple, and bags are searched at a security gate.' },
   ],
   lookFor: [
@@ -246,7 +246,7 @@ export const worldAshram: BuildingDef = {
     // ---- the later pieces last
     const J = { jitter: false };
     b.group({ at: [-18.6, 0, 22.2] }, () => {
-      if (!b.since(1990)) {
+      if (!b.since(1984)) {
         b.box(12, 0.1, 11, P.grass, J); // a garden; the grave is in it from 1977
         b.blob(0.8, P.leafDark, { at: [-3, 0.5, 2], detail: 0, ...J });
         b.blob(0.8, P.leafDark, { at: [3, 0.5, 2], detail: 0, ...J });

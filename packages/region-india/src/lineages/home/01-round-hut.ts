@@ -9,17 +9,17 @@ export const roundHut: BuildingDef = {
   date: 'c. 600 BC',
   summary:
     'The home of a family who grew grain and kept cattle on the high bank of the river. A ring of posts with reeds tied between them is plastered inside and out with mud, and a cone of thatch keeps off the rain. ' +
-    'A second hut serves as store and kitchen, and a fence of cut thorn keeps the cattle in and leopards out. ' +
-    'Digging at Mathura and at Sonkh near by has reached floors of this time, with post-holes and fine grey pottery painted in black. No wall or roof survives, so all that stands here above the floor is a reconstruction.',
+    'A second hut or shed serves as store, and a fence of cut thorn keeps the cattle in and leopards out. ' +
+    'Digging has reached levels of this time at Mathura, where a floor with post-holes was found, and at Sonkh near by; both have fine grey pottery painted in black. No wall or roof survives, so all that stands here above the floor is a reconstruction.',
   materials: ['wooden posts', 'reeds and bamboo', 'mud mixed with chaff', 'grass thatch', 'floors of earth and cow dung'],
   lookFor: [
     { label: 'Wattle and daub', note: 'Where the plaster has fallen you can see reeds tied to posts. Lumps of burnt mud marked by reeds and bamboo are how archaeologists recognise such walls.', at: [-1.35, 0.95, 3.9] },
     { label: 'Conical thatch', note: 'A round hut needs no long beams. The poles lean together at the top and the grass is laid over them, thick and steep enough to shed the monsoon.', at: [0.1, 3.0, 3.25] },
     { label: 'Plastered floor', note: 'Earth and cow dung, spread wet by hand and renewed every few days, dry to a clean hard surface. It is still done in villages today.', at: [0.4, 0.15, 5.6] },
     { label: 'Thorn fence', note: 'Cut branches of thorny acacia heaped in a ring make a pen that costs nothing and that no animal will push through.', at: [2.6, 0.9, -5.2] },
-    { label: 'Grain pit', note: 'A pit lined with clay, with a lid of wattle, stored the harvest. Round pits holding ash, charcoal and grain have been found on sites of this age.', at: [-3.2, 0.3, 0.2] },
+    { label: 'Grain pit', note: 'A pit lined with clay, with a lid of wattle, stores the harvest. This one is a guess: round pits holding ash, charcoal and grain were found at Atranjikhera, in Etah district to the east, but the excavator thought they were for fires.', at: [-3.2, 0.3, 0.2] },
   ],
-  modelledOn: 'A generic hut. Post-holes set in a ring were found at Bhagwanpura in Haryana; the oldest floor dug at Mathura in 1975 to 1976 had post-holes too, but its plan is not known.',
+  modelledOn: 'A generic hut. Post-holes set in a ring were found at Bhagwanpura in Haryana, and one round plan among the mud houses of the Mauryan levels at Sonkh, some centuries later than this; the oldest floor dug at Mathura in 1975 to 1976 had post-holes too, but its plan is not known.',
   build(b) {
     const s = doorSide(b);
     const mud = oneOf(b, 'mud', [P.mudWall, tint(P.mudWall, 0.06), P.gobarPlaster]);

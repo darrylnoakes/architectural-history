@@ -8,13 +8,13 @@ export const kushanMonastery: BuildingDef = {
   date: 'c. AD 130',
   summary:
     'The town is now a chief seat of the Kushan kings, and gifts pour in. The same stupa has been encased again: a square terrace with a stair, a tall drum in two tiers with rows of niches, and a smaller dome under seven parasols, so that it rises like a tower where it used to swell like a hill. The old railing still stands round it. ' +
-    'Behind it is a monastery (vihara): rows of small brick cells round a court, one door to each, with a shrine facing the gate. King Huvishka gave one at Mathura; a pillar base found in the town records a monk’s gift to “the vihara of Huvishka” in the year 47, about AD 173. ' +
+    'Behind it is a monastery (vihara): rows of small brick cells round a court, one door to each, with a shrine facing the gate. King Huvishka gave one at Mathura; a pillar base found there records a monk’s gift to Huvishka’s vihara in the year 47, about AD 173 if the era began, as many now think, in 127. ' +
     'Buddhist and Jain communities lived side by side here, and their stupas looked alike.',
   materials: ['large flat Kushan bricks', 'lime plaster', 'red spotted sandstone', 'timber and beaten earth, for the roofs'],
   modelledOn:
-    'The stupa’s elevation follows a Jain stone slab in the Government Museum, Mathura, given by a woman called Vasu, which shows a high terrace with a stair, a gateway and tall pillars beside a slender stupa. The plan of the monastery is the usual one of brick viharas in northern India; Huvishka’s own is known only from its inscriptions.',
+    'The stupa’s elevation follows a Jain stone slab in the Government Museum, Mathura, given by a woman called Vasu, which shows a high terrace with a stair, a gateway and tall pillars beside a slender stupa. The plan of the monastery is the usual one of brick viharas in northern India; Huvishka’s own, usually placed at the Jamalpur mound, is known from inscriptions and loose finds, not from a plan.',
   lookFor: [
-    { label: 'Drum in two tiers', note: 'Rows of niches between flat pilasters. Carved figures stood in such places; the first images of the Buddha as a man belong to these years. They are left plain here.', at: [0, TERR_H + 1.7, SZ + T1.r + 0.4] },
+    { label: 'Drum in two tiers', note: 'Rows of niches between flat pilasters. Carved figures stood in such places; the first images of the Buddha as a man belong to the first and second centuries AD. They are left plain here.', at: [0, TERR_H + 1.7, SZ + T1.r + 0.4] },
     { label: 'Seven parasols', note: 'One parasol honoured a king. The row grows with each rebuilding, and in East Asia it will become the spire of the pagoda.', at: [0, DOME_TOP + 4.6, SZ + 0.8] },
     { label: 'Square terrace and stair', note: 'The path round the stupa is now a platform, reached by a flight of steps in line with the main gateway.', at: [2.4, TERR_H + 0.4, SZ + TERR / 2 + 0.8] },
     { label: 'Monks’ cells', note: 'Each is about 2.5 m square with one door and a brick bench to sleep on. Here the roof is left off one side so that you can look in.', at: [V / 2 - 2.2, FLOOR + 3.4, VZ + 1.6] },

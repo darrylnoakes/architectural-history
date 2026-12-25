@@ -16,7 +16,7 @@ export const ringWellHouse: BuildingDef = {
     { label: 'Ring well', note: 'Rings of fired clay were lowered one on another into a shaft. Those found at Mathura are 55 to 90 cm across. Some gave water; others were soak-pits for waste.', at: [0, 1.0, -1.4] },
     { label: 'Earth platform', note: 'Compact mud, built up high and dry. As houses were rebuilt on the fallen ones before them, the whole town slowly rose into a mound.', at: [3.2, 0.5, 6.35] },
     { label: 'Giant bricks', note: 'One platform at Mathura was faced with bricks 64 by 42 cm, far bigger than any made today. Fired brick was a new and costly material.', at: [-3.2, 0.4, 6.35] },
-    { label: 'Tiled eave', note: 'Flat tiles protect the edge of the thatch, where the rain runs off and rot begins. Pieces of roof tile are common in the soil of this period.', at: [0, 2.5, 6.0] },
+    { label: 'Tiled eave', note: 'Flat tiles protect the edge of the thatch, where the rain runs off and rot begins. The excavators at Mathura report that roofs of this period were of fired tile; a thatch with only its edge tiled is a guess.', at: [0, 2.5, 6.0] },
     { label: 'Bamboo posts', note: 'The posts carry the roof, and the mud between them only fills the wall. Rows of post-holes in one floor show the method.', at: [2.4, 1.6, 5.3] },
   ],
   modelledOn: 'Generic. Platforms, floors, wells, bricks and tiles from the Archaeological Survey’s excavations at Mathura, 1973 to 1977; the roof after houses carved on early Buddhist railings.',

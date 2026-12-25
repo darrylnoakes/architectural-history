@@ -15,10 +15,10 @@ export const mughalHaveli: BuildingDef = {
   style: 'Mughal, Akbar’s reign',
   date: 'c. 1600',
   summary:
-    'The town now lies on the road between two capitals, and a man of rank must keep a household to match. A gatehouse with a gallery for drums and pipes opens on the men’s court (mardana), where he receives in a raised hall. Behind it, past a wall that blocks the view, is the women’s court (zenana). ' +
+    'The town now lies on the imperial road from Agra to Delhi, and a man of rank must keep a household to match. A gatehouse with a gallery for drums and pipes opens on the men’s court (mardana), where he receives in a raised hall. Behind it, past a wall that blocks the view, is the women’s court (zenana). ' +
     'Beyond both lies a garden in four parts, divided by raised walks and thin channels of water, with a pavilion of twelve openings (a baradari) at the end. ' +
     'The hall is built like timber, in posts, brackets and beams of red stone; the gate and the garden rooms have arches. Land held from the emperor could be taken back at death, and few such houses have survived.',
-  materials: ['red sandstone', 'buff sandstone', 'thin lakhauri bricks in lime mortar', 'burnished lime plaster (chunam)', 'painted dado', 'water raised by bullocks'],
+  materials: ['red sandstone', 'buff sandstone', 'thin bricks in lime mortar', 'burnished lime plaster (chunam)', 'painted dado', 'water raised by bullocks'],
   modelledOn:
     'No single house. The hall and its deep eaves follow the courtiers’ houses at Fatehpur Sikri (1570s); the garden follows the riverside gardens of Agra, where a pavilion stood at the water’s edge. The plan is reduced to fit one plot',
   influences: ['akbari-synthesis', 'charbagh', 'arch-and-dome'],

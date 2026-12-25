@@ -23,9 +23,9 @@ export const widowsAshram: BuildingDef = {
     'The building is as plain as a school: two storeys of small shared rooms round a court, iron-railed galleries, and a big hall at the back. Founding dates and numbers vary from one account to another.',
   materials: ['plastered brick', 'cast and wrought iron, for the galleries', 'timber doors', 'stone floors'],
   modelledOn:
-    'The bhajan ashrams of Vrindavan as a type. Their beginnings are usually put in the 1910s and 1920s; reporters have described the singing, the shifts and the dole from the later twentieth century on, and those accounts are used here.',
+    'The bhajan ashrams of Vrindavan as a type. Their beginnings are put in the early twentieth century, but no founding date could be confirmed; reporters have described the singing, the shifts and the dole from the later twentieth century on, and those accounts are used here.',
   revisions: [
-    { year: 1995, note: 'A government home has been added in the side yard: a plain concrete block with a tap on each floor. State pensions existed on paper, but surveys of these years found that many women had never received one.' },
+    { year: 1995, note: 'A government home has been added in the side yard: a plain concrete block with a tap on each floor. State pensions existed on paper, but later surveys found that only about a quarter of the women received one.' },
     { year: 2013, note: 'In 2012 the Supreme Court told the state to see to the widows’ food, medical care and funerals, and a charity, Sulabh International, began paying many of them an allowance. In 2013 residents played Holi with coloured powder, which custom had kept from widows. The saris on the line are no longer all white.' },
   ],
   lookFor: [

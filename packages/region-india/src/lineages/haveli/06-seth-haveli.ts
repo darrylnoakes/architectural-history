@@ -25,19 +25,19 @@ export const sethHaveli: BuildingDef = {
   summary:
     'The town’s money now belongs to bankers and grain dealers (seths), and they spend it on the street. This front of buff sandstone is one of the richest things the local carvers ever made: a great arch two storeys high, shops let on either side of it, and balcony above balcony, each screen of pierced stone cut to its own pattern. ' +
     'Behind it the old order still holds, with a court for the counting-house first and a court for the family beyond. ' +
-    'Splendour has moved from the garden to the shop front, because credit depends on being seen. Most such houses are now divided among heirs and falling into ruin, or are pulled down for market blocks; a very few have become hotels.',
-  materials: ['carved buff sandstone', 'small bricks in lime mortar', 'pierced stone screens', 'painted plaster', 'timber doors', 'cement (from 1932)', 'concrete and steel shutters (from 2010)'],
+    'Splendour has moved from the garden to the shop front, because credit depends on being seen. Many such houses are now divided among heirs and falling into ruin, or have been pulled down for shops; in other towns a few have become hotels.',
+  materials: ['carved buff sandstone', 'small bricks in lime mortar', 'pierced stone screens', 'painted plaster', 'timber doors', 'cement (from 1938)', 'concrete and steel shutters (from 2010)'],
   modelledOn:
-    'The houses of the bankers of Mathura as F. S. Growse described them in the 1870s and 1880s, above all that of Seth Lakhmi Chand, built in 1845 at a cost of 100,000 rupees: a carved front with a great central arch, arcades let as shops, balconies on corbels, tracery of endless variety and painted eaves. This is not a survey of that house; the courts behind follow the usual plan',
+    'The fronts on the main streets of Mathura as F. S. Growse described them in the 1870s and 1880s: carved stone with a grand central arch, arcades let as shops, balconies on corbels, tracery of “infinite variety” and painted eaves. The date is that of the house of Seth Lakhmi Chand, built in 1845 at a cost of 100,000 rupees, which he lists but does not describe. This is not a survey of that house; the height of the arch and the courts behind are the model’s own',
   influences: ['akbari-synthesis', 'art-deco'],
   revisions: [
-    { year: 1932, note: 'The family has a motor car. A side wing goes up in brick and cement, with a rounded balcony over a car porch, copied from the bungalows and cinemas of the cities. Electric light is put in.' },
+    { year: 1938, note: 'The family has a motor car. A side wing goes up in brick and cement, with a rounded balcony over a car porch, in the rounded manner that has lately reached the big cities. Electric light is put in.' },
     { year: 1975, note: 'The house is divided among the heirs. A brick wall cuts the counting-house court in two, a private school rents one half, and arches on the front are bricked up to make rooms.' },
     { year: 2010, note: 'Steel shutters and printed signs fill the arcade. A concrete floor has been added on the roof at the back, with water tanks above it. No one can afford the stone, and no one heir can sell.' },
   ],
   lookFor: [
     { label: 'Great arch', note: 'It rises through two storeys, far taller than any cart needs. Its edge is cut into cusps, and the door proper stands well back in its shade.', at: [-2.5, 6.9, 22.1] },
-    { label: 'Pierced screens', note: 'No two patterns side by side are alike. Masons cut a slab half through from one face, then turned it over and finished it from the other.', at: [6.75, 5.9, 21.9] },
+    { label: 'Pierced screens', note: 'No two patterns side by side are alike. Growse says the masons drew the pattern on both faces of a slab, cut it half through from one, then turned it over and finished it from the other.', at: [6.75, 5.9, 21.9] },
     { label: 'Balconies on corbels', note: 'The upper storeys stand out over the street on carved brackets, giving shade below and a view for those behind the screens.', at: [-11.75, 4.3, 21.9] },
     { label: 'Painted eaves', note: 'The underside of the broad stone eaves is painted in bright bands, to be seen from the street by people looking up.', at: [11.4, 10.55, 22.6] },
     { label: 'Shops in the arcade', note: 'The owner let the ground floor to traders. The rent mattered, and so did a busy crowd at a banker’s door.', at: [8.2, 2.6, 21.0] },
@@ -208,8 +208,8 @@ export const sethHaveli: BuildingDef = {
     for (const z of [-8, -3, 2, 6.5, 11, 17]) niche(b, [x1, 4.4, z], '+x', 1.5, 2.1, 0.95, 1.7, buff, P.windowDark, 'cusped');
     cow(b, [14.2, 0.06, -8.4], 0.7);
 
-    // ---- 1932: the cement wing, its porch and its rounded balcony
-    if (b.since(1932)) {
+    // ---- 1938: the cement wing, its porch and its rounded balcony
+    if (b.since(1938)) {
       const c = P.cementRender, cl = tint(P.cementRender, 0.08), q = { jitter: false };
       b.box(4.55, 7.0, 10.6, c, { at: [14.8, 0.06, 7.2], ...q });
       b.box(4.75, 0.25, 10.8, cl, { at: [14.8, 7.06, 7.2], ...q });

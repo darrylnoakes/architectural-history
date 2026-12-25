@@ -8,12 +8,12 @@ export const mudHouse: BuildingDef = {
   style: 'Medieval vernacular of the Doab',
   date: 'c. 650',
   summary:
-    'After about 600 the town was much smaller than it had been, and many families lived among the grass-grown mounds of the old one. They built thick walls of mud on a footing of old bricks dug from the ruins, and laid a flat roof of earth on branches and beams. ' +
+    'After about 600 the town seems to have been much smaller than before, and many families lived among the grass-grown mounds of the old one. They built thick walls of mud on a footing of old bricks dug from the ruins, and laid a flat roof of earth on branches and beams. ' +
     'Rooms and a lean-to stand round a yard where the cooking, the grinding and the animals are. ' +
     'Such a house melts a little in every monsoon and is plastered again each year, and it changed so slowly that one drawing has to serve for some nine centuries. Few houses of these years have been excavated here: the brick footings are known from Sonkh, and the rest is taken from mud houses of the region in later times.',
   materials: ['mud and chopped straw', 'reused ancient bricks', 'branches and beams', 'beaten earth', 'cow dung plaster'],
   lookFor: [
-    { label: 'Old bricks', note: 'The lowest courses are ancient bricks gathered from the mounds, to keep the mud wall out of the wet. Poor walls of reused Kushan brick were found at Sonkh.', at: [2.75, 0.3, 6.1] },
+    { label: 'Old bricks', note: 'The lowest courses are ancient bricks gathered from the mounds, to keep the mud wall out of the wet. Poor walls of reused Kushan brick were found at Sonkh, in levels of the Gupta age.', at: [2.75, 0.3, 6.1] },
     { label: 'Earth roof', note: 'Beams, then branches, then a hand’s depth of beaten earth. The beam ends show in the wall. The roof is a second yard, for drying grain and for sleeping on hot nights.', at: [0.4, 3.05, 3.4] },
     { label: 'Clay spout', note: 'A long pottery pipe throws the rain clear, because a wall of mud washes away if water runs down it.', at: [-0.4, 2.35, 6.35] },
     { label: 'Platform at the door', note: 'A raised seat of mud (chabutra), half in the house and half in the lane, where neighbours sit in the evening.', at: [-0.7, 0.5, 6.8] },

@@ -43,7 +43,7 @@ export const nagaraTemple: BuildingDef = {
     { label: 'Porch', note: 'Four pillars, beams and a stepped roof of slabs: a bay no wider than a stone beam will reach.', at: [1.5, BASE + 3.0, PCZ + 1.6] },
   ],
   modelledOn:
-    'The small Pratihara temples of the Bateshwar group near Morena (eighth to tenth centuries), about 90 km south of Mathura, for the tower, porch and mouldings. Teli ka Mandir at Gwalior shows how large, and how different, a temple of the time could be. The two side shrines and the yard are supplied.',
+    'The small Pratihara temples of the Bateshwar group near Morena (eighth to tenth centuries), about 130 km south of Mathura, for the tower, porch and mouldings. Teli ka Mandir at Gwalior shows how large, and how different, a temple of the time could be. The two side shrines and the yard are supplied.',
   influences: ['temple-overseas'],
   build(b) {
     const stone = mix(P.buffSandstone, P.sikriRed, b.range(0.1, 0.18));

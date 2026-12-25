@@ -15,7 +15,7 @@ export const dalanHouse: BuildingDef = {
     'The house of an officer posted here by the Sultan of Delhi. From the lane it is a blank, slightly sloping wall of plastered rubble with one pointed gate. ' +
     'Inside, a hall with three arches, the dalan, fills the north side of the court and faces south, so that the low winter sun warms it and the high summer sun does not reach in. ' +
     'True arches, a dome and strong lime mortar are the new things since the chief’s house; the flat roofs and the inward plan are old. ' +
-    'Nothing of this kind is known from this town. Its parts follow ruins at Delhi, which are much larger.',
+    'No house of this kind is known to survive in this town or the country round it. Its parts follow ruins at Delhi, which are much larger.',
   materials: ['rubble stone in lime mortar', 'thick lime plaster', 'reused stone pillars and brackets', 'timber and earth roofs', 'grey stone at the gate'],
   modelledOn: 'No single building. The sloping plastered walls, plain arches and low dome follow Tughluq work in Delhi, such as the palace ruin called Bijay Mandal; the scale and the plan of the house are a reconstruction',
   influences: ['arch-and-dome'],

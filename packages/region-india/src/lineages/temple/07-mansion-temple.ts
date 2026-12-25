@@ -16,18 +16,18 @@ export const mansionTemple: BuildingDef = {
   date: '1814',
   summary:
     'From the bazaar it could be a banker’s house: shops at street level, a carved gateway, balconies and screens. The god lives here as the head of a great household lives, woken, bathed, dressed and fed at fixed hours, and the public is let in to see him. ' +
-    'No tower gives him away: since 1670 none of any size had been raised over a temple in this town, and followers of Vallabha call their temples mansions (haveli) in any case. ' +
+    'No tower gives him away: the collector F. S. Growse noted in the 1870s that none of the large modern temples of Mathura had one, and followers of Vallabha call their temples mansions (haveli) in any case. ' +
     'The money came from Gokul Das Parikh, treasurer to Sindhia, the Maratha ruler of Gwalior.',
   materials: ['buff sandstone', 'small lakhauri brick', 'lime plaster and limewash', 'paint and gilding', 'marble and red sandstone paving'],
   lookFor: [
     { label: 'Street gateway', note: 'A richly carved arch in the middle of a house front, with steep steps behind it. Shops on both sides pay rent to the god.', at: [0, 7.0, F1 + 0.6] },
     { label: 'Pillared pavilion', note: 'A square hall open on three sides, its flat roof carried on three rows of pillars. The crowd stands here at the hours of viewing (darshan).', at: [3.6, UP + 3.5, PV + 7.3] },
-    { label: 'Cusped arches', note: 'Scalloped arches between pillars, first used by Shah Jahan’s court masons and by 1800 the fashion for any fine house.', at: [-1.4, UP + 3.3, PV + 7.2] },
+    { label: 'Cusped arches', note: 'Scalloped arches between pillars, made popular by the buildings of Shah Jahan’s court and by 1800 the fashion for any fine house.', at: [-1.4, UP + 3.3, PV + 7.2] },
     { label: 'Cloister of rooms', note: 'Rooms for priests, cooks and pilgrims round all sides of the court, behind arcades, with a roof terrace above.', at: [-CX, UP + 3.2, -9] },
     { label: 'Flagstaff', note: 'A pole and a flag stand where an older temple would have its spire.', at: [2.0, UP + 9.4, -11.4] },
   ],
   modelledOn:
-    'The temple of Dwarkadhish at Mathura (1814 or 1815), after Bishop Heber’s description of 1825: gateway and steps from the street, a square cloistered court, and in the middle a building on a triple row of pillars. A French traveller four years later thought it looked like a barracks or a cotton mill. Sizes and the details of the front are generic. It faces its street rather than any fixed quarter.',
+    'The temple of Dwarkadhish at Mathura (1814 or 1815), after Bishop Heber’s description of 1825: gateway and steps from the street, a square cloistered court, and in the middle a building on a triple row of pillars. A French traveller four years later thought it looked like a barracks or a cotton mill. Sizes and the details of the front are generic. The model simply faces its street.',
   revisions: [
     { year: 1950, note: 'By 1950 the court has a marble floor and electric lamps, with a string of bulbs along the eaves at festivals.' },
     { year: 2010, note: 'About 2010 steel rails sort the crowd into queues, a metal detector stands at the steps, and a cloth awning shades the court.' },

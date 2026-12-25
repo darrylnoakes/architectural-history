@@ -13,7 +13,7 @@ export const carvedHouse: BuildingDef = {
     'F. S. Growse, the British magistrate who wrote the town’s history in the 1870s, said that of the fine buildings on the main streets all but two had gone up in the seventy years of British rule. This is a modest one, a single slice of what a banker’s mansion does at three times the width.',
   materials: ['buff sandstone', 'lakhauri brick and lime behind', 'lime plaster', 'timber doors', 'painted lime under the eave'],
   lookFor: [
-    { label: 'Cusped arch', note: 'An arch cut in scallops. It began in the palaces of Shah Jahan and by now belongs to every merchant’s door.', at: [-0.8, 2.75, 7.85] },
+    { label: 'Cusped arch', note: 'An arch cut in scallops. The palaces of Shah Jahan made it the fashion, and by now it belongs to every merchant’s door.', at: [-0.8, 2.75, 7.85] },
     { label: 'Balcony on corbels', note: 'Stone brackets, each block reaching beyond the one below, carry a gallery over the lane without using up any ground.', at: [-2.1, 2.95, 8.5] },
     { label: 'Pierced panels (jali)', note: 'Slabs cut through in patterns give shade, air and privacy. Growse admired their “infinite variety”.', at: [1.4, 3.95, 8.65] },
     { label: 'Painted eave', note: 'Slabs of stone keep sun and rain off the front. The underside, which people in the lane look up at, is painted with bright flowers.', at: [0, 5.75, 8.5] },

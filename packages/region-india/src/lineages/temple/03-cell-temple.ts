@@ -34,7 +34,7 @@ export const cellTemple: BuildingDef = {
   style: 'Gupta',
   date: 'c. AD 430',
   summary:
-    'The first temple built to last: a small square cell of smooth stone blocks laid without mortar, a flat roof of slabs, a porch on four pillars. It has no window. The god stands in the dark, and one worshipper at a time comes to the door to see and be seen. ' +
+    'Among the first temples built wholly of stone: a small square cell of smooth stone blocks laid without mortar, a flat roof of slabs, a porch on four pillars. It has no window. The god stands in the dark, and one worshipper at a time comes to the door to see and be seen. ' +
     'From this plain box the later temple grows. By about 500 a tower rises over the cell, in stone at Deogarh and in brick at Bhitargaon near Kanpur, where it is some 20 metres high. ' +
     'No Gupta temple stands at Mathura; what is left is sculpture and pillars, one of them with a date equal to 380 or 381.',
   materials: ['red and buff sandstone, laid dry', 'stone roof slabs', 'brick for the yard wall', 'mud and thatch for the priest’s hut'],

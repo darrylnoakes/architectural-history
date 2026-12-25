@@ -20,7 +20,7 @@ export const apsidalTemple: BuildingDef = {
     'The god has a house now: a long hall of baked brick with one round end, where the image stands and round which the worshippers walk. ' +
     'The roof is a barrel of bent timber under tile, and its open end makes the horseshoe gable that stone carvers would go on copying for a thousand years. ' +
     'A stone railing encloses the ground, with a carved gateway, and steps lead down to a tank on the east. ' +
-    'Under the Kushan kings, when this town was one of their capitals, Buddhists, Jains and the followers of Vasudeva (Krishna) and of the serpent gods all built in much this way.',
+    'Under the Kushan kings, when this town was one of their capitals, Buddhists, Jains and the followers of Vasudeva (Krishna) and of the serpent gods all had their shrines here.',
   materials: ['large fired bricks', 'lime and mud plaster', 'timber ribs', 'clay tile', 'red spotted sandstone for railing and gateway'],
   lookFor: [
     { label: 'Round end (apse)', note: 'A half-circle at the back of the hall, so that people can walk round the image. The plan is shared with Buddhist halls of the same time.', at: [0, 3.4, ZA - R - 0.1] },
@@ -30,7 +30,7 @@ export const apsidalTemple: BuildingDef = {
     { label: 'Tank', note: 'Stepped water to the east of the temple, right for gods who were serpents of the waters, and for washing before worship.', at: [0, 0.1, 9.6] },
   ],
   modelledOn:
-    'Apsidal Temple No. 2 at Sonkh, near Mathura, excavated by Herbert Hartel between 1966 and 1974: a shrine of the nagas on a brick platform, with railing, gateway and a pond to the east. Only foundations and carved fragments were found, so the walls and roof follow reliefs, and the size is approximate.',
+    'Apsidal Temple No. 2 at Sonkh, near Mathura, excavated by Herbert Hartel between 1966 and 1974: identified as a shrine of the nagas, on a brick platform, with railing, gateway and a pond to the east. It was probably founded before the Kushan kings and was long in use. Only foundations and carved fragments were found, so the walls and roof follow reliefs, and the size is approximate.',
   influences: ['hellenistic-gandhara'],
   build(b) {
     const brick = tint(P.kushanBrick, b.range(-0.015, 0.02));

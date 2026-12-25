@@ -39,12 +39,12 @@ export const grassMound: BuildingDef = {
     'Mounds like this ring the town. What we know of its Buddhist and Jain centuries has come out of them.',
   materials: ['brick rubble and earth', 'grass and thorn', 'a few reused stones'],
   modelledOn:
-    'The mounds round Mathura as Alexander Cunningham and F. S. Growse described them in the 1860s to 1880s, before they were dug: Kankali Tila, Jamalpur and others.',
+    'The mounds round Mathura as Alexander Cunningham and F. S. Growse described them in the 1860s to 1880s, when the digging had begun: Kankali Tila, Jamalpur and others.',
   revisions: [
     {
       year: 1890,
       note:
-        'Between 1871 and 1896 the mounds of Mathura were dug by Alexander Cunningham, F. S. Growse, James Burgess and Alois Führer. At Kankali Tila Führer uncovered a brick stupa and hundreds of Jain sculptures between 1888 and 1891. Trenches were cut in search of statues and inscriptions, and little was written down of where each piece lay. Here the finds stand in a row, waiting to go to a museum.',
+        'From the 1850s to 1896 the mounds of Mathura were dug by, among others, Alexander Cunningham, F. S. Growse, James Burgess and Alois Führer. At Kankali Tila Führer uncovered a brick stupa and hundreds of Jain sculptures between 1888 and 1891. Trenches were cut in search of statues and inscriptions, and little was written down of where each piece lay. Here the finds stand in a row, waiting to go to a museum.',
     },
     {
       year: 1960,

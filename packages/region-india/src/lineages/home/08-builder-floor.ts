@@ -8,16 +8,16 @@ export const builderFloor: BuildingDef = {
   style: 'Contractor’s modern',
   date: 'c. 2010',
   summary:
-    'One family’s plot, now a stack of flats. The owner gives a contractor the old house and its land; the contractor pulls it down, builds three or four floors at his own cost, hands the family two of them and sells the rest. ' +
+    'One family’s plot, now a stack of flats. The owner gives a contractor the old house and its land; the contractor pulls it down, builds three or four floors at his own cost, hands the family their share, often two, and sells the rest. ' +
     'The ground is left open on concrete columns for cars and scooters, there is a lift, and each flat covers the whole plot from side wall to side wall. ' +
-    'Money goes on the front, in tile, stone slabs, glass and steel. The sides, which the next builder is expected to hide, are left as bare brick in a concrete frame. After the reforms of 1991 bank loans, cement and tiles became easy to get, and buildings of this kind replaced houses by the thousand round Delhi and then in every town near it.',
+    'Money goes on the front, in tile, stone slabs, glass and steel. The sides, which the next builder is expected to hide, are left as bare brick in a concrete frame. From the 1990s bank loans, cement and tiles were easier to get, and buildings of this kind replaced houses in great numbers in and round Delhi, and then in the towns near it.',
   materials: ['reinforced concrete frame', 'machine-made brick', 'vitrified tile and stone slabs', 'aluminium windows', 'stainless steel and glass railings'],
   lookFor: [
     { label: 'Stilts', note: 'An open ground floor of columns for parking. The upper floors are stiffened by brick walls and this one is not, which is a weakness in an earthquake.', at: [0, 1.9, 5.4] },
     { label: 'Dressed front', note: 'Brown tile and slabs of stone are fixed to the street side only.', at: [2.6, 8.9, 5.9] },
     { label: 'Bare side wall', note: 'Brick filling a concrete frame, unplastered. It is the old blank party wall again, built four floors high.', at: [4.6, 7.5, 0] },
     { label: 'Roof tanks', note: 'Black plastic tanks, filled by pump whenever the mains run, one or more to a flat. Beside them a solar panel heats water for baths.', at: [-1.7, 16.5, -5.0] },
-    { label: 'Ramp over the drain', note: 'The ramp for cars is built out over the open drain at the edge of the road, where no one can clean it, and the lane floods in the monsoon.', at: [1.4, 0.35, 8.6] },
+    { label: 'Ramp over the drain', note: 'The ramp for cars is built out over the open drain at the edge of the road, which makes the drain hard to clean, and a blocked drain floods the lane in the monsoon.', at: [1.4, 0.35, 8.6] },
   ],
   modelledOn: 'Generic.',
   build(b) {

@@ -8,16 +8,16 @@ export const courtHouseKushan: BuildingDef = {
   style: 'Kushan town building',
   date: 'c. AD 150',
   summary:
-    'In the first centuries AD the town was richer and larger than it would be again until the twentieth century, and an ordinary trader could live behind walls of fired brick. ' +
+    'In the first centuries AD the town was probably richer and larger than it would be again for many centuries, and an ordinary trader could live behind walls of fired brick. ' +
     'The rooms look inward to a small court, the lane sees a plain wall and one door, and waste water runs out through a covered drain. ' +
     'The seven Kushan levels dug at Sonkh, south-west of Mathura, show streets of such houses crowded together. Only their footings are left, so the timber upper storey with its railed gallery is taken from the town scenes carved on railings and gateways of the same centuries.',
   materials: ['large flat fired bricks', 'mud mortar', 'timber posts, beams and railings', 'flat clay roof tiles', 'earth roofs over the ground floor'],
   lookFor: [
-    { label: 'Large flat bricks', note: 'About 37 by 23 cm and only 5 cm thick, laid in mud. When the town shrank, later builders dug these bricks out of the ruins and used them again.', at: [-2.4, 1.2, 6.95] },
+    { label: 'Large flat bricks', note: 'About 37 by 23 cm and only 5 cm thick at Sonkh, laid in mud. When the town shrank, later builders dug these bricks out of the ruins and used them again.', at: [-2.4, 1.2, 6.95] },
     { label: 'Railed gallery', note: 'An open balcony along the lane, fenced with three rounded bars between posts. The stone railing of a stupa copies this kind of carpentry.', at: [1.6, 3.7, 7.0] },
     { label: 'Court', note: 'Light and air come from the middle of the house. The plan, blank outside and open within, suits a hot, crowded town and has lasted two thousand years.', at: [0, 0.4, -0.4] },
     { label: 'Covered drain', note: 'A channel of brick under flat slabs carries water from the court to the lane.', at: [0, 0.25, 8.1] },
-    { label: 'Tiled gable', note: 'The upper storey has a pitched roof of flat tiles, with an arched window in the end. The flat terrace roof took over later.', at: [3.1, 6.3, 5.6] },
+    { label: 'Tiled gable', note: 'The upper storey has a pitched roof of flat tiles, with an arched window in the end. Roof tiles are common in the Kushan levels at Mathura; at Sonkh tiled gables are known from houses a century or two older. Flat terraces became the rule later.', at: [3.1, 6.3, 5.6] },
   ],
   modelledOn: 'Generic. Ground floor after the Kushan houses excavated at Sonkh by Herbert Härtel, 1966 to 1974; upper storey after town scenes on the railings and gateways of Mathura and Sanchi.',
   build(b) {

@@ -7,19 +7,19 @@ export const jatHaveli: BuildingDef = {
   style: 'Jat, late Mughal',
   date: 'c. 1765',
   summary:
-    'The town was burnt and plundered in 1757, and the Jat rajas of Bharatpur and Deeg were the power that rebuilt. One of their officers has a house in the manner of their palaces: a long front of buff stone, open to a garden through cusped arches on paired columns, with a tank and fountains before it. ' +
+    'The town was burnt and plundered in 1757, and the Jat rajas of Bharatpur and Deeg held the country in the years that followed. One of their officers has a house in the manner of their palaces: a long front of buff stone, open to a garden through cusped arches on paired columns, with a tank and fountains before it. ' +
     'Two stone eaves run one above the other, and a curved bangla roof, a shape taken long before from the thatched huts of Bengal, crowns the middle. ' +
     'The splendour is one range deep: behind it the family’s courts are plain plastered brick. It keeps the Mughal garden and eaves, but the arches are lighter and the lines curve.',
   materials: ['buff sandstone from the Bharatpur quarries', 'small bricks in lime mortar', 'burnished lime plaster', 'timber doors', 'water led in clay pipes'],
   modelledOn:
-    'Gopal Bhavan in the palace garden at Deeg, built for Raja Suraj Mal of Bharatpur or soon after his death in 1763 (sources give dates from about 1760 to 1772), at perhaps a third of its size. The paired columns, cusped arches, double eaves and curved roofs come from there; the gate, the arrangement before the house and the plastered courts are generic',
+    'Gopal Bhavan in the palace garden at Deeg, built for Raja Suraj Mal of Bharatpur or soon after his death in 1763 (sources give dates from about 1760 to 1772), at perhaps a third of its size. The cusped arches, double eaves and curved roofs come from the palace, though at Gopal Bhavan the curved roofs cover small pavilions at either side, not the middle; the gate, the arrangement before the house and the plastered courts are generic',
   influences: ['charbagh'],
   lookFor: [
     { label: 'Cusped arches', note: 'The curve of each arch is broken into small lobes. Shah Jahan’s builders made the shape courtly in the 1600s; by now every rich house wants it.', at: [0, 5.1, 5.0] },
     { label: 'Paired columns', note: 'Slender stone columns stand two by two, so the hall behind is almost all opening.', at: [1.75, 3.0, 5.0] },
     { label: 'Double eaves', note: 'Two stone eaves run one above the other. The gap between them casts a second line of shadow. It is a mark of the palace at Deeg.', at: [-10.5, 6.8, 4.6] },
     { label: 'Bangla roof', note: 'A roof with a bowed ridge and drooping eaves, copied in stone from bent bamboo and thatch.', at: [0, 12.2, 1.9] },
-    { label: 'Tank with fountains', note: 'The jets worked by weight of water from a cistern set high up, filled by bullocks, so they played only on special days.', at: [0, 1.5, 14.6] },
+    { label: 'Tank with fountains', note: 'At Deeg the jets work by the weight of water from a cistern set high up. Bullocks used to fill it, which was slow, so the fountains played only on special days.', at: [0, 1.5, 14.6] },
   ],
   build(b) {
     const buff = b.pick([P.buffSandstone, tint(P.buffSandstone, 0.02), tint(P.buffSandstone, -0.02)]);

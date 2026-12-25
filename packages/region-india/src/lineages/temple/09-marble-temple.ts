@@ -16,13 +16,13 @@ export const marbleTemple: BuildingDef = {
   date: '2012',
   summary:
     'A temple for the age of the motorway and the coach party: Italian marble, a hall on two floors, spires and domes tipped with gold, and gardens with a musical fountain and scenes from the life of Krishna. ' +
-    'The guru Kripalu Maharaj laid the foundation stone in January 2001, and it opened on 17 February 2012. About a thousand craftsmen worked on it, partly with machines, and the cost is given as 1.5 billion rupees. ' +
+    'The guru Kripalu Maharaj laid the foundation stone in January 2001, and it opened on 17 February 2012. About a thousand craftsmen are said to have worked on it, and the cost is given as 1.5 billion rupees. ' +
     'After dark the white walls are washed with changing colours, and crowds come for that as much as for prayer.',
   materials: ['white Italian marble', 'gilded finials', 'machine-cut and hand-finished carving', 'granite paving', 'coloured flood lamps'],
   lookFor: [
     { label: 'Clustered spires', note: 'Small spires lean on tall ones, as at Khajuraho a thousand years before. The tallest rises about 38 m.', at: [4.5, 30, MZ - 5] },
-    { label: 'Carved marble', note: 'The stone came from Italy. Machines cut the blocks and craftsmen finished the carving by hand.', at: [12, FL + 3, MZ + 14.2] },
-    { label: 'Hall on two floors', note: 'One floor is given to Radha and Krishna and the other to Sita and Rama. Columns stand all round; the number published is usually 94.', at: [-17.6, FL + H1 + 2.6, MZ + 4] },
+    { label: 'Carved marble', note: 'The stone came from Italy. It is said that machines did the first cutting and craftsmen finished the carving by hand.', at: [12, FL + 3, MZ + 14.2] },
+    { label: 'Hall on two floors', note: 'One floor is given to Radha and Krishna and the other to Sita and Rama. Carved columns stand all round; published counts of them do not agree.', at: [-17.6, FL + H1 + 2.6, MZ + 4] },
     { label: 'Musical fountain', note: 'Jets and coloured lamps keep time with recorded hymns every evening.', at: [-27, 3.4, 24] },
     { label: 'Scenes in the garden', note: 'Life-size tableaux of the stories of Krishna stand on the lawns. They are drawn here only as plain blocks under canopies.', at: [32, 3.4, 4] },
     { label: 'Coach park', note: 'Families arrive by car and tour bus from Delhi, leave their shoes at a counter, and are home the same night.', at: [21, 3.4, 45] },

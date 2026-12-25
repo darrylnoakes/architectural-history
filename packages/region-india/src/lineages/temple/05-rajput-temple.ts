@@ -13,7 +13,7 @@ export const rajputTemple: BuildingDef = {
   style: 'Later Nagara',
   date: '1150',
   summary:
-    'More than a century after Mahmud’s raid a great temple stands here again. An inscription dated 1150, dug up on the Katra mound at Mathura, praises one founded by a man named Jajja while one Vijayapala was king (the reading of his name is not quite certain): “brilliantly white and touching the clouds”. ' +
+    'More than a century after Mahmud’s raid a great temple stands here again. An inscription dated 1150, from Mahaban across the river, praises a temple of Vishnu built by a nobleman named Jajja, “brilliantly white and touching the clouds”. The king’s name was first read as Vijayapala and then, from a better copy, as Ajayapala. ' +
     'It says nothing of the plan, so this one follows temples of the time in eastern Rajasthan. The tower now has smaller towers leaning on it, and before it stands a closed hall where people gather out of the sun. ' +
     'The hall is still built of posts, beams and stones that lean inward. The true arch and dome are forty years away.',
   materials: ['sandstone', 'burnished lime plaster over the whole outside', 'iron cramps'],
@@ -24,7 +24,7 @@ export const rajputTemple: BuildingDef = {
     { label: 'Balcony with sloping seat-back', note: 'A stone bench whose back leans outward (kakshasana), under a deep eave. It gives the hall light and air without windows.', at: [HW / 2 + 1.4, BASE + 2.2, HZ] },
     { label: 'Limewash', note: 'The stone is covered in fine lime plaster, polished until it shines. The “brilliantly white” of the inscription may mean this.', at: [-2.9, BASE + 3.0, CZ + 2.2] },
   ],
-  modelledOn: 'No single building. The date and the whiteness come from the inscription of Samvat 1207 (1150) found on the Katra mound at Mathura; tower, hall and balconies follow temples of the eleventh and twelfth centuries in eastern Rajasthan.',
+  modelledOn: 'No single building. The date and the whiteness come from the inscription of Samvat 1207 (1150). It was first published as a find from the Katra mound at Mathura, but its editor, Georg Bühler, then showed that the same stone had been copied at Mahaban some years before; tower, hall and balconies follow temples of the eleventh and twelfth centuries in eastern Rajasthan.',
   build(b) {
     const white = P.chunam;
     const light = tint(white, 0.02);

@@ -16,7 +16,7 @@ const lineage: Lineage = {
   stages: [
     {
       from: 120, builtUntil: 350, def: grandeesHouse,
-      end: { year: 600, fate: 'ruin', note: 'Between about 350 and 600 the town shrank, as trade and royal patronage moved elsewhere. Whole quarters of brick houses were left empty, fell in and were dug over for their bricks. Xuanzang, who came about 635, still found a living town here with some twenty monasteries.' },
+      end: { year: 600, fate: 'ruin', note: 'Between about 350 and 600 the town seems to have shrunk, as trade and royal patronage moved elsewhere. Excavated quarters of brick houses were left empty in these centuries, fell in and were dug over for their bricks. Xuanzang, who came about 635, still found a living town here with some twenty monasteries.' },
     },
     { from: 960, end: renewedBy(1430), def: chiefsHouse },
     { from: 1390, end: renewedBy(1610), def: dalanHouse },
