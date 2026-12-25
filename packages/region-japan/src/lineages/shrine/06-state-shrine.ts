@@ -53,7 +53,7 @@ export const stateShrine: BuildingDef = {
     { label: 'Guardian dogs (komainu)', note: 'A pair, one with its mouth open and one shut, for the first and last sounds of the Sanskrit alphabet: a Buddhist idea that nobody thought to remove.', at: [4.3, 2.5, 22.2] },
     { label: 'Rank post', note: 'The shrine’s name with its rank above it, cut in stone. The rank was hidden after 1945.', at: [5.4, 2.6, 28.5] },
     { label: 'Enlarged worship hall (haiden)', note: 'Wide enough for a town’s ceremonies, with a tiled roof that needs far less upkeep than bark.', at: [5.6, 5.2, FZ + 3.6] },
-    { label: 'Main hall of 1602', note: 'Behind everything, unchanged: the small hall with the flowing roof is still the only part that matters to the god.', at: [HONDEN_AT[0] + 2.2, 6.2, HONDEN_AT[2] + 1.4] },
+    { label: 'Main hall of 1602', note: 'Behind everything, unchanged: the small hall with the flowing roof is still the only part that matters to the god.', at: [HONDEN_AT[0] + 2.2, 6.9, HONDEN_AT[2] + 1.4] },
   ],
   revisions: [
     { year: 1942, note: 'The bronze horse went to the metal collection for the war, as did temple bells and railings. Only its plinth is left in the stable.' },

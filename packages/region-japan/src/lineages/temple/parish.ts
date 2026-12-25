@@ -48,7 +48,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     b.veranda(W, D, 1.65, wood, { only: ['+z', '+x', '-x'], h: f - 0.05, spacing: 2.7, stones: null });
     b.box(W - 0.2, f - 0.15, D - 0.2, tint(P.sugiBoard, -0.2), { at: [0, 0.1, 0] });
     b.box(W, H, D, white, { at: [0, f, 0] });
-    posts(b, ringPts(xs, zs), 0.19, f, H, wood, 6);
+    posts(b, ringPts(xs, zs), 0.19, f, H, wood, 5);
     for (const [y, t] of [[f, 0.22], [f + 2.45, 0.24], [f + H - 0.28, 0.28]]) b.box(W + 0.34, t, D + 0.34, wood, { at: [0, y, 0] });
     onSide(b, '+z', W, D, () => {
       for (let i = 0; i < 7; i++) {
@@ -81,7 +81,7 @@ export function parish(b: Builder, o: ParishOpts): void {
       b.box(0.66, 0.24, 0.66, stone, { at: [s * px, 0, pz] });
       b.box(0.34, py - 0.24, 0.34, wood, { at: [s * px, 0.24, pz] });
       // the nose: a curling trunk carved on the beam's end
-      b.extrude([[0, 0], [0.5, 0.02], [0.78, -0.16], [0.98, -0.04], [0.96, 0.2], [0.72, 0.36], [0.4, 0.46], [0, 0.48]].map(([u, v]) => [s * u, v] as [number, number]).sort(() => 0), 0.24, tint(wood, 0.06), { at: [s * (px + 0.16), py - 0.62, pz] });
+      b.extrude([[0, 0], [0.5, 0.02], [0.78, -0.16], [0.98, -0.04], [0.96, 0.2], [0.72, 0.36], [0.4, 0.46], [0, 0.48]].map(([u, v]) => [s * u, v] as [number, number]), 0.24, tint(wood, 0.06), { at: [s * (px + 0.16), py - 0.62, pz] });
       b.extrude([[0, 0], [0.4, 0.02], [0.62, -0.12], [0.78, 0], [0.74, 0.2], [0.3, 0.4], [0, 0.42]], 0.24, tint(wood, 0.06), { at: [s * px, py - 0.6, pz + 0.16], rotY: -Math.PI / 2 });
       b.box(0.24, 0.3, pz - D / 2, wood, { at: [s * px, py - 0.4, (pz + D / 2) / 2] });
     }
@@ -211,7 +211,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     pine(b, 4.4, [-17.5, 0, 12.5], { seed: 4 });
     pine(b, 3.2, [-12.6, 0, 16], { seed: 9, rotY: 2.2 });
     for (const [x, z, r] of [[-19.6, 8, 0.9], [-20.6, 9.4, 0.7], [-15.6, 10, 0.6]]) b.blob(r, stone, { at: [x, r * 0.35, z], detail: 0, stretch: [1.2, 0.9, 0.9] });
-    for (const [x, z, r] of [[-20.8, 15.5, 1.0], [-19.2, 17, 0.8], [-14.6, 7, 0.75], [-21, 5, 0.9]]) b.blob(r, P.hedge, { at: [x, r * 0.45, z], stretch: [1.15, 0.75, 1.1], detail: 1 });
+    for (const [x, z, r] of [[-20.8, 15.5, 1.0], [-19.2, 17, 0.8], [-14.6, 7, 0.75], [-21, 5, 0.9]]) b.blob(r, P.hedge, { at: [x, r * 0.45, z], stretch: [1.15, 0.75, 1.1], detail: 0 });
     b.box(1.5, 0.7, 1.5, stone, { at: [-14.4, 0, 0.6] });
     b.box(1.1, 0.02, 1.1, P.black, { at: [-14.4, 0.7, 0.6], jitter: false });
     for (const x of [-15.2, -13.6]) b.box(0.12, 2.2, 0.12, wood, { at: [x, 0, 0.6] });
@@ -245,7 +245,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     const w = 8.4, d = 4.6, base = 0.4, h = 3.7;
     const xs = bays([2.6, 3.2, 2.6]), zs = [-d / 2, 0, d / 2];
     b.terrace(w + 1.8, d + 1.6, base, stone, { stairs: ['+z', '-z'], stairW: 4, ...q });
-    posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as [number, number])), 0.21, base, h, wood, 7);
+    posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as [number, number])), 0.21, base, h, wood, 6);
     for (const z of zs) for (const y of [base + h - 0.32, base + h - 0.95]) b.box(w + 0.5, 0.24, 0.2, wood, { at: [0, y, z], ...q });
     b.sym((s) => b.box(0.2, 0.24, d + 0.5, wood, { at: [(s * w) / 2, base + h - 0.32, 0], ...q }));
     b.sym((s) => b.box(2.4, h - 1, 0.1, tint(P.sugiBoard, -0.04), { at: [s * 2.9, base, 0], ...q }));
@@ -263,7 +263,7 @@ export function parish(b: Builder, o: ParishOpts): void {
     const y2 = eave + 1.0, h2 = 2.1;
     b.box(w2 + 1.3, 0.14, d2 + 1.3, wood, { at: [0, y2 + 0.12, 0], ...q });
     b.box(w2, h2, d2, white, { at: [0, y2, 0], ...q });
-    posts(b, ringPts(bays([2.3, 2.8, 2.3]), [-d2 / 2, 0, d2 / 2]), 0.14, y2, h2, wood, 5);
+    posts(b, ringPts(bays([2.3, 2.8, 2.3]), [-d2 / 2, 0, d2 / 2]), 0.14, y2, h2, wood, 4);
     b.box(w2 + 0.24, 0.2, d2 + 0.24, wood, { at: [0, y2 + h2 - 0.2, 0], ...q });
     for (const s of ['+z', '-z'] as const) onSide(b, s, w2, d2, () => {
       panelDoors(b, 0, y2 + 0.28, 2.3, 1.45, wood);
@@ -275,8 +275,8 @@ export function parish(b: Builder, o: ParishOpts): void {
       R.box(s * (w2 / 2 + 0.6) - 0.04, s * (w2 / 2 + 0.6) + 0.04, y2 + y, y2 + y + 0.07, -d2 / 2 - 0.75, d2 / 2 + 0.75);
     }
     R.put(b, wood, q);
-    b.bracketBand(w2, d2, wood, { at: [0, y2 + h2, 0], size: 0.3, tiers: 1, spacing: 1.25, ...q });
-    b.curvedRoof(w2, d2, 2.5, tileOld, { at: [0, y2 + h2 + 0.55, 0], ridge: 'x', overhang: 1.75, drop: 0.5, gableAt: 0.3, verge: 0.65, ...small, upturn: 0.16, segs: 3, ridgeForm: 'noshi', ridgeH: 0.5, soffit: wood, barge: wood, gableGrid: wood, wall: white, ...q });
+    b.bracketBand(w2, d2, wood, { at: [0, y2 + h2, 0], size: 0.32, tiers: 1, spacing: 1.6, ...q });
+    b.curvedRoof(w2, d2, 2.5, tileOld, { at: [0, y2 + h2 + 0.55, 0], ridge: 'x', overhang: 1.75, drop: 0.5, gableAt: 0.3, verge: 0.65, ...small, upturn: 0.16, ridgeForm: 'noshi', ridgeH: 0.5, soffit: wood, barge: wood, gableGrid: wood, wall: white, ...q });
   });
   b.sym((s) => b.collider(3.4, 4.6, { at: [s * 3.2, 0, GATE_Z] }));
 
@@ -298,12 +298,12 @@ export function parish(b: Builder, o: ParishOpts): void {
   const tile = o.retiled ? P.ibushiTile : tileOld;
   const ridge = o.retiled ? P.ibushiTileOld : ridgeOld;
   b.curvedRoof(HALL.W, HALL.D, RISE, tile, {
-    at: [HALL.x, HALL_ROOF_Y, HALL.z], ...hallRoof, horn: 0, segs: 4, ribs: 0.95, ribColor: tint(tile, 0.05), ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeH: 0.72, ridgeW: 0.5, ridgeColor: ridge,
+    at: [HALL.x, HALL_ROOF_Y, HALL.z], ...hallRoof, horn: 0, segs: 3, ribs: 1.35, ribColor: tint(tile, 0.05), ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeH: 0.72, ridgeW: 0.5, ridgeColor: ridge,
     soffit: wood, barge: wood, bargeH: 0.5, gableGrid: wood, wall: white, jitter: false,
   });
   const start = HALL.D / 2 + 1.7;
   const yJoin = HALL_ROOF_Y + curvedRoofHeight(HALL.D, RISE, start, hallRoof);
-  b.eaveSkirt(9.8, 2 * start, 3.2, 1.0, tile, { at: [HALL.x, yJoin - 1.0 - 0.2, HALL.z], only: ['+z'], sag: 0.12, segs: 3, ribs: 0.95, ribColor: tint(tile, 0.05), soffit: wood, ridgeColor: ridge, jitter: false });
+  b.eaveSkirt(9.8, 2 * start, 3.2, 1.0, tile, { at: [HALL.x, yJoin - 1.0 - 0.2, HALL.z], only: ['+z'], sag: 0.12, segs: 3, ribs: 1.35, ribColor: tint(tile, 0.05), soffit: wood, ridgeColor: ridge, jitter: false });
   if (o.retiled) {
     // walls stiffened against earthquakes: boarded panels closing the end bays and part of the sides
     b.group({ at: [HALL.x, 0, HALL.z] }, () => {

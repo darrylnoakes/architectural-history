@@ -136,7 +136,7 @@ export function sign(b: Builder, w: number, h: number, at: Vec3, facing: Facing,
   const big: [number, number, number, number][] = [];
   for (let i = 0; i < n; i++) {
     const u = (i - (n - 1) / 2) * k * 1.15;
-    big.push([u, h * 0.42, k * 0.8, k * 0.16], [u, h * 0.42 + k * 0.36, k * 0.8, k * 0.16], [u + (i % 2 ? 0.18 : -0.18) * k, h * 0.42, k * 0.16, k * 0.7]);
+    big.push([u, h * 0.42 + (i % 2) * k * 0.1, k * 0.82, k * (i % 2 ? 0.5 : 0.7)]);
   }
   big.push([0, h * 0.24, w * 0.4, h * 0.07]);
   wallRects(b, big, ink, at, facing, 0.065);
@@ -312,6 +312,17 @@ export function rickshaw(b: Builder, at: Vec3, rotY: number): void {
     b.box(0.92, 0.06, 0.75, P.lacquerBlack, { at: [0, 1.62, -0.3], rot: [0.35, 0, 0] });
     b.sym((s) => b.beam([s * 0.35, 0.62, 0.1], [s * 0.3, 0.42, 1.75], 0.05, 0.05, P.oak));
   });
+}
+
+/** A low oval island, half-axes rx and rz, h high. */
+export function oval(b: Builder, at: Vec3, rx: number, rz: number, h: number, color: number): void {
+  const out: number[] = [], n = 18;
+  const p = (i: number, y: number): Pt => [at[0] + Math.cos((i / n) * Math.PI * 2) * rx, at[1] + y, at[2] + Math.sin((i / n) * Math.PI * 2) * rz];
+  for (let i = 0; i < n; i++) {
+    quad(out, p(i, 0), p(i + 1, 0), p(i + 1, h), p(i, h));
+    out.push(at[0], at[1] + h, at[2], ...p(i, h), ...p(i + 1, h));
+  }
+  soup(b, out, color);
 }
 
 /** Bicycles parked side by side along X, as one cheap piece. */
@@ -500,7 +511,7 @@ export function expressEngine(b: Builder, x: number, z: number): void {
 
 /** An express electric locomotive of the 1950s with rounded ends (in general terms the EF58), 19 m long; nose at x, facing -X. */
 export function electricEngine(b: Builder, x: number, z: number): void {
-  const brown = mix(P.tileBrown, P.black, 0.45);
+  const brown = mix(P.oakDark, P.tileBrown, 0.3);
   const L = 18.8;
   b.group({ at: [x, 0, z] }, () => {
     b.box(L, 0.4, 2.3, P.black, { at: [L / 2, 1.0, 0] });
@@ -527,7 +538,7 @@ export function electricEngine(b: Builder, x: number, z: number): void {
 
 /** A steel carriage of the 1930s to 1950s, chocolate brown, `L` long, centred at x. */
 export function brownCoach(b: Builder, x: number, z: number, L: number): void {
-  const body = mix(P.kawaraBrown, P.black, 0.2);
+  const body = mix(P.oakDark, P.tileBrown, 0.35);
   b.group({ at: [x, 0, z] }, () => {
     b.box(L, 2.5, 2.75, body, { at: [0, 1.15, 0] });
     b.vault(2.8, L + 0.05, P.cladGrey, { at: [0, 3.65, 0], axis: 'x', squash: 0.24, segs: 6 });

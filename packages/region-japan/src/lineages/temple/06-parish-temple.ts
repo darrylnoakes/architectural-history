@@ -1,5 +1,5 @@
 import { type BuildingDef } from '@ah/kit';
-import { BELL_AT, DRUM_AT, GATE_Z, HALL, HALL_F, HALL_ROOF_Y, KURI, PORCH_F, parish } from './parish';
+import { BELL_AT, DRUM_AT, HALL, HALL_ROOF_Y, KURI, PORCH_F, parish } from './parish';
 
 export const parishTemple: BuildingDef = {
   id: 'parish-temple',
@@ -33,7 +33,5 @@ export const parishTemple: BuildingDef = {
       retiled: false,
       modern: false,
     });
-    void HALL_F;
-    void GATE_Z;
   },
 };

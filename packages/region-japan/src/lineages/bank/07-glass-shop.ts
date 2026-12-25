@@ -104,7 +104,7 @@ export const glassShop: BuildingDef = {
       b.pyramid(0.42, 0.42, 0.2, P.castIron, { at: [x, 3.3, z] });
       b.light([x, 0, z], 3.5);
     }
-    utilityPole(b, 'concrete', [6.4, 0, 14.4], Math.PI / 2, { h: 8.5, wires: 3 });
+    utilityPole(b, 'concrete', [6.4, 0, 14.1], Math.PI / 2, { h: 8.5, wires: 3 });
 
     b.collider(BANK.W, BANK.D, { at: [BANK.x, 0, BANK.z] });
     b.collider(STRONG.w, STRONG.d, { at: [STRONG.x, 0, STRONG.z] });

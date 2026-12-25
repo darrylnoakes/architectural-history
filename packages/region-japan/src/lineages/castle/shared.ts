@@ -68,7 +68,7 @@ export function grow(pts: Pt[], r: number): Pt[] {
   });
 }
 
-/** A terrace cut in earth: a flat top `pts` at height y1, its scarp falling to y0 over `run`. The scarp is grass and raw earth in patches. */
+/** A terrace cut in earth: a flat top `pts` at height y1, its scarp falling to y0 over `run`. The scarp is raw earth above and turf below. */
 export function scarp(b: Builder, pts: Pt[], y0: number, y1: number, run: number, top: number, side: number, bare: number) {
   // points along the edge every few metres, a little uneven
   const rnd = mulberry32(Math.round(pts[0][0] * 31 + y1 * 77));
@@ -78,14 +78,16 @@ export function scarp(b: Builder, pts: Pt[], y0: number, y1: number, run: number
     const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5));
     for (let j = 0; j < n; j++) line.push([p[0] + ((q[0] - p[0]) * j) / n, p[1] + ((q[1] - p[1]) * j) / n]);
   });
-  const mid = grow(line, run * 0.42).map(([x, z]) => [x + (rnd() - 0.5) * 0.5, z + (rnd() - 0.5) * 0.5] as Pt);
+  // raw earth above, turf creeping up from the foot, the edge between them uneven
+  const k = line.map(() => 0.38 + rnd() * 0.34);
   const foot = grow(line, run);
+  const mid = line.map(([x, z], i) => [x + (foot[i][0] - x) * k[i] * 0.86, z + (foot[i][1] - z) * k[i] * 0.86] as Pt);
   const G = new Bag(), E = new Bag(), T = new Bag();
-  const ym = y0 + (y1 - y0) * 0.5;
+  const ym = (i: number) => y1 + (y0 - y1) * k[i];
   for (let i = 0; i < line.length; i++) {
     const j = (i + 1) % line.length;
-    (rnd() < 0.7 ? E : G).quad([line[i][0], y1, line[i][1]], [line[j][0], y1, line[j][1]], [mid[j][0], ym, mid[j][1]], [mid[i][0], ym, mid[i][1]]);
-    (rnd() < 0.35 ? E : G).quad([mid[i][0], ym, mid[i][1]], [mid[j][0], ym, mid[j][1]], [foot[j][0], y0 - 0.05, foot[j][1]], [foot[i][0], y0 - 0.05, foot[i][1]]);
+    E.quad([line[i][0], y1, line[i][1]], [line[j][0], y1, line[j][1]], [mid[j][0], ym(j), mid[j][1]], [mid[i][0], ym(i), mid[i][1]]);
+    G.quad([mid[i][0], ym(i), mid[i][1]], [mid[j][0], ym(j), mid[j][1]], [foot[j][0], y0 - 0.05, foot[j][1]], [foot[i][0], y0 - 0.05, foot[i][1]]);
   }
   T.flat(line, (x, z) => [x, y1, z]);
   T.add(b, top);
@@ -207,7 +209,7 @@ export function flight(b: Builder, w: number, y0: number, y1: number, run: numbe
 // ------------------------------------------------------------------ windows of the towers
 
 /** One half of the outline of a cusped window, from the sill up to the peak, for a half-width and height of 1. */
-const CUSP: Pt[] = [[1, 0], [0.88, 0.3], [0.86, 0.6], [0.7, 0.7], [0.62, 0.82], [0.38, 0.87], [0.24, 0.95], [0, 1.05]];
+const CUSP: Pt[] = [[1, 0], [0.86, 0.58], [0.7, 0.68], [0.62, 0.82], [0.36, 0.88], [0, 1.05]];
 /** What shows inside a tower's window by day: unlit, for nobody lived in a keep. */
 export const VOID = mix(P.black, P.sugiBoard, 0.22);
 
@@ -349,7 +351,7 @@ export function koran(b: Builder, w: number, d: number, h: number, at: Vec3, col
       T.box(s * X - 0.045, s * X + 0.045, y, y + t, -Z - ext, Z + ext);
     }
   }
-  const nx = Math.round(w / 2.6), nz = Math.round(d / 2.6);
+  const nx = Math.round(w / 3.4), nz = Math.round(d / 3.4);
   for (let i = 0; i <= nx; i++) for (const s of [1, -1]) T.box(-X + (i * w) / nx - 0.05, -X + (i * w) / nx + 0.05, 0, h - 0.04, s * Z - 0.05, s * Z + 0.05);
   for (let i = 1; i < nz; i++) for (const s of [1, -1]) T.box(s * X - 0.05, s * X + 0.05, 0, h - 0.04, -Z + (i * d) / nz - 0.05, -Z + (i * d) / nz + 0.05);
   T.add(b, color, { at });
@@ -673,4 +675,19 @@ export function lantern(b: Builder, at: Vec3) {
   T.add(b, P.ishigaki, { at, jitter: false });
   L.add(b, P.windowLit, { at, jitter: false });
   b.light(at, 2.4);
+}
+
+/** Gilded end tiles: a row of small discs along the eaves of a roof over a w × d core, `out` from it at the height `y` of the eave's middle. */
+export function giltTiles(b: Builder, w: number, d: number, out: number, y: number, up: number, at: Vec3, step = 0.75) {
+  const G = new Bag();
+  for (const [nx, nz] of FACES) {
+    const hw = (nz ? w : d) / 2 + out, dist = (nz ? d : w) / 2 + out + 0.03;
+    const n = Math.round((2 * hw) / step);
+    for (let i = 0; i <= n; i++) {
+      const s = (i / n) * 2 - 1, x = s * (hw - 0.12), yy = y + up * lift(s), r = 0.13;
+      const p = (u: number, v: number): V => [nx * dist + nz * (x + u), yy + v, nz * dist - nx * (x + u)];
+      G.quad(p(-r, 0), p(0, -r), p(r, 0), p(0, r));
+    }
+  }
+  G.add(b, P.gold, { at, jitter: false });
 }

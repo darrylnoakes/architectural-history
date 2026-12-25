@@ -159,7 +159,7 @@ export const pachinko: BuildingDef = {
     // ---- the pole sign by the entrance from the road
     b.group({ at: [12.0, 0, 13.0] }, () => {
       b.box(1.4, 0.5, 1.4, P.concrete);
-      b.cyl(0.28, 13.4, P.white, { segs: 10, ...J });
+      b.cyl(0.28, 13.0, P.white, { segs: 10, ...J });
       b.box(3.6, 4.2, 0.9, P.cladYellow, { at: [0, 9.2, 0], glow: true, ...J });
       b.box(3.3, 1.2, 0.96, accent, { at: [0, 9.35, 0], glow: true, ...J });
       b.cyl(1.15, 1.0, P.neonRed, { at: [0, 11.9, -0.5], rot: [Math.PI / 2, 0, 0], segs: 18, ...J }).cyl(0.8, 1.06, P.white, { at: [0, 11.9, -0.53], rot: [Math.PI / 2, 0, 0], segs: 16, glow: true, ...J });

@@ -136,7 +136,8 @@ export const floodGate: BuildingDef = {
     b.deck(12.4, 2.4, CREST + 0.06, { at: [0, 0, 1.3] });
 
     // ---- steps up the land side
-    for (const x of [-13.5]) {
+    {
+      const x = -13.5;
       b.stairs(2.2, CREST, 4.4, 13, pale, { at: [x, 0.02, 5.0] });
       b.sym((s) => b.beam([x + s * 1.1, 0.9, 7.2], [x + s * 1.1, CREST + 0.9, 2.8], 0.06, 0.06, P.steel, NJ));
       b.sym((s) => { for (const t of [0.05, 0.5, 0.95]) b.box(0.06, 0.95, 0.06, P.steel, { at: [x + s * 1.1, CREST * t, 7.2 - 4.4 * t], ...NJ }); });
@@ -194,12 +195,12 @@ export const floodGate: BuildingDef = {
     b.box(1.8, 0.45, 0.5, P.concreteWhite, { at: [-13, 0, 9.6] });
     // reeds at the foot of the bank on the lake side
     const reeds: { p0: [number, number, number]; p1: [number, number, number]; r: number }[] = [];
-    for (let i = 0; i < 46; i++) {
+    for (let i = 0; i < 120; i++) {
       const s = i % 2 ? 1 : -1;
       const x = s * b.range(8.5, 19.5);
       const z = b.range(-12.7, -10.6);
-      reeds.push({ p0: [x, 0, z], p1: [x + b.range(-0.3, 0.3), b.range(1.4, 2.3), z + b.range(-0.2, 0.3)], r: 0.06 });
+      reeds.push({ p0: [x, 0, z], p1: [x + b.range(-0.3, 0.3), b.range(1.4, 2.3), z + b.range(-0.2, 0.3)], r: 0.04 });
     }
-    stakes(b, reeds, P.reed);
+    stakes(b, reeds, mix(P.reed, P.leaf, 0.45));
   },
 };

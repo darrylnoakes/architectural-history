@@ -1,5 +1,5 @@
 import { P, car, lamp, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { GATE_Z, HALL, HALL_ROOF_Y, parish } from './parish';
+import { HALL, HALL_ROOF_Y, parish } from './parish';
 import { Tri, onSide, slab } from './shared';
 
 const KG = { x: -17.6, z: 11.6, w: 8.8, d: 14.4 };
@@ -135,7 +135,7 @@ export const kindergartenTemple: BuildingDef = {
       onSide(b, '-x', w, d, () => sashes(b, 2.0, 3.8, 0.32, 2.1, 2));
       onSide(b, '+x', w, d, () => sashes(b, -3.5, 3.5, 1.1, 1.1, 4));
       for (const s of ['+z', '-z'] as const) onSide(b, s, w, d, () => sashes(b, -1.6, 1.6, 1.1, 1.2, 2));
-      b.box(1.2, 0.1, 2.8, P.aluminium, { at: [-w / 2 - 0.6, 2.62, -2.9 + 5.8 - 5.8 + 0] });
+      b.box(1.2, 0.1, 2.8, P.aluminium, { at: [-w / 2 - 0.6, 2.62, -2.9] });
       b.box(1.0, 0.18, 2.4, P.concrete, { at: [-w / 2 - 0.5, 0, -2.9] });
     });
     b.collider(MEET.w, MEET.d, { at: [MEET.x, 0, MEET.z] });
@@ -145,7 +145,7 @@ export const kindergartenTemple: BuildingDef = {
       b.box(6.8, 0.5, 6.8, P.concrete);
       b.box(4.8, 3.2, 4.8, P.concreteWhite, { at: [0, 0.5, 0] });
       for (const x of [2.3, -2.3]) for (const z of [2.3, -2.3]) b.box(0.4, 3.3, 0.4, P.concrete, { at: [x, 0.5, z] });
-      b.curvedRoof(4.8, 4.8, 1.5, P.concrete, { at: [0, 3.9, 0], form: 'pyramid', overhang: 0.95, drop: 0.2, sag: 0.3, upturn: 0.12, sweep: 1, horn: 0, segs: 3, thick: 0.22, hips: false, finial: 0 });
+      b.curvedRoof(4.8, 4.8, 1.5, P.concrete, { at: [0, 3.9, 0], form: 'pyramid', overhang: 0.95, drop: 0.2, sag: 0.3, upturn: 0.12, sweep: 1, horn: 0, segs: 2, thick: 0.22, hips: false, finial: 0 });
       b.cyl(0.3, 0.35, P.concrete, { at: [0, 5.45, 0], segs: 8 });
       b.sphere(0.34, P.gold, { at: [0, 6.0, 0], segs: 7 });
       onSide(b, '+z', 4.8, 4.8, () => {
@@ -158,6 +158,5 @@ export const kindergartenTemple: BuildingDef = {
     b.collider(4.8, 4.8, { at: [OSS.x, 0, OSS.z] });
 
     lamp(b, 'modern', [4.1, 0, 18.6], -Math.PI / 2);
-    void GATE_Z;
   },
 };

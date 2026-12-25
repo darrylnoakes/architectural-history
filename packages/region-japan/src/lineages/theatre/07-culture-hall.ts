@@ -38,7 +38,7 @@ export const cultureHall: BuildingDef = {
     { label: 'Mirror-glass foyer', note: 'A curved wall of reflecting glass, the material of office blocks, gives people somewhere bright to be seen in the interval.', at: [12.0, 5.5, 12.6] },
     { label: 'Bush-hammered concrete', note: 'Concrete cast with ribs whose edges are then broken off by hand or machine, so that the stone in it shows: slow, costly work.', at: [16.9, 7.0, -4.0] },
     { label: 'Dry fountain', note: 'Jets in a granite pool on the square ran for the opening and on holidays; pumps and water were the first thing to be cut.', at: [-12, 1.4, 20.2] },
-    { label: 'Sculpture', note: 'A piece of public art in polished steel, bought with a fixed share of the building’s budget in many towns.', at: [16.0, 6.0, 20.8] },
+    { label: 'Sculpture', note: 'A piece of public art in polished steel, bought with a fixed share of the building’s budget, a practice of some prefectures and towns from the late 1970s.', at: [16.0, 6.0, 20.8] },
   ],
   build(b) {
     const J = { jitter: false as const };

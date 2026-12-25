@@ -494,6 +494,8 @@ export interface RoomSpec {
   /** Boards close the space under the floor (kitchens, stores). */
   skirt?: boolean;
   collide?: boolean;
+  /** Fewer lines: screens without their middle bars, no footing stones (for large compounds). */
+  plain?: boolean;
 }
 
 /** A room on posts: frame, raised floor and the filling of every bay, in a handful of merged pieces. */
@@ -509,7 +511,7 @@ export function room(b: Builder, s: RoomSpec): void {
       const a = (k / 6) * 6.2832, c = ((k + 1) / 6) * 6.2832;
       wood.quad([x + Math.cos(a) * r, foot, z + Math.sin(a) * r], [x + Math.cos(c) * r, foot, z + Math.sin(c) * r], [x + Math.cos(c) * r, plate, z + Math.sin(c) * r], [x + Math.cos(a) * r, plate, z + Math.sin(a) * r]);
     }
-    if (!s.down) stone.box(WORLD, x - r * 2, x + r * 2, 0, 0.1, z - r * 2, z + r * 2);
+    if (!s.down && !s.plain) stone.box(WORLD, x - r * 2, x + r * 2, 0, 0.1, z - r * 2, z + r * 2);
   };
   xs.forEach((x) => { post(x, z0); post(x, z1); });
   zs.slice(1, -1).forEach((z) => { post(x0, z); post(x1, z); });
@@ -538,7 +540,7 @@ export function room(b: Builder, s: RoomSpec): void {
         const waist = fill === 'wall' ? floor + 0.85 : fill === 'board' ? top : floor;
         if (waist > floor) {
           board.rect(f, a, c, floor, waist, 0.03);
-          for (let k = 1; k < 3; k++) wood.rect(f, a + ((c - a) * k) / 3 - 0.025, a + ((c - a) * k) / 3 + 0.025, floor, waist, 0.045);
+          if (!s.plain) for (let k = 1; k < 3; k++) wood.rect(f, a + ((c - a) * k) / 3 - 0.025, a + ((c - a) * k) / 3 + 0.025, floor, waist, 0.045);
         }
         if (waist < top) plaster.rect(f, a, c, waist, top, 0);
         wood.rect(f, a, c, waist - 0.05, waist + 0.05, 0.05);
@@ -559,8 +561,8 @@ export function room(b: Builder, s: RoomSpec): void {
           wood.rect(f, q - 0.05, q, floor, lintel, w);
           wood.rect(f, p, q, floor + low - 0.03, floor + low + 0.03, w);
           const mid = (p + q) / 2;
-          if (fill === 'shoji') wood.rect(f, mid - 0.012, mid + 0.012, floor + low, lintel, w);
-          for (const k of fill === 'shoji' ? [0.33, 0.66] : [0.5]) wood.rect(f, p, q, floor + low + (lintel - floor - low) * k - 0.012, floor + low + (lintel - floor - low) * k + 0.012, w);
+          if (fill === 'shoji' && !s.plain) wood.rect(f, mid - 0.012, mid + 0.012, floor + low, lintel, w);
+          for (const k of fill === 'shoji' && !s.plain ? [0.33, 0.66] : [0.5]) wood.rect(f, p, q, floor + low + (lintel - floor - low) * k - 0.012, floor + low + (lintel - floor - low) * k + 0.012, w);
         }
       }
       if (fill === 'shitomi' || fill === 'sudare') {

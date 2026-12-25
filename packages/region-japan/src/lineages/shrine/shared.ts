@@ -377,13 +377,15 @@ export interface HondenOpts {
   /** Gilt fittings and black lacquer. */
   gilt?: boolean;
   steps?: number;
+  /** Height of the stone podium (default 0.4); a high one gets stone steps in front. */
+  podium?: number;
 }
 
 /** A nagare-zukuri main hall: raised floor, railed veranda on three sides, long front slope over the steps. */
 export function honden(b: Builder, o: HondenOpts): void {
   const { W, D, floor, wallH, timber } = o;
   const X = W / 2, Z = D / 2;
-  const base = 0.4;
+  const base = o.podium ?? 0.4;
   const br = { size: 0.2, tiers: 1, perBay: 0, xs: o.xs, zs: [-Z, Z], corners: false, plate: true, beam: true };
   const bh = bracketBandHeight(br);
   const roof: CurvedRoofOpts = {
@@ -393,6 +395,7 @@ export function honden(b: Builder, o: HondenOpts): void {
   b.group({ at: o.at }, () => {
     const pz = Z + 0.35 + o.front;
     b.box(W + 3.2, base, D + o.front + 3.0, P.ishigaki, { at: [0, 0, (o.front + 1.0) / 2], ...Q });
+    if (base > 0.5) for (let i = 0; i < 3; i++) b.box(2.4, (base * (3 - i)) / 4, 0.34, P.ishigaki, { at: [0, 0, D / 2 + o.front + 2.17 + i * 0.32], ...Q });
     b.box(W + 0.7, 0.28, D + 0.7, P.shikkuiAged, { at: [0, base, 0], ...Q });
     b.group({ at: [0, base, 0] }, () => {
       b.raisedFloor(W, D, floor, timber, { r: 0.14, stones: P.ishigaki, postsTo: floor + wallH, xs: o.xs, zs: [-Z, Z], ...Q });
@@ -560,6 +563,11 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
       b.box(0.08, h1 - 0.1, D / 2, o.wall, { at: [s * 3.1, 0.2, 0.85], ...Q });
       b.lattice(1.4, 1.5, o.bars, { at: [s * 2.22, 0.75, 1.7], facing: '+z', pattern: 'bars', cells: [7, 1], backing: null, ...Q });
       b.box(1.5, 0.55, 0.12, o.timber, { at: [s * 2.22, 0.25, 1.7], ...Q });
+      // a seated archer in court dress
+      b.lathe([[0.62, 0.55], [0.5, 0.85], [0.26, 1.05], [0.34, 1.5], [0.12, 1.72]], s > 0 ? P.norenIndigo : P.templeRed, { at: [s * 2.22, 0, 0.75], segs: 7, ...Q });
+      b.box(0.24, 0.28, 0.24, P.shikkuiAged, { at: [s * 2.22, 1.7, 0.78], ...Q });
+      b.box(0.28, 0.2, 0.28, P.black, { at: [s * 2.22, 1.95, 0.74], ...Q });
+      b.box(1.3, 0.35, 1.2, o.timber, { at: [s * 2.22, 0.2, 0.75], ...Q });
       // the open door leaves
       b.box(0.08, 2.3, 1.25, o.timber, { at: [s * 1.25, 0.4, -0.72], ...Q });
     });
@@ -587,7 +595,8 @@ export function romon(b: Builder, o: { at: Vec3; timber: number; wall: number; r
     R.put(b, o.timber);
     for (const z of [1, -1]) b.sym((s) => b.panel(1.2, 0.85, tint(o.bars, 0.03), { at: [s * 2.05, y3 + 0.45, z * 1.5], facing: z > 0 ? '+z' : '-z', depth: 0.05, ...Q }));
     const y4 = y3 + h2;
-    bracketBlocks(b, xs.map((x) => x * 0.935), [-1.5, 1.5], y4, 0.36, o.timber);
+    if (o.roof === 'bark') bracketBlocks(b, xs.map((x) => x * 0.935), [-1.5, 1.5], y4, 0.36, o.timber);
+    else b.box(W - 0.3, 0.36, D - 0.3, o.timber, { at: [0, y4, 0], ...Q });
     if (o.roof === 'thatch') b.thatchRoof(W - 0.4, D - 0.4, 2.05, P.kayaThatchOld, { at: [0, y4 + 0.36, 0], form: 'irimoya', overhang: 0.95, thick: 0.38, ridge: 'boards', wall: o.timber, ...Q });
     else plainRoof(b, { at: [0, y4 + 0.36, 0], w: W - 0.4, d: D - 0.4, rise: 2.2, overhang: 1.5, drop: 0.42, edge: 0.26, color: P.hiwada, under: o.timber, gable: o.wall, gableAt: 0.28, verge: 0.6, ridge: P.ibushiTileOld });
   });
@@ -714,10 +723,10 @@ export function renewedPrecinct(b: Builder): void {
   // the main hall in its fence
   honden(b, {
     at: HONDEN_AT, W: 5.8, D: 3.3, xs: [-2.9, -1.0, 1.0, 2.9], floor: 1.35, wallH: 2.45, rise: 2.45, front: 2.1, kohai: [-1.5, 1.5], steps: 2.4,
-    timber: P.lacquerBlack, wall: P.gold, door: vermilion, rail: vermilion, paint: [P.totanBlue, P.sloganRed, P.cladGreen], gilt: true,
+    timber: P.lacquerBlack, wall: P.gold, door: vermilion, rail: vermilion, paint: [P.totanBlue, P.sloganRed, P.cladGreen], gilt: true, podium: 1.0,
   });
   // the carved and painted panels under the eaves and on the side walls: flowers and birds
-  b.group({ at: [HONDEN_AT[0], 0.4 + 1.35, HONDEN_AT[2]] }, () => {
+  b.group({ at: [HONDEN_AT[0], 1.0 + 1.35, HONDEN_AT[2]] }, () => {
     const cols = [P.cladGreen, P.white, P.sloganRed, P.totanBlue, P.cladGreen, P.pinkWash];
     b.sym((s) => {
       for (const z of [-0.8, 0.8]) {

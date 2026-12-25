@@ -58,12 +58,13 @@ export const wardGate: BuildingDef = {
     { label: 'Street gate (kido)', note: 'Two posts and a pair of lattice leaves, folded back by day and barred from about ten at night; there was a low wicket for doctors, midwives and anyone else with a reason.', at: [-2.75, 3.0, 0.3] },
     { label: 'Guard’s hut', note: 'In Edo the guard eked out a small wage by selling straw sandals, paper, sweets and, from the late eighteenth century, roast sweet potatoes.', at: [-5.2, 1.5, 3.2] },
     { label: 'Fire ladder and bell', note: 'A lookout on a ladder strikes the bell: slow strokes for a fire far away, quick ones for a fire close by.', at: [7.2, 7.4, 0.6] },
-    { label: 'Hooks and buckets', note: 'With little water to throw, firemen pulled down houses in the path of the fire with long hooks.', at: [5.4, 1.3, 5.7] },
+    { label: 'Hooks and buckets', note: 'With little water to throw, firemen pulled down houses in the path of the fire with long hooks.', at: [6.0, 1.9, 7.8] },
     { label: 'Ward Jizo', note: 'A small shrine to the protector of children, kept by the households of the street.', at: [-5.0, 1.3, -5.2] },
   ],
   build(b) {
     const road = mix(P.earth, P.gravel, 0.35);
     ground(b, -ROAD, ROAD, -9, 9, road, 0.03);
+    b.sym((s) => ground(b, s > 0 ? 3.55 : -8.9, s > 0 ? 8.9 : -3.55, -8.7, 8.7, mix(P.earth, P.turf, 0.3), 0.025));
     // stone gutters along the street, with slabs over them at the doors
     b.sym((s) => {
       for (const x of [3.0, 3.42]) b.box(0.14, 0.12, 5.6, P.ishigaki, { at: [s * x, 0, 5.4], ...NJ });
@@ -89,7 +90,7 @@ export const wardGate: BuildingDef = {
       for (const x of [-1.5, 0.2]) b.box(0.08, 0.72, 0.08, WOOD, { at: [x, 0, d / 2 + 0.5] });
       for (let i = 0; i < 5; i++) b.box(0.2, 0.42, 0.12, P.rushMat, { at: [-1.5 + i * 0.4, 1.6, d / 2 + 0.05], ...NJ });
       for (let i = 0; i < 6; i++) b.blob(0.09, P.doorRed, { at: [-1.4 + (i % 3) * 0.2, 0.86, d / 2 + 0.1 + (i > 2 ? 0.2 : 0)], stretch: [1.5, 0.8, 0.8], detail: 0 });
-      b.lathe([[0.3, 0], [0.34, 0.45], [0.26, 0.5]], P.terracotta, { at: [0.15, 0, d / 2 + 1.0], segs: 8 });
+      b.lathe([[0.3, 0], [0.34, 0.45], [0.26, 0.5]], P.terracotta, { at: [1.55, 0, d / 2 + 0.55], segs: 8 });
       boardRoof(b, w, d, 0.75, [0, h + 0.1, 0], { overhang: 0.5 });
       b.cyl(0.13, 0.4, P.windowLit, { at: [0.75, 1.6, d / 2 + 0.3], segs: 7 });
       b.light([0.4, 0, d / 2 + 0.9], 2.2, 0xffb060);

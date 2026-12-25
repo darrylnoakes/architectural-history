@@ -70,13 +70,13 @@ export const mountainCastle: BuildingDef = {
     'In the century of civil war after 1467 northern Omi passed to the Azai, a family of local warriors, and the south stayed with the Rokkaku, the old governors. Every small lord between them kept a hill like this one. ' +
     'It has become a place to live as well as to fight in: terraces in steps hold a hall for the lord, a store and a well, and each step is guarded by a bank of earth, a wall of planks with loopholes and turrets of two storeys. ' +
     'The strength is still in the digging. Dry moats cut the ridge, and the way in turns at every gate so that attackers show their sides. ' +
-    'There is still no tile and no plaster, and here no stone either, although the Rokkaku at Kannonji, south of the lake plain, were building long stone walls by about the 1550s, early for Japan.',
+    'There is still no tile and no plaster, and here no stone either, although the Rokkaku at Kannonji, south of the lake plain, already had stone walls by 1556, when a temple’s accounts mention them, which is early for Japan.',
   materials: ['earth cut and rammed', 'turf', 'cedar and chestnut posts and planks', 'split boards held by stones', 'reed thatch', 'clay daub'],
   modelledOn:
-    'Generic, with the stepped terraces, banks and ridge cuts of Odani, Nagahama (the castle of the Azai from about 1525 until it fell in 1573), whose earthworks remain. The timber buildings are reconstructed from excavated post holes and footing stones and from pictures of the period, and their upper parts are a guess.',
+    'Generic, with the stepped terraces, banks and ridge cuts of Odani, Nagahama (the castle of the Azai, usually dated from the 1520s, which fell in 1573), whose earthworks remain. The timber buildings are reconstructed from excavated post holes and footing stones and from pictures of the period, and their upper parts are a guess.',
   influences: ['guns-and-castles'],
   revisions: [
-    { year: 1560, note: 'Guns have been made at Kunitomo in Omi since the 1540s. The plank wall of the outer bailey is now daubed thickly with clay, which is slower to burn and stops more than an arrow.' },
+    { year: 1560, note: 'Guns are now made in Omi itself, at Kunitomo. The plank wall of the outer bailey is now daubed thickly with clay, which is slower to burn and stops more than an arrow.' },
   ],
   lookFor: [
     { label: 'Dry moat (karabori)', note: 'The ridge is cut through between the outer and the main bailey. From the bottom an attacker looks up at the full height of the scarp with the wall on top of it.', at: [16, 1.2, 4.0] },

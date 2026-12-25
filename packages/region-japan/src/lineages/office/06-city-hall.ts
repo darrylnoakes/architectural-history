@@ -69,9 +69,9 @@ export const cityHall: BuildingDef = {
       for (const x of xs) for (const e of [-0.24, 0.24]) s.box(con, x + e - 0.13, x + e + 0.13, y - 0.86, y - 0.28, ZB - OUT - 0.25, ZF + OUT + 0.25, true);
       for (const z of [ZB, ZF]) for (const e of [-0.24, 0.24]) s.box(con, X0 - 1.35, X1 + 1.35, y - 0.86, y - 0.28, z + e - 0.13, z + e + 0.13, true);
       // small joists under the front balcony
-      for (let i = 0; i < NB * 6; i++) {
-        if (i % 6 === 0) continue;
-        const x = X0 + (i * BAY) / 6;
+      for (let i = 0; i < NB * 4; i++) {
+        if (i % 4 === 0) continue;
+        const x = X0 + (i * BAY) / 4;
         s.box(con, x - 0.08, x + 0.08, y - 0.56, y - 0.28, ZF + 0.4, ZF + OUT + 0.12, true);
       }
       if (last) break;
@@ -88,7 +88,7 @@ export const cityHall: BuildingDef = {
         for (let i = 0; i < NB * 4; i++) {
           const x = X0 + ((i + 0.5) * BAY) / 4;
           s.rect(P.windowDark, [x, y, z], face, 0, 0.82, BAY / 4 - 0.12, 1.55, 0.05);
-          s.rect(P.windowDark, [x, y, z], face, 0, 2.45, BAY / 4 - 0.12, 0.45, 0.05);
+          if (face === '+z') s.rect(P.windowDark, [x, y, z], face, 0, 2.45, BAY / 4 - 0.12, 0.45, 0.05);
         }
         for (const x of xs) s.block(con, 0.75, F - 0.28, 0.75, [x, y, face === '+z' ? ZF : ZB]);
       }
@@ -172,7 +172,7 @@ export const cityHall: BuildingDef = {
     if (b.since(1998)) {
       const st = mix(P.steel, P.glassGreen, 0.25);
       for (const [z, e] of [[ZF + OUT + 0.36, 1], [ZB - OUT - 0.36, -1]] as const) {
-        for (const i of [0, 2, 4, 6]) {
+        for (const i of e > 0 ? [0, 2, 4, 6] : [0, 3, 6]) {
           const xa = xs[i] + 0.1, xb = xs[i + 1] - 0.1;
           for (let k = 0; k < 4; k++) {
             const ya = G + F * k + 0.05, yb = ya + F - 0.1;

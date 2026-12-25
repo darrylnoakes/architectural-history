@@ -40,7 +40,7 @@ export const shoppingCentre: BuildingDef = {
   materials: ['steel frame', 'precast and metal panels', 'precast concrete decks', 'glass', 'asphalt'],
   modelledOn: 'Viva City in Hikone, opened in April 1996 by the Heiwado chain, for the date, the size and the mix of uses. The building itself is generic, not a copy of that one.',
   revisions: [
-    { year: 2023, note: 'Refitted for a town with fewer young families: a national chain of household goods and a stationery store in place of a clothes floor, a clinic and play space, new fronts in white and timber tones, solar panels on the roof and chargers in the car park.' },
+    { year: 2023, note: 'Refitted for a town that shops online too: a national chain of household goods and a stationery store in place of a clothes floor, a clinic and play space, new fronts in white and timber tones, and, in this model, solar panels on the roof and chargers in the car park.' },
   ],
   lookFor: [
     { label: 'Glass entrance with a clock', note: 'The one piece of architecture on the front: a glazed hall that marks the way in and is lit through the evening.', at: [EN, 11.6, 8.2] },
@@ -63,7 +63,7 @@ export const shoppingCentre: BuildingDef = {
       b.box(x1 - x0, 0.2, 2.2, P.concrete, { at: [(x0 + x1) / 2, 0, 40.6], ...j });
       b.box(x1 - x0 - 0.5, 0.65, 1.5, P.hedge, { at: [(x0 + x1) / 2, 0.1, 40.6] });
     }
-    for (const x of [-56, -46, -26, -14, -2, 10, 21, 39, 50]) b.tree(5.2, { at: [x, 0.2, 40.4], color: x % 4 ? P.leaf : P.leafDark });
+    for (const x of [-56, -46, -26, -14, -2, 10, 21, 39, 50]) b.tree(4.8, { at: [x, 0.2, 40.0], color: x % 4 ? P.leaf : P.leafDark });
 
     // ---- the front car park: three double rows of bays, painted lines, planted ends, lamps, cars
     const paint: THREE.BufferGeometry[] = [];
@@ -90,11 +90,11 @@ export const shoppingCentre: BuildingDef = {
     };
     row(17.6, -42, 30, 0.42);
     row(33.0, -29, 25, 0.24);
-    for (let i = 0; i < 9; i++) line(47 + 0, -18 + i * 2.6, 9, true);
+    for (let i = 0; i < 9; i++) line(47, -18 + i * 2.6, 9, true);
     for (let i = 0; i < 8; i++) if (b.chance(0.4)) simpleCar(b, [44.6 + (i % 2) * 5, 0.06, -16.7 + i * 2.6], Math.PI / 2, b.pick(cars), 'car');
     for (const g of paint) b.add(g, P.white, j);
     // arrows on the lanes
-    for (const [x, z, r] of [[-20, 25.2, 1], [12, 25.2, -1], [-35, 36, 0], [30, 36, 2]] as const) b.add(new THREE.ConeGeometry(0.7, 0.02, 3).translate(0, 0, 0).scale(1, 1, 1.6), P.white, { at: [x, 0.08, z], rotY: (r * Math.PI) / 2, ...j });
+    for (const [x, z, r] of [[-20, 25.2, 1], [12, 25.2, -1], [-35, 36, 0], [30, 36, 2]] as const) b.add(new THREE.ConeGeometry(0.7, 0.02, 3).scale(1, 1, 1.6), P.white, { at: [x, 0.08, z], rotY: (r * Math.PI) / 2, ...j });
     for (const [x, z] of [[-24, 25.3], [4, 25.3], [32, 25.3], [48, 8]] as const) {
       b.cyl(0.12, 8, P.steel, { at: [x, 0, z], rTop: 0.08, segs: 6 });
       b.box(2.6, 0.12, 0.4, P.steel, { at: [x, 8, z] });

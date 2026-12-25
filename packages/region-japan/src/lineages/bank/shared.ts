@@ -264,7 +264,7 @@ export function yardWall(b: Builder, len: number, h: number, at: Vec3, facing: F
 
 /** The bank stands to the left of its plot, on a street corner; to the right a side court runs back to the yard. */
 export const BANK = {
-  W: 12.6, D: 11.4, x: -2.9, z: 7.0,
+  W: 12.6, D: 11.4, x: -2.8, z: 7.0,
   /** Base, pent roof, foot of the main eave. */
   base: 1.0, pent: 3.85, eave: 8.1,
   get ZF() { return this.z + this.D / 2; },
@@ -369,7 +369,7 @@ export function blackBank(b: Builder, o: BlackBankState): void {
     b.box(0.14, 1.35, 0.14, P.white, { at: [DOOR_X, 4.35, ZF + 1.75], ...J });
     b.box(0.8, 0.14, 0.14, P.white, { at: [DOOR_X, 5.13, ZF + 1.75], ...J });
   } else {
-    b.sym((s) => b.box(0.18, 2.95, 0.18, tint(P.kuroShikkui, -0.05), { at: [DOOR_X + s * 1.4, 0.15, ZF + 1.05], ...J }));
+    b.sym((s) => b.box(0.13, 2.95, 0.13, tint(P.kuroShikkui, -0.05), { at: [DOOR_X + s * 1.4, 0.15, ZF + 1.05], ...J }));
     b.box(3.3, 0.16, 1.3, tint(P.kuroShikkui, -0.05), { at: [DOOR_X, 3.1, ZF + 0.62], ...J });
     const h = new Bars(b, tint(P.kuroShikkui, 0.04));
     for (const u of spread(9, -1.5, 1.5)) h.box(0.1, 0.1, 1.2, DOOR_X + u, 3.0, ZF + 0.62, 'tb');

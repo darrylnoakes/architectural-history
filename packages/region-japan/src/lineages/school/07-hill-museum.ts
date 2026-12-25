@@ -36,7 +36,7 @@ export const hillMuseum: BuildingDef = {
   influences: ['pei-miho', 'pritzker-generation'],
   lookFor: [
     { label: 'Roof of steel and glass', note: 'Tubes joined in triangles and glazed, in the hip-and-gable form (irimoya) of a Japanese hall. Nothing in it is timber, and yet the outline is known at once.', at: [0, 9.6, 1.6] },
-    { label: 'Louvres', note: 'Slim bars the colour of wood hang under the glass and break the sun into stripes, doing the work of reed blinds and paper screens.', at: [4.6, 6.2, 5.6] },
+    { label: 'Louvres', note: 'Slim bars the colour of wood hang close under the glass, showing through it, and break the sun into stripes, doing the work of reed blinds and paper screens.', at: [4.6, 7.4, 5.3] },
     { label: 'Limestone walls', note: 'Warm French limestone, the kind Pei had used at the Louvre in Paris, runs from outside to inside without a break.', at: [17, 3.6, 3.4] },
     { label: 'Buried wings', note: 'The galleries lie under terraces of earth planted with trees, so from the air there is almost nothing to see.', at: [19, 7.4, -8] },
     { label: 'Court with one pine', note: 'A walled garden of raked gravel open to the sky brings daylight into the buried rooms.', at: [-19, 3.8, -6] },
@@ -106,7 +106,7 @@ function hill(b: Builder): void {
     const T = (i * 7 + j * 5) % 4 === 0 ? shade : turf;
     T.push(...v(x0, z0), ...v(x0, z1), ...v(x1, z1), ...v(x0, z0), ...v(x1, z1), ...v(x1, z0));
   }
-  for (const [T, c] of [[turf, P.grass], [shade, mix(P.grass, P.leaf, 0.5)]] as const) {
+  for (const [T, c] of [[turf, P.grass], [shade, mix(P.grass, P.leaf, 0.14)]] as const) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(T), 3));
     g.computeVertexNormals();
@@ -146,7 +146,6 @@ function skylight(b: Builder, x: number, z: number): void {
 
 /** The glazed hall: limestone piers, a glass front with a round doorway, and the hip-and-gable roof of steel tube. */
 function hall(b: Builder): void {
-  const cz = (HZ0 + HZ1) / 2;
   block(b, -HX, HX, HZ0, HZ1, 0, FL, stone, Q);
   // side and back walls, up out of the mound; the sides show above the turf only at the front
   const top = FL + HW + 0.6;
@@ -161,14 +160,13 @@ function hall(b: Builder): void {
   b.panel(0.08, 3.4, tube, { at: [0, FL + 0.15, HZ1], depth: 0.08 });
   b.panel(3.4, 0.08, tube, { at: [0, FL + 1.85, HZ1], depth: 0.08 });
 
-  // ---- the roof. Eave rectangle, then the foot of the gable, then the ridge (running front to back? no: across)
+  // ---- the roof. Eave rectangle, then the foot of the gable, then the ridge, which runs across
   const y0 = top, y1 = top + 2.0, y2 = top + 4.1;
   const ex = HX + 1.5, ez0 = HZ0 - 1.0, ez1 = HZ1 + 1.5; // eaves
   const gx = HX - 2.0; // where the gables stand
   const span = (ez1 - ez0) / 2, mz = (ez0 + ez1) / 2;
   const k = (y1 - y0) / (y2 - y0); // how far up the front slope the hip ends
   const hz = span * (1 - k); // half-depth of the roof at the foot of the gable
-  void cz;
   const f = (x: number, y: number, z: number): Vec3 => [x, y, z];
   const slopeZ = (t: number, s: number) => mz + s * span * (1 - t); // t 0 at the eave, 1 at the ridge
   const Y = (t: number) => y0 + (y2 - y0) * t;
@@ -214,11 +212,14 @@ function hall(b: Builder): void {
     for (const e of [1, -1]) bar([s * (gx + 0.7), y1, mz + e * hz], [s * (gx + 0.7), y2, mz], 0.2);
   }
   bar([-gx - 0.9, y2 + 0.08, mz], [gx + 0.9, y2 + 0.08, mz], 0.24);
-  // louvres: wood-coloured bars close under the glass of the front slope and the eave
-  for (let i = 1; i < 12; i++) {
-    const t = (i / 12) * 0.98;
-    b.box(2 * X(t) - 0.5, 0.09, 0.05, wood, { at: [0, Y(t) - 0.22, slopeZ(t, 1) - 0.05], ...Q });
-    if (i % 2) b.box(2 * X(t) - 0.5, 0.09, 0.05, wood, { at: [0, Y(t) - 0.22, slopeZ(t, -1) + 0.05], ...Q });
+  // louvres: wood-coloured bars. They hang under the glass; the kit's glass is opaque, so they are drawn
+  // a hair above it, as they show through it from outside
+  for (let i = 1; i < 26; i++) {
+    const t = i / 26;
+    if (Math.abs(t - k) < 0.01) continue;
+    const w = 2 * (t < k ? X(t) : gx + 0.7) - 0.4;
+    for (const s of [1, -1]) if (s > 0 || i % 2) b.box(w, 0.03, 0.09, wood, { at: [0, Y(t) - 0.005, slopeZ(t, s)], ...Q });
+    if (t < k) b.sym((s) => b.box(0.09, 0.03, 2 * (span + (hz - span) * (t / k)) - 0.4, wood, { at: [s * X(t), Y(t) - 0.005, mz], ...Q }));
   }
   b.box(2 * HX, 0.3, 0.3, wood, { at: [0, y0 - 0.32, HZ1 + 0.1], ...Q });
   // branching struts carry the eave from the piers
@@ -271,6 +272,6 @@ function bridge(b: Builder): void {
     const n = s > 0 ? i - 2 : A - 2 - i;
     for (const d of [0, 1]) b.beam(at(i), [s * 1.4, y, 21.4 - n * 3.2 - d * 1.6], 0.035, 0.035, P.white, Q);
   }
-  b.sym((s) => block(b, s * 2.6 - 0.9, s * 2.6 + 0.9 + 0, 24.6, 26.4, 0, 0.5, stone, Q));
+  b.sym((s) => block(b, s * 2.6 - 0.9, s * 2.6 + 0.9, 24.6, 26.4, 0, 0.5, stone, Q));
   ground(b, -4, 4, 25, 26.9, P.paving, 0.06);
 }

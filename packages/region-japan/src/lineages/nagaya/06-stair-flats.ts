@@ -26,8 +26,8 @@ export const stairFlats: BuildingDef = {
   date: 'c. 1972',
   summary:
     'Most young workers who came to town in the boom years never lived in a danchi. They rented a room or two in a mokuchin apato, a “wooden rented apartment”: a timber frame covered in wire mesh and cement mortar, two storeys of flats in a row, with their doors on an open gallery. ' +
-    'A local builder could put one up in a few months. The owner was often a farmer whose paddy had a road beside it; rent paid better than rice, and residential land was taxed more lightly. ' +
-    'The walls are thin, the rooms hot in summer, and the steel stair rings underfoot. After the earthquake code of 1981 such buildings were below standard, and as the tenants grew old most were pulled down for parking.',
+    'A local builder could put one up in a few months. The owner was often a farmer whose paddy had a road beside it, and rent paid better than rice. ' +
+    'The walls are thin, the rooms hot in summer, and the steel stair rings underfoot. After the earthquake code of 1981 such buildings were below standard, and as the tenants grew old many were pulled down, often for parking.',
   materials: ['light timber frame', 'cement mortar on wire mesh', 'coloured sheet-metal roof', 'steel stair and gallery', 'aluminium windows'],
   lookFor: [
     { label: 'Outside steel stair', note: 'Prefabricated and bolted on at the end, so no floor space is lost inside. The upstairs tenants’ comings and goings were heard by everyone.', at: [6.8, 1.7, 3.2] },

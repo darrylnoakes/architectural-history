@@ -40,12 +40,12 @@ export const PLUM = mix(P.white, 0xe9c9c6, 0.35);
 export function blossomTree(b: Builder, h: number, at: Vec3, color: number = BLOSSOM): void {
   b.group({ at, rotY: b.range(0, 6.28) }, () => {
     b.cyl(h * 0.055, h * 0.34, P.oakDark, { segs: 5, rTop: h * 0.042 });
-    for (const [a, r] of [[0.4, 0.26], [2.5, 0.24], [4.6, 0.25]] as const) {
+    for (const [a, r] of [[0.4, 0.25], [3.4, 0.27]] as const) {
       const x = Math.sin(a) * h * r, z = Math.cos(a) * h * r;
       b.beam([0, h * 0.3, 0], [x, h * 0.58, z], h * 0.035, h * 0.035, P.oakDark, Q);
-      b.blob(h * 0.25, tint(color, b.range(-0.02, 0.02)), { at: [x, h * 0.66, z], stretch: [1.15, 0.72, 1.15] });
+      b.blob(h * 0.28, tint(color, b.range(-0.02, 0.02)), { at: [x, h * 0.66, z], stretch: [1.15, 0.72, 1.15] });
     }
-    b.blob(h * 0.22, color, { at: [0, h * 0.84, 0], stretch: [1.2, 0.72, 1.2] });
+    b.blob(h * 0.27, color, { at: [h * 0.1, h * 0.82, 0], stretch: [1.2, 0.7, 1.2] });
   });
 }
 
@@ -217,7 +217,7 @@ export function sash(b: Builder, w: number, h: number, frame: number, at: Vec3, 
     edge(-r, hs, -r, 0);
     quad(G, -r + bd, r - bd, bd, o?.round ? hs : h - bd, d - 0.025);
     if (o?.round) {
-      const N = 8;
+      const N = 6;
       for (let i = 0; i < N; i++) {
         const a = Math.PI - (i * Math.PI) / N, c = Math.PI - ((i + 1) * Math.PI) / N;
         const p = (k: number, ang: number): [number, number] => [Math.cos(ang) * k, hs + Math.sin(ang) * k];

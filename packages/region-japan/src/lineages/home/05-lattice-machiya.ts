@@ -15,7 +15,7 @@ export const latticeMachiya: BuildingDef = {
   summary:
     'The new castle town is laid out in plots about 7 m wide and four times as deep, and this is what a merchant or craftsman builds on one: a deep house with its eaves to the street, touching or nearly touching its neighbours. ' +
     'Above the shop is a low storey (tsushi-nikai) for stores and servants, lit by slots in the plaster. A fixed lattice lets the household see the street without being seen, and the walls are of earth, thick enough to slow a fire a little. ' +
-    'The roof is still of boards under stones. Tile was heavy, dear and thought above a townsman’s station, so the grey town of later pictures did not exist yet.',
+    'The roof is still of boards under stones. Tile was heavy, dear and thought above a townsman’s station: at most a storehouse had it, and the grey town of later pictures did not exist yet.',
   materials: ['cedar and cypress posts on stones', 'split boards, bamboo and stones', 'earth plaster', 'white lime plaster round the upper windows'],
   influences: ['castle-town'],
   revisions: [
@@ -81,8 +81,8 @@ export const latticeMachiya: BuildingDef = {
     if (!boxed) {
       pent(b, ...mm(-0.05, W + 0.05), FRONT, 2.75, FRONT + 0.95, 2.36, tiled ? 'tile' : 'board', tiled ? P.ibushiTileOld : P.kokera, { stones: 1.2 });
       if (tiled) {
-        // the bamboo gutter and its down-pipe
-        new Geo().box(...mm(-0.1, W + 0.1), 2.3, 2.38, FRONT + 0.95, FRONT + 1.05, true).box(X(0.05) - 0.04, X(0.05) + 0.04, 0, 2.34, FRONT + 0.96, FRONT + 1.04).put(b, P.bamboo);
+        // the bamboo gutter
+        new Geo().box(...mm(-0.1, W + 0.1), 2.3, 2.38, FRONT + 0.95, FRONT + 1.05, true).put(b, P.bamboo);
       }
     }
     // ---- inside

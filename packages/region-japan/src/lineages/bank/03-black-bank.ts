@@ -57,7 +57,7 @@ export const blackBankDef: BuildingDef = {
     for (let i = 0; i < 4; i++) b.box(0.8, 0.5, 0.6, P.sugiBoard, { at: [-8.4 + (i % 2) * 0.85, 0.02 + Math.floor(i / 2) * 0.5, -1.2] });
 
     // ---- the street: a timber pole, a lamp at the corner
-    utilityPole(b, 'timber', [6.4, 0, 14.4], Math.PI / 2, { h: 8, wires: 3 });
+    utilityPole(b, 'timber', [6.4, 0, 14.1], Math.PI / 2, { h: 8, wires: 3 });
     lamp(b, 'gas', [-9.3, 0, 14.3], 0);
     if (!church) {
       signboard(b, 0.5, 2.0, P.hinokiAged, P.black, [DOOR_X - 1.75, 1.3, ZF]);

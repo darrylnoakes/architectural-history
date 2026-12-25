@@ -1,5 +1,5 @@
-import { P, car, pine, tint, type BuildingDef } from '@ah/kit';
-import { Geo, acUnit, aerial, shrub, tileRoof, type Shell } from './shared';
+import { P, car, mulberry32, pine, tint, type BuildingDef } from '@ah/kit';
+import { Geo, acUnit, aerial, shrub, tileRoof, vegBed, type Shell } from './shared';
 
 /*
  * Stands alone on a plot 13 × 15 (x ±6.5, z ±7.5), front to a new estate road. The house is 8 × 7
@@ -144,6 +144,11 @@ export const estateHouse: BuildingDef = {
     const D = new Geo();
     for (const e of [-1, 1]) D.box(-2.9 + e * 1.3, -2.84 + e * 1.3, 0, 1.75, 3.7, 3.76);
     D.box(-4.4, -1.4, 1.62, 1.66, 3.71, 3.75, true).put(b, al);
+    // a steel shed and a kitchen garden at the back
+    b.box(1.8, 1.9, 0.9, tint(P.cladGreen, 0.12), { at: [4.6, 0, -6.4], jitter: false });
+    b.box(1.95, 0.07, 1.05, P.cladWhite, { at: [4.6, 1.9, -6.4], jitter: false });
+    b.panel(0.85, 1.7, P.cladWhite, { at: [4.2, 0.08, -5.95], depth: 0.03 });
+    vegBed(b, 2.2, 2.6, [4.6, 0, -3.6], mulberry32(b.seed + 3));
     aerial(b, [X(2.6), EAVE + 1.65, zc]);
 
     // ---- siding, and the dish

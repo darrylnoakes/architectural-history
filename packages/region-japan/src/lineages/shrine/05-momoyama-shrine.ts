@@ -16,7 +16,7 @@ export const momoyamaShrine: BuildingDef = {
   modelledOn:
     'Tsukubusuma Shrine on Chikubu island, Lake Biwa, for the carving, lacquer and gilt: the core of its hall is said to have been brought there in 1602, from Fushimi castle by the old account, or from the mausoleum of Hideyoshi as now more often thought. The gate follows those of Hiyoshi Taisha, Sakamoto, rebuilt from 1586. The arrangement is generic.',
   lookFor: [
-    { label: 'Painted carving', note: 'Peonies, birds and leaves in high relief fill panels and struts that earlier builders left plain.', at: [3.1, 2.7, HONDEN_AT[2] + 0.8] },
+    { label: 'Painted carving', note: 'Peonies, birds and leaves in high relief fill panels and struts that earlier builders left plain.', at: [3.1, 3.3, HONDEN_AT[2] + 0.8] },
     { label: 'Undulating gable (karahafu)', note: 'A gable that swells in the middle and dips to the sides, a sign of rank on gates, palaces and shrines of this age.', at: [0, 4.6, FZ + 5.1] },
     { label: 'Two-storey gate (romon)', note: 'A balcony on brackets, and only one roof, above it. Seated archers guard it where a temple gate would have muscular kings.', at: [2.4, 5.0, 20.3] },
     { label: 'Dance stage (maidono)', note: 'An open floor where shrine maidens danced for the god, set on the line between gate and hall. Many shrines of Omi keep one.', at: [2.5, 1.5, 11.1] },

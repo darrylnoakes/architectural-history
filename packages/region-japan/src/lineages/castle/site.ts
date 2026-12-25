@@ -25,7 +25,7 @@ const TIMBER = P.sugiBoard;
 /** The stone terraces: the same stones from 1606 to today, only the ground on top changes. */
 function terraces(b: Builder, ground: number, court: number) {
   const stone = { style: 'uchikomi' as const, moss: P.ishigakiMoss, corner: tint(P.ishigaki, 0.04) };
-  b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, 0, -17.75], ...stone, stone: 2.4, top: ground });
+  b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, 0, -17.75], ...stone, stone: 2.7, top: ground });
   b.stoneBase(22, 18, MAIN, P.ishigaki, { at: [23, 0, 29], ...stone, stone: 1.8, top: ground, seed: 5 });
   b.stoneBase(66, 32, INNER - MAIN, ROCK, { at: [1, MAIN, -25], style: 'nozura', batter: 0.55, stone: 3.0, top: court, moss: P.ishigakiMoss, seed: 7 });
   // steps up to the inner bailey, and the long stair to the gate bailey
@@ -260,7 +260,7 @@ export function castle(b: Builder, phase: Phase) {
   const way = phase === 'edo' ? P.gravel : phase === 'park' ? mix(P.earth, P.gravel, 0.5) : P.gravel;
   b.box(9.4, 0.07, 18, way, { at: [4.8, 0, 38.8], jitter: false });
   b.box(5.4, 0.07, 19.6, way, { at: [3.4, 0, 20.1], jitter: false });
-  b.box(36, 0.07, 7.4, way, { at: [24.1, 0, 14.0], jitter: false });
+  b.box(35.4, 0.07, 7.4, way, { at: [23.8, 0, 14.0], jitter: false });
   for (const [x, z, h] of HIGH_PINES) pine(b, h, [x, INNER, z], { seed: Math.round(x + 40), pads: 3, rotY: x });
 
   if (phase === 'edo') edo(b, look);

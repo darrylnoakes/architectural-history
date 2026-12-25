@@ -27,7 +27,7 @@ export const palisadeFort: BuildingDef = {
     { label: 'Cut terrace (kuruwa)', note: 'The hilltop is scraped level in steps, and the earth is thrown over the edge to steepen the slope below; the word later means any enclosure of a castle.', at: [-24, 1.2, 21.9] },
     { label: 'Brush barrier (sakamogi)', note: 'Whole branches laid with their sharpened ends outward, the barbed wire of the period.', at: [-19, 2.6, 22.6] },
     { label: 'Plank shields (tatedate)', note: 'Boards as tall as a man, each propped on a leg, that archers stood behind; they were carried to wherever they were needed.', at: [-7, 3.6, 17.8] },
-    { label: 'Lookout (yagura)', note: 'A platform on four posts with a railing of boards. The word yagura later came to mean the turrets of a stone castle.', at: [-9, 12.4, -15.4] },
+    { label: 'Lookout (yagura)', note: 'A platform on four posts with a railing of boards. The word yagura later came to mean the turrets of a stone castle.', at: [-9, 11.8, -15.0] },
   ],
   build(b) {
     const turf = mix(P.turf, P.grassDry, 0.35), bare = mix(P.earth, P.soil, 0.25), floor = mix(P.earth, P.grassDry, 0.4);
@@ -42,6 +42,8 @@ export const palisadeFort: BuildingDef = {
     timberBridge(b, GATE, 23.2, 37.4, 0.3, 2.2, -2.4, timber, { rail: false, trestles: [30.2, 34] });
     // a trodden ramp with log steps up through the edge of the terrace
     flight(b, 2.6, 0, LOW, 3.4, 6, mix(P.earth, P.oak, 0.35), [GATE, 0, 24.2]);
+
+    flight(b, 2.8, LOW, HIGH, 3.4, 6, mix(P.earth, P.oak, 0.35), [2, 0, -2.4]);
 
     // the palisade of the lower terrace, open at the gate, and a shorter one round the top
     const south: Pt[] = [[-31.8, 17.6], [-12, 21.6], [GATE - 1.6, 20.9]];

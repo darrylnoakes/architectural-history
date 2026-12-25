@@ -68,7 +68,7 @@ export const slabSchool: BuildingDef = {
       }
       for (const [p, q] of fronts) sash(b, q - p - 0.52, 1.95, alu, [(p + q) / 2, y + 0.86, Z1 - 0.33], '+z', { cols: 4, rows: 1, border: 0.06, bar: 0.05, depth: 0.12 });
       // the corridor side: a continuous band of windows and the wash basins' small lights
-      for (const x of spread(11, X0, X1)) sash(b, 4.9, 1.45, alu, [x, y + 1.15, Z0], '-z', { cols: 5, rows: 1, border: 0.06, bar: 0.05 });
+      for (const x of spread(9, X0, X1)) sash(b, 6.4, 1.45, alu, [x, y + 1.15, Z0], '-z', { cols: 4, rows: 1, border: 0.06, bar: 0.05 });
       for (const [x, s] of [[X0, '-x'], [X1, '+x']] as const) b.panel(1.2, 2.1, P.cladGrey, { at: [x, y + 0.02, Z0 + 1.6], facing: s });
     }
 
@@ -136,9 +136,9 @@ export const slabSchool: BuildingDef = {
     b.sym((s) => {
       b.box(1.1, 1.9, 0.6, conc, { at: [GX + s * 3.6, 0, 26.6], ...Q });
       const far = s * 40.2;
-      railFence(b, [GX + s * 4.2, 26.6], [far, 26.6], 1.7, P.cladGreen, { step: 3.4, rails: [0.08, 0.52, 0.97], t: 0.07 });
-      railFence(b, [far, 26.6], [far, -27.4], 1.7, P.cladGreen, { step: 4.4, rails: [0.08, 0.52, 0.97], t: 0.07 });
-      for (const x of s > 0 ? [5.2, 12.4, 19.6] : [-10.6, -18, -25.4]) blossomTree(b, b.range(5.6, 6.6), [x, 0, 25]);
+      railFence(b, [GX + s * 4.2, 26.6], [far, 26.6], 1.7, P.cladGreen, { step: 4.4, rails: [0.08, 0.97], t: 0.07 });
+      railFence(b, [far, 26.6], [far, -27.4], 1.7, P.cladGreen, { step: 4.4, rails: [0.08, 0.97], t: 0.07 });
+      for (const x of s > 0 ? [7, 17] : [-12, -21]) blossomTree(b, b.range(5.6, 6.6), [x, 0, 25]);
     });
     railFence(b, [-40.2, -27.4], [40.2, -27.4], 1.7, P.cladGreen, { step: 4.4, rails: [0.08, 0.97], t: 0.07 });
     b.panel(0.4, 1.3, P.bronze, { at: [GX - 3.6, 0.4, 26.9], facing: '+z' });
@@ -146,7 +146,7 @@ export const slabSchool: BuildingDef = {
     b.group({ at: [GX + 5.6, 0.08, 26.25] }, () => {
       b.box(6.0, 0.12, 0.08, P.steel, { at: [0, 0.05, 0], ...Q });
       b.box(6.0, 0.08, 0.08, P.steel, { at: [0, 1.3, 0], ...Q });
-      for (let i = 0; i <= 12; i++) b.box(0.05, 1.25, 0.05, P.steel, { at: [-3 + i * 0.5, 0.08, 0], ...Q });
+      for (let i = 0; i <= 8; i++) b.box(0.05, 1.25, 0.05, P.steel, { at: [-3 + i * 0.75, 0.08, 0], ...Q });
     });
     utilityPole(b, 'concrete', [38.8, 0, 25.2], Math.PI / 2, { lamp: false });
     b.collider(X1 - X0, Z1 - Z0, { at: [(X0 + X1) / 2, 0, (Z0 + Z1) / 2] });
@@ -200,15 +200,15 @@ export const slabSchool: BuildingDef = {
         if (i % 2 === 0) b.box(q - p - 0.66, 1.8, 0.04, P.sidingGrey, { at: [(p + q) / 2, PL + 2 * FH + 0.93, Z1 - 0.18], ...Q });
       });
     } else {
-      for (let i = 0; i < 5; i++) bicycle(b, [-24.6 + i * 0.8, 0.04, -14.6], Math.PI / 2, i % 2 ? P.cladBlue : P.black);
+      for (let i = 0; i < 3; i++) bicycle(b, [-24.6 + i * 0.8, 0.04, -14.6], Math.PI / 2, i % 2 ? P.cladBlue : P.black);
     }
   },
 };
 
 /** The running track: white lines on the sand in an oval, w and d its half-lengths. */
 function track(b: Builder, cx: number, cz: number, w: number, d: number): void {
-  const M = 18;
-  for (const k of [1, 0.86]) {
+  const M = 16;
+  for (const k of [1]) {
     for (let i = 0; i < M; i++) {
       const p = (j: number) => {
         const a = (j / M) * Math.PI * 2;
@@ -231,7 +231,7 @@ function gymnasium(b: Builder): void {
   b.vault(w + 0.9, d + 0.9, P.totanBlue, { at: [cx, h, cz], squash: 0.34, segs: 12, ...Q });
   b.box(w + 1.0, 0.22, d + 1.0, P.white, { at: [cx, h - 0.1, cz], ...Q });
   // standing seams across the curve, as a few raised ribs
-  for (const z of spread(7, z0, z1)) b.vault(w + 1.0, 0.12, tint(P.totanBlue, -0.05), { at: [cx, h, z], squash: 0.345, segs: 12, ...Q });
+  for (const z of spread(5, z0, z1)) b.vault(w + 1.0, 0.12, tint(P.totanBlue, -0.05), { at: [cx, h, z], squash: 0.345, segs: 12, ...Q });
   for (const [x, f] of [[x1, '+x'], [x0, '-x']] as const) {
     for (const z of spread(6, z0, z1)) {
       sash(b, 3.7, 1.5, P.aluminium, [x, 4.9, z], f, { cols: 4, rows: 1, bar: 0.05 });

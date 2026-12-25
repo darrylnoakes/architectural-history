@@ -37,12 +37,12 @@ export function keep(b: Builder, k: KeepLook) {
 
   b.group({ at: [0, base, 0] }, () => {
     const wallOpt = { jitter: false as const, glow: k.lit };
-    const roof = { color: k.tile, ridgeColor: k.tileOld, soffit: P.shikkui, ribs: 1.45 };
+    const roof = { color: k.tile, ridgeColor: k.tileOld, soffit: P.shikkui, ribs: 1.6 };
     const g = { roof: k.tile, ridge: k.tileOld, barge: P.shikkui, wall: k.wall, lit: k.lit };
 
     // ---- the first storey: black boarding below, plaster above
     b.box(W1, eave[0] + 0.35, D1, k.wall, { ...wallOpt });
-    boarding(b, W1, D1, 1.35, [0, 0, 0]);
+    boarding(b, W1, D1, 1.35, [0, 0, 0], { step: 1.4 });
     for (const s of [1, -1] as const) {
       shuttered(b, [-8, -4.9, -1.6, 1.6, 4.9, 8], 1.25, 1.25, [0, 1.25, (s * D1) / 2], s > 0 ? '+z' : '-z');
       shuttered(b, [-4.4, 0, 4.4], 1.25, 1.25, [(s * W1) / 2, 1.25, 0], s > 0 ? '+x' : '-x');
@@ -88,7 +88,7 @@ export function keep(b: Builder, k: KeepLook) {
   b.stoneBase(6.4, 8.4, base, ROCK, { at: [-14.3, 0, -1.5], batter: 1.1, stone: 1.6, curve: 0.5, style: 'nozura', moss: P.ishigakiMoss, seed: 3 });
   b.group({ at: [-14.1, base, -1.5] }, () => {
     b.box(8.4, 2.95, 7.8, k.wall, { at: [0.6, 0, 0], jitter: false, glow: k.lit });
-    boarding(b, 6.2, 7.8, 1.0, [-0.5, 0, 0], { sides: ['+z', '-z', '-x'] });
+    boarding(b, 6.2, 7.8, 1.0, [-0.5, 0, 0], { step: 1.6, sides: ['+z', '-z', '-x'] });
     shuttered(b, [-2.2, 2.2], 1.1, 1.0, [-3.6, 1.05, 0], '-x');
     shuttered(b, [-1.4], 1.1, 1.0, [0, 1.05, -3.9], '-z');
     irimoya(b, 6.4, 7.8, 2.3, [-0.4, 2.95, 0], roof, { ridge: 'z', overhang: 0.95, gableAt: 0.3, wall: k.wall });
@@ -96,7 +96,7 @@ export function keep(b: Builder, k: KeepLook) {
   b.stoneBase(4.6, 12.4, 2.0, ROCK, { at: [-15.1, 0, 8.6], batter: 0.6, stone: 1.5, curve: 0.4, style: 'nozura', moss: P.ishigakiMoss, seed: 4, only: ['+z', '+x', '-x'] });
   b.group({ at: [-15.1, 2.0, 8.6] }, () => {
     b.box(4.2, 2.9, 12.2, k.wall, { jitter: false, glow: k.lit });
-    boarding(b, 4.2, 12.2, 1.0, [0, 0, 0], { sides: ['+z', '+x', '-x'] });
+    boarding(b, 4.2, 12.2, 1.0, [0, 0, 0], { step: 1.6, sides: ['+z', '+x', '-x'] });
     shuttered(b, [-3.6, 0, 3.6], 1.1, 1.0, [-2.1, 1.05, 0], '-x');
     shuttered(b, [-1.6, 1.8], 1.1, 1.0, [2.1, 1.05, 0], '+x');
     kirizuma(b, 4.2, 12.4, 1.75, k.tile, { at: [0, 2.9, 0], ...small, ridge: 'z', overhang: 0.8, verge: 0.5 });
@@ -105,7 +105,7 @@ export function keep(b: Builder, k: KeepLook) {
   // ---- the way in: a low porch against the foot of the base, with a stair behind it (the genkan)
   b.group({ at: [4.5, 0, D1 / 2 + 1.9] }, () => {
     b.box(4.2, 2.5, 3.4, k.wall, { jitter: false, glow: k.lit });
-    boarding(b, 4.2, 3.4, 0.9, [0, 0, 0], { sides: ['+x', '-x'] });
+    boarding(b, 4.2, 3.4, 0.9, [0, 0, 0], { step: 1.6, sides: ['+x', '-x'] });
     const T = new Bag();
     T.quad([-1, 0.05, 1.74], [1, 0.05, 1.74], [1, 2.1, 1.74], [-1, 2.1, 1.74]);
     T.add(b, VOID, { jitter: false });

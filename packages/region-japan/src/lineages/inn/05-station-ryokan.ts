@@ -53,7 +53,7 @@ export const stationRyokan: BuildingDef = {
           continue;
         }
         const h = k === 0 ? 2.1 : k === 1 ? 1.95 : 1.85;
-        screens(b, hw - 0.2, h, wood, [hx, F[k] + (k ? 0.3 : fl), z], f, { leaves: f === '+z' ? n * 2 : n, lower: 0.26, cells: [2, f === '+z' ? 3 : 2], pane: P.windowDark });
+        screens(b, hw - 0.2, h, wood, [hx, F[k] + (k ? 0.3 : fl), z], f, { leaves: f === '+z' ? n * 2 : n, lower: 0.26, cells: [1, f === '+z' ? 3 : 2], pane: P.windowDark });
       }
     }
     for (const f of ['-x', '+x'] as const) {

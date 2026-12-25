@@ -138,7 +138,7 @@ export const paddyFactory: BuildingDef = {
       const x = -30 + i * 2.6;
       b.cyl(0.07, i === 1 ? 10.5 : 9.5, P.aluminium, { at: [x, 0, 21], rTop: 0.045, segs: 6 });
       b.box(1.7, 1.1, 0.03, c, { at: [x + 0.88, (i === 1 ? 10.5 : 9.5) - 1.3, 21], jitter: false });
-      if (i === 0) b.log(0.3, 0.05, P.vendingRed, { at: [x + 0.88, 7.95 + 0.5 - 0.0, 21], axis: 'z', segs: 12, jitter: false });
+      if (i === 0) b.log(0.3, 0.05, P.vendingRed, { at: [x + 0.88, 8.45, 21], axis: 'z', segs: 12, jitter: false });
       if (i === 2) greenCross(b, 1.0, x + 0.88, 8.25, 21, '+z');
     }
     b.box(24, 0.7, 0.9, P.hedge, { at: [-31, 0, 18.4] });
@@ -146,7 +146,6 @@ export const paddyFactory: BuildingDef = {
 
     // ---- bicycle and motorcycle sheds along the fence
     bikeShed(b, 26, [-30.5, 0.04, 28], P.totanBlue, 11, Math.PI);
-    b.box(0.12, 0.02, 0.12, P.white, { at: [-9, 0.04, 27], jitter: false });
 
     // ---- the gate, the gatehouse and a mesh fence
     const gx = -2;

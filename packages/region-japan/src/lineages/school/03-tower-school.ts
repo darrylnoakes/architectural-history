@@ -61,7 +61,7 @@ export const towerSchool: BuildingDef = {
     ground(b, -15, 15, -20, 18.6, tint(P.earth, 0.15), 0.04);
     ground(b, -1.3, 1.3, F + 3.6, 18.6, P.paving, 0.08);
     b.sym((s) => {
-      railFence(b, [s * 2.2, 18.4], [s * 14.8, 18.4], 1.3, white, { step: 0.7, rails: [0.35, 0.82], t: 0.09 });
+      railFence(b, [s * 2.2, 18.4], [s * 14.8, 18.4], 1.3, white, { step: 0.9, rails: [0.35, 0.82], t: 0.09 });
       b.box(0.5, 2.3, 0.5, P.ishigaki, { at: [s * 1.95, 0, 18.4] });
       b.box(0.62, 0.14, 0.62, P.jinshanGranite, { at: [s * 1.95, 2.3, 18.4] });
       b.box(0.3, 0.42, 0.3, P.windowLit, { at: [s * 1.95, 2.44, 18.4], ...Q });
@@ -194,7 +194,7 @@ export const towerSchool: BuildingDef = {
 
 /** The blue plaster hood over a round-headed window, and its sill. */
 function hood(b: Builder, w: number, h: number, at: Vec3, f: '+z' | '-z' | '+x' | '-x'): void {
-  const r0 = w / 2 + 0.02, r1 = r0 + 0.13, hs = h - w / 2, N = 6;
+  const r0 = w / 2 + 0.02, r1 = r0 + 0.13, hs = h - w / 2, N = 5;
   const T: number[] = [];
   const d = 0.12;
   for (let i = 0; i < N; i++) {

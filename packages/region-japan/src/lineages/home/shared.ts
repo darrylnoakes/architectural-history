@@ -201,11 +201,16 @@ export function tileRoof(b: Builder, o: Shell, x0: number, x1: number, o2: { col
   const zc = (o.zf + o.zb) / 2;
   const y = (z: number) => slopeY(o, z) + o.thick;
   const G = new Geo();
-  const cols = Math.max(2, Math.round((x1 - x0) / (o2.roll ?? 0.55)));
+  // the rolls stand on one grid, so that a roof built in two parts shows no seam
+  const roll = o2.roll ?? 0.55;
+  const [e0, e1] = o2.ends ?? [true, true];
+  const at: number[] = [];
+  if (e0) at.push(x0 + 0.05);
+  for (let k = Math.ceil((x0 + (e0 ? 0.25 : 0)) / roll); k * roll < x1 - (e1 ? 0.25 : 0); k++) at.push(k * roll);
+  if (e1) at.push(x1 - 0.05);
   for (const front of [true, false]) {
     const zs = ts(o, front, n);
-    for (let c = 0; c <= cols; c++) {
-      const x = Math.min(x1 - 0.05, Math.max(x0 + 0.05, x0 + ((x1 - x0) * c) / cols));
+    for (const x of at) {
       for (let i = 0; i < n; i++) {
         const [za, zb] = [zs[i], zs[i + 1]];
         G.quad([x - 0.05, y(za), za], [x, y(za) + 0.055, za], [x, y(zb) + 0.055, zb], [x - 0.05, y(zb), zb]);
@@ -216,7 +221,6 @@ export function tileRoof(b: Builder, o: Shell, x0: number, x1: number, o2: { col
   G.put(b, tint(color, -0.045));
   const R = y(zc);
   const rh = o2.ridgeH ?? 0.26;
-  const [e0, e1] = o2.ends ?? [true, true];
   const T = new Geo().box(x0, x1, R - 0.1, R + rh, zc - 0.13, zc + 0.13).box(x0, x1, R + rh, R + rh + 0.07, zc - 0.17, zc + 0.17, true);
   // the end tiles
   if (e0) T.box(x0 - 0.06, x0 + 0.04, R - 0.12, R + rh + 0.2, zc - 0.22, zc + 0.22);
@@ -611,19 +615,14 @@ export function wings(b: Builder, xs: number[], zw: number, y0: number, y1: numb
   }
 }
 
-/** A flat modern sign with a few strokes for writing (never characters), on a surface facing +Z. */
+/** A flat modern sign with a plain mark and two bars where the writing would be (never characters), on a surface facing +Z. */
 export function sign(b: Builder, x: number, y: number, z: number, w: number, h: number, ground: number, ink: number, lit = false): void {
   b.panel(w, h, ground, { at: [x, y, z], depth: 0.07, glow: lit });
-  const G = new Geo();
-  const n = 4;
-  const c = Math.min(h * 0.6, (w / n) * 0.62);
-  for (let i = 0; i < n; i++) {
-    const cx = x - w * 0.36 + (i * w * 0.72) / (n - 1);
-    const y0 = y + (h - c) / 2;
-    G.box(cx - c / 2, cx + c / 2, y0 + c * 0.72, y0 + c * 0.86, z + 0.07, z + 0.09).box(cx - c * 0.07, cx + c * 0.07, y0, y0 + c, z + 0.07, z + 0.09);
-    if (i % 2) G.box(cx - c * 0.38, cx + c * 0.38, y0 + c * 0.2, y0 + c * 0.32, z + 0.07, z + 0.09);
-  }
-  G.put(b, ink);
+  const d = h * 0.62;
+  b.panel(d, d, ink, { at: [x - w / 2 + d * 0.5 + h * 0.25, y + (h - d) / 2, z + 0.07], shape: 'circle', depth: 0.015 });
+  const x0 = x - w / 2 + d + h * 0.5;
+  const x1 = x + w / 2 - h * 0.3;
+  new Geo().box(x0, x1, y + h * 0.48, y + h * 0.74, z + 0.07, z + 0.085).box(x0, x0 + (x1 - x0) * 0.7, y + h * 0.24, y + h * 0.34, z + 0.07, z + 0.085).put(b, ink);
 }
 
 /** Corrugated or ribbed sheet over a wall facing +Z: a flat sheet with thin upright ribs. */

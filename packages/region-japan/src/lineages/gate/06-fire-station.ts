@@ -34,7 +34,7 @@ export const fireStation: BuildingDef = {
   summary:
     'Since 1948 fire-fighting has been a service of the town itself, separate from the police, and in the 1960s professional crews moved into stations like this one. ' +
     'It is a plain frame of reinforced concrete: three red doors at street level, offices and dormitories above, and a slim tower for drying hoses, practising rescues and carrying the siren. ' +
-    'Nobody looks for smoke from the tower any more. From the 1960s the telephone number 119 brings the calls, and ambulances soon go out more often than the engines. ' +
+    'Nobody looks for smoke from the tower any more. Calls now come by telephone, on the number 119, and ambulances soon go out more often than the engines. ' +
     'The volunteer brigade goes on beside it, as it does in most Japanese towns.',
   materials: ['reinforced concrete, painted', 'steel sashes, later aluminium', 'steel roller shutters', 'mosaic tile'],
   modelledOn: 'The type, common to towns of this size; no single station is followed. The steel braces stand for the strengthening of older public buildings that followed the Kobe earthquake of January 1995.',
@@ -99,7 +99,7 @@ export const fireStation: BuildingDef = {
       const y = h1 + f * hu;
       for (let i = 0; i < 4; i++) {
         const a = cols[i] + 0.3, c = cols[i + 1] - 0.3;
-        b.box(c - a, 0.9, 0.12, f ? P.tileMosaic : P.tileMosaic, { at: [(a + c) / 2, y + 0.1, zf - 0.22] });
+        b.box(c - a, 0.9, 0.12, P.tileMosaic, { at: [(a + c) / 2, y + 0.1, zf - 0.22] });
         b.window(c - a - 0.1, 1.75, { at: [(a + c) / 2, y + 1.02, zf - 0.25], facing: '+z', bars: [4, 1], frame: P.aluminium, border: 0.07 });
         b.window(c - a - 1.0, 1.4, { at: [(a + c) / 2, y + 1.1, zb + 0.25], facing: '-z', bars: [3, 1], frame: P.aluminium, border: 0.07 });
       }
@@ -108,8 +108,8 @@ export const fireStation: BuildingDef = {
     }
     for (const x of [-10.3, -5.2, -0.1]) b.window(1.6, 0.9, { at: [x, 2.3, zb + 0.25], facing: '-z', bars: [2, 1], frame: P.aluminium });
     b.panel(1.0, 2.1, P.cladGrey, { at: [5.2, 0.05, zb + 0.25], facing: '-z' });
-    // a flagpole and the blank badge over the middle bay
-    b.panel(1.1, 1.1, P.gold, { at: [-5.2, h1 + 2 * hu - 0.32, zf], facing: '+z', shape: 'circle' });
+    // the blank badge over the middle bay
+    b.panel(0.9, 0.9, P.gold, { at: [-5.2, h1 + 2 * hu + 0.12, zf + 0.26], facing: '+z', shape: 'circle' });
     b.collider(W, D, { at: [xc, 0, zc] });
 
     // ---- the tower

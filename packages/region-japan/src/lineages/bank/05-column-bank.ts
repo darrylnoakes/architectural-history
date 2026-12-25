@@ -48,7 +48,7 @@ export const columnBank: BuildingDef = {
     // ---- the hall and the offices behind it
     const hd = ZF - ZH;
     const hc = (ZF + ZH) / 2;
-    b.box(W, CORN - 0.2, hd, render, { at: [0, 0, hc] });
+    b.box(W, CORN - 0.2, hd - 0.1, render, { at: [0, 0, hc - 0.05] });
     b.box(W + 0.02, CORN - 0.2, 0.9, granite, { at: [0, 0, ZF - 0.45] }); // the granite front returns a little
     b.box(W + 0.3, PL, hd + 0.3, dark, { at: [0, 0, hc] });
     scored(b, W + 0.3, hd + 0.3, 0, hc, 0, PL, 0.47, tint(dark, -0.1), ['+z']);

@@ -83,7 +83,7 @@ function trade(b: Builder, kind: Trade, x: number, w: number, c: number): void {
   } else if (kind === 'cafe') {
     // a timber front with glass, a bench, a curtain and a board
     b.box(w - 0.3, 2.65, 0.1, P.hinoki, { at: [x, 0.12, ZF - 0.02], ...j });
-    for (const s of [-1, 1]) b.panel(1.7, 1.45, P.windowLit, { at: [x + s * 1.65 - (s > 0 ? 0 : 0), 0.95, ZF + 0.03], facing: '+z', depth: 0.03 });
+    for (const s of [-1, 1]) b.panel(1.7, 1.45, P.windowLit, { at: [x + s * 1.65, 0.95, ZF + 0.03], facing: '+z', depth: 0.03 });
     b.panel(1.1, 2.1, P.windowDark, { at: [x, 0.16, ZF + 0.03], facing: '+z', depth: 0.03 });
     b.noren(1.4, 0.6, c, { at: [x, 1.75, ZF + 0.12], facing: '+z', crest: 'dot', panels: 3 });
     b.box(1.7, 0.42, 0.45, P.pine, { at: [x - 1.7, 0.12, ZF + 0.55], ...j });
@@ -114,14 +114,14 @@ export const arcade: BuildingDef = {
     'The blocks share walls and one roof line, but every owner chose his own colour, windows and sign. ' +
     'Over the pavement went a roof of steel and corrugated plastic with fluorescent lamps, plastic flowers and loudspeakers, so that people could shop in the rain. A shopping street of this kind is called a shotengai, and for thirty years it was the middle of the town.',
   materials: ['reinforced concrete', 'mosaic tile', 'aluminium and steel windows', 'steel posts', 'corrugated plastic', 'roller shutters'],
-  modelledOn: 'The Ginza street of Hikone, widened and rebuilt from 1961 to 1973 as a district of fire-resistant blocks. The row, its fronts and the form of the roof are generic.',
+  modelledOn: 'The Ginza street of Hikone, widened and rebuilt from 1961 to 1973 as a district of fire-resistant blocks. The row, its fronts and the arcade roof are generic, taken from many such streets.',
   revisions: [
     { year: 1998, note: 'The roof over the pavement was renewed with curved clear panels on white steel and the pavement relaid. Two years earlier a shopping centre had opened on the bypass; the first shutters stayed down, and schoolchildren painted one.' },
     { year: 2012, note: 'Two of the five shutters in this row no longer go up, and the rooms above them are empty. New uses fill some gaps: drinks machines and a shop for daily needs on the corner, a bicycle repairer, a cafe run by volunteers.' },
   ],
   lookFor: [
     { label: 'Arcade roof', note: 'Steel posts at the kerb and a light roof across the pavement, paid for by the shopkeepers’ association out of monthly dues.', at: [-3.2, 4.9, 14.8] },
-    { label: 'Row of fireproof blocks', note: 'One concrete frame three storeys high, divided by party walls; it replaced timber shops that had burnt street by street.', at: [0, 10.8, 11.8] },
+    { label: 'Row of fireproof blocks', note: 'One concrete frame three storeys high, divided by party walls, so that a fire in one shop stays there. The timber shops it replaced could burn a street at a time.', at: [0, 10.8, 11.8] },
     { label: 'Home over the shop', note: 'The owner’s family lived on the two upper floors, with washing and pot plants on the balconies at the back.', at: [-4, 7.4, 0.0] },
     { label: 'Blade signs', note: 'Lit signs stand out edge-on above the roof, one to a shop, each in its own colour. The strokes here are not real writing.', at: [-7.0, 8.0, 12.5] },
     { label: 'Roller shutters', note: 'Every front closes with a steel shutter. A street where they stay down by day is called a “shutter street”.', at: [-4.8, 3.2, 11.9] },
@@ -158,7 +158,7 @@ export const arcade: BuildingDef = {
     let edge = -13;
     widths.forEach((w, i) => {
       const x = xs[i];
-      const skin = skins[(so + i * 3 + (i > 2 ? 1 : 0)) % skins.length];
+      const skin = skins[(so + [0, 3, 6, 9, 5][i]) % skins.length];
       const par = [1.15, 0.8, 1.3, 0.95, 1.1][i];
       b.box(w - 0.04, TOP - G + par, 0.24, skin, { at: [x, G, ZF - 0.02] });
       b.box(w - 0.04, 0.1, 0.4, tint(skin, 0.05), { at: [x, TOP + par, ZF - 0.02] });
@@ -220,13 +220,12 @@ export const arcade: BuildingDef = {
       b.box(1.9, 2.1, 2.2, grey, { at: [x + (i % 2 ? 0.8 : -0.8), TOP + 0.08, 7.6] });
       // a television aerial
       b.box(0.05, 2.4, 0.05, P.steel, { at: [x - 1.4, TOP + 0.1, 2.0] });
-      for (let k = 0; k < 3; k++) b.box(0.9 - k * 0.2, 0.03, 0.03, P.steel, { at: [x - 1.4, TOP + 1.9 + k * 0.22, 2.0] });
+      for (let k = 0; k < 2; k++) b.box(0.9 - k * 0.25, 0.03, 0.03, P.steel, { at: [x - 1.4, TOP + 2.0 + k * 0.25, 2.0] });
     });
     // the yard behind: a lane, a van, gas bottles, a block wall
     b.box(25.6, 1.4, 0.15, P.concreteDark, { at: [0, 0.12, -12.7] });
     keiTruck(b, P.white, [-7.5, 0.12, -9.6], Math.PI / 2, { load: P.pine });
-    keiTruck(b, P.voletBleu, [8.6, 0.12, -9.9], -Math.PI / 2);
-    for (const x of [-10.6, -4.4, 1.2, 6.2]) for (const k of [0, 1]) b.cyl(0.16, 1.05, P.steel, { at: [x + k * 0.38, 0.12, ZB - 1.4], segs: 7 });
+    for (const x of [-10.6, 1.2]) for (const k of [0, 1]) b.cyl(0.16, 1.05, P.steel, { at: [x + k * 0.38, 0.12, ZB - 1.4], segs: 7 });
     for (let i = 0; i < 3; i++) b.box(0.6, 0.35, 0.45, P.doorYellow, { at: [2.6, 0.12 + i * 0.35, -6.6] });
     utilityPole(b, 'concrete', [0.4, 0, -12.0], Math.PI / 2, { transformer: true });
 
@@ -297,10 +296,10 @@ export const arcade: BuildingDef = {
       const slope = Math.atan2(0.55, POST + 0.3 - ZF - 0.1);
       const L = Math.hypot(0.55, POST + 0.3 - ZF - 0.1) + 0.2;
       for (let k = 0; k < 8; k++) b.box(3.22, 0.04, L, k % 2 ? 0xc4d9cd : 0xd8dcc0, { at: [-13 + 3.25 * (k + 0.5), 4.76, (ZF + POST) / 2 + 0.18], rot: [slope, 0, 0], ...j });
-      for (let k = 0; k <= 40; k++) b.box(0.07, 0.05, L, 0xb4c7ba, { at: [-12.9 + k * 0.645, 4.79, (ZF + POST) / 2 + 0.18], rot: [slope, 0, 0], ...j });
+      for (let k = 0; k <= 24; k++) b.box(0.08, 0.05, L, 0xb4c7ba, { at: [-12.9 + k * 1.075, 4.79, (ZF + POST) / 2 + 0.18], rot: [slope, 0, 0], ...j });
       // the fascia along the kerb with painted diamonds and the name of the street in lights
       b.box(26, 0.42, 0.08, P.cream, { at: [0, 4.12, EDGE - 0.06], ...j });
-      for (let k = 0; k < 26; k++) b.box(0.24, 0.24, 0.02, k % 2 ? P.cladRed : P.doorYellow, { at: [-12.5 + k, 4.16, EDGE - 0.015], rot: [0, 0, Math.PI / 4], ...j });
+      for (let k = 0; k < 16; k++) b.box(0.26, 0.26, 0.02, k % 2 ? P.cladRed : P.doorYellow, { at: [-12.19 + k * 1.625, 4.16, EDGE - 0.015], rot: [0, 0, Math.PI / 4], ...j });
       b.box(5.0, 0.95, 0.12, P.doorBlue, { at: [0, 4.6, EDGE - 0.06], ...j });
       strokes(b, 4.4, 0.75, P.neonRed, 7, { at: [0, 4.7, EDGE + 0.01], n: 5, weight: 0.15 });
       for (const y of [4.62, 5.48]) b.box(4.9, 0.05, 0.04, P.neonBlue, { at: [0, y, EDGE + 0.01], ...j });

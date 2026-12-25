@@ -47,7 +47,7 @@ export const glassBank: BuildingDef = {
 
     // ---- the ground: tarmac, a pavement, parking to the right
     b.box(23.6, 0.03, 23.6, P.tarmac, { jitter: false });
-    b.box(23.6, 0.12, 3.4, P.paving, { at: [0, 0, 10.0], jitter: false });
+    b.box(23.6, 0.12, 4.3, P.paving, { at: [0, 0, 9.65], jitter: false });
     const mk = new Bars(b, P.white);
     for (const z of [-7.6, -4.9, -2.2, 0.5, 3.2]) mk.box(4.0, 0.01, 0.12, 9.6, 0.03, z);
     mk.flush();
@@ -151,9 +151,7 @@ export const glassBank: BuildingDef = {
     // ---- the car park side of the ground floor, and the street
     for (const z of spread(4, ZB + 2, ZF - 3.2)) W2.add([X1 - 0.3, 1.3, z], '+x', 2.2, 1.6, [3, 1]);
     W2.flush();
-    b.tree(4.5, { at: [10.4, 0.1, 9.6] });
-    b.box(1.3, 0.3, 1.3, conc, { at: [10.4, 0, 9.6] });
-    utilityPole(b, 'concrete', [-11.3, 0, 11.0], Math.PI / 2, { transformer: true, wires: 2, lamp: true });
+    utilityPole(b, 'concrete', [7.4, 0, 11.0], Math.PI / 2, { transformer: true, wires: 2, lamp: true });
     bicycle(b, [X0 + 1.0, 0.12, 9.0], 0.15, P.doorBlue);
     bicycle(b, [X0 + 1.7, 0.12, 9.0], 0.1, P.doorRed);
     bicycle(b, [X0 + 2.4, 0.12, 9.0], 0.2, P.black);

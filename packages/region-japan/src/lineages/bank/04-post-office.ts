@@ -106,7 +106,7 @@ export const postOffice: BuildingDef = {
     for (const s of [-1, 1]) {
       b.panel(1.32, 2.3, brown, { at: [OX + s * 3.35, 0.95, ZO + 0.13], shape: 'round', depth: 0.05 });
       b.panel(1.12, 2.15, rough, { at: [OX + s * 3.35, 1.0, ZO + 0.13], shape: 'round', depth: 0.07 });
-      b.window(1.1, 1.55, { at: [OX + s * 3.35, 1.0, ZO + 0.15], frame: brown, bars: [3, 3], border: 0.08 });
+      b.window(1.1, 1.55, { at: [OX + s * 3.35, 1.0, ZO + 0.18], frame: brown, bars: [3, 3], border: 0.08 });
     }
     // sides and back
     for (const z of [-2.6, 0.2, 3.0]) {

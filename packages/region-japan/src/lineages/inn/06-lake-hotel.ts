@@ -15,7 +15,6 @@ function windows(b: Builder, xs: number[], y: number, w: number, h: number, z: n
   for (const x of xs) {
     f.rect(x - w / 2 - 0.1, x + w / 2 + 0.1, y - 0.1, y + h + 0.1, 0.02);
     g.rect(x - w / 2, x - 0.03, y, y + h, 0.04).rect(x + 0.03, x + w / 2, y, y + h, 0.04);
-    f.slab(x - w / 2 - 0.2, x + w / 2 + 0.2, y - 0.2, y - 0.1, 0, 0.12, false);
   }
   const rot = { '+z': 0, '-z': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 }[facing];
   b.group({ at: [at[0], 0, at[1]], rotY: rot }, () => {
@@ -30,9 +29,9 @@ export const lakeHotel: BuildingDef = {
   style: 'Pre-war Showa, concrete in Momoyama dress',
   date: '1934',
   summary:
-    'In 1930 the government set up a tourist bureau in the Railway Ministry to bring in foreign money, and with cheap public loans a chain of Western hotels was built at beauty spots. This was the one for Lake Biwa. ' +
-    'Inside were beds, baths, a ballroom and French cooking. Outside, the reinforced concrete was dressed as Japan was expected to look: white walls, deep tiled roofs with great gables, and a curved gable over the door, borrowed from castles and palaces of about 1600. ' +
-    'It was for foreigners and the well-to-do. After the surrender of 1945 the American occupation forces took it over for some years.',
+    'In 1930 the government set up a tourist bureau in the Railway Ministry to bring in foreign money, and with cheap public loans a group of Western-style hotels went up at beauty spots. This one, on Lake Biwa, was built under the same policy. ' +
+    'Inside were beds, baths, a ballroom and Western cooking. Outside, the reinforced concrete was dressed as Japan was expected to look: white walls, deep tiled roofs with great gables, and a curved gable over the door, borrowed from castles and palaces of about 1600. ' +
+    'It was for foreigners and the well-to-do. After the surrender of 1945 it was requisitioned for the occupation forces for some years.',
   materials: ['reinforced concrete', 'white render', 'grey clay tiles', 'steel windows', 'granite'],
   modelledOn:
     'The Biwako Hotel at Yanagasaki, Otsu (October 1934), designed by Okada Shin’ichiro and, after his death, finished by his brother Okada Shogoro; now the Biwako Otsukan. Its three storeys over a basement, long white block, tiled gables and place on the shore are followed; the plan, the terrace and the boathouse are simplified or generic.',
@@ -96,7 +95,7 @@ export const lakeHotel: BuildingDef = {
       const x = s * 22.8, w = 8.6, d = 15.4;
       b.box(w, eave, d, wall, { at: [x, 0, z0] });
       b.box(w + 0.3, 0.9, d + 0.3, P.granite, { at: [x, 0, z0] });
-      b.curvedRoof(w, d, 3.7, tile, { at: [x, eave, z0], ...roof, ridge: 'z' });
+      b.curvedRoof(w, d, 3.7, tile, { at: [x, eave, z0], ...roof, ridge: 'z', soffit: undefined });
       for (const f of ['+z', '-z'] as const) {
         F.forEach((y, k) => windows(b, [-2.2, 0, 2.2], y + 0.85, 1.35, k === 0 ? 2.0 : 1.65, d / 2, f, [x, z0]));
         const z = z0 + (f === '+z' ? 1 : -1) * (d / 2);
@@ -169,7 +168,7 @@ export const lakeHotel: BuildingDef = {
     pine(b, 6.0, [-29.6, 0, -7.4], { seed: 5, rotY: 1.0 });
     pine(b, 5.0, [-9.0, 0, -9.6], { seed: 6, rotY: 3.4 });
     b.sym((s) => stoneLantern(b, 'kasuga', [s * 7.0, 0, 12.6], { h: 2.2, lit: true }));
-    for (const x of [-18, -15, 17, 20, 26, -26]) bush(b, x, 11.6 + (Math.abs(x) % 4) * 0.6, 0.95);
+    for (const x of [-18, -15, 17, 20, 26, -26]) bush(b, x, 11.6 + (Math.abs(x) % 4) * 0.6, 0.88);
 
     // ---- beside it on the right: a lawn with a pine and a bench, later the English garden
     if (b.since(2002)) {

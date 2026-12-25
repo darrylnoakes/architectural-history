@@ -67,7 +67,7 @@ export const throughStation: BuildingDef = {
     { label: 'Porch', note: 'A gabled porch on posts where rickshaws set their passengers down out of the rain; the clock over it kept a time that, since 1888, had been the same all over Japan.', at: [-3.0, 4.6, 9.0] },
     { label: 'Platform awning', note: 'A lean-to roof on slender posts, so that luggage and travellers stayed dry as far as the edge of the train.', at: [-8.0, 3.7, -1.6] },
     { label: 'Iron footbridge', note: 'Steps and a riveted lattice span carry passengers over the line to the trains going the other way.', at: [12.0, 6.6, -6.4] },
-    { label: 'Water tower', note: 'A tank on a brick base, kept high so that a steam engine’s boiler tanks could be filled in a few minutes.', at: [-18.6, 6.0, 3.4] },
+    { label: 'Water tower', note: 'A tank on a brick base, kept high so that a steam engine’s tanks could be filled in a few minutes.', at: [-18.6, 6.0, 3.4] },
   ],
   build(b) {
     const paint = mix(P.cladGreen, P.sidingGrey, 0.62); // grey-green
@@ -131,7 +131,7 @@ export const throughStation: BuildingDef = {
     b.chidori(5.4, 3.4, 1.35, P.ibushiTile, { at: [-3.0, 3.26, 7.9], facing: '+z', barge: trim, gegyo: false, wall: paint, sag: 0.05, recess: 0.3, ridge: P.ibushiTileOld });
     clock(b, 0.62, [-3.0, 3.45, 9.33], '+z');
     b.box(3.4, 0.55, 0.08, P.hinokiAged, { at: [-3.0, 2.42, pz + 0.12] });
-    wallRects(b, [[-0.9, 2.55, 0.5, 0.08], [-0.9, 2.72, 0.5, 0.08], [0, 2.52, 0.08, 0.36], [0, 2.7, 0.5, 0.08], [0.9, 2.55, 0.5, 0.08], [0.98, 2.55, 0.08, 0.32]], P.black, [-3.0, 0, pz + 0.16], '+z', 0.02);
+    wallRects(b, [-0.9, 0, 0.9].map((u) => [u, 2.54, 0.55, 0.32]), P.black, [-3.0, 0, pz + 0.16], '+z', 0.02);
 
     // ---- the awning along the platform
     const ax0 = X0 - 1.0, ax1 = X1 + 1.0;

@@ -113,7 +113,7 @@ function warehouse(b: Builder, x: number, z: number): void {
       const zz = s * (D / 2 + 0.06);
       for (const u of [-3.0, 3.0]) {
         b.panel(2.1, 2.45, P.shikkui, { at: [u, 0.42, zz], facing: f, depth: 0.08 });
-        b.panel(1.6, 2.15, P.windowDark, { at: [u, 0.45, zz], facing: f, depth: 0.1 });
+        b.panel(1.6, 2.15, P.black, { at: [u, 0.45, zz], facing: f, depth: 0.1 });
         // thick plastered leaves standing open
         for (const e of [-1, 1]) b.box(0.18, 2.15, 0.85, P.shikkuiAged, { at: [u + e * 1.0, 0.45, zz + s * 0.45], rotY: e * s * 0.35 });
         // a tiled hood

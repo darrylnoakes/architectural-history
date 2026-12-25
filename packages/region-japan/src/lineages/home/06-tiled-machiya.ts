@@ -168,7 +168,7 @@ export const tiledMachiya: BuildingDef = {
     for (const [z, f] of [[GB, '+z'], [RB, '-z']] as const) {
       const d = f === '+z' ? 1 : -1;
       posts(b, [X(0.09), X(room), X(W - 0.09)], 0, 2.4, z + (d > 0 ? 0 : 0.12), dark, 0.13, 0.12);
-      for (let i = 0; i < 4; i++) b.lattice(lw, 1.82, dark, { at: [X(0.15 + lw * (i + 0.5)), 0.45, z + d * (i % 2) * 0.045], facing: f, preset: 'shoji', lower: d < 0 ? 0.25 : 0.16, cells: electric && d < 0 ? [1, 2] : [2, 4], backing: electric && d < 0 ? P.windowDark : P.shojiPaper });
+      for (let i = 0; i < 4; i++) b.lattice(lw, 1.82, dark, { at: [X(0.15 + lw * (i + 0.5)), 0.45, z + d * (i % 2) * 0.045], facing: f, preset: 'shoji', lower: d < 0 ? 0.25 : 0.16, cells: electric && d < 0 ? [1, 2] : [2, 3], backing: electric && d < 0 ? P.windowDark : P.shojiPaper });
       b.box(room - 0.1, 0.09, d > 0 ? 0.6 : 0.9, P.hinokiAged, { at: [X(room / 2), 0.36, z + d * (d > 0 ? 0.32 : 0.48)], jitter: false });
     }
     tileRoof(b, o2, ...mm(-0.15, W + 0.15), { roll: 0.65, n: 1, ridgeH: 0.18, color: P.ibushiTileOld });

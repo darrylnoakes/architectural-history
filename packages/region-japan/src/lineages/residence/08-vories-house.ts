@@ -83,7 +83,7 @@ export const voriesHouse: BuildingDef = {
     b.deck(2.4, 1.3, 0, { at: [X + 0.6, 0, zf + 2.5], yEnds: 0 });
     b.sym((s) => b.box(0.2, 2.35, 0.2, trim, { at: [X + 0.6 + s * 1.15, F, zf + 1.7] }));
     b.gable(2.7, 2.1, 0.95, roof, { at: [X + 0.6, F + 2.35, zf + 1.0], ridge: 'z', overhang: 0.28, thick: 0.12, wall: trim });
-    b.light([X + 0.6, F + 2.1, zf + 1.1], { color: P.windowLit, intensity: 0.6, distance: 6 });
+    b.light([X + 0.6, F + 2.1, zf + 1.1], 5);
     b.box(0.2, 0.24, 0.2, P.windowLit, { at: [X + 0.6, F + 2.2, zf + 1.1], jitter: false });
 
     // ---- the living-room bay with the sleeping porch over it, glazed all round
@@ -131,7 +131,7 @@ export const voriesHouse: BuildingDef = {
     }
     for (let i = 0; i < 6; i++) b.box(0.07, 1.05, 0.04, trim, { at: [-5.4 + i * 0.3, 0.15, 12.15 - i * 0.02] });
     b.box(1.7, 0.08, 0.05, trim, { at: [-4.65, 0.9, 12.1] });
-    b.tree(7.5, { at: [8.2, 0, 8.6] });
+    b.tree(5.4, { at: [9, 0, 10] });
     b.tree(5, { at: [-9.2, 0, -10], color: P.leafDark });
     b.tree(8, { at: [8.8, 0, -9.8], kind: 'conifer', color: P.leafDark });
     pines(b, [[-8.6, 6.6, 4.2, 5]]);
