@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { P, facingAngle, lamp, linspace, tint, type Builder, type BuildingDef, type Facing } from '@ah/kit';
 import { goodsVan, ground, signBars, smoke, track, worker } from './shared';
 
@@ -16,11 +17,18 @@ const D = S.z1 - S.z0;
 const ZC = (S.z0 + S.z1) / 2;
 const STACK = { x: 31, z: -13.4, h: 25 };
 
+/** The outline of a round-headed opening as one flat sheet, `d` in front of the wall: there are many of them. */
+function sheet(b: Builder, w: number, h: number, d: number, color: number): void {
+  const s = new THREE.Shape([[-w / 2, 0], [w / 2, 0]].map(([x, y]) => new THREE.Vector2(x, y)));
+  for (let i = 0; i <= 8; i++) s.lineTo((Math.cos((i * Math.PI) / 8) * w) / 2, h - w / 2 + (Math.sin((i * Math.PI) / 8) * w) / 2);
+  b.add(new THREE.ShapeGeometry(s), color, { at: [0, 0, d], jitter: false });
+}
+
 /** A round-headed window with small panes under a brick arch, on a wall facing `facing`. */
 function win(b: Builder, x: number, y: number, z: number, facing: Facing, w: number, h: number, arch: number, plain = false): void {
   b.group({ at: [x, y, z], rotY: facingAngle(facing) }, () => {
-    if (!plain) b.panel(w + 0.4, h + 0.2, arch, { shape: 'round', depth: 0.05 });
-    b.panel(w, h, P.windowDark, { shape: 'round', depth: 0.08 });
+    if (!plain) sheet(b, w + 0.4, h + 0.2, 0.05, arch);
+    sheet(b, w, h, 0.08, P.windowDark);
     b.panel(0.07, h - 0.1, P.white, { depth: 0.1 });
     if (plain) return;
     b.panel(w, 0.07, P.white, { at: [0, h * 0.5, 0], depth: 0.1 });

@@ -18,7 +18,7 @@ const lineage: Lineage = {
     { from: 690, def: raisedShrine, end: renewedBy(1110) },
     { from: 1080, def: nagareShrine, end: renewedBy(1330) },
     { from: 1308, def: shrineTemple, end: hieizanBurnt },
-    { from: 1602, builtUntil: 1700, def: momoyamaShrine },
+    { from: 1602, def: momoyamaShrine },
     // the same building as momoyama-shrine
     { from: 1915, def: stateShrine },
   ],
