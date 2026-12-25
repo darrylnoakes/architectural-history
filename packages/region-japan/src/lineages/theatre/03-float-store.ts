@@ -23,12 +23,12 @@ export const floatStore: BuildingDef = {
   style: 'Late Edo townsmen’s festival',
   date: 'c. 1770',
   summary:
-    'In the castle towns and market towns of Omi each group of streets kept a float (hikiyama), a lacquered stage on four wheels with a small pavilion on top, and spent on it what the sumptuary laws would not let its members spend on their houses. Once a year it was dragged through the streets by ropes, and boys of about five to twelve played kabuki on it. ' +
+    'In several castle and market towns of Omi groups of streets kept festival floats (hikiyama), and spent on them what the sumptuary laws would not let their members spend on their houses. This one, of the kind known at Nagahama, is a lacquered stage on four wheels with a small pavilion on top. Once a year it was dragged through the streets by ropes, and boys of about five to twelve played kabuki on it. ' +
     'For the rest of the year it stood in a store built only for it: a plastered, fire-resistant storehouse, narrow and very tall, with doors the height of the car. ' +
     'Unlike the Noh stage, this belongs to townspeople, who paid for it, built it and acted on it.',
   materials: ['lacquered timber with gilt metal', 'imported and Kyoto-woven hangings', 'white lime plaster on earth', 'dark wall tiles', 'grey pantiles'],
   modelledOn:
-    'The floats of the Nagahama Hikiyama festival, Shiga: thirteen, twelve of them with stages, 6 to 9 m high and weighing 5 or 6 tonnes, built between the 1740s and the early nineteenth century. Tradition takes the festival back to Hashiba Hideyoshi in the 1570s; the earliest play text is of 1742. This float is generic, and so are the store and the meeting house.',
+    'The floats of the Nagahama Hikiyama festival, Shiga: thirteen, twelve of them with stages, 6 to 9 m high and weighing 5 or 6 tonnes, built between the 1740s and the early nineteenth century. Tradition takes the festival back to Hashiba Hideyoshi in the 1570s; a book of play texts dated 1742 shows that kabuki was by then acted there. This float is generic, and so are the store and the meeting house.',
   revisions: [
     {
       year: 1920,

@@ -43,17 +43,17 @@ export const stateShrine: BuildingDef = {
   style: 'Meiji to Taisho on a Momoyama shrine',
   date: 'c. 1915',
   summary:
-    'The same shrine three centuries on. From 1871 shrines were public institutions with ranks fixed by the government; they were declared to be no religion but a duty of every subject, and villages and schools went to them for the state’s ceremonies. ' +
-    'Nothing Buddhist is left, and rich townspeople have filled the approach with granite: a tall stone torii, pairs of lanterns, guardian dogs. The worship hall has been rebuilt larger, under tile, because the congregation is now the whole town. ' +
+    'The same shrine three centuries on. From 1871 shrines were public institutions with ranks fixed by the government. The state came to hold that their rites were not religion but public ceremony, in which every subject could be expected to take part, and villages and schools went to them on national days. ' +
+    'The Buddhist buildings are gone, and rich townspeople have filled the approach with granite: a tall stone torii, pairs of lanterns, guardian dogs. The worship hall has been rebuilt larger, under tile, because the congregation is now the whole town. ' +
     'The main hall is still the one of 1602, but not its bark: that has to be stripped and laid afresh every thirty or forty years.',
   materials: ['granite', 'grey clay tile', 'window glass', 'lacquered and painted cypress and bark (main hall)', 'bronze'],
   modelledOn: 'Generic: the additions are those found at town shrines all over Omi. The main hall, gate and dance stage are those of the stage before.',
   lookFor: [
     { label: 'Stone torii', note: 'Granite in place of vermilion timber. Gifts like this usually carry the givers’ names and the date on the back of the posts.', at: [2.7, 5.2, 26.5] },
-    { label: 'Guardian dogs (komainu)', note: 'A pair, one with its mouth open and one shut, for the first and last sounds of the Sanskrit alphabet: a Buddhist idea that nobody thought to remove.', at: [4.3, 2.5, 22.2] },
-    { label: 'Rank post', note: 'The shrine’s name with its rank above it, cut in stone. The rank was hidden after 1945.', at: [5.4, 2.6, 28.5] },
+    { label: 'Guardian dogs (komainu)', note: 'A pair, one with its mouth open and one shut, usually explained as the first and last sounds of the Sanskrit letters, a and un: a Buddhist idea that stayed after 1868.', at: [4.3, 2.5, 22.2] },
+    { label: 'Rank post', note: 'The shrine’s name with its rank above it, cut in stone. At many shrines the rank was hidden after 1945.', at: [5.4, 2.6, 28.5] },
     { label: 'Enlarged worship hall (haiden)', note: 'Wide enough for a town’s ceremonies, with a tiled roof that needs far less upkeep than bark.', at: [5.6, 5.2, FZ + 3.6] },
-    { label: 'Main hall of 1602', note: 'Behind everything, unchanged: the small hall with the flowing roof is still the only part that matters to the god.', at: [HONDEN_AT[0] + 2.2, 6.9, HONDEN_AT[2] + 1.4] },
+    { label: 'Main hall of 1602', note: 'Behind everything, unchanged: the small hall with the flowing roof is still held to be the dwelling of the god.', at: [HONDEN_AT[0] + 2.2, 6.9, HONDEN_AT[2] + 1.4] },
   ],
   revisions: [
     { year: 1942, note: 'The bronze horse went to the metal collection for the war, as did temple bells and railings. Only its plinth is left in the stable.' },

@@ -19,11 +19,11 @@ export const latticeMachiya: BuildingDef = {
   materials: ['cedar and cypress posts on stones', 'split boards, bamboo and stones', 'earth plaster', 'white lime plaster round the upper windows'],
   influences: ['castle-town'],
   revisions: [
-    { year: 1760, note: 'The roof is stripped of its stones and boards and covered with grey pantiles (sangawara), lighter and cheaper than the old temple tile, with a bamboo gutter along the eave. From the 1720s the shogunate encouraged tiling in towns to check fire, and over the following generations it spread through the streets.' },
+    { year: 1760, note: 'The roof is stripped of its stones and boards and covered with grey pantiles (sangawara), lighter and cheaper than the old temple tile, with a bamboo gutter along the eave. In 1720 the shogunate began to encourage tiled roofs in Edo to check fire, and over the following generations they spread through the streets of other towns too.' },
     { year: 1962, note: 'A shop front of the high-growth years: a flat screen of cement mortar hides the eaves and the upper windows and carries the name, and a wide window framed in aluminium replaces the lattice. Behind it the old house is still there, and its roof can be seen from the back.' },
   ],
   lookFor: [
-    { label: 'Low upper storey (tsushi-nikai)', note: 'A loft barely high enough to stand in, used for goods and for apprentices to sleep. Townsmen were expected not to look down on the street from above.', at: [-0.6, 3.4, FRONT + 0.15] },
+    { label: 'Low upper storey (tsushi-nikai)', note: 'A loft barely high enough to stand in, used for goods and for apprentices to sleep. It is often said that townsmen were not to look down on samurai in the street, but a written rule is hard to find.', at: [-0.6, 3.4, FRONT + 0.15] },
     { label: 'Slotted window (mushiko-mado)', note: 'Named after an insect cage: upright bars coated in plaster, which let in air and keep out sparks and thieves.', at: [-2.1, 3.1, FRONT + 0.1] },
     { label: 'Fixed lattice (koshi)', note: 'Closely spaced bars across the front room. By day it is easy to see out and hard to see in.', at: [-1.9, 1.5, FRONT + 0.15] },
     { label: 'Folding bench (battari shogi)', note: 'A plank hinged to the front that is let down for displaying goods or sitting out in the evening.', at: [0.75, 0.55, FRONT + 0.5] },

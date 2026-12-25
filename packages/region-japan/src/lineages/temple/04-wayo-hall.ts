@@ -39,10 +39,10 @@ export const wayoHall: BuildingDef = {
     'The two halls of a century before are now one. Under a single great bark roof the images have their sanctuary at the back and the worshippers a wide board floor in front, and a lattice screen divides them. ' +
     'What makes this possible is the hidden roof: the visible slopes are low and gentle, and a second, steeper frame above the ceilings carries the bark and throws off the rain. ' +
     'Columns, straight tie-rails and plain brackets keep to the manner now called Japanese (wayo), while new styles from Song China were being tried at Nara and Kamakura. ' +
-    'Such halls belonged to large hill temples of the Tendai school with estates, monks’ lodgings and armed men; Omi keeps more of them than almost any other province.',
+    'Such halls belonged to large hill temples of the Tendai school with estates, monks’ lodgings and armed men; Omi still has an unusual number of them.',
   materials: ['cypress, unpainted', 'cypress bark roofing', 'white plaster', 'bronze finial', 'field stones'],
   modelledOn:
-    'Saimyo-ji at Kora: the main hall was built with five bays early in the Kamakura period and enlarged to seven soon after; its three-storey pagoda, roofed in cypress bark and about 20 m high, is late Kamakura. The seven-bay hall of Kongorin-ji at Aisho is a near relative: a fitting of its altar is dated 1288, but the hall is now thought to be of the fourteenth century.',
+    'Saimyo-ji at Kora: the main hall was built with five bays early in the Kamakura period and later enlarged to seven, probably towards the end of it; its three-storey pagoda, roofed in cypress bark and more than 20 m high, is late Kamakura. The seven-bay hall of Kongorin-ji at Aisho is a near relative: a fitting of its altar is dated 1288, but the hall is now thought to be of the fourteenth century.',
   lookFor: [
     { label: 'One great hip-and-gable roof (irimoya)', note: 'Low, wide and covered with cypress bark; a hidden roof above the ceilings does the work of shedding water.', at: [HX, ROOF_Y + 3.4, HZ + 5.2] },
     { label: 'Swinging lattice shutters (shitomi)', note: 'Seven bays of black lattice close the front at night; by day the upper halves are hooked up under the eave.', at: [HX + 2.9, FL + 1.9, HZ + D / 2 + 1.0] },

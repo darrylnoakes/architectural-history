@@ -32,7 +32,7 @@ export const hillMuseum: BuildingDef = {
     'His next museum of this kind, at Suzhou in 2006, takes the idea back to China.',
   materials: ['steel-tube space frame', 'glass', 'wood-coloured louvres', 'honey-coloured limestone', 'reinforced concrete', 'earth and trees'],
   modelledOn:
-    'The Miho Museum near Shigaraki, Shiga (I. M. Pei with Leslie E. Robertson Associates as engineers; opened November 1997), of which this is a small echo and not a copy: the real one has 17,400 square metres, about three-quarters of it below ground, and a bridge 120 m long.',
+    'The Miho Museum near Shigaraki, Shiga (I. M. Pei with Leslie E. Robertson Associates as engineers; opened November 1997), of which this is a small echo and not a copy: the real one has 17,400 square metres, three-quarters or more of it below ground, and a bridge 120 m long.',
   influences: ['pei-miho', 'pritzker-generation'],
   lookFor: [
     { label: 'Roof of steel and glass', note: 'Tubes joined in triangles and glazed, in the hip-and-gable form (irimoya) of a Japanese hall. Nothing in it is timber, and yet the outline is known at once.', at: [0, 9.6, 1.6] },

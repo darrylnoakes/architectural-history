@@ -12,9 +12,9 @@ export const raisedShrine: BuildingDef = {
   date: 'c. 690',
   summary:
     'The god has been given a house, and it is a granary: a small hall of plain boards on posts set straight in the ground, its floor as high as a man, its gabled thatch held down by billets and crossed timbers. ' +
-    'Rice was the greatest treasure a village had, and the store that kept it dry became the model for the holiest building. ' +
+    'Rice was the greatest treasure a village had, and the store that kept it dry is thought to have been the model for the holiest building. ' +
     'Permanent halls for gods seem to have become usual only in the later seventh century, when the state was ordering its gods as well as its land, and many places had none until long after. ' +
-    'Posts set in earth rot, so the hall was rebuilt new on the plot beside it and the old one taken down. At Ise, by tradition from 690, this is done every twenty years.',
+    'Posts set in earth rot, so the hall was rebuilt new on the plot beside it and the old one taken down. At Ise this has been done, by tradition since 690, about every twenty years, with a break of more than a century in the wars before 1585.',
   materials: ['cypress, unpainted', 'miscanthus thatch', 'posts set in the earth', 'white pebbles'],
   modelledOn:
     'The manner of the shrines of Ise (shinmei-zukuri), much smaller and plainer: the present buildings there date from 2013 and carry finer work than a district shrine would have had. No shrine hall of the seventh century survives, and none is known in Omi.',

@@ -35,7 +35,7 @@ export const towerSchool: BuildingDef = {
   summary:
     'The government’s Education Law of 1872 called for a primary school within reach of every child and left the towns to pay for it. Here the merchants subscribed the money themselves and wanted the result to look like the new age. ' +
     'Their master carpenter had seen little of the West beyond the treaty ports or pictures of them, so he built what he knew, a timber frame plastered like a storehouse under a tiled roof, and dressed it: corner “stones” of coloured plaster, round-headed windows of glass, a columned porch, and on top an eight-sided tower with a drum to beat the hours. ' +
-    'The manner is called giyofu (擬洋風), imitation Western, and lasted little more than ten years, until trained architects took over. ' +
+    'The manner is called giyofu (擬洋風), imitation Western, and was mostly over by the end of the 1880s, as trained architects took over. ' +
     'It is also the first school in the town for everyone: girls and boys, townsmen and former samurai.',
   materials: ['timber frame', 'white lime plaster', 'tinted plaster trim', 'window glass', 'grey pantiles', 'granite footings'],
   modelledOn:

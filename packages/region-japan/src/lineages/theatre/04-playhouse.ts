@@ -39,7 +39,7 @@ export const playhouse: BuildingDef = {
     'Few towns of this size had a permanent playhouse before the Meiji period, and many made do with a temporary one of poles and matting; it is shown here as a lucky town would have had it. Select it to see in.',
   materials: ['pine and cedar frame', 'grey tiles', 'cedar boarding and lime plaster', 'rush mats', 'bamboo', 'paper lanterns'],
   modelledOn:
-    'The Kanamaru-za (the old Konpira Oshibai) at Kotohira, Shikoku, of 1835, the oldest surviving kabuki playhouse: the drum tower, low doors, boxes, two walkways, galleries and hand-turned stage (7.3 m across) are taken from it, at about four fifths of its width. It was later used as a cinema, was moved and restored in 1972 to 1976, and has had a yearly season since 1985. No playhouse of this date stands in Omi; Nagahama had one called the Choei-za in the Meiji period.',
+    'The Kanamaru-za (the old Konpira Oshibai) at Kotohira, Shikoku, of 1835, the oldest surviving kabuki playhouse: the drum tower, low doors, boxes, two walkways, galleries and hand-turned stage (7.3 m across) are taken from it, at about four fifths of its width. It was later used as a cinema, was moved and restored in 1972 to 1976, and has had a yearly season since 1985. No playhouse of this date stands in Omi; Nagahama had one called the Choei-za in the Meiji period, said to be of 1883.',
   revisions: [
     {
       year: 1912,

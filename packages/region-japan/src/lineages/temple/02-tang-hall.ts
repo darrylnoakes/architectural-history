@@ -14,7 +14,7 @@ export const tangHall: BuildingDef = {
   date: 'c. 760',
   summary:
     'The precinct refounded on the pattern of the great temples of Nara, themselves built on that of Tang China. ' +
-    'The old pagoda is kept, but the golden hall moves to the middle line and becomes the chief building: seven bays wide under one low hipped roof, with an open row of columns in front where the officiants stood. ' +
+    'The old pagoda is kept, but the golden hall moves to the middle line and becomes the chief building: seven bays wide under one low hipped roof, with an open row of columns along the front. ' +
     'Bracket sets of three steps carry the eaves nearly three metres out, a stage beyond the simple arms of a century before. Behind are a larger lecture hall, a bell tower and a log-built treasure store. ' +
     'Temples of this rank leaned on the state and on their fields; as both failed in the ninth and tenth centuries, many in the provinces were not rebuilt when they burnt.',
   materials: ['timber, painted red', 'white plaster', 'grey clay tiles', 'granite platforms', 'bronze'],

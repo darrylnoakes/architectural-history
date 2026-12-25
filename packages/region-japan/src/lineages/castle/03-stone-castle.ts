@@ -117,17 +117,17 @@ export const stoneCastle: BuildingDef = {
   style: 'Azuchi-Momoyama castle',
   date: 'c. 1578',
   summary:
-    'After 1573 Oda Nobunaga gave the lands round the lake to his generals and from 1576 built his own castle at Azuchi on its eastern shore. The generals’ castles followed its manner. ' +
+    'From 1571 Oda Nobunaga gave the lands round the lake to his generals as he won them, and from 1576 he built his own castle at Azuchi on its eastern shore. Castles begun after it followed its manner. ' +
     'What was earth is now faced with high walls of unhewn stone, the roofs are tiled, and above the upper terrace stands a tower meant to be seen across the water as much as to be defended. ' +
     'This one has four storeys and is a guess. Azuchi’s tower, with six storeys above its basement, burnt in 1582 three years after it was finished; its base has been excavated and it is described in writing, but the reconstructions drawn from these disagree.',
-  materials: ['unhewn granite and other hill stone', 'rubble packing', 'timber frame', 'blackened boards', 'lime plaster', 'smoked tiles', 'gold leaf over lacquer'],
+  materials: ['unhewn hill stone', 'rubble packing', 'timber frame', 'blackened boards', 'lime plaster', 'smoked tiles', 'gold leaf over lacquer'],
   modelledOn:
     'A smaller and simpler relative of Azuchi: the straight stair, the rough walls, the gilded end tiles and the dark lower storeys under a bright lookout come from there. The shape of the tower, a two-storey hall with a lookout riding on its roof, follows the oldest type of keep that survives elsewhere; its proportions and colours are ours.',
   influences: ['castle-town', 'guns-and-castles'],
   lookFor: [
     { label: 'Wall of unhewn stone (nozura-zumi)', note: 'Boulders are set as they come, long end inward, with small stones wedged between and rubble behind so that rain drains away. Tradition gives such walls to the masons of Ano, near Sakamoto on the lake.', at: [-16, 1.7, 27.1] },
     { label: 'Tower (tenshu)', note: 'The lower two storeys form a broad hall under one great roof, and the lookout stands on top like a second building. Later keeps are drawn as one tapering stack.', at: [TOWER[0], HIGH + BASE + 9.6, TOWER[2] + 5.75] },
-    { label: 'Gilded end tiles', note: 'The tiles that close each row at the eaves are lacquered and covered with gold leaf in their hollows or on their raised parts. Nobunaga’s tiles are the earliest, and leave to use them marked a man’s standing.', at: [GX, LOW + 5.55, 26.75] },
+    { label: 'Gilded end tiles', note: 'The tiles that close each row at the eaves are lacquered and covered with gold leaf in their hollows or on their raised parts. Nobunaga’s are the earliest known, and some scholars think he allowed them only to himself and his sons, so on a general’s castle they are a liberty.', at: [GX, LOW + 5.55, 26.75] },
     { label: 'Straight stair', note: 'Broad stone steps run up from the road to the gate. Azuchi has a stair like this, which suits a procession better than a defence.', at: [GX, 1.5, 31.5] },
     { label: 'Lookout', note: 'The top storey has doors on all four sides and a gallery with a red railing, black lacquer and gilded panels. Azuchi’s was gold inside and out, by the accounts.', at: [TOWER[0] + 1.8, HIGH + BASE + 16.5, TOWER[2] + 2.75] },
   ],

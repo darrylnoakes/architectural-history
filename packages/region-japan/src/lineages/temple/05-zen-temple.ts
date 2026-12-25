@@ -16,22 +16,22 @@ export const zenTemple: BuildingDef = {
     'A small Zen monastery at the foot of the hills, founded by a warrior family for a monk trained in China or by a master who had been. ' +
     'Its Buddha hall is in the new manner that came with the sect from the monasteries round Hangzhou: a floor of stone tiles instead of boards, panelled doors on pivots, cusped windows, and brackets packed between the columns as well as on them. ' +
     'Beside it the monks’ own manner is taking shape: the abbot’s quarters (hojo), a quiet hall with a raised floor and sliding screens, looking on a garden of raked gravel and rocks. ' +
-    'In the capital the great Zen houses ran schools, trade and printing; a country house like this had a dozen monks and some rice land.',
+    'In the capital the great Zen houses ran schools, trade and printing; a country house like this had perhaps a dozen monks and some rice land.',
   materials: ['cypress and zelkova, unpainted', 'thin shingles', 'stone floor tiles', 'white plaster and paper', 'earth walls', 'gravel and rocks'],
   modelledOn:
-    'For the place, Eigen-ji at Higashiomi, founded in 1361 for the monk Jakushitsu Genko, who had studied in China; its present buildings are all later. No hall of this kind and date stands in Omi: the form is that of small Zen halls elsewhere, such as the earthen-floored hall of Kozan-ji at Shimonoseki (1320).',
+    'For the place, Eigen-ji at Higashiomi, founded in 1361 for the monk Jakushitsu Genko, who had studied in China; its present buildings are all later. No hall of this kind and date stands in Omi: the form is that of small Zen halls elsewhere, such as the Buddha hall of Kozan-ji at Shimonoseki (1320).',
   lookFor: [
-    { label: 'Cusped window (katomado)', note: 'A bell-shaped opening with an ogee point, brought from Song China with Zen and later used everywhere from castles to tea rooms.', at: [BX + 3.25, PLAT + 1.8, BZ + PW / 2 + 0.2] },
+    { label: 'Cusped window (katomado)', note: 'A bell-shaped opening with an ogee point, brought from Song China with Zen and later used in castles, shrines and houses too.', at: [BX + 3.25, PLAT + 1.8, BZ + PW / 2 + 0.2] },
     { label: 'Pent roof (mokoshi)', note: 'The lower roof covers an aisle round the hall, so that one tall room looks like two storeys.', at: [BX - 2.2, 3.9, BZ + PW / 2 + 0.6] },
     { label: 'Brackets between the columns (tsumegumi)', note: 'In the Japanese manner sets stand on the columns only; here they run in a close row, and above them the rafters open like a fan.', at: [BX, 6.0, BZ + CW / 2 + 0.7] },
     { label: 'Dry garden (karesansui)', note: 'Rocks and raked gravel in a walled court, for looking at from the veranda and not for walking in. Such gardens are best known from the later fifteenth century.', at: [5.2, 0.7, -2.4] },
-    { label: 'Abbot’s quarters (hojo)', note: 'A low hall of six rooms with a veranda, the pattern for the formal Japanese house.', at: [HX + 3.5, 2.1, HZ + 5.2] },
+    { label: 'Abbot’s quarters (hojo)', note: 'A low hall of six rooms with a veranda, one of the sources of the formal Japanese house.', at: [HX + 3.5, 2.1, HZ + 5.2] },
   ],
   influences: ['zen-style'],
   revisions: [
     {
       year: 1650,
-      note: 'The abbot’s quarters have been rebuilt under a deep roof of lake reed. The wars of the sixteenth century ruined many temples in Omi, Eigen-ji among them, and they recovered slowly under the lords of Hikone in the seventeenth and eighteenth.',
+      note: 'The abbot’s quarters have been rebuilt under a deep roof of lake reed. The wars of the sixteenth century ruined many temples in Omi, and they recovered slowly in the seventeenth and eighteenth. Eigen-ji, burnt in 1492 and 1563, was revived from 1643 with help from the court and the lords of Hikone.',
     },
   ],
   build(b) {

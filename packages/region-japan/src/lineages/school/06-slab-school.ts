@@ -22,16 +22,16 @@ export const slabSchool: BuildingDef = {
   style: 'Post-war standard plan, reinforced concrete',
   date: 'c. 1966',
   summary:
-    'The school that almost everyone in Japan remembers. In 1950 the education ministry had a standard design for concrete schools drawn up with the Architectural Institute, after fires, typhoons and war had shown what timber could not stand: classrooms of 7 by 9 m in a row, a corridor along the north side, stairs at intervals. ' +
+    'The school that most people in Japan remember. In 1950 the education ministry had a standard design for concrete schools drawn up with the Architectural Institute, after fires, typhoons and war had shown what timber could not stand: classrooms of 7 by 9 m in a row, a corridor along the north side, stairs at intervals. ' +
     'When the children of the post-war boom had passed through and money followed, towns replaced their timber schools with it by the thousand, so that one plan serves from Hokkaido to Kyushu. ' +
-    'With it came the rest of the set: a gymnasium where assemblies are held as well, a pool, a clock, a yard of sand. It is cheap, light and draughty, and nobody would call it beautiful, but it was built to be the same for every child.',
+    'With it came the rest of the set: a gymnasium where assemblies are held as well, a pool, a clock, a yard of sand. It is cheap, light and plain, and it was built to be the same for every child.',
   materials: ['reinforced concrete, painted', 'aluminium windows', 'coloured sheet steel', 'steel tube', 'sand'],
   modelledOn: 'The type, after the standard designs for reinforced-concrete schools published from 1950, as built in every town of Shiga in the 1960s and 1970s.',
   lookFor: [
     { label: 'Slab one classroom deep', note: 'Two windowed bays make a room of 7 by 9 m, sixty-three square metres, for a class that might number forty-five.', at: [-25, 6.4, Z1 + 0.4] },
     { label: 'Clock', note: 'On the stair tower over the shoe lockers, set where the whole yard can see it.', at: [-5.6, 11.6, Z1 + 1.6] },
     { label: 'Gymnasium', note: 'A steel-framed hall under a curved sheet roof, with a stage at one end: sports hall, assembly hall and, in a flood or an earthquake, the shelter for the district.', at: [29, 9.6, 17.0] },
-    { label: 'Pool, 25 m', note: 'After a ferry carrying school parties sank in 1955 with the loss of 168 lives, many of them children, schools all over Japan built pools and taught swimming.', at: [-32, 1.2, 14.0] },
+    { label: 'Pool, 25 m', note: 'In 1955 a ferry carrying school parties sank with the loss of 168 lives, many of them children, and 36 girls drowned in a school swimming lesson in the sea. Schools all over Japan then built pools and taught swimming.', at: [-32, 1.2, 14.0] },
     { label: 'Yard of sand', note: 'Swept bare for drill, sports day and football, with iron bars and climbing frames along its edge.', at: [16.4, 1.7, 21.4] },
     { label: 'Gate on a rail', note: 'A steel gate that rolls shut on its track after the last child is in.', at: [-1.6, 1.4, 26.6] },
   ],

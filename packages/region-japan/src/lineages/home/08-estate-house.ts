@@ -21,12 +21,12 @@ export const estateHouse: BuildingDef = {
   summary:
     'The household has left the old street for a plot of its own on a former paddy across the railway, in one of twenty houses all alike. A maker’s lorries bring the light steel frame and panels from a factory, and the house is up within a few months, with a housing loan to pay for it. ' +
     'It is planned round a kitchen big enough to eat in and a living room with a television, though one room still has mats. Each child has a bedroom, the car has a roof, and the futons air on the balcony. ' +
-    'Prefabricated houses had been sold in Japan since about 1960; by the late 1970s the large makers were turning out tens of thousands a year each.',
+    'Prefabricated houses had been sold in Japan since about 1960; by the late 1970s the large makers were turning them out by the thousand every year.',
   materials: ['light steel frame and factory panels', 'sprayed cement mortar', 'glazed clay tiles', 'aluminium sashes', 'concrete blocks'],
   influences: ['danchi-2dk'],
   revisions: [
     { year: 1995, note: 'The Kobe earthquake of 17 January 1995 killed more than 6,000 people, most of them in the collapse of old timber houses. Many families had their houses checked: here extra bracing goes into the walls, and the cracked mortar disappears behind factory-made siding. A satellite dish has appeared on the balcony.' },
-    { year: 2013, note: 'Solar panels cover the front slope of the roof. Since July 2012 the power companies have had to buy the surplus at a fixed price, a scheme widened after the Fukushima nuclear accident of 2011.' },
+    { year: 2013, note: 'Solar panels cover the front slope of the roof. Since November 2009 the power companies have had to buy the surplus at a fixed price, and in July 2012, after the Fukushima nuclear accident of 2011, a wider scheme took over.' },
   ],
   lookFor: [
     { label: 'Glazed tile roof', note: 'Bright blue or brown glazes sold well in the 1970s. The shape is still that of a tiled house, but the frame under it is steel.', at: [HX - 1.6, 6.6, -0.6] },

@@ -172,7 +172,7 @@ export const danchi: BuildingDef = {
   lookFor: [
     { label: 'Futons on the rail', note: 'Bedding is aired on the balconies on any dry morning, so all the balconies face south; the kitchens and stairs are on the cold side.', at: [-18.0, 7.0, AZ + D / 2 + BAL + 0.2] },
     { label: 'Painted block number', note: 'The blocks are all alike, so each has a large number on its gable end for postmen, visitors and children.', at: [SX + L / 2 + 0.2, H - 2.3, AZ] },
-    { label: 'Star house', note: 'Three flats to a floor round one stair, Y in plan. It gave every flat windows on three sides and broke the monotony of the slabs, but cost more, and few were built after the mid-1960s.', at: [18.6, 12.2, 9.9] },
+    { label: 'Star house', note: 'Three flats to a floor round one stair, Y in plan. It gave every flat windows on three sides and broke the monotony of the slabs, but cost more, and the Corporation stopped building it in the mid-1960s.', at: [18.6, 12.2, 9.9] },
     { label: 'Stair entries', note: 'There is no corridor and no lift: each stair serves eight flats, and its landings are lit through pierced blocks.', at: [SX, 2.0, BZ - D / 2 - 1.2] },
     { label: 'Water tower', note: 'It gave the upper floors pressure from the estate’s own supply, and was visible across the paddies.', at: [21.0, 15.5, -14.5] },
   ],

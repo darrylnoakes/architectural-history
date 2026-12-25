@@ -24,9 +24,9 @@ export const tallMachiya: BuildingDef = {
   ],
   lookFor: [
     { label: 'Full second storey (hon-nikai)', note: 'The upper rooms are as high as the lower ones, and the eaves stand about 6 m above the street, about a third higher than next door’s.', at: [-0.4, 5.45, UP + 0.45] },
-    { label: 'Railed upper window', note: 'Sliding windows of lattice and glass the width of the room, with a low rail to lean on. Looking down on the street is allowed now.', at: [-1.1, 3.95, UP + 0.4] },
-    { label: 'Glass behind the lattice', note: 'Window glass was imported and dear until about 1900. The bars stay, because the street still passes a pace away.', at: [-1.9, 1.7, FRONT + 0.15] },
-    { label: 'Door lamp', note: 'First an oil lamp in a glass case; the town had electric light from about 1900.', at: [1.65, 2.5, FRONT + 0.4] },
+    { label: 'Railed upper window', note: 'Sliding windows of lattice and glass the width of the room, with a low rail to lean on and watch the street.', at: [-1.1, 3.95, UP + 0.4] },
+    { label: 'Glass behind the lattice', note: 'Window glass was nearly all imported, and dear, until a works at Amagasaki began making it in 1909. The bars stay, because the street still passes a pace away.', at: [-1.9, 1.7, FRONT + 0.15] },
+    { label: 'Door lamp', note: 'First an oil lamp in a glass case. Electric light reached Otsu, the prefecture’s capital, in 1897 and the smaller towns later.', at: [1.65, 2.5, FRONT + 0.4] },
     { label: 'Pump over the well', note: 'An iron hand pump on a closed lid keeps the water cleaner than an open bucket well.', at: [2.4, 1.3, -4.4] },
   ],
   build(b) {

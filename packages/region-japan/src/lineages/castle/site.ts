@@ -3,7 +3,7 @@ import { FRESH, KEEP, ROCK, WORN, keep, type KeepLook } from './keep';
 import { Bag, VOID, boarding, cherry, flight, gablet, gatelet, irimoya, kirizuma, lantern, pent, screens, shuttered, signpost, timberBridge, wallFrame, type Pt } from './shared';
 
 /*
- * One castle in three stages: the keep of 1606, the park of 1874 and the museum of 1987. Everything
+ * One castle in three stages: the keep of 1606, the park of 1878 and the museum of 1987. Everything
  * that survives is built here once, with the same numbers. The ground at the edge of the plot is
  * y = 0 and nothing is dug. From the front (+Z) to the back:
  *
@@ -158,7 +158,7 @@ function nohStage(b: Builder, x: number, z: number, k: Look) {
 
 export const PALACE = { hall: [-11.5, 36.5], shoin: [-29, 37], noh: [-22, 26.4], office: [-9.5, 22], private: [-33, 19] } as const;
 
-/** The entrance hall with its porch: the first part of the palace, standing by 1606. */
+/** The entrance hall with its porch: the front of the palace of 1615 to 1622. */
 function palaceFront(b: Builder, k: Look, timber: number) {
   const [x, z] = PALACE.hall;
   hall(b, x, z, 14, 9.6, k, timber, { open: ['-x'], rise: 3.6 });
@@ -282,11 +282,12 @@ function edo(b: Builder, k: Look) {
     b.box(0.1, 2.1, 1.7, tint(TIMBER, -0.05), { at: [-2.76, 0.2, 0], jitter: false });
   });
   b.collider(5.4, 9, { at: [27.5, 0, -26] });
-  b.box(37.4, 0.05, 31.6, P.rakedGravel, { at: [-21, 0, 30.2], jitter: false });
-  palaceFront(b, k, timber);
-  lantern(b, [-7.6, 0, 43.6]);
-  // finished by 1622: the plastered walls and the rest of the palace
+  // finished by 1622: the plastered walls and the palace at the foot of the terraces (the second stage
+  // of the works, 1615 to 1622; until then the lord's hall stood on the hilltop)
   if (b.since(1622)) {
+    b.box(37.4, 0.05, 31.6, P.rakedGravel, { at: [-21, 0, 30.2], jitter: false });
+    palaceFront(b, k, timber);
+    lantern(b, [-7.6, 0, 43.6]);
     mainWalls(b, k);
     palaceRest(b, k, timber);
   }
@@ -300,7 +301,7 @@ const CHERRIES: [number, number, number, number][] = [
 ];
 
 function park(b: Builder) {
-  // the palace site: a drill ground of bare earth, its edges in grass, the footing stones of the hall left in the ground
+  // the palace site: a sports ground of bare earth, its edges in grass, the footing stones of the hall left in the ground
   b.box(37.4, 0.05, 31.6, mix(P.earth, P.sand, 0.45), { at: [-21, 0, 30.2], jitter: false });
   const S = new Bag();
   for (let i = 0; i < 8; i++) for (const z of [32, 41]) S.box(-18.3 + i * 1.95 - 0.28, -18.3 + i * 1.95 + 0.28, 0, 0.18, z - 0.25, z + 0.25);

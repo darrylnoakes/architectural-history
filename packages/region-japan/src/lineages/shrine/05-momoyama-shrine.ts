@@ -11,15 +11,15 @@ export const momoyamaShrine: BuildingDef = {
   summary:
     'Peace, and money from the new rulers, brought a wave of rebuilding. The main hall keeps the flowing roof of five centuries before, but the taste is new: black lacquer, gilt metal and carved flowers and birds painted in strong colours, as in the castles and palaces of the same years. ' +
     'A two-storey gate, a stage for sacred dance and a worship hall with an undulating porch gable stand in a line before it. ' +
-    'On the left the Buddhist hall, pagoda and bell have been rebuilt too, and priests and monks go on sharing the ground as they always had.',
+    'On the left the Buddhist hall, pagoda and bell have been rebuilt too, and priests and monks go on sharing the ground as they had for centuries.',
   materials: ['lacquered and painted cypress', 'cypress bark', 'gilt copper fittings', 'grey clay tile on the Buddhist buildings', 'granite lanterns'],
   modelledOn:
-    'Tsukubusuma Shrine on Chikubu island, Lake Biwa, for the carving, lacquer and gilt: the core of its hall is said to have been brought there in 1602, from Fushimi castle by the old account, or from the mausoleum of Hideyoshi as now more often thought. The gate follows those of Hiyoshi Taisha, Sakamoto, rebuilt from 1586. The arrangement is generic.',
+    'Tsukubusuma Shrine on Chikubu island, Lake Biwa, for the carving, lacquer and gilt: the core of its hall was moved there in 1602 into outer aisles of 1567. By the old account, which the shrine keeps, it came from Fushimi castle; many scholars now think it came from the mausoleum of Hideyoshi in Kyoto. Neither is proved. The gate follows those of Hiyoshi Taisha, Sakamoto, rebuilt from 1586. The arrangement is generic.',
   lookFor: [
     { label: 'Painted carving', note: 'Peonies, birds and leaves in high relief fill panels and struts that earlier builders left plain.', at: [3.1, 3.3, HONDEN_AT[2] + 0.8] },
     { label: 'Undulating gable (karahafu)', note: 'A gable that swells in the middle and dips to the sides, a sign of rank on gates, palaces and shrines of this age.', at: [0, 4.6, FZ + 5.1] },
     { label: 'Two-storey gate (romon)', note: 'A balcony on brackets, and only one roof, above it. Seated archers guard it where a temple gate would have muscular kings.', at: [2.4, 5.0, 20.3] },
-    { label: 'Dance stage (maidono)', note: 'An open floor where shrine maidens danced for the god, set on the line between gate and hall. Many shrines of Omi keep one.', at: [2.5, 1.5, 11.1] },
+    { label: 'Dance stage (maidono)', note: 'An open floor where shrine maidens danced for the god, set on the line between gate and hall. Many shrines of Omi have an open hall in this place.', at: [2.5, 1.5, 11.1] },
     { label: 'Buddhist side of the precinct', note: 'Hall, pagoda and bell stood here until 1868. After that year look for their foundation stones.', at: [-11.2, 1.0, 11] },
   ],
   influences: ['shoin-tea', 'castle-town'],
@@ -28,7 +28,7 @@ export const momoyamaShrine: BuildingDef = {
       year: 1868,
       note:
         'In the spring of 1868 the new government ordered buddhas out of the shrines. Here the bell and the pagoda were sold, the images were carried off or burnt, the monks became laymen or Shinto priests, and a gap was left in the precinct with only the foundation stones in the grass. ' +
-        'At Hiyoshi, across the lake, a crowd led by Shinto priests burnt or smashed Buddhist images, scriptures and fittings in great number.',
+        'At Hiyoshi, across the lake, a crowd led by Shinto priests burnt or smashed Buddhist images, scriptures and fittings, more than a thousand by the usual count.',
     },
   ],
   build(b) {

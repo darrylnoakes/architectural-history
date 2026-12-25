@@ -21,7 +21,7 @@ export const domainSchool: BuildingDef = {
   summary:
     'The lord’s school for the sons of his samurai, the domain school or hanko (藩校). By 1800 the samurai had been officials for two centuries, and domains short of money wanted able ones, so more than two hundred lords founded schools, most of them after the middle of the eighteenth century. ' +
     'The morning was for the Chinese classics, read aloud, and calligraphy; later came Japanese studies, mathematics, medicine and more, and there was sword, spear and bow practice for the body and for rank’s sake. ' +
-    'The buildings are those of the class: a walled precinct with a tiled gate, a large matted hall with a raised seat for the lord, white plaster and unpainted timber. Children of townsmen did not come here.',
+    'The buildings are those of the class: a walled precinct with a tiled gate, a large matted hall with a raised seat for the lord, white plaster and unpainted timber. As a rule, children of townsmen did not come here.',
   materials: ['smoked grey tile', 'cypress and cedar, unpainted', 'white lime plaster', 'paper screens', 'raked gravel'],
   modelledOn:
     'Hikone’s school, founded in 1799 as the Keikokan and renamed Kodokan in 1830. Its lecture hall was moved in 1923 to the town centre, where it still stands as the Konki Kaikan, the only building of the school to survive. The hall here echoes it; the arrangement of the rest is a typical one, not a copy of Hikone’s plan.',
@@ -30,7 +30,7 @@ export const domainSchool: BuildingDef = {
     { label: 'Lecture hall (kodo)', note: 'One large matted room opening through paper screens to a veranda, where the whole school heard the classics expounded.', at: [HX, 2.4, -4.9] },
     { label: 'Raised seat (jodan)', note: 'A floor one step higher at the end of the hall, kept for the lord, who came to listen and to watch examinations.', at: [HX - 7.0, 1.5, HZ] },
     { label: 'Hall for Confucius (seibyo)', note: 'A small tiled hall on a stone platform, where offerings were made to Confucius in spring and autumn.', at: [-20.4, 4.2, -15.2] },
-    { label: 'Fencing and spear hall', note: 'A boarded building with a sprung board floor instead of mats, and barred windows set high for light and air.', at: [13.6, 3.0, 13.2] },
+    { label: 'Fencing and spear hall', note: 'A boarded building with a floor of boards instead of mats, and barred windows set high for light and air.', at: [13.6, 3.0, 13.2] },
     { label: 'Archery range (yaba)', note: 'Arrows were shot from an open shed at small targets set in a bank of sand, 28 m away.', at: [23.2, 1.3, -16.9] },
   ],
   build(b) {

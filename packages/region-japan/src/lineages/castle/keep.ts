@@ -17,7 +17,7 @@ import { Bag, VOID, boarding, gablet, irimoya, katomado, kirizuma, koran, pent, 
 
 export const KEEP = { base: 4.5, w: [20, 17.2, 14.4], d: [12.8, 10, 7.2], eave: [4.0, 8.0, 11.8], ridge: 15.6 } as const;
 
-/** The warm grey granite and chert of the hill, less even than cut stone. */
+/** The warm grey stone of the hill (rhyolite tuff, granite porphyry and some chert), less even than cut stone. */
 export const ROCK = mix(P.ishigaki, P.sandstone, 0.3);
 
 export interface KeepLook {

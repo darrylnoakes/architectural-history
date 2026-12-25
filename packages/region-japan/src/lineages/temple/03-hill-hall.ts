@@ -20,7 +20,7 @@ export const hillHall: BuildingDef = {
   style: 'Heian, esoteric Buddhism',
   date: 'c. 1096',
   summary:
-    'The temples of the plain are gone, and the new ones, of the esoteric schools of Mount Hiei and Mount Koya, stand among trees and rocks on the hills. ' +
+    'Most temples of the plain are gone, and the new ones, of the esoteric schools of Mount Hiei and Mount Koya, stand among trees and rocks on the hills. ' +
     'Nothing is levelled into a courtyard: the sanctuary sits on a shelf in the slope and a second hall for worshippers stands before it, its floor carried out over the drop on tall posts. ' +
     'Almost everything continental has been made over. The floor is boarded and raised, a veranda runs round it, the timber is bare, lattice shutters take the place of doors, and the roof is of cypress bark. ' +
     'People came here from the capital on pilgrimage and stayed the night; ladies of the court describe such visits to Ishiyama in their diaries.',
@@ -31,7 +31,7 @@ export const hillHall: BuildingDef = {
     { label: 'Floor over the drop (kake-zukuri)', note: 'Tall posts tied by rails run down to stones on the slope and carry the front hall out level with the sanctuary behind.', at: [4.8, 2.2, WZ + WD / 2 + 1.3] },
     { label: 'Cypress-bark roof (hiwadabuki)', note: 'Thin strips of bark laid in hundreds of courses and held with bamboo pegs, with a thick rounded edge; it lasts thirty or forty years.', at: [3, F + 6.2, WZ + 1.6] },
     { label: 'Lattice shutters (shitomi)', note: 'Heavy lattice boards in two halves: the upper is swung up and hooked under the eave, the lower lifted out.', at: [0, F + 2.0, WZ + WD / 2 + 0.7] },
-    { label: 'Two halls under two roofs', note: 'The gods and buddhas keep the back hall, the living the front one; later the two were put under a single great roof.', at: [7.6, F + 3.5, (SZ + WZ) / 2 + 0.2] },
+    { label: 'Two halls under two roofs', note: 'The images have the back hall, the worshippers the front one; later the two were put under a single great roof.', at: [7.6, F + 3.5, (SZ + WZ) / 2 + 0.2] },
     { label: 'Abbot’s hut', note: 'A small house of posts and boards with a roof of split boards: the clergy lived much more simply than the images.', at: [17.6, TOP + 2.0, -17.6] },
   ],
   influences: ['wayo'],

@@ -8,12 +8,12 @@ export const parishTemple: BuildingDef = {
   date: 'c. 1652',
   summary:
     'A temple of the True Pure Land school (Jodo Shinshu), the faith of much of Omi, in the temple row at the edge of the new castle town. ' +
-    'From the seventeenth century every household had to be registered with a temple, so each had a parish, a graveyard and a steady income. ' +
+    'In the course of the seventeenth century every household came to be registered with a temple, as proof that it was not Christian, and this gave each temple a parish and a steady income. ' +
     'The school puts preaching before ritual: most of the great hall is one floor of mats for the congregation, open to the front through sliding screens, with the altar behind. ' +
-    'The roof is of heavy tile again, the posts plain, and the show is in the deep porch, in carving, and in the towers and gate that parishioners paid for. Temples lost their lands to the state in the 1870s and have since lived on their parishes.',
+    'The roof is of heavy tile again, the posts plain, and the show is in the deep porch, in carving, and in the towers and gate that parishioners paid for. In the 1870s the state took back the lands that temples had held by grant, and since then most have leaned on their parishes.',
   materials: ['zelkova and cypress, unpainted', 'grey clay tiles', 'white lime plaster', 'paper screens', 'granite', 'bronze bell'],
   modelledOn:
-    'Daitsu-ji at Nagahama, much reduced: its main hall and great reception hall were moved there between 1652 and 1654, by tradition from Higashi Hongan-ji in Kyoto and before that from Fushimi castle, with the support of the lord of Hikone. Work on its great two-storey gate began in 1808 and took a generation. The drum tower, common in temple towns of the sect, is a general type.',
+    'Daitsu-ji at Nagahama, much reduced: its main hall and great reception hall were moved there between 1652 and 1654, by tradition from Higashi Hongan-ji in Kyoto and before that from Fushimi castle, with the support of the lord of Hikone. Its great two-storey gate was begun in 1808 and finished about 1840. The drum tower, which many larger temples of the school have, is a general type.',
   lookFor: [
     { label: 'Tiled hip-and-gable roof', note: 'Rows of round tiles over flat ones, laid on clay: a load of many tonnes that helps to hold the frame down.', at: [4, HALL_ROOF_Y + 2.9, HALL.z + 4.6] },
     { label: 'Porch (kohai) with elephant-nosed beams', note: 'The roof runs out over the steps on two posts, and the beam ends are carved as curling trunks (kibana), a taste that came with the styles of the thirteenth century.', at: [5.5, 3.5, PORCH_F - 0.8] },

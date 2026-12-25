@@ -40,7 +40,7 @@ export const cinema: BuildingDef = {
     },
     {
       year: 1984,
-      note: 'One screen left. The small hall is shuttered and the rooftop sign has been taken down as unsafe; the tubes on the fin no longer light. Video recorders are now in many homes.',
+      note: 'One screen left. The small hall is shuttered and the rooftop sign has been taken down as unsafe; the tubes on the fin no longer light. Video recorders are spreading into homes.',
     },
     {
       year: 2010,
@@ -51,7 +51,7 @@ export const cinema: BuildingDef = {
     { label: 'Rounded corner', note: 'Tile and window bands sweep round the corner without a break, the mark of the streamlined style borrowed from ships, trains and aircraft.', at: [10.6, 6.0, 10.2] },
     { label: 'Neon fin', note: 'A blade of concrete stands out from the wall to be read from up and down the street; neon came to Japanese shop fronts in the later 1920s.', at: [-4.6, 10.6, 12.9] },
     { label: 'Canopy', note: 'A thin concrete slab carried on nothing visible, with lamps beneath, shelters the queue.', at: [3.0, 3.8, 12.9] },
-    { label: 'Poster cases', note: 'Hand-painted posters, changed every week, were the best view most people had of the stars in colour.', at: [6.0, 1.7, 11.2] },
+    { label: 'Poster cases', note: 'Coloured posters, changed with the programme, showed the stars as the black-and-white films could not.', at: [6.0, 1.7, 11.2] },
     { label: 'Timber hall', note: 'The auditorium is a rendered timber shed with a sheet-metal roof and no windows, hidden from the street by the front.', at: [11.2, 5.4, -4.0] },
   ],
   build(b) {

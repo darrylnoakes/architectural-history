@@ -22,9 +22,9 @@ export const cultureHall: BuildingDef = {
   style: 'Public building of the bubble years, postmodern',
   date: '1988',
   summary:
-    'In the 1980s almost every Japanese city built itself a culture hall (bunka kaikan): one big auditorium meant to serve for symphony, kabuki, pop singers and coming-of-age day alike, with a small hall and rehearsal rooms beside it. With land prices soaring, tax revenue ran high and credit was easy, and the money went into pink granite, mirror glass, marble and a sculpture on the square. ' +
+    'In the 1970s and 1980s Japanese cities one after another built themselves a culture hall (bunka kaikan): one big auditorium meant to serve for symphony, kabuki, pop singers and coming-of-age day alike, with a small hall and rehearsal rooms beside it. By the late 1980s land prices were soaring, tax revenue ran high and credit was easy, and the money went into pink granite, mirror glass, marble and a sculpture on the square. ' +
     'The biggest thing on the skyline is the stage tower, which must be more than twice as high as the stage opening so that scenery can be hoisted out of sight. ' +
-    'What the plans left out was the yearly cost of running it, once the bubble had burst after 1990 and the town had begun to age.',
+    'What the plans often left out was the yearly cost of running it, once the bubble had burst after 1990 and the town had begun to age.',
   materials: ['reinforced concrete, bush-hammered', 'pink granite cladding', 'mirror glass', 'marble', 'stainless steel', 'granite paving'],
   modelledOn: 'No single building. Shiga has several municipal and prefectural halls of about this date; the plan, with a big multi-purpose hall and a small one off one foyer, is the usual one.',
   revisions: [

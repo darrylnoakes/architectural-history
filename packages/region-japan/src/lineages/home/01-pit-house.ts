@@ -12,7 +12,7 @@ export const pitHouse: BuildingDef = {
   summary:
     'A family of rice farmers lives in one round room, about 6 m across, with its floor dug some 0.6 m into the ground (tateana jukyo). ' +
     'Four posts carry a square of beams, poles lean on it from the ground all round, and reeds from the lake shore cover the whole down to the earth. The sunken floor is warm in winter, and the hearth in the middle lets its smoke out under the ridge. ' +
-    'Only the floor, the post-holes and the hearth survive in the ground: everything above them is reconstruction, as it is in the rebuilt houses at Toro in Shizuoka, where the ground was so wet that the floors were hardly dug at all.',
+    'Only the floor, the post-holes and the hearth survive in the ground: everything above them is reconstruction, as it is in the rebuilt houses at Toro in Shizuoka, where the ground was so wet that the floors were laid at ground level inside a bank of earth.',
   materials: ['reed thatch', 'chestnut or oak posts, set in the ground', 'poles tied with rope', 'earth'],
   influences: ['wet-rice'],
   revisions: [

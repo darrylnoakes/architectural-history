@@ -10,10 +10,10 @@ export const sacredRock: BuildingDef = {
   style: 'Yayoi and Kofun, before shrine buildings',
   date: 'c. 100 BC',
   summary:
-    'For centuries the gods here had no house. They were thought to come down to a place, a great rock or an old tree at the foot of the hills, and were called there for a rite and sent away again. ' +
+    'For centuries, as far as is known, the gods here had no house. They were thought to come down to a place, a great rock or an old tree at the foot of the hills, and were called there for a rite and sent away again. ' +
     'So there is nothing to see but a rope of rice straw round the rock, a pebbled square marked off by four posts and a cord, and the jars and food set out in it. ' +
     'In the slope beside it people are burying bronze bells, the great treasures of the Yayoi villages; nobody knows for certain why. ' +
-    'Rites changed a good deal over the eight centuries this scene stands for, and its details are pieced together from excavated offerings and from later custom.',
+    'Rites changed a good deal over the eight centuries this scene stands for, and its details are pieced together from later custom and from offerings excavated at such rocks, most of them of the fourth century AD and after.',
   materials: ['natural rock', 'rice-straw rope', 'river pebbles', 'unglazed pottery', 'bronze'],
   modelledOn:
     'A composite. The rock follows the kind still revered above Hiyoshi Taisha at Sakamoto, Otsu, between the Ushio and Sannomiya shrines. The bells follow those of Oiwayama, Yasu, Shiga, where 14 were found in 1881 and 10 more in 1962. The roped square is known only from later practice.',
@@ -22,7 +22,7 @@ export const sacredRock: BuildingDef = {
     { label: 'Straw rope (shimenawa)', note: 'A twisted rope of rice straw marks what is set apart. The hanging strips are cloth here; folded paper came much later.', at: [SACRED_TREE[0], 1.9, SACRED_TREE[2] + 1.2] },
     { label: 'Roped square (himorogi)', note: 'Four posts, a cord and an evergreen branch make a holy place for the length of a rite, then are taken away.', at: [PLOT[0], 1.9, PLOT[1]] },
     { label: 'Offerings', note: 'Jars of rice, water and drink. Pots like these, left where they were used, are how archaeologists find such places.', at: [PLOT[0] + 0.2, 0.9, PLOT[1] + 3.6] },
-    { label: 'Bronze bell (dotaku)', note: 'Cast from the continent’s metal but in a form found only in Japan, and buried on its side in a pit dug in a hillside, away from the houses.', at: [BANK[0], 1.0, BANK[2] + 0.9] },
+    { label: 'Bronze bell (dotaku)', note: 'Cast from the continent’s metal but in a form found only in Japan, and buried on its side in a pit dug in a hillside, away from the houses.', at: [BANK[0], 0.75, BANK[2] + 0.4] },
   ],
   influences: ['wet-rice'],
   build(b) {
@@ -88,9 +88,10 @@ export const sacredRock: BuildingDef = {
       for (const y of [0.05, 0.3, 0.52]) b.group({ at: [0, h * y, 0], scale: [1, 1, 0.68] }, () => b.cyl(w * (1.03 - y * 0.4), h * 0.045, tint(gold, -0.12), { segs: 10 }));
     };
     // laid on its side, fins upright, mouth to the left
-    b.group({ at: [x0 + 0.55, 0.4 + 0.42, z0 + 0.1], rot: [Math.PI / 2, 0, Math.PI / 2] }, () => dotaku(1.1));
-    b.group({ at: [x0 - 2.3, 0, z0 + 2.7], rotY: 0.3 }, () => dotaku(1.0));
-    b.group({ at: [x0 - 3.4, 0, z0 + 2.2], rotY: -0.2 }, () => dotaku(0.7));
+    // (bells of about 100 BC are small, 0.4 to 0.6 m: the metre-high ones are three centuries later)
+    b.group({ at: [x0 + 0.3, 0.39 + 0.6 * 0.384, z0 + 0.1], rot: [Math.PI / 2, 0, Math.PI / 2] }, () => dotaku(0.6));
+    b.group({ at: [x0 - 2.3, 0, z0 + 2.7], rotY: 0.3 }, () => dotaku(0.55));
+    b.group({ at: [x0 - 3.4, 0, z0 + 2.2], rotY: -0.2 }, () => dotaku(0.42));
     // digging sticks, blade down, left in the spoil
     b.beam([x0 + 2.2, 0.4, z0 + 2.3], [x0 + 2.0, 1.9, z0 + 1.7], 0.05, 0.05, P.oak);
     b.beam([x0 + 2.7, 0.4, z0 + 2.2], [x0 + 3.2, 1.8, z0 + 1.9], 0.05, 0.05, P.oak);

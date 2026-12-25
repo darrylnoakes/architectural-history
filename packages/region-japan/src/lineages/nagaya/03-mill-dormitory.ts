@@ -121,9 +121,9 @@ export const millDormitory: BuildingDef = {
   style: 'Meiji industrial, carpenter-built',
   date: 'c. 1895',
   summary:
-    'The spinning mills and silk filatures were worked mostly by girls and young women from farm villages, many of them under twenty. A recruiter advanced money to the father against the daughter’s wages, and she lived behind the mill in a company dormitory until the contract, commonly of about three years, was worked off. ' +
-    'The building is carpenters’ work with Western sash windows: identical rooms of ten or more mats off one corridor, with about one mat for each sleeper, and in many mills a day shift and a night shift using the same bedding in turn. ' +
-    'Leave to go out was rationed and many ran away. Tuberculosis spread in the mills and crowded rooms and went home to the villages with those who were sent back ill. Night work for women was allowed in textile mills until the revised Factory Act took effect on 1 July 1929.',
+    'The spinning mills and silk filatures were worked mostly by girls and young women from farm villages, many of them under twenty. A recruiter advanced money to the father against the daughter’s wages, and she lived behind the mill in a company dormitory until the contract, in the spinning mills commonly of about three years, was worked off. ' +
+    'The building is carpenters’ work with Western sash windows: identical rooms of ten or more mats off one corridor, with about one mat for each sleeper, and in many cotton mills a day shift and a night shift using the same bedding in turn. ' +
+    'Leave to go out was rationed and many ran away. Tuberculosis spread in the mills and crowded rooms and went home to the villages with those who were sent back ill. Night work for women was allowed in textile mills until a ban under the revised Factory Act took effect on 1 July 1929.',
   materials: ['timber frame', 'weatherboards and lime plaster', 'grey pantiles', 'glazed sash windows', 'board fence'],
   lookFor: [
     { label: 'Identical rooms', note: 'A row of rooms all alike, each behind the same pair of windows. They were counted in mats: about one mat, 1.7 m², for each girl.', at: [-11.4, 4.9, -2.0] },
@@ -136,7 +136,7 @@ export const millDormitory: BuildingDef = {
   revisions: [
     {
       year: STRIKE,
-      note: 'On 2 June 1954 a new union at the silk-spinning company Omi Kenshi put 22 demands, among them an end to the opening of letters, the searching of belongings and compulsory Buddhist worship, and freedom to go out and to marry. The strike lasted 105 days, until 16 September, and largely succeeded. Here the fence and the window bars come down.',
+      note: 'On 2 June 1954 a new union at the silk-spinning company Omi Kenshi put 22 demands, among them an end to the opening of letters, the searching of belongings and compulsory Buddhist worship, and freedom to go out and to marry. The strike lasted until 16 September, 105 days by the usual count, and largely succeeded. Here the fence and the window bars come down.',
     },
   ],
   build(b) {

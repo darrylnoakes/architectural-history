@@ -26,7 +26,7 @@ export const voriesSchool: BuildingDef = {
   style: 'Early Showa modern, reinforced concrete',
   date: '1937',
   summary:
-    'A village primary school that people called the best in the East. A man who had left it as a poor boy and become managing director of a great trading house paid for the whole of it from his own pocket, in the habit of Omi merchants who made their money elsewhere and spent it at home. ' +
+    'A village primary school that people called the best in the East. A man who had left the village as a boy to work for his uncle, a merchant, and had become managing director of a great trading house paid for the whole of it from his own pocket, in the habit of Omi merchants who made their money elsewhere and spent it at home. ' +
     'He gave the work to the office of William Merrell Vories, the American who had settled at Omihachiman. It is long, plain and white: a frame of reinforced concrete that lets the walls be mostly window, a corridor 3 m wide, warm-water heating, a library and an auditorium of its own. ' +
     'There is no Japanese ornament and no grand order, only light, air and good proportions, while most of the country’s children still sat in timber schools.',
   materials: ['reinforced concrete', 'white cement finish', 'metal-framed windows', 'timber floors and stairs', 'bronze'],
@@ -37,7 +37,7 @@ export const voriesSchool: BuildingDef = {
     { label: 'Long concrete front', note: 'With a frame of posts and beams the wall has nothing to carry, so each classroom has a window almost from side to side.', at: [-24, 5.6, Z1 + 0.2] },
     { label: 'Raised middle', note: 'A third storey, a flat porch and plain upright ribs mark the centre. The roof is a flat terrace, which a tiled building could not offer.', at: [0, CT - 0.9, CF + 0.3] },
     { label: 'The tortoise and the hare', note: 'On the stair rail small bronze animals run Aesop’s race: the hare sleeps on the way and the tortoise reaches the top. The donor’s teacher had told him to be the tortoise.', at: [11.6, 3.0, Z1 + 0.3] },
-    { label: 'Library', note: 'A building to itself, given in thanks to the donor’s teachers and open to the village.', at: [-32, 6.0, 13.2] },
+    { label: 'Library', note: 'A building to itself. At Toyosato it was named Shutoku, repaying a kindness.', at: [-32, 6.0, 13.2] },
     { label: 'Auditorium', note: 'A high hall with tall windows for assemblies, concerts and village meetings.', at: [32, 6.6, 18.2] },
     { label: 'Swimming pool', note: 'Rare at a village school before the war.', at: [-22, 1.0, -19.2] },
   ],

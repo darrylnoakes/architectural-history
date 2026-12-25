@@ -11,7 +11,7 @@ export const shrineTemple: BuildingDef = {
   summary:
     'For a thousand years most people saw no need to choose between gods and buddhas. The local god was explained as a form taken by a buddha to help the people here, so the two share one precinct: beside the shrine stand a Buddhist hall, a small pagoda and a bell, and monks read scriptures to the god. ' +
     'The main hall has been renewed in the flowing form with a finer hand. Its best work is in the frog-leg struts, carved with leaves and flowers. ' +
-    'In 1571 Oda Nobunaga’s army burnt the great shrine of Hiyoshi with the temples of Mount Hiei. Village shrines burnt in those years were probably fewer than legend says; this one is imagined among them.',
+    'In 1571 Oda Nobunaga’s army burnt the great shrine of Hiyoshi with the temples of Mount Hiei. Many village shrines have a tradition of being burnt in those years, not all of it certain; this one is imagined among them.',
   materials: ['cypress', 'cypress bark', 'reed thatch', 'white plaster', 'boards held down with stones'],
   modelledOn:
     'The main hall after the west hall of Namura Shrine, Ryuo, Shiga, raised in 1308, with a thought of Osasahara Shrine, Yasu (1414), for the wealth of carving; the vermilion here is generic. The thatched gate recalls the later one at Namura. The Buddhist buildings are of ordinary types.',
@@ -19,7 +19,7 @@ export const shrineTemple: BuildingDef = {
     { label: 'Frog-leg strut (kaerumata)', note: 'A block with spread legs between two beams, once a plain wedge, now cut through and filled with carved leaves. Dated ones help to date a hall.', at: [0, 3.75, HZ + 4.3] },
     { label: 'Many-treasure pagoda (tahoto)', note: 'Square below and round above, with a white plaster dome between: a form of the esoteric sects, found only in Japan.', at: [-13.5, 5.6, 10.6] },
     { label: 'Buddhist hall', note: 'It held the image of the buddha of whom the god was thought to be a form.', at: [-11.4, 2.6, -0.6] },
-    { label: 'Bell', note: 'A temple bell in a shrine: a sign of how completely the two were joined, and one of the first things removed in 1868.', at: [-13.5, 2.6, 19.6] },
+    { label: 'Bell', note: 'A temple bell in a shrine: a sign of how closely the two were joined. The order of 1868 that parted them named bells among the things to be taken away.', at: [-13.5, 2.6, 19.6] },
     { label: 'Two-storey gate (romon)', note: 'It looks like two storeys but has one roof; the upper one is mostly show. Guardians sit behind the bars.', at: [2.6, 5.3, 20] },
   ],
   influences: ['wayo'],

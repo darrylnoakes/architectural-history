@@ -25,8 +25,8 @@ export const kindergartenTemple: BuildingDef = {
   style: 'Edo temple with postwar concrete',
   date: 'c. 1968',
   summary:
-    'The same temple, earning its living in a new way. Land reform after the war took the fields that many temples let, and fewer families can keep a priest on offerings alone, so the forecourt has a kindergarten, one of thousands run by temples. ' +
-    'It is built like any school of the high-growth years, in painted concrete with steel windows, and has taken the place of the priests’ garden. ' +
+    'The same temple, earning its living in a new way. Land reform after the war took the fields that many temples let, and offerings alone often cannot keep a priest’s family, so the forecourt has a kindergarten, as at many temples. ' +
+    'It is built like any school of the high-growth years, in painted concrete with metal windows, and has taken the place of the priests’ garden. ' +
     'A concrete ossuary holds the ashes of families with no plot in the graveyard, a plain hall with aluminium windows serves funerals and meetings, and cars stand where the parish once walked in. ' +
     'The old hall, gate, towers and house stay as they were.',
   materials: ['timber and tile of the old hall', 'reinforced concrete', 'aluminium windows', 'sheet metal roofing', 'asphalt'],
@@ -34,12 +34,12 @@ export const kindergartenTemple: BuildingDef = {
   lookFor: [
     { label: 'Kindergarten', note: 'Two storeys of reinforced concrete with bright panels, an outside stair and a balcony, facing the playground.', at: [KG.x + KG.w / 2 + 1.3, 4.4, KG.z + 1] },
     { label: 'Playground', note: 'A slide, swings, a climbing frame and a sandpit in front of the hall.', at: [-8.4, 1.6, 9.2] },
-    { label: 'Ossuary (nokotsudo)', note: 'A concrete building with shelves for urns: cremation became usual in the twentieth century, and ashes need little room.', at: [OSS.x, 3.0, OSS.z + 3.4] },
+    { label: 'Ossuary (nokotsudo)', note: 'A concrete building with shelves for urns: cremation became usual in most of Japan in the twentieth century, and ashes need little room.', at: [OSS.x, 3.0, OSS.z + 3.4] },
     { label: 'Meeting hall', note: 'Mortar walls, a sheet metal roof and wide aluminium windows, for funerals, classes and the women’s association.', at: [MEET.x - MEET.w / 2 - 0.2, 2.0, MEET.z + 1.5] },
     { label: 'The great hall, unchanged', note: 'Behind the new buildings stands the hall of about 1652, still the largest roof in the quarter.', at: [4, HALL_ROOF_Y + 2.9, HALL.z + 4.6] },
   ],
   revisions: [
-    { year: 2010, note: 'The great hall has been re-tiled, and new timber panels close some of its bays to stiffen it against earthquakes. Old halls depend on heavy roofs and few walls, and since the Kobe earthquake of 1995 many have been strengthened.' },
+    { year: 2010, note: 'The great hall has been re-tiled, and new timber panels close some of its bays to stiffen it against earthquakes. Old halls have heavy roofs and few walls, and since the Kobe earthquake of 1995 many have been strengthened.' },
   ],
   build(b) {
     parish(b, { bigGate: true, bell: 'new', retiled: b.since(2010), modern: true });

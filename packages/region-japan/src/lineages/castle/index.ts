@@ -20,7 +20,7 @@ const lineage: Lineage = {
     { from: 1578, def: stoneCastle, end: { ...sekigahara1600, fate: 'cleared' } },
     // the last three are one castle, built by site.ts
     { from: 1606, def: castleKeep },
-    { from: 1874, def: castlePark },
+    { from: 1878, def: castlePark },
     { from: 1987, def: castleMuseum },
   ],
 };
