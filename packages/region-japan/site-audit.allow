@@ -1,0 +1,27 @@
+# What `apps/town/tools/site-audit.ts japan` finds and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- plots on the lake: the back edge is on the line of the lake's water, and the plot digs its own quay or basin there
+plot/slope | landing | | - | the back of the plot is the landing's own water: the shore drops 2.4 m inside the plot, where its boats lie
+plot/slope | harbour | | - | the harbour basin is at the back of the plot, under the lake's level, behind its stone quay
+plot/slope | lake-station | | - | the station's pier end stands in the lake at the back of the plot
+plot/slope | tea-house | | - | the tea-house looks out over the lake: the last metres of its plot are the water under its veranda
+plot/slope | flood-gate | | - | the gate stands across the river's mouth: its plot is half channel, half lake bed
+plot/water | flood-gate | river | 42 | a flood gate stands in the river it closes: its piers and lifting gate are in the channel, which its own sheet of water covers
+
+# ---- plots whose building stands back behind its own ground
+plot/no-street | tomb | | - | the keyhole tomb lies in the fields inside its ditch; the path to it ends at the water, and nobody crosses to the mound
+plot/no-street | shopping-centre | | - | the doors open on the car park, which lies between the building and the bypass
+plot/no-street | second-factory | | - | the factory's yard and gate lie between its front wall and the bypass
+plot/no-street | rayon-works | | - | the works stands behind its forecourt and gatehouse, which reach the road
+plot/no-street | clean-plant | | - | the plant stands behind its car park and rain garden, which reach the road
+plot/no-street | danchi | | - | the first block stands behind the strip of lawn that every block of a danchi has on its south side
+plot/no-street | honjin | | - | the inn of the lords stands behind its forecourt, where the litters were set down; its gate is on the street
+
+# ---- gates
+plot/street | village-gate | village-* | 110 | the gate stands across the village's only road, which runs through it: the causeway over the ditches first, the gate of 1380 later
+plot/street | ward-gate | main-street | 75 | the ward gate stands across the main street, which runs through it and is shut off by it at night
+
+# ---- the railway
+rail/street | railway-main-line | * | 34 | a level crossing: a deck level with the rails (railway-crossing-* in town/railway.ts), with barriers from 1955

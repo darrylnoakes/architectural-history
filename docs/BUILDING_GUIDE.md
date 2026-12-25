@@ -345,6 +345,204 @@ seen mostly from the front, set fewer sets (`perBay: 1`, or `only: ['+z']`).
   for a slight lift on a Jiangnan house and wrong for anything big.
 - No upturned roofs on twentieth-century buildings except deliberate revival (the region brief).
 
+## Japanese roofs and details
+
+Japanese pieces live in `packages/kit/src/japanese.ts` (methods of `b`) and
+`packages/kit/src/japanese-props.ts` (functions that take `b`, like `tree`). Tiled, bark and shingle
+roofs are `b.curvedRoof` with the extra options below; `eaveSkirt`, `lattice`, `coping`, `pillars`,
+`bays` and `bracketBand` serve as they do for China. Read the exemplar
+`packages/region-japan/src/extras/shoin-house.ts` first, then the test pieces in
+`packages/region-japan/src/extras/kit-demo.ts` (`roof-forms-demo`, `shrine-demo`, `castle-demo`,
+`street-demo`), which use every method here.
+
+A Japanese house is set out from its **floor**, not from a platform: posts on separate stones, a raised
+board floor (`raisedFloor`, `veranda`), sliding screens up to a lintel about 1.8 m above the floor,
+plaster above, and a deep quiet roof. Only temples stand on a stone platform (`terrace`).
+
+### Tile, bark and board roofs
+
+What makes `b.curvedRoof` read as Japanese and not Chinese: a small `upturn` (0.15 or less on a
+house) with `sweep: 1`, so the whole eave bends a little and no corner flicks up; a deep `overhang`;
+a big gable (`gableAt` 0.2 to 0.3) set in under a wide `verge` (0.7 to 1.0); `ridgeEnds: 'oni'`.
+New options, for `curvedRoof` and (marked *) `eaveSkirt`:
+
+- `soffit`* (a colour) boards the underside of the eaves, or plasters it (`P.shikkui`, castles and
+  storehouses). `rafters`* is the spacing of rafters under it, and needs `soffit`.
+- `drop`: how far the eave edge falls below `at`. Deep eaves need it, or they hang over the windows.
+- `ribs`* (spacing, 0.5 to 0.9) and `ribColor`*: raised rows of round cover tiles, for temples and
+  castles. Houses with the later one-piece pantile have none.
+- `edge`* (0.15 to 0.4) and `edgeColor`*: the thick rounded edge of cypress bark or shingle.
+- `mukuri`* (0.05 to 0.2, in place of `sag`): a slope that bulges slightly, for town houses.
+- `barge` (a colour), `bargeH`, `gegyo`: bargeboards and the pendant at the peak. `gableGrid` (a
+  colour): the timber lattice over the gable.
+- `ridgeForm: 'noshi'`: a tall ridge of stacked tiles. `ridgeEnds: 'oni'` (end tiles) or `'shachi'`
+  (the fish of a castle); `ridgeEndColor`.
+- `front` (`'xuanshan'` only): the front slope runs this much further out, over the steps of a
+  shrine (nagare-zukuri).
+
+`curvedRoofHeight(d, h, z, roofOptions)` gives the height of the slope above the roof's `at`, at `z`
+from the ridge line. Use it to set a dormer on a slope or a post under an eave (take off about
+0.35 for tile, boarding and rafters, or `edge` plus 0.15 for bark).
+
+```ts
+b.curvedRoof(12, 8, 3.5, P.ibushiTile, {
+  at: [0, plate, 0], overhang: 1.9, drop: 0.6, sag: 0.26, upturn: 0.12, sweep: 1, gableAt: 0.26, verge: 0.85,
+  ridgeEnds: 'oni', ridgeForm: 'noshi', ridgeColor: P.ibushiTileOld,
+  soffit: P.hinokiAged, rafters: 0.6, barge: P.hinokiAged, gableGrid: P.hinokiAged, wall: P.shikkui,
+});
+```
+
+### Thatch
+
+`b.thatchRoof(w, d, h, colour, o)`: `w` × `d` is the wall line, `at` the wall top, `h` the rise to the
+ridge; the thatch adds `thick` (0.3 to 0.9) on top. `form`: `'yosemune'` (hipped, the default),
+`'kirizuma'` (gabled), `'irimoya'` (hipped, with a smoke gable at each end of the ridge) or `'tent'`,
+a pit house whose thatch reaches the ground: there `at` is the ground, `w` × `d` the foot and `h` the
+whole height; `w` = `d` with `round: w / 2` makes it circular. `door`, `smoke` (the little roof over
+the smoke hole) and `bank` (an earth bank's colour) belong to the tent.
+
+`ridge`: `'bamboo'`, `'boards'` (held by crossed timbers), `'chigi'` (a shrine: crossed finials and
+billets), `'box'` or `'none'`. `cut: 'sloped'` undercuts the eave. `skirt: { only: ['+z'] }` adds a
+tiled lower roof. `cased: true` is the old thatch boxed in sheet metal: give the sheet's colour.
+
+```ts
+b.thatchRoof(11, 6.6, 4.2, P.kayaThatchOld, { at: [0, 2.7, 0], thick: 0.7, skirt: { only: ['+z'] } });
+b.thatchRoof(6.6, 5.4, 4.2, P.kayaThatch, { form: 'tent', thick: 0.35, bank: P.earth });
+```
+
+### Settings by period and type
+
+| | roof | settings |
+|---|---|---|
+| Yayoi and Kofun pit house | `thatchRoof` `'tent'` | 5 to 7 m across, h 3.5 to 4.5, thick 0.3 to 0.4 |
+| Yayoi and Kofun raised store | `raisedFloor` with `guards`, `thatchRoof` `'kirizuma'` | h 0.6 × d, verge 0.8 to 1.0, thick 0.35 to 0.45, sag 0, ridge `'chigi'` or `'boards'` |
+| Asuka and Nara temple | `curvedRoof` tile, `'xieshan'` or `'hip'`, on a `terrace` | h 0.25 to 0.3 × d, sag 0.2, upturn 0.3, sweep 1, overhang 2 to 3, drop 0.8, ribs 0.6; `bracketBand` below |
+| Heian hall and shrine | `curvedRoof` bark | edge 0.25 to 0.35, h 0.4 × d, sag 0.3, upturn 0.1, `hips: false`, soffit and rafters |
+| nagare shrine | `curvedRoof` bark, `'xuanshan'` | as above; h 0.6 to 0.7 × d, `front` 1.5 to 2.5, verge 0.9 |
+| medieval town house | no method needed: `gable` in `P.kokera` or `P.sugiBoard`, thin `box` battens along it, small stones on them | pitch about 0.35, thick 0.08 |
+| castle turret and keep | `curvedRoof` and `eaveSkirt` tile | sag 0.22, upturn 0.14, sweep 0.8, `soffit: P.shikkui`, no rafters, `'shachi'` on the top roof only |
+| reception hall | `curvedRoof` tile, or bark with edge 0.2 | the example above |
+| Edo town house | `curvedRoof` tile, `'xuanshan'` | h 0.27 × d, mukuri 0.08, overhang 0.75, verge 0.3, no ribs, ridgeH 0.3; `eaveSkirt` over the shop front |
+| farmhouse | `thatchRoof` `'yosemune'` or `'irimoya'` | h 0.6 to 0.7 × d, thick 0.6 to 0.8, overhang 0.8 |
+| farmhouse after about 1960 | the same roof, same h, `cased: true` | `P.totanRed`, `P.totanBlue` or `P.totanRust` |
+
+These are model settings that give the right look, not measurements; check the real building when
+there is one.
+
+### Gables on porches and roofs
+
+`b.karahafu(w, d, h, colour, o)` is the undulating gable and `b.chidori(w, d, h, colour, o)` the
+triangular one. `at` is the centre of the w × d plan at eave level, and the front looks along `facing`.
+Both take `barge`, `gegyo`, `wall` (infill; null for open), `soffit`, `ridge`, and `edge` for bark.
+`karahafu` can stand on `posts: { h, color, r, pairs }`, which go **down** from `at`: a porch of head
+height 2.7 is `at: [x, 2.7, z]` with `posts: { h: 2.7 }`. On a roof, make `d` long enough for the back to
+run into the slope, and set the eaves just above the eave of the roof it stands on.
+
+```ts
+b.karahafu(4.3, 3.0, 0.85, P.ibushiTile, { at: [x, 2.7, z], posts: { h: 2.7, color: timber } });
+b.chidori(3.4, 2.2, 1.35, P.ibushiTile, { at: [4, y, 0], facing: '+x', barge: P.shikkui });
+```
+
+The karahafu belongs to the elite and to temples and shrines from the medieval period on, and was
+restricted by rank under the Edo shogunate; public bath houses took it up much later.
+
+### Shrine gates and castle stonework
+
+`b.torii(w, h, colour, o)`: `w` between post centres, `h` to the top. `style`: `'shinmei'` (plain and
+straight), `'myojin'` (curved lintel, default) or `'ryobu'` (with small supporting posts). `cap` and
+`base` are colours: `P.black` on a `P.shuNuri` torii. `tablet` is a blank plaque.
+
+`b.stoneBase(w, d, h, colour, o)`: `w` × `d` is the **top**, `at` the foot, so the building on it starts at
+`at` + `h`. The foot stands out further by `batter` (default 0.36 × h) on each side;
+`stoneBaseFoot(w, d, h, o)` returns the foot's width and depth for checking the plot. `style`:
+`'nozura'` (undressed stone, the sixteenth century), `'uchikomi'` (about 1600 on, default) or
+`'kirikomi'` (squared and close-fitted, from the 1620s). `only: ['+z']` is a moat or terrace wall.
+`curve` sets how hollow the slope is, `moss` greens some stones.
+
+`b.plasterWall(len, h, o)`: a wall along X with a stone footing and a coping (`cap`: `'tile'`, `'board'`,
+`'thatch'` or `'none'`). `loopholes: 'mixed'` alternates slots with squares, triangles and circles;
+`boards` (a colour) puts black boarding on the lower part; `namako` is a fraction of the height;
+`lines` draws the white lines of a high-ranking temple's wall; `gate: { w, at, leaves }` makes a roofed
+opening. `b.namako(w, h, colour, { facing })` puts the same pattern on any surface, for storehouses.
+
+```ts
+b.stoneBase(9, 8, 4.5, P.ishigaki, { moss: P.ishigakiMoss });
+b.plasterWall(20, 2.1, { loopholes: 'mixed', boards: P.yakisugi });
+```
+
+### Floors, screens and curtains
+
+`b.raisedFloor(w, d, h, colour, o)`: a board floor on posts, its top at `h`. Low, `square`, with `stones`
+for a house; tall, with `guards` (rat guards) and `ladder: { side }` for a store or shrine. `postsTo`
+carries the outer posts on up to the roof.
+
+`b.veranda(w, d, depth, colour, o)`: the engawa along the sides in `only` of a w × d building, floor at
+`h`; `rail` (a colour) adds a railing and `steps: [{ side, at, w, kind }]` a stone or timber steps. Set it
+5 cm or so below the floor inside.
+
+`b.lattice` has presets that set the pattern, cells and backing: `preset: 'shoji'` (paper screens; add
+`lower: 0.16` for a boarded foot), `'koshi'` (the fine upright bars of a shop front) and `'mushiko'`
+(the plastered slots of a low upper storey, frame in `P.shikkui`). Build sliding screens two leaves to
+a bay, one 5 cm in front of the other.
+
+`b.noren(w, h, colour, o)`: a split shop curtain with an abstract `crest` (`'ring'`, `'diamond'`, `'bars'`,
+`'dot'`, `'none'`), never writing. `out: 0.5` leans the foot forward: the long sun-screen.
+
+### Props
+
+`stoneLantern(b, 'kasuga' | 'yukimi', at, { lit })`, `pine(b, h, at, { seed, rotY })` (a trained garden pine;
+use `tree` for woods), `utilityPole(b, 'concrete' | 'timber', at, rotY, { transformer, wires, lamp })`,
+`vendingMachine(b, colour, at, rotY)` (lit at night) and `keiTruck(b, colour, at, rotY, { load })`. The last
+three are for the later twentieth century on (timber poles from about 1900).
+
+### Palette
+
+Roofs: `kayaThatch`, `kayaThatchOld`, `hiwada` (cypress bark), `kokera` (shingle), `ibushiTile`,
+`ibushiTileOld`, `kawaraBlue`, `kawaraBrown`, `totanBlue`, `totanRed`, `totanRust`. Timber: `hinoki`,
+`hinokiAged`, `sugiBoard`, `yakisugi` (charred), `keyaki`, `bengara` (red ochre stain), `shuNuri`
+(vermilion). Walls: `shikkui`, `shikkuiAged`, `kuroShikkui`, `tsuchikabe`, `jurakuWall`, `namako`.
+Stone and ground: `ishigaki`, `ishigakiMoss`, `fukiishi`, `haniwa`, `moss`, `rakedGravel`, `paddyGreen`,
+`paddyStubble`. Interiors and cloth: `tatami`, `shojiPaper`, `norenIndigo`, `norenBrown`. Modern:
+`giyofuWhite`, `giyofuBlue`, `mortarGrey`, `danchiCream`, `tileBrownMansion`, `sidingBeige`,
+`sidingGrey`, `vendingRed`, `shinkansenWhite`, `shinkansenBlue`.
+
+### Triangle costs
+
+| use | triangles |
+|---|---|
+| `curvedRoof` hip-and-gable 12 × 8 m, `'oni'` only | about 740 |
+| the same with soffit, bargeboards and noshi ridge / and rafters at 0.6 / and gable lattice | 1,130 / 1,860 / 2,160 |
+| the same again with ribs at 0.6 | 3,630 |
+| bark hip-and-gable 8 × 7 m with soffit / nagare shrine roof with rafters at 0.4 | 1,390 / 1,890 |
+| town house gable 7.4 × 9 m, plain / with soffit and rafters | 650 / 1,030 |
+| `thatchRoof` hipped / gabled / smoke gables / tent / cased | 330 / 230 / 450 to 500 / 340 / 230 |
+| `karahafu` / with posts; `chidori` / with lattice | 370 / 500; 240 / 300 |
+| `torii` shinmei / myojin / ryobu | 80 / 470 / 590 |
+| `stoneBase` 9 × 8 × 4.5 m nozura / uchikomi / kirikomi; a moat wall 20 × 3 m | 520 / 820 / 980; 200 |
+| `plasterWall` 20 m plain / with loopholes and boards; 12 m with a gate | 50 / 440; 500 |
+| `namako` on both faces of a 6 m wall | about 320 |
+| `veranda` on three sides of 12 × 8 m / with rail | 450 / 770 |
+| `raisedFloor` 12 × 8 m on low posts / granary with guards and ladder | 770 / 660 |
+| `lattice` shoji leaf / koshi 2.4 m / mushiko 1.5 m; `noren` | 125 / 195 / 90; 55 |
+| `stoneLantern`; `pine`; `utilityPole` timber / concrete with everything; `vendingMachine`; `keiTruck` | 155 to 190; under 150; 110 / 480; 170; 240 |
+
+Ribs and rafters are the expensive part. Give a building one of them, or space them at 0.8 to 1.0, unless
+it is the main thing in view. The exemplar, with rafters and fourteen paper screens, is 7,460.
+
+### Pitfalls
+
+- Without `drop`, an eave carried 1.5 m or more past the wall follows the slope down and hides the
+  screens. Set `drop` to about 0.3 × `overhang`.
+- `upturn` 0.2 with `sweep` 0.4 already looks Chinese. Spread the lift (`sweep: 1`) before raising it.
+- `P.keyaki` looks orange in the sun on a bargeboard; `P.hinokiAged` and `P.sugiBoard` are quieter.
+- A stone base's plan is its top. The foot of a 5 m base is 3.6 m wider overall: check the plot.
+- White lattice on a white wall (`gableGrid` or `'mushiko'` in shade) nearly vanishes at a distance: that is
+  right for a castle, but do not spend triangles on many.
+- `torii`, lanterns and poles do not block a walker by themselves, but a building's default collider is its
+  bounding box. A precinct needs `b.collider` round the hall or `b.noCollide()`.
+- `rafters` without `soffit` does nothing, and `front` works only on `'xuanshan'`.
+- Never write characters, real crests or brand names on a noren, tablet or machine.
+
 ## Accuracy
 
 This is a learning tool. Dates, terms and claims on the card must be right for **the region**:

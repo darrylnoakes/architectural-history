@@ -84,6 +84,17 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
     hex(0x7a7458, c1);
     c2.lerp(c1, 1 - smoothstep(half - 1.5, half + 3, d));
   }
+  // lake bed, and a strand of sand and mud along the shore
+  const k = land.site.lake;
+  if (k && x > k.x0 && x < k.x1 && z > k.z0 && z < k.z1) {
+    const g = land.site.relief(x, z);
+    if (g < 0.6) {
+      hex(0x8b8466, c1);
+      c2.lerp(c1, 1 - smoothstep(WATER_Y, 0.6, g));
+      hex(0x5d6a5c, c1);
+      c2.lerp(c1, 1 - smoothstep(WATER_Y - 2.5, WATER_Y, g));
+    }
+  }
   out.copy(c2);
 }
 
@@ -560,16 +571,30 @@ export class Terrain {
 
     // river surface: a ribbon a little wider than the channel
     const w = { pos: [] as number[], idx: [] as number[] };
+    const lake = land.site.lake;
     if (land.site.river) {
       const pts: [number, number][] = [];
-      for (let x = -1500; x <= 1500; x += 20) pts.push([x, land.riverZ(x)]);
+      const xs: number[] = [];
+      for (let x = -1500; x <= 1500; x += 20) xs.push(x);
+      // the ribbon stops at the edge of the lake's sheet, so that two waters never lie one on the other
+      if (lake) xs.push(lake.x0, lake.x1);
+      xs.sort((a, b) => a - b);
+      for (const x of xs) pts.push([x, land.riverZ(x)]);
       for (const [x, z] of pts) {
         w.pos.push(x, WATER_Y, z - land.riverHalf - 3.5, x, WATER_Y, z + land.riverHalf + 3.5);
       }
       for (let i = 0; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const mz = (pts[i][1] + pts[i + 1][1]) / 2;
+        if (lake && mx > lake.x0 && mx < lake.x1 && mz > lake.z0 && mz < lake.z1) continue;
         const a = i * 2;
         w.idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
       }
+    }
+    if (lake) {
+      const a = w.pos.length / 3;
+      w.pos.push(lake.x0, WATER_Y, lake.z0, lake.x0, WATER_Y, lake.z1, lake.x1, WATER_Y, lake.z0, lake.x1, WATER_Y, lake.z1);
+      w.idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
     this.water = meshFrom(
       w,

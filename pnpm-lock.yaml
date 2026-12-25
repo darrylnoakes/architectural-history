@@ -32,6 +32,9 @@ importers:
       '@ah/italy':
         specifier: workspace:*
         version: link:../../packages/region-italy
+      '@ah/japan':
+        specifier: workspace:*
+        version: link:../../packages/region-japan
       '@ah/kit':
         specifier: workspace:*
         version: link:../../packages/kit
@@ -178,6 +181,22 @@ importers:
         version: 5.9.3
 
   packages/region-italy:
+    dependencies:
+      '@ah/kit':
+        specifier: workspace:*
+        version: link:../kit
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/region-japan:
     dependencies:
       '@ah/kit':
         specifier: workspace:*

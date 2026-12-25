@@ -68,9 +68,10 @@ import italy from '@ah/italy';
 import france from '@ah/france';
 import usa from '@ah/usa';
 import china from '@ah/china';
+import japan from '@ah/japan';
 import { Land, STREET_STYLES, roadWidth } from '../src/world/land';
 
-const regions: Record<string, Region> = { england, italy, france, usa, china };
+const regions: Record<string, Region> = { england, italy, france, usa, china, japan };
 const region = regions[process.argv[2] ?? 'china'];
 if (!region) throw new Error(`no region "${process.argv[2]}"`);
 const site = region.site;
@@ -402,6 +403,7 @@ if (!process.env.NO_TREES) {
     if (land.inSquare(x, z, 6)) return true;
     if (land.distToRoad(x, z) < 8) return true;
     if (land.riverDist(x, z) < land.riverHalf + 5) return true;
+    if (land.inLake(x, z, 1)) return true;
     for (const c of site.clearings ?? []) if (Math.hypot(x - c.x, z - c.z) < c.r) return true;
     for (let i = 0; i < region.plots.length; i++) if (radii[i] && Math.hypot(x - region.plots[i].x, z - region.plots[i].z) < radii[i]) return true;
     return false;
@@ -511,6 +513,8 @@ const L = {
 };
 const river = new Uint8Array(N);
 if (site.river) for (let k = 0; k < N; k++) if (Math.abs(cellZ(k) - site.river.z(cellX(k))) < site.river.half) river[k] = 1;
+// a lake is the same water as the river: whatever stands in it is in the river
+if (site.lake) for (let k = 0; k < N; k++) if (land.inLake(cellX(k), cellZ(k))) river[k] = 1;
 
 // the rows and columns anything ever touches, so that each year looks at no more of the grid than that
 let rowLo = W, rowHi = 0, colLo = W, colHi = 0;

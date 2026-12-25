@@ -133,7 +133,7 @@ let _materials: Record<MatKind, THREE.Material> | null = null;
 
 /** The colours that are lights in themselves, the colours of glazing, and the colours of glass walls. */
 const SELF_LIT = new Set<number>([P.windowLit, P.neonRed, P.neonBlue]);
-const PANES = new Set<number>([P.windowDark, P.glassDark, P.paperWindow, P.shellWindow, P.glassBlue]);
+const PANES = new Set<number>([P.windowDark, P.glassDark, P.paperWindow, P.shellWindow, P.glassBlue, P.shojiPaper]);
 const GLASS_WALLS = new Set<number>([P.glass, P.glassDark, P.glassGreen, P.windowDark, P.glassBlue]);
 /** The share of windows with a light on at night. */
 const LIT_SHARE = 0.4;
@@ -232,7 +232,9 @@ float ruinHeight(vec3 p) {
 function ruinVertex(shader: { vertexShader: string }) {
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', '#include <common>\nvarying vec3 vRuinPos;')
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    // the ragged cut is drawn across the world (so neighbours differ) but measured from the building's
+    // own ground: a ruin on a hill or a terrace must not be cut away whole
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvRuinPos.y = transformed.y;');
 }
 
 let _ruin: { surface: THREE.Material; depth: THREE.Material } | null = null;

@@ -117,14 +117,21 @@ export class Land {
     return this.cuts.empty ? h : h - this.cuts.depth(x, z);
   };
 
+  /** Whether (x, z) lies in the site's lake: inside its rectangle, where the relief is below the water. */
+  inLake(x: number, z: number, margin = 0): boolean {
+    const k = this.site.lake;
+    if (!k || x < k.x0 || x > k.x1 || z < k.z0 || z > k.z1) return false;
+    return this.site.relief(x, z) < WATER_Y + margin;
+  }
+
   /** Height of the natural ground: the site's relief with the river channel cut into it. */
   natural = (x: number, z: number): number => {
     let h = this.site.relief(x, z);
     if (this.site.river) {
       const d = Math.abs(z - this.site.river.z(x));
       const half = this.riverHalf;
-      // level the banks, then cut the channel
-      h *= smoothstep(half + 2, half + 30, d);
+      // level the banks (a lake bed has none: the river simply runs out into it), then cut the channel
+      if (h > 0 || !this.site.lake) h *= smoothstep(half + 2, half + 30, d);
       h -= 2.4 * (1 - smoothstep(half - 1.8, half + 2.5, d));
     }
     return h;
