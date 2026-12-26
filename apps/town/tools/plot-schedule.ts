@@ -12,8 +12,9 @@ import usa from '@ah/usa';
 import china from '@ah/china';
 import japan from '@ah/japan';
 import india from '@ah/india';
+import egypt from '@ah/egypt';
 
-const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india };
+const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt };
 const region = regions[process.argv[2] ?? 'england'];
 const prefix = process.argv[3] ?? '';
 

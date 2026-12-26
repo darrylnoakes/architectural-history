@@ -1,7 +1,7 @@
 # Regions: plan
 
 England was the first region, Italy the second, France the third, the United States the fourth,
-China the fifth, Japan the sixth and India the seventh.
+China the fifth, Japan the sixth, India the seventh and Egypt the eighth.
 This is how regions fit into the platform, and the plan for adding more.
 
 ## What already works across regions
@@ -56,8 +56,8 @@ The England process, which worked and should be repeated:
 ## Kit work other traditions will need
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
-roofs and details", "Japanese roofs and details" and "Indian domes, towers and details" in
-`docs/BUILDING_GUIDE.md`):
+roofs and details", "Japanese roofs and details", "Indian domes, towers and details" and "Egyptian
+and Cairene building" in `docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
@@ -70,15 +70,18 @@ roofs and details", "Japanese roofs and details" and "Indian domes, towers and d
 - **Pointed and bulbous domes, minarets.** Done for India: `b.indoDome` (hemispherical, shallow,
   pointed and bulbous, ribbed, on round or octagonal drums with a tile band), `b.minaret` (four
   forms), `b.archway`, `b.arcade` and `b.pishtaq` (corbelled, pointed, four-centred, ogee, cusped and
-  round arches). They should also serve Egypt and Israel, which may still need a Mamluk minaret of
-  square, octagonal and round stages, carved stone domes, and striped (ablaq) masonry.
+  round arches). Done for Egypt with options on the same methods: the Fatimid, Mamluk and Ottoman
+  minarets, domes carved in zigzags or spirals, keel, stilted and three-lobed arches with striped
+  voussoirs, and the stalactite portal; and with `b.ablaq` for striped masonry. All of it should
+  serve Israel, where the Mamluks and Ottomans built too.
 - **Screens and lattices.** Partly done: `b.lattice` (grid, diamond, upright bars, cracked ice;
   paper, shell, dark or open backing) covers Chinese lattice and shoji. `b.jali` adds stars,
-  honeycomb, a diagonal grid and open brickwork, and will do for pierced screens in Egypt and Israel.
-  The turned balusters of mashrabiya are still missing. Presets for shoji, shop-front bars and plastered
+  honeycomb, a diagonal grid and open brickwork, and does for pierced screens in Egypt and Israel.
+  `b.mashrabiya` adds the projecting bay and the flat screen of turned wood. Presets for shoji, shop-front bars and plastered
   slot windows were added for Japan.
 - **Terraced platforms and stepped pyramids.** Platforms done: `b.terrace` (plain or moulded
-  Sumeru base, flights of steps, balustrade). Stepped pyramids are still boxes.
+  Sumeru base, flights of steps, balustrade). Pyramids done for Egypt: `b.egyptPyramid` (stepped or
+  smooth, whole or ruined). A ziggurat or a Mesoamerican temple would still need its stairs.
 - **Steps to water.** Done for India: `b.ghatSteps` (a river bank or a stepwell) and `b.tank` (a pool
   stepped on one to four sides). Both should serve the pools and cisterns of Egypt and Israel.
 - Also added for China: `b.moonGate`, `b.stepGable` (fire gables), `b.coping`, `b.pillars` and
@@ -92,6 +95,12 @@ roofs and details", "Japanese roofs and details" and "Indian domes, towers and d
   (merlons, straight, round a roof or round a bastion), the props `banyan`, `neem`, `datePalm`, `cow`,
   `bullockCart`, `tonga`, `cycleRickshaw`, `autoRickshaw`, `roofTank`, `handPump`, `charpoy`, `templeFlag`,
   `ashokanPillar` and `kosMinar`, and an Indian palette. The palm, merlons and fort walls travel west.
+- Also added for Egypt: `b.batterWall` and `b.cavetto` (leaning walls with the roll and hollow
+  cornice), `b.pylon`, `b.egyptColumn` (nine forms), `b.screenWall`, `b.obelisk`, `b.nicheWall`, `b.wavyWall`,
+  `b.brickVault`, `b.mudDome`, `b.mudRoof`, `b.malqaf`, `b.pigeonTower`, `b.silo`, the props `flagMast`, `nileBoat`
+  (six kinds), `shaduf`, `saqiya`, `waterJars`, `donkey`, `camel`, `buffalo`, `doumPalm`, `sycamoreFig`, `acacia`,
+  `tamarisk`, `sphinx`, `colossus`, `satelliteDish`, `tukTuk` and `tipTruck`, and an Egyptian palette. The vaults, mud
+  domes, flat log roofs, silos, water jars, donkeys, camels, acacia and tamarisk should serve Israel as they are.
 
 These are platform fixes, to be made as the first region that needs them is written.
 
@@ -107,7 +116,8 @@ Suggested, with reasons. Each is a town followed through time, like England.
 | built | **China**: a walled town on a canal, 600 BC to today | The first tradition that owes nothing to Rome: timber frame, courtyard plan, the roof as the main event. It added the curved roofs, bracket sets, lattices and the other Chinese pieces listed above to the kit, a town that stands on dug canals as much as on streets, and a wall that closes on all four sides. |
 | built | **Japan**: a castle town by a lake, 300 BC to today | The timber tradition taken somewhere else: thatch, bark and board roofs beside tile, raised floors, sliding walls, and a town planned in one go by rank. It added the Japanese pieces listed above to the kit, a lake to the site, moats and castle terraces cut into a hill, a town refounded on new ground about 1603, and ruins that are measured from their own ground. |
 | built | **India**: a pilgrim town on a river, 600 BC to today | A tradition of stone and brick that begins with post and beam and takes in the arch and the dome: stupa, temple tower, mosque, haveli and bungalow in one town, which moves twice along its river. It added the Indian pieces listed above to the kit, a tool that checks the colliders and decks placed inside groups, and built-up ground that an era can list patch by patch (`env.built`) for a town that is not one round patch. Its three towns stand side by side along the river, each on new ground, and what burnt in 1757 is built up again as it was. |
-| 1 | **Egypt**, **Israel** | Each a distinct tradition with its own logic; order by interest. Egypt and Israel between them also carry the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
+| built | **Egypt**: a provincial town on the Nile, 3500 BC to today | The longest story, and the first told in mud brick and stone under a sky with no rain: battered walls, the pylon and the column hall, then the dome and the minaret of the eastern Mediterranean. It added the Egyptian pieces listed above to the kit, and to the site a measure of how fertile the ground is (`fertile`), barren ground in three tones (`barren`) on which nothing grows and ruins weather to sand and not to moss, field colours that an era can set, palms and thorn trees, and a ground colour of its own for each lineage. Its town stays on one mound for five and a half thousand years, between fields that are not built on until the flood ends and a desert edge that keeps the tombs, the forts and the monastery. |
+| 1 | **Israel** | A distinct tradition with its own logic. With Egypt it carries the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
 | later | **Greece**, **Germany**, **Mesoamerica** | Greece could instead be folded into Italy's early stages; Germany overlaps France and England more than the others. |
 
 A region does not have to be complete to be useful. A first pass with five or six lineages (home,

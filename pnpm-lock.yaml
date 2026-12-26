@@ -20,6 +20,9 @@ importers:
       '@ah/china':
         specifier: workspace:*
         version: link:../../packages/region-china
+      '@ah/egypt':
+        specifier: workspace:*
+        version: link:../../packages/region-egypt
       '@ah/engine':
         specifier: workspace:*
         version: link:../../packages/engine
@@ -136,6 +139,22 @@ importers:
         version: 5.9.3
 
   packages/region-china:
+    dependencies:
+      '@ah/kit':
+        specifier: workspace:*
+        version: link:../kit
+      three:
+        specifier: ^0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/three':
+        specifier: ^0.187.0
+        version: 0.187.0
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/region-egypt:
     dependencies:
       '@ah/kit':
         specifier: workspace:*

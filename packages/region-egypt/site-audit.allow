@@ -1,0 +1,54 @@
+# What `apps/town/tools/site-audit.ts egypt` finds and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- plots that face the river, stand alone in the desert, or have their own way in
+plot/no-street | consul-house | | - | its garden front is over the river; its gate is on the hotel lane behind
+plot/no-street | dome-hotel | | - | its front is over the river; the drive comes in from the hotel lane behind
+plot/no-street | niched-tomb | | - | the great brick tomb stood alone on the gravel; the tomb path passes it
+plot/no-street | old-cemetery | | - | its doors face east for the dead; the tomb path runs along its side
+plot/no-street | christian-cemetery | | - | its chapels face west, with their altars to the east, whatever the path does
+plot/no-street | domed-tombs | | - | the tombs face the direction of prayer; the terrace track passes in front
+plot/no-street | railway-bridge | | - | a bridge has no street: the line itself runs over it
+plot/no-street | smelter | | - | the plot size is the lineage's; the real plant is 72 m deep and its gate is at the smelter road
+plot/no-street | sugar-factory | | - | the plot size is the lineage's; the real mill is 66 m deep and its yard is at the corniche
+
+# ---- groves: trees that line no street
+furniture/no-street | trees-grove-* | | 130 | palm groves on the banks and under the mound, and trees along the canal
+
+# ---- slopes: the plot size is the lineage's largest, and these buildings are smaller, or are made for a slope
+plot/slope | well-shrine | | - | the shrine is cut into the wall of the dry valley; its forecourt is level
+plot/slope | rock-tomb | | - | the tomb is cut into the foot of the cliff; its court is level
+plot/slope | consul-house | | - | the garden goes down to the river; the house is 30 m deep and level
+plot/slope | dome-hotel | | - | the terraces go down to the river
+plot/slope | nilometer | | - | the well stands on the river bank and its stair goes down to the water
+plot/slope | pump-house | | - | the engines stand on the bank, their pipes in the river
+plot/slope | redoubt | | - | a fort of earth thrown up on the river bank for three years; its own ground is level
+plot/slope | citadel | | - | the real walls are 48 by 51 m and stand on the level top of the spur
+plot/slope | hidden-church | | - | the real church is 20 by 26 m and stands on the level edge of the mound
+plot/slope | corner-mosque-3 | | - | the real mosque is 13 by 17 m and stands on the plain below the mound
+
+# ---- gates over their streets
+plot/street | river-gate | river-street* | 100 | the gate of the town stands over the street to the river
+plot/street | coptic-gate | alley-south | 25 | the gate of the quarter stands over its alley
+plot/street | east-gate | alley-east | 25 | the gate of the quarter stands over its alley
+
+# ---- water
+plot/water | west-field | site:canal | 30 | the field plot takes its water from the canal: its sluice, shaduf or wheel stands in the bank
+plot/water | far-field | site:canal | 30 | the field plot takes its water from the canal: its sluice, shaduf or wheel stands in the bank
+rail/water | railway-cane | site:canal | 20 | the cane line crosses the canal on its own small girder bridge
+scenery/water | reeds-harbour | site:canal-harbour | 12 | reeds grow in the edge of the water
+scenery/water | reeds-river | river | 5 | reeds grow in the edge of the water
+
+# ---- the temple's way: paving and sphinxes laid along the road, and the paths that cross it
+scenery/street | temple-way-* | temple-way | 600 | the paving of the temple's way lies on the road itself
+scenery/street | temple-way-* | *-path | 6 | field and bank paths cross the paving
+scenery/street | temple-way-* | canal-road | 5 | the canal road crosses the paving
+
+# ---- trees in the fields
+tree/scenery | woodland | field-crops-* | 280 | palms and acacias stand in and between the fields, as they do
+
+# ---- the railway: level crossings, each with its own planks and gates, and the cane line over the paths
+rail/street | railway-main | * | 30 | a level crossing, or the line passing over a field path
+rail/street | railway-loop | * | 12 | a level crossing of the station's second track
+rail/street | railway-cane | * | 12 | the narrow line for cane lies flush in the road where it crosses
