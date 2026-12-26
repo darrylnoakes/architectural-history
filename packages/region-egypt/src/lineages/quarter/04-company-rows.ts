@@ -29,12 +29,12 @@ export const companyRows: BuildingDef = {
     { label: 'Yard and privy', note: 'Each house has its own small yard, and a privy that can be emptied from the path behind.', at: [14.2, 2.4, -2.0] },
     { label: 'Light railway', note: 'Narrow track, easily laid and moved, brings cane from the fields to the crushers.', at: [0, 1.7, 3.6] },
     { label: 'Engineers’ bungalow', note: 'Detached, raised off the ground and shaded on two sides.', at: [-11, 3.1, 17.0] },
-    { label: 'Lebbek trees', note: 'Albizia lebbeck, a quick-growing shade tree planted along roads and avenues all over Egypt in the 1800s.', at: [-2.9, 5.6, -1.4] },
+    { label: 'Lebbek trees', note: 'Albizia lebbeck, a quick-growing shade tree much planted along roads and avenues in Egypt in the 1800s.', at: [-2.9, 5.6, -1.4] },
   ],
   modelledOn:
     'Generic. The occasion is the sugar factory at Nag Hammadi, built in 1895 to 1897 by the French firms Cail and Fives-Lille, but no plan of its housing has been consulted, and the arrangement shown is not a record of it.',
   revisions: [
-    { year: 1960, note: 'By about 1960 the brick has been limewashed and electric wires run down the lane. In the Nasser years the state took over the sugar company, and the bungalows passed to Egyptian engineers.' },
+    { year: 1960, note: 'By about 1960 the brick has been limewashed and electric wires run down the lane. In the 1950s the state took over the sugar company, and the bungalows passed to Egyptian engineers.' },
   ],
   build(b) {
     const late = b.since(1960);

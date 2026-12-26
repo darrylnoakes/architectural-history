@@ -91,7 +91,7 @@ export const wellShrine: BuildingDef = {
     { label: 'Marks on the rock', note: 'Boats and animals were pecked into these cliffs before there were kings, and travellers went on adding to them. Here they are plain strokes.', at: [-9.6, 3.2, -4.6] },
   ],
   modelledOn:
-    'The rock temple of Seti I at Kanais, about 50 km east of Edfu on the road to the Red Sea, which still stands: the porch of four bud columns against the cliff, the hall with four square pillars and three niches, the well and the walled Roman water station before it. The size, the decoration, reduced to plain panels, and the camp are ours. This town’s own desert road, up the Wadi Hammamat, had wells and rock inscriptions but no such temple that we know of.',
+    'The rock temple of Seti I at Kanais, about 55 km east of Edfu on the road to the Red Sea, which still stands: the porch of four bud columns against the cliff, the hall with four square pillars and three niches, the well and the walled Roman water station before it. The size, the decoration, reduced to plain panels, and the camp are ours. This town’s own desert road, up the Wadi Hammamat, had wells and rock inscriptions but no such temple that we know of.',
   revisions: [
     {
       year: 100,

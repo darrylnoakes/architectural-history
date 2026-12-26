@@ -26,10 +26,10 @@ export const ezba: BuildingDef = {
     { label: 'Overseer’s house', note: 'Whitewashed, two floors high, with shutters. From upstairs he can see every door.', at: [9.6, 6.9, 13.9] },
     { label: 'Fuel on the roof', note: 'Dung mixed with straw and dried in flat cakes, with cane trash and cotton stalks: there is hardly any wood to burn.', at: [-3, 3.8, -13.5] },
     { label: 'Saint’s dome', note: 'A small whitewashed tomb of a local holy man, or a memorial to one, where people make vows.', at: [-4.5, 5.0, 4.6] },
-    { label: 'Earth bank', note: 'Raised above the level of the summer flood.', at: [-16.4, 0.7, 10] },
+    { label: 'Earth bank', note: 'Raised above the level of the yearly flood.', at: [-16.4, 0.7, 10] },
   ],
   modelledOn:
-    'Generic, after photographs of estate hamlets from about 1900 to 1950 and the description of them in Henry Habib Ayrout’s book on the Egyptian peasant (1938). Thousands were built, most of them in the Delta; they spread along this part of the valley later, with cane.',
+    'Generic, and not copied from any one hamlet; the plan is a likely one. Many were built, most of them in the Delta; along this part of the valley they went chiefly with sugar cane. A standard account of village life in their last decades is Henry Habib Ayrout’s book on the Egyptian peasant (1938), which draws mostly on the Delta and Middle Egypt.',
   revisions: [
     { year: 1935, note: 'By about 1935 a hand pump stands in the yard, so water no longer has to be carried from the canal, and the overseer has an electric lamp, fed by the engine that works the estate’s irrigation pump. The labourers’ rooms are as they were.' },
   ],

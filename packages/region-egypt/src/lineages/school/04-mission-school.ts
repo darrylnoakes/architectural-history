@@ -17,7 +17,7 @@ export const missionSchool: BuildingDef = {
   date: 'c. 1890',
   summary:
     'A boarding and day school run by foreign missionaries, in red brick with iron verandas, a chapel and a bell. Fired brick had long been kept for baths, minarets and the houses of the rich; now it becomes the mark of a modern public building, together with glass windows, iron posts and pine boards shipped from abroad. ' +
-    'American Presbyterians worked in Upper Egypt from 1865, when John Hogg, a Scot in their service, opened a school at Asyut that grew into Asyut College; their Luxor district followed in 1883. Most pupils were Copts, with some Muslims, and girls’ schools were a large part of the work. Catholic orders taught in the region as well. ' +
+    'American Presbyterians worked in Upper Egypt from 1865, when John Hogg, a Scot in their service, opened a school at Asyut that grew into Asyut College; from the middle of the 1880s they also had a missionary living at Luxor. Most pupils were Copts, with some Muslims, and girls’ schools were a large part of the work. Catholic orders taught in the region as well. ' +
     'The lessons were in Arabic and English, with Bible classes, and many pupils went on to be clerks, teachers and doctors.',
   materials: ['fired brick', 'stone sills', 'cast iron', 'imported pine', 'glass', 'sheet iron (chapel roof)'],
   modelledOn: 'No one school. The type follows the American mission’s buildings in Upper Egypt, of which Asyut College, with its much larger campus, is the best known; this is the size of a district town’s school.',

@@ -98,7 +98,7 @@ export const domeHotel: BuildingDef = {
     'From about 1995 some hotels turned away from the concrete slab and built low, with domes, vaults and earth-coloured plaster. ' +
     'The architect Hassan Fathy had used these forms in the 1940s to house poor villagers cheaply, with Nubian masons; now they sold a quiet holiday to foreigners. ' +
     'The thick walls and high domes do keep rooms cooler. But many of the walls that look like mud are cement block with coloured plaster over it, and every room has an air conditioner out of sight. ' +
-    'Most visitors to Upper Egypt slept on the water instead, on a cruise boat of the kind moored here. There were about 300 of them before 2011.',
+    'Many visitors to Upper Egypt slept on the water instead, on a cruise boat of the kind moored here. There were about 300 of them before 2011.',
   materials: ['mud brick, or cement block plastered to look like it', 'lime and sand plaster', 'brick domes and vaults', 'palm-rib shades', 'steel boat with aluminium windows'],
   lookFor: [
     { label: 'Domes in pairs', note: 'Each dome is one bedroom and the vault between is a shared porch. Twelve rooms in all, where the state hotel has sixty.', at: [-8.2, 5.4, -17.4] },

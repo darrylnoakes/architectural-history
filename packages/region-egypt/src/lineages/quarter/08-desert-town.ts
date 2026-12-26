@@ -19,7 +19,7 @@ export const desertTown: BuildingDef = {
   date: 'from about 2005',
   summary:
     'Egypt has little farmland and a great deal of desert, so since the 1970s governments have tried to move new building off the fields. Upper Egypt’s share is a line of new towns on the plateau, laid out at one stroke: roads, kerbs and street lamps first, then the blocks, then, slowly, the people. ' +
-    'Each block has six floors and twenty-four flats, sold on instalments or let at low rents to families with small incomes. It is the same block that stands in every other new town. ' +
+    'Each block has six floors and twenty-four flats, sold on instalments or let at low rents to families with small incomes. Much the same block stands in many other new towns. ' +
     'The air is clean and the title is secure, but work, schools and relatives are down in the valley, and a flat bought for a son may stand shuttered for years.',
   materials: ['reinforced concrete frame', 'brick infill and cement render', 'cream and terracotta paint', 'precast kerbs'],
   lookFor: [

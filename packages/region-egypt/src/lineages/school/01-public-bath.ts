@@ -28,7 +28,7 @@ export const publicBath: BuildingDef = {
     'Before this the plot held houses. A temple also had a “house of life”, where books were copied and scribes learned, but nobody knows what one looked like.',
   materials: ['fired brick', 'pink lime mortar with crushed brick', 'limestone columns', 'mud brick (yard wall)', 'palm logs'],
   modelledOn:
-    'No one building. Excavated baths of Roman Egypt give the parts: a first-century bath at Edfu, dug by a Franco-Polish team in 1937, had hip-baths in fired brick under waterproof plaster; others lie in front of the first pylon at Karnak and at Karanis in the Fayum. The walls survive to a few metres at most, so the vaults and domes here are a reconstruction.',
+    'No one building. Excavated baths of Roman Egypt give the parts: a first-century bath at Edfu, dug by a Franco-Polish team in 1937, had two hip-baths and a heated wall; others lie in front of the first pylon at Karnak and at Karanis in the Fayum. The walls survive to a few metres at most, so the vaults and domes here are a reconstruction.',
   influences: ['roman-bath-brick', 'greek-town'],
   lookFor: [
     { label: 'Ring of hip-baths', note: 'Each bather sat upright in a shallow tub with a hollow for the feet, and was rinsed with warm water from a jug. The form is Greek, some four centuries older than this bath.', at: [7.6, 1.5, 5.9] },

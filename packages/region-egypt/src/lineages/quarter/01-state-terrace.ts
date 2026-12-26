@@ -34,7 +34,7 @@ export const stateTerrace: BuildingDef = {
     { label: 'One gate', note: 'One wall encloses the block, with a single way in and out.', at: [12, 2.7, 12.6] },
   ],
   modelledOn:
-    'The workers’ side of the town at Lahun, in the Fayum, 450 kilometres to the north, which Flinders Petrie excavated in 1889 and 1890: some 220 small houses in straight rows, built for the people who served the pyramid of Senusret II. The model shows ten and simplifies their plans. Nearer to this bend, the University of Pennsylvania (Josef Wegner) has excavated Wah-Sut at South Abydos, a planned town of about 1850 BC with large houses and blocks of smaller ones.',
+    'The workers’ side of the town at Lahun, in the Fayum, some 400 kilometres to the north, which Flinders Petrie excavated in 1889 and 1890: some 220 small houses in straight rows, built for the people who served the pyramid of Senwosret II. The model shows ten and simplifies their plans. Nearer to this bend, the University of Pennsylvania (Josef Wegner) has excavated Wah-Sut at South Abydos, a planned town of about 1850 BC with blocks of large houses and other housing beside them.',
   build(b) {
     const mud = oneOf(b, 'mud', [MUD, mix(MUD, P.mudBrickEgypt, 0.4), P.mudBrickPale, tint(MUD, -0.04)]);
     const earth = tint(P.desertSand, -0.09);

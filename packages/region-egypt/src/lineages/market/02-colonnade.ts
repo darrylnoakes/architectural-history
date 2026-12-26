@@ -26,7 +26,7 @@ export const colonnade: BuildingDef = {
   style: 'Roman imperial, provincial',
   date: 'about AD 130',
   summary:
-    'A straight paved street with a roofed walk on either side, so that people can shop out of the sun. Rows of columns were the fashion of the whole eastern empire, and a district capital that wished to look like a Greek city had to have one. ' +
+    'A straight paved street with a roofed walk on either side, so that people can shop out of the sun. Rows of columns were the fashion of the whole eastern empire, and a district capital that wished to look like a Greek city might well want one. ' +
     'Behind the stone front the shops are the old thing: mud brick, palm logs and flat roofs. ' +
     'The evidence comes from Hermopolis and Antinoopolis in Middle Egypt, whose main streets were far wider and longer; Antinoopolis was founded by the emperor Hadrian in 130. At both, groups of four tall columns marked the crossings. ' +
     'Nothing of the kind has been found on this bend. If the town had such a street it was shorter and smaller, as here.',

@@ -22,7 +22,7 @@ export const walledVillage: BuildingDef = {
   summary:
     'Eight houses stand in two rows along one street, inside a wall with one gate. The state built such villages for men whose work it wanted kept together: stonecutters, plasterers, draughtsmen and their families, who were paid in grain. ' +
     'Each house is a long strip: a front room with a raised brick platform, a higher room with a column, a small room, and an open kitchen at the back. Nothing grows here and there is no well, so water, fish and firewood come up from the valley on donkeys. ' +
-    'The two villages of this kind that are known served kings, at Thebes and at Amarna. A provincial town had no royal tombs to cut. Its temple may have housed craftsmen in the same way, but nothing on this bend proves it.',
+    'The two best known villages of this kind served kings, at Thebes and at Amarna. A provincial town had no royal tombs to cut. Its temple may have housed craftsmen in the same way, but nothing on this bend proves it.',
   materials: ['sun-dried mud brick', 'mud plaster and whitewash', 'palm logs', 'limestone column bases', 'red ochre paint'],
   lookFor: [
     { label: 'One gate', note: 'The wall is only about two metres high: enough to mark who belonged inside, not to stand a siege.', at: [0, 2.9, 12.6] },
@@ -32,7 +32,7 @@ export const walledVillage: BuildingDef = {
     { label: 'Kitchen yard', note: 'Oven, quern and bins stand in the open at the back, half shaded by mats, beside the stair to the roof.', at: [-11.4, 2.2, 7.3] },
   ],
   modelledOn:
-    'Two state villages, reduced to eight houses. Deir el-Medina, on the west bank at Thebes, about 60 kilometres up the river, housed the men who cut the kings’ tombs; it was excavated by Bernard Bruyere for the French Institute between 1922 and 1951, and held some seventy houses inside its wall. The workmen’s village at Amarna is a square of 69 metres with 72 equal houses and one larger one.',
+    'Two state villages, simplified and reduced to eight houses. Deir el-Medina, on the west bank at Thebes, about 60 kilometres up the river, housed the men who cut the kings’ tombs; it was excavated by Bernard Bruyere for the French Institute between 1922 and 1951, and held some seventy houses inside its wall. The workmen’s village at Amarna is a square of 69 metres with 72 equal houses and one larger one.',
   build(b) {
     const mud = oneOf(b, 'mud', [MUD, mix(MUD, P.mudBrickEgypt, 0.4), P.mudBrickPale]);
     const paint = oneOf(b, 'paint', [P.reliefRed, P.reliefRed, P.palmLog]);

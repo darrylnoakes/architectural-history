@@ -23,7 +23,7 @@ export const stateSchool: BuildingDef = {
     'The constitution of 1923 made elementary schooling compulsory for boys and girls, and free in public schools; that took decades to carry out. Secondary schools still charged fees in the 1920s and led to a post in an office.',
   materials: ['fired brick', 'reinforced concrete', 'tinted plaster', 'cast concrete columns', 'steel and timber windows'],
   modelledOn:
-    'An invented example. The manner is that of the mausoleum of the statesman Saad Zaghloul in Cairo (Mustafa Fahmy, about 1928 to 1931). A few public buildings followed it; most provincial schools were much plainer than this.',
+    'An invented example. The manner is that of the mausoleum of the statesman Saad Zaghloul in Cairo (Mustafa Fahmy, designed about 1928). A few public buildings followed it; most provincial schools were much plainer than this.',
   influences: ['neo-pharaonic'],
   lookFor: [
     { label: 'Leaning end blocks', note: 'The front ends in two blocks whose walls lean inward, taken from the towers (pylon) of a temple gate. Here they hold staircases.', at: [17.9, 6.2, 16.2] },
@@ -33,7 +33,7 @@ export const stateSchool: BuildingDef = {
     { label: 'Open-air stage', note: 'A platform with a concrete shell of three walls and a roof, for prize days, plays and speeches. School theatre was popular between the wars.', at: [0, 3.4, -8.6] },
   ],
   revisions: [
-    { year: 1965, note: 'In 1965 a concrete block of twelve classrooms goes up behind the stage. Since 1950 secondary schooling has been free, and the number of pupils has grown several times over; many schools teach in two shifts.' },
+    { year: 1965, note: 'In 1965 a concrete block of twelve classrooms goes up behind the stage. Since the early 1950s secondary schooling has been free, and the number of pupils has grown several times over; many schools teach in two shifts.' },
     { year: 2005, note: 'In 2005 tall railings are fixed on the front wall, and pupils paint the yard walls with a mural of the river, palms and the sun.' },
   ],
   build(b) {

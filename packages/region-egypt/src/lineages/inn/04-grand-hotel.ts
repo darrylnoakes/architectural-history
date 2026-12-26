@@ -66,14 +66,14 @@ export const grandHotel: BuildingDef = {
     { label: 'Veranda', note: 'Cane chairs, tea and a view of the river, in shade all day because it looks north. For many guests this was the point of the journey.', at: [7.6, 5.0, -0.8] },
     { label: 'Green louvred shutters', note: 'Closed by day they keep out the sun and let the air through. The type is Italian, like many of the builders, and it is still made all over Egypt.', at: [-8.8, 9.0, -4.3] },
     { label: 'Iron balconies', note: 'Bought from a foundry’s catalogue and bolted on.', at: [17.5, 11.2, -2.7] },
-    { label: 'Donkey stand', note: 'Donkeys took parties to the temples and tombs, at a price fixed by the hotel or by Cook’s.', at: [-18.6, 2.7, 21.6] },
+    { label: 'Donkey stand', note: 'Donkeys took parties to the temples and tombs, at an agreed price or as part of a Cook’s tour.', at: [-18.6, 2.7, 21.6] },
     { label: 'Watered garden', note: 'Lawn, palms and bougainvillea, a plant from Brazil. It all lives on pumped river water.', at: [-12, 2.2, 13.2] },
   ],
   modelledOn:
     'Generic, after the Luxor Hotel, opened for Cook’s parties in the later 1870s or the 1880s (sources differ), and the Winter Palace at Luxor, which opened in January 1907 with a horseshoe stair in front. The Winter Palace belonged to the Upper Egypt Hotels Company; its architect is usually given as Léon Stienon.',
   influences: ['cook-tours', 'italian-builders'],
   revisions: [
-    { year: 1925, note: 'By 1925 guests come by motor car, and there is a tennis court in the garden. The find of Tutankhamun’s tomb in 1922 has filled every hotel in Upper Egypt.' },
+    { year: 1925, note: 'By 1925 guests come by motor car, and there is a tennis court in the garden. The find of Tutankhamun’s tomb in 1922 has filled the hotels of Luxor.' },
     { year: 1955, note: 'By 1955 the winter visitors have thinned out and the paint has faded. Hotels like this passed to state companies in the 1950s and 1960s.' },
     { year: 2008, note: 'By 2008 the front is repainted for tourists who come in every season, a pool has taken the place of the tennis court, and the bedrooms have air conditioning.' },
   ],

@@ -19,9 +19,9 @@ export const walkUps: BuildingDef = {
   style: 'State housing in concrete and brick',
   date: '1960 to about 1980',
   summary:
-    'After 1952 the state became the builder of homes for people of small means, first in Cairo and then in the towns of every governorate. A standard plan came from an office, land was found by the railway, and one block was set down after another. ' +
+    'After 1952 the state became a large builder of homes for people of small means, first in Cairo and then in the towns of every governorate. A standard plan came from an office, land was found by the railway, and one block was set down after another. ' +
     'These three hold seventy-two flats of two rooms, a kitchen and a bathroom, let cheaply to clerks, railwaymen, teachers and workers moved from older houses. There are four floors and no lift, which is why they are called walk-ups. ' +
-    'For most families here it was the first home with a tap, a lavatory and an electric light. The rents stayed low, and so did the money for repairs.',
+    'For many families here it was the first home with a tap, a lavatory and an electric light. The rents stayed low, and so did the money for repairs.',
   materials: ['reinforced concrete frame', 'red brick infill', 'cement render and paint', 'steel balcony rails'],
   lookFor: [
     { label: 'Same block, three times', note: 'One set of drawings, repeated. Nothing in the plan answers to the sun or the wind.', at: [19.5, 12.4, 0.1] },

@@ -19,8 +19,8 @@ export const wikala: BuildingDef = {
   date: 'about 1760; altered 1890 and 1970, restored 2021',
   summary:
     'Inn, warehouse and exchange in one. A caravan comes in through the only gate, unloads in the court and locks its goods in the stores below; the merchants sleep in the rooms above. At night the gate is shut on everything. ' +
-    'Gum, ivory and ostrich feathers came this way from Sudan and beyond, and so did enslaved people, who were sold in such courts until the trade was put down in the later 1800s. ' +
-    'The model is the Wikala al-Gedawi at Esna, built in 1207 of the Hijra (1792 to 1793), closed for much of the 20th century and reopened in 2021 after repair. The one here is a little older, and its gate follows the custom of Cairo, where such buildings are larger and often of stone.',
+    'Gum, ivory and ostrich feathers came this way from Sudan and beyond, and so did enslaved people, some of them sold in courts like this, until the trade was put down in the later 1800s. ' +
+    'The model is the Wikala al-Gedawi at Esna, built in 1207 of the Hijra (1792 to 1793), long out of use and reopened in 2021 after repair. The one here is a little older, and its gate follows the custom of Cairo, where such buildings are larger and often of stone.',
   materials: ['fired brick', 'limestone, some of it reused', 'timber courses and gallery', 'turned-wood screens', 'mud and lime plaster'],
   lookFor: [
     { label: 'The one gate', note: 'A tall recess with a three-lobed head, striped in two colours of stone. A single door is easy to guard and easy to tax.', at: [2.5, 6.9, 11.7] },

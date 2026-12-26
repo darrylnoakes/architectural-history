@@ -64,7 +64,7 @@ export const shopStreet: BuildingDef = {
   date: 'about 1905; cinema 1938',
   summary:
     'The railway brought cotton money, tinned food and glass lamps, and this kind of block to sell them from: arched shops below, let by the month, and flats with shutters above. It is built like the new quarters of Cairo and Alexandria, in fired brick with stucco for stone. ' +
-    'Shopkeepers came from all over. Greek grocers were found in quite small towns of Upper Egypt, beside Syrian and Indian cloth dealers, until most left in the 1950s and 60s. ' +
+    'Shopkeepers came from all over. Greek grocers were found in quite small towns of Upper Egypt, beside Syrian traders and, at Luxor, Indian ones, until most left in the 1950s and 60s. ' +
     'The awning on iron columns does what the Roman colonnade did here long before. The block is generic; many towns between Minya and Aswan have one like it, and few are listed.',
   materials: ['fired brick', 'painted stucco', 'cast iron', 'pine shutters', 'reinforced concrete (the cinema)'],
   lookFor: [

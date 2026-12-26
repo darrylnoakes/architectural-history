@@ -41,7 +41,7 @@ export const slabHotel: BuildingDef = {
     { label: 'Pool', note: 'Filled with treated water; the Nile was thought unsafe to swim in because of the bilharzia worm.', at: [-12.5, 1.4, 5.2] },
     { label: 'Coach', note: 'Guests come in forties, by coach from the airport or the station, and leave after two nights.', at: [12.8, 3.6, 12] },
   ],
-  modelledOn: 'Generic. No single hotel is copied. Luxor’s New Winter Palace, a slab put up beside the old hotel in the early 1960s and pulled down in the 2000s, was of this family.',
+  modelledOn: 'Generic. No single hotel is copied. Luxor’s New Winter Palace, a slab put up beside the old hotel in the 1960s or 1970s (sources differ) and pulled down in 2008, was of this family.',
   revisions: [
     { year: 1998, note: 'By 1998 each balcony has an air conditioner, and the entrance has been given new blue tiles.' },
     { year: 2015, note: 'By 2015 visitors have been few for four years. The upper three floors are closed, the pool is empty, and somebody has painted the fence in bright colours.' },
