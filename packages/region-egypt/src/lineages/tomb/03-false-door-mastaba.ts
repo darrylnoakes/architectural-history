@@ -15,9 +15,9 @@ export const falseDoorMastaba: BuildingDef = {
   style: 'Late Old Kingdom',
   date: 'c. 2300 BC',
   summary:
-    'The tomb of a governor or chief priest of the district. Near Memphis such men had stone; here the tomb is a bench of mud brick filled with gravel, which is what the Arabic word mastaba means. ' +
+    'The tomb of a governor or chief priest of the district. Near Memphis such men had stone; here the tomb is a low block of mud brick filled with gravel, shaped like the benches outside village houses, for which the Arabic word is mastaba. ' +
     'The dead man lies in a vaulted room below. His meeting place with the living is the east face, where a stone slab carved like a doorway lets his spirit come out for the bread and beer set before it. ' +
-    'His family lie behind in smaller copies. That officials were buried here and no longer beside the king shows how much power had moved to the provinces.',
+    'His family lie behind in smaller copies. That officials were buried here and no longer beside the king is usually read as a sign of how much power had moved to the provinces.',
   materials: ['mud brick', 'gravel filling', 'mud plaster and limewash', 'limestone for the false door and offering slab'],
   modelledOn:
     'The mastabas of the governors and priests of Dendera, among them Mena, Idu and Mereri, dug by W. M. Flinders Petrie in 1898 and again by Clarence Fisher for the museum in Philadelphia from 1915. The largest are over 40 m long; this one is a middling size. Carved slabs from them are now in Philadelphia, New York, Cairo and elsewhere. ' +

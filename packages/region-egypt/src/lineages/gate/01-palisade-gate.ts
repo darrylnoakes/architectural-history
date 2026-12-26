@@ -17,7 +17,7 @@ export const palisadeGate: BuildingDef = {
     'How such towns were really closed is little known, so most of this gate is a careful guess.',
   materials: ['Nile mud', 'Acacia and tamarisk posts', 'Thorn bush', 'Reeds and palm-fibre cord'],
   modelledOn:
-    'No standing example. In 1895 Flinders Petrie reported a thick mud-brick wall at the South Town of Naqada, which later work has not clearly found again. A small clay model from a grave of this age at Abadiya, now in the Ashmolean Museum, Oxford, is usually read as two sentries looking over a town wall. The gate, fence and shelter are generic.',
+    'No standing example. In 1895 Flinders Petrie reported a thick mud-brick wall at the South Town of Naqada. Only a sketch of it was published, and it is not known whether it went round the whole town. A small clay model from a grave of this age at Abadiya, now in the Ashmolean Museum, Oxford, is usually read as two sentries looking over a town wall. The gate, fence and shelter are generic.',
   lookFor: [
     { label: 'Mud wall', note: 'River mud built up in layers and smoothed by hand, broad at the foot so that it does not slump. Each year it needs new mud.', at: [-7.5, 1.3, 1.05] },
     { label: 'Thorn fence', note: 'Cut branches of acacia tied between posts. Goats, hyenas and thieves all dislike it.', at: [8.2, 2.75, 0.3] },

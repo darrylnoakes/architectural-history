@@ -17,8 +17,8 @@ export const waterTower: BuildingDef = {
   date: '1935',
   summary:
     'Until now the town drank from the river. Water carriers brought it in goatskins, and it was left to clear in porous jars of Qena clay. Now a motor pump lifts it to open beds of sand, which strain out silt and most germs, and then to a tank 20 m up, from which it runs down by its own weight to taps in the streets and in some of the houses. ' +
-    'The tower is reinforced concrete, the material of the new barrages, and it is one of the tallest things in town. Provincial towns got works like this between the 1920s and the 1950s; most villages waited longer and went on drinking from the canal. ' +
-    'When the High Dam ended the flood in 1964 the river lost its red-brown silt. The sand clogged less with mud and more with green algae, and the works no longer had to cope with a river that rose and fell by several metres every year.',
+    'The tower is reinforced concrete, still a new material in the province, and it is one of the tallest things in town. Provincial towns got works like this between the 1920s and the 1950s; most villages waited longer and went on drinking from the canal. ' +
+    'When the High Dam ended the flood in 1964 the river lost nearly all its red-brown silt. The sand now tended to clog less with mud and more with green algae, and the works no longer had to cope with a river that rose and fell by several metres every year.',
   materials: ['reinforced concrete', 'cement render', 'sand and gravel', 'cast-iron pipes', 'steel railings'],
   modelledOn:
     'A general example. Schemes for the smaller provincial towns were described to the Institution of Civil Engineers in London in 1925, but the plan and the tower here follow no single works.',

@@ -19,7 +19,7 @@ export const basinDike: BuildingDef = {
     'One flood gives one crop, and no machine lifts water yet: a garden or a house is supplied by jar from a pit well. This way of farming went on beside every later device in the lineage, and ended only when the High Dam began to hold back the flood in 1964.',
   materials: ['river mud and clay', 'mud brick', 'reeds and stakes', 'wattle'],
   modelledOn:
-    'A general reconstruction of one corner of a basin, which in life covered hundreds or thousands of hectares. The mace head of King Scorpion from Hierakonpolis (about 3100 BC) shows a ruler with a hoe beside a channel, the oldest picture of such work, though its meaning is debated. The section of the dike follows basins surveyed in the nineteenth century; the brick cheeks of the cut are a suggestion.',
+    'A general reconstruction of one corner of a basin, which in life covered hundreds or thousands of hectares. The mace head of King Scorpion from Hierakonpolis (about 3100 BC) shows a ruler with a hoe beside a channel, the oldest picture of such work, though its meaning is debated. How early the plain was divided by dikes is debated too: the flood also filled and drained natural hollows by itself, and the first works were probably small and local. The section of the dike follows basins surveyed in the nineteenth century; the brick cheeks of the cut are a suggestion.',
   lookFor: [
     { label: 'Dike', note: 'A bank of earth 2 m high, mended every year after the flood. For part of the year its crest is the only dry road across the plain.', at: [-4, 2.15, -4.6] },
     { label: 'Cut', note: 'A gap in the dike between two cheeks of mud brick. It is stopped with stakes, bundles of reed and clay, and opened by hand.', at: [8, 1.2, -5.2] },

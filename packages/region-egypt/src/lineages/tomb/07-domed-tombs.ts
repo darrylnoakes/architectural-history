@@ -29,7 +29,7 @@ export const domedTombs: BuildingDef = {
     'The brickwork carries on what the Christian builders of the valley knew, but the drum with its horned corners is a thing of the Muslim south.',
   materials: ['mud brick', 'some fired brick', 'mud and lime plaster', 'marble or sandstone for headstones'],
   modelledOn:
-    'The cemetery of Aswan, some 200 km upstream, where about fifty domed tombs, most of them of the eleventh and twelfth centuries, are recorded. Ugo Monneret de Villard surveyed them in the 1920s. After a storm in 1887 hundreds of inscribed gravestones had been taken to Cairo without a record of which tomb each came from, so few of the domes can be dated.',
+    'The cemetery of Aswan, some 200 km upstream, where some fifty or sixty domed tombs, most of them of the eleventh and twelfth centuries, have been recorded. Ugo Monneret de Villard surveyed them in the 1920s. After a heavy rainstorm in 1887 hundreds of inscribed gravestones had been taken to Cairo without a record of which tomb each came from, so few of the domes can be dated.',
   revisions: [
     { year: 1700, note: 'One of the old domes is now visited as the tomb of a holy man, though nobody is sure of his name. It is whitewashed again every year for his feast and flies a green flag.' },
     { year: 1950, note: 'By the middle of the twentieth century families are building walled vaults of concrete and cement block among the old graves, and a wall has been put round part of the cemetery.' },

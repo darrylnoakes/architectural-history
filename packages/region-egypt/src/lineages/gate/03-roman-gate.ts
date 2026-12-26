@@ -13,9 +13,9 @@ export const romanGate: BuildingDef = {
   style: 'Late Roman',
   date: 'c. 300 to 750',
   summary:
-    'For two thousand years the town had no wall to speak of. In the unsettled years around 300, when Koptos had revolted and the army was building forts along the valley, a thin wall and a proper gate went up at the river end of the main street. ' +
+    'For some two thousand years, as far as we know, the town had no wall to speak of but the one round its temple. In the unsettled years around 300, when Koptos had revolted and the army was building forts along the valley, a thin wall and a proper gate went up at the river end of the main street. ' +
     'It is Roman work: one wide round arch of fired brick set in lime mortar, on piers of sandstone taken from older buildings, between two half-round towers. ' +
-    'An arch this wide over a street is new here, for Egyptian builders in stone had always used flat lintels. ' +
+    'An arch this wide over a street is new here, for Egyptian builders in stone had nearly always used flat lintels. ' +
     'The gate was as much for show and for collecting tolls as for defence. It stood until the town shrank after the Arab conquest and nobody needed the wall.',
   materials: ['Fired brick in lime mortar', 'Mud brick', 'Reused sandstone blocks', 'Timber doors', 'Lime plaster'],
   modelledOn:

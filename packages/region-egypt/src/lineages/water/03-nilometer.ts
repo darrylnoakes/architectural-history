@@ -22,7 +22,7 @@ export const nilometer: BuildingDef = {
   summary:
     'A stair to the river, made to measure it. Twenty steps go down between stone walls to a chamber where the water stands at the same level as in the Nile, and lines cut in the wall count its height in cubits of about half a metre. ' +
     'Priests watched the flood rise here day by day. A low one meant hunger, a very high one broken dikes, and officials used the height to judge the harvest and the tax. ' +
-    'Beside it turns something new, an ox-wheel that lifts water in a chain of pots; the earliest evidence for it in Egypt belongs to the third century BC. The flood was read on scales like this until 1964, when the river began to be held back at Aswan. Since then there has been no flood to measure.',
+    'Beside it turns something new, an ox-wheel that lifts water in a chain of pots; the earliest evidence for it in Egypt is usually put in the third century BC. The flood was read on scales like this until 1964, when the river began to be held back at Aswan. Since then there has been no flood to measure.',
   materials: ['sandstone blocks', 'mud brick', 'lime plaster', 'palm wood and clay pots'],
   modelledOn:
     'The plan follows the long stair on Elephantine at Aswan, which was rebuilt under the Romans and given a new scale in 1870, here much shorter. Temple nilometers with stairs or wells also survive at Edfu, Dendera and Kom Ombo. The small gate and the ox-wheel beside it are supplied.',

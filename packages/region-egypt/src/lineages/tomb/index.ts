@@ -44,7 +44,7 @@ const lineage: Lineage = {
         year: -1000,
         fate: 'ruin',
         note:
-          'Court records on papyrus from Thebes, from about 1110 BC on, tell of gangs who broke into tombs for gold and copper, and of officials who looked away. By 1000 BC new chapels were rarely built. ' +
+          'Court records on papyrus from Thebes, from about 1110 BC on, tell of gangs who broke into tombs for gold and copper, and of officials accused of looking away. By 1000 BC new chapels were rarely built. ' +
           'For the next fourteen centuries most people here were buried in older tombs, cleared out and used again.',
       },
     },

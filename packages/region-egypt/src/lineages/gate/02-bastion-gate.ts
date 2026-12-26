@@ -18,10 +18,10 @@ export const bastionGate: BuildingDef = {
     'As capital of a province the town now has a wall that would stop an army: mud brick more than 4 m thick and 7 m high, plastered with mud, with half-round towers jutting from its face. ' +
     'The brick is simply dried in the sun, so the wall must be thick, and must lean in, to stand at all. ' +
     'A passage roofed with palm logs leads through it, with wooden doors that open inwards. For people on foot there is a narrow side door that turns a corner through the guards’ hands. ' +
-    'An older, thinner wall still stands a few metres in front, left to crumble when the town outgrew it. After about 2050 BC the kings of a reunited country had little use for walled provincial towns, and walls like this were built over or let go.',
+    'An older, thinner wall still stands a few metres in front, left to crumble when the town outgrew it. After about 2050 BC the kings of a reunited country seem to have had less use for walled provincial towns, and many such walls were built over or let go.',
   materials: ['Sun-dried mud brick', 'Mud plaster', 'Palm logs', 'Acacia-wood doors', 'Limestone door sills'],
   modelledOn:
-    'The Old Kingdom town walls on the east side of the mound at Edfu, studied by a University of Chicago team under Nadine Moeller and Gregory Marouard, and the town wall of Elephantine, which began as a fort with half-round towers about 3000 BC. No gate of this kind survives whole: the passage, the doors, the side door and the parapet are reconstructed, the parapet from Middle Kingdom forts and tomb pictures.',
+    'The Old Kingdom town walls on the east side of the mound at Edfu, studied by a University of Chicago team under Nadine Moeller and Gregory Marouard, and the town wall of Elephantine, which began as a fort with half-round towers about 3000 BC; the towers here are taken from there. The Edfu wall was about 3 m thick and still stands some 5 m high, and the one that followed it was about 6 m thick: the size here lies between. No gate of this kind survives whole: the passage, the doors, the side door and the parapet are reconstructed, the parapet from Middle Kingdom forts and tomb pictures.',
   lookFor: [
     { label: 'Half-round tower', note: 'From its sides archers can shoot along the foot of the wall. Solid brick, with no room inside.', at: [TX, 4.4, 4.3] },
     { label: 'Batter', note: 'The faces lean inwards. Mud brick is weak and rain and wind eat its foot, so the wall is thickest at the ground.', at: [-8.6, 3.2, 2.2] },

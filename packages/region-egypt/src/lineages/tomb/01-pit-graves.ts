@@ -7,13 +7,13 @@ export const pitGraves: BuildingDef = {
   style: 'Predynastic (Naqada culture)',
   date: 'c. 3400 to 3000 BC',
   summary:
-    'The first farmers of this bend buried their dead on the dry gravel beside the fields, where no crop would grow and no flood came. ' +
+    'The early farmers of this bend buried their dead on the dry gravel beside the fields, where no crop would grow and no flood came. ' +
     'The body lay curled on its side in a shallow oval pit, wrapped in a reed mat, with pots of food and beer round it and a low mound on top. ' +
     'Most graves are alike. A few are larger, lined with mud brick and richly filled: some families now had more than others, a century or two before there was a king of all Egypt.',
   materials: ['gravel', 'reed matting', 'mud brick', 'mud and gypsum plaster', 'palm and acacia logs'],
   modelledOn:
     'The cemeteries of Naqada and Ballas on this bend, where W. M. Flinders Petrie and J. E. Quibell opened well over two thousand graves in the winter of 1894 to 1895. Petrie at first took them for the graves of foreign invaders; Jacques de Morgan recognised them as prehistoric Egyptians, and Petrie later agreed. ' +
-    'The painted grave follows Tomb 100 at Hierakonpolis, about 120 km further south, found in the late 1890s and usually dated about 3500 BC. It had already been robbed, and pieces of its painting are in the Egyptian Museum in Cairo.',
+    'The painted grave follows Tomb 100 at Hierakonpolis, about 100 km further south, found in the winter of 1898 to 1899 and usually dated about 3500 BC. It had already been robbed, and pieces of its painting are in the Egyptian Museum in Cairo.',
   lookFor: [
     { label: 'Oval pit', note: 'A shallow hole scraped in the gravel, just large enough for a curled body. The hot dry ground alone could preserve skin and hair.', at: [-7.8, 0.15, 7.2] },
     { label: 'Black-topped pots', note: 'Red polished jars with a black rim, made without a wheel. Petrie sorted graves into an order in time by the changing shapes of their pots.', at: [-8.75, -0.35, 7.3] },

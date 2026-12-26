@@ -19,7 +19,7 @@ export const pumpHouse: BuildingDef = {
   summary:
     'Sugar cane needs water in every month of the year, and the flood gives it for two. The Khedive Ismail, who planted cane on a great scale in Middle and Upper Egypt in the 1860s, bought steam engines from Europe to lift the river when it is low. ' +
     'Coal comes up by boat; two boilers drive one engine, the engine drives the pumps, and the water runs away along a raised brick channel to fields that never lie idle. The chimney is one of the first in the province. ' +
-    'Digging canals and carrying coal and cane were often done by compulsory labour, which was still the law. From the 1930s barrages and electric pumps did the same work; after 1964, when the High Dam held back the flood, water stood in the canals all year for everyone.',
+    'Digging canals and carrying coal and cane were often done by compulsory labour, which was still legal. From the 1930s barrages and electric pumps did the same work; after 1964, when the High Dam held back the flood, water stood in the canals all year for everyone.',
   materials: ['fired red brick', 'lime mortar', 'cast and wrought iron', 'corrugated iron', 'imported coal'],
   modelledOn:
     'A general example of an estate pumping station of the 1860s and 1870s; no single building is followed. Few are left on this reach of the river, and they are known chiefly from photographs and engineers’ reports.',

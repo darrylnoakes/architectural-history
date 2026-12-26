@@ -121,11 +121,11 @@ export const domedChapels: BuildingDef = {
     'The outside copies a town building in stone, with half-columns and arches modelled in mud and whitened.',
   materials: ['mud brick', 'mud plaster and limewash', 'painted plaster inside', 'palm-wood doors'],
   modelledOn:
-    'The cemetery of Bagawat at Kharga Oasis, some 200 km to the south-west in the desert, where 263 mud-brick chapels of about the fourth to the seventh century still stand. In the valley such cemeteries are mostly ruined or lost, so the oasis is the evidence for this town. The coloured bands inside stand for painted Bible scenes there, which are not copied.',
+    'The cemetery of Bagawat at Kharga Oasis, some 200 km to the west in the desert, where 263 mud-brick chapels of about the fourth to the seventh century remain, some of them in ruins. In the valley such cemeteries are mostly ruined or lost, so the oasis is the evidence for this town. The coloured bands inside stand for painted Bible scenes there, which are not copied.',
   lookFor: [
     { label: 'Dome on pendentives', note: 'Curved triangles of brick fill the corners and turn the square into a circle. The dome is laid in rings without a wooden frame.', at: [-7.3, 5.3, 3.85] },
     { label: 'Half-columns and blind arches', note: 'A church front in relief, made of mud: columns that carry nothing and arches that open on nothing.', at: [-10.75, 2.1, 5.55] },
-    { label: 'Triangular niches', note: 'Small three-cornered recesses beside the door held incense or a lamp.', at: [-5.4, 1.65, 5.35] },
+    { label: 'Triangular niches', note: 'Small three-cornered recesses beside the door probably held incense or a lamp.', at: [-5.4, 1.65, 5.35] },
     { label: 'Hollow cornice', note: 'The curved top edge of the old temples, five centuries after the last great ones were begun. Some chapels at Bagawat still have it.', at: [-4.1, 4.05, 1.0] },
     { label: 'Apse', note: 'A half-round niche built out to the east, as in a church, marks the direction of prayer.', at: [4.4, 2.3, -3.6] },
   ],

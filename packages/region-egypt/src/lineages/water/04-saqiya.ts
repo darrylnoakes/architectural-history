@@ -16,14 +16,14 @@ export const saqiya: BuildingDef = {
   date: 'c. 1000',
   summary:
     'The saqiya lets an animal do the lifting. A blindfolded ox walks round and round on a platform of earth; a flat wheel with wooden pegs drives an upright one, and that turns the wheel that carries an endless rope of clay pots down into a brick well and up again. ' +
-    'It runs all day and waters several times as much land as a shaduf, enough for a summer crop. The machine had been in Egypt since the third century BC; by the Middle Ages it stood in every village, usually shared by several families who took their turns by the hour. ' +
+    'It runs all day and waters several times as much land as a shaduf, enough for a summer crop. The machine had been in Egypt since about the third century BC; by the Middle Ages it was a common sight along the valley, often shared by several families who took their turns by the hour. ' +
     'With the flood gone after 1964, canals held water in every season, fields were watered all year, and small diesel pumps soon replaced nearly all the wheels.',
   materials: ['mud brick', 'fired brick lining', 'acacia and palm wood', 'palm-fibre rope', 'clay pots'],
   modelledOn:
     'A general example. The type is drawn with every joint in the Description de l’Egypte, surveyed from 1798 to 1801, and recorded in many photographs up to the 1960s.',
   revisions: [
     { year: 1905, note: 'In the early twentieth century iron gears cast in Egyptian workshops replace the wooden wheels on many saqiyas, and metal buckets the clay pots. They grip better and waste less of the animal’s strength.' },
-    { year: 1950, note: 'By 1950 a diesel engine drives a pump from a belt beside the old well. It does in an hour what the wheel did in a day. The wheel stands idle, kept in case the engine fails.' },
+    { year: 1950, note: 'By 1950 a diesel engine drives a pump from a belt beside the old well. It lifts far more water in a day than the wheel did. The wheel stands idle, kept in case the engine fails.' },
   ],
   lookFor: [
     { label: 'Flat wheel', note: 'It turns with the post at the middle. The pegs under its rim push those of the upright wheel, which is all the gearing there is.', at: [-3.6, 1.95, 3.1] },

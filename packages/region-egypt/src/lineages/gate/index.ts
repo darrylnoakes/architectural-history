@@ -21,7 +21,7 @@ const lineage: Lineage = {
       end: {
         year: -2050,
         fate: 'ruin',
-        note: 'About 2050 BC the kings of a reunited country had no reason to keep up the walls of provincial towns. The logs and doors went first, houses spread over the line, and wind and rain rounded the brick into a long mound. The year is a convention.',
+        note: 'After the country was reunited, about 2050 BC, the walls of many provincial towns were probably no longer kept up. The logs and doors went first, houses spread over the line, and wind and rain rounded the brick into a long mound. The year is a convention.',
       },
       def: bastionGate,
     },

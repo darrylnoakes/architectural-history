@@ -18,7 +18,7 @@ export const digHouse: BuildingDef = {
     'By agreement the finds were divided: Cairo chose first, and the rest went to the museums and subscribers abroad who had paid.',
   materials: ['mud brick, unplastered', 'reed and palm ribs', 'packing cases', 'canvas', 'iron rails (from about 1912)'],
   modelledOn:
-    'The camps of W. M. Flinders Petrie at Naqada in the winter of 1894 to 1895, with J. E. Quibell at Ballas near by, and at Dendera in 1898, as he and his colleagues describe them. The plan is not a copy. Pots and other finds from Naqada and Ballas went to more than thirty museums and collections, among them Cairo, London, Oxford, Berlin and Philadelphia.',
+    'The camps of W. M. Flinders Petrie at Naqada in the winter of 1894 to 1895, with J. E. Quibell at Ballas near by, and at Dendera in 1898, as he and his colleagues describe them. The plan and the vaulted roofs are not a copy of either. Pots and other finds from Naqada and Ballas went to more than thirty museums and collections, among them Cairo, London, Oxford, Berlin and Philadelphia.',
   revisions: [
     { year: 1912, note: 'Light railways with tipping trucks, borrowed from the sugar estates and quarries, now carry the spoil away from the larger digs. Before that it went in baskets on boys’ shoulders.' },
     { year: 1983, note: 'An iron store, a fence and a guard’s hut stand beside the old house. A law of 1983 made antiquities the property of the state. Foreign expeditions could still be given up to a tenth of what they found, until that too was ended in 2010; nearly everything now stays in Egypt, much of it in local stores like this.' },
