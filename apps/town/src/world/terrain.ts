@@ -66,12 +66,25 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   const farmed = (env.farmed ?? 1) * (1 - smoothstep(farmR * 0.8, farmR * 1.15, r + nz * 60));
   c2.lerp(c1, farmed * 0.85);
 
-  // the built-up area
+  // the built-up area: one round patch about the site's centre, or the patches the era lists
   hex(env.ground, c1);
   hex(P.grass, c3);
-  const core = 0.3 + 0.45 * (1 - smoothstep(25, env.extent, r));
+  let core = 0;
+  let inTown = 0;
+  if (env.built) {
+    for (const [bx, bz, e] of env.built) {
+      const rb = Math.hypot(x - bx, z - bz);
+      const t = 1 - smoothstep(e * 0.72, e * 1.08, rb + (nz - 0.5) * 34);
+      if (t <= 0) continue;
+      // (at its rim a patch is as faint as any patch gets, so the strongest of them changes smoothly)
+      inTown = Math.max(inTown, t);
+      core = Math.max(core, 0.3 + 0.45 * (1 - smoothstep(25, e, rb)));
+    }
+  } else {
+    core = 0.3 + 0.45 * (1 - smoothstep(25, env.extent, r));
+    inTown = 1 - smoothstep(env.extent * 0.72, env.extent * 1.08, r + (nz - 0.5) * 34);
+  }
   c3.lerp(c1, core);
-  const inTown = 1 - smoothstep(env.extent * 0.72, env.extent * 1.08, r + (nz - 0.5) * 34);
   c2.lerp(c3, inTown);
 
   // high ground is rougher and darker

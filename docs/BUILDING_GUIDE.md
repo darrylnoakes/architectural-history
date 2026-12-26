@@ -39,6 +39,10 @@ the named features up close on foot.
 - Walk collisions default to the bounding box. If the building has a courtyard, an open ground
   floor or separate blocks, call `b.collider(w, d, { at })` per solid block instead, or
   `b.noCollide()` for things you can wander through. Use `b.deck(...)` for walkable raised surfaces.
+  Both take positions in the building's own frame: unlike `b.light` and `b.dig` they do **not**
+  follow a `b.group()` they are called in, so call them outside groups or give them the building's
+  coordinates. `cd apps/town && npx tsx tools/collider-audit.ts <region> -v` lists every call made
+  inside a group and guesses which are misplaced.
 - If the inside is the point (a theatre's auditorium, the machine in a mill), build it, and leave the
   roof or a corner off only `if (b.cutaway)`. In the townscape that is false and the building must
   be whole; it is true when the building is selected or shown on its own (the gallery shows the
@@ -542,6 +546,254 @@ it is the main thing in view. The exemplar, with rafters and fourteen paper scre
   bounding box. A precinct needs `b.collider` round the hall or `b.noCollide()`.
 - `rafters` without `soffit` does nothing, and `front` works only on `'xuanshan'`.
 - Never write characters, real crests or brand names on a noren, tablet or machine.
+
+## Indian domes, towers and details
+
+Indian pieces live in `packages/kit/src/indian.ts` (methods of `b`) and
+`packages/kit/src/indian-props.ts` (functions that take `b`, like `tree`). Read the exemplar
+`packages/region-india/src/extras/sandstone-pavilion.ts` first, then the test pieces in
+`packages/region-india/src/extras/kit-demo.ts` (`dome-forms-demo`, `stupa-demo`, `temple-demo`,
+`mosque-demo`, `ghat-demo`, `street-demo`), which use every method here.
+
+Settle first **how the building spans an opening**. Posts, brackets and flat stone beams are the older
+way, and temples, houses and pavilions kept it; true arches and domes arrive with the Delhi Sultanate,
+from about 1200. A round arch on a temple of 900 is wrong however good it looks. Bays of stone
+beams are 2 to 3 m wide.
+
+### Domes
+
+`b.indoDome(r, colour, o)`: `at` is the foot of the drum (or of the dome, if it has none). `profile`:
+
+- `'hemisphere'`: stupas and the plainest early domes.
+- `'shallow'`: a low saucer, for the roofs of Sultanate mosques.
+- `'pointed'` (default): Sultanate and Lodi tombs, Akbar's time.
+- `'bulb'`: from about 1630. `swell` is how far it goes out beyond the drum: 0.08 to 0.14 under Shah
+  Jahan, 0.2 to 0.28 in the 1700s and after. Past 0.3 it turns into a cartoon.
+
+`rise` changes the height (a multiple of r). `drum` is a height or `{ h, sides: 8, r, color }`; `band` and
+`band2` put a tile band round it; `ribs: 20` makes the gadrooned dome of the 1700s; `lotus` is the collar
+of petals under the finial. `finial`: `'kalash'` (pots, default), `'lotus-spike'` (the taller Mughal
+one), `'crescent'` (**modern mosques only**), `'harmika'` (the railed box and parasols of a stupa;
+`parasols: 1` on the earliest) or `'none'`. `indoDomeHeight(r, o, true)` gives the full height.
+
+```ts
+b.indoDome(3.2, P.limewashOld, { at: [0, 6, 0], drum: { h: 1.5, sides: 8 }, band: P.glazeBlue, lotus: P.sikriRed });
+b.indoDome(2.9, P.makrana, { at: [0, 6, 0], profile: 'bulb', swell: 0.12, drum: { h: 2 }, finial: 'lotus-spike' });
+```
+
+### Temple towers
+
+`b.shikhara(w, h, colour, o)`: `w` is the width of the plan, h the height to the foot of the pot (about
+2 × w; the pot adds roughly 0.15 w). The default form `'latina'` is the curved Nagara spire: faces that
+stand nearly upright and turn in fast near the top, a flat ribbed cushion (amalaka) on a neck, and a
+pot. `ratha: 2` gives the faces two offsets, `wall: 3` carries the same plan down as the walls of the
+sanctum (h then counts from the top of the wall), `antefix` is the arched gable over the porch, and
+`shekhari: 1` or `2` adds leaning half-spires. `smooth: true` is the twentieth-century version.
+`form: 'phamsana'` is the stepped pyramid over a porch or hall (`d` if it is not square).
+
+`b.bracketPillar(w, h, colour, o)` stands one pillar, or one at every crossing of `xs` and `zs`. `section`:
+`'square'`, `'octagon'`, `'mixed'` (square, eight-sided, round: temples) or `'baluster'` (Shah Jahan).
+`arms` and `reach` set the bracket capital; `low: true` is the cheap form for the inside of a hall.
+
+```ts
+b.shikhara(4.6, 9.2, P.buffSandstone, { ratha: 2, wall: { h: 3.4 }, antefix: true });
+b.bracketPillar(0.36, 2.75, P.buffSandstone, { xs: [-1.5, 1.5], zs: [4, 6.5], section: 'mixed' });
+b.shikhara(4.1, 2.7, P.buffSandstone, { form: 'phamsana', d: 3.9, at: [0, 3.1, 5.2] });
+templeFlag(b, 3.2, [0.35, 11, 0]);
+```
+
+A Gupta temple needs no tower: a plain square cell, a flat slab, and four pillars in front.
+
+### Arches and portals
+
+`b.archway(w, h, colour, o)` is a slab of wall with one opening, `b.arcade(len, h, n, colour, o)` one with
+n. `shape`: `'corbel'`, `'pointed'`, `'ogee'`, `'four-centred'` (default), `'cusped'`, `'round'`, `'segmental'`
+or `'flat'`. `open` and `openH` set the opening, `t` the thickness, `sill` raises it into a window.
+`frame`, `spandrel`, `surround` and `boss` dress the face. `blind` fills the arch part-way back, `back`
+puts a sheet behind it. `piers` for an arcade: `'plain'`, `'column'`, `'coupled'`, `'baluster'`,
+`'coupled-baluster'` or `'round'`.
+
+`b.pishtaq(w, h, d, colour, o)` is the tall framed portal: a niche with a half-dome (`recessForm: 'flat'`
+for a plain one), its own doorway and window, `band` with abstract `bandMarks` for an inscription
+(**never real letters**), corner `shafts`, `kangura`, `kiosks`. `door: { through: true }` makes a gate.
+
+```ts
+b.arcade(12, 3.6, 4, P.makrana, { shape: 'cusped', piers: 'baluster', frame: true, spandrel: P.makranaAged });
+b.pishtaq(6.4, 8.4, 3, P.sikriRed, { band: P.makrana, bandMarks: P.slate, shafts: true, kangura: true });
+```
+
+### Kiosks, eaves, balconies and curved roofs
+
+`b.chhatri(w, h, colour, o)`: a domed kiosk w across, h to the foot of its finial (about 1.6 × w).
+`sides` 4, 6 or 8; any dome `profile`; `roof: 'bangla'` or `'pyramid'`; `arches: 'cusped'` for a cenotaph. Below
+2.4 m wide it is drawn simply; `detailed` overrides that.
+
+`b.chhajja(len, depth, colour, o)`: the sloping stone eave. `at` is the line where it meets the wall, and
+the brackets hang below. Give `d` to wrap it round a box, and `only` for some of the sides.
+`bracketForm: 'strut'` is the slanting brace; `concrete: true` the flat slab over a modern window.
+
+`b.jharokha(w, h, colour, o)`: a balcony window; `at` is the middle of its floor, on the wall. `roof`:
+`'bangla'` (default), `'dome'` or `'flat'`. `jali` fills the openings with screens.
+
+`b.banglaRoof(w, d, h, colour, o)`: the roof with drooping eaves and a bowed ridge, w along the ridge;
+`at` is a level wall top and the method fills in the wall under the curve. `form: 'do-chala'` has two
+slopes. From Bengal; at Agra and Delhi from about 1630.
+
+```ts
+b.chhatri(1.5, 2.45, P.sikriRed, { domeColor: P.chunam });
+b.chhajja(12.5, 1.35, P.sikriRed, { at: [0, 5.2, 0], d: 7.7, spacing: 1.2, bracketH: 0.4 });
+b.jharokha(2.5, 2.3, P.buffSandstone, { at: [0, 4, 3] });
+```
+
+### Minarets
+
+`b.minaret(r, h, colour, o)`, r at the foot, h without the finial. `form`: `'tapered'` (the great fluted
+tower of the first sultans, with bracketed balconies), `'turret'` (the solid tapering buttress at the
+corner of a Tughluq mosque), `'mughal'` (default: slender, a kiosk on top; `bands` for two colours) or
+`'modern'` (thin concrete, a small bulb and crescent, `speakers`).
+
+### Screens, railings and merlons
+
+`b.jali(w, h, colour, o)`: `pattern` `'star'`, `'hex'`, `'diagonal'` or `'brick'` (the open brickwork of concrete
+houses). `backing: null` lets you see through; the default is a dark sheet that may light up at night.
+Cells grow with the screen, so a big one costs the same as a small one; set `cell` to keep them fine.
+
+`b.vedika(len, h, colour, o)`: the stupa railing; `radius` bends it into a ring with `gaps` at given angles.
+`b.torana(w, h, colour, o)`: the gateway, `w` between post centres; `timber: true` for the earlier wooden one.
+
+`b.kangura(len, h, colour, o)`: a row of merlons, `form` `'pointed'`, `'rounded'` or `'stepped'`. `d` runs it round a
+roof, `radius` round a bastion.
+
+```ts
+b.vedika(0, 2, P.mathuraSpotted, { radius: 10.6, gaps: [0, Math.PI / 2, Math.PI, 1.5 * Math.PI], gapW: 2.5 });
+b.torana(2.85, 6.4, P.mathuraSpotted, { at: [0, 0, 11.6] });
+```
+
+### Steps, tanks and stepwells
+
+`b.ghatSteps(w, drop, o)`: a flight going down towards `facing` from `at`, the middle of its top edge.
+`ghatRun(drop, o)` gives how far out it reaches. Every tread is walkable. The three cases:
+
+- **On the river bank.** The ground already falls away: set `at` at the top of the bank and `drop` to pass
+  below the water (level −1.2, so 2 to 3). No `dig` is needed if the bank is lower than the steps all
+  the way; add `dig: true` where the steps are cut into it. `sheet` draws water only for a gallery piece
+  with no river. `burj: true` puts a bastion at each end, or give their places: `burj: [-7, 7]`.
+- **A tank.** `b.tank(w, d, depth, o)` does everything: the cut, a paved margin, the steps on `sides`, plain
+  walls on the others, water, `burjR` for corner bastions. The paving reaches `margin` (2 m) beyond
+  w × d on every side, and this must fit the plot. A tank on a raised platform is not dug: make it
+  from four low walls and a thin box of `P.water`.
+- **A stepwell.** `ghatSteps` with a steep step, `walls` and `dig: true`; then build the well beyond the foot
+  (`z` from `ghatRun`), its own side and end walls going down to −drop, and give `sheet` its length.
+
+```ts
+b.ghatSteps(20, 2.6, { burj: true, every: 6, landing: 1.8 });
+b.tank(13, 13, 3.2, { burjR: 1.5, water: 2 });
+b.ghatSteps(3.6, 5.6, { riser: 0.22, tread: 0.3, walls: { t: 0.7, h: 0.7 }, dig: true, sheet: 4.4, water: 4.9 });
+```
+
+The ground is a coarse grid and can only slope, so a cut is never a clean edge. The methods start the
+slope behind the masonry and pave over it. If you call `b.dig` yourself, do the same.
+
+### Fort walls
+
+There is no method for a fort; three pieces make one. The wall is `stoneBase` in squared stone with a
+slight batter, the bastions are tapering cylinders, and `kangura` runs along both:
+
+```ts
+const L = 30, H = 8, r = 3.2;
+b.stoneBase(L, 4, H, P.sikriRed, { style: 'kirikomi', batter: 0.12, stone: 1.6, only: ['+z', '-z'] });
+b.kangura(L, 1.5, P.sikriRed, { at: [0, H, 1.75], t: 0.5 });
+b.box(L, 0.25, 0.2, tint(P.sikriRed, 0.05), { at: [0, H - 0.55, 2.05] }); // string course
+for (const x of [-L / 2, 0, L / 2]) {
+  b.cyl(r * 1.18, H + 0.6, P.sikriRed, { at: [x, 0, 2], rTop: r, segs: 20 });
+  b.kangura(0, 1.5, P.sikriRed, { at: [x, H + 0.6, 2], radius: r });
+}
+```
+
+For rubble and plaster use a plain box in place of `stoneBase`: the drawn stones are most of the cost.
+
+### Settings by period and type
+
+| | methods | settings |
+|---|---|---|
+| Mauryan to Kushan stupa | `indoDome`, `vedika`, `torana`, `ashokanPillar` | `'hemisphere'`, low wide drum, `'harmika'`; railing in timber first, then stone; brick mostly plastered |
+| Gupta temple | boxes, `bracketPillar` `'mixed'` | flat roof, 4 to 5 m cell, porch of four pillars; no arch |
+| Pratihara temple | `shikhara` `'latina'`, `'phamsana'` porch | h 1.8 to 2.2 × w, `ratha: 1` or `2`, `antefix`; everything in stone, no gilding |
+| first mosques | `bracketPillar` `'mixed'`, `archway` | reused temple pillars, two short ones end to end; screen of `'corbel'` arches cut to an `'ogee'` outline |
+| Tughluq | `archway`, `indoDome` `'shallow'`, `minaret` `'turret'` | battered rubble, thick plaster, plain; little colour |
+| Lodi | `indoDome` `'pointed'`, `chhatri` | eight-sided drum, tile `band`, `kangura`, lotus in red stone; `'ogee'` or `'pointed'` arches |
+| Akbar | `bracketPillar`, `chhajja`, `chhatri`, `pishtaq` | red stone, `'four-centred'`; brackets and arches together |
+| Shah Jahan | `arcade` `'cusped'` `'baluster'`, `indoDome` `'bulb'`, `banglaRoof` | white marble, or red with white `bands`; swell 0.08 to 0.14 |
+| 1700s | `jharokha`, `indoDome` with `ribs`, `banglaRoof` | small brick and stucco (`P.lakhauri`, `P.chunam`), swell 0.2 to 0.28, `'cusped'` everywhere |
+| colonial classical | the European methods, `arcade` `'round'` | lime-washed, `P.pwdYellow`, deep verandas, flat roofs |
+| Indo-Saracenic | `arcade` `'cusped'` or `'ogee'`, `chhatri`, `chhajja` | brick with stone trim, on a European plan and with regular floors |
+| concrete, 1950s to 1980s | `chhajja` with `concrete`, `jali` `'brick'` | `P.rccGrey`, distemper colours; `roofTank` only from about 1985 |
+| today | `shikhara` `smooth`, `minaret` `'modern'` | `P.mirrorGlass`, `P.acpSilver`, hoardings without writing |
+
+These are model settings that give the right look, not measurements; check the real building when
+there is one.
+
+### Props
+
+`banyan(b, h, at, { platform: 'round' | 'square' })`, `neem(b, h, at)`, `datePalm(b, h, at)`, `cow(b, at, rotY, { lying })`,
+`bullockCart(b, at, rotY, { load, team })`, `tonga(b, at, rotY)`, `cycleRickshaw(b, at, rotY)` (from about 1940),
+`autoRickshaw(b, at, rotY, { color, top })` (from about 1960; green below for gas after about 2000),
+`roofTank(b, at, { r, stand })` (from about 1985), `handPump(b, at, rotY)` (the deep-bore type from about 1978),
+`charpoy(b, at, rotY, { up })`, `templeFlag(b, h, at)`, `ashokanPillar(b, h, at, { beast })` and
+`kosMinar(b, at)`. Vehicles, animals and carts face local +Z.
+
+### Palette
+
+Stone: `P.sikriRed`, `sikriRedDark`, `mathuraSpotted`, `buffSandstone`, `dholpurBeige`, `makrana` (white marble),
+`makranaAged`, `kotaStone`, `ghatStone`. Plaster and earth: `chunam` (fine lime), `limewash`, `limewashOld`, `mudWall`,
+`gobarPlaster` (mud and dung), `dungFloor`. Brick and tile: `kushanBrick`, `lakhauri` (the small Mughal brick),
+`rajBrick`, `khaprail`, `glazeBlue`, `glazeTileGreen`, `glazeTileYellow` (`glazeGreen` and `glazeYellow` are the Chinese
+roof glazes). Paint: `pwdYellow`, `distemperPink`, `distemperGreen`, `distemperBlue`, `islamicGreen`, `saffron`, `sindoor`,
+`marigold`, `kalashGold`. Modern: `rccGrey`, `cementPatch`, `terrazzo`, `claddingRed`, `giSheet`, `giSheetRust`, `sintexBlack`,
+`tarpBlue`, `acpSilver`, `mirrorGlass`, `hoardingRed`, `hoardingYellow`. Land: `riverSand`, `mustardField`, `wheatGreen`,
+`wheatRipe`, `algaeGreen`.
+
+### Triangle costs
+
+| piece | triangles |
+|---|---|
+| `indoDome` kiosk size / r 1.5 / r 3 / r 5 | about 90 / 500 / 950 / 1,500 |
+| the same, r 2.6 with 20 ribs / stupa with harmika | 2,550 / 1,400 |
+| `shikhara` latina / `ratha: 2` with walls / with `shekhari` 1 / 2 | 1,900 / 4,500 / 7,900 / 10,900 |
+| `shikhara` 1.2 m wide / `smooth` with walls / `'phamsana'` | 1,000 / 2,000 / 430 |
+| `archway` plain / framed; `arcade` of 5, plain / cusped and coupled | 100 / 190; 430 / 1,800 |
+| `pishtaq` plain / with everything | 540 / 1,800 |
+| `chhatri` 4 sides / 8 sides / detailed, 3 m | 255 / 355 / 1,550 to 1,800 |
+| `chhajja` 10 m / round a 12 × 8 m box / concrete | 250 / 1,060 / 10 |
+| `jharokha`; `banglaRoof` 5 m | 1,340; 800 |
+| `minaret` tapered / turret / mughal / with bands / modern | 1,670 / 370 / 980 / 1,370 / 670 |
+| `jali` star / hex / diagonal / brick, 2 × 8 m | 270 / 330 / 90 / 490 |
+| `vedika` 10 m / ring of r 10; `torana` stone / timber | 370 / 1,600; 1,090 / 110 |
+| `kangura` 10 m at h 0.6 / 1.2 | 330 / 270 |
+| `ghatSteps` 20 m / `tank` 12 m | 270 / 500 |
+| the fort wall above, 30 m with three bastions | 3,100 |
+| `bracketPillar` / `low` / baluster | 150 / 65 / 270 |
+| `banyan`, `neem`, `datePalm`, `cow` | 1,000, 180, 200, 105 |
+| `bullockCart`, `tonga`, `cycleRickshaw`, `autoRickshaw` | 650, 470, 330, 390 |
+
+A rich building passes 6,000 quickly. Save in this order: `ratha: 1` on a spire,
+no `shekhari`, `segs` on a dome, `spacing` on merlons and brackets, `low` pillars, a plain chhatri in place of a detailed one.
+
+### Pitfalls
+
+- The recess of a `pishtaq` is real. Set the portal far enough forward that its back clears the wall,
+  roof and merlons of the hall behind, or they show inside the niche.
+- `P.windowDark` behind an arch glows as one big sheet on some nights. For an open hall give `back` a dark
+  tint of the wall, or leave it out; keep window colours for real windows.
+- Brackets under a `chhajja` need something behind them. Between pillars there is only the beam: make
+  `bracketH` no taller than it.
+- `kangura` with `d` measures to the outer face, like the wall it stands on; without `d` it is centred on its line.
+- `jali` with `backing: null` is made of flat bars: good from the front, thin at a slant. `deep: true` cures it at
+  about three times the cost.
+- `shikhara` with `shekhari` is 1.4 × w across, walls and all. Leave room on the platform.
+- Do not put gilt on early finials: they were stone. Gilding suits Mughal and later work.
+- No figures of deities and no writing, on temples, mosques or shop signs: a niche, a colour or a plain
+  panel stands for them.
 
 ## Accuracy
 

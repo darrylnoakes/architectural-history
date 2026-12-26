@@ -207,6 +207,67 @@ export const P = {
   rakedGravel: 0xd4d0c5,
   paddyGreen: 0x7eb144,
   paddyStubble: 0xc9b475,
+  // --- Indian (Braj and the Doab) stones, plasters, bricks, tile and metal
+  /** Sandstone of the Sikri quarries: a deep, dull rose-red, never orange. */
+  sikriRed: 0xa25a4c,
+  sikriRedDark: 0x7f463e,
+  /** The Mathura sculptors' stone: the same red, flecked with cream (seen from any distance, a paler, pinker red). */
+  mathuraSpotted: 0xb47464,
+  buffSandstone: 0xd6bd92,
+  dholpurBeige: 0xdcc8ab,
+  makrana: 0xf0f0ed,
+  makranaAged: 0xe2dcca,
+  /** Burnished lime plaster, and lime wash gone grey and yellow in the rains. */
+  chunam: 0xf3ebda,
+  limewashOld: 0xd3cab1,
+  /** Earth, straw and dung plaster of a Doab village: greyer and paler than `mudPlaster` (China). */
+  gobarPlaster: 0xbcaa8d,
+  mudWall: 0xa58d6e,
+  dungFloor: 0x9d8a6b,
+  /** The big flat bricks of the Kushan centuries, the thin ones of the Mughals and the machine-pressed ones of the Raj. */
+  kushanBrick: 0xb2684b,
+  lakhauri: 0xba7056,
+  rajBrick: 0xa34b3a,
+  /** Half-round and flat country tile. */
+  khaprail: 0x9c6149,
+  kiln: 0x8c4a36,
+  glazeBlue: 0x2b8fa8,
+  glazeTileGreen: 0x3a8c5c,
+  glazeTileYellow: 0xe0ac35,
+  kalashGold: 0xd8a63c,
+  ghatStone: 0xb58a74,
+  algaeGreen: 0x66754a,
+  // --- Indian cloth, colour and paint
+  saffron: 0xe5822e,
+  sindoor: 0xc93a24,
+  marigold: 0xf0a51e,
+  pwdYellow: 0xdfba62,
+  distemperPink: 0xe2b3a9,
+  distemperGreen: 0xb5cdb0,
+  distemperBlue: 0xa9c5d3,
+  islamicGreen: 0x23784f,
+  // --- Indian twentieth century and after
+  terrazzo: 0xc9c0af,
+  /** Kota limestone paving: grey-green. */
+  kotaStone: 0x8b968c,
+  /** Thin slabs of polished red stone hung on concrete. */
+  claddingRed: 0x9c4a3c,
+  rccGrey: 0xa5a39b,
+  cementPatch: 0x8f8d86,
+  giSheet: 0xa3abae,
+  giSheetRust: 0x926650,
+  sintexBlack: 0x25272a,
+  tarpBlue: 0x2f6cae,
+  acpSilver: 0xc3c9cd,
+  /** Reflective glazing of the 1990s and after: use with `mat: 'glass'`. */
+  mirrorGlass: 0x5f8590,
+  hoardingRed: 0xd0322c,
+  hoardingYellow: 0xf2c52c,
+  // --- Indian land
+  riverSand: 0xd8cbab,
+  mustardField: 0xdcc435,
+  wheatGreen: 0x84ab4e,
+  wheatRipe: 0xd6b45e,
   // --- fired clay
   brickRed: 0xa9573f,
   brickOrange: 0xc0714a,
