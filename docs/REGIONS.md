@@ -1,7 +1,7 @@
 # Regions: plan
 
 England was the first region, Italy the second, France the third, the United States the fourth,
-China the fifth, Japan the sixth and India the seventh.
+China the fifth, Japan the sixth, India the seventh and Egypt the eighth.
 This is how regions fit into the platform, and the plan for adding more.
 
 ## What already works across regions
@@ -116,7 +116,8 @@ Suggested, with reasons. Each is a town followed through time, like England.
 | built | **China**: a walled town on a canal, 600 BC to today | The first tradition that owes nothing to Rome: timber frame, courtyard plan, the roof as the main event. It added the curved roofs, bracket sets, lattices and the other Chinese pieces listed above to the kit, a town that stands on dug canals as much as on streets, and a wall that closes on all four sides. |
 | built | **Japan**: a castle town by a lake, 300 BC to today | The timber tradition taken somewhere else: thatch, bark and board roofs beside tile, raised floors, sliding walls, and a town planned in one go by rank. It added the Japanese pieces listed above to the kit, a lake to the site, moats and castle terraces cut into a hill, a town refounded on new ground about 1603, and ruins that are measured from their own ground. |
 | built | **India**: a pilgrim town on a river, 600 BC to today | A tradition of stone and brick that begins with post and beam and takes in the arch and the dome: stupa, temple tower, mosque, haveli and bungalow in one town, which moves twice along its river. It added the Indian pieces listed above to the kit, a tool that checks the colliders and decks placed inside groups, and built-up ground that an era can list patch by patch (`env.built`) for a town that is not one round patch. Its three towns stand side by side along the river, each on new ground, and what burnt in 1757 is built up again as it was. |
-| 1 | **Egypt**, **Israel** | Each a distinct tradition with its own logic; order by interest. Egypt and Israel between them also carry the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
+| built | **Egypt**: a provincial town on the Nile, 3500 BC to today | The longest story, and the first told in mud brick and stone under a sky with no rain: battered walls, the pylon and the column hall, then the dome and the minaret of the eastern Mediterranean. It added the Egyptian pieces listed above to the kit, and to the site a measure of how fertile the ground is (`fertile`), barren ground in three tones (`barren`) on which nothing grows and ruins weather to sand and not to moss, field colours that an era can set, palms and thorn trees, and a ground colour of its own for each lineage. Its town stays on one mound for five and a half thousand years, between fields that are not built on until the flood ends and a desert edge that keeps the tombs, the forts and the monastery. |
+| 1 | **Israel** | A distinct tradition with its own logic. With Egypt it carries the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
 | later | **Greece**, **Germany**, **Mesoamerica** | Greece could instead be folded into Italy's early stages; Germany overlaps France and England more than the others. |
 
 A region does not have to be complete to be useful. A first pass with five or six lineages (home,

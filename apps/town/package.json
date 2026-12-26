@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p .",
-    "audit:sites": "for r in england italy france usa china japan india; do STRICT=1 tsx tools/site-audit.ts $r || exit 1; done"
+    "audit:sites": "for r in england italy france usa china japan india egypt; do STRICT=1 tsx tools/site-audit.ts $r || exit 1; done"
   },
   "dependencies": {
     "@ah/china": "workspace:*",
