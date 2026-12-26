@@ -9,7 +9,7 @@ export const mansion: BuildingDef = {
   date: 'c. 1800 BC',
   summary:
     'The household of the mayor or of a senior official, who ran the town for the crown. From the street it is a blank wall with a single door and a porter beside it. A long passage leads past the offices to the main court, where a row of slim wooden columns stands on the south side: its porch faces north, away from the sun and into the wind. ' +
-    'Behind the porch lie a columned hall and the master’s bedroom; the women’s rooms and the servants have small courts of their own. ' +
+    'Behind the porch lie a columned hall and the master’s bedroom; other rooms, thought to be for the women of the family, and the servants have small courts of their own. ' +
     'Luxury here is shade, space and grain. The nine bins of the granary could feed far more people than lived in the house, and officials paid workers in grain.',
   materials: ['mud brick and mud plaster', 'timber columns on stone bases', 'palm logs, reed mats and mud for roofs', 'limestone basin and door sills', 'red, yellow and black paint'],
   modelledOn:
@@ -18,7 +18,7 @@ export const mansion: BuildingDef = {
     { label: 'One door', note: 'The outer wall has a single street door. The porter’s lodge beside it has a small window on the way in, so nobody passes unseen.', at: [-9.35, 2.3, 19.9] },
     { label: 'North-facing porch', note: 'The colonnade stands on the south side of the court, so that it opens to the north: shade all day and the cool wind in the face.', at: [-1.4, 2.4, 0.2] },
     { label: 'Granary', note: 'Nine square bins stand in a block of three by three. They were filled from the roof through hatches, and emptied below.', at: [10, 4.4, 8.4] },
-    { label: 'Stone basin', note: 'A shallow limestone tank in the middle of the court, with young trees in pits round it. Water had to be carried in, so it was a sign of servants.', at: [-1.4, 0.6, 7.2] },
+    { label: 'Stone basin', note: 'A shallow limestone tank in the middle of the court, with young trees in pits round it. Water had to be carried in, so it was a sign of servants. At Lahun the tank lay in a smaller columned court further inside; the trees are borrowed from other evidence.', at: [-1.4, 0.6, 7.2] },
     { label: 'Columned hall', note: 'The reception hall stands higher than the rooms round it, on four painted columns, and takes its light from small openings under the roof.', at: [-1.4, 4.9, -3.75] },
     { label: 'Barrel vaults', note: 'Storerooms at the back are roofed with vaults of mud brick, which need no timber. Good wood was scarce and dear.', at: [-11.4, 3.5, -10.5] },
   ],

@@ -24,7 +24,7 @@ export const stateMosque: BuildingDef = {
     'The Qenawi mosque at Qena, rebuilt in 1948 under King Farouk, who is said to have laid the foundation stone himself. From descriptions of it come the porch on columns up six steps, the roofed court with a small shallow dome and the domed tomb beside the hall. The size is reduced. Two published descriptions give it one minaret, beside the main entrance; the pair here, the stripes and the carved dome are typical of state mosques of the period, not a record of that building.',
   influences: ['neo-mamluk'],
   lookFor: [
-    { label: 'Minarets of three stages', note: 'Square, eight-sided and round, with a balcony over each stage, after the towers of the fourteenth century. At about 40 metres they are taller than most of those.', at: [CX + MX, 27, MZ + 2.2] },
+    { label: 'Minarets of three stages', note: 'Square, eight-sided and round, with a balcony over each stage, after the towers of the fourteenth century. At about 40 metres they can be seen from all over the town.', at: [CX + MX, 27, MZ + 2.2] },
     { label: 'Porch', note: 'Six steps lead to a canopy on columns before the main door. The old mosques had a recess in the wall instead.', at: [CX, 6.4, 9.3] },
     { label: 'The same tomb chamber', note: 'The saint’s grave and the four walls round it are where they were in 1760, now inside a stone casing under a tall dome carved in zigzags.', at: [T.x, 3.2, T.z + 4.4] },
     { label: 'Lantern over the court', note: 'What was once an open court is a roofed hall, lit from windows round a raised middle part with a shallow dome.', at: [CX - 3, H + 3.4, CZ + 5.4] },

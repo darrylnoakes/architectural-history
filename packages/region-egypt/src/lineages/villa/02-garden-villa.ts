@@ -16,7 +16,7 @@ export const gardenVilla: BuildingDef = {
   influences: ['cedar'],
   lookFor: [
     { label: 'Clerestory', note: 'The central hall stands higher than the rooms round it, so that windows with stone or timber grilles can let in light and let out hot air on all sides.', at: [-4.6, 5.0, -3.25] },
-    { label: 'North loggia', note: 'A long room with columns opens to the garden and the north wind. The best room of a great house here has faced north in every century.', at: [-4.6, 2.5, 1.4] },
+    { label: 'North loggia', note: 'A long room with columns opens to the garden and the north wind. The best room of a great house here has faced north in most periods.', at: [-4.6, 2.5, 1.4] },
     { label: 'Garden chapel', note: 'A little shrine on a platform, with a stair and two small towers in front like the pylon of a temple. At Amarna the family honoured the king, the queen and the sun’s disc in such places.', at: [8.6, 3.4, 9.3] },
     { label: 'Lotus pool', note: 'The pool cooled the garden and held fish and lotus. Its water had to be drawn from a well, so it was the plainest sign of wealth.', at: [-4.6, 0.5, 10.6] },
     { label: 'Round granaries', note: 'Domed bins of mud brick, filled from the top and emptied through a hatch at the foot. Wages were paid in grain.', at: [6.6, 3.7, -4.4] },

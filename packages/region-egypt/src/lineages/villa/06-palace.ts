@@ -43,7 +43,7 @@ export const palace: BuildingDef = {
     { label: 'Public fountain (sabil)', note: 'Set in the wall on the road side, so that passers-by could drink. Giving water is an old form of charity.', at: [-6, 3.4, -24.9] },
   ],
   revisions: [
-    { year: 1953, note: 'In November 1953 the revolutionary government confiscates the property of the former ruling family. Parts of the estate go to government offices. In the model the arches are walled up to make rooms and most of the garden is cut down.' },
+    { year: 1953, note: 'In November 1953 the revolutionary government orders the confiscation of all the property of the former ruling family. At Nag Hammadi parts of the complex later went to government offices. In the model the arches are walled up to make rooms and most of the garden is cut down.' },
     { year: 2019, note: 'After years of neglect the Ministry of Antiquities restores the main buildings, and they open to visitors about 2019. In the model the arches are open again and the garden is replanted.' },
   ],
   build(b) {

@@ -12,9 +12,9 @@ export const hiddenChurch: BuildingDef = {
     'Under Ottoman rule a new church needed official leave, and repairs too were often made quietly; Copts were merchants, scribes and craftsmen in the town and paid for the work themselves. There is no tower and no bell.',
   materials: ['fired brick piers and domes', 'mud brick and mud plaster', 'limewash', 'turned and inlaid wood'],
   modelledOn:
-    'The many-domed churches of Naqada, Akhmim and Esna and the monasteries near them, most of which are hard to date because they were rebuilt again and again. The church of Abu Seifein at Naqada has a dated wooden screen, thought to be the oldest dated one in Upper Egypt. The court and the arrangement of rooms are generic.',
+    'The many-domed churches of Naqada, Akhmim and Esna and the monasteries near them, most of which are hard to date because they were rebuilt again and again. The village church of Abu Seifein near Naqada has a wooden screen that a study of 2022 calls the oldest dated one in Upper Egypt. The court and the arrangement of rooms are generic.',
   revisions: [
-    { year: 1870, note: 'A small bell-cote has been added over the door. An Ottoman reform decree of 1856 promised Christians equality and set out how churches could be repaired and built, and bells began to be heard again.' },
+    { year: 1870, note: 'A small bell-cote has been added over the door. An Ottoman reform decree of 1856 promised Christians equality and set out how churches could be repaired and built, and in time churches put up bells.' },
   ],
   lookFor: [
     { label: 'Blank street wall', note: 'Nothing on the lane says church, except a small cross of brick over the door. Houses of the quarter turned the same blank face to the street.', at: [5.4, 4.2, 13.1] },

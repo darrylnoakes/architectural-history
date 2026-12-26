@@ -11,7 +11,7 @@ const lineage: Lineage = {
   id: 'villa',
   kind: 'elite',
   name: 'Great House',
-  role: 'The house of the one family in town with servants. It turns inward to a garden or a court, and its best room is open to the cool north wind.',
+  role: 'The house of a rich family with many servants. Until the last one it turns inward to a garden or a court, and its best room is open to the cool north wind.',
   plotSize: [30, 40],
   ground: P.desertSand,
   stages: [

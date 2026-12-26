@@ -9,7 +9,7 @@ export const cathedral: BuildingDef = {
   summary:
     'A bishop’s church that means to be seen. Two bell towers stand on a street front with pilasters, a pediment and a round-arched porch, the nave has high windows, and one large dome rises over the crossing. It is built of fired brick under pale plaster, in the manner Greek and Italian builders had brought up the river. ' +
     'Coptic landowners and officials paid, and restrictions had eased since the reforms of the 1850s. ' +
-    'American Presbyterian and Catholic missions had opened churches and schools in the towns of Upper Egypt since the 1860s, and Copts answered with schools of their own: here a church school shares the ground with the bishop’s rooms.',
+    'American Presbyterians had opened churches and schools in the towns of Upper Egypt since the 1860s, Catholic friars had worked there for longer, and Copts answered with schools of their own: here a church school shares the ground with the bishop’s rooms.',
   materials: ['fired brick', 'painted lime plaster', 'limestone steps and trim', 'rolled iron beams and railings', 'window glass and timber shutters'],
   modelledOn:
     'No one building. Churches of about this date with paired bell towers and mixed European details stand in several towns of Upper Egypt, but few are well documented in print, so none is named here.',
@@ -21,7 +21,7 @@ export const cathedral: BuildingDef = {
     { label: 'Twin bell towers', note: 'Square, in three stages, each with a small dome. No earlier church in the town showed itself like this.', at: [-10.2, 15.8, 17.3] },
     { label: 'Pediment and pilasters', note: 'A triangular gable on flat columns: the classical front of a European church, done in plaster over brick.', at: [-4.7, 12.7, 16.4] },
     { label: 'Clerestory', note: 'A row of windows above the aisle roofs that lights the nave from high up.', at: [-0.7, 9.6, 3] },
-    { label: 'Dome on a drum', note: 'The ring of windows under it is a Byzantine idea that came back by way of Greece. It stands over the place before the altar.', at: [-4.7, 16.8, -7.6] },
+    { label: 'Dome on a drum', note: 'The ring of windows under it is a Byzantine idea, perhaps brought back by Greek builders. It stands over the place before the altar.', at: [-4.7, 16.8, -7.6] },
     { label: 'Church school', note: 'Classrooms below, the bishop’s rooms above. Boys’ and girls’ schools were a chief concern of Coptic reformers of the time.', at: [8.3, 6.8, 9.2] },
   ],
   build(b) {

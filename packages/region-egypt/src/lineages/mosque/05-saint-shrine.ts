@@ -32,7 +32,7 @@ export const saintShrine: BuildingDef = {
     'The builders are the same men who build the houses of the town, and the whitewash is renewed every year.',
   materials: ['mud brick', 'mud plaster and whitewash', 'palm logs and reed', 'green cloth'],
   modelledOn:
-    'The setting is that of Abd al-Rahim al-Qenawi, a scholar from the far west of North Africa who settled at Qena, died there in 1195 (592 AH) by most accounts, and is the town’s patron. His mosque is said to have been renewed and endowed by the Hawwara princes, among them Sheikh Hammam, who died in 1769; that building was pulled down in 1948. This model is a generic shrine of the region, not a copy of it.',
+    'The setting is that of Abd al-Rahim al-Qenawi, a scholar from the far west of North Africa who settled at Qena, died there about 1195 (592 AH) by most accounts, and is the town’s patron. His mosque is said to have been renewed and endowed by the Hawwara princes, among them Sheikh Hammam, who died in 1769; that building was pulled down in 1948. This model is a generic shrine of the region, not a copy of it.',
   lookFor: [
     { label: 'Saint’s dome', note: 'A tall egg-shaped dome of mud brick, laid in rings that close inwards without timber support. It rests on eight sides over the square room, and a crescent stands on top.', at: [T.x, 10.2, T.z + 2.4] },
     { label: 'Grave marker', note: 'Inside, a wooden frame draped in green cloth stands over the grave. Visitors walk round it and leave gifts and candles.', at: [T.x, 1.6, T.z + 4.0] },

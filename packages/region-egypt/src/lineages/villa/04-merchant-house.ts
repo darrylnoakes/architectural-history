@@ -10,10 +10,10 @@ export const merchantHouse: BuildingDef = {
     'Pepper, ginger and cloth from India and Yemen cross the desert from the Red Sea by camel and go down the Nile by boat. The great dealers, the Karimi merchants, have houses and agents all along the way. ' +
     'This one is a warehouse and a home at once: goods are kept behind stone walls on the ground floor, and the family lives above them, out of sight. ' +
     'The luxury is one tall room, the reception hall (qa’a), with a sunk floor and a small fountain under a wooden lantern. An open loggia faces north across the court, and a wind catcher on the roof takes the same breeze down into the hall. ' +
-    'No house of this date stands in Upper Egypt.',
+    'No house of this date is known to stand in Upper Egypt.',
   materials: ['limestone in red and cream courses', 'plastered brick above', 'marble paving', 'turned wood screens', 'palm logs and planks', 'reused columns'],
   modelledOn:
-    'Reception halls in Cairo, above all that of Muhibb al-Din, about 1350, a tall narrow room with two raised ends and a sunk centre. Its size is reduced here and its stone partly changed to brick and plaster, as was usual in the south. The town houses of the Karimi at Qus are known only from written sources.',
+    'Reception halls in Cairo, above all that of Muhibb al-Din, about 1350, a tall narrow room with two raised ends and a sunk centre. Its size is reduced here and its stone partly changed to brick and plaster, as seems likely in the south. The town houses of the Karimi at Qus are known only from written sources.',
   influences: ['venice-trade'],
   lookFor: [
     { label: 'Lantern over the hall', note: 'An eight-sided timber lantern stands over the middle of the reception hall. Hot air rises and leaves through its windows, which draws cool air in.', at: [7.5, 13.9, 0.9] },
@@ -21,7 +21,7 @@ export const merchantHouse: BuildingDef = {
     { label: 'Reception hall (qa’a)', note: 'Two raised ends for sitting face each other across a lower paved floor with a fountain. In the open view the side wall is taken away to show it.', at: [11.6, 2.4, -1.0] },
     { label: 'North loggia (maq’ad)', note: 'The owner’s summer sitting room is on the upper floor, open to the north through three arches, above the dust and the smell of the court.', at: [-1.9, 6.6, -1.8] },
     { label: 'Trefoil portal', note: 'The one show of wealth on the street: a tall recess with a three-lobed head and stone benches. The passage inside turns a corner, so that nobody can see in.', at: [-8.0, 5.4, 16.75] },
-    { label: 'Striped stone (ablaq)', note: 'Courses of red and cream stone alternate. In the south only the lower walls were stone; the rest was brick and plaster.', at: [2.2, 2.2, 16.2] },
+    { label: 'Striped stone (ablaq)', note: 'Courses of red and cream stone alternate. Here only the lower walls are stone; the rest is brick and plaster, the usual materials of the south.', at: [2.2, 2.2, 16.2] },
     { label: 'Lattice box (mashrabiya)', note: 'A bay of turned wood lets the household see out and the air come in without being seen. The name is often linked with the water jars cooled there.', at: [-1.6, 6.4, 17.2] },
   ],
   build(b) {

@@ -23,7 +23,7 @@ export const madrasa: BuildingDef = {
     'The passage from the street turns a corner, so nobody sees in, and the founder’s dome stands at the street corner, where people passing would say a prayer for him.',
   materials: ['limestone', 'fired brick, plastered', 'red and cream striped masonry', 'carved stucco', 'turned wood', 'bronze'],
   modelledOn:
-    'Qus is said to have had sixteen places of teaching in the early fourteenth century (after Jean-Claude Garcin’s study of the town, 1976); none stands. The form comes from Cairo, at a provincial size: the ribbed dome and four halls follow the zawiya, or Sufi house, of Zayn al-Din Yusuf, finished in 1298. The number of cells is a guess.',
+    'Qus is said to have had sixteen places of teaching in the early fourteenth century (after Jean-Claude Garcin’s study of the town, 1976); none stands. The form comes from Cairo, at a provincial size: four halls on a court, as in the school of the sultan al-Nasir Muhammad (about 1303), and a ribbed dome like that over the tomb of the Sufi sheikh Zayn al-Din Yusuf (1298). The number of cells is a guess.',
   influences: ['madrasa-syria', 'mamluk-jerusalem'],
   lookFor: [
     { label: 'Iwan', note: 'A vaulted hall closed on three sides and open to the court on the fourth. Classes sat on mats in its shade; the largest, facing Mecca, is also the prayer hall.', at: [0, 5.4, C0 + 0.5] },

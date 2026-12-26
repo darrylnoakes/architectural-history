@@ -20,12 +20,12 @@ export const smallChurch: BuildingDef = {
     'Building stopped, but worship did not, and the walls were too massive to be worth pulling down.',
   materials: ['the limestone walls of about 460', 'mud brick and mud plaster', 'fired brick, for the domes', 'reused columns'],
   modelledOn:
-    'The White Monastery church near Sohag as travellers saw it: Vansleb in the 1670s, Pococke in 1737, Denon in the winter of 1798 to 1799 just after soldiers had burnt it, and photographs of about 1900 with houses packed into the nave. The four low domes are simpler than the real ones.',
+    'The White Monastery church near Sohag as travellers saw it: Vansleb in the 1670s, Pococke in 1737, Denon in the winter of 1798 to 1799 just after the Mamluks had burnt it, and photographs of about 1900 with houses packed into the nave. The four low domes are simpler than the real ones.',
   revisions: [
     {
       year: 1910,
       note:
-        'The houses in the nave have been cleared, the breaches in the walls patched and the lost lengths of cornice made good. This was done by the Comite, the government’s committee for the conservation of monuments, which worked at the White Monastery between about 1906 and 1911.',
+        'Most of the houses in the nave have been cleared, the breaches in the walls patched and the lost lengths of cornice made good. This was done by the Comite, the government’s committee for the conservation of monuments, which worked at the White Monastery between about 1906 and 1911.',
     },
   ],
   lookFor: [
