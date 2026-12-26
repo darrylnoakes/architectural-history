@@ -338,8 +338,9 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
         if (over > 0.05) b.box(bw, over, 0.18, o.wall, { at: [cx, floor + leafH, screenZ] });
       }
     }
-    if (o.collide !== false) b.collider(W + m * 2, D + m * 2);
   });
+  // colliders do not follow a group: placed at `o.at` in the building's own frame
+  if (o.collide !== false) b.collider(W + m * 2, D + m * 2, { at: [o.at[0], 0, o.at[2]] });
   return { xs, zs, W, D, floor, beamTop, roofY, top: roofY + o.roofH };
 }
 

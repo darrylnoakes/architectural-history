@@ -16,8 +16,9 @@ function hut(b: Builder, x: number, z: number, rotY: number): void {
     b.panel(0.9, 1.45, P.oakDark, { at: [0, 0, 1.99], facing: '+z' });
     for (const s of [-1, 1]) b.box(0.12, 1.9, 0.12, P.oak, { at: [s * 0.75, 0, 2.95] });
     b.box(1.9, 0.35, 1.3, P.thatch, { at: [0, 1.85, 2.45], rot: [-0.3, 0, 0] });
-    b.collider(5.3, 4.1);
   });
+  // colliders do not follow a group: placed in the building's own frame
+  b.collider(5.3, 4.1, { at: [x, 0, z], rotY });
 }
 
 export const cattleMarket: BuildingDef = {

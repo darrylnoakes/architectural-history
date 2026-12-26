@@ -187,8 +187,11 @@ export function plankWall(b: Builder, pts: Pt[], y: number, h: number, color: nu
   C.add(b, o?.cap ?? tint(P.sugiBoard, -0.05));
 }
 
-/** A straight flight climbing from (x0, y0) to (x1, y1) along local -Z in a frame at `at`: `n` steps, `w` wide, over `run`, with walkable treads. */
-export function flight(b: Builder, w: number, y0: number, y1: number, run: number, n: number, color: number, at: Vec3, rotY = 0) {
+/**
+ * A straight flight climbing from (x0, y0) to (x1, y1) along local -Z in a frame at `at`: `n` steps, `w` wide, over `run`, with walkable treads.
+ * Called inside a moved `b.group`, give `origin`, where that group stands in the building's frame: the treads' decks do not follow a group.
+ */
+export function flight(b: Builder, w: number, y0: number, y1: number, run: number, n: number, color: number, at: Vec3, rotY = 0, origin: Vec3 = [0, 0, 0]) {
   const T = new Bag();
   const h = (y1 - y0) / n, d = run / n;
   const X = w / 2;
@@ -202,7 +205,7 @@ export function flight(b: Builder, w: number, y0: number, y1: number, run: numbe
   const c = Math.cos(rotY), s = Math.sin(rotY);
   for (let i = 0; i < n; i++) {
     const z = -(i + 0.5) * d;
-    b.deck(w, d + 0.02, at[1] + y0 + (i + 1) * h, { at: [at[0] + s * z, 0, at[2] + c * z], rotY });
+    b.deck(w, d + 0.02, origin[1] + at[1] + y0 + (i + 1) * h, { at: [origin[0] + at[0] + s * z, 0, origin[2] + at[2] + c * z], rotY });
   }
 }
 

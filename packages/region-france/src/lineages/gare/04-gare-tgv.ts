@@ -69,8 +69,8 @@ function busStation(b: Builder): void {
     b.sym((s) => b.box(L - 1.6, 1.1, 0.04, P.glassDark, { at: [0.4, 1.55, s * 1.26], mat: 'glass', jitter: false }));
     b.box(0.04, 1.5, 2.2, P.glassDark, { at: [-L / 2 - 0.01, 1.25, 0], mat: 'glass', jitter: false });
     for (const x of [-L / 2 + 2.5, L / 2 - 3.0]) b.sym((s) => b.log(0.45, 0.3, P.black, { at: [x, 0.45, s * 1.12], axis: 'z', segs: 8 }));
-    b.collider(L, 2.5);
   });
+  b.collider(11.8, 2.5, { at: [-8.0, 0, z0 + 1.5] }); // the bus: colliders do not follow a group
 }
 
 /** Car parks either side of the bus station, running out beyond the plot onto the open ground. */

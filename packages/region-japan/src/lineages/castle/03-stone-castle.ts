@@ -68,10 +68,11 @@ function tower(b: Builder) {
     giltTiles(b, 5.8, 5.2, 1.25, 17.6, 0.18, [0, 0, 0], 0.75);
   });
   // the way in: a stone stair against the front of the base, and a door at its head
-  flight(b, 2.6, 0, BASE, 5.6, 10, tint(ROUGH, 0.03), [-8.0, 0, D1 / 2 + 1.4], -Math.PI / 2);
+  // the tower is built in a group at TOWER: decks do not follow it, so they are given the building's coordinates
+  flight(b, 2.6, 0, BASE, 5.6, 10, tint(ROUGH, 0.03), [-8.0, 0, D1 / 2 + 1.4], -Math.PI / 2, TOWER);
   b.box(2.8, 0.25, 1.9, ROUGH, { at: [-1.2, BASE - 0.24, D1 / 2 + 1.0] });
   b.box(2.8, BASE - 0.2, 2.0, tint(ROUGH, -0.04), { at: [-1.2, 0, D1 / 2 + 1.1] });
-  b.deck(2.8, 1.9, BASE, { at: [-1.2, 0, D1 / 2 + 1.0] });
+  b.deck(2.8, 1.9, TOWER[1] + BASE, { at: [TOWER[0] - 1.2, 0, TOWER[2] + D1 / 2 + 1.0] });
   b.box(1.7, 2.2, 0.1, tint(TIMBER, -0.06), { at: [-0.2, BASE, D1 / 2 + 0.12], jitter: false });
 }
 

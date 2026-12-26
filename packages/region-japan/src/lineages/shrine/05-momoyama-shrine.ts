@@ -43,7 +43,7 @@ export const momoyamaShrine: BuildingDef = {
       b.box(W + 1.8, 0.25, D + 1.8, P.ishigaki, Q);
       b.box(W, 0.16, D, wood, { at: [0, 0.25 + fl - 0.16, 0], ...Q });
       posts(b, xs.flatMap((x) => zs.map((z) => [x, z] as [number, number])), 0.14, 0.25, 0.25 + fl + h, wood);
-      gallery(b, W, D, 0.9, 0.25 + fl - 0.06, wood, P.lacquerBlack, 2.6, 0.25);
+      gallery(b, W, D, 0.9, 0.25 + fl - 0.06, wood, P.lacquerBlack, 2.6, 0.25, [0, 0, FZ]);
       const T = new Bag();
       const y0 = 0.25 + fl;
       for (const y of [y0 + h - 0.24, y0 + 1.95]) {

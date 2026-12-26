@@ -68,8 +68,8 @@ export const raisedShrine: BuildingDef = {
       // the ridge posts stand free of the walls
       b.sym((s) => b.cyl(0.2, roofY + rise + 0.05, wood, { at: [s * (W / 2 + 0.55), 0, 0], rTop: 0.17, segs: 8 }));
       b.thatchRoof(W, D, rise, P.kayaThatch, { at: [0, roofY, 0], form: 'kirizuma', overhang: 0.85, verge: 0.95, thick: 0.4, sag: 0, ridge: 'chigi', ridgeColor: wood, billets: 6, wall: wood });
-      b.collider(W + 1.6, D + 1.6);
     });
+    b.collider(W + 1.6, D + 1.6, { at: [HX, 0, HZ] }); // colliders do not follow a group
 
     // ---- two board fences round it, one inside the other, open in front
     const ring = (r: number, h: number, g: number, gap: number) =>
