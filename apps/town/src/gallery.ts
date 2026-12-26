@@ -47,6 +47,7 @@ async function main() {
   let defs: { def: BuildingDef; from?: number }[] = [];
   let plot: [number, number] | null = null;
   let band: [number, number] | null = null;
+  let turf: number = P.grass;
 
   if (q.get('extra')) {
     // the region's own extras first: two regions may use the same id (each has a roof-forms-demo)
@@ -65,6 +66,7 @@ async function main() {
     const lineage = (await lineageModules[key]()).default;
     plot = lineage.plotSize;
     band = lineage.river ?? null;
+    turf = lineage.ground ?? P.grass;
     defs = lineage.stages.map((s) => ({ def: s.def, from: s.from }));
     if (id) {
       defs = defs.filter((d) => d.def.id === id);
@@ -129,19 +131,19 @@ async function main() {
   const W = Math.max(160, rowWidth + 80);
   if (band) {
     const [z0, z1] = band;
-    ground.box(W, 3, 80 + z0, P.grass, { at: [0, -3, (z0 - 80) / 2], jitter: false });
-    ground.box(W, 3, 80 - z1, P.grass, { at: [0, -3, (z1 + 80) / 2], jitter: false });
+    ground.box(W, 3, 80 + z0, turf, { at: [0, -3, (z0 - 80) / 2], jitter: false });
+    ground.box(W, 3, 80 - z1, turf, { at: [0, -3, (z1 + 80) / 2], jitter: false });
     ground.box(W, 0.8, z1 - z0, P.mud, { at: [0, -3, (z0 + z1) / 2], jitter: false });
     ground.box(W, 0.02, z1 - z0, P.water, { at: [0, -1.2, (z0 + z1) / 2], jitter: false, mat: 'glass' });
   } else if (cuts.length) {
     // the ground is dug where the buildings ask: a sheet with their ditches in it, over an earth floor
     const deep = Math.max(...cuts.map((c) => c.depth));
     ground.box(W, 0.5, 160, P.mud, { at: [0, -deep - 0.7, 0], jitter: false });
-    const sheet = new THREE.Mesh(cutGround({ x0: -W / 2, z0: -80, x1: W / 2, z1: 80, color: P.grass }, cuts), getMaterials().matte);
+    const sheet = new THREE.Mesh(cutGround({ x0: -W / 2, z0: -80, x1: W / 2, z1: 80, color: turf }, cuts), getMaterials().matte);
     sheet.receiveShadow = true;
     scene.add(sheet);
   } else {
-    ground.box(W, 0.5, 160, P.grass, { at: [0, -0.5, 0], jitter: false });
+    ground.box(W, 0.5, 160, turf, { at: [0, -0.5, 0], jitter: false });
   }
   const g = ground.finish().object;
   g.traverse((o) => ((o as THREE.Mesh).castShadow = false));
