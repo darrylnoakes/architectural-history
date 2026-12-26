@@ -13,7 +13,7 @@ export const walledTemple: BuildingDef = {
     'Beside the pylon stands something new, a small stone house where the birth of the god’s child is celebrated each year.',
   materials: ['mud brick', 'sandstone', 'limestone for the gate', 'pink granite', 'cedar'],
   modelledOn:
-    'The wall and the birth house follow Dendera, where Nectanebo I (380 to 362 BC) built the oldest birth house still standing. The wall there encloses a square of some 280 m a side; the one here, 72 by 90 m, is far smaller. The temple is the New Kingdom one unchanged.',
+    'The wall and the birth house follow Dendera, where Nectanebo I (380 to 362 BC) built the oldest birth house still standing. The wall there encloses a square of some 280 m a side; the one here, 72 by 90 m, is far smaller. How old the wall at Dendera is remains debated: much of what stands is probably a Roman rebuilding. The temple is the New Kingdom one unchanged.',
   lookFor: [
     { label: 'Wavy courses', note: 'The rows of bricks curve down in one length of wall and up in the next. It may picture the waters round the first land, or help thick brickwork dry and settle; the reason is still argued over.', at: [-18, 8.6, 41.6] },
     { label: 'Stone gate', note: 'The only stone in the wall, with a tall hollow cornice. The brick sections stop on either side of it.', at: [0, 10.4, 42.4] },

@@ -24,7 +24,7 @@ export const mayorsHall: BuildingDef = {
     'The seals they threw away are how we know what went on here. Everything is of mud brick, wood and plaster: stone is kept for the temple.',
   materials: ['sun-dried mud brick', 'mud plaster, whitewashed in the hall', 'eight-sided wooden columns on stone bases', 'palm-log roofs'],
   lookFor: [
-    { label: 'Eight-sided columns', note: 'Two shapes of base in the hall at Edfu show that the columns were wooden and eight-sided. The same plain shaft is cut in stone in the rock tombs of the time.', at: [-9.2, 4.2, -12.4] },
+    { label: 'Eight-sided columns', note: 'Marks left on the stone bases in the hall at Edfu show that the columns were eight-sided and most likely of wood. The same plain shaft is cut in stone in the rock tombs of the time.', at: [-9.2, 4.2, -12.4] },
     { label: 'Light from above', note: 'A row of small openings under the roof lets in light and lets out hot air, and leaves the walls closed to the street.', at: [HX1 + 0.1, 4.7, -14.4] },
     { label: 'The mayor’s platform', note: 'A step up at the end of the hall, with a chair. Tomb paintings show officials seated so, with scribes on the floor before them.', at: [CX, 1.6, HZ0 + 2.2] },
     { label: 'Counting bench', note: 'Low benches of brick where sacks and boxes are opened and closed under the eyes of the scribes.', at: [-1.6, 0.9, 8.6] },
@@ -33,7 +33,7 @@ export const mayorsHall: BuildingDef = {
   modelledOn:
     'Tell Edfu, about 160 km up the river, dug by Nadine Moeller and Gregory Marouard: a hall of about 9 by 12 m with at least sixteen wooden columns, part of what was probably the governor’s residence of about 1800 to 1700 BC, and over it a court of at least seven round silos, 5.5 to 6.5 m across. The house and yard round it are generic',
   revisions: [
-    { year: -1550, note: 'By about 1550 BC the front of the hall has been pulled down and four great round silos stand over it, each about 6 m across, filled from the top by a stair and emptied by a hatch at the foot. At Edfu such a court of silos held the grain of the whole province: stored tax, which is also the town’s wages and its bank.' },
+    { year: -1550, note: 'By about 1550 BC the front of the hall has been pulled down and four great round silos stand over it, each about 6 m across, filled from the top by a stair and emptied by a hatch at the foot. At Edfu such a court of silos probably held the grain of the whole province: stored tax, which is also the town’s wages and its bank.' },
   ],
   build(b) {
     const mud = P.mudPlasterNile, white = P.limewashNile, late = b.since(-1550);

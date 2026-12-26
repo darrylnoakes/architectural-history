@@ -13,7 +13,7 @@ export const pillarTemple: BuildingDef = {
     'Around it everything else, priests’ houses and the yard wall, remains mud brick.',
   materials: ['limestone', 'mineral paints on relief', 'cedar doors', 'mud brick for the houses and the wall'],
   modelledOn:
-    'No temple of this kind stands complete in the district. Carved blocks of Senwosret I (about 1956 to 1911 BC) come from Koptos, and he and Senwosret III also built at Tod and Medamud near Thebes. The three chapels behind a pillared front follow the small temple at Medinet Madi in the Fayum, built under Amenemhat III and IV, and made wider here.',
+    'No temple of this kind stands complete in the district. Carved blocks of Senwosret I (about 1956 to 1911 BC) come from Koptos, and he and Senwosret III also built at Tod and Medamud near Thebes. The three chapels behind a pillared front follow the small temple at Medinet Madi in the Fayum, built under Amenemhat III and IV, but wider, and with square pillars in place of its two papyrus columns.',
   lookFor: [
     { label: 'Square pillars', note: 'Plain piers without a capital. The Middle Kingdom loved them, and also cut their corners off to make eight and sixteen sides.', at: [5.0, 3.0, 11.0] },
     { label: 'Hollow cornice (cavetto)', note: 'The wall ends in a curve that swings out to a flat edge. In brick and reed times this was probably a fringe of palm or reed tops.', at: [-6, 6.0, 11.0] },

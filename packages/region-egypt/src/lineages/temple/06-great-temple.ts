@@ -13,7 +13,7 @@ export const greatTempleDef: BuildingDef = {
   materials: ['sandstone', 'gypsum plaster and mineral paints', 'cedar doors with bronze', 'mud brick for the great wall'],
   influences: ['isis-abroad', 'egyptian-hall', 'egyptian-revival-usa'],
   modelledOn:
-    'The temple of Hathor at Dendera, begun on 16 July 54 BC under Ptolemy XII, at a little over half its size: the front hall, the roof kiosk, the back wall and the birth houses follow it. The high outer wall with a corridor is taken from Edfu, built from 237 to 57 BC. Dendera has no such wall round the temple itself, and neither it nor this model has a pylon.',
+    'The temple of Hathor at Dendera, begun on 16 July 54 BC under Ptolemy XII, at a little over half its size: the front hall, the roof kiosk, the back wall and the birth houses follow it. The high outer wall with a corridor is taken from Edfu, built from 237 to 57 BC. At Dendera a stone wall round the temple was begun but never finished, and neither it nor this model has a pylon.',
   revisions: [
     {
       year: 35,
@@ -30,7 +30,7 @@ export const greatTempleDef: BuildingDef = {
     { label: 'Lion spouts', note: 'Rain is rare, but a storm could ruin painted relief. Stone lions’ foreparts throw the water clear of the wall.', at: [12.7, 6.4, -18.5] },
     { label: 'Four-sided capitals', note: 'The columns of the front hall (after AD 35) and the kiosk are topped by a block with the goddess Hathor’s face on each side, and a small shrine above. Here they are plain.', at: [2.15, 7.8, 13.2] },
     { label: 'Screen walls', note: 'From AD 35, low walls between the front columns shut off the hall but let in light and air: the plan of the last great temples.', at: [-7.3, 3.0, 12.6] },
-    { label: 'Birth houses', note: 'The small one is two centuries older than the temple. The larger, of Roman date, has columns with bunches of different flowers.', at: [15.4, 5.0, 17.8] },
+    { label: 'Birth houses', note: 'The small one is more than two and a half centuries older than the temple. The larger, of Roman date, has columns with bunches of different flowers.', at: [15.4, 5.0, 17.8] },
   ],
   build(b) {
     const hall = b.since(35), roman = b.since(115), V = new Village(b), a = Math.PI / 2;

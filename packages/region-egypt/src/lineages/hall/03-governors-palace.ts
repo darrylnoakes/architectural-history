@@ -22,13 +22,13 @@ export const governorsPalace: BuildingDef = {
   lookFor: [
     { label: 'Porch with two columns', note: 'Wooden columns on round limestone bases mark the way in. The wood has rotted; the bases stay, and tell excavators where columns stood.', at: [-7, 3.4, 20.7] },
     { label: 'North-facing portico', note: 'The deep shade stands on the south side of the court and opens to the north wind. Here petitioners wait and scribes work.', at: [-9.6, 3.2, 7.0] },
-    { label: 'Yellow ochre walls', note: 'Traces of this colour were found on the rooms at Ayn Asil. They are roofed with palm logs and lit by small openings high up.', at: [-7, 3.9, 1.2] },
+    { label: 'Yellow ochre walls', note: 'Mud plaster could be coloured with ochre; how the rooms at Ayn Asil were painted is not certain, and the colour here is partly a guess. The rooms are roofed with palm logs and lit by small openings high up.', at: [-7, 3.9, 1.2] },
     { label: 'Vaulted stores', note: 'Barrel vaults of mud brick, laid ring against leaning ring without any timber support. Each door was tied shut and sealed with a lump of stamped clay.', at: [-9.0, 3.9, -14.2] },
     { label: 'Governors’ chapels', note: 'Each dead governor has a shrine with his statue, fed by his own endowment. Three were found in a row at Ayn Asil; two are shown here.', at: [9.0, 3.9, 9.6] },
     { label: 'Royal decree on a slab', note: 'A stone slab at Ayn Asil carries an order of King Pepi II about the staff and income of such a chapel. No writing is drawn here.', at: [12.4, 2.0, 12.1] },
   ],
   modelledOn:
-    'The governors’ palace at Ayn Asil, near Balat in the Dakhla oasis, excavated by the French Institute in Cairo and published by Georges Soukiassian and others, at about a third of its size and much simplified. It was built in the reign of Pepi II, looted and burnt some generations later, and partly restored. Nothing like it has been dug on the Qena bend',
+    'The governors’ palace at Ayn Asil, near Balat in the Dakhla oasis, excavated by the French Institute in Cairo and published by Georges Soukiassian and others, much reduced and simplified: its walls enclosed more than two hectares. It was built in the reign of Pepi II, looted and burnt some generations later, and partly restored. Nothing like it has been dug on the Qena bend',
   build(b) {
     const mud = P.mudPlasterNile, ochre = mix(P.reliefYellow, mud, 0.45), white = P.limewashNile;
     yard(b, -X, X, -Z, Z, EARTH);

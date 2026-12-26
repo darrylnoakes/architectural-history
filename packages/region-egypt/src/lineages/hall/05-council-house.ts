@@ -25,12 +25,12 @@ export const councilHouse: BuildingDef = {
   lookFor: [
     { label: 'Corinthian columns', note: 'Four columns with leafy capitals, simplified here to a bell. They carry a Greek front, not an Egyptian one: no lean, no roll, no hollow cornice.', at: [-3.9, 5.9, PZ + 0.5] },
     { label: 'Pediment', note: 'The low triangular gable belongs to Greek and Roman public buildings, and was new on an ordinary street in Upper Egypt.', at: [0, 8.6, PZ + 0.9] },
-    { label: 'Stepped benches', note: 'Councillors sit on three sides of the hall and the presidents (prytaneis) in the apse at the end. Fixed benches like these are known from council houses all round the Greek world.', at: [-5.2, 2.4, -7.6] },
+    { label: 'Stepped benches', note: 'Councillors sit on three sides of the hall and the president (prytanis) in the apse at the end. Fixed benches like these are known from council houses all round the Greek world.', at: [-5.2, 2.4, -7.6] },
     { label: 'Archive rooms', note: 'Tax lists, leases and minutes on papyrus rolls lie on shelves to either side. Copies on rubbish heaps, above all at Oxyrhynchus, are our main source for this whole world.', at: [11.4, 3.6, -7.6] },
     { label: 'Statue bases', note: 'Towns honoured emperors, governors and generous citizens with statues. Bases with their inscriptions often outlast the figures.', at: [6.4, 2.6, 9.0] },
   ],
   modelledOn:
-    'No single building. The council houses of Oxyrhynchus and Hermopolis are known from papyri; the plan follows the small roofed council halls of the Greek-speaking provinces, and the plastered limestone Corinthian order follows Roman-period work at Hermopolis and Antinoopolis',
+    'No single building. The council houses of Oxyrhynchus and Hermopolis are known from papyri; the plan follows the small roofed council halls of the Greek-speaking provinces, and the Corinthian order is of the kind used in Roman times at Hermopolis and Antinoopolis; the plaster over it is an assumption',
   influences: ['greek-town'],
   revisions: [
     { year: 650, note: 'By 650 the councils have long lost their power and the statues are gone. After the Arab conquest of 639 to 642 a pagarch, often a landowner of the old Christian families, collects the taxes here for the governor at Fustat, and sheds for grain and animals fill the court.' },

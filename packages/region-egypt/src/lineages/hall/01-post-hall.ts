@@ -54,7 +54,7 @@ export const postHall: BuildingDef = {
   summary:
     'Before there were kings of all Egypt, a town had a chief, and this is where he, or the town’s god, received people: a long hall of round timber posts under a flat roof of reeds, in a fenced yard with stores and a pen of animals. ' +
     'Nobody can say whether to call it a palace or a temple, and at this date hall, shrine and treasury were probably one thing. ' +
-    'Only post holes and trenches survive of such places. They show how large they were: far larger than any house, and built of tree trunks in a country with few tall trees.',
+    'Only post holes, trenches and a few stumps survive of such places. They show how large they were: far larger than any house, and built of tree trunks in a country with few tall trees.',
   materials: ['acacia and other timber posts', 'reed mats', 'reeds and mud on the roof', 'red ochre'],
   lookFor: [
     { label: 'Rows of posts', note: 'Four rows of trunks hold the roof, because no beam then in use here could cross eight metres. Halls full of columns stayed the mark of Egyptian power for three thousand years.', at: [-6.4, 3.0, -8.4] },

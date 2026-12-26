@@ -31,7 +31,7 @@ export const mudiriya: BuildingDef = {
     { label: 'Raised centre', note: 'The middle three bays step forward and rise above the roof, with the director’s room over the arched entrance.', at: [0, CTOP - 1.0, CZ + 0.15] },
     { label: 'Law court wing', note: 'A lower wing with its own door. National courts on a French model were set up in Upper Egypt in 1889; before that the director and the religious judge heard most cases.', at: [-HL + 4, 3.4, Z0 - 6.4] },
     { label: 'Lock-up', note: 'A low block with small barred openings, for prisoners and for villagers held until their taxes or conscripts were delivered.', at: [15.6, 2.7, Z0 - 6.0] },
-    { label: 'Petition writers', note: 'They sit on mats or at small tables under umbrellas. Most of the people they write for could not read: in 1907 the census found about nine Egyptians in ten illiterate.', at: [9.4, 1.9, 12.6] },
+    { label: 'Petition writers', note: 'They sit on mats or at small tables under umbrellas. Most of the people they write for could not read: the census of 1907 counted well over nine Egyptians in ten as illiterate.', at: [9.4, 1.9, 12.6] },
   ],
   modelledOn:
     'No single building: the common type of provincial government offices in Egypt in the 1800s, known from photographs. The first directorates often used old houses, so a purpose-built one of 1835 is an early example',

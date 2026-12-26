@@ -53,7 +53,7 @@ export const stepPyramid: BuildingDef = {
   lookFor: [
     { label: 'Steps', note: 'The pile was raised as a core with coats of masonry leaning against it, each lower than the last. Three steps are likely; the top of every one of the seven is lost.', at: [PX + 5.0, 4.3, PZ + 8.2] },
     { label: 'Rough blocks', note: 'Stone from the nearest hill, hardly squared, laid in clay. No fine white casing has been found.', at: [PX - 1.5, 2.2, PZ + 9.1] },
-    { label: 'No door', note: 'All four sides are closed, and nothing has been found inside or beneath that belongs to a burial.', at: [PX + 2.6, 1.2, PZ + 9.4] },
+    { label: 'No door', note: 'All four sides are closed, and no burial chamber has been found inside or beneath. Petrie found a small grave under one corner, which probably has nothing to do with the pyramid.', at: [PX + 2.6, 1.2, PZ + 9.4] },
     { label: 'Square to the river', note: 'The sides are set by the course of the Nile and not by the stars, unlike the great pyramids of the north a generation later.', at: [PX - 9.0, 0.5, PZ + 9.2] },
   ],
   modelledOn:

@@ -20,7 +20,7 @@ export const buriedTemple: BuildingDef = {
   revisions: [
     {
       year: 1821,
-      note: 'In 1821 Claude Lelorrain, sent from Paris by the collector Sebastien Louis Saulnier and with the leave of Muhammad Ali, cut the round zodiac out of the ceiling of a roof chapel at Dendera with saws and gunpowder. Louis XVIII bought it in 1822. It is now in the Louvre, and a square hole shows where it was.',
+      note: 'In 1821 Claude Lelorrain, sent from Paris by the collector Sebastien Louis Saulnier and with the leave of Muhammad Ali, cut the round zodiac out of the ceiling of a roof chapel at Dendera with saws and gunpowder. Louis XVIII bought it in 1822. It is now in the Louvre. A square hole was left in the ceiling, where a copy has since been put.',
     },
   ],
   lookFor: [

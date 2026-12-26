@@ -12,7 +12,7 @@ export const closedTemple: BuildingDef = {
     'The building was too solid to pull down, and nobody needed to. The town takes its yard: a small church goes up in the forecourt, built of temple stone, and mud-brick houses lean on the old walls.',
   materials: ['sandstone, now unrepaired', 'reused limestone and sandstone blocks', 'timber and mud roofs', 'mud brick'],
   modelledOn:
-    'Dendera, where the ruins of a basilica of the fifth century stand between the two birth houses, built of blocks from the sanctuary. It is larger than this one and lies on the other side of the way; here it has been moved to find room.',
+    'Dendera, where the ruins of a basilica of the fifth century stand between the two birth houses, built of blocks from older buildings of the sanctuary, the birth houses among them. It is larger than this one, is entered by side doors, and lies on the other side of the way; here it has been moved to find room.',
   revisions: [
     {
       year: 750,
