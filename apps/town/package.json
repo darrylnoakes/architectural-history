@@ -16,6 +16,7 @@
     "@ah/england": "workspace:*",
     "@ah/france": "workspace:*",
     "@ah/india": "workspace:*",
+    "@ah/egypt": "workspace:*",
     "@ah/italy": "workspace:*",
     "@ah/japan": "workspace:*",
     "@ah/kit": "workspace:*",

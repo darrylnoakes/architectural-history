@@ -795,6 +795,288 @@ no `shekhari`, `segs` on a dome, `spacing` on merlons and brackets, `low` pillar
 - No figures of deities and no writing, on temples, mosques or shop signs: a niche, a colour or a plain
   panel stands for them.
 
+## Egyptian and Cairene building
+
+The kit's fifth set of additions, for a town in Upper Egypt from about 3500 BC to today. The methods are
+in `packages/kit/src/egyptian.ts`, the props in `egyptian-props.ts`. The Cairene minarets, domes, portals
+and merlons are options of the Indian methods. Read the exemplar
+`packages/region-egypt/src/extras/birth-house.ts` first, then look at the pieces in `kit-demo.ts` beside it
+(`column-forms-demo`, `pylon-demo`, `tomb-forms-demo`, `mud-brick-demo`, `cairene-demo`, `river-demo`, `street-demo`).
+
+Settle first who the building is for. For three thousand years stone was for the gods and the dead, and the living,
+kings included, had river mud. A private house in stone is a fault. So is an arch in stone,
+a fired brick or lime mortar before the Romans.
+
+### Battered walls and the hollow cornice
+
+`b.batterWall(w, h, d, colour, o)` is the body of a tower, shrine, mastaba or gate. w and d are measured at the
+**foot**, and h **leaves out** the cornice, which stands on top. `batter` is the lean, in metres per
+metre: one figure, or `{ front, back, side }` (a temple wall leans outside and is upright inside).
+Use 0.08 to 0.12 for stone temples, 0.03 to 0.05 for mud houses, 0.15 to 0.2 for mastabas.
+
+- `torus: true` runs the roll down the corners and along the top. `cavetto: true` or a height adds the hollow
+  cornice, with `leaves` as a list of colours to paint it and `cavettoOnly` for some sides only.
+- `door: { w, h, x, color, reveal, frame, cavetto, disc, through }` cuts a real opening, with raised jambs
+  and its own small cornice. `through` makes it a gate.
+- `panels: [{ side, at: [x, y], w, h, color, grid }]` is relief as flat colour. `bands` run round the block.
+  `courses` draws the masonry joints. `top` rounds the upper edge, for a brick mastaba.
+
+`batterTop(w, h, d, o)` returns `{ w, d, y }`: the size of the top and its height with the cornice. Use it to
+set anything on the wall.
+
+`b.cavetto(len, h, colour, o)` is the cornice alone, roll and all. Straight, `at` is the foot of the cornice on the
+wall face. With `d` it goes round a box len × d, and `at` is the centre of the wall top. `disc: { w }` is the
+winged disc, as a lozenge and a spot. `lid: false` leaves the middle open and gives an inner face, for a
+cornice that stands round a flat roof like a parapet.
+
+```ts
+const wall = { batter: 0.09, torus: true, cavetto: 0.8, leaves: [P.egyptianBlue, P.silsilaSandstone, P.reliefRed, P.silsilaSandstone] };
+b.batterWall(6.2, 7, 10.4, P.silsilaSandstone, { ...wall, door: { w: 1.3, h: 2.9, color: P.cedarMast, disc: true } });
+const top = batterTop(6.2, 7, 10.4, wall);
+b.cavetto(10.6, 0.95, P.silsilaSandstone, { at: [0, 7.3, 0], d: 16, lid: false });
+```
+
+### Pylons, obelisks and statues
+
+`b.pylon(w, h, d, colour, o)`: two leaning towers and a lower gate between them. Here h is the height **in all**.
+`masts` (0, 2, 4 or 8) stands flagstaffs in grooves, higher than the towers (`mastH`), with `pennants`. `relief` is a list of
+colours for flat panels between them. `gate: { w, h, color, leaf, disc }`. `torus: false` and no masts make the little
+pylon of a tomb chapel; `parapet` a fortified gate. `collide: true` makes the towers solid and leaves the gate free.
+
+`b.obelisk(h, colour, { tip, marks, plinthColor })` is h high with its plinth. `marks` is a column of plain strokes, never
+writing. The props `sphinx(b, len, at, rotY, { head: 'cloth' | 'ram', band })` and
+`colossus(b, h, at, rotY, { pose: 'seated' | 'standing' })` are blocks without faces, and should stay so.
+
+```ts
+b.pylon(20, 10, 4, P.silsilaSandstone, { masts: 4, leaves, relief: [P.reliefYellow, P.reliefRed], gate: { disc: true } });
+b.sym((s) => sphinx(b, 3.4, [s * 2.6, 0, 7], 0));
+```
+
+### Columns and screen walls
+
+`b.egyptColumn(r, h, colour, o)`: h runs from the floor to the underside of the beam, with base and abacus. `xs` and `zs`
+repeat it as in `b.pillars`, `only: 'perimeter'` keeps the edge. `form`:
+
+| form | what it is | when |
+|---|---|---|
+| `'square'` | a plain pier | Old Kingdom on; courts of Ramesside temples |
+| `'polygonal'` | `sides` 8 or 16 | rock tombs of the Middle Kingdom; early New Kingdom |
+| `'lotus'` | a closed bud on a bundled shaft | Old and Middle Kingdom, tombs |
+| `'palm'` | nine or so fronds curling out | Old Kingdom on, and again under the Ptolemies |
+| `'papyrus-bud'` (default) | a closed bud, broad below the neck | the usual temple column, New Kingdom above all |
+| `'papyrus-open'` | a wide bell | the middle aisle of a columned hall |
+| `'tent-pole'` | a bell upside down | rare: one hall of Thutmose III at Karnak |
+| `'hathor'` | a square block over a flared band | Middle Kingdom to Roman; her face is left out |
+| `'composite'` | mixed plants in tiers, five of them | Late Period, and the rule under Ptolemies and Romans |
+
+`capColor`, `capColor2`, `bands` (the ties under the capital), `shaftBand` and `abacusColor` are the paint. `variety` picks one of
+the five composite capitals. In a grid it counts on, so to have pairs across the axis place the columns yourself with `b.sym`.
+`low: true` serves the back rows of a hall.
+
+`b.screenWall(len, h, colour, o)`: the half-height wall between the columns of a Ptolemaic or Roman front. Give the
+column centres as `xs`, and `gap` a little under the shaft's radius. `door: true` puts a doorway with a broken lintel in the
+middle bay, `doorH` high. The blocks along the top stand for the row of cobras.
+
+```ts
+b.egyptColumn(0.46, 5.4, stone, { xs: [-1.6, 1.6], form: 'composite', variety: 2, capColor: P.reliefGreen });
+b.screenWall(0, 2.5, stone, { xs: [-4.8, -1.6, 1.6, 4.8], gap: 0.39, door: true, panel: [P.egyptianBlue, stone] });
+```
+
+### Tombs and pyramids
+
+`b.egyptPyramid(w, h, colour, o)`: `form: 'stepped'` with `steps`, or `'smooth'` with a `capstone` colour and a `niche`. `ruin` from 0 to 1 robs it.
+(`b.pyramid` is the plain pyramid roof of the older kit, and has no such options.) A royal pyramid is about 0.64 as high
+as it is wide; the brick ones over New Kingdom chapels are as high as wide or more.
+
+`b.nicheWall(len, h, colour, o)`: the brick wall of tall recesses, straight or round a block with `d`. `pitch` is the
+distance between niches, `niche: 'simple'` halves the cost, `paint` colours the recesses. For the first dynasties, and for
+the later false doors that copy it.
+
+```ts
+b.nicheWall(17, 3.8, P.mudPlasterNile, { d: 8.5, paint: [P.reliefRed, P.reliefYellow] });
+b.egyptPyramid(10, 6.6, P.thebanLimestone, { form: 'stepped', steps: 3 });
+```
+
+A rock tomb has no method. Make the cliff from three `batterWall` blocks, two at the sides and one over the opening,
+all with the same front lean, and put two `'polygonal'` columns and a dark door inside.
+
+### Mud brick
+
+- `b.wavyWall(len, h, thick, colour, o)`: a temple's enclosure wall, in sections whose courses sag and swell in turn.
+  `gate: { at, w, h, stone }` stands a stone gate in it; without `stone` it leaves a gap. `ruin`, `low`, `collide`.
+- `b.brickVault(w, len, h, colour, o)`: a barrel along Z (`axis: 'x'` turns it), w over all and h over its `walls`.
+  `profile` `'parabolic'` (the leaning-ring vault built without centring, default), `'round'` or `'pointed'`. `n` sets several side by
+  side, `front` and `back` are `'open'`, `'wall'`, `'door'` or `'window'`, `rings` shows some of the rings.
+- `b.mudDome(w, h, colour, o)`: a cube with its dome. `zone` is how the square turns round: `'octagon'`, `'horns'` (the Fatimid tombs of
+  Aswan), `'stepped'` or `'none'`. `opening` `{ sides, shape, w, h, through }`. `mudDomeHeight(w, h, o)` gives the full height.
+- `b.mudRoof(w, d, colour, o)`: the flat roof of palm logs and mud with its parapet; `at` is the wall top.
+- `b.malqaf(w, h, colour, { facing, kind })`: a wind catcher, `'scoop'` or the low `'vent'` of a New Kingdom house. Its mouth goes to the
+  **north** of the plot, where the wind comes from.
+- `b.silo(r, h, colour, { form: 'beehive' | 'bin' })`, `b.pigeonTower(r, h, colour, { form, cluster, top, bands })`.
+
+```ts
+b.brickVault(3.4, 10, 3.4, P.mudBrickEgypt, { n: 4, walls: 1.1, rings: 6, front: { kind: 'door', w: 0.9, h: 1.9 } });
+b.batterWall(7, 9.5, 7, P.mudPlasterNile, { batter: 0.035, door: { w: 1, h: 2.1, frame: P.thebanLimestone } });
+b.mudRoof(6.3, 6.3, P.mudPlasterNile, { at: [0, 9.5, 0], parapet: 0.6 });
+```
+
+### Cairene masonry, domes and minarets
+
+- `b.ablaq(w, h, colourA, colourB, o)`: striped courses, `course` high (0.42 by default; under 0.3 it shimmers from the air). `d` stripes a whole box.
+  `open: { w, h, shape }` leaves an opening with striped stones round it.
+- `b.archway` and `b.arcade` take the shapes `'keel'` (Fatimid), `'stilted'` and `'trefoil'`, and `surround2` as the second colour of
+  striped voussoirs.
+- `b.pishtaq` with `recessForm: 'stalactite'` or `'trefoil'` is a Mamluk portal, square and shallow, with `tiers`, `hood`,
+  `benches`, and the `stripes` colour every other `course`.
+- `b.kangura` has the forms `'trefoil'` (Mamluk lily cresting) and `'rounded-egyptian'`.
+- `b.indoDome` with `carve: 'chevron'` or `'spiral'` is a carved stone dome (`carve2` for a second colour); `profile: 'pointed'`, `rise` about 1.4 on a drum. For the corner
+  pieces stack two or three eight-sided `b.cyl` of falling radius under the drum.
+- `b.minaret(r, h, colour, { form })`: `'fatimid'` (square base, tapering round shaft, domed lantern: the minaret of
+  Upper Egypt), `'mamluk'` (square, eight-sided and round stages, stone balconies, an open pavilion and a bulb) and
+  `'ottoman'` (the pencil, which is rare in the Said). Here r is **half the width of the square base**. `baseColor`, `baseH`
+  and `stripes` are for these three.
+- `b.mashrabiya(w, h, d, colour, o)`: a bay of turned wood standing d out from the wall, on brackets; `at` is the middle of
+  its floor on the wall. `d` 0 is a flat screen. `pattern` `'bobbin'` or `'diagonal'`, `jar: true` for the cooling niche.
+
+```ts
+b.minaret(2.1, 27, P.cairoLimestone, { form: 'mamluk', stripes: P.ablaqRed, bands: P.ablaqCream });
+b.pishtaq(5.4, 10.4, 2.4, P.cairoLimestone, { recessForm: 'stalactite', open: 2.9, openH: 8, recess: 1.3, stripes: P.ablaqRed, benches: P.marble });
+b.kangura(5.4, 0.95, P.cairoLimestone, { at: [0, 10.4, 0], d: 2.4, form: 'trefoil' });
+b.mashrabiya(2.6, 2.7, 1, P.mashrabiyaWood, { at: [-2, 4.2, 3.2], jar: true });
+```
+
+**A sabil-kuttab** (public fountain with a schoolroom above) has no method, since it is a corner made of pieces the kit has:
+
+1. an `ablaq` cube, 4 to 6 m wide, on the corner of a larger building or alone;
+2. on each street side an `archway` applied to the face, with a dark `back`, a bronze `b.lattice` in front of it and a marble step;
+3. over a string course a loggia of thin columns: `b.arcade` with `piers: 'round'` on the same two sides, plain walls on
+   the others, and a low screen between the columns;
+4. a wide wooden `b.chhajja` under a flat roof.
+
+`cairene-demo` has one built this way.
+
+### Pieces from other traditions
+
+| piece | use here | settings |
+|---|---|---|
+| `b.indoDome` | domes of mosques and shrines | `'hemisphere'` or `'pointed'`; plaster or `carve`; never `'bulb'` with a swell |
+| `b.archway`, `b.arcade` | every arch from the Romans on | `'round'` Roman and Coptic, `'keel'` Fatimid, `'pointed'` Mamluk, `'segmental'` 1800s |
+| `b.jali` | stucco window grilles | `'star'`, `'hex'`; `P.stuccoIvory` |
+| `b.lattice` | iron and bronze grilles, balcony rails | `'grid'`, `'bars'`, `backing: null` |
+| `b.chhajja` | timber eaves of a fountain or house | no `concrete`; `P.mashrabiyaWood` |
+| `b.stoneBase` | quays and Roman fort walls | low `batter`, squared stone |
+| `b.ghatSteps`, `b.tank` | river stairs, a temple's sacred lake | plain walls; steps on one side or at the corners |
+| `b.thatchRoof` | reed huts of the first villages | reed colours, low |
+| `b.terrace` | temple and house platforms | plain, not the moulded Sumeru base |
+| the European classical orders | Roman, Greek-built and khedivial fronts | plastered, flat roofs |
+
+### Settings by period and type
+
+| | methods | settings |
+|---|---|---|
+| Naqada village | low boxes and cylinders, `thatchRoof` | `P.wattle`, `P.reedMat`, `P.nileMud`; low, rounded, no fired anything |
+| Early Dynastic tomb or palace | `nicheWall` | compound niches, `paint` in red and yellow, matting colours |
+| Old Kingdom mastaba | `batterWall` with `top` | batter 0.15 to 0.2, fine limestone or plastered brick, two false doors on the east |
+| provincial step pyramid | `egyptPyramid` `'stepped'` | three steps, about 18 m wide in life, rough local stone |
+| Middle Kingdom portico | `egyptColumn` `'polygonal'`, `batterWall` | rock or limestone, 8 or 16 sides, little colour |
+| New Kingdom temple | `pylon`, `egyptColumn` `'papyrus-bud'`, `obelisk` | batter 0.1, `masts` 2 to 8, court, columned hall, all flat-roofed and painted |
+| New Kingdom house | `batterWall`, `mudRoof`, `malqaf` `'vent'` | limewashed mud brick, raised middle room, stone only for the door frame |
+| New Kingdom tomb chapel | small `pylon`, `egyptPyramid` `'smooth'` | limewash, `torus: false`, steep pyramid with a `niche` |
+| Late Period | `wavyWall`, tower houses in `batterWall` | wall 7 to 12 m thick in life; houses of three storeys on small plots |
+| Ptolemaic and Roman temple | `screenWall`, `egyptColumn` `'composite'`, `batterWall` | tall abacus, five capitals, colour in flat bands |
+| Roman fort, bath | `stoneBase`, `brickVault` `'round'`, `mudDome` | `P.romanBrickEgypt`, now with lime mortar and real arches |
+| basilica, domed church | `arcade` `'round'`, `mudDome` | reused columns, high small windows, blank outside; `zone: 'octagon'` |
+| first mosque | `arcade`, `mudRoof` | mud brick, palm-trunk or reused columns round a court, no tower or a stump of one |
+| Fatimid | `minaret` `'fatimid'`, `mudDome` `'horns'`, `archway` `'keel'` | mud and fired brick, plaster, stars and keels |
+| Mamluk | `pishtaq` `'stalactite'`, `ablaq`, `minaret` `'mamluk'`, `indoDome` `carve` | stone; stripes on front, portal and base only |
+| Ottoman | `mashrabiya`, `minaret` `'ottoman'` or a local one | stone below, plaster above, bays on corbels |
+| 1800s plastered range | European windows, shutters, a timber balcony | `P.khedivalOchre`, `P.stuccoIvory`, `P.shutterGreenNile` |
+| early 1900s | verandas; `arcade` `'keel'` or `'stilted'` on a European plan | plastered, `ablaq` painted on, regular floors |
+| today | boxes for a concrete frame | `P.concreteRaw`, `P.redBrickInfill`, only the front rendered, bars left standing on the roof |
+
+These are model settings that give the right look, not measurements; check the real building when there is one.
+
+### Props
+
+- **Boats.** `nileBoat(b, kind, at, rotY, o)`: `at` is on the water surface, bow to local +Z. `'papyrus'` (5 m, any century to the
+  Romans), `'wooden'` (13 m, Pharaonic, square sail), `'lateen'` (a 9 m felucca, from the early Middle Ages; the cargo gyassa is
+  `{ len: 18, masts: 2 }`), `'dahabiya'` (26 m, 1800s), `'steamer'` (42 m, from about 1870), `'cruise'` (70 m, from the 1970s). `sail: false`
+  furls or strikes the sail, `load` is a cargo colour.
+- **Water.** `shaduf(b, at, rotY)` from the New Kingdom. `saqiya(b, at, rotY, { iron, ox })` from the Ptolemies; `iron: true` for about 1900 on.
+  `waterJars(b, at, rotY, { kind: 'zir' | 'ballas', n, roof })`: the stand of big jars by the road, or a stack of carrying jars.
+- **Animals.** `donkey(b, at, rotY, { panniers })` always; `camel(b, at, rotY, { kneeling, load })` hardly before the
+  Ptolemies; `buffalo(b, at, rotY, { lying })` from the Middle Ages.
+- **Trees.** `doumPalm(b, h, at)`, `sycamoreFig(b, h, at)`, `acacia(b, h, at)`, `tamarisk(b, h, at)`, each with `seed`.
+- **Monuments.** `flagMast(b, h, at, { pennants })`, `sphinx`, `colossus`, `tipTruck(b, at, rotY, { n, track })` (a light railway for spoil or cane, from the 1880s).
+- **Today.** `tukTuk(b, at, rotY)` (from about 2005), `satelliteDish(b, at, rotY, { r })` (from the 1990s).
+- **From other regions:** `datePalm` in every century, `cow`, `handPump` and `roofTank` (late 1900s), `utilityPole` `'concrete'`, `car`.
+  Not `banyan`, `neem`, `bullockCart` or `autoRickshaw`.
+
+### Palette
+
+Earth: `P.nileMud`, `floodSilt`, `mudBrickEgypt`, `mudBrickPale`, `mudPlasterNile`, `limewashNile`. Stone: `thebanLimestone`,
+`cliffLimestone`, `silsilaSandstone`, `silsilaSandstoneDark`, `aswanGranite`, `greyGranite`, `basaltBlack`, `egyptianAlabaster`, `gypsumWhite`,
+`cairoLimestone`. Paint: `egyptianBlue`, `faienceBlue` (`faience` is an older name for another colour), `reliefRed`,
+`reliefYellow`, `reliefGreen`, `giltElectrum`. Timber and fibre: `cedarMast`, `palmLog`, `reedMat`, `papyrusGreen`, `linenSail`,
+`mashrabiyaWood`. Later building: `romanBrickEgypt`, `ablaqRed`, `ablaqCream`, `stuccoIvory`, `doorTurquoise`, `hajjBlue`, `khedivalOchre`,
+`shutterGreenNile`, `redBrickInfill`, `concreteRaw`. Land and water: `desertSand`, `desertGravel`, `berseemGreen`, `caneGreen`, `wheatStubble`,
+`cottonField`, `nileWater`, `nileFlood`.
+
+Under this strong sun reds come out hotter than their figures. Keep brick dull, and paint only bands and panels.
+
+### Triangle costs
+
+| piece | triangles |
+|---|---|
+| `batterWall` plain / roll, cornice and door / fully painted | 10 / 260 / 1,530 |
+| `cavetto` 10 m with leaves | 230 |
+| `pylon` small plain / 2 masts / 30 × 14 m, 4 masts, painted | 510 / 720 / 2,500 |
+| `egyptColumn` plant forms / polygonal / tent-pole / square / `low` | 220 to 370 / 130 / 110 / 12 / 50 to 80 |
+| `screenWall` 12 m, five bays, painted / plainer bay | 1,550 / 150 |
+| `obelisk` plain / with marks; `sphinx`; `colossus` | 30 / 190; 180 to 230; 240 to 260 |
+| `egyptPyramid` stepped / smooth / ruined | 42 / 28 / 340 to 420 |
+| `nicheWall` 14 × 7 m block / 8 m simple | 430 / 44 |
+| `wavyWall` 46 m with gate / 27 m `low` | 1,280 / 230 |
+| `brickVault` one / four with rings | 60 to 270 / 1,630 |
+| `mudDome`; `mudRoof`; `malqaf` | 410 to 620; 160; 30 to 70 |
+| `pigeonTower` one / cluster of 3 / `low`; `silo` | 470 / 1,100 / 60; 140 to 210 |
+| `minaret` fatimid / mamluk / ottoman | 1,660 / 2,490 / 590 to 880 |
+| `pishtaq` stalactite and striped / trefoil | 760 / 420 |
+| `ablaq` box with arch; `kangura` trefoil round 5.6 × 2.2 m | 135; 1,120 |
+| `mashrabiya` with jar / diagonal / flat screen | 660 / 380 / 220 |
+| `indoDome` with `carve` | 1,860 |
+| boats: papyrus, wooden, felucca, gyassa | 310, 220, 170, 230 |
+| boats: dahabiya, steamer, cruise | 470, 1,050, 720 |
+| `donkey`, `camel`, `buffalo` | 160 to 200, 230 to 290, 200 |
+| `doumPalm`, `sycamoreFig`, `acacia`, `tamarisk` | 300, 550, 490, 130 |
+| `shaduf`, `saqiya`, jar stand, stack of jars | 120, 980, 370, 400 |
+| `tukTuk`, `satelliteDish`, `tipTruck` two on a track | 390, 50, 660 |
+| the birth house | 12,200 |
+
+Painted leaves and the blocks of screen walls are most of what a Ptolemaic front costs. Save in this order: no `leaves` on the sides nobody sees
+(`cavettoOnly`, or a plain cornice there), wider `leafW`, `frieze: false` on the back, `low` columns in the inner rows.
+
+### Pitfalls
+
+- `h` leaves out the cornice in `batterWall`, and includes it in `pylon`, `cavetto` and `screenWall`. Use `batterTop`.
+- A leaning wall has moved in by batter × height. A window or beam set at the foot's depth floats in front of it higher up: put it at
+  `d / 2 - batter * y`.
+- A cornice looks like a slab if it is too low or the wall too plain: at least 0.09 of the wall's height, and always with its roll.
+- Leaves under about 0.15 m wide shimmer from the air. So do stripes under 0.3 m. The defaults keep clear of both.
+- Bays in stone are 2.5 to 3.5 m from centre to centre. Wider ones look like concrete.
+- Columns are fat: r about a tenth of the height, or a little less, and close together. Thin ones look Greek.
+- `mudRoof` and `brickVault` draw no walls beneath them beyond `walls`. `silo` and `pigeonTower` are solid and need no floor.
+- `mashrabiya` and dark openings use `P.windowDark` and some light up at night. Give tomb and temple doors a dark tint
+  of the wall or a door colour, which stays dark. So does `glow: false`.
+- An `archway` applied to a solid wall must stand clear of it: its `back` lies t / 2 behind `at`, so put `at` a little more than
+  t / 2 in front of the wall face, or the wall (and its stripes) shows in the opening.
+- Do not stripe a whole mosque. Stripes on the front, the portal and the lowest stage of the minaret are enough.
+- A `'mamluk'` minaret under about 20 m loses its proportions; use `'fatimid'`, which is right for the south in any case.
+- `ruin` changes with the seed. Look at two or three seeds before you settle its amount.
+- Boats have no hull below the water. Do not stand one on a slip or a beach.
+- No figures, faces or writing, on walls, statues or shop signs. That holds for Hathor, for sphinxes and for Quranic bands: a plain band of
+  colour stands for them.
+
 ## Accuracy
 
 This is a learning tool. Dates, terms and claims on the card must be right for **the region**:

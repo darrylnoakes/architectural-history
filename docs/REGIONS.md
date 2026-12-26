@@ -56,8 +56,8 @@ The England process, which worked and should be repeated:
 ## Kit work other traditions will need
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
-roofs and details", "Japanese roofs and details" and "Indian domes, towers and details" in
-`docs/BUILDING_GUIDE.md`):
+roofs and details", "Japanese roofs and details", "Indian domes, towers and details" and "Egyptian
+and Cairene building" in `docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
@@ -70,15 +70,18 @@ roofs and details", "Japanese roofs and details" and "Indian domes, towers and d
 - **Pointed and bulbous domes, minarets.** Done for India: `b.indoDome` (hemispherical, shallow,
   pointed and bulbous, ribbed, on round or octagonal drums with a tile band), `b.minaret` (four
   forms), `b.archway`, `b.arcade` and `b.pishtaq` (corbelled, pointed, four-centred, ogee, cusped and
-  round arches). They should also serve Egypt and Israel, which may still need a Mamluk minaret of
-  square, octagonal and round stages, carved stone domes, and striped (ablaq) masonry.
+  round arches). Done for Egypt with options on the same methods: the Fatimid, Mamluk and Ottoman
+  minarets, domes carved in zigzags or spirals, keel, stilted and three-lobed arches with striped
+  voussoirs, and the stalactite portal; and with `b.ablaq` for striped masonry. All of it should
+  serve Israel, where the Mamluks and Ottomans built too.
 - **Screens and lattices.** Partly done: `b.lattice` (grid, diamond, upright bars, cracked ice;
   paper, shell, dark or open backing) covers Chinese lattice and shoji. `b.jali` adds stars,
-  honeycomb, a diagonal grid and open brickwork, and will do for pierced screens in Egypt and Israel.
-  The turned balusters of mashrabiya are still missing. Presets for shoji, shop-front bars and plastered
+  honeycomb, a diagonal grid and open brickwork, and does for pierced screens in Egypt and Israel.
+  `b.mashrabiya` adds the projecting bay and the flat screen of turned wood. Presets for shoji, shop-front bars and plastered
   slot windows were added for Japan.
 - **Terraced platforms and stepped pyramids.** Platforms done: `b.terrace` (plain or moulded
-  Sumeru base, flights of steps, balustrade). Stepped pyramids are still boxes.
+  Sumeru base, flights of steps, balustrade). Pyramids done for Egypt: `b.egyptPyramid` (stepped or
+  smooth, whole or ruined). A ziggurat or a Mesoamerican temple would still need its stairs.
 - **Steps to water.** Done for India: `b.ghatSteps` (a river bank or a stepwell) and `b.tank` (a pool
   stepped on one to four sides). Both should serve the pools and cisterns of Egypt and Israel.
 - Also added for China: `b.moonGate`, `b.stepGable` (fire gables), `b.coping`, `b.pillars` and
@@ -92,6 +95,12 @@ roofs and details", "Japanese roofs and details" and "Indian domes, towers and d
   (merlons, straight, round a roof or round a bastion), the props `banyan`, `neem`, `datePalm`, `cow`,
   `bullockCart`, `tonga`, `cycleRickshaw`, `autoRickshaw`, `roofTank`, `handPump`, `charpoy`, `templeFlag`,
   `ashokanPillar` and `kosMinar`, and an Indian palette. The palm, merlons and fort walls travel west.
+- Also added for Egypt: `b.batterWall` and `b.cavetto` (leaning walls with the roll and hollow
+  cornice), `b.pylon`, `b.egyptColumn` (nine forms), `b.screenWall`, `b.obelisk`, `b.nicheWall`, `b.wavyWall`,
+  `b.brickVault`, `b.mudDome`, `b.mudRoof`, `b.malqaf`, `b.pigeonTower`, `b.silo`, the props `flagMast`, `nileBoat`
+  (six kinds), `shaduf`, `saqiya`, `waterJars`, `donkey`, `camel`, `buffalo`, `doumPalm`, `sycamoreFig`, `acacia`,
+  `tamarisk`, `sphinx`, `colossus`, `satelliteDish`, `tukTuk` and `tipTruck`, and an Egyptian palette. The vaults, mud
+  domes, flat log roofs, silos, water jars, donkeys, camels, acacia and tamarisk should serve Israel as they are.
 
 These are platform fixes, to be made as the first region that needs them is written.
 
