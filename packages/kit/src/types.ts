@@ -145,8 +145,14 @@ export interface Era {
     ground: number;
     /** Colour of farmland around the settlement. */
     fields: number;
-    /** Rough radius of the built-up area in metres. */
+    /** Rough radius of the built-up area in metres, measured from the site's centre. */
     extent: number;
+    /**
+     * Where the built-up ground lies, for a town that is not one round patch about the site's centre:
+     * each entry is [x, z, radius] in world metres, and the ground is the settlement's inside any of
+     * them. `extent` still says how far out the farmland reaches.
+     */
+    built?: [number, number, number][];
     /** Size of one field in the farmland, [width, length] in metres. Long thin cells read as strips. */
     fieldSize?: [number, number];
     /**

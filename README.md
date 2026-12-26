@@ -58,6 +58,20 @@ Six regions are built:
   brick mill arrive in a carpenter's idea of the West. The keep, the tomb, the lord's garden and a
   street of old houses are still there among the danchi, the Shinkansen viaduct, the shuttered
   arcade and the shopping centre on the bypass.
+- **India**: a pilgrim town of Braj on the Yamuna, between Delhi and Agra, 600 BC to today.
+  124 buildings. It is three towns side by side. The first stands on a mound inside a mud
+  rampart: brick houses round courts, a stupa and monastery, a sculptors' yard working the
+  mottled red sandstone, and temples whose towers grow from a flat-roofed cell. After the raid
+  of 1018 and the conquest of the 1190s a second town grows downstream round a bazaar street,
+  with mosques, a caravanserai on the imperial road, a stepwell, a river fort, and from the
+  sixteenth century hermitages, a great red temple and bathing steps. Here the post and beam of
+  the older builders and the arch and dome of the newer are worked in the same red stone. The
+  town is plundered in 1757 and built up again by bankers in carved buff stone. From 1803 a
+  third town of bungalows in wide compounds, a cantonment, courts and a railway junction is
+  laid out to the east, and after 1947 a refugee colony, housing board flats, a refinery,
+  unplanned colonies, towers and an expressway fill the plain. The mound is grazed, dug for its
+  bricks, trenched by archaeologists and at last fenced as a monument with a cricket pitch
+  beside it; the ghats and the carved lanes are still in use, and the river runs low.
 
 What you can do in any of them:
 
@@ -109,6 +123,7 @@ packages/
   region-usa/        And for the United States: 101 buildings in thirteen lineages.
   region-china/      And for China: 119 buildings in fifteen lineages.
   region-japan/      And for Japan: 120 buildings in seventeen lineages.
+  region-india/      And for India: 124 buildings in eighteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.
@@ -117,6 +132,7 @@ docs/
   LINEAGES-usa.md    The brief for the United States.
   LINEAGES-china.md  The brief for China.
   LINEAGES-japan.md  The brief for Japan.
+  LINEAGES-india.md  The brief for India.
   REGIONS.md         How regions fit the platform, and the plan for further ones.
 tools/
   shot.mjs           Screenshots of buildings from the gallery page, for authoring.
@@ -124,7 +140,7 @@ tools/
 
 A **region** is data: a list of eras, a list of lineages (a plot of land and the sequence of buildings
 on it), the site the town stands on, and a town plan saying where each lineage stands, which plots stop
-rebuilding and survive, and which appear late. A new region (India, Egypt) is a new
+rebuilding and survive, and which appear late. A new region (Egypt, Israel) is a new
 `packages/region-*`, registered in `apps/town/src/regions.ts`; a new presentation (for example a long road where distance is time) is a new
 `apps/*` that reads the same regions.
 
@@ -155,7 +171,7 @@ next step up, waiting longer after each try that fails (`apps/town/src/world/pac
 on a device set to reduce motion. Choosing one of the three by name holds to it.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france`, `?r=usa`, `?r=china` or `?r=japan` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
+`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan` or `?r=india` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
 
 ## Ideas for later
 
@@ -167,7 +183,7 @@ Recorded here so they are not lost; none of this is built.
   and vegetation. The kit already tags every surface with a named material, which is the hook for it.
 - **The long road.** A second app where distance is time: one road, each era a district along it,
   with driving as well as walking and flying.
-- **More regions.** India, Egypt, Israel and others, each as its own town. The
+- **More regions.** Egypt, Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.
