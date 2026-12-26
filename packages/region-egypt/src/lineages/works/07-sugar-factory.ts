@@ -69,15 +69,15 @@ export const sugarFactory: BuildingDef = {
   date: '1896',
   summary:
     'Cane was once more the great crop of the province from the 1860s, now watered by pump and canal all year. The factory crushes thousands of tonnes a day from about Christmas to spring, when the whole district cuts, loads and carries. ' +
-    'Narrow-gauge trains bring the cane from the fields; the crushed stalks feed the boilers, so the works burns its own waste. A French company built it and ran it, with French engineers and Egyptian workers. ' +
+    'Narrow-gauge trains bring the cane from the fields; the crushed stalks feed the boilers, so the works burns its own waste. French firms built it for a company of French and Cairo investors, with European engineers and Egyptian workers. ' +
     'Cane must be crushed within a day or two of cutting, and so the trains set the hours of everybody.',
   materials: ['red brick', 'iron columns and roof trusses', 'corrugated iron sheet', 'copper and steel vessels'],
   modelledOn:
     'After the sugar factory of Nag Hammadi, built from 1895 to 1897 with machinery by Cail and by Fives-Lille of northern France, at about a third of its size and much simplified. It is still at work every winter. The number of storeys and the chimney heights are estimates.',
   revisions: [
     { year: 1935, note: 'A concrete warehouse stands by the wharf, and there is electric light in the yard. All Egyptian sugar is refined and sold through one company.' },
-    { year: 1985, note: 'The works has long belonged to the state. Steel tanks have been added, and lorries and tractors bring part of the cane, though the little trains still run, now behind small diesel engines.' },
-    { year: 1998, note: 'Crushed cane is no longer only fuel. In a new shed it is pressed into fibreboard for furniture, in a country with almost no timber.' },
+    { year: 1985, note: 'The works has long belonged to the state. Steel tanks have been added, and lorries and tractors bring part of the cane, though the little trains still run, shown here behind small diesel engines.' },
+    { year: 1998, note: 'Crushed cane is no longer only fuel: in a country with almost no timber, it is to be pressed into fibreboard for furniture. A company for this was founded in 1996, and its plant at Deshna, up river, began work in 2001. The shed on this site, and its year, are assumptions.' },
   ],
   lookFor: [
     { label: 'Cane carrier', note: 'A moving slatted belt lifts the cane from the yard into the crushing mills.', at: [-33.6, 6.4, -8] },

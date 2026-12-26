@@ -37,12 +37,12 @@ export const spiceLanding: BuildingDef = {
   lookFor: [
     { label: 'Stepped bank', note: 'Steps of brick with pieces of ancient stone among them. The water covers more or fewer of them with the season, and there is always one at the right height.', at: [4.6, -0.6, -52.4] },
     { label: 'Lateen sail', note: 'A three-cornered sail on a yard longer than the mast. With it a boat can sail across the wind, which on this bend is the way upstream.', at: [-1.5, 6.4, -2] },
-    { label: 'Pilgrims’ boat', note: 'Cabins aft for those who can pay, the open deck for the rest. In good years thousands went this way to Mecca.', at: [9.6, 2.4, -42.5] },
-    { label: 'Sacks and sugar jars', note: 'Pepper and ginger in sacks go to the scales. The tall pots are for sugar: Qus is said to have had dozens of refineries.', at: [-1.8, 1.4, -62.6] },
+    { label: 'Pilgrims’ boat', note: 'Cabins aft for those who can pay, the open deck for the rest. Great numbers went this way to Mecca.', at: [9.6, 2.4, -42.5] },
+    { label: 'Sacks and sugar jars', note: 'Pepper and ginger in sacks go to the scales. The tall pots are for sugar: the historian al-Maqrizi counts forty refineries at Qift near by after 1300.', at: [-1.8, 1.4, -62.6] },
     { label: 'Rope ferry', note: 'A flat raft hauls itself along a rope laid across the current, which sinks to let boats pass.', at: [0.5, 0.4, 41.5] },
   ],
   revisions: [
-    { year: 1410, note: 'By 1410 the customs clerk’s kiosk has gone, two boats lie where there were many, and weeds grow on the steps. The spice trade had moved to ports further north from the 1360s, and the plague of 1348, the low floods and famine after 1403 and the revolts of those years had emptied much of the south.' },
+    { year: 1410, note: 'By 1410 the customs clerk’s kiosk has gone, two boats lie where there were many, and weeds grow on the steps. The spice trade had left this road for ports further north in the 1360s and 1370s, and the plague of 1348, the low floods and famine after 1403 and the revolts of those years had emptied much of the south.' },
   ],
   build(b) {
     // only the buildings stop a walker

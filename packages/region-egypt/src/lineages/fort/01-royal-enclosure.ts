@@ -97,7 +97,7 @@ export const royalEnclosure: BuildingDef = {
     { label: 'Two walls', note: 'A low, thin wall stands a few steps outside the great one. At Hierakonpolis it was added later.', at: [-20, 3.2, 27.4] },
     { label: 'Projecting gate', note: 'The outer wall runs straight across in front of the one gate, so nobody can walk or see straight in. Where the opening in it was is not known; the place shown is a guess.', at: [14, 5.2, 25.3] },
     { label: 'Building in the court', note: 'One mud-brick building stood inside, not quite square to the walls. Two bases of pink granite carried wooden columns; the porch is a reconstruction.', at: [-4.4, 3.9, 2.9] },
-    { label: 'Brick yard', note: 'The great wall was thickened from about 2 to 5 m while the king still ruled, by adding bricks to both faces. Mud, straw and sun are all the work needs.', at: [-17, 0.6, 10] },
+    { label: 'Brick yard', note: 'The great wall was thickened from about 2 to 5 m during the work, probably for the same king, by adding bricks to both faces. Mud, straw and sun are all the work needs.', at: [-17, 0.6, 10] },
   ],
   modelledOn: 'The enclosure of King Khasekhemwy at Hierakonpolis, known as the Fort, about 67 by 57 m and in places still nearly 10 m high, among the oldest standing mud-brick buildings in the world. Shown at about five sixths of its size; the outer wall is lower than the rest in that proportion, and the brick yard is imagined.',
   influences: ['niched-brick'],

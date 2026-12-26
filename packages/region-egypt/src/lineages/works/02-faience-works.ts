@@ -16,7 +16,7 @@ export const faienceWorks: BuildingDef = {
   summary:
     'Beads, amulets, cups and wall tiles in bright blue, made of crushed quartz with a glaze coloured by copper. The Egyptians called the stuff “dazzling”; it is known today as faience. ' +
     'Glass was newer and far more costly, and few places could make it from raw sand. Such a workshop belonged to a temple or the palace, which owned the fuel, the skill and the customers. ' +
-    'The proof that Egyptians made glass from raw materials comes from Amarna, 250 km down river; what stood in this town is not known, though the temple across the river at Nubt owned one of the largest faience objects ever found.',
+    'The evidence that Egyptians made glass from raw materials comes from Amarna, 250 km down river, and from the Delta a century later; what stood in this town is not known, though the temple across the river at Nubt owned one of the largest faience objects ever found.',
   materials: ['mud brick', 'palm logs', 'crushed quartz, lime and plant ash', 'copper and cobalt for colour'],
   modelledOn:
     'After workshop O45.1 at Amarna (about 1350 BC), dug by Paul Nicholson from 1993, where two kilns about 2 m across and a smaller pottery kiln stood close together. The staff on trestles recalls the great blue sceptre of Amenhotep II from Nubt, found in pieces by Flinders Petrie in 1894 and 1895 and now in the Victoria and Albert Museum. Yard, shed and rooms are generic.',
@@ -24,11 +24,11 @@ export const faienceWorks: BuildingDef = {
     { year: 150, note: 'The blue glaze went out of the yard with the temple’s wealth. For a thousand years and more it has been a plain potter’s yard, though the plot is shown as a glaze works until now. Under Rome the common trade of the valley is wine jars: slim, brown and pitched inside. They are fired in a tall kiln, with the fire below a pierced floor and the pots above it.' },
   ],
   lookFor: [
-    { label: 'Glass furnaces', note: 'Thick little domes of brick. Tests with a copy of one, burning wood, reached over 1,100 degrees and turned local sand into glass.', at: [K1[0], 2.4, K1[1] + 0.7] },
+    { label: 'Glass furnaces', note: 'Thick little domes of brick. Tests with a copy of one, burning wood, reached over 1,100 degrees and turned local sand into glass. That the old furnaces did the same is likely, not proved.', at: [K1[0], 2.4, K1[1] + 0.7] },
     { label: 'Tiles laid out in rows', note: 'The paste is pale when it is shaped and turns blue only in the fire. The white ones are still unfired.', at: [2.4, 0.45, 0.4] },
     { label: 'Glass ingots', note: 'Round cakes of dark blue glass, sent out to be melted again. A ship wrecked off Turkey about 1300 BC carried some 175 of them.', at: [9.0, 1.15, 4.9] },
     { label: 'Moulds on the bench', note: 'Beads and amulets were pressed in small open moulds of baked clay. Thousands have been found at Amarna.', at: [-11.2, 1.1, -3.6] },
-    { label: 'Shaduf and well', note: 'A pole with a lump of mud for a counterweight lifts the bucket. It is new in this period.', at: [-3.4, 2.6, 7.2] },
+    { label: 'Shaduf and well', note: 'A pole with a lump of mud for a counterweight lifts the bucket. It is new in this period. The well is a guess.', at: [-3.4, 2.6, 7.2] },
   ],
   build(b) {
     const roman = b.since(150);

@@ -45,7 +45,7 @@ export const riverPort: BuildingDef = {
   ],
   influences: ['monsoon-road'],
   revisions: [
-    { year: 650, note: 'By about AD 650 half the quay is lost behind silt and the oriental trade is small. Barges load grain on account of the tax: after the conquest of 641 part of Egypt’s grain went to Arabia, by a canal from the Nile to the Red Sea that Amr ibn al-As had reopened about 643.' },
+    { year: 650, note: 'By about AD 650 half the quay is lost behind silt and the oriental trade is small. Barges load grain on account of the tax: after the conquest of 641 part of Egypt’s grain went to Arabia, by a canal from the Nile to the Red Sea that Amr ibn al-As had reopened in the early 640s.' },
   ],
   build(b) {
     // only the buildings stop a walker

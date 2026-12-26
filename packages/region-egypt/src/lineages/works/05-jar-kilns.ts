@@ -26,7 +26,7 @@ export const jarKilns: BuildingDef = {
   date: 'c. 1650',
   summary:
     'The clay round Qena burns to a pale, porous jar. The small drinking bottle, the qulla, sweats through its sides and the drying wind keeps the water in it cool. The big carrying jar is named after Ballas, a village across the river. ' +
-    'In the nineteenth century John Gardner Wilkinson saw great rafts made of nothing but such jars, lashed together mouth down, floating to Cairo to be broken up and sold. ' +
+    'In the nineteenth century John Gardner Wilkinson wrote of large rafts made of such jars, often floated down the Nile to be sold in the markets of Cairo. ' +
     'Nothing in the yard would surprise a potter of a thousand years before, and jars are still made here.',
   materials: ['pale desert clay', 'mud brick and broken pots', 'reeds and palm logs', 'straw, cane and dung for fuel'],
   modelledOn:

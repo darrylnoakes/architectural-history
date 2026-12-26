@@ -18,7 +18,7 @@ export const cottonMill: BuildingDef = {
     'Dust ruined the bearings, spare parts were far away, and the government itself complained of the results.',
   materials: ['mud brick and fired brick', 'lime plaster', 'timber floors on wooden posts', 'iron machines'],
   modelledOn:
-    'An account of the 1830s printed by Omar Toussoun names mills at Minya, Farshut, Tahta, Girga, Qena and Esna, besides Asyut and Beni Suef. The last had 120 spinning machines and 80 carding machines, driven by three gears with oxen. This mill is a generic one of the kind; no year of foundation is known for those on this bend, and 1828 is a likely date.',
+    'Arabic histories of the reign name mills at Minya, Farshut, Tahta, Girga and Qena, which worked badly, besides Asyut and Beni Suef. The last had 120 spinning machines and 80 carding machines, driven by three gears with oxen. This mill is a generic one of the kind; no year of foundation is known for those on this bend, and 1828 is a likely date.',
   influences: ['cotton-lancashire'],
   revisions: [
     { year: 1838, note: 'A small steam engine has been set up in a new brick house at the end of the hall. Few of the provincial mills had one. Coal came from England and cost more than oxen, so it seldom ran.' },

@@ -16,7 +16,7 @@ export const sugarPress: BuildingDef = {
   date: 'c. AD 1250',
   summary:
     'Cane is cut small, crushed under a stone turned by oxen and squeezed under a beam. The juice is boiled thick, strained through wool, boiled again and poured into cone-shaped moulds of clay; dark molasses drips out below and the white sugar stays. ' +
-    'Emirs and the sultan’s own office ran many of these works, which ate cane, oxen and fuel in huge amounts. In the 1300s a writer from this region, al-Udfuwi, counted forty refineries and six presses at Qift, a day’s walk from here. ' +
+    'Emirs and the sultan’s own office ran many of these works, which ate cane, oxen and fuel in huge amounts. The historian al-Maqrizi writes that Qift, a day’s walk from here, still had forty refineries and six presses after 1300. ' +
     'Egypt sold sugar to Syria, Italy and beyond before the Americas grew any.',
   materials: ['fired brick', 'palm logs', 'granite mill stone', 'copper pans', 'baked clay cones'],
   modelledOn:

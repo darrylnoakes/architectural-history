@@ -26,7 +26,7 @@ const lineage: Lineage = {
         year: 1420,
         fate: 'ruin',
         note:
-          'The sugar trade of Upper Egypt shrank from the later fourteenth century. Plague took the hands, water wheels and canals fell into ruin, the sultans forced their own sugar on the merchants, and Cyprus and later Madeira sold it cheaper. The historian al-Maqrizi lists closed refineries at Fustat about 1420; the year here is a convention.',
+          'The sugar trade of Upper Egypt shrank from the later fourteenth century. Plague took the hands, water wheels and canals fell into ruin, the sultans forced their own sugar on the merchants, and Cyprus and later Madeira sold it cheaper. The historian al-Maqrizi, writing about 1420, describes the loss of much of the trade; the year here is a convention.',
       },
       def: sugarPress,
     },

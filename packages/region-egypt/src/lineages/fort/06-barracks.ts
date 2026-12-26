@@ -225,11 +225,11 @@ export const barracks: BuildingDef = {
     { label: 'Cookhouse', note: 'Bread and beans for hundreds, with fired-brick chimneys and an oven in the yard.', at: [-25.2, 5.2, 17] },
     { label: 'Prayer room', note: 'A plain whitewashed room. The bulge at its back is the niche that shows the direction of Mecca.', at: [23.4, 2.4, 13.9] },
   ],
-  modelledOn: 'Generic. That barracks were built in Upper Egypt in the 1820s is known from orders and travellers’ accounts; no plan of one at Qena was found, so size and layout are typical.',
+  modelledOn: 'Generic. The first conscripts of the 1820s are known to have trained in barracks and camps at Aswan and Farshut; no barracks of the time at Qena is known to us and no plan of one was found, so size and layout are typical.',
   revisions: [
     {
       year: 1884,
-      note: 'British troops, in Egypt since 1882, are stationed at Qena in the summer of 1884, before the expedition up the Nile to Khartoum. That they used a building like this one is an assumption. A two-storey wooden veranda shades the back range, water is stored in an iron tank, and the officers have a hut with a metal roof.',
+      note: 'British troops, in Egypt since 1882, go up the Nile in 1884 on the expedition to Khartoum. That some of them were quartered here, in a building like this one, is an assumption. A two-storey wooden veranda shades the back range, water is stored in an iron tank, and the officers have a hut with a metal roof.',
     },
     {
       year: 1956,

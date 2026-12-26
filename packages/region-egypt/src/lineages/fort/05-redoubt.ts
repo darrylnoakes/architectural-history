@@ -90,8 +90,8 @@ export const redoubt: BuildingDef = {
   date: '1799',
   summary:
     'A fort made in weeks, of what the ground gives: earth, mud brick and palm logs. ' +
-    'In January 1799 a French division under General Desaix, sent up the Nile by Bonaparte, reached this reach of the river, and for two years small garrisons held a very long valley. ' +
-    'The banks are low and slanting, for the enemy may have cannon, and are laid out in points so that every stretch is covered from another. The French rebuilt the fort at Quseir on the Red Sea in this manner. What their works at Qena itself looked like could not be established, so this is a typical field work of the time and not a portrait.',
+    'In January 1799 a French division under General Desaix, sent up the Nile by Bonaparte, reached this reach of the river, and for a little over a year small garrisons held a very long valley. ' +
+    'The banks are low and slanting, for the enemy may have cannon, and are laid out in points so that every stretch is covered from another. The French also rebuilt the fort at Quseir on the Red Sea, more or less in the European manner. What their works at Qena itself looked like could not be established, so this is a typical field work of the time and not a portrait.',
   materials: ['rammed earth and river mud', 'mud brick', 'palm logs', 'canvas', 'woven baskets filled with earth'],
   lookFor: [
     { label: 'Pointed bastions', note: 'Two arrowheads towards the river let the guns fire along the foot of the bank as well as over the water.', at: [14.2, 2.6, -11.6] },

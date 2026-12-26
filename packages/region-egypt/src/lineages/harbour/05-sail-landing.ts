@@ -52,7 +52,7 @@ export const sailLanding: BuildingDef = {
   lookFor: [
     { label: 'Gyassa', note: 'The cargo boat of the river, broad and shallow, its bow curling up. Bound upstream here it sails east, across the north wind.', at: [2.4, 5.6, 27] },
     { label: 'Plank gangway', note: 'Everything goes ashore on men’s shoulders along one springy board.', at: [-10.8, 0.5, -53.6] },
-    { label: 'Raft of jars', note: 'Hundreds of empty jars, mouths down, are lashed under a frame of palm ribs and floated to Cairo, where raft and cargo are both sold.', at: [8.6, -0.5, -25] },
+    { label: 'Raft of jars', note: 'Hundreds of empty jars are lashed under a frame of palm ribs and floated to Cairo, where the jars are sold. That they lay mouth down, as shown, is not certain.', at: [8.6, -0.5, -25] },
     { label: 'Ferry', note: 'Wide, flat and open, with low ends so that animals can walk on. It is the only way across until the railway bridge of the 1890s downstream.', at: [-3, 1.8, -16] },
     { label: 'Dahabiya', note: 'A traveller’s houseboat with cabins aft and a striped awning on their roof. Going downstream the great yard is furled and the crew row or drift.', at: [-6, 5.6, 8] },
   ],

@@ -31,9 +31,9 @@ export const weavingHouse: BuildingDef = {
     'These “Coptic” textiles were made and worn by people of every faith. The Arab governors of the 640s took over a trade that went on with little change.',
   materials: ['mud brick and mud plaster', 'palm logs', 'lime-plastered brick vats', 'linen and wool', 'madder, indigo (woad) and weld'],
   modelledOn:
-    'No weaver’s house is known on this bend. The evidence is the cloth itself, thousands of pieces from cemeteries at Akhmim, 100 km and more down river, dug mostly without record from the 1880s; loom pits and tools in monks’ dwellings on the west bank at Thebes; and papyri. The house is a generic one of the time and the row of vats is a reconstruction.',
+    'No weaver’s house is known on this bend. The evidence is the cloth itself, thousands of pieces from cemeteries at Akhmim, 100 km and more down river, dug mostly with little record from the 1880s; loom pits and tools in monks’ dwellings on the west bank at Thebes; and papyri. The house is a generic one of the time and the row of vats is a reconstruction.',
   lookFor: [
-    { label: 'Pit looms', note: 'The weaver sits on the edge of the floor and works the threads with feet in the pit. The damp air near the ground keeps linen from snapping.', at: [-4.4, 1.9, -11.0] },
+    { label: 'Pit looms', note: 'The weaver sits on the edge of the floor with feet in the pit, probably to work the threads; just how these looms were built is debated. Damp air near the ground is said to keep linen from snapping.', at: [-4.4, 1.9, -11.0] },
     { label: 'Dye vats', note: 'Six plastered tubs over a flue. Madder gives red, weld yellow and an indigo plant blue; red over blue makes a cheap purple.', at: [12.6, 1.25, 0.2] },
     { label: 'Skeins on the line', note: 'Wool is dyed as yarn, before weaving, so the colours sit in the pattern and not on it.', at: [0.4, 2.0, 2.2] },
     { label: 'Fulling trough', note: 'Finished cloth is trodden in water with natron or clay to clean and thicken it.', at: [5.6, 0.75, -3.4] },

@@ -15,9 +15,9 @@ export const smelter: BuildingDef = {
   style: 'State heavy industry',
   date: '1975',
   summary:
-    'Aluminium is made by passing a huge electric current through a bath of molten salt, in hundreds of steel pots in a row. The ore comes from far away by sea, rail and river; what brought the works to this empty stretch of desert was power from the High Dam, 200 km and more to the south. ' +
+    'Aluminium is made by passing a huge electric current through a bath of molten salt, in hundreds of steel pots in a row. The raw material, alumina, comes from abroad by sea and then overland; what brought the works to this empty stretch of desert was power from the High Dam, 200 km and more to the south. ' +
     'A decree of the late 1960s founded it and the first metal came in 1975. Several thousand people work there, in a planned town with its own school, mosque, stadium and belt of trees. ' +
-    'It is the largest factory in Upper Egypt.',
+    'It is among the largest factories in Upper Egypt.',
   materials: ['steel frame', 'ribbed metal sheet', 'reinforced concrete', 'aluminium busbars'],
   modelledOn:
     'The aluminium works at Nag Hammadi, at about a sixth of its length: the real pot lines are hundreds of metres long and there are more of them. The parts and their order are typical of smelters of the time and not a plan of this one.',

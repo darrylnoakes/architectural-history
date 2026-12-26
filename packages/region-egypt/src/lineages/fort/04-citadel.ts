@@ -162,13 +162,13 @@ export const citadel: BuildingDef = {
   style: 'Mamluk provincial',
   date: 'c. 1290',
   summary:
-    'The seat of the governor of Upper Egypt, an emir of the Mamluks: men bought as slave boys, mostly from the steppes north of the Black Sea, trained as horsemen and freed. ' +
+    'The seat of the governor of Qus and the far south of Egypt, an emir of the Mamluks: men bought as slave boys, mostly from the steppes north of the Black Sea, trained as horsemen and freed. ' +
     'From Qus he held the province with his own cavalry, sent its taxes, sugar and grain to Cairo, and led or supplied campaigns into Nubia, as in 1276. ' +
     'So the citadel is as much a barn, a stable and a prison as a palace. Fired brick and striped stone, gate and dome, follow Cairo; the flat mud roofs do not. No building of this governor’s seat is known to survive, and this one is put together from what chronicles say such an emir needed.',
   materials: ['fired brick', 'limestone', 'red and cream striped masonry', 'timber and lead for the dome', 'mud plaster'],
   lookFor: [
     { label: 'Striped masonry (ablaq)', note: 'Courses of red and cream stone round the gate arch: the mark of Mamluk building from Syria to Egypt.', at: [3.1, 3.4, 24.5] },
-    { label: 'Drum loft', note: 'A band of kettledrums played at the gate at set hours. It was an honour the sultan gave to emirs of the first rank.', at: [0, 11.6, 21.6] },
+    { label: 'Drum loft', note: 'A band of kettledrums played at the gate at set hours. It was an honour the sultan gave to emirs of the higher ranks.', at: [0, 11.6, 21.6] },
     { label: 'Stepped merlons', note: 'Each tooth of the parapet rises in steps, an old eastern form.', at: [-11, 7.9, 21.4] },
     { label: 'Hall under a wooden dome', note: 'The governor hears petitions here. A lantern of timber lets out the hot air and lets in light.', at: [5.4, 9, -10.9] },
     { label: 'Stables', note: 'Power rests on horses. They stand under arches along one wall, with a long manger of brick.', at: [-14.7, 3.4, 4.4] },

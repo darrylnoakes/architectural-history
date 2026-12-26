@@ -35,10 +35,10 @@ export const barrage: BuildingDef = {
   style: 'Anglo-Egyptian irrigation works',
   date: 'opened December 1930',
   summary:
-    'This is not a dam but a row of gates. When the river is low they are let down, the water behind them rises, and canals on both banks fill without a pump, so that fields can bear in summer too. When the flood comes the gates are drawn up and the silt goes through. ' +
+    'This is not a dam but a row of gates. When the river is low they are let down, the water behind them rises, and canals on both banks fill without a pump, even in a year of poor flood, and in time for summer crops too. When the flood comes the gates are drawn up and the silt goes through. ' +
     'The model follows the barrage near Nag Hammadi, built between 1927 and 1930 by Sir John Jackson Ltd and opened by King Fuad on 19 December 1930. It had one hundred openings of 6 m over some 820 m; the model has twelve, about an eighth of the length, and its road lies lower than in life. ' +
     'It also shows one level of water. In truth the river above stood several metres higher than the river below. ' +
-    'The method came to Egypt from British India in 1883 with engineers who had run the canals of the Ganges plain.',
+    'French engineers had begun the first barrage in Egypt, below Cairo, in the 1840s. British engineers who came from the canals of India from 1883 made it work and built more.',
   materials: ['granite and sandstone facing', 'concrete foundation', 'steel gates', 'iron rails'],
   modelledOn: 'The Nag Hammadi barrage, shortened to about an eighth',
   lookFor: [
@@ -47,12 +47,12 @@ export const barrage: BuildingDef = {
     { label: 'Travelling crane', note: 'It runs on rails from gate to gate and lifts each one in turn. One crane is cheaper than a hundred winches.', at: [-4.2, 7.8, -13] },
     { label: 'Pointed piers', note: 'The upstream ends are shaped like the bow of a boat, to part the current and turn aside whatever floats down.', at: [-8.9, 0.8, 22] },
     { label: 'Lock', note: 'Two pairs of gates let boats step from one level to the other. They close in a blunt arrow pointing upstream, so that the water itself holds them shut.', at: [-10.6, 1.4, -47.2] },
-    { label: 'Engineers’ house', note: 'A bungalow with a veranda all round, a watered lawn and shade trees: the pattern of the Irrigation Service, brought from India like the barrage.', at: [-9.6, 3.2, -64.4] },
+    { label: 'Engineers’ house', note: 'A bungalow with a veranda all round, a watered lawn and shade trees: the pattern of the Irrigation Service, much of it brought from India.', at: [-9.6, 3.2, -64.4] },
   ],
   influences: ['irrigation-india'],
   revisions: [
     { year: 1964, note: 'In May 1964 the river was closed off at Aswan for the High Dam, and the flood of that summer was the last to come down in full. The gates no longer have to stand open for it. In the model most of them now stay down all year, and the river below runs clear and slow.' },
-    { year: 2008, note: 'In 2008 a new barrage with four turbines, 3.5 km downstream, took over the work. The old one is a road and a monument. The model draws up its gates and stops the rush of water below, which is an assumption.' },
+    { year: 2008, note: 'In 2008 a new barrage with four turbines, 3.5 km downstream, took over the work. The model keeps the old one as a road, draws up its gates and stops the rush of water below: all this is an assumption.' },
   ],
   build(b) {
     // only the buildings stop a walker

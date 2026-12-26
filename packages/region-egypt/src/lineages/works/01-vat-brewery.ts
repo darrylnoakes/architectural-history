@@ -18,10 +18,10 @@ export const vatBrewery: BuildingDef = {
     'Beer for far more people than one household. Large tapering vats stand in two rows inside a platform of mud, propped on bars of clay over a fire, and a mash of wheat and barley is kept warm in them for hours. ' +
     'Beside it potters burn red jars with black tops, and a man bores bowls out of hard stone. ' +
     'Who gave the orders is not recorded, but somebody could collect grain and feed workers, some centuries before the first kings. ' +
-    'The evidence is from Hierakonpolis, 100 km to the south as the crow flies; no brewery has been identified on this bend, so the yard is a likely guess for a big village here.',
+    'The evidence is from Hierakonpolis, about 100 km to the south as the crow flies, and similar vats are known at Abydos, down river; we know of no certain brewery on this bend, so the yard is a likely guess for a big village here.',
   materials: ['Nile mud', 'coarse pottery vats', 'clay fire bars', 'reeds and matting', 'acacia wood for fuel'],
   modelledOn:
-    'The vats follow the brewery HK24A at Hierakonpolis, dug by Jeremy Geller in the late 1980s and dated by radiocarbon to about 3600 to 3400 BC: at least six vats in two rows in a mud platform. He reckoned that they could make several hundred gallons (well over a thousand litres) a day. The kiln with its low wall follows site HK29 there. The arrangement of the yard is invented.',
+    'The vats follow the brewery HK24A at Hierakonpolis, dug by Jeremy Geller in the late 1980s and dated by radiocarbon to about 3600 to 3400 BC: at least six vats in two rows in a mud platform. He reckoned that they could make several hundred gallons (well over a thousand litres) a day. The pit kiln, covered with sherds, is of the kind suggested by digging at site HK11C there and perhaps used at the potter’s house HK29; its low wall is a guess. The arrangement of the yard is invented.',
   revisions: [
     { year: -2300, note: 'Under the Old Kingdom bread and beer are made side by side for officials, temples and gangs of workers, and paid out as wages. A mud-brick bakery has been built beside the vats, with rows of thick bell-shaped bread moulds. Bakeries of the governors’ time have been dug at Ayn Asil in Dakhla oasis.' },
   ],
@@ -29,7 +29,7 @@ export const vatBrewery: BuildingDef = {
     { label: 'Vats in a mud platform', note: 'Eight coarse vats sunk to their rims. The mud holds them up and keeps the heat in.', at: [PX - 2.9, 1.35, PZ - 1.1] },
     { label: 'Fire bars', note: 'One corner has broken open. The vat stands on upright bars of baked clay, and the fire burned round its foot.', at: [PX + 3.0, 0.75, PZ + 2.3] },
     { label: 'Pit kiln', note: 'A scoop in the ground with a low wall. Pots and fuel are stacked together and covered with sherds, so the heat is uneven.', at: [KX, 1.7, KZ + 1.2] },
-    { label: 'Black-topped jars', note: 'The commonest fine pottery of the time. The rims were buried in ash or straw after firing, which turned them black.', at: [4.9, 0.8, 10.6] },
+    { label: 'Black-topped jars', note: 'A fine pottery of the time. The rims were probably set in hot ash or chaff after firing, which turned them black.', at: [4.9, 0.8, 10.6] },
     { label: 'Stone borer’s bench', note: 'Bowls are hollowed from hard stone with a weighted drill, sand and weeks of patience.', at: [13.0, 1.5, 3.6] },
   ],
   build(b) {

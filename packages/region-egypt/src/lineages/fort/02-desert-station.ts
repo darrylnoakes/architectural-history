@@ -132,7 +132,7 @@ export const desertStation: BuildingDef = {
   date: 'c. AD 100',
   summary:
     'A praesidium, one of the small Roman forts a day’s march or less apart on the road from Koptos to the Red Sea. ' +
-    'A few soldiers guard the well, for without water there is no road, and no Indian pepper in Rome. The walls are of stones picked up on the spot, laid without mortar, and no higher than they need be against raiders. ' +
+    'A few soldiers guard the well, for without water there is no road, and the pepper of India came to Rome by roads like this. The walls are of stones picked up on the spot, laid without mortar, and no higher than they need be against raiders. ' +
     'Hundreds of letters written on broken pots have been dug out of the rubbish heaps by such gates: they speak of patrols, raids, sickness and vegetables from the valley. By the middle of the third century most of the stations on this road were empty.',
   materials: ['rough desert stone laid dry', 'mud', 'fired brick and lime plaster for water', 'palm logs'],
   lookFor: [

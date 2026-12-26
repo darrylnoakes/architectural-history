@@ -74,7 +74,7 @@ export const railwayBridge: BuildingDef = {
     'A single line of rails crosses the Nile on iron. For the first time people and goods can pass from bank to bank without a boat, and Cairo is a night away instead of weeks. ' +
     'The line up the valley reached Nag Hammadi in 1896, crossed the river there and came to Qena in 1897. ' +
     'The girders are lattices, two flat chords joined by many thin crossed bars, made in a workshop and riveted together on the spot. They stand on pairs of iron cylinders sunk into the river bed and filled with masonry. ' +
-    'Sailing boats still carry most of the freight, and their yards are far taller than the bridge, so one span turns on a round pier to let them through. ' +
+    'Sailing boats still carry most of the freight, and their yards are far taller than the bridge, so one span is shown turning on a round pier to let them through, as on other Nile bridges. Whether the bridge of 1897 had such a span could not be confirmed; its successor did. ' +
     'The model gives the crossing about a quarter of its real length, which was some 415 m. The number of spans and the detail of the girders are the model’s own.',
   materials: ['wrought iron and steel', 'masonry-filled cylinders', 'granite', 'timber sleepers'],
   modelledOn: 'The Nile bridge at Nag Hammadi, shortened to about a quarter; girders and piers after other Egyptian railway bridges of the 1890s',
@@ -87,7 +87,7 @@ export const railwayBridge: BuildingDef = {
   ],
   influences: ['railway'],
   revisions: [
-    { year: 1938, note: 'By 1938 heavier trains need a stronger bridge. New girders, deeper and with fewer and thicker bars, were made by the Belgian firm Baume et Marpent, and there is now a road deck beside and between the rails. At Nag Hammadi the new bridge was built in the late 1930s; the model changes the old one in its place.' },
+    { year: 1938, note: 'By 1938 heavier trains need a stronger bridge. New girders, deeper and with fewer and thicker bars, were made by the Belgian firm Baume et Marpent, and at Nag Hammadi the new bridge, dated 1936 or 1938, has a large turning span. The model changes the old one in its place; the road deck beside and between the rails is an assumption.' },
   ],
   build(b) {
     // only the hut stops a walker
