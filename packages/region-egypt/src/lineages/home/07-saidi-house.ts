@@ -20,11 +20,11 @@ export const saidiHouse: BuildingDef = {
     { label: 'Pigeon pots', note: 'Clay pots built into the roof wall for pigeons, kept for meat and for their dung, the best manure for melons.', at: [2.6, 7.5, 1.0] },
   ],
   modelledOn:
-    'Generic, from old houses in Naqada, Qus and Qift, most of them of the 1800s and early 1900s, which a project funded by the American Research Center in Egypt has recorded in recent years. What such houses looked like as early as 1700 is less certain.',
+    'Generic, from old houses in Naqada, Qus and Qift, most of them of the 1800s and early 1900s, which a project funded by the American Research Center in Egypt recorded in photographs in 2022 and 2023. What such houses looked like as early as 1700 is less certain.',
   revisions: [
-    { year: 1895, note: 'About 1895 the window over the door becomes a wooden balcony, and the windows get louvred shutters, a fashion that came up the river from Cairo and Alexandria with the steamers and, in 1898, the railway.' },
+    { year: 1895, note: 'About 1895 the window over the door becomes a wooden balcony, and the windows get louvred shutters, a fashion that came up the river from Cairo and Alexandria with the steamers and, from 1897, the railway.' },
     { year: 1930, note: 'About 1930 the front is limewashed, and paintings beside the door welcome home a pilgrim from Mecca: a steamer, the square Kaaba, palms. They are renewed whenever someone of the house makes the journey.' },
-    { year: 1995, note: 'By the middle 1990s there is a satellite dish on the roof. Electric light had come some thirty years before.' },
+    { year: 1995, note: 'By the middle 1990s there is a satellite dish on the roof. Electric light had come perhaps thirty years before.' },
   ],
   build(b) {
     const s = doorSide(b);

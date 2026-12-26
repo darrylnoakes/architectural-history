@@ -136,7 +136,7 @@ export const microbusYard: BuildingDef = {
     { label: 'Microbuses', note: 'Fourteen seats, most of them bought second-hand or on credit. The fare is passed forward from hand to hand, and the change comes back the same way.', at: [-8.6, 2.2, 8.2] },
     { label: 'Old canopy', note: 'The folded concrete slab of the bus yard of 1965, unchanged on its V-shaped posts.', at: [3, 4.4, 2.6] },
     { label: 'Filling station', note: 'A flat lit roof stands where there was a single pump. Fuel was sold far below its cost for decades, which kept fares low and the roads full.', at: [13.2, 5.3, 13.9] },
-    { label: 'Phone shops', note: 'At first they sold calls by the minute. Mobile phones reached Egypt in 1996 and 1998, and the shops turned to handsets, cards and repairs.', at: [17.8, 2.9, -7.4] },
+    { label: 'Phone shops', note: 'At first they sold calls by the minute. A state mobile network opened in 1996 and private companies took over in 1998, and the shops turned to handsets, cards and repairs.', at: [17.8, 2.9, -7.4] },
     { label: 'Prayer room', note: 'One tiled room with a tap beside it for washing. Drivers keep it up from their own pockets.', at: [-7.2, 3.4, -12.2] },
   ],
   build: buildMicrobusYard,

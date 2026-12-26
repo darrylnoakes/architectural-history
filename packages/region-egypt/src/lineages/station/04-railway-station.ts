@@ -229,7 +229,7 @@ export const railwayStation: BuildingDef = {
   style: 'Railway round-arched, fired brick and stone',
   date: '1897',
   summary:
-    'The line up the valley from Cairo reached this bend in 1897 and Luxor in 1898. A journey that took a steamer many days was now a night and a morning. Sugar cane and grain went north by it, and tourists, letters and newspapers came south. ' +
+    'The line up the valley from Cairo reached Nag Hammadi in 1896, Qena in 1897 and Luxor in 1898. A journey that took a steamer many days was now a night and a morning. Sugar cane and grain went north by it, and tourists, letters and newspapers came south. ' +
     'The station stands between the town and the desert, off the good soil. It is one long storey of fired brick with stone at the corners, a veranda to the town and an iron canopy to the train, much like others built along the line. ' +
     'Beyond Luxor the track was at first narrower, so that everyone for Aswan changed trains there until 1926. For all the roads built since, the railway is still how much of the valley travels to Cairo.',
   materials: ['fired brick', 'limestone dressings', 'cast and corrugated iron', 'terracotta tiles', 'steel rails on ballast'],

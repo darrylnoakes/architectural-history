@@ -15,7 +15,7 @@ export const romanHouse: BuildingDef = {
   lookFor: [
     { label: 'Tie-beams', note: 'Timbers laid along the wall and across its corners hold the brick together as the ground settles.', at: [0.6, 3.0, 7.7] },
     { label: 'Wooden door', note: 'A plank door in a heavy frame, up two stone steps, fastened with a sliding wooden bolt or lock.', at: [2.9, 1.6, 7.8] },
-    { label: 'High barred windows', note: 'Small, just under the ceiling, and closed with wooden bars. Of the windows found at Karanis only two had shutters; others were stuffed with cloth or baskets.', at: [1.4, 5.3, 7.6] },
+    { label: 'High barred windows', note: 'Small, just under the ceiling, and closed with wooden bars. Of the windows found at Karanis only two still had shutters.', at: [1.4, 5.3, 7.6] },
     { label: 'Cellar air hole', note: 'A slit at the foot of the wall gives air to the vaulted store rooms below, where grain and oil were kept.', at: [-0.2, 0.4, 7.8] },
     { label: 'Stair head', note: 'The stair comes out on the roof in a small hut of its own.', at: [2.9, 8.2, 1.8] },
     { label: 'Working yard', note: 'The oven, a rotary mill and the manger stand in the yard behind.', at: [-2.9, 1.3, -3.6] },

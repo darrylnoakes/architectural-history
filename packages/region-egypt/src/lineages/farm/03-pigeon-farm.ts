@@ -10,8 +10,8 @@ export const pigeonFarm: BuildingDef = {
   date: 'c. 1600',
   summary:
     'A low house of mud, and over it a cluster of tapering towers for the pigeons, built of mud and pots, whitewashed at the top so that the birds can find them, and stuck with rows of branches to land on. ' +
-    'Vivant Denon, who came up the river with the French army in 1799, wrote that the houses of Upper Egypt are vast pigeon houses in which the owner keeps a single room for himself. ' +
-    'The birds feed themselves in the fields. Their dung, raked out at the foot of the tower, is the best manure there is for melons and vegetables. Pigeon towers with branches are old: a mosaic of the Nile made in Italy about 100 BC shows a round one. When the tall clustered towers of this province took their present form nobody has settled, so the date here is a guess.',
+    'Vivant Denon, who came up the river with the French army in the winter of 1798 to 1799, wrote that the houses of Upper Egypt are vast pigeon houses in which the owner keeps a single room for himself. ' +
+    'The birds feed themselves in the fields. Their dung, raked out at the foot of the tower, is the best manure there is for melons and vegetables. Pigeon towers are old: a mosaic of the Nile made in Italy about 100 BC shows one, with the birds flying in and out. When the tall clustered towers of this province took their present form nobody has settled, so the date here is a guess.',
   materials: ['mud brick and mud plaster', 'clay pots', 'acacia and tamarisk branches', 'limewash', 'palm logs and mats'],
   lookFor: [
     { label: 'Pigeon towers', note: 'Round, hollow and tapering, about 10 m to the top. Pots and holes in the wall are the nests.', at: [1.5, 9.4, -9.5] },
@@ -23,7 +23,7 @@ export const pigeonFarm: BuildingDef = {
   modelledOn:
     'Generic, from the towers that still stand in villages of the provinces of Qena and Sohag, many of them now empty and falling, and from the drawings and words of Denon’s journey, published in 1802.',
   revisions: [
-    { year: 1890, note: 'By the 1890s there is a paraffin lamp at the door, and the hand mill has a shed of its own against the yard wall. The oil was imported, in tins.' },
+    { year: 1890, note: 'By the 1890s there is a paraffin lamp at the door, and the hand mill has a shed of its own against the yard wall. The oil was mostly imported, often in tins.' },
   ],
   build(b) {
     const m = plan(b);

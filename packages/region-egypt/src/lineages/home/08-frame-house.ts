@@ -15,7 +15,7 @@ export const frameHouse: BuildingDef = {
   lookFor: [
     { label: 'Waiting rods', note: 'The steel of the columns is left long, ready to be joined to the next floor. In many houses it waits for decades.', at: [4.2, 7.2, 5.4] },
     { label: 'Concrete frame', note: 'Four rows of posts carry every floor. The brick between them holds up nothing but itself.', at: [4.6, 3.3, 1.6] },
-    { label: 'Red-brick infill', note: 'First made of field soil or river mud. The High Dam stopped the yearly silt, and from the 1980s the state forbade stripping the fields for brick, so makers turned to desert clay, though digging soil did not end at once.', at: [4.6, 1.6, -2.4] },
+    { label: 'Red-brick infill', note: 'First made of field soil or river mud. The High Dam stopped the yearly silt, and a law of 1983 forbade stripping the fields of their soil, so makers turned to desert clay, though digging soil did not end at once.', at: [4.6, 1.6, -2.4] },
     { label: 'Roller shutter', note: 'The ground floor is let as a shop or kept as a store.', at: [-1.9, 1.5, 5.9] },
     { label: 'Painted front', note: 'Paint and plaster stop at the corner.', at: [1.2, 5.6, 5.9] },
   ],

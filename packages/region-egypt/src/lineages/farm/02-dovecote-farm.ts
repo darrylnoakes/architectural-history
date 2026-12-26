@@ -10,11 +10,11 @@ export const dovecoteFarm: BuildingDef = {
   date: 'about AD 150',
   summary:
     'The farm is now held by a family that pays rent and tax in grain and money. It has a tower house of two floors, called a pyrgos in Greek contracts, and on its roof a dovecote: a square room without a roof, its walls lined with pots laid on their sides. ' +
-    'The birds are eaten, but the dung matters as much. It feeds the vines and the garden, and dovecotes in the papyri often stand beside one or the other. Owners paid a tax on the birds. ' +
+    'The birds are eaten, but the dung matters as much. It feeds the vines and the garden, and dovecotes in the papyri often stand beside one or the other. Owners paid a yearly tax on them. ' +
     'The other novelty is the saqiya, a geared wheel turned by an ox, which came in under the Ptolemies and can water a garden or a vineyard through the summer. The fields still wait for the flood.',
-  materials: ['sun-dried mud brick', 'clay pots', 'palm logs', 'a basalt roller and basin'],
+  materials: ['sun-dried mud brick', 'clay pots', 'palm logs', 'a stone roller and basin'],
   lookFor: [
-    { label: 'Dovecote', note: 'Pots built into the walls, their mouths to the inside, one pair of birds to a pot. One ruined dovecote at Karanis had room for at least 1,000 by a rough count, and a land survey of 118 BC lists others with 1,000 pots.', at: [-11.4, 9.0, -9.05] },
+    { label: 'Dovecote', note: 'Pots built into the walls, their mouths to the inside, each pot a nest. One ruined dovecote at Karanis had room for at least 1,000 by a rough count, and a land survey of 118 BC lists others with 1,000 pots.', at: [-11.4, 9.0, -9.05] },
     { label: 'Tower house', note: 'Thick leaning walls, small windows high up, and stores in the lowest rooms.', at: [-11.4, 4.2, -7.45] },
     { label: 'Press', note: 'A stone roller is walked round a stone basin to crush seeds for oil, and a beam squeezes the pulp. Grapes were trodden and then pressed the same way. Shown until about 900.', at: [2.6, 3.6, -9.4] },
     { label: 'Saqiya', note: 'The ox walks in a circle; a flat toothed wheel turns an upright one, and that turns the wheel with the pots.', at: [12.45, 2.7, 2.0] },

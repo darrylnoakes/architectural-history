@@ -110,7 +110,7 @@ export const camelYard: BuildingDef = {
   style: 'Roman provincial, mud brick and fired brick',
   date: 'AD 90',
   summary:
-    'Under the Romans the desert road carried pepper, cotton, ivory and incense from the ports of Myos Hormos and Berenike, and wine, grain and coin the other way. Everything passed through ancient Koptos, on this bend, on camels. ' +
+    'Under the Romans the desert road carried pepper, cotton, ivory and incense from the ports of Myos Hormos and Berenike, and wine, grain and coin the other way. On the Nile the road ended at ancient Koptos, on this bend, and the loads went by camel. ' +
     'Here the state took its share. The yard has an office with a counter to the road, sheds for goods in bond, a scale and a store of water. ' +
     'Beside the gate stands the price of a pass. Such a stone, dated May of AD 90, was found by Flinders Petrie at Koptos in 1894. It lists what each traveller paid by trade: a sailor 5 drachmas, a skilled craftsman 8, a woman travelling as a prostitute 108, and one obol for a camel’s ticket.',
   materials: ['mud brick on rough stone footings', 'fired brick and lime mortar', 'lime plaster', 'palm logs', 'imported jars'],

@@ -9,12 +9,12 @@ export const reformFarm: BuildingDef = {
   style: 'State modern of the 1950s and 1960s',
   date: 'c. 1960',
   summary:
-    'The law of 9 September 1952 allowed one owner no more than 200 feddans, about 84 hectares. The limit was cut to 100 in 1961 and to 50 in 1969. The land of the royal family was taken first, and the rest was sold in small lots to tenants, who paid by instalments and had to join a cooperative. ' +
+    'The law of 9 September 1952 allowed one owner no more than 200 feddans, about 84 hectares. The limit was cut to 100 in 1961 and to 50 in 1969. The estates of the royal family were among the first to be taken. The land was sold in small lots to tenants, who paid by instalments and had to join a cooperative. ' +
     'This is its yard: a store and office in brick and concrete, painted yellow with a green band, a shed for tractors that no single farmer could buy, and a diesel pump on a lined canal. The cooperative lent money, gave out seed and fertiliser, laid down what each block of fields should grow, and took the cane or the cotton. ' +
     'The farmer beside it still lives in a mud house on its little mound. After the summer of 1964 the flood no longer came, and nobody needed a mound again.',
   materials: ['fired brick and cement render', 'reinforced concrete', 'corrugated iron', 'mud brick in the old house'],
   lookFor: [
-    { label: 'Store and office', note: 'Flat concrete roof, a platform at the height of a lorry’s floor, and one plan used from the Delta to Aswan.', at: [-9, 4.2, -6.6] },
+    { label: 'Store and office', note: 'Flat concrete roof, a platform at the height of a lorry’s floor, and a plain plan of the kind the state repeated from village to village.', at: [-9, 4.2, -6.6] },
     { label: 'Tractor shed', note: 'Three open bays on concrete posts. Members hired the tractor by the hour.', at: [3.6, 3.9, -7.8] },
     { label: 'Diesel pump', note: 'One engine lifts in a morning what a saqiya lifts in days.', at: [7.6, 2.8, -3.2] },
     { label: 'Fertiliser sacks', note: 'From 1960 a factory at Aswan made nitrate with electricity from the old dam. The fields needed it more when the silt stopped coming.', at: [-12.0, 1.75, -6.95] },
@@ -23,7 +23,7 @@ export const reformFarm: BuildingDef = {
   modelledOn: 'Generic, from the cooperative yards built in many villages after 1952. The names of the estates divided first on this stretch are not given, for want of a sure source.',
   revisions: [
     { year: 1985, note: 'By 1985 there is electric light. The lines from the High Dam reached most villages in the 1970s and early 1980s. A radio mast stands on the office roof, and an electric lamp on a pole lights the yard.' },
-    { year: 1998, note: 'In the late 1990s satellite dishes appear, on the mud house as soon as on the office. By then the cooperative has lost most of its powers: farmers may sow and sell nearly what they like, and cane is the main crop still under contract.' },
+    { year: 1998, note: 'In the late 1990s satellite dishes appear, on the mud house as soon as on the office. By then the cooperative has lost most of its powers: farmers may sow and sell nearly what they like, though cane still goes to the state’s sugar factories at a fixed price.' },
   ],
   build(b) {
     const m = plan(b);

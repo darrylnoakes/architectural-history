@@ -149,7 +149,7 @@ export const pilgrimYard: BuildingDef = {
   style: 'Ayyubid and early Mamluk provincial',
   date: 'about 1200',
   summary:
-    'From the middle of the eleventh century to the 1260s most pilgrims from Egypt and the west went to Mecca this way, because the road through Sinai was cut by war. They came up the Nile to Qus, on this bend, crossed the desert to the port of Aydhab in some seventeen to twenty days, and sailed to Jedda. Merchants of the India trade came the other way with pepper and cloth. ' +
+    'From the middle of the eleventh century to the 1260s most pilgrims from Egypt and the west went to Mecca this way, because the road through Sinai was unsafe and for much of the time crossed land held by the crusaders. They came up the Nile to Qus, on this bend, crossed the desert to the port of Aydhab in some seventeen to twenty days, and sailed to Jedda. Merchants of the India trade came the other way with pepper and cloth. ' +
     'The Andalusian traveller Ibn Jubayr, who passed in 1183, describes the open ground outside Qus, ringed with palms, where goods were gathered, weighed and loaded. ' +
     'This one is imagined from his account. The well, the prayer platform and the baker are what any caravan needed.',
   materials: ['mud brick and mud plaster', 'fired brick and lime plaster', 'goat-hair and cotton tent cloth', 'palm logs', 'limestone paving'],
@@ -159,7 +159,7 @@ export const pilgrimYard: BuildingDef = {
     { label: 'Weighing beam', note: 'Loads were weighed here so that camel owners and shippers could agree on a price, and no camel carried too much.', at: [0, 3.3, 6.5] },
     { label: 'Domed well-house', note: 'A kiosk open on four sides shades the well. The dome stands on an eight-sided zone with upturned points, a habit of Upper Egyptian brick builders.', at: [-8.6, 5.3, -4.6] },
     { label: 'Prayer platform', note: 'A raised clean floor with a niche that shows the direction of Mecca, here east-south-east. Travellers prayed in the open.', at: [8.9, 2.2, -10.0] },
-    { label: 'Bales of pepper', note: 'So many pepper loads were on the road that Ibn Jubayr gave up counting them. He saw some left at the wayside, untouched, until their owner sent another camel.', at: [-7.2, 1.6, 12.4] },
+    { label: 'Bales of pepper', note: 'Ibn Jubayr tried to count the caravans on the road and could not; pepper was the commonest load. He saw some left unguarded at the wayside where a camel had tired, safe until the owner had it fetched.', at: [-7.2, 1.6, 12.4] },
   ],
   build,
 };

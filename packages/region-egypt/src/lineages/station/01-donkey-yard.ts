@@ -95,7 +95,7 @@ export const donkeyYard: BuildingDef = {
   date: 'about 1950 BC',
   summary:
     'East of the town a dry valley opens and a track begins. It leads to the dark stone of the Wadi Hammamat and on to the Red Sea, some 170 km away. Ancient Koptos, on this bend, was where the king’s parties mustered for it. ' +
-    'Inscriptions cut in the valley tell of one of 3,000 men under an official called Henenu, about 2000 BC, and of one of more than 17,000 under Senwosret I, about 1930 BC. Whether the numbers are exact is another matter. ' +
+    'Inscriptions cut in the valley tell of one of 3,000 men under an official called Henenu, about 2000 BC, and of one of more than 17,000 under Senwosret I, about 1920 BC. Whether the numbers are exact is another matter. ' +
     'All water, bread and tools went on men’s and donkeys’ backs, for the camel was not yet in use here. No such yard has been found: this one is worked out from what the texts say was carried.',
   materials: ['mud brick and mud plaster', 'reed mats and palm poles', 'pottery jars', 'goatskin', 'acacia and imported timber'],
   modelledOn: 'No single site. The evidence is the inscriptions of the Wadi Hammamat, reasoned back to a mustering yard at Koptos. Donkeys and sledges are shown in tomb paintings and reliefs',

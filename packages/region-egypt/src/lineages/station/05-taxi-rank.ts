@@ -73,7 +73,7 @@ export const taxiRank: BuildingDef = {
   summary:
     'The road along the valley has been surfaced, and a car needs no timetable. Long French estate cars, Peugeots, stand in a row under the board of towns. They leave when seven passengers are aboard, or when somebody pays for the empty seats. ' +
     'The driver calls out where he is going, a boy ropes the bundles on the roof, and you sit in the back row if you came last. Two country buses take the heavier loads and those with more time than money. ' +
-    'The state built many such yards: a ticket office, a floor of asphalt and one long concrete canopy, thin and tipped up at the edges, which cost little and looked like the future.',
+    'Many towns were given a yard of this kind: a ticket office, a floor of asphalt and one long concrete canopy, thin and tipped up at the edges, which cost little and looked like the future.',
   materials: ['reinforced concrete', 'asphalt', 'plastered brick', 'steel', 'reed mats'],
   modelledOn: 'Generic: the shared-taxi and bus yards of provincial towns in the 1960s, not one particular yard',
   lookFor: [
