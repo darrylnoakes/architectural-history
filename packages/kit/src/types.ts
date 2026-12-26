@@ -244,7 +244,7 @@ export interface Road {
   until?: number;
 }
 
-export type TreeKind = 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive';
+export type TreeKind = 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive' | 'palm' | 'acacia';
 
 /**
  * Something in the landscape that is not a plot building: a standing stone, a viaduct, street lamps,

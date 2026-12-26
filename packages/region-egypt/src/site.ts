@@ -20,6 +20,10 @@ export const site: Site = {
   barren: [P.desertSand, P.desertGravel, P.cliffLimestone],
   roads: [],
   squares: [],
-  trees: [],
+  trees: [
+    { kind: 'palm', share: 6 },
+    { kind: 'acacia', share: 2 },
+    { kind: 'round', share: 1 },
+  ],
   props: [],
 };

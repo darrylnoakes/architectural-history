@@ -1000,12 +1000,12 @@ export class Builder {
    */
   tree(
     h: number,
-    o?: Opts & { kind?: 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive'; color?: number },
+    o?: Opts & { kind?: 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive' | 'palm' | 'acacia'; color?: number },
   ): this {
     const kind = o?.kind ?? 'round';
     const col =
       o?.color ??
-      (kind === 'conifer' ? P.leafDark : kind === 'cypress' ? P.cypress : kind === 'pine' ? P.leafDark : kind === 'olive' ? P.olive : P.leaf);
+      (kind === 'conifer' ? P.leafDark : kind === 'cypress' ? P.cypress : kind === 'pine' ? P.leafDark : kind === 'olive' ? P.olive : kind === 'palm' ? 0x5f7d48 : kind === 'acacia' ? 0x77854f : P.leaf);
     this.group({ at: o?.at, rotY: this.rng() * 6.28 }, () => {
       if (kind === 'bush') {
         this.blob(h * 0.6, col, { at: [0, h * 0.45, 0], stretch: [1.2, 0.8, 1.2] });
@@ -1032,6 +1032,24 @@ export class Builder {
         this.cyl(h * 0.07, h * 0.4, 0x7a6a58, { segs: 5, rTop: h * 0.05 });
         this.blob(h * 0.36, col, { at: [0, h * 0.64, 0], stretch: [1.2, 0.8, 1.2] });
         this.blob(h * 0.22, col, { at: [-h * 0.2, h * 0.52, h * 0.08] });
+        return;
+      }
+      if (kind === 'palm') {
+        // a date palm: a thin bare trunk and a head of fronds, the upper ones rising and the lower drooping
+        const H = h * 0.8;
+        this.cyl(h * 0.026, H, 0x8a7558, { segs: 5, rTop: h * 0.02 });
+        for (let i = 0; i < 11; i++) {
+          const low = i >= 5;
+          this.group({ at: [0, H, 0], rotY: i * 2.4 }, () => {
+            this.cone(h * (low ? 0.055 : 0.048), h * (low ? 0.31 : 0.27), col, { rot: [low ? 1.95 : 1.05, 0, 0], segs: 3 });
+          });
+        }
+        return;
+      }
+      if (kind === 'acacia') {
+        // a thorn tree of the desert edge: a short forked trunk and a wide flat head
+        this.cyl(h * 0.05, h * 0.5, 0x6f5f4c, { segs: 5, rTop: h * 0.035 });
+        this.blob(h * 0.42, col, { at: [0, h * 0.62, 0], stretch: [1.35, 0.4, 1.35] });
         return;
       }
       if (kind === 'poplar') {
