@@ -16,7 +16,7 @@ export const stateMosque: BuildingDef = {
   style: 'Neo-Mamluk',
   date: '1948',
   summary:
-    'The old shrine has been pulled down on the king’s order and a great mosque built in its place, round the grave that has not moved. ' +
+    'The old shrine has been pulled down and a great mosque built in its place, round the grave that has not moved. ' +
     'Pointed windows, striped arches, stepped merlons and minarets of three stages come from the Cairo of the Mamluks, by way of fifty years of drawings and repairs, but the frame is reinforced concrete and the stone is a facing. ' +
     'The court is roofed, with a raised lantern in the middle, and a wide paved square has been cleared in front for the festival crowds.',
   materials: ['reinforced concrete', 'limestone facing', 'red and cream striped arches', 'coloured glass and gypsum', 'marble'],

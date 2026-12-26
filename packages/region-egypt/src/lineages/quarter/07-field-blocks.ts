@@ -33,7 +33,7 @@ export const fieldBlocks: BuildingDef = {
   summary:
     'Once the High Dam had ended the flood, a house could stand on a field, and a field sold for building was worth many times what it earned as clover. The strips were cut into plots and the plots built on edge to edge, so the lanes run where the irrigation ditches ran and are no wider than they need to be. ' +
     'Each block belongs to one family and goes up a floor at a time, as sons marry and money comes, much of it from years of work in the Gulf or in Libya. ' +
-    'Building on farmland was against the law from the 1960s and more strictly so later, but it did not stop. Nobody planned these streets, yet far more Egyptians live in places like this than in flats built by the state.',
+    'Building on farmland has long been restricted by law, and since 1983 forbidden with few exceptions, but it did not stop. Nobody planned these streets, yet far more Egyptians live in places like this than in flats built by the state.',
   materials: ['reinforced concrete frame', 'hollow and solid red brick', 'cement render on the front only', 'steel shutters'],
   lookFor: [
     { label: 'Frame and infill', note: 'Grey concrete carries the building. The red brick only fills the gaps, and is left bare where no visitor will see it.', at: [-10.2, 7.2, 11] },

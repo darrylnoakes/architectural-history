@@ -39,7 +39,7 @@ export const newGourna: BuildingDef = {
     { label: 'Claustra', note: 'Screens of brick set in triangles let air into rooms and loggias and keep out the glare.', at: [10.3, 1.9, 0] },
   ],
   modelledOn:
-    'New Gourna, opposite Luxor, by Hassan Fathy, 1945 to 1949. The dome, the outside stair and the square minaret of the mosque, the vaults and the claustra are taken from it, in simplified form and at about two thirds of the size; the grouping round this square is invented. He told the story himself in “Gourna: A Tale of Two Villages” (Cairo, 1969), printed again in Chicago in 1973 as “Architecture for the Poor”.',
+    'New Gourna, opposite Luxor, by Hassan Fathy, designed in 1945 and built from 1946 to 1949. The dome, the outside stair and the square minaret of the mosque, the vaults and the claustra are taken from it, in simplified form and at about two thirds of the size; the grouping round this square is invented. He told the story himself in “Gourna: A Tale of Two Villages” (Cairo, 1969), printed again in Chicago in 1973 as “Architecture for the Poor”.',
   influences: ['fathy-earth'],
   revisions: [
     { year: 2021, note: 'The Ministry of Culture and UNESCO, who began work in 2018, finished a first phase of restoration in 2021: the mosque has been repaired and replastered. Of the houses Fathy built, many had by then been altered or replaced in concrete and fired brick.' },
