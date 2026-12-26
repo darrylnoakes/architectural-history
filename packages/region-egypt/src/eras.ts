@@ -1,4 +1,4 @@
-import { P, type Era } from '@ah/kit';
+import { P, mix, type Era } from '@ah/kit';
 
 /*
  * Dates before 664 BC follow Shaw (ed.), The Oxford History of Ancient Egypt, and are approximate.
@@ -6,8 +6,10 @@ import { P, type Era } from '@ah/kit';
  * then durum), barley, flax and clover; perennial canals bring cotton and, on this stretch, cane.
  * Tree cover is low throughout: the palms, acacias and figs are planted by the town plan.
  */
-const EMMER = [P.wheatStubble, P.papyrusGreen, P.floodSilt, P.wheatRipe, P.wheatGreen];
-const BASIN = [P.berseemGreen, P.wheatGreen, P.wheatRipe, P.floodSilt, P.wheatStubble];
+/** Wet black mud, not yet green: a little lighter than the silt itself, so that no field is a hole in the ground. */
+const SILT = mix(P.floodSilt, P.wheatStubble, 0.32);
+const EMMER = [P.wheatStubble, P.papyrusGreen, SILT, P.wheatRipe, P.wheatGreen];
+const BASIN = [P.berseemGreen, P.wheatGreen, P.wheatRipe, SILT, P.wheatStubble];
 const COTTON = [P.berseemGreen, P.wheatGreen, P.cottonField, P.caneGreen, P.wheatRipe];
 const CANE = [P.caneGreen, P.caneGreen, P.berseemGreen, P.wheatGreen, P.wheatStubble];
 
@@ -25,7 +27,7 @@ export const eras: Era[] = [
     traits: ['Sunken huts of posts and daub', 'Shrines of poles and matting', 'Pillared timber halls', 'Pit graves in the gravel', 'Vats and kilns set in mud'],
     materials: ['Reeds and matting', 'Nile mud', 'Acacia and tamarisk posts', 'The first sun-dried bricks'],
     color: 0x8f7a4e,
-    env: { streets: 'track', treeCover: 0.16, ground: P.nileMud, fields: P.wheatStubble, fieldTones: EMMER, extent: 80, fieldSize: [24, 30], farmed: 0.45 },
+    env: { streets: 'track', treeCover: 0.16, ground: P.nileMud, fields: P.wheatStubble, fieldTones: EMMER, extent: 80, built: [[5, -24, 100], [166, 14, 26]], fieldSize: [24, 30], farmed: 0.45 },
   },
   {
     id: 'early-dynastic',
@@ -40,7 +42,7 @@ export const eras: Era[] = [
     traits: ['Niched "palace facade" walls', 'Large flat-topped tombs', 'Thick double enclosure walls', 'Small shrines on clean sand', 'Round silos'],
     materials: ['Mud brick', 'White gypsum and mud plaster', 'Palm logs and reed mats', 'A little limestone and granite'],
     color: 0xa8763e,
-    env: { streets: 'track', treeCover: 0.14, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 90, fieldSize: [30, 36], farmed: 0.6 },
+    env: { streets: 'track', treeCover: 0.14, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 90, built: [[10, -22, 108], [-110, 14, 46], [166, 14, 26]], fieldSize: [30, 36], farmed: 0.6 },
   },
   {
     id: 'old-kingdom',
@@ -55,7 +57,7 @@ export const eras: Era[] = [
     traits: ['Town walls with round bastions', 'Mastaba tombs with false doors', 'A provincial step pyramid', 'Governors’ palaces with wooden columns', 'Round silos on platforms'],
     materials: ['Mud brick', 'Local limestone in clay mortar', 'Wooden columns on stone bases', 'Mud-brick vaults'],
     color: 0xc79a4b,
-    env: { streets: 'track', treeCover: 0.14, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 105, fieldSize: [40, 44], farmed: 0.75 },
+    env: { streets: 'track', treeCover: 0.14, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 105, built: [[14, -22, 118], [-110, 8, 66], [166, 14, 34]], fieldSize: [40, 44], farmed: 0.75 },
   },
   {
     id: 'first-intermediate',
@@ -70,7 +72,7 @@ export const eras: Era[] = [
     traits: ['Tombs of local rulers', 'Rock tombs behind rows of pillars', 'Painted wooden coffins and slabs', 'Older buildings patched'],
     materials: ['Mud brick', 'Rock cut from the cliff', 'Painted plaster'],
     color: 0x9a6a44,
-    env: { streets: 'track', treeCover: 0.13, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 95, fieldSize: [40, 44], farmed: 0.6 },
+    env: { streets: 'track', treeCover: 0.13, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 95, built: [[14, -22, 118], [-110, 8, 66], [166, 14, 34]], fieldSize: [40, 44], farmed: 0.6 },
   },
   {
     id: 'middle-kingdom',
@@ -85,7 +87,7 @@ export const eras: Era[] = [
     traits: ['Limestone temples with pillared porticoes', 'Planned towns in straight rows', 'Rock tombs behind a porch', 'Columned halls for mayors', 'Mud-brick vaults over rooms'],
     materials: ['Fine limestone', 'Mud brick', 'Slim painted wooden columns', 'Cut rock'],
     color: 0xd2b26b,
-    env: { streets: 'mud', treeCover: 0.15, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 115, fieldSize: [44, 50], farmed: 0.8 },
+    env: { streets: 'mud', treeCover: 0.15, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 115, built: [[14, -22, 118], [-110, 8, 66], [166, 14, 34]], fieldSize: [44, 50], farmed: 0.8 },
   },
   {
     id: 'new-kingdom',
@@ -100,7 +102,7 @@ export const eras: Era[] = [
     traits: ['The pylon and its flagstaffs', 'Papyrus-bud columns', 'Halls lit by high side windows', 'Villas with chapels and pools', 'Roof vents facing north'],
     materials: ['Silsila sandstone', 'Aswan granite', 'Lebanese cedar', 'Mud brick, whitewashed', 'Blue and green faience'],
     color: 0x2f7f93,
-    env: { streets: 'mud', treeCover: 0.18, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 140, fieldSize: [48, 56], farmed: 0.9 },
+    env: { streets: 'mud', treeCover: 0.18, ground: P.mudBrickPale, fields: P.wheatStubble, fieldTones: EMMER, extent: 140, built: [[14, -22, 140], [-110, -10, 90], [140, 0, 90]], fieldSize: [48, 56], farmed: 0.9 },
   },
   {
     id: 'late',
@@ -114,7 +116,7 @@ export const eras: Era[] = [
     traits: ['Enclosure walls in waving courses', 'Tower houses on cellular bases', 'The first birth houses', 'Tall stone gates with a hollow cornice'],
     materials: ['Mud brick in vast quantities', 'Sandstone', 'Hard dark stones', 'Palm-log ties in the walls'],
     color: 0x7a6a8e,
-    env: { streets: 'mud', treeCover: 0.17, ground: P.mudBrickEgypt, fields: P.wheatStubble, fieldTones: EMMER, extent: 135, fieldSize: [48, 56], farmed: 0.85 },
+    env: { streets: 'mud', treeCover: 0.17, ground: P.mudBrickEgypt, fields: P.wheatStubble, fieldTones: EMMER, extent: 135, built: [[14, -22, 140], [-110, -10, 90], [140, 0, 90]], fieldSize: [48, 56], farmed: 0.85 },
   },
   {
     id: 'ptolemaic',
@@ -129,7 +131,7 @@ export const eras: Era[] = [
     traits: ['Screen walls between columns', 'Composite plant capitals', 'Temple roofs with kiosks and stairs', 'Nilometers', 'The ox-driven waterwheel'],
     materials: ['Silsila sandstone', 'Mud brick', 'Painted plaster', 'Bronze and iron tools'],
     color: 0x3f6fa0,
-    env: { streets: 'mud', treeCover: 0.19, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 160, fieldSize: [48, 60] },
+    env: { streets: 'mud', treeCover: 0.19, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 160, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [48, 60] },
   },
   {
     id: 'roman',
@@ -144,7 +146,7 @@ export const eras: Era[] = [
     traits: ['Colonnaded street with shops', 'Vaulted baths with heated floors', 'Desert road stations', 'A walled fort with round towers', 'Tall houses on vaulted cellars'],
     materials: ['Fired red brick and lime mortar', 'Sandstone and limestone', 'Aswan granite columns', 'Mud brick', 'Window glass, rarely'],
     color: 0xb04f3c,
-    env: { streets: 'paved', treeCover: 0.2, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 205, fieldSize: [48, 60] },
+    env: { streets: 'paved', treeCover: 0.2, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 205, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [48, 60] },
   },
   {
     id: 'late-antique',
@@ -159,7 +161,7 @@ export const eras: Era[] = [
     traits: ['Basilicas of reused stone', 'Three-apsed sanctuaries with shell niches', 'Walled monasteries', 'Domed tomb chapels', 'Dwellings in and round old temples'],
     materials: ['Blocks and columns from older buildings', 'Fired and mud brick', 'Painted plaster', 'Timber roofs'],
     color: 0x8a3f5c,
-    env: { streets: 'paved', treeCover: 0.18, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 180, fieldSize: [46, 56] },
+    env: { streets: 'paved', treeCover: 0.18, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 180, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [46, 56] },
   },
   {
     id: 'early-islamic',
@@ -174,7 +176,7 @@ export const eras: Era[] = [
     traits: ['Mosques of reused columns, without minarets', 'Tall narrow houses', 'Keeps in the monasteries', 'Houses inside the old temple', 'Sugar cane arrives'],
     materials: ['Mud brick', 'Palm trunks', 'Columns from temples and churches', 'Carved stucco'],
     color: 0x5f7d57,
-    env: { streets: 'mud', treeCover: 0.17, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 145, fieldSize: [46, 56], farmed: 0.85 },
+    env: { streets: 'mud', treeCover: 0.17, ground: P.mudBrickEgypt, fields: P.wheatRipe, fieldTones: BASIN, extent: 145, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [46, 56], farmed: 0.85 },
   },
   {
     id: 'fatimid',
@@ -189,7 +191,7 @@ export const eras: Era[] = [
     traits: ['Minarets of square base and tapering shaft', 'Keel arches', 'Domes on drums with horned corners', 'Covered market streets', 'Domes over the altars of churches'],
     materials: ['Fired brick with timber courses', 'Mud brick', 'Carved stucco', 'Teak and acacia'],
     color: 0x3d8a6b,
-    env: { streets: 'mud', treeCover: 0.18, ground: P.mudBrickEgypt, fields: P.wheatGreen, fieldTones: BASIN, extent: 170, fieldSize: [46, 56] },
+    env: { streets: 'mud', treeCover: 0.18, ground: P.mudBrickEgypt, fields: P.wheatGreen, fieldTones: BASIN, extent: 170, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [46, 56] },
   },
   {
     id: 'mamluk',
@@ -204,7 +206,7 @@ export const eras: Era[] = [
     traits: ['Striped masonry (ablaq)', 'Stalactite portals', 'Carved and ribbed domes', 'Four-hall law schools', 'Inns round a court', 'Sugar presses'],
     materials: ['Limestone and fired brick in stripes', 'Marble panels', 'Turned wood', 'Mud brick'],
     color: 0x9c4a3a,
-    env: { streets: 'mud', treeCover: 0.18, ground: P.mudBrickEgypt, fields: P.wheatGreen, fieldTones: [P.berseemGreen, P.wheatGreen, P.caneGreen, P.wheatRipe, P.floodSilt], extent: 175, fieldSize: [46, 56] },
+    env: { streets: 'mud', treeCover: 0.18, ground: P.mudBrickEgypt, fields: P.wheatGreen, fieldTones: [P.berseemGreen, P.wheatGreen, P.caneGreen, P.wheatRipe, P.floodSilt], extent: 175, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [46, 56] },
   },
   {
     id: 'ottoman',
@@ -219,7 +221,7 @@ export const eras: Era[] = [
     traits: ['Mashrabiya: windows of turned wood', 'Wikala: warehouse and lodging round a court', 'Fountain with a school above', 'Pigeon towers', 'Quarter gates shut at night'],
     materials: ['Mud brick', 'Fired brick with timber courses', 'Turned wood', 'Palm logs', 'Limewash'],
     color: 0x4a7f8c,
-    env: { streets: 'mud', treeCover: 0.2, ground: P.mudBrickEgypt, fields: P.berseemGreen, fieldTones: BASIN, extent: 170, fieldSize: [44, 54] },
+    env: { streets: 'mud', treeCover: 0.2, ground: P.mudBrickEgypt, fields: P.berseemGreen, fieldTones: BASIN, extent: 170, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45]], fieldSize: [44, 54] },
   },
   {
     id: 'khedival',
@@ -234,7 +236,7 @@ export const eras: Era[] = [
     traits: ['Long plastered ranges with shutters', 'State mills and barracks', 'Estate hamlets in rows', 'Steam pumps', 'Temples cleared of sand and houses'],
     materials: ['Plastered mud brick', 'Fired brick', 'Imported iron and glass', 'Painted shutters'],
     color: 0xc48a3c,
-    env: { streets: 'mud', treeCover: 0.23, ground: P.mudBrickEgypt, fields: P.berseemGreen, fieldTones: COTTON, extent: 195, fieldSize: [44, 60] },
+    env: { streets: 'mud', treeCover: 0.23, ground: P.mudBrickEgypt, fields: P.berseemGreen, fieldTones: COTTON, extent: 195, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45], [300, 0, 90]], fieldSize: [44, 60] },
   },
   {
     id: 'occupation',
@@ -249,7 +251,7 @@ export const eras: Era[] = [
     traits: ['Fired-brick public buildings with verandas', 'Neo-Mamluk mosques and palaces', 'Neo-Pharaonic schools', 'Twin-towered churches', 'Art Deco shops and cinemas', 'Factory chimneys'],
     materials: ['Fired brick and stucco', 'Iron and steel trusses', 'Louvred shutters', 'The first reinforced concrete'],
     color: 0x8f5a3a,
-    env: { streets: 'macadam', treeCover: 0.24, ground: P.mudPlasterNile, fields: P.caneGreen, fieldTones: CANE, extent: 270, fieldSize: [40, 80] },
+    env: { streets: 'macadam', treeCover: 0.24, ground: P.mudPlasterNile, fields: P.caneGreen, fieldTones: CANE, extent: 270, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45], [310, -30, 150], [-335, -255, 62], [225, 90, 70]], fieldSize: [40, 80] },
   },
   {
     id: 'republic',
@@ -264,7 +266,7 @@ export const eras: Era[] = [
     traits: ['Concrete frames and sun breakers', 'Walk-up flats in rows', 'Cooperatives', 'Canals full all year', 'The first houses on the fields'],
     materials: ['Reinforced concrete', 'Red brick from field silt', 'Pale paint', 'Terrazzo'],
     color: 0x5a7fa6,
-    env: { streets: 'tarmac', treeCover: 0.24, ground: P.mudPlasterNile, fields: P.caneGreen, fieldTones: CANE, extent: 340, fieldSize: [36, 90] },
+    env: { streets: 'tarmac', treeCover: 0.24, ground: P.mudPlasterNile, fields: P.caneGreen, fieldTones: CANE, extent: 340, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45], [310, -30, 170], [-335, -255, 62], [225, 90, 80], [400, 50, 90], [-290, 80, 60]], fieldSize: [36, 90] },
   },
   {
     id: 'open-door',
@@ -279,6 +281,6 @@ export const eras: Era[] = [
     traits: ['Unfinished frames with red-brick infill', 'Satellite dishes and roof tanks', 'Mosques under blocks of flats', 'Cruise boats moored side by side', 'State housing in the desert', 'Tuk-tuks'],
     materials: ['Reinforced concrete', 'Hollow red brick', 'Ceramic tile', 'Aluminium windows', 'Blue glass'],
     color: 0xb8623f,
-    env: { streets: 'tarmac', treeCover: 0.22, ground: P.mudPlasterNile, fields: P.caneGreen, fieldTones: CANE, extent: 430, fieldSize: [30, 90] },
+    env: { streets: 'tarmac', treeCover: 0.22, ground: P.mudPlasterNile, fields: P.caneGreen, fieldTones: CANE, extent: 430, built: [[20, -22, 170], [-110, -10, 105], [130, 0, 120], [80, -122, 70], [-112, -485, 45], [310, -30, 185], [-335, -255, 62], [225, 90, 90], [410, 30, 130], [-290, 70, 70], [360, -232, 75], [-60, -150, 70], [-60, -240, 40]], fieldSize: [30, 90] },
   },
 ];

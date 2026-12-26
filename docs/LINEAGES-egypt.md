@@ -216,33 +216,50 @@ and `revisions`. The tables give them after **Fate**. In them:
 
 ## The town plan
 
-Provisional: the planner finalises it in `site.ts`, `plots.ts` and files under `town/`. World axes: +x east, +z south.
+As built in `site.ts`, `plots.ts` and the files under `town/`. World axes: +x east, +z south; figures are metres. The
+site is about 1,300 by 1,200 m; `town/plan.ts` holds the frame, and every other file takes its lines from there.
 
-- **The river** runs along x across the north of the map, flowing from east to west, about 110 m wide (`half` 55): a
-  tenth of its true width, as the valley is squeezed to a twentieth of its own. Water stands at y = -1.2.
-- **The mound.** The town stands on the south bank, some 350 m from the river, on a mound of its own ruins,
-  joined to the river by a canal and basin, later by a street to the quay. It is a small walled town in the Old
-  Kingdom, larger in the New Kingdom, largest under the Romans, small from the 700s to the 900s, a busy port again
-  from about 1050 to 1350.
-- **The plain** between town and river and to east and west is basins divided by dikes that carry the paths. Nothing
-  but field shelters, saqiyas and villages on their own small mounds stands there before the 1960s.
-- **The desert edge** is about 500 m from the river. On the gravel: the cemeteries (`tomb`), the step pyramid
-  (`hall`), the Roman forts, the monastery (`church`). Then the cliff, 40 to 60 m high, with rock tombs cut in its
-  foot. Beyond the cultivation the ground is sand and gravel and nothing grows wild.
-- **The temple** stands at the south-west edge of the mound inside its own wall, its gate facing north down a
-  processional way to the quay.
-- **The medieval port**: Friday mosque, market, funduq and citadel on the river side of the mound; the Coptic quarter
-  with its hidden church to the south. The desert road to the Red Sea leaves from the east, past the caravan yard
-  (`station`).
-- **From 1805** the state builds outside the old town to the east: barracks, mudiriya, cotton mill. **From 1896** the
-  railway runs east to west between town and desert, crossing the river by its own bridge in the west; station,
-  police post, schools and new streets lie along it. Hotels and the steamer landing are on the bank; the sugar
-  factory and its rows are downstream (west); the barrage is upstream at the east edge.
-- **After 1952** walk-ups and the governorate building go up by the railway; after the 1960s the fields fill with
-  red-brick houses; the smelter and the desert town lie to the south-east on the desert highway.
-- **Harbour plots.** The `harbour` lineage crosses the whole river (`river: [-55, 55]`), so the planner needs **three**
-  of its plots: the town landing (all the open stages), the railway bridge, and the barrage. Each is a full crossing
-  with `rotY` 180 and must be centred on the river's line.
+- **The river** runs along x at z = -350, flowing from east to west, 110 m wide (`half` 55): a tenth of its true width,
+  as the valley is squeezed to a twentieth of its own. It bends north beyond x = ±490. Water stands at y = -1.2. The
+  far bank has a strip of fields, five farms, a village on the lane at x = -112, and bare hills behind.
+- **The mound** (kom) is 3 m high and flat on top: x -168 to 192, z -105 to 85, with a spur to the north-east (x -10
+  to 190, to z = -150) for the river port of the Romans and the Middle Ages. The relief cannot change with time, so it has
+  its late height from the first; the huts of 3500 BC stand in its middle and the town spreads out over it.
+- **The old town.** The street from the river comes in at x = 50 through the town gate (z = -89) to the market in the
+  middle. Lanes run east and west (z = -66, -43, -4, 42, 81), with narrow alleys across. The governor's hall is at
+  (-42, -39), the bath at (129, 19), the craftsmen's yard at (166, 16), the Friday mosque from about AD 680 at (13, -33).
+- **The walls** follow the town: a palisade (3300 BC), a thick wall with round towers (2650 BC), both round x -67 to 95,
+  z -89 to 44; a heap of melted brick; the Romans' wall (AD 300), x -160 to 187, z -89 to 83, which takes in the temple;
+  a wall on the river side only (1100 to 1500); stumps after each.
+- **The temple** stands at (-110, 18) on the south-west of the mound inside its own wall. Its gate faces north down a
+  paved way with sphinxes (from about 1400 BC) to the landing at x = -110.
+- **Water in the plain.** A canal joins the river to a basin under the mound until about AD 880, then silts up and is
+  gardens. A basin canal runs east to west at z = -180 from about 2900 BC and carries water all year in later
+  times; dikes with paths on them divide the fields. Every street crosses on a culvert or bridge.
+- **The plain** has farms on their own ground, crops laid out in square basins until 1826 and in long strips of cane and
+  clover after it, threshing floors at the foot of the mound, palms on the banks.
+- **The desert edge** wavers about z = 148; there the ground rises 3 m to a gravel terrace. On it from west to east: the
+  dig house, the enclosure of an early king, the niched tomb, the terrace of the state's workers, the old cemetery, the
+  tomb chapels, the step pyramid, the Christian cemetery, the legion's fort, the saint's tomb, the Muslim cemetery, the
+  caravan yard, a desert station. The monastery is at (-118, 262).
+- **The cliff** begins about z = 335 and is some 50 m high in two steps, with a dry valley in the west. The rock tomb
+  is cut in its foot at x = -60; the well shrine is in the wall of the wide dry valley at (575, 330), by which the desert
+  road leaves for the Red Sea.
+- **From 1826** the state builds east of the mound on the straight avenue at x = 262: barracks, mudiriya, a cotton mill.
+  **From 1896** the railway runs along z = 127 between town and desert and turns north to cross the river by its own
+  bridge at x = -455; the station is at x = 225, and Railway Street, a second avenue (x = 365) and the new quarter lie about
+  it. The corniche (z = -254) carries the hotels; the sugar factory and its rows are downstream; the barrage (1930) is at
+  x = 468.
+- **After 1952** walk-ups stand by the railway in the west and the governorate by the second avenue; from the 1970s red-brick
+  houses line every road over the fields; the desert highway, the smelter and a block of the desert town are in the south-east.
+- **Growth and shrinking.** Some 28 houses stand in 3500 BC, about 170 inside and outside the walls in AD 500. Some 27 house
+  plots are given up between 660 and 980 and 19 more after 1400, and the port on the spur falls empty from the 1260s to 1690;
+  houses struck in 1348, about 1370, 1769 and 1799 stay ruins until they are rebuilt. Some 47 mud houses of the 1700s
+  to 1950s are kept to today.
+- **Facing.** The temple faces north to the river. Every church faces west, its altar to the east. Every mosque, and the
+  domed tombs, are turned to one direction of prayer (`QIBLA`, -2.18), askew to the streets. Houses face their lane.
+- **Harbour plots.** Three, each a full crossing centred on the river's line with `rotY` 180: the landing at x = -110,
+  the railway bridge and the barrage.
 
 ---
 
