@@ -22,7 +22,7 @@ const lineage: Lineage = {
     { from: -2950, def: broadRoomTemple, end: earlyBronze2500 },
     { from: -1600, def: standingStones, end: canaan1550 },
     { from: -1350, def: raisedTemple, end: bronze1150 },
-    { from: -900, def: altarShrine, end: shrineEnd },
+    { from: -800, def: altarShrine, end: shrineEnd },
     { from: 205, builtUntil: 250, def: podiumTemple, end: temples391 },
     { from: 1905, def: dugHighPlace },
   ],
