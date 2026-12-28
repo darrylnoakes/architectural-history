@@ -10,9 +10,9 @@ export const gardenVilla: BuildingDef = {
     'Vera and Chaim Weizmann asked the architect Erich Mendelsohn for a house on a hill beside the research institute in Rehovot. Mendelsohn, a German Jew who had left his country in 1933, set low white wings on three sides of a court with a pool, and put a round stair tower in the middle. ' +
     'It borrows from two worlds: the closed walls and shaded court of older houses here, and the smooth forms of modern Europe. Weizmann, a chemist and Zionist leader, became the first president of Israel in 1949 and lived here until his death in 1952. ' +
     'The model is smaller than the house and simplified.',
-  materials: ['concrete frame', 'silicate brick', 'white plaster', 'steel windows'],
+  materials: ['concrete', 'white plaster', 'steel windows'],
   modelledOn:
-    'The house Erich Mendelsohn designed for Vera and Chaim Weizmann, asked for in 1934, built in 1936 and taken over by its owners in January 1937. They lived in it all year only after the Second World War. The arrangement of wings, court, pool, stair tower and portholes follows photographs and descriptions; sizes, rooms and the back are approximate.',
+    'The house Erich Mendelsohn designed for Vera and Chaim Weizmann, asked for in 1934, built in 1936 and taken over by its owners in January 1937. From 1949 to 1952 it was also the president’s official residence. The arrangement of wings, court, pool, stair tower and portholes follows photographs and descriptions; sizes, rooms and the back are approximate.',
   influences: ['white-city'],
   lookFor: [
     { label: 'Stair tower', note: 'A spiral stair climbs inside a drum lit by tall narrow slits. From the garden it is seen again in the water of the pool.', at: [0, 8.6, -4.2] },

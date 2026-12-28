@@ -14,7 +14,7 @@ export const romanBridge: BuildingDef = {
   summary:
     'Rome builds roads in this country so that legions can move in any weather, and a road that stops for a flood is no use to them. ' +
     'Two round arches of cut stone stand on one pier in the bed, and the paved way over them is nearly level. ' +
-    'The oldest dated milestone of the province is of AD 69, and many more were set up about 129 and 130, when the emperor Hadrian visited. ' +
+    'The oldest dated milestone of the province is of AD 69, from the north near Afula, and many more were set up about 129 and 130, when the emperor Hadrian visited. ' +
     'Whether there was a Roman bridge at Lydda, called Diospolis from about 200, is not certain: the Mamluk bridge there is believed by some to stand on Roman foundations, but no Roman masonry has been proved.',
   materials: ['squared limestone blocks', 'lime mortar and rubble fill', 'limestone paving slabs'],
   modelledOn: 'Generic: the common small bridge of a Roman road. That one stood at this crossing is a conjecture',

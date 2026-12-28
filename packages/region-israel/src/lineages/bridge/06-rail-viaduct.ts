@@ -17,9 +17,9 @@ export const railViaduct: BuildingDef = {
     'The fast railway from Tel Aviv to Jerusalem runs as straight as the hills allow, for trains of 160 km an hour, so it crosses valleys high up instead of following them. ' +
     'The first trains ran between Ben Gurion Airport and Jerusalem in September 2018, and reached Tel Aviv in December 2019. ' +
     'Each span is one hollow concrete box, and single oval piers leave the ground open to fields and floods. ' +
-    'It is the first main line in the country with electric trains. The old railway takes a winding valley to the same city and needs well over an hour; this one takes about half of that.',
+    'It is the first main line in the country with electric trains. The old railway took a winding valley to the same city and needed well over an hour; this one takes about half an hour.',
   materials: ['prestressed concrete box girder', 'reinforced concrete piers', 'steel rails on ballast', 'galvanised steel masts', 'copper wire'],
-  modelledOn: 'Generic, after the viaducts of the Tel Aviv to Jerusalem railway. The longest, over the Ayalon valley near Latrun, is about 1.2 km long and up to 40 m high; this one stands at a third of that height, with spans about half the usual length',
+  modelledOn: 'Generic, after the viaducts of the Tel Aviv to Jerusalem railway. The longest, over the Ayalon valley near Latrun, is about 1.2 km long and 30 to 40 m high, with spans of 55 m; this one stands at about a third of that height, with much shorter spans',
   lookFor: [
     { label: 'Box girder', note: 'A closed hollow beam resists twisting when a train loads one side only. Its smooth underside has no ribs.', at: [2.9, 11.2, 11.0] },
     { label: 'Oval pier', note: 'One shaft with rounded ends lets the flood slide past. It widens at the top to seat the girder on its bearings.', at: [2.6, 5.0, 0] },

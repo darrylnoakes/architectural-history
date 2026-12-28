@@ -15,12 +15,12 @@ export const groveWell: BuildingDef = {
     'The heart of a bayyara, a walled orange grove with its own well. An orange tree must be watered all summer, so each grove needs a deep shaft and an animal to turn the wheel. A chain of pots fills a raised pool, and from there the water runs by its own weight along channels to every tree. ' +
     'Below are vaulted rooms for the workers and the tools; above, a cool room with a terrace where the owner’s family spent the summer. ' +
     'Oranges packed at Jaffa were being shipped to England by the 1850s. Arab growers founded most of the groves and bred the thick-skinned Jaffa orange; Jewish and German colonists learned the work from them and from their labourers. ' +
-    'Many such houses stood round Jaffa, Lydda and Ramla, and some dozens still stand, most of them in what is now Tel Aviv.',
+    'Many such houses stood round Jaffa, Lydda and Ramla, some two hundred of them near Jaffa alone in 1948. Few are left, and many of those are ruins.',
   materials: ['kurkar sandstone', 'lime plaster', 'timber wheel', 'clay pots', 'vines'],
   modelledOn: 'An invented example after surveyed well houses round Jaffa. The kinds of parts are usual; the plan differs from house to house.',
   revisions: [
     { year: 1905, note: 'In the early twentieth century many growers bought an engine, burning paraffin or heavy oil, to drive a pump. It stands in a shed beside the well, and its exhaust can be heard beating across the groves. The wheel is left in case it fails.' },
-    { year: 1935, note: 'By the 1930s the channels are of concrete and the fruit leaves in wooden cases, each orange in tissue paper. Citrus was the largest export of Palestine under the British Mandate, about half of it from Arab and half from Jewish groves.' },
+    { year: 1935, note: 'By the 1930s the channels are of concrete and the fruit leaves in wooden cases, each orange in tissue paper. Citrus was the largest export of Palestine under the British Mandate, roughly half of it from Arab and half from Jewish groves.' },
     { year: 1949, note: 'In July 1948 Israeli forces took the town, and on the army’s order most of its Arab inhabitants, the owners of this grove among them, were expelled eastwards. The grove passed to the state’s custodian of absentees’ property. The rooms were walled up, the pool stood dry, and many such groves were later built over.' },
   ],
   lookFor: [

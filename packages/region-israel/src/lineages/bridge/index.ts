@@ -29,7 +29,7 @@ const lineage: Lineage = {
       end: {
         year: 1190, fate: 'ruin',
         note:
-          'By the end of the twelfth century the old bridge is broken and the road goes through the bed again. This is a supposition: no source says when or how a Roman bridge here fell. Earthquakes struck the district in 1033 and 1068, and in 1191 Saladin had the castles of Ramla and Lydda pulled down.',
+          'By the end of the twelfth century the old bridge is broken and the road goes through the bed again. This is a supposition: no source says when or how a Roman bridge here fell. Earthquakes struck the district in 1033 and 1068, and in 1191 Saladin had the castle of Ramla and the church of Lydda pulled down.',
       },
       def: romanBridge,
     },

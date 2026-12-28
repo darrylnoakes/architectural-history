@@ -22,23 +22,23 @@ export const lionBridge: BuildingDef = {
   summary:
     'The Mamluk sultan Baybars rules from Cairo and needs Damascus within reach of his couriers and his army, so the road between them gets bridges that a flood cannot stop. ' +
     'This one has three pointed arches on two thick piers, and a roadway that rises gently to the middle. An inscription on each face, between two lions, names him and gives the date, the year 671 of the Muslim calendar. ' +
-    'Many of its blocks came from the Crusader cathedral of Saint George at Lydda, broken down in the wars of the century before. ' +
+    'Many of its blocks seem to have come from the Crusader cathedral of Saint George at Lydda, broken down in the wars of the century before. ' +
     'The bridge at Lod still carries a road, seven and a half centuries later.',
   materials: ['limestone blocks, many reused', 'rubble and lime mortar', 'fine limestone panels'],
   modelledOn:
-    'Jisr Jindas, on the wadi north of Lod, built in AH 671 (March or April 1273) for Baybars under the oversight of Ala al-Din Ali al-Sawwaq. The arches, the width, the panel and the lions follow it at about full size; heights and parapets are estimates, and its position over a narrower bed is ours',
+    'Jisr Jindas, on the wadi north of Lod, built in AH 671 (March or April 1273) for Baybars under the oversight of Ala al-Din Ali al-Suwwaq (the name is also read al-Sawwaq). The arches, the width, the panel and the lions follow it at about full size; heights and parapets are estimates, and its position over a narrower bed is ours',
   lookFor: [
     { label: 'Pointed arch', note: 'The middle arch is the widest, 5.5 m. A pointed arch pushes outward less than a round one of the same span, so the piers are under less strain.', at: [5.2, 1.6, 0] },
-    { label: 'Inscription and lions', note: 'A carved panel between two lions, on both faces. The lion was the badge of Baybars. Here the lions are plain blocks and the letters only strokes.', at: [5.35, 2.75, 1.0] },
+    { label: 'Inscription and lions', note: 'A carved panel between two lions, on both faces. The lion, which some call a panther, was the badge of Baybars; on the bridge it holds a paw over a small animal, taken to be a rat. Here the lions are plain blocks and the letters only strokes.', at: [5.35, 2.75, 1.0] },
     { label: 'Cutwater', note: 'Each pier has a pointed nose towards the hills, where the floods come from.', at: [6.7, 0.1, PIER] },
-    { label: 'Reused blocks', note: 'Paler, finer stones scattered in the faces stand for those taken from the cathedral. The French scholar Charles Clermont-Ganneau recognised them in the nineteenth century by the slanting tool marks of Crusader masons.', at: [5.15, 1.35, 9.3] },
+    { label: 'Reused blocks', note: 'Paler, finer stones scattered in the faces stand for those taken from the cathedral. The French scholar Charles Clermont-Ganneau, who saw the bridge in 1871, judged most of its stone to be Crusader work.', at: [5.15, 1.35, 9.3] },
     { label: 'Hump', note: 'The road climbs to clear the middle arch and sheds rain to both ends. Low solid parapets keep animals from going over.', at: [0, 2.5, 0] },
   ],
   influences: ['mamluk-manner'],
   revisions: [
     { year: 1870, note: 'The parapets have been mended and the way spread with broken stone for wheeled traffic, which came back to this road after the carriage road from Jaffa to Jerusalem was made in the late 1860s. The repair is typical, not recorded.' },
-    { year: 1920, note: 'Under the British Mandate the roadway is surfaced with tar, and iron rails are set on the parapets for safety. The details are typical of the time.' },
-    { year: 1990, note: 'The bridge carries a busy town road: it has lamps, painted lines and a road sign. Its name in Arabic, Jisr Jindas, comes from a village that stood beside it.' },
+    { year: 1920, note: 'Under the British Mandate the roadway is surfaced with tar, and iron rails are set on the parapets for safety. The date and the details are typical of the time, not recorded.' },
+    { year: 1990, note: 'The bridge carries a busy town road: it has lamps, painted lines and a road sign. The year is a round one, not a record. Its name in Arabic, Jisr Jindas, comes from a village that stood beside it.' },
   ],
   build(b) {
     b.noCollide();

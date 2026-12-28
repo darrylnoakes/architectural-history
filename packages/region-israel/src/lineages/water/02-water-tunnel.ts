@@ -36,8 +36,8 @@ export const waterTunnel: BuildingDef = {
   date: 'about 1700 to 1500 BC (disputed)',
   summary:
     'A stepped tunnel cut through the rock of the mound, down to water, from a pit just inside the gate. In a siege the townspeople could drink without leaving the walls. ' +
-    'The real one at Gezer is about 4.5 m wide and 7 m high at its mouth, slopes down at some 38 degrees and has been cleared to more than 40 m below the ground; the model is far shallower and gentler. ' +
-    'At Gezer some thousands of tons of rock were cut away with flint and bronze and carried out in baskets. ' +
+    'The real one at Gezer is about 4.5 m wide and 7 m high at its mouth, slopes down at some 38 degrees and has been cleared for more than 40 m of its length; the model is far shallower and gentler. ' +
+    'At Gezer perhaps two thousand tons of rock were cut away with flint and bronze and carried out in baskets. ' +
     'The recent excavators date it to the Middle Bronze Age, because its mouth lies beside the brick gate of that time and on the same level. Other scholars have proposed the Late Bronze Age or the Iron Age, and nothing found inside settles it.',
   materials: ['limestone and chalk bedrock', 'clay jars'],
   modelledOn:

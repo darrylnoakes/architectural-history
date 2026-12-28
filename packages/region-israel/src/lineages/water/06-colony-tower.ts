@@ -10,13 +10,13 @@ export const colonyTower: BuildingDef = {
   date: 'about 1925',
   summary:
     'An electric or oil-driven pump lifts water from a deep well into a concrete tank eighteen metres up, and from there it falls through pipes to a tap in every house. The tower was usually the tallest thing in a colony, and its landmark. ' +
-    'Water had decided whether a colony lived. At Rishon LeZion the settlers of 1882 bought it by the barrel until their well struck water in February 1883. A stone tower went up beside it in 1898, paid for by Baron Edmond de Rothschild. ' +
-    'From the 1920s reinforced concrete was cheaper, and nearly every village and farm built a drum on legs like this one.',
+    'Water had decided whether a colony lived. At Rishon LeZion the settlers of 1882 bought it by the barrel until their well struck water in February 1883. A water tower with stone pillars went up beside it in 1898, paid for by Baron Edmond de Rothschild. ' +
+    'From the 1920s reinforced concrete took over, and many colonies and farms built a drum on legs like this one.',
   materials: ['reinforced concrete', 'steel pipe and ladder', 'silicate brick', 'Marseilles tiles'],
-  modelledOn: 'A general example of the concrete towers of the 1920s to 1940s. Rishon LeZion’s own tower of 1898 is of stone, square and lower.',
+  modelledOn: 'A general example of the concrete towers of the 1920s to 1940s. Rishon LeZion’s own tower of 1898 is lower, about 11 m: a metal tank on four pillars of dressed sandstone.',
   influences: ['rothschild'],
   revisions: [
-    { year: 1936, note: 'During the Arab revolt of 1936 to 1939 many colonies kept a lookout on the water tower. This one has a ring of sandbags on the roof and a signalling lamp.' },
+    { year: 1936, note: 'During the Arab revolt of 1936 to 1939 some colonies kept a lookout on the water tower. This one has a ring of sandbags on the roof and a signalling lamp.' },
     { year: 1995, note: 'The national network and stronger pumps made the tank needless. By the 1990s it stood dry. The town cleaned and painted it, and lights it at night as a monument of its early years.' },
   ],
   lookFor: [

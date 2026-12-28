@@ -9,13 +9,13 @@ export const paintedMansion: BuildingDef = {
   summary:
     'A rich Jewish family of Herod’s time and after builds in the fashion of Rome and keeps the laws of its own people. The rooms stand round a paved court; the largest is a reception hall with walls painted in red and ochre panels under plaster moulded to look like cut stone. ' +
     'There are no people or animals in the paint or the mosaics, only leaves, rosettes and borders, because the commandment against images was read strictly. Ritual baths fill the side of the house on the other side of the court: one bath was ordinary, two or more a sign of means and of care for purity. ' +
-    'The type is known from Jerusalem. Nothing so fine has been found at Lydda, which was a district town. In the open view the roofs of the hall and the baths are taken off.',
+    'The type is known from Jerusalem. Nothing so fine has been found at Lydda, a district town, though part of a house of the first century or so with a patterned mosaic floor is known there. In the open view the roofs of the hall and the baths are taken off.',
   materials: ['limestone blocks, some with sunk margins', 'lime plaster and stucco', 'fresco paint', 'mosaic', 'timber beams and plaster roofs'],
   modelledOn:
     'The house called the Palatial Mansion in the Upper City of Jerusalem, excavated by Nahman Avigad between 1969 and 1983 and burnt when the Romans took the city in 70. Its hall, 11 by 6.5 metres, stood three metres high when dug, with its stucco and the charred roof beams on the floor. The hall here has nearly that size; the rest is smaller and simpler, and the upper floor is inferred.',
   influences: ['herod-rome'],
   lookFor: [
-    { label: 'Reception hall', note: 'Painted panels in red and ochre below, white plaster moulded like fine masonry above. Both were fashions of Italy, brought in by Herod’s court.', at: [-8.8, 2.5, -2.0] },
+    { label: 'Reception hall', note: 'Painted panels in red and ochre below, white plaster moulded like fine masonry above. The painted panels follow fashions of Italy taken up at Herod’s court; imitating masonry in plaster was an older Greek habit.', at: [-8.8, 2.5, -2.0] },
     { label: 'Rosette mosaic', note: 'Black, white and red stones set in a square with a flower in the middle. It shows no living creature.', at: [0.2, 0.3, 8.0] },
     { label: 'Ritual bath (mikveh)', note: 'Steps across the full width lead into water collected from rain. A low ridge down the middle, and here a double door, kept those going in apart from those coming out washed.', at: [6.7, 0.3, 3.4] },
     { label: 'Second bath', note: 'Another stepped pool in the same wing. Four were counted in the Jerusalem house. The pools here are two metres deep.', at: [6.7, 0.2, -4.4] },

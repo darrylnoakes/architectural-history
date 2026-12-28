@@ -23,7 +23,7 @@ const lineage: Lineage = {
       from: 300, builtUntil: 340, def: mosaicHouse,
       end: {
         year: 640, fate: 'ruin',
-        note: 'The house went out of use by degrees. Its walls were taken down for their stone in the fifth to seventh centuries, and a thick layer of packed earth was spread over the floors, which is why they survived. Paving and houses of the first Muslim century lie above it. No event is recorded and no exact date is known: the year is a convention.',
+        note: 'The house went out of use by degrees. A house of the fifth and sixth centuries kept to its lines. Under the first caliphs a thick layer of earth was spread over the mosaics, which is why they survived, and stone paving was laid on top. Many walls were taken out for their stone, at dates not known. No event is recorded: the year is a convention.',
       },
     },
     { from: 760, builtUntil: 1030, end: quake1068, def: receptionHouse },

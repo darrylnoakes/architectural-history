@@ -12,7 +12,7 @@ export const patricianHouse: BuildingDef = {
     'What excavation finds is the ground floor, the flat bases of the posts and the lowest steps of the stair. The upper rooms and the roof are worked out from the thickness of the walls and the burnt debris.',
   materials: ['field stone', 'sun-dried mud brick', 'mud plaster', 'timber posts and beams', 'brush and rolled earth'],
   modelledOn:
-    'Two houses one above the other at Tel Batash (biblical Timnah), twenty kilometres south of Lod, excavated by George Kelm and Amihai Mazar between 1977 and 1989: Building 475 of the 1400s BC and Building 315, built on its ruins and burnt in its turn in the 1300s BC. In the later one lay shattered jars, some with charred wheat, a skeleton on the floor of the pillared hall, and arrowheads. Who burnt it is not known. The size and the regular rows of posts are simplified here.',
+    'Two houses one above the other at Tel Batash (biblical Timnah), some twenty kilometres south of Lod, excavated by George Kelm and Amihai Mazar between 1977 and 1989: Building 475 of the 1400s BC and Building 315, built on its ruins and burnt in the 1300s BC. In the later one lay rows of shattered jars, some with charred wheat, and two skeletons were found with bronze arrowheads and spearheads. Who burnt it is not known. The size and the regular rows of posts are simplified here.',
   influences: ['egyptian-rule'],
   lookFor: [
     { label: 'Pillared hall', note: 'Two rows of timber posts on flat stone bases carry the floor above. The posts have rotted or burnt; the bases stay where they were set.', at: [3.3, 1.8, -3.6] },

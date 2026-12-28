@@ -15,18 +15,18 @@ export const pumpingStation: BuildingDef = {
     'From here on the town’s water comes from somewhere else. A pipeline from the springs of the Yarkon, at the north of this plain, to the Negev desert opened in July 1955. The National Water Carrier, which brings water from the Sea of Galilee some 130 km down the country, was joined to it in June 1964. ' +
     'Stations along the way lift the water over the hills and hold a few hours’ supply in covered tanks. ' +
     'The building is plain, but its roof is not: thin curved shells of concrete cover a wide hall with little steel, which was scarce, and the engineers were proud of them. ' +
-    'The scheme took a large part of the young state’s budget and set off a long dispute with its neighbours over the waters of the Jordan. The wells and springs of the plain sank, and many dried up.',
+    'The scheme was one of the costliest works of the young state. The wells and springs of the plain sank, and many dried up.',
   materials: ['reinforced concrete shells', 'glass', 'steel and concrete pipe', 'sprayed plaster'],
   modelledOn: 'An invented station of a usual kind. The shell roof and the sizes are typical of public works of the time and are not taken from one building. The first pipeline was 66 inches (1.7 m) across and the Carrier’s is 108 inches (2.7 m).',
   revisions: [
-    { year: 2010, note: 'Since 2005 large plants on the coast have made drinking water from the sea, and by the 2010s they supplied more than half of what the towns used. Water now runs inland through the old pipes, and a new building filters and tests it.' },
+    { year: 2010, note: 'Since 2005 large plants on the coast have made drinking water from the sea, and by the later 2010s, on most estimates, they supplied more than half of what the towns used. Water now runs inland through the old pipes, and a new building filters and tests it.' },
   ],
   lookFor: [
     { label: 'Shell roof', note: 'Five barrel shells of concrete, less than ten centimetres thick. The curve makes them stiff, as it does a sheet of paper.', at: [HX, 9.0, HZ + 6.7] },
     { label: 'Glazed strip', note: 'Windows fill the ends of the shells and run along under them, so the pumps stand in daylight.', at: [HX + 6, 7.2, HZ + 6.1] },
     { label: 'Pipes', note: 'Three pipes, each wide enough to walk in, come up to pass their valves and go down again. The rest of the line lies hidden under fields.', at: [-5.4, 2.6, 4] },
     { label: 'Covered tank', note: 'The roof keeps out light and dust. Mounded or round tanks like this hold the difference between night and day.', at: [TX, 4.9, TZ + 3] },
-    { label: 'Transformer yard', note: 'Lifting water takes power. In its early years the Carrier used a noticeable part of all the electricity in the country.', at: [12, 3.6, -11] },
+    { label: 'Transformer yard', note: 'Lifting water takes power. The state water company, Mekorot, is still among the largest users of electricity in the country.', at: [12, 3.6, -11] },
   ],
   build(b) {
     const plas = P.shikunPlaster, conc = P.concrete, white = P.concreteWhite;

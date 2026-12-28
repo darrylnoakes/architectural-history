@@ -16,15 +16,15 @@ export const groveMansion: BuildingDef = {
   influences: ['central-hall', 'marseilles-tiles'],
   lookFor: [
     { label: 'Triple arch', note: 'Three pointed arches on thin marble columns light the central hall. The same window faces the grove at the back, so air blows through.', at: [0, 8.2, 4.6] },
-    { label: 'Pyramid roof (lifted off here)', note: 'Red interlocking tiles were made near Marseilles and shipped as ballast. They let builders cover a wide house without vaults. A lantern on top lets out hot air.', at: [0, 11.4, 0.4] },
+    { label: 'Pyramid roof (lifted off here)', note: 'Red interlocking tiles were made near Marseilles and came by ship, often, it is said, as ballast. They let builders cover a wide house without vaults. A lantern on top lets out hot air.', at: [0, 11.4, 0.4] },
     { label: 'Painted rooms', note: 'Bands and panels in colour on plaster, over floors of patterned tiles. The best rooms also had painted ceilings.', at: [-6.4, 7.6, -9.7] },
-    { label: 'Well house and pool', note: 'An animal or, from about 1900, an engine raised water from the well into the pool. Channels then led it to each tree.', at: [-13.4, 1.9, -13.2] },
+    { label: 'Well house and pool', note: 'An animal or, later, an engine raised water from the well into the pool. Channels then led it to each tree.', at: [-13.4, 1.9, -13.2] },
     { label: 'Orange grove', note: 'The Shamouti orange, with a thick skin, survived weeks at sea. Every tree stands in its own earth basin.', at: [13.6, 2.6, -8] },
     { label: 'Marble stair', note: 'Family and guests entered above the packing and storage rooms of the ground floor.', at: [0, 1.6, 7.3] },
   ],
   revisions: [
     { year: 1935, note: 'The citrus trade is at its height. A concrete terrace on round posts and a garage for a motor car are added, and electric light.' },
-    { year: 1950, note: 'In July 1948 Israeli forces took the town and the villages round it, and on the army\'s order most of the Arab inhabitants, this family among them, were expelled eastwards. The state took over the grove. The house serves as a clinic and then a school; most of the trees have been cut down for housing.' },
+    { year: 1950, note: 'In July 1948 Israeli forces took the town, and on the army\'s order most of its Arab inhabitants, this family among them, were expelled eastwards. The house and grove passed to the state custodian of absentees\' property. In this invented example the house serves as a clinic and then a school; most of the trees have been cut down for housing.' },
   ],
   build(b) {
     const stone = tint(P.mizziLimestone, 0.03 + b.range(-0.01, 0.01)), trim = tint(P.melekeLimestone, 0.03), tile = P.marseillesTile, shut = P.shutterBlueLevant;

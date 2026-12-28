@@ -90,7 +90,7 @@ export const mosaicHouse: BuildingDef = {
     'In the open view the roof and two walls of the hall are taken away so that its floor can be seen from above; the court floor always lies open. The animals are shown only as flat patches of colour.',
   materials: ['plastered stone and mud brick', 'limestone columns', 'mosaic', 'fresco paint', 'timber roofs and clay tiles'],
   modelledOn:
-    'A house in Lod found in 1996 when a street was widened, and excavated by Miriam Avissar for the Israel Antiquities Authority. The hall floor, about 17 by 9 metres, was shown again in 2009, lifted, and brought back to a museum over the site that opened in 2022. The court floor to the south was uncovered in 2014 by Amir Gorzalczany. The hall, passage and court follow the excavated plan at about three quarters of its size; the columns, the walls and roofs, the kitchen yard and most of the east wing are worked out or guessed.',
+    'A house in Lod found in 1996 during work on a street, and excavated by Miriam Avissar for the Israel Antiquities Authority. The hall floor, about 17 by 9 metres, was uncovered again in 2009, lifted, shown in museums abroad, and brought back to a museum over the site that opened in 2022. The court floor to the south was met in 2009 and uncovered in full in 2014 by Amir Gorzalczany. The hall, passage and court follow the excavated plan at about three quarters of its size; the columns, the walls and roofs, the kitchen yard and most of the east wing are worked out or guessed.',
   influences: ['roman-city'],
   lookFor: [
     { label: 'Octagon and beasts', note: 'In the middle a lion and a lioness face each other across a stream, with other animals round them. A ring of small panels holds one creature each.', at: [-5.0, 0.35, -7.9] },
@@ -98,10 +98,10 @@ export const mosaicHouse: BuildingDef = {
     { label: 'Court mosaic', note: 'Nine medallions in three rows, with animals hunting, birds and fish. They face outwards, so that they could be seen from every side.', at: [-3.7, 0.35, 8.2] },
     { label: 'Columned court (peristyle)', note: 'Covered walks on four sides shade the rooms. The dig found one base in place and the trench where the others were robbed out.', at: [1.6, 2.6, 4.4] },
     { label: 'Painted walls', note: 'Pieces of painted plaster lay on the floors. The colours are from finds of the time, the pattern here is a guess.', at: [-8.7, 1.9, -7.9] },
-    { label: 'Footprints', note: 'When the hall floor was lifted, prints of bare feet and sandals were found in the bedding: the workmen had trodden the mortar flat before they set the stones.', at: [-1.9, 0.3, -11.6] },
+    { label: 'Footprints', note: 'When the hall floor was lifted, prints of bare feet and sandals were found in the bedding: the workmen had walked on the mortar while it was wet.', at: [-1.9, 0.3, -11.6] },
   ],
   revisions: [
-    { year: 500, note: 'About 500 the household is poorer or the house is shared. Rooms in the east wing have been altered and their floors raised, one walk of the court is walled up, and a new cistern has been cut through the edge of the court mosaic. The dig found such changes; the exact year is not known.' },
+    { year: 500, note: 'About 500 the household is poorer or the house is shared. Rooms in the east wing have been altered and their floors raised, one walk of the court is walled up, and a new cistern has been cut through the edge of the court mosaic. The dig found the raised floors and the cistern; the walled-up walk is a guess, and the exact year is not known.' },
   ],
   build(b) {
     const pl = plasterOf(b), tile = b.pick([P.romanTile, tint(P.romanTile, -0.03), tint(P.romanTile, 0.03)]), stone = P.mizziLimestone;

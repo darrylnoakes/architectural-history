@@ -18,7 +18,7 @@ export const girderBridge: BuildingDef = {
     'It crosses the wadi on wrought-iron girders, made in France, shipped to Jaffa and bolted together on stone piers. ' +
     'Each girder is a lattice of crossed bars between two flanges: almost as stiff as a solid plate, and far lighter to carry. There is no walkway.',
   materials: ['riveted wrought iron, painted', 'dressed limestone', 'timber sleepers', 'broken-stone ballast'],
-  modelledOn: 'The iron bridges of the Jaffa to Jerusalem railway, supplied by the Eiffel works. The three spans of 10 m and the stonework are typical, not those of one bridge',
+  modelledOn: 'The iron bridges of the Jaffa to Jerusalem railway, six of the seven longer ones supplied by the Eiffel company. The three spans of 10 m and the stonework are typical, not those of one bridge',
   lookFor: [
     { label: 'Lattice girder', note: 'Crossed bars riveted between a top and a bottom flange. The top is squeezed and the bottom stretched when a train passes.', at: [1.85, 1.7, 9.6] },
     { label: 'Narrow track', note: 'The rails are one metre apart. A narrow line can turn tighter bends, and the way up to Jerusalem is full of them.', at: [0.5, 1.75, 1.5] },
@@ -26,7 +26,7 @@ export const girderBridge: BuildingDef = {
     { label: 'Abutment', note: 'A stone wall holds back the end of the embankment and carries the outer end of the girder.', at: [2.7, 0.8, -ZA] },
   ],
   revisions: [
-    { year: 1920, note: 'Heavier plate girders of steel replace the lattices, and the rails are now 1.435 m apart, the standard gauge. The British army’s railway department relaid the line in 1920. Most of its iron bridges had been blown up in November 1917 by the retreating Ottoman side and were first replaced with timber trestles.' },
+    { year: 1920, note: 'Heavier plate girders of steel replace the lattices, and the rails are now 1.435 m apart, the standard gauge. The British army’s railway department relaid the line in 1920. Five of its bridges had been blown up in November 1917 by the retreating Ottoman side and were first replaced with timber trestles.' },
     { year: 1947, note: 'One span is new and rests on steel props at one end. Between 1945 and 1947 Jewish underground groups attacked many railways and bridges of Palestine in their campaign against British rule, and repairs like this were common. This one is typical, not a recorded case.' },
   ],
   build(b) {

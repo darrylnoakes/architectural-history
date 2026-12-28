@@ -29,7 +29,7 @@ export const motorwayBridge: BuildingDef = {
     { label: 'Farm track', note: 'The motorway has cut the fields in two. Tractors, flocks and walkers pass under the end span.', at: [15.5, 0.3, 11.0] },
     { label: 'Oleander', note: 'A tough evergreen that grows wild in the wadis of this country and flowers all summer. Road builders plant it on dry banks.', at: [12.0, 2.6, -18.0] },
   ],
-  revisions: [{ year: 2015, note: 'There are now three lanes each way, noise walls along the edges and white LED lamps. The motorway was widened in parts: six lanes as far as Ben Shemen by 1998, and other sections in a rebuilding of 2013 to 2017. The date for this bridge is typical.' }],
+  revisions: [{ year: 2015, note: 'There are now three lanes each way, noise walls along the edges and white LED lamps. The motorway was widened in parts: six lanes as far as Ben Shemen by 1998, and the climb into the hills from Shaar HaGai in a rebuilding of 2013 to 2017. The date for this bridge is typical.' }],
   build(b) {
     const wide = b.since(2015);
     const conc = P.concrete;

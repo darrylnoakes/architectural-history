@@ -27,7 +27,7 @@ export const notableHouse: BuildingDef = {
   revisions: [
     { year: 1880, note: 'Glass comes by sea to Jaffa. The windows are glazed and get green louvred shutters, and kerosene lamps replace oil.' },
     { year: 1950, note: EXPELLED + ' A tin lean-to, a partition and washing on the terrace date from then.' },
-    { year: 1998, note: 'In the 1990s large Ottoman houses in several towns of the country were repaired for public use. This one is shown as an arts centre: the additions cleared away, the stone cleaned, lamps set in the court. It stands for the type of repair, not for a known case.' },
+    { year: 1998, note: 'From the 1990s some large Ottoman houses in the towns of the country were repaired for public use. This one is shown as an arts centre: the additions cleared away, the stone cleaned, lamps set in the court. It stands for the type of repair, not for a known case.' },
   ],
   build(b) {
     const stone = tint(P.mizziLimestone, b.range(-0.02, 0.02)), dressed = P.melekeLimestone, white = P.limePlasterLevant, roofC = tint(P.limePlasterLevant, -0.05);

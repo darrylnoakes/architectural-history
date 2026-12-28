@@ -28,7 +28,7 @@ export const archedCistern: BuildingDef = {
     'The Pool of the Arches (Bir al-Anaziyya) at Ramla, which still stands and holds water. It measures about 24 by 22 m and is some 9 m deep; the model is about three quarters as long and wide, and only 3.5 m from floor to roof. The platform stands higher out of the ground than the real one, and the stair is simplified.',
   influences: ['pointed-arch-789'],
   revisions: [
-    { year: 1033, note: 'The aqueduct failed, and the reservoir dried out. The earthquakes of 1033 and 1068 are usually blamed. The fallen vault shown here is an invention: most of the real roof is still whole.' },
+    { year: 1033, note: 'The aqueduct failed, and the reservoir dried out. The earthquakes of 1033 and 1068 are usually blamed. The date of the fallen vault shown here is a guess: of the six real vaults five are said to be original.' },
     { year: 1960, note: 'About 1960 the reservoir was cleaned out and opened to visitors, who row round the piers in small boats. The water is let in for them.' },
   ],
   lookFor: [

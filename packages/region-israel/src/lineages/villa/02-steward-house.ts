@@ -9,14 +9,14 @@ export const stewardHouse: BuildingDef = {
   summary:
     'The man who gathers the king’s oil and wine here lives in the common house of the country, only larger: rows of stone pillars below, the family’s rooms above, and a narrow court between them that lets in the light. ' +
     'Cut stone belongs to the crown, so his rank shows in a few dressed blocks at the corners and the door, a second storey over the whole house, a plastered tub and a paved yard. ' +
-    'No house of this rank has been identified at Lod, Ramla or Gezer; the type is known from a few large houses elsewhere. What is found is the ground floor. The upper storey, the lattice and the roof are worked out.',
+    'A large house of this plan, burnt in the 700s BC, has been dug at Gezer; none is known at Lod or Ramla. The type is best known from sites in the hills and the north. What is found is the ground floor. The upper storey, the lattice and the roof are worked out.',
   materials: ['field stone', 'sun-dried mud brick', 'dressed limestone at corners and door', 'mud plaster', 'timber and rolled earth'],
   modelledOn:
-    'Large houses on the four-room plan at Tell en-Nasbeh, Shechem and Hazor, of about 900 to 586 BC. This one is an invented example. Storage jars with a stamp on the handle that reads, in Hebrew, “belonging to the king”, of about 700 BC, have been found all over Judah, some 37 of them at Gezer.',
+    'Large houses on the four-room plan at Tell en-Nasbeh, Shechem and Hazor, of about 900 to 586 BC. This one is an invented example. Storage jars with a stamp on the handle that reads, in Hebrew, “belonging to the king”, of about 700 BC, have been found all over Judah, some 37 of them, by one count, at Gezer.',
   influences: ['phoenician-ashlar'],
   lookFor: [
     { label: 'Dressed corners', note: 'Squared limestone blocks, long and short in turn, strengthen the corners. Whole walls of such stone were for palaces and gates.', at: [-6.6, 4.2, 3.65] },
-    { label: 'Lattice window', note: 'A screen of thin olive-wood bars in the room over the door. The Bible speaks of women looking out through a lattice; none survives from here.', at: [0, 4.7, 3.65] },
+    { label: 'Lattice window', note: 'A screen of thin olive-wood bars in the room over the door. The Book of Judges speaks of a woman looking out through a lattice; none survives from here.', at: [0, 4.7, 3.65] },
     { label: 'Pillars and court', note: 'Stone pillars open the side rooms to a narrow court. Animals and stores were kept below, as in a farmer’s house.', at: [2.1, 1.6, -3.4] },
     { label: 'Plastered tub', note: 'A tub of stone or clay for washing was a luxury. A few have been found in large houses and forts of this age.', at: [-3.9, 0.8, 0.9] },
     { label: 'Stamped jars', note: 'Big jars of one standard shape carried the oil and wine of royal estates. A stamp was pressed into some handles before firing; the marks are too small to show here.', at: [5.35, 1.0, -4.6] },

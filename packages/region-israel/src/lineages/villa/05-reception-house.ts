@@ -15,7 +15,7 @@ export const receptionHouse: BuildingDef = {
     'Houses of the eighth to eleventh centuries dug at Ramla, mostly in rescue excavations since 1990. They give floors, drains, pools and cisterns. The walls were robbed for their stone, so the height, arches, roofs and stucco here are inferred from better kept buildings of the time. No one house is copied.',
   influences: ['pointed-arch-789'],
   lookFor: [
-    { label: 'Portico of pointed arches', note: 'The pointed arch became usual here early: the underground cistern at Ramla, dated 789, stands on rows of them.', at: [0, 3.2, -2.8] },
+    { label: 'Portico of pointed arches', note: 'The pointed arch became usual here early: the underground cistern at Ramla, dated 789 by its inscription, stands on rows of them.', at: [0, 3.2, -2.8] },
     { label: 'Reception hall', note: 'A hall with one side open to the court. It faces north, the cool side.', at: [0, 1.2, -9.2] },
     { label: 'Patterned mosaic', note: 'Knots and squares cover the floor like a carpet. A mosaic found in Ramla in 1973 shows an arch on two columns round a line of the Quran, which is not copied here.', at: [2.2, 0.35, -7.4] },
     { label: 'Pool', note: 'A shallow basin in the court, lined with small stones, cooled the air. Fed by hand or by pipe.', at: [0, 0.5, 2.4] },
