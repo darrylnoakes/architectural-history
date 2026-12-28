@@ -5,7 +5,7 @@ town followed through its whole history. Every plot keeps its purpose while its 
 in the manner of each age, so you can watch a family home go from Iron Age hut to low-energy flats
 without leaving the spot.
 
-Six regions are built:
+Eight regions are built:
 
 - **England**: a market town on a river, 500 BC to today. 128 buildings. The Roman town falls into
   ruin and is forgotten; almost everything is rebuilt again and again. From 1850 it spreads:
@@ -72,6 +72,19 @@ Six regions are built:
   unplanned colonies, towers and an expressway fill the plain. The mound is grazed, dug for its
   bricks, trenched by archaeologists and at last fenced as a monument with a cricket pitch
   beside it; the ghats and the carved lanes are still in use, and the river runs low.
+- **Egypt**: a provincial capital of Upper Egypt on the bend of the Nile at Qena, where the
+  river runs from east to west, 3500 BC to today. 125 buildings. The oldest town in the project
+  and the one that moves least: reed huts on a rise above the flood become mud-brick houses on a
+  mound that grows with every rebuilding, between the black land, which is too precious to build
+  on, and the desert edge, where the dead are buried. One temple is followed from a reed shrine
+  to a stone house of the god behind a pylon, and then closed, lived in, buried to its roof and
+  dug out for visitors. The Romans wall the town and garrison a fort on the terrace; monks
+  settle under the cliff; the Friday mosque and the merchants' inns stand on the road that takes
+  pilgrims and spices to the Red Sea. The Black Death of 1348 and the end of that road about
+  1370 leave houses in ruin for three centuries. From 1826 the state lays out an avenue east of
+  the mound, and then come a railway and its bridge, a sugar factory, a barrage, schools and a
+  hotel on the corniche. When the High Dam ends the flood, red-brick frame houses go up over the
+  fields along every road and canal, and an aluminium smelter stands in the desert.
 
 What you can do in any of them:
 
@@ -124,6 +137,7 @@ packages/
   region-china/      And for China: 119 buildings in fifteen lineages.
   region-japan/      And for Japan: 120 buildings in seventeen lineages.
   region-india/      And for India: 124 buildings in eighteen lineages.
+  region-egypt/      And for Egypt: 125 buildings in eighteen lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.
@@ -133,6 +147,7 @@ docs/
   LINEAGES-china.md  The brief for China.
   LINEAGES-japan.md  The brief for Japan.
   LINEAGES-india.md  The brief for India.
+  LINEAGES-egypt.md  The brief for Egypt.
   REGIONS.md         How regions fit the platform, and the plan for further ones.
 tools/
   shot.mjs           Screenshots of buildings from the gallery page, for authoring.
@@ -140,7 +155,7 @@ tools/
 
 A **region** is data: a list of eras, a list of lineages (a plot of land and the sequence of buildings
 on it), the site the town stands on, and a town plan saying where each lineage stands, which plots stop
-rebuilding and survive, and which appear late. A new region (Egypt, Israel) is a new
+rebuilding and survive, and which appear late. A new region (Israel, Greece) is a new
 `packages/region-*`, registered in `apps/town/src/regions.ts`; a new presentation (for example a long road where distance is time) is a new
 `apps/*` that reads the same regions.
 
@@ -171,7 +186,7 @@ next step up, waiting longer after each try that fails (`apps/town/src/world/pac
 on a device set to reduce motion. Choosing one of the three by name holds to it.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan` or `?r=india` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
+`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan`, `?r=india` or `?r=egypt` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
 
 ## Ideas for later
 
@@ -183,7 +198,7 @@ Recorded here so they are not lost; none of this is built.
   and vegetation. The kit already tags every surface with a named material, which is the hook for it.
 - **The long road.** A second app where distance is time: one road, each era a district along it,
   with driving as well as walking and flying.
-- **More regions.** Egypt, Israel and others, each as its own town. The
+- **More regions.** Israel and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.

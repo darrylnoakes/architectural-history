@@ -61,14 +61,15 @@ export class Street implements Walkable {
       return c;
     };
     const ground = new Builder(5);
+    const turf = lineage.ground ?? P.grass;
     const cuts: Cut[] = [];
     const W = total + 260;
     const front = pd / 2;
     const bridgeLike = !!this.river && this.river[0] < 0 && this.river[1] > 0;
     if (this.river) {
       const [z0, z1] = this.river;
-      ground.box(W, 3, 200 + z0, P.grass, { at: [0, -3, (z0 - 200) / 2], jitter: false });
-      ground.box(W, 3, 200 - z1, P.grass, { at: [0, -3, (z1 + 200) / 2], jitter: false });
+      ground.box(W, 3, 200 + z0, turf, { at: [0, -3, (z0 - 200) / 2], jitter: false });
+      ground.box(W, 3, 200 - z1, turf, { at: [0, -3, (z1 + 200) / 2], jitter: false });
       ground.box(W, 0.7, z1 - z0, 0x7a7458, { at: [0, -3, (z0 + z1) / 2], jitter: false });
       ground.box(W, 0.02, z1 - z0, 0x5f9bb0, { at: [0, -1.2, (z0 + z1) / 2], jitter: false, mat: 'glass' });
     }
@@ -99,9 +100,9 @@ export class Street implements Walkable {
       x += w + gap;
     });
 
-    // a line of trees behind, so the row does not float in an empty field
+    // a line of trees behind, so the row does not float in an empty field (none in a desert)
     const back = this.river && this.river[0] < -pd / 2 ? this.river[0] - 14 : -pd / 2 - 16;
-    for (let tx = -total / 2 - 30; tx < total / 2 + 30; tx += 11) {
+    for (let tx = -total / 2 - 30; lineage.ground === undefined && tx < total / 2 + 30; tx += 11) {
       ground.tree(ground.range(9, 15), { at: [tx + ground.range(-3, 3), 0, back - ground.range(0, 22)], kind: ground.chance(0.2) ? 'conifer' : 'round' });
     }
     if (!this.river) {
@@ -109,11 +110,11 @@ export class Street implements Walkable {
         // the ground is dug where the buildings ask: a sheet with their ditches in it, over an earth floor
         const deep = Math.max(...cuts.map((c) => c.depth));
         ground.box(W, 0.5, 400, P.mud, { at: [0, -deep - 0.7, 0], jitter: false });
-        const sheet = new THREE.Mesh(cutGround({ x0: -W / 2, z0: -200, x1: W / 2, z1: 200, color: P.grass, step: 0.75 }, cuts), getMaterials().matte);
+        const sheet = new THREE.Mesh(cutGround({ x0: -W / 2, z0: -200, x1: W / 2, z1: 200, color: turf, step: 0.75 }, cuts), getMaterials().matte);
         sheet.receiveShadow = true;
         sheet.userData.ground = true;
         this.group.add(sheet);
-      } else ground.box(W, 0.5, 400, P.grass, { at: [0, -0.5, 0], jitter: false });
+      } else ground.box(W, 0.5, 400, turf, { at: [0, -0.5, 0], jitter: false });
     }
     this.dug = new CutField(cuts);
     const g = ground.finish().object;

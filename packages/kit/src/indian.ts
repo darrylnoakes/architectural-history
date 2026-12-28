@@ -1,10 +1,12 @@
-import * as THREE from 'three';
 import { Builder, facingAngle, type Facing, type Opts } from './builder';
 // mixed in after the others: `ghatSteps` and the demos lean on nothing here, but the order keeps `Builder` whole
 import './japanese';
 import { P, mix, tint } from './palette';
 import { mulberry32 } from './rng';
-import { IDENT, Tris, frame, q, tbar, tbox, tflat, topMatrix, tprism, type Frame, type V, type V2 } from './tris';
+import { caireneMinaret } from './minarets';
+import { archCurve, archOver, dressArch, notched, openingOutline, FLAT, RISE, type ArchStyle, type IndianArch } from './arches';
+import { DOME_RISE, KALASH, KALASH_LOW, balconyT, domeSection, finialT, scaled } from './domes';
+import { IDENT, SIDES, TAU, Tris, colorOf, courses, deckHere, frame, jaliBars, place, put, q, runs, tbox, tflat, tprism, turn, type Frame, type Side, type V, type V2 } from './tris';
 
 /**
  * Indian domes, towers and details: domes and their finials, temple spires, arches and arcades,
@@ -14,10 +16,6 @@ import { IDENT, Tris, frame, q, tbar, tbox, tflat, topMatrix, tprism, type Frame
  * exemplar packages/region-india/src/extras/sandstone-pavilion.ts.
  */
 
-type Side = '+z' | '-z' | '+x' | '-x';
-/** Anticlockwise from the front, seen from above: each side's right-hand neighbour is the next. */
-const SIDES: Side[] = ['+z', '+x', '-z', '-x'];
-const TAU = Math.PI * 2;
 
 // ------------------------------------------------------------------ options
 
@@ -45,6 +43,13 @@ export interface IndoDomeOpts extends Opts {
   lotus?: boolean | number;
   /** Number of ribs (gadroons) running up the dome (default none). */
   ribs?: number;
+  /**
+   * Carving over the surface of a stone dome of Mamluk Cairo: 'chevron' (zigzag bands running round
+   * it) or 'spiral' (twisted ribs). The bands alternate between the dome's colour and `carve2`
+   * (default a darker tint) and stand slightly in relief. `ribs` is then ignored. About twice the cost of a plain dome.
+   */
+  carve?: 'chevron' | 'spiral';
+  carve2?: number;
   finial?: DomeFinial;
   finialColor?: number;
   /** Height of the finial (default about 0.45 r); for 'harmika' the height of box and mast together (default 0.9 r). */
@@ -90,21 +95,7 @@ export interface ShikharaOpts extends Opts {
   crown?: 'bell' | 'kalash';
 }
 
-export type IndianArch = 'corbel' | 'pointed' | 'four-centred' | 'ogee' | 'cusped' | 'round' | 'segmental' | 'flat';
-
-/** Options shared by `archway`, `arcade` and `pishtaq`. */
-export interface ArchStyle {
-  /**
-   * 'four-centred' (Mughal, the default), 'pointed' (two-centred, Sultanate), 'ogee' (with a small
-   * upturned tip: Sultanate and Lodi), 'cusped' (Shah Jahan and after), 'corbel' (stepped courses),
-   * 'round' and 'segmental' (colonial) or 'flat' (a lintel).
-   */
-  shape?: IndianArch;
-  /** Height of the curved part (default a fraction of the opening's width that suits the shape). */
-  rise?: number;
-  /** 'cusped': number of foils, an odd number (default 5, 7 or 9 by width). 'corbel': steps each side (default 4). */
-  cusps?: number;
-}
+export type { ArchStyle, IndianArch };
 
 export interface ArchwayOpts extends Opts, ArchStyle {
   facing?: Facing;
@@ -125,6 +116,8 @@ export interface ArchwayOpts extends Opts, ArchStyle {
   spandrel?: number;
   /** A raised band following the curve of the arch, in this colour. */
   surround?: number;
+  /** A second colour for every other stone of that band: striped voussoirs (ablaq). */
+  surround2?: number;
   /** Colour of a round boss in each spandrel. */
   boss?: number;
   /** Repeat frame, spandrels and bosses on the back face too. */
@@ -150,8 +143,21 @@ export interface PishtaqOpts extends Opts, ArchStyle {
   openH?: number;
   /** Depth of the recess (default the lesser of 0.75 d and half the opening). */
   recess?: number;
-  /** 'niche' (a half-dome over a half-octagon, the default) or 'flat'. */
-  recessForm?: 'niche' | 'flat';
+  /**
+   * 'niche' (a half-dome over a half-octagon, the default), 'flat', or the portals of Mamluk Cairo: a
+   * square shallow recess whose three-lobed head is a plain vault ('trefoil') or is filled with tiers
+   * of stalactites under a small fluted half-dome ('stalactite'). Those two ignore `shape` for the great arch.
+   */
+  recessForm?: 'niche' | 'flat' | 'trefoil' | 'stalactite';
+  /** 'stalactite': the number of tiers (default 3 or 4 by size). */
+  tiers?: number;
+  /** Colour of the head of a 'trefoil' or 'stalactite' recess (default `inside`). */
+  hood?: number;
+  /** Stone benches (mastabas) either side of the doorway, inside a 'flat', 'trefoil' or 'stalactite' recess: true or their colour. */
+  benches?: boolean | number;
+  /** Striped masonry (ablaq) over the face and the walls of the recess: the second colour, and the height of a course (default 0.4). */
+  stripes?: number;
+  course?: number;
   /** Colour inside the recess (default the portal's, a little lighter). */
   inside?: number;
   /** The doorway in the back of the recess (default 0.42 of the opening wide), or false. `through` opens it right through the building: a gate. */
@@ -164,6 +170,8 @@ export interface PishtaqOpts extends Opts, ArchStyle {
   bandMarks?: number;
   spandrel?: number;
   surround?: number;
+  /** A second colour for every other stone of `surround`. */
+  surround2?: number;
   boss?: number;
   /** Slender shafts at the two front corners, ending in buds (guldasta): true or their colour. */
   shafts?: boolean | number;
@@ -258,8 +266,14 @@ export interface BanglaRoofOpts extends Opts {
 }
 
 export interface MinaretOpts extends Opts {
-  /** 'tapered' (Sultanate), 'turret' (Tughluq corner buttress), 'mughal' (the default) or 'modern'. */
-  form?: 'tapered' | 'turret' | 'mughal' | 'modern';
+  /**
+   * 'tapered' (Sultanate), 'turret' (Tughluq corner buttress), 'mughal' (the default) or 'modern'; and for
+   * Egypt 'fatimid' (a tall square base, a tapering round shaft, a timber gallery and a domed lantern:
+   * Upper Egypt, about 1080), 'mamluk' (square, eight-sided and round stages divided by stalactite
+   * balconies, with a bulb on a ring of columns) and 'ottoman' (the plain pencil with a lead cone). For
+   * these three r is half the width of the square base.
+   */
+  form?: 'tapered' | 'turret' | 'mughal' | 'modern' | 'fatimid' | 'mamluk' | 'ottoman';
   /** Radius at the top as a fraction of r (default 0.5, 0.6, 0.72, 0.85 for the four forms). */
   taper?: number;
   /** Number of balconies (default 2, none, 2, 2). On a 'mughal' tower the kiosk stands on one more. */
@@ -278,6 +292,11 @@ export interface MinaretOpts extends Opts {
   finial?: DomeFinial;
   /** 'modern': four loudspeakers below the top. */
   speakers?: boolean;
+  /** 'fatimid', 'mamluk', 'ottoman': colour of the square base (default the shaft's) and its height as a fraction of h (default 0.36, 0.36, 0.2). */
+  baseColor?: number;
+  baseH?: number;
+  /** 'mamluk': a second colour for alternate courses of the square stage. `bands` colours the zigzag on the round stage. */
+  stripes?: number;
 }
 
 export interface JaliOpts extends Opts {
@@ -330,8 +349,11 @@ export interface ToranaOpts extends Opts {
 
 export interface KanguraOpts extends Opts {
   facing?: Facing;
-  /** 'pointed' (Mughal leaves, the default), 'rounded' or 'stepped'. */
-  form?: 'pointed' | 'rounded' | 'stepped';
+  /**
+   * 'pointed' (Mughal leaves, the default), 'rounded', 'stepped' (also Fatimid and Mamluk), 'trefoil' (the
+   * lily-shaped cresting of a Mamluk mosque) or 'rounded-egyptian' (the broad round-topped merlon of a Pharaonic fortress).
+   */
+  form?: 'pointed' | 'rounded' | 'stepped' | 'trefoil' | 'rounded-egyptian';
   /** Go round a box len × d (the outer faces) instead of along a line; `at` is then the centre of its top. */
   d?: number;
   only?: Side[];
@@ -491,267 +513,8 @@ declare module './builder' {
 
 // ------------------------------------------------------------------ shared geometry
 
-/** Run `fn` at the option's place, turned to its `facing`. */
-function place(b: Builder, o: (Opts & { facing?: Facing }) | undefined, fn: () => void) {
-  b.group({ at: o?.at, rotY: facingAngle(o?.facing) + (o?.rotY ?? 0), rot: o?.rot }, fn);
-}
-
-/** Add a bag of triangles if there is anything in it. */
-function put(b: Builder, T: Tris, color: number, o?: Opts) {
-  if (!T.empty) b.add(T.geometry(), color, q(o));
-}
-
-/** A colour option that may be `true` for "the default". */
-function colorOf(v: boolean | number | undefined, dflt: number): number | undefined {
-  return v === true ? dflt : v === false || v === undefined ? undefined : v;
-}
-
-/**
- * Turn a profile of [radius, height] round a vertical axis at (cx, cz). A flat side faces +Z. Rows at
- * the axis make points, not slivers. `mod` changes the radius with the facet corner's number (ribs).
- */
-function turn(T: Tris, pr: V2[], segs: number, cx = 0, cz = 0, y0 = 0, mod?: (k: number) => number, a0 = 0, sweep = TAU) {
-  const full = Math.abs(sweep - TAU) < 1e-6;
-  const p = (r: number, y: number, k: number): V => {
-    const a = full ? ((k + 0.5) / segs) * TAU : a0 + (k / segs) * sweep;
-    const rr = r * (mod ? mod(k % segs) : 1);
-    return [cx + Math.sin(a) * rr, y0 + y, cz + Math.cos(a) * rr];
-  };
-  for (let i = 0; i + 1 < pr.length; i++) {
-    const [r0, h0] = pr[i], [r1, h1] = pr[i + 1];
-    if (r0 < 1e-4 && r1 < 1e-4) continue;
-    for (let k = 0; k < segs; k++) {
-      if (r1 < 1e-4) T.tri(p(r0, h0, k), p(r0, h0, k + 1), [cx, y0 + h1, cz]);
-      else if (r0 < 1e-4) T.tri([cx, y0 + h0, cz], p(r1, h1, k + 1), p(r1, h1, k));
-      else T.quad(p(r0, h0, k), p(r0, h0, k + 1), p(r1, h1, k + 1), p(r1, h1, k));
-    }
-  }
-}
-
 /** Radius of the corners of a regular polygon `w` across its flats. */
 const circum = (w: number, sides: number) => w / 2 / Math.cos(Math.PI / sides);
-
-/** The turned pot finial, in heights and radii of 1: pots stacked under a spike. */
-const KALASH: V2[] = [[0.75, 0], [0.8, 0.05], [0.36, 0.1], [0.82, 0.2], [1, 0.3], [0.8, 0.41], [0.34, 0.49], [0.5, 0.54], [0.3, 0.6], [0.44, 0.67], [0.28, 0.75], [0.08, 0.82], [0, 1]];
-const KALASH_LOW: V2[] = [[0.5, 0], [1, 0.26], [0.32, 0.48], [0.46, 0.62], [0, 1]];
-/** The Mughal finial: an upturned lotus, a bead, a second and third bead and a long spike. */
-const LOTUS_SPIKE: V2[] = [[0.95, 0], [1, 0.05], [0.5, 0.11], [0.3, 0.18], [0.72, 0.27], [0.34, 0.37], [0.16, 0.42], [0.42, 0.5], [0.16, 0.57], [0.11, 0.62], [0.26, 0.68], [0.08, 0.75], [0, 1]];
-const LOTUS_LOW: V2[] = [[0.9, 0], [0.34, 0.16], [0.7, 0.28], [0.18, 0.46], [0.36, 0.56], [0, 1]];
-
-const scaled = (pr: V2[], r: number, h: number): V2[] => pr.map(([a, b]) => [a * r, b * h]);
-
-/** An arch's curve, as points from the left springer (−a, 0) over the tip (0, rise) to the right one (a, 0). */
-function archCurve(shape: IndianArch, a: number, rise: number, n: number, cusps?: number): V2[] {
-  const both = (right: V2[]): V2[] => {
-    // `right` runs from (a, 0) up to (0, rise)
-    const left = right.map(([x, y]) => [-x, y] as V2);
-    return [...left, ...right.slice(0, -1).reverse()];
-  };
-  if (shape === 'flat' || rise <= 0) return [[-a, 0], [a, 0]];
-  if (shape === 'round') return both(Array.from({ length: n + 1 }, (_, i) => [a * Math.cos((i / n) * (Math.PI / 2)), rise * Math.sin((i / n) * (Math.PI / 2))] as V2));
-  if (shape === 'segmental') {
-    const R = (a * a + rise * rise) / (2 * rise), phi = Math.asin(Math.min(1, a / R));
-    return both(Array.from({ length: n + 1 }, (_, i) => [R * Math.sin(phi * (1 - i / n)), R * Math.cos(phi * (1 - i / n)) - (R - rise)] as V2));
-  }
-  if (shape === 'pointed') {
-    const R = (a * a + rise * rise) / (2 * a), phi = Math.atan2(rise, R - a);
-    return both(Array.from({ length: n + 1 }, (_, i) => [(a - R) + R * Math.cos((i / n) * phi), R * Math.sin((i / n) * phi)] as V2));
-  }
-  if (shape === 'corbel') {
-    // stepped courses following a pointed arch, closed by a short lintel
-    const k = cusps ?? 4;
-    const env = (y: number) => a * Math.pow(Math.max(0, 1 - y / (rise * 1.12)), 0.62);
-    const right: V2[] = [[a, 0]];
-    for (let i = 1; i <= k; i++) {
-      const y = (rise * i) / k, x0 = right[right.length - 1][0];
-      right.push([x0, y]);
-      if (i < k) right.push([env(y), y]);
-    }
-    const left = right.map(([x, y]) => [-x, y] as V2);
-    return [...left, ...right.reverse()];
-  }
-  if (shape === 'ogee') {
-    // a pointed arch whose last fifth turns up into a tip
-    const r1 = a * 0.62, th = 0.98;
-    const px = a - r1 + r1 * Math.cos(th), py = Math.min(rise * 0.72, r1 * Math.sin(th) * (rise / a) * 0.84);
-    const m = Math.max(3, Math.ceil(n * 0.55));
-    const right: V2[] = [];
-    for (let i = 0; i <= m; i++) right.push([a - r1 + r1 * Math.cos((i / m) * th), (Math.sin((i / m) * th) / Math.sin(th)) * py]);
-    const k = Math.max(3, n - m + 1);
-    // carry the curve on at the slope the haunch left it, then bend it up
-    const slope = (Math.cos(th) / Math.sin(th)) * (py / (r1 * Math.sin(th)));
-    const c1: V2 = [px * 0.42, py + px * 0.58 * slope];
-    const c2: V2 = [px * 0.1, Math.min(rise * 0.93, c1[1] + (rise - c1[1]) * 0.38)];
-    for (let i = 1; i <= k; i++) {
-      const t = i / k, s = 1 - t;
-      right.push([s * s * s * px + 3 * s * s * t * c1[0] + 3 * s * t * t * c2[0], s * s * s * py + 3 * s * s * t * c1[1] + 3 * s * t * t * c2[1] + t * t * t * rise]);
-    }
-    return both(right);
-  }
-  if (shape === 'cusped') return cusped(a, rise, cusps ?? (a < 0.6 ? 5 : a < 1.5 ? 7 : 9), Math.max(3, Math.round(n / 3)));
-  // four-centred: a tight arc at the haunch, then an almost straight run to the tip
-  const r1 = a * 0.42;
-  const riseAt = (th: number) => r1 * Math.sin(th) + (a - r1 + r1 * Math.cos(th)) / Math.tan(th);
-  let lo = 0.35, hi = 1.5;
-  for (let i = 0; i < 30; i++) {
-    const m = (lo + hi) / 2;
-    if (riseAt(m) > rise) lo = m;
-    else hi = m;
-  }
-  const th = (lo + hi) / 2;
-  const m = Math.max(3, Math.round(n * 0.6)), k = Math.max(2, n - m);
-  const right: V2[] = [];
-  for (let i = 0; i <= m; i++) right.push([a - r1 + r1 * Math.cos((i / m) * th), r1 * Math.sin((i / m) * th)]);
-  const [px, py] = right[m];
-  for (let i = 1; i <= k; i++) {
-    const t = i / k, bulge = Math.sin(t * Math.PI) * a * 0.022;
-    right.push([px * (1 - t) + bulge * Math.cos(th), py + (rise - py) * t + bulge * Math.sin(th)]);
-  }
-  return both(right);
-}
-
-/** Points spaced evenly by length along a polyline: n + 1 of them, each with the outward normal there. */
-function evenly(line: V2[], ts: number[]): { p: V2; n: V2 }[] {
-  const L = [0];
-  for (let i = 1; i < line.length; i++) L.push(L[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
-  const total = L[L.length - 1];
-  return ts.map((t) => {
-    const s = t * total;
-    let i = 1;
-    while (i < line.length - 1 && L[i] < s) i++;
-    const f = (s - L[i - 1]) / Math.max(1e-9, L[i] - L[i - 1]);
-    const [ax, ay] = line[i - 1], [bx, by] = line[i];
-    const l = Math.hypot(bx - ax, by - ay) || 1;
-    // the arch runs left to right over the top, so its outside is on the left of the way it goes
-    return { p: [ax + (bx - ax) * f, ay + (by - ay) * f] as V2, n: [-(by - ay) / l, (bx - ax) / l] as V2 };
-  });
-}
-
-/** A multifoil arch: `foils` lobes whose tops touch a four-centred arch, with cusps pointing inward between them. */
-function cusped(a: number, rise: number, foils: number, k: number): V2[] {
-  const N = Math.max(3, foils % 2 ? foils : foils + 1);
-  const env = archCurve('four-centred', a, rise, 24);
-  const len = env.reduce((s, v, i) => (i ? s + Math.hypot(v[0] - env[i - 1][0], v[1] - env[i - 1][1]) : 0), 0);
-  // the lobe at the crown is a little wider than the rest
-  const wts = Array.from({ length: N }, (_, i) => (i === (N - 1) / 2 ? 1.25 : i === 0 || i === N - 1 ? 0.9 : 1));
-  const sum = wts.reduce((s, v) => s + v, 0);
-  const cuts = [0];
-  for (const v of wts) cuts.push(cuts[cuts.length - 1] + v / sum);
-  const depth = (len / N) * 0.3;
-  const cusp = evenly(env, cuts).map(({ p, n }, i) => (i === 0 || i === N ? p : ([p[0] - n[0] * depth, p[1] - n[1] * depth] as V2)));
-  const out: V2[] = [cusp[0]];
-  for (let i = 0; i < N; i++) {
-    const [ax, ay] = cusp[i], [bx, by] = cusp[i + 1];
-    const c = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / c, ny = (bx - ax) / c;
-    if (i === (N - 1) / 2) {
-      // the crown: two half-lobes meeting in a point
-      const tip: V2 = [0, rise];
-      for (const [p0, p1] of [[cusp[i], tip], [tip, cusp[i + 1]]] as [V2, V2][]) {
-        const l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), mx = -(p1[1] - p0[1]) / l, my = (p1[0] - p0[0]) / l;
-        for (let j = 1; j <= k; j++) {
-          const t = j / k, s = Math.sin(t * Math.PI) * l * 0.2;
-          out.push([p0[0] + (p1[0] - p0[0]) * t + mx * s, p0[1] + (p1[1] - p0[1]) * t + my * s]);
-        }
-      }
-      continue;
-    }
-    const sag = i === 0 || i === N - 1 ? depth * 0.55 : depth * 1.02;
-    for (let j = 1; j <= k; j++) {
-      const t = j / k, s = Math.pow(Math.sin(t * Math.PI), 0.8) * sag;
-      out.push(j === k ? [bx, by] : [ax + (bx - ax) * t + nx * s, ay + (by - ay) * t + ny * s]);
-    }
-  }
-  return out;
-}
-
-/** The usual height of the curve of each arch, for an opening of width 1. */
-const RISE: Record<IndianArch, number> = { corbel: 0.52, pointed: 0.62, 'four-centred': 0.45, ogee: 0.6, cusped: 0.5, round: 0.5, segmental: 0.15, flat: 0 };
-
-/** The arch over an opening `w` wide and `h` high to its tip: the height of the springing and the curve. */
-function archOver(w: number, h: number, s: ArchStyle | undefined, dflt: IndianArch = 'four-centred'): { a: number; ys: number; curve: V2[]; rise: number; shape: IndianArch } {
-  const shape = s?.shape ?? dflt;
-  const rise = Math.min(h * 0.92, s?.rise ?? RISE[shape] * w);
-  const n = w < 0.7 ? 5 : w < 1.6 ? 7 : w < 3 ? 9 : 12;
-  return { a: w / 2, ys: h - rise, curve: archCurve(shape, w / 2, rise, n, s?.cusps), rise, shape };
-}
-
-/** Outline of a plain opening (door leaf, blind arch, dark sheet) from its foot up. */
-function openingOutline(A: ReturnType<typeof archOver>, x: number, y0: number): V2[] {
-  const pts: V2[] = [];
-  if (A.ys > 1e-3) pts.push([x - A.a, y0], ...A.curve.map(([u, v]) => [x + u, y0 + A.ys + v] as V2), [x + A.a, y0]);
-  else pts.push(...A.curve.map(([u, v]) => [x + u, y0 + v] as V2));
-  return pts;
-}
-
-/** Outline of a wall from y0 to y1, notched from below by arches springing at `ys`, one at each x. */
-function notched(x0: number, x1: number, y0: number, y1: number, A: { ys: number; curve: V2[]; a: number }, xs: number[]): V2[] {
-  const pts: V2[] = [[x0, y0]];
-  const add = (p: V2) => {
-    const l = pts[pts.length - 1];
-    if (Math.hypot(l[0] - p[0], l[1] - p[1]) > 1e-4) pts.push(p);
-  };
-  for (const x of xs) {
-    add([x - A.a, y0]);
-    for (const [u, v] of A.curve) add([x + u, Math.max(y0, A.ys + v)]);
-    add([x + A.a, y0]);
-  }
-  add([x1, y0]);
-  add([x1, y1]);
-  add([x0, y1]);
-  return pts;
-}
-
-const FLAT = (f: Frame) => (u: number, v: number, w: number) => f(u, v, w);
-
-/** Frame, spandrels, band and bosses of one arch on a wall face at z, facing +Z of the frame `f`. */
-function dressArch(b: Builder, A: ReturnType<typeof archOver>, f: Frame, x: number, y0: number, top: number, side: number, color: number, o: { frame?: boolean | number; spandrel?: number; surround?: number; boss?: number } & Opts) {
-  // `side`: room beside the opening, `top`: height of the frame's top edge
-  const fr = colorOf(o.frame, color);
-  const fw = Math.min(side * 0.5, Math.max(0.07, A.a * 0.13));
-  const X = A.a + side;
-  const inX = fr !== undefined ? X - fw : X, inTop = fr !== undefined ? top - fw : top;
-  if (o.spandrel !== undefined) {
-    const S = new Tris();
-    tflat(S, FLAT(f), notched(x - inX, x + inX, y0 + A.ys, inTop, { ...A, ys: y0 + A.ys }, [x]), 0.022);
-    put(b, S, o.spandrel, o);
-  }
-  if (fr !== undefined) {
-    const F = new Tris();
-    for (const s of [1, -1]) tbox(F, f, x + (s > 0 ? X - fw : -X), x + (s > 0 ? X : -X + fw), y0, top, 0, 0.055, false, false);
-    tbox(F, f, x - X + fw, x + X - fw, top - fw, top, 0, 0.055, false, true);
-    put(b, F, fr === color ? tint(color, 0.02) : fr, o);
-  }
-  if (o.surround !== undefined && A.shape !== 'flat') {
-    // from the arch's edge out to a smooth curve a little larger
-    const bw = Math.max(0.05, A.a * 0.14);
-    const smooth = A.shape === 'cusped' || A.shape === 'corbel' ? 'four-centred' : A.shape;
-    const outer = archCurve(smooth, A.a + bw, A.rise + bw * 1.25, 24);
-    const n = A.curve.length;
-    const ts = Array.from({ length: n }, (_, i) => i / (n - 1));
-    const O = evenly(outer, ts).map((e) => e.p);
-    const I = A.shape === 'cusped' || A.shape === 'corbel' ? A.curve : evenly(A.curve, ts).map((e) => e.p);
-    const B = new Tris();
-    const p = (v: V2, z: number): V => f(x + v[0], y0 + A.ys + v[1], z);
-    for (let i = 0; i + 1 < n; i++) {
-      B.quad(p(I[i], 0.045), p(I[i + 1], 0.045), p(O[i + 1], 0.045), p(O[i], 0.045));
-      B.quad(p(O[i], 0.045), p(O[i + 1], 0.045), p(O[i + 1], 0), p(O[i], 0));
-    }
-    put(b, B, o.surround, o);
-  }
-  if (o.boss !== undefined) {
-    const B = new Tris();
-    const r = Math.min(A.a * 0.13, 0.32);
-    const bx = A.a * 0.74, by = y0 + A.ys + A.rise * 0.86;
-    for (const s of [1, -1]) {
-      const c = (k: number, rr: number, z: number): V => f(x + s * bx + Math.sin(((k + 0.5) / 8) * TAU) * rr, by + Math.cos(((k + 0.5) / 8) * TAU) * rr, z);
-      for (let k = 0; k < 8; k++) {
-        B.quad(c(k, r, 0.02), c(k + 1, r, 0.02), c(k + 1, r * 0.75, 0.075), c(k, r * 0.75, 0.075));
-        B.tri(c(k, r * 0.75, 0.075), c(k + 1, r * 0.75, 0.075), f(x + s * bx, by, 0.09));
-      }
-    }
-    put(b, B, o.boss, o);
-  }
-}
 
 // ------------------------------------------------------------------ posts
 
@@ -830,38 +593,6 @@ function bracketPillar(this: Builder, w: number, h: number, color: number, o?: B
 
 // ------------------------------------------------------------------ domes
 
-/** The dome's section, foot to crown, as [radius, height] with a dome radius of 1. */
-function domeSection(profile: DomeProfile, rise: number, swell: number, rows: number): V2[] {
-  const pr: V2[] = [];
-  if (profile === 'bulb') {
-    // out from the neck to the widest point, then over a full shoulder and up into the point
-    const R = 1 + swell;
-    const yb = rise * (0.2 + 0.32 * Math.min(0.4, swell));
-    const lower = Math.max(2, Math.round(rows * 0.3));
-    for (let i = 0; i <= lower; i++) {
-      const t = (i / lower) * (Math.PI / 2);
-      pr.push([1 + swell * Math.sin(t), yb * (1 - Math.cos(t))]);
-    }
-    // cubic: upright at the widest point, slightly hollow just below the tip
-    const c1: V2 = [R, yb + (rise - yb) * 0.66], c2: V2 = [R * 0.36, yb + (rise - yb) * 0.8];
-    const up = rows - lower;
-    for (let i = 1; i <= up; i++) {
-      const t = 1 - Math.pow(1 - i / up, 1.15), s = 1 - t;
-      pr.push([s * s * s * R + 3 * s * s * t * c1[0] + 3 * s * t * t * c2[0], s * s * s * yb + 3 * s * s * t * c1[1] + 3 * s * t * t * c2[1] + t * t * t * rise]);
-    }
-    pr[pr.length - 1] = [0, rise];
-    return pr;
-  }
-  if (profile === 'pointed' && rise > 1) {
-    const R = (1 + rise * rise) / 2, phi = Math.atan2(rise, R - 1);
-    for (let i = 0; i <= rows; i++) pr.push([1 - R + R * Math.cos((i / rows) * phi), R * Math.sin((i / rows) * phi)]);
-  } else for (let i = 0; i <= rows; i++) pr.push([Math.cos((i / rows) * (Math.PI / 2)), rise * Math.sin((i / rows) * (Math.PI / 2))]);
-  pr[pr.length - 1] = [0, rise];
-  return pr;
-}
-
-const DOME_RISE: Record<DomeProfile, number> = { hemisphere: 1, shallow: 0.55, pointed: 1.08, bulb: 1.5 };
-
 function domeFinialH(r: number, o?: IndoDomeOpts): number {
   const kind = o?.finial ?? 'kalash';
   if (kind === 'none') return 0;
@@ -872,29 +603,6 @@ function domeFinialH(r: number, o?: IndoDomeOpts): number {
 export function indoDomeHeight(r: number, o?: IndoDomeOpts, finial = false): number {
   const dh = typeof o?.drum === 'number' ? o.drum : (o?.drum?.h ?? 0);
   return dh + (o?.rise ?? DOME_RISE[o?.profile ?? 'pointed']) * r + (finial ? domeFinialH(r, o) : 0);
-}
-
-/** A finial standing at y on the axis (cx, cz), `h` high, `rad` its widest radius. */
-function finialT(T: Tris, kind: DomeFinial, cx: number, cz: number, y: number, h: number, rad: number, low: boolean) {
-  if (kind === 'none' || kind === 'harmika') return;
-  if (kind === 'crescent') {
-    turn(T, low ? [[rad * 0.5, 0], [rad * 0.8, h * 0.12], [rad * 0.14, h * 0.26], [rad * 0.12, h * 0.62]] : [[rad * 0.6, 0], [rad * 0.9, h * 0.1], [rad * 0.3, h * 0.2], [rad * 0.55, h * 0.29], [rad * 0.14, h * 0.38], [rad * 0.12, h * 0.62]], low ? 5 : 8, cx, cz, y);
-    // a thin crescent standing on the pole, its horns up
-    const R = h * 0.2, c = y + h * 0.8, pts: V2[] = [];
-    const n = low ? 6 : 9;
-    for (let i = 0; i <= n; i++) {
-      const a = -2.35 + (4.7 * i) / n;
-      pts.push([Math.sin(a) * R, -Math.cos(a) * R]);
-    }
-    for (let i = n - 1; i > 0; i--) {
-      const a = -2.35 + (4.7 * i) / n;
-      pts.push([Math.sin(a) * R * 0.76, -Math.cos(a) * R * 0.76 + R * 0.2]);
-    }
-    tprism(T, (u, v, w) => [cx + u, c + v, cz + w], pts, -h * 0.018, h * 0.018);
-    return;
-  }
-  const pr = kind === 'kalash' ? (low ? KALASH_LOW : KALASH) : low ? LOTUS_LOW : LOTUS_SPIKE;
-  turn(T, scaled(pr, rad, h), low ? 5 : 10, cx, cz, y);
 }
 
 /** A collar of petals lying on a turned surface given by `sec` (crown last), from radius `r1` up to the crown. */
@@ -922,6 +630,35 @@ function lotusCollar(T: Tris, sec: V2[], r: number, cx: number, cz: number, y: n
   }
 }
 
+/** The surface of a dome in zigzag bands or twisted ribs, shared between two bags. `sec` runs from foot to crown. */
+function carvedDome(A: Tris, B: Tris, sec: V2[], form: 'chevron' | 'spiral', r: number, y0: number) {
+  const small = r < 1.6;
+  const segs = small ? 16 : r < 3 ? 24 : 32, rows = small ? 8 : r < 3 ? 10 : 12;
+  const at = (v: number): V2 => {
+    const t = Math.max(0, Math.min(1, v)) * (sec.length - 1), i = Math.min(sec.length - 2, Math.floor(t)), f = t - i;
+    return [sec[i][0] + (sec[i + 1][0] - sec[i][0]) * f, sec[i][1] + (sec[i + 1][1] - sec[i][1]) * f];
+  };
+  // the bands grow narrower towards the crown, as the masons cut them
+  const row = (i: number) => 1 - Math.pow(1 - i / rows, 1.12);
+  const p = (i: number, k: number, up: number): V => {
+    const zig = form === 'chevron' && i > 0 && i < rows ? (k % 2 ? 0.42 : -0.42) : 0;
+    const [rr, h] = at(row(i + zig));
+    const a = ((k + 0.5) / segs) * TAU + (form === 'spiral' ? (i / rows) * 1.5 : 0);
+    const R = rr * (1 + up);
+    return [Math.sin(a) * R, y0 + h, Math.cos(a) * R];
+  };
+  for (let i = 0; i < rows; i++) for (let k = 0; k < segs; k++) {
+    const odd = (form === 'chevron' ? i : k) % 2 === 1, T = odd ? B : A;
+    const up = odd ? -0.012 : 0.012;
+    const a = p(i, k, up), b = p(i, k + 1, up), c = p(i + 1, k + 1, up), d = p(i + 1, k, up);
+    if (i === rows - 1) T.tri(a, b, c);
+    else T.quad(a, b, c, d);
+    // the small step between a raised band and the one beside it
+    if (form === 'chevron' && i > 0) A.quad(a, b, p(i, k + 1, -up), p(i, k, -up));
+    if (form === 'spiral' && i < rows - 1) A.quad(b, c, p(i + 1, k + 1, -up), p(i, k + 1, -up));
+  }
+}
+
 function indoDome(this: Builder, r: number, color: number, o?: IndoDomeOpts): Builder {
   const profile = o?.profile ?? 'pointed';
   const rise = o?.rise ?? DOME_RISE[profile];
@@ -929,7 +666,7 @@ function indoDome(this: Builder, r: number, color: number, o?: IndoDomeOpts): Bu
   const low = r < 0.9;
   const segs0 = o?.segs ?? (low ? 8 : r < 2 ? 16 : r < 4 ? 24 : 32);
   const rows = o?.rows ?? (low ? (profile === 'bulb' ? 6 : 4) : r < 2 ? 9 : 14);
-  const ribs = o?.ribs ?? 0;
+  const ribs = o?.carve ? 0 : (o?.ribs ?? 0);
   const segs = ribs ? ribs * (low ? 2 : 4) : segs0;
   const depth = ribs ? Math.min(0.09, 1.1 / ribs) : 0;
   const mod = ribs ? (low ? (k: number) => (k % 2 ? 1 : 1 - depth) : (k: number) => 1 - depth * [1, 0.18, 0, 0.18][k % 4]) : undefined;
@@ -966,7 +703,11 @@ function indoDome(this: Builder, r: number, color: number, o?: IndoDomeOpts): Bu
       }
     } else if (o?.band !== undefined) turn(S, [[r * 1.02, 0], [r * 1.02, r * 0.16], [r * 0.95, r * 0.16]], segs0);
     const body = new Tris();
-    turn(body, scaled(sec, r, r), segs, 0, 0, y, mod);
+    if (o?.carve) {
+      const C = new Tris();
+      carvedDome(body, C, scaled(domeSection(profile, rise, swell, 24), r, r), o.carve, r, y);
+      put(this, C, o.carve2 ?? tint(color, -0.07), o);
+    } else turn(body, scaled(sec, r, r), segs, 0, 0, y, mod);
     put(this, D, drum?.color ?? color, o);
     put(this, S, o?.band ?? color, o);
     put(this, M, o?.band2 ?? color, o);
@@ -1260,7 +1001,7 @@ function arcadeOf(b: Builder, len: number, h: number, n: number, open: number, p
     put(b, S, col, o);
   }
   const y0 = piers === 'plain' ? sill : A.ys;
-  const dress = { frame: o.frame, spandrel: o.spandrel, surround: o.surround, boss: o.boss, ...q(o) };
+  const dress = { frame: o.frame, spandrel: o.spandrel, surround: o.surround, surround2: o.surround2, boss: o.boss, ...q(o) };
   if (o.frame || o.spandrel !== undefined || o.surround !== undefined || o.boss !== undefined) {
     const side = n > 1 ? pw / 2 - 0.005 : Math.min(pw, open * 0.24);
     const top = Math.min(h - 0.03, sill + A.ys + A.rise + Math.max(0.12, Math.min(side, (h - openH) * 0.6)));
@@ -1290,9 +1031,62 @@ function arcade(this: Builder, len: number, h: number, n: number, color: number,
 
 // ------------------------------------------------------------------ pishtaq
 
+/**
+ * The head of a Mamluk portal over a square recess: corbelled out in the two corners until what is
+ * left is a small half-round, which closes in a fluted half-dome. `tiers` 0 gives smooth vaults. `H`
+ * takes the faces and `S` the undersides, which must be darker for the tiers to be read.
+ */
+function portalHood(H: Tris, S: Tris, A: ReturnType<typeof archOver>, depth: number, z1: number, z0: number, tiers: number) {
+  const a = A.a, half = A.rise / 2, m = 12; // facets across the plan
+  const r = a * 0.5, rd = Math.min(depth * 0.92, r * 1.1);
+  // the plan at t (0: the square recess, 1: the half-round under the conch), as points from left to right
+  const plan = (t: number, k: number, wave: number): V2 => {
+    const u = (k / m) * Math.PI, c = -Math.cos(u), s = Math.sin(u);
+    const e = 1 / Math.max(Math.abs(c), s); // out to the square
+    const sq: V2 = [c * e * a, Math.min(1, s * e) * depth], rn: V2 = [c * r, s * rd];
+    const f = 1 - (k > 0 && k < m && k % 2 ? wave : 0);
+    return [(sq[0] + (rn[0] - sq[0]) * t) * f, (sq[1] + (rn[1] - sq[1]) * t) * f];
+  };
+  const p = (t: number, k: number, y: number, wave = 0): V => {
+    const [x, d] = plan(t, k, wave);
+    return [x, y, Math.max(z0 + 0.004, z1 - d)];
+  };
+  if (tiers <= 0) {
+    const n = 4;
+    for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
+      const q0 = (j: number): [number, number] => [1 - Math.cos((j / n) * (Math.PI / 2)), A.ys + half * Math.sin((j / n) * (Math.PI / 2))];
+      const [t0, y0] = q0(i), [t1, y1] = q0(i + 1);
+      H.quad(p(t0, k, y0), p(t0, k + 1, y0), p(t1, k + 1, y1), p(t1, k, y1));
+    }
+  } else {
+    const dh = half / tiers;
+    for (let i = 0; i < tiers; i++) {
+      const t0 = i / tiers, t1 = (i + 1) / tiers, y = A.ys + i * dh, w = i % 2 ? 0.05 : 0.13;
+      for (let k = 0; k < m; k++) {
+        // the underside runs down and back to the tier below; then the upright face with its cells
+        S.quad(p(t0, k, y - dh * (i ? 0.25 : 0.05), i ? (i % 2 ? 0.13 : 0.05) : 0), p(t0, k + 1, y - dh * (i ? 0.25 : 0.05), i ? (i % 2 ? 0.13 : 0.05) : 0), p(t1, k + 1, y + dh * 0.3, w), p(t1, k, y + dh * 0.3, w));
+        H.quad(p(t1, k, y + dh * 0.3, w), p(t1, k + 1, y + dh * 0.3, w), p(t1, k + 1, y + dh * (i === tiers - 1 ? 1 : 0.75), w), p(t1, k, y + dh * (i === tiers - 1 ? 1 : 0.75), w));
+      }
+    }
+  }
+  // the conch: a half-dome whose flutes spread from its foot
+  const y0 = A.ys + half, n = 4;
+  for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
+    const g = (j: number, kk: number): V => {
+      const v = (j / n) * (Math.PI / 2), c = Math.cos(v);
+      const f = kk > 0 && kk < m && kk % 2 ? 0.88 : 1, u = (kk / m) * Math.PI;
+      return [-Math.cos(u) * r * c * f, y0 + half * Math.sin(v) * 0.99, Math.max(z0 + 0.004, z1 - Math.sin(u) * rd * c * f)];
+    };
+    const T = k % 2 ? S : H;
+    if (i === n - 1) T.tri(g(i, k), g(i, k + 1), g(n, k));
+    else T.quad(g(i, k), g(i, k + 1), g(i + 1, k + 1), g(i + 1, k));
+  }
+}
+
 function pishtaq(this: Builder, w: number, h: number, d: number, color: number, o?: PishtaqOpts): Builder {
   const open = o?.open ?? w * 0.6, openH = o?.openH ?? h * 0.8;
-  const A = archOver(open, openH, o);
+  const mamluk = o?.recessForm === 'trefoil' || o?.recessForm === 'stalactite';
+  const A = archOver(open, openH, mamluk ? { shape: 'trefoil', rise: o?.rise } : o);
   const zf = d / 2;
   const rec = Math.min(d * 0.94, o?.recess ?? Math.min(d * 0.75, open * 0.5));
   const zb = zf - rec;
@@ -1303,13 +1097,18 @@ function pishtaq(this: Builder, w: number, h: number, d: number, color: number, 
     const id = FLAT(IDENT);
     const door = o?.door === false ? null : (o?.door ?? {});
     const dw = door?.w ?? open * 0.42, dh = door?.h ?? Math.min(openH * 0.5, dw * 2);
-    const D = archOver(dw, dh, { shape: door?.shape ?? (A.shape === 'cusped' ? 'cusped' : A.shape) });
+    const D = archOver(dw, dh, { shape: door?.shape ?? (mamluk ? 'flat' : A.shape) });
     // the front part with the great arch cut through it, and the solid behind (pierced if a gate)
     // with a niche only the front plate has the arch's own outline: the hollow behind it is a little wider
-    const plate = niche ? Math.min(rec * 0.35, Math.max(0.12, w * 0.035)) : rec;
+    const plate = niche ? Math.min(rec * 0.35, Math.max(0.12, w * 0.035)) : mamluk ? Math.min(rec * 0.3, 0.25) : rec;
     const wide = niche ? { ...A, a: A.a * 1.05, curve: archCurve('four-centred', A.a * 1.05, A.rise * 1.1, 12) } : A;
     tprism(T, id, notched(-w / 2, w / 2, 0, h, A, [0]), zf - plate, zf);
     if (niche) tprism(T, id, notched(-w / 2, w / 2, 0, h, { ...wide, a: wide.a * 1.01, curve: archCurve('four-centred', wide.a * 1.01, A.rise * 1.12, 12) }, [0]), zb, zf - plate);
+    if (mamluk) {
+      // behind the plate the recess is a plain box; its head is built below
+      for (const s of [1, -1]) tbox(T, IDENT, s > 0 ? A.a : -w / 2, s > 0 ? w / 2 : -A.a, 0, h, zb, zf - plate, false, false);
+      tbox(T, IDENT, -A.a, A.a, openH, h, zb, zf - plate, false, true);
+    }
     if (d - rec > 0.02) {
       if (door?.through) tprism(T, id, notched(-w / 2, w / 2, 0, h, D, [0]), -d / 2, zb);
       else tbox(T, IDENT, -w / 2, w / 2, 0, h, -d / 2, zb, true, false);
@@ -1347,8 +1146,28 @@ function pishtaq(this: Builder, w: number, h: number, d: number, color: number, 
         N.quad([a[0], A.ys - 0.06, a[2]], [c[0], A.ys - 0.06, c[2]], [c[0] * g, A.ys, z0 + (c[2] - z0) * g], [a[0] * g, A.ys, z0 + (a[2] - z0) * g]);
         N.quad([a[0], A.ys + 0.06, a[2]], [c[0], A.ys + 0.06, c[2]], [c[0] * g, A.ys, z0 + (c[2] - z0) * g], [a[0] * g, A.ys, z0 + (a[2] - z0) * g]);
       }
+    } else if (mamluk) {
+      if (!door?.through) N.quad([-A.a, 0, zi], [A.a, 0, zi], [A.a, openH, zi], [-A.a, openH, zi]);
+      const H = new Tris(), S = new Tris();
+      portalHood(H, S, A, rec - plate, zf - plate, zi, o?.recessForm === 'stalactite' ? (o?.tiers ?? (open < 1.8 ? 3 : 4)) : 0);
+      put(this, H, o?.hood ?? inside, o);
+      put(this, S, tint(o?.hood ?? inside, -0.06), o);
     } else if (!door?.through) tflat(N, id, openingOutline(A, 0, 0), zi);
     put(this, N, inside, o);
+    const bench = niche ? undefined : colorOf(o?.benches, tint(inside, 0.02));
+    if (bench !== undefined) {
+      const B = new Tris(), bw0 = Math.min(rec * 0.75, (open - dw * 1.35) / 2), bh = Math.min(0.85, dh * 0.4);
+      if (bw0 > 0.15) for (const s of [1, -1]) tbox(B, IDENT, s > 0 ? A.a - bw0 : -A.a, s > 0 ? A.a : -A.a + bw0, 0, bh, zi, zf - 0.04, false, false);
+      put(this, B, bench, o);
+    }
+    if (o?.stripes !== undefined) {
+      const C = new Tris(), c = o.course ?? 0.4;
+      courses(C, frame([0, 0, zf], 0), w / 2, 0, h, c, 0.03, A);
+      const side = rec - plate, m = zb + side / 2;
+      for (const s of [1, -1]) if (mamluk || o.recessForm === 'flat') courses(C, frame([s * A.a, 0, mamluk ? m : (zb + zf) / 2], (-s * Math.PI) / 2), (mamluk ? side : rec) / 2, 0, A.ys, c, 0.02);
+      for (const s of [1, -1]) courses(C, frame([(s * w) / 2, 0, 0], (s * Math.PI) / 2), d / 2, 0, h, c, 0.03);
+      put(this, C, o.stripes, o);
+    }
     if (door && !door.through) {
       const L = new Tris();
       tflat(L, id, openingOutline(D, 0, 0), zi + 0.01);
@@ -1396,7 +1215,7 @@ function pishtaq(this: Builder, w: number, h: number, d: number, color: number, 
       if (o.bandMarks !== undefined) put(this, K, o.bandMarks, o);
     }
     const side = room - (bw ? room * 0.2 + bw + 0.03 : room * 0.3);
-    dressArch(this, A, f, 0, 0, openH + Math.min(side * 1.1, topRoom * (bw ? 0.34 : 0.6)), side, color, { frame: true, spandrel: o?.spandrel, surround: o?.surround, boss: o?.boss, ...q(o) });
+    dressArch(this, A, f, 0, 0, openH + Math.min(side * 1.1, topRoom * (bw ? 0.34 : 0.6)), side, color, { frame: o?.stripes === undefined, spandrel: o?.spandrel, surround: o?.surround, surround2: o?.surround2, boss: o?.boss, ...q(o) });
     const sh = colorOf(o?.shafts, color);
     if (sh !== undefined) {
       const S = new Tris();
@@ -1418,18 +1237,6 @@ function pishtaq(this: Builder, w: number, h: number, d: number, color: number, 
 }
 
 // ------------------------------------------------------------------ chhajja
-
-/** The sides of a box len × d, or the one side of a straight run, as frames looking outward with half-lengths and mitres. */
-function runs(len: number, d: number | undefined, only: Side[] | undefined): { f: Frame; hl: number; mL: boolean; mR: boolean }[] {
-  if (d === undefined) return [{ f: IDENT, hl: len / 2, mL: false, mR: false }];
-  const has = (s: Side) => !only || only.includes(s);
-  return SIDES.flatMap((s, i) => {
-    if (!has(s)) return [];
-    const along = i % 2 === 0;
-    const a = (i * Math.PI) / 2, dist = (along ? d : len) / 2;
-    return [{ f: frame([Math.sin(a) * dist, 0, Math.cos(a) * dist], a), hl: (along ? len : d) / 2, mL: has(SIDES[(i + 3) % 4]), mR: has(SIDES[(i + 1) % 4]) }];
-  });
-}
 
 /** A carved bracket under an eave, its back to the wall: top at y, reaching z0 to `reach`, `h` tall. */
 function eaveBracket(T: Tris, f: Frame, x: number, top: (z: number) => number, reach: number, h: number, w: number, form: 'corbel' | 'strut') {
@@ -1709,15 +1516,12 @@ function jharokha(this: Builder, w: number, h: number, color: number, o?: Jharok
 
 // ------------------------------------------------------------------ minarets
 
-/** A gallery round a shaft: its flaring underside, floor and parapet. */
-function balconyT(T: Tris, r: number, y: number, out: number, segs: number, ph: number) {
-  const R = r + out;
-  turn(T, [[r * 0.98, -out * 1.25], [r + out * 0.24, -out * 0.95], [r + out * 0.3, -out * 0.62], [r + out * 0.68, -out * 0.42], [r + out * 0.74, -out * 0.16], [R, -out * 0.1], [R, 0], [r * 0.9, 0]], segs, 0, 0, y);
-  turn(T, [[R * 0.985, 0], [R * 0.985, ph], [R * 0.985 - 0.09, ph], [R * 0.985 - 0.09, 0]], segs, 0, 0, y);
-}
-
 function minaret(this: Builder, r: number, h: number, color: number, o?: MinaretOpts): Builder {
   const form = o?.form ?? 'mughal';
+  if (form === 'fatimid' || form === 'mamluk' || form === 'ottoman') {
+    place(this, o, () => caireneMinaret(this, form, r, h, color, o!));
+    return this;
+  }
   place(this, o, () => {
     const T = new Tris(), B = new Tris(), K = new Tris(), C = new Tris(), F = new Tris();
     const taper = o?.taper ?? (form === 'tapered' ? 0.5 : form === 'turret' ? 0.6 : form === 'mughal' ? 0.72 : 0.85);
@@ -1833,74 +1637,6 @@ function minaret(this: Builder, r: number, h: number, color: number, o?: Minaret
 }
 
 // ------------------------------------------------------------------ jali
-
-/** The part of a segment inside a rectangle, or null. */
-function clipSeg(ax: number, ay: number, bx: number, by: number, x0: number, x1: number, y0: number, y1: number): [number, number, number, number] | null {
-  let t0 = 0, t1 = 1;
-  const dx = bx - ax, dy = by - ay;
-  for (const [p, r] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]] as const) {
-    if (Math.abs(p) < 1e-9) {
-      if (r < 0) return null;
-    } else {
-      const t = r / p;
-      if (p < 0) t0 = Math.max(t0, t);
-      else t1 = Math.min(t1, t);
-    }
-  }
-  return t1 - t0 > 1e-4 ? [ax + dx * t0, ay + dy * t0, ax + dx * t1, ay + dy * t1] : null;
-}
-
-/** The stone between the holes of a screen, filling a rectangle of the frame `f` at height z off its plane. */
-function jaliBars(T: Tris, f: Frame, x0: number, x1: number, y0: number, y1: number, pattern: 'hex' | 'star' | 'diagonal', cell: number, bw: number, z: number, deep: boolean) {
-  const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const seg = (ax: number, ay: number, bx: number, by: number) => {
-    const c = clipSeg(ax, ay, bx, by, x0, x1, y0, y1);
-    if (!c) return;
-    if (deep) tbar(T, f, c[0], c[1], c[2], c[3], bw, z - 0.05, z);
-    else {
-      const l = Math.hypot(c[2] - c[0], c[3] - c[1]);
-      if (l < 1e-4) return;
-      const px = (-(c[3] - c[1]) / l) * (bw / 2), py = ((c[2] - c[0]) / l) * (bw / 2);
-      T.quad(f(c[0] + px, c[1] + py, z), f(c[2] + px, c[3] + py, z), f(c[2] - px, c[3] - py, z), f(c[0] - px, c[1] - py, z));
-    }
-  };
-  if (pattern === 'diagonal') {
-    const n = Math.ceil((w + h) / cell / 2) + 1;
-    for (let i = -n; i <= n; i++) for (const s of [1, -1]) seg(cx + i * cell - h, cy - s * h, cx + i * cell + h, cy + s * h);
-  } else if (pattern === 'hex') {
-    // pointed-top honeycomb, `cell` across the flats: each hexagon draws three of its sides
-    const R = cell / Math.sqrt(3), dy = R * 1.5;
-    const nx = Math.ceil(w / cell / 2) + 1, ny = Math.ceil(h / dy / 2) + 1;
-    for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) {
-      const x = cx + (i + (j & 1 ? 0.5 : 0)) * cell, y = cy + j * dy;
-      seg(x, y + R, x + cell / 2, y + R / 2);
-      seg(x + cell / 2, y + R / 2, x + cell / 2, y - R / 2);
-      seg(x + cell / 2, y - R / 2, x, y - R);
-    }
-  } else {
-    // eight-pointed stars touching at their points; the crosses are what is left between them
-    const nx = Math.max(1, Math.round(w / cell)), ny = Math.max(1, Math.round(h / cell));
-    const sx = w / nx, sy = h / ny;
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      const x = x0 + (i + 0.5) * sx, y = y0 + (j + 0.5) * sy;
-      const p = (k: number): V2 => {
-        const a = (k / 16) * TAU, r = k % 2 ? 0.5 * 0.765 * 1.0 : 0.5;
-        // the points of two crossed squares: the inner corners lie at 0.765 of the points
-        return [x + Math.sin(a) * r * sx, y + Math.cos(a) * r * sy];
-      };
-      for (let k = 0; k < 16; k++) {
-        const a = p(k), b = p(k + 1);
-        seg(a[0], a[1], b[0], b[1]);
-      }
-    }
-    for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
-      // a small bar ties the stars across each cross
-      const x = x0 + i * sx, y = y0 + j * sy, e = 0.146 * sx, g = 0.146 * sy;
-      seg(x - e, y - g, x + e, y + g);
-      seg(x - e, y + g, x + e, y - g);
-    }
-  }
-}
 
 function jali(this: Builder, w: number, h: number, color: number, o?: JaliOpts): Builder {
   const pattern = o?.pattern ?? 'star';
@@ -2142,6 +1878,12 @@ function kangura(this: Builder, len: number, h: number, color: number, o?: Kangu
     const a = s * 0.46;
     if (form === 'stepped') return [[-a, 0], [a, 0], [a, mh * 0.42], [a * 0.62, mh * 0.42], [a * 0.62, mh * 0.72], [a * 0.26, mh * 0.72], [a * 0.26, mh], [-a * 0.26, mh], [-a * 0.26, mh * 0.72], [-a * 0.62, mh * 0.72], [-a * 0.62, mh * 0.42], [-a, mh * 0.42]];
     if (form === 'rounded') return [[-a, 0], [a, 0], [a, mh * 0.58], [a * 0.76, mh * 0.86], [a * 0.3, mh], [-a * 0.3, mh], [-a * 0.76, mh * 0.86], [-a, mh * 0.58]];
+    if (form === 'rounded-egyptian') return [[-a, 0], [a, 0], ...Array.from({ length: 7 }, (_, i) => [Math.cos((i / 6) * Math.PI) * a, mh * 0.5 + Math.sin((i / 6) * Math.PI) * mh * 0.5] as V2)];
+    if (form === 'trefoil') {
+      // a stem, two side petals curling out and a taller middle one
+      const right: V2[] = [[a * 0.62, 0], [a * 0.3, mh * 0.26], [a * 0.5, mh * 0.36], [a, mh * 0.4], [a * 0.98, mh * 0.6], [a * 0.5, mh * 0.62], [a * 0.42, mh * 0.8]];
+      return [...right.map(([x, y]) => [-x, y] as V2).reverse(), ...right, [0, mh]];
+    }
     // narrow at the foot, full at the shoulder, drawn to a point
     return h < 0.7 ? [[-a * 0.8, 0], [a * 0.8, 0], [a, mh * 0.42], [0, mh], [-a, mh * 0.42]] : [[-a * 0.78, 0], [a * 0.78, 0], [a, mh * 0.34], [a * 0.72, mh * 0.62], [0, mh], [-a * 0.72, mh * 0.62], [-a, mh * 0.34]];
   };
@@ -2200,14 +1942,6 @@ function treads(drop: number, o?: { riser?: number; tread?: number; every?: numb
 export function ghatRun(drop: number, o?: { riser?: number; tread?: number; every?: number; landing?: number }): number {
   const T = treads(drop, o);
   return T[T.length - 1].z1;
-}
-
-/** A walkable surface given in the current frame of the builder (decks are kept in the building's own). */
-function deckHere(b: Builder, x: number, z: number, w: number, d: number, y: number) {
-  const m = topMatrix(b);
-  const p = new THREE.Vector3(x, y, z).applyMatrix4(m);
-  const e = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m), 'YXZ');
-  b.deck(w, d, p.y, { at: [p.x, 0, p.z], rotY: e.y });
 }
 
 /** An octagonal bastion from y0 up to y1 at (x, z), swelling to a moulding under its flat top. */

@@ -237,15 +237,22 @@ function ruinVertex(shader: { vertexShader: string }) {
     .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvRuinPos.y = transformed.y;');
 }
 
-let _ruin: { surface: THREE.Material; depth: THREE.Material } | null = null;
+const _ruin: Record<string, { surface: THREE.Material; depth: THREE.Material }> = {};
 
 /**
  * Materials that turn any building into its own ruin: everything above a ragged height is cut away,
  * so roofs go and walls stand to uneven heights, and what is left is weathered and mossed. Swap them
- * onto a built mesh (`mesh.material` and `mesh.customDepthMaterial`) to show it abandoned.
+ * onto a built mesh (`mesh.material` and `mesh.customDepthMaterial`) to show it abandoned. In a dry
+ * country (`dry`) nothing grows on the broken tops: they are bleached and dusted with sand instead.
  */
-export function getRuinMaterials(): { surface: THREE.Material; depth: THREE.Material } {
-  if (!_ruin) {
+export function getRuinMaterials(dry = false): { surface: THREE.Material; depth: THREE.Material } {
+  const key = dry ? 'dry' : 'wet';
+  if (!_ruin[key]) {
+    const weather = dry
+      ? `diffuseColor.rgb = mix(diffuseColor.rgb, vec3(ruinLum) * vec3(1.0, 0.95, 0.84), 0.4) * 0.95;
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.66, 0.57, 0.43), smoothstep(0.55, 0.0, ruinTop - vRuinPos.y) * 0.6);`
+      : `diffuseColor.rgb = mix(diffuseColor.rgb, vec3(ruinLum) * vec3(0.96, 0.98, 0.9), 0.55) * 0.9;
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.17, 0.24, 0.11), smoothstep(0.55, 0.0, ruinTop - vRuinPos.y) * 0.65);`;
     const surface = new THREE.MeshStandardMaterial({
       vertexColors: true,
       flatShading: true,
@@ -263,11 +270,10 @@ export function getRuinMaterials(): { surface: THREE.Material; depth: THREE.Mate
           float ruinTop = ruinHeight(vRuinPos);
           if (vRuinPos.y > ruinTop) discard;
           float ruinLum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(ruinLum) * vec3(0.96, 0.98, 0.9), 0.55) * 0.9;
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.17, 0.24, 0.11), smoothstep(0.55, 0.0, ruinTop - vRuinPos.y) * 0.65);`,
+          ${weather}`,
         );
     };
-    surface.customProgramCacheKey = () => 'ruin-surface';
+    surface.customProgramCacheKey = () => `ruin-surface-${key}`;
     const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
     depth.onBeforeCompile = (shader) => {
       ruinVertex(shader);
@@ -276,9 +282,9 @@ export function getRuinMaterials(): { surface: THREE.Material; depth: THREE.Mate
         .replace('void main() {', 'void main() {\n  if (vRuinPos.y > ruinHeight(vRuinPos)) discard;');
     };
     depth.customProgramCacheKey = () => 'ruin-depth';
-    _ruin = { surface, depth };
+    _ruin[key] = { surface, depth };
   }
-  return _ruin;
+  return _ruin[key];
 }
 
 /** Trace an opening (door or window outline) on a path, left jamb up, over the head, right jamb down. */
@@ -1000,12 +1006,12 @@ export class Builder {
    */
   tree(
     h: number,
-    o?: Opts & { kind?: 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive'; color?: number },
+    o?: Opts & { kind?: 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive' | 'palm' | 'acacia'; color?: number },
   ): this {
     const kind = o?.kind ?? 'round';
     const col =
       o?.color ??
-      (kind === 'conifer' ? P.leafDark : kind === 'cypress' ? P.cypress : kind === 'pine' ? P.leafDark : kind === 'olive' ? P.olive : P.leaf);
+      (kind === 'conifer' ? P.leafDark : kind === 'cypress' ? P.cypress : kind === 'pine' ? P.leafDark : kind === 'olive' ? P.olive : kind === 'palm' ? 0x5f7d48 : kind === 'acacia' ? 0x77854f : P.leaf);
     this.group({ at: o?.at, rotY: this.rng() * 6.28 }, () => {
       if (kind === 'bush') {
         this.blob(h * 0.6, col, { at: [0, h * 0.45, 0], stretch: [1.2, 0.8, 1.2] });
@@ -1032,6 +1038,24 @@ export class Builder {
         this.cyl(h * 0.07, h * 0.4, 0x7a6a58, { segs: 5, rTop: h * 0.05 });
         this.blob(h * 0.36, col, { at: [0, h * 0.64, 0], stretch: [1.2, 0.8, 1.2] });
         this.blob(h * 0.22, col, { at: [-h * 0.2, h * 0.52, h * 0.08] });
+        return;
+      }
+      if (kind === 'palm') {
+        // a date palm: a thin bare trunk and a head of fronds, the upper ones rising and the lower drooping
+        const H = h * 0.8;
+        this.cyl(h * 0.026, H, 0x8a7558, { segs: 5, rTop: h * 0.02 });
+        for (let i = 0; i < 11; i++) {
+          const low = i >= 5;
+          this.group({ at: [0, H, 0], rotY: i * 2.4 }, () => {
+            this.cone(h * (low ? 0.055 : 0.048), h * (low ? 0.31 : 0.27), col, { rot: [low ? 1.95 : 1.05, 0, 0], segs: 3 });
+          });
+        }
+        return;
+      }
+      if (kind === 'acacia') {
+        // a thorn tree of the desert edge: a short forked trunk and a wide flat head
+        this.cyl(h * 0.05, h * 0.5, 0x6f5f4c, { segs: 5, rTop: h * 0.035 });
+        this.blob(h * 0.42, col, { at: [0, h * 0.62, 0], stretch: [1.35, 0.4, 1.35] });
         return;
       }
       if (kind === 'poplar') {

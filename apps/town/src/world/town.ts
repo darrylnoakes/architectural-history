@@ -187,7 +187,7 @@ export class Town {
         console.error(`Failed to build ${def.id}`, err);
         b = { object: new THREE.Group(), parts: [], bounds: new THREE.Box3(), colliders: [], decks: [], cuts: [], triangles: 0, hasCutaway: false };
       }
-      const ruin = p.schedule[i].state === 'ruin' ? getRuinMaterials() : null;
+      const ruin = p.schedule[i].state === 'ruin' ? getRuinMaterials(!!this.region.site.barren) : null;
       b.object.traverse((o) => {
         o.userData.plotId = p.plot.id;
         const mesh = o as THREE.Mesh;

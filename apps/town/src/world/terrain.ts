@@ -34,6 +34,7 @@ function gridLines(centre: number, a: number, b: number, fine: number, grow: num
 const c1 = new THREE.Color();
 const c2 = new THREE.Color();
 const c3 = new THREE.Color();
+const c4 = new THREE.Color();
 // (the land is painted from a dozen colours, at every vertex: each is worked out of its hex code once)
 const linear = new Map<number, THREE.Color>();
 const hex = (h: number, into: THREE.Color) => {
@@ -58,17 +59,28 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   const fu = Math.floor((block ? u : v) / cw);
   const fv = Math.floor((block ? v : u) / cl);
   const pick = hash2(fu * 1.31 + 3.1, fv * 2.17 - 1.7);
-  const fieldTones = [env.fields, P.meadow, P.grassDry, P.crop, 0x93885f, P.grass, env.fields, P.meadow];
+  const fieldTones = env.fieldTones ?? [env.fields, P.meadow, P.grassDry, P.crop, 0x93885f, P.grass, env.fields, P.meadow];
   const tone = fieldTones[Math.floor(pick * pick * fieldTones.length) % fieldTones.length];
   hex(tone, c1);
   hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
+  // barren ground (the desert): sand with patches of gravel, where the site says nothing grows
+  const fertile = land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z))) : 1;
+  const barren = land.site.barren;
+  if (barren && fertile < 1) {
+    hex(barren[0], c4);
+    hex(barren[1], c3);
+    c4.lerp(c3, smoothstep(0.45, 0.8, valueNoise(x * 0.011 + 31, z * 0.011 - 17)) * 0.7);
+    c4.offsetHSL(0, 0, (nz - 0.5) * 0.04);
+    c2.lerp(c4, 1 - fertile);
+  }
   const farmR = env.extent + 60 + 330 * (1 - env.treeCover * 0.85);
-  const farmed = (env.farmed ?? 1) * (1 - smoothstep(farmR * 0.8, farmR * 1.15, r + nz * 60));
+  const farmed = fertile * (env.farmed ?? 1) * (1 - smoothstep(farmR * 0.8, farmR * 1.15, r + nz * 60));
   c2.lerp(c1, farmed * 0.85);
 
   // the built-up area: one round patch about the site's centre, or the patches the era lists
   hex(env.ground, c1);
   hex(P.grass, c3);
+  if (barren && fertile < 1) c3.lerp(c4, 1 - fertile);
   let core = 0;
   let inTown = 0;
   if (env.built) {
@@ -87,8 +99,9 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   c3.lerp(c1, core);
   c2.lerp(c3, inTown);
 
-  // high ground is rougher and darker
+  // high ground is rougher and darker (in the desert it is bare rock)
   hex(0x7f9858, c1);
+  if (barren && fertile < 1) c1.lerp(hex(barren[2], c3), 1 - fertile);
   c2.lerp(c1, smoothstep(5, 34, h) * 0.6);
 
   // river bed and banks

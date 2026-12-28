@@ -268,6 +268,64 @@ export const P = {
   mustardField: 0xdcc435,
   wheatGreen: 0x84ab4e,
   wheatRipe: 0xd6b45e,
+  // --- Egyptian earths and mud brick
+  /** Wet Nile mud, and the black silt the flood leaves on the fields. */
+  nileMud: 0x6f5d4a,
+  floodSilt: 0x51443a,
+  /** Bricks of river mud and chopped straw: grey-brown, never the red-brown of baked brick; paler and greyer dried and old. */
+  mudBrickEgypt: 0x9e8769,
+  mudBrickPale: 0xb9a68a,
+  mudPlasterNile: 0xc3af91,
+  limewashNile: 0xefe8d9,
+  // --- Egyptian stones
+  /** Limestone of the Theban hills: warm cream, weathering honey. */
+  thebanLimestone: 0xe4d3ac,
+  cliffLimestone: 0xdcc2a1,
+  /** The sandstone of Gebel el-Silsila, of which nearly every temple south of Dendera is built. */
+  silsilaSandstone: 0xccb184,
+  silsilaSandstoneDark: 0xab926c,
+  aswanGranite: 0xb27b6c,
+  greyGranite: 0x7b797c,
+  basaltBlack: 0x3d3c3f,
+  /** Calcite, translucent and banded: small shrines and paving. */
+  egyptianAlabaster: 0xeddfc0,
+  gypsumWhite: 0xf3efe4,
+  // --- Egyptian paint, metal and plants
+  egyptianBlue: 0x376a9a,
+  /** Glazed ware, blue-green (`faience` is the white Italian and French kind). */
+  faienceBlue: 0x4fa6a2,
+  reliefRed: 0xa84c3a,
+  reliefYellow: 0xd9a748,
+  reliefGreen: 0x52865f,
+  giltElectrum: 0xe4c971,
+  cedarMast: 0x8b5e42,
+  palmLog: 0x8e7659,
+  reedMat: 0xc3ac74,
+  papyrusGreen: 0x7e9b50,
+  linenSail: 0xe9dfc8,
+  // --- Roman, Cairene and later Egypt
+  romanBrickEgypt: 0xa0705a,
+  /** Striped masonry: a soft brick red against pale cream. */
+  ablaqRed: 0xb27560,
+  ablaqCream: 0xeaddbb,
+  cairoLimestone: 0xddcba2,
+  stuccoIvory: 0xf0e7d1,
+  mashrabiyaWood: 0x573c2a,
+  doorTurquoise: 0x44989a,
+  hajjBlue: 0x62a1c7,
+  khedivalOchre: 0xdcb16b,
+  shutterGreenNile: 0x4d745a,
+  redBrickInfill: 0xb0705a,
+  concreteRaw: 0xaaa69d,
+  // --- Egyptian land and water
+  desertSand: 0xdcc59c,
+  desertGravel: 0xbaaa8f,
+  berseemGreen: 0x639c3f,
+  caneGreen: 0x80ad45,
+  wheatStubble: 0xd0b670,
+  cottonField: 0x8a9f69,
+  nileWater: 0x728c74,
+  nileFlood: 0x8f7152,
   // --- fired clay
   brickRed: 0xa9573f,
   brickOrange: 0xc0714a,

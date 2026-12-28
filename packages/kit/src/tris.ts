@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import type { Builder, Opts } from './builder';
+import { facingAngle, type Builder, type Facing, type Opts } from './builder';
 
 /**
- * Hand-built triangles for the roofs and details of `chinese.ts` and `japanese.ts`. Internal to the
- * kit: not exported from the package.
+ * Hand-built triangles for the roofs and details of the regional parts of the kit, and the helpers that
+ * place them. Internal to the kit: not exported from the package.
  */
 
 export type V = [number, number, number];
@@ -177,3 +177,214 @@ export function topMatrix(b: Builder): THREE.Matrix4 {
 
 /** The options every piece passes on to `Builder.add`. */
 export const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow });
+
+// ------------------------------------------------------------------ placing pieces (shared by the Indian and Egyptian parts of the kit)
+
+export type Side = '+z' | '-z' | '+x' | '-x';
+/** Anticlockwise from the front, seen from above: each side's right-hand neighbour is the next. */
+export const SIDES: Side[] = ['+z', '+x', '-z', '-x'];
+export const TAU = Math.PI * 2;
+
+/** Run `fn` at the option's place, turned to its `facing`. */
+export function place(b: Builder, o: (Opts & { facing?: Facing }) | undefined, fn: () => void) {
+  b.group({ at: o?.at, rotY: facingAngle(o?.facing) + (o?.rotY ?? 0), rot: o?.rot }, fn);
+}
+
+/** Add a bag of triangles if there is anything in it. */
+export function put(b: Builder, T: Tris, color: number, o?: Opts) {
+  if (!T.empty) b.add(T.geometry(), color, q(o));
+}
+
+/** A colour option that may be `true` for "the default". */
+export function colorOf(v: boolean | number | undefined, dflt: number): number | undefined {
+  return v === true ? dflt : v === false || v === undefined ? undefined : v;
+}
+
+/**
+ * Turn a profile of [radius, height] round a vertical axis at (cx, cz). A flat side faces +Z. Rows at
+ * the axis make points, not slivers. `mod` changes the radius with the facet corner's number (ribs).
+ */
+export function turn(T: Tris, pr: V2[], segs: number, cx = 0, cz = 0, y0 = 0, mod?: (k: number) => number, a0 = 0, sweep = TAU) {
+  const full = Math.abs(sweep - TAU) < 1e-6;
+  const p = (r: number, y: number, k: number): V => {
+    const a = full ? ((k + 0.5) / segs) * TAU : a0 + (k / segs) * sweep;
+    const rr = r * (mod ? mod(k % segs) : 1);
+    return [cx + Math.sin(a) * rr, y0 + y, cz + Math.cos(a) * rr];
+  };
+  for (let i = 0; i + 1 < pr.length; i++) {
+    const [r0, h0] = pr[i], [r1, h1] = pr[i + 1];
+    if (r0 < 1e-4 && r1 < 1e-4) continue;
+    for (let k = 0; k < segs; k++) {
+      if (r1 < 1e-4) T.tri(p(r0, h0, k), p(r0, h0, k + 1), [cx, y0 + h1, cz]);
+      else if (r0 < 1e-4) T.tri([cx, y0 + h0, cz], p(r1, h1, k + 1), p(r1, h1, k));
+      else T.quad(p(r0, h0, k), p(r0, h0, k + 1), p(r1, h1, k + 1), p(r1, h1, k));
+    }
+  }
+}
+
+/** The sides of a box len × d, or the one side of a straight run, as frames looking outward with half-lengths and mitres. */
+export function runs(len: number, d: number | undefined, only: Side[] | undefined): { f: Frame; hl: number; mL: boolean; mR: boolean }[] {
+  if (d === undefined) return [{ f: IDENT, hl: len / 2, mL: false, mR: false }];
+  const has = (s: Side) => !only || only.includes(s);
+  return SIDES.flatMap((s, i) => {
+    if (!has(s)) return [];
+    const along = i % 2 === 0;
+    const a = (i * Math.PI) / 2, dist = (along ? d : len) / 2;
+    return [{ f: frame([Math.sin(a) * dist, 0, Math.cos(a) * dist], a), hl: (along ? len : d) / 2, mL: has(SIDES[(i + 3) % 4]), mR: has(SIDES[(i + 1) % 4]) }];
+  });
+}
+
+/** A walkable surface given in the current frame of the builder (decks are kept in the building's own). */
+export function deckHere(b: Builder, x: number, z: number, w: number, d: number, y: number) {
+  const m = topMatrix(b);
+  const p = new THREE.Vector3(x, y, z).applyMatrix4(m);
+  const e = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m), 'YXZ');
+  b.deck(w, d, p.y, { at: [p.x, 0, p.z], rotY: e.y });
+}
+
+/** A solid block for walkers, given in the current frame of the builder (`Builder.collider` keeps them in the building's own). */
+export function colliderHere(b: Builder, x: number, z: number, w: number, d: number) {
+  const m = topMatrix(b);
+  const p = new THREE.Vector3(x, 0, z).applyMatrix4(m);
+  const s = new THREE.Vector3().setFromMatrixScale(m);
+  const e = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m), 'YXZ');
+  // recorded from the building's own frame, so that the collider audit does not take it for a slip
+  const stack = (b as unknown as { stack: THREE.Matrix4[] }).stack;
+  stack.push(new THREE.Matrix4());
+  try {
+    b.collider(w * s.x, d * s.z, { at: [p.x, 0, p.z], rotY: e.y });
+  } finally {
+    stack.pop();
+  }
+}
+
+/** The colours of a piece, each with its own bag of triangles, added in the order they were first used. */
+export class Bags {
+  private readonly m = new Map<number, Tris>();
+  of(color: number): Tris {
+    let T = this.m.get(color);
+    if (!T) this.m.set(color, (T = new Tris()));
+    return T;
+  }
+  /** Add everything in another set, as further pieces of the same colours. */
+  take(o: Bags) {
+    for (const [c, T] of o.m) for (const v of T.p) this.of(c).p.push(v);
+  }
+  flush(b: Builder, o?: Opts) {
+    for (const [c, T] of this.m) put(b, T, c, o);
+  }
+}
+
+/** A surface of `rows` × `segs` facets round the axis (cx, cz): `fn` gives the radius and height at a row and a corner. A flat side faces +Z. */
+export function surf(T: Tris, rows: number, segs: number, fn: (i: number, k: number) => V2, cx = 0, cz = 0, y0 = 0, turnBy = 0.5) {
+  const p = (i: number, k: number): V => {
+    const [r, y] = fn(i, k % segs), a = ((k + turnBy) / segs) * TAU;
+    return [cx + Math.sin(a) * r, y0 + y, cz + Math.cos(a) * r];
+  };
+  for (let i = 0; i < rows; i++) for (let k = 0; k < segs; k++) {
+    const a = p(i, k), b = p(i, k + 1), c = p(i + 1, k + 1), d = p(i + 1, k);
+    if (Math.hypot(c[0] - d[0], c[2] - d[2]) < 1e-4) T.tri(a, b, c);
+    else if (Math.hypot(a[0] - b[0], a[2] - b[2]) < 1e-4) T.tri(a, c, d);
+    else T.quad(a, b, c, d);
+  }
+}
+
+/**
+ * Every other course of striped masonry on a face of half-width `hw`, from y0 to y1, `up` proud of it. The courses
+ * stop at the edge of an opening `A` (centred, its foot at y 0) if one is given.
+ */
+export function courses(T: Tris, f: Frame, hw: number, y0: number, y1: number, course: number, up: number, A?: { a: number; ys: number; curve: V2[] }, odd = 1) {
+  const n = Math.max(2, Math.round((y1 - y0) / course)), c = (y1 - y0) / n;
+  // half-width of the opening at a height, or 0 above it
+  const right = A ? A.curve.filter(([x]) => x >= -1e-6).sort((p, r) => p[1] - r[1] || r[0] - p[0]) : [];
+  const edge = (y: number): number => {
+    if (!A) return 0;
+    if (y <= A.ys + 1e-6) return A.a;
+    const v = y - A.ys;
+    for (let i = 1; i < right.length; i++) if (right[i][1] >= v - 1e-9) {
+      const [xa, ya] = right[i - 1], [xb, yb] = right[i];
+      return yb - ya < 1e-9 ? xb : xa + ((xb - xa) * (v - ya)) / (yb - ya);
+    }
+    return 0;
+  };
+  for (let i = odd; i < n; i += 2) {
+    const a = y0 + i * c, b = a + c;
+    const ys = [a, ...right.map(([, v]) => A!.ys + v).filter((v) => v > a + 1e-4 && v < b - 1e-4), b];
+    if (!A || edge(a) <= 1e-6) {
+      T.quad(f(-hw, a, up), f(hw, a, up), f(hw, b, up), f(-hw, b, up));
+      continue;
+    }
+    for (let j = 0; j + 1 < ys.length; j++) for (const s of [1, -1]) {
+      const e0 = edge(ys[j]), e1 = edge(ys[j + 1]);
+      T.quad(f(s * e0, ys[j], up), f(s * hw, ys[j], up), f(s * hw, ys[j + 1], up), f(s * e1, ys[j + 1], up));
+    }
+  }
+}
+
+/** The part of a segment inside a rectangle, or null. */
+export function clipSeg(ax: number, ay: number, bx: number, by: number, x0: number, x1: number, y0: number, y1: number): [number, number, number, number] | null {
+  let t0 = 0, t1 = 1;
+  const dx = bx - ax, dy = by - ay;
+  for (const [p, r] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]] as const) {
+    if (Math.abs(p) < 1e-9) {
+      if (r < 0) return null;
+    } else {
+      const t = r / p;
+      if (p < 0) t0 = Math.max(t0, t);
+      else t1 = Math.min(t1, t);
+    }
+  }
+  return t1 - t0 > 1e-4 ? [ax + dx * t0, ay + dy * t0, ax + dx * t1, ay + dy * t1] : null;
+}
+
+/** The stone between the holes of a screen, filling a rectangle of the frame `f` at height z off its plane. */
+export function jaliBars(T: Tris, f: Frame, x0: number, x1: number, y0: number, y1: number, pattern: 'hex' | 'star' | 'diagonal', cell: number, bw: number, z: number, deep: boolean) {
+  const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const seg = (ax: number, ay: number, bx: number, by: number) => {
+    const c = clipSeg(ax, ay, bx, by, x0, x1, y0, y1);
+    if (!c) return;
+    if (deep) tbar(T, f, c[0], c[1], c[2], c[3], bw, z - 0.05, z);
+    else {
+      const l = Math.hypot(c[2] - c[0], c[3] - c[1]);
+      if (l < 1e-4) return;
+      const px = (-(c[3] - c[1]) / l) * (bw / 2), py = ((c[2] - c[0]) / l) * (bw / 2);
+      T.quad(f(c[0] + px, c[1] + py, z), f(c[2] + px, c[3] + py, z), f(c[2] - px, c[3] - py, z), f(c[0] - px, c[1] - py, z));
+    }
+  };
+  if (pattern === 'diagonal') {
+    const n = Math.ceil((w + h) / cell / 2) + 1;
+    for (let i = -n; i <= n; i++) for (const s of [1, -1]) seg(cx + i * cell - h, cy - s * h, cx + i * cell + h, cy + s * h);
+  } else if (pattern === 'hex') {
+    // pointed-top honeycomb, `cell` across the flats: each hexagon draws three of its sides
+    const R = cell / Math.sqrt(3), dy = R * 1.5;
+    const nx = Math.ceil(w / cell / 2) + 1, ny = Math.ceil(h / dy / 2) + 1;
+    for (let j = -ny; j <= ny; j++) for (let i = -nx; i <= nx; i++) {
+      const x = cx + (i + (j & 1 ? 0.5 : 0)) * cell, y = cy + j * dy;
+      seg(x, y + R, x + cell / 2, y + R / 2);
+      seg(x + cell / 2, y + R / 2, x + cell / 2, y - R / 2);
+      seg(x + cell / 2, y - R / 2, x, y - R);
+    }
+  } else {
+    // eight-pointed stars touching at their points; the crosses are what is left between them
+    const nx = Math.max(1, Math.round(w / cell)), ny = Math.max(1, Math.round(h / cell));
+    const sx = w / nx, sy = h / ny;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = x0 + (i + 0.5) * sx, y = y0 + (j + 0.5) * sy;
+      const p = (k: number): V2 => {
+        const a = (k / 16) * TAU, r = k % 2 ? 0.5 * 0.765 * 1.0 : 0.5;
+        // the points of two crossed squares: the inner corners lie at 0.765 of the points
+        return [x + Math.sin(a) * r * sx, y + Math.cos(a) * r * sy];
+      };
+      for (let k = 0; k < 16; k++) {
+        const a = p(k), b = p(k + 1);
+        seg(a[0], a[1], b[0], b[1]);
+      }
+    }
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+      // a small bar ties the stars across each cross
+      const x = x0 + i * sx, y = y0 + j * sy, e = 0.146 * sx, g = 0.146 * sy;
+      seg(x - e, y - g, x + e, y + g);
+      seg(x - e, y + g, x + e, y - g);
+    }
+  }
+}

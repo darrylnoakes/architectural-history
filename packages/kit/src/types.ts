@@ -117,6 +117,12 @@ export interface Lineage {
   plotSize: [number, number];
   /** If a river crosses the plot: the [z0, z1] band it occupies in plot-local metres. */
   river?: [number, number];
+  /**
+   * Colour of the open ground the lineage's buildings are shown on by themselves (the library, the
+   * lineage street, the gallery), if not grass: sand for a desert region. With it, no line of
+   * woodland trees is planted behind the street.
+   */
+  ground?: number;
   stages: Stage[];
 }
 
@@ -155,6 +161,11 @@ export interface Era {
     built?: [number, number, number][];
     /** Size of one field in the farmland, [width, length] in metres. Long thin cells read as strips. */
     fieldSize?: [number, number];
+    /**
+     * The colours of the patchwork of fields, if not the default mix of `fields` with English greens
+     * and stubble: each field takes one of them, the first ones most often.
+     */
+    fieldTones?: number[];
     /**
      * How much of the open land round the settlement is laid out in fields, 0..1 (default 1). Low for
      * people who garden in clearings and do not plough: the land then stays grass and woodland.
@@ -210,8 +221,20 @@ export interface Plot {
    * whatever stood here in that year is left a ruin until the plot is next rebuilt. A plot that is
    * struck goes on to the later stages of its lineage; give it `keep` only for a building put up
    * after the disaster.
+   *
+   * Two things can happen to the ruin before the lineage's next stage comes, if a year is given for
+   * them: the same building is put up again as it was (`rebuilt`), or the ruin is carted away and
+   * the plot lies open until then (`cleared`). The earlier of the two counts; a year that is not
+   * after the disaster and before the next stage is ignored.
    */
-  struck?: { year: number; note: string };
+  struck?: { year: number; note: string; rebuilt?: number; cleared?: number };
+  /**
+   * How many years a ruin stands on this plot before it is carted away, if nothing is built there
+   * sooner: for mud brick in a town that is lived in, where a ruin is dug for its earth and does
+   * not stand for a thousand years as one of stone in the desert does. The plot then lies open
+   * until its next stage.
+   */
+  ruinFor?: number;
   /** The plot shown first when the lineage is referred to. */
   hero?: boolean;
 }
@@ -233,7 +256,7 @@ export interface Road {
   until?: number;
 }
 
-export type TreeKind = 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive';
+export type TreeKind = 'round' | 'conifer' | 'poplar' | 'bush' | 'cypress' | 'pine' | 'olive' | 'palm' | 'acacia';
 
 /**
  * Something in the landscape that is not a plot building: a standing stone, a viaduct, street lamps,
@@ -273,6 +296,13 @@ export interface Site {
   lake?: { x0: number; z0: number; x1: number; z1: number };
   /** Height of the natural ground in metres, before the river channel is cut into it. */
   relief(x: number, z: number): number;
+  /**
+   * How fertile the ground is at a point, 0..1 (1 everywhere if not given). Where it is 0 nothing is
+   * farmed in any era and the open ground is `barren` instead of grass: the desert beside the Nile.
+   */
+  fertile?(x: number, z: number): number;
+  /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
+  barren?: [number, number, number];
   roads: Road[];
   /** Open paved spaces, as rectangles. */
   squares: { x0: number; x1: number; z0: number; z1: number; since?: number }[];

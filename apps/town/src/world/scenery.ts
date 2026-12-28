@@ -64,7 +64,11 @@ export class Scenery {
     const rng = mulberry32(4242);
     const land = this.land;
     const site = land.site;
+    // (a region that plants every tree itself, as a prop, lists no kinds)
+    if (!site.trees.length) return;
     const blocked = (x: number, z: number) => {
+      // nothing grows wild on barren ground
+      if (site.fertile && site.fertile(x, z) < 0.5) return true;
       if (land.inSquare(x, z, 6)) return true;
       if (land.distToRoad(x, z) < 8) return true;
       if (land.riverDist(x, z) < land.riverHalf + 5) return true;
@@ -81,7 +85,7 @@ export class Scenery {
     // two shapes of each kind, so a wood is not a row of clones
     const mix = site.trees.flatMap((t) => [t, t]);
     const kinds = mix.map((t, i) => unitTree(t.kind, i + 1));
-    const tall = mix.map((t) => (t.kind === 'conifer' || t.kind === 'cypress' || t.kind === 'pine' ? 3 : t.kind === 'olive' ? -5 : 0));
+    const tall = mix.map((t) => (t.kind === 'conifer' || t.kind === 'cypress' || t.kind === 'pine' || t.kind === 'palm' ? 3 : t.kind === 'olive' || t.kind === 'acacia' ? -5 : 0));
     const total = mix.reduce((a, t) => a + t.share, 0);
     const perKind = mix.map(() => 0);
     const pickKind = (u: number) => {
