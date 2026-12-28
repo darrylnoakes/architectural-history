@@ -142,6 +142,9 @@ export function plotSchedule(plot: Plot, lineage: Lineage, regionEnd: number): P
       out.push({ index: a.index, from: a.from, to: next, state: 'standing' });
     }
   });
+  // a ruin that does not last: carted away after so many years, and the plot lies open
+  const lasts = plot.ruinFor;
+  if (lasts !== undefined) for (const e of out) if (e.state === 'ruin' && e.to - e.from > lasts) e.to = e.from + lasts;
   // a plot cleared for good holds nothing from that year on
   const until = plot.until;
   if (until === undefined) return out;

@@ -228,6 +228,13 @@ export interface Plot {
    * after the disaster and before the next stage is ignored.
    */
   struck?: { year: number; note: string; rebuilt?: number; cleared?: number };
+  /**
+   * How many years a ruin stands on this plot before it is carted away, if nothing is built there
+   * sooner: for mud brick in a town that is lived in, where a ruin is dug for its earth and does
+   * not stand for a thousand years as one of stone in the desert does. The plot then lies open
+   * until its next stage.
+   */
+  ruinFor?: number;
   /** The plot shown first when the lineage is referred to. */
   hero?: boolean;
 }
