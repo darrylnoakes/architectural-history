@@ -9,11 +9,12 @@ export const greatBasilica: BuildingDef = {
   summary:
     'A church for hundreds of monks and the villagers who came on feast days. Outside it could be a temple: a plain leaning box of pale stone under a hollow cornice, built of blocks from older monuments. ' +
     'Inside it is a Roman basilica, a long nave between aisles with galleries over them, on columns taken from earlier buildings, and at the east end a sanctuary with three rounded sides. ' +
+    'The way in is from the sides: a door in each long wall opens into the narthex, a cross hall at the west end, and three arches lead on into the nave. ' +
     'Monasteries were by now great landholders and could pay for such work. The mud-brick village of the first monks lay round it; only a few cells are shown.',
   materials: ['limestone blocks from older monuments', 'reused columns of granite and limestone', 'timber, tile and mud, for the roofs', 'painted plaster', 'mud brick, for the yard and the keep'],
   modelledOn:
     'The White Monastery church near Sohag, built for the abbot Shenoute about the middle of the fifth century (the exact date is disputed) and still standing: about 75 by 37 metres, here reduced to 47 by 26. ' +
-    'Its walls, cornice, spouts, galleries and three-lobed sanctuary are followed; its long side hall is left out. This bend had a great church of its own at Pbow (Faw Qibli), known from excavation: five-aisled, on reused columns, and dated to 459 by a sermon on its dedication. Its shafts still lie in the village.',
+    'Its walls, cornice, spouts, galleries and three-lobed sanctuary are followed; its long side hall is left out. The two side doors into the narthex are placed as in the basilica inside the temple wall at Dendera, close to this town. The White Monastery has its doors near the middle of the west front and of the long walls, and the west door here follows it. This bend had a great church of its own at Pbow (Faw Qibli), known from excavation: five-aisled, on reused columns, and dated to 459 by a sermon on its dedication. Its shafts still lie in the village.',
   revisions: [
     {
       year: 850,
@@ -26,7 +27,7 @@ export const greatBasilica: BuildingDef = {
     { label: 'Two rows of windows', note: 'Small and high, to keep out heat and glare. The upper row lights the galleries.', at: [CX + 12.6, 5.6, -1.6] },
     { label: 'Reused columns', note: 'Shafts of pink and grey granite and of limestone, no two quite alike, set on bases of different heights to bring them level.', at: [CX - COLX, 3.2, -8.9] },
     { label: 'Three-lobed sanctuary', note: 'A square with a round apse on three sides, called a triconch. Niches with shell-shaped heads stand round it in two tiers between small painted columns.', at: [CX, 6.4, -28] },
-    { label: 'Granite door jambs', note: 'Red granite comes from Aswan and was quarried for temples and Roman buildings. Here old blocks serve again.', at: [CX - 1.2, 2, Z1 + 0.1] },
+    { label: 'Side door', note: 'One of a pair, north and south, at the west end of the long walls. It leads into the narthex, where people wait and turn towards the altar. The jambs are red granite from Aswan, old blocks used again.', at: [CX + 13.0, 2.4, 11.9] },
   ],
   influences: ['basilica'],
   build(b) {

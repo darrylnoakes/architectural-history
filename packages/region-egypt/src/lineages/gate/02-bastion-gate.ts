@@ -1,4 +1,4 @@
-import { P, donkey, mix, sycamoreFig, tint, type BuildingDef } from '@ah/kit';
+import { P, donkey, mix, sycamoreFig, tint, type BuildingDef, type Vec3 } from '@ah/kit';
 import { Bag, EDGE, NJ, bench, flame, flight, fr, jar, merlons, openLeaf, patches, road, towerMerlons, uTower, wallX, type Pt } from './shared';
 
 /** The town wall: 4.6 m thick at the foot, its walk at 6.1 m, its parapet at 7 m. */
@@ -8,6 +8,24 @@ const LEAN = 0.4 / TOP, front = (y: number) => 2.3 - LEAN * y;
 const GAP = 1.9, PH = 3.7; // half the passage and its height to the logs
 const TX = 5.5, TR = 2.2, TH = 7.5; // the pair of towers at the gate
 const OX = 11.6; // the next towers along
+
+const SEG = 9;
+/** The top of a hollow tower: the rim of its thin wall (0.5 m), the inner face, and a floor of logs a little below the walk. */
+function hollow(rim: Bag, inner: Bag, floor: Bag, x: number, q: number, h: number) {
+  const ring = (r: number, zb: number, y: number): Vec3[] => {
+    const l: Vec3[] = [[x - r, y, zb]];
+    for (let i = 0; i <= SEG; i++) { const a = -Math.PI / 2 + (Math.PI * i) / SEG; l.push([x + Math.sin(a) * r, y, 2 + Math.cos(a) * r]); }
+    l.push([x + r, y, zb]);
+    return l;
+  };
+  const O = ring(q, 0.2, h), A = ring(q - 0.5, 1.96, h), B = ring(q - 0.5, 1.96, WALK - 0.4), n = O.length;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    rim.quad(O[i], O[j], A[j], A[i]);
+    inner.quad(A[i], A[j], B[j], B[i]);
+  }
+  for (let i = 1; i + 1 < n; i++) floor.tri(B[0], B[i], B[i + 1]);
+}
 
 export const bastionGate: BuildingDef = {
   id: 'bastion-gate',
@@ -21,9 +39,9 @@ export const bastionGate: BuildingDef = {
     'An older, thinner wall still stands a few metres in front, left to crumble when the town outgrew it. After about 2050 BC the kings of a reunited country seem to have had less use for walled provincial towns, and many such walls were built over or let go.',
   materials: ['Sun-dried mud brick', 'Mud plaster', 'Palm logs', 'Acacia-wood doors', 'Limestone door sills'],
   modelledOn:
-    'The Old Kingdom town walls on the east side of the mound at Edfu, studied by a University of Chicago team under Nadine Moeller and Gregory Marouard, and the town wall of Elephantine, which began as a fort with half-round towers about 3000 BC; the towers here are taken from there. The Edfu wall was about 3 m thick and still stands some 5 m high, and the one that followed it was about 6 m thick: the size here lies between. No gate of this kind survives whole: the passage, the doors, the side door and the parapet are reconstructed, the parapet from Middle Kingdom forts and tomb pictures.',
+    'The Old Kingdom town walls on the east side of the mound at Edfu, studied by a University of Chicago team under Nadine Moeller and Gregory Marouard, and the town wall of Elephantine, which began as a fort with half-round towers about 3000 BC. The town wall of Edfu in the later Old Kingdom was built of several layers set against each other, about 3 m thick in all, and still stands some 5 m high; the next one was about 6 m thick. The size here lies between, and the height is an estimate. No round tower is recorded at Edfu. They are taken from the governors’ town of Ayn Asil in Dakhla oasis, walled in the reign of Pepi I (about 2300 BC), where hollow, thin-walled round towers stand along part of the south side with a low outer wall before them. No gate of this kind survives whole: the passage, the doors, the side door and the parapet are reconstructed, the parapet from Middle Kingdom forts and tomb pictures.',
   lookFor: [
-    { label: 'Half-round tower', note: 'From its sides archers can shoot along the foot of the wall. Solid brick, with no room inside.', at: [TX, 4.4, 4.3] },
+    { label: 'Half-round tower', note: 'From its sides archers can shoot along the foot of the wall. The wall of the tower is thin and the inside hollow, as at Ayn Asil; the floor of logs near the top is a guess.', at: [TX, 4.4, 4.3] },
     { label: 'Batter', note: 'The faces lean inwards. Mud brick is weak and rain and wind eat its foot, so the wall is thickest at the ground.', at: [-8.6, 3.2, 2.2] },
     { label: 'Passage roofed with logs', note: 'Palm trunks laid side by side carry the brickwork over the gate. There is no arch: Egyptians could build a brick vault, but over a gate this wide they used timber.', at: [0, 3.95, 2.4] },
     { label: 'Bent side entrance', note: 'With the great doors barred, those on foot squeezed through one at a time and turned a corner under the eyes of the guard. Such bends are known from enclosures of the first dynasties; this one is a guess.', at: [-2.55, 1.6, 2.35] },
@@ -46,11 +64,16 @@ export const bastionGate: BuildingDef = {
       merlons(M, fr([0, 0, 1.62]), s * (TX + TR), s * (OX - 1.75), TOP - 0.05, 0.6, 0.95, 'round', 0.26);
       merlons(M, fr([0, 0, 1.62]), s * 0.05, s * (TX - TR), TOP - 0.05, 0.6, 0.95, 'round', 0.26);
 
-      // towers: solid, half-round, a little higher than the wall
+      // towers: hollow, half-round, a little higher than the wall
       const U = new Bag();
-      uTower(U, s * TX, 2, 0.2, TR, 0, TH, 0.045, 10);
-      uTower(U, s * OX, 2, 0.2, 1.8, 0, TH - 0.2, 0.045, 10);
+      const F = new Bag(), I = new Bag();
+      for (const [tx, r, h] of [[TX, TR, TH], [OX, 1.8, TH - 0.2]]) {
+        uTower(U, s * tx, 2, 0.2, r, 0, h, 0.045, SEG, false);
+        hollow(U, I, F, s * tx, r - 0.045 * h, h);
+      }
       U.add(b, tint(mud, 0.015));
+      I.add(b, tint(mud, -0.08));
+      F.add(b, tint(wood, -0.08));
       towerMerlons(M, s * TX, 2, 0.2, TR - 0.045 * TH, TH - 0.03, 0.6, 0.85, 'round', 0.2);
       towerMerlons(M, s * OX, 2, 0.2, 1.8 - 0.045 * TH, TH - 0.23, 0.6, 0.85, 'round', 0.2);
       M.add(b, tint(mud, 0.02));

@@ -440,6 +440,8 @@ export interface GreatOpts {
   /** Whether Lelorrain's hole is in the roof chapel, and whether new slabs close it and the other gaps. */
   hole?: boolean;
   mended?: boolean;
+  /** The hole closed again with the plaster copy of the zodiac: a darker panel in the ceiling slabs. */
+  copy?: boolean;
   /** One ceiling of the front hall cleaned from black to blue. */
   cleaned?: boolean;
 }
@@ -550,7 +552,11 @@ export function greatTemple(b: Builder, state: State, o: GreatOpts): void {
   const gap = (w: number, d: number, x: number, y: number, z: number) => b.box(w, 0.05, d, o.mended ? tint(P.thebanLimestone, 0.02) : tint(c.stone, -0.45), { at: [x, y, z], jitter: false });
   if (state === 'buried' || state === 'cleared') {
     if (state === 'cleared') { gap(2.2, 4.6, 6.3, R, -17); gap(1.6, 3.4, -7.0, R, -15.5); }
-    if (o.hole) gap(2.5, 2.5, -4.7, R + 2.3, -27.2);
+    if (o.hole && !o.copy) b.box(2.5, 0.05, 2.5, tint(c.stone, -0.45), { at: [-4.7, R + 2.3, -27.2], jitter: false });
+    if (o.hole && o.copy) {
+      b.box(2.9, 0.05, 2.9, tint(P.thebanLimestone, 0.02), { at: [-4.7, R + 2.3, -27.2], jitter: false });
+      b.box(2.5, 0.05, 2.5, mix(c.stone, c.soot, 0.55), { at: [-4.7, R + 2.33, -27.2], jitter: false });
+    }
   }
   // ---- walkers: the outer wall is solid, the front hall open through its doorway
   if (state === 'buried') return;

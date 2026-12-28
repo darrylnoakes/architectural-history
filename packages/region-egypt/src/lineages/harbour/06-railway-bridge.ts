@@ -49,7 +49,7 @@ function girders(b: Builder, z0: number, z1: number, top: (z: number) => number,
   soup(b, f, tint(color, -0.03));
 }
 
-/** A pair of iron cylinders filled with masonry, braced together; cased in concrete from 1938. */
+/** A pair of iron cylinders filled with masonry, braced together; cased in concrete from 1939. */
 function pier(b: Builder, z: number, heavy: boolean, iron: number): void {
   b.sym((k) => {
     b.cyl(1.0, 1.9, P.greyGranite, { at: [k * 2.4, FOOT, z], segs: 8, rTop: 0.95 });
@@ -74,25 +74,25 @@ export const railwayBridge: BuildingDef = {
     'A single line of rails crosses the Nile on iron. For the first time people and goods can pass from bank to bank without a boat, and Cairo is a night away instead of weeks. ' +
     'The line up the valley reached Nag Hammadi in 1896, crossed the river there and came to Qena in 1897. ' +
     'The girders are lattices, two flat chords joined by many thin crossed bars, made in a workshop and riveted together on the spot. They stand on pairs of iron cylinders sunk into the river bed and filled with masonry. ' +
-    'Sailing boats still carry most of the freight, and their yards are far taller than the bridge, so one span is shown turning on a round pier to let them through, as on other Nile bridges. Whether the bridge of 1897 had such a span could not be confirmed; its successor did. ' +
-    'The model gives the crossing about a quarter of its real length, which was some 415 m. The number of spans and the detail of the girders are the model’s own.',
+    'Sailing boats still carry most of the freight, and their yards are far taller than the bridge, so one span opens to let them through at set hours. A passenger on a houseboat, whose journal of the winter of 1905 is printed, waited here for the bridge to open at nine in the morning and was towed through. The same traveller walked out on it beside a passing train: it has a path for riders and carts on each side. ' +
+    'The model gives the crossing about a quarter of its real length, which was some 415 m. The number of spans and the detail of the girders are the model’s own, and so is the way the span opens: it is shown turning on a round pier, as on other Nile bridges.',
   materials: ['wrought iron and steel', 'masonry-filled cylinders', 'granite', 'timber sleepers'],
-  modelledOn: 'The Nile bridge at Nag Hammadi, shortened to about a quarter; girders and piers after other Egyptian railway bridges of the 1890s',
+  modelledOn: 'The Nile bridge at Nag Hammadi, shortened to about a quarter; girders and piers after other Egyptian railway bridges of the 1890s. The opening span and the two side paths are known from A Nile Journal by the traveller E. H. (Liverpool, 1908). The bridge was built by the Société de Levallois-Perret, the former firm of Gustave Eiffel',
   lookFor: [
     { label: 'Lattice girder', note: 'Many light crossing bars share the load between two chords. It uses little iron and much riveting, which suited a time of dear metal and cheap labour.', at: [2.5, 5.9, -1] },
     { label: 'Swing span', note: 'The longest span balances on one round pier and turns a quarter circle on a ring of rollers. Its girders are deepest over the middle, where they carry most.', at: [2.5, 9.0, -19.5] },
     { label: 'Cylinder piers', note: 'Iron tubes were sunk through the mud by digging out the inside, then filled with stone and mortar. Paired tubes let the flood pass with little to push against.', at: [2.6, 1.6, 18.5] },
-    { label: 'Footway', note: 'A narrow gangway of planks outside the girder, for railwaymen and villagers with their donkeys.', at: [4.0, 5.9, 12] },
+    { label: 'Side paths', note: 'A path of planks outside each girder, for people on foot, riders and light carts. In the 1930s motor cars crossed on them too, if they were narrow enough: the limit was about 1.9 m.', at: [4.3, 5.9, 12] },
     { label: 'Signal and keeper’s hut', note: 'A train may cross only when the span is closed and locked, and only one at a time, since there is a single track.', at: [-4.7, 8.0, -61.5] },
   ],
   influences: ['railway'],
   revisions: [
-    { year: 1938, note: 'By 1938 heavier trains need a stronger bridge. New girders, deeper and with fewer and thicker bars, were made by the Belgian firm Baume et Marpent, and at Nag Hammadi the new bridge, dated 1936 or 1938, has a large turning span. The model changes the old one in its place; the road deck beside and between the rails is an assumption.' },
+    { year: 1939, note: 'Heavier trains need a stronger bridge. At Nag Hammadi the Belgian firm Baume et Marpent built a new one between 1936 and 1939, 453.5 m long, with six fixed spans of 65 m and one of 57.3 m that turns. Its girders are deeper, with fewer and thicker bars. The model changes the old bridge in its place; the road deck beside and between the rails is an assumption.' },
   ],
   build(b) {
     // only the hut stops a walker
     b.collider(3.6, 3.6, { at: [-6, 0, -66.8] });
-    const heavy = b.since(1938);
+    const heavy = b.since(1939);
     const iron = heavy ? tint(P.iron, 0.1) : P.iron;
     const X = heavy ? 2.75 : 2.4;
     const flat = () => (heavy ? 8.9 : 7.1);
@@ -104,9 +104,9 @@ export const railwayBridge: BuildingDef = {
     shore(b, { s: -1, land: 62, toe: 46.5, x0: -13, x1: 13, color: silt, seed: 3 });
     shore(b, { s: 1, land: 62, toe: 46.5, x0: -13, x1: 13, color: tint(silt, 0.02), seed: 5 });
     for (const k of [-1, 1]) {
-      b.batterWall(9.4, LOW - FOOT - 0.05, 4.4, tint(P.greyGranite, 0.08), { at: [0, FOOT, k * 59.5], batter: 0.04, courses: 0.8 });
-      b.sym((s) => b.batterWall(1.1, 6.2 - LOW + 0.1, 3.4, tint(P.greyGranite, 0.11), { at: [s * 3.9, LOW - 0.1, k * 59.7], batter: 0.03 }));
-      b.sym((s) => b.box(1.35, 0.22, 3.7, tint(P.greyGranite, 0.14), { at: [s * 3.9, 6.2, k * 59.7] }));
+      b.batterWall(12, LOW - FOOT - 0.05, 4.4, tint(P.greyGranite, 0.08), { at: [0, FOOT, k * 59.5], batter: 0.04, courses: 0.8 });
+      b.sym((s) => b.batterWall(1.1, 6.2 - LOW + 0.1, 3.4, tint(P.greyGranite, 0.11), { at: [s * 5.3, LOW - 0.1, k * 59.7], batter: 0.03 }));
+      b.sym((s) => b.box(1.35, 0.22, 3.7, tint(P.greyGranite, 0.14), { at: [s * 5.3, 6.2, k * 59.7] }));
     }
     for (const z of [-44.5, -31.5, -7.5, 5.5, 18.5, 31.5, 44.5]) pier(b, z, heavy, iron);
     b.cyl(3.5, 2.6, tint(P.greyGranite, 0.05), { at: [0, FOOT, PIVOT], segs: 14, rTop: 3.4 });
@@ -128,7 +128,7 @@ export const railwayBridge: BuildingDef = {
 
     // the embankments, cut off at the ends of the plot, and the track from end to end
     const top = Y - 0.35;
-    for (const k of [-1, 1]) embank(b, { w: 6.6, f: () => top, z0: k < 0 ? -75 : 61.2, z1: k < 0 ? -61.2 : 75, batter: 0.75, color: tint(silt, 0.05), top: P.desertGravel, n: 3 });
+    for (const k of [-1, 1]) embank(b, { w: 8.6, f: () => top, z0: k < 0 ? -75 : 61.2, z1: k < 0 ? -61.2 : 75, batter: 0.75, color: tint(silt, 0.05), top: P.desertGravel, n: 3 });
     const s: number[] = [];
     for (let z = -74.6; z < 75; z += 1.8) boxSoup(s, -1.3, 1.3, Y - 0.36, Y - 0.16, z - 0.14, z + 0.14, true);
     if (!heavy) soup(b, s, P.oakDark);
@@ -141,22 +141,25 @@ export const railwayBridge: BuildingDef = {
     }
     decks(b, 4.4, () => Y, -75, 75, 10);
 
-    // the footway outside the girder, its rail, and people on it
-    const fx = X + 1.15;
-    b.box(1.3, 0.1, 115, P.oak, { at: [fx, Y - 0.1, 0], jitter: false });
-    b.deck(1.3, 115, Y, { at: [fx, 0, 0] });
-    const r: number[] = [];
-    for (let z = -57; z <= 57.1; z += 3.8) boxSoup(r, fx + 0.6, fx + 0.68, Y, Y + 1.05, z - 0.04, z + 0.04);
-    for (const y of [0.52, 1.02]) boxSoup(r, fx + 0.6, fx + 0.68, Y + y, Y + y + 0.07, -57.4, 57.4, true);
-    for (let z = -56.5; z <= 57; z += 6.5) boxSoup(r, X, fx + 0.6, LOW + 0.15, Y - 0.1, z - 0.07, z + 0.07, true);
+    // the paths outside the girders, their rails, and people on them
+    const PW = 1.9, fx = X + 0.25 + PW / 2, r: number[] = [];
+    for (const k of [-1, 1]) {
+      b.box(PW, 0.1, 122.6, P.oak, { at: [k * fx, Y - 0.1, 0], jitter: false });
+      b.deck(PW, 122.6, Y, { at: [k * fx, 0, 0] });
+      const [e0, e1] = k > 0 ? [fx + PW / 2 - 0.08, fx + PW / 2] : [-fx - PW / 2, -fx - PW / 2 + 0.08];
+      for (let z = -57; z <= 57.1; z += 5.7) boxSoup(r, e0, e1, Y, Y + 1.05, z - 0.04, z + 0.04);
+      for (const y of [0.52, 1.02]) boxSoup(r, e0, e1, Y + y, Y + y + 0.07, -57.4, 57.4, true);
+      for (let z = -56.5; z <= 57; z += 8.05) boxSoup(r, Math.min(k * X, k * (fx + PW / 2)), Math.max(k * X, k * (fx + PW / 2)), LOW + 0.15, Y - 0.1, z - 0.07, z + 0.07, true);
+    }
     soup(b, r, iron);
     person(b, [fx, Y, 22], 0.1, { cloth: P.hajjBlue, head: P.gypsumWhite });
     person(b, [fx, Y, 24], 0, { cloth: P.black, head: P.black, load: P.terracotta });
     person(b, [fx, Y, -26], Math.PI, { cloth: P.khedivalOchre, head: P.postRed });
+    if (!heavy) donkeys(b, [-fx, Y, 9], Math.PI, 1, P.caneGreen);
     // steps down the embankment to the river path, on the town side and beyond
     for (const k of [-1, 1]) {
       const n = 10;
-      for (let i = 0; i < n; i++) b.box(0.46, top - (i * top) / n + 0.1, 1.5, tint(P.greyGranite, 0.03), { at: [3.4 + i * 0.44, 0, k * 63.2], jitter: false });
+      for (let i = 0; i < n; i++) b.box(0.46, top - (i * top) / n + 0.1, 1.5, tint(P.greyGranite, 0.03), { at: [4.35 + i * 0.44, 0, k * 63.2], jitter: false });
     }
 
     // the keeper's hut and the signal, beside the line on a platform of its own

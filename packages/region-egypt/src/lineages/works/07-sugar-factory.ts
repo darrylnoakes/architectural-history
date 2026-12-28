@@ -77,7 +77,7 @@ export const sugarFactory: BuildingDef = {
   revisions: [
     { year: 1935, note: 'A concrete warehouse stands by the wharf, and there is electric light in the yard. All Egyptian sugar is refined and sold through one company.' },
     { year: 1985, note: 'The works has long belonged to the state. Steel tanks have been added, and lorries and tractors bring part of the cane, though the little trains still run, shown here behind small diesel engines.' },
-    { year: 1998, note: 'Crushed cane is no longer only fuel: in a country with almost no timber, it is to be pressed into fibreboard for furniture. A company for this was founded in 1996, and its plant at Deshna, up river, began work in 2001. The shed on this site, and its year, are assumptions.' },
+    { year: 2001, note: 'Crushed cane is no longer only fuel: in a country with almost no timber, it is pressed into fibreboard for furniture. A company for this was founded in 1996, and its plant beside the sugar factory at Deshna, up river, began work in 2001. The shed on this site is an assumption.' },
   ],
   lookFor: [
     { label: 'Cane carrier', note: 'A moving slatted belt lifts the cane from the yard into the crushing mills.', at: [-33.6, 6.4, -8] },
@@ -88,7 +88,7 @@ export const sugarFactory: BuildingDef = {
     { label: 'Wharf and crane', note: 'Machines came up the river in barges and sugar went down it, before the railway took most of the traffic.', at: [6, 6.4, -27] },
   ],
   build(b) {
-    const w35 = b.since(1935), w85 = b.since(1985), w98 = b.since(1998);
+    const w35 = b.since(1935), w85 = b.since(1985), w01 = b.since(2001);
     const yardC = mix(P.nileMud, P.desertSand, 0.55), cinder = mix(yardC, 0x5a5550, 0.55);
     ground(b, [[-42, -27.5], [42, -27.5], [42, 30], [-42, 30]], yardC);
     ground(b, [[-41, -1], [14, -1], [14, 14.6], [-41, 14.6]], cinder, 0.07);
@@ -157,7 +157,7 @@ export const sugarFactory: BuildingDef = {
     b.collider(22, 0.6, { at: [-31, 0, 29.6] }); b.collider(36, 0.6, { at: [24, 0, 29.6] });
     if (!w85) { camel(b, [-10, 0.04, 18], -1.3, { load: CANE }); camel(b, [-13.4, 0.04, 19.4], -1.4, { load: CANE }); }
 
-    if (!w98) for (const [x, z, h, k] of [[20, 24, 9, 1], [27, 21.5, 8, 4], [34, 25, 9.5, 6]]) datePalm(b, h, [x, 0, z], { seed: k });
+    if (!w01) for (const [x, z, h, k] of [[20, 24, 9, 1], [27, 21.5, 8, 4], [34, 25, 9.5, 6]]) datePalm(b, h, [x, 0, z], { seed: k });
 
     // ---- the wharf: a stone quay, a hand crane, sugar in sacks
     boxes(b, [[0, 0, -28.8, 84, 0.5, 2.4]], P.silsilaSandstone, STILL);
@@ -183,8 +183,8 @@ export const sugarFactory: BuildingDef = {
       lorry(b, [-12, 0.05, 20], Math.PI / 2, 0x3f6fa8, CANE); lorry(b, [-21.6, 0.05, 16.6], Math.PI / 2, 0xc9b23c, CANE); lorry(b, [-3, 0.05, 24.8], 0, 0xb5443a, CANE);
       flagMast(b, 9, [-25.6, 0, 27.6], { pennants: [0xc23b34, P.white, 0x222222] });
     }
-    // ================= 1998: the board shed
-    if (w98) {
+    // ================= 2001: the board shed
+    if (w01) {
       boxes(b, [[26, 0, 20.4, 25, 6.4, 13]], P.cladGrey, STILL); new Bag().gable(13.1, 38.9, 13.5, 27.3, 6.4, 8.8, 'x').put(b, P.steelRoofBlue, STILL);
       const Rb = new Bag(); for (let i = 0; i < 12; i++) Rb.box(14.6 + i * 2.08, 0.5, 20.4, 0.14, 5.7, 13.16); Rb.put(b, tint(P.cladGrey, -0.04), STILL);
       panes(b, [[[13.5, 0, 20.4], 4.4, 4.6]], '-x', 0x6d7478, STILL); panes(b, [0, 1, 2, 3].map((i) => [[17.6 + i * 5.6, 4.3, 26.98], 3.6, 1.0] as [V, number, number]), '+z', P.windowDark, STILL);

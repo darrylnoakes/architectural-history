@@ -14,11 +14,15 @@ export const clearedTemple: BuildingDef = {
   materials: ['sandstone', 'mud brick, weathered', 'cut earth of the old town mound', 'iron and concrete of later repairs'],
   influences: ['description-egypte', 'temples-moved'],
   modelledOn:
-    'Edfu, cleared by Auguste Mariette from about 1860, and Dendera, whose halls he emptied in 1859 and whose outer walls were freed later. The parts of the temple are as in the stage of 100 BC, at a little over half the size of Dendera.',
+    'Edfu, cleared by Auguste Mariette from about 1860, and Dendera, whose halls he emptied in 1859 and whose outer walls were freed later. The zodiac chapel is Dendera’s: the hole of 1821, and the plaster cast that has closed it since about 1920, seen here from above as a darker panel without its carving. The parts of the temple are as in the stage of 100 BC, at a little over half the size of Dendera.',
   revisions: [
     {
       year: 1908,
-      note: 'The Antiquities Service has closed gaps in the roof with new stone, put up an iron fence and a gate, and built a hut for the guard. Visitors arrive on donkeys from the steamer landing, with a ticket.',
+      note: 'The Antiquities Service has closed gaps in the roof with new stone, put up an iron fence and a gate, and built a hut for the guard. The place in a roof chapel from which the round zodiac was cut in 1821 is shown still open. Visitors arrive on donkeys from the steamer landing, with a ticket.',
+    },
+    {
+      year: 1920,
+      note: 'The ceiling of the zodiac chapel is whole again. A plaster cast of the round zodiac has been set where the original was cut out; the original is in the Louvre in Paris. Emile Baraize of the Antiquities Service reported on the work at Dendera in 1920.',
     },
     {
       year: 1985,
@@ -34,6 +38,7 @@ export const clearedTemple: BuildingDef = {
     { label: 'Brown line', note: 'The stain marks the old ground level. Below it the stone was damp and salty; above it the wall had weathered in the open.', at: [12.6, 5.3, -10] },
     { label: 'Hacked reliefs', note: 'Rough patches where figures were chiselled out within reach of the ground of that day, in late antiquity.', at: [-13.0, 3.0, 5] },
     { label: 'Black ceiling', note: 'Smoke of lamps and cooking fires, over paint that is still there. One bay is blue again after 2010.', at: [2.0, 9.9, 10.4] },
+    { label: 'Zodiac chapel', note: 'A small chapel of Osiris on the roof. Part of its ceiling, a round map of the sky, was sawn out in 1821 and taken to Paris. The gap was closed about 1920 with a plaster cast, the dark panel here.', at: [-4.7, 10.7, -27.2] },
     { label: 'Walls of the church', note: 'The basilica of the fifth century, with the clover-leaf plan of its sanctuary. At many sites such later buildings were cleared away to reach the temple.', at: [-24.2, 4.6, 22.6] },
     { label: 'Remains of the brick wall', note: 'Broken lengths of the great wall still show the waving courses.', at: [22, 6.0, 38.5] },
   ],
@@ -57,7 +62,7 @@ export const clearedTemple: BuildingDef = {
     datePalm(b, 9, [22.6, 0, -13], { seed: 5 });
     datePalm(b, 8, [18, 0, 9.4], { seed: 9 });
     tamarisk(b, 2.6, [-25, rimHeight(-25, -6) - 0.2, -6], { seed: 4 });
-    const y1908 = b.since(1908), y1985 = b.since(1985), y2010 = b.since(2010), q = { jitter: false };
+    const y1908 = b.since(1908), y1920 = b.since(1920), y1985 = b.since(1985), y2010 = b.since(2010), q = { jitter: false };
     if (!y1908) tipTruck(b, [18.6, 0, 0], 0, { track: 13 });
     // ---- 1908: fence, iron gate, guard's hut
     if (y1908) {
@@ -103,7 +108,7 @@ export const clearedTemple: BuildingDef = {
       }
       b.collider(12.5, 3.9, { at: [27, 0, 45.6] });
     }
-    // the temple last: its roof is mended in 1908, one ceiling cleaned about 2010
-    greatTemple(b, 'cleared', { pronaos: true, hole: true, mended: y1908, cleaned: y2010 });
+    // the temple last: its roof is mended in 1908, the zodiac's cast put up about 1920, one ceiling cleaned about 2010
+    greatTemple(b, 'cleared', { pronaos: true, hole: true, mended: y1908, copy: y1920, cleaned: y2010 });
   },
 };

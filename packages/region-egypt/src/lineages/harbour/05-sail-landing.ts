@@ -3,22 +3,37 @@ import { DOWN, FOOT, UP, WATER, awning, crop, donkeys, farPalms, gyassa, hull, j
 
 const silt = mix(P.nileMud, P.desertSand, 0.36);
 
-/** Qena water jars lashed mouth down under a frame of palm ribs: the cargo is the raft. */
+/**
+ * A raft made of its own cargo: a frame of palm boughs, a tier of big jars standing on it with their mouths
+ * up, a floor of ribs, and a second tier with a lane left for the men. Long poles row and steer it at the
+ * lower end. Only the outer jars of the under tier are drawn; nobody can see the rest.
+ */
 function jarRaft(b: Builder, x: number, z: number, rotY: number): void {
   b.group({ at: [x, WATER, z], rotY }, () => {
-    const s: number[] = [];
-    for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) {
-      const [cx, cz] = [(j - 1.5) * 0.6, (i - 3.5) * 0.6];
-      const ring = (k: number, r: number, y: number): [number, number, number] => [cx + Math.sin((k / 4) * 6.283) * r, y, cz + Math.cos((k / 4) * 6.283) * r];
-      for (let k = 0; k < 4; k++) {
-        quad(s, ring(k, 0.28, -0.1), ring(k + 1, 0.28, -0.1), ring(k + 1, 0.15, 0.24), ring(k, 0.15, 0.24));
-        s.push(...ring(k, 0.15, 0.24), ...ring(k + 1, 0.15, 0.24), cx, 0.3, cz);
-      }
+    const s: number[] = [], mouths: number[] = [];
+    const NX = 6, NZ = 12, pitch = 0.7, W = NX * pitch, L = NZ * pitch;
+    const drum = (cx: number, cz: number, r0: number, y0: number, r1: number, y1: number): void => {
+      const q = (k: number, r: number, y: number): [number, number, number] => [cx + Math.sin((k / 4 + 0.125) * 6.2832) * r, y, cz + Math.cos((k / 4 + 0.125) * 6.2832) * r];
+      for (let k = 0; k < 4; k++) quad(s, q(k, r0, y0), q(k + 1, r0, y0), q(k + 1, r1, y1), q(k, r1, y1));
+    };
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) {
+      const [cx, cz] = [(i - (NX - 1) / 2) * pitch, (j - (NZ - 1) / 2) * pitch];
+      if (i === 0 || i === NX - 1 || j === 0 || j === NZ - 1) drum(cx, cz, 0.2, 0.02, 0.36, 0.44);
+      if (i === 2 || i === 3 || j < 1 || j > NZ - 2) continue;
+      drum(cx, cz, 0.37, 0.56, 0.16, 1.02);
+      quad(mouths, [cx - 0.115, 0.99, cz + 0.115], [cx + 0.115, 0.99, cz + 0.115], [cx + 0.115, 0.99, cz - 0.115], [cx - 0.115, 0.99, cz - 0.115]);
     }
     soup(b, s, tint(P.mudBrickPale, 0.05));
-    for (let i = 0; i < 5; i++) b.box(2.9, 0.07, 0.09, P.palmLog, { at: [0, 0.27, -2.1 + i * 1.05], jitter: false });
-    b.sym((k) => b.box(0.09, 0.07, 4.9, P.palmLog, { at: [k * 0.9, 0.33, 0], jitter: false }));
-    person(b, [0, 0.36, -1.5], 0, { cloth: P.hajjBlue, head: P.gypsumWhite, pole: 2.6 });
+    soup(b, mouths, tint(P.nileMud, -0.05));
+    b.box(W + 0.4, 0.3, L + 0.4, tint(P.palmLog, -0.06), { at: [0, -0.24, 0], jitter: false });
+    b.box(W + 0.15, 0.12, L + 0.15, P.reedMat, { at: [0, 0.44, 0], jitter: false });
+    b.sym((k) => {
+      b.box(0.1, 0.1, L + 0.7, P.palmLog, { at: [k * (W / 2 + 0.02), 0.52, 0], jitter: false });
+      // the long poles, rough branches worked at the lower end
+      for (const zz of [2.4, 3.7]) b.beam([k * 1.0, 1.55, zz], [k * 4.6, -0.12, zz + 0.9], 0.08, 0.08, P.palmLog, { jitter: false });
+    });
+    person(b, [0.5, 0.56, 2.5], Math.PI / 2, { cloth: P.hajjBlue, head: P.gypsumWhite });
+    person(b, [-0.4, 0.56, 3.6], -Math.PI / 2, { cloth: P.linenSail, head: P.gypsumWhite });
   });
 }
 
@@ -44,15 +59,15 @@ export const sailLanding: BuildingDef = {
   date: 'about 1790',
   summary:
     'The old steps are lost under silt, and the town lands its goods once more on a bare slope of mud, with a plank from boat to bank. The boats are the finest the river has had: two-masted gyassas carry grain, sugar cane and stone under yards longer than their hulls. ' +
-    'Qena sends its porous water jars down the river as rafts, the jars themselves being the floats. A wide ferry takes camels, donkeys and passengers across for a copper or two. ' +
+    'The potteries of Ballas and Qena send their jars down the river as rafts, the jars themselves being the floats, and sell them in Cairo. A wide ferry takes camels, donkeys and passengers across for a copper or two. ' +
     'European travellers hire a houseboat, the dahabiya, for a winter. ' +
     'The plates of the Description de l’Egypte, travellers’ drawings and, from the 1850s, photographs show all of these. Such boats worked the river until the lorry took their loads in the later twentieth century.',
   materials: ['Nile silt', 'acacia and imported pine', 'cotton sailcloth', 'Qena pottery'],
-  modelledOn: 'Generic; from the Description de l’Egypte and nineteenth-century photographs of landings between Asyut and Luxor',
+  modelledOn: 'Generic; from the Description de l’Egypte and nineteenth-century photographs of landings between Asyut and Luxor. The raft of jars follows Richard Pococke, who saw them near Girga in the 1730s, and Frederick Eden, who saw them at Ballas about 1870; it is about half the size that they give.',
   lookFor: [
     { label: 'Gyassa', note: 'The cargo boat of the river, broad and shallow, its bow curling up. Bound upstream here it sails east, across the north wind.', at: [2.4, 5.6, 27] },
     { label: 'Plank gangway', note: 'Everything goes ashore on men’s shoulders along one springy board.', at: [-10.8, 0.5, -53.6] },
-    { label: 'Raft of jars', note: 'Hundreds of empty jars are lashed under a frame of palm ribs and floated to Cairo, where the jars are sold. That they lay mouth down, as shown, is not certain.', at: [8.6, -0.5, -25] },
+    { label: 'Raft of jars', note: 'Big jars stand mouth up on a frame of palm boughs, with a floor of ribs over them and a second tier on that. Travellers describe rafts about 18 m by 9 m and two or three jars deep, lying across the stream and steered with long poles of rough branches.', at: [8.6, 0.0, -25] },
     { label: 'Ferry', note: 'Wide, flat and open, with low ends so that animals can walk on. It is the only way across until the railway bridge of the 1890s downstream.', at: [-3, 1.8, -16] },
     { label: 'Dahabiya', note: 'A traveller’s houseboat with cabins aft and a striped awning on their roof. Going downstream the great yard is furled and the crew row or drift.', at: [-6, 5.6, 8] },
   ],
@@ -85,7 +100,7 @@ export const sailLanding: BuildingDef = {
     // jars from the potteries, on the bank and afloat
     waterJars(b, [6.0, 0.05, -61.6], 0.1, { kind: 'ballas', n: 7 });
     waterJars(b, [9.0, 0.05, -61.8], -0.05, { kind: 'ballas', n: 7 });
-    jarRaft(b, 8.6, -25, DOWN + 0.15);
+    jarRaft(b, 8.6, -25, 0.2);
     person(b, [7.4, 0.05, -60.2], 2.8, { cloth: P.hajjBlue, head: P.gypsumWhite });
 
     // a shed of mud and palm, a coffee seller under a mat, women filling jars

@@ -9,6 +9,20 @@ const H = 4.6;
 const XC = (X0 + X1) / 2;
 const ZC = (Z0 + Z1) / 2;
 
+/** Posts of the hall: `posts` without the caps, which the beams cover. 2 triangles a facet. */
+function trunks(b: Builder, xs: number[], zs: number[], r: number, segs: number, color: number) {
+  const p: number[] = [];
+  for (const x of xs) for (const z of zs) for (let i = 0; i < segs; i++) {
+    const c = (k: number, rr: number, y: number): Vec3 => [x + Math.sin((k / segs) * 2 * Math.PI) * rr, y, z + Math.cos((k / segs) * 2 * Math.PI) * rr];
+    const A = c(i, r, 0), B = c(i + 1, r, 0), C = c(i + 1, r * 0.86, H + 0.02), D = c(i, r * 0.86, H + 0.02);
+    p.push(...A, ...B, ...C, ...A, ...C, ...D);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  g.computeVertexNormals();
+  b.add(g, color, { jitter: false });
+}
+
 /** The line of the fence: a rectangle with round corners, open at the gate in the front. */
 function fenceLine(): [number, number][] {
   const w = 18.6, d = 20.6, r = 6, pts: [number, number][] = [];
@@ -57,15 +71,15 @@ export const postHall: BuildingDef = {
     'Only post holes, trenches and a few stumps survive of such places. They show how large they were: far larger than any house, and built of tree trunks in a country with few tall trees.',
   materials: ['acacia and other timber posts', 'reed mats', 'reeds and mud on the roof', 'red ochre'],
   lookFor: [
-    { label: 'Rows of posts', note: 'Four rows of trunks hold the roof, because no beam then in use here could cross eight metres. Halls full of columns stayed the mark of Egyptian power for three thousand years.', at: [-6.4, 3.0, -8.4] },
+    { label: 'Rows of posts', note: 'Five rows of trunks, each about 40 cm thick and less than two metres from the next. They leave little open floor: the hall is a forest of posts, meant to impress. Halls full of columns stayed the mark of Egyptian power for three thousand years.', at: [-6.0, 3.0, -8.75] },
     { label: 'Hanging mats', note: 'The front is closed with patterned reed mats. Later builders copied their look in brick, paint and stone.', at: [3.2, 2.6, -5.9] },
-    { label: 'Reddened posts', note: 'The posts are shown rubbed with red ochre, a colour used on pots, walls and the dead in this period. On a hall like this it is an assumption.', at: [XC - 1.7, 4.0, -6.4] },
+    { label: 'Reddened posts', note: 'The posts are shown rubbed with red ochre, a colour used on pots, walls and the dead in this period. On a hall like this it is an assumption.', at: [XC - 0.85, 4.0, -6.75] },
     { label: 'Pen', note: 'At the ceremonial precinct of Hierakonpolis the bones included wild animals such as gazelle, crocodile and hippopotamus among the cattle and goats. Keeping them alive is one way to explain it.', at: [12.8, 1.4, 5.0] },
     { label: 'Shrine of bent poles', note: 'A light frame hooped over with matting. The later sign for a southern shrine has much this outline.', at: [-12.2, 3.3, 7.6] },
     { label: 'Standard', note: 'Poles with emblems stand on the boats and shrines painted on pots of these centuries. What each one stood for is uncertain.', at: [3.4, 7.2, 13.0] },
   ],
   modelledOn:
-    'The columned hall at locality HK25 at Hierakonpolis, about 150 km up the river, traced by its post holes over at least 20 by 8 m and dated by its pottery mostly to about 3400 to 3300 BC. The size is taken from it; the height, the roof, the mats and the layout of the yard are guesses, with help from the precinct HK29A near by',
+    'The columned hall at locality HK25 at Hierakonpolis, about 150 km up the river, excavated by Thomas Hikade: five rows of at least ten posts each, set 1.5 to 1.8 m apart in a thick mud floor over clean sand, over at least 20 by 8 m, and dated by its pottery mostly to about 3400 to 3300 BC. Stumps of the posts stood up to 40 cm high, and traces of reed hint at the roof. The size and the five rows are taken from it; twelve posts to a row fill the length. The height, the mats and the layout of the yard are guesses, with help from the precinct HK29A near by.',
   influences: ['niched-brick'],
   revisions: [
     { year: -2900, note: 'About 2900 BC, under the first kings, the hall is rebuilt on the same lines in mud brick, its doorway set between tall niches in the new royal manner. The posts now stand inside, stores with sealed doors are added at the end, and a brick wall replaces the fence.' },
@@ -81,21 +95,22 @@ export const postHall: BuildingDef = {
     // clean sand under the hall, as was found at Hierakonpolis
     b.box(21, 0.08, 9, P.desertSand, { at: [XC, 0, ZC], jitter: false });
 
-    // ---- the posts: seven across, four deep; those in front taller and red
-    const xs = Array.from({ length: 7 }, (_, i) => X0 + 0.9 + (i * (X1 - X0 - 1.8)) / 6);
-    const zs = [Z0 + 0.7, Z0 + 2.9, Z0 + 5.1];
-    posts(b, xs.flatMap((x) => zs.map((z) => ({ at: [x, 0, z] as Vec3, r: 0.21, h: H }))), wood, 7);
-    posts(b, xs.map((x) => ({ at: [x, 0, Z1 - 0.5] as Vec3, r: 0.29, h: H })), red, 9);
-    boxes(b, [...zs, Z1 - 0.5].map((z): Bx => [XC, H, z, X1 - X0 + 0.6, 0.26, 0.3]), tint(wood, -0.04));
+    // ---- the posts: five rows of twelve, 1.7 m apart; those in front red
+    const px0 = X0 + 0.7, pitch = (X1 - X0 - 1.4) / 11;
+    const xs = Array.from({ length: 12 }, (_, i) => px0 + i * pitch);
+    const zs = [0.5, 2.25, 4, 5.75].map((z) => Z0 + z);
+    trunks(b, xs, zs, 0.21, 5, wood);
+    trunks(b, xs, [Z1 - 0.5], 0.24, 7, red);
+    boxes(b, [...zs, Z1 - 0.5].map((z): Bx => [XC, H, z, X1 - X0 + 0.6, 0.26, 0.38]), tint(wood, -0.04));
 
     // ---- the inside: a raised seat under a canopy at the end, mats, jars
     b.box(2.6, 0.45, 3.0, mud, { at: [X0 + 2.6, 0.08, ZC], jitter: false });
-    b.box(0.9, 0.5, 0.8, red, { at: [X0 + 2.0, 0.53, ZC], jitter: false });
-    boxes(b, [[-4, 0.08, ZC, 5, 0.04, 2], [2.4, 0.08, ZC, 3.4, 0.04, 2]], tint(reed, 0.06));
-    jars(b, [[5.2, 0.08, -13.4], [5.5, 0.08, -12.5], [4.6, 0.08, -13.6]]);
+    b.box(0.9, 0.5, 0.8, red, { at: [xs[0] + pitch * 1.5, 0.53, ZC + 0.875], jitter: false });
+    boxes(b, [[-5, 0.08, ZC + 0.875, 5, 0.04, 1.15], [2.4, 0.08, ZC + 0.875, 5, 0.04, 1.15]], tint(reed, 0.06));
+    jars(b, [[5.3, 0.08, -13.3], [4.95, 0.08, -12.75], [4.6, 0.08, -13.4]]);
 
     // ---- roof: poles, reeds and mud. Cut open at the left end when the building is studied
-    const cut = b.cutaway ? xs[3] : X0 - 0.7;
+    const cut = b.cutaway ? XC : X0 - 0.7;
     const rx0 = cut, rx1 = X1 + 0.7;
     b.box(rx1 - rx0, 0.3, Z1 - Z0 + 1.5, brick ? mud : tint(reed, -0.05), { at: [(rx0 + rx1) / 2, H + 0.36, ZC], jitter: false });
     const poles: Bx[] = [];
@@ -105,14 +120,15 @@ export const postHall: BuildingDef = {
       // rolls of reed bound along the eaves
       for (const z of [Z0 - 0.75, Z1 + 0.75]) b.log(0.17, rx1 - rx0, reed, { at: [(rx0 + rx1) / 2, H + 0.5, z], segs: 6, jitter: false });
       // walls of mat: closed at the back and the ends, hung in patterned lengths across the front
-      boxes(b, [[XC, 0.08, Z0 + 0.35, X1 - X0 - 1.2, H - 0.2, 0.08], [X0 + 0.5, 0.08, ZC, 0.08, H - 0.2, 7], [X1 - 0.5, 0.08, ZC, 0.08, H - 0.2, 7]], reed);
+      boxes(b, [[XC, 0.08, Z0 + 0.24, X1 - X0 - 0.8, H - 0.2, 0.08], [X0 + 0.42, 0.08, ZC, 0.08, H - 0.2, 7.4], [X1 - 0.42, 0.08, ZC, 0.08, H - 0.2, 7.4]], reed);
       const pat = [P.reliefRed, P.reliefYellow, DARK];
-      xs.slice(0, 6).forEach((x, i) => {
-        const w = xs[1] - xs[0], cx = x + w / 2, z = Z1 - 0.62;
-        if (i === 2 || i === 3) { boxes(b, [[cx, H - 0.75, z, w - 0.5, 0.75, 0.07]], reed); return; } // rolled up over the way in
-        if (i === 1) { boxes(b, [[cx, H - 1.7, z, w - 0.5, 1.7, 0.07]], reed); return; }
-        boxes(b, [[cx, 0.5, z, w - 0.55, H - 0.55, 0.07]], reed);
-        panes(b, [0.9, 2.1, 3.3].map((y) => ({ x: cx, y, z: z + 0.035, w: w - 0.6, h: 0.42, f: '+z' as const })), pat[i % 3], { out: 0.03 });
+      // each mat covers two bays and hangs behind the posts; the three bays in the middle are the way in
+      ([[0, 2], [2, 2], [4, 3], [7, 2], [9, 2]] as const).forEach(([k, n], i) => {
+        const w = n * pitch, cx = xs[k] + w / 2, z = Z1 - 0.78;
+        if (i === 2) { boxes(b, [[cx, H - 0.75, z, w - 0.1, 0.75, 0.07]], reed); return; } // rolled up over the way in
+        if (i === 1) { boxes(b, [[cx, H - 1.7, z, w - 0.1, 1.7, 0.07]], reed); return; }
+        boxes(b, [[cx, 0.5, z, w - 0.12, H - 0.55, 0.07]], reed);
+        panes(b, [0.9, 2.1, 3.3].map((y) => ({ x: cx, y, z: z + 0.035, w: w - 0.16, h: 0.42, f: '+z' as const })), pat[i % 3], { out: 0.03 });
       });
     } else {
       // brick walls round the same posts, a niched doorway in the middle of the front

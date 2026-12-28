@@ -1,6 +1,9 @@
+import * as THREE from 'three';
 import { P, linspace, mix, tint, type BuildingDef } from '@ah/kit';
 import { donkey } from '@ah/kit';
 import { door, drying, flight, fuel, inset, logEnds, mudRange, mudWall, oilLamp, oven, pitTree, pots, rect, rim, slab, solid, vents } from './shared';
+
+type V = [number, number, number];
 
 export const mansion: BuildingDef = {
   id: 'mansion',
@@ -8,17 +11,18 @@ export const mansion: BuildingDef = {
   style: 'Middle Kingdom, mud brick',
   date: 'c. 1800 BC',
   summary:
-    'The household of the mayor or of a senior official, who ran the town for the crown. From the street it is a blank wall with a single door and a porter beside it. A long passage leads past the offices to the main court, where a row of slim wooden columns stands on the south side: its porch faces north, away from the sun and into the wind. ' +
-    'Behind the porch lie a columned hall and the master’s bedroom; other rooms, thought to be for the women of the family, and the servants have small courts of their own. ' +
+    'The household of the mayor or of a senior official, who ran the town for the crown. From the street it is a blank wall with a single door and a porter beside it. A long passage leads past the offices to the main court, where a row of slim wooden columns stands on the south side: its porch faces north, away from the sun and into the wind. The floor of the court is paved in brick and falls gently to a small stone basin set flush in the middle. ' +
+    'Behind the porch lie a columned hall and the master’s bedroom, and beside them a smaller court with columns on all four sides round a stone tank, from which more private rooms open. The servants have a court of their own. ' +
     'Luxury here is shade, space and grain. The nine bins of the granary could feed far more people than lived in the house, and officials paid workers in grain.',
   materials: ['mud brick and mud plaster', 'timber columns on stone bases', 'palm logs, reed mats and mud for roofs', 'limestone basin and door sills', 'red, yellow and black paint'],
   modelledOn:
-    'The great houses of the planned town at Lahun, about 42 by 60 metres, dug by Flinders Petrie in 1889 and 1890: this model has their arrangement at about two thirds of their size. Nearer to this town, the mayor’s house at Wah-Sut (South Abydos), excavated by Josef Wegner’s team from 1994, was larger still and had a columned court, a planted court and a granary. Only the lower walls survive at both, so heights, roofs and colours follow models and paintings from tombs.',
+    'The great houses of the planned town at Lahun, about 42 by 60 metres, dug by Flinders Petrie in 1889 and 1890: this model has their arrangement at about two thirds of their size. The two basins follow a new study of the mansions by Rosalind Frey and James Knudstad (2008), who found the paved floor sloping to a basin about 66 cm square in the large north court, and a court of twelve columns round a tank beside the master’s rooms. Nearer to this town, the mayor’s house at Wah-Sut (South Abydos), excavated by Josef Wegner’s team from 1994, was larger still and had a columned court, a planted court and a granary; the two trees here are borrowed from it. Only the lower walls survive at both, so heights, roofs and colours follow models and paintings from tombs.',
   lookFor: [
     { label: 'One door', note: 'The outer wall has a single street door. The porter’s lodge beside it has a small window on the way in, so nobody passes unseen.', at: [-9.35, 2.3, 19.9] },
     { label: 'North-facing porch', note: 'The colonnade stands on the south side of the court, so that it opens to the north: shade all day and the cool wind in the face.', at: [-1.4, 2.4, 0.2] },
     { label: 'Granary', note: 'Nine square bins stand in a block of three by three. They were filled from the roof through hatches, and emptied below.', at: [10, 4.4, 8.4] },
-    { label: 'Stone basin', note: 'A shallow limestone tank in the middle of the court, with young trees in pits round it. Water had to be carried in, so it was a sign of servants. At Lahun the tank lay in a smaller columned court further inside; the trees are borrowed from other evidence.', at: [-1.4, 0.6, 7.2] },
+    { label: 'Sunken basin', note: 'A square limestone basin, level with the paving, which slopes to it from all four sides. It catches rain and the water used to wash and cool the court.', at: [-1.3, 0.4, 7.1] },
+    { label: 'Court of twelve columns', note: 'Beside the master’s rooms a roof on twelve slim columns runs round a small open square. A limestone tank is let into the floor in the middle. Water had to be carried in, so it was a sign of servants.', at: [9.65, 0.5, -4.6] },
     { label: 'Columned hall', note: 'The reception hall stands higher than the rooms round it, on four painted columns, and takes its light from small openings under the roof.', at: [-1.4, 4.9, -3.75] },
     { label: 'Barrel vaults', note: 'Storerooms at the back are roofed with vaults of mud brick, which need no timber. Good wood was scarce and dear.', at: [-11.4, 3.5, -10.5] },
   ],
@@ -51,10 +55,31 @@ export const mansion: BuildingDef = {
     for (const z of [5.2, 8.6, 12]) b.box(0.5, 0.08, 0.36, P.reedMat, { at: [-10.2, 0.45, z] });
     pots(b, [-10.2, 0.06, 10.8], 3);
 
-    // ---- the main court, its basin and young trees
-    b.box(4.2, 0.28, 3.4, P.thebanLimestone, { at: [-1.4, 0, 7.2] });
-    b.box(3.5, 0.04, 2.7, mix(P.nileWater, P.faienceBlue, 0.4), { at: [-1.4, 0.27, 7.2], jitter: false });
-    for (const x of [-5.4, 2.6]) for (const z of [4.6, 7.2, 9.8]) pitTree(b, [x, 0.05, z], 2.7, b.pick([P.leafDark, P.olive, P.leaf]));
+    // ---- the main court, its sunken basin and two young trees
+    const water = mix(P.nileWater, P.faienceBlue, 0.4);
+    const basin = (x: number, z: number, w: number, lip: number, y: number) => {
+      b.box(w + lip * 2, y, w + lip * 2, P.thebanLimestone, { at: [x, 0, z], jitter: false });
+      b.box(w, 0.02, w, water, { at: [x, y, z], jitter: false });
+    };
+    // brick paving in four triangles, falling 15 cm to the basin
+    {
+      const x0 = -7.7, x1 = 5.2, z0 = 0.4, z1 = 13.75, y = 0.24, m: V = [-1.3, 0.09, 7.1], p: number[] = [];
+      const c: V[] = [[x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]];
+      const put = (l: number[], color: number) => {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(l, 3));
+        g.computeVertexNormals();
+        b.add(g, color, { jitter: false });
+      };
+      c.forEach((q, i) => {
+        const r = c[(i + 1) % 4], d: V = [q[0], 0, q[2]], e: V = [r[0], 0, r[2]];
+        put([...q, ...r, ...m], tint(mix(P.mudBrickPale, floor, 0.4), [0.03, -0.015, 0.015, -0.03][i]));
+        p.push(...d, ...e, ...r, ...d, ...r, ...q);
+      });
+      put(p, floor);
+      basin(m[0], m[2], 0.8, 0.22, 0.13);
+    }
+    for (const [x, z] of [[-6.5, 10.2], [-6.5, 4.2]]) pitTree(b, [x, 0.2, z], 2.7, b.pick([P.leafDark, P.olive, P.leaf]));
     for (const x of [0.4, 3.8]) door(b, [x, 0, 13.77], '-z', 0.85, 1.8, white);
 
     // ---- the porch on the south side of the court: red columns, open to the north
@@ -121,17 +146,33 @@ export const mansion: BuildingDef = {
     for (const j of [-1, 0, 1]) b.panel(0.6, 0.7, P.cedarMast, { at: [gx - 4.39, 0.3, gz + j * g], facing: '-x', jitter: false });
     flight(b, [5.3, 0.05, 3.4], '+x', 1.0, 3.9, 6.6, mud, 14);
 
-    // ---- the women's court to the east, with its own small porch, also to the north
+    // ---- the inner court beside the master's rooms: twelve columns round a tank, private rooms to the south
     mudWall(b, [5.3, 2.2], [X, 2.2], 0, 2.8, 0.5, mud, { collide: true });
     mudWall(b, [X - 0.25, 2.2], [X - 0.25, -11], 0, 3.2, 0.55, mud, { collide: true });
     mudWall(b, [X - 0.25, 13.8], [X - 0.25, 2.2], 0, 3.2, 0.55, mud, { collide: true });
     mudRange(b, rect(5.3, X, -Z, -10.6), 3.1, white, { roof });
-    slab(b, rect(5.4, X - 0.5, -10.6, -7.9), 2.75, 0.24, roof);
-    b.egyptColumn(0.13, 2.65, red, { at: [0, 0.1, -8.1], xs: [6.2, 8.6, 11, 13.4], zs: [0], form: 'lotus', low: true, base: P.thebanLimestone, capColor: P.reliefGreen });
+    const cx = 9.65, cz = -4.6, us = [-3, -1, 1, 3];
+    // the roof round the opening; in the cut-away the two sides nearest the eye are left off
+    slab(b, rect(5.4, X - 0.5, -10.6, cz - 2.8), 2.75, 0.24, roof);
+    slab(b, rect(5.4, cx - 2.8, cz - 2.8, 1.9), 2.75, 0.24, roof);
+    if (!b.cutaway) {
+      slab(b, rect(cx - 2.8, X - 0.5, cz + 2.8, 1.9), 2.75, 0.24, roof);
+      slab(b, rect(cx + 2.8, X - 0.5, cz - 2.8, cz + 2.8), 2.75, 0.24, roof);
+    }
+    b.sym((s) => {
+      b.box(6.5, 0.2, 0.22, P.cedarMast, { at: [cx, 2.57, cz + s * 3], jitter: false });
+      b.box(0.22, 0.2, 5.8, P.cedarMast, { at: [cx + s * 3, 2.57, cz], jitter: false });
+    });
+    for (const u of us) for (const v of us) if (Math.abs(u) === 3 || Math.abs(v) === 3) {
+      b.cyl(0.24, 0.12, P.thebanLimestone, { at: [cx + u, 0.05, cz + v], segs: 6, jitter: false });
+      b.cyl(0.13, 2.1, red, { at: [cx + u, 0.15, cz + v], segs: 5, jitter: false });
+      b.cyl(0.12, 0.34, P.reliefGreen, { at: [cx + u, 2.24, cz + v], rTop: 0.2, segs: 5, jitter: false });
+    }
+    basin(cx, cz, 1.0, 0.25, 0.14);
+    door(b, [5.33, 0, -7.0], '+x', 0.85, 1.8, white);
     for (const x of [7.6, 12]) door(b, [x, 0, -10.62], '+z', 0.85, 1.8, red);
-    pitTree(b, [9.8, 0.05, -2.8], 3.2, P.leafDark);
     pots(b, [12.2, 0.06, 0.6], 4);
-    b.box(0.7, 1.0, 0.7, P.reedMat, { at: [6.3, 0.05, -5.5] });
+    b.box(0.7, 1.0, 0.7, P.reedMat, { at: [5.95, 0.05, -4.6] });
     fuel(b, [12.4, 3.15, -17.4], 2, 1.6, 0.8);
     vents(b, [[8, 2.2, -19.55], [12, 2.2, -19.55]], '-z', 0.4, 0.35);
 

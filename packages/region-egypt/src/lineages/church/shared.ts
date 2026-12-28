@@ -99,11 +99,11 @@ const side = (s: Side) => {
   return { alongX, len, mid, sg, at };
 };
 
-/** The doors in the outer walls: side, middle along the wall, width, height. */
+/** The doors in the outer walls: side, middle along the wall, width, height. The two in the long sides open into the narthex. */
 const DOORS: { s: Side; u: number; w: number; h: number }[] = [
   { s: 0, u: 0, w: 1.9, h: 3.6 },
-  { s: 1, u: 12.5, w: 1.5, h: 3 },
-  { s: 3, u: 12.5, w: 1.5, h: 3 },
+  { s: 1, u: 19.4, w: 1.6, h: 3 },
+  { s: 3, u: 19.4, w: 1.6, h: 3 },
 ];
 
 export function outerWalls(b: Builder, o: { stone?: number; inside?: number; doors?: number; missing?: (s: number, i: number) => boolean; cornice?: number }): void {
