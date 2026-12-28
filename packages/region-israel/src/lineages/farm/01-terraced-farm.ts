@@ -11,7 +11,7 @@ const half = (y: number) => 17.8 - y * 0.9;
 export const terracedFarm: BuildingDef = {
   id: 'terraced-farm',
   name: 'Terraced hill farm',
-  style: 'Late Iron Age, kingdom of Judah',
+  style: 'Late Iron Age',
   date: 'about 700 BC',
   summary:
     'One family’s farm outside the walls. The slope has been cut into steps, each held up by a wall of stones picked off the field, so that rain soaks in and soil stays for vines, olives and a little barley. ' +
