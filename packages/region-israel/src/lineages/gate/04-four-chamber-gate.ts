@@ -15,7 +15,7 @@ export const fourChamberGate: BuildingDef = {
     'In 734 to 732 BC Tiglath-pileser III of Assyria campaigned here. A relief from his palace at Nimrud, now known only from a drawing, shows soldiers with a siege engine attacking a walled town labelled Gazru, usually taken to be Gezer.',
   materials: ['Field stone', 'Reused ashlar', 'Mud brick and mud plaster', 'Timber', 'Packed earth and rubble'],
   modelledOn:
-    'Gezer strata 7 and 6, dug by William Dever and, from 2006 to 2017, by Steven Ortiz and Samuel Wolff, who found the houses beside the wall burnt and connect the fire with the Assyrians. Radiocarbon dates published in 2023 place the rebuilding in the second half of the tenth century BC. The date of the outer wall is disputed: Dever puts it before the Iron Age, others in this period. How the towers were patched and the wall rooms packed is shown in simplified form, and the stalls, the trough and the upper storey are reconstructed.',
+    'Gezer strata 7 and 6, dug by William Dever and, from 2006 to 2017, by Steven Ortiz and Samuel Wolff, who found the houses beside the wall burnt and connect the fire with the Assyrians. Radiocarbon dates published in 2023 place the rebuilding in the second half of the tenth century BC. The date of the outer wall is disputed: Dever puts it in the Late Bronze Age, others in this period or later. How the towers were patched and the wall rooms packed is shown in simplified form, and the stalls, the trough and the upper storey are reconstructed.',
   lookFor: [
     { label: 'Blocked chamber', note: 'The third room on each side was filled with stones and earth. Gates with six, four and two chambers are found, but the number is not a safe guide to the date.', at: [2, 1.9, roomZ(2)] },
     { label: 'Tower rebuilt in rubble', note: 'The cut stone of the first gate cracked in the fire. Nobody paid for more, so field stones took its place.', at: [-4.7, 1.5, 5.6] },
@@ -23,7 +23,7 @@ export const fourChamberGate: BuildingDef = {
     { label: 'Market at the gate', note: 'Farmers sold here before they had to go in. A trough watered the animals.', at: [-12.5, 2.2, 5.6] },
     { label: 'Raised threshold', note: 'Streets rise as mud and rubbish build up, so the sill was laid again at a higher level.', at: [0, 0.5, 1.9] },
   ],
-  revisions: [{ year: -760, note: 'By about 760 BC one of the rooms of the gate was in daily use as a kitchen and store, with a clay oven and a row of jars.' }],
+  revisions: [{ year: -760, note: 'One of the rooms of the gate is shown in daily use as a kitchen and store, with a clay oven and a row of jars. This was not checked against the excavation reports, and the year is approximate.' }],
   build(b) {
     const way = tint(EARTH, 0.01), stone = P.mizziLimestone;
     road(b, [[0, -13.8], [0, -15]], 4.4, way);

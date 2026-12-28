@@ -32,15 +32,15 @@ export const podiumTemple: BuildingDef = {
     'In 199 or 200 the emperor Septimius Severus gave Lydda the rank of a city and the name Diospolis, "city of Zeus". Its coins show Zeus, and a temple front of four columns with the goddess of the city’s fortune inside. ' +
     'No temple has been found there. This one is a guess, put together from temples that stand in other cities of the region. ' +
     'It is raised on a podium, has columns only across the front and is approached by one broad stair, as in Italy; Greek temples have steps on every side. Sacrifice was made at the altar outside, and few people went into the room behind the door. ' +
-    'Jews, Samaritans and Christians lived in the same town and kept away from its rites.',
+    'Jews, Samaritans and Christians lived in the same town, and their teachers forbade them its rites.',
   materials: ['limestone ashlar', 'marble shipped from abroad', 'stucco', 'timber and roof tiles', 'bronze'],
   influences: ['roman-city'],
   modelledOn:
-    'Invented. The type follows the temples at Kedesh and Omrit, both in the far north of the country, reduced to a podium of 11 by 18 m; the later Omrit temple measured about 13 by 25 m. The four columns follow the coins of Diospolis, which show a formula and not a portrait. On the coins an arch rises over the middle columns; here the front is plain.',
+    'Invented. The type follows the temples at Kedesh and Omrit, both in the far north of the country, reduced to a podium of 11 by 18 m; the temple at Omrit, rebuilt more than once, was 14 to 18 m wide and 20 to 25 m long. The four columns follow the coins of Diospolis, which show a formula and not a portrait. On the coins an arch rises over the middle columns; here the front is plain.',
   revisions: [
     {
       year: 330,
-      note: 'Constantine, sole emperor since 324, favours the Christians, and his successors tax and close temples. Here the altar has gone and traders have set up stalls in the court. That is a guess from other cities: nothing is recorded of this one.',
+      note: 'Constantine, sole emperor since 324, favours the Christians, and his successors order the temples closed. Here the altar has gone and traders have set up stalls in the court. That is a guess from other cities: nothing is recorded of this one.',
     },
   ],
   lookFor: [

@@ -13,13 +13,13 @@ export const firstWall: BuildingDef = {
   summary:
     'About 3000 BC villages of this country drew together into towns, and many put a wall round themselves. This one is 4 m thick: field stones laid without mortar, then sun-dried brick. ' +
     'Two rounded towers stand out from it, and the way in between them is only 2 m wide, enough for one loaded donkey. ' +
-    'Gezer itself had no wall in this age. The town is given one here because its neighbours had: Tel Yarmuth, in the same foothills, was far more heavily walled. ' +
+    'No wall of this age has been identified for certain at Gezer itself. The town is given one here because its neighbours had: Tel Yarmuth, in the same foothills, was far more heavily walled. ' +
     'Only the stone part of such walls is found, so the height of the brick and the parapet are estimates.',
   materials: ['Field stone', 'Sun-dried mud brick', 'Mud plaster', 'Timber beams'],
   modelledOn:
     'The wall of Early Bronze Age Arad, in the northern Negev, dug by Ruth Amiran between 1962 and 1984: some 1,200 m long and about 2.4 m thick, with towers of which many are half-round, and narrow gates. The thicker wall here is a step towards those of Tel Yarmuth, dug under Pierre de Miroschedji. The town and its gate are invented.',
   lookFor: [
-    { label: 'Half-round tower', note: 'From its sides the defenders could see and strike along the foot of the wall. At Arad such towers stood every 20 to 25 m or so.', at: [TX, 3.2, FACE + R + 0.1] },
+    { label: 'Half-round tower', note: 'From its sides the defenders could see and strike along the foot of the wall. At Arad such towers stood some 20 to 40 m apart; accounts differ.', at: [TX, 3.2, FACE + R + 0.1] },
     { label: 'Narrow gate', note: 'Two metres wide under a lintel of timber beams. Nobody here yet builds an arch over a gate.', at: [0, 2.6, FACE + 0.15] },
     { label: 'Stone below, brick above', note: 'The stone keeps the damp out of the brick. After four and a half thousand years the brick has washed down and only the stone is left to find.', at: [-9.5, STONE, FACE + 0.1] },
     { label: 'Bench inside the gate', note: 'A low plastered seat by the way in, a place for whoever kept the gate. It is a guess, after the benches along the walls of houses of the time.', at: [2.7, 0.6, BACK - 0.35] },

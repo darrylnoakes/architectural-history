@@ -15,13 +15,13 @@ export const romanMausoleum: BuildingDef = {
   summary:
     'A rich landowner’s tomb beside the road, made to look like a small temple. The larger room behind the porch held two stone coffins. The narrow room beside it was a dovecote with some sixty small niches, and could be reached only by a ladder to a door high in the outer wall. ' +
     'Doves gave meat and manure, and they were also sacred to several gods and an image of the soul. Which of these mattered to the people who built it is not known. ' +
-    'Later the tomb was honoured as that of the Prophet Yahya, John the Baptist, and for that reason nobody pulled it down.',
+    'Later the tomb was honoured as that of the Prophet Yahya, John the Baptist, which is thought to have saved it from being pulled down.',
   materials: ['large blocks of local limestone', 'white lime plaster, now nearly gone', 'stone roof slabs on arches', 'conglomerate for the coffins'],
   modelledOn:
-    'The mausoleum at Mazor, about 11 km north of Lod, often described as the only Roman building in the country that still stands from its foundations to its roof. The model follows the plan of Jacob Kaplan, who dug there in the 1960s and 1980s, and a new study by Boaz Zissu (2025), who dates it to the 3rd or 4th century.',
+    'The mausoleum at Mazor, about 11 km north of Lod, often described as the only Roman building in the country that still stands from its foundations to its roof. The model follows the plan of Jacob Kaplan, who made soundings there in 1964 and dug again in 1982, and a new study by Boaz Zissu (2025), who dates it to the 3rd or 4th century.',
   influences: ['roman-city'],
   revisions: [
-    { year: 1600, note: 'The larger room has become a Muslim shrine, with a prayer niche of plaster in the south wall, a clay floor and a cenotaph. When this happened is not known; the year stands for some time before the 1860s, when travellers describe it.' },
+    { year: 1600, note: 'The larger room has become a Muslim shrine, with a prayer niche of plaster in the south wall, a clay floor and a cenotaph. When this happened is not known; the year stands for some time before the 1860s, when travellers describe it. One sample of mortar hints at the 7th to 9th centuries.' },
   ],
   lookFor: [
     { label: 'Porch', note: 'Two columns between square corner piers, all with Corinthian capitals. It faces north, away from the sun.', at: [1.0, 3.3, 4.9] },

@@ -19,11 +19,11 @@ export const familyChamber: BuildingDef = {
     'Scarabs and glass from Egypt lie beside local pots, because these were the centuries when Egypt’s power reached this road.',
   materials: ['living chalk', 'packed earth for the benches', 'fired clay', 'bronze, alabaster and glass among the grave goods'],
   modelledOn:
-    'A burial cave at Gezer dug in 1969 by an American team under Joe Seger and dated by them to about 1450 to 1400 BC. It had begun as a cistern, and held some ninety people of what was thought to be one large family, with a chest among them for one of the dead. The stepped pit and the two-lobed plan are common to chamber tombs of the time across the country.',
+    'A burial cave at Gezer dug about 1970 by an American team under Joe Seger and dated by them to about 1450 to 1400 BC. It had begun as a cistern, and held some ninety people of what was thought to be one large family, with a chest among them for one of the dead. The stepped pit and the two-lobed plan are common to chamber tombs of the time across the country.',
   lookFor: [
     { label: 'Stepped pit', note: 'Steps cut in the rock lead down to a small door at the bottom, which was blocked with stones and buried again after every funeral.', at: [0, -0.6, 3.6] },
     { label: 'Two lobes', note: 'The chamber swells to either side of a spur of rock left standing to hold up the roof.', at: [0, -0.4, -2.6] },
-    { label: 'Clay chest', note: 'A lidded chest on short feet, for one person among the many. Clay is an assumption here: the excavators’ first reports speak only of a casket.', at: [-2.35, -1.3, -1.7] },
+    { label: 'Clay chest', note: 'A lidded chest on short feet, for one person among the many. A clay box with handles found at Gezer recalls coffins of the Aegean world, though one early report calls it stone.', at: [-2.35, -1.3, -1.7] },
     { label: 'Benches', note: 'Low shelves of rock and packed earth round both lobes. The newly dead lay here.', at: [3.5, -1.6, -2.6] },
     { label: 'Pots from home and abroad', note: 'Jars, bowls and little flasks. Small flasks from Cyprus and white alabaster from Egypt turn up in many tombs of this kind.', at: [1.8, -1.4, -3.6] },
   ],

@@ -20,11 +20,11 @@ export const rampartGate: BuildingDef = {
     'What is found is the bank, the stones and a metre or so of brick: the arch comes from gates elsewhere, and the parapets are guesses.',
   materials: ['Earth and crushed chalk', 'Lime plaster', 'Huge undressed limestone blocks', 'Standing stone slabs', 'Sun-dried mud brick'],
   modelledOn:
-    'Gezer’s South Gate, Inner Wall (about 4 m thick) and Tower 5017, found by R. A. S. Macalister and dug again by William Dever and Joe Seger between 1964 and 1974. The tower is some 16 m wide and is the largest known in any defence of its age here; the model’s is 13.5 m, and it is cut off at 10 m because its true height is not known. The brick arch is taken from the gates of Ashkelon and Tel Dan, both older by a century or two (about 1850 to 1750 BC), where such arches still stand.',
+    'Gezer’s South Gate, Inner Wall (about 4 m thick) and Tower 5017, found by R. A. S. Macalister and dug again by William Dever and Joe Seger between 1964 and 1974. The tower is some 16 m wide and has been called the largest of its age in the country; the model’s is 13.5 m, and it is cut off at 10 m because its true height is not known. The brick arch is taken from the gates of Ashkelon and Tel Dan, both older by a century or two (about 1850 to 1750 BC), where such arches still stand.',
   lookFor: [
     { label: 'Plastered rampart', note: 'Earth and chalk tipped in layers, then coated with plaster. It gave no foothold and shone white in the sun. The layers show at the cut end beside the gate.', at: [-13, 3.2, WZ + 5.9] },
     { label: 'Tower of great stones', note: 'Blocks as long as a person is tall, laid with hardly any dressing. The tower guards the gate on its open side.', at: [13, 7, TZ + TD / 2 + 0.15] },
-    { label: 'Arch of mud brick', note: 'The oldest arches in the country are in gates like this. After this age nobody here builds them above ground again for more than a thousand years.', at: [0, FL + 4.4, GF + 0.15] },
+    { label: 'Arch of mud brick', note: 'Some of the oldest arches known in the country are in gates like this. They are rarely found here in the centuries after.', at: [0, FL + 4.4, GF + 0.15] },
     { label: 'Standing slabs', note: 'Slabs on edge face the ends of the piers, where carts of stone and shoulders of donkeys would have worn the brick away.', at: [-1.7, FL + 1.3, GF - 0.9] },
     { label: 'Wall on the bank', note: 'Brick on a stone foot, 4 m thick. Some scholars doubt how much of such banks was for war and think the show mattered as much.', at: [-13, BANK + 2.4, WZ + WT / 2 + 0.1] },
   ],

@@ -22,15 +22,15 @@ export const warCemetery: BuildingDef = {
   id: 'war-cemetery',
   name: 'British war cemetery',
   style: 'Imperial War Graves Commission',
-  date: '1917 to the 1920s, and from 1941',
+  date: '1917 to the 1920s, and from the 1940s',
   summary:
-    'Soldiers of the British Empire who died in the hospitals and battles around the town from December 1917 lie here, and beside them the dead of the Second World War. ' +
+    'Soldiers of the British Empire who died in the hospitals and battles around the town from December 1917 lie here, some of them moved from other burial places, and beside them the dead of the Second World War. ' +
     'Every grave has the same stone, for a private or a general, and nobody was sent home: the Commission held that all had an equal claim. ' +
     'On the real stones a cross, a star of David, a crescent or another sign was carved according to the faith of the dead, or none; here they are left blank. Families could add a line of their own, and those lines are what is known of the hopes of the living.',
   materials: ['white headstones', 'limestone for the walls and monuments', 'bronze', 'mown grass, flowers and cypress'],
   modelledOn:
-    'Ramleh War Cemetery, begun when medical units reached Ramla in December 1917. It holds about 3,300 Commonwealth burials of the First World War, 964 of them unnamed, almost 1,200 of the Second, and several hundred from other countries and from the years between. The model shows about one grave in fourteen, and its layout is simplified.',
-  revisions: [{ year: 1941, note: 'A second field of graves is laid out beyond the first for the dead of the Second World War.' }],
+    'Ramleh War Cemetery, begun when medical units reached Ramla in December 1917. It holds about 3,300 Commonwealth burials of the First World War, 964 of them unnamed, almost 1,200 of the Second, about 890 from other countries and some 500 not of the wars. The model shows about one Commonwealth war grave in fourteen, and its layout is simplified.',
+  revisions: [{ year: 1941, note: 'A second field of graves is laid out beyond the first for the dead of the Second World War. The year stands for the war; the cemetery was remodelled in the 1950s.' }],
   lookFor: [
     { label: 'Rows of equal stones', note: 'All 0.8 m high, set at the same distance and facing the same way. Name, rank, unit and date are cut on each one; those nobody could name say so.', at: [9.8, 0.9, 2.8] },
     { label: 'Cross of Sacrifice', note: 'A tall stone cross on an eight-sided base with a bronze sword on its face. Reginald Blomfield designed it for war cemeteries all over the world.', at: [0, 5.6, 8.4] },

@@ -13,7 +13,7 @@ export const standingStones: BuildingDef = {
     'The thick-walled temple behind is not from Gezer, where none has been found: it is borrowed from Shechem and Megiddo.',
   materials: ['undressed hard limestone', 'field stone', 'lime plaster', 'mud brick', 'cedar'],
   modelledOn:
-    'The stones and the hollowed block: Gezer, at full size, from 1.65 to 3.25 m tall, in an order of heights that is only roughly that of the site. The temple: after the tower temples of Shechem (21 by 26 m, with walls about 5 m thick) and Megiddo, at a little over half size. Their upper walls, roofs and towers are worked out from the thickness of the footings.',
+    'The stones and the hollowed block: Gezer, at full size, from 1.65 to 3.25 m tall, in an order of heights that is only roughly that of the site. The temple: after the tower temples of Shechem (21 by 26 m, with walls about 5 m thick) and Megiddo, at a little over half size and with walls only 2 m thick. Their upper walls, roofs and towers are worked out from the thickness of the footings.',
   lookFor: [
     { label: 'Standing stones', note: 'Each is a single block, hauled here and set upright without being squared. No two are alike. The row runs north to south and curves slightly.', at: [1.2, 3.35, 6.25] },
     { label: 'Hollowed block', note: 'It may be a basin for offerings or washing, or the socket of a stone that is now lost. Both have been proposed.', at: [0.05, 0.9, 8.05] },

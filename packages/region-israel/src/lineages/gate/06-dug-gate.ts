@@ -21,7 +21,7 @@ export const dugGate: BuildingDef = {
     { label: 'Side of the trench', note: 'The earth that covered the gate, cut straight down. Its layers of soil, ash and chalk are what archaeologists date by.', at: [-11.4, 0.9, -9.5] },
   ],
   revisions: [
-    { year: 1992, note: 'In the 1990s the tops of the walls were capped with fresh mortar to keep out rain, the rooms were strewn with gravel, and a rail and a sign were put up. The year stands for the decade.' },
+    { year: 1992, note: 'Towards the end of the twentieth century the tops of the walls were capped with fresh mortar to keep out rain, the rooms were strewn with gravel, and a rail and a sign were put up. The exact date was not found; the year is a stand-in.' },
     { year: 2008, note: 'From 2006 to 2017 summer teams under Steven Ortiz and Samuel Wolff dug west of the gate, in squares under a shade net with sandbags along the edges.' },
   ],
   build(b) {

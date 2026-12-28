@@ -8,7 +8,7 @@ export const sixChamberGate: BuildingDef = {
   date: 'about 960 to 920 BC',
   summary:
     'The town lies on a border of the new kingdom in the hills, and someone with royal masons gives it a gate. Six rooms open off the passage, three on each side, with plastered benches. ' +
-    'The two front towers are of cut stone laid in headers and stretchers, a finish kept for the crown, and the wall at each side is double, with rooms inside it. ' +
+    'The two front towers are of cut stone laid in headers and stretchers, a finish found mostly in royal buildings, and the wall at each side is double, with rooms inside it. ' +
     'The Book of Kings says that Pharaoh burnt Gezer and gave it to his daughter, Solomon’s wife, and that Solomon built at Hazor, Megiddo and Gezer. ' +
     'The date is argued over: the excavators, and radiocarbon dates published in 2023, put this gate in the tenth century BC, while others have put such gates in the ninth. None of this says who built it. Only the lower walls were found: the upper storey and roof are worked out from their thickness.',
   materials: ['Ashlar limestone', 'Field stone', 'Mud brick and mud plaster', 'Cedar and local timber', 'Lime plaster'],

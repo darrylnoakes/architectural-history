@@ -15,13 +15,13 @@ export const altarShrine: BuildingDef = {
   style: 'Iron Age II, Israel and Judah',
   date: 'about 800 BC',
   summary:
-    'A small walled court with an altar, a broad room with benches, and in its back wall a niche up three steps: this is the plan of the only temple of the kingdom of Judah that has been excavated whole, in the fort at Arad. Yohanan Aharoni dug it between 1962 and 1967; Ze’ev Herzog has since dated it to the eighth century BC. None is known at Gezer. ' +
-    'Ink notes on potsherds from Arad name priestly families and a "house of Yahweh", which may be this one or the Temple in Jerusalem. ' +
+    'A small walled court with an altar, a broad room with benches, and in its back wall a niche up three steps: this is the plan of the best preserved temple of the kingdom of Judah yet excavated, in the fort at Arad. Yohanan Aharoni dug it between 1962 and 1967; Ze’ev Herzog has since dated it to the eighth century BC. None is known at Gezer. ' +
+    'An ink note on a potsherd from Arad, written about 600 BC, speaks of a "house of Yahweh". On Herzog’s dating the shrine was long buried by then, so the Temple in Jerusalem is probably meant. ' +
     'The Book of Kings names many such high places and disapproves of them, because it holds that sacrifice belonged in Jerusalem alone. ' +
     'It also says that King Hezekiah took them away, about 715 BC. Whether the finds at Arad and Beersheba show him doing so is debated.',
   materials: ['field stone', 'mud brick and plaster', 'cut limestone for the altars', 'timber and mud roof'],
   modelledOn:
-    'Two sites combined. The plan, the large altar, the niche, the incense altars and the smooth stone follow the temple at Arad, with a squarer court. The horned altar follows the one at Beersheba, whose blocks Aharoni’s team found built into a storehouse wall in 1973 and put together again about 1.6 m high. It never stood at Arad.',
+    'Two sites combined. The plan, the large altar, the niche, the incense altars and the smooth stone follow the temple at Arad, with a squarer court. The horned altar follows the one at Beersheba, whose blocks Aharoni’s team found built into a storehouse wall in 1973 and put together again about 1.6 m high; its true size is not certain. It never stood at Arad.',
   lookFor: [
     { label: 'Altar of field stones', note: 'Two and a half metres square, of unhewn stones and earth. The Book of Exodus asks for an altar of earth or of stones no tool has touched.', at: [-2.4, 1.7, 3.0] },
     { label: 'Horned altar', note: 'Cut blocks with a raised point at each corner. This one is borrowed from Beersheba. The Bible speaks of the horns of the altar; it does not say what they meant.', at: [2.5, 1.75, -1.3] },

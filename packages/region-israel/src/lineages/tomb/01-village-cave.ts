@@ -13,9 +13,9 @@ export const villageCave: BuildingDef = {
   style: 'Early Bronze Age I, rock-cut',
   date: 'about 3500 to 2800 BC',
   summary:
-    'The first farmers on this hill left their dead together in a cave, over many generations. It was a natural hollow in the soft chalk under the hard crust, made larger with stone picks and shut with stones after each burial. ' +
+    'Early farmers on this hill left their dead together in a cave, over many generations. It was a natural hollow in the soft chalk under the hard crust, made larger with stone picks and shut with stones after each burial. ' +
     'Pots, bowls and beads were set down with the dead, so somebody thought that food and ornaments belonged with them; what else they believed is not known. ' +
-    'Some of the dead had been burnt, which is rare in this country. Later people cleared a space, laid a floor of flat stones and went on using the same cave.',
+    'Many of the bones had been burnt, which is rare in this country, and why is disputed. Later people cleared a space, laid a floor of flat stones and went on using the same cave.',
   materials: ['living chalk and its hard crust (nari)', 'field stones', 'clay pots', 'stone and shell beads'],
   modelledOn:
     'Cave 2 I at Gezer, which R. A. S. Macalister opened in the first years of the twentieth century and called the crematorium: an oval room about 9.4 by 7.5 m and nowhere much over 1.5 m high, with ash and burnt human bone up to 30 cm deep near the entrance. He took this for cremation; a recent study suggests that people who cleared the cave for new burials lit the fires. ' +

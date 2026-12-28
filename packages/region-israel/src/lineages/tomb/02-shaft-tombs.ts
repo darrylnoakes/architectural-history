@@ -24,7 +24,7 @@ export const shaftTombs: BuildingDef = {
     'Often only a bundle of bones was laid there, brought from wherever the person had died: a sign that one particular place mattered, even to people on the move.',
   materials: ['living chalk and its hard crust (nari)', 'stone slabs', 'clay pots', 'goat hair and poles for the tent'],
   modelledOn:
-    'Large cemeteries of the kind were dug at Jericho by Kathleen Kenyon in the 1950s and at Jebel Qa’aqir, in the foothills west of Hebron, by William Dever from 1967. Others lie along the edge of the hills near this town. The arrangement here is invented, and the shafts are drawn a little shallower than many real ones.',
+    'Large cemeteries of the kind were dug at Jericho by Kathleen Kenyon in the 1950s and at Jebel Qa’aqir, in the foothills west of Hebron, by William Dever in the years around 1970. Others lie along the edge of the hills near this town. The arrangement here is invented, and the shafts are drawn a little shallower than many real ones.',
   lookFor: [
     { label: 'Shaft', note: 'About 1.2 m across, square or round, and just wide enough to work in with a pick. The marks of the pick are often still on the walls.', at: [4.0, 0.2, -4.0] },
     { label: 'Blocking slab', note: 'A flat stone was leaned against the little door at the bottom, and the shaft was then filled up.', at: [0.9, -1.2, -0.7] },

@@ -13,22 +13,22 @@ export const domedShrine: BuildingDef = {
   style: 'Mamluk, on an older core',
   date: '1274 to today',
   summary:
-    'People came here to pray beside the grave of a companion of the Prophet Muhammad, Abu Hurayra, and to ask for help in illness or trouble. Another tomb of the same man is shown at Medina, and he may well lie in neither. ' +
+    'A saint’s tomb of the kind that stood outside most towns and villages of the plain. At Yavne, whose shrine is the model for this one, people came to pray beside the grave of a companion of the Prophet Muhammad, Abu Hurayra, and to ask for help in illness or trouble. Another tomb of the same man is shown at Medina, and he may well lie in neither. ' +
     'Families buried their own dead in the yard to be near him. The graves lie across the direction of Mecca, so that the dead on their right side face it. ' +
-    'Jewish travellers from the late 1200s on took the same tomb for that of Rabban Gamaliel, a sage of about AD 100. Most of the town’s Muslims were expelled in July 1948, on the Israeli army’s order; about a thousand Arabs, Muslim and Christian, stayed. Since then the building has been kept and visited as Gamaliel’s tomb.',
+    'Jewish travellers from the late 1200s on took the same tomb for that of Rabban Gamaliel, a sage of about AD 100. What is shown here after 1948 is what happened at Yavne, then the village of Yibna: its people fled or were expelled in May and June 1948, and the shrine has since been kept and visited as Gamaliel’s tomb.',
   materials: ['local sandstone and limestone', 'lime plaster over the domes', 'marble columns from older buildings', 'cloth over the cenotaph'],
   modelledOn:
-    'The tomb of Abu Hurayra at Yavne, 17 km south-west of Lod. The domed room is older than 1274, when the porch was added for the sultan Baybars by Khalil ibn Shawar, governor of Ramla; more work followed in 1292. The yard, the tree and the shape of the vaulting under the dome are typical and not copied.',
+    'The tomb of Abu Hurayra at Yavne, 17 km south-west of Lod. The domed room is older than 1274, when the porch was added for the sultan Baybars by Khalil ibn Shawar, governor of Ramla; more work followed in 1292, for the sultan al-Ashraf Khalil. The yard, the tree and the shape of the vaulting under the dome are typical and not copied.',
   influences: ['mamluk-manner'],
   revisions: [
-    { year: 1950, note: 'The old graves in the yard are gone. The building is now a Jewish shrine to Rabban Gamaliel, under Israel’s religious authorities.' },
+    { year: 1950, note: 'The old graves in the yard are gone, and the building is a Jewish shrine to Rabban Gamaliel under Israel’s religious authorities, as happened at Yavne. The year is approximate: the graves there were cleared in stages up to the 1960s.' },
   ],
   lookFor: [
     { label: 'Porch of six domes', note: 'Three pointed arches wide and two deep, each bay under its own small dome. It gave pilgrims shade and a place to pray.', at: [1.6, 5.3, 3.0] },
     { label: 'Borrowed columns', note: 'The marble shafts and capitals came from Byzantine buildings several centuries older. Such pieces were prized and often reused.', at: [-1.6, 1.8, 4.4] },
     { label: 'Great dome', note: 'A plastered dome on an eight-sided drum marks the tomb from far across the plain.', at: [-1.4, 8.2, -5.8] },
     { label: 'Cenotaph', note: 'A block over the grave, under a green cloth while the place was a Muslim shrine, with four marble posts at its corners. The body, if there is one, lies in the ground below.', at: [0, 1.2, -5.6] },
-    { label: 'Graves in the yard', note: 'Until 1948 the yard held low plastered graves with a stone at head and foot, all lying the same way.', at: [8.6, 0.6, -4.4] },
+    { label: 'Graves in the yard', note: 'Until 1948 the yard at Yavne held low plastered graves with a stone at head and foot, all lying the same way.', at: [8.6, 0.6, -4.4] },
   ],
   build(b) {
     const cut = b.cutaway, c = P.mizziLimestone, wash = P.vaultPlaster, later = b.since(1950);

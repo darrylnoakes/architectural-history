@@ -14,7 +14,7 @@ export const hasmoneanGate: BuildingDef = {
   summary:
     'For most of six centuries the gate lay in ruin. Then the town, now called Gazara, became a fortress in the war between the Seleucid kings and the Hasmonean family. The First Book of Maccabees says that the general Bacchides fortified it about 160 BC, and that about 142 BC Simon besieged it, put its people out, cleansed the houses where there were idols, settled men who kept the Law and built a house there for himself. ' +
     'The builders save work: they stand on the old wall, stiffen it with rounded towers and make a narrow new gate behind a screen. ' +
-    'This is the last wall the town has. In the next century the people move down to the crossroads, and the town on the plain is never walled in any age, one reason why it falls to every army that comes.',
+    'This is the last wall the town has. In the next century the people move down to the crossroads, and the town on the plain is shown without a wall in every age, though a traveller of 1047 described strong walls and iron gates at Ramla.',
   materials: ['Limestone blocks with rough bosses', 'Reused Iron Age ashlar', 'Field stone', 'Lime plaster', 'Timber'],
   modelledOn:
     'The wall of Gezer, to which half-round towers were added; William Dever dates them to the Hellenistic age and connects them with Bacchides or Simon. Macalister had given the name of Maccabean castle to what proved to be a much older gate. The stepped baths follow those Macalister dug at Gezer, which Ronny Reich recognised as Jewish ritual baths. The screen and the bent way in are a reconstruction, after other fortresses of the time.',
