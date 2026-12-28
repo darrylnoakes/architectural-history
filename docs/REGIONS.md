@@ -56,8 +56,8 @@ The England process, which worked and should be repeated:
 ## Kit work other traditions will need
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
-roofs and details", "Japanese roofs and details", "Indian domes, towers and details" and "Egyptian
-and Cairene building" in `docs/BUILDING_GUIDE.md`):
+roofs and details", "Japanese roofs and details", "Indian domes, towers and details", "Egyptian
+and Cairene building" and "Levantine stone, vaults and colonies" in `docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
@@ -101,6 +101,13 @@ and Cairene building" in `docs/BUILDING_GUIDE.md`):
   (six kinds), `shaduf`, `saqiya`, `waterJars`, `donkey`, `camel`, `buffalo`, `doumPalm`, `sycamoreFig`, `acacia`,
   `tamarisk`, `sphinx`, `colossus`, `satelliteDish`, `tukTuk` and `tipTruck`, and an Egyptian palette. The vaults, mud
   domes, flat log roofs, silos, water jars, donkeys, camels, acacia and tamarisk should serve Israel as they are.
+- Also added for Israel: `b.ashlar` (stonework in six manners, with openings and ruins), `b.casemateWall`, `b.chamberGate`,
+  `b.rampart`, `b.standingStone`, `b.hornedAltar`, `b.voluteCapital`, `b.pillarRow`, `b.rockFront` (rock-cut doorways),
+  `b.cutPits` (cisterns, shafts and cellars) and `b.mikveh`, `b.mosaicFloor`, `b.winePress`, `b.beamPress`, `b.crushBasin`, `b.screwPress`,
+  `b.crossVault` and `b.barrelVault`, the square minaret as a form of `b.minaret`, `b.tripleArch`, `b.ironBalcony`, `b.waterTower`, `b.stockade`,
+  `b.watchTower`, `b.ribbonWindow`, `b.balconyBand`, `b.stairWindow`, `b.safeRooms`, twenty-four props (olive, carob, oak, citrus, vines, sheep, goats, tents,
+  huts, vehicles, solar heaters) and a Levantine palette. The masonry, vaults, mosaics, pits, olives and vines
+  should serve any Mediterranean region, and the modern pieces any town of the twentieth century.
 
 These are platform fixes, to be made as the first region that needs them is written.
 

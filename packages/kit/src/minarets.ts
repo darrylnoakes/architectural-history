@@ -210,3 +210,77 @@ export function caireneMinaret(b: Builder, form: 'fatimid' | 'mamluk' | 'ottoman
   put(b, D, tint(color, -0.38), { ...o, jitter: false });
   put(b, F, o.finialColor ?? P.bronze, o);
 }
+
+/**
+ * The square stone minaret of Syria and Palestine (`form: 'square'`): storeys marked by mouldings, pointed
+ * niches and paired windows in each face, buttresses at the lower corners, a gallery and a small lantern.
+ */
+export function squareMinaret(b: Builder, r: number, h: number, color: number, o: MinaretOpts) {
+  const T = new Tris(), S = new Tris(), K = new Tris(), D = new Tris(), C = new Tris(), F = new Tris(), J = new Tris(), B = new Tris();
+  const lan = Math.min(h * 0.17, r * 1.5), body = h - lan, n = o.storeys ?? Math.max(2, Math.round(body / 5)), sh = body / n, sq = Math.SQRT2, taper = o.taper ?? 0.94;
+  const rAt = (y: number) => r * (1 + (taper - 1) * (y / body)), nb = o.buttress ?? (n >= 4 ? 2 : 0), m = o.niches ?? (r > 1.9 ? 3 : 1);
+  turn(T, [[rAt(0) * sq, 0], [rAt(body) * sq, body]], 4);
+  for (let i = 0; i < n; i++) {
+    const y = i * sh, rr = rAt(y + sh * 0.5), foot = i === 0 ? sh * 0.34 : sh * 0.14;
+    // the moulding at the top of the storey
+    if (i + 1 < n) { const e = rAt(y + sh), g = r * 0.045; turn(K, [[e * sq, y + sh - g * 2.4], [(e + g) * sq, y + sh - g], [(e + g) * sq, y + sh + g * 0.4], [e * sq, y + sh + g * 1.3]], 4); }
+    for (let k = 0; k < 4; k++) {
+      const f = frame([0, y, 0], (k * Math.PI) / 2), span = rr * (i < nb ? 1.52 : 1.76), w = span / m, up = (v: number) => rAt(y + v);
+      if (o.stripes !== undefined) { const hw = rr; courses(B, (u, v, z) => f(u, v, up(v) + z), hw, 0, sh, 0.45, 0.012); }
+      if (i === 0 && k === 0) {
+        // the door, a pointed arch in a raised frame
+        const A = archOver(Math.min(1.1, r * 0.5), Math.min(2.3, sh * 0.6), { shape: 'pointed' });
+        tflat(K, (u, v, z) => f(u, v, up(v) + z), openingOutline(archOver(A.a * 2 + 0.5, A.ys + A.rise + 0.35, { shape: 'pointed' }), 0, 0), 0.05);
+        tflat(D, (u, v, z) => f(u, v, up(v) + z), openingOutline(A, 0, 0), 0.07);
+        continue;
+      }
+      for (let q = 0; q < m; q++) {
+        const cx = (q - (m - 1) / 2) * w, nw = w * 0.66, nh = sh - foot - sh * 0.16, p = (u: number, v: number, z: number): V => f(cx + u, v, up(v) + z);
+        // a niche: a raised pointed surround, a shaded field, and in the middle ones a pair of windows on a colonnette
+        const A = archOver(nw, nh, { shape: 'pointed', rise: nw * 0.62 }), O = archOver(nw + w * 0.2, nh + w * 0.12, { shape: 'pointed', rise: (nw + w * 0.2) * 0.62 });
+        const outer = openingOutline(O, 0, foot - 0.02), inner = openingOutline(A, 0, foot);
+        for (let j = 0; j + 1 < outer.length && j + 1 < inner.length; j++) {
+          K.quad(p(...outer[j], 0.09), p(...outer[j + 1], 0.09), p(...inner[j + 1], 0.09), p(...inner[j], 0.09));
+          K.quad(p(...outer[j], 0), p(...outer[j + 1], 0), p(...outer[j + 1], 0.09), p(...outer[j], 0.09));
+          K.quad(p(...inner[j], 0.015), p(...inner[j + 1], 0.015), p(...inner[j + 1], 0.09), p(...inner[j], 0.09));
+        }
+        tflat(S, p, inner, 0.015);
+        const pair = m === 1 || q === (m - 1) / 2;
+        if (!pair && i < nb) continue;
+        const ww = pair ? nw * 0.36 : nw * 0.34, wh = nh * (pair ? 0.46 : 0.34), y0 = foot + nh * 0.2;
+        for (const s of pair ? [1, -1] : [0]) tflat(D, p, openingOutline(archOver(ww, wh, { shape: 'pointed' }), s * ww * 0.62, y0), 0.03);
+        if (pair) tbox(K, p, -ww * 0.09, ww * 0.09, y0, y0 + wh * 0.74, 0.02, 0.085, false, false);
+      }
+      if (i < nb) {
+        // buttresses clasp the corners and end in a slope
+        const e = rAt(y), bw = r * 0.24, pr = r * 0.1, yt = i === nb - 1 ? sh * 0.86 : sh;
+        for (const s of [1, -1]) {
+          const x0 = s > 0 ? e - bw : -e - pr, x1 = s > 0 ? e + pr : -e + bw;
+          tbox(J, f, x0, x1, 0, yt, e * 0.9, e + pr, false, false);
+          if (i === nb - 1) J.quad(f(x0, yt, e + pr), f(x1, yt, e + pr), f(x1, yt + pr * 2.4, e * 0.94), f(x0, yt + pr * 2.4, e * 0.94));
+        }
+      }
+    }
+  }
+  // the gallery on two rows of brackets, and its parapet
+  const e = rAt(body), out = r * 0.26, ph = Math.min(1, r * 0.45);
+  for (let i = 0; i < 2; i++) { const a = e + (out * (i + 0.6)) / 2.2, y = body - out * (1.1 - i * 0.5); surf(S, 1, 4, (j) => (j ? [a * sq, y] : [e * sq, y - out * 0.25])); surf(K, 1, 4, (j) => [a * sq, j ? y + out * 0.5 : y]); }
+  turn(K, [[e * sq, body - 0.1], [(e + out) * sq, body - 0.1], [(e + out) * sq, body + 0.06], [0, body + 0.06]], 4);
+  turn(K, [[(e + out) * sq, body + 0.06], [(e + out) * sq, body + ph], [(e + out - 0.16) * sq, body + ph], [(e + out - 0.16) * sq, body + 0.06]], 4);
+  // the lantern: eight sides with dark arches, a moulding and a low dome
+  const rl = r * 0.5, oct = 1 / Math.cos(Math.PI / 8), lh = lan * 0.62, face = 2 * rl * Math.tan(Math.PI / 8);
+  turn(T, [[rl * oct, body], [rl * oct, body + lh]], 8);
+  turn(K, [[rl * oct, body + lh - 0.04], [rl * 1.14 * oct, body + lh + 0.08], [rl * 1.14 * oct, body + lh + 0.2], [0, body + lh + 0.2]], 8);
+  for (let k = 0; k < 8; k++) { const a = (k / 8) * TAU; tflat(D, frame([Math.sin(a) * rl, body, Math.cos(a) * rl], a), openingOutline(archOver(face * 0.5, lh * 0.72, { shape: 'pointed' }), 0, 0.1), 0.025); }
+  const sec = scaled(domeSection('hemisphere', 0.9, 0, 5), rl * 1.02, rl * 1.02);
+  surf(C, sec.length - 1, 12, (i) => sec[i], 0, 0, body + lh + 0.2);
+  if (o.finial && o.finial !== 'none') finialT(F, o.finial, 0, 0, body + lh + 0.2 + rl * 0.9, r * 0.6, r * 0.12, true);
+  put(b, T, color, o);
+  put(b, S, tint(color, -0.1), o);
+  put(b, B, o.stripes ?? color, o);
+  put(b, K, o.bands ?? tint(color, 0.05), o);
+  put(b, J, o.baseColor ?? tint(color, 0.02), o);
+  put(b, D, tint(color, -0.45), { ...o, jitter: false });
+  put(b, C, o.capColor ?? tint(color, 0.05), o);
+  put(b, F, o.finialColor ?? P.gold, o);
+}
