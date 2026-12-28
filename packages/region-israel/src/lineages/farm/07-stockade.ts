@@ -9,13 +9,13 @@ export const stockade: BuildingDef = {
   date: '1937',
   summary:
     'A settlement built in a day. During the Arab revolt against British rule, Jewish settlers came out at dawn in lorries with ready-made walls, huts and a tower, to land bought beforehand, mostly by the Jewish National Fund, and by dark had a lit and fenced camp. ' +
-    'Some 57 places began in this way between December 1936 and October 1939, most of them communal villages. The method was worked out at Tel Amal in the Beisan valley, chiefly by Shlomo Gur with the architect Yohanan Ratner. ' +
+    'By the usual count 57 places began in this way between December 1936 and October 1939, most of them communal villages. The method was worked out at Tel Amal in the Beisan valley, chiefly by Shlomo Gur with the architect Yohanan Ratner. ' +
     'The British authorities mostly let them stand. Many were put far from other Jewish villages, to hold a claim to a district. Where Arab tenants had farmed the land that was sold, they had to leave it. ' +
     'About forty people lived in the first yard, which was meant to last only until houses could be built.',
   materials: ['pine planks', 'gravel', 'barbed wire', 'canvas and corrugated sheet'],
   lookFor: [
-    { label: 'Searchlight', note: 'A lamp run from a small generator swept the fields at night and flashed messages in Morse code to the nearest village.', at: [0, 11.2, 0] },
-    { label: 'Double wall', note: 'Two skins of planks, made up in panels in a workshop and filled on the spot with gravel: thick enough to stop a rifle bullet, and light enough to bring on a lorry.', at: [10.5, 2.1, 17.5] },
+    { label: 'Searchlight', note: 'A lamp run from a small generator swept the fields at night and could signal for help.', at: [0, 11.2, 0] },
+    { label: 'Double wall', note: 'Two skins of planks, made up in panels in a workshop and filled on the spot with gravel or earth and stones: meant to stop a rifle bullet, yet light enough to bring on a lorry.', at: [10.5, 2.1, 17.5] },
     { label: 'Wire', note: 'A fence stood well out from the wall, so that nobody could come close enough to throw a bomb over it.', at: [-12, 1.2, 23] },
     { label: 'Four huts', note: 'Dining room, kitchen and stores, and beds for everyone. They too came in sections, ready to bolt together.', at: [-9.2, 3, 4.6] },
     { label: 'Tents', note: 'Not everybody had a bed in the huts the first winter.', at: [6.6, 2.2, 12] },

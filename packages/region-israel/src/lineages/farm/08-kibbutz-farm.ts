@@ -13,8 +13,8 @@ export const kibbutzFarm: BuildingDef = {
   date: '1950',
   summary:
     'A village that belonged to all its members in common. Nobody was paid; meals, laundry, childcare and clothes were provided, and a weekly meeting decided who worked where. The plan shows the idea: a lawn in the middle, the dining hall on it, children’s houses near by, small flats without proper kitchens to one side, and the farmyard downwind on the other. ' +
-    'The tower and two huts of the stockade still stand. There were a little over two hundred kibbutzim in 1950, with about one in twenty of the country’s Jewish population. Many had gained fields after 1948 that had belonged to Arab villages whose people had been expelled or had fled. ' +
-    'From the 1980s debt and changing wishes altered them. Most now pay wages and let members own their homes; some remain fully communal.',
+    'The tower and two huts of the stockade still stand. There were 214 kibbutzim in 1950, with about 67,000 people, a little over one in twenty of the country’s Jewish population. Many had gained fields after 1948 that had belonged to Arab villages whose people had been expelled or had fled. ' +
+    'From the 1980s debt and changing wishes altered them. Most now pay members according to their work, and many let them own their homes; about a quarter were still fully communal in 2010.',
   materials: ['concrete frame and blocks', 'white render', 'timber huts', 'asbestos cement and tin sheet', 'red tiles on the later houses'],
   lookFor: [
     { label: 'Dining hall', note: 'The largest room of the village, used for meals, meetings, films and weddings. A strip of windows under a raised middle roof lights it from above.', at: [0, 7.4, -17] },
@@ -27,8 +27,8 @@ export const kibbutzFarm: BuildingDef = {
   modelledOn: 'Generic, after kibbutzim of the coastal plain and the foothills laid out in the 1940s, among them Na’an (founded 1930) and Gezer (founded 1945). A real one is many times larger: the parts are fewer and pushed together.',
   influences: ['kibbutz', 'white-city', 'drip-irrigation'],
   revisions: [
-    { year: 1970, note: 'By 1970 there is a factory for drip-irrigation pipe behind the farmyard, and each row of flats has gained a deeper room and a kitchen corner. Drip pipes were first made for sale at Kibbutz Hatzerim in 1965; other kibbutzim soon made their own.' },
-    { year: 1990, note: 'By 1990 children sleep at home with their parents, a change made one kibbutz at a time, and the children’s house is a day nursery with a bright play frame. Cars, still owned in common, are parked at the edge of the lawn.' },
+    { year: 1970, note: 'By 1970 there is a factory for drip-irrigation pipe behind the farmyard, and each row of flats has gained a deeper room and a kitchen corner. Kibbutz Hatzerim agreed with the inventor Simcha Blass in 1965 to make drip pipes for sale, and began in 1966; other kibbutzim followed.' },
+    { year: 1990, note: 'By 1990 children sleep at home with their parents, a change made one kibbutz at a time and complete by 1997, and the children’s house is a day nursery with a bright play frame. Cars, still owned in common, are parked at the edge of the lawn.' },
     { year: 2010, note: 'By 2010 members have wages and may own their homes. A street of private houses with red roofs has been built on the edge, the dining hall opens only at midday, and solar panels cover the cowshed.' },
   ],
   build(b) {

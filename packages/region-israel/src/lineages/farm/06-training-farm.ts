@@ -5,7 +5,7 @@ import { Mass, SHADE, furrows, lampPost, ox, tree, type Side } from './shared';
 export const trainingFarm: BuildingDef = {
   id: 'training-farm',
   name: 'Zionist training farm',
-  style: 'Late Ottoman and Mandate period, German-trained planners',
+  style: 'Late Ottoman and Mandate period, European manner',
   date: '1909',
   summary:
     'A farm that was also a school. The Zionist movement bought land in the plain, and young Jewish immigrants from the towns of eastern Europe worked here for wages under a manager while they learned to farm. ' +
@@ -13,16 +13,16 @@ export const trainingFarm: BuildingDef = {
     'Farms at Ben Shemen (1908), Kinneret (1908) and Hulda (1909) were of this kind. Quarrels over the wage system led some of the workers to found the first communal settlements.',
   materials: ['soft sandstone and limestone', 'lime plaster', 'red tiles shipped from Marseille', 'pine boards'],
   lookFor: [
-    { label: 'Stepped gable', note: 'A north European fashion, brought by a planner trained in Germany and set down in a field of young olives.', at: [0, 8.6, 13.4] },
+    { label: 'Stepped gable', note: 'A north European fashion, set down in a field of young olives. It is chosen for this invented house: the Herzl House at Hulda is credited to the architect Joseph Barsky and described as a mixed, eastern style.', at: [0, 8.6, 13.4] },
     { label: 'Yard gate', note: 'One arch wide enough for a loaded wagon, shut at night. The outer walls have only small, high windows.', at: [0, 3.9, 4.6] },
-    { label: 'Dormitories over the stables', note: 'Workers slept above the animals and came down an open wooden gallery. Plain rooms, several beds to each.', at: [-11.6, 4.8, -6] },
-    { label: 'Olives in rows', note: 'Planted as young trees at even distances, unlike the old scattered groves of the villages. Many of them failed and were replaced by pines.', at: [16.8, 1.8, 13.6] },
+    { label: 'Dormitories over the stables', note: 'Here the workers sleep above the animals and come down an open wooden gallery. At Hulda a workers’ house was built into the yard wall with the stables and stores, and others slept in the basement of the big house.', at: [-11.6, 4.8, -6] },
+    { label: 'Olives in rows', note: 'Planted as young trees at even distances, unlike the old scattered groves of the villages. At Hulda only about 3,000 of the first 12,000 took root, and later planting was mainly of pines.', at: [16.8, 1.8, 13.6] },
   ],
-  modelledOn: 'The Herzl House and farmyard at Hulda (1909), which survive, and the farm at Ben Shemen. The yard is reduced and its plan regularised.',
+  modelledOn: 'The Herzl House at Hulda (1909), which has been restored, with its farmyard, and the farm at Ben Shemen. The look of the house and the plan of the yard are invented.',
   influences: ['marseilles-tiles'],
   revisions: [
-    { year: 1929, note: 'In the riots of August 1929 Arab crowds attacked the farm at Hulda and the British took its defenders away; it was burnt and stood empty for about two years. Here the shutters are charred, a stretch of roof has gone and the yard is bare.' },
-    { year: 1960, note: 'By 1960 the farm has been mended and is a youth hostel and field school, with beds for visiting classes, a lawn and picnic tables under grown pines.' },
+    { year: 1929, note: 'In the riots of August 1929 Arab crowds attacked and burnt the farm at Hulda, and the British took its defenders away; it stood empty for about two years. Here the shutters are charred, a stretch of roof has gone and the yard is bare.' },
+    { year: 1960, note: 'By 1960 the farm has been mended and is a youth hostel and field school, with beds for visiting classes, a lawn and picnic tables under grown pines. This later use is invented: the house at Hulda itself stood neglected for decades before it was restored in the 1990s.' },
   ],
   build(b) {
     const stone = b.pick([P.kurkarSandstone, tint(P.kurkarSandstone, 0.03), P.mizziLimestone]), dressed = P.melekeLimestone, plaster = P.limePlasterLevant, tile = b.pick([P.marseillesTile, tint(P.marseillesTile, -0.03)]);

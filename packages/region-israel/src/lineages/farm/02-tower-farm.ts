@@ -8,20 +8,20 @@ export const towerFarm: BuildingDef = {
   style: 'Late Second Temple period, Roman Judaea',
   date: 'about AD 50',
   summary:
-    'The house of a landowner in Roman Judaea, with rooms on two sides of a walled yard and a tower at one corner. The tower was a strong store, a lookout and a sign of rank; its foot is wrapped in a sloping skirt of heavy stones against rams, thieves and earthquakes. ' +
+    'The house of a landowner in Roman Judaea, with rooms on two sides of a walled yard and a tower at one corner. The tower was a strong store, a lookout and a sign of rank; its foot is wrapped in a sloping skirt of heavy stones, perhaps against attackers, perhaps against earthquakes. ' +
     'Oil and wine were made here for sale. The stepped bath in the yard points to a Jewish household that kept the laws of purity. ' +
-    'Farms of this kind have been excavated on Ramat Hanadiv above the coast and at Qalandiya north of Jerusalem. They begin about the second century BC; many end in the revolts against Rome of 66 to 70 and 132 to 135. ' +
-    'Under Jewish villages of the foothills lie crawling tunnels cut between older cisterns and cellars. A list by Dvir Raviv and Boaz Zissu has 439 of them at 252 places; not all can be dated, and most of those that can belong to the second revolt.',
+    'Estates of this kind have been excavated on Ramat Hanadiv above the coast, built in Herod’s time and left during the revolt against Rome of 66 to 70. Others lasted until the revolt of 132 to 135. ' +
+    'Under Jewish villages of the foothills lie crawling tunnels cut between older cisterns and cellars. A list by Dvir Raviv and Boaz Zissu has 439 of them at 252 places; fewer than half can be dated, and most of those belong to the years between the two revolts or to the second revolt itself.',
   materials: ['limestone blocks with sunk margins', 'field stone', 'lime plaster', 'timber and rolled earth roofs', 'soft chalk below ground'],
   lookFor: [
-    { label: 'Sloping skirt', note: 'Heavy stones laid against the foot of the tower at a steep slope. The tower at Qumran has a famous one, and several farm towers in Judaea have the like.', at: [-7.5, 1.7, -4.7] },
+    { label: 'Sloping skirt', note: 'Heavy stones laid against the foot of the tower at a steep slope. The tower at Qumran has a famous one, and the walls of the tower at Khirbet el-Muraq, a mansion near Hebron, were built in a similar way.', at: [-7.5, 1.7, -4.7] },
     { label: 'Drafted blocks', note: 'Each stone has a flat margin sunk round a raised face, the fashion of Herod’s builders. The cheaper walls round the yard are field stones.', at: [-7.5, 6.2, -6.4] },
     { label: 'Ritual bath', note: 'Steps lead down the full width of a plastered pool filled by rain. Such baths are common in Jewish houses and farms from about 100 BC.', at: [-7.4, 0.2, 1.2] },
     { label: 'Oil press', note: 'Olives were crushed by a wheel in a round basin, then squeezed in baskets under a long beam with stones hung on its end.', at: [8.7, 1.8, -1.2] },
-    { label: 'Dovecote', note: 'Hundreds of small niches for pigeons, kept for meat and for the dung that manured the vines. Most here were underground; round towers are known too.', at: [10.6, 4.3, 11.9] },
+    { label: 'Dovecote', note: 'Hundreds of small niches for pigeons, kept for meat and for the dung that manured the vines. Most in the foothills were underground; a round tower for pigeons stood at Horvat ’Eleq on Ramat Hanadiv.', at: [10.6, 4.3, 11.9] },
     { label: 'Cistern', note: 'Rain from the roofs was kept in a plastered hollow in the chalk. In the last years of the farm a crawl-way was cut from it, too low to stand in.', at: [2.4, 0.7, -5.4] },
   ],
-  modelledOn: 'Generic, drawing on Horvat ’Aqav and Horvat ’Eleq (excavated by Yizhar Hirschfeld) and Qalandiya (Yitzhak Magen); the tunnel on hiding complexes of the foothills studied by Amos Kloner and Boaz Zissu. Tunnels are far longer and more winding than this one.',
+  modelledOn: 'Generic, drawing on Horvat ’Aqav and Horvat ’Eleq (excavated by Yizhar Hirschfeld), the first of which has a ritual bath, and on the wine-making settlement at Qalandiya north of Jerusalem (Yitzhak Magen); the tunnel on hiding complexes of the foothills studied by Amos Kloner and Boaz Zissu. Tunnels are far longer and more winding than this one.',
   influences: ['herod-rome'],
   revisions: [
     { year: 132, note: 'By 132 a tunnel has been cut in the chalk from the side of the cistern to a small chamber, high enough only to crawl through. A stone slab in the yard is drawn half aside from its mouth. Cassius Dio, writing about eighty years later, says that the rebels under Bar Kokhba prepared such passages under the ground.' },

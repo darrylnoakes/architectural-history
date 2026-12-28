@@ -22,7 +22,7 @@ export const fountainSchool: BuildingDef = {
     'Later, children learned in the synagogue, the church and the mosque. None of that earlier teaching has left a building that can be shown, so the story of the school begins here. The front follows fountains of the period in Jerusalem and Jaffa, but no fountain with a school above is known to us from Ramla or Lydda.',
   materials: ['limestone blocks', 'rubble and lime plaster', 'marble (spout and trough)', 'wood'],
   modelledOn:
-    'An invented example. Fountains joined to a school are best known from Cairo, and some stand in Jerusalem. The recessed front with its panel of lettering looks to the fountain of Abu Nabbut on the road out of Jaffa, of about 1815, which is larger and has no school.',
+    'An invented example. Fountains joined to a school are best known from Cairo; in Jerusalem a fountain of about 1550 is thought to have had one above it. The recessed front with its panel of lettering looks to the fountain of Abu Nabbut on the road out of Jaffa, of about 1815, which is larger and has no school.',
   influences: ['ottoman-manner'],
   lookFor: [
     { label: 'Fountain (sabil)', note: 'Water runs from a spout into a marble trough, free to all who pass. Giving water was counted among the best of good deeds.', at: [CX, 1.3, 5.6] },

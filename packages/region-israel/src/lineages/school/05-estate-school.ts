@@ -16,7 +16,7 @@ export const estateSchool: BuildingDef = {
   date: '1956',
   summary:
     'One-storey wings of concrete and hollow block, set far enough apart for every classroom to have light and wind from two sides. Children cross from wing to wing by an open covered way, since it hardly rains in term time except in winter. ' +
-    'A law of 1949 made schooling free and compulsory from the age of five to thirteen, just as the population was doubling. Buildings could not keep up: in the towns many schools taught one shift in the morning and a second in the afternoon, and classes of forty or more were common. ' +
+    'A law of 1949 made schooling free and compulsory from the age of five to thirteen, just as the population was doubling. Buildings could not keep up: in the towns many schools taught one shift in the morning and a second in the afternoon, and classes were crowded. ' +
     'The teaching was in Hebrew, which many pupils from Iraq, Romania, Yemen or Morocco met here for the first time and then took home to their parents. Arab citizens had state schools in Arabic.',
   materials: ['concrete frame', 'hollow concrete block', 'sprayed cement plaster, painted ochre', 'asbestos-cement and glass louvres', 'steel shutters'],
   modelledOn: 'Generic, after the many low schools put up by the state and the town councils in the 1950s and 1960s. No one plan was used everywhere.',

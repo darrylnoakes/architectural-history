@@ -9,17 +9,17 @@ export const monasteryFarm: BuildingDef = {
   date: 'about 500 to 700',
   summary:
     'A small community of monks, perhaps fifteen or twenty, who prayed together and lived by their oil and wine. Everything opens on a court behind a plain wall: a chapel with its apse to the east, cells on an upper floor over the stables, a common dining room, a press. The tower was a place to keep watch and to shut oneself in. ' +
-    'More than a dozen such houses are known in the western foothills and the hills of Samaria, from the fifth century on. At Khirbet es-Suyyagh, near Beth Shemesh, dug by Itamar Taxel in 2004 and 2005, the monastery was built in the sixth century over an older farm, was damaged about the middle of the seventh, probably by an earthquake, and was roughly repaired. ' +
-    'The Arab conquest of the 630s did not end it: the monks had gone by about 700, and farming families then lived in the rooms for some generations.',
+    'A number of such houses are known in the western foothills and the hills of Samaria, from the fifth or sixth century on. At Khirbet es-Suyyagh, near Beth Shemesh, dug by Itamar Taxel in 2004 and 2005, the monastery was built in the sixth century over an older farm, was damaged about the middle of the seventh, probably by an earthquake, and was roughly repaired. ' +
+    'The Arab conquest of the 630s did not end it: the monks had gone by about 700 or soon after, and farming families later lived in the rooms.',
   materials: ['limestone rubble and blocks', 'lime plaster', 'timber and roof tiles', 'mosaic'],
   lookFor: [
     { label: 'Apse', note: 'The altar stood before this half-round end, which points to the sunrise. Seen from outside it bulges through the back wall.', at: [9.4, 3.4, -16.6] },
     { label: 'Mosaic floor', note: 'White ground with plain geometry in black, red and ochre. Floors of country chapels were laid by travelling workshops.', at: [9.4, 0.5, -8] },
     { label: 'Tower', note: 'The tallest and strongest part, next to the gate. Its lower door could be barred, and there was room above for people and stores.', at: [-9.8, 7.6, 9.1] },
     { label: 'Cells over the stables', note: 'Beasts below, monks above, reached by an outside stair and a timber gallery. How the upper floors looked is a reconstruction: only the ground floors are found.', at: [-8.3, 4.2, -5] },
-    { label: 'Wine press with a mosaic floor', note: 'A hard floor of large white cubes drained to a deep vat. The wine went out through the port of Jaffa or Ashkelon in tall jars.', at: [7.6, 1.1, 12.2] },
+    { label: 'Wine press with a mosaic floor', note: 'A hard floor of large white cubes drained to a deep vat. Wine of the region was shipped abroad in tall jars; how much came from small houses like this is not known.', at: [7.6, 1.1, 12.2] },
   ],
-  modelledOn: 'Generic, after the plan of parts at Khirbet es-Suyyagh (Itamar Taxel, 2004 to 2005) and the monastery farm of Deir Qal’a in the western hills of Samaria. The arrangement and the size are simplified.',
+  modelledOn: 'Generic, after the plan of parts at Khirbet es-Suyyagh (Itamar Taxel, 2004 to 2005) and at the monastery of Deir Qal’a in the western hills of Samaria, which took over an older fort with a watchtower. The arrangement and the size are simplified.',
   influences: ['basilica'],
   build(b) {
     const stone = b.pick([P.mizziLimestone, tint(P.mizziLimestone, -0.02), tint(P.mizziLimestone, 0.02)]), pale = P.melekeLimestone, tile = P.romanTile, roofMud = tint(P.limePlasterLevant, -0.16), open = b.cutaway;

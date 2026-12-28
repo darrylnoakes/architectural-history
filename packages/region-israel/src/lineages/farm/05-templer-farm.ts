@@ -24,11 +24,11 @@ export const templerFarm: BuildingDef = {
   date: '1903',
   summary:
     'A farm in a planned village of the Temple Society, a Protestant movement from Württemberg in south-west Germany that broke with its church about 1860. Its members, called Templers, came to the Holy Land from 1868 to live as an example of a Christian people; they have nothing to do with the crusading Knights Templar. ' +
-    'Wilhelma, laid out in the plain east of Jaffa in 1902, had one long street, deep plots, dairy cattle, vines and grain. Its milk was sold in the towns of the coast. ' +
-    'Some of the Templers joined the Nazi party in the 1930s. When war came in 1939 the British fenced in the German colonies as internment camps; in 1941 several hundred people were shipped to Australia, others were exchanged with Germany, and the last were moved away in April 1948.',
+    'Wilhelma, founded in the plain east of Jaffa in 1902, was a planned farming village. Between the world wars it sold dairy goods and wine together with Sarona, the Templer colony beside Jaffa. ' +
+    'Some of the Templers joined the Nazi party in the 1930s. When war came in 1939 the British made the German farming colonies into internment camps; in 1941 more than six hundred people, Templers and other Germans, were shipped to Australia, others were exchanged with Germany, and the last of those held at Wilhelma were moved out in April 1948.',
   materials: ['stone from the hills', 'lime plaster', 'red tiles shipped from Marseille', 'timber'],
   lookFor: [
-    { label: 'Panel over the door', note: 'Templer houses carried a verse from the Bible over the entrance with the year of building. It is left blank here.', at: [-9.3, 4.1, 9.1] },
+    { label: 'Panel over the door', note: 'Templer houses often carried a verse from the Bible over the entrance, sometimes with the year of building. It is left blank here.', at: [-9.3, 4.1, 9.1] },
     { label: 'High attic', note: 'A steep roof in the south German way, with a floor under it for grain, fruit and a cool draught of air. Many of the tiles were shipped from Marseille.', at: [-9.3, 7.6, 7.6] },
     { label: 'Cowshed and dairy', note: 'Cows were kept in stalls and fed cut fodder, unlike the grazing herds of the villages about.', at: [10.4, 3, -6.6] },
     { label: 'Windpump', note: 'An iron wheel on a lattice tower lifted water from a bored well to a tank. Oil engines soon did the heavier pumping.', at: [2.4, 9.4, -9.6] },
@@ -37,7 +37,7 @@ export const templerFarm: BuildingDef = {
   modelledOn: 'Houses of Wilhelma, now the village of Bnei Atarot, some of which stand and have been restored, and of Sarona, now a park in Tel Aviv. The plot and the arrangement of the yard are simplified.',
   influences: ['templers', 'marseilles-tiles'],
   revisions: [
-    { year: 1950, note: 'By 1950 the empty farm houses have been given to Jewish immigrants, who run the place as a cooperative village with small holdings. This one has new hen houses and a kitchen garden, and a second family in the attic.' },
+    { year: 1950, note: 'By 1950 the empty farm houses have passed to Jewish settlers, who run the place as a cooperative village with small holdings. At Wilhelma they came in 1948, the first of them from Atarot, a village north of Jerusalem destroyed in the war. This one has new hen houses and a kitchen garden, and a second family in the attic.' },
   ],
   build(b: Builder) {
     const wall = b.pick([P.limePlasterLevant, tint(P.limePlasterLevant, 0.02), P.melekeLimestone]), quoin = P.mizziLimestone, tile = b.pick([P.marseillesTile, tint(P.marseillesTile, -0.03)]), green = P.doorGreenLevant;

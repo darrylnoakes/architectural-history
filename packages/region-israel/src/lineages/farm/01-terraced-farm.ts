@@ -16,8 +16,8 @@ export const terracedFarm: BuildingDef = {
   summary:
     'One family’s farm outside the walls. The slope has been cut into steps, each held up by a wall of stones picked off the field, so that rain soaks in and soil stays for vines, olives and a little barley. ' +
     'The house is the pillared one of the towns with a walled yard beside it; the grapes were trodden in a press cut in the rock below. ' +
-    'Surveys find small farms of this kind in the hills round Jerusalem and in the western foothills in greater numbers than ever before in the eighth and above all the seventh century BC. Which century they belong to in each district, and whether the crown had a hand in them, is debated. ' +
-    'What survives is footings, presses, cisterns and terrace walls. Terraces are hard to date, since they were rebuilt for as long as they were farmed. This is an invented example.',
+    'Single farms were rare before the eighth century BC. Round Jerusalem they were most numerous in the seventh. In the foothills east of Lod many are thought to have been founded only after the Assyrians conquered the kingdom of Israel about 720 BC, though the date is debated. ' +
+    'What survives is footings, presses, cisterns and terrace walls. Terraces are hard to date, since they were rebuilt for as long as they were farmed; most of those tested near Jerusalem proved to be far later than this. This is an invented example.',
   materials: ['field stone laid dry', 'sun-dried mud brick and mud plaster', 'timber, brush and rolled earth', 'rock-cut chalk'],
   lookFor: [
     { label: 'Terrace wall', note: 'Unmortared stones hold back a bed of earth over rubble. Water seeps out between them, so that the wall is not pushed over in a wet winter.', at: [3.5, 0.7, 8.15] },

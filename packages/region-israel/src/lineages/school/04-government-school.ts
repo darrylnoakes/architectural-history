@@ -14,12 +14,12 @@ export const governmentSchool: BuildingDef = {
   date: '1932',
   summary:
     'The government of Palestine under the British Mandate ran schools for the Arabic-speaking children of the towns and villages. Lessons were in Arabic, with English from the upper classes, and village schools were often given a garden and beehives to teach farming. ' +
-    'There were never enough. A government report of 1946 says that about a third of Arab children aged five to fifteen were at school, and far fewer girls than boys in the villages, though parents often offered land and money for a building. Most Jewish children went to Hebrew schools run by their own community’s council. ' +
-    'The Public Works Department built plainly and to last: one row of rooms, a veranda for shade, thick stone walls, and a flat roof of the new reinforced concrete.',
+    'There were never enough. A government report of 1946 says that about a third of Arab children aged five to fifteen were at school, with far fewer girls than boys in the villages. Village schools were built largely at the villagers’ own cost, with a grant from the government. Most Jewish children went to Hebrew schools run by their own community’s council. ' +
+    'Most town schools were in hired houses or older Ottoman buildings; the government had built only a handful by 1946. This is an example of the new kind, plain and made to last: one row of rooms, a veranda for shade, thick stone walls, and a flat roof of the new reinforced concrete.',
   materials: ['rough-faced limestone', 'smooth stone lintels', 'reinforced concrete roof', 'steel or timber windows'],
   modelledOn: 'Generic. It follows the common plan and masonry of Mandate public buildings; it is not a copy of one school or of a drawing.',
   lookFor: [
-    { label: 'Rough-faced stone (tubza)', note: 'Each block is left bulging, with a dressed edge. It was cheaper than smooth work and looked strong. The government used it for schools, police posts, stations and town halls.', at: [X + 0.1, 2.6, -11.5] },
+    { label: 'Rough-faced stone (tubza)', note: 'Each block is left bulging, with a dressed edge. It was cheaper than smooth work and looked strong. It was common in public buildings of the Mandate.', at: [X + 0.1, 2.6, -11.5] },
     { label: 'Arched veranda', note: 'Every classroom opens on it. It keeps sun and rain off the doors and serves as the corridor, as at the mission school.', at: [-X + 3 * BAY, 3.9, ZF + 0.1] },
     { label: 'Taller entrance', note: 'The headmaster’s room is behind it. A little extra height marks the middle of a very plain front.', at: [0, 6, ZC + 0.1] },
     { label: 'Flat concrete roof', note: 'A slab of concrete and steel only a hand’s width or two thick, in place of vaults or tiles.', at: [-9, H + 0.35, ZF + 0.3] },

@@ -21,7 +21,7 @@ export const villageFarm: BuildingDef = {
     { label: 'Well and trough', note: 'Water was drawn by hand or by an animal walking away with the rope. The stone lip is worn into grooves.', at: [5.6, 0.9, 10.6] },
     { label: 'Clay oven', note: 'Bread was baked on hot stones inside a dome of clay, under dung and straw smouldering outside.', at: [-1.6, 1, -8.6] },
   ],
-  modelledOn: 'Generic. Field towers of this kind, called qasr or mintar, still stand by the hundred in the hills round Ramallah and Bethlehem; in the plain round Lydda they were fewer and smaller. The rest follows photographs and descriptions of village farming of about 1870 to 1940, and the earlier part of its long life is assumed to have looked much the same.',
+  modelledOn: 'Generic. Field towers of this kind, called qasr or mintar, still stand by the hundred in the hills round Ramallah and Bethlehem; they belong to the stony hills more than to the plain, and none is recorded for this place. The rest follows photographs and descriptions of village farming of about 1870 to 1940, and the earlier part of its long life is assumed to have looked much the same.',
   revisions: [
     { year: 1890, note: 'By 1890 young orange trees stand in rows where barley grew. Oranges from the groves round Jaffa went by steamer to Liverpool, and owners who could pay for a well planted more each year.' },
     { year: 1935, note: 'By 1935 an oil engine drives a pump in a tin shed over the well, and a concrete tank feeds channels to the orange trees.' },

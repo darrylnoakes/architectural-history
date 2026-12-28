@@ -14,8 +14,8 @@ export const missionSchool: BuildingDef = {
   date: '1882',
   summary:
     'Missions from Europe opened schools in most towns of the country in the second half of the 1800s. Catholic sisters and brothers taught in French and Arabic, the Church Missionary Society in English and Arabic. They took girls as well as boys, which few other schools did. ' +
-    'Most of the pupils in a town like this were Christians, with some Muslims and Jews. Parents wanted languages and book-keeping; the missions hoped for more than that, and rarely changed anyone’s faith. ' +
-    'The house is of local limestone, but its regular classrooms, sawn timber and red tiles from Marseilles belong to the new trade by sea. The Church Missionary Society had a schoolmaster at Lydda for many years and worked at Ramla too, and the Sisters of Saint Joseph run a primary school at Ramla today.',
+    'Most of the pupils in a town like this were Christians, with some Muslims and Jews. Parents wanted languages and book-keeping; the missions hoped for more than that, but converts were few. ' +
+    'The house is of local limestone, but its regular classrooms, sawn timber and red tiles from Marseilles belong to the new trade by sea. The Church Missionary Society had a schoolmaster at Lydda for many years and worked at Ramla too, and in recent years the Sisters of Saint Joseph have run a primary school at Ramla.',
   materials: ['limestone blocks', 'Marseilles roof tiles', 'iron beams and railings', 'wooden shutters', 'glass'],
   modelledOn: 'Generic, from convent and mission schools of 1860 to 1914 at Jaffa, Jerusalem and Bethlehem. It is not a portrait of the schools at Ramla or Lydda, whose first buildings we have not been able to trace.',
   influences: ['marseilles-tiles'],
@@ -29,7 +29,7 @@ export const missionSchool: BuildingDef = {
   revisions: [
     { year: 1917, note: 'British troops took the town in November 1917, and like many large houses near the front the school serves as a hospital. Beds stand on the veranda and tents in the yard. The use is typical, not recorded of one school here.' },
     { year: 1925, note: 'The school is open again and has a third range, with an iron-beamed roof, for the upper classes. The year is typical and not recorded of a school here.' },
-    { year: 1950, note: 'Most of those who learned here were expelled in July 1948, on the Israeli army’s order. About a thousand Arabs, Muslim and Christian, stayed in the town, and schools run by churches went on teaching. The building is shown unchanged.' },
+    { year: 1950, note: 'Most of those who learned here were expelled in July 1948, on the Israeli army’s order. About a thousand Arabs, Muslim and Christian, stayed in the town, where there are church schools to this day. The building is shown unchanged.' },
   ],
   build(b) {
     const war = b.since(1917) && !b.since(1925), wing = b.since(1925), stone = P.mizziLimestone, fine = P.melekeLimestone, sh = P.shutterBlueLevant, tile = P.marseillesTile;
