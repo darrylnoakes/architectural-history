@@ -123,7 +123,16 @@ export function plotSchedule(plot: Plot, lineage: Lineage, regionEnd: number): P
     // struck while this building stood: it is a ruin from then until the plot is rebuilt
     if (hit && a.from <= hit.year && hit.year < next && !(end && end.fate !== 'renew' && end.year <= hit.year)) {
       out.push({ index: a.index, from: a.from, to: hit.year, state: 'standing' });
-      out.push({ index: a.index, from: hit.year, to: next, state: 'ruin', note: hit.note });
+      // (what becomes of the ruin before the next type comes: built up again as it was, carted away, or neither)
+      const within = (y: number | undefined) => (y !== undefined && y > hit.year && y < next ? y : Infinity);
+      const again = within(hit.rebuilt);
+      const gone = within(hit.cleared);
+      out.push({ index: a.index, from: hit.year, to: Math.min(next, again, gone), state: 'ruin', note: hit.note });
+      if (again <= gone && again < next) {
+        const over = end && end.fate !== 'renew' && end.year > again && end.year < next ? end : undefined;
+        out.push({ index: a.index, from: again, to: over ? over.year : next, state: 'standing' });
+        if (over?.fate === 'ruin') out.push({ index: a.index, from: over.year, to: next, state: 'ruin' });
+      }
       return;
     }
     if (end && end.fate !== 'renew' && end.year < next) {

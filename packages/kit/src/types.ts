@@ -221,8 +221,13 @@ export interface Plot {
    * whatever stood here in that year is left a ruin until the plot is next rebuilt. A plot that is
    * struck goes on to the later stages of its lineage; give it `keep` only for a building put up
    * after the disaster.
+   *
+   * Two things can happen to the ruin before the lineage's next stage comes, if a year is given for
+   * them: the same building is put up again as it was (`rebuilt`), or the ruin is carted away and
+   * the plot lies open until then (`cleared`). The earlier of the two counts; a year that is not
+   * after the disaster and before the next stage is ignored.
    */
-  struck?: { year: number; note: string };
+  struck?: { year: number; note: string; rebuilt?: number; cleared?: number };
   /** The plot shown first when the lineage is referred to. */
   hero?: boolean;
 }
