@@ -50,13 +50,13 @@ export const latinChurch: BuildingDef = {
   style: 'Late Ottoman Latin mission church',
   date: 'about AD 1902',
   summary:
-    'The Franciscans pulled down their old hospice at Ramla and built a church and convent of smooth pale stone, dedicated to Saints Nicodemus and Joseph of Arimathea. A guidebook of 1907 calls them newly rebuilt. ' +
-    'Catholic orders from Europe were building all over Palestine, each under the eye of a foreign consul: Trappist monks settled at Latrun, on the road to Jerusalem, in 1890, planted vines, made wine, and began their great church in 1926. ' +
-    'Tall bell towers had become usual again after the Ottoman reforms of 1856. The parish here is still Arab and Catholic. Most of those who prayed here were expelled in July 1948, on the Israeli army’s order.',
+    'About 1900 the Franciscans rebuilt their old hospice at Ramla, with a church and convent of smooth pale stone dedicated to Saints Nicodemus and Joseph of Arimathea. A guidebook of 1907 calls them newly rebuilt. ' +
+    'Catholic orders from Europe were building all over Palestine, many of them under the protection of a foreign consul: Trappist monks settled at Latrun, on the road to Jerusalem, in 1890, planted vines, made wine, and began their great church in 1926. ' +
+    'Tall bell towers had become usual again after the Ottoman reforms of 1856. Most of those who prayed here were expelled in July 1948, on the Israeli army’s order. About a thousand Arabs, Muslim and Christian, stayed in the town, and the parish is still Arab and Catholic.',
   materials: ['sawn limestone', 'red roof tiles from Marseilles', 'iron beams', 'coloured window glass', 'painted wooden shutters'],
-  modelledOn: 'The Franciscan church and convent at Ramla, with its square clock tower. The rose window, the cloister and the sizes are drawn after other Franciscan houses of those years.',
+  modelledOn: 'The Franciscan church and convent at Ramla, with its square clock tower. The exact year of the rebuilding was not found, and 1902 is approximate. The rose window, the cloister and the sizes are drawn after other Franciscan houses of those years.',
   influences: ['marseilles-tiles'],
-  revisions: [{ year: 1920, note: 'A school wing for boys closes the back of the cloister garden. The friars had taught boys at Ramla since before the First World War.' }],
+  revisions: [{ year: 1920, note: 'A school wing for boys closes the back of the cloister garden. The friars had taught boys at Ramla since before the First World War; the wing and its date are supposed.' }],
   lookFor: [
     { label: 'Bell tower', note: 'Square, with open arches for the bells and a clock below them, under a pyramid of tiles.', at: [3.6, 20, 16.1] },
     { label: 'Rose window', note: 'A round window with stone spokes and coloured glass, a form taken from medieval France and Italy.', at: [14, 8.6, 16.3] },

@@ -11,15 +11,15 @@ export const colonySynagogue: BuildingDef = {
   style: 'Colony building with a European front',
   date: '1889',
   summary:
-    'The first large building of a Jewish farming colony, set at the top of its street where everyone can see it. After centuries in which synagogues here kept behind plain walls, this one has tall windows, a gable and a flight of steps. ' +
+    'The first large building of a Jewish farming colony, set at the top of its street where everyone can see it. Older synagogues of the country had mostly kept behind plain walls; this one has tall windows, a gable and a flight of steps. ' +
     'It mixes local stone with things brought by sea: red tiles from Marseilles, iron columns, sawn timber and window glass. Women sit in a gallery on three sides. The settlers paid what they could, and Baron Edmond de Rothschild paid for much of the rest. ' +
     'An old story in the colony says that, as permission was slow to come, the Ottoman officials were told it was a store for farm tools.',
   materials: ['kurkar sandstone', 'limestone dressings', 'Marseilles roof tiles', 'cast-iron columns', 'pine boards', 'glass'],
   modelledOn:
-    'The Great Synagogue of Rishon LeZion, built from 1885 to 1889 and still in use. The position, the gabled front, the gallery and the material follow it; the size, the windows and the porch are simplified, and the building here is smaller in detail. Its gable was raised and given a star in the years of British rule.',
+    'The Great Synagogue of Rishon LeZion, built from 1885 to 1889 and still in use. The position, the gabled front, the gallery and the material follow it; the size, the windows and the porch are simplified. Its gable was raised and given a star in the years of British rule.',
   influences: ['marseilles-tiles', 'rothschild'],
   revisions: [
-    { year: 1935, note: 'The front gable has been raised in steps and carries a six-pointed star, and coloured glass has been put in the windows. The gable at Rishon LeZion was altered under British rule; the year here is approximate.' },
+    { year: 1935, note: 'The front gable has been raised in steps and carries a six-pointed star, and coloured glass has been put in the windows. The gable at Rishon LeZion was altered under British rule; the year here is approximate, and that of the glass is a guess.' },
     { year: 1950, note: 'Electric chandeliers hang in the hall, and a plastered side building holds a small room for weekday prayers.' },
   ],
   lookFor: [

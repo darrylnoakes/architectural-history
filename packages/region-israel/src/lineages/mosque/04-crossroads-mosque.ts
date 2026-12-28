@@ -21,18 +21,18 @@ export const crossroadsMosque: BuildingDef = {
   date: '1269',
   summary:
     'A small town’s Friday mosque: a walled court with a pointed gate and a cistern, and a low prayer hall of three aisles under stone vaults. ' +
-    'Its stones, and part of its ground, came from the Crusader cathedral of Saint George next door, which Saladin had pulled down in 1191. The inscription over the door says that the sultan Baybars ordered the mosque and dates it to Ramadan of the year 667, which is May 1269. ' +
-    'The hall is broad and shallow and its door is in the long side, as in the great mosques, but it stands on eight short piers where they have a hundred columns.',
+    'Many of its stones, and part of its ground, came from the Crusader cathedral of Saint George next door, which Saladin had pulled down in 1191. The inscription over the door says that the sultan Baybars ordered the mosque and dates it to Ramadan of the year 667, which is May 1269. ' +
+    'The hall is broad and shallow and its door is in the long side, as in the great mosques, but it stands on only eight short piers.',
   materials: ['limestone from the ruined cathedral', 'a marble column of the Byzantine church', 'rubble vaults under lime plaster'],
   modelledOn:
-    'The great mosque of Lod, often called the Umari mosque, beside the Church of Saint George. Its three aisles, two rows of four piers and inscribed column are followed here; the gate, the roof and the minaret are simplified. Some scholars doubt that the inscription of 1269 was made for this building, as slabs have been moved between the mosques of the town and texts mention this one only from the early 1400s.',
+    'The great mosque of Lod, often called the Umari mosque, beside the Church of Saint George. Its three aisles, two rows of four piers and inscribed column are followed here; the gate, the roof and the minaret are simplified. The real hall also takes in the apse of a small Byzantine church. Some scholars doubt that the inscription of 1269 was made for this building, as slabs have been moved between the mosques of the town and texts mention this one only from the early 1400s.',
   influences: ['mamluk-manner'],
   lookFor: [
-    { label: 'Column of the old church', note: 'One of the eight supports is a column of the Byzantine church, with a Greek inscription, drawn here as plain strokes.', at: [xs(3), 2.2, zs(2) + 0.6] },
+    { label: 'Column of the old church', note: 'One of the eight supports is a marble column of a Byzantine church, with a Greek inscription, drawn here as plain strokes. At Lod it is built into a square pier.', at: [xs(3), 2.2, zs(2) + 0.6] },
     { label: 'Inscription over the door', note: 'It names Baybars and gives the month and year. Written stones like this were the public notices of the Mamluk sultans.', at: [GX, 4.0, Z1 + 0.15] },
     { label: 'Pointed gate', note: 'The gate of the court is a plain pointed arch with voussoirs in two colours, about as much ornament as a country town paid for.', at: [GX, 4.7, CZ + 0.8] },
     { label: 'Wall of the cathedral', note: 'The large, finely cut blocks on the east side belong to the church of the 1150s. The mosque leans on them.', at: [-13.3, 4.4, Z1 + 0.9] },
-    { label: 'Minaret', note: 'A square tower at the corner of the court, low enough to be built by the masons who built the hall.', at: [M[0], 6.2, M[2] + 1.95] },
+    { label: 'Minaret', note: 'A square tower at the corner of the court. The real one was taller: Felix Fabri, a pilgrim of the 1480s, called it lofty. It stands on a pillar of the cathedral.', at: [M[0], 6.2, M[2] + 1.95] },
   ],
   revisions: [
     { year: 1700, note: 'The top of the minaret rebuilt as a slim round shaft with a balcony, in the Ottoman manner. The date is a guess.' },
@@ -40,7 +40,7 @@ export const crossroadsMosque: BuildingDef = {
     {
       year: 1948,
       note:
-        'Israeli forces entered Lydda on the evening of 11 July 1948, and many people sheltered or were held in its mosques and churches. In another mosque of the town, the Dahmash mosque, many were killed on 12 July: the historian Benny Morris writes of dozens of unarmed detainees, Aref al-Aref of 176 people. Most of those who prayed here were expelled in July 1948, on the Israeli army’s order. About a thousand Arabs, Muslim and Christian, stayed in the town. This is the mosque of its Muslims; no year was found for its opening again.',
+        'Israeli forces entered Lydda on the evening of 11 July 1948, and held several thousand men in the great mosque and in the church beside it. In another mosque of the town, the Dahmash mosque, many were killed on 12 July. Historians disagree about how: Benny Morris writes that dozens of unarmed detainees were shot there, and Aref al-Aref counted 176 dead; Alon Kadish and Avraham Sela hold that the deaths in the town came in fighting. Most of those who prayed here were expelled in July 1948, on the Israeli army’s order. About a thousand Arabs, Muslim and Christian, stayed in the town. This is the mosque of its Muslims; no year was found for its opening again.',
     },
   ],
   build(b) {

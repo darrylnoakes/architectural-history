@@ -17,7 +17,7 @@ export const towerAmongRuins: BuildingDef = {
   modelledOn:
     'The White Mosque and the White Tower at Ramla as travellers drew and photographers recorded them from the seventeenth to the twentieth century, at a reduced size. The tomb in the north-west corner has since been given a flat concrete roof; the model keeps its dome. The number and places of the graves are invented.',
   lookFor: [
-    { label: 'The White Tower', note: 'Still the landmark of the town. It is the only part of the mosque that was never pulled down for its stone.', at: [0, WHITE_TOWER.sh * 3.5, F] },
+    { label: 'The White Tower', note: 'Still the landmark of the town. It is the only part of the mosque that still stands whole.', at: [0, WHITE_TOWER.sh * 3.5, F] },
     { label: 'Four standing bays', note: 'The piers, pointed arches and cross vaults of 1190. The broken edges show how thin the shell of a vault is.', at: [col(5.5), 4.2, G.HF + 0.6] },
     { label: 'Open cisterns', note: 'The kerbs of the old draw-holes stand in the grass. The three cisterns below are the best preserved part of the caliphs’ mosque.', at: [12.6, 0.7, 0.6] },
     { label: 'Tomb of the Prophet Salih', note: 'A plain square room under a dome, the usual form of a saint’s tomb (maqam) in this country.', at: [TOMB.x, 5.6, TOMB.z + 1.6] },
@@ -25,7 +25,7 @@ export const towerAmongRuins: BuildingDef = {
   ],
   revisions: [
     { year: 1927, note: 'The earthquake of 11 July 1927 did great damage in Ramla. The tower stood. The fallen lantern dome and the long crack shown here stand for the kind of harm such towers took: no detailed record of this one was found.' },
-    { year: 1949, note: 'Excavated by Jacob Kaplan for the State of Israel. The lines of the hall, the porticoes and the walls were uncovered, and the standing arches were strengthened.' },
+    { year: 1949, note: 'Excavated by Jacob Kaplan for the State of Israel. The lines of the hall, the porticoes and the walls were traced, and the cisterns below were examined. The new masonry under the standing arches is supposed.' },
     { year: 1998, note: 'Lawns, paths and floodlights, and a repaired stair down to one of the cisterns. The year is approximate.' },
   ],
   build(b) {

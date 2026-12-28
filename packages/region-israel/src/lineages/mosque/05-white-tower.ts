@@ -21,7 +21,7 @@ export const whiteTowerDef: BuildingDef = {
     { label: 'Five storeys', note: 'A thin projecting course of stone marks each floor. The walls lean in slightly towards the top.', at: [2.5, WHITE_TOWER.sh * 3 + 0.1, F] },
     { label: 'Pointed niches', note: 'Three tall niches in every face of every storey. They make the wall lighter and give it a pattern of shadow; the middle one holds a pair of windows that light the stair.', at: [0, WHITE_TOWER.sh * 1.55, F] },
     { label: 'Buttresses', note: 'Piers clasp the corners of the three lower storeys, stepping back as they rise. They may owe something to Crusader churches near by.', at: [3.5, 9.4, F + 0.2] },
-    { label: 'Balcony and lantern', note: 'The call to prayer was given from the balcony at the top, which rests on stone brackets. The stair comes out through the small round lantern.', at: [0, H.floor + 1.2, F + 0.9] },
+    { label: 'Balcony and lantern', note: 'The call to prayer was given from the balcony at the top, which rests on stone brackets. The stair comes out through the small round lantern, which a guidebook of 1907 says was added in the 1600s.', at: [0, H.floor + 1.2, F + 0.9] },
     { label: 'Dated inscription', note: 'Abstract strokes on a marble slab stand for the text over the door, with the sultan’s name and the year.', at: [0, 3.9, F + 0.1] },
   ],
   revisions: [

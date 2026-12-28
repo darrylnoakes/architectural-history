@@ -18,10 +18,10 @@ export const benchedHall: BuildingDef = {
     'Excavation finds the lower walls, benches, floor and column bases; the roof and its raised middle are a reconstruction.',
   materials: ['limestone rubble with squared corner stones', 'lime plaster, white and red', 'limestone slabs', 'timber beams, brush and rolled earth'],
   modelledOn:
-    'The hall at Umm el-Umdan in Modi’in, dug by Alexander Onn and Shlomit Weksler-Bdolah from 2000 to 2003: about 12 by 10 metres, with two rows of four columns, benches along the walls and, across a lane to the west, a ritual bath. It was enlarged under Herod and is thought to have been destroyed in the revolt of 132 to 135. ' +
+    'The hall at Umm el-Umdan in Modi’in, dug by Alexander Onn and Shlomit Weksler-Bdolah from 2000 to 2003: about 11 by 9 metres inside, with two rows of four columns, benches along the walls and, across a lane to the west, a ritual bath. It was enlarged about the time of Herod, wrecked in the first revolt against Rome, repaired, and in use until about the revolt of 132 to 135. ' +
     'The floor of large slabs follows the smaller hall at Qiryat Sefer near by, 9.6 metres square, dug by Yitzhak Magen’s team. The yard and its wall are invented.',
   influences: ['synagogue-abroad'],
-  revisions: [{ year: 70, note: 'The worn slabs have been covered with a new floor of lime plaster. The year stands for repairs after the first revolt against Rome; no such repair is dated so exactly.' }],
+  revisions: [{ year: 70, note: 'The worn slabs have been covered with a new floor of lime plaster. At Umm el-Umdan such a floor was laid in haste over the wreckage of the first revolt against Rome, and a coin of Nero of the year 68 was found in it.' }],
   lookFor: [
     { label: 'Benches round the walls', note: 'Two steps of stone run along three walls and beside the door. People sat facing one another and the reader in the middle, not a shrine at one end.', at: [CX - 3.9, 1, CZ - 1] },
     { label: 'Two rows of columns', note: 'Eight plain columns with simple Doric capitals carry the roof beams, for local timber will not span ten metres.', at: [CX + COLX, 2.6, CZ + 1.3] },

@@ -10,7 +10,7 @@ export const sultansMosque: BuildingDef = {
   style: 'Ayyubid, then Mamluk',
   date: '1190',
   summary:
-    'The great mosque put in order after Saladin’s victory of 1187. An inscription names Ilyas ibn Abd Allah, who did the work in 1190. In the following year Saladin had the castle of Ramla and the cathedral of Lydda pulled down so that the army of the Third Crusade could not use them. ' +
+    'The great mosque put in order after Saladin’s victory of 1187. Ilyas ibn Abd Allah is named as the man who did the work, in 1190. In the following year Saladin had the castle of Ramla and the cathedral of Lydda pulled down so that the army of the Third Crusade could not use them. ' +
     'The west side is new, and the hall now stands on square piers that carry pointed arches and cross vaults of stone. Timber for a roof of this size had become too dear, and the Crusader century had filled the country with masons who could build vaults. ' +
     'The town was smaller than in the caliphs’ time, and half of the court is under grass.',
   materials: ['limestone, new and reused', 'lime plaster on the vaults', 'marble columns of the older porticoes', 'timber doors'],
@@ -22,10 +22,10 @@ export const sultansMosque: BuildingDef = {
     { label: 'Domed roof', note: 'Every bay shows on the roof as a low plastered swelling. From now until about 1900 this is what most stone roofs of the country look like.', at: [col(10.5), 7.0, -20.8] },
     { label: 'New west wall', note: 'Built in another stone from the rest. The walk behind it has pointed arches; the eastern one, five centuries older, has round ones.', at: [G.X + 0.5, 4.8, -8] },
     { label: 'Washing place', note: 'A domed pavilion over the basin in the middle of the court. Worshippers wash their hands, faces and feet before prayer.', at: [0, 6.6, 9.4] },
-    { label: 'Inscription', note: 'A marble slab in the west wall stands for the text of 1190, with the date and the name of the man in charge.', at: [G.X + 0.4, 2.9, 1.2] },
+    { label: 'Inscription', note: 'A marble slab in the west wall gives the date 1190 and the name of the man in charge. The slab is supposed; the inscriptions recorded at Ramla are later, from the time of the Mamluk sultans.', at: [G.X + 0.4, 2.9, 1.2] },
   ],
   revisions: [
-    { year: 1268, note: 'Works of the Mamluk sultan Baybars, recorded in an inscription: a dome, and a new door. Scholars also give him a new niche and pulpit and a minaret on the north side, opposite the niche. The minaret shown is small and square, like others of the time; nothing of it can be seen today.' },
+    { year: 1268, note: 'Works of the Mamluk sultan Baybars, recorded in an inscription: a dome, which some scholars place over the minaret, and a new door. They also give him a new niche and pulpit and a minaret on the north side, opposite the niche. The minaret shown is small and square, like others of the time; nothing of it can be seen today.' },
   ],
   build(b) {
     const bay = b.since(1268);

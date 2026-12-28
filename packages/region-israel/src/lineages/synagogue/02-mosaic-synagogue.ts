@@ -18,13 +18,13 @@ export const mosaicSynagogue: BuildingDef = {
   summary:
     'The plan is that of a church of the same years: a nave between two aisles, high windows, a tiled timber roof and a round apse. Here the apse holds the scrolls of the Law and lies on the side towards Jerusalem. ' +
     'The outside is plain; the money has gone into the floor, laid by mosaic workers in coloured stone. ' +
-    'No Jewish building like this has been found in this district, though the Talmud names scholars and synagogues of Lydda. The evidence is from further off: Beth Alpha, Na’aran, Sepphoris and Hammat Tiberias. ' +
+    'No Jewish building like this has been firmly identified in this district, though the Talmud names scholars and synagogues of Lydda. The evidence is from further off: Beth Alpha, Na’aran, Sepphoris and Hammat Tiberias. ' +
     'Close by, at Sha’alvim, Eleazar Sukenik dug a Samaritan synagogue in the late 1940s, a hall about 15 by 8 metres with two mosaic floors, one over the other, which faces Mount Gerizim and not Jerusalem.',
   materials: ['limestone blocks', 'reused columns', 'timber trusses and clay tiles', 'mosaic of coloured stone cubes', 'marble, for the screen'],
   modelledOn:
     'Drawn mainly from Beth Alpha in the Jezreel valley, dug by Sukenik in 1929, whose floor is dated by its inscription to the reign of a Justin, probably Justin I (518 to 527). From it come the plan, the apse, the benches and the order of the three panels, with a geometric field here in place of its scene of Abraham and Isaac. Beth Alpha has stone piers; the reused columns are from other synagogues. No single building is copied.',
   influences: ['basilica'],
-  revisions: [{ year: 680, note: 'The wheel has been taken up and the place filled with plain white cubes. At Na’aran near Jericho the figures of the zodiac were cut out in this way. Who ordered it, and exactly when, is not known; the year is a convention.' }],
+  revisions: [{ year: 680, note: 'The wheel has been taken up and the place filled with plain white cubes. At Na’aran near Jericho only the figures of the zodiac were cut out, and the wheel was left. Who did it, and exactly when, is not known; the white panel and the year here are conventions.' }],
   lookFor: [
     { label: 'Panel of the wheel', note: 'Several synagogues of this age have a wheel of twelve parts, the signs of the zodiac, with the sun in the middle and the four seasons in the corners. They are shown here as patches of colour only. Later the panel is plain white.', at: [0, 0.4, -2.5] },
     { label: 'Shrine and lampstands', note: 'Nearest the apse the floor shows a cupboard for the scrolls between two seven-branched lampstands, the sign of Judaism from late Roman times.', at: [-1.7, 0.4, -7] },

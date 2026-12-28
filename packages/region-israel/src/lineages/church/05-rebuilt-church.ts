@@ -11,15 +11,15 @@ export const rebuiltChurch: BuildingDef = {
   style: 'Greek Orthodox church in the shell of a Crusader one',
   date: 'AD 1872',
   summary:
-    'In 1870 the Ottoman government gave the ruin to the Greek Orthodox patriarchate of Jerusalem, on condition that part of the ground stayed with the mosque. The new church took in the two old apses, two old piers and the north wall, and new vaults were raised over what had been the nave and the north aisle. In the crypt is an empty marble tomb, carved in 1871. ' +
+    'In 1870 the Ottoman government gave the ruin to the Greek Orthodox patriarchate of Jerusalem, on condition that part of the ground stayed with the mosque. The new church took in the two old apses, two old piers and the north wall, and new vaults were raised over what had been the nave and the north aisle. In the crypt the restorers placed an empty marble tomb with a carved figure of the saint. ' +
     'The mosque stands against it and shares a wall. On the feast of the saint, 16 November by the calendar in use today, Christians come here, and Muslims too, who honour him as al-Khidr. ' +
     'Most of those who prayed here were expelled in July 1948, on the Israeli army’s order. About a thousand Arabs, Muslim and Christian, stayed in the town.',
   materials: ['Crusader masonry of about 1150', 'new limestone ashlar', 'groin vaults in stone and lime', 'carved and painted wood', 'marble'],
   modelledOn:
     'The church at Lydda, which is still in use, after the plan drawn for Charles Clermont-Ganneau in 1873 to 1874. The real door is on the north, because the mosque closes the west end. Here, where the mosque has a plot of its own, the door, its porch and the belfry are put in a west front.',
   revisions: [
-    { year: 1927, note: 'The earthquake of 11 July 1927 wrecked much of Lydda and killed some thirty people there. The church stood. The iron ties and plates on its walls are supposed.' },
-    { year: 1948, note: 'On 12 July 1948 Israeli soldiers held men of the town in mosques and a church. The Christians among those who stayed kept this church in use. The iron sheets on the gate and the water tank are supposed.' },
+    { year: 1927, note: 'The earthquake of 11 July 1927 did some of its worst damage in Lydda, and people were killed there. The church stood. The iron ties and plates on its walls are supposed.' },
+    { year: 1948, note: 'From the evening of 11 July 1948 Israeli soldiers held men of the town in the Church of Saint George and in the great mosque beside it, Christians and Muslims apart. The church is still used by the Christians of the town. The iron sheets on the gate and the water tank are supposed.' },
   ],
   lookFor: [
     { label: 'Old and new stone', note: 'The apses and the first bay are of about 1150. The paler walls beside them are of 1872.', at: [-13.8, 5.2, -13.4] },

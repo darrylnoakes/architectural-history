@@ -8,11 +8,11 @@ export const patchedMosque: BuildingDef = {
   date: '1047',
   summary:
     'The same mosque some years after the earthquake of December 1033. The western walk has fallen, the west end of the hall has lost its roof, and four of its arches are walled up with rubble; the rest is patched, propped and in use. ' +
-    'The Persian traveller Nasir-i Khusraw, who arrived on 1 March 1047, read an inscription over one of its porches: the earthquake threw down many buildings, but nobody was hurt. A letter written in the town that same month, found in the Cairo Geniza (the store of old papers of a synagogue), says otherwise: many died under the rubble, and for eight days people did not dare go back into their houses. ' +
+    'The Persian traveller Nasir-i Khusraw, who arrived on 1 March 1047, read an inscription over one of its porches: the earthquake threw down many buildings, but nobody was hurt. A letter written in the town in the month of the earthquake, found in the Cairo Geniza (the store of old papers of a synagogue), says otherwise: many died under the rubble, and eight days later people were still living in the streets and the open. ' +
     'Another earthquake followed in 1068. What the mosque was used for under the Crusaders, from 1099 to 1187, is not known.',
   materials: ['limestone walls of about 720', 'rubble in lime and mud mortar', 'timber props', 'fallen columns and stones, sorted for use again'],
   modelledOn:
-    'The White Mosque at Ramla. Arab chroniclers say that part of it fell in 1033, but not which part: the damage and the repairs shown here are invented, on the evidence that the west side had to be built anew in 1190. The square stump inside the north wall is what is left of the first minaret, if there was one. Khusraw gives the mosque as 300 by 200 paces.',
+    'The White Mosque at Ramla. Arab chroniclers say that it was damaged in 1033, by one account left a heap of ruins, but not which parts were mended: the damage and the repairs shown here are invented, on the evidence that the west side had to be built anew in 1190. The square stump inside the north wall is what is left of the first minaret, if there was one. Khusraw gives the mosque as 300 by 200 paces.',
   lookFor: [
     { label: 'Walled-up arches', note: 'Filling an arch with rubble is the quickest way to stop it from falling. The outline of the old round arch still shows.', at: [col(10.5), 3.2, G.HF + 0.6] },
     { label: 'Fallen portico', note: 'Bases and broken shafts mark the line of the western walk. Compare it with the eastern one, which still stands.', at: [G.SIDE, 1.9, 5] },

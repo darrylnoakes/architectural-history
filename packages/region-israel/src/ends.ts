@@ -126,7 +126,7 @@ export const hakim1009: StageEnd = {
   year: 1009,
   fate: 'ruin',
   note:
-    'In 1009 the Fatimid caliph al-Hakim ordered the governor of Ramla to pull down the church of the Holy Sepulchre in Jerusalem, and other churches of the country were destroyed in the same years. The French monk Ademar of Chabannes, writing far away about 1030, names Saint George’s among them. The next caliphs allowed churches to be built again.',
+    'In 1009 the Fatimid caliph al-Hakim ordered the governor of Ramla to pull down the church of the Holy Sepulchre in Jerusalem, and other churches of the country were destroyed in the same years. The French monk Ademar of Chabannes, writing far away about 1030, names a church of Saint George among them, which is taken to be this one. The next caliphs allowed churches to be built again, and William of Tyre, the Crusaders’ historian, says that a church here was pulled down once more as their army came near in 1099. The model shows one ruin for the whole time.',
 };
 
 /** The First Crusade reaches the town. */
@@ -142,7 +142,7 @@ export const saladin1191: StageEnd = {
   year: 1191,
   fate: 'ruin',
   note:
-    'In the autumn of 1191, as Richard of England advanced from the coast, Saladin had the castle of Ramla, the church of Lydda, the castle of Latrun and other strong places taken down so that the Crusaders could not use them. His secretary Baha al-Din describes the work. The treaty of September 1192 divided the district of Lydda and Ramla between the two sides.',
+    'In the autumn of 1191, as Richard of England advanced from the coast, Saladin had the castle of Ramla, the church of Lydda, the castle of Latrun and other strong places taken down so that the Crusaders could not use them. Baha al-Din, a judge in his service, describes the work. The treaty of September 1192 divided the district of Lydda and Ramla between the two sides.',
 };
 
 /** The Black Death. */

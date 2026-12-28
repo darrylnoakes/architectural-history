@@ -24,7 +24,7 @@ export const estateSynagogues: BuildingDef = {
     'The hall under the concrete vault is kept by families from Tripoli in Libya, the flat-roofed one by families from Morocco, and the old army hut by families from Yemen. Those from Iraq and from Romania have rooms of their own elsewhere on the estate. ' +
     'Many had left their homes and property behind. The state or the town gave the ground and the bare shell, and members did much of the rest. In this town other congregations began in houses whose Arab owners had been expelled in July 1948.',
   materials: ['hollow concrete block', 'sprayed grey plaster', 'reinforced concrete', 'timber boards', 'asbestos cement sheet', 'coloured glass'],
-  modelledOn: 'No single place. Small synagogues of this kind, each named for a community or a home town, stand in their hundreds in towns such as Lod and Ramla, and many are still in use. The three families of worshippers named here are an invented example.',
+  modelledOn: 'No single place. Small synagogues of this kind, each named for a community or a home town, stand in many Israeli towns, Lod and Ramla among them, and many are still in use. The three families of worshippers named here are an invented example.',
   influences: ['mass-housing', 'hut-imports'],
   revisions: [{ year: 1990, note: 'A family has paid for the Moroccan hall to be faced in marble and given a small metal dome, in memory of a relative. Gifts like this have changed many such halls.' }],
   lookFor: [

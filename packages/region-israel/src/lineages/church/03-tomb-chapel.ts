@@ -18,7 +18,7 @@ export const tombChapel: BuildingDef = {
   summary:
     'After 1191 most of the cathedral lay open to the sky. Two apses, two piers and one arch still stood at the east end, and in the middle apse Greek priests kept a low walled chapel over the tomb. ' +
     'Christian pilgrims went on coming, and Muslims honoured Saint George too, as al-Khidr. ' +
-    'The west end is gone. In 1269, by order of the Mamluk sultan Baybars, a congregational mosque was built against it, and stones and part of the walls of the church went into it; it stands on the next plot.',
+    'The west end is gone. A congregational mosque was built against it, and stones and part of the walls of the church went into it; its inscription names the Mamluk sultan Baybars and the year 1269, though some scholars doubt that date. It stands on the next plot.',
   materials: ['the limestone of the ruined cathedral', 'rubble in mud mortar', 'a flat roof of poles, brushwood and lime plaster', 'wood'],
   modelledOn:
     'What is left of the cathedral at Lydda, as surveyed in 1873 to 1874, and views drawn before the rebuilding by travellers such as Cornelis de Bruijn and David Roberts. The friar Felix Fabri, who came in the 1480s, saw the choir walled off and in Christian hands and the west part serving as the court of the mosque. The size and look of the chapel itself are supposed.',

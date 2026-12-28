@@ -35,20 +35,20 @@ export const martyrBasilica: BuildingDef = {
   style: 'Byzantine basilica',
   date: 'about AD 490',
   summary:
-    'A nave and two aisles under a tiled timber roof, a round apse to the east, and under the chancel a crypt with one tomb. The pilgrim Theodosius, writing about 530, is the first to mention the tomb of Saint George here, at Diospolis, as Lydda was then called; the city was also known as Georgiopolis. Who George was history cannot say: tradition makes him a soldier executed about 303. ' +
+    'A nave and two aisles under a tiled timber roof, a round apse to the east, and under the chancel a crypt with one tomb. The pilgrim Theodosius, writing between about 518 and 530, is the first to mention the tomb of Saint George here, at Diospolis, as Lydda was then called; the city was also known as Georgiopolis. Who George was history cannot say: tradition makes him a soldier executed about 303. ' +
     'Pilgrims’ gifts paid for marble columns, few of them a matching pair, and for mosaic floors. ' +
-    'In 1009 the Fatimid caliph al-Hakim ordered the church of the Holy Sepulchre in Jerusalem pulled down; Ademar of Chabannes, a French monk writing about 1030, names Saint George’s among the other churches destroyed.',
+    'In 1009 the Fatimid caliph al-Hakim ordered the church of the Holy Sepulchre in Jerusalem pulled down; Ademar of Chabannes, a French monk writing far away about 1030, names a church of Saint George, taken to be this one, among the others destroyed.',
   materials: ['limestone rubble and ashlar', 'columns of marble and limestone, many reused', 'timber roof with clay tiles', 'mosaic', 'lime plaster'],
   modelledOn:
-    'The martyr’s church at Lydda, of which little is known but its site: foundations were seen under the later cathedral, which kept its inner size of about 47 by 24 m, and a second, smaller church stood to the south-west. The single apse, side rooms and court are drawn after other basilicas of the plain, above all those at Emmaus-Nicopolis, dug from 1924 to 1930 by Vincent and Abel.',
+    'The martyr’s church at Lydda, of which little is known but its site; the year here is a guess. Denys Pringle holds that the later cathedral used some of its masonry and kept its inner size of about 47 by 24 m, and a second, smaller church stood to the south-west. The crypt is supposed from the later church; the single apse, side rooms and court are drawn after other basilicas of the plain, above all those at Emmaus-Nicopolis, dug from 1924 to 1930 by Vincent and Abel.',
   influences: ['basilica', 'pilgrim-copies'],
   revisions: [
-    { year: 614, note: 'The Persian army that took Jerusalem in 614 came through Lydda. Some histories say that it burnt this church, but no source of the time describes what was done here. A stretch of roof is shown mended with newer tiles.' },
+    { year: 614, note: 'A Persian army took Jerusalem in 614. Some histories say that it destroyed this church on the way, but no source of the time is known to describe it. A stretch of roof is shown mended with newer tiles.' },
     { year: 700, note: 'There is no longer a cross outside. Under the caliphs Christians kept their churches and paid a poll tax, and crosses in public view were at times forbidden.' },
   ],
   lookFor: [
     { label: 'Clerestory', note: 'The row of windows high in the nave wall, above the aisle roofs, which lights the middle of the church.', at: [6.2, 9.4, -3] },
-    { label: 'Apse', note: 'The half-round end behind the altar, turned to the east. Every later church on this plot was built on the same curve.', at: [0, 6, -27] },
+    { label: 'Apse', note: 'The half-round end behind the altar, turned to the east. The later churches on this plot are shown on the same curve.', at: [0, 6, -27] },
     { label: 'Crypt', note: 'Two narrow stairs, one for going down and one for coming up, lead to a chamber with a single tomb under the chancel.', at: [3.05, 0.4, -12.2] },
     { label: 'Atrium', note: 'A walled court with a covered walk and a well, where pilgrims waited and washed before going in.', at: [-3.4, 1.4, 18.4] },
     { label: 'Pilgrims’ rooms', note: 'Low flat-roofed rooms along the south side for travellers who stayed the night. They are supposed here from other pilgrim churches.', at: [15.9, 1.8, -2] },

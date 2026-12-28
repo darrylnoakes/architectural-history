@@ -18,7 +18,7 @@ export const laneSynagogue: BuildingDef = {
   summary:
     'From the lane this is a house: a plain wall and a low door. Under Muslim rule Jews and Christians kept their own worship and courts and paid a poll tax, and their buildings were expected not to stand out. ' +
     'No synagogue of this age has been found in the district, and this one is an invention. What is known comes from letters kept in the store-room, or Geniza, of a synagogue in Old Cairo. ' +
-    'They speak of Rabbanite Jews at Ramla, who followed the rites of Palestine or of Babylonia, and of Karaites, who did not accept the Talmud; one head of the academy wrote that he led the prayers of Rabbanites and Karaites there on different days. ' +
+    'They speak of Rabbanite Jews at Ramla, who followed the rites of Palestine or of Babylonia, and of Karaites, who did not accept the authority of the Talmud; one head of the academy wrote that he led the prayers of Rabbanites and Karaites there on different days. ' +
     'Another letter describes the earthquake of December 1033, after which people slept out of doors.',
   materials: ['limestone rubble', 'lime plaster', 'reused columns', 'timber beams and rolled earth', 'wood, for the ark and platform', 'reed mats'],
   modelledOn: 'No building. The house plan, with rooms round a small court over a cistern, follows houses excavated in early Islamic Ramla in a general way; the hall, the ark and the platform are worked out from what a congregation needed and from later synagogues in the East.',

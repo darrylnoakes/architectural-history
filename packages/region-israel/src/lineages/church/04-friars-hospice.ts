@@ -48,14 +48,14 @@ export const friarsHospice: BuildingDef = {
   style: 'Walled friary with vaulted cells',
   date: 'about AD 1400',
   summary:
-    'Pilgrims from Europe landed at Jaffa and slept a night or more at Ramla on the way to Jerusalem. The Franciscans trace a house here to 1296, and a convent to the 1390s; a treaty of 1403 between the Knights of Rhodes and the Mamluk sultan let an agent and six friars live here to serve travellers. ' +
+    'Pilgrims from Europe landed at Jaffa and slept a night or more at Ramla on the way to Jerusalem. The Franciscans trace a house here to 1296, and a convent to the 1390s; a treaty of 1403 with the Mamluk sultan let the Knights of Rhodes keep a consul at Ramla to help travellers, and the knights’ own hospice in the town passed to the friars in 1514. ' +
     'Behind a high wall were cells round a garden, a kitchen, a cistern and a chapel that hardly showed from the street. Pilgrims of the 15th to 17th centuries wrote their names on the walls. ' +
     'Napoleon slept here at the beginning of March 1799, on his way to Jaffa. A tradition of the late Middle Ages, not history, puts the house of Joseph of Arimathea on this spot.',
   materials: ['rubble and field stone', 'lime plaster', 'stone vaults', 'wood and iron for the door'],
   modelledOn: 'The Franciscan house at Ramla, rebuilt about 1900 on the same ground. Its older plan is known only in part, from travellers and an 18th-century drawing; the ranges here follow other khans and friaries of the country.',
   revisions: [
-    { year: 1547, note: 'Repaired after the earthquake of 14 January 1546, which damaged Jerusalem, Nablus and Ramla. The new buttresses and fresh plaster shown on the street wall are supposed.' },
-    { year: 1750, note: 'A second row of cells has been built over the back range, with a stair to it from the garden.' },
+    { year: 1547, note: 'The earthquake of 14 January 1546 damaged Jerusalem, Nablus and Ramla. No record of harm to this house was found: the repair, with its new buttresses and fresh plaster on the street wall, is supposed.' },
+    { year: 1750, note: 'A second row of cells has been built over the back range, with a stair to it from the garden. The date is a guess.' },
   ],
   lookFor: [
     { label: 'Iron-bound door', note: 'Low and narrow, so that nobody could ride in, and the only opening in the outer wall.', at: [-4, 1.8, 17.2] },

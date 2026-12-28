@@ -12,7 +12,7 @@ export const crusaderCathedral: BuildingDef = {
   summary:
     'The Crusaders made Lydda a bishop’s see in 1099. About 1150 the bishop’s masons built this church on the site of the ruined basilica, to the same inner size and over the same crypt: three aisles and three apses, pointed arches on clustered piers, and stone vaults under a flat terrace, because long timber was scarce. ' +
     'It was strong enough to serve as a refuge: when Saladin’s horsemen raided the town in 1177, the people climbed to its roof. ' +
-    'In the autumn of 1191, as Richard of England advanced from the coast, Saladin had it taken down with the castle of Ramla so that the Crusaders could not use them; his secretary Baha al-Din describes the work.',
+    'In the autumn of 1191, as Richard of England advanced from the coast, Saladin had it taken down with the castle of Ramla so that the Crusaders could not use them; Baha al-Din, a judge in his service, describes the work and calls the church a very fine building.',
   materials: ['fine limestone ashlar, its faces dressed with slanting strokes', 'lime and rubble inside the walls and over the vaults', 'marble for altars'],
   modelledOn:
     'Two churches, both described by Denys Pringle. From Saint George at Lydda come the size (about 47 by 24 m inside), the crypt, the piers and the apses, two of which still stand; it had a clerestory, and surveys give it five or six bays. From the church of the same years at Ramla, which is whole, come the height, the plain walls, the flat roofs and the west door. Ramla’s has seven bays and a pointed barrel vault over the nave; how Lydda’s nave was covered is not known, and groin vaults are drawn here. Ramla’s church became a mosque in the 1260s and is one still.',
@@ -21,7 +21,7 @@ export const crusaderCathedral: BuildingDef = {
     { label: 'Groin vault', note: 'Two pointed tunnels of stone crossing at right angles, which bring the weight of the roof down on the four corners of each bay.', at: [-8.9, 7.2, -2.8] },
     { label: 'Clustered pier', note: 'A square pillar with a half-column on each face, one for every arch that springs from it.', at: [-5, 3, -13.4] },
     { label: 'West door', note: 'A pointed arch in three steps, each resting on a slender shaft. The west doors at Ramla and Gaza are the models.', at: [0, 4.4, 24.5] },
-    { label: 'Three apses', note: 'The nave and each aisle end in a half-round chapel. The middle one follows the curve of the older church.', at: [0, 7, -27.2] },
+    { label: 'Three apses', note: 'The nave and each aisle end in a half-round chapel. The middle one is shown on the curve of the older church.', at: [0, 7, -27.2] },
     { label: 'Terrace roof', note: 'Flat and paved, with a parapet. The rain ran to spouts, and people could stand on it.', at: [-9.5, 9.2, 8] },
   ],
   build(b) {
