@@ -21,10 +21,10 @@ export const pillaredStorehouse: BuildingDef = {
     { label: 'Stone troughs', note: 'Shallow basins stand between the pillars. They held fodder if this was a stable, or goods being measured if it was a store.', at: [6.5 + PX, 0.8, -4.0] },
     { label: 'Cobbled side aisle', note: 'Cobbles drain and wear well under hooves. The middle aisle is only beaten earth.', at: [10.2, 0.3, -2.0] },
     { label: 'High windows', note: 'The roof of the middle aisle is thought to have stood higher than the others, so that light and air came in above them. No wall survives high enough to prove it.', at: [-6.5 + PX + 0.4, 4.1, -3.6] },
-    { label: 'Storage jars', note: 'Grain, oil and wine came in jars of a few standard shapes. Hundreds were found in the storehouses at Beersheba.', at: [3.0, 1.0, -9.0] },
+    { label: 'Storage jars', note: 'Grain, oil and wine came in jars of a few standard shapes. Hundreds of pots, jars like these among them, were found in the storehouses at Beersheba.', at: [3.0, 1.0, -9.0] },
     { label: 'Stone footing', note: 'Field stone keeps the damp from the mud brick above it.', at: [-12.05, 0.8, -6] },
   ],
-  modelledOn: 'Generic, after the storehouses at Beersheba (excavated by Yohanan Aharoni, 1969 to 1975) and the pillared buildings of Megiddo; the size is theirs, the setting invented',
+  modelledOn: 'Generic, after the storehouses at Beersheba (excavated by Yohanan Aharoni, 1969 to 1975) and the pillared buildings of Megiddo; the size is within the range of those excavated, the setting invented',
   build(b) {
     b.noCollide();
     const stone = P.fieldStone, mud = b.pick([P.mudPlasterLevant, tint(P.mudPlasterLevant, -0.02)]), roofC = tint(P.mudPlasterLevant, 0.03);

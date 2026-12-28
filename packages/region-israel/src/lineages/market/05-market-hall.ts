@@ -36,7 +36,7 @@ export const marketHall: BuildingDef = {
     { label: 'Thin flat roof', note: 'A slab of reinforced concrete about 20 cm thick, carried past the posts to throw shade.', at: [-9, 4.6, 11.0] },
     { label: 'Rounded corner', note: 'The market office turns the corner in a curve with a band of windows, a favourite form of the 1930s. The clock above told buyers when the bell would ring.', at: [13.6, 6.0, 12.9] },
     { label: 'Tiled stalls', note: 'Twenty counters faced with white tiles and sloped to a gutter, so that they could be hosed clean each evening.', at: [-7.0, 1.3, 6.8] },
-    { label: 'Cold store', note: 'Thick walls lined with cork, and ice made by an electric compressor. Electricity reached most towns of the plain in the 1920s and 1930s.', at: [-9.5, 3.4, -14.2] },
+    { label: 'Cold store', note: 'Thick walls lined with cork, and ice made by an electric compressor. Electricity reached many towns of the plain in the 1920s and 1930s.', at: [-9.5, 3.4, -14.2] },
   ],
   influences: ['white-city'],
   modelledOn: 'Generic; the municipal markets of the 1930s in the towns of the coastal plain',

@@ -16,7 +16,7 @@ export const cultureHouse: BuildingDef = {
   style: 'Israeli public building in exposed concrete and brick',
   date: '1958',
   summary:
-    'After 1948 nearly every town wanted a people’s house, paid for by the local council, the trade unions and donors abroad. The state was ten years old and most of the audience had come from somewhere else. ' +
+    'After 1948 many towns wanted a people’s house. The money might come from the local council, the trade unions or donors abroad. The state was ten years old and most of the audience had come from somewhere else. ' +
     'Choirs, travelling theatre, lectures and evening classes in Hebrew were meant to make one public out of people who had arrived from Iraq, Romania, Morocco and Poland. ' +
     'The building spends little and shows how it is made: a concrete frame, panels of pale sand-lime brick, and a roof stiffened by folding it like paper. On summer nights everything moved outdoors to the concrete steps behind.',
   materials: ['reinforced concrete', 'sand-lime (silicate) brick', 'glass in steel frames', 'glass mosaic', 'whitewashed render'],

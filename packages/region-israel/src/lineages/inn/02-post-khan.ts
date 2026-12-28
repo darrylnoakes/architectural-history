@@ -20,7 +20,7 @@ export const postKhan: BuildingDef = {
     'It is built wholly of stone, since there was little timber, and only the gate has any show.',
   materials: ['local limestone in lime mortar', 'red and cream stone at the gate', 'lime plaster', 'timber doors with iron plates'],
   modelledOn:
-    'The type of Khan Jaljuliya, north of Lydda, which carries the name of Tankiz, governor of Damascus from 1312 to 1340, and whose great round well a visitor of the 1800s described. Its halls are too ruined to copy, and the size here, 36 m a side, is a typical one. Khan Yunis on the road to Egypt was built in 1387, and part of a khan of this age stands at Ramla.',
+    'The type of Khan Jaljuliya, north of Lydda, which carries the name of Tankiz, governor of Damascus from 1312 to 1340, and whose great round well a visitor of the 1800s described. Its halls are too ruined to copy, and the size here, 36 m a side, is supposed. Khan Yunis on the road to Egypt was built in 1387 or 1388, and part of a khan of this age stands at Ramla.',
   influences: ['mamluk-manner'],
   lookFor: [
     { label: 'Striped gate', note: 'Courses of red and cream stone (ablaq) and a hood of small hanging niches, the manner of Cairo and Damascus. The band with abstract marks stands for the founder’s inscription.', at: [0, 7.6, 20.3] },

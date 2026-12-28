@@ -25,7 +25,7 @@ export const cinema: BuildingDef = {
     'No single building. The stepped front and fin follow the Alhambra at Jaffa (1937, architect Elias al-Mor), which had about a thousand seats and still stands. The size is that of a smaller town’s cinema. The opening roof was known at Tel Aviv, on the Mograbi among others.',
   revisions: [
     { year: 1950, note: 'Most of the town’s Arab inhabitants were expelled in July 1948, on the Israeli army’s order. By 1950 the seats are filled by new immigrants, many of whom do not share a language. A loudspeaker on the roof announces the film.' },
-    { year: 1985, note: 'Television, which began here in 1968, has emptied the hall. By 1985 the roof is fixed shut and a furniture dealer has cut shop windows in the front.' },
+    { year: 1985, note: 'Television, whose general service began here in 1968, has emptied the hall. By 1985 the roof is fixed shut and a furniture dealer has cut shop windows in the front.' },
   ],
   lookFor: [
     { label: 'Fin', note: 'A thin upright slab with a blank sign down its edge, the landmark of the street. Lamps lit it at night.', at: [-3.1, 14.4, 15.35] },

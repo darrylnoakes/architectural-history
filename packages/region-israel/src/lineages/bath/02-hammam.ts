@@ -24,11 +24,11 @@ export const hammam: BuildingDef = {
   summary:
     'The Roman habit of the hot bath went on under Muslim rule, and al-Muqaddasi praised the baths of Ramla about 985, but nothing of them stands. This one is of the Mamluk centuries, when governors built baths and gave their rent to pay for a mosque or a school. ' +
     'It hides from the lane: a striped doorway in a blank wall is all there is to see. Behind it come a tall cool hall to undress and rest in, a crooked passage that keeps the heat in, a warm room and a hot one. ' +
-    'There is no window. Light falls through round glasses set in the domes. Bathers wash with running water poured from bowls and do not sit in a common pool. Men and women came at different hours, and a towel hung at the door meant that the women were in.',
+    'There is no window. Light falls through round glasses set in the domes. Bathers wash with running water poured from bowls and do not sit in a common pool. Men and women came at different hours, and a towel hung at the door is said to have meant that the women were in.',
   materials: ['limestone', 'lime plaster', 'glass', 'marble (floors and basins)', 'clay pipes'],
   influences: ['mamluk-manner'],
   modelledOn:
-    'The order of the rooms follows Hammam al-Ayn in Jerusalem, built in the 1330s beside the Cotton Merchants’ Market under the governor Tankiz and lately restored, at a smaller size and much simplified. That bath lies a few metres below its street, so that water could flow in; this one stands on level ground. No plan of a medieval bath at Lod or Ramla is known here.',
+    'The order of the rooms follows Hammam al-Ayn in Jerusalem, built in the 1330s beside the Cotton Merchants’ Market under the governor Tankiz and lately restored, at a smaller size and much simplified. That bath lies a few metres below its street, so that water could flow in; this one stands on level ground. No plan of a medieval bath at Lod or Ramla is known here. Remains of the Ottoman public bath of Lod, near Khan al-Hilu, were excavated in 2020; this model does not follow them.',
   revisions: [
     { year: 1700, note: 'About 1700 the domes are plastered afresh with lime. It has to be done every generation or so, because rain finds every crack.' },
     { year: 1930, note: 'By 1930 the bath has piped water, a tank on the roof and an electric lamp at the door. Families with a bathroom at home come less often.' },
@@ -39,7 +39,7 @@ export const hammam: BuildingDef = {
     { label: 'Changing hall', note: 'The largest and highest room, under a dome with a lantern. Bathers left their clothes on the raised benches and came back to rest and drink by the fountain.', at: [HX, 1.5, HZ] },
     { label: 'Dome with glass bull’s-eyes', note: 'Thick round glasses are set in the plaster in rings. They let in light, keep in steam, and nobody can look through them.', at: [CX, 6.55, CZ] },
     { label: 'Stoke hole', note: 'The fire heats a boiler, and its smoke runs under the floor of the hot room to a thin chimney.', at: [5.6, 1.0, -12.6] },
-    { label: 'Heap of olive pressings', note: 'The dry cake of skins and stones left by the oil presses was the usual fuel. It burns slowly and hot.', at: [10.6, 1.9, -8.6] },
+    { label: 'Heap of olive pressings', note: 'The dry cake of skins and stones left by the oil presses was a common fuel. It burns slowly and hot.', at: [10.6, 1.9, -8.6] },
   ],
   build(b) {
     const cut = b.cutaway, fresh = b.since(1700), piped = b.since(1930), store = b.since(1960);

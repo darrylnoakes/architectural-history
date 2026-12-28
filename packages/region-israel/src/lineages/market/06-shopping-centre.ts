@@ -16,7 +16,7 @@ export const shoppingCentre: BuildingDef = {
   date: 'about 1960',
   summary:
     'The new housing estates were planned as neighbourhoods, each with its own schools, clinic and shops, so that a mother with a pram need not cross a main road. This one has ten small shops in an L under a flat concrete canopy, flats over the longer arm, a clinic, a cinema like a closed box at the corner, and a paved square with a tap and a tree. ' +
-    'The idea came from English and Scandinavian new towns, and the state built it cheaply in concrete and grey plaster. ' +
+    'The idea owed much to British town planning, and the state built it cheaply in concrete and grey plaster. ' +
     'Those who kept the shops and those who bought in them were mostly immigrants of the 1950s. The centre is generic: many estates had one like it.',
   materials: ['reinforced concrete', 'concrete block with sprayed plaster', 'terrazzo and concrete paving', 'steel shutters'],
   lookFor: [

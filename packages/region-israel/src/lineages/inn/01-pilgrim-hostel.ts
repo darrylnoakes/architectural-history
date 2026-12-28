@@ -24,7 +24,7 @@ export const pilgrimHostel: BuildingDef = {
     'No single building. Such hostels are named in church records and have been excavated beside monasteries in the hills east of Jerusalem, one of them with a stable, long guest rooms and a chapel. The house itself follows ordinary Byzantine courtyard houses of the country.',
   influences: ['basilica'],
   revisions: [
-    { year: 614, note: 'A Persian army took Jerusalem in this year, and one account has it pass through Lydda; what it did there is not recorded. The model supposes a fire in one wing: the upper rooms on the left are roofless and the walls are propped with timber.' },
+    { year: 614, note: 'A Persian army took Jerusalem in this year. A Syriac chronicle of about 660 tells of its soldiers at the church of George in Lydda, kept out, it says, by divine power. No fire at a hostel is recorded; the model supposes one in one wing of this house: the upper rooms on the left are roofless and the walls are propped with timber.' },
   ],
   lookFor: [
     { label: 'Threshold mosaic', note: 'A small panel of coloured stone cubes in the passage. The flat patches stand for a cup and loaves, a welcome that needs no words.', at: [0, 0.3, 11.2] },

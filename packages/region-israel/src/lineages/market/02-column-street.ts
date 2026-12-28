@@ -29,7 +29,7 @@ export const columnStreet: BuildingDef = {
   influences: ['roman-city'],
   modelledOn: 'Generic, after the streets excavated at Beth Shean (Scythopolis) and Sepphoris, at a smaller scale',
   revisions: [
-    { year: 550, note: 'By about 550 shopkeepers have walled up the spaces between half the columns and moved their counters out to the roadway. The same thing happened in many cities of the East under Byzantine rule, and governors’ laws against it are known. The street is on its way to becoming a lane.' },
+    { year: 550, note: 'By about 550 shopkeepers have walled up the spaces between half the columns and moved their counters out to the roadway. The same thing happened in many cities of the East under Byzantine rule, and imperial laws to limit it are known. The street is on its way to becoming a lane.' },
   ],
   build(b) {
     b.noCollide();

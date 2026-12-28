@@ -158,7 +158,7 @@ export const quake1927: StageEnd = {
   year: 1927,
   fate: 'ruin',
   note:
-    'On the afternoon of 11 July 1927 an earthquake centred near the Dead Sea struck both sides of the Jordan; Lydda, Ramle and Nablus were among the towns worst damaged. Some thirty people were killed and seventy hurt in Lydda; counts of the dead in Palestine and Transjordan together run from about 250 to 500. Vaulted houses of rubble suffered most; the government pulled down what was unsafe.',
+    'On the afternoon of 11 July 1927 an earthquake centred near the Dead Sea struck both sides of the Jordan; Lydda, Ramle and Nablus were among the towns worst damaged. Counts of the dead in Lydda run from seventeen to about thirty; counts of the dead in Palestine and Transjordan together run from about 250 to 500. Vaulted houses of rubble suffered most; the government pulled down what was unsafe.',
 };
 
 /** The capture of Lydda and Ramle and the expulsion of most of their people. */
@@ -195,7 +195,7 @@ export interface Dated {
 export const persia614: Dated = {
   year: 614,
   note:
-    'In 614 a Persian army took Jerusalem from the Byzantine empire, and held the country until 628. Writers of the time tell of churches burnt. One account has the army pass through Lydda; what it did there is not recorded, and excavation in the plain shows little damage that can be dated to these years.',
+    'In 614 a Persian army took Jerusalem from the Byzantine empire, and held the country until 628. Writers of the time tell of churches burnt. A Syriac chronicle of about 660 has its soldiers at the church of George in Lydda, kept out, it says, by divine power; no source of the time says that the town was burnt, and excavation in the plain shows little damage that can be dated to these years.',
 };
 
 /** The Arab conquest. */

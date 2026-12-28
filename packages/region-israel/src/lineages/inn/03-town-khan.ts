@@ -28,7 +28,7 @@ export const townKhan: BuildingDef = {
   revisions: [
     { year: 1925, note: 'Lorries stand where camels knelt, and a coffee house has tables in the court. In these years the khan at Lod also stored lupin seeds; people say its name, al-Hilu, the sweet, comes from them.' },
     { year: 1955, note: 'In July 1948 Israeli forces took the town, and on the army’s order most of its Arab inhabitants were expelled, the khan’s merchants among them. In the 1950s much of the old town round it was pulled down. The vaults of two sides have fallen and nobody uses the court.' },
-    { year: 2010, note: 'Cleared of rubble and dug by archaeologists with local school pupils from 2007. The model shows the court repaved, the broken walls made safe and a light awning put up for events, as was then planned.' },
+    { year: 2010, note: 'Cleared of rubble and dug by archaeologists with local school pupils from 2007. The model shows the court repaved, as was then planned, and the broken walls made safe. The awning for events is supposed.' },
   ],
   lookFor: [
     { label: 'Gallery', note: 'Round arches in front of the upper rooms. Guests cooked, talked and watched their goods from here.', at: [-3, 6.4, 9.6] },

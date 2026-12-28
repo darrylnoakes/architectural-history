@@ -12,11 +12,11 @@ export const mall: BuildingDef = {
   date: 'about 1995',
   summary:
     'A street of shops turned outside in. Two storeys of shops face a cooled hall lit from the roof, and the outside is a blind box 60 m long in a tarred car park. It does the work of the vaulted suq, shade, safety and a gate to shut at night, with steel and air conditioning in place of stone. ' +
-    'The first closed mall outside a city centre in Israel was the Ayalon Mall in Ramat Gan, opened in 1985 on the American pattern; a city centre complex, Dizengoff Center in Tel Aviv, had opened in stages from the late 1970s. By about 2000 most towns of any size had one, and many small shops in the old centres had closed. This one is generic.',
+    'The first closed mall outside a city centre in Israel was the Ayalon Mall in Ramat Gan, opened in 1985 on the American pattern; a city centre complex, Dizengoff Center in Tel Aviv, had opened in stages from the late 1970s. By about 2000 many towns had one, and small shops in the old centres had closed. This one is generic.',
   materials: ['steel and concrete frame', 'enamelled metal panels', 'tinted glass', 'tarmac'],
   lookFor: [
     { label: 'Blind walls', note: 'Shops inside want no windows on the street, so the wall is only a skin of panels. Compare the closed outer walls of a suq.', at: [-29, 8.5, 7.8] },
-    { label: 'Glass drum', note: 'The one place where the building opens. After 1995 or so, guards checked bags at the doors of every mall.', at: [EX, 9.5, 13.9] },
+    { label: 'Glass drum', note: 'The one place where the building opens. In the years around 2000 guards commonly checked bags at the doors.', at: [EX, 9.5, 13.9] },
     { label: 'Skylight over the hall', note: 'A long glass roof lights the inner street and its galleries. It is the suq’s light hole, 40 m long.', at: [-8, 16.6, -13] },
     { label: 'Sign tower', note: 'Meant to be read from a car on the main road. The signs are left blank here.', at: [16.2, 20, 9.8] },
     { label: 'Parking decks', note: 'Parking was free or cheap, which the old streets could not offer. The car park takes more ground than the shops.', at: [31, 7.6, 5.2] },

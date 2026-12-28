@@ -29,7 +29,7 @@ export const gardenHotel: BuildingDef = {
   modelledOn: 'Generic. Its forms are those of the small blocks of Tel Aviv of 1933 to 1937; cafés with garden terraces and afternoon dances are recorded there, and the model supposes a smaller one in this town.',
   influences: ['white-city'],
   revisions: [
-    { year: 1949, note: 'Between 1948 and the end of 1951 the population of Israel doubled, and rooms of every kind were used for immigrants. The model supposes the hotel taken as an office and dormitory: iron beds, washing lines and two huts stand in the café garden.' },
+    { year: 1949, note: 'Between 1948 and the end of 1951 the Jewish population of Israel about doubled, and rooms of every kind were used for immigrants. The model supposes the hotel taken as an office and dormitory: iron beds, washing lines and two huts stand in the café garden.' },
     { year: 1970, note: 'Now flats. The balconies have been closed in with shutters and sheets to gain a room, each owner in his own way, and there are solar water heaters on the roof and cars in the garden.' },
   ],
   lookFor: [

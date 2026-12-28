@@ -19,7 +19,7 @@ export const sportsCentre: BuildingDef = {
   date: '1992',
   summary:
     'Washing had long been done at home, and people came to the water again for pleasure. By the 1990s most towns had a covered hall for basketball and handball and an open pool for the long summer. ' +
-    'Much of the money for such buildings came from the profits of the national lottery (Mifal HaPayis, founded in 1951), handed out to town councils. ' +
+    'Part of the money for many such buildings came from the profits of the national lottery (Mifal HaPayis, founded in 1951), handed out to town councils. ' +
     'The hall is a steel frame wrapped in coloured metal sheet, quick to put up and the same in any country. Only the sails that shade the lawns, and the empty months from November to April, belong to this one.',
   materials: ['steel frame', 'coated metal sheet', 'concrete', 'ceramic tile', 'shade cloth'],
   modelledOn: 'No single building. Halls and pools of this kind stand in most Israeli towns.',

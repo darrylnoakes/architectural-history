@@ -56,8 +56,8 @@ export const vaultedSuq: BuildingDef = {
   modelledOn: 'The Cotton Merchants’ Market (Suq al-Qattanin), Jerusalem, 1336 to 1337, for the form only; the size and setting are generic',
   revisions: [
     { year: 1880, note: 'About 1880 iron door leaves replace the wooden boards, and kerosene lamps hang in the street. The town had lived since 1867 to 1869 beside a road fit for carriages, and goods came up from the steamers at Jaffa.' },
-    { year: 1927, note: 'The earthquake of 11 July 1927, which killed some thirty people in Lydda, brought down two bays of the vault. They were rebuilt with iron beams and a flat roof. In the 1920s the animal market was moved out of the town, and stalls took its ground.' },
-    { year: 1958, note: 'In July 1948 Israeli forces took the town, and on the army’s order most of its Arab inhabitants, the shopkeepers among them, were expelled eastwards. Immigrants, many from Bulgaria and North Africa, and some of the Arab families who had stayed, kept shop here afterwards. In the 1950s much of the old town was pulled down as unsafe, and the three bays at the back went with it (the year stands for the decade). Stalls under tin awnings fill the space.' },
+    { year: 1927, note: 'The earthquake of 11 July 1927 killed people in Lydda; counts run from seventeen to about thirty. The model supposes that it brought down two bays of the vault, rebuilt with iron beams and a flat roof. In these years Lydda’s animal market was held on the northern side of the town; here stalls have taken its old ground.' },
+    { year: 1958, note: 'In July 1948 Israeli forces took the town, and on the army’s order most of its Arab inhabitants, the shopkeepers among them, were expelled eastwards. The model supposes that immigrants, many of whom came to the town from Bulgaria and North Africa, and some of the Arab families who had stayed kept shop here afterwards. In the 1950s the authorities declared much of the old town unsafe and pulled it down, and the three bays at the back went with it (the year stands for the decade). Stalls under tin awnings fill the space.' },
   ],
   build(b) {
     b.noCollide();

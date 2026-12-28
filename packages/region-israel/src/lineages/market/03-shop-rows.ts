@@ -15,13 +15,13 @@ export const shopRows: BuildingDef = {
   style: 'Umayyad and Abbasid',
   date: 'about 740',
   summary:
-    'About 715 the caliph Sulayman, while governor, founded Ramla near Lydda, and a planned town needed planned markets. Two rows of eight equal shops face each other across a paved street, each under its own barrel vault, with a flat terrace above. Building them all at once and renting them out was a business for rulers. ' +
-    'The geographer al-Muqaddasi, a native of Jerusalem writing about 985, praises the markets of Ramla and its white bread, and names dried figs, soap and stuffs of silk and cotton among the goods of the country. ' +
+    'By about 715 Sulayman, while governor and not yet caliph, had founded Ramla near Lydda, and a planned town needed planned markets. Two rows of eight equal shops face each other across a paved street, each under its own barrel vault, with a flat terrace above. Building them all at once and renting them out was a business for rulers. ' +
+    'The geographer al-Muqaddasi, a native of Jerusalem writing about 985, praises the markets of Ramla and its white bread, and names dried figs, soap and stuffs of mixed silk and cotton among the goods of the country. ' +
     'The nearest street of this kind to have been excavated is at Beth Shean. The plan here follows it; the gate and the weigh-house are inferred.',
   materials: ['limestone rubble and squared stone', 'lime plaster', 'stone slabs', 'timber', 'cotton and linen awnings'],
   lookFor: [
     { label: 'Pointed arch', note: 'The gate at the end of the street is slightly pointed. Such arches appear in this country in the 700s, long before they are used in the north of Europe.', at: [0, 5.2, 17.6] },
-    { label: 'Mosaic panel', note: 'On the gate of the market at Beth Shean two panels in gold letters on blue named the caliph Hisham, who had it built in 738. Here a panel is shown as plain strokes.', at: [2.5, 3.9, 17.6] },
+    { label: 'Mosaic panel', note: 'On the gate of the market at Beth Shean there were two panels in gold letters on blue: one a prayer, the other naming the caliph Hisham, on whose order it was built in 738. Here a panel is shown as plain strokes.', at: [2.5, 3.9, 17.6] },
     { label: 'Barrel vaults', note: 'Each shop is a stone tunnel, so the wall between two shops carries both. Above them rubble and plaster make a level terrace.', at: [-5.0, 4.0, 9.4] },
     { label: 'Stone counter', note: 'It fills part of the arch. The seller sits behind it, and boards close the rest at night.', at: [-2.3, 0.95, 2.8] },
     { label: 'Weigh-house', note: 'A large balance hangs in the arch at the end. An inspector of markets checked weights and measures; stamped glass weights of these centuries are common finds.', at: [0, 3.0, -13.4] },

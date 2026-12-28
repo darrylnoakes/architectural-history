@@ -16,7 +16,7 @@ export const coachHotel: BuildingDef = {
     'The walls are the stone of the country. The sawn timber, window glass, iron and red tiles came by ship.',
   materials: ['squared limestone', 'imported roof tiles', 'sawn pine', 'window glass', 'painted shutters'],
   modelledOn:
-    'Generic. German settlers of the Temple Society kept a hotel at Jaffa from 1869 and ran carriages to Jerusalem; whether they also had one at Ramla could not be confirmed. A government inn for the same traffic, built in 1869 or the early 1870s, still stands at Bab al-Wad, where the road enters the hills.',
+    'Generic. German settlers of the Temple Society kept a hotel at Jaffa from about 1870 and ran an omnibus to Jerusalem. Baedeker’s guide of 1876 names an inn at Ramla, Bohnenberger’s, kept by one of them, with room for ten to fifteen guests; the guide of 1894 names Reinhardt’s Hotel. This house is not drawn from either. A government inn for the same traffic, built in 1869 or the early 1870s, still stands at Bab al-Wad, where the road enters the hills.',
   influences: ['templers', 'marseilles-tiles'],
   revisions: [
     { year: 1892, note: 'The railway from Jaffa to Jerusalem opened in this year and few travellers now came by road. One carriage is left, half the yard has become a garden, and eucalyptus trees, new to the country, stand behind the house.' },

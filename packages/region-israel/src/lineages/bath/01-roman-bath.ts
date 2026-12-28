@@ -23,13 +23,13 @@ export const romanBath: BuildingDef = {
   summary:
     'When a town in Syria Palaestina, as the province was called, became a Roman city, it wanted a bath. This one is a single row of rooms, each hotter than the last, so that one fire at the end of the row could heat them all. ' +
     'Steam rots timber, so the roofs are vaults of stone and mortar with a small round light in the crown. The heated floors stand on little pillars, and the hot smoke passes under them and up hollow tiles in the walls. ' +
-    'People came in the afternoon to exercise, wash and talk. Jews used such baths too: the Mishnah, put together about 200, has rules about it. Before Rome, people here washed at home or at the spring.',
+    'People came in the afternoon to exercise, wash and talk. Jews used such baths too: the Mishnah, put together about 200, has rules about it. Before Rome, most people here washed at home or at the spring.',
   materials: ['limestone blocks', 'mortared rubble (vaults)', 'fired brick and hollow tile', 'waterproof plaster', 'roof tiles (porticoes)'],
   influences: ['roman-city'],
   modelledOn:
     'The bath at Emmaus-Nicopolis, on the Jerusalem road, built in the third century and dug by Mordechai Gichon from 1977. Four rooms in a row still stand there to their vaults, half buried. The building was later honoured as the tomb of a Muslim holy man, Sheikh Ubayd, which may be why it was spared. The row, the stone and the round lights follow it. The measurements, the yard and the stokers’ yard are supplied from other baths of the province.',
   revisions: [
-    { year: 500, note: 'An earthquake, usually dated to 498, has damaged the bath, and it is mended at a smaller size. The entrance hall has lost its vault and is walled off. Bathers now go straight from the yard into the cold room.' },
+    { year: 500, note: 'An earthquake, usually dated to 498, damaged the bath at Emmaus, and it was mended. The model supposes that it was made smaller: the entrance hall has lost its vault and is walled off. Bathers now go straight from the yard into the cold room.' },
   ],
   lookFor: [
     { label: 'Raised floor (hypocaust)', note: 'The floor of the hot room lies on rows of brick pillars, and hot smoke is drawn between them. Part of it is lifted here to show them.', at: [5.4, 1.1, -5.2] },
