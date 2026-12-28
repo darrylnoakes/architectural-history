@@ -179,8 +179,8 @@ const pylon = (b: Builder, x: number, z: number, y: number, h: number, alongX: b
   const c = P.steel;
   b.group({ at: [x, y, z], rotY: alongX ? 0 : Math.PI / 2 }, () => {
     for (const s of [-1, 1]) for (const t of [-1, 1]) b.beam([s * 1.7, 0, t * 1.7], [s * 0.35, h, t * 0.35], 0.16, 0.16, c, flat);
-    for (let i = 0; i < 5; i++) {
-      const [a, d] = [(h * i) / 5, (h * (i + 1)) / 5];
+    for (let i = 0; i < 4; i++) {
+      const [a, d] = [(h * i) / 4, (h * (i + 1)) / 4];
       const r = (y1: number) => 1.7 - (1.35 * y1) / h;
       for (const t of [-1, 1]) {
         b.beam([-r(a), a, t * r(a)], [r(d), d, t * r(d)], 0.09, 0.09, c, flat);
@@ -191,7 +191,7 @@ const pylon = (b: Builder, x: number, z: number, y: number, h: number, alongX: b
   });
 };
 const span = (b: Builder, a: [number, number, number], c: [number, number, number], h: number, alongX: boolean) => {
-  const N = 4;
+  const N = 3;
   for (const [yy, w] of [[h * 0.72, 4.4], [h * 0.86, 3.5], [h * 0.99, 2.6]])
     for (const s of [-1, 1]) {
       const p = (t: number): [number, number, number] => [a[0] + (c[0] - a[0]) * t + (alongX ? 0 : s * w), a[1] + (c[1] - a[1]) * t + yy - 0.8 - 5 * 4 * t * (1 - t) * 0.7, a[2] + (c[2] - a[2]) * t + (alongX ? s * w : 0)];
@@ -216,7 +216,7 @@ const streetPoles: SiteProp = {
   since: 1935,
   build(b) {
     for (const [x0, x1, z, side] of [[-150, 460, Z.railStreet, 6.2], [-250, 460, Z.corniche, -6.3], [216, 460, Z.new, 5.2]] as const)
-      for (let x = x0; x < x1; x += 48) {
+      for (let x = x0; x < x1; x += 57) {
         if ([X.main, X.avenue, X.second, X.west, X.foot, X.barrage].some((c) => Math.abs(x - c) < 8) || (z === Z.corniche && Math.abs(x + 110) < 8)) continue;
         utilityPole(b, 'concrete', [x, ground(x, z + side), z + side], Math.PI / 2, { h: 8.5, wires: 0, lamp: true });
       }

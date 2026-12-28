@@ -1,8 +1,11 @@
 import { P, buffalo, camel, car, donkey, mix, nileBoat, saqiya, shaduf, sphinx, sycamoreFig, tint, tukTuk, waterJars, type Builder, type NileBoatKind, type SiteProp } from '@ah/kit';
 import { Bag } from '../lineages/gate/shared';
-import { MOUND, QIBLA, RIVER_HALF, SPUR, TOP, WATER, X, Z, cliffFoot, ground, mound, riverZ } from './plan';
+import { MOUND, QIBLA, RIVER_HALF, SPUR, TOP, WATER, X, Z, ground, mound, riverZ } from './plan';
 import { free, freeIn, near, reserve, rng, soft } from './taken';
-import { Layers, awning, bricks, cart, dungCakes, frame, goat, jars, kiosk, lorry, microbus, oven, pen, reedPen, rubbish, straw, threshing } from './small';
+import { Layers, awning, bricks, cart, dungCakes, frame, goat, jars, kiosk, lorry, microbus, oven, pen, rubbish, straw, threshing } from './small';
+import { hamletYards } from './hamlet';
+import { terraceProps } from './terrace';
+import { cliffTombs, hermitages, robbers, uncut } from './tombs';
 
 /*
  * What stands about in each age: trees along the bank, the canal and the roads; the open ground between the
@@ -42,7 +45,7 @@ const GROVES: [number, number, number, number, number, Tree][] = [
   // under the mound, north and east
   [-20, -146, 6, 16, 6, 'palm'], [-130, -132, 6, 18, 9, 'palm'], [230, -130, 6, 14, 22, 'palm'], [-188, -120, 5, 10, 24, 'palm'], [-186, 60, 5, 6, 26, 'palm'], [222, 30, 5, 8, 40, 'palm'], [20, 112, 7, 60, 7, 'palm'], [150, 112, 6, 40, 7, 'palm'], [-90, 112, 6, 40, 7, 'palm'],
 ];
-const TREE_AGES: [number, number, number][] = [[-3500, -1550, 0.6], [-1550, 100, 0.75], [100, 1100, 0.8], [1100, 1700, 0.8], [1700, 1890, 1], [1890, 1964, 1], [1964, 1990, 0.9], [1990, END, 0.9]];
+const TREE_AGES: [number, number, number][] = [[-3500, -1550, 0.6], [-1550, 100, 0.75], [100, 1100, 0.8], [1100, 1700, 0.8], [1700, 1890, 1], [1890, 1964, 1], [1964, 1990, 0.9], [1990, END, 0.62]];
 const groves = TREE_AGES.map(([a, c, share], n) => {
   const r = rng(300);
   const open = freeIn(a, c);
@@ -84,9 +87,9 @@ const streetTrees = (a: number, c: number): SiteProp =>
     };
     line(X.avenue, -248, X.avenue, 92, 21, 7.2);
     if (a >= 1890) {
-      line(-90, Z.corniche, 450, Z.corniche, 24, 7.2);
-      line(X.second, -160, X.second, 92, 24, 7.2);
-      line(80, Z.railStreet, 450, Z.railStreet, 26, 7.4);
+      line(-90, Z.corniche, 450, Z.corniche, 28, 7.2);
+      line(X.second, -160, X.second, 92, 28, 7.2);
+      line(80, Z.railStreet, 450, Z.railStreet, 30, 7.4);
     }
   });
 
@@ -144,8 +147,7 @@ const yards = (g: Age): SiteProp =>
         else if (k < 0.4) place(x, z, 1.4) && jars(L, f, 4 + Math.floor(r() * 5));
         else if (k < 0.5) {
           if (!place(x, z, 3.4)) continue;
-          if (g.since < -2900) reedPen(L, f, 5, 4);
-          else pen(L, f, 5, 4);
+          pen(L, f, 5, 4);
           for (let i = 0; i < 2; i++) goat(L, frame(x + (r() - 0.5) * 2, MOUND, z + (r() - 0.5) * 2, r() * 6), HIDE[Math.floor(r() * 3)]);
         } else if (k < 0.56) place(x, z, 1.8) && awning(L, f, 3, 2.4, P.reedMat);
         else if (k < 0.62) place(x, z, 1.7) && bricks(L, f, P.mudBrickPale);
@@ -164,15 +166,15 @@ const yards = (g: Age): SiteProp =>
         else if (k < 0.2) place(x, z, 2.2) && rubbish(L, f, 0.75, mix(P.desertSand, P.concreteRaw, 0.4));
         else if (k < 0.3) {
           // (few had a car before the 1950s)
-          if ((g.since < 1955 && k > 0.215) || !place(x, z, 2.4)) continue;
+          if (k > (g.since < 1955 ? 0.215 : g.since < 1975 ? 0.3 : 0.24) || !place(x, z, 2.4)) continue;
           car(b, g.since < 1955 ? 'thirties' : g.since < 1975 ? 'sixties' : 'modern', b.pick([P.white, 0xb7bbb8, 0x3c4a5c, 0x8c2f2a, P.white]), [x, MOUND, z], rot);
-        } else if (k < 0.38 && g.since >= 2000) place(x, z, 1.7) && tukTuk(b, [x, MOUND, z], rot);
-        else if (k < 0.45) place(x, z, 1.4) && jars(L, f, 5);
+        } else if (k < 0.34 && g.since >= 2000) place(x, z, 1.7) && tukTuk(b, [x, MOUND, z], rot);
+        else if (k < 0.45) k > 0.38 && place(x, z, 1.4) && jars(L, f, 5);
         else if (k < 0.52) place(x, z, 1.8) && awning(L, f, 3.2, 2.4, b.pick([P.linenSail, P.hajjBlue, P.reedMat]));
         else if (k < 0.62) place(x, z, 3) && plant(b, r() < 0.7 ? 'palm' : 'round', x, z, 7 + r() * 3);
         else if (k < 0.7) place(x, z, 1.9) && straw(L, f, 0.8);
         else if (k < 0.76) {
-          if (!place(x, z, 1.4) || beasts++ > 8) continue;
+          if (!place(x, z, 1.4) || beasts++ > (g.since < 2000 ? 8 : 4)) continue;
           donkey(b, [x, MOUND, z], rot, { panniers: true });
         } else if (k < 0.82) for (let i = 0; i < 3; i++) goat(L, frame(x + (r() - 0.5) * 3, MOUND, z + (r() - 0.5) * 3, r() * 6), HIDE[Math.floor(r() * 3)]);
         else if (k < 0.86) place(x, z, 3.4) && pen(L, f, 5, 4, red, 1.3);
@@ -182,7 +184,7 @@ const yards = (g: Age): SiteProp =>
   });
 
 /** Threshing floors on the plain at the foot of the mound, with an ox and a sledge's worth of straw; kept out of the way of what is built. */
-const FLOORS: P2[] = [[-196, -78], [-198, -100], [-60, 106], [60, 110], [104, 112], [-120, 108], [214, 66], [212, 84], [-84, -478], [-140, -536], [226, -84]];
+const FLOORS: P2[] = [[-212, -78], [-214, -100], [-60, 106], [60, 110], [104, 112], [-120, 108], [214, 66], [212, 84], [-84, -478], [-140, -536], [226, -84]];
 const floors = ([[-3500, -1500], [-1500, 100], [100, 900], [900, 1690], [1690, 1826], [1826, 1890], [1890, 1964]] as P2[]).map(([a, c]) => {
   for (const [x, z] of FLOORS) if (free(x, z, 7, a, c)) soft(x, z, 7.4, a, c);
   return prop(`field-floors-${a}`, a, c, (b) => {
@@ -317,21 +319,6 @@ const graves = (id: string, a: number, c: number, area: [number, number, number,
     }
     L.add(b);
   });
-/** Tombs of lesser men in the cliff either side of the great one: a dark door in a dressed face, a heap of chips below. */
-const cliffTombs = (a: number, l: P2[]): SiteProp =>
-  prop(`tomb-doors-${Math.abs(a)}`, a, END, (b) => {
-    const L = new Layers();
-    for (const [x, w] of l) {
-      const z = cliffFoot(x) + 0.9;
-      const f = frame(x, ground(x, z - 3), z, Math.PI);
-      const c = tint(P.cliffLimestone, 0.03);
-      L.box(c, f, -w, w, -0.5, 3.3, -7, 0);
-      L.box(tint(c, -0.42), f, -0.65, 0.65, 0.1, 2.2, 0, 0.05);
-      if (w > 3) for (const s of [-2.2, 2.2]) L.box(tint(c, -0.4), f, s - 0.45, s + 0.4, 0.7, 2, 0, 0.05);
-      L.heap(P.desertGravel, f, 0.6, 4.4, [[4.2, -0.4], [2.4, 0.3], [0, 0.55]], 8, 0.6);
-    }
-    L.add(b);
-  });
 /** The caravans of the desert road. */
 const caravan = (id: string, a: number, c: number, beast: 'donkey' | 'camel'): SiteProp =>
   prop(`carts-caravan-${id}`, a, c, (b) => {
@@ -405,7 +392,7 @@ const roads: SiteProp[] = [
   traffic('thirties', 1930, 1955, 60, 9, (r) => (r() < 0.35 ? 'car' : r() < 0.6 ? 'cart' : 'camel')),
   traffic('sixties', 1955, 1985, 54, 10, (r) => { const k = r(); return k < 0.4 ? 'car' : k < 0.55 ? 'bus' : k < 0.7 ? 'lorry' : 'cart'; }),
   traffic('nineties', 1985, 2002, 42, 10, (r) => { const k = r(); return k < 0.48 ? 'car' : k < 0.72 ? 'bus' : k < 0.84 ? 'lorry' : 'cart'; }),
-  traffic('today', 2002, END, 34, 10, (r) => { const k = r(); return k < 0.44 ? 'car' : k < 0.66 ? 'bus' : k < 0.76 ? 'lorry' : k < 0.93 ? 'tuk' : 'cart'; }),
+  traffic('today', 2002, END, 58, 10, (r) => { const k = r(); return k < 0.44 ? 'car' : k < 0.66 ? 'bus' : k < 0.76 ? 'lorry' : k < 0.93 ? 'tuk' : 'cart'; }),
 ];
 
 /** By the roads of today: kiosks, hoardings without a word on them, and the masts of the telephone companies. */
@@ -465,7 +452,7 @@ export const sceneryProps: SiteProp[] = [
   streetTrees(1900, END),
   way('temple-way-sphinxes', -1400, 640, true),
   way('temple-way-paving', 640, 1100, false),
-  ...AGES.map((g) => yards(g)),
+  ...AGES.map((g) => (g.since === -3500 ? hamletYards : yards(g))),
   ...floors,
   ...tips,
   ...boats,
@@ -474,8 +461,8 @@ export const sceneryProps: SiteProp[] = [
   graves('graves-east', -2300, 1880, [-160, -4, 216, 238], 70, Math.PI / 2, false),
   graves('graves-christian', 420, 1700, [-40, 6, 218, 250], 40, 0, true),
   graves('graves-muslim', 800, END, [160, 226, 184, 250], 110, QIBLA, true),
-  cliffTombs(-2150, [[-112, 2.2], [-130, 3.6], [-20, 2.4]]),
-  cliffTombs(-1900, [[-94, 3.6], [-30, 3.8], [4, 2.2], [22, 3.6], [-150, 2.2]]),
+  cliffTombs(-2150),
+  cliffTombs(-1900),
   caravan('donkeys', -1950, 90, 'donkey'),
   caravan('camels', 90, 1880, 'camel'),
   sheikh,
@@ -485,4 +472,10 @@ export const sceneryProps: SiteProp[] = [
   hoardings,
   masts,
   goods,
+  ...uncut,
+  robbers,
+  ...hermitages,
+  graves('graves-early-east', -3400, -2600, [92, 156, 188, 250], 38, 0.4, false),
+  graves('graves-muslim-south', 1100, END, [164, 226, 250, 290], 46, QIBLA, true),
+  ...terraceProps,
 ];

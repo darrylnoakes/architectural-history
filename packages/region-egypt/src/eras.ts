@@ -8,6 +8,12 @@ import { P, mix, type Era } from '@ah/kit';
  */
 /** Wet black mud, not yet green: a little lighter than the silt itself, so that no field is a hole in the ground. */
 const SILT = mix(P.floodSilt, P.wheatStubble, 0.32);
+/** The sand of the rise where it is walked on: a little darker, with ash and dung in it. */
+const TRODDEN = mix(P.desertSand, P.nileMud, 0.42);
+/** The trodden ground of the first hamlet: about its clusters of huts, along the path between them, by the vats. */
+const HAMLET: [number, number, number][] = [
+  [12, -72, 27], [16, -46, 28], [-14, -50, 26], [-36, 16, 27], [-8, 8, 26], [18, 20, 28], [74, -38, 27], [75, 6, 28], [76, 28, 26], [126, 2, 28], [166, 14, 27],
+];
 const EMMER = [P.wheatStubble, P.papyrusGreen, SILT, P.wheatRipe, P.wheatGreen];
 const BASIN = [P.berseemGreen, P.wheatGreen, P.wheatRipe, SILT, P.wheatStubble];
 const COTTON = [P.berseemGreen, P.wheatGreen, P.cottonField, P.caneGreen, P.wheatRipe];
@@ -27,7 +33,7 @@ export const eras: Era[] = [
     traits: ['Sunken huts of posts and daub', 'Shrines of poles and matting', 'Pillared timber halls', 'Pit graves in the gravel', 'Vats and kilns set in mud'],
     materials: ['Reeds and matting', 'Nile mud', 'Acacia and tamarisk posts', 'The first sun-dried bricks'],
     color: 0x8f7a4e,
-    env: { streets: 'track', treeCover: 0.16, ground: P.nileMud, fields: P.wheatStubble, fieldTones: EMMER, extent: 80, built: [[5, -24, 100], [166, 14, 26]], fieldSize: [24, 30], farmed: 0.45 },
+    env: { streets: 'track', treeCover: 0.16, ground: TRODDEN, fields: P.wheatStubble, fieldTones: EMMER, extent: 80, built: HAMLET, fieldSize: [24, 30], farmed: 0.45 },
   },
   {
     id: 'early-dynastic',

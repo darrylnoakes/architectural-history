@@ -1,5 +1,6 @@
 import type { Plot } from '@ah/kit';
 import { aydhab1370, french1799, hammam1769, plague1348 } from './ends';
+import { LAID_OUT } from './town/roads';
 import { E, N, QIBLA, S, W, X, Z } from './town/plan';
 
 /*
@@ -23,6 +24,8 @@ const roll = (id: string, what: string) => HASH(`${what}:${id}`) / 9973;
 /** A plot. Its seed comes from its id, so a plot added anywhere in the list changes no other. */
 const plot = (lineage: string, id: string, x: number, z: number, rotY: number, o: Partial<Plot> = {}): Plot => ({ id, lineage, x, z, rotY, seed: HASH(id), ...o });
 const by = (e: { year: number; note?: string }) => ({ year: e.year, note: e.note! });
+/** A year between two, by the plot's own roll. */
+const between = (id: string, what: string, a: number, c: number) => a + Math.floor(roll(id, what) * (c - a + 1));
 
 /** Every stage of a lineage that has set pieces of its own. */
 const STAGES: Record<string, string[]> = {
@@ -56,6 +59,8 @@ const FOOT = 1.7;
 
 // ================================================================== set pieces
 
+// (`ruinFor`: in the town a ruin of mud brick is dug away after some centuries and the plot lies open;
+//  the ruins on the desert edge, which nobody needs the ground of, are left to stand)
 const pieces: Plot[] = [
   // ---- the temple, one plot for all time, its gate to the river
   plot('temple', 'temple', X.temple, 18, N, { hero: true }),
@@ -64,12 +69,12 @@ const pieces: Plot[] = [
   only('harbour', 'railway-bridge', X.bridge, -350, N, ['railway-bridge'], { since: 1897 }),
   only('harbour', 'barrage', 468, -350, N, ['barrage'], { since: 1930 }),
   // ---- the gate over the street to the river
-  only('gate', 'river-gate', X.main, Z.gate, N, ['palisade-gate', 'bastion-gate', 'roman-gate', 'bab'], { until: 1650, hero: true }),
+  only('gate', 'river-gate', X.main, Z.gate, N, ['palisade-gate', 'bastion-gate', 'roman-gate', 'bab'], { until: 1650, hero: true, ruinFor: 500 }),
   only('gate', 'coptic-gate', X.copt, 52.95, N, ['lane-gate'], { since: 1650, keep: 'lane-gate' }),
   only('gate', 'east-gate', X.alley, 52.95, N, ['lane-gate'], { since: 1652, lag: 0.25, keep: 'lane-gate' }),
   only('gate', 'police-post', 343, Z.railStreet - MAIN - 14, S, ['police-post'], { since: 1896, keep: 'police-post' }),
   // ---- the seat of the governor
-  only('hall', 'hall', -42, -39.2, N, ['post-hall', 'governors-palace', 'mayors-hall', 'council-house', 'diwan'], { until: 1835, hero: true }),
+  only('hall', 'hall', -42, -39.2, N, ['post-hall', 'governors-palace', 'mayors-hall', 'council-house', 'diwan'], { until: 1835, hero: true, ruinFor: 300 }),
   only('hall', 'step-pyramid', -55, 197.5, N, ['step-pyramid'], { since: -2600, keep: 'step-pyramid' }),
   only('hall', 'mudiriya', X.avenue + MAIN + 17, -85, W, ['mudiriya'], { since: 1835, keep: 'mudiriya' }),
   only('hall', 'governorate', X.second + MAIN + 28.5, Z.railStreet - MAIN - 22, S, ['governorate'], { since: 1966, keep: 'governorate' }),
@@ -85,20 +90,20 @@ const pieces: Plot[] = [
   only('works', 'sugar-factory', -335, -265, S, ['sugar-factory'], { since: 1896, keep: 'sugar-factory' }),
   only('works', 'smelter', 440, 250, N, ['smelter'], { since: 1975, keep: 'smelter' }),
   // ---- bath, schools, museum
-  only('school', 'bath', 129, 19.45, S, ['public-bath', 'hammam'], { until: 1925, hero: true }),
+  only('school', 'bath', 129, 19.45, S, ['public-bath', 'hammam'], { until: 1925, hero: true, ruinFor: 350 }),
   only('school', 'sabil', 119.6, Z.gov + STREET + 8, N, ['sabil-kuttab'], { since: 1690, keep: 'sabil-kuttab' }),
   only('school', 'mission-school', 232.5, Z.bazaar - MAIN - 17, S, ['mission-school'], { since: 1890, keep: 'mission-school' }),
   only('school', 'state-school', X.second - MAIN - 20, -85, E, ['state-school'], { since: 1927, keep: 'state-school' }),
   only('school', 'museum', 17, Z.corniche + MAIN + 18, N, ['museum'], { since: 1975, keep: 'museum' }),
   // ---- inns
   only('inn', 'well-shrine', 575, 330, N, ['well-shrine'], { keep: 'well-shrine' }),
-  only('inn', 'funduq', 84, -122.3, QIBLA, ['funduq'], { since: 1270, until: 1690, hero: true }),
+  only('inn', 'funduq', 84, -122.3, QIBLA, ['funduq'], { since: 1270, until: 1460, hero: true }),
   only('inn', 'consul-house', 130, -289, N, ['consul-house'], { since: 1840, until: 1905 }),
   only('inn', 'grand-hotel', 226, Z.corniche + MAIN + 24, N, ['grand-hotel'], { since: 1898, keep: 'grand-hotel' }),
   only('inn', 'slab-hotel', 80, Z.corniche + MAIN + 20, N, ['slab-hotel'], { since: 1974, keep: 'slab-hotel' }),
   only('inn', 'dome-hotel', 345, -285.4, N, ['dome-hotel'], { since: 2006, keep: 'dome-hotel' }),
   // ---- caravan yard, railway station, taxis
-  only('station', 'caravan-yard', 250, 195.5, N, ['donkey-yard', 'camel-yard', 'pilgrim-yard'], { hero: true, until: 1400 }),
+  only('station', 'caravan-yard', 250, 195.5, N, ['donkey-yard', 'camel-yard', 'pilgrim-yard'], { hero: true, until: 1650, ruinFor: 300 }),
   only('station', 'railway-station', 225, 120.3, N, ['railway-station'], { since: 1897, keep: 'railway-station' }),
   only('station', 'taxi-rank', 292, Z.railStreet - MAIN - 18, S, ['taxi-rank', 'microbus-yard'], { since: 1965 }),
   // ---- forts
@@ -131,8 +136,8 @@ const pieces: Plot[] = [
   only('villa', 'east-mansion-1', 128.5, -41.25, N, ['mansion', 'garden-villa'], { until: -1040 }),
   only('villa', 'east-mansion-2', 159, -41.25, N, ['mansion'], { until: -1340, lag: 0.12 }),
   only('villa', 'field-villa', -262, -8.2, N, ['garden-villa'], { since: -1340, until: -1040, hero: true }),
-  only('villa', 'painted-house', 159, -41.25, N, ['painted-house'], { since: 320, until: 1090 }),
-  only('villa', 'merchant-house', 79.5, -41.25, N, ['merchant-house'], { since: 1320, until: 1690 }),
+  only('villa', 'painted-house', 159, -41.25, N, ['painted-house'], { since: 320, until: 1090, ruinFor: 200 }),
+  only('villa', 'merchant-house', 79.5, -41.25, N, ['merchant-house'], { since: 1320, until: 1690, ruinFor: 150 }),
   only('villa', 'sheikh-house', 159, -41.25, N, ['sheikh-house'], { since: 1740, keep: 'sheikh-house' }),
   only('villa', 'palace', 144, Z.corniche + MAIN + 26.5, N, ['palace'], { since: 1908, keep: 'palace' }),
   // ---- workers' villages and housing
@@ -196,6 +201,12 @@ interface HomeOpts {
   /** Keep the old mud house for good on this plot, or never. */
   old?: boolean;
   lag?: number;
+  /**
+   * One of the houses the brick town begins with: built within a few generations of 2900 BC. (A plot takes up the
+   * brick house as late as its lag says, and the concrete house too, so such a plot is written as two: the first
+   * with next to no lag, the second from the very year in which the concrete house comes.)
+   */
+  founder?: boolean;
   /** The years before which a frame house cannot come here, for ground that was built over late. */
   extra?: Partial<Plot>;
 }
@@ -209,10 +220,31 @@ const lives = (since: number | undefined, until: number | undefined, lag: number
   }
   return false;
 };
+/**
+ * A house emptied by the plague: heirs or newcomers put it in order again within two generations, or its mud
+ * brick is dug away for the fields, or it stands as a ruin until the town grows again.
+ */
+const plague = (id: string): NonNullable<Plot['struck']> => {
+  const r = roll(id, 'after');
+  return { ...by(plague1348), ...(r < 0.4 ? { rebuilt: between(id, 'again', 1355, 1396) } : r < 0.75 ? { cleared: between(id, 'dug', 1400, 1480) } : {}) };
+};
 /** Those who left: most plots of the outer rows are given up in the 600s to 800s, some in the 1400s. */
 function home(id: string, x: number, z: number, rotY: number, o: HomeOpts = {}): Plot[] {
   const lag = o.lag ?? Math.round(roll(id, 'lag') * 96) / 100;
   const old = o.old ?? roll(id, 'old') < 0.15;
+  const [s0, u0] = o.spans?.[0] ?? [undefined, undefined];
+  if (o.founder && s0 === LAID_OUT) {
+    const early = Math.round(2 + roll(id, 'early') ** 2 * 58) / 1000;
+    const later = home(id, x, z, rotY, { ...o, founder: false, old, lag, spans: [[undefined, u0], ...o.spans!.slice(1)] });
+    const first = later[0];
+    delete first.since;
+    if (u0 !== undefined || old) return [{ ...first, since: LAID_OUT, lag: early }, ...later.slice(1)];
+    const turn = Math.round(1965 + lag * 60);
+    return [
+      { ...first, since: LAID_OUT, lag: early, until: turn, skip: ['frame-house'] },
+      { ...plot('home', `${id}-new`, x, z, rotY, { since: 1965, lag, skip: STAGES.home.filter((k) => k !== 'frame-house') }), seed: first.seed, ...o.extra },
+    ];
+  }
   return (o.spans ?? [[undefined, undefined] as Span]).filter(([a, c]) => lives(a, c, lag)).map(([since, until], i, all): Plot => {
     const p: Partial<Plot> = { lag };
     if (since !== undefined) p.since = since;
@@ -221,10 +253,10 @@ function home(id: string, x: number, z: number, rotY: number, o: HomeOpts = {}):
     if (last && old && (since === undefined || since < 1955)) p.keep = 'saidi-house';
     const covers = (y: number) => (since === undefined || since < y - 40) && (until === undefined || until > y + 5);
     // (a house stands on this plot in that year only if one has been begun; the tool plot-schedule shows it)
-    if (covers(1348) && lag < 0.55 && roll(id, 'plague') < 0.3) p.struck = by(plague1348);
-    else if (covers(1370) && roll(id, 'aydhab') < 0.17) p.struck = by(aydhab1370);
-    else if (since !== undefined && since >= 1450 && covers(1799) && lag < 0.3 && roll(id, 'french') < 0.16) p.struck = by(french1799);
-    else if (since !== undefined && since >= 1450 && covers(1769) && lag < 0.22 && roll(id, 'hammam') < 0.2) p.struck = by(hammam1769);
+    if (covers(1348) && lag < 0.55 && roll(id, 'plague') < 0.3) p.struck = plague(id);
+    else if (covers(1370) && roll(id, 'aydhab') < 0.17) p.struck = { ...by(aydhab1370), ...(roll(id, 'after') < 0.62 ? { cleared: between(id, 'dug', 1410, 1470) } : {}) };
+    else if (since !== undefined && since >= 1450 && covers(1799) && lag < 0.3 && roll(id, 'french') < 0.16) p.struck = { ...by(french1799), rebuilt: between(id, 'again', 1807, 1829) };
+    else if (since !== undefined && since >= 1450 && covers(1769) && lag < 0.22 && roll(id, 'hammam') < 0.2) p.struck = { ...by(hammam1769), rebuilt: between(id, 'again', 1777, 1798) };
     return plot('home', all.length > 1 ? `${id}-${'abcd'[i]}` : id, x, z, rotY, { ...p, seed: HASH(id) + i, ...o.extra });
   });
 }
@@ -241,9 +273,10 @@ const seq = (from: number, step: number, n: number) => Array.from({ length: n },
 
 /** When the houses of a row come and go, by how old the row is. */
 const pick = <T,>(id: string, what: string, list: T[]): T => list[Math.floor(roll(id, what) * list.length) % list.length];
-/** The heart of the town: lived in from the first huts to today, a few plots empty for a while. */
+/** The heart of the town: lived in from the first brick houses to today, a few plots empty for a while. */
 const core = (id: string): Span[] => {
-  const since = pick(id, 'since', [undefined, undefined, -2900, -2900, -2600]);
+  // (the hero's ground is lived on from the first)
+  const since = id === HERO ? undefined : pick(id, 'since', [LAID_OUT, LAID_OUT, LAID_OUT, LAID_OUT, -2600]);
   const r = roll(id, 'gap');
   if (r < 0.1) return [[since, pick(id, 'end', [820, 900, 980])], [1240, undefined]];
   if (r < 0.18) return [[since, pick(id, 'end', [1402, 1420, 1440])], [1690, undefined]];
@@ -273,30 +306,35 @@ const WEST = seq(28, -9, 10); // x 28 .. -53
 const EAST_ALL = [59.5, 68.5, 77.5, 86.5, 95.5, 104.5]; // the old town's east side, up to the alley
 const FAR = seq(117.5, 9, 8); // beyond the alley: x 117.5 .. 180.5
 
+/** Whether a plot of the heart is one of those the brick town begins with. */
+const founds = (id: string) => pick(id, 'since', [true, true, false, false, false]);
+/** The house shown first: one that has been every kind of house in turn. */
+const HERO = 'bazaar-w-7';
+
 const homes: Plot[] = [
   // ---- north row, backs to the wall
-  ...row('north-w', seq(28, -9, 6), ZS(Z.gov, STREET), S, (_i, id) => ({ spans: core(id) })),
+  ...row('north-w', seq(28, -9, 6), ZS(Z.gov, STREET), S, (_i, id) => ({ spans: core(id), founder: founds(id) })),
   ...row('north-e', [68.5, 77.5, 86.5, 104.5, 118, 127, 136, 145, 154, 163, 172], ZS(Z.gov, STREET), S, (i, id) => {
     const s = i < 3 ? core(id) : outer(id, [-1500, -1100, 0]);
-    return { spans: i >= 4 && i <= 9 ? without(s, 1285, 1690) : s };
+    return { spans: i >= 4 && i <= 9 ? without(s, 1285, 1690) : s, founder: i < 3 && founds(id) };
   }),
   // ---- the ground of the Friday mosque, until it was cleared about 680
-  ...row('mosque-a', seq(40, -9, 6), ZN(Z.gov, STREET), N, (_i, id) => ({ spans: [[core(id)[0][0], pick(id, 'end', [600, 640])]] })),
-  ...row('mosque-b', seq(40, -9, 6), ZN(Z.row, FOOT), N, (_i, id) => ({ spans: [[core(id)[0][0], pick(id, 'end', [600, 640])]] })),
-  ...row('mosque-c', seq(40, -9, 6), ZS(Z.mid, FOOT), S, (_i, id) => ({ spans: [[core(id)[0][0], pick(id, 'end', [600, 640])]] })),
+  ...row('mosque-a', seq(40, -9, 6), ZN(Z.gov, STREET), N, (_i, id) => ({ spans: [[core(id)[0][0], pick(id, 'end', [600, 640])]], founder: founds(id) })),
+  ...row('mosque-b', seq(40, -9, 6), ZN(Z.row, FOOT), N, (_i, id) => ({ spans: [[core(id)[0][0], pick(id, 'end', [600, 640])]], founder: founds(id) })),
+  ...row('mosque-c', seq(40, -9, 6), ZS(Z.mid, FOOT), S, (_i, id) => ({ spans: [[core(id)[0][0], pick(id, 'end', [600, 640])]], founder: founds(id) })),
   // ---- the two rows south of the mosque and the governor's hall
-  ...row('mid-w', WEST, ZN(Z.mid, FOOT), N, (_i, id) => ({ spans: core(id) })),
-  ...row('bazaar-w', WEST, ZS(Z.bazaar, STREET), S, (_i, id) => ({ spans: core(id) })),
+  ...row('mid-w', WEST, ZN(Z.mid, FOOT), N, (_i, id) => ({ spans: core(id), founder: founds(id) })),
+  ...row('bazaar-w', WEST, ZS(Z.bazaar, STREET), S, (_i, id) => ({ spans: core(id), founder: founds(id) })),
   // ---- east of the main street, north half
-  ...row('gov-e', [59.5, 68.5, 77.5, 86.5, 100], ZN(Z.gov, STREET), N, (i, id) => ({ spans: i === 0 ? core(id) : i < 4 ? without(core(id), 1315, 1690) : outer(id, [-1500, -1200]) })),
-  ...row('row-e', [59.5, 68.5, 77.5, 86.5, 100], ZN(Z.row, FOOT), N, (i, id) => ({ spans: i === 0 ? core(id) : i < 4 ? without(core(id), 1315, 1690) : outer(id, [-1500, -1200]) })),
-  ...row('mid-en', EAST_ALL, ZS(Z.mid, FOOT), S, (i, id) => ({ spans: i < 4 ? core(id) : outer(id, [-1500, -1200]) })),
+  ...row('gov-e', [59.5, 68.5, 77.5, 86.5, 100], ZN(Z.gov, STREET), N, (i, id) => ({ spans: i === 0 ? core(id) : i < 4 ? without(core(id), 1315, 1690) : outer(id, [-1500, -1200]), founder: i < 4 && founds(id) })),
+  ...row('row-e', [59.5, 68.5, 77.5, 86.5, 100], ZN(Z.row, FOOT), N, (i, id) => ({ spans: i === 0 ? core(id) : i < 4 ? without(core(id), 1315, 1690) : outer(id, [-1500, -1200]), founder: i < 4 && founds(id) })),
+  ...row('mid-en', EAST_ALL, ZS(Z.mid, FOOT), S, (i, id) => ({ spans: i < 4 ? core(id) : outer(id, [-1500, -1200]), founder: i < 4 && founds(id) })),
   ...row('gov-far', [131.2, 140.2], ZN(Z.gov, STREET), N, (_i, id) => ({ spans: without(outer(id, [-1000, -700]), -1000, -990) })),
   ...row('row-far', seq(117.5, 9, 3), ZN(Z.row, FOOT), N, (_i, id) => ({ spans: outer(id, [-1000, -700, 50]) })),
   ...row('mid-far', FAR, ZS(Z.mid, FOOT), S, (i, id) => ({ spans: outer(id, i < 4 ? [-1000, -700] : [50, 110]) })),
   // ---- east of the main street, south half: until the wikala takes it
-  ...row('mid-es', [77.5, 86.5, 95.5, 104.5], ZN(Z.mid, FOOT), N, (i, id) => ({ spans: without(i < 2 ? core(id) : outer(id, [-1500, -1200]), 1750, 2100) })),
-  ...row('bazaar-e', [77.5, 86.5, 95.5, 104.5], ZS(Z.bazaar, STREET), S, (i, id) => ({ spans: without(i < 2 ? core(id) : outer(id, [-1500, -1200]), 1750, 2100) })),
+  ...row('mid-es', [77.5, 86.5, 95.5, 104.5], ZN(Z.mid, FOOT), N, (i, id) => ({ spans: without(i < 2 ? core(id) : outer(id, [-1500, -1200]), 1750, 2100), founder: i < 2 && founds(id) })),
+  ...row('bazaar-e', [77.5, 86.5, 95.5, 104.5], ZS(Z.bazaar, STREET), S, (i, id) => ({ spans: without(i < 2 ? core(id) : outer(id, [-1500, -1200]), 1750, 2100), founder: i < 2 && founds(id) })),
   // ---- the ground of the governor's hall after 1835, and of the bath after 1925
   ...row('court-n', [-57.4, -48.4, -39.4, -30.4], ZN(Z.gov, STREET), N, (_i, id) => ({ spans: [[pick(id, 'since', [1840, 1840, 1880]), undefined]], lag: 0.56 + roll(id, 'l2') * 0.4 })),
   ...row('court-m', [-57.4, -48.4, -39.4, -30.4], ZN(Z.row, FOOT), N, (_i, id) => ({ spans: [[pick(id, 'since', [1840, 1880]), undefined]], lag: 0.56 + roll(id, 'l2') * 0.4 })),
@@ -354,6 +392,45 @@ function frame(id: string, first: number): HomeOpts {
   return { spans: [[y, undefined]], old: false, lag: Math.min(0.96, Math.max(0, (y - 1965) / 60 + 0.005)) };
 }
 
-/** The house shown first: one that has been every kind of house in turn. */
-const HERO = 'bazaar-w-7';
-export const plots: Plot[] = [...pieces, ...farms, ...homes.map((p) => (p.id === HERO ? { ...p, hero: true } : p))];
+/*
+ * The first hamlet: huts of reeds and mud, set down as each family pleased, in three loose clusters on the
+ * rise (north, south-west and east of the place where the paths meet) and a few more by the brewers' vats.
+ * [x, z, turn in degrees, the year it is first built (3500 BC if not given)]. A hut is gone by the time the brick
+ * house is built that takes its ground, and all of them within two generations of 2900 BC.
+ */
+const HAMLET: [number, number, number, number?][] = [
+  // north
+  [23, -77, 198], [5, -80, 170, -3380], [-13, -77, 142, -3240], [33, -54, -62], [14, -53, 21], [-6, -49, -14, -3410], [24, -33, 74], [2, -28, 118, -3300],
+  // south-west, about the hut that stays on its ground until today
+  [-41, 26, 12], [-11, 25, -24], [5, 28, 40, -3350], [-51, 7, 96, -3180], [-16, -9, 197], [22, 9, 128], [-36, -7, 158, -3420], [28, 30, -70, -3120],
+  // east
+  [66, -42, 80], [82, -51, 151, -3330], [84, -34, 8], [68, -11, 25], [112, -21, -38, -3450], [66, 8, 104], [81, 16, 62], [67, 29, 171, -3260], [84, 34, -96, -3060],
+  // by the vats
+  [122, 8, 65], [119, 26, 118, -3390], [135, 23, 15, -3200], [134, -21, 172, -3290],
+];
+/** When the first house is built on a plot of the rows. */
+const start = (p: Plot): number => {
+  if (p.since === undefined) return -3500;
+  for (const [a, c] of BUILT) if (a + (p.lag ?? 0) * (c - a) >= p.since) return a + (p.lag ?? 0) * (c - a);
+  return Infinity;
+};
+/** Whether the ground of two plots of a house's size overlaps. */
+const meet = (a: Plot, c: Plot): boolean => {
+  const half = [4.6, 8.1];
+  const axes = [a, c].flatMap((p): [number, number][] => [[Math.cos(p.rotY), -Math.sin(p.rotY)], [Math.sin(p.rotY), Math.cos(p.rotY)]]);
+  return axes.every(([ux, uz]) => {
+    const reach = [a, c].reduce((t, p) => t + half[0] * Math.abs(Math.cos(p.rotY) * ux - Math.sin(p.rotY) * uz) + half[1] * Math.abs(Math.sin(p.rotY) * ux + Math.cos(p.rotY) * uz), 0);
+    return Math.abs((a.x - c.x) * ux + (a.z - c.z) * uz) < reach;
+  });
+};
+const hamlet: Plot[] = HAMLET.map(([x, z, deg, since], i) => {
+  const id = `hut-${i + 1}`;
+  const hut = only('home', id, x, z, (deg * Math.PI) / 180, ['naqada-hut'], since === undefined ? {} : { since, lag: (since + 3500.4) / 600 });
+  const built = homes.filter((h) => meet(hut, h)).map(start);
+  // (nor does a hut stand in the way of a lane)
+  const deep = 4.6 * Math.abs(Math.sin(hut.rotY)) + 8.1 * Math.abs(Math.cos(hut.rotY));
+  if ([Z.gov, Z.row, Z.mid, 39.6].some((l) => Math.abs(z - l) < deep + 1.4)) built.push(LAID_OUT);
+  return { ...hut, until: Math.floor(Math.min(between(id, 'left', -2935, -2845), ...built)) };
+});
+
+export const plots: Plot[] = [...pieces, ...farms, ...hamlet, ...homes.map((p) => (p.id === HERO ? { ...p, hero: true } : p))];

@@ -97,7 +97,18 @@ export const naqadaHut: BuildingDef = {
     const mud = oneOf(b, 'mud', [tint(P.nileMud, 0.09), tint(P.nileMud, 0.04), P.mudBrickEgypt]);
     const p = oneOf(b, 'plan', [4.5, 2, 2.6, 6]); // oblong with round corners, or oval
     const k = 0.92 + (b.variant ? trait(b, 'size') * 0.2 : 0.08);
-    floors(b, [[-4.2, 4.2, -7.6, 7.4]], 0.015, tint(P.desertSand, -0.09));
+    // the trodden yard: an uneven oval, not a plot with corners
+    {
+      const yard = new Mesh();
+      const [w0, w1] = [trait(b, 'yard') * TAU, trait(b, 'yard2') * TAU];
+      const at = (i: number): [number, number, number] => {
+        const t = (-i / 16) * TAU;
+        const k = 0.88 + 0.1 * Math.sin(2 * t + w0) + 0.06 * Math.sin(3 * t + w1);
+        return [4.2 * k * Math.cos(t), 0.015, -0.1 + 7.4 * k * Math.sin(t)];
+      };
+      for (let i = 0; i < 16; i++) yard.tri([0, 0.015, -0.1], at(i), at(i + 1));
+      yard.add(b, tint(P.desertSand, -0.09));
+    }
     hut(b, s * 0.9, -0.3, 2.15 * k, 1.95 * k, 1.5 + (b.variant ? trait(b, 'high') * 0.3 : 0.05), p, mud, oneOf(b, 'daub', [0.68, 0.45, 0.85]), s * 0.62 + (s < 0 ? TAU : 0), 'hut');
 
     // a smaller round hut behind, for stores, on some plots

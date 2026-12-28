@@ -1,4 +1,5 @@
 import type { Site } from '@ah/kit';
+import { CLIFF_STEP } from './plan';
 
 /*
  * Where the ground is drawn fine, so that the canal, the harbour, the mound, the edge of the desert and
@@ -38,11 +39,11 @@ const near = (l: number[], v: number) => l.reduce((a, c) => (Math.abs(c - v) < M
 const patch = (x0: number, x1: number, z0: number, z1: number, step: number): NonNullable<Site['detailPatches']>[number] => ({ x0: near(xs, x0) + 0.06, x1: near(xs, x1) - 0.06, z0: near(zs, z0) + 0.06, z1: near(zs, z1) - 0.06, step });
 
 export const PATCHES = [
-  patch(-186, 212, -117, 112, 2.4), // the mound, with the temple's lake
+  patch(-206, 218, -117, 112, 2.6), // the mound, with the temple's lake
   patch(-30, 212, -172, -117, 2.6), // its northern spur
   patch(-560, 660, 135, 178, 3), // the edge of the desert
   patch(-400, 5, 178, 236, 1.7), // the cemeteries
-  patch(-540, 760, 290, 425, 4), // the cliff
+  patch(-540, 760, 290, 425, CLIFF_STEP), // the cliff, in one piece: a seam on a steep face shows as a crack
   patch(-700, 700, -590, -512, 4.5), // the far bank's desert edge
   patch(-194, -158, -208, -185, 1.5), // the wells of the two field plots by the canal
   patch(-540, -500, -208, -185, 1.5),

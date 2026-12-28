@@ -13,6 +13,8 @@ plot/no-street | railway-bridge | | - | a bridge has no street: the line itself 
 plot/no-street | smelter | | - | the plot size is the lineage's; the real plant is 72 m deep and its gate is at the smelter road
 plot/no-street | sugar-factory | | - | the plot size is the lineage's; the real mill is 66 m deep and its yard is at the corniche
 
+plot/no-street | hut-* | | - | the huts of the first hamlet stand as they please about a few trodden paths
+
 # ---- groves: trees that line no street
 furniture/no-street | trees-grove-* | | 130 | palm groves on the banks and under the mound, and trees along the canal
 
@@ -26,10 +28,12 @@ plot/slope | pump-house | | - | the engines stand on the bank, their pipes in th
 plot/slope | redoubt | | - | a fort of earth thrown up on the river bank for three years; its own ground is level
 plot/slope | citadel | | - | the real walls are 48 by 51 m and stand on the level top of the spur
 plot/slope | hidden-church | | - | the real church is 20 by 26 m and stands on the level edge of the mound
+plot/slope | corner-mosque-1 | | - | the real mosque is 13 by 17 m and stands on the plain beside the mound
 plot/slope | corner-mosque-3 | | - | the real mosque is 13 by 17 m and stands on the plain below the mound
 
 # ---- gates over their streets
 plot/street | river-gate | river-street* | 100 | the gate of the town stands over the street to the river
+plot/street | river-gate | first-river | 60 | and before that over the path to it
 plot/street | coptic-gate | alley-south | 25 | the gate of the quarter stands over its alley
 plot/street | east-gate | alley-east | 25 | the gate of the quarter stands over its alley
 
