@@ -8,7 +8,7 @@ export const ritualBathHouse: BuildingDef = {
   style: 'Hasmonean and Herodian',
   date: 'about 140 BC',
   summary:
-    'In 142 BC Simon the Hasmonean took Gezer and, says the First Book of Maccabees, settled there people who kept the law. Houses like this one, of rough limestone round a walled yard, spread through the hill villages after that. ' +
+    'About 142 BC, says the First Book of Maccabees, Simon the Hasmonean took Gezer, put its people out and settled there others who kept the law. Houses like this one, of rough limestone round a walled yard, spread through the hill villages after that. ' +
     'What sets them apart lies underground: a plastered pool with broad steps, filled with rain, in which people bathed to be ritually clean. ' +
     'Under the rooms the soft chalk was cut away for cisterns, stores and, in the end, hiding places.',
   materials: ['rough limestone', 'chalk bedrock', 'lime plaster', 'timber beams and rolled mud'],

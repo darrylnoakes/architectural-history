@@ -21,13 +21,13 @@ export const transitCamp: BuildingDef = {
     'A family had one tent or one hut, of canvas, tin or planks, whatever could be bought that month. Water came from a tap shared by many families, and the privies were at the end of the row. ' +
     'Those who lived in these tents had come from Iraq, Romania, Yemen and Morocco, many having left their homes and property behind. Some waited a year or two for a flat, others much longer. ' +
     'The camp stands on bare ground outside a town whose own Arab inhabitants had mostly been expelled in July 1948; the houses they left were already full of immigrants.',
-  materials: ['canvas', 'timber frames', 'corrugated sheet', 'boards from Scandinavia', 'later asbestos cement'],
+  materials: ['canvas', 'timber frames', 'corrugated sheet', 'boards from northern Europe', 'later asbestos cement'],
   lookFor: [
     { label: 'Ridge tents', note: 'Army canvas on two poles. In the wet winter of 1951 to 1952 many were flooded or blown down.', at: [-11.6, 2.4, 12.6] },
     { label: 'Canvas huts', note: 'Cloth stretched over a frame of laths on a concrete floor: drier than a tent, but as hot in August and as cold in January.', at: [-4.8, 2.9, 2.4] },
-    { label: 'Tin huts', note: 'Corrugated sheet on a light frame. One room, about 15 square metres, for a family of whatever size.', at: [-18.4, 3.0, -7.8] },
+    { label: 'Tin huts', note: 'Corrugated sheet on a light frame. One room, of 10 to 15 square metres, for a family of whatever size.', at: [-18.4, 3.0, -7.8] },
     { label: 'The tap', note: 'One tap on a post in a puddle, with tins and jerrycans in line. Fetching water took part of every day.', at: [15.2, 1.2, 7.3] },
-    { label: '“Swedish” huts', note: 'Wooden houses sent in sections from Scandinavia. They were called Swedish, though most came from Finland.', at: [23.4, 4.45, 3.6] },
+    { label: '“Swedish” huts', note: 'Wooden houses sent in sections from northern Europe. They were called Swedish, though most came from Finland.', at: [23.4, 4.45, 3.6] },
     { label: 'Privies', note: 'Rows of plank or tin closets over pits, shared and unlit.', at: [-12, 2.1, -18.6] },
   ],
   modelledOn: 'Generic, after photographs and government reports of the camps of the early 1950s. The numbers of huts are far smaller than in life: a camp held from a few hundred to several thousand families.',

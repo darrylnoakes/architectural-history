@@ -17,7 +17,7 @@ export const colonyStreet: BuildingDef = {
   summary:
     'Three equal houses at equal distances along one broad street, each with a long strip of yard behind it: a plan drawn at a table, for people who had not yet arrived. ' +
     'A colony of this kind (moshava) was a village of Jewish farmers from the Russian empire and Romania, each family on its own land, which had been bought from Arab and other landowners. ' +
-    'Rishon LeZion was founded on 31 July 1882 by a group usually counted as ten families, and Ekron, now Mazkeret Batya, in 1883. Within a year or two both depended on Baron Edmond de Rothschild of Paris, whose officials ran the building, the wells and the planting. ' +
+    'Rishon LeZion was founded on 31 July 1882 by a group usually counted as ten families, though some counts give seventeen or more, and within a year or so it depended on Baron Edmond de Rothschild of Paris. Ekron, now Mazkeret Batya, was founded with his money in 1883. In both his officials ran the building, the wells and the planting. ' +
     'The walls are local stone. The red tiles, the timber and the glass came by sea, and the houses look more like a village of central Europe than like the vaulted town next door.',
   materials: ['kurkar sandstone and limestone', 'Marseilles roof tiles', 'imported softwood', 'lime mortar'],
   lookFor: [
@@ -27,7 +27,7 @@ export const colonyStreet: BuildingDef = {
     { label: 'Eucalyptus', note: 'An Australian tree, planted along streets and on wet ground from the 1880s because it was believed to drive away malaria.', at: [11, 5.6, 11.2] },
     { label: 'Well shed', note: 'A wheel turned by an animal, and later an engine, lifted the water. Finding it was the first struggle of every colony on the plain.', at: [-19.2, 2.7, -7.2] },
   ],
-  modelledOn: 'The first streets of Rishon LeZion (1882) and Mazkeret Batya (1883), simplified. The three houses are generic.',
+  modelledOn: 'The first streets of Rishon LeZion (1882) and Mazkeret Batya (1883), simplified. The three houses are generic. The very first at Ekron, of 1884, were different: four long blocks of two storeys, with animals below and families above.',
   influences: ['marseilles-tiles', 'rothschild'],
   revisions: [
     { year: 1905, note: 'The colony has had some good years. The houses have gained wooden verandas to the street and blue louvred shutters.' },

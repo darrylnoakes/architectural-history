@@ -86,21 +86,21 @@ export const roadTower: BuildingDef = {
   date: '1859 to 1860',
   summary:
     'A stone block seven metres square for a few horsemen, set where it can see the road from Jaffa to Jerusalem and, in clear weather, the next tower. Pilgrims were many, robberies were common, and the foreign consuls complained. ' +
-    'Seventeen such posts were put up along the road under Surayya Pasha, the governor of Jerusalem, says the engineer Ermete Pierotti, who worked for him. The guards were irregular cavalry, some posted and some riding between. ' +
+    'Seventeen such posts were put up along the road under Surayya Pasha, the governor of Jerusalem, whose engineer, the Italian Ermete Pierotti, had charge of work on the road. The guards were irregular cavalry, some posted and some riding between. ' +
     'It is a peasant’s vaulted house made taller and harder to get into. The road itself was only a track; carriages came with the new road of 1867 to 1869.',
   materials: ['limestone rubble', 'squared corner stones', 'lime mortar and plaster', 'timber door', 'brushwood shelter'],
   lookFor: [
-    { label: 'Door on the upper floor', note: 'A stair against the wall climbs to it, and whoever comes up is seen from above. The room below is a closed vault reached from inside.', at: [-0.2, 5, 1.3] },
+    { label: 'Door on the upper floor', note: 'A stair against the wall climbs to it, and whoever comes up is seen from above. The room below is a closed vault reached from inside. This is an assumption: the tower that stands at Sha’ar HaGai has an arched door at the foot.', at: [-0.2, 5, 1.3] },
     { label: 'Loopholes', note: 'Slits narrow outside and wide within, for a man with a musket. They are the only windows.', at: [3.6, 5.1, -2.4] },
     { label: 'Dressed corners', note: 'Only the corners are of squared stone. The rest is rubble as it came from the hillside.', at: [3.3, 3, 1.2] },
     { label: 'Tethering rail', note: 'The horses mattered more than the walls: patrols covered the stretches of road that could not be seen from a tower.', at: [4.3, 1.1, 5] },
   ],
   modelledOn:
-    'Generic. Stumps of several of the towers remain beside the Jerusalem road. The date, the number and the governor are from Pierotti and later studies; the height, the outside stair and the parapet are worked out from other small Ottoman posts.',
+    'Generic. Four of the seventeen are reported to survive, among them one at Beit Dagan and one at Sha’ar HaGai, where the road enters the hills. That one is larger than this, about 10 by 9 metres, with two storeys, a vaulted ground floor, a stone stair and a terrace with firing slits. The smaller plan, the door upstairs and the height here are assumptions.',
   revisions: [
     {
       year: 1885,
-      note: 'The towers were soon neglected. The roof and the upper walls have fallen in, and the timber has been carried off. Carriages pass on the road below.',
+      note: 'This tower is no longer manned. The roof and the upper walls have fallen in, and the timber has been carried off. Carriages pass on the road below. The year is an assumption: a guidebook of 1894 calls the whole chain abandoned and ruined.',
     },
   ],
   build,

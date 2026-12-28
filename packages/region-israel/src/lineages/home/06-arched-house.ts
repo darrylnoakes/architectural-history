@@ -21,7 +21,7 @@ export const archedHouse: BuildingDef = {
   ],
   modelledOn: 'Generic: foundations at Lod and Emmaus for the setting, and the standing houses of Shivta and its neighbours in the Negev for the arches, slabs and stairs.',
   revisions: [
-    { year: 760, note: 'By about 760, under the caliphs, the tiles are gone and every roof is flat. The arches on the yard have been rebuilt with a slight point, and a second cistern and a covered drain have been dug, as in the new city of Ramla near by. The pointed arch in an ordinary house is assumed from the great cistern built at Ramla in 789.' },
+    { year: 760, note: 'By about 760, under the caliphs, the tiles are gone and every roof is flat. The arches on the yard have been rebuilt with a slight point, and a second cistern and a covered drain have been dug, as in the new city of Ramla near by. The pointed arch in an ordinary house is assumed from the great cistern at Ramla, usually dated to 789.' },
   ],
   build(b) {
     const s = hand(b), late = b.since(760), inner: Side = s > 0 ? '-x' : '+x', cut = b.cutaway;

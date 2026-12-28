@@ -22,8 +22,8 @@ export const railwayBungalows: BuildingDef = {
   summary:
     'Bungalows for officials and foremen of Palestine Railways, the government company whose main junction was at Lydda. By the municipality’s own account the first railway families lived in huts, and stone houses replaced them in 1941. ' +
     'The deep veranda came with the British from India, and the hipped tile roof and the hedges from an English suburb. The curving road, with a lawn to every house, belongs to neither the old town nor the colony. ' +
-    'It was British staff who lived here, with some Arab and Jewish railway families near by. By the same account this was the first part of Lydda to have electric light, from a generator at the station. ' +
-    'The British left in the spring of 1948. After the war railway workers moved in, and later immigrant families.',
+    'It was British staff who lived here, with a few Jewish families among them. By the same account this was the first part of Lydda to have electric light, from a generator at the station. ' +
+    'The British left in the spring of 1948. After the war railway workers moved in. Few immigrants came at first, says the same account, because the quarter lay so far from the town.',
   materials: ['rough-faced limestone', 'Marseilles roof tiles', 'concrete lintels and floors', 'timber joinery'],
   lookFor: [
     { label: 'Deep veranda', note: 'Set under the main roof on two square piers. It shades the front rooms all day and was used as another room.', at: [5.4, 1.9, -5.3] },
@@ -34,7 +34,7 @@ export const railwayBungalows: BuildingDef = {
   ],
   modelledOn: 'The railway neighbourhood of Lod, where some of the houses still stand. Plan and details are generic.',
   revisions: [
-    { year: 1950, note: 'Two families now live in each house: railway workers, and immigrants who came in the first years of the state. Verandas are being walled in for kitchens, and washing hangs over the lawn.' },
+    { year: 1950, note: 'Workers of the new state’s railway live here with their families, and in this example two families share each house. Verandas are being walled in for kitchens, and washing hangs over the lawn.' },
   ],
   build(b) {
     const stone = P.mizziLimestone, plaster = tint(P.mizziLimestone, -0.09);

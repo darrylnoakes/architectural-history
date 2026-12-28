@@ -38,7 +38,7 @@ export const fellahYard: BuildingDef = {
   ],
   modelledOn: 'Generic: after the houses drawn and photographed by Gustaf Dalman and Tawfiq Canaan in the first decades of the twentieth century.',
   revisions: [
-    { year: 1700, note: 'A hedge of prickly pear has grown up along the back. The plant is American, and had become the usual village fence by about this time. The date is approximate.' },
+    { year: 1700, note: 'A hedge of prickly pear has grown up along the back. The plant is American. Travellers mention it here from the eighteenth century, and it became the usual village fence. The date is approximate.' },
     { year: 1930, note: 'Cement, sheet metal and paraffin have come by lorry: a cement floor before the vaulted house, a lamp on a bracket, and a tin roof over the old earth one on the smallest house.' },
   ],
   build(b) {

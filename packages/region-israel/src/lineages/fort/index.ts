@@ -34,7 +34,7 @@ const lineage: Lineage = {
       end: {
         year: 1890,
         fate: 'ruin',
-        note: 'Travellers went by carriage from 1869 and by train from 1892, and the guard posts were not kept up. Stumps of several still stand beside the road to Jerusalem. The year is a convention.',
+        note: 'Travellers went by carriage from 1869 and by train from 1892, and the guard posts were not kept up: a guidebook of 1894 calls them abandoned. Four of the seventeen are reported to survive. The year is a convention.',
       },
     },
     { from: 1941, builtUntil: 1943, def: policeFort },

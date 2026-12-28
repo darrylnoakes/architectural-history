@@ -210,7 +210,7 @@ export const crusaderKeep: BuildingDef = {
     { label: 'Gate', note: 'A pointed arch between two turrets, a grating that dropped, and a stone box above from which things could be thrown on whoever stood below.', at: [0, 5, 18.8] },
   ],
   modelledOn:
-    'The keep follows Latrun in size (about 14 metres square with walls 3 to 4 metres thick, in Denys Pringle’s survey); there the inner enclosure was larger, about 72 by 55 metres. The yard at 40 by 36 metres and the two storeys are drawn from smaller towers of the kingdom such as the Red Tower in the Sharon plain (19.7 by 15.5 metres), excavated under Pringle in 1983.',
+    'The keep follows Latrun in size (about 14 metres square with walls 3 to 4 metres thick); there the inner enclosure was larger, about 72 by 55 metres. The yard at 40 by 36 metres and the two storeys are drawn from smaller towers of the kingdom such as the Red Tower in the Sharon plain (19.7 by 15.5 metres), excavated under Pringle in 1983.',
   influences: ['crusader-castles', 'templar-rounds'],
   revisions: [
     {

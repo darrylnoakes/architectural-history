@@ -18,7 +18,7 @@ export const wallHouses: BuildingDef = {
   summary:
     'Four small houses stand side by side with the town wall for their back wall. The wall is of the casemate kind, two walls with rooms between, and each of those rooms is the back room of a house. ' +
     'Whoever laid out the town got both from the same stones: homes for families of modest means, and a wall with a clear street behind it for bringing up men in a siege. ' +
-    'The best plan of such a row is that of Beersheba, dug by Yohanan Aharoni from 1969 to 1976, which is a little later than this one. At Gezer houses stood close behind the wall beside the gate, though not in so regular a row. ' +
+    'The best plan of such a row is that of Beersheba, dug by Yohanan Aharoni and, in the last season, Ze’ev Herzog, from 1969 to 1976, which is a little later than this one. At Gezer houses stood close behind the wall beside the gate, though not in so regular a row. ' +
     'What is found is the stone footing. The brick walls, the roofs and the top of the town wall are worked out from it.',
   materials: ['field stone', 'sun-dried mud brick', 'mud plaster', 'timber beams, brush and rolled earth'],
   lookFor: [

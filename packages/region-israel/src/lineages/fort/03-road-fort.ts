@@ -171,7 +171,7 @@ export const roadFort: BuildingDef = {
     { label: 'Stalactite hood', note: 'Small stepped niches fill the head of the gate recess. Masons of Syria and Egypt had done this for three centuries under the Mamluks and went on doing it for the Ottomans. This one is an assumption.', at: [0, 7.6, 26.2] },
     { label: 'Fort mosque', note: 'One square room under one dome, with a porch in front and a thin round minaret. Its back wall, with the prayer niche, looks towards Mecca.', at: [5.4, 8.9, -1.6] },
     { label: 'Vaulted rooms', note: 'Each low swelling in the roof is the back of one cross vault, and under it is one room of the garrison.', at: [-6.75, 4.9, -20.4] },
-    { label: 'Stables', note: 'Horsemen were the point of the place, since they could ride out along the road. The garrison planned for Ras al-Ayn is said to have included a hundred of them.', at: [-17.4, 2.9, -0.6] },
+    { label: 'Stables', note: 'Horsemen were the point of the place, since they could ride out along the road. The garrison planned for Ras al-Ayn is said to have been a hundred of them and thirty foot soldiers.', at: [-17.4, 2.9, -0.6] },
   ],
   modelledOn:
     'Binar Bashi at Ras al-Ayn (the mound of Aphek, near Rosh Ha’ayin), begun in the early 1570s, whose walls and corner towers still stand. Its orders were published by Uriel Heyd in 1960. The plan and the odd tower are taken from it at a smaller scale; the hood of the gate, the ranges and the look of the mosque are typical.',

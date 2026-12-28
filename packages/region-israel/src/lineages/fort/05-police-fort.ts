@@ -250,7 +250,7 @@ export const policeFort: BuildingDef = {
   summary:
     'A two-storey ring of reinforced concrete round a yard, with a square watch tower at one corner. It was built by the British government of Palestine as a police station. ' +
     'During the Arab revolt of 1936 to 1939 many rural police posts were attacked or given up. Sir Charles Tegart, who had been head of the police in Calcutta, was sent to advise in 1937 and proposed a chain of strong stations on the main roads. ' +
-    'The Public Works Department drew a few standard plans in 1940, and its architect Frederick Foster-Turner left many of the drawings. Counts of the stations vary from about 55 to 63. The contractors were local firms, Solel Boneh among them. ' +
+    'The Public Works Department worked from a few standard plans. Foster Turner and Otto Hoffman were among the architects. Counts of the stations vary from about 55 to 63. The contractors were local firms, Solel Boneh among them. ' +
     'Inside were offices, a radio room, stores, stables or garages and family quarters, so that the garrison could shut the gate and hold out. A fort of this family at Latrun is now a museum and memorial of the Israeli armoured corps, and many others are still police stations.',
   materials: ['reinforced concrete', 'steel doors, windows and shutters', 'barbed wire on concrete posts', 'asphalted flat roofs'],
   lookFor: [

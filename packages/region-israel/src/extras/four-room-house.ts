@@ -26,7 +26,7 @@ export const fourRoomHouse: BuildingDef = {
   date: 'about 800 BC',
   summary:
     'A farming family’s house in a small walled town. Two rows of stone pillars split the ground floor into three long spaces, with a fourth room across the back, which gives the type its modern name. ' +
-    'Hundreds have been excavated, from the twelfth or eleventh century BC until Judah fell in 586 BC. ' +
+    'A great many have been excavated, from the twelfth or eleventh century BC until Judah fell in 586 BC. ' +
     'What is found is the stone: footings, pillars, floors, ovens and sometimes the foot of a stair. The brick walls, the upper storey and the roof are worked out from fallen brick, roof plaster and the thickness of the walls. ' +
     'Many scholars think the family ate and slept upstairs, with animals and stores below. Whether the middle space was a yard or had a roof is still argued; it is left open here. This is an invented example, drawn after houses at sites such as Tell Beit Mirsim, Beersheba and Tell en-Nasbeh.',
   materials: ['field stone', 'sun-dried mud brick', 'mud plaster', 'timber beams, brush and rolled earth', 'clay'],

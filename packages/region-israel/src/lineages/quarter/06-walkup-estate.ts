@@ -17,7 +17,7 @@ export const walkupEstate: BuildingDef = {
   style: 'Public housing of the 1950s',
   date: '1953 to about 1970',
   summary:
-    'A “train”: one block 48 metres long with four stairs and 32 flats of 50 to 60 square metres, and beside it two houses of four flats with tiled roofs. There is no lift, because four floors was as far as people could be asked to climb. ' +
+    'A “train”: one block 48 metres long with four stairs and 32 flats of about 45 to 55 square metres, and beside it two houses of four flats with tiled roofs. There is no lift, because four floors was as far as people could be asked to climb. ' +
     'The housing department of the Ministry of Labour drew a few standard plans and built them in every town, quickly and with little steel: hollow blocks between thin concrete frames, sprayed with grey cement plaster. ' +
     'The first tenants came from the transit camp, from Iraq, Romania, Yemen and Morocco, many having left their homes and property behind; others had been living, a family to a room, in the old town’s Arab houses. For most of them this was the first flat with its own tap, kitchen and lavatory.',
   materials: ['hollow concrete block', 'concrete frame', 'sprayed cement plaster', 'wooden and later plastic shutters'],
