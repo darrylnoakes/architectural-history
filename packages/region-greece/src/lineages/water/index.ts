@@ -31,8 +31,8 @@
 //   front to the road that climbs to the castle, whose line should join the strip at both ends (+X and -X) | nothing dug; the low
 //   bank behind (to z -9.2) comes down to y = 0 | at the foot of the castle hill, outside the thick of the houses | from 1960 a tap |
 //   no end: it stood through 1822 and 1858.
-// fountain-dig | from 1934 | 30 x 31.6 x 4.6 to 6 m (trees to 11) | fenced ruin, no building against it; the village houses that stood over it are
-//   gone, so keep 5 m clear all round | gates in the two ways in on the north, path along the back of the terrace | dug as
+// fountain-dig | from 1934 | 30 x 31.6 x 4.6 to 6 m (trees to 11) | fenced ruin, no building against it (the excavators bought a garden plot
+//   over it; that houses stood there is not confirmed), so keep 5 m clear all round | gates in the two ways in on the north, path along the back of the terrace | dug as
 //   `peirene-court` | beside the other excavated ruins (`seven-columns`, the forum) | no end.
 //
 
