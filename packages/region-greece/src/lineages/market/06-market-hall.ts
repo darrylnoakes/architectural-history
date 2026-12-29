@@ -33,7 +33,6 @@ export const marketHall: BuildingDef = {
     { year: 1989, note: 'By 1989 the hall is a listed building. Its restoration was approved in 1988, and it is shown repainted, with metal shutters and electric light. The colours and fittings are assumed.' },
   ],
   build(b) {
-    b.noCollide();
     const cut = b.cutaway, late = b.since(1989);
     const wall = late ? tint(P.intonacoOchre, 0.03) : tint(P.intonacoOchre, -0.05), trim = late ? P.white : tint(P.stucco, -0.02), green = late ? P.shutterGreenNile : P.shutterGreen;
 

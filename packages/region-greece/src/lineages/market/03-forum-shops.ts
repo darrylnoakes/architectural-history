@@ -35,7 +35,6 @@ export const forumShops: BuildingDef = {
     { year: 150, note: 'By about AD 150 Corinth is rich in marble. The front of the shops is faced with thin slabs of it, white and coloured, and a statue stands in the square. The facing is assumed from other buildings of the forum.' },
   ],
   build(b) {
-    b.noCollide();
     const cut = b.cutaway, poros = P.porosStone, stucco = mix(P.stucco, poros, 0.25), later = b.since(150);
     const xs = Array.from({ length: 18 }, (_, i) => -18.9 + (i * 37.8) / 17);
 

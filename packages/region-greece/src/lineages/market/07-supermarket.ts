@@ -26,7 +26,6 @@ export const supermarket: BuildingDef = {
   modelledOn: 'Generic, after shops on the edge of Greek towns in the 1990s.',
   revisions: [{ year: 2012, note: 'About 2012 solar panels are laid on the roof. From 2009 homes and small firms in Greece could sell current from their roofs at a fixed price.' }],
   build(b) {
-    b.noCollide();
     const cut = b.cutaway, sheet = tint(P.cladWhite, -0.05), band = 0xc8612f, W = X * 2;
     floors(b, [[-20, 20, -17, 17]], 0.02, P.asphalt);
     floors(b, [[-20, 20, ZF, 4.2]], 0.05, P.paving);

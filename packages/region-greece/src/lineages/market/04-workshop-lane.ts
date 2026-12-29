@@ -37,8 +37,8 @@ function shop(b: Builder, s: Shop): void {
       b.blob(0.6, tint(P.coppi, -0.08), { at: [-0.8, 0.05, 0.9], stretch: [1.4, 0.4, 1], detail: 1, ...Q });
     } else if (!b.cutaway) b.tileRoof(w + 0.1, D + 0.1, 0.95, s.tile ?? P.coppi, { at: [0, h, 0], system: 'laconian', overhang: 0.35, wall, detail: 'low' });
     else boxes(b, [-1.5, 0, 1.5].map((z): Box6 => [-w / 2, w / 2, h - 0.16, h + 0.02, z - 0.08, z + 0.08]), P.oak);
-    b.collider(w, D);
   });
+  b.collider(w, D, { at: [s.x, 0, s.z], rotY: s.rot }); // outside the group: colliders do not follow it
 }
 const shelf = (b: Builder, w: number, y: number, cols: number[], r = 0.13): void => {
   boxes(b, [[-w / 2, w / 2, y, y + 0.05, -2.04, -1.68]], P.pine);
@@ -70,7 +70,6 @@ export const workshopLane: BuildingDef = {
     { year: 1147, note: 'In 1147 the fleet of Roger II, the Norman king of Sicily, plundered Corinth and carried off silk workers. Two shops are shown burnt. That the fire reached this lane is assumed; digging has not proved it.' },
   ],
   build(b) {
-    b.noCollide();
     const raid = b.since(1147);
     floors(b, [[-18, 18, -9, 9]], 0.02, EARTH);
     floors(b, [[-18, -8, -2.6, 0.6], [-8, 2, -1.9, 1.0], [2, 10, -2.4, 0.4], [10, 18, -1.6, 1.4]], 0.035, tint(P.cobble, 0.03));

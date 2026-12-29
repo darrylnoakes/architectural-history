@@ -39,7 +39,6 @@ export const stallsByTheSpring: BuildingDef = {
     { year: -480, note: 'By about 480 BC the ground is also used for races. Corinth had a running track here with a curved starting line of stone, dated between 500 and 450 BC. Its full length is not known; David Romano worked it out at about 165 m. Only one end is shown.' },
   ],
   build(b) {
-    b.noCollide();
     const poros = P.porosStone, stucco = tint(P.stucco, -0.02);
     floors(b, [[-19.6, 19.6, -10.7, 10.7]], 0.02, EARTH);
     floors(b, [[-18, 14, 1.2, 6.6], [6, 15, -6.5, 1.2]], 0.03, tint(EARTH, 0.045));

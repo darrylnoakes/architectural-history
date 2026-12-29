@@ -42,8 +42,8 @@ function booth(b: Builder, x: number, z: number, facing: 1 | -1, w: number, h: n
       boxes(b, [[-w / 2, w / 2, h, h + 0.44, -D / 2, -D / 2 + 0.1]], wood);
       for (let i = 0; i < 4; i++) b.box(0.07, 0.06, D + e + 0.35, tint(P.oak, -0.1), { at: [-w / 2 + (w * (i + 0.5)) / 4, y + 0.38, (e - 0.35) / 2 + (o.both ? -0.1 : 0)], rot: [0.13, 0, 0], ...Q });
     }
-    b.collider(w, D);
   });
+  b.collider(w, D, { at: [x, 0, z] }); // outside the group: colliders do not follow it (a half turn changes nothing)
 }
 
 export const bazaar: BuildingDef = {
@@ -66,7 +66,6 @@ export const bazaar: BuildingDef = {
   modelledOn:
     'Generic. The setting is from George Wheler, A Journey into Greece (1682), and Edward Dodwell (1819). Nothing of the bazaar of Corinth has been recorded on the ground.',
   build(b) {
-    b.noCollide();
     const cut = b.cutaway, r = mulberry32(77);
     floors(b, [[-18, 18, -8, 8]], 0.02, EARTH);
     // the cobbled lane with a gutter down its middle
@@ -130,8 +129,8 @@ export const bazaar: BuildingDef = {
         boxes(b, [[-0.95, 0.95, 0, 0.5, Math.min(s * 0.5, s * 1.15), Math.max(s * 0.5, s * 1.15)]], P.marble);
         floors(b, [[-0.8, 0.8, Math.min(s * 0.6, s * 1.02), Math.max(s * 0.6, s * 1.02)]], 0.51, P.water);
       }
-      b.collider(2.5, 2.3);
     });
+    b.collider(2.5, 2.3, { at: [15.4, 0, 4.4] });
     amphora(b, [13.6, 0.04, 3.4], 0.6, P.terracotta);
 
     // ---- the vine: poles from eave to eave and leaves on them, with gaps

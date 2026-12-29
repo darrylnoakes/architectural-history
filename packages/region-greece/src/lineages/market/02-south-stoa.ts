@@ -44,7 +44,6 @@ export const southStoa: BuildingDef = {
     },
   ],
   build(b) {
-    b.noCollide();
     const mended = b.since(20), ruined = b.since(-146) && !mended, cut = b.cutaway;
     const poros = P.porosStone, white = mix(P.stucco, poros, 0.22), wall = tint(P.stucco, -0.015);
     const s = orderSize(H, { age: 'hellenistic' }), E = 1.5, out = entablatureSize(E).out, t = s.top * 2;
