@@ -1,8 +1,9 @@
 import { P, bus, camel, coach, donkey, jeep, mix, oliveTree, oakTree, eucalyptus, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
 import { plots } from '../plots';
+import { blockProps } from './blocks';
 import { MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
 import { SHRINE } from './roads';
-import { Layers, awning, cart, flat, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, plainHouse, rng, rubble, stones, straw, wood, type LowTree } from './small';
+import { Layers, awning, cart, flat, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
 import { freeIn, nearIn, reserve } from './taken';
 
 /*
@@ -246,8 +247,8 @@ const MOUND_AREA = [100, 330, -80, 38] as const;
 const ROMAN_AREA = [-36, 78, -152, 106] as const;
 const SQUARE_AREA = [-216, 60, -152, 118] as const;
 const YARDS: [number, number, readonly [number, number, number, number], number][] = [
-  [-3300, -2900, MOUND_AREA, 1], [-2900, -2500, MOUND_AREA, 1], [-1750, -1550, MOUND_AREA, 0.8], [-1550, -1150, MOUND_AREA, 0.8], [-1050, -733, MOUND_AREA, 0.8], [-733, -586, MOUND_AREA, 0.8], [-140, -50, MOUND_AREA, 0.6],
-  [-140, 70, ROMAN_AREA, 0.8], [70, 300, ROMAN_AREA, 0.8], [300, 720, ROMAN_AREA, 0.8], [720, 1068, SQUARE_AREA, 0.8], [1068, 1270, SQUARE_AREA, 0.7], [1270, 1516, SQUARE_AREA, 0.8], [1516, 1750, SQUARE_AREA, 0.8], [1750, 1900, SQUARE_AREA, 0.8], [1900, 1935, SQUARE_AREA, 0.7], [1935, 1952, SQUARE_AREA, 0.6],
+  [-3300, -2900, MOUND_AREA, 1], [-2900, -2500, MOUND_AREA, 1], [-1750, -1550, MOUND_AREA, 0.8], [-1550, -1150, MOUND_AREA, 0.8], [-1150, -1050, MOUND_AREA, 0.8], [-1050, -733, MOUND_AREA, 0.8], [-733, -586, MOUND_AREA, 0.8], [-450, -225, MOUND_AREA, 0.6], [-225, -142, MOUND_AREA, 0.6], [-140, -50, MOUND_AREA, 0.6],
+  [-140, 70, ROMAN_AREA, 0.8], [70, 140, ROMAN_AREA, 0.8], [140, 300, ROMAN_AREA, 0.8], [300, 720, ROMAN_AREA, 0.8], [720, 1068, SQUARE_AREA, 0.8], [1068, 1187, SQUARE_AREA, 0.7], [1187, 1270, SQUARE_AREA, 0.7], [1270, 1516, SQUARE_AREA, 0.8], [1516, 1750, SQUARE_AREA, 0.8], [1750, 1900, SQUARE_AREA, 0.8], [1900, 1935, SQUARE_AREA, 0.7], [1935, 1952, SQUARE_AREA, 0.6],
 ];
 const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
   prop(`yards-${n + 1}`, a, c, (b) => {
@@ -292,34 +293,6 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
       }
     L.add(b);
   }));
-
-// ------------------------------------------------------------------ plain houses
-
-/*
- * Two times no house of the exhibition covers: after the revolt of 135 the crossroads is a small Roman town without a
- * single house type of its own here until 300, and between the earthquake of 1068 and the Mamluks (1270) people live on in patched
- * houses; so too the thin villages on the mound under the Persians. Plain houses of one or two rooms fill these gaps on
- * the ground where houses stood before.
- */
-const plain = (id: string, a: number, c: number, area: readonly [number, number, number, number], share: number, seed: number): SiteProp =>
-  prop(`houses-plain-${id}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(seed)];
-    const open = freeIn(a, c, { hard: true });
-    const got: P2[] = [];
-    const [WALL, ROOF] = [[mix(P.fieldStone, P.mudPlasterLevant, 0.3), mix(P.fieldStone, P.mudPlasterLevant, 0.6), P.mudPlasterLevant], mix(P.mudPlasterLevant, P.rendzinaSoil, 0.3)];
-    for (const p of plots) {
-      const [k, w, h, up] = [r(), 8.4 + r() * 2.6, 2.8 + r() * 0.8, r()];
-      if (p.lineage !== 'home' || p.x < area[0] || p.x > area[1] || p.z < area[2] || p.z > area[3] || k > share) continue;
-      const front = 7.6;
-      const d = 8.4;
-      // (its front on the lane, where the house before it had its front)
-      const [x, z] = [p.x + Math.sin(p.rotY) * (front - d / 2 - 0.4), p.z + Math.cos(p.rotY) * (front - d / 2 - 0.4)];
-      if (Math.abs(Math.sin(2 * p.rotY)) > 0.01 || got.some(([u, v]) => Math.hypot(u - x, v - z) < 11.4) || !open(x, z, 4.6)) continue;
-      got.push([x, z]);
-      plainHouse(L, frame(x, ground(x, z), z, p.rotY), w, d, h, WALL[Math.floor(up * 3)], ROOF, up < 0.4);
-    }
-    L.add(b);
-  });
 
 // ------------------------------------------------------------------ the fields
 
@@ -395,10 +368,10 @@ const graves = (id: string, a: number, c: number, area: [number, number, number,
 /** Trees along the streets: [from, to, years, kind, metres apart, metres from the middle]. */
 const AVENUES: [number, number, number, number, number, LowTree, number, number][] = [
   [X.station + 8, Z.colony, X.avenue - 8, Z.colony, 1886, 'street', 13, 7.6], [X.avenue, -140, X.avenue, 140, 1890, 'cypress', 11, 7.8], [X.station, -148, X.station, 204, 1896, 'gum', 24, 8.2],
-  [-240, Z.jaffa, -52, Z.jaffa, 1896, 'street', 17, 7.4], [X.avenue + 8, Z.estate, 86, Z.estate, 1956, 'street', 15, 7.8], [X.avenue + 8, Z.farms, -48, Z.farms, 1960, 'street', 15, 7.8], [X.avenue + 8, Z.estate2, 86, Z.estate2, 1965, 'street', 15, 7.8],
-  [X.trunk, 92, X.trunk, 340, 1956, 'street', 18, 7.8], [X.station + 8, Z.colony2, X.avenue - 8, Z.colony2, 1900, 'street', 15, 6.6], [100, Z.farms, 340, Z.farms, 1938, 'pine', 19, 6.6],
+  [-240, Z.jaffa, -52, Z.jaffa, 1896, 'street', 17, 7.4], [X.avenue + 8, Z.estate, 86, Z.estate, 1952, 'street', 15, 7.8], [X.avenue + 8, Z.farms, -48, Z.farms, 1957, 'street', 15, 7.8], [X.avenue + 8, Z.estate2, 86, Z.estate2, 1965, 'street', 15, 7.8],
+  [X.trunk, 92, X.trunk, 340, 1952, 'street', 18, 7.8], [X.station + 8, Z.colony2, X.avenue - 8, Z.colony2, 1900, 'street', 15, 6.6], [100, Z.farms, 340, Z.farms, 1938, 'pine', 19, 6.6],
 ];
-const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1956], [1956, 1965], [1965, 1978], [1978, END]] as P2[]).map(([a, c]) =>
+const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1952], [1952, 1957], [1957, 1965], [1965, 1978], [1978, END]] as P2[]).map(([a, c]) =>
   prop(`trees-street-${a}`, a, c, (b) => {
     const [L, r] = [new Layers(), rng(77)];
     const open = freeIn(a, c, { hard: true });
@@ -409,7 +382,7 @@ const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1956], [1956, 1965], [1
         for (const s of [-1, 1]) {
           const [x, z, h, k] = [x0 + ux * t - uz * off * s, z0 + uz * t + ux * off * s, r(), r()];
           if (since > a + 1 || !open(x, z, 0.7)) continue;
-          const young = Math.min(1, 0.55 + (a - since + 12) / 60);
+          const young = Math.min(1, 0.36 + (a - since + 6) / 45);
           lowTree(L, kind, x, ground(x, z), z, { street: 6.5, cypress: 9, gum: 15, pine: 9 }[kind as 'gum'] * (0.85 + h * 0.3) * young, k);
         }
     }
@@ -554,12 +527,6 @@ export const sceneryProps: SiteProp[] = [
   scrub,
   ...lone,
   ...yards,
-  plain('persian', -520, -400, [140, 300, -66, 30], 0.34, 3),
-  plain('roman', 140, 212, [-36, 78, -152, 80], 0.7, 5),
-  plain('crusader', 1105, 1270, [-120, 78, -152, 80], 0.36, 7),
-  // (more of the ground is free once the ruins are gone; the same houses stay)
-  plain('greek', -400, -145, [140, 300, -66, 30], 0.34, 3),
-  plain('roman-late', 212, 300, [-36, 78, -152, 80], 0.7, 5),
   ...floors,
   ...flocks,
   camp('herders', -2480, -2000, [[176, -188], [196, -196], [158, -200], [216, -184], [300, 170], [318, 178], [284, 180]]),
@@ -585,4 +552,5 @@ export const sceneryProps: SiteProp[] = [
   tunnels,
   park,
   masts,
+  ...blockProps,
 ];

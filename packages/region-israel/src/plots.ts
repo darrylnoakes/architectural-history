@@ -207,6 +207,8 @@ interface Want {
   build: [number, number];
   /** The ground is given up in this year. */
   until?: number;
+  /** It may only be begun once what stood on the site before has been cleared away: it waits for that. */
+  after?: boolean;
   extra?: (id: string, from: number, to: number) => Partial<Plot>;
 }
 const homes: Plot[] = [];
@@ -221,14 +223,15 @@ function houses(id: string, x: number, z: number, rotY: number, wants: Want[]): 
     const i = HOME.indexOf(first);
     const span = (first.builtUntil ?? HOME[i + 1]?.from ?? 2025) - first.from;
     const end = first.end && first.end.fate !== 'renew' ? first.end.year : Infinity;
-    for (const [a, c] of open(b, w.build[0], w.until ?? Infinity)) {
+    for (const [free, c] of open(b, w.build[0], w.until ?? Infinity)) {
+      const a = w.after ? taken.reduce((v, t) => (t.from <= v && t.to > v && meet(b, t.b, -0.2) ? t.to : v), free) : free;
       if (w.stages[0] === 'balcony-block' && c < Infinity) continue;
       const last = Math.min(w.build[1], c - 25, end - 15);
       if (last < a) continue;
       const year = Math.round(a + roll(`${id}-${w.stages[0]}`, 'year') ** 1.2 * (last - a));
       const to = Math.min(c, w.until ?? Infinity);
       if (taken.some((t) => t.from < Math.min(to, end) && t.to > year && meet(b, t.b, -0.2))) continue;
-      const pid = `${id}-${{ 'courtyard-house': 'c', 'pillared-house': 'p', 'ritual-bath-house': 'r', 'arched-house': 'a', 'vaulted-house': 'v', 'central-hall-house': 'h', 'balcony-block': 'b', 'oval-house': 'o', 'broad-room-house': 'w' }[w.stages[0]]}${used.has(`${id}-${w.stages[0]}`) ? '2' : ''}`;
+      const pid = `${id}-${{ 'courtyard-house': 'c', 'pillared-house': 'p', 'open-court-house': 'g', 'ritual-bath-house': 'r', 'roman-town-house': 't', 'arched-house': 'a', 'burgess-house': 'f', 'vaulted-house': 'v', 'central-hall-house': 'h', 'balcony-block': 'b', 'oval-house': 'o', 'broad-room-house': 'w' }[w.stages[0]]}${used.has(`${id}-${w.stages[0]}`) ? '2' : ''}`;
       used.add(`${id}-${w.stages[0]}`);
       const p = only('home', pid, x, z, rotY, w.stages, { since: year, lag: Math.min(0.999, Math.max(0, (year - first.from + 0.3) / span)) });
       const extra = w.extra?.(pid, year, to) ?? {};
@@ -269,18 +272,28 @@ const struck = (id: string, e: { year: number; note?: string }, share: number, a
 };
 const canaan: Want = {
   stages: ['courtyard-house'], build: [-1750, -1610], until: -1075,
-  extra: (id) => ({ ruinFor: between(id, 'dug', 25, 75), ...struck(id, canaan1550, 0.55, [-1535, -1470], [-1500, -1440], 0.85) }),
+  extra: (id) => ({ ruinFor: between(id, 'dug', 6, 60), ...struck(id, canaan1550, 0.55, [-1535, -1470], [-1500, -1440], 0.85) }),
 };
-const israel: Want = {
-  stages: ['pillared-house'], build: [-1050, -910], until: -200,
-  extra: (id) => ({ ruinFor: between(id, 'dug', 60, 320), ...struck(id, assyria733, 0.5, [-722, -680], [-700, -660], 0.75) }),
+// (most of its ground is built on again within two generations of 1050 BC, the rest while the gate of six chambers stands)
+const israel = (site: string): Want => ({
+  stages: ['pillared-house'], build: [-1050, roll(site, 'soon') < 0.65 ? -1006 : -905], until: -455,
+  extra: (id) => ({ ruinFor: between(id, 'dug', 30, 130), ...struck(id, assyria733, 0.5, [-722, -680], [-700, -660], 0.75) }),
+});
+/** The small town under Persia and the Greek kings: a few houses at a time, each on ground long clear of what was burnt in 586 BC. */
+const OPEN_COURT: Record<string, [number, number]> = {
+  'upper-nw-2': [-450, -290], 'upper-nw-3': [-446, -250], 'ring-e-2': [-438, -262], 'lower-n-3': [-420, -236],
+  'upper-sw-4': [-300, -142], 'upper-nw-5': [-275, -142], 'ring-w-3': [-255, -142], 'ring-e-1': [-240, -142], 'lower-s-2': [-232, -142],
+};
+const greek = (site: string): Want[] => {
+  const s = OPEN_COURT[site];
+  return s ? [{ stages: ['open-court-house'], build: [s[0], s[0]], until: s[1], after: true }] : [];
 };
 /** The thin town of the Hasmoneans on the mound: a third of the ground, left for the crossroads within three generations. */
 const hasmonean = (id: string): Want[] => (roll(id, 'third') < 0.36 ? [{ stages: ['ritual-bath-house'], build: [-139, -112], until: between(id, 'left', -92, -52) }] : []);
 /** Ground at the rim that the earth rampart of 1650 BC covers: no house of that town stands here. */
 const RAMPART_FOOT = ['ring-w-7'];
 const moundRow = (id: string, xs: number[], line: number, rotY: number) =>
-  row(id, xs.filter((x) => inside(x, line, 7.8)), line, rotY, (pid) => [...(roll(pid, 'late') < 0.12 || RAMPART_FOOT.includes(pid) ? [] : [canaan]), ...(roll(pid, 'iron') < 0.1 ? [] : [israel]), ...hasmonean(pid)]);
+  row(id, xs.filter((x) => inside(x, line, 7.8)), line, rotY, (pid) => [...(roll(pid, 'late') < 0.12 || RAMPART_FOOT.includes(pid) ? [] : [canaan]), ...(roll(pid, 'iron') < 0.1 ? [] : [israel(pid)]), ...greek(pid), ...hasmonean(pid)]);
 const WESTERN = seq(203, -12.05, 9);
 const EASTERN = [226.5, 238.55, 250.6, 262.65, 274.7, 291, 303.05, 315.1];
 moundRow('ring-w', WESTERN, below(-66, 1.9), N);
@@ -319,11 +332,16 @@ const firstTown: Plot[] = FIRST.map(([x, z, deg, since, kind], i): Plot => {
 
 // ---- at the crossroads: Jewish houses to 135, the Roman and Christian town from 300, and its later life
 const judaea = (early: number, late: number): Want => ({
-  stages: ['ritual-bath-house'], build: [early, late], until: 210,
-  extra: (id) => ({ ruinFor: between(id, 'dug', 12, 70), ...struck(id, revolt66, 0.45, [70, 84], [78, 92]) }),
+  stages: ['ritual-bath-house'], build: [early, late], until: 176,
+  extra: (id) => ({ ruinFor: between(id, 'dug', 5, 34), ...struck(id, revolt66, 0.45, [70, 84], [78, 92]) }),
 });
+/** The Roman town: close rows on the streets, on the ground of the houses ruined in 135. */
+const inRoman = (id: string) => roll(id, 'roman') > 0.1;
+const roman = (id: string): Want[] => (inRoman(id) ? [{ stages: ['roman-town-house'], build: [140, 178], until: 300, after: true }] : []);
+/** Townhouses of the Crusaders' town by the church, and a few in the caliphs' square: they stand to 1270. */
+const burgess = (id: string, share = 0.85): Want[] => (roll(id, 'frank') < share ? [{ stages: ['burgess-house'], build: [1120, 1180], until: 1270, after: true }] : []);
 const christian = (id: string): Want => ({
-  stages: ['arched-house'], build: [300, 400], until: between(id, 'goes', 1084, 1170),
+  stages: ['arched-house'], build: [300, inRoman(id) ? 324 : 400], until: between(id, 'goes', 1084, 1170),
   extra: (pid, from) => ({ ruinFor: between(pid, 'dug', 15, 90), ...(from < 345 && roll(pid, 'g') < 0.3 ? struck(pid, gallus352, 1, [356, 380], [365, 395]) : struck(pid, quake749, 0.45, [753, 790], [770, 830])) }),
 });
 /** Houses on ground that was free only once a Roman building had gone. */
@@ -345,31 +363,33 @@ const oldTown = (id: string, core: boolean): Want[] => {
     ? [{ stages: ['vaulted-house'], build: [1275, 1345], until: between(id, 'left', 1390, 1470), extra: () => ({}) }, { stages: ['vaulted-house'], build: [1690, 1885], extra }]
     : [{ stages: ['vaulted-house'], build: [1690, 1890], extra }];
 };
-const cross = (core = true) => (id: string): Want[] => [judaea(-138, 12), christian(id), after749(id), ...oldTown(id, core)];
+const cross = (core = true, frank = 0) => (id: string): Want[] => [judaea(-138, 12), ...roman(id), christian(id), after749(id), ...burgess(id, frank), ...oldTown(id, core)];
+/** Some houses of the square lie in ruins from 1068 until the Mamluks come. */
+const long = (id: string) => roll(id, 'left standing') < 0.3;
 const caliphs = (id: string): Want => ({
-  stages: ['arched-house'], build: [716, 800], until: between(id, 'goes', 1076, 1130),
-  extra: (pid, from) => ({ ruinFor: between(pid, 'dug', 8, 70), ...(from < 745 && roll(pid, 'q749') < 0.3 ? struck(pid, quake749, 1, [752, 775], [765, 790]) : struck(pid, quake1033, 0.5, [1036, 1050], [1040, 1060])) }),
+  stages: ['arched-house'], build: [716, 800], until: long(id) ? between(id, 'goes', 1165, 1262) : between(id, 'goes', 1076, 1130),
+  extra: (pid, from) => ({ ruinFor: long(id) ? 200 : between(pid, 'dug', 8, 70), ...(from < 745 && roll(pid, 'q749') < 0.3 ? struck(pid, quake749, 1, [752, 775], [765, 790]) : struck(pid, quake1033, 0.5, [1036, 1050], [1040, 1060])) }),
 });
-const square = (core: boolean) => (id: string): Want[] => [caliphs(id), ...oldTown(id, core)];
+const square = (core: boolean, frank = 0) => (id: string): Want[] => [caliphs(id), ...burgess(id, frank), ...oldTown(id, core)];
 /** Beyond the square: lived in only under the caliphs. */
 const suburb = (id: string): Want[] => [caliphs(id)];
 
 row('cardo-n', [8.6], below(Z.back, STREET), N, cross());
-row('cardo-s', [8.6], above(Z.church, STREET), S, cross());
-row('market-en', [36, 48], above(Z.market, STREET), S, cross());
-row('church-s', [-27.4, -15.4, -3.4, 8.6, 20.6, 32.6, 44.6], below(Z.church, STREET), N, cross());
-row('trunk-e2', [-41, -20, -8], X.trunk + MAIN + 8, W, cross());
-row('market-en2', [-15.4, -3.4, 8.6, 20.6], above(Z.market, STREET), S, cross());
-row('market-es', [-27.4, -15.4, -3.4, 8.6, 20.6, 41, 53], below(Z.market, STREET), N, cross());
+row('cardo-s', [8.6], above(Z.church, STREET), S, cross(true, 0.92));
+row('market-en', [36, 48], above(Z.market, STREET), S, cross(true, 0.7));
+row('church-s', [-27.4, -15.4, -3.4, 8.6, 20.6, 32.6, 44.6], below(Z.church, STREET), N, cross(true, 0.92));
+row('trunk-e2', [-41, -20, -8], X.trunk + MAIN + 8, W, cross(true, 0.92));
+row('market-en2', [-15.4, -3.4, 8.6, 20.6], above(Z.market, STREET), S, cross(true, 0.7));
+row('market-es', [-27.4, -15.4, -3.4, 8.6, 20.6, 41, 53], below(Z.market, STREET), N, cross(true, 0.7));
 row('trunk-e', [44, 56, 68], X.trunk + MAIN + 8, W, cross());
 row('alley-w', [42, 54], X.alley - FOOT - 8, E, cross());
 row('alley-w2', [42, 54], X.alley - FOOT - 24.6, W, cross(false));
 row('south-en', [-1, 11, 23, 41, 53], above(Z.south, STREET), S, cross());
-row('jaffa-e', [-52, -28, -10, 44, 56, 68], above(Z.jaffa, MAIN), S, (id) => [judaea(-60, 25), christian(id), after749(id)]);
-row('back-e', [-27, -15, -3, 9], above(Z.back, STREET), S, (id) => [judaea(-120, 25), christian(id), after749(id), ...oldTown(id, true)]);
-row('jaffa-es', [-27, -15, -3, 9], below(Z.jaffa, MAIN), N, (id) => [judaea(-120, 25), christian(id), after749(id), ...oldTown(id, true)]);
-row('hall-e', [47, 59, 71], below(Z.jaffa, MAIN), N, (id) => [judaea(-110, 25), after749(id), ...oldTown(id, false)]);
-row('fountain-e', [43, 55], above(Z.church, STREET), S, (id) => [judaea(-120, 25), after749(id), ...oldTown(id, true)]);
+row('jaffa-e', [-52, -28, -10, 44, 56, 68], above(Z.jaffa, MAIN), S, (id) => [judaea(-60, 25), ...roman(id), christian(id), after749(id)]);
+row('back-e', [-27, -15, -3, 9], above(Z.back, STREET), S, (id) => [judaea(-120, 25), ...roman(id), christian(id), after749(id), ...oldTown(id, true)]);
+row('jaffa-es', [-27, -15, -3, 9], below(Z.jaffa, MAIN), N, (id) => [judaea(-120, 25), ...roman(id), christian(id), after749(id), ...oldTown(id, true)]);
+row('hall-e', [47, 59, 71], below(Z.jaffa, MAIN), N, (id) => [judaea(-110, 25), ...roman(id), after749(id), ...oldTown(id, false)]);
+row('fountain-e', [43, 55], above(Z.church, STREET), S, (id) => [judaea(-120, 25), ...roman(id), after749(id), ...oldTown(id, true)]);
 // (a line of houses west of the trunk road, on ground that the caliphs' town was laid out over)
 row('trunk-w', [-137, -125, -113, -96, -84, 0, 12, 24, 36, 48, 60], X.trunk - MAIN - 8, E, (id) => [{ ...christian(id), until: between(id, 'goes', 700, 712), build: [300, 520] }]);
 // ---- the caliphs' town, west of the trunk road
@@ -379,9 +399,9 @@ row('back-s', [-151, -139, -127], below(Z.back, STREET), N, square(true));
 row('north-n', seq(-179, 12.05, 5), above(Z.north, STREET), S, square(true));
 row('north-s', seq(-179, 12.05, 6), below(Z.north, STREET), N, square(true));
 row('blind-n', seq(-173, 12.05, 5), above(-20, FOOT), S, square(false));
-row('market-wn', seq(-179, 12.05, 6).concat(seq(-98.8, 12.05, 4)), above(Z.market, STREET), S, square(true));
+row('market-wn', seq(-179, 12.05, 6).concat(seq(-98.8, 12.05, 4)), above(Z.market, STREET), S, square(true, 0.3));
 row('palace-n', seq(-98.8, 12.05, 5), above(-12, FOOT), S, (id) => oldTown(id, false));
-row('market-ws', seq(-179, 12.05, 6).concat(seq(-99, 12.05, 5)), below(Z.market, STREET), N, square(true));
+row('market-ws', seq(-179, 12.05, 6).concat(seq(-99, 12.05, 5)), below(Z.market, STREET), N, square(true, 0.3));
 row('west-e', [41, 53], X.west + STREET + 8, W, square(false));
 row('west-e2', [41, 53], X.west + STREET + 24.6, E, square(false));
 row('khan-w', [41, 53], X.east + STREET + 8, W, square(true));
