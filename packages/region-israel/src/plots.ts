@@ -277,8 +277,10 @@ const israel: Want = {
 };
 /** The thin town of the Hasmoneans on the mound: a third of the ground, left for the crossroads within three generations. */
 const hasmonean = (id: string): Want[] => (roll(id, 'third') < 0.36 ? [{ stages: ['ritual-bath-house'], build: [-139, -112], until: between(id, 'left', -92, -52) }] : []);
+/** Ground at the rim that the earth rampart of 1650 BC covers: no house of that town stands here. */
+const RAMPART_FOOT = ['ring-w-7'];
 const moundRow = (id: string, xs: number[], line: number, rotY: number) =>
-  row(id, xs.filter((x) => inside(x, line, 7.8)), line, rotY, (pid) => [...(roll(pid, 'late') < 0.12 ? [] : [canaan]), ...(roll(pid, 'iron') < 0.1 ? [] : [israel]), ...hasmonean(pid)]);
+  row(id, xs.filter((x) => inside(x, line, 7.8)), line, rotY, (pid) => [...(roll(pid, 'late') < 0.12 || RAMPART_FOOT.includes(pid) ? [] : [canaan]), ...(roll(pid, 'iron') < 0.1 ? [] : [israel]), ...hasmonean(pid)]);
 const WESTERN = seq(203, -12.05, 9);
 const EASTERN = [226.5, 238.55, 250.6, 262.65, 274.7, 291, 303.05, 315.1];
 moundRow('ring-w', WESTERN, below(-66, 1.9), N);
