@@ -6,6 +6,8 @@
 // 0.25 m of height above the ground: site props of every kind, the buildings on the plots in every state, and the
 // woodland trees the engine scatters (in the eras whose tree cover lets them grow). One line to a place: the two things,
 // their years, how much they share (m³), and where. Pieces of one site prop are not compared with one another.
+// Within a half metre of ground it also asks whether the two really meet: walls of neighbouring houses that stand a few
+// centimetres apart do not count.
 // A wall drawn in several props, a gate in its wall or houses built wall to wall are listed too: read the list.
 import * as THREE from 'three';
 import { Builder, construct, mulberry32, type Region } from '@ah/kit';
@@ -33,7 +35,9 @@ const key = (x: number, z: number) => Math.floor(x / CELL + 4000) * 8192 + Math.
 const cellX = (k: number) => (Math.floor(k / 8192) - 4000 + 0.5) * CELL;
 const cellZ = (k: number) => ((k % 8192) - 4000 + 0.5) * CELL;
 
-type Heights = Map<number, [number, number]>;
+/** Lowest and highest point over a cell, and the part of the cell it covers: x from, to, z from, to. */
+type Over = [number, number, number, number, number, number];
+type Heights = Map<number, Over>;
 interface Thing {
   id: string;
   what: 'prop' | 'plot' | 'tree';
@@ -41,6 +45,7 @@ interface Thing {
   to: number;
   at: Heights;
 }
+const whole = (k: number, lo: number, hi: number): Over => [lo, hi, cellX(k) - CELL / 2, cellX(k) + CELL / 2, cellZ(k) - CELL / 2, cellZ(k) + CELL / 2];
 /** The lowest and highest point of a model over each cell, from points strewn on its triangles. */
 function heights(object: THREE.Object3D, base?: THREE.Matrix4): Heights {
   const out: Heights = new Map();
@@ -58,14 +63,21 @@ function heights(object: THREE.Object3D, base?: THREE.Matrix4): Heights {
         if (base) v.applyMatrix4(base);
       });
       if (Math.max(a.x, b.x, c.x) < X0 || Math.min(a.x, b.x, c.x) > X1 || Math.max(a.z, b.z, c.z) < Z0 || Math.min(a.z, b.z, c.z) > Z1) continue;
+      const [tx0, tx1, tz0, tz1] = [Math.min(a.x, b.x, c.x), Math.max(a.x, b.x, c.x), Math.min(a.z, b.z, c.z), Math.max(a.z, b.z, c.z)];
       const m = Math.min(400, Math.max(1, Math.ceil(Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)) / 0.35)));
       for (let i = 0; i <= m; i++)
         for (let j = 0; i + j <= m; j++) {
           p.set(0, 0, 0).addScaledVector(a, i / m).addScaledVector(b, j / m).addScaledVector(c, (m - i - j) / m);
           const k = key(p.x, p.z);
           const h = out.get(k);
-          if (!h) out.set(k, [p.y, p.y]);
+          const [u, v] = [Math.floor(p.x / CELL) * CELL, Math.floor(p.z / CELL) * CELL];
+          const [x0, x1, z0, z1] = [Math.max(u, tx0), Math.min(u + CELL, tx1), Math.max(v, tz0), Math.min(v + CELL, tz1)];
+          if (!h) out.set(k, [p.y, p.y, x0, x1, z0, z1]);
           else {
+            if (x0 < h[2]) h[2] = x0;
+            if (x1 > h[3]) h[3] = x1;
+            if (z0 < h[4]) h[4] = z0;
+            if (z1 > h[5]) h[5] = z1;
             if (p.y < h[0]) h[0] = p.y;
             if (p.y > h[1]) h[1] = p.y;
           }
@@ -130,9 +142,10 @@ if (site.trees.length) {
     const R = h * 0.42;
     for (let u = -R; u <= R; u += 0.25) for (let v = -R; v <= R; v += 0.25) {
       const d = Math.hypot(u, v) / R;
-      if (d < 1) at.set(key(x + u, z + v), [y + h * (0.6 - 0.35 * Math.sqrt(1 - d * d)), y + h * (0.6 + 0.4 * Math.sqrt(1 - d * d))]);
+      const k = key(x + u, z + v);
+      if (d < 1) at.set(k, whole(k, y + h * (0.6 - 0.35 * Math.sqrt(1 - d * d)), y + h * (0.6 + 0.4 * Math.sqrt(1 - d * d))));
     }
-    at.set(key(x, z), [y, y + h]);
+    at.set(key(x, z), whole(key(x, z), y, y + h));
     for (const e of region.eras) if (score > 1 - e.env.treeCover) things.push({ id: `woodland ${x.toFixed(0)},${z.toFixed(0)} h${h.toFixed(0)}`, what: 'tree', from: e.from, to: e.to, at });
   }
 }
@@ -166,6 +179,7 @@ for (const [k, l] of cells) {
       const [p, q] = [s.at.get(k)!, t.at.get(k)!];
       const share = Math.min(p[1], q[1]) - Math.max(p[0], q[0], floor);
       if (share < 0.25) continue;
+      if (Math.min(p[3], q[3]) - Math.max(p[2], q[2]) < 0.03 || Math.min(p[5], q[5]) - Math.max(p[4], q[4]) < 0.03) continue;
       const id = `${l[i]}|${l[j]}`;
       let h = hits.get(id);
       if (!h) hits.set(id, (h = { a: l[i], b: l[j], cells: new Map(), top: 0 }));

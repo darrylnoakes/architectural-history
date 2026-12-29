@@ -41,9 +41,10 @@ const hit = (t: Taken, x: number, z: number, m: number): boolean => {
   const [dx, dz] = [x - t.x, z - t.z];
   return Math.abs(dx * t.cos - dz * t.sin) < t.w + m && Math.abs(dx * t.sin + dz * t.cos) < t.d + m;
 };
-/** Which circles of ground are free all through these years. The bed of the wadi and the sides of the mound never are. */
-export const freeIn = (from: number, to: number, o?: { slopes?: boolean; hard?: boolean }): ((x: number, z: number, m: number) => boolean) => {
-  const here = list.filter((t) => t.from < to && t.to > from && !(o?.hard && t.soft));
+/** Which circles of ground are free all through these years. The bed of the wadi and the sides of the mound never are.
+ * `hard` leaves the groves and the vineyards out of account, `groves` asks for them alone. */
+export const freeIn = (from: number, to: number, o?: { slopes?: boolean; hard?: boolean; groves?: boolean }): ((x: number, z: number, m: number) => boolean) => {
+  const here = list.filter((t) => t.from < to && t.to > from && !(o?.hard && t.soft) && !(o?.groves && !t.soft));
   return (x, z, m) => {
     if (Math.abs(z - riverZ(x)) < 9 + m) return false;
     if (!o?.slopes) {
@@ -58,3 +59,26 @@ export const nearIn = (from: number, to: number): ((x: number, z: number, m: num
   const homes = list.filter((t) => t.home && t.from < to && t.to > from);
   return (x, z, m) => homes.some((t) => hit(t, x, z, m));
 };
+
+/** Trees and hedges set one by one, so that a later one keeps clear of an earlier one: the middle, how far the crown reaches, and the years. */
+interface Planted {
+  x: number;
+  z: number;
+  r: number;
+  from: number;
+  to: number;
+}
+export const PLANTED: Planted[] = [];
+export const plant = (x: number, z: number, r: number, from: number, to: number): void => {
+  PLANTED.push({ x, z, r, from, to });
+};
+/** Which crowns of radius `r` would stand clear of everything planted so far in these years. */
+export const clearIn = (from: number, to: number): ((x: number, z: number, r: number) => boolean) => {
+  const here = PLANTED.filter((t) => t.from < to && t.to > from);
+  return (x, z, r) => !here.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + r);
+};
+/** The ground of the plots in each of their years, for the engine's woodland to keep off (site.ts). */
+export const PLOT_GROUND: Block[] = plots.flatMap((p) => [...new Set(stays(p).map((s) => sizeOf(p.lineage, s.stage).join()))].map((k) => {
+  const [w, d] = k.split(',').map(Number);
+  return block(p.x, p.z, w, d, p.rotY);
+}));

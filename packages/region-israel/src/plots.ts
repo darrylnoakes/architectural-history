@@ -121,8 +121,9 @@ const pieces: Plot[] = [
   only('villa', 'grove-mansion', -300, Z.jaffa + MAIN + 20.8, N, ['grove-mansion'], { since: 1890, keep: 'grove-mansion' }),
   only('water', 'grove-well', -347, Z.jaffa + MAIN + 17.4, N, ['grove-well'], { since: 1882, keep: 'grove-well' }),
   // ---- the colony
-  // (their trees stand behind the pavement; the four yards just fill the ground between the avenue and the station street)
-  ...[-411.9, -368.3, -324.7, -281.1].map((x, i) => only('quarter', `colony-street-${i + 1}`, x, Z.colony - 17, S, ['colony-street'], { since: 1883, lag: [0, 0.16, 0.45, 0.8][i], keep: 'colony-street' })),
+  // (their trees stand behind the pavement; the four yards just fill the ground between the avenue and the station
+  // street, 43.48 m apart, so that the fence between two of them is one fence and not two)
+  ...[-411.72, -368.24, -324.76, -281.28].map((x, i) => only('quarter', `colony-street-${i + 1}`, x, Z.colony - 17, S, ['colony-street'], { since: 1883, lag: [0, 0.16, 0.45, 0.8][i], keep: 'colony-street' })),
   only('synagogue', 'colony-synagogue', -410, 240, SYNAGOGUE, ['colony-synagogue'], { since: 1889, keep: 'colony-synagogue' }),
   only('school', 'colony-school', -366, Z.colony + MAIN + 15.2, N, ['colony-school'], { since: 1889, keep: 'colony-school' }),
   only('works', 'colony-winery', -399, Z.colony2 + STREET + 22, N, ['colony-winery'], { since: 1890, keep: 'colony-winery' }),

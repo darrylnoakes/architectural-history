@@ -130,6 +130,8 @@ export function lowTree(L: Layers, kind: LowTree, x: number, y: number, z: numbe
   L.heap(c, f, 0, 0, [[0, 0.3 * h], [0.4 * h, 0.44 * h], [0.42 * h, 0.66 * h], [0.2 * h, 0.92 * h], [0, h]], 6, 0.9);
   L.heap(tint(c, 0.04), f, 0.26 * h, 0.12 * h, [[0, 0.36 * h], [0.26 * h, 0.52 * h], [0, 0.82 * h]], 5);
 }
+/** How far the crown of a low tree reaches from its trunk, for its height. */
+export const crown = (kind: LowTree, h: number): number => h * (({ pine: 0.27, gum: 0.24, cypress: 0.1, palm: 0.33, bush: 0.75 } as Partial<Record<LowTree, number>>)[kind] ?? 0.46);
 /** A clump of prickly pear, about 45 triangles. */
 export function lowPear(L: Layers, x: number, y: number, z: number, k: number): void {
   for (let i = 0; i < 4; i++) {

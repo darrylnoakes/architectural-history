@@ -46,4 +46,3 @@ rail/street | railway-* | * | 25 | level crossings, with their planks and ramps 
 scenery/street | motorway-carriageways | * | - | the two carriageways are drawn wider than the engine's road beneath them
 
 # ---- fields
-scenery/scenery | fields-vines-* | fields-terraces-* | 15 | vines on the terraces, a row close to a wall here and there
