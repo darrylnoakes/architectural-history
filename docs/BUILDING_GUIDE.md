@@ -1077,6 +1077,265 @@ Painted leaves and the blocks of screen walls are most of what a Ptolemaic front
 - No figures, faces or writing, on walls, statues or shop signs. That holds for Hathor, for sphinxes and for Quranic bands: a plain band of
   colour stands for them.
 
+## Levantine stone, vaults and colonies
+
+The kit's sixth set of additions, for a town in the foothills between the coast and Jerusalem from about
+3300 BC to today. The methods are in `packages/kit/src/levantine.ts`, the props in `levantine-props.ts`. The square
+minaret is a form of `b.minaret`. Read the exemplar `packages/region-israel/src/extras/four-room-house.ts` first, then
+look at the pieces in `kit-demo.ts` beside it (`gate-demo`, `high-place-demo`, `masonry-demo`, `press-demo`, `vault-demo`,
+`colony-demo`).
+
+Settle two things first: what it is built of, and how we know. Before the Romans a house is field stone below and mud
+brick above under a flat earth roof, and nothing above ground is arched, apart from a few brick gates of about
+1750 BC. Squared stone belongs to the crown in the Iron Age, and to temples and the rich until much later. The stone house
+under a cross vault, which everybody thinks of as ancient, begins about 1100 AD.
+
+### Masonry
+
+`b.ashlar(w, h, d, colour, o)` is a block of wall laid in stones, w × d at the foot and h high. **`d: 0` is only the skin**, to
+lay on the face of something you already have (`at` is the middle of its foot, `facing` turns it). `manner`:
+
+| manner | what it is | when |
+|---|---|---|
+| `'rubble'` | field stones with small stones in the gaps | every age; houses, footings, terraces |
+| `'header-stretcher'` | long and short blocks in turn, flat faces | royal building of the Iron Age, about 900 to 600 BC |
+| `'drafted'`, `boss: 'fine'` | a sunk margin round a flat raised face | Herod's time |
+| `'drafted'`, `boss: 'rough'` | the same with the middle left rough | Hasmonean, then again Crusader |
+| `'tooled'` | small courses with a bulging face ("tubza") | public buildings of 1920 to 1948, better houses from 1880 |
+| `'block'` (default) | plain large courses | Roman to Ottoman |
+| `'plain'` | no joints | plaster, or to save triangles |
+
+- `openings: [{ side, x, sill, w, h, shape, color, reveal, through, surround }]` are real recesses. The stones stop at them. `x` runs to
+  the right as seen from outside. `color: null` leaves one open, `through` cuts through the wall.
+- `upper: { from, color }` changes to mud brick or plaster above that height: footing and wall in one call.
+- `course` and `stone` set the size. `stones` (260) is the most that are drawn: on a bigger wall they grow, so a
+  long rubble wall wants to be cut into lengths, or given a higher `stones`.
+- `only: ['+z', '-x']` lays stones on the sides that are seen and leaves the rest plain. `ruin` breaks the top.
+- `stripes` colours every other course, joints and all. Use it instead of `b.ablaq` where both stones should show joints, and
+  `b.ablaq` for cheap flat stripes or striped voussoirs. Do not lay one over the other.
+
+```ts
+b.ashlar(9, 4, 7, P.fieldStone, { manner: 'rubble', upper: { from: 1, color: P.mudPlasterLevant }, openings: [{ w: 1, h: 1.9 }] });
+b.ashlar(12, 6, 0, P.melekeLimestone, { at: [0, 0, 5.01], manner: 'drafted', course: 1 });
+```
+
+The same settings (`manner`, `course`, `stone`, `boss`, `stones`, `stripes`, `joint`, `seed`) work on `casemateWall`, `chamberGate`, `crossVault` and `barrelVault`.
+The vaults are plain unless you give a `manner`.
+
+### Walls, gates and ramparts
+
+- `b.casemateWall(len, h, colour, o)` runs along X with the enemy at +Z. `form` `'casemate'` (default: two walls with rooms
+  between, `t` over all, `bay` long, `doors: true` or a list of rooms), `'solid'`, or `'offset'` (a solid wall that steps
+  out and in by `step`). `brick: { from, color }`, `parapet` `'plain'`, `'merlons'` or `'none'`, `ruin`. The ends are square: let one run half a
+  metre into a gate or tower. `roof: false` shows the rooms.
+- `b.chamberGate(w, d, h, colour, o)`: a passage (`passage` 4.2 wide, `passageH` 3.6) between `chambers` 2, 4 or 6 rooms, counted on both sides together.
+  `towers`, `jamb` (the colour of the squared stone at the pier ends), `benches`, `drain`, `outer` (a gatehouse in front), `ruin`. For
+  the Middle Bronze Age: `head: 'arch'`, `slabs: true`, brick almost to the ground, `towers: false`.
+- `b.rampart(len, h, o)`: an earth bank, its outer slope at +Z. `at` is the middle of the **flat top's width**, at ground level. `angle` 25 to 40, `top` its width, `plaster`,
+  `footing`, `strata` for the layers at a cut end, and `radius`, `start`, `sweep` for a ring. `rampartRun(h, o)` returns `{ out, back }`, how far it
+  reaches on each side. `b.batterWall` and `b.stoneBase` lean far less and are for masonry, not earth.
+
+```ts
+b.rampart(40, 5, { top: 7, angle: 32 });
+b.casemateWall(40, 5, P.fieldStone, { at: [0, 5, 0], t: 4.5, brick: { from: 1.6, color: P.mudBrickCanaan }, parapet: 'merlons' });
+b.chamberGate(17, 18, 6.5, P.fieldStone, { chambers: 6, ruin: 0.8, jamb: P.melekeLimestone });
+```
+
+### High places, capitals and pillars
+
+- `b.standingStone(h, colour, { form: 'pillar' | 'slab', head: 'round' | 'flat' | 'point', lean, seed })`. Give each its own `seed`.
+- `b.hornedAltar(w, colour, { form: 'court' | 'incense' })`. The large one is built of blocks, the small one is a single stone about 0.3 m wide.
+- `b.voluteCapital(w, colour, { pier, pilaster, relief })`: with `pier` it stands on a square pier of that height and `at` is the pier's foot. Royal
+  buildings of the ninth to seventh centuries BC only.
+- `b.pillarRow(len, h, colour, { axis, n, size, between, gaps, lintel })`: the stone posts of a four-room house or storehouse. `between` is `'wall'`,
+  `'troughs'` or `'none'`, and `gaps` lists the spaces left free to walk through.
+
+### Rock-cut fronts, pits and ritual baths
+
+`b.rockFront(w, h, colour, o)` is a quarried face with an uneven top and a body behind it. `door` is `'plain'`, `'frame'`, `'porch'` or `'arch'`, or
+`{ kind, x, w, h, over }`, or a list of them, or `false`. A porch takes `over` `'gable'` or `'frieze'`. Put two or three side by side with different seeds for a cliff.
+`court: { w, d, depth }` sinks a forecourt with steps. It only suits level ground, since the hole follows the slope and the paving
+does not: on a hillside leave it out and raise two `b.ashlar` walls beside the door.
+
+`b.cutPits(pits, o)` makes any hole with upright sides. It calls `b.dig` for you, draws the walls, floor, steps and water, and covers the
+sloping edge of the dig with a margin of paving or bare rock (`margin`, at least 1.8 m).
+
+```ts
+b.cutPits([{ w: 4, d: 6, depth: 3, water: 1.2, color: P.cisternPlaster, steps: { side: '+z', w: 1.2 } }], { rough: false, paving: P.mizziLimestone });
+```
+
+| what | how |
+|---|---|
+| cistern | one pit, `round` or square, `closed: !b.cutaway` with a small `mouth`, and `cisternHead` over it. In the town only the mouth shows; looked at closely it is open |
+| cave or underground press | one pit 3 to 4 m deep, `color: P.chalkCut`, `closed: !b.cutaway`, with steps; stand the `beamPress` on its floor in a group at y = -depth |
+| tunnel or shaft of a water system | a deep narrow pit for the shaft and a long one for the tunnel, meeting. Leave out the shared wall with `skip` |
+| ritual bath | `b.mikveh(w, d, depth, o)` |
+| stepped public pool | `b.tank`, as in India |
+
+A dig opens the ground from above: nothing can be hollowed out sideways under standing ground. So a tunnel is an open
+trench in the cutaway and closed in the town. Water drawn by these methods has its own surface, given as a depth below the ground. The
+flat water of a town canal, at y = -1.2, does not enter into it. If you call `b.dig` yourself, set the walls 0.05 m inside the outline and pave over the slope.
+
+`b.mikveh(w, d, depth, { divider, water, cover })`: steps across the full width from the +Z end. `cover` is `'vault'`, `'flat'` or `'none'`. They become common about 100 BC.
+
+### Floors and presses
+
+`b.mosaicFloor(w, d, o)` is a thin panel, 0.05 m above `at`. `field` is `'plain'`, `'grid'`, `'scales'`, `'medallions'`, `'panels'`, `'wheel'` or
+`'carpet'`; `borders` lists `'line'`, `'twist'`, `'wave'` and `'meander'` from the outside in. Colours are `ground` and `colors`. No figures and no
+letters: say on the card what the medallions held.
+
+- `b.winePress(w, d, o)`: `form: 'rock'` (3 to 5 m, any age) or `'built'` (up to 14 m, Byzantine), with the vats at +Z. `floor` is a plaster colour or a mosaic field;
+  `press` adds the socket of a screw, `vats` 1 or 2, `bins` the small compartments.
+- `b.beamPress({ len, weights, wall })` (Iron Age to 1900), `b.crushBasin(r)` (from the Hellenistic period),
+  `b.screwPress({ kind: 'timber' | 'iron' })` (Roman on; iron after about 1870).
+
+### Vaults
+
+`b.crossVault(w, d, h, colour, o)`: **w and d are one bay, from the middle of one wall to the middle of the next**, so the outside is one wall
+thickness `t` bigger. h is the height of the flat roof. `crossVaultSize(w, d, h, o)` returns `{ w, d, roof, xs, zs, spring }` for whatever stands on it or beside it.
+
+- `bays: [nx, nz]`, or lists of widths for a nave between narrower aisles: `[[3, 6, 3], 3]`.
+- `arch` `'pointed'` or `'round'`, `spring` its height, `rib` for ribs under it, `cluster` for half-columns on the piers.
+- `sides: { '+z': 'open' }`, or `{ kind: 'door', w, h, shape }`, or a list with one entry to a bay, left to right as seen from outside.
+  Kinds: `'open'`, `'wall'`, `'door'`, `'window'`, `'none'` (to join another range).
+- `roof: 'domed'` is the village roof, a shallow swelling over each bay. `'flat'` has a `parapet`, `'none'` shows the back of the vault.
+- `ruin`, and `open` to take the roof off some bays or all.
+
+`b.barrelVault(w, len, h, colour, o)` runs along Z. `lights` are square holes in the crown, `shops` rows of them down the sides, `front` and `back` the ends. Use `b.brickVault` for
+Roman and Byzantine brick or for several small barrels in a row.
+
+```ts
+b.crossVault(4.6, 4.6, 4.4, P.mizziLimestone, { bays: [2, 1], roof: 'domed', manner: 'block' });                                  // a house
+b.crossVault(4.4, 4.4, 5.6, P.mizziLimestone, { bays: [3, 1], sides: { '+z': 'open', '-z': 'wall' }, roof: 'flat' });             // a porch
+b.crossVault(6, 5, 10, P.melekeLimestone, { bays: [2, 3], cluster: true, rib: 0.2, manner: 'drafted', sides: { '+z': 'open' } });  // a church
+b.barrelVault(4.4, 18, 5.6, P.mizziLimestone, { bays: 4, lights: 0.8, shops: { d: 2.4 } });                                       // a market street
+b.minaret(3, 27, P.mizziLimestone, { form: 'square', storeys: 5 });                                                             // the White Tower
+```
+
+In `b.minaret`, `form: 'square'` takes `storeys`, `buttress` and `niches`, and r is half the width of the shaft.
+
+### Colonies and the modern town
+
+- `b.tripleArch(w, h, colour, { shape, balcony, shutters, doors })`: the window of a central-hall house. The wall behind it can stay
+  whole: the group stands about 0.2 m out from it. `b.ironBalcony(w, d, colour, o)` is the balcony alone.
+- The red pyramid roof is the ordinary `b.hip` or `b.pyramid` in `P.marseillesTile`, 25 to 30 degrees, with a 0.4 m overhang.
+- `b.waterTower(h, colour, { form })`: `'stone'` about 1900, `'legs'` 1920 to 1950, `'mushroom'` from 1960.
+- `b.stockade(w, d, h, { posts, gate, wire })` and `b.watchTower(h, o)`: 1936 to 1939, stockade 3 to 3.5 m high, tower about 12 m. The searchlight shines at night.
+- `b.ribbonWindow(len, h, { pane, hood, turn })`, `b.balconyBand(len, depth, colour, { round, slot, rail })`, `b.stairWindow(w, h, o)` lie on a wall as `b.window` does.
+  Stilts are `b.pillars` under a raised box.
+- `b.safeRooms(w, d, colour, { floors, storey })`: a stack of concrete rooms added to an older block, after 1992.
+
+### Pieces from other traditions
+
+| piece | use here | settings |
+|---|---|---|
+| `b.mudRoof` | every flat earth roof to about 1900 | `logs` is how far the ends show, in metres |
+| `b.batterWall`, `b.mudDome`, `b.silo` | granaries, brick towers | Egyptian colours replaced by `P.mudBrickCanaan` |
+| `b.archway`, `b.arcade` | arches from the Romans on | `'round'` to 700, `'pointed'` after |
+| `b.indoDome` | shrines, mosques, soap-works | `'hemisphere'`, plaster, on an eight-sided drum |
+| `b.ablaq`, `b.pishtaq`, `b.kangura` | Mamluk fronts | red and cream, `recessForm: 'stalactite'` |
+| `b.jali`, `b.mashrabiya` | window grilles, projecting windows | few: this was a country town |
+| the classical orders | temples, synagogues, basilicas | local limestone, Corinthian, shafts often plain |
+| `b.tank`, `b.ghatSteps` | public pools | plain walls |
+| `column` in pairs, `b.colonnade` | colonnaded street | Roman and Byzantine only |
+
+### Settings by period and type
+
+| | methods | settings |
+|---|---|---|
+| Early Bronze broad room | `ashlar` `'rubble'` with `upper`, `mudRoof` | door in the **long** side, floor a step down, a bench round the walls |
+| Early Bronze town wall | `casemateWall` `'solid'` | 3 to 8 m thick in life, `brick`, half-round towers from `b.cyl` |
+| Middle Bronze ramparts and gate | `rampart`, `chamberGate` | `angle` 30, plastered; `chambers: 6`, `head: 'arch'`, `slabs` |
+| Middle Bronze tower temple | `ashlar` `'rubble'`, d large | walls 3 to 5 m thick, two front towers, `standingStone` before the door |
+| four-room house | see the exemplar | 10 × 12 m, stone to 1 m, brick above |
+| Iron Age wall and gate | `casemateWall`, `chamberGate` | walls 4 to 5 m over all; 6, then 4, then 2 chambers is only a rough order |
+| pillared storehouse | `pillarRow` twice, `ashlar` | three long aisles, `between: 'troughs'`; some scholars say stables |
+| royal building | `ashlar` `'header-stretcher'`, `voluteCapital` | pilasters and piers, flat lintels |
+| Hellenistic and Herodian house | `ashlar`, `mudRoof`, `mikveh` | courtyard, painted plaster `P.frescoRed`, `P.frescoOchre` |
+| tomb of 100 BC to 70 AD | `rockFront`, `rollingStone`, `ossuary` | plain square door for most; porch for the rich. Round closing stones were rare |
+| Roman town | the classical orders, `mosaicFloor`, `milestone` | `'panels'` or `'plain'`; `ashlar` `'block'` |
+| Byzantine church, synagogue | basilica of thin walls, `b.gable` in timber and tile | `mosaicFloor` `'medallions'`, or `'wheel'` in a synagogue. **No stone vaults over the nave** |
+| Byzantine press | `winePress` `'built'`, `beamPress`, `screwPress` | large, mosaic or plaster, two vats |
+| early Islamic mosque and house | `b.arcade` `'pointed'`, `mosaicFloor` `'carpet'`, `cutPits` | open court, slightly pointed arches, cistern on piers |
+| Crusader church and castle | `crossVault`, `barrelVault` | `'pointed'`, `cluster`, `ashlar` `'drafted'` `'rough'` for castles, fine blocks for churches |
+| Mamluk bridge, khan, shrine, minaret | `b.archway`, `crossVault` `'open'` round a court, `b.indoDome`, `minaret` `'square'` | pointed arches, few stripes |
+| Ottoman house | `crossVault` 1 to 6 bays, `roof: 'domed'` | `t` 0.9 to 1.2, small windows, outside stair |
+| soap works, khan, market | `crossVault` in long ranges, `barrelVault` with `shops` | round arches from about 1800 |
+| central-hall house, 1870 to 1925 | `tripleArch`, `ironBalcony`, `ashlar` `'tooled'` or `'block'` | red pyramid roof, shutters |
+| colony | plastered boxes with `b.gable`, `waterTower` `'stone'` | `P.marseillesTile`, one storey, a yard behind |
+| kibbutz, stockade | `stockade`, `watchTower`, `waterTower` `'legs'`, `tent` | huts in a double row |
+| International Style | `ribbonWindow`, `balconyBand`, `stairWindow` | `P.whiteCityPlaster`, two to four storeys, stilts from about 1934 |
+| transit camp | `tent` `'ridge'`, `tinHut` | strict rows, bare earth |
+| public housing | long boxes, `b.pillars`, `solarHeater` | `P.shikunPlaster`, small windows, four storeys |
+| towers of today | the modern slab pieces, `balconyBand` | `P.stoneCladding`; new blocks have the safe room inside, so no `safeRooms` |
+
+### Props
+
+Plants: `oliveTree(b, h, at, { ancient, seed })`, `carob`, `oakTree`, `citrusTree(…, { fruit })`, `eucalyptus`, `pricklyPear(b, h, at, { w })`,
+`vineRow(b, len, at, rotY, { trellis })`. `h` is the height. Prickly pear and eucalyptus are newcomers (after about 1550 and 1880).
+
+Animals and the farm: `sheep`, `goat` (`{ grazing }`), `tabun({ r, lit })`, `threshingFloor(b, r, at, { heap })`, `roofRoller`, `cisternHead({ r, h, trough, lid })`.
+Stone: `milestone`, `rollingStone(b, r, at, rotY)`, `ossuary`, `sarcophagus({ garland })`.
+Huts and vehicles: `tent({ kind: 'goat-hair' | 'ridge' })`, `tinHut({ roof })`, `coach({ horses })`, `bus({ modern })`, `tractor({ cab })`, `jeep({ top })`,
+`solarHeater({ upright })`.
+
+From earlier regions, unchanged: `pine`, `datePalm`, `acacia`, `tamarisk`, `donkey`, `camel`, `cow`, `saqiya`, `waterJars`, `roofTank`, `satelliteDish`,
+`utilityPole`, `car`.
+
+### Palette
+
+Stone: `mizziLimestone` (the everyday hard limestone), `melekeLimestone` (finer and paler), `nariChalk`, `chalkCut` (underground), `kurkarSandstone` (coast), `fieldStone`,
+`basaltGalilee`. Earth and brick: `mudBrickCanaan`, `mudPlasterLevant`, `terraRossa`, `hamraSoil`, `rendzinaSoil`, `wadiGravel`. Plaster: `limePlasterLevant`, `cisternPlaster`,
+`vaultPlaster`, `frescoRed`, `frescoOchre`. Mosaic: `mosaicWhite`, `mosaicBlack`, `mosaicRed`, `mosaicOchre`, `mosaicBlue`. Timber and cloth: `cedarBeam`,
+`stockadeTimber`, `khakiCanvas`, `goatHair`. After 1870: `marseillesTile`, `shutterBlueLevant`, `doorGreenLevant`, `silicateBrick`, `whiteCityPlaster`,
+`whiteCityCream`, `shikunPlaster`, `stoneCladding`, `tinSheet`, `asbestosSheet`, `solarGlass`. Growing things: `oliveLeaf`, `citrusLeaf`, `vineLeaf`, `winterGrass`,
+`summerGrass`, `bathaScrub`, `barleyField`.
+
+`P.fieldStone` is not `P.fieldstone`, which is the older New England colour. The lower-case one type-checks too.
+
+### Triangle costs
+
+| piece | triangles |
+|---|---|
+| `ashlar`, a face 8 × 4 m: `'header-stretcher'`, `'drafted'`, `'block'` | 130, 170, 190 |
+| the same: `'drafted'` rough, `'tooled'`, `'rubble'` | 530, 860, 900 |
+| `ashlar` box 8 × 6 × 4 m in rubble; with `upper` from 1 m | 1,270; 820 |
+| `casemateWall`, 20 m | 1,800 to 2,100 |
+| `chamberGate` with towers; as a ruin | about 7,000; 4,200 |
+| `rampart`, 20 m; with `masonry: 'plain'` | 480; 80 |
+| `standingStone`, `hornedAltar`, `voluteCapital`, `pillarRow` of six | 75, 110 to 125, 650, 130 |
+| `rockFront` plain or framed; with a porch | 150 to 200; 430 |
+| `cutPits`, one pit; `mikveh` open, vaulted | 90; 100, 300 |
+| `mosaicFloor` 5 × 6.4 m: most fields; `'medallions'`; `'scales'` | 150 to 380; 490; 1,560 |
+| `winePress` in rock; built, 9 × 11 m with mosaic | 150; 930 |
+| `beamPress`, `crushBasin`, `screwPress` | 1,050, 230, 690 to 780 |
+| `crossVault`, one bay; with `manner: 'block'` | 520; 1,170 |
+| `crossVault` 3 × 3; 2 × 6 with ribs | 2,150; 2,820 |
+| `barrelVault` 14 m; 16 m with shops | 650; 830 |
+| square minaret, 26 m | 2,270 |
+| `tripleArch` with balcony and shutters; `ironBalcony` 3 m | 1,160; 360 |
+| `waterTower` `'legs'`, `'mushroom'`; `'stone'` | 690, 630; 2,900 |
+| `stockade` 28 × 24 m; `watchTower` | 1,910; 780 |
+| `ribbonWindow` 5 m, `balconyBand`, `stairWindow`, `safeRooms` of eight floors | 100, 95, 230, 340 |
+| trees; `citrusTree`, `vineRow` 10 m | 200 to 340; 110 to 120 |
+| `sheep`, `goat`, `tinHut`, `tabun`, `cisternHead` | about 100 each |
+| `bus`, `jeep`, `tractor`, `coach` | 490, 550, 660, 760 |
+| `solarHeater` | 26 |
+| the four-room house, complete | about 4,900 |
+
+### Pitfalls
+
+- **Rubble is the dearest wall.** Lay it with `only` on the faces that are seen, use `upper` so it stops at a metre, and lower `stones`. From the air 120 to 170 on a side look the same as 260.
+- **Walls that share a plane.** Two blocks of wall whose faces are in one plane show a seam, since each has its own slight tint. Give them the same colour with
+  `jitter: false`, and let them meet, not overlap: overlapping faces flicker.
+- **The size of a vault.** `crossVault(5, 5, …)` with `t: 0.9` is 5.9 m outside. Ask `crossVaultSize`.
+- **A bay too low for its arch.** The arch rises at least half the span, so h must be more than that plus the springing. A 6 m bay needs a roof at about 6 m, or a lower `spring`.
+- **Panes in front of stones.** Rough manners stand up to 0.07 m proud of the wall. Use `openings` rather than laying a flat window on the face; for a `b.window` on such a wall move it out 0.1 m.
+- **Digging.** A pit follows the ground of the town, the paving round it is flat: keep pits off steep plots. Keep 2 m free round each for the margin, and never dig under another plot.
+- **Night.** Openings filled with `P.windowDark` may light up. For a ruin, a tomb or a storeroom give the opening another dark colour, or `null`.
+- **Mosaics.** Do not lay a floor and a mosaic at the same height. The panel is already 0.05 m thick: set it on the floor, not in it.
+- **Merlons and arches on early walls** are guesses. Nothing of the tops of these walls survives here; say so on the card.
+
 ## Accuracy
 
 This is a learning tool. Dates, terms and claims on the card must be right for **the region**:

@@ -5,7 +5,7 @@ town followed through its whole history. Every plot keeps its purpose while its 
 in the manner of each age, so you can watch a family home go from Iron Age hut to low-energy flats
 without leaving the spot.
 
-Eight regions are built:
+Nine regions are built:
 
 - **England**: a market town on a river, 500 BC to today. 128 buildings. The Roman town falls into
   ruin and is forgotten; almost everything is rebuilt again and again. From 1850 it spreads:
@@ -85,6 +85,23 @@ Eight regions are built:
   the mound, and then come a railway and its bridge, a sugar factory, a barrage, schools and a
   hotel on the corniche. When the High Dam ends the flood, red-brick frame houses go up over the
   fields along every road and canal, and an aluminium smelter stands in the desert.
+- **Israel**: a town of the inner coastal plain where the road from Egypt to Damascus crosses the
+  road from Jaffa up to Jerusalem, 3300 BC to today. 138 buildings. It is two towns, and then a
+  third. The first is on a mound above a spring: a walled village, a Canaanite city behind an
+  earth rampart with a row of standing stones, a governor's house under Egypt, and a border town
+  of Israel and Judah with a chambered gate, pillared houses and a tunnel down to the water. The
+  mound is left for the crossroads below, where a Roman city has a colonnaded street, a bath, a
+  house with a mosaic floor, a synagogue and the church of a martyr. About 715 a caliph lays out a
+  new capital beside it, a square of straight streets round a white mosque over cisterns; the
+  earthquakes of 1033 and 1068 leave half of it in ruin. Crusaders build a cathedral and a keep
+  in the hills, the Mamluks a bridge with lions on it and a tall square minaret, and four Ottoman
+  centuries fill the lanes with vaulted stone houses, a khan and soap works among the olives.
+  From 1883 a farming colony with red tiled roofs and a winery stands on a rise of red sand to
+  the south-west, and then come the railway, orange groves, a British police fort and a stockade
+  farm. In July 1948 Israeli forces take the town, and on the army's order most of its Arab
+  inhabitants are expelled; immigrants are housed in a camp of tents and huts and then in estates
+  of plain blocks, and much of the old town is pulled down. Towers, a motorway and a fast railway
+  come last. The mound is a park, with its gate and its stones dug out.
 
 What you can do in any of them:
 
@@ -138,6 +155,7 @@ packages/
   region-japan/      And for Japan: 120 buildings in seventeen lineages.
   region-india/      And for India: 124 buildings in eighteen lineages.
   region-egypt/      And for Egypt: 125 buildings in eighteen lineages.
+  region-israel/     And for Israel: 138 buildings in twenty lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.
@@ -148,6 +166,7 @@ docs/
   LINEAGES-japan.md  The brief for Japan.
   LINEAGES-india.md  The brief for India.
   LINEAGES-egypt.md  The brief for Egypt.
+  LINEAGES-israel.md The brief for Israel.
   REGIONS.md         How regions fit the platform, and the plan for further ones.
 tools/
   shot.mjs           Screenshots of buildings from the gallery page, for authoring.
@@ -186,7 +205,7 @@ next step up, waiting longer after each try that fails (`apps/town/src/world/pac
 on a device set to reduce motion. Choosing one of the three by name holds to it.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan`, `?r=india` or `?r=egypt` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
+`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan`, `?r=india`, `?r=egypt` or `?r=israel` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
 
 ## Ideas for later
 

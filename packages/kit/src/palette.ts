@@ -326,6 +326,70 @@ export const P = {
   cottonField: 0x8a9f69,
   nileWater: 0x728c74,
   nileFlood: 0x8f7152,
+  // --- Levantine stones and earths (the hills, the foothills and the coastal plain)
+  /** Hard hill limestone: a pale cream-grey that weathers honey and grey, neither yellow nor white. */
+  mizziLimestone: 0xcfc3a8,
+  /** The softer, whiter building stone of the hills, for dressed and royal work. */
+  melekeLimestone: 0xe0d5bc,
+  /** The chalky crust over the soft rock of the foothills, and the same rock freshly cut underground. */
+  nariChalk: 0xdad2bf,
+  chalkCut: 0xebe6d9,
+  /** Cemented dune sand of the coast: a brownish, sandy yellow. */
+  kurkarSandstone: 0xbfa274,
+  /** Stones picked off the fields: grey, lichened, unworked. */
+  fieldStone: 0xb0a793,
+  basaltGalilee: 0x514e4c,
+  /** Sun-dried brick of tell earth: grey-brown. */
+  mudBrickCanaan: 0xa38e73,
+  mudPlasterLevant: 0xc2b091,
+  limePlasterLevant: 0xe8dfcb,
+  /** Hydraulic plaster of old cisterns and pools: grey, with a pink cast from crushed pottery. */
+  cisternPlaster: 0xb8a9a0,
+  terraRossa: 0x96523a,
+  hamraSoil: 0xb66a42,
+  rendzinaSoil: 0xb6ac99,
+  cedarBeam: 0x7c5a41,
+  // --- Levantine floors and painted plaster
+  mosaicWhite: 0xe5dece,
+  mosaicBlack: 0x47433f,
+  mosaicRed: 0xa35c49,
+  mosaicOchre: 0xc89f5e,
+  mosaicBlue: 0x748898,
+  frescoRed: 0x984636,
+  frescoOchre: 0xd1a256,
+  // --- Levantine houses, 1100 to 1920
+  /** Lime plaster on vaulted roofs and inside them: a warm white, greyed by rain. */
+  vaultPlaster: 0xe0d7c4,
+  shutterBlueLevant: 0x6c97aa,
+  doorGreenLevant: 0x4f7d6b,
+  /** Machine-made interlocking roof tiles shipped from Marseilles: a clear orange-red. */
+  marseillesTile: 0xc4623f,
+  // --- Levantine twentieth century and after
+  silicateBrick: 0xd6d1c4,
+  whiteCityPlaster: 0xebe6d9,
+  whiteCityCream: 0xe5d9bd,
+  /** Sprayed cement plaster of the housing estates of the 1950s: a dull grey-cream. */
+  shikunPlaster: 0xcbc3b1,
+  /** Thin sawn stone hung on concrete: flat and pale. */
+  stoneCladding: 0xdfd3ba,
+  tinSheet: 0xa2a6a4,
+  asbestosSheet: 0xa7a69e,
+  stockadeTimber: 0x997b58,
+  khakiCanvas: 0x9b8f67,
+  /** Woven black goat hair of a herder's tent. */
+  goatHair: 0x37322f,
+  /** The dark glass of a solar water heater: never lit at night. */
+  solarGlass: 0x27313f,
+  // --- Levantine land and plants
+  oliveLeaf: 0x7f8c69,
+  citrusLeaf: 0x40693a,
+  vineLeaf: 0x7a9747,
+  winterGrass: 0x87a158,
+  summerGrass: 0xcbbb85,
+  /** Low thorny scrub of grazed hills: a grey-green. */
+  bathaScrub: 0x8a9069,
+  wadiGravel: 0xc2b8a5,
+  barleyField: 0xd4be83,
   // --- fired clay
   brickRed: 0xa9573f,
   brickOrange: 0xc0714a,

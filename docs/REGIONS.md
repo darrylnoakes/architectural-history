@@ -1,7 +1,7 @@
 # Regions: plan
 
 England was the first region, Italy the second, France the third, the United States the fourth,
-China the fifth, Japan the sixth, India the seventh and Egypt the eighth.
+China the fifth, Japan the sixth, India the seventh, Egypt the eighth and Israel the ninth.
 This is how regions fit into the platform, and the plan for adding more.
 
 ## What already works across regions
@@ -56,8 +56,8 @@ The England process, which worked and should be repeated:
 ## Kit work other traditions will need
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
-roofs and details", "Japanese roofs and details", "Indian domes, towers and details" and "Egyptian
-and Cairene building" in `docs/BUILDING_GUIDE.md`):
+roofs and details", "Japanese roofs and details", "Indian domes, towers and details", "Egyptian
+and Cairene building" and "Levantine stone, vaults and colonies" in `docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
@@ -101,6 +101,13 @@ and Cairene building" in `docs/BUILDING_GUIDE.md`):
   (six kinds), `shaduf`, `saqiya`, `waterJars`, `donkey`, `camel`, `buffalo`, `doumPalm`, `sycamoreFig`, `acacia`,
   `tamarisk`, `sphinx`, `colossus`, `satelliteDish`, `tukTuk` and `tipTruck`, and an Egyptian palette. The vaults, mud
   domes, flat log roofs, silos, water jars, donkeys, camels, acacia and tamarisk should serve Israel as they are.
+- Also added for Israel: `b.ashlar` (stonework in six manners, with openings and ruins), `b.casemateWall`, `b.chamberGate`,
+  `b.rampart`, `b.standingStone`, `b.hornedAltar`, `b.voluteCapital`, `b.pillarRow`, `b.rockFront` (rock-cut doorways),
+  `b.cutPits` (cisterns, shafts and cellars) and `b.mikveh`, `b.mosaicFloor`, `b.winePress`, `b.beamPress`, `b.crushBasin`, `b.screwPress`,
+  `b.crossVault` and `b.barrelVault`, the square minaret as a form of `b.minaret`, `b.tripleArch`, `b.ironBalcony`, `b.waterTower`, `b.stockade`,
+  `b.watchTower`, `b.ribbonWindow`, `b.balconyBand`, `b.stairWindow`, `b.safeRooms`, twenty-four props (olive, carob, oak, citrus, vines, sheep, goats, tents,
+  huts, vehicles, solar heaters) and a Levantine palette. The masonry, vaults, mosaics, pits, olives and vines
+  should serve any Mediterranean region, and the modern pieces any town of the twentieth century.
 
 These are platform fixes, to be made as the first region that needs them is written.
 
@@ -117,7 +124,7 @@ Suggested, with reasons. Each is a town followed through time, like England.
 | built | **Japan**: a castle town by a lake, 300 BC to today | The timber tradition taken somewhere else: thatch, bark and board roofs beside tile, raised floors, sliding walls, and a town planned in one go by rank. It added the Japanese pieces listed above to the kit, a lake to the site, moats and castle terraces cut into a hill, a town refounded on new ground about 1603, and ruins that are measured from their own ground. |
 | built | **India**: a pilgrim town on a river, 600 BC to today | A tradition of stone and brick that begins with post and beam and takes in the arch and the dome: stupa, temple tower, mosque, haveli and bungalow in one town, which moves twice along its river. It added the Indian pieces listed above to the kit, a tool that checks the colliders and decks placed inside groups, and built-up ground that an era can list patch by patch (`env.built`) for a town that is not one round patch. Its three towns stand side by side along the river, each on new ground, and what burnt in 1757 is built up again as it was. |
 | built | **Egypt**: a provincial town on the Nile, 3500 BC to today | The longest story, and the first told in mud brick and stone under a sky with no rain: battered walls, the pylon and the column hall, then the dome and the minaret of the eastern Mediterranean. It added the Egyptian pieces listed above to the kit, and to the site a measure of how fertile the ground is (`fertile`), barren ground in three tones (`barren`) on which nothing grows and ruins weather to sand and not to moss, a struck plot that is built up again as it was or cleared (`struck.rebuilt`, `struck.cleared`) and a limit on how long a ruin stands on a plot (`ruinFor`), field colours that an era can set, palms and thorn trees, and a ground colour of its own for each lineage. Its town stays on one mound for five and a half thousand years, between fields that are not built on until the flood ends and a desert edge that keeps the tombs, the forts and the monastery. |
-| 1 | **Israel** | A distinct tradition with its own logic. With Egypt it carries the story of Islamic building in the eastern Mediterranean, which has no region of its own. |
+| built | **Israel**: a town at a crossroads of the coastal plain, 3300 BC to today | A land that every power on the road between Egypt and Mesopotamia built in, so that its town is told in cut stone of many manners: the earth rampart and the chambered gate, the rock tomb, the synagogue and the basilica with their mosaics, the caliphs' mosque over its cisterns, Crusader and Ottoman vaults, and then the tiled colony, the stockade farm, the transit camp and the housing estate. With Egypt it carries the story of Islamic building in the eastern Mediterranean, which has no region of its own. It added the Levantine pieces listed above to the kit and needed no change to the engine. Its town moves twice: from a mound above a spring down to the crossroads, and from there to a square of straight streets laid out in 715, which is still its old town; the mound ends as a park and a dig. |
 | later | **Greece**, **Germany**, **Mesoamerica** | Greece could instead be folded into Italy's early stages; Germany overlaps France and England more than the others. |
 
 A region does not have to be complete to be useful. A first pass with five or six lineages (home,

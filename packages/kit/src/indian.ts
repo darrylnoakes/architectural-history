@@ -3,7 +3,7 @@ import { Builder, facingAngle, type Facing, type Opts } from './builder';
 import './japanese';
 import { P, mix, tint } from './palette';
 import { mulberry32 } from './rng';
-import { caireneMinaret } from './minarets';
+import { caireneMinaret, squareMinaret } from './minarets';
 import { archCurve, archOver, dressArch, notched, openingOutline, FLAT, RISE, type ArchStyle, type IndianArch } from './arches';
 import { DOME_RISE, KALASH, KALASH_LOW, balconyT, domeSection, finialT, scaled } from './domes';
 import { IDENT, SIDES, TAU, Tris, colorOf, courses, deckHere, frame, jaliBars, place, put, q, runs, tbox, tflat, tprism, turn, type Frame, type Side, type V, type V2 } from './tris';
@@ -271,9 +271,15 @@ export interface MinaretOpts extends Opts {
    * Egypt 'fatimid' (a tall square base, a tapering round shaft, a timber gallery and a domed lantern:
    * Upper Egypt, about 1080), 'mamluk' (square, eight-sided and round stages divided by stalactite
    * balconies, with a bulb on a ring of columns) and 'ottoman' (the plain pencil with a lead cone). For
-   * these three r is half the width of the square base.
+   * these three r is half the width of the square base. For Syria and Palestine 'square': a stone tower in
+   * storeys marked by mouldings, with pointed niches and paired windows, buttresses at the lower corners,
+   * a gallery and a small lantern (the White Tower at Ramla, 1318); r is half its width.
    */
-  form?: 'tapered' | 'turret' | 'mughal' | 'modern' | 'fatimid' | 'mamluk' | 'ottoman';
+  form?: 'tapered' | 'turret' | 'mughal' | 'modern' | 'fatimid' | 'mamluk' | 'ottoman' | 'square';
+  /** 'square': number of storeys (default about one to every 5 m), how many of them have corner buttresses (default 2 of 4 or more) and niches in each face (default 3, or 1 on a slim tower). */
+  storeys?: number;
+  buttress?: number;
+  niches?: number;
   /** Radius at the top as a fraction of r (default 0.5, 0.6, 0.72, 0.85 for the four forms). */
   taper?: number;
   /** Number of balconies (default 2, none, 2, 2). On a 'mughal' tower the kiosk stands on one more. */
@@ -1520,6 +1526,10 @@ function minaret(this: Builder, r: number, h: number, color: number, o?: Minaret
   const form = o?.form ?? 'mughal';
   if (form === 'fatimid' || form === 'mamluk' || form === 'ottoman') {
     place(this, o, () => caireneMinaret(this, form, r, h, color, o!));
+    return this;
+  }
+  if (form === 'square') {
+    place(this, o, () => squareMinaret(this, r, h, color, o!));
     return this;
   }
   place(this, o, () => {

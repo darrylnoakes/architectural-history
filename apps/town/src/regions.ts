@@ -6,6 +6,7 @@ import china from '@ah/china';
 import japan from '@ah/japan';
 import india from '@ah/india';
 import egypt from '@ah/egypt';
+import israel from '@ah/israel';
 import { TimeScale, formatYear } from '@ah/engine';
 import type { Region } from '@ah/kit';
 
@@ -33,7 +34,7 @@ function hasTown(region: Region | undefined): region is Region {
  * Regions whose content is built and loaded. A region joins the list when its town plan is laid out;
  * until then its buildings can be worked on in the gallery without showing here.
  */
-export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china, japan, india, egypt].filter(hasTown).map((r) => [r.id, r]));
+export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china, japan, india, egypt, israel].filter(hasTown).map((r) => [r.id, r]));
 
 const scales = new Map<string, TimeScale>();
 /** The timeline of a region: its eras laid out on a 0..1 bar. */
@@ -86,15 +87,7 @@ export const REGION_LIST: RegionInfo[] = [
   built(japan, 'Pit houses and raised granaries, a keyhole tomb, shrines and temples in timber, bark and tile, the castle and its planned town, machiya and storehouses, Meiji westernising, danchi and the Shinkansen, and the shuttered arcade.'),
   built(india, 'Round huts and mud ramparts, stupas and the first Buddhas, the temple tower, Sultanate arches and Mughal domes, a caravanserai, ghats and carved havelis, the bungalow and the railway, refugee colonies, a refinery and marble temples on the highway.'),
   built(egypt, 'Reed huts and niched mud brick, a small step pyramid, one temple rebuilt, closed, buried and dug out, a Roman street and the first monasteries, Fatimid minarets, the spice road, pigeon towers, a sugar factory and a barrage, and the red-brick town on the fields.'),
-  {
-    id: 'israel',
-    name: 'Israel',
-    subtitle: 'A walled city in the hills',
-    span: '1800 BC to today',
-    location: [31.78, 35.22],
-    status: 'planned',
-    blurb: 'Canaanite and Israelite towns, the Temple, Herod’s masonry, Byzantine churches, the Dome of the Rock, Crusader and Mamluk building, Ottoman walls and the white modern city.',
-  },
+  built(israel, 'Earth ramparts and standing stones, a six-chambered gate and pillared houses, rock tombs and the first synagogues, a Roman city’s mosaics, basilicas, the caliphs’ white mosque, Crusader vaults, a Mamluk bridge and minaret, orange groves and farming colonies, the kibbutz, transit camps and the towers of today.'),
   {
     id: 'mesoamerica',
     name: 'Mesoamerica',
