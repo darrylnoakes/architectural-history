@@ -21,12 +21,12 @@ const def: BuildingDef = {
     'A plain long hall, and a great change. It has squared stone in its walls and fired clay tiles on its roof, the first after the Bronze Age that can be dated with some certainty. Builders of Corinth are credited with the new roof, though they may have copied an earlier one elsewhere. Such weight called for straight walls and heavy timber. No outer columns are known, so none are shown.',
   materials: ['Squared poros limestone', 'Mud brick, by one view', 'Fired clay tiles', 'Timber', 'Painted lime plaster'],
   modelledOn:
-    'The Old Temple on Temple Hill, Corinth, built between about 680 and soon after 650 BC and burnt in the next century. Only thrown-out blocks and tiles were found (Mary Roebuck 1954; Henry Robinson, 1968 to 1978; studies by Robin Rhodes and Philip Sapirstein). The size, about 33 by 11 m, comes from cuttings in the rock. Wall height, posts and the place of the panels are assumed.',
+    'The Old Temple on Temple Hill, Corinth, built between about 680 and soon after 650 BC and burnt in the next century. Only thrown-out blocks and tiles were found (Mary Roebuck 1954; Henry Robinson, 1968 to 1978; studies by Robin Rhodes and Philip Sapirstein). No wall was found in place, so the size here, about 33 by 11 m, is an estimate. Wall height, posts and the place of the panels are assumed.',
   influences: ['corinthian-tile'],
   lookFor: [
     { label: 'The first clay tiles', note: 'Each tile joins a hollow pan and a raised cover in one piece, about 65 cm square. They only fit one way, so the whole house had to be measured out to suit them.', at: [3.2, 6.2, 4] },
     { label: 'Black tiles among the pale', note: 'About one tile in five was painted black. They made some pattern, perhaps stripes. The stripes here are one way to lay them.', at: [2.6, 6.3, -4] },
-    { label: 'Roof sloped on every side', note: 'Special corner tiles prove that the roof had sloping ends and no gables. The temple gable came later.', at: [0, 6.1, 13.8] },
+    { label: 'Roof sloped on every side', note: 'Special tiles made for the hips show that the roof had sloping ends and almost certainly no gables. The temple gable came later.', at: [0, 6.1, 13.8] },
     { label: 'Squared blocks', note: 'Small blocks of equal height, light enough for two men. Mary Roebuck thought only the foot of the wall was stone, with mud brick above. Later study favours stone to the top.', at: [5.5, 2, 6] },
     { label: 'Painted panels', note: 'Pieces of white plaster with coloured edges were found in the rubbish. What the panels showed is not known. They are left as plain fields.', at: [5.5, 3.6, -2] },
   ],

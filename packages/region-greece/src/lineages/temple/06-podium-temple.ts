@@ -20,10 +20,10 @@ const def: BuildingDef = {
     'Temple E at Corinth: a first base of 44 by 23.5 m, about AD 15 to 25, and a second building of the late first or second century (Richard Stillwell and others 1941; Charles Williams). Which gods it served is disputed: the family of the emperors, seen by Pausanias as a temple of Octavia, or Jupiter, Juno and Minerva. The number of columns along the first temple, the walls and the roof are restored.',
   influences: ['roman-colony'],
   revisions: [
-    { year: 90, note: 'The poros temple is replaced by one of marble on a high podium, with a front stair and a court of covered walks. The dates given run from about 85 into the second century. The new marble goes over a core of concrete.' },
+    { year: 90, note: 'The poros temple is replaced by one of marble on a high podium, with a front stair and a court of covered walks. The date is disputed. A coin points to Domitian (81 to 96), but the style of the capitals to Hadrian or later. The new marble goes over a core of concrete.' },
   ],
   lookFor: [
-    { label: 'High platform', note: 'The marble temple stands on a podium 3.4 m high with sheer sides. A Greek temple has steps all round. Before about 90 this one had them too.', at: [9.1, 1.7, 6] },
+    { label: 'High platform', note: 'The marble temple stands on a podium with sheer sides, drawn here 3.4 m high. A Greek temple has steps all round. The first temple here had them too.', at: [9.1, 1.7, 6] },
     { label: 'Stair in front only', note: 'The steps are held between two side walls. Everyone comes up the middle, facing the door. In the first state three low steps ran right round.', at: [3, 2, ZF - 2] },
     { label: 'Leafy capitals', note: 'The second temple is Corinthian, with smooth unfluted shafts and capitals of carved leaves about 1 m high. The first had plain Doric ones.', at: [4.9, 11.4, ZF - 5] },
     { label: 'Marble as a skin', note: 'Much of the marble came from Doliana in Arcadia. It faces a core of concrete and poor stone. The rich look costs less than solid blocks.', at: [-9.1, 2.4, 14] },

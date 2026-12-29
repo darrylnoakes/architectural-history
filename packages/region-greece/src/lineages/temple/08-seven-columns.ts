@@ -12,12 +12,12 @@ const def: BuildingDef = {
   style: 'Archaeological site',
   date: 'since 1898',
   summary:
-    'The American School began to dig at Corinth in 1896, under Rufus Richardson, and cleared the temple hill in 1898 and 1899. The village houses were bought and taken down, and the bare rock came to light with the temple’s plan cut into it. The dig has never quite stopped. Now the ruin is kept as a ruin, and what was carried off for walls is drawn on paper.',
+    'The American School began to dig at Corinth in 1896, under Rufus Richardson, and cleared the temple hill in 1898 and 1899. The land was bought from its owners, the ground was cleared, and the bare rock came to light with the temple’s plan cut into it. The dig has never quite stopped. Now the ruin is kept as a ruin, and what was carried off for walls is drawn on paper.',
   materials: ['Poros limestone', 'Bare rock', 'Iron rails', 'Timber', 'Gravel'],
   modelledOn:
     'The temple of Apollo in the excavations of Ancient Corinth, American School of Classical Studies: dug in 1886 (Wilhelm Dörpfeld), 1898 to 1901, and again by Henry Robinson and others from the 1960s. The columns and beam blocks follow what stands. The place of fences, trucks, paths and signs is assumed, and the museum is drawn far nearer and smaller than it is.',
   revisions: [
-    { year: 1932, note: 'The museum given by Ada Small Moore opens beside the site, with low tiled roofs round a court. Only the edge of a roof is shown.' },
+    { year: 1932, note: 'The museum given by Ada Small Moore is built beside the site, with low tiled roofs round a court. Only the edge of a roof is shown.' },
     { year: 1970, note: 'The spoil railway is gone. Visitors follow gravel paths with small signs and a rope along the steps.' },
   ],
   lookFor: [

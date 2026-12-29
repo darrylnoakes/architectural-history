@@ -16,7 +16,7 @@ const def: BuildingDef = {
     'Nearly four centuries after the palaces a god is given a house again. It is a house like other houses: one room with a rounded back, walls of mud brick and a steep thatch. People did not gather inside. They met at the open altar in front, where animals and cakes were offered, and later buried the gifts in pits.',
   materials: ['Mud brick', 'Pebble and field stone footing', 'Timber posts', 'Thatch'],
   modelledOn:
-    'The early building of Hera Akraia at Perachora, about 8 by 6 m, from about 800 BC (dug by Humfry Payne for the British School, 1930 to 1933). Only low walls were found. Porch, roof and opening are completed from small clay models of houses found there and at the Argive Heraion. Blanche Menadier doubts that these walls are a temple, or as old as this.',
+    'The early building of Hera Akraia at Perachora, about 8 by 6 m, put between the late ninth and the middle of the eighth century BC (dug by Humfry Payne for the British School, 1930 to 1933). Only low walls were found. Porch, roof and opening are completed from small clay models of houses found there and at the Argive Heraion. Payne called it the first temple of Hera; its early date has been questioned since.',
   lookFor: [
     { label: 'Rounded back', note: 'A curved end was common in houses of the time. It needs no corners, and thatch runs round it well.', at: [0, 2.2, -5.9] },
     { label: 'Porch on paired posts', note: 'The clay models show two thin posts at each side of the door. This is the seed of the later temple porch. At Perachora itself no posts are known.', at: [2.2, 1.8, 2] },

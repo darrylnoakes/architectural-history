@@ -33,7 +33,7 @@ export const stadium: BuildingDef = {
     { label: 'Water channel', note: 'An open stone gutter with a basin here and there, where the dirt settled and people could drink.', at: [12.9, 0.4, -58] },
     { label: 'Foot mark', note: 'A small pillar beside the track every hundred feet. The foot here was about 29.6 centimetres.', at: [13.5, 0.7, Z0 + FT * 2] },
     { label: 'Judges’ stand', note: 'A platform of planks near the line. The remains at Nemea are of stone blocks, mud brick and traces of timber. The shape is assumed.', at: [15.2, 1.5, Z0 + 32] },
-    { label: 'Earth banks', note: 'Most of the crowd sat or stood on the grass. Rough ledges were cut at the closed end. Up to 40,000 people could be there, by the excavator’s estimate.', at: [0, 4.2, -96] },
+    { label: 'Earth banks', note: 'Most of the crowd sat or stood on the grass. Rough ledges were cut at the closed end. Modern estimates of the crowd run from about 30,000 to 40,000.', at: [0, 4.2, -96] },
   ],
   build(b) {
     const cut = b.cutaway, idle = b.since(-270), poros = P.porosStone;

@@ -16,7 +16,7 @@ export const summerCinema: BuildingDef = {
     'A walled garden with a white wall to throw the picture on. It has no roof, because from May to September it hardly rains, and indoor halls were too hot. The film starts when it is dark. People sit on light chairs on gravel, among jasmine, with a drink or a paper of sunflower seeds. ' +
     'Films were shown in the cafés of Athens in the first years of the century. The new town of Corinth, rebuilt after the earthquake of 1928, is given one here as most towns had, though none of this date is confirmed there. Their best years were the 1950s and 1960s.',
   materials: ['rendered brick', 'whitewash', 'reinforced concrete', 'gravel', 'canvas and timber chairs'],
-  modelledOn: 'Generic, after summer cinemas of the 1930s to the 1960s in Greek towns. The nearest named one of its age is the Thission at Athens, usually dated 1935.',
+  modelledOn: 'Generic, after summer cinemas of the 1930s to the 1960s in Greek towns. The nearest named one of its age is the Thission at Athens, open since 1935.',
   influences: ['karagiozis'],
   revisions: [
     { year: 1950, note: 'On some nights a player of shadow theatre sets up his lit cloth on a stand. His hero is Karagiozis, a hungry and quick-witted poor man. The art came from the Ottoman Karagöz in the nineteenth century and was given its Greek form largely at Patras in the 1890s.' },

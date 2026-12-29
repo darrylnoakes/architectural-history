@@ -11,17 +11,17 @@ const def: BuildingDef = {
   style: 'Ruin, reused',
   date: 'c. AD 390 to 1898',
   summary:
-    'No law ordered the temple down, but nobody was left to mend it. Cut stone was worth more than a closed shrine. Over many lifetimes the walls were lifted out down to the bare rock, and limestone and marble went into kilns to make mortar. When travellers begin to count, twelve columns are left, with houses among them.',
+    'No law ordered the temple down, but nobody was left to mend it. Cut stone was worth more than a closed shrine. Over many lifetimes the walls were lifted out down to the bare rock, and limestone and marble went into kilns to make mortar. Thirteen columns were counted in 1436 and twelve in the 1600s, with houses among them.',
   materials: ['Poros limestone', 'Field stone', 'Lime', 'Timber', 'Clay tiles'],
   modelledOn:
-    'The temple of Apollo at Corinth. Du Loir (published 1654), then George Wheler and Jacob Spon in 1676, counted twelve columns: eleven outer ones with their beam and one of the inner ones. James Stuart drew the same about 1766. The rest is put together from general evidence. The order and dates of the robbing, the kiln, the hut and the houses are assumed.',
+    'The temple of Apollo at Corinth. Cyriacus of Ancona recorded thirteen columns in 1436. Du Loir (published 1654), then George Wheler and Jacob Spon in 1676, counted twelve columns: eleven outer ones with their beam and one of the inner ones. James Stuart drew the same about 1766. Henry Robinson thought that an earthquake of the sixth century brought down much of the rest. The order and dates of the robbing, the kiln, the hut and the houses are assumed.',
   revisions: [
     { year: 1500, note: 'Under Ottoman rule houses and gardens lie round and between the columns, as later drawings show. Their plan here is assumed.' },
     { year: 1790, note: 'Seven columns are left. The inner one was gone by about 1785. A Turkish householder then pulled down four more, with their beam, to clear ground for building; some say with gunpowder. John Hawkins counted seven in 1795.' },
   ],
   lookFor: [
     { label: 'Twelve columns', note: 'Travellers in the 1600s counted eleven columns of the outer row, still joined by their beam, and one from inside. Four of the eleven and the inner one were lost by 1795.', at: [XS[0], 6, ZC + ZS[2]] },
-    { label: 'Walls lifted to the rock', note: 'The best blocks were in the walls, so these went first and completely. Long beds cut in the rock show where they lay.', at: [5.4, 0.5, ZC] },
+    { label: 'Walls lifted to the rock', note: 'The best blocks were in the walls, so these probably went first. Long beds cut in the rock show where they lay.', at: [5.4, 0.5, ZC] },
     { label: 'Lime kiln', note: 'Limestone burnt for some days turns to lime, the base of mortar and plaster. Kilns stood at many ruined temples. This one is assumed.', at: [8.2, 1.6, 20.5] },
     { label: 'Blocks ready to go', note: 'Stone from the hill turns up in later walls all over the town. Blocks were rolled or levered to a cart.', at: [1.5, 0.8, 24] },
     { label: 'Plaster in the shade', note: 'Rain has washed the outer faces to yellow stone. Scraps of the old white stucco last under the capitals.', at: [XS[2], YC - 1.4, ZC + ZS[0]] },

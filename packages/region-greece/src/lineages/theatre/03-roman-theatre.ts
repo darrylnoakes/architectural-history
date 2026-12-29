@@ -15,11 +15,11 @@ export const romanTheatre: BuildingDef = {
   style: 'Roman, on a Greek theatre',
   date: 'about AD 20',
   summary:
-    'The colony rebuilds the old Greek theatre in the manner of Rome. The floor shrinks to a half-circle, the seats rise more steeply to a covered walk, and side blocks join them to a long stage wall, so that the building closes round its public. ' +
+    'The colony rebuilds the old Greek theatre in the manner of Rome. The floor shrinks to a half-circle, and side blocks join the seats to a long stage wall, so that the building closes round its public. Later the seats were made steeper, with a covered walk above. ' +
     'The view over the plain is gone: the audience now looks at architecture. Plays, mime and speeches were given on a low, deep stage.',
   materials: ['limestone', 'poros blocks', 'rubble and mortar', 'marble columns', 'clay tiles', 'painted plaster'],
   modelledOn:
-    'The theatre of Corinth, dug by Theodore Leslie Shear between 1925 and 1929, published by Richard Stillwell in 1952 (Corinth II), and dug further by Charles K. Williams in the 1980s; Mary Sturgeon published its sculpture. The real seating was about 120 m across and its stage wall is restored at about 20 m high. The model is about three fifths of that width and draws 25 rows. The masts for an awning and the plain first stage wall are assumed.',
+    'The theatre of Corinth, dug by Theodore Leslie Shear between 1925 and 1929, published by Richard Stillwell in 1952 (Corinth II), and dug further by Charles K. Williams in the 1980s; Mary Sturgeon published its sculpture. The real seating was about 120 m across and its stage wall is restored at about 20 m high. The first rebuilding is not closely dated: views run from soon after 44 BC to the time of Tiberius. The steeper seats and the covered walk came after AD 77, but are shown from the start. The model is about three fifths of the real width and draws 25 rows. The masts for an awning and the plain first stage wall are assumed.',
   influences: ['roman-colony'],
   revisions: [
     { year: 130, note: 'Under the emperor Hadrian the stage wall is built anew in marble, with three storeys of columns. Its reliefs showed gods fighting giants, Greeks fighting Amazons and the labours of Herakles. Here they are plain panels of colour.' },

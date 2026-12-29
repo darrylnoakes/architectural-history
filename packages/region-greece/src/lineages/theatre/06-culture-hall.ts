@@ -11,7 +11,7 @@ export const cultureHall: BuildingDef = {
   date: '2006',
   summary:
     'One closed box and one open one. The auditorium is a plain block faced in thin sawn stone, without windows, so that light and sound can be controlled. Before it stands a foyer of glass, lit at night, that shows the town who has come. ' +
-    'Plays, concerts, school shows and meetings share the room. From the late 1980s money from the European Community, later the Union, paid for a good part of such buildings in Greek towns. ' +
+    'Plays, concerts, school shows and meetings share the room. From the 1990s money from the European Union helped to pay for museums and cultural centres in Greece. ' +
     'It takes the place of the old summer cinema, by then a car park.',
   materials: ['reinforced concrete', 'thin limestone panels', 'glass and aluminium', 'steel roof trusses'],
   modelledOn: 'Generic, after municipal halls built in Greek towns between about 1990 and 2010. It is not a portrait of the municipal theatre of Corinth.',

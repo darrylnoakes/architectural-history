@@ -21,7 +21,7 @@ export const lateBath: BuildingDef = {
   summary:
     'The great baths were too dear to heat and to mend, and people now washed in small ones, a few at a time. The cold room of this one is under six metres long, the warm room hardly three metres and a half. ' +
     'The old order of cold, warm and hot is still here, and so are the raised floor and the hollow walls. The materials are second-hand: broken tile, old blocks, slabs of marble from other buildings. ' +
-    'The bathers were fewer too. Procopius says that earthquakes and then the plague of 542 carried off about half the people of Corinth.',
+    'The bathers were fewer too. Procopius names Corinth among towns ruined by earthquakes, and says that the plague of 542 then killed about half of those left.',
   materials: ['rubble and mortar with bands of brick', 'reused marble slabs', 'reused tile and stone (floor stacks)', 'waterproof plaster'],
   influences: ['roman-colony'],
   modelledOn:

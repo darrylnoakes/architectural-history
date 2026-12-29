@@ -26,8 +26,8 @@ export const palaestra: BuildingDef = {
   materials: ['poros limestone', 'mud brick and plaster', 'pale fired roof tiles', 'waterproof plaster', 'sand'],
   influences: ['athens-fifth'],
   modelledOn:
-    'The bath room follows the bath at Nemea, dug by Carl Blegen in 1924 and 1926. Later work under Stephen Miller confirmed its date in the last third of the fourth century BC. It has a central pool with four tubs on each side, in a chamber below floor level; here they stand on the floor. ' +
-    'The bath at Nemea had no wrestling court. Court, porches and rooms are a type known from Olympia and Delphi, made smaller. At Corinth James Wiseman dug the gymnasium area north of the theatre from 1965. What he found there is chiefly Roman, and little is known of a Greek one.',
+    'The bath room follows the bath at Nemea, dug by Carl Blegen in 1924 and 1926. Later work under Stephen Miller confirmed its date in the later fourth century BC. It has a central pool with four tubs on each side, in a chamber below floor level; here they stand on the floor. ' +
+    'No wrestling court is certain at Nemea; a large building found beside the bath in 1979 may have been one. Court, porches and rooms are a type known from Olympia and Delphi, made smaller. At Corinth James Wiseman dug the gymnasium area north of the theatre from 1965. What he found there is chiefly Roman, and little is known of a Greek one.',
   lookFor: [
     { label: 'Sand court', note: 'About 17 metres square and open to the sky. Wrestlers fell on it, so the sand was dug over and raked.', at: [0, 0.2, 4] },
     { label: 'Doric porches', note: 'Thin columns of the late fourth century BC carry a plain beam and a tiled roof on all four sides.', at: [-8.4, 2.6, 3.5] },

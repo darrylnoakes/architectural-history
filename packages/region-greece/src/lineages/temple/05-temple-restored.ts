@@ -12,10 +12,10 @@ const def: BuildingDef = {
   style: 'Archaic Doric, repaired in Roman times',
   date: 'c. 30 BC to AD 390',
   summary:
-    'Caesar’s colonists found a temple five centuries old and kept it. They gave it new plaster and a new roof, renewed worn steps, and built covered walks round its court. In the first century AD they took out the columns inside the hall and set them up again as a row by the forum. Old stone was useful, and an old temple gave a new town a past.',
+    'Caesar’s colonists found a temple five centuries old and kept it. In time it was given new plaster and a new roof, worn steps were mended, and covered walks were built round its court. In the first century AD they took out the columns inside the hall and set them up again as a row by the forum. Old stone was useful, and an old temple gave a new town a past.',
   materials: ['Poros limestone', 'New stucco', 'Fired clay tiles', 'Timber', 'Marble threshold'],
   modelledOn:
-    'The temple of Apollo at Corinth in Roman use. Tool marks of Roman kind on the steps show repairs. The inner columns were found re-used west of the upper forum, moved about the time of Claudius or Nero. Pausanias saw the temple about AD 160. What stood in each room, the tile colour and the look of the court are assumed.',
+    'The temple of Apollo at Corinth in Roman use. Tool marks of Roman kind on the steps show repairs. The main work is put in the early first century AD; an earlier start under the first colonists is assumed. The inner columns were found re-used west of the upper forum, moved about the time of Claudius or Nero. Pausanias saw the temple about AD 160. What stood in each room, the tile colour and the look of the court are assumed.',
   influences: ['roman-colony'],
   revisions: [
     { year: 50, note: 'About the middle of the first century AD the two rows of columns inside are taken out. The roof must have been carried in a new way, here by long trusses. The columns are used again at the west end of the forum.' },

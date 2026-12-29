@@ -14,17 +14,17 @@ const def: BuildingDef = {
     'The burnt hall is replaced by a house of stone with columns on every side: six across the ends and fifteen along the flanks. Each shaft is one block of the hill’s own soft limestone, over six metres long, under a coat of fine white plaster. The columns are thick and set close, and the capitals spread wide and flat, because builders were still learning how much stone a beam needs. The front faces the sunrise and the altar.',
   materials: ['Poros limestone', 'White lime stucco', 'Painted plaster', 'Timber roof', 'Fired clay tiles'],
   modelledOn:
-    'The temple of Apollo at Corinth, about 560 to 540 BC by the pottery in its building chips. Seven columns stand. The plan was recovered from cuttings in the rock by Wilhelm Dörpfeld in 1886 and the American School (Richard Stillwell 1932, Henry Robinson in the 1970s). The name rests on Pausanias and on an inscribed clay plaque found in 1902. The upper walls, the roof timbers and the altar are restored. No sculpture is known from the gables. Nancy Bookidis gives some broken clay sphinxes to the roof; they are not drawn.',
+    'The temple of Apollo at Corinth, about 560 to 540 BC by the pottery in its building chips; Nancy Bookidis would start it no earlier than about 550. Seven columns stand. The plan was recovered from cuttings in the rock by Wilhelm Dörpfeld in 1886 and the American School (Richard Stillwell 1932, Henry Robinson in the 1970s). The name rests on Pausanias and on a broken clay plaque found in 1902, now lost, that seemed to name the god. The upper walls, the roof timbers and the altar are restored. No sculpture is known from the gables. Some broken clay sphinxes may have stood on the roof; they are not drawn.',
   influences: ['egypt-stone', 'doric-west'],
   revisions: [
     { year: -146, note: 'After Mummius took the town the temple stood without priests or a city for a century. That it was stripped and its altar broken is assumed. Much of the building stayed sound enough to repair.' },
   ],
   lookFor: [
-    { label: 'Shafts in one piece', note: 'Later Greek columns are piles of drums. These are single stones about 6.5 m long, from 1.6 to 1.8 m thick at the foot. They taper in a straight line, without the swelling of later work.', at: [XS[5], 5.5, ZC + 18.7] },
+    { label: 'Shafts in one piece', note: 'Later Greek columns are piles of drums. These are single stones about 6.3 m long, from 1.6 to 1.7 m thick at the foot. They taper in a straight line, without the swelling of later work.', at: [XS[5], 5.5, ZC + 18.7] },
     { label: 'Wide flat capitals', note: 'The round cushion spreads far beyond the shaft before it meets the square slab. Steeper, narrower ones mark later temples.', at: [XS[1], YC - 0.4, ZC + 26.9] },
     { label: 'Closer at the corners', note: 'The last gap on each side is narrower. This lets the last grooved panel of the frieze sit at the very corner. Seen again and again, it became a rule.', at: [7.9, FL + 3.5, ZC + 26] },
     { label: 'A floor that is not flat', note: 'The top step rises about 2 cm towards the middle of the west front. It is the oldest known case of a trick later used on the Parthenon. It is far too slight to draw.', at: [0, FL, ZC - 26.8] },
-    { label: 'Colour on the upper parts', note: 'Red is attested on the band above the beam. Blue panels follow what is usual on Greek temples. Another temple at Corinth had black there. Almost all of the paint has gone.', at: [XS[4], YR - 1.2, ZC + 27.2] },
+    { label: 'Colour on the upper parts', note: 'Red is attested on the band above the beam. Blue panels follow what is usual on Greek temples. A trace of black was found on the cornice of another temple at Corinth. Almost all of the paint has gone.', at: [XS[4], YR - 1.2, ZC + 27.2] },
   ],
   build(b) {
     const cut = b.cutaway, st = P.stucco;
