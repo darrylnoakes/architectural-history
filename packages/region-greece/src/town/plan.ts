@@ -1,0 +1,214 @@
+import { smoothstep } from '@ah/kit';
+
+/*
+ * The frame of the plan: where things lie, and the lie of the land. +x is east, +z is south, metres.
+ *
+ * North to south: the gulf (its water's edge at z -474), the low coastal plain, the lip of the terrace (8 m, z -2 to 26),
+ * the terrace of the old city to z 252, the torrent along z 290, and the citadel rock (46 m to its flat top, some 67 m
+ * with the castle; the real rock is 575 m high). East of the terrace stands the knoll with the first citadel, 18 m.
+ * At the north-east a neck of land with water on both sides stands for the Isthmus. The hills in the south and
+ * north-east are a background.
+ */
+export type P2 = [number, number];
+export type P3 = [number, number, number];
+/** Quarter turns: which way a front looks. */
+export const [S, E, N, W] = [0, Math.PI / 2, Math.PI, -Math.PI / 2];
+/** The turn that every mosque and the older graveyard have. */
+export const QIBLA = (-134 * Math.PI) / 180;
+
+/** The land's edge: from here the ground falls into the sea. */
+export const SHORE = -470;
+export const PLAIN = 0.7;
+export const TERRACE = 8;
+export const RIVER_HALF = 6;
+export const X = { harbour: 0, south: -145, west: -252, mid: 170, east: 226, station: 177, viaduct: -430 };
+export const Z = { torrent: 290, quay: -441, coast: -394, inland: -347, rail: -300, suburban: -248.1, motorway: -210, isthmus: -62, west: 158, forum: 163 };
+/** Streets of the new town that run to the sea. */
+export const AVENUES = [59, 118, 177, 236, 295, 354, 413];
+export const riverZ = (x: number): number => Z.torrent + 7 * Math.sin((x + 145) / 95) * smoothstep(20, 90, Math.min(Math.abs(x + 145), Math.abs(x + 430), Math.abs(x - 330)));
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const line = (a: number, b: number, v: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+/** A bank, mostly straight and a little rounded at its head and foot. */
+const bank = (t: number) => 0.5 * t + 0.5 * t * t * (3 - 2 * t);
+
+// ------------------------------------------------------------------ the shore
+
+/** The bay south of the neck: the other sea of the Isthmus. */
+export const BAY = { x0: 455, north: -434, south: -345 };
+/** Metres inland from the edge of the land (less than 0 in the sea). */
+export function inland(x: number, z: number): number {
+  const wave = 5 * Math.sin(x / 61 + 0.6) + 3 * Math.sin(x / 27);
+  // straight where quays, the beach of the ship sheds and the canal need it, and bent north toward the hills in the east
+  const calm = Math.min(line(-112, -160, x) + line(215, 260, x), 1) * (1 - line(430, 462, x)) + line(612, 660, x);
+  const gulf = z - (SHORE + wave * calm - 260 * smoothstep(640, 1000, x) - 60 * smoothstep(-560, -900, x));
+  if (x < 380 || z > -300) return gulf;
+  const top = lerp(-407, BAY.north, smoothstep(500, 524, x));
+  const [a, b, c] = [x - BAY.x0, z - top, BAY.south - z];
+  // the south-western corner is rounded
+  const corner = a < 30 && c < 30 ? 30 - Math.hypot(30 - a, 30 - c) : Infinity;
+  return Math.min(gulf, -Math.min(a, b, c, corner));
+}
+/** Ground that must lie at the level of the quays to their back edge. */
+const apron = (x: number): number => (x > -98 && x < -38) || (x > 6 && x < 54) || (x > 146 && x < 208) ? 26 : x > 464 && x < 610 ? 60 : 3;
+function coast(x: number, z: number): number {
+  const d = inland(x, z);
+  if (d < 0) return Math.max(-9, d * 0.3);
+  const a = apron(x);
+  return 0.012 * Math.min(d, 15) + (PLAIN - 0.18) * smoothstep(a, a + 9, d);
+}
+/** The bluff over the beach at the west, where the hotel of 1961 stands. */
+export const BLUFF = { x: -505, z: -437, h: 6.5 };
+
+// ------------------------------------------------------------------ level shelves and ways cut into the slopes
+
+export interface Shelf {
+  x: number;
+  z: number;
+  /** Half sizes, height, and the slope beside it. */
+  w: number;
+  d: number;
+  h: number;
+  k: number;
+}
+export const SPRING = { x: 50, z: 8, h: 3.4 };
+export const THEATRE = { x: -200, z: 32, h: 3 };
+export const CASTLE = { x: -75, z: 430 };
+export const ROCK = { x0: -108, x1: 60, z0: 394, z1: 470, h: 46 };
+export const KNOLL = { x0: 372, x1: 486, z0: 77, z1: 150, h: 18 };
+export const CITADEL = { x: 398, z: 120 };
+
+/** The harbour road up the lip of the terrace. */
+const HARBOUR_RAMP: P3[] = [[0, -38, PLAIN], [0, 36, TERRACE]];
+/** The way up to the knoll, slantwise across its west side. */
+export const KNOLL_WAY: P3[] = [[326, 186, PLAIN], [338, 176, 3], [366, 134, 16.6], [374, 121, 18]];
+/** The way up the rock: two long bends on its west side. */
+export const CASTLE_WAY: P3[] = [[-236, 396, 1], [-226, 398, 2.4], [-200, 430, 12], [-184, 460, 19.5], [-172, 463, 22.5], [-154, 430, 31], [-138, 402, 38], [-126, 398, 41.4], [-110, 405, 46]];
+interface Way {
+  pts: P3[];
+  half: number;
+  k: number;
+}
+const WAYS: Way[] = [
+  { pts: HARBOUR_RAMP, half: 9, k: 0.55 },
+  { pts: KNOLL_WAY, half: 3, k: 0.8 },
+  { pts: CASTLE_WAY, half: 3, k: 0.9 },
+];
+const BOXES = WAYS.map((w) => {
+  const m = 30;
+  const [xs, zs] = [w.pts.map((p) => p[0]), w.pts.map((p) => p[1])];
+  return [Math.min(...xs) - m, Math.max(...xs) + m, Math.min(...zs) - m, Math.max(...zs) + m];
+});
+
+// ------------------------------------------------------------------ the land
+
+/** 0 on the plain, 1 on the terrace. (Its south side is cut by the torrent, whose banks the engine levels.) */
+export function terrace(x: number, z: number): number {
+  if (z < -4 || x < -330 || x > 256) return 0;
+  const north = line(-2, 26, z + 2.5 * Math.sin(x / 31) * line(66, 100, Math.abs(x)));
+  return bank(Math.min(north, line(-322, -292, x), line(256, 230, x)));
+}
+export const HILL = { x: -72, z: 96, h: 3 };
+const templeHill = (x: number, z: number) => HILL.h * (1 - bank(Math.min(1, Math.hypot(Math.max(0, Math.abs(x - HILL.x) - 34), Math.max(0, Math.abs(z - HILL.z) - 18)) / 12)));
+/** Metres outside a rectangle. */
+const off = (x: number, z: number, r: { x0: number; x1: number; z0: number; z1: number }): P2 => [Math.max(r.x0 - x, x - r.x1, 0) * (x < r.x0 ? -1 : 1), Math.max(r.z0 - z, z - r.z1, 0) * (z < r.z0 ? -1 : 1)];
+export function rock(x: number, z: number): number {
+  if (x < -235 || x > 112 || z < 336 || z > 560) return 0;
+  const wave = 5 * Math.sin(x / 17 + 1) + 4 * Math.sin(x / 8.3 + z / 19) + 3 * Math.sin(z / 11);
+  // the flat top, the west ridge falling away from it, and cliffs on the other sides
+  const west = line(-222, ROCK.x0, x);
+  const [, dz] = off(x, z, ROCK);
+  const [dx] = off(x, z, ROCK);
+  const wide = dz < 0 ? 44 : 70;
+  const t = Math.min(1, Math.max(0, Math.hypot(Math.max(0, dx) / 42, dz / wide) + (dx > 0 || dz ? wave * 0.004 : 0)));
+  // (a cliff: steep in its upper half, a slope of fallen stone under it)
+  const side = t < 0.45 ? 1 - (t / 0.45) * 0.62 : 0.38 * (1 - (t - 0.45) / 0.55) ** 1.4;
+  return ROCK.h * Math.min(side, x < ROCK.x0 ? west * (0.35 + 0.65 * side) + 0.001 : 1);
+}
+export function knoll(x: number, z: number): number {
+  if (x < 338 || x > 540 || z < 34 || z > 205) return 0;
+  const [dx, dz] = off(x, z, KNOLL);
+  return KNOLL.h * (1 - bank(Math.min(1, Math.hypot(dx / (dx < 0 ? 31 : 48), dz / (dz < 0 ? 40 : 50)))));
+}
+/** Hills beyond the rock and behind the Isthmus. */
+function hills(x: number, z: number): number {
+  let h = 0;
+  if (z > 480) {
+    const u = z - 560 - 34 * Math.sin(x / 120 + 1.2) - 16 * Math.sin(x / 47) + 60 * smoothstep(-330, -430, x) + 30 * smoothstep(300, 420, x);
+    if (u > 0) h += (u < 260 ? u * 0.26 : 67.6 + (u - 260) * 0.1) * (0.85 + 0.2 * Math.sin(x / 83 + z / 140));
+  }
+  if (x > 690) h += Math.min(90, (x - 690) * 0.2) * smoothstep(-330, -420, z) * line(0, 120, inland(x, z));
+  return h;
+}
+export function relief(x: number, z: number): number {
+  if (z < -330) {
+    const c = coast(x, z);
+    let h = c + hills(x, z);
+    if (x < -430 && x > -580) {
+      // a level top behind the shore, its north side a low cliff, falling off gently inland
+      const d = Math.max(Math.abs(x - BLUFF.x) - 36, 0) / 26;
+      const s = Math.max(BLUFF.z - 14.5 - z, 0) / 8;
+      const b = Math.max(z - BLUFF.z - 18, 0) / 60;
+      h = Math.max(h, Math.min(h, 0) + BLUFF.h * (1 - bank(Math.min(1, Math.hypot(d, s, b)))));
+    }
+    return h;
+  }
+  let h = PLAIN;
+  if (z < 262) {
+    const t = terrace(x, z);
+    h += (TERRACE - PLAIN) * t;
+    if (x > -120 && x < -20 && z > 60 && z < 130) h += templeHill(x, z);
+    // the notch in the terrace's lip where the great spring comes out
+    const sx = Math.max(0, Math.abs(x - SPRING.x) - 15.6);
+    if (sx < 12 && z > -24 && z < 34) {
+      const north = SPRING.h - Math.max(0, SPRING.z - 17 - z) * 0.2;
+      const lim = sx * 1.6 + Math.max(0, z - (SPRING.z + 14.5)) * 1.9;
+      h = Math.max(Math.min(h, north + lim), Math.min(north - sx * 0.7, h + 4));
+    }
+    // the hollow of the theatre: level to the round floor, then rising under the seats
+    const tx = Math.max(0, Math.abs(x - THEATRE.x) - 46);
+    if (tx < 16 && z > -34 && z < 92) {
+      const floor = THEATRE.h - Math.max(0, 0 - z) * 0.11 + Math.max(0, z - (THEATRE.z + 19)) * 0.2;
+      const lim = tx * 0.9 + Math.max(0, z - (THEATRE.z + 41)) * 0.9;
+      h = Math.max(Math.min(h, floor + lim), Math.min(floor - tx * 0.4, h + 3));
+    }
+  }
+  h += rock(x, z) + knoll(x, z) + hills(x, z);
+  for (let k = 0; k < WAYS.length; k++) {
+    const [x0, x1, z0, z1] = BOXES[k];
+    if (x < x0 || x > x1 || z < z0 || z > z1) continue;
+    const w = WAYS[k];
+    let [best, y] = [Infinity, 0];
+    for (let i = 0; i + 1 < w.pts.length; i++) {
+      const [ax, az, ay] = w.pts[i];
+      const [bx, bz, by] = w.pts[i + 1];
+      const t = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)));
+      const d = Math.hypot(x - ax - (bx - ax) * t, z - az - (bz - az) * t);
+      if (d < best) [best, y] = [d, ay + (by - ay) * t];
+    }
+    const lim = Math.max(0, best - w.half) * w.k;
+    h = Math.min(Math.max(h, y - lim), y + lim);
+  }
+  return h;
+}
+/** The ground as it lies, with the torrent cut into it (as the engine does it). */
+export function ground(x: number, z: number): number {
+  const h = relief(x, z);
+  const d = Math.abs(z - riverZ(x));
+  if (d > RIVER_HALF + 31) return h;
+  return h * smoothstep(RIVER_HALF + 2, RIVER_HALF + 30, d) - 2.4 * (1 - smoothstep(RIVER_HALF - 1.8, RIVER_HALF + 2.5, d));
+}
+/** How good the soil is: none on the rock, its cliffs, the shingle and the bed of the torrent; thin on slopes and hills. */
+export function fertile(x: number, z: number): number {
+  const w = Math.abs(z - riverZ(x)) - RIVER_HALF - 2 - 2.5 * Math.sin(x / 23) - 1.5 * Math.sin(x / 9);
+  let f = smoothstep(-1, 6, w);
+  if (z < -380 || (x > 380 && z < -300)) f = Math.min(f, smoothstep(4, 14, inland(x, z)));
+  const r = rock(x, z);
+  if (r > 0) f = Math.min(f, 1 - 0.94 * smoothstep(0.5, 9, r + 2 * Math.sin(x / 7 + z / 13)));
+  const k = knoll(x, z);
+  if (k > 0) f = Math.min(f, 1 - 0.55 * smoothstep(1, 7, k) * (1 - smoothstep(16.5, 17.8, k)));
+  const h = hills(x, z);
+  if (h > 0) f = Math.min(f, 1 - smoothstep(2, 26, h) * (0.62 + 0.3 * Math.sin(x / 29 + 1.3 * Math.sin(z / 41)) * Math.sin(z / 33 + 0.7)));
+  if (z < 40 && z > -6) f = Math.min(f, 1 - 0.45 * Math.sin(Math.PI * Math.min(1, terrace(x, z))));
+  return f;
+}

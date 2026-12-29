@@ -1,0 +1,161 @@
+import type { Road } from '@ah/kit';
+import { AVENUES, CASTLE_WAY, KNOLL_WAY, X, Z, type P2, type P3 } from './plan';
+
+/*
+ * The streets and roads, with their years.
+ *
+ * The oldest are paths about the knoll. The harbour road (x 0) and the road east to the Isthmus (z -62) come with the
+ * archaic city, the straight streets of the terrace from 700 BC on; they thin to trodden paths after 1312, on nearly
+ * the same lines, and a few of them are village streets again from 1858. The streets by the sea are laid out in 1858.
+ * The motorway and the railways are drawn by railway.ts.
+ */
+const r = (id: string, kind: Road['kind'], pts: P2[], since?: number, until?: number): Road => {
+  const road: Road = { id, kind, pts };
+  if (since !== undefined) road.since = since;
+  if (until !== undefined) road.until = until;
+  return road;
+};
+const flat = (l: P3[]): P2[] => l.map(([x, z]) => [x, z]);
+const FAR = 700;
+/** A path as feet make it: the places it goes by, with a sway put in between them. */
+const trodden = (id: string, pts: P2[], sway: number, since?: number, until?: number): Road => {
+  const out: P2[] = [pts[0]];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [[ax, az], [bx, bz]] = [pts[i], pts[i + 1]];
+    const L = Math.hypot(bx - ax, bz - az);
+    const n = Math.max(1, Math.round(L / 11));
+    for (let k = 1; k <= n; k++) {
+      const t = k / n;
+      const s = k === n ? 0 : sway * Math.sin((ax + bz) * 0.37 + i * 2.1 + t * L * 0.07) * Math.min(1, 4 * t * (1 - t) + 0.2);
+      out.push([Math.round((ax + (bx - ax) * t - ((bz - az) / L) * s) * 10) / 10, Math.round((az + (bz - az) * t + ((bx - ax) / L) * s) * 10) / 10]);
+    }
+  }
+  return r(id, 'path', out, since, until);
+};
+/** The lanes of the terrace that run east and west: the eastern quarter's, and the western one's. */
+export const LANES_E = [46, 84.5, 123, 161.5, 200, 238.5];
+export const LANES_W = [198.9, 238.5];
+/** Its streets that run north and south. */
+export const [E1, E2, E3] = [116, 172, 228];
+/** The shops' side of the forum, and where the road comes into it. */
+export const FORUM_N = 138.7;
+const COAST: P2[] = [[-FAR, -372], [-112, -372], [-59, -386], [-30, Z.coast], [413, Z.coast], [432, -386], [444, -350], [462, -324], [500, -318], [FAR + 40, -318]];
+const CITY = 1312; // the lanes of the ancient and the medieval town
+const VILLAGE = 1858;
+const TOWN = 1858;
+/** The lanes of the old village from 1858: which of the eastern lanes carry on. */
+const KEPT = [84.5, 123, 161.5, 200];
+
+export const roads: Road[] = [
+  // ---- the country
+  r('coast-path', 'path', COAST, undefined, 1829),
+  r('coast-road', 'main', COAST, 1829),
+  r('harbour-road', 'main', [[X.harbour, Z.quay], [X.harbour, 117.3]], -760, 1898),
+  r('harbour-road-short', 'main', [[X.harbour, Z.quay], [X.harbour, -76]], 1898),
+  r('arch-way', 'lane', [[X.harbour, 117.3], [X.harbour, FORUM_N]], -760, 15),
+  r('arch-way-south', 'lane', [[X.harbour, 126.7], [X.harbour, FORUM_N]], 15, 600),
+  r('arch-way-path-first', 'path', [[X.harbour, 117.3], [X.harbour, FORUM_N], [5.4, 146], [5.4, 189]], 600, 730),
+  r('arch-way-path', 'path', [[X.harbour, 117.3], [X.harbour, FORUM_N], [5.4, 146], [5.4, 189], [8, 238.5]], 730, 1896),
+  trodden('way-old-stoa', [[X.south, 238.5], [8, 238.5], [E1, 238.5]], 0.5, 600, 1896),
+  r('isthmus-path', 'path', [[250, Z.isthmus], [FAR + 40, Z.isthmus]], undefined, -760),
+  r('isthmus-road', 'main', [[X.harbour, -76], [44, Z.isthmus], [FAR + 40, Z.isthmus]], -760),
+  r('west-road', 'main', [[X.south, 160], [-306, 160], [-FAR, 150]], -760),
+  r('south-road', 'main', [[X.south, 57], [X.south, 318], [-158, 333], [-180, 339.8], [-210, 339.8], [-232, 356], [-244, 398], [-250, 520], [-262, FAR]], -760),
+  r('south-path', 'path', [[X.south, 262], [X.south, 318], [-158, 333], [-180, 339.8], [-210, 339.8], [-232, 356], [-244, 398], [-250, 520], [-262, FAR]], undefined, -760),
+  trodden('west-field-track', [[0, -137], [-210, -137], [-406, -128], [-640, -132]], 2, -700, 2008),
+  trodden('west-field-track-short', [[0, -137], [-210, -137], [-372, -129]], 2, 2008),
+  trodden('east-field-track', [[0, -200], [60, -201], [262, -194], [340, -108], [420, -104], [640, -110]], 2, -700, 1969),
+  r('neck-path', 'path', [[413, Z.coast], [436, -418], [462, -438], [476, -440]]),
+  r('neck-path-east', 'path', [[492, -440], [520, -430]], 1893),
+  // ---- about the knoll
+  trodden('knoll-way', [[314, Z.isthmus], [314, 20], [314, 160], [326, 186]], 0.5),
+  r('knoll-climb', 'path', flat(KNOLL_WAY), -1900),
+  trodden('knoll-lane-1', [[314, 88], [264, 88]], 0.4),
+  trodden('knoll-lane-2', [[314, 160], [262, 160]], 0.4, undefined, -760),
+  trodden('city-to-knoll', [[E3, 123], [246, 123], [264, 88]], 0.4, -760),
+  trodden('country-road', [[326, 186], [330, 250], [330, 326], [345, 420], [352, 520], [366, FAR]], 0.3),
+  trodden('early-south-way', [[326, 186], [300, 252], [262, 262], [X.south, 262]], 1.5, undefined, -760),
+  trodden('early-shore-way', [[250, Z.isthmus], [180, -190], [92, -330], [70, Z.coast]], 2, undefined, -760),
+  trodden('games-path', [[340, 372], [262, 371], [258, 330], [258, 310]], 0.5, -330, -100),
+  // ---- the streets of the terrace
+  ...LANES_E.flatMap((z, i) => [
+    r(`lane-e${i + 1}`, 'lane', [[E1, z], [E3, z]], -650, CITY),
+    ...(z === 238.5 ? [] : [trodden(`way-e${i + 1}`, [[E1, z], [E2, z], [E3, z]], 0.9, i === 1 || i === 2 || i === 3 ? CITY : 1680, KEPT.includes(z) ? VILLAGE : undefined)]),
+    ...(i === 0 || i === 4 || i === 5 ? [trodden(`way-e${i + 1}-old`, [[E1, z], [E2, z], [E3, z]], 0.9, CITY, 1450)] : []),
+    ...(i < 4 ? [trodden(`hamlet-e${i + 1}`, [[E1, z], [E2, z], [E3, z]], 0.9, -950, -650)] : []),
+    ...(KEPT.includes(z) ? [r(`village-e${i + 1}`, 'path', [[E1, z], [E3, z]], VILLAGE)] : []),
+  ]),
+  ...LANES_W.flatMap((z, i) => [
+    r(`lane-w${i + 1}`, 'lane', [[X.west, z], [X.south, z]], -650, 410),
+    r(`lane-w${i + 1}-outside`, 'lane', [[X.west, z], [-157, z]], 410, 760),
+    r(`lane-w${i + 1}-late`, 'lane', [[X.west, z], [X.south, z]], 760, CITY),
+    ...(i ? [] : [trodden(`way-w${i + 1}`, [[X.west, z], [X.south, z]], 0.9, CITY)]),
+    ...(i ? [trodden('way-w2', [[X.west, z], [X.south, z]], 0.9, CITY, 1450), trodden('way-w2-again', [[-181, z], [X.south, z]], 0.9, 1680, 1862)] : []),
+  ]),
+  r('lane-w0', 'lane', [[X.west, 120], [X.south, 120]], -650, 95),
+  trodden('way-w0', [[X.west, 120], [X.south, 120]], 0.6, 1050, 1430),
+  r('lane-stoa', 'lane', [[X.south, 238.5], [E1, 238.5]], -650, 410),
+  r('lane-stoa-late', 'lane', [[X.south, 238.5], [108, 238.5]], 410, 600),
+  r('lane-forum-west', 'lane', [[X.south, FORUM_N], [-80, FORUM_N]], -650, 1312),
+  r('lane-forum-east', 'lane', [[-80, FORUM_N], [E1, FORUM_N]], -650, 1312),
+  trodden('way-forum', [[X.south, FORUM_N], [-80, FORUM_N], [0, FORUM_N], [E1, FORUM_N]], 0.6, 1312, 1896),
+  r('village-south', 'lane', [[X.south, 246], [84, 246], [E1, 234], [E1, 200]], 1896),
+  r('lane-spring', 'lane', [[50, 84.5], [E1, 84.5]], -650, 410),
+  r('lane-spring-late', 'lane', [[50, 84.5], [108, 84.5]], 410, 760),
+  r('lane-spring-again', 'lane', [[50, 84.5], [E1, 84.5]], 760, 1312),
+  trodden('way-spring', [[50, 84.5], [E1, 84.5]], 0.5, 1312, 1896),
+  trodden('spring-way', [[0, -30], [36, -21], [50, -16]], 0.5, -700, 1898),
+  trodden('spring-way-new', [[88, -40], [66, -26], [50, -16]], 0.5, 1898),
+  r('lane-north', 'lane', [[X.south, 57], [-10, 57]], -480, 600),
+  trodden('way-north', [[X.south, 57], [-34, 57], [-12, 74], [-4, 84]], 0.8, 600, 1896),
+  r('street-e1', 'lane', [[E1, 30], [E1, 240]], -700, CITY),
+  r('street-e2', 'lane', [[E2, 30], [E2, 240]], -650, CITY),
+  r('street-e3', 'lane', [[E3, 30], [E3, 240]], -650, CITY),
+  trodden('hamlet-e', [[E2, 46], [E2, 161.5], [E2, 262]], 0.6, -950, -650),
+  trodden('hamlet-spring', [[50, 84.5], [E1, 84.5]], 0.6, -950, -650),
+  trodden('hamlet-w1', [[X.south, 198.9], [X.west, 198.9]], 0.6, -950, -650),
+  trodden('hamlet-w', [[X.south, 262], [X.south, 160], [X.west, 160]], 0.6, -950, -760),
+  trodden('way-e-1', [[E1, 84.5], [E1, 123], [E1, 161.5]], 0.6, CITY, 1680),
+  trodden('way-e-1-long', [[E1, 46], [E1, 123], [E1, 200]], 0.6, 1680, VILLAGE),
+  trodden('way-e-2', [[E2, 84.5], [E2, 123], [E2, 161.5]], 0.6, CITY, 1680),
+  trodden('way-e-2-long', [[E2, 46], [E2, 123], [E2, 200]], 0.6, 1680, VILLAGE),
+  trodden('way-e-3', [[E3, 46], [E3, 123], [E3, 200]], 0.6, 1680),
+  r('village-street-1', 'path', [[E1, 84.5], [E1, 200]], VILLAGE),
+  r('village-street-2', 'path', [[E2, 84.5], [E2, 200]], VILLAGE),
+  r('street-west', 'lane', [[X.west, 30], [X.west, 240]], -650, 660),
+  trodden('village-road', [[E1, 84.5], [104, 30], [96, -6], [88, -40], [84, Z.isthmus]], 0.5, 1312, 1898),
+  r('village-road-made', 'lane', [[84, Z.isthmus], [88, -40], [94, -8], [102, 30], [E1, 84.5]], 1898),
+  // ---- tracks to the farms
+  r('farm-track-tower-1', 'path', [[-520, 153.8], [-520, 79]], -320, 1300),
+  r('farm-track-tower-2', 'path', [[566, 209], [566, 262], [470, 268], [330, 250]], -320, 360),
+  r('farm-track-tower-3', 'path', [[420, -149], [420, -104]], -320, 160),
+  r('farm-track-tower-4', 'path', [[-500, 419], [-500, 440], [-246, 440]], -320, 760),
+  r('farm-track-villa', 'path', [[-366, -37], [-366, 20], [-346, 60], [-340, 158]], 160, 800),
+  r('farm-track-long-2', 'path', [[600, 69], [600, 96], [540, 90], [490, 40], [490, Z.isthmus]], 1150, 1400),
+  r('farm-track-long-3', 'path', [[420, 419], [420, 432], [348, 440]], 1150, 1440),
+  r('farm-track-long-4', 'path', [[-560, 281], [-588, 280], [-602, 262], [-600, 152]], 1150, 1480),
+  r('farm-track-long-1', 'path', [[-540, -155], [-540, -130]], 1150, 1870),
+  r('currant-track', 'path', [[X.harbour, -140], [268, -140]], 1850),
+  r('orange-track', 'path', [[-586, -316], [-398, -316], [-398, -372]], 1955),
+  r('moat-track', 'path', [[336, 4], [430, -12], [434, -36], [314, -40]], -1450, -1190),
+  // ---- the rock
+  r('castle-way', 'path', [[-244, 396], ...flat(CASTLE_WAY)], -480),
+  r('castle-front', 'path', [[-110, 405], [-107, 422], [-97, 430]], -480, 1700),
+  r('castle-front-north', 'path', [[-110, 405], [-103, 402.5], [-94.5, 406.5]], 1700),
+  r('ward-way', 'path', [[-110, 405], [-103, 402.5], [-94, 401], [-56, 401], [-47, 405], [-40, 414], [-28, 424.6], [47, 424.6]], -480),
+  // ---- the old harbours
+  trodden('quay-way', [[-95, -432], [0, -432], [62, -432]], 0.3, -600, TOWN),
+  r('quay-lane-west', 'lane', [[X.harbour, Z.quay], [-46, Z.quay]], TOWN),
+  // ---- the new town
+  r('sea-street', 'main', [[X.harbour, Z.quay], [413, Z.quay]], TOWN),
+  r('inland-street', 'lane', [[X.harbour, Z.inland], [413, Z.inland]], TOWN),
+  ...AVENUES.map((x) => (x === X.station ? r('station-avenue', 'main', [[x, Z.quay], [x, -325.5]], TOWN) : r(`avenue-${x}`, 'lane', [[x, Z.quay], [x, Z.inland]], TOWN))),
+  r('inland-street-west', 'lane', [[-59, Z.inland], [X.harbour, Z.inland]], 1922),
+  r('avenue-west', 'lane', [[-59, -386], [-59, Z.inland]], 1922),
+  r('beach-road', 'lane', [[-59, -386], [-66, -420], [-120, -427], [-330, -427], [-420, -418], [-470, -404]], 1961),
+  r('hotel-drive', 'lane', [[-470, -404], [-505, -404]], 1961),
+  r('new-station-road', 'lane', [[354, Z.inland], [354, -272.6]], 2005),
+  r('new-station-street', 'lane', [[312, -272.6], [402, -272.6]], 2005),
+  r('monastery-path', 'path', [[-250, 520], [-180, 574], [40, 562], [110, 520], [152, 500]], 1149, 1985),
+  r('monastery-road', 'lane', [[-250, 520], [-180, 574], [40, 562], [110, 520], [152, 500]], 1985),
+];
