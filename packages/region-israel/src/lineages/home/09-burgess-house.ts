@@ -38,21 +38,21 @@ export const burgessHouse: BuildingDef = {
   style: 'Kingdom of Jerusalem',
   date: 'about 1120',
   summary:
-    'Two houses share this plot and the wall between them. Each turns a narrow end to the street and runs back under one stone vault, with a workshop or store below and the living rooms above. Settlers from western Europe built whole streets of them in the twelfth century. ' +
-    'Those who held such houses as free tenants were called burgesses, and Lydda had a burgess court. Eastern Christians lived in the town too, and probably Muslims, in houses that we cannot yet tell apart. ' +
-    'No Frankish house has been identified at Lod, where only the church is certainly of this age. The model follows the planned villages north of Jerusalem.',
+    'Two houses share this plot and the wall between them. Each turns a narrow end to the street and runs back under one stone vault, with a workshop or store below and the living rooms above. In the twelfth century settlers from western Europe lived in whole streets of such houses. ' +
+    'Free settlers who were not nobles were called burgesses. Lydda had a burgess court, so some lived here, but how many is not known. Eastern Christians very likely lived in the town too, and probably Muslims; none of their houses has been identified. ' +
+    'No Frankish house has been identified at Lod, where only the church is clearly of this age. The model follows the planned villages north of Jerusalem.',
   materials: ['squared limestone', 'limestone rubble', 'lime mortar and plaster', 'timber'],
   lookFor: [
-    { label: 'Narrow front', note: 'The short side faces the street, so that many houses fit along it. Those dug at al-Kurum, now in Jerusalem, average about 4 by 10 m inside.', at: [-3.0, 5.7, 6.9] },
-    { label: 'Barrel vault', note: 'One long tunnel of stone, very slightly pointed, over the whole ground floor. It pushes outwards, so the long walls are the thick ones.', at: [3.0, 3.0, 0.9] },
-    { label: 'Shared wall', note: 'Neighbours build against each other, and one wall carries two vaults.', at: [0, 3.6, 0.9] },
-    { label: 'Street stair', note: 'The upper floor was reached by steps outside, on the street front, or by a ladder. This house has the steps; its neighbour, once it has an upper floor, has the ladder.', at: [-2.4, 2.0, 7.6] },
+    { label: 'Narrow front', note: 'The short side faces the street, so that many houses fit along it. Those dug at al-Kurum, now in Jerusalem, average about 4 by 10 m inside on the ground floor.', at: [-3.0, 5.7, 6.9] },
+    { label: 'Barrel vault', note: 'One long tunnel of stone over the whole ground floor. The slight point given to it here is assumed. It pushes outwards, so the long walls are the thick ones.', at: [3.0, 3.0, 0.9] },
+    { label: 'Shared wall', note: 'Here the neighbours build against each other, and one wall carries two vaults.', at: [0, 3.6, 0.9] },
+    { label: 'Street stair', note: 'How people reached the upper floor is assumed. This house has stone steps on the street front; its neighbour, once it has an upper floor, has a ladder inside.', at: [-2.4, 2.0, 7.6] },
     { label: 'Yard and cistern', note: 'Rain from the roofs is kept under the yard. The yard and its oven are assumed.', at: [-1.6, 0.6, -6.4] },
   ],
   modelledOn:
-    'Generic, from al-Qubeiba (Parva Mahomeria), dug by Bellarmino Bagatti in the 1940s, al-Bira (Magna Mahomeria) and al-Kurum, where Adrian Boas was among the excavators. The sizes are those of al-Kurum. At al-Bira parts of a second floor were found. The flat roofs are inferred.',
+    'Generic, from al-Qubeiba (Parva Mahomeria), dug by Bellarmino Bagatti in the 1940s, al-Bira (Magna Mahomeria) and al-Kurum, dug by Alexander Onn in 1992 and Adrian Boas in 1994. The sizes are those of al-Kurum. At Khirbet er-Ram, another Frankish village near Jerusalem, the excavators infer an upper floor from the thickness of the walls. The upper rooms and flat roofs here are inferred too.',
   revisions: [
-    { year: 1150, note: 'By about 1150 the lower house has been given an upper floor as well, and a wine press stands under its vault: a plastered floor for treading and a vat for the juice. Presses were found in several houses at al-Qubeiba and al-Kurum. In 1156 al-Bira had ninety-two burgesses, a goldsmith, three smiths and three carpenters among them.' },
+    { year: 1150, note: 'By about 1150 the lower house has been given an upper floor as well, and a wine press stands under its vault: a plastered floor for treading and a vat for the juice. Presses were found in several houses at al-Qubeiba and al-Kurum. The date of these changes is assumed. In 1156 ninety-two burgesses of al-Bira swore loyalty to its landlord, the church of the Holy Sepulchre; the tradesmen recorded there include a goldsmith, three smiths and three carpenters.' },
   ],
   build(b) {
     const s = hand(b), cut = b.cutaway, late = b.since(1150), X = 5.95, zb = -4.9, zf = 6.75, zc = 0.7;

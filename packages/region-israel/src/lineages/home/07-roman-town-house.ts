@@ -9,20 +9,20 @@ export const romanTownHouse: BuildingDef = {
   date: 'about AD 140',
   summary:
     'After the revolt of 132 to 135 most people live below the mound, at the crossroads: Lydda, a town with famous Jewish teachers, which in 199 or 200 became a Roman city, Diospolis. Two families share this yard, its oven and its cistern. One lives over its workshop on the lane, the other in the low range at the back. ' +
-    'The Mishnah, the collection of Jewish law put together about 200, is full of such yards and the quarrels in them. ' +
-    'No ordinary house of these years is known to us from Lydda itself. The form comes from Galilee, built here in plastered limestone rubble.',
+    'The Mishnah, the collection of Jewish law put together about 200, has many rules for neighbours who share such a yard. ' +
+    'No ordinary house of these years is known to us from Lydda itself. The form is put together from villages in Galilee, built here in plastered limestone rubble.',
   materials: ['limestone rubble', 'lime plaster', 'dressed limestone', 'timber beams and rolled mud'],
   lookFor: [
     { label: 'Passage from the lane', note: 'One door for all who live on the yard. The Mishnah says that neighbours can make each other pay for a gatehouse and its door.', at: [-1.2, 1.6, 7.8] },
     { label: 'Workshop', note: 'It opens to the lane, not the yard. By the Mishnah a neighbour may object to a shop in the yard, because the customers keep him awake.', at: [2.6, 1.6, 7.8] },
-    { label: 'Rooms above', note: 'The family lives over its work, up a stone stair from the yard. A small two-storey house with its workshop below was dug at Khirbet Shema’ in Galilee.', at: [3.0, 4.6, 7.8] },
-    { label: 'Window wall', note: 'A row of openings between a front and a back room lets light through and carries the roof. Known chiefly from Galilee and the Golan; its use here is assumed.', at: [-2.5, 1.6, -5.5] },
+    { label: 'Rooms above', note: 'The family lives over its work, up a stone stair from the yard. A small house at Khirbet Shema’ in Galilee is restored in this way, with its workshop below; it may be later than this one.', at: [3.0, 4.6, 7.8] },
+    { label: 'Window wall', note: 'A row of openings between a front and a back room lets light and air through. Here it also carries the roof beams. Known chiefly from Galilee and the Golan; its use here is assumed.', at: [-2.5, 1.6, -5.5] },
     { label: 'Shared yard', note: 'Cooking, washing and grinding are done here, in sight of the neighbours.', at: [0, 0.6, 0.6] },
   ],
   modelledOn:
-    'Generic, from houses at Khirbet Shema’ and Meiron in Upper Galilee, dug by Eric Meyers and his colleagues in the 1970s, and the blocks of low houses round yards at Capernaum (Virgilio Corbo and Stanislao Loffreda). Some scholars date the Meiron houses to the fourth and fifth centuries. Rich houses of about 300 are known at Lod; for poorer ones we have found no published plan.',
+    'Generic, from houses at Khirbet Shema’ and Meiron in Upper Galilee, dug by Eric Meyers and his colleagues in the 1970s, and the blocks of low houses round yards at Capernaum (Virgilio Corbo and Stanislao Loffreda). The excavators date the first large block at Meiron to between 135 and 250; Jodi Magness puts the houses there in the late fourth and early fifth centuries. A rich house of about 300, with mosaic floors, is known at Lod; for poorer ones we have found no published plan.',
   revisions: [
-    { year: 230, note: 'By about 230 the two families have parted the yard with a wall. The Mishnah tells partners to build such a wall down the middle, each giving half the ground it stands on. The wall is drawn from that text, not from an excavated house.' },
+    { year: 230, note: 'By about 230 the two families have parted the yard with a wall. The Mishnah says that partners who want such a wall build it down the middle, each giving half the ground it stands on. The wall is drawn from that text, not from an excavated house, and its date is assumed.' },
   ],
   build(b) {
     const s = hand(b), cut = b.cutaway, yard: Side = '-z';

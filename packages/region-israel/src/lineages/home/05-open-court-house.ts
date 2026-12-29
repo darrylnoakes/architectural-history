@@ -8,22 +8,22 @@ export const openCourtHouse: BuildingDef = {
   style: 'Persian and Hellenistic',
   date: 'about 450 BC',
   summary:
-    'Few people lived on the mound in the century after the Babylonians. Under the kings of Persia, and then of Egypt and Syria, a small place grew up there again. The rows of stone pillars are gone: the rooms now stand round an open yard, each with its own door to it, and the work of the day is done outside. ' +
-    'Houses of the Persian centuries are seldom found in these hills, and this first form is put together from larger buildings with the same plan. ' +
+    'Few people seem to have lived on the mound in the century after the Babylonians. Under the kings of Persia, and then of Egypt and Syria, a small place grew up there again. The rows of stone pillars are gone: the rooms now stand round an open yard, each with its own door to it, and the work of the day is done outside. ' +
+    'We know of no Persian-period house plan from Gezer, and this first form is borrowed from buildings nearer the coast, not all of them certainly homes. ' +
     'Houses of the third and second centuries BC are much better known, from Maresha, a day’s walk to the south.',
   materials: ['field stone', 'sun-dried mud brick', 'mud plaster', 'timber beams and rolled mud', 'soft chalky limestone (from about 225 BC)'],
   lookFor: [
     { label: 'Open court', note: 'The rooms take their light and air from the yard. The lane gets a blank wall and one door.', at: [0.4, 0.4, 2.2] },
     { label: 'Rooms on three sides', note: 'Each opens straight to the yard. Which was the kitchen, the store or the bedroom is known only where pots or an oven were left in place.', at: [2.3, 1.6, -1.2] },
     { label: 'Brick on stone', note: 'A footing of field stones keeps the damp out of walls of sun-dried brick, as in the houses before.', at: [4.1, 0.5, 7.7] },
-    { label: 'Clay oven', note: 'Bread was baked in the yard, against the wall.', at: [1.6, 0.6, 5.9] },
+    { label: 'Clay oven', note: 'Bread was baked in clay ovens like this. Its place in the yard is assumed.', at: [1.6, 0.6, 5.9] },
   ],
   modelledOn:
-    'Generic. The yard with rooms on three sides follows Persian-period buildings such as one at Tel Ya’oz, on the lower Sorek; the later changes follow the houses dug at Maresha by Amos Kloner. At Gezer, Steven Ortiz and Samuel Wolff (2006 to 2009) found walls of at least three Hellenistic buildings, but no floors, and between them and the houses burnt in the eighth century BC little but pits, a silo and dog burials.',
+    'Generic. The yard with rooms on three sides follows Persian-period buildings such as one at Tel Ya’oz, near the lower Sorek. Its plan is partly reconstructed; the excavators call it a private house, but another scholar suspects an official’s. The mud brick is assumed. The later changes follow the houses dug at Maresha by Amos Kloner. At Gezer, Steven Ortiz and Samuel Wolff (2006 to 2009) found walls of at least three Hellenistic buildings, but no floors: an earlier dig had removed them. Between these and the house burnt in the eighth century BC they found only scraps of building, a silo, pits and dog burials.',
   revisions: [
     {
       year: -225,
-      note: 'By about 225 BC the back of the house has been rebuilt in blocks of soft limestone, with an upper room. The stair to it winds round a square pillar in the corner of the yard, as in the houses of Maresha. Steps in the yard go down to a store and a cistern cut in the chalk. At Maresha such caves also held oil presses, baths and niches for pigeons; here the cave is assumed.',
+      note: 'By about 225 BC the back of the house has been rebuilt in blocks of soft limestone, with an upper room. The stair to it winds round a pillar in the corner of the yard, as in a house at Maresha. Steps in the yard go down to a store and a cistern cut in the chalk. At Maresha such caves also held oil presses, baths and niches for pigeons; here the cave, and the date of the change, are assumed.',
     },
   ],
   build(b) {
