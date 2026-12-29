@@ -16,6 +16,8 @@ const r = (id: string, kind: Road['kind'], pts: P2[], since?: number, until?: nu
   if (until !== undefined) road.until = until;
   return road;
 };
+/** The way up ends at the edge of the gate's plot, which paves the last metre itself. */
+const UP: P2[] = [[214.75, 58.1], ...RAMP.slice(1).map(([x, z]): P2 => [x, z])];
 const flat = (l: [number, number, number][]): P2[] => l.map(([x, z]) => [x, z]);
 const FAR = 660;
 
@@ -49,8 +51,8 @@ export const roads: Road[] = [
   r('jerusalem-road', 'main', flat(CLIMB).slice(0, 7)),
   // ---- to the mound and on it
   r('south-street', 'lane', [[X.trunk, Z.south], [84, Z.south]]),
-  r('gate-way', 'lane', flat(RAMP).reverse(), undefined, -50),
-  r('gate-way-path', 'path', flat(RAMP).reverse(), -50),
+  r('gate-way', 'lane', [...UP].reverse(), undefined, -50),
+  r('gate-way-path', 'path', [...UP].reverse(), -50),
   // (the paths of the first town go round its houses, which stand as they please)
   trodden('oval-paths-1', [[215, 57], [214, 30], [214, -6], [214, -41], [209, -46], [206, -56]], 0.4, undefined, -2300),
   trodden('oval-paths-2', [[214, -12], [275, -12], [284, -15], [288, -11], [312, -13]], 0.4, undefined, -2300),
@@ -58,7 +60,7 @@ export const roads: Road[] = [
   trodden('oval-paths-4', [[214, -5], [171, -5], [156, -11], [145, -11], [134, -20]], 0.4, undefined, -2300),
   trodden('oval-paths-5', [[156, -12], [157, -43], [172, -57]], 0.4, undefined, -2300),
   r('oval-paths-6', 'path', [[282.5, -14], [282.5, -44]], -2950, -2300),
-  trodden('spring-way', [[84, 84], [75, 38], [71, -20], [74, -90], [98, -117], [130, -128], [142, -148], [196, -157]], 1.2),
+  trodden('spring-way', [[84, 84], [75, 38], [71, -20], [74, -90], [98, -117], [130, -128], [142, -148], [178, -154], [192, Z.jaffa]], 1.2),
   r('gate-street', 'lane', [[215, 28], [215, -66]], -1750, -50),
   r('ring-lane', 'path', [[124, -66], [308, -66]], -1750, -50),
   r('upper-lane', 'path', [[104, -30], [243, -30]], -1750, -50),
@@ -66,7 +68,7 @@ export const roads: Road[] = [
   r('temple-lane', 'path', [[281.5, -66], [281.5, 26]], -1750, -50),
   r('upper-lane-east', 'path', [[281.5, -30], [326, -30]], -1750, -50),
   r('lower-lane-east', 'path', [[262, 6], [322, 6]], -1750, -50),
-  r('hall-lane', 'path', [[164, -30], [164, 30], [193, 30]], -1750, -50),
+  r('hall-lane', 'path', [[164, -30], [164, 27], [215, 27]], -1750, -50),
   r('park-path', 'path', [[215, 28], [215, -14], [281.5, -14], [281.5, -54]], 1970),
   r('park-path-west', 'path', [[215, 28], [180, 26], [142, 28]], 1970),
   trodden('goat-path', [[215, 28], [212, -10], [228, -40]], 3, -50, 1970),
@@ -75,8 +77,8 @@ export const roads: Road[] = [
   // ---- the quarter at the crossroads
   r('cardo', 'lane', [[X.cardo, Z.jaffa], [X.cardo, Z.church]], -140),
   r('back-lane-east', 'lane', [[X.trunk, Z.back], [X.cardo, Z.back]], -140),
-  r('church-lane', 'lane', [[X.trunk, Z.church], [66, Z.church]], -140),
-  r('market-street-east', 'lane', [[X.trunk, Z.market], [66, Z.market]], -140),
+  r('church-lane', 'lane', [[X.trunk, Z.church], [73.2, Z.church]], -140),
+  r('market-street-east', 'lane', [[X.trunk, Z.market], [73, Z.market]], -140),
   r('alley', 'path', [[X.alley, Z.market], [X.alley, Z.south]], -140),
   r('church-path', 'path', [[X.trunk, -30], [4, -30]], 490),
   // ---- the caliphs' town
@@ -97,7 +99,7 @@ export const roads: Road[] = [
   r('beyond-track', 'path', [[-FAR, -340], [392, -340]]),
   r('beyond-track-east', 'path', [[392, -340], [FAR, -340]], undefined, 1978),
   r('bank-track', 'path', bank, 1978),
-  r('keep-way', 'path', flat(KEEP_WAY), 1140),
+  r('keep-way', 'path', [...flat(KEEP_WAY), [568.5, -62]], 1140),
   trodden('saint-path', [[-139.5, Z.jaffa], [-139.5, -206], [-141, -247], [gate[0] + 4, gate[1] - 3], gate], 0.3, 1274),
   // ---- the colony and the railway
   r('avenue-path', 'path', [[X.avenue, Z.jaffa], [X.avenue, 130]], 1300, 1883),

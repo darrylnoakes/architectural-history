@@ -29,7 +29,7 @@ export const LINEAGES: Record<string, Lineage> = Object.fromEntries([home, quart
 
 /** Stages that are larger than their lineage's plot, or much smaller: the ground each really takes. */
 const SIZE: Record<string, [number, number]> = {
-  'balcony-block': [18, 20], 'wall-houses': [30, 14], 'colony-street': [44, 34], 'railway-bungalows': [44, 33], 'transit-camp': [60, 44], 'walkup-estate': [60, 46], 'slab-estate': [56, 40], 'renewal-tower': [50, 44],
+  'balcony-block': [18, 20], 'wall-houses': [30, 17], 'colony-street': [43.6, 34], 'railway-bungalows': [44, 33], 'transit-camp': [60, 44], 'walkup-estate': [60, 46], 'slab-estate': [56, 40], 'renewal-tower': [50, 44],
   'grove-mansion': [40, 41], 'garden-villa': [44, 40], 'podium-temple': [28, 39],
   'colony-synagogue': [24, 32], 'estate-synagogues': [36, 26], 'concrete-synagogue': [34, 34],
   'friars-hospice': [40, 36], 'latin-church': [44, 40], 'crossroads-mosque': [31, 29],

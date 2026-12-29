@@ -40,7 +40,7 @@ export const rollingStoneTomb: BuildingDef = {
     T.put(b, fine, { jitter: false });
     L.put(b, tint(chalk, -0.1), { jitter: false });
     boxes(b, [[0, -0.5, ZC + 0.05, 5, 0.1, 0.1], [0, -0.4, ZC + 0.09, 5, 0.12, 0.18], [0, -0.28, ZC + 0.13, 5, 0.1, 0.26]], tint(fine, 0.03), { jitter: false });
-    apron(b, [-6.6, 6.6, ZC - 0.8, 7.4], [[[-2.5, 5.8], [2.5, 5.8], [2.5, ZC], [2.49, ZC - 0.1], [-2.49, ZC - 0.1], [-2.5, ZC]]], { seed: 27, lift: 0.1 });
+    apron(b, [-7.4, 7.4, ZC - 0.8, 9.0], [[[-2.5, 5.8], [2.5, 5.8], [2.5, ZC], [2.49, ZC - 0.1], [-2.49, ZC - 0.1], [-2.5, ZC]]], { seed: 27, lift: 0.1 });
     b.box(4.98, 0.1, 0.3, tint(rock, -0.02), { at: [0, 0, ZC + 0.05], jitter: false });
     // open in the cutaway, shut in the town
     rollingStone(b, 0.62, [cut ? 1.06 : 0, -CT, ZC + 0.06], 0, { slot: cut ? 2.7 : 2.4 });

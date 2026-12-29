@@ -1,4 +1,5 @@
 import { P, bus, camel, coach, donkey, jeep, mix, oliveTree, oakTree, eucalyptus, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
+import { terraces as farmTerraces } from '../lineages/farm/01-terraced-farm';
 import { plots } from '../plots';
 import { blockProps } from './blocks';
 import { MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
@@ -24,6 +25,15 @@ const prop = (id: string, since: number, until: number, build: SiteProp['build']
 };
 /** The stretches of years in which the country is planted afresh. */
 const AGES: P2[] = [[-3300, -2500], [-2500, -1750], [-1750, -1150], [-1150, -586], [-586, -140], [-140, -50], [-50, 135], [135, 480], [480, 720], [720, 1068], [1068, 1270], [1270, 1500], [1500, 1700], [1700, 1883], [1883, 1920], [1920, 1948], [1948, 1957], [1957, 1978], [1978, 1995], [1995, 2018], [2018, END]];
+
+/** Threshing floors on the level at the edge of the settlement, with their straw. */
+const FLOORS: P2[] = [[128, 128], [146, 134], [100, 118], [88, 134], [-206, 104], [-222, 118], [-208, 132], [28, 226], [92, 236], [-66, 226], [-338, -178], [360, 112], [374, 126], [262, 40], [240, 45]];
+const FLOOR_AGES: P2[] = [[-3300, -1750], [-1750, -586], [-586, 135], [135, 720], [720, 1270], [1270, 1700], [1700, 1883], [1883, 1948]];
+// (no tree is planted on a floor)
+for (const [a, c] of FLOOR_AGES) {
+  const open = freeIn(a, c, { hard: true });
+  for (const [x, z] of FLOORS) if (open(x, z, 7)) reserve(x + 1, z, 15, 14, 0, a, c, true);
+}
 
 // ------------------------------------------------------------------ orchards
 
@@ -276,12 +286,12 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
           if (!place(x, z, 3.2)) continue;
           pen(L, f, 5, 4);
           for (let i = 0; i < 3; i++) goat(L, frame(x + (r() - 0.5) * 2, y, z + (r() - 0.5) * 2, r() * 6), HIDE[Math.floor(r() * 4)]);
-        } else if (k < 0.52) place(x, z, 1.8) && awning(L, f, 3, 2.4, s < 0.6 ? P.reedMat : P.linenSail);
+        } else if (k < 0.52) place(x, z, 2.1) && awning(L, f, 3, 2.4, s < 0.6 ? P.reedMat : P.linenSail);
         else if (k < 0.58) {
           if (!place(x, z, 1.4) || beasts++ > 9) continue;
           if (a >= 400 && s < 0.3) camel(b, [x, y, z], rot, { kneeling: s < 0.15, load: s > 0.1 });
           else donkey(b, [x, y, z], rot, { panniers: s < 0.6 });
-        } else if (k < 0.72) place(x, z, 2.2) && lowTree(L, s < 0.45 ? 'fig' : s < 0.8 ? 'olive' : s < 0.9 && a > 300 ? 'palm' : 'almond', x, y, z, s >= 0.8 && s < 0.9 && a > 300 ? 8.5 : 4 + s * 1.5, s);
+        } else if (k < 0.72) place(x, z, 2.7) && lowTree(L, s < 0.45 ? 'fig' : s < 0.8 ? 'olive' : s < 0.9 && a > 300 ? 'palm' : 'almond', x, y, z, s >= 0.8 && s < 0.9 && a > 300 ? 8.5 : 4 + s * 1.5, s);
         else if (k < 0.8) place(x, z, 1.6) && stones(L, f, 0.9, P.fieldStone);
         else if (k < 0.86) {
           for (let i = 0; i < 4; i++) {
@@ -296,9 +306,7 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
 
 // ------------------------------------------------------------------ the fields
 
-/** Threshing floors on the level at the edge of the settlement, with their straw. */
-const FLOORS: P2[] = [[128, 128], [146, 134], [100, 118], [88, 134], [-206, 104], [-222, 118], [-208, 132], [28, 226], [92, 236], [-66, 226], [-338, -178], [360, 112], [374, 126], [262, 40], [240, 45]];
-const floors = ([[-3300, -1750], [-1750, -586], [-586, 135], [135, 720], [720, 1270], [1270, 1700], [1700, 1883], [1883, 1948]] as P2[]).map(([a, c]) =>
+const floors = FLOOR_AGES.map(([a, c]) =>
   prop(`fields-threshing-${a}`, a, c, (b) => {
     const open = freeIn(a, c, { hard: true });
     const L = new Layers();
@@ -381,7 +389,7 @@ const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1952], [1952, 1957], [1
       for (let t = step / 2; t < D; t += step)
         for (const s of [-1, 1]) {
           const [x, z, h, k] = [x0 + ux * t - uz * off * s, z0 + uz * t + ux * off * s, r(), r()];
-          if (since > a + 1 || !open(x, z, 0.7)) continue;
+          if (since > a + 1 || !open(x, z, kind === 'cypress' ? 0.7 : 1.7)) continue;
           const young = Math.min(1, 0.36 + (a - since + 6) / 45);
           lowTree(L, kind, x, ground(x, z), z, { street: 6.5, cypress: 9, gum: 15, pine: 9 }[kind as 'gum'] * (0.85 + h * 0.3) * young, k);
         }
@@ -454,6 +462,7 @@ const motorTraffic = (a: number, c: number, step: number): SiteProp =>
         for (let z = -640 + r() * step; z < 640; z += step * (0.4 + r() * 1.2)) {
           const f = frame(X.motorway + s * lane, y(z), z, s > 0 ? Math.PI : 0);
           const paint = a < 1985 ? PAINT.mid : PAINT.now;
+          if (Math.abs(z - Z.wadi) < 24) continue; // the bridge has traffic of its own
           if (lane > 10 && r() < 0.4) lorry(L, f, paint[Math.floor(r() * paint.length)], [P.white, 0x3d6a8a, P.terracotta][Math.floor(r() * 3)], 7);
           else lowCar(L, f, paint[Math.floor(r() * paint.length)]);
         }
@@ -472,6 +481,9 @@ const parked = (a: number, c: number, share: number): SiteProp =>
       }
     L.add(b);
   });
+/** The slope of the farm of about 700 BC, which stays when the farm is a ruin. */
+const farm = plots.find((p) => p.id === 'terraced-farm')!;
+const leftTerraces = prop('terraces-left', -586, -286, (b) => b.group({ at: [farm.x, 0, farm.z], rot: [0, farm.rotY, 0] }, () => farmTerraces(b, P.fieldStone, true)));
 /** Long low houses of plastic film over vegetables, on the plain north of the wadi. */
 const tunnels = prop('fields-tunnels', 1982, END, (b) => {
   const L = new Layers();
@@ -553,4 +565,5 @@ export const sceneryProps: SiteProp[] = [
   park,
   masts,
   ...blockProps,
+  leftTerraces,
 ];

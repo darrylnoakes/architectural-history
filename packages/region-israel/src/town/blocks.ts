@@ -1,10 +1,12 @@
 import { P, mix, tint, type SiteProp } from '@ah/kit';
+import { eras } from '../eras';
 import { plots } from '../plots';
 import { MOUND, SYNAGOGUE, ground, rim, type P2 } from './plan';
 import { block, sizeOf, stays, strips, type Block } from './sizes';
 import { roads } from './roads';
 import { Layers, awning, frame, jars, lowCar, lowPear, lowTree, oven, pen, plainHouse, rng, rubble, stones, straw, wood, type Fr, type LowTree } from './small';
 import { freeIn, reserve } from './taken';
+import { WALLED } from './wallground';
 
 /*
  * The insides of the blocks: what lies between and behind the houses of the town in each age.
@@ -86,6 +88,7 @@ for (const p of plots) {
   }
 }
 for (const r of roads) for (const b of strips(r.pts, WIDE[r.kind])) built.push({ b, from: r.since ?? -Infinity, to: r.until ?? Infinity });
+built.push(...WALLED);
 /** Old trees that stand by themselves (scenery.ts), kept clear. */
 const TREES: P2[] = [[-6, -62], [78, 30], [96, 68]];
 for (const [x, z] of TREES) built.push({ b: block(x, z, 8, 8, 0), from: -Infinity, to: Infinity });
@@ -120,6 +123,9 @@ const TRY: [number, number, number][] = [[17, 13, 5], [13, 10, 4], [10, 8, 3], [
 const LEAST: Record<Use, number> = { garden: 60, grove: 45, arbour: 25, yard: 25, pen: 40, floor: 75, well: 25, ruin: 75, waste: 25, pits: 25, cars: 125, shed: 25, washing: 25, play: 75, scrub: 25 };
 const MOST: Partial<Record<Use, number>> = { well: 50, arbour: 85, pen: 90, pits: 50, shed: 85, washing: 85, waste: 140 };
 
+/** From the middle of a street to the outer edge of its pavement, by its surface: main street, lane (STREET_STYLES of apps/town/src/world/land.ts). */
+const EDGE = { track: [1.7, 1.1], mud: [2.1, 1.3], cobble: [2.7, 1.7], paved: [3.5, 2.3], setts: [4.8, 3.7], macadam: [5, 3.9], tarmac: [5.2, 4.2] };
+
 /** The settled ground of an age, laid out. */
 function fill([from, to, area, shares, full]: (typeof AGES)[number]): { spots: Spot[]; ways: Way[] } {
   const near = (l: Ground[], x: number, z: number, m: number) => l.some(({ b: t }) => Math.abs((x - t.x) * t.cos - (z - t.z) * t.sin) < t.w + m && Math.abs((x - t.x) * t.sin + (z - t.z) * t.cos) < t.d + m);
@@ -137,7 +143,8 @@ function fill([from, to, area, shares, full]: (typeof AGES)[number]): { spots: S
   const spots: Spot[] = [];
   const ways: Way[] = [];
   const r = rng(4001);
-  // blind alleys, from the lanes into the middle of the blocks
+  // blind alleys, from the edge of the lanes into the middle of the blocks
+  const edge = EDGE[eras.find((e) => e.from <= (from + to) / 2 && e.to > (from + to) / 2)?.env.streets ?? 'track'];
   if (area !== HILL)
     for (const road of roads) {
       if (road.kind === 'path' || (road.since ?? -9999) > from || (road.until ?? 9999) < to || road.pts.length !== 2) continue;
@@ -149,7 +156,7 @@ function fill([from, to, area, shares, full]: (typeof AGES)[number]): { spots: S
           for (const long of [27, 21]) {
             const [z0, z1] = [az + s * off, az + s * (off + long)];
             if (ways.some((w) => Math.abs(w.x - x) < 30 && Math.abs(w.z0 - z0) < 4) || !clear(x, (z0 + z1) / 2, 2.4, long) || !near(homes, x, (z0 + z1) / 2, 7)) continue;
-            ways.push({ x, z0: az + s * (off - (road.kind === 'main' ? 2 : 2.7)), z1 });
+            ways.push({ x, z0: az + s * edge[road.kind === 'main' ? 0 : 1], z1 });
             got.push([x, (z0 + z1) / 2, 2.2, long]);
             break;
           }

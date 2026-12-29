@@ -1,5 +1,5 @@
 import { P, donkey, mix, rampartRun, tint, type BuildingDef, type Vec3 } from '@ah/kit';
-import { BRICK, HALF, NJ, WZ, jars, quad, ramp, road, soup, torch, trough } from './shared';
+import { BRICK, HALF, NJ, WZ, core, jars, quad, ramp, road, soup, torch, trough } from './shared';
 
 const BANK = 5, TOP = 7, ANGLE = 35; // the bank
 const WT = 4, WH = 3.6; // the wall on it
@@ -39,6 +39,7 @@ export const rampartGate: BuildingDef = {
     b.collider(SW, run.out + run.back, { at: [-SX, 0, WZ + (run.out - run.back) / 2] });
     b.collider(SW, run.out + run.back, { at: [SX, 0, WZ + (run.out - run.back) / 2] });
     b.casemateWall(SW + 0.2, WH, P.fieldStone, { at: [-SX + 0.1, BANK, WZ], form: 'solid', t: WT, bay: 6.8, brick: { from: 1.1, color: brick }, parapet: 'merlons', stones: 110, seed: 3 });
+    b.sym((s) => core(b, SW - 0.1, run.out + run.back - 1.6, s * SX, WZ + (run.out - run.back) / 2));
     // steps up the inner side of the bank
     b.stairs(1.5, BANK + 0.05, BANK + 0.4, 14, tint(stone, -0.03), { at: [-12, 0, WZ - TOP / 2 - BANK / 2 - 0.05], rotY: Math.PI });
 

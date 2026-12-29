@@ -25,15 +25,18 @@ export const shaftTombs: BuildingDef = {
   materials: ['living chalk and its hard crust (nari)', 'stone slabs', 'clay pots', 'goat hair and poles for the tent'],
   modelledOn:
     'Large cemeteries of the kind were dug at Jericho by Kathleen Kenyon in the 1950s and at Jebel Qa’aqir, in the foothills west of Hebron, by William Dever in the years around 1970. Others lie along the edge of the hills near this town. The arrangement here is invented, and the shafts are drawn a little shallower than many real ones.',
+  revisions: [
+    { year: -1990, note: 'The herders have gone. By about 2000 BC towns were growing again on the plain, and the dead were buried in other ways: the shafts lie open or filled on the bare rock.' },
+  ],
   lookFor: [
     { label: 'Shaft', note: 'About 1.2 m across, square or round, and just wide enough to work in with a pick. The marks of the pick are often still on the walls.', at: [4.0, 0.2, -4.0] },
     { label: 'Blocking slab', note: 'A flat stone was leaned against the little door at the bottom, and the shaft was then filled up.', at: [0.9, -1.2, -0.7] },
     { label: 'Side chamber', note: 'A low room about 2 m square, opened here from above. Grave goods are few: two jars, a cup, now and then a copper dagger.', at: [-4.6, -1.4, -4.1] },
     { label: 'Lamp with four spouts', note: 'A square clay dish pinched into a spout at each corner, set in a niche in the wall. The shape is typical of these centuries.', at: [-5.55, -1.0, -3.6] },
-    { label: 'Goat-hair tent', note: 'Tents leave almost nothing to find. This one follows those of herding families in recent times, and is a guess.', at: [5.4, 1.9, 8.4] },
+    { label: 'Goat-hair tent', note: 'Tents leave almost nothing to find. This one follows those of herding families in recent times, and is a guess. It stands only while the cemetery is in use.', at: [5.4, 1.9, 8.4] },
   ],
   build(b) {
-    const cut = b.cutaway, rock = P.nariChalk, chalk = P.chalkCut;
+    const cut = b.cutaway, left = b.since(-1990), rock = P.nariChalk, chalk = P.chalkCut;
     dug(b, [-6.2, 7.3, -6.2, 0], DEEP + 0.1);
     // the filled shaft is only a hollow in the crust
     const W = new Bag(), F = new Bag(), D = new Bag(), holes: V2[][] = [];
@@ -61,8 +64,8 @@ export const shaftTombs: BuildingDef = {
     W.put(b, tint(chalk, -0.05), { jitter: false });
     F.put(b, tint(P.rendzinaSoil, -0.02), { jitter: false });
     D.put(b, P.mizziLimestone);
-    apron(b, [-8.9, 9.4, -8.6, 2.4], holes, { lift: Y, seed: 8 });
-    apron(b, [-3.6, -0.2, 1.6, 3.6], [], { lift: 0.06, seed: 2 });
+    // (the ground is hollowed to about 2 m outside the shafts, and slopes for 2 m more: the rock covers all of that)
+    apron(b, [-10.4, 11.4, -10, 4.3], holes, { lift: Y, seed: 8 });
 
     if (cut) {
       const s = SHAFTS[0], y = -DEEP - 0.1;
@@ -78,24 +81,26 @@ export const shaftTombs: BuildingDef = {
     }
 
     // ---- low ledges of rock behind, spoil beside the shafts, slabs waiting
-    mound(b, { hw: 8.4, zf: -8.4, zb: -11.6, yc: 0.4, H: 1.15, must: [-1, 2], seed: 12 }, false);
+    mound(b, { hw: 8.4, zf: -8.6, zb: -12.6, yc: 0.4, H: 1.15, must: [-1, 2], seed: 12 }, false);
     const S = new Bag();
     for (const [x, z, r] of [[2.7, 0.9, 1.0], [-2.6, -3.4, 0.85], [6.0, -6.6, 0.9], [-7.2, -0.4, 0.9]]) S.turn([[r, 0.06], [r * 0.62, r * 0.32], [0, r * 0.46]], 8, [x, 0, z]);
     S.put(b, tint(chalk, -0.02));
     boxes(b, [[2.3, Y, -3.1, 1.3, 0.16, 1.1], [7.9, Y, -3.2, 1.2, 0.15, 1.2]], P.mizziLimestone);
     // ---- the people who come here with their flock
-    tent(b, [5.2, 0, 8.4], 0.12, { w: 7, d: 3.2, h: 1.9 });
-    b.cyl(0.42, 0.08, 0x57504a, { at: [0.2, 0, 8.4], segs: 8 });
-    stones(b, [[0.2, 8.9, 0.24], [0.65, 8.5, 0.24], [0.5, 8.0, 0.24], [-0.1, 7.95, 0.24], [-0.28, 8.4, 0.24]], P.fieldStone);
-    b.cone(0.13, 0.3, P.windowLit, { at: [0.2, 0.08, 8.4], segs: 5, jitter: false });
-    b.light([0.2, 0, 8.4], 4, 0xff9a48);
-    goat(b, [-4.6, 0, 7.6], 1.1);
-    goat(b, [-6.4, 0, 8.9], 2.6, { grazing: true });
-    goat(b, [-7.6, 0, 6.6], -0.4, { grazing: true });
-    goat(b, [-3.2, 0, 9.8], 0.2);
+    if (!left) {
+      tent(b, [5.2, 0, 8.4], 0.12, { w: 7, d: 3.2, h: 1.9 });
+      b.cyl(0.42, 0.08, 0x57504a, { at: [0.2, 0, 8.4], segs: 8 });
+      stones(b, [[0.2, 8.9, 0.24], [0.65, 8.5, 0.24], [0.5, 8.0, 0.24], [-0.1, 7.95, 0.24], [-0.28, 8.4, 0.24]], P.fieldStone);
+      b.cone(0.13, 0.3, P.windowLit, { at: [0.2, 0.08, 8.4], segs: 5, jitter: false });
+      b.light([0.2, 0, 8.4], 4, 0xff9a48);
+      goat(b, [-4.6, 0, 7.6], 1.1);
+      goat(b, [-6.4, 0, 8.9], 2.6, { grazing: true });
+      goat(b, [-7.6, 0, 6.6], -0.4, { grazing: true });
+      goat(b, [-3.2, 0, 9.8], 0.2);
+    }
     scrub(b, [[-9.6, 4.8, 0.55], [-10.6, -3.6, 0.5], [10.4, 3.6, 0.5], [10.6, -6.8, 0.6], [-8.8, 10.4, 0.45], [2.0, 5.4, 0.4], [-10.2, 1.2, 0.4]]);
     stones(b, [[9.6, 1.6, 0.8], [-9.6, -6.6, 0.9], [-5.6, 4.6, 0.6], [10.6, -1.8, 0.6]], tint(rock, -0.03));
     b.collider(16, 3, { at: [0, 0, -10] });
-    b.collider(6.6, 2.6, { at: [5.2, 0, 8.2], rotY: 0.12 });
+    if (!left) b.collider(6.6, 2.6, { at: [5.2, 0, 8.2], rotY: 0.12 });
   },
 };

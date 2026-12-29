@@ -159,6 +159,8 @@ interface Way {
   pts: [number, number, number][];
   half: number;
   k: number;
+  /** Metres over which the edges of the cut are rounded: a sharp edge that runs askew to the ground's grid comes out as a row of teeth. */
+  round?: number;
 }
 /** The way up to the gate, across the south slope. */
 export const RAMP: [number, number, number][] = [[215, 57, 16], [213, 66, 15.6], [203, 73, 14.2], [180, 78, 11.4], [150, 80, 7.6], [122, 83, 4], [98, 85, 1], [84, 84, 0]];
@@ -169,7 +171,7 @@ export const HILL_LANE: [number, number, number][] = [[484, -161, 1.4], [470, -1
 /** The track from the Jerusalem road up to the keep on its spur. */
 export const KEEP_WAY: [number, number, number][] = [[590, -129, 11], [562, -118, 14.5], [540, -98, 18], [538, -76, 21], [548, -62, 23], [566, -62, 23]];
 const WAYS: Way[] = [
-  { pts: RAMP, half: 3.6, k: 0.85 },
+  { pts: RAMP, half: 3.6, k: 0.6, round: 4 },
   { pts: CLIMB, half: 8, k: 0.5 },
   { pts: HILL_LANE, half: 3.6, k: 0.8 },
   { pts: KEEP_WAY, half: 3, k: 0.9 },
@@ -177,7 +179,7 @@ const WAYS: Way[] = [
 /** Level shelves on the slopes: middle, half sizes, height, and the slope beside them. */
 export const KEEP = { x: 588, z: -62, h: 23 };
 export const VILLA = { x: 564, z: 76, h: 15.6 };
-export const CEMETERY = { x: 459, z: -187 };
+export const CEMETERY = { x: 459, z: -193.5 };
 const SHELVES: { x: number; z: number; w: number; d: number; h: number; k: number }[] = [
   { x: KEEP.x, z: KEEP.z, w: 26, d: 25, h: KEEP.h, k: 0.62 },
   { x: VILLA.x, z: VILLA.z, w: 23, d: 25, h: VILLA.h, k: 0.6 },
@@ -227,7 +229,10 @@ export function relief(x: number, z: number): number {
       if (d < best) [best, y] = [d, ay + (by - ay) * t];
     }
     const lim = Math.max(0, best - w.half) * w.k;
-    h = Math.min(Math.max(h, y - lim), y + lim);
+    if (w.round) {
+      const [d, s] = [Math.abs(h - y), w.round];
+      h = y + Math.sign(h - y) * Math.max(0, Math.min(d, lim) - Math.max(0, s - Math.abs(d - lim)) ** 2 / (4 * s) * Math.min(1, lim / s));
+    } else h = Math.min(Math.max(h, y - lim), y + lim);
   }
   return h;
 }

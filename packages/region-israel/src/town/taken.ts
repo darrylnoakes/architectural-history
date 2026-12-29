@@ -2,6 +2,7 @@ import { plots } from '../plots';
 import { X, riverZ, rim } from './plan';
 import { roads } from './roads';
 import { block, sizeOf, stays, strips, type Block } from './sizes';
+import { WALLED } from './wallground';
 
 /*
  * What ground is taken, and when. The groves, the fields, the yards and everything strewn about ask here before they
@@ -22,6 +23,7 @@ for (const p of plots)
   }
 const HALF = { main: 5.6, lane: 4.4, path: 1.6, highway: 16 };
 for (const r of roads) for (const b of strips(r.pts, HALF[r.kind])) list.push({ ...b, w: b.w + HALF[r.kind] * 0.6, from: r.since ?? -Infinity, to: r.until ?? Infinity });
+for (const w of WALLED) list.push({ ...w.b, from: w.from, to: w.to });
 /** Keeps a piece of ground. */
 export const reserve = (x: number, z: number, w: number, d: number, rotY: number, from: number, to: number, soft = false): void => {
   list.push({ ...block(x, z, w, d, rotY), from, to, soft });

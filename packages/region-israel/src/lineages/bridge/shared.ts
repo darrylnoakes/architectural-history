@@ -168,6 +168,9 @@ export function wadi(b: Builder, o: WadiOpts): void {
       if (Math.abs(off) < 0.62) y = -1.36;
     }
     if (d > 7) y = -0.01;
+    // (towards the ends the made bank runs out into the natural one, which is lower and less steep)
+    const out = Math.min(1, Math.max(0, (Math.abs(x) - o.X + 4.6) / 3.1));
+    if (!inBed && out > 0) y += (Math.max(BED, natural(z) + 0.03) - y) * out;
     // the ends die into the natural ground, and into the water
     if (edge) y = Math.min(y - 0.35, natural(z) - 0.12);
     if (!edge && inBed) z += rough(j, i) * 0.12;
