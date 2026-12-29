@@ -118,7 +118,7 @@ export const eras: Era[] = [
       'Stepped baths for ritual washing appear in its houses.',
     traits: ['Rooms cut underground', 'Painted and moulded plaster', 'Added towers on old walls', 'The first ritual baths'],
     materials: ['Chalk', 'Drafted limestone blocks', 'Lime plaster'], color: 0x5f8a94,
-    env: { streets: 'track', treeCover: 0.21, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 150, built: [...HILLTOP, [16, -30, 50]], fieldSize: [28, 36], farmed: 0.8 },
+    env: { streets: 'track', treeCover: 0.21, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 150, built: HILLTOP, fieldSize: [28, 36], farmed: 0.8 },
   },
   {
     id: 'early-roman', name: 'Herod and the Revolts', from: -63, to: 135,
