@@ -206,7 +206,10 @@ export function fertile(x: number, z: number): number {
   const r = rock(x, z);
   if (r > 0) f = Math.min(f, 1 - 0.94 * smoothstep(0.5, 9, r + 2 * Math.sin(x / 7 + z / 13)));
   const k = knoll(x, z);
-  if (k > 0) f = Math.min(f, 1 - 0.55 * smoothstep(1, 7, k) * (1 - smoothstep(16.5, 17.8, k)));
+  if (k > 0) f = Math.min(f, 1 - 0.6 * smoothstep(1, 7, k));
+  // rough grass about the old temple, the forum and the theatre, never ploughed after the city
+  const [u, v] = [Math.max(0, Math.abs(x + 4) - 96, 0), Math.max(0, Math.abs(z - 144) - 78, 0)];
+  f = Math.min(f, 0.2 + 0.8 * smoothstep(0, 14, Math.min(Math.hypot(u, v), Math.max(0, Math.hypot((x + 200) / 1.15, z - 36) - 46)) + 3 * Math.sin(x / 11) * Math.sin(z / 9)));
   const h = hills(x, z);
   if (h > 0) f = Math.min(f, 1 - smoothstep(2, 26, h) * (0.62 + 0.3 * Math.sin(x / 29 + 1.3 * Math.sin(z / 41)) * Math.sin(z / 33 + 0.7)));
   if (z < 40 && z > -6) f = Math.min(f, 1 - 0.45 * Math.sin(Math.PI * Math.min(1, terrace(x, z))));

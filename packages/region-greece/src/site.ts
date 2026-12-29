@@ -29,6 +29,7 @@ const over = (x0: number, x1: number, z0: number, z1: number): { x: number; z: n
 const clearings = [
   ...[...ORCHARDS, ...VINES].flatMap((o) => over(o.x0, o.x1, o.z0, o.z1)),
   ...WALL_ROUNDS,
+  { x: 81, z: 519, r: 12 }, { x: -301, z: 294, r: 12 }, { x: -196, z: 506, r: 8 }, { x: 416, z: 185, r: 8 }, { x: 543, z: -72, r: 12 },
   ...over(-FAR, FAR, Z.motorway - 20, Z.motorway + 20), ...over(-FAR, FAR, Z.rail - 9, Z.rail + 9), ...over(-FAR, FAR, Z.suburban - 13, Z.suburban + 13),
   ...over(-450, -330, -215, -100), ...over(X.viaduct - 26, X.viaduct + 26, -110, 570),
   // the terrace, the village by the knoll, the knoll's top, the plateau of the rock, the shore and the new town

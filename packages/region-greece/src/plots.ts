@@ -210,6 +210,11 @@ function open(b: Block, from: number, to: number): [number, number][] {
   return out;
 }
 const homes: Plot[] = [];
+/** Is a rectangle of ground free through all of these years? */
+const whole = (x: number, z: number, rotY: number, from: number, to: number): boolean => {
+  const [w, d] = LINEAGES.home.plotSize;
+  return open(block(x, z, w - 0.3, d - 0.3, rotY), from, to).some(([a, c]) => a <= from && c >= to);
+};
 /** A plot of houses on a site, in the longest stretch of the years wanted in which its ground is free. */
 function house(id: string, lineage: string, x: number, z: number, rotY: number, stages: string[], years: [number, number], least: number, o: Partial<Plot>): boolean {
   const [w, d] = sizeOf(lineage, stages[0]);
@@ -250,6 +255,7 @@ rows('fe', [79.5, 91.7, 103.9], FORUM_N, ['s']);
 rows('stoa', [...seq(-134, 12.2, 7), -40, -27.8, 52, 64.2, 76.4, 88.6, 100.8], 238.5, ['n']);
 
 /** The hamlets of 950 BC: where they lie, and how far they reach. */
+const later1 = ['w3n-1', 'stoan-11'];
 const HAMLETS: [number, number, number][] = [[190, 104, 30], [-200, 190, 30], [70, 84, 22]];
 const RUIN_HOUSES = ['springn-1', 'springn-2', 'springn-3'];
 const gone = (id: string, a: number, c: number) => between(id, 'dug', a, c);
@@ -275,7 +281,13 @@ for (const { id, x, z, rotY } of sites) {
   // the medieval town, thick by the old forum and thinner away from it
   const far = Math.hypot(x - 40, z - 130);
   const m = roll(id, 'medieval');
-  if (m < 0.78 - far / 330) house(`${id}-m`, 'home', x, z, rotY, ['well-court-house'], [1050, 1480], 100, { since: 1050, lag: m * 0.7, ruinFor: gone(id, 30, 150), ...(roll(id, 'sgouros') < 0.12 ? { struck: { ...by(sgouros1210), rebuilt: between(id, 'back', 1218, 1240) } } : {}) });
+  const first = homes.find((p) => p.id === `${id}-a`);
+  // (on the ancient house's own plot where nothing else ever has that ground)
+  if (m < 0.78 - far / 330 && first?.since !== undefined && !later1.includes(id) && whole(x, z, rotY, first.since, 1480)) {
+    first.skip = first.skip?.filter((k) => k !== 'well-court-house');
+    first.until = 1312 + gone(id, 30, 150);
+    first.id = `${id}-m`;
+  } else if (m < 0.78 - far / 330) house(`${id}-m`, 'home', x, z, rotY, ['well-court-house'], [1050, 1480], 100, { since: 1050, lag: m * 0.7, ruinFor: gone(id, 30, 150), ...(roll(id, 'sgouros') < 0.12 ? { struck: { ...by(sgouros1210), rebuilt: between(id, 'back', 1218, 1240) } } : {}) });
 }
 // ---- upper-room houses: two about 1340 at the edge of the old town under the rock, the others when the lower town grows again
 const LATE: [string, number][] = [['w3n-1', 1340], ['stoan-11', 1352], ['e4n-2', 1515], ['e3s-6', 1540], ['e2s-3', 1565], ['e5n-7', 1590], ['e4n-7', 1600]];
@@ -292,13 +304,30 @@ for (const [id, year] of LATE) {
 const GROUPS: [number, number, number][] = [[170, 90, 62], [170, 176, 62], [-196, 196, 46], [80, 84, 34]];
 for (const { id, x, z, rotY } of sites) {
   const near = Math.min(...GROUPS.map(([a, c, m]) => Math.hypot(x - a, z - c) / m));
-  if (near < 1 && roll(id, 'yard') < 0.52 && !later.has(id)) house(`${id}-o`, 'home', x, z, rotY, ['ottoman-yard-house'], [1680, 1857], 60, { since: 1680, lag: roll(id, 'olag') ** 1.3, ruinFor: gone(id, 4, 32) });
+  // (where a medieval house stood on the same ground, one plot carries both; the same for the village house that follows)
+  const yard = near < 1 && roll(id, 'yard') < 0.52 && !later.has(id);
+  const before = homes.find((p) => p.id === `${id}-m`);
+  const both = yard && before && whole(x, z, rotY, 1050, 1857);
+  if (both) {
+    before.skip = before.skip?.filter((k) => k !== 'ottoman-yard-house');
+    before.until = Math.min(1857, 1822 + gone(id, 4, 32));
+    before.lag = Math.min(before.lag ?? 0, 0.62);
+    before.id = `${id}-o`;
+  } else if (yard) house(`${id}-o`, 'home', x, z, rotY, ['ottoman-yard-house'], [1680, 1857], 60, { since: 1680, lag: roll(id, 'olag') ** 1.3, ruinFor: gone(id, 4, 32) });
   // the old village after 1858: some houses are rebuilt within a few years, others fill the gaps to 1912
   if (x < E1 || z < 66 || z > 214) continue;
   const v = roll(id, 'village');
   if (v > 0.66) continue;
   const lag = v < 0.3 ? 0.13 + v * 0.5 : 0.3 + v * 0.95;
   const fell = roll(id, '1928') < 0.3;
+  const old = homes.find((p) => p.id === `${id}-o`);
+  if (old && old.since === 1680 && !fell && whole(x, z, rotY, 1680, 2100)) {
+    old.skip = old.skip?.filter((k) => k !== 'neoclassical-house');
+    old.keep = 'neoclassical-house';
+    old.lag = 0.15 + v * 0.8;
+    delete old.until;
+    continue;
+  }
   house(`${id}-v`, 'home', x, z, rotY, fell ? ['neoclassical-house', 'earthquake-house'] : ['neoclassical-house'], [1858, 2100], 100, { since: 1858, lag, keep: fell ? 'earthquake-house' : 'neoclassical-house', ...(fell ? { struck: { ...by(quake1928), cleared: between(id, 'gone', 1929, 1931) } } : {}) });
 }
 

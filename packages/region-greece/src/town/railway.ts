@@ -243,7 +243,7 @@ const motorway: SiteProp = {
 const HIGH = 8.2;
 const VX = X.viaduct;
 /** The road to the south: the curve from the motorway, the climb, and the level stretch to the tunnels. */
-export const TUNNEL_Z = 548;
+export const TUNNEL_Z = 508;
 const southY = (z: number) => Math.max(0.05, ground(VX, -110)) + 0.1 + (HIGH - 0.8) * Math.min(1, Math.max(0, (z + 100) / 210));
 export const SOUTH_LINE: Pt[] = [
   ...steps(0, Math.PI / 2, 12).map((a) => ({ x: VX + 100 - 100 * Math.sin(a), z: Z.motorway + 100 - 100 * Math.cos(a), y: 0.82 })),
@@ -263,10 +263,28 @@ const southRoad: SiteProp = {
     carriages(L, steps(Z.torrent + 30, TUNNEL_Z, 8).map(pt), true);
     // the tunnels' front, in the hill
     const f = frame(VX, HIGH, TUNNEL_Z, Math.PI);
-    for (const [x0, x1] of [[-19, -13.6], [-1.6, 1.6], [13.6, 19]]) L.box(P.concrete, f, x0, x1, -8, 8.6, -3, 0.5);
-    L.box(P.concrete, f, -13.6, 13.6, 6.2, 8.6, -3, 0.5);
+    for (const [x0, x1] of [[-20, -13.6], [-1.6, 1.6], [13.6, 20]]) L.box(P.concrete, f, x0, x1, -8, 7.4, -3, 0.5);
+    L.box(P.concrete, f, -13.6, 13.6, 6.2, 7.4, -3, 0.5);
     for (const s of [-1, 1]) L.of(P.black).quad(f(s * 7.6 - 6, 0, -0.4), f(s * 7.6 + 6, 0, -0.4), f(s * 7.6 + 6, 6.2, -0.4), f(s * 7.6 - 6, 6.2, -0.4));
-    L.box(tint(P.concrete, -0.05), f, -19.6, 19.6, 8.6, 9.1, -3.4, 0.8);
+    L.box(tint(P.concrete, -0.05), f, -20.4, 20.4, 7.4, 7.9, -3.4, 0.8);
+    // the first lengths of the tunnels are covered over with earth, back to where the hill is higher than they are
+    const top = HIGH + 7.3;
+    const cover = L.of(mix(EARTH, P.bathaScrub, 0.6));
+    const cut = (z: number) => {
+      const y = (x: number) => Math.max(top, ground(x, z) - 0.3);
+      const toe = (s: number) => { let d = 20; while (d < 40 && top - (d - 20) * 0.8 > ground(VX + s * d, z) - 0.2) d += 0.5; return VX + s * d; };
+      const [l, r] = [toe(-1), toe(1)];
+      return [[l, Math.min(top, ground(l, z) - 0.3), z], [VX - 20, y(VX - 20), z], [VX, y(VX) + 0.6, z], [VX + 20, y(VX + 20), z], [r, Math.min(top, ground(r, z) - 0.3), z]] as V[];
+    };
+    const zs = steps(TUNNEL_Z + 1, 572, 9).map(cut);
+    for (let i = 0; i + 1 < zs.length; i++) for (let k = 0; k < 4; k++) cover.quad(zs[i + 1][k], zs[i][k], zs[i][k + 1], zs[i + 1][k + 1]);
+    // wing walls hold its two ends
+    for (const s of [0, 1]) {
+      const [p, q] = s ? [zs[0][3], zs[0][4]] : [zs[0][0], zs[0][1]];
+      const low = Math.min(p[1], q[1]) - 1;
+      const [a, c]: V[] = [[p[0], low, p[2]], [q[0], low, q[2]]];
+      L.of(P.concrete).quad(c, a, p, q);
+    }
     L.add(b);
   },
 };

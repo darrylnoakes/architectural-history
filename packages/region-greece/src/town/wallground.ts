@@ -41,10 +41,10 @@ export const WALLS: Wall[] = [
   // the lower ward of the rock, from the castle's back corners along the edge of the cliffs
   ...([[-480, -146, 550], [550, 1822, 2100]] as const).map(([since, until, ruin], i): Wall => ({
     id: `ward-${i + 1}`, kind: 'rock', since, until, ruin, out: 1.1, inn: 1.1,
-    pts: [[CASTLE.x + 21, 406], [CASTLE.x + 21, 396.5], [48, 397.5], [58.5, 412], [57, 462], [20, 468.5], [CASTLE.x + 21, 467], [CASTLE.x + 21, 454]], gates: [{ x: CASTLE.x + 21, z: 401, w: 3 }],
+    pts: [[CASTLE.x + 21, 407.6], [CASTLE.x + 21, 396.5], [48, 397.5], [58.5, 412], [57, 462], [20, 468.5], [CASTLE.x + 21, 467], [CASTLE.x + 21, 452.4]], gates: [{ x: CASTLE.x + 21, z: 401, w: 3 }],
   })),
   // the wall round the palace on the knoll, from the back corners of the citadel
-  { id: 'palace-wall', kind: 'cyclopean', pts: [[417, 98], [428, 88.5], [472, 88.5], [483, 98], [483, 136], [472, 147.5], [430, 147.5], [417, 142]], since: -1350, until: -1190, ruin: 2100, out: 2, inn: 2 },
+  { id: 'palace-wall', kind: 'cyclopean', pts: [[410.5, 101.5], [418, 95.5], [428, 88.5], [472, 88.5], [483, 98], [483, 136], [472, 147.5], [430, 147.5], [418, 143.5], [412, 139.5]], since: -1350, until: -1190, ruin: 2100, out: 2, inn: 2 },
 ];
 export interface Walled {
   b: Block;

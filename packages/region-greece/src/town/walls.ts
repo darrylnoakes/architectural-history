@@ -24,7 +24,7 @@ interface Kind {
 const LIME = tint(P.rubble, 0);
 const BOULDER = P.citadelStone;
 const KINDS: Record<Wall['kind'], Kind> = {
-  mudbrick: { foot: 0.95, walk: 4.6, top: 5.65, merlon: null, breast: 0.5, stone: tint(P.fieldStone, 0.02), body: mix(P.mudbrick, P.mudPlaster, 0.6), tile: P.terracotta, block: [0.8, 0.32, 0.5] },
+  mudbrick: { foot: 0.95, walk: 4.6, top: 5.65, merlon: null, breast: 0.5, stone: tint(P.fieldStone, 0.02), body: mix(P.mudbrick, P.mudPlaster, 0.6), tile: P.corinthTile, block: [0.8, 0.32, 0.5] },
   classical: { foot: 2, walk: 6.2, top: 7.1, merlon: [1.3, 0.9, 0.9], breast: 0.55, stone: tint(P.porosStone, -0.04), body: mix(P.mudPlaster, P.stucco, 0.35), tile: P.corinthTile, block: [1.35, 0.5, 0.75] },
   late: { foot: 6.4, walk: 6.4, top: 7.3, merlon: [1.2, 0.8, 0.85], breast: 0.6, stone: tint(P.porosStone, -0.03), body: tint(P.porosStone, -0.03), block: [1.15, 0.6, 0.35] },
   rock: { foot: 3.4, walk: 3.4, top: 4.3, merlon: [1, 0.75, 0.85], breast: 0.5, stone: LIME, body: LIME, block: [1.2, 0.6, 0.35] },

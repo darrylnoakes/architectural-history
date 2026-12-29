@@ -1,6 +1,6 @@
 import { P, bus, coach, currantFloor, donkey, lamp, mix, oliveTree, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
 import { AVENUES, BLUFF, X, Z, ground, inland, knoll, relief, rock, type P2 } from './plan';
-import { SOUTH_LINE, motorwayY } from './railway';
+import { SOUTH_LINE, TUNNEL_Z, motorwayY } from './railway';
 import { E1, E2, E3 } from './roads';
 import { Layers, awning, cart, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
 import { freeIn, nearIn, reserve } from './taken';
@@ -128,20 +128,31 @@ const drying = prop('fields-currant-floors', 1850, 1935, (b) => {
 const crags = prop('slopes-rock', -2700, END, (b) => {
   const [L, r] = [new Layers(), rng(52)];
   const open = freeIn(-2700, END, { slopes: true });
-  const COLS = [P.limestone, tint(P.limestone, -0.05), mix(P.limestone, P.fieldStone, 0.4), mix(P.limestoneWarm, P.limestone, 0.5)];
+  const COLS = [mix(P.limestone, P.fieldStone, 0.55), mix(P.limestone, P.fieldStone, 0.8), tint(mix(P.limestone, P.fieldStone, 0.6), -0.06), mix(P.limestone, P.rendzinaSoil, 0.45)];
   for (let i = 0; i < 1500; i++) {
     const [x, z, k, h, q] = [-225 + r() * 330, 340 + r() * 215, r(), r(), r()];
     const y = rock(x, z);
     if (y < 1.5 || y > 45.4) continue;
     const cliff = Math.hypot(rock(x + 2, z) - rock(x - 2, z), rock(x, z + 2) - rock(x, z - 2)) / 4;
     if (!open(x, z, 3.4)) continue;
-    if (cliff > 0.95 && k < 0.62) {
-      const s = 2.2 + h * 2.6;
+    if (cliff > 0.95 && k < 0.46) {
+      // a ledge along the cliff: blocks side by side whose tops run back level into the slope
       const out = Math.atan2(rock(x - 2, z) - rock(x + 2, z), rock(x, z - 2) - rock(x, z + 2));
-      const f = frame(x, relief(x, z), z, out + (q - 0.5) * 0.7);
-      const c = COLS[Math.floor(q * 4)];
-      // a block of the cliff: broad at its foot, leaning back into the slope
-      L.heap(c, f, 0, -s * 0.35, [[s * 0.95, -s * 1.1], [s * 0.85, s * 0.35], [s * 0.45, s * 0.95], [0, s * 1.05]], 6, 0.75);
+      let at = -4 - h * 3;
+      for (let n = 0; n < 4; n++) {
+        const [w, t, turn] = [2.2 + r() * 3.6, 0.9 + r() * 1.9, (r() - 0.5) * 0.4];
+        const [px, pz] = [x + Math.cos(out) * (at + w / 2), z - Math.sin(out) * (at + w / 2)];
+        at += w * 0.93;
+        const [cut, dip] = [r() * 0.9, (r() - 0.5) * 0.9];
+        if (!open(px, pz, 4)) continue;
+        // four sides that lean back unevenly, and a top that dips to one hand
+        const g = frame(px, relief(px, pz), pz, out + turn);
+        const [T, back, front] = [L.of(COLS[Math.floor(q * 3 + n) % 4]), -(t + 0.6) / cliff - 0.8, 0.5 + t * 0.35];
+        const low = [g(-w / 2 - 0.3, -4.5, front + 1.6), g(w / 2 + 0.2, -4.5, front + 1.6), g(w / 2 + 0.2, -4.5, back), g(-w / 2 - 0.3, -4.5, back)];
+        const top = [g(-w / 2 + cut * 0.5, t - dip, front - cut * 0.8), g(w / 2 - 0.2, t + dip, front - 0.9 + cut), g(w / 2, t + dip, back), g(-w / 2, t - dip, back)];
+        for (let e = 0; e < 4; e++) if (e !== 2) T.quad(low[e], low[(e + 1) % 4], top[(e + 1) % 4], top[e]);
+        T.quad(top[0], top[1], top[2], top[3]);
+      }
     } else if (k < 0.72) lowTree(L, 'bush', x, relief(x, z), z, 0.7 + h * 1.1, h);
     else if (k < 0.78 && cliff < 0.8) lowTree(L, q < 0.6 ? 'pine' : 'cypress', x, relief(x, z), z, 5 + h * 4, h);
     else if (k < 0.9) stones(L, frame(x, relief(x, z), z, k * 9), 0.9, COLS[Math.floor(q * 4)]);
@@ -460,9 +471,9 @@ const motorTraffic = (a: number, c: number, step: number): SiteProp =>
     };
     for (const s of [-1, 1])
       for (const lane of [3.8, 7.2, 10.7]) {
-        for (let x = -640 + r() * step; x < 640; x += step * (0.4 + r() * 1.2)) put(x, Math.abs(x) < 170 ? motorwayY(x) : ground(x, Z.motorway) + 0.1, Z.motorway + s * lane, s > 0 ? Math.PI / 2 : -Math.PI / 2, lane);
+        for (let x = -640 + r() * step; x < 640; x += step * (0.4 + r() * 1.2)) if (a < 2008 || s < 0 || x < -424 || x > -318) put(x, Math.abs(x) < 170 ? motorwayY(x) : ground(x, Z.motorway) + 0.1, Z.motorway + s * lane, s > 0 ? Math.PI / 2 : -Math.PI / 2, lane);
         if (a < 2008) continue;
-        for (let z = 116 + r() * step; z < 540; z += step * (0.4 + r() * 1.2)) if (Math.abs(z - Z.torrent) > 34) put(X.viaduct + s * lane, 8.2, z, s > 0 ? Math.PI : 0, lane);
+        for (let z = 116 + r() * step; z < TUNNEL_Z - 6; z += step * (0.4 + r() * 1.2)) if (Math.abs(z - Z.torrent) > 34) put(X.viaduct + s * lane, 8.2, z, s > 0 ? Math.PI : 0, lane);
         for (let i = 4; i + 1 < SOUTH_LINE.length; i++) {
           const [p, q] = [SOUTH_LINE[i], SOUTH_LINE[i + 1]];
           if (r() > 0.6) continue;
