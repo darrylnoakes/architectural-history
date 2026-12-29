@@ -1,0 +1,124 @@
+import type { Road } from '@ah/kit';
+import { CLIMB, HILL_LANE, KEEP_WAY, MOSQUE, RAMP, X, Z, riverZ, type P2 } from './plan';
+
+/*
+ * The streets and roads, with their years.
+ *
+ * Two roads are older than the town and never move: the trunk road (x -40) and the road from the coast to the hills
+ * (z -160). The way up to the gate leaves the trunk road along z 84 and climbs the south side of the mound. The lanes on the
+ * mound go with the town there, about 50 BC. The quarter at the crossroads grows from about 140 BC, the caliphs'
+ * square of straight streets west of the trunk road is laid out in 715, the colony's in 1883, the estates' from
+ * 1952. The motorway and the fast line run on banks where they cross the other roads (railway.ts draws them).
+ */
+const r = (id: string, kind: Road['kind'], pts: P2[], since?: number, until?: number): Road => {
+  const road: Road = { id, kind, pts };
+  if (since !== undefined) road.since = since;
+  if (until !== undefined) road.until = until;
+  return road;
+};
+const flat = (l: [number, number, number][]): P2[] => l.map(([x, z]) => [x, z]);
+const FAR = 660;
+
+/** A path as feet make it: the places it goes by, with a sway put in between them. */
+const trodden = (id: string, pts: P2[], sway: number, since?: number, until?: number): Road => {
+  const out: P2[] = [pts[0]];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [[ax, az], [bx, bz]] = [pts[i], pts[i + 1]];
+    const L = Math.hypot(bx - ax, bz - az);
+    const n = Math.max(1, Math.round(L / 11));
+    for (let k = 1; k <= n; k++) {
+      const t = k / n;
+      const s = k === n ? 0 : sway * Math.sin((ax + bz) * 0.37 + i * 2.1 + t * L * 0.07) * Math.min(1, 4 * t * (1 - t) + 0.2);
+      out.push([Math.round((ax + (bx - ax) * t - ((bz - az) / L) * s) * 10) / 10, Math.round((az + (bz - az) * t + ((bx - ax) / L) * s) * 10) / 10]);
+    }
+  }
+  return r(id, 'path', out, since, until);
+};
+/** The farm track along the south bank of the wadi, under the motorway bridge. */
+const bank: P2[] = [];
+for (let x = 306; x <= 540; x += 13) bank.push([x, Math.round((riverZ(x) + 11.2) * 10) / 10]);
+
+/** Where the saint's shrine stands north of the town, and the point before its gate. */
+export const SHRINE = { x: -160, z: -232 };
+const gate: P2 = [SHRINE.x + Math.sin(MOSQUE) * 15, SHRINE.z + Math.cos(MOSQUE) * 15];
+
+export const roads: Road[] = [
+  // ---- the two old roads
+  r('trunk-road', 'main', [[X.trunk, FAR], [X.trunk, -FAR]]),
+  r('jaffa-road', 'main', [[-FAR, Z.jaffa], [446, Z.jaffa]]),
+  r('jerusalem-road', 'main', flat(CLIMB).slice(0, 7)),
+  // ---- to the mound and on it
+  r('south-street', 'lane', [[X.trunk, Z.south], [84, Z.south]]),
+  r('gate-way', 'lane', flat(RAMP).reverse(), undefined, -50),
+  r('gate-way-path', 'path', flat(RAMP).reverse(), -50),
+  // (the paths of the first town go round its houses, which stand as they please)
+  trodden('oval-paths-1', [[215, 57], [214, 30], [214, -6], [214, -41], [209, -46], [206, -56]], 0.4, undefined, -2300),
+  trodden('oval-paths-2', [[214, -12], [275, -12], [284, -15], [288, -11], [312, -13]], 0.4, undefined, -2300),
+  trodden('oval-paths-3', [[214, -41], [232, -41], [244, -53], [262, -58]], 0.4, undefined, -2300),
+  trodden('oval-paths-4', [[214, -5], [171, -5], [156, -11], [145, -11], [134, -20]], 0.4, undefined, -2300),
+  trodden('oval-paths-5', [[156, -12], [157, -43], [172, -57]], 0.4, undefined, -2300),
+  r('oval-paths-6', 'path', [[282.5, -14], [282.5, -44]], -2950, -2300),
+  trodden('spring-way', [[84, 84], [75, 38], [71, -20], [74, -90], [98, -117], [130, -128], [142, -148], [196, -157]], 1.2),
+  r('gate-street', 'lane', [[215, 28], [215, -66]], -1750, -50),
+  r('ring-lane', 'path', [[124, -66], [308, -66]], -1750, -50),
+  r('upper-lane', 'path', [[104, -30], [243, -30]], -1750, -50),
+  r('gate-yard-lane', 'path', [[215, 27], [281.5, 27]], -1750, -880),
+  r('temple-lane', 'path', [[281.5, -66], [281.5, 26]], -1750, -50),
+  r('upper-lane-east', 'path', [[281.5, -30], [326, -30]], -1750, -50),
+  r('lower-lane-east', 'path', [[262, 6], [322, 6]], -1750, -50),
+  r('hall-lane', 'path', [[164, -30], [164, 30], [193, 30]], -1750, -50),
+  r('park-path', 'path', [[215, 28], [215, -14], [281.5, -14], [281.5, -54]], 1970),
+  r('park-path-west', 'path', [[215, 28], [180, 26], [142, 28]], 1970),
+  trodden('goat-path', [[215, 28], [212, -10], [228, -40]], 3, -50, 1970),
+  // ---- below the mound: the rock press and the tombs
+  trodden('tomb-path', [[84, Z.south], [128, 99], [160, Z.tombs], [346, Z.tombs]], 0.4),
+  // ---- the quarter at the crossroads
+  r('cardo', 'lane', [[X.cardo, Z.jaffa], [X.cardo, Z.church]], -140),
+  r('back-lane-east', 'lane', [[X.trunk, Z.back], [X.cardo, Z.back]], -140),
+  r('church-lane', 'lane', [[X.trunk, Z.church], [66, Z.church]], -140),
+  r('market-street-east', 'lane', [[X.trunk, Z.market], [66, Z.market]], -140),
+  r('alley', 'path', [[X.alley, Z.market], [X.alley, Z.south]], -140),
+  r('church-path', 'path', [[X.trunk, -30], [4, -30]], 490),
+  // ---- the caliphs' town
+  r('back-lane', 'lane', [[X.trunk, Z.back], [X.west, Z.back]], 715),
+  r('north-lane', 'lane', [[X.east, Z.north], [X.west, Z.north]], 715),
+  r('market-street', 'lane', [[X.trunk, Z.market], [X.west, Z.market]], 715),
+  r('south-lane', 'lane', [[X.trunk, Z.south], [X.west, Z.south]], 715),
+  r('east-street', 'lane', [[X.east, Z.jaffa], [X.east, Z.south]], 715),
+  r('west-street', 'lane', [[X.west, Z.jaffa], [X.west, Z.south]], 715),
+  r('blind-alley', 'path', [[X.east, -20], [-181, -20]], 715),
+  r('palace-alley', 'path', [[X.east, -12], [-52, -12]], 1270),
+  // ---- the country round it
+  r('fields-road', 'path', [[X.trunk, Z.farms], [462, Z.farms]], -720, 1950),
+  r('fields-lane', 'lane', [[X.trunk, Z.farms], [343, Z.farms]], 1950),
+  r('fields-road-east', 'path', [[343, Z.farms], [462, Z.farms]], 1950),
+  r('fields-road-link', 'path', [[462, 60], [462, Z.farms]], -720),
+  r('hill-lane', 'path', flat(HILL_LANE), -720),
+  r('beyond-track', 'path', [[-FAR, -340], [392, -340]]),
+  r('beyond-track-east', 'path', [[392, -340], [FAR, -340]], undefined, 1978),
+  r('bank-track', 'path', bank, 1978),
+  r('keep-way', 'path', flat(KEEP_WAY), 1140),
+  trodden('saint-path', [[-139.5, Z.jaffa], [-139.5, -206], [-141, -247], [gate[0] + 4, gate[1] - 3], gate], 0.3, 1274),
+  // ---- the colony and the railway
+  r('avenue-path', 'path', [[X.avenue, Z.jaffa], [X.avenue, 130]], 1300, 1883),
+  r('avenue', 'main', [[X.avenue, Z.jaffa], [X.avenue, Z.colony2]], 1883),
+  r('avenue-south', 'main', [[X.avenue, Z.colony2], [X.avenue, Z.estate2]], 1957),
+  r('colony-street', 'main', [[X.station, Z.colony], [X.avenue, Z.colony]], 1883),
+  r('colony-back', 'lane', [[X.station, Z.colony2], [X.avenue, Z.colony2]], 1888),
+  r('station-street', 'main', [[X.station, Z.jaffa], [X.station, Z.colony2]], 1891),
+  r('works-street', 'lane', [[X.station, Z.jaffa], [X.station, Z.works], [-366, Z.works]], 1955),
+  r('works-street-west', 'lane', [[X.station, Z.works], [-560, Z.works]], 1955),
+  r('bungalow-road', 'lane', [[X.station, 37.8], [-417, 37.8]], 1941),
+  r('fast-road', 'main', [[X.fastRoad, Z.jaffa], [X.fastRoad, 168]], 2018),
+  r('pump-lane', 'lane', [[-258.8, Z.jaffa], [-258.8, -211.3], [-224, -211.3]], 1964),
+  // ---- the camp, the estates, the motorway
+  r('camp-track', 'path', [[X.trunk, Z.camp], [142, Z.camp]], 1950, 1960),
+  r('estate-street-1', 'main', [[X.avenue, Z.estate], [92, Z.estate]], 1952),
+  r('estate-street-2', 'main', [[X.avenue, Z.farms], [X.trunk, Z.farms]], 1957),
+  r('estate-street-3', 'main', [[X.avenue, Z.estate2], [92, Z.estate2]], 1962),
+  r('estate-lane-west', 'lane', [[-143, Z.south], [-143, Z.estate]], 1952),
+  r('estate-lane-east', 'lane', [[92, Z.south + 8], [92, Z.estate2]], 1957),
+  r('motorway-south', 'highway', [[X.motorway, FAR], [X.motorway, 12]], 1978),
+  r('motorway-north', 'highway', [[X.motorway, -470], [X.motorway, -FAR]], 1978),
+  r('mall-lane', 'lane', [[300.5, Z.jaffa], [300.5, -238], [392, -238]], 1995),
+];

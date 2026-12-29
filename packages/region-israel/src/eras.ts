@@ -22,6 +22,15 @@ const MEDIEVAL = [P.wheatRipe, OLIVES, P.wheatStubble, P.cottonField, LOAM];
 const GROVES = [GROVE, GROVE, OLIVES, P.wheatRipe, LOAM];
 const STATE = [P.cottonField, GROVE, P.wheatRipe, P.wheatGreen, LOAM];
 
+/** Where the built-up ground lies in each age: the mound, the quarter at the crossroads, the caliphs' square, the colony, the estates. */
+type Built = [number, number, number][];
+const HILLTOP: Built = [[172, -20, 58], [215, -20, 66], [262, -20, 58]];
+const CROSSROADS: Built = [[14, -100, 62], [16, -30, 64], [14, 44, 58]];
+const SQUARE: Built = [[-74, -112, 56], [-154, -108, 56], [-74, -30, 58], [-154, -30, 58], [-74, 44, 56], [-154, 44, 56], [-36, -70, 46], [-36, 10, 46]];
+const KNOT: Built = [[-60, -112, 62], [-150, -100, 60], [-70, -20, 62], [-150, -20, 60], [-70, 54, 58], [-150, 50, 56], [16, 30, 56], [10, -110, 48], [44, -92, 46], [46, -30, 46], [6, -40, 44]];
+const COLONY: Built = [[-408, 224, 46], [-344, 224, 52], [-284, 224, 44]];
+const STATION: Built = [[-452, -86, 40], [-400, -160, 34], [-226, -158, 38]];
+const ESTATES: Built = [[-190, 150, 66], [-100, 150, 66], [-10, 150, 66], [60, 150, 56], [-190, 250, 70], [-100, 250, 70], [-10, 250, 70], [60, 250, 60], [-190, 330, 60], [-100, 330, 60], [-10, 330, 60], [-270, 20, 60], [-270, 110, 60]];
 export const eras: Era[] = [
   {
     id: 'early-bronze', name: 'The First Walled Towns', from: -3300, to: -2500,
@@ -32,7 +41,7 @@ export const eras: Era[] = [
       'About 3000 BC many villages draw together into towns with stone walls and temples. By 2500 BC the towns have been left, and nobody is sure why.',
     traits: ['Oval houses, then broad rooms', 'Walls of field stone with rounded towers', 'Temples like large houses', 'Burial caves used for generations', 'Treading floors cut in the rock'],
     materials: ['Field stone', 'Mud brick', 'Brushwood and mud roofs', 'Lime plaster'], color: 0x9c8052,
-    env: { streets: 'track', treeCover: 0.34, ground: TELL, fields: P.wheatStubble, fieldTones: GRAIN, extent: 110, fieldSize: [24, 32], farmed: 0.35 },
+    env: { streets: 'track', treeCover: 0.34, ground: TELL, fields: P.wheatStubble, fieldTones: GRAIN, extent: 110, built: HILLTOP, fieldSize: [24, 32], farmed: 0.35 },
   },
   {
     id: 'intermediate', name: 'The Empty Mound', from: -2500, to: -2000,
@@ -43,7 +52,7 @@ export const eras: Era[] = [
       'The old town on the hill falls in and grass grows over it.',
     traits: ['Ruined walls under grass', 'Shaft tombs, one burial in each', 'Tents and small huts'],
     materials: ['Goat-hair cloth', 'Rock cut with a pick', 'Field stone'], color: 0x8b8a5e,
-    env: { streets: 'track', treeCover: 0.38, ground: mix(P.bathaScrub, P.summerGrass, 0.4), fields: P.wheatStubble, fieldTones: GRAIN, extent: 60, fieldSize: [22, 28], farmed: 0.1 },
+    env: { streets: 'track', treeCover: 0.38, ground: mix(P.bathaScrub, P.summerGrass, 0.4), fields: P.wheatStubble, fieldTones: GRAIN, extent: 60, built: [], fieldSize: [22, 28], farmed: 0.1 },
   },
   {
     id: 'middle-bronze', name: 'Canaanite City-States', from: -2000, to: -1550,
@@ -54,7 +63,7 @@ export const eras: Era[] = [
       'At Gezer ten tall stones are set up in a row, and a stepped tunnel is cut down through the rock, probably in this age, to reach water.',
     traits: ['Plastered earth ramparts', 'Gates with three pairs of piers', 'Arches of mud brick', 'Tower temples', 'Rows of standing stones'],
     materials: ['Beaten earth and chalk', 'Mud brick', 'Huge undressed stones', 'Lime plaster'], color: 0xb08a55,
-    env: { streets: 'track', treeCover: 0.3, ground: TELL, fields: P.wheatRipe, fieldTones: GRAIN, extent: 135, fieldSize: [26, 34], farmed: 0.6 },
+    env: { streets: 'track', treeCover: 0.3, ground: TELL, fields: P.wheatRipe, fieldTones: GRAIN, extent: 135, built: HILLTOP, fieldSize: [26, 34], farmed: 0.6 },
   },
   {
     id: 'late-bronze', name: 'Under Egypt', from: -1550, to: -1150,
@@ -65,7 +74,7 @@ export const eras: Era[] = [
       'After about 1230 BC town after town burns, and by 1130 the Egyptians have gone.',
     traits: ['Few new town walls', 'Pillared houses of two storeys', 'Egyptian governors’ residences', 'Temples with a raised holy place'],
     materials: ['Mud brick', 'Cedar for a few', 'Painted plaster', 'Imported pottery'], color: 0xc09a4e,
-    env: { streets: 'track', treeCover: 0.27, ground: TELL, fields: P.wheatRipe, fieldTones: GRAIN, extent: 130, fieldSize: [26, 34], farmed: 0.65 },
+    env: { streets: 'track', treeCover: 0.27, ground: TELL, fields: P.wheatRipe, fieldTones: GRAIN, extent: 130, built: HILLTOP, fieldSize: [26, 34], farmed: 0.65 },
   },
   {
     id: 'iron-1', name: 'Philistines and Hill Villages', from: -1150, to: -980,
@@ -76,7 +85,7 @@ export const eras: Era[] = [
       'A new kind of house appears, with rows of stone pillars, that will be built for the next five hundred years.',
     traits: ['The pillared house', 'Grain pits lined with stone', 'Small towns on old ruins'],
     materials: ['Field stone', 'Monolithic stone pillars', 'Mud brick', 'Beams and rolled mud'], color: 0x9e6b4a,
-    env: { streets: 'track', treeCover: 0.26, ground: TELL, fields: P.wheatRipe, fieldTones: GRAIN, extent: 115, fieldSize: [26, 32], farmed: 0.55 },
+    env: { streets: 'track', treeCover: 0.26, ground: TELL, fields: P.wheatRipe, fieldTones: GRAIN, extent: 115, built: HILLTOP, fieldSize: [26, 32], farmed: 0.55 },
   },
   {
     id: 'iron-2', name: 'Israel and Judah', from: -980, to: -733,
@@ -87,7 +96,7 @@ export const eras: Era[] = [
       'In 734 to 732 BC the Assyrians take the town.',
     traits: ['Gates of four and six chambers', 'Casemate walls', 'Cut stone for the crown alone', 'Pillared storehouses', 'Horned altars'],
     materials: ['Ashlar limestone', 'Field stone', 'Mud brick', 'Cedar beams for the king'], color: 0xa9763f,
-    env: { streets: 'track', treeCover: 0.24, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 145, fieldSize: [28, 34], farmed: 0.75 },
+    env: { streets: 'track', treeCover: 0.24, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 145, built: HILLTOP, fieldSize: [28, 34], farmed: 0.75 },
   },
   {
     id: 'empires', name: 'Assyria, Babylon and Persia', from: -733, to: -332,
@@ -98,7 +107,7 @@ export const eras: Era[] = [
       'Under the Persians, from 539 BC, some return to the district round Jerusalem, now called Yehud. Whether it reached as far as this town is argued; the mound is only thinly lived on.',
     traits: ['Buildings round an open court', 'Oil presses with beams and weights', 'Square forts', 'Rock tombs with benches'],
     materials: ['Mud brick', 'Field stone', 'Pressing stones', 'Chalk cut underground'], color: 0x8d6d58,
-    env: { streets: 'track', treeCover: 0.23, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 110, fieldSize: [28, 34], farmed: 0.55 },
+    env: { streets: 'track', treeCover: 0.23, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 110, built: HILLTOP, fieldSize: [28, 34], farmed: 0.55 },
   },
   {
     id: 'hellenistic', name: 'Greeks and Hasmoneans', from: -332, to: -63,
@@ -109,7 +118,7 @@ export const eras: Era[] = [
       'Stepped baths for ritual washing appear in its houses.',
     traits: ['Rooms cut underground', 'Painted and moulded plaster', 'Added towers on old walls', 'The first ritual baths'],
     materials: ['Chalk', 'Drafted limestone blocks', 'Lime plaster'], color: 0x5f8a94,
-    env: { streets: 'track', treeCover: 0.21, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 150, fieldSize: [28, 36], farmed: 0.8 },
+    env: { streets: 'track', treeCover: 0.21, ground: TELL, fields: P.wheatRipe, fieldTones: MIXED, extent: 150, built: [...HILLTOP, [16, -30, 50]], fieldSize: [28, 36], farmed: 0.8 },
   },
   {
     id: 'early-roman', name: 'Herod and the Revolts', from: -63, to: 135,
@@ -120,7 +129,7 @@ export const eras: Era[] = [
       'Two revolts against Rome, from 66 to 70 and from 132 to 135, end in defeat. Lydda is burnt in 66 and rebuilt, and after the second many villages in the foothills are not lived in again.',
     traits: ['Benched halls for assembly', 'Ritual baths and stone vessels', 'Ornament without figures', 'Hiding tunnels under houses', 'Blocks with a sunk margin'],
     materials: ['Drafted ashlar', 'Rock-cut chalk', 'Fresco and stucco', 'Plain mosaic'], color: 0xb48e5c,
-    env: { streets: 'track', treeCover: 0.2, ground: LANE, fields: P.wheatRipe, fieldTones: MIXED, extent: 190, fieldSize: [28, 36], farmed: 0.9 },
+    env: { streets: 'track', treeCover: 0.2, ground: LANE, fields: P.wheatRipe, fieldTones: MIXED, extent: 190, built: CROSSROADS, fieldSize: [28, 36], farmed: 0.9 },
   },
   {
     id: 'late-roman', name: 'A Roman City', from: 135, to: 324,
@@ -131,7 +140,7 @@ export const eras: Era[] = [
       'About AD 300 someone rich lays a mosaic of animals, fish and ships on the floor of his hall, without a single human figure.',
     traits: ['Colonnaded streets', 'A temple on a podium', 'Heated baths under vaults', 'Mosaics of animals and ships', 'Milestones on paved roads'],
     materials: ['Limestone ashlar', 'Marble shipped from abroad', 'Mosaic', 'Mortared rubble vaults', 'Roof tiles'], color: 0xb0574a,
-    env: { streets: 'paved', treeCover: 0.18, ground: LANE, fields: P.wheatRipe, fieldTones: MIXED, extent: 230, fieldSize: [30, 38] },
+    env: { streets: 'paved', treeCover: 0.18, ground: LANE, fields: P.wheatRipe, fieldTones: MIXED, extent: 230, built: CROSSROADS, fieldSize: [30, 38] },
   },
   {
     id: 'byzantine', name: 'A Christian Province', from: 324, to: 636,
@@ -142,7 +151,7 @@ export const eras: Era[] = [
       'The population is probably the highest of ancient times. Great presses in the foothills and on the coast fill jars with wine, and such jars have been found in Gaul and Britain.',
     traits: ['Basilicas with an apse to the east', 'Mosaic carpets', 'Synagogues facing Jerusalem', 'Winepresses with a screw', 'Tiled timber roofs'],
     materials: ['Reused columns', 'Mosaic', 'Limestone', 'Timber trusses and tiles'], color: 0x7a5c94,
-    env: { streets: 'paved', treeCover: 0.16, ground: LANE, fields: P.wheatRipe, fieldTones: MIXED, extent: 250, fieldSize: [30, 38] },
+    env: { streets: 'paved', treeCover: 0.16, ground: LANE, fields: P.wheatRipe, fieldTones: MIXED, extent: 250, built: CROSSROADS, fieldSize: [30, 38] },
   },
   {
     id: 'early-islamic', name: 'The Caliphs’ New Town', from: 636, to: 1099,
@@ -153,7 +162,7 @@ export const eras: Era[] = [
       'Earthquakes in 1033 and 1068 and war leave much of it in ruins.',
     traits: ['The mosque with a court', 'Cisterns under every yard', 'Pointed arches', 'Streets of shops by trade', 'Floors in geometric mosaic'],
     materials: ['Small limestone blocks', 'Hard grey plaster', 'Reused marble columns', 'Stucco'], color: 0x4f8a6d,
-    env: { streets: 'mud', treeCover: 0.15, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 265, fieldSize: [30, 38], farmed: 0.9 },
+    env: { streets: 'mud', treeCover: 0.15, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 265, built: [...SQUARE, ...CROSSROADS], fieldSize: [30, 38], farmed: 0.9 },
   },
   {
     id: 'crusader', name: 'Crusaders and Ayyubids', from: 1099, to: 1260,
@@ -164,7 +173,7 @@ export const eras: Era[] = [
       'For seventy years the plain changes hands by treaty and by war.',
     traits: ['Groin vaults on pointed arches', 'Three apses in a row', 'Two-storey stone keeps', 'Diagonal tooling and masons’ marks'],
     materials: ['Finely dressed limestone', 'Rubble and mortar cores', 'Reused columns'], color: 0x9b4a4a,
-    env: { streets: 'mud', treeCover: 0.15, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 170, fieldSize: [30, 40], farmed: 0.65 },
+    env: { streets: 'mud', treeCover: 0.15, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 170, built: KNOT, fieldSize: [30, 40], farmed: 0.65 },
   },
   {
     id: 'mamluk', name: 'Mamluk', from: 1260, to: 1516,
@@ -175,7 +184,7 @@ export const eras: Era[] = [
       'After the plague of 1348 the town shrinks slowly among its ruins.',
     traits: ['The square minaret in storeys', 'Striped masonry', 'Domed tombs of saints', 'Khans round a court', 'Carved inscriptions and lions'],
     materials: ['Dressed limestone', 'Stones from Crusader churches', 'Plastered rubble vaults'], color: 0x3f7f8c,
-    env: { streets: 'mud', treeCover: 0.14, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 175, fieldSize: [30, 40], farmed: 0.7 },
+    env: { streets: 'mud', treeCover: 0.14, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 175, built: KNOT, fieldSize: [30, 40], farmed: 0.7 },
   },
   {
     id: 'ottoman', name: 'Ottoman', from: 1516, to: 1856,
@@ -186,7 +195,7 @@ export const eras: Era[] = [
       'Egypt’s army holds the country from 1831 to 1840. There are no wheeled carts and few glass windows.',
     traits: ['Cross-vaulted rooms with domed roofs', 'Upper rooms by an outside stair', 'Blank walls to the lane', 'Soap works and oil mills', 'Prickly-pear hedges'],
     materials: ['Rubble limestone', 'Lime plaster', 'Mud brick in the poor quarter'], color: 0x9a7f3e,
-    env: { streets: 'mud', treeCover: 0.12, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 175, fieldSize: [30, 42], farmed: 0.65 },
+    env: { streets: 'mud', treeCover: 0.12, ground: LANE, fields: P.wheatRipe, fieldTones: MEDIEVAL, extent: 175, built: KNOT, fieldSize: [30, 42], farmed: 0.65 },
   },
   {
     id: 'late-ottoman', name: 'Reform, Colonies and the Railway', from: 1856, to: 1917,
@@ -197,7 +206,7 @@ export const eras: Era[] = [
       'Churches and convents put up bell towers again.',
     traits: ['The central-hall house', 'Triple arches and iron balconies', 'Colony streets of equal houses', 'Bell towers', 'Stone railway stations'],
     materials: ['Sawn limestone and kurkar', 'Iron beams', 'Marseilles tiles', 'Glass and shutters'], color: 0xc0683e,
-    env: { streets: 'macadam', treeCover: 0.13, ground: LANE, fields: GROVE, fieldTones: GROVES, extent: 235, fieldSize: [32, 44], farmed: 0.8 },
+    env: { streets: 'macadam', treeCover: 0.13, ground: LANE, fields: GROVE, fieldTones: GROVES, extent: 235, built: [...KNOT, ...COLONY, ...STATION], fieldSize: [32, 44], farmed: 0.8 },
   },
   {
     id: 'mandate', name: 'British Mandate', from: 1917, to: 1948,
@@ -208,7 +217,7 @@ export const eras: Era[] = [
       'Arab and Jewish towns grow side by side and apart; after the riots of the 1920s and the Arab revolt of 1936 to 1939 come police forts and stockades.',
     traits: ['The International Style', 'Long balconies and ribbon windows', 'Rough-faced public buildings', 'Concrete police forts', 'Stockade settlements'],
     materials: ['Reinforced concrete', 'Cement block and white plaster', 'Rough-faced limestone', 'Steel and corrugated iron'], color: 0x6f8f9f,
-    env: { streets: 'macadam', treeCover: 0.17, ground: LANE, fields: GROVE, fieldTones: GROVES, extent: 330, fieldSize: [34, 46], farmed: 0.95 },
+    env: { streets: 'macadam', treeCover: 0.17, ground: LANE, fields: GROVE, fieldTones: GROVES, extent: 330, built: [...KNOT, ...COLONY, ...STATION, [-476, 60, 48], [-395, 44, 34]], fieldSize: [34, 46], farmed: 0.95 },
   },
   {
     id: 'state', name: 'The New State', from: 1948, to: 1977,
@@ -219,7 +228,7 @@ export const eras: Era[] = [
       'The state then builds housing by the thousand flats, with schools, factories, a town hall and water piped from the north. Much of the old town is pulled down.',
     traits: ['Transit camps', 'Long walk-up blocks', 'Bare concrete and sun breakers', 'A synagogue for each community', 'Solar heaters'],
     materials: ['Hollow block and sprayed plaster', 'Raw concrete', 'Asbestos and tin sheet', 'Silicate brick'], color: 0x7d8a92,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.gravel, fields: P.cottonField, fieldTones: STATE, extent: 430, fieldSize: [40, 60] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: P.gravel, fields: P.cottonField, fieldTones: STATE, extent: 430, built: [...HILLTOP, ...KNOT, ...COLONY, ...STATION, ...ESTATES, [-476, 60, 48], [-460, -222, 70]], fieldSize: [40, 60] },
   },
   {
     id: 'today', name: 'Towers and Motorways', from: 1977, to: 2025,
@@ -230,6 +239,6 @@ export const eras: Era[] = [
       'Towers replace the first estates. The old minaret, the churches and the khan stand among them, and the mound is a national park.',
     traits: ['Towers with stacks of safe rooms', 'Thin stone cladding', 'Red tiles on private houses', 'The mall in its car park', 'Excavated ruins in a park'],
     materials: ['Reinforced concrete', 'Sawn stone cladding', 'Glass and aluminium'], color: 0x5b7fa6,
-    env: { streets: 'tarmac', treeCover: 0.24, ground: P.gravel, fields: P.cottonField, fieldTones: STATE, extent: 520, fieldSize: [40, 64] },
+    env: { streets: 'tarmac', treeCover: 0.24, ground: P.gravel, fields: P.cottonField, fieldTones: STATE, extent: 520, built: [...HILLTOP, ...KNOT, ...COLONY, ...STATION, ...ESTATES, [-476, 60, 48], [-460, -222, 70], [347, -200, 48], [-560, 110, 52]], fieldSize: [40, 64] },
   },
 ];

@@ -1,0 +1,49 @@
+# What `apps/town/tools/site-audit.ts israel` finds and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- plots that stand alone, or have their own way in
+plot/no-street | first-house-* | | - | the houses of the first town stand as they please about a few trodden paths
+plot/no-street | high-place | | - | the paths and lanes of the mound end when the town leaves it, about 2300 and 50 BC
+plot/no-street | girder-bridge | | - | a railway bridge has no street: the line itself runs over it
+plot/no-street | viaduct-* | | - | a railway viaduct has no street: the line itself runs over it
+plot/no-street | water-tunnel | | - | its lane goes with the town, about 50 BC; the path of the park reaches it again in 1970
+plot/no-street | garden-villa | | - | its front is to the view over the plain; the road up to it comes in at the back
+plot/no-street | west-e2-* | | - | a second row of houses behind the first: the way in is between the houses of the lane
+plot/no-street | alley-w2-* | | - | a second row of houses behind the first: the way in is between the houses of the alley
+plot/no-street | bungalows | | - | the eight bungalows stand along a lane of their own inside the plot, which joins the road at its side
+plot/no-street | estate-synagogues | | - | turned so that the ark wall is towards Jerusalem; a yard lies between it and the street
+plot/no-street | concrete-synagogue | | - | turned so that the ark wall is towards Jerusalem; a yard lies between it and the street
+plot/no-street | colony-synagogue | | - | turned so that the ark wall is towards Jerusalem; a yard lies between it and the street
+plot/no-street | junction | | - | its three tracks are where the line is; the forecourt runs from its front to the road
+plot/no-street | fast-station | | - | its tracks are where the line is; the car park runs from its front to the road
+plot/no-street | mall | | - | its own car park and slip lane lie in front of it
+plot/slope | spring | | - | the spring comes out at the foot of the mound; its back is cut into the slope
+
+# ---- buildings that are made over a road, or bring a length of it with them
+plot/street | trunk-bridge | trunk-road | - | the bridge carries the road
+plot/pavement | trunk-bridge | trunk-road | - | the bridge carries the road
+plot/street | kibbutz | fields-lane | - | the farm's plot draws its own road at its front, on the line of the lane
+plot/pavement | kibbutz | fields-lane | - | the farm's plot draws its own road at its front, on the line of the lane
+plot/street | templer-farm | fields-* | - | the farm's plot draws its own street, on the line of the lane
+plot/pavement | templer-farm | fields-* | - | the farm's plot draws its own street, on the line of the lane
+plot/street | colony-street-* | colony-street | - | the plot draws the pavement and trees on its side of the street
+plot/pavement | colony-street-* | colony-street | - | the plot draws the pavement and trees on its side of the street
+plot/street | colony-street-4 | avenue | 15 | the last house of the street stands at the corner of the avenue
+plot/pavement | colony-street-4 | avenue | 15 | the last house of the street stands at the corner of the avenue
+plot/street | road-station | trunk-road | - | the plot draws the paving of the road before its door
+plot/street | column-street | cardo | - | the plot is the street with its columns
+plot/street | camp-* | camp-track | - | the camp's huts stand along the track
+plot/street | motorway-bridge | bank-track | - | the farm track runs under the motorway
+plot/street | saints-shrine | saint-path | - | the path goes round the wall of the shrine to its gate
+plot/street | town-gate | * | 70 | the gate stands over the way in, and since 1970 over the path of the park
+plot/street | martyrs-church | church-path | 4 | the path goes up to the church's door
+street/water | trunk-road | river | 30 | the road goes through the wadi at a ford until the bridge of 130
+plot/plot | wall-houses-* | wall-houses-* | 6 | one row of houses, built wall to wall into the bend of the town wall
+
+# ---- lines and roads over one another
+rail/street | railway-* | * | 25 | level crossings, with their planks and ramps (railway-crossing-*)
+scenery/street | motorway-carriageways | * | - | the two carriageways are drawn wider than the engine's road beneath them
+
+# ---- fields
+scenery/scenery | fields-vines-* | fields-terraces-* | 15 | vines on the terraces, a row close to a wall here and there

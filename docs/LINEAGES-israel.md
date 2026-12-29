@@ -262,39 +262,44 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-Provisional: the planner writes the final version when the buildings exist. World axes: +x east, +z south. The map is
-about a kilometre and a half across and squeezes some twenty kilometres of real country into it: a card may say so.
+World axes: +x east, +z south, metres. The map is about 1.3 km across and squeezes some twenty kilometres of real country
+into it: a card may say so. The plan is in `packages/region-israel/src`: `town/plan.ts` (frame and ground), `town/roads.ts`,
+`plots.ts` (every plot and its years), `town/walls.ts`, `water.ts`, `railway.ts`, `scenery.ts`. All of it is made of functions
+in the code; there are no drawn maps to keep in step.
 
-- **Ground.** It rises from the plain in the west (red sandy loam) to the first limestone hills at the east edge
-  (terraces, olives, scrub, pine forest from the 1920s).
-- **The mound** stands east of the centre: a long oval some 280 by 150 m and 16 to 20 m above the plain, steep-sided, with
-  the spring at its north foot. (Gezer covers about 13 hectares; this is a quarter of it.)
-- **The wadi**, the engine's one `river`, runs along x across the north of the map and flows west: 8 to 12 m wide, a gravel
-  bed with a trickle. The trunk road crosses it at the `bridge`.
-- **The roads.** The trunk road runs north to south through the west centre; the Jerusalem road comes from the coast in the
-  west, crosses it, passes the north foot of the mound by the spring and climbs into the hills.
-- **To about 100 BC** the town is on the mound: `gate` on the south side, `hall` beside it, `temple`, `market` storehouses,
-  `quarter` against the wall, `home`, `villa`; the mouth of the `water` tunnel near the gate. Below are farms, rock presses,
-  tombs in the chalk slopes and threshing floors.
-- **100 BC to AD 700** at the crossroads: the Roman street (`market`), `temple`, `hall` and `bath` on it, the `villa` with its
-  mosaic, `synagogue`, the martyr's `church`, `works` at the edge, a mausoleum on the Jerusalem road. The mound is vineyards.
-- **From about 715** a square of straight streets south-west of the crossroads: the great `mosque`, the governor's `hall`
-  against its prayer wall, a `market` of vaulted shops, the reservoir (`water`). The old crossroads quarter lives on round the church.
-- **1099 to 1880** the town shrinks to a knot of vaulted lanes between the mosque's tower, the church and the khan, with the
-  peasants' `quarter` on its south side, cemeteries and the saint's `tomb` outside, prickly-pear hedges, and orange groves
-  from the 1700s. The Crusader keep stands on a spur by the Jerusalem road at the east edge; the Ottoman road fort on the trunk road
-  north; the guard tower on the Jerusalem road.
-- **The colony** (from 1883) is one broad street on a low red-sand rise in the south-west, three hundred metres from the old
-  town where in truth it was an hour's walk: `quarter`, `synagogue`, `school`, `works` (the winery), `water` (the tower).
-  The Templer farm, the training farm, the stockade and the kibbutz (`farm`) lie at the east and south foot of the mound.
-- **The railway** (1892) runs north to south along the west edge, with the station; the British add the junction, the railway
-  bungalows, the police fort on the Jerusalem road, the war cemetery, the market hall and the cinema street.
-- **After 1948** the transit camp stands north of the wadi until about 1960; estates fill the ground between old town, colony
-  and railway; factories lie by the line; the motorway and the fast railway cross the north edge on bridges; towers rise
-  where the first estates stood. Much of the old town is pulled down in the 1950s: the tower, the mosque, the churches, the
-  khan and some thirty houses stay.
-- **The mound today** is a fenced national park with the standing stones, the gate and the tunnel mouth dug out.
-- All trees are planted by the plan. No conifers on the plain before 1920.
+- **Ground.** A flat plain. The mound, the hills, the colony's rise and the ways up are shaped by `relief`.
+- **The wadi** (`river`) runs along z -300 and flows west: 12 m wide, a gravel bed with a thread of water. It is
+  straight where a bridge crosses it.
+- **The roads.** The trunk road from Egypt to Damascus is x -40, the road from Jaffa to Jerusalem z -160; the crossroads is
+  where they meet, and neither ever moves. The Jerusalem road climbs a valley into the hills from x 446.
+- **The mound** is a long oval about (215, -20): a level top about 258 by 146 m, 16 m up, with sides of 30 to 35 degrees. The
+  gate is on the south side at (215, 43), reached by a ramp across the slope; the ruler's house, the temple, the storehouse,
+  the tunnel and the wall houses keep their places inside. The spring is at the north foot (215, -137). The wall stands
+  2900 to 2500, 1650 to 1550, 960 to 733 and 145 to 50 BC, and lies broken between.
+- **South of the mound**, on the path z 101.5: the rock winepress and the five rock tombs. The oil works and the press under the house are on
+  z 84, the fort of 680 BC on the trunk road, the terraced farm at the foot of the hills (482, 45).
+- **140 BC to 715** at the crossroads, x -34 to 66: the colonnaded street x 22, the temple, basilica, baths and fountain about
+  it, the synagogue (52, 45), the church (25, -44), houses in rows on z -160, -109, -70, 12 and 84.
+- **From 715** the caliphs' square west of the trunk road: streets x -110 and -190, z -109, -58, 12 and 84. The great mosque
+  (-75, -72) with the governor's palace behind its prayer wall, the market (-63, -134), the reservoir (-211, -84).
+- **1099 to 1880** the town shrinks to vaulted houses about the same streets, with the bath, the khan, the soap works,
+  the friars, the mosque at the crossroads (8, -16), and the peasants' yards along z 104. The shrine and its cemetery are
+  at (-160, -232), the Crusader keep on its spur (588, -62), the road fort at (-6, -249).
+- **The colony** (from 1883) is a street z 215 on a rise of red sand 3.5 m high in the south-west, x -434 to -258, with
+  the winery on z 262. The avenue x -255 and the station street x -438 join it to the Jaffa road.
+- **The railway** (1892) is x -480: the station at z -86, the junction of 1920 at z 60, the girder bridge over the wadi,
+  factories on sidings at z -222 from 1955; the line north of the junction is out of use from 2003. The fast line of 2018 is x -590, on a
+  viaduct north of its station (z 108). The motorway of 1978 is x 415, 5.9 m up over the wadi and the Jaffa road.
+- **1917 to 1948**: police fort (-300, -196), war cemetery (-70, -382), market hall, cinema, bus station and school on the Jaffa
+  road, the training farm and the stockade south of the mound on z 236, the garden villa in the hills (564, 76).
+- **After 1948** the transit camp stands north of the wadi until 1960; the estates are streets z 152, 236 and 320 between x -250
+  and 90; two towers of 2018 stand where two of the first blocks were. Much of the old town is pulled down between 1952 and
+  1963; the tower, the mosque, the churches, the khan and some thirty of its houses stay, and blocks of flats fill part of the gaps.
+- **The mound today** is a park, with the standing stones, the gate and the tunnel mouth dug out.
+- **Gaps.** No house of the exhibition belongs to 500 to 140 BC, AD 135 to 300 or 1068 to 1270; plain houses that are not on show
+  (`houses-plain-*` in `scenery.ts`) stand on the old house sites in those years.
+- **Trees.** All are planted by the plan. Olives, vines, figs and almonds in every age; citrus from about 1720; prickly pear from about 1700;
+  eucalyptus from the 1880s; pines after 1920.
 
 ---
 
