@@ -48,7 +48,7 @@ export const roads: Road[] = [
   // ---- the two old roads
   r('trunk-road', 'main', [[X.trunk, FAR], [X.trunk, -FAR]]),
   r('jaffa-road', 'main', [[-FAR, Z.jaffa], [446, Z.jaffa]]),
-  r('jerusalem-road', 'main', flat(CLIMB).slice(0, 7)),
+  r('jerusalem-road', 'main', flat(CLIMB).slice(0, 8)),
   // ---- to the mound and on it
   r('south-street', 'lane', [[X.trunk, Z.south], [84, Z.south]]),
   r('gate-way', 'lane', [...UP].reverse(), undefined, -50),
@@ -68,9 +68,13 @@ export const roads: Road[] = [
   r('temple-lane', 'path', [[281.5, -66], [281.5, 26]], -1750, -50),
   r('upper-lane-east', 'path', [[281.5, -30], [326, -30]], -1750, -50),
   r('lower-lane-east', 'path', [[262, 6], [322, 6]], -1750, -50),
-  r('hall-lane', 'path', [[164, -30], [164, 27], [215, 27]], -1750, -50),
+  r('hall-lane', 'path', [[164, -30], [164, 27], [215, 27]], -1750, -1270),
+  r('hall-lane-residence', 'path', [[164, -30], [164, 27.8], [215, 27.8]], -1270, -970), // (round the yard wall of the governor's house, while no gate stands)
+  r('hall-lane-iron', 'path', [[164, -30], [164, 27], [215, 27]], -970, -50),
+  // while no gate stands, not even its ruin, the way up runs on over its ground to the street
+  ...([[-1750, -1650], [-1290, -960], [-473, -145], [210, 1970]] as const).map(([a, c], i) => r(`gate-gap-${i + 1}`, 'path', [[214.75, 58.1], [215, 28]], a, c)),
   r('park-path', 'path', [[215, 28], [215, -14], [281.5, -14], [281.5, -54]], 1970),
-  r('park-path-west', 'path', [[215, 28], [180, 26], [142, 28]], 1970),
+  r('park-path-west', 'path', [[215, 28], [212, 24.6], [180, 24.6], [142, 28], [142, 25]], 1970),
   trodden('goat-path', [[215, 28], [212, -10], [228, -40]], 3, -50, 1970),
   // ---- below the mound: the rock press and the tombs
   trodden('tomb-path', [[84, Z.south], [128, 99], [160, Z.tombs], [346, Z.tombs]], 0.4),
@@ -85,9 +89,9 @@ export const roads: Road[] = [
   r('back-lane', 'lane', [[X.trunk, Z.back], [X.west, Z.back]], 715),
   r('north-lane', 'lane', [[X.east, Z.north], [X.west, Z.north]], 715),
   r('market-street', 'lane', [[X.trunk, Z.market], [X.west, Z.market]], 715),
-  r('south-lane', 'lane', [[X.trunk, Z.south], [X.west, Z.south]], 715),
+  r('south-lane', 'lane', [[X.trunk, Z.south], [X.west - 1.2, Z.south]], 715),
   r('east-street', 'lane', [[X.east, Z.jaffa], [X.east, Z.south]], 715),
-  r('west-street', 'lane', [[X.west, Z.jaffa], [X.west, Z.south]], 715),
+  r('west-street', 'lane', [[X.west, Z.jaffa], [X.west, Z.south + 1.2]], 715),
   r('blind-alley', 'path', [[X.east, -20], [-181, -20]], 715),
   r('palace-alley', 'path', [[X.east, -12], [-52, -12]], 1270),
   // ---- the country round it
@@ -104,10 +108,10 @@ export const roads: Road[] = [
   // ---- the colony and the railway
   r('avenue-path', 'path', [[X.avenue, Z.jaffa], [X.avenue, 130]], 1300, 1883),
   r('avenue', 'main', [[X.avenue, Z.jaffa], [X.avenue, Z.colony2]], 1883),
-  r('avenue-south', 'main', [[X.avenue, Z.colony2], [X.avenue, Z.estate2]], 1957),
+  r('avenue-south', 'main', [[X.avenue, Z.colony2], [X.avenue, Z.estate2 + 3.5]], 1957),
   r('colony-street', 'main', [[X.station, Z.colony], [X.avenue, Z.colony]], 1883),
-  r('colony-back', 'lane', [[X.station, Z.colony2], [X.avenue, Z.colony2]], 1888),
-  r('station-street', 'main', [[X.station, Z.jaffa], [X.station, Z.colony2]], 1891),
+  r('colony-back', 'lane', [[X.station - 3.4, Z.colony2], [X.avenue, Z.colony2]], 1888),
+  r('station-street', 'main', [[X.station, Z.jaffa], [X.station, Z.colony2 + 2.4]], 1891),
   r('works-street', 'lane', [[X.station, Z.jaffa], [X.station, Z.works], [-366, Z.works]], 1955),
   r('works-street-west', 'lane', [[X.station, Z.works], [-560, Z.works]], 1955),
   r('bungalow-road', 'lane', [[X.station, 37.8], [-417, 37.8]], 1941),
@@ -117,9 +121,9 @@ export const roads: Road[] = [
   r('camp-track', 'path', [[X.trunk, Z.camp], [142, Z.camp]], 1950, 1960),
   r('estate-street-1', 'main', [[X.avenue, Z.estate], [92, Z.estate]], 1952),
   r('estate-street-2', 'main', [[X.avenue, Z.farms], [X.trunk, Z.farms]], 1957),
-  r('estate-street-3', 'main', [[X.avenue, Z.estate2], [92, Z.estate2]], 1962),
+  r('estate-street-3', 'main', [[X.avenue - 3.5, Z.estate2], [94.5, Z.estate2]], 1962),
   r('estate-lane-west', 'lane', [[-143, Z.south], [-143, Z.estate]], 1952),
-  r('estate-lane-east', 'lane', [[92, Z.south + 8], [92, Z.estate2]], 1957),
+  r('estate-lane-east', 'lane', [[92, Z.south + 8], [92, Z.estate2 + 3.5]], 1957),
   r('motorway-south', 'highway', [[X.motorway, FAR], [X.motorway, 12]], 1978),
   r('motorway-north', 'highway', [[X.motorway, -470], [X.motorway, -FAR]], 1978),
   r('mall-lane', 'lane', [[300.5, Z.jaffa], [300.5, -238], [392, -238]], 1995),

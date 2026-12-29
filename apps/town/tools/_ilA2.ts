@@ -1,2 +1,0 @@
-import { WALL_LINE, rim } from '../../../packages/region-israel/src/town/plan';
-WALL_LINE.forEach((w,i)=>{const n=WALL_LINE[(i+1)%WALL_LINE.length]; const d=(q:any)=>Math.atan2(q.c[1]-q.a[1],q.c[0]-q.a[0]); let t=d(n)-d(w); t=Math.atan2(Math.sin(t),Math.cos(t)); console.log(i,w.a.map(v=>v.toFixed(1)).join(),'len',Math.hypot(w.c[0]-w.a[0],w.c[1]-w.a[1]).toFixed(1),w.gate?'gate':'',w.houses??'','bend',(t*57.3).toFixed(1),'rim',rim(...w.a)[0].toFixed(1))});

@@ -165,21 +165,22 @@ interface Way {
 /** The way up to the gate, across the south slope. */
 export const RAMP: [number, number, number][] = [[215, 57, 16], [213, 66, 15.6], [203, 73, 14.2], [180, 78, 11.4], [150, 80, 7.6], [122, 83, 4], [98, 85, 1], [84, 84, 0]];
 /** The Jerusalem road up its valley. */
-export const CLIMB: [number, number, number][] = [[446, -160, 0], [500, -163, 2.2], [545, -149, 6.4], [590, -129, 11], [640, -119, 16.5], [700, -122, 23], [800, -126, 31], [1000, -130, 42]];
+export const CLIMB: [number, number, number][] = [[446, -160, 0], [456, -160, 0], [500, -163, 2.2], [545, -149, 6.4], [590, -129, 11], [640, -119, 16.5], [700, -122, 23], [800, -126, 31], [1000, -130, 42]];
 /** The hill lane, and its climb to the villa. */
 export const HILL_LANE: [number, number, number][] = [[484, -161, 1.4], [470, -120, 0.6], [462, -40, 0], [462, 60, 0], [474, 106, 1], [505, 122, 4.6], [556, 122, 11.6], [584, 110, 15.2], [591, 92, 15.6], [591, 60, 15.6]];
 /** The track from the Jerusalem road up to the keep on its spur. */
 export const KEEP_WAY: [number, number, number][] = [[590, -129, 11], [562, -118, 14.5], [540, -98, 18], [538, -76, 21], [548, -62, 23], [566, -62, 23]];
 const WAYS: Way[] = [
   { pts: RAMP, half: 3.6, k: 0.6, round: 4 },
-  { pts: CLIMB, half: 8, k: 0.5 },
   { pts: HILL_LANE, half: 3.6, k: 0.8 },
   { pts: KEEP_WAY, half: 3, k: 0.9 },
+  // (last, so that the level ends of the two ways above do not stand up through the road)
+  { pts: CLIMB, half: 8, k: 0.5 },
 ];
 /** Level shelves on the slopes: middle, half sizes, height, and the slope beside them. */
 export const KEEP = { x: 588, z: -62, h: 23 };
 export const VILLA = { x: 564, z: 76, h: 15.6 };
-export const CEMETERY = { x: 459, z: -193.5 };
+export const CEMETERY = { x: 459, z: -190 };
 const SHELVES: { x: number; z: number; w: number; d: number; h: number; k: number }[] = [
   { x: KEEP.x, z: KEEP.z, w: 26, d: 25, h: KEEP.h, k: 0.62 },
   { x: VILLA.x, z: VILLA.z, w: 23, d: 25, h: VILLA.h, k: 0.6 },
@@ -234,6 +235,8 @@ export function relief(x: number, z: number): number {
       h = y + Math.sign(h - y) * Math.max(0, Math.min(d, lim) - Math.max(0, s - Math.abs(d - lim)) ** 2 / (4 * s) * Math.min(1, lim / s));
     } else h = Math.min(Math.max(h, y - lim), y + lim);
   }
+  // (the bank of the road runs out before the court of the soldiers' cemetery)
+  h = Math.min(h, Math.hypot(Math.max(0, Math.abs(x - CEMETERY.x) - 24.6), Math.max(0, Math.abs(z - CEMETERY.z) - 20.2)) * 0.6);
   return h;
 }
 /** The ground as it lies, with the wadi cut into it (as the engine does it). */

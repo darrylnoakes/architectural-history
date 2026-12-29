@@ -45,7 +45,7 @@ const AGES: [number, number, Area, Shares, number][] = [
   [300, 400, CROSS, { ...FULL, ruin: 0.8 }, 0.85], [400, 490, CROSS, FULL, 0.9], [490, 640, CROSS, FULL, 0.9], [640, 716, CROSS, FULL, 0.9],
   [716, 749, TOWN, { ...FULL, waste: 1.5 }, 0.7], [749, 790, TOWN, { ...FULL, ruin: 2.4, waste: 1.2 }, 0.85], [790, 900, TOWN, FULL, 0.92], [900, 1033, TOWN, FULL, 0.92], [1033, 1070, TOWN, { ...FULL, ruin: 3, waste: 1.4 }, 0.9],
   [1070, 1140, TOWN, SHAKEN, 0.8], [1140, 1187, TOWN, SHAKEN, 0.8], [1187, 1270, TOWN, SHAKEN, 0.8], [1270, 1348, TOWN, OLD_TOWN, 0.85], [1348, 1420, TOWN, { ...OLD_TOWN, ruin: 4 }, 0.85], [1420, 1516, TOWN, { ...OLD_TOWN, ruin: 3.4 }, 0.85], [1516, 1690, TOWN, OLD_TOWN, 0.85],
-  [1690, 1800, TOWN, OLD_TOWN, 0.9], [1800, 1885, TOWN, OLD_TOWN, 0.9], [1885, 1929, TOWN, LATE, 0.9], [1929, 1951, TOWN, LATE, 0.9],
+  [1690, 1800, TOWN, OLD_TOWN, 0.9], [1800, 1856, TOWN, OLD_TOWN, 0.9], [1856, 1885, TOWN, OLD_TOWN, 0.9], [1885, 1929, TOWN, LATE, 0.9], [1929, 1951, TOWN, LATE, 0.9],
   [1951, 1964, TOWN, FIFTIES, 0.85], [1964, 1975, TOWN, { ...MODERN, ruin: 1.6, waste: 1 }, 0.8], [1975, 1990, TOWN, MODERN, 0.85], [1990, 2006, TOWN, MODERN, 0.85], [2006, END, TOWN, MODERN, 0.85],
 ];
 
@@ -144,6 +144,7 @@ function fill([from, to, area, shares, full]: (typeof AGES)[number]): { spots: S
   const ways: Way[] = [];
   const r = rng(4001);
   // blind alleys, from the edge of the lanes into the middle of the blocks
+  const steady = homes.filter((g) => Math.min(g.to, to) - Math.max(g.from, from) > (to - from) * 0.7);
   const edge = EDGE[eras.find((e) => e.from <= (from + to) / 2 && e.to > (from + to) / 2)?.env.streets ?? 'track'];
   if (area !== HILL)
     for (const road of roads) {
@@ -155,8 +156,10 @@ function fill([from, to, area, shares, full]: (typeof AGES)[number]): { spots: S
         for (let x = Math.min(ax, bx) + 9 + r() * 4; x < Math.max(ax, bx) - 8; x += 1.5) {
           for (const long of [27, 21]) {
             const [z0, z1] = [az + s * off, az + s * (off + long)];
-            if (ways.some((w) => Math.abs(w.x - x) < 30 && Math.abs(w.z0 - z0) < 4) || !clear(x, (z0 + z1) / 2, 2.4, long) || !near(homes, x, (z0 + z1) / 2, 7)) continue;
-            ways.push({ x, z0: az + s * edge[road.kind === 'main' ? 0 : 1], z1 });
+            const start = az + s * edge[road.kind === 'main' ? 0 : 1];
+            // (one to thirty metres of a side of a lane, and only where there are homes along it and at its end)
+            if (ways.some((w) => Math.abs(w.x - x) < (Math.abs(w.z0 - start) < 0.5 ? 30 : 9) && Math.min(w.z0, w.z1) < Math.max(start, z1) + 2 && Math.max(w.z0, w.z1) > Math.min(start, z1) - 2) || !clear(x, (z0 + z1) / 2, 2.4, long) || !near(steady, x, (z0 + z1) / 2, 7) || !near(steady, x, z1, 8)) continue;
+            ways.push({ x, z0: start, z1 });
             got.push([x, (z0 + z1) / 2, 2.2, long]);
             break;
           }

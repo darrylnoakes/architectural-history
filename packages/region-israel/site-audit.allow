@@ -18,6 +18,7 @@ plot/no-street | colony-synagogue | | - | turned so that the ark wall is towards
 plot/no-street | junction | | - | its three tracks are where the line is; the forecourt runs from its front to the road
 plot/no-street | fast-station | | - | its tracks are where the line is; the car park runs from its front to the road
 plot/no-street | mall | | - | its own car park and slip lane lie in front of it
+plot/no-street | soldiers-cemetery | | - | its court lies 14 m from the road, clear of the bank on which the road begins to climb
 plot/slope | spring | | - | the spring comes out at the foot of the mound; its back is cut into the slope
 plot/scenery | terraced-farm | terraces-left | - | a ruin is cut off at a ragged height, so the hillside under this one is drawn as scenery
 
@@ -36,7 +37,6 @@ plot/street | camp-* | camp-track | - | the camp's huts stand along the track
 plot/street | motorway-bridge | bank-track | - | the farm track runs under the motorway
 plot/street | saints-shrine | saint-path | - | the path goes round the wall of the shrine to its gate
 plot/street | town-gate | oval-paths-1 | 70 | the gate stands over the way in
-plot/street | town-gate | park-path-west | 14 | the dug gate's trench lies beside the path of the park
 plot/street | martyrs-church | church-path | 4 | the path goes up to the church's door
 street/water | trunk-road | river | 30 | the road goes through the wadi at a ford until the bridge of 130
 plot/plot | wall-houses-* | wall-houses-* | 6 | one row of houses, built wall to wall into the bend of the town wall
