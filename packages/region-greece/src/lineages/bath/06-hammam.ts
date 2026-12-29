@@ -19,7 +19,7 @@ export const hammam: BuildingDef = {
   style: 'Ottoman provincial',
   date: 'sixteenth century',
   summary:
-    'Corinth surrendered to the Ottoman army in 1458, and a town with mosques needed a bath, for a full wash comes before the Friday prayer. The Roman order of cool, warm and hot rooms had never been lost in the East, and it came back here with the new rulers. ' +
+    'Corinth surrendered to the Ottoman army in 1458, and a town with mosques needed a bath, for a full wash comes before the Friday prayer. The Roman order of cool, warm and hot rooms had lived on in Byzantine and Muslim towns alike. Corinth itself had small baths of that kind in the twelfth century. ' +
     'Bathers sat on the warm floor in the steam and poured water over themselves from basins. There was no pool, because washing should be done in running water. ' +
     'Women and men came at different hours. For women it was also a place to meet and talk for half a day. From the lane one sees little more than domes and a low door.',
   materials: ['rubble and mortar', 'fired brick (domes and arches)', 'waterproof plaster', 'marble (floor and basins)', 'timber and clay tiles (dressing room)'],

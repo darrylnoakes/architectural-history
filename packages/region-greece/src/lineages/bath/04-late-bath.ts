@@ -26,7 +26,7 @@ export const lateBath: BuildingDef = {
   influences: ['roman-colony'],
   modelledOn:
     'The bath in the Panayia Field at Corinth, dug by Guy Sanders of the American School in 1995 and 1996, who puts it in the second quarter or the middle of the sixth century AD. The rooms, the two half-round pools and the tubs follow his plan. They stand in one line there; here they lie beside the entrance hall. The heights, the vaults and the roofs are not known and follow his suggestions. ' +
-    'Four small baths of the eleventh and twelfth centuries are also known at Corinth. They are not modelled, and the habit may never have stopped.',
+    'Small baths with raised floors were built at Corinth again by the end of the eleventh century. What people used in between is not known.',
   revisions: [
     { year: 560, note: 'By about AD 560 repairs show. A crack is filled with tile, a wall is propped with an old column drum and some of the plaster has gone. The state of the building in these years is assumed.' },
   ],
