@@ -9,6 +9,7 @@
 //  long-house            -2000   10.9 x 14.5 x 5.6    free-standing, may be turned; space all round
 //  mycenaean-house       -1400   10.4 x 13.5 x 3.4    close, with a lane of 1 m; blank sides
 //  oval-house             -950    9.2 x 11   x 5.6    free-standing, scattered; open ground between
+//  small-court-house      -650   10.2 x 12.5 x 3.2    crowded: may touch neighbours on both sides and behind
 //  court-and-porch-house  -480   11.5 x 15.5 x 6.7    row: blank side walls at x 5.45, eaves to 5.75
 //  colony-house             20   11.4 x 15.4 x 5.2    row: the shop needs a street in front
 //  well-court-house       1050   11.4 x 15.1 x 6.3    row, back to back; a narrow lane in front is enough
@@ -19,6 +20,8 @@
 // Facing: court-and-porch-house wants its court to the south, so its front (+Z) should face south or near it.
 // The others may face any way. The long houses should not line up.
 //
+// small-court-house may stand in short straight rows: three houses of the 600s BC at Corinth stood in line.
+//
 // Neighbours: the row houses (-480, 20, 1050, 1850) look best in runs of three or more. Keep earthquake-house
 // out of the middle of a row, and do not set neoclassical-house against its side windows.
 //
@@ -28,9 +31,11 @@
 // lost in 1928: neoclassical-house has no end here and stands today. For plots where it fell, end it there
 // with `quake1928` and let earthquake-house follow in 1930.
 //
-// Ends: tiles2200 burnt ruin; the mycenaean plots empty about 1080 BC and the oval ones about 650 BC (both
-// dates are conventions); mummius146 ruin, empty until 20; plague542 ruin, then bare until 1050, since no
-// house plan is known; catalans1312 ruin, bare until 1680; war1822 ruin until 1850.
+// Ends: tiles2200 burnt ruin, bare until 2000 BC; the mycenaean plots empty about 1080 BC (a convention).
+// From 950 to 146 BC the plot is never empty: small-court-house replaces the oval house about 650 BC and gives
+// way to court-and-porch-house from 480 BC, so houses stand round the temples of the tyrants' city.
+// mummius146 ruin, empty until 20; plague542 ruin, then bare until 1050, since no house plan is known;
+// catalans1312 ruin, bare until 1680; war1822 ruin until 1850.
 
 import type { Lineage } from '@ah/kit';
 import { catalans1312, mummius146, plague542, renewedBy, tiles2200, war1822 } from '../../ends';
@@ -38,12 +43,13 @@ import { villageHouse } from './01-village-house';
 import { longHouse } from './02-long-house';
 import { mycenaeanHouse } from './03-mycenaean-house';
 import { ovalHouse } from './04-oval-house';
-import { courtAndPorchHouse } from './05-court-and-porch-house';
-import { colonyHouse } from './06-colony-house';
-import { wellCourtHouse } from './07-well-court-house';
-import { ottomanYardHouse } from './08-ottoman-yard-house';
-import { neoclassicalHouse } from './09-neoclassical-house';
-import { earthquakeHouse } from './10-earthquake-house';
+import { smallCourtHouse } from './05-small-court-house';
+import { courtAndPorchHouse } from './06-court-and-porch-house';
+import { colonyHouse } from './07-colony-house';
+import { wellCourtHouse } from './08-well-court-house';
+import { ottomanYardHouse } from './09-ottoman-yard-house';
+import { neoclassicalHouse } from './10-neoclassical-house';
+import { earthquakeHouse } from './11-earthquake-house';
 
 const lineage: Lineage = {
   id: 'home',
@@ -56,8 +62,9 @@ const lineage: Lineage = {
     { from: -2000, builtUntil: -1600, end: renewedBy(-1400), def: longHouse },
     // the town thins out over a century: the year is a convention
     { from: -1400, builtUntil: -1250, end: { year: -1080, fate: 'ruin', note: 'Left empty as the town shrank in the century after the palaces. The year is approximate.' }, def: mycenaeanHouse },
-    // no whole house plan of the 600s BC is known here
-    { from: -950, builtUntil: -750, end: { year: -650, fate: 'cleared', note: 'Cleared as houses with square rooms round a yard took over. No whole plan of that time is known here, so the plot is left empty.' }, def: ovalHouse },
+    // houses with square rooms round a court take over by about 650 BC; the year is approximate
+    { from: -950, builtUntil: -750, end: renewedBy(-650), def: ovalHouse },
+    { from: -650, builtUntil: -500, end: renewedBy(-480), def: smallCourtHouse },
     { from: -480, end: mummius146, def: courtAndPorchHouse },
     { from: 20, end: plague542, def: colonyHouse },
     { from: 1050, end: catalans1312, def: wellCourtHouse },
