@@ -239,17 +239,21 @@ World axes: +x east, +z south, metres. The map is about 1.3 km across and squeez
 into it: a card may say so. The plan is in `packages/region-greece/src`: `town/plan.ts` (frame and ground), `town/ground.ts`
 (where the ground is drawn fine), `town/roads.ts`, `plots.ts` (every plot and its years), `town/wallground.ts` and `town/walls.ts`
 (where walls stand, and the walls), `town/water.ts`, `town/railway.ts`, `town/scenery.ts`, `town/dug.ts` (foundations shown as dug),
-`town/sizes.ts` and `town/taken.ts` (what ground is in use, and when). There are 536 plots.
+`town/sizes.ts` and `town/taken.ts` (what ground is in use, and when). There are 535 plots.
 
 - **Sea.** The gulf fills the north: one sheet of water over a rectangle beyond the shore, with the ground falling below it. The
   shore runs along about z -470, low, of shingle and sand. The canal and the dragway cross the neck of land at the eastern edge.
 - **Harbours**, all facing north: the ship sheds of 480 BC (30, -459), the Roman harbour, the landing stage and the Venetian quay
-  on one plot (-68, -462), the currant quay of 1862 and the ferry quay (177, -462). The inner basin, x -290 to -122 and z -410 to
+  on one plot (-68, -462), the currant quay of 1862 and the ferry quay (177, -462), with a plain stone quay in their place from 1931 to 1968. A paved lane joins the harbour road to the Roman
+  quay, and the road itself runs out on the shingle. The inner basin, x -290 to -122 and z -410 to
   -381, is dug about 700 BC, silts up after 620 and is marsh until about 1000, then fields. The dragway is at (484, -440), 590 to
   100 BC; the canal at (552, -454) from 1893, off the dragway's line.
 - **Terrace.** A step 8 m above the plain, x -330 to 256, z -4 to 262. The great spring comes out of a notch in its northern
   lip at (50, 8). The temple hill is a rise of 3 m at (-72, 96), the theatre a hollow at (-200, 32) with the odeion behind it at
-  (-200, 110). The harbour road and the south road go up and down it by ramps.
+  (-200, 110). The harbour road and the south road go up and down it by ramps. Its south side comes down to the torrent in a bank
+  from z 256 to 284, held in steps by walls of field stone with olives and figs between them, and two paths go down it to the water.
+- **Opening view.** From the east at (160, 85): the first hamlet in front, the terrace town in the middle, the rock on the
+  left and the sea on the right.
 - **Forum.** Open ground x -76 to 70, z 142 to 190: the council hall and later the temple on its podium at the west, the long stoa at the
   south (-5, 205), the basilica at the east (92, 160), the arch on the harbour road at the north (0, 122). The Frankish and Byzantine
   church (-34, 160) stands in it.
@@ -267,10 +271,10 @@ into it: a card may say so. The plan is in `packages/region-greece/src`: `town/p
 - **Town walls.** The potters' quarter has a mud-brick wall on x -284, 640 to 400 BC. The classical wall goes round the whole
   terrace, 400 to 146 BC, and lies broken after that. The late wall, 410 to 585, takes in only the middle, x -151 to 111. The harbour gate is at (0, -55) in every
   age, the land gate of 1708 with its ditch on the same place.
-- **What moves.** 2700 to 1040 BC: about the knoll. 1040 to 950 BC: only a few herders' tents. 950 to 750 BC: hamlets on the
+- **What moves.** 2700 to 1040 BC: about the knoll. 1040 to 950 BC: ruins of the houses there, herders' tents, folds and field walls. 950 to 750 BC: hamlets on the
   terrace with graves below them. 750 BC to AD 585: the terrace, with potters on its west edge, and the harbour; 146 to 44 BC ruins and a few people.
-  585 to 1050: the rock; the terrace is fields and ruins but for a few houses by the great baths and a small church. 1050 to 1312: houses, workshops and
-  churches on the terrace, thickest by the old forum. 1312 to 1680: a few houses. 1680 to 1822: houses in gardens in the east
+  585 to 1050: the rock; the terrace is fields, folds and the footings of old houses but for a few houses by the great baths and a small church. 1050 to 1312: houses, workshops and
+  churches on the terrace, thickest by the old forum. 1312 to 1680: a few houses among gardens, folds and footings. 1680 to 1822: houses in gardens in the east
   and south-west of the terrace, with the mosques, the bazaar, the bath and the khan. From 1858 the new town by the sea; the old village
   stays in the east of the terrace, and the middle is cleared for excavation from 1896.
 - **New town** (from 1858). Streets z -441, -394 and -347, avenues every 59 m from x 59 to 413, the square at (148, -370) with the
@@ -285,7 +289,8 @@ into it: a card may say so. The plan is in `packages/region-greece/src`: `town/p
 - **Facings.** Temples open east; churches and monasteries have their doors west; both mosques are set to one bearing, 134 degrees
   east of north, and stand askew to their streets; theatres look north.
 - **Struck years.** 1190 BC, 146 BC, 267, 396, 542, 551, 1312, 1822, 1858 and 1928 leave ruins; 1210 burns some
-  houses. Each plot is cleared or rebuilt after its own number of years, so ruins and new houses stand side by side.
+  houses. Each plot is cleared or rebuilt after its own number of years, so ruins and new houses stand side by side. The Greek theatre is
+  cleared by 138 BC and its broken seats lie open until the Roman one is built on them in AD 20.
 
 ---
 

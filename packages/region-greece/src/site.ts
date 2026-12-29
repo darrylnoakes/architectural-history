@@ -35,6 +35,7 @@ const clearings = [
   // the terrace, the village by the knoll, the knoll's top, the plateau of the rock, the shore and the new town
   ...over(-290, 246, -60, 256), ...over(244, 344, 30, 214), ...over(368, 492, 72, 154), ...over(326, 492, -30, 36), ...over(-250, 66, 380, 480),
   ...over(-420, 440, -476, -304), ...over(-560, -450, -462, -400), ...over(440, 620, -480, -400), ...over(200, 320, 318, 540), ...over(-40, 40, -240, -60), ...over(140, 212, 470, 532),
+  ...over(-300, 260, 254, 284),
   ...over(50, 330, -182, -104), ...over(-26, 26, -300, -60), ...over(-400, -330, -94, -34), ...over(-570, -510, -200, -140), ...over(-650, 730, 556, 706), ...over(-222, -194, 516, 540), ...over(370, 396, 178, 202),
 ];
 
@@ -54,5 +55,6 @@ export const site: Site = {
   clearings,
   // props draw their chances from their place in this list: add new ones at the end of their own list, not in between
   props: [...waterProps, ...wallProps, ...railProps, ...dugProps, ...sceneryProps],
-  view: { target: [300, 6, 116], distance: 190, azimuth: 0.5, polar: 1.05 },
+  // (from the east over the first hamlet: the terrace behind it, the rock on the left, the sea on the right)
+  view: { target: [160, 4, 85], distance: 310, azimuth: 1.22, polar: 1.15 },
 };

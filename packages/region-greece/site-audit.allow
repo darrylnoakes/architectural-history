@@ -18,6 +18,8 @@ plot/no-street | guest-house | | - | belongs to the sanctuary and the games in t
 plot/no-street | palaestra | | - | belongs to the games in the country, reached by the path beside it
 plot/no-street | stadium | | - | a running track in the country, open at its north end towards the path
 plot/no-street | theatre | | - | looks north over the plain from the slope; people come in from the streets behind and beside it
+plot/no-street | roman-theatre | | - | on the ground of the older theatre, and facing north as it did
+plot/no-street | long-house-farm-1 | | - | no farm stands here from 1345 to 1720, and its track is grown over
 plot/no-street | odeion | | - | looks north to the theatre; the open ground between the two is its forecourt
 plot/no-street | martyr-basilica | | - | stands by the shore outside the town, with its court to the west
 plot/no-street | cloister | | - | a house of monks alone in the country, with its door to the west
@@ -81,3 +83,4 @@ rail/street | railway-metre* | harbour-road* | 22 | a level crossing with its ga
 rail/street | railway-metre* | new-station-road | 16 | a level crossing
 scenery/scenery | motorway-carriageways | motorway-south | 1600 | the road to the south leaves the older motorway here: the new lanes run on beside and over its edge
 scenery/scenery | paving-square | square-1890 | 5 | the kiosk and lamps of 1890 stand on the paving of the square
+scenery/water | quay-plain | river | 5 | the caiques lie on the water of the gulf beside the plain quay

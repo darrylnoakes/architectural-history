@@ -84,7 +84,12 @@ const theatre = (b: Builder) => {
   const [x, z] = [THEATRE.x, THEATRE.z];
   seats(L, x, z + 2, [13, 15.4, 17.8, 20.2, 24, 26.4, 28.8, 31.2, 33.6], (R) => 0.35 + (R - 13) * 0.02, 0.82, 11);
   walls(L, [[x - 21, z - 9, x + 21, z - 9, 1.3], [x - 21, z - 16, x + 21, z - 16, 1.3], [x - 21, z - 16, x - 21, z - 9], [x + 21, z - 16, x + 21, z - 9], [x - 7, z - 16, x - 7, z - 9], [x + 7, z - 16, x + 7, z - 9]], 12, 0.9);
-  // the hall for music, south of it
+  L.add(b);
+};
+const odeion = (b: Builder) => {
+  const L = new Layers();
+  const x = THEATRE.x;
+  // the hall for music, south of the theatre
   seats(L, x, 104, [8, 10, 12, 15, 17.4, 19.8], () => 0.4, 0.7, 13);
   walls(L, [[x - 24, 100, x + 24, 100, 1.2], [x - 24, 93, x + 24, 93, 1.2], [x - 24, 93, x - 24, 100], [x + 24, 93, x + 24, 100]], 14, 1);
   L.add(b);
@@ -111,4 +116,7 @@ export const dugProps: SiteProp[] = [
   { id: 'dug-forum', since: 1902, build: forum },
   { id: 'dug-blocks', since: 1902, build: works },
   { id: 'dug-theatre', since: 1928, build: theatre },
+  { id: 'dug-odeion', since: 1928, build: odeion },
+  // (the same seats lie open in the empty century, between the Greek theatre and the Roman one)
+  { id: 'old-theatre', since: -138, until: 20, build: theatre },
 ];

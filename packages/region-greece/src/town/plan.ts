@@ -157,7 +157,8 @@ export function relief(x: number, z: number): number {
     return h;
   }
   let h = PLAIN;
-  if (z < 262) {
+  // (the terrace runs on to the torrent, whose banks bring it down in a slope from z 256 to 284)
+  if (z < 285) {
     const t = terrace(x, z);
     h += (TERRACE - PLAIN) * t;
     if (x > -120 && x < -20 && z > 60 && z < 130) h += templeHill(x, z);

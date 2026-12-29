@@ -1,5 +1,6 @@
 import { P, bus, coach, currantFloor, donkey, lamp, mix, oliveTree, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
-import { AVENUES, BLUFF, X, Z, ground, inland, knoll, relief, rock, type P2 } from './plan';
+import { plots } from '../plots';
+import { AVENUES, BLUFF, X, Z, ground, inland, knoll, relief, rock, terrace, type P2 } from './plan';
 import { SOUTH_LINE, TUNNEL_Z, motorwayY } from './railway';
 import { E1, E2, E3 } from './roads';
 import { Layers, awning, cart, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
@@ -316,6 +317,101 @@ const flocks = ([[-2700, -1190], [-1190, -650], [-650, -146], [-146, 20], [20, 6
       }
     L.add(b);
   }));
+// ------------------------------------------------------------------ the bank over the torrent, and the thin centuries
+
+/** Where the bank under the terrace's south side is `h` metres high. */
+const bankAt = (x: number, h: number): number => {
+  let z = 256;
+  while (z < 284 && ground(x, z) > h) z += 0.25;
+  return z;
+};
+/** Walls of field stone that hold the bank in steps, olives and figs between them, and rock showing here and there. */
+const southBank = ([[-650, 600, 0.6], [600, 1150, 0.28], [1150, 1690, 0.45], [1690, 1922, 0.7], [1922, END, 0.55]] as const).flatMap(([a, c, part], n): SiteProp[] => {
+  const r = rng(700);
+  const open = freeIn(a, c, { slopes: true });
+  const got: Planted[] = [];
+  const runs: [P2, P2, number][] = [];
+  const rocks: [number, number, number][] = [];
+  for (let x = -286; x < 246; x += 6)
+    [5.6, 3.2, 1.3].forEach((h, k) => {
+      const [u, s, v, q] = [r(), r(), r(), r()];
+      if (terrace(x, 240) < 0.99 || terrace(x + 6, 240) < 0.99) return;
+      const [z0, z1] = [bankAt(x, h), bankAt(x + 6, h)];
+      const [mx, mz] = [x + 3, (z0 + z1) / 2];
+      const stretch = 0.5 + 0.5 * Math.sin(x / 23 + k * 2.4);
+      if (stretch < part && open(mx, mz, 3.4)) runs.push([[x, z0], [x + 5.95, z1], u]);
+      else if (s < 0.16 && open(mx, mz, 2.4)) rocks.push([mx, mz, v]);
+      const tz = mz - 3.1;
+      if (v < part * 0.6 && open(mx, tz, 2.4) && Math.abs(mz - tz) > 2.6) got.push([q < 0.78 ? 'olive' : q < 0.9 ? 'fig' : 'almond', mx, tz, 3.6 + s * 1.2, u]);
+    });
+  // (no crown over a wall)
+  const clear = got.filter(([, x, z, h]) => runs.every(([[x0, z0], [x1, z1]]) => [0, 0.25, 0.5, 0.75, 1].every((t) => Math.hypot(x0 + (x1 - x0) * t - x, z0 + (z1 - z0) * t - z) > h * 0.95)));
+  return [planted(`bank-trees-${n + 1}`, a, c, clear), prop(`bank-walls-${n + 1}`, a, c, (b) => {
+    const L = new Layers();
+    const t = rng(701);
+    for (const [[x0, z0], [x1, z1], u] of runs) {
+      const y = Math.min(ground(x0, z0), ground(x1, z1));
+      L.box(tint(P.fieldStone, (u - 0.5) * 0.07), frame(x0, y, z0, Math.atan2(-(z1 - z0), x1 - x0)), 0, Math.hypot(x1 - x0, z1 - z0), -0.7, 0.62 + u * 0.24, -0.3, 0.3);
+    }
+    for (const [x, z, v] of rocks) for (let i = 0; i < 3; i++) L.box(tint(mix(P.limestone, P.fieldStone, 0.6), (t() - 0.5) * 0.06), frame(x + (t() - 0.5) * 3, ground(x, z), z + (t() - 0.5) * 1.6, v * 3 + i), -0.9 - t(), 0.9 + t(), -1.2, 0.35 + t() * 0.6, -0.8, 0.7);
+    L.add(b);
+  })];
+});
+/** The footings of houses given up: low broken lines of stone where their rooms were. */
+const footings = (id: string, a: number, c: number, ends: string, part: number): SiteProp => {
+  const open = freeIn(a, c);
+  const r = rng(710);
+  const at = plots.filter((p) => p.lineage === 'home' && p.id.endsWith(ends)).filter((p) => r() < part && open(p.x, p.z, 6));
+  for (const p of at) reserve(p.x, p.z, 11, 13, p.rotY, a, c, true);
+  return prop(id, a, c, (b) => {
+    const L = new Layers();
+    const q = rng(711);
+    for (const p of at) {
+      const f = frame(p.x, ground(p.x, p.z), p.z, p.rotY);
+      for (const [x0, x1, z0, z1] of [[-5, 5, -6, -5.5], [-5, 5, 0, 0.5], [-5, -1, 5.5, 6], [1, 5, 5.5, 6], [-5, -4.5, -5.5, 6], [4.5, 5, -5.5, 6], [0, 0.5, -5.5, 0]] as const)
+        for (let i = 0; i < 3; i++) {
+          const k = q();
+          if (k < 0.3) continue;
+          const [u, v] = [i / 3, (i + 0.96) / 3];
+          const long = x1 - x0 > z1 - z0;
+          L.box(tint(P.fieldStone, (k - 0.6) * 0.09), f, long ? x0 + (x1 - x0) * u : x0, long ? x0 + (x1 - x0) * v : x1, -0.2, 0.1 + k * k * 0.75, long ? z0 : z0 + (z1 - z0) * u, long ? z1 : z0 + (z1 - z0) * v);
+        }
+      if (q() < 0.5) lowTree(L, 'bush', ...f(-2 + q() * 4, 0, -3), 0.8 + q(), q());
+    }
+    L.add(b);
+  });
+};
+/** Folds of field stone with their flocks, dry walls along the fields, and graves lined with slabs. */
+const folds = (id: string, a: number, c: number, at: P2[], lines: [P2, P2][], graves: P2[] = []): SiteProp => {
+  const open = freeIn(a, c);
+  return prop(id, a, c, (b) => {
+    const L = new Layers();
+    const r = rng(720);
+    for (const [x, z] of at) {
+      if (!open(x, z, 6)) continue;
+      const rot = r() * 3;
+      pen(L, frame(x, ground(x, z), z, rot), 9, 7);
+      for (let i = 0; i < 7; i++) goat(L, frame(x + (r() - 0.5) * 4, ground(x, z), z + (r() - 0.5) * 3, r() * 6), HIDE[Math.floor(r() * 4)]);
+    }
+    for (const [[x0, z0], [x1, z1]] of lines) {
+      const n = Math.round(Math.hypot(x1 - x0, z1 - z0) / 4);
+      for (let i = 0; i < n; i++) {
+        const [k, t] = [r(), (i + 0.5) / n];
+        const [x, z] = [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t];
+        if (k < 0.18 || !open(x, z, 2.2)) continue;
+        L.box(tint(P.fieldStone, (k - 0.5) * 0.08), frame(x, ground(x, z), z, Math.atan2(-(z1 - z0), x1 - x0)), -2, 1.96, -0.4, 0.4 + k * 0.45, -0.28, 0.28);
+      }
+    }
+    for (const [x, z] of graves) for (let i = 0; i < 8; i++) {
+      const [gx, gz, rot] = [x + (i % 4) * 3.4 + (r() - 0.5), z + Math.floor(i / 4) * 4 + (r() - 0.5), 0.2 + r() * 0.3];
+      if (!open(gx, gz, 1.6)) continue;
+      const f = frame(gx, ground(gx, gz), gz, rot);
+      L.box(P.limestone, f, -0.55, 0.55, -0.1, 0.2, -1.05, 1.05);
+      if (r() < 0.5) L.heap(P.fieldStone, f, 0, 1.6, [[0.45, 0], [0.3, 0.4], [0, 0.55]], 6);
+    }
+    L.add(b);
+  });
+};
 /** Tents: herders in the empty centuries, the people driven from their houses in 1858 and 1928, refugees from 1922. */
 const camp = (id: string, a: number, c: number, at: P2[], kind: 'goat-hair' | 'ridge'): SiteProp =>
   prop(`tents-${id}`, a, c, (b) => {
@@ -557,4 +653,11 @@ export const sceneryProps: SiteProp[] = [
   motorTraffic(1969, 1990, 80), motorTraffic(1990, 2008, 50), motorTraffic(2008, END, 46),
   parked(1960, 1985, 0.25), parked(1985, END, 0.55),
   beach, masts,
+  ...southBank,
+  footings('footings-old-town', 660, 1050, '-a', 0.42),
+  footings('footings-medieval', 1470, 1680, '-m', 0.7),
+  folds('folds-first', -1050, -950, [[250, 128], [236, 66], [206, 176], [150, 118], [-190, 210]], [[[262, 122], [200, 122]], [[200, 122], [200, 180]], [[256, 64], [214, 58]], [[150, 90], [150, 140]]], [[232, 142], [170, 60], [300, 122]]),
+  folds('folds-thin', 660, 1050, [[190, 176], [148, 66], [-210, 180], [60, 220], [-90, 214]], [[[126, 150], [214, 150]], [[142, 206], [142, 236]], [[126, 104], [166, 104]], [[-240, 180], [-160, 180]], [[20, 226], [100, 226]]], [[-52, -166], [-60, 108]]),
+  folds('folds-late', 1400, 1680, [[196, 104], [148, 216], [-206, 180], [40, 160], [258, 150]], [[[126, 104], [160, 104]], [[182, 62], [218, 62]], [[-240, 182], [-160, 182]], [[128, 180], [160, 180]], [[60, 200], [60, 236]]]),
+  camp('knoll', -1050, -950, [[296, 128], [306, 118], [240, 100]], 'goat-hair'),
 ];

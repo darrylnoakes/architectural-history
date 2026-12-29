@@ -48,7 +48,7 @@ const hit = (t: Taken, x: number, z: number, m: number): boolean => {
 export const steep = (x: number, z: number): boolean => {
   const t = terrace(x, z);
   const [k, r] = [knoll(x, z), rock(x, z)];
-  return (t > 0.02 && t < 0.98 && z < 262) || (k > 0.3 && k < 17.7) || (r > 0.5 && r < 45.6);
+  return (t > 0.02 && t < 0.98 && z < 284) || (t > 0.02 && z > 257 && z < 284) || (k > 0.3 && k < 17.7) || (r > 0.5 && r < 45.6);
 };
 /** Which circles of ground are free all through these years. The bed of the torrent and steep slopes never are. */
 export const freeIn = (from: number, to: number, o?: { slopes?: boolean; hard?: boolean }): ((x: number, z: number, m: number) => boolean) => {

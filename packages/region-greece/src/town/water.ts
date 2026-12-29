@@ -1,6 +1,6 @@
 import { P, caique, mix, roundship, type Builder, type SiteProp, type Vec3 } from '@ah/kit';
 import { RIVER_HALF, X, ground, riverZ, type P2 } from './plan';
-import { Bag, Layers, lowTree, rng } from './small';
+import { Bag, Layers, frame, lowTree, rng } from './small';
 
 /*
  * The torrent's bed, the silted harbour of the old city, and what lies on the shore.
@@ -108,6 +108,17 @@ const boats = (id: string, since: number, until: number, at: [x: number, z: numb
     });
   },
 });
+/** A plain quay of squared stone, where the steamers' quay was until 1928. */
+const plainQuay: SiteProp = {
+  id: 'quay-plain', since: 1931, until: 1968,
+  build(b) {
+    const L = new Bag();
+    const f = frame(X.station, 0, -470.4);
+    for (let i = 0; i < 11; i++) L.box(f, -22 + i * 4, -18.05 + i * 4, -2.6, 0.92 + (i % 3) * 0.02, -1.6, 1.6);
+    L.add(b, P.limestone);
+    for (const x of [-16, 0, 15]) caique(b, [X.station + x, -1.2, -474.6], Math.PI / 2, { len: 8.5, masts: 1, beached: false, sail: false });
+  },
+};
 const ships = (id: string, since: number, until: number, at: [number, number, number][]): SiteProp => ({
   id: `boats-${id}`, since, until,
   build: (b) => at.forEach(([x, z, rot]) => roundship(b, [x, -1.2, z], rot, { sail: true, len: 13 })),
@@ -136,6 +147,7 @@ export const waterProps: SiteProp[] = [
   boats('old-shore', -600, 1862, [[84, -466.5, 0.2], [98, -467, -0.1], [112, -466, 0.3], [240, -466, 0.1]], true),
   boats('gulf-first', -700, 1080, [[-30, -545, 1.2]], false, 6),
   ships('gulf-round', -600, 600, [[60, -560, 1.9], [-180, -600, -1.2]]),
+  plainQuay,
   boats('gulf', 1080, 1960, [[30, -540, 1.4], [-160, -580, -1.1], [250, -600, 2]], false, 11),
   boats('new-shore', 1862, 2026, [[84, -466.5, 0.2], [98, -467, -0.1], [300, -466, 0.2], [318, -467, -0.2], [352, -466, 0.1]], true),
 ];
