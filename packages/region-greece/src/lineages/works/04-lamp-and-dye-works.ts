@@ -16,10 +16,10 @@ export const lampAndDyeWorks: BuildingDef = {
   summary:
     'Two trades in one yard. Clay lamps are pressed in two-part moulds, joined, and fired by the hundred, many with the maker’s name on the base. Corinth’s fine, unglazed, pale lamps were sold all over Greece from about AD 100. ' +
     'On the other side cloth is dipped in rows of heated vats and hung to dry. ' +
-    'The dye works known in this district are older than this one: in the city, one of the 6th century BC north of the Peirene spring. A Roman dye shop, and the two trades side by side, are assumed.',
+    'The dye works proposed in this district are older than this one: in the city, a building of the 6th century BC by the Peirene spring, with basins and shells of the purple sea snail. A Roman dye shop, and the two trades side by side, are assumed.',
   materials: ['rubble with bands of brick', 'fired brick', 'waterproof plaster', 'Roman tiles', 'plaster moulds'],
   modelledOn:
-    'No single workshop. The lamps follow those found at Corinth and classed by Oscar Broneer in 1930; other scholars have since refined his dates. The vats follow plastered basins of Hellenistic date on the Rachi ridge at Isthmia, first published as dye works; others have read some of them as oil or wine presses.',
+    'No single workshop. The lamps follow those found at Corinth and classed by Oscar Broneer in 1930; other scholars have since refined his dates. The vats follow plastered basins of Hellenistic date on the Rachi ridge at Isthmia, first published as dye works; others have read them as olive presses.',
   lookFor: [
     { label: 'Rows of vats', note: 'Round plastered tanks sunk in a raised floor, with a fire beneath the warm ones. Cloth goes from bath to bath for a deeper colour.', at: [-7.0, 1.2, -5.0] },
     { label: 'Two-part moulds', note: 'One half gives the top of the lamp with its picture, the other the base. A mould could be cast from any lamp, so rivals copied Corinth’s freely.', at: [8.0, 1.2, 1.3] },

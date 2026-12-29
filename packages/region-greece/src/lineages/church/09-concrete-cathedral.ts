@@ -12,10 +12,10 @@ export const concreteCathedral: BuildingDef = {
   date: 'middle 1930s',
   summary:
     'The town fell in 1928 and was built again under strict new rules. The new cathedral is a frame of reinforced concrete made to stand an earthquake. Plain blocks step up to one wide dome on a ring of windows. The dome and the arched porch recall the early churches, and Hagia Sophia in Constantinople is said to have been the model. The long upright windows belong to the 1930s. ' +
-    'The architect Aristotelis Zachos drew a design in 1930. Local accounts name Nikolaos Kotseronis of Corinth as the architect. The dates given for the building run from 1932 to 1937.',
+    'The town says that Aristotelis Zachos drew the plans in 1930 and that Nikolaos Kotseronis of Corinth worked on them from 1935; others name Kotseronis alone. Some date the building to 1932 to 1934, others to 1936 and 1937.',
   materials: ['reinforced concrete', 'stone-coloured facing', 'marble', 'clay tiles on the dome', 'steel windows'],
   modelledOn:
-    'The cathedral of Saint Paul in Corinth, much reduced: the real one fills a town block and its tower is about 30 metres high. One church guide says that the tower is all that is left of the older church. An old postcard shows towers of another shape, so it is modelled as new.',
+    'The cathedral of Saint Paul in Corinth, much reduced: the real one fills a town block and its tower is about 30 metres high. Church guides say that the tower is all that is left of the older church. An old postcard shows towers of another shape, so it is modelled as new.',
   influences: ['bauhaus-concrete', 'constantinople-dome'],
   lookFor: [
     { label: 'Wide dome', note: 'A thin concrete shell under red tiles. It spans the whole middle of the church with no columns under it.', at: [CX, 14.6, ZD] },

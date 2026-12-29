@@ -20,16 +20,16 @@ export const aqueduct: BuildingDef = {
   materials: ['rubble in lime mortar', 'brick arches', 'waterproof plaster in two or three coats', 'stone cover vault'],
   lookFor: [
     { label: 'Round arches', note: 'Two rings of brick on piers of mortared rubble. The brick is assumed for this model: the bridges that survive are mostly of stone.', at: [0, 6.9, 1.4] },
-    { label: 'Covered channel', note: 'About 1.2 m wide and tall enough to walk along bent over, lined with hard plaster and vaulted against dirt and sun. Inspection holes let men climb in to clean it.', at: [-3, 8.4, 0.9] },
+    { label: 'Covered channel', note: 'From 1 to 1.2 m wide and tall enough to walk along bent over, lined with hard plaster and vaulted against dirt and sun. Inspection holes let men climb in to clean it.', at: [-3, 8.4, 0.9] },
     { label: 'Settling tank', note: 'The water slows down here and drops its mud. One long tank with six buttresses is known on the line. It stood on the ground in the hills; this small raised one is assumed.', at: [25.5, 8.4, 2.2] },
-    { label: 'The slope', note: 'The channel falls so little that the eye cannot see it. Water does the whole journey by its own weight.', at: [-24, 9.0, 0] },
+    { label: 'The slope', note: 'On average the channel falls about 5 m in a kilometre, too little for the eye to see. Water does the whole journey by its own weight.', at: [-24, 9.0, 0] },
     { label: 'Track', note: 'A path runs beside the arches, for the men who kept the line and anyone else going that way.', at: [-9, 0.1, 2.5] },
   ],
   influences: ['roman-colony'],
   modelledOn:
     'The Hadrianic aqueduct of Corinth. After Yannis Lolos in Hesperia 66 (1997). The channel follows his measurements. The number, height and brick of the arches, and the tank, are not taken from any one place.',
   revisions: [
-    { year: 300, note: 'Buttresses are built against weak piers. Lolos found repairs of the third and fourth centuries on several of the real bridges. Which piers are propped here is assumed.' },
+    { year: 300, note: 'Buttresses are built against weak piers. Lolos found such repairs at two places on the real line, and thought the third or fourth century most likely. Which piers are propped here is assumed.' },
   ],
   build(b) {
     const open = b.cutaway, mended = b.since(300);

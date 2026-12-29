@@ -13,7 +13,7 @@ export const supermarket: BuildingDef = {
   date: '1992',
   summary:
     'A steel shed with a flat front of glass and coloured panels, set behind its own car park. Shops of this kind stand on the roads out of Greek towns and are made to be reached by car. Goods come by lorry to a door at the back and are paid for once, at a row of tills. ' +
-    'The old way of buying went on beside it. A street market, the laiki, comes to each quarter one day a week with fruit, vegetables and fish; the first was opened in Athens in May 1929. Three of its stalls stand at the edge of the car park. ' +
+    'The old way of buying went on beside it. A street market, the laiki, comes to each quarter one day a week with fruit, vegetables and fish; the first was opened in Athens in 1929. Three of its stalls stand at the edge of the car park. ' +
     'This is no particular shop. The strokes on the sign stand for a name and spell nothing.',
   materials: ['steel frame', 'profiled metal sheet', 'plate glass', 'concrete', 'asphalt'],
   lookFor: [
@@ -24,7 +24,7 @@ export const supermarket: BuildingDef = {
     { label: 'Street market', note: 'Poles, a cloth and crates, much like the booths of the first market in this series.', at: [-15.6, 2.3, 12.6] },
   ],
   modelledOn: 'Generic, after shops on the edge of Greek towns in the 1990s.',
-  revisions: [{ year: 2012, note: 'About 2012 solar panels are laid on the roof. From 2009 owners of roofs in Greece could sell the current they made at a fixed price.' }],
+  revisions: [{ year: 2012, note: 'About 2012 solar panels are laid on the roof. From 2009 homes and small firms in Greece could sell current from their roofs at a fixed price.' }],
   build(b) {
     b.noCollide();
     const cut = b.cutaway, sheet = tint(P.cladWhite, -0.05), band = 0xc8612f, W = X * 2;

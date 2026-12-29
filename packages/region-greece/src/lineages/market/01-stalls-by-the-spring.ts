@@ -23,7 +23,7 @@ export const stallsByTheSpring: BuildingDef = {
   date: 'about 560 BC',
   summary:
     'The agora of an early Greek city is an open space before it is a building. Farmers and potters put up booths of poles and cloth on market days and take them down again. Stones mark where the public ground begins, and one small stone porch gives shade. ' +
-    'Where Corinth held its market is not settled. Houses, shrines and a running track lay under the later Roman forum, and many scholars, Charles Williams among them, have looked for the agora elsewhere, in ground not yet dug. In 2010 Jamieson Donati argued from public weights, measures and counting tables found there that it was under the forum after all. ' +
+    'Where Corinth held its market is not settled. Houses, shrines and a running track lay under the later Roman forum, and many scholars have looked for the agora elsewhere, in ground not yet dug, perhaps just to the north. In 2010 Jamieson Donati argued from public weights, measures and counting tables found there that it was under the forum after all. ' +
     'The booths, porch and boundary stones here are borrowed from what is known of Athens.',
   materials: ['poles, reed and cloth', 'poros limestone', 'mud brick', 'fired clay tiles'],
   lookFor: [
@@ -36,7 +36,7 @@ export const stallsByTheSpring: BuildingDef = {
   modelledOn:
     'Generic. The setting is that of the Sacred Spring and the running tracks found under the Roman forum of Corinth by the American School of Classical Studies. No stoa of this date is known beside them.',
   revisions: [
-    { year: -480, note: 'By about 480 BC the ground is also used for races. Corinth had a running track here with a curved starting line of stone, dated between 500 and 450 BC, and about 165 m long. Only one end of it is shown.' },
+    { year: -480, note: 'By about 480 BC the ground is also used for races. Corinth had a running track here with a curved starting line of stone, dated between 500 and 450 BC. Its full length is not known; David Romano worked it out at about 165 m. Only one end is shown.' },
   ],
   build(b) {
     b.noCollide();

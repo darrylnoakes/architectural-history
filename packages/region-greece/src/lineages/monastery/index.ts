@@ -27,7 +27,7 @@ import { closedMonastery } from './04-closed-monastery';
 /** The monks of Zaraka had gone by about 1276, so the end of the Frankish quarter is only the latest date for the ruin. */
 const monksGone: StageEnd = {
   ...catalans1312,
-  note: 'The monks of Zaraka had left by about 1276. How their house fell into ruin is not known. About 1312 the Frankish quarter of Corinth was badly damaged too, and the excavators there connect this with a raid by the Catalan Company.',
+  note: 'The monks of Zaraka had left in the 1260s or by 1276, and other people lived among the buildings later. How the house fell into ruin is not known. About 1312 the Frankish quarter of Corinth was badly damaged too, and the excavators there connect this with a raid by the Catalan Company.',
 };
 
 const lineage: Lineage = {

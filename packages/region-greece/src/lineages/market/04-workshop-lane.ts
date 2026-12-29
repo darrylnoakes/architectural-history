@@ -53,8 +53,8 @@ export const workshopLane: BuildingDef = {
   date: '11th and 12th century',
   summary:
     'For more than four centuries no large building rose in the old forum of Corinth. From the middle of the 11th century it filled again, with narrow crooked lanes, small shops and workshops, built largely of stones from the ruins around them. The people here called themselves Romans; “Byzantine” is a later name. ' +
-    'Robert Scranton published these remains in 1957. Glazed bowls, glass vessels and thousands of coins show how busy the place was: about half of those found in one large dig are of two emperors, Alexius I and Manuel I. ' +
-    'The Arab geographer al-Idrisi, writing in 1154, lists Corinth among the chief towns of the Peloponnese.',
+    'Robert Scranton published these remains in 1957. Glazed bowls, glass vessels and thousands of coins show how busy the place was: about half of the Byzantine coins found from 1936 to 1939 are of two emperors, Alexius I and Manuel I. ' +
+    'The Arab geographer al-Idrisi, writing in 1154, calls Corinth large and prosperous.',
   materials: ['rubble in clay and lime', 'reused marble and poros', 'oak and pine', 'curved clay tiles'],
   lookFor: [
     { label: 'Shutter as counter', note: 'The lower half drops to make a counter and the upper half is propped up as a shade. The woodwork is assumed, after shops of later centuries.', at: [-13.6, 1.2, -2.6] },

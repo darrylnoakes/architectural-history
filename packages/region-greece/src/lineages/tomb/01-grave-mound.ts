@@ -16,7 +16,7 @@ export const graveMound: BuildingDef = {
     'Making a mound that everybody could see, and burying in it again, was a way for a group to say that it belonged here. That is a modern reading, since these people left no writing.',
   materials: ['earth', 'field stones for the ring', 'stone slabs', 'coarse fired clay jars'],
   modelledOn:
-    'The Middle Helladic cemeteries of Argos, dug by Evangelia Protonotariou-Deilaki in the 1970s. She took them for mounds, and one of them, which she called Gamma, held 87 graves, 58 of this age. Kalliopi Sarri and Sofia Voutsaki looked at the evidence again in 2011 and question whether all of them were real mounds. The size here, the neat ring and the way the jars point outwards are typical of mounds elsewhere in southern Greece and are not taken from one at Argos.',
+    'The Middle Helladic cemeteries of Argos, dug by Evangelia Protonotariou-Deilaki in the 1970s. She took them for mounds. About 110 graves are known, many of them from the end of this age. Kalliopi Sarri and Sofia Voutsaki looked at the evidence again in 2011 and question whether all of them were real mounds. The size here, the neat ring and the way the jars point outwards are typical of mounds elsewhere in southern Greece and are not taken from one at Argos.',
   lookFor: [
     { label: 'Ring of stones', note: 'A kerb of field stones marks the edge and keeps the earth from spreading.', at: [-6.2, 0.55, 2.95] },
     { label: 'Jar burial', note: 'A storage jar (pithos) laid on its side with a flat stone against its mouth. The body was pushed in with its knees bent.', at: [3.6, 0.9, 3.4] },

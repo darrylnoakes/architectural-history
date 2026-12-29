@@ -15,7 +15,7 @@
 //                    Ends in 1000 (renewed). It suits the plot to go on as cross-in-square, or to be left as a field.
 // cross-in-square    from 1000  10 x 13 x 11. In the old forum among workshops and houses. No end: keeps its plot for good.
 // cloisonne-church   from 1130  12 x 14 x 13. In a village or at the edge of the town, in open ground. No end.
-// moerbeke-church    from 1285  11 x 15 x 13. In a village on the plain, ancient ruins within reach. No end.
+// moerbeke-church    from 1279  11 x 15 x 13. In a village on the plain, ancient ruins within reach. No end.
 // low-church         from 1600  11 x 16 x 5 with its tree (the church is 6 x 13). In a lane of the lower town or on the rock.
 //                    End war1822: roofless. The plot may stay a ruin; the cathedral belongs elsewhere.
 // cathedral          from 1870  17 x 32 x 17. In the new town on the shore, on a square, its front to the open side. On new
@@ -49,7 +49,7 @@ const lineage: Lineage = {
     { from: 600, builtUntil: 700, end: renewedBy(1000), def: chapelInTheRuin },
     { from: 1000, builtUntil: 1120, def: crossInSquare },
     { from: 1130, builtUntil: 1200, def: cloisonneChurch },
-    { from: 1285, builtUntil: 1310, def: moerbekeChurch },
+    { from: 1279, builtUntil: 1310, def: moerbekeChurch },
     { from: 1600, builtUntil: 1800, end: war1822, def: lowChurch },
     { from: 1870, builtUntil: 1900, end: quake1928, def: cathedral },
     { from: 1934, def: concreteCathedral },

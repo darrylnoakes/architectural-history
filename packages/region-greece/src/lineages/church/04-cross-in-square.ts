@@ -30,7 +30,7 @@ export const crossInSquare: BuildingDef = {
   date: 'about AD 1000',
   summary:
     'A small church among the workshops that filled the old Roman forum. Four columns taken from older buildings carry a dome 3 metres across. Four short arms with gables lean against it, and low corner rooms make up the square. ' +
-    'Robert Scranton published the churches in and round the forum in 1957. They were known from footings and floors, and he found no evidence that any of them had a dome. The plan with four columns, the dome and all the upper parts are borrowed here from standing churches of the Argolid.',
+    'Robert Scranton published the churches in and round the forum in 1957. They were known from footings and floors, and none of them is proved to have had a dome. The plan with four columns, the dome and all the upper parts are borrowed here from standing churches of the Argolid.',
   materials: ['reused limestone and marble blocks', 'rubble with brick', 'reused columns', 'clay tiles'],
   modelledOn:
     'No single church. The footings in the forum of Corinth show small halls with two aisles and apses. One church there has a second phase of the 11th or 12th century, and Saint John the Theologian belongs after the middle of the 12th by its coins.',

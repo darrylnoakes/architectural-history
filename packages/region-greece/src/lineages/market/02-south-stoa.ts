@@ -26,17 +26,17 @@ export const southStoa: BuildingDef = {
   lookFor: [
     { label: 'Doric outside', note: 'Thin columns with small, steep capitals stand 2.3 m apart, close enough for a block of the soft local stone to reach from one to the next.', at: [-29.6, 4.6, 10.0] },
     { label: 'Ionic inside', note: 'Every second bay has an Ionic column. David Scahill (2012) showed that they most likely carried a balcony in front of the upper rooms, not the roof.', at: [14.6, 4.4, 4.5] },
-    { label: 'A well in each unit', note: 'Of the 33 front rooms 31 had a well, fed by one of the city’s underground channels. A bucket let down there kept wine cool.', at: [27.6, 1.6, -3.2] },
+    { label: 'A well in each unit', note: 'Of the 33 front rooms 31 had a well, fed by a tunnel from the Peirene spring. A bucket let down there kept wine cool.', at: [27.6, 1.6, -3.2] },
     { label: 'Painted frieze', note: 'Blue triglyphs over white stucco. There is one over each column and one between, all along the front.', at: [6.8, 7.9, 10.2] },
     { label: 'Doors in series', note: 'Sixteen front doors of one size, each a little off the middle of its room. In a dining room that leaves space for the couches along the wall.', at: [-7.2, 2.4, -0.8] },
   ],
   influences: ['macedonian-court'],
   modelledOn:
-    'The South Stoa at Corinth, half its length, a little shallower, and the slope it stood on left out. After Oscar Broneer, Corinth I.4 (1954), and David Scahill’s study of 2012; dates from Scahill, Guy Sanders and Sarah James (2019). The upper floor is inferred from its stairs and fragments.',
+    'The South Stoa at Corinth, half its length, a little shallower, and the slope it stood on left out. After Oscar Broneer, Corinth I.4 (1954), and David Scahill’s study of 2012; dates from Scahill, Guy Sanders and, for the 280s, Sarah James (2019). The upper floor is inferred from its stairs and fragments.',
   revisions: [
     {
       year: -146,
-      note: 'In 146 BC the Roman consul Lucius Mummius took Corinth. Ancient writers say that the men were killed and the women and children sold as slaves. Some buildings were pulled down, others stood, and a few people went on living among them until Caesar’s colony of 44 BC. The stoa stood, damaged; wells in it were filled with its debris. The cart ruts across the open ground are said to be of these years. Which bays lost their roof is assumed.',
+      note: 'In 146 BC the Roman consul Lucius Mummius took Corinth. Ancient writers say that the men were killed and the women and children sold as slaves. Some buildings were pulled down, others stood, and a few people went on living among them until Caesar’s colony of 44 BC. The stoa is shown standing but damaged. Some of its wells were filled with rubbish and debris, but whether by the soldiers or in the years after is disputed. Cart ruts across the open ground are usually dated to these years. Which bays lost their roof is assumed.',
     },
     {
       year: 20,

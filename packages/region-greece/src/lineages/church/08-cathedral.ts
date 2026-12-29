@@ -18,7 +18,7 @@ export const cathedral: BuildingDef = {
     'After independence bells and domes could stand high over a Greek town again, and this church shows both.',
   materials: ['stone and brick', 'lime render', 'marble doorway', 'clay tiles', 'timber'],
   modelledOn:
-    'The first church of Saint Paul in new Corinth, built under the bishop Amfilochios (1854 to 1875) and lost in 1928. The outside follows an old postcard, at a reduced size. Argos built its cathedral of Saint Peter from 1859 to 1865, 35 by 15 metres. The year here is approximate and the inside is restored on the usual plan.',
+    'The first church of Saint Paul in new Corinth, built under the bishop Amfilochios Gardellis (1854 to 1875) and lost in 1928. The outside follows an old postcard, at a reduced size. Argos built its cathedral of Saint Peter from 1859 to 1865, 35 by 15 metres. The year here is approximate and the inside is restored on the usual plan.',
   influences: ['munich-athens', 'constantinople-dome'],
   revisions: [
     { year: 1890, note: 'The roofs are laid again with flat machine-made tiles of the Marseilles kind. Their use here, and the year, are assumed.' },

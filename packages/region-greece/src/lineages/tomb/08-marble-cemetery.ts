@@ -51,14 +51,14 @@ export const marbleCemetery: BuildingDef = {
   summary:
     'For centuries the dead of Greek towns were buried in and around the churches. The new kingdom ruled in 1834 that cemeteries must lie outside the towns, for the sake of health. ' +
     'Inside the wall, families who had done well put up tombs of white marble like small temple fronts, by sculptors trained in Athens and on the island of Tinos. Beside them are plain crosses, and lamps that relatives come to fill with oil. ' +
-    'Most graves are let and not owned. After some years, now usually three, the family has the bones lifted, washed with wine and put in a box in the ossuary, and the place goes to somebody else.',
+    'Most graves are let and not owned. After some years, often three to five, the family has the bones lifted, washed, in some places with wine, and put in a box in the ossuary, and the place goes to somebody else.',
   materials: ['white marble', 'limewashed rubble walls', 'cast and wrought iron', 'cypresses'],
   modelledOn:
-    'Cemeteries of towns such as Nafplio, whose present one was laid out in 1852 when the old ground at the chapel of All Saints was full, and Argos. Nafplio’s has some 1,600 graves, and thirty-five of its monuments are listed. This is a much smaller ground of no one place, and its tombs are typical and not copied.',
+    'Cemeteries of towns such as Nafplio, whose present one was laid out in 1852 to replace the old ground at the chapel of All Saints. Thirty-five of its monuments are listed. This is a much smaller ground of no one place, and its tombs are typical and not copied.',
   influences: ['munich-athens'],
   revisions: [
     { year: 1950, note: 'Photographs baked on to oval plates are set on many of the stones. They are left blank here. The year stands for the custom’s spread.' },
-    { year: 1960, note: 'A white wall with the names of the town’s dead in the wars since 1912 is put up by the path. The names are only strokes here.' },
+    { year: 1960, note: 'A white wall with the names of the town’s dead in the wars since 1912 is put up by the path. The names are only strokes here. The wall and its year are assumed.' },
   ],
   lookFor: [
     { label: 'Tomb like a temple front', note: 'Two columns or pilasters, a gable and leaf-shaped ornaments, taken from ancient gravestones that were being dug up in the same years.', at: [-4.2, 2.5, 7.2] },

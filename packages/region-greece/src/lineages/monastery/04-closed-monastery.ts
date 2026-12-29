@@ -11,10 +11,10 @@ export const closedMonastery: BuildingDef = {
     'Two wings have lost their roofs, and cattle graze in the court. The church serves the nearest village and has been given a bell, which it could not easily have had before. A room by the gate is a school.',
   materials: ['rubble', 'squared stone framed in brick', 'clay tiles', 'cut stone for the bell arch'],
   modelledOn:
-    'No single house: the ruined wings, the school and the bell arch are assumed, as what became of many. Agia Moni near Nafplio, whose church this is, went another way. Its monks had left in the early 18th century, it was sold to a private owner in 1826, and monastic life began again there in 1868 or 1875.',
+    'No single house: the ruined wings, the school and the bell arch are assumed, as what became of many. Agia Moni near Nafplio, whose church this is, went another way. Local histories say that it was abandoned under the later Ottomans, passed to a private owner after independence, and was founded again in 1875.',
   revisions: [
-    { year: 1965, note: 'Nuns have moved in. The fallen wings are rebuilt and whitened under red machine-made tiles, and roses grow in the court. Several old houses in Greece became convents in the 20th century. Agia Moni is a convent today.' },
-    { year: 1985, note: 'Solar water heaters stand on the north wing, and visitors leave their cars at the gate.' },
+    { year: 1965, note: 'Nuns have moved in. The fallen wings are rebuilt and whitened under red machine-made tiles, and roses grow in the court. Several old houses in Greece became convents in the 20th century. Agia Moni is a convent today. The year and the roses are assumed.' },
+    { year: 1985, note: 'Solar water heaters stand on the north wing, and visitors leave their cars at the gate. The year is assumed.' },
   ],
   lookFor: [
     { label: 'Roofless cells', note: 'Once the tiles go, rain opens the rubble walls and they fall from the top.', at: [6, 3, -16.2] },

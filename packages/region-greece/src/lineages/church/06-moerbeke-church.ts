@@ -18,16 +18,16 @@ export const moerbekeChurch: BuildingDef = {
   id: 'moerbeke-church',
   name: 'A church between two rites',
   style: 'Byzantine church with Gothic details',
-  date: 'about AD 1285',
+  date: 'about AD 1279',
   summary:
     'A Greek domed church built when a French prince ruled the land and a Latin archbishop sat at Corinth. The plan and the brickwork are local and very fine. The foot of the wall is made of huge ancient blocks, with ancient gravestones and inscriptions set in it. Under the altar is a small vaulted room. ' +
-    'The village was called Merbaka, perhaps after William of Moerbeke, a Flemish friar who translated Aristotle and was archbishop of Corinth from 1277 or 1278 to 1286. Guy Sanders argued in 2015 that the old stones were chosen to recall the Council of Lyons of 1274, which tried to join the two churches and which Moerbeke attended. Others doubt that he had any part in it.',
+    'The village was called Merbaka, perhaps after William of Moerbeke, a Flemish friar who translated Aristotle and was archbishop of Corinth from 1277 or 1278 to 1286. Guy Sanders argued in 2015 that the old stones were chosen to recall the Council of Lyons of 1274, which tried to join the two churches and which Moerbeke attended. But a painted inscription found inside is reported to name a Greek family, the Kalligopouloi, as the founders in 1278 or 1279.',
   materials: ['ancient marble and limestone blocks', 'squared limestone framed in brick', 'marble columns', 'imported glazed bowls', 'clay tiles'],
   modelledOn:
-    'The church of the Dormition at Merbaka, now Agia Triada, near Argos. Most now date it to about 1280; others say the late 12th century or the turn of the 14th. The real church measures 15.7 by 8.5 metres.',
+    'The church of the Dormition at Merbaka, now Agia Triada, near Argos. The painted inscription, uncovered under later plaster and reported by Demetrios Athanasoulis, dates it to 1278 or 1279. Before that, dates from the late 12th century to about 1300 had been argued. The size here is approximate.',
   influences: ['frankish-gothic', 'constantinople-dome'],
   revisions: [
-    { year: 1400, note: 'The walls inside are painted. The paintings now seen at Merbaka are of the late 14th or early 15th century.' },
+    { year: 1400, note: 'The walls inside are shown painted. The year is assumed. At Merbaka some paintings are as old as the church, and others near the altar are put in the early 15th century.' },
   ],
   lookFor: [
     { label: 'Ancient blocks', note: 'Very large stones from older buildings make the foot of the wall.', at: [-4.5, 1, 3] },

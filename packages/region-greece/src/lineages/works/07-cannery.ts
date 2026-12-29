@@ -9,12 +9,12 @@ export const cannery: BuildingDef = {
   style: 'Interwar industrial',
   date: 'about 1930',
   summary:
-    'After the currant crash some growers of the plain turned to tomatoes. For a few hot weeks a year the fruit comes in by the cartload, and is washed, sorted by hand, boiled down to paste and sealed in tins before it can rot. ' +
+    'Growers of the plain now raise tomatoes for the tin as well as grapes. For a few hot weeks a year the fruit comes in by the cartload, and is washed, sorted by hand, boiled down to paste and sealed in tins before it can rot. ' +
     'Much of the work at the tables is done by women, hired for the season. ' +
     'The boiler needs a tall chimney, and the hall has a roof like the teeth of a saw, with glass on the side away from the sun.',
   materials: ['plastered brick', 'reinforced concrete', 'fired brick', 'corrugated sheet', 'glass'],
   modelledOn:
-    'A general type, after the canneries of the Argolid. Kyknos, usually called the oldest canning firm in Greece, dates its first statute to 1 April 1915 and its first factory at Nafplio to 1928, with machines new to the country for boiling down the juice, and tins made in the same works. The sawtooth roof, the plan and the height of the chimney are assumed.',
+    'A general type, after the canneries of the Argolid. Kyknos, usually called the oldest canning firm in Greece, dates its first statute to 1 April 1915 and its first factory at Nafplio to 1928, with what it calls the first rapid machines in Greece for boiling down the juice, and tins made in the same works. The sawtooth roof, the plan and the height of the chimney are assumed.',
   lookFor: [
     { label: 'Sawtooth roof', note: 'Each tooth has a wall of glass to the north. It gives an even light all day without the heat of the sun.', at: [-10, 7.9, -3] },
     { label: 'Brick chimney', note: 'About 24 m tall here. Height gives the draught that makes a boiler burn well.', at: [11, 22, -7.5] },

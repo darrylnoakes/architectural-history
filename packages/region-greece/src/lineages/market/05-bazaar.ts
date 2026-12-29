@@ -59,7 +59,7 @@ export const bazaar: BuildingDef = {
   lookFor: [
     { label: 'Folding shutters', note: 'By day the lower leaf is a counter and the upper one a shade. At night the front is a wall of boards again, as on the shut booth.', at: [-14.6, 1.0, -1.9] },
     { label: 'Vine over the street', note: 'Trained on poles from eave to eave. It is the cheapest awning, thick in summer and bare when the winter sun is wanted.', at: [-6, 3.7, -0.2] },
-    { label: 'Coffee house', note: 'The upper room leans out over the lane on struts, with shuttered windows on three sides and no glass. Travellers in the Morea describe the coffee house as the place where news was heard.', at: [12.4, 4.6, -1.1] },
+    { label: 'Coffee house', note: 'The upper room leans out over the lane on struts, with shuttered windows on three sides and no glass. That Corinth’s bazaar had one like this is assumed.', at: [12.4, 4.6, -1.1] },
     { label: 'Fountain', note: 'Water in a pointed niche with a trough below. Edward Dodwell, here in 1805, praised the fountains of Corinth.', at: [15.4, 1.6, 3.4] },
     { label: 'Deep eaves', note: 'Boards run a metre past the counters, so that goods and buyers stay dry.', at: [0.6, 2.9, 2.6] },
   ],

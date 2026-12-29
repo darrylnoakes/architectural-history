@@ -9,7 +9,7 @@ export const fountainDig: BuildingDef = {
   style: 'Excavated ruin',
   date: 'found 1898, shown about 1934',
   summary:
-    'By modern times the spring lay some 6 m underground, though its water still ran through old channels to the fountains of the village above. In April 1898 excavators of the American School of Classical Studies went down a garden well, followed the tunnel at its foot and came to the arches. ' +
+    'By modern times the spring lay 7 m or more underground, though its water still ran through old channels to the fountains of the village above. In April 1898 excavators of the American School of Classical Studies went down a garden well, followed the tunnel at its foot and came to the arches. ' +
     'Rufus Richardson’s men had cleared the court by 1901, and took away the church, the graves and the round pool to do it. Bert Hodge Hill then spent decades clearing the tunnels, nearly a kilometre of them, and trying to make the water safe to drink. ' +
     'What is left shows every age at once: rock, Greek pillars, Roman arches, late apses.',
   materials: ['poros limestone', 'conglomerate rock', 'brick and mortar', 'marble', 'modern iron'],

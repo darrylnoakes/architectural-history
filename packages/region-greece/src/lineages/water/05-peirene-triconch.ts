@@ -13,7 +13,7 @@ export const peireneTriconch: BuildingDef = {
   date: 'fourth century AD',
   summary:
     'The court of the spring is rebuilt as one great room open to the sky, with a deep half-round apse on each of three sides and the old arches on the fourth. Rich houses of the time had dining rooms of this shape. Here it belonged to everyone who came for water. ' +
-    'For more than a century the court was credited to Herodes Atticus, a very rich Athenian of about AD 150, because a statue base of his wife Regilla stood in it. Betsey Robinson (2011) argued from the layers in the ground and from the plan that it was built in the fourth century.',
+    'For most of the twentieth century the court was credited to Herodes Atticus, a very rich Athenian of about AD 150, because a statue base of his wife Regilla stood in it. Betsey Robinson (2011) argued from the layers in the ground and from the plan that it was built in the fourth century.',
   materials: ['reused poros blocks in mortar', 'marble slabs', 'conglomerate rock, left in place'],
   lookFor: [
     { label: 'Apses', note: 'Each is about 7.5 m wide, its floor one step above the court. The walls still stand 3 to almost 6 m high. Bert Hodge Hill thought that half-domes covered them; whether anything here had a roof is an open question, and the model leaves it off.', at: [-11, 3.0, 2.6] },
@@ -27,7 +27,7 @@ export const peireneTriconch: BuildingDef = {
   revisions: [
     { year: 475, note: 'Probably in the second half of the fifth century a row of marble columns is set up before the arches. Shafts, bases and capitals come from several older buildings and do not match. A painted text on the beam named Peirene. By then the sunk basin had become a round 6 m across.' },
     { year: 600, note: 'After the middle of the sixth century the statues are gone, earth gathers in the court and the first graves are made in it. Seven, built of stone and tile, were found in and near the north apse; their exact years are not known. The water still runs.' },
-    { year: 950, note: 'In the tenth century a small church stands before the two western arches. The court is a churchyard, the ground 1 m higher here and about 1.5 m in fact. People go on dipping water over a marble column laid across one arch, perhaps until the thirteenth century. The shape of the church above its foundations is assumed.' },
+    { year: 950, note: 'By the tenth century, as Robert Scranton dated it, a small church stands before the two western arches. The court is a churchyard, the ground 1 m higher here and about 1.5 m in fact. People go on dipping water over a marble column laid across one arch, perhaps until the thirteenth century. The shape of the church above its foundations is assumed.' },
   ],
   build(b) {
     const cols = b.since(475), graves = b.since(600), church = b.since(950), open = b.cutaway;

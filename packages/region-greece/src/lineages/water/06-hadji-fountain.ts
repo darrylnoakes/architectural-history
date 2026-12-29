@@ -19,7 +19,7 @@ export const hadjiFountain: BuildingDef = {
   summary:
     'A fountain at the foot of the road that climbs to the castle, for people, donkeys and flocks. Giving water was an act of piety, and the donor’s name was cut in the stone. ' +
     'The text over the basin says that Joseph (Yusuf) the tailor ordered it entirely at his own expense, for the love of God. Hadji Mustafa is only the name that the neighbourhood later gave it. ' +
-    'It is built largely of older stones: ancient marble, Byzantine window pillars, blocks with Christian monograms. Evliya Çelebi saw it in the 1660s, and it still ran in the 1960s, when Pierre MacKay read the text.',
+    'Much of it is older stone: ancient marble, Byzantine window pillars, blocks with Christian monograms. Evliya Çelebi saw it in 1668, and it still ran in the 1960s, when Pierre MacKay read the text.',
   materials: ['limestone blocks', 'marble from ancient and Byzantine buildings', 'lime mortar', 'waterproof plaster in the tank'],
   lookFor: [
     { label: 'Pointed arch', note: 'A deep niche keeps the basin in shade. Its arch springs from two carved marble blocks taken from a church.', at: [0.9, 3.7, 0.5] },

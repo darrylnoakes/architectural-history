@@ -30,7 +30,7 @@ export const forumShops: BuildingDef = {
   ],
   influences: ['roman-colony'],
   modelledOn:
-    'The North-west Shops at Corinth (Corinth I.3), with nine shops for fifteen. The depth, the counters and the goods are assumed. Late in antiquity the great vault served as a prison: names scratched there by prisoners have been read.',
+    'The North-west Shops at Corinth (Corinth I.3), with nine shops for fifteen. The depth, the counters and the goods are assumed. Prayers and curses cut by prisoners were found on paving in front of the shops. Robert Scranton dated them to the 9th or 10th century; a recent study puts the prison in late antiquity.',
   revisions: [
     { year: 150, note: 'By about AD 150 Corinth is rich in marble. The front of the shops is faced with thin slabs of it, white and coloured, and a statue stands in the square. The facing is assumed from other buildings of the forum.' },
   ],

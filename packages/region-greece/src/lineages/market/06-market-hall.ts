@@ -17,7 +17,7 @@ export const marketHall: BuildingDef = {
   summary:
     'After independence Greek towns moved their markets off the street into halls with a roof, a gate that could be locked, and fixed rents. The model is the market of Argos, built in 1889 under the mayor Spilios Kalmouchos against strong opposition. ' +
     'Its two passages cross at right angles and part it into four blocks of shops. ' +
-    'Newspapers of the time have led local writers to credit the drawings to the town surveyor, Panos Karathanasopoulos. The hall follows the manner of Ernst Ziller, who built much of new Athens, but no paper ties him to it. The size here is generic, since we could not find the true one.',
+    'The architect is not known for certain. Some local writers name the town surveyor, Panos Karathanasopoulos, who is linked to the school of Ernst Ziller, the architect of much of new Athens. The size here is generic, since we could not find the true one.',
   materials: ['stone and lime mortar', 'painted stucco', 'cast and wrought iron', 'glass', 'fired roof tiles'],
   lookFor: [
     { label: 'Pediment and pilasters', note: 'A temple front for a market. Each end of each passage has one, so that the way in can be seen from far off.', at: [0, 7.3, 6.3] },

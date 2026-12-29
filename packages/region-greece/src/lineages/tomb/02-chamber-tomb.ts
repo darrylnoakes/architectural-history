@@ -18,7 +18,7 @@ export const chamberTomb: BuildingDef = {
     'Hundreds lie in the hillsides round Mycenae and the other citadels, in groups that may each have belonged to one district or kin. The poor are hard to find: most graves of the age that we know belonged to people who could pay for the digging.',
   materials: ['living rock', 'field stones for the blocking wall', 'painted pottery', 'bronze'],
   modelledOn:
-    'A tomb of ordinary good size, not a copy of one. More than three hundred are known round Mycenae, dug by Christos Tsountas from the 1880s and by Alan Wace in 1920 to 1923; Carl Blegen dug a large cemetery at Prosymna near the Heraion of Argos in 1925 to 1928. In a tomb at Dendra near Midea a Greek and Swedish team found a complete suit of bronze armour in 1960. The passage here is about 12 m long; one at Mycenae is over 35 m.',
+    'A tomb of ordinary good size, not a copy of one. About three hundred are known round Mycenae, dug by Christos Tsountas from the 1880s and by Alan Wace in 1920 to 1923; Carl Blegen dug a large cemetery at Prosymna near the Heraion of Argos in 1925 and in 1927 to 1928. In a tomb at Dendra near Midea a Greek and Swedish team found a complete suit of bronze armour in 1960. The passage here is about 12 m long; one at Mycenae is over 35 m.',
   lookFor: [
     { label: 'Passage (dromos)', note: 'An open cutting about 12 m long, sloping down into the hill. It let the funeral walk to the door.', at: [0, -0.7, 4.4] },
     { label: 'Blocked door', note: 'A wall of loose stones closed the doorway between funerals. Here part of it has been taken down.', at: [0, -0.9, -2.6] },

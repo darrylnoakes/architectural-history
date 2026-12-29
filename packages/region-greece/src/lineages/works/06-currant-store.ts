@@ -8,7 +8,7 @@ export const currantStore: BuildingDef = {
   date: 'about 1870',
   summary:
     'Currants are small black grapes, dried in the sun in August; the word comes from “Corinth”. Growers bring them to stores like this one, where they are sieved, sorted, packed in barrels and boxes and sent to the quay, above all for British puddings and cakes. ' +
-    'When disease killed the vines of France, French winemakers bought them as well, and the plain was planted from end to end. Then France recovered and taxed them heavily from about 1892. By 1893 the price had fallen by well over half. ' +
+    'When disease killed the vines of France, French winemakers bought them as well, and the plain was planted from end to end. Then France recovered and taxed them heavily from about 1892. By 1893 the price had collapsed. ' +
     'Growers were ruined, the state stopped paying its foreign debts that same year, and many families left for America.',
   materials: ['rubble with brick arches', 'fired brick', 'curved clay tiles', 'pine floors'],
   modelledOn:

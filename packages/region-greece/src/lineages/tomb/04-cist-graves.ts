@@ -21,9 +21,9 @@ export const cistGraves: BuildingDef = {
     'Little is known of the houses of these people, so their graves have to speak for them.',
   materials: ['slabs of limestone and sandstone', 'earth', 'painted pottery', 'bronze and iron'],
   modelledOn:
-    'Two burial grounds. The slab-lined graves and the armour are from Argos, where Paul Courbin of the French School found a grave about 3 m long in 1953, with a bronze helmet and breastplate of the last quarter of the 700s BC, twelve iron spits and a pair of iron fire-dogs. The grouping, the fires and the enclosure are from the North Cemetery of Corinth, whose oldest graves of this age are simple pits under a slab. The great jar on top is borrowed from Athens and is not known here.',
+    'Two burial grounds. The slab-lined graves and the armour are from Argos, where Paul Courbin of the French School found a grave in 1953, with a bronze helmet and breastplate of the last quarter of the 700s BC, twelve iron spits and a pair of iron fire-dogs. The grouping, the fires and the enclosure are from the North Cemetery of Corinth, whose oldest graves of this age are simple pits under a slab. The great jar on top is borrowed from Athens and is not known here.',
   revisions: [
-    { year: -720, note: 'The family sets forty upright slabs round four of the graves, about 9.5 by 5 m. The one such enclosure known at Corinth was put up after the graves in it were made, probably about 720 BC or later.' },
+    { year: -720, note: 'Some forty upright slabs are set round four of the graves, about 9.5 by 5 m. The one such enclosure known at Corinth was put up after the graves in it were made, probably about 720 BC or later. Hans van Wees thinks it honoured the older dead and did not mark off a family plot.' },
   ],
   lookFor: [
     { label: 'Slab-lined grave (cist)', note: 'Upright slabs hold back the earth and one or two more make the lid. Real ones often lay deeper than these, up to 2 m down.', at: [1.5, -0.6, 1.0] },

@@ -23,24 +23,24 @@ export const sarcophagusField: BuildingDef = {
   style: 'Archaic and Classical Greek',
   date: 'about 700 to 146 BC',
   summary:
-    'The city buried its dead beside the roads outside its walls. At Corinth the usual coffin from about 700 BC was a trough cut from a single block of the local soft limestone, with a slab for a lid, set about a metre down. Most are short, because the body lay on its side with its knees bent. ' +
-    'Inside and beside it went a few small pots, a mirror, a strigil for a man who had been an athlete. Above ground there was little to see: a plain post or block, and no carved figures of the kind that Athens put up. ' +
+    'The city buried its dead beside the roads outside its walls. At Corinth the usual coffin from about 700 BC was a trough cut from a single block of the local soft limestone, with a slab for a lid, set about a metre down. The early ones are short, because the body lay with its knees bent. After about 550 BC the dead were laid out straight. ' +
+    'Inside and beside it went a few small pots, later sometimes a strigil, the metal scraper used after exercise, and very rarely a mirror. Above ground there was little to see: a plain post or block, and no carved figures of the kind that Athens put up. ' +
     'The same men who cut these troughs from about 900 BC may have been the first in Greece since the Bronze Age to handle large squared stones, two centuries before the first temple.',
   materials: ['blocks of poros limestone', 'white stucco', 'roof tiles for the plainer graves', 'fired clay'],
   modelledOn:
     'The North Cemetery of Corinth, found in 1915 and dug by Theodore Leslie Shear and Josephine Platner in 1928 to 1930: 530 graves, from the Middle Bronze Age to Roman times but with none of the Mycenaean age, published by Carl Blegen, Hazel Palmer and Rodney Young in 1964. The rows here are straighter than the real ones, and the trees are assumed.',
   revisions: [
-    { year: -300, note: 'Cheaper graves are now common among the coffins: a body in a plain pit under a tent of roof tiles. Square stone posts mark some of the newer ones.' },
+    { year: -410, note: 'Cheaper graves stand among the coffins: a body in a plain pit under a tent of roof tiles. From about 425 to 400 BC they outnumber new coffins. Square stone posts mark some of the newer ones.' },
   ],
   lookFor: [
     { label: 'Stone coffins (sarcophagi)', note: 'Each is one hollowed block of soft limestone, weighing about a tonne. Many were coated inside with white stucco.', at: [-0.6, -0.8, -1.6] },
-    { label: 'Open coffin', note: 'It was cut to the length of the person, with the knees bent and room for one or two small pots.', at: [-0.7, -0.9, 1.45] },
+    { label: 'Open coffin', note: 'It was cut to the length of the person, here with the knees bent, and with room for one or two small pots.', at: [-0.7, -0.9, 1.45] },
     { label: 'Plain markers', note: 'Short posts and blocks of stone, seldom knee-high. Very few have been found in place.', at: [-3.2, 0.45, 5.2] },
     { label: 'Coffins from the quarry', note: 'New troughs came by cart or sledge with the inside already hollowed, to save weight.', at: [6.8, 0.8, 7.6] },
     { label: 'Offerings', note: 'Small jugs, cups and oil flasks were laid by the coffin, outside as well as in.', at: [0.6, -1.2, 0.6] },
   ],
   build(b) {
-    const cut = b.cutaway, late = b.since(-300), c = P.porosStone, soil = tint(EARTH, 0.03);
+    const cut = b.cutaway, late = b.since(-410), c = P.porosStone, soil = tint(EARTH, 0.03);
     b.cutPits([{ x: 0, z: CZ, w: TX, d: TZ, depth: -Y, color: tint(EARTH, -0.05), closed: !cut, steps: cut ? { side: '-x', w: 0.9, at: 0 } : undefined }], { margin: 2, paving: soil, lift: 0.05, seed: 6 });
     const S = new Bag(), L = new Bag(), H = new Bag(), M = new Bag(), Q = new Bag();
     if (cut) for (const k of COFFINS) coffin(S, L, k.x, Y, k.z, k.l, k.lid);

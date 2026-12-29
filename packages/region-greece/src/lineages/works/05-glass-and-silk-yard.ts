@@ -14,7 +14,7 @@ export const glassAndSilkYard: BuildingDef = {
     'Benjamin of Tudela, a Jewish traveller of the 1160s, found some 300 Jews here. He names silk as the work of the Jews of Thebes and Salonica, not of Corinth.',
   materials: ['rubble with reused marble and poros', 'fired brick and clay', 'curved clay tiles', 'timber'],
   modelledOn:
-    'The glass and pottery factories south-west of the forum of Corinth, dug in the 1930s. Gladys Davidson Weinberg published the glass works in 1940 and put it in the 11th and 12th centuries. David Whitehouse and others later put glass of this kind in the 13th or 14th. The yards, sheds, shop and its wooden porch follow the excavation in outline. The furnace is restored, and the loom and the dye vats are added from texts about silk.',
+    'The glass and pottery factories on the south side of the old forum of Corinth, dug in the 1930s. Gladys Davidson Weinberg published the glass works in 1940 and put it in the 11th and 12th centuries. David Whitehouse and others later put glass of this kind in the 13th or 14th. The yards, sheds, shop and its wooden porch follow the excavation in outline. The furnace is restored, and the loom and the dye vats are added from texts about silk.',
   influences: ['silk-to-palermo'],
   lookFor: [
     { label: 'Glass furnace', note: 'Kept burning day and night. The glass melts in pots above the fire, and the blower gathers it through a hole in the side.', at: [-7.4, 1.9, 3.6] },

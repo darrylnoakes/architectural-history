@@ -20,7 +20,7 @@ export const pottersQuarter: BuildingDef = {
     'The Potters’ Quarter of Corinth, dug by Agnes Newhall Stillwell from 1929 to 1931 and published in Corinth XV. She found yards, pits with clay, water channels, long narrow ranges, a broad early wall and dumps with thousands of broken pots. No kiln was found, so the kilns here follow the painted plaques of Penteskouphia, on which potters are shown at work, studied by Eleni Hasaki (2021). This plan is drawn together from parts that lay further apart.',
   influences: ['corinthian-pottery'],
   revisions: [
-    { year: -550, note: 'About 550 to 500 BC a small open shrine was made in a corner of the works: two upright slabs side by side in a low walled space, where potters left cups, jugs and little clay figures.' },
+    { year: -550, note: 'About 550 to 500 BC a small shrine was made in a corner of the works: two upright slabs side by side in a low walled space, where potters left cups, jugs and little clay figures.' },
   ],
   lookFor: [
     { label: 'Water channel', note: 'A narrow gutter cut in the rock and covered with flat stones. A real one here is 25 cm wide and 17 cm deep.', at: [1.6, 0.4, 0.8] },

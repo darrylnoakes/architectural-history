@@ -22,7 +22,7 @@ export const citadelCistern: BuildingDef = {
   date: 'about 1220 BC',
   summary:
     'A citadel on a dry hill falls when its water runs out. Late in the thirteenth century BC the lords of Mycenae had a passage built through their wall and down under the ground outside, to a tank filled in secret from a spring. ' +
-    'The real stair goes down 18 m in three flights. Counts of its steps run from 83 to 104, since many are broken. The model has 17 and goes down 3.4 m. ' +
+    'The real stair goes down 18 m in three flights. Counts of its steps run from 83 to just over 100, since many are broken or uneven. The model has 17 and goes down 3.4 m. ' +
     'Two passages at Tiryns, of about the same years, also run under the wall to water. No text tells of a siege: the fear is inferred from the work.',
   materials: ['limestone boulders and hammered blocks', 'waterproof lime plaster', 'clay pipes', 'earth over the vault'],
   lookFor: [

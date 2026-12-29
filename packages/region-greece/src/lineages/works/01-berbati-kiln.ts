@@ -12,9 +12,9 @@ export const berbatiKiln: BuildingDef = {
   style: 'Mycenaean',
   date: 'about 1400 BC',
   summary:
-    'A potter’s house and yard in a side valley an hour or two on foot from Mycenae. Clay is washed in pits, thrown on a wheel, painted with bands, spirals and sometimes chariots, and fired in a round kiln with the fire below and the pots above. ' +
-    'Much of it was for export. Tests of the clay show that painted jars from this district went to Cyprus and the Levant. ' +
-    'The kiln was soon built over, but potting went on beside it, and the quarter seems to have been left in the 13th century BC.',
+    'A potter’s house and yard in a side valley, some 4 km east of Mycenae. Clay is washed in pits, thrown on a wheel, painted with bands, spirals and sometimes chariots, and fired in a round kiln with the fire below and the pots above. ' +
+    'Some of it was for export. Tests of the clay show that painted jars from this district went to Cyprus and the Levant. ' +
+    'The kiln was soon given up, but potting seems to have gone on in the quarter until some time in the 13th century BC.',
   materials: ['rubble in clay', 'mud brick', 'timber, reed and earth roofs', 'fired clay'],
   modelledOn:
     'The Potter’s Quarter on the slope of the Mastos hill in the Berbati valley, dug by Axel Persson and Åke Åkerström from the 1930s and by Åkerström again in 1953 and 1959. Its kiln and two dumps of broken pots are dated about 1400 BC. The kiln’s dome, the rooms, the pits and the wheel are restored here in a general way.',

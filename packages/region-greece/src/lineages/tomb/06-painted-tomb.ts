@@ -14,11 +14,11 @@ export const paintedTomb: BuildingDef = {
   date: 'about AD 60 to 550',
   summary:
     'A house for the dead of one household, built where travellers on the road would see it. The colony of 44 BC brought the custom: one family, its freed slaves and their children shared a chamber, some as ashes in urns and others laid out whole. ' +
-    'The front room had couches where the living ate and drank with the dead on their feast days. Walls were plastered white and painted with garlands. ' +
+    'The front room had couches where the living ate and drank with the dead on their feast days. Some had walls plastered white and painted. ' +
     'Later generations went on using such tombs for four or five hundred years. When the people of the town became Christians they opened the floors and buried there, often ten or twenty to a tomb, and mostly without gifts.',
   materials: ['poros limestone', 'mortared rubble', 'painted lime plaster', 'roof tiles', 'fired clay and glass urns'],
   modelledOn:
-    'The two rooms and the pair of couches follow the Painted Tomb in the northern cemetery of Corinth, dug by Henry and Rebecca Robinson in 1962 and published by Kathleen Slane in 2017. That tomb was cut into the face of a terrace. The urn niches are from the chamber tombs of the Koutsongila ridge at Kenchreai, the eastern harbour, studied by a team under Joseph Rife from 2002. The house front, with its pilasters and gable, is a general Roman type and was not found at either place.',
+    'The two rooms and the pair of couches follow the Painted Tomb in the northern cemetery of Corinth, dug by Rebecca Robinson in 1962 and published by Kathleen Slane in 2017. That tomb was cut into the face of a terrace. The urn niches are from the chamber tombs of the Koutsongila ridge at Kenchreai, the eastern harbour, studied by a team under Joseph Rife from 2002. Garlands are painted in tombs there too; their pattern here is assumed. The house front, with its pilasters and gable, is a general Roman type and was not found at either place.',
   influences: ['roman-colony'],
   revisions: [
     { year: 400, note: 'Christian families now bury in the floor under stone slabs, and outside along the wall under tiles.' },

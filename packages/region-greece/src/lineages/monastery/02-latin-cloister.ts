@@ -205,10 +205,10 @@ export const latinCloister: BuildingDef = {
   date: 'about AD 1230',
   summary:
     'After 1204 French lords ruled the Peloponnese, and brought monks of their own rite. Cistercians, whose order began in Burgundy, built a house by the lake of Stymphalia about 1225. Its plan is that of the west: a long church with a flat east end, and a square walk round a garden for the monks alone. ' +
-    'Pointed arches and stone ribs carry the vaults, so that the high wall can be opened for windows. Much of the stone came from the ruined Greek city beside it. By about 1276 the monks had gone. No later house of their kind is known in the district.',
+    'Pointed arches and stone ribs carry the vaults, so that the high wall can be opened for windows. Much of the stone came from the ruined Greek city beside it. The monks left within two generations, in the 1260s or by 1276. No later house of their kind is known in the district.',
   materials: ['cut limestone', 'reused ancient blocks', 'stone ribs and vaults', 'clay tiles', 'timber'],
   modelledOn:
-    'Zaraka at Stymphalia, dug by Anastasios Orlandos in the 1920s and by Sheila Campbell of Toronto from 1993: a church of four bays and a vaulted gatehouse still partly stand. A local guide gives the church as 35 by 15.7 metres, the size used here. The heights, the high windows and the roofs are assumed. No cloister stands at Zaraka: this one is on the north, as at a small church of the Frankish quarter of Corinth, and its form and the buildings round it are assumed.',
+    'Zaraka at Stymphalia, dug by Anastasios Orlandos in the 1920s and by Sheila Campbell of Toronto from 1993 to 1997: a church of four bays and a vaulted gatehouse still partly stand. A local guide gives the church as 35 by 15.7 metres, the size used here. The heights, the high windows and the roofs are assumed. No cloister stands at Zaraka, and the dig suggests that one was begun and never finished. This one is on the north, as at a small church of the Frankish quarter of Corinth. Its side, its form and the buildings round it are assumed.',
   influences: ['frankish-gothic'],
   lookFor: [
     { label: 'Pointed arches', note: 'Two arcs that meet in a point. They can be made tall or wide while the vaults keep one height.', at: [CX - A, 6.6, MID[2]] },

@@ -19,7 +19,7 @@ export const cemeteryBasilica: BuildingDef = {
   lookFor: [
     { label: 'Raised nave', note: 'The middle hall stands higher than the aisles and is lit from windows over their roofs.', at: [CX - 2.8, 7.3, -1] },
     { label: 'Apse', note: 'The half-round end, to the east. The clergy sat on a bench along its wall with the bishop’s seat in the middle.', at: [CX, 3.4, ZE - 3] },
-    { label: 'Chapel with three niches', note: 'Built with the church. The tomb under its south niche took many burials. It may have belonged to the founder or to a martyr.', at: [TX + 1.6, 1.4, TZ] },
+    { label: 'Chapel with three niches', note: 'Built with the church. The tomb under its south niche took many burials. It was first given to the founder or a martyr; a later study calls it a family tomb.', at: [TX + 1.6, 1.4, TZ] },
     { label: 'Tile graves', note: 'Leaning roof tiles over a body were the common grave. Better ones were vaulted in brick or closed with a marble slab.', at: [5.4, 0.5, -1.2] },
     { label: 'Piers', note: 'Thick piers on a raised base part the nave from the aisles. In Greek basilicas of the time columns were usual.', at: [CX + 2.75, 2, 1.8] },
   ],

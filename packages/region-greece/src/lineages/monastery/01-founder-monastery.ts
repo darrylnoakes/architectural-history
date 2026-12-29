@@ -11,16 +11,16 @@ export const founderMonastery: BuildingDef = {
   date: 'AD 1149',
   summary:
     'A church in the middle of a court, with a wall round it and rows of cells against the wall. Its founder was Leo, bishop of Argos and Nafplio. He first settled 36 nuns here. In a deed of October 1143 he says that pirates swarm on this coast, moves the nuns to another house, and brings in 36 monks. ' +
-    'The deed asks the monks to eat together, own nothing and stay out of one another’s cells. A verse on marble dates his church to April 1149. Few monasteries here are known in such detail, and none before about 1100 could be modelled.',
+    'He also wrote a rule for them, milder in places than the older one it follows. A verse on marble dates his church to 1149. Few monasteries here are known in such detail, and none before about 1100 could be modelled.',
   materials: ['squared stone framed in brick', 'rubble', 'marble columns', 'clay tiles', 'large ancient blocks'],
   modelledOn:
-    'Agia Moni at Areia, near Nafplio, for the church. Its outer porch and side porch are left out, and the size is assumed. Guy Sanders argued in 2015 that the inscription comes from an older church and that this one is of the late 13th century; others keep to 1149. The cells, dining hall, wall and gate are inferred from the deed and from monasteries elsewhere. There are 22 cells here, not 36.',
+    'Agia Moni at Areia, near Nafplio, for the church. Its outer porch and side porch are left out, and the size is assumed. Guy Sanders argued in 2015 that the inscription comes from an older church and that this one is of the late 13th century; others keep to 1149. The cells, dining hall, wall and gate are inferred from monasteries elsewhere. There are 22 cells here, not 36.',
   influences: ['constantinople-dome'],
   lookFor: [
     { label: 'Church in the court', note: 'The main church, or katholikon, stands free in the middle, so that every cell looks towards it.', at: [0, 5.6, 5.8] },
     { label: 'Stones framed in brick', note: 'Each squared stone has thin bricks round it. The builders took the same care on all sides.', at: [-3.4, 2.8, 5.6] },
     { label: 'Cells', note: 'One small room for each monk, with a bed and a chest. Meals and property were shared.', at: [-13.6, 1.4, 9.6] },
-    { label: 'Dining hall', note: 'The refectory. The monks came here from the church porch in procession, singing.', at: [-11, 1.4, 16] },
+    { label: 'Dining hall', note: 'The refectory, where the monks ate together. Its place and its form are assumed.', at: [-11, 1.4, 16] },
     { label: 'Spring', note: 'Water rises by the monastery at Areia, among ancient blocks. Many take it for Kanathos, where Pausanias says that Hera bathed each year.', at: [8, 1.2, 20.4] },
   ],
   build(b) {
