@@ -37,10 +37,10 @@
 // From 950 to 146 BC the plot is never empty: small-court-house replaces the oval house about 650 BC and gives
 // way to court-and-porch-house from 480 BC, so houses stand round the temples of the tyrants' city.
 // mummius146 ruin, empty until 20; plague542 ruin until 640 on the few plots that take ruin-house,
-// and until 1050 on all others. ruin-house ends in 750 (a convention) and leaves a ruin until 1050: only floors
-// and coins are known here from between, and no house plan. catalans1312 ruin until 1340 on the few plots that
+// and until 1050 on all others. ruin-house ends in 750 (a convention) and leaves a ruin until 1050: very
+// little pottery and few coins are known from the forum of Corinth in between, and no house plan. catalans1312 ruin until 1340 on the few plots that
 // take upper-room-house, and until 1680 on all others. upper-room-house gives way to ottoman-yard-house in 1680,
-// with no ruin between. war1822 ruin until 1850.
+// with no ruin between, though a traveller of 1395 found the lower town deserted (the card says so). war1822 ruin until 1850.
 //
 // ruin-house (640): give it to two to four plots at most, in one or two groups beside a great Roman ruin (the
 // baths, the edge of the forum), because its tall back wall is part of a public building and not of the
@@ -86,7 +86,7 @@ const lineage: Lineage = {
     { from: -480, end: mummius146, def: courtAndPorchHouse },
     { from: 20, end: plague542, def: colonyHouse },
     // rooms in ruins are dated by their pots to the 600s, and perhaps the 700s: the year of the end is a convention
-    { from: 640, builtUntil: 700, end: { year: 750, fate: 'ruin', note: 'Left empty in the 700s. Only scattered floors and coins are known here from the next two centuries, and no plan of a house until the 1000s. The year is a convention.' }, def: ruinHouse },
+    { from: 640, builtUntil: 700, end: { year: 750, fate: 'ruin', note: 'Shown as left empty in the 700s. Nobody knows when rooms like these were given up, so the year is only a round figure. Very little pottery and few coins of the 700s and 800s have been found in the old forum of Corinth, and no house plan is known there until the 1000s.' }, def: ruinHouse },
     { from: 1050, end: catalans1312, def: wellCourtHouse },
     { from: 1340, builtUntil: 1600, end: renewedBy(1680), def: upperRoomHouse },
     { from: 1680, builtUntil: 1815, end: war1822, def: ottomanYardHouse },

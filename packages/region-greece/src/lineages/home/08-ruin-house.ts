@@ -15,12 +15,12 @@ export const ruinHouse: BuildingDef = {
   lookFor: [
     { label: 'Roman wall', note: 'Rubble and mortar with bands of brick. It is the back wall of the new rooms and shelters them from the wind.', at: [-2.6, 3.9, -6.35] },
     { label: 'Rough new wall', note: 'Field stones, broken blocks and tile set in clay, without mortar.', at: [-3.0, 1.2, -2.1] },
-    { label: 'Hearth and curved wall', note: 'Open the house. Rooms at Isthmia had a hearth, hand mills and small curved structures. Nobody knows for certain what the curved ones were for.', at: [-0.6, 0.6, -4.4] },
-    { label: 'Old floor', note: 'A patch of the Roman mosaic, left bare in the yard.', at: [3.5, 0.1, -3.4] },
+    { label: 'Hearth and curved wall', note: 'Open the house. One room at Isthmia had a cooking hearth, and hand mills were found there. Others had small curved structures; what they were for is not clear.', at: [-0.6, 0.6, -4.4] },
+    { label: 'Old floor', note: 'A patch of Roman mosaic, left bare in the yard. Several rooms of the bath at Isthmia had mosaic floors, but this patch is assumed.', at: [3.5, 0.1, -3.4] },
   ],
   modelledOn:
-    'Rooms of the 600s built into the ruined Roman bath at Isthmia, about 10 km east of Corinth, dug from 1972 and published by Timothy Gregory in 1993 and 1995. He dated the settlement to the 600s and 700s, and later studies put most of the pots in the 600s. ' +
-    'No house plan of these centuries is known from Corinth itself, though people were still buried in its old forum. The way the two rooms are joined, the roof, the yard and the pit for grain are assumed.',
+    'Rooms with rough stone walls built in the ruined Roman bath at Isthmia, about 10 km east of Corinth, dug from 1972 and described by Timothy Gregory in 1993. He dated them to the 600s and 700s; later studies put most of the pots in the 600s. Some stood on cleared floors, others on top of the fallen masonry. ' +
+    'No house plan of these centuries is known from Corinth itself, though graves show that its old forum was used for burial into the 700s. The way the two rooms are joined, the clay in the walls, the roof, the yard and its mosaic, the pit for grain, the pieces of column and the goat are assumed.',
   build(b) {
     const s = hand(b), cut = b.cutaway, X = 5.4, zb = -7.2, zi = -6.4, xi = -s * 4.6, xa = s * size(b, 'xa', 0.6, 1.3, 1.0), za = -2.2;
     const old = oneOf(b, 'old', [mix(P.rubble, P.porosStone, 0.4), P.rubble, mix(P.rubble, P.stucco, 0.35)]), stone = oneOf(b, 'stone', [P.fieldStone, mix(P.fieldStone, P.porosStone, 0.4), mix(P.fieldStone, P.rubble, 0.5)]);

@@ -13,16 +13,16 @@ export const upperRoomHouse: BuildingDef = {
     'The court in the middle has gone: the house now looks out, through arched windows and from a balcony.',
   materials: ['rubble in lime mortar', 'broken tile in the joints', 'poros round doors and windows', 'timber floor and balcony', 'curved roof tiles'],
   lookFor: [
-    { label: 'Blind ground floor', note: 'One arched door and a slit. Oil, grain and tools were kept here, and at Geraki people wove cloth and worked iron on this floor.', at: [-2.2, 1.2, 6.7] },
+    { label: 'Blind ground floor', note: 'One arched door and a slit. Oil, grain and tools were kept here, and in some houses at Geraki people wove cloth or worked iron on this floor.', at: [-2.2, 1.2, 6.7] },
     { label: 'Balcony', note: 'Traces of wooden balconies like this were found on several houses at Geraki.', at: [-2.2, 3.2, 7.4] },
-    { label: 'Wooden stair', note: 'The upper room has its own door, up a stair from the yard.', at: [1.5, 1.8, 1.8] },
+    { label: 'Wooden stair', note: 'The upper room has its own door, up a stair from the yard, as in some houses at Geraki.', at: [1.5, 1.8, 1.8] },
     { label: 'Tile in the joints', note: 'Scraps of broken tile fill the gaps between the stones and save mortar.', at: [-4.4, 1.9, 6.7] },
   ],
   modelledOn:
-    'Borrowed from another town: the houses in the castle of Geraki in Laconia, about 100 km to the south, more than forty of them, mostly from between 1250 and 1450. Their rubble and tile walls, stores below, living rooms above, wooden stairs and balconies are copied here. The single long room with its hearth, benches and wall niches follows houses at Mystras. ' +
-    'At Corinth the excavators found traces of a substantial new building over the ruins south-east of Temple E, put up after 1312. Its small cellar was full of good tableware, glass and kitchen waste thrown out before about 1350. Its plan is lost, so the plan, the yard and the kitchen here are not from Corinth.',
+    'No house plan of these centuries is known from Corinth, so this one is borrowed. It copies the settlement below the castle of Geraki in Laconia, about 100 km to the south, with more than forty buildings, mostly from between 1250 and 1450: rubble and tile walls, stores below, living rooms above, wooden stairs and balconies. The one long room with its hearth, benches and wall niches follows general accounts of the houses at Mystras. ' +
+    'At Corinth the excavators found traces of a substantial new building over the ruins just south of the precinct of Temple E, put up after 1312. A small vaulted cellar was full of good tableware, glass and kitchen waste thrown out before about 1350. Too little was found to give a plan. The yard and the kitchen here are assumed. In 1395 a traveller found the lower town deserted and about fifty homes on the rock, so few houses like this can have lasted without a break.',
   revisions: [
-    { year: 1515, note: 'The lower town is growing again under Ottoman rule; a fountain on the road below the rock carried a date equal to 1515. The house has a roofed wooden gallery on the yard side, limewash on the upper walls and an orange tree. In 1668 the traveller Evliya Çelebi described stone houses with tiled roofs here, standing apart in gardens with ruins between them. His count of 500 is not reliable, and the changes to this house are assumed.' },
+    { year: 1515, note: 'The lower town grows again in the 1500s under Ottoman rule; a fountain on the road up to the castle is dated to 921 of the Muslim calendar, or 1515. The house has a roofed wooden gallery on the yard side, limewash on the upper walls and an orange tree. In 1668 the traveller Evliya Çelebi described large stone houses with red tiled roofs here, standing apart in gardens, with ruins between them. His count of 500 is too high: Jacob Spon and George Wheler, a few years later, gave about 300. The changes to this house are assumed.' },
   ],
   build(b) {
     const s = hand(b), cut = b.cutaway, late = b.since(1515), xo = -s * 5.3, xi = s * 0.9, cx = (xo + xi) / 2, zb = -3.4, zm = 1.7, zf = 6.6, H1 = size(b, 'h1', 2.45, 2.75, 2.6), H2 = H1 + size(b, 'h2', 2.3, 2.7, 2.5), low = 1.3, Hu = H1 + 1.1;
