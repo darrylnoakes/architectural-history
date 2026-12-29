@@ -146,9 +146,9 @@ export const influences: Influence[] = [
     text: 'The word currant comes from "raisins of Corinth". British kitchens take most of the crop in the nineteenth century, and the trade pays for the quays, stores, theatres and villas of the Gulf.',
   },
   {
-    id: 'railway-france', year: 1885, dir: 'in', place: 'France and Belgium', region: 'france', at: [50.63, 3.06],
+    id: 'railway-france', year: 1885, dir: 'in', place: 'Germany, Belgium and France', region: 'france', at: [50.63, 3.06],
     title: 'A narrow line round the Peloponnese',
-    text: 'The government of Charilaos Trikoupis gives the Peloponnese a railway of one metre gauge, cheap to lay in hill country. Rails, girders and engines come from western Europe, and the stations are built to a few standard plans.',
+    text: 'In 1882 the government of Charilaos Trikoupis signs a contract for a railway of one metre gauge round the Peloponnese, cheap to lay in hill country. A Greek company builds it. Its first engines come from Krauss in Germany and later ones from Belgium and Alsace, and French engineers design its station in Athens.',
   },
   {
     id: 'suez-panama', year: 1882, dir: 'in', place: 'Suez', region: 'egypt', at: [30.59, 32.27],

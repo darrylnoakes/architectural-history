@@ -31,17 +31,17 @@ export const busStation: BuildingDef = {
   style: 'Post-war concrete',
   date: '1958',
   summary:
-    'A law of 1952 grouped the bus owners of each district into a joint fund, the KTEL. The owners kept their buses, put the fares into one box and shared them out. There were 104 funds, 59 for travel between towns and 45 inside them. ' +
-    'From the 1950s the bus, not the train, tied most villages to the town. People came in for the market, the doctor and the court, and parcels travelled with the driver. ' +
-    'No record of an early bus station at Corinth was found for this model. The building shows what such a place needed, in the concrete of its time.',
+    'A law of 1952 grouped the bus owners of each prefecture into a joint fund for fares, the KTEL. Early buses had each been a business of their own. The owners still owned the buses, and the fund ran the services. There were 104 funds, 59 for travel between towns and 45 inside them. ' +
+    'From the 1950s the bus, not the train, tied most villages to the town and its market. ' +
+    'No record of an early bus station at Corinth was found for this model. The building is a type: it shows what such a place needed, in the concrete of its time.',
   materials: ['reinforced concrete', 'rendered brick', 'steel windows', 'terrazzo', 'asphalt'],
-  modelledOn: 'No single building. The canopy of thin vaults is assumed from roofs of this kind built in many countries in the 1950s, and the plan is assumed too',
+  modelledOn: 'No single building. The canopy of thin vaults is assumed from roofs of this kind built in many countries in the 1950s, and the plan and the colours of the buses are assumed too',
   lookFor: [
     { label: 'Thin vaults', note: 'A concrete shell about 10 cm thick covers five metres because it is curved. A flat slab of that span would have to be thicker, with more steel.', at: [-7.5, 5.3, 6.4] },
     { label: 'Buses in bays', note: 'Each bus stands with its nose to the platform, one bay for each road out of town.', at: [-7.5, 2.2, 4.4] },
     { label: 'Coffee bar', note: 'The first bus might leave at dawn and the last come in after dark. Tables stand where the bays can be watched.', at: [11, 2.6, -3.8] },
     { label: 'Waiting room', note: 'Benches, a ticket window and a parcels counter behind one long wall of steel windows.', at: [-2.5, 2.4, -3.9] },
-    { label: 'Kiosk', note: 'A booth hung with papers, cigarettes and matches. Licences to run kiosks were often given to disabled soldiers and to war widows.', at: [18.4, 2.6, 7.4] },
+    { label: 'Kiosk', note: 'A booth hung with papers, cigarettes and matches. For decades the state gave the licences to people disabled in war and to the families of war victims.', at: [18.4, 2.6, 7.4] },
   ],
   influences: ['marshall-aid'],
   revisions: [{ year: 1980, note: 'Longer coaches, with the engine inside the body and flat fronts, had replaced the buses with bonnets. The year is approximate.' }],

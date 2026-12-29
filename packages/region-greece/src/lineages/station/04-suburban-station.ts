@@ -101,11 +101,11 @@ export const suburbanStation: BuildingDef = {
   date: '2005',
   summary:
     'The suburban line from Athens reached a new station beside the motorway, near the village of Examilia, on 27 September 2005. It lies nearly 3 km from the middle of the town, so most people come by car, bus or taxi. ' +
-    'The rails follow a new and straighter route at the standard gauge of 1.435 metres, and the old metre-gauge line in the town lost its trains. ' +
+    'The rails follow a new and straighter route at the standard gauge of 1.435 metres, and the old metre-gauge station in the town closed to regular trains in 2007. ' +
     'Corinth was the end of the line until 9 July 2007, when trains ran on to Kiato. The first trains here were diesel. ' +
-    'The real station is larger, with eight tracks raised above the forecourt. This model has two, close to the ground.',
+    'The real station is larger, with eight tracks, not all in use, raised above the forecourt. This model has two, close to the ground.',
   materials: ['reinforced concrete', 'steel', 'ribbed steel sheet', 'glass', 'concrete paving', 'asphalt'],
-  modelledOn: 'Corinth station of the Athens suburban railway, 2005, after photographs, much shortened. The station house is simplified and its rooms are arranged by assumption',
+  modelledOn: 'Corinth station of the Athens suburban railway, 2005, after photographs, much shortened. The station house is simplified, and the arrangement of its rooms and the colours of the diesel train of 2005 are assumed',
   lookFor: [
     { label: 'Subway', note: 'Stairs and a lift lead down from each platform to a passage under the tracks. In the real one, copies of ancient objects found during the building work are on show.', at: [7.2, 3.9, 0.7] },
     { label: 'Canopy', note: 'Ribbed steel sheet on round concrete columns. It rises toward the rails, so rain runs away from the train doors.', at: [-10, 5, -2.1] },

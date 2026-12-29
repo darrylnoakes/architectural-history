@@ -61,24 +61,24 @@ export const railwayStation: BuildingDef = {
   style: 'Neoclassical railway building',
   date: '1885',
   summary:
-    'The government of Charilaos Trikoupis wanted a railway round the Peloponnese and chose rails only a metre apart, which are cheaper to lay in hill country. The line from Piraeus and Athens reached Corinth in 1885 (one account says 1884), Nafplio in 1886 and Patras in 1887. ' +
-    'It made Athens a journey of hours and carried currants to the ports. ' +
+    'The government of Charilaos Trikoupis wanted a railway round the Peloponnese, with rails only a metre apart, which are cheaper to lay. A Greek company, the SPAP, built it. Trains ran from Corinth to the Saronic shore in July 1884, and passengers went on by steamer; the line from Athens was complete in 1885. It reached Nafplio in 1886 and Patras in 1887. ' +
+    'It carried currants to the ports. ' +
     'The station faces the town like a small neoclassical house, with stone corners and a row of tile ornaments along the eaves. Its other side is made for trains, with a long platform under a timber canopy. ' +
     'Little is left of the first station at Corinth: parts are of 1916 and 1929, and the main building is of 1955.',
   materials: ['plastered rubble', 'poros limestone', 'Marseilles tiles', 'terracotta', 'pine', 'cast and rolled iron', 'steel rails'],
   modelledOn: 'The corner stones, the framed windows, the edge of ornaments and the canopy with its pointed boards follow a postcard of the station at Nafplio, about 1911. The plan, the sizes and the goods shed are assumed, and the train is shorter than a real one',
   lookFor: [
     { label: 'Canopy', note: 'Rafters on iron posts keep sun and rain off the platform. The pointed boards at the edge throw the drips clear.', at: [4, 4.1, -8.5] },
-    { label: 'Stationmaster’s flat', note: 'The upper floor of the middle is a home, so that someone is always there. That the stationmaster lived over the hall at Corinth is assumed; it was usual on railways elsewhere.', at: [0, 7.2, 4.6] },
-    { label: 'Narrow track', note: 'The rails are one metre apart. On the main line north of Athens the gap is 1.435 metres, and no train could pass from one to the other.', at: [-19, 0.6, -10] },
-    { label: 'Tile ornaments', note: 'Upright palm-leaf tiles along the eaves were taken from ancient temples. In the 1880s they could be bought ready-made in fired clay.', at: [9, 5.2, 4.8] },
-    { label: 'Water crane', note: 'A steam engine boils away its water within an hour or two. An iron arm swings out over its tanks to fill them.', at: [-20.6, 3.4, -9.2] },
+    { label: 'Stationmaster’s flat', note: 'The upper floor of the middle is a home, so that someone is always there. The stationmaster had rooms upstairs at the company’s station in Athens; that he did at Corinth is assumed.', at: [0, 7.2, 4.6] },
+    { label: 'Narrow track', note: 'The rails are one metre apart. On the main line built later from Athens to the north the gap is 1.435 metres, and no train could pass from one to the other.', at: [-19, 0.6, -10] },
+    { label: 'Tile ornaments', note: 'Upright palm-leaf tiles along the eaves were copied from ancient temples. Potteries in Athens made them in fired clay for houses of every class.', at: [9, 5.2, 4.8] },
+    { label: 'Water crane', note: 'A steam engine boils away its water and has to take on more along the way. An iron arm swings out over its tanks to fill them.', at: [-20.6, 3.4, -9.2] },
     { label: 'Goods shed', note: 'Sacks and crates are rolled across a floor level with the wagons. In late summer the railway carried currants.', at: [18.5, 3, 3.6] },
   ],
   influences: ['railway-france', 'munich-athens'],
   revisions: [
-    { year: 1952, note: 'Diesel railcars took over the passenger trains. The first had been bought in 1937, and more came from France between 1950 and 1952. Steam engines went on working some trains until the 1970s. The company was taken over by the state in 1954.' },
-    { year: 2011, note: 'Nearly all the metre-gauge lines of the Peloponnese stopped in the winter of 2010 to 2011, when the state railway cut its costs. The old station at Corinth had already closed to regular trains in July 2007. The windows are boarded and the rails rust.' },
+    { year: 1952, note: 'Diesel railcars took over many of the passenger trains. The first had been bought in 1937, and thirteen more came from France between 1950 and 1952. Steam engines still pulled other trains, and the first main-line diesel engines came in 1965. The state took over the company in 1954.' },
+    { year: 2011, note: 'Nearly all the metre-gauge lines of the Peloponnese stopped in the winter of 2010 to 2011, when the state train company cut its costs. It suspended the trains from Corinth to Nafplio and Tripoli from 1 January 2011. The old station at Corinth had already closed to regular trains in July 2007. The windows are boarded and the rails rust.' },
   ],
   build(b) {
     const open = b.cutaway, diesel = b.since(1952), shut = b.since(2011);

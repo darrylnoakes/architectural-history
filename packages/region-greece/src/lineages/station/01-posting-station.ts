@@ -37,16 +37,16 @@ export const postingStation: BuildingDef = {
   style: 'Roman provincial roadside building',
   date: 'about AD 125',
   summary:
-    'The government of the empire kept stations along its main roads, where a messenger or an official could change horses, eat, wash and sleep. ' +
-    'Only people with a written warrant might use the service free of charge; others found an ordinary inn. ' +
-    'Four ranges of rooms close a yard with a single gate, so that nobody could lead a horse away at night. ' +
-    'A Roman road map, known from a medieval copy, names Cleonae, Mycenae and Argos as stops on the way south from Corinth. No such station has been identified by excavation in this district, and the building is assumed from stations dug in other provinces.',
+    'The Roman state post moved messengers and officials along the main roads. They changed animals at one kind of stop, later called a mutatio, and could sleep at another, a mansio. ' +
+    'The towns nearby had to supply it, and its stations were built little by little until the 200s or 300s. A traveller needed the right rank or a written warrant, paid a fixed rate for animals and lodged free; others found an ordinary inn. ' +
+    'Here four ranges of rooms close a yard with a single gate, which would have kept the horses safe at night. ' +
+    'A Roman road map, known from a medieval copy, names Cleonae, Mycenae and Argos as stops on the way south from Corinth. No such station has been identified by excavation in this district, and the building is assumed from other provinces.',
   materials: ['plastered mud brick on a stone footing', 'poros limestone', 'fired roof tiles', 'timber', 'Roman concrete (bath vault)', 'limestone paving'],
-  modelledOn: 'No single building. A yard with stables, rooms and a small bath is found at road stations excavated from Britain to Albania. The size, 24 by 18 m, and the arrangement here are assumed',
+  modelledOn: 'No single building. Rooms round a yard, with a bath house, were excavated at Chelmsford and Wall in Britain, and a bath at Ad Quintum in Albania. Stables are harder to prove: at Wall they are only probable. The size, 24 by 18 m, the arrangement and the round date of AD 125 are assumed',
   lookFor: [
-    { label: 'Stalls', note: 'Open sheds down both sides of the yard, with a stone manger along the wall. Procopius, writing in the 500s, says that each stage of the old post had forty horses standing ready. This model has stalls for ten.', at: [9.4, 1.5, -3.2] },
+    { label: 'Stalls', note: 'Open sheds down both sides of the yard, with a stone manger along the wall. Procopius, writing in the 500s, says that each station of the old post had forty horses standing ready. This model has stalls for ten.', at: [9.4, 1.5, -3.2] },
     { label: 'Milestone', note: 'A round stone post beside the road gave the distance and the name of the emperor who had the road built or mended.', at: [4.6, 1.6, 7.4] },
-    { label: 'Gate', note: 'One gate, wide enough for a cart. The man in charge could see from his office beside it who came and went.', at: [0, 2.8, 6.1] },
+    { label: 'Gate', note: 'One gate, wide enough for a cart. An office is placed beside it here, so that the man in charge could see who came and went.', at: [0, 2.8, 6.1] },
     { label: 'Small bath', note: 'A vaulted room with a hot tub in a rounded recess. The floor stands on short brick piers, and hot air from a furnace passes under it.', at: [12.2, 2.6, -9.3] },
     { label: 'Paved verge', note: 'Carts and pack mules could pull off the road here without sinking into mud.', at: [-7, 0.15, 7.6] },
   ],
