@@ -19,7 +19,7 @@ export const ovalHouse: BuildingDef = {
     { label: 'Paved patch', note: 'A few flat stones by the door keep the mud down. Assumed.', at: [0.8, 0.1, 3.2] },
   ],
   modelledOn:
-    'Generic. Curved walls of this age come from Asine and Argos, but those houses have one round end and one straight. The best oval plan is from Athens, a house 11 by 5 m with a hearth near the middle, dug in 1932 and published by Dorothy Burr in 1933. The model is smaller. The door in the long side follows a stone model of a later house from Samos.',
+    'Generic. Curved walls of this age come from Asine and Argos, but those houses have one round end and one straight. The best oval plan is from Athens, a house 11 by 5 m with a hearth near the middle, dug in 1932 and published by Dorothy Burr in 1933. Homer Thompson argued in 1968 that it was an open shrine and not a house. The model is smaller. The door in the long side follows a stone model of a later house from Samos.',
   build(b) {
     const s = hand(b), cut = b.cutaway, a = size(b, 'a', 2.0, 2.4, 2.2), hl = size(b, 'len', 3.2, 4.1, 3.6), zr = hl - a * 0.95, deep = hl - zr, H = size(b, 'h', 1.55, 1.8, 1.7), rise = size(b, 'rise', 2.7, 3.2, 3.0);
     const mud = oneOf(b, 'mud', [mix(P.mudPlaster, P.terraRossa, 0.14), P.mudPlaster, mix(P.mudPlaster, P.mudbrick, 0.5), tint(P.mud, 0.18)]), stone = oneOf(b, 'stone', [P.fieldStone, P.rubble, mix(P.fieldStone, P.citadelStone, 0.5)]);

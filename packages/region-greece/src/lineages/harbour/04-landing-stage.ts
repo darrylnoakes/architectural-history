@@ -16,7 +16,7 @@ export const landingStage: BuildingDef = {
   summary:
     'The old basins have silted up, and boats are drawn up on the open beach or unload at a timber stage. ' +
     'The Byzantine emperor let Venetians trade without paying duty, under a grant usually dated 1082, and their contracts name Corinth more than any other town of the Peloponnese. ' +
-    'They dealt mostly in the produce of the land, and had a church of Saint Nicholas in the town by 1146. ' +
+    'The contracts seldom name the goods; those named are mostly produce of the land. The Venetians had a church of Saint Nicholas in the town by 1146. ' +
     'No quay or store of this time has been found on the shore, so the stage and the store are assumed. Nothing is shown for the centuries between about 600 and 1080, because we found no harbour works of that time.',
   materials: ['rubble', 'reused blocks', 'timber', 'fired clay tiles'],
   modelledOn: 'Generic: a beach landing worked out from written contracts. Nothing of it is known from excavation',

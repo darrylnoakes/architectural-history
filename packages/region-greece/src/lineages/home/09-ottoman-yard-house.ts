@@ -10,7 +10,7 @@ export const ottomanYardHouse: BuildingDef = {
   summary:
     'Travellers from 1676 on did not find a city at Corinth but clusters of houses, spread among cornfields and gardens of orange and lemon. ' +
     'Each house stood in its own walled ground. The animals, the oil and the tools were kept below, behind a wall with few openings, and the family lived above, reached by an outside stair and an open gallery. ' +
-    'Christian and Muslim households lived in much the same kind of house.',
+    'Christian and Muslim households probably lived in much the same kind of house.',
   materials: ['rubble in lime', 'limewash', 'oak and pine', 'curved roof tiles'],
   lookFor: [
     { label: 'Gallery', note: 'The hayat, an open wooden gallery along the upper floor, was the summer living room.', at: [1.0, 3.5, -0.3] },

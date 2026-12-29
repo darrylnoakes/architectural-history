@@ -23,12 +23,12 @@ export const romanHarbour: BuildingDef = {
     'The vaults, the crane and the look of the tower are assumed.',
   materials: ['poros limestone blocks', 'concrete', 'brick', 'timber'],
   modelledOn:
-    'Lechaion, surveyed and dug by the Lechaion Harbour Project in the 2010s, a Greek and Danish team with Bjørn Lovén as co-director: an inner mole 45 by 18 m and 4 m high, a monument on an islet of the early first century AD, and a footing on an outer mole that may be a lighthouse’s. The warehouses follow those at Kenchreai, excavated by Robert Scranton from 1963. All is much reduced',
+    'Lechaion, surveyed and dug by the Lechaion Harbour Project in the 2010s, a Greek and Danish team under Dimitris Kourkoumelis and Bjørn Lovén: an outer mole 45 by 18 m and 4 m high, a footing on it about 12 m square for a lighthouse or a fortified tower, and a monument of the early first century AD on an islet in the inner harbour. The warehouses follow those at Kenchreai, excavated by Robert Scranton from 1963. All is much reduced',
   lookFor: [
     { label: 'Vaulted stores', note: 'Each store is one long room under a round vault, dry and hard to burn. Wine, oil and grain waited here for a ship or a buyer.', at: [-10.2, 3.6, -4.2] },
-    { label: 'Harbour tower', note: 'A coin of Corinth from the reign of Commodus shows a lighthouse. What stood on the footing found at Lechaion is not known.', at: [17.4, 9.4, 11.6] },
-    { label: 'Mole', note: 'A wall of great blocks run out into the water to break the waves. The largest one in the inner harbour is 45 m long.', at: [12.7, 0.2, 13.2] },
-    { label: 'Monument on an islet', note: 'A stone base of the early first century AD stood alone in the inner harbour. An altar, a statue and a customs post have been suggested; the column here is a guess.', at: [-19.4, 3.4, 12.3] },
+    { label: 'Harbour tower', note: 'A coin of Corinth of AD 177 to 192 shows a lighthouse. The footing found at Lechaion was for a lighthouse or a fortified tower; which is not known.', at: [17.4, 9.4, 11.6] },
+    { label: 'Mole', note: 'A wall of great blocks run out into the water to break the waves. One in the outer harbour at Lechaion is 45 m long.', at: [12.7, 0.2, 13.2] },
+    { label: 'Monument on an islet', note: 'A stone base of the early first century AD stood alone in the inner harbour. A sanctuary, the base of a large statue and a customs office have been suggested; the column here is a guess.', at: [-19.4, 3.4, 12.3] },
     { label: 'Merchant ship', note: 'Broad, deep and slow under one square sail, steered by two oars at the stern. This one is about 14 m long; the grain ships of Rome were several times longer.', at: [-6.4, 2.2, 11.4] },
   ],
   influences: ['roman-colony'],

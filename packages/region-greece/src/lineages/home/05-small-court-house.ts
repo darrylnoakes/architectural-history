@@ -10,18 +10,18 @@ export const smallCourtHouse: BuildingDef = {
   summary:
     'Corinth is rich, ruled by one family and then by tyrants, and its pots go to every port in the west. Its houses are still small and plain. ' +
     'The single oval room of the old villages has become several square ones, side by side, and each opens on a court with a well. ' +
-    'Work and family share the space: at Corinth metal was smelted, and later bronze was cast, in courts much like this one. Tiles are for temples. Ordinary roofs seem to have had them only from the 400s BC.',
+    'Work and family share the space: at Corinth metal was smelted in houses of the 600s BC, and later bronze was cast in a court. Tiles are new and made for temples. When ordinary houses first had them is not certain.',
   materials: ['rubble and poros', 'sun-dried mud brick', 'clay plaster', 'crushed limestone', 'timber, reeds and clay'],
   lookFor: [
     { label: 'Court of crushed stone', note: 'A floor of pounded limestone or poros, white and hard underfoot. It was found in a house of the 600s BC by the Sacred Spring and in later ones.', at: [-1.2, 0.3, -0.6] },
     { label: 'Well in the corner', note: 'In the Potters’ Quarter the well stood in a corner of the court, close to the store room.', at: [1.75, 0.8, 1.3] },
     { label: 'Rooms side by side', note: 'You reach each room from the court, not through another room. This was new in the 700s and 600s BC.', at: [-1.6, 1.4, -2.45] },
-    { label: 'Flat clay roof', note: 'Inferred. No roof of such a house has been found, and the lack of tiles before the 400s BC leaves clay or thatch.', at: [2.6, 3.1, -4.4] },
+    { label: 'Flat clay roof', note: 'Inferred. No roof of such a house has been found. Tiles were still new and used on temples, which leaves clay or thatch.', at: [2.6, 3.1, -4.4] },
   ],
   modelledOn:
-    'A house in the Potters’ Quarter at Corinth, found under a small shrine and cleared again by Charles Williams in 1980 and 1981. About 12 m from north to south, it had a court of about 4.5 m with a well, and a single row of rooms on three sides. The fourth side had fallen over the cliff. It was pulled down after 450 BC and the date it was built is not given. One of two houses of the 600s BC by the Sacred Spring, dug in 1970, had the same kind of floor. The street door, the wall on the lost side and everything above the footings are reconstructed.',
+    'A house in the Potters’ Quarter at Corinth, found under a small shrine and cleared again by Charles Williams in 1980 and 1981. About 12 m from north to south as measured on the published plan, it had a court of about 4.5 m with a well, and a single row of rooms on three sides. The fourth side had fallen over the cliff. It was pulled down after 450 BC and the date it was built is not given. One of two houses of the 600s BC by the Sacred Spring, dug in 1970, had the same kind of floor. The street door, the wall on the lost side and everything above the footings are reconstructed.',
   revisions: [
-    { year: -520, note: 'A bronze caster works in the court. Small burnt pits, clay moulds and an old roof tile used as a stand for the crucible were found in a court of the 500s BC by the Sacred Spring. That a family still lived round such a court is assumed.' },
+    { year: -520, note: 'A bronze caster works in the court. Small burnt pits, a drip of bronze and an old roof tile used as a stand for the crucible were found in a court of the 500s BC by the Sacred Spring, and a piece of a clay mould in a well near it. That a family still lived round such a court is assumed.' },
   ],
   build(b) {
     const s = hand(b), cut = b.cutaway, late = b.since(-520), X = 5.05, zb = -6.3, zr = -2.4, za = 2.1, zf = 5.95, xi = s * 2.4;

@@ -38,7 +38,7 @@ export const peristyleHouse: BuildingDef = {
   lookFor: [
     { label: 'Columned court', note: 'Twelve Doric columns of soft local limestone, coated with fine stucco so that they pass for marble. Rain from four roofs falls into the court and fills a cistern.', at: [-3.3, 2.4, 5.0] },
     { label: 'Pebble floors', note: 'Natural pebbles sorted by colour. The plain border round each floor is where the couches stood, and the door stands off centre to leave room for them.', at: [-9.1, 0.25, 1.7] },
-    { label: 'Painted blocks', note: 'Plaster marked out and coloured as courses of masonry: a dark foot, tall slabs, a red band, smaller blocks above. Grey, blue, red and yellow plaster was found at Eretria.', at: [-10.9, 1.9, -3.4] },
+    { label: 'Painted blocks', note: 'Plaster marked out and coloured as courses of masonry: a dark foot, tall slabs, a red band, smaller blocks above. Walls painted like this are known from Olynthos and, later, from Delos. The colours here are assumed.', at: [-10.9, 1.9, -3.4] },
     { label: 'North porch', note: 'Deeper than the other walks and open to the south, so that it is sunny in winter and shaded in summer. Socrates, in Xenophon’s account, recommends just this.', at: [0, 3.0, -2.9] },
     { label: 'One street door', note: 'The door stands back in a small porch. Windows, where there are any, are small and high.', at: [3.0, 2.4, 10.9] },
   ],

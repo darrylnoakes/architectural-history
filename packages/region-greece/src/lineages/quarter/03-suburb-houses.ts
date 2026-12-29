@@ -15,19 +15,19 @@ export const suburbHouses: BuildingDef = {
   style: 'Planned refugee suburb',
   date: '1828 to about 1835',
   summary:
-    'Five houses of one room each, wall to wall, on plots three metres wide and six deep. The War of Independence had filled the towns with people who had lost their homes, many of them from Crete. ' +
+    'Five houses of one room each, wall to wall, on plots three metres wide and six deep. The War of Independence had filled the towns with people who had lost their homes. ' +
     'In April 1828 the government of Ioannis Kapodistrias had the huts round Nafplio counted: 2,158 people in 662 huts. The engineer Stamatis Voulgaris drew a new suburb of straight streets for them, and Kapodistrias named it Pronoia, “care” or “providence”. ' +
-    'Ninety-six small houses were handed over on 24 May; two days later plague broke out and the work stopped. By November 1830 larger houses were taking their place, like the one at the corner.',
+    'Ninety-six small houses, which the record calls huts, were handed over on 24 May; two days later plague broke out and the work stopped. By November 1830 larger houses were taking their place, like the one at the corner.',
   materials: ['rubble', 'limewash', 'matting or reeds on poles', 'curved clay tiles on the larger house'],
   lookFor: [
     { label: 'Equal plots', note: 'Every family had the same three metres of street. The whole suburb was ruled out in rectangles.', at: [-7.1, 2.2, 4.3] },
     { label: 'A front two metres high', note: 'A door and one window. The single slope of roof rises away from the street.', at: [-10.1, 1.5, 4.3] },
     { label: 'Roof of matting', note: 'The first roofs were probably of matting or reeds. Tiles came as families could pay for them.', at: [-4.1, 2.9, 2.2] },
     { label: 'The larger kind', note: 'In November 1830 Kapodistrias wrote that the huts of two years before were giving way to large, decent houses.', at: [7, 3.2, 4.3] },
-    { label: 'Pegged plots', note: 'The poorest carried their old hut to a new plot and went on living in it. From June 1831 they owed nothing for the ground.', at: [-6, 1.6, -6.2] },
+    { label: 'Pegged plots', note: 'The poorest carried their old hut to a new plot and went on living in it. From June 1831 they owed nothing for the ground while they lived in it.', at: [-6, 1.6, -6.2] },
   ],
   modelledOn:
-    'Pronoia, outside Nafplio, from the accounts in the Argolic Archival Library. Voulgaris’ own plans are lost; later plans show the grid. A few of the small houses still stand. The larger house, the pump, the yards and everything inside are inferred.',
+    'Pronoia, outside Nafplio, from one local study in the Argolic Archival Library, which gives all the figures here. Voulgaris’ own plans are lost; later plans show the grid. A few of the small houses still stand. The larger house, the pump, the yards and everything inside are inferred.',
   influences: ['french-engineers'],
   build(b) {
     const h = hand(b), cut = b.cutaway, hero = b.variant === 0;

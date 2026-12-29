@@ -8,8 +8,8 @@ export const earthquakeHouse: BuildingDef = {
   style: 'Reinforced concrete, 1930s',
   date: 'about 1930',
   summary:
-    'On 22 April 1928 an earthquake destroyed over 2,000 houses in Corinth and the towns near it. The state set up a body to rebuild them, led by Bishop Damaskinos, and families paid it back over the years. ' +
-    'Greece’s first earthquake code, of November 1928, was written for Corinth and Loutraki. It asked for walls bound by rings of concrete. ' +
+    'On 22 April 1928 an earthquake destroyed over 2,000 houses in Corinth and the towns near it. The state set up a body to rebuild them, led by Bishop Damaskinos. It built on borrowed money, which the owners were to pay back over 46 years. ' +
+    'Greece’s first earthquake code, of November 1928, was written for Corinth and Loutraki. It asked for bands to tie the walls together below and above the windows. ' +
     'In January 1931 another shock hit the district. The new houses stood, while more than 200 older ones in the villages fell or could not be lived in.',
   materials: ['reinforced concrete', 'stone or brick walls', 'render', 'pressed roof tiles', 'iron'],
   lookFor: [

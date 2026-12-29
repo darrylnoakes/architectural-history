@@ -8,18 +8,18 @@ export const mycenaeanHouse: BuildingDef = {
   style: 'Mycenaean',
   date: 'about 1400 BC',
   summary:
-    'A household of the town outside the citadel walls. Porch, hall and back room lie one behind the other on a straight line, as in the palace on the rock but at a tenth of the size. ' +
+    'A household of the town outside the citadel walls. Porch, hall and back room lie one behind the other on a straight line, as in the palace on the rock but much smaller. ' +
     'A corridor runs along one side to the store rooms. The round end and the steep thatch are gone. ' +
-    'Beams are built into the rubble, perhaps to let a wall give a little in an earthquake.',
+    'Beams are built into the walls, perhaps to let a wall give a little in an earthquake.',
   materials: ['rubble in clay', 'sun-dried mud brick', 'timber', 'clay and lime plaster', 'reeds and clay'],
   lookFor: [
     { label: 'Porch and hall in line', note: 'You pass through the porch into the hall. A round hearth was found in the middle of the main room in houses of this kind.', at: [-1.9, 1.4, 3.1] },
     { label: 'Side corridor', note: 'A passage beside the hall leads to the stores, so nobody had to carry jars through the main room.', at: [1.55, 1.2, 3.1] },
-    { label: 'Timber lacing', note: 'Long beams laid in the wall tie the stones and bricks together.', at: [-4.2, 1.2, 3.05] },
-    { label: 'Low clay roof', note: 'Its form is argued. Most scholars draw flat roofs of clay on reeds; a few tiles from Mycenaean sites have led some to propose low pitched ones.', at: [-2.0, 3.35, -2.0] },
+    { label: 'Timber lacing', note: 'Long beams laid in the wall tie the stones and bricks together. Larger Mycenaean buildings have them; in this small house they are assumed.', at: [-4.2, 1.2, 3.05] },
+    { label: 'Low clay roof', note: 'Its form is argued. Most scholars draw flat roofs of clay on reeds; tiles from a few sites, most of all Thebes, have led some to propose low pitched ones.', at: [-2.0, 3.35, -2.0] },
   ],
   modelledOn:
-    'The core of House I of the Panagia Houses at Mycenae, of the 1200s BC, dug under George Mylonas and published by Ione Mylonas Shear in 1987: a court, a porch, a main room with a hearth, a room behind, and a long corridor beside them. The size is reduced a little and the upper walls and roof are reconstructed. That a house of 1400 BC looked the same is assumed.',
+    'The core of House I of the Panagia Houses at Mycenae, of the 1200s BC, dug under George Mylonas and published by Ione Mylonas Shear in 1987: a court, a porch, a main room with a hearth, a room behind, and a long corridor beside them. A newer study reads the three Panagia Houses as one large household. The size is reduced a little and the upper walls and roof are reconstructed. That a house of 1400 BC looked the same is assumed.',
   revisions: [
     { year: -1190, note: 'The palaces have burnt, but the town goes on: at Tiryns the lower town was built up again in the decades after. Here the hall has been put back with rougher walls, bare of plaster, and one store has been left without its roof. What happened to this one house is assumed.' },
   ],

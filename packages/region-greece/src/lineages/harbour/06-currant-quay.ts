@@ -13,7 +13,7 @@ export const currantQuay: BuildingDef = {
   date: '1860s',
   summary:
     'The earthquake of 1858 moved the town to the shore, and the new town lives by the currant, a small black raisin whose English name comes from Corinth. ' +
-    'Every August the dried crop is trodden into barrels and lined up on the quay, and steamers carry it off. Britain was the chief buyer. ' +
+    'After the August harvest the dried crop is packed into barrels and lined up on the quay, and steamers carry it off. Britain was the chief buyer. ' +
     'The state collected its duty in the plastered house with the pediment, the most official building on the shore. ' +
     'The price collapsed in 1893, and in the years after many growers left for America.',
   materials: ['limestone blocks', 'plastered rubble', 'marble', 'curved clay tiles', 'cast iron'],

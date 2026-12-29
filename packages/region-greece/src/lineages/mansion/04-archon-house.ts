@@ -12,14 +12,14 @@ export const archonHouse: BuildingDef = {
     'In the open view the right-hand end of the long range is cut away, from the roof down to the stores.',
   materials: ['stone framed in thin bricks (cloisonne)', 'rubble with reused ancient blocks', 'brick vaults', 'clay tiles'],
   modelledOn:
-    'The larger houses of the tenth to twelfth centuries dug up at Corinth by the American School, and published by Robert Scranton in 1957; others have been dug since beside the forum. They stand round yards with wells, stores and big sunken jars, but the walls are only low stumps. ' +
-    'Everything above the ground floor here is borrowed: the long hall on vaults from the great houses at Mystras, which are some three centuries later, and the brickwork and windows from churches of the time. No chapel has been confirmed inside a house at Corinth; the one here is assumed.',
+    'The larger houses of the tenth to twelfth centuries dug up at Corinth by the American School, and published by Robert Scranton in 1957; another has been dug since south of the South Stoa. They stand round yards with wells, stores and big sunken jars, but most of the walls are only low stumps. ' +
+    'Everything above the ground floor here is borrowed: the long hall on vaults from the great houses at Mystras, which are some three centuries later, and the brickwork and windows from churches of the time. Scranton took one painted room in the market place for the private chapel of a governor’s house. A domed chapel in the yard, as here, is assumed.',
   influences: ['constantinople-dome'],
   lookFor: [
     { label: 'Two-light windows', note: 'Two small arches share a thin column, and bricks frame the whole. The form is copied from churches of the eleventh century, because no upper wall of a house survives at Corinth.', at: [-5.2, 5.0, -3.1] },
     { label: 'Vaulted stores', note: 'Stone and brick vaults keep oil, wine and grain cool and carry the hall above. They do not burn, which a timber floor would.', at: [9.0, 1.7, -6.0] },
     { label: 'Private chapel', note: 'About four metres by six, with a dome on a drum of eight sides. The curved end with the altar looks to the east.', at: [6.1, 5.2, 4.3] },
-    { label: 'Yard with a well', note: 'Every house at Corinth had its well or cistern. The yard, not the street, is where the work of the house was done.', at: [-1.6, 0.9, 3.6] },
+    { label: 'Yard with a well', note: 'Wells and cisterns are common in the houses at Corinth. The yard, not the street, is where the work of the house was done.', at: [-1.6, 0.9, 3.6] },
     { label: 'Old stones at the gate', note: 'Pieces of ancient marble and big blocks of soft limestone, picked from the ruins of the Roman town, make the door frame.', at: [-2.0, 2.9, 9.8] },
   ],
   build(b) {

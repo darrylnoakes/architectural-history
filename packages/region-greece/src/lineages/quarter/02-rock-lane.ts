@@ -17,14 +17,14 @@ export const rockLane: BuildingDef = {
   date: 'about 1400 to 1822',
   summary:
     'For centuries much of Corinth’s town was on the rock, behind the castle walls. These are six small houses on a slope, a lane of steps between them. Each has a store or stable below, entered from the lower side, and one room above, reached by steps from the yard. ' +
-    'Nicholas of Marthoni, an Italian notary who came through in 1395, found small houses with many empty places among them, and not more than fifty families. In 1676 George Wheler saw the rock well covered with houses; people of the lower town kept a second house there, to be safe from raiders. ' +
+    'Nicholas of Marthoni, an Italian notary who came through in 1395, found poor houses, much open ground and about fifty homes. In 1676 George Wheler saw the rock well covered with houses; many were ruined, but people of the lower town kept a second house there, to be safe from raiders. ' +
     'Ruined houses still lie all over the hill. Most of what can be seen is Ottoman or Venetian, so the houses here are shown in that later form.',
   materials: ['grey limestone of the rock', 'reused blocks and tile', 'curved clay tiles', 'timber floors'],
   lookFor: [
     { label: 'Two storeys below, one above', note: 'The slope gives each house a lower room at the front. The back wall of that room is partly the rock itself.', at: [4.9, 2.4, 7.95] },
     { label: 'Cistern mouth', note: 'The rock has springs, but most houses lived from rain. Wheler saw many cisterns, and French surveyors about 1830 counted some 300.', at: [10, 0.6, 5.4] },
     { label: 'Stepped lane', note: 'Too steep and narrow for a cart. Loads came up on donkeys and on backs.', at: [0, 1.1, -0.2] },
-    { label: 'Empty house', note: 'A roofless shell among the lived-in ones, as Nicholas of Marthoni describes. Its stones will mend the others.', at: [-4.9, 4.6, -6] },
+    { label: 'Empty house', note: 'A roofless shell among the lived-in ones. Wheler saw many ruined houses here in 1676. Its stones will mend the others.', at: [-4.9, 4.6, -6] },
     { label: 'Small openings', note: 'Little windows with wooden shutters and no glass. They kept out wind and winter rain.', at: [2.9, 3.4, 7.95] },
   ],
   modelledOn:

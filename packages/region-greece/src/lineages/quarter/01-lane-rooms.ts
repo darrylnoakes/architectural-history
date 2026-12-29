@@ -13,10 +13,10 @@ export const laneRooms: BuildingDef = {
   id: 'lane-rooms',
   name: 'Rooms along a lane',
   style: 'Middle Byzantine, reused ruins',
-  date: 'about 1100',
+  date: 'eleventh century',
   summary:
     'Five rooms of about four metres by five, side by side against a Roman wall that nobody has had to build. Each has one door, one tiled slope for a roof and a clay floor. Cooking and washing were done outside. ' +
-    'At Corinth three such rooms, about 4.5 metres square, stood in the 1000s against the old speakers’ platform in the market place. Their excavator took them for shops, and thought that owners of shops and workshops often lived in small rooms on the premises. ' +
+    'At Corinth three such rooms, about 4.5 metres square, stood in the 1000s against the old speakers’ platform in the market place. Their excavator took them for shops, and thought it probable that some owners of shops and workshops lived in small rooms on the premises. ' +
     'That a row like this housed poorer families is a reasonable reading of that evidence, not a proved one.',
   materials: ['rubble with broken tile', 'mud brick', 'curved clay tiles', 'reused Roman blocks'],
   lookFor: [
@@ -27,7 +27,7 @@ export const laneRooms: BuildingDef = {
     { label: 'Straight joints', note: 'The party walls and roofs do not line up, because the rooms were added one at a time.', at: [2.1, 3.1, 0.2] },
   ],
   modelledOn:
-    'The rooms against the Bema at Corinth, dated to the 11th century by coins in their walls (R. L. Scranton, Corinth XVI, 1957). The row of five, the roofs, the hearths and the gutter’s course are inferred.',
+    'The rooms against the Bema at Corinth, dated to the 11th century, chiefly by one coin of Alexios I (1081 to 1118) in a wall; it may belong to a repair, and the rooms may be older (R. L. Scranton, Corinth XVI, 1957). The row of five, the roofs, the hearths and the gutter’s course are inferred.',
   influences: [],
   build(b) {
     const h = hand(b), cut = b.cutaway;

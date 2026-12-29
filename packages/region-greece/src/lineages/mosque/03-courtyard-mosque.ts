@@ -16,7 +16,7 @@ export const courtyardMosque: BuildingDef = {
     'Beside it is a school of religion, a medrese: a paved court with a row of small cells for the students and a larger heated room for lessons. The rents and the lands given with such a building paid for the teacher, the lamps and the poor.',
   materials: ['dressed grey limestone', 'clay tiles on the domes', 'marble columns', 'timber galleries and doors', 'plaster'],
   modelledOn:
-    'The mosque at Nafplio called Vouleftiko, the parliament house, with the medrese beside it, made smaller to fit the plot. Older accounts date it about 1730. The Greek Ministry of Culture says late 18th or early 19th century, and a study of the records says that Ragıp Pasha finished it between 1818 and 1820. This stage stands for the type and takes a middle date. The fallen porch is known from a drawing of 1834 by Ludwig Lange. No minaret is shown, because the repair contract of 1825 does not name one. The court is simplified, and the hearths in the cells are assumed.',
+    'The mosque at Nafplio called Vouleftiko, the parliament house, with the medrese beside it, made smaller to fit the plot. Older accounts date it about 1730. The Greek Ministry of Culture says late 18th or early 19th century, and a study of the records says that Ragıp Pasha finished it between 1818 and 1820. This stage stands for the type and takes a middle date. The fallen porch is known from a drawing of 1834 by Ludwig Lange. The real mosque had one minaret, gone by 1834; its traces show on the wall towards the court, and the model leaves it out. The real medrese has three storeys, the upper two largely rebuilt about 1834. The court is simplified, and the hearths in the cells are assumed.',
   lookFor: [
     { label: 'Fine grey stone', note: 'Limestone blocks in level courses with thin joints. The other mosques of the town are of softer stone and brick.', at: [CX - 5, 6.4, F + 0.1] },
     { label: 'Court of cells', note: 'Each door and chimney is one student’s room. The large room at the front end was for lessons.', at: [6.4, 2.4, -1] },
@@ -27,7 +27,7 @@ export const courtyardMosque: BuildingDef = {
   ],
   revisions: [
     { year: 1825, note: 'The parliament of the Greek rising meets in the hall from September 1825 to the spring of 1826. The engineer Theodoros Vallianos had mended the building. He put in three curved rows of seats, a chair for the president and galleries for the public. A flag flew while the members sat. In 1834 Theodoros Kolokotronis was tried here. A court, a prison and a school used the building in turn.' },
-    { year: 1910, note: 'The porch has fallen. It is said to have come down in an earthquake early in the 20th century; the year is not certain. Its three arches can still be traced on the front wall.' },
+    { year: 1910, note: 'The porch has fallen. It is said to have come down in an earthquake early in the 20th century. One account gives 1910; the year is not certain. Its three arches can still be traced on the front wall.' },
     { year: 1999, note: 'Restoration, begun in 1994, is finished. The hall is used for talks and concerts, and the rooms below as a gallery of the town.' },
   ],
   build(b) {

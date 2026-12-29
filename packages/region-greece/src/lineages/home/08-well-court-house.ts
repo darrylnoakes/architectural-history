@@ -13,15 +13,15 @@ export const wellCourtHouse: BuildingDef = {
     'The walls are rubble in clay, eked out with broken tile and with cut stones from the ruins below.',
   materials: ['rubble in clay', 'broken tile', 'reused marble and poros', 'timber', 'curved roof tiles'],
   lookFor: [
-    { label: 'Well', note: 'Wells stood in the courts and rooms of these houses. One of them at Corinth was filled in during the late 1200s.', at: [0.2, 0.7, 0.6] },
+    { label: 'Well', note: 'Wells stood in the courts and rooms of these houses. One at Corinth, emptied in 2009, had been filled in under the Franks, after 1210.', at: [0.2, 0.7, 0.6] },
     { label: 'Sunk jars', note: 'Two storage jars are buried to the neck in the floor of the court, which keeps oil and grain cool.', at: [-1.7, 0.3, 2.3] },
-    { label: 'Outside stair', note: 'Stairs at Corinth rose from the court, not inside the rooms.', at: [-0.2, 1.8, -2.9] },
+    { label: 'Outside stair', note: 'Few stairs were found at Corinth. Robert Scranton supposed that most stood outside, as at Mystras.', at: [-0.2, 1.8, -2.9] },
     { label: 'Old stones at the door', note: 'The jambs are pieces of older buildings, one still showing its carving.', at: [-0.4, 1.4, 7.15] },
   ],
   modelledOn:
-    'Generic, after houses in the centre of Corinth published by Robert Scranton in 1957, and a court house south of the South Stoa, first dug by Henry Robinson in 1961 and again under Guy Sanders from 2007. That one began in the 1000s and grew to nine spaces round a court with a hearth, a well, sunk jars and stabling. The model is smaller and simpler. Ovens are reported less often than wells.',
+    'Generic, after houses in the centre of Corinth published by Robert Scranton in 1957, and a court house south of the South Stoa, first dug by Henry Robinson in the early 1960s and again under Guy Sanders from 2007. That one had suites of rooms round a court with a well, and a field report dates the court to about 1080 to 1120. The model is smaller and simpler. Sunk jars are common at Corinth. Scranton found few clear traces of built stoves, so the oven here is assumed.',
   revisions: [
-    { year: 1150, note: 'The front room is now a store of glazed bowls for sale, and a vat for treading grapes has been built in the court. The Norman raid of 1147 left few traces in the houses. The trades are known at Corinth; giving both to this house is assumed.' },
+    { year: 1150, note: 'The front room is now a store of glazed bowls for sale, and a vat for treading grapes has been built in the court. Scranton saw the mark of the Norman raid of 1147 in some rebuilding nearby; that this house escaped is assumed. The trades are known at Corinth; giving both to this house is assumed.' },
   ],
   build(b) {
     const s = hand(b), cut = b.cutaway, late = b.since(1150), X = 5.45, zb = -7.2, zr = -3.4, za = 3.7, zf = 7.15, low = 1.9;

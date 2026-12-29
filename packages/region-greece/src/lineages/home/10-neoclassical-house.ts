@@ -22,7 +22,7 @@ export const neoclassicalHouse: BuildingDef = {
     'Generic, after streets of the kind that survive in Nafplio, Argos and Aigio, built between about 1840 and 1910. It copies no single house. The plan with a hall through the middle and two rooms on each side is common; the furniture is assumed.',
   influences: ['munich-athens'],
   revisions: [
-    { year: 1886, note: 'The rear roof has flat Marseilles tiles, pressed by machine and hooked to each other. That they came first to the back of this house is assumed.' },
+    { year: 1886, note: 'The rear roof has flat Marseilles tiles, pressed by machine and hooked to each other. No record was found of when such tiles first reached Corinth. The year, and their place at the back of this house, are assumed.' },
   ],
   build(b) {
     const s = hand(b), cut = b.cutaway, X = 5.2, zb = -2.9, zm = 0.1, zf = 6.9, F = 0.45, H1 = 3.7, H2 = size(b, 'h', 6.5, 6.9, 6.7), Hw = cut ? 5.5 : H2;

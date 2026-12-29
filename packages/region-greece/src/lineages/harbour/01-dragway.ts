@@ -12,9 +12,9 @@ export const dragway: BuildingDef = {
   style: 'Archaic Greek engineering',
   date: 'about 600 BC',
   summary:
-    'A paved road, the Diolkos, crossed the neck of land between the two gulfs, so that a load could be hauled over instead of sailing round the Peloponnese. ' +
+    'A paved road, now called the Diolkos, crossed the neck of land between the two gulfs, so that a load could be hauled over instead of sailing round the Peloponnese. ' +
     'It is laid in squared blocks of soft limestone, and two grooves 1.6 m apart kept the wheels in line. ' +
-    'Letters cut on the blocks and pottery date it to about 600 BC, in the time of the tyrants, though not every scholar accepts so firm a date. ' +
+    'It is usually put at about 600 BC, in the time of the tyrants, from pottery and letters cut on the blocks. Hans Lohmann argues for a much later date, since some of the blocks are reused. ' +
     'Ancient writers mention warships hauled across only a few times. Building stone and heavy goods, much of it Corinth’s own, were its likelier use.',
   materials: ['poros limestone blocks', 'timber', 'rope'],
   modelledOn:

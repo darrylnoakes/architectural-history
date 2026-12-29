@@ -23,20 +23,20 @@ export const currantVilla: BuildingDef = {
     'In the open view the right-hand side wall and the roof over it are taken away.',
   materials: ['plastered rubble and brick', 'factory-made flat tiles', 'wrought iron', 'coloured glass', 'sawn timber', 'marble'],
   modelledOn:
-    'No single house. It stands for the villas that merchants built along the south shore of the Gulf, at Corinth, Kiato, Aigio and Patras, between about 1870 and the fall of the currant trade in 1893. Those of new Corinth were mostly lost in the earthquake of 1928, so that one still standing there would be a rare thing. ' +
-    'The tower, the veranda and the stable are typical parts put together for this model. Its use by a garrison in the war and as a gallery later is what happened to many such houses, and is not the record of one.',
+    'No single house. It stands for the houses that rich families built in the currant towns along the south shore of the Gulf in the later nineteenth century. Some survive at Aigio and Patras. That new Corinth had a villa like this is assumed. The earthquake of 1928 left few buildings standing there, so one still there today would be a rare thing. ' +
+    'The tower, the veranda and the stable are typical parts put together for this model. Its use by a garrison in the war, as let rooms and as a gallery later is assumed, and is not the record of any one house.',
   influences: ['currants-england'],
   lookFor: [
     { label: 'Tower room', note: 'One square room higher than the rest, with windows on all sides. From here an owner could see the gulf, the road and his drying floors.', at: [-5.0, 12.2, 7.6] },
     { label: 'Veranda with coloured glass', note: 'An iron and timber room with small panes of red, blue, green and yellow. Factory glass was now cheap enough to play with.', at: [2.4, 2.8, 9.0] },
-    { label: 'Flat red tiles', note: 'Pressed, interlocking tiles first came by ship from Marseilles. They are lighter than the old round ones and all alike.', at: [-0.6, 10.6, 3.4] },
-    { label: 'Fretwork eaves', note: 'A border cut with a mechanical saw hangs from the edge of the roof, a fashion copied from Swiss chalets and railway stations.', at: [0.6, 8.5, 6.95] },
+    { label: 'Flat red tiles', note: 'Pressed, interlocking tiles, named after Marseilles, where many were made. They are lighter than the old round ones and all alike. No record of their first use here was found.', at: [-0.6, 10.6, 3.4] },
+    { label: 'Fretwork eaves', note: 'A border cut with a mechanical saw hangs from the edge of the roof, in the manner of Swiss chalets.', at: [0.6, 8.5, 6.95] },
     { label: 'Stable', note: 'Room for a carriage and two horses behind the house, on its own gate.', at: [4.6, 2.4, -8.4] },
   ],
   revisions: [
-    { year: 1943, note: 'The house has been requisitioned for officers of the occupation, Italian first and then German. The shutters stay closed. On the garden wall someone has painted slogans at night, shown here only as strokes. German parachute troops had taken the canal bridge on 26 April 1941. Italian and German garrisons held the town until October 1944, when the retreating Germans blew in the sides of the canal and blocked it with wreckage.' },
-    { year: 1950, note: 'The house has been given back and is let by the room. The shutters are open again, the slogans are under a coat of whitewash, and washing hangs in the yard. There is less money for paint.' },
-    { year: 1995, note: 'The town has bought and repaired the house and opened it as a gallery. There is a ramp beside the steps, a banner by the door, lamps in the garden, and pictures on white walls inside. The stable sells tickets.' },
+    { year: 1943, note: 'The house has been requisitioned for officers of the occupation, Italian first and then German. This is assumed for the model. The shutters stay closed. On the garden wall someone has painted slogans at night, shown here only as strokes. German parachute troops had taken the canal bridge on 26 April 1941. Italian and German garrisons held the town until October 1944, when the retreating Germans blew in the sides of the canal and blocked it with wreckage.' },
+    { year: 1950, note: 'The house has been given back and is let by the room. The shutters are open again, the slogans are under a coat of whitewash, and washing hangs in the yard. There is less money for paint. All this is assumed.' },
+    { year: 1995, note: 'The town has bought and repaired the house and opened it as a gallery. There is a ramp beside the steps, a banner by the door, lamps in the garden, and pictures on white walls inside. The stable sells tickets. This too is assumed.' },
   ],
   build(b) {
     const cut = b.cutaway, war = b.since(1943) && !b.since(1950), after = b.since(1950) && !b.since(1995), gallery = b.since(1995);

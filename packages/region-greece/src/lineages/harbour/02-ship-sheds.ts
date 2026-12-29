@@ -20,13 +20,13 @@ export const shipSheds: BuildingDef = {
   summary:
     'A warship was built light, and it rotted and grew heavy if it lay in the water. So it was hauled out, stern first, on a stone slip under a roof. ' +
     'Four slips lie side by side here, with lines of plain columns between them and one tiled gable over each pair. ' +
-    'Xenophon mentions the roofs of the ship sheds at Lechaion, the harbour of Corinth, in the fighting of 392 BC. Nothing of them has been found, so the form is taken from Zea, a harbour of Athens at Piraeus. ' +
-    'Thucydides says that the first triremes in Greece were built at Corinth.',
+    'Xenophon mentions the roofs of the ship sheds at Lechaion, the harbour of Corinth, in the fighting of 392 BC. No remains of them have been identified, so the form is taken from Zea, a harbour of Athens at Piraeus. ' +
+    'Thucydides passes on a report that the first triremes in Greece were built at Corinth.',
   materials: ['poros limestone', 'timber roof', 'fired clay tiles', 'grease on the slips'],
   modelledOn:
     'The ship sheds at Zea, Piraeus (Zea Harbour Project), for the lines of columns about 6.5 m apart. The length of 38 m is set by one ship; sheds at Zea in the fourth century BC reached nearly 89 m and are thought to have held two, end to end. The height, the walls and the tiles are assumed',
   lookFor: [
-    { label: 'Slip', note: 'A long ramp of stone running down into the water. Greased timbers on it let a crew drag the ship up.', at: [-3.25, 0.5, 4] },
+    { label: 'Slip', note: 'A long ramp of stone running down into the water. Greased timbers laid on it are assumed, to help a crew drag the ship up.', at: [-3.25, 0.5, 4] },
     { label: 'Rows of columns', note: 'Plain shafts without flutes carry the roof and leave each ship just enough room. Taller rows stand under the ridges and lower ones under the gutter.', at: [0, 4, 17.6] },
     { label: 'Ram', note: 'A bronze casing at the waterline, made to break the side of another ship. It was the main weapon of a trireme.', at: [3.25, 0.4, 18] },
     { label: 'Trireme', note: 'About 37 m long, with some 170 rowers on three levels. No wreck of one is known: the model follows the reconstruction Olympias of 1987.', at: [3.25, 3.4, 8] },

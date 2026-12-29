@@ -13,13 +13,13 @@ export const courtAndPorchHouse: BuildingDef = {
     'Guests were received in a dining room by the street, the andron, so that they saw little of the household.',
   materials: ['sun-dried mud brick', 'poros stone', 'lime plaster', 'timber', 'curved roof tiles'],
   lookFor: [
-    { label: 'Court open to the south', note: 'Houses at Corinth had their court in the south or the middle, so that the low winter sun reached the rooms behind.', at: [-0.6, 0.6, 1.5] },
+    { label: 'Court open to the south', note: 'The court lay in the south or the middle of the plot where it could, so that the low winter sun reached the rooms behind.', at: [-0.6, 0.6, 1.5] },
     { label: 'Pastas', note: 'The porch across the back of the court. Three wooden posts carry its roof.', at: [0, 2.3, -0.4] },
     { label: 'Corner dining room', note: 'The andron. A raised border round the walls carries the couches, and the floor in the middle is of pebbles.', at: [3.4, 0.6, 5.4] },
     { label: 'Blank street wall', note: 'Light comes from the court. The few windows to the street are small and high.', at: [-2.8, 1.7, 7.35] },
   ],
   modelledOn:
-    'Generic. Remains of houses at Corinth show tiled roofs, a court and in some a pastas or an andron, but no common plan, and few plans are whole. The arrangement is taken from the houses of Olynthus in northern Greece, dug by David Robinson between 1928 and 1938, which are larger, about 17 m square. The upper storey, the posts and the wall heights are reconstructed.',
+    'Generic. Remains of houses at Corinth show courts, an andron in two of them and a possible pastas in one, but no common plan, and few plans are whole. The arrangement is taken from the houses of Olynthus in northern Greece, dug by David Robinson between 1928 and 1938, which are larger, about 17 m square. The upper storey, the posts and the wall heights are reconstructed.',
   revisions: [
     { year: -300, note: 'The andron has a pebble mosaic, dark and light, in place of its plain floor. Such floors were laid in richer houses of the 300s BC. That this house had one is assumed.' },
   ],

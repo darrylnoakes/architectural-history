@@ -8,7 +8,7 @@ export const oilMerchantHouse: BuildingDef = {
   date: 'about 1270 BC',
   summary:
     'Below the citadel stands a house built on a terrace of great rough blocks. Its lower floor is a passage with a row of store rooms full of oil jars. The family lives above, behind walls of timber and mud brick, in rooms with painted plaster. ' +
-    'The people who dug the model for it called it the house of an oil merchant. Clay tablets found there list oil, wool and spices in the script of the palace, so the master may have been an official who looked after palace goods, and not a trader at all. ' +
+    'The people who dug the model for it called it the house of an oil merchant. Clay tablets found there and in the houses beside it list oil, wool and spices in the script of the palace, so the master may have been an official who looked after palace goods, and not a trader at all. ' +
     'In the open view the upper rooms on the right are taken away, so that the stores can be seen from above.',
   materials: ['rough limestone blocks', 'mud brick laced with timber', 'painted lime plaster', 'earth roof on beams and reeds'],
   modelledOn:

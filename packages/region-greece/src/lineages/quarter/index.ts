@@ -5,7 +5,7 @@
 // surface. Every stage is mirrored left to right on about half the plots by its seed.
 //
 //  id               from   size                 stands
-//  lane-rooms       1100   22.8 x 17.6 x 5.0    free-standing against its own Roman wall
+//  lane-rooms       1050   22.8 x 17.6 x 5.0    free-standing against its own Roman wall
 //  rock-lane        1400   23.4 x 17.8 x 8.0    free-standing, only on the rock, inside the castle wall
 //  suburb-houses    1829   23.4 x 17.6 x 6.0    row: its row end is blank, its other end is a street corner
 //  refugee-houses   1925   23.6 x 17.8 x 5.5    row of plots; windows in the outer ends (9.1 high from 1975)
@@ -59,7 +59,7 @@ const lineage: Lineage = {
   role: 'Homes put up in rows or stacks for people who had little, from rooms among ruins to refugee streets and flats built on shares.',
   plotSize: [24, 18],
   stages: [
-    { from: 1100, builtUntil: 1290, end: catalans1312, def: laneRooms },
+    { from: 1050, builtUntil: 1290, end: catalans1312, def: laneRooms },
     { from: 1400, builtUntil: 1790, end: war1822, def: rockLane },
     { from: 1829, builtUntil: 1840, end: renewedBy(1925), def: suburbHouses },
     { from: 1925, builtUntil: 1935, def: refugeeHouses },

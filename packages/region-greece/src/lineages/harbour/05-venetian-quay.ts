@@ -21,10 +21,10 @@ export const venetianQuay: BuildingDef = {
   style: 'Venetian military building',
   date: '1713',
   summary:
-    'Venice took the Morea, as the Peloponnese was called, from the Ottomans between 1685 and 1687 and held it with a fleet. This store kept sails, rope, arms and biscuit dry behind thick walls. ' +
+    'Venice took the Morea, as the Peloponnese was called, from the Ottomans between 1685 and 1687 and held it with a fleet. This store kept the fleet’s gear dry behind thick walls; sails, rope, arms and biscuit are likely, but no list was found. ' +
     'It is symmetrical and almost bare, with its one effort at show in the row of five heavy arches. ' +
     'The model follows the naval store at Nafplio, built in 1713 under Agostino Sagredo, as a Latin inscription on its front records. That building stands on the main square and not on the water: the quay is ours. ' +
-    'An Ottoman army retook the Morea in 1715. The store later served as a barracks and has been a museum since the early twentieth century.',
+    'An Ottoman army retook the Morea in 1715. The store later served as a barracks and became a museum in 1926 or the early 1930s; sources differ.',
   materials: ['poros limestone', 'marble panel', 'timber floors', 'curved clay tiles'],
   modelledOn: 'The naval store of 1713 on Syntagma Square, Nafplio, now the archaeological museum, at its full size of about 33.5 by 13.7 m. The number and form of the windows and the goods inside are simplified',
   lookFor: [

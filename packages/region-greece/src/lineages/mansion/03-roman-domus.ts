@@ -13,13 +13,13 @@ export const romanDomus: BuildingDef = {
   materials: ['rubble and brick in mortar', 'fresco on lime plaster', 'stuccoed stone columns', 'mosaic', 'marble', 'clay tiles'],
   modelledOn:
     'A house in the Panayia Field at Corinth, just south-east of the forum, dug from 1995 on by the American School of Classical Studies under Charles Williams and Guy Sanders. The house of about 300 is known best: at least two columned courts, a long ornamental pool, two rooms with geometric mosaics, a room with a marble floor, two fountains, and nine small statues of gods in a plain room, published by Lea Stirling in 2008. It was not uncovered in full, and the model rearranges its parts on a smaller plot. ' +
-    'Paintings of the early first and the middle of the third century come from earlier houses on the same ground. The plan of the house in the year 70 is therefore assumed. The real house burnt down some time after 360, and the cause is not known.',
+    'Paintings of the early first and the middle of the third century come from earlier houses on the same ground. The plan of the house in the year 70 is therefore assumed. The real house burnt down some time after 360, perhaps in an earthquake that no writer records.',
   influences: ['roman-colony'],
   lookFor: [
     { label: 'Painted panels', note: 'Tall fields of red and white over a dark foot. Painted plaster of the early first century was found under the later house; the layout here is a guess.', at: [-11.1, 2.0, 3.0] },
     { label: 'Columned court', note: 'Plain columns of stuccoed stone carry the eaves. The court gives light and air to every room, since the outside walls have few windows.', at: [0, 2.4, 0.9] },
     { label: 'Middle hall', note: 'The best room stands wide open to the court on one side and to the garden on the other. After about 300 it has a floor of marble slabs and a fountain.', at: [0, 2.2, -3.0] },
-    { label: 'Behind the house', note: 'A kitchen garden at first. From about 300 a second court with columns stands here, round a narrow pool about eight metres long. Such a pool was called a euripus, after the strait beside Euboea.', at: [0, 0.6, -9.4] },
+    { label: 'Behind the house', note: 'A kitchen garden at first. From about 300 a second court with columns stands here, round a long narrow pool. In the real house the pool lay in a space of its own. Such a pool was called a euripus, after the strait beside Euboea.', at: [0, 0.6, -9.4] },
     { label: 'Street front', note: 'Rubble and brick under white stucco. The windows are high and barred, and the door is the only thing that shows the owner’s rank.', at: [0, 3.2, 12.9] },
   ],
   revisions: [

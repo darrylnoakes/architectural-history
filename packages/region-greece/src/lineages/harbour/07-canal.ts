@@ -36,23 +36,23 @@ export const canal: BuildingDef = {
   date: '1882 to 1893',
   summary:
     'A straight cut through the isthmus joins the two gulfs at sea level, without locks, and spares ships the voyage round the Peloponnese. ' +
-    'Nero began one in AD 67 and gave up within months. Work started again in 1882 to the plans of Béla Gerster, for a company formed by István Türr. It ran out of money, and a Greek company finished the canal in 1893. ' +
-    'It is 6.3 km long and only 24.6 m wide at the water, too narrow for most ships by the time it opened, and its walls slip. ' +
-    'German parachute troops took the canal bridge on 26 April 1941. Italian and German garrisons held the town until October 1944, when the retreating Germans blew in the sides of the canal and blocked it with wreckage.',
+    'Nero began one in AD 67, and the work stopped at about the time of his fall in 68. Work started again in 1882 to the plans of Béla Gerster, for a company formed by István Türr. It ran out of money, and a Greek company finished the canal in 1893. ' +
+    'It is 6.3 km long and only 24.6 m wide at the water, too narrow for many ships, and its walls slip. ' +
+    'German parachute troops took the canal bridge on 26 April 1941, and it blew up in the fighting. Italian and German garrisons held the town until October 1944, when the retreating Germans blew in the sides of the canal and blocked it with wreckage.',
   materials: ['limestone and marl, cut through', 'masonry banks', 'iron lattice'],
   modelledOn:
     'The Corinth Canal at its deepest part, much reduced: the model is 40 m long, 14 m wide at the water and 24 m high, where the real walls rise to about 79 m. The proportions of the slot are kept. The first bridge and its replacements are simplified, since no drawing of them was found',
   lookFor: [
-    { label: 'Walls of rock', note: 'The sides stand nearly upright, which saved digging. Water and the wash of ships loosen them, and falls have closed the canal many times, most lately from 2021 to 2023.', at: [8.7, 14, 8.6] },
+    { label: 'Walls of rock', note: 'The sides stand nearly upright, which saved digging. Water and the wash of ships loosen them, and falls have closed the canal many times. Slides in 2021 led to repairs that have shut it for months at a time since.', at: [8.7, 14, 8.6] },
     { label: 'Beds and faults', note: 'The cut shows the layers of an old sea floor. Where the bands step up or down, the ground has slipped along a fault.', at: [-8.5, 12.5, 10] },
-    { label: 'Bridge', note: 'Road and railway crossed at the top on one span. The real one hung about 45 m above the water.', at: [9.9, 23.6, 2.6] },
+    { label: 'Bridge', note: 'Road and railway crossed together on one steel bridge until 1941. The bridges of today hang about 45 m above the water.', at: [9.9, 23.6, 2.6] },
     { label: 'Masonry banks', note: 'Stone facing at the water’s edge protects the foot of the rock from the waves of passing ships.', at: [7, 0.2, 16] },
     { label: 'Small ship', note: 'Larger ships are towed through by a tug, with little room to spare on either side.', at: [0, 1.6, 9] },
   ],
   influences: ['suez-panama'],
   revisions: [
-    { year: 1944, note: 'October 1944: the bridge is down, the sides have been blown in, and railway wagons lie in the cut. About 130 wagons and six locomotives were thrown in; the model shows three wagons.' },
-    { year: 1948, note: 'Cleared by engineers of the United States Army from late 1947, the canal takes small ships again from July 1948. New bridges replace the lost ones. A pale scar marks the fall.' },
+    { year: 1944, note: 'October 1944: the bridges put up after the fighting of 1941 are down, the sides have been blown in, and railway wagons lie in the cut. One count gives 130 wagons and six locomotives thrown in; the model shows three wagons.' },
+    { year: 1948, note: 'Cleared by engineers of the United States Army from late 1947, the canal takes small ships again from July 1948 and all traffic from that autumn. New bridges replace the lost ones. A pale scar marks the fall.' },
   ],
   build(b) {
     const fallen = b.since(1944), clear = b.since(1948), blocked = fallen && !clear;
