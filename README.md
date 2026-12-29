@@ -86,7 +86,7 @@ Nine regions are built:
   hotel on the corniche. When the High Dam ends the flood, red-brick frame houses go up over the
   fields along every road and canal, and an aluminium smelter stands in the desert.
 - **Israel**: a town of the inner coastal plain where the road from Egypt to Damascus crosses the
-  road from Jaffa up to Jerusalem, 3300 BC to today. 135 buildings. It is two towns, and then a
+  road from Jaffa up to Jerusalem, 3300 BC to today. 138 buildings. It is two towns, and then a
   third. The first is on a mound above a spring: a walled village, a Canaanite city behind an
   earth rampart with a row of standing stones, a governor's house under Egypt, and a border town
   of Israel and Judah with a chambered gate, pillared houses and a tunnel down to the water. The
@@ -155,7 +155,7 @@ packages/
   region-japan/      And for Japan: 120 buildings in seventeen lineages.
   region-india/      And for India: 124 buildings in eighteen lineages.
   region-egypt/      And for Egypt: 125 buildings in eighteen lineages.
-  region-israel/     And for Israel: 135 buildings in twenty lineages.
+  region-israel/     And for Israel: 138 buildings in twenty lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.
