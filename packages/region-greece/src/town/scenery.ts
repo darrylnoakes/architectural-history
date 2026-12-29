@@ -236,6 +236,8 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
       for (let gz = z0; gz < z1; gz += 6) {
         const [x, z, k, rot, s] = [gx + (r() - 0.5) * 4.5, gz + (r() - 0.5) * 4.5, r() / full, r() * 6.28, r()];
         if (k > 1 || !near(x, z, 9)) continue;
+        // (the ground of the refugees' tents of 1922 is kept clear in those years)
+        if (a < 1925 && c > 1922 && x > -60 && x < -2 && z > -384 && z < -342) continue;
         const y = ground(x, z);
         const f = frame(x, y + 0.01, z, rot);
         if (k < 0.08) place(x, z, 1) && oven(L, f);

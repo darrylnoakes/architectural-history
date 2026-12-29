@@ -95,6 +95,7 @@ export const roads: Road[] = [
     ...(i ? [trodden('way-w2', [[X.west, z], [X.south, z]], 0.9, CITY, 1450), trodden('way-w2-again', [[-181, z], [X.south, z]], 0.9, 1680, 1862)] : []),
   ]),
   r('lane-w0', 'lane', [[X.west, 120], [X.south, 120]], -650, 95),
+  trodden('way-w3-yard', [[-179, 238.5], [-182, 243], [-190, 249], [-204, 249], [-218, 240]], 0.6, 1680, 1862),
   trodden('way-w0', [[X.west, 120], [X.south, 120]], 0.6, 1050, 1430),
   r('lane-stoa', 'lane', [[X.south, 238.5], [E1, 238.5]], -650, 410),
   r('lane-stoa-late', 'lane', [[X.south, 238.5], [108, 238.5]], 410, 600),

@@ -74,7 +74,7 @@ const pieces: Plot[] = [
   only('market', 'agora-stalls', 38, 124, S, ['stalls-by-the-spring', 'forum-shops', 'workshop-lane'], { hero: true, ruinFor: 160 }),
   only('market', 'south-stoa', -5, 205.4, N, ['south-stoa'], { since: -300, ruinFor: 330 }),
   only('hall', 'council-hall', -108, 160, E, ['hypostyle-hall'], { since: -460, until: -40 }),
-  only('temple', 'podium-temple', -112, 160, E, ['podium-temple'], { since: 20, ruinFor: 260 }),
+  only('temple', 'podium-temple', -111.2, 160, E, ['podium-temple'], { since: 20, ruinFor: 260 }),
   only('hall', 'forum-basilica', 92, 160, W, ['julian-basilica'], { since: 10, until: 410 }),
   only('gate', 'forum-arch', X.harbour, 122, N, ['forum-arch'], { since: 15, ruinFor: 204 }),
   only('mansion', 'domus-1', 62, 208, N, ['roman-domus'], { since: 70, ruinFor: 150 }),
