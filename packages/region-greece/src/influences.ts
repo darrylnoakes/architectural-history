@@ -106,9 +106,9 @@ export const influences: Influence[] = [
     text: 'Provincial mosques across the Balkans follow a type settled in the Ottoman capitals: a cube, a single dome, a porch of small domes and a pencil minaret. The Ottoman dome owes a debt to the Byzantine churches of the city.',
   },
   {
-    id: 'venetian-bastions', year: 1711, dir: 'in', place: 'Venice', region: 'italy', at: [45.43, 12.35],
+    id: 'venetian-bastions', year: 1700, dir: 'in', place: 'Venice', region: 'italy', at: [45.43, 12.35],
     title: 'Walls against guns',
-    text: 'Venetian engineers bring the angled bastion, first worked out in Italy about 1500. Palamidi above Nafplio, built from 1711 to 1714 as a chain of separate forts, is among the last large works of the republic. It fell to the Ottomans the year after.',
+    text: 'Venetian engineers, in the Morea from 1687 to 1715, bring the angled bastion, first worked out in Italy about 1500. Palamidi above Nafplio, built from 1711 to 1714 as a chain of separate forts, is among the last large works of the republic. It fell to the Ottomans the year after.',
   },
   {
     id: 'ottoman-house', year: 1720, dir: 'in', place: 'Istanbul and Bursa', at: [40.18, 29.06],
