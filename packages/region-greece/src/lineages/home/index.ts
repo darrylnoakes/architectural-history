@@ -1,4 +1,49 @@
+// Notes for the town plan
+//
+// Plot 12 x 16, front to the lane on +Z. Sizes are width x depth x height in metres, as built with eaves.
+// Nothing here is dug below ground: jars, wells and basins stop at the surface, so any level plot will do.
+// Hands: every house is mirrored on about half the plots by its seed.
+//
+//  id                     from   size                 stands
+//  village-house         -2700    8.6 x 10.8 x 3.1    crowded: may touch neighbours at the sides and back
+//  long-house            -2000   10.9 x 14.5 x 5.6    free-standing, may be turned; space all round
+//  mycenaean-house       -1400   10.4 x 13.5 x 3.4    close, with a lane of 1 m; blank sides
+//  oval-house             -950    9.2 x 11   x 5.6    free-standing, scattered; open ground between
+//  court-and-porch-house  -480   11.5 x 15.5 x 6.7    row: blank side walls at x 5.45, eaves to 5.75
+//  colony-house             20   11.4 x 15.4 x 5.2    row: the shop needs a street in front
+//  well-court-house       1050   11.4 x 15.1 x 6.3    row, back to back; a narrow lane in front is enough
+//  ottoman-yard-house     1680   11.6 x 15.6 x 7.0    in its own garden; groups of 10 to 20, fields between
+//  neoclassical-house     1850   11.2 x 15.6 x 8.4    row: front at z 6.9, step and balcony reach z 7.8
+//  earthquake-house       1930   11.2 x 15.6 x 6.3    detached; windows on all four sides (9.3 high from 1965)
+//
+// Facing: court-and-porch-house wants its court to the south, so its front (+Z) should face south or near it.
+// The others may face any way. The long houses should not line up.
+//
+// Neighbours: the row houses (-480, 20, 1050, 1850) look best in runs of three or more. Keep earthquake-house
+// out of the middle of a row, and do not set neoclassical-house against its side windows.
+//
+// Plots: village-house, long-house and mycenaean-house belong near the citadel; oval-house to
+// ottoman-yard-house on the terrace of the old city; neoclassical-house and earthquake-house there and in the
+// new town. Do not give one plot both neoclassical-house and earthquake-house unless the older one is to be
+// lost in 1928: neoclassical-house has no end here and stands today. For plots where it fell, end it there
+// with `quake1928` and let earthquake-house follow in 1930.
+//
+// Ends: tiles2200 burnt ruin; the mycenaean plots empty about 1080 BC and the oval ones about 650 BC (both
+// dates are conventions); mummius146 ruin, empty until 20; plague542 ruin, then bare until 1050, since no
+// house plan is known; catalans1312 ruin, bare until 1680; war1822 ruin until 1850.
+
 import type { Lineage } from '@ah/kit';
+import { catalans1312, mummius146, plague542, renewedBy, tiles2200, war1822 } from '../../ends';
+import { villageHouse } from './01-village-house';
+import { longHouse } from './02-long-house';
+import { mycenaeanHouse } from './03-mycenaean-house';
+import { ovalHouse } from './04-oval-house';
+import { courtAndPorchHouse } from './05-court-and-porch-house';
+import { colonyHouse } from './06-colony-house';
+import { wellCourtHouse } from './07-well-court-house';
+import { ottomanYardHouse } from './08-ottoman-yard-house';
+import { neoclassicalHouse } from './09-neoclassical-house';
+import { earthquakeHouse } from './10-earthquake-house';
 
 const lineage: Lineage = {
   id: 'home',
@@ -6,7 +51,21 @@ const lineage: Lineage = {
   name: 'Town House',
   role: 'What an ordinary family lived in, from a thick-walled house of 2700 BC to a tiled house with a balcony and a concrete one after the earthquake.',
   plotSize: [12, 16],
-  stages: [],
+  stages: [
+    { from: -2700, builtUntil: -2300, end: tiles2200, def: villageHouse },
+    { from: -2000, builtUntil: -1600, end: renewedBy(-1400), def: longHouse },
+    // the town thins out over a century: the year is a convention
+    { from: -1400, builtUntil: -1250, end: { year: -1080, fate: 'ruin', note: 'Left empty as the town shrank in the century after the palaces. The year is approximate.' }, def: mycenaeanHouse },
+    // no whole house plan of the 600s BC is known here
+    { from: -950, builtUntil: -750, end: { year: -650, fate: 'cleared', note: 'Cleared as houses with square rooms round a yard took over. No whole plan of that time is known here, so the plot is left empty.' }, def: ovalHouse },
+    { from: -480, end: mummius146, def: courtAndPorchHouse },
+    { from: 20, end: plague542, def: colonyHouse },
+    { from: 1050, end: catalans1312, def: wellCourtHouse },
+    { from: 1680, builtUntil: 1815, end: war1822, def: ottomanYardHouse },
+    // the keeper of the plot: some stand today
+    { from: 1850, builtUntil: 1915, def: neoclassicalHouse },
+    { from: 1930, builtUntil: 1940, def: earthquakeHouse },
+  ],
 };
 
 export default lineage;
