@@ -68,7 +68,7 @@ const lineage: Lineage = {
   id: 'farm',
   kind: 'farm',
   name: 'Farmstead',
-  role: 'Those who worked the plain, from a tower among vines to a currant farm and an orange grove.',
+  role: 'Those who worked the plain, from a tower among vines and a medieval long house to a currant farm and an orange grove.',
   plotSize: [34, 34],
   stages: [
     { from: -320, builtUntil: -220, end: mummius146, def: towerFarm }, // the house is 18 x 16 m, on a plot of 34 x 34

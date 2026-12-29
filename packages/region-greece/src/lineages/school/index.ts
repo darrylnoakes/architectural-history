@@ -29,7 +29,7 @@ const lineage: Lineage = {
   id: 'school',
   kind: 'culture',
   name: 'School',
-  role: 'Where the state has taught the town’s children, in one standard plan after another since 1829.',
+  role: 'Where the state has taught the town’s children, in one standard plan after another since 1830.',
   plotSize: [30, 26],
   stages: [
     { from: 1830, builtUntil: 1860, end: renewedBy(1905), def: mutualSchool },
