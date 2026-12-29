@@ -15,10 +15,10 @@ export const mutualSchool: BuildingDef = {
   summary:
     'One teacher could run a hall of a hundred children or more, because the older ones taught the rest. The method came from England by way of France, and in July 1830 the government of Ioannis Kapodistrias made it the rule for Greece. An official table of early 1831 counts 31 such schools in the Peloponnese, with 2,664 pupils. ' +
     'Greeks had schools before this, but the pupils sat in houses, church porches and monasteries, and no schoolroom older than this one is known here. ' +
-    'At Corinth lessons were first held in an old mosque that had been a barracks. A new school was begun late in 1830, was half up in April 1831, and then stopped for want of money. Argos got a hall built for the purpose. This one follows Argos outside and the official manual inside; the small gable over the door is assumed.',
+    'At Corinth lessons were first held in an old mosque that had been a barracks. A new school was begun late in 1830, was half up in April 1831, and then stopped for want of money. Argos got a hall built for the purpose. This one follows Argos outside and the official manual inside. The small gable over the door, the yard with its well and the privy are assumed.',
   materials: ['rubble stone and limewash', 'dressed stone at the corners', 'curved clay tiles on a timber roof', 'pine benches and boards'],
   modelledOn:
-    'Generic. The long low front, tiled roof and corner stones follow old photographs of the mutual school at Argos (1831, De Vaud and Zavos). The inside follows Ioannis Kokkonis’ manual of 1830, made after the French one of Sarazin.',
+    'Generic. The long low front, tiled roof and corner stones follow old photographs of the mutual school at Argos (1831, De Vaud and Zavos), which is larger, 27.5 by 15 m. The inside follows Ioannis Kokkonis’ manual of 1830, made after the French one of Sarazin.',
   influences: ['lancaster-school', 'french-engineers'],
   lookFor: [
     { label: 'One long room', note: 'All classes share it. The manual allows a width of nine or ten metres at most and reckons 0.38 m of bench for each child, so a hall this size would seat about 200.', at: [3, 1.3, -5] },
@@ -29,7 +29,7 @@ export const mutualSchool: BuildingDef = {
     { label: 'Gable over the door', note: 'A small temple gable for a building of the new state. It is assumed: the school at Argos has a plain door.', at: [0, 4.35, ZF + 0.3] },
   ],
   revisions: [
-    { year: 1881, note: 'A decree of September 1880 ended the method. Each class now had a teacher to itself, and needed a room. Partition walls divided the hall in three, and two windows became doors. The school at Argos was divided too, at a date not known to us; the details here are assumed.' },
+    { year: 1881, note: 'A decree of September 1880 brought in teaching by classes. Each class was to have a teacher to itself, and needed a room. Partition walls divided the hall in three, and two windows became doors. The school at Argos was divided in 1894 to 1895; the date and the details here are assumed.' },
   ],
   build(b) {
     const cut = b.cutaway, divided = b.since(1881), lime = P.limewash, stone = P.porosStone, wood = P.pine, low = G + 0.75;

@@ -13,8 +13,8 @@ export const interwarSchool: BuildingDef = {
   style: 'Greek modern movement',
   date: '1932',
   summary:
-    'After the earthquake of April 1928 the town needed new schools, and the whole country was building them. The government of Eleftherios Venizelos took a loan from Sweden, and 3,167 school buildings went up between August 1928 and 1932. ' +
-    'Most were small village schools to older plans. About 330 larger ones, in towns, were in the new manner: white walls, flat roofs, wide windows and open galleries. Young architects in the ministry’s own office drew them, Nikolaos Mitsakis and Patroklos Karantinos among them, while George Papandreou was minister of education. ' +
+    'After the earthquake of April 1928 the town needed new schools, and the whole country was building them. Under the government of Eleftherios Venizelos 3,167 school buildings went up between August 1928 and 1932, helped by a Swedish loan of 1930. ' +
+    'Most were small village schools to older plans. About 330 were larger ones in towns, and many of these were in the new manner: white walls, flat roofs, wide windows and open galleries. Young architects in the ministry’s own office drew them, Nikolaos Mitsakis and Patroklos Karantinos among them, while George Papandreou was minister of education. ' +
     'When modern architects from all over Europe held their congress in Athens in 1933, they were taken to see the schools. This one is an example of the kind; no school of the programme at Corinth has been checked for it.',
   materials: ['reinforced concrete frame and slabs', 'brick or stone infill, plastered white', 'steel windows', 'terrazzo stairs'],
   modelledOn:
@@ -28,7 +28,7 @@ export const interwarSchool: BuildingDef = {
     { label: 'Open gallery', note: 'At the back, along the north side. Every classroom opens on it, so air can pass right through the rooms.', at: [-5, F1 + 1, ZG] },
   ],
   revisions: [
-    { year: 1941, note: 'German parachute troops took the canal bridge on 26 April 1941, and Italian and German garrisons held the town until October 1944. Armies took over many school buildings in occupied Greece as quarters. That this one was among them is assumed: hence the wire, the sandbags and the darkened windows.' },
+    { year: 1941, note: 'German parachute troops took the canal bridge on 26 April 1941, and Italian and German garrisons held the town until October 1944. In occupied Greece the armies took over many schools as barracks, stores and hospitals. That this one was among them is assumed: hence the wire, the sandbags and the darkened windows.' },
     { year: 1946, note: 'Lessons are held here again. The wire and sandbags are gone, the windows are clear, and there is a basketball ring in the yard. The date and the ring are assumed.' },
   ],
   build(b) {

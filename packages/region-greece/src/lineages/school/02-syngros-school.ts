@@ -14,11 +14,11 @@ export const syngrosSchool: BuildingDef = {
   date: 'c. 1905',
   summary:
     'Schools of this pattern stand in towns and villages all over southern Greece. The engineer Dimitrios Kallias, who had trained at Ghent, drew standard plans for one, two, four and six classes, after French rules of 1880. This is the plan for four, approved in July 1898. ' +
-    'People still call them Syngros schools, after the banker Andreas Syngros, who left money for schools when he died in 1899. The historian Eleni Kalafati found that his gift had still not been spent in 1926. All 407 schools built between 1898 and 1911 were paid for from school fees. ' +
-    'They were the best most places had seen: a dry raised floor, high rooms, light from one side. In 1910 they still held only about one school in nine; most classes met in rented houses. A new law dropped the plans in 1911.',
+    'People often call them Syngros schools, after the banker Andreas Syngros, who left money for schools when he died in 1899. The historian Eleni Kalafati found that his gift had still not been spent in 1926. The 407 schools the state built between 1898 and 1911 were paid for from education fees. ' +
+    'They gave a dry raised floor, high rooms and light from one side. In 1910 they still held only about one school in nine; some six in ten were in rented buildings. A new law led to other plans in 1911. The teachers’ rooms at the front of the wings and the fittings of the yard are assumed here.',
   materials: ['stone walls, plastered', 'poros and marble dressings', 'flat Marseilles tiles', 'timber windows and floors'],
   modelledOn:
-    'Kallias’ plan for four classes, and the schools built from it at Vytina (1900), Markopoulo (1904), Karystos (1905) and Leonidio (1908). The size is close to the plan but not measured from it. No school of this plan is confirmed at Corinth; smaller ones stand in the Argolid, as at Didyma (1900).',
+    'Kallias’ plan for four classes, and the schools built from it at Vytina (1900), Markopoulo (1904), Karystos (1905) and Leonidio (1908). The size is close to the plan but not measured from it. No school of this plan is confirmed at Corinth; smaller ones were built in the Argolid, as at Didyma (1900).',
   influences: ['munich-athens'],
   lookFor: [
     { label: 'Tall windows in groups', note: 'Each is 1.10 m wide and 3.30 m high. The rules wanted light from the pupils’ left, so that a writing hand threw no shadow on the page.', at: [W1 + 0.1, S + 1.7, -6.6] },

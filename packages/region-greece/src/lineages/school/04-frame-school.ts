@@ -14,7 +14,7 @@ export const frameSchool: BuildingDef = {
   date: 'c. 1976',
   summary:
     'Children stayed at school longer, families were moving into the towns, and the state had to build fast. From 1962 this was the work of the Schools Building Organisation, which used standard types over and over, in every kind of place. ' +
-    'The parts are few: a frame of concrete posts and beams left bare, thin brick walls between them, classrooms all alike in a row, and outside galleries instead of corridors. A study of the architects of the time says that a straight row of rooms on an outside gallery was the only plan the Organisation would accept. New types came in during the 1970s, but the rooms inside changed little. ' +
+    'The parts are few: a frame of concrete posts and beams left bare, thin brick walls between them, classrooms all alike in a row, and outside galleries instead of corridors. A student study made at Athens in 2012 says that in the 1960s a row of rooms on an outside gallery was the only plan the Organisation would accept, though Takis Zenetos won an exception for a round school. New types came in during the 1970s, but the rooms inside changed little. ' +
     'This one is an example of the kind, not one school.',
   materials: ['bare reinforced concrete', 'hollow brick, plastered', 'steel windows and rails', 'asphalt'],
   modelledOn: 'Generic, after the schools built by the Schools Building Organisation in the 1960s and 1970s. The arrangement round the court is assumed.',

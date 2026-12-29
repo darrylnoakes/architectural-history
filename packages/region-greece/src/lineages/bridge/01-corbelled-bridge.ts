@@ -51,7 +51,7 @@ export const corbelledBridge: BuildingDef = {
     'It is a bank of unworked limestone boulders, laid without mortar, with one narrow opening near the middle. ' +
     'The opening is not a true arch: its sides lean in course by course until one stone can close the gap. ' +
     'Low kerbs edge the roadway. Chariots are known from paintings and palace records, and the width, the kerbs and the easy line suggest that this road was made for them. ' +
-    'Four such bridges are known near Arkadiko, on a road usually traced from Tiryns to Epidauros.',
+    'Four such bridges are known near Arkadiko, on a road usually traced from Mycenae and Tiryns to Epidauros.',
   materials: ['unworked limestone boulders', 'small stones as wedges', 'earth and stone filling'],
   modelledOn:
     'The bridge at Arkadiko, also called Kazarma, about 1300 to 1190 BC: 22 m long, 5.6 m wide at the foot, 4 m high, with a roadway about 2.5 m wide. It still stands and is still used. The model keeps the length and the widths. The opening is widened from about 1 m to 2 m to suit this bed, and about a third of the height is hidden below the gravel',

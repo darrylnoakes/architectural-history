@@ -17,10 +17,10 @@ export const romanArchBridge: BuildingDef = {
     'The colony lays a paved road south, and one round arch of cut stone takes it over the torrent. ' +
     'Each block of the arch is a wedge, so its own weight locks it in place and it can leap 8 m where a stone beam would crack. ' +
     'Timber held the blocks up until the keystone was in. The way is level over the arch and comes down gently at both ends. ' +
-    'No Roman road bridge of this date is known here, so this one is assumed. Bridges of the same time are known close by: Hadrian’s aqueduct from Stymphalos to Corinth, of the 120s, crossed its valleys on many, and 22 could still be counted in the 1990s.',
+    'No Roman road bridge of this date is known here, so this one is assumed. Bridges of the same time are known close by: Hadrian’s aqueduct from Stymphalos to Corinth, begun about 125 or 130, crossed its valleys on many, and 22 could still be counted in the 1990s.',
   materials: ['poros blocks', 'lime mortar, rubble and brick inside', 'hard limestone paving'],
   modelledOn:
-    'Generic. The width of 5.3 m, the level middle and the sloping ends follow the road bridge at Eleusis, dated to about 125 and found by Ioannis Travlos in 1950, which has four arches and is of a harder stone; the faces of squared blocks over a core of rubble and mortar follow the best of the aqueduct bridges, at Stroggylo, as published by Yannis Lolos in 1997',
+    'Generic. The width of 5.3 m, the level middle and the sloping ends follow the road bridge at Eleusis, dated to about 125 and found by Ioannis Travlos in 1950, which has four arches and is of a harder stone; the faces of squared blocks over a core of rubble and mortar follow the best of the aqueduct bridges, at Stroggylo, published by William Biers in 1978 and Yannis Lolos in 1997, though its own date is debated',
   lookFor: [
     { label: 'Round arch', note: 'Part of a half circle, its feet hidden in the gravel. The old bridge of boulders here had no true arch.', at: [2.8, 0.7, 3.4] },
     { label: 'Keystone', note: 'The top wedge, set last. With it in place the arch stands without its timber frame.', at: [2.85, 1.8, 0] },

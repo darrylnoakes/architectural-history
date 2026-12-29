@@ -18,8 +18,8 @@ export const motorwayViaduct: BuildingDef = {
   date: '2008 to 2017',
   summary:
     'The motorway does not come down to the torrent at all. Two separate decks, one for each direction, stay level 8 m up on round piers, and the flood passes far below. ' +
-    'A road from Athens to Corinth opened in 1962 and was widened to a motorway in the 1990s. A contract that took effect in August 2008 gave a private company the work of finishing it to Patras in return for the tolls. The crisis stopped the work for some years, and the last part opened in April 2017. ' +
-    'European funds paid for a share. An old humpbacked bridge has been left underneath.',
+    'A new road from Athens to Corinth opened in the early 1960s and was later made into a motorway. A contract that took effect in August 2008 gave a private company the work of finishing it to Patras in return for the tolls. Work stopped in 2011, when the banks held back their loans, and began again after December 2013. The road opened in April 2017, and the last works were finished later that year. ' +
+    'European Union funds paid a share. An old humpbacked bridge has been left underneath.',
   materials: ['prestressed concrete beams', 'reinforced concrete piers', 'asphalt', 'aluminium and clear plastic screens'],
   modelledOn: 'Generic, of the kind on the motorway from Corinth to Patras. It is a short sample, 60 m long, cut off at both ends through the banks of rolled earth on which the road runs on',
   lookFor: [

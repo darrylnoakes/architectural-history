@@ -52,7 +52,7 @@ export const ironBridge: BuildingDef = {
   style: 'Railway-age engineering',
   date: '1886',
   summary:
-    'The railway reached Corinth in 1885 and Nafplio in 1886, and it brought a new way to cross a torrent: girders riveted up from many small bars and set on stone walls in a few days. ' +
+    'The railway reached Corinth in 1885 and Nafplio in 1886, and it brought a new way to cross a torrent: girders riveted up from many small bars and set on stone walls. ' +
     'Here the same kind of girder carries a road for carts. The government of Charilaos Trikoupis was building carriage roads at the time as well as railways. ' +
     'The way is nearly flat again, for the first time since the Roman bridge.',
   materials: ['riveted iron, painted', 'poros abutments', 'timber deck'],
@@ -67,7 +67,7 @@ export const ironBridge: BuildingDef = {
   influences: ['railway-france'],
   revisions: [
     { year: 1928, note: 'Steel plates cover the planks where wheels run, and there is an iron handrail. Motor cars and lorries spread through the country in the 1920s. The alteration is typical, not recorded.' },
-    { year: 1944, note: 'One girder has been blown down into the bed, and timber trestles hold up that side. Both the German army and Greek resistance groups broke railways and bridges in the Peloponnese, above all during the German withdrawal in the autumn of 1944. This damage is an example, not a recorded case.' },
+    { year: 1944, note: 'One girder has been blown down into the bed, and timber trestles hold up that side. As the German army left the Peloponnese in September and October 1944 it blew up railway bridges, among them the viaduct at Achladokambos and the bridge over the Corinth canal. This damage is an example, not a recorded case.' },
   ],
   build(b) {
     b.noCollide();
