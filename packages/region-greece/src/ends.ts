@@ -83,7 +83,7 @@ export const sgouros1210: StageEnd = {
 /** The destruction of the Frankish quarter. */
 export const catalans1312: StageEnd = {
   year: 1312, fate: 'ruin',
-  note: 'About 1312 the Frankish quarter of Corinth was destroyed and mostly not rebuilt. The excavators connect it with a raid by the Catalan Company, the mercenaries who had just seized Athens; an earthquake in 1300 had already done harm. The lower town stayed small for centuries.',
+  note: 'About 1312 the Frankish quarter of Corinth was badly damaged. The excavators connect this with a raid by the Catalan Company, the mercenaries who had just seized Athens; an earthquake in 1300 had already done harm. Pottery shows that people went on using the quarter, but the lower town shrank and stayed small for centuries.',
 };
 /** The Venetian conquest. */
 export const venice1687: StageEnd = {

@@ -128,7 +128,7 @@ export const influences: Influence[] = [
   {
     id: 'french-engineers', year: 1829, dir: 'in', place: 'Paris', region: 'france', at: [48.85, 2.35],
     title: 'Straight lines from the École',
-    text: 'Stamatis Voulgaris of Corfu, who had served in the French army, plans the suburb of Pronoia at Nafplio and draws a plan for Argos. Engineers of the French expedition to the Morea of 1828 to 1833 survey the land and rebuild forts, roads and quays.',
+    text: 'Stamatis Voulgaris of Corfu, who had served in the French army, plans the suburb of Pronoia at Nafplio and in 1828 is asked for a plan of Argos; the one followed there, of 1831, is by a German engineer, Rudolf de Borroczyn. Engineers of the French expedition to the Morea of 1828 to 1833 survey the land and rebuild forts, roads and quays.',
   },
   {
     id: 'lancaster-school', year: 1830, dir: 'in', place: 'London and Paris', region: 'england', at: [51.5, -0.1],

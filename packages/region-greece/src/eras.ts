@@ -103,9 +103,9 @@ export const eras: Era[] = [
     id: 'hellenistic', name: 'Under the Macedonian Garrison', from: -338, to: -146,
     tagline: 'Long porches, great theatres and a foreign guard',
     summary:
-      'Philip of Macedon beats the Greek cities in 338 BC, and his successors keep soldiers on the rock, one of the "fetters of Greece", for most of a century. ' +
+      'Philip of Macedon beats the Greek cities in 338 BC, and his successors keep soldiers on the rock, one of the "fetters of Greece", for most of the time until about 196 BC. ' +
       'Kings and rich men pay for building on a scale the cities had not known: a porch 165 metres long, theatres for thousands, guest houses, stadiums. ' +
-      'In 243 BC the city joins the Achaean League. The League’s war with Rome ends in 146 BC with the city sacked.',
+      'In 243 BC the city joins the Achaean League, is given back to Macedon about twenty years later, and rejoins about 196. The League’s war with Rome ends in 146 BC with the city sacked.',
     traits: ['The long stoa in two orders', 'The great theatre', 'Pebble mosaics', 'The first true arches'],
     materials: ['Poros in white stucco', 'Pebbles', 'Painted plaster', 'Corinthian tiles'], color: 0x7a6aa0,
     env: { streets: 'track', treeCover: 0.21, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 250, built: [...CITY, ...HARBOUR], fieldSize: [26, 34], farmed: 0.95 },
@@ -170,8 +170,8 @@ export const eras: Era[] = [
     tagline: 'Pointed arches, and a long retreat',
     summary:
       'The Crusaders take the rock in 1210, and French lords rule from castles with Latin bishops and monks beside them. ' +
-      'The lower town prospers until about 1312, when a quarter of it is destroyed. ' +
-      'The rock passes to a Florentine banker’s family in 1358, to the Greek despots of Mystras in 1395, for four years to the Knights Hospitaller, and in 1458 to the Ottoman sultan. Plague, raids and Albanian settlers change the countryside.',
+      'The lower town prospers until about 1312, when its Frankish quarter is badly damaged. ' +
+      'The rock passes to a Florentine banker’s family in 1358, to the Greek despots of Mystras in 1395, to the Knights Hospitaller from 1397 to 1404, and in 1458 to the Ottoman sultan. Plague, raids and Albanian settlers change the countryside.',
     traits: ['A keep on the peak', 'A few pointed arches', 'Churches between two rites', 'Gate before gate'],
     materials: ['Rubble and tile', 'Poros', 'Spolia'], color: 0x5f6f8e,
     env: { streets: 'track', treeCover: 0.32, ground: LANE, fields: P.barleyField, fieldTones: GRAIN, extent: 150, built: [...REMNANT, ...ROCK], fieldSize: [24, 32], farmed: 0.55 },
@@ -181,7 +181,7 @@ export const eras: Era[] = [
     tagline: 'A garrison above, gardens below',
     summary:
       'Mehmed II takes the rock in 1458 and most of the Morea by 1460. A Muslim garrison and its families live in the castle, with mosques, baths and fountains. ' +
-      'Christians keep their churches, low and without domes to be seen, and pay a tax for it. ' +
+      'Christians keep their churches, low and without domes to be seen, and pay a poll tax as non-Muslims. ' +
       'The lower town is a scatter of houses in gardens and corn. A good deal of what is known comes from travellers such as Evliya Çelebi, in 1668.',
     traits: ['Domed mosques and baths', 'Fountains given for piety', 'Low churches', 'Houses in walled gardens'],
     materials: ['Rubble', 'Lead and tile', 'Timber and plaster', 'Spolia'], color: 0x3f7f72,
@@ -194,7 +194,7 @@ export const eras: Era[] = [
       'Venice conquers the Morea from 1685 and has Corinth by 1687. Muslims leave or are baptised, settlers are brought in, and everything is counted and mapped. ' +
       'Its engineers spend heavily on forts: Palamidi above Nafplio is built in 1711 to 1714. ' +
       'In 1715 an Ottoman army retakes the whole country in a hundred days or so. The rock falls that July after a short siege.',
-    traits: ['Angled bastions', 'Barracks and naval stores', 'Mosques used as Catholic churches', 'The first census and maps'],
+    traits: ['Angled bastions', 'Barracks and naval stores', 'Mosques used as Catholic churches', 'A census and survey maps'],
     materials: ['Squared stone', 'Brick arches', 'Curved tiles'], color: 0xa33b4a,
     env: { streets: 'track', treeCover: 0.29, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 170, built: [...OLD_TOWN, ...ROCK], fieldSize: [26, 34], farmed: 0.6 },
   },
@@ -204,7 +204,7 @@ export const eras: Era[] = [
     summary:
       'The Ottomans return, and large estates pass to a few Muslim families and Greek notables. Rich houses carry their upper rooms out over the street. ' +
       'In 1770 a rising encouraged by Russia fails, and Albanian troops plunder the country for nine years. ' +
-      'Currants for England begin to pay. European travellers come to draw the temple, and by the 1790s five of its twelve standing columns have been pulled down.',
+      'More currants are grown for sale to England. European travellers come to draw the temple. Twelve of its columns stood in 1766; by 1795 there are seven, four of the others pulled down to make room for new buildings.',
     traits: ['Projecting upper rooms', 'The bey’s house and garden', 'Landlords’ farms', 'Khans for mule trains'],
     materials: ['Rubble', 'Timber frame and plaster', 'Curved tiles'], color: 0x9a7b2f,
     env: { streets: 'cobble', treeCover: 0.27, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 180, built: [...OLD_TOWN, ...ROCK], fieldSize: [26, 36], farmed: 0.7 },
