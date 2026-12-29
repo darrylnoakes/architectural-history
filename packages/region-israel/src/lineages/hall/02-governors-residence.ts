@@ -9,7 +9,7 @@ export const governorsResidence: BuildingDef = {
   summary:
     'An official in the name of the king of Egypt lives and works in this square house: he collects the grain and wine that the district owes, hears disputes and keeps the road open for messengers. Below are stores and a hall with two columns that rises through both floors; above are the living rooms and a porch open to the breeze. ' +
     'Texts: about 1350 BC three rulers of Gezer, Milkilu, one whose name is read Ba’lu-shipti or Ba’lu-danu, and Yapahu, wrote to Pharaoh on clay tablets found at Amarna in Egypt. They were local men who called themselves his servants. ' +
-    'Digs: no house of an Egyptian governor has been found at Gezer, and it is not known that one lived there. In the open view the roof of the hall is taken off.',
+    'Digs: R. A. S. Macalister uncovered a large building at Gezer that some have taken for an Egyptian residence; others date it centuries earlier. It is not known that a governor lived there. In the open view the roof of the hall is taken off.',
   materials: ['mud brick laid on clean sand', 'mud plaster, whitewashed at the door', 'carved and painted limestone', 'cedar columns and beams'],
   modelledOn:
     'The residence at Aphek, 25 km to the north, excavated by Moshe Kochavi between 1972 and 1985: about 17 metres square, with walls 1.4 metres thick, two long stores, a stair and two wine presses outside. It burnt about 1230 BC, and a letter from Ugarit in Syria, asking an official named Haya about a delivery of wheat, lay in the ruins. Its ground floor was of stone. The mud brick on sand and the hall with two columns follow the governors’ houses at Beth Shean; the porch upstairs is inferred',

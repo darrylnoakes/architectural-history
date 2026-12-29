@@ -175,7 +175,7 @@ export const railwayStation: BuildingDef = {
     'The track was narrow, with one metre between the rails, and the first engines came from the Baldwin works in Philadelphia. ' +
     'The station is a tall house of squared stone with a red tiled roof. The master lived over his office, the waiting room was at one side, and parcels were kept at the other. Pilgrims, soap, oil and oranges went through it.',
   materials: ['dressed limestone', 'Marseilles roof tiles', 'timber shutters', 'iron water tank', 'steel rails on broken stone'],
-  modelledOn: 'The first stations of the Jaffa to Jerusalem railway, at Ramla and Lydda. The size and plan are typical and not a record of either. A bomb laid by the Irgun wrecked Ramla’s old building in May 1947; Lydda’s first station still stands and houses an ambulance station',
+  modelledOn: 'The first stations of the Jaffa to Jerusalem railway, at Ramla and Lydda. The size and plan are typical and not a record of either. A bomb wrecked Ramla’s old building in May 1947, in the Jewish underground’s campaign against British rule (later accounts name the Irgun); Lydda’s first station is said to stand still, as an ambulance station',
   influences: ['marseilles-tiles'],
   revisions: [
     { year: 1920, note: 'The British army had relaid the main line for its own trains. In the first half of 1920 the narrow track to Jerusalem was rebuilt too, to the standard gauge of 1.435 m, so larger engines and carriages now call here.' },

@@ -29,12 +29,12 @@ export const soapWorks: BuildingDef = {
   style: 'Ottoman Palestine, vaulted stone',
   date: 'about 1750',
   summary:
-    'Olive oil, lime and the ash of desert plants, boiled for days in a copper vat, make a hard white soap. The heavy work is on the ground floor, under thick cross vaults; upstairs is one long airy room, where the hot soap was poured over the whole floor, cut into bars and built into hollow towers to dry for two or three months. ' +
-    'Bedouin brought the ash from east of the Jordan, and the soap went by camel to Egypt. Such works belonged to a few rich families, who also lent farmers money against next year’s oil. ' +
-    'Work here went on until 1948. In July of that year most of the town’s Arab inhabitants, the owners and workers among them, were expelled on the Israeli army’s order, and the building passed to a state custodian.',
+    'Olive oil, lime and the ash of desert plants, boiled for days in a copper vat, make a hard white soap. The heavy work is on the ground floor, under thick cross vaults; upstairs is one long airy room, where the hot soap was poured over the whole floor, cut into bars and built into hollow towers to dry for a month or more, often three. ' +
+    'Bedouin brought the ash from east of the Jordan, and the soap went by camel to Egypt. The French traveller Volney, in the 1780s, saw a soap works at Ramla that sent nearly all it made to Egypt. Such works belonged to a few rich families, who also lent farmers money against next year’s oil. ' +
+    'Work here went on until 1948. In July of that year Israeli forces took the town, and most of its Arab inhabitants, the owners and workers among them, were expelled on the Israeli army’s order; the building passed to a state custodian.',
   materials: ['limestone', 'lime plaster', 'copper', 'timber', 'iron'],
   modelledOn:
-    'The soap works of Nablus, 45 km to the north-east, which had thirty to forty of them and where some still stand and one or two still work. The trade is recorded at Lydda, Ramla and Jaffa too, and two Ottoman soap works have been uncovered at Jaffa. In Lod the oil and soap works of the Hassuna family, with its mills and presses, still stands and has been empty since the late 1940s. The arrangement here follows Nablus; the size is that of a middling works.',
+    'The soap works of Nablus, 45 km to the north-east, which had thirty to forty of them and where some still stand and a few still work. The trade is recorded at Lydda, Ramla and Jaffa too, and two Ottoman soap works have been uncovered at Jaffa. In Lod the works of the Hassuna family, which made olive oil, sesame oil and soap, still stands with its mills and presses and has been empty since the late 1940s. The arrangement here follows Nablus; the size is that of a middling works.',
   influences: ['ottoman-manner'],
   revisions: [
     { year: 1900, note: 'About 1900 an iron screw press and a steam boiler with a brick chimney were added in the yard, and the wooden press went.' },
@@ -44,7 +44,7 @@ export const soapWorks: BuildingDef = {
   lookFor: [
     { label: 'Boiling vat', note: 'Copper below and masonry above, over a furnace fed with crushed olive stones. One boiling took about a week.', at: [RX, 1.9, 8.2] },
     { label: 'Oil wells', note: 'Seven plastered cisterns under the paving, each with a small round mouth, held the oil bought at the harvest.', at: [RX + 0.2, 0.5, 0.4] },
-    { label: 'Drying floor', note: 'The whole upper storey. Soap was spread on the floor about as thick as a hand is wide, then marked, stamped and cut.', at: [LX, Y1 + 0.35, 8.6] },
+    { label: 'Drying floor', note: 'The whole upper storey. Soap was spread on the floor a few centimetres thick, then marked, stamped and cut.', at: [LX, Y1 + 0.35, 8.6] },
     { label: 'Towers of soap', note: 'Bars stacked in rings with gaps between them, narrowing to the top, as tall as a man. The air goes up through the middle.', at: [LX, Y1 + 1.9, 0.2] },
     { label: 'Domed roof', note: 'Six low swellings, one over each cross vault, plastered so that the winter rain runs off to a cistern.', at: [LX, Y1 + 5.8, -8.2] },
     { label: 'Olive mill', note: 'A mule or a donkey walked round and round, turning the stone. Many works pressed part of their own oil.', at: [8.2, 1.7, -7.6] },

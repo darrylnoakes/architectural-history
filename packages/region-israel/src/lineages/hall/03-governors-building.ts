@@ -9,7 +9,7 @@ export const governorsBuilding: BuildingDef = {
   summary:
     'Officers of the king in the hills, of Jerusalem and later of Israel, work and store supplies in this building beside the town gate. Dressed blocks are kept for the corners, the doors and the tower, with field stone between them and mud brick above. ' +
     'Texts: the First Book of Kings says that Pharaoh burnt Gezer and gave it as a dowry to his daughter, Solomon’s wife, and that Solomon built it anew. No text of the time itself names the builder. ' +
-    'Digs: a public building of about 19 by 12 metres stood just west of the gate of Gezer in the 900s BC. Visitors’ books call it Solomon’s palace; its finders say only that it was official. In the open view the roof of the rooms behind the court is taken off.',
+    'Digs: a public building of about 19 by 12 metres stood just west of the gate of Gezer in the 900s BC. Visitors’ books call it Solomon’s palace; its finders say only that it was official. Some scholars put the royal buildings called Solomonic in the 800s BC and not the 900s. In the open view the roof of the rooms behind the court is taken off.',
   materials: ['dressed limestone in headers and stretchers', 'field stone', 'mud brick, plastered', 'cedar and oak beams', 'crushed chalk paving'],
   modelledOn:
     'The building west of the gate at Gezer, called Palace 10,000 by William Dever and fully excavated by Steven Ortiz and Samuel Wolff between 2006 and 2017: at least fifteen small rooms round a court, partly divided by a wall of dressed blocks. The porch and the upper floor are inferred. The volute capitals are not from Gezer, where none has been found, but from Megiddo, Hazor, Samaria and Ramat Rahel, and most of those are later than 900 BC',
@@ -17,12 +17,12 @@ export const governorsBuilding: BuildingDef = {
   lookFor: [
     { label: 'Volute capital', note: 'Two curls rising from a triangle, probably a palm tree made simple. Capitals like this come from royal buildings at Megiddo, Hazor, Samaria and near Jerusalem. None is known from Gezer.', at: [-2.7, 3.3, -3.0] },
     { label: 'Headers and stretchers', note: 'Blocks laid with two short ends and one long side in turn, so that the wall is tied through. The Bible credits masons from Phoenicia, and the fashion is seen on both sides of the border.', at: [9.55, 3.6, -5.0] },
-    { label: 'Stair tower', note: 'The thick south-east corner at Gezer may have belonged to a tower that covered the gate. Here it holds the stair to the upper floor.', at: [6.9, 6.2, -2.6] },
+    { label: 'Stair tower', note: 'The model supposes a tower at this corner, covering the gate. It holds the stair to the upper floor.', at: [6.9, 6.2, -2.6] },
     { label: 'Row of long rooms', note: 'Narrow rooms side by side, as wide as a roof beam could cross. They were nearly empty when the building fell; one held a finely cut ivory game board.', at: [-4, 1.2, -13.6] },
     { label: 'Chalk court', note: 'Crushed chalk, wetted and beaten, sets almost like plaster. People from the villages waited here with what they owed.', at: [-3, 0.3, 5] },
   ],
   revisions: [
-    { year: -920, note: 'About 925 BC the building was thrown down, most probably in the campaign of Pharaoh Shoshenq, the Shishak of the Bible. At Gezer ordinary houses were then built over it. Here it is repaired for the king of Israel instead, which is a supposition: thinner walls, patches of field stone, one capital lost and a lower tower.' },
+    { year: -920, note: 'About 925 BC the building was thrown down, in its excavators’ view in the campaign of Pharaoh Shoshenq, the Shishak of the Bible. At Gezer ordinary houses were then built over it. Here it is repaired for the king of Israel instead, which is a supposition: thinner walls, patches of field stone, one capital lost and a lower tower.' },
   ],
   build(b) {
     const cut = b.cutaway, patched = b.since(-920);

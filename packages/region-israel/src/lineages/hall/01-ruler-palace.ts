@@ -9,10 +9,10 @@ export const rulerPalace: BuildingDef = {
   summary:
     'The ruler of a walled Canaanite town lives here with his household, his stores and his scribe, if he has one, and rules in his own name. Thick mud-brick walls on stone footings are plastered and whitewashed; the rooms stand round a paved court, and a porch on two wooden columns leads to the hall where he sits. ' +
     'Texts: Egyptian lists of the 1800s BC name rulers of towns in this country, and none of them is certainly Gezer. The name of the man who sat here is not known. ' +
-    'Digs: parts of a large building of this time were found on the mound of Gezer, too little to give a plan. The plan here follows palaces dug at other towns. In the open view the roofs of the hall and the stores are taken off.',
+    'Digs: no palace of this time has been dug whole at Gezer; the model supposes that its ruler had one, as other towns of its size did. The plan here follows palaces dug at other towns. In the open view the roofs of the hall and the stores are taken off.',
   materials: ['mud brick on field stone', 'lime plaster and whitewash', 'red earth paint', 'cedar and local timber', 'earth roofs'],
   modelledOn:
-    'No single building: the general plan of Middle Bronze Age palaces in Canaan, above all those of Aphek, 25 km to the north, and Lachish. Both were larger than this one, and parts of both are still not dug. The upper floor, the columns’ colour and the painted band are inferred',
+    'No single building: the general plan of Middle Bronze Age palaces in Canaan, above all those of Aphek, 25 km to the north, and Lachish. The size here is an assumption. The upper floor, the columns’ colour and the painted band are inferred',
   influences: [],
   lookFor: [
     { label: 'Court', note: 'The rooms take their light and air from the court, laid with lime plaster. People wait here, grain is measured and bread is baked.', at: [0, 0.6, 5.5] },

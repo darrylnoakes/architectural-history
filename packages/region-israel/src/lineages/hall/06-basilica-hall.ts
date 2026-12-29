@@ -12,7 +12,7 @@ export const basilicaHall: BuildingDef = {
     'Digs: nothing of Lydda’s public buildings is known for certain, and it is not known that it had a basilica. This one is supposed from towns of the same rank. In the open view the roof is taken off the nave and one aisle.',
   materials: ['limestone blocks', 'marble and limestone columns', 'plaster', 'timber trusses', 'fired clay tiles', 'mosaic and stone floors'],
   modelledOn:
-    'Civic basilicas of the same years at Ashkelon and Samaria. Both were far larger: this hall is a small provincial version, at less than half the length of either. The benches of the council in the apse are borrowed from council houses such as that of Ashkelon',
+    'Civic basilicas of the same years at Ashkelon and Samaria. Both were far larger: this hall is a small provincial version, about a third of the length of Ashkelon’s (about 115 m) and half of Samaria’s (about 68 m). The benches of the council in the apse are borrowed from council houses such as that of Ashkelon',
   influences: ['roman-city', 'basilica'],
   revisions: [
     { year: 380, note: 'By about 380 the emperors are Christian and the town has a bishop. The statues are gone from the hall and a cross is painted in the apse. In 415 fourteen bishops met in Diospolis and cleared the monk Pelagius of heresy; in which building is not recorded.' },

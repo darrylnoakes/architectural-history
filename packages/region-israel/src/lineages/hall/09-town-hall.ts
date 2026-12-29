@@ -11,7 +11,7 @@ export const townHall: BuildingDef = {
     'Records: the municipality was set up again after 1948, when most of the Arab inhabitants had been expelled. In 1967 its counters served immigrants from many countries, among them Morocco, Tunisia, Romania, Bulgaria, Turkey and India, and a smaller number of Arab citizens, both those who had stayed and families moved here from other places.',
   materials: ['reinforced concrete, left as it came from the boards', 'precast concrete sun breakers', 'aluminium windows', 'terrazzo and concrete paving'],
   modelledOn:
-    'The town hall of Bat Yam, by Alfred Neumann, Zvi Hecker and Eldar Sharon, won in competition in 1958 and finished about 1963: an upturned stepped pyramid round an inner court, with tall coloured light shafts on the roof. This one is plainer and has a single wedge on the roof. The town halls of Lod and Ramla are plainer still',
+    'The town hall of Bat Yam, by Alfred Neumann, Zvi Hecker and Eldar Sharon, won in competition in 1958 and finished about 1963: an upturned stepped pyramid round an inner court, with tall light shafts on the roof, which have since been removed. This one is plainer and has a single wedge on the roof. Lod and Ramla have town halls of their own, and the model is not a record of either',
   influences: [],
   lookFor: [
     { label: 'Floors that grow', note: 'The top floor is the widest. In a hot country a building that leans outward makes its own shade; it also needs heavy beams.', at: [16.2, 13.4, 5] },

@@ -241,7 +241,7 @@ export const junction: BuildingDef = {
   style: 'British military and Mandate railway building',
   date: 'c. 1920',
   summary:
-    'The British army laid a railway across Sinai behind its advance, and in February 1918 it reached Lydda, where it met the line from Jaffa to Jerusalem. The junction became the busiest in the country. A traveller could go to Cairo with one change of train at the Suez Canal, and an army line on from Haifa to Beirut was finished in 1942. ' +
+    'The British army laid a railway across Sinai behind its advance, and in February 1918 it reached Lydda, where it met the line from Jaffa to Jerusalem. The junction became the most important in the country. A traveller could go to Cairo with one change of train at the Suez Canal, and an army line on from Haifa to Beirut was finished in 1942. ' +
     'Arab and Jewish railwaymen worked here side by side, and joined in one union at times. In April 1946 they struck together with the post office. The main workshops were at Haifa. ' +
     'Lydda airport, 5 km north, was built from 1934 and opened in 1936.',
   materials: ['limestone', 'rolled steel', 'corrugated iron', 'concrete platforms', 'timber', 'cinders'],
@@ -255,7 +255,7 @@ export const junction: BuildingDef = {
     { label: 'Lattice posts', note: 'Light angle steel riveted into open posts holds up the long canopy. The parts came by ship and were bolted together here.', at: [2, 3.6, -2.7] },
     { label: 'Turntable', note: 'A steam engine runs best forwards. Two men could push it round on this balanced bridge and send it back the way it came.', at: [-5, 1.3, -21] },
     { label: 'Signal cabin', note: 'From this height the signalman saw every track. Levers inside pulled wires to the points and signals.', at: [-34, 5.4, 6.4] },
-    { label: 'Arcade', note: 'Round arches of plain squared stone give shade to the entrance. British officials liked the look of local stone, and it was cheap.', at: [7, 4.3, 21.6] },
+    { label: 'Arcade', note: 'Round arches of plain squared stone give shade to the entrance. Many public buildings of the British years were faced in the local stone.', at: [7, 4.3, 21.6] },
   ],
   build,
 };

@@ -16,8 +16,8 @@ export const oilWorks: BuildingDef = {
   date: 'about 680 BC',
   summary:
     'A workshop that made oil for sale, not for one family. Olives were crushed under a stone roller in a long basin; the pulp went into baskets on the vats at either side and was squeezed by a beam held in the wall at one end and pulled down at the other by four pierced stones. ' +
-    'At Tel Miqne, the Philistine city of Ekron, 25 km south of Lod, 115 such works are known, most of them from stones on the surface. The excavators, Trude Dothan and Seymour Gitin (1981 to 1996), reckoned that they could press at least 500 tonnes of oil a year. ' +
-    'Ekron was then a vassal of Assyria, which gave it peace and markets. The Babylonian army destroyed it, probably in 604 BC.',
+    'At Tel Miqne, the Philistine city of Ekron, about 20 km south of Lod, 115 such works are known, most of them from stones on the surface. The excavators, Trude Dothan and Seymour Gitin (1981 to 1996), reckoned that they could press at least 500 tonnes of oil a year. ' +
+    'Ekron was then a vassal of Assyria, and many scholars think that Assyrian rule gave it peace and markets. The Babylonian army destroyed it, probably in 604 BC.',
   materials: ['field stone', 'mud brick', 'mud plaster', 'timber beams', 'limestone basins and weights'],
   modelledOn:
     'The oil works dug at Tel Miqne (Ekron): a rectangular basin with a vat on each side and four weights to a beam, in a building of three rooms from the street back. Smaller presses of the same family are known at Gezer and Tel Batash. Walls above the footings and the roof are worked out; the pillared front is taken from other houses of the time.',

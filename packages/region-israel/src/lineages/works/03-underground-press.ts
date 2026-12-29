@@ -29,7 +29,7 @@ export const undergroundPress: BuildingDef = {
     'The rooms are shown 2.4 metres deep; the real ones were often twice that. Crushing by a turning stone was new here in these centuries and may have come with the Greeks.',
   materials: ['chalk', 'field stone', 'mud plaster', 'timber', 'limestone weights'],
   modelledOn:
-    'Maresha, 30 km south of the crossroads, where Amos Kloner and others explored the caves under the lower town from 1989. Oil works were found in 22 cave systems, and dovecotes by the score. Rock-cut presses and dovecotes are known in many villages of these foothills. The house above is a plain one of the time.',
+    'Maresha, about 40 km south of Lod, where Amos Kloner and others explored the caves under the lower town from 1989. Oil works were found in 22 cave systems, and dovecotes by the score. Rock-cut presses and dovecotes are known in many villages of these foothills. The house above is a plain one of the time.',
   influences: ['greek-plan'],
   lookFor: [
     { label: 'Crushing basin', note: 'A stone wheel on edge rolls round the basin, pushed by a man or a donkey. It breaks far more olives in a day than a roller pushed by hand.', at: [5.0, -1.1, 4.5] },

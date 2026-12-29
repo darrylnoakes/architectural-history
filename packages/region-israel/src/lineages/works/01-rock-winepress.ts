@@ -20,7 +20,7 @@ export const rockWinepress: BuildingDef = {
     'Wine from southern Canaan went to Egypt in jars at the start of this period, and pieces of pots marked with the name of King Narmer have been dug up at Lod.',
   materials: ['limestone bedrock', 'brushwood', 'clay jars', 'wicker'],
   modelledOn:
-    'A generic press of the simplest kind, such as are found all over the foothills. A press near Megiddo, published in 2025 and dated by its excavators to about 3000 BC, has the same parts: a sloping floor and a vat cut in the bedrock. The shelter and the baskets are guesses, since nothing of that sort survives.',
+    'A generic press of the simplest kind, such as are found all over the foothills. A press near Megiddo, announced in 2025 and dated by its excavators to about 3000 BC, has the same parts: a sloping floor and a vat cut in the bedrock. The shelter and the baskets are guesses, since nothing of that sort survives.',
   lookFor: [
     { label: 'Treading floor', note: 'About 3.5 by 3 metres, cut a hand’s breadth or two into the rock. Two or three people could tread here at once.', at: [PX, 0.45, PZ - 1.1] },
     { label: 'Collecting vat', note: 'A round pit about a metre deep. The juice began to ferment here within hours, and was then poured into jars.', at: [PX, 0.45, PZ + 2.05] },

@@ -8,7 +8,7 @@ export const assyrianResidency: BuildingDef = {
   date: 'about 690 BC',
   summary:
     'An official of the king of Assyria governs the district from this house, collects its dues and has contracts written on clay. It is laid out the Assyrian way: rooms on all four sides of an open court, and a reception room behind a wide doorway between two stub towers. ' +
-    'Texts: two clay tablets found at Gezer, dated 651 and 649 BC, record sales of land in Assyrian law and script. They name the town’s mayor, who has an Egyptian name, and sellers and witnesses from many places; one, Netanyahu, has a Hebrew name. ' +
+    'Texts: two clay tablets found at Gezer, dated 651 and 649 BC, record sales of property in Assyrian law and script. They name a mayor, probably of this town, who has an Egyptian name. The other names are mostly Mesopotamian or Aramaic, and one, Netanyahu, is Hebrew. ' +
     'Digs: no building at Gezer is known for certain to have been the official’s house. The plan is borrowed from Megiddo. In the open view the roofs of the reception room and the bathroom are taken off.',
   materials: ['mud brick on field stone', 'white lime plaster', 'dark paint at the foot of the walls', 'baked brick floors', 'timber and earth roofs'],
   modelledOn:

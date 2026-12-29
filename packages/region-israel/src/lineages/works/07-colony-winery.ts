@@ -38,7 +38,7 @@ export const colonyWinery: BuildingDef = {
     'In 1906 the growers took it over as a cooperative.',
   materials: ['limestone', 'Marseilles tiles', 'brick', 'oak', 'iron'],
   modelledOn:
-    'The winery at Rishon LeZion, 12 km west of Lod, planned from about 1889. The first section took in the harvest of 1890 and the great cellars were finished in 1896. Regular winemaking there ended in 2010, and most of the old buildings still stand. The model is much smaller, and the cellars, shown here by one door at the foot of a ramp, really lie several metres deeper.',
+    'The winery at Rishon LeZion, about 8 km west of Lod, planned from about 1889. The first section took in the harvest of 1890 and the great cellars were finished in 1896. Regular winemaking there ended in 2010, and the main old buildings still stand. The model is much smaller, and the cellars, shown here by one door at the foot of a ramp, really lie several metres deeper.',
   influences: ['rothschild', 'marseilles-tiles'],
   revisions: [
     { year: 1935, note: 'In the 1930s a white office block with rounded corners was built beside the gate, in the new manner of the coast towns.' },

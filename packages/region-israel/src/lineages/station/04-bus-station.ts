@@ -193,7 +193,7 @@ export const busStation: BuildingDef = {
   modelledOn: 'Generic, after the cafes, garages and bus stations built in the towns of the plain in the 1930s. No bus station of this form is recorded at Lydda or Ramle',
   influences: ['white-city'],
   revisions: [
-    { year: 1950, note: 'The population of Israel doubled between 1948 and the end of 1951, and few people owned a car. A waiting shed of tin stands beside the canopy, and there are queues at every bay.' },
+    { year: 1950, note: 'The Jewish population of Israel about doubled between May 1948 and the end of 1951, and few people owned a car. A waiting shed of tin stands beside the canopy, and there are queues at every bay.' },
     { year: 1990, note: 'Longer city buses need more room. A steel roof has been put up over the bays, tube lamps hang beneath it, and the old canopy has turned grey.' },
   ],
   lookFor: [

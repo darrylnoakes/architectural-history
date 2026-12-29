@@ -16,11 +16,11 @@ export const dyeWorks: BuildingDef = {
   date: 'about AD 780',
   summary:
     'Two trades behind one street front in the new capital of Filastin. Dyers worked cloth in rows of plastered vats, blue with indigo and red with madder, and hung it in the yard; potters pressed thin pale jugs in moulds and fired them in a round kiln. ' +
-    'The historian al-Baladhuri, writing in the 860s, says that a House of the Dyers was among the first buildings put up at Ramla by Sulayman, its founder, about 715. ' +
-    'In the older town at the crossroads such work was done in single houses; here it filled whole quarters.',
+    'The historian al-Baladhuri, writing in the ninth century, says that Sulayman, who founded Ramla about 715, built his palace first, then the House of the Dyers with a cistern in the middle of it, and the mosque after. ' +
+    'Workshops have been found in many parts of the town, and an industrial quarter to the south.',
   materials: ['limestone rubble', 'lime plaster', 'waterproof plaster', 'fired brick', 'timber and matting', 'clay'],
   modelledOn:
-    'Workshops dug at Ramla since the 1960s: plastered vats and pools, some still with traces of red, linked by channels and cisterns, and close by them pottery kilns, clay moulds and glass furnaces. No single yard has been found with everything shown here. The arches of the front, the shed roof and the lines of cloth are worked out.',
+    'Workshops dug at Ramla since the 1960s: plastered vats and pools, some still with traces of red, linked by channels and cisterns, and close by them pottery kilns, clay moulds and glass furnaces. No single yard has been found with everything shown here. The arches of the front, the shed roof and the lines of cloth are worked out. The blue dye is a guess too: only red traces are reported from the vats.',
   influences: ['pointed-arch-789'],
   lookFor: [
     { label: 'Dye vats', note: 'Twelve plastered tanks in two rows. Cloth was moved from one to the next, for a deeper colour or for a second dye on top of the first.', at: [SX + 2, 1.0, SZ + 1.3] },

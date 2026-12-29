@@ -17,7 +17,7 @@ export const wineFactory: BuildingDef = {
   date: 'about AD 480',
   summary:
     'Wine made for export. The floor where the grapes were trodden is as big as a house and laid with coarse white mosaic, which does not crumble under bare feet; a screw in the middle pressed the skins a second time. The juice cleared in a settling tank and ran into two deep vats, from which it was drawn into long clay jars and carried by camel to the ports of Gaza and Ashkelon. ' +
-    'Pilgrims to the holy places spread its fame, and the jars are found all round the Mediterranean and as far as Britain. The trade shrank in the seventh century, after the Persian and Arab conquests cut the sea routes.',
+    'Pilgrims to the holy places spread its fame, and the jars are found all round the Mediterranean and as far as Britain. The trade had shrunk by the end of the seventh century. The Persian and Arab conquests are the usual explanation; some scholars see a decline already in the sixth century, with plague and falling demand.',
   materials: ['limestone', 'white mosaic', 'waterproof plaster', 'timber', 'roof tiles', 'clay jars'],
   modelledOn:
     'The winery at Yavne, 15 km south-west of Ramla, dug for the Israel Antiquities Authority from 2019 and made public in 2021: five presses of about 225 square metres each, with warehouses and kilns between them, able to make some two million litres a year. It is the largest of its age known. One press of the five is shown at full size, with a shorter store and a smaller kiln.',

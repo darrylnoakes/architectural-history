@@ -25,7 +25,7 @@ const lineage: Lineage = {
         year: 700,
         fate: 'ruin',
         note:
-          'In the seventh century the overseas trade in the wine of Gaza and Ashkelon came to an end. The Persian war of 614 to 628 and the Arab conquest of the 630s cut the country off from its markets in Constantinople and the West, and large presses went out of use one by one, some of them already before that. Wine went on being made for local Christians and Jews in smaller presses. The year is a convention.',
+          'In the seventh century the overseas trade in the wine of Gaza and Ashkelon came to an end. The usual explanation is that the Persian occupation of 614 to 628 and the Arab conquest of the 630s cut the country off from its markets in Constantinople and the West; some scholars see the decline beginning in the sixth century. Large presses went out of use one by one. Wine went on being made for local Christians and Jews in smaller presses. The year is a convention.',
       },
       def: wineFactory,
     },

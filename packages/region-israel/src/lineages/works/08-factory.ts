@@ -36,7 +36,7 @@ export const factory: BuildingDef = {
   summary:
     'In its first ten years the State of Israel took in more people than it had begun with, and lacked cement, pipes, cloth, food and work. Factories went up beside the railway in the towns to which newcomers had been sent, helped by the state, the trade union federation and foreign loans, and from 1953 by payments from West Germany. ' +
     'The hall is a concrete frame with sheets of asbestos cement on top. It is roofed in six ridges like the teeth of a saw, each with a wall of glass to the north: even light all day, and no sun on the machines. ' +
-    'For thousands of families, from Iraq, Romania, Morocco and elsewhere, and for some of the towns’ Arab residents, a place at such a machine was the first steady wage.',
+    'For thousands of immigrant families, from Iraq, Romania, Morocco and elsewhere, a place at such a machine was the first steady wage. In time the towns’ Arab residents worked in the factories too.',
   materials: ['reinforced concrete', 'asbestos cement', 'silicate brick', 'steel', 'glass'],
   modelledOn:
     'A general type, drawn from factories of 1950 to 1965 along the railway. The large employers here were the cement works at Ramla, whose first kiln was fired in 1953, and the aircraft repair works founded at Lydda airport in the same year, which grew into the country’s aircraft industry. Both were very much larger than this.',
