@@ -16,14 +16,14 @@ export const townHall: BuildingDef = {
     'Town halls of its time in general. That of Argos was put up in 1830 for law courts, elders and a prison, and given its present dress in 1889',
   influences: ['munich-athens'],
   lookFor: [
-    { label: 'Temple front', note: 'Four Ionic columns of marble and a gable: the ancient temple turned into a porch for petitions and weddings.', at: [-3.2, 3.6, 7.2] },
+    { label: 'Temple front', note: 'Four Ionic columns of marble and a gable: the ancient temple turned into a porch for petitions and speeches.', at: [-3.2, 3.6, 7.2] },
     { label: 'Balcony', note: 'Results, wars and visitors were announced from here to a full square.', at: [0, 6.5, 7.4] },
     { label: 'Clock', note: 'Exact time began to matter to a whole town once trains ran by it. The railway reached Corinth in 1885.', at: [0, 11.55, 4.6] },
     { label: 'Upright tiles along the eaves', note: 'Antefixes, copied from ancient roofs. Potters pressed them in moulds.', at: [-7.8, 10.5, 4.5] },
     { label: 'Council room', note: 'A long table, a rail, and benches for whoever wished to listen.', at: [6.9, 6.7, -3] },
   ],
   revisions: [
-    { year: 1928, note: 'The earthquake of 22 April 1928 cracks the walls and throws down the clock. Iron ties are put through the corners, and the gable is closed with plain plaster. That it was mended and not pulled down is our assumption; most of the town fell.' },
+    { year: 1928, note: 'The earthquake of 22 April 1928 cracks the walls and throws down the clock. Iron ties are put through the corners, and the gable is closed with plain plaster. That it was mended and not pulled down is our assumption: most of the town fell, and we found no record of a town hall that stood.' },
     { year: 1941, note: 'German parachute troops took the canal bridge on 26 April 1941. Italian and German garrisons held the town until October 1944, when the retreating Germans blew in the sides of the canal and blocked it with wreckage. The shutters are closed and a foreign army’s cloth, shown plain, hangs from the staff. The town hall of Argos housed the Italian command.' },
     { year: 1946, note: 'The shutters are open again and the town’s own cloth is back on the staff.' },
   ],

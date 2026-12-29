@@ -7,7 +7,7 @@ export const rockRefuge: BuildingDef = {
   style: 'Late Roman and early Byzantine',
   date: 'about AD 550',
   summary:
-    'For nearly seven centuries the rock had temples and no wall worth the name. When the empire could no longer keep raiders out of Greece the old line was made good, in haste and with whatever lay about: ancient blocks at the foot, then rubble and mortar. ' +
+    'For nearly seven centuries the rock had temples and no wall worth the name. When the empire could no longer keep raiders out of Greece the old line was made good with whatever lay about: ancient blocks at the foot, then rubble and mortar. ' +
     'Procopius says that the emperor Justinian (527 to 565) rebuilt the walls of Corinth after earthquakes and closed the Isthmus with a wall. He does not speak of the rock, and the excavators gave him the first late work on it only with hesitation. ' +
     'Coins show when people needed it: there are many from 610 to 668 on the rock and few in the town below, and then none on the rock for some two hundred years. Whether anyone lived here in that time is not known.',
   materials: ['blocks of older buildings', 'rubble in lime mortar', 'bands of brick and broken tile', 'timber and tile for the huts'],

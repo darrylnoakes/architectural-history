@@ -14,7 +14,7 @@ export const julianBasilica: BuildingDef = {
   summary:
     'Magistrates of the Roman colony judged cases here, among statues of the emperor’s family. The hall stands on a basement 4 metres high, so that everyone in the forum looked up at it, and columns run round all four sides of the middle space. ' +
     'It is a type brought from Italy and set in a town where many of the first settlers had been slaves. Slaves did much of the heavy work of building it. ' +
-    'Remains: the basement, and about a tenth of what stood above it. The model is nine-tenths of the true size. The upper windows, the roof and the furniture are restored; dates offered for it run from about 2 BC to AD 15.',
+    'Remains: the basement, and loose blocks from a small part of what stood above it. The model is nine-tenths of the true size. The upper windows, the roof and the furniture are restored; dates offered for it run from about 2 BC to AD 15.',
   materials: ['poros limestone', 'white stucco', 'marble floor and statues', 'timber trusses', 'fired clay tiles'],
   modelledOn:
     'The Julian Basilica at Corinth, dug by the American School in 1914 and 1915 and studied anew by Paul Scotton, Catherine de Grazia Vanderpool and Carolynn Roncaglia (Corinth XXII, 2022). Saul Weinberg had dated it under Claudius',
@@ -28,7 +28,7 @@ export const julianBasilica: BuildingDef = {
     { label: 'Statues of the ruling house', note: 'Augustus with his head covered for sacrifice, his grandsons Gaius and Lucius and others were found here. They stand here as plain draped blocks.', at: [0, 6.6, -16.2] },
   ],
   revisions: [
-    { year: 150, note: 'In the time of the Antonine emperors the porch and walls are dressed again: shafts of grey granite, marble capitals and slabs of coloured marble.' },
+    { year: 150, note: 'In the time of the Antonine emperors the porch and walls are dressed again: granite, marble carving and slabs of coloured marble. Which parts were of granite is assumed here.' },
   ],
   build(b) {
     const cut = b.cutaway, rich = b.since(150), M = 2.69, X = (13 * M) / 2, D = 8 * M, Z1 = 3.0, Z0 = Z1 - D, cz = (Z0 + Z1) / 2, T = 0.8;

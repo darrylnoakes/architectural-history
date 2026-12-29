@@ -30,7 +30,7 @@ export const forumArch: BuildingDef = {
   id: 'forum-arch',
   name: 'The arch over the harbour road',
   style: 'Roman',
-  date: 'AD 15',
+  date: 'about AD 15',
   summary:
     'Corinth is a Roman colony, founded again in 44 BC. The land is at peace and the town needs no wall, so its gate is for show. The straight road from the harbour of Lechaion climbs to the forum and ends here. ' +
     'The first arch has three openings and is modest: poros under white stucco. ' +

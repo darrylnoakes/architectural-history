@@ -16,19 +16,19 @@ export const lateWallGate: BuildingDef = {
   id: 'late-wall-gate',
   name: 'The shorter wall',
   style: 'Late Roman',
-  date: 'AD 410',
+  date: 'about AD 410, or about 550',
   summary:
     'For more than five hundred years the town has had no wall that could be held. The new one is shorter than the old. It leaves much of the Roman town outside, with the amphitheatre and the ground where great churches are built later. ' +
-    'It goes up fast. Older buildings are taken apart for their squared blocks, which are laid in courses to make two faces. The space between is filled with rubble in very hard mortar. ' +
+    'Its date is argued: the years after 400, as here, or the middle of the sixth century. It is built with care. Older buildings are taken apart for their squared blocks, which are laid in courses to make two faces. The space between is filled with rubble in very hard mortar. ' +
     'The wall and one tower are known from excavation. No gate of it stands. The gate here, its brick arch and the column drums in the wall are borrowed from late walls in other cities, such as Athens. The height is assumed.',
   materials: ['reused poros and conglomerate blocks', 'rubble in hard lime mortar', 'reused column drums and marble', 'brick', 'oak'],
   modelledOn:
-    'The Late Roman wall of Corinth, studied by Timothy Gregory (Hesperia 48, 1979). A coin sealed beneath it was struck between 383 and 392. Gregory dates the wall to the years after the raid of Alaric in 396; an older view gave it to the emperor Justinian. It is about 3 metres thick, with blocks 30 to 45 centimetres high and up to 1.6 metres long. Marble slabs and a statue base were found in the fill. Towers of a triangular plan beside a gate are known at Serdica, now Sofia.',
+    'The Late Roman wall of Corinth, studied by Timothy Gregory (Hesperia 48, 1979). A coin sealed beneath it was struck between 383 and 392. Gregory dates the wall to the first twenty years of the fifth century, after the raid of Alaric in 396. More recent work by the American School (Kathleen Slane and Guy Sanders, 2005) gives it to the emperor Justinian, with a smaller circuit that left even the forum outside. It is about 3 metres thick, with blocks 30 to 45 centimetres high and up to 1.6 metres long. Marble slabs and a statue base were found in the fill. Towers of a triangular plan beside a gate are known at Serdica, now Sofia.',
   influences: [],
   revisions: [
     {
       year: 550,
-      note: 'The wall is put in order again. Gregory thinks that it had gone out of use within the fifth century and that its blocks were being carried off. The corners beside the points of the towers are filled with rough stones, so that the towers become square. This was found at the one tower that has been dug, on the east side of the town. Its date is not known. It is set in the sixth century here as a guess.',
+      note: 'The wall is put in order again. Gregory thinks that it had gone out of use within the fifth century and that its blocks were being carried off. The corners beside the points of the towers are filled with rough stones, so that the towers become square. This was found at the one tower that has been dug, on the east side of the town. Its date is not known. It is set in the sixth century here as a guess, and must be later if the wall itself is of that time.',
     },
   ],
   lookFor: [

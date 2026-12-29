@@ -47,9 +47,9 @@ export const gateCourt: BuildingDef = {
   id: 'gate-court',
   name: 'Gate with a court',
   style: 'Classical',
-  date: '400 BC',
+  date: 'about 400 BC',
   summary:
-    'In the fourth century BC some ten kilometres of wall stand round the lower town, and two more walls run down to the harbour at Lechaion. No other city of mainland Greece encloses so much ground. ' +
+    'In the fourth century BC some ten kilometres of wall stand round the lower town, and two more walls run down to the harbour at Lechaion. No other city of mainland Greece is thought to enclose so much ground. ' +
     'The way in is a trap. Whoever breaks through the first opening stands in a narrow court with defenders on the wall above on every side, and the real doors are still in front of him. ' +
     'Only the lower part of the walls was of stone. Above it they were of sun-dried brick, which rain has since washed away. ' +
     'Our gate is simpler than the one it follows, which had two round towers outside and two square ones within. The brick is known from other stretches of the same wall; the height, the roofs and the battlements are restored.',
@@ -68,7 +68,7 @@ export const gateCourt: BuildingDef = {
     { label: 'Court', note: 'Nine metres deep and overlooked on all sides from the wall walk.', at: [0, 1.4, 3.4] },
     { label: 'Inner doors', note: 'Two leaves of oak with iron bands. This is the gate that is shut at night.', at: [0, 3.4, IN1 + 0.1] },
     { label: 'Stone below, brick above', note: 'Large poros blocks two metres high carry a wall of sun-dried brick under plaster. A cornice of poros throws the rain clear of it.', at: [-16, 2.1, Z1 + 0.1] },
-    { label: 'Cart ruts', note: 'Two grooves worn by wheels in the hard gravel. They set the gauge for every cart that follows.', at: [0.73, 0.1, 5.4] },
+    { label: 'Cart ruts', note: 'Two grooves worn by wheels. At the Isthmian Gate they were found in the rock of the entrance, not in the gravel of the court.', at: [0.73, 0.1, 5.4] },
   ],
   build(b) {
     const open = b.cutaway, late = b.since(-300);

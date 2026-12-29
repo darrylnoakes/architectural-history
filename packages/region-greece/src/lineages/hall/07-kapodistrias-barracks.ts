@@ -12,7 +12,7 @@ export const kapodistriasBarracks: BuildingDef = {
   date: '1828 to 1830',
   summary:
     'Ioannis Kapodistrias, governor of Greece from January 1828 until he was shot at Nafplio on 9 October 1831, has a country in ruins and an army of irregulars to turn into regiments. He has this shell rebuilt for cavalry: horses below, men above, a court to drill in. ' +
-    'The walls are older. It began as a Venetian hospital of the 1690s and was a covered market, inn and post station under Ottoman rule. ' +
+    'The walls are older. It began as a Venetian hospital of the 1690s and was a covered market and post station under Ottoman rule. ' +
     'Remains: three wings still stand at Argos. The model makes them regular and assumes the number of arches and windows. The back wing, for staff and officers, was added in 1830 and is drawn from a guess.',
   materials: ['lime-washed rubble', 'dressed stone round the arches', 'timber floors and roof', 'curved clay tiles'],
   modelledOn:

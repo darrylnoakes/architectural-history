@@ -13,7 +13,7 @@ export const konakHouse: BuildingDef = {
     'Remains: none here. The plan and the look are borrowed from governors’ houses elsewhere in the Ottoman Balkans.',
   materials: ['rubble with dressed corners', 'timber frame with lath and plaster', 'curved clay tiles', 'wooden shutters', 'iron bars'],
   modelledOn:
-    'No single house. The pasha of the Morea sat at Nafplio and from the 1780s at Tripolitsa, and nothing of his palace there is left',
+    'No single house. The pasha of the Morea sat at Nafplio and from the 1780s at Tripolitsa, and we know of nothing left of his palace there',
   influences: ['ottoman-house'],
   lookFor: [
     { label: 'Council room', note: 'The largest room, lifted a step at the end, with cushions along three sides. People of rank sat, petitioners stood at the lower end.', at: [11, 5.6, -6] },

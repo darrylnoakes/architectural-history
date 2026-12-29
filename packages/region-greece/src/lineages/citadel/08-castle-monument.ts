@@ -8,7 +8,7 @@ export const castleMonument: BuildingDef = {
   style: 'Ruin and ancient monument',
   date: 'about AD 1840',
   summary:
-    'The rock changed hands three times in the War of Independence: it surrendered to the Greeks in January 1822, was taken by the Ottoman army of Dramali that July, and given up for the last time in the autumn of 1823. ' +
+    'The rock changed hands three times in the War of Independence: it surrendered to the Greeks in January 1822, was left by its Greek garrison to the Ottoman army of Dramali that July, and was given up for the last time in the autumn of 1823. ' +
     'In a new kingdom whose frontier lay far to the north it guarded nothing. In the course of the nineteenth century soldiers and villagers left it, and the date when the last of them went is not known to us. ' +
     'The houses fell in or were taken for their stone, and shepherds brought their flocks. The walls were too thick to be worth pulling down. The highest courses are Venetian and the lowest are Greek, with every age between.',
   materials: ['the same walls', 'fallen stone and tile', 'dry grass and thorn scrub'],

@@ -11,7 +11,7 @@ export const megaronPalace: BuildingDef = {
   style: 'Mycenaean palace',
   date: 'about 1350 BC',
   summary:
-    'A ruler called the wanax, by the clay tablets of the time, receives, feasts and sacrifices here. Whoever comes to him crosses a court with columns, a porch, an anteroom and at last the hall with its great round hearth. The rooms round it hold oil, wine, bronze and cloth, counted by scribes. Much of the work was done by dependants of the palace, and tablets from Pylos list slaves among them. ' +
+    'A ruler called the wanax, by the clay tablets of the time, receives, feasts and sacrifices here. Whoever comes to him crosses a court with columns, a porch, an anteroom and at last the hall with its great round hearth. The rooms round it hold oil, wine, bronze and cloth, counted by scribes. Much of the work was done by dependants of the palace, and tablets from Pylos name others by a word for slave or servant. ' +
     'Remains: at Tiryns the walls stand about knee to waist high. Floors, hearth, column bases and pieces of wall painting were found there. Heights, roofs and the upper parts are restored, and the wings are simplified. Whether the hall had a raised lantern to let out the smoke, as here, is argued.',
   materials: ['rubble laced with timber', 'sun-dried brick', 'painted lime stucco', 'limestone and poros bases', 'wooden columns', 'roofs of beams, reeds and clay'],
   modelledOn:

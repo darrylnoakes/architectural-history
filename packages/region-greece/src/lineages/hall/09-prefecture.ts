@@ -9,7 +9,7 @@ export const prefecture: BuildingDef = {
   date: 'about 1972',
   summary:
     'The central state has its house in every chief town: a prefect named in Athens, with floors of clerks for passports, farm loans, health and roads. ' +
-    'A group of army officers seized power on 21 April 1967 and ruled until July 1974. A law of 1968 let builders put 20 to 40 per cent more floor space on a plot. Prefects were chosen by vote from 1994, and prefectures ended as a tier of government in 2010. ' +
+    'A group of army officers seized power on 21 April 1967 and ruled until July 1974. A law of 1968 let builders put 20 to 40 per cent more floor space on a plot. Prefects were chosen by vote from 1994, and prefectures were abolished as a tier of government at the end of 2010. ' +
     'Remains: this is a type, put together from Greek state offices of 1960 to 1980. It does not copy the building at Corinth.',
   materials: ['bare reinforced concrete', 'aluminium and glass', 'terrazzo', 'marble paving'],
   modelledOn: 'State offices of about 1960 to 1980 in Greece in general',

@@ -47,10 +47,10 @@ export const threeGates: BuildingDef = {
   style: 'Ottoman and Venetian',
   date: 'about AD 1480',
   summary:
-    'Sultan Mehmed II took the rock in August 1458, after a siege of some months. Its garrison was far larger than most in the Peloponnese, and a village of houses, mosques and churches grew up inside, where the town could shelter when there was danger. ' +
+    'Sultan Mehmed II took the rock in August 1458, after a siege of some months. He left 400 men to hold it, and a village of houses, mosques and churches grew up inside, where the town could shelter when there was danger. ' +
     'The way in passes three walls and three gates, on the only side where a path can climb. Whoever forces one gate stands in a pocket under the next. ' +
     'About three kilometres of wall ran round 24 hectares. The three gates are really spread over a long climb; here they are pushed together.',
-  materials: ['rubble in lime mortar', 'poros blocks', 'reused marble', 'curved clay tiles', 'lead on the minaret'],
+  materials: ['rubble in lime mortar', 'poros blocks', 'reused marble', 'curved clay tiles', 'lead on the minaret (assumed)'],
   lookFor: [
     { label: 'First gate', note: 'Low and plain, under a flat vault of small stones.', at: [0, 6, 14] },
     { label: 'Second gate', note: 'A round arch beside a square tower. The tower commands the last steps of the climb.', at: [0, 8, 7.6] },
@@ -65,7 +65,7 @@ export const threeGates: BuildingDef = {
     {
       year: 1700,
       note:
-        'Venice held the rock from 1687 to 1715. Its engineers cut a dry ditch before the first gate, with a plank bridge that could be taken up, squared bastions at both ends, and platforms for guns along all three walls. The second gate has a new front of squared poros. Inside there is a barrack: at 17 by 6 metres the model is smaller than the real ones. The mosque serves as a powder store.',
+        'Venice held the rock from 1687 to 1715. Its engineers cut a dry ditch before the first gate, with a plank bridge that could be taken up, squared bastions at both ends, and platforms for guns along all three walls. The second gate has a new front of squared poros. Inside there is a barrack: at 17 by 6 metres the model is smaller than the real ones. The mosque serves as a store for munitions.',
     },
     {
       year: 1765,

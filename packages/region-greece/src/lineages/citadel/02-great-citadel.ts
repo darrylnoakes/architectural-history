@@ -14,7 +14,7 @@ export const greatCitadel: BuildingDef = {
     'The ring has been carried forward and given a gate to be looked at. Four blocks of conglomerate frame it, and the lintel alone weighs many tonnes. Over it the courses step inwards and leave an empty triangle, so that the wall does not rest on the middle of the lintel, and a thin carved slab closes the gap. ' +
     'Whoever comes up walks into a narrow court with a bastion on his right, the side on which a man with a shield on his left arm is open. ' +
     'Inside the wall there is a store gallery roofed with stones that lean together: the builders had no true arch. ' +
-    'Such work must have needed hundreds of people for years. Clay tablets from other palaces list labourers, women and children among them, who lived on rations from the palace, and some are called slaves.',
+    'Such work must have needed hundreds of people for years. Clay tablets from the palace of Pylos list groups of women and children who lived on rations, and other people under a word for slave or servant.',
   materials: ['limestone boulders', 'conglomerate, sawn and hammered into blocks', 'grey limestone for the slab over the gate', 'sun-dried brick, timber and clay', 'painted lime plaster'],
   lookFor: [
     { label: 'Four-block gate', note: 'A threshold, two uprights and a lintel, each a single stone. The opening is about 3.1 metres high, as at Mycenae.', at: [0.75, 4.2, 7.4] },
