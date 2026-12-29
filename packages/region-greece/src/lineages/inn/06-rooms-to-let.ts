@@ -16,7 +16,7 @@ export const roomsToLet: BuildingDef = {
   summary:
     'From the 1970s families along the Gulf coasts built rooms for summer guests above or beside their own homes. The house is a concrete frame filled with brick, the same as any block of flats of its time, but every room gets a balcony, a shower and a corner to cook in. ' +
     'Steel bars often stand up from the roof, ready for a further floor that may never come. ' +
-    'Since a law of 2016 lets for short stays carry a registration number, and many guests now book online and never meet the owner.',
+    'A law of 2016, since amended, gives lets for short stays a registration number, and many guests now book online and never meet the owner.',
   materials: ['reinforced concrete', 'hollow brick, rendered white', 'aluminium windows', 'canvas', 'terrazzo'],
   modelledOn:
     'The common small pension of the Corinthian and Argolic coasts. It is not a portrait of one house: plan, pool and furniture are typical forms.',

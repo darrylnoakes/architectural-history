@@ -17,13 +17,13 @@ export const longHouseFarm: BuildingDef = {
     { label: 'Smoke tile', note: 'There is no chimney. Smoke from the hearth finds its way out through a roof tile made with a hole and a raised rim. Tiles like this were found at Panakton.', at: [-8.7, 3.4, -4.4] },
     { label: 'The byre door', note: 'The floor at this end is lower. John Sibthorp in 1794 saw houses near Panakton in which the family lived a foot above its animals. That detail is borrowed from him.', at: [-0.6, 1.4, -2.9] },
     { label: 'Buried jars', note: 'The store has two big jars built into the ground from rubble and mortar, with flat slabs to cover them. Grain is shown in them; what the real ones held is not known.', at: [7.3, 1.6, -4.4] },
-    { label: 'Olive press', note: 'Pulp in flat baskets is squeezed on a round bed cut from one block, and the oil runs off by a spout. The Nemea survey found such a block among fallen walls, but could not date it.', at: [8.2, 0.9, 0.9] },
+    { label: 'Olive press', note: 'Pulp in flat baskets is squeezed on a round bed cut from one block, and the oil runs off by a spout. The Nemea survey found a press cut from one block among fallen walls, but could not date it. The beam and its weights are a guess.', at: [8.2, 0.9, 0.9] },
     { label: 'Threshing floor', note: 'Animals walk round on the cut barley until the grain comes loose. Its place on this farm is assumed.', at: [-9.6, 0.4, 10.6] },
   ],
   modelledOn:
     'No farm of this age has been dug near Corinth, so the plan is borrowed. Surveys in the Nemea and Berbati valleys found the places: patches of roof tile, glazed bowls and coarse pots, a few wall corners, and at Berbati many querns and some olive presses. ' +
     'Effie Athanassopoulos reads the small sites at Nemea as farmsteads or field houses, mostly of the twelfth and thirteenth centuries. ' +
-    'The house follows House I at Panakton, a hill village of the fourteenth century on the border of Attica and Boeotia, published by Sharon Gerstel, Mark Munn and others in 2003. It is 13.8 m long and about 5 m wide, in two rooms, with cooking pots and barley in one and a ploughshare in the other. The store follows House III there. ' +
+    'The house follows House I at Panakton, a hill village of the fourteenth and early fifteenth centuries on the border of Attica and Boeotia, published by Sharon Gerstel, Mark Munn and others in 2003. It is 13.8 m long and about 5 m wide, in two rooms, with cooking pots and barley in one and a ploughshare in the other. The store follows House III there. ' +
     'A house like these but earlier, of the twelfth or thirteenth century, was dug at Pylos in Elis. The hearth, the yard, the oven and the fields are assumed.',
   build(b) {
     const s = hand(b), cut = b.cutaway, M = new Mass(s), X = (x: number) => s * x;

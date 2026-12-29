@@ -19,7 +19,7 @@ export const villaFarm: BuildingDef = {
     { label: 'Working yard', note: 'A press, big jars and a row of rooms for slaves. None of this has been found at Loukou. It is assumed, since estates of this size lived from such work.', at: [21, 1.6, -2] },
   ],
   modelledOn:
-    'The villa of Herodes Atticus (about 101 to 177) at Loukou, also called Eva, in Kynouria, dug by Theodoros Spyropoulos from 1979 on. About 6,500 square metres have been dug, of an estate put at 20,000. The model shows less than half of the dug part, rearranged to fit. ' +
+    'The villa of Herodes Atticus (about 101 to 177) at Loukou, also called Eva, in Kynouria, dug mainly by Theodoros Spyropoulos from 1979 on. About 6,500 square metres have been dug, of an estate put at 20,000. The model shows less than half of the dug part, rearranged to fit. ' +
     'The first house there is older. Herodes enlarged it greatly, and parts were changed in later years. By the early fifth century craftsmen were working in the baths, and a church was made in the north wing. Whether Goths did damage there in the late fourth century is not settled.',
   influences: ['roman-colony'],
   build(b) {

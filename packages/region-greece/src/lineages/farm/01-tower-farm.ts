@@ -15,14 +15,14 @@ export const towerFarm: BuildingDef = {
   lookFor: [
     { label: 'The tower', note: 'Six metres square, of many-sided blocks fitted without mortar. Three towers of this size and work stand in the valleys round Berbati, east of Mycenae. The height here, nine metres, is a guess, as only the lower part of such towers is left.', at: [-8, 7.4, 4.1] },
     { label: 'Court and porch', note: 'One gate leads into the court. A porch on wooden posts faces south, to catch the winter sun and give shade in summer. The house dug at Vari in Attica has this plan.', at: [-1.4, 1.4, -4.8] },
-    { label: 'Crushing basin', note: 'Olives are bruised under a stone wheel, pushed round by hand. Mills of this kind are certain only from Hellenistic times on. Their use on this farm is assumed.', at: [4.4, 1.1, 1.1] },
+    { label: 'Crushing basin', note: 'Olives are bruised under a stone wheel, pushed round by hand. Mills of this kind are well known only from Hellenistic times on. Their use on this farm is assumed.', at: [4.4, 1.1, 1.1] },
     { label: 'Lever press', note: 'The pulp goes into flat woven bags. A long beam, held in the wall at one end and loaded with stones at the other, squeezes out the oil.', at: [4.7, 1.6, -3.4] },
     { label: 'Clay beehives', note: 'Long clay pots laid on their sides, scored within so that the comb holds. Pieces of many were found at the Vari house.', at: [5, 1.2, 4.7] },
   ],
   modelledOn:
-    'Put together from two places. The tower follows the three in the Berbati, Limnes and Miyio valleys, which the Swedish Institute at Athens dates to about 300 BC. The best known, at Pyrgouthi, was dug in 1995 and 1997 and is dated to about 325 to 275 BC. ' +
+    'Put together from two places. The tower follows the three in the Berbati, Limnes and Miyio valleys, which the Swedish Institute at Athens dates to probably about 300 BC. The best known, at Pyrgouthi, was dug in 1995 and 1997 and is dated to about 325 to 275 BC. ' +
     'The court, the porch and the hives follow the Vari house in Attica, about 14 by 18 metres, published by John Ellis Jones, A. J. Graham and L. H. Sackett in 1973. It had a strong foundation at one corner that is read as a tower. ' +
-    'The press room and the use of each room are assumed. The so-called pyramid at Hellenikon near Argos is another strong building of the countryside. It is usually dated to the late fourth century BC and read as a small fort or guard house, not a tomb.',
+    'The press room and the use of each room are assumed. The so-called pyramid at Hellenikon near Argos is another strong building of the countryside. It is usually dated to the late fourth century BC and read as a small fort or guard house, not a tomb. Laboratory dates of the third millennium BC, published in the 1990s, are not generally accepted.',
   build(b) {
     const s = hand(b), cut = b.cutaway, M = new Mass(s), mud = oneOf(b, 'mud', [P.mudbrick, tint(P.mudbrick, 0.04), mix(P.mudbrick, P.mudPlaster, 0.5)]), tile = oneOf(b, 'tile', [P.terracotta, tint(P.terracotta, -0.04), tint(P.terracotta, 0.03)]);
     const foot = { foot: 0.6, footColor: P.fieldStone }, H = 3.4, L = 2.5, U = 3.3, low = 1.05, wood = P.oak, earth = tint(P.rendzinaSoil, 0.03), X = (x: number) => s * x;

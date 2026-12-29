@@ -18,12 +18,12 @@ export const romanTavern: BuildingDef = {
     'No inn has been identified in Roman Corinth. The kitchen follows two buildings excavated beside its theatre, which cooked for the crowds; the bar, yard and rooms follow inns at Pompeii.',
   materials: ['rubble and mud brick', 'painted plaster', 'limestone piers', 'timber', 'curved and flat roof tiles'],
   modelledOn:
-    'Buildings 1 and 3 east of the theatre at Corinth, dug in 1983 to 1985. Their domed ovens, their counter in a street window and about 170 kg of animal bone, mostly from goats’ heads, are evidence of cooked food for sale. The excavators found no counters with jars there and think that families lived upstairs. The jar counter and the mule yard are borrowed from Pompeii. The plan as a whole is a reconstruction.',
+    'Buildings 1 and 3 east of the theatre at Corinth, dug in 1983 to 1985. Their domed ovens, their counter in a street window and more than 175 kg of animal bone, mostly from goats’ heads and mainly of the second century AD, are evidence of cooked food for sale. The excavators found no counters with jars there and think it likely that families lived upstairs. The jar counter and the mule yard are borrowed from Pompeii. The plan as a whole is a reconstruction.',
   influences: ['roman-colony'],
   lookFor: [
     { label: 'Counter with jars', note: 'Set in masonry, open to the street. This is the Italian type, common at Pompeii; none has been found in the shops by the Corinth theatre.', at: [4.4, 1.2, 6.3] },
     { label: 'Window for hot food', note: 'One of the Corinth buildings had such an opening 1.4 m wide, with a counter for selling to people outside.', at: [-0.8, 1.7, F + 0.2] },
-    { label: 'Domed ovens', note: 'The kitchen of the larger building at Corinth had three, with floors of fired clay.', at: [1.2, 1.5, -5.4] },
+    { label: 'Domed ovens', note: 'The kitchen of the other building at Corinth had three, with floors of fired clay.', at: [1.2, 1.5, -5.4] },
     { label: 'Six small rooms', note: 'Each has a bed, a door on the gallery and a shuttered window. The upper floor is assumed from inns in Italy.', at: [0.4, 4.5, 4.6] },
     { label: 'Red band', note: 'Dark paint low on the wall hid the splashes of the street. Plain stucco above was cheaper to whiten again.', at: [6.6, 0.8, F + 0.1] },
   ],

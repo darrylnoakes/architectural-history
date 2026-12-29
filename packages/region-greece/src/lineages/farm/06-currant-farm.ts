@@ -10,10 +10,10 @@ export const currantFarm: BuildingDef = {
   summary:
     'Currants are small black grapes without seeds, dried in the sun. The name comes from Corinth. Britain, which puts them in cakes and puddings, is the great buyer, and more and more of the coast along the gulf is planted with them. ' +
     'The family lives over the store and the stable. In August everyone picks, and then waits, since rain on the drying floors can spoil the year’s work in an hour. ' +
-    'By 1893 the price had fallen by well over half, and many growers left for America.',
+    'In the 1890s the price fell by well over half, and many growers left for America.',
   materials: ['field stone and lime plaster', 'timber', 'clay tiles', 'beaten earth'],
   lookFor: [
-    { label: 'Drying floors', note: 'Bare ground made level and beaten hard, often coated with a paste of cow dung that dries smooth. The grapes lie here for ten days or more, and are turned once. Cloths are rolled at the side in case of rain.', at: [10, 0.4, 7.6] },
+    { label: 'Drying floors', note: 'Bare ground made level and beaten hard, often coated with a paste of cow dung that dries smooth. The grapes lie here for ten days or more, and are turned at least once. Cloths are rolled at the side in case of rain.', at: [10, 0.4, 7.6] },
     { label: 'Low vines', note: 'The bushes are kept short and planted in lines. In February the earth is drawn up into small heaps between them, to let the spring rain reach the roots. William Leake described this near Patras.', at: [-8.8, 0.9, 1.4] },
     { label: 'Hut on poles', note: 'Someone keeps watch over the ripe fruit and sleeps above the damp. Huts like this are known from vineyards elsewhere. That farms here had them is assumed.', at: [2, 3.6, -0.4] },
     { label: 'House over the store', note: 'Barrels, tools and the donkey below, two rooms above, and a stair outside so that no space is lost within.', at: [-7, 3.6, -5.2] },
@@ -23,7 +23,7 @@ export const currantFarm: BuildingDef = {
     'Generic. Farms of the Vocha plain, between Corinth and Sikyon, where William Leake in 1806 saw olive groves and thought the soil well suited to currants. The drying floors follow Gustav Eisen’s account of the raisin trade, printed in 1890, and the Greek culture ministry’s record of currant growing today. The house and the plan of the farm are assumed.',
   influences: ['currants-england'],
   revisions: [
-    { year: 1900, note: 'By 1900 half the currant vines have been pulled up. Olives stand there, with two rows of pale seedless grapes for sultanas on wires. The price of currants had collapsed by 1893, and a law of 1895 held back part of each crop from the market. What this family planted instead is assumed.' },
+    { year: 1900, note: 'By 1900 half the currant vines have been pulled up. Olives stand there, with two rows of pale seedless grapes for sultanas on wires. The price of currants collapsed in the 1890s, and a law of 1895 held back part of each crop from the market. What this family planted instead is assumed.' },
     { year: 1960, note: 'By 1960 the family has a new house of concrete beside the old one, on one floor, with iron rods left standing on the roof for a storey that may come later. The old house is a store.' },
   ],
   build(b) {

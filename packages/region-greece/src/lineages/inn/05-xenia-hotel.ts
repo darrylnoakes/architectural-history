@@ -13,20 +13,20 @@ export const xeniaHotel: BuildingDef = {
   style: 'Greek modern',
   date: '1961',
   summary:
-    'In the 1950s the state built hotels where private money would not, each at a famous site and each by an architect of the National Tourist Organisation. They were called Xenia, after the old duty to be kind to strangers. ' +
+    'In the 1950s the state built hotels where private money would not, often at a famous site, to designs by architects of the National Tourist Organisation. They were called Xenia, after the old duty to be kind to strangers. ' +
     'This one follows the hotel on the castle hill of Nafplio by Ioannis Triantafyllidis, designed in 1958 and opened in 1961: 58 rooms in two floors, lifted on columns, each with a balcony. ' +
-    'The programme ended in 1983. The hotel at Nafplio has stood empty since about 2000, and by press reports of 2026 the council on modern monuments declined to list it.',
+    'The programme ended in 1983. The hotel at Nafplio was let to a company for 30 years in 2000, but the promised repairs were not made and it stands empty. By press reports of 2026 the council on modern monuments declined to list it.',
   materials: ['reinforced concrete, painted', 'pierced fired-clay screens', 'glass', 'local stone', 'timber panels'],
   modelledOn:
-    'The Xenia of Nafplio on Akronafplia, from published photographs and plans. Number of rooms, storeys and the order of the fronts follow them. No measured drawing was available: the length of 54 m is estimated from the plan, and the terrace wall is lower here than on the real cliff. The service wing and the interior are simplified.',
+    'The Xenia of Nafplio on Akronafplia, from published photographs and plans. Number of rooms, storeys and the order of the fronts follow them. No measured drawing was available: the length of 54 m is estimated from the plan, the height of 14.5 m is an estimate too, and the terrace wall is lower here than on the real cliff. The service wing and the interior are simplified.',
   influences: ['bauhaus-concrete'],
   revisions: [
-    { year: 2000, note: 'Closed. The ground floor is boarded up, the colours fade and weeds and pines take the terrace.' },
+    { year: 2000, note: 'Closed by about this time; the exact year is not known to us. The ground floor is boarded up, the colours fade and weeds and pines take the terrace.' },
   ],
   lookFor: [
     { label: 'Open ground floor', note: 'The bedrooms stand on columns set back from the edge, so lounge and terrace run together below them.', at: [-6, 3.4, 5.6] },
     { label: 'A balcony for each room', note: 'Sixteen rooms on each floor face the sea. The view was the reason to build here.', at: [3.4, 6.3, Z + BAL] },
-    { label: 'Pierced screens', note: 'Panels of fired clay part one balcony from the next: shade, air and privacy without a solid wall.', at: [-13.5, 9.5, Z + BAL + 0.1] },
+    { label: 'Pierced screens', note: 'Pierced panels, shown here in fired clay, part one balcony from the next: shade, air and privacy without a solid wall.', at: [-13.5, 9.5, Z + BAL + 0.1] },
     { label: 'Terrace on a stone wall', note: 'Local stone roots the white frame in the hill. Other architects of the programme used stone in the same way.', at: [10, 0.9, 12.1] },
     { label: 'Pergola', note: 'A concrete frame with slats that reaches out past the wall, for sitting above the water.', at: [-24.5, 4.8, 11] },
   ],

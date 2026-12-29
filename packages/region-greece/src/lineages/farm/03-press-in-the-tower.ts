@@ -1,25 +1,25 @@
 import { P, donkey, goat, oliveTree, pithos, tabun, tint, vineRow, type BuildingDef } from '@ah/kit';
 import { Mass, SHADE, TOWER, dryWall, figure, furrows, hand, jar, lamp, maybe, oldTower, oneOf, size, tiles, wall } from './shared';
 
-/** About 560 to 620: a family farm built against the stump of the old tower. */
+/** About 580 to 620: a family farm built against the stump of the old tower. */
 export const pressInTheTower: BuildingDef = {
   id: 'press-in-the-tower',
   name: 'Farm in an old tower',
   style: 'Late Roman country building',
-  date: 'about AD 560',
+  date: 'about AD 580',
   summary:
     'The tower is more than eight hundred years old, and its top has long fallen. A family has patched it with rubble, roofed it again and set up a press inside. Lower rooms of field stones and clay lean against it. ' +
-    'They grow barley, wheat, beans and peas, and make wine or oil for the farm’s own jars. The great estates have gone, but the land is still worked.',
+    'They grow barley, wheat, beans and peas, and make wine or oil for the farm’s own jars. Other farmhouses, large and small, stand along the valley floor.',
   materials: ['old fitted blocks', 'field stones laid in clay', 'timber', 'reused clay tiles'],
   lookFor: [
     { label: 'Old blocks, new rubble', note: 'Below are the many-sided blocks of the tower of about 300 BC. Above the broken edge the wall goes on in small field stones and clay. How much of the tower still stood at the time is not known.', at: [-8, 3.4, 4.1] },
-    { label: 'Screw press', note: 'A wooden screw presses down on the bags. It stands on a bed of stone and brick covered with plaster in the south-west corner, where the excavators found one.', at: [-9.3, 2.4, 2] },
+    { label: 'Screw press', note: 'A wooden screw presses down on the bags. The excavators found the remains of one in the tower, and a built press bed in its south-west corner.', at: [-9.3, 2.4, 2] },
     { label: 'Spout', note: 'A clay pipe takes the juice through the wall to a jar outside. The press probably made wine, though no grape pips were found in the tower.', at: [-11.4, 0.6, 2.3] },
-    { label: 'Storage jars', note: 'Large jars, four in the tower and four sunk in the floor of the store. The excavators found several broken under the fallen roof. The number here, and sinking them, are ours.', at: [-6.7, 1.2, -0.7] },
+    { label: 'Storage jars', note: 'Large jars, four in the tower and four sunk in the floor of the store. The excavators found broken jars, and a bench to stand them on, under the fallen roof. The number here, and sinking them, are ours.', at: [-6.7, 1.2, -0.7] },
     { label: 'Bread oven', note: 'A clay dome in the yard, heated with brushwood. It is assumed; the excavation did not report one.', at: [1.6, 0.8, 1.6] },
   ],
   modelledOn:
-    'Pyrgouthi in the Berbati valley, east of Mycenae, dug by the Swedish Institute at Athens in 1995 and 1997 and published by Jenny Hjohlman, Arto Penttinen and Berit Wells in 2005. The farm there began in the second half of the sixth century. ' +
+    'Pyrgouthi in the Berbati valley, east of Mycenae, dug by the Swedish Institute at Athens in 1995 and 1997 and published by Jenni Hjohlman, Arto Penttinen and Berit Wells in 2005. The finds date the farm there to the late sixth and early seventh centuries. ' +
     'Fire brought the roof of the tower down on the press, the jars and a store of grain, probably in the first half of the seventh century. The rooms round the tower are simplified, and the treading floor in the yard is assumed.',
   build(b) {
     const s = hand(b), cut = b.cutaway, M = new Mass(s), X = (x: number) => s * x, stone = oneOf(b, 'stone', [P.fieldStone, tint(P.fieldStone, 0.04), tint(P.fieldStone, -0.04)]), tile = tint(P.romanTile, -0.05), wood = P.oakDark, earth = tint(P.rendzinaSoil, 0.02), low = 1;

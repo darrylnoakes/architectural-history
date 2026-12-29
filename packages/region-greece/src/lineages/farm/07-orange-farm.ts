@@ -20,7 +20,7 @@ export const orangeFarm: BuildingDef = {
     { label: 'Wind machine', note: 'On still, clear nights the cold air lies near the ground. From the later twentieth century a tall fan pulls warmer air down on to the trees. On this farm it stands from 1978, in the gap left in the first row.', at: [6.3, 1.7, 0.7] },
   ],
   modelledOn:
-    'Generic. Farms between Argos, Nafplio and the sea. The spread of oranges between about 1955 and 1985 follows studies of the plain made in the 1990s and later. A United Nations handbook on frost lists fans and sprinklers under the trees as the usual protection here. The house and the plan are assumed.',
+    'Generic. Farms between Argos, Nafplio and the sea. The spread of oranges between about 1955 and 1985 follows studies of the plain made in the 1990s and later. A United Nations handbook on frost names fans as the basic protection for oranges on this plain, and sprinklers under the trees as another method used in Greece. The house and the plan are assumed.',
   revisions: [
     { year: 1978, note: 'About 1978 a wind machine is put up against frost. The year is assumed.' },
     { year: 1990, note: 'By 1990 plastic pipes with small sprinklers have replaced the ditches, and part of the water comes by canal from springs on the coast near Kiveri, since many wells have turned salt. Water for the house is heated by the sun. The year for this farm is assumed.' },

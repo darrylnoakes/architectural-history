@@ -14,19 +14,19 @@ export const sanctuaryGuestHouse: BuildingDef = {
   id: 'sanctuary-guest-house',
   name: 'Guest house of the sanctuary',
   style: 'Early Hellenistic, Doric',
-  date: 'about 320 BC',
+  date: 'about 300 BC',
   summary:
-    'People came to a sanctuary for days at a time, to be healed, to compete or to watch the games, and by the late fourth century BC the larger ones built houses to lodge them. The rooms are much alike and open only on a court, so that a guest had shade, quiet and one guarded door. ' +
+    'People came to a sanctuary for days at a time, to be healed, to compete or to watch the games, and by the late fourth century BC the larger ones built houses to lodge them. The rooms open only on a court, so that a guest had shade, quiet and one guarded door. ' +
     'The model is one quarter of the guest house at Epidauros, which had four such courts, each with its own street door, and 160 rooms on two floors. ' +
-    'No inn of an earlier date is known in this district.',
+    'We know of no earlier inn in this district.',
   materials: ['soft limestone (poros)', 'mud brick with clay plaster', 'timber', 'pale fired tiles'],
   modelledOn:
-    'The Katagogion at Epidauros, 76.3 m square, of the late fourth or early third century BC. The size, the four courts with Doric porches and the number of rooms come from its remains. The upper floor, the timber gallery, the roof, the stair and the exact place of rooms and columns here are restored or assumed. A smaller guest house at Nemea, about 85 by 20 m with 14 rooms, belongs to the same years.',
+    'The Katagogion at Epidauros, 76.3 m square, of the late fourth or early third century BC. The size, the four courts with Doric porches and the number of rooms come from accounts of its remains. The courts there were joined in pairs by an inner door, which is not shown. The upper floor, the timber gallery, the roof, the stair and the exact place of rooms and columns here are restored or assumed. A smaller guest house at Nemea, about 85 by 20 m with 14 rooms, belongs to the same years.',
   influences: ['macedonian-court'],
   lookFor: [
     { label: 'Street door', note: 'One wide door to each quarter. All the other openings to the street are small and high.', at: [0, 2, S + 0.3] },
     { label: 'Doric porch', note: 'Columns without bases on all four sides of the court (a peristyle) keep sun and rain off the doors of the rooms.', at: [-2.4, 3.2, -COL + 0.4] },
-    { label: 'Equal rooms', note: 'Each has a single door on the porch and space for a few guests. The couches along the walls are assumed.', at: [10.5, 1.4, 16] },
+    { label: 'Equal rooms', note: 'Each has a single door on the porch and space for a few guests. At Epidauros the rooms were of different sizes. The couches along the walls are assumed.', at: [10.5, 1.4, 16] },
     { label: 'Two materials', note: 'Squared stone carries the ground floor. The upper walls are shown in plastered mud brick, lighter and cheaper, as was usual.', at: [-14, 4.6, S + 0.2] },
     { label: 'Upper gallery', note: 'A timber walk to the rooms of the second floor. Posts and rail are a restoration.', at: [-COL, 5.2, -3] },
   ],

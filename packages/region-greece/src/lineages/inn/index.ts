@@ -5,7 +5,7 @@
 // the courts leave their gates open.
 //
 //   id                     from   real size, w x d x h     walls and neighbours
-//   sanctuary-guest-house  -320   39 x 39 x 8.7 m          Stands alone, ten minutes or more outside any
+//   sanctuary-guest-house  -300   39 x 39 x 8.7 m          Stands alone, ten minutes or more outside any
 //                                                          town, beside a sanctuary: healing or games. It is
 //                                                          one quarter of a building of 76 x 76 m. If a second
 //                                                          quarter is wanted, join them wall to wall.
@@ -61,7 +61,7 @@ const lineage: Lineage = {
   plotSize: [34, 28],
   stages: [
     // 39 x 39 m: larger than the plot, stands alone
-    { from: -320, builtUntil: -250, end: mummius146, def: sanctuaryGuestHouse },
+    { from: -300, builtUntil: -250, end: mummius146, def: sanctuaryGuestHouse },
     { from: 60, builtUntil: 350, end: alaric396, def: romanTavern },
     { from: 1600, builtUntil: 1815, end: war1822, def: courtyardKhan },
     { from: 1887, builtUntil: 1925, end: quake1928, def: kafeneioHotel },

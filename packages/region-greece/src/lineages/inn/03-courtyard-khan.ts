@@ -16,11 +16,11 @@ export const courtyardKhan: BuildingDef = {
   date: 'about 1600',
   summary:
     'Under the Ottomans travellers slept in a khan: a square of plain rooms round a court, with one gate that was shut at night. Goods and animals stayed below, people above. The keeper rented a bare room and sold food, and guests brought their own bedding. ' +
-    'Edward Dodwell, who lodged at the khan of Corinth in the first years of the nineteenth century, found it “full of rats and mice, and all kind of filth”. ' +
+    'Edward Dodwell, who lodged at the khan of Corinth in the winter of 1805 to 1806, found it “full of rats and mice, and all kind of filth”. ' +
     'No plan of that building is known, so the model follows a written description of another.',
   materials: ['rubble stone and lime', 'timber galleries', 'mud and lime plaster', 'curved tiles'],
   modelledOn:
-    'The khan at Livadia in Boeotia, which William Mure described in 1838 as a tolerable specimen of the better class of old Turkish khans. From him come the well in the court, the double stair by the gate, the galleries on three sides, the small square rooms with hearths and unglazed windows, and the low stable across the back. The size, the date and the projecting coffee room are assumed.',
+    'The khan at Livadia in Boeotia, where William Mure stayed in 1838. His book of 1842 calls it probably a very tolerable specimen of the better class of old Turkish khans. From him come the well in the court, the double stair by the gate, the galleries on three sides, the small square rooms with hearths and unglazed windows, and the stable of one floor across the back. The size, the date and the projecting coffee room are assumed.',
   influences: ['ottoman-house'],
   lookFor: [
     { label: 'One gate', note: 'Arched, and tall enough for a loaded mule. With it shut, the whole building was locked.', at: [0, 2.2, Z + 0.3] },

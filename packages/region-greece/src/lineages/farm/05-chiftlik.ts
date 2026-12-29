@@ -15,14 +15,14 @@ export const chiftlik: BuildingDef = {
   materials: ['field stone and lime', 'mud brick', 'oak timber', 'clay tiles'],
   lookFor: [
     { label: 'The tower', note: 'Four storeys, in Greek a pyrgos. Animals stood on the ground floor, which had loopholes and no stair to the rooms above. The landlord or his steward lived at the top.', at: [-10.5, 8.4, -5.4] },
-    { label: 'Stair and bridge', note: 'The steps climb a block of masonry that stands apart from the tower. Planks cross the gap and could be drawn in. Edward Dodwell saw this at Miraka near Olympia, and wrote that such towers were much alike.', at: [-10.5, 3.3, -3.6] },
+    { label: 'Stair and bridge', note: 'The steps climb a block of masonry that stands apart from the tower. A drawbridge crossed the gap, or in quiet times some planks. Edward Dodwell saw this at Miraka near Olympia in 1806, and wrote that such towers were much alike.', at: [-10.5, 3.3, -3.6] },
     { label: 'Tenants’ rooms', note: 'One room to a family, of mud brick on a stone footing, with an earth floor and a hearth.', at: [11.4, 1.8, -5] },
     { label: 'Well with a wheel', note: 'An animal walks round and turns a wheel that lifts water in clay pots, for the garden and the troughs.', at: [2.4, 2, 2] },
     { label: 'One gate', note: 'Everything that leaves the farm passes here. The harvest was divided under the steward’s eye.', at: [0, 2.8, 14] },
   ],
   modelledOn:
     'No estate yard of this kind has been dug or measured near Corinth, so the plan is assumed. The tower follows Edward Dodwell’s description of the one at Miraka, published in 1819. ' +
-    'William Leake, who travelled here in 1806, noted a large white tower on an estate of Nuri Bey of Corinth near Pheneos, and another in the plain west of the town. He also gives the tenants’ shares. A fortified house of Nuri’s family, wider and with a small tower attached, still stands at Sykia near Xylokastro.',
+    'William Leake, who travelled here in 1806, noted a large white tower on an estate of Nuri Bey of Corinth near Pheneos, and another in the plain west of the town. He also gives the tenants’ shares. A fortified house of his family, of the early nineteenth century, wider and with a small tower attached, still stands, much altered, at Sykia near Xylokastro.',
   influences: ['ottoman-house'],
   build(b) {
     const s = hand(b), cut = b.cutaway, M = new Mass(s), X = (x: number) => s * x, stone = P.fieldStone, tile = oneOf(b, 'tile', [P.coppi, tint(P.coppi, -0.05), tint(P.coppi, 0.03)]), mud = oneOf(b, 'mud', [P.mudbrick, tint(P.mudbrick, 0.05), mix(P.mudbrick, P.terraRossa, 0.15)]), white = P.limewash, wood = P.oakDark, low = 1, yh = 2.6;

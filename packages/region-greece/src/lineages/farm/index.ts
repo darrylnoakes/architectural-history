@@ -11,7 +11,7 @@
 //   front right (+X). One only. Wants a road in front, a stream or an aqueduct near, and no neighbour within
 //   30 m. Do not put it on the plot of a tower-farm. At `alaric396` it is a ruin; craftsmen and then a church
 //   used parts of the real one, so other buildings may stand in it from the fifth century.
-// press-in-the-tower  from 560. House 20 x 14 m, 6.4 m high, with fields to 33 x 33 m. Free-standing. MUST take the plot of
+// press-in-the-tower  from 580. House 20 x 14 m, 6.4 m high, with fields to 33 x 33 m. Free-standing. MUST take the plot of
 //   an earlier tower-farm, facing the same way: its stump is that tower, in the same place on the plot (the mirror
 //   follows the plot's seed). It burns in 620, not at `slavs585`, and stays a ruin.
 // long-house-farm     from 1150. House 13.8 x 5.1 m and 3.5 m high, a small store beside it or across the yard, with threshing floor
@@ -31,7 +31,7 @@
 //   direction. Low ground near the sea; best three or more together, so that the rows of trees run on.
 //   Needs a plot of its own that was fields before. No end.
 //
-// Gaps in which no farm is modelled: before 320 BC, 146 BC to AD 160, 396 to 560, 620 to 1150, 1300 to 1720.
+// Gaps in which no farm is modelled: before 320 BC, 146 BC to AD 160, 396 to 580, 620 to 1150, 1300 to 1720.
 // People farmed all the time, but the plans of single farms are not known. Leave fields, olives and flocks there.
 // Between about 700 and 1100 the surveys find very little. After 1300 they find people gathered in villages, at
 // Nemea on a fortified hill; at Berbati some valley sites go on to about 1400.
@@ -73,7 +73,7 @@ const lineage: Lineage = {
   stages: [
     { from: -320, builtUntil: -220, end: mummius146, def: towerFarm }, // the house is 18 x 16 m, on a plot of 34 x 34
     { from: 160, builtUntil: 200, end: alaric396, def: villaFarm }, // stands alone: 60 x 50 m
-    { from: 560, builtUntil: 580, end: towerFire620, def: pressInTheTower }, // the house is 20 x 14 m
+    { from: 580, builtUntil: 600, end: towerFire620, def: pressInTheTower }, // the house is 20 x 14 m
     { from: 1150, builtUntil: 1250, end: farmsLeft1300, def: longHouseFarm }, // the house is 14 x 5 m, with yard and fields 33 x 33 m
     { from: 1720, builtUntil: 1810, end: war1822, def: chiftlik }, // the walled yard is 32 x 28 m
     { from: 1850, builtUntil: 1890, def: currantFarm }, // no end: it keeps the plot

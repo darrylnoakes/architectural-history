@@ -10,12 +10,12 @@ export const kafeneioHotel: BuildingDef = {
   style: 'Greek neoclassical',
   date: 'about 1887',
   summary:
-    'The railway from Athens reached Corinth in 1885, and hotels in the European sense followed it. Baedeker’s guide of 1889 lists one beside the station and two in the town; beds in the better town house cost two or three drachmas. ' +
-    'It warns that landlords try to charge for every bed in a room, and that away from the main towns there were still only khans. ' +
-    'Below the rooms was usually a coffee house, the kafeneio, which was a men’s place until late in the twentieth century. This is a type, not a portrait of one hotel.',
+    'The railway from Athens reached Corinth in 1885, and hotels in the European sense followed it. Baedeker’s guide of 1889 lists a lodging house of four rooms by the station and two small hotels in the town, with four rooms and eight. In the edition of 1894 a bed in the town cost two or three drachmas. ' +
+    'That edition warns that landlords try to charge for every bed in a room, and that inns away from the main towns were mostly poor khans. ' +
+    'Below the rooms was often a coffee house, the kafeneio, which was a men’s place until late in the twentieth century. This is a type, not a portrait of one hotel.',
   materials: ['rubble stone, plastered', 'marble', 'cast iron', 'timber floors and shutters', 'curved tiles'],
   modelledOn:
-    'Provincial hotels of the 1880s, such as those that Baedeker names at Corinth and by the harbour of Nafplio. The guide gives prices and, in 1909, room counts of 14 and 24. No plan was found, so the front, the plan and the furniture are typical forms.',
+    'Provincial hotels of the 1880s, such as those that Baedeker names at Corinth and Nafplio. Those at Corinth were small: the guide gives four and eight rooms in 1889, and 14 and 24 in 1909. No plan was found, so the front, the plan and the furniture are typical forms.',
   influences: ['munich-athens', 'railway-france'],
   lookFor: [
     { label: 'Tables under the plane', note: 'Small marble tops and rush chairs stand out on the pavement for most of the year.', at: [-3.6, 1, 7.6] },
