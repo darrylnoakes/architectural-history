@@ -84,6 +84,8 @@ const HARBOUR_RAMP: P3[] = [[0, -38, PLAIN], [0, 36, TERRACE]];
 export const KNOLL_WAY: P3[] = [[326, 186, PLAIN], [338, 176, 3], [366, 134, 16.6], [374, 121, 18]];
 /** The way up the rock: two long bends on its west side. */
 export const CASTLE_WAY: P3[] = [[-236, 396, 1], [-226, 398, 2.4], [-200, 430, 12], [-184, 460, 19.5], [-172, 463, 22.5], [-154, 430, 31], [-138, 402, 38], [-126, 398, 41.4], [-110, 405, 46]];
+/** The south road down from the terrace to the bridge. */
+const SOUTH_RAMP: P3[] = [[-145, 251, TERRACE], [-145, 273, 0.9]];
 interface Way {
   pts: P3[];
   half: number;
@@ -91,6 +93,7 @@ interface Way {
 }
 const WAYS: Way[] = [
   { pts: HARBOUR_RAMP, half: 9, k: 0.55 },
+  { pts: SOUTH_RAMP, half: 5.5, k: 0.8 },
   { pts: KNOLL_WAY, half: 3, k: 0.8 },
   { pts: CASTLE_WAY, half: 3, k: 0.9 },
 ];

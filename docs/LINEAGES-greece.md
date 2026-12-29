@@ -235,17 +235,57 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-A sketch only: the planner will rewrite it. World axes: +x east, +z south, metres. The map is about 1.3 km across and squeezes some fifteen kilometres of real country into it: a card may say so.
+World axes: +x east, +z south, metres. The map is about 1.3 km across and squeezes some fifteen kilometres of real country
+into it: a card may say so. The plan is in `packages/region-greece/src`: `town/plan.ts` (frame and ground), `town/ground.ts`
+(where the ground is drawn fine), `town/roads.ts`, `plots.ts` (every plot and its years), `town/wallground.ts` and `town/walls.ts`
+(where walls stand, and the walls), `town/water.ts`, `town/railway.ts`, `town/scenery.ts`, `town/dug.ts` (foundations shown as dug),
+`town/sizes.ts` and `town/taken.ts` (what ground is in use, and when). There are 536 plots.
 
-- **Sea.** The gulf fills the north, beyond about z -470, as a sheet at y -1.2. The shore is low, of shingle and sand. In Greek and Roman times an inner basin is cut behind it about (-150, -440); it silts up after 600 and is a marsh and then currant fields.
-- **Rock.** The citadel rock stands in the south about (-40, 430). The real one is 575 m high: here about 70 m, with cliffs on the north and a way up from the west. The walls follow its edge from 550 BC or earlier to today.
-- **Terrace.** The ancient city, the medieval town and the old village share a step of the plain about 8 m up, x -250 to 200, z 20 to 250, with springs along its northern lip. The temple hill is a small rise at (0, 90), the forum just south of it. The slope behind carries the theatre at the west end.
-- **Citadel knoll.** A separate low hill, about 18 m, at (400, 120): the great house of 2400 BC beside it, the Mycenaean citadel on it, chamber tombs and the tholos in the slope to the north. Left after about 1100 BC, then pasture and a ruin to visit.
-- **Torrent.** A gravel bed (`river`), dry in summer, along z 290 between the terrace and the rock's foot, flowing west; it turns to the sea off the map. The bridges cross it on the road south to the Argolid.
-- **Roads.** The harbour road runs straight from the forum north to the sea, x 0. The coast road is z -370, the road to the isthmus and Athens leaves east along z -60. The dragway across the isthmus and the canal stand alone at the eastern edge about (560, -400), and a card says that they are really some kilometres off.
-- **What moves.** 2700 to 1100 BC: on and about the knoll. 1100 to 750 BC: hamlets on the terrace with graves between. 750 BC to AD 600: the terrace, with potters on its west edge (-300, 160), and the harbour. 146 to 44 BC: ruins with a few people. 600 to 960: the rock, and a remnant about the temple hill. 960 to 1458: rock and terrace. 1458 to 1858: a loose
-  town of gardens on the terrace under the garrison. From 1858 the new town, a grid of streets about (180, -370) between the railway (z -300) and the sea. The old village stays on the terrace, and its middle is cleared for excavation from 1896.
-- **Modern.** Railway z -300 from 1885; motorway z -210 from the 1960s, rebuilt by 2008; suburban line and station beyond the eastern edge of the town from 2005; hotels and holiday houses along the shore from 1960.
+- **Sea.** The gulf fills the north: one sheet of water over a rectangle beyond the shore, with the ground falling below it. The
+  shore runs along about z -470, low, of shingle and sand. The canal and the dragway cross the neck of land at the eastern edge.
+- **Harbours**, all facing north: the ship sheds of 480 BC (30, -459), the Roman harbour, the landing stage and the Venetian quay
+  on one plot (-68, -462), the currant quay of 1862 and the ferry quay (177, -462). The inner basin, x -290 to -122 and z -410 to
+  -381, is dug about 700 BC, silts up after 620 and is marsh until about 1000, then fields. The dragway is at (484, -440), 590 to
+  100 BC; the canal at (552, -454) from 1893, off the dragway's line.
+- **Terrace.** A step 8 m above the plain, x -330 to 256, z -4 to 262. The great spring comes out of a notch in its northern
+  lip at (50, 8). The temple hill is a rise of 3 m at (-72, 96), the theatre a hollow at (-200, 32) with the odeion behind it at
+  (-200, 110). The harbour road and the south road go up and down it by ramps.
+- **Forum.** Open ground x -76 to 70, z 142 to 190: the council hall and later the temple on its podium at the west, the long stoa at the
+  south (-5, 205), the basilica at the east (92, 160), the arch on the harbour road at the north (0, 122). The Frankish and Byzantine
+  church (-34, 160) stands in it.
+- **Torrent** (`river`): a gravel bed along z 290 with a thread of water, flowing west. The main bridge is on x -145, the country
+  bridge, which keeps its first form, on x 330, the motorway viaduct on x -430.
+- **Rock.** A plateau x -108 to 60, z 394 to 470, here 46 m high (the real one is 575 m), with cliffs on the north, east and south
+  and a way up the west side in two bends. The citadel is at (-75, 430), its gates to the west; a wall of the ward runs
+  round the plateau from 480 BC, and the lane of houses is inside it. The relief does not change with time.
+- **Knoll.** A hill of 18 m, x 372 to 486, z 77 to 150. The first village and the great house of 2400 BC lie at its west foot; the citadel
+  (398, 120) stands on it from 1380 BC and the palace from 1350 BC, joined by one ring of wall; chamber tombs and the tholos are in its north
+  foot. They burn in 1190 BC; one smaller hall is used there until 1040 BC, and then the hill is pasture with the ruin on it.
+- **Roads.** The harbour road is x 0, from the forum to the sea; the south road x -145; the west road z 160; the road to the
+  isthmus z -62; the coast road about z -372. None of them moves. The ancient lanes lie on z 46 to 238 east of x 116 and
+  z 199 and 238 west of x -145; some are paths afterwards, and four of them are the lanes of the old village.
+- **Town walls.** The potters' quarter has a mud-brick wall on x -284, 640 to 400 BC. The classical wall goes round the whole
+  terrace, 400 to 146 BC, and lies broken after that. The late wall, 410 to 585, takes in only the middle, x -151 to 111. The harbour gate is at (0, -55) in every
+  age, the land gate of 1708 with its ditch on the same place.
+- **What moves.** 2700 to 1040 BC: about the knoll. 1040 to 950 BC: only a few herders' tents. 950 to 750 BC: hamlets on the
+  terrace with graves below them. 750 BC to AD 585: the terrace, with potters on its west edge, and the harbour; 146 to 44 BC ruins and a few people.
+  585 to 1050: the rock; the terrace is fields and ruins but for a few houses by the great baths and a small church. 1050 to 1312: houses, workshops and
+  churches on the terrace, thickest by the old forum. 1312 to 1680: a few houses. 1680 to 1822: houses in gardens in the east
+  and south-west of the terrace, with the mosques, the bazaar, the bath and the khan. From 1858 the new town by the sea; the old village
+  stays in the east of the terrace, and the middle is cleared for excavation from 1896.
+- **New town** (from 1858). Streets z -441, -394 and -347, avenues every 59 m from x 59 to 413, the square at (148, -370) with the
+  cathedral east of it. Two- and three-storey houses until 1928, low concrete houses after it, flats from 1966. The refugees' houses of
+  1926 to 1933 are on its west side.
+- **Railways and motorway.** The metre-gauge line is z -300 (1885, out of use from 2011) with its station at (177, -310); the
+  suburban line z -248 with its station at (354, -254) from 2005; the motorway z -210 from 1969, and its branch to the south on x -430 from 2008, on a
+  bank, the viaduct and into a tunnel at z 508.
+- **Outside the town.** Cemetery roads by the harbour gate; the games' ground with stadium (232, 432), wrestling school (286, 345) and
+  guest house (284, 394); the shore basilica (-228, -437) and the friars' house (-352, -418); the monastery (176, 500); farms at the edges of the
+  plain; the hotel of 1961 on a low bluff (-505, -437), and rooms to let along the beach.
+- **Facings.** Temples open east; churches and monasteries have their doors west; both mosques are set to one bearing, 134 degrees
+  east of north, and stand askew to their streets; theatres look north.
+- **Struck years.** 1190 BC, 146 BC, 267, 396, 542, 551, 1312, 1822, 1858 and 1928 leave ruins; 1210 burns some
+  houses. Each plot is cleared or rebuilt after its own number of years, so ruins and new houses stand side by side.
 
 ---
 

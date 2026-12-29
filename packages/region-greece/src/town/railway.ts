@@ -261,6 +261,15 @@ const southRoad: SiteProp = {
     overpass(L, VX, WEST_ROAD, HIGH, 9, Math.PI / 2);
     carriages(L, steps(WEST_ROAD + 9, Z.torrent - 30, 4).map(pt), true);
     carriages(L, steps(Z.torrent + 30, TUNNEL_Z, 8).map(pt), true);
+    // the ends of the banks at the viaduct
+    for (const e of [-1, 1]) for (const s of [-1, 1]) {
+      const z = Z.torrent + e * 30.05;
+      const low = ground(VX + s * HALF, z) - 0.3;
+      const [q, t, c]: V[] = [[VX + s * HALF, HIGH, z], [VX + s * (HALF + (HIGH - low) * 1.1), low, z], [VX + s * HALF, low, z]];
+      const T = L.of(tint(P.concrete, -0.04));
+      T.quad(c, t, q, q);
+      T.quad(q, q, t, c);
+    }
     // the tunnels' front, in the hill
     const f = frame(VX, HIGH, TUNNEL_Z, Math.PI);
     for (const [x0, x1] of [[-20, -13.6], [-1.6, 1.6], [13.6, 20]]) L.box(P.concrete, f, x0, x1, -8, 7.4, -3, 0.5);
