@@ -12,7 +12,9 @@
 //  small-court-house      -650   10.2 x 12.5 x 3.2    crowded: may touch neighbours on both sides and behind
 //  court-and-porch-house  -480   11.5 x 15.5 x 6.7    row: blank side walls at x 5.45, eaves to 5.75
 //  colony-house             20   11.4 x 15.4 x 5.2    row: the shop needs a street in front
+//  ruin-house              640   11.2 x 14.2 x 4.9    free-standing, inside a ruin; ruins or open ground round it
 //  well-court-house       1050   11.4 x 15.1 x 6.3    row, back to back; a narrow lane in front is enough
+//  upper-room-house       1340   11.2 x 14.9 x 6.9    separate, close to a lane; blind side at x 5.3, eaves to 5.55
 //  ottoman-yard-house     1680   11.6 x 15.6 x 7.0    in its own garden; groups of 10 to 20, fields between
 //  neoclassical-house     1850   11.2 x 15.6 x 8.4    row: front at z 6.9, step and balcony reach z 7.8
 //  earthquake-house       1930   11.2 x 15.6 x 6.3    detached; windows on all four sides (9.3 high from 1965)
@@ -34,8 +36,22 @@
 // Ends: tiles2200 burnt ruin, bare until 2000 BC; the mycenaean plots empty about 1080 BC (a convention).
 // From 950 to 146 BC the plot is never empty: small-court-house replaces the oval house about 650 BC and gives
 // way to court-and-porch-house from 480 BC, so houses stand round the temples of the tyrants' city.
-// mummius146 ruin, empty until 20; plague542 ruin, then bare until 1050, since no house plan is known;
-// catalans1312 ruin, bare until 1680; war1822 ruin until 1850.
+// mummius146 ruin, empty until 20; plague542 ruin until 640 on the few plots that take ruin-house,
+// and until 1050 on all others. ruin-house ends in 750 (a convention) and leaves a ruin until 1050: only floors
+// and coins are known here from between, and no house plan. catalans1312 ruin until 1340 on the few plots that
+// take upper-room-house, and until 1680 on all others. upper-room-house gives way to ottoman-yard-house in 1680,
+// with no ruin between. war1822 ruin until 1850.
+//
+// ruin-house (640): give it to two to four plots at most, in one or two groups beside a great Roman ruin (the
+// baths, the edge of the forum), because its tall back wall is part of a public building and not of the
+// colony house before it. Leave the plots round it as ruins. Graves of these centuries lay in the old forum, so
+// a burial ground may be near. The back and one side are the high ruined walls: turn them to the north and
+// west if there is a choice.
+//
+// upper-room-house (1340): three to six plots, scattered on the terrace with ruins between them, on plots that
+// had well-court-house until 1312. Plots that start late, between 1515 and 1600, come with the gallery and the
+// limewash of its revision of 1515, and more may be added then, as the lower town grew again. Not on the rock:
+// the houses there are the quarter lineage (rock-lane).
 
 import type { Lineage } from '@ah/kit';
 import { catalans1312, mummius146, plague542, renewedBy, tiles2200, war1822 } from '../../ends';
@@ -46,10 +62,12 @@ import { ovalHouse } from './04-oval-house';
 import { smallCourtHouse } from './05-small-court-house';
 import { courtAndPorchHouse } from './06-court-and-porch-house';
 import { colonyHouse } from './07-colony-house';
-import { wellCourtHouse } from './08-well-court-house';
-import { ottomanYardHouse } from './09-ottoman-yard-house';
-import { neoclassicalHouse } from './10-neoclassical-house';
-import { earthquakeHouse } from './11-earthquake-house';
+import { ruinHouse } from './08-ruin-house';
+import { wellCourtHouse } from './09-well-court-house';
+import { upperRoomHouse } from './10-upper-room-house';
+import { ottomanYardHouse } from './11-ottoman-yard-house';
+import { neoclassicalHouse } from './12-neoclassical-house';
+import { earthquakeHouse } from './13-earthquake-house';
 
 const lineage: Lineage = {
   id: 'home',
@@ -67,7 +85,10 @@ const lineage: Lineage = {
     { from: -650, builtUntil: -500, end: renewedBy(-480), def: smallCourtHouse },
     { from: -480, end: mummius146, def: courtAndPorchHouse },
     { from: 20, end: plague542, def: colonyHouse },
+    // rooms in ruins are dated by their pots to the 600s, and perhaps the 700s: the year of the end is a convention
+    { from: 640, builtUntil: 700, end: { year: 750, fate: 'ruin', note: 'Left empty in the 700s. Only scattered floors and coins are known here from the next two centuries, and no plan of a house until the 1000s. The year is a convention.' }, def: ruinHouse },
     { from: 1050, end: catalans1312, def: wellCourtHouse },
+    { from: 1340, builtUntil: 1600, end: renewedBy(1680), def: upperRoomHouse },
     { from: 1680, builtUntil: 1815, end: war1822, def: ottomanYardHouse },
     // the keeper of the plot: some stand today
     { from: 1850, builtUntil: 1915, def: neoclassicalHouse },
