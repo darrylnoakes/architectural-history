@@ -57,7 +57,8 @@ The England process, which worked and should be repeated:
 
 The kit was written with European buildings in mind. Gaps, and what has filled them (see "Chinese
 roofs and details", "Japanese roofs and details", "Indian domes, towers and details", "Egyptian
-and Cairene building" and "Levantine stone, vaults and colonies" in `docs/BUILDING_GUIDE.md`):
+and Cairene building", "Levantine stone, vaults and colonies" and "Greek orders, great stones and domes" in
+`docs/BUILDING_GUIDE.md`):
 
 - **Curved roofs.** Done for China: `b.curvedRoof` (hip, hip-and-gable, overhanging and flush
   gable, square and polygonal pyramid; sagging slopes, upswept corners, ridge ornaments) and
@@ -108,6 +109,12 @@ and Cairene building" and "Levantine stone, vaults and colonies" in `docs/BUILDI
   `b.watchTower`, `b.ribbonWindow`, `b.balconyBand`, `b.stairWindow`, `b.safeRooms`, twenty-four props (olive, carob, oak, citrus, vines, sheep, goats, tents,
   huts, vehicles, solar heaters) and a Levantine palette. The masonry, vaults, mosaics, pits, olives and vines
   should serve any Mediterranean region, and the modern pieces any town of the twentieth century.
+- Also added for Greece: `b.cyclopean` (walls of boulders, fitted polygonal blocks and sawn conglomerate), `b.corbelVault`, `b.tholosTomb`,
+  `b.megaronHearth`, `b.orderColumn` (Doric by date, Ionic and Corinthian), `b.entablature`, `b.pediment`, `b.tileRoof` (rows of pan and cover
+  tiles in two systems, with a cheap form for repeated houses), `b.cavea` (theatre seating), `b.cloisonne` (stone framed in brick), `b.tileDome`,
+  `b.sachnisi` and `b.awning`, seven props (trireme, caique, merchant ship, storage jar, potter's kiln, coffee-house set, currant floor) and five
+  colours. The orders, tiled roofs, theatre and ships should serve any region of the Greek and Roman world, and the Byzantine pieces the Balkans,
+  Turkey and Russia with changes.
 
 These are platform fixes, to be made as the first region that needs them is written.
 

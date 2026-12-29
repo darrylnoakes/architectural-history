@@ -1336,6 +1336,234 @@ Stone: `mizziLimestone` (the everyday hard limestone), `melekeLimestone` (finer 
 - **Mosaics.** Do not lay a floor and a mosaic at the same height. The panel is already 0.05 m thick: set it on the floor, not in it.
 - **Merlons and arches on early walls** are guesses. Nothing of the tops of these walls survives here; say so on the card.
 
+## Greek orders, great stones and domes
+
+The kit's seventh set of additions, for a town on the Gulf of Corinth from about 3000 BC to today. The
+methods are in `packages/kit/src/greek.ts`, the props in `greek-props.ts`. Look at the pieces in
+`packages/region-greece/src/extras/kit-demo.ts` first: `great-stones-demo`, `tholos-demo`, `megaron-hearth-demo`,
+`orders-demo`, `temple-corner-demo`, `tile-roof-demo`, `cavea-demo`, `byzantine-demo`, `street-demo`, `ships-demo` and
+`yard-demo`. For squared stone, rubble, vaults, presses, olives and vines use the Levantine pieces above.
+
+Settle two things first: the date, and whether it was painted. An order changes shape every century, and a column of
+440 BC on a temple of 540 BC is a plain mistake. A Greek temple of soft stone was coated in white stucco, and the frieze was blue and red.
+
+### Great stones
+
+`b.cyclopean(w, h, d, colour, o)` is used like `b.ashlar`: a block of wall w × d and h high, or with `d: 0` only the skin.
+
+| `manner` | what it is | when |
+|---|---|---|
+| `'cyclopean'` (default) | rough boulders to 2 m with small stones wedged between them | about 1400 to 1200 BC |
+| `'polygonal'` | many-sided blocks fitted closely, no small stones | about 700 to 300 BC |
+| `'coursed'` | sawn blocks of conglomerate in level courses | gates and tombs, about 1350 to 1200 BC |
+
+- `openings: [{ side, x, sill, w, h, reveal, color, through, shape, lintel, relief, jambs }]`. `shape: 'flat'` (default) has a single
+  great lintel over it. `lintel: { h, over, color }` sets its size, `false` leaves it out. `relief: true` adds the empty triangle that keeps the weight off
+  the lintel, and `relief: { h, fill }` closes it with a slab of that colour. `jambs: true` stands a single block at each
+  side. `shape: 'corbel'` is an opening whose sides lean in to a point, with no lintel.
+- `stone` and `course` set the size, `stones` (110) the most to draw on the piece: on a bigger wall they grow, so cut a long wall
+  into lengths. `only` lists the sides laid in stones. `ruin` from 0 to 1 breaks the top. Give each length its own `seed`.
+
+```ts
+b.cyclopean(12, 6, 5, P.citadelStone, { only: ['+z', '-x'], seed: 3 });
+b.cyclopean(9, 6, 3, P.citadelStone, { manner: 'coursed', openings: [{ w: 2.6, h: 2.8, relief: { fill: P.porosStone }, jambs: true, through: true, color: null }] });
+```
+
+`b.corbelVault(w, len, h, colour, o)` is a passage along Z closed by courses that step inwards. w and h are the clear width and the height to the
+point. It has no arch stones, and must not be given any. `t` is the thickness of the sides, `over` the stone above the point,
+`spring` the height at which the sides begin to lean, `steps` their number. `manner` lays the outside in one of the three ways above. `back: 'wall'`
+closes the far end. `cut: '+x'` leaves off that side to look in. **`body: false` draws only the lining**, to go through a wall or a bridge that has a `'corbel'` opening of the same size:
+
+```ts
+b.cyclopean(9, 5, 3, P.citadelStone, { openings: [{ w: 2.4, h: 3.6, shape: 'corbel', color: null, through: true }] });
+b.corbelVault(2.4, 3, 3.6, P.citadelStone, { body: false });
+```
+
+### Tomb and hearth
+
+`b.tholosTomb(r, h, colour, o)`: `at` is the middle of the chamber floor, r and h its radius and height inside, the entrance at +Z.
+`dromos: { len, w }`, `door: { w, h, deep }`, `front` the height of the face over the door, `relief` a colour for the slab in the triangle,
+`columns` a colour for half-columns, `mound: { r, h }`, `earth`. Closed, it is a mound and a doorway, with nothing inside.
+**Pass `open: b.cutaway`**: it takes a slice out of the +X side and draws the rings of stone within. The largest tombs are about r 7.2 and h 13.2.
+It reaches r × 1.8 at the back and sides, and at the front about r × 1.5 plus the length of the passage.
+
+`b.megaronHearth(r, o)`: r is 1.6 to 2 in a palace. The four columns stand `spacing` apart and `h` is their height.
+`columns: [[x, z], …]` places them yourself, and `hearth: false` leaves out the hearth, for a porch. The columns are narrower at the foot, as
+in paintings: no wooden one survives. Colours: `shaft`, `cap`, `plaster`, `flame`.
+
+### Columns
+
+`b.orderColumn(r, h, colour, o)`: r is the radius at the foot of the shaft, h the full height with base and capital. Take r from the height:
+`orderSize(h, { order, age })` returns `{ r, top, abacus, cap, entablature }`.
+
+| `order`, `age` | height in lower diameters | look |
+|---|---|---|
+| `'doric'`, `'archaic'` | about 4.2 | thick shaft with a strong taper, wide flat capital: about 600 to 500 BC |
+| `'doric'`, `'classical'` (default) | about 5.5 | steeper, narrower capital: about 480 to 330 BC |
+| `'doric'`, `'hellenistic'` | about 6.8 | thin shaft, small straight capital: stoas after 330 BC |
+| `'ionic'` | about 9 | moulded base, two rolls on the capital |
+| `'corinthian'` | about 10 | moulded base, two rows of leaves, hollowed slab. Rare before the Romans |
+
+- **A Greek Doric column has no base.** It stands on the top step. `plinth: true` adds a square slab under the other two, for Roman work.
+- `detail`: `'normal'` has twelve flat sides, shaded in turn to suggest flutes. `'low'` has eight, for second rows and long stoas. `'high'` cuts
+  the flutes, 20 on a Doric shaft and 24 on the others: keep it for one or two columns that are looked at closely. `flutes: false` is a smooth shaft.
+- `drums` shades the shaft in bands. A monolith (default) suits the temple of about 540 BC at Corinth and Roman marble.
+- `broken: 3` snaps it off at that height, with no capital. `capital: false` is a bare shaft. `entasis` is the swelling, as a share of r.
+  Sources disagree about how much the early shafts at Corinth swell: do not make a point of it on the card.
+
+### Entablature, pediment and roof
+
+`b.entablature(xs, h, colour, o)` is given the **centres of the columns**. `at` is the level of the tops of the capitals, h the whole height. With `zs` as well it
+goes round the rectangle, and `only` picks sides. Without `zs` it is a run facing +Z. `t` is the thickness of the beam: use twice `top` from `orderSize`.
+
+- `order: 'doric'` puts a triglyph over each column and `between` more in each gap (it chooses 1 on a temple, 2 or 3 on a wide stoa). Those at the ends
+  stand at the corner, so space the end columns a little closer. Pegs and sloping slabs are suggested.
+- `order: 'ionic'` has three bands and a row of small blocks. It also serves Corinthian columns.
+- `paint` colours the triglyphs, slabs, band and metopes. It is blue and red unless you change it. **Pass `paint: false` for a ruin, and for anything after about AD 400.**
+- `parts: ['architrave']` leaves only the beam, as over the old columns at Corinth. `detail: 'low'` leaves out the small parts.
+- `entablatureSize(h, { order })` returns `{ architrave, frieze, cornice, out }`. `out` is how far the cornice stands out from the beam.
+
+`b.pediment(w, h, colour, o)`: `at` is the middle of its foot, on the plane of the sunk field. w is the width over the cornice, h the rise. `ornaments` `'palmette'` or
+`'disc'` puts plain shapes on the peak and corners, `ledge: true` a level cornice under it when there is no entablature. `pitchRise(span, degrees)` turns a pitch into a rise: temples have 12 to 15 degrees.
+
+`b.tileRoof(w, d, h, colour, o)` is measured like `b.gable`: w × d is the rectangle of the walls, h the rise. `form` `'gable'`, `'hip'` or `'shed'`.
+`system: 'corinthian'` (default) has flat pans and angled covers, `'laconian'` curved ones. `ridge` turns a gable, `ridgeLen` sets the ridge of a hip,
+`high` the high side of a shed. `overhang`, `wall` (colour of the end triangles, or `false` where a pediment stands), `antefixes` (`true` or a list of
+sides), `cover`, `rows` (the most rows of covers, 130). **`detail: 'low'` is for repeated houses**: a plain roof with at most eight ridges to a slope.
+
+To put the front of a temple together:
+
+```ts
+const h = 5.7, s = orderSize(h), xs = [-6.6, -3.96, -1.32, 1.32, 3.96, 6.6], zs = [-3.96, -1.32, 1.32, 3.96], e = s.entablature, E = entablatureSize(e), t = s.top * 2;
+for (const x of xs) for (const z of zs) if (Math.abs(x) > 6 || Math.abs(z) > 3) b.orderColumn(s.r, h, P.porosStone, { at: [x, 0, z], drums: 6 });
+b.entablature(xs, e, P.porosStone, { at: [0, h, 0], zs, t });
+const w = 13.2 + t + E.out * 2, d = 7.92 + t + E.out * 2, rise = pitchRise(w, 14), top = h + e;   // over the cornice
+b.pediment(w, rise, P.porosStone, { at: [0, top, d / 2 - 0.5], out: 0.5, ornaments: 'palmette' });
+b.pediment(w, rise, P.porosStone, { at: [0, top, -d / 2 + 0.5], facing: '-z', out: 0.5, ornaments: 'palmette' });
+b.tileRoof(w, d - 1, rise, P.corinthTile, { at: [0, top, 0], ridge: 'z', overhang: 0.06, wall: false, antefixes: true });
+```
+
+### Theatre
+
+`b.cavea(r, rows, colour, o)`: `at` is the middle of the round floor, r the radius of the first row, the open side at +Z. `arc` is 200 degrees: a Greek theatre is
+more than a half-circle, a Roman one 180. `wedges` (12), `rowD` and `rowH` (0.76 and 0.36 m). `upper` is the number of rows above the cross-aisle, with twice as many stairs, and `aisle` its width.
+`walls` is the colour of the end walls or `false`. `bank: { w, color }` is the earth behind, `bank: false` where a hill is there. `ruin` robs the seats and shows the earth.
+`steps` (28) is the most that are drawn: each then stands for two or three rows, so a card must give the real number. `collide: true` makes the seats solid and leaves the floor free.
+`caveaSize(r, rows, o)` returns `{ h, r, aisle: { r, y } }`. The stage building is yours to make.
+
+### Byzantine walls and domes
+
+`b.cloisonne(w, h, d, colour, o)` is another wall used like `b.ashlar`, with `d: 0` for a skin: squared stones, each framed in thin brick. `base` is the
+height of the large reused blocks at the foot, `crosses: true` sets crosses of big slabs in it. `dogtooth: [3.1, 4.7]` gives the heights of the courses of bricks
+set cornerwise (one under the top unless you say, `[]` for none). Openings take `lights: 1`, `2` or `3`. `bowls` is a list of colours for glazed
+bowls set in a row, about 1100 on. `gable` raises the front and back into gables. `brick`, `course`, `stone`, `stones` (260), `ruin`, `only`, `seed`.
+
+`b.tileDome(r, h, colour, o)`: r is measured to the middle of a side and h to the corners, where the eaves are lowest. The eaves rise in a small arch over each of the
+eight sides, about 950 on. `eaves: 'flat'` for a plain or later one, `column: false` without the marble colonnettes, `window: { w, h }` or `false`, `rise`, `tile`,
+`finial: 'cross'`. `tileDomeHeight(r, h, o)` is the height of its top. Stand it on a square of masonry or on the crossing of two `b.tileRoof`.
+
+```ts
+b.cloisonne(8, 5, 5, P.porosStone, { base: 1.3, crosses: true, dogtooth: [3.1, 4.75], openings: [{ w: 1.2, h: 2.4 }, { x: 2.7, sill: 1.5, w: 1.1, h: 1.5, lights: 2 }] });
+b.tileDome(1.7, 2.4, P.brickOrange, { at: [0, 5, 0], finial: 'cross' });
+```
+
+### The street
+
+- `b.sachnisi(w, h, out, colour, o)`: the upper room carried out over the street, about 1750 to 1900. `at` is the middle of its **floor, on the wall**. `support` `'curved'`
+  (default), `'straight'`, `'brackets'` or `'none'`, `drop` how far down the wall the struts begin. `kind` `'sash'` or `'shutters'`, `windows` and `sideWindows` their
+  number. `roof` is the colour of its own small roof, or `false` where the main eaves cover it. The wall behind can stay whole.
+- `b.awning(w, out, colour, o)`: `at` is the middle of its top edge on the wall. `drop`, `valance`, `stripe` for a second colour, `arm`. Shopfronts have them from about 1880.
+
+### Pieces from other traditions
+
+| piece | use here | settings |
+|---|---|---|
+| `b.ashlar` | poros blocks, rubble with brick above, castle walls | `'block'` in `P.porosStone`; `'rubble'` with `upper`; `'rough'` boss for Frankish work |
+| `b.brickVault`, `b.crossVault`, `b.barrelVault` | Roman baths, cisterns, castle rooms | `'round'` before the Franks |
+| `b.colonnade`, `b.column` | plain posts and distant rows | `orderColumn` with `detail: 'low'` for an order |
+| `b.gable`, `b.hip` | roofs seen only from far off | `tileRoof` with `detail: 'low'` where the eaves are near |
+| `b.mosaicFloor`, `b.mudRoof`, `b.winePress`, `b.beamPress` | Roman and early Christian floors, Bronze Age roofs, farms | as in the Levantine section |
+| `b.ironBalcony`, `b.balconyBand`, `b.pillars`, `solarHeater` | neoclassical houses, blocks of flats | as there |
+
+### Settings by period and type
+
+| | methods | settings |
+|---|---|---|
+| Bronze Age citadel, 1300 BC | `cyclopean`, `corbelVault` | walls 5 m thick and more; `'coursed'` with `relief` and `jambs` only at the gate |
+| Bronze Age hall | `ashlar` `'rubble'` with `upper`, `megaronHearth` | porch, anteroom, hall with the hearth; flat earth roof |
+| beehive tomb | `tholosTomb` | `open: b.cutaway`; `columns` and a coloured `relief` only for the richest |
+| first tiled temple, about 670 BC | plain walls, `tileRoof` `'hip'` | no stone columns or triglyphs yet |
+| temple of about 540 BC | `orderColumn` `'archaic'`, `entablature` | monoliths, 6 × 15, stucco over poros |
+| classical temple | the same, `'classical'`, `drums` | 6 × 11 to 6 × 13, `paint` left on |
+| stoa | Doric outside, Ionic inside, `tileRoof` | `'hellenistic'`, `between: 2`, `detail: 'low'` for the inner row |
+| theatre, about 300 BC | `cavea` | `upper` only for a large one |
+| Roman forum and temple | `orderColumn` `'corinthian'`, `plinth`, `entablature` `'ionic'` | marble, smooth or fluted; a high base with steps only at the front |
+| early Christian basilica | reused `orderColumn`, `tileRoof` | `paint: false`, timber roof |
+| Middle Byzantine church, 950 to 1200 | `cloisonne`, `tileDome`, `tileRoof` `'laconian'` | small: a dome of 2 to 3 m radius at the most |
+| Ottoman house | rubble below, `sachnisi`, `tileRoof` `'hip'` | wide eaves, `kind: 'sash'` for the rich |
+| neoclassical house, 1834 to 1920 | plaster, `pediment` with `ledge`, `tileRoof` with `antefixes` | `P.terracotta` ornaments, `detail: 'low'` |
+| coffee house and shop | `awning`, `kafeneioSet` | chairs outside |
+
+### Props
+
+- `trireme(b, at, rotY, { slip, oars, mast })`: 37 × 5.5 m, bow at +Z. Afloat, y 0 is the water and the keel is 1.2 m below. `slip: true` stands the keel on y 0
+  with the oars ashore. The mast is down unless you ask. Modelled on the reconstruction Olympias: no trireme has been found.
+- `roundship(b, at, rotY, { len, sail })`: a merchant ship about 18 m long under one square sail. `caique(b, at, rotY, { len, masts, sail, engine, beached, cargo, color, trim })`:
+  12 to 18 m. `engine: true` from the 1920s, `cargo` is the colour of jars on deck. Oars and hulls go below the water: on dry land use `slip` or `beached`.
+- `pithos(b, at, rotY, { h, sunk, lying, lid })`: a storage jar. `sunk` buries it to the shoulder, `lying` lays it on its side, as in a grave.
+- `updraughtKiln(b, at, rotY, { d, form: 'round' | 'rect', state: 'whole' | 'open' | 'ruin', lit })`: 1.5 to 5 m, stoked from +Z. Potters' kilns are round and 1.5 to 2.5 m across, tile kilns `'rect'` and large.
+- `kafeneioSet(b, at, rotY, { chairs, square, top, seed })`. `currantFloor(b, w, d, at, rotY, { strip, covers, fresh })`: 1830 on.
+
+### Palette
+
+`porosStone` (the soft yellow limestone of Corinth), `citadelStone` (hard grey limestone), `corinthTile` (pale buff tiles, about 670 BC to AD 400), `currantDry`, `awningCanvas`.
+Of the older colours: `marble`, `terracotta`, `coppi` (later curved tiles), `brickOrange`, `stucco`, `limewash`, `frescoRed`, `egyptianBlue`, `terraRossa`, `bathaScrub`.
+
+### Triangle costs
+
+| piece | triangles |
+|---|---|
+| `cyclopean`, a face 8 × 4 m: boulders, polygonal, coursed | 540, 300, 60 |
+| the same: block 9 × 4.5 × 3 m in boulders on four sides; 40 × 8 × 6 m | 2,080; 2,920 |
+| `corbelVault`; cut open; `body: false`; outside in boulders | 230; 120; 170; 2,060 |
+| `tholosTomb`; open | 1,020; 1,610 |
+| `megaronHearth` with four columns; one column | 670; 120 |
+| `orderColumn` Doric: `'low'`, `'normal'`, `'high'`; `'normal'` in drums | 44, 108, 530; 130 |
+| Ionic; Corinthian, the same three | 94, 202, 1,100; 80, 204, 1,020 |
+| `entablature` Doric, 6 columns in a run; round 6 × 15; the same `'low'` | 310; 2,020; 280 |
+| each triglyph, with its pegs and slabs | about 25 |
+| `entablature` Doric over 71 columns of a stoa; `'low'` | 3,430; 330 |
+| `entablature` Ionic, a run of 4; `'low'` | 340; 44 |
+| `pediment`; with ornaments | 41; 140 to 180 |
+| `tileRoof` 8 × 6 m `'low'`: gable, hip, shed | 108, 164, 54 |
+| the same at `'normal'`: corinthian; laconian | 190, 330, 110; 400, 690, 220 |
+| `tileRoof` on a temple 22 × 54 m; with antefixes; on a stoa 165 × 25 m with them | 780; 1,170; 1,570 |
+| `cavea`, 20 rows; 34 and 21 rows | 3,060; 4,840 |
+| `cloisonne`, a face 8 × 4 m with a window; a block 8 × 5 × 5 m | 560; 1,040 |
+| `tileDome`; `eaves: 'flat'`, `column: false` | 1,540; 1,220 |
+| `sachnisi`; straight struts and shutters; no struts, no roof | 270; 210; 110 |
+| `awning`; striped | 40; 90 |
+| `trireme`; on a slip | 1,160; 950 |
+| `roundship`; `caique`; with cargo | 330; 200 to 240; 410 |
+| `pithos`; `sunk` | 210; 70 |
+| `updraughtKiln` | 100 to 250 |
+| `kafeneioSet` with two chairs; with four | 180; 280 |
+| `currantFloor` 10 × 9 m; 30 × 20 m | 120; 440 |
+
+### Pitfalls
+
+- **Boulders are the dearest wall.** Lay them with `only` on the sides that are seen, and use a plain `b.box` inside. A thick wall
+  built against a bank needs one side.
+- **Small stones stand out.** Boulders reach up to 0.22 m from the face of the wall. Keep doors, steps and signs that much clear.
+- **Width over the cornice.** A pediment and roof fit the cornice, not the columns: add `t` and twice `out`, as in the example.
+- **A roof under a pediment.** End the roof short of the front, with `wall: false`, or its last tiles poke through the raking cornice.
+- **Column centres.** `xs` and `zs` are centres in the space of the `b.entablature` call. The end triglyphs move to the corner by themselves.
+- **Second rows.** The columns inside a stoa or behind a front are never looked at: `detail: 'low'` halves the cost of a long building.
+- **Long stoas.** An entablature over 71 columns costs 3,400. Draw the front with `only: ['+z']` and leave out the back, which was a wall, or use `'low'`.
+- **Corbelling is not arching.** No keystone and no wedge-shaped stones before the Hellenistic period: use `corbelVault`, not `b.archway`.
+- **The mound of a tomb** covers its chamber closely. A smaller `mound` than the default lets the stone show through.
+- **Collision.** `corbelVault`, `tholosTomb` and `cavea` take `collide: true`. For the rest set your own `b.collider`, as with the other pieces.
+
 ## Accuracy
 
 This is a learning tool. Dates, terms and claims on the card must be right for **the region**:

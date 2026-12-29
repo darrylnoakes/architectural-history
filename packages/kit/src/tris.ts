@@ -388,3 +388,12 @@ export function jaliBars(T: Tris, f: Frame, x0: number, x1: number, y0: number, 
     }
   }
 }
+
+/** A strut from p to q, square in section. */
+export function strut(T: Tris, p: V, q: V, w: number) {
+  const a = new THREE.Vector3(...q).sub(new THREE.Vector3(...p)).normalize(), u = new THREE.Vector3(0, 1, 0).cross(a);
+  if (u.lengthSq() < 1e-6) u.set(1, 0, 0);
+  u.normalize().multiplyScalar(w / 2);
+  const v = a.clone().cross(u).normalize().multiplyScalar(w / 2), c = (o: V, s: number, t: number): V => [o[0] + u.x * s + v.x * t, o[1] + u.y * s + v.y * t, o[2] + u.z * s + v.z * t], k: V2[] = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
+  for (let i = 0; i < 4; i++) { const m = k[i], n = k[(i + 1) % 4]; T.quad(c(p, ...m), c(p, ...n), c(q, ...n), c(q, ...m)); }
+}
