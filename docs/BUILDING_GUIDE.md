@@ -1431,6 +1431,9 @@ and there a stretch still stands tall. The builder works the rest out from the p
 - Whatever stands on solid ground is measured from its top. A column on a stylobate is a stump on
   the stylobate, a shrine on its platform a ring of low walls on the platform; neither is cut off at
   stump height above the *ground*, which would be below its own foot.
+- Solid ground must be *under* a piece to hold it: under three quarters of a floor, under half the
+  length of a wall. A deck that rests on a bank at each end spans the gap and falls; a barn that
+  touches a bank at two corners is carried by its own walls, not by the bank.
 
 Three things the builder cannot guess, and you must say:
 
