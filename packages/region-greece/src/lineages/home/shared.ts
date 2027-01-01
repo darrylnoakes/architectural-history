@@ -405,19 +405,23 @@ export function flight(b: Builder, w: number, rise: number, run: number, n: numb
 
 /** A round pot with a dark mouth: 41 triangles. */
 export function jar(b: Builder, at: Vec3, r: number, color: number = P.terracotta, tall = 1): void {
-  const h = r * 2.3 * tall;
-  b.lathe([[r * 0.45, 0], [r, h * 0.5], [r * 0.9, h * 0.74], [r * 0.5, h * 0.93]], color, { at, segs: 6, ...Q });
-  const m = new Mesh(), p = (i: number): Vec3 => [at[0] + Math.sin((i / 5) * Math.PI * 2) * r * 0.58, at[1] + h * 0.94, at[2] + Math.cos((i / 5) * Math.PI * 2) * r * 0.58];
-  for (let i = 0; i < 5; i++) m.tri([at[0], at[1] + h * 0.94, at[2]], p(i), p(i + 1));
-  m.add(b, tint(color, -0.2));
+  return b.loose(() => {
+    const h = r * 2.3 * tall;
+    b.lathe([[r * 0.45, 0], [r, h * 0.5], [r * 0.9, h * 0.74], [r * 0.5, h * 0.93]], color, { at, segs: 6, ...Q });
+    const m = new Mesh(), p = (i: number): Vec3 => [at[0] + Math.sin((i / 5) * Math.PI * 2) * r * 0.58, at[1] + h * 0.94, at[2] + Math.cos((i / 5) * Math.PI * 2) * r * 0.58];
+    for (let i = 0; i < 5; i++) m.tri([at[0], at[1] + h * 0.94, at[2]], p(i), p(i + 1));
+    m.add(b, tint(color, -0.2));
+  });
 }
 
 /** An open fire: a ring of ash, a few sticks, a glow and its light. */
 export function fire(b: Builder, at: Vec3, r = 0.35): void {
-  b.cyl(r * 1.4, 0.1, 0x7d7468, { at, segs: 7, ...Q });
-  for (const a of [0.3, 1.9]) b.beam([at[0] - Math.cos(a) * r, at[1] + 0.12, at[2] - Math.sin(a) * r], [at[0] + Math.cos(a) * r, at[1] + 0.24, at[2] + Math.sin(a) * r], 0.07, 0.07, P.bark, Q);
-  b.cone(r * 0.45, r * 0.8, P.windowLit, { at: [at[0], at[1] + 0.1, at[2]], segs: 4, ...Q });
-  b.light(at, 2.8, 0xff8a3c);
+  return b.loose(() => {
+    b.cyl(r * 1.4, 0.1, 0x7d7468, { at, segs: 7, ...Q });
+    for (const a of [0.3, 1.9]) b.beam([at[0] - Math.cos(a) * r, at[1] + 0.12, at[2] - Math.sin(a) * r], [at[0] + Math.cos(a) * r, at[1] + 0.24, at[2] + Math.sin(a) * r], 0.07, 0.07, P.bark, Q);
+    b.cone(r * 0.45, r * 0.8, P.windowLit, { at: [at[0], at[1] + 0.1, at[2]], segs: 4, ...Q });
+    b.light(at, 2.8, 0xff8a3c);
+  });
 }
 
 /** A ring of stones round a hole in the ground (a grain pit, a sunk jar), dark inside or stopped with a lid. */
@@ -433,12 +437,14 @@ export function pit(b: Builder, at: Vec3, r: number, color: number, lid?: number
 
 /** A ladder of two poles from its foot to its head: 84 triangles. */
 export function ladder(b: Builder, p0: Vec3, p1: Vec3, w = 0.5, rungs = 5): void {
-  const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]), dx = Math.cos(yaw) * (w / 2), dz = -Math.sin(yaw) * (w / 2);
-  for (const s of [1, -1]) b.beam([p0[0] + s * dx, p0[1], p0[2] + s * dz], [p1[0] + s * dx, p1[1], p1[2] + s * dz], 0.08, 0.08, P.oak, Q);
-  for (let i = 1; i <= rungs; i++) {
-    const t = i / (rungs + 1), c: Vec3 = [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, p0[2] + (p1[2] - p0[2]) * t];
-    b.beam([c[0] - dx, c[1], c[2] - dz], [c[0] + dx, c[1], c[2] + dz], 0.05, 0.05, P.oak, Q);
-  }
+  return b.loose(() => {
+    const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]), dx = Math.cos(yaw) * (w / 2), dz = -Math.sin(yaw) * (w / 2);
+    for (const s of [1, -1]) b.beam([p0[0] + s * dx, p0[1], p0[2] + s * dz], [p1[0] + s * dx, p1[1], p1[2] + s * dz], 0.08, 0.08, P.oak, Q);
+    for (let i = 1; i <= rungs; i++) {
+      const t = i / (rungs + 1), c: Vec3 = [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, p0[2] + (p1[2] - p0[2]) * t];
+      b.beam([c[0] - dx, c[1], c[2] - dz], [c[0] + dx, c[1], c[2] + dz], 0.05, 0.05, P.oak, Q);
+    }
+  });
 }
 
 /** Four thin posts (48 triangles) and the sheet they carry: a mat or cloth that sags a little, or a vine whose leaves lie uneven. */
@@ -454,34 +460,43 @@ export function shelter(b: Builder, xa: number, xb: number, z0: number, z1: numb
     for (let j = 0; j < k; j++) M[leafy ? (i * 3 + j * 5) % 2 : 0].quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1));
   for (let i = 0; i < n; i++)
     for (const j of [0, k]) { const a = p(i, j), c = p(i + 1, j), l = leafy ? 0.3 : 0.16; D.quad(a, c, [c[0], c[1] - l * (i % 2 ? 1 : 0.6), c[2]], [a[0], a[1] - l, a[2]]); }
-  M[0].add(b, color);
-  M[1].add(b, tint(color, -0.04));
-  D.add(b, tint(color, -0.08));
+  const roof = () => {
+    M[0].add(b, color);
+    M[1].add(b, tint(color, -0.04));
+    D.add(b, tint(color, -0.08));
+  };
+  if (leafy) b.lasting(roof); else roof();
 }
 
 /** A crop spread to dry on a mat: 4 triangles. */
 export function drying(b: Builder, x: number, z: number, y: number, w: number, d: number, crop: number): void {
-  floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], y + 0.03, P.reed);
-  floors(b, [[x - w * 0.42, x + w * 0.42, z - d * 0.38, z + d * 0.38]], y + 0.055, crop);
+  return b.loose(() => {
+    floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], y + 0.03, P.reed);
+    floors(b, [[x - w * 0.42, x + w * 0.42, z - d * 0.38, z + d * 0.38]], y + 0.055, crop);
+  });
 }
 
 /** Washing on a line between two points: coloured cloths, two triangles each. `poles` is how far down the poles at its ends reach (0: none). */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, colors: number[], key: string, poles = 0): void {
-  b.beam(p0, p1, 0.02, 0.02, P.oakDark, Q);
-  if (poles) for (const p of [p0, p1]) bx(b, p[0] - 0.035, p[0] + 0.035, p[1] - poles, p[1] + 0.12, p[2] - 0.035, p[2] + 0.035, P.oak);
-  const n = colors.length, k = Math.floor(trait(b, key) * n), W = [0.75, 0.5, 0.9, 0.6];
-  const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), ux = (p1[0] - p0[0]) / len, uz = (p1[2] - p0[2]) / len;
-  colors.forEach((_, i) => {
-    const t = (i + 0.6) / (n + 0.2), h = 0.6 + ((i + k) % 3) * 0.22, w = W[(i + k) % 4] / 2;
-    const x = p0[0] + (p1[0] - p0[0]) * t, y = p0[1] + (p1[1] - p0[1]) * t, z = p0[2] + (p1[2] - p0[2]) * t;
-    new Mesh().quad([x - ux * w, y - h, z - uz * w], [x + ux * w, y - h + 0.05, z + uz * w], [x + ux * w, y, z + uz * w], [x - ux * w, y, z - uz * w]).add(b, colors[(i + k) % n]);
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.oakDark, Q);
+    if (poles) for (const p of [p0, p1]) bx(b, p[0] - 0.035, p[0] + 0.035, p[1] - poles, p[1] + 0.12, p[2] - 0.035, p[2] + 0.035, P.oak);
+    const n = colors.length, k = Math.floor(trait(b, key) * n), W = [0.75, 0.5, 0.9, 0.6];
+    const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), ux = (p1[0] - p0[0]) / len, uz = (p1[2] - p0[2]) / len;
+    colors.forEach((_, i) => {
+      const t = (i + 0.6) / (n + 0.2), h = 0.6 + ((i + k) % 3) * 0.22, w = W[(i + k) % 4] / 2;
+      const x = p0[0] + (p1[0] - p0[0]) * t, y = p0[1] + (p1[1] - p0[1]) * t, z = p0[2] + (p1[2] - p0[2]) * t;
+      new Mesh().quad([x - ux * w, y - h, z - uz * w], [x + ux * w, y - h + 0.05, z + uz * w], [x + ux * w, y, z + uz * w], [x - ux * w, y, z - uz * w]).add(b, colors[(i + k) % n]);
+    });
   });
 }
 
 /** A saddle quern: a dark slab with its rubbing stone. */
 export function quern(b: Builder, at: Vec3, rotY = 0): void {
-  b.box(0.36, 0.18, 0.7, P.citadelStone, { at, rotY, ...Q });
-  b.box(0.42, 0.09, 0.15, tint(P.citadelStone, 0.08), { at: [at[0], at[1] + 0.18, at[2]], rotY, ...Q });
+  return b.loose(() => {
+    b.box(0.36, 0.18, 0.7, P.citadelStone, { at, rotY, ...Q });
+    b.box(0.42, 0.09, 0.15, tint(P.citadelStone, 0.08), { at: [at[0], at[1] + 0.18, at[2]], rotY, ...Q });
+  });
 }
 
 
@@ -640,17 +655,21 @@ export function oven(b: Builder, at: Vec3, rotY: number, r: number, color: numbe
 
 /** A bed or couch: a wooden frame with a coloured cover and a pillow at the end `head`. 32 triangles. */
 export function bed(b: Builder, xa: number, xb: number, z0: number, z1: number, y: number, cover: number, head: Side = '-z', wood: number = P.oak): void {
-  const x0 = Math.min(xa, xb), x1 = Math.max(xa, xb), p = 0.3;
-  bx(b, x0, x1, y, y + 0.36, z0, z1, wood);
-  bx(b, x0 + 0.04, x1 - 0.04, y + 0.36, y + 0.46, z0 + 0.04, z1 - 0.04, cover);
-  const r: Rect = head === '-z' ? [x0 + 0.08, x1 - 0.08, z0 + 0.08, z0 + p] : head === '+z' ? [x0 + 0.08, x1 - 0.08, z1 - p, z1 - 0.08] : head === '-x' ? [x0 + 0.08, x0 + p, z0 + 0.08, z1 - 0.08] : [x1 - p, x1 - 0.08, z0 + 0.08, z1 - 0.08];
-  floors(b, [r], y + 0.5, 0xe6dcc6);
+  return b.loose(() => {
+    const x0 = Math.min(xa, xb), x1 = Math.max(xa, xb), p = 0.3;
+    bx(b, x0, x1, y, y + 0.36, z0, z1, wood);
+    bx(b, x0 + 0.04, x1 - 0.04, y + 0.36, y + 0.46, z0 + 0.04, z1 - 0.04, cover);
+    const r: Rect = head === '-z' ? [x0 + 0.08, x1 - 0.08, z0 + 0.08, z0 + p] : head === '+z' ? [x0 + 0.08, x1 - 0.08, z1 - p, z1 - 0.08] : head === '-x' ? [x0 + 0.08, x0 + p, z0 + 0.08, z1 - 0.08] : [x1 - p, x1 - 0.08, z0 + 0.08, z1 - 0.08];
+    floors(b, [r], y + 0.5, 0xe6dcc6);
+  });
 }
 
 /** A table on two boards: 30 triangles. */
 export function table(b: Builder, x: number, z: number, w: number, d: number, y: number, h = 0.72, wood: number = P.oak): void {
-  bx(b, x - w / 2, x + w / 2, y + h - 0.07, y + h, z - d / 2, z + d / 2, wood);
-  for (const s of [1, -1]) bx(b, x + s * (w / 2 - 0.12) - 0.05, x + s * (w / 2 - 0.12) + 0.05, y, y + h - 0.07, z - d / 2 + 0.05, z + d / 2 - 0.05, tint(wood, -0.03));
+  return b.loose(() => {
+    bx(b, x - w / 2, x + w / 2, y + h - 0.07, y + h, z - d / 2, z + d / 2, wood);
+    for (const s of [1, -1]) bx(b, x + s * (w / 2 - 0.12) - 0.05, x + s * (w / 2 - 0.12) + 0.05, y, y + h - 0.07, z - d / 2 + 0.05, z + d / 2 - 0.05, tint(wood, -0.03));
+  });
 }
 
 /** A painted band round the foot of the walls inside a room (x0..x1, z0..z1), h high, on the sides named. */

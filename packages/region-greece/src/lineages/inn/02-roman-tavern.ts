@@ -55,9 +55,9 @@ export const romanTavern: BuildingDef = {
     top(3.0, 5.3, 5.95, 6.65); top(3.0, 3.7, 4.2, 5.9);
     for (const [x, z] of [[4.05, 6.3], [4.85, 6.3], [3.35, 6.3], [3.35, 5.4], [3.35, 4.7]]) b.cyl(0.24, 0.05, P.terracotta, { at: [x, 1.0, z], segs: 9, ...Q }).cyl(0.17, 0.012, SHADE, { at: [x, 1.05, z], segs: 9, ...Q });
     // a rack of wine jars, two tables with benches
-    B.box(8.2, 8.5, 0.14, 0.5, 3.2, 5.8, wood);
-    for (const z of row(5, 3.5, 5.5)) b.lathe([[0.05, 0], [0.17, 0.35], [0.17, 0.62], [0.07, 0.75], [0.09, 0.95]], P.terracotta, { at: [8.1, 0.14, z], segs: 6, ...Q });
-    const table = (x: number, z: number) => { B.box(x - 0.6, x + 0.6, 0.7, 0.78, z - 0.35, z + 0.35, P.pine, { under: true }); for (const k of [-0.45, 0.45]) B.box(x + k - 0.06, x + k + 0.06, 0.14, 0.7, z - 0.25, z + 0.25, wood); for (const k of [-0.65, 0.65]) B.box(x - 0.6, x + 0.6, 0.14, 0.56, z + k - 0.14, z + k + 0.14, wood); };
+    B.loose(() => { B.box(8.2, 8.5, 0.14, 0.5, 3.2, 5.8, wood); });
+    b.loose(() => { for (const z of row(5, 3.5, 5.5)) b.lathe([[0.05, 0], [0.17, 0.35], [0.17, 0.62], [0.07, 0.75], [0.09, 0.95]], P.terracotta, { at: [8.1, 0.14, z], segs: 6, ...Q }); });
+    const table = (x: number, z: number) => B.loose(() => { B.box(x - 0.6, x + 0.6, 0.7, 0.78, z - 0.35, z + 0.35, P.pine, { under: true }); for (const k of [-0.45, 0.45]) B.box(x + k - 0.06, x + k + 0.06, 0.14, 0.7, z - 0.25, z + 0.25, wood); for (const k of [-0.65, 0.65]) B.box(x - 0.6, x + 0.6, 0.14, 0.56, z + k - 0.14, z + k + 0.14, wood); });
     table(6.4, 3.9);
     // ---- between bar, dining room and kitchen
     const h1 = cut ? 1.6 : 2.95;
@@ -68,8 +68,8 @@ export const romanTavern: BuildingDef = {
     // the wall between the piers is left out of the opened view, so that the kitchen shows
     if (!cut) B.wall(-F, 2.3, M - 0.15, M + 0.15, 0.14, UP - 0.45, st, [[-0.8, 1.1, 0, 2.1]], true);
     // dining room: three couches of masonry round a table, and a painted wall
-    for (const [x0, x1, z0, z1, c] of [[3.6, 8.4, -6.5, -5.3, RED], [3.6, 4.8, -5.3, -2.3, P.frescoOchre], [7.2, 8.4, -5.3, -2.3, P.frescoOchre]] as const) { B.box(x0, x1, 0.14, 0.55, z0, z1, st); B.box(x0 + 0.05, x1 - 0.05, 0.55, 0.68, z0 + 0.05, z1 - 0.05, c); }
-    b.cyl(0.5, 0.08, P.marble, { at: [6, 0.62, -4], segs: 10, ...Q }).cyl(0.1, 0.5, P.marble, { at: [6, 0.14, -4], segs: 6, ...Q });
+    for (const [x0, x1, z0, z1, c] of [[3.6, 8.4, -6.5, -5.3, RED], [3.6, 4.8, -5.3, -2.3, P.frescoOchre], [7.2, 8.4, -5.3, -2.3, P.frescoOchre]] as const) { B.box(x0, x1, 0.14, 0.55, z0, z1, st); B.loose(() => { B.box(x0 + 0.05, x1 - 0.05, 0.55, 0.68, z0 + 0.05, z1 - 0.05, c); }); }
+    b.loose(() => { b.cyl(0.5, 0.08, P.marble, { at: [6, 0.62, -4], segs: 10, ...Q }).cyl(0.1, 0.5, P.marble, { at: [6, 0.14, -4], segs: 6, ...Q }); });
     table(5.3, 0.9);
     // ---- kitchen: three domed ovens, a raised hearth, firewood
     for (const x of [-2.55, -0.65, 1.2]) {
@@ -77,8 +77,8 @@ export const romanTavern: BuildingDef = {
       B.box(x - 0.24, x + 0.24, 0.64, 1.06, -5.0, -4.8, SHADE);
     }
     B.box(-3.25, -2.4, 0.14, 0.9, -3.2, -1.2, P.brickRed); B.box(-3.1, -2.55, 0.9, 0.95, -3, -1.4, SHADE);
-    B.box(-3.2, -2.3, 0.14, 0.9, 0.3, 1.9, dark);
-    for (const x of [-2.6, -0.4]) b.lathe([[0.2, 0], [0.42, 0.4], [0.4, 0.75], [0.24, 0.95], [0.3, 1.05]], P.terracotta, { at: [x, 0.14, 4], segs: 8, ...Q });
+    B.loose(() => { B.box(-3.2, -2.3, 0.14, 0.9, 0.3, 1.9, dark); });
+    b.loose(() => { for (const x of [-2.6, -0.4]) b.lathe([[0.2, 0], [0.42, 0.4], [0.4, 0.75], [0.24, 0.95], [0.3, 1.05]], P.terracotta, { at: [x, 0.14, 4], segs: 8, ...Q }); });
     // ---- the wall to the yard, the upper floor and its gallery
     B.wall(-F, F, W, W + 0.35, 0.12, UP - 0.2, st, [[1.3, 1.1, 0, 2.2], [-4.6, 0.6, 1.8, 0.6]], true);
     B.box(W - 1.15, M + 0.1, UP - 0.2, UP, -F, F, wood, { under: true });
@@ -97,7 +97,7 @@ export const romanTavern: BuildingDef = {
     for (const z of zs.slice(1, 6)) B.box(W + 0.2, M - 0.2, UP, cut && z > lim ? low : TOP - 0.4, z - 0.07, z + 0.07, tint(st, -0.04));
     if (cut) B.box(W + 0.2, M - 0.2, UP, TOP - 0.36, zs[3] - 0.08, zs[3] + 0.08, st);
     B.box(W - 0.02, M + 0.03, UP - 0.22, UP - 0.04, F - 0.01, F + 0.04, wood);
-    for (const z of zs.slice(cut ? 3 : 6, 6)) { B.bed(0.9, UP, z + 0.72, Math.PI, wood, z > 4 ? RED : P.frescoOchre, 0.8, 1.9); B.box(-2.9, -2.4, UP, UP + 0.45, z + 1.5, z + 2, dark); b.cyl(0.13, 0.3, P.terracotta, { at: [-2.65, UP + 0.45, z + 1.75], segs: 6, rTop: 0.07, ...Q }); }
+    for (const z of zs.slice(cut ? 3 : 6, 6)) { B.bed(0.9, UP, z + 0.72, Math.PI, wood, z > 4 ? RED : P.frescoOchre, 0.8, 1.9); B.loose(() => { B.box(-2.9, -2.4, UP, UP + 0.45, z + 1.5, z + 2, dark); }); b.loose(() => { b.cyl(0.13, 0.3, P.terracotta, { at: [-2.65, UP + 0.45, z + 1.75], segs: 6, rTop: 0.07, ...Q }); }); }
     for (const d of doors) if (!(cut && d[0] > lim)) B.box(W + 0.06, W + 0.1, UP, UP + 1.95, d[0] - 0.4, d[0] + 0.4, dark);
     for (const w of wins) if (!(cut && w[0] > lim)) B.box(M - 0.12, M - 0.08, UP + 0.95, UP + 1.7, w[0] - 0.3, w[0] + 0.3, dark);
     // gallery: posts, rail, stair
@@ -116,9 +116,9 @@ export const romanTavern: BuildingDef = {
     for (const k of [-1, 1]) B.box(-6.6 + k * 1.15 - 0.03, -6.6 + k * 1.15 + 0.03, 0.2, 2.6, F - 1.45, F - 0.35, dark);
     b.tileRoof(3.4, 6.6, 0.8, P.romanTile, { at: [-7.0, 2.45, -3.6], form: 'shed', high: '-x', system: 'laconian', detail: 'low', overhang: 0.15, ...Q });
     for (const z of [-6.4, -3.6, -0.6]) B.box(-5.5, -5.34, 0.12, 2.5, z - 0.08, z + 0.08, wood);
-    B.box(-8.6, -8.0, 0.12, 0.75, -6.3, -0.9, P.rubble); B.floor(-8.5, -8.1, -6.2, -1, 0.76, P.reed);
+    B.box(-8.6, -8.0, 0.12, 0.75, -6.3, -0.9, P.rubble); B.loose(() => { B.floor(-8.5, -8.1, -6.2, -1, 0.76, P.reed); });
     donkey(b, [-6.9, 0.12, -3.2], -Math.PI / 2); donkey(b, [-6.9, 0.12, -5.1], -Math.PI / 2 + 0.15, { panniers: false });
-    cisternHead(b, [-7.7, 0.12, 2.6], 0.4, { r: 0.5, trough: false });
+    b.lasting(() => { cisternHead(b, [-7.7, 0.12, 2.6], 0.4, { r: 0.5, trough: false }); });
     // ---- roofs
     if (!cut) {
       b.tileRoof(M - W + 1.15, 14, 1.55, P.romanTile, { at: [(M + W - 1.15) / 2, TOP - 0.35, 0], ridge: 'z', system: 'laconian', detail: 'low', overhang: 0.35, wall: st, ...Q });

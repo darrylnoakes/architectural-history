@@ -3,9 +3,11 @@ import { Bag, DARK, EMBER, STILL, bars, boxes, frame, fuel, ground, heap, kilnCu
 
 /** Little lamps: a flat round body and a nozzle to the front. 26 triangles each. */
 function lamps(b: Parameters<typeof boxes>[0], list: readonly V[], color: number, s = 1): void {
-  const B = new Bag(), D = new Bag();
-  for (const [x, y, z] of list) { B.cyl(x, y, z, 0.075 * s, 0.05 * s, 6, 0.06 * s).box(x, y, z + 0.085 * s, 0.05 * s, 0.035 * s, 0.07 * s); D.quad([x - 0.014 * s, y + 0.037 * s, z + 0.11 * s], [x + 0.014 * s, y + 0.037 * s, z + 0.11 * s], [x + 0.014 * s, y + 0.037 * s, z + 0.08 * s], [x - 0.014 * s, y + 0.037 * s, z + 0.08 * s]); }
-  B.put(b, color, STILL); D.put(b, DARK, STILL);
+  b.loose(() => {
+    const B = new Bag(), D = new Bag();
+    for (const [x, y, z] of list) { B.cyl(x, y, z, 0.075 * s, 0.05 * s, 6, 0.06 * s).box(x, y, z + 0.085 * s, 0.05 * s, 0.035 * s, 0.07 * s); D.quad([x - 0.014 * s, y + 0.037 * s, z + 0.11 * s], [x + 0.014 * s, y + 0.037 * s, z + 0.11 * s], [x + 0.014 * s, y + 0.037 * s, z + 0.08 * s], [x - 0.014 * s, y + 0.037 * s, z + 0.08 * s]); }
+    B.put(b, color, STILL); D.put(b, DARK, STILL);
+  });
 }
 
 export const lampAndDyeWorks: BuildingDef = {
@@ -52,11 +54,11 @@ export const lampAndDyeWorks: BuildingDef = {
     courses(4, 13, 0.4, 9.6, [2.68], S); courses(4, 13, 0.4, 9.6, [0.7], ['+x', '-x']);
     if (!open) b.tileRoof(9, 9.2, 1.9, P.romanTile, { at: [8.5, h2, 5], ridge: 'z', system: 'laconian', detail: 'low', overhang: 0.35, wall: stone, jitter: false }); else boxes(b, [[8.5, h2 - 0.2, 5, 8.6, 0.2, 0.2]], P.oak, STILL);
     walls(b, [4.45, 12.55, 5.4, 5.7], 0, h2 - 0.4, 0.3, P.stucco, [['+z', 11.2, 1.0, 2.1]], { skip: ['-z', '+x', '-x'] });
-    boxes(b, [[6.6, 0.95, 9.65, 3.4, 0.08, 0.7], [7.6, 0.05, 1.3, 5.2, 0.75, 0.9], [7.6, 0.05, 3.6, 4.2, 0.75, 0.8], [6.6, 1.2, 5.95, 4.0, 0.06, 0.45], [6.6, 1.75, 5.95, 4.0, 0.06, 0.45]], P.pine, STILL);
+    b.loose(() => { boxes(b, [[6.6, 0.95, 9.65, 3.4, 0.08, 0.7], [7.6, 0.05, 1.3, 5.2, 0.75, 0.9], [7.6, 0.05, 3.6, 4.2, 0.75, 0.8], [6.6, 1.2, 5.95, 4.0, 0.06, 0.45], [6.6, 1.75, 5.95, 4.0, 0.06, 0.45]], P.pine, STILL); });
     lamps(b, Array.from({ length: 12 }, (_, i) => [5.3 + (i % 6) * 0.5, 1.03, 9.5 + (i > 5 ? 0.3 : 0)] as V), buff, 1.7);
     if (open) lamps(b, Array.from({ length: 12 }, (_, i) => [4.95 + (i % 6) * 0.62, i < 6 ? 1.26 : 1.81, 5.95] as V), buff, 1.6);
     { // moulds: pairs of plaster blocks lying open, a hollow in each
-      const M = new Bag(), D = new Bag(); for (let i = 0; i < 5; i++) for (const u of [-0.21, 0.21]) { const x = 5.7 + i * 0.98 + u; M.box(x, 0.8, 1.35, 0.36, 0.14, 0.44); D.cyl(x, 0.935, 1.32, 0.13, 0.012, 7).box(x, 0.935, 1.49, 0.07, 0.012, 0.1); } M.put(b, P.white, STILL); D.put(b, tint(P.stucco, -0.2), STILL);
+      const M = new Bag(), D = new Bag(); for (let i = 0; i < 5; i++) for (const u of [-0.21, 0.21]) { const x = 5.7 + i * 0.98 + u; M.box(x, 0.8, 1.35, 0.36, 0.14, 0.44); D.cyl(x, 0.935, 1.32, 0.13, 0.012, 7).box(x, 0.935, 1.49, 0.07, 0.012, 0.1); } b.loose(() => { M.put(b, P.white, STILL); D.put(b, tint(P.stucco, -0.2), STILL); });
       lamps(b, Array.from({ length: 5 }, (_, i) => [5.9 + i * 0.76, 0.8, 3.6] as V), mix(P.mud, buff, 0.45), 1.7); }
     // ---- the yard behind the shop: the kiln, its wood and the spoilt lamps
     const kc = mix(P.brickRed, P.mudbrick, 0.45), LP: P2[] = [[0.14, 0], [0.16, 0.12], [0, 0.14]];
@@ -71,8 +73,8 @@ export const lampAndDyeWorks: BuildingDef = {
       for (const x of [-11.6, -7.1, -2.6]) L.push([[x, 0.05, z], [x, 2.6, z], 0.12]); L.push([[-11.6, 2.5, z], [-2.6, 2.5, z], 0.05]);
       for (let i = 0; i < 6; i++) { const x = -11.3 + i * 1.46 + (i > 2 ? 0.25 : 0), w = 1.2, d = 1.35 + 0.35 * ((i * 5 + r) % 3) / 2, B = C[(i * 2 + r * 3) % 5]; for (let k = 0; k < 2; k++) { const e = (j: number) => 0.08 * (j % 2 ? 1 : -1); B.quad([x + (k * w) / 2, 2.5 - d, z + e(k)], [x + ((k + 1) * w) / 2, 2.5 - d, z + e(k + 1)], [x + ((k + 1) * w) / 2, 2.52, z], [x + (k * w) / 2, 2.52, z]); } }
     });
-    bars(b, L, P.oak, STILL); C.forEach((B, i) => B.put(b, [purple, wool, madder, plum, rose][i], STILL));
-    boxes(b, [[1.6, 0.05, 1.6, 1.5, 0.5, 1.0], [1.9, 0.05, 3.2, 1.0, 0.4, 0.8]], wool, STILL); pots(b, [[2.9, 0.05, 6.0], [3.2, 0.05, 6.9], [2.6, 0.05, 6.7]], [[0.05, 0], [0.22, 0.4], [0.09, 0.8], [0.11, 0.95], [0, 0.9]], P.terracotta, { jitter: false });
+    bars(b, L, P.oak, STILL); b.loose(() => { C.forEach((B, i) => B.put(b, [purple, wool, madder, plum, rose][i], STILL)); });
+    b.loose(() => { boxes(b, [[1.6, 0.05, 1.6, 1.5, 0.5, 1.0], [1.9, 0.05, 3.2, 1.0, 0.4, 0.8]], wool, STILL); }); pots(b, [[2.9, 0.05, 6.0], [3.2, 0.05, 6.9], [2.6, 0.05, 6.7]], [[0.05, 0], [0.22, 0.4], [0.09, 0.8], [0.11, 0.95], [0, 0.9]], P.terracotta, { jitter: false });
     people(b, [[-8.0, 0.8, -7.0, 0x8a6a4a], [-2.6, 0.05, -4.0, madder], [-6.2, 0.05, 1.8, wool], [6.9, 0.05, 2.3, 0x6d7f8a], [6.6, 0.05, 8.4, 0x9c5a3e], [9.4, 0.05, -2.6, 0x7a5a3a]]);
     frame(b, [2.3, 3.8, -9.4, -7.4], 0.05, 1.9, 1.9, 1, P.oak, { w: 0.12 }); sheets(b, [[[2.1, 2.0, -7.2], [4.0, 2.0, -7.2], [4.0, 2.0, -9.6], [2.1, 2.0, -9.6]]], P.reed);
   },

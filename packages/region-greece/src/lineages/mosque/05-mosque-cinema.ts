@@ -54,12 +54,16 @@ export const mosqueCinema: BuildingDef = {
       // stage and screen, or stage and curtain
       b.box(8.2, th ? 0.8 : 0.5, 2.1, tint(P.oak, -0.05), { at: [0, FL, zq + 1.05], ...Q });
       if (th) {
-        b.box(8.2, 0.5, 0.12, tint(P.frescoRed, -0.05), { at: [0, FL + 4.1, zq + 1.7], ...Q });
-        for (const s of [1, -1]) for (let i = 0; i < 5; i++) b.box(0.32, 3.4, i % 2 ? 0.1 : 0.2, tint(P.frescoRed, i % 2 ? -0.07 : -0.03), { at: [s * (3.95 - i * 0.3), FL + 0.8, zq + 1.7], ...Q });
+        b.loose(() => {
+          b.box(8.2, 0.5, 0.12, tint(P.frescoRed, -0.05), { at: [0, FL + 4.1, zq + 1.7], ...Q });
+          for (const s of [1, -1]) for (let i = 0; i < 5; i++) b.box(0.32, 3.4, i % 2 ? 0.1 : 0.2, tint(P.frescoRed, i % 2 ? -0.07 : -0.03), { at: [s * (3.95 - i * 0.3), FL + 0.8, zq + 1.7], ...Q });
+        });
       } else {
-        b.box(5.6, 3.3, 0.08, P.windowDark, { at: [0, FL + 0.95, zq + 0.7], ...Q });
-        b.box(5.2, 2.9, 0.08, P.white, { at: [0, FL + 1.15, zq + 0.74], ...Q });
-        for (const s of [1, -1]) b.box(0.12, 1, 0.12, P.oakDark, { at: [s * 2.6, FL + 0.4, zq + 0.7], ...Q });
+        b.loose(() => {
+          b.box(5.6, 3.3, 0.08, P.windowDark, { at: [0, FL + 0.95, zq + 0.7], ...Q });
+          b.box(5.2, 2.9, 0.08, P.white, { at: [0, FL + 1.15, zq + 0.74], ...Q });
+          for (const s of [1, -1]) b.box(0.12, 1, 0.12, P.oakDark, { at: [s * 2.6, FL + 0.4, zq + 0.7], ...Q });
+        });
       }
       // the floor stepped up in three, with rows of tip-up seats
       for (let j = 0; j < 5; j++) {

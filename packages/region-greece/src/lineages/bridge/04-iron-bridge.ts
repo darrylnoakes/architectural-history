@@ -33,16 +33,18 @@ function girder(b: Builder, col: number): void {
 
 /** A two-wheeled cart behind a donkey, facing -Z. */
 function cart(b: Builder, x: number, z: number): void {
-  b.group({ at: [x, T + 0.09, z], rotY: Math.PI }, () => {
-    b.box(1.15, 0.1, 1.9, P.oak, { at: [0, 0.78, -0.4], jitter: false });
-    for (const s of [-1, 1]) {
-      b.box(0.06, 0.42, 1.9, P.shutterGreen, { at: [s * 0.56, 0.88, -0.4], jitter: false });
-      b.log(0.62, 0.1, P.oakDark, { at: [s * 0.72, 0, -0.4], segs: 12, jitter: false });
-      b.log(0.13, 0.16, P.oak, { at: [s * 0.74, 0.49, -0.4], segs: 6, jitter: false });
-      b.beam([s * 0.45, 0.82, 0.5], [s * 0.36, 0.85, 2.5], 0.06, 0.07, P.oak, { jitter: false });
-    }
-    for (const [dx, dz] of [[-0.28, -0.9], [0.24, -0.7], [-0.1, -0.1], [0.3, 0.1]]) b.blob(0.32, P.reedMat, { at: [dx, 1.05, dz], stretch: [1, 0.8, 1.2], detail: 0, jitter: false });
-    donkey(b, [0, 0, 1.75], 0);
+  b.loose(() => {
+    b.group({ at: [x, T + 0.09, z], rotY: Math.PI }, () => {
+      b.box(1.15, 0.1, 1.9, P.oak, { at: [0, 0.78, -0.4], jitter: false });
+      for (const s of [-1, 1]) {
+        b.box(0.06, 0.42, 1.9, P.shutterGreen, { at: [s * 0.56, 0.88, -0.4], jitter: false });
+        b.log(0.62, 0.1, P.oakDark, { at: [s * 0.72, 0, -0.4], segs: 12, jitter: false });
+        b.log(0.13, 0.16, P.oak, { at: [s * 0.74, 0.49, -0.4], segs: 6, jitter: false });
+        b.beam([s * 0.45, 0.82, 0.5], [s * 0.36, 0.85, 2.5], 0.06, 0.07, P.oak, { jitter: false });
+      }
+      for (const [dx, dz] of [[-0.28, -0.9], [0.24, -0.7], [-0.1, -0.1], [0.3, 0.1]]) b.blob(0.32, P.reedMat, { at: [dx, 1.05, dz], stretch: [1, 0.8, 1.2], detail: 0, jitter: false });
+      donkey(b, [0, 0, 1.75], 0);
+    });
   });
 }
 

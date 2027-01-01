@@ -161,7 +161,7 @@ export const suburbanStation: BuildingDef = {
     boxes(b, [[-7, PY, (z0 + z1) / 2, x1 - x0 - 0.4, 0.02, z1 - z0 - 0.4]], P.terrazzo);
     boxes(b, [[-4, PY, 3.4, 0.7, 1.1, 2.2], [-12.2, PY, 2.9, 2.6, 1.1, 0.6]], P.cladBlue);
     boxes(b, [[-8.6, PY, 2.6, 0.7, 1.6, 0.5], [-7.7, PY, 2.6, 0.7, 1.6, 0.5]], 0xe0b63a);
-    for (const [x, z] of [[-12.6, 5.2], [-11.1, 4.7]] as const) { b.cyl(0.36, 0.05, P.white, { at: [x, PY + 0.7, z], segs: 8, ...Q }); b.cyl(0.05, 0.7, P.steel, { at: [x, PY, z], segs: 5, ...Q }); }
+    b.loose(() => { for (const [x, z] of [[-12.6, 5.2], [-11.1, 4.7]] as const) { b.cyl(0.36, 0.05, P.white, { at: [x, PY + 0.7, z], segs: 8, ...Q }); b.cyl(0.05, 0.7, P.steel, { at: [x, PY, z], segs: 5, ...Q }); } });
     boxes(b, [[-1.7, PY, 4.3, 3.2, 2.2, 0.08]], P.cladGrey);
     boxes(b, [[-7, PY + H - 0.42, z1 + 0.06, 8, 0.5, 0.1]], 0x2f5f9a, { under: true });
 
@@ -180,7 +180,9 @@ export const suburbanStation: BuildingDef = {
     }
     // ---- trains, and from 2010 the wires
     if (live) wires(b);
-    if (live) train(b, T1, 0x4a4468, 0x5b5480, 0xe0b63a, true);
-    else train(b, T1, 0x3c6c9c, P.cladGrey, 0x3c6c9c, false);
+    b.loose(() => {
+      if (live) train(b, T1, 0x4a4468, 0x5b5480, 0xe0b63a, true);
+      else train(b, T1, 0x3c6c9c, P.cladGrey, 0x3c6c9c, false);
+    });
   },
 };

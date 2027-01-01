@@ -41,7 +41,7 @@ export const ferryQuay: BuildingDef = {
     // old tyres hung as fenders
     const tyre = new Mesh();
     for (let i = 0; i < 9; i++) tyre.roll(0.42, 0.2, 10, [-19 + i * 3.7, -0.15, 8.16], 'z');
-    tyre.add(b, 0x26272a);
+    b.loose(() => { tyre.add(b, 0x26272a); });
 
     // ---- the mole at the right, and its light
     b.box(5.6, Y - BED, 7.4, tint(con, -0.03), { at: [19.2, BED, 11.25], ...Q });
@@ -76,11 +76,11 @@ export const ferryQuay: BuildingDef = {
       // the ice bin and its chute, a table, crates of fish, scales
       b.box(2.1, 2.3, 1.5, P.steel, { at: [1.6, 0.06, -1.3], ...Q });
       b.beam([0.6, 1.5, -1.2], [-0.5, 0.75, -0.9], 0.5, 0.08, tint(P.steel, 0.06), Q);
-      new Mesh().turn([[0.75, 0], [0.4, 0.4], [0, 0.6]], 7, -0.7, -0.9, 0.06).add(b, 0xdfeaf0);
-      boxes(b, [[-2, 0.86, 0.1, 1.2, 0.08, 2.4], [-2.4, 0.06, -0.9, 0.08, 0.8, 0.08], [-1.6, 0.06, -0.9, 0.08, 0.8, 0.08], [-2.4, 0.06, 1.1, 0.08, 0.8, 0.08], [-1.6, 0.06, 1.1, 0.08, 0.8, 0.08]], P.steel, true);
+      b.loose(() => { new Mesh().turn([[0.75, 0], [0.4, 0.4], [0, 0.6]], 7, -0.7, -0.9, 0.06).add(b, 0xdfeaf0); });
+      b.loose(() => { boxes(b, [[-2, 0.86, 0.1, 1.2, 0.08, 2.4], [-2.4, 0.06, -0.9, 0.08, 0.8, 0.08], [-1.6, 0.06, -0.9, 0.08, 0.8, 0.08], [-2.4, 0.06, 1.1, 0.08, 0.8, 0.08], [-1.6, 0.06, 1.1, 0.08, 0.8, 0.08]], P.steel, true); });
       people(b, [[-0.8, 0.06, 0.6, 0x3d5a78]]);
     });
-    const crate = (list: readonly Vec3[], c: number) => {
+    const crate = (list: readonly Vec3[], c: number) => b.loose(() => {
       const m = new Mesh(), f = new Mesh();
       for (const [x, y, z] of list) {
         m.box(x - 0.36, x + 0.36, y, y + 0.26, z - 0.24, z + 0.24);
@@ -88,12 +88,12 @@ export const ferryQuay: BuildingDef = {
       }
       m.add(b, c);
       f.add(b, 0xb9c6cc);
-    };
+    });
     crate([[8.4, Y + 0.94, -5.9], [9.2, Y + 0.94, -4.8], [8.6, Y, -1.4], [8.6, Y + 0.27, -1.4], [8.6, Y + 0.54, -1.4], [7.8, Y, -1.4], [7.8, Y + 0.27, -1.4]], 0x3f78a8);
     crate([[8.9, Y + 0.94, -5.3], [6.6, Y, 5.8], [6.6, Y + 0.27, 5.8], [5.8, Y, 5.7], [-12.4, Y, 6], [-11.6, Y, 6.1], [-12.4, Y + 0.27, 6]], 0xd9822b);
 
     // ---- nets in heaps, with floats
-    const net = (x: number, z: number, r: number, c: number) => {
+    const net = (x: number, z: number, r: number, c: number) => b.loose(() => {
       new Mesh().turn([[r, 0], [r * 0.85, 0.25], [r * 0.45, 0.52], [0, 0.62]], 9, x, z, Y).add(b, c);
       const f = new Mesh();
       for (let i = 0; i < 9; i++) {
@@ -101,15 +101,17 @@ export const ferryQuay: BuildingDef = {
         f.turn([[0, 0], [0.09, 0.07], [0, 0.15]], 5, x + Math.cos(a) * q, z + Math.sin(a) * q, Y + 0.56 - q / r * 0.42);
       }
       f.add(b, YELLOW);
-    };
+    });
     net(-7.2, 4.4, 1.5, 0xb0623c);
     net(-4.2, 4.9, 1.15, 0x4f7a6a);
     net(-17.8, 4.6, 1.3, 0xb0623c);
 
     // ---- boats: two caiques with engines, a yacht lying along the quay
-    caique(b, [-14.6, WATER, 11.2], -Math.PI / 2, { len: 11, engine: true, color: P.white, trim: 0x3f78a8 });
-    caique(b, [-3.4, WATER, 10.6], Math.PI / 2, { len: 8.5, engine: true, color: 0x3f78a8, trim: P.white });
-    const yacht = (x: number, z: number, L: number, ry: number, stripe: number) => b.group({ at: [x, WATER, z], rotY: ry }, () => {
+    b.loose(() => {
+      caique(b, [-14.6, WATER, 11.2], -Math.PI / 2, { len: 11, engine: true, color: P.white, trim: 0x3f78a8 });
+      caique(b, [-3.4, WATER, 10.6], Math.PI / 2, { len: 8.5, engine: true, color: 0x3f78a8, trim: P.white });
+    });
+    const yacht = (x: number, z: number, L: number, ry: number, stripe: number) => b.loose(() => b.group({ at: [x, WATER, z], rotY: ry }, () => {
       const H = L / 2, w = L * 0.16;
       hull(b, [[-H, w * 0.62, 1, 0.1], [-H * 0.4, w, 0.95, -0.35], [H * 0.1, w, 1, -0.4], [H * 0.6, w * 0.6, 1.1, -0.3], [H, 0.05, 1.25, 0.1]], P.white, stripe, mix(P.white, P.pine, 0.25), { sink: 0.12, band: 0.82 });
       b.box(w * 1.15, 0.42, L * 0.34, P.white, { at: [0, 0.88, L * 0.05], ...Q });
@@ -119,9 +121,11 @@ export const ferryQuay: BuildingDef = {
       b.beam([0, 2.26, L * 0.07], [0, 2.2, -H * 0.68], 0.24, 0.22, stripe, Q);
       const top = 1.25 + L * 1.13;
       for (const e of [[0, 1.25, H * 0.97], [0, 1, -H * 0.97], [w * 0.95, 1, L * 0.08], [-w * 0.95, 1, L * 0.08]] as Vec3[]) b.beam([0, top, L * 0.1], e, 0.025, 0.025, P.steel, Q);
+    }));
+    b.loose(() => {
+      yacht(6.2, 10.6, 11, -Math.PI / 2, 0x2f4f7a);
+      yacht(13.6, 11.5, 6.4, 0, 0x9a3b34);
     });
-    yacht(6.2, 10.6, 11, -Math.PI / 2, 0x2f4f7a);
-    yacht(13.6, 11.5, 6.4, 0, 0x9a3b34);
     for (const x of [-20, -9.6, -7.2, 0.8, 11.4, 15.2]) b.lathe([[0.2, 0], [0.16, 0.34], [0.27, 0.42], [0.2, 0.54], [0, 0.56]], P.castIron, { at: [x, Y, 7], segs: 8, ...Q });
     rope(b, [-19.6, 0.4, 10.6], [-20, Y + 0.4, 7], 0.12);
     rope(b, [-9.8, 0.3, 10.4], [-9.6, Y + 0.4, 7], 0.12);

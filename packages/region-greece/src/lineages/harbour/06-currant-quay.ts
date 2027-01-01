@@ -92,12 +92,16 @@ export const currantQuay: BuildingDef = {
         boxes(b, [[0, 0.62, 0, w - 1.2, 0.12, d - 1.2]], tint(P.terracotta, -0.03));
         b.box(w - 1.2, 0.2, 5.6, wood, { at: [0, f1 - 0.1, -1.6], ...Q });
         b.box(0.2, h - 0.8, d - 1.3, tint(P.whiteRender, -0.02), { at: [cut - 0.2, 0.72, 0], ...Q });
-        boxes(b, [[4.4, f1 + 0.1, -1.4, 1.8, 0.78, 0.9], [4.4, f1 + 0.1, -2.6, 0.5, 0.95, 0.5], [6, f1 + 0.1, -3.9, 0.5, 1.9, 1.2], [3.4, f1 + 0.1, -4.1, 1.4, 1.1, 0.5]], P.oak);
-        b.box(0.7, 0.03, 0.5, P.white, { at: [4.5, f1 + 0.89, -1.4], ...Q });
+        b.loose(() => {
+          boxes(b, [[4.4, f1 + 0.1, -1.4, 1.8, 0.78, 0.9], [4.4, f1 + 0.1, -2.6, 0.5, 0.95, 0.5], [6, f1 + 0.1, -3.9, 0.5, 1.9, 1.2], [3.4, f1 + 0.1, -4.1, 1.4, 1.1, 0.5]], P.oak);
+          b.box(0.7, 0.03, 0.5, P.white, { at: [4.5, f1 + 0.89, -1.4], ...Q });
+        });
         // a beam scale hung from the floor, and the barrels waiting
-        b.box(0.07, 1.4, 0.07, P.iron, { at: [4.4, f1 - 1.5, 0.4], ...Q });
-        b.box(2.2, 0.09, 0.09, P.iron, { at: [4.4, f1 - 1.55, 0.4], ...Q });
-        for (const s of [-1, 1]) { b.box(0.03, 1.1, 0.03, P.iron, { at: [4.4 + s, f1 - 2.6, 0.4], ...Q }); b.box(0.8, 0.06, 0.8, P.oak, { at: [4.4 + s, f1 - 2.64, 0.4], ...Q }); }
+        b.loose(() => {
+          b.box(0.07, 1.4, 0.07, P.iron, { at: [4.4, f1 - 1.5, 0.4], ...Q });
+          b.box(2.2, 0.09, 0.09, P.iron, { at: [4.4, f1 - 1.55, 0.4], ...Q });
+          for (const s of [-1, 1]) { b.box(0.03, 1.1, 0.03, P.iron, { at: [4.4 + s, f1 - 2.6, 0.4], ...Q }); b.box(0.8, 0.06, 0.8, P.oak, { at: [4.4 + s, f1 - 2.64, 0.4], ...Q }); }
+        });
         barrels(b, [[3.2, 0.74, -3.6], [4.1, 0.74, -3.7], [5, 0.74, -3.6], [5.9, 0.74, -3.7], [3.4, 1.62, 0.4]].map((at) => ({ at: at as Vec3 })), P.pine, 0.36, 0.86);
         people(b, [[4.2, f1 + 0.1, -2, P.black], [6, 0.74, 1.4, 0x55708a]]);
       }
@@ -123,29 +127,31 @@ export const currantQuay: BuildingDef = {
     });
 
     // ---- ships: a steamer and a caique, bows to the left
-    b.group({ at: [8.2, WATER, 11.75], rotY: -Math.PI / 2 }, () => {
-      const black = 0x2b2c2e, red = tint(P.brickRed, -0.04);
-      hull(b, [[-13.2, 0.7, 2.9, 0.6], [-12.2, 1.7, 2.7, -0.6], [-8, 2.35, 2.35, -1.3], [0, 2.5, 2.1, -1.35], [7, 2.2, 2.35, -1.35], [11.6, 1.05, 2.8, -1.2], [13.5, 0.07, 3.2, -0.9]], black, mix(black, P.white, 0.06), tint(P.pine, 0.02), { sink: 0.7, flat: 0.75, band: 0.86 });
-      onWall(b, [[0, 1.0, 14, 0.1]], red, [2.44, 0, 0], Math.PI / 2, 0.02);
-      boxes(b, [[0, 1.45, -4.2, 2.7, 2, 4.6], [0, 1.45, 5.4, 2.2, 0.9, 2.4], [0, 1.45, 1.6, 2.2, 0.6, 2]], P.cream);
-      boxes(b, [[0, 3.45, -4.2, 3.2, 0.12, 5.2]], P.pine, true);
-      for (const s of [1, -1]) onWall(b, [[-1.5, 2.2, 0.5, 0.5], [0, 2.2, 0.5, 0.5], [1.5, 2.2, 0.5, 0.5]], P.windowDark, [s * 1.35, 0, -4.2], s * Math.PI / 2, 0.02);
-      b.cyl(0.55, 4.2, black, { at: [0, 3.2, -3.4], rTop: 0.5, segs: 10, ...Q });
-      b.cyl(0.57, 0.6, red, { at: [0, 6, -3.4], segs: 10, ...Q });
-      for (const z of [7.8, -8.6]) {
-        b.cyl(0.16, 11, P.pine, { at: [0, 1.4, z], rTop: 0.08, segs: 6, ...Q });
-        b.beam([-2.1, 8.8, z], [2.1, 8.8, z], 0.1, 0.1, P.pine, Q);
-        b.beam([-1.9, 8.98, z], [1.9, 8.98, z], 0.22, 0.2, P.linenSail, Q);
-        b.beam([0, 2.8, z - 0.3], [0, 3.6, z - 4], 0.1, 0.1, P.pine, Q);
-        for (const s of [1, -1]) b.beam([0, 9.8, z], [s * 2, 2.2, z - 1], 0.04, 0.04, P.black, Q);
-      }
-      b.beam([0, 2.9, 13], [0, 3.9, 16], 0.13, 0.13, P.pine, Q);
-      people(b, [[0.9, 1.5, 3.3, 0x34405a], [-0.8, 3.57, -5.2, 0x34405a]]);
+    b.loose(() => {
+      b.group({ at: [8.2, WATER, 11.75], rotY: -Math.PI / 2 }, () => {
+        const black = 0x2b2c2e, red = tint(P.brickRed, -0.04);
+        hull(b, [[-13.2, 0.7, 2.9, 0.6], [-12.2, 1.7, 2.7, -0.6], [-8, 2.35, 2.35, -1.3], [0, 2.5, 2.1, -1.35], [7, 2.2, 2.35, -1.35], [11.6, 1.05, 2.8, -1.2], [13.5, 0.07, 3.2, -0.9]], black, mix(black, P.white, 0.06), tint(P.pine, 0.02), { sink: 0.7, flat: 0.75, band: 0.86 });
+        onWall(b, [[0, 1.0, 14, 0.1]], red, [2.44, 0, 0], Math.PI / 2, 0.02);
+        boxes(b, [[0, 1.45, -4.2, 2.7, 2, 4.6], [0, 1.45, 5.4, 2.2, 0.9, 2.4], [0, 1.45, 1.6, 2.2, 0.6, 2]], P.cream);
+        boxes(b, [[0, 3.45, -4.2, 3.2, 0.12, 5.2]], P.pine, true);
+        for (const s of [1, -1]) onWall(b, [[-1.5, 2.2, 0.5, 0.5], [0, 2.2, 0.5, 0.5], [1.5, 2.2, 0.5, 0.5]], P.windowDark, [s * 1.35, 0, -4.2], s * Math.PI / 2, 0.02);
+        b.cyl(0.55, 4.2, black, { at: [0, 3.2, -3.4], rTop: 0.5, segs: 10, ...Q });
+        b.cyl(0.57, 0.6, red, { at: [0, 6, -3.4], segs: 10, ...Q });
+        for (const z of [7.8, -8.6]) {
+          b.cyl(0.16, 11, P.pine, { at: [0, 1.4, z], rTop: 0.08, segs: 6, ...Q });
+          b.beam([-2.1, 8.8, z], [2.1, 8.8, z], 0.1, 0.1, P.pine, Q);
+          b.beam([-1.9, 8.98, z], [1.9, 8.98, z], 0.22, 0.2, P.linenSail, Q);
+          b.beam([0, 2.8, z - 0.3], [0, 3.6, z - 4], 0.1, 0.1, P.pine, Q);
+          for (const s of [1, -1]) b.beam([0, 9.8, z], [s * 2, 2.2, z - 1], 0.04, 0.04, P.black, Q);
+        }
+        b.beam([0, 2.9, 13], [0, 3.9, 16], 0.13, 0.13, P.pine, Q);
+        people(b, [[0.9, 1.5, 3.3, 0x34405a], [-0.8, 3.57, -5.2, 0x34405a]]);
+      });
+      // the gangway up to her side, with a rail
+      b.beam([5.2, Y + 0.05, 6.6], [5.2, 0.95, 9.7], 1.1, 0.1, P.pine, Q);
+      for (const s of [-0.5, 0.5]) b.beam([5.2 + s, Y + 0.95, 6.6], [5.2 + s, 1.9, 9.7], 0.05, 0.05, P.oak, Q);
     });
-    // the gangway up to her side, with a rail
-    b.beam([5.2, Y + 0.05, 6.6], [5.2, 0.95, 9.7], 1.1, 0.1, P.pine, Q);
-    for (const s of [-0.5, 0.5]) b.beam([5.2 + s, Y + 0.95, 6.6], [5.2 + s, 1.9, 9.7], 0.05, 0.05, P.oak, Q);
-    caique(b, [-15.4, WATER, 11.3], -Math.PI / 2, { len: 11.5, color: tint(P.frescoOchre, 0.02), trim: P.white, cargo: P.pine });
+    b.loose(() => { caique(b, [-15.4, WATER, 11.3], -Math.PI / 2, { len: 11.5, color: tint(P.frescoOchre, 0.02), trim: P.white, cargo: P.pine }); });
     for (const x of [-19.8, -11.4, -3.4, 4, 13, 20.6]) b.lathe([[0.2, 0], [0.16, 0.4], [0.28, 0.52], [0.24, 0.66], [0, 0.7]], P.castIron, { at: [x, Y, 7.2], segs: 8, ...Q });
     rope(b, [20.8, 1.3, 10.8], [20.6, Y + 0.45, 7.2], 0.15);
     rope(b, [-3.2, 1.5, 11], [-3.4, Y + 0.45, 7.2], 0.15);
@@ -161,11 +167,13 @@ export const currantQuay: BuildingDef = {
       for (let i = 0; i < 44; i++) sl.quad([-21.6 + i, Y + 0.05, TRACK + 0.8], [-21.4 + i, Y + 0.05, TRACK + 0.8], [-21.4 + i, Y + 0.05, TRACK - 0.8], [-21.6 + i, Y + 0.05, TRACK - 0.8]);
       sl.add(b, P.oakDark);
       st.add(b, P.steel);
-      for (const x of [-1.4, 3]) {
-        boxes(b, [[x, Y + 0.72, TRACK, 3.6, 0.14, 1.7]], P.oak, true);
-        discWheels(b, [[x - 1, Y + 0.42, TRACK - 0.5], [x + 1, Y + 0.42, TRACK - 0.5], [x - 1, Y + 0.42, TRACK + 0.5], [x + 1, Y + 0.42, TRACK + 0.5]], 0.32, 'z', P.castIron, 0.1, 10);
-        barrels(b, [[-1.2, -0.4], [-0.4, -0.4], [0.4, -0.4], [1.2, -0.4], [-1.2, 0.42], [-0.4, 0.42], [0.4, 0.42]].map(([u, v]) => ({ at: [x + u, Y + 0.86, TRACK + v] as Vec3 })), P.pine);
-      }
+      b.loose(() => {
+        for (const x of [-1.4, 3]) {
+          boxes(b, [[x, Y + 0.72, TRACK, 3.6, 0.14, 1.7]], P.oak, true);
+          discWheels(b, [[x - 1, Y + 0.42, TRACK - 0.5], [x + 1, Y + 0.42, TRACK - 0.5], [x - 1, Y + 0.42, TRACK + 0.5], [x + 1, Y + 0.42, TRACK + 0.5]], 0.32, 'z', P.castIron, 0.1, 10);
+          barrels(b, [[-1.2, -0.4], [-0.4, -0.4], [0.4, -0.4], [1.2, -0.4], [-1.2, 0.42], [-0.4, 0.42], [0.4, 0.42]].map(([u, v]) => ({ at: [x + u, Y + 0.86, TRACK + v] as Vec3 })), P.pine);
+        }
+      });
     }
   },
 };

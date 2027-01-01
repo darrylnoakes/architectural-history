@@ -83,7 +83,7 @@ export const rockTheatre: BuildingDef = {
     for (let i = 0; i < 8; i++) for (let w = 0; w < 3; w++) quad(w ? scrub : hill, back(i, w), back(i + 1, w), back(i + 1, w + 1), back(i, w + 1));
     put(hill, tint(P.citadelStone, -0.03));
     put(scrub, P.bathaScrub);
-    for (const [x, y, z, q] of [[-18.6, 5.2, -7, 0.9], [18.8, 3.4, -3, 0.8], [18.6, 8, -12, 1], [-18.4, 2.2, 0.5, 0.7]]) b.blob(q, tint(P.oliveLeaf, -0.04), { at: [x, y, z], stretch: [1, 0.7, 1], ...Q });
+    b.lasting(() => { for (const [x, y, z, q] of [[-18.6, 5.2, -7, 0.9], [18.8, 3.4, -3, 0.8], [18.6, 8, -12, 1], [-18.4, 2.2, 0.5, 0.7]]) b.blob(q, tint(P.oliveLeaf, -0.04), { at: [x, y, z], stretch: [1, 0.7, 1], ...Q }); });
 
     // ---- the floor and the hut
     b.box(30, 0.06, 8, tint(P.rendzinaSoil, 0.04), { at: [0, 0, 9.6], ...Q });
@@ -93,16 +93,20 @@ export const rockTheatre: BuildingDef = {
     for (const [y, z] of [[2.62, Z0], [2.12, Z1]]) b.beam([-W - 0.4, y, z], [W + 0.4, y, z], 0.12, 0.12, wood, Q);
     const cut = b.cutaway;
     // cloth sides, a red one towards the seats, and the roof (off on one side when opened)
-    for (const [x0, x1, c] of [[-W, -W / 3 - 0.1, P.frescoRed], [W / 3 + 0.1, W, P.frescoRed]] as const) bx(b, x0, x1, 0.15, 2.6, Z0 - 0.03, Z0 + 0.03, c);
-    bx(b, -W / 3, 0.2, 0.15, 2.6, Z0 + 0.1, Z0 + 0.15, tint(cloth, -0.06));
-    for (const x of [-W, W]) if (!(cut && x > 0)) b.extrude([[Z0, 0.15], [Z1, 0.15], [Z1, 2.15], [Z0, 2.65]], 0.06, tint(cloth, -0.04), { at: [x, 0, 0], rotY: -Math.PI / 2, ...Q });
-    if (!cut) bx(b, -W, W, 0.15, 2.1, Z1 - 0.03, Z1 + 0.03, cloth);
-    b.beam([cut ? -W / 2 : 0, 2.8, Z0 - 0.35], [cut ? -W / 2 : 0, 2.27, Z1 + 0.35], cut ? W + 0.3 : W * 2 + 0.6, 0.06, tint(cloth, 0.03), Q);
+    b.loose(() => {
+      for (const [x0, x1, c] of [[-W, -W / 3 - 0.1, P.frescoRed], [W / 3 + 0.1, W, P.frescoRed]] as const) bx(b, x0, x1, 0.15, 2.6, Z0 - 0.03, Z0 + 0.03, c);
+      bx(b, -W / 3, 0.2, 0.15, 2.6, Z0 + 0.1, Z0 + 0.15, tint(cloth, -0.06));
+      for (const x of [-W, W]) if (!(cut && x > 0)) b.extrude([[Z0, 0.15], [Z1, 0.15], [Z1, 2.15], [Z0, 2.65]], 0.06, tint(cloth, -0.04), { at: [x, 0, 0], rotY: -Math.PI / 2, ...Q });
+      if (!cut) bx(b, -W, W, 0.15, 2.1, Z1 - 0.03, Z1 + 0.03, cloth);
+      b.beam([cut ? -W / 2 : 0, 2.8, Z0 - 0.35], [cut ? -W / 2 : 0, 2.27, Z1 + 0.35], cut ? W + 0.3 : W * 2 + 0.6, 0.06, tint(cloth, 0.03), Q);
+    });
     // inside: a bench, a chest and two baskets of costumes
-    bx(b, -3.4, 0.4, 0.42, 0.5, Z1 - 0.9, Z1 - 0.5, P.oak);
-    for (const x of [-3.2, 0.2]) bx(b, x - 0.05, x + 0.05, 0, 0.42, Z1 - 0.9, Z1 - 0.5, P.oak);
-    bx(b, 1.7, 2.9, 0, 0.6, Z1 - 1.1, Z1 - 0.5, P.oak);
-    for (const [x, c] of [[3.4, P.frescoOchre], [1.2, P.egyptianBlue]]) { b.cyl(0.32, 0.5, P.wattle, { at: [x, 0, Z0 + 1.4], segs: 7, ...Q }); b.cyl(0.27, 0.12, c, { at: [x, 0.5, Z0 + 1.4], segs: 7, ...Q }); }
+    b.loose(() => {
+      bx(b, -3.4, 0.4, 0.42, 0.5, Z1 - 0.9, Z1 - 0.5, P.oak);
+      for (const x of [-3.2, 0.2]) bx(b, x - 0.05, x + 0.05, 0, 0.42, Z1 - 0.9, Z1 - 0.5, P.oak);
+      bx(b, 1.7, 2.9, 0, 0.6, Z1 - 1.1, Z1 - 0.5, P.oak);
+      for (const [x, c] of [[3.4, P.frescoOchre], [1.2, P.egyptianBlue]]) { b.cyl(0.32, 0.5, P.wattle, { at: [x, 0, Z0 + 1.4], segs: 7, ...Q }); b.cyl(0.27, 0.12, c, { at: [x, 0.5, Z0 + 1.4], segs: 7, ...Q }); }
+    });
 
     solid(b, -HW - 4, HW + 4, ZB - 4, ZF);
     solid(b, -W, W, Z0, Z1);

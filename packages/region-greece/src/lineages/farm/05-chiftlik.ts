@@ -67,12 +67,14 @@ export const chiftlik: BuildingDef = {
       // horses' floor, store, men's room, the room with the best view
       M.box(x0 + t, x0 + t + 0.6, 0, 0.8, z0 + t, z1 - t, wood, { top: P.barleyField });
       for (const z of [-11, -9.8, -8.6]) jar(M, -12.6, fl[1], z, 1.1, P.terracotta);
-      M.box(-10, -8.6, fl[1], fl[1] + 0.8, -11.4, -10.4, P.oak); M.box(-9.8, -8.2, fl[1], fl[1] + 0.7, -7.6, -6.4, P.barleyField);
-      M.box(-13.1, -11.2, fl[2], fl[2] + 0.12, -11.4, -9.6, P.frescoOchre); M.box(-10.6, -9.4, fl[2], fl[2] + 0.6, -11.5, -10.9, wood);
+      M.loose(() => { M.box(-10, -8.6, fl[1], fl[1] + 0.8, -11.4, -10.4, P.oak); M.box(-9.8, -8.2, fl[1], fl[1] + 0.7, -7.6, -6.4, P.barleyField); });
+      M.loose(() => { M.box(-13.1, -11.2, fl[2], fl[2] + 0.12, -11.4, -9.6, P.frescoOchre); M.box(-10.6, -9.4, fl[2], fl[2] + 0.6, -11.5, -10.9, wood); });
       for (const y of [fl[1], fl[2]]) for (let i = 0; i < 9; i++) M.box(-8.9, -8.1, y + i * 0.27, y + (i + 1) * 0.27, -10.1 + i * 0.26, -9.84 + i * 0.26, P.oak, { under: true });
-      M.box(-13.2, -12.3, fl[3], fl[3] + 0.4, z0 + t, z1 - t, wood, { top: P.barnRed }); M.box(-12.3, -8.4, fl[3], fl[3] + 0.4, z0 + t, z0 + t + 0.9, wood, { top: P.barnRed });
-      M.floor(-11.8, -8.8, -10, -6.8, fl[3] + 0.02, P.frescoRed); M.floor(-11.4, -9.2, -9.6, -7.2, fl[3] + 0.035, P.frescoOchre);
-      M.turn([[0.35, 0], [0.4, 0.06], [0, 0.08]], 9, -10.3, fl[3] + 0.04, -8.4, 0xb58a45);
+      M.loose(() => { M.box(-13.2, -12.3, fl[3], fl[3] + 0.4, z0 + t, z1 - t, wood, { top: P.barnRed }); M.box(-12.3, -8.4, fl[3], fl[3] + 0.4, z0 + t, z0 + t + 0.9, wood, { top: P.barnRed }); });
+      M.loose(() => {
+        M.floor(-11.8, -8.8, -10, -6.8, fl[3] + 0.02, P.frescoRed); M.floor(-11.4, -9.2, -9.6, -7.2, fl[3] + 0.035, P.frescoOchre);
+        M.turn([[0.35, 0], [0.4, 0.06], [0, 0.08]], 9, -10.3, fl[3] + 0.04, -8.4, 0xb58a45);
+      });
       lamp(b, X(-10.3), fl[3] + 0.12, -8.4, 3);
     }
 
@@ -87,9 +89,9 @@ export const chiftlik: BuildingDef = {
     }
     for (let i = 0; i < n; i++) {
       const z = rz + i * rw;
-      M.box(13.9, 15.3, 0.02, 0.2, z + 0.15, z + 1.05, i % 2 ? P.reedMat : tint(P.barnRed, 0.12)); // a mat for the night
+      M.loose(() => { M.box(13.9, 15.3, 0.02, 0.2, z + 0.15, z + 1.05, i % 2 ? P.reedMat : tint(P.barnRed, 0.12)); }); // a mat for the night
       M.turn([[0.32, 0], [0.34, 0.12], [0.16, 0.13], [0, 0.1]], 7, 13, 0.02, z + 2, stone);
-      if (i % 2 === 0) { M.turn([[0.14, 0], [0.07, 0.18], [0, 0.32]], 5, 13, 0.1, z + 2, 0xd9813a); b.light([X(13), 0, z + 2], 2.2, 0xff9a50); }
+      M.loose(() => { if (i % 2 === 0) { M.turn([[0.14, 0], [0.07, 0.18], [0, 0.32]], 5, 13, 0.1, z + 2, 0xd9813a); b.light([X(13), 0, z + 2], 2.2, 0xff9a50); } });
       jar(M, 14.9, 0.02, z + 2.2, 0.6, i % 3 ? P.terracotta : tint(P.terracotta, -0.06));
     }
 
@@ -101,18 +103,18 @@ export const chiftlik: BuildingDef = {
     wall(b, M, a0, a1, -14, -13.35, 3.1, stone, { solid: false });
     wall(b, M, 2.6, 2.9, c0, c1 - 0.5, cut ? low : 3, stone);
     if (!cut) tiles(b, M, a0, a1, -14, c1, 3.1, 1.7, tile, { wall: stone });
-    M.box(-4.4, -0.6, 0.02, 1.7, -13.3, -10.8, P.barleyField); M.box(-0.4, 2.2, 0.02, 0.9, -13.3, -11.8, tint(P.barleyField, -0.06));
+    M.loose(() => { M.box(-4.4, -0.6, 0.02, 1.7, -13.3, -10.8, P.barleyField); M.box(-0.4, 2.2, 0.02, 0.9, -13.3, -11.8, tint(P.barleyField, -0.06)); });
     M.box(3.1, 8.8, 0.02, 0.65, -13.3, -12.6, wood, { top: P.barleyField });
     for (const [x, c] of [[4.4, 0x9c6f4c], [6.8, 0x6f5038]] as const) ox(M, x, -11, Math.PI, c, {});
     // a wooden plough by the door
-    M.rod([0.4, 0.1, -6.9], [2.6, 0.7, -6.7], 0.1, P.oak); M.rod([0.5, 0.1, -6.9], [0.1, 1.1, -7], 0.08, P.oak);
+    M.loose(() => { M.rod([0.4, 0.1, -6.9], [2.6, 0.7, -6.7], 0.1, P.oak); M.rod([0.5, 0.1, -6.9], [0.1, 1.1, -7], 0.08, P.oak); });
 
     // ---- the well with its wheel, a garden plot, the fold
     saqiya(b, [X(2.6), 0.02, 0.4], 0, { r: 2.2, ox: false, color: P.oak, brick: stone, track: tint(P.rendzinaSoil, 0.08) });
     donkey(b, [X(0.9), 0.05, -1.1], s * -2.3, {});
     b.collider(3.4, 1.6, { at: [X(2.6), 0, 4.3] });
     M.floor(5.4, 14.6, 6.4, 12.6, 0.035, P.rendzinaSoil);
-    for (let i = 0; i < 4; i++) M.box(5.8, 14.2, 0.03, 0.3, 6.8 + i * 1.5, 7.5 + i * 1.5, i % 2 ? P.leaf : P.winterGrass);
+    M.lasting(() => { for (let i = 0; i < 4; i++) M.box(5.8, 14.2, 0.03, 0.3, 6.8 + i * 1.5, 7.5 + i * 1.5, i % 2 ? P.leaf : P.winterGrass); });
     tree(b, X(14), 5.6, 4.2, tint(P.leaf, -0.02), { wide: 1.2, seed: 3 });
     const fz = 5.4;
     for (const [p, q] of [[[-15.3, fz], [-5, fz]], [[-5, fz], [-5, 10.6]]] as const) { const L = Math.hypot(q[0] - p[0], q[1] - p[1]), m = Math.round(L / 1.7); for (let i = 0; i <= m; i++) { const u = i / m; M.rod([p[0] + (q[0] - p[0]) * u, 0, p[1] + (q[1] - p[1]) * u], [p[0] + (q[0] - p[0]) * u, 1.15, p[1] + (q[1] - p[1]) * u], 0.09, P.oak); } for (const y of [0.45, 0.95]) M.rod([p[0], y, p[1]], [q[0], y, q[1]], 0.07, P.oak); }

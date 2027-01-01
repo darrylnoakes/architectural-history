@@ -96,7 +96,7 @@ export const bazaar: BuildingDef = {
     if (cut) b.box(X1 - X0 - 1, 0.02, Z1 - Z0 - 1, SHADE, { at: [cx, 0.05, (Z0 + Z1) / 2], ...Q });
     boxes(b, [[X0 + 0.5, X1 - 0.5, 0.05, 2.5, Z0 + 1.6, Z0 + 1.7]], SHADE);
     // low stools round a low table
-    for (const [sx, sz, sr, sh] of [[X0 + 1.9, Z1 - 0.95, 0.36, 0.42], [X0 + 1.25, Z1 - 0.7, 0.19, 0.32], [X0 + 2.55, Z1 - 0.7, 0.19, 0.32], [X0 + 5.0, Z1 - 0.95, 0.36, 0.42], [X0 + 5.6, Z1 - 0.7, 0.19, 0.32]]) b.cyl(sr, sh, P.oak, { at: [sx, 0.06, sz], segs: 7, ...Q });
+    b.loose(() => { for (const [sx, sz, sr, sh] of [[X0 + 1.9, Z1 - 0.95, 0.36, 0.42], [X0 + 1.25, Z1 - 0.7, 0.19, 0.32], [X0 + 2.55, Z1 - 0.7, 0.19, 0.32], [X0 + 5.0, Z1 - 0.95, 0.36, 0.42], [X0 + 5.6, Z1 - 0.7, 0.19, 0.32]]) b.cyl(sr, sh, P.oak, { at: [sx, 0.06, sz], segs: 7, ...Q }); });
     boxes(b, [[X0 - 0.05, X1 + 0.05, F, F + 0.18, Z0 - 0.05, Z1 + 0.05]], P.oak);
     const y = F + 0.18;
     boxes(b, [[X0, X1, y, y + U, Z0, Z0 + 0.2], [X0, X0 + 0.2, y, y + U, Z0 + 0.2, Z1], [X1 - 0.2, X1, y, y + (cut ? 1.0 : U), Z0 + 0.2, Z1]], plaster);
@@ -109,9 +109,11 @@ export const bazaar: BuildingDef = {
     else { // the upper room: divan under the windows, low tables, a hearth
       boxes(b, [[X0 + 0.2, X0 + 0.95, y, y + 0.4, Z0 + 0.3, Z1 - 0.3], [X0 + 0.95, X1 - 1.0, y, y + 0.4, Z0 + 0.2, Z0 + 0.95]], 0x8a3a34);
       boxes(b, [[cx - 2, cx + 2, y + 0.02, y + 0.42, Z1 + 0.35, Z1 + 0.95]], 0x8a3a34);
-      floors(b, [[cx - 1.7, cx + 1.7, -5.6, -3.4]], y + 0.03, 0x7a4a3a);
-      b.cyl(0.4, 0.35, P.oak, { at: [cx, y + 0.02, -4.4], segs: 8, ...Q });
-      boxes(b, [-0.18, 0.12].map((k): Box6 => [cx + k, cx + k + 0.1, y + 0.37, y + 0.46, -4.5, -4.4]), P.white);
+      b.loose(() => {
+        floors(b, [[cx - 1.7, cx + 1.7, -5.6, -3.4]], y + 0.03, 0x7a4a3a);
+        b.cyl(0.4, 0.35, P.oak, { at: [cx, y + 0.02, -4.4], segs: 8, ...Q });
+        boxes(b, [-0.18, 0.12].map((k): Box6 => [cx + k, cx + k + 0.1, y + 0.37, y + 0.46, -4.5, -4.4]), P.white);
+      });
       person(b, [X0 + 0.65, y + 0.12, -5.0], 0x3f5a7a, { sit: true, head: P.linenSail }); person(b, [cx - 1.0, y + 0.12, Z0 + 0.65], 0x5b6b45, { sit: true, head: P.linenSail }); person(b, [cx + 0.9, y + 0.12, Z1 + 0.6], P.linenSail, { sit: true, head: 0xa3392f });
     }
     b.collider(X1 - X0, Z1 - Z0, { at: [cx, 0, (Z0 + Z1) / 2] });
@@ -145,8 +147,10 @@ export const bazaar: BuildingDef = {
         const q = [p(-1, -0.7), p(1, -0.8), p(0.9, 0.8), p(-0.8, 0.9)], l = leaf[i % 2];
         l.push(...q[0], ...q[2], ...q[1], ...q[0], ...q[3], ...q[2], ...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]);
       }
-      mesh(b, leaf[0], P.vineLeaf); mesh(b, leaf[1], tint(P.vineLeaf, -0.07));
-      b.beam([a + 0.1, 0.04, -1.9], [a + 0.25, 3.55, -1.7], 0.1, 0.1, P.bark, Q);
+      b.lasting(() => {
+        mesh(b, leaf[0], P.vineLeaf); mesh(b, leaf[1], tint(P.vineLeaf, -0.07));
+        b.beam([a + 0.1, 0.04, -1.9], [a + 0.25, 3.55, -1.7], 0.1, 0.1, P.bark, Q);
+      });
     }
     for (const [px, pz, c] of [[-10.4, 1.6, 0xb23b32], [-9.8, 1.75, 0x5b7f3a], [3.3, -1.5, P.wheatRipe]]) basket(b, [px, 0.05, pz], 0.3, c);
     crowd(b, [

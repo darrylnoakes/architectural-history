@@ -92,9 +92,11 @@ export const julianBasilica: BuildingDef = {
     slab(b, rect(-3.4, 3.4, cz - iz + 0.8, cz - iz + 3.4), PL + 0.05, 0.75, marble); b.stairs(1.6, 0.75, 0.9, 4, marble, { at: [0, PL + 0.05, cz - iz + 3.85] });
     b.box(1.0, 0.55, 0.7, marble, { at: [0, PL + 0.8, cz - iz + 1.4], jitter: false }); b.box(1.0, 0.95, 0.14, marble, { at: [0, PL + 1.35, cz - iz + 1.12], jitter: false }); b.sym((s) => b.box(2.0, 0.48, 0.55, wood, { at: [s * 2.1, PL + 0.8, cz - iz + 1.6], jitter: false }));
     b.box(0.95, 1.1, 0.95, marble, { at: [0, PL + 0.05, cz + 2.4], jitter: false }); strokes(b, 0.7, 2, 0.24, tint(marble, -0.45), [0, PL + 0.4, cz + 2.89]);
-    for (const x of [0, -1.5, 1.5, -9.4, 9.4]) drapedBlock(b, [x, PL + 0.05, nw + 0.85], x === 0 ? 2.2 : 1.95, marble);
-    for (const x of [-5.4, 5.4]) drapedBlock(b, [x, PL + 0.05, nw + 0.7], 1.9, marble, 0.9);
-    const bench = new Sheet(); for (const x of [-7.5, -5.2, 5.2, 7.5]) bench.box(x, PL + 0.05, cz + 0.6, 0.45, 0.45, 3.4); bench.put(b, wood);
+    b.loose(() => {
+      for (const x of [0, -1.5, 1.5, -9.4, 9.4]) drapedBlock(b, [x, PL + 0.05, nw + 0.85], x === 0 ? 2.2 : 1.95, marble);
+      for (const x of [-5.4, 5.4]) drapedBlock(b, [x, PL + 0.05, nw + 0.7], 1.9, marble, 0.9);
+    });
+    const bench = new Sheet(); for (const x of [-7.5, -5.2, 5.2, 7.5]) bench.box(x, PL + 0.05, cz + 0.6, 0.45, 0.45, 3.4); b.loose(() => { bench.put(b, wood); });
 
     // ---- roof: one low gable of 9 degrees over everything, on trusses
     const rise = (D / 2) * Math.tan((9 * Math.PI) / 180), RY = WT + rise, ov = 0.55, k = rise / (D / 2);
@@ -124,7 +126,7 @@ export const julianBasilica: BuildingDef = {
     b.sym((s) => b.box(1.15, 4.1, 0.12, P.bronze, { at: [s * 1.32, PL + 0.03, Z1 - T - 0.5], rotY: Math.PI / 2 + s * 0.15, jitter: false }));
     const fr = new Sheet(); for (const s of [-1, 1]) fr.box(s * 1.45, PL, Z1 + 0.06, 0.4, 4.3, 0.22); fr.box(0, PL + 4.25, Z1 + 0.1, 3.6, 0.45, 0.34, true); fr.put(b, marble);
     // forum furniture
-    for (const x of [-9.5, 9.5]) drapedBlock(b, [x, 0.06, 9.6], 2.0, tint(marble, -0.03), 1.6);
+    b.lasting(() => { for (const x of [-9.5, 9.5]) drapedBlock(b, [x, 0.06, 9.6], 2.0, tint(marble, -0.03), 1.6); });
     b.light([0, 0, 14], 4, 0xffb868);
   },
 };

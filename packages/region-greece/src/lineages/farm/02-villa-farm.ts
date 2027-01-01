@@ -61,8 +61,10 @@ export const villaFarm: BuildingDef = {
     for (let i = 0; i < 4; i++) for (const e of [0, 1]) {
       const x0 = i0 + 0.7 + i * 4.85, z0 = e ? -1.4 : j0 + 0.6, z1 = e ? j1 - 0.6 : -2.7;
       M.box(x0, x0 + 4, 0.3, 0.62, z0, z1, tint(P.citrusLeaf, 0.03), { top: P.winterGrass });
-      if ((i + e) % 2) b.blob(0.85, P.citrusLeaf, { at: [x0 + 2, 1.5, (z0 + z1) / 2], jitter: false }); else M.turn([[0.42, 0], [0.34, 0.5], [0, 1.7]], 7, x0 + 2, 0.62, (z0 + z1) / 2, 0x2f4a33);
-      if ((i + e) % 2) M.rod([x0 + 2, 0.6, (z0 + z1) / 2], [x0 + 2, 1.4, (z0 + z1) / 2], 0.18, P.bark);
+      M.lasting(() => {
+        if ((i + e) % 2) b.lasting(() => { b.blob(0.85, P.citrusLeaf, { at: [x0 + 2, 1.5, (z0 + z1) / 2], jitter: false }); }); else M.turn([[0.42, 0], [0.34, 0.5], [0, 1.7]], 7, x0 + 2, 0.62, (z0 + z1) / 2, 0x2f4a33);
+        if ((i + e) % 2) M.rod([x0 + 2, 0.6, (z0 + z1) / 2], [x0 + 2, 1.4, (z0 + z1) / 2], 0.18, P.bark);
+      });
     }
     // walls behind the porches
     wall(b, M, ox0, ox1, oz0 - 0.5, oz0, H, pl, { ...foot, gaps: [{ p: -15, w: 1.5, h: 2.6 }, { p: -3, w: 1.5, h: 2.6 }] });
@@ -95,8 +97,8 @@ export const villaFarm: BuildingDef = {
     if (!cut) tiles(b, M, h0 - 0.5, h1, hz0 - 0.5, hz1 + 0.5, hh, 1.9, tile, { ridge: 'x', wall: brick, step: 0.95 });
     b.mosaicFloor(6.6, 9.8, { at: [-22.9, 0.1, hz], field: 'grid', cell: 2.1, borders: ['line', 'wave'], ground: white, colors: [P.mosaicRed, P.mosaicBlue, P.mosaicOchre] });
     const couch = (x: number, z: number, w: number, d: number, c: number) => { M.box(x - w / 2, x + w / 2, 0.12, 0.55, z - d / 2, z + d / 2, P.oakDark); M.box(x - w / 2 + 0.05, x + w / 2 - 0.05, 0.55, 0.72, z - d / 2 + 0.05, z + d / 2 - 0.05, c); };
-    couch(-24.8, -5.6, 2.2, 1, P.frescoRed); couch(-24.8, 1.6, 2.2, 1, P.frescoRed); couch(-25.6, -2, 1, 2.6, P.egyptianBlue);
-    M.turn([[0.28, 0.12], [0.1, 0.3], [0.1, 0.72], [0.62, 0.8], [0, 0.82]], 10, -23.4, 0, -2, marble);
+    M.loose(() => { couch(-24.8, -5.6, 2.2, 1, P.frescoRed); couch(-24.8, 1.6, 2.2, 1, P.frescoRed); couch(-25.6, -2, 1, 2.6, P.egyptianBlue); });
+    M.loose(() => { M.turn([[0.28, 0.12], [0.1, 0.3], [0.1, 0.72], [0.62, 0.8], [0, 0.82]], 10, -23.4, 0, -2, marble); });
     lamp(b, -23.4, 0.84, -2, 4.4);
 
     // rooms either side of the hall
@@ -106,7 +108,7 @@ export const villaFarm: BuildingDef = {
       if (f) wall(b, M, -26.3, -19.5, z1 - 0.5, z1, hs, brick, { ...foot, gaps: cut ? [] : [win(-23, 2.4)] }); else wall(b, M, -26.3, -19.5, z0, z0 + 0.5, 4, brick, { ...foot, gaps: [win(-23, 2.4)] });
       M.floor(-26.3, -19.5, z0, z1, 0.1, white);
       M.floor(-25.3, -20.5, z0 + 1.4, z1 - 1.4, 0.115, c);
-      couch(-25.6, (z0 + z1) / 2, 0.9, 2, P.frescoRed);
+      M.loose(() => { couch(-25.6, (z0 + z1) / 2, 0.9, 2, P.frescoRed); });
       if (!cut) tiles(b, M, -26.8, -19.5, z0, z1, 4, 1, tile, { form: 'shed', high: '+x', wall: brick, step: 1.3 });
     }
 
@@ -123,7 +125,7 @@ export const villaFarm: BuildingDef = {
       M.floor(x0 + 0.4, x1 - 0.4, 9.5, 13.5, 0.1, tint(P.brickRed, 0.14));
       const m = (x0 + x1) / 2; wall(b, M, m - 0.15, m + 0.15, 9.5, 13.5, cut ? low : 3.6, pl);
       if (!cut) tiles(b, M, x0, x1, 9.5, 14, 3.7, 1.05, tile, { form: 'shed', high: '-z', wall: pl, step: 1.4 });
-      couch(x0 + 1.6, 12.6, 2, 0.9, P.frescoOchre); M.box(x1 - 2.4, x1 - 1.2, 0.1, 0.85, 11, 11.7, P.oak);
+      M.loose(() => { couch(x0 + 1.6, 12.6, 2, 0.9, P.frescoOchre); M.box(x1 - 2.4, x1 - 1.2, 0.1, 0.85, 11, 11.7, P.oak); });
     }
 
     // ---- the baths behind the garden: cold, warm, hot, furnace. x -19..4, z -24.4..-13.5
@@ -163,14 +165,14 @@ export const villaFarm: BuildingDef = {
     const rw = 3.35;
     wall(b, M, 25.6, 25.95, -10.6, 9.5, cut ? low : 2.4, mud, { ...yf, gaps: Array.from({ length: 6 }, (_, i) => ({ p: -8.9 + i * rw, w: 0.85, h: 1.8 })) });
     for (let i = 0; i <= 6; i++) wall(b, M, 25.95, 29.1, -10.6 + i * rw - (i ? 0.25 : 0), -10.6 + i * rw + (i ? 0 : 0.25), cut ? low : 2.4, mud, { solid: false });
-    for (let i = 0; i < 6; i++) { M.box(26.2, 28.9, 0.05, 0.16, -10 + i * rw, -9.2 + i * rw, P.reedMat); M.box(28.1, 28.9, 0.05, 0.16, -8.8 + i * rw, -7.7 + i * rw, tint(P.reedMat, -0.06)); }
+    M.loose(() => { for (let i = 0; i < 6; i++) { M.box(26.2, 28.9, 0.05, 0.16, -10 + i * rw, -9.2 + i * rw, P.reedMat); M.box(28.1, 28.9, 0.05, 0.16, -8.8 + i * rw, -7.7 + i * rw, tint(P.reedMat, -0.06)); } });
     if (!cut) tiles(b, M, 25.6, y1, -10.6, 9.5, 2.4, 0.85, tint(tile, -0.03), { form: 'shed', high: '+x', wall: mud, step: 1.4 });
     // jars sunk in the yard, a cart, a shed with straw
     for (let i = 0; i < 3; i++) for (const z of [-8.4, -6.8]) pithos(b, [17.4 + i * 1.6, 0.04, z], 0, { h: 1.6, sunk: true, lid: (i + (z < -8 ? 1 : 0)) % 2 === 0 });
     cart(M, 22.6, 4.4, 2.5, P.oak, P.barleyField);
     for (const z of [7.6, 10.4, 13.2]) M.box(18.9, 19.1, 0, 2.4, z - 0.1, z + 0.1, P.oak);
     tiles(b, M, 15.5, 19.1, 7.4, 13.4, 2.4, 0.8, tint(tile, -0.03), { form: 'shed', high: '-x', step: 1.3 });
-    M.box(15.7, 18, 0.04, 1.3, 8, 12.8, P.barleyField);
+    M.loose(() => { M.box(15.7, 18, 0.04, 1.3, 8, 12.8, P.barleyField); });
     for (const z of [-3, -2.2]) jar(M, 16.1, 0.04, z, 0.9, P.terracotta);
     lamp(b, 25.4, 1.7, -0.4, 4);
 

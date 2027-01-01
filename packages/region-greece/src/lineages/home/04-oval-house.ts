@@ -41,8 +41,8 @@ export const ovalHouse: BuildingDef = {
       if (cut) {
         b.cyl(0.55, 0.1, P.fieldStone, { at: [0, 0.03, 0.1], segs: 9, ...Q });
         fire(b, [0, 0.07, 0.1], 0.27);
-        floors(b, [[-1.6, -0.5, Math.min(s * 0.7, s * 2.1), Math.max(s * 0.7, s * 2.1)]], 0.06, P.reed);
-        pithos(b, [-0.9, 0.03, -s * 1.7], 0, { h: 1.0, lid: true });
+        b.loose(() => { floors(b, [[-1.6, -0.5, Math.min(s * 0.7, s * 2.1), Math.max(s * 0.7, s * 2.1)]], 0.06, P.reed); });
+        b.loose(() => { pithos(b, [-0.9, 0.03, -s * 1.7], 0, { h: 1.0, lid: true }); });
         jar(b, [-1.4, 0.03, -s * 0.8], 0.22, 0x5a4a40);
         jar(b, [0.9, 0.03, -s * 2.1], 0.2, P.terracotta);
       }
@@ -53,11 +53,11 @@ export const ovalHouse: BuildingDef = {
     paving(b, px - 1.1, px + 1.1, 1.6, 4.0, 0.03, tint(P.fieldStone, 0.02), 0.6);
     const rx = -s * 3.4, rz = 4.4;
     if (maybe(b, 'rack', 0.7)) {
-      for (const x of [-1.1, 1.1]) for (const e of [1, -1]) b.beam([rx + x, 0, rz + e * 0.45], [rx + x, 1.75, rz - e * 0.05], 0.08, 0.08, P.oakSilver, Q);
-      b.beam([rx - 1.3, 1.68, rz], [rx + 1.3, 1.68, rz], 0.07, 0.07, P.oakSilver, Q);
+      b.loose(() => { for (const x of [-1.1, 1.1]) for (const e of [1, -1]) b.beam([rx + x, 0, rz + e * 0.45], [rx + x, 1.75, rz - e * 0.05], 0.08, 0.08, P.oakSilver, Q); });
+      b.loose(() => { b.beam([rx - 1.3, 1.68, rz], [rx + 1.3, 1.68, rz], 0.07, 0.07, P.oakSilver, Q); });
       const m = new Mesh();
       for (const [i, x] of [-0.8, -0.1, 0.65].entries()) m.quad([rx + x - 0.27, 0.8 + i * 0.1, rz + 0.06], [rx + x + 0.27, 0.8 + i * 0.1, rz + 0.06], [rx + x + 0.27, 1.72, rz + 0.05], [rx + x - 0.27, 1.72, rz + 0.05]);
-      m.add(b, 0xc8b79a);
+      b.loose(() => { m.add(b, 0xc8b79a); });
     } else shelter(b, rx - 1.2, rx + 1.2, rz - 1, rz + 1, 0.02, 1.9, P.wattle);
     if (trait(b, 'beast') < 0.5) goat(b, [s * 3.7, 0.02, 4.8], -s * 0.7, { color: 0x5a4a3c });
     else sheep(b, [s * 3.7, 0.02, 4.8], -s * 0.7);

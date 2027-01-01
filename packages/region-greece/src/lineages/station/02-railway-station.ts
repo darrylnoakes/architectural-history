@@ -163,14 +163,18 @@ export const railwayStation: BuildingDef = {
     boxes(b, [[-(W + C) / 2, FL, 0, wing - 0.4, 0.03, D * 2 - 0.8], [0, FL + H1, 0.17, C * 2 - 0.8, 0.03, D * 2 - 0.5]], tint(P.pine, -0.04));
     if (!shut) {
       wall(b, [-8.6, D - T], [-8.6, T - D], FL, 3.4, 0.2, plaster, [{ u: 2, w: 1, h: 2.2 }], false);
-      boxes(b, [[-5.6, FL, -1.2, 0.7, 1.05, 3.4], [-11, FL + 0.72, 1.2, 1.6, 0.08, 0.9], [-11.7, FL, 1.2, 0.1, 0.72, 0.8], [-10.3, FL, 1.2, 0.1, 0.72, 0.8], [-12.2, FL, -2.4, 0.6, 1.9, 1.8], [-7.2, FL, 3.4, 2, 1.8, 0.5]], P.oak, { under: true });
-      boxes(b, [[-11, FL + 0.8, 1.2, 0.5, 0.24, 0.3], [-10.6, FL + 0.8, 1, 0.16, 0.3, 0.16]], P.gold);
-      benches(b, [[8.6, FL, 3.3], [11, FL, 3.3], [8.6, FL, 0.6], [11, FL, 0.6], [6.2, FL, -3.3], [11, FL, -3.3]], P.oak, 2);
+      b.loose(() => {
+        boxes(b, [[-5.6, FL, -1.2, 0.7, 1.05, 3.4], [-11, FL + 0.72, 1.2, 1.6, 0.08, 0.9], [-11.7, FL, 1.2, 0.1, 0.72, 0.8], [-10.3, FL, 1.2, 0.1, 0.72, 0.8], [-12.2, FL, -2.4, 0.6, 1.9, 1.8], [-7.2, FL, 3.4, 2, 1.8, 0.5]], P.oak, { under: true });
+        boxes(b, [[-11, FL + 0.8, 1.2, 0.5, 0.24, 0.3], [-10.6, FL + 0.8, 1, 0.16, 0.3, 0.16]], P.gold);
+        benches(b, [[8.6, FL, 3.3], [11, FL, 3.3], [8.6, FL, 0.6], [11, FL, 0.6], [6.2, FL, -3.3], [11, FL, -3.3]], P.oak, 2);
+      });
       b.cyl(0.28, 1.5, P.castIron, { at: [5.6, FL, 0.6], segs: 8, ...Q });
       const y2 = FL + H1 + 0.03;
       wall(b, [0.4, F - T], [0.4, T - D], FL + H1, open ? 2.6 : 3.4, 0.16, plaster, [{ u: 5, w: 0.9, h: 2.1 }], false);
-      boxes(b, [[2.9, y2, 3, 1.5, 0.45, 2], [-2.2, y2 + 0.72, 1.6, 1.5, 0.07, 1], [-2.8, y2, 1.6, 0.1, 0.72, 0.8], [-1.6, y2, 1.6, 0.1, 0.72, 0.8], [3.8, y2, -1.8, 0.6, 1.9, 1.5], [-3.6, y2, -3, 0.8, 0.85, 1.7]], P.oak, { under: true });
-      boxes(b, [[2.9, y2 + 0.45, 3, 1.4, 0.16, 1.9]], P.whiteRender);
+      b.loose(() => {
+        boxes(b, [[2.9, y2, 3, 1.5, 0.45, 2], [-2.2, y2 + 0.72, 1.6, 1.5, 0.07, 1], [-2.8, y2, 1.6, 0.1, 0.72, 0.8], [-1.6, y2, 1.6, 0.1, 0.72, 0.8], [3.8, y2, -1.8, 0.6, 1.9, 1.5], [-3.6, y2, -3, 0.8, 0.85, 1.7]], P.oak, { under: true });
+        boxes(b, [[2.9, y2 + 0.45, 3, 1.4, 0.16, 1.9]], P.whiteRender);
+      });
     }
 
     // ---- steps to the square, the goods shed and its loading floor
@@ -187,9 +191,11 @@ export const railwayStation: BuildingDef = {
     onWall(b, [...seams, [-2.9, 0, 0.05, 2.95], [2.9, 0, 0.05, 2.95]], tint(shed, -0.09), [gx + 2.925, gy, -0.2], '+x', 0.01);
     if (!open) b.tileRoof(5.7, 6.5, 1.4, tile, { at: [gx, gy + 3, -0.2], ridge: 'z', detail: 'low', overhang: 0.45, wall: shed });
     if (!shut) {
-      boxes(b, [[gx - 1.6, gy, 1.6, 1.4, 0.9, 1.1], [gx - 1.5, gy + 0.9, 1.6, 1, 0.7, 0.9], [gx + 1.7, gy, -0.6, 1, 1, 1], [gx + 1.5, gy, -4.7, 1, 0.8, 0.8]], P.pine);
-      const sacks: [number, number, number][] = [[-1.7, 0, -0.9], [-1, 0, -0.9], [-1.35, 0.38, -0.9], [-1.7, 0, -1.9], [-1, 0, -1.9], [-1.8, 0, -5], [-1.1, 0, -5], [-1.45, 0.38, -5]];
-      for (const [x, y, z] of sacks) b.blob(0.42, P.linenSail, { at: [gx + x, gy + y + 0.24, z], stretch: [0.9, 0.55, 1.15], detail: 0, ...Q });
+      b.loose(() => {
+        boxes(b, [[gx - 1.6, gy, 1.6, 1.4, 0.9, 1.1], [gx - 1.5, gy + 0.9, 1.6, 1, 0.7, 0.9], [gx + 1.7, gy, -0.6, 1, 1, 1], [gx + 1.5, gy, -4.7, 1, 0.8, 0.8]], P.pine);
+        const sacks: [number, number, number][] = [[-1.7, 0, -0.9], [-1, 0, -0.9], [-1.35, 0.38, -0.9], [-1.7, 0, -1.9], [-1, 0, -1.9], [-1.8, 0, -5], [-1.1, 0, -5], [-1.45, 0.38, -5]];
+        for (const [x, y, z] of sacks) b.blob(0.42, P.linenSail, { at: [gx + x, gy + y + 0.24, z], stretch: [0.9, 0.55, 1.15], detail: 0, ...Q });
+      });
     }
 
     // ---- the water crane at the end of the platform
@@ -202,13 +208,15 @@ export const railwayStation: BuildingDef = {
     if (!diesel) {
       tankEngine(b, -21, LINE, mix(P.doorGreen, P.black, 0.5));
       for (const [i, c] of [P.oak, mix(P.doorGreen, P.oak, 0.35), P.oak].entries()) carriage(b, -9.1 + i * 8.5, LINE, 8.2, c, tint(c, 0.12));
-    } else if (!shut) railcar(b, -15, LINE);
+    } else if (!shut) b.loose(() => { railcar(b, -15, LINE); });
     if (!shut) {
       wagon(b, 10.5, SIDE, 0x8a4f3a);
       wagon(b, 16.4, SIDE, 0x6f6a5c);
       people(b, [[-6, FL, -6.4], [-1.6, FL, -7], [2.3, FL, -6.2], [6.9, FL, -7.1], [-15.4, FL, -7.3], [1, FL, 1.2], [-1.6, 0, 8.4], [9, 0, 7.4], [16.8, gy, -5.4]], [0x3d4a5c, P.linenSail, P.oakDark, 0x7a4a44, 0x4f5a4a]);
-      benches(b, [[-10.4, FL, -5.15], [-6.4, FL, -5.15], [6.4, FL, -5.15], [10.4, FL, -5.15]], trim, 1.8);
-      boxes(b, [[3.6, FL, -6.8, 0.9, 0.5, 0.5], [3.7, FL + 0.5, -6.8, 0.6, 0.35, 0.4], [-14.2, FL, -6, 1.1, 0.6, 0.6]], P.cedar);
+      b.loose(() => {
+        benches(b, [[-10.4, FL, -5.15], [-6.4, FL, -5.15], [6.4, FL, -5.15], [10.4, FL, -5.15]], trim, 1.8);
+        boxes(b, [[3.6, FL, -6.8, 0.9, 0.5, 0.5], [3.7, FL + 0.5, -6.8, 0.6, 0.35, 0.4], [-14.2, FL, -6, 1.1, 0.6, 0.6]], P.cedar);
+      });
       if (diesel) car(b, 'sixties', 0x8fa6a0, [-6.6, 0, 9.6], Math.PI / 2);
       else coach(b, [-6.4, 0, 9.4], Math.PI / 2, { color: 0x4a2f2a });
     }
@@ -217,6 +225,6 @@ export const railwayStation: BuildingDef = {
     bars(b, [...posts.flatMap((x): [V, V][] => [[[x, 0, zf], [x, 1.35, zf]]]), [[-21.6, 1.2, zf], [-W, 1.2, zf]], [[-21.6, 0.35, zf], [-W, 0.35, zf]], ...range(18, -21.3, -W - 0.2).map((x): [V, V] => [[x, 0.35, zf], [x, 1.3, zf]])], 0.035, iron);
     b.collider(8.6, 0.15, { at: [-17.3, 0, zf] });
     for (const x of [-9, 0, 9]) { b.cyl(0.13, 0.2, shut ? P.iron : P.windowLit, { at: [x, FL + 2.75, -6.4], segs: 6, ...Q }); boxes(b, [[x, FL + 2.95, -6.4, 0.04, 0.6, 0.04]], P.iron); if (!shut) b.light([x, FL, -6.4], 4.5, 0xffc070); }
-    if (shut) for (let i = 0; i < 26; i++) b.blob(b.range(0.18, 0.5), b.pick([P.summerGrass, P.bathaScrub, P.oliveLeaf]), { at: [i % 3 ? b.range(-21, 21) : b.range(6, 20), b.range(0.2, 0.3), (i % 3 ? LINE : SIDE) + b.range(-0.35, 0.35)], stretch: [1.2, 0.8, 1], detail: 0 });
+    b.lasting(() => { if (shut) for (let i = 0; i < 26; i++) b.blob(b.range(0.18, 0.5), b.pick([P.summerGrass, P.bathaScrub, P.oliveLeaf]), { at: [i % 3 ? b.range(-21, 21) : b.range(6, 20), b.range(0.2, 0.3), (i % 3 ? LINE : SIDE) + b.range(-0.35, 0.35)], stretch: [1.2, 0.8, 1], detail: 0 }); });
   },
 };

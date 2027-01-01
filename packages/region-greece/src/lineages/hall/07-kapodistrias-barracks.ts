@@ -83,11 +83,11 @@ export const kapodistriasBarracks: BuildingDef = {
     slab(b, rect(-X + T, -x1 - T, ZB + T, ZF - T), F - 0.05, 0.25, wood); slab(b, rect(-x1 - T, X - T, zf + T, ZF - T), F - 0.05, 0.25, wood); slab(b, rect(x1 + T, X - T, ZB + T, cut ? -6 : zf), F - 0.05, 0.25, wood); if (!open) slab(b, rect(-x1, x1, ZB + T, zb - T), F - 0.05, 0.25, wood);
     if (cut) { const jo = new Sheet(); for (let z = -5.2; z < zf; z += 1.6) jo.box(24, F - 0.05, z, X - x1 - T - 0.2, 0.22, 0.2, true); jo.put(b, wood); }
     // the right wing: stalls and horses, beds; later desks
-    const fu = new Sheet(), bed = new Sheet();
+    const fu = new Sheet(), bed = new Sheet(), dk2 = new Sheet();
     for (let z = 10.4; z > -22; z -= 2.6) if (!museum) fu.box(26.0, 0.12, z, 2.3, 1.2, 0.1); if (!museum) fu.box(26.9, 0.12, -5.5, 0.5, 0.75, 33);
     const desks = school && !open;
-    if (!museum) for (let z = -7.4; z > -22.5; z -= 1.7) { if (desks) { fu.box(23.0, F + 0.2, z, 2.6, 0.72, 0.4).box(23.0, F + 0.2, z + 0.65, 2.6, 0.42, 0.28); } else { bed.box(22.0, F + 0.55, z, 1.9, 0.18, 0.85); bed.box(26.0, F + 0.55, z, 1.9, 0.18, 0.85); fu.box(22.0, F + 0.2, z, 1.95, 0.35, 0.8).box(26.0, F + 0.2, z, 1.95, 0.35, 0.8); } }
-    fu.put(b, wood); bed.put(b, P.linenSail);
+    if (!museum) for (let z = -7.4; z > -22.5; z -= 1.7) { if (desks) { dk2.box(23.0, F + 0.2, z, 2.6, 0.72, 0.4).box(23.0, F + 0.2, z + 0.65, 2.6, 0.42, 0.28); } else { bed.box(22.0, F + 0.55, z, 1.9, 0.18, 0.85); bed.box(26.0, F + 0.55, z, 1.9, 0.18, 0.85); fu.box(22.0, F + 0.2, z, 1.95, 0.35, 0.8).box(26.0, F + 0.2, z, 1.95, 0.35, 0.8); } }
+    fu.put(b, wood); b.loose(() => { dk2.put(b, wood); }); b.loose(() => { bed.put(b, P.linenSail); });
     if (desks) { b.box(0.1, 1.2, 2.4, P.black, { at: [21.0, F + 1.1, -14], jitter: false }); }
     const horse = (x: number, z: number, r: number, c: number) => b.group({ at: [x, 0.12, z], scale: 1.32 }, () => donkey(b, [0, 0, 0], r, { color: c }));
     if (!school) { horse(25.4, 9.1, Math.PI / 2, 0x6a4a34); horse(25.4, 3.9, Math.PI / 2, 0x4c3a2e); horse(25.4, -1.3, Math.PI / 2, 0x80604a); horse(-6, -3, 0.4, 0x5c4232); horse(-9, -5, 0.4, 0x7a5a42); }
@@ -119,7 +119,7 @@ export const kapodistriasBarracks: BuildingDef = {
     flagMast(b, 10, [0, 0.08, -4], { color: P.white, pennants: [P.shutterBlueLevant], len: 2 }); b.box(1.6, 0.4, 1.6, trim, { at: [0, 0.08, -4], jitter: false });
     b.box(4.2, 0.6, 0.9, trim, { at: [-14, 0.08, 6], jitter: false }); b.box(3.9, 0.04, 0.6, P.water, { at: [-14, 0.66, 6], jitter: false });
     if (open) { const g = new Sheet(); for (const z of [ZB + 0.4, zb - 0.4]) g.box(0, 0.05, z, 39, 0.16, 0.7); g.put(b, P.rubble); for (const x of [-14, -7, 7, 14]) b.tree(5.5, { at: [x, 0.05, -20], kind: 'round', color: P.citrusLeaf }); }
-    if (museum) { for (const [x, z, r] of [[-8, 4, 0.3], [-5, 5, 1.2], [6, 4.5, 0.8], [9, 2, 0], [12, 5, 0.5]] as const) b.box(1.3, 0.55, 0.7, P.marble, { at: [x, 0.08, z], rotY: r, jitter: false }); for (const [x, h] of [[-10.5, 1.8], [14.6, 2.4]] as const) b.cyl(0.3, h, P.marble, { at: [x, 0.08, 7], segs: 10, jitter: false }); }
+    if (museum) { b.lasting(() => { for (const [x, z, r] of [[-8, 4, 0.3], [-5, 5, 1.2], [6, 4.5, 0.8], [9, 2, 0], [12, 5, 0.5]] as const) b.box(1.3, 0.55, 0.7, P.marble, { at: [x, 0.08, z], rotY: r, jitter: false }); }); b.lasting(() => { for (const [x, h] of [[-10.5, 1.8], [14.6, 2.4]] as const) b.cyl(0.3, h, P.marble, { at: [x, 0.08, 7], segs: 10, jitter: false }); }); }
     b.light([0, 0, 22], 5, 0xffcf8a); b.light([0, 0, 8], 5, 0xffcf8a);
   },
 };

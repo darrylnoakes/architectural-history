@@ -129,22 +129,24 @@ export function wall(b: Builder, p: P2, q: P2, y0: number, h: number, t: number,
 
 /** People: a tapered body and a head. */
 export function people(b: Builder, list: readonly V[], colors: readonly number[]): void {
-  const heads: number[] = [], by = new Map<number, number[]>();
-  list.forEach(([x, y, z], i) => {
-    const c = colors[i % colors.length], out = by.get(c) ?? [];
-    by.set(c, out);
-    const ring = (r: number, yy: number, k: number, n: number): V => [x + Math.sin((k / n) * Math.PI * 2) * r, yy, z + Math.cos((k / n) * Math.PI * 2) * r];
-    for (let k = 0; k < 5; k++) {
-      quad(out, ring(0.22, y, k, 5), ring(0.22, y, k + 1, 5), ring(0.17, y + 1.42, k + 1, 5), ring(0.17, y + 1.42, k, 5));
-      out.push(...ring(0.17, y + 1.42, k, 5), ...ring(0.17, y + 1.42, k + 1, 5), x, y + 1.47, z);
-    }
-    for (let k = 0; k < 4; k++) {
-      heads.push(...ring(0.14, y + 1.56, k, 4), ...ring(0.14, y + 1.56, k + 1, 4), x, y + 1.74, z);
-      heads.push(...ring(0.14, y + 1.56, k + 1, 4), ...ring(0.14, y + 1.56, k, 4), x, y + 1.38, z);
-    }
+  return b.loose(() => {
+    const heads: number[] = [], by = new Map<number, number[]>();
+    list.forEach(([x, y, z], i) => {
+      const c = colors[i % colors.length], out = by.get(c) ?? [];
+      by.set(c, out);
+      const ring = (r: number, yy: number, k: number, n: number): V => [x + Math.sin((k / n) * Math.PI * 2) * r, yy, z + Math.cos((k / n) * Math.PI * 2) * r];
+      for (let k = 0; k < 5; k++) {
+        quad(out, ring(0.22, y, k, 5), ring(0.22, y, k + 1, 5), ring(0.17, y + 1.42, k + 1, 5), ring(0.17, y + 1.42, k, 5));
+        out.push(...ring(0.17, y + 1.42, k, 5), ...ring(0.17, y + 1.42, k + 1, 5), x, y + 1.47, z);
+      }
+      for (let k = 0; k < 4; k++) {
+        heads.push(...ring(0.14, y + 1.56, k, 4), ...ring(0.14, y + 1.56, k + 1, 4), x, y + 1.74, z);
+        heads.push(...ring(0.14, y + 1.56, k + 1, 4), ...ring(0.14, y + 1.56, k, 4), x, y + 1.38, z);
+      }
+    });
+    for (const [c, out] of by) soup(b, out, c);
+    soup(b, heads, 0xb98a66);
   });
-  for (const [c, out] of by) soup(b, out, c);
-  soup(b, heads, 0xb98a66);
 }
 
 /** Benches along X. */
@@ -154,25 +156,29 @@ export function benches(b: Builder, places: readonly V[], color: number, w = 1.7
 
 /** Small horses or mules, each nose toward its own +Z: [x, z, rotY, coat]. */
 export function horses(b: Builder, list: readonly (readonly [number, number, number, number])[], y = 0): void {
-  for (const [x, z, rotY, coat] of list) b.group({ at: [x, y, z], rotY }, () => {
-    const dark = mix(coat, P.black, 0.55);
-    boxes(b, [[0, 0.8, 0, 0.42, 0.52, 1.35], [0.13, 0, 0.52, 0.12, 0.82, 0.13], [-0.13, 0, 0.52, 0.12, 0.82, 0.13], [0.13, 0, -0.52, 0.12, 0.82, 0.13], [-0.13, 0, -0.52, 0.12, 0.82, 0.13]], coat, { under: true });
-    b.beam([0, 1.12, 0.52], [0, 1.68, 0.92], 0.2, 0.34, coat, Q);
-    b.beam([0, 1.7, 0.82], [0, 1.4, 1.3], 0.17, 0.21, coat, Q);
-    b.beam([0, 1.42, 0.45], [0, 1.88, 0.76], 0.07, 0.14, dark, Q);
-    b.beam([0, 1.24, -0.64], [0, 0.55, -0.84], 0.09, 0.09, dark, Q);
+  return b.loose(() => {
+    for (const [x, z, rotY, coat] of list) b.group({ at: [x, y, z], rotY }, () => {
+      const dark = mix(coat, P.black, 0.55);
+      boxes(b, [[0, 0.8, 0, 0.42, 0.52, 1.35], [0.13, 0, 0.52, 0.12, 0.82, 0.13], [-0.13, 0, 0.52, 0.12, 0.82, 0.13], [0.13, 0, -0.52, 0.12, 0.82, 0.13], [-0.13, 0, -0.52, 0.12, 0.82, 0.13]], coat, { under: true });
+      b.beam([0, 1.12, 0.52], [0, 1.68, 0.92], 0.2, 0.34, coat, Q);
+      b.beam([0, 1.7, 0.82], [0, 1.4, 1.3], 0.17, 0.21, coat, Q);
+      b.beam([0, 1.42, 0.45], [0, 1.88, 0.76], 0.07, 0.14, dark, Q);
+      b.beam([0, 1.24, -0.64], [0, 0.55, -0.84], 0.09, 0.09, dark, Q);
+    });
   });
 }
 
 /** A light two-wheeled cart, pole toward +Z. */
 export function cart(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    boxes(b, [[0, 0.75, 0, 1.3, 0.1, 2.2], [0.62, 0.85, 0, 0.06, 0.5, 2.2], [-0.62, 0.85, 0, 0.06, 0.5, 2.2], [0, 0.85, -1.07, 1.24, 0.5, 0.06]], color, { under: true });
-    b.beam([0, 0.75, 1], [0, 0.55, 3.4], 0.09, 0.09, color, Q);
-    b.box(1.5, 0.08, 0.1, color, { at: [0, 0.55, 3.3], ...Q });
-    for (const s of [1, -1]) b.group({ at: [s * 0.78, 0.6, 0], rot: [0, 0, Math.PI / 2] }, () => {
-      b.lathe([[0.5, -0.04], [0.6, -0.04], [0.6, 0.04], [0.5, 0.04], [0.5, -0.04]], tint(color, -0.06), { segs: 12, ...Q });
-      for (const a of [0, 1, 2]) b.box(1.05, 0.05, 0.07, tint(color, -0.06), { at: [0, -0.025, 0], rotY: (a * Math.PI) / 3, ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      boxes(b, [[0, 0.75, 0, 1.3, 0.1, 2.2], [0.62, 0.85, 0, 0.06, 0.5, 2.2], [-0.62, 0.85, 0, 0.06, 0.5, 2.2], [0, 0.85, -1.07, 1.24, 0.5, 0.06]], color, { under: true });
+      b.beam([0, 0.75, 1], [0, 0.55, 3.4], 0.09, 0.09, color, Q);
+      b.box(1.5, 0.08, 0.1, color, { at: [0, 0.55, 3.3], ...Q });
+      for (const s of [1, -1]) b.group({ at: [s * 0.78, 0.6, 0], rot: [0, 0, Math.PI / 2] }, () => {
+        b.lathe([[0.5, -0.04], [0.6, -0.04], [0.6, 0.04], [0.5, 0.04], [0.5, -0.04]], tint(color, -0.06), { segs: 12, ...Q });
+        for (const a of [0, 1, 2]) b.box(1.05, 0.05, 0.07, tint(color, -0.06), { at: [0, -0.025, 0], rotY: (a * Math.PI) / 3, ...Q });
+      });
     });
   });
 }
@@ -235,54 +241,60 @@ export function wheels(b: Builder, xs: readonly number[], r: number, half: numbe
 
 /** A small tank engine with one leading and two driving pairs of wheels, 7.4 m long, its front at x, facing -X. */
 export function tankEngine(b: Builder, x: number, z: number, paint: number): void {
-  const L = 7.4, y = 0.62, r = 0.56, by = y + 0.5, iron = 0x26272a, w = 2.15;
-  b.group({ at: [x, RAIL, z] }, () => {
-    b.box(L, 0.26, 1.9, iron, { at: [L / 2, y, 0], ...Q });
-    b.box(0.18, 0.4, 2.1, P.doorRed, { at: [0.05, y - 0.08, 0], ...Q });
-    b.log(r + 0.04, 0.95, iron, { at: [0.95, by, 0], segs: 10, ...Q });
-    b.log(r, 3.3, paint, { at: [3.05, by + 0.04, 0], segs: 10, ...Q });
-    b.cyl(0.17, 1.05, iron, { at: [0.92, by + r * 2 - 0.05, 0], rTop: 0.25, segs: 8, ...Q });
-    b.cyl(0.26, 0.5, P.gold, { at: [2.5, by + r * 2 - 0.06, 0], rTop: 0.18, segs: 8, ...Q });
-    b.cyl(0.2, 0.34, iron, { at: [3.7, by + r * 2 - 0.06, 0], segs: 6, ...Q });
-    // the side tanks, the cylinders and the rods
-    boxes(b, [[3.35, y + 0.26, 0.86, 3, 1, 0.4], [3.35, y + 0.26, -0.86, 3, 1, 0.4]], paint);
-    boxes(b, [[1.05, 0.34, 0.9, 0.85, 0.46, 0.4], [1.05, 0.34, -0.9, 0.85, 0.46, 0.4]], iron, { under: true });
-    boxes(b, [[3.15, 0.5, 0.72, 3.5, 0.09, 0.06], [3.15, 0.5, -0.72, 3.5, 0.09, 0.06]], P.steel, { under: true });
-    // the cab, open at the sides above the waist, and the bunker behind
-    const cx = 5.75, cy = y + 0.26;
-    boxes(b, [[cx - 0.75, cy, 0, 0.1, 2, w], [cx, cy, w / 2 - 0.04, 1.6, 1, 0.07], [cx, cy, 0.04 - w / 2, 1.6, 1, 0.07], [cx + 0.75, cy, 0, 0.1, 1.15, w], [cx + 0.75, cy + 1.15, w / 2 - 0.05, 0.1, 0.85, 0.09], [cx + 0.75, cy + 1.15, 0.05 - w / 2, 0.1, 0.85, 0.09], [6.95, cy, 0, 0.8, 1.1, w - 0.3]], paint, { under: true });
-    boxes(b, [[6.95, cy + 1.1, 0, 0.65, 0.12, w - 0.5]], 0x1b1b1d);
-    b.vault(w + 0.3, 1.95, iron, { at: [cx + 0.05, cy + 2, 0], axis: 'x', squash: 0.2, segs: 6, ...Q });
-    b.panel(0.28, 0.28, P.windowLit, { at: [0.46, by + r * 2 + 0.05, 0], facing: '-x', shape: 'circle', depth: 0.08 });
-    wheels(b, [2.9, 4.9], 0.55, METRE / 2, P.doorRed, 10);
-    wheels(b, [1.0], 0.34, METRE / 2, iron, 8);
+  return b.loose(() => {
+    const L = 7.4, y = 0.62, r = 0.56, by = y + 0.5, iron = 0x26272a, w = 2.15;
+    b.group({ at: [x, RAIL, z] }, () => {
+      b.box(L, 0.26, 1.9, iron, { at: [L / 2, y, 0], ...Q });
+      b.box(0.18, 0.4, 2.1, P.doorRed, { at: [0.05, y - 0.08, 0], ...Q });
+      b.log(r + 0.04, 0.95, iron, { at: [0.95, by, 0], segs: 10, ...Q });
+      b.log(r, 3.3, paint, { at: [3.05, by + 0.04, 0], segs: 10, ...Q });
+      b.cyl(0.17, 1.05, iron, { at: [0.92, by + r * 2 - 0.05, 0], rTop: 0.25, segs: 8, ...Q });
+      b.cyl(0.26, 0.5, P.gold, { at: [2.5, by + r * 2 - 0.06, 0], rTop: 0.18, segs: 8, ...Q });
+      b.cyl(0.2, 0.34, iron, { at: [3.7, by + r * 2 - 0.06, 0], segs: 6, ...Q });
+      // the side tanks, the cylinders and the rods
+      boxes(b, [[3.35, y + 0.26, 0.86, 3, 1, 0.4], [3.35, y + 0.26, -0.86, 3, 1, 0.4]], paint);
+      boxes(b, [[1.05, 0.34, 0.9, 0.85, 0.46, 0.4], [1.05, 0.34, -0.9, 0.85, 0.46, 0.4]], iron, { under: true });
+      boxes(b, [[3.15, 0.5, 0.72, 3.5, 0.09, 0.06], [3.15, 0.5, -0.72, 3.5, 0.09, 0.06]], P.steel, { under: true });
+      // the cab, open at the sides above the waist, and the bunker behind
+      const cx = 5.75, cy = y + 0.26;
+      boxes(b, [[cx - 0.75, cy, 0, 0.1, 2, w], [cx, cy, w / 2 - 0.04, 1.6, 1, 0.07], [cx, cy, 0.04 - w / 2, 1.6, 1, 0.07], [cx + 0.75, cy, 0, 0.1, 1.15, w], [cx + 0.75, cy + 1.15, w / 2 - 0.05, 0.1, 0.85, 0.09], [cx + 0.75, cy + 1.15, 0.05 - w / 2, 0.1, 0.85, 0.09], [6.95, cy, 0, 0.8, 1.1, w - 0.3]], paint, { under: true });
+      boxes(b, [[6.95, cy + 1.1, 0, 0.65, 0.12, w - 0.5]], 0x1b1b1d);
+      b.vault(w + 0.3, 1.95, iron, { at: [cx + 0.05, cy + 2, 0], axis: 'x', squash: 0.2, segs: 6, ...Q });
+      b.panel(0.28, 0.28, P.windowLit, { at: [0.46, by + r * 2 + 0.05, 0], facing: '-x', shape: 'circle', depth: 0.08 });
+      wheels(b, [2.9, 4.9], 0.55, METRE / 2, P.doorRed, 10);
+      wheels(b, [1.0], 0.34, METRE / 2, iron, 8);
+    });
   });
 }
 
 /** A passenger carriage on four wheels, L long, centred at x, with a pale curved roof and end steps. */
 export function carriage(b: Builder, x: number, z: number, L: number, body: number, band: number): void {
-  const w = 2.2, h = 2.1, y = 0.92;
-  b.group({ at: [x, RAIL, z] }, () => {
-    b.box(L, 0.24, 1.5, P.black, { at: [0, 0.68, 0], ...Q });
-    b.box(L - 1.5, h * 0.45, w, body, { at: [0, y, 0], ...Q });
-    b.box(L - 1.5, h * 0.55, w, band, { at: [0, y + h * 0.45, 0], ...Q });
-    b.vault(w + 0.25, L, P.whitewashAged, { at: [0, y + h, 0], axis: 'x', squash: 0.24, segs: 6, ...Q });
-    // the open end platforms, with their rails
-    boxes(b, [-1, 1].flatMap((s): Bx[] => [[s * (L / 2 - 0.05), y, 0, 0.06, 0.9, w - 0.5], [s * (L / 2 - 0.05), y, w / 2 - 0.1, 0.07, h, 0.07], [s * (L / 2 - 0.05), y, 0.1 - w / 2, 0.07, h, 0.07]]), P.castIron, { under: true });
-    const n = Math.round((L - 1.5) / 1.15), win = range(n, -(L - 1.5) / 2 + 0.6, (L - 1.5) / 2 - 0.6).map((u): Rect => [u, y + h * 0.48, 0.72, 0.8]);
-    for (const f of ['+z', '-z'] as const) onWall(b, win, P.windowDark, [0, 0, f === '+z' ? w / 2 : -w / 2], f, 0.02);
-    wheels(b, [-L * 0.27, L * 0.27], 0.42, METRE / 2, P.black, 8);
+  return b.loose(() => {
+    const w = 2.2, h = 2.1, y = 0.92;
+    b.group({ at: [x, RAIL, z] }, () => {
+      b.box(L, 0.24, 1.5, P.black, { at: [0, 0.68, 0], ...Q });
+      b.box(L - 1.5, h * 0.45, w, body, { at: [0, y, 0], ...Q });
+      b.box(L - 1.5, h * 0.55, w, band, { at: [0, y + h * 0.45, 0], ...Q });
+      b.vault(w + 0.25, L, P.whitewashAged, { at: [0, y + h, 0], axis: 'x', squash: 0.24, segs: 6, ...Q });
+      // the open end platforms, with their rails
+      boxes(b, [-1, 1].flatMap((s): Bx[] => [[s * (L / 2 - 0.05), y, 0, 0.06, 0.9, w - 0.5], [s * (L / 2 - 0.05), y, w / 2 - 0.1, 0.07, h, 0.07], [s * (L / 2 - 0.05), y, 0.1 - w / 2, 0.07, h, 0.07]]), P.castIron, { under: true });
+      const n = Math.round((L - 1.5) / 1.15), win = range(n, -(L - 1.5) / 2 + 0.6, (L - 1.5) / 2 - 0.6).map((u): Rect => [u, y + h * 0.48, 0.72, 0.8]);
+      for (const f of ['+z', '-z'] as const) onWall(b, win, P.windowDark, [0, 0, f === '+z' ? w / 2 : -w / 2], f, 0.02);
+      wheels(b, [-L * 0.27, L * 0.27], 0.42, METRE / 2, P.black, 8);
+    });
   });
 }
 
 /** A covered goods wagon, centred at x. */
 export function wagon(b: Builder, x: number, z: number, color: number): void {
-  b.group({ at: [x, RAIL, z] }, () => {
-    b.box(5.4, 0.24, 1.5, P.black, { at: [0, 0.68, 0], ...Q });
-    b.box(5.1, 1.95, 2.1, color, { at: [0, 0.92, 0], ...Q });
-    b.vault(2.3, 5.3, tint(color, 0.1), { at: [0, 2.87, 0], axis: 'x', squash: 0.24, segs: 5, ...Q });
-    for (const f of ['+z', '-z'] as const) onWall(b, [[0, 1, 1.5, 1.75]], tint(color, -0.07), [0, 0, f === '+z' ? 1.05 : -1.05], f, 0.03);
-    wheels(b, [-1.55, 1.55], 0.42, METRE / 2, P.black, 8);
+  return b.loose(() => {
+    b.group({ at: [x, RAIL, z] }, () => {
+      b.box(5.4, 0.24, 1.5, P.black, { at: [0, 0.68, 0], ...Q });
+      b.box(5.1, 1.95, 2.1, color, { at: [0, 0.92, 0], ...Q });
+      b.vault(2.3, 5.3, tint(color, 0.1), { at: [0, 2.87, 0], axis: 'x', squash: 0.24, segs: 5, ...Q });
+      for (const f of ['+z', '-z'] as const) onWall(b, [[0, 1, 1.5, 1.75]], tint(color, -0.07), [0, 0, f === '+z' ? 1.05 : -1.05], f, 0.03);
+      wheels(b, [-1.55, 1.55], 0.42, METRE / 2, P.black, 8);
+    });
   });
 }
 
@@ -311,21 +323,23 @@ export function carBody(b: Builder, secs: readonly Sect[], paint: (i: number) =>
 
 /** Parked cars, about thirty triangles each: [x, z, turn], turn 1 with the nose toward +Z and -1 away from it. */
 export function parked(b: Builder, list: readonly (readonly [number, number, 1 | -1])[], y: number): void {
-  const paint = [P.white, P.cladGrey, P.steel, 0x8c2f2c, 0x3d5a78, P.white, 0x2a2d31, 0xb9b39f], by = new Map<number, number[]>(), glass: number[] = [], tyre: Bx[] = [];
-  list.forEach(([x, z, f], i) => {
-    const c = paint[(i * 5) % 8], o = by.get(c) ?? [];
-    by.set(c, o);
-    const p = (u: number, h: number, v: number): V => [x + u * f, y + h, z + v * f];
-    const ring = (out: number[], a: V[], d: V[]) => { for (let k = 0; k < 4; k++) quad(out, a[k], a[(k + 1) % 4], d[(k + 1) % 4], d[k]); };
-    const sq = (w: number, h: number, z0: number, z1: number): V[] => [p(-w, h, z1), p(w, h, z1), p(w, h, z0), p(-w, h, z0)];
-    const mid = sq(0.9, 0.86, -2.12, 2.05), top = sq(0.66, 1.42, -1.2, 0.35);
-    ring(o, sq(0.88, 0.28, -2.1, 2.1), mid);
-    quad(o, mid[0], mid[1], mid[2], mid[3]);
-    ring(glass, sq(0.84, 0.88, -1.75, 1), top);
-    quad(o, top[0], top[1], top[2], top[3]);
-    tyre.push([x, y, z, 1.72, 0.3, 3.2]);
+  return b.loose(() => {
+    const paint = [P.white, P.cladGrey, P.steel, 0x8c2f2c, 0x3d5a78, P.white, 0x2a2d31, 0xb9b39f], by = new Map<number, number[]>(), glass: number[] = [], tyre: Bx[] = [];
+    list.forEach(([x, z, f], i) => {
+      const c = paint[(i * 5) % 8], o = by.get(c) ?? [];
+      by.set(c, o);
+      const p = (u: number, h: number, v: number): V => [x + u * f, y + h, z + v * f];
+      const ring = (out: number[], a: V[], d: V[]) => { for (let k = 0; k < 4; k++) quad(out, a[k], a[(k + 1) % 4], d[(k + 1) % 4], d[k]); };
+      const sq = (w: number, h: number, z0: number, z1: number): V[] => [p(-w, h, z1), p(w, h, z1), p(w, h, z0), p(-w, h, z0)];
+      const mid = sq(0.9, 0.86, -2.12, 2.05), top = sq(0.66, 1.42, -1.2, 0.35);
+      ring(o, sq(0.88, 0.28, -2.1, 2.1), mid);
+      quad(o, mid[0], mid[1], mid[2], mid[3]);
+      ring(glass, sq(0.84, 0.88, -1.75, 1), top);
+      quad(o, top[0], top[1], top[2], top[3]);
+      tyre.push([x, y, z, 1.72, 0.3, 3.2]);
+    });
+    for (const [c, o] of by) soup(b, o, c);
+    soup(b, glass, 0x232a2f);
+    boxes(b, tyre, P.black);
   });
-  for (const [c, o] of by) soup(b, o, c);
-  soup(b, glass, 0x232a2f);
-  boxes(b, tyre, P.black);
 }

@@ -44,9 +44,9 @@ export const courtAndPorchHouse: BuildingDef = {
       fire(b, [s * 0.6, 0.05, -5.2], 0.36);
       table(b, s * 0.4, -6.5, 1.2, 0.5, 0.04);
       jar(b, [s * 1.6, 0.04, -6.5], 0.24, P.terracotta, 1.2);
-      for (const x of [3.0, 4.4]) b.beam([s * x, 0.04, -6.35], [s * x, 1.9, -6.8], 0.09, 0.09, wood, Q);
-      bx(b, s * 2.9, s * 4.5, 1.8, 1.9, -6.85, -6.75, wood);
-      b.group({ at: [s * 3.7, 0, -6.55] }, () => { const m = 9; for (let i = 0; i < m; i++) b.beam([-0.6 + i * 0.15, 0.45, 0.12], [-0.6 + i * 0.15, 1.8, -0.2], 0.02, 0.02, 0xe6dcc6, Q); });
+      b.loose(() => { for (const x of [3.0, 4.4]) b.beam([s * x, 0.04, -6.35], [s * x, 1.9, -6.8], 0.09, 0.09, wood, Q); });
+      b.loose(() => { bx(b, s * 2.9, s * 4.5, 1.8, 1.9, -6.85, -6.75, wood); });
+      b.loose(() => { b.group({ at: [s * 3.7, 0, -6.55] }, () => { const m = 9; for (let i = 0; i < m; i++) b.beam([-0.6 + i * 0.15, 0.45, 0.12], [-0.6 + i * 0.15, 1.8, -0.2], 0.02, 0.02, 0xe6dcc6, Q); }); });
       bed(b, s * 4.0, s * 4.95, -5.2, -3.4, 0.04, P.frescoRed, '-z');
     } else {
       block(b, -X, X, 0, H2, zb, zr, upper);
@@ -109,9 +109,11 @@ export const courtAndPorchHouse: BuildingDef = {
 
     // ---- the court: a well, an altar, jars
     cisternHead(b, [s * 3.9, 0.05, 1.1], 0, { r: 0.42, h: 0.6, color: P.porosStone, trough: false });
-    bx(b, s * 0.6 - 0.38, s * 0.6 + 0.38, 0.05, 0.75, 1.0, 1.6, P.porosStone);
-    bx(b, s * 0.6 - 0.46, s * 0.6 + 0.46, 0.75, 0.87, 0.92, 1.68, tint(P.porosStone, 0.05));
-    floors(b, [[s * 0.6 - 0.2, s * 0.6 + 0.2, 1.15, 1.45]], 0.885, 0x4d443c);
+    b.lasting(() => {
+      bx(b, s * 0.6 - 0.38, s * 0.6 + 0.38, 0.05, 0.75, 1.0, 1.6, P.porosStone);
+      bx(b, s * 0.6 - 0.46, s * 0.6 + 0.46, 0.75, 0.87, 0.92, 1.68, tint(P.porosStone, 0.05));
+      floors(b, [[s * 0.6 - 0.2, s * 0.6 + 0.2, 1.15, 1.45]], 0.885, 0x4d443c);
+    });
     const n = b.variant ? 1 + Math.floor(trait(b, 'jars') * 3) : 2;
     for (let i = 0; i < n; i++) jar(b, [-s * 2.7, 0.05, 0.2 + i * 0.65], 0.24, i % 2 ? 0x3a322d : P.terracotta, 1.25);
     if (maybe(b, 'bush', 0.4, false)) b.tree(1.0, { at: [s * 4.7, 0.05, 2.7], kind: 'bush', color: P.oliveLeaf });

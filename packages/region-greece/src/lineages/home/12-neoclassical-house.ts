@@ -76,16 +76,16 @@ export const neoclassicalHouse: BuildingDef = {
         bx(b, f * 1.35 - 0.08, f * 1.35 + 0.08, y, Hw, 5.5, z1, P.limewash);
         bx(b, Math.min(f * 1.4, f * 4.8), Math.max(f * 1.4, f * 4.8), y, Hw, zc - 0.08, zc + 0.08, P.limewash);
       }
-      floors(b, [[-0.6, 0.6, 3.0, 6.3]], y + 0.03, 0x8a3f35);
+      b.loose(() => { floors(b, [[-0.6, 0.6, 3.0, 6.3]], y + 0.03, 0x8a3f35); });
       for (let i = 0; i < 5; i++) bx(b, -s * 1.2, -s * 0.3, y, y + 0.02, z0 + 0.1 + i * 0.3, z0 + 0.36 + i * 0.3, tint(P.oakDark, -0.02 * (5 - i)));
       // the best room, a dining room, two bedrooms
-      floors(b, [[s * 1.8, s * 4.4, 3.9, 6.1]], y + 0.03, 0x6d7f8e);
+      b.loose(() => { floors(b, [[s * 1.8, s * 4.4, 3.9, 6.1]], y + 0.03, 0x6d7f8e); });
       bed(b, s * 4.05, s * 4.75, 3.9, 5.9, y, 0x9a4a3a, '-z', P.oakDark);
       table(b, s * 2.8, 5.0, 1.0, 0.7, y, 0.6, P.oakDark);
-      bx(b, s * 1.6, s * 3.2, y, y + 0.95, zc + 0.12, zc + 0.5, P.oakDark);
+      b.loose(() => { bx(b, s * 1.6, s * 3.2, y, y + 0.95, zc + 0.12, zc + 0.5, P.oakDark); });
       table(b, -s * 3.1, 5.0, 1.7, 1.0, y, 0.74, P.oakDark);
-      for (const k of [-0.55, 0.55]) for (const e of [-0.8, 0.8]) bx(b, -s * 3.1 + k - 0.18, -s * 3.1 + k + 0.18, y, y + 0.45, 5.0 + e - 0.18, 5.0 + e + 0.18, pine);
-      for (const f of [1, -1]) { bed(b, f * 3.6, f * 4.75, z0 + 0.1, z0 + 2.1, y, f > 0 ? 0xe6dcc6 : 0x5f7f8c, '-z', P.oakDark); bx(b, f * 1.5, f * 2.4, y, y + 0.9, z0 + 0.05, z0 + 0.5, pine); }
+      b.loose(() => { for (const k of [-0.55, 0.55]) for (const e of [-0.8, 0.8]) bx(b, -s * 3.1 + k - 0.18, -s * 3.1 + k + 0.18, y, y + 0.45, 5.0 + e - 0.18, 5.0 + e + 0.18, pine); });
+      for (const f of [1, -1]) { bed(b, f * 3.6, f * 4.75, z0 + 0.1, z0 + 2.1, y, f > 0 ? 0xe6dcc6 : 0x5f7f8c, '-z', P.oakDark); b.loose(() => { bx(b, f * 1.5, f * 2.4, y, y + 0.9, z0 + 0.05, z0 + 0.5, pine); }); }
     }
 
     // ---- the yard: kitchen, cistern, lemon tree

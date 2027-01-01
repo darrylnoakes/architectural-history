@@ -107,7 +107,7 @@ export const romanHarbour: BuildingDef = {
     b.box(3.9, 0.35, 6.2, P.pine, { at: [xs[4], Y, -10.6], ...Q });
     const sacks: Bx[] = [];
     for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) if (i + k < 8) sacks.push([xs[4] - 1.4 + i * 0.92, Y + 0.35 + (k % 2) * 0.03, -13.1 + k * 0.95, 0.84, 0.5, 0.88]);
-    boxes(b, sacks, tint(P.linenSail, -0.09));
+    b.loose(() => { boxes(b, sacks, tint(P.linenSail, -0.09)); });
     const jars: Vec3[] = [];
     for (let i = 0; i < 6; i++) for (let k = 0; k < 7; k++) jars.push([xs[3] - 1.75 + i * 0.42 + (k % 2) * 0.2, Y, -13.6 + k * 0.42]);
     amphorae(b, jars, P.terracotta);
@@ -124,23 +124,25 @@ export const romanHarbour: BuildingDef = {
       for (const [a, y, r] of [[-0.5, 6.4, 2.5], [-1.9, 6.4, 2.5], [0.9, 6.4, 2.5], [-0.9, 10, 1.8]]) b.group({ rotY: a }, () => b.panel(0.55, 1.1, SHADE, { at: [0, y, r - 0.02], shape: 'round', glow: false }));
       // the fire basket
       b.cyl(0.5, 0.55, P.iron, { at: [0, 12.4, 0], rTop: 0.8, segs: 8, ...Q });
-      b.cone(0.62, 1.25, 0xf0a040, { at: [0, 12.9, 0], segs: 7, jitter: false, glow: true });
+      b.loose(() => { b.cone(0.62, 1.25, 0xf0a040, { at: [0, 12.9, 0], segs: 7, jitter: false, glow: true }); });
     });
     b.light([17.4, 0, 11.6], 10, 0xffb060);
 
     // ---- the monument on its islet
-    b.group({ at: [-19.4, BED, 12.3] }, () => {
-      for (const [w, y, h] of [[4.8, 0, 2], [4.2, 2, 0.45], [3.4, 2.45, 0.45]]) b.box(w, h, w, tint(stone, y * 0.02), { at: [0, y, 0], ...Q });
-      b.box(1.7, 1.5, 1.7, P.marble, { at: [0, 2.9, 0], ...Q });
-      const h = 3.4, s = orderSize(h, { order: 'corinthian' });
-      b.orderColumn(s.r, h, P.marble, { at: [0, 4.4, 0], order: 'corinthian', plinth: true });
-      b.box(0.8, entablatureSize(0.5).cornice + 0.2, 0.8, P.marble, { at: [0, 7.8, 0], ...Q });
-      b.cyl(0.22, 1.1, P.bronze, { at: [0, 8.15, 0], rTop: 0.16, segs: 7, ...Q });
+    b.lasting(() => {
+      b.group({ at: [-19.4, BED, 12.3] }, () => {
+        for (const [w, y, h] of [[4.8, 0, 2], [4.2, 2, 0.45], [3.4, 2.45, 0.45]]) b.box(w, h, w, tint(stone, y * 0.02), { at: [0, y, 0], ...Q });
+        b.box(1.7, 1.5, 1.7, P.marble, { at: [0, 2.9, 0], ...Q });
+        const h = 3.4, s = orderSize(h, { order: 'corinthian' });
+        b.orderColumn(s.r, h, P.marble, { at: [0, 4.4, 0], order: 'corinthian', plinth: true });
+        b.box(0.8, entablatureSize(0.5).cornice + 0.2, 0.8, P.marble, { at: [0, 7.8, 0], ...Q });
+        b.cyl(0.22, 1.1, P.bronze, { at: [0, 8.15, 0], rTop: 0.16, segs: 7, ...Q });
+      });
     });
 
     // ---- the ship at the quay, the crane, mooring stones
     const ship: Vec3 = [late ? -8.6 : -6.4, WATER, 10.6];
-    roundship(b, ship, -Math.PI / 2, { len: 14.4, sail: false });
+    b.loose(() => { roundship(b, ship, -Math.PI / 2, { len: 14.4, sail: false }); });
     for (const dx of [-6.6, 6.4]) rope(b, [ship[0] + dx * 0.9, 0.9, 10.2], [ship[0] + dx, Y + 0.45, 7.3], 0.12);
     for (const x of [-15.6, -10.4, -2.2, 3.4, 8.6]) b.cyl(0.24, 0.62, tint(stone, 0.1), { at: [x, Y, 7.35], rTop: 0.3, segs: 7, ...Q });
     // a hoist on two legs, turned by a drum
@@ -153,7 +155,7 @@ export const romanHarbour: BuildingDef = {
       b.beam(tip, [tip[0], 2.6, tip[2]], 0.05, 0.05, P.linenSail, Q);
       amphorae(b, [[tip[0] - 0.15, 1.7, tip[2]], [tip[0] + 0.15, 1.7, tip[2]]], P.terracotta);
     });
-    boxes(b, [[-3.4, Y, 2.2, 1.2, 0.8, 0.8], [-4.9, Y, 2.5, 0.9, 0.7, 0.8], [-3.3, Y + 0.8, 2.2, 0.8, 0.5, 0.6]], tint(P.pine, -0.02));
+    b.loose(() => { boxes(b, [[-3.4, Y, 2.2, 1.2, 0.8, 0.8], [-4.9, Y, 2.5, 0.9, 0.7, 0.8], [-3.3, Y + 0.8, 2.2, 0.8, 0.5, 0.6]], tint(P.pine, -0.02)); });
     boxes(b, [[8.6, Y, -9.4, 1.9, 0.85, 1.1], [10.8, Y, -9.7, 1.6, 0.8, 1.1], [9.4, Y + 0.85, -9.5, 1.7, 0.8, 1.05], [14.6, Y, -10.2, 0.95, 0.9, 5]], tint(P.marble, -0.03));
     people(b, [[-6.4, Y, 5.6, P.linenSail], [-5.2, Y, 4.4, 0xb98d5e], [1.2, Y, 5.6, 0x9c5a44], [4.4, Y, 4.2, 0xb98d5e], [-12.6, Y, -1.6, P.linenSail], [-14, Y, -1.2, 0x7d6a92], [12.4, Y, 2.4, 0x8a7a5c]]);
 

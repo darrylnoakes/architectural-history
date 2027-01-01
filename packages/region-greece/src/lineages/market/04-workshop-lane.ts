@@ -43,7 +43,7 @@ function shop(b: Builder, s: Shop): void {
 const shelf = (b: Builder, w: number, y: number, cols: number[], r = 0.13): void => {
   boxes(b, [[-w / 2, w / 2, y, y + 0.05, -2.04, -1.68]], P.pine);
   const n = Math.floor(w / 0.34);
-  for (let i = 0; i < n; i++) b.cyl(r * 0.45, 0.12, cols[i % cols.length], { at: [-w / 2 + 0.2 + i * 0.34, y + 0.05, -1.86], rTop: r, segs: 6, ...Q });
+  b.loose(() => { for (let i = 0; i < n; i++) b.cyl(r * 0.45, 0.12, cols[i % cols.length], { at: [-w / 2 + 0.2 + i * 0.34, y + 0.05, -1.86], rTop: r, segs: 6, ...Q }); });
 };
 
 export const workshopLane: BuildingDef = {
@@ -77,14 +77,16 @@ export const workshopLane: BuildingDef = {
     // ---- the far side of the lane: five shops looking this way
     shop(b, { x: -13.8, z: -5.4, rot: 0.05, w: 5, h: 3.1, seed: 2, fill: () => {
       shelf(b, 3.9, 1.1, [0x7f9a5c, 0xd8c793, 0xa9743f]); shelf(b, 3.9, 1.65, [0xd8c793, 0x7f9a5c]);
-      for (let i = 0; i < 6; i++) b.cyl(0.08, 0.13, [0x7f9a5c, 0xd8c793, 0xb98b3e][i % 3], { at: [-1.7 + i * 0.42, 0.86, 2.6], rTop: 0.17, segs: 7, ...Q });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.cyl(0.08, 0.13, [0x7f9a5c, 0xd8c793, 0xb98b3e][i % 3], { at: [-1.7 + i * 0.42, 0.86, 2.6], rTop: 0.17, segs: 7, ...Q }); });
       person(b, [-0.6, 0.02, 1.3], 0x5e7382, { head: P.linenSail });
     } });
     shop(b, { x: -8.3, z: -4.9, rot: -0.06, w: 5, h: 3.4, seed: 7, fill: () => { // the money changer
-      boxes(b, [[-1.6, 0.4, 0.86, 0.93, 1.95, 2.9]], 0x6d4a3a);
-      for (let i = 0; i < 7; i++) b.cyl(0.06, 0.04 + (i % 3) * 0.05, i % 2 ? P.bronze : 0xc9a24a, { at: [-1.4 + i * 0.27, 0.93, 2.4 + (i % 2) * 0.22], segs: 6, ...Q });
-      boxes(b, [[0.9, 1.7, 0.02, 0.6, -1.8, -1.2]], P.oakDark);
-      boxes(b, [[-1.02, -0.98, 0.93, 1.45, 2.1, 2.14], [-1.25, -0.75, 1.42, 1.46, 2.1, 2.14]], P.bronze);
+      b.loose(() => {
+        boxes(b, [[-1.6, 0.4, 0.86, 0.93, 1.95, 2.9]], 0x6d4a3a);
+        for (let i = 0; i < 7; i++) b.cyl(0.06, 0.04 + (i % 3) * 0.05, i % 2 ? P.bronze : 0xc9a24a, { at: [-1.4 + i * 0.27, 0.93, 2.4 + (i % 2) * 0.22], segs: 6, ...Q });
+        boxes(b, [[0.9, 1.7, 0.02, 0.6, -1.8, -1.2]], P.oakDark);
+        boxes(b, [[-1.02, -0.98, 0.93, 1.45, 2.1, 2.14], [-1.25, -0.75, 1.42, 1.46, 2.1, 2.14]], P.bronze);
+      });
       person(b, [-0.5, 0.02, 1.3], 0x7a3f4a, { head: 0x3b2c22 });
     } });
     shop(b, { x: -2.6, z: -5.3, rot: 0.04, w: 5, h: 3.0, seed: 11, tile: tint(P.coppi, 0.03), fill: () => { goods(b, 'glass', [-0.6, 0, 2.5], '+z', 0.86); shelf(b, 3.8, 1.3, [0x7fb0a4, 0x8fb7c4], 0.1); person(b, [0.4, 0.02, 0.6], 0x7e8f6a); } });
@@ -94,10 +96,10 @@ export const workshopLane: BuildingDef = {
         b.cyl(0.43, 0.03, c, { at: [x, 0.87, z], segs: 9, ...Q });
       }
       boxes(b, [[-2.2, 2.2, 2.3, 2.36, 0.5, 0.56]], P.oak);
-      boxes(b, [[-1.9, -1.2, 1.1, 2.3, 0.52, 0.56]], 0x6d3f7a); boxes(b, [[-1.0, -0.3, 1.0, 2.3, 0.52, 0.56]], 0xa3392f); boxes(b, [[-0.1, 0.6, 1.2, 2.3, 0.52, 0.56]], 0x3f6288);
+      b.loose(() => { boxes(b, [[-1.9, -1.2, 1.1, 2.3, 0.52, 0.56]], 0x6d3f7a); boxes(b, [[-1.0, -0.3, 1.0, 2.3, 0.52, 0.56]], 0xa3392f); boxes(b, [[-0.1, 0.6, 1.2, 2.3, 0.52, 0.56]], 0x3f6288); });
       person(b, [0.75, 0.02, -0.1], P.linenSail);
     } });
-    shop(b, { x: 14.0, z: -4.65, rot: 0.07, w: 5, h: 3.2, seed: 19, fill: () => { goods(b, 'leather', [-0.6, 0, 1.6], '+z', 0.86); boxes(b, [[-1.6, -0.5, 0.02, 0.5, -1.4, -0.7]], P.oak); person(b, [-1.0, 0.02, -0.3], 0x8a7a5a, { sit: true }); } });
+    shop(b, { x: 14.0, z: -4.65, rot: 0.07, w: 5, h: 3.2, seed: 19, fill: () => { goods(b, 'leather', [-0.6, 0, 1.6], '+z', 0.86); b.loose(() => { boxes(b, [[-1.6, -0.5, 0.02, 0.5, -1.4, -0.7]], P.oak); }); person(b, [-1.0, 0.02, -0.3], 0x8a7a5a, { sit: true }); } });
 
     // ---- the near side: three shops with a counter to the street
     shop(b, { x: -13.6, z: 4.6, rot: -0.04, w: 5, h: 3.0, seed: 23, burnt: raid, fill: () => { if (!raid) { goods(b, 'bread', [-0.6, 0, 2.5], '+z', 0.86); b.dome(0.95, tint(P.mudPlaster, -0.03), { at: [-0.9, 0.02, -1.1], squash: 0.9, segs: 9, ...Q }); boxes(b, [[-1.15, -0.65, 0.3, 0.7, -0.22, -0.12]], SHADE); person(b, [0.8, 0.02, 0.4], P.linenSail); } } });

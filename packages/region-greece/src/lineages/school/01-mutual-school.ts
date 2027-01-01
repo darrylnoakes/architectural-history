@@ -75,19 +75,23 @@ export const mutualSchool: BuildingDef = {
       // ---- inside: platform and desk, half-circles and boards on the side walls
       m.box(-9.4, -7.3, G, G + 0.65, -6.9, -2.9, wood);
       m.box(-8.9, -8.1, G, G + 0.32, -2.9, -2.5, wood);
-      m.box(-8.35, -7.75, G + 1.35, G + 1.43, -5.7, -4.1, P.oak, { under: true });
-      m.box(-7.85, -7.8, G + 0.65, G + 1.35, -5.6, -4.2, P.oak);
-      m.box(-9, -8.6, G + 0.65, G + 1.1, -5.15, -4.65, P.oak);
+      m.loose(() => {
+        m.box(-8.35, -7.75, G + 1.35, G + 1.43, -5.7, -4.1, P.oak, { under: true });
+        m.box(-7.85, -7.8, G + 0.65, G + 1.35, -5.6, -4.2, P.oak);
+        m.box(-9, -8.6, G + 0.65, G + 1.1, -5.15, -4.65, P.oak);
+      });
       m.box(-9.4, -9.34, G + 1.5, G + 2.6, -5.9, -3.9, P.timberBlack);
       if (!divided) {
         // sixteen rows of benches with their writing boards, two rows to a class
-        for (let i = 0; i < 16; i++) {
-          const x = ROW0 + i * ROW;
-          m.box(x - 0.13, x + 0.13, G + 0.6 + i * 0.008, G + 0.66 + i * 0.008, BX0, BX1, wood, { under: true });
-          m.box(x + 0.26, x + 0.44, G + 0.36, G + 0.41, BX0, BX1, tint(wood, -0.05), { under: true });
-          for (const z of [BX0 + 0.25, (BX0 + BX1) / 2, BX1 - 0.25]) m.box(x - 0.03, x + 0.38, G, G + 0.36, z - 0.03, z + 0.03, P.oak, { top: false });
-          if (i % 2 === 0) { m.rod([x, G, BX1 + 0.12], [x, G + 1.7, BX1 + 0.12], 0.06, P.oak); m.box(x - 0.03, x + 0.03, G + 1.5, G + 1.85, BX1 - 0.02, BX1 + 0.26, i % 4 ? P.white : P.intonacoOchre, { under: true }); }
-        }
+        m.loose(() => {
+          for (let i = 0; i < 16; i++) {
+            const x = ROW0 + i * ROW;
+            m.box(x - 0.13, x + 0.13, G + 0.6 + i * 0.008, G + 0.66 + i * 0.008, BX0, BX1, wood, { under: true });
+            m.box(x + 0.26, x + 0.44, G + 0.36, G + 0.41, BX0, BX1, tint(wood, -0.05), { under: true });
+            for (const z of [BX0 + 0.25, (BX0 + BX1) / 2, BX1 - 0.25]) m.box(x - 0.03, x + 0.38, G, G + 0.36, z - 0.03, z + 0.03, P.oak, { top: false });
+            if (i % 2 === 0) { m.rod([x, G, BX1 + 0.12], [x, G + 1.7, BX1 + 0.12], 0.06, P.oak); m.box(x - 0.03, x + 0.03, G + 1.5, G + 1.85, BX1 - 0.02, BX1 + 0.26, i % 4 ? P.white : P.intonacoOchre, { under: true }); }
+          }
+        });
         const ring = (x: number, z: number, dir: 1 | -1, up: boolean) => { // a flat half-ring of wood, down on the floor or folded to the wall
           const n = 8, p = (k: number, r: number): V => { const a = (k / n) * Math.PI, u = -Math.cos(a) * r, w = Math.sin(a) * r; return up ? [x + u, G + 0.12 + w, z + dir * 0.09] : [x + u, G + 0.1, z + dir * w]; };
           for (let k = 0; k < n; k++) {
@@ -110,7 +114,7 @@ export const mutualSchool: BuildingDef = {
       m.box(-14.4, 14.4, 0, 1.1, -12.8, -12.5, P.rubble);
       m.turn([[0.85, 0], [0.85, 0.75], [0.62, 0.75], [0.62, 0.2], [0, 0.2]], 10, 8.6, 0, 6.6, stone);
       for (const s of [-1, 1]) m.rod([8.6 + s * 0.75, 0.7, 6.6], [8.6 + s * 0.75, 2.1, 6.6], 0.12, P.oak);
-      m.rod([7.7, 2.05, 6.6], [9.5, 2.05, 6.6], 0.14, P.oak); m.rod([8.6, 2.05, 6.6], [8.6, 0.9, 6.6], 0.04, P.rushMat);
+      m.rod([7.7, 2.05, 6.6], [9.5, 2.05, 6.6], 0.14, P.oak); m.loose(() => { m.rod([8.6, 2.05, 6.6], [8.6, 0.9, 6.6], 0.04, P.rushMat); });
       m.box(-14.3, -12.2, 0, 2.1, -12.4, -10.6, lime); m.face([[-14.4, 2.5, -12.5], [-14.4, 2.05, -10.4], [-12.1, 2.05, -10.4], [-12.1, 2.5, -12.5]], P.coppi);
       for (const z of [-11.95, -11.05]) m.pane('+x', -12.2, z - 0.33, z + 0.33, 0, 1.75, P.oakSilver, 0.03);
       m.poly('+x', -12.2, [[-12.4, 2.1], [-10.6, 2.1], [-12.4, 2.46]], lime, 0);
@@ -138,14 +142,16 @@ export const mutualSchool: BuildingDef = {
       if (!divided) return;
       for (const x of [-3.4, 3.4]) m.wall('z', x - 0.1, x + 0.1, ZB + T, ZF - T, G, H - 0.2, [], lime);
       for (const [x0, n] of [[-6.4, 3], [-1, 5], [5.8, 4]] as const) {
-        for (let i = 0; i < n; i++) for (const z of [-6.9, -5.1, -3.3]) {
-          const x = x0 + i * 0.88;
-          m.box(x - 0.2, x + 0.18, G + 0.62, G + 0.7, z - 0.72, z + 0.72, wood, { under: true });
-          m.box(x + 0.32, x + 0.58, G + 0.36, G + 0.42, z - 0.72, z + 0.72, wood, { under: true });
-          for (const s of [-1, 1]) m.box(x - 0.14, x + 0.52, G, G + 0.6, z + s * 0.66 - 0.03, z + s * 0.66 + 0.03, P.oak, { top: false });
-        }
+        m.loose(() => {
+          for (let i = 0; i < n; i++) for (const z of [-6.9, -5.1, -3.3]) {
+            const x = x0 + i * 0.88;
+            m.box(x - 0.2, x + 0.18, G + 0.62, G + 0.7, z - 0.72, z + 0.72, wood, { under: true });
+            m.box(x + 0.32, x + 0.58, G + 0.36, G + 0.42, z - 0.72, z + 0.72, wood, { under: true });
+            for (const s of [-1, 1]) m.box(x - 0.14, x + 0.52, G, G + 0.6, z + s * 0.66 - 0.03, z + s * 0.66 + 0.03, P.oak, { top: false });
+          }
+        });
       }
-      for (const x of [-3.3, 3.5]) { m.pane('+x', x, -6, -4, G + 1, G + 2.1, P.timberBlack, 0.03); m.box(x + 0.6, x + 1.1, G, G + 0.76, -7.9, -6.8, P.oak); }
+      for (const x of [-3.3, 3.5]) { m.pane('+x', x, -6, -4, G + 1, G + 2.1, P.timberBlack, 0.03); m.loose(() => { m.box(x + 0.6, x + 1.1, G, G + 0.76, -7.9, -6.8, P.oak); }); }
     });
     // ---- walking
     b.collider(X * 2, T, { at: [0, 0, ZB + T / 2] });

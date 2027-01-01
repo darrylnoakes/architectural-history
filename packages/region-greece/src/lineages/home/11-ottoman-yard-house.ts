@@ -66,10 +66,10 @@ export const ottomanYardHouse: BuildingDef = {
       bx(b, s * 2.5 - 0.65, s * 2.5 + 0.65, y, y + 1.35, zb + 0.4, zb + 0.8, P.limewash);
       fire(b, [s * 2.5, y, zb + 1.15], 0.3);
       bed(b, s * 4.0, s * 4.65, zb + 0.9, zr - 1.0, y, 0x8a3f35, '-z', pine);
-      floors(b, [[s * 1.0, s * 3.4, -5.2, -3.4]], y + 0.03, 0x9a4a3a);
-      floors(b, [[s * 1.2, s * 3.2, -5.0, -3.6]], y + 0.045, 0xc9a35c);
+      b.loose(() => { floors(b, [[s * 1.0, s * 3.4, -5.2, -3.4]], y + 0.03, 0x9a4a3a); });
+      b.loose(() => { floors(b, [[s * 1.2, s * 3.2, -5.0, -3.6]], y + 0.045, 0xc9a35c); });
       const c: Rect[] = [[-s * 4.65, -s * 3.95, zb + 0.45, zr - 1.6], [-s * 3.95, -s * 0.5, zb + 0.45, zb + 1.1]];
-      for (const r of c) { bx(b, r[0], r[1], y, y + 0.32, r[2], r[3], pine); floors(b, [r], y + 0.36, 0x4f6b5a); }
+      for (const r of c) { bx(b, r[0], r[1], y, y + 0.32, r[2], r[3], pine); b.loose(() => { floors(b, [r], y + 0.36, 0x4f6b5a); }); }
       table(b, -s * 2.2, -4.6, 0.8, 0.8, y, 0.35, P.oakDark);
       jar(b, [-s * 0.8, y, zr - 0.8], 0.24, P.terracotta);
     }

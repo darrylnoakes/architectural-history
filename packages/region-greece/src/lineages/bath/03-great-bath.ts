@@ -122,9 +122,11 @@ export const greatBath: BuildingDef = {
           rounds(b, [[0, P1 + 0.9, 1.4, 2.6]], 'arch', tint(slabs[k], 0.02), at0, '+z', 0.05);
           if (i % 2) {
             // a statue: a plain draped block
-            b.box(0.8, 0.5, 0.55, marble, { at: [0, P1, 0.5], ...Q });
-            b.cyl(0.3, 1.35, tint(marble, 0.02), { at: [0, P1 + 0.5, 0.5], rTop: 0.2, segs: 6, ...Q });
-            b.sphere(0.16, tint(marble, 0.02), { at: [0, P1 + 1.98, 0.5], segs: 6, ...Q });
+            b.lasting(() => {
+              b.box(0.8, 0.5, 0.55, marble, { at: [0, P1, 0.5], ...Q });
+              b.cyl(0.3, 1.35, tint(marble, 0.02), { at: [0, P1 + 0.5, 0.5], rTop: 0.2, segs: 6, ...Q });
+              b.sphere(0.16, tint(marble, 0.02), { at: [0, P1 + 1.98, 0.5], segs: 6, ...Q });
+            });
           }
         }
         flats(b, [[0, y3, w, C2]], mix(marble, slabs[(k + 2) % 3], 0.25), at0, '+z', 0.03);
@@ -235,12 +237,14 @@ export const greatBath: BuildingDef = {
     stokeHole(b, [-4.2, 0, BZ], '-z', 1.1, 1.3, tint(brick, -0.1));
     const copper = mix(P.bronze, P.terracotta, 0.45);
     b.cyl(0.75, 1.7, copper, { at: [10.4, cut ? low + 0.5 : 0, BZ - (cut ? -0.45 : 1)], segs: 10, ...Q });
-    b.beam([2.4, 0.4, ZE + 0.9], [6, 0.4, ZE + 0.9], 0.8, 0.8, tint(P.bark, 0.08), Q);
-    for (let i = 0; i < 3; i++) b.log(0.2, 3.4, i % 2 ? P.bark : P.oak, { at: [4.2, 0.8 + (i === 2 ? 0.34 : 0), ZE + 0.7 + (i % 2) * 0.4 + (i === 2 ? 0.2 : 0)], axis: 'x', segs: 6, ...Q });
+    b.loose(() => {
+      b.beam([2.4, 0.4, ZE + 0.9], [6, 0.4, ZE + 0.9], 0.8, 0.8, tint(P.bark, 0.08), Q);
+      for (let i = 0; i < 3; i++) b.log(0.2, 3.4, i % 2 ? P.bark : P.oak, { at: [4.2, 0.8 + (i === 2 ? 0.34 : 0), ZE + 0.7 + (i % 2) * 0.4 + (i === 2 ? 0.2 : 0)], axis: 'x', segs: 6, ...Q });
+    });
     heap(b, [13.4, 0, -14.6], 1, 0.55, P.concreteDark);
     for (const [x, y, z] of cut ? [[-7.4, WH, BZ + 0.5], [-1, WH, BZ + 0.5]] : [[-7.4, WH, BZ + 0.5], [-1, WH, BZ + 0.5], [3.2, HHt, BZ + 0.5], [10.4, HHt, BZ + 0.5]]) {
       bx(b, x - 0.35, x + 0.35, y, y + 2, z - 0.35, z + 0.35, brick);
-      smoke(b, [x, y + 2, z], 0.42, 0xd6d2ca, 3, -0.4);
+      b.loose(() => { smoke(b, [x, y + 2, z], 0.42, 0xd6d2ca, 3, -0.4); });
     }
     b.sym((s) => { if (!(cut && s > 0)) oilLamp(b, [s * 12.2, 3.1, ZF + 0.2], 2.6, 0.05); });
   },

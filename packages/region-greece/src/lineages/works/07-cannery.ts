@@ -51,15 +51,15 @@ export const cannery: BuildingDef = {
 
     // ---- inside: wash tank, two sorting tables, the pans, the tin line
     ground(b, [[X0 + t, Z1 - t], [X1 - t, Z1 - t], [X1 - t, Z0 + t], [X0 + t, Z0 + t]], P.concrete, 0.07);
-    boxes(b, [[0.5, 0.07, 1.6, 8.6, 0.85, 1.1], [0.5, 0.07, -1.8, 8.6, 0.85, 1.1]], tint(P.pine, 0.03), STILL);
-    { const A = new Bag(); for (const z of [1.6, -1.8]) for (let i = 0; i < 18; i++) A.cyl(-3.5 + i * 0.46, 0.92, z + 0.28 * Math.sin(i * 2.3), 0.13, 0.15, 5, 0.08); A.put(b, tom, STILL); }
+    b.loose(() => { boxes(b, [[0.5, 0.07, 1.6, 8.6, 0.85, 1.1], [0.5, 0.07, -1.8, 8.6, 0.85, 1.1]], tint(P.pine, 0.03), STILL); });
+    b.loose(() => { { const A = new Bag(); for (const z of [1.6, -1.8]) for (let i = 0; i < 18; i++) A.cyl(-3.5 + i * 0.46, 0.92, z + 0.28 * Math.sin(i * 2.3), 0.13, 0.15, 5, 0.08); A.put(b, tom, STILL); } });
     { const cl = [0x8a5560, 0x5d7f8a, 0xb58a4a, 0x6d7a58], W: [number, number, number, number, number?][] = []; for (const z of [1.6, -1.8]) for (let i = 0; i < 5; i++) for (const s of open ? [1, -1] : [1]) W.push([-2.9 + i * 1.7, 0.07, z + s * 0.95, cl[(i * 3 + (s > 0 ? 0 : 1) + (z > 0 ? 0 : 2)) % 4], i % 2 ? 0xe9e2d0 : 0xd8c39a]); people(b, open ? W : W.slice(0, 2)); }
     boxes(b, [[-7.6, 0.07, 1.6, 2.6, 0.9, 1.8]], P.concreteDark, STILL); boxes(b, [[-7.6, 0.9, 1.6, 2.3, 0.09, 1.5]], P.water, { mat: 'glass', jitter: false });
     if (open) {
       const K = new Bag(); for (const x of [0.8, 3.6]) K.turn(x, -7.6, [[0.35, 0.6], [0.95, 1.2], [0.95, 2.6], [0.5, 3.3], [0.22, 3.5], [0.22, 4.1], [0, 4.1]], 10); K.put(b, 0xb87848, STILL); boxes(b, [0.8, 3.6].flatMap((x) => [-0.7, 0.7].map((u) => [x + u, 0.07, -7.6, 0.14, 1.4, 0.5] as Bx)), P.iron, STILL); bars(b, [[[0.8, 3.95, -7.6], [6, 3.95, -7.6], 0.16], [[-0.6, 0.5, -8.7], [6, 0.5, -8.7], 0.12]], P.steel, STILL);
       boxes(b, [[-9.6, 0.07, -5.4, 7.4, 0.8, 0.9]], P.iron, STILL); pots(b, grid(-13, -6.2, 15, -5.4, -5.4, 1, 0.87, 0), [[0.09, 0], [0.09, 0.2], [0, 0.2]], P.tinSheet, { n: 6, vary: 0, jitter: false });
       people(b, [[-11.6, 0.07, -4.4, 0x3f5a78], [-8.0, 0.07, -4.4, 0x6d7a58, 0xe9e2d0], [2.2, 0.07, -6.0, 0x3f5a78]]);
-      const B: Bx[] = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 4 - (i % 2); j++) B.push([-13.4 + i * 0.9, 0.07 + j * 0.4, -9.6, 0.8, 0.37, 0.6]); boxes(b, B, P.pine, STILL);
+      b.loose(() => { const B: Bx[] = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 4 - (i % 2); j++) B.push([-13.4 + i * 0.9, 0.07 + j * 0.4, -9.6, 0.8, 0.37, 0.6]); boxes(b, B, P.pine, STILL); });
     }
     boxes(b, open ? [[0.5, 4.2, 1.6, 0.9, 0.12, 0.3], [0.5, 4.2, -1.8, 0.9, 0.12, 0.3]] : [[bx[4], 3.6, Z1 + 0.35, 0.5, 0.14, 0.4]], P.windowLit, STILL); if (open) bars(b, [[[0.5, 4.3, -3], [0.5, 4.3, 5], 0.06]], DARK, STILL); b.light([bx[4], 0.08, Z1 + 1.6], 4, 0xfff0c8);
 
@@ -67,14 +67,14 @@ export const cannery: BuildingDef = {
     walls(b, [7.6, 14.6, -10.8, -4.2], 0, 4.2, 0.35, P.brickOrange, [['+z', 9.4, 1.9, 2.5], ['+z', 12.8, 1.4, 1.2, 1.4], ['+x', -7.5, 1.6, 1.2, 1.6], ['-z', 9.5, 1.6, 1.2, 1.6]]); fill(b, [7.6, 14.6, -10.8, -4.2], 0, 0.35, [['+z', 12.8, 1.4, 1.2, 1.4], ['+x', -7.5, 1.6, 1.2, 1.6], ['-z', 9.5, 1.6, 1.2, 1.6]], P.windowDark, P.stuccoIvory); fill(b, [7.6, 14.6, -10.8, -4.2], 0, 0.35, [['+z', 9.4, 1.9, 2.5]], DARK);
     boxes(b, [[11.1, 4.2, -7.5, 7.4, 0.25, 7.0]], con, STILL);
     { const C = new Bag(); C.turn(11, -7.5, [[1.35, 4.4], [1.35, 6.0], [1.05, 6.2], [0.7, 23.2], [0.86, 23.4], [0.86, 23.9], [0.55, 24], [0.5, 22]], 12); C.put(b, P.brickOrange, STILL); const J = new Bag(); for (const y of [9, 13, 17, 21]) { const r = 1.05 - ((y - 6.2) / 17) * 0.35 + 0.03; J.turn(11, -7.5, [[r, y], [r - 0.004, y + 0.14]], 12); } J.put(b, P.iron, STILL); }
-    smoke(b, [11.2, 24.4, -7.5], 0.7, 0x8f8b86, 4, -0.6, 0.1); heap(b, 13.2, -2.7, 1.2, 0.8, DARK, { y: 0.03 });
+    smoke(b, [11.2, 24.4, -7.5], 0.7, 0x8f8b86, 4, -0.6, 0.1); b.loose(() => { heap(b, 13.2, -2.7, 1.2, 0.8, DARK, { y: 0.03 }); });
 
     // ---- the loading dock, its canopy, the yard with crates of tomatoes
     boxes(b, [[8.1, 0, 0.4, 4.0, 1.1, 6.6]], con, STILL); boxes(b, [[8.0, 4.0, 0.4, 4.2, 0.16, 7.4]], P.concreteWhite, STILL); bars(b, [-2.8, 3.6].map((z) => [[9.9, 1.1, z], [9.9, 4.0, z], 0.2] as [V, V, number]), con, STILL); b.collider(4, 6.6, { at: [8.1, 0, 0.4] });
-    { const X: Bx[] = [], A: Bx[] = [], put = (x: number, y: number, z: number, n: number) => { for (let j = 0; j < n; j++) X.push([x, y + j * 0.34, z, 0.82, 0.3, 0.56]); A.push([x, y + (n - 1) * 0.34 + 0.27, z, 0.74, 0.08, 0.48]); }; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) put(7.0 + i * 0.95, 1.1, -2 + j * 0.7, 2 + ((i + j) % 3)); for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) put(-13.6 + i * 0.95, 0.04, 7.4 + j * 0.7, 2 + ((i * 2 + j) % 4)); boxes(b, X, P.pine, STILL); boxes(b, A, tom, STILL); }
+    b.loose(() => { { const X: Bx[] = [], A: Bx[] = [], put = (x: number, y: number, z: number, n: number) => { for (let j = 0; j < n; j++) X.push([x, y + j * 0.34, z, 0.82, 0.3, 0.56]); A.push([x, y + (n - 1) * 0.34 + 0.27, z, 0.74, 0.08, 0.48]); }; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) put(7.0 + i * 0.95, 1.1, -2 + j * 0.7, 2 + ((i + j) % 3)); for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) put(-13.6 + i * 0.95, 0.04, 7.4 + j * 0.7, 2 + ((i * 2 + j) % 4)); boxes(b, X, P.pine, STILL); boxes(b, A, tom, STILL); } });
     lorry(b, 12.0, 6.4, 2.6, P.shutterGreenNile, { load: P.pine });
     // a two-wheeled cart, heaped
-    { const W = new Bag(); boxes(b, [[-1.0, 0.8, 8.6, 2.6, 0.12, 1.5], [-1.0, 0.92, 9.3, 2.6, 0.45, 0.07], [-1.0, 0.92, 7.9, 2.6, 0.45, 0.07], [0.6, 0.76, 8.6, 1.8, 0.09, 0.1]], P.oak, STILL); for (const s of [-0.85, 0.85]) W.roll(-1.1, 0.65, 8.6 + s, 0.65, 0.09, 'z', 12); W.put(b, P.oakDark, STILL); heap(b, -1.0, 8.6, 1.15, 0.6, tom, { y: 0.95, sz: 0.55 }); b.collider(2.6, 1.7, { at: [-1, 0, 8.6] }); }
+    b.loose(() => { { const W = new Bag(); boxes(b, [[-1.0, 0.8, 8.6, 2.6, 0.12, 1.5], [-1.0, 0.92, 9.3, 2.6, 0.45, 0.07], [-1.0, 0.92, 7.9, 2.6, 0.45, 0.07], [0.6, 0.76, 8.6, 1.8, 0.09, 0.1]], P.oak, STILL); for (const s of [-0.85, 0.85]) W.roll(-1.1, 0.65, 8.6 + s, 0.65, 0.09, 'z', 12); W.put(b, P.oakDark, STILL); heap(b, -1.0, 8.6, 1.15, 0.6, tom, { y: 0.95, sz: 0.55 }); b.collider(2.6, 1.7, { at: [-1, 0, 8.6] }); } });
     people(b, [[3.4, 0.04, 8.2, 0x6d5a48], [-6.0, 0.04, 8.8, 0x3f5a78], [8.8, 1.1, 2.6, 0x7a6a58], [-3.4, 0.04, 6.6, 0x8a5560, 0xe9e2d0]]);
     boxes(b, [[(open ? bx[0] + bx[1] : bx[1] + bx[2]) / 2, 4.15, Z1 + 0.06, 6, 0.75, 0.1]], P.stuccoIvory, STILL);
   },

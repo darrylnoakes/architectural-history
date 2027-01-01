@@ -228,8 +228,10 @@ export const latinCloister: BuildingDef = {
     wall(-5.3, 19.8, 20.7, 52);
     for (const [s, z0] of [[-1, C1], [1, Z1]]) { const d = 20.4 - z0, h = b.cutaway && s > 0 ? 1.1 : 3.4; b.box(0.7, h, d, PLAIN, { at: [s * 19.45, 0, z0 + d / 2], ...Q }); if (h > 2) b.box(0.95, 0.16, d, TILE, { at: [s * 19.45, 3.4, z0 + d / 2], ...Q }); }
     // a fallen drum and blocks of the old city, waiting to be cut
-    b.log(0.5, 1.1, P.porosStone, { at: [1.6, 0, 16.6], segs: 10, ...Q });
-    b.box(1.4, 0.6, 0.8, P.porosStone, { at: [3.4, 0, 17.8], rotY: 0.4, ...Q });
+    b.lasting(() => {
+      b.log(0.5, 1.1, P.porosStone, { at: [1.6, 0, 16.6], segs: 10, ...Q });
+      b.box(1.4, 0.6, 0.8, P.porosStone, { at: [3.4, 0, 17.8], rotY: 0.4, ...Q });
+    });
     b.box(1.1, 0.5, 0.7, tint(P.marble, -0.05), { at: [0.2, 0, 18.2], rotY: -0.3, ...Q });
     b.beam([4.8, 0.1, 18.8], [5.6, 2.6, 19.9], 0.12, 0.12, TIMBER, Q);
     b.tree(7.5, { at: [-16.4, 0, 9.6], kind: 'cypress' });

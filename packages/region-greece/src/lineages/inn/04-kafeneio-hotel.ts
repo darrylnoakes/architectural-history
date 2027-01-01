@@ -72,7 +72,7 @@ export const kafeneioHotel: BuildingDef = {
     B.box(-6.9, -6.2, 0.3, 1.35, -3, 1.2, wood); B.box(-7, -6.1, 1.35, 1.42, -3.1, 1.3, P.marble);
     for (const x of [-3, 1, 5.4]) { B.rod([x, F1 - 0.25, 0.4], [x, 3.4, 0.4], 0.04, P.castIron); b.sphere(0.17, P.windowLit, { at: [x, 3.25, 0.4], ...Q }); }
     const sets: [number, number, 2 | 3 | 4][] = [[-3.6, -1.7, 3], [-0.4, 1.7, 3], [0.6, -1.9, 2], [4.3, 2.6, 3], [6.5, 1.2, 4], [4.4, -1.8, 3]];
-    sets.forEach(([x, z, chairs], i) => { if (cut || i > 3) kafeneioSet(b, [x, 0.3, z], i * 1.3, { chairs, seed: i + 1 }); });
+    b.loose(() => { sets.forEach(([x, z, chairs], i) => { if (cut || i > 3) kafeneioSet(b, [x, 0.3, z], i * 1.3, { chairs, seed: i + 1 }); }); });
     B.box(-3, X - 1, 0.3, 1.15, Z0 + 0.5, Z0 + 1.2, P.rubble); // kitchen range behind
     // ---- rooms: a corridor along the middle, a stair at the back
     for (const [y, h] of [[F1, height[1]], [F2, height[2]]] as const) {
@@ -82,9 +82,9 @@ export const kafeneioHotel: BuildingDef = {
       for (const x of [-2.6, 3.0]) { B.box(x - 0.07, x + 0.07, y, y + hh, -1.2, Z1 - T, P.intonacoRose); B.box(x - 0.07, x + 0.07, y, y + hh, Z0 + T, -3.15, P.intonacoRose); }
       for (const [x, z] of [[4.4, 2.6], [6.6, 2.6], [4.4, -6.6], [6.6, -6.6], ...(y === F2 ? [[-0.2, -6.6], [-6, -6.6]] : [])]) {
         if (!cut) continue;
-        B.at(x, y, z, () => { B.box(-0.45, 0.45, 0.35, 0.55, -0.95, 0.95, P.linenSail, { under: true }); B.box(-0.4, 0.4, 0.55, 0.65, -0.9, -0.5, P.white); B.box(-0.46, 0.46, 0.5, 0.58, -0.3, 0.96, P.reliefRed); for (const [q, t] of [[-0.95, 1.15], [0.95, 0.85]]) { for (const k of [-0.45, 0.45]) B.box(k - 0.025, k + 0.025, 0, t, q - 0.025, q + 0.025, P.castIron); B.box(-0.45, 0.45, t - 0.05, t, q - 0.025, q + 0.025, P.castIron); } });
+        B.loose(() => { B.at(x, y, z, () => { B.box(-0.45, 0.45, 0.35, 0.55, -0.95, 0.95, P.linenSail, { under: true }); B.box(-0.4, 0.4, 0.55, 0.65, -0.9, -0.5, P.white); B.box(-0.46, 0.46, 0.5, 0.58, -0.3, 0.96, P.reliefRed); for (const [q, t] of [[-0.95, 1.15], [0.95, 0.85]]) { for (const k of [-0.45, 0.45]) B.box(k - 0.025, k + 0.025, 0, t, q - 0.025, q + 0.025, P.castIron); B.box(-0.45, 0.45, t - 0.05, t, q - 0.025, q + 0.025, P.castIron); } }); });
       }
-      if (cut) { B.box(5.2, 5.8, y, y + 0.75, -0.9, -0.5, wood); b.lathe([[0.1, 0], [0.22, 0.1], [0.24, 0.13]], P.white, { at: [5.5, y + 0.75, -0.7], segs: 8, ...Q }); }
+      if (cut) { B.loose(() => { B.box(5.2, 5.8, y, y + 0.75, -0.9, -0.5, wood); }); b.loose(() => { b.lathe([[0.1, 0], [0.22, 0.1], [0.24, 0.13]], P.white, { at: [5.5, y + 0.75, -0.7], segs: 8, ...Q }); }); }
     }
     // ---- cornice and roof
     if (!cut) {
@@ -95,7 +95,7 @@ export const kafeneioHotel: BuildingDef = {
     // ---- pavement: plane tree, tables, lamp
     b.tree(8.6, { at: [-5.2, 0.18, 8.6], kind: 'round', ...Q });
     b.cyl(0.95, 0.03, P.terraRossa, { at: [-5.2, 0.18, 8.6], segs: 10, ...Q });
-    ([[-3.2, 7.2, 3], [-1.2, 9.2, 4], [-7.4, 6.9, 2], [1.2, 6.9, 3]] as const).forEach(([x, z, chairs], i) => kafeneioSet(b, [x, 0.18, z], i, { chairs, seed: i + 9 }));
+    b.loose(() => { ([[-3.2, 7.2, 3], [-1.2, 9.2, 4], [-7.4, 6.9, 2], [1.2, 6.9, 3]] as const).forEach(([x, z, chairs], i) => kafeneioSet(b, [x, 0.18, z], i, { chairs, seed: i + 9 })); });
     lamp(b, 'gas', [4.6, 0.18, 10], 0); b.light([4.6, 0.18, 10], 5);
     B.flush();
     people(b, [[-0.6, 0.18, 6.1, P.castIron, P.oakDark], [2.6, 0.18, 9, P.shutterBlueLevant, P.linenSail], [-5.6, 0.3, -1, P.white]]);

@@ -71,7 +71,7 @@ export const sanctuaryGuestHouse: BuildingDef = {
           const n = e - a > 5.5 ? 2 : 1;
           for (let k = 0; k < n; k++) B.bed(a + 1.5 + k * 2.3, 0.13, S - T - 0.6, 0, wood, k ? P.frescoOchre : P.frescoRed);
           B.bed(a + 0.75, 0.13, S - T - 2.7, Math.PI / 2, wood, P.frescoRed); B.bed(e - 0.75, 0.13, S - T - 2.4, Math.PI / 2, wood, P.egyptianBlue);
-          B.box((a + e) / 2 - 0.3, (a + e) / 2 + 0.3, 0.13, 0.6, S - T - 2.6, S - T - 1.9, P.pine);
+          B.loose(() => { B.box((a + e) / 2 - 0.3, (a + e) / 2 + 0.3, 0.13, 0.6, S - T - 2.6, S - T - 1.9, P.pine); });
         }
         // ---- porch: columns and beam
         B.box(-COL - 0.45, COL + 0.45, 0.1, 0.32, COL - 0.4, COL + 0.45, tint(stone, 0.03));
@@ -113,7 +113,7 @@ export const sanctuaryGuestHouse: BuildingDef = {
     });
     // ---- the court: a well, an altar, guests
     b.cyl(0.75, 0.8, stone, { at: [3.4, 0.1, 2.2], segs: 10, ...Q }).cyl(0.5, 0.03, SHADE, { at: [3.4, 0.9, 2.2], segs: 10, ...Q });
-    B.box(-1.3, -0.1, 0.1, 1.0, -2.6, -1.8, tint(stone, 0.04)); B.box(-1.4, 0, 1.0, 1.15, -2.7, -1.7, tint(stone, 0.07));
+    B.lasting(() => { B.box(-1.3, -0.1, 0.1, 1.0, -2.6, -1.8, tint(stone, 0.04)); B.box(-1.4, 0, 1.0, 1.15, -2.7, -1.7, tint(stone, 0.07)); });
     B.flush();
     for (const [x, z] of [[0, 11.4], [-11.4, 0], [11.4, 0], [0, -11.4]]) oilLamp(b, x, 2.7, z, 3.95, 0.14, 2.8);
     people(b, [[-4.6, 0.12, 3.8, P.stucco], [-3.9, 0.12, 4.3, P.frescoRed], [4.3, 0.12, 3.1, P.frescoOchre], [0.6, 0.14, S + 1.0 - 1.8, P.stucco], [-COL - 1.6, UP, -4.2, P.stucco]]);

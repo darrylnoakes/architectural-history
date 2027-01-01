@@ -115,11 +115,11 @@ export const lateBath: BuildingDef = {
 
     // ---- outside: a flue, the furnace shed at the side, wood and ash
     bx(b, XR - 0.5, XR, H * (cut ? 0.5 : 1), H + 1.6 - (cut ? 1.2 : 0), -1.15, -0.65, band);
-    if (!cut) smoke(b, [XR - 0.25, H + 1.6, -0.9], 0.28, 0xd6d2ca, 3, -0.4);
+    if (!cut) b.loose(() => { smoke(b, [XR - 0.25, H + 1.6, -0.9], 0.28, 0xd6d2ca, 3, -0.4); });
     stokeHole(b, [XR, 0, ZH], '+x', 0.8, 0.8, band);
     for (const z of [ZH - 1.7, ZH + 1.7]) b.box(0.16, 2.2, 0.16, P.oak, { at: [XR + 1.2, 0, z], ...Q });
     if (!cut) b.beam([XR, 2.7, ZH], [XR + 1.4, 2.2, ZH], 3.9, 0.1, P.romanTile, Q);
-    for (let i = 0; i < 5; i++) b.log(0.11, 1.3, i % 2 ? P.bark : P.oak, { at: [XR + 0.7, i > 2 ? 0.2 : 0, 0.2 + (i % 3) * 0.24 + (i > 2 ? 0.12 : 0)], axis: 'x', segs: 5, ...Q });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.log(0.11, 1.3, i % 2 ? P.bark : P.oak, { at: [XR + 0.7, i > 2 ? 0.2 : 0, 0.2 + (i % 3) * 0.24 + (i > 2 ? 0.12 : 0)], axis: 'x', segs: 5, ...Q }); });
     heap(b, [XR + 0.8, 0, 2.6], 0.6, 0.35, P.concreteDark);
     oilLamp(b, [door.at + 1.3, 2.05, ZF + 0.12], 2, 0.04);
     if (worn) {

@@ -91,8 +91,8 @@ export const turbanedStones: BuildingDef = {
       M.box([fx, y, zz(-l / 2), 0.11, h * 0.62, w * 1.7], r + (hash(i, 9) - 0.5) * 0.2);
     });
     H.put(b, mix(EARTH, P.summerGrass, 0.45));
-    M.put(b, tint(st, -0.03));
-    W.put(b, st);
+    b.lasting(() => { M.put(b, tint(st, -0.03)); });
+    b.lasting(() => { W.put(b, st); });
     // ---- a low broken wall along the road, with a gap for the path; reused blocks at its ends
     const B: Bx[] = [];
     for (const s of [1, -1]) {
@@ -103,7 +103,7 @@ export const turbanedStones: BuildingDef = {
     boxes(b, B, P.porosStone);
     b.box(2.4, 0.04, 14, mix(EARTH, P.wadiGravel, 0.5), { at: [0, 0, 3.6], jitter: false });
     // an old column drum, lying where it was left
-    b.log(0.34, 0.9, tint(P.porosStone, 0.02), { at: [-1.9, 0.34, 8.7], rotY: 0.5, segs: 10 });
+    b.lasting(() => { b.log(0.34, 0.9, tint(P.porosStone, 0.02), { at: [-1.9, 0.34, 8.7], rotY: 0.5, segs: 10 }); });
     b.collider(S, S, { at: [TX, 0, TZ] });
     lamp(b, [TX + 1.55, 0.24, TZ + 0.4], 2.2);
     cypresses(b, [[-9.6, -8.8, 9.2], [-9.8, -1.2, 8.2], [-1.6, -8.9, 8.8], [10.2, -10.0, 8.6], [10.4, -5.4, 8.0], [-10.2, 8.4, 7.6], [-10.4, 3.2, 7.4]]);

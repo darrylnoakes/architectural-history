@@ -88,7 +88,7 @@ export const supermarket: BuildingDef = {
       racks.push([x - 0.06, x + 0.06, 0.13, 1.95, -13.2, -5.4], [x - 0.55, x + 0.55, 0.13, 0.32, -13.2, -5.4], [x - 0.4, x + 0.4, 1.0, 1.05, -13.2, -5.4], [x - 0.4, x + 0.4, 1.9, 1.95, -13.2, -5.4]);
       if (x > cx - 1 || a === 3) for (let k = 0; k < 6; k++) { packs[(a + k) % 5].push([x - 0.36, x + 0.36, 1.05, 1.35 + (k % 3) * 0.12, -13.1 + k * 1.3, -12.0 + k * 1.3]); packs[(a + k + 2) % 5].push([x - 0.5, x + 0.5, 0.32, 0.72 + (k % 2) * 0.1, -13.1 + k * 1.3, -12.0 + k * 1.3], [x - 0.34, x + 0.34, 1.95, 2.12, -13.0 + k * 1.3, -12.2 + k * 1.3]); }
     }
-    boxes(b, racks, P.cladWhite); packs.forEach((l, i) => boxes(b, l, goodsCol[i]));
+    boxes(b, racks, P.cladWhite); b.loose(() => { packs.forEach((l, i) => boxes(b, l, goodsCol[i])); });
     boxes(b, [[-15, 17, 0.13, 1.0, ZB + 0.35, ZB + 1.35], [-15, 17, 1.75, 2.1, ZB + 0.35, ZB + 0.95]], P.cladWhite);
     boxes(b, [[-14.9, 16.9, 1.0, 1.04, ZB + 0.45, ZB + 1.25]], 0x9fc2cf);
     const tills: Box6[] = [], belts: Box6[] = [];
@@ -103,7 +103,7 @@ export const supermarket: BuildingDef = {
       const cart: Box6[] = [], grip: Box6[] = [];
       for (let k = 0; k < 6; k++) { const z = 4.7 + k * 0.36; for (const s of [-0.5, 0.5]) { cart.push([x + s - 0.27, x + s + 0.27, 0.5, 0.95, z, z + 0.05]); grip.push([x + s - 0.28, x + s + 0.28, 0.98, 1.02, z + 0.1, z + 0.14]); } }
       cart.push([x - 0.77, x - 0.73, 0.5, 0.93, 4.7, 6.9], [x + 0.73, x + 0.77, 0.5, 0.93, 4.7, 6.9], [x - 0.77, x - 0.23, 0.48, 0.52, 4.7, 6.9], [x + 0.23, x + 0.77, 0.48, 0.52, 4.7, 6.9]);
-      boxes(b, cart, P.steel); boxes(b, grip, 0xb9433a);
+      b.loose(() => { boxes(b, cart, P.steel); boxes(b, grip, 0xb9433a); });
     }
     cars(b, [[-3.3, 14.0], [-0.7, 14.0], [4.5, 14.0], [9.7, 14.0], [12.3, 14.0], [17.4, 14.0], [12.35, 6.4], [17.5, 6.4]], 0.04);
     for (const [x, z] of [[-3.4, 9.8], [4.4, 9.8], [12.2, 9.8], [18.9, 10.6], [-19, 6.0]]) { boxes(b, [[x - 0.6, x + 0.6, 0.03, 0.12, z - 0.6, z + 0.6]], mix(P.terraRossa, P.soil, 0.4)); smallTree(b, x, z, 3.0, P.oliveLeaf); }
@@ -111,10 +111,12 @@ export const supermarket: BuildingDef = {
 
     // ---- the weekly market at the edge: three stalls
     const cloths = [0xd9d4c4, 0x3f7a5a, 0xc8612f];
-    [-17.4, -14.2, -11.0].forEach((x, i) => {
-      awning(b, x - 1.4, x + 1.4, 11.0, 2.55, 13.6, 2.15, cloths[i], { sag: 0.1, posts: 2, valance: 0.18, stripe: i === 1 ? P.white : undefined });
-      boxes(b, [[x - 1.2, x + 1.2, 0.72, 0.78, 12.2, 13.2], [x - 1.15, x - 1.05, 0.03, 0.72, 12.3, 13.1], [x + 1.05, x + 1.15, 0.03, 0.72, 12.3, 13.1]], P.pine);
-      goods(b, 'fruit', [x, 0, 12.7], '+z', 0.78, i);
+    b.loose(() => {
+      [-17.4, -14.2, -11.0].forEach((x, i) => {
+        awning(b, x - 1.4, x + 1.4, 11.0, 2.55, 13.6, 2.15, cloths[i], { sag: 0.1, posts: 2, valance: 0.18, stripe: i === 1 ? P.white : undefined });
+        boxes(b, [[x - 1.2, x + 1.2, 0.72, 0.78, 12.2, 13.2], [x - 1.15, x - 1.05, 0.03, 0.72, 12.3, 13.1], [x + 1.05, x + 1.15, 0.03, 0.72, 12.3, 13.1]], P.pine);
+        goods(b, 'fruit', [x, 0, 12.7], '+z', 0.78, i);
+      });
     });
     crowd(b, [[-17.2, 11.6, 0x3c5a80, 0x3b2c22], [-14.0, 11.6, 0xb9433a, 0x5a4a3a], [-11.2, 11.7, 0x3f7a5a, 0x3b2c22], [-16.6, 14.6, 0x2f2a28, 0x2f2a28], [-13.2, 14.4, 0xd9c04a, 0x5a4a3a], [-5.9, 3.0, 0x5b6066, 0x3b2c22], [-6.6, 6.2, 0xb9433a, 0x5a4a3a], [3.3, 7.2, 0x3c5a80, 0x3b2c22], [3.9, -3.6, 0xd9c04a, 0x5a4a3a, 0.13], [9.4, -4.0, 0x3f7a5a, 0x3b2c22, 0.13], [6.6, -8.6, 0x5b6066, 0x9a9a98, 0.13]]);
     b.collider(W, ZF - ZB, { at: [0, 0, zc] });

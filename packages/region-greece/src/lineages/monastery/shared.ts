@@ -234,9 +234,11 @@ export function galleryStair(b: Builder, at: Vec3, rotY: number): void {
 
 /** A monk's cell: a plank bed on blocks, a chest and a stool. */
 export function cell(b: Builder, x: number, y: number, wide: number, cover: number = P.goatHair): void {
-  b.box(0.85, 0.42, 1.85, tint(TIMBER, -0.06), { at: [x - wide / 2 + 0.75, y, -2.7], ...Q });
-  b.box(0.8, 0.09, 1.5, cover, { at: [x - wide / 2 + 0.75, y + 0.42, -2.5], ...Q });
-  b.box(0.8, 0.45, 0.45, WOOD, { at: [x + wide / 2 - 0.75, y, -3.35], ...Q });
+  return b.loose(() => {
+    b.box(0.85, 0.42, 1.85, tint(TIMBER, -0.06), { at: [x - wide / 2 + 0.75, y, -2.7], ...Q });
+    b.box(0.8, 0.09, 1.5, cover, { at: [x - wide / 2 + 0.75, y + 0.42, -2.5], ...Q });
+    b.box(0.8, 0.45, 0.45, WOOD, { at: [x + wide / 2 - 0.75, y, -3.35], ...Q });
+  });
 }
 
 /** The spring outside the gate: a wall of old blocks, a niche and spout, and a basin. */
@@ -257,11 +259,13 @@ export const well = (b: Builder, x: number, z: number) => cisternHead(b, [x, 0.0
 
 /** Beds of herbs or vegetables: low rows of green on dark earth. */
 export function beds(b: Builder, x: number, z: number, w: number, d: number, n: number, leaf: number = P.leaf): void {
-  for (let i = 0; i < n; i++) {
-    const zz = z - d / 2 + (d * (i + 0.5)) / n;
-    b.box(w, 0.12, (d / n) * 0.72, P.soil, { at: [x, 0, zz], ...Q });
-    b.box(w * 0.92, 0.2, (d / n) * 0.36, tint(leaf, i % 2 ? 0.03 : -0.05), { at: [x, 0.1, zz], ...Q });
-  }
+  return b.lasting(() => {
+    for (let i = 0; i < n; i++) {
+      const zz = z - d / 2 + (d * (i + 0.5)) / n;
+      b.box(w, 0.12, (d / n) * 0.72, P.soil, { at: [x, 0, zz], ...Q });
+      b.box(w * 0.92, 0.2, (d / n) * 0.36, tint(leaf, i % 2 ? 0.03 : -0.05), { at: [x, 0.1, zz], ...Q });
+    }
+  });
 }
 
 export interface GateOpts { h: number; hood: number; color: number; tile: number; barred: boolean; leaf: number; ruin?: boolean }

@@ -51,10 +51,10 @@ export const cistGraves: BuildingDef = {
       L.put(b, sand);
       boxes(b, [[0.9, 0.06, 3.3, 1.0, 0.13, 1.1], [2.05, 0.06, 3.34, 1.0, 0.13, 1.1], [-2.2, 0.06, 3.36, 1.0, 0.13, 1.2], [-3.4, 0.06, 3.4, 1.05, 0.13, 1.2]], sand);
       // the armour: breastplate and helmet at one end of the long grave
-      b.lathe([[0.24, 0], [0.17, 0.12], [0.19, 0.38], [0.12, 0.46], [0.08, 0.48]], P.bronze, { at: [-3.85, Y, 1.05], segs: 10 });
-      b.lathe([[0.13, 0], [0.13, 0.12], [0.1, 0.22], [0, 0.3]], tint(P.bronze, 0.05), { at: [-3.35, Y, 1.25], segs: 9 });
-      b.box(0.04, 0.24, 0.42, tint(P.bronze, 0.1), { at: [-3.35, Y + 0.32, 1.25] });
-      b.box(0.04, 0.2, 0.05, P.bronze, { at: [-3.35, Y + 0.24, 1.25] });
+      b.loose(() => { b.lathe([[0.24, 0], [0.17, 0.12], [0.19, 0.38], [0.12, 0.46], [0.08, 0.48]], P.bronze, { at: [-3.85, Y, 1.05], segs: 10 }); });
+      b.loose(() => { b.lathe([[0.13, 0], [0.13, 0.12], [0.1, 0.22], [0, 0.3]], tint(P.bronze, 0.05), { at: [-3.35, Y, 1.25], segs: 9 }); });
+      b.loose(() => { b.box(0.04, 0.24, 0.42, tint(P.bronze, 0.1), { at: [-3.35, Y + 0.32, 1.25] }); });
+      b.loose(() => { b.box(0.04, 0.2, 0.05, P.bronze, { at: [-3.35, Y + 0.24, 1.25] }); });
       // twelve spits and a fire-dog
       const I: Bx[] = [];
       for (let i = 0; i < 12; i++) I.push([-2.25, Y + 0.03 + Math.floor(i / 6) * 0.05, 1.3 + (i % 6) * 0.045, 1.4, 0.025, 0.025]);
@@ -67,10 +67,10 @@ export const cistGraves: BuildingDef = {
     }
     // ---- markers: the great jar on its slab and short plain posts
     b.box(1.1, 0.12, 1.1, slab, { at: [4.7, 0.05, 3.8] });
-    paintedJar(b, [4.7, 0.16, 3.8], 1.5, [[0.26, 0.3], [0.34, 0.38], [0.44, 0.56], [0.62, 0.66], [0.72, 0.76], [0.84, 0.94]], { foot: true, segs: 16 });
+    paintedJar(b, [4.7, 0.16, 3.8], 1.5, [[0.26, 0.3], [0.34, 0.38], [0.44, 0.56], [0.62, 0.66], [0.72, 0.76], [0.84, 0.94]], { foot: true, segs: 16, standing: true });
     const M = new Bag();
     for (const [x, z, h] of [[3.75, 3.7, 0.45], [-3.4, 4.5, 0.4], [0.5, 4.8, 0.42], [-2.6, -6.5, 0.38], [2.4, -6.6, 0.45]]) M.turn([[0.14, 0], [0.12, h], [0, h]], 8, [x, 0.02, z]);
-    M.put(b, slab);
+    b.lasting(() => { M.put(b, slab); });
     // ---- where a fire was made at the graveside
     const A = new Bag(), A2 = new Bag();
     heap(A, 6.6, 0.2, 1.7, 1.4, 0.16, 0.4);

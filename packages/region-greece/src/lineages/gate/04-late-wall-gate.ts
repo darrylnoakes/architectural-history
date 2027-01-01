@@ -116,10 +116,12 @@ export const lateWallGate: BuildingDef = {
     // ---- behind: a stair, and blocks waiting to be used
     wallStair(b, -18.4, -11.2, WALK, Z0 - 1.4, Z0, tint(stone, -0.03));
     solid(b, -18.4, -11.2, Z0 - 1.4, Z0);
-    for (const [x, z, r] of [[7, -4, 0.2], [8.6, -3.4, 0.9], [7.6, -5.4, -0.3]]) b.box(1.3, 0.45, 0.6, stone, { at: [x, 0, z], rotY: r, ...Q });
-    b.box(1.1, 0.42, 0.55, tint(P.porosStone, 0.04), { at: [7.1, 0.45, -4.1], rotY: 0.35, ...Q });
-    b.cyl(0.48, 0.8, tint(P.marble, -0.04), { at: [10.6, 0, -4.4], segs: 12, ...Q });
-    b.log(0.48, 0.9, tint(P.porosStone, 0.05), { at: [11.4, 0, -5.8], axis: 'x', segs: 12, ...Q });
+    b.lasting(() => {
+      for (const [x, z, r] of [[7, -4, 0.2], [8.6, -3.4, 0.9], [7.6, -5.4, -0.3]]) b.box(1.3, 0.45, 0.6, stone, { at: [x, 0, z], rotY: r, ...Q });
+      b.box(1.1, 0.42, 0.55, tint(P.porosStone, 0.04), { at: [7.1, 0.45, -4.1], rotY: 0.35, ...Q });
+      b.cyl(0.48, 0.8, tint(P.marble, -0.04), { at: [10.6, 0, -4.4], segs: 12, ...Q });
+      b.log(0.48, 0.9, tint(P.porosStone, 0.05), { at: [11.4, 0, -5.8], axis: 'x', segs: 12, ...Q });
+    });
     b.collider(4.6, 3, { at: [8.6, 0, -4.4] });
   },
 };

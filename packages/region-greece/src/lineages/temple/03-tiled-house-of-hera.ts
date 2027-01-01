@@ -104,7 +104,9 @@ const def: BuildingDef = {
     }
     // ---- inside: a stone base with a draped block, benches of gifts, the bronze
     b.box(1.7, 0.6, 1.3, st, { at: [0, F + 0.05, z0 + 3], ...Q });
-    b.box(0.75, 1.5, 0.6, P.frescoRed, { at: [0, F + 0.65, z0 + 3], ...Q });
+    b.loose(() => {
+      b.box(0.75, 1.5, 0.6, P.frescoRed, { at: [0, F + 0.65, z0 + 3], ...Q });
+    });
     for (const s of [-1, 1]) b.box(0.6, 0.45, 9, tint(st, -0.03), { at: [s * (x - T - 0.32), F + 0.05, z0 + 6.5], ...Q });
     for (let i = 0; i < 7; i++) pot(b, [-x + T + 0.32, F + 0.5, z0 + 2.8 + i * 1.2], 0.35 + (i % 3) * 0.1, i % 3 === 1 ? P.bronze : tint(P.terracotta, 0.1));
     for (let i = 0; i < 4; i++) pot(b, [x - T - 0.32, F + 0.5, z0 + 3.4 + i * 1.7], 0.3 + (i % 2) * 0.12, tint(P.terracotta, 0.06));

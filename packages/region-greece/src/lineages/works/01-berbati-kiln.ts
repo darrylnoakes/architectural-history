@@ -44,8 +44,8 @@ export const berbatiKiln: BuildingDef = {
       pots(b, grid(-4.7, -2.1, 5, -8.1, -7.4, 2, 0.05), [[0.12, 0], [0.32, 0.42], [0.2, 0.78], [0.24, 0.86], [0, 0.8]], tint(P.terracotta, 0.03), { n: 7 });
       boxes(b, [[-0.4, 0.05, -7.9, 1.6, 0.34, 1.0]], P.mudPlaster); b.cyl(0.5, 0.1, tint(P.mudPlaster, -0.08), { at: [-0.3, 0.05, -4.4], segs: 10 });
     }
-    wheel(b, -9.2, 0.05, -4.2, 0x8a6a4a); heap(b, -7.0, -7.4, 0.8, 0.6, raw, { y: 0.05 });
-    boxes(b, [[-10.2, 0.05, -6.6, 0.5, 0.7, 2.6]], P.oak); pots(b, grid(-10.2, -10.2, 1, -7.6, -5.6, 6, 0.75, 0.02), KYLIX, raw, { n: 6 });
+    wheel(b, -9.2, 0.05, -4.2, 0x8a6a4a); b.loose(() => { heap(b, -7.0, -7.4, 0.8, 0.6, raw, { y: 0.05 }); });
+    b.loose(() => { boxes(b, [[-10.2, 0.05, -6.6, 0.5, 0.7, 2.6]], P.oak); }); pots(b, grid(-10.2, -10.2, 1, -7.6, -5.6, 6, 0.75, 0.02), KYLIX, raw, { n: 6 });
 
     // ---- the bench before the house, with finished ware
     boxes(b, [[-0.9, 0.05, -0.6, 3.4, 0.45, 0.65]], P.mudPlaster);
@@ -61,9 +61,9 @@ export const berbatiKiln: BuildingDef = {
     sherds(b, 9.6, -6.6, 1.9, 1.0, 16, pale, { sz: 0.9, seed: 2 }); sherds(b, 9.6, -6.6, 1.9, 1.0, 12, paint, { sz: 0.9, seed: 5 });
 
     // ---- the yard: ware drying on boards, a clay heap, an olive, a low wall
-    boxes(b, [[1.0, 0.05, 3.2, 4.2, 0.12, 0.5], [1.0, 0.05, 4.4, 4.2, 0.12, 0.5]], P.oakSilver);
+    b.loose(() => { boxes(b, [[1.0, 0.05, 3.2, 4.2, 0.12, 0.5], [1.0, 0.05, 4.4, 4.2, 0.12, 0.5]], P.oakSilver); });
     pots(b, grid(-0.8, 2.8, 7, 3.2, 3.2, 1, 0.17, 0.03), KRATER, raw, { n: 6 }); pots(b, grid(-0.8, 2.8, 8, 4.4, 4.4, 1, 0.17, 0.03), STIRRUP, raw, { n: 6 });
-    heap(b, -10.6, 1.2, 1.0, 0.8, raw, { y: 0.03 });
+    b.loose(() => { heap(b, -10.6, 1.2, 1.0, 0.8, raw, { y: 0.03 }); });
     walls(b, [-12, 12, -9, 9], 0, 0.85, 0.5, stone, [['+z', 4.5, 5.0, 0.85]], { skip: ['-z', '-x'], stones: ['+z', '+x'], stone: 0.7, course: 0.42, seed: 9 });
     oliveTree(b, 3.4, [-0.6, 0.04, 7.0], { seed: 5 });
     people(b, [[6.9, 0.05, 1.2, P.linenSail], [-3.6, 0.09, 6.4, 0x9c5a3e]]);

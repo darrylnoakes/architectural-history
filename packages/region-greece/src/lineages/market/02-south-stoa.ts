@@ -166,8 +166,10 @@ export const southStoa: BuildingDef = {
         for (const i of [7, 8, 10]) { couch(b, ux(i) + 0.7, UP, -8.6, 'z', P.linenSail); couch(b, ux(i + 1) - 0.7, UP, -8.6, 'z', P.linenSail); }
         jarRow(b, ux(11) + 0.6, ux(12) - 0.7, 6, Y0, ZB + 0.6, 1.0, P.terracotta);
         jarRow(b, ux(15) + 0.6, ux(16) - 0.7, 6, Y0, ZB + 0.6, 1.0, tint(P.corinthTile, -0.05));
-        boxes(b, [[ux(11) + 2.6, ux(11) + 4.6, Y0, Y0 + 0.85, -2.6, -2.1]], P.pine);
-        for (let k = 0; k < 4; k++) b.cyl(0.09, 0.2, P.terracotta, { at: [ux(11) + 2.85 + k * 0.45, Y0 + 0.85, -2.35], rTop: 0.13, segs: 6, ...Q });
+        b.loose(() => {
+          boxes(b, [[ux(11) + 2.6, ux(11) + 4.6, Y0, Y0 + 0.85, -2.6, -2.1]], P.pine);
+          for (let k = 0; k < 4; k++) b.cyl(0.09, 0.2, P.terracotta, { at: [ux(11) + 2.85 + k * 0.45, Y0 + 0.85, -2.35], rTop: 0.13, segs: 6, ...Q });
+        });
         crowd(b, [[ux(11) + 3.4, -3.3, P.linenSail, undefined, Y0], [ux(14) + 2.4, -3.6, 0x9c5a3e, undefined, Y0], [ux(8) + 2.4, -9.3, 0x7e8f6a, undefined, UP]]);
         if (mended) { // two units thrown into one, floored with marble, and a table for the man in office
           const a = ux(12) + 0.25, c = ux(14) - 0.25;
@@ -175,7 +177,7 @@ export const southStoa: BuildingDef = {
           const red: [number, number, number, number][] = [], green: [number, number, number, number][] = [];
           for (let k = 0; k < 8; k++) for (let j = 0; j < 4; j++) if ((k + j) % 2) (j % 2 ? red : green).push([a + 0.35 + k * 1.13, a + 1.2 + k * 1.13, ZX + 0.5 + j * 1.15, ZX + 1.35 + j * 1.15]);
           floors(b, red, Y0 + 0.04, P.marbleRed); floors(b, green, Y0 + 0.04, P.marbleGreen);
-          boxes(b, [[ux(13) - 1, ux(13) + 1, Y0, Y0 + 0.8, -5.7, -5.0]], P.marble);
+          b.loose(() => { boxes(b, [[ux(13) - 1, ux(13) + 1, Y0, Y0 + 0.8, -5.7, -5.0]], P.marble); });
           crowd(b, [[ux(13), -6.05, P.white, undefined, Y0 + 0.03], [ux(13) + 0.4, -3.6, 0x9c5a3e, undefined, Y0 + 0.03]]);
         }
       } else boxes(b, [[ux(12) + 0.8, ux(12) + 3.2, Y0, Y0 + 0.35, -5, -3.6], [ux(14) + 1.2, ux(14) + 2.8, Y0, Y0 + 0.5, -9.5, -8]], tint(poros, -0.08));

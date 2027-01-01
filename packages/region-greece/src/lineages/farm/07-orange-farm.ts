@@ -57,15 +57,15 @@ export const orangeFarm: BuildingDef = {
     rail([x1, f + 0.95, z1 + 1.5], [x1, 1.1, z1 + 5.2], 6);
     b.collider(1.1, 3.8, { at: [X(x1 - 0.55), 0, z1 + 3.4] });
     // upstairs: a kitchen, a room, beds
-    M.box(-9.4, -5, f, f + 0.88, -12.9, -12.3, P.white, { top: tint(P.concrete, 0.06) }); M.box(-8.2, -6.6, f, f + 0.76, -11.4, -10.5, 0xb7a27a);
-    M.box(-7.4, -5, f, f + 0.5, -9.2, -8.3, 0x8d5b45); M.box(-5.6, -4.9, f, f + 0.9, -6.6, -5.6, P.oakDark);
-    for (const z of [-12.4, -9.6]) M.box(-14.1, -12.2, f, f + 0.48, z, z + 1.5, P.oak, { top: 0xb7c3cf });
+    M.box(-9.4, -5, f, f + 0.88, -12.9, -12.3, P.white, { top: tint(P.concrete, 0.06) }); M.loose(() => { M.box(-8.2, -6.6, f, f + 0.76, -11.4, -10.5, 0xb7a27a); });
+    M.loose(() => { M.box(-7.4, -5, f, f + 0.5, -9.2, -8.3, 0x8d5b45); M.box(-5.6, -4.9, f, f + 0.9, -6.6, -5.6, P.oakDark); });
+    M.loose(() => { for (const z of [-12.4, -9.6]) M.box(-14.1, -12.2, f, f + 0.48, z, z + 1.5, P.oak, { top: 0xb7c3cf }); });
     // below: the tractor, crates, a table in the shade
     tractor(b, [X(-7), 0.05, -9.6], 0.15, { color: oneOf(b, 'tractor', [0xb23a2c, 0x3c6b94, 0xc4772f]) });
-    const crate = (x: number, yy: number, z: number, full: boolean) => M.box(x - 0.28, x + 0.28, yy, yy + 0.3, z - 0.2, z + 0.2, tint(P.stockadeTimber, 0.1), { top: full ? 0xe08a2c : SHADE });
+    const crate = (x: number, yy: number, z: number, full: boolean) => M.loose(() => { M.box(x - 0.28, x + 0.28, yy, yy + 0.3, z - 0.2, z + 0.2, tint(P.stockadeTimber, 0.1), { top: full ? 0xe08a2c : SHADE }); });
     for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) crate(-13.8 + i * 0.62, 0.05 + j * 0.31, -12.4, j === 2);
-    M.box(-12.8, -11.4, 0.72, 0.78, -7.4, -6.5, 0xb7a27a); for (const x of [-12.7, -11.5]) M.box(x - 0.04, x + 0.04, 0.05, 0.72, -7, -6.92, P.iron);
-    for (const x of [-13.2, -11]) M.box(x - 0.2, x + 0.2, 0.05, 0.48, -7.2, -6.8, shut);
+    M.loose(() => { M.box(-12.8, -11.4, 0.72, 0.78, -7.4, -6.5, 0xb7a27a); for (const x of [-12.7, -11.5]) M.box(x - 0.04, x + 0.04, 0.05, 0.72, -7, -6.92, P.iron); });
+    M.loose(() => { for (const x of [-13.2, -11]) M.box(x - 0.2, x + 0.2, 0.05, 0.48, -7.2, -6.8, shut); });
     lampPost(b, M, 1.2, -4.6, 4.2, 5.5);
     M.box(-9.5, -9.3, f - 0.32, f - 0.2, -8, -7.8, P.windowLit, { under: true }); b.light([X(-9.4), 0, -7.6], 4, 0xffdf9f);
 

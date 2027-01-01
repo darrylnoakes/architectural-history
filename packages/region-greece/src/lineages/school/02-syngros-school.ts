@@ -71,7 +71,7 @@ export const syngrosSchool: BuildingDef = {
           teacher(m, 0, s > 0 ? -2.55 : -2.3, 0, P.oak, 0.16);
         });
         m.pane(s > 0 ? '-z' : '+z', s > 0 ? YP - 0.2 : ZB + T, s * 9.5 - 1.1 + (s > 0 ? 0.9 : 0), s * 9.5 + 1.1 + (s > 0 ? 0.9 : 0), G + 1.1, G + 2.3, P.timberBlack, 0.04);
-        m.box(s * 10.4 - 0.7, s * 10.4 + 0.7, G, G + 0.76, -0.9, -0.1, P.oak); m.box(s * 7.3 - 0.5, s * 7.3 + 0.5, G, G + 1.9, YP + 0.05, YP + 0.45, P.oakDark);
+        m.loose(() => { m.box(s * 10.4 - 0.7, s * 10.4 + 0.7, G, G + 0.76, -0.9, -0.1, P.oak); m.box(s * 7.3 - 0.5, s * 7.3 + 0.5, G, G + 1.9, YP + 0.05, YP + 0.45, P.oakDark); });
         // ---- the classroom behind the portico
         const [r0, r1] = X(0, W0), [k0, k1] = X(0.1, W0);
         m.wall('x', ZB, ZB + T, r0, r1, G, H, win(U(BACK)), wall);

@@ -105,11 +105,13 @@ export const concreteCathedral: BuildingDef = {
         for (const x of [-3.5, -2.4, -1.3, 1.3, 2.4, 3.5]) { pane(b, 0.8, 1.6, P.gold, [x, F + 0.95, zs + 0.125]); pane(b, 0.42, 1.1, [P.frescoRed, P.egyptianBlue, P.frescoOchre][Math.abs(Math.round(x)) % 3], [x, F + 0.95, zs + 0.14]); }
         pane(b, 1.2, 2.4, P.bronze, [0, F, zs + 0.125]);
         altar(b, 0, -11.6, 1.7, F);
-        for (let i = 0; i < 6; i++) for (const s of [1, -1]) { b.box(2.7, 0.45, 0.42, P.oak, { at: [s * 2.35, F, -4.4 + i * 1.7], ...Q }); b.box(2.7, 0.45, 0.08, P.oak, { at: [s * 2.35, F + 0.45, -4.2 + i * 1.7], ...Q }); }
+        b.loose(() => { for (let i = 0; i < 6; i++) for (const s of [1, -1]) { b.box(2.7, 0.45, 0.42, P.oak, { at: [s * 2.35, F, -4.4 + i * 1.7], ...Q }); b.box(2.7, 0.45, 0.08, P.oak, { at: [s * 2.35, F + 0.45, -4.2 + i * 1.7], ...Q }); } });
         // the great chandelier
-        b.cyl(0.95, 0.1, P.gold, { at: [0, 5.4, ZD], segs: 12, ...Q });
-        for (let i = 0; i < 8; i++) b.box(0.12, 0.22, 0.12, P.windowLit, { at: [Math.sin(i * 0.785) * 0.9, 5.5, ZD + Math.cos(i * 0.785) * 0.9], ...Q });
-        b.box(0.05, 7.6, 0.05, P.iron, { at: [0, 5.5, ZD], ...Q });
+        b.loose(() => {
+          b.cyl(0.95, 0.1, P.gold, { at: [0, 5.4, ZD], segs: 12, ...Q });
+          for (let i = 0; i < 8; i++) b.box(0.12, 0.22, 0.12, P.windowLit, { at: [Math.sin(i * 0.785) * 0.9, 5.5, ZD + Math.cos(i * 0.785) * 0.9], ...Q });
+          b.box(0.05, 7.6, 0.05, P.iron, { at: [0, 5.5, ZD], ...Q });
+        });
         lamp(b, [0, 3.4, zs + 1], 4.6);
       }
       b.light([0, 0, ZP + 1.6], 3.4, 0xffe0b0);

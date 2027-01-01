@@ -78,19 +78,19 @@ export const laneRooms: BuildingDef = {
       const [ax, cx] = [X0 + 2.5 * RW, X0 + 3.5 * RW];
       bed(m, ax - 1.2, 0.06, -2, 1.0, 1.9, 0.16, 0x9c5a48);
       bed(m, ax - 0.1, 0.06, -2.05, 0.9, 1.8, 0.08, 0x6d7a8c);
-      m.box(ax + 0.8, ax + 1.7, 0.06, 0.62, -3.2, -2.7, P.oakDark);
+      m.loose(() => { m.box(ax + 0.8, ax + 1.7, 0.06, 0.62, -3.2, -2.7, P.oakDark); });
       jar(m, ax + 1.5, 0.06, -1.9, 0.75);
       jar(m, ax + 1.45, 0.06, -1.1, 0.55, tint(P.terracotta, 0.06));
-      m.turn([[0.12, 0], [0.28, 0.3], [0.2, 0.3]], 6, ax - 1.1, 0.06, 0.3, 0x6b4a3a);
+      m.loose(() => { m.turn([[0.12, 0], [0.28, 0.3], [0.2, 0.3]], 6, ax - 1.1, 0.06, 0.3, 0x6b4a3a); });
       table(m, cx - 1.0, 0.06, -2.5, 1.3, 0.7);
-      m.box(cx - 1.3, cx - 1.05, 0.8, 1.0, -2.6, -2.35, P.terracotta);
+      m.loose(() => { m.box(cx - 1.3, cx - 1.05, 0.8, 1.0, -2.6, -2.35, P.terracotta); });
       m.turn([[0.42, 0], [0.42, 0.16], [0.36, 0.16], [0.36, 0.3], [0, 0.34]], 7, cx + 0.9, 0.06, -0.3, roman); // a hand mill
       bed(m, cx + 1.1, 0.06, -2.1, 1.0, 1.9, 0.16, 0xa98a4a);
       m.rod([cx - 1.75, 2.3, -3.2], [cx - 1.75, 2.3, 0.6], 0.06, P.cedarBeam);
       m.stones('+z', W1, X0 + 2 * RW + 0.25, X0 + 4 * RW - 0.3, 0.1, 3.3, roman, 40, { w: 1.25, h: 0.55, share: 0.45 });
       for (const [f, x] of [['-x', X0], ['+x', -X0]] as const) m.stones(f, x, W1 + 0.1, ZF - 0.1, 0.1, 2.1, rub, 50, { w: 0.65, h: 0.33, share: 0.35 });
       // hearths, jars, the gutter, firewood and a bench of old blocks
-      for (let i = 0; i < 6; i++) m.rod([8.6 + (i % 3) * 0.17, 0.14 + Math.floor(i / 3) * 0.15, 2.0], [8.65 + (i % 3) * 0.17, 0.14 + Math.floor(i / 3) * 0.15, 3.1], 0.15, i % 2 ? P.oakDark : P.bark);
+      m.loose(() => { for (let i = 0; i < 6; i++) m.rod([8.6 + (i % 3) * 0.17, 0.14 + Math.floor(i / 3) * 0.15, 2.0], [8.65 + (i % 3) * 0.17, 0.14 + Math.floor(i / 3) * 0.15, 3.1], 0.15, i % 2 ? P.oakDark : P.bark); });
       m.box(1.0, 2.6, 0, 0.42, 2.0, 2.5, roman);
       for (const i of [0, 1, 3]) hearth(b, m, X0 + (i + 0.5) * RW + (i === 1 ? 0.55 : 1.2), 0.05, 3.1, i !== 0);
       jar(m, -10, 0.05, 2.4, 0.7);

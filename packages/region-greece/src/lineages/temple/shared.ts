@@ -51,7 +51,16 @@ export function wall(b: Builder, axis: 'x' | 'z', on: number, from: number, to: 
 
 /** A jar of offerings or a cup: a small turned pot. */
 export function pot(b: Builder, at: Vec3, h: number, color: number): void {
-  b.lathe([[h * 0.18, 0], [h * 0.38, h * 0.42], [h * 0.16, h * 0.8], [h * 0.24, h]], color, { at, segs: 7, ...Q });
+  return b.loose(() => {
+    b.lathe([[h * 0.18, 0], [h * 0.38, h * 0.42], [h * 0.16, h * 0.8], [h * 0.24, h]], color, { at, segs: 7, ...Q });
+  });
+}
+
+/** A vessel set up in the open on a base, as a gift: it stands with the sanctuary. */
+export function votive(b: Builder, at: Vec3, h: number, color: number): void {
+  return b.lasting(() => {
+    b.lathe([[h * 0.18, 0], [h * 0.38, h * 0.42], [h * 0.16, h * 0.8], [h * 0.24, h]], color, { at, segs: 7, ...Q });
+  });
 }
 
 /** Squared blocks lying about: [x, z, length, turn]. */
@@ -61,7 +70,9 @@ export function blocks(b: Builder, list: [number, number, number, number][], y: 
 
 /** A drum of a column lying on its side. */
 export function drum(b: Builder, at: Vec3, r: number, len: number, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => b.log(r, len, color, { segs: 12, ...Q }));
+  return b.lasting(() => {
+    b.group({ at, rotY }, () => b.log(r, len, color, { segs: 12, ...Q }));
+  });
 }
 
 // ---------------------------------------------------------------- the Doric temple
@@ -163,17 +174,19 @@ export const ROOM_E = ZC + (DOOR_E + MID) / 2, ROOM_W = ZC + (DOOR_W + MID) / 2,
 
 /** A long altar for burnt offerings, along the front of the temple, with a step for the priest on its west side. */
 export function altar(b: Builder, stone: number, state: 'whole' | 'robbed'): void {
-  const z = 29.1;
-  b.box(9, 0.22, 2.6, tint(stone, -0.05), { at: [0, 0, z], ...Q });
-  if (state === 'whole') {
-    b.box(8.2, 0.85, 1.2, stone, { at: [0, 0.22, z + 0.35], ...Q });
-    b.box(8.5, 0.16, 1.45, tint(stone, 0.04), { at: [0, 1.07, z + 0.35], ...Q });
-    b.box(7.4, 0.24, 0.7, tint(stone, -0.03), { at: [0, 0.22, z - 0.75], ...Q });
-    b.box(5.6, 0.1, 0.9, ASH, { at: [0, 1.23, z + 0.35], ...Q });
-  } else {
-    b.box(3.1, 0.5, 1.2, stone, { at: [-2.4, 0.22, z + 0.35], ...Q });
-    blocks(b, [[1.6, z + 0.2, 1.2, 0.3], [3.4, z - 0.3, 1, -0.5]], 0.22, stone);
-  }
+  return b.lasting(() => {
+    const z = 29.1;
+    b.box(9, 0.22, 2.6, tint(stone, -0.05), { at: [0, 0, z], ...Q });
+    if (state === 'whole') {
+      b.box(8.2, 0.85, 1.2, stone, { at: [0, 0.22, z + 0.35], ...Q });
+      b.box(8.5, 0.16, 1.45, tint(stone, 0.04), { at: [0, 1.07, z + 0.35], ...Q });
+      b.box(7.4, 0.24, 0.7, tint(stone, -0.03), { at: [0, 0.22, z - 0.75], ...Q });
+      b.box(5.6, 0.1, 0.9, ASH, { at: [0, 1.23, z + 0.35], ...Q });
+    } else {
+      b.box(3.1, 0.5, 1.2, stone, { at: [-2.4, 0.22, z + 0.35], ...Q });
+      blocks(b, [[1.6, z + 0.2, 1.2, 0.3], [3.4, z - 0.3, 1, -0.5]], 0.22, stone);
+    }
+  });
 }
 
 // ---------------------------------------------------------------- the temple as a ruin

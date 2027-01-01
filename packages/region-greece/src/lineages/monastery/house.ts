@@ -39,16 +39,16 @@ export function house(b: Builder, s: State): void {
   // ---- south: stores, stable and olive press below, cells above. In the cutaway only the ground floor is left
   wing(b, { ...two, tile: nun ? P.marseillesTile : tile, at: [g, 0, zn], rotY: -SOUTH, L: LN, n: 6, roof: ruin ? 'none' : 'tile', gallery: ruin ? undefined : [-LN / 2, LN / 2], open: cut ? 'plan' : 0, seed: 5,
     room: ruin ? undefined : (x, i, w, y) => {
-      if (nun) { if (i % 2) cell(b, x, y, w - 1, P.whiteRender); else { b.box(2.2, 0.75, 0.85, P.pine, { at: [x, y, -2.2], ...Q }); for (const k of [-0.7, 0.7]) b.box(0.42, 0.45, 0.42, P.oakSilver, { at: [x + k, y, -1.2], ...Q }); } return; }
+      if (nun) { if (i % 2) cell(b, x, y, w - 1, P.whiteRender); else b.loose(() => { b.box(2.2, 0.75, 0.85, P.pine, { at: [x, y, -2.2], ...Q }); for (const k of [-0.7, 0.7]) b.box(0.42, 0.45, 0.42, P.oakSilver, { at: [x + k, y, -1.2], ...Q }); }); return; }
       if (i === 3) press(b, x, -2.4);
       else if (i === 2) b.crushBasin(0.85, { at: [x - 0.3, y, -2.1], stone: P.citadelStone, wood: P.oakSilver });
-      else if (i > 3) for (const k of [-1.3, 0, 1.3]) b.lathe([[0.16, 0], [0.45, 0.62], [0.42, 0.95], [0.24, 1.1], [0.29, 1.22], [0, 1.2]], tint(P.terracotta, k ? -0.04 : 0.02), { at: [x + k, y, -2.9], segs: 8, ...Q });
+      else if (i > 3) b.loose(() => { for (const k of [-1.3, 0, 1.3]) b.lathe([[0.16, 0], [0.45, 0.62], [0.42, 0.95], [0.24, 1.1], [0.29, 1.22], [0, 1.2]], tint(P.terracotta, k ? -0.04 : 0.02), { at: [x + k, y, -2.9], segs: 8, ...Q }); });
       else b.box(w - 1.2, 0.5, 0.7, TIMBER, { at: [x, y, -3.2], ...Q });
     } });
   // ---- west, on both sides of the gate
   const school = (x: number, i: number, w: number, y: number) => {
     if (i > 2) return;
-    for (const z of [-1.3, -2.3]) { b.box(w - 0.9, 0.08, 0.36, P.pine, { at: [x, y + 0.72, z], ...Q }); b.box(w - 0.9, 0.08, 0.26, tint(P.pine, -0.08), { at: [x, y + 0.42, z + 0.42], ...Q }); for (const k of [-1, 1]) b.box(0.08, 0.72, 0.7, P.oak, { at: [x + k * (w / 2 - 0.6), y, z + 0.2], ...Q }); }
+    b.loose(() => { for (const z of [-1.3, -2.3]) { b.box(w - 0.9, 0.08, 0.36, P.pine, { at: [x, y + 0.72, z], ...Q }); b.box(w - 0.9, 0.08, 0.26, tint(P.pine, -0.08), { at: [x, y + 0.42, z + 0.42], ...Q }); for (const k of [-1, 1]) b.box(0.08, 0.72, 0.7, P.oak, { at: [x + k * (w / 2 - 0.6), y, z + 0.2], ...Q }); } });
   };
   wing(b, { ...two, at: [-xf, 0, ZF - D], rotY: Math.PI, L: LF, n: 5, roof: 'tile', blind: true, open: cut && ruin ? 'plan' : 0, seed: 7, room: school });
   wing(b, { ...two, at: [xf, 0, ZF - D], rotY: Math.PI, L: LF, n: 5, roof: 'tile', blind: true, seed: 8 });
@@ -77,7 +77,7 @@ export function house(b: Builder, s: State): void {
     b.box(2.2, 0.08, 7.6, P.paving, { at: [0, 0.02, 9.7], ...Q });
     for (const z of [-4.6, 0]) {
       beds(b, 9.6, z, 3.4, 3.4, 3, P.leafDark);
-      for (let i = 0; i < 9; i++) b.cone(0.19, 0.24, [0xc24a5a, 0xe8b3b6, 0xb8303c][i % 3], { at: [8.3 + (i % 5) * 0.65, 0.32, z - 1.13 + (i % 3) * 1.13], segs: 5, ...Q });
+      b.lasting(() => { for (let i = 0; i < 9; i++) b.cone(0.19, 0.24, [0xc24a5a, 0xe8b3b6, 0xb8303c][i % 3], { at: [8.3 + (i % 5) * 0.65, 0.32, z - 1.13 + (i % 3) * 1.13], segs: 5, ...Q }); });
     }
     b.tree(3.2, { at: [9.4, 0, 9.4], color: P.citrusLeaf });
   }

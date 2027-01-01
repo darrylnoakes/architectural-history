@@ -1,5 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
-import { FL, Q, ROOM_E, ROOM_W, SW, XS, YC, YR, ZC, ZS, altar, beams, bx, hall, peristyle, pot, roof, steps } from './shared';
+import { FL, Q, ROOM_E, ROOM_W, SW, XS, YC, YR, ZC, ZS, altar, beams, bx, hall, peristyle, pot, roof, steps, votive } from './shared';
 
 /*
  * The Archaic temple at Corinth: 21.5 x 53.8 m on the top step, 23.9 x 56.2 on the ground, about 12.5 m
@@ -35,12 +35,16 @@ const def: BuildingDef = {
     hall(b, st, cut, { inner: true });
     // the eastern room: a base with a draped block; gifts along the walls
     b.box(2.6, 0.9, 2, P.citadelStone, { at: [0, FL, ZC - 1.8], ...Q });
-    b.box(1.1, 2.3, 0.9, P.frescoRed, { at: [0, FL + 0.9, ZC - 1.8], ...Q });
+    b.loose(() => {
+      b.box(1.1, 2.3, 0.9, P.frescoRed, { at: [0, FL + 0.9, ZC - 1.8], ...Q });
+    });
     for (let i = 0; i < 5; i++) pot(b, [-4.35, FL, ROOM_E - 5 + i * 2.6], 0.7 + (i % 2) * 0.35, i % 2 ? P.bronze : tint(P.terracotta, 0.05));
     // the western room, perhaps the treasury: chests and bronzes
     for (const [x, z] of [[-4.2, -2.6], [-4.2, 0.2], [3.9, 0]]) {
-      b.box(1.1, 0.65, 1.7, P.oakDark, { at: [x, FL, ROOM_W + z], ...Q });
-      b.box(1.16, 0.12, 1.76, P.bronze, { at: [x, FL + 0.65, ROOM_W + z], ...Q });
+      b.loose(() => {
+        b.box(1.1, 0.65, 1.7, P.oakDark, { at: [x, FL, ROOM_W + z], ...Q });
+        b.box(1.16, 0.12, 1.76, P.bronze, { at: [x, FL + 0.65, ROOM_W + z], ...Q });
+      });
     }
     for (const x of [-1, 0, 1]) pot(b, [x, FL, ROOM_W + 3.6], 0.9, P.bronze);
     b.deck(SW + 1.2, 54.4, FL, { at: [0, 0, ZC] });
@@ -50,11 +54,11 @@ const def: BuildingDef = {
     // ---- after 146 BC: the altar broken, tiles gone from the south slope, weeds on the steps
     if (!b.since(-146)) {
       altar(b, P.porosStone, 'whole');
-      for (const s of [1, -1]) { b.cyl(0.42, 0.5, P.citadelStone, { at: [s * 6.6, 0, 28.6], segs: 10, ...Q }); pot(b, [s * 6.6, 0.5, 28.6], 0.9, P.bronze); }
+      for (const s of [1, -1]) { b.cyl(0.42, 0.5, P.citadelStone, { at: [s * 6.6, 0, 28.6], segs: 10, ...Q }); votive(b, [s * 6.6, 0.5, 28.6], 0.9, P.bronze); }
     } else {
       altar(b, P.porosStone, 'robbed');
       for (const [u, z, w, d] of [[0.3, 14, 1.8, 3.2], [0.62, 4.5, 2.2, 2.4], [0.2, -9, 1.5, 4], [0.7, -16, 1.8, 2]]) hole(b, u, z, w, d);
-      for (const [x, z, r] of [[-7, 25.4, 0.5], [3.4, 25.2, 0.42], [11.2, 9, 0.5], [-11.2, -8, 0.55], [11.3, -14, 0.4], [8, 25.5, 0.36]]) b.blob(r, P.bathaScrub, { at: [x, FL * 0.55, z], stretch: [1.3, 0.8, 1.1], detail: 0, ...Q });
+      b.lasting(() => { for (const [x, z, r] of [[-7, 25.4, 0.5], [3.4, 25.2, 0.42], [11.2, 9, 0.5], [-11.2, -8, 0.55], [11.3, -14, 0.4], [8, 25.5, 0.36]]) b.blob(r, P.bathaScrub, { at: [x, FL * 0.55, z], stretch: [1.3, 0.8, 1.1], detail: 0, ...Q }); });
       b.box(2.6, 0.45, 0.8, tint(st, -0.08), { at: [9.4, 0, 27.4], rotY: 0.5, ...Q });
       bx(b, 4.4, 5.6, 0, 0.5, 27, 27.8, tint(P.porosStone, -0.04));
     }

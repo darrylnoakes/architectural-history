@@ -83,6 +83,8 @@ export function stageWall(b: Builder, o: { zf: number; y0: number; half: number;
 
 /** A plain draped block for a statue, never a likeness. */
 export function statue(b: Builder, at: Vec3, h: number, color: number = P.marble): void {
-  b.box(0.7, 0.8, 0.7, tint(color, -0.08), { at, ...Q });
-  b.cyl(h * 0.17, h, color, { at: [at[0], at[1] + 0.8, at[2]], rTop: h * 0.1, segs: 6, ...Q });
+  b.lasting(() => {
+    b.box(0.7, 0.8, 0.7, tint(color, -0.08), { at, ...Q });
+    b.cyl(h * 0.17, h, color, { at: [at[0], at[1] + 0.8, at[2]], rTop: h * 0.1, segs: 6, ...Q });
+  });
 }

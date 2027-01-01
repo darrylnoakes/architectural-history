@@ -42,8 +42,8 @@ export const pressInTheTower: BuildingDef = {
     M.box(tx - 2.4, tx - 0.1, 0.03, 0.4, 1.1, 3.2, P.cisternPlaster, { top: tint(P.cisternPlaster, 0.05) });
     b.screwPress({ at: [X(-9.25), 0.4, 2.1], stone: P.porosStone, wood: P.oak });
     M.rod([-10.3, 0.5, 2.3], [-11.5, 0.4, 2.3], 0.18, P.terracotta);
-    M.turn([[0.26, 0], [0.36, 0.3], [0.33, 0.36], [0, 0.3]], 8, -11.55, 0, 2.3, P.terracotta);
-    for (const [x, z] of [[-9.8, -1], [-8.7, -1.1], [-7.5, -1.1], [-6.4, -1]] as const) pithos(b, [X(x), 0.03, z], x, { h: 1.2, lid: x === -8.7 });
+    M.loose(() => { M.turn([[0.26, 0], [0.36, 0.3], [0.33, 0.36], [0, 0.3]], 8, -11.55, 0, 2.3, P.terracotta); });
+    b.loose(() => { for (const [x, z] of [[-9.8, -1], [-8.7, -1.1], [-7.5, -1.1], [-6.4, -1]] as const) pithos(b, [X(x), 0.03, z], x, { h: 1.2, lid: x === -8.7 }); });
     if (cut) figure(M, -7.6, 0.03, 1.7, -Math.PI / 2, P.frescoOchre, { arm: 0.66 });
     lamp(b, X(-6.2), 2.05, 2.2, 2.8);
 
@@ -61,14 +61,14 @@ export const pressInTheTower: BuildingDef = {
     }
     // the store, the living room, the byre
     for (const [x, z] of [[-9.6, -8.4], [-8.2, -8.4], [-9.6, -6.9], [-8.2, -6.9]] as const) pithos(b, [X(x), 0.03, z], 0, { h: 1.4, sunk: true, lid: x < -9 });
-    M.box(-7.4, -5.9, 0.03, 0.8, -4.2, -3, P.barleyField);
+    M.loose(() => { M.box(-7.4, -5.9, 0.03, 0.8, -4.2, -3, P.barleyField); });
     jar(M, -10, 0.03, -3.4, 0.7, P.terracotta); jar(M, -9.5, 0.03, -3.8, 0.6, tint(P.terracotta, -0.05));
     M.turn([[0.55, 0], [0.6, 0.08], [0.3, 0.1], [0, 0.08]], 8, -1.4, 0.03, -6.6, stone);
-    M.turn([[0.24, 0], [0.12, 0.26], [0, 0.42]], 5, -1.4, 0.1, -6.6, 0xd9813a);
+    M.loose(() => { M.turn([[0.24, 0], [0.12, 0.26], [0, 0.42]], 5, -1.4, 0.1, -6.6, 0xd9813a); });
     b.light([X(-1.4), 0, -6.4], 3.2, 0xff9a50);
-    M.box(-4.7, -3.2, 0.03, 0.5, -9.2, -7.4, wood, { top: P.reedMat });
-    M.box(0.6, 1.9, 0.03, 0.75, -9.1, -8.4, wood);
-    for (const x of [0.8, 1.2, 1.6]) jar(M, x, 0.75, -8.75, 0.28, P.terracotta);
+    M.loose(() => { M.box(-4.7, -3.2, 0.03, 0.5, -9.2, -7.4, wood, { top: P.reedMat }); });
+    M.loose(() => { M.box(0.6, 1.9, 0.03, 0.75, -9.1, -8.4, wood); });
+    M.loose(() => { for (const x of [0.8, 1.2, 1.6]) jar(M, x, 0.75, -8.75, 0.28, P.terracotta); });
     M.box(3.1, 8.2, 0.03, 0.5, -9.3, -8.5, tint(wood, 0.05), { top: P.barleyField });
     donkey(b, [X(4.4), 0.03, -6.6], Math.PI, {});
     goat(b, [X(6.9), 0.03, -6.4], 2.6, {});
@@ -85,13 +85,15 @@ export const pressInTheTower: BuildingDef = {
     M.box(6.1, 6.5, 0.4, 0.52, c1, c1 + 0.35, P.terracotta, { under: true });
     M.turn([[0.34, 0], [0.46, 0.34], [0.42, 0.38], [0.36, 0.28], [0, 0.28]], 9, 6.3, 0, c1 + 0.65, P.terracotta);
     b.collider(a1 - a0, c1 - c0, { at: [X((a0 + a1) / 2), 0, (c0 + c1) / 2] });
-    M.box(-4.6, -2.9, 0, 0.7, -2.6, -1.6, 0x7a6248); // brushwood
+    M.loose(() => { M.box(-4.6, -2.9, 0, 0.7, -2.6, -1.6, 0x7a6248); }); // brushwood
     jar(M, -4.4, 0, 2.6, 0.75, P.terracotta);
 
     // ---- the land: beans and barley, a few vines, old olives
     M.floor(-16.2, -2, 6.2, 16, 0.02, P.rendzinaSoil);
-    furrows(M, -16, -2.2, 6.4, 10.6, 0.9, 0.3, P.leaf, 'x', 0.03);
-    furrows(M, -16, -2.2, 11.2, 15.8, 0.95, 0.42, P.barleyField, 'x', 0.03);
+    M.lasting(() => {
+      furrows(M, -16, -2.2, 6.4, 10.6, 0.9, 0.3, P.leaf, 'x', 0.03);
+      furrows(M, -16, -2.2, 11.2, 15.8, 0.95, 0.42, P.barleyField, 'x', 0.03);
+    });
     M.floor(3.2, 16.2, 6.2, 16, 0.02, P.rendzinaSoil);
     for (let k = 0; k < 3; k++) vineRow(b, 11.6, [X(9.7), 0.02, 7.8 + k * 2.8], 0, { spacing: 2.1, seed: b.seed + k });
     for (const [k, [x, z, q]] of ([[-14, -8, 5], [13, -8.4, 4.6], [13.2, 0.4, 4.2], [-2, -13.4, 4.2]] as const).entries()) if (k < 2 || maybe(b, `olive${k}`, 0.6)) oliveTree(b, q, [X(x), 0, z], { ancient: k !== 2, seed: b.seed + 7 + k });

@@ -144,7 +144,7 @@ export const cathedral: BuildingDef = {
       for (const px of [-1.75, -0.95, 0.95, 1.75]) { pane(b, 0.66, 1.7, P.gold, [px, FL + 1.1, zs + 0.115]); pane(b, 0.36, 1.2, Math.abs(px) > 1 ? P.frescoRed : P.egyptianBlue, [px, FL + 1.1, zs + 0.13]); }
       pane(b, 0.95, 2.3, tint(P.oak, -0.05), [0, FL, zs + 0.115]);
       altar(b, 0, Z0 + 1.6, 1.4, FL);
-      for (let i = 0; i < 4; i++) for (const s of [1, -1]) b.box(1.7, 0.5, 0.4, P.oak, { at: [s * 1.35, FL, 3.2 + i * 1.7], ...Q });
+      b.loose(() => { for (let i = 0; i < 4; i++) for (const s of [1, -1]) b.box(1.7, 0.5, 0.4, P.oak, { at: [s * 1.35, FL, 3.2 + i * 1.7], ...Q }); });
       for (const z of [2, 7]) lamp(b, [0, 4.4, z], 3.6);
       for (const z of [2.2, 5.2, 8.2, 11.2]) { b.box(NV * 2, 0.2, 0.18, P.oak, { at: [0, HN - 1.5, z], ...Q }); b.beam([NV, HN - 1.4, z], [0, HN + 0.62, z], 0.14, 0.16, P.oak, Q); }
     }

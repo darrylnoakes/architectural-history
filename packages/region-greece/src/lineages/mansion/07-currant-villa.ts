@@ -134,16 +134,20 @@ export const currantVilla: BuildingDef = {
         // pictures as plain fields of colour, a bench, a plinth
         const pics = [P.frescoRed, P.egyptianBlue, P.frescoOchre, P.vineLeaf, P.black, P.citrusLeaf];
         [y1, y2].forEach((y, f) => { for (let i = 0; i < 3; i++) { const p = [5.1, 6.5][i % 2] ?? 5.1, z = [-1.4, 2.0, 3.0][i], w = 0.9 + (i % 2) * 0.3; if (i < 2) { b.panel(w + 0.12, 1.12, P.black, { at: [p, y + 1.2, 0.8], facing: '+z', depth: 0.04 }); b.panel(w, 1.0, pics[(i + f * 2) % 6], { at: [p, y + 1.26, 0.8], facing: '+z', depth: 0.055 }); } b.panel(0.92, 1.3, P.black, { at: [xc + 0.12, y + 1.1, z], facing: '+x', depth: 0.04 }); b.panel(0.8, 1.18, tint(pics[(i * 2 + f + 1) % 6], 0.08), { at: [xc + 0.12, y + 1.16, z], facing: '+x', depth: 0.055 }); } b.box(1.8, 0.45, 0.45, P.oak, { at: [5.2, y + 0.03, 3.2], ...Q }); });
-        b.box(0.5, 1.1, 0.5, P.white, { at: [5.2, y1 + 0.03, -2.2], ...Q }); b.blob(0.28, P.marble, { at: [5.2, y1 + 1.35, -2.2], detail: 0, ...Q });
+        b.loose(() => { b.box(0.5, 1.1, 0.5, P.white, { at: [5.2, y1 + 0.03, -2.2], ...Q }); b.blob(0.28, P.marble, { at: [5.2, y1 + 1.35, -2.2], detail: 0, ...Q }); });
       } else {
         carpet(b, rect(3.6, 6.8, 1.6, 5.0), y1 + 0.04, P.frescoRed, P.frescoOchre);
-        b.box(0.7, 0.42, 1.8, P.frescoOchre, { at: [3.2, y1 + 0.03, 2.2], ...Q }); b.box(0.18, 0.5, 1.8, tint(P.frescoOchre, -0.05), { at: [2.95, y1 + 0.45, 2.2], ...Q });
-        b.box(1.5, 1.15, 0.6, P.oakDark, { at: [6.2, y1 + 0.03, 1.15], ...Q }); b.box(1.4, 0.06, 0.24, P.white, { at: [6.2, y1 + 0.78, 1.55], ...Q });
-        b.cyl(0.5, 0.05, P.oakDark, { at: [5.2, y1 + 0.75, 3.3], segs: 10, ...Q }); b.cyl(0.07, 0.72, P.oakDark, { at: [5.2, y1 + 0.04, 3.3], segs: 6, ...Q });
+        b.loose(() => {
+          b.box(0.7, 0.42, 1.8, P.frescoOchre, { at: [3.2, y1 + 0.03, 2.2], ...Q }); b.box(0.18, 0.5, 1.8, tint(P.frescoOchre, -0.05), { at: [2.95, y1 + 0.45, 2.2], ...Q });
+          b.box(1.5, 1.15, 0.6, P.oakDark, { at: [6.2, y1 + 0.03, 1.15], ...Q }); b.box(1.4, 0.06, 0.24, P.white, { at: [6.2, y1 + 0.78, 1.55], ...Q });
+          b.cyl(0.5, 0.05, P.oakDark, { at: [5.2, y1 + 0.75, 3.3], segs: 10, ...Q }); b.cyl(0.07, 0.72, P.oakDark, { at: [5.2, y1 + 0.04, 3.3], segs: 6, ...Q });
+        });
         // the counting room: a desk, a safe, sample boxes of currants
-        b.box(1.7, 0.76, 0.8, P.oakDark, { at: [5.0, y1 + 0.03, -2.0], ...Q }); b.box(0.8, 1.2, 0.7, P.castIron, { at: [6.7, y1 + 0.03, -3.5], ...Q });
-        for (let i = 0; i < 4; i++) { b.box(0.34, 0.12, 0.26, P.oak, { at: [4.4 + i * 0.4, y1 + 0.79, -2.0], ...Q }); b.box(0.28, 0.02, 0.2, i % 2 ? P.black : 0x3a2430, { at: [4.4 + i * 0.4, y1 + 0.9, -2.0], ...Q }); }
-        for (const [x, z, c] of [[6.0, 2.3, P.white], [6.0, -2.7, tint(P.egyptianBlue, 0.12)]] as const) { b.box(1.5, 0.5, 2.0, P.castIron, { at: [x, y2, z], ...Q }); b.box(1.44, 0.16, 1.9, c, { at: [x, y2 + 0.5, z], ...Q }); b.box(1.2, 0.12, 0.4, P.white, { at: [x, y2 + 0.66, z - 0.7], ...Q }); }
+        b.loose(() => {
+          b.box(1.7, 0.76, 0.8, P.oakDark, { at: [5.0, y1 + 0.03, -2.0], ...Q }); b.box(0.8, 1.2, 0.7, P.castIron, { at: [6.7, y1 + 0.03, -3.5], ...Q });
+          for (let i = 0; i < 4; i++) { b.box(0.34, 0.12, 0.26, P.oak, { at: [4.4 + i * 0.4, y1 + 0.79, -2.0], ...Q }); b.box(0.28, 0.02, 0.2, i % 2 ? P.black : 0x3a2430, { at: [4.4 + i * 0.4, y1 + 0.9, -2.0], ...Q }); }
+          for (const [x, z, c] of [[6.0, 2.3, P.white], [6.0, -2.7, tint(P.egyptianBlue, 0.12)]] as const) { b.box(1.5, 0.5, 2.0, P.castIron, { at: [x, y2, z], ...Q }); b.box(1.44, 0.16, 1.9, c, { at: [x, y2 + 0.5, z], ...Q }); b.box(1.2, 0.12, 0.4, P.white, { at: [x, y2 + 0.66, z - 0.7], ...Q }); }
+        });
       }
       b.light([5.2, 0, 3.2], 3.6, 0xffc880);
     }
@@ -170,7 +174,7 @@ export const currantVilla: BuildingDef = {
     for (const [x0, x1, z0, z1] of [[-10.6, 0.2, 9.9, 11.8], [4.6, 10.6, 10.6, 11.8]] as const) f.rect(P.terraRossa, 0, x0, x1, z0, z1).frame(P.porosStone, 1, x0, x1, z0, z1, 0.14);
     f.put(b, [0, 0.03, 0]);
     datePalm(b, 9.0, [-9.4, 0, 10.6], { seed: 3, fronds: 11 }); datePalm(b, 7.6, [9.6, 0, 11.0], { seed: 8, fronds: 11 }); datePalm(b, 8.2, [-9.9, 0, -8.8], { seed: 4, fronds: 9 }); datePalm(b, 6.4, [9.7, 0, -5.6], { seed: 6, fronds: 9 });
-    for (let i = 0; i < 6; i++) b.blob(0.5, i % 2 ? P.citrusLeaf : P.vineLeaf, { at: [-7.8 + i * 1.5, 0.25, 11.0], detail: 0, stretch: [1.1, 0.8, 0.9], ...Q });
+    b.lasting(() => { for (let i = 0; i < 6; i++) b.blob(0.5, i % 2 ? P.citrusLeaf : P.vineLeaf, { at: [-7.8 + i * 1.5, 0.25, 11.0], detail: 0, stretch: [1.1, 0.8, 0.9], ...Q }); });
     oilLamp(b, [dx, P0 + 2.4, V.z0 + 0.3], 2.8);
 
     // ---- what changes: shutters, slogans, the gallery
@@ -178,14 +182,16 @@ export const currantVilla: BuildingDef = {
     if (war) {
       const m = (x: number, y: number, w: number, h: number, r: number) => b.box(w, h, 0.02, P.sloganRed, { at: [x, y, zr + 0.21], rot: [0, 0, r], ...Q });
       for (const [x0, n] of [[-9.4, 7], [5.2, 6]] as const) for (let i = 0; i < n; i++) { m(x0 + i * 0.62, 0.25, 0.09, 0.42, i % 2 ? 0.25 : -0.12); m(x0 + i * 0.62 + 0.2, 0.25 + (i % 3) * 0.17, 0.32, 0.08, i % 3 ? 0.1 : -0.35); }
-      b.box(1.5, 1.6, 0.12, P.oakSilver, { at: [1.0, 0, 11.0], rotY: 0.3, ...Q }); b.box(0.5, 1.5, 0.5, P.oakSilver, { at: [4.5, 0, 9.8], ...Q });
+      b.loose(() => { b.box(1.5, 1.6, 0.12, P.oakSilver, { at: [1.0, 0, 11.0], rotY: 0.3, ...Q }); b.box(0.5, 1.5, 0.5, P.oakSilver, { at: [4.5, 0, 9.8], ...Q }); });
     }
     if (after) {
       // whitewash over the slogans, washing on a line, a wireless aerial
       for (const [x, w] of [[-7.4, 4.9], [6.9, 4.2]] as const) b.box(w, 0.62, 0.02, P.whiteRender, { at: [x, 0.16, zr + 0.21], ...Q });
       for (const x of [-9.2, -3.4]) b.box(0.1, 2.0, 0.1, P.oakSilver, { at: [x, 0, -7.6], ...Q });
-      b.beam([-9.2, 1.95, -7.6], [-3.4, 1.95, -7.6], 0.02, 0.02, P.iron, Q);
-      for (let i = 0; i < 5; i++) b.box(0.8, 0.9 + (i % 2) * 0.25, 0.03, [P.white, tint(P.egyptianBlue, 0.25), P.white, P.frescoOchre, P.white][i], { at: [-8.5 + i * 1.1, 1.93 - 0.9 - (i % 2) * 0.25, -7.6], ...Q });
+      b.loose(() => {
+        b.beam([-9.2, 1.95, -7.6], [-3.4, 1.95, -7.6], 0.02, 0.02, P.iron, Q);
+        for (let i = 0; i < 5; i++) b.box(0.8, 0.9 + (i % 2) * 0.25, 0.03, [P.white, tint(P.egyptianBlue, 0.25), P.white, P.frescoOchre, P.white][i], { at: [-8.5 + i * 1.1, 1.93 - 0.9 - (i % 2) * 0.25, -7.6], ...Q });
+      });
       b.box(0.05, 2.6, 0.05, P.iron, { at: [-1.4, y3 + 3.1, -1.6], ...Q }); b.box(1.2, 0.04, 0.04, P.iron, { at: [-1.4, y3 + 5.4, -1.6], ...Q });
     }
     if (gallery) {

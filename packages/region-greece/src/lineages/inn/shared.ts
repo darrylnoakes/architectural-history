@@ -37,7 +37,8 @@ export const TURN: Record<Side, number> = { '+z': 0, '+x': Math.PI / 2, '-z': Ma
 export type Gap = [p: number, w: number, sill: number, h: number];
 
 export class Bag {
-  private sets = new Map<string, { c: number; glow?: boolean; pos: number[] }>();
+  private sets = new Map<string, { c: number; glow?: boolean; fate: '' | 'loose' | 'lasting'; pos: number[] }>();
+  private fate: '' | 'loose' | 'lasting' = '';
   private m = new THREE.Matrix4();
   private v = new THREE.Vector3();
   /** With `h` -1 everything is drawn as its mirror image in x. */
@@ -50,10 +51,24 @@ export class Bag {
     fn();
     this.m = keep;
   }
+  /** What `fn` draws is goods or furniture: the ruin clears it. */
+  loose(fn: () => void): void {
+    const keep = this.fate;
+    this.fate = 'loose';
+    fn();
+    this.fate = keep;
+  }
+  /** What `fn` draws stands whole in the ruin. Loose wins when the two are nested. */
+  lasting(fn: () => void): void {
+    const keep = this.fate;
+    this.fate = keep || 'lasting';
+    fn();
+    this.fate = keep;
+  }
   tri(p: V, q: V, r: V, c: number, glow?: boolean): void {
-    const k = `${c}|${glow ?? ''}`;
+    const k = `${c}|${glow ?? ''}|${this.fate}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, glow, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, glow, fate: this.fate, pos: [] }));
     for (const a of this.h > 0 ? [p, q, r] : [p, r, q]) {
       this.v.set(a[0], a[1], a[2]).applyMatrix4(this.m);
       s.pos.push(this.v.x * this.h, this.v.y, this.v.z);
@@ -131,19 +146,25 @@ export class Bag {
   }
   /** A bed or couch, its head at -x: a frame, a mattress and a pillow. */
   bed(x: number, y: number, z: number, rot: number, frame: number, cover: number, w = 0.9, l = 1.95, h = 0.42): void {
-    this.at(x, y, z, () => {
+    this.loose(() => this.at(x, y, z, () => {
       this.box(-l / 2, l / 2, 0, h, -w / 2, w / 2, frame);
       this.box(-l / 2 + 0.06, l / 2 - 0.06, h, h + 0.12, -w / 2 + 0.05, w / 2 - 0.05, cover);
       this.box(-l / 2 + 0.08, -l / 2 + 0.42, h + 0.12, h + 0.24, -w / 2 + 0.12, w / 2 - 0.12, P.linenSail);
-    }, rot);
+    }, rot));
   }
   flush(b = this.b): void {
-    for (const { c, glow, pos } of this.sets.values()) {
+    // what stands is made in one call, so that the ruin judges a tree's trunk and crown as one thing
+    const standing: (() => void)[] = [];
+    for (const { c, glow, fate, pos } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
-      b.add(g, c, { jitter: false, ...(glow === undefined ? {} : { glow }) });
+      const add = (): void => { b.add(g, c, { jitter: false, ...(glow === undefined ? {} : { glow }) }); };
+      if (fate === 'lasting') standing.push(add);
+      else if (fate) b[fate](add);
+      else add();
     }
+    if (standing.length) b.lasting(() => { for (const f of standing) f(); });
     this.sets.clear();
   }
 }
@@ -224,16 +245,20 @@ export function ringRoof(B: Bag, o: RingRoofOpts): void {
 
 /** A few plain people: a robe, a head, a hat or hood. [x, y, z, robe, head]. */
 export function people(b: Builder, list: [number, number, number, number, number?][]): void {
-  for (const [x, y, z, c, hat] of list) {
-    b.cyl(0.23, 1.35, c, { at: [x, y, z], rTop: 0.15, segs: 6, ...Q });
-    b.cyl(0.12, 0.26, 0xb98a68, { at: [x, y + 1.36, z], segs: 5, ...Q });
-    if (hat !== undefined) b.cone(0.16, 0.16, hat, { at: [x, y + 1.56, z], segs: 5, ...Q });
-  }
+  return b.loose(() => {
+    for (const [x, y, z, c, hat] of list) {
+      b.cyl(0.23, 1.35, c, { at: [x, y, z], rTop: 0.15, segs: 6, ...Q });
+      b.cyl(0.12, 0.26, 0xb98a68, { at: [x, y + 1.36, z], segs: 5, ...Q });
+      if (hat !== undefined) b.cone(0.16, 0.16, hat, { at: [x, y + 1.56, z], segs: 5, ...Q });
+    }
+  });
 }
 
 /** A lit oil lamp hanging on a chain from `top`, with its pool of light on the floor at height `floor`. */
 export function oilLamp(b: Builder, x: number, y: number, z: number, top: number, floor: number, r = 2.6): void {
-  b.box(0.025, top - y, 0.025, P.bronze, { at: [x, y, z], ...Q });
-  b.cyl(0.1, 0.07, P.bronze, { at: [x, y - 0.06, z], segs: 6, rTop: 0.13, ...Q }).cone(0.05, 0.13, P.windowLit, { at: [x, y + 0.01, z + 0.08], segs: 4, ...Q });
-  b.light([x, floor, z], r, 0xffbf7a);
+  return b.loose(() => {
+    b.box(0.025, top - y, 0.025, P.bronze, { at: [x, y, z], ...Q });
+    b.cyl(0.1, 0.07, P.bronze, { at: [x, y - 0.06, z], segs: 6, rTop: 0.13, ...Q }).cone(0.05, 0.13, P.windowLit, { at: [x, y + 0.01, z + 0.08], segs: 4, ...Q });
+    b.light([x, floor, z], r, 0xffbf7a);
+  });
 }

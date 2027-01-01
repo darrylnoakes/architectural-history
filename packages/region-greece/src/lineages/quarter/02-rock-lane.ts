@@ -63,12 +63,12 @@ export const rockLane: BuildingDef = {
           for (let q = 0; q < 4; q++) { const x = a + 1 + (q * (w - 2)) / 3; m.box(x - 0.08, x + 0.08, yf - 0.38, yf - 0.2, z0 + T, z1 - 0.2, P.cedarBeam, { under: true, top: false }); }
           for (const [x, q] of [[a + 1.2, 1.15], [a + 2.2, 1.0], [a + 3.0, 0.8]]) jar(m, x, y + 0.05, z0 + 2.2, q);
           m.box(d - 2.4, d - 0.7, y + 0.05, y + 0.6, z0 + 1.9, z0 + 2.6, P.oakDark); // manger
-          m.box(d - 2.3, d - 0.8, y + 0.6, y + 0.8, z0 + 1.95, z0 + 2.55, P.thatch);
+          m.loose(() => { m.box(d - 2.3, d - 0.8, y + 0.6, y + 0.8, z0 + 1.95, z0 + 2.55, P.thatch); });
           ladder(m, a + 4.1, [y + 0.05, z1 - 1.2], [yf + 0.3, z1 - 2.2], 5);
         }
         if (full) {
           bed(m, a + 1.4, yf, z0 + 1.7, 1.4, 1.9, 0.35, 0x8f4e46);
-          m.box(d - 1.7, d - 0.7, yf, yf + 0.55, z0 + 0.6, z0 + 1.2, P.cedarBeam);
+          m.loose(() => { m.box(d - 1.7, d - 0.7, yf, yf + 0.55, z0 + 0.6, z0 + 1.2, P.cedarBeam); });
           table(m, a + w * 0.55, yf, z0 + 2.7, 1.1, 0.8, P.cedarBeam, 0.45);
           hearth(b, m, d - 1.2, yf, z1 - 1.6);
           m.pane('+z', z0 + T, a + w * 0.45, a + w * 0.45 + 0.5, yf + 0.9, yf + 1.5, 0xb9c4c4, 0.03);
@@ -108,7 +108,7 @@ export const rockLane: BuildingDef = {
       const life = Math.floor(t('yard', i) * 4);
       if (life === 0 || (hero && i === 1)) tree(m, 'round', s * 10.4, y, z0 + 0.5, 2.7, i, P.vineLeaf);
       else if (life === 1) { jar(m, s * 9.4, y, z0 + 0.6, 0.8); jar(m, s * 10.2, y, z0 + 0.4, 0.6); }
-      else if (life === 2) for (let q = 0; q < 5; q++) m.rod([s * 9.3 + q * 0.16, y + 0.08 + (q % 2) * 0.12, z0], [s * 9.3 + q * 0.16, y + 0.08 + (q % 2) * 0.12, z0 + 1.1], 0.15, P.bark);
+      else if (life === 2) m.loose(() => { for (let q = 0; q < 5; q++) m.rod([s * 9.3 + q * 0.16, y + 0.08 + (q % 2) * 0.12, z0], [s * 9.3 + q * 0.16, y + 0.08 + (q % 2) * 0.12, z0 + 1.1], 0.15, P.bark); });
     };
 
     batch(b, (m) => {

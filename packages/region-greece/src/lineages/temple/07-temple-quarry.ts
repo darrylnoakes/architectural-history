@@ -38,8 +38,12 @@ const def: BuildingDef = {
     b.cyl(1.2, 0.05, tint(P.limewash, -0.1), { at: [kx, 1.5, kz], segs: 12, ...Q });
     b.box(1.5, 1.35, 0.7, tint(P.rubble, 0.03), { at: [kx, 0, kz + 1.95], ...Q });
     b.box(0.75, 0.95, 0.05, SHADE, { at: [kx, 0.05, kz + 2.31], ...Q });
-    for (const [x, z, r] of [[5, 21.6, 0.75], [4.4, 20.4, 0.5]]) b.cyl(r, r * 0.6, P.limewash, { at: [x, 0.42, z], rTop: 0.1, segs: 8, ...Q });
-    for (let i = 0; i < 7; i++) b.group({ at: [10.9 + (i % 2) * 0.1, 0.42 + Math.floor(i / 3) * 0.24, 17.6 + (i % 3) * 0.34], rotY: 0.05 * i }, () => b.log(0.12, 1.7, P.oak, { segs: 6, axis: 'x', ...Q }));
+    b.loose(() => {
+      for (const [x, z, r] of [[5, 21.6, 0.75], [4.4, 20.4, 0.5]]) b.cyl(r, r * 0.6, P.limewash, { at: [x, 0.42, z], rTop: 0.1, segs: 8, ...Q });
+    });
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) b.group({ at: [10.9 + (i % 2) * 0.1, 0.42 + Math.floor(i / 3) * 0.24, 17.6 + (i % 3) * 0.34], rotY: 0.05 * i }, () => b.log(0.12, 1.7, P.oak, { segs: 6, axis: 'x', ...Q }));
+    });
     // blocks set out for loading, a drum half cut up, a cart
     blocks(b, [[-0.4, 24.2, 1.5, 0], [1.4, 24.1, 1.4, 0.06], [3, 24.3, 1.3, -0.04], [-0.3, 25.4, 1.4, 0.03], [1.5, 25.3, 1.6, 0], [2.4, 22.6, 1.2, 0.5]], 0.14, st, 0.6);
     blocks(b, [[0.5, 24.2, 1.4, 0.04]], 0.74, st, 0.6);
@@ -53,10 +57,12 @@ const def: BuildingDef = {
     for (const [x, low] of [[hx0 - 0.4, false], [hx1 + 0.4, true]] as const) wall(b, 'z', x, hz0, hz1, 0.42, cut && low ? 1 : 2.6, 0.5, P.rubble, { foot: 0.6, footColor: st });
     if (!cut) b.tileRoof(hx1 - hx0 + 1.5, 4.7, 0.9, P.coppi, { at: [(hx0 + hx1) / 2, 2.75, (hz0 + hz1) / 2 + 0.1], form: 'shed', high: '-z', system: 'laconian', detail: 'low', overhang: 0.1, wall: P.rubble, ...Q });
     else for (let i = 0; i < 4; i++) b.beam([hx0 + i * 1.33, 3.6, hz0], [hx0 + i * 1.33, 2.8, hz1], 0.12, 0.12, P.oak, Q);
-    b.box(1.7, 0.4, 0.9, P.oakDark, { at: [hx0 + 1.1, 0.42, hz0 + 1.5], ...Q });
-    b.box(0.8, 0.5, 0.6, st, { at: [hx1 - 0.4, 0.42, hz0 + 1.8], ...Q });
+    b.loose(() => {
+      b.box(1.7, 0.4, 0.9, P.oakDark, { at: [hx0 + 1.1, 0.42, hz0 + 1.5], ...Q });
+      b.box(0.8, 0.5, 0.6, st, { at: [hx1 - 0.4, 0.42, hz0 + 1.8], ...Q });
+    });
     // scrub and an olive
-    for (const [x, z, r] of [[7, -14, 0.6], [-7, 6, 0.5], [2, -6, 0.45], [-3, 12, 0.6], [10.5, -4, 0.5], [-10.9, 21, 0.55], [3, 14.4, 0.4]]) b.blob(r, P.bathaScrub, { at: [x, 0.3, z], stretch: [1.3, 0.75, 1.1], detail: 0, ...Q });
+    b.lasting(() => { for (const [x, z, r] of [[7, -14, 0.6], [-7, 6, 0.5], [2, -6, 0.45], [-3, 12, 0.6], [10.5, -4, 0.5], [-10.9, 21, 0.55], [3, 14.4, 0.4]]) b.blob(r, P.bathaScrub, { at: [x, 0.3, z], stretch: [1.3, 0.75, 1.1], detail: 0, ...Q }); });
     oliveTree(b, 4.6, [-8.4, 0.1, 15], { ancient: true });
     if (!b.since(1500)) {
       goat(b, [0.5, 0.42, 4], 0.8, { grazing: true });
@@ -115,7 +121,9 @@ function house(b: Builder, x: number, z: number, w: number, d: number, cut: bool
     } else {
       b.box(1.3, 0.75, 0.8, c, { at: [w / 2 - 1.3, y, -d / 2 + 0.85], ...Q });
       b.box(0.8, 0.1, 0.5, 0x55504a, { at: [w / 2 - 1.3, y + 0.05, -d / 2 + 1.4], ...Q });
-      b.box(2, 0.3, 1.3, P.frescoRed, { at: [-w / 2 + 1.6, y, -d / 2 + 1.2], ...Q });
+      b.loose(() => {
+        b.box(2, 0.3, 1.3, P.frescoRed, { at: [-w / 2 + 1.6, y, -d / 2 + 1.2], ...Q });
+      });
       b.beam([-w / 2, y + h + 0.05, -d / 2 + 0.25], [w / 2, y + h + 0.05, -d / 2 + 0.25], 0.18, 0.18, P.oak, Q);
     }
     b.collider(w, d, { at: [x, 0, z] });
@@ -127,5 +135,7 @@ function garden(b: Builder, x0: number, x1: number, z0: number, z1: number): voi
   for (const x of [x0, x1]) b.box(0.4, 0.9, z1 - z0, P.rubble, { at: [x, 0.42, (z0 + z1) / 2], ...Q });
   b.box(x1 - x0, 0.9, 0.4, P.rubble, { at: [(x0 + x1) / 2, 0.42, z1], ...Q });
   bx(b, x0 + 0.2, x1 - 0.2, 0.42, 0.5, z0 + 0.4, z1 - 0.2, P.rendzinaSoil);
+  b.lasting(() => {
   for (let i = 0; i < 5; i++) b.box(0.55, 0.3, z1 - z0 - 5, tint(P.bathaScrub, (i % 2) * 0.05), { at: [x0 + 1.4 + i * 1.7, 0.5, (z0 + z1) / 2 + 1.8], ...Q });
+  });
 }

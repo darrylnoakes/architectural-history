@@ -63,7 +63,9 @@ function cella(b: Builder, x: number, y: number, h: number, z0: number, z1: numb
   if (!cut) b.box(2.8, h * 0.68, 0.05, SHADE, { at: [0, y, door - t], ...Q });
   // the base for the image: a plain draped block
   b.box(3.4, 1.3, 1.8, P.marble, { at: [0, y, z0 + 2.6], ...Q });
-  for (const s of [-1, 0, 1]) b.box(0.8, s ? 1.7 : 2.1, 0.7, [P.frescoOchre, P.frescoRed, P.egyptianBlue][s + 1], { at: [s * 1.1, y + 1.3, z0 + 2.6], ...Q });
+  b.loose(() => {
+    for (const s of [-1, 0, 1]) b.box(0.8, s ? 1.7 : 2.1, 0.7, [P.frescoOchre, P.frescoRed, P.egyptianBlue][s + 1], { at: [s * 1.1, y + 1.3, z0 + 2.6], ...Q });
+  });
 }
 
 function first(b: Builder, cut: boolean): void {
@@ -94,7 +96,9 @@ function second(b: Builder, cut: boolean): void {
   for (const s of [1, -1]) {
     bx(b, s * (W / 2 - 1.5), s * (W / 2), 0, py - 0.3, zp, ZF, mb);
     bx(b, s * (W / 2 - 1.6), s * (W / 2 + 0.1), py - 0.3, py, zp, ZF + 0.1, tint(mb, 0.02));
-    b.lathe([[0.4, 0], [0.42, 0.12], [0.14, 0.3], [0.12, 1.1], [0.5, 1.35], [0.4, 1.4]], P.bronze, { at: [s * (W / 2 - 0.75), py, ZF - 0.8], segs: 9, ...Q });
+    b.lasting(() => {
+      b.lathe([[0.4, 0], [0.42, 0.12], [0.14, 0.3], [0.12, 1.1], [0.5, 1.35], [0.4, 1.4]], P.bronze, { at: [s * (W / 2 - 0.75), py, ZF - 0.8], segs: 9, ...Q });
+    });
   }
   b.stairs(W - 3, py, 4.8, 17, mb, { at: [0, 0, ZF - 2.4], ...Q });
   // six by twelve columns

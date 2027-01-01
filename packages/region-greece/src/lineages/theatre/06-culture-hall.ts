@@ -87,9 +87,13 @@ export const cultureHall: BuildingDef = {
         bx(b, -HX + 0.4, HX - 0.4, F, y + 0.02, z - 0.5, z + 0.5, tint(P.oak, -0.08));
         for (const [x0, x1] of [[-9, -3.6], [-2.6, 2.6], [3.6, 9]]) { bx(b, x0, x1, y, y + 0.45, z - 0.2, z + 0.22, red); bx(b, x0, x1, y + 0.45, y + 0.95, z + 0.16, z + 0.28, tint(red, -0.05)); }
       }
-      bx(b, -5.6, -4.2, 1.5, F + 6, ZS - 0.7, ZS - 0.5, red);
+      b.loose(() => {
+        bx(b, -5.6, -4.2, 1.5, F + 6, ZS - 0.7, ZS - 0.5, red);
+      });
       for (const z of [ZB + 2, ZB + 3.6, ZB + 5]) bx(b, -T + 0.6, 4, 10.6, 10.7, z, z + 0.08, P.steel);
-      bx(b, -4.6, 2, 7.4, 10.6, ZB + 2, ZB + 2.08, P.egyptianBlue);
+      b.loose(() => {
+        bx(b, -4.6, 2, 7.4, 10.6, ZB + 2, ZB + 2.08, P.egyptianBlue);
+      });
     }
     // ---- the square
     for (const x of [-15, -10, 0, 6, 15.4]) {

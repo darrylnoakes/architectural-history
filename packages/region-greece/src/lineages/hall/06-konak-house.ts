@@ -49,7 +49,7 @@ export const konakHouse: BuildingDef = {
     b.box(1.1, 2.0, 0.08, wood, { at: [-2.2, 0.12, Z1 - T - 0.5], rotY: 1.2, jitter: false });
     // stalls, a manger, straw
     const st = new Sheet(); for (const z of [-10, -7.4, -4.8, -2.2]) st.box(10.1, 0.12, z, 2.0, 1.1, 0.12); st.box(9.35, 0.12, -6.2, 0.6, 0.8, 11.4); st.put(b, wood);
-    slab(b, rect(9.9, 13.2, -12.1, 0), 0.12, 0.05, tint(P.thatch, -0.05)); donkey(b, [11.4, 0.17, -3.5], -Math.PI / 2, {}); donkey(b, [11.4, 0.17, -8.7], -Math.PI / 2, {});
+    b.loose(() => { slab(b, rect(9.9, 13.2, -12.1, 0), 0.12, 0.05, tint(P.thatch, -0.05)); }); donkey(b, [11.4, 0.17, -3.5], -Math.PI / 2, {}); donkey(b, [11.4, 0.17, -8.7], -Math.PI / 2, {});
 
     // ---- upper floor: timber and plaster
     slab(b, rect(-X - 0.15, X + 0.15, Z0 - 0.15, Z1 + 0.15), F, FL, wood);
@@ -74,14 +74,14 @@ export const konakHouse: BuildingDef = {
     for (const [x, w, out] of bays) b.sachnisi(w, h - 0.05, out, pl, { at: [x, y, Z1], windows: Math.round(w / 1.1), sideWindows: 1, kind: 'shutters', roof: false, timber: silver });
 
     // ---- council room: raised end, cushions on three sides, a brazier; the family's room and the clerk's
-    const rs = rect(xc + 0.02, X - ts, Z0 + ts, -4.6); slab(b, rs, y, 0.22, tint(wood, 0.12)); slab(b, rect(xc + 1.1, X - 1.2, Z0 + 1.3, -5.0), y + 0.22, 0.03, P.frescoRed); slab(b, rect(xc + 1.5, X - 1.6, Z0 + 1.7, -5.4), y + 0.25, 0.015, tint(P.egyptianBlue, -0.05));
+    const rs = rect(xc + 0.02, X - ts, Z0 + ts, -4.6); slab(b, rs, y, 0.22, tint(wood, 0.12)); b.loose(() => { slab(b, rect(xc + 1.1, X - 1.2, Z0 + 1.3, -5.0), y + 0.22, 0.03, P.frescoRed); slab(b, rect(xc + 1.5, X - 1.6, Z0 + 1.7, -5.4), y + 0.25, 0.015, tint(P.egyptianBlue, -0.05)); });
     const cu = new Sheet(), cb = new Sheet();
     cu.box((xc + X) / 2 - 0.1, y + 0.22, Z0 + ts + 0.42, X - xc - 0.4, 0.34, 0.8).box(xc + 0.42, y + 0.22, -8.3, 0.8, 0.34, 6.8).box(X - ts - 0.42, y + 0.22, -8.3, 0.8, 0.34, 6.8);
     for (let i = 0; i < 6; i++) cb.box(xc + 0.95 + i * 1.2, y + 0.56, Z0 + ts + 0.12, 1.05, 0.42, 0.2); for (let i = 0; i < 5; i++) { cb.box(xc + 0.12, y + 0.56, -10.9 + i * 1.3, 0.2, 0.42, 1.1); if (!cut) cb.box(X - ts - 0.12, y + 0.56, -10.9 + i * 1.3, 0.2, 0.42, 1.1); }
-    cu.put(b, tint(P.frescoRed, 0.06)); cb.put(b, P.frescoOchre);
-    b.cyl(0.38, 0.4, P.bronze, { at: [9.9, y + 0.26, -7.6], rTop: 0.5, segs: 10, jitter: false }); b.light([9.9, 0, -7.6], 4, 0xffb868);
+    b.loose(() => { cu.put(b, tint(P.frescoRed, 0.06)); cb.put(b, P.frescoOchre); });
+    b.loose(() => { b.cyl(0.38, 0.4, P.bronze, { at: [9.9, y + 0.26, -7.6], rTop: 0.5, segs: 10, jitter: false }); }); b.light([9.9, 0, -7.6], 4, 0xffb868);
     b.box(0.14, 2.6, 0.14, wood, { at: [xc + 1.6, y, -4.6], jitter: false }); b.box(0.14, 2.6, 0.14, wood, { at: [X - 1.4, y, -4.6], jitter: false });
-    slab(b, rect(-13.4, -8, -12.4, -7.8), y, 0.24, tint(P.frescoOchre, -0.05)); slab(b, rect(1, 5, -6.5, -0.2), y, 0.03, tint(P.frescoRed, 0.1)); b.box(1.2, 0.35, 0.6, wood, { at: [3.6, y + 0.03, -3], jitter: false });
+    b.loose(() => { slab(b, rect(-13.4, -8, -12.4, -7.8), y, 0.24, tint(P.frescoOchre, -0.05)); slab(b, rect(1, 5, -6.5, -0.2), y, 0.03, tint(P.frescoRed, 0.1)); b.box(1.2, 0.35, 0.6, wood, { at: [3.6, y + 0.03, -3], jitter: false }); });
 
     // ---- the roof: a low hip with wide eaves over the projecting rooms
     const ez = (Z1 - Z0) / 2 + 1.75, c: [number, number] = [0, cz], y0 = U + 0.12, rise = 2.75, R = X + 1.0, rl = 8.0;

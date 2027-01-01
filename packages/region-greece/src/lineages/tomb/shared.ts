@@ -229,42 +229,50 @@ export function stones(b: Builder, list: readonly [number, number, number, numbe
 
 /** Tufts of the low thorny scrub of the hillsides. */
 export function scrub(b: Builder, list: readonly [number, number, number, number?][]): void {
-  const T = new Bag();
-  list.forEach(([x, z, r, y], i) => T.turn([[r * 0.8, -0.05], [r, r * 0.4], [r * 0.6, r * 0.8], [0, r * 0.95]], 6, [x, y ?? 0, z + hash(i) * 0.1]));
-  T.put(b, P.bathaScrub);
+  return b.lasting(() => {
+    const T = new Bag();
+    list.forEach(([x, z, r, y], i) => T.turn([[r * 0.8, -0.05], [r, r * 0.4], [r * 0.6, r * 0.8], [0, r * 0.95]], 6, [x, y ?? 0, z + hash(i) * 0.1]));
+    T.put(b, P.bathaScrub);
+  });
 }
 
 // ------------------------------------------------------------------ grave goods
 
 /** Pots of one colour, in one piece: kind, scale and place. */
 export function pots(b: Builder, list: readonly ['jar' | 'jug' | 'bowl' | 'flask' | 'chalice', number, V][], color: number): void {
-  const T = new Bag();
-  const pr: Record<string, V2[]> = {
-    jar: [[0.1, 0], [0.3, 0.36], [0.27, 0.6], [0.12, 0.72], [0.15, 0.82]],
-    jug: [[0.08, 0], [0.15, 0.14], [0.05, 0.27], [0.08, 0.36]],
-    bowl: [[0.08, 0], [0.22, 0.11], [0.19, 0.11], [0, 0.03]],
-    flask: [[0.05, 0], [0.09, 0.05], [0.03, 0.16], [0.045, 0.22]],
-    chalice: [[0.12, 0], [0.04, 0.08], [0.17, 0.22], [0.14, 0.22], [0, 0.14]],
-  };
-  for (const [k, s, at] of list) T.turn(pr[k].map(([r, h]) => [r * s, h * s]), k === 'jar' ? 8 : 7, at);
-  T.put(b, color);
+  return b.loose(() => {
+    const T = new Bag();
+    const pr: Record<string, V2[]> = {
+      jar: [[0.1, 0], [0.3, 0.36], [0.27, 0.6], [0.12, 0.72], [0.15, 0.82]],
+      jug: [[0.08, 0], [0.15, 0.14], [0.05, 0.27], [0.08, 0.36]],
+      bowl: [[0.08, 0], [0.22, 0.11], [0.19, 0.11], [0, 0.03]],
+      flask: [[0.05, 0], [0.09, 0.05], [0.03, 0.16], [0.045, 0.22]],
+      chalice: [[0.12, 0], [0.04, 0.08], [0.17, 0.22], [0.14, 0.22], [0, 0.14]],
+    };
+    for (const [k, s, at] of list) T.turn(pr[k].map(([r, h]) => [r * s, h * s]), k === 'jar' ? 8 : 7, at);
+    T.put(b, color);
+  });
 }
 
 /** A jar turned from a profile, with painted bands: `[y0, y1]` as shares of its height. */
-export function paintedJar(b: Builder, [x, y, z]: V, h: number, bands: readonly V2[], o: { foot?: boolean; clay?: number; paint?: number; segs?: number } = {}): void {
-  const pr: V2[] = o.foot
-    ? [[0.16, 0], [0.09, 0.13], [0.2, 0.3], [0.31, 0.52], [0.31, 0.68], [0.2, 0.78], [0.2, 0.95], [0.25, 1], [0.2, 1], [0.17, 0.9]]
-    : [[0.1, 0], [0.24, 0.24], [0.3, 0.46], [0.25, 0.66], [0.12, 0.76], [0.11, 0.94], [0.16, 1], [0.12, 1], [0.09, 0.9]];
-  const T = new Bag(), B = new Bag(), n = o.segs ?? 12, at: V = [x, y, z], outer = pr.slice(0, -2);
-  T.turn(pr.map(([r, v]) => [r * h, v * h]), n, at);
-  T.turn([[pr[pr.length - 1][0] * h, 0.9 * h], [0, 0.9 * h]], n, at);
-  const rad = (v: number) => { for (let i = 1; i < outer.length; i++) if (outer[i][1] >= v) { const [r0, a] = outer[i - 1], [r1, c] = outer[i]; return r0 + ((r1 - r0) * (v - a)) / (c - a); } return outer[outer.length - 1][0]; };
-  for (const [v0, v1] of bands) {
-    const ks = [v0, ...outer.map((p) => p[1]).filter((v) => v > v0 && v < v1), v1];
-    B.turn(ks.map((v): V2 => [rad(v) * h + 0.012, v * h]), n, at);
-  }
-  T.put(b, o.clay ?? tint(P.corinthTile, -0.04));
-  B.put(b, o.paint ?? tint(P.black, 0.05));
+export function paintedJar(b: Builder, [x, y, z]: V, h: number, bands: readonly V2[], o: { foot?: boolean; clay?: number; paint?: number; segs?: number; standing?: boolean } = {}): void {
+  // a great jar set up over a grave is its marker and stays; one laid in a grave or a room does not
+  const fate = (fn: () => void): void => (o.standing ? b.lasting(fn) : b.loose(fn));
+  return fate(() => {
+    const pr: V2[] = o.foot
+      ? [[0.16, 0], [0.09, 0.13], [0.2, 0.3], [0.31, 0.52], [0.31, 0.68], [0.2, 0.78], [0.2, 0.95], [0.25, 1], [0.2, 1], [0.17, 0.9]]
+      : [[0.1, 0], [0.24, 0.24], [0.3, 0.46], [0.25, 0.66], [0.12, 0.76], [0.11, 0.94], [0.16, 1], [0.12, 1], [0.09, 0.9]];
+    const T = new Bag(), B = new Bag(), n = o.segs ?? 12, at: V = [x, y, z], outer = pr.slice(0, -2);
+    T.turn(pr.map(([r, v]) => [r * h, v * h]), n, at);
+    T.turn([[pr[pr.length - 1][0] * h, 0.9 * h], [0, 0.9 * h]], n, at);
+    const rad = (v: number) => { for (let i = 1; i < outer.length; i++) if (outer[i][1] >= v) { const [r0, a] = outer[i - 1], [r1, c] = outer[i]; return r0 + ((r1 - r0) * (v - a)) / (c - a); } return outer[outer.length - 1][0]; };
+    for (const [v0, v1] of bands) {
+      const ks = [v0, ...outer.map((p) => p[1]).filter((v) => v > v0 && v < v1), v1];
+      B.turn(ks.map((v): V2 => [rad(v) * h + 0.012, v * h]), n, at);
+    }
+    T.put(b, o.clay ?? tint(P.corinthTile, -0.04));
+    B.put(b, o.paint ?? tint(P.black, 0.05));
+  });
 }
 
 /** A cypress as the kit grows it, but always the same way round, so that nothing moves with a revision. */
@@ -294,9 +302,11 @@ export function heap(T: Bag, x: number, z: number, l: number, w: number, h: numb
 
 /** A small lamp with its flame, and the little it lights. */
 export function lamp(b: Builder, [x, y, z]: V, r = 1.6): void {
-  const T = new Bag();
-  T.turn([[0.05, 0], [0.1, 0.05], [0, 0.03]], 7, [x, y, z]);
-  T.put(b, P.terracotta);
-  b.sphere(0.045, P.windowLit, { at: [x, y + 0.09, z + 0.07], segs: 5, jitter: false });
-  b.light([x, y, z], r, 0xffa850);
+  return b.loose(() => {
+    const T = new Bag();
+    T.turn([[0.05, 0], [0.1, 0.05], [0, 0.03]], 7, [x, y, z]);
+    T.put(b, P.terracotta);
+    b.sphere(0.045, P.windowLit, { at: [x, y + 0.09, z + 0.07], segs: 5, jitter: false });
+    b.light([x, y, z], r, 0xffa850);
+  });
 }

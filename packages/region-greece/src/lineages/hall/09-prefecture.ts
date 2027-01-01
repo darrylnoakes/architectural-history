@@ -76,7 +76,7 @@ export const prefecture: BuildingDef = {
       for (let i = 0; i < 5; i++) for (const z of [3.2, 0.6, -2.6]) { const x = 4.6 + i * 2.6; wd.box(x, y(k) + 0.68, z, 1.5, 0.06, 0.75, true).box(x - 0.55, y(k), z, 0.36, 0.68, 0.66); if ((i + k) % 2) pp.box(x + 0.3, y(k) + 0.74, z, 0.4, 0.16, 0.3); mt.box(x + 0.2, y(k), z + 0.75, 0.42, 0.46, 0.4).box(x + 0.2, y(k) + 0.46, z + 0.93, 0.42, 0.42, 0.06); }
       for (let i = 0; i < 9; i++) mt.box(3.6 + i * 1.45, y(k), -10.6, 0.95, 1.7, 0.45);
     }
-    wd.put(b, tint(P.pine, -0.02)); pp.put(b, P.white, { glow: false }); mt.put(b, P.slate);
+    b.loose(() => { wd.put(b, tint(P.pine, -0.02)); pp.put(b, P.white, { glow: false }); mt.put(b, P.slate); });
     S.put(b, raw); D.put(b, deep); A.put(b, alu); g1.put(b, glass, { mat: 'glass' }); g2.put(b, tint(P.windowDark, 0.05), { mat: 'glass' });
 
     // ---- later works

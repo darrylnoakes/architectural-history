@@ -40,7 +40,7 @@ export const founderMonastery: BuildingDef = {
       b.box(11, 0.72, 0.85, tint(P.stucco, -0.05), { at: [xm, 0.1, (z0 + zi) / 2 + 0.1], ...Q });
       b.box(11.3, 0.1, 1.05, P.marble, { at: [xm, 0.82, (z0 + zi) / 2 + 0.1], ...Q });
       for (const s of [1, -1]) b.box(11, 0.45, 0.4, tint(P.stucco, -0.1), { at: [xm, 0.1, (z0 + zi) / 2 + 0.1 + s * 1.05], ...Q });
-      for (let i = 0; i < 9; i++) b.cyl(0.13, 0.09, i % 2 ? P.terracotta : P.glazeGreen, { at: [xm - 4.8 + i * 1.2, 0.92, (z0 + zi) / 2 + (i % 2 ? 0.35 : -0.15)], rTop: 0.18, segs: 6, ...Q });
+      b.loose(() => { for (let i = 0; i < 9; i++) b.cyl(0.13, 0.09, i % 2 ? P.terracotta : P.glazeGreen, { at: [xm - 4.8 + i * 1.2, 0.92, (z0 + zi) / 2 + (i % 2 ? 0.35 : -0.15)], rTop: 0.18, segs: 6, ...Q }); });
       b.box(0.5, 1, zi - z0, OLD_LIME, { at: [x1 - 0.2, 0, (z0 + zi) / 2], ...Q });
     } else {
       b.box(len, 3, zi - z0, OLD_LIME, { at: [xm, 0, (z0 + zi) / 2], ...Q });

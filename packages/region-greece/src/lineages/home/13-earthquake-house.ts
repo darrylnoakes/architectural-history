@@ -74,14 +74,14 @@ export const earthquakeHouse: BuildingDef = {
         bx(b, Math.min(f * 1.1, f * (X - 0.3)), Math.max(f * 1.1, f * (X - 0.3)), y, top, zc - 0.06, zc + 0.06, P.limewash);
       }
       table(b, s * 2.8, 1.3, 1.4, 0.9, y, 0.74, modern ? 0xc9b48a : P.oakDark);
-      for (const e of [-0.75, 0.75]) for (const k of [-0.4, 0.4]) bx(b, s * 2.8 + k - 0.18, s * 2.8 + k + 0.18, y, y + 0.45, 1.3 + e - 0.18, 1.3 + e + 0.18, modern ? 0x9a4a3a : P.pine);
+      b.loose(() => { for (const e of [-0.75, 0.75]) for (const k of [-0.4, 0.4]) bx(b, s * 2.8 + k - 0.18, s * 2.8 + k + 0.18, y, y + 0.45, 1.3 + e - 0.18, 1.3 + e + 0.18, modern ? 0x9a4a3a : P.pine); });
       bed(b, -s * 4.35, -s * 2.9, 0.9, 2.9, y, modern ? 0xd8a03c : 0x8a3f35, '+z', P.oakDark);
       bed(b, -s * 4.35, -s * 3.4, z0 + 0.1, z0 + 2.0, y, 0x5f7f8c, '-z', P.oakDark);
       // kitchen
       bx(b, s * 1.5, s * 4.4, y, y + 0.88, z0 + 0.02, z0 + 0.6, P.whiteRender);
       floors(b, [[s * 1.5, s * 4.4, z0 + 0.02, z0 + 0.6]], y + 0.895, P.marble);
-      if (modern) bx(b, s * 3.75, s * 4.4, y, y + 1.4, -2.6, -2.0, 0xe8e6df);
-      else bx(b, s * 3.8, s * 4.4, y, y + 1.1, -2.6, -1.9, P.castIron);
+      if (modern) b.loose(() => { bx(b, s * 3.75, s * 4.4, y, y + 1.4, -2.6, -2.0, 0xe8e6df); });
+      else b.loose(() => { bx(b, s * 3.8, s * 4.4, y, y + 1.1, -2.6, -1.9, P.castIron); });
     };
     if (cut && !late) rooms(B + 0.05, Hw, false);
 
@@ -94,7 +94,7 @@ export const earthquakeHouse: BuildingDef = {
       bx(b, f * 0.9 - 0.17, f * 0.9 + 0.17, 0, 1.45, 7.43, 7.77, frame);
       yardWall(b, e, zb - 2.2, e, 7.7, 0.95, base, { t: 0.22, key: `g${f}` });
       floors(b, [[Math.min(f * 1.9, f * 5.1), Math.max(f * 1.9, f * 5.1), 4.6, 7.2]], 0.025, mix(P.earth, P.terraRossa, 0.4));
-      for (let i = 0; i < 3; i++) b.blob(0.32, oneOf(b, `fl${f}${i}`, [0xb8475a, P.leaf, 0xd97b4a, P.oliveLeaf]), { at: [f * (2.4 + i * 1.05), 0.28, 6.5 - (i % 2) * 0.9], detail: 0, ...Q });
+      b.lasting(() => { for (let i = 0; i < 3; i++) b.blob(0.32, oneOf(b, `fl${f}${i}`, [0xb8475a, P.leaf, 0xd97b4a, P.oliveLeaf]), { at: [f * (2.4 + i * 1.05), 0.28, 6.5 - (i % 2) * 0.9], detail: 0, ...Q }); });
     }
     b.group({ at: [-0.72, 0, 7.6], rotY: 0.9 }, () => railing(b, [0, 0], [1.4, 0], 0.1, 1.2, P.iron, 0.17, 0.035));
     if (maybe(b, 'tree', 0.75)) b.tree(3.0, { at: [s * 3.9, 0, 5.7], kind: 'round', color: oneOf(b, 'tc', [P.citrusLeaf, P.oliveLeaf, 0x5f7a3a]) });

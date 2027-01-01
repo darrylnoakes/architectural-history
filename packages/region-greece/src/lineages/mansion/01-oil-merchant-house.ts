@@ -55,13 +55,13 @@ export const oilMerchantHouse: BuildingDef = {
       // a clay-lined bench along the back, big jars on the floor
       slab(b, rect(a, a + cell, back, back + 0.75), 0, 0.3, mud);
       for (const [k, dx] of [[0, 0.42], [1, cell - 0.42]] as const) jar(b, [a + dx, 0.3, back + 0.4 + k * 0.02], 0.72, tint(P.terracotta, k ? 0.06 : 0.02));
-      if (i % 2) pithos(b, [a + 0.65, 0.05, 1.75], i, { h: 1.35 }); else jar(b, [a + 0.65, 0.05, 1.75], 1.35, tint(P.terracotta, -0.05), 8);
+      b.loose(() => { if (i % 2) pithos(b, [a + 0.65, 0.05, 1.75], i, { h: 1.35 }); else jar(b, [a + 0.65, 0.05, 1.75], 1.35, tint(P.terracotta, -0.05), 8); });
       jar(b, [a + cell - 0.62, 0.05, 1.8], 1.3, tint(P.terracotta, 0.03), 8);
       jar(b, [a + 0.6, 0.05, 3.3], 1.25, tint(P.terracotta, 0.01), 8);
       for (let k = 0; k < 2; k++) stirrup(a + cell - 0.35, 2.75 + k * 0.42, k);
     }
     function stirrup(x: number, z: number, k: number) {
-      b.lathe([[0.07, 0], [0.17, 0.26], [0.13, 0.36], [0.03, 0.4], [0.05, 0.46]], tint(P.terracotta, k % 2 ? 0.12 : 0.05), { at: [x, 0.05, z], segs: 6 });
+      b.loose(() => { b.lathe([[0.07, 0], [0.17, 0.26], [0.13, 0.36], [0.03, 0.4], [0.05, 0.46]], tint(P.terracotta, k % 2 ? 0.12 : 0.05), { at: [x, 0.05, z], segs: 6 }); });
     }
     if (cut) { oilLamp(b, [6.2, 1.5, 5.75], 2.4); oilLamp(b, [0.6, 1.5, 5.75], 2.4); }
 
@@ -117,15 +117,19 @@ export const oilMerchantHouse: BuildingDef = {
       const f = new Flat();
       for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) f.rect(tint(P.frescoOchre, 0.14), 0, -9.1 + i * 1.55, -7.6 + i * 1.55, 0.1 + j * 1.6, 1.65 + j * 1.6);
       f.put(b, [0, F + 0.045, 0]);
-      b.box(0.8, 0.45, 0.7, P.oak, { at: [-3.6, F + 0.04, cz], jitter: false });
-      b.box(0.12, 0.6, 0.7, P.oak, { at: [-3.26, F + 0.49, cz], jitter: false });
+      b.loose(() => {
+        b.box(0.8, 0.45, 0.7, P.oak, { at: [-3.6, F + 0.04, cz], jitter: false });
+        b.box(0.12, 0.6, 0.7, P.oak, { at: [-3.26, F + 0.49, cz], jitter: false });
+      });
       // the writing room and a bedroom in the back
       band('+z', -2.9, 2.5, zb + T);
-      b.box(1.5, 0.7, 0.55, P.oak, { at: [0.6, F + 0.04, -3.9], jitter: false });
-      for (let i = 0; i < 5; i++) b.box(0.2, 0.03, 0.08, P.mudbrick, { at: [0.1 + i * 0.25, F + 0.74, -3.9], jitter: false });
-      b.box(1.9, 0.4, 0.95, P.oakDark, { at: [7.9, F + 0.04, -3.7], jitter: false });
-      b.box(1.8, 0.12, 0.85, P.stucco, { at: [7.9, F + 0.44, -3.7], jitter: false });
-      for (let i = 0; i < 4; i++) stirrupUp(3.5 + i * 0.4);
+      b.loose(() => {
+        b.box(1.5, 0.7, 0.55, P.oak, { at: [0.6, F + 0.04, -3.9], jitter: false });
+        for (let i = 0; i < 5; i++) b.box(0.2, 0.03, 0.08, P.mudbrick, { at: [0.1 + i * 0.25, F + 0.74, -3.9], jitter: false });
+        b.box(1.9, 0.4, 0.95, P.oakDark, { at: [7.9, F + 0.04, -3.7], jitter: false });
+        b.box(1.8, 0.12, 0.85, P.stucco, { at: [7.9, F + 0.44, -3.7], jitter: false });
+        for (let i = 0; i < 4; i++) stirrupUp(3.5 + i * 0.4);
+      });
       oilLamp(b, [1.2, F + 0.74, -3.9], 2.4);
       b.light([cx, F, cz], 3.5, 0xff9a50);
     }
@@ -144,8 +148,10 @@ export const oilMerchantHouse: BuildingDef = {
       for (let i = 0; i < 5; i++) b.box(0.5, 0.05, 0.36, tint(P.mudbrick, i % 2 ? 0.05 : 0), { at: [4.0 + i * 0.7, y + 0.37, 2.4], ...Q });
     }
     // ---- outside: loading at the lower door
-    pithos(b, [8.6, 0, 9.9], 0.4, { h: 1.2, lid: true });
-    for (let i = 0; i < 3; i++) b.lathe([[0.07, 0], [0.18, 0.28], [0.13, 0.38], [0.05, 0.48]], tint(P.terracotta, 0.06), { at: [4.9 + i * 0.45, 0, 9.75], segs: 6 });
+    b.loose(() => {
+      pithos(b, [8.6, 0, 9.9], 0.4, { h: 1.2, lid: true });
+      for (let i = 0; i < 3; i++) b.lathe([[0.07, 0], [0.18, 0.28], [0.13, 0.38], [0.05, 0.48]], tint(P.terracotta, 0.06), { at: [4.9 + i * 0.45, 0, 9.75], segs: 6 });
+    });
     block(b, rect(8.2, 9.0, 9.5, 10.3));
   },
 };

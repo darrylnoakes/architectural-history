@@ -199,9 +199,11 @@ export const landGate: BuildingDef = {
       bx(b, x0 + 0.8, x0 + 1.4, h, h + 2, d1 - 0.9, d1 - 0.3, c);
       if (open) {
         for (let i = 0; i < 3; i++) b.beam([cx + 0.9 + i * 1.1, h + 0.1, d0 + 0.2], [cx + 0.9 + i * 1.1, h + 1.05, d1 - 0.1], 0.14, 0.16, P.oak, Q);
-        b.box(2.4, 0.5, 1.4, P.oak, { at: [-6.6, 0.05, d1 - 0.9], ...Q });
-        b.box(2.3, 0.1, 1.3, P.linenSail, { at: [-6.6, 0.55, d1 - 0.9], ...Q });
-        for (let i = 0; i < 4; i++) b.beam([-5.2, 0.05, -9.4 + i * 0.3], [-5.12, 1.6, -9.4 + i * 0.3], 0.06, 0.06, P.oakDark, Q);
+        b.loose(() => {
+          b.box(2.4, 0.5, 1.4, P.oak, { at: [-6.6, 0.05, d1 - 0.9], ...Q });
+          b.box(2.3, 0.1, 1.3, P.linenSail, { at: [-6.6, 0.55, d1 - 0.9], ...Q });
+          for (let i = 0; i < 4; i++) b.beam([-5.2, 0.05, -9.4 + i * 0.3], [-5.12, 1.6, -9.4 + i * 0.3], 0.06, 0.06, P.oakDark, Q);
+        });
       }
       solid(b, x0, x1, d0, d1);
     }

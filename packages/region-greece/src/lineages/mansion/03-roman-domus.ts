@@ -100,8 +100,8 @@ export const romanDomus: BuildingDef = {
       panels(b, '+x', mid + 0.35, back - 0.35, -hall + 0.34, 0.08, 4.4, 4, { a: red, b: white, ground: dark });
       panels(b, '+z', hall + 0.35, X - t, mid + 0.35, 0.08, 4.4, 5, { a: white, b: red, ground: tint(P.frescoOchre, 0.16) });
       couch(b, [-8.9, 0.1, 0.55], 0, P.frescoRed); couch(b, [-10.7, 0.1, 2.2], Math.PI / 2, P.frescoRed);
-      b.box(0.8, 0.45, 0.6, P.oak, { at: [-9.2, 0.1, 2.4], ...Q });
-      couch(b, [9.9, 0.1, -4.6], 0, P.egyptianBlue); b.box(0.9, 0.75, 0.5, P.oak, { at: [5.0, 0.1, -4.8], ...Q });
+      b.loose(() => { b.box(0.8, 0.45, 0.6, P.oak, { at: [-9.2, 0.1, 2.4], ...Q }); });
+      b.loose(() => { couch(b, [9.9, 0.1, -4.6], 0, P.egyptianBlue); b.box(0.9, 0.75, 0.5, P.oak, { at: [5.0, 0.1, -4.8], ...Q }); });
       oilLamp(b, [-9.2, 0.55, 2.4], 2.6); oilLamp(b, [5.0, 0.85, -4.8], 2.6);
       if (!late) {
         // plain floors with a frame of darker chips
@@ -125,7 +125,7 @@ export const romanDomus: BuildingDef = {
       f.rect(P.rendzinaSoil, 0, -X + 0.45, X - 0.45, Zb + 0.45, mid);
       for (let i = 0; i < 5; i++) f.rect(i % 2 ? P.winterGrass : tint(P.winterGrass, -0.05), 1, -10.4 + i * 2.5, -8.6 + i * 2.5, -11.4, -7.4);
       f.put(b, [0, 0.03, 0]);
-      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) b.blob(0.3, i % 2 ? P.vineLeaf : P.citrusLeaf, { at: [-9.5 + i * 2.5, 0.05, -10.8 + j * 1.4], stretch: [1.5, 0.7, 1], detail: 0, ...Q });
+      b.lasting(() => { for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) b.blob(0.3, i % 2 ? P.vineLeaf : P.citrusLeaf, { at: [-9.5 + i * 2.5, 0.05, -10.8 + j * 1.4], stretch: [1.5, 0.7, 1], detail: 0, ...Q }); });
       b.tree(4.2, { kind: 'olive', at: [5.2, 0, -10.2] });
       b.cyl(0.5, 0.7, stone, { at: [4.6, 0, -7.0], segs: 10 }); b.cyl(0.36, 0.02, SHADE, { at: [4.6, 0.7, -7.0], segs: 10 });
     } else {
@@ -166,7 +166,7 @@ export const romanDomus: BuildingDef = {
         f.put(b, [0, 0.09, 0]);
         // the shrine: nine plain shapes on a shelf in a room banded red and white
         b.box(3.2, 0.9, 0.45, pl, { at: [-7.2, 0.08, mid + 0.6], ...Q });
-        for (let i = 0; i < 9; i++) { const h = [0.42, 0.55, 0.38, 0.6, 0.72, 0.5, 0.4, 0.56, 0.44][i], x = -8.6 + i * 0.35; b.box(0.2, 0.08, 0.2, marble, { at: [x, 0.98, mid + 0.6], ...Q }); b.cyl(h * 0.17, h * 0.78, marble, { at: [x, 1.06, mid + 0.6], segs: 6, rTop: h * 0.11 }); b.blob(h * 0.12, marble, { at: [x, 1.06 + h * 0.76, mid + 0.6], detail: 0, ...Q }); }
+        b.loose(() => { for (let i = 0; i < 9; i++) { const h = [0.42, 0.55, 0.38, 0.6, 0.72, 0.5, 0.4, 0.56, 0.44][i], x = -8.6 + i * 0.35; b.box(0.2, 0.08, 0.2, marble, { at: [x, 0.98, mid + 0.6], ...Q }); b.cyl(h * 0.17, h * 0.78, marble, { at: [x, 1.06, mid + 0.6], segs: 6, rTop: h * 0.11 }); b.blob(h * 0.12, marble, { at: [x, 1.06 + h * 0.76, mid + 0.6], detail: 0, ...Q }); } });
       }
       fountain(0, -2.9);
       jar(b, [10.6, 0.08, -11.6], 0.9); jar(b, [10.0, 0.08, -11.7], 0.8);

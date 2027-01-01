@@ -84,7 +84,7 @@ export const mudBrickWall: BuildingDef = {
     const shards = new Mesh();
     for (let i = 0; i < 26; i++) { const a = b.range(0, 6.28), r = b.range(0.2, 1.7), y = Math.max(0.02, 0.6 * (1 - r / 1.25)) + 0.03, x = -13.4 + Math.cos(a) * r, z = -8.6 + Math.sin(a) * r; shards.tri([x, y, z], [x + 0.2, y + 0.06, z + 0.08], [x + 0.03, y + 0.02, z + 0.22]); }
     shards.add(b, P.corinthTile);
-    for (let i = 0; i < 4; i++) b.log(0.09, 1.5, P.oakSilver, { at: [-4.9, 0.02 + (i > 2 ? 0.17 : 0), -8.2 - (i % 3) * 0.2], axis: 'x', segs: 5, ...Q });
+    for (let i = 0; i < 4; i++) b.loose(() => { b.log(0.09, 1.5, P.oakSilver, { at: [-4.9, 0.02 + (i > 2 ? 0.17 : 0), -8.2 - (i % 3) * 0.2], axis: 'x', segs: 5, ...Q }); });
     // a shed, open to the yard, with the wheel
     const sx = 8.6, sz = -7.6, W = 6.4, D = 3.8;
     b.ashlar(W, 2.6, 0.45, stone, { at: [sx, 0, sz - D / 2 + 0.2], manner: 'rubble', stones: 26, only: ['-z'], upper: { from: 0.6, color: plaster }, ...Q });
@@ -96,12 +96,14 @@ export const mudBrickWall: BuildingDef = {
     b.cyl(0.42, 0.08, P.oakSilver, { at: [sx + 1.4, 0.5, sz + 0.2], segs: 10, ...Q });
     b.cyl(0.08, 0.5, P.oakDark, { at: [sx + 1.4, 0, sz + 0.2], segs: 5, ...Q });
     pot(b, [sx + 1.4, 0.58, sz + 0.2], 0.2, P.corinthTile);
-    b.box(2.4, 0.08, 0.5, P.oakSilver, { at: [sx - 1.4, 0.8, sz - 1.2], ...Q });
-    b.box(2.2, 0.8, 0.12, P.oak, { at: [sx - 1.4, 0, sz - 1.2], ...Q });
-    for (let i = 0; i < 5; i++) pot(b, [sx - 2.3 + i * 0.45, 0.88, sz - 1.2], 0.15, i % 2 ? P.corinthTile : tint(P.corinthTile, -0.06));
+    b.loose(() => {
+      b.box(2.4, 0.08, 0.5, P.oakSilver, { at: [sx - 1.4, 0.8, sz - 1.2], ...Q });
+      b.box(2.2, 0.8, 0.12, P.oak, { at: [sx - 1.4, 0, sz - 1.2], ...Q });
+      for (let i = 0; i < 5; i++) pot(b, [sx - 2.3 + i * 0.45, 0.88, sz - 1.2], 0.15, i % 2 ? P.corinthTile : tint(P.corinthTile, -0.06));
+    });
     b.collider(W, 0.45, { at: [sx, 0, sz - D / 2 + 0.2] });
     // jars set out to dry on boards
-    for (let i = 0; i < 2; i++) { b.box(3, 0.06, 0.6, P.oakSilver, { at: [-4.6, 0.1, -4 - i * 1.1], ...Q }); for (let j = 0; j < 6; j++) pot(b, [-5.8 + j * 0.48, 0.16, -4 - i * 1.1], 0.17, tint(P.corinthTile, (j % 3) * 0.02 - 0.05)); }
+    for (let i = 0; i < 2; i++) { b.loose(() => { b.box(3, 0.06, 0.6, P.oakSilver, { at: [-4.6, 0.1, -4 - i * 1.1], ...Q }); }); for (let j = 0; j < 6; j++) pot(b, [-5.8 + j * 0.48, 0.16, -4 - i * 1.1], 0.17, tint(P.corinthTile, (j % 3) * 0.02 - 0.05)); }
     b.box(0.6, 0.02, 0.5, SHADE, { at: [-6.6, 0.01, -7], ...Q });
     donkey(b, [1, 0.05, 6.4], Math.PI * 0.96, { panniers: P.terracotta });
   },

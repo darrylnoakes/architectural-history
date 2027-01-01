@@ -80,14 +80,14 @@ export const smallCourtHouse: BuildingDef = {
       table(b, -s * 0.9, -5.2, 0.9, 0.5, 0.06, 0.5);
       bed(b, s * 3.6, s * 4.5, zb + 0.55, zb + 2.4, 0.06, 0x8a3f35);
       bed(b, s * 0.9, s * 2.6, zb + 0.5, zb + 1.3, 0.06, P.frescoOchre, s > 0 ? '-x' : '+x');
-      for (const z of [-1.7, -0.3]) b.beam([s * 4.1, 0.06, z], [s * 4.5, 1.8, z], 0.08, 0.08, wood, Q);
-      b.beam([s * 4.48, 1.72, -1.85], [s * 4.48, 1.72, -0.15], 0.09, 0.09, wood, Q);
-      for (let i = 0; i < 5; i++) b.beam([s * 4.12, 0.4, -1.55 + i * 0.26], [s * 4.44, 1.68, -1.55 + i * 0.26], 0.02, 0.02, 0xe6dcc6, Q);
-      pithos(b, [s * 4.0, 0.06, 5.0], 0, { h: 1.15, lid: true });
+      b.loose(() => { for (const z of [-1.7, -0.3]) b.beam([s * 4.1, 0.06, z], [s * 4.5, 1.8, z], 0.08, 0.08, wood, Q); });
+      b.loose(() => { b.beam([s * 4.48, 1.72, -1.85], [s * 4.48, 1.72, -0.15], 0.09, 0.09, wood, Q); });
+      b.loose(() => { for (let i = 0; i < 5; i++) b.beam([s * 4.12, 0.4, -1.55 + i * 0.26], [s * 4.44, 1.68, -1.55 + i * 0.26], 0.02, 0.02, 0xe6dcc6, Q); });
+      b.loose(() => { pithos(b, [s * 4.0, 0.06, 5.0], 0, { h: 1.15, lid: true }); });
       for (let i = 0; i < 3; i++) jar(b, [s * (2.9 - i * 0.75), 0.06, 5.1], 0.24, i % 2 ? cream : P.terracotta, 1.35);
       // small painted pots on a shelf in the room by the lane
       bx(b, -s * 4.55, -s * 3.1, 0.75, 0.82, za + 0.5, za + 0.85, P.pine);
-      for (let i = 0; i < 3; i++) b.cyl(0.07, 0.18, i % 2 ? 0x5a3a2c : cream, { at: [-s * (3.3 + i * 0.36), 0.82, za + 0.67], rTop: 0.11, segs: 6, ...Q });
+      b.loose(() => { for (let i = 0; i < 3; i++) b.cyl(0.07, 0.18, i % 2 ? 0x5a3a2c : cream, { at: [-s * (3.3 + i * 0.36), 0.82, za + 0.67], rTop: 0.11, segs: 6, ...Q }); });
     }
 
     if (late) {
@@ -96,12 +96,12 @@ export const smallCourtHouse: BuildingDef = {
         trodden(b, s * x, z, r * 1.6, r * 1.6, 0.062, 0x8a5a44, 8);
         trodden(b, s * x, z, r, r, 0.07, 0x2f2925, 8);
       }
-      b.group({ at: [s * 0.4, 0.05, 0.75], rotY: 0.4 }, () => { bx(b, -0.3, 0.3, 0, 0.05, -0.24, 0.24, P.corinthTile); for (const x of [0.27, -0.27]) bx(b, x - 0.03, x + 0.03, 0.05, 0.1, -0.24, 0.24, P.corinthTile); b.cyl(0.08, 0.13, 0x6b4a3c, { at: [0, 0.05, 0], rTop: 0.12, segs: 6, ...Q }); });
-      b.cone(0.13, 0.22, P.windowLit, { at: [-s * 1.5, 0.07, 0.6], segs: 5, ...Q });
+      b.loose(() => { b.group({ at: [s * 0.4, 0.05, 0.75], rotY: 0.4 }, () => { bx(b, -0.3, 0.3, 0, 0.05, -0.24, 0.24, P.corinthTile); for (const x of [0.27, -0.27]) bx(b, x - 0.03, x + 0.03, 0.05, 0.1, -0.24, 0.24, P.corinthTile); b.cyl(0.08, 0.13, 0x6b4a3c, { at: [0, 0.05, 0], rTop: 0.12, segs: 6, ...Q }); }); });
+      b.loose(() => { b.cone(0.13, 0.22, P.windowLit, { at: [-s * 1.5, 0.07, 0.6], segs: 5, ...Q }); });
       b.light([-s * 1.5, 0.3, 0.6], 2.2, 0xff8a3c);
-      for (let i = 0; i < 2; i++) bx(b, -s * (2.75 + i * 0.3) - 0.1, -s * (2.75 + i * 0.3) + 0.1, 0.05, 0.4, 1.35, 1.5, 0xc79a72);
-      b.cyl(0.2, 0.28, P.wattle, { at: [-s * 3.7, 0.05, 1.4], rTop: 0.25, segs: 5, ...Q });
-      b.cyl(0.21, 0.02, 0x2f2925, { at: [-s * 3.7, 0.33, 1.4], segs: 5, ...Q });
+      b.loose(() => { for (let i = 0; i < 2; i++) bx(b, -s * (2.75 + i * 0.3) - 0.1, -s * (2.75 + i * 0.3) + 0.1, 0.05, 0.4, 1.35, 1.5, 0xc79a72); });
+      b.loose(() => { b.cyl(0.2, 0.28, P.wattle, { at: [-s * 3.7, 0.05, 1.4], rTop: 0.25, segs: 5, ...Q }); });
+      b.loose(() => { b.cyl(0.21, 0.02, 0x2f2925, { at: [-s * 3.7, 0.33, 1.4], segs: 5, ...Q }); });
     }
     b.collider(X * 2, zr - zb, { at: [0, 0, (zr + zb) / 2] });
     b.collider(X - 2.4, za - zr, { at: [s * (X + 2.4) / 2, 0, (za + zr) / 2] });

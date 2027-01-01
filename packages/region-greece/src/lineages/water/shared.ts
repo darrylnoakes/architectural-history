@@ -90,7 +90,9 @@ export function pool(b: Builder, lines: V2[][], y: number, color: number = WATER
 
 /** A jar with a neck and a small foot, h high. */
 export function jar(b: Builder, h: number, at: V, color: number = P.terracotta): void {
-  b.lathe([[h * 0.16, 0], [h * 0.36, h * 0.5], [h * 0.3, h * 0.72], [h * 0.12, h * 0.84], [h * 0.17, h]], color, { at, segs: 7, jitter: false });
+  return b.loose(() => {
+    b.lathe([[h * 0.16, 0], [h * 0.36, h * 0.5], [h * 0.3, h * 0.72], [h * 0.12, h * 0.84], [h * 0.17, h]], color, { at, segs: 7, jitter: false });
+  });
 }
 
 /** An iron railing along a line of points: posts, two rails, and thin bars if `bars`. */

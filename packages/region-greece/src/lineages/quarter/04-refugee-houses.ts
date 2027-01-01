@@ -57,7 +57,7 @@ export const refugeeHouses: BuildingDef = {
         table(m, xc + 0.6, G, 3.3, 1.1, 0.8);
         m.box(x1 - 0.75, x1 - 0.35, G, G + 0.6, 3.1, 4.1, P.oakDark); // the trunk they came with
         m.box(xc + 0.45, xc + 0.75, G + 0.74, G + 1.0, 3.15, 3.4, P.iron); // a sewing machine
-        m.box(x0 + 0.35, x0 + 1.7, G, G + 0.8, -1.85, -1.2, P.whitewash); m.box(x0 + 0.7, x0 + 1.0, G + 0.8, G + 1.05, -1.7, -1.4, 0xb06a42);
+        m.box(x0 + 0.35, x0 + 1.7, G, G + 0.8, -1.85, -1.2, P.whitewash); m.loose(() => { m.box(x0 + 0.7, x0 + 1.0, G + 0.8, G + 1.05, -1.7, -1.4, 0xb06a42); });
         table(m, x1 - 1.1, G, -1.2, 1.0, 0.7);
         m.pane('+z', ZB + 0.3, dx - 0.4, dx + 0.4, G, G + 2, P.cedarBeam, 0.02);
       } else {
@@ -95,7 +95,7 @@ export const refugeeHouses: BuildingDef = {
         m.box(px, px + 1.25, 0, 2.05, -8.6, -7.25, P.whitewash, { top: false });
         m.slope(px - 0.08, px + 1.33, -7.1, 2.25, -8.62, 2.05, P.tinSheet, 0.05);
         m.pane('+z', -7.25, px + 0.25, px + 0.95, 0.05, 1.85, paint(i), 0.03); m.pane('+z', -7.25, px + 0.45, px + 0.75, 1.5, 1.65, SHADE, 0.04);
-        for (let q = 0; q < 3; q++) { const u = s < 0 ? x0 + 0.5 : x1 - 2.6; m.box(u, u + 2.1, 0, 0.16, -5.6 - q * 0.8, -5.25 - q * 0.8, tint(P.vineLeaf, (q % 2) * 0.05), {}); }
+        m.lasting(() => { for (let q = 0; q < 3; q++) { const u = s < 0 ? x0 + 0.5 : x1 - 2.6; m.box(u, u + 2.1, 0, 0.16, -5.6 - q * 0.8, -5.25 - q * 0.8, tint(P.vineLeaf, (q % 2) * 0.05), {}); } });
       });
       washing(m, [-10.9, 2.0, -4.3], [-6.4, 2.0, -4.3], 6, Math.floor(t('w', 0) * 8));
       m.rod([-10.9, 0, -4.3], [-10.9, 2.05, -4.3], 0.1, P.cedarBeam); m.rod([-6.4, 0, -4.3], [-6.4, 2.05, -4.3], 0.1, P.cedarBeam);

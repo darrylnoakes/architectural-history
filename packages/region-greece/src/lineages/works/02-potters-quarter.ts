@@ -58,7 +58,7 @@ export const pottersQuarter: BuildingDef = {
 
     // inside: wheels, the painter's bench, shelves of raw ware
     wheel(b, -11.6, 0.05, -4.9, 0x9c5a3e); wheel(b, -6.6, 0.05, -4.9, P.linenSail);
-    boxes(b, [[-11.6, 1.2, -6.95, 4.0, 0.06, 0.4], [-6.5, 1.2, -6.95, 4.0, 0.06, 0.4], [12.4, 0.05, -6.6, 2.0, 0.6, 0.6], [5.7, 1.2, -6.95, 2.4, 0.06, 0.4]], P.pine, STILL);
+    b.loose(() => { boxes(b, [[-11.6, 1.2, -6.95, 4.0, 0.06, 0.4], [-6.5, 1.2, -6.95, 4.0, 0.06, 0.4], [12.4, 0.05, -6.6, 2.0, 0.6, 0.6], [5.7, 1.2, -6.95, 2.4, 0.06, 0.4]], P.pine, STILL); });
     if (open) { pots(b, [...grid(-13.2, -10, 9, -6.95, -6.95, 1, 1.26, 0.02), ...grid(-8.2, -4.8, 9, -6.95, -6.95, 1, 1.26, 0.02)], CUP, raw, { n: 5 }); painted(b, grid(4.8, 6.6, 5, -6.95, -6.95, 1, 1.26, 0), FLASK, ware, dark, [[0.3, 0.55]], 5); }
     people(b, [[12.4, 0.05, -5.8, 0x6d7f8a, 0x2b2320, true], [5.7, 0.05, -4.6, 0x9c5a3e]]); painted(b, [[12.0, 0.65, -6.6], [12.6, 0.65, -6.6]], JUG, ware, dark, [[0.3, 0.42]], 6);
 
@@ -70,12 +70,12 @@ export const pottersQuarter: BuildingDef = {
 
     // ---- the yards: boards of drying ware, a treading floor of clay, heaps
     const B: Bx[] = []; for (const z of [-1.6, -0.4, 0.8, 2.0]) B.push([-8.6, 0.42, z, 8.4, 0.07, 0.42]); for (const z of [-1.4, -0.2]) B.push([11.6, 0.42, z, 4.6, 0.07, 0.42]);
-    const T: Bx[] = B.flatMap(([x, , z, w]) => [-1, 0, 1].map((k) => [x + k * (w / 2 - 0.3), 0.04, z, 0.12, 0.38, 0.36] as Bx)); boxes(b, B, P.oakSilver, STILL); boxes(b, T, P.oak, STILL);
+    const T: Bx[] = B.flatMap(([x, , z, w]) => [-1, 0, 1].map((k) => [x + k * (w / 2 - 0.3), 0.04, z, 0.12, 0.38, 0.36] as Bx)); b.loose(() => { boxes(b, B, P.oakSilver, STILL); boxes(b, T, P.oak, STILL); });
     pots(b, [...grid(-12.5, -4.7, 15, -1.6, -1.6, 1, 0.49, 0.03), ...grid(9.6, 13.6, 8, -1.4, -1.4, 1, 0.49, 0.03)], JUG, raw, { n: 5 });
     pots(b, [...grid(-12.5, -4.7, 18, -0.4, -0.4, 1, 0.49, 0.03), ...grid(9.6, 13.6, 9, -0.2, -0.2, 1, 0.49, 0.03)], CUP, tint(raw, 0.04), { n: 5 });
     painted(b, grid(-12.5, -4.7, 13, 0.8, 0.8, 1, 0.49, 0.03), JUG, raw, dark, [[0.3, 0.42]], 5);
     pots(b, grid(-12.5, -4.7, 18, 2.0, 2.0, 1, 0.49, 0.03), FLASK, raw, { n: 5 });
-    b.cyl(1.3, 0.1, mix(P.mud, clay, 0.35), { at: [-5.2, 0.04, 9.4], segs: 14, ...STILL }); heap(b, -6.4, 6.2, 0.9, 0.7, clay, { y: 0.03, jitter: false });
+    b.cyl(1.3, 0.1, mix(P.mud, clay, 0.35), { at: [-5.2, 0.04, 9.4], segs: 14, ...STILL }); b.loose(() => { heap(b, -6.4, 6.2, 0.9, 0.7, clay, { y: 0.03, jitter: false }); });
 
     // ---- the kilns: two at work, one opened
     const kc = mix(P.mudbrick, P.terracotta, 0.3);

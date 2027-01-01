@@ -133,9 +133,11 @@ export function heap(b: Builder, at: Vec3, r: number, h: number, color: number) 
 
 /** A small oil lamp on a bracket, with its pool of light on the floor below. */
 export function oilLamp(b: Builder, at: Vec3, r = 2.4, floor = 0) {
-  b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6, ...Q });
-  b.cone(0.06, 0.15, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, ...Q });
-  b.light([at[0], floor, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6, ...Q });
+    b.cone(0.06, 0.15, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, ...Q });
+    b.light([at[0], floor, at[2]], r, 0xffa850);
+  });
 }
 
 /** A basin with a kerb, full of water. */
@@ -182,7 +184,9 @@ export function pilae(b: Builder, x0: number, x1: number, z0: number, z1: number
 
 /** A few puffs of smoke drifting off a flue. */
 export function smoke(b: Builder, at: Vec3, r: number, color: number, n = 3, lean = 0.5) {
-  for (let i = 0; i < n; i++) b.sphere(r * (1 + i * 0.3), color, { at: [at[0] + i * lean * r * 2, at[1] + r * (0.6 + i * 1.5), at[2] - i * r * 0.3], segs: 6, ...Q });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.sphere(r * (1 + i * 0.3), color, { at: [at[0] + i * lean * r * 2, at[1] + r * (0.6 + i * 1.5), at[2] - i * r * 0.3], segs: 6, ...Q });
+  });
 }
 
 /** A furnace mouth in a wall face: brick arch, dark hole, fire, and its glow on the ground. */
@@ -190,6 +194,6 @@ export function stokeHole(b: Builder, at: Vec3, facing: Facing, w: number, h: nu
   rounds(b, [[0, 0, w + 0.5, h + 0.3]], 'arch', brick, at, facing, 0.03);
   rounds(b, [[0, 0, w, h]], 'arch', P.black, at, facing, 0.05);
   const a = facingAngle(facing), dx = Math.sin(a), dz = Math.cos(a);
-  b.cone(w * 0.32, h * 0.5, 0xe58a3c, { at: [at[0] + dx * 0.12, at[1] + 0.04, at[2] + dz * 0.12], segs: 6, glow: true, ...Q });
+  b.loose(() => { b.cone(w * 0.32, h * 0.5, 0xe58a3c, { at: [at[0] + dx * 0.12, at[1] + 0.04, at[2] + dz * 0.12], segs: 6, glow: true, ...Q }); });
   b.light([at[0] + dx * 1.2, 0.05, at[2] + dz * 1.2], 3, 0xff9440);
 }

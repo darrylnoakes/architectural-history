@@ -122,14 +122,14 @@ export const byzantineBath: BuildingDef = {
     }
     // the mouths of the wall channels, clay collars along the roof edge
     for (const [x, z] of [[L + 0.25, W4[0] + 0.7], [L + 0.25, W4[1] - 0.6], [L + 0.25, W5[1] - 0.2], ...(cut ? [] : [[M - 0.3, W4[0] + 0.7], [M - 0.3, W4[1] - 0.6]])]) b.box(0.3, 0.55, 0.3, brick, { at: [x, H + 0.2, z], ...Q });
-    smoke(b, [L + 0.25, H + 0.75, W4[0] + 0.7], 0.2, 0xd6d2ca, 3, 0.4);
+    b.loose(() => { smoke(b, [L + 0.25, H + 0.75, W4[0] + 0.7], 0.2, 0xd6d2ca, 3, 0.4); });
 
     // ---- behind: the stoking yard under a lean-to, wood and ash
     stokeHole(b, [FX, 0, ZB], '-z', 0.5, 0.75, brick);
     for (const x of [-4.2, -1]) b.box(0.13, 1.95, 0.13, P.oak, { at: [x, 0, ZB - 1.7], ...Q });
     if (!cut) b.beam([-2.6, 2.45, ZB], [-2.6, 1.98, ZB - 1.85], 4, 0.1, tile, Q);
     else b.beam([-4.4, 1.98, ZB - 1.7], [-0.8, 1.98, ZB - 1.7], 0.12, 0.12, P.oak, Q);
-    for (let i = 0; i < 7; i++) b.log(0.1, 1.5, i % 2 ? P.bark : P.oak, { at: [0.9 + (i > 3 ? 0.1 : 0) + (i % 4) * 0.22, i > 3 ? 0.18 : 0, ZB - 0.95], axis: 'z', segs: 5, ...Q });
+    b.loose(() => { for (let i = 0; i < 7; i++) b.log(0.1, 1.5, i % 2 ? P.bark : P.oak, { at: [0.9 + (i > 3 ? 0.1 : 0) + (i % 4) * 0.22, i > 3 ? 0.18 : 0, ZB - 0.95], axis: 'z', segs: 5, ...Q }); });
     heap(b, [-4, 0, ZB - 0.8], 0.45, 0.3, P.concreteDark);
     oilLamp(b, [door.at + 1.2, 1.95, ZF + 0.12], 2, 0.04);
     if (cut) inside(b, { stone, brick, plaster, marble });
@@ -142,7 +142,7 @@ function inside(b: Parameters<BuildingDef['build']>[0], c: { stone: number; bric
   bx(b, L + 0.6, L + 1.1, FL, 0.6, ZA + 0.2, ZF - 0.7, c.plaster);
   bx(b, 0.2, R - 0.6, FL, 0.6, ZF - 1, ZF - 0.55, c.plaster);
   bx(b, 0.35, 0.75, FL, 1.3, ZA, ZA + 0.75, c.stone);
-  for (const [x, z, k] of [[L + 0.85, 3, 0xe6dcc8], [L + 0.85, 4.4, 0x8a4a3c], [1.6, ZF - 0.78, 0x6f7f88], [3.2, ZF - 0.78, 0xe6dcc8]]) b.box(0.42, 0.2, 0.4, k, { at: [x, 0.6, z], ...Q });
+  b.loose(() => { for (const [x, z, k] of [[L + 0.85, 3, 0xe6dcc8], [L + 0.85, 4.4, 0x8a4a3c], [1.6, ZF - 0.78, 0x6f7f88], [3.2, ZF - 0.78, 0xe6dcc8]]) b.box(0.42, 0.2, 0.4, k, { at: [x, 0.6, z], ...Q }); });
   b.stairs(0.9, HOT - FL, 0.9, 4, c.marble, { at: [-1.2, FL, ZA + 0.45] });
 
   // ---- the two heated rooms: stacks of square tiles, side ledges, half of each floor laid
@@ -184,7 +184,7 @@ function inside(b: Parameters<BuildingDef['build']>[0], c: { stone: number; bric
   bx(b, FX - 0.36, FX - 0.23, 0, 1.75, W3[0], W3[1], c.brick);
   bx(b, FX + 0.23, FX + 0.36, 0, 1.75, W3[0], W3[1], c.brick);
   floors(b, [[FX - 0.23, FX + 0.23, W3[0], W3[1]]], 0.1, P.black);
-  b.cone(0.17, 0.4, 0xe58a3c, { at: [FX, 0.1, -6.2], segs: 5, glow: true, ...Q });
+  b.loose(() => { b.cone(0.17, 0.4, 0xe58a3c, { at: [FX, 0.1, -6.2], segs: 5, glow: true, ...Q }); });
   pool(b, X0, FX - 0.36, W3[0], W3[1], 0.06, 1.55, P.cisternPlaster, 0.1);
   bx(b, FX + 0.36, X1, 0, HOT, W3[0], W3[1], c.stone);
   pool(b, FX + 0.36, X1, W3[0], W3[1], HOT, 0.6, P.cisternPlaster, 0.16);
@@ -192,6 +192,8 @@ function inside(b: Parameters<BuildingDef['build']>[0], c: { stone: number; bric
   // ---- the cold corner with its pit, and the jars
   pool(b, 3.1, R - 0.5, -0.75, 0.65, FL, 0.42, P.cisternPlaster, 0.2);
   b.box(0.7, 0.16, 0.34, P.limestone, { at: [R - 0.75, 1.1, -0.05], ...Q });
-  for (const [x, z] of [[1.6, -3.4], [3.7, -3.2], [1.65, -5.6], [3.7, -5.4]]) pithos(b, [x, FL, z], 0.4, { h: 1.6 });
-  b.box(0.3, 0.32, 0.3, P.oak, { at: [2.65, FL, -4.4], ...Q });
+  b.loose(() => {
+    for (const [x, z] of [[1.6, -3.4], [3.7, -3.2], [1.65, -5.6], [3.7, -5.4]]) pithos(b, [x, FL, z], 0.4, { h: 1.6 });
+    b.box(0.3, 0.32, 0.3, P.oak, { at: [2.65, FL, -4.4], ...Q });
+  });
 }

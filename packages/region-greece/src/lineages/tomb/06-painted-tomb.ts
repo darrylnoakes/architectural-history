@@ -99,8 +99,8 @@ export const paintedTomb: BuildingDef = {
       for (const x of [-2.75, -1.95, -1.15]) { arch(0.44, 0.52, (u, v) => [x + u, F + 1.15 + v, mid], N); urns.push([x, F + 1.15, ZI + 0.24]); }
       N.put(b, tint(P.oak, -0.12), { jitter: false });
       urns.forEach(([x, y, z], i) => { if (i % 5 !== 4) (i % 3 ? J : J2).turn([[0.06, 0.01], [0.13, 0.16], [0.1, 0.27], [0.12, 0.3], [0, 0.35]], 7, [x + (x < -3 ? 0.03 : 0), y, z]); });
-      J.put(b, P.terracotta);
-      J2.put(b, mix(P.glassGreen ?? P.water, pl, 0.4));
+      b.loose(() => { J.put(b, P.terracotta); });
+      b.loose(() => { J2.put(b, mix(P.glassGreen ?? P.water, pl, 0.4)); });
       // red bands and garlands
       const y2 = F + 2.95;
       D.push([side, F + 1.02, 1.3, 0.02, 0.06, 3.1], [side, y2, 1.3, 0.02, 0.07, 3.1], [-1.98, y2, mid, 2.7, 0.07, 0.02], [-1.98, F + 1.02, mid, 2.7, 0.06, 0.02], [0, y2, back, 6.6, 0.07, 0.02], [side, y2, -1.75, 0.02, 0.07, 2.0]);
@@ -111,8 +111,8 @@ export const paintedTomb: BuildingDef = {
       for (const x of [-2.4, 2.4]) swag((u, v) => [x + u, F + 2.6 + v, back + 0.012]);
       V2.put(b, tint(P.leafDark, 0.05), { jitter: false });
       // a small table, cups and lamps
-      b.cyl(0.05, 0.55, P.bronze, { at: [0, F, 1.2], segs: 6 });
-      b.cyl(0.36, 0.05, P.marble, { at: [0, F + 0.55, 1.2], segs: 10 });
+      b.loose(() => { b.cyl(0.05, 0.55, P.bronze, { at: [0, F, 1.2], segs: 6 }); });
+      b.loose(() => { b.cyl(0.36, 0.05, P.marble, { at: [0, F + 0.55, 1.2], segs: 10 }); });
       pots(b, [['bowl', 0.6, [0.1, F + 0.6, 1.25]], ['jug', 0.6, [-0.15, F + 0.6, 1.1]]], P.terracotta);
       lamp(b, [-0.02, F + 0.6, 1.4], 2.4);
       lamp(b, [0.5, F + 0.88, zi0 + 0.6], 2);
@@ -130,7 +130,7 @@ export const paintedTomb: BuildingDef = {
     heap(H2, -7.6, 1.6, 2.2, 1.2, 0.3, 1.5);
     heap(H2, 7.4, -3.8, 2.1, 1.2, 0.28, 1.6);
     H2.put(b, tint(EARTH, -0.02));
-    boxes(b, [[-7.6, 0, 3.1, 0.62, 0.12, 0.4], [-7.6, 0.12, 3.1, 0.5, 0.95, 0.16], [7.4, 0, -2.4, 0.5, 0.8, 0.15]], P.marble);
+    b.lasting(() => { boxes(b, [[-7.6, 0, 3.1, 0.62, 0.12, 0.4], [-7.6, 0.12, 3.1, 0.5, 0.95, 0.16], [7.4, 0, -2.4, 0.5, 0.8, 0.15]], P.marble); });
     cypresses(b, [[-9.4, -5.6, 8.4], [-6.8, -8.2, 7.4], [9.2, -8.0, 8.0], [10.2, -4.4, 7.0]]);
     scrub(b, [[-9.6, 6.2, 0.45], [4.8, -8.4, 0.45], [-2.2, -7.4, 0.4], [10, -0.6, 0.4]]);
     stones(b, [[-9.8, 0.4, 0.45], [5.6, 6.6, 0.4]], P.fieldStone);

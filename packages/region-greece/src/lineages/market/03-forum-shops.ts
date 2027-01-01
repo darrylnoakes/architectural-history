@@ -97,12 +97,12 @@ export const forumShops: BuildingDef = {
     trades.forEach((t, i) => {
       const x = side(i), at: Vec3 = [x - 0.1, Y0, ZS - 1.0];
       counter(x, t === 'fish' || t === 'meat' ? P.marble : tint(poros, 0.03));
-      if (t === 'fish') { boxes(b, [-0.9, -0.55, -0.2, 0.1].map((k): Box6 => [x + k - 0.1, x + k + 0.1, Y0 + 0.85, Y0 + 0.92, ZS - 1.22, ZS - 0.82]), 0x8fa0a6); b.cyl(0.42, 0.55, tint(poros, 0.05), { at: [x + 1.1, Y0, ZS - 2.6], segs: 9, ...Q }); }
-      else if (t === 'meat') { boxes(b, [[x - 1.6, x + 1.6, Y0 + 2.1, Y0 + 2.18, ZS - 2.6, ZS - 2.52]], P.iron); boxes(b, [-1.1, -0.4, 0.3, 1.0].map((k): Box6 => [x + k - 0.17, x + k + 0.17, Y0 + 1.15, Y0 + 2.1, ZS - 2.68, ZS - 2.44]), 0x9c4a42); }
+      if (t === 'fish') { b.loose(() => { boxes(b, [-0.9, -0.55, -0.2, 0.1].map((k): Box6 => [x + k - 0.1, x + k + 0.1, Y0 + 0.85, Y0 + 0.92, ZS - 1.22, ZS - 0.82]), 0x8fa0a6); b.cyl(0.42, 0.55, tint(poros, 0.05), { at: [x + 1.1, Y0, ZS - 2.6], segs: 9, ...Q }); }); }
+      else if (t === 'meat') { boxes(b, [[x - 1.6, x + 1.6, Y0 + 2.1, Y0 + 2.18, ZS - 2.6, ZS - 2.52]], P.iron); b.loose(() => { boxes(b, [-1.1, -0.4, 0.3, 1.0].map((k): Box6 => [x + k - 0.17, x + k + 0.17, Y0 + 1.15, Y0 + 2.1, ZS - 2.68, ZS - 2.44]), 0x9c4a42); }); }
       else goods(b, t, [at[0] - 0.3, 0, at[2]], '+z', Y0 + 0.85, i);
       if (i > 3) {
         if (t === 'glass' || t === 'fish') boxes(b, [[x - 1.7, x + 1.7, Y0 + 1.2, Y0 + 1.26, ZB + 0.02, ZB + 0.4], [x - 1.7, x + 1.7, Y0 + 1.8, Y0 + 1.86, ZB + 0.02, ZB + 0.4]], P.pine);
-        if (t === 'glass') boxes(b, Array.from({ length: 9 }, (_, k): Box6 => [x - 1.5 + k * 0.36, x - 1.34 + k * 0.36, Y0 + 1.26, Y0 + 1.5, ZB + 0.12, ZB + 0.28]), 0x7fb0a4);
+        if (t === 'glass') b.loose(() => { boxes(b, Array.from({ length: 9 }, (_, k): Box6 => [x - 1.5 + k * 0.36, x - 1.34 + k * 0.36, Y0 + 1.26, Y0 + 1.5, ZB + 0.12, ZB + 0.28]), 0x7fb0a4); });
         else jarRow(b, x - 1.4, x + 1.4, 5, Y0, ZB + 0.45, 1.0, P.terracotta);
         person(b, [x - 0.4, Y0, ZS - 1.8], [0x9c5a3e, P.linenSail, 0x5e7382, 0x7e8f6a][i - 4]);
       }
@@ -126,11 +126,13 @@ export const forumShops: BuildingDef = {
       }
       boxes(b, piers, w); boxes(b, red, P.marbleRed); boxes(b, base, P.marbleGreen);
       boxes(b, [[-XE + 0.02, -3.02, Y0 + 4.45, Y0 + 4.95, face - 0.02, face + 0.06], ...(cut ? [] : [[3.02, XE - 0.02, Y0 + 4.45, Y0 + 4.95, face - 0.02, face + 0.06] as Box6])], w);
-      b.box(1.7, 0.3, 1.7, P.marbleGreen, { at: [-13.5, 0.04, 8], ...Q });
-      b.box(1.25, 1.7, 1.25, w, { at: [-13.5, 0.34, 8], ...Q });
-      b.box(1.5, 0.18, 1.5, w, { at: [-13.5, 2.04, 8], ...Q });
-      b.cyl(0.42, 1.75, tint(w, 0.02), { at: [-13.5, 2.22, 8], rTop: 0.27, segs: 9, ...Q });
-      b.blob(0.18, tint(w, 0.02), { at: [-13.5, 4.13, 8], detail: 1, ...Q });
+      b.lasting(() => {
+        b.box(1.7, 0.3, 1.7, P.marbleGreen, { at: [-13.5, 0.04, 8], ...Q });
+        b.box(1.25, 1.7, 1.25, w, { at: [-13.5, 0.34, 8], ...Q });
+        b.box(1.5, 0.18, 1.5, w, { at: [-13.5, 2.04, 8], ...Q });
+        b.cyl(0.42, 1.75, tint(w, 0.02), { at: [-13.5, 2.22, 8], rTop: 0.27, segs: 9, ...Q });
+        b.blob(0.18, tint(w, 0.02), { at: [-13.5, 4.13, 8], detail: 1, ...Q });
+      });
     }
   },
 };

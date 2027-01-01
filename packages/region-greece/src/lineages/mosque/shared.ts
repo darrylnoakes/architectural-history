@@ -131,26 +131,32 @@ export function minbar(b: Builder, at: Vec3, w: number, h: number, d: number, co
 }
 /** Rows of carpet across the hall, in x0..x1, from z0 (the prayer wall) forward. */
 export function carpets(b: Builder, x0: number, x1: number, z0: number, z1: number, y: number, cols: number[] = [P.frescoRed, mix(P.frescoRed, P.oakDark, 0.35), mix(P.egyptianBlue, P.oakDark, 0.45)], row = 1.25): void {
-  const n = Math.floor((z1 - z0) / row), w = (x1 - x0) / 2;
-  for (let i = 0; i < n; i++) for (const s of [0, 1]) {
-    const at: Vec3 = [x0 + w * (s + 0.5), y, z0 + row * (i + 0.5)];
-    b.box(w - 0.1, 0.03, row - 0.12, tint(P.frescoOchre, -0.02), { at, ...Q });
-    b.box(w - 0.34, 0.05, row - 0.36, cols[(i + s) % cols.length], { at, ...Q });
-  }
+  return b.loose(() => {
+    const n = Math.floor((z1 - z0) / row), w = (x1 - x0) / 2;
+    for (let i = 0; i < n; i++) for (const s of [0, 1]) {
+      const at: Vec3 = [x0 + w * (s + 0.5), y, z0 + row * (i + 0.5)];
+      b.box(w - 0.1, 0.03, row - 0.12, tint(P.frescoOchre, -0.02), { at, ...Q });
+      b.box(w - 0.34, 0.05, row - 0.36, cols[(i + s) % cols.length], { at, ...Q });
+    }
+  });
 }
 /** A ring of small oil lamps hung from the vault. */
 export function lampRing(b: Builder, r: number, at: Vec3, up: number, n = 8): void {
-  b.lathe([[r, 0], [r + 0.05, 0], [r + 0.05, 0.07], [r, 0.07]], P.iron, { at, segs: 12, ...Q });
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; b.cyl(0.05, 0.15, P.windowLit, { at: [at[0] + Math.sin(a) * r, at[1] - 0.14, at[2] + Math.cos(a) * r], rTop: 0.09, segs: 5, ...Q }); }
-  for (const a of [0.4, 2.5, 4.6]) b.beam([at[0] + Math.sin(a) * r, at[1] + 0.05, at[2] + Math.cos(a) * r], [at[0], at[1] + up, at[2]], 0.025, 0.025, P.iron, Q);
+  return b.loose(() => {
+    b.lathe([[r, 0], [r + 0.05, 0], [r + 0.05, 0.07], [r, 0.07]], P.iron, { at, segs: 12, ...Q });
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; b.cyl(0.05, 0.15, P.windowLit, { at: [at[0] + Math.sin(a) * r, at[1] - 0.14, at[2] + Math.cos(a) * r], rTop: 0.09, segs: 5, ...Q }); }
+    for (const a of [0.4, 2.5, 4.6]) b.beam([at[0] + Math.sin(a) * r, at[1] + 0.05, at[2] + Math.cos(a) * r], [at[0], at[1] + up, at[2]], 0.025, 0.025, P.iron, Q);
+  });
 }
 /** A plain grave: a kerb and two upright stones. */
 export function grave(b: Builder, at: Vec3, rotY: number, h: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.75, 0.18, 1.9, tint(P.porosStone, -0.03), Q);
-    b.box(0.3, h, 0.1, P.marble, { at: [0, 0.15, -0.85], ...Q });
-    b.cyl(0.17, 0.24, tint(P.marble, -0.03), { at: [0, 0.15 + h, -0.85], segs: 7, ...Q });
-    b.box(0.28, h * 0.62, 0.09, tint(P.marble, -0.04), { at: [0, 0.15, 0.85], ...Q });
+  return b.lasting(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.75, 0.18, 1.9, tint(P.porosStone, -0.03), Q);
+      b.box(0.3, h, 0.1, P.marble, { at: [0, 0.15, -0.85], ...Q });
+      b.cyl(0.17, 0.24, tint(P.marble, -0.03), { at: [0, 0.15 + h, -0.85], segs: 7, ...Q });
+      b.box(0.28, h * 0.62, 0.09, tint(P.marble, -0.04), { at: [0, 0.15, 0.85], ...Q });
+    });
   });
 }
 /** An eight-sided washing basin with taps, stone seats and a low tiled roof on posts. */

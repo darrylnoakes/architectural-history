@@ -85,14 +85,14 @@ export const archonHouse: BuildingDef = {
     if (cut) {
       for (const z of [zb + t]) { b.panel(X - t - c0, 0.7, tint(P.frescoRed, 0.03), { at: [(c0 + X - t) / 2, F, z], facing: '+z', depth: 0.03 }); b.panel(X - t - c0, 0.12, P.frescoOchre, { at: [(c0 + X - t) / 2, F + 0.7, z], facing: '+z', depth: 0.04 }); }
       carpet(b, rect(5.0, 9.0, -7.9, -5.2), fl + 0.02, tint(P.frescoRed, -0.04), P.frescoOchre);
-      b.box(2.2, 0.72, 0.8, P.oak, { at: [6.9, fl, -6.6], ...Q });
+      b.loose(() => { b.box(2.2, 0.72, 0.8, P.oak, { at: [6.9, fl, -6.6], ...Q }); });
       for (const z of [-7.5, -5.7]) b.box(2.0, 0.44, 0.3, P.oakDark, { at: [6.9, fl, z], ...Q });
       b.box(1.3, 0.7, 0.55, P.oakDark, { at: [4.4, fl, zb + t + 0.4], ...Q });
-      b.box(1.4, 0.55, 2.0, P.oak, { at: [9.4, fl, -7.9], ...Q }); b.box(1.3, 0.14, 1.9, P.egyptianBlue, { at: [9.4, fl + 0.55, -7.9], ...Q });
+      b.loose(() => { b.box(1.4, 0.55, 2.0, P.oak, { at: [9.4, fl, -7.9], ...Q }); b.box(1.3, 0.14, 1.9, P.egyptianBlue, { at: [9.4, fl + 0.55, -7.9], ...Q }); });
       oilLamp(b, [6.9, fl + 0.72, -6.6], 2.6);
       // jars sunk in the floor of the stores, sacks and a rack
       for (const [x, z] of [[8.9, -8.1], [8.9, -6.7], [7.2, -8.2]] as const) pithos(b, [x, 0.05, z], 0.3, { h: 1.6, sunk: true });
-      for (let i = 0; i < 4; i++) b.blob(0.42, tint(P.mudPlaster, 0.06), { at: [9.6 - i * 0.7, 0.3, -5.0], stretch: [0.9, 1, 0.8], detail: 0, ...Q });
+      b.loose(() => { for (let i = 0; i < 4; i++) b.blob(0.42, tint(P.mudPlaster, 0.06), { at: [9.6 - i * 0.7, 0.3, -5.0], stretch: [0.9, 1, 0.8], detail: 0, ...Q }); });
       for (let i = 0; i < 3; i++) jar(b, [6.4 + i * 0.55, 0.05, -6.3], 0.85, tint(P.terracotta, i * 0.03));
       oilLamp(b, [7.4, 1.4, -5.45], 2.4);
     }
@@ -125,7 +125,7 @@ export const archonHouse: BuildingDef = {
     b.collider(1.3, 1.3, { at: [-1.6, 0, 3.6] });
     for (const s of [1, -1]) b.box(0.14, 2.1, 0.14, P.oakDark, { at: [-1.6 + s * 0.85, 0.05, 3.6], ...Q });
     b.box(2.1, 0.14, 0.14, P.oakDark, { at: [-1.6, 2.1, 3.6], ...Q });
-    b.box(0.03, 1.1, 0.03, P.oak, { at: [-1.6, 1.0, 3.6], ...Q });
+    b.loose(() => { b.box(0.03, 1.1, 0.03, P.oak, { at: [-1.6, 1.0, 3.6], ...Q }); });
     jar(b, [-0.5, 0.08, 4.1], 0.6, P.terracotta);
 
     // ---- the wall to the street and the gate made of old stones

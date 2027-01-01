@@ -104,20 +104,20 @@ export const upperRoomHouse: BuildingDef = {
       bx(b, w, w + s * 0.35, y, Hu, -1.6, -0.3, inside);
       fire(b, [w + s * 0.7, y, -0.95], 0.28);
       bed(b, w + s * 0.1, w + s * 1.9, zb + 0.6, zb + 1.5, y, 0x7a3b3a, far);
-      bx(b, cx + s * 0.2, xi - s * 0.6, y, y + 0.4, zb + 0.5, zb + 0.95, wood);
-      floors(b, [[cx - s * 0.1, cx + s * 1.9, -1.9, -0.3]], y + 0.02, 0x8a3f35);
+      b.loose(() => { bx(b, cx + s * 0.2, xi - s * 0.6, y, y + 0.4, zb + 0.5, zb + 0.95, wood); });
+      b.loose(() => { floors(b, [[cx - s * 0.1, cx + s * 1.9, -1.9, -0.3]], y + 0.02, 0x8a3f35); });
       table(b, cx + s * 0.9, -1.1, 1.0, 0.7, y, 0.5, P.oak);
-      for (const [i, c] of [0xc9b98a, 0x6f8a4a, 0xe2dcc8].entries()) b.cyl(0.06, 0.08, c, { at: [cx + s * (0.6 + i * 0.3), y + 0.5, -1.05 - (i % 2) * 0.15], rTop: 0.13, segs: 6, ...Q });
+      b.loose(() => { for (const [i, c] of [0xc9b98a, 0x6f8a4a, 0xe2dcc8].entries()) b.cyl(0.06, 0.08, c, { at: [cx + s * (0.6 + i * 0.3), y + 0.5, -1.05 - (i % 2) * 0.15], rTop: 0.13, segs: 6, ...Q }); });
       onPlane(b, '+z', zb + 0.5, () => flats(b, [[cx + 1.6, H1 + 0.5, 0.45, 0.45], [cx - 1.4, H1 + 0.5, 0.45, 0.45]], tint(inside, -0.22), 0.02));
       // the store: an arch carries the wall between, jars, a plastered bin, a loom
       onPlane(b, '+z', zm, () => { archFlats(b, [[cx, 0.05, 1.9, 1.95]], SHADE); archFrame(b, cx, 0.05, 1.9, 1.95, poros, 'round', 0.22, 0.07); });
       for (let i = 0; i < 4; i++) jar(b, [xo + s * 1.05, 0.05, 2.5 + i * 0.72], 0.27, i % 2 ? 0xb58a5a : P.terracotta, 1.35);
       bx(b, xi - s * 0.65, xi - s * 1.6, 0.05, 0.75, 2.1, 3.3, P.cisternPlaster);
-      floors(b, [[xi - s * 0.77, xi - s * 1.48, 2.22, 3.18]], 0.77, P.barleyField);
-      for (const f of [0, 1.3]) bx(b, xi - s * 0.75 - 0.05, xi - s * 0.75 + 0.05, 0.05, 1.75, 4.0 + f, 4.1 + f, P.oak);
-      bx(b, xi - s * 0.75 - 0.06, xi - s * 0.75 + 0.06, 1.65, 1.77, 3.95, 5.45, P.oak);
-      onPlane(b, far, xi - s * 0.75, (u) => flats(b, [[u(4.7), 0.6, 1.05, 1.05]], 0xb5493a, 0.06));
-      onPlane(b, yard, xi - s * 0.75, (u) => flats(b, [[u(4.7), 0.6, 1.05, 1.05]], 0xb5493a, 0.06));
+      b.loose(() => { floors(b, [[xi - s * 0.77, xi - s * 1.48, 2.22, 3.18]], 0.77, P.barleyField); });
+      b.loose(() => { for (const f of [0, 1.3]) bx(b, xi - s * 0.75 - 0.05, xi - s * 0.75 + 0.05, 0.05, 1.75, 4.0 + f, 4.1 + f, P.oak); });
+      b.loose(() => { bx(b, xi - s * 0.75 - 0.06, xi - s * 0.75 + 0.06, 1.65, 1.77, 3.95, 5.45, P.oak); });
+      b.loose(() => { onPlane(b, far, xi - s * 0.75, (u) => flats(b, [[u(4.7), 0.6, 1.05, 1.05]], 0xb5493a, 0.06)); });
+      b.loose(() => { onPlane(b, yard, xi - s * 0.75, (u) => flats(b, [[u(4.7), 0.6, 1.05, 1.05]], 0xb5493a, 0.06)); });
     }
 
     // ---- the yard: a low kitchen at the back, a cistern for the rain, walls
@@ -139,7 +139,7 @@ export const upperRoomHouse: BuildingDef = {
     for (const x of [ga, gb]) bx(b, x - 0.17, x + 0.17, 0, 2.05, 6.12, 6.58, poros);
     bx(b, Math.min(ga, gb) - 0.25, Math.max(ga, gb) + 0.25, 2.05, 2.22, 6.1, 6.6, wood);
     b.group({ at: [ga + s * 0.18, 0, 6.3], rotY: s * 1.1 }, () => bx(b, 0, s * 0.95, 0.05, 1.9, -0.04, 0.04, P.oakDark));
-    b.cyl(0.24, 0.7, P.marble, { at: [s * 4.8, 0.02, 1.2], segs: 8, ...Q }); // a cut-down column for a seat
+    b.lasting(() => { b.cyl(0.24, 0.7, P.marble, { at: [s * 4.8, 0.02, 1.2], segs: 8, ...Q }); }); // a cut-down column for a seat
     if (late) citrusTree(b, 2.9, [s * 4.2, 0, 3.8], { fruit: 0xe08a2c });
     else if (maybe(b, 'tree', 0.6)) b.tree(2.8, { at: [s * 4.2, 0, 3.8], kind: 'round', color: oneOf(b, 'leaf', [0x6f8248, P.oliveLeaf]) });
     if (maybe(b, 'beds', 0.6)) for (let i = 0; i < 3; i++) floors(b, [[xo + s * (1.0 + i * 1.5), xo + s * (2.0 + i * 1.5), -6.5, -4.2]], 0.05, i % 2 ? 0x6f7f45 : 0x5f7440);

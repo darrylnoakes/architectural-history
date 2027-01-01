@@ -217,11 +217,13 @@ export const streetDemo: BuildingDef = {
     b.sachnisi(4, 2.6, 1.1, P.limewash, { at: [-7, 3.4, 0] });
     b.sachnisi(3.4, 2.6, 0.9, tint(P.limewash, -0.02), { at: [0, 3.4, 0], support: 'straight', kind: 'shutters' });
     b.sachnisi(4, 2.6, 0.8, P.limewash, { at: [7, 3.4, 0], support: 'brackets', roof: false, windows: 3 });
-    b.awning(3.6, 1.8, P.awningCanvas, { at: [0, 2.7, 0] });
-    b.awning(3.6, 1.8, P.awningCanvas, { at: [7, 2.7, 0], stripe: P.white });
-    kafeneioSet(b, [-1.2, 0, 3.4], 0);
-    kafeneioSet(b, [1.4, 0, 3.2], 1, { chairs: 4, seed: 2, square: true, top: P.doorBlue });
-    kafeneioSet(b, [6.6, 0, 3.3], 2, { chairs: 2, seed: 3 });
+    b.loose(() => {
+      b.awning(3.6, 1.8, P.awningCanvas, { at: [0, 2.7, 0] });
+      b.awning(3.6, 1.8, P.awningCanvas, { at: [7, 2.7, 0], stripe: P.white });
+      kafeneioSet(b, [-1.2, 0, 3.4], 0);
+      kafeneioSet(b, [1.4, 0, 3.2], 1, { chairs: 4, seed: 2, square: true, top: P.doorBlue });
+      kafeneioSet(b, [6.6, 0, 3.3], 2, { chairs: 2, seed: 3 });
+    });
     b.noCollide();
   },
 };
@@ -237,15 +239,21 @@ export const shipsDemo: BuildingDef = {
   lookFor: [],
   build(b) {
     b.box(64, 0.1, 46, 0x5b8a99, { at: [0, -0.05, 0] });
-    trireme(b, [-20, 0, 0]);
+    b.loose(() => {
+      trireme(b, [-20, 0, 0]);
+    });
     b.box(6, 0.4, 40, P.porosStone, { at: [-9, 0, 0] });
-    trireme(b, [-9, 0.4, 0], 0, { slip: true });
-    roundship(b, [3, 0, -6]);
-    caique(b, [14, 0, -10], 0, { len: 16, masts: 2, sail: true });
-    caique(b, [14, 0, 8], 0, { len: 12, color: P.terracotta, trim: P.white, cargo: P.terracotta });
-    caique(b, [23, 0, 8], 0, { len: 13, engine: true });
+    b.loose(() => {
+      trireme(b, [-9, 0.4, 0], 0, { slip: true });
+      roundship(b, [3, 0, -6]);
+      caique(b, [14, 0, -10], 0, { len: 16, masts: 2, sail: true });
+      caique(b, [14, 0, 8], 0, { len: 12, color: P.terracotta, trim: P.white, cargo: P.terracotta });
+      caique(b, [23, 0, 8], 0, { len: 13, engine: true });
+    });
     b.box(7, 0.4, 16, P.sand, { at: [24, 0, -11] });
-    caique(b, [24, 0.4, -11], 0, { len: 11, beached: true, color: P.egyptianBlue, trim: P.white });
+    b.loose(() => {
+      caique(b, [24, 0.4, -11], 0, { len: 11, beached: true, color: P.egyptianBlue, trim: P.white });
+    });
     b.noCollide();
   },
 };
@@ -261,7 +269,9 @@ export const yardDemo: BuildingDef = {
   lookFor: [],
   build(b) {
     ground(b, 26, 22);
-    pithos(b, [-9, 0, 7]);
+    b.loose(() => {
+      pithos(b, [-9, 0, 7]);
+    });
     pithos(b, [-7, 0, 7], 0, { sunk: true, lid: true });
     pithos(b, [-5.4, 0, 7], 0, { sunk: true });
     pithos(b, [-3.4, 0, 7], 0.4, { lying: true, h: 1.6 });

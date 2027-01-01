@@ -50,7 +50,7 @@ export const firstCitadel: BuildingDef = {
     hole(b, 9, Y + 1.7, 0.6, 0.4, -5.8, SHADE);
     for (const [x, z] of [[4.6, -6.9], [3.9, -6.6], [-12.2, -5.4], [-11.4, -5.6]] as const) pot(b, [x, Y + 0.06, z], 0.36);
     // wood stacked against a wall, and goats
-    for (let i = 0; i < 3; i++) b.log(0.13, 1.8, P.bark, { at: [8.9, Y + 0.06 + i * 0.22, -5.2], axis: 'x', segs: 5 });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.log(0.13, 1.8, P.bark, { at: [8.9, Y + 0.06 + i * 0.22, -5.2], axis: 'x', segs: 5 }); });
     goat(b, [-10, Y, -2], 0.7, { grazing: true });
     goat(b, [-8.2, Y, -0.4], 2.4);
     b.light([-3, Y + 0.6, -8.6], 3.4, 0xff9a4a);

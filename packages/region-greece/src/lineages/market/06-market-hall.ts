@@ -87,7 +87,7 @@ export const marketHall: BuildingDef = {
             const g: Vec3 = [q.x, 0, zf - face * 0.85];
             boxes(b, [[q.x - 1.05, q.x + 1.05, Y0, Y0 + 0.8, zf - face * 0.85 - 0.35, zf - face * 0.85 + 0.35]], P.pine);
             const seen = f > 0 ? face > 0 : s > 0 && i !== 1 && i !== 3;
-            if (!seen) boxes(b, [[q.x - 0.9, q.x - 0.1, Y0 + 0.8, Y0 + 1.05, g[2] - 0.25, g[2] + 0.25], [q.x + 0.05, q.x + 0.8, Y0 + 0.8, Y0 + 0.98, g[2] - 0.25, g[2] + 0.25]], [0xc58a3c, 0x7a9b45, 0xb8a58a][i % 3]);
+            if (!seen) b.loose(() => { boxes(b, [[q.x - 0.9, q.x - 0.1, Y0 + 0.8, Y0 + 1.05, g[2] - 0.25, g[2] + 0.25], [q.x + 0.05, q.x + 0.8, Y0 + 0.8, Y0 + 0.98, g[2] - 0.25, g[2] + 0.25]], [0xc58a3c, 0x7a9b45, 0xb8a58a][i % 3]); });
             else goods(b, T[(i * 2 + (s > 0 ? 1 : 0) + (f > 0 ? 0 : 3) + (face > 0 ? 0 : 2)) % 7], g, face > 0 ? '+z' : '-z', Y0 + 0.8, i);
           }
         });
@@ -147,7 +147,7 @@ export const marketHall: BuildingDef = {
 
     // ---- awnings along the street, goods, people
     const cols = late ? [P.white, 0x3f7a5a, P.white, 0x3f7a5a] : [P.linenSail, 0xa3533f, P.linenSail, 0x7a8a6a];
-    [[-1, 0], [-1, 2], [-1, 3], [1, 1], [1, 3]].forEach(([s, i], k) => { if (!(cut && s > 0)) b.awning(2.7, 1.8, cols[k % 4], { at: [mid(s, i), Y0 + 3.45, ZF + 0.1], stripe: late || k % 2 === 0 ? undefined : P.white }); });
+    b.loose(() => { [[-1, 0], [-1, 2], [-1, 3], [1, 1], [1, 3]].forEach(([s, i], k) => { if (!(cut && s > 0)) b.awning(2.7, 1.8, cols[k % 4], { at: [mid(s, i), Y0 + 3.45, ZF + 0.1], stripe: late || k % 2 === 0 ? undefined : P.white }); }); });
     for (const [x, c] of [[-16.6, 0xb23b32], [-9.9, 0xe08a2c], [12.4, P.wheatRipe]]) basket(b, [x, 0.05, 7.5], 0.33, c);
     if (late) flats(b, [-15, -10.5, -6, 6, 10.5, 15].map((x): [number, number, number, number] => [x, 0, 1.3, 0.09]), P.windowLit, [0, Y0 + 3.7, ZP0], '+z', 0.06);
     const hat = 0x2f2a28;

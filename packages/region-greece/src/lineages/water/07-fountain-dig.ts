@@ -33,9 +33,11 @@ export const fountainDig: BuildingDef = {
 
     // ---- what the diggers left lying in order: blocks, drums, a broken shaft
     const marble = tint(P.marble, -0.08);
-    boxes(b, [[4.4, 5.6, 0.06, 0.6, 0.2, 0.8], [4.5, 5.3, 0.06, 0.55, 1.2, 1.7], [-6.2, -5.1, 0.06, 0.6, -1.6, -1.05]], marble);
-    for (const [x, z, r, l] of [[5.4, 6.4, 0.28, 1.6], [5.6, 7.3, 0.25, 1.1]] as const) b.log(r, l, tint(P.marble, -0.05), { at: [x, 0.06, z], axis: 'x', segs: 9, ...J });
-    for (const [x, z] of [[4.6, 3.2], [5.7, 3.4]] as const) b.cyl(0.36, 0.5, tint(P.porosStone, 0.02), { at: [x, 0.06, z], segs: 10, ...J });
+    b.lasting(() => {
+      boxes(b, [[4.4, 5.6, 0.06, 0.6, 0.2, 0.8], [4.5, 5.3, 0.06, 0.55, 1.2, 1.7], [-6.2, -5.1, 0.06, 0.6, -1.6, -1.05]], marble);
+      for (const [x, z, r, l] of [[5.4, 6.4, 0.28, 1.6], [5.6, 7.3, 0.25, 1.1]] as const) b.log(r, l, tint(P.marble, -0.05), { at: [x, 0.06, z], axis: 'x', segs: 9, ...J });
+      for (const [x, z] of [[4.6, 3.2], [5.7, 3.4]] as const) b.cyl(0.36, 0.5, tint(P.porosStone, 0.02), { at: [x, 0.06, z], segs: 10, ...J });
+    });
     // the marble channel of the sixth century, of old beams laid end to end, going off to the north on the east side
     boxes(b, [[-5.5, -5.36, 0.06, 0.38, -2.6, 9.2], [-5.0, -4.86, 0.06, 0.38, -2.6, 9.2], [-5.36, -5.0, 0.06, 0.16, -2.6, 9.2]], marble);
 
@@ -53,7 +55,7 @@ export const fountainDig: BuildingDef = {
     A.sheet([[-13.6, -13.9], [13.6, -13.9], [13.6, -15.3], [-13.6, -15.3]], LEDGE + 0.03);
     A.put(b, mix(P.wadiGravel, P.earth, 0.2));
     for (const [x, z, h] of [[11.6, -8.6, 6.2], [-11.4, -8.4, 5.6], [9.4, -11.6, 5]] as const) b.tree(h, { kind: 'cypress', at: [x, LEDGE, z] });
-    for (const [x, z] of [[12.6, -12.2], [-9.6, -11.6], [-12.6, -12.4]] as const) { b.tree(1.7, { kind: 'bush', at: [x, LEDGE, z], color: mix(P.leaf, P.oliveLeaf, 0.5) }); b.blob(0.3, 0xd98aa0, { at: [x + 0.35, LEDGE + 1.2, z + 0.5], detail: 0, ...J }); }
+    for (const [x, z] of [[12.6, -12.2], [-9.6, -11.6], [-12.6, -12.4]] as const) { b.tree(1.7, { kind: 'bush', at: [x, LEDGE, z], color: mix(P.leaf, P.oliveLeaf, 0.5) }); b.lasting(() => { b.blob(0.3, 0xd98aa0, { at: [x + 0.35, LEDGE + 1.2, z + 0.5], detail: 0, ...J }); }); }
     // ferns and weeds in the wet joints
     for (const [x, y, z] of [[8.9, 2.6, -4.2], [-8.7, 2.4, -4.1], [2.7, 4.6, -4.7], [6.6, 0.1, -2.8]] as const) b.tree(0.55, { kind: 'bush', at: [x, y, z], color: P.leaf });
   },

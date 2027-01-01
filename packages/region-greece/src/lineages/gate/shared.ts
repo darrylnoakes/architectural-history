@@ -139,14 +139,18 @@ export function leaf(b: Builder, x: number, y: number, z: number, w: number, h: 
 
 /** A torch in a bracket at a gate, with its pool of light on the ground. */
 export function torch(b: Builder, at: Vec3, ground: Vec3, r = 4.5): void {
-  b.cyl(0.05, 0.6, P.oakDark, { at: [at[0], at[1] - 0.6, at[2]], rTop: 0.1, segs: 5, ...Q });
-  b.cone(0.13, 0.36, P.windowLit, { at, segs: 5, ...Q });
-  b.light(ground, r, 0xff9a50);
+  return b.loose(() => {
+    b.cyl(0.05, 0.6, P.oakDark, { at: [at[0], at[1] - 0.6, at[2]], rTop: 0.1, segs: 5, ...Q });
+    b.cone(0.13, 0.36, P.windowLit, { at, segs: 5, ...Q });
+    b.light(ground, r, 0xff9a50);
+  });
 }
 
 /** A round pot. */
 export function pot(b: Builder, at: Vec3, r = 0.3, color: number = P.terracotta): void {
-  b.lathe([[r * 0.4, 0], [r, r * 1.3], [r * 0.5, r * 2.3], [r * 0.65, r * 2.6]], color, { at, segs: 7, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.4, 0], [r, r * 1.3], [r * 0.5, r * 2.3], [r * 0.65, r * 2.6]], color, { at, segs: 7, ...Q });
+  });
 }
 
 /** A flight of steps against the back of a wall, climbing along X from x0 (ground) to x1 (height h), between z0 and z1. */

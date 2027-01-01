@@ -68,7 +68,9 @@ const def: BuildingDef = {
     ([[-4.4, 0.75, 0.55], [-3.5, 0.95, 0.8], [-2.6, 0.75, 0.45], [-1.8, 0.65, 0.65]] as const).forEach(([x, w, bh]) => b.box(w, bh, 0.7, tint(LIME, bh > 0.6 ? 0.02 : -0.03), { at: [x, F, -2.65], ...Q }));
     pot(b, [-3.5, F + 0.8, -2.65], 0.42, P.terracotta);
     pot(b, [-2.6, F + 0.45, -2.6], 0.24, tint(P.terracotta, 0.1));
-    b.box(0.45, 0.32, 0.36, tint(P.terracotta, 0.06), { at: [-3.7, F + 0.18, -0.7], ...Q });
+    b.loose(() => {
+      b.box(0.45, 0.32, 0.36, tint(P.terracotta, 0.06), { at: [-3.7, F + 0.18, -0.7], ...Q });
+    });
     for (let i = 0; i < 4; i++) bx(b, -5.95, -5.05, F, F + 0.2 * (i + 1), -1.8 - i * 0.3, -3, tint(P.citadelStone, i % 2 ? 0.05 : 0));
     for (const [x, z, s] of [[-5.7, -5, 0.5], [-5, -5.1, 0.38], [-4.4, -4.9, 0.45], [-4.4, -4.2, 0.3]]) pot(b, [x, F + 0.8, z], s, tint(P.terracotta, s - 0.4));
 
@@ -79,7 +81,9 @@ const def: BuildingDef = {
     });
     b.box(1.6, 1, 0.75, tint(LIME, -0.02), { at: [4.9, F, -2.62], ...Q });
     pot(b, [4.6, F + 1, -2.6], 0.34, tint(P.terracotta, 0.06));
-    b.lathe([[0.16, 0], [0.2, 0.05], [0.07, 0.12], [0.2, 0.2]], tint(P.terracotta, -0.06), { at: [5.2, F + 1, -2.55], segs: 8, ...Q });
+    b.loose(() => {
+      b.lathe([[0.16, 0], [0.2, 0.05], [0.07, 0.12], [0.2, 0.2]], tint(P.terracotta, -0.06), { at: [5.2, F + 1, -2.55], segs: 8, ...Q });
+    });
     const wz = -2.98;
     b.panel(3.7, 0.4, P.frescoRed, { at: [2.1, F + 0.3, wz], ...Q });
     ([[0.95, P.frescoOchre], [2.15, P.egyptianBlue], [3.35, P.frescoOchre]] as const).forEach(([x, c]) => b.panel(1.12, 1.15, c, { at: [x, F + 0.78, wz], ...Q }));

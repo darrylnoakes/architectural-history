@@ -99,22 +99,28 @@ export const neoclassicalMansion: BuildingDef = {
       ring(0, P.white, 1); ring(0.25, P.frescoRed, 2); ring(0.4, tint(P.intonacoCream, 0.06), 3); ring(0.75, P.egyptianBlue, 4); ring(0.85, tint(P.egyptianBlue, 0.3), 5);
       b.cyl(1.0, 0.012, P.frescoOchre, { at: [(x0 + x2) / 2, yc - 0.072, (z0 + z2) / 2], segs: 20, ...Q });
       b.cyl(0.8, 0.012, P.white, { at: [(x0 + x2) / 2, yc - 0.084, (z0 + z2) / 2], segs: 20, ...Q });
-      b.cyl(0.02, 0.9, P.iron, { at: [(x0 + x2) / 2, yc - 0.98, (z0 + z2) / 2], segs: 4 });
-      for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; b.box(0.07, 0.16, 0.07, P.windowLit, { at: [(x0 + x2) / 2 + Math.sin(a) * 0.34, yc - 1.0, (z0 + z2) / 2 + Math.cos(a) * 0.34], ...Q }); }
+      b.loose(() => {
+        b.cyl(0.02, 0.9, P.iron, { at: [(x0 + x2) / 2, yc - 0.98, (z0 + z2) / 2], segs: 4 });
+        for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; b.box(0.07, 0.16, 0.07, P.windowLit, { at: [(x0 + x2) / 2 + Math.sin(a) * 0.34, yc - 1.0, (z0 + z2) / 2 + Math.cos(a) * 0.34], ...Q }); }
+      });
       b.light([5.3, 0, 4], 4, 0xffc880);
       // parlour
       carpet(b, rect(3.8, 7.0, 2.2, 5.8), y1 + 0.04, P.frescoRed, P.frescoOchre);
       const sofa = (x: number, z: number, w: number, d: number, y: number, c: number, back: Side) => { b.box(w, 0.42, d, c, { at: [x, y, z], ...Q }); b.box(back.endsWith('x') ? 0.18 : w, 0.5, back.endsWith('x') ? d : 0.18, tint(c, -0.05), { at: [x + (back === '-x' ? -w / 2 + 0.09 : 0), y + 0.42, z + (back === '-z' ? -d / 2 + 0.09 : 0)], ...Q }); };
-      sofa(3.3, 2.6, 0.75, 1.9, y1 + 0.03, P.frescoRed, '-x');
-      sofa(6.4, 1.5, 1.8, 0.75, y1 + 0.03, P.frescoRed, '-z');
-      b.cyl(0.55, 0.05, P.oakDark, { at: [5.3, y1 + 0.75, 4.0], segs: 12 }); b.cyl(0.07, 0.72, P.oakDark, { at: [5.3, y1 + 0.04, 4.0], segs: 6 });
+      b.loose(() => {
+        sofa(3.3, 2.6, 0.75, 1.9, y1 + 0.03, P.frescoRed, '-x');
+        sofa(6.4, 1.5, 1.8, 0.75, y1 + 0.03, P.frescoRed, '-z');
+        b.cyl(0.55, 0.05, P.oakDark, { at: [5.3, y1 + 0.75, 4.0], segs: 12 }); b.cyl(0.07, 0.72, P.oakDark, { at: [5.3, y1 + 0.04, 4.0], segs: 6 });
+      });
       // dining room behind, bedrooms above
-      b.box(2.4, 0.78, 1.0, P.oakDark, { at: [5.4, y1 + 0.03, -2.6], ...Q });
-      for (const z of [-3.6, -1.6]) for (const x of [4.7, 5.4, 6.1]) { b.box(0.42, 0.46, 0.4, P.oak, { at: [x, y1 + 0.03, z], ...Q }); b.box(0.42, 0.5, 0.05, P.oak, { at: [x, y1 + 0.49, z + (z < -2.6 ? -0.18 : 0.18)], ...Q }); }
+      b.loose(() => {
+        b.box(2.4, 0.78, 1.0, P.oakDark, { at: [5.4, y1 + 0.03, -2.6], ...Q });
+        for (const z of [-3.6, -1.6]) for (const x of [4.7, 5.4, 6.1]) { b.box(0.42, 0.46, 0.4, P.oak, { at: [x, y1 + 0.03, z], ...Q }); b.box(0.42, 0.5, 0.05, P.oak, { at: [x, y1 + 0.49, z + (z < -2.6 ? -0.18 : 0.18)], ...Q }); }
+      });
       const bed = (x: number, z: number, c: number) => { b.box(1.5, 0.5, 2.0, P.oakDark, { at: [x, y2, z], ...Q }); b.box(1.44, 0.16, 1.9, c, { at: [x, y2 + 0.5, z], ...Q }); b.box(1.5, 1.1, 0.08, P.oakDark, { at: [x, y2, z - 1.0], ...Q }); b.box(1.2, 0.12, 0.4, P.white, { at: [x, y2 + 0.66, z - 0.7], ...Q }); };
-      bed(6.2, 2.4, P.white); bed(6.2, -3.9, tint(P.frescoRed, 0.1));
+      b.loose(() => { bed(6.2, 2.4, P.white); bed(6.2, -3.9, tint(P.frescoRed, 0.1)); });
       carpet(b, rect(3.6, 5.0, 2.6, 5.4), y2 + 0.01, P.egyptianBlue, P.white);
-      b.box(1.2, 2.0, 0.6, P.oakDark, { at: [3.4, y2, 0.5 - 1.2], ...Q });
+      b.loose(() => { b.box(1.2, 2.0, 0.6, P.oakDark, { at: [3.4, y2, 0.5 - 1.2], ...Q }); });
     }
 
     // ---- the garden: railings on a low wall, gate piers, palms, a paved yard behind

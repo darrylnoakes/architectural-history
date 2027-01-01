@@ -86,25 +86,25 @@ export const megaronPalace: BuildingDef = {
     bm.box(cut ? -1.75 : 0, by, porch[1] - 0.45, cut ? 8.3 : hx * 2 + 1, 0.35, 0.5, true);
     bm.box(12.2, PH.wing - 0.3, -7.0, 4.2, 0.3, 0.32, true);
     bm.put(b, wood);
-    b.cone(0.5, 0.7, P.windowLit, { at: [0, FL + 0.2, PAL.hearth[1]], segs: 7 }); b.light([0, 0, PAL.hearth[1]], 7, 0xffa858);
+    b.loose(() => { b.cone(0.5, 0.7, P.windowLit, { at: [0, FL + 0.2, PAL.hearth[1]], segs: 7 }); }); b.light([0, 0, PAL.hearth[1]], 7, 0xffa858);
     const [tx, tz] = PAL.throne;
-    b.box(1.0, 0.12, 1.3, P.porosStone, { at: [tx + 0.1, FL, tz], jitter: false }); b.box(0.72, 0.42, 0.8, wood, { at: [tx + 0.1, FL + 0.12, tz], jitter: false }); b.box(0.12, 1.0, 0.8, wood, { at: [tx + 0.42, FL + 0.54, tz], jitter: false }); b.box(0.6, 0.08, 0.7, red, { at: [tx + 0.06, FL + 0.54, tz], jitter: false });
+    b.box(1.0, 0.12, 1.3, P.porosStone, { at: [tx + 0.1, FL, tz], jitter: false }); b.loose(() => { b.box(0.72, 0.42, 0.8, wood, { at: [tx + 0.1, FL + 0.12, tz], jitter: false }); b.box(0.12, 1.0, 0.8, wood, { at: [tx + 0.42, FL + 0.54, tz], jitter: false }); }); b.box(0.6, 0.08, 0.7, red, { at: [tx + 0.06, FL + 0.54, tz], jitter: false });
 
     b.megaronHearth(1, { hearth: false, columns: [[10.6, -7.0], [13.8, -7.0]], at: [0, 0.12, 0], h: PH.wing - 0.42, colR: 0.2 });
     // ---- the smaller hall in the right wing, stores, the bath
     b.megaronHearth(0.85, { at: [12.2, 0.12, -14.2], columns: [] });
     slab(b, rect(cx + 0.7, X - 0.7, Z0 + 0.7, -10.6), 0.05, 0.08, tint(st, -0.04));
     const pith = (x: number, z: number, h: number) => b.lathe([[h * 0.13, 0], [h * 0.33, h * 0.45], [h * 0.31, h * 0.75], [h * 0.19, h * 0.92], [h * 0.23, h]], tint(P.terracotta, 0.02), { at: [x, 0.08, z], segs: 8 });
-    for (let i = 0; i < 4; i++) { pith(15.6, 13.1 + i * 1.25, 1.35 - (i % 2) * 0.15); pith(15.6, 7.0 + i * 1.2, 1.2 + (i % 2) * 0.12); }
-    for (let i = 0; i < 3; i++) { pith(11.4 + i * 1.2, 16.6, 1.25); pith(-15.5, -16.8 + i * 1.3, 1.3); pith(12 + i * 1.2, 1.5, 1.0); }
+    b.loose(() => { for (let i = 0; i < 4; i++) { pith(15.6, 13.1 + i * 1.25, 1.35 - (i % 2) * 0.15); pith(15.6, 7.0 + i * 1.2, 1.2 + (i % 2) * 0.12); } });
+    b.loose(() => { for (let i = 0; i < 3; i++) { pith(11.4 + i * 1.2, 16.6, 1.25); pith(-15.5, -16.8 + i * 1.3, 1.3); pith(12 + i * 1.2, 1.5, 1.0); } });
     b.box(0.5, 0.45, 3.4, tint(st, -0.06), { at: [10.95, 0.1, 8.7], jitter: false });
     slab(b, rect(-12.4, -8.35, -4.15, 0.15), 0.05, 0.2, P.citadelStone);
-    b.box(1.5, 0.55, 0.75, tint(P.terracotta, 0.12), { at: [-11.3, 0.25, -3.4], jitter: false }); b.box(1.3, 0.04, 0.55, P.water, { at: [-11.3, 0.78, -3.4], jitter: false });
+    b.loose(() => { b.box(1.5, 0.55, 0.75, tint(P.terracotta, 0.12), { at: [-11.3, 0.25, -3.4], jitter: false }); b.box(1.3, 0.04, 0.55, P.water, { at: [-11.3, 0.78, -3.4], jitter: false }); });
     const slots = new Flat(); for (const x of [-12.1, -10.4, -8.7]) slots.disc(tint(P.citadelStone, -0.35), 0, x, -0.15, 0.07, 6); slots.rect(tint(P.citadelStone, -0.25), 0, -12.35, -11.9, -2.3, -2.15); slots.put(b, [0, 0.262, 0]);
 
     // ---- the court: altar, columns on three sides
     const [ax, az] = [PAL.altar[0], 13.0];
-    b.cyl(1.15, 0.65, P.porosStone, { at: [ax, 0.1, az], segs: 16, jitter: false }); b.cyl(0.6, 0.08, tint(P.citadelStone, -0.3), { at: [ax, 0.75, az], segs: 12, jitter: false }); b.collider(2.1, 2.1, { at: [ax, 0, az] });
+    b.lasting(() => { b.cyl(1.15, 0.65, P.porosStone, { at: [ax, 0.1, az], segs: 16, jitter: false }); b.cyl(0.6, 0.08, tint(P.citadelStone, -0.3), { at: [ax, 0.75, az], segs: 12, jitter: false }); b.collider(2.1, 2.1, { at: [ax, 0, az] }); });
     const ch = PH.wing - 0.12 - 0.3, cols: [number, number][] = [];
     for (const s of [1, -1]) for (const z of [7.6, 11.4, 15.1]) cols.push([s * 7.7, z]);
     cols.push([-3.6, 15.1], [3.6, 15.1]);

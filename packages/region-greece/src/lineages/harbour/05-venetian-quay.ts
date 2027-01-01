@@ -135,29 +135,33 @@ export const venetianQuay: BuildingDef = {
       // the section of wall and roof where the building is opened
       b.box(0.14, 2.3, 0.2, wood, { at: [x0, Y + EAVE, zm], ...Q });
       // rope in coils, folded sails, casks; muskets in a rack above
-      for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) b.lathe([[0.35, 0], [0.75, 0], [0.75, 0.55], [0.35, 0.55], [0.35, 0]], tint(P.reed, k * 0.05 - 0.05), { at: [5 + i * 1.75, Y + F1 + 0.04 + k * 0.56, -3.1], segs: 9, ...Q });
+      b.loose(() => { for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) b.lathe([[0.35, 0], [0.75, 0], [0.75, 0.55], [0.35, 0.55], [0.35, 0]], tint(P.reed, k * 0.05 - 0.05), { at: [5 + i * 1.75, Y + F1 + 0.04 + k * 0.56, -3.1], segs: 9, ...Q }); });
       const sails: Bx[] = [];
       for (let i = 0; i < 4; i++) for (let k = 0; k < 3 - (i % 2); k++) sails.push([13.2 + (i % 2) * 1.4, Y + F1 + 0.04 + k * 0.42, -4 + Math.floor(i / 2) * 1.5, 1.25, 0.4, 1.3]);
-      boxes(b, sails, tint(P.linenSail, -0.04));
+      b.loose(() => { boxes(b, sails, tint(P.linenSail, -0.04)); });
       barrels(b, Array.from({ length: 10 }, (_, i) => ({ at: [4.6 + i * 1.05, Y + F1 + 0.04, -10.4 - (i % 2) * 0.8] as Vec3 })), P.oak, 0.42, 1);
       const rack: Bx[] = [];
       for (let i = 0; i < 16; i++) rack.push([mid - 11 + i * 0.6, Y + F2 + 0.05, -11.9, 0.07, 1.5, 0.12]);
-      boxes(b, rack, P.iron);
-      boxes(b, [[mid - 6.5, Y + F2 + 0.7, -12, 9.8, 0.12, 0.2], [6.2, Y + F2 + 0.05, -9.4, 1.3, 0.6, 0.8], [8, Y + F2 + 0.05, -9.5, 1.3, 0.6, 0.8], [6.3, Y + F2 + 0.65, -9.4, 1.2, 0.55, 0.8]], wood);
+      b.loose(() => {
+        boxes(b, rack, P.iron);
+        boxes(b, [[mid - 6.5, Y + F2 + 0.7, -12, 9.8, 0.12, 0.2], [6.2, Y + F2 + 0.05, -9.4, 1.3, 0.6, 0.8], [8, Y + F2 + 0.05, -9.5, 1.3, 0.6, 0.8], [6.3, Y + F2 + 0.65, -9.4, 1.2, 0.55, 0.8]], wood);
+      });
       people(b, [[11.6, Y + F1 + 0.04, -4.4, 0x3f4a63], [9.8, Y + F2 + 0.05, -9.8, 0x8a4a3a]]);
     }
 
     // ---- the quay: guns, cable, shot, a boat of the fleet
-    const gun = (x: number, z: number) => b.group({ at: [x, Y, z], rotY: 0 }, () => {
-      b.group({ at: [0, 0.78, 0], rot: [Math.PI / 2 - 0.05, 0, 0] }, () => b.lathe([[0, -1.25], [0.12, -1.2], [0.26, -1.05], [0.25, -0.3], [0.19, 1.15], [0.23, 1.25], [0.23, 1.35], [0.1, 1.35], [0.09, 1.1]], P.castIron, { segs: 9, ...Q }));
-      boxes(b, [[-0.3, 0.3, -0.45, 0.14, 0.46, 1.5], [0.3, 0.3, -0.45, 0.14, 0.46, 1.5], [0, 0.26, -0.45, 0.6, 0.12, 1.4]], P.oak, true);
-      discWheels(b, [[-0.44, 0.24, 0], [0.44, 0.24, 0], [-0.44, 0.24, -0.95], [0.44, 0.24, -0.95]], 0.24, 'x', tint(P.oak, -0.08), 0.12, 8);
+    b.loose(() => {
+      const gun = (x: number, z: number) => b.group({ at: [x, Y, z], rotY: 0 }, () => {
+        b.group({ at: [0, 0.78, 0], rot: [Math.PI / 2 - 0.05, 0, 0] }, () => b.lathe([[0, -1.25], [0.12, -1.2], [0.26, -1.05], [0.25, -0.3], [0.19, 1.15], [0.23, 1.25], [0.23, 1.35], [0.1, 1.35], [0.09, 1.1]], P.castIron, { segs: 9, ...Q }));
+        boxes(b, [[-0.3, 0.3, -0.45, 0.14, 0.46, 1.5], [0.3, 0.3, -0.45, 0.14, 0.46, 1.5], [0, 0.26, -0.45, 0.6, 0.12, 1.4]], P.oak, true);
+        discWheels(b, [[-0.44, 0.24, 0], [0.44, 0.24, 0], [-0.44, 0.24, -0.95], [0.44, 0.24, -0.95]], 0.24, 'x', tint(P.oak, -0.08), 0.12, 8);
+      });
+      for (const x of [9.4, 11.6, 13.8]) gun(x, 4.6);
     });
-    for (const x of [9.4, 11.6, 13.8]) gun(x, 4.6);
-    for (const [x, z] of [[16.8, 4.2], [18.6, 4.6], [17.8, 2.8]]) b.lathe([[0.4, 0], [0.9, 0], [0.9, 0.5], [0.4, 0.5], [0.4, 0]], tint(P.reed, -0.04), { at: [x, Y, z], segs: 10, ...Q });
+    b.loose(() => { for (const [x, z] of [[16.8, 4.2], [18.6, 4.6], [17.8, 2.8]]) b.lathe([[0.4, 0], [0.9, 0], [0.9, 0.5], [0.4, 0.5], [0.4, 0]], tint(P.reed, -0.04), { at: [x, Y, z], segs: 10, ...Q }); });
     const shot = new Mesh();
     for (let l = 0; l < 3; l++) for (let i = 0; i < 4 - l; i++) for (let k = 0; k < 4 - l; k++) shot.turn([[0, 0], [0.11, 0.06], [0.11, 0.17], [0, 0.23]], 5, 6.4 + (i + l / 2) * 0.24, 4.2 + (k + l / 2) * 0.24, Y + l * 0.18);
-    shot.add(b, P.castIron);
+    b.loose(() => { shot.add(b, P.castIron); });
     b.box(0.5, 0.5, 5.6, P.oakSilver, { at: [-18.8, Y, 1.4], ...Q });
     b.box(0.5, 0.5, 5.6, tint(P.oakSilver, -0.05), { at: [-18.2, Y, 1.6], ...Q });
     lateenBoat(b, [-9.4, WATER, 11.3], -Math.PI / 2, 12.5, tint(P.oak, -0.03), P.frescoRed, { sail: true });
@@ -165,7 +169,7 @@ export const venetianQuay: BuildingDef = {
     rope(b, [-14.6, -0.1, 10.7], [-15, Y + 0.5, 7.3], 0.1);
     rope(b, [-4.2, -0.1, 10.7], [-3.4, Y + 0.5, 7.3], 0.1);
     b.cyl(0.09, 9.5, P.oakSilver, { at: [20.4, Y, 5.8], segs: 6, ...Q });
-    new Mesh().quad([20.5, Y + 9.2, 5.8], [22, Y + 9, 5.95], [22, Y + 7.7, 5.75], [20.5, Y + 7.8, 5.8]).add(b, P.frescoRed);
+    b.loose(() => { new Mesh().quad([20.5, Y + 9.2, 5.8], [22, Y + 9, 5.95], [22, Y + 7.7, 5.75], [20.5, Y + 7.8, 5.8]).add(b, P.frescoRed); });
     people(b, [[8.2, Y, 3.4, 0x3f4a63], [12.6, Y, 2.8, 0x8a4a3a], [-7.4, Y, 5.4, 0xb98d5e], [-9.4, Y, 6.2, P.linenSail], [2.8, Y, 2, 0x8a4a3a], [-14.2, Y, 1.6, 0x3f4a63]]);
   },
 };

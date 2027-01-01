@@ -72,7 +72,7 @@ export const garrisonMosque: BuildingDef = {
       wallX(b, rect(-IX, IX, FL, H), B + T + 0.03, 0.05, W);
       for (const x of [-2.7, 2.7]) pane(b, 0.6, 1, P.windowDark, [x, FL + 1.15, B + T + 0.07]);
       wallX(b, [[-IX, FL], [-0.63, FL], [-0.63, FL + 2.2], [0.63, FL + 2.2], [0.63, FL], [xr, FL], [xr, H], [-IX, H]], F - T - 0.03, 0.05, W);
-      b.box(IX * 2, 0.02, F - B - T * 2, tint(P.reed, 0.02), { at: [0, FL, ZR], ...Q });
+      b.loose(() => { b.box(IX * 2, 0.02, F - B - T * 2, tint(P.reed, 0.02), { at: [0, FL, ZR], ...Q }); });
       carpets(b, -IX + 0.1, IX - 0.1, B + T + 0.5, F - T - 0.2, FL, undefined, 1.3);
       for (const x of [-1.9, 1.9]) b.orderColumn(0.18, 3.35, x < 0 ? P.marble : tint(P.citadelStone, 0.1), { at: [x, FL, ZR], order: 'corinthian', detail: 'low', ...Q });
       b.box(X * 2 - 0.3, 0.26, 0.26, WOOD, { at: [0, H - 0.1, ZR], ...Q });

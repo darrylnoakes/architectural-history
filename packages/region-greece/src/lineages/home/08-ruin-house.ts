@@ -122,7 +122,7 @@ export const ruinHouse: BuildingDef = {
         new Mesh().tri(...(s > 0 ? [q(xi, 1.9, zs - 0.05), q(x2, 1.9, zs - 0.05), q(xi, 2.58, zs - 0.05)] : [q(x2, 1.9, zs - 0.05), q(xi, 1.9, zs - 0.05), q(xi, 2.58, zs - 0.05)]) as [[number, number, number], [number, number, number], [number, number, number]]).add(b, w);
       } else {
         for (let i = 0; i < 3; i++) jar(b, [xi + s * 0.45, 0.03, -1.6 + i * 0.75], 0.27, i % 2 ? 0xb58a5a : P.terracotta, 1.4);
-        floors(b, [[xi + s * 0.2, xi + s * 1.6, 0.0, 0.75]], 0.06, P.reed);
+        b.loose(() => { floors(b, [[xi + s * 0.2, xi + s * 1.6, 0.0, 0.75]], 0.06, P.reed); });
       }
     }
 

@@ -41,7 +41,7 @@ const def: BuildingDef = {
     b.box(2, 0.42, 2, tint(st, 0.03), { at: [-13.2, 0, 14.6], ...Q });
     b.box(2.2, 0.36, 2.2, tint(st, 0.05), { at: [-13.2, 0.42, 14.6], ...Q });
     // the footing of the altar, or what is taken for one, is lost: only grass in front
-    for (const [x, z, r] of [[-3, 28.6, 0.5], [12.9, 9, 0.55], [10.6, -13, 0.45], [2, -9, 0.3], [-1.6, 6.5, 0.28], [8.2, 14, 0.3]]) b.blob(r, P.bathaScrub, { at: [x, 0.15, z], stretch: [1.4, 0.7, 1.1], detail: 0, ...Q });
+    b.lasting(() => { for (const [x, z, r] of [[-3, 28.6, 0.5], [12.9, 9, 0.55], [10.6, -13, 0.45], [2, -9, 0.3], [-1.6, 6.5, 0.28], [8.2, 14, 0.3]]) b.blob(r, P.bathaScrub, { at: [x, 0.15, z], stretch: [1.4, 0.7, 1.1], detail: 0, ...Q }); });
     b.tree(8.5, { kind: 'cypress', at: [-13.3, 0, 19], ...Q });
     b.tree(7, { kind: 'cypress', at: [-13.4, 0, 23], ...Q });
     // a low fence of posts and two wires round the ground
@@ -57,8 +57,10 @@ const def: BuildingDef = {
     if (!b.since(1970)) {
       tipTruck(b, [7.4, 0, 27.4], Math.PI / 2, { n: 2, track: 13, color: P.iron, load: P.rendzinaSoil });
       b.cyl(2.3, 1.3, P.rendzinaSoil, { at: [11.4, 0, 20], rTop: 0.5, segs: 10, ...Q });
-      for (const [x, z] of [[2.4, 22.6], [3.2, 22.4]]) b.group({ at: [x, 0.3, z], rot: [0.5, 0.4, 0] }, () => { b.cyl(0.03, 1.2, P.oak, { segs: 5, ...Q }); b.box(0.3, 0.05, 0.28, P.iron, { at: [0, 0, 0.1], ...Q }); });
-      b.box(0.8, 0.35, 0.5, P.oak, { at: [-1.5, 0.42, 14], rotY: 0.3, ...Q });
+      b.loose(() => {
+        for (const [x, z] of [[2.4, 22.6], [3.2, 22.4]]) b.group({ at: [x, 0.3, z], rot: [0.5, 0.4, 0] }, () => { b.cyl(0.03, 1.2, P.oak, { segs: 5, ...Q }); b.box(0.3, 0.05, 0.28, P.iron, { at: [0, 0, 0.1], ...Q }); });
+        b.box(0.8, 0.35, 0.5, P.oak, { at: [-1.5, 0.42, 14], rotY: 0.3, ...Q });
+      });
     }
     if (b.since(1932)) {
       // the edge of a low museum wing: plain walls, a row of windows, a tiled roof

@@ -65,9 +65,9 @@ export const landingStage: BuildingDef = {
     for (const [x, z, len, c, s, heel, turn] of [[-9.2, 3.2, 11.5, mix(P.oak, P.pine, 0.4), P.egyptianBlue, 0.05, 0.08], [-16.2, 2.6, 9.5, tint(P.oak, -0.06), P.frescoOchre, -0.1, -0.1]] as const) {
       lateenBoat(b, [x, beach(z) + len * 0.06 + 0.24, z], turn, len, c, s, { heel, pitch: z > 0 ? pitch * 0.9 : 0 });
       for (const k of [-3, 0, 2.6]) rolls.roll(0.12, 3, 6, [x, beach(z + k) + 0.19, z + k], 'x');
-      for (const e of [-1, 1]) b.beam([x + e * len * 0.2, beach(z) + 0.05, z], [x + e * len * 0.135, beach(z) + len * 0.115, z], 0.13, 0.13, P.oak, Q);
+      b.loose(() => { for (const e of [-1, 1]) b.beam([x + e * len * 0.2, beach(z) + 0.05, z], [x + e * len * 0.135, beach(z) + len * 0.115, z], 0.13, 0.13, P.oak, Q); });
     }
-    rolls.add(b, P.pine);
+    b.loose(() => { rolls.add(b, P.pine); });
 
     // ---- the store
     const rub = P.rubble, t = 0.65;
@@ -95,19 +95,23 @@ export const landingStage: BuildingDef = {
       const jars: Vec3[] = [];
       for (let i = 0; i < 7; i++) for (let k = 0; k < 3; k++) jars.push([0.9 + i * 0.5, 0.06, -1.9 + k * 0.5]);
       amphorae(b, jars, tint(P.terracotta, -0.03), 0.85);
-      boxes(b, [[-3.6, 0.06, -1.5, 1.1, 0.7, 0.8], [-2.4, 0.06, -1.6, 1.1, 0.7, 0.8], [-3.1, 0.76, -1.55, 1.1, 0.7, 0.8], [3.6, 0.06, 1.2, 0.9, 0.6, 1.2]], tint(P.linenSail, -0.04));
+      b.loose(() => { boxes(b, [[-3.6, 0.06, -1.5, 1.1, 0.7, 0.8], [-2.4, 0.06, -1.6, 1.1, 0.7, 0.8], [-3.1, 0.76, -1.55, 1.1, 0.7, 0.8], [3.6, 0.06, 1.2, 0.9, 0.6, 1.2]], tint(P.linenSail, -0.04)); });
     });
 
     // ---- the toll officer's bench under a sheet, a balance, a chest
-    b.group({ at: [2.4, 0, -4.4] }, () => {
-      for (const x of [-1.5, 1.5]) for (const z of [-1.1, 1.1]) b.box(0.1, z > 0 ? 2.2 : 2.5, 0.1, P.oak, { at: [x, 0, z], ...Q });
-      new Mesh().quad([-1.75, 2.18, 1.4], [1.75, 2.18, 1.4], [1.75, 2.56, -1.3], [-1.75, 2.56, -1.3]).add(b, tint(P.linenSail, -0.02));
-      boxes(b, [[0, 0.72, 0.3, 2.1, 0.08, 0.8], [-0.9, 0, 0.3, 0.1, 0.72, 0.7], [0.9, 0, 0.3, 0.1, 0.72, 0.7], [0, 0.4, -0.6, 1.7, 0.08, 0.35], [-0.7, 0, -0.6, 0.1, 0.4, 0.3], [0.7, 0, -0.6, 0.1, 0.4, 0.3]], P.oak, true);
-      b.box(0.05, 0.5, 0.05, P.bronze, { at: [0.5, 0.8, 0.3], ...Q });
-      b.box(0.6, 0.03, 0.03, P.bronze, { at: [0.5, 1.28, 0.3], ...Q });
+    b.loose(() => {
+      b.group({ at: [2.4, 0, -4.4] }, () => {
+        for (const x of [-1.5, 1.5]) for (const z of [-1.1, 1.1]) b.box(0.1, z > 0 ? 2.2 : 2.5, 0.1, P.oak, { at: [x, 0, z], ...Q });
+        new Mesh().quad([-1.75, 2.18, 1.4], [1.75, 2.18, 1.4], [1.75, 2.56, -1.3], [-1.75, 2.56, -1.3]).add(b, tint(P.linenSail, -0.02));
+        boxes(b, [[0, 0.72, 0.3, 2.1, 0.08, 0.8], [-0.9, 0, 0.3, 0.1, 0.72, 0.7], [0.9, 0, 0.3, 0.1, 0.72, 0.7], [0, 0.4, -0.6, 1.7, 0.08, 0.35], [-0.7, 0, -0.6, 0.1, 0.4, 0.3], [0.7, 0, -0.6, 0.1, 0.4, 0.3]], P.oak, true);
+        b.box(0.05, 0.5, 0.05, P.bronze, { at: [0.5, 0.8, 0.3], ...Q });
+        b.box(0.6, 0.03, 0.03, P.bronze, { at: [0.5, 1.28, 0.3], ...Q });
+      });
     });
-    boxes(b, [[5.1, 0, -1.7, 1.1, 0.7, 0.8], [6.3, 0, -1.6, 1.1, 0.7, 0.8], [5.7, 0.7, -1.65, 1.1, 0.7, 0.8]], tint(P.linenSail, -0.05));
-    boxes(b, [[5.1, 0.02, -1.29, 0.08, 0.7, 0.02], [6.3, 0.02, -1.19, 0.08, 0.7, 0.02], [5.7, 0.72, -1.24, 0.08, 0.7, 0.02]], P.frescoRed);
+    b.loose(() => {
+      boxes(b, [[5.1, 0, -1.7, 1.1, 0.7, 0.8], [6.3, 0, -1.6, 1.1, 0.7, 0.8], [5.7, 0.7, -1.65, 1.1, 0.7, 0.8]], tint(P.linenSail, -0.05));
+      boxes(b, [[5.1, 0.02, -1.29, 0.08, 0.7, 0.02], [6.3, 0.02, -1.19, 0.08, 0.7, 0.02], [5.7, 0.72, -1.24, 0.08, 0.7, 0.02]], P.frescoRed);
+    });
     amphorae(b, [[7.6, 0, -1.8], [7.95, 0, -1.6], [7.7, 0, -1.4], [8.1, 0, -2]], P.terracotta, 0.85);
     donkey(b, [-2.8, 0, -2.6], 1.2, { panniers: true });
     people(b, [[2.2, 0, -5, 0x6d3a5c], [1.4, 0, -2.6, 0x9c5a44], [2.3, y + 0.1, 6.4, 0xb98d5e], [-5.4, beach(3) + 0.08, 3, P.linenSail], [-4.8, 0.05, -2.2, 0x55708a], [8.2, 0, -4.4, 0xb98d5e]]);
@@ -117,9 +121,9 @@ export const landingStage: BuildingDef = {
       const x = b.range(-21, -10), z = b.range(-14, -8.4), h = b.range(0.9, 1.7), a = b.range(0, 3);
       reeds.tri([x - Math.cos(a) * 0.18, 0, z - Math.sin(a) * 0.18], [x + Math.cos(a) * 0.18, 0, z + Math.sin(a) * 0.18], [x + 0.15, h, z]).tri([x, 0, z - 0.2], [x, 0, z + 0.2], [x - 0.2, h * 0.85, z + 0.1]);
     }
-    reeds.add(b, mix(P.reed, P.bathaScrub, 0.5));
+    b.lasting(() => { reeds.add(b, mix(P.reed, P.bathaScrub, 0.5)); });
     b.box(2.4, 0.6, 1.1, tint(P.porosStone, -0.06), { at: [-13, 0, -10.6], rotY: 0.4, ...Q });
     b.box(1.9, 0.45, 1, tint(P.porosStone, -0.03), { at: [-17.2, 0, -11.8], rotY: -0.3, ...Q });
-    b.cyl(0.42, 1.1, tint(P.porosStone, 0.02), { at: [-10.8, 0, -8.8], segs: 9, ...Q });
+    b.lasting(() => { b.cyl(0.42, 1.1, tint(P.porosStone, 0.02), { at: [-10.8, 0, -8.8], segs: 9, ...Q }); });
   },
 };

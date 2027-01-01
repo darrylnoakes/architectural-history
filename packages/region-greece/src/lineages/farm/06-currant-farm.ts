@@ -61,21 +61,21 @@ export const currantFarm: BuildingDef = {
     // inside
     wall(b, M, -8.6, -8.35, z0 + t, z1 - t, f - 0.2, white, { gaps: [{ p: -8.4, w: 1, h: 1.9 }] });
     wall(b, M, -8.6, -8.4, z0 + t, z1 - t, cut ? 2.2 : H - f, white, { y: f, gaps: [{ p: -8, w: 0.9, h: 1.95 }] });
-    for (const x of [-7.6, -6.5, -5.4, -4.3]) M.turn([[0.32, 0], [0.42, 0.45], [0.32, 0.9], [0, 0.9]], 9, x, 0.02, -12.4, tint(P.oak, (x * 7) % 1 > 0.5 ? 0.04 : -0.02));
-    M.box(-4.6, -3.7, 0.02, 1, -10.8, -9.2, P.oak, { top: P.currantDry });
+    M.loose(() => { for (const x of [-7.6, -6.5, -5.4, -4.3]) M.turn([[0.32, 0], [0.42, 0.45], [0.32, 0.9], [0, 0.9]], 9, x, 0.02, -12.4, tint(P.oak, (x * 7) % 1 > 0.5 ? 0.04 : -0.02)); });
+    M.loose(() => { M.box(-4.6, -3.7, 0.02, 1, -10.8, -9.2, P.oak, { top: P.currantDry }); });
     donkey(b, [X(-11.6), 0.02, -10.4], 0.4, {});
     M.box(-13.3, -10, 0.02, 0.7, -13, -12.3, wood, { top: P.barleyField });
-    M.box(-13.3, -11.5, f, f + 0.5, -9.6, -7.3, wood, { top: white }); M.box(-13.3, -12.2, f + 0.5, f + 0.62, -9.4, -7.5, P.frescoRed);
+    M.loose(() => { M.box(-13.3, -11.5, f, f + 0.5, -9.6, -7.3, wood, { top: white }); M.box(-13.3, -12.2, f + 0.5, f + 0.62, -9.4, -7.5, P.frescoRed); });
     M.box(-12.9, -11.4, f, f + 1.1, -13, -12.4, tint(white, -0.05)); M.pane('+z', -12.4, -12.2, f + 0.1, 0.8, 0.7, 0xd9813a, 0.02); b.light([X(-12), 0, -11.6], 2.8, 0xff9a50);
-    M.box(-6.8, -5.2, f, f + 0.76, -10.8, -9.8, wood); for (const x of [-7.3, -4.8]) M.box(x - 0.2, x + 0.2, f, f + 0.45, -10.5, -10.1, wood);
+    M.loose(() => { M.box(-6.8, -5.2, f, f + 0.76, -10.8, -9.8, wood); for (const x of [-7.3, -4.8]) M.box(x - 0.2, x + 0.2, f, f + 0.45, -10.5, -10.1, wood); });
     M.box(-4.4, -3.7, f, f + 0.9, -12.8, -11.4, P.oakDark);
 
     // ---- the drying floors, a stack of trays, the carts
     const dry = size(b, 'dry', 10, 12, 11.4);
     currantFloor(b, dry, 13.2, [X(9.9), 0.02, 7.8], 0, { covers: true, fresh: 0.35, seed: b.seed });
-    for (const [x, z, r] of [[4.9, 12, 1.2], [9.4, 3, -0.4]] as const) { figure(M, x, 0.05, z, r, x > 5 ? 0x5b6a86 : 0xd8cdb4, { h: 1.6, head: x > 5 ? 0xe8e0cc : 0xcbb27a, arm: 0.56 }); M.rod([x + 0.3, 1, z + 0.2], [x + 0.9, 0.08, z + 1.2], 0.05, wood); M.box(x + 0.55, x + 1.3, 0.06, 0.14, z + 1.1, z + 1.3, wood); }
+    for (const [x, z, r] of [[4.9, 12, 1.2], [9.4, 3, -0.4]] as const) { figure(M, x, 0.05, z, r, x > 5 ? 0x5b6a86 : 0xd8cdb4, { h: 1.6, head: x > 5 ? 0xe8e0cc : 0xcbb27a, arm: 0.56 }); M.loose(() => { M.rod([x + 0.3, 1, z + 0.2], [x + 0.9, 0.08, z + 1.2], 0.05, wood); M.box(x + 0.55, x + 1.3, 0.06, 0.14, z + 1.1, z + 1.3, wood); }); }
     cart(M, 2.7, -6.2, 0.5, tint(P.oak, 0.05));
-    for (let i = 0; i < 5; i++) M.box(-1.8, -0.4, i * 0.14, i * 0.14 + 0.1, -10.4, -9.4, i % 2 ? P.reedMat : tint(P.reedMat, -0.06));
+    M.loose(() => { for (let i = 0; i < 5; i++) M.box(-1.8, -0.4, i * 0.14, i * 0.14 + 0.1, -10.4, -9.4, i % 2 ? P.reedMat : tint(P.reedMat, -0.06)); });
     waterJars(b, [X(-1.6), 0.02, -7.4], 0, { kind: 'zir', n: 2 });
     jar(M, -14.6, 0, -5.8, 0.6, P.terracotta);
 
@@ -108,7 +108,7 @@ export const currantFarm: BuildingDef = {
     // ---- the ground right of the house: a kitchen garden, then a house of concrete
     if (!modern) {
       N.floor(5.6, 14.4, -13.6, -5.4, 0.035, earth);
-      for (let i = 0; i < 5; i++) N.box(6, 14, 0.03, 0.32, -13.2 + i * 1.6, -12.4 + i * 1.6, [P.leaf, P.winterGrass, P.vineLeaf][i % 3]);
+      N.lasting(() => { for (let i = 0; i < 5; i++) N.box(6, 14, 0.03, 0.32, -13.2 + i * 1.6, -12.4 + i * 1.6, [P.leaf, P.winterGrass, P.vineLeaf][i % 3]); });
     } else {
       const c = P.concreteWhite, g = 0.45, h = 3.45, [a0, a1, c0, c1] = [5.2, 14.4, -13.8, -6.6];
       N.box(a0, a1, 0, g, c0, c1 + 1.8, P.concrete);
@@ -124,7 +124,7 @@ export const currantFarm: BuildingDef = {
       }
       for (const x of [a0 + 0.1, a1 - 0.1]) N.box(x - 0.11, x + 0.11, g, h, c1 + 1.45, c1 + 1.67, c);
       N.box(9.2, 10.4, 0, 0.22, c1 + 1.8, c1 + 2.2, P.concrete);
-      N.box(11.6, 13.9, g, g + 0.5, -13.3, -11.8, P.oak, { top: 0xb7c3cf }); N.box(5.7, 7.6, g, g + 0.85, -13.3, -12.7, P.white); N.box(6.4, 7.8, g, g + 0.76, -10.4, -9.4, 0xb7a27a);
+      N.loose(() => { N.box(11.6, 13.9, g, g + 0.5, -13.3, -11.8, P.oak, { top: 0xb7c3cf }); N.box(5.7, 7.6, g, g + 0.85, -13.3, -12.7, P.white); N.box(6.4, 7.8, g, g + 0.76, -10.4, -9.4, 0xb7a27a); });
       N.box(12.2, 12.36, 3.2, 3.3, c1 + 0.9, c1 + 1.06, P.windowLit, { under: true }); b.light([X(12.2), 0, c1 + 1], 4, 0xffdf9f);
     }
     N.put(b);

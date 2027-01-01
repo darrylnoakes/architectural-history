@@ -86,7 +86,7 @@ export const stadium: BuildingDef = {
     const track = idle ? mix(clay, grass, 0.6) : clay;
     quads(b, L, track);
     prism(b, [[half(Z0) + 1.4, Z0], ...Array.from({ length: 11 }, (_, i): [number, number] => [Math.cos(((i + 1) / 12) * Math.PI) * 13.4, Z0 - Math.sin(((i + 1) / 12) * Math.PI) * 13.4]), [-half(Z0) - 1.4, Z0]], 0, 0.05, track);
-    if (idle) for (const [x, z, r] of [[-5, -60, 0.7], [6, -38, 0.5], [3, 2, 0.8], [-7, 34, 0.6], [8, 60, 0.7], [-2, 82, 0.5]]) b.blob(r, P.bathaScrub, { at: [x, r * 0.4, z], stretch: [1.2, 0.7, 1], ...Q });
+    if (idle) b.lasting(() => { for (const [x, z, r] of [[-5, -60, 0.7], [6, -38, 0.5], [3, 2, 0.8], [-7, 34, 0.6], [8, 60, 0.7], [-2, 82, 0.5]]) b.blob(r, P.bathaScrub, { at: [x, r * 0.4, z], stretch: [1.2, 0.7, 1], ...Q }); });
 
     // ---- starting line: slabs, two grooves, sockets and posts
     const len = 21.2;
@@ -107,7 +107,7 @@ export const stadium: BuildingDef = {
         const z = Z0 + i * FT, x = s * (half(z) + 0.55);
         b.box(0.85, 0.4, 1.1, tint(poros, 0.03), { at: [x, 0, z - 2], ...Q });
         b.box(0.5, 0.02, 0.75, idle ? tint(poros, -0.2) : P.water, { at: [x, 0.4, z - 2], ...Q });
-        b.box(0.27, 0.6, 0.27, P.marble, { at: [s * (half(z) + 1), 0, z], ...Q });
+        b.lasting(() => { b.box(0.27, 0.6, 0.27, P.marble, { at: [s * (half(z) + 1), 0, z], ...Q }); });
       }
     });
 

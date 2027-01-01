@@ -49,8 +49,8 @@ export const courtyardKhan: BuildingDef = {
     // gate leaves, folded back
     for (const k of [-1, 1]) B.box(k * 1.42 - 0.05, k * 1.42 + 0.05, 0.15, 2.7, Z - 2.0, Z - 0.66, dark);
     // keeper's shop on the left, the muleteers' room on the right
-    B.box(-6.2, -2.7, 0.1, 1.0, 9.4, 9.9, wood); for (const x of [-9.5, -11]) B.box(x - 0.5, x + 0.5, 0.1, 0.8, 10.8, 11.9, P.linenSail);
-    B.box(3, 9.6, 0.1, 0.5, 10.9, 12.3, wood); B.box(3.2, 9.4, 0.5, 0.56, 11.0, 12.2, P.reliefRed); B.box(11.6, 13.8, 0.1, 0.45, 8.8, 9.5, P.linenSail);
+    B.box(-6.2, -2.7, 0.1, 1.0, 9.4, 9.9, wood); B.loose(() => { for (const x of [-9.5, -11]) B.box(x - 0.5, x + 0.5, 0.1, 0.8, 10.8, 11.9, P.linenSail); });
+    B.loose(() => { B.box(3, 9.6, 0.1, 0.5, 10.9, 12.3, wood); B.box(3.2, 9.4, 0.5, 0.56, 11.0, 12.2, P.reliefRed); B.box(11.6, 13.8, 0.1, 0.45, 8.8, 9.5, P.linenSail); });
     // ---- flanks, ground floor: stores
     for (const s of [-1, 1]) {
       const open = cut && s > 0, y = open ? LOW : UP - 0.1, x0 = Math.min(s * X, s * (X - 0.6)), x1 = Math.max(s * X, s * (X - 0.6)), i0 = Math.min(s * (X - D), s * (X - D + 0.4)), i1 = Math.max(s * (X - D), s * (X - D + 0.4));
@@ -61,9 +61,11 @@ export const courtyardKhan: BuildingDef = {
     }
     for (const s of [-1, 1]) B.wall(Math.min(s * (X - 0.6), s * (X - D)), Math.max(s * (X - 0.6), s * (X - D)), BACK, BACK + 0.25, 0.1, cut && s > 0 ? LOW : UP - 0.1, wall);
     if (cut) { // what lay in the stores: currants and oil, grain, hides
-      for (const [x, z] of [[13.6, -5.8], [12.6, -5.8], [13.6, -4.6], [13.6, -3.4]]) b.cyl(0.42, 1.0, wood, { at: [x, 0.1, z], segs: 8, ...Q });
-      for (const [x, z, h] of [[13.5, -0.8, 1.0], [13.5, 0.5, 0.7], [12.4, -0.9, 0.6], [13.5, 1.8, 0.7]]) B.box(x - 0.5, x + 0.5, 0.1, h, z - 0.5, z + 0.5, P.linenSail);
-      for (const z of [4.6, 5.7, 6.8]) b.lathe([[0.2, 0], [0.45, 0.5], [0.42, 0.9], [0.2, 1.15], [0.26, 1.25]], P.terracotta, { at: [13.6, 0.1, z], segs: 8, ...Q });
+      B.loose(() => { b.loose(() => {
+        for (const [x, z] of [[13.6, -5.8], [12.6, -5.8], [13.6, -4.6], [13.6, -3.4]]) b.cyl(0.42, 1.0, wood, { at: [x, 0.1, z], segs: 8, ...Q });
+        for (const [x, z, h] of [[13.5, -0.8, 1.0], [13.5, 0.5, 0.7], [12.4, -0.9, 0.6], [13.5, 1.8, 0.7]]) B.box(x - 0.5, x + 0.5, 0.1, h, z - 0.5, z + 0.5, P.linenSail);
+        for (const z of [4.6, 5.7, 6.8]) b.lathe([[0.2, 0], [0.45, 0.5], [0.42, 0.9], [0.2, 1.15], [0.26, 1.25]], P.terracotta, { at: [13.6, 0.1, z], segs: 8, ...Q });
+      }); });
     }
     // ---- upper floor
     const deck = (x0: number, x1: number, z0: number, z1: number) => B.box(x0, x1, UP - 0.18, UP, z0, z1, wood, { under: true });
@@ -82,10 +84,10 @@ export const courtyardKhan: BuildingDef = {
       // a hearth in an alcove of the partition, its flue through the roof
       if (Math.abs(x) > 3) { const s = Math.sign(x); B.box(x - s * 0.5 - 0.42, x - s * 0.5 + 0.42, UP, UP + 0.12, 10.1, 11.3, stone); for (const z of [10.1, 11.18]) B.box(x - s * 0.3 - 0.22, x - s * 0.3 + 0.22, UP, UP + 1.2, z, z + 0.12, pl); B.box(x - s * 0.12 - 0.03, x - s * 0.12 + 0.03, UP + 0.12, UP + 1.0, 10.22, 11.18, SHADE); B.box(x - s * 0.3 - 0.24, x - s * 0.3 + 0.24, UP + 1.2, cut ? UP + 1.5 : RIDGE + 0.55, 10.25, 11.05, pl); if (!cut) B.box(x - s * 0.3 - 0.32, x - s * 0.3 + 0.32, RIDGE + 0.55, RIDGE + 0.65, 10.15, 11.15, stone, { under: true }); }
     }
-    if (cut) for (const [x, c] of [[-10.4, P.reliefRed], [-7.1, P.egyptianBlue], [-3.9, P.frescoOchre]] as const) { B.box(x - 0.9, x + 1.0, UP, UP + 0.1, 11.5, 12.4, c); B.box(x - 0.85, x - 0.4, UP + 0.1, UP + 0.22, 11.6, 12.3, P.linenSail); B.box(x + 0.4, x + 0.9, UP, UP + 0.4, 8.9, 9.4, dark); }
+    if (cut) for (const [x, c] of [[-10.4, P.reliefRed], [-7.1, P.egyptianBlue], [-3.9, P.frescoOchre]] as const) { B.loose(() => { B.box(x - 0.9, x + 1.0, UP, UP + 0.1, 11.5, 12.4, c); B.box(x - 0.85, x - 0.4, UP + 0.1, UP + 0.22, 11.6, 12.3, P.linenSail); B.box(x + 0.4, x + 0.9, UP, UP + 0.4, 8.9, 9.4, dark); }); }
     // coffee room: benches round three sides, a brazier
-    B.box(-2.1, -1.5, UP, UP + 0.4, 9.2, 12.5, wood); B.box(1.5, 2.1, UP, UP + 0.4, 9.2, 12.5, wood); B.box(-2.1, -1.5, UP + 0.4, UP + 0.5, 9.2, 12.5, P.reliefRed); B.box(1.5, 2.1, UP + 0.4, UP + 0.5, 9.2, 12.5, P.reliefRed);
-    b.cyl(0.35, 0.3, P.bronze, { at: [0, UP, 11], segs: 8, rTop: 0.42, ...Q });
+    B.box(-2.1, -1.5, UP, UP + 0.4, 9.2, 12.5, wood); B.box(1.5, 2.1, UP, UP + 0.4, 9.2, 12.5, wood); B.loose(() => { B.box(-2.1, -1.5, UP + 0.4, UP + 0.5, 9.2, 12.5, P.reliefRed); B.box(1.5, 2.1, UP + 0.4, UP + 0.5, 9.2, 12.5, P.reliefRed); });
+    b.loose(() => { b.cyl(0.35, 0.3, P.bronze, { at: [0, UP, 11], segs: 8, rTop: 0.42, ...Q }); });
     b.sachnisi(3.4, 1.8, 0.95, pl, { at: [0, UP, Z], facing: '+z', support: 'curved', kind: 'shutters', windows: 3, roof: P.coppi, eave: 0.35, shutter: wood, timber: dark, drop: 0.85, ...Q });
     // flanks above: granaries, closed walls with small vents
     for (const s of cut ? [-1] : [-1, 1]) {
@@ -114,7 +116,7 @@ export const courtyardKhan: BuildingDef = {
     const bays: Gap[] = [-7.2, -2.4, 2.4, 7.2].map((p) => [p, 2.6, 0, 2.3]);
     B.wall(-X + 0.6, X - 0.6, -Z, -Z + 0.6, 0.1, 3.0, wall); B.wall(-X + D, X - D, BACK - 0.5, BACK, 0.1, 3.0, wall, bays);
     B.floor(-X + 0.6, X - 0.6, -Z + 0.6, BACK - 0.5, 0.13, tint(P.reed, -0.1));
-    B.box(-12, 12, 0.13, 0.85, -Z + 0.6, -Z + 1.15, wood); B.floor(-11.9, 11.9, -Z + 0.7, -Z + 1.1, 0.87, P.reed);
+    B.box(-12, 12, 0.13, 0.85, -Z + 0.6, -Z + 1.15, wood); B.loose(() => { B.floor(-11.9, 11.9, -Z + 0.7, -Z + 1.1, 0.87, P.reed); });
     const roof = (x0: number, x1: number, over: number) => b.tileRoof(x1 - x0, 6, 1.35, P.coppi, { at: [(x0 + x1) / 2, 3.0, -10], system: 'laconian', detail: 'low', overhang: over, wall: wall, ...Q });
     if (cut) { roof(-X, -0.6, 0.12); for (const x of [2.4, 5.6, 8.8, 12]) { B.rod([x, 3.05, -Z + 0.3], [x, 4.25, -10], 0.16, wood); B.rod([x, 4.25, -10], [x, 3.05, BACK - 0.25], 0.16, wood); } B.box(-0.6, X - 0.3, 4.15, 4.3, -10.08, -9.92, wood, { under: true }); } else roof(-X, X, 0.3);
     donkey(b, [3.2, 0.13, -11], Math.PI); donkey(b, [5.0, 0.13, -11], Math.PI + 0.1); donkey(b, [7.0, 0.13, -11], Math.PI, { panniers: true });

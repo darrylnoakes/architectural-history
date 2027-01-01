@@ -9,35 +9,37 @@ const [OW, OH] = [2, 2.05]; // the opening, and the height of its point above B0
 
 /** A light chariot and pair, heading for -Z: the box, two spoked wheels, the pole and the horses. */
 function chariot(b: Builder, x: number, y: number, z: number): void {
-  b.group({ at: [x, y, z], rotY: Math.PI }, () => {
-    const hide = tint(P.terracotta, -0.2);
-    const [W, R]: number[][] = [[], []];
-    boxSoup(R, -0.5, 0.5, 0.5, 0.58, -0.42, 0.42, true);
-    boxSoup(R, -0.5, 0.5, 0.58, 1.25, 0.36, 0.42, true);
-    for (const s of [-1, 1]) boxSoup(R, s * 0.5 - 0.03, s * 0.5 + 0.03, 0.58, 1.15, -0.1, 0.42, true);
-    soup(b, R, P.frescoRed);
-    for (const s of [-1, 1]) {
-      const at = (k: number, r: number) => [s * 0.68, 0.47 + Math.sin((k * Math.PI) / 5) * r, -0.1 + Math.cos((k * Math.PI) / 5) * r] as const;
-      for (let k = 0; k < 10; k++) for (const e of [-0.03, 0.03]) W.push(s * 0.68 + e, at(k, 0.47)[1], at(k, 0.47)[2], s * 0.68 + e, at(k + 1, 0.47)[1], at(k + 1, 0.47)[2], s * 0.68 + e, at(k + 1, 0.38)[1], at(k + 1, 0.38)[2], s * 0.68 + e, at(k, 0.47)[1], at(k, 0.47)[2], s * 0.68 + e, at(k + 1, 0.38)[1], at(k + 1, 0.38)[2], s * 0.68 + e, at(k, 0.38)[1], at(k, 0.38)[2]);
-      boxSoup(W, s * 0.68 - 0.03, s * 0.68 + 0.03, 0.07, 0.87, -0.13, -0.07);
-      boxSoup(W, s * 0.68 - 0.03, s * 0.68 + 0.03, 0.44, 0.5, -0.5, 0.3);
-    }
-    boxSoup(W, -0.7, 0.7, 0.43, 0.51, -0.14, -0.06, true);
-    soup(b, W, P.oakDark);
-    b.beam([0, 0.5, 0.4], [0, 1.05, 2.5], 0.07, 0.07, P.oakDark, { jitter: false });
-    b.beam([-0.6, 1.17, 2.45], [0.6, 1.17, 2.45], 0.07, 0.07, P.oakDark, { jitter: false });
-    for (const s of [-1, 1]) {
-      const c = tint(hide, s * 0.03), hx = s * 0.42;
-      b.blob(0.3, c, { at: [hx, 0.98, 2.05], stretch: [0.72, 0.85, 2.3], detail: 1, jitter: false });
-      b.beam([hx, 1.05, 2.55], [hx, 1.6, 2.92], 0.17, 0.26, c, { jitter: false });
-      b.beam([hx, 1.62, 2.85], [hx, 1.38, 3.27], 0.14, 0.17, c, { jitter: false });
-      b.beam([hx, 1.1, 1.45], [hx, 0.55, 1.28], 0.07, 0.07, P.bark, { jitter: false });
-      for (const [dx, dz] of [[-0.12, 1.55], [0.12, 1.62], [-0.12, 2.55], [0.12, 2.48]]) b.beam([hx + dx, 0, dz], [hx + dx, 0.85, dz], 0.075, 0.09, c, { jitter: false });
-    }
-    // the driver, a plain figure
-    b.cyl(0.2, 1.05, P.limewash, { at: [0, 0.58, 0], rTop: 0.15, segs: 7, jitter: false });
-    b.blob(0.12, tint(P.terracotta, -0.05), { at: [0, 1.76, 0], detail: 0, jitter: false });
-    b.beam([0.12, 1.45, 0.05], [0.14, 1.2, 0.5], 0.07, 0.07, tint(P.terracotta, -0.05), { jitter: false });
+  b.loose(() => {
+    b.group({ at: [x, y, z], rotY: Math.PI }, () => {
+      const hide = tint(P.terracotta, -0.2);
+      const [W, R]: number[][] = [[], []];
+      boxSoup(R, -0.5, 0.5, 0.5, 0.58, -0.42, 0.42, true);
+      boxSoup(R, -0.5, 0.5, 0.58, 1.25, 0.36, 0.42, true);
+      for (const s of [-1, 1]) boxSoup(R, s * 0.5 - 0.03, s * 0.5 + 0.03, 0.58, 1.15, -0.1, 0.42, true);
+      soup(b, R, P.frescoRed);
+      for (const s of [-1, 1]) {
+        const at = (k: number, r: number) => [s * 0.68, 0.47 + Math.sin((k * Math.PI) / 5) * r, -0.1 + Math.cos((k * Math.PI) / 5) * r] as const;
+        for (let k = 0; k < 10; k++) for (const e of [-0.03, 0.03]) W.push(s * 0.68 + e, at(k, 0.47)[1], at(k, 0.47)[2], s * 0.68 + e, at(k + 1, 0.47)[1], at(k + 1, 0.47)[2], s * 0.68 + e, at(k + 1, 0.38)[1], at(k + 1, 0.38)[2], s * 0.68 + e, at(k, 0.47)[1], at(k, 0.47)[2], s * 0.68 + e, at(k + 1, 0.38)[1], at(k + 1, 0.38)[2], s * 0.68 + e, at(k, 0.38)[1], at(k, 0.38)[2]);
+        boxSoup(W, s * 0.68 - 0.03, s * 0.68 + 0.03, 0.07, 0.87, -0.13, -0.07);
+        boxSoup(W, s * 0.68 - 0.03, s * 0.68 + 0.03, 0.44, 0.5, -0.5, 0.3);
+      }
+      boxSoup(W, -0.7, 0.7, 0.43, 0.51, -0.14, -0.06, true);
+      soup(b, W, P.oakDark);
+      b.beam([0, 0.5, 0.4], [0, 1.05, 2.5], 0.07, 0.07, P.oakDark, { jitter: false });
+      b.beam([-0.6, 1.17, 2.45], [0.6, 1.17, 2.45], 0.07, 0.07, P.oakDark, { jitter: false });
+      for (const s of [-1, 1]) {
+        const c = tint(hide, s * 0.03), hx = s * 0.42;
+        b.blob(0.3, c, { at: [hx, 0.98, 2.05], stretch: [0.72, 0.85, 2.3], detail: 1, jitter: false });
+        b.beam([hx, 1.05, 2.55], [hx, 1.6, 2.92], 0.17, 0.26, c, { jitter: false });
+        b.beam([hx, 1.62, 2.85], [hx, 1.38, 3.27], 0.14, 0.17, c, { jitter: false });
+        b.beam([hx, 1.1, 1.45], [hx, 0.55, 1.28], 0.07, 0.07, P.bark, { jitter: false });
+        for (const [dx, dz] of [[-0.12, 1.55], [0.12, 1.62], [-0.12, 2.55], [0.12, 2.48]]) b.beam([hx + dx, 0, dz], [hx + dx, 0.85, dz], 0.075, 0.09, c, { jitter: false });
+      }
+      // the driver, a plain figure
+      b.cyl(0.2, 1.05, P.limewash, { at: [0, 0.58, 0], rTop: 0.15, segs: 7, jitter: false });
+      b.blob(0.12, tint(P.terracotta, -0.05), { at: [0, 1.76, 0], detail: 0, jitter: false });
+      b.beam([0.12, 1.45, 0.05], [0.14, 1.2, 0.5], 0.07, 0.07, tint(P.terracotta, -0.05), { jitter: false });
+    });
   });
 }
 

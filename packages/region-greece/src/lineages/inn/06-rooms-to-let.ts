@@ -74,8 +74,10 @@ export const roomsToLet: BuildingDef = {
           for (const q of [0.6, 0.85, 1.0]) B.rod([x - 2.32, y + q, Z1 + 1.56], [x + 2.32, y + q, Z1 + 1.56], q === 1 ? 0.06 : 0.035, P.steel);
           for (const k of [-2.32, 0, 2.32]) B.rod([x + k, y + 0.35, Z1 + 1.56], [x + k, y + 1, Z1 + 1.56], 0.045, P.steel);
           for (const k of [-1, 1]) { B.box(x + k * 2.33 - 0.03, x + k * 2.33 + 0.03, y, y + 1.0, Z1, Z1 + 1.52, render); }
-          b.box(0.7, 0.05, 0.7, P.white, { at: [h * x, y + 0.66, Z1 + 0.85], ...Q }); B.box(x - 0.04, x + 0.04, y, y + 0.66, Z1 + 0.81, Z1 + 0.89, P.white);
-          for (const k of [-0.75, 0.75]) { B.box(x + k - 0.21, x + k + 0.21, y + 0.4, y + 0.45, Z1 + 0.64, Z1 + 1.06, P.white, { under: true }); B.box(x + k * 1.28 - 0.02, x + k * 1.28 + 0.02, y, y + 0.85, Z1 + 0.64, Z1 + 1.06, P.white); }
+          B.loose(() => { b.loose(() => {
+            b.box(0.7, 0.05, 0.7, P.white, { at: [h * x, y + 0.66, Z1 + 0.85], ...Q }); B.box(x - 0.04, x + 0.04, y, y + 0.66, Z1 + 0.81, Z1 + 0.89, P.white);
+            for (const k of [-0.75, 0.75]) { B.box(x + k - 0.21, x + k + 0.21, y + 0.4, y + 0.45, Z1 + 0.64, Z1 + 1.06, P.white, { under: true }); B.box(x + k * 1.28 - 0.02, x + k * 1.28 + 0.02, y, y + 0.85, Z1 + 0.64, Z1 + 1.06, P.white); }
+          }); });
         }
         B.box(-X, X, y - 0.2, y, Z0, Z0 + 2, trim, { under: true });
         for (const q of [0.5, 1.0]) B.rod([-X + 2.6, y + q, Z0 + 0.05], [X, y + q, Z0 + 0.05], 0.05, P.steel);
@@ -89,7 +91,7 @@ export const roomsToLet: BuildingDef = {
         B.box(x - 2.4, x - 1.6, y, y + 0.12, -7.1, -6.3, P.white); B.box(x - 1.2, x - 0.75, y, y + 0.42, -7.15, -6.55, P.white); // shower and WC
         B.bed(x - 1.6, y, -1.8, 0, P.oak, canvas, 0.9, 1.95, 0.32); B.bed(x - 1.6, y, -0.5, 0, P.oak, canvas, 0.9, 1.95, 0.32);
         B.box(x + 2.0, x + 2.55, y, y + 0.88, -6.6, -4.4, P.oak); B.box(x + 1.97, x + 2.55, y + 0.88, y + 0.93, -6.6, -4.4, P.marble); B.box(x + 2.05, x + 2.5, y + 0.93, y + 0.97, -5.2, -4.7, P.castIron);
-        B.box(x + 1.3, x + 2.1, y + 0.7, y + 0.75, -0.9, -0.1, P.oak, { under: true }); B.box(x + 1.66, x + 1.74, y, y + 0.7, -0.54, -0.46, P.oak);
+        B.loose(() => { B.box(x + 1.3, x + 2.1, y + 0.7, y + 0.75, -0.9, -0.1, P.oak, { under: true }); B.box(x + 1.66, x + 1.74, y, y + 0.7, -0.54, -0.46, P.oak); });
       }
     });
     // the open stair: out along the outer lane to a half landing, and back along the inner one
@@ -111,14 +113,19 @@ export const roomsToLet: BuildingDef = {
     for (const x of [-X + 0.25, -bay / 2 - 0.1, bay / 2, X - 0.25]) for (const z of [Z1 - 0.3, Z0 + 2.2]) if (x <= e) { B.box(x - 0.15, x + 0.15, TOP + 0.2, TOP + 0.5, z - 0.15, z + 0.15, P.concrete); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) B.rod([x + i * 0.1, TOP + 0.5, z + j * 0.1], [x + i * 0.1, TOP + 1.25, z + j * 0.1], 0.025, P.brickRed); }
     for (const x of [-6.2, -4.4, 1, 4]) if (x < e - 0.8) solarHeater(b, [h * x, TOP + 0.2, -3], 0);
     // ---- awnings
-    mids.forEach((x, i) => { for (const f of [1, 2]) if ((f === 1 || !cut || x < -1) && (i + f) % 3 !== 2) b.awning(3.9, 1.5, canvas, { at: [h * x, FL[f] + 2.62, Z1 + 0.02], facing: '+z', drop: 0.55, stripe: P.white, ...Q }); });
+    b.loose(() => { mids.forEach((x, i) => { for (const f of [1, 2]) if ((f === 1 || !cut || x < -1) && (i + f) % 3 !== 2) b.awning(3.9, 1.5, canvas, { at: [h * x, FL[f] + 2.62, Z1 + 0.02], facing: '+z', drop: 0.55, stripe: P.white, ...Q }); }); });
     // ---- the owner's terrace: vine-red bougainvillea up one side, tables, pool or parking
     const bx = X + 0.1, pink = 0xb8396f;
-    B.rod([bx + 0.25, 0.1, 2.9], [bx + 0.05, 5.4, 2.6], 0.14, P.oak);
-    for (const [y, r, dx, dz] of [[2.6, 0.75, 0.25, 0.35], [3.9, 1.0, 0, 0.3], [5.2, 0.95, -0.35, 0.3], [5.9, 0.7, -1.3, 0.35], [1.5, 0.5, 0.35, 0.3]]) b.blob(r, (y * 10) % 2 < 1 ? pink : tint(pink, 0.06), { at: [h * (bx + dx - 0.2), y, 2.75 + dz], detail: 0, ...Q });
+    // the stem is put in here, not left in the big bag, so that the ruin judges it and the flowers as one plant
+    b.lasting(() => {
+      const V = new Bag(b, h);
+      V.rod([bx + 0.25, 0.1, 2.9], [bx + 0.05, 5.4, 2.6], 0.14, P.oak);
+      for (const [y, r, dx, dz] of [[2.6, 0.75, 0.25, 0.35], [3.9, 1.0, 0, 0.3], [5.2, 0.95, -0.35, 0.3], [5.9, 0.7, -1.3, 0.35], [1.5, 0.5, 0.35, 0.3]]) b.blob(r, (y * 10) % 2 < 1 ? pink : tint(pink, 0.06), { at: [h * (bx + dx - 0.2), y, 2.75 + dz], detail: 0, ...Q });
+      V.flush();
+    });
     if (pool) {
       B.box(2.6, 9.6, 0.1, 0.3, 6.6, 11, P.white); B.floor(3, 9.2, 7, 10.6, 0.305, 0x59a9bd);
-      for (const x of [3.7, 5.6, 7.5]) { B.box(x - 0.32, x + 0.32, 0.35, 0.43, 4.6, 6.2, P.white, { under: true }); B.quad([x - 0.32, 0.43, 5.1], [x + 0.32, 0.43, 5.1], [x + 0.32, 0.85, 4.5], [x - 0.32, 0.85, 4.5], P.white); for (const z of [4.8, 6]) B.box(x - 0.3, x + 0.3, 0.1, 0.35, z - 0.03, z + 0.03, P.white); }
+      B.loose(() => { for (const x of [3.7, 5.6, 7.5]) { B.box(x - 0.32, x + 0.32, 0.35, 0.43, 4.6, 6.2, P.white, { under: true }); B.quad([x - 0.32, 0.43, 5.1], [x + 0.32, 0.43, 5.1], [x + 0.32, 0.85, 4.5], [x - 0.32, 0.85, 4.5], P.white); for (const z of [4.8, 6]) B.box(x - 0.3, x + 0.3, 0.1, 0.35, z - 0.03, z + 0.03, P.white); } });
       B.rod([8.9, 0.3, 6.9], [8.9, 1.0, 6.85], 0.05, P.steel); B.rod([8.4, 0.3, 6.9], [8.4, 1.0, 6.85], 0.05, P.steel);
     } else for (const [x, z] of [[4, 6], [7, 8.5], [4.4, 10]]) b.tree(3 + (x % 2), { at: [h * x, 0.1, z], kind: 'olive', ...Q });
     b.tree(4.2, { at: [h * 11.6, 0.1, 11.4], kind: 'palm', ...Q });

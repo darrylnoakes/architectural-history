@@ -1,5 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
-import { FL, H, Q, ROOM_E, ROOM_W, SW, XS, YR, ZC, ZS, altar, beams, bx, hall, peristyle, pot, roof, steps, wall } from './shared';
+import { FL, H, Q, ROOM_E, ROOM_W, SW, XS, YR, ZC, ZS, altar, beams, bx, hall, peristyle, pot, roof, steps, wall, votive } from './shared';
 
 /*
  * The same temple (shared.ts) in the Roman colony, with one side of its court on the south (-X), towards
@@ -40,7 +40,9 @@ const def: BuildingDef = {
     // each room has a plain base with a draped block
     for (const [z, c] of [[ZC - 1.8, P.frescoRed], [ROOM_W + 2.4, P.egyptianBlue]] as const) {
       b.box(2.6, 1.1, 1.9, mb, { at: [0, FL, z], ...Q });
-      b.box(1.05, 2.3, 0.85, c, { at: [0, FL + 1.1, z], ...Q });
+      b.loose(() => {
+        b.box(1.05, 2.3, 0.85, c, { at: [0, FL + 1.1, z], ...Q });
+      });
     }
     altar(b, P.porosStone, 'whole');
     // ---- the covered walk on the south of the court, its back wall to the forum
@@ -79,7 +81,7 @@ const def: BuildingDef = {
       b.box(2.7, 0.08, 1.5, mb, { at: [0, FL, z], ...Q });
       bx(b, -5.95, -5.88, FL, FL + 1.5, ZC - 20, ZC + 20, P.frescoRed);
       if (!cut) bx(b, 5.88, 5.95, FL, FL + 1.5, ZC - 20, ZC + 20, P.frescoRed);
-      for (const s of [1, -1]) { b.box(0.7, 0.9, 0.7, mb, { at: [s * 3.4, FL, ZC + 17.4], ...Q }); pot(b, [s * 3.4, FL + 0.9, ZC + 17.4], 1.1, mb); }
+      for (const s of [1, -1]) { b.box(0.7, 0.9, 0.7, mb, { at: [s * 3.4, FL, ZC + 17.4], ...Q }); votive(b, [s * 3.4, FL + 0.9, ZC + 17.4], 1.1, mb); }
       b.box(2.8, 0.2, 1.6, mb, { at: [0, 0, 26.7], ...Q });
       b.box(9.2, 0.18, 1.7, mb, { at: [0, 1.32, 29.45], ...Q });
     }

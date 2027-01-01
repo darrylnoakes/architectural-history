@@ -48,7 +48,7 @@ export const narrowMegaron: BuildingDef = {
     const s2 = PAL.sp / 2, bases: [number, number, number][] = [[-s2, FL, PAL.hearth[1] - s2], [-s2, FL, PAL.hearth[1] + s2], [-1.75, FL, porch[1] - 0.45]];
     for (const [x, y, z] of [...bases, ...[7.6, 11.4, 15.1].flatMap((z): [number, number, number][] => [[-7.7, 0.12, z], [7.7, 0.12, z]])]) b.cyl(0.42, 0.14, P.porosStone, { at: [x, y, z], segs: 10, jitter: false });
     // the altar, now a rectangular platform
-    b.box(3.0, 0.75, 2.4, P.fieldStone, { at: [0, 0.1, 13.0], jitter: false }); b.box(2.8, 0.06, 2.2, tint(P.fieldStone, 0.05), { at: [0, 0.85, 13.0], jitter: false }); b.box(0.9, 0.05, 0.8, tint(P.fieldStone, -0.4), { at: [0, 0.91, 13.0], jitter: false }); b.collider(3, 2.4, { at: [0, 0, 13] });
+    b.lasting(() => { b.box(3.0, 0.75, 2.4, P.fieldStone, { at: [0, 0.1, 13.0], jitter: false }); b.box(2.8, 0.06, 2.2, tint(P.fieldStone, 0.05), { at: [0, 0.85, 13.0], jitter: false }); b.box(0.9, 0.05, 0.8, tint(P.fieldStone, -0.4), { at: [0, 0.91, 13.0], jitter: false }); b.collider(3, 2.4, { at: [0, 0, 13] }); });
 
     // ---- the new hall: x from -1.55 to the old right wall, z from the old back wall to the middle of the old porch
     const x0 = -1.55, x1 = hx, z0 = hall[0], z1 = 3.4, zp = -1.2, H = 3.35, LOW = 1.15, T = 0.7, y = FL;
@@ -66,9 +66,9 @@ export const narrowMegaron: BuildingDef = {
     pst.box(xm, y + H - 0.25, (z0 + z1) / 2, 0.26, 0.25, z1 - z0, true); pst.put(b, wood);
     slab(b, rect(x0 + T, x1, z0, z1), y, 0.24, tint(P.mudPlaster, 0.04)); // levelled over the old hearth
     // the throne place, a bench, jars
-    const [tx, tz] = PAL.throne; slab(b, rect(tx - 0.75, x1, tz - 0.9, tz + 0.9), y + 0.2, 0.1, P.stucco); b.box(0.75, 0.42, 0.85, wood, { at: [tx + 0.1, y + 0.3, tz], jitter: false }); b.box(0.12, 0.85, 0.85, wood, { at: [tx + 0.42, y + 0.72, tz], jitter: false });
+    const [tx, tz] = PAL.throne; slab(b, rect(tx - 0.75, x1, tz - 0.9, tz + 0.9), y + 0.2, 0.1, P.stucco); b.loose(() => { b.box(0.75, 0.42, 0.85, wood, { at: [tx + 0.1, y + 0.3, tz], jitter: false }); b.box(0.12, 0.85, 0.85, wood, { at: [tx + 0.42, y + 0.72, tz], jitter: false }); });
     slab(b, rect(x0 + T, x0 + T + 0.42, -16.4, -3.4), y, 0.62, tint(brick, 0.06));
-    for (const [x, z, h] of [[4.3, -16.9, 0.9], [3.5, -17.0, 0.7], [4.4, -15.9, 0.75], [4.4, -2.4, 0.8]] as const) b.lathe([[h * 0.14, 0], [h * 0.36, h * 0.5], [h * 0.3, h * 0.78], [h * 0.17, h * 0.9], [h * 0.21, h]], tint(P.terracotta, -0.04), { at: [x, y + 0.24, z], segs: 8 });
+    b.loose(() => { for (const [x, z, h] of [[4.3, -16.9, 0.9], [3.5, -17.0, 0.7], [4.4, -15.9, 0.75], [4.4, -2.4, 0.8]] as const) b.lathe([[h * 0.14, 0], [h * 0.36, h * 0.5], [h * 0.3, h * 0.78], [h * 0.17, h * 0.9], [h * 0.21, h]], tint(P.terracotta, -0.04), { at: [x, y + 0.24, z], segs: 8 }); });
     // the roof: flat, of poles and clay. Opened, a strip stays along the left wall
     const rx1 = cut ? xm - 0.0 : hx + 1.15, rr = rect(x0 - 0.2, rx1, z0 - 0.9, z1 + 0.35), lg = new Sheet();
     if (!cut) { slab(b, rr, y + H, 0.34, mix(brick, roofC, 0.5)); slab(b, rect(rr.x0 + 0.25, rr.x1 - 0.25, rr.z0 + 0.25, rr.z1 - 0.25), y + H + 0.34, 0.05, roofC); }

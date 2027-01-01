@@ -56,18 +56,18 @@ export const longHouse: BuildingDef = {
     if (cut) {
       b.cyl(0.6, 0.12, P.fieldStone, { at: [0, 0.03, 0.2], segs: 9, ...Q });
       fire(b, [0, 0.08, 0.2], 0.28);
-      floors(b, [[s * 0.9, s * 2.0, -2.2, -0.4]], 0.06, P.reed);
-      floors(b, [[s * 1.0, s * 1.9, -2.1, -0.5]], 0.075, 0x7d5a44);
+      b.loose(() => { floors(b, [[s * 0.9, s * 2.0, -2.2, -0.4]], 0.06, P.reed); });
+      b.loose(() => { floors(b, [[s * 1.0, s * 1.9, -2.1, -0.5]], 0.075, 0x7d5a44); });
       bx(b, -s * 2.15, -s * 1.65, 0.03, 0.42, -1.6, 1.8, tint(mud, 0.03));
       for (let i = 0; i < 3; i++) jar(b, [-s * 1.9, 0.42, -1.2 + i * 0.75], 0.19, i % 2 ? 0x8d8a82 : P.terracotta);
-      pithos(b, [s * 0.9, 0.03, zc - 0.9], 0, { h: 1.15, lid: true });
-      pithos(b, [-s * 0.4, 0.03, zc - 1.2], 0, { h: 1.0 });
+      b.loose(() => { pithos(b, [s * 0.9, 0.03, zc - 0.9], 0, { h: 1.15, lid: true }); });
+      b.loose(() => { pithos(b, [-s * 0.4, 0.03, zc - 1.2], 0, { h: 1.0 }); });
     }
     // ---- outside
     quern(b, [s * 0.4, 0.04, zf + 0.9], 0.6);
     jar(b, [s * 1.7, 0.04, zf - 0.8], 0.24, P.terracotta, 1.2);
     // a grave under a few stones
-    for (let i = 0; i < 6; i++) b.blob(0.2 + (i % 3) * 0.05, tint(P.fieldStone, (i % 3) * 0.03 - 0.03), { at: [-s * (4.7 + Math.sin(i * 2.1) * 0.38), 0.1, 3.4 + Math.cos(i * 2.1) * 0.55], stretch: [1.2, 0.7, 1], detail: 0, ...Q });
+    b.lasting(() => { for (let i = 0; i < 6; i++) b.blob(0.2 + (i % 3) * 0.05, tint(P.fieldStone, (i % 3) * 0.03 - 0.03), { at: [-s * (4.7 + Math.sin(i * 2.1) * 0.38), 0.1, 3.4 + Math.cos(i * 2.1) * 0.55], stretch: [1.2, 0.7, 1], detail: 0, ...Q }); });
     // a pen of brushwood
     if (maybe(b, 'pen', 0.7)) {
       const cx = s * 4.35, cz = -1.2, n = 11;

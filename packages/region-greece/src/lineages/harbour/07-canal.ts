@@ -141,17 +141,19 @@ export const canal: BuildingDef = {
     }
 
     // ---- what is in the water
-    if (!blocked) b.group({ at: [0, WATER, clear ? 6 : 8.5] }, () => {
-      // a small steamer, or after the war a motor coaster
-      const side = clear ? 0x3d5566 : 0x2b2c2e;
-      hull(b, [[-7.4, 0.9, 2.1, 0.4], [-6.6, 1.6, 1.9, -0.5], [-3, 1.95, 1.6, -0.9], [2, 1.95, 1.6, -0.95], [5.4, 1.2, 2, -0.8], [7.5, 0.06, 2.6, -0.3]], side, clear ? P.white : mix(side, P.white, 0.1), P.pine, { sink: 0.55, flat: 0.75, band: 0.85 });
-      boxes(b, [[0, 1, -3.8, 2.3, 2, 3], ...(clear ? [[0, 3, -4.1, 1.7, 1.3, 1.8] as Bx] : [])], P.cream);
-      b.box(2.7, 0.1, 3.4, clear ? P.white : P.pine, { at: [0, 3, -3.8], ...Q });
-      onWall(b, [[-0.7, 0, 0.5, 0.5], [0, 0, 0.5, 0.5], [0.7, 0, 0.5, 0.5]], P.windowDark, [0, 2.1, -2.3]);
-      b.cyl(0.34, clear ? 1.4 : 2.9, clear ? P.frescoRed : 0x2b2c2e, { at: [0, clear ? 4.2 : 3.05, -4.4], segs: 9, ...Q });
-      b.cyl(0.1, 5.4, P.pine, { at: [0, 1, 2.4], rTop: 0.06, segs: 6, ...Q });
-      b.box(1.7, 0.45, 2.2, P.oakSilver, { at: [0, 1, 0.4], ...Q });
-      people(b, [[0.5, 1.4, 4, 0x34405a]]);
+    b.loose(() => {
+      if (!blocked) b.group({ at: [0, WATER, clear ? 6 : 8.5] }, () => {
+        // a small steamer, or after the war a motor coaster
+        const side = clear ? 0x3d5566 : 0x2b2c2e;
+        hull(b, [[-7.4, 0.9, 2.1, 0.4], [-6.6, 1.6, 1.9, -0.5], [-3, 1.95, 1.6, -0.9], [2, 1.95, 1.6, -0.95], [5.4, 1.2, 2, -0.8], [7.5, 0.06, 2.6, -0.3]], side, clear ? P.white : mix(side, P.white, 0.1), P.pine, { sink: 0.55, flat: 0.75, band: 0.85 });
+        boxes(b, [[0, 1, -3.8, 2.3, 2, 3], ...(clear ? [[0, 3, -4.1, 1.7, 1.3, 1.8] as Bx] : [])], P.cream);
+        b.box(2.7, 0.1, 3.4, clear ? P.white : P.pine, { at: [0, 3, -3.8], ...Q });
+        onWall(b, [[-0.7, 0, 0.5, 0.5], [0, 0, 0.5, 0.5], [0.7, 0, 0.5, 0.5]], P.windowDark, [0, 2.1, -2.3]);
+        b.cyl(0.34, clear ? 1.4 : 2.9, clear ? P.frescoRed : 0x2b2c2e, { at: [0, clear ? 4.2 : 3.05, -4.4], segs: 9, ...Q });
+        b.cyl(0.1, 5.4, P.pine, { at: [0, 1, 2.4], rTop: 0.06, segs: 6, ...Q });
+        b.box(1.7, 0.45, 2.2, P.oakSilver, { at: [0, 1, 0.4], ...Q });
+        people(b, [[0.5, 1.4, 4, 0x34405a]]);
+      });
     });
 
     if (fallen) {
@@ -184,12 +186,14 @@ export const canal: BuildingDef = {
       }
       stones.add(b, tint(rock[2], -0.06));
       // goods wagons, tipped in
-      for (const [x, y, z, rx, ry, rz] of [[2.8, -1.1, 6.8, 0.25, -0.5, -0.35], [3.2, -0.6, 13.4, -0.4, -1.2, -0.2], [-2, 1, 1.6, 0.1, -0.2, -1.25]]) b.group({ at: [x, y, z], rot: [rx, ry, rz] }, () => {
-        const c = tint(P.brickRed, -0.12);
-        b.box(2.2, 2, 5.2, c, { at: [0, 0.75, 0], ...Q });
-        b.box(2.3, 0.2, 5.6, P.iron, { at: [0, 0.55, 0], ...Q });
-        boxes(b, [-1.12, 1.12].flatMap((u): Bx[] => [[u, 0.85, 0, 0.08, 1.8, 1.4], [u, 0.78, 2.3, 0.08, 1.95, 0.12], [u, 0.78, -2.3, 0.08, 1.95, 0.12]]), tint(c, 0.07));
-        discWheels(b, [[-0.6, 0.4, 1.7], [0.6, 0.4, 1.7], [-0.6, 0.4, -1.7], [0.6, 0.4, -1.7]], 0.42, 'x', SHADE, 0.12, 9);
+      b.loose(() => {
+        for (const [x, y, z, rx, ry, rz] of [[2.8, -1.1, 6.8, 0.25, -0.5, -0.35], [3.2, -0.6, 13.4, -0.4, -1.2, -0.2], [-2, 1, 1.6, 0.1, -0.2, -1.25]]) b.group({ at: [x, y, z], rot: [rx, ry, rz] }, () => {
+          const c = tint(P.brickRed, -0.12);
+          b.box(2.2, 2, 5.2, c, { at: [0, 0.75, 0], ...Q });
+          b.box(2.3, 0.2, 5.6, P.iron, { at: [0, 0.55, 0], ...Q });
+          boxes(b, [-1.12, 1.12].flatMap((u): Bx[] => [[u, 0.85, 0, 0.08, 1.8, 1.4], [u, 0.78, 2.3, 0.08, 1.95, 0.12], [u, 0.78, -2.3, 0.08, 1.95, 0.12]]), tint(c, 0.07));
+          discWheels(b, [[-0.6, 0.4, 1.7], [0.6, 0.4, 1.7], [-0.6, 0.4, -1.7], [0.6, 0.4, -1.7]], 0.42, 'x', SHADE, 0.12, 9);
+        });
       });
     }
   },

@@ -73,17 +73,21 @@ export const busStation: BuildingDef = {
     wall(b, [5, ZF - T / 2], [X, ZF - T / 2], y, H, T, white, [{ u: 5.2, w: 8, h: 2.75 }]);
     boxes(b, [-7.4, -4.6, 0.6, 3.4].flatMap((x): Bx[] => [[x, y + 0.75, ZF + 0.02, 0.06, 2.2, 0.08], [x, y + 2.2, ZF + 0.02, 2.5, 0.06, 0.08]]), P.steel);
     for (const x of [-9, 5]) wall(b, [x, ZB + T], [x, ZF - T], y, H - 0.2, 0.16, white, [{ u: 4.4, w: 1, h: 2.2 }]);
-    boxes(b, [[-9.35, y, -7.7, 0.5, 1.05, 3], [-13.6, y + 0.72, -8.4, 1.6, 0.06, 0.8], [-13.6, y, -8.4, 1.3, 0.72, 0.6]], P.oak);
-    boxes(b, range(4, -13.4, -10.4).map((x, i): Bx => [x, y, -5, 0.7, 0.45 + (i % 2) * 0.3, 0.5]), P.pine);
-    benches(b, [-6.4, -2, 2.4].flatMap((x): V[] => [[x, y, -5.4], [x, y, -7.2], [x, y, -9.2]]), P.oak, 2.6);
+    b.loose(() => {
+      boxes(b, [[-9.35, y, -7.7, 0.5, 1.05, 3], [-13.6, y + 0.72, -8.4, 1.6, 0.06, 0.8], [-13.6, y, -8.4, 1.3, 0.72, 0.6]], P.oak);
+      boxes(b, range(4, -13.4, -10.4).map((x, i): Bx => [x, y, -5, 0.7, 0.45 + (i % 2) * 0.3, 0.5]), P.pine);
+      benches(b, [-6.4, -2, 2.4].flatMap((x): V[] => [[x, y, -5.4], [x, y, -7.2], [x, y, -9.2]]), P.oak, 2.6);
+    });
     // the bar: counter, shelves, coffee stove
     boxes(b, [[10, y, -8.1, 7, 1.05, 0.65]], blue);
     boxes(b, [[10, y + 1.05, -8.1, 7.2, 0.07, 0.8], [10, y + 1.3, -9.6, 7, 0.06, 0.35], [10, y + 1.8, -9.6, 7, 0.06, 0.35]], P.marble);
-    boxes(b, range(12, 6.8, 13.2).flatMap((x, i): Bx[] => [[x, y + 1.36, -9.6, 0.12, 0.3, 0.12], ...(i % 2 ? [[x, y + 1.86, -9.6, 0.14, 0.24, 0.14] as Bx] : [])]), 0x5d7a52);
+    b.loose(() => { boxes(b, range(12, 6.8, 13.2).flatMap((x, i): Bx[] => [[x, y + 1.36, -9.6, 0.12, 0.3, 0.12], ...(i % 2 ? [[x, y + 1.86, -9.6, 0.14, 0.24, 0.14] as Bx] : [])]), 0x5d7a52); });
     b.box(0.8, 0.35, 0.45, P.steel, { at: [12.4, y + 1.12, -8.1], ...Q });
-    kafeneioSet(b, [7.4, y, -5.9], 0.3, { chairs: 2, square: true, top: P.marble, seed: 2 });
-    kafeneioSet(b, [12.4, y, -5.8], 1.2, { chairs: 2, square: true, top: P.marble, seed: 3 });
-    for (const [x, r, s] of [[8.4, 0.5, 4], [12.2, 0.2, 6]] as const) kafeneioSet(b, [x, y, -2.4], r, { chairs: 2, square: true, top: P.marble, seed: s });
+    b.loose(() => {
+      kafeneioSet(b, [7.4, y, -5.9], 0.3, { chairs: 2, square: true, top: P.marble, seed: 2 });
+      kafeneioSet(b, [12.4, y, -5.8], 1.2, { chairs: 2, square: true, top: P.marble, seed: 3 });
+      for (const [x, r, s] of [[8.4, 0.5, 4], [12.2, 0.2, 6]] as const) kafeneioSet(b, [x, y, -2.4], r, { chairs: 2, square: true, top: P.marble, seed: s });
+    });
 
     // ---- posts of the canopy, wider at the top, and the edge beams between the vaults
     for (const x of range(7, -X, X)) {
@@ -98,9 +102,9 @@ export const busStation: BuildingDef = {
     boxes(b, mids.map((x): Bx => [x, SPRING - 0.02, -1.6, 1.2, 0.08, 0.16]), P.windowLit, { under: true });
     bars(b, mids.map((x): [V, V] => [[x, SPRING + 0.06, -1.6], [x, SPRING + RISE, -1.6]]), 0.02, P.steel);
     for (const x of [-10, 0, 10]) b.light([x, y, -1.6], 6, 0xffe0b0);
-    benches(b, [-12.5, -7, 1.5].map((x): V => [x, y, -3.3]), P.oak, 1.9);
+    b.loose(() => { benches(b, [-12.5, -7, 1.5].map((x): V => [x, y, -3.3]), P.oak, 1.9); });
     people(b, [[-11, y, -1.4], [-6.2, y, -0.6], [-5.5, y, -0.9], [2.6, y, -1.9], [-0.6, y, -6.3], [9.6, y, -9], [14.2, 0.06, 9.8]], [0x5b4a3e, P.linenSail, 0x2d3440, 0x7a4a44, 0x4f6a72]);
-    boxes(b, [[-10.2, y, -1.5, 0.7, 0.5, 0.4], [3.4, y, -1.9, 0.6, 0.45, 0.4], [3.4, y + 0.45, -1.9, 0.4, 0.25, 0.3]], P.cedar);
+    b.loose(() => { boxes(b, [[-10.2, y, -1.5, 0.7, 0.5, 0.4], [3.4, y, -1.9, 0.6, 0.45, 0.4], [3.4, y + 0.45, -1.9, 0.4, 0.25, 0.3]], P.cedar); });
 
     // ---- the kiosk in the corner by the street
     const kx = 18.4, kz = 6.6;
@@ -108,10 +112,12 @@ export const busStation: BuildingDef = {
     boxes(b, range(4, 0, 3).map((i): Bx => [kx + (i % 2 ? 0.88 : -0.88), 1.1, kz + (i < 2 ? 0.72 : -0.72), 0.1, 1.2, 0.1]), 0xc9a24a);
     b.box(1.6, 1.15, 1.2, SHADE, { at: [kx, 1.1, kz], ...Q });
     boxes(b, [[kx, 2.3, kz, 2.9, 0.12, 2.5], [kx, 2.42, kz, 2.1, 0.45, 1.7]], 0xc9a24a, { under: true });
-    onWall(b, range(5, -0.72, 0.72).flatMap((u): Rect[] => [[u, 1.2, 0.26, 0.36], [u, 1.62, 0.26, 0.3]]), P.cream, [kx, 0, kz + 0.62], '+z', 0.03);
-    onWall(b, range(3, -0.5, 0.5).map((u): Rect => [u, 0.35, 0.36, 0.5]), P.white, [kx, 0, kz + 0.8], '+z', 0.03);
+    b.loose(() => {
+      onWall(b, range(5, -0.72, 0.72).flatMap((u): Rect[] => [[u, 1.2, 0.26, 0.36], [u, 1.62, 0.26, 0.3]]), P.cream, [kx, 0, kz + 0.62], '+z', 0.03);
+      onWall(b, range(3, -0.5, 0.5).map((u): Rect => [u, 0.35, 0.36, 0.5]), P.white, [kx, 0, kz + 0.8], '+z', 0.03);
+    });
     b.collider(1.9, 1.6, { at: [kx, 0, kz] });
-    b.awning(2.6, 0.9, P.awningCanvas, { at: [kx, 2.32, kz + 1.25], stripe: P.white, valance: 0.15 });
+    b.loose(() => { b.awning(2.6, 0.9, P.awningCanvas, { at: [kx, 2.32, kz + 1.25], stripe: P.white, valance: 0.15 }); });
 
     // ---- roofs
     shells(b, 0, 4, conc);

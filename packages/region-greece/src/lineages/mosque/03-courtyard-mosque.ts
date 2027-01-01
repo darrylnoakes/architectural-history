@@ -148,9 +148,11 @@ export const courtyardMosque: BuildingDef = {
           // three curved rows of seats, each higher than the one before, facing the president
           [2, 3, 4].forEach((r, i) => b.lathe([[r, 0], [r, 0.42 + i * 0.35], [r + 0.55, 0.42 + i * 0.35], [r + 0.55, 0.95 + i * 0.35], [r + 0.66, 0.95 + i * 0.35], [r + 0.66, 0]], tint(P.oak, 0.06 - i * 0.03), { at: [0, fl, ZC + 0.3], start: -1.35, sweep: 2.7, segs: 14, ...Q }));
           b.box(2.6, 0.35, 1.5, P.oakDark, { at: [0, fl, z0 + 1.35], ...Q });
-          b.box(0.8, 0.5, 0.7, P.frescoRed, { at: [0, fl + 0.35, z0 + 1.2], ...Q });
-          b.box(0.8, 1.35, 0.14, P.frescoRed, { at: [0, fl + 0.35, z0 + 0.86], ...Q });
-          for (const s of [1, -1]) { b.box(1.3, 0.08, 0.7, P.oak, { at: [s * 1.9, fl + 0.74, z0 + 2.3], ...Q }); b.box(1.1, 0.74, 0.5, P.oakDark, { at: [s * 1.9, fl, z0 + 2.3], ...Q }); b.box(1.1, 2.2, 0.35, P.oakDark, { at: [s * 4.6, fl, z0 + 0.3], ...Q }); }
+          b.loose(() => {
+            b.box(0.8, 0.5, 0.7, P.frescoRed, { at: [0, fl + 0.35, z0 + 1.2], ...Q });
+            b.box(0.8, 1.35, 0.14, P.frescoRed, { at: [0, fl + 0.35, z0 + 0.86], ...Q });
+            for (const s of [1, -1]) { b.box(1.3, 0.08, 0.7, P.oak, { at: [s * 1.9, fl + 0.74, z0 + 2.3], ...Q }); b.box(1.1, 0.74, 0.5, P.oakDark, { at: [s * 1.9, fl, z0 + 2.3], ...Q }); b.box(1.1, 2.2, 0.35, P.oakDark, { at: [s * 4.6, fl, z0 + 0.3], ...Q }); }
+          });
           // the gallery for the public by the door
           b.box(3.9, 0.14, 1.5, P.oak, { at: [-3.4, fl + 2.95, F - T - 0.8], ...Q });
           for (const x of [-5.2, -3.4, -1.6]) b.box(0.15, 2.95, 0.15, P.oak, { at: [x, fl, F - T - 1.45], ...Q });
@@ -158,17 +160,21 @@ export const courtyardMosque: BuildingDef = {
           for (let x = -5.3; x < -1.4; x += 0.38) b.cyl(0.035, 0.78, tint(P.oak, 0.05), { at: [x, fl + 3.08, F - T - 1.5], segs: 5, ...Q });
         } else if (new_) {
           b.box(4.6, 0.3, 2, tint(P.oak, 0.08), { at: [0, fl, z0 + 1.7], ...Q });
-          b.box(0.55, 1.05, 0.45, P.oakDark, { at: [1.5, fl + 0.3, z0 + 1.9], ...Q });
-          for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) { const x = -4 + i * 0.95 + (i > 3 ? 1.3 : 0), z = ZC - 0.7 + j * 1.05; b.box(0.5, 0.45, 0.45, P.oakDark, { at: [x, fl, z], ...Q }); b.box(0.5, 0.5, 0.06, P.oakDark, { at: [x, fl + 0.45, z + 0.24], ...Q }); }
+          b.loose(() => {
+            b.box(0.55, 1.05, 0.45, P.oakDark, { at: [1.5, fl + 0.3, z0 + 1.9], ...Q });
+            for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) { const x = -4 + i * 0.95 + (i > 3 ? 1.3 : 0), z = ZC - 0.7 + j * 1.05; b.box(0.5, 0.45, 0.45, P.oakDark, { at: [x, fl, z], ...Q }); b.box(0.5, 0.5, 0.06, P.oakDark, { at: [x, fl + 0.45, z + 0.24], ...Q }); }
+          });
           lampRing(b, 1.8, [0, fl + 3.6, ZC], DR + RISE - fl - 4.2, 10);
         } else {
           // a school in the hall
-          for (let j = 0; j < 4; j++) for (const s of [1, -1]) { b.box(3.4, 0.72, 0.4, tint(P.oak, -0.02), { at: [s * 2.2, fl, ZC - 1.4 + j * 1.4], ...Q }); b.box(3.4, 0.42, 0.28, P.oakDark, { at: [s * 2.2, fl, ZC - 0.85 + j * 1.4], ...Q }); }
-          b.box(1.6, 0.78, 0.7, P.oakDark, { at: [-2.8, fl, z0 + 1.6], ...Q });
+          b.loose(() => {
+            for (let j = 0; j < 4; j++) for (const s of [1, -1]) { b.box(3.4, 0.72, 0.4, tint(P.oak, -0.02), { at: [s * 2.2, fl, ZC - 1.4 + j * 1.4], ...Q }); b.box(3.4, 0.42, 0.28, P.oakDark, { at: [s * 2.2, fl, ZC - 0.85 + j * 1.4], ...Q }); }
+            b.box(1.6, 0.78, 0.7, P.oakDark, { at: [-2.8, fl, z0 + 1.6], ...Q });
+          });
           b.box(2, 1.2, 0.08, P.windowDark, { at: [3, fl + 0.9, z0 + 0.5], ...Q });
         }
       }
-      if (parl && !b.since(1834)) { b.cyl(0.06, 4.4, P.oakSilver, { at: [-A + 0.7, G + 5.2, PZ - 0.4], segs: 6, ...Q }); b.box(1.7, 1.05, 0.04, tint(P.egyptianBlue, 0.12), { at: [-A + 1.6, G + 8.4, PZ - 0.4], ...Q }); }
+      if (parl && !b.since(1834)) { b.cyl(0.06, 4.4, P.oakSilver, { at: [-A + 0.7, G + 5.2, PZ - 0.4], segs: 6, ...Q }); b.loose(() => { b.box(1.7, 1.05, 0.04, tint(P.egyptianBlue, 0.12), { at: [-A + 1.6, G + 8.4, PZ - 0.4], ...Q }); }); }
       b.collider(A * 2, PZ - B, { at: [CX, 0, (PZ + B) / 2] });
     });
     // ---- the medrese: cells along the south-west side of the court, the lesson room at the front end

@@ -70,13 +70,13 @@ export const beySerai: BuildingDef = {
     // ---- inside: the right-hand rooms
     if (cut) {
       const f0 = up + 0.02, blue = tint(P.egyptianBlue, 0.05);
-      const bench = (x0: number, x1: number, z0: number, z1: number, c: number) => { slab(b, rect(x0, x1, z0, z1), f0, 0.34, P.oak); slab(b, inset(rect(x0, x1, z0, z1), 0.04), f0 + 0.34, 0.16, c); };
+      const bench = (x0: number, x1: number, z0: number, z1: number, c: number) => { slab(b, rect(x0, x1, z0, z1), f0, 0.34, P.oak); b.loose(() => { slab(b, inset(rect(x0, x1, z0, z1), 0.04), f0 + 0.34, 0.16, c); }); };
       slab(b, rect(5.02, X - u, -5.4, zf - 0.02), up, 0.16, tint(P.oak, 0.05)); // the raised end
       bench(5.05, 5.75, -5.3, zf - 0.3, P.frescoRed); bench(X - u - 0.7, X - u, -5.3, zf - 0.3, P.frescoRed);
       bench(5.95, X - u - 0.75, zf + 0.3, zf + 1.0, P.frescoRed);
-      for (let i = 0; i < 6; i++) b.box(0.14, 0.42, 0.5, i % 2 ? P.frescoOchre : P.frescoRed, { at: [i < 3 ? 5.12 : X - u - 0.08, f0 + 0.5, -4.9 + (i % 3) * 0.75], ...Q });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.box(0.14, 0.42, 0.5, i % 2 ? P.frescoOchre : P.frescoRed, { at: [i < 3 ? 5.12 : X - u - 0.08, f0 + 0.5, -4.9 + (i % 3) * 0.75], ...Q }); });
       carpet(b, rect(6.2, 8.9, -5.1, -1.9), up + 0.17, P.frescoRed, P.frescoOchre);
-      b.cyl(0.5, 0.06, P.brickOrange, { at: [7.6, up + 0.32, -3.4], segs: 12 }); b.cyl(0.12, 0.28, P.brickOrange, { at: [7.6, up + 0.38, -3.4], segs: 8, rTop: 0.04 });
+      b.loose(() => { b.cyl(0.5, 0.06, P.brickOrange, { at: [7.6, up + 0.32, -3.4], segs: 12 }); b.cyl(0.12, 0.28, P.brickOrange, { at: [7.6, up + 0.38, -3.4], segs: 8, rTop: 0.04 }); });
       // hearth with a pointed hood on the back wall, cupboards beside it, a painted frieze
       b.box(1.3, 0.12, 0.6, stone, { at: [9.1, up, zg + u + 0.3], ...Q });
       b.panel(0.9, 1.0, P.black, { at: [9.1, up + 0.12, zg + u], facing: '+z', depth: 0.03 });
@@ -123,7 +123,7 @@ export const beySerai: BuildingDef = {
     b.cyl(0.09, 0.75, P.marble, { at: [-4.6, 0.28, 4.2], segs: 7 }); b.lathe([[0.06, 0], [0.42, 0.14], [0.46, 0.2], [0.3, 0.16]], P.marble, { at: [-4.6, 1.0, 4.2], segs: 10 });
     b.collider(5.2, 3.0, { at: [-4.6, 0, 4.2] });
     const cyp = (x: number, z: number, hh: number) => { b.cyl(0.12, 0.7, P.bark, { at: [x, 0, z], segs: 5 }); b.cyl(0.5, hh * 0.45, P.cypress, { at: [x, 0.5, z], segs: 7, rTop: 0.62 }); b.cyl(0.62, hh * 0.55, tint(P.cypress, 0.02), { at: [x, 0.5 + hh * 0.45, z], segs: 7, rTop: 0.4 }); };
-    for (const [x, z, hh] of [[-10.2, 1.4, 4.4], [-9.6, 4.6, 4.0], [-9.6, 7.8, 4.6], [1.2, 1.4, 4.1], [3.6, 1.4, 4.5]] as const) cyp(x, z, hh);
+    b.lasting(() => { for (const [x, z, hh] of [[-10.2, 1.4, 4.4], [-9.6, 4.6, 4.0], [-9.6, 7.8, 4.6], [1.2, 1.4, 4.1], [3.6, 1.4, 4.5]] as const) cyp(x, z, hh); });
     for (const [x, z] of [[0.6, 7.7], [3.2, 7.7]] as const) b.tree(2.8, { kind: 'round', color: P.citrusLeaf, at: [x, 0, z] });
     // the women's court: kitchen with its own chimney, a well, jars
     wall(b, rect(8.0, 10.9, 3.6, 7.4), 0, 2.4, stone, { manner: 'plain', ops: [op('-x', 5.5, 0.9, 1.9, 0, { color: P.oakDark })] });

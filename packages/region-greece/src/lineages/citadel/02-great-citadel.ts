@@ -48,7 +48,7 @@ export const greatCitadel: BuildingDef = {
     if (open) {
       // the stub of the outer face
       b.cyclopean(L, gy + 0.3, 0.8, BOULDER, { at: [19.1, 0, zc], rotY: Math.PI / 2, only: ['+z'], stones: 22, stone: 1.75, course: 1.2, seed: 24, ...Q });
-      for (const [z, k] of [[-10, 0], [-7.6, 0.4], [-5.3, 1], [-3, 0.2]] as const) pithos(b, [16.7, gy + 0.05, z], k, { h: 1.3 });
+      for (const [z, k] of [[-10, 0], [-7.6, 0.4], [-5.3, 1], [-3, 0.2]] as const) b.loose(() => { pithos(b, [16.7, gy + 0.05, z], k, { h: 1.3 }); });
       b.light([17.4, gy, -1.2], 2.4, 0xff9a4a);
     } else {
       bx(b, 18.8, 19.5, gy, TOP, z0, z1, BOULDER);

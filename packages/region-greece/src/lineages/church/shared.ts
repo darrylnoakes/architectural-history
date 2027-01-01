@@ -91,8 +91,10 @@ export function bell(b: Builder, r: number, at: Vec3): void {
 }
 /** A hanging oil lamp: one small light on a chain. */
 export function lamp(b: Builder, at: Vec3, up: number): void {
-  b.cyl(0.08, 0.16, P.windowLit, { at, rTop: 0.13, segs: 6, ...Q });
-  b.box(0.025, up, 0.025, P.iron, { at: [at[0], at[1] + 0.16, at[2]], ...Q });
+  return b.loose(() => {
+    b.cyl(0.08, 0.16, P.windowLit, { at, rTop: 0.13, segs: 6, ...Q });
+    b.box(0.025, up, 0.025, P.iron, { at: [at[0], at[1] + 0.16, at[2]], ...Q });
+  });
 }
 /** The holy table: a slab on a block or on small columns. */
 export function altar(b: Builder, x: number, z: number, w: number, y: number, legs = false): void {
@@ -121,9 +123,11 @@ export function paving(b: Builder, x0: number, x1: number, z0: number, z1: numbe
 
 /** The board struck instead of a bell. */
 export function semantron(b: Builder, at: Vec3, up: number, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.5, 0.16, 0.05, tint(P.oak, 0.04), { at: [0, 0, 0], ...Q });
-    for (const s of [1, -1]) b.box(0.025, up, 0.025, P.oakSilver, { at: [s * 0.45, 0.16, 0], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.5, 0.16, 0.05, tint(P.oak, 0.04), { at: [0, 0, 0], ...Q });
+      for (const s of [1, -1]) b.box(0.025, up, 0.025, P.oakSilver, { at: [s * 0.45, 0.16, 0], ...Q });
+    });
   });
 }
 

@@ -25,9 +25,24 @@ export function trait(b: Builder, name: string): number {
 }
 
 export class Mass {
-  private sets = new Map<string, { c: number; o: Look; pos: number[] }>();
+  private sets = new Map<string, { c: number; o: Look; pos: number[]; fate: '' | 'loose' | 'lasting' }>();
   private m = new THREE.Matrix4();
   private v = new THREE.Vector3();
+
+  private fate: '' | 'loose' | 'lasting' = '';
+
+  /** What `fn` draws is gone from the ruin (see `Builder.loose`): it is kept apart, in pieces of its own. */
+  loose(fn: () => void): void { this.fated('loose', fn); }
+
+  /** What `fn` draws stands whole in the ruin (see `Builder.lasting`). */
+  lasting(fn: () => void): void { this.fated('lasting', fn); }
+
+  private fated(fate: 'loose' | 'lasting', fn: () => void): void {
+    const was = this.fate;
+    if (was !== 'loose') this.fate = fate;
+    fn();
+    this.fate = was;
+  }
 
   /** Draw `fn` in a frame moved to (x, y, z) and turned by `rot` about the vertical. */
   at(x: number, y: number, z: number, rot: number, fn: () => void): this {
@@ -43,9 +58,9 @@ export class Mass {
 
   tri(p: V, q0: V, r0: V, c: number, o: Look = {}): void {
     const [q, r] = this.side < 0 ? [r0, q0] : [q0, r0];
-    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}`;
+    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}|${this.fate}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, o, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, o, pos: [], fate: this.fate }));
     for (const e of [p, q, r]) {
       this.v.set(e[0], e[1], e[2]).applyMatrix4(this.m);
       s.pos.push(this.v.x * this.side, this.v.y, this.v.z);
@@ -159,12 +174,18 @@ export class Mass {
   }
 
   put(b: Builder): void {
-    for (const { c, o, pos } of this.sets.values()) {
+    // what stands is made in one call, so that the ruin judges a tree's trunk and crown as one thing
+    const standing: (() => void)[] = [];
+    for (const { c, o, pos, fate } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
-      b.add(g, c, { jitter: false, ...o });
+      const add = () => { b.add(g, c, { jitter: false, ...o }); };
+      if (fate === 'lasting') standing.push(add);
+      else if (fate) b[fate](add);
+      else add();
     }
+    if (standing.length) b.lasting(() => { for (const f of standing) f(); });
     this.sets.clear();
   }
 }
@@ -207,17 +228,19 @@ export function furrows(M: Mass, x0: number, x1: number, z0: number, z1: number,
 
 /** An ox or a cow, nose toward +Z: about 90 triangles. `patch` gives a black and white dairy cow. */
 export function ox(M: Mass, x: number, z: number, rot: number, c: number, o: { y?: number; patch?: number; horns?: boolean; graze?: boolean } = {}): void {
-  M.at(x, o.y ?? 0, z, rot, () => {
-    const ring = (zz: number, w: number, y0: number, y1: number): V[] => [[-w * 0.6, y0, zz], [w * 0.6, y0, zz], [w, (y0 + y1) / 2, zz], [w * 0.6, y1, zz], [-w * 0.6, y1, zz], [-w, (y0 + y1) / 2, zz]];
-    const R = [ring(-0.85, 0.24, 0.75, 1.28), ring(-0.4, 0.34, 0.58, 1.34), ring(0.35, 0.33, 0.6, 1.33), ring(0.75, 0.2, 0.8, 1.34)];
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++) { const k = (j + 1) % 6; M.face([R[i][j], R[i][k], R[i + 1][k], R[i + 1][j]], i === 1 && o.patch !== undefined ? o.patch : c); }
-    M.face(R[0], c);
-    M.face(R[3], c);
-    const hy = o.graze ? 0.35 : 1.15, hz = o.graze ? 1.05 : 1.1;
-    M.rod([0, 1.15, 0.7], [0, hy + 0.15, hz], 0.32, c);
-    M.box(-0.11, 0.11, hy - 0.08, hy + 0.24, hz - 0.08, hz + 0.4, o.patch ?? c, { under: true });
-    if (o.horns !== false) for (const s of [-1, 1]) M.tri([s * 0.06, hy + 0.24, hz], [s * 0.12, hy + 0.2, hz + 0.05], [s * 0.3, hy + 0.48, hz + 0.08], 0xd9cdb0);
-    for (const s of [-1, 1]) for (const zz of [-0.66, 0.5]) M.rod([s * 0.19, 0.8, zz], [s * 0.19, 0, zz], 0.15, c);
+  return M.loose(() => {
+    M.at(x, o.y ?? 0, z, rot, () => {
+      const ring = (zz: number, w: number, y0: number, y1: number): V[] => [[-w * 0.6, y0, zz], [w * 0.6, y0, zz], [w, (y0 + y1) / 2, zz], [w * 0.6, y1, zz], [-w * 0.6, y1, zz], [-w, (y0 + y1) / 2, zz]];
+      const R = [ring(-0.85, 0.24, 0.75, 1.28), ring(-0.4, 0.34, 0.58, 1.34), ring(0.35, 0.33, 0.6, 1.33), ring(0.75, 0.2, 0.8, 1.34)];
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++) { const k = (j + 1) % 6; M.face([R[i][j], R[i][k], R[i + 1][k], R[i + 1][j]], i === 1 && o.patch !== undefined ? o.patch : c); }
+      M.face(R[0], c);
+      M.face(R[3], c);
+      const hy = o.graze ? 0.35 : 1.15, hz = o.graze ? 1.05 : 1.1;
+      M.rod([0, 1.15, 0.7], [0, hy + 0.15, hz], 0.32, c);
+      M.box(-0.11, 0.11, hy - 0.08, hy + 0.24, hz - 0.08, hz + 0.4, o.patch ?? c, { under: true });
+      if (o.horns !== false) for (const s of [-1, 1]) M.tri([s * 0.06, hy + 0.24, hz], [s * 0.12, hy + 0.2, hz + 0.05], [s * 0.3, hy + 0.48, hz + 0.08], 0xd9cdb0);
+      for (const s of [-1, 1]) for (const zz of [-0.66, 0.5]) M.rod([s * 0.19, 0.8, zz], [s * 0.19, 0, zz], 0.15, c);
+    });
   });
 }
 
@@ -381,45 +404,55 @@ export function courtRoof(M: Mass, out: [number, number, number, number], inn: [
 
 /** An oil lamp, lit at night. */
 export function lamp(b: Builder, x: number, y: number, z: number, r = 2.4): void {
-  b.box(0.17, 0.07, 0.17, tint(P.mudbrick, -0.1), { at: [x, y, z], jitter: false });
-  b.box(0.07, 0.1, 0.07, P.windowLit, { at: [x, y + 0.07, z], jitter: false });
-  b.light([x, 0, z], r, 0xff9a50);
+  return b.loose(() => {
+    b.box(0.17, 0.07, 0.17, tint(P.mudbrick, -0.1), { at: [x, y, z], jitter: false });
+    b.box(0.07, 0.1, 0.07, P.windowLit, { at: [x, y + 0.07, z], jitter: false });
+    b.light([x, 0, z], r, 0xff9a50);
+  });
 }
 
 /** A jar that stands on its foot. 7 sides. */
 export function jar(M: Mass, x: number, y: number, z: number, h: number, c: number): void {
-  M.turn([[h * 0.13, 0], [h * 0.33, h * 0.48], [h * 0.27, h * 0.76], [h * 0.14, h * 0.88], [h * 0.19, h], [0, h * 0.96]], 7, x, y, z, c);
+  return M.loose(() => {
+    M.turn([[h * 0.13, 0], [h * 0.33, h * 0.48], [h * 0.27, h * 0.76], [h * 0.14, h * 0.88], [h * 0.19, h], [0, h * 0.96]], 7, x, y, z, c);
+  });
 }
 
 /** A person, plain and still, facing +Z: about 60 triangles. */
 export function figure(M: Mass, x: number, y: number, z: number, rot: number, cloth: number, o: { h?: number; head?: number; arm?: number } = {}): void {
-  const h = o.h ?? 1.65, skin = 0xb98863;
-  M.at(x, y, z, rot, () => {
-    M.turn([[0.21, 0], [0.17, h * 0.5], [0.22, h * 0.8], [0.07, h * 0.86]], 6, 0, 0, 0, cloth);
-    M.turn([[0.06, 0], [0.11, 0.1], [0.08, 0.23], [0, 0.25]], 6, 0, h * 0.85, 0, o.head ?? skin);
-    for (const s of [-1, 1]) M.rod([s * 0.2, h * 0.78, 0], [s * 0.2, h * (o.arm ?? 0.5), 0.3], 0.1, cloth);
+  return M.loose(() => {
+    const h = o.h ?? 1.65, skin = 0xb98863;
+    M.at(x, y, z, rot, () => {
+      M.turn([[0.21, 0], [0.17, h * 0.5], [0.22, h * 0.8], [0.07, h * 0.86]], 6, 0, 0, 0, cloth);
+      M.turn([[0.06, 0], [0.11, 0.1], [0.08, 0.23], [0, 0.25]], 6, 0, h * 0.85, 0, o.head ?? skin);
+      for (const s of [-1, 1]) M.rod([s * 0.2, h * 0.78, 0], [s * 0.2, h * (o.arm ?? 0.5), 0.3], 0.1, cloth);
+    });
   });
 }
 
 /** A round tile, clay or wicker beehive lying on its side, mouth toward +Z. 30 triangles. */
 export function hive(M: Mass, x: number, y: number, z: number, c: number): void {
-  const n = 8, r = 0.19, L = 0.58, p = (i: number, k: number, zz: number): V => [x + Math.sin((i / n) * Math.PI * 2) * r * k, y + r + Math.cos((i / n) * Math.PI * 2) * r * k, z + zz];
-  for (let i = 0; i < n; i++) { M.face([p(i, 0.8, -L / 2), p(i, 1, L / 2), p(i + 1, 1, L / 2), p(i + 1, 0.8, -L / 2)], c); M.tri([x, y + r, z + L / 2 - 0.05], p(i + 1, 0.95, L / 2 - 0.02), p(i, 0.95, L / 2 - 0.02), tint(c, -0.1)); }
-  M.pane('+z', z + L / 2, x, y + 0.05, 0.12, 0.06, SHADE, 0.01);
+  return M.loose(() => {
+    const n = 8, r = 0.19, L = 0.58, p = (i: number, k: number, zz: number): V => [x + Math.sin((i / n) * Math.PI * 2) * r * k, y + r + Math.cos((i / n) * Math.PI * 2) * r * k, z + zz];
+    for (let i = 0; i < n; i++) { M.face([p(i, 0.8, -L / 2), p(i, 1, L / 2), p(i + 1, 1, L / 2), p(i + 1, 0.8, -L / 2)], c); M.tri([x, y + r, z + L / 2 - 0.05], p(i + 1, 0.95, L / 2 - 0.02), p(i, 0.95, L / 2 - 0.02), tint(c, -0.1)); }
+    M.pane('+z', z + L / 2, x, y + 0.05, 0.12, 0.06, SHADE, 0.01);
+  });
 }
 
 /** A two-wheeled farm cart, its shafts forward (+Z). About 170 triangles. */
 export function cart(M: Mass, x: number, z: number, rot: number, c: number, load?: number): void {
-  M.at(x, 0, z, rot, () => {
-    M.box(-0.6, 0.6, 0.78, 0.86, -1.2, 1.1, c, { under: true });
-    for (const s of [-1, 1]) {
-      M.box(s * 0.6 - 0.03, s * 0.6 + 0.03, 0.86, 1.25, -1.2, 1.1, tint(c, 0.04));
-      M.rod([s * 0.42, 0.8, 1], [s * 0.42, 0.55, 3], 0.09, tint(c, -0.05));
-      const n = 12, r = 0.62, q = (i: number, k: number, d: number): V => [s * 0.78 + d, 0.62 + Math.cos((i / n) * Math.PI * 2) * r * k, Math.sin((i / n) * Math.PI * 2) * r * k];
-      for (let i = 0; i < n; i++) { M.face([q(i, 1, -0.04), q(i, 1, 0.04), q(i + 1, 1, 0.04), q(i + 1, 1, -0.04)], P.iron); for (const d of [-0.04, 0.04]) { const f = [q(i, 1, d), q(i + 1, 1, d), q(i + 1, 0.84, d), q(i, 0.84, d)]; M.face(d > 0 ? f : f.reverse(), c); } }
-      for (let i = 0; i < 6; i += 1) M.rod(q(i * 2, 0, 0), q(i * 2, 0.9, 0), 0.06, c);
-    }
-    if (load !== undefined) M.box(-0.56, 0.56, 0.86, 1.18, -1.15, 1.05, load);
+  return M.loose(() => {
+    M.at(x, 0, z, rot, () => {
+      M.box(-0.6, 0.6, 0.78, 0.86, -1.2, 1.1, c, { under: true });
+      for (const s of [-1, 1]) {
+        M.box(s * 0.6 - 0.03, s * 0.6 + 0.03, 0.86, 1.25, -1.2, 1.1, tint(c, 0.04));
+        M.rod([s * 0.42, 0.8, 1], [s * 0.42, 0.55, 3], 0.09, tint(c, -0.05));
+        const n = 12, r = 0.62, q = (i: number, k: number, d: number): V => [s * 0.78 + d, 0.62 + Math.cos((i / n) * Math.PI * 2) * r * k, Math.sin((i / n) * Math.PI * 2) * r * k];
+        for (let i = 0; i < n; i++) { M.face([q(i, 1, -0.04), q(i, 1, 0.04), q(i + 1, 1, 0.04), q(i + 1, 1, -0.04)], P.iron); for (const d of [-0.04, 0.04]) { const f = [q(i, 1, d), q(i + 1, 1, d), q(i + 1, 0.84, d), q(i, 0.84, d)]; M.face(d > 0 ? f : f.reverse(), c); } }
+        for (let i = 0; i < 6; i += 1) M.rod(q(i * 2, 0, 0), q(i * 2, 0.9, 0), 0.06, c);
+      }
+      if (load !== undefined) M.box(-0.56, 0.56, 0.86, 1.18, -1.15, 1.05, load);
+    });
   });
 }
 
@@ -435,17 +468,19 @@ export function lampPost(b: Builder, M: Mass, x: number, z: number, h = 4, r = 6
 
 /** A garden tree: a stem and one or two low-poly crowns. `dots` scatters fruit. */
 export function tree(b: Builder, x: number, z: number, h: number, c: number, o: { y?: number; wide?: number; dots?: number; seed?: number } = {}): void {
-  const w = o.wide ?? 1, y = o.y ?? 0, s = o.seed ?? 1, a = s * 2.1;
-  b.cyl(h * 0.05, h * 0.5, P.bark, { at: [x, y, z], segs: 5, rTop: h * 0.035, jitter: false });
-  b.blob(h * 0.36, c, { at: [x, y + h * 0.66, z], stretch: [w, 0.85, w], rotY: a, jitter: false });
-  b.blob(h * 0.24, tint(c, 0.03), { at: [x + Math.sin(a) * h * 0.26 * w, y + h * 0.52, z + Math.cos(a) * h * 0.26 * w], rotY: a, detail: 0, jitter: false });
-  if (o.dots === undefined) return;
-  const M = new Mass(), rnd = mulberry32(s * 97);
-  for (let i = 0; i < 12; i++) {
-    const t = rnd() * Math.PI * 2, k = 0.55 + rnd() * 0.35, r = h * 0.36 * w * k * 1.12, yy = y + h * 0.66 + (rnd() - 0.6) * h * 0.4;
-    M.turn([[0, -0.09], [0.1, 0], [0, 0.1]], 4, x + Math.sin(t) * r, yy, z + Math.cos(t) * r, o.dots);
-  }
-  M.put(b);
+  return b.lasting(() => {
+    const w = o.wide ?? 1, y = o.y ?? 0, s = o.seed ?? 1, a = s * 2.1;
+    b.cyl(h * 0.05, h * 0.5, P.bark, { at: [x, y, z], segs: 5, rTop: h * 0.035, jitter: false });
+    b.blob(h * 0.36, c, { at: [x, y + h * 0.66, z], stretch: [w, 0.85, w], rotY: a, jitter: false });
+    b.blob(h * 0.24, tint(c, 0.03), { at: [x + Math.sin(a) * h * 0.26 * w, y + h * 0.52, z + Math.cos(a) * h * 0.26 * w], rotY: a, detail: 0, jitter: false });
+    if (o.dots === undefined) return;
+    const M = new Mass(), rnd = mulberry32(s * 97);
+    for (let i = 0; i < 12; i++) {
+      const t = rnd() * Math.PI * 2, k = 0.55 + rnd() * 0.35, r = h * 0.36 * w * k * 1.12, yy = y + h * 0.66 + (rnd() - 0.6) * h * 0.4;
+      M.turn([[0, -0.09], [0.1, 0], [0, 0.1]], 4, x + Math.sin(t) * r, yy, z + Math.cos(t) * r, o.dots);
+    }
+    M.put(b);
+  });
 }
 
 // ---------------------------------------------------------------- the old tower

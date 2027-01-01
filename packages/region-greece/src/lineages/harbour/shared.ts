@@ -122,104 +122,122 @@ export type Rib = readonly [z: number, half: number, top: number, keel: number];
 
 /** A planked hull, bow to local +Z: lower planks, top strake and a deck or bottom boards. Origin at the waterline. */
 export function hull(b: Builder, ribs: readonly Rib[], lower: number, strake: number, deck: number, o: { sink?: number; band?: number; flat?: number } = {}): void {
-  const T = new Mesh(), S = new Mesh(), D = new Mesh(), sink = o.sink ?? 0.3, band = o.band ?? 0.8, flat = o.flat ?? 0.62;
-  const prof: Pt[] = [[0, 0], [flat, 0.2], [0.94, 0.55], [1, band], [1, 1]];
-  const p = ([z, w, t, k]: Rib, j: number, s: number): Vec3 => [s * w * prof[j][0], k + (t - k) * prof[j][1], z];
-  const d = ([z, w, t, k]: Rib, s: number): Vec3 => [s * w * 0.96, t - Math.min(sink, (t - k) * 0.55), z];
-  for (let i = 0; i + 1 < ribs.length; i++) {
-    const [a, c] = [ribs[i], ribs[i + 1]];
-    for (const s of [1, -1]) for (let j = 0; j < 4; j++) (j === 3 ? S : T).quad(p(a, j, s), p(c, j, s), p(c, j + 1, s), p(a, j + 1, s));
-    D.quad(d(a, 1), d(c, 1), d(c, -1), d(a, -1));
-  }
-  // a flat stern or stem is closed
-  for (const r of [ribs[0], ribs[ribs.length - 1]]) if (r[1] > 0.2) T.poly([p(r, 0, 1), p(r, 1, 1), p(r, 2, 1), p(r, 3, 1), p(r, 4, 1), p(r, 4, -1), p(r, 3, -1), p(r, 2, -1), p(r, 1, -1)]);
-  T.add(b, lower);
-  S.add(b, strake);
-  D.add(b, deck);
+  return b.loose(() => {
+    const T = new Mesh(), S = new Mesh(), D = new Mesh(), sink = o.sink ?? 0.3, band = o.band ?? 0.8, flat = o.flat ?? 0.62;
+    const prof: Pt[] = [[0, 0], [flat, 0.2], [0.94, 0.55], [1, band], [1, 1]];
+    const p = ([z, w, t, k]: Rib, j: number, s: number): Vec3 => [s * w * prof[j][0], k + (t - k) * prof[j][1], z];
+    const d = ([z, w, t, k]: Rib, s: number): Vec3 => [s * w * 0.96, t - Math.min(sink, (t - k) * 0.55), z];
+    for (let i = 0; i + 1 < ribs.length; i++) {
+      const [a, c] = [ribs[i], ribs[i + 1]];
+      for (const s of [1, -1]) for (let j = 0; j < 4; j++) (j === 3 ? S : T).quad(p(a, j, s), p(c, j, s), p(c, j + 1, s), p(a, j + 1, s));
+      D.quad(d(a, 1), d(c, 1), d(c, -1), d(a, -1));
+    }
+    // a flat stern or stem is closed
+    for (const r of [ribs[0], ribs[ribs.length - 1]]) if (r[1] > 0.2) T.poly([p(r, 0, 1), p(r, 1, 1), p(r, 2, 1), p(r, 3, 1), p(r, 4, 1), p(r, 4, -1), p(r, 3, -1), p(r, 2, -1), p(r, 1, -1)]);
+    T.add(b, lower);
+    S.add(b, strake);
+    D.add(b, deck);
+  });
 }
 
 /** An open boat with a lateen yard, len 9 to 13 m; the origin is the waterline, the keel lies len × 0.06 below it. */
 export function lateenBoat(b: Builder, at: Vec3, rotY: number, len: number, color: number, strake: number, o: { heel?: number; pitch?: number; sail?: boolean } = {}): void {
-  const H = len / 2, w = len * 0.15, dr = len * 0.06, h = len * 0.075;
-  b.group({ at, rotY, rot: [o.pitch ?? 0, 0, o.heel ?? 0] }, () => {
-    hull(b, [[-H, 0.06, h * 2, -dr * 0.2], [-H * 0.82, w * 0.62, h * 1.5, -dr * 0.8], [-H * 0.4, w * 0.96, h * 1.1, -dr], [H * 0.1, w, h, -dr], [H * 0.55, w * 0.85, h * 1.25, -dr * 0.95], [H * 0.86, w * 0.42, h * 1.8, -dr * 0.6], [H, 0.05, h * 2.3, 0]], color, strake, tint(P.pine, -0.05), { sink: h * 0.75 });
-    boxes(b, [-0.55, -0.2, 0.42].map((k): Bx => [0, h * 0.72, H * k, w * 1.75, 0.07, 0.26]), P.oak, true);
-    b.beam([0, -dr * 0.5, H * 0.14], [0, len * 0.52, H * 0.24], 0.15, 0.15, P.pine, Q);
-    // the long yard lowered on the thwarts or hoisted, with the sail rolled round it
-    const y0 = o.sail ? h * 2.2 : h * 1.75, y1 = o.sail ? len * 0.8 : h * 2.5;
-    b.beam([0.12, y0, H * 0.95], [0.12, y1, -H * 0.8], 0.11, 0.11, P.pine, Q);
-    b.beam([0.12, y0 + 0.12, H * 0.72], [0.12, y1 + 0.1, -H * 0.68], 0.26, 0.24, P.linenSail, Q);
+  return b.loose(() => {
+    const H = len / 2, w = len * 0.15, dr = len * 0.06, h = len * 0.075;
+    b.group({ at, rotY, rot: [o.pitch ?? 0, 0, o.heel ?? 0] }, () => {
+      hull(b, [[-H, 0.06, h * 2, -dr * 0.2], [-H * 0.82, w * 0.62, h * 1.5, -dr * 0.8], [-H * 0.4, w * 0.96, h * 1.1, -dr], [H * 0.1, w, h, -dr], [H * 0.55, w * 0.85, h * 1.25, -dr * 0.95], [H * 0.86, w * 0.42, h * 1.8, -dr * 0.6], [H, 0.05, h * 2.3, 0]], color, strake, tint(P.pine, -0.05), { sink: h * 0.75 });
+      boxes(b, [-0.55, -0.2, 0.42].map((k): Bx => [0, h * 0.72, H * k, w * 1.75, 0.07, 0.26]), P.oak, true);
+      b.beam([0, -dr * 0.5, H * 0.14], [0, len * 0.52, H * 0.24], 0.15, 0.15, P.pine, Q);
+      // the long yard lowered on the thwarts or hoisted, with the sail rolled round it
+      const y0 = o.sail ? h * 2.2 : h * 1.75, y1 = o.sail ? len * 0.8 : h * 2.5;
+      b.beam([0.12, y0, H * 0.95], [0.12, y1, -H * 0.8], 0.11, 0.11, P.pine, Q);
+      b.beam([0.12, y0 + 0.12, H * 0.72], [0.12, y1 + 0.1, -H * 0.68], 0.26, 0.24, P.linenSail, Q);
+    });
   });
 }
 
 /** A rope that hangs a little, in four lengths. */
 export function rope(b: Builder, p: Vec3, q: Vec3, sag = 0.25, color: number = P.linenSail): void {
-  const at = (t: number): Vec3 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - 4 * sag * t * (1 - t), p[2] + (q[2] - p[2]) * t];
-  for (let i = 0; i < 4; i++) b.beam(at(i / 4), at((i + 1) / 4), 0.05, 0.05, tint(color, -0.12), Q);
+  return b.loose(() => {
+    const at = (t: number): Vec3 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - 4 * sag * t * (1 - t), p[2] + (q[2] - p[2]) * t];
+    for (let i = 0; i < 4; i++) b.beam(at(i / 4), at((i + 1) / 4), 0.05, 0.05, tint(color, -0.12), Q);
+  });
 }
 
 // ------------------------------------------------------------------ goods, people, beasts
 
 /** Amphorae standing on their points, leaning on one another: [x, y, z] of the foot. */
 export function amphorae(b: Builder, list: readonly Vec3[], color: number, h = 0.95): void {
-  const m = new Mesh();
-  for (const [x, y, z] of list) m.turn([[0.03, 0], [h * 0.17, h * 0.3], [h * 0.19, h * 0.62], [h * 0.06, h * 0.8], [h * 0.08, h]], 6, x, z, y);
-  m.add(b, color);
+  return b.loose(() => {
+    const m = new Mesh();
+    for (const [x, y, z] of list) m.turn([[0.03, 0], [h * 0.17, h * 0.3], [h * 0.19, h * 0.62], [h * 0.06, h * 0.8], [h * 0.08, h]], 6, x, z, y);
+    m.add(b, color);
+  });
 }
 
 /** Barrels, standing or lying along an axis: about 70 triangles each. */
 export function barrels(b: Builder, list: readonly { at: Vec3; lie?: 'x' | 'z' }[], color: number, r = 0.34, h = 0.85): void {
-  const m = new Mesh(), hoop = new Mesh();
-  for (const { at: [x, y, z], lie } of list) {
-    if (lie) m.roll(r * 0.84, h, 7, [x, y + r, z], lie, 1.19);
-    else {
-      m.turn([[r * 0.84, 0], [r, h / 2], [r * 0.84, h], [0, h]], 7, x, z, y);
-      hoop.turn([[r * 0.95, h * 0.22], [r * 0.99, h * 0.3]], 7, x, z, y);
-      hoop.turn([[r * 0.99, h * 0.7], [r * 0.95, h * 0.78]], 7, x, z, y);
+  return b.loose(() => {
+    const m = new Mesh(), hoop = new Mesh();
+    for (const { at: [x, y, z], lie } of list) {
+      if (lie) m.roll(r * 0.84, h, 7, [x, y + r, z], lie, 1.19);
+      else {
+        m.turn([[r * 0.84, 0], [r, h / 2], [r * 0.84, h], [0, h]], 7, x, z, y);
+        hoop.turn([[r * 0.95, h * 0.22], [r * 0.99, h * 0.3]], 7, x, z, y);
+        hoop.turn([[r * 0.99, h * 0.7], [r * 0.95, h * 0.78]], 7, x, z, y);
+      }
     }
-  }
-  m.add(b, color);
-  hoop.add(b, P.iron);
+    m.add(b, color);
+    hoop.add(b, P.iron);
+  });
 }
 
 /** People as pegs of cloth with a head: [x, y, z, colour]. */
 export function people(b: Builder, list: readonly (readonly [number, number, number, number])[]): void {
-  const heads = new Mesh();
-  for (const [x, y, z, c] of list) {
-    new Mesh().turn([[0.22, 0], [0.2, 0.9], [0.23, 1.32], [0.08, 1.47]], 6, x, z, y).add(b, c);
-    heads.turn([[0.01, 1.42], [0.13, 1.54], [0.12, 1.68], [0.01, 1.76]], 6, x, z, y);
-  }
-  heads.add(b, 0xb98a66);
+  return b.loose(() => {
+    const heads = new Mesh();
+    for (const [x, y, z, c] of list) {
+      new Mesh().turn([[0.22, 0], [0.2, 0.9], [0.23, 1.32], [0.08, 1.47]], 6, x, z, y).add(b, c);
+      heads.turn([[0.01, 1.42], [0.13, 1.54], [0.12, 1.68], [0.01, 1.76]], 6, x, z, y);
+    }
+    heads.add(b, 0xb98a66);
+  });
 }
 
 /** An ox without a hump, nose to local +Z: about 110 triangles. */
 export function ox(b: Builder, at: Vec3, rotY: number, coat: number): void {
-  b.group({ at, rotY }, () => {
-    const m = new Mesh(), h = new Mesh();
-    m.box(-0.33, 0.33, 0.62, 1.34, -0.95, 0.75, true);
-    for (const z of [-0.78, 0.55]) for (const x of [-0.22, 0.22]) m.box(x - 0.09, x + 0.09, 0, 0.64, z - 0.1, z + 0.1);
-    m.box(-0.17, 0.17, 0.85, 1.42, 0.7, 1.12, true).box(-0.15, 0.15, 0.82, 1.32, 1.1, 1.56, true);
-    m.add(b, coat);
-    for (const s of [-1, 1]) h.quad([s * 0.13, 1.28, 1.22], [s * 0.13, 1.36, 1.3], [s * 0.42, 1.5, 1.36], [s * 0.42, 1.46, 1.3]).tri([s * 0.42, 1.46, 1.3], [s * 0.42, 1.5, 1.36], [s * 0.46, 1.74, 1.4]);
-    h.add(b, P.cream);
-    b.box(0.05, 0.62, 0.05, mix(coat, P.black, 0.4), { at: [0, 0.66, -0.99], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const m = new Mesh(), h = new Mesh();
+      m.box(-0.33, 0.33, 0.62, 1.34, -0.95, 0.75, true);
+      for (const z of [-0.78, 0.55]) for (const x of [-0.22, 0.22]) m.box(x - 0.09, x + 0.09, 0, 0.64, z - 0.1, z + 0.1);
+      m.box(-0.17, 0.17, 0.85, 1.42, 0.7, 1.12, true).box(-0.15, 0.15, 0.82, 1.32, 1.1, 1.56, true);
+      m.add(b, coat);
+      for (const s of [-1, 1]) h.quad([s * 0.13, 1.28, 1.22], [s * 0.13, 1.36, 1.3], [s * 0.42, 1.5, 1.36], [s * 0.42, 1.46, 1.3]).tri([s * 0.42, 1.46, 1.3], [s * 0.42, 1.5, 1.36], [s * 0.46, 1.74, 1.4]);
+      h.add(b, P.cream);
+      b.box(0.05, 0.62, 0.05, mix(coat, P.black, 0.4), { at: [0, 0.66, -0.99], ...Q });
+    });
   });
 }
 
 /** Two oxen under one yoke, noses to local +Z. */
 export function oxPair(b: Builder, at: Vec3, rotY: number, coats: Pt): void {
-  b.group({ at, rotY }, () => {
-    ox(b, [-0.62, 0, 0], 0, coats[0]);
-    ox(b, [0.62, 0, 0.08], 0, coats[1]);
-    b.box(1.8, 0.12, 0.14, P.oak, { at: [0, 1.38, 0.72], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      ox(b, [-0.62, 0, 0], 0, coats[0]);
+      ox(b, [0.62, 0, 0.08], 0, coats[1]);
+      b.box(1.8, 0.12, 0.14, P.oak, { at: [0, 1.38, 0.72], ...Q });
+    });
   });
 }
 
 /** Solid wooden wheels, axle along Z or X: [x, y (axle), z]. */
 export function discWheels(b: Builder, list: readonly Vec3[], r: number, axis: 'x' | 'z', color: number, t = 0.14, segs = 12): void {
-  const m = new Mesh();
-  for (const at of list) m.roll(r, t, segs, at, axis);
-  m.add(b, color);
+  return b.loose(() => {
+    const m = new Mesh();
+    for (const at of list) m.roll(r, t, segs, at, axis);
+    m.add(b, color);
+  });
 }
 
 // ------------------------------------------------------------------ roofs that open

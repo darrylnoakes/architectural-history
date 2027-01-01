@@ -73,9 +73,9 @@ export const mycenaeanHouse: BuildingDef = {
       if (!late) b.cyl(0.72, 0.02, P.frescoRed, { at: [-s * 2.0, 0.2, -1.5], segs: 14, ...Q });
       b.cyl(0.55, 0.04, 0x4d443c, { at: [-s * 2.0, 0.2, -1.5], segs: 12, ...Q });
       bx(b, -s * 4.4, -s * 3.9, 0.06, 0.46, -2.6, 0, tint(P.limewash, -0.04));
-      for (let i = 0; i < 2; i++) pithos(b, [s * 4.1, 0.06, -0.9 + i * 1.25], 0, { h: 1.15, lid: i === 1 });
+      b.loose(() => { for (let i = 0; i < 2; i++) pithos(b, [s * 4.1, 0.06, -0.9 + i * 1.25], 0, { h: 1.15, lid: i === 1 }); });
       if (!late) for (let i = 0; i < 4; i++) jar(b, [s * (3.0 + (i % 2) * 0.9), 0.06, -5.0 + Math.floor(i / 2) * 1.2], 0.26, i % 2 ? P.terracotta : 0xd9c08f, 1.2);
-      floors(b, [[-s * 4.2, -s * 2.8, z0 + 0.6, z0 + 1.7]], 0.1, 0x8a5a46);
+      b.loose(() => { floors(b, [[-s * 4.2, -s * 2.8, z0 + 0.6, z0 + 1.7]], 0.1, 0x8a5a46); });
     } else if (maybe(b, 'crop', 0.5)) drying(b, s * 3.6, 0.4, st1.roof + 0.04, 1.9, 2.0, oneOf(b, 'what', [P.barleyField, 0x5b2b3c]));
 
     // ---- the cooking yard
@@ -85,7 +85,7 @@ export const mycenaeanHouse: BuildingDef = {
     for (const x of [5.0, -5.0]) yardWall(b, x, z1 - 0.3, x, 7.2, 1.3, mud, { ...w, key: `s${x}` });
     const fx = s * 3.2, fz = 5.3;
     fire(b, [fx, 0.03, fz], 0.3);
-    for (let i = 0; i < 3; i++) { const q = (i / 3) * Math.PI * 2; b.beam([fx + Math.cos(q) * 0.33, 0.05, fz + Math.sin(q) * 0.33], [fx + Math.cos(q) * 0.2, 0.62, fz + Math.sin(q) * 0.2], 0.07, 0.07, 0x7a4a38, Q); }
+    b.loose(() => { for (let i = 0; i < 3; i++) { const q = (i / 3) * Math.PI * 2; b.beam([fx + Math.cos(q) * 0.33, 0.05, fz + Math.sin(q) * 0.33], [fx + Math.cos(q) * 0.2, 0.62, fz + Math.sin(q) * 0.2], 0.07, 0.07, 0x7a4a38, Q); } });
     jar(b, [fx, 0.55, fz], 0.3, 0x7a4a38);
     const n = b.variant ? 1 + Math.floor(trait(b, 'jars') * 3) : 2;
     for (let i = 0; i < n; i++) jar(b, [s * (4.3 - i * 0.55), 0.04, 3.4 + (i % 2) * 0.2], 0.24, i % 2 ? P.terracotta : 0xd9c08f, 1.3);

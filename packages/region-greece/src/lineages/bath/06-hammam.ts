@@ -63,7 +63,7 @@ export const hammam: BuildingDef = {
     b.extrude([[-0.95, 0], [0.95, 0], [0.62, 0.55], [0, 0.95], [-0.62, 0.55]], 0.1, P.brickRed, { at: [DX, y + 0.28, ZF], ...Q });
     b.extrude([[-0.7, 0], [0.7, 0], [0.45, 0.4], [0, 0.68], [-0.45, 0.4]], 0.1, inner, { at: [DX, y + 0.28, ZF + 0.03], ...Q });
     bx(b, DX - 0.52, DX + 0.52, FL, y, ZF - 0.4, ZF - 0.32, P.oak);
-    b.box(0.8, 0.65, 0.04, 0xc9b8a4, { at: [DX, 0.95, ZF - 0.28], ...Q }); // the towel hung out while the women bathe
+    b.loose(() => { b.box(0.8, 0.65, 0.04, 0xc9b8a4, { at: [DX, 0.95, ZF - 0.28], ...Q }); }); // the towel hung out while the women bathe
     // small high windows of the dressing room
     rounds(b, [[-2.3, 2.6, 0.6, 0.8], [2.3, 2.6, 0.6, 0.8]], 'arch', SHADE, [DX, 0, ZF], '+z', 0.1);
     rounds(b, [[-1.6, 2.6, 0.6, 0.8], [-4, 2.6, 0.6, 0.8]], 'arch', SHADE, [X[0], 0, 0], '-x', 0.1);
@@ -102,8 +102,8 @@ export const hammam: BuildingDef = {
     stones(b, 2.4 - ZB, 2.7, rub, [X[4], 0, (2.4 + ZB) / 2], '+x', 18, [], 9);
     stokeHole(b, [(X[3] + X[4]) / 2, 0, 2.4], '+z', 0.9, 1, P.brickRed);
     bx(b, X[4] - 0.65, X[4] - 0.15, 3, 4.9, 1.5, 2, P.brickRed);
-    smoke(b, [X[4] - 0.4, 4.9, 1.75], 0.3, 0xd6d2ca, 3, -0.4);
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 3 - r; i++) b.log(0.13, 1.5, (r + i) % 2 ? P.bark : P.oak, { at: [9.5 - r * 0.02, r * 0.23, 3.3 + r * 0.14 + i * 0.28], axis: 'x', segs: 6, ...Q });
+    b.loose(() => { smoke(b, [X[4] - 0.4, 4.9, 1.75], 0.3, 0xd6d2ca, 3, -0.4); });
+    b.loose(() => { for (let r = 0; r < 3; r++) for (let i = 0; i < 3 - r; i++) b.log(0.13, 1.5, (r + i) % 2 ? P.bark : P.oak, { at: [9.5 - r * 0.02, r * 0.23, 3.3 + r * 0.14 + i * 0.28], axis: 'x', segs: 6, ...Q }); });
     heap(b, [8.1, 0, 5.4], 0.5, 0.28, P.concreteDark);
     donkey(b, [9.2, 0, 5.6], -1.2, { panniers: P.bark });
     oilLamp(b, [DX + 1.25, 1.95, ZF + 0.16], 2, 0.04);
@@ -130,9 +130,9 @@ export const hammam: BuildingDef = {
     const x0 = X[0] + T, x1 = X[1] - T / 2;
     bx(b, x0, x0 + 1.5, FL, 0.7, ZB + T, ZF - T - 0.5, P.pine);
     bx(b, x0 + 1.5, x1, FL, 0.7, ZB + T, ZB + T + 1.5, P.pine);
-    for (const [z, c] of [[-2.6, 0xb0563f], [-0.4, 0x6f8596], [1.8, 0xd8c8a4], [4, 0xb0563f]]) b.box(1.2, 0.08, 1.7, c, { at: [x0 + 0.75, 0.7, z], ...Q });
+    b.loose(() => { for (const [z, c] of [[-2.6, 0xb0563f], [-0.4, 0x6f8596], [1.8, 0xd8c8a4], [4, 0xb0563f]]) b.box(1.2, 0.08, 1.7, c, { at: [x0 + 0.75, 0.7, z], ...Q }); });
     b.beam([x0 + 0.1, 2.3, -4.6], [x0 + 0.1, 2.3, 4], 0.06, 0.06, P.oak, Q);
-    for (let i = 0; i < 4; i++) b.box(0.04, 0.8, 0.9, [0xe6dcc8, 0xc58c72, 0xe6dcc8, 0x8fa0ac][i], { at: [x0 + 0.1, 1.5, -3.6 + i * 2], ...Q });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.04, 0.8, 0.9, [0xe6dcc8, 0xc58c72, 0xe6dcc8, 0x8fa0ac][i], { at: [x0 + 0.1, 1.5, -3.6 + i * 2], ...Q }); });
     b.cyl(0.7, 0.4, marble, { at: [DX + 0.6, FL, DZ], segs: 8, ...Q });
     b.cyl(0.58, 0.02, P.water, { at: [DX + 0.6, FL + 0.4, DZ], segs: 8, mat: 'glass', ...Q });
   },

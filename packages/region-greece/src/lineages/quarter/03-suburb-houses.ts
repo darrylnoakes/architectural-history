@@ -70,7 +70,7 @@ export const suburbHouses: BuildingDef = {
       if (open) {
         const f = i === 1 ? 1 : -1;
         bed(m, xc + 0.72 * f, 0.05, zb + 1.35, 1.0, 1.9, i === 1 ? 0.3 : 0.08, i === 1 ? 0x9c5a48 : 0x5f7488);
-        if (i === 1) { table(m, xc - 0.7, 0.05, zb + 1.1, 0.8, 0.8, P.cedarBeam, 0.42); m.box(xc - 1.2, xc - 0.5, 0.05, 0.5, zb + 2.1, zb + 2.55, P.oakDark); }
+        if (i === 1) { table(m, xc - 0.7, 0.05, zb + 1.1, 0.8, 0.8, P.cedarBeam, 0.42); m.loose(() => { m.box(xc - 1.2, xc - 0.5, 0.05, 0.5, zb + 2.1, zb + 2.55, P.oakDark); }); }
         else { bed(m, xc + 0.6, 0.05, zb + 1.3, 0.75, 1.6, 0.08, 0xb89a4e); jar(m, xc + 1.0, 0.05, zb + 2.7, 0.6); }
         m.pane('+z', zb + 0.35, xc - 0.42, xc + 0.42, 0.05, 1.75, P.cedarBeam, 0.02);
         m.rod([x0 + 0.2, 2.1, zb + 0.5], [x1 - 0.2, 2.1, zb + 0.5], 0.05, P.cedarBeam);
@@ -126,8 +126,8 @@ export const suburbHouses: BuildingDef = {
         m.rod([x, y + 0.02, -4.8], [x, y + 0.02, -7.9], 0.09, P.cedarBeam);
         for (const z of [-5.2, -7.5]) m.rod([x - w - 0.05, 0, z], [x + 0.12, y + 0.25, z], 0.07, P.cedarBeam);
       };
-      hut(X0 + 0.2 + 1.5 * W, 0.2);
-      if (maybe(b, 'hut2', 0.5)) hut(X0 + 0.2 + 3.5 * W, 0.7);
+      m.loose(() => { hut(X0 + 0.2 + 1.5 * W, 0.2); });
+      m.loose(() => { if (maybe(b, 'hut2', 0.5)) hut(X0 + 0.2 + 3.5 * W, 0.7); });
       const u = X0 + 0.2 + 4 * W;
       m.box(u + 0.1, u + 2.9, 0, 0.7, -8.6, -8.25, P.rubble); m.box(u + 0.1, u + 0.45, 0, 1.1, -8.25, -6.4, P.rubble); m.box(u + 2.55, u + 2.9, 0, 0.5, -8.25, -7.2, P.rubble);
       m.turn([[1.0, 0], [0.5, 0.42], [0, 0.6]], 7, u + 1.7, 0, -5.6, tint(P.rubble, -0.03));

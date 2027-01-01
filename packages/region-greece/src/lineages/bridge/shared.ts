@@ -201,28 +201,32 @@ export function boulders(b: Builder, list: [number, number, number][], toe = 4.2
 
 /** An oleander, the evergreen of dry stream beds: a low mound with pink flowers. */
 export function oleander(b: Builder, x: number, z: number, h: number, y = 0): void {
-  for (const [dx, dz, k] of [[0, 0, 1], [0.42, 0.2, 0.75], [-0.3, 0.35, 0.7]]) b.blob(h * 0.38 * k, tint(P.oliveLeaf, 0.02 * k), { at: [x + dx * h, y + h * 0.42 * k, z + dz * h], stretch: [1, 1.25, 1], detail: 0 });
-  const F: number[] = [];
-  for (let i = 0; i < 9; i++) {
-    const a = i * 2.4, e = 0.3 + (i % 3) * 0.4;
-    const c: Vec3 = [x + Math.cos(a) * Math.cos(e) * h * 0.4, y + h * 0.42 + Math.sin(e) * h * 0.47, z + Math.sin(a) * Math.cos(e) * h * 0.4];
-    for (let j = 0; j < 2; j++) { const u = j * 3.1 + i; F.push(c[0], c[1] + 0.12, c[2], c[0] + Math.cos(u) * 0.13, c[1], c[2] + Math.sin(u) * 0.13, c[0] + Math.cos(u + 2) * 0.13, c[1], c[2] + Math.sin(u + 2) * 0.13); }
-  }
-  soup(b, F, mix(P.neonRed, P.pinkWash, 0.72));
+  return b.lasting(() => {
+    for (const [dx, dz, k] of [[0, 0, 1], [0.42, 0.2, 0.75], [-0.3, 0.35, 0.7]]) b.blob(h * 0.38 * k, tint(P.oliveLeaf, 0.02 * k), { at: [x + dx * h, y + h * 0.42 * k, z + dz * h], stretch: [1, 1.25, 1], detail: 0 });
+    const F: number[] = [];
+    for (let i = 0; i < 9; i++) {
+      const a = i * 2.4, e = 0.3 + (i % 3) * 0.4;
+      const c: Vec3 = [x + Math.cos(a) * Math.cos(e) * h * 0.4, y + h * 0.42 + Math.sin(e) * h * 0.47, z + Math.sin(a) * Math.cos(e) * h * 0.4];
+      for (let j = 0; j < 2; j++) { const u = j * 3.1 + i; F.push(c[0], c[1] + 0.12, c[2], c[0] + Math.cos(u) * 0.13, c[1], c[2] + Math.sin(u) * 0.13, c[0] + Math.cos(u + 2) * 0.13, c[1], c[2] + Math.sin(u + 2) * 0.13); }
+    }
+    soup(b, F, mix(P.neonRed, P.pinkWash, 0.72));
+  });
 }
 
 /** A clump of reeds and rushes. */
 export function reeds(b: Builder, x: number, z: number, n = 7): void {
-  const s: number[] = [];
-  for (let k = 0; k < n * 2; k++) {
-    const [px, pz] = [x + b.range(-0.7, 0.7), z + b.range(-0.35, 0.35)];
-    const h = b.range(0.9, 1.9);
-    const a = b.range(0, Math.PI);
-    const [dx, dz] = [Math.cos(a) * 0.07, Math.sin(a) * 0.07];
-    const [lx, lz] = [b.range(-0.25, 0.25), b.range(-0.25, 0.25)];
-    s.push(px - dx, -1.3, pz - dz, px + dx, -1.3, pz + dz, px + lx, BED + h, pz + lz);
-  }
-  soup(b, s, mix(P.reed, P.leaf, 0.35));
+  return b.lasting(() => {
+    const s: number[] = [];
+    for (let k = 0; k < n * 2; k++) {
+      const [px, pz] = [x + b.range(-0.7, 0.7), z + b.range(-0.35, 0.35)];
+      const h = b.range(0.9, 1.9);
+      const a = b.range(0, Math.PI);
+      const [dx, dz] = [Math.cos(a) * 0.07, Math.sin(a) * 0.07];
+      const [lx, lz] = [b.range(-0.25, 0.25), b.range(-0.25, 0.25)];
+      s.push(px - dx, -1.3, pz - dz, px + dx, -1.3, pz + dz, px + lx, BED + h, pz + lz);
+    }
+    soup(b, s, mix(P.reed, P.leaf, 0.35));
+  });
 }
 
 // ------------------------------------------------------------------ arched masonry

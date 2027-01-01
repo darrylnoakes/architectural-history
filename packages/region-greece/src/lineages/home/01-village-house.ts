@@ -45,7 +45,7 @@ export const villageHouse: BuildingDef = {
       const C = room(b, -s * 4, -s * 1.7, z1 - 1.25, 3.4, H - 0.5, tint(mud, 0.02), { foot, stone, parapet: 0.1, floor: clay, t: 0.45, lean: 0.006, key: 'C' });
       onFace(b, C, inner === '-x' ? '+x' : '-x', (u) => door(b, u(2.4), 0, 0.75, 1.5));
       onFace(b, C, '+z', () => herringbone(b, C.x0 + 0.05, C.x1 - 0.05, 0.02, foot, stone, { key: 'C' }));
-    } else for (let i = 0; i < 2; i++) pithos(b, [-s * (3.35 - i * 1.05), 0.03, 1.35 + i * 0.35], 0, { h: 1.25 - i * 0.15, lid: i === 0 });
+    } else b.loose(() => { for (let i = 0; i < 2; i++) pithos(b, [-s * (3.35 - i * 1.05), 0.03, 1.35 + i * 0.35], 0, { h: 1.25 - i * 0.15, lid: i === 0 }); });
 
     // ---- the yard: a low wall, a grindstone, a fire, a ladder to the roof
     const w = { foot: 0.63, stone, t: 0.45 }, gx = s * 1.2;
@@ -65,9 +65,9 @@ export const villageHouse: BuildingDef = {
       b.cyl(0.4, 0.03, 0x4d443c, { at: [s * 1.7, 0.18, -2.4], segs: 10, jitter: false });
       bx(b, split + s * 0.7, s * 3.4, 0.06, 0.45, z0 + 0.6, z0 + 1.1, tint(mud, 0.02));
       for (let i = 0; i < 3; i++) jar(b, [s * (0.9 + i * 0.6), 0.45, z0 + 0.85], 0.17, i % 2 ? P.terracotta : 0x6b4a3c);
-      floors(b, [[s * 2.4, s * 3.3, -1.9, 0]], 0.09, P.reed);
-      pithos(b, [-s * 3.0, 0.06, z0 + 1.1], 0, { h: 1.2 });
-      pithos(b, [-s * 1.9, 0.06, z0 + 1.1], 0, { h: 1.05, lid: true });
+      b.loose(() => { floors(b, [[s * 2.4, s * 3.3, -1.9, 0]], 0.09, P.reed); });
+      b.loose(() => { pithos(b, [-s * 3.0, 0.06, z0 + 1.1], 0, { h: 1.2 }); });
+      b.loose(() => { pithos(b, [-s * 1.9, 0.06, z0 + 1.1], 0, { h: 1.05, lid: true }); });
     }
     b.collider(8.1, 6.1, { at: [0, 0, (z0 + z1) / 2] });
     b.collider(gx - 0.6 + 4.1, 0.4, { at: [(gx - 4.7) / 2, 0, 5.3] });

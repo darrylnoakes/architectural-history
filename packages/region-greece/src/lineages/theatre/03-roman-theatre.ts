@@ -123,9 +123,11 @@ export const romanTheatre: BuildingDef = {
     for (const x of [-10, 0, 10]) bx(b, x - 0.3, x + 0.3, 0, cut && x >= 0 ? 1.1 : ST - 0.3, B0, ZR - 0.8, tint(c, -0.04));
     if (!cut) b.tileRoof(40, ZR - ZW, 1.5, P.romanTile, { at: [0, ST, (ZW + ZR) / 2], form: 'shed', high: '-z', wall: c, rows: 40 });
     else {
-      bx(b, 3, 5.5, 0.08, 0.75, B0 + 1, B0 + 1.8, P.oak);
-      bx(b, 12, 17, 0.45, 0.55, ZR - 1.6, ZR - 1.2, P.oak);
-      for (const [x, q] of [[7.2, P.frescoRed], [8, P.frescoOchre]]) b.box(0.08, 2, 2.2, q, { at: [x, 0.08, B0 + 1.8], ...Q });
+      b.loose(() => {
+        bx(b, 3, 5.5, 0.08, 0.75, B0 + 1, B0 + 1.8, P.oak);
+        bx(b, 12, 17, 0.45, 0.55, ZR - 1.6, ZR - 1.2, P.oak);
+        for (const [x, q] of [[7.2, P.frescoRed], [8, P.frescoOchre]]) b.box(0.08, 2, 2.2, q, { at: [x, 0.08, B0 + 1.8], ...Q });
+      });
     }
     for (const x of [-15, -5, 5, 15]) if (!cut || x < 0) {
       flat(b, x, 0, ZR, 2.2, 3.1, '+z', stone, 0.06, { shape: 'round' });

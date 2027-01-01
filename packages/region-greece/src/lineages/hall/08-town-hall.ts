@@ -97,13 +97,13 @@ export const townHall: BuildingDef = {
     f.box(6.9, y + 0.7, -4.6, 1.5, 0.09, 4.4, true); for (const [dx, dz] of [[-0.6, -2], [0.6, -2], [-0.6, 2], [0.6, 2]]) f.box(6.9 + dx, y, -4.6 + dz, 0.12, 0.7, 0.12);
     for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { f.box(6.9 + s * 1.2, y, -6.2 + i * 0.85, 0.42, 0.45, 0.42).box(6.9 + s * 1.38, y + 0.45, -6.2 + i * 0.85, 0.06, 0.5, 0.42); }
     f.box(6.9, y, -9.4, 1.0, 0.75, 0.6).box(6.7, y, -1.4, 4.4, 0.95, 0.08); for (const z of [0, 1.1, 2.2]) f.box(6.7, y, z, 4.2, 0.42, 0.35);
-    f.box(6.4, PL + 0.05, -1.8, 4.4, 1.0, 0.6).box(8.2, PL + 0.05, -5, 1.5, 0.75, 0.8).box(5.2, PL + 0.05, -5, 1.5, 0.75, 0.8).box(7, PL + 0.05, -10.1, 5, 2.4, 0.4); f.put(b, wood);
-    for (let i = 0; i < 9; i++) g.box(4.9 + i * 0.52, PL + 0.6, -9.88, 0.36, 0.4, 0.06).box(4.9 + i * 0.52, PL + 1.4, -9.88, 0.36, 0.4, 0.06); g.put(b, P.linenSail, { glow: false });
+    f.box(6.4, PL + 0.05, -1.8, 4.4, 1.0, 0.6).box(8.2, PL + 0.05, -5, 1.5, 0.75, 0.8).box(5.2, PL + 0.05, -5, 1.5, 0.75, 0.8).box(7, PL + 0.05, -10.1, 5, 2.4, 0.4); b.loose(() => { f.put(b, wood); });
+    for (let i = 0; i < 9; i++) g.box(4.9 + i * 0.52, PL + 0.6, -9.88, 0.36, 0.4, 0.06).box(4.9 + i * 0.52, PL + 1.4, -9.88, 0.36, 0.4, 0.06); b.loose(() => { g.put(b, P.linenSail, { glow: false }); });
     b.light([6.9, 0, -3], 4, 0xffd9a0);
 
     // ---- in the garden: staff, blocks for the busts, lamps, trees
     flagMast(b, 9, [9.4, 0.05, 7.6], { color: P.white, pennants: [war ? P.frescoRed : P.shutterBlueLevant], len: 1.7 });
-    b.sym((s) => { b.box(0.7, 1.35, 0.7, trim, { at: [s * 6.6, 0.15, 11.4], jitter: false }); b.box(0.85, 0.12, 0.85, trim, { at: [s * 6.6, 1.5, 11.4], jitter: false }); b.box(0.42, 0.62, 0.36, tint(trim, -0.05), { at: [s * 6.6, 1.62, 11.4], jitter: false }); lamp(b, 'gas', [s * 4.0, 0.05, 15.4], 0); b.light([s * 4, 0, 15.4], 4, 0xffcf8a); });
+    b.lasting(() => { b.sym((s) => { b.box(0.7, 1.35, 0.7, trim, { at: [s * 6.6, 0.15, 11.4], jitter: false }); b.box(0.85, 0.12, 0.85, trim, { at: [s * 6.6, 1.5, 11.4], jitter: false }); b.box(0.42, 0.62, 0.36, tint(trim, -0.05), { at: [s * 6.6, 1.62, 11.4], jitter: false }); lamp(b, 'gas', [s * 4.0, 0.05, 15.4], 0); b.light([s * 4, 0, 15.4], 4, 0xffcf8a); }); });
     for (const [x, z] of [[-14, 11.8], [-10.6, 15.4], [14, 11.8], [10.6, 15.4]] as const) b.tree(4.6, { at: [x, 0.15, z], kind: 'round', color: P.citrusLeaf });
     b.sym((s) => b.tree(8, { at: [s * 14.6, 0.05, -11], kind: 'cypress' }));
   },

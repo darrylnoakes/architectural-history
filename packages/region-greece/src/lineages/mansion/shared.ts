@@ -140,22 +140,28 @@ export function blocks(b: Builder, facing: Side, from: number, to: number, face:
 
 /** A small oil lamp: a point of light and its pool. */
 export function oilLamp(b: Builder, at: V3, r = 2.2) {
-  b.box(0.16, 0.08, 0.16, tint(P.mudbrick, -0.08), { at, jitter: false });
-  b.box(0.06, 0.1, 0.06, P.windowLit, { at: [at[0], at[1] + 0.08, at[2]], jitter: false });
-  b.light([at[0], 0, at[2]], r, 0xffb868);
+  return b.loose(() => {
+    b.box(0.16, 0.08, 0.16, tint(P.mudbrick, -0.08), { at, jitter: false });
+    b.box(0.06, 0.1, 0.06, P.windowLit, { at: [at[0], at[1] + 0.08, at[2]], jitter: false });
+    b.light([at[0], 0, at[2]], r, 0xffb868);
+  });
 }
 
 /** A tall storage jar, 56 triangles. */
 export function jar(b: Builder, at: V3, h = 0.95, color: number = P.terracotta, segs = 7) {
-  b.lathe([[h * 0.12, 0], [h * 0.3, h * 0.45], [h * 0.28, h * 0.72], [h * 0.12, h * 0.88], [h * 0.16, h]], color, { at, segs });
+  return b.loose(() => {
+    b.lathe([[h * 0.12, 0], [h * 0.3, h * 0.45], [h * 0.28, h * 0.72], [h * 0.12, h * 0.88], [h * 0.16, h]], color, { at, segs });
+  });
 }
 
 /** A dining or sitting couch against a wall, head to one end: long side along x before it is turned. */
 export function couch(b: Builder, at: V3, rotY: number, cover: number, wood: number = P.oakDark, l = 1.8, w = 0.8) {
-  b.group({ at, rotY }, () => {
-    b.box(l, 0.36, w, wood, Q);
-    b.box(l - 0.06, 0.13, w - 0.06, cover, { at: [0, 0.36, 0], jitter: false });
-    b.box(0.34, 0.16, w - 0.16, tint(cover, 0.1), { at: [-l / 2 + 0.24, 0.49, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(l, 0.36, w, wood, Q);
+      b.box(l - 0.06, 0.13, w - 0.06, cover, { at: [0, 0.36, 0], jitter: false });
+      b.box(0.34, 0.16, w - 0.16, tint(cover, 0.1), { at: [-l / 2 + 0.24, 0.49, 0], jitter: false });
+    });
   });
 }
 
@@ -265,10 +271,12 @@ export class Mesh {
 
 /** A woven carpet with a border and lozenges. */
 export function carpet(b: Builder, r: Rect, y: number, a: number = P.frescoRed, c: number = P.frescoOchre) {
-  const f = new Flat(), n = Math.max(1, Math.round((r.z1 - r.z0) / 1.1)), X = cx(r), s = (r.z1 - r.z0) / n, w = (r.x1 - r.x0) * 0.27;
-  f.rect(a, 0, r.x0, r.x1, r.z0, r.z1).frame(c, 1, r.x0 + 0.1, r.x1 - 0.1, r.z0 + 0.1, r.z1 - 0.1, 0.09);
-  for (let i = 0; i < n; i++) { const z = r.z0 + s * (i + 0.5); f.poly(c, 1, [[X, z - s * 0.36], [X + w, z], [X, z + s * 0.36], [X - w, z]]); }
-  f.put(b, [0, y, 0]);
+  return b.loose(() => {
+    const f = new Flat(), n = Math.max(1, Math.round((r.z1 - r.z0) / 1.1)), X = cx(r), s = (r.z1 - r.z0) / n, w = (r.x1 - r.x0) * 0.27;
+    f.rect(a, 0, r.x0, r.x1, r.z0, r.z1).frame(c, 1, r.x0 + 0.1, r.x1 - 0.1, r.z0 + 0.1, r.z1 - 0.1, 0.09);
+    for (let i = 0; i < n; i++) { const z = r.z0 + s * (i + 0.5); f.poly(c, 1, [[X, z - s * 0.36], [X + w, z], [X, z + s * 0.36], [X - w, z]]); }
+    f.put(b, [0, y, 0]);
+  });
 }
 
 /**

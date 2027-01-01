@@ -149,22 +149,26 @@ export function heap(b: Builder, x: number, z: number, r: number, h: number, col
 
 /** Smoke leaning with the wind: give the way it drifts as dx, dz. */
 export function smoke(b: Builder, at: V, size: number, color = 0xb9b5ad, n = 4, dx = 0.24, dz = 0.1): void {
-  for (let i = 0; i < n; i++) {
-    b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
-      at: [at[0] + size * i * i * dx, at[1] + size * (0.35 + i * 0.95), at[2] + size * i * i * dz + (i % 2 ? 0.15 : -0.1) * size],
-      stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3, jitter: false,
-    });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
+        at: [at[0] + size * i * i * dx, at[1] + size * (0.35 + i * 0.95), at[2] + size * i * i * dz + (i % 2 ? 0.15 : -0.1) * size],
+        stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3, jitter: false,
+      });
+    }
+  });
 }
 
 /** Pots of one shape in one piece; `prof` is [radius, height] from the foot. `lie` gives every pot its own size. */
 export function pots(b: Builder, list: readonly V[], prof: P2[], color: number, o?: Put & { n?: number; vary?: number }): void {
-  const B = new Bag();
-  list.forEach(([x, y, z], i) => {
-    const s = 1 + (o?.vary ?? 0.08) * Math.sin(i * 3.7 + x);
-    B.turn(x, z, prof.map(([r, h]) => [r * s, y + h * s] as P2), o?.n ?? 7);
+  return b.loose(() => {
+    const B = new Bag();
+    list.forEach(([x, y, z], i) => {
+      const s = 1 + (o?.vary ?? 0.08) * Math.sin(i * 3.7 + x);
+      B.turn(x, z, prof.map(([r, h]) => [r * s, y + h * s] as P2), o?.n ?? 7);
+    });
+    B.put(b, color, o);
   });
-  B.put(b, color, o);
 }
 
 /** Points of a grid, for rows of drying ware. */
@@ -278,22 +282,26 @@ function wallCollider(b: Builder, s: Side, a: number, c: number, [x0, x1, z0, z1
 
 /** People as plain pegs of cloth with a head: x, y, z, cloth, hair or headcloth, sitting. About 45 triangles each. */
 export function people(b: Builder, list: readonly [number, number, number, number, number?, boolean?][]): void {
-  const by = new Map<number, Bag>(), bag = (c: number): Bag => { let B = by.get(c); if (!B) by.set(c, (B = new Bag())); return B; };
-  for (const [x, y, z, cloth, hair = 0x2b2320, sit] of list) {
-    const h = sit ? 0.78 : 1.36;
-    bag(cloth).turn(x, z, [[sit ? 0.32 : 0.25, y], [sit ? 0.25 : 0.2, y + h * 0.7], [0.1, y + h]], 6);
-    bag(0x9a6a4a).turn(x, z, [[0.09, y + h - 0.04], [0.12, y + h + 0.12], [0.1, y + h + 0.2]], 5);
-    bag(hair).turn(x, z, [[0.135, y + h + 0.13], [0.1, y + h + 0.28], [0, y + h + 0.3]], 5);
-  }
-  for (const [c, B] of by) B.put(b, c, STILL);
+  return b.loose(() => {
+    const by = new Map<number, Bag>(), bag = (c: number): Bag => { let B = by.get(c); if (!B) by.set(c, (B = new Bag())); return B; };
+    for (const [x, y, z, cloth, hair = 0x2b2320, sit] of list) {
+      const h = sit ? 0.78 : 1.36;
+      bag(cloth).turn(x, z, [[sit ? 0.32 : 0.25, y], [sit ? 0.25 : 0.2, y + h * 0.7], [0.1, y + h]], 6);
+      bag(0x9a6a4a).turn(x, z, [[0.09, y + h - 0.04], [0.12, y + h + 0.12], [0.1, y + h + 0.2]], 5);
+      bag(hair).turn(x, z, [[0.135, y + h + 0.13], [0.1, y + h + 0.28], [0, y + h + 0.3]], 5);
+    }
+    for (const [c, B] of by) B.put(b, c, STILL);
+  });
 }
 
 /** Pots with a painted band or two: the body, then bands standing a little proud of it. `bands` are heights as a share of the pot's. */
 export function painted(b: Builder, list: readonly V[], prof: P2[], body: number, paint: number, bands: readonly [number, number][], n = 7): void {
-  pots(b, list, prof, body, { n, vary: 0, jitter: false });
-  const B = new Bag(), H = Math.max(...prof.map((p) => p[1])), at = (y: number): number => { for (let i = 0; i + 1 < prof.length; i++) { const [r0, y0] = prof[i], [r1, y1] = prof[i + 1]; if (y >= y0 && y <= y1 && y1 > y0) return r0 + ((r1 - r0) * (y - y0)) / (y1 - y0); } return 0; };
-  for (const [x, y, z] of list) for (const [a, c] of bands) B.turn(x, z, [[at(a * H) + 0.012, y + a * H], [at(c * H) + 0.012, y + c * H]], n);
-  B.put(b, paint, STILL);
+  return b.loose(() => {
+    pots(b, list, prof, body, { n, vary: 0, jitter: false });
+    const B = new Bag(), H = Math.max(...prof.map((p) => p[1])), at = (y: number): number => { for (let i = 0; i + 1 < prof.length; i++) { const [r0, y0] = prof[i], [r1, y1] = prof[i + 1]; if (y >= y0 && y <= y1 && y1 > y0) return r0 + ((r1 - r0) * (y - y0)) / (y1 - y0); } return 0; };
+    for (const [x, y, z] of list) for (const [a, c] of bands) B.turn(x, z, [[at(a * H) + 0.012, y + a * H], [at(c * H) + 0.012, y + c * H]], n);
+    B.put(b, paint, STILL);
+  });
 }
 
 /** Posts and beams of an open shed, x0..x1 by z0..z1: `front` and `back` are the heights at +Z and -Z. */
@@ -312,7 +320,7 @@ export function frame(b: Builder, r: [number, number, number, number], y: number
 /** A potter's wheel: a heavy disc close to the ground, with a pot on it, and the potter behind on a stool. */
 export function wheel(b: Builder, x: number, y: number, z: number, cloth: number): void {
   new Bag().cyl(x, y, z, 0.1, 0.38, 6).cyl(x, y + 0.38, z, 0.42, 0.09, 12).put(b, P.oak, STILL);
-  new Bag().turn(x, z, [[0.1, y + 0.47], [0.2, y + 0.65], [0.12, y + 0.8]], 8).put(b, mix(P.mud, P.terracotta, 0.4), STILL);
+  b.loose(() => { new Bag().turn(x, z, [[0.1, y + 0.47], [0.2, y + 0.65], [0.12, y + 0.8]], 8).put(b, mix(P.mud, P.terracotta, 0.4), STILL); });
   people(b, [[x, y, z - 0.72, cloth, 0x2b2320, true]]);
 }
 
@@ -349,29 +357,33 @@ export function kilnCut(b: Builder, x: number, z: number, d: number, color: numb
     w.push([-0.1, y1, -0.05]);
     pots(b, w, o.prof, o.ware, { n: 6, jitter: false });
     // the stoking tunnel at the back left, away from the cut
-    if (o.fire) { const q = p(r * 0.55, 0.03, 12); new Bag().cyl(q[0], 0.02, q[2], r * 0.3, 0.14, 7, 0.05).put(b, EMBER, { jitter: false, glow: true }); }
+    if (o.fire) { const q = p(r * 0.55, 0.03, 12); b.loose(() => { new Bag().cyl(q[0], 0.02, q[2], r * 0.3, 0.14, 7, 0.05).put(b, EMBER, { jitter: false, glow: true }); }); }
   });
 }
 
 /** Stacks of split wood or brush: x, z, length along X, depth, height. */
 export function fuel(b: Builder, x: number, z: number, w: number, d: number, h: number, color: number = P.oak): void {
-  const B = new Bag(), rows = Math.max(1, Math.round(h / 0.22)), n = Math.max(2, Math.round(d / 0.26));
-  for (let j = 0; j < rows; j++) for (let i = 0; i < n - (j % 2); i++) B.roll(x + 0.08 * Math.sin(i * 3 + j), 0.12 + j * 0.21, z - d / 2 + 0.13 + (i + (j % 2) / 2) * (d / n), 0.12, w * (0.92 + 0.08 * Math.sin(i + j * 2)), 'x', 5);
-  B.put(b, color, STILL);
+  return b.loose(() => {
+    const B = new Bag(), rows = Math.max(1, Math.round(h / 0.22)), n = Math.max(2, Math.round(d / 0.26));
+    for (let j = 0; j < rows; j++) for (let i = 0; i < n - (j % 2); i++) B.roll(x + 0.08 * Math.sin(i * 3 + j), 0.12 + j * 0.21, z - d / 2 + 0.13 + (i + (j % 2) / 2) * (d / n), 0.12, w * (0.92 + 0.08 * Math.sin(i + j * 2)), 'x', 5);
+    B.put(b, color, STILL);
+  });
 }
 
 /** A lorry 6 m long facing +X in its own frame: the cab, the bed and what it carries. */
 export function lorry(b: Builder, x: number, z: number, rotY: number, cab: number, o: { modern?: boolean; load?: number }): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    const W = new Bag(), m = !!o.modern;
-    for (const u of m ? [2.3, -1.4, -2.4] : [1.9, -1.7]) for (const s of [-0.85, 0.85]) W.roll(u, 0.42, s, 0.42, 0.26, 'z', 8);
-    boxes(b, m ? [[2.35, 0.55, 0, 1.5, 2.0, 2.1]] : [[1.0, 0.6, 0, 1.2, 1.55, 1.8], [2.2, 0.6, 0, 1.3, 0.75, 1.2]], cab, STILL);
-    boxes(b, m ? [[3.11, 1.5, 0, 0.03, 0.75, 1.8], [2.4, 1.5, 0, 0.9, 0.6, 2.14]] : [[1.0, 1.35, 0, 0.8, 0.5, 1.84], [1.61, 1.35, 0, 0.03, 0.5, 1.5]], DARK, STILL);
-    W.box(-0.6, 0.45, 0, m ? 5 : 4.6, 0.16, 1); W.put(b, 0x2f3032, STILL);
-    if (m) boxes(b, [[-1.0, 0.7, 0, 4.9, 2.3, 2.3]], P.cladWhite, STILL);
-    else { boxes(b, [[-1.3, 0.75, 0, 3.3, 0.12, 2], [-1.3, 0.87, 0.97, 3.3, 0.42, 0.06], [-1.3, 0.87, -0.97, 3.3, 0.42, 0.06], [-2.92, 0.87, 0, 0.06, 0.42, 2]], P.oak, STILL); if (o.load !== undefined) boxes(b, [[-2.2, 0.87, 0, 1.0, 0.9, 1.6], [-0.9, 0.87, 0, 1.2, 0.7, 1.6]], o.load, STILL); }
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      const W = new Bag(), m = !!o.modern;
+      for (const u of m ? [2.3, -1.4, -2.4] : [1.9, -1.7]) for (const s of [-0.85, 0.85]) W.roll(u, 0.42, s, 0.42, 0.26, 'z', 8);
+      boxes(b, m ? [[2.35, 0.55, 0, 1.5, 2.0, 2.1]] : [[1.0, 0.6, 0, 1.2, 1.55, 1.8], [2.2, 0.6, 0, 1.3, 0.75, 1.2]], cab, STILL);
+      boxes(b, m ? [[3.11, 1.5, 0, 0.03, 0.75, 1.8], [2.4, 1.5, 0, 0.9, 0.6, 2.14]] : [[1.0, 1.35, 0, 0.8, 0.5, 1.84], [1.61, 1.35, 0, 0.03, 0.5, 1.5]], DARK, STILL);
+      W.box(-0.6, 0.45, 0, m ? 5 : 4.6, 0.16, 1); W.put(b, 0x2f3032, STILL);
+      if (m) boxes(b, [[-1.0, 0.7, 0, 4.9, 2.3, 2.3]], P.cladWhite, STILL);
+      else { boxes(b, [[-1.3, 0.75, 0, 3.3, 0.12, 2], [-1.3, 0.87, 0.97, 3.3, 0.42, 0.06], [-1.3, 0.87, -0.97, 3.3, 0.42, 0.06], [-2.92, 0.87, 0, 0.06, 0.42, 2]], P.oak, STILL); if (o.load !== undefined) boxes(b, [[-2.2, 0.87, 0, 1.0, 0.9, 1.6], [-0.9, 0.87, 0, 1.2, 0.7, 1.6]], o.load, STILL); }
+    });
+    b.collider(6, 2.2, { at: [x, 0, z], rotY });
   });
-  b.collider(6, 2.2, { at: [x, 0, z], rotY });
 }
 
 /** Broken pieces lying on a `heap` of the same x, z, r and h, and a few beside it. */
@@ -399,12 +411,14 @@ export function fill(b: Builder, [x0, x1, z0, z1]: [number, number, number, numb
 
 /** Barrels standing on end: x, y, z of each. Staves and two hoops. */
 export function barrels(b: Builder, list: readonly V[], o?: { r?: number; h?: number; color?: number }): void {
-  const r = o?.r ?? 0.27, h = o?.h ?? 0.72, S = new Bag(), H = new Bag();
-  for (const [x, y, z] of list) {
-    S.turn(x, z, [[r * 0.84, y], [r, y + h / 2], [r * 0.84, y + h], [0, y + h - 0.03]], 7);
-    for (const k of [0.2, 0.72]) H.turn(x, z, [[r * 0.97 + 0.012, y + h * k], [r * 0.97 + 0.012, y + h * (k + 0.08)]], 7);
-  }
-  S.put(b, o?.color ?? P.oak, STILL); H.put(b, 0x4b4640, STILL);
+  return b.loose(() => {
+    const r = o?.r ?? 0.27, h = o?.h ?? 0.72, S = new Bag(), H = new Bag();
+    for (const [x, y, z] of list) {
+      S.turn(x, z, [[r * 0.84, y], [r, y + h / 2], [r * 0.84, y + h], [0, y + h - 0.03]], 7);
+      for (const k of [0.2, 0.72]) H.turn(x, z, [[r * 0.97 + 0.012, y + h * k], [r * 0.97 + 0.012, y + h * (k + 0.08)]], 7);
+    }
+    S.put(b, o?.color ?? P.oak, STILL); H.put(b, 0x4b4640, STILL);
+  });
 }
 
 /** The bricks round a half-round arch on a face looking to +Z: middle x, height of the springing, z of the face, radius of the opening. */

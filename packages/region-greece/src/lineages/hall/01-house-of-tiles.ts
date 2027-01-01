@@ -94,10 +94,12 @@ export const houseOfTiles: BuildingDef = {
     // ---- the store of the sealings, jars, a low table
     const box = new Sheet();
     for (const [x, z, h] of [[-4.6, 0.2, 0.5], [-4.6, 1.4, 0.4], [-4.15, 1.45, 0.4]] as const) box.box(x, fl, z, 0.5, h, 0.45);
-    box.put(b, wood);
-    for (const [x, z, h] of [[-4.4, 3.9, 0.95], [-4.4, 4.9, 0.8], [2.3, 3.7, 0.9], [2.3, 8.8, 1.0], [1.4, 8.95, 0.75], [-2.4, 0.4, 0.9], [-2.4, 1.4, 0.8], [2.3, -6.9, 0.9]] as const)
-      b.lathe([[h * 0.14, 0], [h * 0.36, h * 0.5], [h * 0.3, h * 0.78], [h * 0.17, h * 0.9], [h * 0.21, h]], tint(P.terracotta, -0.05), { at: [x, fl + 0.04, z], segs: 8 });
-    b.box(1.5, 0.35, 0.7, tint(P.mudPlaster, 0.05), { at: [-0.8, fl + 0.04, 6.0], jitter: false });
+    b.loose(() => { box.put(b, wood); });
+    b.loose(() => {
+      for (const [x, z, h] of [[-4.4, 3.9, 0.95], [-4.4, 4.9, 0.8], [2.3, 3.7, 0.9], [2.3, 8.8, 1.0], [1.4, 8.95, 0.75], [-2.4, 0.4, 0.9], [-2.4, 1.4, 0.8], [2.3, -6.9, 0.9]] as const)
+        b.lathe([[h * 0.14, 0], [h * 0.36, h * 0.5], [h * 0.3, h * 0.78], [h * 0.17, h * 0.9], [h * 0.21, h]], tint(P.terracotta, -0.05), { at: [x, fl + 0.04, z], segs: 8 });
+      b.box(1.5, 0.35, 0.7, tint(P.mudPlaster, 0.05), { at: [-0.8, fl + 0.04, 6.0], jitter: false });
+    });
 
     // ---- the clay benches outside
     for (const s of [1, -1]) for (const [z0, z1] of s > 0 ? [[-12.5, -7.8], [-6.2, 0.6]] : [[-12.6, 0.2]]) { slab(b, s > 0 ? rect(XO, XO + 0.42, z0, z1) : rect(-XO - 0.42, -XO, z0, z1), 0, 0.42, tint(brick, 0.05)); }

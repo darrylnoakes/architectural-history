@@ -67,7 +67,7 @@ export const lowChurch: BuildingDef = {
       for (const x of [-1.1, 1.1]) pane(b, 0.8, 0.95, x < 0 ? P.gold : P.frescoOchre, [x, FL + 0.92, zs + 0.03], 0, 0);
       altar(b, 0, -4.6, 1, FL);
       lamp(b, [0, 2.2, -1], 0.9);
-      b.box(1, 0.45, 0.35, P.oakSilver, { at: [-1.3, FL, 4.6], rotY: SOUTH, ...Q });
+      b.loose(() => { b.box(1, 0.45, 0.35, P.oakSilver, { at: [-1.3, FL, 4.6], rotY: SOUTH, ...Q }); });
     }
     // the tree and the board
     b.tree(5.2, { at: [-5.6, 0, 6.4] });

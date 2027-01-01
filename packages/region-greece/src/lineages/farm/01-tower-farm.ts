@@ -39,13 +39,13 @@ export const towerFarm: BuildingDef = {
     const { x: tx, z: tz } = TOWER, q = TOWER.w / 2 - TOWER.t;
     for (const y of [2.9, 5.8]) M.box(tx - q, tx + q, y, y + 0.16, tz - q, tz + q, wood, { under: true });
     if (!cut) tiles(b, M, tx - 2.7, tx + 2.7, tz - 2.7, tz + 2.7, h - 0.02, 1.35, tile, { form: 'hip', ov: 0.35 });
-    for (const [x, z] of [[-9.4, -0.5], [-8.2, -0.6], [-9.5, 0.8]] as const) pithos(b, [X(x), 0.03, z], 0, { h: 1.25 });
+    b.loose(() => { for (const [x, z] of [[-9.4, -0.5], [-8.2, -0.6], [-9.5, 0.8]] as const) pithos(b, [X(x), 0.03, z], 0, { h: 1.25 }); });
     if (cut) {
       M.floor(tx - q, tx + q, tz - q, tz + 2.6, 0.05, earth);
-      for (const [x, z, c] of [[-9.3, -0.4, P.oakDark], [-7.6, -0.6, wood]] as const) M.box(x - 0.55, x + 0.55, 3.06, 3.62, z - 0.3, z + 0.3, c);
-      for (const [i, x] of [-9.6, -8.2, -6.9].entries()) M.box(x - 0.4, x + 0.4, 5.96, 6.1, -1, 0.8, [P.reedMat, tint(P.reedMat, -0.06), P.frescoOchre][i]);
+      M.loose(() => { for (const [x, z, c] of [[-9.3, -0.4, P.oakDark], [-7.6, -0.6, wood]] as const) M.box(x - 0.55, x + 0.55, 3.06, 3.62, z - 0.3, z + 0.3, c); });
+      M.loose(() => { for (const [i, x] of [-9.6, -8.2, -6.9].entries()) M.box(x - 0.4, x + 0.4, 5.96, 6.1, -1, 0.8, [P.reedMat, tint(P.reedMat, -0.06), P.frescoOchre][i]); });
       // ladders
-      for (const [y0, y1, x] of [[0.05, 3, -6.6], [3.06, 5.9, -9.9]] as const) { for (const d of [-0.2, 0.2]) M.rod([x + d, y0, 2.3], [x + d, y1 + 0.5, 1.5], 0.08, wood); for (let i = 1; i < 8; i++) M.rod([x - 0.2, y0 + i * 0.36, 2.3 - i * 0.09], [x + 0.2, y0 + i * 0.36, 2.3 - i * 0.09], 0.05, wood); }
+      M.loose(() => { for (const [y0, y1, x] of [[0.05, 3, -6.6], [3.06, 5.9, -9.9]] as const) { for (const d of [-0.2, 0.2]) M.rod([x + d, y0, 2.3], [x + d, y1 + 0.5, 1.5], 0.08, wood); for (let i = 1; i < 8; i++) M.rod([x - 0.2, y0 + i * 0.36, 2.3 - i * 0.09], [x + 0.2, y0 + i * 0.36, 2.3 - i * 0.09], 0.05, wood); } });
       lamp(b, X(-7.4), 3.62, -0.6, 2.4);
     }
 
@@ -81,17 +81,19 @@ export const towerFarm: BuildingDef = {
     b.crushBasin(0.7, { at: [X(4.4), 0.05, 1.1], rotY: -Math.PI / 2, stone: P.porosStone });
     figure(M, 4.95, 0.05, 2.9, 2.6, 0xd8cdb4, { arm: 0.62 });
     M.turn([[0.5, 0], [0.55, 0.06], [0.2, 0.1], [0, 0.1]], 9, -8, 0.05, -9.6, P.fieldStone);
-    M.turn([[0.22, 0], [0.12, 0.24], [0, 0.4]], 5, -8, 0.14, -9.6, 0xd9813a);
+    M.loose(() => { M.turn([[0.22, 0], [0.12, 0.24], [0, 0.4]], 5, -8, 0.14, -9.6, 0xd9813a); });
     b.light([X(-8), 0, -9.4], 3, 0xff9a50);
     for (const x of [-10, -9.4]) jar(M, x, 0.05, -11, 0.8, P.terracotta);
     // a loom with its weights, a bed
-    for (const x of [-4.1, -2.5]) M.rod([x, 0.05, -10.9], [x, 2.1, -11.35], 0.12, wood);
-    M.rod([-4.3, 2.05, -11.3], [-2.3, 2.05, -11.3], 0.12, wood);
-    M.face([[-3.9, 0.5, -10.95], [-2.7, 0.5, -10.95], [-2.7, 2, -11.2], [-3.9, 2, -11.2]], 0xc9b48c);
-    for (let i = 0; i < 6; i++) M.box(-3.85 + i * 0.2, -3.75 + i * 0.2, 0.3, 0.5, -11, -10.9, P.terracotta);
-    for (const [x, z, w, d] of [[1.4, -11, 1.9, 0.85], [5.9, -9.4, 0.85, 1.9]] as const) { M.box(x - w / 2, x + w / 2, 0.05, 0.42, z - d / 2, z + d / 2, wood); M.box(x - w / 2 + 0.05, x + w / 2 - 0.05, 0.42, 0.54, z - d / 2 + 0.05, z + d / 2 - 0.05, P.frescoRed); }
+    M.loose(() => {
+      for (const x of [-4.1, -2.5]) M.rod([x, 0.05, -10.9], [x, 2.1, -11.35], 0.12, wood);
+      M.rod([-4.3, 2.05, -11.3], [-2.3, 2.05, -11.3], 0.12, wood);
+      M.face([[-3.9, 0.5, -10.95], [-2.7, 0.5, -10.95], [-2.7, 2, -11.2], [-3.9, 2, -11.2]], 0xc9b48c);
+      for (let i = 0; i < 6; i++) M.box(-3.85 + i * 0.2, -3.75 + i * 0.2, 0.3, 0.5, -11, -10.9, P.terracotta);
+    });
+    M.loose(() => { for (const [x, z, w, d] of [[1.4, -11, 1.9, 0.85], [5.9, -9.4, 0.85, 1.9]] as const) { M.box(x - w / 2, x + w / 2, 0.05, 0.42, z - d / 2, z + d / 2, wood); M.box(x - w / 2 + 0.05, x + w / 2 - 0.05, 0.42, 0.54, z - d / 2 + 0.05, z + d / 2 - 0.05, P.frescoRed); } });
     for (const [x, z] of [[-9.8, -6.2], [-9.8, -5], [-9.8, -3.8]] as const) jar(M, x, 0.05, z, 1.1, tint(P.terracotta, 0.04));
-    M.box(-7.4, -5.8, 0.05, 0.75, -3.2, -2.4, P.barleyField);
+    M.loose(() => { M.box(-7.4, -5.8, 0.05, 0.75, -3.2, -2.4, P.barleyField); });
     cisternHead(b, [X(-3.6), 0.03, 0.8], 0, { r: 0.5, h: 0.55, color: P.porosStone });
     lamp(b, X(-0.3), 1.9, -4.86, 3);
     lamp(b, X(2.9), 1.05, 3.2, 2.6);
@@ -104,7 +106,7 @@ export const towerFarm: BuildingDef = {
     M.floor(1.2, 16.4, 7, 16.2, 0.02, P.rendzinaSoil);
     for (let i = 0; i < 3; i++) vineRow(b, 13, [X(8.8), 0.02, 8.6 + i * 2.8], 0, { spacing: 2.1, seed: b.seed + i });
     M.floor(-16.4, -4, 6.8, 16.2, 0.02, tint(P.barleyField, -0.04));
-    furrows(M, -16.2, -4.2, 7, 16, 0.95, 0.42, P.barleyField, 'x', 0.03);
+    M.lasting(() => { furrows(M, -16.2, -4.2, 7, 16, 0.95, 0.42, P.barleyField, 'x', 0.03); });
     dryWall(M, [[-16.6, 5.8], [-16.6, -16.4], [-4, -16.4]], 0.8, 0.5, P.fieldStone, b.seed + 3);
     for (const [i, [x, z, k]] of ([[-13.6, -5, 4.4], [11.4, -10.6, 4.8], [12.4, -3.4, 4.2], [11, 2.6, 4.4], [2.4, -14.4, 3.8]] as const).entries()) if (i < 3 || maybe(b, `olive${i}`, 0.6)) oliveTree(b, k * size(b, `oh${i}`, 0.85, 1.12, 1), [X(x), 0, z], { ancient: i === 1, seed: b.seed + i });
     goat(b, [X(9.2), 0, -7.4], 1.2, { grazing: true });

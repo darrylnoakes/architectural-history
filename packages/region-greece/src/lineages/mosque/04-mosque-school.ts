@@ -34,17 +34,21 @@ export const mosqueSchool: BuildingDef = {
       niche(b, zq);
       // the teacher's platform, the sand table in front, then the rows
       b.box(3.4, 0.35, 1.5, P.oak, { at: [0, FL, zq + 1.2], ...Q });
-      b.box(1.4, 0.75, 0.65, P.oakDark, { at: [0, FL + 0.35, zq + 1.4], ...Q });
-      b.box(1.5, 1.1, 0.07, P.windowDark, { at: [-3, FL + 0.95, zq + 0.55], ...Q });
-      for (const s of [1, -1]) b.box(0.08, 2.1, 0.08, P.oakDark, { at: [-3 + s * 0.75, FL, zq + 0.55], ...Q });
-      b.box(6.4, 0.7, 0.55, tint(P.oak, 0.06), { at: [0, FL, zq + 2.6], ...Q });
-      b.box(6.2, 0.03, 0.4, P.sand, { at: [0, FL + 0.7, zq + 2.6], ...Q });
+      b.loose(() => {
+        b.box(1.4, 0.75, 0.65, P.oakDark, { at: [0, FL + 0.35, zq + 1.4], ...Q });
+        b.box(1.5, 1.1, 0.07, P.windowDark, { at: [-3, FL + 0.95, zq + 0.55], ...Q });
+        for (const s of [1, -1]) b.box(0.08, 2.1, 0.08, P.oakDark, { at: [-3 + s * 0.75, FL, zq + 0.55], ...Q });
+        b.box(6.4, 0.7, 0.55, tint(P.oak, 0.06), { at: [0, FL, zq + 2.6], ...Q });
+      });
+      b.loose(() => { b.box(6.2, 0.03, 0.4, P.sand, { at: [0, FL + 0.7, zq + 2.6], ...Q }); });
       for (let i = 0; i < 4; i++) {
         const y = zq + 3.6 + i * 1.12;
-        b.box(6.4, 0.06, 0.38, tint(P.oak, 0.03), { at: [0, FL + 0.7, y], ...Q });
-        for (const x of [-2.9, 0, 2.9]) b.box(0.08, 0.7, 0.3, P.oakDark, { at: [x, FL, y], ...Q });
-        b.box(6.4, 0.42, 0.24, P.oakDark, { at: [0, FL, y + 0.45], ...Q });
-        for (let k = 0; k < 7; k++) b.box(0.28, 0.02, 0.2, P.windowDark, { at: [-2.7 + k * 0.9, FL + 0.76, y], ...Q });
+        b.loose(() => {
+          b.box(6.4, 0.06, 0.38, tint(P.oak, 0.03), { at: [0, FL + 0.7, y], ...Q });
+          for (const x of [-2.9, 0, 2.9]) b.box(0.08, 0.7, 0.3, P.oakDark, { at: [x, FL, y], ...Q });
+          b.box(6.4, 0.42, 0.24, P.oakDark, { at: [0, FL, y + 0.45], ...Q });
+          for (let k = 0; k < 7; k++) b.box(0.28, 0.02, 0.2, P.windowDark, { at: [-2.7 + k * 0.9, FL + 0.76, y], ...Q });
+        });
       }
     }
     // ---- the yard: bell on its post, pupils' benches, a tree
@@ -53,8 +57,10 @@ export const mosqueSchool: BuildingDef = {
     b.box(0.8, 0.12, 0.14, P.oakSilver, { at: [4.62, 3.1, 8], ...Q });
     b.lathe([[0.2, 0], [0.13, 0.12], [0.11, 0.26], [0, 0.32]], P.bronze, { at: [4.85, 2.74, 8], segs: 8, ...Q });
     for (const [x, zz] of [[-5.6, 8.2], [-5.6, 10.4], [7.4, 9.9]]) {
-      b.box(2.4, 0.08, 0.34, P.oak, { at: [x, 0.42, zz], ...Q });
-      for (const s of [1, -1]) b.box(0.1, 0.42, 0.3, P.oakSilver, { at: [x + s * 0.95, 0, zz], ...Q });
+      b.loose(() => {
+        b.box(2.4, 0.08, 0.34, P.oak, { at: [x, 0.42, zz], ...Q });
+        for (const s of [1, -1]) b.box(0.1, 0.42, 0.3, P.oakSilver, { at: [x + s * 0.95, 0, zz], ...Q });
+      });
     }
     b.tree(9.4, { at: [8.7, 0, -10.8], kind: 'cypress' });
     b.tree(4.6, { at: [-7.9, 0, 5.2], kind: 'olive' });

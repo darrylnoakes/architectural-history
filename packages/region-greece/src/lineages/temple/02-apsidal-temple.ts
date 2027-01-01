@@ -76,7 +76,9 @@ const def: BuildingDef = {
     }
     // inside: a stone base with a draped block, a bench of gifts, a small hearth
     b.box(0.8, 0.45, 0.6, P.citadelStone, { at: [0, 0.12, ZA - 1.6], ...Q });
-    b.box(0.4, 0.75, 0.34, P.frescoRed, { at: [0, 0.57, ZA - 1.6], ...Q });
+    b.loose(() => {
+      b.box(0.4, 0.75, 0.34, P.frescoRed, { at: [0, 0.57, ZA - 1.6], ...Q });
+    });
     b.box(0.5, 0.36, 2.2, tint(mb, 0.05), { at: [-R + WT + 0.27, 0.12, ZA + 1.5], ...Q });
     for (let i = 0; i < 4; i++) pot(b, [-R + WT + 0.27, 0.48, ZA + 0.7 + i * 0.52], 0.24 + (i % 2) * 0.1, tint(P.terracotta, (i % 3) * 0.05));
     b.cyl(0.42, 0.08, P.rubble, { at: [0.3, 0.12, ZA + 0.7], segs: 10, ...Q });

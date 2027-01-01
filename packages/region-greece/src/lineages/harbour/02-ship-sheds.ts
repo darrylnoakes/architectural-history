@@ -109,9 +109,9 @@ export const shipSheds: BuildingDef = {
 
     // ---- one ship at home, hauled up stern first
     b.group({ at: [BAY / 2, slip(0) + 0.06, 0], rot: [TILT, 0, 0] }, () => {
-      trireme(b, [0, 0, -0.3], 0, { slip: true });
+      b.loose(() => { trireme(b, [0, 0, -0.3], 0, { slip: true }); });
       // props under her bilges
-      for (const z of [-9, -3, 3, 9]) b.sym((s) => b.beam([s * 2.1, 0, z], [s * 1.62, 1.25, z], 0.16, 0.16, P.oak, Q));
+      b.loose(() => { for (const z of [-9, -3, 3, 9]) b.sym((s) => b.beam([s * 2.1, 0, z], [s * 1.62, 1.25, z], 0.16, 0.16, P.oak, Q)); });
     });
     // gear in the empty slips: a windlass at the head of each, oars and a mast along the wall
     const at = (x: number, z: number): Vec3 => [x, slip(z) - 0.28, z];
@@ -122,7 +122,7 @@ export const shipSheds: BuildingDef = {
     }
     const oars: Bx[] = [];
     for (let i = 0; i < 8; i++) oars.push([-W + 0.35 + (i % 4) * 0.1, 1.2 + Math.floor(i / 4) * 0.14, -11, 0.07, 0.07, 4.4]);
-    boxes(b, oars, tint(P.pine, 0.04), true);
+    b.loose(() => { boxes(b, oars, tint(P.pine, 0.04), true); });
     boxes(b, [[-W + 0.5, 0.2, -12.6, 0.6, 1, 0.16], [-W + 0.5, 0.2, -9.4, 0.6, 1, 0.16]], wood);
     people(b, [[-3.9, at(0, 5)[1], 5, P.linenSail], [-2.6, at(0, 6.4)[1], 6.4, 0xb98d5e], [-9.6, at(0, -12)[1], -12, 0x9c5a44], [0.2, slip(12) + 0.04, 11.4, P.linenSail]]);
   },

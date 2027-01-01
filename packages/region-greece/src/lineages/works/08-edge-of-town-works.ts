@@ -5,25 +5,29 @@ const X0 = -15, X1 = 6.5, Z0 = -8, Z1 = 3.5, H = 6.6, RISE = 1.1, CUT = -5, ORAN
 
 /** A forklift truck, its forks to +X in its own frame, with a pallet of crates on them if `load`. */
 function forklift(b: Builder, x: number, z: number, rotY: number, load: boolean): void {
-  b.group({ at: [x, 0.05, z], rotY }, () => {
-    const W = new Bag(); for (const u of [-0.7, 0.6]) for (const s of [-0.5, 0.5]) W.roll(u, 0.28, s, 0.28, 0.2, 'z', 8); W.put(b, DARK, STILL);
-    boxes(b, [[-0.2, 0.3, 0, 1.7, 0.55, 1.0], [-0.85, 0.85, 0, 0.5, 0.35, 1.0]], P.cladYellow, STILL); boxes(b, [[-0.35, 0.85, 0, 0.5, 0.3, 0.6], [-0.25, 2.05, 0, 1.2, 0.07, 1.0]], P.cladGrey, STILL);
-    bars(b, [[[-0.8, 1.1, -0.45], [-0.8, 2.05, -0.45], 0.07], [[-0.8, 1.1, 0.45], [-0.8, 2.05, 0.45], 0.07], [[0.35, 0.8, -0.45], [0.3, 2.05, -0.45], 0.07], [[0.35, 0.8, 0.45], [0.3, 2.05, 0.45], 0.07], [[0.82, 0.1, -0.35], [0.82, 2.4, -0.35], 0.1], [[0.82, 0.1, 0.35], [0.82, 2.4, 0.35], 0.1], [[0.85, 0.2, -0.3], [2.0, 0.2, -0.3], 0.1, 0.05], [[0.85, 0.2, 0.3], [2.0, 0.2, 0.3], 0.1, 0.05]], P.cladGrey, STILL);
-    people(b, [[-0.35, 0.95, 0, 0xd8742e, 0x2b2320, true]]);
-    if (load) crates(b, [[1.5, 0.25, 0, 3]], 1.1);
+  b.loose(() => {
+    b.group({ at: [x, 0.05, z], rotY }, () => {
+      const W = new Bag(); for (const u of [-0.7, 0.6]) for (const s of [-0.5, 0.5]) W.roll(u, 0.28, s, 0.28, 0.2, 'z', 8); W.put(b, DARK, STILL);
+      boxes(b, [[-0.2, 0.3, 0, 1.7, 0.55, 1.0], [-0.85, 0.85, 0, 0.5, 0.35, 1.0]], P.cladYellow, STILL); boxes(b, [[-0.35, 0.85, 0, 0.5, 0.3, 0.6], [-0.25, 2.05, 0, 1.2, 0.07, 1.0]], P.cladGrey, STILL);
+      bars(b, [[[-0.8, 1.1, -0.45], [-0.8, 2.05, -0.45], 0.07], [[-0.8, 1.1, 0.45], [-0.8, 2.05, 0.45], 0.07], [[0.35, 0.8, -0.45], [0.3, 2.05, -0.45], 0.07], [[0.35, 0.8, 0.45], [0.3, 2.05, 0.45], 0.07], [[0.82, 0.1, -0.35], [0.82, 2.4, -0.35], 0.1], [[0.82, 0.1, 0.35], [0.82, 2.4, 0.35], 0.1], [[0.85, 0.2, -0.3], [2.0, 0.2, -0.3], 0.1, 0.05], [[0.85, 0.2, 0.3], [2.0, 0.2, 0.3], 0.1, 0.05]], P.cladGrey, STILL);
+      people(b, [[-0.35, 0.95, 0, 0xd8742e, 0x2b2320, true]]);
+      if (load) crates(b, [[1.5, 0.25, 0, 3]], 1.1);
+    });
+    b.collider(2.6, 1.2, { at: [x, 0, z], rotY });
   });
-  b.collider(2.6, 1.2, { at: [x, 0, z], rotY });
 }
 
 /** Pallets of plastic crates full of oranges: x, y, z, how many layers. `w` is the size of the stack. */
 function crates(b: Builder, list: readonly [number, number, number, number][], w = 1.2): void {
-  const C: [Bag, Bag] = [new Bag(), new Bag()], R = new Bag(), O = new Bag(), L = new Bag();
-  list.forEach(([x, y, z, n], k) => {
-    L.box(x, y, z, w, 0.13, w);
-    for (let j = 0; j < n; j++) { C[k % 2].box(x, y + 0.13 + j * 0.42, z, w - 0.04, 0.36, w - 0.04); R.box(x, y + 0.49 + j * 0.42, z, w - 0.1, 0.06, w - 0.1); }
-    for (const u of [-0.26, 0.26]) for (const v of [-0.26, 0.26]) O.box(x + u * w, y + 0.1 + n * 0.42, z + v * w, w * 0.42, 0.1, w * 0.42);
+  b.loose(() => {
+    const C: [Bag, Bag] = [new Bag(), new Bag()], R = new Bag(), O = new Bag(), L = new Bag();
+    list.forEach(([x, y, z, n], k) => {
+      L.box(x, y, z, w, 0.13, w);
+      for (let j = 0; j < n; j++) { C[k % 2].box(x, y + 0.13 + j * 0.42, z, w - 0.04, 0.36, w - 0.04); R.box(x, y + 0.49 + j * 0.42, z, w - 0.1, 0.06, w - 0.1); }
+      for (const u of [-0.26, 0.26]) for (const v of [-0.26, 0.26]) O.box(x + u * w, y + 0.1 + n * 0.42, z + v * w, w * 0.42, 0.1, w * 0.42);
+    });
+    C[0].put(b, P.cladGreen, STILL); C[1].put(b, P.cladBlue, STILL); R.put(b, DARK, STILL); O.put(b, ORANGE, STILL); L.put(b, P.pine, STILL);
   });
-  C[0].put(b, P.cladGreen, STILL); C[1].put(b, P.cladBlue, STILL); R.put(b, DARK, STILL); O.put(b, ORANGE, STILL); L.put(b, P.pine, STILL);
 }
 
 export const edgeOfTownWorks: BuildingDef = {
@@ -74,7 +78,7 @@ export const edgeOfTownWorks: BuildingDef = {
     ground(b, [[X0 + t, Z1 - t], [X1 - t, Z1 - t], [X1 - t, Z0 + t], [X0 + t, Z0 + t]], P.concreteWhite, 0.08);
     if (open) {
       boxes(b, [[-3.6, 0.08, -1.4, 1.6, 1.5, 1.5], [4.6, 0.08, -1.4, 1.6, 0.7, 2.4]], P.cladBlue, STILL); boxes(b, [[0.6, 0.95, -1.4, 7.0, 0.12, 1.3], [0.6, 0.75, 0.0, 7.0, 0.1, 0.8]], P.steel, STILL); boxes(b, [-2.4, 0.4, 3.2].flatMap((x) => [-1.9, -0.9, 0.25].map((z) => [x, 0.08, z, 0.12, 0.8, 0.12] as Bx)), P.steel, STILL);
-      const A = new Bag(); for (let i = 0; i < 44; i++) A.cyl(-2.7 + (i % 22) * 0.31, i < 22 ? 1.07 : 0.85, i < 22 ? -1.4 + 0.42 * Math.sin(i * 2.1) : 0.05 + 0.22 * Math.sin(i * 1.7), 0.1, 0.13, 5, 0.06); A.put(b, ORANGE, STILL);
+      const A = new Bag(); for (let i = 0; i < 44; i++) A.cyl(-2.7 + (i % 22) * 0.31, i < 22 ? 1.07 : 0.85, i < 22 ? -1.4 + 0.42 * Math.sin(i * 2.1) : 0.05 + 0.22 * Math.sin(i * 1.7), 0.1, 0.13, 5, 0.06); b.loose(() => { A.put(b, ORANGE, STILL); });
       people(b, [[-1.8, 0.08, 0.85, 0x5d7f8a, 0xe9e2d0], [0.2, 0.08, 0.85, 0x8a5560, 0xe9e2d0], [2.2, 0.08, 0.85, 0x5d7f8a], [5.0, 0.08, 0.4, 0xd8742e]]);
       crates(b, [[-3.4, 0.08, -6.2, 4], [-1.9, 0.08, -6.2, 5], [-0.4, 0.08, -6.2, 4], [3.2, 0.08, -6.2, 5], [4.7, 0.08, -6.2, 5]]);
       boxes(b, [[0.6, 4.6, -1.4, 6, 0.1, 0.25]], P.windowLit, STILL); bars(b, [[[-1.8, 4.7, -1.4], [-1.8, 7.1, -1.9], 0.03], [[3, 4.7, -1.4], [3, 7.1, -1.9], 0.03]], DARK, STILL);

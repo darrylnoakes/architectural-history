@@ -26,10 +26,12 @@ function heap(b: Builder, x: number, z: number, r: number, seed: number) {
 }
 /** A grave roofed with leaning tiles. */
 function tileGrave(b: Builder, x: number, z: number, rotY: number, len = 1.8) {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    b.box(0.85, 0.08, len + 0.2, P.terraRossa, { at: [0, 0, 0], ...Q });
-    b.gable(0.7, len, 0.42, tint(TILE, -0.04), { at: [0, 0.06, 0], ridge: 'z', overhang: 0, ...Q });
-    b.box(0.1, 0.08, len, tint(TILE, 0.05), { at: [0, 0.44, 0], ...Q });
+  b.lasting(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      b.box(0.85, 0.08, len + 0.2, P.terraRossa, { at: [0, 0, 0], ...Q });
+      b.gable(0.7, len, 0.42, tint(TILE, -0.04), { at: [0, 0.06, 0], ridge: 'z', overhang: 0, ...Q });
+      b.box(0.1, 0.08, len, tint(TILE, 0.05), { at: [0, 0.44, 0], ...Q });
+    });
   });
 }
 

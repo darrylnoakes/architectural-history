@@ -51,39 +51,47 @@ export const dragway: BuildingDef = {
     // ---- the boat on its cradle, hauled toward +X
     const wood = tint(P.oak, 0.02), R = 0.42, ax = 0.14 + R;
     const axles = [-4.6, -3.4, 2.6, 3.8];
-    discWheels(b, axles.flatMap((x) => [-G, G].map((z): [number, number, number] => [x, ax, z])), R, 'z', tint(P.oak, -0.1), 0.16, 12);
-    boxes(b, [
-      ...axles.map((x): Bx => [x, ax - 0.07, 0, 0.14, 0.14, 1.95]),
-      [-0.4, ax + 0.07, 0.42, 10.4, 0.24, 0.2], [-0.4, ax + 0.07, -0.42, 10.4, 0.24, 0.2],
-      ...[-4.7, -1.8, 1.2, 4].map((x): Bx => [x, ax + 0.31, 0, 0.26, 0.2, 2.2]),
-    ], wood, true);
+    b.loose(() => {
+      discWheels(b, axles.flatMap((x) => [-G, G].map((z): [number, number, number] => [x, ax, z])), R, 'z', tint(P.oak, -0.1), 0.16, 12);
+      boxes(b, [
+        ...axles.map((x): Bx => [x, ax - 0.07, 0, 0.14, 0.14, 1.95]),
+        [-0.4, ax + 0.07, 0.42, 10.4, 0.24, 0.2], [-0.4, ax + 0.07, -0.42, 10.4, 0.24, 0.2],
+        ...[-4.7, -1.8, 1.2, 4].map((x): Bx => [x, ax + 0.31, 0, 0.26, 0.2, 2.2]),
+      ], wood, true);
+    });
     const y0 = 1.72;
-    for (const x of [-4.7, -1.8, 1.2, 4]) b.sym((s) => b.beam([x, ax + 0.45, s * 1.0], [x, y0 + 0.2, s * 1.42], 0.13, 0.13, wood, Q));
-    b.group({ at: [-0.4, y0, 0], rotY: Math.PI / 2 }, () => {
-      const plank = mix(P.pine, P.oak, 0.45);
-      hull(b, [[-7.6, 0.08, 1.9, 0.6], [-6.6, 0.7, 1.25, -0.25], [-3.6, 1.3, 0.85, -0.6], [0, 1.45, 0.75, -0.65], [3.6, 1.25, 0.85, -0.62], [6.3, 0.6, 1.2, -0.45], [7.5, 0.07, 1.6, -0.1]], plank, P.frescoRed, tint(P.pine, 0.03), { sink: 0.45 });
-      boxes(b, Array.from({ length: 8 }, (_, i): Bx => [0, 0.42, -4.2 + i * 1.2, 2.45, 0.07, 0.24]), P.oak, true);
-      b.beam([0, 0.4, 7.1], [0, 0.2, 8.5], 0.16, 0.3, P.bronze, Q);
-      b.beam([0, 1.7, -7.5], [0, 2.7, -7.9], 0.14, 0.24, plank, Q);
-      b.beam([0, 2.7, -7.9], [0, 3.1, -7.2], 0.12, 0.2, plank, Q);
-      // the mast down along the thwarts, oars beside it
-      b.beam([0.2, 0.62, -4.6], [0.2, 0.7, 4.8], 0.15, 0.15, P.pine, Q);
-      for (const k of [-0.5, -0.35, 0.5, 0.64]) b.beam([k, 0.56, -4], [k, 0.56, 1.6], 0.06, 0.06, tint(P.pine, 0.06), Q);
+    b.loose(() => {
+      for (const x of [-4.7, -1.8, 1.2, 4]) b.sym((s) => b.beam([x, ax + 0.45, s * 1.0], [x, y0 + 0.2, s * 1.42], 0.13, 0.13, wood, Q));
+      b.group({ at: [-0.4, y0, 0], rotY: Math.PI / 2 }, () => {
+        const plank = mix(P.pine, P.oak, 0.45);
+        hull(b, [[-7.6, 0.08, 1.9, 0.6], [-6.6, 0.7, 1.25, -0.25], [-3.6, 1.3, 0.85, -0.6], [0, 1.45, 0.75, -0.65], [3.6, 1.25, 0.85, -0.62], [6.3, 0.6, 1.2, -0.45], [7.5, 0.07, 1.6, -0.1]], plank, P.frescoRed, tint(P.pine, 0.03), { sink: 0.45 });
+        boxes(b, Array.from({ length: 8 }, (_, i): Bx => [0, 0.42, -4.2 + i * 1.2, 2.45, 0.07, 0.24]), P.oak, true);
+        b.beam([0, 0.4, 7.1], [0, 0.2, 8.5], 0.16, 0.3, P.bronze, Q);
+        b.beam([0, 1.7, -7.5], [0, 2.7, -7.9], 0.14, 0.24, plank, Q);
+        b.beam([0, 2.7, -7.9], [0, 3.1, -7.2], 0.12, 0.2, plank, Q);
+        // the mast down along the thwarts, oars beside it
+        b.beam([0.2, 0.62, -4.6], [0.2, 0.7, 4.8], 0.15, 0.15, P.pine, Q);
+        for (const k of [-0.5, -0.35, 0.5, 0.64]) b.beam([k, 0.56, -4], [k, 0.56, 1.6], 0.06, 0.06, tint(P.pine, 0.06), Q);
+      });
     });
     // four pairs in line on one long rope
     const coats: [number, number][] = [[0xa9805a, 0x8c6242], [0xd6c4a2, 0xa9805a], [0x8c6242, 0xb99a74], [0xc7ab84, 0x93694a]];
-    coats.forEach((c, i) => oxPair(b, [9.8 + i * 3.6, TOP, 0], Math.PI / 2, c));
-    b.beam([4.8, 0.95, 0], [21.6, 1.42, 0], 0.07, 0.07, tint(P.linenSail, -0.18), Q);
-    rope(b, [-7.6, 2.4, 0], [-11.4, 1.3, 1.1], 0.2);
-    rope(b, [-7.6, 2.4, 0], [-11.4, 1.3, -1.1], 0.2);
+    b.loose(() => {
+      coats.forEach((c, i) => oxPair(b, [9.8 + i * 3.6, TOP, 0], Math.PI / 2, c));
+      b.beam([4.8, 0.95, 0], [21.6, 1.42, 0], 0.07, 0.07, tint(P.linenSail, -0.18), Q);
+      rope(b, [-7.6, 2.4, 0], [-11.4, 1.3, 1.1], 0.2);
+      rope(b, [-7.6, 2.4, 0], [-11.4, 1.3, -1.1], 0.2);
+    });
 
     // ---- behind, an ox cart with two drums of a column
-    const cx = -22.6;
-    discWheels(b, [[cx, TOP + 0.55, -G], [cx, TOP + 0.55, G]], 0.55, 'z', tint(P.oak, -0.1), 0.16, 12);
-    boxes(b, [[cx, TOP + 0.48, 0, 0.16, 0.14, 1.9], [cx, TOP + 0.62, 0, 3.2, 0.16, 1.3]], wood, true);
-    b.beam([cx + 1.4, TOP + 0.7, 0], [cx + 5, TOP + 1.38, 0], 0.13, 0.13, wood, Q);
-    for (const x of [cx - 0.72, cx + 0.62]) b.cyl(0.62, 0.92, tint(P.porosStone, 0.05), { at: [x, TOP + 0.78, 0], segs: 12, ...Q });
-    oxPair(b, [cx + 4.4, TOP, 0], Math.PI / 2, [0x93694a, 0xc7ab84]);
+    b.loose(() => {
+      const cx = -22.6;
+      discWheels(b, [[cx, TOP + 0.55, -G], [cx, TOP + 0.55, G]], 0.55, 'z', tint(P.oak, -0.1), 0.16, 12);
+      boxes(b, [[cx, TOP + 0.48, 0, 0.16, 0.14, 1.9], [cx, TOP + 0.62, 0, 3.2, 0.16, 1.3]], wood, true);
+      b.beam([cx + 1.4, TOP + 0.7, 0], [cx + 5, TOP + 1.38, 0], 0.13, 0.13, wood, Q);
+      for (const x of [cx - 0.72, cx + 0.62]) b.cyl(0.62, 0.92, tint(P.porosStone, 0.05), { at: [x, TOP + 0.78, 0], segs: 12, ...Q });
+      oxPair(b, [cx + 4.4, TOP, 0], Math.PI / 2, [0x93694a, 0xc7ab84]);
+    });
 
     people(b, [
       [8.2, 0.08, 3.1, P.linenSail], [12.4, 0.08, -3.1, 0xb98d5e], [17.6, 0.08, 3.2, 0x9c5a44], [23.4, TOP, 0.3, P.linenSail],

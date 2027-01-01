@@ -63,7 +63,7 @@ export const wellCourtHouse: BuildingDef = {
       table(b, -s * 2.5, zb + 0.8, 1.1, 0.5, 0.05);
       jar(b, [s * 0.1, 0.05, zb + 0.75], 0.26, P.terracotta, 1.3);
       bed(b, s * 4.0, s * 5.0, zb + 0.5, zb + 2.4, 2.66, 0x3f5d6e);
-      bx(b, s * 1.5, s * 2.6, 2.66, 3.15, zb + 0.45, zb + 0.95, P.oakDark);
+      b.loose(() => { bx(b, s * 1.5, s * 2.6, 2.66, 3.15, zb + 0.45, zb + 0.95, P.oakDark); });
     }
     // the stair up to the upper room, with a landing on a post
     const y1 = 2.62;
@@ -79,7 +79,7 @@ export const wellCourtHouse: BuildingDef = {
     if (cut) {
       bx(b, -s * 5.0, xl - s * 0.42, 0.04, low - 0.1, 0.9, 1.15, inside);
       for (let i = 0; i < 3; i++) jar(b, [-s * 4.6, 0.05, -2.4 + i * 0.85], 0.27, P.terracotta, 1.35);
-      floors(b, [[-s * 4.8, -s * 3.6, 1.7, 3.0]], 0.09, P.reed);
+      b.loose(() => { floors(b, [[-s * 4.8, -s * 3.6, 1.7, 3.0]], 0.09, P.reed); });
       jar(b, [-s * 4.6, 0.05, 1.6], 0.22, 0x6a7a45);
     }
     bx(b, xs + s * 1.9, s * X, 0, 2.5, zr, za, wall);
@@ -87,7 +87,7 @@ export const wellCourtHouse: BuildingDef = {
     bx(b, xs, xs + s * 0.2, 1.95, 2.1, zr + 0.02, za, wood);
     b.tileRoof(X - 3.2, za - zr - 0.05, 0.45, tile, { at: [(xs + s * X) / 2, 2.1, (za + zr) / 2], form: 'shed', high: s > 0 ? '+x' : '-x', ...roof, overhang: 0.15, wall: false });
     bx(b, s * 4.4, s * 5.1, 0.03, 0.6, zr + 0.3, zr + 2.0, stone);
-    floors(b, [[s * 4.5, s * 5.0, zr + 0.4, zr + 1.9]], 0.615, P.barleyField);
+    b.loose(() => { floors(b, [[s * 4.5, s * 5.0, zr + 0.4, zr + 1.9]], 0.615, P.barleyField); });
 
     // ---- the front: a covered passage with the street door, a store room, and a small room
     const px = -s * 0.4, pa = px - s * 0.75, pb = px + s * 0.95, Lf = cut ? low : Hf;
@@ -114,7 +114,7 @@ export const wellCourtHouse: BuildingDef = {
     bx(b, pa + s * 0.03, pa + s * 0.1, 0.05, 2.0, zf - 1.5, zf - 0.42, P.oakDark);
     if (cut) {
       bed(b, -s * 5.0, -s * 3.2, zf - 1.35, zf - 0.5, 0.05, P.frescoOchre, s > 0 ? '-x' : '+x');
-      if (!late) { for (let i = 0; i < 4; i++) jar(b, [s * (4.7 - i * 0.75), 0.05, zf - 0.85], 0.25, i % 2 ? 0xb58a5a : P.terracotta, 1.2); bx(b, s * 3.6, s * 5.0, 0.05, 0.75, za + 0.5, za + 1.1, P.pine); }
+      if (!late) { for (let i = 0; i < 4; i++) jar(b, [s * (4.7 - i * 0.75), 0.05, zf - 0.85], 0.25, i % 2 ? 0xb58a5a : P.terracotta, 1.2); b.loose(() => { bx(b, s * 3.6, s * 5.0, 0.05, 0.75, za + 0.5, za + 1.1, P.pine); }); }
     }
 
     // ---- the court
@@ -140,10 +140,10 @@ export const wellCourtHouse: BuildingDef = {
         const G = [0x6f8a4a, 0xd9c88f, 0x8a5a2c, 0xa9b36a];
         for (const y of [0.7, 1.35]) {
           bx(b, s * 2.0, s * 4.95, y, y + 0.05, za + 0.42, za + 0.78, P.pine);
-          for (let i = 0; i < 4; i++) b.cyl(0.1, 0.15, G[(i + Math.round(y * 2)) % 4], { at: [s * (2.4 + i * 0.72), y + 0.05, za + 0.6], rTop: 0.22, segs: 5, ...Q });
+          b.loose(() => { for (let i = 0; i < 4; i++) b.cyl(0.1, 0.15, G[(i + Math.round(y * 2)) % 4], { at: [s * (2.4 + i * 0.72), y + 0.05, za + 0.6], rTop: 0.22, segs: 5, ...Q }); });
         }
-        for (let i = 0; i < 2; i++) b.cyl(0.1, 0.42, G[i], { at: [s * (4.7 - i * 0.6), 0.05, zf - 0.8], rTop: 0.2, segs: 6, ...Q });
-      } else for (let i = 0; i < 3; i++) b.cyl(0.1, 0.3, [0x6f8a4a, 0xd9c88f, 0x8a5a2c][i], { at: [s * (1.5 + i * 0.5), 0.04, zf + 0.3], rTop: 0.19, segs: 6, ...Q });
+        b.loose(() => { for (let i = 0; i < 2; i++) b.cyl(0.1, 0.42, G[i], { at: [s * (4.7 - i * 0.6), 0.05, zf - 0.8], rTop: 0.2, segs: 6, ...Q }); });
+      } else b.loose(() => { for (let i = 0; i < 3; i++) b.cyl(0.1, 0.3, [0x6f8a4a, 0xd9c88f, 0x8a5a2c][i], { at: [s * (1.5 + i * 0.5), 0.04, zf + 0.3], rTop: 0.19, segs: 6, ...Q }); });
     }
     b.collider(X * 2, zr - zb, { at: [0, 0, (zr + zb) / 2] });
     b.collider(X - 2.8, zf - zr, { at: [(-s * X + xl) / 2, 0, (zf + zr) / 2] });

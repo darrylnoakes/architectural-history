@@ -56,7 +56,7 @@ export const sarcophagusField: BuildingDef = {
       else { M.box([mx, 0, mz, 0.6, 0.16, 0.5]); M.box([mx, 0.16, mz, 0.42, 0.42, 0.18]); }
     }
     H.put(b, tint(EARTH, -0.02));
-    M.put(b, tint(c, 0.02));
+    b.lasting(() => { M.put(b, tint(c, 0.02)); });
     // ---- two troughs waiting, one still on its sledge
     coffin(S, L, 6.8, 0.3, 7.6, 1.7, 'off', 0.15);
     coffin(S, L, 9.2, 0, 6.6, 1.6, 'on', 1.4);

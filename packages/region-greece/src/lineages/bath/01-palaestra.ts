@@ -102,10 +102,14 @@ export const palaestra: BuildingDef = {
     solid(b, -0.95, 0.95, E - 0.5, E);
 
     // ---- the court: a rake, a bench, a plain pillar for the god of the place
-    b.box(0.4, 1.5, 0.4, P.marble, { at: [-6.6, 0.04, CN + 1.5], ...Q });
-    b.box(0.32, 0.34, 0.32, P.marble, { at: [-6.6, 1.54, CN + 1.5], ...Q });
-    b.beam([5.8, 0.1, -3.9], [6.4, 1.8, CN + 0.35], 0.06, 0.06, P.oak, Q);
-    b.beam([5.4, 0.12, -3.9], [6.2, 0.12, -3.9], 0.08, 0.08, P.oak, Q);
+    b.lasting(() => {
+      b.box(0.4, 1.5, 0.4, P.marble, { at: [-6.6, 0.04, CN + 1.5], ...Q });
+      b.box(0.32, 0.34, 0.32, P.marble, { at: [-6.6, 1.54, CN + 1.5], ...Q });
+    });
+    b.loose(() => {
+      b.beam([5.8, 0.1, -3.9], [6.4, 1.8, CN + 0.35], 0.06, 0.06, P.oak, Q);
+      b.beam([5.4, 0.12, -3.9], [6.2, 0.12, -3.9], 0.08, 0.08, P.oak, Q);
+    });
     for (let i = 0; i < 9; i++) bx(b, -7 + i * 1.6, -6.94 + i * 1.6, 0.04, 0.06, 0, 9, tint(P.sand, -0.07));
     b.sym((s) => bx(b, s * 4.5 - 2, s * 4.5 + 2, FL, FL + 0.45, E - T - 0.45, E - T, poros));
 
@@ -130,12 +134,14 @@ export const palaestra: BuildingDef = {
     pool(b, px0, px1, zb + 0.3, pz, y, 1.15, plaster, 0.32);
     b.stairs(3.2, 1.05, 1.1, 4, poros, { at: [(px0 + px1) / 2, y, pz + 0.55] });
     // ---- the right-hand rooms: a jar of oil, dust in a bin, a leather bag to box with
-    pithos(b, [14.4, FL, 5], 0, { h: 1.2 });
+    b.loose(() => { pithos(b, [14.4, FL, 5], 0, { h: 1.2 }); });
     bx(b, 12.4, 14.6, FL, FL + 0.5, 13.6, 15, poros);
     floors(b, [[12.5, 14.5, 13.7, 14.9]], FL + 0.52, tint(P.sand, 0.04));
     b.beam([11.6, 2.5, -2.6], [15.2, 2.5, -2.6], 0.12, 0.12, P.oak, Q);
-    b.beam([13.6, 2.5, -2.6], [13.6, 1.7, -2.6], 0.03, 0.03, P.oakDark, Q);
-    b.cyl(0.24, 0.8, P.oak, { at: [13.6, 0.95, -2.6], rTop: 0.14, segs: 8, ...Q });
+    b.loose(() => {
+      b.beam([13.6, 2.5, -2.6], [13.6, 1.7, -2.6], 0.03, 0.03, P.oakDark, Q);
+      b.cyl(0.24, 0.8, P.oak, { at: [13.6, 0.95, -2.6], rTop: 0.14, segs: 8, ...Q });
+    });
     bx(b, 14.65, 15.15, FL, FL + 0.45, -4, 3, poros);
   },
 };

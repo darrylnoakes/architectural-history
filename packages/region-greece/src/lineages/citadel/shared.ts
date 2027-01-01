@@ -274,7 +274,9 @@ export function house(b: Builder, w: number, d: number, h: number, at: Vec3, o: 
 
 /** A round pot: 24 triangles. */
 export function pot(b: Builder, at: Vec3, r = 0.35, color: number = P.terracotta): void {
-  b.lathe([[r * 0.4, 0], [r, r * 1.3], [r * 0.55, r * 2.3]], color, { at, segs: 6, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.4, 0], [r, r * 1.3], [r * 0.55, r * 2.3]], color, { at, segs: 6, ...Q });
+  });
 }
 
 /** Fallen blocks about a point. */
@@ -432,13 +434,15 @@ export function straightWay(b: Builder, color: number, from = 20): void {
 
 /** The scrub that grows on the rock. */
 export function scrub(b: Builder, h: HeightAt, spots: Pt[], seed = 3): void {
-  const rnd = mulberry32(seed);
-  for (const [x, z] of spots) {
-    const r = 0.45 + rnd() * 0.4, g = new THREE.IcosahedronGeometry(r, 0);
-    g.scale(1, 0.7, 1);
-    g.rotateY(rnd() * 6);
-    b.add(g, tint(P.bathaScrub, (rnd() - 0.5) * 0.06), { at: [x, h(x, z) + r * 0.35, z], ...Q });
-  }
+  return b.lasting(() => {
+    const rnd = mulberry32(seed);
+    for (const [x, z] of spots) {
+      const r = 0.45 + rnd() * 0.4, g = new THREE.IcosahedronGeometry(r, 0);
+      g.scale(1, 0.7, 1);
+      g.rotateY(rnd() * 6);
+      b.add(g, tint(P.bathaScrub, (rnd() - 0.5) * 0.06), { at: [x, h(x, z) + r * 0.35, z], ...Q });
+    }
+  });
 }
 
 /** The ancient tower of the fourth century BC to the right of the gate: x 2.2 to 7.7. `to` is how high it still stands. */

@@ -37,7 +37,7 @@ function chapel(b: Builder, cut: boolean): void {
       boxes(b, [[-1.05, 0, z, 1.0, 2.0, 0.12], [1.05, 0, z, 1.0, 2.0, 0.12], [0, 2.0, z, 3.1, 0.24, 0.16]], P.oak);
       boxes(b, [[-1.05, 0.75, z + 0.07, 0.6, 0.95, 0.03], [1.05, 0.75, z + 0.07, 0.6, 0.95, 0.03]], P.gold, { jitter: false });
       b.box(0.9, 0.95, 0.7, P.marble, { at: [0, 0, -1.7] });
-      b.cyl(0.24, 0.8, P.bronze, { at: [0.95, 0, 1.0], segs: 8 });
+      b.loose(() => { b.cyl(0.24, 0.8, P.bronze, { at: [0.95, 0, 1.0], segs: 8 }); });
       lamp(b, [0.95, 0.8, 1.0], 2);
     }
   });
@@ -105,7 +105,7 @@ export const marbleCemetery: BuildingDef = {
         for (const e of [1, -1]) S.quad([x + e * hw, Y, hz + 0.28], [x + e * hw, Y, hz - 0.28], [x, Y + h, hz - 0.28], [x, Y + h, hz + 0.28]);
         S.turn([[0.05, Y + h - 0.04], [0.14, Y + h + 0.12], [0, Y + h + 0.32]], 5, [x, 0, hz + 0.1]);
         for (const e of [1, -1]) S.turn([[0.04, Y], [0.1, Y + 0.12], [0, Y + 0.26]], 5, [x + e * 0.8, 0, hz + 0.12]);
-        for (const e of [1, -1]) b.column(0.1, 1.35, m, { at: [x + e * 0.62, 0.5, hz + 0.18], order: 'doric', segs: 8 });
+        b.lasting(() => { for (const e of [1, -1]) b.column(0.1, 1.35, m, { at: [x + e * 0.62, 0.5, hz + 0.18], order: 'doric', segs: 8 }); });
       }
       // lamp box at the head, and flowers
       const lx = x + (big ? 0.0 : k === 'slab' ? 0.3 : 0), lz = hz + (big ? 0.55 : k === 'slab' ? 0.75 : 0.45), ly = k === 'slab' ? 0.38 : 0.29;
@@ -115,14 +115,14 @@ export const marbleCemetery: BuildingDef = {
     });
     S2.put(b, tint(m, -0.06));
     E.put(b, tint(P.terraRossa, 0.12), { jitter: false });
-    S.put(b, m);
+    b.lasting(() => { S.put(b, m); });
     boxes(b, L, P.bronze);
-    F.put(b, tint(P.frescoRed, 0.12));
+    b.loose(() => { F.put(b, tint(P.frescoRed, 0.12)); });
     const fl: Bx[] = R.filter((_, i) => i % 2 === 0).map(([x, y, z]) => [x, y, z, 0.07, 0.13, 0.07]);
-    boxes(b, fl, P.windowLit, { jitter: false });
+    b.loose(() => { boxes(b, fl, P.windowLit, { jitter: false }); });
     for (const i of [2, 8, 12, 16]) b.light([R[i][0], 0.1, R[i][2] + 0.4], 1.5, 0xffb060);
     // broken columns on two graves
-    for (const [x, z, k] of PLOTS) if (k === 'column') b.orderColumn(0.2, 2.2, m, { at: [x, 0.7, z - 1.05], broken: 1.15, seed: 4 });
+    b.lasting(() => { for (const [x, z, k] of PLOTS) if (k === 'column') b.orderColumn(0.2, 2.2, m, { at: [x, 0.7, z - 1.05], broken: 1.15, seed: 4 }); });
     // ---- the ossuary against the back wall
     b.group({ at: [8.9, 0.04, -9.9] }, () => {
       const W = 4.2, D = 2.6, H = 2.3;
@@ -146,17 +146,17 @@ export const marbleCemetery: BuildingDef = {
         const y = k === 'cross' ? 0.83 : k === 'urn' ? 1.1 : 1.4, zz = z - 1.05 + (k === 'cross' ? 0.16 : k === 'urn' ? 0.23 : 0.14), n = 8;
         for (let i = 0; i < n; i++) { const p = (a: number): [number, number, number] => [x + Math.sin((a / n) * Math.PI * 2) * 0.1, y + Math.cos((a / n) * Math.PI * 2) * 0.13, zz]; O.tri(p(i), p(i + 1), [x, y, zz + 0.01]); }
       }
-      O.put(b, tint(P.slate, -0.05), { jitter: false });
+      b.lasting(() => { O.put(b, tint(P.slate, -0.05), { jitter: false }); });
     }
     if (b.since(1960)) {
       const N: Bx[] = [];
-      b.group({ at: [-9.0, 0.05, 1.0] }, () => {
+      b.lasting(() => { b.group({ at: [-9.0, 0.05, 1.0] }, () => {
         boxes(b, [[-1.9, 0, 0, 0.7, 0.22, 3.0], [-1.95, 0.22, 0, 0.32, 2.0, 2.6], [-1.95, 2.22, 0, 0.44, 0.14, 2.8]], P.white, { jitter: false });
         for (const s of [-0.62, 0.62]) for (let i = 0; i < 9; i++) N.push([-1.785, 0.5 + i * 0.17, s, 0.012, 0.05, 0.8 - 0.25 * hash(i, s)]);
         boxes(b, N, P.slate, { jitter: false });
         b.box(0.5, 0.3, 0.5, P.marble, { at: [-1.2, 0, 0], jitter: false });
         b.lathe([[0.16, 0], [0.22, 0.1], [0.19, 0.16], [0, 0.1]], P.bronze, { at: [-1.2, 0.3, 0], segs: 8, jitter: false });
-      });
+      }); });
     }
   },
 };

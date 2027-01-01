@@ -109,8 +109,10 @@ export const peristyleHouse: BuildingDef = {
     b.cyl(0.3, 0.02, SHADE, { at: [2.6, 0.78, 2.9], segs: 10 });
     b.collider(0.8, 0.8, { at: [2.6, 0, 2.9] });
     // a small altar of the house
-    b.box(0.75, 0.85, 0.75, stone, { at: [-1.6, 0.08, 1.1], ...Q });
-    b.box(0.95, 0.14, 0.95, tint(stone, 0.05), { at: [-1.6, 0.93, 1.1], ...Q });
+    b.lasting(() => {
+      b.box(0.75, 0.85, 0.75, stone, { at: [-1.6, 0.08, 1.1], ...Q });
+      b.box(0.95, 0.14, 0.95, tint(stone, 0.05), { at: [-1.6, 0.93, 1.1], ...Q });
+    });
     b.collider(0.95, 0.95, { at: [-1.6, 0, 1.1] });
 
     // ---- red and yellow tiles, falling to the court and over the north range
@@ -125,17 +127,17 @@ export const peristyleHouse: BuildingDef = {
         const n = i === 2 ? 3 : 2;
         for (let j = 0; j < n; j++) couch(b, [r.x0 + 0.5, 0.1, r.z0 + (r.z1 - r.z0) * ((j + 0.5) / n)], Math.PI / 2, [P.frescoRed, P.egyptianBlue, P.frescoOchre][i]);
         if (i !== 1) for (const x of [-9.6]) couch(b, [x + 0.3, 0.1, r.z0 + 0.5], 0, [P.frescoRed, P.egyptianBlue, P.frescoOchre][i]);
-        b.box(0.9, 0.42, 0.5, P.oak, { at: [r.x0 + 1.4, 0.1, cz(r)], ...Q });
+        b.loose(() => { b.box(0.9, 0.42, 0.5, P.oak, { at: [r.x0 + 1.4, 0.1, cz(r)], ...Q }); });
       });
       blocks(b, '+z', -X + t, W0, yN + 0.4, 0.08, 3.3);
       oilLamp(b, [-9.7, 0.52, 1.75], 2.6); oilLamp(b, [-9.7, 0.52, -3.4], 2.6);
       // the kitchen by the street: a hearth, a mill, jars
       slab(b, rect(-5.6, -3.8, 9.6, 10.45), 0.08, 0.5, tint(P.mudPlaster, -0.05));
       b.box(0.7, 0.05, 0.5, P.black, { at: [-4.7, 0.58, 10.0], ...Q });
-      b.cyl(0.14, 0.24, P.terracotta, { at: [-4.7, 0.62, 10.0], segs: 7, rTop: 0.2 });
+      b.loose(() => { b.cyl(0.14, 0.24, P.terracotta, { at: [-4.7, 0.62, 10.0], segs: 7, rTop: 0.2 }); });
       for (let i = 0; i < 4; i++) jar(b, [-6.2 + i * 0.66, 0.08, 7.75], 0.95, tint(P.terracotta, i * 0.02));
       b.cyl(0.42, 0.45, P.citadelStone, { at: [-1.6, 0.08, 9.3], segs: 9 });
-      b.box(1.3, 0.7, 0.6, P.oak, { at: [0.2, 0.08, 9.9], ...Q });
+      b.loose(() => { b.box(1.3, 0.7, 0.6, P.oak, { at: [0.2, 0.08, 9.9], ...Q }); });
       b.light([-4.7, 0, 9.6], 2.6, 0xff9a50);
     }
     // ---- signs of the household under the walks

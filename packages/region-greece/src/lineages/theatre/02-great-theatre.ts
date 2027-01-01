@@ -73,10 +73,12 @@ export const greatTheatre: BuildingDef = {
       b.tileRoof(SW * 2 + 0.3, SB - SF + 0.3, 1.5, P.corinthTile, { at: [0, top + 0.3, (SF + SB) / 2], wall: stone, antefixes: ['+z', '-z'], antefix: P.terracotta });
     } else {
       // what was kept below: boards leaning on the wall, a bench, chests
-      for (let i = 0; i < 4; i++) b.box(1.7, 2.3, 0.08, panel[i], { at: [5.2 + i * 1.3, 0.06, SF + 0.9 + i * 0.1], rot: [-0.1, 0, 0], ...Q });
-      bx(b, 4.6, 9.6, 0.4, 0.5, SB - 1.3, SB - 0.9, P.oak);
-      for (const x of [-1.8, 0.2]) bx(b, x, x + 1.3, 0.06, 0.7, SB - 1.7, SB - 1, P.oak);
-      b.cyl(0.4, 0.6, P.wattle, { at: [2.4, 0.06, SF + 1.6], segs: 8, ...Q });
+      b.loose(() => {
+        for (let i = 0; i < 4; i++) b.box(1.7, 2.3, 0.08, panel[i], { at: [5.2 + i * 1.3, 0.06, SF + 0.9 + i * 0.1], rot: [-0.1, 0, 0], ...Q });
+        bx(b, 4.6, 9.6, 0.4, 0.5, SB - 1.3, SB - 0.9, P.oak);
+        for (const x of [-1.8, 0.2]) bx(b, x, x + 1.3, 0.06, 0.7, SB - 1.7, SB - 1, P.oak);
+        b.cyl(0.4, 0.6, P.wattle, { at: [2.4, 0.06, SF + 1.6], segs: 8, ...Q });
+      });
     }
 
     // ---- ramps up to the roof of the stage front, and the gateways

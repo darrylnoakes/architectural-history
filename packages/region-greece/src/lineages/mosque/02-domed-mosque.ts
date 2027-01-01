@@ -39,12 +39,14 @@ export const domedMosqueStage: BuildingDef = {
         b.box(4, 0.2, 2.2, tint(P.citadelStone, 0.08), { at: [0, FL, zq + 1.5], ...Q });
         b.box(2, 1, 0.8, P.marble, { at: [0, FL + 0.2, zq + 1.1], ...Q });
         b.box(2.2, 0.06, 0.95, P.white, { at: [0, FL + 1.2, zq + 1.1], ...Q });
-        b.box(0.07, 0.9, 0.07, P.gold, { at: [0, FL + 1.26, zq + 0.9], ...Q });
-        b.box(0.5, 0.07, 0.068, P.gold, { at: [0, FL + 1.8, zq + 0.9], ...Q });
-        for (const x of [-0.7, 0.7]) { b.cyl(0.04, 0.55, P.gold, { at: [x, FL + 1.26, zq + 1], segs: 6, ...Q }); b.cyl(0.03, 0.12, P.windowLit, { at: [x, FL + 1.81, zq + 1], segs: 5, ...Q }); }
-        for (const z of [-2.6, -1.3, 0]) for (const s of [-1, 1]) b.box(2.6, 0.45, 0.32, P.oak, { at: [s * 1.95, FL, z], ...Q });
+        b.loose(() => {
+          b.box(0.07, 0.9, 0.07, P.gold, { at: [0, FL + 1.26, zq + 0.9], ...Q });
+          b.box(0.5, 0.07, 0.068, P.gold, { at: [0, FL + 1.8, zq + 0.9], ...Q });
+          for (const x of [-0.7, 0.7]) { b.cyl(0.04, 0.55, P.gold, { at: [x, FL + 1.26, zq + 1], segs: 6, ...Q }); b.cyl(0.03, 0.12, P.windowLit, { at: [x, FL + 1.81, zq + 1], segs: 5, ...Q }); }
+          for (const z of [-2.6, -1.3, 0]) for (const s of [-1, 1]) b.box(2.6, 0.45, 0.32, P.oak, { at: [s * 1.95, FL, z], ...Q });
+        });
       }
-      if (empty) for (const [x, z] of [[-3, -2], [-3, -0.4], [-1.2, -2.2], [-1.2, -0.6]]) { b.box(0.8, 0.18, 1.35, P.reed, { at: [x, FL, z], ...Q }); b.box(0.75, 0.07, 0.8, mix(P.oakSilver, P.frescoRed, 0.35), { at: [x, FL + 0.18, z + 0.2], ...Q }); }
+      b.loose(() => { if (empty) for (const [x, z] of [[-3, -2], [-3, -0.4], [-1.2, -2.2], [-1.2, -0.6]]) { b.box(0.8, 0.18, 1.35, P.reed, { at: [x, FL, z], ...Q }); b.box(0.75, 0.07, 0.8, mix(P.oakSilver, P.frescoRed, 0.35), { at: [x, FL + 0.18, z + 0.2], ...Q }); } });
       if (!church) b.box(3.4, 0.12, 1.5, P.oak, { at: [-2.7, FL + 2.5, D.F - D.T - 0.8], ...Q });
       if (!church) for (const x of [-4.2, -2.7, -1.15]) b.box(0.14, 2.5, 0.14, P.oak, { at: [x, FL, D.F - D.T - 1.45], ...Q });
       if (!church) b.box(3.4, 0.7, 0.07, tint(P.oak, 0.05), { at: [-2.7, FL + 2.62, D.F - D.T - 1.52], ...Q });

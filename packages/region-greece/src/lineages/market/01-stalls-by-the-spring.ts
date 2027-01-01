@@ -5,12 +5,14 @@ const EARTH = mix(P.rendzinaSoil, P.terraRossa, 0.16);
 
 /** A booth: four poles, a cloth, a trestle, and what is sold on it. Its open side looks along +Z, turned by rotY. */
 function booth(b: Builder, x: number, z: number, rotY: number, w: number, cloth: number, fill: () => void, back?: number): void {
-  b.group({ at: [x, 0.03, z], rotY }, () => {
-    boxes(b, [-w / 2, w / 2].flatMap((p): Box6[] => [[p - 0.045, p + 0.045, 0, 2.5, -1.15, -1.06], [p - 0.045, p + 0.045, 0, 2.05, 1.06, 1.15]]), P.cedarBeam);
-    boxes(b, [[-w / 2, w / 2, 2.44, 2.5, -1.14, -1.08], [-w / 2, w / 2, 1.99, 2.05, 1.08, 1.14]], P.cedarBeam);
-    awning(b, -w / 2 - 0.12, w / 2 + 0.12, -1.25, 2.56, 1.3, 2.06, cloth, { sag: 0.16, valance: 0.14 });
-    if (back !== undefined) boxes(b, [[-w / 2, w / 2, 0.5, 2.42, -1.12, -1.09]], back);
-    fill();
+  b.loose(() => {
+    b.group({ at: [x, 0.03, z], rotY }, () => {
+      boxes(b, [-w / 2, w / 2].flatMap((p): Box6[] => [[p - 0.045, p + 0.045, 0, 2.5, -1.15, -1.06], [p - 0.045, p + 0.045, 0, 2.05, 1.06, 1.15]]), P.cedarBeam);
+      boxes(b, [[-w / 2, w / 2, 2.44, 2.5, -1.14, -1.08], [-w / 2, w / 2, 1.99, 2.05, 1.08, 1.14]], P.cedarBeam);
+      awning(b, -w / 2 - 0.12, w / 2 + 0.12, -1.25, 2.56, 1.3, 2.06, cloth, { sag: 0.16, valance: 0.14 });
+      if (back !== undefined) boxes(b, [[-w / 2, w / 2, 0.5, 2.42, -1.12, -1.09]], back);
+      fill();
+    });
   });
 }
 /** A trestle table. */
@@ -110,10 +112,12 @@ export const stallsByTheSpring: BuildingDef = {
     amphora(b, [14.6, 0.03, 5.9], 0.9, P.terracotta);
 
     // ---- boundary stones at the corners
-    for (const [x, z] of [[-18.9, 9.8], [18.6, 9.8], [18.8, -4.6], [0.2, 9.9]]) {
-      b.box(0.34, 1.15, 0.24, P.marble, { at: [x, 0, z], ...Q });
-      boxes(b, [0.94, 0.8, 0.66].map((y): Box6 => [x - 0.13, x + 0.13, y, y + 0.035, z + 0.12, z + 0.128]), SHADE);
-    }
+    b.lasting(() => {
+      for (const [x, z] of [[-18.9, 9.8], [18.6, 9.8], [18.8, -4.6], [0.2, 9.9]]) {
+        b.box(0.34, 1.15, 0.24, P.marble, { at: [x, 0, z], ...Q });
+        boxes(b, [0.94, 0.8, 0.66].map((y): Box6 => [x - 0.13, x + 0.13, y, y + 0.035, z + 0.12, z + 0.128]), SHADE);
+      }
+    });
 
     if (b.since(-480)) {
       // the curved starting line: slabs with two grooves for the toes, a post between the runners, the lanes beyond

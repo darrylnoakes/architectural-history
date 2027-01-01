@@ -54,12 +54,14 @@ export const polykatoikia: BuildingDef = {
       if (drop) m.pane(side, p, x - w / 2, x + w / 2, y0 + hh * (1 - drop), y0 + hh, 0xb9b3a2, 0.07);
     };
     const awning = (m: Batch, x0: number, x1: number, y0: number, z: number, out: number, drop: number) => {
+      m.loose(() => {
       const n = 5, f = (u: number, k: number): [number, number, number] => [x0 + ((x1 - x0) * u) / n, y0 - (k ? drop : 0), z + (k ? out : 0)];
       for (let i = 0; i < n; i++) {
         const c = i % 2 ? stripe : canvas, [p, q, r, s] = [f(i, 1), f(i + 1, 1), f(i + 1, 0), f(i, 0)];
         m.face([p, q, r, s], c); m.face([s, r, q, p], tint(c, -0.08));
         m.pane('+z', z + out, p[0], q[0], p[1] - 0.22, p[1], c, 0);
       }
+      });
     };
 
     batch(b, (m) => {
@@ -99,8 +101,8 @@ export const polykatoikia: BuildingDef = {
           m.box(6.55, 6.65, yy, yy + FH - 0.22, zc, 3.9, 0xe9e4d8, { top: false });
           m.floor(CX, X, zc, ZF, yy + 0.015, f % 2 ? 0x9c7a55 : P.terrazzo);
           // no two families furnish alike
-          if (f % 2 === 0) { bed(m, 7.8, yy, 1.8, 1.5, 2.0, 0.4, [0x6f8fb0, 0, 0xb5645a][f]); table(m, 5.0, yy, 3.6, 1.3, 0.9); m.box(3.4, 4.0, yy, yy + 1.7, 2.2, 3.0, P.cedarBeam); }
-          else { m.box(6.8, 8.8, yy, yy + 0.42, 1.0, 1.8, 0x5f7a5a); m.box(6.8, 8.8, yy + 0.42, yy + 0.85, 0.75, 1.1, 0x5f7a5a); bed(m, 5.9, yy, 1.8, 1.0, 1.9, 0.4, 0xd0a24e); table(m, 7.6, yy, 3.7, 1.2, 0.8, P.cedarBeam, 0.45); m.box(3.35, 3.75, yy, yy + 0.75, 3.4, 4.3, P.oakDark); m.box(3.4, 3.7, yy + 0.75, yy + 1.15, 3.6, 4.15, 0x3a3d40); }
+          if (f % 2 === 0) { bed(m, 7.8, yy, 1.8, 1.5, 2.0, 0.4, [0x6f8fb0, 0, 0xb5645a][f]); table(m, 5.0, yy, 3.6, 1.3, 0.9); m.loose(() => { m.box(3.4, 4.0, yy, yy + 1.7, 2.2, 3.0, P.cedarBeam); }); }
+          else m.loose(() => { m.box(6.8, 8.8, yy, yy + 0.42, 1.0, 1.8, 0x5f7a5a); m.box(6.8, 8.8, yy + 0.42, yy + 0.85, 0.75, 1.1, 0x5f7a5a); bed(m, 5.9, yy, 1.8, 1.0, 1.9, 0.4, 0xd0a24e); table(m, 7.6, yy, 3.7, 1.2, 0.8, P.cedarBeam, 0.45); m.box(3.35, 3.75, yy, yy + 0.75, 3.4, 4.3, P.oakDark); m.box(3.4, 3.7, yy + 0.75, yy + 1.15, 3.6, 4.15, 0x3a3d40); });
         }
       }
       for (let f = 0; f < N; f++) {

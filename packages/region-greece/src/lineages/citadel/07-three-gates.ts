@@ -29,7 +29,7 @@ export function barrack(b: Builder, o: { roof: boolean }): void {
     b.tileRoof(w, z1 - z0, 1.5, P.coppi, { at: [(x0 + xr) / 2, y + h, (z0 + z1) / 2], form: 'gable', system: 'laconian', detail: 'low', overhang: 0.35, wall: c });
     if (open) {
       bx(b, cx + 0.25, x1 - t, y + 2.75, y + 2.9, z0 + t, z1 - t, P.oakSilver);
-      for (let i = 0; i < 5; i++) for (const z of [z0 + 1.7, z1 - 1.7]) { const x = cx + 1.1 + i * 1.5; bx(b, x - 0.45, x + 0.45, y + 2.9, y + 3.35, z - 0.95, z + 0.95, P.oak); bx(b, x - 0.42, x + 0.42, y + 3.35, y + 3.45, z - 0.9, z + 0.9, P.linenSail); }
+      b.loose(() => { for (let i = 0; i < 5; i++) for (const z of [z0 + 1.7, z1 - 1.7]) { const x = cx + 1.1 + i * 1.5; bx(b, x - 0.45, x + 0.45, y + 2.9, y + 3.35, z - 0.95, z + 0.95, P.oak); bx(b, x - 0.42, x + 0.42, y + 3.35, y + 3.45, z - 0.9, z + 0.9, P.linenSail); } });
     }
   }
   b.collider(W, z1 - z0, { at: [cx, 0, (z0 + z1) / 2] });
@@ -37,8 +37,10 @@ export function barrack(b: Builder, o: { roof: boolean }): void {
 
 /** A cannon on a low carriage, its muzzle to local +Z. */
 function cannon(b: Builder, x: number, y: number, z: number): void {
-  b.box(0.8, 0.45, 1.5, P.oakDark, { at: [x, y, z - 0.5], ...Q });
-  b.beam([x, y + 0.7, z - 1.3], [x, y + 0.8, z + 0.9], 0.32, 0.32, P.iron, Q);
+  b.loose(() => {
+    b.box(0.8, 0.45, 1.5, P.oakDark, { at: [x, y, z - 0.5], ...Q });
+    b.beam([x, y + 0.7, z - 1.3], [x, y + 0.8, z + 0.9], 0.32, 0.32, P.iron, Q);
+  });
 }
 
 export const threeGates: BuildingDef = {
