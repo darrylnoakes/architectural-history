@@ -230,8 +230,12 @@ float ruinNoise(vec2 p) {
 float ruinStep(vec3 p) {
   float broad = ruinNoise(p.xz * 0.21 + 7.3);
   float mid = ruinNoise(p.xz * 0.8 + 2.9);
-  float tall = smoothstep(0.52, 0.7, broad);
-  float h = mix(0.35 + 1.15 * mid, 1.6 + 6.5 * broad * broad + 0.9 * mid, tall);
+  // most of a ruin is stumps of wall, knee to shoulder high
+  float h = 0.35 + 1.15 * mid;
+  // here and there a stretch still stands: it ends at a break that is nearly upright, not at a slope,
+  // and rises towards its middle in blocks a storey high
+  float t = (broad - 0.58) / 0.42;
+  if (t > 0.0) h = 1.9 + 2.4 * floor(t * 3.0 + 0.3 * ruinNoise(p.xz * 0.55 + 11.0)) + 0.9 * mid;
   return max(0.12, floor(h / 0.32 + ruinNoise(p.xz * 1.9) * 0.9) * 0.32);
 }
 float ruinHeight(vec3 p) { return ruinStep(p) + ruinNoise(p.xz * 3.7 + 3.1) * 0.14; }`;
