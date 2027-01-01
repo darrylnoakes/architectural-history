@@ -17,11 +17,11 @@ export const sanctuaryGuestHouse: BuildingDef = {
   date: 'about 300 BC',
   summary:
     'People came to a sanctuary for days at a time, to be healed, to compete or to watch the games, and by the late fourth century BC the larger ones built houses to lodge them. The rooms open only on a court, so that a guest had shade, quiet and one guarded door. ' +
-    'The model is one quarter of the guest house at Epidauros, which had four such courts, each with its own street door, and 160 rooms on two floors. ' +
+    'The model shows only one quarter of the guest house at Epidauros. That had four such courts, each with its own street door, and 160 rooms on two floors. The other three courts are left out here, and so is the inner door by which this court was joined to one of them. ' +
     'We know of no earlier inn in this district.',
   materials: ['soft limestone (poros)', 'mud brick with clay plaster', 'timber', 'pale fired tiles'],
   modelledOn:
-    'The Katagogion at Epidauros, 76.3 m square, of the late fourth or early third century BC. The size, the four courts with Doric porches and the number of rooms come from accounts of its remains. The courts there were joined in pairs by an inner door, which is not shown. The upper floor, the timber gallery, the roof, the stair and the exact place of rooms and columns here are restored or assumed. A smaller guest house at Nemea, about 85 by 20 m with 14 rooms, belongs to the same years.',
+    'The Katagogion at Epidauros, 76.3 m square, of the late fourth or early third century BC. The size, the four courts with Doric porches and the number of rooms come from accounts of its remains. The courts there were joined in pairs, the two northern ones and the two southern ones; the model has a closed wall instead. The upper floor, the timber gallery, the roof, the stair and the exact place of rooms and columns here are restored or assumed. A smaller guest house at Nemea, about 85 by 20 m with 14 rooms, belongs to the same years.',
   influences: ['macedonian-court'],
   lookFor: [
     { label: 'Street door', note: 'One wide door to each quarter. All the other openings to the street are small and high.', at: [0, 2, S + 0.3] },

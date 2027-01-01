@@ -1,10 +1,12 @@
 import { P, mix, tint, type BuildingDef, type Vec3, type WallOpening } from '@ah/kit';
-import { Q, SIDE, TILE, Tri, arch, archBand, band, carpets, finial, half, lampRing, mihrab, minbar, pane, rect, tiledDome, wallX, wallZ, washing, type Pt } from './shared';
+import { Q, SIDE, TILE, Tri, arch, archBand, band, carpets, finial, half, lampRing, mihrab, minaretStump, minbar, pane, rect, tiledDome, wallX, wallZ, washing, type Pt } from './shared';
 
 /** The hall: left and right faces, back and front, ground-floor height, top of the walls, of the drum; the dome; porch front. */
 const XL = -9.7, XR = 3.3, CX = (XL + XR) / 2, B = -11.6, F = 1.4, T = 1.1, G = 3.8, H = 9.6, DR = 11.1, R = 6, RISE = 3.9, PZ = 5, ZC = (B + F) / 2;
 const GREY = tint(P.citadelStone, 0.13), PALE = tint(P.citadelStone, 0.18), A = (XR - XL) / 2;
 const BAY = [-4.15, 0, 4.15], COL = [-6.15, -2.08, 2.08, 6.15], STAIR = CX + 4.15;
+/** The minaret: half its base, and its place in the court, against the front end of the south-west wall. */
+const MR = 0.94, MIN: Vec3 = [XR + MR, 0, F - 0.7];
 
 export const courtyardMosque: BuildingDef = {
   id: 'courtyard-mosque',
@@ -14,19 +16,21 @@ export const courtyardMosque: BuildingDef = {
   summary:
     'The gift of a rich commander, or aga, to his town. The prayer hall is lifted over a ground floor of rooms that could be let or used for stores. One large dome covers it, on walls of grey limestone cut and laid with great care. ' +
     'Beside it is a school of religion, a medrese: a paved court with a row of small cells for the students and a larger heated room for lessons. The rents and the lands given with such a building paid for the teacher, the lamps and the poor.',
-  materials: ['dressed grey limestone', 'clay tiles on the domes', 'marble columns', 'timber galleries and doors', 'plaster'],
+  materials: ['dressed grey limestone', 'clay tiles on the domes', 'marble columns', 'lead on the minaret', 'timber galleries and doors', 'plaster'],
   modelledOn:
-    'The mosque at Nafplio called Vouleftiko, the parliament house, with the medrese beside it, made smaller to fit the plot. Older accounts date it about 1730. The Greek Ministry of Culture says late 18th or early 19th century, and a study of the records says that Ragıp Pasha finished it between 1818 and 1820. This stage stands for the type and takes a middle date. The fallen porch is known from a drawing of 1834 by Ludwig Lange. The real mosque had one minaret, gone by 1834; its traces show on the wall towards the court, and the model leaves it out. The real medrese has three storeys, the upper two largely rebuilt about 1834. The court is simplified, and the hearths in the cells are assumed.',
+    'The mosque at Nafplio called Vouleftiko, the parliament house, with the medrese beside it, made smaller to fit the plot. Older accounts date it about 1730. The Greek Ministry of Culture says late 18th or early 19th century, and a study of the records says that Ragıp Pasha finished it between 1818 and 1820. This stage stands for the type and takes a middle date. The fallen porch is known from a drawing of 1834 by Ludwig Lange. The real mosque had one minaret. It stood in the court it shares with the medrese, against the south-west wall, where its traces still show. Its height and shape are not known; the model gives it the slender form usual in Ottoman towns. The real medrese has three storeys, the upper two largely rebuilt about 1834. The court is simplified, and the hearths in the cells are assumed.',
   lookFor: [
     { label: 'Fine grey stone', note: 'Limestone blocks in level courses with thin joints. The other mosques of the town are of softer stone and brick.', at: [CX - 5, 6.4, F + 0.1] },
     { label: 'Court of cells', note: 'Each door and chimney is one student’s room. The large room at the front end was for lessons.', at: [6.4, 2.4, -1] },
     { label: 'Raised hall', note: 'The hall stands on a ground floor of rooms. The mosque of Tzistarakis in Athens, of 1759, is raised in the same way.', at: [XL + 0.1, 2.2, -4] },
     { label: 'Large dome', note: 'It rests on an eight-sided drum. A timber gallery runs round inside its foot.', at: [CX - 3, 14, ZC + 2.4] },
+    { label: 'Minaret', note: 'One tower with one gallery, from which the call to prayer was given. It rises from the court between mosque and school. It was gone by 1834.', at: [MIN[0], 16.2, MIN[2] + 0.8] },
     { label: 'Porch', note: 'Three small domes on marble columns, at the head of the stair. It fell early in the 20th century.', at: [COL[1] + CX, G + 0.1, PZ] },
     { label: 'Fountain', note: 'For washing before prayer. Its place and form are assumed.', at: [-6.4, 1.2, 8.7] },
   ],
   revisions: [
-    { year: 1825, note: 'The parliament of the Greek rising meets in the hall from September 1825 to the spring of 1826. The engineer Theodoros Vallianos had mended the building. He put in three curved rows of seats, a chair for the president and galleries for the public. A flag flew while the members sat. In 1834 Theodoros Kolokotronis was tried here. A court, a prison and a school used the building in turn.' },
+    { year: 1825, note: 'The parliament of the Greek rising meets in the hall from September 1825 to the spring of 1826. The engineer Theodoros Vallianos had mended the building. He put in three curved rows of seats, a chair for the president and galleries for the public. A flag flew while the members sat. The contract for the repairs says nothing of the minaret. It is shown cut down to its base, which is assumed.' },
+    { year: 1834, note: 'The last of the minaret is gone. A town plan of 1830 still has something square in its place, and a drawing and a plan of 1834 do not. In this year Theodoros Kolokotronis was tried here. A court, a prison and a school used the building in turn.' },
     { year: 1910, note: 'The porch has fallen. It is said to have come down in an earthquake early in the 20th century. One account gives 1910; the year is not certain. Its three arches can still be traced on the front wall.' },
     { year: 1999, note: 'Restoration, begun in 1994, is finished. The hall is used for talks and concerts, and the rooms below as a gallery of the town.' },
   ],
@@ -164,7 +168,7 @@ export const courtyardMosque: BuildingDef = {
           b.box(2, 1.2, 0.08, P.windowDark, { at: [3, fl + 0.9, z0 + 0.5], ...Q });
         }
       }
-      if (parl) { b.cyl(0.06, 4.4, P.oakSilver, { at: [-A + 0.7, G + 5.2, PZ - 0.4], segs: 6, ...Q }); b.box(1.7, 1.05, 0.04, tint(P.egyptianBlue, 0.12), { at: [-A + 1.6, G + 8.4, PZ - 0.4], ...Q }); }
+      if (parl && !b.since(1834)) { b.cyl(0.06, 4.4, P.oakSilver, { at: [-A + 0.7, G + 5.2, PZ - 0.4], segs: 6, ...Q }); b.box(1.7, 1.05, 0.04, tint(P.egyptianBlue, 0.12), { at: [-A + 1.6, G + 8.4, PZ - 0.4], ...Q }); }
       b.collider(A * 2, PZ - B, { at: [CX, 0, (PZ + B) / 2] });
     });
     // ---- the medrese: cells along the south-west side of the court, the lesson room at the front end
@@ -192,6 +196,11 @@ export const courtyardMosque: BuildingDef = {
     b.collider(4.6, 0.5, { at: [-7.4, 0, 11.5] });
     b.collider(7.9, 0.5, { at: [1.5, 0, 11.5] });
     b.collider(0.5, 6.3, { at: [-9.45, 0, 8.15] });
+    // ---- the minaret, whole, then cut down, then only its mark on the wall
+    if (pious) b.minaret(MR, 24, tint(P.citadelStone, 0.15), { at: MIN, form: 'ottoman', baseColor: GREY, segs: 12, finial: 'crescent', ...Q });
+    else if (!b.since(1834)) minaretStump(b, MR, 4.8, 0, GREY, MIN, TILE);
+    else if (!cut) b.box(0.04, 5.6, 1.4, tint(GREY, -0.07), { at: [XR + 0.02, G + 0.12, MIN[2]], ...Q });
+    if (!b.since(1834)) b.collider(MR * 2, MR * 2, { at: MIN });
     b.light([STAIR, 0.1, 10.4], 2, 0xffc890);
   },
 };

@@ -68,15 +68,19 @@ export const gateCourt: BuildingDef = {
     { label: 'Court', note: 'Nine metres deep and overlooked on all sides from the wall walk.', at: [0, 1.4, 3.4] },
     { label: 'Inner doors', note: 'Two leaves of oak with iron bands. This is the gate that is shut at night.', at: [0, 3.4, IN1 + 0.1] },
     { label: 'Stone below, brick above', note: 'Large poros blocks two metres high carry a wall of sun-dried brick under plaster. A cornice of poros throws the rain clear of it.', at: [-16, 2.1, Z1 + 0.1] },
-    { label: 'Cart ruts', note: 'Two grooves worn by wheels. At the Isthmian Gate they were found in the rock of the entrance, not in the gravel of the court.', at: [0.73, 0.1, 5.4] },
+    { label: 'Cart ruts', note: 'Two grooves worn by wheels in the rock of the entrance, as at the Isthmian Gate. The court behind has a floor of hard gravel, where the excavators saw no ruts.', at: [0.73, 0.1, 10.2] },
   ],
   build(b) {
     const open = b.cutaway, late = b.since(-300);
     const stone = P.porosStone, mortarless = tint(stone, -0.05), plaster = mix(P.mudPlaster, P.stucco, 0.35), brick = P.mudbrick, trim = tint(stone, 0.04), floor = tint(P.wadiGravel, -0.05);
     const cut = open ? 15 : HALF;
-    road(b, IN0 - 3.6, 11, 3.3, floor, 0.09);
+    // hard gravel in the court and behind; in the entrance bare rock, worn into two ruts by wheels
+    road(b, IN0 - 3.6, OUT0, 3.3, floor);
+    const rock = tint(P.porosStone, -0.1);
+    bx(b, -1.65, 1.65, 0, 0.03, OUT0, 11, tint(rock, -0.16));
+    for (const [x0, x1] of [[-1.65, -0.84], [-0.62, 0.62], [0.84, 1.65]]) bx(b, x0, x1, 0, 0.09, OUT0, 11, rock);
     bx(b, -TX0, TX0, 0, 0.045, IN1, OUT0, floor);
-    road(b, -11, IN0 - 3.6, 3.3, floor, 0.09);
+    road(b, -11, IN0 - 3.6, 3.3, floor);
 
     // ---- the curtain: stone foot, plastered brick, cornice, battlements
     b.sym((s) => {

@@ -3,7 +3,9 @@ import { Q, bx, flat, polar, seats, solid, stageWall, statue } from './shared';
 import { Z0 } from './02-great-theatre';
 
 const RD = 0.76, RH = 0.42, LOW = 15, UP = 10, R0 = 10.7, AISLE = 1.9;
-const RI = R0 + (LOW + UP) * RD + AISLE, H = (LOW + UP) * RH + 2 * RH, RO = RI + 3.8, TOP = H + 3.5;
+/** The height of a row before the seats were made steeper: that of the Greek theatre on the same spot. */
+const RH1 = 0.36;
+const RI = R0 + (LOW + UP) * RD + AISLE, H = (LOW + UP) * RH + 2 * RH, RO = RI + 3.8, TOP = H + 3.5, H1 = (LOW + UP) * RH1 + 2 * RH1;
 /** Rows cut away for the arena, with the radius and height of its wall. */
 const GONE = 8, RA = R0 + GONE * RD, HA = GONE * RH;
 const PF = Z0 + 3.6, ZW = Z0 + 9.6, ZR = ZW + 7.2, HALF = 25;
@@ -15,47 +17,67 @@ export const romanTheatre: BuildingDef = {
   style: 'Roman, on a Greek theatre',
   date: 'about AD 20',
   summary:
-    'The colony rebuilds the old Greek theatre in the manner of Rome. The floor shrinks to a half-circle, and side blocks join the seats to a long stage wall, so that the building closes round its public. Later the seats were made steeper, with a covered walk above. ' +
+    'The colony rebuilds the old Greek theatre in the manner of Rome. The floor shrinks to a half-circle, and side blocks join the seats to a long stage wall, so that the building closes round its public. At first the benches keep the gentle slope of the Greek ones. Later they were raised to a steeper one, with a covered walk above. ' +
     'The view over the plain is gone: the audience now looks at architecture. Plays, mime and speeches were given on a low, deep stage.',
   materials: ['limestone', 'poros blocks', 'rubble and mortar', 'marble columns', 'clay tiles', 'painted plaster'],
   modelledOn:
-    'The theatre of Corinth, dug by Theodore Leslie Shear between 1925 and 1929, published by Richard Stillwell in 1952 (Corinth II), and dug further by Charles K. Williams in the 1980s; Mary Sturgeon published its sculpture. The real seating was about 120 m across and its stage wall is restored at about 20 m high. The first rebuilding is not closely dated: views run from soon after 44 BC to the time of Tiberius. The steeper seats and the covered walk came after AD 77, but are shown from the start. The model is about three fifths of the real width and draws 25 rows. The masts for an awning and the plain first stage wall are assumed.',
+    'The theatre of Corinth, dug by Theodore Leslie Shear between 1925 and 1929, published by Richard Stillwell in 1952 (Corinth II), and dug further by Charles K. Williams in the 1980s; Mary Sturgeon published its sculpture. The real seating was about 120 m across and its stage wall is restored at about 20 m high. The first rebuilding is not closely dated: views run from soon after 44 BC to the time of Tiberius. The date of the steeper seats is argued: Stillwell, and Williams in 1988, put them late under Augustus or early under Tiberius; earth packed under the new cross-aisle is listed with finds of the later first century, and a few sherds are of the third. The model follows the later first century, when the theatre was also mended after the earthquake of 77. The model is about three fifths of the real width and draws 25 rows. The masts for an awning and the plain first stage wall are assumed.',
   influences: ['roman-colony'],
   revisions: [
+    { year: 80, note: 'After the earthquake of the seventies the seats are rebuilt on walls of rubble and cement, at a steeper slope, so that the back rows see better. The outer wall is raised to hold them, and a covered walk runs along the top. The date is argued, and the work may be two generations older.' },
     { year: 130, note: 'Under the emperor Hadrian the stage wall is built anew in marble, with three storeys of columns. Its reliefs showed gods fighting giants, Greeks fighting Amazons and the labours of Herakles. Here they are plain panels of colour.' },
     { year: 215, note: 'The front rows are cut away for beast hunts and gladiators, and a wall about 3.5 m high now rings the floor. Its plaster was painted with lions, a bull, a leopard and men fighting them, shown here as fields of colour. A line scratched under one lion recalls the tale of Androcles.' },
   ],
   lookFor: [
-    { label: 'Stage wall', note: 'The scaenae frons, a wall as high as the seats, with three doors for the actors. From about 130 it carries three storeys of marble columns.', at: [-8, 8.2, 13.2] },
+    { label: 'Stage wall', note: 'The scaenae frons, a wall about as high as the seats, with three doors for the actors. From about 130 it carries three storeys of marble columns.', at: [-8, 8.2, 13.2] },
     { label: 'Half-round floor', note: 'The Greek chorus is gone. The floor held seats of honour, and from about 215 it was a killing ground.', at: [-3.5, 0.5, 2.5] },
     { label: 'Side entrance', note: 'The aditus: a vaulted passage under a block that ties the seats to the stage. In the Greek theatre there was open air here.', at: [-19.5, 3.4, 8.6] },
-    { label: 'Covered walk', note: 'A porch along the top of the seats gave shade and shelter from rain. Its columns here are assumed.', at: [-24.4, 14.2, -16.6] },
-    { label: 'Awning masts', note: 'Poles on the outer wall for a cloth that kept off the sun. They are borrowed from other Roman theatres.', at: [9.2, 18.4, -29.7] },
+    { label: 'Covered walk', note: 'From about 80 a porch along the top of the seats gives shade and shelter from rain. Doric capitals of stuccoed limestone found near the theatre probably belong to it. At first this was an open walk behind a low wall.', at: [-24.4, 14.2, -16.6] },
+    { label: 'Awning masts', note: 'From about 80, poles on the raised outer wall for a cloth that kept off the sun. They are borrowed from other Roman theatres.', at: [9.2, 18.4, -29.7] },
   ],
   build(b) {
-    const c = P.porosStone, stone = tint(c, 0.04), y130 = b.since(130), arena = b.since(215), cut = b.cutaway, plaster = P.stucco, sand = tint(P.sand, 0.02);
+    const c = P.porosStone, stone = tint(c, 0.04), steep = b.since(80), y130 = b.since(130), arena = b.since(215), cut = b.cutaway, plaster = P.stucco, sand = tint(P.sand, 0.02);
+    const rh = steep ? RH : RH1, h0 = steep ? H : H1;
     // ---- the seats, whole or with the front rows cut away
-    if (!arena) seats(b, Z0, { r: R0, rows: LOW, upper: UP, rowD: RD, rowH: RH, wedges: 6, color: stone });
+    if (!arena) seats(b, Z0, { r: R0, rows: LOW, upper: UP, rowD: RD, rowH: rh, wedges: 6, color: stone });
     else seats(b, Z0, { r: RA, y0: HA, rows: LOW - GONE, upper: UP, rowD: RD, rowH: RH, wedges: 6, color: stone });
     const half = { start: Math.PI / 2, sweep: Math.PI, segs: 24, ...Q };
     b.lathe([[0, 0.07], [arena ? RA : R0, 0.07]], arena ? sand : tint(P.marble, -0.04), { at: [0, 0, Z0], ...half });
     bx(b, arena ? -RA : -R0, arena ? RA : R0, 0, 0.07, Z0, PF, arena ? sand : tint(P.marble, -0.04));
 
-    // ---- the covered walk along the top, the outer wall and the earth against it
-    b.lathe([[RI, H], [RO, H]], tint(P.paving, 0.02), { at: [0, 0, Z0], ...half });
-    b.lathe([[RO - 0.5, H], [RO - 0.5, TOP - 0.7], [RO, TOP - 0.7], [RO, 0]], c, { at: [0, 0, Z0], ...half });
-    b.lathe([[RI + 0.05, TOP - 0.45], [RI + 0.05, TOP], [RI + 0.6, TOP]], stone, { at: [0, 0, Z0], ...half });
-    b.lathe([[RI - 0.15, TOP + 0.05], [RO + 0.3, TOP - 0.85]], P.romanTile, { at: [0, 0, Z0], ...half });
-    const n = 18;
-    for (let i = 0; i < n; i++) {
-      const a = Math.PI / 2 + ((i + 0.5) / n) * Math.PI;
-      b.orderColumn(0.2, TOP - 0.45 - H, P.marble, { at: polar(RI + 0.35, a, H, Z0), detail: 'low', age: 'hellenistic', ...Q });
-      if (i % 3 !== 1) continue;
-      b.beam(polar(RO + 0.18, a, 6.8, Z0), polar(RO + 0.18, a, TOP + 4.4, Z0), 0.2, 0.2, P.oakSilver, Q);
-      b.box(0.5, 0.4, 0.5, stone, { at: polar(RO + 0.15, a, TOP - 1.4, Z0), rotY: a, ...Q });
-    }
+    // ---- the walk along the top, the outer wall and the earth against it
+    b.lathe([[RI, h0], [RO, h0]], tint(P.paving, 0.02), { at: [0, 0, Z0], ...half });
     b.lathe([[44.6, 0], [40, 4], [36.6, 6.6], [RO - 0.05, 6.9]], P.bathaScrub, { at: [0, 0, Z0], ...half });
-    for (let i = 0; i < 9; i++) { const a = Math.PI / 2 + ((i + 0.5) / 9) * Math.PI; b.panel(1.1, 2.3, tint(P.oak, -0.05), { at: polar(RO, a, 7, Z0), facing: a, shape: 'round', depth: 0.08, ...Q }); }
+    if (steep) coveredWalk(); else openWalk();
+
+    /** From about 80: a porch on columns, the outer wall raised behind it, masts, and doors under the seats. */
+    function coveredWalk(): void {
+      b.lathe([[RO - 0.5, H], [RO - 0.5, TOP - 0.7], [RO, TOP - 0.7], [RO, 0]], c, { at: [0, 0, Z0], ...half });
+      b.lathe([[RI + 0.05, TOP - 0.45], [RI + 0.05, TOP], [RI + 0.6, TOP]], stone, { at: [0, 0, Z0], ...half });
+      b.lathe([[RI - 0.15, TOP + 0.05], [RO + 0.3, TOP - 0.85]], P.romanTile, { at: [0, 0, Z0], ...half });
+      const n = 18;
+      for (let i = 0; i < n; i++) {
+        const a = Math.PI / 2 + ((i + 0.5) / n) * Math.PI;
+        b.orderColumn(0.2, TOP - 0.45 - H, P.stucco, { at: polar(RI + 0.35, a, H, Z0), detail: 'low', age: 'hellenistic', ...Q });
+        if (i % 3 !== 1) continue;
+        b.beam(polar(RO + 0.18, a, 6.8, Z0), polar(RO + 0.18, a, TOP + 4.4, Z0), 0.2, 0.2, P.oakSilver, Q);
+        b.box(0.5, 0.4, 0.5, stone, { at: polar(RO + 0.15, a, TOP - 1.4, Z0), rotY: a, ...Q });
+      }
+      for (let i = 0; i < 9; i++) { const a = Math.PI / 2 + ((i + 0.5) / 9) * Math.PI; b.panel(1.1, 2.3, tint(P.oak, -0.05), { at: polar(RO, a, 7, Z0), facing: a, shape: 'round', depth: 0.08, ...Q }); }
+    }
+    /** At first: an open walk behind a low wall, reached by steps that climb the outer wall. */
+    function openWalk(): void {
+      const gaps = [Math.PI - 0.62, Math.PI + 0.62], g = 0.022, top = H1 + 1, to = Math.PI * 1.5;
+      b.lathe([[RO - 0.5, H1], [RO, H1], [RO, 0]], c, { at: [0, 0, Z0], ...half });
+      for (const [a0, a1] of [[Math.PI / 2, gaps[0] - g], [gaps[0] + g, gaps[1] - g], [gaps[1] + g, to]]) b.lathe([[RO - 0.5, H1], [RO - 0.5, top], [RO + 0.06, top], [RO + 0.06, H1 - 0.1]], stone, { at: [0, 0, Z0], start: a0, sweep: a1 - a0, segs: Math.max(4, Math.round(((a1 - a0) / Math.PI) * 24)), ...Q });
+      for (const [a, s] of [[gaps[0], 1], [gaps[1], -1]] as const) {
+        // the flight runs along the wall, so it lies on a tangent, and ends in a landing at the gap
+        b.group({ at: polar(RO + 0.8, a, 0, Z0), rotY: a }, () => {
+          bx(b, -0.9, 0.9, 6, H1, -0.9, 0.7, stone);
+          for (let i = 0; i < 11; i++) bx(b, s * (0.9 + i * 0.42), s * (1.32 + i * 0.42), 5.6, H1 - (i + 1) * 0.28, -0.9 - i * 0.02, 0.7, stone);
+        });
+      }
+    }
 
     // ---- the side blocks with their vaulted passages
     const r1 = arena ? RA : R0;
@@ -73,7 +95,7 @@ export const romanTheatre: BuildingDef = {
       bx(b, k * x0, k * x1, HB, HB + 0.35, PF - 0.3, PF, stone);
       // the earth's end beside the covered walk
       b.extrude([[RO - 0.1, 0], [44.6, 0], [40, 4], [36.6, 6.6], [RO - 0.1, 6.9]], 0.6, tint(c, -0.05), { at: [0, 0, Z0 + 0.3], rotY: k > 0 ? 0 : Math.PI, ...Q });
-      bx(b, k * (RI + 0.1), k * RO, 4.4, TOP - 0.9, Z0, Z0 + 0.5, c);
+      bx(b, k * (RI + 0.1), k * RO, 4.4, steep ? TOP - 0.9 : H1 + 1, Z0, Z0 + 0.5, c);
       solid(b, k * x0, k * x1, Z0, PF);
     });
 

@@ -17,7 +17,8 @@ import { cultureHall } from './06-culture-hall';
 //   against the slope at the west end of the terrace. Its back is a bare hillside 10 m high: keep it to the hill. At -310 it goes.
 // great-theatre, -310: 87.9 x 65 x 12; allow 90 x 80 centred on the same origin (z -40 to 26 is used). The same slope, open
 //   ground 6 m wide in front of the stage house and at both gateways. No houses on the bank behind. Ends -146.
-// roman-theatre, 20: 89.2 x 62 x 15 to 19 (masts to 19), z -40 to 22. The SAME SPOT as great-theatre, same origin and
+// roman-theatre, 20: 89.2 x 62 x 11, from 80 15 to 19 (masts to 19), z -40 to 22. Revisions 80 (steeper seats, covered walk), 130
+//   (stage wall), 215 (arena). The SAME SPOT as great-theatre, same origin and
 //   turn: the round floor has the same centre. The plot is empty, or a grassed ruin, from -146 to 20. Closed at 396.
 // odeion, 95: 63.9 x 46.7 x 23, and 63.9 x 57.7 from 175 with its court (z -29 to 29). Allow 64 x 58. Its OWN PLOT: it stands
 //   at the same time as roman-theatre, 95 to 396. It belongs just south of (above) the theatre, front (+Z) to it, with a

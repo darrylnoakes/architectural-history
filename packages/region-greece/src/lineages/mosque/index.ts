@@ -17,7 +17,8 @@ import { mosqueCinema } from './05-mosque-cinema';
 // domed-mosque, from 1580. Hall 11 x 11 m, with porch and minaret 12.9 x 15; yard 19.1 x 23.1; dome 10.6 m, minaret 20 m high
 //   (21 m from 1715). The main mosque, by the market. Keep 2 m free on the left and the back, and nothing over 8 m within
 //   10 m of the minaret. Revisions 1687 (church), 1715 (mosque), 1822 (out of use). End renewedBy(1831).
-// courtyard-mosque, from 1760. STANDS ALONE: 19.9 x 23.7 x 16.7 m with its walled court and cells; hall 13 x 13 m. It fills its
+// courtyard-mosque, from 1760. STANDS ALONE: 19.9 x 23.7 x 16.7 m with its walled court and cells, and a minaret 24 m high in the
+//   court (cut down in 1825, gone by 1834); hall 13 x 13 m. It fills its
 //   plot to the lines, so leave a lane of 3 m all round. It needs a plot of its own: it stands at the same time as
 //   domed-mosque, mosque-school and mosque-cinema. Best on the edge of the town, away from the market. No end.
 // mosque-school, from 1831, and mosque-cinema, from 1937. THE SAME BUILDING as domed-mosque: only on its plot, same place and
