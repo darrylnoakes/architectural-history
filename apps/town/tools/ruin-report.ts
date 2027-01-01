@@ -6,6 +6,10 @@
 //     triangle count and the sum of every building as they were: compare two runs with diff.
 //   cd apps/town && npx tsx tools/ruin-report.ts <region> <lineage> <building>
 //     the pieces of one building, largest first, with the fate of each
+//   cd apps/town && npx tsx tools/ruin-report.ts <region> [lineage] --tall
+//     pieces that may be solid ground and are not marked so: broad, squat, taller than a man, standing on
+//     the ground, and cut down like a wall in the ruin. Rock, a bank, a mound or a filled podium among
+//     them wants `b.solid(...)`; the body of a house does not.
 import * as THREE from 'three';
 import { construct, type Built, type Region } from '@ah/kit';
 import england from '@ah/england';
@@ -20,7 +24,8 @@ import israel from '@ah/israel';
 import greece from '@ah/greece';
 
 const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt, israel, greece };
-const [regionId, onlyLineage, onlyStage] = process.argv.slice(2);
+const tall = process.argv.includes('--tall');
+const [regionId, onlyLineage, onlyStage] = process.argv.slice(2).filter((x) => !x.startsWith('--'));
 const region = regions[regionId];
 if (!region) {
   console.error(`usage: ruin-report <${Object.keys(regions).join('|')}> [lineage] [building]`);
@@ -51,7 +56,7 @@ function tally(b: Built) {
     const n = pos.length / 3;
     tris += n / 3;
     for (let i = 0; i < n; i++) {
-      const z = ruin[i * 3 + 2];
+      const z = ruin[i * 4 + 2];
       if (z === GONE) loose += 1 / 3;
       else if (z === SLAB) slab += 1 / 3;
       else if (z === WHOLE) lasting += 1 / 3;
@@ -76,17 +81,39 @@ function pieces(b: Built) {
       const box = new THREE.Box3();
       const v = new THREE.Vector3();
       for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
-      const z = ruin[p.start * 3 + 2];
+      const z = ruin[p.start * 4 + 2], base = ruin[p.start * 4 + 3];
       const fate = z === GONE ? 'gone' : z === SLAB ? 'slab, gone' : z === WHOLE ? 'whole' : z === MASS ? 'mass, not cut' : z > 0 ? `small, foot ${(z / 100).toFixed(2)}` : `fabric, foot ${(Math.max(0, -z - 1) / 100).toFixed(2)}`;
+      const on = base ? `, on ${(base / 100).toFixed(2)}` : '';
       const s = box.getSize(new THREE.Vector3());
       const col = m.geometry.attributes.color.array as Float32Array;
       const hex = [0, 1, 2].map((k) => Math.round(Math.min(1, Math.sqrt(col[p.start * 3 + k])) * 255).toString(16).padStart(2, '0')).join('');
       rows.push(
-        `${String(p.count / 3).padStart(5)} tris  ${s.x.toFixed(1).padStart(5)} × ${s.y.toFixed(1).padStart(5)} × ${s.z.toFixed(1).padStart(5)}  y ${box.min.y.toFixed(2).padStart(6)}..${box.max.y.toFixed(2).padStart(6)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  ${m.userData.kind} #${hex}  ${fate}`,
+        `${String(p.count / 3).padStart(5)} tris  ${s.x.toFixed(1).padStart(5)} × ${s.y.toFixed(1).padStart(5)} × ${s.z.toFixed(1).padStart(5)}  y ${box.min.y.toFixed(2).padStart(6)}..${box.max.y.toFixed(2).padStart(6)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  ${m.userData.kind} #${hex}  ${fate}${on}`,
       );
     }
   }
   rows.sort((a, c) => parseInt(c) - parseInt(a));
+  return rows;
+}
+
+/** Pieces that are cut like walls but have the build of solid ground. */
+function tallOnes(b: Built): string[] {
+  const rows: string[] = [];
+  for (const m of meshes(b)) {
+    const pos = m.geometry.attributes.position.array as Float32Array;
+    const ruin = m.geometry.attributes.ruin.array as Int16Array;
+    const col = m.geometry.attributes.color.array as Float32Array;
+    for (const p of b.parts.filter((q) => q.kind === m.userData.kind)) {
+      const z = ruin[p.start * 4 + 2];
+      if (z === GONE || z === SLAB || z === WHOLE || z === MASS) continue;
+      const box = new THREE.Box3(), v = new THREE.Vector3();
+      for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
+      const s = box.getSize(new THREE.Vector3()), least = Math.min(s.x, s.z);
+      if (box.min.y > 0.5 || s.y <= 1.7 || least < 3 || s.y > 0.9 * least) continue;
+      const hex = [0, 1, 2].map((k) => Math.round(Math.min(1, Math.sqrt(col[p.start * 3 + k])) * 255).toString(16).padStart(2, '0')).join('');
+      rows.push(`    ${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)}  y ${box.min.y.toFixed(2)}..${box.max.y.toFixed(2)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  #${hex}  ${p.count / 3} tris`);
+    }
+  }
   return rows;
 }
 
@@ -95,6 +122,11 @@ for (const lineage of region.lineages) {
   for (const stage of lineage.stages) {
     const def = stage.def;
     if (onlyStage && def.id !== onlyStage) continue;
+    if (tall) {
+      const rows = tallOnes(construct(def, 1, 0, false));
+      if (rows.length) console.log(`${lineage.id}/${def.id}\n${rows.join('\n')}`);
+      continue;
+    }
     for (const variant of onlyStage ? [0] : [0, 1]) {
       const built = construct(def, 1, variant, false);
       if (onlyStage) {
