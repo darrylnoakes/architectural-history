@@ -117,7 +117,7 @@ export function pond(b: Builder, outline: Pt[], o: PondOpts = {}): void {
 
 /** One rock: a chunky low-poly lump, centred on `at`. */
 export function rock(b: Builder, at: Vec3, r: number, stretch: Vec3, rotY: number, color: number = P.taihuStone): void {
-  b.blob(r, color, { at, stretch, rotY, detail: 0 });
+  b.solid(() => { b.blob(r, color, { at, stretch, rotY, detail: 0 }); });
 }
 
 /**
@@ -837,9 +837,14 @@ export function mingGarden(b: Builder, keep: GardenParts = {}): void {
   slabPath(b, [-8.4, -9.4], [-8.6, -17.6], { w: 1.0, step: 0.8 });
   b.box(1.4, 0.2, 2.4, tint(P.taihuStone, -0.05), { at: [-8.5, 2.0, -13.2] });
   // the pavilion on the east mass, reached by rough steps
-  b.box(2.6, 2.1, 2.6, tint(P.taihuStone, -0.06), { at: [-4.6, 0, -13.6] });
+  // the stone core under the pavilion
+  b.solid(() => {
+    b.box(2.6, 2.1, 2.6, tint(P.taihuStone, -0.06), { at: [-4.6, 0, -13.6] });
+  });
   pavilion(b, { at: [-4.6, 2.1, -13.6], w: 2.2, sides: 6, colH: 2.3, rise: 1.5, upturn: 0.6, overhang: 0.7, floor: 0.12, seats: true });
-  for (let i = 0; i < 4; i++) b.box(1.0, 0.35 + i * 0.42, 0.5, tint(P.taihuStone, -0.03), { at: [-6.3 + i * 0.1, 0, -11.6 + i * 0.25] });
+  b.solid(() => {
+    for (let i = 0; i < 4; i++) b.box(1.0, 0.35 + i * 0.42, 0.5, tint(P.taihuStone, -0.03), { at: [-6.3 + i * 0.1, 0, -11.6 + i * 0.25] });
+  });
   pine(b, -12.6, 2.6, -13.2, 5.2, 7);
   bamboo(b, -16.6, -12.6, 1.3, 1.6, 8, 21, 5.0);
 

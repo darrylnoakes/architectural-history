@@ -92,9 +92,11 @@ export const fridayMosque: BuildingDef = {
 
     // ================================================================ the plinth and its shops
     const L = Z1 - Z0, zm = (Z0 + Z1) / 2;
-    b.box(X * 2, C - 0.25, L, tint(stone, -0.02), { at: [0, 0, zm] });
-    b.box(X * 2 + 0.3, 0.25, L + 0.3, frame, { at: [0, C - 0.25, zm] });
-    b.box(X * 2 - 0.8, 0.03, L - 0.8, tint(P.ghatStone, 0.1), { at: [0, C, zm] });
+    b.solid(() => {
+      b.box(X * 2, C - 0.25, L, tint(stone, -0.02), { at: [0, 0, zm] });
+      b.box(X * 2 + 0.3, 0.25, L + 0.3, frame, { at: [0, C - 0.25, zm] });
+      b.box(X * 2 - 0.8, 0.03, L - 0.8, tint(P.ghatStone, 0.1), { at: [0, C, zm] });
+    });
     b.deck(X * 2, L, C, { at: [0, 0, zm] });
     b.collider(1.0, 1.0, { at: [MX, 0, MZ[0]] }); // the court itself is open; solid parts follow
     const shopX = [8.6, 12.2, 15.8, 19.4, 23.0], shopZ = [-24, -19, -14, -9, -4, 1, 6, 11, 16];
@@ -105,14 +107,16 @@ export const fridayMosque: BuildingDef = {
     // the stone ledge where the shopkeepers sit
     b.sym((s) => b.box(17.4, 0.45, 0.8, P.ghatStone, { at: [s * 15.8, 0, Z1 + 0.4] }));
     b.sym((s) => b.box(0.8, 0.45, 43.4, P.ghatStone, { at: [s * (X + 0.4), 0, -4] }));
-    shop([...shopX.map((x) => -x), ...shopX], [0, 0, Z1], '+z');
-    shop(shopZ.map((z) => -z), [X, 0, 0], '+x');
-    shop(shopZ, [-X, 0, 0], '-x');
-    flat(b, [-22, -16.5, -11, -5.5, 0, 5.5, 11, 16.5, 22].map((x) => archOutline(x, 0.4, 3.6, 2.9)), frame, { at: [0, 0, Z0], facing: '-z' });
+    b.solid(() => {
+      shop([...shopX.map((x) => -x), ...shopX], [0, 0, Z1], '+z');
+      shop(shopZ.map((z) => -z), [X, 0, 0], '+x');
+      shop(shopZ, [-X, 0, 0], '-x');
+      flat(b, [-22, -16.5, -11, -5.5, 0, 5.5, 11, 16.5, 22].map((x) => archOutline(x, 0.4, 3.6, 2.9)), frame, { at: [0, 0, Z0], facing: '-z' });
+    });
 
     // the steps, between sloping side walls
     const stairZ = Z1 + 8.4;
-    climb(b, 9, C, Z1, stairZ, 20, P.ghatStone);
+    b.solid(() => climb(b, 9, C, Z1, stairZ, 20, P.ghatStone));
     b.sym((s) => b.extrude([[Z1, 0], [stairZ, 0], [stairZ, 0.7], [Z1 + 0.8, C + 0.75], [Z1, C + 0.75]], 0.6, wall, { at: [s * 4.8, 0, 0], rotY: -Math.PI / 2 }));
     b.sym((s) => b.collider(0.6, 8.4, { at: [s * 4.8, 0, Z1 + 4.2] }));
 

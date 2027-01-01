@@ -17,7 +17,7 @@ const ROUGH = mix(P.ishigaki, P.sandstone, 0.35);
 function tower(b: Builder) {
   const roof = { color: TILE, ridgeColor: RIDGE, soffit: TIMBER, ribs: 1.5 };
   const [W1, D1, W2, D2] = [17, 14.4, 14.6, 12];
-  b.stoneBase(W1 + 0.5, D1 + 0.5, BASE, ROUGH, { style: 'nozura', batter: 1.35, curve: 0.25, stone: 1.6, moss: P.ishigakiMoss, seed: 2 });
+  b.solid(() => { b.stoneBase(W1 + 0.5, D1 + 0.5, BASE, ROUGH, { style: 'nozura', batter: 1.35, curve: 0.25, stone: 1.6, moss: P.ishigakiMoss, seed: 2 }); });
   b.group({ at: [0, BASE, 0] }, () => {
     // first storey: planks from sill to eave
     b.box(W1, 4.2, D1, BOARD, { jitter: false });
@@ -135,12 +135,12 @@ export const stoneCastle: BuildingDef = {
   build(b) {
     const ground = mix(P.gravel, P.earth, 0.45);
     const stone = { style: 'nozura' as const, moss: P.ishigakiMoss, curve: 0.2 };
-    b.stoneBase(74, 32, LOW, ROUGH, { at: [0, 0, 10], ...stone, batter: 1.4, stone: 1.7, top: ground });
-    b.stoneBase(62, 35, HIGH, ROUGH, { at: [1, 0, -25.5], ...stone, batter: 2.2, stone: 2.0, top: tint(ground, 0.03), seed: 6 });
+    b.solid(() => { b.stoneBase(74, 32, LOW, ROUGH, { at: [0, 0, 10], ...stone, batter: 1.4, stone: 1.7, top: ground }); });
+    b.solid(() => { b.stoneBase(62, 35, HIGH, ROUGH, { at: [1, 0, -25.5], ...stone, batter: 2.2, stone: 2.0, top: tint(ground, 0.03), seed: 6 }); });
     // the stair from the road, and the one up to the tower's terrace
-    flight(b, 6.5, 0, LOW, 8.6, 11, tint(ROUGH, 0.04), [GX, 0, 34.8]);
+    b.solid(() => { flight(b, 6.5, 0, LOW, 8.6, 11, tint(ROUGH, 0.04), [GX, 0, 34.8]); });
     b.box(7.2, 0.07, 12.5, mix(P.gravel, P.earth, 0.3), { at: [GX, 0, 41], jitter: false });
-    flight(b, 4.4, LOW, HIGH, 7.4, 12, tint(ROUGH, 0.03), [-12, 0, -0.8]);
+    b.solid(() => { flight(b, 4.4, LOW, HIGH, 7.4, 12, tint(ROUGH, 0.03), [-12, 0, -0.8]); });
 
     b.group({ at: TOWER }, () => tower(b));
     b.collider(19.4, 16.8, { at: [TOWER[0], 0, TOWER[2]] });

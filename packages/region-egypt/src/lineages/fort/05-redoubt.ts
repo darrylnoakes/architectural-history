@@ -19,8 +19,10 @@ function build(b: Builder) {
   const out = LINE.map(([x, z]): Pt => [x, z]);
   lineWall(Ditch, out, [[0.95, 0.03], [2.7, 0.03]]);
   lineWall(Glacis, out, [[2.7, 0], [3.1, 0.95], [5, 0.02]]);
-  Face.add(b, P.mudBrickEgypt);
-  Bank.add(b, earth);
+  b.solid(() => {
+    Face.add(b, P.mudBrickEgypt);
+    Bank.add(b, earth);
+  });
   Ditch.add(b, tint(P.floodSilt, 0.06));
   Glacis.add(b, tint(P.desertGravel, -0.02));
 

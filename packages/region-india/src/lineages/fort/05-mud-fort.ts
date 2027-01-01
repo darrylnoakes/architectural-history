@@ -47,8 +47,10 @@ function build(b: Builder) {
   // ---- the outer wall, with its own round bastions
   const O = new Bag(), I = new Bag(), G = new Bag();
   ringWall(O, OX, OZ, OUT, { gaps: { '+z': [GO] } });
-  O.add(b, tint(mud, 0.02));
-  for (const [x, z] of [[-OX, OZ], [OX, OZ], [OX, -OZ], [-OX, -OZ]] as Pt[]) b.cyl(3, 4.7, tint(mud, 0.02), { at: [x * 0.985, 0, z * 0.985], rTop: 2.1, segs: 12 });
+  b.solid(() => {
+    O.add(b, tint(mud, 0.02));
+    for (const [x, z] of [[-OX, OZ], [OX, OZ], [OX, -OZ], [-OX, -OZ]] as Pt[]) b.cyl(3, 4.7, tint(mud, 0.02), { at: [x * 0.985, 0, z * 0.985], rTop: 2.1, segs: 12 });
+  });
   for (const s of ['+z', '+x', '-z', '-x'] as const) {
     const { f, hl } = sideOf(OX, OZ, s);
     for (const [x0, x1] of (s === '+z' ? [[-hl + 3, GO[0] - 1], [GO[1] + 1, hl - 3]] : [[-hl + 3, hl - 3]]) as Pt[]) gullies(G, f, x0, x1, 3.9, (y) => 1.7 - y * 0.31, Math.round((x1 - x0) / 2.6), 5 + Math.round(x0));
@@ -60,7 +62,7 @@ function build(b: Builder) {
 
   // ---- the inner wall, 6 m thick at the foot, and its fat round bastions
   ringWall(I, X, Z, INN, { gaps: { '+z': [GI] } });
-  I.add(b, mud);
+  b.solid(() => I.add(b, mud));
   const face = (y: number) => 3 - (y * 1.35) / (H + 0.9);
   for (const s of ['+z', '+x', '-z', '-x'] as const) {
     const { f, hl } = sideOf(X, Z, s);
@@ -72,7 +74,7 @@ function build(b: Builder) {
   }
   const bast: [number, number, number, number][] = [[-X, Z, 4.6, 9.6], [X, Z, 4.6, 9.6], [X, -Z, 4.6, 9.6], [-X, -Z, 4.6, 9.6], [-6.4, Z + 1, 3.9, 9], [0, -Z - 1, 3.9, 9], [X + 1, 0, 3.9, 9], [-X - 1, 0, 3.9, 9]];
   for (const [i, [x, z, r, h]] of bast.entries()) {
-    b.lathe([[r, 0], [r * 0.8, h * 0.62], [r * 0.7, h], [r * 0.7, h + 0.95], [r * 0.58, h + 0.95], [r * 0.58, h], [0, h]], i % 2 ? tint(mud, 0.015) : mud, { at: [x, 0, z], segs: 14, jitter: false });
+    b.solid(() => b.lathe([[r, 0], [r * 0.8, h * 0.62], [r * 0.7, h], [r * 0.7, h + 0.95], [r * 0.58, h + 0.95], [r * 0.58, h], [0, h]], i % 2 ? tint(mud, 0.015) : mud, { at: [x, 0, z], segs: 14, jitter: false }));
     const a = Math.atan2(x, z);
     for (let k = -2; k <= 2; k++) gullies(G, fr([x, 0, z], a + k * 0.55), -0.6, 0.6, h * 0.95, (y) => (y < h * 0.62 ? r * (1 - (0.2 * y) / (h * 0.62)) : r * (0.8 - (0.1 * (y - h * 0.62)) / (h * 0.38))) * 0.985, 1, i * 9 + k + 3);
     if (i < 4) {
@@ -82,7 +84,7 @@ function build(b: Builder) {
       b.panel(0.65, 1.45, P.oakDark, { at: [x - Math.sin(a) * 1.3, h, z - Math.cos(a) * 1.3], facing: a + Math.PI, depth: 0.04 });
     } else if (i < 6) gun(b, [x, h, z + (z > 0 ? 0.6 : -0.6)], z > 0 ? 0 : Math.PI);
   }
-  G.add(b, dark);
+  b.solid(() => G.add(b, dark));
 
   // ---- the gate through the inner wall: brick, a cusped arch in a frame, a room over it
   const gx = (GI[0] + GI[1]) / 2;

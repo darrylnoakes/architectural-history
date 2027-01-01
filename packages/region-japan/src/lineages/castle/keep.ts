@@ -33,7 +33,7 @@ export function keep(b: Builder, k: KeepLook) {
   const { base, w, d, eave } = KEEP;
   const [W1, W2, W3] = w;
   const [D1, D2, D3] = d;
-  b.stoneBase(W1 + 0.4, D1 + 0.4, base, ROCK, { batter: 1.15, stone: 1.5, curve: 0.5, style: 'nozura', moss: P.ishigakiMoss });
+  b.solid(() => { b.stoneBase(W1 + 0.4, D1 + 0.4, base, ROCK, { batter: 1.15, stone: 1.5, curve: 0.5, style: 'nozura', moss: P.ishigakiMoss }); });
 
   b.group({ at: [0, base, 0] }, () => {
     const wallOpt = { jitter: false as const, glow: k.lit };
@@ -85,7 +85,7 @@ export function keep(b: Builder, k: KeepLook) {
   // ---- the attached turret (tsuke-yagura) and the gallery turret (tamon-yagura) before it
   const roof = { color: k.tile, ridgeColor: k.tileOld, soffit: P.shikkui };
   const small = { ridgeColor: k.tileOld, wall: k.wall };
-  b.stoneBase(6.4, 8.4, base, ROCK, { at: [-14.3, 0, -1.5], batter: 1.1, stone: 1.6, curve: 0.5, style: 'nozura', moss: P.ishigakiMoss, seed: 3 });
+  b.solid(() => { b.stoneBase(6.4, 8.4, base, ROCK, { at: [-14.3, 0, -1.5], batter: 1.1, stone: 1.6, curve: 0.5, style: 'nozura', moss: P.ishigakiMoss, seed: 3 }); });
   b.group({ at: [-14.1, base, -1.5] }, () => {
     b.box(8.4, 2.95, 7.8, k.wall, { at: [0.6, 0, 0], jitter: false, glow: k.lit });
     boarding(b, 6.2, 7.8, 1.0, [-0.5, 0, 0], { step: 1.6, sides: ['+z', '-z', '-x'] });
@@ -93,7 +93,7 @@ export function keep(b: Builder, k: KeepLook) {
     shuttered(b, [-1.4], 1.1, 1.0, [0, 1.05, -3.9], '-z');
     irimoya(b, 6.4, 7.8, 2.3, [-0.4, 2.95, 0], roof, { ridge: 'z', overhang: 0.95, gableAt: 0.3, wall: k.wall });
   });
-  b.stoneBase(4.6, 12.4, 2.0, ROCK, { at: [-15.1, 0, 8.6], batter: 0.6, stone: 1.5, curve: 0.4, style: 'nozura', moss: P.ishigakiMoss, seed: 4, only: ['+z', '+x', '-x'] });
+  b.solid(() => { b.stoneBase(4.6, 12.4, 2.0, ROCK, { at: [-15.1, 0, 8.6], batter: 0.6, stone: 1.5, curve: 0.4, style: 'nozura', moss: P.ishigakiMoss, seed: 4, only: ['+z', '+x', '-x'] }); });
   b.group({ at: [-15.1, 2.0, 8.6] }, () => {
     b.box(4.2, 2.9, 12.2, k.wall, { jitter: false, glow: k.lit });
     boarding(b, 4.2, 12.2, 1.0, [0, 0, 0], { step: 1.6, sides: ['+z', '+x', '-x'] });

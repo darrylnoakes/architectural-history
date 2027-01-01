@@ -112,38 +112,42 @@ export const theatreAmphitheatre: BuildingDef = {
     const sand = tint(P.sand, 0.02);
     const tile = tint(P.romanTile, b.range(-0.03, 0.02));
 
-    // ------------------------------------------------ the cavea: seats, outer wall, podium, in three pieces between the gates
-    b.group({ at: C, scale: [1, 1, SZ] }, () => {
-      for (const [start, sweep] of PIECES) {
-        const segs = Math.max(4, Math.round(sweep / ((6 * Math.PI) / 180)));
-        b.lathe(SEATS, seats, { start, sweep, segs, jitter: false });
-        b.lathe([[18.6, TOP_Y], [18.6, WALL_TOP], [R_OUT, WALL_TOP], [R_OUT, 0]], wall, { start, sweep, segs, jitter: false });
-        b.lathe([[R_ARENA, 0], [R_ARENA, PODIUM]], stone, { start, sweep, segs, jitter: false });
-        // courses of brick on the outer face
-        for (const y of [1.9, 4.5, 7.1]) {
-          b.lathe([[R_OUT + 0.04, y], [R_OUT + 0.04, y + 0.32]], brick, { start, sweep, segs, jitter: false });
+    // an earth bank under stone seats, held in by walls: none of it falls
+    b.solid(() => {
+      // ------------------------------------------------ the cavea: seats, outer wall, podium, in three pieces between the gates
+      b.group({ at: C, scale: [1, 1, SZ] }, () => {
+        for (const [start, sweep] of PIECES) {
+          const segs = Math.max(4, Math.round(sweep / ((6 * Math.PI) / 180)));
+          b.lathe(SEATS, seats, { start, sweep, segs, jitter: false });
+          b.lathe([[18.6, TOP_Y], [18.6, WALL_TOP], [R_OUT, WALL_TOP], [R_OUT, 0]], wall, { start, sweep, segs, jitter: false });
+          b.lathe([[R_ARENA, 0], [R_ARENA, PODIUM]], stone, { start, sweep, segs, jitter: false });
+          // courses of brick on the outer face
+          for (const y of [1.9, 4.5, 7.1]) {
+            b.lathe([[R_OUT + 0.04, y], [R_OUT + 0.04, y + 0.32]], brick, { start, sweep, segs, jitter: false });
+          }
+          // the coping on the podium
+          b.lathe([[R_ARENA - 0.12, PODIUM], [R_ARENA - 0.12, PODIUM + 0.18], [R_ARENA + 0.3, PODIUM + 0.18]], tint(stone, 0.04), {
+            start,
+            sweep,
+            segs,
+            jitter: false,
+          });
         }
-        // the coping on the podium
-        b.lathe([[R_ARENA - 0.12, PODIUM], [R_ARENA - 0.12, PODIUM + 0.18], [R_ARENA + 0.3, PODIUM + 0.18]], tint(stone, 0.04), {
-          start,
-          sweep,
-          segs,
-          jitter: false,
-        });
-      }
-      // arena floor
-      b.lathe([[0, 0.03], [R_ARENA, 0.03]], sand, { segs: 36, jitter: false });
-    });
-    // the cut ends of the cavea: at the stage and either side of the two gate passages
-    const cap: Pt[] = [[R_ARENA, 0], ...SEATS, [18.6, WALL_TOP], [R_OUT, WALL_TOP], [R_OUT, 0]];
-    for (const a of [HALF, -HALF, GATE - GAP, GATE + GAP, -GATE - GAP, -GATE + GAP]) latheCap(b, cap, a, wall, C, SZ);
+        // arena floor
+        b.lathe([[0, 0.03], [R_ARENA, 0.03]], sand, { segs: 36, jitter: false });
+      });
+      // the cut ends of the cavea: at the stage and either side of the two gate passages
+      const cap: Pt[] = [[R_ARENA, 0], ...SEATS, [18.6, WALL_TOP], [R_OUT, WALL_TOP], [R_OUT, 0]];
+      for (const a of [HALF, -HALF, GATE - GAP, GATE + GAP, -GATE - GAP, -GATE + GAP]) latheCap(b, cap, a, wall, C, SZ);
 
-    // buttress pilasters round the outer wall
-    for (let deg = -104; deg <= 104; deg += 13) {
-      const a = (deg * Math.PI) / 180;
-      if (Math.abs(Math.abs(a) - GATE) < GAP + 0.05) continue;
-      b.box(0.8, WALL_TOP - 0.2, 0.36, tint(wall, 0.03), { at: at(R_OUT + 0.14, a, 0), rotY: a });
-    }
+      // buttress pilasters round the outer wall
+      for (let deg = -104; deg <= 104; deg += 13) {
+        const a = (deg * Math.PI) / 180;
+        if (Math.abs(Math.abs(a) - GATE) < GAP + 0.05) continue;
+        b.box(0.8, WALL_TOP - 0.2, 0.36, tint(wall, 0.03), { at: at(R_OUT + 0.14, a, 0), rotY: a });
+      }
+    });
+
     // vomitoria: doors in the outer wall and their mouths among the seats
     for (const deg of [-78, -52, -26, 0, 26, 52, 78]) {
       const a = ((deg + 6.5) * Math.PI) / 180;

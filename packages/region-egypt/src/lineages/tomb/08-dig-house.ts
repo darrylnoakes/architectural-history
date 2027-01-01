@@ -90,7 +90,7 @@ export const digHouse: BuildingDef = {
     heap(S, 5.0, 9.5, 2.0, [13.6, 0, -8.4], 0.05, 1);
     heap(S2, 3.6, 3.4, 1.2, [13.4, 0, -2.2], 0.4, 2);
     heap(S2, 6.0, 1.9, 0.8, [-8.0, 0, -15.9], 0, 3);
-    S.put(b, tint(P.desertSand, -0.03));
+    b.solid(() => S.put(b, tint(P.desertSand, -0.03)));
     S2.put(b, tint(P.desertGravel, 0.04));
 
     // ---- the house: six rooms side by side under vaults, a kitchen with a flat roof at the end

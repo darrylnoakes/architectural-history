@@ -18,13 +18,13 @@ function basin(b: Builder): void {
   b.box(HX * 2 - 0.4, 0.04, HZ - 1.9, P.water, { at: [0, WATER - 0.04, (-HZ - 1.9) / 2], mat: 'glass', jitter: false });
   const st = { style: 'uchikomi' as const, batter: 0.28, stone: 2.0, moss: P.ishigakiMoss, top: mix(P.ishigaki, P.earth, 0.35) };
   // the quay: its battered face down to the bed; the top 2 m deep covers the slope of the cut
-  b.stoneBase(HX * 2, 2.4, -BED, P.ishigaki, { at: [0, BED, QUAY + 1.2], only: ['-z'], ...st, seed: 2 });
+  b.solid(() => { b.stoneBase(HX * 2, 2.4, -BED, P.ishigaki, { at: [0, BED, QUAY + 1.2], only: ['-z'], ...st, seed: 2 }); });
   // the back mole in two lengths, and the end moles
   const back = (x0: number, x1: number, seed: number) =>
-    b.stoneBase(x1 - x0, MOLE - 0.55, -BED + 0.25, P.ishigaki, { at: [(x0 + x1) / 2, BED, -HZ + MOLE / 2], only: ['+z', '-z'], ...st, seed });
+    b.solid(() => { b.stoneBase(x1 - x0, MOLE - 0.55, -BED + 0.25, P.ishigaki, { at: [(x0 + x1) / 2, BED, -HZ + MOLE / 2], only: ['+z', '-z'], ...st, seed }); });
   back(-HX, MOUTH[0], 3);
   back(MOUTH[1], HX, 4);
-  b.sym((s) => b.stoneBase(HZ - 2 - MOLE + 0.6, MOLE - 0.3, -BED + 0.25, P.ishigaki, { at: [s * (HX - MOLE / 2 + 0.1), BED, (QUAY - HZ + MOLE) / 2], rotY: (-s * Math.PI) / 2, only: ['+z'], ...st, seed: 6 + s }));
+  b.solid(() => { b.sym((s) => b.stoneBase(HZ - 2 - MOLE + 0.6, MOLE - 0.3, -BED + 0.25, P.ishigaki, { at: [s * (HX - MOLE / 2 + 0.1), BED, (QUAY - HZ + MOLE) / 2], rotY: (-s * Math.PI) / 2, only: ['+z'], ...st, seed: 6 + s })); });
   // the rounded, armoured ends of the mole at the mouth
   for (const [x, s] of [[MOUTH[0], 1], [MOUTH[1], -1]] as const) b.cyl(1.35, -BED + 0.28, tint(P.ishigaki, 0.04), { at: [x - s * 0.15, BED, -HZ + 1.36], rTop: 1.0, segs: 8 });
   // coping stones along the quay, and mooring posts

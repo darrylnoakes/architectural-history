@@ -73,7 +73,7 @@ export const buriedTemple: BuildingDef = {
     const S = new Tri();
     for (let i = 0; i < 9; i++) { const y = 5.4 + i * 0.36, z = -1.4 - i * 0.62; S.box((u, v, w) => [14.6 - i * 0.28 + u, v, z + w], -1.0, 1.0, 3.6, y, -0.36, 0.36); }
     S.box((u, v, w) => [11.2 + u, v, -7.6 + w], -2.6, 2.6, 6.6, 8.3, -1, 1);
-    S.put(b, tint(P.silsilaSandstone, -0.05));
+    b.solid(() => S.put(b, tint(P.silsilaSandstone, -0.05)));
     // ---- animals, trees, a stand of jars by the way in
     donkey(b, [-3.4, G(-3.4, 19.4), 19.4], 0.6, { panniers: true });
     waterJars(b, [4.6, G(4.6, 21.4) - 0.05, 21.4], -0.3, { n: 2, roof: true });

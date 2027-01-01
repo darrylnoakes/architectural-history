@@ -57,7 +57,7 @@ export const closedTemple: BuildingDef = {
     bank(13, 12.8, 13, 0.4, 1.5, [1, 0], 4, 5);
     bank(-28.9, 12, -28.9, -12, 1.9, [1, 0], 6, 6);
     bank(28.9, 34, 28.9, 10, 1.4, [-1, 0], 5, 7);
-    S.put(b, P.desertSand);
+    b.solid(() => S.put(b, P.desertSand));
     // ---- houses against the temple and in the old priests' yard
     V.room(-14.6, 0, -4, 5.4, 4.6, 2.7, -a, mud, { win: 1 }).room(-14.7, 0, -9.6, 5, 4.8, 2.5, -a, pale, { win: 1 }).room(-14.6, 0, -15, 5, 4.6, 5.2, -a, mud, { win: 2 }).room(-14.8, 0, -28, 6, 5, 2.6, -a, pale, { win: 2 });
     V.room(-25.4, 0, -33, 6, 6, 5.4, a, mud, { win: 2 }).room(-25.4, 0, -26.4, 6, 6, 2.8, a, pale, { win: 2 }).room(-25.2, 0, -18, 7, 6, 2.8, a, mud, { win: 2 }).room(-25.4, 0, -9, 5, 6, 2.6, a, pale, { ruin: true });

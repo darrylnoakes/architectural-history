@@ -1399,6 +1399,9 @@ export class Builder {
    *   Only walls break down.
    * - Whatever stands on solid ground is measured from its top, so a column on a podium is a stump
    *   on the podium. What a standing piece carries is measured from the same ground as the piece.
+   *   Solid ground must be under the piece, not only at its corners: under three quarters of a floor,
+   *   half of a wall. A deck between two banks spans the gap and falls. A small piece also stands on
+   *   a low base that outlasts the cut (a strip of stylobate, a kerb).
    * - Upstairs, floors and flat roofs go, and so do roof coverings (whatever is nearly all slope) and
    *   long timbers that do not stand upright or lie on standing fabric. Whatever else is upstairs
    *   stays only if something that still stands carries it: a piece that stood on a floor, on a roof
@@ -1466,6 +1469,28 @@ export class Builder {
     };
     const solid = (p: Piece) => { p.mark = RUIN_MASS; p.flat = flatTop(p); carry(p); };
     /**
+     * Points spread under a piece (x, z pairs): along every edge at its foot and in the middle of every
+     * face of its underside. Its corners alone do not say what is under the length of it.
+     */
+    const underside = (p: Piece): number[] => {
+      const pos = p.g.attributes.position.array as Float32Array, top = p.bb.min.y + 0.12, all: number[] = [];
+      for (let o = 0; o + 8 < pos.length; o += 9) {
+        let low = 0;
+        for (let v = 0; v < 3; v++) {
+          const a = o + v * 3, c = o + ((v + 1) % 3) * 3;
+          if (pos[a + 1] > top) continue;
+          low++;
+          if (pos[c + 1] > top) continue;
+          for (const t of [0.25, 0.5, 0.75]) all.push(pos[a] + (pos[c] - pos[a]) * t, pos[a + 2] + (pos[c + 2] - pos[a + 2]) * t);
+        }
+        if (low === 3) all.push((pos[o] + pos[o + 3] + pos[o + 6]) / 3, (pos[o + 2] + pos[o + 5] + pos[o + 8]) / 3);
+      }
+      if (all.length <= 240) return all;
+      const few: number[] = [], skip = Math.ceil(all.length / 240);
+      for (let k = 0; k < all.length / 2; k += skip) few.push(all[k * 2], all[k * 2 + 1]);
+      return few;
+    };
+    /**
      * The solid ground a piece stands on or in (a platform, a podium, rock): how high its top is under
      * the piece, how much of the piece's foot is over it, and whether its middle is. Nothing (`share`
      * 0) if less than half of the foot is over solid ground.
@@ -1494,7 +1519,16 @@ export class Builder {
         const y = at(pos[i * 3], pos[i * 3 + 2]);
         if (y > -Infinity) { on++; if (y < low) low = y; }
       }
-      return on > 0 && on * 2 >= feet ? { base: low, share: on / feet, mid: mid > -Infinity } : { base: 0, share: 0, mid: false };
+      if (on === 0 || on * 2 < feet) return { base: 0, share: 0, mid: false };
+      // and under the whole of its underside, not only at its corners: a deck that rests on a bank at
+      // each end spans the gap between them, it does not stand on them
+      const under = underside(p);
+      let held = 0;
+      for (let k = 0; k < under.length; k += 2) if (at(under[k], under[k + 1]) > -Infinity) held++;
+      const faces = under.length / 2;
+      // a floor must lie on it nearly everywhere; a wall may stand half on it
+      if (held < (head - foot < 0.6 ? 0.75 : 0.5) * faces) return { base: 0, share: 0, mid: false };
+      return { base: low, share: faces ? Math.min(on / feet, held / faces) : on / feet, mid: mid > -Infinity };
     };
 
     /** What still stands and carries the piece, under it or beside it as a wall carries a window; nothing if it stood on a floor, a roof or the air. */
@@ -1519,6 +1553,23 @@ export class Builder {
         if (held * 2 < feet || held === 0) return null;
         let best: Piece | null = null, most = 0;
         for (const [q, k] of holders) if (k > most || (k === most && best && under(q) > under(best))) { best = q; most = k; }
+        // solid ground holds a piece up for good, so it must be under the piece, not only at its ends:
+        // a deck between two banks is carried by them as a beam is, and falls
+        const hold: Piece | null = best;
+        if (hold && hold.mark === RUIN_MASS) {
+          const under = underside(p);
+          let over = 0;
+          for (let k = 0; k < under.length; k += 2) {
+            // (where it comes up to the foot of the piece: the slope of a bank is not under a gallery on its crest)
+            if (surface(hold, under[k], under[k + 1], 0.7) >= foot - 0.35) over++;
+          }
+          const faces = under.length / 2;
+          if (over * 2 < faces) {
+            // then it is carried as any wall is, by the best of the walls under it
+            best = null; most = 0;
+            for (const [q, k] of holders) if (q.mark !== RUIN_MASS && k > most) { best = q; most = k; }
+          }
+        }
         return best;
       }
       const ok = (q: Piece) => {
@@ -1526,8 +1577,11 @@ export class Builder {
         if (q.note.roof === 'fill') return false;
         const inX = Math.min(cx - q.bb.min.x, q.bb.max.x - cx), inZ = Math.min(cz - q.bb.min.z, q.bb.max.z - cz);
         if (inX < -0.45 || inZ < -0.45) return false;
+        // rock and banks are not boxes: the slope of a bank is not under what stands out over it
+        if (q.mark === RUIN_MASS && !q.flat && surface(q, cx, cz, 0.45) < foot - 0.35) return false;
         // at one of its faces, or on its wall head; deep inside it stood on a floor or a roof, which is gone
-        return Math.min(inX, inZ) < 0.6 || ((q.small || q.mark === RUIN_MASS) && foot > q.bb.max.y - 0.35);
+        // (or on a low base that outlasts the cut: a strip of stylobate, a kerb, a plinth course)
+        return Math.min(inX, inZ) < 0.6 || ((q.small || q.mark === RUIN_MASS || q.bb.max.y - q.base <= 0.6) && foot > q.bb.max.y - 0.35);
       };
       let best: Piece | null = null;
       const see = (q: Piece) => { if (ok(q) && (!best || under(q) > under(best))) best = q; };

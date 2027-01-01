@@ -186,7 +186,7 @@ export const kunquPavilion: BuildingDef = {
 
     // ---- the east: a heap of Lake Tai rock with bamboo and a pine, a willow by the water
     for (const [x, z, r, sy] of [[11.0, -12.4, 1.6, 1.3], [13.6, -10.2, 1.3, 1.6], [9.0, -10.4, 1.0, 1.1], [12.2, -14.4, 1.2, 1.2], [14.2, -13.4, 0.9, 2.2]] as const) {
-      b.blob(r, tint(P.taihuStone, b.range(-0.05, 0.05)), { at: [x, r * 0.5 * sy, z], stretch: [1.1, sy, 0.95], rotY: b.rand() * 6, detail: 0 });
+      b.solid(() => { b.blob(r, tint(P.taihuStone, b.range(-0.05, 0.05)), { at: [x, r * 0.5 * sy, z], stretch: [1.1, sy, 0.95], rotY: b.rand() * 6, detail: 0 }); });
     }
     b.tree(7, { at: [9.4, 0, -14.6], kind: 'pine' });
     b.lasting(() => {

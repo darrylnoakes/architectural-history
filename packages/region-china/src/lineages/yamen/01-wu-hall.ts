@@ -92,11 +92,15 @@ export const wuHall: BuildingDef = {
     // layers of ramming on the platform's faces
     const PW = H.W / 2 + 2.6;
     const PD = H.D / 2 + 2.6;
-    for (let y = 0.45; y < BASE - 0.2; y += 0.45) {
-      b.sym((s) => f.rect(layer, [s * PW, 0, HZ], s > 0 ? '+x' : '-x', 0, y, PD * 2, 0.04, 0.01));
-      f.rect(layer, [0, 0, HZ - PD], '-z', 0, y, PW * 2, 0.04, 0.01);
-      b.sym((s) => f.rect(layer, [s * (PW + 2.1) / 2, 0, HZ + PD], '+z', 0, y, PW - 2.1, 0.04, 0.01));
-    }
+    b.solid(() => {
+      const faces = new Flat(b);
+      for (let y = 0.45; y < BASE - 0.2; y += 0.45) {
+        b.sym((s) => faces.rect(layer, [s * PW, 0, HZ], s > 0 ? '+x' : '-x', 0, y, PD * 2, 0.04, 0.01));
+        faces.rect(layer, [0, 0, HZ - PD], '-z', 0, y, PW * 2, 0.04, 0.01);
+        b.sym((s) => faces.rect(layer, [s * (PW + 2.1) / 2, 0, HZ + PD], '+z', 0, y, PW - 2.1, 0.04, 0.01));
+      }
+      faces.flush();
+    });
 
     // ---- two lesser halls at the foot of the platform, east and west, facing the yard
     b.sym((s) => {

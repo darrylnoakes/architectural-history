@@ -38,8 +38,10 @@ export function bank(b: Builder, foot: Rect, top: Rect, h: number, side: number,
   const S: number[] = [], C: number[] = [];
   for (let i = 0; i < 4; i++) quad(S, F[i], F[(i + 1) % 4], T[(i + 1) % 4], T[i]);
   quad(C, T[0], T[1], T[2], T[3]);
-  soup(b, S, side);
-  soup(b, C, over);
+  b.solid(() => {
+    soup(b, S, side);
+    soup(b, C, over);
+  });
 }
 
 /** A ramp along Z, w wide, from height y0 at z0 to y1 at z1, with a walkable surface in short lengths. */

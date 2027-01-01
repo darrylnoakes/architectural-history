@@ -117,9 +117,11 @@ export const porticoShacks: BuildingDef = {
     }
 
     // the fallen insula behind: a mound of rubble with stubs of brick wall, a garden dug into it
-    b.blob(5.0, mix(P.rubble, P.earth, 0.45), { at: [5.3, -0.6, -4.6], stretch: [1.4, 0.55, 0.6], detail: 1 });
-    b.blob(2.6, P.grassDry, { at: [8.6, 0.2, -5.4], stretch: [1.2, 0.5, 0.8], detail: 0 });
-    b.blob(3.0, mix(P.rubble, P.earth, 0.3), { at: [2.0, -0.4, 1.6], stretch: [1.6, 0.5, 0.6], detail: 0 });
+    b.solid(() => {
+      b.blob(5.0, mix(P.rubble, P.earth, 0.45), { at: [5.3, -0.6, -4.6], stretch: [1.4, 0.55, 0.6], detail: 1 });
+      b.blob(2.6, P.grassDry, { at: [8.6, 0.2, -5.4], stretch: [1.2, 0.5, 0.8], detail: 0 });
+      b.blob(3.0, mix(P.rubble, P.earth, 0.3), { at: [2.0, -0.4, 1.6], stretch: [1.6, 0.5, 0.6], detail: 0 });
+    });
     for (const [x, z, w, h] of [
       [1.2, -6.8, 4.0, 4.6],
       [8.8, -7.4, 3.0, 3.2],

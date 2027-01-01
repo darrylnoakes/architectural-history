@@ -134,8 +134,10 @@ export function embank(b: Builder, o: { x?: number; w: number; f: Line; z0: numb
     for (const k of [-1, 1]) quad(body, [x + k * X(a), foot(a), a], [x + k * X(c), foot(c), c], [x + (k * o.w) / 2, o.f(c), c], [x + (k * o.w) / 2, o.f(a), a]);
   }
   for (const z of [o.z0, o.z1]) quad(body, [x - X(z), foot(z), z], [x + X(z), foot(z), z], [x + o.w / 2, o.f(z), z], [x - o.w / 2, o.f(z), z]);
-  soup(b, body, o.color);
-  soup(b, top, o.top);
+  b.solid(() => {
+    soup(b, body, o.color);
+    soup(b, top, o.top);
+  });
 }
 
 /** Reeds in a clump on the bank or in the shallows. */

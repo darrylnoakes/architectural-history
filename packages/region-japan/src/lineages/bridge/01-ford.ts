@@ -54,7 +54,7 @@ export const ford: BuildingDef = {
       b.cyl(r, WATER + 0.3 - BED + 0.1, b.pick([P.ishigaki, P.fukiishi, tint(P.ishigaki, -0.06)]), { at: [x, BED - 0.1, z], rTop: r * 0.88, segs: 7, rotY: b.rand() * 3 });
       b.deck(0.9, 0.95, WATER + 0.3, { at: [x, 0, z] });
     }
-    b.cyl(1.25, 1.62, P.ishigaki, { at: [x0, BED - 0.1, -2.3], rTop: 0.95, segs: 7 });
+    b.solid(() => { b.cyl(1.25, 1.62, P.ishigaki, { at: [x0, BED - 0.1, -2.3], rTop: 0.95, segs: 7 }); });
     b.deck(1.7, 1.7, -0.88, { at: [x0, 0, -2.3] });
     // the log: one trunk from the boulder to the bank, its root end on the land
     const bark = mix(P.bark, P.sugiBoard, 0.3);

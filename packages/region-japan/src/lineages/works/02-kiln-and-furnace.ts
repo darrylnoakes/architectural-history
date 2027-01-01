@@ -44,10 +44,12 @@ export const kilnAndFurnace: BuildingDef = {
     const sec = (x: number, h: number, side: number): Vec3[] => [
       [x, 0, K.z + 2 + side], [x, h, K.z + 1.9], [x, h, K.z - 1.9], [x, 0, K.z - 2 - Math.min(side, 4.2)],
     ];
-    loft(b, [
-      sec(K.foot, 0, 0.2), sec(K.foot - 0.05, 0.25, 0.5), sec(5, (K.foot - 5) * slope, 2.1), sec(-1, (K.foot + 1) * slope, 3.4),
-      sec(K.top, K.rise, 4.2), sec(K.top - 3.2, K.rise + 0.25, 4.0), sec(K.top - 7.5, 1.6, 2.4), sec(-19, 0, 0.3),
-    ], turf);
+    b.solid(() => {
+      loft(b, [
+        sec(K.foot, 0, 0.2), sec(K.foot - 0.05, 0.25, 0.5), sec(5, (K.foot - 5) * slope, 2.1), sec(-1, (K.foot + 1) * slope, 3.4),
+        sec(K.top, K.rise, 4.2), sec(K.top - 3.2, K.rise + 0.25, 4.0), sec(K.top - 7.5, 1.6, 2.4), sec(-19, 0, 0.3),
+      ], turf);
+    });
 
     // ---- the tunnel kiln on its crest. Local +X here runs down the slope to the mouth
     const clay = tint(P.cob, -0.06);

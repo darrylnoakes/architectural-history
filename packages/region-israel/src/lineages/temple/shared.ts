@@ -125,7 +125,7 @@ export function heap(b: Builder, x0: number, x1: number, z0: number, z1: number,
   const p = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) p.setY(i, f(p.getX(i), p.getZ(i)));
   g.computeVertexNormals();
-  b.add(g, color, { jitter: false });
+  b.solid(() => b.add(g, color, { jitter: false }));
 }
 
 /** A round heap of tipped earth, r across the foot and h high. */

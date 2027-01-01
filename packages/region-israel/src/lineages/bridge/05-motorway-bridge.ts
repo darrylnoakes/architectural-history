@@ -41,7 +41,7 @@ export const motorwayBridge: BuildingDef = {
 
     for (const s of [-1, 1]) {
       // earth bank behind each abutment, held at the sides by low walls, and a paved slope down to the wadi
-      b.box(29.4, ROAD - 0.12 + 1, E - ZA, tint(conc, -0.02), { at: [0, -1, s * (ZA + (E - ZA) / 2)], jitter: false });
+      b.solid(() => b.box(29.4, ROAD - 0.12 + 1, E - ZA, tint(conc, -0.02), { at: [0, -1, s * (ZA + (E - ZA) / 2)], jitter: false }));
       const toe = 13.6;
       const T: number[] = [];
       const y1 = SOFFIT - BEAM - 0.55;

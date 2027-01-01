@@ -87,7 +87,7 @@ export const scholarRetreat: BuildingDef = {
     // ---- the garden: water on three sides of a mound, an open pavilion on top, bamboo, rocks
     pond(b, ring(), { depth: 1.0, water: -0.4, rocks: 2.6, rockSize: 0.9, seed: 1045 });
     const [mx, mz] = MOUND;
-    b.blob(5.7, tint(P.grass, -0.04), { at: [mx, -0.5, mz], stretch: [1.0, 0.5, 1.12], detail: 2 });
+    b.solid(() => { b.blob(5.7, tint(P.grass, -0.04), { at: [mx, -0.5, mz], stretch: [1.0, 0.5, 1.12], detail: 2 }); });
     b.deck(4.6, 4.6, 2.3, { at: [mx, 0, mz] });
     pavilion(b, { at: [mx, 2.0, mz], w: 3.0, colH: 2.7, rise: 1.7, upturn: 0.8, timber, seats: true, open: '+x', floor: 0.3 });
     rock(b, [mx + 3.6, 0.6, mz - 2.2], 1.1, [1.3, 0.8, 1.0], 0.4);
@@ -95,7 +95,7 @@ export const scholarRetreat: BuildingDef = {
     rock(b, [mx + 1.8, 0.9, mz + 4.0], 0.8, [1.3, 0.8, 1.0], 2.8);
     bamboo(b, mx - 3.4, mz - 2.6, 1.6, 2.2, 10, 1047, 5.0);
     pine(b, mx + 2.6, 1.2, mz - 3.6, 5.0, 1048);
-    for (let i = 0; i < 5; i++) b.box(1.0, 0.25, 0.7, P.jinshanGranite, { at: [mx + 4.8 - i * 0.6, i * 0.42, mz], jitter: false });
+    b.solid(() => { for (let i = 0; i < 5; i++) b.box(1.0, 0.25, 0.7, P.jinshanGranite, { at: [mx + 4.8 - i * 0.6, i * 0.42, mz], jitter: false }); });
     // a slab bridge over the water from the house side, and paths
     b.box(1.3, 0.16, 4.6, P.jinshanGranite, { at: [mx + 2.0, -0.04, mz + 9.0] });
     b.deck(1.3, 4.6, 0.12, { at: [mx + 2.0, 0, mz + 9.0] });

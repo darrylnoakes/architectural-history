@@ -31,12 +31,14 @@ export const republicanTemple: BuildingDef = {
   build(b) {
     const front = TZ + D / 2;
     const back = TZ - D / 2;
-    // podium of tufa with a travertine base and crown
-    b.box(W + 0.6, 0.4, D + 0.6, TRAV, { at: [0, 0, TZ] });
-    republicanPodiumCore(b, mix(TUFA, TRAV, 0.35));
-    b.box(W + 0.4, 0.3, D + 0.4, TRAV, { at: [0, PH - 0.3, TZ] });
-    b.stairs(8.4, PH, 3.6, 11, TRAV, { at: [0, 0, front + 1.8] });
-    b.sym((s) => b.box(1.0, PH * 0.55, 3.6, mix(TUFA, TRAV, 0.35), { at: [s * 4.7, 0, front + 1.8] }));
+    b.solid(() => {
+      // podium of tufa with a travertine base and crown
+      b.box(W + 0.6, 0.4, D + 0.6, TRAV, { at: [0, 0, TZ] });
+      republicanPodiumCore(b, mix(TUFA, TRAV, 0.35));
+      b.box(W + 0.4, 0.3, D + 0.4, TRAV, { at: [0, PH - 0.3, TZ] });
+      b.stairs(8.4, PH, 3.6, 11, TRAV, { at: [0, 0, front + 1.8] });
+      b.sym((s) => b.box(1.0, PH * 0.55, 3.6, mix(TUFA, TRAV, 0.35), { at: [s * 4.7, 0, front + 1.8] }));
+    });
 
     // column grid: four across, two deep in the porch, then half-columns on the cella
     const xs = [-4.5, -1.5, 1.5, 4.5];

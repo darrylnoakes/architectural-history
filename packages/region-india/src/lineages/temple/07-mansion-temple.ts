@@ -42,7 +42,7 @@ export const mansionTemple: BuildingDef = {
     const paint = [P.sindoor, P.glazeTileGreen, P.kalashGold];
 
     // ---- the raised ground of the court, with plain brick sides on the lanes
-    b.box(X * 2 - 0.1, UP, F0 - BACK, mix(P.lakhauri, P.limewashOld, 0.35), { at: [0, 0, (F0 + BACK) / 2] });
+    b.solid(() => b.box(X * 2 - 0.1, UP, F0 - BACK, mix(P.lakhauri, P.limewashOld, 0.35), { at: [0, 0, (F0 + BACK) / 2] }));
     b.deck(X * 2, F0 - BACK, UP, { at: [0, 0, (F0 + BACK) / 2] });
 
     // ---- the front range: two storeys and a parapet over the street

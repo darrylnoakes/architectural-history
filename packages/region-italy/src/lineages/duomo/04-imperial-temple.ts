@@ -32,14 +32,16 @@ export const imperialTemple: BuildingDef = {
     const front = TZ + D / 2;
     const back = TZ - D / 2;
     // podium with base and crown mouldings, and a stair between two cheek walls
-    b.box(W + 0.6, 0.5, D + 0.6, STONE, { at: [0, 0, TZ] });
-    // the Republican podium is kept inside the new one, which is longer, wider and higher
-    republicanPodiumCore(b, mix(P.tufa, STONE, 0.35));
-    b.box(W, PH, D, tint(MARBLE, -0.03), { at: [0, 0, TZ] });
-    b.box(W + 0.4, 0.35, D + 0.4, MARBLE, { at: [0, PH - 0.35, TZ] });
-    b.stairs(10.4, PH, 4.4, 13, MARBLE, { at: [0, 0, front + 2.2] });
+    b.solid(() => {
+      b.box(W + 0.6, 0.5, D + 0.6, STONE, { at: [0, 0, TZ] });
+      // the Republican podium is kept inside the new one, which is longer, wider and higher
+      republicanPodiumCore(b, mix(P.tufa, STONE, 0.35));
+      b.box(W, PH, D, tint(MARBLE, -0.03), { at: [0, 0, TZ] });
+      b.box(W + 0.4, 0.35, D + 0.4, MARBLE, { at: [0, PH - 0.35, TZ] });
+      b.stairs(10.4, PH, 4.4, 13, MARBLE, { at: [0, 0, front + 2.2] });
+    });
     b.sym((s) => {
-      b.box(1.2, PH, 4.4, tint(MARBLE, -0.03), { at: [s * 5.9, 0, front + 2.2] });
+      b.solid(() => b.box(1.2, PH, 4.4, tint(MARBLE, -0.03), { at: [s * 5.9, 0, front + 2.2] }));
       b.box(1.4, 1.4, 1.2, MARBLE, { at: [s * 5.9, PH, front + 3.6] });
     });
 

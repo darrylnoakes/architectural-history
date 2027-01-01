@@ -85,51 +85,54 @@ export function boxSoup(out: number[], x0: number, x1: number, y0: number, y1: n
  * the town's sloping bank. With `stones` the sides and river face are laid in stones of that size.
  */
 export function approach(b: Builder, s: 1 | -1, f: Line, o: { w: number; z0: number; z1?: number; batter: number; color: number; top: number; stones?: number; joint?: number }): void {
-  const z1 = o.z1 ?? END;
-  const zs = steps(12, o.z0, z1);
-  const foot = (z: number) => Math.min(natural(z), 0) - 0.12;
-  const X = (z: number, y: number) => o.w / 2 + o.batter * Math.max(0, f(z) - y);
-  const body: number[] = [];
-  const top: number[] = [];
-  for (let i = 0; i < zs.length - 1; i++) {
-    const [a, c] = [zs[i], zs[i + 1]];
-    quad(top, [-o.w / 2, f(a), s * a], [o.w / 2, f(a), s * a], [o.w / 2, f(c), s * c], [-o.w / 2, f(c), s * c]);
-    for (const k of [-1, 1]) quad(body, [k * X(a, foot(a)), foot(a), s * a], [k * X(c, foot(c)), foot(c), s * c], [(k * o.w) / 2, f(c), s * c], [(k * o.w) / 2, f(a), s * a]);
-  }
-  // the river face
-  const zf = o.z0;
-  quad(body, [-X(zf, FOOT), FOOT, s * zf], [X(zf, FOOT), FOOT, s * zf], [o.w / 2, f(zf), s * zf], [-o.w / 2, f(zf), s * zf]);
-  // and its returns, down to the bed as far as the bank covers them
-  for (const k of [-1, 1]) quad(body, [k * X(zf, FOOT), FOOT, s * zf], [k * X(zf, FOOT), FOOT, s * 10.6], [(k * o.w) / 2, f(10.6), s * 10.6], [(k * o.w) / 2, f(zf), s * zf]);
-  soup(b, body, o.stones ? (o.joint ?? tint(o.color, -0.2)) : o.color);
-  soup(b, top, o.top);
-  if (!o.stones) return;
-  const size = o.stones;
-  const bags: number[][] = [[], [], [], []];
-  const lay = (pt: (u: number, y: number, out: number) => Vec3, u0: number, u1: number, y0: number, hi: (u: number) => number, seed: number, lowest?: Line) => {
-    const h = size * 0.62;
-    for (let r = 0; r < 12; r++) {
-      const ya = y0 + r * h;
-      let u = u0 - ((r * 0.37 + seed * 0.21) % 1) * size;
-      for (let c = 0; u < u1; c++) {
-        const w = size * (0.7 + (((c * 5 + r * 3 + seed) % 7) / 7) * 0.65);
-        const a = Math.max(u, u0) + 0.02;
-        const e = Math.min(u + w, u1) - 0.02;
-        u += w;
-        if (e - a < 0.1 || (lowest && ya + h < lowest(a) - 0.3)) continue;
-        const ta = Math.min(ya + h - 0.035, hi(a) - 0.02);
-        const te = Math.min(ya + h - 0.035, hi(e) - 0.02);
-        if (ta - ya < 0.06 && te - ya < 0.06) continue;
-        const p = 0.03 + ((c + r) % 3) * 0.012;
-        quad(bags[(c * 3 + r * 5 + seed) % 4], pt(a, ya, p), pt(e, ya, p), pt(e, Math.max(ya, te), p), pt(a, Math.max(ya, ta), p));
-      }
+  // an earth ramp or a block of masonry on the bank: solid ground
+  b.solid(() => {
+    const z1 = o.z1 ?? END;
+    const zs = steps(12, o.z0, z1);
+    const foot = (z: number) => Math.min(natural(z), 0) - 0.12;
+    const X = (z: number, y: number) => o.w / 2 + o.batter * Math.max(0, f(z) - y);
+    const body: number[] = [];
+    const top: number[] = [];
+    for (let i = 0; i < zs.length - 1; i++) {
+      const [a, c] = [zs[i], zs[i + 1]];
+      quad(top, [-o.w / 2, f(a), s * a], [o.w / 2, f(a), s * a], [o.w / 2, f(c), s * c], [-o.w / 2, f(c), s * c]);
+      for (const k of [-1, 1]) quad(body, [k * X(a, foot(a)), foot(a), s * a], [k * X(c, foot(c)), foot(c), s * c], [(k * o.w) / 2, f(c), s * c], [(k * o.w) / 2, f(a), s * a]);
     }
-  };
-  const half = (y: number) => o.w / 2 + o.batter * Math.max(0, f(zf) - y);
-  lay((u, y, p) => [u * (half(y) / half(FOOT)), y, s * (zf - p)], -half(FOOT), half(FOOT), FOOT + 0.02, () => f(zf), 1);
-  for (const k of [-1, 1]) lay((u, y, p) => [k * (X(u, y) + p), y, s * u], zf, z1, FOOT + 0.02, (u) => f(u), k + 3, natural);
-  const shade = [tint(o.color, -0.05), o.color, tint(o.color, 0.045), mix(o.color, P.ishigakiMoss, 0.6)];
-  bags.forEach((g, i) => soup(b, g, shade[i]));
+    // the river face
+    const zf = o.z0;
+    quad(body, [-X(zf, FOOT), FOOT, s * zf], [X(zf, FOOT), FOOT, s * zf], [o.w / 2, f(zf), s * zf], [-o.w / 2, f(zf), s * zf]);
+    // and its returns, down to the bed as far as the bank covers them
+    for (const k of [-1, 1]) quad(body, [k * X(zf, FOOT), FOOT, s * zf], [k * X(zf, FOOT), FOOT, s * 10.6], [(k * o.w) / 2, f(10.6), s * 10.6], [(k * o.w) / 2, f(zf), s * zf]);
+    soup(b, body, o.stones ? (o.joint ?? tint(o.color, -0.2)) : o.color);
+    soup(b, top, o.top);
+    if (!o.stones) return;
+    const size = o.stones;
+    const bags: number[][] = [[], [], [], []];
+    const lay = (pt: (u: number, y: number, out: number) => Vec3, u0: number, u1: number, y0: number, hi: (u: number) => number, seed: number, lowest?: Line) => {
+      const h = size * 0.62;
+      for (let r = 0; r < 12; r++) {
+        const ya = y0 + r * h;
+        let u = u0 - ((r * 0.37 + seed * 0.21) % 1) * size;
+        for (let c = 0; u < u1; c++) {
+          const w = size * (0.7 + (((c * 5 + r * 3 + seed) % 7) / 7) * 0.65);
+          const a = Math.max(u, u0) + 0.02;
+          const e = Math.min(u + w, u1) - 0.02;
+          u += w;
+          if (e - a < 0.1 || (lowest && ya + h < lowest(a) - 0.3)) continue;
+          const ta = Math.min(ya + h - 0.035, hi(a) - 0.02);
+          const te = Math.min(ya + h - 0.035, hi(e) - 0.02);
+          if (ta - ya < 0.06 && te - ya < 0.06) continue;
+          const p = 0.03 + ((c + r) % 3) * 0.012;
+          quad(bags[(c * 3 + r * 5 + seed) % 4], pt(a, ya, p), pt(e, ya, p), pt(e, Math.max(ya, te), p), pt(a, Math.max(ya, ta), p));
+        }
+      }
+    };
+    const half = (y: number) => o.w / 2 + o.batter * Math.max(0, f(zf) - y);
+    lay((u, y, p) => [u * (half(y) / half(FOOT)), y, s * (zf - p)], -half(FOOT), half(FOOT), FOOT + 0.02, () => f(zf), 1);
+    for (const k of [-1, 1]) lay((u, y, p) => [k * (X(u, y) + p), y, s * u], zf, z1, FOOT + 0.02, (u) => f(u), k + 3, natural);
+    const shade = [tint(o.color, -0.05), o.color, tint(o.color, 0.045), mix(o.color, P.ishigakiMoss, 0.6)];
+    bags.forEach((g, i) => soup(b, g, shade[i]));
+  });
 }
 
 /** Reeds in a clump. */

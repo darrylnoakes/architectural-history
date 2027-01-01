@@ -47,7 +47,7 @@ export const terracedFarm: BuildingDef = {
     const X3 = half(T3.y);
     H.face([[-X3, T3.y, BACK], [X3, T3.y, BACK], [17.8, 0, -17.8], [-17.8, 0, -17.8]], bank);
     for (const k of [-1, 1]) H.tri([k * X3, T3.y, BACK], [k * 17.8, 0, BACK], [k * 17.8, 0, -17.8], bank);
-    H.put(b);
+    b.solid(() => H.put(b));
     STEPS.forEach((s, i) => {
       const low = STEPS[i - 1]?.y ?? 0, X = half(s.y), z0 = STEPS[i + 1]?.z ?? BACK;
       b.ashlar(X * 2, s.y - low + 0.12, 0.4, stone, { at: [0, low, s.z - 0.1], manner: 'rubble', only: ['+z'], stones: 62, course: 0.4, stone: 0.6, seed: i + 2, top: tint(stone, -0.03), jitter: false });

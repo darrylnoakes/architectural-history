@@ -34,10 +34,12 @@ function rock(b: Builder, xs: number[], color: number, cut: number, a = 0, floor
     const c: Vec3 = [r[0]![0], floor ? HH + 1.6 : 2.6, floor ? -9.4 : -11.6];
     for (let k = 0; k < r.length; k++) end.tri(c, r[k]!, r[(k + 1) % r.length]!);
   }
-  even.add(b, color);
-  odd.add(b, tint(color, -0.025));
-  dark.add(b, tint(color, -0.075));
-  end.add(b, cut);
+  b.solid(() => {
+    even.add(b, color);
+    odd.add(b, tint(color, -0.025));
+    dark.add(b, tint(color, -0.075));
+    end.add(b, cut);
+  });
 }
 
 /** A shelter of piled desert stones, open to local +Z, with a mat over half of it. */
@@ -125,7 +127,7 @@ export const wellShrine: BuildingDef = {
       for (let k = 1; k + 1 < p.length; k++) back.quad(p[k]!, q[k]!, q[k + 1]!, p[k + 1]!);
       back.quad(p[0]!, q[0]!, q[1]!, p[1]!);
     }
-    back.add(b, cliff);
+    b.solid(() => back.add(b, cliff));
     if (!b.cutaway) {
       // over it: from the head of the porch's back wall to the back of the hall
       const lid = new Bag();
@@ -134,7 +136,7 @@ export const wellShrine: BuildingDef = {
         const p = at(mid[i]!), q = at(mid[i + 1]!);
         for (let k = 0; k < p.length; k++) lid.quad(p[k]!, q[k]!, q[(k + 1) % q.length]!, p[(k + 1) % p.length]!);
       }
-      lid.add(b, tint(cliff, -0.01));
+      b.solid(() => lid.add(b, tint(cliff, -0.01)));
     }
 
     // ---- the hall
@@ -207,11 +209,11 @@ export const wellShrine: BuildingDef = {
       for (const k of [-0.5, 0.5]) mark(x + k, y, 0.08, 0.34);
       for (const k of [-0.2, 0, 0.2]) mark(x + k, y + 0.09, 0.05, 0.22);
     }
-    M.add(b, tint(cliff, -0.3));
-    b.box(1.5, 2.1, 0.3, tint(cliff, 0.06), { at: [7.2, 1.3, faceZ(7.2) + 0.02] });
+    b.solid(() => M.add(b, tint(cliff, -0.3)));
+    b.solid(() => b.box(1.5, 2.1, 0.3, tint(cliff, 0.06), { at: [7.2, 1.3, faceZ(7.2) + 0.02] }));
     const lines = new Bag();
     for (let i = 0; i < 6; i++) lines.pane(fr([7.2, 1.55 + i * 0.28, faceZ(7.2) + 0.18]), 0, 0, 1.2, 0.09, 0);
-    lines.add(b, tint(cliff, -0.18));
+    b.solid(() => lines.add(b, tint(cliff, -0.18)));
 
     // ---- fallen stones along the foot of the cliff
     const r = mulberry32(b.seed + 17);
