@@ -65,29 +65,32 @@ Dates before about 650 BC are approximate: on cards write "about".
 Influences (`packages/region-greece/src/influences.ts`): a definition may name, in `influences`, the ones it shows. Ids: `corridor-houses`, `minoan-court`, `mycenaean-abroad`, `hittite-gates`, `egypt-stone`, `corinthian-tile`, `corinthian-pottery`, `doric-west`, `athens-fifth`, `macedonian-court`, `mummius-loot`, `roman-colony`, `constantine-basilica`, `constantinople-marble`, `constantinople-dome`, `venetian-merchants`, `silk-to-palermo`, `frankish-gothic`, `renaissance-scholars`, `sinan-dome`, `venetian-bastions`, `ottoman-house`, `greek-revival`, `greek-revival-america`, `french-engineers`, `lancaster-school`, `munich-athens`, `currants-england`, `railway-france`, `suez-panama`, `greeks-to-america`, `asia-minor-1922`, `karagiozis`, `bauhaus-concrete`, `domino-frame`, `marshall-aid`, `eu-roads`.
 The owners are given in the lineage tables after **Influence:**. No building names `mummius-loot`, `renaissance-scholars`, `greek-revival` or `greek-revival-america`: they are ideas sent out, for the influence view only.
 
+The extent is `env.extent` of `eras.ts`: how far from the middle of the map the tilled land reaches. It is not the size of the
+town. What is built on is given by `env.built`, a list of round patches, because the town moves.
+
 | era | years | in a line | extent, m |
 | --- | --- | --- | --- |
-| The House of the Tiles | -2700 to -2000 | Early Bronze Age: farmers, seals and a tiled roof | 90 |
-| Barrows and Long Houses | -2000 to -1600 | Middle Bronze Age: a poorer, quieter time | 80 |
-| Citadels and Palaces | -1600 to -1190 | Late Bronze Age: walls laid by giants | 140 |
-| After the Palaces | -1190 to -760 | Villages, iron and painted jars | 110 |
-| Tyrants and the First Stone Temples | -760 to -480 | Archaic age: the temple finds its form | 210 |
-| The City of Citizens | -480 to -338 | Walls, theatres and houses that hide their wealth | 240 |
-| Under the Macedonian Garrison | -338 to -146 | Long porches, great theatres and a foreign guard | 250 |
-| The Empty City | -146 to -44 | A century among ruins | 120 |
-| The Roman Colony | -44 to 267 | Caesar’s refoundation: podiums, arches and marble | 260 |
-| Raids, Earthquakes and Basilicas | 267 to 600 | A Christian city inside a shorter wall | 220 |
-| The Town on the Rock | 600 to 960 | Dark centuries, thinly known | 110 |
-| Silk, Glass and Small Domes | 960 to 1210 | A Byzantine market town | 190 |
-| Franks and Despots | 1210 to 1458 | Pointed arches, and a long retreat | 150 |
-| Under the Sultans | 1458 to 1687 | A garrison above, gardens below | 170 |
-| The Lion of Saint Mark | 1687 to 1715 | Twenty-eight years of engineers | 170 |
-| Beys and Kapetans | 1715 to 1821 | Great estates and a failed rising | 180 |
-| War and a New Kingdom | 1821 to 1858 | Straight streets on a burnt ground | 170 |
-| Currants, Rails and a Canal | 1858 to 1922 | A new town on the shore | 200 |
-| Refugees, Earthquake and War | 1922 to 1950 | Concrete corners and rows of small houses | 220 |
-| Flats for Land | 1950 to 1981 | The polykatoikia | 250 |
-| Motorway, Crisis and After | 1981 to 2025 | European money, then none | 270 |
+| The House of the Tiles | -2700 to -2000 | Early Bronze Age: farmers, seals and a tiled roof | 300 |
+| Barrows and Long Houses | -2000 to -1600 | Middle Bronze Age: a poorer, quieter time | 280 |
+| Citadels and Palaces | -1600 to -1190 | Late Bronze Age: walls laid by giants | 360 |
+| After the Palaces | -1190 to -760 | Villages, iron and painted jars | 280 |
+| Tyrants and the First Stone Temples | -760 to -480 | Archaic age: the temple finds its form | 360 |
+| The City of Citizens | -480 to -338 | Walls, theatres and houses that hide their wealth | 430 |
+| Under the Macedonian Garrison | -338 to -146 | Long porches, great theatres and a foreign guard | 440 |
+| The Empty City | -146 to -44 | A century among ruins | 300 |
+| The Roman Colony | -44 to 267 | Caesar’s refoundation: podiums, arches and marble | 450 |
+| Raids, Earthquakes and Basilicas | 267 to 600 | A Christian city inside a shorter wall | 400 |
+| The Town on the Rock | 600 to 960 | Dark centuries, thinly known | 240 |
+| Silk, Glass and Small Domes | 960 to 1210 | A Byzantine market town | 360 |
+| Franks and Despots | 1210 to 1458 | Pointed arches, and a long retreat | 340 |
+| Under the Sultans | 1458 to 1687 | A garrison above, gardens below | 330 |
+| The Lion of Saint Mark | 1687 to 1715 | Twenty-eight years of engineers | 330 |
+| Beys and Kapetans | 1715 to 1821 | Great estates and a failed rising | 360 |
+| War and a New Kingdom | 1821 to 1858 | Straight streets on a burnt ground | 360 |
+| Currants, Rails and a Canal | 1858 to 1922 | A new town on the shore | 460 |
+| Refugees, Earthquake and War | 1922 to 1950 | Concrete corners and rows of small houses | 470 |
+| Flats for Land | 1950 to 1981 | The polykatoikia | 480 |
+| Motorway, Crisis and After | 1981 to 2025 | European money, then none | 480 |
 
 | year | id | direction | place | region | what |
 | --- | --- | --- | --- | --- | --- |
@@ -259,18 +262,27 @@ into it: a card may say so. The plan is in `packages/region-greece/src`: `town/p
   church (-34, 160) stands in it.
 - **Torrent** (`river`): a gravel bed along z 290 with a thread of water, flowing west. The main bridge is on x -145, the country
   bridge, which keeps its first form, on x 330, the motorway viaduct on x -430.
-- **Rock.** A plateau x -108 to 60, z 394 to 470, here 46 m high (the real one is 575 m), with cliffs on the north, east and south
-  and a way up the west side in two bends. The citadel is at (-75, 430), its gates to the west; a wall of the ward runs
-  round the plateau from 480 BC, and the lane of houses is inside it. The relief does not change with time.
+- **Rock.** A plateau x -108 to 60, z 394 to 470, here 70 m high, and some 91 m with the castle on it (the real one is 575 m). It has
+  cliffs on the north, east and south and a way up the west side in four bends, about 300 m long, 23 in 100 at the steepest. The
+  citadel is at (-75, 430), its gates to the west. The relief does not change with time.
+- **Walls of the rock.** A wall goes round the whole rim of the plateau with a tower at each turn: of great blocks from 480 BC,
+  broken from 146 BC; rebuilt in AD 550, broken from 1822. On the west, where the way comes up, lines run from the citadel's own
+  gates to the cliff on both sides, each with a tower at its end: the third and highest line from 480 BC (raised 330 BC, broken 146
+  BC to AD 550, then whole), the second from 1147, the first from 1420. From 1700 they have thick plain breastworks for guns. They are
+  broken from 1822 to 1840, and whole after that, as the monument is. North of the gates each line has a small door at z 402.5,
+  2.2 m wide, and the path to the lane of houses and the east lookout goes through all of them. They meet the citadel's end walls
+  flush, so a change to those walls in `lineages/citadel` has to be followed in `town/wallground.ts`.
 - **Knoll.** A hill of 18 m, x 372 to 486, z 77 to 150. The first village and the great house of 2400 BC lie at its west foot; the citadel
   (398, 120) stands on it from 1380 BC and the palace from 1350 BC, joined by one ring of wall; chamber tombs and the tholos are in its north
   foot. They burn in 1190 BC; one smaller hall is used there until 1040 BC, and then the hill is pasture with the ruin on it.
 - **Roads.** The harbour road is x 0, from the forum to the sea; the south road x -145; the west road z 160; the road to the
   isthmus z -62; the coast road about z -372. None of them moves. The ancient lanes lie on z 46 to 238 east of x 116 and
-  z 199 and 238 west of x -145; some are paths afterwards, and four of them are the lanes of the old village.
+  z 199 and 238 west of x -145; some are paths afterwards, and four of them are the lanes of the old village. Every road has
+  something at its end in every age: a house, another road, a gate, a spring, the sea, a threshing floor. Where the thing at its end
+  comes or goes, the road is given in lengths with their own years (`street-west`, `currant-track-1` to `-5`, `orange-track`).
 - **Town walls.** The potters' quarter has a mud-brick wall on x -284, 640 to 400 BC. The classical wall goes round the whole
   terrace, 400 to 146 BC, and lies broken after that. The late wall, 410 to 585, takes in only the middle, x -151 to 111. The harbour gate is at (0, -55) in every
-  age, the land gate of 1708 with its ditch on the same place.
+  age, the land gate of 1708 with its ditch on the same place. Two lengths of one wall that end at the same point are cut to one mitre.
 - **What moves.** 2700 to 1040 BC: about the knoll. 1040 to 950 BC: ruins of the houses there, herders' tents, folds and field walls. 950 to 750 BC: hamlets on the
   terrace with graves below them. 750 BC to AD 585: the terrace, with potters on its west edge, and the harbour; 146 to 44 BC ruins and a few people.
   585 to 1050: the rock; the terrace is fields, folds and the footings of old houses but for a few houses by the great baths and a small church. 1050 to 1312: houses, workshops and

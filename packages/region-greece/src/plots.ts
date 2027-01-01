@@ -278,7 +278,7 @@ for (const { id, x, z, rotY } of sites) {
       ...(south ? {} : { struck: { ...by(mummius146), cleared: gone(id, -128, -60) } }),
       ...(south && roman && roll(id, 'herulians') < 0.16 ? { struck: { ...by(herulians267), rebuilt: between(id, 'again', 285, 330) } } : {}),
     });
-  if (RUIN_HOUSES.includes(id)) house(`${id}-r`, 'home', x, z, rotY, ['ruin-house'], [640, 1000], 100, { since: 640, lag: RUIN_HOUSES.indexOf(id) * 0.4, ruinFor: gone(id, 60, 160) });
+  if (RUIN_HOUSES.includes(id)) house(`${id}-r`, 'home', x, z, rotY, ['ruin-house'], [640, 1000], 100, { since: 640, lag: [0.2, 0.4, 0][RUIN_HOUSES.indexOf(id)], ruinFor: gone(id, 60, 160) });
   // the medieval town, thick by the old forum and thinner away from it
   const far = Math.hypot(x - 40, z - 130);
   const m = roll(id, 'medieval');

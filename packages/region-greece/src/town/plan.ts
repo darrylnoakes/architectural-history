@@ -4,7 +4,7 @@ import { smoothstep } from '@ah/kit';
  * The frame of the plan: where things lie, and the lie of the land. +x is east, +z is south, metres.
  *
  * North to south: the gulf (its water's edge at z -474), the low coastal plain, the lip of the terrace (8 m, z -2 to 26),
- * the terrace of the old city to z 252, the torrent along z 290, and the citadel rock (46 m to its flat top, some 67 m
+ * the terrace of the old city to z 252, the torrent along z 290, and the citadel rock (70 m to its flat top, some 91 m
  * with the castle; the real rock is 575 m high). East of the terrace stands the knoll with the first citadel, 18 m.
  * At the north-east a neck of land with water on both sides stands for the Isthmus. The hills in the south and
  * north-east are a background.
@@ -74,7 +74,7 @@ export interface Shelf {
 export const SPRING = { x: 50, z: 8, h: 3.4 };
 export const THEATRE = { x: -200, z: 32, h: 3 };
 export const CASTLE = { x: -75, z: 430 };
-export const ROCK = { x0: -108, x1: 60, z0: 394, z1: 470, h: 46 };
+export const ROCK = { x0: -108, x1: 60, z0: 394, z1: 470, h: 70 };
 export const KNOLL = { x0: 372, x1: 486, z0: 77, z1: 150, h: 18 };
 export const CITADEL = { x: 398, z: 120 };
 
@@ -82,20 +82,27 @@ export const CITADEL = { x: 398, z: 120 };
 const HARBOUR_RAMP: P3[] = [[0, -38, PLAIN], [0, 36, TERRACE]];
 /** The way up to the knoll, slantwise across its west side. */
 export const KNOLL_WAY: P3[] = [[326, 186, PLAIN], [338, 176, 3], [366, 134, 16.6], [374, 121, 18]];
-/** The way up the rock: two long bends on its west side. */
-export const CASTLE_WAY: P3[] = [[-236, 396, 1], [-226, 398, 2.4], [-200, 430, 12], [-184, 460, 19.5], [-172, 463, 22.5], [-154, 430, 31], [-138, 402, 38], [-126, 398, 41.4], [-110, 405, 46]];
+/** Heights along a line of points, rising evenly from `y0` to `y1`. */
+const rising = (pts: P2[], y0: number, y1: number): P3[] => {
+  const at = pts.map((_, i) => pts.slice(1, i + 1).reduce((s, [x, z], k) => s + Math.hypot(x - pts[k][0], z - pts[k][1]), 0));
+  return pts.map(([x, z], i) => [x, z, y0 + ((y1 - y0) * at[i]) / at[at.length - 1]]);
+};
+/** The way up the rock: four long bends on its west side, some three hundred metres at a slope of less than one in four. */
+export const CASTLE_WAY: P3[] = rising([[-236, 396], [-224, 397], [-218, 401], [-196, 459], [-189, 463], [-183, 459], [-169, 405], [-163, 400], [-157, 404], [-143, 459], [-137, 463], [-131, 459], [-121, 408], [-110, 405]], 1, PLAIN + ROCK.h);
 /** The south road down from the terrace to the bridge. */
 const SOUTH_RAMP: P3[] = [[-145, 251, TERRACE], [-145, 273, 0.9]];
 interface Way {
   pts: P3[];
   half: number;
   k: number;
+  /** Metres from its edge beyond which the bank under it falls steeply, so that it does not bury the cliffs. */
+  fill?: number;
 }
 const WAYS: Way[] = [
   { pts: HARBOUR_RAMP, half: 9, k: 0.55 },
   { pts: SOUTH_RAMP, half: 5.5, k: 0.8 },
   { pts: KNOLL_WAY, half: 3, k: 0.8 },
-  { pts: CASTLE_WAY, half: 3, k: 0.9 },
+  { pts: CASTLE_WAY, half: 3, k: 0.95, fill: 4 },
 ];
 const BOXES = WAYS.map((w) => {
   const m = 30;
@@ -191,7 +198,8 @@ export function relief(x: number, z: number): number {
       if (d < best) [best, y] = [d, ay + (by - ay) * t];
     }
     const lim = Math.max(0, best - w.half) * w.k;
-    h = Math.min(Math.max(h, y - lim), y + lim);
+    const under = w.fill === undefined ? lim : lim + Math.max(0, best - w.half - w.fill) * 1.9;
+    h = Math.min(Math.max(h, y - under), y + lim);
   }
   return h;
 }

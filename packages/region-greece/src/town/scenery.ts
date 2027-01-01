@@ -1,6 +1,6 @@
 import { P, bus, coach, currantFloor, donkey, lamp, mix, oliveTree, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
 import { plots } from '../plots';
-import { AVENUES, BLUFF, X, Z, ground, inland, knoll, relief, rock, terrace, type P2 } from './plan';
+import { AVENUES, BLUFF, ROCK, X, Z, ground, inland, knoll, relief, rock, terrace, type P2 } from './plan';
 import { SOUTH_LINE, TUNNEL_Z, motorwayY } from './railway';
 import { E1, E2, E3 } from './roads';
 import { Layers, awning, cart, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
@@ -133,10 +133,12 @@ const crags = prop('slopes-rock', -2700, END, (b) => {
   for (let i = 0; i < 1500; i++) {
     const [x, z, k, h, q] = [-225 + r() * 330, 340 + r() * 215, r(), r(), r()];
     const y = rock(x, z);
-    if (y < 1.5 || y > 45.4) continue;
+    if (y < 1.5 || y > ROCK.h - 0.6) continue;
     const cliff = Math.hypot(rock(x + 2, z) - rock(x - 2, z), rock(x, z + 2) - rock(x, z - 2)) / 4;
     if (!open(x, z, 3.4)) continue;
-    if (cliff > 0.95 && k < 0.46) {
+    // (the sides of the western ridge are less steep, and are as bare)
+    const face = x < ROCK.x0 && Math.abs(rock(x, z + 2) - rock(x, z - 2)) / 4 > 0.5;
+    if ((cliff > 0.95 || face) && k < 0.46) {
       // a ledge along the cliff: blocks side by side whose tops run back level into the slope
       const out = Math.atan2(rock(x - 2, z) - rock(x + 2, z), rock(x, z - 2) - rock(x, z + 2));
       let at = -4 - h * 3;
@@ -237,6 +239,8 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
       for (let gz = z0; gz < z1; gz += 6) {
         const [x, z, k, rot, s] = [gx + (r() - 0.5) * 4.5, gz + (r() - 0.5) * 4.5, r() / full, r() * 6.28, r()];
         if (k > 1 || !near(x, z, 9)) continue;
+        // (and the two threshing floors at the ends of the first village's lanes)
+        if (FLOORS.slice(-2).some(([u, v]) => Math.hypot(u - x, v - z) < 9.5)) continue;
         // (the ground of the refugees' tents of 1922 is kept clear in those years)
         if (a < 1925 && c > 1922 && x > -60 && x < -2 && z > -384 && z < -342) continue;
         const y = ground(x, z);
@@ -291,7 +295,7 @@ const oldGardens = ([[1500, 1690], [1690, 1822], [1822, 1896]] as P2[]).map(([a,
 
 // ------------------------------------------------------------------ the open country
 
-const FLOORS: P2[] = [[336, 210], [354, 262], [240, 60], [246, 40], [-300, 200], [-316, 210], [130, 6], [150, -4], [-120, 214], [-40, 222], [100, 222], [246, 150], [250, 170], [-330, 226], [560, 150], [-470, 60], [-560, -150], [560, 60]];
+const FLOORS: P2[] = [[336, 210], [354, 262], [240, 60], [246, 40], [-300, 200], [-316, 210], [130, 6], [150, -4], [-120, 214], [-40, 222], [100, 222], [246, 150], [250, 170], [-330, 226], [560, 150], [-470, 60], [-560, -150], [560, 60], [266, 197], [266, 38]];
 const floors = ([[-2700, -1190], [-1190, -480], [-480, 20], [20, 600], [600, 1050], [1050, 1312], [1312, 1690], [1690, 1858], [1858, 1950]] as P2[]).map(([a, c]) =>
   prop(`fields-threshing-${a}`, a, c, (b) => {
     const open = freeIn(a, c);

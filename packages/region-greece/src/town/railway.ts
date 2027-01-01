@@ -190,6 +190,17 @@ const ROAD_Y = 5.9;
 const HALF = 14.6;
 const OVER = 12;
 export const motorwayY = (x: number) => 0.8 + (ROAD_Y - 0.8) * Math.min(1, Math.max(0, 1 - (Math.abs(x) - OVER) / 150));
+/** The steel barrier down the middle of a road. */
+function barrier(L: Layers, pts: Pt[], lift = 0): void {
+  const n = sides(pts);
+  const T = L.of(P.steel);
+  for (let i = 0; i + 1 < pts.length; i++) for (const s of [-0.35, 0.35]) {
+    const at = (k: number, dy: number): V => [pts[k].x + n[k][0] * s, pts[k].y + dy + lift, pts[k].z + n[k][1] * s];
+    const e = [at(i, 0.45), at(i + 1, 0.45), at(i + 1, 0.78), at(i, 0.78)];
+    T.quad(e[0], e[1], e[2], e[3]);
+    T.quad(e[3], e[2], e[1], e[0]);
+  }
+}
 /** The carriageways along a line of points, on a bank or over a bridge. */
 function carriages(L: Layers, pts: Pt[], banked: boolean, lift = 0): void {
   const n = sides(pts);
@@ -209,11 +220,6 @@ function carriages(L: Layers, pts: Pt[], banked: boolean, lift = 0): void {
       const [u, v] = [(k + 0.2) / m, (k + 0.55) / m];
       L.of(P.white).quad(at(u, s + 0.07, 0.03), at(v, s + 0.07, 0.03), at(v, s - 0.07, 0.03), at(u, s - 0.07, 0.03));
     }
-    for (const s of [-0.35, 0.35]) {
-      const e = [at(0, s, 0.45), at(1, s, 0.45), at(1, s, 0.78), at(0, s, 0.78)];
-      L.of(P.steel).quad(e[0], e[1], e[2], e[3]);
-      L.of(P.steel).quad(e[3], e[2], e[1], e[0]);
-    }
   }
   if (banked) bank(L.of(EARTH), pts, n, HALF, 1.1);
 }
@@ -228,14 +234,27 @@ function overpass(L: Layers, x: number, z: number, y: number, half: number, turn
     L.box(P.concrete, f, -half - 1, half + 1, y, y + 0.9, s * 14.75 - 0.15, s * 14.75 + 0.15);
   }
 }
+/** Where the road to the south leaves it, and crosses its middle. */
+const [FORK0, FORK1] = [-386, -330];
+const mainPt = (x: number): Pt => ({ x, z: Z.motorway, y: Math.abs(x) < 170 ? motorwayY(x) : Math.max(0.05, ground(x, Z.motorway)) + 0.1 });
+/** The barrier there, until that road is made. */
+const forkBarrier: SiteProp = {
+  id: 'motorway-barrier', since: 1969, until: 2008,
+  build(b) {
+    const L = new Layers();
+    barrier(L, steps(FORK0, FORK1, 10).map(mainPt));
+    L.add(b);
+  },
+};
 const motorway: SiteProp = {
   id: 'motorway-carriageways', since: 1969,
   build(b) {
     const L = new Layers();
-    const pt = (x: number): Pt => ({ x, z: Z.motorway, y: Math.abs(x) < 170 ? motorwayY(x) : Math.max(0.05, ground(x, Z.motorway)) + 0.1 });
-    carriages(L, [...steps(-1000, -162, 10), ...steps(-162, -OVER, 5).slice(1)].map(pt), true);
-    carriages(L, [-OVER, OVER].map(pt), false);
-    carriages(L, [...steps(OVER, 162, 5), ...steps(162, 1000, 10).slice(1)].map(pt), true);
+    const [west, east] = [[...steps(FORK1, -162, 10), ...steps(-162, -OVER, 5).slice(1)], [...steps(OVER, 162, 5), ...steps(162, 1000, 10).slice(1)]];
+    carriages(L, [...steps(-1000, FORK0, 10), ...steps(FORK0, FORK1, 10).slice(1), ...west.slice(1)].map(mainPt), true);
+    carriages(L, [-OVER, OVER].map(mainPt), false);
+    carriages(L, east.map(mainPt), true);
+    for (const l of [steps(-1000, FORK0, 10), west, [-OVER, OVER], east]) barrier(L, l.map(mainPt));
     overpass(L, 0, Z.motorway, ROAD_Y, OVER, 0);
     L.add(b);
   },
@@ -256,11 +275,16 @@ const southRoad: SiteProp = {
     const L = new Layers();
     const pt = (z: number): Pt => ({ x: VX, z, y: HIGH });
     carriages(L, SOUTH_LINE, true, 0.06);
+    barrier(L, SOUTH_LINE, 0.06);
     carriages(L, steps(110, WEST_ROAD - 9, 2).map(pt), true);
+    barrier(L, steps(110, WEST_ROAD - 9, 2).map(pt));
     carriages(L, [WEST_ROAD - 9, WEST_ROAD + 9].map(pt), false);
+    barrier(L, [WEST_ROAD - 9, WEST_ROAD + 9].map(pt));
     overpass(L, VX, WEST_ROAD, HIGH, 9, Math.PI / 2);
     carriages(L, steps(WEST_ROAD + 9, Z.torrent - 30, 4).map(pt), true);
+    barrier(L, steps(WEST_ROAD + 9, Z.torrent - 30, 4).map(pt));
     carriages(L, steps(Z.torrent + 30, TUNNEL_Z, 8).map(pt), true);
+    barrier(L, steps(Z.torrent + 30, TUNNEL_Z, 8).map(pt));
     // the ends of the banks at the viaduct
     for (const e of [-1, 1]) for (const s of [-1, 1]) {
       const z = Z.torrent + e * 30.05;
@@ -346,7 +370,7 @@ export const railProps: SiteProp[] = [
   suburban,
   wires,
   motorway,
-  southRoad,
+  southRoad, forkBarrier,
   pylons,
   poles('new-town', 1932, 'concrete', [[0, Z.coast, 413, Z.coast, 4.6], [0, Z.quay, 413, Z.quay, 4.6]]),
   poles('harbour-road', 1955, 'concrete', [[0, -330, 0, -80, 4.7]]),
