@@ -59,7 +59,9 @@ function wagons(b: Builder, list: P2[], z: number): void {
     for (const s of [-1, 1]) K.roll(x + s * 1.1, 0.33, z, 0.3, 0.75, 'z', 8);
     if (full) { const D = new Bag(); caneStack(D, x, z, 3.3, 1.5, 1.4); for (let i = 1; i < D.p.length; i += 3) D.p[i] += 0.7; C.p.push(...D.p); }
   }
-  F.put(b, P.iron, STILL); K.put(b, 0x2a2a2c, STILL); C.put(b, CANE, STILL);
+  b.loose(() => {
+    F.put(b, P.iron, STILL); K.put(b, 0x2a2a2c, STILL); C.put(b, CANE, STILL);
+  });
 }
 
 export const sugarFactory: BuildingDef = {
@@ -131,7 +133,7 @@ export const sugarFactory: BuildingDef = {
     SL.put(b, P.oakSilver, STILL);
     for (const z of [-9.5, -7.3]) { TR.bar([-40.4, 1.5, z], [-26.8, 8.4, z], 0.12, 0.7); for (const x of [-37.4, -34, -30.6]) { const y = 1.5 + ((x + 40.4) / 13.6) * 6.9; TR.bar([x, 0, z], [x, y, z], 0.22); TR.bar([x, 0.2, z], [x + 3.0, y - 0.4, z], 0.1); } }
     TR.put(b, P.iron, STILL);
-    const G = new Bag(); caneStack(G, -39.6, -1.8, 2.3, 4.2, 1.1); for (let i = 1; i < G.p.length; i += 3) G.p[i] += 0.85; G.bar([-39.8, 1.5, -8.4], [-30, 6.5, -8.4], 1.5, 0.5); G.put(b, CANE, STILL);
+    const G = new Bag(); caneStack(G, -39.6, -1.8, 2.3, 4.2, 1.1); for (let i = 1; i < G.p.length; i += 3) G.p[i] += 0.85; G.bar([-39.8, 1.5, -8.4], [-30, 6.5, -8.4], 1.5, 0.5); b.loose(() => G.put(b, CANE, STILL));
     new Bag().quad([-31, 9.2, -6.9], [-26.4, 11.4, -6.9], [-26.4, 11.4, -9.9], [-31, 9.2, -9.9]).quad([-31, 9.1, -9.9], [-26.4, 11.3, -9.9], [-26.4, 11.3, -6.9], [-31, 9.1, -6.9]).put(b, ROOF, STILL);
     boxes(b, [[-26.9, 6.9, -8.4, 0.4, 3.0, 2.4]], DARK, STILL); b.collider(2.6, 8.4, { at: [-39.6, 0, -3.6] });
 
@@ -140,11 +142,13 @@ export const sugarFactory: BuildingDef = {
     for (const z of [2.6, 5.4, 8.2]) { const x1 = z === 2.6 ? 12 : 42; for (const s of [-0.3, 0.3]) RL.box((x1 - 42) / 2, 0.1, z + s, x1 + 42, 0.12, 0.06); for (let x = -41; x < x1; x += 2) SP.box(x, 0.05, z, 0.22, 0.07, 1.2); }
     RL.put(b, P.steel, STILL); SP.put(b, P.oakSilver, STILL);
     wagons(b, [[-37, 1], [-32.8, 1], [-28.6, 1], [-24.4, 0]], 2.6); wagons(b, [[-19, 1], [-14.8, 1], [-10.6, 1], [-6.4, 1], [-2.2, 1]], 8.2);
-    b.group({ at: [3.2, 0.05, 8.2] }, () => {
-      const E = new Bag(), K = new Bag();
-      E.box(0, 0.55, 0, 4.4, 0.25, 1.3); if (w85) E.box(0.6, 0.8, 0, 2.8, 1.2, 1.1); else E.roll(0.55, 1.5, 0, 0.55, 2.7, 'x', 10);
-      E.box(-1.4, 0.8, 0, 1.3, 1.0, 1.4).box(0.3, 0.8, 0.62, 1.9, 0.7, 0.3).box(0.3, 0.8, -0.62, 1.9, 0.7, 0.3); E.put(b, 0x2f4a3a, STILL);
-      for (const x of [-1.2, 0, 1.2]) K.roll(x, 0.36, 0, 0.34, 0.8, 'z', 9); if (!w85) K.turn(1.55, 0, [[0.14, 1.9], [0.14, 2.8], [0.24, 2.85], [0.24, 3.05], [0, 3.0]], 8); K.box(-1.45, 2.75, 0, 1.7, 0.1, 1.6); for (const x of [-2.0, -0.85]) for (const z of [-0.65, 0.65]) K.box(x, 1.7, z, 0.09, 1.1, 0.09); K.put(b, 0x232325, STILL);
+    b.loose(() => {
+      b.group({ at: [3.2, 0.05, 8.2] }, () => {
+        const E = new Bag(), K = new Bag();
+        E.box(0, 0.55, 0, 4.4, 0.25, 1.3); if (w85) E.box(0.6, 0.8, 0, 2.8, 1.2, 1.1); else E.roll(0.55, 1.5, 0, 0.55, 2.7, 'x', 10);
+        E.box(-1.4, 0.8, 0, 1.3, 1.0, 1.4).box(0.3, 0.8, 0.62, 1.9, 0.7, 0.3).box(0.3, 0.8, -0.62, 1.9, 0.7, 0.3); E.put(b, 0x2f4a3a, STILL);
+        for (const x of [-1.2, 0, 1.2]) K.roll(x, 0.36, 0, 0.34, 0.8, 'z', 9); if (!w85) K.turn(1.55, 0, [[0.14, 1.9], [0.14, 2.8], [0.24, 2.85], [0.24, 3.05], [0, 3.0]], 8); K.box(-1.45, 2.75, 0, 1.7, 0.1, 1.6); for (const x of [-2.0, -0.85]) for (const z of [-0.65, 0.65]) K.box(x, 1.7, z, 0.09, 1.1, 0.09); K.put(b, 0x232325, STILL);
+      });
     });
     if (!w85) smoke(b, [4.8, 3.1, 8.2], 0.45, 0xb5b1aa, 3, -0.3, 0);
 
@@ -163,7 +167,7 @@ export const sugarFactory: BuildingDef = {
     boxes(b, [[0, 0, -28.8, 84, 0.5, 2.4]], P.silsilaSandstone, STILL);
     boxes(b, [[6, 0.5, -28.4, 1.6, 0.5, 1.6]], tint(BRICK, 0.02), STILL); b.cyl(0.35, 4.6, P.iron, { at: [6, 1.0, -28.4], segs: 8, jitter: false });
     bars(b, [[[6, 2.2, -28.4], [6, 7.2, -32.0], 0.24], [[6, 5.5, -28.4], [6, 7.2, -32.0], 0.1], [[6, 5.5, -28.4], [6, 2.4, -26.6], 0.12], [[6, 7.1, -31.9], [6, 3.6, -31.9], 0.05]], P.iron, STILL);
-    boxes(b, [[10.6, 0.04, -26.2, 3.6, 1.2, 1.6], [10.4, 1.24, -26.2, 2.4, 0.6, 1.4]], P.linenSail, STILL);
+    b.loose(() => boxes(b, [[10.6, 0.04, -26.2, 3.6, 1.2, 1.6], [10.4, 1.24, -26.2, 2.4, 0.6, 1.4]], P.linenSail, STILL));
     b.light([4, 0, FZ + 2.4], 5); b.light([-18.25, 0, FZ + 2], 4); b.light([-33, 0, 28.4], 3);
 
     // ================= 1935: the concrete warehouse, electric light

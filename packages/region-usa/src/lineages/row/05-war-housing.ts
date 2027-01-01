@@ -137,11 +137,15 @@ export const warHousing: BuildingDef = {
       );
       b.collider(SD, 2 * sw, { at: [x, 0, zc] });
       // a low hedge along the street end of each front garden
-      b.box(4.4, 0.8, 0.5, P.hedge, { at: [s * 4.6, 0, 6.2] });
+      b.lasting(() => {
+        b.box(4.4, 0.8, 0.5, P.hedge, { at: [s * 4.6, 0, 6.2] });
+      });
     }
     // young trees on the green and a bench
     b.tree(b.range(4.5, 5.5), { kind: 'round', at: [-3.6, 0, 3.4], color: P.leaf });
     b.tree(b.range(4.0, 5.0), { kind: 'round', at: [3.8, 0, 1.8], color: tint(P.leaf, 0.03) });
-    b.box(1.6, 0.45, 0.45, P.oak, { at: [2.0, 0, 4.6] });
+    b.loose(() => {
+      b.box(1.6, 0.45, 0.45, P.oak, { at: [2.0, 0, 4.6] });
+    });
   },
 };

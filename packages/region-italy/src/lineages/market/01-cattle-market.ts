@@ -63,7 +63,7 @@ export const cattleMarket: BuildingDef = {
     b.box(1.9, 0.85, 1.1, P.tufa, { at: [0, 0.25, 0] });
     b.box(2.1, 0.16, 1.3, tint(P.tufa, 0.05), { at: [0, 1.1, 0] });
     b.box(1.3, 0.06, 0.6, P.timberBlack, { at: [0, 1.26, 0] });
-    for (const dx of [-0.3, 0.05, 0.35]) b.cone(0.13, 0.32, P.doorYellow, { at: [dx, 1.3, b.range(-0.1, 0.1)], segs: 5 });
+    b.loose(() => { for (const dx of [-0.3, 0.05, 0.35]) b.cone(0.13, 0.32, P.doorYellow, { at: [dx, 1.3, b.range(-0.1, 0.1)], segs: 5 }); });
     pot(b, [1.25, 0.25, 0.55], 0.9, P.tileBrown);
     pot(b, [-1.2, 0.25, 0.6], 0.8, P.timberBlack);
     b.collider(2.6, 1.8);
@@ -92,9 +92,11 @@ export const cattleMarket: BuildingDef = {
       }
       b.box(3.6, 0.05, 1.9, tint(P.mudbrick, -0.08), { at: [0, 1.72, 0], rot: [0.38, 0, 0] });
       // goods on mats: salt cakes, pots, bundles
-      b.box(2.8, 0.03, 1.2, P.wattle, { at: [0, 0, 0.1] });
-      goods(b, 2.6, [0, 0.03, -0.2], 0, ['pot', 'sack', 'basket']);
-      for (let i = 0; i < 4; i++) b.box(0.3, 0.16, 0.22, P.chalk, { at: [-1.0 + i * 0.6, 0.03, 0.55] });
+      b.loose(() => {
+        b.box(2.8, 0.03, 1.2, P.wattle, { at: [0, 0, 0.1] });
+        goods(b, 2.6, [0, 0.03, -0.2], 0, ['pot', 'sack', 'basket']);
+        for (let i = 0; i < 4; i++) b.box(0.3, 0.16, 0.22, P.chalk, { at: [-1.0 + i * 0.6, 0.03, 0.55] });
+      });
     });
     b.collider(3.4, 1.8, { at: [6.8, 0, 3.6], rotY: -0.2 });
 

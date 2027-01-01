@@ -52,9 +52,11 @@ export const jatHaveli: BuildingDef = {
     b.sym((s) => {
       b.box(15.0, 0.55, 0.5, light, { at: [0, 0, 14.5 + s * 3.0] });
       b.box(0.5, 0.55, 5.5, light, { at: [s * 7.25, 0, 14.5] });
-      b.box(4.4, 0.18, 8.6, P.leafDark, { at: [s * 12.8, 0.03, 14.5] });
-      b.box(2.8, 0.24, 3.2, P.marigold, { at: [s * 12.8, 0.03, 16.6] });
-      b.box(2.8, 0.24, 3.2, P.sindoor, { at: [s * 12.8, 0.03, 12.4] });
+      b.lasting(() => {
+        b.box(4.4, 0.18, 8.6, P.leafDark, { at: [s * 12.8, 0.03, 14.5] });
+        b.box(2.8, 0.24, 3.2, P.marigold, { at: [s * 12.8, 0.03, 16.6] });
+        b.box(2.8, 0.24, 3.2, P.sindoor, { at: [s * 12.8, 0.03, 12.4] });
+      });
       for (const z of [11.2, 14.5, 18.3]) gardenTree(b, [s * 15.6, 0, z], 4.2);
       for (const z of [10.1, 18.9]) gardenTree(b, [s * 10.6, 0, z], 3.4, P.leaf);
       gardenTree(b, [s * 5.2, 0, 21.0], 3.6);
@@ -62,7 +64,7 @@ export const jatHaveli: BuildingDef = {
     b.box(14.0, 0.34, 5.5, water, { at: [0, 0, 14.5], ...wet });
     for (const x of linspace(5, -5.2, 5.2)) {
       b.box(0.3, 0.5, 0.3, light, { at: [x, 0, 14.5] });
-      b.lathe([[0.03, 0], [0.05, 0.7], [0.16, 1.15], [0.2, 0.95]], 0xdcebee, { at: [x, 0.5, 14.5], segs: 5, jitter: false });
+      b.loose(() => b.lathe([[0.03, 0], [0.05, 0.7], [0.16, 1.15], [0.2, 0.95]], 0xdcebee, { at: [x, 0.5, 14.5], segs: 5, jitter: false }));
     }
     b.collider(15, 6.5, { at: [0, 0, 14.5] });
 
@@ -154,7 +156,7 @@ export const jatHaveli: BuildingDef = {
     pots(b, [-5.2, 0.1, -14.2], 4);
     gardenTree(b, [-4.2, 0.1, -8.4], 4.8, P.leaf);
     b.box(0.8, 1.0, 0.8, buff, { at: [5.2, 0.1, -10.6] });
-    b.blob(0.42, P.leaf, { at: [5.2, 1.4, -10.6], detail: 0 });
+    b.lasting(() => b.blob(0.42, P.leaf, { at: [5.2, 1.4, -10.6], detail: 0 }));
     b.box(1.8, 0.16, 1.8, buff, { at: [5.2, 0.05, -10.6] });
   },
 };

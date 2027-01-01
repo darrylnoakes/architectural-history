@@ -127,7 +127,7 @@ function gateTower(b: Builder, timber: number, plaster: number): void {
     // a stair up the west side of the base, climbing from the quay
     b.stairs(1.1, TH, 3.9, 14, tint(P.greyBrick, -0.05), { at: [-TW / 2 - 0.6, 0, -0.05], rotY: Math.PI });
     // paper lanterns under the eaves
-    b.sym((s) => b.cyl(0.22, 0.45, P.windowLit, { at: [s * (pw / 2), TH + 1.95, pd / 2 + 0.35], segs: 6 }));
+    b.loose(() => { b.sym((s) => b.cyl(0.22, 0.45, P.windowLit, { at: [s * (pw / 2), TH + 1.95, pd / 2 + 0.35], segs: 6 })); });
   });
   b.light([TX, 0, TZ + TD / 2 + 1.5], 4, 0xffb060);
   b.collider(TW + 1.5, TD, { at: [TX - 0.6, 0, TZ] });
@@ -213,13 +213,13 @@ export const customsBarrier: BuildingDef = {
     b.box(gw + 0.2, 0.3, 0.24, timber, { at: [0, 3.65, gz + GATE_D / 2] });
     plaque(b, 1.8, 0.55, P.lacquerBlack, P.gold, { at: [0, 3.05, gz + 0.2], facing: '+z', n: 3 });
     b.curvedRoof(gw, GATE_D, 1.6, P.greyTile, { at: [0, 3.95, gz], form: 'yingshan', ridge: 'x', overhang: 0.9, sag: 0.4, upturn: 0.5, sweep: 0.45, ridgeEnds: 'curl', ridgeColor: P.greyTileLight, wall: plaster, segs: 3 });
-    b.sym((s) => b.cyl(0.24, 0.5, P.windowLit, { at: [s * 2.0, 2.9, gz + GATE_D / 2 + 0.25], segs: 6 }));
+    b.loose(() => { b.sym((s) => b.cyl(0.24, 0.5, P.windowLit, { at: [s * 2.0, 2.9, gz + GATE_D / 2 + 0.25], segs: 6 })); });
     b.light([0, 0, gz + GATE_D / 2 + 1.5], 4.5, 0xffb060);
     b.sym((s) => b.collider(2.2, GATE_D, { at: [s * 2.65, 0, gz] }));
 
     // a banner pole on the quay with the toll notice
     flag(b, [6.0, 0, -4.6], 9.0, P.cream, { w: 0.9, d: 3.2, mast: P.oakDark });
-    strokes(b, 0.7, 2.8, P.lacquerBlack, { at: [6.06 + 0.45, 5.7, -4.6 + 0.02], facing: '+z', n: 4, vertical: true });
+    b.loose(() => { strokes(b, 0.7, 2.8, P.lacquerBlack, { at: [6.06 + 0.45, 5.7, -4.6 + 0.02], facing: '+z', n: 4, vertical: true }); });
 
     // ---- the boats: the tollkeepers' boat at the end of the boom, and boats waiting
     canalBoat(b, [9.0, -10.6], 6.0, 2.2, { cabin: P.lacquerBlack, oar: false });

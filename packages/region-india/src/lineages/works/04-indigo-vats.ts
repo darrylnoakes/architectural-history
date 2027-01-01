@@ -52,12 +52,12 @@ export const indigoVats: BuildingDef = {
         new Bag().turn(x, RZ, [[0.56, -1.08], [0, -1.08]], 14).put(b, blue, { jitter: false });
         new Bag().turn(x, RZ, [[1.7, -0.945], [0.64, -0.985]], 14).put(b, mix(blue, lime, 0.45), { jitter: false });
         // a short ladder to climb in by
-        bars(b, [[[x + 1.5, -0.93, RZ + 0.6], [x + 2.6, 0.95, RZ + 0.9], 0.08], [[x + 1.4, -0.93, RZ + 1.1], [x + 2.5, 0.95, RZ + 1.4], 0.08], ...[0.2, 0.42, 0.64].map((k) => [[x + 1.5 + 1.1 * k, -0.93 + 1.88 * k, RZ + 0.6 + 0.3 * k], [x + 1.4 + 1.1 * k, -0.93 + 1.88 * k, RZ + 1.1 + 0.3 * k], 0.06] as [V, V, number])], wood);
+        b.loose(() => bars(b, [[[x + 1.5, -0.93, RZ + 0.6], [x + 2.6, 0.95, RZ + 0.9], 0.08], [[x + 1.4, -0.93, RZ + 1.1], [x + 2.5, 0.95, RZ + 1.4], 0.08], ...[0.2, 0.42, 0.64].map((k) => [[x + 1.5 + 1.1 * k, -0.93 + 1.88 * k, RZ + 0.6 + 0.3 * k], [x + 1.4 + 1.1 * k, -0.93 + 1.88 * k, RZ + 1.1 + 0.3 * k], 0.06] as [V, V, number])], wood));
       } else {
         new Bag().turn(x, RZ, [[R, -0.12], [0, -0.12]], 20).put(b, mix(blue, P.water, 0.22), { mat: 'glass', jitter: false });
         new Bag().turn(x, RZ, [[1.9, -0.1], [1.35, -0.1]], 14).put(b, mix(blue, P.white, 0.45), { jitter: false });
         // beating staves resting on the rim, each with a paddle
-        bars(b, [[[x - 1.1, -0.3, RZ + 0.9], [x - 2.3, 1.5, RZ + 2.9], 0.07], [[x + 0.7, -0.3, RZ + 1.0], [x + 1.6, 1.5, RZ + 3.1], 0.07], [[x + 1.2, -0.3, RZ - 0.4], [x + 3.4, 1.3, RZ - 0.2], 0.07]], wood);
+        b.loose(() => bars(b, [[[x - 1.1, -0.3, RZ + 0.9], [x - 2.3, 1.5, RZ + 2.9], 0.07], [[x + 0.7, -0.3, RZ + 1.0], [x + 1.6, 1.5, RZ + 3.1], 0.07], [[x + 1.2, -0.3, RZ - 0.4], [x + 3.4, 1.3, RZ - 0.2], 0.07]], wood));
       }
     }
 
@@ -120,9 +120,11 @@ export const indigoVats: BuildingDef = {
       const x = 7.9 + i * 0.68, z = 3.9 + j * 0.7, r = 0.15;
       balls.turn(x, z, [[r * 0.8, 0.09], [r, 0.17], [0, 0.3]], 5);
     }
-    balls.put(b, blue);
-    bars(b, [[[7.6, 1.5, 0.9], [14.6, 1.5, 0.9], 0.09], ...[7.6, 11.1, 14.6].map((x) => [[x, 0, 0.9], [x, 1.6, 0.9], 0.1] as [V, V, number])], wood);
-    for (const x of [8.5, 9.9, 12.1, 13.6]) new Bag().turn(x, 0.9, [[0.06, 0.45], [0.42, 0.65], [0.36, 1.05], [0.08, 1.5]], 7).put(b, mix(blue, P.white, 0.18));
+    b.loose(() => balls.put(b, blue));
+    b.loose(() => {
+      bars(b, [[[7.6, 1.5, 0.9], [14.6, 1.5, 0.9], 0.09], ...[7.6, 11.1, 14.6].map((x) => [[x, 0, 0.9], [x, 1.6, 0.9], 0.1] as [V, V, number])], wood);
+      for (const x of [8.5, 9.9, 12.1, 13.6]) new Bag().turn(x, 0.9, [[0.06, 0.45], [0.42, 0.65], [0.36, 1.05], [0.08, 1.5]], 7).put(b, mix(blue, P.white, 0.18));
+    });
     pots(b, [[8.5, 0.05, 0.9], [9.9, 0.05, 0.9], [12.1, 0.05, 0.9], [13.6, 0.05, 0.9]], 0.3, P.terracotta, { dish: true });
     pots(b, [[5.9, 0.1, 3.0], [5.9, 0.1, 3.8]], 0.32, P.terracotta);
 
@@ -132,7 +134,7 @@ export const indigoVats: BuildingDef = {
     heap(b, -13.6, -11.6, 2.0, 0.9, mix(plant, P.wattle, 0.55), { sx: 1.5 });
     const crop = new Bag();
     for (const z of [8.6, 9.7, 10.8, 11.9]) for (let x = -15.9; x < -8.6; x += 1.05) crop.turn(x, z + 0.1 * Math.sin(x * 3), [[0.32, 0.05], [0.46, 0.45], [0, 0.95]], 5);
-    crop.put(b, plant);
+    b.lasting(() => crop.put(b, plant));
     neem(b, 10, [-9.6, 0, -12.8], { seed: 9 });
     b.tree(1.7, { at: [15.4, 0, 11.6], kind: 'bush' });
 
@@ -154,7 +156,7 @@ export const indigoVats: BuildingDef = {
       posts(b, [-3.2, 0, 3.2].flatMap((u) => [[11 + u, 11.0], [11 + u, 13.4]] as [number, number][]), 2.4, 0.09, wood);
       b.gable(7, 2.8, 1.0, P.thatch, { at: [11, 2.35, 12.2], overhang: 0.45, thick: 0.22, wall: P.thatchOld, jitter: false });
       boxes(b, [0.5, 1.1, 1.7].map((y) => [11, y, 12.2, 6.2, 0.06, 1.8] as Bx), wood, { jitter: false });
-      boxes(b, [0.56, 1.16, 1.76].flatMap((y) => Array.from({ length: 9 }, (_, i) => [8.3 + i * 0.68, y, 12.2, 0.42, 0.16, 1.4] as Bx)), blue, { jitter: false });
+      b.loose(() => boxes(b, [0.56, 1.16, 1.76].flatMap((y) => Array.from({ length: 9 }, (_, i) => [8.3 + i * 0.68, y, 12.2, 0.42, 0.16, 1.4] as Bx)), blue, { jitter: false }));
       b.collider(H.w, H.d, { at: [H.x, 0, H.z] });
     }
   },

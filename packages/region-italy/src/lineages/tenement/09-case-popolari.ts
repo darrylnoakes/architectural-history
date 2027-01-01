@@ -141,7 +141,7 @@ export const casePopolari: BuildingDef = {
     patch(b, 1.4, ZR - WZ + 2, P.gravel, [0, (ZR + WZ - 2) / 2], 0.05);
     patch(b, RX - LX, 1.2, P.gravel, [0, -1.0], 0.05);
     for (let k = 0; k < 3; k++) patch(b, 4.6, 0.7, P.soil, [-4.6, -2.6 - k * 1.3], 0.09);
-    for (let k = 0; k < 9; k++) b.blob(0.22, P.leaf, { at: [-6.4 + (k % 3) * 1.8, 0.2, -2.6 - Math.floor(k / 3) * 1.3], detail: 0 });
+    b.lasting(() => { for (let k = 0; k < 9; k++) b.blob(0.22, P.leaf, { at: [-6.4 + (k % 3) * 1.8, 0.2, -2.6 - Math.floor(k / 3) * 1.3], detail: 0 }); });
     b.tree(7, { at: [-5.0, 0, 0.0], kind: "pine" });
     b.tree(3.6, { at: [6.4, 0, 0.4], kind: 'olive' });
     b.tree(6.5, { at: [-7.4, 0, -6.8], kind: 'cypress' });

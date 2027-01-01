@@ -39,6 +39,7 @@ export function maybe(b: Builder, name: string, p: number, hero = true): boolean
 
 export type Side = '+z' | '-z' | '+x' | '-x';
 export type V = [number, number, number];
+type Fate = '' | 'loose' | 'lasting';
 interface Look { mat?: 'matte' | 'glass'; glow?: boolean }
 
 export interface ShellOpts {
@@ -59,7 +60,9 @@ export interface ShellOpts {
 
 /** Collects triangles by colour; `flush` turns each colour into one piece of the model. */
 export class Batch {
-  private sets = new Map<string, { c: number; o: Look; pos: number[] }>();
+  private sets = new Map<string, { c: number; o: Look; pos: number[]; fate: Fate }>();
+  /** What becomes of the triangles being collected when the building is a ruin. */
+  private fate: Fate = '';
   private m = new THREE.Matrix4();
   private v = new THREE.Vector3();
   constructor(private b: Builder) {}
@@ -72,6 +75,23 @@ export class Batch {
     this.m = keep;
   }
 
+  /** As `Builder.loose`: a batch is turned into pieces at `flush`, so the fate is kept with each set. */
+  loose(fn: () => void): void {
+    this.fated('loose', fn);
+  }
+
+  /** As `Builder.lasting`. */
+  lasting(fn: () => void): void {
+    this.fated('lasting', fn);
+  }
+
+  private fated(fate: Fate, fn: () => void): void {
+    const was = this.fate;
+    if (was !== 'loose') this.fate = fate;
+    fn();
+    this.fate = was;
+  }
+
   /** A point of the present frame in the building's own frame. */
   world(x: number, y: number, z: number): V {
     this.v.set(x, y, z).applyMatrix4(this.m);
@@ -79,9 +99,9 @@ export class Batch {
   }
 
   tri(p: V, q: V, r: V, c: number, o: Look = {}): void {
-    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}`;
+    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}|${this.fate}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, o: { mat: o.mat, glow: o.glow }, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, o: { mat: o.mat, glow: o.glow }, pos: [], fate: this.fate }));
     for (const v of [p, q, r]) s.pos.push(...this.world(v[0], v[1], v[2]));
   }
 
@@ -394,13 +414,15 @@ export class Batch {
   }
 
   flush(): void {
-    for (const { c, o, pos } of this.sets.values()) {
+    for (const { c, o, pos, fate } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
       // only our own glazing lights up: a tinted plaster can happen to equal one of the kit's paper windows
       const glow = o.glow ?? (c === P.windowDark || c === P.windowLit ? undefined : false);
-      this.b.add(g, c, { ...o, glow, jitter: false });
+      const add = () => this.b.add(g, c, { ...o, glow, jitter: false });
+      if (fate) this.b[fate](add);
+      else add();
     }
     this.sets.clear();
   }
@@ -466,8 +488,10 @@ export function patches(m: Batch, f: Side, p: number, spots: [number, number, nu
 
 /** A round pot, dark inside: 36 triangles. */
 export function pot(m: Batch, x: number, y: number, z: number, r: number, c: number = P.terracotta): void {
-  m.turn([[r * 0.5, 0], [r, r], [r * 0.55, r * 2]], 6, x, y, z, c);
-  m.turn([[r * 0.55, r * 2], [0, r * 1.8]], 6, x, y, z, SHADE);
+  return m.loose(() => {
+    m.turn([[r * 0.5, 0], [r, r], [r * 0.55, r * 2]], 6, x, y, z, c);
+    m.turn([[r * 0.55, r * 2], [0, r * 1.8]], 6, x, y, z, SHADE);
+  });
 }
 
 /** A domed bread oven of clay, its mouth toward local +z, alight if `fire`. */
@@ -476,62 +500,74 @@ export function oven(b: Builder, m: Batch, x: number, y: number, z: number, r: n
     m.turn([[r, 0], [r * 0.95, r * 0.6], [r * 0.6, r * 1.15], [0, r * 1.35]], 7, 0, 0, 0, tint(P.mudBrickEgypt, -0.05));
     m.pane('+z', r * 0.98, -r * 0.34, r * 0.34, 0.06, r * 0.62, SHADE, 0);
     if (!fire) return;
-    m.pane('+z', r * 0.98, -r * 0.2, r * 0.2, 0.08, r * 0.3, P.windowLit, 0.02);
+    m.loose(() => m.pane('+z', r * 0.98, -r * 0.2, r * 0.2, 0.08, r * 0.3, P.windowLit, 0.02));
     b.light(m.world(0, 0, r + 0.4), 2, 0xff8a3c);
   }, rot);
 }
 
 /** Bundles of stalks for fuel lying on a roof or by a wall, along local x: 8 triangles a bundle. */
 export function stalks(m: Batch, x: number, y: number, z: number, len: number, rows: number, c: number, rot = 0): void {
-  m.at(x, y, z, () => {
-    for (let i = 0; i < rows; i++) {
-      const zc = (i - (rows - 1) / 2) * 0.3, h = 0.24 + (i % 2) * 0.13, l = len / 2 + ((i * 7) % 5) * 0.09, k = 0.05 * ((i % 3) - 1);
-      const [A, B, C, D]: V[] = [[-l, 0, zc - 0.17], [l, 0, zc - 0.17 + k], [l, h, zc + k], [-l, h, zc]];
-      const [E, F]: V[] = [[-l, 0, zc + 0.17], [l, 0, zc + 0.17 + k]];
-      const q = tint(c, k * 0.7);
-      m.face([A, B, C, D], [0, 0.5, -1], q);
-      m.face([E, F, C, D], [0, 0.5, 1], q);
-      m.face([A, E, D], [-1, 0, 0], tint(q, -0.06));
-      m.face([B, F, C], [1, 0, 0], tint(q, -0.06));
-    }
-  }, rot);
+  return m.loose(() => {
+    m.at(x, y, z, () => {
+      for (let i = 0; i < rows; i++) {
+        const zc = (i - (rows - 1) / 2) * 0.3, h = 0.24 + (i % 2) * 0.13, l = len / 2 + ((i * 7) % 5) * 0.09, k = 0.05 * ((i % 3) - 1);
+        const [A, B, C, D]: V[] = [[-l, 0, zc - 0.17], [l, 0, zc - 0.17 + k], [l, h, zc + k], [-l, h, zc]];
+        const [E, F]: V[] = [[-l, 0, zc + 0.17], [l, 0, zc + 0.17 + k]];
+        const q = tint(c, k * 0.7);
+        m.face([A, B, C, D], [0, 0.5, -1], q);
+        m.face([E, F, C, D], [0, 0.5, 1], q);
+        m.face([A, E, D], [-1, 0, 0], tint(q, -0.06));
+        m.face([B, F, C], [1, 0, 0], tint(q, -0.06));
+      }
+    }, rot);
+  });
 }
 
 /** Dung cakes drying: a field of small flat discs on a roof or a wall top. 5 triangles each. */
 export function dung(m: Batch, x0: number, z0: number, nx: number, nz: number, y: number): void {
-  for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++)
-    m.turn([[0.15, 0.05], [0, 0.07]], 5, x0 + i * 0.42 + (k % 2) * 0.1, y, z0 + k * 0.42, 0x5f4d3a);
+  return m.loose(() => {
+    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++)
+      m.turn([[0.15, 0.05], [0, 0.07]], 5, x0 + i * 0.42 + (k % 2) * 0.1, y, z0 + k * 0.42, 0x5f4d3a);
+  });
 }
 
 /** A low heap: grain, straw, rubbish, sand. */
 export function heap(m: Batch, x: number, y: number, z: number, r: number, h: number, c: number): void {
-  m.turn([[r, 0], [r * 0.6, h * 0.6], [0, h]], 7, x, y, z, c);
+  return m.loose(() => {
+    m.turn([[r, 0], [r * 0.6, h * 0.6], [0, h]], 7, x, y, z, c);
+  });
 }
 
 /** A crop spread to dry on a mat. */
 export function drying(m: Batch, x: number, z: number, y: number, w: number, d: number, crop: number): void {
-  m.floor(x - w / 2, x + w / 2, z - d / 2, z + d / 2, y + 0.03, P.reedMat);
-  m.floor(x - w * 0.4, x + w * 0.4, z - d * 0.36, z + d * 0.36, y + 0.06, crop);
+  return m.loose(() => {
+    m.floor(x - w / 2, x + w / 2, z - d / 2, z + d / 2, y + 0.03, P.reedMat);
+    m.floor(x - w * 0.4, x + w * 0.4, z - d * 0.36, z + d * 0.36, y + 0.06, crop);
+  });
 }
 
 /** A mat of reeds on four poles. */
 export function shade(m: Batch, x0: number, x1: number, z0: number, z1: number, y: number, h: number, c: number = P.reedMat): void {
-  for (const x of [x0 + 0.12, x1 - 0.12]) for (const z of [z0 + 0.12, z1 - 0.12]) m.rod([x, y, z], [x, y + h, z], 0.09, P.palmLog);
-  m.box(x0, x1, y + h, y + h + 0.07, z0, z1, c, { under: true });
+  return m.loose(() => {
+    for (const x of [x0 + 0.12, x1 - 0.12]) for (const z of [z0 + 0.12, z1 - 0.12]) m.rod([x, y, z], [x, y + h, z], 0.09, P.palmLog);
+    m.box(x0, x1, y + h, y + h + 0.07, z0, z1, c, { under: true });
+  });
 }
 
 /** Cloths on a line between two points; both sides show. */
 export function washing(m: Batch, p: V, q: V, n: number, key: number): void {
-  m.rod(p, q, 0.025, P.iron);
-  const cols = [P.white, P.hajjBlue, P.white, 0x5a5f8c, P.reliefRed, P.linenSail, 0x3d3a44, P.doorYellow];
-  const l = Math.hypot(q[0] - p[0], q[2] - p[2]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2), w = Math.min(0.42, (l / n) * 0.4) / l, h = 0.6 + ((i + key) % 3) * 0.25;
-    const A = (s: number, dy: number): V => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s - dy, p[2] + (q[2] - p[2]) * s];
-    const c = cols[(key + i * 3) % 8];
-    m.quad(A(t - w, h), A(t + w, h), A(t + w, 0), A(t - w, 0), c);
-    m.quad(A(t + w, h), A(t - w, h), A(t - w, 0), A(t + w, 0), c);
-  }
+  return m.loose(() => {
+    m.rod(p, q, 0.025, P.iron);
+    const cols = [P.white, P.hajjBlue, P.white, 0x5a5f8c, P.reliefRed, P.linenSail, 0x3d3a44, P.doorYellow];
+    const l = Math.hypot(q[0] - p[0], q[2] - p[2]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.2), w = Math.min(0.42, (l / n) * 0.4) / l, h = 0.6 + ((i + key) % 3) * 0.25;
+      const A = (s: number, dy: number): V => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s - dy, p[2] + (q[2] - p[2]) * s];
+      const c = cols[(key + i * 3) % 8];
+      m.quad(A(t - w, h), A(t + w, h), A(t + w, 0), A(t - w, 0), c);
+      m.quad(A(t + w, h), A(t - w, h), A(t - w, 0), A(t + w, 0), c);
+    }
+  });
 }
 
 /** A plastic or steel water tank on its stand. */
@@ -560,11 +596,13 @@ export function dish(m: Batch, x: number, y: number, z: number, rot = 0, r = 0.4
 
 /** A tree cheap enough to stand in rows: a trunk and two rough balls of leaves, about 95 triangles. */
 export function leafy(m: Batch, x: number, y: number, z: number, h: number, c: number, key: number, spread = 1): void {
-  m.turn([[h * 0.045, 0], [h * 0.03, h * 0.5]], 5, x, y, z, P.bark);
-  const ball = (cx: number, cy: number, cz: number, r: number, k: number) =>
-    m.turn([[0, -r * 0.62], [r * 0.8, -r * 0.4], [r, r * 0.1], [r * 0.66, r * 0.62], [0, r * 0.82]].map(([a, v]) => [a * spread, v]), 7, cx, cy, cz, tint(c, k), undefined, key);
-  ball(x, y + h * 0.68, z, h * 0.3, 0);
-  ball(x + Math.cos(key * 2) * h * 0.2 * spread, y + h * 0.56, z + Math.sin(key * 2) * h * 0.2 * spread, h * 0.2, -0.03);
+  return m.lasting(() => {
+    m.turn([[h * 0.045, 0], [h * 0.03, h * 0.5]], 5, x, y, z, P.bark);
+    const ball = (cx: number, cy: number, cz: number, r: number, k: number) =>
+      m.turn([[0, -r * 0.62], [r * 0.8, -r * 0.4], [r, r * 0.1], [r * 0.66, r * 0.62], [0, r * 0.82]].map(([a, v]) => [a * spread, v]), 7, cx, cy, cz, tint(c, k), undefined, key);
+    ball(x, y + h * 0.68, z, h * 0.3, 0);
+    ball(x + Math.cos(key * 2) * h * 0.2 * spread, y + h * 0.56, z + Math.sin(key * 2) * h * 0.2 * spread, h * 0.2, -0.03);
+  });
 }
 
 /** An electric lamp on a bracket: a bulb that shines and its pool of light. */

@@ -118,8 +118,10 @@ function build(b: Builder) {
   neem(b, 8.5, [23.6, 0, 3.4], { seed: 11 });
   torch(b, [G + 2.2, 0, Z + 8.6], 1.9);
   torch(b, [-1.4, 0, 2.6], 1.8, 4);
-  b.cone(0.1, 0.2, P.windowLit, { at: [-19.3, 0.62, -6.6], segs: 5 });
-  b.light([-18.6, 0.6, -4.4], 3, 0xffa050);
+  b.loose(() => {
+    b.cone(0.1, 0.2, P.windowLit, { at: [-19.3, 0.62, -6.6], segs: 5 });
+    b.light([-18.6, 0.6, -4.4], 3, 0xffa050);
+  });
 
   // ---- colliders
   b.collider(X + G + 1, 4, { at: [(-X + G - 4) / 2, 0, Z] });

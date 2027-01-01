@@ -83,7 +83,9 @@ export const laneGate: BuildingDef = {
     // ---- roofs: ovens, jars, fuel, a screen of reeds
     b.dome(0.6, P.nileMud, { at: [3.4, 7.3, -2.4], squash: 0.85, segs: 8 });
     b.box(0.3, 0.28, 0.1, tint(P.nileMud, -0.25), { at: [3.4, 7.34, -1.82], ...NJ });
-    for (let i = 0; i < 4; i++) b.box(1.3 - i * 0.1, 0.2, 0.7, tint(P.wheatStubble, i % 2 ? -0.05 : 0), { at: [-4.4, 6.75 + i * 0.2, -3.2], rotY: i * 0.1, ...NJ });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.box(1.3 - i * 0.1, 0.2, 0.7, tint(P.wheatStubble, i % 2 ? -0.05 : 0), { at: [-4.4, 6.75 + i * 0.2, -3.2], rotY: i * 0.1, ...NJ });
+    });
     b.box(1.5, 1.9, 1.7, walls[1], { at: [-4.7, 6.6, 0.6] });
     b.panel(0.75, 1.55, wood, { at: [-3.95, 6.72, 0.6], facing: '+x' });
     b.box(1.65, 0.12, 1.85, P.palmLog, { at: [-4.7, 8.5, 0.6], ...NJ });
@@ -91,8 +93,8 @@ export const laneGate: BuildingDef = {
 
     // ---- the watchman's place: bench, mat, water; a donkey tied by the wall
     b.box(2.2, 0.48, 0.65, mud, { at: [-3.5, 0, D / 2 + 0.35], ...NJ });
-    b.box(1.7, 0.05, 0.55, P.reedMat, { at: [-3.5, 0.48, D / 2 + 0.36], ...NJ });
-    b.box(0.4, 0.14, 0.4, P.reliefRed, { at: [-4.1, 0.53, D / 2 + 0.33], ...NJ });
+    b.loose(() => b.box(1.7, 0.05, 0.55, P.reedMat, { at: [-3.5, 0.48, D / 2 + 0.36], ...NJ }));
+    b.loose(() => b.box(0.4, 0.14, 0.4, P.reliefRed, { at: [-4.1, 0.53, D / 2 + 0.33], ...NJ }));
     waterJars(b, [-2.95, 0, -4.95], Math.PI, { kind: 'zir', n: 2 });
     donkey(b, [2.75, 0, 5.05], Math.PI / 2);
 
@@ -116,7 +118,7 @@ export const laneGate: BuildingDef = {
       // the watchman's lamp in its niche
       b.box(0.36, 0.45, 0.05, dark, { at: [-2.35, 1.75, D / 2], ...NJ });
       b.box(0.42, 0.06, 0.2, P.ablaqCream, { at: [-2.35, 1.7, D / 2 + 0.08], ...NJ });
-      b.cone(0.07, 0.18, P.windowLit, { at: [-2.35, 1.8, D / 2 + 0.12], segs: 5, ...NJ });
+      b.loose(() => b.cone(0.07, 0.18, P.windowLit, { at: [-2.35, 1.8, D / 2 + 0.12], segs: 5, ...NJ }));
       b.light([-2.6, 0.06, D / 2 + 0.9], 3, 0xff9a50);
     } else {
       b.box(0.06, 0.06, 1.1, P.castIron, { at: [-2.2, 3.7, D / 2 + 0.55], ...NJ });

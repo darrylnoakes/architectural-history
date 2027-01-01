@@ -57,7 +57,7 @@ function build(b: Builder): void {
   boxes(b, Array.from({ length: N + 1 }, (_, i): Bx => [-X + i * BAY, SPRING - 0.05, 0, i % N ? 1.35 : 0.7, 0.16, 10.8]), conc, { under: true });
 
   // benches, bay signs, tube lights
-  boxes(b, Array.from({ length: N }, (_, i): Bx[] => [[-X + (i + 0.5) * BAY, 0.7, 1.2, 2.4, 0.09, 0.5], [-X + (i + 0.5) * BAY - 0.9, 0.3, 1.2, 0.12, 0.4, 0.4], [-X + (i + 0.5) * BAY + 0.9, 0.3, 1.2, 0.12, 0.4, 0.4]]).flat(), P.concrete);
+  b.loose(() => boxes(b, Array.from({ length: N }, (_, i): Bx[] => [[-X + (i + 0.5) * BAY, 0.7, 1.2, 2.4, 0.09, 0.5], [-X + (i + 0.5) * BAY - 0.9, 0.3, 1.2, 0.12, 0.4, 0.4], [-X + (i + 0.5) * BAY + 0.9, 0.3, 1.2, 0.12, 0.4, 0.4]]).flat(), P.concrete));
   boxes(b, Array.from({ length: N }, (_, i): Bx => [-X + (i + 0.5) * BAY, 3.5, -4.6, 1.5, 0.45, 0.08]), P.steelRoofBlue, { under: true });
   bars(b, Array.from({ length: N }, (_, i) => [-0.6, 0.6].map((s) => [[-X + (i + 0.5) * BAY + s, 3.95, -4.6], [-X + (i + 0.5) * BAY + s, 5.6, -4.6]] as const)).flat(), 0.02, P.steel);
   boxes(b, [-11.25, -2.25, 6.75, 15.75].map((x): Bx => [x, 4.7, 0, 1.3, 0.08, 0.1]), P.windowLit, { under: true, glow: true });
@@ -116,14 +116,16 @@ function build(b: Builder): void {
 
   // the tea stall
   b.group({ at: [8.6, 0, 14.2] }, () => {
-    b.box(3.2, 1.0, 1.9, P.distemperBlue, { at: [0, 0.06, 0], jitter: false });
-    b.box(3.4, 0.08, 2.1, P.steel, { at: [0, 1.06, 0], jitter: false });
-    boxes(b, [[-1.6, 0.06, 0.95, 0.09, 2.4, 0.09], [1.6, 0.06, 0.95, 0.09, 2.4, 0.09], [-1.6, 0.06, -0.95, 0.09, 2.7, 0.09], [1.6, 0.06, -0.95, 0.09, 2.7, 0.09]], P.oak);
-    b.group({ at: [0, 2.6, 0.2], rot: [0.14, 0, 0] }, () => b.box(4, 0.07, 3, P.giSheetRust, { jitter: false }));
-    b.cyl(0.26, 0.4, P.kiln, { at: [-0.9, 1.14, 0], segs: 8 });
-    b.cyl(0.2, 0.26, P.aluminium, { at: [-0.9, 1.54, 0], segs: 8 });
-    b.sym((s) => b.cyl(0.13, 0.3, P.glassGreen, { at: [0.5 + s * 0.3, 1.14, 0.3], segs: 6 }));
-    boxes(b, [[0, 0.5, 2.2, 2.6, 0.08, 0.35], [-1.1, 0.06, 2.2, 0.08, 0.44, 0.3], [1.1, 0.06, 2.2, 0.08, 0.44, 0.3]], P.oak);
+    b.loose(() => {
+      b.box(3.2, 1.0, 1.9, P.distemperBlue, { at: [0, 0.06, 0], jitter: false });
+      b.box(3.4, 0.08, 2.1, P.steel, { at: [0, 1.06, 0], jitter: false });
+      boxes(b, [[-1.6, 0.06, 0.95, 0.09, 2.4, 0.09], [1.6, 0.06, 0.95, 0.09, 2.4, 0.09], [-1.6, 0.06, -0.95, 0.09, 2.7, 0.09], [1.6, 0.06, -0.95, 0.09, 2.7, 0.09]], P.oak);
+      b.group({ at: [0, 2.6, 0.2], rot: [0.14, 0, 0] }, () => b.box(4, 0.07, 3, P.giSheetRust, { jitter: false }));
+      b.cyl(0.26, 0.4, P.kiln, { at: [-0.9, 1.14, 0], segs: 8 });
+      b.cyl(0.2, 0.26, P.aluminium, { at: [-0.9, 1.54, 0], segs: 8 });
+      b.sym((s) => b.cyl(0.13, 0.3, P.glassGreen, { at: [0.5 + s * 0.3, 1.14, 0.3], segs: 6 }));
+      boxes(b, [[0, 0.5, 2.2, 2.6, 0.08, 0.35], [-1.1, 0.06, 2.2, 0.08, 0.44, 0.3], [1.1, 0.06, 2.2, 0.08, 0.44, 0.3]], P.oak);
+    });
     b.box(0.14, 0.2, 0.14, P.windowLit, { at: [0, 2.3, 0.4] });
     b.light([0, 0, 1.4], 4, 0xffc880);
   });

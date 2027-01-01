@@ -134,7 +134,7 @@ export const baroqueFountain: BuildingDef = {
       chain(b, [head, P2(1.55, 1.3, 0.05), P2(1.1, 1.9, 0.1), P2(0.6, 2.35, 0.2), P2(0.3, 2.75, 0.45)], 0.42, 0.14, trav);
       b.sphere(0.45, trav, { at: head, segs: 7 });
       // the open mouth spouting into the pool, and the fluke of the tail
-      b.beam(P2(2.05, 0.6), P2(2.4, RIM_H - 0.2), 0.12, 0.12, spray, W);
+      b.loose(() => { b.beam(P2(2.05, 0.6), P2(2.4, RIM_H - 0.2), 0.12, 0.12, spray, W); });
       b.blob(0.3, trav, { at: P2(0.25, 2.95, 0.6), stretch: [1.6, 0.4, 0.8] });
       b.sphere(0.08, P.black, { at: P2(1.95, 0.85, 0.12), segs: 4 });
     }
@@ -171,13 +171,13 @@ export const baroqueFountain: BuildingDef = {
     // the jet: up from the conch, then falling back as spray onto the shell and into the pool
     const J0: V3 = [0, S0 + 2.8, 0.3];
     const JH = 1.9;
-    b.cyl(0.07, JH, spray, { at: J0, segs: 6, ...W });
+    b.loose(() => { b.cyl(0.07, JH, spray, { at: J0, segs: 6, ...W }); });
     for (let i = 0; i < 5; i++) {
       const a = (i / 5) * Math.PI * 2 + 0.3;
       const top: V3 = [J0[0], J0[1] + JH, J0[2]];
       const mid: V3 = [Math.sin(a) * 0.55, J0[1] + JH + 0.15, J0[2] + Math.cos(a) * 0.55];
-      b.beam(top, mid, 0.04, 0.04, spray, W);
-      b.beam(mid, [Math.sin(a) * 1.3, S0 + 1.6, Math.cos(a) * 1.3], 0.04, 0.04, spray, W);
+      b.loose(() => { b.beam(top, mid, 0.04, 0.04, spray, W); });
+      b.loose(() => { b.beam(mid, [Math.sin(a) * 1.3, S0 + 1.6, Math.cos(a) * 1.3], 0.04, 0.04, spray, W); });
     }
 
     // ---------------------------------------------------------------- solid

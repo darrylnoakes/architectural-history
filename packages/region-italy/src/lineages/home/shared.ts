@@ -176,15 +176,17 @@ export function well(b: Builder, at: Vec3, stone: number, o: { r?: number; frame
 
 /** A vegetable bed: dark soil and rows of green plants. */
 export function vegBed(b: Builder, x: number, z: number, w: number, d: number, o: { rows?: number; alongX?: boolean; color?: number } = {}): void {
-  b.box(w, 0.08, d, P.soil, { at: [x, 0, z], jitter: false });
-  const rows = o.rows ?? Math.max(2, Math.round((o.alongX ? d : w) / 0.6));
-  const col = o.color ?? P.leaf;
-  for (let i = 0; i < rows; i++) {
-    const t = -0.5 + (i + 0.5) / rows;
-    const c = i % 2 ? tint(col, 0.06) : col;
-    if (o.alongX) b.box(w - 0.3, 0.28, 0.26, c, { at: [x, 0.08, z + t * d] });
-    else b.box(0.26, 0.28, d - 0.3, c, { at: [x + t * w, 0.08, z] });
-  }
+  return b.lasting(() => {
+    b.box(w, 0.08, d, P.soil, { at: [x, 0, z], jitter: false });
+    const rows = o.rows ?? Math.max(2, Math.round((o.alongX ? d : w) / 0.6));
+    const col = o.color ?? P.leaf;
+    for (let i = 0; i < rows; i++) {
+      const t = -0.5 + (i + 0.5) / rows;
+      const c = i % 2 ? tint(col, 0.06) : col;
+      if (o.alongX) b.box(w - 0.3, 0.28, 0.26, c, { at: [x, 0.08, z + t * d] });
+      else b.box(0.26, 0.28, d - 0.3, c, { at: [x + t * w, 0.08, z] });
+    }
+  });
 }
 
 /** A thin paved surface just above the ground. */
@@ -194,22 +196,26 @@ export function pave(b: Builder, w: number, d: number, color: number, at: Vec3):
 
 /** A terracotta pot with a shrub (lemon, oleander, geranium). */
 export function pot(b: Builder, at: Vec3, s = 1, leaf: number = P.leafDark): void {
-  b.cyl(0.25 * s, 0.4 * s, P.terracotta, { at, rTop: 0.3 * s, segs: 8 });
-  b.blob(0.38 * s, leaf, { at: [at[0], at[1] + 0.75 * s, at[2]], detail: 0 });
+  return b.loose(() => {
+    b.cyl(0.25 * s, 0.4 * s, P.terracotta, { at, rTop: 0.3 * s, segs: 8 });
+    b.blob(0.38 * s, leaf, { at: [at[0], at[1] + 0.75 * s, at[2]], detail: 0 });
+  });
 }
 
 /** Stack of drying washing on a line between two points (a line and a few cloths). */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, cols: number[]): void {
-  b.beam(p0, p1, 0.02, 0.02, P.white, { jitter: false });
-  const n = cols.length;
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n;
-    const x = p0[0] + (p1[0] - p0[0]) * t;
-    const y = p0[1] + (p1[1] - p0[1]) * t;
-    const z = p0[2] + (p1[2] - p0[2]) * t;
-    const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
-    b.box(0.03, 0.55, 0.45, cols[i], { at: [x, y - 0.56, z], rotY: yaw });
-  }
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.white, { jitter: false });
+    const n = cols.length;
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      const x = p0[0] + (p1[0] - p0[0]) * t;
+      const y = p0[1] + (p1[1] - p0[1]) * t;
+      const z = p0[2] + (p1[2] - p0[2]) * t;
+      const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
+      b.box(0.03, 0.55, 0.45, cols[i], { at: [x, y - 0.56, z], rotY: yaw });
+    }
+  });
 }
 
 /**

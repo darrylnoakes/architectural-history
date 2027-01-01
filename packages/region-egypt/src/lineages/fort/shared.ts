@@ -230,10 +230,12 @@ export function block(b: Builder, w: number, h: number, d: number, wall: number,
 
 /** Things that lie about on a lived-on roof or in a yard: a mat, jars, a stack of fuel. About 90 triangles. */
 export function clutter(b: Builder, at: Vec3, rotY = 0) {
-  b.group({ at, rotY }, () => {
-    b.box(1.7, 0.04, 1, P.reedMat, { at: [0, 0, 0] });
-    for (const x of [1.3, 1.75]) b.lathe([[0.1, 0], [0.24, 0.35], [0.12, 0.6], [0.15, 0.66]], P.terracotta, { at: [x, 0, 0.1], segs: 6 });
-    b.box(0.9, 0.5, 0.5, tint(P.palmLog, 0.04), { at: [-1.5, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.7, 0.04, 1, P.reedMat, { at: [0, 0, 0] });
+      for (const x of [1.3, 1.75]) b.lathe([[0.1, 0], [0.24, 0.35], [0.12, 0.6], [0.15, 0.66]], P.terracotta, { at: [x, 0, 0.1], segs: 6 });
+      b.box(0.9, 0.5, 0.5, tint(P.palmLog, 0.04), { at: [-1.5, 0, 0] });
+    });
   });
 }
 
@@ -250,15 +252,17 @@ export function oven(b: Builder, at: Vec3, rotY = 0, r = 0.75) {
 
 /** A horse standing, nose to local +Z, about 1.45 m at the withers. About 80 triangles. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    const B = new Bag(), f = fr([0, 0, 0]);
-    B.box(f, -0.25, 0.25, 0.85, 1.4, -0.75, 0.7);
-    for (const x of [-0.16, 0.16]) for (const z of [-0.64, 0.58]) B.box(f, x - 0.065, x + 0.065, 0, 0.88, z - 0.075, z + 0.075);
-    B.quad([-0.25, 0.85, 0.7], [0.25, 0.85, 0.7], [0.25, 0.85, -0.75], [-0.25, 0.85, -0.75]);
-    B.add(b, color);
-    b.beam([0, 1.2, 0.55], [0, 1.88, 1.02], 0.22, 0.4, color, { jitter: false });
-    b.beam([0, 1.93, 0.92], [0, 1.56, 1.45], 0.18, 0.22, tint(color, -0.03), { jitter: false });
-    b.beam([0, 1.35, -0.75], [0, 0.68, -0.92], 0.1, 0.12, tint(color, -0.12), { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const B = new Bag(), f = fr([0, 0, 0]);
+      B.box(f, -0.25, 0.25, 0.85, 1.4, -0.75, 0.7);
+      for (const x of [-0.16, 0.16]) for (const z of [-0.64, 0.58]) B.box(f, x - 0.065, x + 0.065, 0, 0.88, z - 0.075, z + 0.075);
+      B.quad([-0.25, 0.85, 0.7], [0.25, 0.85, 0.7], [0.25, 0.85, -0.75], [-0.25, 0.85, -0.75]);
+      B.add(b, color);
+      b.beam([0, 1.2, 0.55], [0, 1.88, 1.02], 0.22, 0.4, color, { jitter: false });
+      b.beam([0, 1.93, 0.92], [0, 1.56, 1.45], 0.18, 0.22, tint(color, -0.03), { jitter: false });
+      b.beam([0, 1.35, -0.75], [0, 0.68, -0.92], 0.1, 0.12, tint(color, -0.12), { jitter: false });
+    });
   });
 }
 
@@ -266,39 +270,45 @@ export function horse(b: Builder, at: Vec3, rotY: number, color: number) {
 export function torch(b: Builder, at: Vec3, h = 1.9, r = 4) {
   b.group({ at }, () => {
     b.cyl(0.05, h, P.palmLog, { segs: 5 });
-    b.cone(0.13, 0.34, P.windowLit, { at: [0, h, 0], segs: 5 });
+    b.loose(() => b.cone(0.13, 0.34, P.windowLit, { at: [0, h, 0], segs: 5 }));
     b.light([0, 0, 0], r, 0xff9c4a);
   });
 }
 
 /** A gun of about 1800 on a two-wheeled wooden carriage, muzzle to local +Z. About 120 triangles. */
 export function gun(b: Builder, at: Vec3, rotY: number) {
-  b.group({ at, rotY }, () => {
-    b.beam([0, 0.98, -0.7], [0, 1.12, 1.15], 0.26, 0.26, P.bronze);
-    b.beam([0, 0.85, 0.2], [0, 0.12, -1.6], 0.3, 0.2, P.palmLog);
-    b.sym((s) => b.log(0.62, 0.1, tint(P.palmLog, -0.06), { at: [s * 0.55, 0, 0.1], segs: 10 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.beam([0, 0.98, -0.7], [0, 1.12, 1.15], 0.26, 0.26, P.bronze);
+      b.beam([0, 0.85, 0.2], [0, 0.12, -1.6], 0.3, 0.2, P.palmLog);
+      b.sym((s) => b.log(0.62, 0.1, tint(P.palmLog, -0.06), { at: [s * 0.55, 0, 0.1], segs: 10 }));
+    });
   });
 }
 
 /** A ridge tent, its open end at local +Z. About 20 triangles. */
 export function ridgeTent(b: Builder, w: number, d: number, h: number, at: Vec3, rotY = 0, color: number = P.linenSail) {
-  const T = new Bag(), D = new Bag(), a = w / 2, z = d / 2;
-  T.quad([-a, 0, z], [-a, 0, -z], [0, h, -z], [0, h, z]);
-  T.quad([a, 0, z], [a, 0, -z], [0, h, -z], [0, h, z]);
-  T.tri([-a, 0, -z], [a, 0, -z], [0, h, -z]);
-  T.tri([-a, 0, z], [-a * 0.42, 0, z], [0, h, z]);
-  T.tri([a, 0, z], [a * 0.42, 0, z], [0, h, z]);
-  D.tri([-a * 0.42, 0, z - 0.03], [a * 0.42, 0, z - 0.03], [0, h, z - 0.03]);
-  T.add(b, color, { at, rotY, jitter: true });
-  D.add(b, tint(P.nileMud, -0.12), { at, rotY });
+  return b.loose(() => {
+    const T = new Bag(), D = new Bag(), a = w / 2, z = d / 2;
+    T.quad([-a, 0, z], [-a, 0, -z], [0, h, -z], [0, h, z]);
+    T.quad([a, 0, z], [a, 0, -z], [0, h, -z], [0, h, z]);
+    T.tri([-a, 0, -z], [a, 0, -z], [0, h, -z]);
+    T.tri([-a, 0, z], [-a * 0.42, 0, z], [0, h, z]);
+    T.tri([a, 0, z], [a * 0.42, 0, z], [0, h, z]);
+    D.tri([-a * 0.42, 0, z - 0.03], [a * 0.42, 0, z - 0.03], [0, h, z - 0.03]);
+    T.add(b, color, { at, rotY, jitter: true });
+    D.add(b, tint(P.nileMud, -0.12), { at, rotY });
+  });
 }
 
 /** A round bell tent with one pole, its flap towards local +Z. About 24 triangles. */
 export function bellTent(b: Builder, r: number, h: number, at: Vec3, rotY = 0, color: number = P.linenSail) {
-  b.lathe([[r, 0], [r * 0.97, 0.45], [0.05, h]], color, { at, rotY, segs: 10 });
-  const T = new Bag();
-  T.tri([-0.4, 0, r + 0.02], [0.4, 0, r + 0.02], [0, 1.5, r * 0.62]);
-  T.add(b, tint(P.nileMud, -0.12), { at, rotY });
+  return b.loose(() => {
+    b.lathe([[r, 0], [r * 0.97, 0.45], [0.05, h]], color, { at, rotY, segs: 10 });
+    const T = new Bag();
+    T.tri([-0.4, 0, r + 0.02], [0.4, 0, r + 0.02], [0, 1.5, r * 0.62]);
+    T.add(b, tint(P.nileMud, -0.12), { at, rotY });
+  });
 }
 
 /** A shallow scatter of flat patches on a wall: stones or bricks where the plaster has gone. `out(y)` is where the face stands at height y. */

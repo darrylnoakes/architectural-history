@@ -161,8 +161,10 @@ export const sheikhHouse: BuildingDef = {
     b.box(2.4, 2.1, 2.6, face, { at: [w.x1 - 2.2, wh, w.z0 + 2.2], ...old });
     b.box(2.6, 0.14, 2.8, roof, { at: [w.x1 - 2.2, wh + 2.1, w.z0 + 2.2], ...old });
     b.panel(0.85, 1.75, P.oakDark, { at: [w.x1 - 2.2, wh + 0.08, w.z0 + 3.5], ...old });
-    for (const x of [4.4, 7.4]) for (const z of [-12.4, -9.6]) b.box(0.1, 2, 0.1, P.palmLog, { at: [x, wh, z], ...old });
-    b.box(3.8, 0.1, 3.6, P.reedMat, { at: [5.9, wh + 2, -11], ...old });
+    b.loose(() => {
+      for (const x of [4.4, 7.4]) for (const z of [-12.4, -9.6]) b.box(0.1, 2, 0.1, P.palmLog, { at: [x, wh, z], ...old });
+      b.box(3.8, 0.1, 3.6, P.reedMat, { at: [5.9, wh + 2, -11], ...old });
+    });
     door(b, [5.2, 0.05, w.z1 - 0.02], '+z', 1.1, 2.1, late ? trim : P.cedarMast);
     const shutters = (x: number, y: number, z: number, f: '+z' | '-z' | '+x' | '-x') => {
       const side = f.endsWith('z');

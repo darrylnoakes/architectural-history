@@ -81,8 +81,10 @@ export const buriedTemple: BuildingDef = {
     datePalm(b, 9.5, [16.2, G(16.2, 14) - 0.3, 14], { seed: 7 });
     // ---- night: two ovens and a lamp or so
     for (const [x, y, z] of [[6.2, G(6.2, 17.8), 17.9], [-1.8, R, -15.7], [2.6, F, 5.3]]) {
-      b.box(0.3, 0.2, 0.08, P.reliefYellow, { at: [x, y + 0.14, z - 0.24], glow: true, jitter: false });
-      b.light([x, y + 0.1, z], 2.4, 0xff9a50);
+      b.loose(() => {
+        b.box(0.3, 0.2, 0.08, P.reliefYellow, { at: [x, y + 0.14, z - 0.24], glow: true, jitter: false });
+        b.light([x, y + 0.1, z], 2.4, 0xff9a50);
+      });
     }
     // ---- walkers go up and over: the mound in steps of 4 m, and the roof
     for (let x = -34; x <= 34; x += 4) for (let z = -46; z <= 42; z += 4) {

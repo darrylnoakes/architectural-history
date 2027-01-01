@@ -111,10 +111,12 @@ export const colonySchool: BuildingDef = {
       for (const x of [9.35, 10.25]) m.rod([x, 0, 0.93], [x, 1.25, 0.93], 0.06, P.steel);
       const wx = 11.4, wz = 4.6; // a cart wheel and a plough on a slab
       m.box(8.4, 12.6, 0, 0.15, 3.8, 5.6, P.concrete);
-      for (let i = 0; i < 12; i++) { const p = (k: number): [number, number, number] => [wx + Math.sin((k * Math.PI) / 6) * 0.62, 0.8 + Math.cos((k * Math.PI) / 6) * 0.62, wz]; m.rod(p(i), p(i + 1), 0.09, P.rust); if (i % 2) m.rod([wx, 0.8, wz], p(i), 0.06, P.stockadeTimber); }
-      m.rod([8.8, 0.95, 4.5], [10, 0.4, 4.7], 0.09, P.rust);
-      m.rod([9.3, 0.7, 4.6], [9.4, 0.15, 4.65], 0.13, P.rust);
-      m.rod([10, 0.4, 4.7], [10.2, 0.2, 4.7], 0.2, P.rust);
+      m.loose(() => {
+        for (let i = 0; i < 12; i++) { const p = (k: number): [number, number, number] => [wx + Math.sin((k * Math.PI) / 6) * 0.62, 0.8 + Math.cos((k * Math.PI) / 6) * 0.62, wz]; m.rod(p(i), p(i + 1), 0.09, P.rust); if (i % 2) m.rod([wx, 0.8, wz], p(i), 0.06, P.stockadeTimber); }
+        m.rod([8.8, 0.95, 4.5], [10, 0.4, 4.7], 0.09, P.rust);
+        m.rod([9.3, 0.7, 4.6], [9.4, 0.15, 4.65], 0.13, P.rust);
+        m.rod([10, 0.4, 4.7], [10.2, 0.2, 4.7], 0.2, P.rust);
+      });
       b.light([9.8, 0, 1.6], 3.5, 0xffeccc);
       m.box(9.7, 9.9, 0.05, 0.2, 1.3, 1.5, P.windowLit);
     });

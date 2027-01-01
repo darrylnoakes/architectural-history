@@ -177,16 +177,18 @@ export const retailPark: BuildingDef = {
       // a shade house of green netting on posts, benches of plants, shrubs in pots, compost on a pallet
       for (const x of [gx0 + 0.8, gx1 - 0.8]) for (const z of [gz0 + 0.8, gz0 + 6.8]) b.box(0.1, 2.8, 0.1, P.steel, { at: [x, T, z] });
       b.box(gx1 - gx0 - 1.2, 0.08, 6.6, tint(P.cladGreen, -0.15), { at: [(gx0 + gx1) / 2, 2.86, gz0 + 3.8] });
-      for (const z of [gz0 + 2.0, gz0 + 4.8]) {
-        b.box(gx1 - gx0 - 2.4, 0.75, 1.2, P.pine, { at: [(gx0 + gx1) / 2, T, z] });
-        for (let x = gx0 + 1.6; x < gx1 - 1.2; x += 1.1) b.blob(0.32, b.pick([P.leaf, P.leafDark, P.hedge, P.doorRed, P.cladYellow]), { at: [x, 1.05, z], stretch: [1, 0.7, 1.4], detail: 0 });
-      }
-      for (const [x, z] of [[gx0 + 1.4, gz1 - 4.6], [gx0 + 3.2, gz1 - 5.4], [gx0 + 1.6, gz1 - 2.2]] as [number, number][]) {
-        b.cyl(0.35, 0.5, P.terracotta, { at: [x, T, z], rTop: 0.42, segs: 7 });
-        b.tree(2.6, { at: [x, 0.5, z], kind: b.pick(['conifer', 'round'] as const) });
-      }
-      b.box(1.2, 0.15, 1.0, P.pine, { at: [gx1 - 2.0, T, gz1 - 3.5] });
-      for (let k = 0; k < 3; k++) b.box(1.1, 0.28, 0.9, P.cladGreen, { at: [gx1 - 2.0, T + 0.15 + k * 0.28, gz1 - 3.5] });
+      b.loose(() => {
+        for (const z of [gz0 + 2.0, gz0 + 4.8]) {
+          b.box(gx1 - gx0 - 2.4, 0.75, 1.2, P.pine, { at: [(gx0 + gx1) / 2, T, z] });
+          for (let x = gx0 + 1.6; x < gx1 - 1.2; x += 1.1) b.blob(0.32, b.pick([P.leaf, P.leafDark, P.hedge, P.doorRed, P.cladYellow]), { at: [x, 1.05, z], stretch: [1, 0.7, 1.4], detail: 0 });
+        }
+        for (const [x, z] of [[gx0 + 1.4, gz1 - 4.6], [gx0 + 3.2, gz1 - 5.4], [gx0 + 1.6, gz1 - 2.2]] as [number, number][]) {
+          b.cyl(0.35, 0.5, P.terracotta, { at: [x, T, z], rTop: 0.42, segs: 7 });
+          b.tree(2.6, { at: [x, 0.5, z], kind: b.pick(['conifer', 'round'] as const) });
+        }
+        b.box(1.2, 0.15, 1.0, P.pine, { at: [gx1 - 2.0, T, gz1 - 3.5] });
+        for (let k = 0; k < 3; k++) b.box(1.1, 0.28, 0.9, P.cladGreen, { at: [gx1 - 2.0, T + 0.15 + k * 0.28, gz1 - 3.5] });
+      });
     }
 
     // ---- the service yard: palisade fence and a lorry being unloaded
@@ -199,8 +201,10 @@ export const retailPark: BuildingDef = {
     b.box(3.0, 2.2, 0.06, steelwork, { at: [-23.5, T + 0.1, -15.25] });
     lorry(b, [-12.0, 0.1, -18.6], -Math.PI / 2, P.cladWhite, P.cladBlue, units[0].colour);
     b.collider(16, 2.6, { at: [-12.0, 0, -18.6] });
-    b.box(1.0, 1.2, 1.2, P.oak, { at: [-2.4, 0.1, -17.0] }); // pallets of goods waiting
-    b.box(1.0, 1.0, 1.2, P.cladWhite, { at: [-2.4, 0.1, -18.4] });
+    b.loose(() => {
+      b.box(1.0, 1.2, 1.2, P.oak, { at: [-2.4, 0.1, -17.0] }); // pallets of goods waiting
+    });
+    b.loose(() => b.box(1.0, 1.0, 1.2, P.cladWhite, { at: [-2.4, 0.1, -18.4] }));
     b.box(2.2, 1.6, 1.6, steelwork, { at: [24.8, 0.1, -19.6] }); // waste compactor
 
     // ---- the car park
@@ -238,7 +242,7 @@ export const retailPark: BuildingDef = {
     // the verge along the road, with trees and lamp columns
     b.box(55, 0.2, 1.6, P.grass, { at: [0, 0, 21.2] });
     for (const x of [-21, -8, 4, 16, 27]) b.tree(4.2, { at: [x, 0.2, 20.4], kind: 'round' });
-    b.box(52, 0.8, 0.8, P.hedge, { at: [2.5, 0.2, 21.5] });
+    b.lasting(() => b.box(52, 0.8, 0.8, P.hedge, { at: [2.5, 0.2, 21.5] }));
     for (const x of [-15, 0, 15]) {
       b.box(0.7, 0.3, 0.7, P.concrete, { at: [x, 0, 15.3] });
       lamp(b, 'modern', [x, 0.3, 15.3], Math.PI);

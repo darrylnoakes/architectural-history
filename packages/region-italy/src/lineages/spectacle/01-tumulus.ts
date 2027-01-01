@@ -10,14 +10,16 @@ function etruscanDoor(b: Builder, at: Vec3, ang: number, stone: number): void {
 
 /** A cippus, the grave marker: a turned column with a knob for a man, a little house with a pitched roof for a woman. */
 function cippus(b: Builder, at: Vec3, kind: 'column' | 'house', stone: number): void {
-  if (kind === 'column') {
-    b.cyl(0.2, 0.12, stone, { at, segs: 7 });
-    b.cyl(0.16, 0.55, stone, { at: [at[0], at[1] + 0.12, at[2]], rTop: 0.13, segs: 7 });
-    b.sphere(0.13, stone, { at: [at[0], at[1] + 0.72, at[2]], segs: 6 });
-  } else {
-    b.box(0.5, 0.42, 0.32, stone, { at, rotY: 0.2 });
-    b.gable(0.5, 0.32, 0.2, stone, { at: [at[0], at[1] + 0.42, at[2]], rotY: 0.2, ridge: 'x' });
-  }
+  return b.lasting(() => {
+    if (kind === 'column') {
+      b.cyl(0.2, 0.12, stone, { at, segs: 7 });
+      b.cyl(0.16, 0.55, stone, { at: [at[0], at[1] + 0.12, at[2]], rTop: 0.13, segs: 7 });
+      b.sphere(0.13, stone, { at: [at[0], at[1] + 0.72, at[2]], segs: 6 });
+    } else {
+      b.box(0.5, 0.42, 0.32, stone, { at, rotY: 0.2 });
+      b.gable(0.5, 0.32, 0.2, stone, { at: [at[0], at[1] + 0.42, at[2]], rotY: 0.2, ridge: 'x' });
+    }
+  });
 }
 
 const MOUND: [number, number][] = [

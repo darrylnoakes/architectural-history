@@ -131,25 +131,29 @@ export const grainHall: BuildingDef = {
     }
     for (let i = 0; i < 6; i++) sack(b, [-1.8 + (i % 3) * 0.55, y0, 1.2 + Math.floor(i / 3) * 0.55]);
     // a beam balance on a tripod
-    b.group({ at: [1.4, y0, -1.2] }, () => {
-      for (let i = 0; i < 3; i++) {
-        const a = (i / 3) * Math.PI * 2;
-        b.beam([Math.sin(a) * 0.8, 0, Math.cos(a) * 0.8], [0, 2.4, 0], 0.07, 0.07, P.oak);
-      }
-      b.box(1.6, 0.06, 0.06, P.iron, { at: [0, 2.3, 0] });
-      for (const s of [-1, 1]) {
-        b.box(0.02, 1.2, 0.02, P.iron, { at: [s * 0.75, 1.1, 0] });
-        b.cyl(0.3, 0.06, P.bronze, { at: [s * 0.75, 1.05, 0], segs: 8 });
-      }
+    b.loose(() => {
+      b.group({ at: [1.4, y0, -1.2] }, () => {
+        for (let i = 0; i < 3; i++) {
+          const a = (i / 3) * Math.PI * 2;
+          b.beam([Math.sin(a) * 0.8, 0, Math.cos(a) * 0.8], [0, 2.4, 0], 0.07, 0.07, P.oak);
+        }
+        b.box(1.6, 0.06, 0.06, P.iron, { at: [0, 2.3, 0] });
+        for (const s of [-1, 1]) {
+          b.box(0.02, 1.2, 0.02, P.iron, { at: [s * 0.75, 1.1, 0] });
+          b.cyl(0.3, 0.06, P.bronze, { at: [s * 0.75, 1.05, 0], segs: 8 });
+        }
+      });
     });
-    b.group({ at: [-1.2, y0, -2.0], rotY: 0.6 }, () => {
-      b.box(1.6, 0.12, 2.8, P.oak, { at: [0, 0.8, 0] });
-      for (const s of [-1, 1]) {
-        b.box(0.08, 0.5, 2.8, P.oak, { at: [s * 0.76, 0.92, 0] });
-        b.cyl(0.7, 0.12, P.oakDark, { at: [s * 0.9, 0.7, 0], rot: [0, 0, Math.PI / 2], segs: 12 });
-      }
-      b.beam([0, 0.85, 1.4], [0, 0.5, 3.2], 0.1, 0.1, P.oak);
-      for (let i = 0; i < 4; i++) sack(b, [-0.35 + (i % 2) * 0.7, 0.92, -0.6 + Math.floor(i / 2) * 0.7], 0.9);
+    b.loose(() => {
+      b.group({ at: [-1.2, y0, -2.0], rotY: 0.6 }, () => {
+        b.box(1.6, 0.12, 2.8, P.oak, { at: [0, 0.8, 0] });
+        for (const s of [-1, 1]) {
+          b.box(0.08, 0.5, 2.8, P.oak, { at: [s * 0.76, 0.92, 0] });
+          b.cyl(0.7, 0.12, P.oakDark, { at: [s * 0.9, 0.7, 0], rot: [0, 0, Math.PI / 2], segs: 12 });
+        }
+        b.beam([0, 0.85, 1.4], [0, 0.5, 3.2], 0.1, 0.1, P.oak);
+        for (let i = 0; i < 4; i++) sack(b, [-0.35 + (i % 2) * 0.7, 0.92, -0.6 + Math.floor(i / 2) * 0.7], 0.9);
+      });
     });
     b.collider(1.8, 3.0, { at: [-1.2, 0, -2.0], rotY: 0.6 });
   },

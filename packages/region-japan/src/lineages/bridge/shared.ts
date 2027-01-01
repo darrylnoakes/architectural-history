@@ -134,12 +134,14 @@ export function approach(b: Builder, s: 1 | -1, f: Line, o: { w: number; z0: num
 
 /** Reeds in a clump. */
 export function reeds(b: Builder, x: number, z: number, n = 6): void {
-  for (let k = 0; k < n; k++) {
-    const h = b.range(1.1, 1.9);
-    const zz = z + b.range(-0.4, 0.4);
-    const y = natural(zz) - 0.05;
-    b.cone(0.07, h - y, mix(P.reed, P.leaf, b.range(0.2, 0.6)), { at: [x + b.range(-0.6, 0.6), y, zz], segs: 3 });
-  }
+  return b.lasting(() => {
+    for (let k = 0; k < n; k++) {
+      const h = b.range(1.1, 1.9);
+      const zz = z + b.range(-0.4, 0.4);
+      const y = natural(zz) - 0.05;
+      b.cone(0.07, h - y, mix(P.reed, P.leaf, b.range(0.2, 0.6)), { at: [x + b.range(-0.6, 0.6), y, zz], segs: 3 });
+    }
+  });
 }
 
 // ------------------------------------------------------------------ finials and railings
@@ -224,63 +226,69 @@ export function plankJoints(b: Builder, f: Line, w: number, z0: number, z1: numb
  * raised prow. `at` is on the water; the hull sits in it.
  */
 export function boat(b: Builder, at: Vec3, rotY: number, L: number, W: number, color: number): void {
-  const D = 0.55;
-  const n = 8;
-  const hull: number[] = [];
-  const floor: number[] = [];
-  const sec = (i: number) => {
-    const t = (i / n) * 2 - 1;
-    const w = (W / 2) * (t < 0 ? 1 - 0.22 * t * t : Math.max(0.1, 1 - 0.9 * Math.pow(t, 2.2)));
-    const lift = t > 0 ? 0.45 * Math.pow(t, 2.5) : 0.1 * t * t;
-    return { z: (t * L) / 2, w, y0: lift * 0.9, y1: D + lift };
-  };
-  for (let i = 0; i < n; i++) {
-    const a = sec(i);
-    const c = sec(i + 1);
-    for (const k of [-1, 1]) quad(hull, [k * a.w * 0.72, a.y0, a.z], [k * c.w * 0.72, c.y0, c.z], [k * c.w, c.y1, c.z], [k * a.w, a.y1, a.z]);
-    quad(hull, [-a.w * 0.72, a.y0, a.z], [a.w * 0.72, a.y0, a.z], [c.w * 0.72, c.y0, c.z], [-c.w * 0.72, c.y0, c.z]);
-    quad(floor, [-a.w * 0.88, a.y0 + 0.3, a.z], [a.w * 0.88, a.y0 + 0.3, a.z], [c.w * 0.88, c.y0 + 0.3, c.z], [-c.w * 0.88, c.y0 + 0.3, c.z]);
-  }
-  const e = sec(0);
-  quad(hull, [-e.w * 0.72, e.y0, e.z], [e.w * 0.72, e.y0, e.z], [e.w, e.y1, e.z], [-e.w, e.y1, e.z]);
-  b.group({ at: [at[0], at[1] - 0.2, at[2]], rotY }, () => {
-    soup(b, hull, color);
-    soup(b, floor, tint(color, -0.1));
-    for (const z of [-L * 0.28, L * 0.12]) b.box(W * 0.86, 0.06, 0.18, tint(color, 0.06), { at: [0, D - 0.06, z] });
+  return b.loose(() => {
+    const D = 0.55;
+    const n = 8;
+    const hull: number[] = [];
+    const floor: number[] = [];
+    const sec = (i: number) => {
+      const t = (i / n) * 2 - 1;
+      const w = (W / 2) * (t < 0 ? 1 - 0.22 * t * t : Math.max(0.1, 1 - 0.9 * Math.pow(t, 2.2)));
+      const lift = t > 0 ? 0.45 * Math.pow(t, 2.5) : 0.1 * t * t;
+      return { z: (t * L) / 2, w, y0: lift * 0.9, y1: D + lift };
+    };
+    for (let i = 0; i < n; i++) {
+      const a = sec(i);
+      const c = sec(i + 1);
+      for (const k of [-1, 1]) quad(hull, [k * a.w * 0.72, a.y0, a.z], [k * c.w * 0.72, c.y0, c.z], [k * c.w, c.y1, c.z], [k * a.w, a.y1, a.z]);
+      quad(hull, [-a.w * 0.72, a.y0, a.z], [a.w * 0.72, a.y0, a.z], [c.w * 0.72, c.y0, c.z], [-c.w * 0.72, c.y0, c.z]);
+      quad(floor, [-a.w * 0.88, a.y0 + 0.3, a.z], [a.w * 0.88, a.y0 + 0.3, a.z], [c.w * 0.88, c.y0 + 0.3, c.z], [-c.w * 0.88, c.y0 + 0.3, c.z]);
+    }
+    const e = sec(0);
+    quad(hull, [-e.w * 0.72, e.y0, e.z], [e.w * 0.72, e.y0, e.z], [e.w, e.y1, e.z], [-e.w, e.y1, e.z]);
+    b.group({ at: [at[0], at[1] - 0.2, at[2]], rotY }, () => {
+      soup(b, hull, color);
+      soup(b, floor, tint(color, -0.1));
+      for (const z of [-L * 0.28, L * 0.12]) b.box(W * 0.86, 0.06, 0.18, tint(color, 0.06), { at: [0, D - 0.06, z] });
+    });
   });
 }
 
 /** A small figure in a robe, facing +Z; `hat` is a broad sedge hat, or give none for black hair. */
 export function person(b: Builder, at: Vec3, rotY: number, robe: number, o?: { hat?: number; pole?: boolean; legs?: number }): void {
-  b.group({ at, rotY }, () => {
-    b.sym((k) => b.box(0.13, 0.55, 0.15, o?.legs ?? P.hinokiAged, { at: [k * 0.1, 0, 0] }));
-    b.cyl(0.24, 0.92, robe, { at: [0, 0.45, 0], rTop: 0.16, segs: 6 });
-    b.sphere(0.13, 0xd9ac86, { at: [0, 1.48, 0], segs: 6 });
-    if (o?.hat) b.cone(0.36, 0.2, o.hat, { at: [0, 1.52, 0], segs: 8 });
-    else b.sphere(0.12, P.black, { at: [0, 1.55, -0.03], segs: 6 });
-    if (o?.pole) {
-      b.beam([-0.85, 1.3, 0.05], [0.85, 1.3, 0.05], 0.05, 0.04, P.hinokiAged);
-      b.sym((k) => {
-        b.box(0.02, 0.6, 0.02, P.sugiBoard, { at: [k * 0.8, 0.7, 0.05] });
-        b.cyl(0.2, 0.28, P.rushMat, { at: [k * 0.8, 0.42, 0.05], rTop: 0.24, segs: 7 });
-      });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((k) => b.box(0.13, 0.55, 0.15, o?.legs ?? P.hinokiAged, { at: [k * 0.1, 0, 0] }));
+      b.cyl(0.24, 0.92, robe, { at: [0, 0.45, 0], rTop: 0.16, segs: 6 });
+      b.sphere(0.13, 0xd9ac86, { at: [0, 1.48, 0], segs: 6 });
+      if (o?.hat) b.cone(0.36, 0.2, o.hat, { at: [0, 1.52, 0], segs: 8 });
+      else b.sphere(0.12, P.black, { at: [0, 1.55, -0.03], segs: 6 });
+      if (o?.pole) {
+        b.beam([-0.85, 1.3, 0.05], [0.85, 1.3, 0.05], 0.05, 0.04, P.hinokiAged);
+        b.sym((k) => {
+          b.box(0.02, 0.6, 0.02, P.sugiBoard, { at: [k * 0.8, 0.7, 0.05] });
+          b.cyl(0.2, 0.28, P.rushMat, { at: [k * 0.8, 0.42, 0.05], rTop: 0.24, segs: 7 });
+        });
+      }
+    });
   });
 }
 
 /** A small native horse facing local +Z, with straw-wrapped packs if `load` gives their colour. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number, load?: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.46, 0.56, 1.35, color, { at: [0, 0.72, 0] });
-    for (const z of [-0.52, 0.52]) b.sym((k) => b.box(0.13, 0.75, 0.15, tint(color, -0.04), { at: [k * 0.15, 0, z] }));
-    b.beam([0, 1.05, 0.55], [0, 1.6, 0.95], 0.24, 0.36, color);
-    b.beam([0, 1.62, 0.85], [0, 1.36, 1.32], 0.2, 0.22, color);
-    b.beam([0, 1.25, 0.42], [0, 1.78, 0.82], 0.08, 0.14, P.black);
-    b.beam([0, 1.2, -0.66], [0, 0.55, -0.85], 0.1, 0.1, P.black);
-    if (load !== undefined) {
-      b.sym((k) => b.log(0.24, 0.85, load, { at: [k * 0.42, 0.85, -0.05], axis: 'z', segs: 7 }));
-      b.log(0.2, 0.75, tint(load, 0.04), { at: [0, 1.28, -0.05], axis: 'z', segs: 7 });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.46, 0.56, 1.35, color, { at: [0, 0.72, 0] });
+      for (const z of [-0.52, 0.52]) b.sym((k) => b.box(0.13, 0.75, 0.15, tint(color, -0.04), { at: [k * 0.15, 0, z] }));
+      b.beam([0, 1.05, 0.55], [0, 1.6, 0.95], 0.24, 0.36, color);
+      b.beam([0, 1.62, 0.85], [0, 1.36, 1.32], 0.2, 0.22, color);
+      b.beam([0, 1.25, 0.42], [0, 1.78, 0.82], 0.08, 0.14, P.black);
+      b.beam([0, 1.2, -0.66], [0, 0.55, -0.85], 0.1, 0.1, P.black);
+      if (load !== undefined) {
+        b.sym((k) => b.log(0.24, 0.85, load, { at: [k * 0.42, 0.85, -0.05], axis: 'z', segs: 7 }));
+        b.log(0.2, 0.75, tint(load, 0.04), { at: [0, 1.28, -0.05], axis: 'z', segs: 7 });
+      }
+    });
   });
 }
 

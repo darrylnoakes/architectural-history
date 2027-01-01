@@ -74,15 +74,17 @@ function officersHut(b: Builder) {
 
 /** An army lorry, nose to local +Z. About 110 triangles. */
 function lorry(b: Builder, at: [number, number, number], rotY: number, color: number) {
-  const q = { jitter: false };
-  b.group({ at, rotY }, () => {
-    b.box(2, 0.3, 5.8, P.castIron, { at: [0, 0.65, 0], ...q });
-    b.box(1.5, 0.75, 1.2, color, { at: [0, 0.95, 2.5], ...q });
-    b.box(2, 1.45, 1.1, color, { at: [0, 0.95, 1.35], ...q });
-    b.panel(1.7, 0.6, P.windowDark, { at: [0, 1.7, 1.9], glow: false });
-    b.box(2.1, 0.7, 3.5, color, { at: [0, 0.95, -1.1], ...q });
-    b.vault(2.1, 3.5, mix(P.olive, P.linenSail, 0.35), { at: [0, 1.65, -1.1], squash: 0.95, segs: 6, ...q });
-    for (const z of [2.2, -0.9, -2]) b.sym((s) => b.log(0.45, 0.3, P.castIron, { at: [s * 0.85, 0, z], segs: 8, ...q }));
+  return b.loose(() => {
+    const q = { jitter: false };
+    b.group({ at, rotY }, () => {
+      b.box(2, 0.3, 5.8, P.castIron, { at: [0, 0.65, 0], ...q });
+      b.box(1.5, 0.75, 1.2, color, { at: [0, 0.95, 2.5], ...q });
+      b.box(2, 1.45, 1.1, color, { at: [0, 0.95, 1.35], ...q });
+      b.panel(1.7, 0.6, P.windowDark, { at: [0, 1.7, 1.9], glow: false });
+      b.box(2.1, 0.7, 3.5, color, { at: [0, 0.95, -1.1], ...q });
+      b.vault(2.1, 3.5, mix(P.olive, P.linenSail, 0.35), { at: [0, 1.65, -1.1], squash: 0.95, segs: 6, ...q });
+      for (const z of [2.2, -0.9, -2]) b.sym((s) => b.log(0.45, 0.3, P.castIron, { at: [s * 0.85, 0, z], segs: 8, ...q }));
+    });
   });
 }
 
@@ -115,7 +117,7 @@ function build(b: Builder) {
   });
   b.box(4.9, 0.35, 5.7, P.stuccoIvory, { at: [0, 5.6, gz - 2.7] });
   b.extrude([[-2.5, 0], [2.5, 0], [0, 1.3]], 0.5, ochre, { at: [0, 5.95, gz - 0.3] });
-  b.cyl(0.07, 5.5, P.white, { at: [0, 5.9, gz - 2.7], segs: 6 });
+  b.loose(() => b.cyl(0.07, 5.5, P.white, { at: [0, 5.9, gz - 2.7], segs: 6 }));
 
   // ---- the cookhouse with its chimneys, and the mosque room with its niche at the back
   const kz = 16.8;

@@ -222,7 +222,9 @@ export const rowHouses: BuildingDef = {
     washing(b, [X0 + 1.4, PL + G1, ZB - 0.05], [X0 + 1.4, 2.4, fz + 1.4], 4);
     // the store's back yard and a barrel or two of stock
     patch(b, SW, ZB + 7.8, P.cobble, [X0 + L + SW / 2, (ZB - 7.8) / 2], 0.035);
-    for (const [bx, bz] of [[X0 + L + 1.0, ZB - 0.8], [X0 + L + 1.8, ZB - 0.9], [X0 + L + 1.4, ZB - 1.7]]) b.cyl(0.32, 0.85, P.oak, { at: [bx, 0.03, bz], segs: 8 });
+    b.loose(() => {
+      for (const [bx, bz] of [[X0 + L + 1.0, ZB - 0.8], [X0 + L + 1.8, ZB - 0.9], [X0 + L + 1.4, ZB - 1.7]]) b.cyl(0.32, 0.85, P.oak, { at: [bx, 0.03, bz], segs: 8 });
+    });
     paling(b, [X0 + L + SW - 0.1, ZB], [X0 + L + SW - 0.1, fz], { h: 1.6, color: P.oakSilver, gap: 0.16 });
   },
 };

@@ -77,24 +77,26 @@ function tudorChimney(b: Builder, at: [number, number, number], brick: number, s
 
 /** A four-wheeled carriage of the 1840s, `L` long, centred at local x: three compartments a side. */
 function carriage(b: Builder, x: number, L: number, body: number): void {
-  b.group({ at: [x, 0, 0] }, () => {
-    b.box(L + 0.3, 0.25, 2.1, P.black, { at: [0, 0.8, 0] });
-    b.box(L, 1.75, 2.35, body, { at: [0, 1.05, 0] });
-    b.box(L + 0.1, 0.12, 2.45, P.black, { at: [0, 1.0, 0] }); // waist of the frame
-    b.vault(2.4, L + 0.1, mix(P.black, P.lead, 0.4), { at: [0, 2.8, 0], axis: 'x', squash: 0.18, segs: 8 });
-    for (const s of [-1, 1] as const) {
-      const doors: [number, number, number, number][] = [];
-      const panes: [number, number, number, number][] = [];
-      for (const c of [-1, 0, 1]) {
-        const cx = (c * L) / 3;
-        doors.push([cx, 1.15, 0.7, 1.45]);
-        panes.push([cx, 1.95, 0.45, 0.5], [cx - 0.66, 2.0, 0.42, 0.45], [cx + 0.66, 2.0, 0.42, 0.45]);
+  return b.loose(() => {
+    b.group({ at: [x, 0, 0] }, () => {
+      b.box(L + 0.3, 0.25, 2.1, P.black, { at: [0, 0.8, 0] });
+      b.box(L, 1.75, 2.35, body, { at: [0, 1.05, 0] });
+      b.box(L + 0.1, 0.12, 2.45, P.black, { at: [0, 1.0, 0] }); // waist of the frame
+      b.vault(2.4, L + 0.1, mix(P.black, P.lead, 0.4), { at: [0, 2.8, 0], axis: 'x', squash: 0.18, segs: 8 });
+      for (const s of [-1, 1] as const) {
+        const doors: [number, number, number, number][] = [];
+        const panes: [number, number, number, number][] = [];
+        for (const c of [-1, 0, 1]) {
+          const cx = (c * L) / 3;
+          doors.push([cx, 1.15, 0.7, 1.45]);
+          panes.push([cx, 1.95, 0.45, 0.5], [cx - 0.66, 2.0, 0.42, 0.45], [cx + 0.66, 2.0, 0.42, 0.45]);
+        }
+        paneRects(b, doors, tint(body, -0.12), s * 1.19, s);
+        paneRects(b, panes, P.windowDark, s * 1.2, s);
       }
-      paneRects(b, doors, tint(body, -0.12), s * 1.19, s);
-      paneRects(b, panes, P.windowDark, s * 1.2, s);
-    }
-    for (const wx of [-L * 0.3, L * 0.3]) wheels(b, wx, 0.5, P.black);
-    for (const lx of [-L / 3, 0, L / 3]) b.cyl(0.11, 0.28, P.black, { at: [lx, 3.2, 0], segs: 4 }); // lamp tops
+      for (const wx of [-L * 0.3, L * 0.3]) wheels(b, wx, 0.5, P.black);
+      for (const lx of [-L / 3, 0, L / 3]) b.cyl(0.11, 0.28, P.black, { at: [lx, 3.2, 0], segs: 4 }); // lamp tops
+    });
   });
 }
 
@@ -103,39 +105,41 @@ function carriage(b: Builder, x: number, L: number, body: number): void {
  * (one pair of tall driving wheels) with no cab, only a weatherboard, its tender and two carriages.
  */
 function earlyTrain(b: Builder, x: number): void {
-  const green = mix(P.doorGreen, P.black, 0.25);
-  const brass = P.gold;
-  b.group({ at: [x, RAIL_TOP, TRACK] }, () => {
-    b.group({ at: [3.2, 0, 0] }, () => {
-      b.box(6.0, 0.3, 2.1, P.black, { at: [0, 0.85, 0] });
-      b.box(0.25, 0.5, 2.5, P.doorRed, { at: [-3.05, 0.75, 0] }); // buffer beam
-      b.sym((s) => b.log(0.12, 0.35, P.black, { at: [-3.35, 0.88, s * 0.85], segs: 6 }));
-      b.log(0.62, 3.6, green, { at: [-0.5, 1.15, 0], segs: 12 }); // boiler
-      for (const bx of [-1.6, 0.6]) b.log(0.64, 0.07, brass, { at: [bx, 1.13, 0], segs: 10 });
-      b.box(0.9, 1.5, 1.5, P.black, { at: [-2.55, 1.1, 0] }); // smokebox
-      b.cyl(0.2, 1.7, P.black, { at: [-2.55, 2.6, 0], rTop: 0.25, segs: 8 }); // tall chimney
-      b.cyl(0.32, 0.12, P.black, { at: [-2.55, 4.3, 0], segs: 8 });
-      b.cyl(0.26, 0.45, brass, { at: [-0.5, 2.3, 0], segs: 8 });
-      b.dome(0.26, brass, { at: [-0.5, 2.75, 0], segs: 8 });
-      b.box(1.3, 1.85, 1.6, green, { at: [2.0, 1.05, 0] }); // firebox
-      b.dome(0.62, brass, { at: [2.0, 2.9, 0], segs: 8, squash: 0.8 }); // raised dome over the firebox
-      b.box(0.08, 1.2, 1.9, green, { at: [2.75, 2.0, 0] }); // the weatherboard: no cab yet
-      b.sym((s) => b.panel(0.34, 0.34, P.windowDark, { at: [2.79, 2.55, s * 0.5], facing: '+x', shape: 'circle', glow: false }));
-      b.box(0.9, 0.1, 2.0, P.oak, { at: [2.85, 1.15, 0] }); // footplate
-      wheels(b, -2.1, 0.55, P.black);
-      wheels(b, 0.2, 0.95, green);
-      wheels(b, 2.2, 0.55, P.black);
-      b.sym((s) => b.box(2.1, 0.12, 0.2, green, { at: [0.2, 1.9, s * 0.95] })); // splashers over the drivers
-      b.sym((s) => b.log(0.24, 1.1, P.black, { at: [-1.6, 0.6, s * 1.05], segs: 8 })); // outside cylinders
+  return b.loose(() => {
+    const green = mix(P.doorGreen, P.black, 0.25);
+    const brass = P.gold;
+    b.group({ at: [x, RAIL_TOP, TRACK] }, () => {
+      b.group({ at: [3.2, 0, 0] }, () => {
+        b.box(6.0, 0.3, 2.1, P.black, { at: [0, 0.85, 0] });
+        b.box(0.25, 0.5, 2.5, P.doorRed, { at: [-3.05, 0.75, 0] }); // buffer beam
+        b.sym((s) => b.log(0.12, 0.35, P.black, { at: [-3.35, 0.88, s * 0.85], segs: 6 }));
+        b.log(0.62, 3.6, green, { at: [-0.5, 1.15, 0], segs: 12 }); // boiler
+        for (const bx of [-1.6, 0.6]) b.log(0.64, 0.07, brass, { at: [bx, 1.13, 0], segs: 10 });
+        b.box(0.9, 1.5, 1.5, P.black, { at: [-2.55, 1.1, 0] }); // smokebox
+        b.cyl(0.2, 1.7, P.black, { at: [-2.55, 2.6, 0], rTop: 0.25, segs: 8 }); // tall chimney
+        b.cyl(0.32, 0.12, P.black, { at: [-2.55, 4.3, 0], segs: 8 });
+        b.cyl(0.26, 0.45, brass, { at: [-0.5, 2.3, 0], segs: 8 });
+        b.dome(0.26, brass, { at: [-0.5, 2.75, 0], segs: 8 });
+        b.box(1.3, 1.85, 1.6, green, { at: [2.0, 1.05, 0] }); // firebox
+        b.dome(0.62, brass, { at: [2.0, 2.9, 0], segs: 8, squash: 0.8 }); // raised dome over the firebox
+        b.box(0.08, 1.2, 1.9, green, { at: [2.75, 2.0, 0] }); // the weatherboard: no cab yet
+        b.sym((s) => b.panel(0.34, 0.34, P.windowDark, { at: [2.79, 2.55, s * 0.5], facing: '+x', shape: 'circle', glow: false }));
+        b.box(0.9, 0.1, 2.0, P.oak, { at: [2.85, 1.15, 0] }); // footplate
+        wheels(b, -2.1, 0.55, P.black);
+        wheels(b, 0.2, 0.95, green);
+        wheels(b, 2.2, 0.55, P.black);
+        b.sym((s) => b.box(2.1, 0.12, 0.2, green, { at: [0.2, 1.9, s * 0.95] })); // splashers over the drivers
+        b.sym((s) => b.log(0.24, 1.1, P.black, { at: [-1.6, 0.6, s * 1.05], segs: 8 })); // outside cylinders
+      });
+      b.group({ at: [8.4, 0, 0] }, () => {
+        b.box(4.0, 0.3, 2.1, P.black, { at: [0, 0.85, 0] });
+        b.box(3.8, 1.3, 2.1, green, { at: [0, 1.15, 0] });
+        b.box(3.0, 0.3, 1.7, P.black, { at: [0, 2.45, 0] });
+        for (const wx of [-1.3, 1.3]) wheels(b, wx, 0.5, P.black);
+      });
+      carriage(b, 14.0, 6.2, mix(P.doorRed, P.oakDark, 0.55));
+      carriage(b, 20.6, 6.2, mix(P.oak, P.cedar, 0.5));
     });
-    b.group({ at: [8.4, 0, 0] }, () => {
-      b.box(4.0, 0.3, 2.1, P.black, { at: [0, 0.85, 0] });
-      b.box(3.8, 1.3, 2.1, green, { at: [0, 1.15, 0] });
-      b.box(3.0, 0.3, 1.7, P.black, { at: [0, 2.45, 0] });
-      for (const wx of [-1.3, 1.3]) wheels(b, wx, 0.5, P.black);
-    });
-    carriage(b, 14.0, 6.2, mix(P.doorRed, P.oakDark, 0.55));
-    carriage(b, 20.6, 6.2, mix(P.oak, P.cedar, 0.5));
   });
 }
 
@@ -192,7 +196,7 @@ export const viaductStation: BuildingDef = {
       b.sym((s) => b.box(0.12, 2.6, 0.12, timber, { at: [s * 2.5, 0, -6.3] }));
       b.box(5.0, 0.3, 0.1, timber, { at: [0, 2.3, -6.3] });
       b.shed(5.4, 2.1, 0.45, slate, { at: [0, 2.6, -5.45], high: '-z' });
-      b.box(4.2, 0.45, 0.45, deal, { at: [0, 0, -4.95] });
+      b.loose(() => b.box(4.2, 0.45, 0.45, deal, { at: [0, 0, -4.95] }));
       b.sym((s) => b.panel(0.8, 0.8, P.windowDark, { at: [s * 2.55, 1.3, -5.5], facing: s > 0 ? '+x' : '-x' }));
     });
     for (const x of [-12.5, 3.5]) lamp(b, 'gas', [x, PLAT_Y, ZO - 0.4], 0);

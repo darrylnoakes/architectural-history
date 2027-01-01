@@ -159,12 +159,14 @@ function block(b: Builder, s: Style, ground: 'shops' | 'garages'): void {
 
 /** An electric scooter, along local +X. */
 function scooter(b: Builder, x: number, z: number, rotY: number, color: number): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    for (const dx of [-0.55, 0.55]) b.cyl(0.24, 0.08, P.black, { at: [dx, 0.24, -0.04], rot: [Math.PI / 2, 0, 0], segs: 8, jitter: false });
-    b.box(1.1, 0.35, 0.36, color, { at: [0, 0.3, 0] });
-    b.box(0.5, 0.12, 0.32, P.black, { at: [-0.2, 0.65, 0] });
-    b.beam([0.5, 0.4, 0], [0.42, 1.05, 0], 0.07, 0.07, color);
-    b.box(0.08, 0.05, 0.6, P.black, { at: [0.42, 1.05, 0] });
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      for (const dx of [-0.55, 0.55]) b.cyl(0.24, 0.08, P.black, { at: [dx, 0.24, -0.04], rot: [Math.PI / 2, 0, 0], segs: 8, jitter: false });
+      b.box(1.1, 0.35, 0.36, color, { at: [0, 0.3, 0] });
+      b.box(0.5, 0.12, 0.32, P.black, { at: [-0.2, 0.65, 0] });
+      b.beam([0.5, 0.4, 0], [0.42, 1.05, 0], 0.07, 0.07, color);
+      b.box(0.08, 0.05, 0.6, P.black, { at: [0.42, 1.05, 0] });
+    });
   });
 }
 

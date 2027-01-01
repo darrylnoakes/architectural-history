@@ -147,7 +147,7 @@ export const zoneArtisanale: BuildingDef = {
     });
     b.box(bw, 0.12, 5.8, P.concrete, { at: [bxc, 0, B.z0 - 2.9] }); // the new slab
     // a stack of cladding sheets waiting
-    b.box(1.1, 0.5, 6.0, cladB, { at: [B.x0 - 1.0, 0, B.z0 - 3.0] });
+    b.loose(() => { b.box(1.1, 0.5, 6.0, cladB, { at: [B.x0 - 1.0, 0, B.z0 - 3.0] }); });
 
     // ---- the board at the entrance, listing the firms
     b.group({ at: [0, 0, 12.4] }, () => {
@@ -168,9 +168,11 @@ export const zoneArtisanale: BuildingDef = {
     pallets(b, [-1.8, 0.05, -2.0], 8);
     pallets(b, [-1.8, 0.05, -3.2], 5);
     for (const [i, z] of [-6.0, -7.1, -8.2].entries()) loadedPallet(b, [-1.6, 0.05, z], i === 1 ? 0x9fb0b8 : 0xb08d5a);
-    b.group({ at: [1.0, 0.05, -11.6] }, () => {
-      b.extrude([[-1.6, 0], [1.6, 0], [2.0, 1.4], [-2.0, 1.4]], 1.8, 0x3f6a4a, {});
-      b.box(3.0, 0.15, 1.6, P.castIron, { at: [0, 0, 0] });
+    b.loose(() => {
+      b.group({ at: [1.0, 0.05, -11.6] }, () => {
+        b.extrude([[-1.6, 0], [1.6, 0], [2.0, 1.4], [-2.0, 1.4]], 1.8, 0x3f6a4a, {});
+        b.box(3.0, 0.15, 1.6, P.castIron, { at: [0, 0, 0] });
+      });
     });
     b.collider(4.0, 1.9, { at: [1.0, 0, -11.6] });
   },

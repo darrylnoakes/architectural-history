@@ -112,9 +112,13 @@ export const nationalSchool: BuildingDef = {
       b.sym((s) => b.box(0.1, 2.4, 1.6, P.oakDark, { at: [MX + s * 1.72, 0.05, 18.5], ...Q }));
       flag(b, [-16.4, 0, 15], 7.9, [P.white], { pole: P.bark });
       workshops(b);
-      for (const [x, z] of [[-11.8, -5.6], [-8, -5.6], [-4.2, -5.6], [-11.8, -3.6], [-8, -3.6], [-4.2, -3.6]] as const) b.box(2.8, 0.03, 1.0, P.rushMat, { at: [x, 0.065, z], ...Q });
-      b.box(1.0, 0.35, 0.8, P.oak, { at: [-8, 0.06, -8.1], ...Q });
-      for (const z of [8.8, 10.6, 12.4, 14.2]) b.box(5.6, 0.03, 0.8, tint(P.rushMat, 0.04), { at: [8, 0.055, z], ...Q });
+      b.loose(() => {
+        for (const [x, z] of [[-11.8, -5.6], [-8, -5.6], [-4.2, -5.6], [-11.8, -3.6], [-8, -3.6], [-4.2, -3.6]] as const) b.box(2.8, 0.03, 1.0, P.rushMat, { at: [x, 0.065, z], ...Q });
+        b.box(1.0, 0.35, 0.8, P.oak, { at: [-8, 0.06, -8.1], ...Q });
+      });
+      b.loose(() => {
+        for (const z of [8.8, 10.6, 12.4, 14.2]) b.box(5.6, 0.03, 0.8, tint(P.rushMat, 0.04), { at: [8, 0.055, z], ...Q });
+      });
       // drill yard: a pair of parallel bars, a climbing pole
       for (const z of [12.6, 13.4]) {
         b.beam([-2.6, 1.3, z], [1.0, 1.3, z], 0.07, 0.07, P.pine, Q);
@@ -208,24 +212,30 @@ function workshops(b: Builder) {
   const wood = P.oak, xl = CX0 - 1.35, xr = CX1 + 1.35;
   for (const z of [-7.2, -0.3]) {
     // a pit loom with its frame: posts, beams, the web of cloth
-    for (const x of [-0.7, 0.7]) for (const u of [-1.0, 1.0]) b.box(0.1, 1.7, 0.1, wood, { at: [xl + x, PL, z + u], ...Q });
-    for (const u of [-1.0, 1.0]) b.box(1.5, 0.1, 0.1, wood, { at: [xl, PL + 1.65, z + u], ...Q });
-    b.box(1.2, 0.05, 2.0, P.white, { at: [xl, PL + 0.75, z], ...Q });
-    b.box(1.2, 0.5, 0.06, P.norenIndigo, { at: [xl, PL + 0.9, z + 0.1], ...Q });
+    b.loose(() => {
+      for (const x of [-0.7, 0.7]) for (const u of [-1.0, 1.0]) b.box(0.1, 1.7, 0.1, wood, { at: [xl + x, PL, z + u], ...Q });
+      for (const u of [-1.0, 1.0]) b.box(1.5, 0.1, 0.1, wood, { at: [xl, PL + 1.65, z + u], ...Q });
+      b.box(1.2, 0.05, 2.0, P.white, { at: [xl, PL + 0.75, z], ...Q });
+      b.box(1.2, 0.5, 0.06, P.norenIndigo, { at: [xl, PL + 0.9, z + 0.1], ...Q });
+    });
   }
   // the bench and planks
-  b.box(0.8, 0.1, 2.2, wood, { at: [xr, PL + 0.75, -7.2], ...Q });
-  for (const u of [-0.9, 0.9]) b.box(0.6, 0.75, 0.12, wood, { at: [xr, PL, -7.2 + u], ...Q });
-  b.box(0.25, 0.16, 1.7, P.pine, { at: [xr, PL + 0.85, -7.1], ...Q });
+  b.loose(() => {
+    b.box(0.8, 0.1, 2.2, wood, { at: [xr, PL + 0.75, -7.2], ...Q });
+    for (const u of [-0.9, 0.9]) b.box(0.6, 0.75, 0.12, wood, { at: [xr, PL, -7.2 + u], ...Q });
+    b.box(0.25, 0.16, 1.7, P.pine, { at: [xr, PL + 0.85, -7.1], ...Q });
+  });
   // the iron hand press, with a sheet on its bed
   b.box(0.9, 0.7, 1.4, P.castIron, { at: [xr, PL, -0.3], ...Q });
-  b.box(0.7, 0.03, 0.9, P.white, { at: [xr, PL + 0.7, 0.05], ...Q });
+  b.loose(() => b.box(0.7, 0.03, 0.9, P.white, { at: [xr, PL + 0.7, 0.05], ...Q }));
   for (const x of [-0.42, 0.42]) b.box(0.14, 1.1, 0.2, P.castIron, { at: [xr + x, PL + 0.6, -0.5], ...Q });
   b.box(1.0, 0.24, 0.3, P.castIron, { at: [xr, PL + 1.6, -0.5], ...Q });
   // the smith's hearth and anvil, in the new wing's arcade
   b.box(1.1, 0.8, 1.1, P.lakhauri, { at: [15.5, 0.1, -13.6], ...Q });
-  b.cone(0.3, 0.2, P.saffron, { at: [15.5, 0.9, -13.6], segs: 6, glow: true, ...Q });
-  b.light([15.5, 0.1, -13.6], 2.6, 0xff9a40);
-  b.box(0.26, 0.22, 0.6, P.castIron, { at: [15.0, 0.65, -11.9], ...Q });
-  b.cyl(0.24, 0.55, P.bark, { at: [15.0, 0.1, -11.9], segs: 7, ...Q });
+  b.loose(() => {
+    b.cone(0.3, 0.2, P.saffron, { at: [15.5, 0.9, -13.6], segs: 6, glow: true, ...Q });
+    b.light([15.5, 0.1, -13.6], 2.6, 0xff9a40);
+    b.box(0.26, 0.22, 0.6, P.castIron, { at: [15.0, 0.65, -11.9], ...Q });
+    b.cyl(0.24, 0.55, P.bark, { at: [15.0, 0.1, -11.9], segs: 7, ...Q });
+  });
 }

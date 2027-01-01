@@ -109,13 +109,17 @@ export const moviePalace: BuildingDef = {
     // ------------------------------------------------ inside: the proscenium, the organ grilles and the curtain
     const pz = ZP + wt;
     b.panel(19.0, 12.0, gold, { at: [0, 1.4, pz], shape: 'segmental', depth: 0.1 });
-    b.panel(17.2, 10.8, tint(red, -0.05), { at: [0, 1.6, pz], shape: 'segmental', depth: 0.14 });
-    for (let i = 0; i < 7; i++) b.panel(0.12, 9.6, tint(red, -0.18), { at: [-7.2 + i * 2.4, 1.6, pz], depth: 0.17 }); // folds
-    b.panel(17.4, 0.4, gold, { at: [0, 1.6, pz], depth: 0.18 }); // fringe
+    b.loose(() => {
+      b.panel(17.2, 10.8, tint(red, -0.05), { at: [0, 1.6, pz], shape: 'segmental', depth: 0.14 });
+      for (let i = 0; i < 7; i++) b.panel(0.12, 9.6, tint(red, -0.18), { at: [-7.2 + i * 2.4, 1.6, pz], depth: 0.17 }); // folds
+      b.panel(17.4, 0.4, gold, { at: [0, 1.6, pz], depth: 0.18 }); // fringe
+    });
     b.box(18.0, 1.4, 3.0, tint(P.oak, -0.1), { at: [0, 0, pz + 1.5] }); // the apron of the stage
     b.box(14.0, 0.9, 0.3, tint(red, -0.15), { at: [0, 0, pz + 5.6] }); // the orchestra pit rail
-    b.box(1.8, 1.2, 1.1, tint(P.oakDark, 0.05), { at: [0, 0, pz + 4.4] }); // the organ console
-    b.box(1.6, 0.25, 0.4, P.white, { at: [0, 1.0, pz + 4.1] });
+    b.loose(() => {
+      b.box(1.8, 1.2, 1.1, tint(P.oakDark, 0.05), { at: [0, 0, pz + 4.4] }); // the organ console
+      b.box(1.6, 0.25, 0.4, P.white, { at: [0, 1.0, pz + 4.1] });
+    });
     b.sym((s) => {
       // the organ chambers: tall grilles framed in gilt, with a balconette of Spanish ironwork
       b.panel(4.4, 10.0, tint(gold, -0.1), { at: [s * 12.6, 3.0, pz], shape: 'round', depth: 0.1 });

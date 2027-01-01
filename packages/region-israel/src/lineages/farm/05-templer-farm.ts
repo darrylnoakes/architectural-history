@@ -3,16 +3,18 @@ import { Mass, SHADE, furrows, lampPost, ox, tree, windpump } from './shared';
 
 /** A four-wheeled farm wagon, its pole toward +Z. */
 function wagon(M: Mass, x: number, z: number, rot: number): void {
-  M.at(x, 0, z, rot, () => {
-    const w = P.cedarBeam;
-    M.box(-0.8, 0.8, 0.85, 0.97, -1.6, 1.6, w, { under: true });
-    for (const s of [-1, 1]) {
-      M.face([[s * 0.8, 0.95, 1.6], [s * 0.8, 0.95, -1.6], [s * 1.15, 1.65, -1.6], [s * 1.15, 1.65, 1.6]], tint(P.shutterBlueLevant, 0.02));
-      M.wheel(s * 0.95, 0.42, 1.05, 0.42, 0.09, w, 10);
-      M.wheel(s * 0.95, 0.52, -1.05, 0.52, 0.09, w, 10);
-    }
-    M.rod([0, 0.7, 1.4], [0, 0.35, 4], 0.1, w);
-    M.turn([[1.0, 0], [0.95, 0.5], [0, 0.95]], 7, 0, 1.0, -0.2, P.barleyField);
+  return M.loose(() => {
+    M.at(x, 0, z, rot, () => {
+      const w = P.cedarBeam;
+      M.box(-0.8, 0.8, 0.85, 0.97, -1.6, 1.6, w, { under: true });
+      for (const s of [-1, 1]) {
+        M.face([[s * 0.8, 0.95, 1.6], [s * 0.8, 0.95, -1.6], [s * 1.15, 1.65, -1.6], [s * 1.15, 1.65, 1.6]], tint(P.shutterBlueLevant, 0.02));
+        M.wheel(s * 0.95, 0.42, 1.05, 0.42, 0.09, w, 10);
+        M.wheel(s * 0.95, 0.52, -1.05, 0.52, 0.09, w, 10);
+      }
+      M.rod([0, 0.7, 1.4], [0, 0.35, 4], 0.1, w);
+      M.turn([[1.0, 0], [0.95, 0.5], [0, 0.95]], 7, 0, 1.0, -0.2, P.barleyField);
+    });
   });
 }
 
@@ -94,7 +96,7 @@ export const templerFarm: BuildingDef = {
       M.pane('+z', D, 0, 0, 3.2, 2.9, SHADE, 0.03);
       for (const s of [-1, 1]) M.at(s * 1.65, 0, D + 0.05, s * -0.35, () => M.box(s > 0 ? 0 : -1.6, s > 0 ? 1.6 : 0, 0.05, 2.85, 0, 0.09, green));
       M.pane('+z', D, 0, 3.3, 1.5, 1.6, SHADE, 0.03);
-      M.turn([[0.6, 0], [0.55, 0.5], [0, 0.8]], 7, 0, 3.35, D - 0.1, P.barleyField);
+      M.loose(() => { M.turn([[0.6, 0], [0.55, 0.5], [0, 0.8]], 7, 0, 3.35, D - 0.1, P.barleyField); });
       M.rod([0, 5.35, D - 0.2], [0, 5.35, D + 1.3], 0.14, P.cedarBeam);
       M.rod([0, 5.3, D + 1.15], [0, 3.2, D + 1.15], 0.04, P.iron);
       for (const x of [-4.2, 4.2]) M.win('+z', D, x, 1.3, 0.8, 0.8, { frame: tint(quoin, 0.04), pane: SHADE });
@@ -121,7 +123,7 @@ export const templerFarm: BuildingDef = {
       M.pane('+z', 2.4, -1, 0, 1, 2.1, green, 0.05);
       M.win('+x', 2.8, 0, 1.2, 0.9, 1.1, { frame: quoin, shut: green, bar: true });
       M.box(-0.2, 2, 0, 0.55, 2.4, 3.1, quoin);
-      for (const x of [0.2, 0.75, 1.3]) M.turn([[0.18, 0], [0.18, 0.4], [0.1, 0.52], [0.13, 0.62], [0, 0.63]], 7, x, 0.55, 2.76, P.steel);
+      M.loose(() => { for (const x of [0.2, 0.75, 1.3]) M.turn([[0.18, 0], [0.18, 0.4], [0.1, 0.52], [0.13, 0.62], [0, 0.63]], 7, x, 0.55, 2.76, P.steel); });
     });
     b.collider(5, 5.8, { at: [11, 0, 5] });
 
@@ -142,7 +144,7 @@ export const templerFarm: BuildingDef = {
     M.floor(-10.5, -8.1, 10.8, 14, 0.04, paving);
     tree(b, -17.8, 5, 3.6, P.leaf, { seed: 3, wide: 1.1 });
     tree(b, -18, 0.2, 3.4, tint(P.leaf, 0.03), { seed: 5, dots: P.brickRed });
-    for (const [x, z] of [[-13.4, 11], [-5.6, 11]] as const) b.blob(0.7, tint(P.leaf, 0.02), { at: [x, 0.5, z], detail: 0 });
+    b.lasting(() => { for (const [x, z] of [[-13.4, 11], [-5.6, 11]] as const) b.blob(0.7, tint(P.leaf, 0.02), { at: [x, 0.5, z], detail: 0 }); });
     if (!later) for (const [i, x] of [16.4, 18.4, 20.4].entries()) vineRow(b, 21, [x, 0, -7], Math.PI / 2, { trellis: true, spacing: 2.6, seed: b.seed + i });
     M.put(b);
 
@@ -157,11 +159,13 @@ export const templerFarm: BuildingDef = {
         b.collider(4.6, 6, { at: [18.5, 0, z] });
       }
       L.floor(15.6, 21.2, -0.8, 7.6, 0.03, mix(P.hamraSoil, P.rendzinaSoil, 0.4));
-      furrows(L, 15.8, 21, -0.6, 7.4, 0.95, 0.35, P.leaf, 'x', 0.04);
+      L.lasting(() => { furrows(L, 15.8, 21, -0.6, 7.4, 0.95, 0.35, P.leaf, 'x', 0.04); });
       // washing, a hut for tools, electric light
-      for (const x of [-2.4, 1.8]) L.rod([x, 0, 7.6], [x, 2, 7.6], 0.09, P.stockadeTimber);
-      L.rod([-2.4, 1.95, 7.6], [1.8, 1.95, 7.6], 0.03, P.steel);
-      for (let i = 0; i < 5; i++) { L.pane('+z', 7.6, -1.9 + i * 0.75, 1.05, 0.55, 0.88, [P.whiteCityPlaster, 0x7f97ab, P.whiteCityPlaster, 0xb98a72, 0xd9cba6][i], 0.01); L.pane('-z', 7.6, -1.9 + i * 0.75, 1.05, 0.55, 0.88, [P.whiteCityPlaster, 0x7f97ab, P.whiteCityPlaster, 0xb98a72, 0xd9cba6][i], 0.01); }
+      L.loose(() => {
+        for (const x of [-2.4, 1.8]) L.rod([x, 0, 7.6], [x, 2, 7.6], 0.09, P.stockadeTimber);
+        L.rod([-2.4, 1.95, 7.6], [1.8, 1.95, 7.6], 0.03, P.steel);
+        for (let i = 0; i < 5; i++) { L.pane('+z', 7.6, -1.9 + i * 0.75, 1.05, 0.55, 0.88, [P.whiteCityPlaster, 0x7f97ab, P.whiteCityPlaster, 0xb98a72, 0xd9cba6][i], 0.01); L.pane('-z', 7.6, -1.9 + i * 0.75, 1.05, 0.55, 0.88, [P.whiteCityPlaster, 0x7f97ab, P.whiteCityPlaster, 0xb98a72, 0xd9cba6][i], 0.01); }
+      });
       lampPost(b, L, 6.6, 9.6, 4.4);
       L.put(b);
     }

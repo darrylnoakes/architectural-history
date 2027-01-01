@@ -175,7 +175,7 @@ export const wikala: BuildingDef = {
     // ---- goods and people
     const g = 0.19;
     const lamps = (r: number, c: number, size: number) => ([[-6.6, -3.0], [6.6, -3.0], [2.8, -9.7], [-2.95, 3.7]] as Pt[]).forEach(([x, z]) => {
-      b.box(size, size * 1.4, size, P.windowLit, { at: [x * 1.08, 2.75, ZC + (z - ZC) * 1.08], ...Q });
+      b.loose(() => b.box(size, size * 1.4, size, P.windowLit, { at: [x * 1.08, 2.75, ZC + (z - ZC) * 1.08], ...Q }));
       b.light([x, g, z], r, c);
     });
     if (old) {
@@ -185,8 +185,12 @@ export const wikala: BuildingDef = {
         camel(b, [-3.0, g, -5.4], 0.6, { kneeling: true });
         camel(b, [7.4, 0, 15.6], -1.3, { load: P.linenSail });
         // tusks, feathers and gum by the scale
-        for (let i = 0; i < 5; i++) b.beam([2.2 + i * 0.3, g + 0.08 + (i % 2) * 0.12, -1.2], [2.5 + i * 0.3, g + 0.34 + (i % 2) * 0.1, 0.5], 0.13, 0.1, 0xf0e6cc, Q);
-        for (let i = 0; i < 3; i++) { b.cone(0.38, 0.75, i === 1 ? 0x3a3532 : 0xf3efe6, { at: [4.6 + i * 0.6, g + 0.95, -3.1], rot: [Math.PI, 0, 0], segs: 7, ...Q }); }
+        b.loose(() => {
+          for (let i = 0; i < 5; i++) b.beam([2.2 + i * 0.3, g + 0.08 + (i % 2) * 0.12, -1.2], [2.5 + i * 0.3, g + 0.34 + (i % 2) * 0.1, 0.5], 0.13, 0.1, 0xf0e6cc, Q);
+        });
+        b.loose(() => {
+          for (let i = 0; i < 3; i++) { b.cone(0.38, 0.75, i === 1 ? 0x3a3532 : 0xf3efe6, { at: [4.6 + i * 0.6, g + 0.95, -3.1], rot: [Math.PI, 0, 0], segs: 7, ...Q }); }
+        });
       }
       bales(b, [[4.6, g, -7.6, 1.1, 0.7, 0.8], [5.8, g, -7.6, 1.1, 0.7, 0.8], [5.2, g + 0.7, -7.6, 1.1, 0.7, 0.8], [-5.6, g, -8.4, 1.1, 0.7, 0.8], [-5.6, g + 0.7, -8.3, 0.9, 0.6, 0.8]], P.linenSail);
       bales(b, [[3.4, g, -8.0, 0.9, 0.8, 0.9], [5.2, g, -3.1, 1.9, 0.55, 0.8]], P.palmLog, P.iron);
@@ -204,17 +208,23 @@ export const wikala: BuildingDef = {
       const x0 = 3.6, x1 = 13.2;
       flats(b, [[8.4, 0, 9.4, 3.5]], tint(P.khedivalOchre, 0.05), [0, 0, FRONT], '+z', 0.045);
       ([5.4, 8.4, 11.4] as const).forEach((x) => { opening(b, 1.7, 2.9, 'round', SHADE, [x, 0.02, FRONT], '+z', 0.07); band(b, 1.7, 2.9, 'round', 0.18, P.stucco, [x, 0.02, FRONT], '+z', 0.08); flats(b, [[-1.05, 0, 0.45, 2.2], [1.05, 0, 0.45, 2.2]], P.shutterGreenNile, [x, 0.02, FRONT], '+z', 0.09); });
-      awning(b, x0, x1, FRONT + 0.02, 3.95, FRONT + 3.6, 3.0, P.tinRoof, { stripe: tint(P.tinRoof, -0.08), valance: 0.3 });
-      poles(b, [3.7, 6.9, 10, 13.1].map((x): [number, number, number, number] => [x, 0, FRONT + 3.45, 3.0]), P.castIron, 0.05);
-      boxes(b, [[5.0, 7.4, 0.4, 0.5, 13.4, 13.9], [5.0, 7.4, 0.5, 1.0, 13.4, 13.46], [9.4, 11.8, 0.4, 0.5, 13.4, 13.9], [9.4, 11.8, 0.5, 1.0, 13.4, 13.46], [5.1, 5.2, 0, 0.4, 13.5, 13.8], [7.2, 7.3, 0, 0.4, 13.5, 13.8], [9.5, 9.6, 0, 0.4, 13.5, 13.8], [11.6, 11.7, 0, 0.4, 13.5, 13.8]], P.palmLog);
-      for (const [x, z] of [[8.4, 12.6], [4.6, 12.4], [12.4, 12.6]] as Pt[]) { b.cyl(0.36, 0.05, 0xb8693c, { at: [x, 0.62, z], segs: 8, ...Q }); b.cyl(0.06, 0.62, P.castIron, { at: [x, 0, z], segs: 4, ...Q }); }
+      b.loose(() => awning(b, x0, x1, FRONT + 0.02, 3.95, FRONT + 3.6, 3.0, P.tinRoof, { stripe: tint(P.tinRoof, -0.08), valance: 0.3 }));
+      b.loose(() => poles(b, [3.7, 6.9, 10, 13.1].map((x): [number, number, number, number] => [x, 0, FRONT + 3.45, 3.0]), P.castIron, 0.05));
+      b.loose(() => boxes(b, [[5.0, 7.4, 0.4, 0.5, 13.4, 13.9], [5.0, 7.4, 0.5, 1.0, 13.4, 13.46], [9.4, 11.8, 0.4, 0.5, 13.4, 13.9], [9.4, 11.8, 0.5, 1.0, 13.4, 13.46], [5.1, 5.2, 0, 0.4, 13.5, 13.8], [7.2, 7.3, 0, 0.4, 13.5, 13.8], [9.5, 9.6, 0, 0.4, 13.5, 13.8], [11.6, 11.7, 0, 0.4, 13.5, 13.8]], P.palmLog));
+      b.loose(() => {
+        for (const [x, z] of [[8.4, 12.6], [4.6, 12.4], [12.4, 12.6]] as Pt[]) { b.cyl(0.36, 0.05, 0xb8693c, { at: [x, 0.62, z], segs: 8, ...Q }); b.cyl(0.06, 0.62, P.castIron, { at: [x, 0, z], segs: 4, ...Q }); }
+      });
       // two water pipes
-      for (const [x, z] of [[8.0, 13.7], [12.3, 13.7]] as Pt[]) { b.lathe([[0.13, 0], [0.15, 0.15], [0.04, 0.32], [0.03, 0.8], [0.09, 0.9]], P.faienceBlue, { at: [x, 0, z], segs: 6, ...Q }); }
+      b.loose(() => {
+        for (const [x, z] of [[8.0, 13.7], [12.3, 13.7]] as Pt[]) { b.lathe([[0.13, 0], [0.15, 0.15], [0.04, 0.32], [0.03, 0.8], [0.09, 0.9]], P.faienceBlue, { at: [x, 0, z], segs: 6, ...Q }); }
+      });
       ([[5.7, 13.7, P.linenSail, P.reliefRed], [6.7, 13.7, P.egyptianBlue, P.white], [10.4, 13.7, 0x4a4038, P.reliefRed]] as const).forEach(([x, z, c, h]) => person(b, [x, 0.45, z], c, { sit: true, head: h }));
       person(b, [8.9, 0, 12.3], P.linenSail, { head: P.reliefRed });
       donkey(b, [-6.4, 0, 15.2], 1.4, { panniers: true });
       person(b, [-5.0, 0, 15.0], P.linenSail, { head: P.white });
-      for (const x of [6.9, 10]) { b.box(0.22, 0.32, 0.22, P.windowLit, { at: [x, 2.35, 12.6], ...Q }); b.light([x, 0, 12.9], 3.4, 0xffc070); }
+      b.loose(() => {
+        for (const x of [6.9, 10]) { b.box(0.22, 0.32, 0.22, P.windowLit, { at: [x, 2.35, 12.6], ...Q }); b.light([x, 0, 12.9], 3.4, 0xffc070); }
+      });
     }
     if (wreck) {
       rubble(b, 3.6, -5.6, 2.0, 1.2, brick); rubble(b, 5.4, -1.4, 1.4, 0.8, brick); rubble(b, -4.4, -8.2, 1.2, 0.7, P.nileMud);
@@ -234,17 +244,17 @@ export const wikala: BuildingDef = {
       const cloths = [[P.reliefRed, P.linenSail, P.egyptianBlue, P.reliefYellow], [P.faienceBlue, P.linenSail, P.reliefGreen, P.linenSail]];
       b.sym((s) => {
         for (const [i, z] of [-0.4, -5.8].entries()) {
-          boxes(b, [[Math.min(s * 5.2, s * 6.3), Math.max(s * 5.2, s * 6.3), g, 1.0, z - 1.0, z + 1.0]], P.palmLog);
-          [P.terracotta, P.faienceBlue, P.reliefYellow].forEach((c, k) => b.lathe([[0.1, 0], [0.18, 0.16], [0.09, 0.34], [0.12, 0.38]], c, { at: [s * 5.7, 1.0, z - 0.6 + k * 0.6], segs: 6, ...Q }));
+          b.loose(() => boxes(b, [[Math.min(s * 5.2, s * 6.3), Math.max(s * 5.2, s * 6.3), g, 1.0, z - 1.0, z + 1.0]], P.palmLog));
+          b.loose(() => [P.terracotta, P.faienceBlue, P.reliefYellow].forEach((c, k) => b.lathe([[0.1, 0], [0.18, 0.16], [0.09, 0.34], [0.12, 0.38]], c, { at: [s * 5.7, 1.0, z - 0.6 + k * 0.6], segs: 6, ...Q })));
           b.group({ at: [s * 6.75, 0, z], rotY: (-s * Math.PI) / 2 }, () => hangings(b, -1.1, 1.1, 2.7, 0, cloths[i], 1.3));
           person(b, [s * 7.8, g, z], i ? P.linenSail : 0x4d6f8f, { head: i ? P.white : 0x2b2320 });
         }
       });
-      boxes(b, [[-1.1, 1.1, 0.55, 0.66, -4.4, -3.8], [-1.0, -0.85, g, 0.55, -4.3, -3.9], [0.85, 1.0, g, 0.55, -4.3, -3.9]], P.palmLog);
+      b.loose(() => boxes(b, [[-1.1, 1.1, 0.55, 0.66, -4.4, -3.8], [-1.0, -0.85, g, 0.55, -4.3, -3.9], [0.85, 1.0, g, 0.55, -4.3, -3.9]], P.palmLog));
       basket(b, [-3.4, g, -8.6], 0.4, P.wheatStubble); basket(b, [3.4, g, -8.6], 0.4, P.reliefRed);
       ([[-1.6, 0.4, 0x5f7f9a, 0x6b4a30], [-0.9, 0.1, 0xb85c4a, 0xc9a45c], [2.2, -5.9, P.linenSail, P.white], [0.9, 13.6, 0x77856a, 0x2b2320], [-6.4, 13.2, P.egyptianBlue, P.egyptianBlue], [-5.7, 13.5, 0xc7a04a, 0xc7a04a]] as const).forEach(([x, z, c, h]) => person(b, [x, z > FRONT ? 0 : g, z], c, { head: h }));
-      b.box(1.2, 1.5, 0.08, P.terracotta, { at: [4.0, 0.4, 13.0], ...Q });
-      strokes(b, 0.95, 0.9, P.white, [4.0, 0.75, 13.04], '+z', 'panel');
+      b.loose(() => b.box(1.2, 1.5, 0.08, P.terracotta, { at: [4.0, 0.4, 13.0], ...Q }));
+      b.loose(() => strokes(b, 0.95, 0.9, P.white, [4.0, 0.75, 13.04], '+z', 'panel'));
       b.sym((s) => { b.box(0.24, 0.16, 0.24, P.windowLit, { at: [s * 3.5, 0, 12.4], ...Q }); b.light([s * 3.6, 0, 12.4], 3.6, 0xffdca8); });
     }
   },

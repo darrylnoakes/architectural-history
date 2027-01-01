@@ -100,7 +100,7 @@ export const falseDoorMastaba: BuildingDef = {
     b.box(0.3, 0.02, 0.3, P.nileWater, { at: [dx + 0.42, 0.281, 9.2], jitter: false });
     const J = new Bag();
     for (const [x, z] of [[-6.5, 8.75], [-6.8, 9.15], [-3.9, 8.7], [-3.6, 9.05], [-3.95, 9.3], [2.1, 11.2], [2.5, 11.35], [2.9, 11.2]]) jar(J, 0.17, 0.55, [x, 0.06, z]);
-    J.put(b, P.terracotta);
+    b.loose(() => J.put(b, P.terracotta));
     oilLamp(b, [dx, 0.33, 9.45], 3.2);
 
     // ---- the passage and the burial room under the north end
@@ -130,11 +130,13 @@ export const falseDoorMastaba: BuildingDef = {
         V.quad(p(i, rh, k1), p(i, rh - 0.25, k1), p(i + 1, rh - 0.25, k1), p(i + 1, rh, k1));
       }
       V.put(b, brick);
-      b.box(2.1, 0.75, 0.8, P.cedarMast, { at: [mx + 0.4, FLOOR + 0.05, PZ] });
-      b.box(2.2, 0.12, 0.9, tint(P.cedarMast, 0.05), { at: [mx + 0.4, FLOOR + 0.8, PZ] });
+      b.loose(() => {
+        b.box(2.1, 0.75, 0.8, P.cedarMast, { at: [mx + 0.4, FLOOR + 0.05, PZ] });
+        b.box(2.2, 0.12, 0.9, tint(P.cedarMast, 0.05), { at: [mx + 0.4, FLOOR + 0.8, PZ] });
+      });
       const j = new Bag();
       for (const [x, z] of [[4.8, 0.95], [4.4, 1.05], [4.9, -0.9]]) jar(j, 0.16, 0.5, [x, FLOOR + 0.05, PZ + z]);
-      j.put(b, P.terracotta);
+      b.loose(() => j.put(b, P.terracotta));
     }
 
     // ---- the family behind: two small mastabas with two niches each, and brick-vaulted graves of the household
@@ -156,7 +158,7 @@ export const falseDoorMastaba: BuildingDef = {
     for (const [x, z] of [[12.6, -9.4], [14.2, -9.6], [13.4, -14.2]]) b.brickVault(1.1, 2.4, 0.55, tint(brick, 0.04), { at: [x, 0, z], walls: 0.3, front: 'wall', profile: 'round', low: true });
     const heapOf: Bx[] = [];
     for (let i = 0; i < 9; i++) heapOf.push([-14.6 + (i % 3) * 0.42, Math.floor(i / 6) * 0.12, -9.4 - (Math.floor(i / 3) % 2) * 0.3, 0.36, 0.12, 0.18]);
-    boxes(b, heapOf, brick);
+    b.loose(() => boxes(b, heapOf, brick));
 
     b.collider(X1 - X0, FRONT - BACK, { at: [(X0 + X1) / 2, 0, (FRONT + BACK) / 2] });
     b.collider(22.4, 0.55, { at: [-2.6, 0, 11.9] });

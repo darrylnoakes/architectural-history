@@ -158,18 +158,20 @@ export function railing(b: Builder, p0: Vec3, p1: Vec3, h = 1.0, color: number =
 
 /** A washing line from p0 to p1 with `n` garments pegged on it. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n: number): void {
-  b.beam(p0, p1, 0.02, 0.02, P.oakSilver, { jitter: false });
-  const cols = [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.intonacoRose, P.white, P.cladRed];
-  const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2);
-    const x = p0[0] + (p1[0] - p0[0]) * t;
-    const y = p0[1] + (p1[1] - p0[1]) * t;
-    const z = p0[2] + (p1[2] - p0[2]) * t;
-    const w = b.range(0.4, 0.75);
-    const h = b.range(0.45, 0.85);
-    b.box(w, h, 0.03, b.pick(cols), { at: [x, y - h, z], rotY: yaw });
-  }
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.oakSilver, { jitter: false });
+    const cols = [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.intonacoRose, P.white, P.cladRed];
+    const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.2);
+      const x = p0[0] + (p1[0] - p0[0]) * t;
+      const y = p0[1] + (p1[1] - p0[1]) * t;
+      const z = p0[2] + (p1[2] - p0[2]) * t;
+      const w = b.range(0.4, 0.75);
+      const h = b.range(0.45, 0.85);
+      b.box(w, h, 0.03, b.pick(cols), { at: [x, y - h, z], rotY: yaw });
+    }
+  });
 }
 
 /** A stone well-head (vera da pozzo) with an iron hoop and a pulley. */
@@ -180,7 +182,9 @@ export function wellHead(b: Builder, x: number, z: number, stone: number = P.tra
   for (const s of [-1, 1]) b.box(0.07, 1.4, 0.07, P.iron, { at: [x + s * 0.55, 0.9, z] });
   b.beam([x - 0.55, 2.3, z], [x + 0.55, 2.3, z], 0.07, 0.07, P.iron);
   b.cyl(0.14, 0.06, P.oakDark, { at: [x, 2.08, z - 0.03], rot: [Math.PI / 2, 0, 0], segs: 8 });
-  b.cyl(0.13, 0.28, P.oakDark, { at: [x + 0.25, 0.95, z + 0.1], segs: 6 }); // bucket
+  b.loose(() => {
+    b.cyl(0.13, 0.28, P.oakDark, { at: [x + 0.25, 0.95, z + 0.1], segs: 6 }); // bucket
+  });
 }
 
 /** A run of wattle hurdles (woven fence panels) with stakes, from p0 to p1 on the ground. */
@@ -334,7 +338,7 @@ export function tenter(b: Builder, x: number, z: number, len: number, cloth: num
   for (let k = 0; k <= 3; k++) b.box(0.1, 1.6, 0.1, P.oak, { at: [x - len / 2 + (len * k) / 3, 0, z] });
   b.box(len + 0.2, 0.08, 0.08, P.oak, { at: [x, 1.55, z] });
   b.box(len + 0.2, 0.08, 0.08, P.oak, { at: [x, 0.45, z] });
-  b.box(len - 0.1, 1.0, 0.03, cloth, { at: [x, 0.52, z + 0.06] });
+  b.loose(() => { b.box(len - 0.1, 1.0, 0.03, cloth, { at: [x, 0.52, z + 0.06] }); });
 }
 
 // ---------------------------------------------------------------- the Roman street front (tabernae-row, insula, portico-shacks)

@@ -243,22 +243,24 @@ export function water(b: Builder, w: number, d: number, at: Vec3, color: number 
 
 /** A river boat or barge: hull of length L and beam w along X, sitting in the water. */
 export function boat(b: Builder, at: Vec3, L: number, w: number, color: number = P.oak, rotY = 0, cargo?: number): void {
-  b.group({ at: [at[0], WATER - 0.3, at[2]], rotY }, () => {
-    const h = Math.min(1.1, w * 0.42);
-    b.extrude(
-      [
-        [-L / 2, h],
-        [-L / 2 + 0.7, 0],
-        [L / 2 - 0.7, 0],
-        [L / 2, h],
-        [L / 2 - 0.25, h + 0.12],
-        [-L / 2 + 0.25, h + 0.12],
-      ],
-      w,
-      color,
-    );
-    b.box(L - 1.6, 0.06, w - 0.24, P.oakDark, { at: [0, h - 0.2, 0] });
-    if (cargo !== undefined) b.box(L * 0.5, 0.5, w * 0.6, cargo, { at: [0, h - 0.15, 0] });
+  return b.loose(() => {
+    b.group({ at: [at[0], WATER - 0.3, at[2]], rotY }, () => {
+      const h = Math.min(1.1, w * 0.42);
+      b.extrude(
+        [
+          [-L / 2, h],
+          [-L / 2 + 0.7, 0],
+          [L / 2 - 0.7, 0],
+          [L / 2, h],
+          [L / 2 - 0.25, h + 0.12],
+          [-L / 2 + 0.25, h + 0.12],
+        ],
+        w,
+        color,
+      );
+      b.box(L - 1.6, 0.06, w - 0.24, P.oakDark, { at: [0, h - 0.2, 0] });
+      if (cargo !== undefined) b.box(L * 0.5, 0.5, w * 0.6, cargo, { at: [0, h - 0.15, 0] });
+    });
   });
 }
 
@@ -291,7 +293,7 @@ export function tenter(b: Builder, x: number, z: number, len: number, cloth: num
   for (const px of lin(n, x - len / 2, x + len / 2)) b.box(0.12, 1.9, 0.12, timber, { at: [px, 0, z] });
   b.box(len + 0.2, 0.12, 0.14, timber, { at: [x, 1.75, z] });
   b.box(len + 0.2, 0.1, 0.14, timber, { at: [x, 0.3, z] });
-  b.box(len - 0.5, 1.3, 0.03, cloth, { at: [x, 0.42, z + 0.08], jitter: false });
+  b.loose(() => { b.box(len - 0.5, 1.3, 0.03, cloth, { at: [x, 0.42, z + 0.08], jitter: false }); });
 }
 
 /** A wooden vat (cuve) of radius r, its base on `at`, filled to near the brim with `liquid`. */
@@ -303,16 +305,20 @@ export function vat(b: Builder, r: number, h: number, at: Vec3, liquid: number, 
 
 /** A barrel lying on its side along X (or standing when `upright`). */
 export function barrel(b: Builder, at: Vec3, upright = false, color: number = P.oak): void {
-  if (upright) b.lathe([[0.26, 0], [0.33, 0.4], [0.26, 0.8]], color, { at, segs: 8 });
-  else b.group({ at: [at[0], at[1] + 0.33, at[2]], rot: [0, 0, Math.PI / 2] }, () => b.lathe([[0.26, -0.4], [0.33, 0], [0.26, 0.4]], color, { segs: 8 }));
+  return b.loose(() => {
+    if (upright) b.lathe([[0.26, 0], [0.33, 0.4], [0.26, 0.8]], color, { at, segs: 8 });
+    else b.group({ at: [at[0], at[1] + 0.33, at[2]], rot: [0, 0, Math.PI / 2] }, () => b.lathe([[0.26, -0.4], [0.33, 0], [0.26, 0.4]], color, { segs: 8 }));
+  });
 }
 
 /** A pile of logs or billets along X. */
 export function logPile(b: Builder, at: Vec3, len: number, rows = 3, color: number = P.bark): void {
-  for (let j = 0; j < rows; j++) {
-    const n = rows - j + 1;
-    for (let i = 0; i < n; i++) b.log(0.16, len, tint(color, b.range(-0.04, 0.04)), { at: [at[0], at[1] + j * 0.28, at[2] + (i - (n - 1) / 2) * 0.34], segs: 6 });
-  }
+  return b.loose(() => {
+    for (let j = 0; j < rows; j++) {
+      const n = rows - j + 1;
+      for (let i = 0; i < n; i++) b.log(0.16, len, tint(color, b.range(-0.04, 0.04)), { at: [at[0], at[1] + j * 0.28, at[2] + (i - (n - 1) / 2) * 0.34], segs: 6 });
+    }
+  });
 }
 
 /**
@@ -341,13 +347,17 @@ export function tiltHammer(b: Builder, at: Vec3, dir: 1 | -1 = 1, shaftTo?: numb
 
 /** A heap of charcoal (or a charcoal clamp): a low earth-covered dome. */
 export function charcoalStack(b: Builder, at: Vec3, r: number, h: number, earth: number = P.soil): void {
-  b.dome(r, earth, { at, squash: h / r, segs: 9 });
-  b.cyl(0.18, 0.25, P.timberBlack, { at: [at[0], at[1] + h - 0.1, at[2]], segs: 5 });
+  return b.loose(() => {
+    b.dome(r, earth, { at, squash: h / r, segs: 9 });
+    b.cyl(0.18, 0.25, P.timberBlack, { at: [at[0], at[1] + h - 0.1, at[2]], segs: 5 });
+  });
 }
 
 /** A heap of loose material (ore, coal, sand) on `at`. */
 export function heap(b: Builder, at: Vec3, r: number, h: number, color: number): void {
-  b.cone(r, h, color, { at, segs: 8 });
+  return b.loose(() => {
+    b.cone(r, h, color, { at, segs: 8 });
+  });
 }
 
 /** A small round-headed or square window used on rubble walls: a dark opening with a stone surround. */
@@ -515,13 +525,15 @@ export function concreteWorks(b: Builder, o: WorksOpts = {}): void {
     b.box(14, 1.8, 0.25, conc, { at: [-9.0, 0, 10.6] });
     b.box(6.5, 1.8, 0.25, conc, { at: [7.3, 0, 10.6] });
     b.sym((s) => b.box(0.7, 2.6, 0.7, conc, { at: [1.0 + s * 3.0, 0, 10.6] }));
-    for (let i = 0; i < 5; i++) b.box(1.1, 0.9, 1.0, P.pine, { at: [-12.0 + (i % 3) * 1.2, Math.floor(i / 3) * 0.9, 7.0] });
-    // a lorry of the 1920s
-    b.group({ at: [4.0, 0, 7.4] }, () => {
-      b.box(4.4, 0.25, 1.9, P.timberBlack, { at: [0, 0.6, 0] });
-      b.box(1.4, 1.5, 1.8, P.doorGreen, { at: [1.6, 0.85, 0] });
-      b.box(2.8, 0.7, 1.9, P.oak, { at: [-0.7, 0.85, 0] });
-      for (const x of [-1.4, 1.5]) for (const z of [-0.85, 0.85]) b.log(0.42, 0.25, P.timberBlack, { at: [x, 0, z], axis: 'z', segs: 8 });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.box(1.1, 0.9, 1.0, P.pine, { at: [-12.0 + (i % 3) * 1.2, Math.floor(i / 3) * 0.9, 7.0] }); });
+    b.loose(() => {
+      // a lorry of the 1920s
+      b.group({ at: [4.0, 0, 7.4] }, () => {
+        b.box(4.4, 0.25, 1.9, P.timberBlack, { at: [0, 0.6, 0] });
+        b.box(1.4, 1.5, 1.8, P.doorGreen, { at: [1.6, 0.85, 0] });
+        b.box(2.8, 0.7, 1.9, P.oak, { at: [-0.7, 0.85, 0] });
+        for (const x of [-1.4, 1.5]) for (const z of [-0.85, 0.85]) b.log(0.42, 0.25, P.timberBlack, { at: [x, 0, z], axis: 'z', segs: 8 });
+      });
     });
     // a derrick crane on the quay
     const cz = BANK - 1.6;
@@ -529,25 +541,27 @@ export function concreteWorks(b: Builder, o: WorksOpts = {}): void {
     b.beam([-12.0, 6.6, cz], [-12.0, 3.8, BANK - 6.2], 0.3, 0.3, P.steel);
     b.beam([-12.0, 1.4, cz], [-12.0, 3.8, BANK - 6.2], 0.2, 0.2, P.steel);
     b.beam([-12.0, 3.8, BANK - 6.2], [-12.0, 0.9, BANK - 6.2], 0.04, 0.04, P.timberBlack);
-    b.box(1.0, 0.7, 0.8, P.pine, { at: [-12.0, 0.2, BANK - 6.2] });
+    b.loose(() => { b.box(1.0, 0.7, 0.8, P.pine, { at: [-12.0, 0.2, BANK - 6.2] }); });
     boat(b, [-8.0, 0, BANK - 6.0], 16, 4.0, 0x3c3a36, 0, P.pine);
-    for (let i = 0; i < 4; i++) b.box(1.0, 0.8, 1.0, P.pine, { at: [-4.0 + (i % 2) * 1.1, 0.5 + Math.floor(i / 2) * 0.8, BANK - 1.3] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(1.0, 0.8, 1.0, P.pine, { at: [-4.0 + (i % 2) * 1.1, 0.5 + Math.floor(i / 2) * 0.8, BANK - 1.3] }); });
   } else {
     // ---- reuse: a glass foyer and café on the yard, the concert hall rising out of the west bays
     const fx = x0 - W / 2 + 3.5 * bay;
     b.box(3 * bay - 0.4, 4.4, 4.0, P.glass, { at: [fx, 0, front + 2.2], mat: 'glass', jitter: false });
     b.box(3 * bay + 0.6, 0.4, 5.0, P.cladWhite, { at: [fx, 4.4, front + 2.4] });
     for (const x of lin(6, fx - 1.5 * bay + 0.1, fx + 1.5 * bay - 0.1)) b.box(0.12, 4.4, 0.12, P.castIron, { at: [x, 0, front + 4.2], jitter: false });
-    // terrace with tables and parasols on the yard
-    for (const [x, z] of [
-      [fx - 3.5, 8.6],
-      [fx, 8.8],
-      [fx + 3.5, 8.6],
-    ]) {
-      b.cyl(0.4, 0.75, P.white, { at: [x, 0, z], segs: 8 });
-      b.cyl(0.04, 2.3, P.steel, { at: [x, 0.75, z], segs: 4 });
-      b.cone(1.5, 0.6, b.pick([P.cladRed, P.white, P.cladYellow]), { at: [x, 2.5, z], segs: 8 });
-    }
+    b.loose(() => {
+      // terrace with tables and parasols on the yard
+      for (const [x, z] of [
+        [fx - 3.5, 8.6],
+        [fx, 8.8],
+        [fx + 3.5, 8.6],
+      ]) {
+        b.cyl(0.4, 0.75, P.white, { at: [x, 0, z], segs: 8 });
+        b.cyl(0.04, 2.3, P.steel, { at: [x, 0.75, z], segs: 4 });
+        b.cone(1.5, 0.6, b.pick([P.cladRed, P.white, P.cladYellow]), { at: [x, 2.5, z], segs: 8 });
+      }
+    });
     // the concert hall: a dark box of corrugated metal pushed up through the two west bays
     const hx = x0 - W / 2 + bay;
     b.box(2 * bay - 0.6, hw + f + 3.0, D - 2.4, P.cladGrey, { at: [hx, 0, z0] });
@@ -565,13 +579,15 @@ export function concreteWorks(b: Builder, o: WorksOpts = {}): void {
     b.box(0.06, 0.6, 5.3, P.cladRed, { at: [tx + 2.64, TH + 1.5, tz], jitter: false });
     // the quay as a riverside promenade: timber deck, benches, trees, a footbridge landing
     b.box(32, 0.08, 2.6, P.larch, { at: [-1, 0.5, BANK - 1.3], jitter: false });
-    for (const x of lin(5, -14, 12)) b.box(1.8, 0.45, 0.5, P.larch, { at: [x, 0.58, BANK - 0.6] });
+    b.loose(() => { for (const x of lin(5, -14, 12)) b.box(1.8, 0.45, 0.5, P.larch, { at: [x, 0.58, BANK - 0.6] }); });
     for (const x of lin(16, -16.6, 14.6)) b.box(0.05, 1.1, 0.05, P.castIron, { at: [x, 0.5, BANK - 2.5], jitter: false });
     b.box(32, 0.06, 0.08, P.castIron, { at: [-1, 1.6, BANK - 2.5], jitter: false });
     for (const x of lin(4, -15, 9)) b.tree(7, { at: [x, 0, 8.6], kind: 'round' });
-    // bicycles at a rack by the gate, and low planting where the fence was
-    for (const x of lin(6, -3.0, 0.5)) b.box(0.05, 0.9, 1.6, P.castIron, { at: [x, 0, 10.0], jitter: false });
-    b.box(30, 0.5, 1.0, P.hedge, { at: [-3.0, 0, 10.8] });
+    b.loose(() => {
+      // bicycles at a rack by the gate, and low planting where the fence was
+      for (const x of lin(6, -3.0, 0.5)) b.box(0.05, 0.9, 1.6, P.castIron, { at: [x, 0, 10.0], jitter: false });
+    });
+    b.lasting(() => { b.box(30, 0.5, 1.0, P.hedge, { at: [-3.0, 0, 10.8] }); });
   }
 
   b.collider(W + 0.6, D + 0.6, { at: [x0, 0, z0] });

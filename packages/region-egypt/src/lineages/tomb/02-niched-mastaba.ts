@@ -112,12 +112,14 @@ export const nichedMastaba: BuildingDef = {
       const J = new Bag(), S = new Bag();
       for (const [x, z, n] of [[2.8, 9.4, 6], [9.6, 9.6, 5], [16.8, 9.4, 6], [16.5, -9.5, 5], [9.4, -9.4, 6], [2.8, -9.6, 5], [22.8, 5.4, 5], [22.8, -5.6, 5]] as const) for (let i = 0; i < n; i++) jar(J, 0.26, 0.95, [x - 1.6 + (i % 4) * 0.72, 0.06, z + (i > 3 ? 0.75 : 0) - 0.4]);
       for (let i = 0; i < 6; i++) jar(S, 0.2, 0.42, [-2.0 + i * 0.6, 0.06, 4.0]);
-      J.put(b, P.terracotta);
-      S.put(b, P.egyptianAlabaster);
-      b.box(2.3, 0.95, 1.2, P.cedarMast, { at: [0, 0.06, -0.6] });
-      b.box(2.5, 0.12, 1.4, tint(P.cedarMast, -0.05), { at: [0, 1.01, -0.6] });
-      b.box(1.5, 0.5, 0.8, tint(P.cedarMast, 0.05), { at: [8.0, 0.06, -3.4] });
-      b.box(1.3, 0.45, 0.9, tint(P.cedarMast, 0.02), { at: [15.3, 0.06, 2.6] });
+      b.loose(() => {
+        J.put(b, P.terracotta);
+        S.put(b, P.egyptianAlabaster);
+        b.box(2.3, 0.95, 1.2, P.cedarMast, { at: [0, 0.06, -0.6] });
+        b.box(2.5, 0.12, 1.4, tint(P.cedarMast, -0.05), { at: [0, 1.01, -0.6] });
+        b.box(1.5, 0.5, 0.8, tint(P.cedarMast, 0.05), { at: [8.0, 0.06, -3.4] });
+        b.box(1.3, 0.45, 0.9, tint(P.cedarMast, 0.02), { at: [15.3, 0.06, 2.6] });
+      });
     } else {
       // sand and melted brick in the rooms: under the roof while the tomb is whole, seen when it is a ruin
       const F = new Bag();
@@ -135,7 +137,7 @@ export const nichedMastaba: BuildingDef = {
     b.box(4.0, 0.14, 1.3, P.mudPlasterNile, { at: [0, 0, 15.1] });
     const O = new Bag();
     for (let i = 0; i < 6; i++) jar(O, 0.2, 0.62, [-1.5 + i * 0.6, 0.14, 15.0]);
-    O.put(b, P.terracotta);
+    b.loose(() => O.put(b, P.terracotta));
 
     b.collider(L, D);
     for (const [x, , z, w, , d] of low) b.collider(w, d, { at: [x, 0, z] });

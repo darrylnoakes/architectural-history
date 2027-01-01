@@ -193,10 +193,10 @@ export const departmentStore: BuildingDef = {
     for (const x of [-4.4, -1.6]) b.box(0.12, 0.16, 5.0, P.white, { at: [x, y + 2.3, 0.6] });
     for (let i = 0; i < 6; i++) b.box(3.8, 0.12, 0.1, P.white, { at: [-3.0, y + 2.46, -1.5 + i * 0.84] });
     b.box(2.9, 0.12, 4.0, P.leaf, { at: [-3.0, y + 2.56, 0.6] });
-    for (const z of [-0.6, 1.8]) b.box(1.7, 0.42, 0.4, P.sugiBoard, { at: [-3.0, y, z] });
+    b.loose(() => { for (const z of [-0.6, 1.8]) b.box(1.7, 0.42, 0.4, P.sugiBoard, { at: [-3.0, y, z] }); });
     for (const [x, z] of [[-9.6, -2.0], [-9.6, 2.4], [0.6, -9.6], [7.8, -9.4], [8.7, -4.6], [8.7, 0.4]] as const) {
       b.box(0.9, 0.45, 0.9, P.terracotta, { at: [x, y, z] });
-      b.blob(0.62, P.leafDark, { at: [x, y + 0.85, z] });
+      b.lasting(() => { b.blob(0.62, P.leafDark, { at: [x, y + 0.85, z] }); });
     }
     // the telescope towards the castle
     b.cyl(0.05, 1.2, P.castIron, { at: [6.6, y, 7.4], segs: 5 });
@@ -227,7 +227,7 @@ export const departmentStore: BuildingDef = {
         const w = (CX - X0 - TW) / 4;
         const x = X0 + TW + (i + 0.5) * w;
         b.panel(w - 0.8, 0.08, P.windowLit, { at: [x, 3.1, Z1], facing: '+z', depth: 0.06 });
-        for (let k = 0; k < 4; k++) b.beam([x - w / 2 + 0.35 + (k + 0.5) * ((w - 0.5) / 4), 3.5, Z1 + 0.06], [x - w / 2 + 0.35 + (k + 0.5) * ((w - 0.5) / 4), 2.85, Z1 + 1.15], (w - 0.5) / 4, 0.04, aw[k % 2], j);
+        b.loose(() => { for (let k = 0; k < 4; k++) b.beam([x - w / 2 + 0.35 + (k + 0.5) * ((w - 0.5) / 4), 3.5, Z1 + 0.06], [x - w / 2 + 0.35 + (k + 0.5) * ((w - 0.5) / 4), 2.85, Z1 + 1.15], (w - 0.5) / 4, 0.04, aw[k % 2], j); });
       }
       for (const f of ['+x', '-x'] as const) {
         const x = fx + (f === '+x' ? 0.17 : -0.17);
@@ -243,11 +243,11 @@ export const departmentStore: BuildingDef = {
       for (let i = 0; i < 4; i++) {
         const w = (CX - X0 - TW) / 4;
         const x = X0 + TW + (i + 0.5) * w;
-        for (const s of [-1, 1]) b.box(3.2, 0.07, 0.03, P.white, { at: [x, 1.95, Z1 + 0.1], rot: [0, 0, s * 0.95], ...j });
+        b.loose(() => { for (const s of [-1, 1]) b.box(3.2, 0.07, 0.03, P.white, { at: [x, 1.95, Z1 + 0.1], rot: [0, 0, s * 0.95], ...j }); });
       }
-      for (let f = 0; f < 3; f++) for (let k = 0; k < 6; k++) b.box(1.9, 0.05, 0.03, P.white, { at: [X0 + TW + 1.05 + k * 1.7, G + f * F + 1.62, Z1 + 0.09], rot: [0, 0, k % 2 ? 0.75 : -0.75], ...j });
+      b.loose(() => { for (let f = 0; f < 3; f++) for (let k = 0; k < 6; k++) b.box(1.9, 0.05, 0.03, P.white, { at: [X0 + TW + 1.05 + k * 1.7, G + f * F + 1.62, Z1 + 0.09], rot: [0, 0, k % 2 ? 0.75 : -0.75], ...j }); });
       // sandbags at the door and a water tank against fire
-      for (let r = 0; r < 3; r++) for (let k = 0; k < 4 - r; k++) b.box(0.7, 0.26, 0.4, P.reed, { at: [-5.6 + k * 0.72 + r * 0.36, 0.12 + r * 0.26, Z1 + 0.85], ...j });
+      b.loose(() => { for (let r = 0; r < 3; r++) for (let k = 0; k < 4 - r; k++) b.box(0.7, 0.26, 0.4, P.reed, { at: [-5.6 + k * 0.72 + r * 0.36, 0.12 + r * 0.26, Z1 + 0.85], ...j }); });
       b.box(1.5, 0.8, 0.9, P.concrete, { at: [0.4, 0.12, Z1 + 0.9], ...j });
       b.box(1.3, 0.04, 0.7, P.water, { at: [0.4, 0.86, Z1 + 0.9], mat: 'glass', ...j });
     }

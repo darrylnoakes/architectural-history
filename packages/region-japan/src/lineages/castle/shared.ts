@@ -362,13 +362,15 @@ export function koran(b: Builder, w: number, d: number, h: number, at: Vec3, col
 
 /** A cherry tree: a short forked trunk and a wide, low crown; `bloom` 0 for summer green. */
 export function cherry(b: Builder, h: number, at: Vec3, bloom: boolean, seed = 1) {
-  const rnd = mulberry32(seed * 91 + 3);
-  const leaf = bloom ? mix(P.white, P.vendingRed, 0.2) : tint(P.leaf, -0.02);
-  b.group({ at, rotY: rnd() * 6 }, () => {
-    b.cyl(h * 0.045, h * 0.45, P.bark, { rTop: h * 0.03, segs: 5, jitter: false });
-    for (const [x, y, z, r] of [[0.2, 0.6, 0.06, 0.3], [-0.2, 0.57, 0.16, 0.28], [-0.02, 0.72, -0.12, 0.31]] as const) {
-      b.blob(h * r, tint(leaf, (rnd() - 0.5) * 0.04), { at: [h * x, h * y, h * z], stretch: [1.15, 0.75, 1.1], detail: 0, rotY: x * 9, jitter: false });
-    }
+  return b.lasting(() => {
+    const rnd = mulberry32(seed * 91 + 3);
+    const leaf = bloom ? mix(P.white, P.vendingRed, 0.2) : tint(P.leaf, -0.02);
+    b.group({ at, rotY: rnd() * 6 }, () => {
+      b.cyl(h * 0.045, h * 0.45, P.bark, { rTop: h * 0.03, segs: 5, jitter: false });
+      for (const [x, y, z, r] of [[0.2, 0.6, 0.06, 0.3], [-0.2, 0.57, 0.16, 0.28], [-0.02, 0.72, -0.12, 0.31]] as const) {
+        b.blob(h * r, tint(leaf, (rnd() - 0.5) * 0.04), { at: [h * x, h * y, h * z], stretch: [1.15, 0.75, 1.1], detail: 0, rotY: x * 9, jitter: false });
+      }
+    });
   });
 }
 
@@ -670,15 +672,17 @@ export function gatelet(b: Builder, w: number, h: number, at: Vec3, timber: numb
 
 /** A stone lantern in few pieces. */
 export function lantern(b: Builder, at: Vec3) {
-  const T = new Bag(), L = new Bag();
-  T.box(-0.32, 0.32, 0, 0.18, -0.32, 0.32);
-  T.box(-0.11, 0.11, 0.18, 1.0, -0.11, 0.11);
-  T.box(-0.27, 0.27, 1.0, 1.16, -0.27, 0.27, true);
-  L.box(-0.17, 0.17, 1.16, 1.5, -0.17, 0.17);
-  for (const [a, c] of [[[-0.42, -0.42], [0.42, -0.42]], [[0.42, -0.42], [0.42, 0.42]], [[0.42, 0.42], [-0.42, 0.42]], [[-0.42, 0.42], [-0.42, -0.42]]]) T.tri([a[0], 1.48, a[1]], [c[0], 1.48, c[1]], [0, 1.9, 0]);
-  T.add(b, P.ishigaki, { at, jitter: false });
-  L.add(b, P.windowLit, { at, jitter: false });
-  b.light(at, 2.4);
+  return b.lasting(() => {
+    const T = new Bag(), L = new Bag();
+    T.box(-0.32, 0.32, 0, 0.18, -0.32, 0.32);
+    T.box(-0.11, 0.11, 0.18, 1.0, -0.11, 0.11);
+    T.box(-0.27, 0.27, 1.0, 1.16, -0.27, 0.27, true);
+    L.box(-0.17, 0.17, 1.16, 1.5, -0.17, 0.17);
+    for (const [a, c] of [[[-0.42, -0.42], [0.42, -0.42]], [[0.42, -0.42], [0.42, 0.42]], [[0.42, 0.42], [-0.42, 0.42]], [[-0.42, 0.42], [-0.42, -0.42]]]) T.tri([a[0], 1.48, a[1]], [c[0], 1.48, c[1]], [0, 1.9, 0]);
+    T.add(b, P.ishigaki, { at, jitter: false });
+    L.add(b, P.windowLit, { at, jitter: false });
+    b.light(at, 2.4);
+  });
 }
 
 /** Gilded end tiles: a row of small discs along the eaves of a roof over a w × d core, `out` from it at the height `y` of the eave's middle. */

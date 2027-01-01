@@ -41,16 +41,20 @@ export const villageFarm: BuildingDef = {
     threshingFloor(b, 6, [-10.4, 0.02, 9], { seed: b.seed });
     const a = 0.7, ox0 = -10.4, oz0 = 9, r = 3.7, px = ox0 + Math.sin(a) * r, pz = oz0 + Math.cos(a) * r;
     ox(G, px, pz, a + Math.PI / 2, tint(P.mudBrickCanaan, -0.1), { y: 0.14 });
-    G.at(px, 0.14, pz, a + Math.PI / 2, () => {
-      const wood = P.cedarBeam;
-      G.rod([0, 1.4, 0.55], [0, 0.35, -2], 0.09, wood);
-      G.rod([-0.4, 1.42, 0.55], [0.4, 1.42, 0.55], 0.11, wood);
-      G.box(-0.45, 0.45, 0.04, 0.14, -3.7, -2, wood);
-      G.face([[-0.45, 0.04, -2], [0.45, 0.04, -2], [0.45, 0.34, -1.75], [-0.45, 0.34, -1.75]], wood);
+    G.loose(() => {
+      G.at(px, 0.14, pz, a + Math.PI / 2, () => {
+        const wood = P.cedarBeam;
+        G.rod([0, 1.4, 0.55], [0, 0.35, -2], 0.09, wood);
+        G.rod([-0.4, 1.42, 0.55], [0.4, 1.42, 0.55], 0.11, wood);
+        G.box(-0.45, 0.45, 0.04, 0.14, -3.7, -2, wood);
+        G.face([[-0.45, 0.04, -2], [0.45, 0.04, -2], [0.45, 0.34, -1.75], [-0.45, 0.34, -1.75]], wood);
+      });
     });
     // stooks waiting, a wooden fork and a sieve
-    for (const [x, z] of [[-3.8, 4.4], [-4.6, 3.1], [-3, 2.8]] as const) G.turn([[0.65, 0], [0.35, 0.8], [0.5, 1.25], [0, 1.2]], 7, x, 0.03, z, P.barleyField);
-    G.rod([-4, 0.05, 11.4], [-3.4, 1.55, 11.2], 0.06, P.cedarBeam);
+    G.loose(() => {
+      for (const [x, z] of [[-3.8, 4.4], [-4.6, 3.1], [-3, 2.8]] as const) G.turn([[0.65, 0], [0.35, 0.8], [0.5, 1.25], [0, 1.2]], 7, x, 0.03, z, P.barleyField);
+      G.rod([-4, 0.05, 11.4], [-3.4, 1.55, 11.2], 0.06, P.cedarBeam);
+    });
 
     // ---- the garden behind its hedge
     let k = 0;
@@ -72,7 +76,7 @@ export const villageFarm: BuildingDef = {
     tree(b, 10.4, -4, 4.3, tint(P.leaf, -0.02), { wide: 1.3, seed: 4 });
     tree(b, 15.8, -3.4, 3.1, tint(P.leaf, 0.04), { seed: 5, dots: P.brickRed });
     tree(b, 5.4, 3.2, 2.9, tint(P.leaf, 0.05), { seed: 6, dots: P.brickRed });
-    furrows(G, 8, 17.2, -1.4, 4.8, 0.95, 0.3, P.leaf, 'x', 0.05);
+    G.lasting(() => { furrows(G, 8, 17.2, -1.4, 4.8, 0.95, 0.3, P.leaf, 'x', 0.05); });
 
     // ---- the tower: dry stone, battered, two storeys, a stair up the outside
     const tx = 13.4, tz = -12.6, R = 3, h1 = 2.7, h2 = 2.35;
@@ -112,7 +116,7 @@ export const villageFarm: BuildingDef = {
     const F = new Mass(), fx0 = -18.6, fx1 = -3, fz0 = -8, fz1 = 1.4;
     if (!oranges) {
       F.floor(fx0, fx1, fz0, fz1, 0.03, tint(P.barleyField, -0.05));
-      for (let i = 0; i < 8; i++) F.box(fx0 + 0.3, fx1 - 0.3, 0.03, 0.45, fz0 + 0.4 + i * 1.12, fz0 + 1 + i * 1.12, i % 2 ? P.barleyField : tint(P.barleyField, 0.03));
+      F.lasting(() => { for (let i = 0; i < 8; i++) F.box(fx0 + 0.3, fx1 - 0.3, 0.03, 0.45, fz0 + 0.4 + i * 1.12, fz0 + 1 + i * 1.12, i % 2 ? P.barleyField : tint(P.barleyField, 0.03)); });
     } else {
       F.floor(fx0, fx1, fz0, fz1, 0.03, earth);
       if (pump) for (const z of [-6.3, -3.1, 0.1]) F.floor(fx0 + 0.6, fx1, z - 0.12, z + 0.12, 0.07, P.water);

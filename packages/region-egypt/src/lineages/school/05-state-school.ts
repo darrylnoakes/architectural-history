@@ -217,6 +217,8 @@ function yard(b: Builder, stone: number, wash: number, pale: number, later: bool
   });
   b.sym((s) => {
     acacia(b, 6.5, [s * 9.4, 0, 17.4], { seed: s > 0 ? 3 : 6 });
-    for (const x of [5.6, 7.2, 12.4, 14]) b.blob(0.5, P.leafDark, { at: [s * x, 0.4, 17.4], detail: 0, ...Q });
+    b.lasting(() => {
+      for (const x of [5.6, 7.2, 12.4, 14]) b.blob(0.5, P.leafDark, { at: [s * x, 0.4, 17.4], detail: 0, ...Q });
+    });
   });
 }

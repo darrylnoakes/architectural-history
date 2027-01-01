@@ -17,7 +17,9 @@ function tileRoof(b: Builder, w: number, d: number, at: Vec3, wall?: number) {
 
 /** A stack of red bowls and plates: a squat column of discs. */
 function potStack(b: Builder, at: Vec3, n: number, color = SAMIAN) {
-  for (let i = 0; i < n; i++) b.cyl(0.2, 0.09, color, { at: [at[0], at[1] + i * 0.09, at[2]], rTop: 0.24, segs: 6, jitter: i === 0 });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.cyl(0.2, 0.09, color, { at: [at[0], at[1] + i * 0.09, at[2]], rTop: 0.24, segs: 6, jitter: i === 0 });
+  });
 }
 
 /** A round updraught kiln: a firing chamber of clay and brick, its stoke-hole tunnel toward `dir`. */
@@ -31,11 +33,13 @@ function kiln(b: Builder, at: Vec3, r: number, h: number, open: boolean, dir: 1 
     b.cyl(r - 0.2, h - 0.9, tint(brick, -0.1), { at: [x, 0, z], segs: 12 });
     // being loaded: the top open, the ware stacked inside on the perforated floor
     b.cyl(r - 0.1, 0.05, P.timberBlack, { at: [x, h - 0.9, z], segs: 12, jitter: false });
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      b.cyl(0.24, 0.6, GREEN, { at: [x + Math.cos(a) * r * 0.55, h - 0.85, z + Math.sin(a) * r * 0.55], segs: 6 });
-    }
-    b.cyl(0.24, 0.7, GREEN, { at: [x, h - 0.85, z], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2;
+        b.cyl(0.24, 0.6, GREEN, { at: [x + Math.cos(a) * r * 0.55, h - 0.85, z + Math.sin(a) * r * 0.55], segs: 6 });
+      }
+      b.cyl(0.24, 0.7, GREEN, { at: [x, h - 0.85, z], segs: 6 });
+    });
     // a ladder for the loaders
     b.beam([x + r + 0.9, 0, z + 0.6], [x + r + 0.1, h + 0.4, z + 0.6], 0.08, 0.08, P.oak);
     b.beam([x + r + 0.9, 0, z - 0.1], [x + r + 0.1, h + 0.4, z - 0.1], 0.08, 0.08, P.oak);
@@ -97,13 +101,17 @@ export const pottersQuarter: BuildingDef = {
       b.cyl(0.55, 0.15, P.oakDark, { at: [x, 0.55, wz + 0.2], segs: 10 });
       b.cyl(0.06, 0.6, P.oak, { at: [x, 0.7, wz + 0.2], segs: 5 });
       b.cyl(0.3, 0.08, P.oak, { at: [x, 1.3, wz + 0.2], segs: 10 });
-      b.cyl(0.15, 0.25, GREEN, { at: [x, 1.38, wz + 0.2], rTop: 0.2, segs: 7 });
-      b.box(0.9, 0.45, 0.4, P.oak, { at: [x, 0.5, wz - 0.7] });
+      b.loose(() => {
+        b.cyl(0.15, 0.25, GREEN, { at: [x, 1.38, wz + 0.2], rTop: 0.2, segs: 7 });
+        b.box(0.9, 0.45, 0.4, P.oak, { at: [x, 0.5, wz - 0.7] });
+      });
     }
     // shelves of fresh pots along the back wall
     for (const y of [1.2, 1.9]) {
       b.box(WW - 1, 0.06, 0.45, P.oak, { at: [wx, y, wz - WD / 2 + 0.5] });
-      for (const x of lin(10, wx - WW / 2 + 1, wx + WW / 2 - 1)) b.cyl(0.14, 0.26, GREEN, { at: [x, y + 0.06, wz - WD / 2 + 0.5], rTop: 0.18, segs: 6 });
+      b.loose(() => {
+        for (const x of lin(10, wx - WW / 2 + 1, wx + WW / 2 - 1)) b.cyl(0.14, 0.26, GREEN, { at: [x, y + 0.06, wz - WD / 2 + 0.5], rTop: 0.18, segs: 6 });
+      });
     }
 
     // ---- clay preparation: settling tanks lined with tile, and heaps of raw clay
@@ -121,8 +129,10 @@ export const pottersQuarter: BuildingDef = {
     kiln(b, [-2.0, 0, -3.5], 2.3, 2.6, false, 1, brick);
     kiln(b, [4.2, 0, -5.0], 2.0, 2.4, true, 1, brick);
     // a woodpile for the firing
-    for (let i = 0; i < 3; i++) b.box(3.2, 0.32, 1.2, tint(P.bark, i * 0.03), { at: [-6.6, i * 0.32, -6.4] });
-    for (const x of lin(4, -8.0, -5.2)) b.box(0.12, 1.2, 0.12, P.oakDark, { at: [x, 0, -5.7] });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.box(3.2, 0.32, 1.2, tint(P.bark, i * 0.03), { at: [-6.6, i * 0.32, -6.4] });
+      for (const x of lin(4, -8.0, -5.2)) b.box(0.12, 1.2, 0.12, P.oakDark, { at: [x, 0, -5.7] });
+    });
 
     // ---- the drying shed: a long tiled roof on posts with shelves of ware
     const dx = 11.2;
@@ -135,18 +145,22 @@ export const pottersQuarter: BuildingDef = {
     for (const z of [dz - 0.7, dz + 0.7]) {
       for (const y of [0.5, 1.2, 1.9]) {
         b.box(DW - 1.2, 0.06, 0.55, P.pine, { at: [dx, y, z] });
-        for (const x of lin(7, dx - DW / 2 + 1.2, dx + DW / 2 - 1.2)) b.cyl(0.15, 0.22, y > 1.5 ? GREEN : tint(GREEN, -0.05), { at: [x, y + 0.06, z], rTop: 0.2, segs: 5 });
+        b.loose(() => {
+          for (const x of lin(7, dx - DW / 2 + 1.2, dx + DW / 2 - 1.2)) b.cyl(0.15, 0.22, y > 1.5 ? GREEN : tint(GREEN, -0.05), { at: [x, y + 0.06, z], rTop: 0.2, segs: 5 });
+        });
       }
       for (const x of lin(4, dx - DW / 2 + 0.7, dx + DW / 2 - 0.7)) b.box(0.1, 2.1, 0.1, P.pine, { at: [x, 0, z] });
     }
 
     // ---- the store and packing yard on the quay: crates of red ware, amphorae, the waste heap
-    for (let i = 0; i < 6; i++) {
-      const x = 2.0 + (i % 3) * 1.4;
-      const y = Math.floor(i / 3) * 0.75;
-      b.box(1.2, 0.7, 0.9, P.pine, { at: [x, y + 0.3, -9.4] });
-      b.box(1.0, 0.08, 0.7, 0xd8c48a, { at: [x, y + 1.0, -9.4], jitter: false }); // straw
-    }
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) {
+        const x = 2.0 + (i % 3) * 1.4;
+        const y = Math.floor(i / 3) * 0.75;
+        b.box(1.2, 0.7, 0.9, P.pine, { at: [x, y + 0.3, -9.4] });
+        b.box(1.0, 0.08, 0.7, 0xd8c48a, { at: [x, y + 1.0, -9.4], jitter: false }); // straw
+      }
+    });
     for (const x of lin(4, 8.2, 11.0)) potStack(b, [x, 0.3, -9.2], 8);
     for (const x of lin(4, 8.2, 11.0)) potStack(b, [x, 0.3, -8.4], 6);
     // the dump of misfired and broken ware
@@ -157,7 +171,7 @@ export const pottersQuarter: BuildingDef = {
     b.beam([-4.5, 4.4, -10.4], [-4.5, 3.8, -13.6], 0.25, 0.25, timber);
     b.beam([-4.5, 2.2, -10.4], [-4.5, 4.0, -12.6], 0.18, 0.18, timber);
     b.beam([-4.5, 3.8, -13.6], [-4.5, 1.2, -13.6], 0.04, 0.04, P.bark);
-    b.box(0.8, 0.5, 0.6, P.pine, { at: [-4.5, 0.7, -13.6] });
+    b.loose(() => { b.box(0.8, 0.5, 0.6, P.pine, { at: [-4.5, 0.7, -13.6] }); });
     boat(b, [-6.0, 0, -14.0], 9, 2.6, P.oak, 0, P.pine);
     // the street front: a low stone wall with the yard gate
     b.box(13, 1.2, 0.5, stone, { at: [8.5, 0, 10.4] });

@@ -62,51 +62,55 @@ const rockPoint = (i: number, k: number, grow = 1): Vec3 => {
 
 /** A twisted straw rope along points, with tufts of straw and white strips hanging from it. */
 export function rope(b: Builder, pts: Vec3[], o?: { r?: number; strips?: number; hang?: number; out?: number }): void {
-  const r = o?.r ?? 0.1;
-  const out = o?.out ?? 0;
-  const T = new Bag(), S = new Bag();
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const [p, q] = [pts[i], pts[i + 1]];
-    const l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1;
-    const n: Pt = [-(q[2] - p[2]) / l, (q[0] - p[0]) / l];
-    const sec = (v: Vec3): Vec3[] => [[v[0], v[1] + r, v[2]], [v[0] + n[0] * r, v[1], v[2] + n[1] * r], [v[0], v[1] - r, v[2]], [v[0] - n[0] * r, v[1], v[2] - n[1] * r]];
-    const A = sec(p), B = sec(q);
-    for (let j = 0; j < 4; j++) T.quad(A[j], A[(j + 1) % 4], B[(j + 1) % 4], B[j]);
-    const m = o?.strips ?? 1;
-    for (let k = 0; k < m; k++) {
-      const t = (k + 0.5) / m;
-      const c: Vec3 = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - r, p[2] + (q[2] - p[2]) * t];
-      const d: Pt = [(q[0] - p[0]) / l, (q[2] - p[2]) / l];
-      const at = (u: number, v: number, off: number): Vec3 => [c[0] + d[0] * u + n[0] * (off + v * out), c[1] - v, c[2] + d[1] * u + n[1] * (off + v * out)];
-      const h = o?.hang ?? 0.55, w = h * 0.16;
-      // a zigzag of three folds
-      S.quad(at(-w, 0, 0), at(w, 0, 0), at(w, h * 0.4, 0.02), at(-w, h * 0.4, 0.02));
-      S.quad(at(0, h * 0.33, 0.03), at(w * 2, h * 0.33, 0.03), at(w * 2, h * 0.72, 0.05), at(0, h * 0.72, 0.05));
-      S.quad(at(w, h * 0.65, 0.06), at(w * 3, h * 0.65, 0.06), at(w * 3, h, 0.08), at(w, h, 0.08));
+  return b.loose(() => {
+    const r = o?.r ?? 0.1;
+    const out = o?.out ?? 0;
+    const T = new Bag(), S = new Bag();
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [p, q] = [pts[i], pts[i + 1]];
+      const l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1;
+      const n: Pt = [-(q[2] - p[2]) / l, (q[0] - p[0]) / l];
+      const sec = (v: Vec3): Vec3[] => [[v[0], v[1] + r, v[2]], [v[0] + n[0] * r, v[1], v[2] + n[1] * r], [v[0], v[1] - r, v[2]], [v[0] - n[0] * r, v[1], v[2] - n[1] * r]];
+      const A = sec(p), B = sec(q);
+      for (let j = 0; j < 4; j++) T.quad(A[j], A[(j + 1) % 4], B[(j + 1) % 4], B[j]);
+      const m = o?.strips ?? 1;
+      for (let k = 0; k < m; k++) {
+        const t = (k + 0.5) / m;
+        const c: Vec3 = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t - r, p[2] + (q[2] - p[2]) * t];
+        const d: Pt = [(q[0] - p[0]) / l, (q[2] - p[2]) / l];
+        const at = (u: number, v: number, off: number): Vec3 => [c[0] + d[0] * u + n[0] * (off + v * out), c[1] - v, c[2] + d[1] * u + n[1] * (off + v * out)];
+        const h = o?.hang ?? 0.55, w = h * 0.16;
+        // a zigzag of three folds
+        S.quad(at(-w, 0, 0), at(w, 0, 0), at(w, h * 0.4, 0.02), at(-w, h * 0.4, 0.02));
+        S.quad(at(0, h * 0.33, 0.03), at(w * 2, h * 0.33, 0.03), at(w * 2, h * 0.72, 0.05), at(0, h * 0.72, 0.05));
+        S.quad(at(w, h * 0.65, 0.06), at(w * 3, h * 0.65, 0.06), at(w * 3, h, 0.08), at(w, h, 0.08));
+      }
     }
-  }
-  T.put(b, P.reed);
-  S.put(b, P.white);
+    T.put(b, P.reed);
+    S.put(b, P.white);
+  });
 }
 
 /** The great rock (iwakura), its companions and its rope. About 260 triangles. */
 export function sacredRock(b: Builder): void {
-  const n = WOBBLE.length;
-  const T = new Bag();
-  for (let k = 0; k + 1 < RINGS.length; k++) for (let i = 0; i < n; i++) T.quad(rockPoint(i, k), rockPoint((i + 1) % n, k), rockPoint((i + 1) % n, k + 1), rockPoint(i, k + 1));
-  const top: Vec3 = [0.5, 5.0, -0.5];
-  for (let i = 0; i < n; i++) T.tri(rockPoint(i, RINGS.length - 1), rockPoint((i + 1) % n, RINGS.length - 1), top);
-  T.put(b, mix(P.ishigaki, P.ishigakiMoss, 0.35), { at: ROCK });
-  const [x, , z] = ROCK;
-  b.blob(1.7, P.ishigaki, { at: [x + 3.6, 0.35, z + 0.6], stretch: [1, 0.85, 0.8], detail: 1, rotY: 0.6, ...Q });
-  b.blob(1.3, P.ishigakiMoss, { at: [x - 2.9, 0.3, z + 2.0], stretch: [1.1, 0.8, 0.9], detail: 0, rotY: 2, ...Q });
-  b.blob(1.5, P.moss, { at: [x + 0.4, 4.35, z - 0.7], stretch: [1.1, 0.35, 0.8], detail: 0, rotY: 1, ...Q });
-  b.group({ at: ROCK }, () => {
-    const pts: Vec3[] = [];
-    for (let i = 0; i <= n; i++) pts.push(rockPoint(i % n, 2, 1.05));
-    rope(b, pts, { r: 0.13, hang: 0.8, out: 0.42 });
+  return b.lasting(() => {
+    const n = WOBBLE.length;
+    const T = new Bag();
+    for (let k = 0; k + 1 < RINGS.length; k++) for (let i = 0; i < n; i++) T.quad(rockPoint(i, k), rockPoint((i + 1) % n, k), rockPoint((i + 1) % n, k + 1), rockPoint(i, k + 1));
+    const top: Vec3 = [0.5, 5.0, -0.5];
+    for (let i = 0; i < n; i++) T.tri(rockPoint(i, RINGS.length - 1), rockPoint((i + 1) % n, RINGS.length - 1), top);
+    T.put(b, mix(P.ishigaki, P.ishigakiMoss, 0.35), { at: ROCK });
+    const [x, , z] = ROCK;
+    b.blob(1.7, P.ishigaki, { at: [x + 3.6, 0.35, z + 0.6], stretch: [1, 0.85, 0.8], detail: 1, rotY: 0.6, ...Q });
+    b.blob(1.3, P.ishigakiMoss, { at: [x - 2.9, 0.3, z + 2.0], stretch: [1.1, 0.8, 0.9], detail: 0, rotY: 2, ...Q });
+    b.blob(1.5, P.moss, { at: [x + 0.4, 4.35, z - 0.7], stretch: [1.1, 0.35, 0.8], detail: 0, rotY: 1, ...Q });
+    b.group({ at: ROCK }, () => {
+      const pts: Vec3[] = [];
+      for (let i = 0; i <= n; i++) pts.push(rockPoint(i % n, 2, 1.05));
+      rope(b, pts, { r: 0.13, hang: 0.8, out: 0.42 });
+    });
+    b.collider(7, 5, { at: ROCK });
   });
-  b.collider(7, 5, { at: ROCK });
 }
 
 /** The old cedar with a rope round its trunk. */
@@ -114,18 +118,22 @@ export const SACRED_TREE: Vec3 = [10.2, 0, -23.2];
 
 /** A Japanese cedar (sugi): a bare lower trunk and a narrow dark crown. About 85 triangles. */
 export function sugi(b: Builder, x: number, z: number, h: number, turn: number, o?: { r?: number }): void {
-  const r = o?.r ?? h * 0.024;
-  b.cyl(r * 1.15, h * 0.5, P.bark, { at: [x, 0, z], rTop: r * 0.7, segs: 5, rotY: turn, ...Q });
-  b.lathe(
-    [[h * 0.03, h * 0.3], [h * 0.15, h * 0.34], [h * 0.09, h * 0.56], [h * 0.125, h * 0.55], [h * 0.06, h * 0.78], [h * 0.085, h * 0.77], [0, h]],
-    tint(P.leafDark, ((turn * 37) % 5) * 0.012 - 0.03),
-    { at: [x, 0, z], segs: 6, rotY: turn, ...Q },
-  );
+  return b.lasting(() => {
+    const r = o?.r ?? h * 0.024;
+    b.cyl(r * 1.15, h * 0.5, P.bark, { at: [x, 0, z], rTop: r * 0.7, segs: 5, rotY: turn, ...Q });
+    b.lathe(
+      [[h * 0.03, h * 0.3], [h * 0.15, h * 0.34], [h * 0.09, h * 0.56], [h * 0.125, h * 0.55], [h * 0.06, h * 0.78], [h * 0.085, h * 0.77], [0, h]],
+      tint(P.leafDark, ((turn * 37) % 5) * 0.012 - 0.03),
+      { at: [x, 0, z], segs: 6, rotY: turn, ...Q },
+    );
+  });
 }
 /** An evergreen oak or chinquapin: a broad dark dome. */
 function kashi(b: Builder, x: number, z: number, h: number, turn: number): void {
-  b.cyl(h * 0.045, h * 0.5, P.bark, { at: [x, 0, z], rTop: h * 0.03, segs: 5, rotY: turn, ...Q });
-  b.blob(h * 0.28, mix(P.leafDark, P.leaf, 0.3), { at: [x, h * 0.68, z], stretch: [1, 1.05, 1], rotY: turn, ...Q });
+  return b.lasting(() => {
+    b.cyl(h * 0.045, h * 0.5, P.bark, { at: [x, 0, z], rTop: h * 0.03, segs: 5, rotY: turn, ...Q });
+    b.blob(h * 0.28, mix(P.leafDark, P.leaf, 0.3), { at: [x, h * 0.68, z], stretch: [1, 1.05, 1], rotY: turn, ...Q });
+  });
 }
 
 const GROVE: [number, number, number, 's' | 'k'][] = [
@@ -135,16 +143,18 @@ const GROVE: [number, number, number, 's' | 'k'][] = [
 
 /** The rock, the roped cedar and the big trees: identical in every stage. About 1,500 triangles. */
 export function holyGround(b: Builder): void {
-  sacredRock(b);
-  GROVE.forEach(([x, z, h, k], i) => (k === 's' ? sugi(b, x, z, h, i * 1.3) : kashi(b, x, z, h, i * 1.3)));
-  // undergrowth at the edge of the wood
-  for (const [x, z, r] of [[-15.6, -28.2, 1.1], [-8.8, -28.4, 0.9], [1.7, -28.2, 1.0], [7.2, -28.3, 1.2], [14.3, -28, 1.1], [18.2, -23.4, 1.0], [-18.6, -18.4, 0.9], [-18.7, -9.6, 0.8]]) b.blob(r, mix(P.leafDark, P.moss, 0.4), { at: [x, r * 0.45, z], stretch: [1.2, 0.8, 1], detail: 0, rotY: x, ...Q });
-  const [x, , z] = SACRED_TREE;
-  sugi(b, x, z, 21, 0.7, { r: 0.85 });
-  const pts: Vec3[] = [];
-  for (let i = 0; i <= 8; i++) pts.push([x + Math.sin((i / 8) * Math.PI * 2) * 1.0, 1.9, z + Math.cos((i / 8) * Math.PI * 2) * 1.0]);
-  rope(b, pts, { r: 0.1, hang: 0.5, out: 0.12 });
-  b.collider(2, 2, { at: SACRED_TREE });
+  return b.lasting(() => {
+    sacredRock(b);
+    GROVE.forEach(([x, z, h, k], i) => (k === 's' ? sugi(b, x, z, h, i * 1.3) : kashi(b, x, z, h, i * 1.3)));
+    // undergrowth at the edge of the wood
+    for (const [x, z, r] of [[-15.6, -28.2, 1.1], [-8.8, -28.4, 0.9], [1.7, -28.2, 1.0], [7.2, -28.3, 1.2], [14.3, -28, 1.1], [18.2, -23.4, 1.0], [-18.6, -18.4, 0.9], [-18.7, -9.6, 0.8]]) b.blob(r, mix(P.leafDark, P.moss, 0.4), { at: [x, r * 0.45, z], stretch: [1.2, 0.8, 1], detail: 0, rotY: x, ...Q });
+    const [x, , z] = SACRED_TREE;
+    sugi(b, x, z, 21, 0.7, { r: 0.85 });
+    const pts: Vec3[] = [];
+    for (let i = 0; i <= 8; i++) pts.push([x + Math.sin((i / 8) * Math.PI * 2) * 1.0, 1.9, z + Math.cos((i / 8) * Math.PI * 2) * 1.0]);
+    rope(b, pts, { r: 0.1, hang: 0.5, out: 0.12 });
+    b.collider(2, 2, { at: SACRED_TREE });
+  });
 }
 
 // ------------------------------------------------------------------ ground, fences, small things
@@ -195,13 +205,15 @@ export function fence(b: Builder, runs: Pt[][], h: number, color: number, o?: { 
 
 /** A stone lantern of the shrine kind, 2 m high, coarser than the kit's: about 75 triangles. */
 export function lantern(b: Builder, x: number, z: number, h = 2.1, lit = false, color: number = P.ishigaki): void {
-  const u = h / 2;
-  b.group({ at: [x, 0, z] }, () => {
-    b.lathe([[0.36 * u, 0], [0.13 * u, 0.25 * u], [0.13 * u, 1.04 * u], [0.32 * u, 1.2 * u], [0.18 * u, 1.27 * u]], color, { segs: 5, ...Q });
-    b.box(0.34 * u, 0.07 * u, 0.34 * u, color, { at: [0, 1.53 * u, 0], ...Q });
-    b.box(0.3 * u, 0.28 * u, 0.3 * u, lit ? P.windowLit : P.black, { at: [0, 1.27 * u, 0], ...Q });
-    b.lathe([[0.45 * u, 1.6 * u], [0.12 * u, 1.84 * u], [0, 2 * u]], color, { segs: 5, ...Q });
-    if (lit) b.light([0, 0, 0], 2.6, 0xffb060);
+  return b.lasting(() => {
+    const u = h / 2;
+    b.group({ at: [x, 0, z] }, () => {
+      b.lathe([[0.36 * u, 0], [0.13 * u, 0.25 * u], [0.13 * u, 1.04 * u], [0.32 * u, 1.2 * u], [0.18 * u, 1.27 * u]], color, { segs: 5, ...Q });
+      b.box(0.34 * u, 0.07 * u, 0.34 * u, color, { at: [0, 1.53 * u, 0], ...Q });
+      b.box(0.3 * u, 0.28 * u, 0.3 * u, lit ? P.windowLit : P.black, { at: [0, 1.27 * u, 0], ...Q });
+      b.lathe([[0.45 * u, 1.6 * u], [0.12 * u, 1.84 * u], [0, 2 * u]], color, { segs: 5, ...Q });
+      if (lit) b.light([0, 0, 0], 2.6, 0xffb060);
+    });
   });
 }
 

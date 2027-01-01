@@ -168,8 +168,10 @@ export const artDecoCinema: BuildingDef = {
       b.box(w, h, 0.15, c, { at: [0, y, pz + 0.08 + (16 - w) * 0.05] });
     }
     b.box(10.8, 4.8, 0.1, P.white, { at: [0, 2.0, pz + 0.42], jitter: false });
-    b.sym((s) => b.box(1.4, 6.0, 0.35, tint(P.lacquerRed, 0.05), { at: [s * 6.0, 1.2, pz + 0.6] })); // curtains drawn back
-    b.box(13.4, 0.9, 0.3, tint(P.lacquerRed, 0.05), { at: [0, 6.9, pz + 0.6] });
+    b.loose(() => {
+      b.sym((s) => b.box(1.4, 6.0, 0.35, tint(P.lacquerRed, 0.05), { at: [s * 6.0, 1.2, pz + 0.6] })); // curtains drawn back
+      b.box(13.4, 0.9, 0.3, tint(P.lacquerRed, 0.05), { at: [0, 6.9, pz + 0.6] });
+    });
     b.box(14.0, 0.5, 1.6, tint(P.tungOilWood, -0.05), { at: [0, 0.35, pz + 0.8] }); // a shallow stage for the variety acts
     for (const [x, z] of [[-2.4, -6.5], [3.2, -4.4], [-6.0, -1.2], [1.0, 0.4], [6.2, -7.6]] as [number, number][]) {
       const r = Math.round((z - z0) / step - 0.5);

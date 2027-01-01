@@ -105,8 +105,8 @@ export const postHall: BuildingDef = {
 
     // ---- the inside: a raised seat under a canopy at the end, mats, jars
     b.box(2.6, 0.45, 3.0, mud, { at: [X0 + 2.6, 0.08, ZC], jitter: false });
-    b.box(0.9, 0.5, 0.8, red, { at: [xs[0] + pitch * 1.5, 0.53, ZC + 0.875], jitter: false });
-    boxes(b, [[-5, 0.08, ZC + 0.875, 5, 0.04, 1.15], [2.4, 0.08, ZC + 0.875, 5, 0.04, 1.15]], tint(reed, 0.06));
+    b.loose(() => b.box(0.9, 0.5, 0.8, red, { at: [xs[0] + pitch * 1.5, 0.53, ZC + 0.875], jitter: false }));
+    b.loose(() => boxes(b, [[-5, 0.08, ZC + 0.875, 5, 0.04, 1.15], [2.4, 0.08, ZC + 0.875, 5, 0.04, 1.15]], tint(reed, 0.06)));
     jars(b, [[5.3, 0.08, -13.3], [4.95, 0.08, -12.75], [4.6, 0.08, -13.4]]);
 
     // ---- roof: poles, reeds and mud. Cut open at the left end when the building is studied
@@ -179,11 +179,13 @@ export const postHall: BuildingDef = {
       b.beam([0, 1.3, 0.8], [0, 1.15, 1.55], 0.3, 0.34, c);
       for (const x of [-1, 1]) b.beam([x * 0.12, 1.42, 1.15], [x * horn, 1.42 + horn * 1.4, 1.25], 0.06, 0.06, P.limewashNile);
     });
-    beast([11.8, 0, 2.6], 0.7, 1.1, 0x4b3528, 0.42);
-    beast([13.8, 0, 6.4], -0.6, 0.62, 0xb88f5e, 0.12);
-    beast([12.4, 0, 7.4], -1.4, 0.6, 0xb08656, 0.12);
-    b.group({ at: [14.2, 0, 3.4], rotY: 0.3 }, () => {
-      b.extrude([[-1.6, 0.05], [-0.7, 0], [0.8, 0], [1.6, 0.05], [1.5, 0.16], [0.7, 0.34], [-0.6, 0.38], [-1.7, 0.12]], 0.44, 0x66694c, { rotY: Math.PI / 2 });
+    b.loose(() => beast([11.8, 0, 2.6], 0.7, 1.1, 0x4b3528, 0.42));
+    b.loose(() => beast([13.8, 0, 6.4], -0.6, 0.62, 0xb88f5e, 0.12));
+    b.loose(() => beast([12.4, 0, 7.4], -1.4, 0.6, 0xb08656, 0.12));
+    b.loose(() => {
+      b.group({ at: [14.2, 0, 3.4], rotY: 0.3 }, () => {
+        b.extrude([[-1.6, 0.05], [-0.7, 0], [0.8, 0], [1.6, 0.05], [1.5, 0.16], [0.7, 0.34], [-0.6, 0.38], [-1.7, 0.12]], 0.44, 0x66694c, { rotY: Math.PI / 2 });
+      });
     });
 
     // ---- stores and work in the yard: jars sunk to the shoulder, a brewing hearth, an awning
@@ -192,8 +194,8 @@ export const postHall: BuildingDef = {
     jars(b, js, { r: 0.4, h: 1.25, color: tint(P.terracotta, -0.04) });
     oven(b, [-6.4, 0, 14.2], 0.6);
     oven(b, [-8.4, 0, 15.2], 0.3);
-    posts(b, [[-9.8, 11], [-5.2, 11], [-9.8, 13], [-5.2, 13]].map(([x, z]) => ({ at: [x, 0, z] as Vec3, r: 0.08, h: 2.3 })), wood, 5);
-    b.box(5.2, 0.14, 2.7, tint(reed, -0.06), { at: [-7.5, 2.3, 12], jitter: false });
+    b.loose(() => posts(b, [[-9.8, 11], [-5.2, 11], [-9.8, 13], [-5.2, 13]].map(([x, z]) => ({ at: [x, 0, z] as Vec3, r: 0.08, h: 2.3 })), wood, 5));
+    b.loose(() => b.box(5.2, 0.14, 2.7, tint(reed, -0.06), { at: [-7.5, 2.3, 12], jitter: false }));
 
     // ---- the fence with its gate posts, and the standard
     if (brick) {
@@ -213,10 +215,12 @@ export const postHall: BuildingDef = {
     b.collider(37, 0.8, { at: [0, 0, -20.6] });
     if (!brick) b.collider(X1 - X0, 6.4, { at: [XC, 0, Z0 + 3.2] });
 
-    b.cyl(0.09, 7, wood, { at: [3.4, 0, 13], segs: 6, jitter: false });
-    b.box(1.3, 0.12, 0.12, wood, { at: [3.4, 6.5, 13], jitter: false });
-    b.extrude([[-0.6, 0], [0.6, 0], [0.42, 0.42], [-0.05, 0.62], [-0.5, 0.35]], 0.1, P.reliefYellow, { at: [3.4, 6.65, 13], jitter: false });
-    boxes(b, [[2.95, 5.4, 13, 0.18, 1.1, 0.04], [3.85, 5.6, 13, 0.18, 0.9, 0.04]], P.linenSail);
+    b.loose(() => {
+      b.cyl(0.09, 7, wood, { at: [3.4, 0, 13], segs: 6, jitter: false });
+      b.box(1.3, 0.12, 0.12, wood, { at: [3.4, 6.5, 13], jitter: false });
+      b.extrude([[-0.6, 0], [0.6, 0], [0.42, 0.42], [-0.05, 0.62], [-0.5, 0.35]], 0.1, P.reliefYellow, { at: [3.4, 6.65, 13], jitter: false });
+      boxes(b, [[2.95, 5.4, 13, 0.18, 1.1, 0.04], [3.85, 5.6, 13, 0.18, 0.9, 0.04]], P.linenSail);
+    });
     torch(b, [-1.6, 0, -4.6]);
     torch(b, [-5.4, 0, -4.6]);
     datePalm(b, 8, [8.6, 0, 15.4], { seed: 3 });

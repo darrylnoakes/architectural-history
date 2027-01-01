@@ -89,7 +89,7 @@ export const raisedShrine: BuildingDef = {
     b.box(0.8, 0.8, 0.8, old, { at: [EX, 0, HZ] });
     b.gable(0.8, 0.8, 0.45, old, { at: [EX, 0.8, HZ], overhang: 0.2, thick: 0.08 });
     // a stack of timber saved from the old hall
-    for (let i = 0; i < 5; i++) b.log(0.16, 3.6, P.hinokiAged, { at: [EX - 0.4 + (i % 3) * 0.05, i < 3 ? 0.05 : 0.33, HZ + 6 + (i % 3) * 0.34 + (i > 2 ? 0.17 : 0)], segs: 6, ...Q });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.log(0.16, 3.6, P.hinokiAged, { at: [EX - 0.4 + (i % 3) * 0.05, i < 3 ? 0.05 : 0.33, HZ + 6 + (i % 3) * 0.34 + (i > 2 ? 0.17 : 0)], segs: 6, ...Q }); });
 
     // ---- the torii: three straight logs and a tie
     b.torii(3.6, 4.4, wood, { at: [0, 0, 22], style: 'shinmei', r: 0.19 });

@@ -123,20 +123,24 @@ export const pilgrimsHotel: BuildingDef = {
     b.box(lx1 - lx0, 2.4, 0.2, cream, { at: [lw, 0, -15.1], jitter: false });
     for (const [x, w] of [[lx0 + 2.4, 4.8], [lx1 - 2.4, 4.8]] as const) b.box(w, 2.4, 0.2, cream, { at: [x, 0, lz1], jitter: false });
     // the arch of cloth flowers over the way in
-    b.sym((s) => b.box(0.6, 3.4, 0.6, P.sindoor, { at: [lw + s * 2.2, 0, lz1], jitter: false }));
-    b.box(5.4, 0.7, 0.6, P.marigold, { at: [lw, 3.4, lz1], jitter: false });
+    b.loose(() => {
+      b.sym((s) => b.box(0.6, 3.4, 0.6, P.sindoor, { at: [lw + s * 2.2, 0, lz1], jitter: false }));
+      b.box(5.4, 0.7, 0.6, P.marigold, { at: [lw, 3.4, lz1], jitter: false });
+    });
     // canopy: three peaks of white and pink cloth
-    for (const [i, z] of [-4.4, -8.2].entries()) {
-      b.pyramid(9.5, 3.6, 1.5, i ? P.distemperPink : P.white, { at: [lw, 3.1, z], jitter: false });
-      for (const s of [-1, 1]) for (const dz of [-1.7, 1.7]) b.box(0.12, 3.1, 0.12, P.kalashGold, { at: [lw + s * 4.6, 0, z + dz] });
-    }
-    b.box(7, 0.7, 2.6, P.sindoor, { at: [lw, 0, -13.2], jitter: false });
-    b.box(6.4, 2.8, 0.2, P.marigold, { at: [lw, 0.7, -14.4], jitter: false });
-    b.box(2.6, 0.9, 0.8, P.kalashGold, { at: [lw, 0.7, -13.4], jitter: false });
-    for (const x of [-4.4, -2.2, 2.2, 4.4]) b.cyl(0.75, 0.75, P.white, { at: [lw + x, 0, -6.3], segs: 8, jitter: false });
-    // strings of lights along the wall and the canopy
-    for (const x of spread(16, lx0 + 0.3, lx1 - 0.3)) if (Math.abs(x - lw) > 2.6) b.box(0.1, 0.1, 0.1, P.windowLit, { at: [x, 2.5, lz1 + 0.1], jitter: false });
-    for (const x of spread(9, -4.6, 4.6)) b.box(0.1, 0.1, 0.1, P.windowLit, { at: [lw + x, 3.0, -2.6], jitter: false });
+    b.loose(() => {
+      for (const [i, z] of [-4.4, -8.2].entries()) {
+        b.pyramid(9.5, 3.6, 1.5, i ? P.distemperPink : P.white, { at: [lw, 3.1, z], jitter: false });
+        for (const s of [-1, 1]) for (const dz of [-1.7, 1.7]) b.box(0.12, 3.1, 0.12, P.kalashGold, { at: [lw + s * 4.6, 0, z + dz] });
+      }
+      b.box(7, 0.7, 2.6, P.sindoor, { at: [lw, 0, -13.2], jitter: false });
+      b.box(6.4, 2.8, 0.2, P.marigold, { at: [lw, 0.7, -14.4], jitter: false });
+      b.box(2.6, 0.9, 0.8, P.kalashGold, { at: [lw, 0.7, -13.4], jitter: false });
+      for (const x of [-4.4, -2.2, 2.2, 4.4]) b.cyl(0.75, 0.75, P.white, { at: [lw + x, 0, -6.3], segs: 8, jitter: false });
+      // strings of lights along the wall and the canopy
+      for (const x of spread(16, lx0 + 0.3, lx1 - 0.3)) if (Math.abs(x - lw) > 2.6) b.box(0.1, 0.1, 0.1, P.windowLit, { at: [x, 2.5, lz1 + 0.1], jitter: false });
+      for (const x of spread(9, -4.6, 4.6)) b.box(0.1, 0.1, 0.1, P.windowLit, { at: [lw + x, 3.0, -2.6], jitter: false });
+    });
 
     // ---- the forecourt: coaches two deep, a car, autorickshaws waiting for a fare
     coach(b, [-10.6, 0, 7.6], Math.PI / 2, P.white, P.saffron, { len: 11.4 });

@@ -108,13 +108,17 @@ export const ginMill: BuildingDef = {
     b.gable(17.4, 5.2, 1.1, iron, { at: [20.5, 4.3, -16.7], overhang: 0.5, thick: 0.08, wall: iron });
     const bale: Bx[] = [];
     if (!shut) for (let i = 0; i < 4; i++) for (let k = 0; k < (i === 3 ? 1 : 2); k++) for (const z of [-17.6, -16.2]) bale.push([14.6 + i * 2.6, 1.07 + k * 0.72, z, 1.5, 0.68, 1.1]);
-    boxes(b, bale, P.gobarPlaster);
-    boxes(b, bale.flatMap(([x, y, z, w, h, d]) => [-0.45, 0, 0.45].map((u) => [x + u, y, z, 0.05, h + 0.02, d + 0.04] as Bx)), P.iron, { jitter: false });
+    b.loose(() => {
+      boxes(b, bale, P.gobarPlaster);
+      boxes(b, bale.flatMap(([x, y, z, w, h, d]) => [-0.45, 0, 0.45].map((u) => [x + u, y, z, 0.05, h + 0.02, d + 0.04] as Bx)), P.iron, { jitter: false });
+    });
     if (!shut) for (const x of [-8, 0]) {
-      boxes(b, [[x, 1.0, -21.5, 6.4, 0.25, 2.2], [x, 1.25, -21.5, 6.2, 2.0, 2.2]], x ? P.brickDark : tint(P.brickDark, -0.05));
-      b.vault(2.4, 6.4, P.cladGrey, { at: [x, 3.25, -21.5], axis: 'x', squash: 0.3, segs: 6 });
-      panes(b, [[[x, 1.35, -20.4], 1.6, 1.8]], '+z', P.oakDark);
-      for (const u of [-1.9, 1.9]) b.log(0.42, 1.1, P.castIron, { at: [x + u, 0.24, -21.5], axis: 'z', segs: 8 });
+      b.loose(() => {
+        boxes(b, [[x, 1.0, -21.5, 6.4, 0.25, 2.2], [x, 1.25, -21.5, 6.2, 2.0, 2.2]], x ? P.brickDark : tint(P.brickDark, -0.05));
+        b.vault(2.4, 6.4, P.cladGrey, { at: [x, 3.25, -21.5], axis: 'x', squash: 0.3, segs: 6 });
+        panes(b, [[[x, 1.35, -20.4], 1.6, 1.8]], '+z', P.oakDark);
+        for (const u of [-1.9, 1.9]) b.log(0.42, 1.1, P.castIron, { at: [x + u, 0.24, -21.5], axis: 'z', segs: 8 });
+      });
     }
 
     // ---- the cotton yard
@@ -183,7 +187,7 @@ export const ginMill: BuildingDef = {
       sign(b, 4.4, 1.1, P.tarpBlue, P.white, [gx[5], 3.9, G.z + G.d / 2 + 0.25]);
       lorry(b, P.hoardingRed, P.saffron, [-8, 0.16, 6.6], 0.25, { load: P.gobarPlaster });
       lorry(b, P.doorBlue, P.cladGreen, [2.4, 0.16, 8.8], Math.PI + 0.1);
-      boxes(b, [[-14.6, 0.16, 11.6, 2.4, 1.4, 1.8], [-14.4, 1.56, 11.6, 1.8, 0.8, 1.6]], P.tarpBlue, { jitter: false });
+      b.loose(() => boxes(b, [[-14.6, 0.16, 11.6, 2.4, 1.4, 1.8], [-14.4, 1.56, 11.6, 1.8, 0.8, 1.6]], P.tarpBlue, { jitter: false }));
       b.tree(2.4, { at: [C[0] + 0.6, 3.6, C[2] + 1.3], kind: 'bush', jitter: false });
       b.tree(1.6, { at: [-20.4, 2.1, 24.5], kind: 'bush', jitter: false });
       b.tree(4.5, { at: [-29, 0, -11], kind: 'round', jitter: false });

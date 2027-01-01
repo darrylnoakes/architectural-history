@@ -149,9 +149,11 @@ function build(b: Builder) {
     for (const x of [-14, 0, 20]) b.box(0.8, 1.7, 0.8, trim, { at: [x, H, -Z + 1.6], ...q });
     b.tree(5.2, { at: [15.4, 0, -9.6], color: P.leafDark });
     // washing behind the garages
-    b.beam([-12, 2.1, -9.2], [-4, 2.1, -9.2], 0.03, 0.03, P.iron, q);
-    for (const x of [-12, -4]) b.cyl(0.05, 2.15, P.iron, { at: [x, 0, -9.2], segs: 5, ...q });
-    for (const [i, x] of [-11, -9.7, -8.5, -6.6, -5.3].entries()) b.box(0.9, 0.85, 0.03, [P.whitewash, P.khakiCanvas, P.whitewash, P.shutterBlueLevant, P.khakiCanvas][i], { at: [x, 1.24, -9.2], ...q });
+    b.loose(() => {
+      b.beam([-12, 2.1, -9.2], [-4, 2.1, -9.2], 0.03, 0.03, P.iron, q);
+      for (const x of [-12, -4]) b.cyl(0.05, 2.15, P.iron, { at: [x, 0, -9.2], segs: 5, ...q });
+      for (const [i, x] of [-11, -9.7, -8.5, -6.6, -5.3].entries()) b.box(0.9, 0.85, 0.03, [P.whitewash, P.khakiCanvas, P.whitewash, P.shutterBlueLevant, P.khakiCanvas][i], { at: [x, 1.24, -9.2], ...q });
+    });
   });
 
   // ---- the fence: concrete posts leaning out at the top, seven wires, a gate
@@ -231,14 +233,16 @@ function build(b: Builder) {
 
 /** A canvas-topped lorry of the 1940s, nose to local +Z. About 230 triangles. */
 function lorry(b: Builder, at: [number, number, number], rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    b.box(1.9, 0.3, 5.4, P.castIron, { at: [0, 0.6, 0], ...q });
-    b.box(1.3, 0.75, 1.3, color, { at: [0, 0.9, 2.2], ...q });
-    b.box(1.9, 1.35, 1.1, color, { at: [0, 0.9, 1], ...q });
-    b.panel(1.6, 0.5, P.windowDark, { at: [0, 1.65, 1.55], glow: false });
-    b.box(2, 0.65, 3.2, color, { at: [0, 0.9, -1.2], ...q });
-    b.vault(2, 3.2, P.khakiCanvas, { at: [0, 1.55, -1.2], squash: 0.9, segs: 6, ...q });
-    for (const z of [1.9, -1.6]) b.sym((s) => b.log(0.43, 0.28, P.castIron, { at: [s * 0.82, 0, z], segs: 8, ...q }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.9, 0.3, 5.4, P.castIron, { at: [0, 0.6, 0], ...q });
+      b.box(1.3, 0.75, 1.3, color, { at: [0, 0.9, 2.2], ...q });
+      b.box(1.9, 1.35, 1.1, color, { at: [0, 0.9, 1], ...q });
+      b.panel(1.6, 0.5, P.windowDark, { at: [0, 1.65, 1.55], glow: false });
+      b.box(2, 0.65, 3.2, color, { at: [0, 0.9, -1.2], ...q });
+      b.vault(2, 3.2, P.khakiCanvas, { at: [0, 1.55, -1.2], squash: 0.9, segs: 6, ...q });
+      for (const z of [1.9, -1.6]) b.sym((s) => b.log(0.43, 0.28, P.castIron, { at: [s * 0.82, 0, z], segs: 8, ...q }));
+    });
   });
 }
 

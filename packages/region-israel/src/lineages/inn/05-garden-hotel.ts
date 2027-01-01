@@ -87,12 +87,14 @@ export const gardenHotel: BuildingDef = {
     for (const z of [-1.6, 2.6]) b.box(7.2, 0.25, 0.2, wall, { at: [BX + 2.6, TOP + 2.5, BZ + z], ...Q });
     for (const x of spread(8, -0.8, 6)) b.box(0.12, 0.2, 5.4, wall, { at: [BX + x, TOP + 2.75, BZ + 0.5], ...Q });
     // ---- the garden: hedge wall, ficus trees
-    for (const [x, w] of [[-13.4, 6], [2.6, 17.6]] as const) b.box(w, 0.6, 0.3, wall, { at: [x, 0, 14.3], ...Q }).box(w, 0.7, 0.55, P.leafDark, { at: [x, 0.5, 14.3], ...Q });
+    for (const [x, w] of [[-13.4, 6], [2.6, 17.6]] as const) { b.box(w, 0.6, 0.3, wall, { at: [x, 0, 14.3], ...Q }); b.lasting(() => { b.box(w, 0.7, 0.55, P.leafDark, { at: [x, 0.5, 14.3], ...Q }); }); }
     b.box(0.3, 1.1, 29, wall, { at: [16.5, 0, 0], ...Q }).box(33, 1.1, 0.3, wall, { at: [0, 0, -14.6], ...Q }).box(0.3, 1.1, 14.5, wall, { at: [-16.6, 0, 7.2], ...Q });
-    for (const [x, z, h] of [[14, 9.6, 6.4], [13.4, -3.6, 7], [5, -11.4, 6], [-14, 9.4, 5.8]] as const) {
-      b.cyl(0.24, h * 0.5, 0x8d857a, { at: [x, 0, z], rTop: 0.18, segs: 6, ...Q });
-      b.blob(h * 0.34, P.leafDark, { at: [x, h * 0.68, z], stretch: [1.15, 0.85, 1.15], ...Q }).blob(h * 0.2, tint(P.leafDark, 0.03), { at: [x + h * 0.2, h * 0.58, z + 0.5], ...Q });
-    }
+    b.lasting(() => {
+      for (const [x, z, h] of [[14, 9.6, 6.4], [13.4, -3.6, 7], [5, -11.4, 6], [-14, 9.4, 5.8]] as const) {
+        b.cyl(0.24, h * 0.5, 0x8d857a, { at: [x, 0, z], rTop: 0.18, segs: 6, ...Q });
+        b.blob(h * 0.34, P.leafDark, { at: [x, h * 0.68, z], stretch: [1.15, 0.85, 1.15], ...Q }).blob(h * 0.2, tint(P.leafDark, 0.03), { at: [x + h * 0.2, h * 0.58, z + 0.5], ...Q });
+      }
+    });
     b.cyl(3.7, 0.12, P.terrazzo, { at: [8.6, 0.06, 2.8], segs: 24, ...Q });
     if (!y1970) {
       b.cyl(3.2, 0.02, tint(P.ablaqRed, 0.08), { at: [8.6, 0.17, 2.8], segs: 24, ...Q }).cyl(2.9, 0.02, P.terrazzo, { at: [8.6, 0.185, 2.8], segs: 24, ...Q });
@@ -105,26 +107,28 @@ export const gardenHotel: BuildingDef = {
       const q = poles[(i + 1) % 4];
       b.cyl(0.05, 3.6, P.iron, { at: [p[0], 0, p[1]], segs: 5, ...Q });
       const at = (t: number): [number, number, number] => [p[0] + (q[0] - p[0]) * t, 3.55 - Math.sin(t * Math.PI) * 0.55, p[1] + (q[1] - p[1]) * t];
-      for (let k = 0; k < 4; k++) b.beam(at(k / 4), at((k + 1) / 4), 0.025, 0.025, P.iron, Q);
-      if (!y1949) for (let k = 0; k < 6; k++) { const v = at((k + 0.5) / 6); b.box(0.15, 0.18, 0.15, P.windowLit, { at: [v[0], v[1] - 0.2, v[2]], ...Q }); }
+      b.loose(() => { for (let k = 0; k < 4; k++) b.beam(at(k / 4), at((k + 1) / 4), 0.025, 0.025, P.iron, Q); });
+      b.loose(() => { if (!y1949) for (let k = 0; k < 6; k++) { const v = at((k + 0.5) / 6); b.box(0.15, 0.18, 0.15, P.windowLit, { at: [v[0], v[1] - 0.2, v[2]], ...Q }); } });
     }
     if (!y1949) {
       b.light([8.6, 0.2, 2.8], 7);
       const wicker = 0xc9a873;
       for (const [i, [x, z]] of ([[-6.6, 1.6], [-3, 2.6], [0.4, 1.8], [-5, 5.6], [-1.2, 6.6], [2, 5.4], [3.4, 9.6], [7.2, 9.6], [11, 9.8], [-3.4, 9.8]] as const).entries()) table(b, [x, 0.06, z], P.white, wicker, 3, i * 0.9);
-      for (const [x, z, c] of [[-3, 2.6, P.ablaqRed], [-1.2, 6.6, P.shutterBlueLevant], [7.2, 9.6, P.ablaqRed]] as const) b.cyl(0.035, 2.3, P.white, { at: [x, 0, z], segs: 5, ...Q }).cone(1.35, 0.55, c, { at: [x, 2.1, z], segs: 8, ...Q });
+      b.loose(() => { for (const [x, z, c] of [[-3, 2.6, P.ablaqRed], [-1.2, 6.6, P.shutterBlueLevant], [7.2, 9.6, P.ablaqRed]] as const) b.cyl(0.035, 2.3, P.white, { at: [x, 0, z], segs: 5, ...Q }).cone(1.35, 0.55, c, { at: [x, 2.1, z], segs: 8, ...Q }); });
       car(b, 'thirties', 0x3b4a44, [-10.4, 0.08, 10.6], Math.PI / 2);
       b.light([-3, 0, 4], 5);
     } else if (!y1970) {
       // beds under the trees, washing, two canvas-roofed huts, a bench for those who wait
-      for (const [i, x] of [-4.6, -2.8, -1, 0.8].entries()) b.box(0.85, 0.4, 1.9, P.iron, { at: [x, 0.06, 4.2], ...Q }).box(0.8, 0.12, 1.85, i % 2 ? P.linenSail : 0x7d8790, { at: [x, 0.46, 4.2], ...Q });
-      for (const z of [8.4, 10.4]) {
-        for (const x of [-7, 1]) b.box(0.08, 2.1, 0.08, P.stockadeTimber, { at: [x, 0.06, z], ...Q });
-        b.box(8, 0.02, 0.02, P.iron, { at: [-3, 2.05, z], ...Q });
-        for (const [i, x] of spread(7, -6.2, 0.2).entries()) b.box(0.7, 0.9 + (i % 3) * 0.15, 0.03, [P.white, 0x8fa3b0, P.linenSail, P.khakiCanvas][(i + z) % 4 | 0], { at: [x, 1.1 - (i % 3) * 0.15, z], ...Q });
-      }
-      for (const z of [2.6, 9.6]) b.box(4.4, 2, 3.2, P.stockadeTimber, { at: [9, 0.06, z], ...Q }).gable(4.4, 3.2, 0.9, P.khakiCanvas, { at: [9, 2.06, z], overhang: 0.2, thick: 0.06, wall: P.stockadeTimber }).panel(0.8, 1.8, P.doorGreenLevant, { at: [6.8, 0.1, z], facing: '-x' });
-      b.box(4, 0.42, 0.45, P.stockadeTimber, { at: [BX + 0.4, 0.06, ZF + 2.6], ...Q });
+      b.loose(() => {
+        for (const [i, x] of [-4.6, -2.8, -1, 0.8].entries()) b.box(0.85, 0.4, 1.9, P.iron, { at: [x, 0.06, 4.2], ...Q }).box(0.8, 0.12, 1.85, i % 2 ? P.linenSail : 0x7d8790, { at: [x, 0.46, 4.2], ...Q });
+        for (const z of [8.4, 10.4]) {
+          for (const x of [-7, 1]) b.box(0.08, 2.1, 0.08, P.stockadeTimber, { at: [x, 0.06, z], ...Q });
+          b.box(8, 0.02, 0.02, P.iron, { at: [-3, 2.05, z], ...Q });
+          for (const [i, x] of spread(7, -6.2, 0.2).entries()) b.box(0.7, 0.9 + (i % 3) * 0.15, 0.03, [P.white, 0x8fa3b0, P.linenSail, P.khakiCanvas][(i + z) % 4 | 0], { at: [x, 1.1 - (i % 3) * 0.15, z], ...Q });
+        }
+        for (const z of [2.6, 9.6]) b.box(4.4, 2, 3.2, P.stockadeTimber, { at: [9, 0.06, z], ...Q }).gable(4.4, 3.2, 0.9, P.khakiCanvas, { at: [9, 2.06, z], overhang: 0.2, thick: 0.06, wall: P.stockadeTimber }).panel(0.8, 1.8, P.doorGreenLevant, { at: [6.8, 0.1, z], facing: '-x' });
+        b.box(4, 0.42, 0.45, P.stockadeTimber, { at: [BX + 0.4, 0.06, ZF + 2.6], ...Q });
+      });
     } else {
       // balconies closed in, each in its own way
       const e = edge(1.42), part = (i0: number, i1: number): Pt[] => [...e.slice(i0, i1 + 1), ...edge(1.3).slice(i0, i1 + 1).reverse()];

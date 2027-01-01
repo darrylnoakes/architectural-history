@@ -146,9 +146,11 @@ export const roadhousePub: BuildingDef = {
       b.box(0.3, 4.6, 0.3, timber);
       b.box(1.8, 0.2, 0.2, timber, { at: [0.75, 4.2, 0] });
       b.group({ at: [0.2, 3.7, 0], rot: [0, 0, -0.8] }, () => b.box(0.12, 0.7, 0.12, timber));
-      b.box(1.3, 1.5, 0.1, timber, { at: [1.0, 2.55, 0] });
-      b.box(1.1, 1.3, 0.14, P.doorRed, { at: [1.0, 2.65, 0] });
-      b.box(0.6, 0.6, 0.18, P.gold, { at: [1.0, 3.0, 0] });
+      b.loose(() => {
+        b.box(1.3, 1.5, 0.1, timber, { at: [1.0, 2.55, 0] });
+        b.box(1.1, 1.3, 0.14, P.doorRed, { at: [1.0, 2.65, 0] });
+        b.box(0.6, 0.6, 0.18, P.gold, { at: [1.0, 3.0, 0] });
+      });
       b.gable(1.9, 0.6, 0.35, tile, { at: [0.75, 4.4, 0], overhang: 0.1 });
     });
     car(b, [-6.5, 0, 3.6], Math.PI / 2, b.pick([P.doorBlack, P.doorBlue, P.doorGreen]), 1930);

@@ -124,7 +124,9 @@ export const hamburgerStand: BuildingDef = {
         b.box(0.5, 0.25, 0.5, P.concrete, { at: [s * AX, 0, AZ + AS / 2 - 0.25] });
       }
       // trash cans by the walk
-      for (const x of [-W / 2 - 1.2, W / 2 + 1.2]) b.cyl(0.3, 0.9, P.white, { at: [x, 0, ZF + 1.2], segs: 8 });
+      b.loose(() => {
+        for (const x of [-W / 2 - 1.2, W / 2 + 1.2]) b.cyl(0.3, 0.9, P.white, { at: [x, 0, ZF + 1.2], segs: 8 });
+      });
     });
 
     // ---------------- the road sign: a striped box on a pole, a star and an arrow pointing in

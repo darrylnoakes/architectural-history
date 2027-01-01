@@ -173,8 +173,10 @@ export const refugeeColony: BuildingDef = {
       m.pane('+z', SF, a + 0.3, d - 0.3, 0.3, 2.6, SHADE, 0.02);
       const sh = oneOf(b, `sh${i}`, [P.doorGreen, P.oak, P.doorBlue]);
       for (const s of [-1, 1]) m.box(s > 0 ? d - 0.75 : a + 0.05, s > 0 ? d - 0.05 : a + 0.75, 0.3, 2.6, SF, SF + 0.09, sh);
-      m.box(-1.2, 1.2, 0.3, 0.95, SF + 0.03, SF + 0.4, i % 2 ? P.oak : P.rushMat); // the goods
-      for (const x of [-0.7, 0, 0.7]) m.box(x - 0.25, x + 0.25, 0.95, 1.2, SF + 0.06, SF + 0.36, [P.saffron, P.cladRed, P.marigold, P.distemperBlue, P.white][(i * 2 + Math.round(x * 2) + 5) % 5]);
+      m.loose(() => {
+        m.box(-1.2, 1.2, 0.3, 0.95, SF + 0.03, SF + 0.4, i % 2 ? P.oak : P.rushMat); // the goods
+        for (const x of [-0.7, 0, 0.7]) m.box(x - 0.25, x + 0.25, 0.95, 1.2, SF + 0.06, SF + 0.36, [P.saffron, P.cladRed, P.marigold, P.distemperBlue, P.white][(i * 2 + Math.round(x * 2) + 5) % 5]);
+      });
       m.box(a + 0.1, d - 0.1, 2.75, 3.15, SF, SF + 0.07, oneOf(b, `bd${i}`, [P.hoardingYellow, P.cladBlue, P.hoardingRed, P.cream])); // a painted board
       // the flat: a balcony, a door and a window
       m.box(a, d, 3.3, 3.42, SF, SF + 1.1, P.buffSandstone, { under: true });
@@ -204,15 +206,17 @@ export const refugeeColony: BuildingDef = {
     if (!y98) cycleRickshaw(b, [-0.2, 0, 14.0], 0.25);
     if (!y68)
       batch(b, (m) => {
-        // the last tent, and the ropes that hold it
-        const [x0, x1, z0, z1] = [16.2, 20.2, 10.8, 14.4];
-        const c = mix(P.cream, P.dungFloor, 0.25);
-        m.box(x0, x1, 0, 0.9, z0, z1, c, { top: false });
-        m.roof(x0, x1, z0, z1, 0.9, 1.5, c, { ov: 0.25, verge: 0.1, t: 0.04, wall: c });
-        m.pane('+x', x1, 12.2, 13.0, 0, 1.6, SHADE, 0.02);
-        for (const x of [x0, (x0 + x1) / 2, x1]) for (const s of [-1, 1]) m.rod([x, 0.75, 12.6 + s * 2.0], [x, 0, 12.6 + s * 3.1], 0.03, P.rushMat);
-        m.box(13.6, 14.6, 0, 0.55, 14.2, 14.9, P.oakDark); // a tin trunk and a bedding roll
-        m.box(13.7, 14.5, 0.55, 0.85, 14.3, 14.8, P.distemperBlue);
+        m.loose(() => {
+          // the last tent, and the ropes that hold it
+          const [x0, x1, z0, z1] = [16.2, 20.2, 10.8, 14.4];
+          const c = mix(P.cream, P.dungFloor, 0.25);
+          m.box(x0, x1, 0, 0.9, z0, z1, c, { top: false });
+          m.roof(x0, x1, z0, z1, 0.9, 1.5, c, { ov: 0.25, verge: 0.1, t: 0.04, wall: c });
+          m.pane('+x', x1, 12.2, 13.0, 0, 1.6, SHADE, 0.02);
+          for (const x of [x0, (x0 + x1) / 2, x1]) for (const s of [-1, 1]) m.rod([x, 0.75, 12.6 + s * 2.0], [x, 0, 12.6 + s * 3.1], 0.03, P.rushMat);
+          m.box(13.6, 14.6, 0, 0.55, 14.2, 14.9, P.oakDark); // a tin trunk and a bedding roll
+          m.box(13.7, 14.5, 0.55, 0.85, 14.3, 14.8, P.distemperBlue);
+        });
       });
 
     // ---- 1968 and after

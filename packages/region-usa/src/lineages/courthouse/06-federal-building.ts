@@ -144,7 +144,9 @@ export const federalBuilding: BuildingDef = {
       const px = s * (MID + 1.2);
       b.box(1.8, POD + 1.6, STEP_Z - Z1, stone, { at: [px, 0, (Z1 + STEP_Z) / 2] });
       b.box(2.0, 0.25, 2.0, stone, { at: [px, POD + 1.6, STEP_Z - 1.4] });
-      eagle(b, [px, POD + 1.85, STEP_Z - 1.4], 1.3, bronze);
+      b.lasting(() => {
+        eagle(b, [px, POD + 1.85, STEP_Z - 1.4], 1.3, bronze);
+      });
       b.collider(1.8, STEP_Z - Z1, { at: [px, 0, (Z1 + STEP_Z) / 2] });
     }
 

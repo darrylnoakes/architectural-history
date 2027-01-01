@@ -57,25 +57,33 @@ export const digHouse: BuildingDef = {
     });
     W.put(b, tint(P.desertGravel, -0.1));
     F.put(b, tint(P.desertGravel, -0.16));
-    Mat.put(b, tint(P.reedMat, -0.12));
-    Pt.put(b);
+    b.loose(() => {
+      Mat.put(b, tint(P.reedMat, -0.12));
+      Pt.put(b);
+    });
     // pegs and string of the grid, and two striped poles
     const Pg: Bx[] = [], St = new Bag();
     for (let i = 0; i < 5; i++) for (let r = 0; r < 4; r++) Pg.push([-14.2 + i * 5.7, Y, -14.5 + r * 4.3, 0.06, 0.4, 0.06]);
     for (let r = 0; r < 4; r++) St.box([-2.8, Y + 0.33, -14.5 + r * 4.3, 22.8, 0.025, 0.025]);
     for (let i = 0; i < 5; i++) St.box([-14.2 + i * 5.7, Y + 0.33, -8.05, 0.025, 0.025, 12.9]);
-    boxes(b, Pg, P.oak);
-    St.put(b, P.white);
-    for (const [x, z] of [[-8.6, -9.9], [2.9, -5.6]]) for (let k = 0; k < 4; k++) b.box(0.05, 0.45, 0.05, k % 2 ? P.white : P.reliefRed, { at: [x, Y + k * 0.45, z] });
+    b.loose(() => {
+      boxes(b, Pg, P.oak);
+      St.put(b, P.white);
+      for (const [x, z] of [[-8.6, -9.9], [2.9, -5.6]]) for (let k = 0; k < 4; k++) b.box(0.05, 0.45, 0.05, k % 2 ? P.white : P.reliefRed, { at: [x, Y + k * 0.45, z] });
+    });
     // the level on its three legs, a ladder, baskets
     const tx = -5.8, tz = -10.0;
-    for (const a of [0, 2.1, 4.2]) b.beam([tx + Math.sin(a) * 0.5, Y, tz + Math.cos(a) * 0.5], [tx, 1.4, tz], 0.05, 0.05, P.oak);
-    b.box(0.16, 0.18, 0.34, P.bronze, { at: [tx, 1.4, tz] });
+    b.loose(() => {
+      for (const a of [0, 2.1, 4.2]) b.beam([tx + Math.sin(a) * 0.5, Y, tz + Math.cos(a) * 0.5], [tx, 1.4, tz], 0.05, 0.05, P.oak);
+      b.box(0.16, 0.18, 0.34, P.bronze, { at: [tx, 1.4, tz] });
+    });
     const [lx0, , , lz1] = holes[7];
-    for (const s of [0.1, 0.5]) b.beam([lx0 + s, -depths[7], lz1 - 0.5], [lx0 + s, 0.8, lz1 + 0.05], 0.05, 0.05, P.palmLog);
+    b.loose(() => {
+      for (const s of [0.1, 0.5]) b.beam([lx0 + s, -depths[7], lz1 - 0.5], [lx0 + s, 0.8, lz1 + 0.05], 0.05, 0.05, P.palmLog);
+    });
     const Bk = new Bag();
     for (const [x, z] of [[-8.2, -6.0], [-7.7, -5.6], [3.4, -10.0], [8.4, -6.0], [11.0, -4.4]]) Bk.box([x, 0.1, z, 0.42, 0.3, 0.42]);
-    Bk.put(b, P.reedMat);
+    b.loose(() => Bk.put(b, P.reedMat));
 
     // ---- spoil heaps at the side and the back
     const S = new Bag(), S2 = new Bag();
@@ -97,9 +105,11 @@ export const digHouse: BuildingDef = {
     b.mudRoof(kw, hd - 0.1, plaster, { at: [kx, 2.7, hz], parapet: 0.3 });
     // two rope beds on that roof, and the steps up to it
     for (const x of [-0.75, 0.75]) {
-      b.box(0.85, 0.1, 1.9, P.reedMat, { at: [kx + x, 3.2, hz - 0.8] });
-      boxes(b, [[-0.38, 0.9], [0.38, 0.9], [-0.38, -0.9], [0.38, -0.9]].map(([u, v]) => [kx + x + u, 2.86, hz - 0.8 + v, 0.07, 0.42, 0.07] as Bx), P.palmLog);
-      b.box(0.8, 0.07, 1.3, x > 0 ? P.white : P.doorRed, { at: [kx + x, 3.3, hz - 0.6] });
+      b.loose(() => {
+        b.box(0.85, 0.1, 1.9, P.reedMat, { at: [kx + x, 3.2, hz - 0.8] });
+        boxes(b, [[-0.38, 0.9], [0.38, 0.9], [-0.38, -0.9], [0.38, -0.9]].map(([u, v]) => [kx + x + u, 2.86, hz - 0.8 + v, 0.07, 0.42, 0.07] as Bx), P.palmLog);
+        b.box(0.8, 0.07, 1.3, x > 0 ? P.white : P.doorRed, { at: [kx + x, 3.3, hz - 0.6] });
+      });
     }
     b.stairs(0.9, 2.75, 4.2, 11, brick, { at: [kx + kw / 2 + 0.5, 0, hz + 0.6] });
     b.box(0.5, 0.8, 0.5, brick, { at: [kx - 1.1, 2.8, hz + 1.9] }); // the kitchen flue
@@ -114,11 +124,13 @@ export const digHouse: BuildingDef = {
     for (let i = 0; i < 12; i++) ribs.push([x0 + 0.5 + i * 1.42, 2.49, zf + vd / 2 + 0.05, 0.06, 0.05, vd + 0.5]);
     boxes(b, ribs, tint(P.reedMat, -0.1));
     // deck chairs, a long table for sorting, packing cases waiting for the boat
-    boxes(b, [[-9.0, 0.72, zf + 1.3, 2.4, 0.07, 0.8], [-10.0, 0, zf + 1.3, 0.1, 0.72, 0.7], [-8.0, 0, zf + 1.3, 0.1, 0.72, 0.7]], P.oak);
-    boxes(b, [[-2.8, 0, zf + 0.7, 1.1, 0.7, 0.8], [-1.6, 0, zf + 0.7, 0.9, 0.55, 0.7], [-2.7, 0.7, zf + 0.7, 0.8, 0.5, 0.6], [2.6, 0, zf + 0.75, 1.1, 0.65, 0.8]], tint(P.pine, 0.02));
+    b.loose(() => {
+      boxes(b, [[-9.0, 0.72, zf + 1.3, 2.4, 0.07, 0.8], [-10.0, 0, zf + 1.3, 0.1, 0.72, 0.7], [-8.0, 0, zf + 1.3, 0.1, 0.72, 0.7]], P.oak);
+      boxes(b, [[-2.8, 0, zf + 0.7, 1.1, 0.7, 0.8], [-1.6, 0, zf + 0.7, 0.9, 0.55, 0.7], [-2.7, 0.7, zf + 0.7, 0.8, 0.5, 0.6], [2.6, 0, zf + 0.75, 1.1, 0.65, 0.8]], tint(P.pine, 0.02));
+    });
     const Q = new Bag();
     for (let i = 0; i < 5; i++) jar(Q, 0.12, 0.34, [-9.9 + i * 0.45, 0.79, zf + 1.3 + (i % 2) * 0.2]);
-    Q.put(b, P.terracotta);
+    b.loose(() => Q.put(b, P.terracotta));
 
     // ---- the yard: shelves of pots, each with its pale mark, the drawing table, water, a donkey
     const shelves: Bx[] = [], Tag = new Bag(), Pots = new Paint();
@@ -132,20 +144,24 @@ export const digHouse: BuildingDef = {
         Tag.flat(x + u - 0.05, x + u + 0.05, y + 0.12, y + 0.18, z + r * 1.06);
       }
     }
-    boxes(b, shelves, P.pine);
-    Pots.put(b);
-    Tag.put(b, P.white);
-    boxes(b, [[1.6, 0.76, 13.4, 1.5, 0.05, 1.0], [1.0, 0, 13.4, 0.08, 0.76, 0.8], [2.2, 0, 13.4, 0.08, 0.76, 0.8], [1.6, 0, 14.5, 0.45, 0.45, 0.4]], P.oak);
-    b.box(1.1, 0.02, 0.75, P.white, { at: [1.6, 0.81, 13.4], rotY: 0.08 });
+    b.loose(() => {
+      boxes(b, shelves, P.pine);
+      Pots.put(b);
+      Tag.put(b, P.white);
+      boxes(b, [[1.6, 0.76, 13.4, 1.5, 0.05, 1.0], [1.0, 0, 13.4, 0.08, 0.76, 0.8], [2.2, 0, 13.4, 0.08, 0.76, 0.8], [1.6, 0, 14.5, 0.45, 0.45, 0.4]], P.oak);
+      b.box(1.1, 0.02, 0.75, P.white, { at: [1.6, 0.81, 13.4], rotY: 0.08 });
+    });
     waterJars(b, [6.6, 0, 11.6], 0, { kind: 'zir', n: 2 });
     donkey(b, [-3.8, 0, 14.6], 1.3, { panniers: P.reedMat });
     const Yw: Bx[] = [[-16.6, 0, 9.4, 0.4, 1.1, 13.6], [-9.4, 0, 16.3, 14.0, 1.1, 0.4], [6.6, 0, 16.3, 9.4, 1.1, 0.4]];
     boxes(b, Yw, brick);
     // two paraffin lamps under the veranda
     for (const x of [-8.6, 1.2]) {
-      b.cyl(0.07, 0.2, P.windowLit, { at: [x, 1.95, zf + 1.3], segs: 6, jitter: false });
-      b.cone(0.13, 0.1, P.iron, { at: [x, 2.15, zf + 1.3], segs: 6 });
-      b.light([x, 0.05, zf + 1.5], 4.2, 0xffc070);
+      b.loose(() => {
+        b.cyl(0.07, 0.2, P.windowLit, { at: [x, 1.95, zf + 1.3], segs: 6, jitter: false });
+        b.cone(0.13, 0.1, P.iron, { at: [x, 2.15, zf + 1.3], segs: 6 });
+        b.light([x, 0.05, zf + 1.5], 4.2, 0xffc070);
+      });
     }
     b.collider(n * rw + kw, hd, { at: [(x0 + x1 + kw) / 2, 0, hz] });
     for (const [x, , z, w, , d] of Yw) b.collider(w, d, { at: [x, 0, z] });

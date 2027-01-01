@@ -39,11 +39,13 @@ export const fordAndFerry: BuildingDef = {
       // trodden earth track up from the ford
       b.box(3.6, 0.04, 4.6, mix(P.earth, P.mud, 0.35), { at: [fx * 0.5, 0, s * (BANK + 2.8)], jitter: false });
       // reeds along the bank either side of the crossing
-      for (const x of [-7.2, -5.6, 1.4, 6.6]) {
-        for (let k = 0; k < 5; k++) {
-          b.cone(0.05, b.range(0.9, 1.5), P.reed, { at: [x + b.range(-0.5, 0.5), 0, s * (BANK + b.range(0.2, 0.9))], segs: 3 });
+      b.lasting(() => {
+        for (const x of [-7.2, -5.6, 1.4, 6.6]) {
+          for (let k = 0; k < 5; k++) {
+            b.cone(0.05, b.range(0.9, 1.5), P.reed, { at: [x + b.range(-0.5, 0.5), 0, s * (BANK + b.range(0.2, 0.9))], segs: 3 });
+          }
         }
-      }
+      });
     });
     // the shallow bar itself, just under the water
     side(b, [[-BANK + 3.2, BED - 0.05], [BANK - 3.2, BED - 0.05], [BANK - 3.2, BED + 0.95], [3.5, WATER + 0.06], [-3.5, WATER + 0.06], [-BANK + 3.2, BED + 0.95]], 5.0, gravel, fx);
@@ -56,10 +58,12 @@ export const fordAndFerry: BuildingDef = {
     }
     // a herdsman wading across with a cow
     b.figure({ at: [fx - 0.6, WATER - 0.7, -5.4], color: P.wattle });
-    b.group({ at: [fx + 0.4, WATER - 0.6, -4.2], rotY: 0.1 }, () => {
-      b.box(0.7, 0.8, 1.9, P.cream, { at: [0, 0.4, 0] });
-      b.box(0.45, 0.5, 0.6, P.cream, { at: [0, 0.9, 1.15], rot: [0.3, 0, 0] });
-      b.sym((k) => b.cone(0.05, 0.3, P.cream, { at: [k * 0.25, 1.35, 1.2], segs: 4 }));
+    b.loose(() => {
+      b.group({ at: [fx + 0.4, WATER - 0.6, -4.2], rotY: 0.1 }, () => {
+        b.box(0.7, 0.8, 1.9, P.cream, { at: [0, 0.4, 0] });
+        b.box(0.45, 0.5, 0.6, P.cream, { at: [0, 0.9, 1.15], rot: [0.3, 0, 0] });
+        b.sym((k) => b.cone(0.05, 0.3, P.cream, { at: [k * 0.25, 1.35, 1.2], segs: 4 }));
+      });
     });
     for (const z of [-9, -4.5, 0, 4.5, 9]) b.cyl(0.06, 1.7, P.oakDark, { at: [fx - 2.4, BED + 0.6, z], segs: 5, rTop: 0.04 });
 
@@ -87,20 +91,22 @@ export const fordAndFerry: BuildingDef = {
     // the raft, part way across, with a short guide line up to the rope
     const rz = -2.6;
     const rope = (z: number) => ropeY - 0.9 * (1 - (z / (BANK + 1.0)) ** 2);
-    b.group({ at: [px - 1.0, WATER - 0.12, rz] }, () => {
-      for (let i = 0; i < 7; i++) b.log(0.17, 5.0, tint(P.oak, b.range(-0.04, 0.06)), { at: [0, 0, -1.2 + i * 0.4], segs: 7 });
-      for (const x of [-1.9, 0, 1.9]) b.box(0.18, 0.14, 2.9, P.oakDark, { at: [x, 0.32, 0.0] });
-      // a pair of cattle-hurdle rails along the sides
-      b.sym((t) => {
-        for (const x of [-2.1, -0.7, 0.7, 2.1]) b.cyl(0.05, 0.9, P.oakDark, { at: [x, 0.34, t * 1.25], segs: 5 });
-        bar(b, [-2.1, 1.15, t * 1.25], [2.1, 1.15, t * 1.25], 0.06, P.wattle);
+    b.loose(() => {
+      b.group({ at: [px - 1.0, WATER - 0.12, rz] }, () => {
+        for (let i = 0; i < 7; i++) b.log(0.17, 5.0, tint(P.oak, b.range(-0.04, 0.06)), { at: [0, 0, -1.2 + i * 0.4], segs: 7 });
+        for (const x of [-1.9, 0, 1.9]) b.box(0.18, 0.14, 2.9, P.oakDark, { at: [x, 0.32, 0.0] });
+        // a pair of cattle-hurdle rails along the sides
+        b.sym((t) => {
+          for (const x of [-2.1, -0.7, 0.7, 2.1]) b.cyl(0.05, 0.9, P.oakDark, { at: [x, 0.34, t * 1.25], segs: 5 });
+          bar(b, [-2.1, 1.15, t * 1.25], [2.1, 1.15, t * 1.25], 0.06, P.wattle);
+        });
+        // a sack and a jar going across
+        b.blob(0.32, P.daub, { at: [-1.0, 0.65, 0.3], stretch: [1, 0.8, 1], detail: 0 });
+        b.lathe([[0.01, 0], [0.18, 0.04], [0.26, 0.3], [0.12, 0.62], [0.1, 0.7]], P.terracotta, { at: [-0.4, 0.46, -0.5], segs: 8 });
       });
-      // a sack and a jar going across
-      b.blob(0.32, P.daub, { at: [-1.0, 0.65, 0.3], stretch: [1, 0.8, 1], detail: 0 });
-      b.lathe([[0.01, 0], [0.18, 0.04], [0.26, 0.3], [0.12, 0.62], [0.1, 0.7]], P.terracotta, { at: [-0.4, 0.46, -0.5], segs: 8 });
     });
     // guide lines from the raft up to the rope
-    for (const dz of [-1.2, 1.2]) bar(b, [px, WATER + 0.25, rz + dz], [px, rope(rz + dz) - 0.02, rz + dz], 0.035, P.reed);
+    b.loose(() => { for (const dz of [-1.2, 1.2]) bar(b, [px, WATER + 0.25, rz + dz], [px, rope(rz + dz) - 0.02, rz + dz], 0.035, P.reed); });
 
     // an umbrella pine and a few olives on the far bank, poplars on the near
     b.tree(7.5, { kind: 'pine', at: [-4.6, 0, -16.0] });

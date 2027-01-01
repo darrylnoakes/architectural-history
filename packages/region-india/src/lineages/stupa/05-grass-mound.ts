@@ -128,12 +128,14 @@ export const grassMound: BuildingDef = {
     const bush: [number, number, number][] = [[-8, SZ + 1.5, 0.9], [-4.5, SZ + 9, 0.7], [8.4, SZ - 6, 0.9], [-11.6, VZ + 8, 0.8], [11.4, VZ - 7, 0.9], [-3.6, VZ - 11.6, 0.8], [7.4, SZ + 8.8, 0.6], [-13, 27, 0.7], [17.5, -3, 0.8]];
     bush.forEach(([x, z, r], i) => {
       const y = ground(x, z);
-      b.blob(r, mix(P.leafDark, P.grassDry, 0.25 + 0.4 * hash(i, 4)), { at: [x, y + r * 0.45, z], detail: 0, stretch: [1.3, 0.8, 1.15], rotY: i });
+      b.lasting(() => b.blob(r, mix(P.leafDark, P.grassDry, 0.25 + 0.4 * hash(i, 4)), { at: [x, y + r * 0.45, z], detail: 0, stretch: [1.3, 0.8, 1.15], rotY: i }));
     });
     // an acacia on the back of the mound, and old trees at the edge
     b.group({ at: [-6.6, ground(-6.6, SZ - 7) - 0.1, SZ - 7] }, () => {
-      b.beam([0, 0, 0], [0.5, 2.6, 0.2], 0.22, 0.22, P.bark);
-      b.blob(1.9, mix(P.olive, P.leafDark, 0.6), { at: [0.8, 3.4, 0.3], detail: 0, stretch: [1.4, 0.55, 1.3] });
+      b.lasting(() => {
+        b.beam([0, 0, 0], [0.5, 2.6, 0.2], 0.22, 0.22, P.bark);
+        b.blob(1.9, mix(P.olive, P.leafDark, 0.6), { at: [0.8, 3.4, 0.3], detail: 0, stretch: [1.4, 0.55, 1.3] });
+      });
     });
     neem(b, 9.5, [24.6, 0, 26], { seed: 5 });
     neem(b, 8, [-24.5, 0, -28], { seed: 9 });
@@ -142,12 +144,14 @@ export const grassMound: BuildingDef = {
     b.group({ at: [22.4, 0, 27.4], rotY: -0.5 }, () => {
       b.box(3.0, 0.5, 2.0, P.gobarPlaster);
       const st = P.mathuraSpotted;
-      b.box(0.55, 1.15, 0.28, st, { at: [-0.7, 0.5, -0.3] });
-      b.box(0.7, 0.85, 0.3, tint(st, -0.05), { at: [0.05, 0.5, -0.35], rotY: 0.15 });
-      b.box(0.36, 1.0, 0.36, tint(st, 0.04), { at: [0.8, 0.5, -0.3] });
-      b.panel(0.2, 0.3, P.sindoor, { at: [-0.7, 1.15, -0.16], depth: 0.03 });
-      b.panel(0.22, 0.24, P.sindoor, { at: [0.8, 1.05, -0.12], depth: 0.03 });
-      b.lathe([[0.2, 0.5], [0.26, 0.54], [0, 0.56]], P.marigold, { at: [0, 0, 0.35], segs: 7 });
+      b.lasting(() => {
+        b.box(0.55, 1.15, 0.28, st, { at: [-0.7, 0.5, -0.3] });
+        b.box(0.7, 0.85, 0.3, tint(st, -0.05), { at: [0.05, 0.5, -0.35], rotY: 0.15 });
+        b.box(0.36, 1.0, 0.36, tint(st, 0.04), { at: [0.8, 0.5, -0.3] });
+        b.panel(0.2, 0.3, P.sindoor, { at: [-0.7, 1.15, -0.16], depth: 0.03 });
+        b.panel(0.22, 0.24, P.sindoor, { at: [0.8, 1.05, -0.12], depth: 0.03 });
+      });
+      b.loose(() => b.lathe([[0.2, 0.5], [0.26, 0.54], [0, 0.56]], P.marigold, { at: [0, 0, 0.35], segs: 7 }));
       if (kept) return;
       b.box(0.14, 0.1, 0.14, P.windowLit, { at: [0.5, 0.5, 0.4], jitter: false });
       b.light([0.5, 0.52, 0.4], 1.6, 0xffa850);
@@ -168,7 +172,7 @@ export const grassMound: BuildingDef = {
         b.blob(1.7, tint(P.earth, -0.04), { at: [20.5, 0.1, 11.5], detail: 0, stretch: [1.2, 0.55, 1.2], jitter: false });
         const N = new Tri();
         for (let i = 0; i < 9; i++) N.obox(frame(-26 + i * 1.25, 0, 30.6, (hash(i, 6) - 0.5) * 0.3), -0.3 - hash(i, 1) * 0.12, 0.3, 0, 0.6 + hash(i, 3) * 1.1, -0.16, 0.16);
-        N.put(b, P.mathuraSpotted, { jitter: false });
+        b.lasting(() => N.put(b, P.mathuraSpotted, { jitter: false }));
       }
     }
     // ---- 1960: fence, board, hut

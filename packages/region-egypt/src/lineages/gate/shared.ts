@@ -163,19 +163,25 @@ export function flight(b: Builder, f: Fr, x0: number, x1: number, h: number, z0:
 
 /** A small oil lamp or torch on a wall: the flame shines at night and lights the ground. */
 export function flame(b: Builder, at: Vec3, ground: Vec3, r = 3.2, big = false) {
-  b.cyl(big ? 0.1 : 0.12, big ? 0.3 : 0.08, big ? P.iron : P.terracotta, { at: [at[0], at[1] - (big ? 0.3 : 0.08), at[2]], rTop: 0.14, segs: 6, ...NJ });
-  b.cone(big ? 0.12 : 0.07, big ? 0.34 : 0.18, P.windowLit, { at, segs: 5, ...NJ });
-  b.light(ground, r, 0xff9a50);
+  return b.loose(() => {
+    b.cyl(big ? 0.1 : 0.12, big ? 0.3 : 0.08, big ? P.iron : P.terracotta, { at: [at[0], at[1] - (big ? 0.3 : 0.08), at[2]], rTop: 0.14, segs: 6, ...NJ });
+    b.cone(big ? 0.12 : 0.07, big ? 0.34 : 0.18, P.windowLit, { at, segs: 5, ...NJ });
+    b.light(ground, r, 0xff9a50);
+  });
 }
 
 /** A round-bellied pottery jar. 48 triangles. */
 export function jar(b: Builder, at: Vec3, s = 1, color: number = P.terracotta) {
-  b.lathe([[0.1 * s, 0], [0.27 * s, 0.28 * s], [0.24 * s, 0.48 * s], [0.1 * s, 0.6 * s], [0.15 * s, 0.68 * s]], color, { at, segs: 6, ...NJ });
+  return b.loose(() => {
+    b.lathe([[0.1 * s, 0], [0.27 * s, 0.28 * s], [0.24 * s, 0.48 * s], [0.1 * s, 0.6 * s], [0.15 * s, 0.68 * s]], color, { at, segs: 6, ...NJ });
+  });
 }
 
 /** Sacks or bales in a heap. */
 export function sacks(b: Builder, at: Vec3, n: number, color: number = P.linenSail) {
-  for (let i = 0; i < n; i++) b.blob(0.36, tint(color, (i % 3) * 0.03 - 0.06), { at: [at[0] + (i % 3) * 0.55 + (i > 2 ? 0.25 : 0), at[1] + 0.22 + (i > 2 ? 0.36 : 0), at[2] + ((i * 7) % 3) * 0.12], stretch: [0.95, 0.62, 0.8], detail: 0, ...NJ });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.blob(0.36, tint(color, (i % 3) * 0.03 - 0.06), { at: [at[0] + (i % 3) * 0.55 + (i > 2 ? 0.25 : 0), at[1] + 0.22 + (i > 2 ? 0.36 : 0), at[2] + ((i * 7) % 3) * 0.12], stretch: [0.95, 0.62, 0.8], detail: 0, ...NJ });
+  });
 }
 
 /** A mud bench against a wall (a mastaba). */

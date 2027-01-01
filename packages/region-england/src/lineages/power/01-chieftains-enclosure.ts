@@ -36,7 +36,7 @@ function granary(b: Builder, x: number, z: number, rotY: number) {
     b.frame(s, 1.5, P.oak, { at: [0, 1.33, -s / 2], facing: '-z', studs: 2, rails: 0 });
     b.gable(s, s, 1.7, P.thatch, { at: [0, 2.83, 0], overhang: 0.35, thick: 0.35, wall: P.wattle });
     // notched log ladder
-    b.box(0.3, 1.6, 0.18, P.oakDark, { at: [0.5, 0, s / 2 + 0.45], rot: [-0.35, 0, 0] });
+    b.loose(() => b.box(0.3, 1.6, 0.18, P.oakDark, { at: [0.5, 0, s / 2 + 0.45], rot: [-0.35, 0, 0] }));
   });
 }
 
@@ -128,7 +128,9 @@ export const chieftainsEnclosure: BuildingDef = {
     for (let i = 0; i < pen.length - 1; i++) {
       beam(b, pen[i], pen[i + 1], 0.12, 1.0, P.wattle);
     }
-    for (let i = 0; i < 3; i++) b.log(0.18, 2.6, P.bark, { at: [-4.5, i * 0.3, 8.5 + i * 0.2], axis: 'x', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.log(0.18, 2.6, P.bark, { at: [-4.5, i * 0.3, 8.5 + i * 0.2], axis: 'x', segs: 6 });
+    });
 
     // colliders: the bank in pieces (leaving the gate passage open), the houses, the granaries
     const ring = arcPts(0, 0, R_PAL, FRONT + GAP * 0.9, FRONT + Math.PI * 2 - GAP * 0.9, 26);

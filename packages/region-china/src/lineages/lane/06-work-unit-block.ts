@@ -104,8 +104,8 @@ export const workUnitBlock: BuildingDef = {
     }
     wallRects(b, doors, door, [0, 0, ZG], '+z', 0.03);
     windows(b, [0, 0, ZG], '+z', kit, { frame, bars: [2, 2], border: 0.07 });
-    boxes(b, stoves, mix(P.castIron, P.rust, 0.25));
-    boxes(b, coal, mix(P.asphalt, P.black, 0.5));
+    b.loose(() => { boxes(b, stoves, mix(P.castIron, P.rust, 0.25)); });
+    b.loose(() => { boxes(b, coal, mix(P.asphalt, P.black, 0.5)); });
     boxes(b, bulbs, P.windowLit);
     // the back: two windows to each flat on every floor
     const back: Rect[] = [];
@@ -154,7 +154,7 @@ export const workUnitBlock: BuildingDef = {
     // a tap on a concrete post and a heap of briquettes in the yard
     b.box(0.3, 1.0, 0.3, P.concrete, { at: [12.0, 0, 5.6] });
     b.cyl(0.04, 0.25, P.iron, { at: [12.0, 0.8, 5.78], segs: 5 });
-    b.cone(0.9, 0.6, mix(P.asphalt, P.black, 0.5), { at: [17.4, 0, 5.2], segs: 7 });
+    b.loose(() => { b.cone(0.9, 0.6, mix(P.asphalt, P.black, 0.5), { at: [17.4, 0, 5.2], segs: 7 }); });
     b.tree(6.0, { kind: 'poplar', at: [19.6, 0, 5.4] });
     b.tree(6.4, { kind: 'poplar', at: [-20.2, 0, 5.2] });
     b.light([0, 0, ZF + 1.0], 5, 0xffd9a0);

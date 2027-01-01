@@ -98,8 +98,10 @@ export const cruckHouse: BuildingDef = {
     // garden behind: beehive skeps, a pig sty
     const zg = zf - L - 0.4;
     for (const x of [-5.4, -4.7]) {
-      b.box(0.6, 0.5, 0.5, P.oak, { at: [x, 0, -8.2] });
-      b.lathe([[0.3, 0], [0.3, 0.25], [0.2, 0.5], [0.01, 0.6]], P.thatch, { at: [x, 0.5, -8.2], segs: 8 });
+      b.loose(() => {
+        b.box(0.6, 0.5, 0.5, P.oak, { at: [x, 0, -8.2] });
+        b.lathe([[0.3, 0], [0.3, 0.25], [0.2, 0.5], [0.01, 0.6]], P.thatch, { at: [x, 0.5, -8.2], segs: 8 });
+      });
     }
     if (zg > -7.6) {
       for (const x of spread(5, -3.2, 2.4)) b.box(0.5, 0.12, 8.8 + zg - 1.6, P.soil, { at: [x, 0, (zg - 8.8) / 2 + 0.3] });

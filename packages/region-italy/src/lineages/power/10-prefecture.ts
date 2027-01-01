@@ -147,10 +147,12 @@ export const prefectureDef: BuildingDef = {
     kingMonument(b);
     // a small public garden behind the prefecture, with palms and a gravel walk
     pave(b, 14, 9.4, PREF.x0 + 7, -16.8, mix(P.gravel, P.grassDry, 0.3));
-    for (const [x, z] of [[10, -15], [18.5, -18.5]] as const) {
-      b.cyl(0.25, 6, P.bark, { at: [x, 0, z], segs: 6, rTop: 0.2 });
-      for (let i = 0; i < 6; i++) b.beam([x, 6, z], [x + Math.cos(i) * 1.9, 5.2, z + Math.sin(i) * 1.9], 0.5, 0.08, P.leafDark);
-    }
+    b.lasting(() => {
+      for (const [x, z] of [[10, -15], [18.5, -18.5]] as const) {
+        b.cyl(0.25, 6, P.bark, { at: [x, 0, z], segs: 6, rTop: 0.2 });
+        for (let i = 0; i < 6; i++) b.beam([x, 6, z], [x + Math.cos(i) * 1.9, 5.2, z + Math.sin(i) * 1.9], 0.5, 0.08, P.leafDark);
+      }
+    });
     b.tree(5, { kind: 'round', at: [14, 0, -17] });
     b.box(14, 1.2, 0.3, P.castIron, { at: [PREF.x0 + 7, 0, -21.4], jitter: false });
     // gas lamps in the square

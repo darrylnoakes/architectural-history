@@ -143,12 +143,14 @@ export const monumentalArch: BuildingDef = {
     porteDeMars(b);
 
     // outside the town: a tomb by the road, as Roman custom required the dead to be buried beyond the town limit
-    b.group({ at: [-11.5, 0, 5.6] }, () => {
-      b.box(2.0, 0.45, 1.6, tint(stone, -0.06));
-      b.box(1.5, 1.9, 1.1, stone, { at: [0, 0.45, 0] });
-      b.box(1.7, 0.25, 1.3, tint(stone, 0.04), { at: [0, 2.35, 0] });
-      b.extrude([[-0.85, 0], [0.85, 0], [0, 0.45]], 1.3, tint(stone, 0.02), { at: [0, 2.6, 0] });
-      b.panel(0.9, 1.1, tint(stone, 0.06), { at: [0, 0.8, 0.55], depth: 0.05, shape: 'round' });
+    b.lasting(() => {
+      b.group({ at: [-11.5, 0, 5.6] }, () => {
+        b.box(2.0, 0.45, 1.6, tint(stone, -0.06));
+        b.box(1.5, 1.9, 1.1, stone, { at: [0, 0.45, 0] });
+        b.box(1.7, 0.25, 1.3, tint(stone, 0.04), { at: [0, 2.35, 0] });
+        b.extrude([[-0.85, 0], [0.85, 0], [0, 0.45]], 1.3, tint(stone, 0.02), { at: [0, 2.6, 0] });
+        b.panel(0.9, 1.1, tint(stone, 0.06), { at: [0, 0.8, 0.55], depth: 0.05, shape: 'round' });
+      });
     });
     b.tree(7.5, { kind: 'poplar', at: [13.4, 0, -6.4] });
     b.tree(6.5, { kind: 'round', at: [-12.6, 0, -5.8] });

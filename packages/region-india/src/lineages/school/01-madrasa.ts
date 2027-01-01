@@ -73,8 +73,10 @@ export const madrasa: BuildingDef = {
       gate(b, wall, white, dome, stone, inner);
 
       // ---- mats, water jars and a bed: the life of the place
-      for (const [x, z] of [[-6.4, -4.8], [-7.7, -4.2], [6.6, 3.4]] as const) b.box(1.5, 0.03, 1.0, P.rushMat, { at: [x, 0.06, z], ...Q });
-      for (const [x, z] of [[-11.1, -5.6], [-10.6, -6.2], [-11.2, -6.4]] as const) b.lathe([[0.1, 0], [0.26, 0.22], [0.22, 0.38], [0.1, 0.46], [0.14, 0.52]], P.terracotta, { at: [x, 0.05, z], segs: 7 });
+      b.loose(() => {
+        for (const [x, z] of [[-6.4, -4.8], [-7.7, -4.2], [6.6, 3.4]] as const) b.box(1.5, 0.03, 1.0, P.rushMat, { at: [x, 0.06, z], ...Q });
+        for (const [x, z] of [[-11.1, -5.6], [-10.6, -6.2], [-11.2, -6.4]] as const) b.lathe([[0.1, 0], [0.26, 0.22], [0.22, 0.38], [0.1, 0.46], [0.14, 0.52]], P.terracotta, { at: [x, 0.05, z], segs: 7 });
+      });
 
       // lamps: one by the hall, one in the prayer room, two in the galleries, one at the gate
       oilLamp(b, [-1.75, 2.2, -5.35], 3.6);

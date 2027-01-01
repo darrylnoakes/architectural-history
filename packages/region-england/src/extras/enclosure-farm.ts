@@ -58,9 +58,11 @@ export const enclosureFarm: BuildingDef = {
     const yz0 = barnFront;
     const yz1 = 5.2;
     b.box(22, 0.03, yz1 - yz0, yard, { at: [BARN.x, 0, (yz0 + yz1) / 2], jitter: false });
-    for (const [x, z, w, d] of [[-8, -3, 4, 3], [3, 0.5, 3.5, 2.5], [-11, 1.5, 2.5, 3]] as const) {
-      b.box(w, 0.04, d, tint(P.crop, -0.08), { at: [x, 0, z] });
-    }
+    b.loose(() => {
+      for (const [x, z, w, d] of [[-8, -3, 4, 3], [3, 0.5, 3.5, 2.5], [-11, 1.5, 2.5, 3]] as const) {
+        b.box(w, 0.04, d, tint(P.crop, -0.08), { at: [x, 0, z] });
+      }
+    });
     b.blob(1.3, tint(P.soil, -0.04), { at: [-8.5, 0.2, -2.5], stretch: [1.6, 0.55, 1.2] });
     for (const [x0, x1] of [[-14, TRACK - 1.7], [TRACK + 1.7, 8.5]]) {
       b.box(x1 - x0, 1.6, 0.35, brick, { at: [(x0 + x1) / 2, 0, yz1] });
@@ -129,8 +131,10 @@ export const enclosureFarm: BuildingDef = {
     b.box(cw - 0.7, 0.03, cd - 0.5, P.earth, { at: [cx, 0, cz], jitter: false });
     cart(b, [cx - 3, 0, cz - 0.4], 0);
     cart(b, [cx + 0.2, 0, cz - 0.4], 0, tint(P.cedar, -0.1));
-    b.beam([cx + 2.4, 0.15, cz - 1.5], [cx + 3.4, 0.9, cz + 0.8], 0.1, 0.1, P.oakDark);
-    b.box(0.08, 0.5, 0.5, P.iron, { at: [cx + 2.4, 0.0, cz - 1.5] });
+    b.loose(() => {
+      b.beam([cx + 2.4, 0.15, cz - 1.5], [cx + 3.4, 0.9, cz + 0.8], 0.1, 0.1, P.oakDark);
+      b.box(0.08, 0.5, 0.5, P.iron, { at: [cx + 2.4, 0.0, cz - 1.5] });
+    });
 
     // ---- the rickyard, ringed by quickset hedges, with corn ricks on staddle stones
     const rx0 = 13.4;
@@ -146,8 +150,10 @@ export const enclosureFarm: BuildingDef = {
     roundRick(b, 16.6, -14.8);
     roundRick(b, 19.6, -9.6, 1.7);
     // a long rick of hay with a thatched ridge
-    b.box(2.8, 2.2, 5.2, tint(P.crop, -0.15), { at: [19.8, 0, -15.6], rotY: 0.05 });
-    b.gable(2.8, 5.2, 1.7, P.thatch, { at: [19.8, 2.2, -15.6], ridge: 'z', overhang: 0.3, thick: 0.3, rotY: 0.05 });
+    b.loose(() => {
+      b.box(2.8, 2.2, 5.2, tint(P.crop, -0.15), { at: [19.8, 0, -15.6], rotY: 0.05 });
+      b.gable(2.8, 5.2, 1.7, P.thatch, { at: [19.8, 2.2, -15.6], ridge: 'z', overhang: 0.3, thick: 0.3, rotY: 0.05 });
+    });
 
     // ---- a pigsty and the orchard beyond the stable
     b.box(3.4, 1.9, 3.0, brick, { at: [-21.2, 0, -9.5] });

@@ -3,29 +3,31 @@ import { BANK, BED, WATER, side, prism, reeds } from './shared';
 
 /** A dugout canoe hollowed from one oak trunk, lying along its local Z. */
 function dugout(b: Builder, at: [number, number, number], rotY: number, len = 6.2): void {
-  const w = 0.42;
-  const L = len / 2;
-  const plan = (k: number): [number, number][] => [
-    [0, -L * k],
-    [w * 0.7 * k, -L * 0.8 * k],
-    [w * k, -L * 0.4 * k],
-    [w * k, L * 0.5 * k],
-    [w * 0.75 * k, L * 0.88 * k],
-    [0.12 * k, L * k],
-    [-0.12 * k, L * k],
-    [-w * 0.75 * k, L * 0.88 * k],
-    [-w * k, L * 0.5 * k],
-    [-w * k, -L * 0.4 * k],
-    [-w * 0.7 * k, -L * 0.8 * k],
-  ];
-  b.group({ at, rotY }, () => {
-    prism(b, plan(1), 0, 0.46, P.oakDark);
-    // the hollowed inside, dark and wet, left with a thicker block at the stern as a seat
-    prism(b, plan(0.82), 0.44, 0.03, tint(P.oakDark, -0.12));
-    b.box(0.6, 0.06, 0.35, P.oak, { at: [0, 0.4, L * 0.7] });
-    // a paddle laid inside
-    b.beam([0.1, 0.5, -1.4], [-0.05, 0.52, 0.6], 0.07, 0.03, P.oak);
-    b.box(0.16, 0.03, 0.5, P.oak, { at: [0.12, 0.49, -1.6] });
+  return b.loose(() => {
+    const w = 0.42;
+    const L = len / 2;
+    const plan = (k: number): [number, number][] => [
+      [0, -L * k],
+      [w * 0.7 * k, -L * 0.8 * k],
+      [w * k, -L * 0.4 * k],
+      [w * k, L * 0.5 * k],
+      [w * 0.75 * k, L * 0.88 * k],
+      [0.12 * k, L * k],
+      [-0.12 * k, L * k],
+      [-w * 0.75 * k, L * 0.88 * k],
+      [-w * k, L * 0.5 * k],
+      [-w * k, -L * 0.4 * k],
+      [-w * 0.7 * k, -L * 0.8 * k],
+    ];
+    b.group({ at, rotY }, () => {
+      prism(b, plan(1), 0, 0.46, P.oakDark);
+      // the hollowed inside, dark and wet, left with a thicker block at the stern as a seat
+      prism(b, plan(0.82), 0.44, 0.03, tint(P.oakDark, -0.12));
+      b.box(0.6, 0.06, 0.35, P.oak, { at: [0, 0.4, L * 0.7] });
+      // a paddle laid inside
+      b.beam([0.1, 0.5, -1.4], [-0.05, 0.52, 0.6], 0.07, 0.03, P.oak);
+      b.box(0.16, 0.03, 0.5, P.oak, { at: [0.12, 0.49, -1.6] });
+    });
   });
 }
 
@@ -87,10 +89,12 @@ export const ford: BuildingDef = {
 
     // a herdsman wading across with a cow
     b.figure({ at: [fx - 0.6, WATER - 0.55, -5.2], color: mix(P.wattle, P.voletVert, 0.3) });
-    b.group({ at: [fx + 0.5, WATER - 0.5, -4.0], rotY: 0.1 }, () => {
-      b.box(0.65, 0.75, 1.8, P.oakDark, { at: [0, 0.4, 0] });
-      b.box(0.42, 0.45, 0.55, P.oakDark, { at: [0, 0.88, 1.1], rot: [0.3, 0, 0] });
-      b.sym((k) => b.cone(0.05, 0.28, P.cream, { at: [k * 0.22, 1.3, 1.15], segs: 4 }));
+    b.loose(() => {
+      b.group({ at: [fx + 0.5, WATER - 0.5, -4.0], rotY: 0.1 }, () => {
+        b.box(0.65, 0.75, 1.8, P.oakDark, { at: [0, 0.4, 0] });
+        b.box(0.42, 0.45, 0.55, P.oakDark, { at: [0, 0.88, 1.1], rot: [0.3, 0, 0] });
+        b.sym((k) => b.cone(0.05, 0.28, P.cream, { at: [k * 0.22, 1.3, 1.15], segs: 4 }));
+      });
     });
 
     // dugouts: one crossing downstream with a fisherman, one drawn up on the bank

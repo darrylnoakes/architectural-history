@@ -105,9 +105,11 @@ export const assyrianResidency: BuildingDef = {
     wall(b, rect(-2.8, -2.0, Z0 + T, rz0 - t), 0, LO, white);
     jars(b, [0, 1, 2, 3, 4, 5, 6, 7].map((i): V3 => [-1.2 + i * 0.7, 0.08, -15.2 + (i % 2) * 0.3]), 0.95);
     // the scribe's room in the west range: a table, tablets, a shelf
-    b.box(1.6, 0.08, 0.7, wood, { at: [-8.2, 0.78, -3.0], jitter: false });
-    b.sym((s) => b.box(0.1, 0.7, 0.6, wood, { at: [-8.2 + s * 0.65, 0.08, -3.0], jitter: false }));
-    for (const x of [-8.7, -8.2, -7.75]) { b.box(0.3, 0.07, 0.38, brick, { at: [x, 0.86, -3.0], jitter: false }); }
+    b.loose(() => {
+      b.box(1.6, 0.08, 0.7, wood, { at: [-8.2, 0.78, -3.0], jitter: false });
+      b.sym((s) => b.box(0.1, 0.7, 0.6, wood, { at: [-8.2 + s * 0.65, 0.08, -3.0], jitter: false }));
+      for (const x of [-8.7, -8.2, -7.75]) { b.box(0.3, 0.07, 0.38, brick, { at: [x, 0.86, -3.0], jitter: false }); }
+    });
 
     // ---- roofs
     const rp = { top: roof, pt: 0.35, parapet: 0.45 };
@@ -150,6 +152,6 @@ export const assyrianResidency: BuildingDef = {
     donkey(b, [1.2, 0.06, 14.6], -Math.PI / 2 - 0.15, { panniers: true });
     jars(b, [0, 1, 2, 3].map((i): V3 => [6.2 + (i % 2) * 0.55, 0.06, 10.2 + (i >> 1) * 0.6]), 0.95);
     tabun(b, [-12.6, 0.06, 12.6], 2, { r: 0.5, lit: true });
-    b.blob(0.9, P.frescoOchre, { at: [-9.2, 0.25, 12.8], stretch: [1.4, 0.6, 1], detail: 0 });
+    b.loose(() => { b.blob(0.9, P.frescoOchre, { at: [-9.2, 0.25, 12.8], stretch: [1.4, 0.6, 1], detail: 0 }); });
   },
 };

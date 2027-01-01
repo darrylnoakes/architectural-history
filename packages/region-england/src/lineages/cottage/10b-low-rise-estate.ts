@@ -199,7 +199,7 @@ export const lowRiseEstate: BuildingDef = {
     }
     b.box(5.0, 0.7, 0.23, yard, { at: [-5.7, 0, 6.85] });
     b.box(2.6, 0.7, 0.23, yard, { at: [5.7, 0, 6.85] });
-    b.box(5.0, 0.4, 0.6, P.hedge, { at: [-5.7, 0, 6.4] });
+    b.lasting(() => b.box(5.0, 0.4, 0.6, P.hedge, { at: [-5.7, 0, 6.4] }));
 
     // ---- the parking court: a row of garages at the back, cars nose in
     monoBlock(b, 10.15, -4.8, 5.5, 3.8, 2.4, '-z', brick, roof);

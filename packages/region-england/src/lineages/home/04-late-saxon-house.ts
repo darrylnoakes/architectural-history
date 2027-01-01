@@ -97,14 +97,18 @@ export const lateSaxonHouse: BuildingDef = {
     b.box(1.3, 0.06, 0.06, P.oakDark, { at: [0.55, 1.45, -6.6], rot: [0, 0, 0.25] });
     // rubbish pit and a stack of firewood
     b.cyl(0.8, 0.05, P.soil, { at: [4.6, 0.01, -1.8], segs: 9, jitter: false });
-    for (let i = 0; i < 3; i++) b.log(0.11, 1.7, tint(P.bark, 0.04 * i), { at: [cx + W / 2 + 0.5, i * 0.19, 3.4 + (i % 2) * 0.1], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.log(0.11, 1.7, tint(P.bark, 0.04 * i), { at: [cx + W / 2 + 0.5, i * 0.19, 3.4 + (i % 2) * 0.1], axis: 'z', segs: 6 });
+    });
 
     // tenement boundaries: wattle fences down both sides and across the back
     tenementSides(b);
     tenementBack(b);
     // a strip of garden behind the house
     for (const x of spread(4, -5.9, -2.6)) b.box(0.5, 0.12, 4.2, P.soil, { at: [x, 0, -5.9] });
-    for (const x of spread(4, -5.9, -2.6)) for (const z of spread(5, -7.8, -4.0)) b.blob(0.16, P.leaf, { at: [x, 0.22, z], detail: 0 });
+    b.lasting(() => {
+      for (const x of spread(4, -5.9, -2.6)) for (const z of spread(5, -7.8, -4.0)) b.blob(0.16, P.leaf, { at: [x, 0.22, z], detail: 0 });
+    });
 
     b.collider(W, L, { at: [cx, 0, zc] });
     b.collider(3.4, 2.8, { at: [wx, 0, wz] });

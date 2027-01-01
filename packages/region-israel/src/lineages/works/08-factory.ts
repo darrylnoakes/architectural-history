@@ -113,19 +113,19 @@ export const factory: BuildingDef = {
 
     // bicycles under a tin roof: each a pair of thin wheels and a frame
     const K = new Bag(), D = new Bag(); boxes(b, [[11.4, 2.0, 18.6, 7.4, 0.08, 2.2]], P.tinSheet, STILL); boxes(b, [[7.9, 0, 18.6, 0.1, 2, 0.1], [11.4, 0, 18.6, 0.1, 2, 0.1], [14.9, 0, 18.6, 0.1, 2, 0.1]], P.steel, STILL);
-    for (let i = 0; i < 6; i++) { const x = 8.6 + i * 1.12; for (const u of [-0.52, 0.52]) for (let k = 0; k < 6; k++) { const q = (j: number): V => [x, 0.42 + Math.cos((j * Math.PI) / 3) * 0.33, 18.6 + u + Math.sin((j * Math.PI) / 3) * 0.33]; K.tri([x, 0.42, 18.6 + u], q(k), q(k + 1)).tri([x, 0.42, 18.6 + u], q(k + 1), q(k)); } D.box(x, 0.5, 18.6, 0.05, 0.4, 0.95); } K.put(b, DARK, STILL); D.put(b, P.shutterBlueLevant, STILL);
+    for (let i = 0; i < 6; i++) { const x = 8.6 + i * 1.12; for (const u of [-0.52, 0.52]) for (let k = 0; k < 6; k++) { const q = (j: number): V => [x, 0.42 + Math.cos((j * Math.PI) / 3) * 0.33, 18.6 + u + Math.sin((j * Math.PI) / 3) * 0.33]; K.tri([x, 0.42, 18.6 + u], q(k), q(k + 1)).tri([x, 0.42, 18.6 + u], q(k + 1), q(k)); } D.box(x, 0.5, 18.6, 0.05, 0.4, 0.95); } b.loose(() => { K.put(b, DARK, STILL); D.put(b, P.shutterBlueLevant, STILL); });
 
     // ---- what the years change, drawn last
     if (!ware) {
       // wagons on the siding, stacks of pipe and block in the yard
-      boxes(b, [[-14, 0.95, -22.9, 8, 2.3, 2.5], [-3.4, 0.95, -22.9, 8, 1.1, 2.5]], P.rust, STILL); boxes(b, [-16.4, -11.6, -5.8, -1].map((x) => [x, 0.24, -22.9, 1.7, 0.72, 1.6] as Bx), P.iron, STILL);
-      const I = new Bag(); for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) I.roll(24 + (i + r / 2) * 1.2, 0.65 + r * 1.03, 2.4, 0.6, 5, 'z', 7); I.put(b, sheet, STILL); boxes(b, [[31, 0.05, 3, 2, 1.6, 3], [31, 0.05, 7, 2, 1.2, 3], [26, 0.05, 8.4, 4, 1.0, 1.6]], P.silicateBrick, STILL);
+      b.loose(() => { boxes(b, [[-14, 0.95, -22.9, 8, 2.3, 2.5], [-3.4, 0.95, -22.9, 8, 1.1, 2.5]], P.rust, STILL); boxes(b, [-16.4, -11.6, -5.8, -1].map((x) => [x, 0.24, -22.9, 1.7, 0.72, 1.6] as Bx), P.iron, STILL); });
+      const I = new Bag(); for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) I.roll(24 + (i + r / 2) * 1.2, 0.65 + r * 1.03, 2.4, 0.6, 5, 'z', 7); b.loose(() => { I.put(b, sheet, STILL); boxes(b, [[31, 0.05, 3, 2, 1.6, 3], [31, 0.05, 7, 2, 1.2, 3], [26, 0.05, 8.4, 4, 1.0, 1.6]], P.silicateBrick, STILL); });
     } else {
       // the warehouse: ribbed steel, a shallow roof, a roller door, a lorry
       const x = 26, z = 3.4, ww = 14.6, d = 13; b.box(ww, 6.4, d, P.cladGrey, { at: [x, 0, z], ...STILL }); new Bag().gable(x - ww / 2 - 0.2, x + ww / 2 + 0.2, z - d / 2 - 0.2, z + d / 2 + 0.2, 6.35, 7.6, 'z').put(b, P.totanBlue, STILL);
       const rib = (len: number, n: number, f: (u: number) => V): [V, number, number][] => Array.from({ length: n - 1 }, (_, i) => [f(-len / 2 + ((i + 1) * len) / n), 0.2, 6.3]), dark = tint(P.cladGrey, -0.07);
       for (const s of [1, -1] as const) { panes(b, rib(ww, 16, (u) => [x + u, 0, z + (s * d) / 2]), s > 0 ? '+z' : '-z', dark); panes(b, rib(d, 14, (u) => [x + (s * ww) / 2, 0, z + u]), s > 0 ? '+x' : '-x', dark); }
-      boxes(b, [[x - 2, 0, z + d / 2 + 0.1, 4.4, 4.4, 0.16]], P.steel, STILL); boxes(b, [[27, 1.0, 18.6, 7, 2.6, 2.4]], P.concreteWhite, STILL); boxes(b, [[22.4, 0.5, 18.6, 1.9, 2.3, 2.3]], P.cladRed, STILL); boxes(b, [[21.42, 1.7, 18.6, 0.06, 0.8, 2]], DARK, STILL); const R = new Bag(); for (const u of [22.4, 27.8, 29.2]) for (const s of [17.5, 19.7]) R.roll(u, 0.5, s, 0.46, 0.3, 'z', 8); R.put(b, DARK, STILL); b.collider(ww, d, { at: [x, 0, z] });
+      boxes(b, [[x - 2, 0, z + d / 2 + 0.1, 4.4, 4.4, 0.16]], P.steel, STILL); b.loose(() => { boxes(b, [[27, 1.0, 18.6, 7, 2.6, 2.4]], P.concreteWhite, STILL); boxes(b, [[22.4, 0.5, 18.6, 1.9, 2.3, 2.3]], P.cladRed, STILL); boxes(b, [[21.42, 1.7, 18.6, 0.06, 0.8, 2]], DARK, STILL); }); const R = new Bag(); for (const u of [22.4, 27.8, 29.2]) for (const s of [17.5, 19.7]) R.roll(u, 0.5, s, 0.46, 0.3, 'z', 8); b.loose(() => { R.put(b, DARK, STILL); }); b.collider(ww, d, { at: [x, 0, z] });
     }
     if (sun) {
       const V0 = new Bag(), U = new Bag(), k = UP / (T - 0.15); for (let i = 0; i < 6; i++) { const n = Z0 + i * T + 0.15, y = (z: number) => y0 + UP - (z - n) * k + 0.14, za = n + 0.7, zb = n + T - 0.9; const e1 = open ? CUT - 0.6 : X1 - 1; for (let x = X0 + 1; x < e1 - 1; x += 7.8) { const q = Math.min(e1, x + 7.4); V0.quad([x, y(zb), zb], [q, y(zb), zb], [q, y(za), za], [x, y(za), za]); for (let u = 1; u < 4; u++) { const m = x + ((q - x) * u) / 4; U.quad([m - 0.04, y(zb) + 0.02, zb], [m + 0.04, y(zb) + 0.02, zb], [m + 0.04, y(za) + 0.02, za], [m - 0.04, y(za) + 0.02, za]); } } }

@@ -78,11 +78,13 @@ export const gunsmith: BuildingDef = {
     worker(b, [fx + 2.6, 0.05, fz + 0.7], -Math.PI / 2, P.norenIndigo, { bow: 0.25 });
     worker(b, [fx + 1.8, 0.05, fz + 1.7], Math.PI, P.norenBrown, { bow: 0.25 });
     // the stock-carver's bench, and barrels racked along the back wall
-    b.box(2.6, 0.45, 0.7, P.hinokiAged, { at: [s.x + 2.6, 0.05, back + 2.2] });
-    for (const z of [-0.15, 0.15]) b.box(1.25, 0.12, 0.09, P.keyaki, { at: [s.x + 2.6, 0.5, back + 2.2 + z] });
+    b.loose(() => {
+      b.box(2.6, 0.45, 0.7, P.hinokiAged, { at: [s.x + 2.6, 0.05, back + 2.2] });
+      for (const z of [-0.15, 0.15]) b.box(1.25, 0.12, 0.09, P.keyaki, { at: [s.x + 2.6, 0.5, back + 2.2 + z] });
+    });
     worker(b, [s.x + 2.6, 0.05, back + 3.0], Math.PI, P.wattle, { seated: true, bow: 0.25 });
     for (const y of [0.9, 1.9]) b.box(5.2, 0.08, 0.16, wood, { at: [s.x + 0.4, y, back + 0.3] });
-    for (const x of linspace(13, -2, 2.8)) b.beam([s.x + x, 0.75, back + 0.5], [s.x + x, 2.15, back + 0.33], 0.055, 0.055, P.iron, { jitter: false });
+    b.loose(() => { for (const x of linspace(13, -2, 2.8)) b.beam([s.x + x, 0.75, back + 0.5], [s.x + x, 2.15, back + 0.33], 0.055, 0.055, P.iron, { jitter: false }); });
 
     // ---- the dwelling, a little taller, with its lattice and a lifted door curtain
     const h = HOUSE;
@@ -94,7 +96,7 @@ export const gunsmith: BuildingDef = {
     for (const z of linspace(4, back + 0.1, FRONT - 0.1)) b.box(0.12, h.h, 0.17, wood, { at: [h.x + h.w / 2, 0, z] });
     for (const y of [0, 2.45, h.h - 0.2]) for (const z of [FRONT, back]) b.box(h.w, 0.17, 0.14, wood, { at: [h.x, y, z] });
     b.box(1.75, 2.05, 0.05, P.black, { at: [h.x + 3.45, 0.15, FRONT + 0.02], jitter: false });
-    b.noren(1.7, 0.7, P.norenIndigo, { at: [h.x + 3.45, 1.7, FRONT + 0.12], facing: '+z', crest: 'diamond' });
+    b.loose(() => b.noren(1.7, 0.7, P.norenIndigo, { at: [h.x + 3.45, 1.7, FRONT + 0.12], facing: '+z', crest: 'diamond' }));
     for (const x of [-3.5, -1.2]) {
       b.lattice(2.1, 1.65, wood, { at: [h.x + x, 0.72, FRONT + 0.06], facing: '+z', preset: 'koshi' });
       b.box(2.1, 0.55, 0.08, P.sugiBoard, { at: [h.x + x, 0.17, FRONT + 0.05] });
@@ -168,10 +170,10 @@ export const gunsmith: BuildingDef = {
     b.box(3.6, 1.9, 2.6, P.sugiBoard, { at: [-12.6, 0, -2.4] }); // the charcoal shed
     b.beam([-12.6, 2.2, -4.0], [-12.6, 1.8, -0.7], 4.2, 0.08, P.kokera);
     b.panel(1.4, 1.5, P.black, { at: [-12.6, 0, -1.1], facing: '+z' });
-    b.cone(0.9, 0.55, 0x2b2928, { at: [-10, 0, -0.6], segs: 7 });
+    b.loose(() => { b.cone(0.9, 0.55, 0x2b2928, { at: [-10, 0, -0.6], segs: 7 }); });
     b.sym((q) => b.beam([-4.5 + q * 1.1, 0, -3], [-4.5 + q * 1.1, 1.1, -3], 0.1, 0.1, wood));
     b.box(2.4, 0.08, 0.1, wood, { at: [-4.5, 1.05, -3] });
-    for (const x of linspace(7, -0.95, 0.95)) b.beam([-4.5 + x, 0, -2.55], [-4.5 + x, 1.35, -3.05], 0.055, 0.055, P.iron, { jitter: false });
+    b.loose(() => { for (const x of linspace(7, -0.95, 0.95)) b.beam([-4.5 + x, 0, -2.55], [-4.5 + x, 1.35, -3.05], 0.055, 0.055, P.iron, { jitter: false }); });
     b.tree(5.5, { at: [0.6, 0, -5.6] });
     b.tree(1.2, { at: [8.4, 0, 1.8], kind: 'bush' });
 

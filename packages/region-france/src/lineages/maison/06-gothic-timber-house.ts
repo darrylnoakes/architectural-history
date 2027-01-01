@@ -110,7 +110,7 @@ function shop(b: Builder, cx: number, shut: number, wares: number[], glazed: boo
   b.box(3.4, 0.08, 0.75, shut, { at: [sx, 0.8, Z0 + 0.42], jitter: false });
   b.sym((s) => b.box(0.08, 0.8, 0.08, shut, { at: [sx + s * 1.55, 0, Z0 + 0.72], jitter: false }));
   b.group({ at: [sx, 2.52, Z0 + 0.06], rot: [-1.15, 0, 0] }, () => b.box(3.4, 0.06, 0.85, shut, { at: [0, 0, 0.42], jitter: false }));
-  wares.forEach((c, i) => b.box(0.45, 0.2, 0.4, c, { at: [sx - 1.3 + i * 0.65, 0.88, Z0 + 0.45], jitter: false }));
+  b.loose(() => { wares.forEach((c, i) => b.box(0.45, 0.2, 0.4, c, { at: [sx - 1.3 + i * 0.65, 0.88, Z0 + 0.45], jitter: false })); });
 }
 
 export const gothicTimberHouse: BuildingDef = {

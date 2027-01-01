@@ -109,14 +109,16 @@ export function boards(b: Builder, w: number, h: number, at: Vec3, facing: Facin
 
 /** A small boat: a wooden hull with a hood of bamboo matting (a wupeng boat), nose toward local +X. */
 export function boat(b: Builder, at: Vec3, rotY: number, len = 5.2, hood = true): void {
-  const wood = tint(P.tungOilWood, -0.08);
-  b.group({ at, rotY }, () => {
-    const hw = 0.75;
-    // the hull: a flat-bottomed punt, pointed and raised at both ends
-    b.extrude([[-len / 2, 0.45], [-len / 2 + 0.7, 0], [len / 2 - 0.7, 0], [len / 2, 0.45], [len / 2 - 0.15, 0.5], [-len / 2 + 0.15, 0.5]], hw * 2, wood, { jitter: false });
-    b.box(len - 1.5, 0.06, hw * 2 - 0.12, tint(wood, -0.15), { at: [0, 0.4, 0], jitter: false });
-    if (hood) b.vault(hw * 2 - 0.1, 1.6, tint(P.reed, -0.25), { at: [-0.3, 0.42, 0], axis: 'x', squash: 0.9, segs: 6 });
-    b.beam([len / 2 - 0.4, 0.5, 0], [len / 2 + 0.9, 1.6, 0.0], 0.05, 0.05, P.bamboo);
+  return b.loose(() => {
+    const wood = tint(P.tungOilWood, -0.08);
+    b.group({ at, rotY }, () => {
+      const hw = 0.75;
+      // the hull: a flat-bottomed punt, pointed and raised at both ends
+      b.extrude([[-len / 2, 0.45], [-len / 2 + 0.7, 0], [len / 2 - 0.7, 0], [len / 2, 0.45], [len / 2 - 0.15, 0.5], [-len / 2 + 0.15, 0.5]], hw * 2, wood, { jitter: false });
+      b.box(len - 1.5, 0.06, hw * 2 - 0.12, tint(wood, -0.15), { at: [0, 0.4, 0], jitter: false });
+      if (hood) b.vault(hw * 2 - 0.1, 1.6, tint(P.reed, -0.25), { at: [-0.3, 0.42, 0], axis: 'x', squash: 0.9, segs: 6 });
+      b.beam([len / 2 - 0.4, 0.5, 0], [len / 2 + 0.9, 1.6, 0.0], 0.05, 0.05, P.bamboo);
+    });
   });
 }
 
@@ -142,36 +144,44 @@ export function hebu(b: Builder, x: number, zEdge: number, o: { boat?: boolean; 
 
 /** A round clay pot or jar standing on `at`. */
 export function jar(b: Builder, at: Vec3, r = 0.3, color: number = P.terracotta): void {
-  b.lathe([[r * 0.6, 0], [r, r * 0.6], [r * 0.95, r * 1.3], [r * 0.55, r * 1.6], [r * 0.6, r * 1.75], [0, r * 1.75]], color, { at, segs: 7 });
+  return b.loose(() => {
+    b.lathe([[r * 0.6, 0], [r, r * 0.6], [r * 0.95, r * 1.3], [r * 0.55, r * 1.6], [r * 0.6, r * 1.75], [0, r * 1.75]], color, { at, segs: 7 });
+  });
 }
 
 /** A black pig, nose toward local +X. */
 export function pig(b: Builder, at: Vec3, rotY: number): void {
-  const c = 0x2c2826;
-  b.group({ at, rotY }, () => {
-    b.box(0.9, 0.42, 0.45, c, { at: [0, 0.22, 0] });
-    b.box(0.3, 0.3, 0.32, c, { at: [0.55, 0.3, 0] });
-    for (const x of [-0.3, 0.3]) for (const z of [-0.14, 0.14]) b.box(0.1, 0.22, 0.1, c, { at: [x, 0, z], jitter: false });
+  return b.loose(() => {
+    const c = 0x2c2826;
+    b.group({ at, rotY }, () => {
+      b.box(0.9, 0.42, 0.45, c, { at: [0, 0.22, 0] });
+      b.box(0.3, 0.3, 0.32, c, { at: [0.55, 0.3, 0] });
+      for (const x of [-0.3, 0.3]) for (const z of [-0.14, 0.14]) b.box(0.1, 0.22, 0.1, c, { at: [x, 0, z], jitter: false });
+    });
   });
 }
 
 /** A hen. */
 export function hen(b: Builder, at: Vec3, rotY: number, color = 0xa8743c): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.3, 0.22, 0.18, color, { at: [0, 0.12, 0] });
-    b.box(0.1, 0.16, 0.1, color, { at: [0.16, 0.3, 0] });
-    b.box(0.04, 0.05, 0.04, P.postRed, { at: [0.18, 0.46, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.3, 0.22, 0.18, color, { at: [0, 0.12, 0] });
+      b.box(0.1, 0.16, 0.1, color, { at: [0.16, 0.3, 0] });
+      b.box(0.04, 0.05, 0.04, P.postRed, { at: [0.18, 0.46, 0], jitter: false });
+    });
   });
 }
 
 /** Rows of a vegetable plot: dark soil with green rows along Z. */
 export function vegetables(b: Builder, x: number, z: number, w: number, d: number, rows = 0): void {
-  b.box(w, 0.1, d, P.soil, { at: [x, 0, z], jitter: false });
-  const n = rows || Math.max(2, Math.round(w / 0.75));
-  for (let i = 0; i < n; i++) {
-    const t = -0.5 + (i + 0.5) / n;
-    b.box(0.32, 0.22, d - 0.4, i % 3 === 1 ? P.leafDark : P.leaf, { at: [x + t * w, 0.1, z] });
-  }
+  return b.lasting(() => {
+    b.box(w, 0.1, d, P.soil, { at: [x, 0, z], jitter: false });
+    const n = rows || Math.max(2, Math.round(w / 0.75));
+    for (let i = 0; i < n; i++) {
+      const t = -0.5 + (i + 0.5) / n;
+      b.box(0.32, 0.22, d - 0.4, i % 3 === 1 ? P.leafDark : P.leaf, { at: [x + t * w, 0.1, z] });
+    }
+  });
 }
 
 /** A tiled cap on a wall running along Z (the kit's `coping` runs along X). */
@@ -246,32 +256,38 @@ function mix2(a: number, c: number): number {
 
 /** A coal stove for honeycomb briquettes, with a kettle on it, standing on `at`. */
 export function stove(b: Builder, at: Vec3): void {
-  b.cyl(0.2, 0.55, tint(P.iron, 0.1), { at, segs: 7, jitter: false });
-  b.cyl(0.13, 0.16, P.aluminium, { at: [at[0], at[1] + 0.55, at[2]], segs: 6, rTop: 0.08, jitter: false });
+  return b.loose(() => {
+    b.cyl(0.2, 0.55, tint(P.iron, 0.1), { at, segs: 7, jitter: false });
+    b.cyl(0.13, 0.16, P.aluminium, { at: [at[0], at[1] + 0.55, at[2]], segs: 6, rTop: 0.08, jitter: false });
+  });
 }
 
 /** A bamboo pole of washing from p0 to p1 (both at the pole's height), with a few garments hanging. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n = 4): void {
-  b.beam(p0, p1, 0.05, 0.05, P.bamboo, { jitter: false });
-  const cols = [P.doorBlue, P.white, 0x5d6a78, tint(P.doorBlue, 0.15), 0x7a5a4a, P.cream];
-  const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.7) / (n + 0.4);
-    const x = p0[0] + (p1[0] - p0[0]) * t;
-    const y = p0[1] + (p1[1] - p0[1]) * t;
-    const z = p0[2] + (p1[2] - p0[2]) * t;
-    const h = 0.55 + (i % 3) * 0.2;
-    b.box(0.03, h, 0.5, cols[(i * 7 + Math.round(x * 3)) % cols.length], { at: [x, y - h, z], rotY: yaw, jitter: false });
-  }
+  return b.loose(() => {
+    b.beam(p0, p1, 0.05, 0.05, P.bamboo, { jitter: false });
+    const cols = [P.doorBlue, P.white, 0x5d6a78, tint(P.doorBlue, 0.15), 0x7a5a4a, P.cream];
+    const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.7) / (n + 0.4);
+      const x = p0[0] + (p1[0] - p0[0]) * t;
+      const y = p0[1] + (p1[1] - p0[1]) * t;
+      const z = p0[2] + (p1[2] - p0[2]) * t;
+      const h = 0.55 + (i % 3) * 0.2;
+      b.box(0.03, h, 0.5, cols[(i * 7 + Math.round(x * 3)) % cols.length], { at: [x, y - h, z], rotY: yaw, jitter: false });
+    }
+  });
 }
 
 /** A black upright bicycle (a Flying Pigeon), leaning on its stand, facing local +X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number): void {
-  const c = 0x1f2124;
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, -0.02], axis: 'z', segs: 6, jitter: false });
-    b.beam([-0.55, 0.33, 0], [0.1, 0.85, 0], 0.04, 0.04, c, { jitter: false });
-    b.beam([-0.15, 0.85, 0], [0.55, 0.33, 0], 0.04, 0.04, c, { jitter: false });
-    b.box(0.05, 0.05, 0.5, c, { at: [0.45, 1.0, 0], jitter: false });
+  return b.loose(() => {
+    const c = 0x1f2124;
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, -0.02], axis: 'z', segs: 6, jitter: false });
+      b.beam([-0.55, 0.33, 0], [0.1, 0.85, 0], 0.04, 0.04, c, { jitter: false });
+      b.beam([-0.15, 0.85, 0], [0.55, 0.33, 0], 0.04, 0.04, c, { jitter: false });
+      b.box(0.05, 0.05, 0.5, c, { at: [0.45, 1.0, 0], jitter: false });
+    });
   });
 }

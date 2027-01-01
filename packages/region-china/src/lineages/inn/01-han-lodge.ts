@@ -132,7 +132,7 @@ export const hanLodge: BuildingDef = {
     });
     // stalls: a manger along the back wall, two horses, straw
     b.box(0.5, 0.6, SL - 0.6, tint(wood, -0.1), { at: [-WX + WT + 0.3, 0, szc] });
-    b.box(SW - 0.4, 0.06, SL - 0.4, P.thatch, { at: [sx - 0.05, 0, szc], jitter: false });
+    b.loose(() => { b.box(SW - 0.4, 0.06, SL - 0.4, P.thatch, { at: [sx - 0.05, 0, szc], jitter: false }); });
     horse(b, [sx - 0.2, 0, szc - 1.6], -Math.PI / 2, b.pick([0x7a5a3a, 0x5a4232, 0x9a7a58]));
     horse(b, [sx - 0.2, 0, szc + 1.4], -Math.PI / 2, b.pick([0x4a3a2e, 0x8a6a4a]));
     b.box(0.12, 0.12, SL, wood, { at: [sx + SW / 2 - 0.1, 0.9, szc] });

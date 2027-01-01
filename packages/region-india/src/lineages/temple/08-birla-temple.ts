@@ -41,7 +41,9 @@ export const birlaTemple: BuildingDef = {
       crown(b, 0.3, red, [s * 4.2, 6.85, 29.2], P.kalashGold, 6);
       b.box(1.9, 1.9, 0.08, P.castIron, { at: [s * 2.5, 0.15, 29.0] });
       b.box(13.6, 0.09, 20, lawn, { at: [s * 13.2, 0, 17.6] });
-      for (let i = 0; i < 3; i++) b.blob(0.8, P.leaf, { at: [s * 5.4, 0.55, 12 + i * 6.4], stretch: [1.2, 0.8, 1.2], detail: 0 });
+      b.lasting(() => {
+        for (let i = 0; i < 3; i++) b.blob(0.8, P.leaf, { at: [s * 5.4, 0.55, 12 + i * 6.4], stretch: [1.2, 0.8, 1.2], detail: 0 });
+      });
       b.box(2.2, 0.45, 0.6, white, { at: [s * 8.4, 0, 21] });
       lamp(b, 'gas', [s * 4.4, 0, 8.6], 0);
     });
@@ -52,7 +54,9 @@ export const birlaTemple: BuildingDef = {
       J.box(-0.22, 0.22, -0.4, 0.35, z - 0.22, z + 0.22);
     }
     J.put(b, white);
-    for (const z of [14.6, 17.5, 20.4]) b.cone(0.16, 1.5, tint(P.water, 0.22), { at: [0, 0.35, z], segs: 5 });
+    b.loose(() => {
+      for (const z of [14.6, 17.5, 20.4]) b.cone(0.16, 1.5, tint(P.water, 0.22), { at: [0, 0.35, z], segs: 5 });
+    });
     neem(b, 9, [16.6, 0, 22.6], { seed: 5 });
     neem(b, 8, [-15.8, 0, 21.4], { seed: 9 });
     b.tree(6, { at: [-9.5, 0, 25.4], kind: 'cypress' }).tree(6, { at: [9.5, 0, 25.4], kind: 'cypress' });
@@ -165,7 +169,7 @@ export const birlaTemple: BuildingDef = {
     // a drinking-water stand and a shoe rack by the steps
     b.box(2.6, 1.5, 0.8, white, { at: [9.4, 0, 8.6] });
     b.box(2.8, 0.14, 1.0, red, { at: [9.4, 1.5, 8.6] });
-    b.box(3.4, 1.2, 0.5, P.oakDark, { at: [-9.4, 0, 8.6] });
+    b.loose(() => b.box(3.4, 1.2, 0.5, P.oakDark, { at: [-9.4, 0, 8.6] }));
 
     // ---- night: lit hall, a string of bulbs round the eaves, a lamp on the summit
     const L = new Bag();

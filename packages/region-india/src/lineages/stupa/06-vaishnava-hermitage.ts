@@ -3,22 +3,24 @@ import { Tri } from './shared';
 
 /** A kadamba or tamal: a straight dark stem and a dense round crown in two or three masses. */
 function groveTree(b: Builder, x: number, z: number, h: number, dark: boolean, flowers = false) {
-  const leaf = dark ? mix(P.leafDark, P.cypress, 0.5) : P.leafDark;
-  b.group({ at: [x, 0, z] }, () => {
-    b.cyl(h * 0.032, h * 0.5, dark ? P.lacquerBlack : P.bark, { rTop: h * 0.022, segs: 6 });
-    b.blob(h * 0.27, leaf, { at: [0, h * 0.66, 0], stretch: [1.1, 0.95, 1.1] });
-    b.blob(h * 0.18, tint(leaf, 0.04), { at: [h * 0.15, h * 0.52, h * 0.08], detail: 0 });
-    b.blob(h * 0.17, tint(leaf, -0.02), { at: [-h * 0.14, h * 0.56, -h * 0.1], detail: 0 });
-    if (flowers) {
-      // the round orange flower-heads of the kadamba
-      const T = new Tri();
-      for (let i = 0; i < 12; i++) {
-        const a = i * 2.4, y = h * (0.58 + 0.018 * i), r = h * 0.295 * Math.sqrt(Math.max(0.1, 1 - ((y / h - 0.66) / 0.27) ** 2));
-        const s = 0.11, px = Math.sin(a) * r, pz = Math.cos(a) * r;
-        T.box(px - s, px + s, y - s, y + s, pz - s, pz + s, true);
+  return b.lasting(() => {
+    const leaf = dark ? mix(P.leafDark, P.cypress, 0.5) : P.leafDark;
+    b.group({ at: [x, 0, z] }, () => {
+      b.cyl(h * 0.032, h * 0.5, dark ? P.lacquerBlack : P.bark, { rTop: h * 0.022, segs: 6 });
+      b.blob(h * 0.27, leaf, { at: [0, h * 0.66, 0], stretch: [1.1, 0.95, 1.1] });
+      b.blob(h * 0.18, tint(leaf, 0.04), { at: [h * 0.15, h * 0.52, h * 0.08], detail: 0 });
+      b.blob(h * 0.17, tint(leaf, -0.02), { at: [-h * 0.14, h * 0.56, -h * 0.1], detail: 0 });
+      if (flowers) {
+        // the round orange flower-heads of the kadamba
+        const T = new Tri();
+        for (let i = 0; i < 12; i++) {
+          const a = i * 2.4, y = h * (0.58 + 0.018 * i), r = h * 0.295 * Math.sqrt(Math.max(0.1, 1 - ((y / h - 0.66) / 0.27) ** 2));
+          const s = 0.11, px = Math.sin(a) * r, pz = Math.cos(a) * r;
+          T.box(px - s, px + s, y - s, y + s, pz - s, pz + s, true);
+        }
+        T.put(b, P.marigold);
       }
-      T.put(b, P.marigold);
-    }
+    });
   });
 }
 
@@ -78,13 +80,15 @@ export const vaishnavaHermitage: BuildingDef = {
     b.cyl(3.5, 0.12, tint(red, 0.05), { at: [0, 0.7, 4], segs: 20 });
     b.stairs(1.5, 0.55, 0.7, 2, red, { at: [0, 0, 7.6] });
     b.box(0.7, 0.75, 0.7, P.chunam, { at: [0, 0.82, 4] });
-    b.blob(0.36, P.leaf, { at: [0, 1.75, 4], detail: 0 });
+    b.lasting(() => b.blob(0.36, P.leaf, { at: [0, 1.75, 4], detail: 0 }));
     b.deck(5, 5, 0.82, { at: [0, 0, 4] });
     b.box(0.13, 0.1, 0.13, P.windowLit, { at: [0.55, 0.82, 4.2], jitter: false });
     b.light([0.6, 0.83, 4.3], 2.6, 0xffa850);
     b.group({ at: [-1.4, 0.82, 3.2] }, () => {
-      b.log(0.17, 0.6, P.sindoor, { segs: 7 }); // a drum left on a mat
-      b.box(1.7, 0.03, 1.1, P.rushMat);
+      b.loose(() => {
+        b.log(0.17, 0.6, P.sindoor, { segs: 7 }); // a drum left on a mat
+        b.box(1.7, 0.03, 1.1, P.rushMat);
+      });
     });
 
     // ---- the shrine: a stone room, a flat roof, a deep eave, a cusped door
@@ -106,10 +110,12 @@ export const vaishnavaHermitage: BuildingDef = {
       b.collider(5.2, 4.2, { at: [0, 0, -12.1] });
     });
     // a pennant on a bamboo beside the shrine
-    b.beam([3.3, 0.8, -8.6], [3.3, 6.8, -8.6], 0.07, 0.07, P.bamboo);
-    const flag = new Tri();
-    flag.tri([3.33, 6.7, -8.6], [3.33, 5.8, -8.6], [4.9, 6.15, -8.45]);
-    flag.put(b, P.saffron);
+    b.loose(() => {
+      b.beam([3.3, 0.8, -8.6], [3.3, 6.8, -8.6], 0.07, 0.07, P.bamboo);
+      const flag = new Tri();
+      flag.tri([3.33, 6.7, -8.6], [3.33, 5.8, -8.6], [4.9, 6.15, -8.45]);
+      flag.put(b, P.saffron);
+    });
 
     // ---- the guru's memorial
     b.group({ at: [9.6, 0, 7.6] }, () => {
@@ -128,12 +134,12 @@ export const vaishnavaHermitage: BuildingDef = {
       b.cyl(0.85, 0.02, P.lacquerBlack, { at: [0, 0.3, 0], segs: 14, jitter: false });
       b.sym((s) => b.box(0.2, 2.1, 0.25, red, { at: [s * 1.3, 0.2, 0] }));
       b.beam([-1.5, 2.2, 0], [1.5, 2.2, 0], 0.13, 0.13, P.oakDark);
-      b.sphere(0.18, P.kalashGold, { at: [1.6, 0.42, 0.9], segs: 6 });
+      b.loose(() => b.sphere(0.18, P.kalashGold, { at: [1.6, 0.42, 0.9], segs: 6 }));
       b.collider(2.3, 2.3, { at: [9.4, 0, -4.6] });
     });
     // a cooking place and wood pile, and the community's cow
     b.box(1.4, 0.35, 0.8, mud, { at: [9.8, 0, -11.4] });
-    b.log(0.28, 1.6, P.bark, { at: [11.6, 0, -13.6], segs: 6 });
+    b.loose(() => b.log(0.28, 1.6, P.bark, { at: [11.6, 0, -13.6], segs: 6 }));
     b.box(4.6, 0.05, 3.6, P.dungFloor, { at: [9.8, 0, -12] });
     cow(b, [11.2, 0, 1.4], -2.2, { lying: true, color: 0xe6e1d6 });
     charpoy(b, [-6.3, 0, -3.2], Math.PI / 2);

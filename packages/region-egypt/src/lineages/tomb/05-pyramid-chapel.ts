@@ -45,9 +45,11 @@ export const pyramidChapel: BuildingDef = {
     pit(b, [0, 5.4], 1.3, 2.1, 3.4, { wall: tint(P.mudBrickEgypt, 0.02), floor: tint(P.desertGravel, -0.12), apron: tint(mud, -0.02), lift: 0.16 });
     // a kerb of stones, the poles and rope for letting down, and the slab that will close it
     boxes(b, [[-0.8, 0.14, 5.4, 0.28, 0.16, 2.6], [0.8, 0.14, 5.4, 0.28, 0.16, 2.6], [0, 0.14, 6.6, 1.35, 0.16, 0.28], [0, 0.14, 4.2, 1.35, 0.16, 0.28]], P.thebanLimestone);
-    b.beam([-1.3, 0.38, 5.1], [1.3, 0.38, 5.1], 0.13, 0.13, P.palmLog);
-    b.beam([-1.3, 0.38, 5.9], [1.3, 0.38, 5.9], 0.13, 0.13, P.palmLog);
-    b.beam([0.1, 0.4, 5.1], [0.1, -3.2, 5.2], 0.04, 0.04, P.reedMat);
+    b.loose(() => {
+      b.beam([-1.3, 0.38, 5.1], [1.3, 0.38, 5.1], 0.13, 0.13, P.palmLog);
+      b.beam([-1.3, 0.38, 5.9], [1.3, 0.38, 5.9], 0.13, 0.13, P.palmLog);
+      b.beam([0.1, 0.4, 5.1], [0.1, -3.2, 5.2], 0.04, 0.04, P.reedMat);
+    });
     b.box(1.5, 0.14, 0.95, P.thebanLimestone, { at: [2.9, 0.14, 6.6], rotY: 0.3 });
 
     // the chapel: a vaulted room in a plain leaning block, a porch of two papyrus columns before it
@@ -66,11 +68,13 @@ export const pyramidChapel: BuildingDef = {
     boxes(b, [[0, 0.08, 1.7, 1.0, 0.42, 0.65]], P.silsilaSandstone);
     const J = new Bag();
     for (const [x, z] of [[-1.0, 1.5], [-1.35, 1.75], [1.0, 1.55], [3.8, 11.6], [3.4, 11.9], [3.75, 12.2]]) jar(J, 0.18, 0.62, [x, 0.08, z]);
-    J.put(b, P.terracotta);
+    b.loose(() => J.put(b, P.terracotta));
     for (const x of [-3.4, 3.4]) {
-      b.cyl(0.5, 0.35, P.nileMud, { at: [x, 0.05, 2.7], segs: 8, rTop: 0.55 });
-      b.cyl(0.06, 1.0, P.bark, { at: [x, 0.35, 2.7], segs: 5 });
-      b.blob(0.62, P.papyrusGreen, { at: [x, 1.65, 2.7], stretch: [1, 1.1, 1] });
+      b.lasting(() => {
+        b.cyl(0.5, 0.35, P.nileMud, { at: [x, 0.05, 2.7], segs: 8, rTop: 0.55 });
+        b.cyl(0.06, 1.0, P.bark, { at: [x, 0.35, 2.7], segs: 5 });
+        b.blob(0.62, P.papyrusGreen, { at: [x, 1.65, 2.7], stretch: [1, 1.1, 1] });
+      });
     }
     oilLamp(b, [0, 0.5, 1.7], 3.4);
 

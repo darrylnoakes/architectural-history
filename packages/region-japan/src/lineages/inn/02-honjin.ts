@@ -89,7 +89,7 @@ export const honjin: BuildingDef = {
     b.box(5.4, 0.24, 0.2, wood, { at: [gx, 2.85, fz + 2.7] });
     b.chidori(6.2, 5.6, 1.9, roofC, { at: [gx, 3.12, fz + 1.4], barge: wood, bargeH: 0.26, wall: plaster, grid: wood, soffit: dark, ridge: ridgeC, sag: 0.18, recess: 0.6 });
     // the lord's curtain with a crest across the porch while he is here
-    if (!office) b.noren(4.5, 0.75, P.norenIndigo, { at: [gx, 2.05, fz + 2.62], crest: 'diamond', panels: 6 });
+    if (!office) b.loose(() => b.noren(4.5, 0.75, P.norenIndigo, { at: [gx, 2.05, fz + 2.62], crest: 'diamond', panels: 6 }));
     if (!b.since(1870)) palanquin(b, [-10.9, 0.05, 21.6], 0.1);
     b.sym((s) => lantern(b, [gx + s * 1.95, 2.75, fz + 2.85], { h: 0.62, pool: 2.6 }));
 
@@ -132,9 +132,11 @@ export const honjin: BuildingDef = {
     b.box(0.1, 0.22, 3.9, P.lacquerBlack, { at: [jx + 0.38, jf - 0.05, jz - 1.55], ...Q });
     b.box(3.6, 0.22, 0.1, P.lacquerBlack, { at: [jx + 2.2, jf - 0.05, jz + 0.42], ...Q });
     b.box(0.06, 1.9, 2.4, P.jurakuWall, { at: [jx + jw / 2 - 0.1, jf + 0.25, jz - 1.9], ...Q });
-    b.box(0.04, 1.1, 0.5, P.white, { at: [jx + jw / 2 - 0.16, jf + 0.8, jz - 1.9], ...Q });
-    b.box(0.7, 0.1, 0.7, P.doorRed, { at: [jx + 2.0, jf + 0.15, jz - 1.8], ...Q });
-    for (let i = 0; i < 4; i++) b.box(0.62, 1.3, 0.04, P.gold, { at: [jx + 0.9 + i * 0.58, jf - 0.04, jz + 2.9], rotY: i % 2 ? 0.45 : -0.45, ...Q });
+    b.loose(() => {
+      b.box(0.04, 1.1, 0.5, P.white, { at: [jx + jw / 2 - 0.16, jf + 0.8, jz - 1.9], ...Q });
+      b.box(0.7, 0.1, 0.7, P.doorRed, { at: [jx + 2.0, jf + 0.15, jz - 1.8], ...Q });
+      for (let i = 0; i < 4; i++) b.box(0.62, 1.3, 0.04, P.gold, { at: [jx + 0.9 + i * 0.58, jf - 0.04, jz + 2.9], rotY: i % 2 ? 0.45 : -0.45, ...Q });
+    });
     if (!b.cutaway) b.curvedRoof(jw, jd, 2.9, roofC, { at: [jx, jp, jz], ...roof, overhang: 1.5, drop: 0.45, barge: undefined });
     else for (const z of [jz - jd / 2, jz, jz + jd / 2]) b.box(jw + 0.4, 0.2, 0.16, wood, { at: [jx, jp - 0.1, z] });
 
@@ -148,7 +150,7 @@ export const honjin: BuildingDef = {
     b.box(hw, 0.14, 0.3, P.ishigaki, { at: [hx, 0, hz1 + 0.05] });
     for (const [x, w] of [[-5.15, 2.7], [-2.4, 2.4], [2.5, 2.6], [5.25, 2.5]] as const) screens(b, w, 2.1, P.bengara, [hx + x, 0.16, hz1 + 0.02], '+z', { leaves: 2, cells: [9, 1], pane: P.shojiPaper, lower: 0.2, bar: 0.045 });
     b.panel(2.0, 2.2, P.black, { at: [hx, 0.1, hz1], depth: 0.03 });
-    b.noren(1.9, 0.75, P.norenBrown, { at: [hx, 1.55, hz1 + 0.1], crest: 'ring' });
+    b.loose(() => b.noren(1.9, 0.75, P.norenBrown, { at: [hx, 1.55, hz1 + 0.1], crest: 'ring' }));
     for (const x of [-4.6, -1.6, 1.6, 4.6]) slotWindow(b, 1.7, 0.62, [hx + x, 3.42, hz1 + 0.04], '+z');
     lantern(b, [hx - 1.45, 2.45, hz1 + 0.55], { h: 0.7, pool: 2.6 });
     // link between the two halves on the road side of the entrance court

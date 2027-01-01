@@ -205,7 +205,7 @@ function serviceYard(b: Builder, brick: number, pink: number, dome: number, mud:
   barrel(b, 'z', 7, z0, Z0, 3, 6, 1.3, dome, { lid: true, n: 8 });
   bx(b, 5.4, 8.6, 0, 2.4, -7.4, Z0, tint(brick, -0.08), Q);
   arches(b, [[0, 0.1, 1.2, 1.3]], 'round', P.black, [7, 0, -7.4], '-z', 0.03);
-  b.cone(0.42, 0.75, 0xe58a3c, { at: [7, 0.12, -7.55], segs: 6, glow: true, ...Q });
+  b.loose(() => b.cone(0.42, 0.75, 0xe58a3c, { at: [7, 0.12, -7.55], segs: 6, glow: true, ...Q }));
   b.light([7, 0.05, -9.2], 4, 0xff9440);
   b.sym((s) => {
     bx(b, 7 + s * 3.4 - 0.4, 7 + s * 3.4 + 0.4, 0, 9.4, Z0 - 0.7, Z0, brick, Q);
@@ -214,10 +214,12 @@ function serviceYard(b: Builder, brick: number, pink: number, dome: number, mud:
   // the wood store: a palm-log shed with bundles of thorn wood and reeds, and a heap of chaff
   for (const x of [4.6, 7.8, 11, 14.2]) for (const z of [-16.8, -13.7]) b.cyl(0.13, z < -15 ? 2.7 : 2.4, P.palmLog, { at: [x, 0, z], segs: 6, ...Q });
   b.beam([9.4, 2.75, -17.2], [9.4, 2.4, -13.2], 10.4, 0.18, P.reedMat);
-  bx(b, 4.9, 9.4, 0, 1.5, -16.7, -14.9, P.bark, Q);
-  for (let i = 0; i < 7; i++) b.log(0.24, 1.7, i % 2 ? P.bark : P.palmLog, { at: [5.2 + i * 0.62, 1.5, -15.8], axis: 'z', segs: 6 });
-  bx(b, 10, 13.8, 0, 1.1, -16.7, -15, P.reedMat);
-  bx(b, 10.4, 13.4, 1.1, 1.9, -16.5, -15.2, tint(P.reedMat, -0.05));
+  b.loose(() => bx(b, 4.9, 9.4, 0, 1.5, -16.7, -14.9, P.bark, Q));
+  b.loose(() => {
+    for (let i = 0; i < 7; i++) b.log(0.24, 1.7, i % 2 ? P.bark : P.palmLog, { at: [5.2 + i * 0.62, 1.5, -15.8], axis: 'z', segs: 6 });
+  });
+  b.loose(() => bx(b, 10, 13.8, 0, 1.1, -16.7, -15, P.reedMat));
+  b.loose(() => bx(b, 10.4, 13.4, 1.1, 1.9, -16.5, -15.2, tint(P.reedMat, -0.05)));
   heap(b, [2, 0, -15.2], 1.5, 1.1, P.wheatStubble);
   solid(b, 4.5, 14.3, -17, -14.9);
   // the well, a gutter to the cistern, and a pipe on piers to the rooms

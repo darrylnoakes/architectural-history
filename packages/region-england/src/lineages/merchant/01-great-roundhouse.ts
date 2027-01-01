@@ -69,8 +69,10 @@ export const greatRoundhouse: BuildingDef = {
 
     // woodpile and a quern stone by the door
     b.group({ at: [3.6 * side, 0, 7.2], rotY: 0.4 * side }, () => {
-      for (let i = 0; i < 3; i++) b.log(0.16, 2.0, P.bark, { at: [0, i * 0.26, i * 0.15 - 0.15], axis: 'x', segs: 6 });
-      b.log(0.16, 2.0, P.bark, { at: [0, 0, 0.32], axis: 'x', segs: 6 });
+      b.loose(() => {
+        for (let i = 0; i < 3; i++) b.log(0.16, 2.0, P.bark, { at: [0, i * 0.26, i * 0.15 - 0.15], axis: 'x', segs: 6 });
+        b.log(0.16, 2.0, P.bark, { at: [0, 0, 0.32], axis: 'x', segs: 6 });
+      });
     });
     b.cyl(0.35, 0.25, P.gritstone, { at: [-4.8 * side, 0, 6.8], segs: 8 });
 

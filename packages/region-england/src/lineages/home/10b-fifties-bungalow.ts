@@ -149,7 +149,7 @@ export const fiftiesBungalow: BuildingDef = {
     for (const [a, c] of [wallL, wallR]) {
       b.box(c - a, 0.55, 0.23, brick, { at: [(a + c) / 2, 0, fz] });
       b.box(c - a + 0.04, 0.07, 0.3, tint(brick, -0.1), { at: [(a + c) / 2, 0.55, fz] });
-      b.box(c - a - 0.1, 1.15, 0.6, P.hedge, { at: [(a + c) / 2, 0, fz - 0.45] });
+      b.lasting(() => b.box(c - a - 0.1, 1.15, 0.6, P.hedge, { at: [(a + c) / 2, 0, fz - 0.45] }));
     }
     // a low wrought-iron gate, standing open
     b.group({ at: [dx - 0.47, 0, fz], rotY: 1.1 }, () => {
@@ -169,7 +169,7 @@ export const fiftiesBungalow: BuildingDef = {
       b.box(0.08, 2.0, 0.08, P.oakSilver, { at: [x, 0, -7.6] });
       b.box(0.6, 0.06, 0.06, P.oakSilver, { at: [x, 1.95, -7.6] });
     }
-    b.box(4.6, 0.015, 0.015, P.white, { at: [-3.3, 1.97, -7.6], jitter: false });
+    b.loose(() => b.box(4.6, 0.015, 0.015, P.white, { at: [-3.3, 1.97, -7.6], jitter: false }));
     b.tree(b.range(3.5, 4.5), { at: [3.6, 0, -7.1] });
   },
 };

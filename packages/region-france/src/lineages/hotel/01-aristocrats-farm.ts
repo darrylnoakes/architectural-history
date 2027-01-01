@@ -103,13 +103,17 @@ export const aristocratsFarm: BuildingDef = {
     for (let i = 0; i <= 4; i++) b.cyl(0.07, 1.2, wood, { at: [-9.2 + i * 1.1, 0, -0.4], segs: 4 });
     for (const y of [0.5, 1.0]) b.box(4.4, 0.08, 0.08, wood, { at: [-7.0, y, -0.4] });
     // the carved stele
-    b.box(0.8, 0.2, 0.8, P.granite, { at: [-4.6, 0, 3.4] });
-    b.cyl(0.32, 1.5, P.granite, { at: [-4.6, 0.2, 3.4], segs: 8, rTop: 0.22 });
-    b.sphere(0.22, P.granite, { at: [-4.6, 1.72, 3.4], segs: 6 });
+    b.lasting(() => {
+      b.box(0.8, 0.2, 0.8, P.granite, { at: [-4.6, 0, 3.4] });
+      b.cyl(0.32, 1.5, P.granite, { at: [-4.6, 0.2, 3.4], segs: 8, rTop: 0.22 });
+      b.sphere(0.22, P.granite, { at: [-4.6, 1.72, 3.4], segs: 6 });
+    });
     // firewood stack and a cart
-    b.box(1.6, 0.8, 0.7, P.oakDark, { at: [-4.0, 0, -0.2] });
-    b.box(1.2, 0.3, 2.0, wood, { at: [4.0, 0.5, -0.4] });
-    for (const s of [-1, 1]) b.cyl(0.5, 0.08, P.oakDark, { at: [4.0 + s * 0.68, 0.5, -0.4], rot: [0, 0, Math.PI / 2], segs: 8 });
-    b.beam([4.0, 0.6, 0.6], [4.0, 0.4, 2.2], 0.1, 0.1, wood);
+    b.loose(() => {
+      b.box(1.6, 0.8, 0.7, P.oakDark, { at: [-4.0, 0, -0.2] });
+      b.box(1.2, 0.3, 2.0, wood, { at: [4.0, 0.5, -0.4] });
+      for (const s of [-1, 1]) b.cyl(0.5, 0.08, P.oakDark, { at: [4.0 + s * 0.68, 0.5, -0.4], rot: [0, 0, Math.PI / 2], segs: 8 });
+      b.beam([4.0, 0.6, 0.6], [4.0, 0.4, 2.2], 0.1, 0.1, wood);
+    });
   },
 };

@@ -228,34 +228,40 @@ export function stones(b: Builder, list: readonly [number, number, number, numbe
 
 /** Tufts of the low thorny scrub of the chalk hills. */
 export function scrub(b: Builder, list: readonly [number, number, number, number?][]): void {
-  const T = new Bag();
-  list.forEach(([x, z, r, y], i) => T.turn([[r * 0.8, -0.05], [r, r * 0.4], [r * 0.6, r * 0.8], [0, r * 0.95]], 6, [x, y ?? 0, z + hash(i) * 0.1]));
-  T.put(b, P.bathaScrub);
+  return b.lasting(() => {
+    const T = new Bag();
+    list.forEach(([x, z, r, y], i) => T.turn([[r * 0.8, -0.05], [r, r * 0.4], [r * 0.6, r * 0.8], [0, r * 0.95]], 6, [x, y ?? 0, z + hash(i) * 0.1]));
+    T.put(b, P.bathaScrub);
+  });
 }
 
 // ------------------------------------------------------------------ grave goods
 
 /** Pots of one colour, in one piece: kind, scale and place. */
 export function pots(b: Builder, list: readonly ['jar' | 'jug' | 'bowl' | 'flask' | 'chalice', number, V][], color: number): void {
-  const T = new Bag();
-  const pr: Record<string, V2[]> = {
-    jar: [[0.1, 0], [0.3, 0.36], [0.27, 0.6], [0.12, 0.72], [0.15, 0.82]],
-    jug: [[0.08, 0], [0.15, 0.14], [0.05, 0.27], [0.08, 0.36]],
-    bowl: [[0.08, 0], [0.22, 0.11], [0.19, 0.11], [0, 0.03]],
-    flask: [[0.05, 0], [0.09, 0.05], [0.03, 0.16], [0.045, 0.22]],
-    chalice: [[0.12, 0], [0.04, 0.08], [0.17, 0.22], [0.14, 0.22], [0, 0.14]],
-  };
-  for (const [k, s, at] of list) T.turn(pr[k].map(([r, h]) => [r * s, h * s]), k === 'jar' ? 8 : 7, at);
-  T.put(b, color);
+  return b.loose(() => {
+    const T = new Bag();
+    const pr: Record<string, V2[]> = {
+      jar: [[0.1, 0], [0.3, 0.36], [0.27, 0.6], [0.12, 0.72], [0.15, 0.82]],
+      jug: [[0.08, 0], [0.15, 0.14], [0.05, 0.27], [0.08, 0.36]],
+      bowl: [[0.08, 0], [0.22, 0.11], [0.19, 0.11], [0, 0.03]],
+      flask: [[0.05, 0], [0.09, 0.05], [0.03, 0.16], [0.045, 0.22]],
+      chalice: [[0.12, 0], [0.04, 0.08], [0.17, 0.22], [0.14, 0.22], [0, 0.14]],
+    };
+    for (const [k, s, at] of list) T.turn(pr[k].map(([r, h]) => [r * s, h * s]), k === 'jar' ? 8 : 7, at);
+    T.put(b, color);
+  });
 }
 
 /** A pottery lamp with its flame, and the little it lights. */
 export function lamp(b: Builder, [x, y, z]: V, r = 1.6, spouts = 1): void {
-  const T = new Bag();
-  T.turn([[0.05, 0], [spouts > 1 ? 0.13 : 0.1, 0.05], [0, 0.03]], spouts > 1 ? 4 : 7, [x, y, z]);
-  T.put(b, P.terracotta);
-  b.sphere(0.045, P.windowLit, { at: [x, y + 0.09, z + (spouts > 1 ? 0.1 : 0.07)], segs: 5, jitter: false });
-  b.light([x, y, z], r, 0xffa850);
+  return b.loose(() => {
+    const T = new Bag();
+    T.turn([[0.05, 0], [spouts > 1 ? 0.13 : 0.1, 0.05], [0, 0.03]], spouts > 1 ? 4 : 7, [x, y, z]);
+    T.put(b, P.terracotta);
+    b.sphere(0.045, P.windowLit, { at: [x, y + 0.09, z + (spouts > 1 ? 0.1 : 0.07)], segs: 5, jitter: false });
+    b.light([x, y, z], r, 0xffa850);
+  });
 }
 
 /** A Muslim grave: a low stepped bench of plastered stone lying along X, a slab at the head and a smaller one at the foot. */

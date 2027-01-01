@@ -133,7 +133,9 @@ export const companyHouses: BuildingDef = {
       patch(b, 2.6, 1.8, P.soil, [bx, -6.6], 0.06);
       const rows: BoxSpec[] = [];
       for (let k = 0; k < 3; k++) rows.push([bx, 0.06, -7.2 + k * 0.6, 2.3, 0.2, 0.24]);
-      boxes(b, rows, i % 2 ? P.leafAutumn : P.leaf);
+      b.lasting(() => {
+        boxes(b, rows, i % 2 ? P.leafAutumn : P.leaf);
+      });
       privy(b, gx + side * 1.75, -6.9, 0, tint(P.oakSilver, -0.12), roof);
     });
     // a washing line down the side yard

@@ -110,7 +110,7 @@ function block(
 function raisedBed(b: Builder, x: number, z: number, w: number, d: number, larch: number): void {
   b.box(w, 0.45, d, larch, { at: [x, 0, z] });
   b.box(w - 0.2, 0.06, d - 0.2, P.soil, { at: [x, 0.42, z], jitter: false });
-  for (let k = 0; k < 3; k++) b.box(w - 0.5, 0.25, 0.25, k === 1 ? P.leafAutumn : P.leaf, { at: [x, 0.48, z - d / 2 + 0.35 + k * ((d - 0.7) / 2)] });
+  b.lasting(() => { for (let k = 0; k < 3; k++) b.box(w - 0.5, 0.25, 0.25, k === 1 ? P.leafAutumn : P.leaf, { at: [x, 0.48, z - d / 2 + 0.35 + k * ((d - 0.7) / 2)] }); });
 }
 
 export const renewalHousing: BuildingDef = {
@@ -151,17 +151,17 @@ export const renewalHousing: BuildingDef = {
     raisedBed(b, -4.8, -3.2, 3.0, 1.4, larch);
     raisedBed(b, -4.8, -5.6, 3.0, 1.4, larch);
     for (const [tx, tz] of [[-11.4, -1.0], [-1.2, -5.0], [5.4, 3.8], [11.0, 4.2]] as const) b.tree(b.range(4.4, 5.2), { kind: 'round', at: [tx, 0, tz], color: mix(P.leaf, P.leafDark, b.rand()) });
-    b.box(1.8, 0.45, 0.5, larch, { at: [-6.8, 0, -0.4] });
+    b.loose(() => { b.box(1.8, 0.45, 0.5, larch, { at: [-6.8, 0, -0.4] }); });
     // the bicycle shelter: a timber roof on steel posts
     b.group({ at: [8.6, 0, 3.6] }, () => {
       for (const [px, pz] of [[-1.8, -0.8], [1.8, -0.8], [-1.8, 0.8], [1.8, 0.8]] as const) b.box(0.1, 2.2, 0.1, P.steel, { at: [px, 0, pz] });
       b.shed(4.2, 2.2, 0.3, larch, { at: [0, 2.2, 0], high: '+z' });
-      for (let k = 0; k < 4; k++) b.box(0.05, 0.9, 1.6, P.steel, { at: [-1.2 + k * 0.8, 0, 0] });
+      b.loose(() => { for (let k = 0; k < 4; k++) b.box(0.05, 0.9, 1.6, P.steel, { at: [-1.2 + k * 0.8, 0, 0] }); });
     });
     // the fence along the street, with a gate on the path; a hedge along the garden fence
     paling(b, [-12.8, 6.95 + 0.25], [-0.4, 6.95 + 0.25], { h: 1.2, color: P.steel, gap: 0.12 });
     paling(b, [1.0, 7.2], [12.8, 7.2], { h: 1.2, color: P.steel, gap: 0.12 });
-    b.box(11.6, 0.9, 0.6, P.hedge, { at: [6.9, 0, 6.6] });
+    b.lasting(() => { b.box(11.6, 0.9, 0.6, P.hedge, { at: [6.9, 0, 6.6] }); });
     // the communal waste and recycling bins in their timber enclosure
     b.box(2.6, 1.5, 1.4, larch, { at: [-0.4, 0, -6.8] });
     b.collider(2.6, 1.4, { at: [-0.4, 0, -6.8] });

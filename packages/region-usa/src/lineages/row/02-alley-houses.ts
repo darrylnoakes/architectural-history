@@ -125,8 +125,10 @@ export const alleyHouses: BuildingDef = {
 
     // the court's pump, tubs, a washing line strung between the rows
     pump(b, -1.6, -1.6, 0, P.marble);
-    b.cyl(0.38, 0.45, P.oak, { at: [-5.0, 0.05, -2.6], segs: 9 });
-    b.cyl(0.3, 0.75, P.oakDark, { at: [3.0, 0.05, -2.9], segs: 9 });
+    b.loose(() => {
+      b.cyl(0.38, 0.45, P.oak, { at: [-5.0, 0.05, -2.6], segs: 9 });
+      b.cyl(0.3, 0.75, P.oakDark, { at: [3.0, 0.05, -2.9], segs: 9 });
+    });
     washing(b, [-9.0, PL + G1 + 0.6, BACK_Z + HD], [SIDE_X, PL + G1 + 0.9, -2.0], 6);
 
     // walls round the court: high brick walls on the open side and along the street, with a gateway

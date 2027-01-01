@@ -65,9 +65,11 @@ function front(b: Builder, x0: number, n: number, depth: number, o: { trade: Tra
 
   // ---- the clerk's desk behind a folding lattice screen
   const dx = x0 + sw - 1.2;
-  b.box(0.95, 0.32, 0.42, P.keyaki, { at: [dx, FLOOR, ZF - 2.3] });
-  b.box(0.4, 0.05, 0.28, P.white, { at: [dx, FLOOR + 0.32, ZF - 2.3], jitter: false });
-  b.lattice(1.15, 0.55, P.oakDark, { at: [dx, FLOOR, ZF - 1.95], facing: '+z', pattern: 'bars', backing: null, cells: [8, 1] });
+  b.loose(() => {
+    b.box(0.95, 0.32, 0.42, P.keyaki, { at: [dx, FLOOR, ZF - 2.3] });
+    b.box(0.4, 0.05, 0.28, P.white, { at: [dx, FLOOR + 0.32, ZF - 2.3], jitter: false });
+    b.lattice(1.15, 0.55, P.oakDark, { at: [dx, FLOOR, ZF - 1.95], facing: '+z', pattern: 'bars', backing: null, cells: [8, 1] });
+  });
   person(b, [dx, FLOOR, ZF - 2.75], P.norenIndigo, { sit: true });
   // ---- the goods, on low stands and hung up
   const gz = ZF - 1.3;
@@ -75,31 +77,35 @@ function front(b: Builder, x0: number, n: number, depth: number, o: { trade: Tra
   if (o.trade === 'cloth') {
     const cs = [P.norenIndigo, P.cream, P.bengara, P.leafDark, P.daub];
     for (let i = 0; i < Math.min(4, n - 2); i++) cloth(b, [x1 + i * 1.15, FLOOR, gz], [cs[i % 5], cs[(i + 2) % 5], cs[(i + 3) % 5]], 6 - (i % 3), 0.7);
-    for (let i = 0; i < n - 2; i++) b.box(0.75, 1.25, 0.03, cs[(i * 2 + 1) % 5], { at: [x1 + i * 1.3, 1.1, zr + 0.5] });
+    b.loose(() => { for (let i = 0; i < n - 2; i++) b.box(0.75, 1.25, 0.03, cs[(i * 2 + 1) % 5], { at: [x1 + i * 1.3, 1.1, zr + 0.5] }); });
     b.box(sw - 0.6, 0.05, 0.05, P.bamboo, { at: [sx, 2.35, zr + 0.5] });
   } else if (o.trade === 'rope') {
     for (let i = 0; i < 6; i++) coil(b, [x1 + (i % 3) * 0.7, FLOOR + Math.floor(i / 3) * 0.17, gz], 0.32);
     matRolls(b, [x1 + 2.4, FLOOR, gz - 0.6], 6, 1.25);
     // a mosquito net, green, hung up open
-    b.box(1.8, 1.3, 1.2, P.cladGreen, { at: [x1 + 0.7, 1.05, zr + 0.9] });
-    b.box(1.84, 0.12, 1.24, P.postRed, { at: [x1 + 0.7, 2.28, zr + 0.9] });
+    b.loose(() => { b.box(1.8, 1.3, 1.2, P.cladGreen, { at: [x1 + 0.7, 1.05, zr + 0.9] }); });
+    b.loose(() => { b.box(1.84, 0.12, 1.24, P.postRed, { at: [x1 + 0.7, 2.28, zr + 0.9] }); });
   } else {
     drawers(b, Math.min(3.2, sw - 2), 1.6, [x1 + 1.2, FLOOR, zr + 0.35]);
     for (let i = 0; i < 4; i++) jar(b, [x1 + i * 0.7, FLOOR, gz], 0.7, i % 2 ? P.shikkuiAged : tint(P.tileBrown, -0.08));
-    b.box(0.9, 0.2, 0.5, P.keyaki, { at: [x1 + 2.6, FLOOR, gz] });
+    b.loose(() => { b.box(0.9, 0.2, 0.5, P.keyaki, { at: [x1 + 2.6, FLOOR, gz] }); });
   }
   person(b, [x0 + sw * 0.5, FLOOR + 0.02, ZF - 1.0], P.norenBrown, { sit: true });
 
   // ---- cloth: a short valance along the open front, the long curtain at the passage, both with the mark
-  b.box(sw - 0.2, 0.42, 0.03, o.cloth, { at: [sx, EAVE1 - 0.62, ZF + 0.12] });
-  for (let i = 0; i < n - 1; i++) shopMark(b, o.mark, 0.3, P.shikkui, { at: [x0 + (i + 0.5) * KEN, EAVE1 - 0.4, ZF + 0.14] });
-  b.noren(KEN - 0.25, 1.55, o.cloth, { at: [x0 + w - KEN / 2, 0.85, ZF + 0.1], facing: '+z', crest: 'none', panels: 3 });
-  shopMark(b, o.mark, 0.85, P.shikkui, { at: [x0 + w - KEN / 2, 1.75, ZF + 0.19] });
+  b.loose(() => {
+    b.box(sw - 0.2, 0.42, 0.03, o.cloth, { at: [sx, EAVE1 - 0.62, ZF + 0.12] });
+    for (let i = 0; i < n - 1; i++) shopMark(b, o.mark, 0.3, P.shikkui, { at: [x0 + (i + 0.5) * KEN, EAVE1 - 0.4, ZF + 0.14] });
+  });
+  b.loose(() => b.noren(KEN - 0.25, 1.55, o.cloth, { at: [x0 + w - KEN / 2, 0.85, ZF + 0.1], facing: '+z', crest: 'none', panels: 3 }));
+  b.loose(() => { shopMark(b, o.mark, 0.85, P.shikkui, { at: [x0 + w - KEN / 2, 1.75, ZF + 0.19] }); });
   // ---- the carved signboard, hung edge-on under the pent roof, and one lantern
   const kx = x0 + sw;
-  b.box(0.09, 0.09, 1.1, wood, { at: [kx, EAVE1 + 0.0, ZF + 0.6] });
-  b.box(0.1, 0.95, 0.62, P.keyaki, { at: [kx, EAVE1 - 1.0, ZF + 0.72] });
-  for (const f of ['+x', '-x'] as const) shopMark(b, o.mark, 0.46, P.black, { at: [kx + (f === '+x' ? 0.05 : -0.05), EAVE1 - 0.52, ZF + 0.72], facing: f });
+  b.loose(() => {
+    b.box(0.09, 0.09, 1.1, wood, { at: [kx, EAVE1 + 0.0, ZF + 0.6] });
+    b.box(0.1, 0.95, 0.62, P.keyaki, { at: [kx, EAVE1 - 1.0, ZF + 0.72] });
+    for (const f of ['+x', '-x'] as const) shopMark(b, o.mark, 0.46, P.black, { at: [kx + (f === '+x' ? 0.05 : -0.05), EAVE1 - 0.52, ZF + 0.72], facing: f });
+  });
   lantern(b, [x0 + 1.15, EAVE1 - 0.05, ZF + 0.55], { light: 3 });
 }
 

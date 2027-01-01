@@ -127,7 +127,7 @@ export const cinema: BuildingDef = {
       bx(b, 9.8, 11.8, 0, 1.1, 11.4, 13.4, P.doorGreenLevant);
       bx(b, 9.9, 11.7, 1.1, 2.3, 11.5, 13.3, SHADE);
       b.box(2.7, 0.12, 2.8, cream, { at: [10.8, 2.3, 12.5], ...Q });
-      b.box(0.5, 0.25, 0.4, 0xd8c79a, { at: [10.4, 1.1, 13.3], ...Q });
+      b.loose(() => { b.box(0.5, 0.25, 0.4, 0xd8c79a, { at: [10.4, 1.1, 13.3], ...Q }); });
       b.sphere(0.11, P.windowLit, { at: [10.8, 2.15, 13.7], segs: 6, ...Q });
       b.light([10.8, 0.05, 14.4], 2.4, 0xffd08a);
       solid(b, 9.8, 11.8, 11.4, 13.4);

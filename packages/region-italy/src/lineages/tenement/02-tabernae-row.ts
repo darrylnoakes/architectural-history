@@ -91,39 +91,47 @@ export const tabernaeRow: BuildingDef = {
         const cw = b.range(1.3, 1.9);
         b.box(cw, 0.95, 0.6, tint(P.plaster, -0.04), { at: [x - openW / 2 + cw / 2 + 0.15, 0.05, ZF - T - 0.4] });
         b.box(cw + 0.06, 0.06, 0.66, P.travertine, { at: [x - openW / 2 + cw / 2 + 0.15, 1.0, ZF - T - 0.4] });
-        for (let k = 0; k < 3; k++) {
-          b.lathe(
-            [
-              [0.01, 0],
-              [0.12, 0.05],
-              [0.15, 0.25],
-              [0.07, 0.42],
-            ],
-            b.pick(goods),
-            { at: [x - openW / 2 + 0.4 + k * 0.4, 1.06, ZF - T - 0.4], segs: 7 },
-          );
-        }
+        b.loose(() => {
+          for (let k = 0; k < 3; k++) {
+            b.lathe(
+              [
+                [0.01, 0],
+                [0.12, 0.05],
+                [0.15, 0.25],
+                [0.07, 0.42],
+              ],
+              b.pick(goods),
+              { at: [x - openW / 2 + 0.4 + k * 0.4, 1.06, ZF - T - 0.4], segs: 7 },
+            );
+          }
+        });
         const lx = x + 1.1;
-        for (const s of [-1, 1]) b.beam([lx + s * 0.22, 0.05, 3.0], [lx + s * 0.22, G + 0.9, 3.35], 0.06, 0.06, P.oakSilver);
-        for (let k = 1; k <= 7; k++) b.box(0.44, 0.05, 0.05, P.oakSilver, { at: [lx, (k * G) / 8 + 0.05, 3.0 + (0.35 * k) / 8] });
+        b.loose(() => {
+          for (const s of [-1, 1]) b.beam([lx + s * 0.22, 0.05, 3.0], [lx + s * 0.22, G + 0.9, 3.35], 0.06, 0.06, P.oakSilver);
+          for (let k = 1; k <= 7; k++) b.box(0.44, 0.05, 0.05, P.oakSilver, { at: [lx, (k * G) / 8 + 0.05, 3.0 + (0.35 * k) / 8] });
+        });
         // an awning of cloth on poles
-        if (b.chance(0.5)) {
-          b.box(openW, 0.04, 1.2, b.pick([P.cream, P.wattle, tint(P.cream, -0.08)]), { at: [x, G - 0.25, ZF + 0.6], rot: [0.12, 0, 0] });
-        }
+        b.loose(() => {
+          if (b.chance(0.5)) {
+            b.box(openW, 0.04, 1.2, b.pick([P.cream, P.wattle, tint(P.cream, -0.08)]), { at: [x, G - 0.25, ZF + 0.6], rot: [0.12, 0, 0] });
+          }
+        });
         // amphorae leaning by the door
-        for (let k = 0; k < 2; k++) {
-          b.lathe(
-            [
-              [0.02, 0],
-              [0.14, 0.2],
-              [0.2, 0.55],
-              [0.08, 0.85],
-              [0.06, 1.05],
-            ],
-            P.terracotta,
-            { at: [x + openW / 2 + 0.25 + k * 0.32, 0.18, ZF + 0.3], segs: 7 },
-          );
-        }
+        b.loose(() => {
+          for (let k = 0; k < 2; k++) {
+            b.lathe(
+              [
+                [0.02, 0],
+                [0.14, 0.2],
+                [0.2, 0.55],
+                [0.08, 0.85],
+                [0.06, 1.05],
+              ],
+              P.terracotta,
+              { at: [x + openW / 2 + 0.25 + k * 0.32, 0.18, ZF + 0.3], segs: 7 },
+            );
+          }
+        });
       }
       // back room: a small barred window and a back door to the yard
       b.window(0.7, 0.6, { at: [x - 1.1, 2.0, ZB], facing: '-z', frame: P.oakDark, glass: P.windowDark, bars: [3, 1], border: 0.07 });
@@ -147,9 +155,9 @@ export const tabernaeRow: BuildingDef = {
       [3.6, -6.0],
     ]) b.box(0.12, 2.4, 0.12, P.oak, { at: [px, 0, pz] });
     for (let k = 0; k < 5; k++) b.box(3.8, 0.06, 0.06, P.oak, { at: [1.8, 2.4, -3.0 - k * 0.75] });
-    for (const [vx, vz] of [[0.6, -3.4], [2.4, -4.0], [1.2, -5.2], [3.0, -5.6]]) b.blob(0.8, b.pick([P.leaf, P.leafDark]), { at: [vx, 2.55, vz], stretch: [1.3, 0.35, 1.1], detail: 0 });
-    b.cyl(0.07, 2.4, P.bark, { at: [0.15, 0, -3.15], segs: 5 });
-    for (let i = 0; i < 4; i++) b.log(0.1, 1.5, P.bark, { at: [-10.5, i < 3 ? 0 : 0.18, -3.0 + (i % 3) * 0.22], axis: 'x', segs: 5 });
+    b.lasting(() => { for (const [vx, vz] of [[0.6, -3.4], [2.4, -4.0], [1.2, -5.2], [3.0, -5.6]]) b.blob(0.8, b.pick([P.leaf, P.leafDark]), { at: [vx, 2.55, vz], stretch: [1.3, 0.35, 1.1], detail: 0 }); });
+    b.lasting(() => { b.cyl(0.07, 2.4, P.bark, { at: [0.15, 0, -3.15], segs: 5 }); });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.1, 1.5, P.bark, { at: [-10.5, i < 3 ? 0 : 0.18, -3.0 + (i % 3) * 0.22], axis: 'x', segs: 5 }); });
     b.tree(3.8, { at: [-10.6, 0, -6.2], kind: 'olive' });
   },
 };

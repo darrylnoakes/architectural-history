@@ -132,7 +132,7 @@ export const porticoShacks: BuildingDef = {
     rubbleHeap(b, 10.8, 2.2, 0.9);
     // vegetable beds and a hurdle fence on the near side of the mound
     for (let k = 0; k < 4; k++) patch(b, 3.6, 0.6, P.soil, [-5.2, -1.6 - k * 1.0], 0.1);
-    for (let k = 0; k < 8; k++) b.blob(0.22, P.leaf, { at: [-6.6 + (k % 4) * 0.95, 0.2, -1.6 - Math.floor(k / 4) * 2.0], detail: 0 });
+    b.lasting(() => { for (let k = 0; k < 8; k++) b.blob(0.22, P.leaf, { at: [-6.6 + (k % 4) * 0.95, 0.2, -1.6 - Math.floor(k / 4) * 2.0], detail: 0 }); });
     hurdles(b, [-7.4, -0.8], [-7.4, -5.2], { h: 0.9 });
     hurdles(b, [-7.4, -5.2], [-2.8, -5.2], { h: 0.9 });
 
@@ -146,26 +146,30 @@ export const porticoShacks: BuildingDef = {
     b.log(0.28, 1.1, P.marble, { at: [-8.0, 0, -2.6], rotY: 0.8, segs: 8 }); // a column drum for the kiln
 
     // a hearth outside the shacks, a goat, a cypress grown up at the end of the portico
-    b.cyl(0.4, 0.08, P.timberBlack, { at: [-1.5, 0.06, 6.75], segs: 8 });
-    b.lathe(
-      [
-        [0.01, 0],
-        [0.2, 0.04],
-        [0.25, 0.22],
-        [0.17, 0.34],
-      ],
-      P.mud,
-      { at: [-1.5, 0.13, 6.75], segs: 8 },
-    );
-    b.group({ at: [5.4, 0.06, 6.2], rotY: 0.6 }, () => {
-      for (const [lx, lz] of [
-        [0.2, 0.1],
-        [0.2, -0.1],
-        [-0.2, 0.1],
-        [-0.2, -0.1],
-      ]) b.box(0.05, 0.35, 0.05, P.timberBlack, { at: [lx, 0, lz] });
-      b.blob(0.27, P.oakDark, { at: [0, 0.5, 0], stretch: [1.5, 0.85, 0.9], detail: 0 });
-      b.box(0.15, 0.22, 0.13, P.timberBlack, { at: [0.46, 0.55, 0] });
+    b.loose(() => {
+      b.cyl(0.4, 0.08, P.timberBlack, { at: [-1.5, 0.06, 6.75], segs: 8 });
+      b.lathe(
+        [
+          [0.01, 0],
+          [0.2, 0.04],
+          [0.25, 0.22],
+          [0.17, 0.34],
+        ],
+        P.mud,
+        { at: [-1.5, 0.13, 6.75], segs: 8 },
+      );
+    });
+    b.loose(() => {
+      b.group({ at: [5.4, 0.06, 6.2], rotY: 0.6 }, () => {
+        for (const [lx, lz] of [
+          [0.2, 0.1],
+          [0.2, -0.1],
+          [-0.2, 0.1],
+          [-0.2, -0.1],
+        ]) b.box(0.05, 0.35, 0.05, P.timberBlack, { at: [lx, 0, lz] });
+        b.blob(0.27, P.oakDark, { at: [0, 0.5, 0], stretch: [1.5, 0.85, 0.9], detail: 0 });
+        b.box(0.15, 0.22, 0.13, P.timberBlack, { at: [0.46, 0.55, 0] });
+      });
     });
     b.tree(7, { at: [12.2, 0, 4.2], kind: 'cypress' });
 

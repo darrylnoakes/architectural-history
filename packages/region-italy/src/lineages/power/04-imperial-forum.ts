@@ -5,17 +5,19 @@ import { ARCH, ARCH_TOP, BAS, BAS_ZC, CUR, PORTICO_Z, curia, archWindow, equestr
 function equestrian(b: Builder): void {
   const bronze = mix(P.bronze, P.gold, 0.35);
   equestrianPedestal(b);
-  b.group({ at: [0, 0, 3] }, () => {
-    b.box(1.6, 0.5, 0.06, P.bronze, { at: [0, 1.6, 1.71], jitter: false }); // dedication
-    const H = 3.3;
-    b.box(0.8, 0.9, 2.2, bronze, { at: [0, H + 1.2, 0] });
-    for (const [lx, lz, lift] of [[-0.25, 0.85, 0.6], [0.25, 0.85, 0], [-0.25, -0.85, 0], [0.25, -0.85, 0]] as const)
-      b.box(0.2, 1.25 - lift * 0.5, 0.22, bronze, { at: [lx, H + lift * 0.5, lz] });
-    b.beam([0, H + 1.8, 0.9], [0, H + 2.7, 1.5], 0.4, 0.5, bronze);
-    b.box(0.36, 0.4, 0.8, bronze, { at: [0, H + 2.55, 1.7] });
-    b.box(0.55, 0.85, 0.45, bronze, { at: [0, H + 2.1, -0.05] });
-    b.sphere(0.18, bronze, { at: [0, H + 3.15, -0.05], segs: 6 });
-    b.beam([0.25, H + 2.7, 0], [0.55, H + 3.1, 0.6], 0.1, 0.1, bronze); // arm raised in greeting
+  b.lasting(() => {
+    b.group({ at: [0, 0, 3] }, () => {
+      b.box(1.6, 0.5, 0.06, P.bronze, { at: [0, 1.6, 1.71], jitter: false }); // dedication
+      const H = 3.3;
+      b.box(0.8, 0.9, 2.2, bronze, { at: [0, H + 1.2, 0] });
+      for (const [lx, lz, lift] of [[-0.25, 0.85, 0.6], [0.25, 0.85, 0], [-0.25, -0.85, 0], [0.25, -0.85, 0]] as const)
+        b.box(0.2, 1.25 - lift * 0.5, 0.22, bronze, { at: [lx, H + lift * 0.5, lz] });
+      b.beam([0, H + 1.8, 0.9], [0, H + 2.7, 1.5], 0.4, 0.5, bronze);
+      b.box(0.36, 0.4, 0.8, bronze, { at: [0, H + 2.55, 1.7] });
+      b.box(0.55, 0.85, 0.45, bronze, { at: [0, H + 2.1, -0.05] });
+      b.sphere(0.18, bronze, { at: [0, H + 3.15, -0.05], segs: 6 });
+      b.beam([0.25, H + 2.7, 0], [0.55, H + 3.1, 0.6], 0.1, 0.1, bronze); // arm raised in greeting
+    });
   });
 }
 

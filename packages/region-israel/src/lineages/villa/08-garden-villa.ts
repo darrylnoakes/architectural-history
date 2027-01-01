@@ -114,7 +114,7 @@ export const gardenVilla: BuildingDef = {
       // the graves: a plain low slab in a bed of stone
       slab(b, rect(-14.6, -11.6, 11.2, 14.0), 0.03, 0.05, 0xcfc6b2);
       slab(b, rect(-14.0, -13.2, 11.6, 13.6), 0.08, 0.35, P.melekeLimestone); slab(b, rect(-13.0, -12.2, 11.6, 13.6), 0.08, 0.35, P.melekeLimestone);
-      for (const x of [3.4, -4.6]) { b.box(1.7, 0.08, 0.45, P.oakDark, { at: [x, 0.42, 17.8], jitter: false }); b.sym((s) => b.box(0.1, 0.4, 0.4, metal, { at: [x + s * 0.65, 0.03, 17.8], jitter: false })); }
+      b.loose(() => { for (const x of [3.4, -4.6]) { b.box(1.7, 0.08, 0.45, P.oakDark, { at: [x, 0.42, 17.8], jitter: false }); b.sym((s) => b.box(0.1, 0.4, 0.4, metal, { at: [x + s * 0.65, 0.03, 17.8], jitter: false })); } });
       slab(b, rect(17.4, 20.6, 13.4, 15.8), 0.03, 2.5, white); slab(b, rect(17.1, 20.9, 13.0, 16.1), 2.53, 0.14, metal);
       b.panel(1.5, 1.0, P.windowDark, { at: [19, 1.1, 13.4], facing: '-z', depth: 0.05 }); b.collider(3.2, 2.4, { at: [19, 0, 14.6] });
       b.sym((s) => b.box(0.08, 1.7, 0.08, metal, { at: [15 + s * 0.7, 0, 10.6], jitter: false }));

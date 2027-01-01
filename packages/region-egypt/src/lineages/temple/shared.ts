@@ -197,7 +197,11 @@ export class Village {
     return this;
   }
   put(): void {
-    for (const [c, t] of this.bags) t.put(this.b, c);
+    // fuel stacked on a roof or by a wall is gone from the ruin
+    for (const [c, t] of this.bags) {
+      if (c === P.wheatStubble) this.b.loose(() => t.put(this.b, c));
+      else t.put(this.b, c);
+    }
   }
 }
 
@@ -352,7 +356,7 @@ export function newKingdomTemple(b: Builder): void {
   b.sym((s) => relief(b, (x, y, o) => [s * (8.5 - 0.05 * y + o), y, sz - s * x], 15.6, 0.8, 4.8, 11, 3, reliefOf(c)));
   relief(b, (x, y, o) => [-x, y, sz - sd / 2 + 0.05 * y - o], 14.6, 0.8, 4.8, 9, 3, reliefOf(c));
   // ---- in front: obelisks of pink granite, one on each side of the way
-  b.sym((s) => b.obelisk(9.4, P.aswanGranite, { at: [s * 3.9, 0, 15.6], tip: P.giltElectrum, marks: tint(P.aswanGranite, -0.12), plinthColor: P.aswanGranite }));
+  b.lasting(() => b.sym((s) => b.obelisk(9.4, P.aswanGranite, { at: [s * 3.9, 0, 15.6], tip: P.giltElectrum, marks: tint(P.aswanGranite, -0.12), plinthColor: P.aswanGranite })));
   // ---- solid for walkers, open along the axis as far as the hall
   b.sym((s) => {
     b.collider(10.4, 4.6, { at: [s * 6.9, 0, 10.5] });

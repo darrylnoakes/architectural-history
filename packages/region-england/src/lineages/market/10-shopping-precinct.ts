@@ -140,8 +140,8 @@ export const shoppingPrecinct: BuildingDef = {
     // planters and benches on the front paving
     for (const x of [-5, 1.5]) {
       b.box(2.4, 0.6, 1.0, concD, { at: [x, 0, zw + 1.3] });
-      b.blob(0.5, P.hedge, { at: [x - 0.6, 0.75, zw + 1.3], stretch: [1.2, 0.7, 0.8], detail: 0 });
-      b.blob(0.5, P.leaf, { at: [x + 0.5, 0.75, zw + 1.3], stretch: [1.2, 0.7, 0.8], detail: 0 });
+      b.lasting(() => b.blob(0.5, P.hedge, { at: [x - 0.6, 0.75, zw + 1.3], stretch: [1.2, 0.7, 0.8], detail: 0 }));
+      b.lasting(() => b.blob(0.5, P.leaf, { at: [x + 0.5, 0.75, zw + 1.3], stretch: [1.2, 0.7, 0.8], detail: 0 }));
       b.collider(2.4, 1.0, { at: [x, 0, zw + 1.3] });
     }
   },

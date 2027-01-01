@@ -60,7 +60,7 @@ function houses(b: Builder): void {
   windows(b, [0, 0, ZB], '-z', back, { frame: wood, bars: [2, 2] });
   windows(b, [0, 0, ZB], '-z', kitchens, { frame: wood, bars: [3, 1], push: 0.07 });
   boxes(b, planters, P.ishigaki);
-  boxes(b, green, P.leafDark);
+  b.lasting(() => { boxes(b, green, P.leafDark); });
   // a lamp over each second door
   for (const i of [0, 2, 4]) b.sphere(0.11, P.windowLit, { at: [X0 + (i + 1) * UW, 2.25, ZF + 0.35], segs: 6, jitter: false });
   for (const i of [0, 4]) b.light([X0 + (i + 1) * UW, 0, ZF + 0.6], 3.5);
@@ -161,7 +161,7 @@ export const rentedRow: BuildingDef = {
     bicycle(b, [5.2, 0, 6.0], Math.PI / 2 + 0.1);
     // ---- what 1970 changed
     if (!b.since(BATHS)) {
-      for (const [u, c] of [[-1.32, P.norenBrown], [1.32, P.norenIndigo]] as const) b.noren(1.55, 0.7, c, { at: [BX + u, 1.65, 6.72], facing: '+z', crest: 'ring', jitter: false });
+      for (const [u, c] of [[-1.32, P.norenBrown], [1.32, P.norenIndigo]] as const) b.loose(() => b.noren(1.55, 0.7, c, { at: [BX + u, 1.65, 6.72], facing: '+z', crest: 'ring', jitter: false }));
       wallRects(b, [[BX - 1.32, 0.15, 1.5, 1.5], [BX + 1.32, 0.15, 1.5, 1.5]], P.paperWindow, [0, 0, 6.68], '+z', 0.02);
       b.box(1.0, 0.5, 0.25, P.windowLit, { at: [BX, 2.52, 6.85], jitter: false });
       b.light([BX, 0, 7.4], 5);

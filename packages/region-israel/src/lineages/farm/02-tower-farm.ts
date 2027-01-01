@@ -70,8 +70,10 @@ export const towerFarm: BuildingDef = {
     }
     T.floor(tx - S + 0.4, tx + S - 0.4, tz - S + 0.4, tz + S - 0.4, H + 0.05, roofMud);
     // the door is on the upper floor: a ladder that can be drawn up
-    for (const x of [-0.3, 0.3]) T.rod([tx + x, 0, tz + S + 2.3], [tx + x, 3.5, tz + S + 0.05], 0.1, P.cedarBeam);
-    for (let i = 1; i < 11; i++) { const k = i / 11; T.rod([tx - 0.32, 3.5 * k, tz + S + 2.3 - 2.25 * k], [tx + 0.32, 3.5 * k, tz + S + 2.3 - 2.25 * k], 0.06, P.cedarBeam); }
+    T.loose(() => {
+      for (const x of [-0.3, 0.3]) T.rod([tx + x, 0, tz + S + 2.3], [tx + x, 3.5, tz + S + 0.05], 0.1, P.cedarBeam);
+      for (let i = 1; i < 11; i++) { const k = i / 11; T.rod([tx - 0.32, 3.5 * k, tz + S + 2.3 - 2.25 * k], [tx + 0.32, 3.5 * k, tz + S + 2.3 - 2.25 * k], 0.06, P.cedarBeam); }
+    });
     T.put(b);
     b.collider(foot * 2, foot * 2, { at: [tx, 0, tz] });
 
@@ -143,7 +145,7 @@ export const towerFarm: BuildingDef = {
       for (const x of [0.9, 3.9]) K.rod([x, 0.05, -5.4], [x, 1.7, -5.4], 0.16, P.cedarBeam);
       K.rod([0.8, 1.6, -5.4], [4, 1.6, -5.4], 0.14, P.cedarBeam);
       K.rod([2.4, 1.6, -5.4], [2.4, 0.3, -5.4], 0.05, P.reedMat);
-      K.turn([[0.12, 0], [0.2, 0.2], [0.1, 0.4]], 7, 2.4, -0.1, -5.4, P.terracotta);
+      K.loose(() => { K.turn([[0.12, 0], [0.2, 0.2], [0.1, 0.4]], 7, 2.4, -0.1, -5.4, P.terracotta); });
       K.put(b);
     }
 

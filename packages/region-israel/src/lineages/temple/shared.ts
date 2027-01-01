@@ -93,26 +93,28 @@ export function cobbles(b: Builder, patches: [x: number, z: number, rx: number, 
 
 /** The ten stones and the hollowed block, standing on a floor at `y`. `old`: grey with weather. */
 export function stoneRow(b: Builder, y = 0, old = false): void {
-  const base = old ? mix(P.mizziLimestone, P.fieldStone, 0.55) : P.mizziLimestone, q = { jitter: false as const };
-  STONES.forEach((s, i) => {
-    const z = rowZ(s.x);
-    monolith(b, s, y, tint(base, s.tone));
-    // small stones wedged round the foot
-    for (let k = 0; k < 3; k++) {
-      const a = hash(i, k) * 6.28;
-      b.blob(0.17 + 0.08 * hash(k, i), tint(P.fieldStone, 0.05 * (hash(i, k + 5) - 0.5)), { at: [s.x + Math.sin(a) * s.w * 0.62, y + 0.05, z + Math.cos(a) * s.d * 0.72], stretch: [1.2, 0.7, 1], detail: 0, ...q });
-    }
-    b.collider(s.w, s.d, { at: [s.x, 0, z] });
+  return b.lasting(() => {
+    const base = old ? mix(P.mizziLimestone, P.fieldStone, 0.55) : P.mizziLimestone, q = { jitter: false as const };
+    STONES.forEach((s, i) => {
+      const z = rowZ(s.x);
+      monolith(b, s, y, tint(base, s.tone));
+      // small stones wedged round the foot
+      for (let k = 0; k < 3; k++) {
+        const a = hash(i, k) * 6.28;
+        b.blob(0.17 + 0.08 * hash(k, i), tint(P.fieldStone, 0.05 * (hash(i, k + 5) - 0.5)), { at: [s.x + Math.sin(a) * s.w * 0.62, y + 0.05, z + Math.cos(a) * s.d * 0.72], stretch: [1.2, 0.7, 1], detail: 0, ...q });
+      }
+      b.collider(s.w, s.d, { at: [s.x, 0, z] });
+    });
+    // ---- the squared block, 1.85 by 1.5 m, with a square hollow in its top
+    const [bx, , bz] = BASIN, W = 1.85, D = 1.5, H = 0.78, w = 0.88, d = 0.62, c = tint(base, 0.025);
+    b.box(W, H - 0.4, D, c, { at: [bx, y, bz], ...q });
+    b.sym((s) => {
+      b.box((W - w) / 2, 0.4, D, c, { at: [bx + (s * (W + w)) / 4, y + H - 0.4, bz], ...q });
+      b.box(w, 0.4, (D - d) / 2, c, { at: [bx, y + H - 0.4, bz + (s * (D + d)) / 4], ...q });
+    });
+    b.box(w, 0.02, d, tint(base, -0.16), { at: [bx, y + H - 0.4, bz], ...q });
+    b.collider(W, D, { at: [bx, 0, bz] });
   });
-  // ---- the squared block, 1.85 by 1.5 m, with a square hollow in its top
-  const [bx, , bz] = BASIN, W = 1.85, D = 1.5, H = 0.78, w = 0.88, d = 0.62, c = tint(base, 0.025);
-  b.box(W, H - 0.4, D, c, { at: [bx, y, bz], ...q });
-  b.sym((s) => {
-    b.box((W - w) / 2, 0.4, D, c, { at: [bx + (s * (W + w)) / 4, y + H - 0.4, bz], ...q });
-    b.box(w, 0.4, (D - d) / 2, c, { at: [bx, y + H - 0.4, bz + (s * (D + d)) / 4], ...q });
-  });
-  b.box(w, 0.02, d, tint(base, -0.16), { at: [bx, y + H - 0.4, bz], ...q });
-  b.collider(W, D, { at: [bx, 0, bz] });
 }
 
 /** A sheet of ground whose height is `f(x, z)`, over a rectangle: banks, heaps and rubbish. */
@@ -136,11 +138,15 @@ export function spoil(b: Builder, x: number, z: number, rx: number, rz: number, 
 
 /** A small flame of an oil lamp or a hearth, with its pool of light. */
 export function flame(b: Builder, at: Vec3, s: number, pool: number): void {
-  b.cone(0.1 * s, 0.24 * s, P.windowLit, { at, segs: 5, jitter: false });
-  if (pool) b.light([at[0], 0.05, at[2]], pool, 0xffb060);
+  return b.loose(() => {
+    b.cone(0.1 * s, 0.24 * s, P.windowLit, { at, segs: 5, jitter: false });
+    if (pool) b.light([at[0], 0.05, at[2]], pool, 0xffb060);
+  });
 }
 
 /** A pottery stand with its bowl, 0.8 m high. */
 export function offeringStand(b: Builder, at: Vec3, color: number = P.terracotta): void {
-  b.lathe([[0.17, 0], [0.1, 0.18], [0.09, 0.55], [0.12, 0.62], [0.24, 0.74], [0.22, 0.75], [0, 0.68]], tint(color, 0.04), { at, segs: 8, jitter: false });
+  return b.loose(() => {
+    b.lathe([[0.17, 0], [0.1, 0.18], [0.09, 0.55], [0.12, 0.62], [0.24, 0.74], [0.22, 0.75], [0, 0.68]], tint(color, 0.04), { at, segs: 8, jitter: false });
+  });
 }

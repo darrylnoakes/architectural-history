@@ -144,12 +144,14 @@ export function romanTowers(b: Builder, roofed: boolean): void {
 /** A tomb by the road outside: the Romans buried their dead along the roads beyond the gates. */
 export function romanTomb(b: Builder): void {
   const stone = WALL_COLOURS.roman.stone;
-  b.group({ at: [-6.4, 0, 6.6] }, () => {
-    b.box(2.4, 0.5, 2.4, tint(stone, -0.07));
-    b.box(2.0, 1.8, 2.0, stone, { at: [0, 0.5, 0] });
-    b.box(2.3, 0.3, 2.3, tint(stone, 0.04), { at: [0, 2.3, 0] });
-    b.panel(1.2, 0.8, tint(stone, 0.06), { at: [0, 1.0, 1.0], depth: 0.04 });
-    b.cyl(0.5, 0.9, stone, { at: [0, 2.6, 0], segs: 10 });
+  b.lasting(() => {
+    b.group({ at: [-6.4, 0, 6.6] }, () => {
+      b.box(2.4, 0.5, 2.4, tint(stone, -0.07));
+      b.box(2.0, 1.8, 2.0, stone, { at: [0, 0.5, 0] });
+      b.box(2.3, 0.3, 2.3, tint(stone, 0.04), { at: [0, 2.3, 0] });
+      b.panel(1.2, 0.8, tint(stone, 0.06), { at: [0, 1.0, 1.0], depth: 0.04 });
+      b.cyl(0.5, 0.9, stone, { at: [0, 2.6, 0], segs: 10 });
+    });
   });
 }
 

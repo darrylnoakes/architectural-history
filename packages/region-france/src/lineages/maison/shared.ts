@@ -196,15 +196,17 @@ export function well(b: Builder, at: Vec3, stone: number, o: { r?: number; frame
 
 /** A vegetable bed: dark soil and rows of plants. */
 export function vegBed(b: Builder, x: number, z: number, w: number, d: number, o: { rows?: number; alongX?: boolean; color?: number } = {}): void {
-  b.box(w, 0.08, d, P.soil, { at: [x, 0, z], jitter: false });
-  const rows = o.rows ?? Math.max(2, Math.round((o.alongX ? d : w) / 0.6));
-  const col = o.color ?? P.leaf;
-  for (let i = 0; i < rows; i++) {
-    const t = -0.5 + (i + 0.5) / rows;
-    const c = i % 2 ? tint(col, 0.06) : col;
-    if (o.alongX) b.box(w - 0.3, 0.26, 0.24, c, { at: [x, 0.08, z + t * d] });
-    else b.box(0.24, 0.26, d - 0.3, c, { at: [x + t * w, 0.08, z] });
-  }
+  return b.lasting(() => {
+    b.box(w, 0.08, d, P.soil, { at: [x, 0, z], jitter: false });
+    const rows = o.rows ?? Math.max(2, Math.round((o.alongX ? d : w) / 0.6));
+    const col = o.color ?? P.leaf;
+    for (let i = 0; i < rows; i++) {
+      const t = -0.5 + (i + 0.5) / rows;
+      const c = i % 2 ? tint(col, 0.06) : col;
+      if (o.alongX) b.box(w - 0.3, 0.26, 0.24, c, { at: [x, 0.08, z + t * d] });
+      else b.box(0.24, 0.26, d - 0.3, c, { at: [x + t * w, 0.08, z] });
+    }
+  });
 }
 
 /** A thin flat surface just above the ground (paving, a path, a floor). */
@@ -284,25 +286,29 @@ export function privy(b: Builder, at: Vec3, rotY: number, wall: number, roof: nu
 
 /** Washing on a line between two posts. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, cols: number[]): void {
-  b.box(0.07, p0[1], 0.07, P.oak, { at: [p0[0], 0, p0[2]] });
-  b.box(0.07, p1[1], 0.07, P.oak, { at: [p1[0], 0, p1[2]] });
-  b.beam(p0, p1, 0.02, 0.02, P.white, { jitter: false });
-  const n = cols.length;
-  const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n;
-    b.box(0.03, 0.5, 0.42, cols[i], {
-      at: [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - 0.52, p0[2] + (p1[2] - p0[2]) * t],
-      rotY: yaw,
-    });
-  }
+  return b.loose(() => {
+    b.box(0.07, p0[1], 0.07, P.oak, { at: [p0[0], 0, p0[2]] });
+    b.box(0.07, p1[1], 0.07, P.oak, { at: [p1[0], 0, p1[2]] });
+    b.beam(p0, p1, 0.02, 0.02, P.white, { jitter: false });
+    const n = cols.length;
+    const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      b.box(0.03, 0.5, 0.42, cols[i], {
+        at: [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - 0.52, p0[2] + (p1[2] - p0[2]) * t],
+        rotY: yaw,
+      });
+    }
+  });
 }
 
 /** A woodpile of logs along X. */
 export function woodpile(b: Builder, at: Vec3, len: number, rows = 3): void {
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < 4 - j; i++) b.log(0.1, len, P.bark, { at: [at[0], at[1] + j * 0.18, at[2] - 0.3 + i * 0.2 + j * 0.1], segs: 5 });
-  }
+  return b.loose(() => {
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < 4 - j; i++) b.log(0.1, len, P.bark, { at: [at[0], at[1] + j * 0.18, at[2] - 0.3 + i * 0.2 + j * 0.1], segs: 5 });
+    }
+  });
 }
 
 /**

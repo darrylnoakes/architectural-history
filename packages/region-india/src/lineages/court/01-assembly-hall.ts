@@ -111,8 +111,10 @@ export const assemblyHall: BuildingDef = {
       // ---- the raised seat at the back, and mats before it
       b.box(4.2, 0.55, 2.0, P.gobarPlaster, { at: [0, FL, -4.6] });
       b.box(1.8, 0.3, 1.2, tint(P.gobarPlaster, 0.05), { at: [0, FL + 0.55, -4.7] });
-      b.box(1.7, 0.1, 1.1, P.saffron, { at: [0, FL + 0.85, -4.7] });
-      for (const [x, z] of [[-3.4, -1.6], [0, -1.4], [3.4, -1.6], [-3.4, 1.4], [3.4, 1.4]]) b.box(2.0, 0.03, 1.3, P.sand, { at: [x, FL + 0.04, z] });
+      b.loose(() => {
+        b.box(1.7, 0.1, 1.1, P.saffron, { at: [0, FL + 0.85, -4.7] });
+        for (const [x, z] of [[-3.4, -1.6], [0, -1.4], [3.4, -1.6], [-3.4, 1.4], [3.4, 1.4]]) b.box(2.0, 0.03, 1.3, P.sand, { at: [x, FL + 0.04, z] });
+      });
       b.collider(4.2, 2, { at: [-3, 0, HZ - 4.6] });
     });
 
@@ -131,7 +133,9 @@ export const assemblyHall: BuildingDef = {
       // the guard's lean-to, with spears and a shield against the wall
       b.sym((s) => b.cyl(0.08, 2.1, wood, { at: [s * 1.1 + 4.0 - 6.4, 0, 5.0], segs: 5 }));
       b.beam([-2.4, 2.6, 2.4], [-2.4, 2.0, 5.4], 2.9, 0.2, thatch);
-      for (const x of [-3.0, -2.6, -2.2]) b.beam([x, 0.2, 3.1], [x, 2.35, 2.6], 0.04, 0.04, P.hinokiAged);
+      b.loose(() => {
+        for (const x of [-3.0, -2.6, -2.2]) b.beam([x, 0.2, 3.1], [x, 2.35, 2.6], 0.04, 0.04, P.hinokiAged);
+      });
     });
 
     // ---- grain bins: the tax in kind

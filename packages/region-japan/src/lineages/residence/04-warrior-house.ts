@@ -89,8 +89,8 @@ export const warriorHouse: BuildingDef = {
     const kx = 10.6, kz = -15.2;
     room(b, { at: [kx, kz], xs: grid(4, 1.9), zs: grid(3, 1.9), floor: 0.12, plate: 2.4, timber: P.sugiBoard, plaster: P.tsuchikabe, lintel: 1.8, sides: { '+z': ['board', 'dark', 'wall', 'wall'], '-z': 'wall', '+x': 'wall', '-x': ['wall', 'dark', 'wall'] } });
     b.thatchRoof(7.6, 5.7, 3.5, P.kayaThatchOld, { at: [kx, 2.4, kz], form: 'irimoya', thick: 0.5, overhang: 0.7, ridge: 'bamboo' });
-    b.box(1.6, 0.9, 0.6, P.wattle, { at: [kx + 4.9, 0, kz + 1] }); // stacked firewood
-    b.box(1.6, 0.7, 0.6, P.pine, { at: [kx + 4.9, 0, kz - 0.4] });
+    b.loose(() => { b.box(1.6, 0.9, 0.6, P.wattle, { at: [kx + 4.9, 0, kz + 1] }); }); // stacked firewood
+    b.loose(() => { b.box(1.6, 0.7, 0.6, P.pine, { at: [kx + 4.9, 0, kz - 0.4] }); });
     well(b, 4.4, -13.2, { curb: P.sugiBoard });
     // a small storehouse on posts
     room(b, { at: [1.6, -19.6], xs: grid(2, 2.0), zs: grid(1, 3.0), floor: 0.9, plate: 2.9, timber: P.sugiBoard, sides: { '+z': ['board', 'dark'], '-z': 'board', '+x': 'board', '-x': 'board' }, lintel: 1.6 });
@@ -103,21 +103,25 @@ export const warriorHouse: BuildingDef = {
     b.log(0.34, 0.09, P.black, { at: [-17.6, 0.66, -13.44], axis: 'z', segs: 12, jitter: false });
     b.log(0.14, 0.1, P.shikkui, { at: [-17.6, 0.86, -13.43], axis: 'z', segs: 8 });
     b.box(1.8, 0.35, 0.5, P.sugiBoard, { at: [-14.8, 0, 12.8] });
-    for (const i of [0, 1, 2]) b.beam([-15.2 + i * 0.35, 0, 13.3], [-15.2 + i * 0.35, 1.9, 13.0], 0.04, 0.04, P.timberBlack); // bows on a rack
-    b.box(1.6, 0.06, 0.06, timber, { at: [-14.85, 1.2, 13.15] });
+    b.loose(() => {
+      for (const i of [0, 1, 2]) b.beam([-15.2 + i * 0.35, 0, 13.3], [-15.2 + i * 0.35, 1.9, 13.0], 0.04, 0.04, P.timberBlack); // bows on a rack
+      b.box(1.6, 0.06, 0.06, timber, { at: [-14.85, 1.2, 13.15] });
+    });
 
     // ---- the hawk on its perch
     b.sym((s) => b.box(0.09, 1.25, 0.09, timber, { at: [-7.6 + s * 0.8, 0, 7.2] }));
     b.box(1.9, 0.09, 0.09, timber, { at: [-7.6, 1.2, 7.2] });
-    b.box(1.5, 0.75, 0.03, P.norenIndigo, { at: [-7.6, 0.45, 7.2] });
-    b.blob(0.17, 0x6a5038, { at: [-7.5, 1.5, 7.2], stretch: [0.8, 1.5, 0.9], detail: 0 });
-    b.blob(0.09, 0xd8cdb8, { at: [-7.5, 1.75, 7.26], detail: 0 });
+    b.loose(() => {
+      b.box(1.5, 0.75, 0.03, P.norenIndigo, { at: [-7.6, 0.45, 7.2] });
+      b.blob(0.17, 0x6a5038, { at: [-7.5, 1.5, 7.2], stretch: [0.8, 1.5, 0.9], detail: 0 });
+      b.blob(0.09, 0xd8cdb8, { at: [-7.5, 1.75, 7.26], detail: 0 });
+    });
 
     // ---- grove, vegetable beds, trees
     bamboo(b, -19.6, -4, -22.8, -17.6, 34, 7, 5);
     for (let i = 0; i < 4; i++) {
       b.box(4.6, 0.16, 0.7, P.soil, { at: [-9.6, 0, -14.6 + i * 1.15] });
-      b.box(4.3, 0.24, 0.34, i % 2 ? P.leaf : P.paddyGreen, { at: [-9.6, 0.1, -14.6 + i * 1.15] });
+      b.lasting(() => { b.box(4.3, 0.24, 0.34, i % 2 ? P.leaf : P.paddyGreen, { at: [-9.6, 0.1, -14.6 + i * 1.15] }); });
     }
     b.tree(6.5, { at: [-14.2, 0, -3], color: P.leafDark });
     b.tree(5.4, { at: [9.6, 0, -5.6] });

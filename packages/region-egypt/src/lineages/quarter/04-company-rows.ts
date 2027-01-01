@@ -81,11 +81,13 @@ export const companyRows: BuildingDef = {
         leafy(m, s * 2.95, 0, -14.6 + i * 6.4 + k * 0.9, 5.2 + k * 1.5, mix(P.leaf, 0x7d8457, 0.45), k * 6, 1.0);
       }
       // a cane truck on the track
-      m.at(0, 0, 3.6, () => {
-        m.box(-0.7, 0.7, 0.45, 0.6, -1.5, 1.5, P.iron, { under: true });
-        for (const z of [-1, 1]) for (const x of [-0.36, 0.3]) m.at(x, 0.32, z, () => m.turn([[0, -0.03], [0.26, -0.03], [0.26, 0.03], [0, 0.03]], 7, 0, 0, 0, P.castIron));
-        for (const z of [-1.45, 1.45]) for (const x of [-0.65, 0.65]) m.box(x - 0.04, x + 0.04, 0.6, 1.6, z - 0.04, z + 0.04, P.iron);
-        for (let i = 0; i < 3; i++) m.taper(-0.62, 0.62, 0.6 + i * 0.3, 0.9 + i * 0.3, -1.4 - (i % 2) * 0.2, 1.4 + (i % 2) * 0.1, 0.05, tint(P.caneGreen, -0.04 + i * 0.04));
+      m.loose(() => {
+        m.at(0, 0, 3.6, () => {
+          m.box(-0.7, 0.7, 0.45, 0.6, -1.5, 1.5, P.iron, { under: true });
+          for (const z of [-1, 1]) for (const x of [-0.36, 0.3]) m.at(x, 0.32, z, () => m.turn([[0, -0.03], [0.26, -0.03], [0.26, 0.03], [0, 0.03]], 7, 0, 0, 0, P.castIron));
+          for (const z of [-1.45, 1.45]) for (const x of [-0.65, 0.65]) m.box(x - 0.04, x + 0.04, 0.6, 1.6, z - 0.04, z + 0.04, P.iron);
+          for (let i = 0; i < 3; i++) m.taper(-0.62, 0.62, 0.6 + i * 0.3, 0.9 + i * 0.3, -1.4 - (i % 2) * 0.2, 1.4 + (i % 2) * 0.1, 0.05, tint(P.caneGreen, -0.04 + i * 0.04));
+        });
       });
     });
 

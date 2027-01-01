@@ -165,7 +165,7 @@ export const firstStation: BuildingDef = {
     // a fretted valance along the outer eaves
     b.box(L, 0.5, 0.06, mix(P.white, P.cream, 0.5), { at: [0, EAVE - 0.75, SZ1 - 0.12] });
     // platform furniture: a bench, a water crane for the engines
-    b.box(2.0, 0.45, 0.5, P.oak, { at: [9, PLAT.y, -4.2] });
+    b.loose(() => { b.box(2.0, 0.45, 0.5, P.oak, { at: [9, PLAT.y, -4.2] }); });
     b.group({ at: [6.0, PLAT.y, -6.4] }, () => {
       b.cyl(0.18, 3.0, iron, { segs: 8 });
       b.beam([0, 3.0, 0], [-1.6, 3.0, -1.3], 0.18, 0.18, iron);

@@ -148,28 +148,32 @@ export const daylightFactory: BuildingDef = {
     b.box(20.4, 0.25, 3.4, P.castIron, { at: [-6.0, 4.2, Z1 + 1.9] });
     for (const x of lin(5, -15.6, 3.6)) b.beam([x, 4.2, Z1 + 3.4], [x, 5.4, Z1 + 0.3], 0.15, 0.15, P.castIron);
     track(b, -20, 20, 10.2);
-    b.group({ at: [-9.0, 0.3, 10.2] }, () => {
-      b.box(12.0, 0.5, 2.6, P.timberBlack, { at: [0, 0.6, 0] });
-      b.box(12.0, 3.0, 2.8, P.barnRed, { at: [0, 1.1, 0] });
-      b.box(12.2, 0.2, 3.0, tint(P.barnRed, -0.1), { at: [0, 4.1, 0] });
-      b.panel(1.8, 2.4, tint(P.barnRed, -0.06), { at: [0, 1.3, -1.4], facing: '-z' });
-      for (const x of [-4.4, 4.4]) b.sym((s) => b.log(0.42, 0.15, P.timberBlack, { at: [x, -0.3, s * 0.75], axis: 'x', segs: 8 }));
+    b.loose(() => {
+      b.group({ at: [-9.0, 0.3, 10.2] }, () => {
+        b.box(12.0, 0.5, 2.6, P.timberBlack, { at: [0, 0.6, 0] });
+        b.box(12.0, 3.0, 2.8, P.barnRed, { at: [0, 1.1, 0] });
+        b.box(12.2, 0.2, 3.0, tint(P.barnRed, -0.1), { at: [0, 4.1, 0] });
+        b.panel(1.8, 2.4, tint(P.barnRed, -0.06), { at: [0, 1.3, -1.4], facing: '-z' });
+        for (const x of [-4.4, 4.4]) b.sym((s) => b.log(0.42, 0.15, P.timberBlack, { at: [x, -0.3, s * 0.75], axis: 'x', segs: 8 }));
+      });
     });
     // a chain-drive truck of the 1910s, its sloping hood ahead of the radiator, crates on the bed
-    b.group({ at: [7.0, 0, 8.6], rotY: Math.PI / 2 }, () => {
-      b.box(1.7, 0.3, 6.0, P.timberBlack, { at: [0, 0.75, 0] });
-      b.extrude([[0, 0], [1.5, 0], [1.5, 0.9], [0, 1.2]], 1.4, P.doorGreen, { at: [0, 1.05, 2.0], rot: [0, -Math.PI / 2, 0] });
-      b.box(1.6, 1.3, 0.1, P.castIron, { at: [0, 1.05, 1.95] }); // the radiator behind the hood
-      b.box(1.6, 0.1, 1.4, P.doorGreen, { at: [0, 2.6, 1.2] });
-      for (const s of [-1, 1]) b.box(0.08, 1.5, 0.08, P.timberBlack, { at: [s * 0.75, 1.05, 0.6] });
-      b.box(1.7, 0.15, 3.6, P.oak, { at: [0, 1.05, -1.2] });
-      for (const [x, z] of [
-        [-0.4, -0.4],
-        [0.4, -0.4],
-        [0, -1.6],
-        [-0.4, -2.6],
-      ]) b.box(0.75, 0.7, 0.9, P.pine, { at: [x, 1.2, z] });
-      for (const z of [2.4, -2.0]) b.sym((s) => b.log(0.45, 0.25, P.timberBlack, { at: [s * 0.8, 0, z], axis: 'x', segs: 8 }));
+    b.loose(() => {
+      b.group({ at: [7.0, 0, 8.6], rotY: Math.PI / 2 }, () => {
+        b.box(1.7, 0.3, 6.0, P.timberBlack, { at: [0, 0.75, 0] });
+        b.extrude([[0, 0], [1.5, 0], [1.5, 0.9], [0, 1.2]], 1.4, P.doorGreen, { at: [0, 1.05, 2.0], rot: [0, -Math.PI / 2, 0] });
+        b.box(1.6, 1.3, 0.1, P.castIron, { at: [0, 1.05, 1.95] }); // the radiator behind the hood
+        b.box(1.6, 0.1, 1.4, P.doorGreen, { at: [0, 2.6, 1.2] });
+        for (const s of [-1, 1]) b.box(0.08, 1.5, 0.08, P.timberBlack, { at: [s * 0.75, 1.05, 0.6] });
+        b.box(1.7, 0.15, 3.6, P.oak, { at: [0, 1.05, -1.2] });
+        for (const [x, z] of [
+          [-0.4, -0.4],
+          [0.4, -0.4],
+          [0, -1.6],
+          [-0.4, -2.6],
+        ]) b.box(0.75, 0.7, 0.9, P.pine, { at: [x, 1.2, z] });
+        for (const z of [2.4, -2.0]) b.sym((s) => b.log(0.45, 0.25, P.timberBlack, { at: [s * 0.8, 0, z], axis: 'x', segs: 8 }));
+      });
     });
 
     b.collider(X1 - X0, Z1 - Z0, { at: [mx, 0, mz] });

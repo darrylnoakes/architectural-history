@@ -22,9 +22,31 @@ export function trait(b: Builder, name: string): number {
 }
 
 export class Mass {
-  private sets = new Map<string, { c: number; o: Look; pos: number[] }>();
+  private sets = new Map<string, { c: number; o: Look; pos: number[]; fate?: 'loose' | 'lasting' }>();
   private m = new THREE.Matrix4();
   private v = new THREE.Vector3();
+
+  private fate?: 'loose' | 'lasting';
+
+  /** What `fn` draws is gone from a ruin (see `Builder.loose`). Loose wins over lasting. */
+  loose<T>(fn: () => T): T {
+    return this.fated('loose', fn);
+  }
+
+  /** What `fn` draws stands whole in a ruin (see `Builder.lasting`). */
+  lasting<T>(fn: () => T): T {
+    return this.fated('lasting', fn);
+  }
+
+  private fated<T>(fate: 'loose' | 'lasting', fn: () => T): T {
+    const was = this.fate;
+    if (was !== 'loose') this.fate = fate;
+    try {
+      return fn();
+    } finally {
+      this.fate = was;
+    }
+  }
 
   /** Draw `fn` in a frame moved to (x, y, z) and turned by `rot` about the vertical. */
   at(x: number, y: number, z: number, rot: number, fn: () => void): this {
@@ -36,9 +58,9 @@ export class Mass {
   }
 
   tri(p: V, q: V, r: V, c: number, o: Look = {}): void {
-    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}`;
+    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}|${this.fate ?? ''}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, o, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, o, pos: [], fate: this.fate }));
     for (const e of [p, q, r]) {
       this.v.set(e[0], e[1], e[2]).applyMatrix4(this.m);
       s.pos.push(this.v.x, this.v.y, this.v.z);
@@ -152,11 +174,13 @@ export class Mass {
   }
 
   put(b: Builder): void {
-    for (const { c, o, pos } of this.sets.values()) {
+    for (const { c, o, pos, fate } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
-      b.add(g, c, { jitter: false, ...o });
+      const add = () => b.add(g, c, { jitter: false, ...o });
+      if (fate) b[fate](add);
+      else add();
     }
     this.sets.clear();
   }
@@ -217,43 +241,49 @@ export function furrows(M: Mass, x0: number, x1: number, z0: number, z1: number,
 
 /** An ox or a cow, nose toward +Z: about 90 triangles. `patch` gives a black and white dairy cow. */
 export function ox(M: Mass, x: number, z: number, rot: number, c: number, o: { y?: number; patch?: number; horns?: boolean; graze?: boolean } = {}): void {
-  M.at(x, o.y ?? 0, z, rot, () => {
-    const ring = (zz: number, w: number, y0: number, y1: number): V[] => [[-w * 0.6, y0, zz], [w * 0.6, y0, zz], [w, (y0 + y1) / 2, zz], [w * 0.6, y1, zz], [-w * 0.6, y1, zz], [-w, (y0 + y1) / 2, zz]];
-    const R = [ring(-0.85, 0.24, 0.75, 1.28), ring(-0.4, 0.34, 0.58, 1.34), ring(0.35, 0.33, 0.6, 1.33), ring(0.75, 0.2, 0.8, 1.34)];
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++) { const k = (j + 1) % 6; M.face([R[i][j], R[i][k], R[i + 1][k], R[i + 1][j]], i === 1 && o.patch !== undefined ? o.patch : c); }
-    M.face(R[0], c);
-    M.face(R[3], c);
-    const hy = o.graze ? 0.35 : 1.15, hz = o.graze ? 1.05 : 1.1;
-    M.rod([0, 1.15, 0.7], [0, hy + 0.15, hz], 0.32, c);
-    M.box(-0.11, 0.11, hy - 0.08, hy + 0.24, hz - 0.08, hz + 0.4, o.patch ?? c, { under: true });
-    if (o.horns !== false) for (const s of [-1, 1]) M.tri([s * 0.06, hy + 0.24, hz], [s * 0.12, hy + 0.2, hz + 0.05], [s * 0.3, hy + 0.48, hz + 0.08], 0xd9cdb0);
-    for (const s of [-1, 1]) for (const zz of [-0.66, 0.5]) M.rod([s * 0.19, 0.8, zz], [s * 0.19, 0, zz], 0.15, c);
+  return M.loose(() => {
+    M.at(x, o.y ?? 0, z, rot, () => {
+      const ring = (zz: number, w: number, y0: number, y1: number): V[] => [[-w * 0.6, y0, zz], [w * 0.6, y0, zz], [w, (y0 + y1) / 2, zz], [w * 0.6, y1, zz], [-w * 0.6, y1, zz], [-w, (y0 + y1) / 2, zz]];
+      const R = [ring(-0.85, 0.24, 0.75, 1.28), ring(-0.4, 0.34, 0.58, 1.34), ring(0.35, 0.33, 0.6, 1.33), ring(0.75, 0.2, 0.8, 1.34)];
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++) { const k = (j + 1) % 6; M.face([R[i][j], R[i][k], R[i + 1][k], R[i + 1][j]], i === 1 && o.patch !== undefined ? o.patch : c); }
+      M.face(R[0], c);
+      M.face(R[3], c);
+      const hy = o.graze ? 0.35 : 1.15, hz = o.graze ? 1.05 : 1.1;
+      M.rod([0, 1.15, 0.7], [0, hy + 0.15, hz], 0.32, c);
+      M.box(-0.11, 0.11, hy - 0.08, hy + 0.24, hz - 0.08, hz + 0.4, o.patch ?? c, { under: true });
+      if (o.horns !== false) for (const s of [-1, 1]) M.tri([s * 0.06, hy + 0.24, hz], [s * 0.12, hy + 0.2, hz + 0.05], [s * 0.3, hy + 0.48, hz + 0.08], 0xd9cdb0);
+      for (const s of [-1, 1]) for (const zz of [-0.66, 0.5]) M.rod([s * 0.19, 0.8, zz], [s * 0.19, 0, zz], 0.15, c);
+    });
   });
 }
 
 /** A lorry of the 1930s, bonnet toward +Z, 5.6 m long: about 130 triangles. `load` stacks planks on it. */
 export function lorry(M: Mass, x: number, z: number, rot: number, c: number, load: 'planks' | 'tank' | 'none' = 'none'): void {
-  M.at(x, 0, z, rot, () => {
-    const tyre = 0x242322, wood = P.stockadeTimber;
-    M.box(-0.45, 0.45, 0.55, 0.75, -2.7, 2.7, 0x37342f, { under: true });
-    M.box(-0.5, 0.5, 0.75, 1.35, 1.6, 2.75, c);
-    M.box(-0.95, 0.95, 0.75, 2.1, 0.45, 1.6, c);
-    M.pane('+z', 1.6, 0, 1.4, 1.5, 0.5, P.windowDark, 0.02, { glow: false });
-    for (const f of ['+x', '-x'] as const) M.pane(f, f === '+x' ? 0.95 : -0.95, 1.05, 1.4, 0.7, 0.5, P.windowDark, 0.02, { glow: false });
-    for (const s of [-1, 1]) { M.box(s * 0.85 - 0.18, s * 0.85 + 0.18, 0.75, 0.85, 1.5, 2.75, 0x2f2d2a); M.pane('+z', 2.75, s * 0.62, 0.95, 0.24, 0.24, 0xe8e2c0, 0.03); }
-    M.box(-1.05, 1.05, 0.95, 1.08, -2.8, 0.35, wood, { under: true });
-    if (load === 'planks') for (let i = 0; i < 3; i++) M.box(-0.8 + i * 0.08, 0.8 - i * 0.1, 1.08 + i * 0.22, 1.28 + i * 0.22, -2.95, 0.3, tint(wood, 0.03 - i * 0.04));
-    else for (const s of [-1, 1]) M.box(s * 1.02 - 0.03, s * 1.02 + 0.03, 1.08, 1.55, -2.8, 0.35, tint(wood, -0.04));
-    if (load === 'tank') M.at(0, 1.72, -1.2, Math.PI / 2, () => M.wheel(0, 0, 0, 0.62, 2.6, P.tinSheet, 10));
-    for (const zz of [-1.9, 2.05]) for (const s of [-1, 1]) M.wheel(s * 0.82, 0.42, zz, 0.42, 0.24, tyre, 8);
+  return M.loose(() => {
+    M.at(x, 0, z, rot, () => {
+      const tyre = 0x242322, wood = P.stockadeTimber;
+      M.box(-0.45, 0.45, 0.55, 0.75, -2.7, 2.7, 0x37342f, { under: true });
+      M.box(-0.5, 0.5, 0.75, 1.35, 1.6, 2.75, c);
+      M.box(-0.95, 0.95, 0.75, 2.1, 0.45, 1.6, c);
+      M.pane('+z', 1.6, 0, 1.4, 1.5, 0.5, P.windowDark, 0.02, { glow: false });
+      for (const f of ['+x', '-x'] as const) M.pane(f, f === '+x' ? 0.95 : -0.95, 1.05, 1.4, 0.7, 0.5, P.windowDark, 0.02, { glow: false });
+      for (const s of [-1, 1]) { M.box(s * 0.85 - 0.18, s * 0.85 + 0.18, 0.75, 0.85, 1.5, 2.75, 0x2f2d2a); M.pane('+z', 2.75, s * 0.62, 0.95, 0.24, 0.24, 0xe8e2c0, 0.03); }
+      M.box(-1.05, 1.05, 0.95, 1.08, -2.8, 0.35, wood, { under: true });
+      if (load === 'planks') for (let i = 0; i < 3; i++) M.box(-0.8 + i * 0.08, 0.8 - i * 0.1, 1.08 + i * 0.22, 1.28 + i * 0.22, -2.95, 0.3, tint(wood, 0.03 - i * 0.04));
+      else for (const s of [-1, 1]) M.box(s * 1.02 - 0.03, s * 1.02 + 0.03, 1.08, 1.55, -2.8, 0.35, tint(wood, -0.04));
+      if (load === 'tank') M.at(0, 1.72, -1.2, Math.PI / 2, () => M.wheel(0, 0, 0, 0.62, 2.6, P.tinSheet, 10));
+      for (const zz of [-1.9, 2.05]) for (const s of [-1, 1]) M.wheel(s * 0.82, 0.42, zz, 0.42, 0.24, tyre, 8);
+    });
   });
 }
 
 /** A water barrel on two wheels with its shafts down in front (+Z). About 80 triangles. */
 export function waterCart(M: Mass, x: number, z: number, rot: number): void {
-  M.at(x, 0, z, rot, () => {
-    M.at(0, 1.15, 0, Math.PI / 2, () => M.wheel(0, 0, 0, 0.55, 1.7, P.tinSheet, 10));
-    for (const s of [-1, 1]) { M.wheel(s * 0.75, 0.5, 0, 0.5, 0.1, P.stockadeTimber, 10); M.rod([s * 0.42, 0.62, -0.8], [s * 0.42, 0.25, 2.5], 0.09, P.stockadeTimber); }
+  return M.loose(() => {
+    M.at(x, 0, z, rot, () => {
+      M.at(0, 1.15, 0, Math.PI / 2, () => M.wheel(0, 0, 0, 0.55, 1.7, P.tinSheet, 10));
+      for (const s of [-1, 1]) { M.wheel(s * 0.75, 0.5, 0, 0.5, 0.1, P.stockadeTimber, 10); M.rod([s * 0.42, 0.62, -0.8], [s * 0.42, 0.25, 2.5], 0.09, P.stockadeTimber); }
+    });
   });
 }
 
@@ -288,17 +318,19 @@ export function lampPost(b: Builder, M: Mass, x: number, z: number, h = 4, r = 6
 
 /** A garden tree: a stem and one or two low-poly crowns. `dots` scatters fruit. */
 export function tree(b: Builder, x: number, z: number, h: number, c: number, o: { y?: number; wide?: number; dots?: number; seed?: number } = {}): void {
-  const w = o.wide ?? 1, y = o.y ?? 0, s = o.seed ?? 1, a = s * 2.1;
-  b.cyl(h * 0.05, h * 0.5, P.bark, { at: [x, y, z], segs: 5, rTop: h * 0.035, jitter: false });
-  b.blob(h * 0.36, c, { at: [x, y + h * 0.66, z], stretch: [w, 0.85, w], rotY: a, jitter: false });
-  b.blob(h * 0.24, tint(c, 0.03), { at: [x + Math.sin(a) * h * 0.26 * w, y + h * 0.52, z + Math.cos(a) * h * 0.26 * w], rotY: a, detail: 0, jitter: false });
-  if (o.dots === undefined) return;
-  const M = new Mass(), rnd = mulberry32(s * 97);
-  for (let i = 0; i < 12; i++) {
-    const t = rnd() * Math.PI * 2, k = 0.55 + rnd() * 0.35, r = h * 0.36 * w * k * 1.12, yy = y + h * 0.66 + (rnd() - 0.6) * h * 0.4;
-    M.turn([[0, -0.09], [0.1, 0], [0, 0.1]], 4, x + Math.sin(t) * r, yy, z + Math.cos(t) * r, o.dots);
-  }
-  M.put(b);
+  return b.lasting(() => {
+    const w = o.wide ?? 1, y = o.y ?? 0, s = o.seed ?? 1, a = s * 2.1;
+    b.cyl(h * 0.05, h * 0.5, P.bark, { at: [x, y, z], segs: 5, rTop: h * 0.035, jitter: false });
+    b.blob(h * 0.36, c, { at: [x, y + h * 0.66, z], stretch: [w, 0.85, w], rotY: a, jitter: false });
+    b.blob(h * 0.24, tint(c, 0.03), { at: [x + Math.sin(a) * h * 0.26 * w, y + h * 0.52, z + Math.cos(a) * h * 0.26 * w], rotY: a, detail: 0, jitter: false });
+    if (o.dots === undefined) return;
+    const M = new Mass(), rnd = mulberry32(s * 97);
+    for (let i = 0; i < 12; i++) {
+      const t = rnd() * Math.PI * 2, k = 0.55 + rnd() * 0.35, r = h * 0.36 * w * k * 1.12, yy = y + h * 0.66 + (rnd() - 0.6) * h * 0.4;
+      M.turn([[0, -0.09], [0.1, 0], [0, 0.1]], 4, x + Math.sin(t) * r, yy, z + Math.cos(t) * r, o.dots);
+    }
+    M.put(b);
+  });
 }
 
 // ---------------------------------------------------------------- the yard that the stockade and the kibbutz share

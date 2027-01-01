@@ -10,14 +10,16 @@ const TX = 11.4, TZ = 9.4, TR = 4.2; // the rounded corner
 
 /** A lorry of the 1930s or 40s, about 5.5 m long, nose to +X. About 90 triangles. */
 function lorry(b: Builder, x: number, z: number, rotY: number, color: number, load?: number): void {
-  b.group({ at: [x, 0.04, z], rotY }, () => {
-    boxes(b, [[-2.7, 0.7, 0.85, 0.98, -0.95, 0.95], [-2.7, 0.7, 0.98, 1.4, -0.95, -0.88], [-2.7, 0.7, 0.98, 1.4, 0.88, 0.95], [-2.7, -2.63, 0.98, 1.4, -0.9, 0.9]], P.stockadeTimber);
-    boxes(b, [[0.8, 1.9, 0.6, 2.1, -0.85, 0.85], [1.9, 2.9, 0.6, 1.35, -0.6, 0.6]], color);
-    flats(b, [[1.35, 1.35, 0.7, 0.5]], P.windowDark, [0, 0, 0.86], '+z', 0.02, { glow: false });
-    flats(b, [[-1.35, 1.35, 0.7, 0.5]], P.windowDark, [0, 0, -0.86], '-z', 0.02, { glow: false });
-    flats(b, [[0, 1.4, 1.4, 0.5]], P.windowDark, [1.9, 0, 0], '+x', 0.02, { glow: false });
-    for (const w of [-1.9, 2.1]) for (const s of [-1, 1]) b.log(0.42, 0.24, 0x1d1d1f, { at: [w, 0, s * 0.78], axis: 'z', segs: 8, ...Q });
-    if (load !== undefined) boxes(b, [[-2.5, -0.9, 0.98, 1.7, -0.8, 0.8], [-0.8, 0.5, 0.98, 1.55, -0.8, 0.8]], load);
+  return b.loose(() => {
+    b.group({ at: [x, 0.04, z], rotY }, () => {
+      boxes(b, [[-2.7, 0.7, 0.85, 0.98, -0.95, 0.95], [-2.7, 0.7, 0.98, 1.4, -0.95, -0.88], [-2.7, 0.7, 0.98, 1.4, 0.88, 0.95], [-2.7, -2.63, 0.98, 1.4, -0.9, 0.9]], P.stockadeTimber);
+      boxes(b, [[0.8, 1.9, 0.6, 2.1, -0.85, 0.85], [1.9, 2.9, 0.6, 1.35, -0.6, 0.6]], color);
+      flats(b, [[1.35, 1.35, 0.7, 0.5]], P.windowDark, [0, 0, 0.86], '+z', 0.02, { glow: false });
+      flats(b, [[-1.35, 1.35, 0.7, 0.5]], P.windowDark, [0, 0, -0.86], '-z', 0.02, { glow: false });
+      flats(b, [[0, 1.4, 1.4, 0.5]], P.windowDark, [1.9, 0, 0], '+x', 0.02, { glow: false });
+      for (const w of [-1.9, 2.1]) for (const s of [-1, 1]) b.log(0.42, 0.24, 0x1d1d1f, { at: [w, 0, s * 0.78], axis: 'z', segs: 8, ...Q });
+      if (load !== undefined) boxes(b, [[-2.5, -0.9, 0.98, 1.7, -0.8, 0.8], [-0.8, 0.5, 0.98, 1.55, -0.8, 0.8]], load);
+    });
   });
 }
 
@@ -147,11 +149,13 @@ export const marketHall: BuildingDef = {
     b.collider(13, 0.3, { at: [1.9, 0, -16.5] }); b.collider(6.3, 0.3, { at: [16.5, 0, -16.5] });
     lorry(b, 4.0, -13.6, 0, 0x4f6a5c, P.stockadeTimber);
     // a two-wheeled cart resting on its shafts, and the beast that drew it
-    boxes(b, [[13.6, 16.0, 0.75, 0.86, -14.6, -13.2], [13.6, 16.0, 0.86, 1.25, -14.6, -14.52], [13.6, 16.0, 0.86, 1.25, -13.28, -13.2]], P.stockadeTimber);
-    for (const z of [-14.75, -13.05]) b.log(0.62, 0.1, P.cedarBeam, { at: [14.8, 0.02, z], axis: 'z', segs: 10, ...Q });
-    for (const z of [-14.4, -13.4]) b.beam([13.6, 0.8, z], [11.9, 0.1, z], 0.08, 0.08, P.cedarBeam, Q);
+    b.loose(() => {
+      boxes(b, [[13.6, 16.0, 0.75, 0.86, -14.6, -13.2], [13.6, 16.0, 0.86, 1.25, -14.6, -14.52], [13.6, 16.0, 0.86, 1.25, -13.28, -13.2]], P.stockadeTimber);
+      for (const z of [-14.75, -13.05]) b.log(0.62, 0.1, P.cedarBeam, { at: [14.8, 0.02, z], axis: 'z', segs: 10, ...Q });
+      for (const z of [-14.4, -13.4]) b.beam([13.6, 0.8, z], [11.9, 0.1, z], 0.08, 0.08, P.cedarBeam, Q);
+    });
     donkey(b, [17.4, 0.03, -13.8], 1.2);
-    boxes(b, [[-3.6, -2.7, 0.03, 0.4, -12.2, -11.5], [-3.5, -2.6, 0.4, 0.77, -12.15, -11.5], [-2.5, -1.6, 0.03, 0.4, -12.2, -11.5]], P.stockadeTimber);
+    b.loose(() => { boxes(b, [[-3.6, -2.7, 0.03, 0.4, -12.2, -11.5], [-3.5, -2.6, 0.4, 0.77, -12.15, -11.5], [-2.5, -1.6, 0.03, 0.4, -12.2, -11.5]], P.stockadeTimber); });
     sack(b, [-1.0, 0.03, -11.9], tint(P.linenSail, -0.1)); sack(b, [-0.3, 0.03, -12.0], tint(P.linenSail, -0.13), 1);
 
     if (rail && !tin) {
@@ -169,7 +173,7 @@ export const marketHall: BuildingDef = {
       boxes(b, Array.from({ length: 6 }, (_, i): Box6[] => { const x = cx0 + 0.2 + (i * (cx1 - cx0 - 0.4)) / 5; return [[x - 0.05, x + 0.05, 0.04, 3.05, 16.1, 16.2], [x - 0.05, x + 0.05, 0.04, 3.4, 11.95, 12.05]]; }).flat(), P.iron);
       for (let i = 0; i < 5; i++) {
         const x = cx0 + 2.6 + i * 5.08;
-        boxes(b, [[x - 1.4, x + 1.4, 0.7, 0.78, 13.4, 14.4], [x - 1.35, x - 1.25, 0.04, 0.7, 13.5, 14.3], [x + 1.25, x + 1.35, 0.04, 0.7, 13.5, 14.3]], P.steel);
+        b.loose(() => { boxes(b, [[x - 1.4, x + 1.4, 0.7, 0.78, 13.4, 14.4], [x - 1.35, x - 1.25, 0.04, 0.7, 13.5, 14.3], [x + 1.25, x + 1.35, 0.04, 0.7, 13.5, 14.3]], P.steel); });
         goods(b, i % 2 ? 'cotton' : 'fruit', [x, 0, 13.9], '+z', 0.78, i);
         if (i % 2 === 0) flats(b, [[0, 0, 1.4, 0.07]], P.windowLit, [x, 2.95, 14.4], '+z', 0);
         if (i < 4) person(b, [x + 2.3, 0.04, 13.4 + (i % 2) * 1.4], [0x3c5a80, 0x9b2f2b, 0x5b6066, 0xc9a24a][i], { head: 0x3b2c22 });

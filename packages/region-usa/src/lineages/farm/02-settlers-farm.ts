@@ -92,7 +92,9 @@ function logHouse(b: Builder): void {
   // path to the lane, the woodpile and a chopping block
   patch(b, 1.4, 15 - zf, tint(P.earth, 0.06), [hx - 1.7, (zf + 15) / 2], 0.04);
   woodpile(b, [hx - W / 2 - 1.0, 0, hz + 1.6], 2.2, 3);
-  b.cyl(0.25, 0.5, P.bark, { at: [hx - W / 2 - 1.3, 0, hz - 0.8], segs: 6 });
+  b.loose(() => {
+    b.cyl(0.25, 0.5, P.bark, { at: [hx - W / 2 - 1.3, 0, hz - 0.8], segs: 6 });
+  });
 }
 
 /** The barn: two pens of round logs, unchinked so the hay can breathe, and the threshing floor between, under rye-straw thatch. */
@@ -188,9 +190,11 @@ export const settlersFarm: BuildingDef = {
     cropField(b, -15.8, -8.9, 1.1, 13.3, 1.15, rye);
     patch(b, 7.6, 12.2, tint(rye, -0.12), [-5.0, 7.2], 0.05);
     const shocks: [number, number][] = [[-7.6, 2.6], [-5.0, 2.4], [-2.4, 3.0], [-7.2, 5.6], [-4.4, 6.2], [-2.2, 8.4], [-7.0, 9.4], [-4.6, 10.8], [-2.6, 12.0], [-7.4, 12.4]];
-    for (const [x, z] of shocks) {
-      b.cone(0.5, 1.25, tint(rye, b.range(-0.04, 0.04)), { at: [x + b.range(-0.2, 0.2), 0, z + b.range(-0.2, 0.2)], segs: 6 });
-    }
+    b.loose(() => {
+      for (const [x, z] of shocks) {
+        b.cone(0.5, 1.25, tint(rye, b.range(-0.04, 0.04)), { at: [x + b.range(-0.2, 0.2), 0, z + b.range(-0.2, 0.2)], segs: 6 });
+      }
+    });
     const stumps: [number, number, number][] = [[-6.0, 4.2, 0.34], [-3.2, 4.8, 0.28], [-6.4, 7.6, 0.4], [-3.4, 9.6, 0.3], [-5.8, 11.8, 0.32], [-1.8, 6.0, 0.26]];
     for (const [x, z, r] of stumps) stump(b, [x, 0, z], r, b.range(0.5, 0.8), { charred: b.chance(0.4) });
     deadTree(b, [-13.0, 0, 4.2], 12.5, 0.3);
@@ -200,7 +204,9 @@ export const settlersFarm: BuildingDef = {
 
     // a small kitchen garden by the house, paled against the pigs
     patch(b, 3.2, 6.6, P.soil, [14.9, 5.6], 0.05);
-    for (let i = 0; i < 4; i++) b.box(0.4, 0.14, 5.8, tint(P.leaf, (i % 2) * 0.06), { at: [13.8 + i * 0.75, 0.05, 5.6], jitter: false });
+    b.lasting(() => {
+      for (let i = 0; i < 4; i++) b.box(0.4, 0.14, 5.8, tint(P.leaf, (i % 2) * 0.06), { at: [13.8 + i * 0.75, 0.05, 5.6], jitter: false });
+    });
     paling(b, [13.1, 2.2], [16.6, 2.2]);
     paling(b, [16.6, 2.2], [16.6, 9.0]);
     paling(b, [16.6, 9.0], [13.1, 9.0]);

@@ -144,7 +144,9 @@ export const maisonDeLaCulture: BuildingDef = {
     b.box(halfW(BZ - 0.6) * 2 - 1.2, 0.6 + rows * 0.42, BZ - (-3.4 + rows * 0.66), tint(seat, -0.1), { at: [HCX, 0.3, (BZ + (-3.4 + rows * 0.66)) / 2] });
     b.box(PW - 0.6, 1.2, 3.0, timber, { at: [HCX, 0.3, PZ + 1.5] }); // forestage
     b.panel(PW - 2.0, 7.0, P.windowDark, { at: [HCX, 1.5, PZ + 0.02] }); // proscenium opening
-    b.panel(PW - 2.4, 6.4, tint(P.doorRed, -0.05), { at: [HCX, 1.5, PZ + 0.06], depth: 0.04 }); // curtain
+    b.loose(() => {
+      b.panel(PW - 2.4, 6.4, tint(P.doorRed, -0.05), { at: [HCX, 1.5, PZ + 0.06], depth: 0.04 }); // curtain
+    });
     // acoustic panels hanging over the hall (the ceiling, seen when the roof is lifted)
     for (let i = 0; i < 4 && !cutaway; i++) {
       const z = -4.6 + i * 2.8;

@@ -51,11 +51,13 @@ function build(b: Builder) {
     b.box(1.3, 0.8, 0.04, P.reliefRed, { at: [-X + 1.3, ROOF + 3.15, ZC - X + 0.7], ...q });
 
     // ---- the horsemen's things: a brushwood shelter, a rail, two horses, water
-    b.group({ at: [-5.9, 0, 0.6], rotY: Math.PI / 2 }, () => {
-      for (const x of [-1.9, 0, 1.9]) for (const z of [-1.1, 1.1]) b.cyl(0.07, z < 0 ? 2.3 : 1.95, P.cedarBeam, { at: [x, 0, z], segs: 5 });
-      b.box(4.4, 0.24, 2.8, tint(P.summerGrass, -0.1), { at: [0, 2.02, 0], rot: [0.12, 0, 0] });
-      b.box(4, 1.7, 0.1, tint(P.reedMat, -0.04), { at: [0, 0, -1.15] });
-      b.box(1.7, 0.4, 0.8, tint(P.summerGrass, 0.02), { at: [-0.9, 0, -0.5] });
+    b.loose(() => {
+      b.group({ at: [-5.9, 0, 0.6], rotY: Math.PI / 2 }, () => {
+        for (const x of [-1.9, 0, 1.9]) for (const z of [-1.1, 1.1]) b.cyl(0.07, z < 0 ? 2.3 : 1.95, P.cedarBeam, { at: [x, 0, z], segs: 5 });
+        b.box(4.4, 0.24, 2.8, tint(P.summerGrass, -0.1), { at: [0, 2.02, 0], rot: [0.12, 0, 0] });
+        b.box(4, 1.7, 0.1, tint(P.reedMat, -0.04), { at: [0, 0, -1.15] });
+        b.box(1.7, 0.4, 0.8, tint(P.summerGrass, 0.02), { at: [-0.9, 0, -0.5] });
+      });
     });
     b.beam([2.2, 0.95, 5], [6.4, 0.95, 5], 0.1, 0.1, P.cedarBeam);
     for (const x of [2.3, 4.3, 6.3]) b.box(0.14, 1.05, 0.14, P.cedarBeam, { at: [x, 0, 5] });

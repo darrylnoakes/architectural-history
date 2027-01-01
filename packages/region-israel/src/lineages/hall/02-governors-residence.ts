@@ -98,8 +98,10 @@ export const governorsResidence: BuildingDef = {
     slab(b, rect(hx0, hx0 + 0.03, hz0, hz1), 0.12, 1.1, white);
     slab(b, rect(hx0, 0.7, hz0, hz0 + 0.03), 0.12, 1.1, white);
     slab(b, rect(-3.2, -0.6, hz0 + 0.05, hz0 + 1.3), 0.12, 0.3, white);
-    b.box(0.75, 0.45, 0.7, wood, { at: [-1.9, 0.42, hz0 + 0.65], jitter: false });
-    b.box(0.75, 0.7, 0.12, wood, { at: [-1.9, 0.87, hz0 + 0.36], jitter: false });
+    b.loose(() => {
+      b.box(0.75, 0.45, 0.7, wood, { at: [-1.9, 0.42, hz0 + 0.65], jitter: false });
+      b.box(0.75, 0.7, 0.12, wood, { at: [-1.9, 0.87, hz0 + 0.36], jitter: false });
+    });
     oilLamp(b, [-0.4, 0.13, hz0 + 0.5], 2.6);
     // jars in the stores, seen through the doors
     const st: V3[] = [];

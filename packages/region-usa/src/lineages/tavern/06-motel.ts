@@ -146,14 +146,18 @@ export const motel: BuildingDef = {
     prism(b, kidney(8.6, 5.2, PX, PZ), 0.21, 0x4fb0d8, 0.1, { mat: 'glass', jitter: false });
     b.box(0.6, 0.35, 2.2, P.white, { at: [PX + 4.6, 0.1, PZ], jitter: false });
     b.box(0.5, 0.06, 2.4, accent, { at: [PX + 4.6, 0.45, PZ - 0.9], jitter: false });
-    for (const [x, z, r] of [[-0.2, 3.4, 0.3], [0.4, 8.6, -0.2], [8.8, 8.6, 0.2]] as const) {
-      b.group({ at: [x, 0.1, z], rotY: r }, () => {
-        b.box(0.7, 0.3, 1.9, P.white, { jitter: false });
-        b.box(0.7, 0.06, 0.7, P.white, { at: [0, 0.3, -0.7], rot: [-0.6, 0, 0], jitter: false });
-      });
-    }
-    b.cyl(0.03, 2.2, P.white, { at: [8.8, 0.1, 3.0], segs: 4 });
-    b.cone(1.3, 0.6, accent, { at: [8.8, 2.3, 3.0], segs: 8 });
+    b.loose(() => {
+      for (const [x, z, r] of [[-0.2, 3.4, 0.3], [0.4, 8.6, -0.2], [8.8, 8.6, 0.2]] as const) {
+        b.group({ at: [x, 0.1, z], rotY: r }, () => {
+          b.box(0.7, 0.3, 1.9, P.white, { jitter: false });
+          b.box(0.7, 0.06, 0.7, P.white, { at: [0, 0.3, -0.7], rot: [-0.6, 0, 0], jitter: false });
+        });
+      }
+    });
+    b.loose(() => {
+      b.cyl(0.03, 2.2, P.white, { at: [8.8, 0.1, 3.0], segs: 4 });
+      b.cone(1.3, 0.6, accent, { at: [8.8, 2.3, 3.0], segs: 8 });
+    });
     for (const [p0, p1] of [[[-1.2, 2.2], [10.2, 2.2]], [[10.2, 2.2], [10.2, 9.4]], [[10.2, 9.4], [-1.2, 9.4]], [[-1.2, 9.4], [-1.2, 2.2]]] as const) {
       railing(b, [p0[0], 0.1, p0[1]], [p1[0], 0.1, p1[1]], 1.0, P.steel, 2.4, 0.04);
     }

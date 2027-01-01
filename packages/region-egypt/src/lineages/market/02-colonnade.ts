@@ -116,8 +116,8 @@ export const colonnade: BuildingDef = {
         // what each one sells
         const g = (i + (s > 0 ? 3 : 0)) % 5, y = 1.3;
         if (g === 0) { jarRow(b, cx - 1.6, cx + 1.2, 3, 0.27, -2.9, 1.15, 0xa66a48); [0, 1, 2].forEach((k) => heap(b, [cx - 1.4 + k * 0.85, y, -0.06], 0.24, 0x7a4a34, 0.5)); }
-        else if (g === 1) { hangings(b, cx - 1.7, cx + 1.7, 2.95, -0.7, [P.reliefRed, P.linenSail, P.egyptianBlue, P.reliefYellow, P.linenSail, P.reliefGreen], 1.3); boxes(b, [[cx - 1.2, cx - 0.3, y, y + 0.24, -0.3, 0.1]], P.egyptianBlue); }
-        else if (g === 2) { for (let k = 0; k < 4; k++) b.cone(0.22, 0.18, k % 2 ? 0xb98a50 : 0xc79b5e, { at: [cx - 1.5 + k * 0.45, y, -0.05], segs: 6, ...Q }); turn(b, cx + 0.6, -2.4, 0.27, 1.5, 0.95, 0.45, P.mudBrickPale, 7); }
+        else if (g === 1) { hangings(b, cx - 1.7, cx + 1.7, 2.95, -0.7, [P.reliefRed, P.linenSail, P.egyptianBlue, P.reliefYellow, P.linenSail, P.reliefGreen], 1.3); b.loose(() => boxes(b, [[cx - 1.2, cx - 0.3, y, y + 0.24, -0.3, 0.1]], P.egyptianBlue)); }
+        else if (g === 2) { b.loose(() => { for (let k = 0; k < 4; k++) b.cone(0.22, 0.18, k % 2 ? 0xb98a50 : 0xc79b5e, { at: [cx - 1.5 + k * 0.45, y, -0.05], segs: 6, ...Q }); }); turn(b, cx + 0.6, -2.4, 0.27, 1.5, 0.95, 0.45, P.mudBrickPale, 7); }
         else if (g === 3) { [P.faienceBlue, P.terracotta, 0xb9cfc0].forEach((c, k) => amphora(b, [cx - 1.4 + k * 0.8, y, -0.05], 0.4, c)); }
         else { [P.wheatRipe, P.reliefRed, 0x5a4632, P.wheatStubble].forEach((c, k) => heap(b, [cx - 1.4 + k * 0.7, y, -0.05], 0.27, c, 0.7)); sack(b, [cx - 0.6, 0.27, -1.6], P.linenSail); sack(b, [cx + 0.4, 0.27, -1.9], P.linenSail, 0.6); }
         if ((i + (s > 0 ? 1 : 0)) % 2 === 0) person(b, [cx - 0.3, 0.27, -1.0], [P.linenSail, P.reliefYellow, P.shutterGreenNile][i % 3]);
@@ -142,8 +142,8 @@ export const colonnade: BuildingDef = {
       // the life of the roof
       const ry = h, rx = s * (XW + D / 2);
       const q = (i + (s > 0 ? 1 : 0)) % 3;
-      if (q === 0) { jarRow(b, rx - 1.6, rx - 0.8, 2, ry, z - 2.6, 0.8, 0xa66a48); floors(b, [[rx - 1.4, rx + 1.4, z, z + 2]], ry + 0.05, P.wheatRipe); }
-      else if (q === 1) { awning(b, rx - 1.6, rx + 1.6, z - 2, ry + 2.0, z + 1.2, ry + 1.7, P.reedMat, { posts: ry, sag: 0.1 }); poles(b, [[rx - 1.5, ry, z - 1.95, 2.0], [rx + 1.5, ry, z - 1.95, 2.0]]); }
+      if (q === 0) { jarRow(b, rx - 1.6, rx - 0.8, 2, ry, z - 2.6, 0.8, 0xa66a48); b.loose(() => floors(b, [[rx - 1.4, rx + 1.4, z, z + 2]], ry + 0.05, P.wheatRipe)); }
+      else if (q === 1) { awning(b, rx - 1.6, rx + 1.6, z - 2, ry + 2.0, z + 1.2, ry + 1.7, P.reedMat, { posts: ry, sag: 0.1 }); b.loose(() => poles(b, [[rx - 1.5, ry, z - 1.95, 2.0], [rx + 1.5, ry, z - 1.95, 2.0]])); }
       else { b.box(2.0, 1.9, 2.2, br, { at: [rx - s * 1.2, ry, z - 2] }); flats(b, [[0, 0.05, 0.8, 1.6]], SHADE, [rx - s * 1.2, ry, z - 0.9], '+z', 0.03); heap(b, [rx + s * 0.9, ry, z + 1.8], 0.8, P.wheatStubble, 0.6); }
       b.collider(XB - XW, w, { at: [s * (XW + XB) / 2, 0, z] });
     }));
@@ -157,9 +157,9 @@ export const colonnade: BuildingDef = {
       column(b, at[0], 1.85, at[2], 7.4, 0.5, P.aswanGranite, stone);
       b.box(1.5, 0.45, 1.5, stone, { at: [at[0], 9.25, at[2]], ...Q });
       // a plain block for a statue
-      b.box(0.62, 0.95, 0.42, tint(P.marble, -0.04), { at: [at[0], 9.7, at[2]], ...Q });
-      b.cyl(0.3, 0.75, tint(P.marble, -0.04), { at: [at[0], 10.65, at[2]], rTop: 0.2, segs: 6, ...Q });
-      b.blob(0.18, tint(P.marble, -0.04), { at: [at[0], 11.55, at[2]], detail: 0, ...Q });
+      b.lasting(() => b.box(0.62, 0.95, 0.42, tint(P.marble, -0.04), { at: [at[0], 9.7, at[2]], ...Q }));
+      b.lasting(() => b.cyl(0.3, 0.75, tint(P.marble, -0.04), { at: [at[0], 10.65, at[2]], rTop: 0.2, segs: 6, ...Q }));
+      b.lasting(() => b.blob(0.18, tint(P.marble, -0.04), { at: [at[0], 11.55, at[2]], detail: 0, ...Q }));
     }));
 
     // ---- the fountain, before the middle shop on the left
@@ -184,7 +184,7 @@ export const colonnade: BuildingDef = {
         [P.wheatRipe, P.reliefRed, P.leaf].forEach((q, i) => heap(b, [s * 3.75, 1.06, z - 0.6 + i * 0.6], 0.24, tint(q, k * 0.01), 0.7));
       };
       const zs: [1 | -1, number][] = [[-1, 9.5], [-1, 12.3], [1, 15.1], [-1, -6.7], [-1, -9.5]];
-      zs.forEach(([s, z], k) => booth(s, z, tint(P.palmLog, (k % 3) * 0.03), k));
+      b.loose(() => zs.forEach(([s, z], k) => booth(s, z, tint(P.palmLog, (k % 3) * 0.03), k)));
       // the fallen bay
       for (const [x, z, r, l, c] of [[3.0, -14.4, 0.5, 2.6, P.greyGranite], [1.9, -16.9, 1.2, 1.7, stone], [3.6, -12.3, 2.2, 1.4, stone]] as const) b.group({ at: [x, 0.05, z], rotY: r }, () => b.log(0.36, l, c, { segs: 8, ...Q }));
       b.box(0.7, 0.5, 2.6, plaster, { at: [2.6, 0.06, -18.2], rotY: 0.5, ...Q });

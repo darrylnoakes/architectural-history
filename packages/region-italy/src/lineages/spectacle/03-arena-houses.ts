@@ -180,7 +180,7 @@ export const arenaHouses: BuildingDef = {
       ];
       for (const [x, z, w, d] of beds) {
         b.box(w, 0.18, d, P.soil, { at: [x, 0.02, z] });
-        for (let r = 0; r < 3; r++) b.box(w - 0.4, 0.2, 0.2, b.pick([P.leaf, P.hedge, P.crop]), { at: [x, 0.2, z - d / 2 + 0.45 + r * ((d - 0.9) / 2)] });
+        b.lasting(() => { for (let r = 0; r < 3; r++) b.box(w - 0.4, 0.2, 0.2, b.pick([P.leaf, P.hedge, P.crop]), { at: [x, 0.2, z - d / 2 + 0.45 + r * ((d - 0.9) / 2)] }); });
       }
       // a well
       b.cyl(0.75, 0.9, P.rubble, { at: [1.6, 0, 1.8], segs: 10 });

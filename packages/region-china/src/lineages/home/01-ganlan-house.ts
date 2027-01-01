@@ -98,7 +98,7 @@ export const ganlanHouse: BuildingDef = {
     jar(b, [side * 4.9, 0, Z0 + 1.2], 0.32, tint(P.mud, 0.05));
     jar(b, [side * 4.9, 0, Z0 + 0.4], 0.26, tint(P.mud, -0.05));
     // a stack of firewood under the eaves
-    for (let i = 0; i < 4; i++) b.log(0.07, 1.4, tint(P.bark, 0.05), { at: [side * 0.0 - 1.2, i * 0.13, Z0 - D / 2 - 0.4], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.07, 1.4, tint(P.bark, 0.05), { at: [side * 0.0 - 1.2, i * 0.13, Z0 - D / 2 - 0.4], segs: 5 }); });
 
     // ---- the paddy: two bunded fields of flooded rice behind the house
     const pz0 = -10.4;
@@ -110,20 +110,24 @@ export const ganlanHouse: BuildingDef = {
     b.box(13.2, 0.28, 0.5, bund, { at: [0, 0, pz0], jitter: false });
     b.box(0.5, 0.28, pd, bund, { at: [side * 1.5, 0, (pz0 + pz1) / 2], jitter: false });
     b.sym((s) => b.box(0.5, 0.28, pd, bund, { at: [s * 6.35, 0, (pz0 + pz1) / 2], jitter: false }));
-    for (let i = 0; i < 11; i++) {
-      const x = -5.6 + i * 1.12;
-      if (Math.abs(x - side * 1.5) < 0.5) continue;
-      b.box(0.22, 0.3, pd - 1.0, i % 2 ? P.paddy : tint(P.paddy, 0.05), { at: [x, 0.02, (pz0 + pz1) / 2] });
-    }
+    b.lasting(() => {
+      for (let i = 0; i < 11; i++) {
+        const x = -5.6 + i * 1.12;
+        if (Math.abs(x - side * 1.5) < 0.5) continue;
+        b.box(0.22, 0.3, pd - 1.0, i % 2 ? P.paddy : tint(P.paddy, 0.05), { at: [x, 0.02, (pz0 + pz1) / 2] });
+      }
+    });
 
     // ---- the ditch at the back, with water and the dugout
     b.dig([[-6.6, -15.8], [6.6, -15.8], [6.6, -11.3], [-6.6, -11.3]], 0.95, { slope: 1.5, color: tint(P.mud, -0.05) });
     b.box(10.4, 0.05, 2.4, P.water, { at: [0, -0.62, -13.55], mat: 'glass', jitter: false });
     // the dugout: one log hollowed out, pointed at the ends
-    b.group({ at: [-0.6, -0.66, -13.6] }, () => {
-      b.extrude([[-2.4, 0.35], [-2.0, 0], [2.0, 0], [2.4, 0.35]], 0.62, P.oakDark, { rotY: 0 });
-      b.box(3.6, 0.04, 0.42, 0x2a1d14, { at: [0, 0.32, 0], jitter: false });
-      b.beam([0.6, 0.35, 0.1], [2.8, 0.55, 0.4], 0.05, 0.03, P.bamboo);
+    b.loose(() => {
+      b.group({ at: [-0.6, -0.66, -13.6] }, () => {
+        b.extrude([[-2.4, 0.35], [-2.0, 0], [2.0, 0], [2.4, 0.35]], 0.62, P.oakDark, { rotY: 0 });
+        b.box(3.6, 0.04, 0.42, 0x2a1d14, { at: [0, 0.32, 0], jitter: false });
+        b.beam([0.6, 0.35, 0.1], [2.8, 0.55, 0.4], 0.05, 0.03, P.bamboo);
+      });
     });
     b.cyl(0.09, 1.6, post, { at: [-3.4, -0.75, -12.6], segs: 5 });
   },

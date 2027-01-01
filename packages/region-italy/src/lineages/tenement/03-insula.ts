@@ -162,11 +162,13 @@ export const insula: BuildingDef = {
     b.box(W - 0.1, 0.07, 0.3, trav, { at: [0, by + 1.11, tz1 - 0.11] });
     for (const s of [-1, 1]) b.box(0.22, 0.95, tz1 - tz0 - 0.22, brick, { at: [s * (W / 2 - 0.21), by + 0.16, (tz0 + tz1 - 0.22) / 2] });
     // pots of herbs on the parapet
-    for (let i = 0; i < 5; i++) {
-      const x = b.range(-W / 2 + 1, W / 2 - 1);
-      b.cyl(0.16, 0.25, P.terracotta, { at: [x, by + 1.18, tz1 - 0.11], rTop: 0.2, segs: 6 });
-      b.blob(0.22, P.leaf, { at: [x, by + 1.5, tz1 - 0.11], detail: 0 });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) {
+        const x = b.range(-W / 2 + 1, W / 2 - 1);
+        b.cyl(0.16, 0.25, P.terracotta, { at: [x, by + 1.18, tz1 - 0.11], rTop: 0.2, segs: 6 });
+        b.blob(0.22, P.leaf, { at: [x, by + 1.5, tz1 - 0.11], detail: 0 });
+      }
+    });
 
     // timber balconies on the upper floors: beams through the wall, plank floors, rails
     const tb = [

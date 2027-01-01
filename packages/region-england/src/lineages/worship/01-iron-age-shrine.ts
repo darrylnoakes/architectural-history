@@ -84,8 +84,8 @@ export const ironAgeShrine: BuildingDef = {
 
     // offering pit with a few deposits, and a hearth for feasts
     b.cyl(1.0, 0.03, tint(P.soil, -0.15), { at: [1.6, 0, -6], segs: 10, jitter: false });
-    b.box(0.6, 0.06, 0.08, P.iron, { at: [1.5, 0.04, -6.1], rotY: 0.6 });
-    b.blob(0.18, P.chalk, { at: [1.9, 0.08, -5.7], detail: 0 });
+    b.loose(() => b.box(0.6, 0.06, 0.08, P.iron, { at: [1.5, 0.04, -6.1], rotY: 0.6 }));
+    b.loose(() => b.blob(0.18, P.chalk, { at: [1.9, 0.08, -5.7], detail: 0 }));
     b.cyl(0.8, 0.12, P.granite, { at: [-3.5, 0, -7.5], segs: 8 });
     b.cyl(0.6, 0.1, tint(P.soil, -0.2), { at: [-3.5, 0.06, -7.5], segs: 8 });
     // a sacred tree inside the enclosure

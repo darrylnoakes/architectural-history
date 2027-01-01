@@ -107,10 +107,12 @@ export const groveMansion: BuildingDef = {
         else frescoes(b, '+x', a, c, x0, y, 4.4, 0, o);
       });
       // a few things of the house: divans, a table, beds
-      b.box(0.8, 0.45, 4.2, 0x8c4438, { at: [-7.5, y + 0.05, cz], jitter: false });
-      b.box(1.3, 0.75, 1.3, P.oakDark, { at: [-4.9, y + 0.05, cz + 0.2], jitter: false });
-      for (const z of [z0 + 1.8, z1 - 1.7]) b.box(2.0, 0.5, 1.5, P.limePlasterLevant, { at: [6.7, y + 0.05, z], jitter: false });
-      b.box(1.6, 0.76, 0.9, P.oakDark, { at: [0, y + 0.05, cz], jitter: false });
+      b.loose(() => {
+        b.box(0.8, 0.45, 4.2, 0x8c4438, { at: [-7.5, y + 0.05, cz], jitter: false });
+        b.box(1.3, 0.75, 1.3, P.oakDark, { at: [-4.9, y + 0.05, cz + 0.2], jitter: false });
+        for (const z of [z0 + 1.8, z1 - 1.7]) b.box(2.0, 0.5, 1.5, P.limePlasterLevant, { at: [6.7, y + 0.05, z], jitter: false });
+        b.box(1.6, 0.76, 0.9, P.oakDark, { at: [0, y + 0.05, cz], jitter: false });
+      });
       b.light([0, F + 0.1, cz], 4);
       b.light([-5.5, F + 0.1, cz], 3);
     }

@@ -133,6 +133,6 @@ export const frankishHall: BuildingDef = {
     b.cyl(0.55, 0.82, 0x2a3036, { at: [1.5, 0.0, 4.5], segs: 8 });
     for (const s of [-1, 1]) b.box(0.15, 2.0, 0.15, oak, { at: [1.5 + s * 0.8, 0, 4.5] });
     b.box(1.8, 0.15, 0.15, oak, { at: [1.5, 1.9, 4.5] });
-    b.box(2.4, 0.9, 0.8, P.oakDark, { at: [-9.6, 0, -0.2] });
+    b.loose(() => { b.box(2.4, 0.9, 0.8, P.oakDark, { at: [-9.6, 0, -0.2] }); });
   },
 };

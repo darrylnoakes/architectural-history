@@ -3,13 +3,15 @@ import { pitched } from './shared';
 
 /** A small car of the 1960s, nose to +z. */
 function car(b: Builder, at: [number, number, number], rotY: number, col: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.55, 0.6, 3.7, col, { at: [0, 0.3, 0] });
-    b.box(1.4, 0.55, 1.9, col, { at: [0, 0.9, -0.3] });
-    b.box(1.42, 0.42, 1.7, P.glassDark, { at: [0, 0.95, -0.3], mat: 'glass' });
-    b.box(1.5, 0.12, 0.08, P.aluminium, { at: [0, 0.45, 1.86] });
-    for (const [x, z] of [[-0.72, 1.15], [0.72, 1.15], [-0.72, -1.2], [0.72, -1.2]]) b.log(0.3, 0.2, P.black, { at: [x, 0, z], segs: 8 });
-    for (const s of [1, -1]) b.box(0.25, 0.15, 0.05, P.cream, { at: [s * 0.5, 0.55, 1.86] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.55, 0.6, 3.7, col, { at: [0, 0.3, 0] });
+      b.box(1.4, 0.55, 1.9, col, { at: [0, 0.9, -0.3] });
+      b.box(1.42, 0.42, 1.7, P.glassDark, { at: [0, 0.95, -0.3], mat: 'glass' });
+      b.box(1.5, 0.12, 0.08, P.aluminium, { at: [0, 0.45, 1.86] });
+      for (const [x, z] of [[-0.72, 1.15], [0.72, 1.15], [-0.72, -1.2], [0.72, -1.2]]) b.log(0.3, 0.2, P.black, { at: [x, 0, z], segs: 8 });
+      for (const s of [1, -1]) b.box(0.25, 0.15, 0.05, P.cream, { at: [s * 0.5, 0.55, 1.86] });
+    });
   });
 }
 
@@ -122,17 +124,21 @@ export const pavillon: BuildingDef = {
 
     // clipped hedge round the plot, a gate between two pillars, a letterbox
     const hedge = tint(P.hedge, b.range(-0.03, 0.03));
-    b.box(0.6, 1.5, 17.0, hedge, { at: [-6.5, 0, 0] });
-    b.box(0.6, 1.5, 17.0, hedge, { at: [6.5, 0, 0] });
-    b.box(13.6, 1.5, 0.6, hedge, { at: [0, 0, -8.5] });
-    b.box(5.4, 1.2, 0.6, hedge, { at: [-3.6, 0, 8.5] });
-    b.box(0.6, 1.2, 0.6, hedge, { at: [2.0, 0, 8.5] });
+    b.lasting(() => {
+      b.box(0.6, 1.5, 17.0, hedge, { at: [-6.5, 0, 0] });
+      b.box(0.6, 1.5, 17.0, hedge, { at: [6.5, 0, 0] });
+      b.box(13.6, 1.5, 0.6, hedge, { at: [0, 0, -8.5] });
+      b.box(5.4, 1.2, 0.6, hedge, { at: [-3.6, 0, 8.5] });
+      b.box(0.6, 1.2, 0.6, hedge, { at: [2.0, 0, 8.5] });
+    });
     for (const x of [-0.9, 0.1, 3.4, 6.9 - 0.7]) b.box(0.4, 1.3, 0.4, P.concreteWhite, { at: [x, 0, 8.5] });
     b.box(0.8, 0.9, 0.04, P.castIron, { at: [-0.4, 0.15, 8.5] });
     b.box(0.35, 0.3, 0.25, P.doorYellow, { at: [-0.9, 1.3, 8.55] });
     // a flower bed under the windows, a cherry tree, a rotary clothes line
     b.box(4.0, 0.25, 0.7, P.soil, { at: [xc - 2.3, 0, zF + 0.5] });
-    for (let i = 0; i < 6; i++) b.blob(0.22, b.pick([0xc84a5a, 0xe0b83c, 0xd87a9a, P.leaf]), { at: [xc - 4.0 + i * 0.68, 0.35, zF + 0.5], detail: 0 });
+    b.lasting(() => {
+      for (let i = 0; i < 6; i++) b.blob(0.22, b.pick([0xc84a5a, 0xe0b83c, 0xd87a9a, P.leaf]), { at: [xc - 4.0 + i * 0.68, 0.35, zF + 0.5], detail: 0 });
+    });
     b.tree(b.range(4.2, 5.0), { at: [-4.0, 0, -5.8], kind: 'round', color: P.leaf });
     b.cyl(0.04, 1.8, P.aluminium, { at: [2.0, 0, -6.0], segs: 4 });
     for (let i = 0; i < 4; i++) b.box(1.8, 0.03, 0.03, P.aluminium, { at: [2.0, 1.75, -6.0], rotY: (i * Math.PI) / 4 });

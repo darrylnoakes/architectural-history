@@ -206,10 +206,12 @@ export function canal(b: Builder, kind: 'earth' | 'stone', stone: number = P.wuk
 
 /** A Jiangnan boat (a sampan with a mat awning), along Z, floating on the canal. */
 export function sampan(b: Builder, x: number, z: number, L: number, color: number = P.tungOilWood, awning = true): void {
-  b.group({ at: [x, CANAL.water - 0.25, z], rotY: Math.PI / 2 }, () => {
-    b.extrude([[-L / 2, 0.75], [-L / 2 + 0.9, 0.05], [L / 2 - 0.9, 0.05], [L / 2, 0.75], [L / 2 - 0.1, 0.82], [-L / 2 + 0.1, 0.82]], 1.5, color);
-    b.box(L - 1.6, 0.05, 1.3, tint(color, -0.15), { at: [0, 0.6, 0], jitter: false });
-    if (awning) b.vault(1.5, L * 0.35, mix(P.reed, P.bamboo, 0.3), { at: [-L * 0.08, 0.82, 0], axis: 'x', segs: 6, squash: 0.75 });
+  return b.loose(() => {
+    b.group({ at: [x, CANAL.water - 0.25, z], rotY: Math.PI / 2 }, () => {
+      b.extrude([[-L / 2, 0.75], [-L / 2 + 0.9, 0.05], [L / 2 - 0.9, 0.05], [L / 2, 0.75], [L / 2 - 0.1, 0.82], [-L / 2 + 0.1, 0.82]], 1.5, color);
+      b.box(L - 1.6, 0.05, 1.3, tint(color, -0.15), { at: [0, 0.6, 0], jitter: false });
+      if (awning) b.vault(1.5, L * 0.35, mix(P.reed, P.bamboo, 0.3), { at: [-L * 0.08, 0.82, 0], axis: 'x', segs: 6, squash: 0.75 });
+    });
   });
 }
 

@@ -121,7 +121,7 @@ export const reconstructionStation: BuildingDef = {
     // inside: the booking office counter, benches
     b.box(6.0, 1.2, 0.8, P.oak, { at: [-5.6, 0, -1.6] });
     b.box(6.0, 1.4, 0.1, mix(P.glass, P.white, 0.3), { at: [-5.6, 1.2, -1.6], mat: 'glass' });
-    b.box(4.0, 0.45, 0.5, P.oak, { at: [6.0, 0, 1.0] });
+    b.loose(() => { b.box(4.0, 0.45, 0.5, P.oak, { at: [6.0, 0, 1.0] }); });
     b.collider(6.0, 0.8, { at: [-5.6, 0, -1.6] });
 
     // ------------------------------------------------ the clock tower, at the west end

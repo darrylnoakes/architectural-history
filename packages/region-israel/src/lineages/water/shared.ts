@@ -83,7 +83,9 @@ export function patch(b: Builder, x0: number, x1: number, z0: number, z1: number
 
 /** A stone or clay jar with a neck, about 2 r high. */
 export function jar(b: Builder, r: number, at: V, color: number = P.terracotta): void {
-  b.lathe([[r * 0.3, 0], [r, r * 0.9], [r * 0.85, r * 1.5], [r * 0.36, r * 1.85], [r * 0.5, r * 2.1]], color, { at, segs: 7, jitter: false });
+  return b.loose(() => {
+    b.lathe([[r * 0.3, 0], [r, r * 0.9], [r * 0.85, r * 1.5], [r * 0.36, r * 1.85], [r * 0.5, r * 2.1]], color, { at, segs: 7, jitter: false });
+  });
 }
 
 /** A trough: a block hollowed out and full of water. `along` is its long direction. */
@@ -102,13 +104,15 @@ export function arc(a: number, rise: number, n: number): V2[] {
 
 /** Reeds and rushes at a wet place: blades of 1 to 2 m. */
 export function reeds(b: Builder, x: number, z: number, n: number, y = 0, h = 1.4, spread = 0.9): void {
-  const T = new Bag();
-  for (let i = 0; i < n; i++) {
-    const a = hash(i, x) * TAU, r = Math.sqrt(hash(z, i)) * spread, k = h * (0.7 + 0.6 * hash(i, z)), px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, l = (hash(i, 5) - 0.5) * 0.5;
-    T.tri([px - 0.06, y, pz], [px + 0.06, y, pz], [px + l, y + k, pz + 0.1]);
-    T.tri([px, y, pz - 0.06], [px, y, pz + 0.06], [px + l * 0.6, y + k * 0.9, pz - 0.12]);
-  }
-  T.put(b, P.papyrusGreen, J);
+  return b.lasting(() => {
+    const T = new Bag();
+    for (let i = 0; i < n; i++) {
+      const a = hash(i, x) * TAU, r = Math.sqrt(hash(z, i)) * spread, k = h * (0.7 + 0.6 * hash(i, z)), px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, l = (hash(i, 5) - 0.5) * 0.5;
+      T.tri([px - 0.06, y, pz], [px + 0.06, y, pz], [px + l, y + k, pz + 0.1]);
+      T.tri([px, y, pz - 0.06], [px, y, pz + 0.06], [px + l * 0.6, y + k * 0.9, pz - 0.12]);
+    }
+    T.put(b, P.papyrusGreen, J);
+  });
 }
 
 /** A fence of posts and `rails` thin bars along a line of points. */
@@ -141,6 +145,8 @@ export function wireFence(b: Builder, pts: readonly V2[], h: number, color: numb
 
 /** A small oil lamp or torch flame with its pool of light. */
 export function flame(b: Builder, at: V, r = 2.4, floor = 0): void {
-  b.sphere(0.08, P.windowLit, { at, segs: 5, jitter: false });
-  b.light([at[0], floor, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.sphere(0.08, P.windowLit, { at, segs: 5, jitter: false });
+    b.light([at[0], floor, at[2]], r, 0xffa850);
+  });
 }

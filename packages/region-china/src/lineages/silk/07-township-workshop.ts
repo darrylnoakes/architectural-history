@@ -10,17 +10,19 @@ import { bicycle, lorry, mulberryTree, strokes } from './shared';
 
 /** A walking tractor (shoulijia) hitched to a small trailer, along local Z, the engine at +Z. */
 function walkingTractor(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => b.log(0.42, 0.2, 0x1d1d1f, { at: [s * 0.55, 0, 1.6], segs: 8 }));
-    b.box(0.6, 0.5, 0.9, 0x3a6b4a, { at: [0, 0.45, 1.6] }); // the engine
-    b.box(0.35, 0.3, 0.35, 0x2a2a2c, { at: [0, 0.95, 1.85] });
-    b.cyl(0.05, 0.5, P.castIron, { at: [0.2, 1.0, 1.4], segs: 5 }); // the exhaust
-    b.sym((s) => b.beam([s * 0.25, 0.8, 2.0], [s * 0.35, 1.05, 3.1], 0.05, 0.05, P.castIron)); // the handlebars
-    b.box(1.5, 0.12, 2.0, tint(P.tungOilWood, -0.05), { at: [0, 0.55, -0.1] }); // the trailer
-    b.box(1.5, 0.4, 0.06, tint(P.tungOilWood, -0.05), { at: [0, 0.67, -1.1] });
-    b.sym((s) => b.box(0.06, 0.4, 2.0, tint(P.tungOilWood, -0.05), { at: [s * 0.75, 0.67, -0.1] }));
-    b.sym((s) => b.log(0.32, 0.15, 0x1d1d1f, { at: [s * 0.85, 0, -0.2], segs: 8 }));
-    b.box(1.2, 0.5, 1.4, P.white, { at: [0, 0.67, -0.2] }); // a load of sacks
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => b.log(0.42, 0.2, 0x1d1d1f, { at: [s * 0.55, 0, 1.6], segs: 8 }));
+      b.box(0.6, 0.5, 0.9, 0x3a6b4a, { at: [0, 0.45, 1.6] }); // the engine
+      b.box(0.35, 0.3, 0.35, 0x2a2a2c, { at: [0, 0.95, 1.85] });
+      b.cyl(0.05, 0.5, P.castIron, { at: [0.2, 1.0, 1.4], segs: 5 }); // the exhaust
+      b.sym((s) => b.beam([s * 0.25, 0.8, 2.0], [s * 0.35, 1.05, 3.1], 0.05, 0.05, P.castIron)); // the handlebars
+      b.box(1.5, 0.12, 2.0, tint(P.tungOilWood, -0.05), { at: [0, 0.55, -0.1] }); // the trailer
+      b.box(1.5, 0.4, 0.06, tint(P.tungOilWood, -0.05), { at: [0, 0.67, -1.1] });
+      b.sym((s) => b.box(0.06, 0.4, 2.0, tint(P.tungOilWood, -0.05), { at: [s * 0.75, 0.67, -0.1] }));
+      b.sym((s) => b.log(0.32, 0.15, 0x1d1d1f, { at: [s * 0.85, 0, -0.2], segs: 8 }));
+      b.box(1.2, 0.5, 1.4, P.white, { at: [0, 0.67, -0.2] }); // a load of sacks
+    });
   });
 }
 
@@ -107,12 +109,16 @@ export const townshipWorkshop: BuildingDef = {
     b.cone(1.6, 1.0, 0x2a2a2c, { at: [8.6, 0, -2.8], segs: 7 });
 
     // ---- the yard: bales of cocoons and raw silk, oil drums, a lorry, a walking tractor, bicycles
-    for (const [x, z, n] of [[-6, 3.2, 3], [-3.6, 3.2, 2], [-6, 5.0, 2]] as [number, number, number][]) {
-      for (let k = 0; k < n; k++) b.box(1.8, 0.7, 1.2, tint(P.white, -0.06 - k * 0.02), { at: [x, k * 0.7, z] });
-    }
-    for (const [x, z, c] of [[-13.6, -0.2, P.cladBlue], [-12.8, -0.2, P.cladBlue], [-13.2, 0.6, P.cladRed], [-12.4, 0.6, P.cladBlue], [-14.4, 0.6, P.cladRed]] as [number, number, number][]) {
-      b.cyl(0.3, 0.9, c, { at: [x, 0, z], segs: 8 });
-    }
+    b.loose(() => {
+      for (const [x, z, n] of [[-6, 3.2, 3], [-3.6, 3.2, 2], [-6, 5.0, 2]] as [number, number, number][]) {
+        for (let k = 0; k < n; k++) b.box(1.8, 0.7, 1.2, tint(P.white, -0.06 - k * 0.02), { at: [x, k * 0.7, z] });
+      }
+    });
+    b.loose(() => {
+      for (const [x, z, c] of [[-13.6, -0.2, P.cladBlue], [-12.8, -0.2, P.cladBlue], [-13.2, 0.6, P.cladRed], [-12.4, 0.6, P.cladBlue], [-14.4, 0.6, P.cladRed]] as [number, number, number][]) {
+        b.cyl(0.3, 0.9, c, { at: [x, 0, z], segs: 8 });
+      }
+    });
     lorry(b, 'bonnet', 0x3d5f8a, [6.5, 0, 5.4], -Math.PI / 2 + 0.08, P.white);
     walkingTractor(b, [-10.8, 0, 5.4], Math.PI / 2);
     for (const x of [-1.8, -1.1, -0.4]) bicycle(b, [x, 0, 0.6], Math.PI / 2 - 0.1, P.black);

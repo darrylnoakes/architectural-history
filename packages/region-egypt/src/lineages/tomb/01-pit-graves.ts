@@ -30,8 +30,10 @@ export const pitGraves: BuildingDef = {
       const y = -deep, c = Math.cos(rotY), s = Math.sin(rotY);
       const at = (u: number, v: number): [number, number, number] => [x + c * u + s * v, y, z - s * u + c * v];
       // the dead under a mat: a low bundle and no more
-      b.blob(0.5, P.reedMat, { at: [at(0.12, 0.0)[0], y + 0.12, at(0.12, 0)[2]], rotY, stretch: [0.72, 0.55, 1.15] });
-      b.box(1.0, 0.03, 1.5, tint(P.reedMat, -0.08), { at: at(0.1, 0), rotY });
+      b.loose(() => {
+        b.blob(0.5, P.reedMat, { at: [at(0.12, 0.0)[0], y + 0.12, at(0.12, 0)[2]], rotY, stretch: [0.72, 0.55, 1.15] });
+        b.box(1.0, 0.03, 1.5, tint(P.reedMat, -0.08), { at: at(0.1, 0), rotY });
+      });
       blackTop(B, 0.16, at(-0.45, 0.62), 2.8);
       blackTop(B, 0.13, at(-0.6, 0.2), 2.4);
       blackTop(B, 0.15, at(-0.52, -0.35), 3.0);
@@ -64,18 +66,22 @@ export const pitGraves: BuildingDef = {
       boat(gx - 0.2, -0.45, 1.25, P.white); boat(gx + 1.5, -0.35, 1.3, 0x3b3d44); boat(gx + 0.6, -0.95, 1.2, P.white); boat(gx + 1.95, -0.98, 1.0, P.white); boat(gx - 1.6, -0.8, 1.2, P.white);
       B.of(P.reliefRed).flat(gx - W / 2, gx + W / 2, -deep + 0.12, -deep + 0.2, z);
     }
-    b.blob(0.55, P.reedMat, { at: [gx + 1.5, -deep + 0.14, gz + 0.1], stretch: [1.2, 0.55, 0.75] });
-    b.box(1.7, 0.03, 1.1, tint(P.reedMat, -0.08), { at: [gx + 1.5, -deep, gz + 0.1] });
+    b.loose(() => {
+      b.blob(0.55, P.reedMat, { at: [gx + 1.5, -deep + 0.14, gz + 0.1], stretch: [1.2, 0.55, 0.75] });
+      b.box(1.7, 0.03, 1.1, tint(P.reedMat, -0.08), { at: [gx + 1.5, -deep, gz + 0.1] });
+    });
     for (const [x, z, r] of [[0.5, 0.9, 0.17], [0.95, 0.95, 0.14], [1.4, 0.98, 0.18], [1.95, 0.95, 0.15], [2.35, 0.6, 0.16], [2.35, 0.1, 0.13]]) blackTop(B, r, [gx + x, -deep, gz + z], 2.7);
     // the logs that are on already, with the first mats and a skin of mud
     for (let i = 0; i < 6; i++) b.log(0.11, D + 1.1, tint(P.palmLog, (i % 3) * 0.03 - 0.03), { at: [gx - W / 2 + 0.25 + i * 0.4, 0.35, gz], axis: 'z', segs: 6 });
     b.box(1.6, 0.05, D + 0.5, P.reedMat, { at: [gx - W / 2 + 0.75, 0.57, gz] });
     b.box(1.0, 0.14, D + 0.3, P.nileMud, { at: [gx - W / 2 + 0.45, 0.62, gz] });
-    for (let i = 0; i < 4; i++) b.log(0.11, 3.5, tint(P.palmLog, 0.03 * (i % 2)), { at: [gx + 1.2 + (i % 2) * 0.2, i === 3 ? 0.32 : 0.12, gz + 3.1 + (i === 3 ? 0.26 : i * 0.25)], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.11, 3.5, tint(P.palmLog, 0.03 * (i % 2)), { at: [gx + 1.2 + (i % 2) * 0.2, i === 3 ? 0.32 : 0.12, gz + 3.1 + (i === 3 ? 0.26 : i * 0.25)], segs: 6 });
+    });
     // bricks drying beside it, shaped by hand
     const bricks: Bx[] = [];
     for (let i = 0; i < 12; i++) bricks.push([gx - 4.4 + (i % 4) * 0.42, 0.02, gz - 4.6 - Math.floor(i / 4) * 0.28, 0.3, 0.1, 0.16]);
-    boxes(b, bricks, brick);
+    b.loose(() => boxes(b, bricks, brick));
 
     // ---- the mounds, and the gravel thrown up from the open graves
     const M = new Bag(), N = new Bag();

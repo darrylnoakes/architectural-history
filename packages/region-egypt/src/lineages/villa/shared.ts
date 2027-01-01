@@ -116,9 +116,11 @@ export function flight(b: Builder, at: V3, dir: Side, w: number, h: number, run:
 
 /** An oil lamp in a niche or on a bracket, with its faint pool of light. */
 export function oilLamp(b: Builder, at: V3, r = 2.4, floor = 0) {
-  b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6 });
-  b.cone(0.05, 0.14, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, jitter: false });
-  b.light([at[0], floor + 0.02, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6 });
+    b.cone(0.05, 0.14, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, jitter: false });
+    b.light([at[0], floor + 0.02, at[2]], r, 0xffa850);
+  });
 }
 
 /** A round clay bread oven, open at the top, with its fuel mouth to one side. */
@@ -131,21 +133,27 @@ export function oven(b: Builder, at: V3, facing: Facing = '+z', r = 0.55) {
 
 /** A few pots standing about. */
 export function pots(b: Builder, at: V3, n: number, r = 0.22, color: number = mix(P.terracotta, P.mudBrickPale, 0.45)) {
-  for (let i = 0; i < n; i++) {
-    b.lathe([[r * 0.35, 0], [r, r * 1.1], [r * 0.85, r * 1.9], [r * 0.42, r * 2.3], [r * 0.55, r * 2.6]], tint(color, ((i % 3) - 1) * 0.03), { at: [at[0] + (i % 4) * r * 2.2, at[1], at[2] + Math.floor(i / 4) * r * 2.3], segs: 6 });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      b.lathe([[r * 0.35, 0], [r, r * 1.1], [r * 0.85, r * 1.9], [r * 0.42, r * 2.3], [r * 0.55, r * 2.6]], tint(color, ((i % 3) - 1) * 0.03), { at: [at[0] + (i % 4) * r * 2.2, at[1], at[2] + Math.floor(i / 4) * r * 2.3], segs: 6 });
+    }
+  });
 }
 
 /** A heap of cut fuel (stalks, dung cakes) on a roof or in a yard. */
 export function fuel(b: Builder, at: V3, w: number, d: number, h: number, color: number = P.reedMat) {
-  b.box(w, h * 0.6, d, tint(color, -0.08), { at });
-  b.box(w * 0.86, h * 0.45, d * 0.8, color, { at: [at[0], at[1] + h * 0.55, at[2]], rotY: 0.12 });
+  return b.loose(() => {
+    b.box(w, h * 0.6, d, tint(color, -0.08), { at });
+    b.box(w * 0.86, h * 0.45, d * 0.8, color, { at: [at[0], at[1] + h * 0.55, at[2]], rotY: 0.12 });
+  });
 }
 
 /** A crop spread to dry on a mat. */
 export function drying(b: Builder, at: V3, w: number, d: number, color: number) {
-  b.box(w, 0.04, d, P.reedMat, { at, jitter: false });
-  b.box(w - 0.3, 0.06, d - 0.3, color, { at: [at[0], at[1] + 0.03, at[2]], jitter: false });
+  return b.loose(() => {
+    b.box(w, 0.04, d, P.reedMat, { at, jitter: false });
+    b.box(w - 0.3, 0.06, d - 0.3, color, { at: [at[0], at[1] + 0.03, at[2]], jitter: false });
+  });
 }
 
 /** A brick-lined well head with a beam on two posts. */
@@ -160,29 +168,35 @@ export function well(b: Builder, at: V3, r: number, color: number) {
 
 /** A small orchard tree or shrub in a ring of mud that holds the water. */
 export function pitTree(b: Builder, at: V3, h: number, color: number, ring: number | null = P.nileMud) {
-  if (ring !== null) {
-    b.lathe([[0.72, 0], [0.66, 0.2], [0.5, 0.2], [0, 0.08]], ring, { at, segs: 6, jitter: false });
-  }
-  b.cyl(h * 0.04, h * 0.45, P.bark, { at, segs: 4 });
-  b.blob(h * 0.3, color, { at: [at[0], at[1] + h * 0.66, at[2]], stretch: [1.1, 0.95, 1.1], detail: 0, rotY: at[0] * 3 + at[2] });
-  b.blob(h * 0.22, tint(color, 0.03), { at: [at[0] + h * 0.12, at[1] + h * 0.56, at[2] + h * 0.1], detail: 0, rotY: at[0] });
+  return b.lasting(() => {
+    if (ring !== null) {
+      b.lathe([[0.72, 0], [0.66, 0.2], [0.5, 0.2], [0, 0.08]], ring, { at, segs: 6, jitter: false });
+    }
+    b.cyl(h * 0.04, h * 0.45, P.bark, { at, segs: 4 });
+    b.blob(h * 0.3, color, { at: [at[0], at[1] + h * 0.66, at[2]], stretch: [1.1, 0.95, 1.1], detail: 0, rotY: at[0] * 3 + at[2] });
+    b.blob(h * 0.22, tint(color, 0.03), { at: [at[0] + h * 0.12, at[1] + h * 0.56, at[2] + h * 0.1], detail: 0, rotY: at[0] });
+  });
 }
 
 /** A flat bed of the garden, with rows of green on dark soil. */
 export function bed(b: Builder, r: Rect, rows: number, color: number) {
-  slab(b, r, 0, 0.1, P.nileMud);
-  const d = (r.z1 - r.z0) / rows;
-  for (let i = 0; i < rows; i++) slab(b, rect(r.x0 + 0.2, r.x1 - 0.2, r.z0 + d * (i + 0.22), r.z0 + d * (i + 0.78)), 0.08, 0.24, tint(color, ((i % 3) - 1) * 0.03));
+  return b.lasting(() => {
+    slab(b, r, 0, 0.1, P.nileMud);
+    const d = (r.z1 - r.z0) / rows;
+    for (let i = 0; i < rows; i++) slab(b, rect(r.x0 + 0.2, r.x1 - 0.2, r.z0 + d * (i + 0.22), r.z0 + d * (i + 0.78)), 0.08, 0.24, tint(color, ((i % 3) - 1) * 0.03));
+  });
 }
 
 /** Porous water jars standing in a low mud-brick bench. */
 export function waterStand(b: Builder, at: V3, rotY: number, n = 2) {
   b.group({ at, rotY }, () => {
     b.box(n * 0.75 + 0.2, 0.45, 0.75, tint(P.mudPlasterNile, -0.03));
-    for (let i = 0; i < n; i++) {
-      b.lathe([[0.2, 0], [0.32, 0.3], [0.27, 0.6], [0.2, 0.68], [0.24, 0.76]], mix(P.terracotta, P.mudBrickPale, 0.5), { at: [(i - (n - 1) / 2) * 0.75, 0.42, 0], segs: 7 });
-      b.cyl(0.25, 0.04, P.palmLog, { at: [(i - (n - 1) / 2) * 0.75, 1.17, 0], segs: 6 });
-    }
+    b.loose(() => {
+      for (let i = 0; i < n; i++) {
+        b.lathe([[0.2, 0], [0.32, 0.3], [0.27, 0.6], [0.2, 0.68], [0.24, 0.76]], mix(P.terracotta, P.mudBrickPale, 0.5), { at: [(i - (n - 1) / 2) * 0.75, 0.42, 0], segs: 7 });
+        b.cyl(0.25, 0.04, P.palmLog, { at: [(i - (n - 1) / 2) * 0.75, 1.17, 0], segs: 6 });
+      }
+    });
   });
 }
 

@@ -31,20 +31,22 @@ function slogan(b: Builder, x0: number, x1: number, y: number, z: number, n: num
 
 /** A 1970s town bus: a boxy single-decker in cream and red on a lorry chassis, facing +X. */
 function bus(b: Builder, x: number, z: number): void {
-  b.group({ at: [x, 0, z] }, () => {
-    const L = 9.6;
-    b.box(L, 1.0, 2.45, P.sloganRed, { at: [0, 0.5, 0] });
-    b.box(L, 1.4, 2.45, mix(P.cream, P.concreteWhite, 0.3), { at: [0, 1.5, 0] });
-    b.box(L - 0.3, 0.25, 2.3, mix(P.cream, P.steel, 0.3), { at: [0, 2.9, 0] });
-    for (const s of [-1, 1]) {
-      const rects: [number, number, number, number][] = [];
-      for (let i = 0; i < 7; i++) rects.push([-L / 2 + 0.9 + i * 1.2, 1.65, 1.0, 0.95]);
-      wallRects(b, rects, P.windowDark, [0, 0, s * 1.225], s > 0 ? '+z' : '-z', 0.02, { glow: false });
-    }
-    b.panel(2.0, 1.0, P.windowDark, { at: [L / 2, 1.65, 0], facing: '+x', depth: 0.03, glow: false });
-    for (const wx of [-L / 2 + 1.8, L / 2 - 1.8]) b.sym((s) => b.log(0.48, 0.3, P.black, { at: [wx, 0, s * 1.05], axis: 'z', segs: 8 }));
+  return b.loose(() => {
+    b.group({ at: [x, 0, z] }, () => {
+      const L = 9.6;
+      b.box(L, 1.0, 2.45, P.sloganRed, { at: [0, 0.5, 0] });
+      b.box(L, 1.4, 2.45, mix(P.cream, P.concreteWhite, 0.3), { at: [0, 1.5, 0] });
+      b.box(L - 0.3, 0.25, 2.3, mix(P.cream, P.steel, 0.3), { at: [0, 2.9, 0] });
+      for (const s of [-1, 1]) {
+        const rects: [number, number, number, number][] = [];
+        for (let i = 0; i < 7; i++) rects.push([-L / 2 + 0.9 + i * 1.2, 1.65, 1.0, 0.95]);
+        wallRects(b, rects, P.windowDark, [0, 0, s * 1.225], s > 0 ? '+z' : '-z', 0.02, { glow: false });
+      }
+      b.panel(2.0, 1.0, P.windowDark, { at: [L / 2, 1.65, 0], facing: '+x', depth: 0.03, glow: false });
+      for (const wx of [-L / 2 + 1.8, L / 2 - 1.8]) b.sym((s) => b.log(0.48, 0.3, P.black, { at: [wx, 0, s * 1.05], axis: 'z', segs: 8 }));
+    });
+    b.collider(9.6, 2.5, { at: [x, 0, z] });
   });
-  b.collider(9.6, 2.5, { at: [x, 0, z] });
 }
 
 export const rebuiltStation: BuildingDef = {
@@ -155,7 +157,7 @@ export const rebuiltStation: BuildingDef = {
     // ---- the forecourt: asphalt, a flagpole, lamps, rows of bicycles, a bus
     b.box(HXS * 2, 0.05, 13 - BZ1, mix(P.asphalt, P.concrete, 0.35), { at: [0, 0, (13 + BZ1) / 2], jitter: false });
     flag(b, [0, 0.05, 11.2], 10.0, P.sloganRed, { w: 2.4, d: 1.6 });
-    b.box(0.4, 0.4, 0.05, P.cladYellow, { at: [0.45, 10.0 - 0.6, 11.2], jitter: false });
+    b.loose(() => { b.box(0.4, 0.4, 0.05, P.cladYellow, { at: [0.45, 10.0 - 0.6, 11.2], jitter: false }); });
     bicycleRow(b, -19.0, -6.0, 8.3, P.black);
     bicycleRow(b, -19.0, -9.0, 10.4, mix(P.black, P.doorBlue, 0.3));
     bus(b, 13.0, 9.6);

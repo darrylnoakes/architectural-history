@@ -159,18 +159,18 @@ export const funduq: BuildingDef = {
       b.box(0.5, 0.5, 3, tint(plaster, -0.05), { at: [s * 1.9, 0, CZ + G + 2.2] });
     });
     gl.add(b, P.oakDark);
-    const lampBox = (x: number, y: number, z: number, r: number) => {
+    const lampBox = (x: number, y: number, z: number, r: number) => b.loose(() => {
       b.cyl(0.13, 0.3, P.windowLit, { at: [x, y, z], rTop: 0.2, segs: 6 });
       b.box(0.03, 0.7, 0.03, P.iron, { at: [x, y + 0.3, z], jitter: false });
       b.light([x, 0, z], r, 0xffa050);
-    };
+    });
     lampBox(0, 3.5, FRONT - 1.4, 4.2);
 
     // ---- in the court: the prayer platform, the well, goods in and out
     b.box(5.0, 1.0, 5.0, lime, { at: [0, 0, CZ] });
     b.box(5.3, 0.16, 5.3, tint(lime, 0.05), { at: [0, 0.92, CZ] });
     b.stairs(1.4, 1.0, 1.2, 4, lime, { at: [0, 0, CZ + 3.1] });
-    b.box(3.6, 0.04, 3.4, P.reedMat, { at: [0, 1.08, CZ + 0.4], jitter: false });
+    b.loose(() => b.box(3.6, 0.04, 3.4, P.reedMat, { at: [0, 1.08, CZ + 0.4], jitter: false }));
     b.box(5.0, 1.05, 0.35, plaster, { at: [0, 1.08, CZ - 2.32] });
     b.box(1.8, 2.3, 0.6, plaster, { at: [0, 1.08, CZ - 2.4] });
     b.panel(0.95, 1.65, P.ablaqRed, { at: [0, 1.12, CZ - 2.1], shape: 'pointed', depth: 0.03 });
@@ -187,19 +187,25 @@ export const funduq: BuildingDef = {
     donkey(b, [-3.5, 0, CZ + 5.4], 0.7, { panniers: true });
     // lamps on the galleries
     for (const [x, z] of [[-9.2, CZ + 3.2], [9.2, CZ - 3.2]] as const) lampBox(x, 2.6, z, 3.2);
-    b.box(0.16, 0.24, 0.16, P.windowLit, { at: [2.9, F1 + 1.5, CZ - G + 0.2], jitter: false });
+    b.loose(() => b.box(0.16, 0.24, 0.16, P.windowLit, { at: [2.9, F1 + 1.5, CZ - G + 0.2], jitter: false }));
 
     // ---- on the roof: the head of the stair, the wind catcher, mats, jars, washing
     b.box(3.0, 2.3, 3.4, brick, { at: [12.4, TOP, BACK + 2.8] });
     b.box(3.3, 0.2, 3.7, mud, { at: [12.4, TOP + 2.3, BACK + 2.8] });
     b.panel(0.95, 1.8, wood, { at: [12.4, TOP, BACK + 4.5] });
     b.malqaf(1.7, 2.0, plaster, { at: [-12.9, TOP, 8.2], facing: '+z' });
-    for (const [x, z, r] of [[-12.4, 0.6, 0.1], [-12.2, -3.2, -0.15], [12.8, 9.2, 0.08], [12.4, 5.6, 0.2], [-6, 15.6, 1.5]] as const) b.box(1.0, 0.07, 2.0, b.pick([P.reedMat, tint(P.reedMat, -0.06), P.linenSail]), { at: [x, TOP + 0.09, z], rotY: r, jitter: false });
-    for (let i = 0; i < 3; i++) b.lathe([[0.1, 0], [0.26, 0.32], [0.2, 0.6], [0.14, 0.7]], P.terracotta, { at: [13.9 - i * 0.6, TOP, 1.4], segs: 6 });
-    b.box(0.08, 1.8, 0.08, P.palmLog, { at: [4.4, TOP, -11.6] });
-    b.box(0.08, 1.8, 0.08, P.palmLog, { at: [8.8, TOP, -11.6] });
-    b.box(4.4, 0.03, 0.03, P.reedMat, { at: [6.6, TOP + 1.7, -11.6], jitter: false });
-    for (const [x, w, c] of [[5.5, 1.1, P.linenSail], [6.9, 0.9, P.egyptianBlue], [8, 0.8, P.linenSail]] as const) b.box(w, 1.0, 0.04, c, { at: [x, TOP + 0.72, -11.6], jitter: false });
+    b.loose(() => {
+      for (const [x, z, r] of [[-12.4, 0.6, 0.1], [-12.2, -3.2, -0.15], [12.8, 9.2, 0.08], [12.4, 5.6, 0.2], [-6, 15.6, 1.5]] as const) b.box(1.0, 0.07, 2.0, b.pick([P.reedMat, tint(P.reedMat, -0.06), P.linenSail]), { at: [x, TOP + 0.09, z], rotY: r, jitter: false });
+    });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.lathe([[0.1, 0], [0.26, 0.32], [0.2, 0.6], [0.14, 0.7]], P.terracotta, { at: [13.9 - i * 0.6, TOP, 1.4], segs: 6 });
+    });
+    b.loose(() => b.box(0.08, 1.8, 0.08, P.palmLog, { at: [4.4, TOP, -11.6] }));
+    b.loose(() => b.box(0.08, 1.8, 0.08, P.palmLog, { at: [8.8, TOP, -11.6] }));
+    b.loose(() => b.box(4.4, 0.03, 0.03, P.reedMat, { at: [6.6, TOP + 1.7, -11.6], jitter: false }));
+    b.loose(() => {
+      for (const [x, w, c] of [[5.5, 1.1, P.linenSail], [6.9, 0.9, P.egyptianBlue], [8, 0.8, P.linenSail]] as const) b.box(w, 1.0, 0.04, c, { at: [x, TOP + 0.72, -11.6], jitter: false });
+    });
 
     // ---- the animal yard behind: a mud wall, a stable under mats, troughs
     const Y1 = BACK - 7.7, wall = P.mudBrickEgypt;
@@ -212,14 +218,14 @@ export const funduq: BuildingDef = {
     for (const x of spread(6, -14.4, 0.2)) st.box(o, x - 0.1, x + 0.1, 0, 2.05, Y1 + 3.2, Y1 + 3.4);
     st.box(o, -14.9, 0.8, 2.05, 2.2, Y1 + 3.15, Y1 + 3.45, true);
     st.add(b, P.palmLog);
-    b.beam([-7, 2.62, Y1 + 0.2], [-7, 2.25, Y1 + 3.7], 15.8, 0.13, P.reedMat);
+    b.loose(() => b.beam([-7, 2.62, Y1 + 0.2], [-7, 2.25, Y1 + 3.7], 15.8, 0.13, P.reedMat));
     b.box(13, 0.55, 0.6, mud, { at: [-7.4, 0, Y1 + 0.95] });
-    b.box(12.6, 0.1, 0.36, P.berseemGreen, { at: [-7.4, 0.5, Y1 + 0.95], jitter: false });
+    b.loose(() => b.box(12.6, 0.1, 0.36, P.berseemGreen, { at: [-7.4, 0.5, Y1 + 0.95], jitter: false }));
     donkey(b, [-10.8, 0, Y1 + 2.4], Math.PI + 0.1);
     donkey(b, [-6.4, 0, Y1 + 2.4], Math.PI - 0.15);
     camel(b, [4.6, 0, BACK - 3.7], -1.2, { kneeling: true });
     camel(b, [9.4, 0, BACK - 4.4], 0.6, { kneeling: true, load: true });
-    b.blob(1.0, P.wheatStubble, { at: [12.4, 0.4, Y1 + 1.8], stretch: [1.4, 0.9, 1] });
+    b.loose(() => b.blob(1.0, P.wheatStubble, { at: [12.4, 0.4, Y1 + 1.8], stretch: [1.4, 0.9, 1] }));
 
     // ---- where one can walk
     b.sym((s) => {

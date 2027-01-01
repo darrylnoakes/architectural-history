@@ -84,8 +84,12 @@ export const palisadeGate: BuildingDef = {
       R.add(b, P.reedMat);
       // the roof: two layers of reed sloping to the back
       for (const [k, y] of [[1, 0], [0.8, 0.12]]) b.box(2.9 * k, 0.12, 2.5 * k, tint(P.reedMat, y ? 0.03 : -0.06), { at: [0, 4.25 + y, 0], rot: [-0.2, 0, 0], ...NJ });
-      for (const x of [-1.75, -1.35]) b.beam([x, 0, 0.75], [x, 2.75, 0.1], 0.07, 0.07, wood, NJ);
-      for (let i = 0; i < 6; i++) b.beam([-1.8, 0.35 + i * 0.4, 0.67 - i * 0.095], [-1.3, 0.35 + i * 0.4, 0.67 - i * 0.095], 0.05, 0.05, wood, NJ);
+      b.loose(() => {
+        for (const x of [-1.75, -1.35]) b.beam([x, 0, 0.75], [x, 2.75, 0.1], 0.07, 0.07, wood, NJ);
+      });
+      b.loose(() => {
+        for (let i = 0; i < 6; i++) b.beam([-1.8, 0.35 + i * 0.4, 0.67 - i * 0.095], [-1.3, 0.35 + i * 0.4, 0.67 - i * 0.095], 0.05, 0.05, wood, NJ);
+      });
     });
 
     // middens outside, with ash and sherds
@@ -105,7 +109,9 @@ export const palisadeGate: BuildingDef = {
     flame(b, [-4.6, 0.16, -3.6], [-4.6, 0.05, -3.6], 3.4);
     jar(b, [-5.8, 0, -2.6], 1.1, P.reliefRed);
     jar(b, [-6.4, 0, -2.9], 0.9, mix(P.reliefRed, P.black, 0.55));
-    for (let i = 0; i < 7; i++) b.beam([-10.8 + i * 0.18, 0.15 + (i % 3) * 0.2, -4.6 + (i % 2) * 0.2], [-8.6 + i * 0.1, 0.2 + (i % 2) * 0.35, -3.4], 0.09, 0.09, i % 2 ? wood : stick, NJ);
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) b.beam([-10.8 + i * 0.18, 0.15 + (i % 3) * 0.2, -4.6 + (i % 2) * 0.2], [-8.6 + i * 0.1, 0.2 + (i % 2) * 0.35, -3.4], 0.09, 0.09, i % 2 ? wood : stick, NJ);
+    });
     donkey(b, [8.8, 0, -5.2], 1.1);
     acacia(b, 5.2, [-10.8, 0, -8.2]);
 

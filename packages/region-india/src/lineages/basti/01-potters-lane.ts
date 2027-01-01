@@ -45,21 +45,27 @@ function household(b: Builder, key: string, tiled: boolean): void {
     m.taper(-3.7, -3.38, 0, h, -1.6, 4.7, 0.04, w);
     m.taper(3.4, 3.7, 0, h, -1.6, 1.65, 0.04, w);
     m.taper(-3.7, -1.0, 0, h, 4.38, 4.7, 0.04, w);
-    // dung cakes stuck on it to dry
-    if (t('cakes') < 0.6) for (let i = 0; i < 6; i++) for (const y of [0.45, 0.8]) m.pane('+z', 4.7, -3.4 + i * 0.36 + (y > 0.6 ? 0.1 : 0), -3.18 + i * 0.36 + (y > 0.6 ? 0.1 : 0), y, y + 0.22, 0x6b5a3e, 0.02);
-    // the wheel: a heavy disc turned by hand with a stick, clay beside it
-    const [wx, wz] = room ? [-0.6, 1.0] : [2.3, 3.1];
-    m.turn([[0.12, 0], [0.12, 0.2], [0.5, 0.2], [0.5, 0.3], [0, 0.32]], 9, wx, 0.03, wz, P.buffSandstone);
-    m.turn([[0.13, 0], [0.19, 0.14], [0.1, 0.26], [0, 0.24]], 6, wx, 0.34, wz, P.mudWall);
-    m.taper(wx + 0.65, wx + 1.3, 0, 0.35, wz - 1.0, wz - 0.3, 0.2, 0x7d6a55);
+    m.loose(() => {
+      // dung cakes stuck on it to dry
+      if (t('cakes') < 0.6) for (let i = 0; i < 6; i++) for (const y of [0.45, 0.8]) m.pane('+z', 4.7, -3.4 + i * 0.36 + (y > 0.6 ? 0.1 : 0), -3.18 + i * 0.36 + (y > 0.6 ? 0.1 : 0), y, y + 0.22, 0x6b5a3e, 0.02);
+    });
+    m.loose(() => {
+      // the wheel: a heavy disc turned by hand with a stick, clay beside it
+      const [wx, wz] = room ? [-0.6, 1.0] : [2.3, 3.1];
+      m.turn([[0.12, 0], [0.12, 0.2], [0.5, 0.2], [0.5, 0.3], [0, 0.32]], 9, wx, 0.03, wz, P.buffSandstone);
+      m.turn([[0.13, 0], [0.19, 0.14], [0.1, 0.26], [0, 0.24]], 6, wx, 0.34, wz, P.mudWall);
+      m.taper(wx + 0.65, wx + 1.3, 0, 0.35, wz - 1.0, wz - 0.3, 0.2, 0x7d6a55);
+    });
     // pots set out to dry in rows
     const wet = tint(P.mudWall, -0.04);
     const n = 5 + Math.floor(t('pots') * 5);
     for (let i = 0; i < n; i++) pot(m, -2.9 + (i % 3) * 0.55, 0.03, 0.6 + Math.floor(i / 3) * 0.6, 0.2 + ((i * 7) % 3) * 0.025, i % 5 ? wet : P.terracotta);
     // the hearth and the grain jar
     m.box(-0.5, 0.15, 0.28, 0.5, -1.45, -1.0, tint(mud, -0.08));
-    m.box(-0.3, -0.08, 0.5, 0.54, -1.32, -1.12, P.windowLit);
-    m.turn([[0.3, 0], [0.42, 0.45], [0.36, 1.0], [0, 1.2]], 7, 3.0, 0, -0.35, tint(P.gobarPlaster, 0.05));
+    m.loose(() => {
+      m.box(-0.3, -0.08, 0.5, 0.54, -1.32, -1.12, P.windowLit);
+      m.turn([[0.3, 0], [0.42, 0.45], [0.36, 1.0], [0, 1.2]], 7, 3.0, 0, -0.35, tint(P.gobarPlaster, 0.05));
+    });
   }, s));
   b.light([-s * 0.2, 0, -0.6], 1.8, 0xff8a3c);
 }
@@ -119,7 +125,7 @@ export const pottersLane: BuildingDef = {
     neem(b, 7.4, [OLD.neem[0], 0, OLD.neem[1]], { seed: b.seed });
     batch(b, (m) => {
       // a stack of dung cakes under a skin of mud and straw, as tall as a man
-      m.turn([[0.85, 0], [0.95, 0.7], [0.75, 1.3], [0, 2.0]], 8, 7.0, 0, 5.0, 0x7a6a4c);
+      m.loose(() => m.turn([[0.85, 0], [0.95, 0.7], [0.75, 1.3], [0, 2.0]], 8, 7.0, 0, 5.0, 0x7a6a4c));
       // finished pots stacked for sale
       const by = trait(b, 'stock') < 0.5 ? 3 : 0;
       for (let i = 0; i < 9 + by; i++) pot(m, 0.4 + (i % 4) * 0.47, i > 7 ? 0.36 : 0, 10.9 + (i > 7 ? 0.2 : Math.floor(i / 4) * 0.47), 0.23, tint(P.terracotta, ((i * 5) % 3) * 0.03 - 0.03));
@@ -140,17 +146,19 @@ export const pottersLane: BuildingDef = {
         m.turn([[0.75, 0], [0.62, 0.16], [0.55, 0.16]], 9, x, 0, z, tint(P.mudWall, -0.05));
         m.turn([[0.56, 0.1], [0, 0.1]], 9, x, 0, z, 0x5b3a26);
       }
-      // hides stretched on frames to dry
-      for (const [i, z] of [[0, 6.4], [1, 9.0]]) {
-        const x = 13.2;
-        for (const k of [-0.8, 0.8]) m.rod([x, 0, z + k], [x, 1.9, z + k], 0.08, P.oakDark);
-        m.rod([x, 1.8, z - 0.9], [x, 1.8, z + 0.9], 0.07, P.oakDark);
-        for (const f of ['+x', '-x'] as const) {
-          m.pane(f, x, z - 0.6, z + 0.6, 0.55, 1.75, i ? 0x9c7650 : 0x7d5a3c, 0.03);
-          m.pane(f, x, z - 0.75, z + 0.75, 0.9, 1.45, i ? 0x9c7650 : 0x7d5a3c, 0.025);
+      m.loose(() => {
+        // hides stretched on frames to dry
+        for (const [i, z] of [[0, 6.4], [1, 9.0]]) {
+          const x = 13.2;
+          for (const k of [-0.8, 0.8]) m.rod([x, 0, z + k], [x, 1.9, z + k], 0.08, P.oakDark);
+          m.rod([x, 1.8, z - 0.9], [x, 1.8, z + 0.9], 0.07, P.oakDark);
+          for (const f of ['+x', '-x'] as const) {
+            m.pane(f, x, z - 0.6, z + 0.6, 0.55, 1.75, i ? 0x9c7650 : 0x7d5a3c, 0.03);
+            m.pane(f, x, z - 0.75, z + 0.75, 0.9, 1.45, i ? 0x9c7650 : 0x7d5a3c, 0.025);
+          }
         }
-      }
-      m.box(9.6, 9.85, 0, 0.3, -3.3, -2.9, P.windowLit);
+      });
+      m.loose(() => m.box(9.6, 9.85, 0, 0.3, -3.3, -2.9, P.windowLit));
       m.box(9.5, 9.95, 0, 0.34, -3.42, -3.3, P.mudWall);
       m.box(9.5, 9.95, 0, 0.34, -2.9, -2.78, P.mudWall);
     });

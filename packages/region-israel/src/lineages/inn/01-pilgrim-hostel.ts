@@ -139,7 +139,7 @@ export const pilgrimHostel: BuildingDef = {
       for (const z of [-3.75, 0, 3.75]) b.box(DEEP - 0.9, burnt ? 1.4 : up, 0.35, tint(seen, 0.02), { at: [-MID - 0.05, F, z], ...Q });
       for (const z of [-6.1, -1.9, 1.9, 6.1]) {
         b.box(0.75, 0.45, 2.6, tint(stone, 0.04), { at: [-O + 0.88, F, z], ...Q });
-        if (!burnt) b.box(0.65, 0.07, 1.9, P.reedMat, { at: [-O + 0.88, F + 0.45, z], ...Q });
+        b.loose(() => { if (!burnt) b.box(0.65, 0.07, 1.9, P.reedMat, { at: [-O + 0.88, F + 0.45, z], ...Q }); });
       }
     }
     if (!burnt) {

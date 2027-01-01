@@ -23,8 +23,10 @@ function lychgate(b: Builder, x: number, z: number) {
 
 /** Victorian headstone: a round-topped slab. */
 function headstone(b: Builder, x: number, z: number, col: number) {
-  const h = b.range(0.75, 1.2);
-  b.extrude(archPts(b.pick(['round', 'pointed', 'rect'] as const), 0.6, h), 0.12, col, { at: [x, 0, z], rotY: b.range(-0.06, 0.06) });
+  return b.lasting(() => {
+    const h = b.range(0.75, 1.2);
+    b.extrude(archPts(b.pick(['round', 'pointed', 'rect'] as const), 0.6, h), 0.12, col, { at: [x, 0, z], rotY: b.range(-0.06, 0.06) });
+  });
 }
 
 export const victorianRestoration: BuildingDef = {
@@ -69,11 +71,13 @@ export const victorianRestoration: BuildingDef = {
     b.box(1.6, 0.03, 11.0, P.gravel, { at: [9.2, 0, 15.0], jitter: false });
     lychgate(b, 9.2, 20.7);
     churchyardCross(b, CROSS, P.limestone, true);
-    for (const [x, z, h] of [[-9.5, 17, 6.0], [10.2, -17.5, 6.0], [-10.0, -19, 5.5], [5.6, 19.8, 4.5]] as [number, number, number][]) {
-      b.cyl(0.35, h * 0.3, P.bark, { at: [x, 0, z], segs: 6 });
-      b.blob(h * 0.33, tint(P.leafDark, -0.03), { at: [x, h * 0.45, z], stretch: [1.15, 1.0, 1.15] });
-      b.blob(h * 0.22, tint(P.leafDark, -0.05), { at: [x + 0.4, h * 0.75, z - 0.2] });
-    }
+    b.lasting(() => {
+      for (const [x, z, h] of [[-9.5, 17, 6.0], [10.2, -17.5, 6.0], [-10.0, -19, 5.5], [5.6, 19.8, 4.5]] as [number, number, number][]) {
+        b.cyl(0.35, h * 0.3, P.bark, { at: [x, 0, z], segs: 6 });
+        b.blob(h * 0.33, tint(P.leafDark, -0.03), { at: [x, h * 0.45, z], stretch: [1.15, 1.0, 1.15] });
+        b.blob(h * 0.22, tint(P.leafDark, -0.05), { at: [x + 0.4, h * 0.75, z - 0.2] });
+      }
+    });
     const stones = [P.limestone, P.sandstone, P.slate, tint(P.limestone, -0.1)];
     const rows: [number, number, number][] = [
       [11.2, -16, -1], // south churchyard
@@ -88,7 +92,9 @@ export const victorianRestoration: BuildingDef = {
     }
     for (let x = -8; x <= 8; x += b.range(1.5, 2.3)) if (b.chance(0.8)) headstone(b, x, -21.0, b.pick(stones));
     // a chest tomb
-    b.box(1.0, 0.8, 2.0, P.limestone, { at: [11.5, 0, 2.6] });
-    b.box(1.15, 0.12, 2.15, P.limestone, { at: [11.5, 0.8, 2.6] });
+    b.lasting(() => {
+      b.box(1.0, 0.8, 2.0, P.limestone, { at: [11.5, 0, 2.6] });
+      b.box(1.15, 0.12, 2.15, P.limestone, { at: [11.5, 0.8, 2.6] });
+    });
   },
 };

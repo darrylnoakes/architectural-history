@@ -19,7 +19,7 @@ function goods(b: Builder, i: number, x: number, coop: boolean, late: boolean): 
   const y = PY + 0.02;
   const shelves = (ys: number[], cols: number[], h = 0.34) => {
     flats(b, ys.map((v): [number, number, number, number] => [0, v - 0.05, 5.8, 0.05]), P.cedarMast, [x, y, ZR], '+z', 0.1);
-    cols.forEach((c, k) => flats(b, ys.flatMap((v, j) => Array.from({ length: 4 }, (_, m): [number, number, number, number] => [-2.6 + ((m * cols.length + k + j) % (cols.length * 4)) * (5.2 / (cols.length * 4 - 1)), v, 5.2 / (cols.length * 4) * 0.8, h * (0.75 + ((k + j) % 3) * 0.12)])), c, [x, y, ZR], '+z', 0.12));
+    b.loose(() => cols.forEach((c, k) => flats(b, ys.flatMap((v, j) => Array.from({ length: 4 }, (_, m): [number, number, number, number] => [-2.6 + ((m * cols.length + k + j) % (cols.length * 4)) * (5.2 / (cols.length * 4 - 1)), v, 5.2 / (cols.length * 4) * 0.8, h * (0.75 + ((k + j) % 3) * 0.12)])), c, [x, y, ZR], '+z', 0.12)));
   };
   const counter = (c: number, z = 2.8) => { boxes(b, [[x - 2.4, x + 1.2, y, y + 0.95, z - 0.35, z + 0.35]], c); boxes(b, [[x - 2.5, x + 1.3, y + 0.95, y + 1.02, z - 0.4, z + 0.4]], P.marble); };
   if (i === 0 && coop) { // everything the same, in heaps
@@ -30,9 +30,11 @@ function goods(b: Builder, i: number, x: number, coop: boolean, late: boolean): 
   } else if (i === 0) { // the grocer: tins, bottles, a barrel of olives, hams of cheese
     counter(P.mashrabiyaWood);
     shelves([1.2, 1.85, 2.5], [P.reliefRed, P.doorGreen, P.khedivalOchre, P.egyptianBlue]);
-    b.cyl(0.36, 0.8, P.palmLog, { at: [x + 2.2, y, 4.2], segs: 8, ...Q }); b.cyl(0.32, 0.02, 0x4d5a2c, { at: [x + 2.2, y + 0.8, 4.2], segs: 8, ...Q });
+    b.loose(() => {
+      b.cyl(0.36, 0.8, P.palmLog, { at: [x + 2.2, y, 4.2], segs: 8, ...Q }); b.cyl(0.32, 0.02, 0x4d5a2c, { at: [x + 2.2, y + 0.8, 4.2], segs: 8, ...Q });
+    });
     sack(b, [x - 2.6, y, 4.1], P.linenSail); sack(b, [x - 2.0, y, 4.2], P.linenSail, 1);
-    [0, 1, 2].forEach((k) => b.cyl(0.22, 0.16, k % 2 ? 0xe8d18a : 0xd8b45e, { at: [x - 1.9 + k * 0.6, y + 1.02, 2.8], segs: 7, ...Q }));
+    b.loose(() => [0, 1, 2].forEach((k) => b.cyl(0.22, 0.16, k % 2 ? 0xe8d18a : 0xd8b45e, { at: [x - 1.9 + k * 0.6, y + 1.02, 2.8], segs: 7, ...Q })));
   } else if (i === 1) { // cloth in bolts
     counter(P.cedarMast);
     shelves([0.7, 1.4, 2.1, 2.8], [P.reliefRed, P.egyptianBlue, P.linenSail, P.doorTurquoise, P.khedivalOchre], 0.5);
@@ -41,19 +43,21 @@ function goods(b: Builder, i: number, x: number, coop: boolean, late: boolean): 
     counter(P.mashrabiyaWood, 1.9);
     shelves([1.5, 2.2], [P.faienceBlue, COPPER, P.linenSail], 0.3);
     const t: Pt[] = [[x - 2.3, 6.1], [x + 0.1, 6.4], [x + 2.4, 6.0], [x - 1.9, 3.6], [x + 1.9, 3.6]];
-    for (const [u, v] of t) { b.cyl(0.34, 0.05, P.marble, { at: [u, PY + 0.7, v], segs: 6, ...Q }); b.cyl(0.05, 0.7, P.castIron, { at: [u, PY, v], segs: 4, ...Q }); }
-    boxes(b, t.flatMap(([u, v]): Box6[] => [-1, 1].flatMap((s): Box6[] => [[u + s * 0.65 - 0.18, u + s * 0.65 + 0.18, PY + 0.42, PY + 0.48, v - 0.18, v + 0.18], [u + s * 0.83 - 0.02, u + s * 0.83 + 0.02, PY, PY + 0.9, v - 0.18, v + 0.18]])), late ? P.white : P.cedarMast);
+    b.loose(() => {
+      for (const [u, v] of t) { b.cyl(0.34, 0.05, P.marble, { at: [u, PY + 0.7, v], segs: 6, ...Q }); b.cyl(0.05, 0.7, P.castIron, { at: [u, PY, v], segs: 4, ...Q }); }
+    });
+    b.loose(() => boxes(b, t.flatMap(([u, v]): Box6[] => [-1, 1].flatMap((s): Box6[] => [[u + s * 0.65 - 0.18, u + s * 0.65 + 0.18, PY + 0.42, PY + 0.48, v - 0.18, v + 0.18], [u + s * 0.83 - 0.02, u + s * 0.83 + 0.02, PY, PY + 0.9, v - 0.18, v + 0.18]])), late ? P.white : P.cedarMast));
     person(b, [x - 1.65, PY + 0.45, 6.1], 0x4a4038, { sit: true, head: late ? 0x2b2320 : P.reliefRed });
     person(b, [x + 1.75, PY + 0.45, 6.0], P.linenSail, { sit: true, head: P.white });
   } else if (i === 3) { // the ironmonger
     counter(P.palmLog);
     shelves([1.2, 1.9, 2.6], [P.iron, COPPER, P.tinRoof], 0.4);
     b.group({ at: [x, 0, 0] }, () => hangings(b, -2.8, -0.8, 3.0, 4.2, [COPPER, P.tinRoof, COPPER, P.iron], 0.6));
-    [0, 1, 2].forEach((k) => b.cyl(0.24, 0.4, P.tinRoof, { at: [x + 1.6 + k * 0.6, y, 4.1], rTop: 0.3, segs: 7, ...Q }));
+    b.loose(() => [0, 1, 2].forEach((k) => b.cyl(0.24, 0.4, P.tinRoof, { at: [x + 1.6 + k * 0.6, y, 4.1], rTop: 0.3, segs: 7, ...Q })));
   } else { // tobacco and newspapers
     counter(P.doorGreen);
     shelves([1.0, 1.6, 2.2, 2.8], [P.khedivalOchre, P.linenSail, P.reliefRed], 0.36);
-    flats(b, [[-2.4, 1.2, 0.5, 0.7], [-1.8, 1.2, 0.5, 0.7], [-1.2, 1.2, 0.5, 0.7]], P.linenSail, [x, 0, 3.2], '+z', 0.3);
+    b.loose(() => flats(b, [[-2.4, 1.2, 0.5, 0.7], [-1.8, 1.2, 0.5, 0.7], [-1.2, 1.2, 0.5, 0.7]], P.linenSail, [x, 0, 3.2], '+z', 0.3));
   }
 }
 
@@ -172,13 +176,13 @@ export const shopStreet: BuildingDef = {
     b.stairs(1.2, G + 0.06, 5.2, 14, P.cliffLimestone, { at: [-X + 5.8, 0, ZB - 2.2], rotY: Math.PI / 2, ...Q });
     boxes(b, [[-X, -X + 0.3, 0, 2.2, -12.7, ZB], [X - 0.3, X, 0, 2.2, -12.7, ZB], [-X, -2, 0, 2.2, -12.7, -12.4], [0.4, X, 0, 2.2, -12.7, -12.4]], tint(P.mudBrickEgypt, 0.05));
     jarRow(b, -7.6, -6.2, 3, 0, -9.3, 0.9, 0xb58560);
-    b.group({ at: [-8, 0, -11.4] }, () => hangings(b, -2.6, 2.6, 1.9, 0, [P.linenSail, P.white, P.doorTurquoise, P.linenSail, P.reliefRed], 0.9)); poles(b, [[-10.7, 0, -11.4, 1.95], [-5.3, 0, -11.4, 1.95]]);
+    b.group({ at: [-8, 0, -11.4] }, () => hangings(b, -2.6, 2.6, 1.9, 0, [P.linenSail, P.white, P.doorTurquoise, P.linenSail, P.reliefRed], 0.9)); b.loose(() => poles(b, [[-10.7, 0, -11.4, 1.95], [-5.3, 0, -11.4, 1.95]]));
     heap(b, [2.2, 0, -10.8], 0.9, P.wheatStubble, 0.6);
 
     // ---- on the roof
     b.box(2.6, 2.2, 2.8, wall, { at: [-3.6, H, -5.4] });
     leaves(b, 0.9, 1.8, P.cedarMast, [-3.6, H + 0.04, -4.0], '+z');
-    b.group({ at: [-11.5, 0, -2] }, () => hangings(b, -2.4, 2.4, H + 1.9, 0, [P.white, P.linenSail, P.egyptianBlue, P.white], 1.0)); poles(b, [[-14, H, -2, 1.95], [-9, H, -2, 1.95]]);
+    b.group({ at: [-11.5, 0, -2] }, () => hangings(b, -2.4, 2.4, H + 1.9, 0, [P.white, P.linenSail, P.egyptianBlue, P.white], 1.0)); b.loose(() => poles(b, [[-14, H, -2, 1.95], [-9, H, -2, 1.95]]));
     if (late) {
       for (const [x, z, r] of [[-15.6, -5.6, 0.4], [-7.4, -6, 0.9], [-0.6, -6.8, 0.2]] as const) satelliteDish(b, [x, H + 0.03, z], r + Math.PI, { r: 0.55 });
       tank(b, -10.4, H + 0.03, -6.6, P.white); tank(b, 1.2, H + 0.03, -2.6, P.doorBlue);
@@ -243,7 +247,9 @@ export const shopStreet: BuildingDef = {
         for (let i = 0; i < 3; i++) acUnit(b, [X, 6.0, -2.2 - i * 1.6], '+x');
         satelliteDish(b, [15.4, hc + 0.42, -6.4], 3.4, { r: 0.6 }); tank(b, 12, hc + 0.42, -6.6, P.white);
         // strings of bulbs from the fin to the canopy, two painted chairs for the couple in the window
-        for (const [x, c] of [[7.2, P.neonRed], [9.0, P.doorYellow], [10.8, P.neonBlue], [16.2, P.neonRed]] as const) for (let k = 1; k < 6; k++) { const t = k / 6; b.box(0.13, 0.13, 0.13, c, { at: [fx + (x - fx) * t, 11.2 + (3.95 - 11.2) * t - Math.sin(t * Math.PI) * 0.6, ZF + 1.1 + t * 0.9], glow: true, ...Q }); }
+        b.loose(() => {
+          for (const [x, c] of [[7.2, P.neonRed], [9.0, P.doorYellow], [10.8, P.neonBlue], [16.2, P.neonRed]] as const) for (let k = 1; k < 6; k++) { const t = k / 6; b.box(0.13, 0.13, 0.13, c, { at: [fx + (x - fx) * t, 11.2 + (3.95 - 11.2) * t - Math.sin(t * Math.PI) * 0.6, ZF + 1.1 + t * 0.9], glow: true, ...Q }); }
+        });
         folk([[9.4, 7.8, P.white, P.white], [10.1, 7.8, 0x25282e, 0x2b2320], [7.6, 7.4, 0xb85c7a, 0x7a4a68], [12.4, 7.6, 0x3f6f7f, 0xc7a04a]]);
       } else folk([[9.2, 7.4, 0x4a4038, P.reliefRed], [10.4, 7.0, 0x6b7a8c, 0x2b2320], [12.0, 7.6, P.linenSail, P.white]]);
       basket(b, [5.6, PY, 7.6], 0.34, P.wheatRipe);

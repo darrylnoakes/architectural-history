@@ -62,10 +62,12 @@ export const stupaTower: BuildingDef = {
         b.box(w * 0.4, 0.6, t, plaster, { at: [0, yW - 0.6, w / 2 - t / 2] });
         // the image on its altar, in the dark of the hall
         b.box(w - 0.6, H[i] - 0.6, 0.05, mix(P.lacquerBlack, P.lacquerBrown, 0.3), { at: [0, y0, -w / 2 + 0.33] });
-        b.box(2.2, 0.9, 1.4, red, { at: [0, y0, -1.6] });
-        b.cyl(0.62, 1.1, P.gold, { at: [0, y0 + 0.9, -1.6], rTop: 0.32, segs: 7 });
-        b.sphere(0.3, P.gold, { at: [0, y0 + 2.25, -1.6], segs: 7 });
-        b.cyl(0.8, 0.04, P.gold, { at: [0, y0 + 2.0, -1.85], segs: 8, rot: [Math.PI / 2, 0, 0] });
+        b.loose(() => {
+          b.box(2.2, 0.9, 1.4, red, { at: [0, y0, -1.6] });
+          b.cyl(0.62, 1.1, P.gold, { at: [0, y0 + 0.9, -1.6], rTop: 0.32, segs: 7 });
+          b.sphere(0.3, P.gold, { at: [0, y0 + 2.25, -1.6], segs: 7 });
+          b.cyl(0.8, 0.04, P.gold, { at: [0, y0 + 2.0, -1.85], segs: 8, rot: [Math.PI / 2, 0, 0] });
+        });
       } else {
         polyPrism(b, 4, w, y0, H[i], plaster);
         // a railed balcony round the upper storeys, on the eave below

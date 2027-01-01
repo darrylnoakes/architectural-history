@@ -175,7 +175,7 @@ export const umbertineApartments: BuildingDef = {
     b.cyl(0.75, 0.52, P.water, { at: [0, 0, -4.6], segs: 12, jitter: false });
     b.cyl(0.1, 1.2, P.travertine, { at: [0, 0, -4.6], segs: 6 });
     b.tree(5.5, { at: [-4.6, 0, -7.4], kind: 'round', color: P.leafDark });
-    b.box(2.0, 0.6, 0.6, P.hedge, { at: [3.6, 0, -8.2] });
+    b.lasting(() => { b.box(2.0, 0.6, 0.6, P.hedge, { at: [3.6, 0, -8.2] }); });
     washing(b, [-X + 3.0, 8.0, -3.0], [X - 3.0, 8.0, -3.0], [P.white, 0xc9d6e3, P.white, P.cream, 0xd8a0a0, P.white]);
   },
 };

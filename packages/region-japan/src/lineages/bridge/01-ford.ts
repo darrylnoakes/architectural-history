@@ -77,12 +77,12 @@ export const ford: BuildingDef = {
       }
       b.beam([zx, WATER - 0.05, z], [tip[0], WATER - 0.05, tip[1]], 0.07, 0.42, mix(P.reed, P.sugiBoard, 0.4));
     }
-    b.log(0.26, 0.75, P.rushMat, { at: [-7.35, WATER - 0.22, -0.4], segs: 7 });
+    b.loose(() => { b.log(0.26, 0.75, P.rushMat, { at: [-7.35, WATER - 0.22, -0.4], segs: 7 }); });
 
     // a woman with a carrying pole on the stones, a man wading with a sheaf on his back
     person(b, [x0, WATER + 0.3, 5.25], Math.PI, mix(P.barkSheet, P.shikkuiAged, 0.45), { pole: true });
     person(b, [-0.8, WATER - 0.35, 0.6], 0, mix(P.barkSheet, P.rushMat, 0.4));
-    b.log(0.24, 0.9, P.kayaThatch, { at: [-0.8, WATER + 0.55, 0.28], segs: 7 });
+    b.loose(() => { b.log(0.24, 0.9, P.kayaThatch, { at: [-0.8, WATER + 0.55, 0.28], segs: 7 }); });
     // a dugout drawn up on the south bank
     b.group({ at: [-5.4, 0.22, 13.2], rotY: 1.2 }, () => boat(b, [0, 0, 0], 0, 5.2, 0.85, mix(P.bark, P.sugiBoard, 0.4)));
 

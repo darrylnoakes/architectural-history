@@ -447,17 +447,19 @@ export function trinitaStumps(b: Builder, L: TrinitaBridge, color: number): void
 
 /** A standing statue on a pedestal (the Four Seasons at Santa Trinita). */
 export function statue(b: Builder, at: Vec3, color: number, rotY = 0, head = true): void {
-  b.group({ at, rotY }, () => {
-    const ped = tint(color, -0.06);
-    b.box(0.9, 1.15, 0.9, ped);
-    b.box(1.05, 0.12, 1.05, ped, { at: [0, 1.15, 0] });
-    b.box(1.05, 0.1, 1.05, ped, { at: [0, 0, 0] });
-    // the figure: draped body, a turned torso, an arm holding an attribute
-    b.cyl(0.32, 1.1, color, { at: [0, 1.27, 0], rTop: 0.22, segs: 7 });
-    b.cyl(0.2, 0.45, color, { at: [0.02, 2.37, 0], rTop: 0.17, segs: 7 });
-    if (head) b.sphere(0.14, color, { at: [0.03, 2.95, 0], segs: 7 });
-    b.beam([0.15, 2.7, 0.05], [0.42, 2.35, 0.2], 0.11, 0.11, color);
-    b.blob(0.17, color, { at: [0.45, 2.3, 0.22], detail: 0 });
+  return b.lasting(() => {
+    b.group({ at, rotY }, () => {
+      const ped = tint(color, -0.06);
+      b.box(0.9, 1.15, 0.9, ped);
+      b.box(1.05, 0.12, 1.05, ped, { at: [0, 1.15, 0] });
+      b.box(1.05, 0.1, 1.05, ped, { at: [0, 0, 0] });
+      // the figure: draped body, a turned torso, an arm holding an attribute
+      b.cyl(0.32, 1.1, color, { at: [0, 1.27, 0], rTop: 0.22, segs: 7 });
+      b.cyl(0.2, 0.45, color, { at: [0.02, 2.37, 0], rTop: 0.17, segs: 7 });
+      if (head) b.sphere(0.14, color, { at: [0.03, 2.95, 0], segs: 7 });
+      b.beam([0.15, 2.7, 0.05], [0.42, 2.35, 0.2], 0.11, 0.11, color);
+      b.blob(0.17, color, { at: [0.45, 2.3, 0.22], detail: 0 });
+    });
   });
 }
 

@@ -79,8 +79,10 @@ export const romanesqueHouse: BuildingDef = {
     arch(-3.6, 3.4, 3.4, true);
     arch(4.0, 3.0, 3.3, true);
     // wares on the counters: cloth on one, pots on the other
-    for (let i = 0; i < 4; i++) b.box(0.55, 0.18, 0.4, b.pick([P.doorRed, P.cream, 0x5a6f8a, P.ochreWash]), { at: [-4.8 + i * 0.8, 1.0, zF + 0.2] });
-    for (let i = 0; i < 4; i++) b.cyl(0.16, 0.3, b.pick([P.terracotta, tint(P.terracotta, -0.1), P.oakDark]), { at: [3.0 + i * 0.65, 1.0, zF + 0.2], rTop: 0.1, segs: 7 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.box(0.55, 0.18, 0.4, b.pick([P.doorRed, P.cream, 0x5a6f8a, P.ochreWash]), { at: [-4.8 + i * 0.8, 1.0, zF + 0.2] });
+      for (let i = 0; i < 4; i++) b.cyl(0.16, 0.3, b.pick([P.terracotta, tint(P.terracotta, -0.1), P.oakDark]), { at: [3.0 + i * 0.65, 1.0, zF + 0.2], rTop: 0.1, segs: 7 });
+    });
     b.panel(1.7, 2.75, dress, { at: [0.6, 0, zF + 0.04], facing: '+z', shape: 'round', depth: 0.05 });
     b.panel(1.2, 2.5, shut === P.oakDark ? P.oak : P.oakDark, { at: [0.6, 0, zF + 0.04], facing: '+z', shape: 'round', depth: 0.08 });
     b.box(1.6, 0.16, 0.5, dress, { at: [0.6, 0, zF + 0.25] });

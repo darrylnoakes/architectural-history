@@ -55,7 +55,7 @@ export const terracedFarm: BuildingDef = {
     });
 
     // scrub on the slope behind
-    for (const [x, k, r] of [[-13, 0.3, 0.8], [-8.5, 0.6, 0.6], [-2.5, 0.35, 0.9], [4, 0.65, 0.7], [8.2, 0.3, 0.6], [13.5, 0.55, 0.9]] as const) b.blob(r, tint(P.bathaScrub, -0.05), { at: [x, T3.y * (1 - k), BACK - 3.6 * k], stretch: [1.3, 0.6, 1.1], detail: 0 });
+    b.lasting(() => { for (const [x, k, r] of [[-13, 0.3, 0.8], [-8.5, 0.6, 0.6], [-2.5, 0.35, 0.9], [4, 0.65, 0.7], [8.2, 0.3, 0.6], [13.5, 0.55, 0.9]] as const) b.blob(r, tint(P.bathaScrub, -0.05), { at: [x, T3.y * (1 - k), BACK - 3.6 * k], stretch: [1.3, 0.6, 1.1], detail: 0 }); });
 
     // ---- the ways up
     const steps = (x: number, z: number, y0: number, h: number) => {
@@ -89,10 +89,12 @@ export const terracedFarm: BuildingDef = {
       });
       b.mudRoof(X * 2, Z + zb, mud, { at: [0, top, (-Z + zb) / 2], logs: 0.22, spacing: 0.8, parapet: 0.35, only: ['+z'], logColor: P.cedarBeam });
       const L = new Mass();
-      for (const x of [0.72, 1.16]) L.rod([x, 0.06, zb + 1.2], [x, low + 1.1, zb + 0.12], 0.09, P.cedarBeam);
-      for (let i = 1; i < 9; i++) L.rod([0.7, 0.06 + (low + 1.04) * (i / 9), zb + 1.2 - 1.08 * (i / 9)], [1.18, 0.06 + (low + 1.04) * (i / 9), zb + 1.2 - 1.08 * (i / 9)], 0.06, P.cedarBeam);
+      L.loose(() => {
+        for (const x of [0.72, 1.16]) L.rod([x, 0.06, zb + 1.2], [x, low + 1.1, zb + 0.12], 0.09, P.cedarBeam);
+        for (let i = 1; i < 9; i++) L.rod([0.7, 0.06 + (low + 1.04) * (i / 9), zb + 1.2 - 1.08 * (i / 9)], [1.18, 0.06 + (low + 1.04) * (i / 9), zb + 1.2 - 1.08 * (i / 9)], 0.06, P.cedarBeam);
+      });
       // figs and grain spread to dry on the low roof
-      L.floor(-3.5, -1.8, 0.6, 3.4, low + 0.31, tint(P.barleyField, -0.04));
+      L.loose(() => { L.floor(-3.5, -1.8, 0.6, 3.4, low + 0.31, tint(P.barleyField, -0.04)); });
       L.put(b);
       roofRoller(b, [2.7, low + 0.29, 2.4], 0.4);
     });
@@ -111,7 +113,7 @@ export const terracedFarm: BuildingDef = {
     D.lean(1.4, 6.1, -3.1, -0.8, y + 1.75, y + 2.05, tint(P.thatch, -0.08));
     for (const x of [1.6, 3.8, 5.9]) D.rod([x, y, -0.9], [x, y + 1.78, -0.9], 0.13, P.cedarBeam);
     // a loom-weighted cloth drying, and stacked firewood
-    for (let i = 0; i < 5; i++) D.rod([-5.1, y + 0.1 + i * 0.13, -1.5 + (i % 2) * 0.1], [-3.4, y + 0.1 + i * 0.13, -1.6 + (i % 2) * 0.1], 0.14, P.bark);
+    D.loose(() => { for (let i = 0; i < 5; i++) D.rod([-5.1, y + 0.1 + i * 0.13, -1.5 + (i % 2) * 0.1], [-3.4, y + 0.1 + i * 0.13, -1.6 + (i % 2) * 0.1], 0.14, P.bark); });
     D.put(b);
     b.collider(11.9, 0.5, { at: [-8.65, 0, 7.5] });
     b.collider(6.7, 0.5, { at: [2.85, 0, 7.5] });
@@ -144,7 +146,7 @@ export const terracedFarm: BuildingDef = {
     b.winePress(3.2, 4.2, { at: [9.4, 0, 12.8], form: 'rock' });
     const F = new Mass();
     F.floor(-16.6, -3.4, 10.4, 17, 0.045, P.barleyField);
-    for (let i = 0; i < 9; i++) F.box(-16.4, -3.6, 0.04, 0.42, 10.7 + i * 0.7, 11.1 + i * 0.7, i % 2 ? P.barleyField : tint(P.barleyField, 0.03));
+    F.lasting(() => { for (let i = 0; i < 9; i++) F.box(-16.4, -3.6, 0.04, 0.42, 10.7 + i * 0.7, 11.1 + i * 0.7, i % 2 ? P.barleyField : tint(P.barleyField, 0.03)); });
     F.put(b);
     for (const [x, z, r] of [[1.4, 14.6, 1.2], [3, 16, 2.2]] as const) sheep(b, [x, 0.03, z], r, { grazing: true });
   },

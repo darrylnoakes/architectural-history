@@ -210,15 +210,17 @@ export const villetteASchiera: BuildingDef = {
     for (const x of [-UW / 2, UW / 2]) {
       b.box(0.05, 1.0, ZB + 8.9, P.oakSilver, { at: [x, 0, gz] });
     }
-    b.box(2 * X, 1.6, 0.6, P.hedge, { at: [0, 0, -8.6] });
-    for (const s of [-1, 1]) b.box(0.5, 1.3, ZB + 8.9 - 0.6, P.hedge, { at: [s * (X - 0.25), 0, gz - 0.3] });
+    b.lasting(() => { b.box(2 * X, 1.6, 0.6, P.hedge, { at: [0, 0, -8.6] }); });
+    b.lasting(() => { for (const s of [-1, 1]) b.box(0.5, 1.3, ZB + 8.9 - 0.6, P.hedge, { at: [s * (X - 0.25), 0, gz - 0.3] }); });
     b.tree(b.range(3.2, 3.8), { at: [-5.0, 0, -7.4], kind: 'olive' });
     b.tree(b.range(4.2, 5.0), { at: [1.2, 0, -7.2], kind: 'round' });
     b.tree(b.range(3.0, 3.6), { at: [5.6, 0, -7.0], kind: b.pick(['olive', 'round'] as const) });
     // a garden table under an umbrella
-    b.cyl(0.5, 0.04, P.white, { at: [-1.4, 0.72, -7.0], segs: 8 });
-    b.cyl(0.03, 2.2, P.white, { at: [-1.4, 0, -7.0], segs: 4 });
-    b.cone(1.2, 0.4, b.pick([P.cream, 0x3f6f5a, P.cladRed]), { at: [-1.4, 2.0, -7.0], segs: 8 });
+    b.loose(() => {
+      b.cyl(0.5, 0.04, P.white, { at: [-1.4, 0.72, -7.0], segs: 8 });
+      b.cyl(0.03, 2.2, P.white, { at: [-1.4, 0, -7.0], segs: 4 });
+      b.cone(1.2, 0.4, b.pick([P.cream, 0x3f6f5a, P.cladRed]), { at: [-1.4, 2.0, -7.0], segs: 8 });
+    });
 
     b.collider(2 * X, D, { at: [0, 0, ZC] });
   },

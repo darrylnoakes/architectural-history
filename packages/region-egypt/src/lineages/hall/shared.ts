@@ -150,11 +150,13 @@ export function mudBlock(b: Builder, x0: number, x1: number, z0: number, z1: num
 
 /** A tall storage jar with a mud stopper. */
 export function jars(b: Builder, list: Vec3[], o: { r?: number; h?: number; color?: number; seal?: number } = {}) {
-  const r = o.r ?? 0.27, h = o.h ?? 0.85, c = o.color ?? P.terracotta;
-  for (const at of list) {
-    b.lathe([[r * 0.45, 0], [r, h * 0.55], [r * 0.5, h * 0.88], [r * 0.6, h * 0.94]], c, { at, segs: 7 });
-    b.cone(r * 0.56, h * 0.2, o.seal ?? P.nileMud, { at: [at[0], at[1] + h * 0.92, at[2]], segs: 7, ...still });
-  }
+  return b.loose(() => {
+    const r = o.r ?? 0.27, h = o.h ?? 0.85, c = o.color ?? P.terracotta;
+    for (const at of list) {
+      b.lathe([[r * 0.45, 0], [r, h * 0.55], [r * 0.5, h * 0.88], [r * 0.6, h * 0.94]], c, { at, segs: 7 });
+      b.cone(r * 0.56, h * 0.2, o.seal ?? P.nileMud, { at: [at[0], at[1] + h * 0.92, at[2]], segs: 7, ...still });
+    }
+  });
 }
 
 /** A round clay oven with its fire showing. */
@@ -170,27 +172,31 @@ export function oven(b: Builder, at: Vec3, rotY = 0, r = 0.6) {
 export function torch(b: Builder, at: Vec3, h = 1.8) {
   b.cyl(0.05, h, P.palmLog, { at, segs: 5 });
   b.cyl(0.06, 0.14, P.terracotta, { at: [at[0], at[1] + h, at[2]], rTop: 0.14, segs: 6 });
-  b.cone(0.07, 0.2, P.windowLit, { at: [at[0], at[1] + h + 0.12, at[2]], segs: 5, ...still });
+  b.loose(() => b.cone(0.07, 0.2, P.windowLit, { at: [at[0], at[1] + h + 0.12, at[2]], segs: 5, ...still }));
   b.light(at, 3.4, 0xffa850);
 }
 
 /** A plain draped block on a pedestal: a statue without features. */
 export function blockStatue(b: Builder, at: Vec3, h: number, color: number, base: number) {
-  const [x, y, z] = at;
-  boxes(b, [[x, y, z, 1.0, 1.1, 1.0], [x, y + 1.1, z, 1.15, 0.12, 1.15]], base);
-  b.cyl(0.32 * (h / 1.9), h * 0.8, color, { at: [x, y + 1.22, z], rTop: 0.25 * (h / 1.9), segs: 7, ...still });
-  b.box(0.26, h * 0.17, 0.26, color, { at: [x, y + 1.22 + h * 0.83, z], ...still });
+  return b.lasting(() => {
+    const [x, y, z] = at;
+    boxes(b, [[x, y, z, 1.0, 1.1, 1.0], [x, y + 1.1, z, 1.15, 0.12, 1.15]], base);
+    b.cyl(0.32 * (h / 1.9), h * 0.8, color, { at: [x, y + 1.22, z], rTop: 0.25 * (h / 1.9), segs: 7, ...still });
+    b.box(0.26, h * 0.17, 0.26, color, { at: [x, y + 1.22 + h * 0.83, z], ...still });
+  });
 }
 
 /** A flag of coloured bands flying to local +X from the top of a staff; the staff is drawn too. */
 export function flag(b: Builder, at: Vec3, h: number, bands: number[], o: { w?: number; fh?: number; pole?: number; upright?: boolean; spot?: number } = {}) {
-  const w = o.w ?? 2.1, fh = o.fh ?? 1.35, [x, y, z] = at, n = bands.length;
-  b.cyl(0.08, h, o.pole ?? P.palmLog, { at, rTop: 0.05, segs: 6, ...still });
-  bands.forEach((c, i) => {
-    if (o.upright) b.box(w / n, fh, 0.04, c, { at: [x + 0.05 + (w * (i + 0.5)) / n, y + h - fh - 0.1, z], ...still });
-    else b.box(w, fh / n, 0.04, c, { at: [x + 0.05 + w / 2, y + h - fh - 0.1 + (fh * (n - 1 - i)) / n, z], ...still });
+  return b.loose(() => {
+    const w = o.w ?? 2.1, fh = o.fh ?? 1.35, [x, y, z] = at, n = bands.length;
+    b.cyl(0.08, h, o.pole ?? P.palmLog, { at, rTop: 0.05, segs: 6, ...still });
+    bands.forEach((c, i) => {
+      if (o.upright) b.box(w / n, fh, 0.04, c, { at: [x + 0.05 + (w * (i + 0.5)) / n, y + h - fh - 0.1, z], ...still });
+      else b.box(w, fh / n, 0.04, c, { at: [x + 0.05 + w / 2, y + h - fh - 0.1 + (fh * (n - 1 - i)) / n, z], ...still });
+    });
+    if (o.spot !== undefined) b.box(fh * 0.3, fh * 0.3, 0.07, o.spot, { at: [x + 0.05 + w * 0.45, y + h - fh * 0.65 - 0.1, z], ...still });
   });
-  if (o.spot !== undefined) b.box(fh * 0.3, fh * 0.3, 0.07, o.spot, { at: [x + 0.05 + w * 0.45, y + h - fh * 0.65 - 0.1, z], ...still });
 }
 
 /** A straight flight against a wall, climbing toward local -Z from +Z, solid beneath. */
@@ -205,17 +211,21 @@ export function mudStair(b: Builder, at: Vec3, rotY: number, w: number, h: numbe
 
 /** A saddle horse, plainly blocked out; its nose is toward local +Z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number, saddle?: number) {
-  b.group({ at, rotY }, () => {
-    b.box(0.46, 0.56, 1.45, color, { at: [0, 0.85, 0] });
-    b.beam([0, 1.25, 0.6], [0, 1.85, 1.0], 0.24, 0.38, color);
-    b.beam([0, 1.85, 0.9], [0, 1.62, 1.42], 0.2, 0.24, color);
-    boxes(b, [-0.15, 0.15].flatMap((x) => [-0.58, 0.58].map((z): Bx => [x, 0, z, 0.13, 0.88, 0.15])), tint(color, -0.05));
-    b.beam([0, 1.35, -0.72], [0, 0.7, -0.9], 0.1, 0.1, tint(color, -0.12));
-    if (saddle !== undefined) b.box(0.56, 0.16, 0.7, saddle, { at: [0, 1.36, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.46, 0.56, 1.45, color, { at: [0, 0.85, 0] });
+      b.beam([0, 1.25, 0.6], [0, 1.85, 1.0], 0.24, 0.38, color);
+      b.beam([0, 1.85, 0.9], [0, 1.62, 1.42], 0.2, 0.24, color);
+      boxes(b, [-0.15, 0.15].flatMap((x) => [-0.58, 0.58].map((z): Bx => [x, 0, z, 0.13, 0.88, 0.15])), tint(color, -0.05));
+      b.beam([0, 1.35, -0.72], [0, 0.7, -0.9], 0.1, 0.1, tint(color, -0.12));
+      if (saddle !== undefined) b.box(0.56, 0.16, 0.7, saddle, { at: [0, 1.36, 0] });
+    });
   });
 }
 
 /** A rug or mat on the ground. */
 export function mat(b: Builder, at: Vec3, w: number, d: number, color: number, rotY = 0) {
-  b.box(w, 0.04, d, color, { at, rotY, ...still });
+  return b.loose(() => {
+    b.box(w, 0.04, d, color, { at, rotY, ...still });
+  });
 }

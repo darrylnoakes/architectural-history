@@ -71,8 +71,10 @@ export const oneRoomHouses: BuildingDef = {
       // a lean-to shed for a cart at the right end
       for (const [px, pz] of [[10.2, 5.0], [12.4, 5.0], [10.2, 2.6], [12.4, 2.6]] as const) b.box(0.15, 2.0, 0.15, P.oak, { at: [px, 0, pz] });
       b.shed(2.8, 3.2, 0.7, thatch, { at: [11.3, 2.0, 3.8], high: '-z' });
-      b.box(1.3, 0.5, 2.2, P.oak, { at: [11.3, 0.5, 3.8] });
-      b.log(0.45, 0.08, P.oakDark, { at: [10.6, 0.05, 3.8], axis: 'x', segs: 10 });
+      b.loose(() => {
+        b.box(1.3, 0.5, 2.2, P.oak, { at: [11.3, 0.5, 3.8] });
+        b.log(0.45, 0.08, P.oakDark, { at: [10.6, 0.05, 3.8], axis: 'x', segs: 10 });
+      });
     }
 
     // the gardens behind, divided by wattle fences, each with beds, a fruit tree, a hen house

@@ -169,20 +169,22 @@ export function arc(cx: number, cz: number, r: number, a0: number, a1: number, n
  * second colour is given, with a short valance and, if `posts`, two poles under the low edge.
  */
 export function awning(b: Builder, x0: number, x1: number, z0: number, y0: number, z1: number, y1: number, color: number, o: { stripe?: number; posts?: number; sag?: number; valance?: number } = {}): void {
-  const main: number[] = [], alt: number[] = [];
-  const n = o.stripe === undefined ? 1 : Math.max(3, Math.round((x1 - x0) / 0.7) | 1);
-  const sag = o.sag ?? 0.12, v = o.valance ?? 0.18;
-  const row: Pt[] = [[z0, y0], [(z0 + z1) / 2, (y0 + y1) / 2 - sag], [z1, y1], [z1, y1 - v]];
-  for (let i = 0; i < n; i++) {
-    const a = x0 + ((x1 - x0) * i) / n, c = x0 + ((x1 - x0) * (i + 1)) / n, p = i % 2 ? alt : main;
-    for (let k = 0; k < 3; k++) {
-      const [za, ya] = row[k], [zc, yc] = row[k + 1];
-      p.push(a, ya, za, a, yc, zc, c, yc, zc, a, ya, za, c, yc, zc, c, ya, za);
+  return b.loose(() => {
+    const main: number[] = [], alt: number[] = [];
+    const n = o.stripe === undefined ? 1 : Math.max(3, Math.round((x1 - x0) / 0.7) | 1);
+    const sag = o.sag ?? 0.12, v = o.valance ?? 0.18;
+    const row: Pt[] = [[z0, y0], [(z0 + z1) / 2, (y0 + y1) / 2 - sag], [z1, y1], [z1, y1 - v]];
+    for (let i = 0; i < n; i++) {
+      const a = x0 + ((x1 - x0) * i) / n, c = x0 + ((x1 - x0) * (i + 1)) / n, p = i % 2 ? alt : main;
+      for (let k = 0; k < 3; k++) {
+        const [za, ya] = row[k], [zc, yc] = row[k + 1];
+        p.push(a, ya, za, a, yc, zc, c, yc, zc, a, ya, za, c, yc, zc, c, ya, za);
+      }
     }
-  }
-  mesh(b, main, color);
-  if (o.stripe !== undefined) mesh(b, alt, o.stripe);
-  if (o.posts !== undefined) for (const x of [x0 + 0.06, x1 - 0.06]) b.cyl(0.045, y1 - o.posts + 0.05, P.cedarBeam, { at: [x, o.posts, z1 - 0.04], segs: 4, ...Q });
+    mesh(b, main, color);
+    if (o.stripe !== undefined) mesh(b, alt, o.stripe);
+    if (o.posts !== undefined) for (const x of [x0 + 0.06, x1 - 0.06]) b.cyl(0.045, y1 - o.posts + 0.05, P.cedarBeam, { at: [x, o.posts, z1 - 0.04], segs: 4, ...Q });
+  });
 }
 
 /** A drum or cone without lids from y0 to y1: two triangles a side. */
@@ -192,42 +194,52 @@ export function turn(b: Builder, x: number, z: number, y0: number, y1: number, r
 
 /** A heap of grain, salt or spice. */
 export function heap(b: Builder, at: Vec3, r: number, color: number, k = 0.6): void {
-  const p: number[] = [];
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * Math.PI * 2, c = ((i + 1) / 7) * Math.PI * 2;
-    p.push(r * Math.cos(c), 0, r * Math.sin(c), r * Math.cos(a), 0, r * Math.sin(a), 0, r * k, 0);
-  }
-  mesh(b, p, color, at);
+  return b.loose(() => {
+    const p: number[] = [];
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2, c = ((i + 1) / 7) * Math.PI * 2;
+      p.push(r * Math.cos(c), 0, r * Math.sin(c), r * Math.cos(a), 0, r * Math.sin(a), 0, r * k, 0);
+    }
+    mesh(b, p, color, at);
+  });
 }
 /** A full sack, standing or lying. */
 export function sack(b: Builder, at: Vec3, color: number, rotY = 0, lying = false): void {
-  b.blob(0.36, color, { at: [at[0], at[1] + (lying ? 0.22 : 0.4), at[2]], stretch: lying ? [1.5, 0.66, 0.85] : [0.85, 1.2, 0.75], detail: 0, rotY, ...Q });
+  return b.loose(() => {
+    b.blob(0.36, color, { at: [at[0], at[1] + (lying ? 0.22 : 0.4), at[2]], stretch: lying ? [1.5, 0.66, 0.85] : [0.85, 1.2, 0.75], detail: 0, rotY, ...Q });
+  });
 }
 /** A round basket heaped with something. */
 export function basket(b: Builder, at: Vec3, r: number, fill: number): void {
-  b.cyl(r * 0.75, r * 0.6, P.reedMat, { at, rTop: r, segs: 7, ...Q });
-  b.cone(r * 0.94, r * 0.55, fill, { at: [at[0], at[1] + r * 0.56, at[2]], segs: 7, ...Q });
+  return b.loose(() => {
+    b.cyl(r * 0.75, r * 0.6, P.reedMat, { at, rTop: r, segs: 7, ...Q });
+    b.cone(r * 0.94, r * 0.55, fill, { at: [at[0], at[1] + r * 0.56, at[2]], segs: 7, ...Q });
+  });
 }
 /** A round-bellied pot. */
 export function pot(b: Builder, at: Vec3, r: number, color: number): void {
-  b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.62, r * 1.72]], color, { at, segs: 6, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.62, r * 1.72]], color, { at, segs: 6, ...Q });
+  });
 }
 /** A person as a plain peg of cloth with a head. `bare`: a white kilt and a bare chest. `head` is a turban, a veil or black hair. */
 export function person(b: Builder, at: Vec3, cloth: number, o: { sit?: boolean; bare?: boolean; head?: number; lean?: number } = {}): void {
-  const skin = 0x8d5b3d;
-  const h = o.sit ? 0.62 : 1.32;
-  // drums and cones without lids, a head and a cap of hair or cloth: 30 to 40 triangles
-  const part = (y: number, r0: number, r1: number, l: number, c: number, n = 5) => b.add(new THREE.CylinderGeometry(r1, r0, l, n, 1, true), c, { at: [at[0], at[1] + y + l / 2, at[2]], ...Q });
-  if (o.bare) {
-    const k = o.sit ? 0.24 : 0.78;
-    part(0, o.sit ? 0.32 : 0.2, 0.17, k, cloth);
-    part(k, 0.13, 0.19, h - k, skin);
-  } else part(0, o.sit ? 0.32 : 0.24, 0.15, h, cloth);
-  part(h - 0.03, 0.09, 0.14, 0.24, skin);
-  part(h + 0.16, 0.155, 0.115, 0.13, o.head ?? 0x2b2320);
-  const lid = new THREE.CircleGeometry(0.115, 5, Math.PI / 10);
-  lid.rotateX(-Math.PI / 2);
-  b.add(lid, o.head ?? 0x2b2320, { at: [at[0], at[1] + h + 0.29, at[2]], ...Q });
+  return b.loose(() => {
+    const skin = 0x8d5b3d;
+    const h = o.sit ? 0.62 : 1.32;
+    // drums and cones without lids, a head and a cap of hair or cloth: 30 to 40 triangles
+    const part = (y: number, r0: number, r1: number, l: number, c: number, n = 5) => b.add(new THREE.CylinderGeometry(r1, r0, l, n, 1, true), c, { at: [at[0], at[1] + y + l / 2, at[2]], ...Q });
+    if (o.bare) {
+      const k = o.sit ? 0.24 : 0.78;
+      part(0, o.sit ? 0.32 : 0.2, 0.17, k, cloth);
+      part(k, 0.13, 0.19, h - k, skin);
+    } else part(0, o.sit ? 0.32 : 0.24, 0.15, h, cloth);
+    part(h - 0.03, 0.09, 0.14, 0.24, skin);
+    part(h + 0.16, 0.155, 0.115, 0.13, o.head ?? 0x2b2320);
+    const lid = new THREE.CircleGeometry(0.115, 5, Math.PI / 10);
+    lid.rotateX(-Math.PI / 2);
+    b.add(lid, o.head ?? 0x2b2320, { at: [at[0], at[1] + h + 0.29, at[2]], ...Q });
+  });
 }
 
 /** The two leaves of a plank door. */
@@ -238,8 +250,10 @@ export function leaves(b: Builder, w: number, h: number, color: number, at: Vec3
 
 /** An oil lamp: a flame on a dish, lighting the floor or ground at height y. */
 export function flame(b: Builder, at: Vec3, r = 2.2, y = 0): void {
-  b.box(0.11, 0.17, 0.11, P.windowLit, { at, ...Q });
-  b.light([at[0], y, at[2] + 0.3], r, 0xff9a48);
+  return b.loose(() => {
+    b.box(0.11, 0.17, 0.11, P.windowLit, { at, ...Q });
+    b.light([at[0], y, at[2] + 0.3], r, 0xff9a48);
+  });
 }
 
 /** Abstract strokes on a signboard: they stand for writing and say nothing. */
@@ -259,25 +273,33 @@ export function strokes(b: Builder, w: number, h: number, color: number, at: Vec
 
 /** A tall jar with a pointed foot and a neck, leaning if `lean`. */
 export function amphora(b: Builder, at: Vec3, h: number, color: number, lean = 0): void {
-  b.lathe([[h * 0.05, 0], [h * 0.2, h * 0.5], [h * 0.07, h * 0.82], [h * 0.1, h]], color, { at, segs: 5, rot: [lean, 0, 0], ...Q });
+  return b.loose(() => {
+    b.lathe([[h * 0.05, 0], [h * 0.2, h * 0.5], [h * 0.07, h * 0.82], [h * 0.1, h]], color, { at, segs: 5, rot: [lean, 0, 0], ...Q });
+  });
 }
 
 /** A row of tall jars along X, standing or leaning back on a wall behind them. */
 export function jarRow(b: Builder, x0: number, x1: number, n: number, y: number, z: number, h: number, color: number): void {
-  for (let i = 0; i < n; i++) amphora(b, [x0 + ((x1 - x0) * i) / Math.max(1, n - 1), y, z], h, tint(color, ((i * 5) % 3) * 0.03 - 0.03));
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) amphora(b, [x0 + ((x1 - x0) * i) / Math.max(1, n - 1), y, z], h, tint(color, ((i * 5) % 3) * 0.03 - 0.03));
+  });
 }
 
 /** Bales or chests stacked without gaps: each is [x, y, z of the foot's middle, w, h, d]. */
 export function bales(b: Builder, list: [number, number, number, number, number, number][], color: number, rope: number = P.cedarBeam): void {
-  boxes(b, list.map(([x, y, z, w, h, d]): Box6 => [x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]), color);
-  boxes(b, list.flatMap(([x, y, z, w, h, d]): Box6[] => [-0.25, 0.25].map((k): Box6 => [x + k * w - 0.03, x + k * w + 0.03, y, y + h + 0.015, z - d / 2 - 0.015, z + d / 2 + 0.015])), rope);
+  return b.loose(() => {
+    boxes(b, list.map(([x, y, z, w, h, d]): Box6 => [x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]), color);
+    boxes(b, list.flatMap(([x, y, z, w, h, d]): Box6[] => [-0.25, 0.25].map((k): Box6 => [x + k * w - 0.03, x + k * w + 0.03, y, y + h + 0.015, z - d / 2 - 0.015, z + d / 2 + 0.015])), rope);
+  });
 }
 
 /** Lengths of cloth hanging from a rod along X at height y, each `drop` long. */
 export function hangings(b: Builder, x0: number, x1: number, y: number, z: number, cols: readonly number[], drop = 1.2, rod: number | null = P.cedarBeam): void {
-  const k = (x1 - x0) / cols.length;
-  cols.forEach((c, i) => boxes(b, [[x0 + i * k + k * 0.06, x0 + (i + 1) * k - k * 0.06, y - drop * (0.75 + ((i * 7) % 4) * 0.08), y, z - 0.025, z + 0.025]], c));
-  if (rod !== null) b.beam([x0 - 0.1, y, z], [x1 + 0.1, y, z], 0.06, 0.06, rod, Q);
+  return b.loose(() => {
+    const k = (x1 - x0) / cols.length;
+    cols.forEach((c, i) => boxes(b, [[x0 + i * k + k * 0.06, x0 + (i + 1) * k - k * 0.06, y - drop * (0.75 + ((i * 7) % 4) * 0.08), y, z - 0.025, z + 0.025]], c));
+    if (rod !== null) b.beam([x0 - 0.1, y, z], [x1 + 0.1, y, z], 0.06, 0.06, rod, Q);
+  });
 }
 
 /** Posts of palm or acacia, four-sided, as one piece: [x, y foot, z, height]. */
@@ -307,42 +329,46 @@ export function shopWall(b: Builder, x0: number, x1: number, h: number, color: n
 /** What a shop sells, laid on and round a counter whose top is at `y`; the customer stands at +Z and the shop is about 2.4 m wide. 40 to 120 triangles. */
 export type Trade = 'figs' | 'soap' | 'cotton' | 'glass' | 'grain' | 'jars' | 'copper' | 'fruit' | 'bread' | 'leather';
 export function goods(b: Builder, trade: Trade, at: Vec3, facing: Facing, y = 0.8, k = 0): void {
-  b.group({ at, rotY: facingAngle(facing) }, () => {
-    if (trade === 'figs') { [0x6b4a3a, 0x8a5a3c, 0xb08a4a].forEach((c, i) => basket(b, [-0.75 + i * 0.62, y, 0], 0.27, c)); }
-    else if (trade === 'soap') boxes(b, [0, 1, 2, 3].flatMap((i): Box6[] => [0, 1, 2].slice(0, i % 2 ? 3 : 2).map((j): Box6 => [-0.95 + i * 0.46, -0.6 + i * 0.46, y + j * 0.17, y + 0.14 + j * 0.17, -0.2, 0.2])), [0xc9c39a, 0xddd8bb][k % 2]);
-    else if (trade === 'cotton') {
-      const cs = [[P.linenSail, 0x4d6a86, P.linenSail, 0xa3533f], [0x7b8c5a, P.linenSail, 0xb98b3e, 0x4d6a86]][k % 2];
-      hangings(b, -1.05, 1.05, 2.25, -0.35, cs, 1);
-      boxes(b, [[-0.9, -0.1, y, y + 0.3, -0.2, 0.22]], cs[0]);
-      boxes(b, [[0.05, 0.8, y, y + 0.2, -0.2, 0.22]], cs[1]);
-    } else if (trade === 'glass') [0x7fb0a4, 0x8fb7c4, 0x6f9c86, 0x9cc0a8, 0x7fa9bd].forEach((c, i) => b.lathe([[0.09, 0], [0.13, 0.13], [0.04, 0.27], [0.055, 0.4]], c, { at: [-0.85 + i * 0.38, y, (i % 2) * 0.14 - 0.07], segs: 5, ...Q }));
-    else if (trade === 'grain') { [P.wheatRipe, 0x9a7b52, 0xb9563a].forEach((c, i) => heap(b, [-0.72 + i * 0.66, y, 0], 0.3, c, 0.75)); }
-    else if (trade === 'jars') [0, 1, 2, 3].forEach((i) => pot(b, [-0.8 + i * 0.52, y, 0], 0.2, tint(P.terracotta, (i % 3) * 0.04 - 0.06)));
-    else if (trade === 'copper') [0, 1, 2].forEach((i) => b.cyl(0.2 + (i % 2) * 0.08, 0.22, 0xb8693c, { at: [-0.7 + i * 0.62, y, 0], rTop: 0.27 + (i % 2) * 0.06, segs: 7, ...Q }));
-    else if (trade === 'fruit') {
-      const cs = [[0xe08a2c, 0x7a9b45, 0xb23b32], [0xd9c04a, 0x5b7f3a, 0xe08a2c], [0xb23b32, 0x6d4a72, 0x8fae52]][k % 3];
-      cs.forEach((c, i) => { boxes(b, [[-1.05 + i * 0.7, -0.4 + i * 0.7, y, y + 0.14, -0.3, 0.32]], P.stockadeTimber); heap(b, [-0.725 + i * 0.7, y + 0.1, 0], 0.3, c, 0.7); });
-    } else if (trade === 'bread') boxes(b, [0, 1, 2, 3, 4, 5].map((i): Box6 => { const x = -0.9 + (i % 3) * 0.6; return [x, x + 0.42, y + (i > 2 ? 0.1 : 0), y + 0.09 + (i > 2 ? 0.1 : 0), -0.2, 0.22]; }), 0xe6cf9c);
-    else hangings(b, -1, 1, 2.2, -0.2, [0x8a5a38, 0xa3533f, 0x6b4a34, 0xa87a48], 0.7);
+  return b.loose(() => {
+    b.group({ at, rotY: facingAngle(facing) }, () => {
+      if (trade === 'figs') { [0x6b4a3a, 0x8a5a3c, 0xb08a4a].forEach((c, i) => basket(b, [-0.75 + i * 0.62, y, 0], 0.27, c)); }
+      else if (trade === 'soap') boxes(b, [0, 1, 2, 3].flatMap((i): Box6[] => [0, 1, 2].slice(0, i % 2 ? 3 : 2).map((j): Box6 => [-0.95 + i * 0.46, -0.6 + i * 0.46, y + j * 0.17, y + 0.14 + j * 0.17, -0.2, 0.2])), [0xc9c39a, 0xddd8bb][k % 2]);
+      else if (trade === 'cotton') {
+        const cs = [[P.linenSail, 0x4d6a86, P.linenSail, 0xa3533f], [0x7b8c5a, P.linenSail, 0xb98b3e, 0x4d6a86]][k % 2];
+        hangings(b, -1.05, 1.05, 2.25, -0.35, cs, 1);
+        boxes(b, [[-0.9, -0.1, y, y + 0.3, -0.2, 0.22]], cs[0]);
+        boxes(b, [[0.05, 0.8, y, y + 0.2, -0.2, 0.22]], cs[1]);
+      } else if (trade === 'glass') [0x7fb0a4, 0x8fb7c4, 0x6f9c86, 0x9cc0a8, 0x7fa9bd].forEach((c, i) => b.lathe([[0.09, 0], [0.13, 0.13], [0.04, 0.27], [0.055, 0.4]], c, { at: [-0.85 + i * 0.38, y, (i % 2) * 0.14 - 0.07], segs: 5, ...Q }));
+      else if (trade === 'grain') { [P.wheatRipe, 0x9a7b52, 0xb9563a].forEach((c, i) => heap(b, [-0.72 + i * 0.66, y, 0], 0.3, c, 0.75)); }
+      else if (trade === 'jars') [0, 1, 2, 3].forEach((i) => pot(b, [-0.8 + i * 0.52, y, 0], 0.2, tint(P.terracotta, (i % 3) * 0.04 - 0.06)));
+      else if (trade === 'copper') [0, 1, 2].forEach((i) => b.cyl(0.2 + (i % 2) * 0.08, 0.22, 0xb8693c, { at: [-0.7 + i * 0.62, y, 0], rTop: 0.27 + (i % 2) * 0.06, segs: 7, ...Q }));
+      else if (trade === 'fruit') {
+        const cs = [[0xe08a2c, 0x7a9b45, 0xb23b32], [0xd9c04a, 0x5b7f3a, 0xe08a2c], [0xb23b32, 0x6d4a72, 0x8fae52]][k % 3];
+        cs.forEach((c, i) => { boxes(b, [[-1.05 + i * 0.7, -0.4 + i * 0.7, y, y + 0.14, -0.3, 0.32]], P.stockadeTimber); heap(b, [-0.725 + i * 0.7, y + 0.1, 0], 0.3, c, 0.7); });
+      } else if (trade === 'bread') boxes(b, [0, 1, 2, 3, 4, 5].map((i): Box6 => { const x = -0.9 + (i % 3) * 0.6; return [x, x + 0.42, y + (i > 2 ? 0.1 : 0), y + 0.09 + (i > 2 ? 0.1 : 0), -0.2, 0.22]; }), 0xe6cf9c);
+      else hangings(b, -1, 1, 2.2, -0.2, [0x8a5a38, 0xa3533f, 0x6b4a34, 0xa87a48], 0.7);
+    });
   });
 }
 
 /** Parked cars, two or three boxes each, one piece for each colour: [x, z, along X?]. About 25 triangles a car. */
 export function cars(b: Builder, list: [number, number, boolean?][], y = 0.04): void {
-  const paint = [P.cladWhite, 0xb9bdc0, 0x5b6066, 0x9b2f2b, 0x3c5a80, 0xd9d4c4];
-  const body: number[][] = paint.map(() => []), dark: number[] = [];
-  list.forEach(([x, z, along], i) => {
-    const c = body[(i * 7 + (i >> 2)) % paint.length];
-    // four sides and, if wanted, a lid; nothing is ever seen from below
-    const shell = (to: number[], l0: number, l1: number, w: number, y0: number, y1: number, lid: boolean) => {
-      const q: [number, number][] = along ? [[x + l0, z + w], [x + l1, z + w], [x + l1, z - w], [x + l0, z - w]] : [[x - w, z + l1], [x + w, z + l1], [x + w, z + l0], [x - w, z + l0]];
-      q.forEach(([ax, az], k) => { const [bx0, bz0] = q[(k + 1) % 4]; to.push(ax, y + y0, az, bx0, y + y0, bz0, bx0, y + y1, bz0, ax, y + y0, az, bx0, y + y1, bz0, ax, y + y1, az); });
-      if (lid) for (const k of [0, 1, 2, 0, 2, 3]) to.push(q[k][0], y + y1, q[k][1]);
-    };
-    shell(c, -2.1, 2.1, 0.86, 0.22, 0.88, true);
-    shell(dark, -1.4, 0.7, 0.74, 0.88, 1.3, false);
-    shell(c, -1.3, 0.55, 0.76, 1.3, 1.4, true);
+  return b.loose(() => {
+    const paint = [P.cladWhite, 0xb9bdc0, 0x5b6066, 0x9b2f2b, 0x3c5a80, 0xd9d4c4];
+    const body: number[][] = paint.map(() => []), dark: number[] = [];
+    list.forEach(([x, z, along], i) => {
+      const c = body[(i * 7 + (i >> 2)) % paint.length];
+      // four sides and, if wanted, a lid; nothing is ever seen from below
+      const shell = (to: number[], l0: number, l1: number, w: number, y0: number, y1: number, lid: boolean) => {
+        const q: [number, number][] = along ? [[x + l0, z + w], [x + l1, z + w], [x + l1, z - w], [x + l0, z - w]] : [[x - w, z + l1], [x + w, z + l1], [x + w, z + l0], [x - w, z + l0]];
+        q.forEach(([ax, az], k) => { const [bx0, bz0] = q[(k + 1) % 4]; to.push(ax, y + y0, az, bx0, y + y0, bz0, bx0, y + y1, bz0, ax, y + y0, az, bx0, y + y1, bz0, ax, y + y1, az); });
+        if (lid) for (const k of [0, 1, 2, 0, 2, 3]) to.push(q[k][0], y + y1, q[k][1]);
+      };
+      shell(c, -2.1, 2.1, 0.86, 0.22, 0.88, true);
+      shell(dark, -1.4, 0.7, 0.74, 0.88, 1.3, false);
+      shell(c, -1.3, 0.55, 0.76, 1.3, 1.4, true);
+    });
+    body.forEach((l, i) => mesh(b, l, paint[i]));
+    mesh(b, dark, 0x2a3038);
   });
-  body.forEach((l, i) => mesh(b, l, paint[i]));
-  mesh(b, dark, 0x2a3038);
 }

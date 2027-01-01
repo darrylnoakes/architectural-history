@@ -150,8 +150,10 @@ export const communalGate: BuildingDef = {
       b.window(1.1, 1.0, { at: [-0.6, 1.1, -1.6], facing: '-z', frame: P.pietraSerena });
       // a counter under a lean-to on the road side, with a steelyard for weighing
       b.box(0.5, 1.0, 2.4, P.pietraForte, { at: [-2.55, 0, 0] });
-      b.cyl(0.04, 1.0, P.iron, { at: [-2.6, 1.0, 0.8], segs: 4 });
-      b.box(0.9, 0.05, 0.05, P.iron, { at: [-2.6, 1.95, 0.8], jitter: false });
+      b.loose(() => {
+        b.cyl(0.04, 1.0, P.iron, { at: [-2.6, 1.0, 0.8], segs: 4 });
+        b.box(0.9, 0.05, 0.05, P.iron, { at: [-2.6, 1.95, 0.8], jitter: false });
+      });
     });
     b.tree(7, { kind: 'cypress', at: [-12.5, 0, 6.2] });
     b.tree(4.4, { kind: 'olive', at: [11.6, 0, 5.4] });

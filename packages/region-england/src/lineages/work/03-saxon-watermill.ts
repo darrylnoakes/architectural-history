@@ -95,7 +95,9 @@ export const saxonWatermill: BuildingDef = {
     }
 
     // ---- yard: a hurdle fence, sacks of grain waiting, a tree by the pond
-    for (let i = 0; i < 3; i++) b.blob(0.3, P.wattle, { at: [mx - 2.4 + i * 0.55, 0.3, mz + D / 2 + 1.2], stretch: [1, 1.3, 1] });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.blob(0.3, P.wattle, { at: [mx - 2.4 + i * 0.55, 0.3, mz + D / 2 + 1.2], stretch: [1, 1.3, 1] });
+    });
     for (let i = 0; i < 14; i++) b.cyl(0.05, 1.0, P.wattle, { at: [-16 + i * 1.6, 0, 6], segs: 4 });
     b.box(20.8, 0.55, 0.08, P.wattle, { at: [-5.6, 0.35, 6] });
     b.tree(7, { at: [-10, 0, -4] });

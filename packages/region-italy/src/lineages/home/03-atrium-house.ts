@@ -139,9 +139,11 @@ export const atriumHouse: BuildingDef = {
         // a masonry counter and wares
         b.box(2.2, 0.95, 0.55, tint(plaster, -0.04), { at: [cx - 0.3, 0, zf + 0.3] });
         b.box(2.3, 0.08, 0.62, P.travertine, { at: [cx - 0.3, 0.95, zf + 0.3] });
-        for (const [x, c] of [[-1.1, P.terracotta], [-0.6, P.cream], [0.0, P.terracotta], [0.5, P.bronze]] as [number, number][]) {
-          b.cyl(0.14, 0.32, c, { at: [cx + x, 1.03, zf + 0.3], rTop: 0.08, segs: 7 });
-        }
+        b.loose(() => {
+          for (const [x, c] of [[-1.1, P.terracotta], [-0.6, P.cream], [0.0, P.terracotta], [0.5, P.bronze]] as [number, number][]) {
+            b.cyl(0.14, 0.32, c, { at: [cx + x, 1.03, zf + 0.3], rTop: 0.08, segs: 7 });
+          }
+        });
         // the shutter boards stacked against the jamb
         for (let i = 0; i < 4; i++) b.box(0.32, 2.7, 0.05, tint(P.oak, i * 0.02), { at: [cx + 1.25 - i * 0.06, 0, zf + 0.1 + i * 0.06], rot: [-0.06, 0, 0] });
       } else {
@@ -164,7 +166,9 @@ export const atriumHouse: BuildingDef = {
     b.box(3.0, 0.22, 2.0, P.travertine, { at: [0, 0, cz] });
     b.box(2.7, 0.24, 1.7, P.water, { at: [0, 0, cz], jitter: false });
     b.cyl(0.32, 0.7, P.travertine, { at: [-2.1, 0, cz + 1.4], segs: 8 });
-    b.box(1.3, 0.8, 0.6, P.marble, { at: [0, 0, cz - 1.75] }); // the stone table (cartibulum)
+    b.loose(() => {
+      b.box(1.3, 0.8, 0.6, P.marble, { at: [0, 0, cz - 1.75] }); // the stone table (cartibulum)
+    });
     // inner faces of the atrium painted in panels
     b.sym((s) => {
       b.box(0.04, 1.0, zr - zt, red, { at: [s * (ax - 0.02), 0, (zr + zt) / 2] });

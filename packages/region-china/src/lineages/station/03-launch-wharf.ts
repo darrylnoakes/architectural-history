@@ -96,7 +96,7 @@ function godown(b: Builder, timber: number): void {
   const bales: [number, number, number, number, number, number][] = [];
   for (let i = 0; i < 6; i++) bales.push([GX - 6.6 + i * 1.0, 0, -4.4, 0.9, 0.8, 0.9]);
   for (let i = 0; i < 4; i++) bales.push([GX - 6.1 + i * 1.0, 0.8, -4.4, 0.9, 0.75, 0.9]);
-  boxes(b, bales, mix(P.cream, P.reed, 0.35));
+  b.loose(() => { boxes(b, bales, mix(P.cream, P.reed, 0.35)); });
 }
 
 /** The timber pontoon on its piles, and the gangway down to it from the quay. */
@@ -129,29 +129,31 @@ function pontoon(b: Builder, timber: number): void {
 
 /** A small steam launch (xiaolunchuan) facing +X, lying beside the pontoon. */
 function launch(b: Builder, x: number, z: number): void {
-  const wl = CANAL.water;
-  b.group({ at: [x, 0, z] }, () => {
-    const L = 12.0;
-    const h = L / 2;
-    b.extrude([[-h, wl + 0.6], [-h + 0.4, wl - 0.6], [h - 2.2, wl - 0.6], [h, wl + 0.9], [h - 0.3, wl + 1.0], [-h + 0.1, wl + 0.8]], 2.4, P.black);
-    b.box(L - 1.2, 0.07, 2.42, P.doorRed, { at: [-0.2, wl + 0.05, 0], jitter: false });
-    b.box(L - 1.6, 0.1, 2.2, tint(P.oak, 0.1), { at: [-0.4, wl + 0.72, 0] });
-    // the long white deckhouse with its row of windows, an awning over the after deck
-    b.box(6.4, 1.6, 1.9, P.whitewash, { at: [-0.9, wl + 0.8, 0] });
-    b.box(6.8, 0.1, 2.2, P.greyTileLight, { at: [-0.9, wl + 2.4, 0] });
-    const panes: [number, number, number, number, number, number][] = [];
-    for (const s of [-1, 1]) for (let i = 0; i < 6; i++) panes.push([-3.35 + i * 1.05, wl + 1.45, s * 0.98, 0.55, 0.5, 0.06]);
-    boxes(b, panes, P.windowDark);
-    b.box(1.6, 1.5, 1.7, P.whitewash, { at: [2.9, wl + 0.8, 0] }); // wheelhouse
-    b.box(1.8, 0.1, 1.9, P.greyTileLight, { at: [2.9, wl + 2.3, 0] });
-    b.panel(1.0, 0.5, P.windowDark, { at: [3.7, wl + 1.6, 0], facing: '+x', depth: 0.03 });
-    // the funnel, black with a red band, and its steam whistle
-    b.cyl(0.32, 2.6, P.black, { at: [1.6, wl + 2.4, 0], segs: 8 });
-    b.cyl(0.33, 0.4, P.doorRed, { at: [1.6, wl + 4.0, 0], segs: 8 });
-    b.box(0.1, 0.5, 0.1, P.gold, { at: [1.95, wl + 2.4, 0] });
-    b.cyl(0.05, 4.2, P.oakDark, { at: [h - 1.0, wl + 0.8, 0], segs: 5 });
-    // the towing hook at the stern
-    b.box(0.5, 0.5, 0.5, P.castIron, { at: [-h + 0.5, wl + 0.75, 0] });
+  return b.loose(() => {
+    const wl = CANAL.water;
+    b.group({ at: [x, 0, z] }, () => {
+      const L = 12.0;
+      const h = L / 2;
+      b.extrude([[-h, wl + 0.6], [-h + 0.4, wl - 0.6], [h - 2.2, wl - 0.6], [h, wl + 0.9], [h - 0.3, wl + 1.0], [-h + 0.1, wl + 0.8]], 2.4, P.black);
+      b.box(L - 1.2, 0.07, 2.42, P.doorRed, { at: [-0.2, wl + 0.05, 0], jitter: false });
+      b.box(L - 1.6, 0.1, 2.2, tint(P.oak, 0.1), { at: [-0.4, wl + 0.72, 0] });
+      // the long white deckhouse with its row of windows, an awning over the after deck
+      b.box(6.4, 1.6, 1.9, P.whitewash, { at: [-0.9, wl + 0.8, 0] });
+      b.box(6.8, 0.1, 2.2, P.greyTileLight, { at: [-0.9, wl + 2.4, 0] });
+      const panes: [number, number, number, number, number, number][] = [];
+      for (const s of [-1, 1]) for (let i = 0; i < 6; i++) panes.push([-3.35 + i * 1.05, wl + 1.45, s * 0.98, 0.55, 0.5, 0.06]);
+      boxes(b, panes, P.windowDark);
+      b.box(1.6, 1.5, 1.7, P.whitewash, { at: [2.9, wl + 0.8, 0] }); // wheelhouse
+      b.box(1.8, 0.1, 1.9, P.greyTileLight, { at: [2.9, wl + 2.3, 0] });
+      b.panel(1.0, 0.5, P.windowDark, { at: [3.7, wl + 1.6, 0], facing: '+x', depth: 0.03 });
+      // the funnel, black with a red band, and its steam whistle
+      b.cyl(0.32, 2.6, P.black, { at: [1.6, wl + 2.4, 0], segs: 8 });
+      b.cyl(0.33, 0.4, P.doorRed, { at: [1.6, wl + 4.0, 0], segs: 8 });
+      b.box(0.1, 0.5, 0.1, P.gold, { at: [1.95, wl + 2.4, 0] });
+      b.cyl(0.05, 4.2, P.oakDark, { at: [h - 1.0, wl + 0.8, 0], segs: 5 });
+      // the towing hook at the stern
+      b.box(0.5, 0.5, 0.5, P.castIron, { at: [-h + 0.5, wl + 0.75, 0] });
+    });
   });
 }
 
@@ -195,12 +197,12 @@ export const launchWharf: BuildingDef = {
     // the passenger boats it tows, covered against the weather, tied up astern
     canalBoat(b, [-10.3, -10.6], 9.5, 2.6, { cabin: P.lacquerBlack, oar: false });
     canalBoat(b, [-17.6, -10.6], 4.6, 2.3, { cabin: P.lacquerBlack, oar: false });
-    b.beam([-3.4, CANAL.water + 0.9, -10.85], [-5.6, CANAL.water + 0.8, -10.6], 0.04, 0.04, P.rushMat);
-    b.beam([-15.0, CANAL.water + 0.8, -10.6], [-15.4, CANAL.water + 0.8, -10.6], 0.04, 0.04, P.rushMat);
+    b.loose(() => { b.beam([-3.4, CANAL.water + 0.9, -10.85], [-5.6, CANAL.water + 0.8, -10.6], 0.04, 0.04, P.rushMat); });
+    b.loose(() => { b.beam([-15.0, CANAL.water + 0.8, -10.6], [-15.4, CANAL.water + 0.8, -10.6], 0.04, 0.04, P.rushMat); });
 
     // the flagpole before the customs house
     flag(b, [CX + 5.2, 0, CZ + CD / 2 + 2.6], 10.0, P.glazeYellow, { w: 2.2, d: 1.5, mast: P.white });
-    b.box(0.6, 0.5, 0.04, P.doorBlue, { at: [CX + 5.2 + 1.1, 10.0 - 1.15, CZ + CD / 2 + 2.62] });
+    b.loose(() => { b.box(0.6, 0.5, 0.04, P.doorBlue, { at: [CX + 5.2 + 1.1, 10.0 - 1.15, CZ + CD / 2 + 2.62] }); });
     // rickshaws waiting at the street and people coming off the boats
     rickshaw(b, [-2.5, 0.03, 9.0], 0.3);
     rickshaw(b, [-0.8, 0.03, 9.4], -0.2);

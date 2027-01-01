@@ -120,7 +120,9 @@ export const waterworks: BuildingDef = {
     // (they lay in a trench; here the last lengths are still open to view)
     b.box(0.9, 0.05, 20.4, tint(P.soil, -0.05), { at: [wx + 1.0, 0, zf + 10.8], jitter: false });
     for (const z of lin(6, zf + 2.4, 12.0 - 1.7)) b.log(0.2, 3.4, P.bark, { at: [wx + 1.0, -0.18, z], axis: 'z', segs: 6 });
-    for (let i = 0; i < 6; i++) b.log(0.2, 4.0, tint(P.bark, 0.05), { at: [17.0 + (i % 3) * 0.42 + (i > 2 ? 0.21 : 0), i > 2 ? 0.36 : 0, 0.0], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) b.log(0.2, 4.0, tint(P.bark, 0.05), { at: [17.0 + (i % 3) * 0.42 + (i > 2 ? 0.21 : 0), i > 2 ? 0.36 : 0, 0.0], axis: 'z', segs: 6 });
+    });
 
     // ---- the tannery: three storeys and an attic of limestone, steep shingled roof, dormers
     const tx = -8.0;
@@ -171,8 +173,10 @@ export const waterworks: BuildingDef = {
     // hides drying on a rack, a beam for scraping them
     for (const x of lin(3, 2.6, 6.4)) b.box(0.1, 1.9, 0.1, P.oak, { at: [x, 0, -10.6] });
     b.box(4.0, 0.1, 0.1, P.oak, { at: [4.5, 1.9, -10.6] });
-    for (const x of lin(4, 3.0, 6.0)) b.box(0.7, 1.1, 0.04, b.pick([0xc9a27a, 0xb58a62, 0xd1b48e]), { at: [x, 0.75, -10.6] });
-    b.beam([-2.6, 0.0, -1.8], [-1.0, 0.9, -1.8], 0.35, 0.35, P.oak);
+    b.loose(() => {
+      for (const x of lin(4, 3.0, 6.0)) b.box(0.7, 1.1, 0.04, b.pick([0xc9a27a, 0xb58a62, 0xd1b48e]), { at: [x, 0.75, -10.6] });
+      b.beam([-2.6, 0.0, -1.8], [-1.0, 0.9, -1.8], 0.35, 0.35, P.oak);
+    });
     railFence(b, -19.5, 2.4, 12.4);
     railFence(b, 6.4, 19.5, 12.4);
     b.tree(8, { at: [16.8, 0, 9.5], kind: 'round' });

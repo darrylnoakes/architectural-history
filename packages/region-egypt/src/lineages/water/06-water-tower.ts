@@ -126,8 +126,10 @@ export const waterTower: BuildingDef = {
     b.sym((s) => b.box(1.9, 1.6, 0.06, iron, { at: [0.6 + s * 1.75, 0.15, 16.2], rotY: s * 1.35, ...J }));
     for (const s of [1, -1]) { b.box(0.25, 1.7, 29.6, render, { at: [s * 14.8, 0, 2.4], ...J }); b.box(0.36, 0.1, 29.6, c, { at: [s * 14.8, 1.7, 2.4], ...J }); b.collider(0.3, 29.6, { at: [s * 14.8, 0, 2.4] }); }
     // lawn: a round bed with a palm
-    b.lathe([[1.7, 0], [1.6, 0.35], [0.01, 0.35]], tint(hedge, 0.05), { at: [-8, 0.05, 11.8], segs: 12, ...J });
-    b.lathe([[1.35, 0.36], [0.9, 0.5], [0.4, 0.5]], P.intonacoRose, { at: [-8, 0.05, 11.8], segs: 12, ...J });
+    b.lasting(() => {
+      b.lathe([[1.7, 0], [1.6, 0.35], [0.01, 0.35]], tint(hedge, 0.05), { at: [-8, 0.05, 11.8], segs: 12, ...J });
+      b.lathe([[1.35, 0.36], [0.9, 0.5], [0.4, 0.5]], P.intonacoRose, { at: [-8, 0.05, 11.8], segs: 12, ...J });
+    });
     datePalm(b, 8, [-8, 0, 11.8], { seed: 4 });
     // the street tap and its jars
     boxes(b, [[-3.6, 0, 17.55, 1.3, 0.14, 0.7], [-3.6, 0.1, 17.42, 0.5, 1.15, 0.24]], cd, J);

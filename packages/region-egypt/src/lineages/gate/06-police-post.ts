@@ -163,10 +163,12 @@ export const policePost: BuildingDef = {
 
     // ---- in front: the flag, the telephone pole and its wire, a palm
     b.box(0.9, 0.35, 0.9, pale, { at: [5.2, 0, 10.4], ...NJ });
-    b.cyl(0.06, 8.6, P.white, { at: [5.2, 0.35, 10.4], rTop: 0.035, segs: 6, ...NJ });
+    b.loose(() => b.cyl(0.06, 8.6, P.white, { at: [5.2, 0.35, 10.4], rTop: 0.035, segs: 6, ...NJ }));
     const bands = y1965 ? [P.reliefRed, P.white, P.black] : [y1935 ? P.islamicGreen : P.reliefRed];
-    bands.forEach((c, i) => b.box(1.7, 1.1 / bands.length, 0.04, c, { at: [6.1, 8.75 - ((i + 1) * 1.1) / bands.length, 10.4], ...NJ }));
-    if (!y1965) b.lathe([[0.16, 0], [0.24, 0], [0.24, 0.06], [0.16, 0.06]], P.white, { at: [6.05, 8.2, 10.37], rot: [Math.PI / 2, 0, 0], segs: 8, start: 0.5, sweep: 5.2, ...NJ });
+    b.loose(() => bands.forEach((c, i) => b.box(1.7, 1.1 / bands.length, 0.04, c, { at: [6.1, 8.75 - ((i + 1) * 1.1) / bands.length, 10.4], ...NJ })));
+    b.loose(() => {
+      if (!y1965) b.lathe([[0.16, 0], [0.24, 0], [0.24, 0.06], [0.16, 0.06]], P.white, { at: [6.05, 8.2, 10.37], rot: [Math.PI / 2, 0, 0], segs: 8, start: 0.5, sweep: 5.2, ...NJ });
+    });
     b.cyl(0.11, 7, P.palmLog, { at: [-11.4, 0, 9.4], rTop: 0.08, segs: 6, ...NJ });
     b.box(1.2, 0.1, 0.1, P.palmLog, { at: [-11.4, 6.5, 9.4], ...NJ });
     b.sym((s) => {
@@ -188,8 +190,10 @@ export const policePost: BuildingDef = {
       b.box(3.4, 1.1, 0.34, brick, { at: [0, RY, VZ - 0.08], ...NJ });
       b.box(3.7, 0.16, 0.5, pale, { at: [0, RY + 1.1, VZ - 0.08], ...NJ });
       // a kerosene lamp in the middle arch
-      b.box(0.03, 0.5, 0.03, P.castIron, { at: [0, PL + 2.75, FZ + 1.3], ...NJ });
-      b.cyl(0.12, 0.3, P.windowLit, { at: [0, PL + 2.45, FZ + 1.3], segs: 6, ...NJ });
+      b.loose(() => {
+        b.box(0.03, 0.5, 0.03, P.castIron, { at: [0, PL + 2.75, FZ + 1.3], ...NJ });
+        b.cyl(0.12, 0.3, P.windowLit, { at: [0, PL + 2.45, FZ + 1.3], segs: 6, ...NJ });
+      });
       b.light([0, 0.08, VZ + 2], 4.2, 0xffb060);
     } else {
       b.box(W, UH, D, brick, { at: [0, RY, BZ], ...NJ });

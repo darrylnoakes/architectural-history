@@ -75,8 +75,8 @@ export const kibbutzFarm: BuildingDef = {
     // ---- on the lawn: ficus trees, a block on a plinth, benches
     for (const [i, [x, z]] of ([[-7.6, 9.8], [7.6, 10.4], [9.8, -8.6], [-5.6, -8.8]] as const).entries()) tree(b, x, z, 6.4 + (i % 2) * 0.8, tint(P.leaf, -0.06), { wide: 1.5, seed: i + 1 });
     M.box(6.2, 8, 0, 0.5, 1.2, 3, conc);
-    M.at(7.1, 0.5, 2.1, 0.5, () => { M.box(-0.45, 0.45, 0, 1.9, -0.3, 0.3, tint(P.basaltGalilee, 0.12)); M.box(-0.95, 0.3, 1.9, 2.5, -0.32, 0.32, tint(P.basaltGalilee, 0.15), { under: true }); });
-    for (const z of [-11.6, -5.4, 6.6, 13.4]) for (const s of [-1, 1]) { M.box(s * 2.6 - 0.25, s * 2.6 + 0.25, 0.4, 0.47, z - 0.9, z + 0.9, P.stockadeTimber, { under: true }); M.box(s * 2.6 - 0.18, s * 2.6 + 0.18, 0, 0.4, z - 0.15, z + 0.15, conc); }
+    M.lasting(() => { M.at(7.1, 0.5, 2.1, 0.5, () => { M.box(-0.45, 0.45, 0, 1.9, -0.3, 0.3, tint(P.basaltGalilee, 0.12)); M.box(-0.95, 0.3, 1.9, 2.5, -0.32, 0.32, tint(P.basaltGalilee, 0.15), { under: true }); }); });
+    M.loose(() => { for (const z of [-11.6, -5.4, 6.6, 13.4]) for (const s of [-1, 1]) { M.box(s * 2.6 - 0.25, s * 2.6 + 0.25, 0.4, 0.47, z - 0.9, z + 0.9, P.stockadeTimber, { under: true }); M.box(s * 2.6 - 0.18, s * 2.6 + 0.18, 0, 0.4, z - 0.15, z + 0.15, conc); } });
 
     // ---- the children's house and its yard of scrap, at the front left
     M.floor(-38.6, -19.4, 6.4, 28, 0.035, tint(P.sand, -0.02));
@@ -93,8 +93,10 @@ export const kibbutzFarm: BuildingDef = {
     b.collider(16, 7, { at: [-29, 0, 10.9] });
     if (!y90) {
       tractor(b, [-34.4, 0.04, 21], 0.7, { color: tint(P.rust, 0.05) });
-      for (const [x, z] of [[-29.6, 19.4], [-28.4, 21.6]] as const) M.at(x, 0.62, z, 0.5, () => M.wheel(0, 0, 0, 0.62, 1.9, tint(conc, -0.04), 10));
-      for (const [x, z, c] of [[-24.6, 22.6, P.shutterBlueLevant], [-23.2, 19.4, P.brickRed], [-31.4, 25, P.tinSheet]] as const) M.turn([[0.42, 0], [0.42, 1.1], [0, 1.1]], 9, x, 0.04, z, c);
+      M.loose(() => {
+        for (const [x, z] of [[-29.6, 19.4], [-28.4, 21.6]] as const) M.at(x, 0.62, z, 0.5, () => M.wheel(0, 0, 0, 0.62, 1.9, tint(conc, -0.04), 10));
+        for (const [x, z, c] of [[-24.6, 22.6, P.shutterBlueLevant], [-23.2, 19.4, P.brickRed], [-31.4, 25, P.tinSheet]] as const) M.turn([[0.42, 0], [0.42, 1.1], [0, 1.1]], 9, x, 0.04, z, c);
+      });
       for (const x of [-26.8, -22.4]) for (const s of [-1, 1]) M.rod([x, 0, 25.4 + s * 0.9], [x, 2.6, 25.4], 0.09, P.iron);
       M.rod([-26.8, 2.6, 25.4], [-22.4, 2.6, 25.4], 0.09, P.iron);
       for (const x of [-25.6, -23.8]) { for (const e of [-0.25, 0.25]) M.rod([x + e, 2.6, 25.4], [x + e, 0.55, 25.6], 0.03, P.steel); M.box(x - 0.3, x + 0.3, 0.5, 0.56, 25.45, 25.75, P.stockadeTimber, { under: true }); }
@@ -168,7 +170,7 @@ export const kibbutzFarm: BuildingDef = {
     eucalyptus(b, 10, [-15.4, 0, -32.4]);
     if (!y10) {
       M.floor(20, 41, 14.4, 28, 0.03, tint(P.rendzinaSoil, -0.03));
-      furrows(M, 20.2, 40.8, 14.6, 27.8, 1.1, 0.4, tint(P.leaf, -0.02), 'x', 0.04);
+      M.lasting(() => { furrows(M, 20.2, 40.8, 14.6, 27.8, 1.1, 0.4, tint(P.leaf, -0.02), 'x', 0.04); });
     }
     lorry(M, -9.6, 31.3, Math.PI / 2, 0x55655a, 'none');
     lampPost(b, M, -4.4, 18.2, 5, 6);
@@ -188,7 +190,7 @@ export const kibbutzFarm: BuildingDef = {
         for (const x of [x0, x1]) { R.tri([x, 3.6, z1], [x, 3.6, z1 - 3], [x, 4.95, z1 - 3], P.silicateBrick); R.pane(x === x0 ? '-x' : '+x', x, z1 - 1.5, 1.7, 1.7, 1, P.windowDark); }
       }
       R.pane('+x', -20, 2.3, 0, 2.4, 2.8, P.shutterBlueLevant, 0.05);
-      for (const [x, z, n] of [[-18.6, -4, 3], [-18.6, -6, 2]] as const) for (let i = 0; i < n; i++) R.turn([[0.62, 0], [0.62, 0.32], [0.3, 0.32], [0.3, 0]], 10, x, 0.04 + i * 0.34, z, 0x26262a);
+      R.loose(() => { for (const [x, z, n] of [[-18.6, -4, 3], [-18.6, -6, 2]] as const) for (let i = 0; i < n; i++) R.turn([[0.62, 0], [0.62, 0.32], [0.3, 0.32], [0.3, 0]], 10, x, 0.04 + i * 0.34, z, 0x26262a); });
       b.collider(11, 12, { at: [-25.5, 0, -2.2] });
       // a deeper room behind each flat, with a water heater on the roof
       for (const [x, z] of ROWS) R.at(x, 0, z - 4.4, 0, () => {

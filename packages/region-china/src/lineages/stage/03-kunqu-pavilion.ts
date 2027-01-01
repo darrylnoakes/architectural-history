@@ -136,8 +136,10 @@ export const kunquPavilion: BuildingDef = {
       // hanging lattice fringe under the front beam (guazi)
       b.lattice(SC * 2 - 0.3, 0.45, timber, { at: [0, beamY - 0.45, -SC - 0.02], facing: '-z', pattern: 'grid', cells: [9, 1], backing: null });
       b.box(SC * 2, 2.6, 0.12, tint(timber, 0.04), { at: [0, FLOOR, SC] });
-      b.sym((s) => {
-        b.box(1.0, 2.1, 0.06, s > 0 ? P.lacquerRed : P.templeYellow, { at: [s * 1.6, FLOOR, SC - 0.08] }); // door curtains
+      b.loose(() => {
+        b.sym((s) => {
+          b.box(1.0, 2.1, 0.06, s > 0 ? P.lacquerRed : P.templeYellow, { at: [s * 1.6, FLOOR, SC - 0.08] }); // door curtains
+        });
       });
       b.lattice(SC * 2 - 0.3, beamY - FLOOR - 2.6, timber, { at: [0, FLOOR + 2.6, SC - 0.07], facing: '-z', pattern: 'grid', cells: [10, 1] });
       plaque(b, [0, FLOOR + 1.0, SC - 0.07], '-z', 1.0, 1.0, tint(P.paperWindow, -0.06), P.lacquerBlack, 2);
@@ -147,8 +149,8 @@ export const kunquPavilion: BuildingDef = {
         b.box(0.22, 0.08, SC * 2 - 0.4, timber, { at: [s * SC, FLOOR + 0.55, -0.2] });
       });
       // a table and two chairs, and the flute player's stool
-      b.box(1.0, 0.8, 0.55, tint(P.lacquerBrown, 0.06), { at: [0, FLOOR, 0.6] });
-      b.sym((s) => b.box(0.45, 0.9, 0.45, tint(P.lacquerBrown, 0.1), { at: [s * 0.9, FLOOR, 0.9] }));
+      b.loose(() => { b.box(1.0, 0.8, 0.55, tint(P.lacquerBrown, 0.06), { at: [0, FLOOR, 0.6] }); });
+      b.loose(() => { b.sym((s) => b.box(0.45, 0.9, 0.45, tint(P.lacquerBrown, 0.1), { at: [s * 0.9, FLOOR, 0.9] })); });
       // the roof: hip-and-gable, the Jiangnan corners swept up hard
       b.curvedRoof(SC * 2, SC * 2, 2.5, tile, { at: [0, FLOOR + SCOL, 0], form: 'xieshan', ridge: 'x', overhang: 1.15, upturn: 1.25, ...jn });
       b.sym((s) => lantern(b, [s * (SC - 0.4), FLOOR + SCOL - 1.1, -SC + 0.1], 0.17, s > 0 ? 3 : 0));
@@ -175,7 +177,7 @@ export const kunquPavilion: BuildingDef = {
       });
       b.box(HW, wH - 2.9, 0.16, tint(timber, 0.05), { at: [0, HB + 2.9, fz - 0.1] });
       // guests at a table, seen through the open bay
-      b.box(1.6, 0.8, 0.9, tint(P.lacquerBrown, 0.05), { at: [0, HB, -0.6] });
+      b.loose(() => { b.box(1.6, 0.8, 0.9, tint(P.lacquerBrown, 0.05), { at: [0, HB, -0.6] }); });
       b.figure({ at: [-0.8, HB, 0.4], color: tint(P.doorBlue, 0.2) });
       b.figure({ at: [0.9, HB, 0.2], color: tint(P.shellWindow, -0.15) });
       b.curvedRoof(HW, HD, 2.3, tile, { at: [0, HB + HCOL, 0], form: 'xieshan', overhang: 1.1, upturn: 1.0, ...jn });
@@ -187,10 +189,12 @@ export const kunquPavilion: BuildingDef = {
       b.blob(r, tint(P.taihuStone, b.range(-0.05, 0.05)), { at: [x, r * 0.5 * sy, z], stretch: [1.1, sy, 0.95], rotY: b.rand() * 6, detail: 0 });
     }
     b.tree(7, { at: [9.4, 0, -14.6], kind: 'pine' });
-    for (const [x, z] of [[15.6, 6.4], [14.8, 9.8], [15.8, 12.6], [-14.2, -15.8]] as const) {
-      for (let i = 0; i < 4; i++) b.cyl(0.05, b.range(3.5, 5.0), P.bamboo, { at: [x + b.range(-0.6, 0.6), 0, z + b.range(-0.6, 0.6)], segs: 4 });
-      b.blob(1.0, tint(P.bamboo, -0.12), { at: [x, 3.6, z], stretch: [0.8, 1.6, 0.8], detail: 0 });
-    }
+    b.lasting(() => {
+      for (const [x, z] of [[15.6, 6.4], [14.8, 9.8], [15.8, 12.6], [-14.2, -15.8]] as const) {
+        for (let i = 0; i < 4; i++) b.cyl(0.05, b.range(3.5, 5.0), P.bamboo, { at: [x + b.range(-0.6, 0.6), 0, z + b.range(-0.6, 0.6)], segs: 4 });
+        b.blob(1.0, tint(P.bamboo, -0.12), { at: [x, 3.6, z], stretch: [0.8, 1.6, 0.8], detail: 0 });
+      }
+    });
     roundTree(b, [-12.6, 0, 11.6], 6.5, P.leafDark);
     // a paved terrace by the wall gate and a path along the north of the pond
     b.box(6.0, 0.05, 2.4, tint(stone, -0.05), { at: [-10, 0, ZF - 1.4], jitter: false });

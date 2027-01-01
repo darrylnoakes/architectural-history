@@ -385,12 +385,14 @@ export function earthSquare(b: Builder): void {
 
 /** A low-poly flag on a pole: `stripes` are colours hung vertically (tricolour) or one banner colour. */
 export function flag(b: Builder, at: V3, pole: number, stripes: number[], o?: { w?: number; h?: number; rotY?: number }): void {
-  const w = o?.w ?? 1.8;
-  const h = o?.h ?? 1.2;
-  b.group({ at, rotY: o?.rotY ?? 0 }, () => {
-    b.cyl(0.05, pole, P.iron, { segs: 4 });
-    const sw = w / stripes.length;
-    stripes.forEach((c, i) => b.box(sw, h, 0.04, c, { at: [0.06 + sw * (i + 0.5), pole - h - 0.1, 0], jitter: false }));
+  return b.loose(() => {
+    const w = o?.w ?? 1.8;
+    const h = o?.h ?? 1.2;
+    b.group({ at, rotY: o?.rotY ?? 0 }, () => {
+      b.cyl(0.05, pole, P.iron, { segs: 4 });
+      const sw = w / stripes.length;
+      stripes.forEach((c, i) => b.box(sw, h, 0.04, c, { at: [0.06 + sw * (i + 0.5), pole - h - 0.1, 0], jitter: false }));
+    });
   });
 }
 
@@ -792,38 +794,40 @@ export const MON: XZ = [-6, 15.5];
  * bronze reliefs, inside a low railing: the standard monument of the 1880s in the towns of united Italy.
  */
 export function kingMonument(b: Builder, o?: { railing?: boolean }): void {
-  const [x, z] = MON;
-  const granite = mix(P.granite, P.marbleRed, 0.25);
-  b.group({ at: [x, 0, z] }, () => {
-    b.box(5.2, 0.5, 6.2, P.travertine);
-    b.box(4.2, 0.5, 5.2, P.travertine, { at: [0, 0.5, 0] });
-    b.box(2.8, 3.4, 3.8, granite, { at: [0, 1.0, 0] });
-    b.box(3.2, 0.4, 4.2, granite, { at: [0, 4.4, 0] });
-    b.box(2.2, 1.2, 0.08, P.bronze, { at: [0, 2.0, 1.92], jitter: false }); // relief panel
-    b.box(2.2, 1.2, 0.08, P.bronze, { at: [0, 2.0, -1.92], jitter: false });
-    b.box(1.4, 0.4, 0.06, P.gold, { at: [0, 3.5, 1.92], jitter: false }); // dedication
-    // the horse, walking, and its rider
-    const H = 4.8;
-    const bronze = mix(P.bronze, P.copperGreen, 0.25);
-    b.box(0.95, 1.0, 2.5, bronze, { at: [0, H + 1.35, 0] });
-    for (const [lx, lz, lift] of [[-0.3, 0.95, 0.5], [0.3, 0.95, 0], [-0.3, -0.95, 0], [0.3, -0.95, 0]] as const)
-      b.box(0.24, 1.4 - lift, 0.26, bronze, { at: [lx, H + lift, lz] });
-    b.beam([0, H + 2.0, 1.1], [0, H + 3.0, 1.75], 0.45, 0.55, bronze); // neck
-    b.box(0.42, 0.45, 0.9, bronze, { at: [0, H + 2.85, 1.95] }); // head
-    b.beam([0, H + 1.9, -1.25], [0, H + 0.9, -1.55], 0.18, 0.2, bronze); // tail
-    b.box(0.6, 0.9, 0.5, bronze, { at: [0, H + 2.35, -0.1] }); // rider
-    b.sphere(0.2, bronze, { at: [0, H + 3.45, -0.1], segs: 6 });
-    b.box(0.45, 0.12, 0.45, bronze, { at: [0, H + 3.6, -0.1] }); // plumed hat
-    b.beam([0.3, H + 3.0, -0.05], [0.65, H + 3.75, 0.45], 0.1, 0.1, bronze); // raised sword arm
-    if (o?.railing !== false) {
-      for (const [sx, sz, w, d] of [[0, 3.6, 6, 0.06], [0, -3.6, 6, 0.06], [3, 0, 0.06, 7.2], [-3, 0, 0.06, 7.2]] as const) {
-        b.box(w, 0.06, d, P.castIron, { at: [sx, 0.9, sz], jitter: false });
+  return b.lasting(() => {
+    const [x, z] = MON;
+    const granite = mix(P.granite, P.marbleRed, 0.25);
+    b.group({ at: [x, 0, z] }, () => {
+      b.box(5.2, 0.5, 6.2, P.travertine);
+      b.box(4.2, 0.5, 5.2, P.travertine, { at: [0, 0.5, 0] });
+      b.box(2.8, 3.4, 3.8, granite, { at: [0, 1.0, 0] });
+      b.box(3.2, 0.4, 4.2, granite, { at: [0, 4.4, 0] });
+      b.box(2.2, 1.2, 0.08, P.bronze, { at: [0, 2.0, 1.92], jitter: false }); // relief panel
+      b.box(2.2, 1.2, 0.08, P.bronze, { at: [0, 2.0, -1.92], jitter: false });
+      b.box(1.4, 0.4, 0.06, P.gold, { at: [0, 3.5, 1.92], jitter: false }); // dedication
+      // the horse, walking, and its rider
+      const H = 4.8;
+      const bronze = mix(P.bronze, P.copperGreen, 0.25);
+      b.box(0.95, 1.0, 2.5, bronze, { at: [0, H + 1.35, 0] });
+      for (const [lx, lz, lift] of [[-0.3, 0.95, 0.5], [0.3, 0.95, 0], [-0.3, -0.95, 0], [0.3, -0.95, 0]] as const)
+        b.box(0.24, 1.4 - lift, 0.26, bronze, { at: [lx, H + lift, lz] });
+      b.beam([0, H + 2.0, 1.1], [0, H + 3.0, 1.75], 0.45, 0.55, bronze); // neck
+      b.box(0.42, 0.45, 0.9, bronze, { at: [0, H + 2.85, 1.95] }); // head
+      b.beam([0, H + 1.9, -1.25], [0, H + 0.9, -1.55], 0.18, 0.2, bronze); // tail
+      b.box(0.6, 0.9, 0.5, bronze, { at: [0, H + 2.35, -0.1] }); // rider
+      b.sphere(0.2, bronze, { at: [0, H + 3.45, -0.1], segs: 6 });
+      b.box(0.45, 0.12, 0.45, bronze, { at: [0, H + 3.6, -0.1] }); // plumed hat
+      b.beam([0.3, H + 3.0, -0.05], [0.65, H + 3.75, 0.45], 0.1, 0.1, bronze); // raised sword arm
+      if (o?.railing !== false) {
+        for (const [sx, sz, w, d] of [[0, 3.6, 6, 0.06], [0, -3.6, 6, 0.06], [3, 0, 0.06, 7.2], [-3, 0, 0.06, 7.2]] as const) {
+          b.box(w, 0.06, d, P.castIron, { at: [sx, 0.9, sz], jitter: false });
+        }
+        for (const [px, pz] of [[-3, -3.6], [3, -3.6], [-3, 3.6], [3, 3.6], [0, 3.6], [0, -3.6]] as const)
+          b.box(0.12, 1.0, 0.12, P.castIron, { at: [px, 0, pz], jitter: false });
       }
-      for (const [px, pz] of [[-3, -3.6], [3, -3.6], [-3, 3.6], [3, 3.6], [0, 3.6], [0, -3.6]] as const)
-        b.box(0.12, 1.0, 0.12, P.castIron, { at: [px, 0, pz], jitter: false });
-    }
+    });
+    b.collider(o?.railing !== false ? 6.2 : 5.2, o?.railing !== false ? 7.4 : 6.2, { at: [x, 0, z] });
   });
-  b.collider(o?.railing !== false ? 6.2 : 5.2, o?.railing !== false ? 7.4 : 6.2, { at: [x, 0, z] });
 }
 
 /** Height of the rider's head, for feature anchors. */
@@ -1029,12 +1033,14 @@ export function curia(b: Builder, phase: 'republic' | 'empire' | 'chapel'): void
 
 /** Two honorific statues on travertine bases in the forum (150 BC); the bronze goes, the bases stay. */
 export function forumStatues(b: Builder, bronze = true): void {
-  for (const [x, z] of [[-2, 9], [4, 9]] as const) {
-    b.box(1.2, 1.9, 1.6, P.travertine, { at: [x, 0, z] });
-    if (!bronze) continue;
-    b.box(0.5, 1.5, 0.4, P.bronze, { at: [x, 1.9, z] });
-    b.sphere(0.2, P.bronze, { at: [x, 3.6, z], segs: 6 });
-  }
+  return b.lasting(() => {
+    for (const [x, z] of [[-2, 9], [4, 9]] as const) {
+      b.box(1.2, 1.9, 1.6, P.travertine, { at: [x, 0, z] });
+      if (!bronze) continue;
+      b.box(0.5, 1.5, 0.4, P.bronze, { at: [x, 1.9, z] });
+      b.sphere(0.2, P.bronze, { at: [x, 3.6, z], segs: 6 });
+    }
+  });
 }
 
 /** The forum's well-head, still drawn from by the Lombards and the bishop's household. */
@@ -1044,9 +1050,11 @@ export function forumWell(b: Builder): void {
 
 /** The marble pedestal of the emperor's bronze horseman (AD 100), standing bare after the bronze is melted down. */
 export function equestrianPedestal(b: Builder): void {
-  b.group({ at: [0, 0, 3] }, () => {
-    b.box(2.6, 0.4, 4.0, P.marble);
-    b.box(2.0, 2.6, 3.4, P.marble, { at: [0, 0.4, 0] });
-    b.box(2.3, 0.3, 3.7, P.marble, { at: [0, 3.0, 0], jitter: false });
+  return b.lasting(() => {
+    b.group({ at: [0, 0, 3] }, () => {
+      b.box(2.6, 0.4, 4.0, P.marble);
+      b.box(2.0, 2.6, 3.4, P.marble, { at: [0, 0.4, 0] });
+      b.box(2.3, 0.3, 3.7, P.marble, { at: [0, 3.0, 0], jitter: false });
+    });
   });
 }

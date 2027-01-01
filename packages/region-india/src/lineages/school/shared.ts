@@ -96,9 +96,11 @@ export function flight(b: Builder, at: Vec3, dir: Side, w: number, h: number, ru
 
 /** A small oil lamp on a bracket or in a niche, with its pool of light on the floor below. */
 export function oilLamp(b: Builder, at: Vec3, r = 2.6, floor = 0) {
-  b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6 });
-  b.cone(0.05, 0.14, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, jitter: false });
-  b.light([at[0], floor, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6 });
+    b.cone(0.05, 0.14, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, jitter: false });
+    b.light([at[0], floor, at[2]], r, 0xffa850);
+  });
 }
 
 /** A tube light on a wall: cold white, from the 1960s. */
@@ -111,20 +113,22 @@ export function tubeLight(b: Builder, at: Vec3, alongX = true, r = 4, floor = 0)
 export function flag(b: Builder, at: Vec3, h: number, bands: number[], o: { pole?: number; w?: number } = {}) {
   const w = o.w ?? 1.7, H = w * 0.66, k = H / bands.length;
   b.cyl(0.08, h, o.pole ?? P.aluminium, { at, rTop: 0.045, segs: 6, ...Q });
-  bands.forEach((c, i) => b.box(w, k, 0.03, c, { at: [at[0] + w / 2 + 0.05, at[1] + h - 0.12 - k * (i + 1), at[2]], ...Q }));
+  b.loose(() => bands.forEach((c, i) => b.box(w, k, 0.03, c, { at: [at[0] + w / 2 + 0.05, at[1] + h - 0.12 - k * (i + 1), at[2]], ...Q })));
 }
 
 /** A row of parked bicycles along local X, wheels toward local +Z: thin plates and two bars each. */
 export function bicycles(b: Builder, n: number, at: Vec3, rotY = 0, pitch = 0.55) {
-  b.group({ at, rotY }, () => {
-    for (let i = 0; i < n; i++) {
-      const x = (i - (n - 1) / 2) * pitch;
-      for (const z of [-0.52, 0.52]) b.cyl(0.33, 0.03, 0x55534e, { at: [x - 0.015, 0.33, z], rot: [0, 0, -Math.PI / 2], segs: 8, ...Q });
-      b.beam([x, 0.36, -0.5], [x, 0.86, -0.12], 0.04, 0.04, P.black, Q);
-      b.beam([x, 0.82, -0.12], [x, 0.9, 0.42], 0.04, 0.04, P.black, Q);
-      b.beam([x - 0.24, 0.98, 0.4], [x + 0.24, 0.98, 0.4], 0.04, 0.04, P.steel, Q);
-      b.box(0.14, 0.07, 0.24, P.bark, { at: [x, 0.92, -0.2], ...Q });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (let i = 0; i < n; i++) {
+        const x = (i - (n - 1) / 2) * pitch;
+        for (const z of [-0.52, 0.52]) b.cyl(0.33, 0.03, 0x55534e, { at: [x - 0.015, 0.33, z], rot: [0, 0, -Math.PI / 2], segs: 8, ...Q });
+        b.beam([x, 0.36, -0.5], [x, 0.86, -0.12], 0.04, 0.04, P.black, Q);
+        b.beam([x, 0.82, -0.12], [x, 0.9, 0.42], 0.04, 0.04, P.black, Q);
+        b.beam([x - 0.24, 0.98, 0.4], [x + 0.24, 0.98, 0.4], 0.04, 0.04, P.steel, Q);
+        b.box(0.14, 0.07, 0.24, P.bark, { at: [x, 0.92, -0.2], ...Q });
+      }
+    });
   });
 }
 
@@ -143,17 +147,19 @@ export function openShed(b: Builder, w: number, d: number, h: number, at: Vec3, 
 
 /** A coach or college bus, about 9 m long, nose toward local +Z, unlit and unlettered. */
 export function bus(b: Builder, at: Vec3, rotY: number, color: number, stripe: number) {
-  b.group({ at, rotY }, () => {
-    b.box(2.4, 2.35, 9, color, { at: [0, 0.55, 0] });
-    b.box(2.1, 0.12, 8.4, tint(color, 0.04), { at: [0, 2.9, 0] });
-    for (const f of ['+x', '-x'] as const) {
-      const at2: Vec3 = [f === '+x' ? 1.2 : -1.2, 0, 0];
-      flats(b, [-3.4, -2.05, -0.7, 0.65, 2.0].map((x): Rect => [x, 1.75, 1.2, 0.8]), P.windowDark, at2, f, 0.02, { glow: false });
-      flats(b, [[0, 1.15, 9, 0.28]], stripe, at2, f, 0.02);
-    }
-    flats(b, [[0, 1.5, 2.1, 1.1]], P.windowDark, [0, 0, 4.5], '+z', 0.02, { glow: false });
-    flats(b, [[0, 1.75, 1.9, 0.8]], P.windowDark, [0, 0, -4.5], '-z', 0.02, { glow: false });
-    for (const z of [-2.8, 2.9]) b.sym((s) => b.log(0.48, 0.3, 0x1d1d1f, { at: [s * 1.02, 0, z], segs: 8, ...Q }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.4, 2.35, 9, color, { at: [0, 0.55, 0] });
+      b.box(2.1, 0.12, 8.4, tint(color, 0.04), { at: [0, 2.9, 0] });
+      for (const f of ['+x', '-x'] as const) {
+        const at2: Vec3 = [f === '+x' ? 1.2 : -1.2, 0, 0];
+        flats(b, [-3.4, -2.05, -0.7, 0.65, 2.0].map((x): Rect => [x, 1.75, 1.2, 0.8]), P.windowDark, at2, f, 0.02, { glow: false });
+        flats(b, [[0, 1.15, 9, 0.28]], stripe, at2, f, 0.02);
+      }
+      flats(b, [[0, 1.5, 2.1, 1.1]], P.windowDark, [0, 0, 4.5], '+z', 0.02, { glow: false });
+      flats(b, [[0, 1.75, 1.9, 0.8]], P.windowDark, [0, 0, -4.5], '-z', 0.02, { glow: false });
+      for (const z of [-2.8, 2.9]) b.sym((s) => b.log(0.48, 0.3, 0x1d1d1f, { at: [s * 1.02, 0, z], segs: 8, ...Q }));
+    });
   });
 }
 
@@ -209,17 +215,19 @@ export function rosettes(b: Builder, list: [number, number, number][], color: nu
 
 /** A piece of old sculpture on a plinth, as a plain block: `kind` 0 a tall slab, 1 a seated mass, 2 a broken pillar. */
 export function sculptureBlock(b: Builder, at: Vec3, rotY: number, kind: 0 | 1 | 2, stone: number, plinth?: number) {
-  b.group({ at, rotY }, () => {
-    const y = plinth ? 0.55 : 0;
-    if (plinth) b.box(0.85, 0.55, 0.65, plinth, Q);
-    if (kind === 0) b.extrude([[-0.32, 0], [0.32, 0], [0.32, 1.0], [0.2, 1.25], [-0.2, 1.25], [-0.32, 1.0]], 0.24, stone, { at: [0, y, 0] });
-    else if (kind === 1) {
-      b.box(0.75, 0.3, 0.45, stone, { at: [0, y, 0] });
-      b.box(0.44, 0.5, 0.3, stone, { at: [0, y + 0.3, -0.04] });
-    } else {
-      b.box(0.36, 0.3, 0.36, stone, { at: [0, y, 0] });
-      b.cyl(0.17, 0.85, stone, { at: [0, y + 0.3, 0], segs: 8 });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const y = plinth ? 0.55 : 0;
+      if (plinth) b.box(0.85, 0.55, 0.65, plinth, Q);
+      if (kind === 0) b.extrude([[-0.32, 0], [0.32, 0], [0.32, 1.0], [0.2, 1.25], [-0.2, 1.25], [-0.32, 1.0]], 0.24, stone, { at: [0, y, 0] });
+      else if (kind === 1) {
+        b.box(0.75, 0.3, 0.45, stone, { at: [0, y, 0] });
+        b.box(0.44, 0.5, 0.3, stone, { at: [0, y + 0.3, -0.04] });
+      } else {
+        b.box(0.36, 0.3, 0.36, stone, { at: [0, y, 0] });
+        b.cyl(0.17, 0.85, stone, { at: [0, y + 0.3, 0], segs: 8 });
+      }
+    });
   });
 }
 

@@ -120,20 +120,22 @@ export const cistercianForge: BuildingDef = {
     const hx = 5.8;
     b.box(2.2, 0.9, 1.8, tint(stone, -0.08), { at: [hx, 0, back + 1.8] });
     b.box(0.9, 0.1, 0.9, P.timberBlack, { at: [hx, 0.9, back + 1.9], jitter: false });
-    b.box(0.5, 0.06, 0.5, 0xd8762f, { at: [hx, 0.97, back + 1.9], jitter: false });
+    b.loose(() => { b.box(0.5, 0.06, 0.5, 0xd8762f, { at: [hx, 0.97, back + 1.9], jitter: false }); });
     b.cyl(1.3, 1.5, dress, { at: [hx, 2.4, back + 1.6], rTop: 0.5, segs: 4, rotY: Math.PI / 4 });
     b.box(0.9, H + rr / 2 - 2.6, 0.9, dress, { at: [hx, 3.9, back + 1.6] });
     b.box(1.1, 0.3, 1.1, tint(dress, -0.08), { at: [hx, H + rr / 2 + 1.0, back + 1.6] });
-    b.blob(0.45, 0x6b4a32, { at: [hx + 1.3, 1.1, back + 1.8], stretch: [1.0, 0.5, 1.2], detail: 0 });
-    b.beam([hx + 1.4, 1.2, back + 2.4], [hx + 1.5, 1.9, back + 3.1], 0.06, 0.06, P.oak);
+    b.loose(() => {
+      b.blob(0.45, 0x6b4a32, { at: [hx + 1.3, 1.1, back + 1.8], stretch: [1.0, 0.5, 1.2], detail: 0 });
+      b.beam([hx + 1.4, 1.2, back + 2.4], [hx + 1.5, 1.9, back + 3.1], 0.06, 0.06, P.oak);
+    });
 
     // the hammer, its cam shaft running out through the back wall to the wheel
     const wx = WHEEL_X;
     tiltHammer(b, [6.5, 0, -4.5], 1, -11.8);
     b.panel(1.0, 1.0, P.timberBlack, { at: [wx, 0.1, back - 0.02], facing: '-z', shape: 'round' });
     // blooms and bars of iron by the anvil
-    for (let i = 0; i < 5; i++) b.box(1.2, 0.08, 0.08, P.iron, { at: [5.2, 0.05 + i * 0.09, -2.4 + (i % 2) * 0.1], jitter: false });
-    b.blob(0.22, 0x5a504a, { at: [5.4, 0.2, -6.0], detail: 0 });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.box(1.2, 0.08, 0.08, P.iron, { at: [5.2, 0.05 + i * 0.09, -2.4 + (i % 2) * 0.1], jitter: false }); });
+    b.loose(() => { b.blob(0.22, 0x5a504a, { at: [5.4, 0.2, -6.0], detail: 0 }); });
 
     // ---- the abbey mill's race, its stretch by the wheel rebuilt as a stone wheel pit
     const wz = -12.6;
@@ -145,12 +147,16 @@ export const cistercianForge: BuildingDef = {
     heap(b, [-13.5, 0, 3.4], 1.8, 1.2, 0x8a5a3c); // iron ore
     heap(b, [-9.8, 0, 3.8], 2.0, 1.4, tint(P.timberBlack, 0.12)); // charcoal
     logPile(b, [-2.0, 0, 3.2], 4.0, 3);
-    b.box(1.6, 0.4, 0.8, P.oak, { at: [6.0, 0, 3.5] });
-    for (let i = 0; i < 6; i++) b.box(1.4, 0.08, 0.08, P.iron, { at: [6.0, 0.4 + Math.floor(i / 3) * 0.1, 3.3 + (i % 3) * 0.2], jitter: false });
+    b.loose(() => {
+      b.box(1.6, 0.4, 0.8, P.oak, { at: [6.0, 0, 3.5] });
+      for (let i = 0; i < 6; i++) b.box(1.4, 0.08, 0.08, P.iron, { at: [6.0, 0.4 + Math.floor(i / 3) * 0.1, 3.3 + (i % 3) * 0.2], jitter: false });
+    });
     // a cart and the precinct wall with its gate
-    b.box(2.6, 0.2, 1.4, P.oak, { at: [11.5, 0.9, 4.5] });
-    for (const z of [3.8, 5.2]) b.log(0.5, 0.1, P.oakDark, { at: [11.5, 0, z], axis: 'x', segs: 10 });
-    b.box(1.2, 0.5, 0.9, 0x8a5a3c, { at: [11.5, 1.1, 4.5] });
+    b.loose(() => {
+      b.box(2.6, 0.2, 1.4, P.oak, { at: [11.5, 0.9, 4.5] });
+      for (const z of [3.8, 5.2]) b.log(0.5, 0.1, P.oakDark, { at: [11.5, 0, z], axis: 'x', segs: 10 });
+      b.box(1.2, 0.5, 0.9, 0x8a5a3c, { at: [11.5, 1.1, 4.5] });
+    });
     precinctWall(b, stone, dress, tile);
     for (const x of lin(2, -15, 15)) b.tree(7, { at: [x, 0, 6.5], kind: 'round' });
 

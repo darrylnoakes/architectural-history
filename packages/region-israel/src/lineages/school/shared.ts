@@ -21,10 +21,32 @@ interface Look { mat?: 'matte' | 'glass'; glow?: boolean }
 const hash = (a: number, c: number) => mulberry32((Math.imul(a + 17, 73856093) ^ Math.imul(c + 5, 19349663)) >>> 0)();
 
 export class Batch {
-  private sets = new Map<string, { c: number; o: Look; pos: number[] }>();
+  private sets = new Map<string, { c: number; o: Look; pos: number[]; fate?: 'loose' | 'lasting' }>();
   private m = new THREE.Matrix4();
   private v = new THREE.Vector3();
   constructor(private b: Builder) {}
+
+  private fate?: 'loose' | 'lasting';
+
+  /** What `fn` draws is gone from a ruin (see `Builder.loose`). Loose wins over lasting. */
+  loose<T>(fn: () => T): T {
+    return this.fated('loose', fn);
+  }
+
+  /** What `fn` draws stands whole in a ruin (see `Builder.lasting`). */
+  lasting<T>(fn: () => T): T {
+    return this.fated('lasting', fn);
+  }
+
+  private fated<T>(fate: 'loose' | 'lasting', fn: () => T): T {
+    const was = this.fate;
+    if (was !== 'loose') this.fate = fate;
+    try {
+      return fn();
+    } finally {
+      this.fate = was;
+    }
+  }
 
   /** Draw `fn` in a frame moved to (x, y, z) and turned by `rot` about the vertical. */
   at(x: number, y: number, z: number, rot: number, fn: () => void): void {
@@ -35,9 +57,9 @@ export class Batch {
   }
 
   tri(p: V, q: V, r: V, c: number, o: Look = {}): void {
-    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}`;
+    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}|${this.fate ?? ''}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, o, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, o, pos: [], fate: this.fate }));
     for (const e of [p, q, r]) {
       this.v.set(e[0], e[1], e[2]).applyMatrix4(this.m);
       s.pos.push(this.v.x, this.v.y, this.v.z);
@@ -176,11 +198,13 @@ export class Batch {
   }
 
   flush(): void {
-    for (const { c, o, pos } of this.sets.values()) {
+    for (const { c, o, pos, fate } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
-      this.b.add(g, c, { ...o, jitter: false });
+      const add = () => this.b.add(g, c, { ...o, jitter: false });
+      if (fate) this.b[fate](add);
+      else add();
     }
     this.sets.clear();
   }
@@ -236,26 +260,32 @@ export function flag(m: Batch, x: number, z: number, h: number, c: number, y = 0
   m.box(x - 0.3, x + 0.3, y, y + 0.25, z - 0.3, z + 0.3, P.concrete);
   m.rod([x, y, z], [x, y + h, z], 0.11, P.white);
   const q = (u: number, k: number): V => [x + 0.05 + u, y + h - 0.15 - k, z + Math.sin(u * 3.2) * 0.12];
-  for (let i = 0; i < 3; i++) m.face([q(i * 0.6, 1.1), q(i * 0.6 + 0.6, 1.1), q(i * 0.6 + 0.6, 0), q(i * 0.6, 0)], c);
+  m.loose(() => {
+    for (let i = 0; i < 3; i++) m.face([q(i * 0.6, 1.1), q(i * 0.6 + 0.6, 1.1), q(i * 0.6 + 0.6, 0), q(i * 0.6, 0)], c);
+  });
 }
 
 /** A cheap tree: 'round', a drooping 'pepper', an open 'pine', a wide 'mulberry'. 70 to 110 triangles. */
 export function tree(m: Batch, kind: 'round' | 'pepper' | 'pine' | 'mulberry' | 'citrus', x: number, z: number, h: number, key: number, y = 0): void {
-  const c = { round: P.leaf, pepper: 0x84a05c, pine: 0x55693f, mulberry: P.mulberry, citrus: P.citrusLeaf }[kind];
-  const ball = (dx: number, cy: number, dz: number, r: number, v: number, k: number) =>
-    m.turn([[0, -r * v * 0.8], [r * 0.85, -r * v * 0.45], [r, r * v * 0.15], [r * 0.6, r * v * 0.7], [0, r * v * 0.9]], 7, x + dx, y + cy, z + dz, tint(c, k), key);
-  m.turn([[h * 0.045, 0], [h * 0.026, h * 0.62]], 5, x, y, z, P.bark);
-  const a = key * 2.1, u = Math.cos(a), w = Math.sin(a);
-  if (kind === 'pepper') { ball(0, h * 0.62, 0, h * 0.4, 0.85, 0); ball(u * h * 0.24, h * 0.5, w * h * 0.24, h * 0.24, 1.1, -0.03); }
-  else if (kind === 'pine') { ball(0, h * 0.82, 0, h * 0.27, 0.6, 0); ball(u * h * 0.14, h * 0.64, w * h * 0.14, h * 0.2, 0.6, -0.03); }
-  else if (kind === 'mulberry') { ball(0, h * 0.68, 0, h * 0.36, 0.8, 0); ball(u * h * 0.26, h * 0.55, w * h * 0.26, h * 0.22, 0.9, -0.03); ball(-u * h * 0.24, h * 0.58, -w * h * 0.24, h * 0.21, 0.9, 0.03); }
-  else ball(0, h * 0.64, 0, h * 0.34, 1, 0);
+  return m.lasting(() => {
+    const c = { round: P.leaf, pepper: 0x84a05c, pine: 0x55693f, mulberry: P.mulberry, citrus: P.citrusLeaf }[kind];
+    const ball = (dx: number, cy: number, dz: number, r: number, v: number, k: number) =>
+      m.turn([[0, -r * v * 0.8], [r * 0.85, -r * v * 0.45], [r, r * v * 0.15], [r * 0.6, r * v * 0.7], [0, r * v * 0.9]], 7, x + dx, y + cy, z + dz, tint(c, k), key);
+    m.turn([[h * 0.045, 0], [h * 0.026, h * 0.62]], 5, x, y, z, P.bark);
+    const a = key * 2.1, u = Math.cos(a), w = Math.sin(a);
+    if (kind === 'pepper') { ball(0, h * 0.62, 0, h * 0.4, 0.85, 0); ball(u * h * 0.24, h * 0.5, w * h * 0.24, h * 0.24, 1.1, -0.03); }
+    else if (kind === 'pine') { ball(0, h * 0.82, 0, h * 0.27, 0.6, 0); ball(u * h * 0.14, h * 0.64, w * h * 0.14, h * 0.2, 0.6, -0.03); }
+    else if (kind === 'mulberry') { ball(0, h * 0.68, 0, h * 0.36, 0.8, 0); ball(u * h * 0.26, h * 0.55, w * h * 0.26, h * 0.22, 0.9, -0.03); ball(-u * h * 0.24, h * 0.58, -w * h * 0.24, h * 0.21, 0.9, 0.03); }
+    else ball(0, h * 0.64, 0, h * 0.34, 1, 0);
+  });
 }
 
 /** A bench along x: a plank on two legs, with a table before it if `desk`. */
 export function bench(m: Batch, x: number, z: number, len: number, c: number, y = 0): void {
-  m.box(x - len / 2, x + len / 2, y + 0.4, y + 0.47, z - 0.17, z + 0.17, c, { under: true });
-  for (const s of [-1, 1]) m.box(x + s * (len / 2 - 0.2) - 0.05, x + s * (len / 2 - 0.2) + 0.05, y, y + 0.4, z - 0.14, z + 0.14, c, { top: false });
+  return m.loose(() => {
+    m.box(x - len / 2, x + len / 2, y + 0.4, y + 0.47, z - 0.17, z + 0.17, c, { under: true });
+    for (const s of [-1, 1]) m.box(x + s * (len / 2 - 0.2) - 0.05, x + s * (len / 2 - 0.2) + 0.05, y, y + 0.4, z - 0.14, z + 0.14, c, { top: false });
+  });
 }
 
 /** A line of taps over a trough, the wall behind it, facing +z from z. */

@@ -92,28 +92,34 @@ export const gaulishHall: BuildingDef = {
       const a = (i / 10) * Math.PI * 2;
       b.box(0.3, 0.16, 0.24, P.rubble, { at: [Math.sin(a) * 1.25, 0.05, HZ + Math.cos(a) * 1.25], rotY: a });
     }
-    b.sym((s) => {
-      // an iron firedog: a bar on two legs with an upright ending in an ox head at each end
-      b.box(1.1, 0.06, 0.06, P.iron, { at: [s * 0.45, 0.3, HZ] , rotY: Math.PI / 2 });
-      for (const z of [-0.55, 0.55]) {
-        b.box(0.06, 0.6, 0.06, P.iron, { at: [s * 0.45, 0.15, HZ + z] });
-        b.box(0.1, 0.12, 0.16, P.iron, { at: [s * 0.45, 0.72, HZ + z + 0.05] });
-        b.box(0.18, 0.03, 0.03, P.iron, { at: [s * 0.45, 0.82, HZ + z] });
+    b.loose(() => {
+      b.sym((s) => {
+        // an iron firedog: a bar on two legs with an upright ending in an ox head at each end
+        b.box(1.1, 0.06, 0.06, P.iron, { at: [s * 0.45, 0.3, HZ] , rotY: Math.PI / 2 });
+        for (const z of [-0.55, 0.55]) {
+          b.box(0.06, 0.6, 0.06, P.iron, { at: [s * 0.45, 0.15, HZ + z] });
+          b.box(0.1, 0.12, 0.16, P.iron, { at: [s * 0.45, 0.72, HZ + z + 0.05] });
+          b.box(0.18, 0.03, 0.03, P.iron, { at: [s * 0.45, 0.82, HZ + z] });
+        }
+      });
+    });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.14, 0.14, 1.3, P.oakDark, { at: [-0.15 + i * 0.1, 0.18, HZ], rotY: 0.3 * i }); });
+    b.loose(() => { b.blob(0.22, 0xf0a040, { at: [0, 0.35, HZ], stretch: [1.2, 1.4, 1.2], detail: 0 }); });
+    b.loose(() => {
+      // the cauldron on a chain from the tie beam
+      b.lathe([[0, 0], [0.3, 0.05], [0.42, 0.3], [0.38, 0.55], [0.4, 0.58], [0, 0.58]], P.bronze, { at: [0, 0.7, HZ - 0.9], segs: 8 });
+      b.box(0.04, WH - 1.28 + RISE * 0.12, 0.04, P.iron, { at: [0, 1.28, HZ - 0.9] });
+    });
+    b.box(L * 0.5, 0.16, 0.16, post, { at: [0, WH + RISE * 0.12, HZ - 0.9] });
+    b.loose(() => {
+      // low tables, hides and hay along the walls; a hide on the floor by each
+      for (const [x, z] of [[-3.8, HZ + 1.8], [-3.8, HZ - 1.8], [3.8, HZ + 1.8], [3.8, HZ - 1.8]] as const) {
+        b.box(2.0, 0.06, 0.6, P.oak, { at: [x, 0.3, z] });
+        b.sym((s) => b.box(0.08, 0.3, 0.5, P.oakDark, { at: [x + s * 0.85, 0, z] }));
+        b.box(2.2, 0.08, 0.7, b.pick([0x8a6a4a, 0x6b5038, P.thatchOld]), { at: [x, 0.05, z + Math.sign(z - HZ) * 0.7] });
       }
     });
-    for (let i = 0; i < 4; i++) b.box(0.14, 0.14, 1.3, P.oakDark, { at: [-0.15 + i * 0.1, 0.18, HZ], rotY: 0.3 * i });
-    b.blob(0.22, 0xf0a040, { at: [0, 0.35, HZ], stretch: [1.2, 1.4, 1.2], detail: 0 });
-    // the cauldron on a chain from the tie beam
-    b.lathe([[0, 0], [0.3, 0.05], [0.42, 0.3], [0.38, 0.55], [0.4, 0.58], [0, 0.58]], P.bronze, { at: [0, 0.7, HZ - 0.9], segs: 8 });
-    b.box(0.04, WH - 1.28 + RISE * 0.12, 0.04, P.iron, { at: [0, 1.28, HZ - 0.9] });
-    b.box(L * 0.5, 0.16, 0.16, post, { at: [0, WH + RISE * 0.12, HZ - 0.9] });
-    // low tables, hides and hay along the walls; a hide on the floor by each
-    for (const [x, z] of [[-3.8, HZ + 1.8], [-3.8, HZ - 1.8], [3.8, HZ + 1.8], [3.8, HZ - 1.8]] as const) {
-      b.box(2.0, 0.06, 0.6, P.oak, { at: [x, 0.3, z] });
-      b.sym((s) => b.box(0.08, 0.3, 0.5, P.oakDark, { at: [x + s * 0.85, 0, z] }));
-      b.box(2.2, 0.08, 0.7, b.pick([0x8a6a4a, 0x6b5038, P.thatchOld]), { at: [x, 0.05, z + Math.sign(z - HZ) * 0.7] });
-    }
-    b.lathe([[0, 0], [0.18, 0], [0.24, 0.3], [0.2, 0.5], [0, 0.5]], P.bronze, { at: [-1.6, 0.05, HZ + 2.6], segs: 7 });
+    b.loose(() => { b.lathe([[0, 0], [0.18, 0], [0.24, 0.3], [0.2, 0.5], [0, 0.5]], P.bronze, { at: [-1.6, 0.05, HZ + 2.6], segs: 7 }); });
     amphora(b, [L / 2 - 0.6, 0.05, HZ - 2.8], amph, 0.15, 0.3);
     amphora(b, [L / 2 - 1.1, 0.05, HZ - 2.9], amph, 0.12, -0.2);
 
@@ -128,7 +134,7 @@ export const gaulishHall: BuildingDef = {
     });
     // a storage pit, covered, and a woodpile
     b.cyl(0.8, 0.12, P.soil, { at: [-7.0, 0, -7.6], segs: 8 });
-    for (let i = 0; i < 5; i++) b.log(0.12, 1.6, P.bark, { at: [-4.0, i < 3 ? 0 : 0.2, -7.7 + (i % 3) * 0.25], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.log(0.12, 1.6, P.bark, { at: [-4.0, i < 3 ? 0 : 0.2, -7.7 + (i % 3) * 0.25], segs: 5 }); });
 
     // ---------------- Italian wine: jars stacked by the door, broken ones heaped by the fence
     for (const [x, z, t, r] of [[-3.0, HZ + HW + 0.5, 0.18, 0], [-3.5, HZ + HW + 0.45, 0.14, 0.4], [-4.0, HZ + HW + 0.5, 0.2, -0.3]] as const) {
@@ -137,8 +143,10 @@ export const gaulishHall: BuildingDef = {
     for (let i = 0; i < 6; i++) {
       amphora(b, [-8.4 + (i % 3) * 0.55, 0.05 + Math.floor(i / 3) * 0.2, 6.0 + (i % 2) * 0.4], tint(amph, (i % 3) * 0.03 - 0.03), 1.45, 0.4 + i * 0.7);
     }
-    b.blob(0.8, tint(amph, -0.12), { at: [-7.2, 0.1, 7.0], stretch: [1.4, 0.35, 1.0], detail: 0 });
-    for (let i = 0; i < 6; i++) b.box(0.25, 0.04, 0.18, amph, { at: [-6.4 + b.range(-0.8, 0.8), 0.04, 7.6 + b.range(-0.6, 0.6)], rotY: b.range(0, 3) });
+    b.loose(() => { b.blob(0.8, tint(amph, -0.12), { at: [-7.2, 0.1, 7.0], stretch: [1.4, 0.35, 1.0], detail: 0 }); });
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) b.box(0.25, 0.04, 0.18, amph, { at: [-6.4 + b.range(-0.8, 0.8), 0.04, 7.6 + b.range(-0.6, 0.6)], rotY: b.range(0, 3) });
+    });
 
     // ---------------- the enclosure: fence of posts and hurdles, a gateway on the lane
     const fh = 1.4;

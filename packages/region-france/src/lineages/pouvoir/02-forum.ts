@@ -152,7 +152,7 @@ export const forum: BuildingDef = {
     // statues and an altar in the square
     for (const [x, z] of [[-4.5, 3], [4.5, 3], [-4.5, -4], [4.5, -4]] as [number, number][]) {
       plinth(b, x, z);
-      statue(b, [x, 2.0, z], 2.0, P.bronze, { arm: true });
+      b.lasting(() => { statue(b, [x, 2.0, z], 2.0, P.bronze, { arm: true }); });
     }
     b.box(2.0, 1.1, 1.2, P.marble, { at: [0, 0, -2] });
     b.collider(2.0, 1.2, { at: [0, 0, -2] });

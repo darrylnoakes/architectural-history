@@ -83,7 +83,7 @@ export const teaHouse: BuildingDef = {
     screens(b, 0.65, 1.95, wood, [ex + 0.33, 0.05, -4.37], '+z', { leaves: 1, cells: [6, 1], pane: P.shojiPaper });
     plainRoof(b, 1.9, 6.0, 0.8, [ex, 2.6, -5.6], { ridge: 'z', overhang: 0.55, verge: 0.3, wall, ridgeH: 0.18 });
     b.sym((s) => b.box(0.1, 2.6, 0.1, wood, { at: [ex + s * 0.9, 0, -2.8] }));
-    b.noren(1.4, 0.55, P.norenIndigo, { at: [ex, 1.6, -4.34], crest: 'ring', panels: 3 });
+    b.loose(() => b.noren(1.4, 0.55, P.norenIndigo, { at: [ex, 1.6, -4.34], crest: 'ring', panels: 3 }));
     lantern(b, [ex, 2.35, -2.9], { h: 0.5, pool: 2.4 });
 
     // ---- the kitchen: one storey, smoke vent, a door to its own jetty for fish

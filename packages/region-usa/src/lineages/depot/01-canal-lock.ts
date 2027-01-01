@@ -72,29 +72,31 @@ function gatePair(b: Builder, hx: number, y0: number, timber: number, open: bool
 
 /** A loaded coal boat in two sections, bow toward +X, floating at the downstream level. */
 function coalBoat(b: Builder, x0: number): void {
-  const hull = mix(P.oakDark, P.black, 0.35);
-  const wl = DOWN.water;
-  const top = wl + 0.85;
-  const bot = wl - 0.85;
-  const W = 3.1;
-  // stern section, with the cabin; bow section with a raked bow
-  b.extrude([[x0, top], [x0 + 0.45, bot], [x0 + 9.2, bot], [x0 + 9.2, top]], W, hull, { at: [0, 0, 0], jitter: false });
-  b.extrude([[x0 + 9.4, bot], [x0 + 17.9, bot], [x0 + 18.7, top], [x0 + 9.4, top]], W, hull, { at: [0, 0, 0], jitter: false });
-  for (const [a, c] of [[x0, x0 + 9.2], [x0 + 9.4, x0 + 18.7]]) {
-    b.box(c - a, 0.12, W + 0.1, mix(P.doorRed, P.oak, 0.3), { at: [(a + c) / 2, top - 0.12, 0], jitter: false });
-  }
-  const coal = 0x4a4a50;
-  b.hip(6.4, 2.7, 1.0, coal, { at: [x0 + 5.6, top - 0.15, 0], ridge: 4.2 });
-  b.hip(7.4, 2.7, 1.05, coal, { at: [x0 + 13.8, top - 0.15, 0], ridge: 5.0 });
-  // the boatman's cabin at the stern, a stovepipe, the rudder and its long tiller
-  b.box(1.9, 0.95, 2.7, mix(P.white, P.cream, 0.4), { at: [x0 + 1.3, top - 0.1, 0], jitter: false });
-  b.gable(2.1, 2.9, 0.3, P.doorGreen, { at: [x0 + 1.3, top + 0.85, 0], ridge: 'x' });
-  b.panel(0.5, 0.4, P.windowDark, { at: [x0 + 1.3, top + 0.3, 1.35], facing: '+z' });
-  b.cyl(0.08, 0.7, P.black, { at: [x0 + 1.8, top + 1.0, -0.6], segs: 6 });
-  b.box(0.12, 1.5, 0.9, hull, { at: [x0 - 0.2, bot + 0.2, 0], jitter: false });
-  b.beam([x0 - 0.2, top + 0.2, 0], [x0 + 0.6, top + 0.9, 0], 0.08, 0.08, P.oak);
-  // the towing post near the bow
-  b.cyl(0.1, 1.3, P.oak, { at: [x0 + 16.6, top - 0.1, 0], segs: 6 });
+  return b.loose(() => {
+    const hull = mix(P.oakDark, P.black, 0.35);
+    const wl = DOWN.water;
+    const top = wl + 0.85;
+    const bot = wl - 0.85;
+    const W = 3.1;
+    // stern section, with the cabin; bow section with a raked bow
+    b.extrude([[x0, top], [x0 + 0.45, bot], [x0 + 9.2, bot], [x0 + 9.2, top]], W, hull, { at: [0, 0, 0], jitter: false });
+    b.extrude([[x0 + 9.4, bot], [x0 + 17.9, bot], [x0 + 18.7, top], [x0 + 9.4, top]], W, hull, { at: [0, 0, 0], jitter: false });
+    for (const [a, c] of [[x0, x0 + 9.2], [x0 + 9.4, x0 + 18.7]]) {
+      b.box(c - a, 0.12, W + 0.1, mix(P.doorRed, P.oak, 0.3), { at: [(a + c) / 2, top - 0.12, 0], jitter: false });
+    }
+    const coal = 0x4a4a50;
+    b.hip(6.4, 2.7, 1.0, coal, { at: [x0 + 5.6, top - 0.15, 0], ridge: 4.2 });
+    b.hip(7.4, 2.7, 1.05, coal, { at: [x0 + 13.8, top - 0.15, 0], ridge: 5.0 });
+    // the boatman's cabin at the stern, a stovepipe, the rudder and its long tiller
+    b.box(1.9, 0.95, 2.7, mix(P.white, P.cream, 0.4), { at: [x0 + 1.3, top - 0.1, 0], jitter: false });
+    b.gable(2.1, 2.9, 0.3, P.doorGreen, { at: [x0 + 1.3, top + 0.85, 0], ridge: 'x' });
+    b.panel(0.5, 0.4, P.windowDark, { at: [x0 + 1.3, top + 0.3, 1.35], facing: '+z' });
+    b.cyl(0.08, 0.7, P.black, { at: [x0 + 1.8, top + 1.0, -0.6], segs: 6 });
+    b.box(0.12, 1.5, 0.9, hull, { at: [x0 - 0.2, bot + 0.2, 0], jitter: false });
+    b.beam([x0 - 0.2, top + 0.2, 0], [x0 + 0.6, top + 0.9, 0], 0.08, 0.08, P.oak);
+    // the towing post near the bow
+    b.cyl(0.1, 1.3, P.oak, { at: [x0 + 16.6, top - 0.1, 0], segs: 6 });
+  });
 }
 
 export const canalLock: BuildingDef = {
@@ -248,11 +250,15 @@ export const canalLock: BuildingDef = {
     });
     b.collider(W, D, { at: [HXC, 0, HZC] });
     // a woodpile and a bench by the back door, a tree, a kitchen garden
-    b.box(1.6, 0.9, 0.7, P.oak, { at: [HXC + 3.2, 0, zb - 0.5] });
-    b.box(1.3, 0.45, 0.4, P.oakDark, { at: [HXC - 1.6, 0, zb - 0.4] });
+    b.loose(() => {
+      b.box(1.6, 0.9, 0.7, P.oak, { at: [HXC + 3.2, 0, zb - 0.5] });
+      b.box(1.3, 0.45, 0.4, P.oakDark, { at: [HXC - 1.6, 0, zb - 0.4] });
+    });
     b.tree(8.5, { kind: 'round', at: [-16.5, 0, 6.5] });
     b.box(4.2, 0.12, 2.6, P.soil, { at: [-1.2, 0, 7.4], jitter: false });
-    for (const x of [-2.6, -1.2, 0.2]) b.box(0.5, 0.3, 2.2, P.leaf, { at: [x, 0.12, 7.4] });
+    b.lasting(() => {
+      for (const x of [-2.6, -1.2, 0.2]) b.box(0.5, 0.3, 2.2, P.leaf, { at: [x, 0.12, 7.4] });
+    });
 
     // ------------------------------------------------ what the closing of 1931 changed (built last)
     if (b.since(1932)) {
@@ -270,7 +276,9 @@ export const canalLock: BuildingDef = {
       // (in world terms: the boat heads towards -X, downstream, and the mules wait ahead of it)
       mule(b, [-13.2, 0.05, -10.9], Math.PI, mc);
       mule(b, [-15.6, 0.05, -10.6], Math.PI, tint(mc, -0.06));
-      b.beam([-8.0, DOWN.water + 2.05, ZC], [-12.4, 0.95, -10.9], 0.03, 0.03, P.rushMat);
+      b.loose(() => {
+        b.beam([-8.0, DOWN.water + 2.05, ZC], [-12.4, 0.95, -10.9], 0.03, 0.03, P.rushMat);
+      });
       b.figure({ at: [-12.0, 0.05, -11.5], color: P.doorBlue });
       b.figure({ at: [-(XUG + 2.2), COPE, ZC + CH + 2.0], color: mix(P.oak, P.black, 0.3) });
     }

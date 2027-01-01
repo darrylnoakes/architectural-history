@@ -83,7 +83,7 @@ function build(b: Builder) {
     clutter(b, [-12.8, 0, 8.5], 1.2);
     clutter(b, [-18.4, 2.5, -4], 1.5);
     waterJars(b, [6.8, 0, 8.3], -0.4, { kind: 'ballas', n: 8 });
-    b.beam([13.4, 0, -7.4], [13.4, 0.4, -9.8], 1.3, 0.08, P.reedMat);
+    b.loose(() => b.beam([13.4, 0, -7.4], [13.4, 0.4, -9.8], 1.3, 0.08, P.reedMat));
     torch(b, [3.4, 0, Z - T - 1.6], 1.8, 4.5);
     torch(b, [3.9, 0, sz + 3.4], 1.6, 3);
     donkey(b, [7.8, 0, -3.5], 2, { panniers: true });
@@ -97,7 +97,9 @@ function build(b: Builder) {
   camel(b, [11.4, 0, CZ + Z + 3.9], Math.PI, { load: false });
   camel(b, [14.6, 0, CZ + Z + 4], Math.PI - 0.2, { load: true });
   camel(b, [5.6, 0, CZ + Z + 6.4], 1.2, { kneeling: true, load: true });
-  for (const [x, z, r] of [[8.6, 25.2, 0.6], [9.5, 25.6, 0.5]] as const) b.box(r, r * 0.9, r, P.linenSail, { at: [x, 0, z] });
+  b.loose(() => {
+    for (const [x, z, r] of [[8.6, 25.2, 0.6], [9.5, 25.6, 0.5]] as const) b.box(r, r * 0.9, r, P.linenSail, { at: [x, 0, z] });
+  });
   const H = new Bag(), n = 9;
   const ring = (k: number, y: number) => Array.from({ length: n }, (_, i) => [Math.sin((i / n) * 6.283) * 5.6 * k * (1 + 0.13 * Math.sin(i * 2.7)), y, Math.cos((i / n) * 6.283) * 2.9 * k] as [number, number, number]);
   const A = ring(1, 0), B = ring(0.55, 0.85);

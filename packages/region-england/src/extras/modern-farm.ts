@@ -28,24 +28,26 @@ function boarding(b: Builder, len: number, y0: number, y1: number, at: Vec3, fac
 
 /** A tractor, bonnet toward local +Z: a small open one of the 1960s, or a big one with a glazed cab. */
 function tractor(b: Builder, at: Vec3, rotY: number, big: boolean) {
-  const body = big ? P.cladRed : 0x8a8f8c;
-  const s = big ? 1.35 : 1;
-  b.group({ at, rotY, scale: s }, () => {
-    b.box(0.8, 0.75, 1.9, body, { at: [0, 0.55, 0.35], jitter: false });
-    b.box(1.0, 0.25, 0.9, tint(body, -0.1), { at: [0, 0.75, -0.55], jitter: false });
-    for (const sd of [-1, 1]) {
-      b.log(0.62, 0.38, 0x1d1d1f, { at: [sd * 0.72, 0, -0.6], segs: 10, jitter: false });
-      b.log(0.36, 0.26, 0x1d1d1f, { at: [sd * 0.58, 0, 1.05], segs: 8, jitter: false });
-      b.box(0.5, 0.06, 0.9, tint(body, -0.05), { at: [sd * 0.72, 1.3, -0.6], jitter: false });
-    }
-    b.cyl(0.05, 0.6, P.iron, { at: [0.25, 1.3, 0.95], segs: 5, jitter: false });
-    if (big) {
-      b.box(1.1, 1.25, 1.1, P.glassDark, { at: [0, 1.0, -0.6], mat: 'glass', jitter: false });
-      b.box(1.2, 0.1, 1.2, body, { at: [0, 2.25, -0.6], jitter: false });
-    } else {
-      b.box(0.4, 0.4, 0.15, 0x2a2a2a, { at: [0, 1.0, -0.75], jitter: false });
-      b.beam([0, 1.0, -0.3], [0, 1.4, 0.0], 0.04, 0.04, P.iron, { jitter: false });
-    }
+  return b.loose(() => {
+    const body = big ? P.cladRed : 0x8a8f8c;
+    const s = big ? 1.35 : 1;
+    b.group({ at, rotY, scale: s }, () => {
+      b.box(0.8, 0.75, 1.9, body, { at: [0, 0.55, 0.35], jitter: false });
+      b.box(1.0, 0.25, 0.9, tint(body, -0.1), { at: [0, 0.75, -0.55], jitter: false });
+      for (const sd of [-1, 1]) {
+        b.log(0.62, 0.38, 0x1d1d1f, { at: [sd * 0.72, 0, -0.6], segs: 10, jitter: false });
+        b.log(0.36, 0.26, 0x1d1d1f, { at: [sd * 0.58, 0, 1.05], segs: 8, jitter: false });
+        b.box(0.5, 0.06, 0.9, tint(body, -0.05), { at: [sd * 0.72, 1.3, -0.6], jitter: false });
+      }
+      b.cyl(0.05, 0.6, P.iron, { at: [0.25, 1.3, 0.95], segs: 5, jitter: false });
+      if (big) {
+        b.box(1.1, 1.25, 1.1, P.glassDark, { at: [0, 1.0, -0.6], mat: 'glass', jitter: false });
+        b.box(1.2, 0.1, 1.2, body, { at: [0, 2.25, -0.6], jitter: false });
+      } else {
+        b.box(0.4, 0.4, 0.15, 0x2a2a2a, { at: [0, 1.0, -0.75], jitter: false });
+        b.beam([0, 1.0, -0.3], [0, 1.4, 0.0], 0.04, 0.04, P.iron, { jitter: false });
+      }
+    });
   });
 }
 
@@ -249,20 +251,24 @@ export const modernFarm: BuildingDef = {
         }
       }
       // big square bales stacked in the open bays
-      for (let i = 0; i < 2; i++) {
-        for (let j = 0; j < 4; j++) {
-          for (let k = 0; k < 3 - (j === 3 ? 1 : 0); k++) {
-            b.box(2.4, 0.88, 1.18, tint(P.crop, -0.06 + ((i + j + k) % 2) * 0.04), { at: [6.4 + i * 2.45, k * 0.9 + 0.06, -6.6 + j * 1.25], jitter: false });
+      b.loose(() => {
+        for (let i = 0; i < 2; i++) {
+          for (let j = 0; j < 4; j++) {
+            for (let k = 0; k < 3 - (j === 3 ? 1 : 0); k++) {
+              b.box(2.4, 0.88, 1.18, tint(P.crop, -0.06 + ((i + j + k) % 2) * 0.04), { at: [6.4 + i * 2.45, k * 0.9 + 0.06, -6.6 + j * 1.25], jitter: false });
+            }
           }
         }
-      }
+      });
       tractor(b, [-1.0, 0, 0.5], 0.7, true);
       car(b, 'modern', P.doorBlue, [-8.5, 0, 6.5], Math.PI / 2);
     } else {
       // small bales stacked in layers
-      for (let k = 0; k < 7; k++) {
-        b.box(4.4, 0.44, 4.6, tint(P.crop, ((k % 2) * 2 - 1) * 0.03), { at: [7.6, 0.06 + k * 0.45, -5.2], jitter: false });
-      }
+      b.loose(() => {
+        for (let k = 0; k < 7; k++) {
+          b.box(4.4, 0.44, 4.6, tint(P.crop, ((k % 2) * 2 - 1) * 0.03), { at: [7.6, 0.06 + k * 0.45, -5.2], jitter: false });
+        }
+      });
       tractor(b, [-1.0, 0, 0.5], 0.7, false);
       car(b, 'sixties', 0x8c8f6a, [-8.5, 0, 6.5], Math.PI / 2);
     }

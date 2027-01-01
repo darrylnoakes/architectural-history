@@ -156,7 +156,7 @@ export const domedChapels: BuildingDef = {
     boxes(b, K, tint(mud, -0.05));
     // a bench for the meal of remembrance, a water jar, lamps at two doors
     boxes(b, [[-4.0, 0, 7.6, 0.55, 0.42, 3.0], [-11.4, 0, 7.4, 0.55, 0.42, 2.6]], mud);
-    b.lathe([[0.12, 0], [0.32, 0.45], [0.27, 0.8], [0.16, 0.9]], P.terracotta, { at: [-3.95, 0, 5.75], segs: 8 });
+    b.loose(() => b.lathe([[0.12, 0], [0.32, 0.45], [0.27, 0.8], [0.16, 0.9]], P.terracotta, { at: [-3.95, 0, 5.75], segs: 8 }));
     oilLamp(b, [-9.35, 0.36, 5.72], 3.0);
     oilLamp(b, [5.5, 0.02, 3.1], 2.4);
 

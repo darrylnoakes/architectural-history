@@ -77,7 +77,7 @@ export const ovalHouse: BuildingDef = {
       b.beam([-L - 0.2, ridge - 0.12, 0], [L + 0.2, ridge - 0.12, 0], 0.13, 0.13, P.cedarBeam, Q);
       jar(b, [-L - 0.7, 0.02, -0.7], 0.3, tint(P.mudBrickCanaan, -0.02), 1.15);
       jar(b, [-L - 1.1, 0.02, 0.1], 0.26, tint(P.terracotta, -0.04));
-      b.box(1.7, 0.05, 1.0, P.reedMat, { at: [L + 0.3, 0.02, -0.9], ...Q });
+      b.loose(() => { b.box(1.7, 0.05, 1.0, P.reedMat, { at: [L + 0.3, 0.02, -0.9], ...Q }); });
       if (out) for (const x of [-L, -L / 3, L / 3, L]) b.beam([x, ridge - 0.08, 0], [x, wh - 0.02, r - 0.1], 0.07, 0.07, P.cedarBeam, Q);
 
       // ---- the roof: bundles of reed from the eaves to the ridge; looked at closely, the front slope is left off
@@ -108,8 +108,10 @@ export const ovalHouse: BuildingDef = {
     fire(b, [s * 0.5, 0.02, 2.7], 0.36);
     pit(b, [-s * 2.4, 0.02, 2.6], 0.55, P.fieldStone, maybe(b, 'lid', 0.5, false) ? P.wattle : undefined);
     if (maybe(b, 'pit2', 0.5)) pit(b, [-s * 3.7, 0.02, 3.9], 0.45, P.fieldStone, P.wattle);
-    b.lathe([[0.26, 0], [0.17, 0.14], [0.2, 0.22]], tint(P.terracotta, -0.03), { at: [-s * 1.0, 0.02, 1.4], segs: 8, ...Q });
-    b.cyl(0.16, 0.12, SHADE, { at: [-s * 1.0, 0.02, 1.4], segs: 6, ...Q });
+    b.loose(() => {
+      b.lathe([[0.26, 0], [0.17, 0.14], [0.2, 0.22]], tint(P.terracotta, -0.03), { at: [-s * 1.0, 0.02, 1.4], segs: 8, ...Q });
+      b.cyl(0.16, 0.12, SHADE, { at: [-s * 1.0, 0.02, 1.4], segs: 6, ...Q });
+    });
     quern(b, [s * 1.9, 0.02, 1.2], 0.6);
     for (let i = 0; i < 2; i++) jar(b, [-s * (1.9 + i * 0.6), 0.02, 0.5 + i * 0.1], 0.24, i ? P.terracotta : tint(P.mudBrickCanaan, 0.03));
 

@@ -47,7 +47,9 @@ export const marbleTemple: BuildingDef = {
       b.box(3.1, 0.4, 3.1, shade, { at: [s * 8.3, 7, 54] });
       spireStages(b, { w: 2.4, h: 3.2, stages: 4, top: 0.42, smooth: true, plan: slimPlan(2.4) }, 0, 4, white, [s * 8.3, 7.4, 54]);
       crown(b, 0.5, white, [s * 8.3, 10.55, 54], gold, 8);
-      for (let i = 0; i < 4; i++) b.cone(0.85, 5.2, P.leafDark, { at: [s * 10.4, 0.2, 12 + i * 7], segs: 6 });
+      b.lasting(() => {
+        for (let i = 0; i < 4; i++) b.cone(0.85, 5.2, P.leafDark, { at: [s * 10.4, 0.2, 12 + i * 7], segs: 6 });
+      });
     });
     b.box(14.4, 1.2, 1.6, white, { at: [0, 6.0, 54] });
     strokes(b, 9, 0.7, gold, [0, 6.25, 54.8], '+z', 16);
@@ -167,14 +169,16 @@ export const marbleTemple: BuildingDef = {
     b.box(16, 0.04, 12, tint(P.water, 0.04), { at: [-27, 0.5, 24], jitter: false });
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2;
-      b.cone(0.16, 2.2 + (i % 3) * 0.7, tint(P.water, 0.24), { at: [-27 + Math.sin(a) * 5.4, 0.5, 24 + Math.cos(a) * 4], segs: 4 });
+      b.loose(() => b.cone(0.16, 2.2 + (i % 3) * 0.7, tint(P.water, 0.24), { at: [-27 + Math.sin(a) * 5.4, 0.5, 24 + Math.cos(a) * 4], segs: 4 }));
     }
-    b.cone(0.4, 5.4, tint(P.water, 0.26), { at: [-27, 0.5, 24], segs: 6 });
+    b.loose(() => b.cone(0.4, 5.4, tint(P.water, 0.26), { at: [-27, 0.5, 24], segs: 6 }));
 
     // ---- the garden scenes: plain blocks beneath canopies
     for (const [x, z, w] of [[38.6, 4, 5], [38.6, -12, 6], [-38.6, -14, 6], [28, 26, 6]] as [number, number, number][]) {
       b.box(w, 0.6, w, P.rubble, { at: [x, 0, z] });
-      for (const [u, v, h] of [[-1.1, 0.3, 1.6], [0, -0.3, 1.9], [1.1, 0.4, 1.5]]) b.box(0.6, h, 0.5, pale, { at: [x + u, 0.6, z + v] });
+      b.lasting(() => {
+        for (const [u, v, h] of [[-1.1, 0.3, 1.6], [0, -0.3, 1.9], [1.1, 0.4, 1.5]]) b.box(0.6, h, 0.5, pale, { at: [x + u, 0.6, z + v] });
+      });
       const c = new Bag();
       for (const u of [-1, 1]) for (const v of [-1, 1]) c.box(x + u * w * 0.42 - 0.13, x + u * w * 0.42 + 0.13, 0.6, 3.6, z + v * w * 0.42 - 0.13, z + v * w * 0.42 + 0.13);
       c.put(b, white);
@@ -195,10 +199,12 @@ export const marbleTemple: BuildingDef = {
     for (const i of [1, 3]) car(b, 'modern', paint[i], [-38 + i * 5.4, 0.07, 49.4], 0);
     for (let i = 0; i < 2; i++) {
       const x = 18 + i * 8;
-      b.box(2.6, 2.9, 11, i ? P.shinkansenWhite : P.saffron, { at: [x, 0.5, 45] });
-      b.box(2.66, 1.0, 10.4, P.windowDark, { at: [x, 1.9, 45], jitter: false });
-      b.box(2.3, 1.4, 11.06, P.windowDark, { at: [x, 1.5, 45], jitter: false });
-      b.box(2.2, 0.55, 9, P.castIron, { at: [x, 0.07, 45] });
+      b.loose(() => {
+        b.box(2.6, 2.9, 11, i ? P.shinkansenWhite : P.saffron, { at: [x, 0.5, 45] });
+        b.box(2.66, 1.0, 10.4, P.windowDark, { at: [x, 1.9, 45], jitter: false });
+        b.box(2.3, 1.4, 11.06, P.windowDark, { at: [x, 1.5, 45], jitter: false });
+        b.box(2.2, 0.55, 9, P.castIron, { at: [x, 0.07, 45] });
+      });
       b.collider(2.8, 11, { at: [x, 0, 45] });
     }
     const lines = new Bag();

@@ -116,7 +116,7 @@ export const gatedTowers: BuildingDef = {
       m.turn([[2.6, 0], [2.6, 0.55], [2.3, 0.55], [2.3, 0.4], [0, 0.4]], 12, -17.6, 0.16, 15, P.concreteWhite);
       m.turn([[2.28, 0.44], [0, 0.44]], 12, -17.6, 0.16, 15, P.water);
       m.turn([[0.25, 0.4], [0.18, 1.3], [0.9, 1.5], [0, 1.55]], 8, -17.6, 0.16, 15, c.wall);
-      m.box(-28.8, -5.6, 0.16, 0.9, 8.0, 8.5, P.hedge);
+      m.lasting(() => m.box(-28.8, -5.6, 0.16, 0.9, 8.0, 8.5, P.hedge));
       m.floor(14.6, 31.2, -24.8, -4.6, 0.03, tint(P.dungFloor, 0.02)); // the site of the third tower
       // the wall all round, in panels
       for (const [x0, x1, z0, z1] of [[-31.9, -7.4, 25.5, 25.8], [7.4, 31.9, 25.5, 25.8], [-31.9, 31.9, -25.9, -25.6], [-31.9, -31.6, -25.6, 25.5], [31.6, 31.9, -25.6, 25.5]]) m.box(x0, x1, 0, 2.3, z0, z1, c.wall);
@@ -131,16 +131,18 @@ export const gatedTowers: BuildingDef = {
       m.floor(x0 + 0.4, x1 - 0.4, z0 + 0.4, z1 - 0.4, POD + 0.015, P.cementPatch);
       m.box(x0 + 1, x1 - 1, 0, POD - 0.7, z0 + 0.6, z0 + 9, P.cementPatch, { top: false });
       for (let i = 0; i <= 8; i++) for (const z of [z1 - 0.6, z1 - 6]) m.box(x0 + 0.3 + (i * (x1 - x0 - 1)) / 8, x0 + 0.7 + (i * (x1 - x0 - 1)) / 8, 0, POD - 0.7, z - 0.3, z + 0.3, P.rccGrey, { top: false });
-      // parked cars, as plain shapes
-      const cols = [P.cladWhite, P.steel, 0x3a3f45, P.cladRed, P.cladWhite, P.cladBlue];
-      for (let i = 0; i < 13; i++) {
-        if (trait(b, `c${i}`) > 0.5) continue;
-        const x = x0 + 2.4 + i * 3.1, cc = cols[Math.floor(trait(b, `cc${i}`) * 6)];
-        m.box(x - 0.85, x + 0.85, 0.25, 0.85, -4.6, -0.6, cc, { under: true });
-        m.taper(x - 0.8, x + 0.8, 0.85, 1.42, -3.9, -1.5, 0.18, P.slate);
-      }
+      m.loose(() => {
+        // parked cars, as plain shapes
+        const cols = [P.cladWhite, P.steel, 0x3a3f45, P.cladRed, P.cladWhite, P.cladBlue];
+        for (let i = 0; i < 13; i++) {
+          if (trait(b, `c${i}`) > 0.5) continue;
+          const x = x0 + 2.4 + i * 3.1, cc = cols[Math.floor(trait(b, `cc${i}`) * 6)];
+          m.box(x - 0.85, x + 0.85, 0.25, 0.85, -4.6, -0.6, cc, { under: true });
+          m.taper(x - 0.8, x + 0.8, 0.85, 1.42, -3.9, -1.5, 0.18, P.slate);
+        }
+      });
       for (const x of [-26, -9, 7]) m.box(x - 0.8, x + 0.8, POD - 0.8, POD - 0.72, -2.6, -2.4, P.windowLit, { under: true });
-      for (const [a, d] of [[-30, -11], [-7.6, 11.6]]) m.box(a, d, POD, POD + 0.75, 0.3, 1.0, P.hedge);
+      for (const [a, d] of [[-30, -11], [-7.6, 11.6]]) m.lasting(() => m.box(a, d, POD, POD + 0.75, 0.3, 1.0, P.hedge));
     });
     for (const x of [-26, -9, 7]) b.light([x, 0, 0], 4.5, 0xe8f2ff);
 
@@ -162,8 +164,10 @@ export const gatedTowers: BuildingDef = {
         m.box(-w / 2 + 0.55, -2.4, f * FH, (f + 1) * FH - 0.2, d / 2 - 0.5, d / 2 - 0.25, P.brickOrange, { top: false });
         if (f < 2) m.box(w / 2 - 0.45, w / 2 - 0.2, f * FH, (f + 1) * FH - 0.2, -d / 2 + 0.6, d / 2 - 0.6, P.brickOrange, { top: false });
       }
-      m.turn([[2.0, 0], [1.1, 0.8], [0, 1.5]], 8, -4.6, 0, 8, P.riverSand);
-      m.box(1.5, 4.2, 0, 1.1, 7.4, 8.8, P.brickOrange);
+      m.loose(() => {
+        m.turn([[2.0, 0], [1.1, 0.8], [0, 1.5]], 8, -4.6, 0, 8, P.riverSand);
+        m.box(1.5, 4.2, 0, 1.1, 7.4, 8.8, P.brickOrange);
+      });
     }));
 
     // ---- the clubhouse and its pool
@@ -180,7 +184,7 @@ export const gatedTowers: BuildingDef = {
       m.turn([[2.2, 0], [2.2, 0.9], [2.45, 1.5], [2.1, 2.6], [1.1, 3.5], [0.15, 4.1], [0, 5.0]], 12, (x0 + x1) / 2, 4.6, (z0 + z1) / 2, c.stripe);
       m.box(17, 28.4, 0, 0.35, 15.6, 21.8, P.dholpurBeige);
       m.floor(17.6, 27.8, 16.2, 21.2, 0.37, P.water);
-      m.box(16.6, 28.8, 0, 0.9, 22.6, 23.1, P.hedge);
+      m.lasting(() => m.box(16.6, 28.8, 0, 0.9, 22.6, 23.1, P.hedge));
     });
     b.light([23, 0, 14.4], 4, 0xffe2b0);
 

@@ -171,9 +171,11 @@ export const taipingPalace: BuildingDef = {
     }
     b.box(0.18, 0.2, 12.2, P.tungOilWood, { at: [hx, 5.2, -10] });
     // bamboo scaffolding and a stack of timber
-    for (const z of [-16.4, -12, -7.6, -3.6]) b.cyl(0.05, 6.0, P.bamboo, { at: [hx - 2.4, 0, z], segs: 4 });
-    for (const y of [2.0, 4.0]) b.box(0.08, 0.08, 13.0, P.bamboo, { at: [hx - 2.4, y, -10] });
-    for (let i = 0; i < 4; i++) b.log(0.14, 5.0, P.tungOilWood, { at: [11.0, i < 3 ? 0 : 0.26, -12.6 + (i < 3 ? i * 0.3 : 0.15)], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (const z of [-16.4, -12, -7.6, -3.6]) b.cyl(0.05, 6.0, P.bamboo, { at: [hx - 2.4, 0, z], segs: 4 });
+      for (const y of [2.0, 4.0]) b.box(0.08, 0.08, 13.0, P.bamboo, { at: [hx - 2.4, y, -10] });
+    });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.14, 5.0, P.tungOilWood, { at: [11.0, i < 3 ? 0 : 0.26, -12.6 + (i < 3 ? i * 0.3 : 0.15)], axis: 'z', segs: 6 }); });
     b.collider(4.6, 13, { at: [hx, 0, -10] });
 
     // ------------------------------------------------ the rear hall: two storeys, a gallery under a pent eave

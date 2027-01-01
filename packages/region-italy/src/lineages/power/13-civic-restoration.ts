@@ -66,7 +66,9 @@ export const civicRestoration: BuildingDef = {
     b.box(2.4, 0.25, 2.4, P.steel, { at: [x0 + 1.4, h + 2.5, z0 - 1.4] });
     // the way round to the courtyard gate
     pave(b, 2.6, 19, 5.5, (COURT.z0 + PAL.zf) / 2 - 2, mix(P.travertine, P.paving, 0.3));
-    b.box(3, 1.6, 0.1, P.cladRed, { at: [PORTAL_X + 4.2, 1.0, PAL.zf + 0.32], jitter: false }); // museum banner
+    b.loose(() => {
+      b.box(3, 1.6, 0.1, P.cladRed, { at: [PORTAL_X + 4.2, 1.0, PAL.zf + 0.32], jitter: false }); // museum banner
+    });
 
     palaceColliders(b, true);
     lordsColliders(b);
