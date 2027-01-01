@@ -1424,7 +1424,7 @@ and there a stretch still stands tall. The builder works the rest out from the p
 - A small piece (under 4 m in plan) goes whole where the wall under it has broken down below its
   foot, so a window frame is never left cut in half.
 - A low broad solid on the ground (a platform, a podium, a terrace, a flight of steps: at most 1.7 m
-  high and 2.5 m or more both ways) is not cut. Only walls break down.
+  high and 2.5 m or more both ways) is not cut, and a floor laid on it stays. Only walls break down.
 
 Two things the builder cannot guess, and you must say:
 

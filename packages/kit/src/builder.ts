@@ -288,10 +288,11 @@ function isBar(g: THREE.BufferGeometry): boolean {
 interface RuinNote { fate: 'fabric' | 'loose' | 'lasting'; group: number; roof: 'cover' | 'fill' | null }
 
 /**
- * How much of a piece's surface stands upright (within about 68° of it), from 0 to 1. A wall is nearly
- * all upright; a roof covering, whatever it was built with, is nearly all slope.
+ * How much of a piece's surface stands upright (within about 68° of it), from 0 to 1, and how much
+ * surface it has in all. A wall is nearly all upright; a roof covering, whatever it was built with, is
+ * nearly all slope; a set of rafters has very little surface for the room it takes up.
  */
-function uprightShare(g: THREE.BufferGeometry): number {
+function uprightShare(g: THREE.BufferGeometry): { upright: number; area: number } {
   const p = g.attributes.position.array as Float32Array;
   let up = 0, all = 0;
   for (let i = 0; i + 8 < p.length; i += 9) {
@@ -301,7 +302,7 @@ function uprightShare(g: THREE.BufferGeometry): number {
     all += area;
     if (Math.abs(ny) <= 0.38 * area) up += area;
   }
-  return all > 0 ? up / all : 1;
+  return { upright: all > 0 ? up / all : 1, area: all / 2 };
 }
 
 /** A piece narrower than this in plan goes whole when what it stood on has gone. */
@@ -1372,6 +1373,7 @@ export class Builder {
    *
    * - Loose pieces go. Lasting ones stand whole, if they stand on the ground or on a platform.
    * - A low broad solid on the ground (a platform, a podium, steps) is not cut: only walls break down.
+   *   A floor laid on one stays with it.
    * - Upstairs, floors and flat roofs go, and so do roof coverings (whatever is nearly all slope) and
    *   long timbers that do not stand upright. Whatever else is upstairs stays only if something that still stands carries it: a piece
    *   that stood on a floor, on a roof or on nothing goes with them. Nothing is left hanging in the air.
@@ -1379,12 +1381,12 @@ export class Builder {
    *   the wall under it has gone.
    */
   private markRuins(): void {
-    type Piece = { g: THREE.BufferGeometry; bb: THREE.Box3; note: RuinNote; small: boolean; mark: number; rests: boolean };
+    type Piece = { g: THREE.BufferGeometry; bb: THREE.Box3; glass: boolean; note: RuinNote; small: boolean; mark: number };
     const pieces: Piece[] = [];
     for (const kind of ['matte', 'glass'] as MatKind[]) {
       for (const g of this.buckets[kind]) {
         const bb = g.boundingBox!;
-        pieces.push({ g, bb, note: g.userData.ruin as RuinNote, small: Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) < RUIN_SMALL, mark: 0, rests: false });
+        pieces.push({ g, bb, glass: kind === 'glass', note: g.userData.ruin as RuinNote, small: Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) < RUIN_SMALL, mark: 0 });
       }
     }
     const cm = (v: number) => Math.max(-32000, Math.min(32000, Math.round(v * 100)));
@@ -1395,7 +1397,7 @@ export class Builder {
     const CELL = 4, grid = new Map<number, Piece[]>(), wide: Piece[] = [];
     const cells = (bb: THREE.Box3, m: number) => [Math.floor((bb.min.x - m) / CELL), Math.floor((bb.max.x + m) / CELL), Math.floor((bb.min.z - m) / CELL), Math.floor((bb.max.z + m) / CELL)];
     const carry = (p: Piece) => {
-      const [x0, x1, z0, z1] = cells(p.bb, 0);
+      const [x0, x1, z0, z1] = cells(p.bb, 0.7);
       if ((x1 - x0 + 1) * (z1 - z0 + 1) > 64) { wide.push(p); return; }
       for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
         const k = x * 8192 + z, list = grid.get(k);
@@ -1408,13 +1410,26 @@ export class Builder {
       const ok = (q: Piece) => {
         if (q === p || q.bb.min.y > foot - 0.02 || q.bb.max.y < foot - 0.35) return false;
         if (massOnly && q.mark !== RUIN_MASS) return false;
-        if (!p.small) return q.bb.min.x < p.bb.max.x + 0.3 && q.bb.max.x > p.bb.min.x - 0.3 && q.bb.min.z < p.bb.max.z + 0.3 && q.bb.max.z > p.bb.min.z - 0.3;
         if (q.note.roof === 'fill') return false;
         const inX = Math.min(cx - q.bb.min.x, q.bb.max.x - cx), inZ = Math.min(cz - q.bb.min.z, q.bb.max.z - cz);
         if (inX < -0.45 || inZ < -0.45) return false;
         // at one of its faces, or on its wall head; deep inside it stood on a floor or a roof, which is gone
         return Math.min(inX, inZ) < 0.6 || ((q.small || q.mark === RUIN_MASS) && foot > q.bb.max.y - 0.35);
       };
+      if (!p.small) {
+        // a large piece is carried where its foot is: most of the points it stands on must have something under them
+        const pos = p.g.attributes.position.array as Float32Array, n = pos.length / 3, step = Math.max(1, Math.floor(n / 400));
+        let feet = 0, held = 0;
+        for (let i = 0; i < n; i += step) {
+          if (pos[i * 3 + 1] > foot + 0.12) continue;
+          const vx = pos[i * 3], vz = pos[i * 3 + 2];
+          const holds = (q: Piece) => q !== p && q.bb.min.y < foot - 0.02 && q.bb.max.y > foot - 0.35 && (!massOnly || q.mark === RUIN_MASS)
+            && vx > q.bb.min.x - 0.7 && vx < q.bb.max.x + 0.7 && vz > q.bb.min.z - 0.7 && vz < q.bb.max.z + 0.7;
+          feet++;
+          if (grid.get(Math.floor(vx / CELL) * 8192 + Math.floor(vz / CELL))?.some(holds) || wide.some(holds)) held++;
+        }
+        return held * 2 >= feet && held > 0;
+      }
       const [x0, x1, z0, z1] = cells(p.bb, 0.45);
       for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
         const list = grid.get(x * 8192 + z);
@@ -1423,18 +1438,31 @@ export class Builder {
       return wide.some(ok);
     };
 
-    const upstairs: Piece[] = [];
+    const upstairs: Piece[] = [], floors: Piece[] = [];
+    /** A roof covering built by hand (nearly all slope), or a spread of rafters or trusses: it goes with the roof. */
+    const loft = (p: Piece) => {
+      const { upright, area } = uprightShare(p.g), x = p.bb.max.x - p.bb.min.x, y = p.bb.max.y - p.bb.min.y, z = p.bb.max.z - p.bb.min.z;
+      return upright < 0.2 || (Math.min(x, z) > 0.5 && area < 0.25 * 2 * (x * y + y * z + z * x));
+    };
     for (const p of pieces) {
       const { bb, note } = p, h = bb.max.y - bb.min.y, upper = bb.min.y > RUIN_UPPER;
       if (note.fate === 'loose') p.mark = RUIN_GONE;
+      else if (p.glass) p.mark = RUIN_SLAB; // the glass is out, and carries nothing
       else if (note.fate === 'lasting') p.mark = RUIN_WHOLE;
-      else if (!p.small && h < 0.6 && bb.min.y > 0.6) p.mark = RUIN_SLAB;
+      else if (!p.small && h < 0.6 && bb.min.y > 0.6) floors.push(p);
       else if (!upper) {
         const mass = bb.min.y < 0.3 && bb.max.y <= 1.7 && Math.min(bb.max.x - bb.min.x, bb.max.z - bb.min.z) >= 2.5;
         p.mark = mass ? RUIN_MASS : standing(p);
         carry(p);
-      } else if (note.roof === 'cover' || isBar(p.g) || uprightShare(p.g) < 0.2) p.mark = RUIN_SLAB;
+      } else if (note.roof === 'cover' || isBar(p.g) || loft(p)) p.mark = RUIN_SLAB;
       else upstairs.push(p);
+    }
+    // a floor laid on a solid platform stays with it; one that spanned a room has fallen in
+    for (const p of floors.sort((a, b) => a.bb.min.y - b.bb.min.y)) {
+      const on = (q: Piece) => q.mark === RUIN_MASS && q.bb.max.y > p.bb.min.y - 0.35 && q.bb.max.y < p.bb.min.y + 0.06
+        && q.bb.min.x < p.bb.min.x + 0.6 && q.bb.max.x > p.bb.max.x - 0.6 && q.bb.min.z < p.bb.min.z + 0.6 && q.bb.max.z > p.bb.max.z - 0.6;
+      if (p.bb.max.y <= 2.2 && pieces.some(on)) { p.mark = RUIN_MASS; carry(p); }
+      else p.mark = RUIN_SLAB;
     }
     // from the lowest up, so that what carries a piece has been settled before it
     upstairs.sort((a, b) => a.bb.min.y - b.bb.min.y);
