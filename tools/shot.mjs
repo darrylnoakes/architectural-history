@@ -117,7 +117,7 @@ try {
   if (lineage === 'extra') {
     const views = (viewArg ?? 'iso,front').split(',');
     for (const view of views) {
-      const r = await shoot({ extra: which, view, seed, ...more }, `${which}-${view}.png`, { width: 1000, height: 750 });
+      const r = await shoot({ extra: which, view, seed, ...more }, `${which}-${view}${flags.ruin ? '-ruin' : ''}.png`, { width: 1000, height: 750 });
       console.log(r.path);
       if (view === views[0] && r.info) console.log('  ' + r.info.join('\n  '));
     }

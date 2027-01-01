@@ -29,6 +29,7 @@ if (!region) {
 const GONE = -32768;
 const SLAB = -32767;
 const WHOLE = 32767;
+const MASS = 32766;
 
 function meshes(b: Built): THREE.Mesh[] {
   const out: THREE.Mesh[] = [];
@@ -41,7 +42,7 @@ function meshes(b: Built): THREE.Mesh[] {
 
 /** Triangles by fate, and the order-free sum. */
 function tally(b: Built) {
-  let tris = 0, loose = 0, slab = 0, lasting = 0, small = 0, sum = 0;
+  let tris = 0, loose = 0, slab = 0, lasting = 0, mass = 0, small = 0, sum = 0;
   for (const m of meshes(b)) {
     const pos = m.geometry.attributes.position.array as Float32Array;
     const col = m.geometry.attributes.color.array as Float32Array;
@@ -53,6 +54,7 @@ function tally(b: Built) {
       if (z === GONE) loose += 1 / 3;
       else if (z === SLAB) slab += 1 / 3;
       else if (z === WHOLE) lasting += 1 / 3;
+      else if (z === MASS) mass += 1 / 3;
       else if (z > 0) small += 1 / 3;
       // one number per corner from its place (to the millimetre) and colour, summed
       let h = 2166136261;
@@ -61,7 +63,7 @@ function tally(b: Built) {
       sum = (sum + (h >>> 0)) % 4294967296;
     }
   }
-  return { tris: Math.round(tris), loose: Math.round(loose), slab: Math.round(slab), lasting: Math.round(lasting), small: Math.round(small), sum };
+  return { tris: Math.round(tris), loose: Math.round(loose), slab: Math.round(slab), lasting: Math.round(lasting), mass: Math.round(mass), small: Math.round(small), sum };
 }
 
 function pieces(b: Built) {
@@ -74,7 +76,7 @@ function pieces(b: Built) {
       const v = new THREE.Vector3();
       for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
       const z = ruin[p.start * 3 + 2];
-      const fate = z === GONE ? 'gone' : z === SLAB ? 'slab, gone' : z === WHOLE ? 'whole' : z > 0 ? `small, foot ${(z / 100).toFixed(2)}` : `fabric, foot ${(Math.max(0, -z - 1) / 100).toFixed(2)}`;
+      const fate = z === GONE ? 'gone' : z === SLAB ? 'slab, gone' : z === WHOLE ? 'whole' : z === MASS ? 'mass, not cut' : z > 0 ? `small, foot ${(z / 100).toFixed(2)}` : `fabric, foot ${(Math.max(0, -z - 1) / 100).toFixed(2)}`;
       const s = box.getSize(new THREE.Vector3());
       rows.push(
         `${String(p.count / 3).padStart(5)} tris  ${s.x.toFixed(1).padStart(5)} × ${s.y.toFixed(1).padStart(5)} × ${s.z.toFixed(1).padStart(5)}  y ${box.min.y.toFixed(2).padStart(6)}..${box.max.y.toFixed(2).padStart(6)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  ${m.userData.kind}  ${fate}`,
@@ -98,7 +100,7 @@ for (const lineage of region.lineages) {
       }
       const t = tally(built);
       console.log(
-        `${lineage.id}/${def.id} v${variant}  ${t.tris} tris  loose ${t.loose}  slab ${t.slab}  lasting ${t.lasting}  small ${t.small}  sum ${t.sum.toString(16).padStart(8, '0')}`,
+        `${lineage.id}/${def.id} v${variant}  ${t.tris} tris  loose ${t.loose}  slab ${t.slab}  lasting ${t.lasting}  mass ${t.mass}  small ${t.small}  sum ${t.sum.toString(16).padStart(8, '0')}`,
       );
     }
   }
