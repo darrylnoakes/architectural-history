@@ -200,10 +200,12 @@ export const locanda: BuildingDef = {
     b.box(0.2, 0.22, rLen, dark, { at: [-XO + 3.0, 3.0, rz] });
     tiledShed(b, 3.4, rLen, 1.2, tile, { at: [-XO + 1.7, 3.1, rz], high: '-x' });
     // a cart and barrels under it
-    b.group({ at: [-XO + 1.7, 0, 0.5] }, () => {
-      b.box(1.5, 0.5, 2.6, wood, { at: [0, 0.75, 0] });
-      b.sym((s) => b.log(0.6, 0.1, dark, { at: [s * 0.82, 0, 0], segs: 10 }));
-      b.sym((s) => b.beam([s * 0.35, 0.8, 1.3], [s * 0.3, 0.05, 3.0], 0.09, 0.09, wood));
+    b.loose(() => {
+      b.group({ at: [-XO + 1.7, 0, 0.5] }, () => {
+        b.box(1.5, 0.5, 2.6, wood, { at: [0, 0.75, 0] });
+        b.sym((s) => b.log(0.6, 0.1, dark, { at: [s * 0.82, 0, 0], segs: 10 }));
+        b.sym((s) => b.beam([s * 0.35, 0.8, 1.3], [s * 0.3, 0.05, 3.0], 0.09, 0.09, wood));
+      });
     });
     for (const [x, z] of [[-XO + 1.0, -3.2], [-XO + 1.7, -3.6], [-XO + 1.2, -4.3]] as const) barrel(b, [x, 0, z]);
 

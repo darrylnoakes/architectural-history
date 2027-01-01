@@ -80,8 +80,10 @@ export const palmMosque: BuildingDef = {
     datePalm(b, 7.5, [7.2, 0.05, 4.6]);
     datePalm(b, 5.6, [8.3, 0.05, 6.1]);
     // a ladder to the roof, for the call to prayer
-    b.sym((s) => b.beam([-9.7 + s * 0.25, 0, HZ + 2.3], [-9.7 + s * 0.25, H + 0.9, HZ + 0.72], 0.09, 0.09, P.palmLog));
-    for (let i = 1; i < 9; i++) b.box(0.55, 0.06, 0.08, P.palmLog, { at: [-9.7, i * 0.5, HZ + 2.3 - i * 0.165] });
+    b.loose(() => b.sym((s) => b.beam([-9.7 + s * 0.25, 0, HZ + 2.3], [-9.7 + s * 0.25, H + 0.9, HZ + 0.72], 0.09, 0.09, P.palmLog)));
+    b.loose(() => {
+      for (let i = 1; i < 9; i++) b.box(0.55, 0.06, 0.08, P.palmLog, { at: [-9.7, i * 0.5, HZ + 2.3 - i * 0.165] });
+    });
     donkey(b, [6.6, 0, FZ + 1.6], -1.3, { panniers: true });
 
     // ---- supports, drawn last: trunks and old columns, then piers and arches

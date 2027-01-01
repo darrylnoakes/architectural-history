@@ -132,7 +132,9 @@ export const archaicCitadel: BuildingDef = {
 
     // ---------------------------------------------------------- a storehouse and an altar
     range(b, 13, -9, 6, 9, 3.4, { ridge: 'z', doors: ['-x'] });
-    for (const [x, z] of [[12, 1.2], [14, 1.6], [13, 3.2]] as const) b.cyl(0.4, 1.1, P.terracotta, { at: [x, 0, z], rTop: 0.25, segs: 7 }); // storage jars
+    b.loose(() => {
+      for (const [x, z] of [[12, 1.2], [14, 1.6], [13, 3.2]] as const) b.cyl(0.4, 1.1, P.terracotta, { at: [x, 0, z], rTop: 0.25, segs: 7 }); // storage jars
+    });
     b.box(2.0, 1.1, 1.2, tufaC, { at: [6, 0, 8] });
     b.box(2.3, 0.2, 1.5, tufaB, { at: [6, 1.1, 8] });
 

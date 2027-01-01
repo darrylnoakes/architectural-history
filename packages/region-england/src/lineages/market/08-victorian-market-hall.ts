@@ -161,8 +161,10 @@ export const victorianMarketHall: BuildingDef = {
     }
 
     // stalls glimpsed inside through the glass
-    for (const x of [-5.5, -2, 2, 5.5]) {
-      b.box(2.2, 0.9, D - 5, tint(P.pine, -0.05), { at: [x, 0.5, -0.5] });
-    }
+    b.loose(() => {
+      for (const x of [-5.5, -2, 2, 5.5]) {
+        b.box(2.2, 0.9, D - 5, tint(P.pine, -0.05), { at: [x, 0.5, -0.5] });
+      }
+    });
   },
 };

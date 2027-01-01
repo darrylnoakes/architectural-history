@@ -55,9 +55,11 @@ export const smallRoundhouses: BuildingDef = {
     if (three) roundhouse(b, 7.2, 2.6, 2.3, t + b.range(-0.2, 0.2), tint(thatch, -0.03));
 
     // hearth smoke stains and a woodpile against the main house
-    for (let i = 0; i < 4; i++) {
-      b.log(0.12, 1.6, P.bark, { at: [-3.9, i < 3 ? 0 : 0.22, 2.6 + (i % 3) * 0.25 - (i === 3 ? -0.12 : 0)], axis: 'z', segs: 6 });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) {
+        b.log(0.12, 1.6, P.bark, { at: [-3.9, i < 3 ? 0 : 0.22, 2.6 + (i % 3) * 0.25 - (i === 3 ? -0.12 : 0)], axis: 'z', segs: 6 });
+      }
+    });
 
     // four-post granary on the back right
     b.group({ at: [10, 0, -4.2], rotY: b.range(-0.2, 0.2) }, () => {
@@ -75,12 +77,14 @@ export const smallRoundhouses: BuildingDef = {
       b.panel(0.6, 0.75, P.oakDark, { at: [0, 1.35, 0.9], facing: '+z' });
       thickPyramid(b, 2.6, 2.6, 1.55, 0.22, thatch, [0, 2.2, 0]);
       // ladder
-      bar(b, [-0.25, 0, 2.0], [-0.25, 1.3, 1.05], 0.06, P.oakSilver);
-      bar(b, [0.25, 0, 2.0], [0.25, 1.3, 1.05], 0.06, P.oakSilver);
-      for (let i = 1; i <= 3; i++) {
-        const f = i / 4;
-        b.box(0.5, 0.05, 0.05, P.oakSilver, { at: [0, 1.3 * f, 2.0 - 0.95 * f] });
-      }
+      b.loose(() => {
+        bar(b, [-0.25, 0, 2.0], [-0.25, 1.3, 1.05], 0.06, P.oakSilver);
+        bar(b, [0.25, 0, 2.0], [0.25, 1.3, 1.05], 0.06, P.oakSilver);
+        for (let i = 1; i <= 3; i++) {
+          const f = i / 4;
+          b.box(0.5, 0.05, 0.05, P.oakSilver, { at: [0, 1.3 * f, 2.0 - 0.95 * f] });
+        }
+      });
     });
 
     // hurdle pen behind the main house, with a gap for a gate
@@ -98,6 +102,6 @@ export const smallRoundhouses: BuildingDef = {
     // quern stone and a water pot by the second house
     b.cyl(0.3, 0.22, P.gritstone, { at: [3.6, 0, 1.2], segs: 8 });
     b.cyl(0.28, 0.12, P.gritstone, { at: [3.6, 0.22, 1.2], segs: 8 });
-    b.lathe([[0.01, 0], [0.18, 0.05], [0.24, 0.3], [0.14, 0.5], [0.16, 0.55]], P.mud, { at: [4.2, 0, 1.5], segs: 8 });
+    b.loose(() => b.lathe([[0.01, 0], [0.18, 0.05], [0.24, 0.3], [0.14, 0.5], [0.16, 0.55]], P.mud, { at: [4.2, 0, 1.5], segs: 8 }));
   },
 };

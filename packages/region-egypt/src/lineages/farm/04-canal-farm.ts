@@ -54,7 +54,7 @@ export const canalFarm: BuildingDef = {
       const S = new Soup();
       const [a, c] = m.lim(-13.8, -6.8);
       S.quad([a, 2.42, -0.8], [c, 2.42, -0.8], [c, 2.2, 1.5], [a, 2.2, 1.5]).quad([a, 2.36, -0.8], [c, 2.36, -0.8], [c, 2.14, 1.5], [a, 2.14, 1.5]).quad([a, 2.2, 1.5], [c, 2.2, 1.5], [c, 1.98, 1.52], [a, 1.98, 1.52]);
-      S.add(b, P.reedMat);
+      b.loose(() => S.add(b, P.reedMat));
       for (const x of [-13.6, -10.3, -7.0]) b.cyl(0.07, 2.16, P.palmLog, { at: m.p(x, 0, 1.4), segs: 5, ...Q });
       stalks(b, m.p(-11.6, house.roof, -3.4), 3.0, 6, tint(P.caneGreen, -0.06), 0.1);
       if (maybe(b, 'roof', 0.6)) sacks(b, m, -5.6, -4.2, house.roof, 2, 1, P.wheatStubble);
@@ -62,8 +62,8 @@ export const canalFarm: BuildingDef = {
       jar(b, m.p(-2.0, 0, -0.35), 0.25, P.mudBrickPale, 1.4);
       oven(b, m.p(-0.2, 0, 0.8), 0.55, m.r(0.4), tint(P.mudBrickEgypt, -0.05), true);
       // the paraffin lamp by the door
-      m.box(-3.15, -2.95, 2.0, 2.26, -0.8, -0.6, P.windowLit);
-      m.box(-3.2, -2.9, 2.26, 2.34, -0.86, -0.56, P.iron);
+      b.loose(() => m.box(-3.15, -2.95, 2.0, 2.26, -0.8, -0.6, P.windowLit));
+      b.loose(() => m.box(-3.2, -2.9, 2.26, 2.34, -0.86, -0.56, P.iron));
       b.light(m.p(-3.2, 0, 0.2), 3, 0xffb060);
       if (b.since(1935)) handPump(b, m.p(1.2, 0, -0.2), m.r(0.3), { color: P.castIron, apron: false });
     });
@@ -99,9 +99,11 @@ export const canalFarm: BuildingDef = {
     birds(b, m, ([[-15.6, 0.6, 1], [-15.2, 1.6, 2.4], [-15.9, 2.4, 0.2]] as [number, number, number][]).slice(0, 1 + Math.floor(trait(b, 'geese') * 2.99)), 0.05, 0.55, 0xe2ddd0);
 
     // ---- the plough, lying by the house: a beam, a sole with an iron tip, a handle
-    b.beam(m.p(3.0, 0.18, 2.9), m.p(-0.6, 0.35, 3.0), 0.11, 0.11, P.palmLog, Q);
-    b.beam(m.p(3.5, 0.08, 2.9), m.p(2.4, 0.12, 2.9), 0.16, 0.12, P.oakDark, Q);
-    b.beam(m.p(2.9, 0.15, 2.9), m.p(3.5, 1.05, 2.9), 0.08, 0.08, P.palmLog, Q);
+    b.loose(() => {
+      b.beam(m.p(3.0, 0.18, 2.9), m.p(-0.6, 0.35, 3.0), 0.11, 0.11, P.palmLog, Q);
+      b.beam(m.p(3.5, 0.08, 2.9), m.p(2.4, 0.12, 2.9), 0.16, 0.12, P.oakDark, Q);
+      b.beam(m.p(2.9, 0.15, 2.9), m.p(3.5, 1.05, 2.9), 0.08, 0.08, P.palmLog, Q);
+    });
 
     // ---- the light railway, a wagon of cane and a pile waiting
     const X = 6.2, R = new Soup(), T = new Soup();
@@ -114,8 +116,8 @@ export const canalFarm: BuildingDef = {
     V.box(-0.62, 0.62, 0.55, 0.68, -1.4, 1.4);
     for (const z of [-1.3, 1.24]) for (const e of [1, -1]) V.box(e * 0.56 - 0.04, e * 0.56 + 0.04, 0.68, 1.6, z, z + 0.08);
     for (const z of [-0.85, 0.85]) for (const e of [1, -1]) I.wheel(e * 0.34, 0.38, z, 0.2, 0.07, 6);
-    V.add(b, P.oakDark, m.p(X, 0, wz));
-    I.add(b, P.castIron, m.p(X, 0, wz));
+    b.loose(() => V.add(b, P.oakDark, m.p(X, 0, wz)));
+    b.loose(() => I.add(b, P.castIron, m.p(X, 0, wz)));
     canePile(b, m.p(X, 0.68, wz), 0, 1.0, 2.9, 0.85);
     canePile(b, m.p(3.9, 0.05, -5.6), 0.2, 1.6, 2.6, 0.7);
     if (trait(b, 'cook') < 0.4) fire(b, m.p(3.9, 0.05, 2.4), 0.28);

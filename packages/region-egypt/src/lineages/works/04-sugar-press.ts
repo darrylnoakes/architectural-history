@@ -62,7 +62,7 @@ export const sugarPress: BuildingDef = {
     b.box(1.5, 7.6, 1.5, brick, { at: [1.4, 0, -13.2] }); boxes(b, [[1.4, 7.2, -13.2, 1.8, 0.25, 1.8], [1.4, 7.6, -13.2, 1.2, 0.05, 1.2]], tint(brick, -0.06)); b.box(0.9, 0.04, 0.9, DARK, { at: [1.4, 7.66, -13.2], ...STILL });
     smoke(b, [1.4, 7.8, -13.2], 0.7, 0x8d8880, 5, 0.2, 0.16);
     // the cutting floor at the left-hand end; strained juice in jars; ladles
-    const C = new Bag(); caneStack(C, -12.8, -7.6, 3.0, 1.6, 0.8); C.put(b, cane);
+    const C = new Bag(); caneStack(C, -12.8, -7.6, 3.0, 1.6, 0.8); b.loose(() => C.put(b, cane));
     boxes(b, [[-12.4, 0.05, -10.4, 2.6, 0.5, 0.6]], P.oakSilver);
     pots(b, [...grid(3.4, 6.6, 5, -13.7, -12.5, 2, 0.05, 0.05)], [[0.12, 0], [0.32, 0.4], [0.3, 0.75], [0.18, 0.9], [0.22, 1.0], [0, 0.92]], P.terracotta, { n: 7 });
     pots(b, [[4.4, 0.05, -9.4], [5.4, 0.05, -9.2]], [[0.55, 0], [0.7, 0.7], [0.6, 0.72], [0.55, 0.5], [0, 0.5]], P.coppi, { n: 10 });
@@ -102,12 +102,12 @@ export const sugarPress: BuildingDef = {
     pots(b, cs, cone, P.terracotta, { n: 6, vary: 0.02 }); pots(b, cs.map(([x, , z]) => [x, 0.04, z]), jar, tint(P.terracotta, -0.07), { n: 5, vary: 0 });
     const RK = new Bag();
     for (const x of [10.6, 12.3]) { for (const s of [-0.22, 0.3, 0.82]) RK.box(x + s, 1.02, -0.7, 0.07, 0.07, 14.6); for (let i = 0; i < 4; i++) RK.box(x + 0.3, 0, -7.6 + i * 4.6, 1.2, 1.03, 0.09); }
-    RK.put(b, P.oakSilver);
+    b.loose(() => b.loose(() => RK.put(b, P.oakSilver)));
     pots(b, grid(14.4, 14.9, 2, 1.5, 6.5, 7, 0.04, 0.04), [[0.24, 0], [0.05, 0.6], [0, 0.62]], P.white, { n: 7, ...STILL });
     b.light([12, 0, -5], 3, 0xffb060); b.collider(2.6, 14.6, { at: [11.75, 0, -0.7] });
 
     // ---- cane coming in, crushed cane (the fuel) going out
-    const S = new Bag(); caneStack(S, -11.4, 11.6, 5.0, 2.6, 1.5); caneStack(S, -6.2, 12.2, 4.0, 1.8, 1.0); S.put(b, cane);
+    const S = new Bag(); caneStack(S, -11.4, 11.6, 5.0, 2.6, 1.5); caneStack(S, -6.2, 12.2, 4.0, 1.8, 1.0); b.loose(() => S.put(b, cane));
     heap(b, 5.6, -2.0, 2.0, 1.5, bag, { sz: 0.8, n: 11 });
     camel(b, [6.0, 0.04, 8.6], -1.9, { load: cane }); donkey(b, [-2.2, 0.04, 9.4], 2.0, { panniers: cane });
     pots(b, [[14.6, 0.04, 10.4], [13.8, 0.04, 10.9], [14.8, 0.04, 11.5]], [[0.12, 0], [0.36, 0.45], [0.32, 0.8], [0.2, 0.95], [0.24, 1.05], [0, 1]], P.terracotta);

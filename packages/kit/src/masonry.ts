@@ -25,13 +25,23 @@ export function noise2(x: number, z: number, s: number): number {
   const m = (p: number, r: number, t: number) => p + (r - p) * t;
   return m(m(hash2(i, j, s), hash2(i + 1, j, s), a), m(hash2(i, j + 1, s), hash2(i + 1, j + 1, s), a), b);
 }
-/** The height at which a wall h high still stands at a point, in steps of a course. */
+/**
+ * The height at which a wall h high still stands at a point. A wall does not wear down like a stair: it
+ * stands in stretches, each a few metres long and level along its top, and drops by several courses where
+ * one stretch ends; here and there a stone or two is off the top.
+ */
 export function brokenAt(h: number, ruin: number, seed: number): (x: number, z: number) => number {
-  const r = Math.max(0, Math.min(1, ruin));
+  const r = Math.max(0, Math.min(1, ruin)), COURSE = 0.22;
   return (x, z) => {
     const n = noise2(x * 0.42, z * 0.42, seed) * 0.7 + noise2(x * 1.3, z * 1.3, seed + 5) * 0.3;
     const low = Math.min(h, 0.45 + 1.9 * n), high = h * (1 - r * (0.25 + 0.55 * (1 - n)));
-    return Math.max(0.3, Math.round((high + (low - high) * r) / 0.22) * 0.22);
+    // level stretches three courses apart
+    let y = Math.round((high + (low - high) * r) / (3 * COURSE)) * 3 * COURSE;
+    // and the odd stone missing from the top
+    const chip = hash2(Math.round(x * 1.7), Math.round(z * 1.7), seed + 11);
+    if (chip < 0.22) y -= COURSE;
+    else if (chip > 0.93) y -= 2 * COURSE;
+    return Math.max(0.3, Math.min(h, y));
   };
 }
 

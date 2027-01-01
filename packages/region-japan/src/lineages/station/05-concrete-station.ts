@@ -162,9 +162,11 @@ export const concreteStation: BuildingDef = {
       [8.8, 12.0, 15.2].forEach((u, i) => {
         wallRects(b, [[u, 0.2, 2.7, 2.5]], P.black, [0, 0, wzf], '+z', 0.07);
         wallRects(b, [[u, 1.5, 2.5, 1.1]], P.windowLit, [0, 0, wzf], '+z', 0.09);
-        b.beam([u, 2.95, wzf + 0.05], [u, 2.45, wzf + 1.15], 2.9, 0.06, aw[i]);
-        boxes(b, [[u - 0.3, 0.16, wzf + 0.55, 1.7, 0.7, 0.7]], P.sugiBoard);
-        boxes(b, [[u - 0.7, 0.86, wzf + 0.55, 0.5, 0.18, 0.5], [u + 0.1, 0.86, wzf + 0.55, 0.6, 0.12, 0.5]], [P.cream, P.doorRed, P.reed][i]);
+        b.loose(() => {
+          b.beam([u, 2.95, wzf + 0.05], [u, 2.45, wzf + 1.15], 2.9, 0.06, aw[i]);
+          boxes(b, [[u - 0.3, 0.16, wzf + 0.55, 1.7, 0.7, 0.7]], P.sugiBoard);
+          boxes(b, [[u - 0.7, 0.86, wzf + 0.55, 0.5, 0.18, 0.5], [u + 0.1, 0.86, wzf + 0.55, 0.6, 0.12, 0.5]], [P.cream, P.doorRed, P.reed][i]);
+        });
       });
     } else {
       wins([8.2, 10.3, 12.7, 15.1].map((u): R => [u, 1.35, 1.5, 1.9]), [0, 0, wzf], '+z', 2, 2);

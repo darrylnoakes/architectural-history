@@ -132,7 +132,7 @@ export const hanHouse: BuildingDef = {
     b.box(2.0, 1.7, 1.8, plaster, { at: [gr[0], 1.24, gr[1]] });
     b.panel(0.6, 0.7, tint(wood, -0.05), { at: [gr[0] + s * 0.4, 1.9, gr[1] - 0.9], facing: '-z', depth: 0.05 });
     b.curvedRoof(2.0, 1.8, 0.75, tile, { at: [gr[0], 2.94, gr[1]], form: 'xuanshan', ...han, overhang: 0.4, verge: 0.3 });
-    b.beam([gr[0] + s * 0.4, 0, gr[1] - 1.9], [gr[0] + s * 0.4, 1.9, gr[1] - 0.95], 0.4, 0.06, tint(wood, 0.1));
+    b.loose(() => { b.beam([gr[0] + s * 0.4, 0, gr[1] - 1.9], [gr[0] + s * 0.4, 1.9, gr[1] - 0.95], 0.4, 0.06, tint(wood, 0.1)); });
 
     // ---- the well: a square earth curb, two posts, a beam with the pulley and a little roof
     const wl: [number, number] = [s * 0.4, 3.6];

@@ -81,8 +81,10 @@ export const wallHouses: BuildingDef = {
         const xl = s > 0 ? e + 0.5 : g - 0.5;
         if (!open) { ladder(m, xl, [0.05, 1.0], [h + 0.75, Z.back + 0.1]); ladder(m, xl, [h + 0.3, Z.inn + 0.95], [WALK + 0.45, Z.inn + 0.05], 4); }
         for (let k = 0; k < 3; k++) pot(m, (s > 0 ? x1 - 0.7 : x0 + 0.7), 0.05, -1.9 + k * 0.75, 0.3, tint(P.terracotta, k * 0.02 - 0.03));
-        m.box(xl + s * 1.4 - 0.2, xl + s * 1.4 + 0.2, 0.05, 0.2, 2.5, 3.1, P.basaltGalilee);
-        if (i !== cut) m.floor((a + d) / 2 - 0.7, (a + d) / 2 + 0.6, 0.6, 2.2, h + 0.33, [P.barleyField, 0x8a5a4a, 0, 0x9aa05a][i] || P.barleyField);
+        m.loose(() => {
+          m.box(xl + s * 1.4 - 0.2, xl + s * 1.4 + 0.2, 0.05, 0.2, 2.5, 3.1, P.basaltGalilee);
+          if (i !== cut) m.floor((a + d) / 2 - 0.7, (a + d) / 2 + 0.6, 0.6, 2.2, h + 0.33, [P.barleyField, 0x8a5a4a, 0, 0x9aa05a][i] || P.barleyField);
+        });
       });
       // the row of pillars, and the front wall: a tall part before the side room, a low one with the door before the yard
       b.pillarRow(Z.face - Z.inn - 0.4, h, P.mizziLimestone, { at: [xp, 0.05, (Z.face + Z.inn) / 2], axis: 'z', n: 4, size: 0.4, between: i % 2 ? 'troughs' : 'wall', gaps: [1], lintel: 'timber', seed: i + 2 });

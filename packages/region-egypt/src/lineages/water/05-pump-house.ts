@@ -160,8 +160,10 @@ export const pumpHouse: BuildingDef = {
 
     // ---- coal: the heap, baskets, a plank to the barge
     const coal = tint(P.basaltBlack, -0.03);
-    b.lathe([[2.7, -0.05], [1.9, 0.75], [0.9, 1.25], [0.01, 1.4]], coal, { at: [8.2, 0, 2.6], segs: 9, ...J });
-    b.lathe([[1.6, -0.05], [0.9, 0.6], [0.01, 0.8]], coal, { at: [10.2, 0, 4.0], segs: 7, ...J });
+    b.loose(() => {
+      b.lathe([[2.7, -0.05], [1.9, 0.75], [0.9, 1.25], [0.01, 1.4]], coal, { at: [8.2, 0, 2.6], segs: 9, ...J });
+      b.lathe([[1.6, -0.05], [0.9, 0.6], [0.01, 0.8]], coal, { at: [10.2, 0, 4.0], segs: 7, ...J });
+    });
     for (const [x, z] of [[5.7, 4.6], [6.3, 5.0], [8.6, -7.6]] as const) basket(b, 0.32, [x, 0.05, z], P.reedMat, coal);
     b.beam([8.2, 0.12, -8.7], [8.2, -0.25, -12.4], 0.6, 0.08, P.palmLog, J);
     nileBoat(b, 'lateen', [5.0, WATER, -13.9], -Math.PI / 2, { len: 14, masts: 2, sail: false, load: coal });

@@ -535,30 +535,34 @@ export function palisade(b: Builder, x0: number, z0: number, x1: number, z1: num
 
 /** A flat parterre bed of clipped box hedging: an outline and a cross, on the ground, centred on (x, z). */
 export function parterre(b: Builder, x: number, z: number, w: number, d: number, o: { hedge?: number; fill?: number; scroll?: boolean } = {}): void {
-  const hedge = o.hedge ?? P.hedge;
-  const fill = o.fill ?? P.grass;
-  b.box(w, 0.06, d, fill, { at: [x, 0, z], jitter: false });
-  const t = 0.3;
-  const hh = 0.4;
-  b.box(w, hh, t, hedge, { at: [x, 0, z + d / 2 - t / 2] });
-  b.box(w, hh, t, hedge, { at: [x, 0, z - d / 2 + t / 2] });
-  b.box(t, hh, d, hedge, { at: [x + w / 2 - t / 2, 0, z] });
-  b.box(t, hh, d, hedge, { at: [x - w / 2 + t / 2, 0, z] });
-  if (o.scroll) {
-    // the curling embroidery of a parterre de broderie, reduced to a ring and four arcs
-    b.cyl(Math.min(w, d) * 0.22, 0.32, hedge, { at: [x, 0, z], segs: 10 });
-    b.cyl(Math.min(w, d) * 0.15, 0.34, fill, { at: [x, 0, z], segs: 10 });
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.beam([x + sx * w * 0.12, 0.15, z + sz * d * 0.38], [x + sx * w * 0.38, 0.15, z + sz * d * 0.12], 0.28, 0.32, hedge);
-  } else {
-    b.box(w, hh * 0.8, t * 0.8, hedge, { at: [x, 0, z] });
-    b.box(t * 0.8, hh * 0.8, d, hedge, { at: [x, 0, z] });
-  }
+  return b.lasting(() => {
+    const hedge = o.hedge ?? P.hedge;
+    const fill = o.fill ?? P.grass;
+    b.box(w, 0.06, d, fill, { at: [x, 0, z], jitter: false });
+    const t = 0.3;
+    const hh = 0.4;
+    b.box(w, hh, t, hedge, { at: [x, 0, z + d / 2 - t / 2] });
+    b.box(w, hh, t, hedge, { at: [x, 0, z - d / 2 + t / 2] });
+    b.box(t, hh, d, hedge, { at: [x + w / 2 - t / 2, 0, z] });
+    b.box(t, hh, d, hedge, { at: [x - w / 2 + t / 2, 0, z] });
+    if (o.scroll) {
+      // the curling embroidery of a parterre de broderie, reduced to a ring and four arcs
+      b.cyl(Math.min(w, d) * 0.22, 0.32, hedge, { at: [x, 0, z], segs: 10 });
+      b.cyl(Math.min(w, d) * 0.15, 0.34, fill, { at: [x, 0, z], segs: 10 });
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.beam([x + sx * w * 0.12, 0.15, z + sz * d * 0.38], [x + sx * w * 0.38, 0.15, z + sz * d * 0.12], 0.28, 0.32, hedge);
+    } else {
+      b.box(w, hh * 0.8, t * 0.8, hedge, { at: [x, 0, z] });
+      b.box(t * 0.8, hh * 0.8, d, hedge, { at: [x, 0, z] });
+    }
+  });
 }
 
 /** A clipped yew cone (if) for a formal garden. */
 export function topiary(b: Builder, x: number, z: number, h: number): void {
-  b.box(0.5, 0.4, 0.5, P.terracotta, { at: [x, 0, z] });
-  b.cone(h * 0.25, h, P.leafDark, { at: [x, 0.3, z], segs: 6 });
+  return b.lasting(() => {
+    b.box(0.5, 0.4, 0.5, P.terracotta, { at: [x, 0, z] });
+    b.cone(h * 0.25, h, P.leafDark, { at: [x, 0.3, z], segs: 6 });
+  });
 }
 
 /** Tegula-and-imbrex ribs (the cover tiles of Roman roofing) down both slopes of a gable whose ridge runs along X. */

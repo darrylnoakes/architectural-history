@@ -129,19 +129,23 @@ export const hostellerie: BuildingDef = {
     const sy = G + 0.6;
     b.beam([sx, sy, ZF + J], [sx, sy, ZF + 2.3], 0.06, 0.06, P.iron);
     b.beam([sx, sy - 0.7, ZF + J], [sx, sy - 0.02, ZF + 1.6], 0.04, 0.04, P.iron);
-    b.group({ at: [sx, sy - 1.05, ZF + 1.85] }, () => {
-      b.box(0.06, 1.1, 1.0, P.doorBlue, { at: [0, -0.05, 0] });
-      b.box(0.08, 0.06, 0.95, P.gold, { at: [0, 0.97, 0] });
-      b.sym((s) => {
-        b.blob(0.22, P.white, { at: [s * 0.05, 0.4, 0.05], stretch: [0.15, 0.7, 1.3], detail: 0 });
-        b.box(0.08, 0.32, 0.05, P.white, { at: [s * 0.05, 0.5, -0.22] });
-        b.box(0.08, 0.06, 0.12, P.cladYellow, { at: [s * 0.05, 0.8, -0.27] });
+    b.loose(() => {
+      b.group({ at: [sx, sy - 1.05, ZF + 1.85] }, () => {
+        b.box(0.06, 1.1, 1.0, P.doorBlue, { at: [0, -0.05, 0] });
+        b.box(0.08, 0.06, 0.95, P.gold, { at: [0, 0.97, 0] });
+        b.sym((s) => {
+          b.blob(0.22, P.white, { at: [s * 0.05, 0.4, 0.05], stretch: [0.15, 0.7, 1.3], detail: 0 });
+          b.box(0.08, 0.32, 0.05, P.white, { at: [s * 0.05, 0.5, -0.22] });
+          b.box(0.08, 0.06, 0.12, P.cladYellow, { at: [s * 0.05, 0.8, -0.27] });
+        });
+        b.sym((s) => b.box(0.02, 0.1, 0.02, P.iron, { at: [0, 1.0, s * 0.35] }));
       });
-      b.sym((s) => b.box(0.02, 0.1, 0.02, P.iron, { at: [0, 1.0, s * 0.35] }));
     });
     // a bush hung out on a pole: wine sold here
-    pole(b, [-1.5, G + 0.4, ZF + J], [-1.5, G + 0.6, ZF + 1.6], 0.04, P.oakDark);
-    b.blob(0.35, P.leafDark, { at: [-1.5, G + 0.15, ZF + 1.6], stretch: [1, 1.3, 1], detail: 0 });
+    b.loose(() => {
+      pole(b, [-1.5, G + 0.4, ZF + J], [-1.5, G + 0.6, ZF + 1.6], 0.04, P.oakDark);
+      b.blob(0.35, P.leafDark, { at: [-1.5, G + 0.15, ZF + 1.6], stretch: [1, 1.3, 1], detail: 0 });
+    });
 
     // ---------------- east range: chambers opening off two tiers of galleries
     const ez = (ZFI + ZS) / 2;
@@ -184,8 +188,8 @@ export const hostellerie: BuildingDef = {
     innWell(b, stone, timber);
     // the back corner: the dung heap and a stack of firewood
     ground(b, 4.7, ZS - ZB - 0.6, tint(P.earth, 0.02), [-7.55, (ZS + ZB + 0.6) / 2], 0.03);
-    b.blob(1.2, 0x6a5a3c, { at: [-7.8, 0, -8.0], stretch: [1.2, 0.45, 1.0], detail: 0 });
-    for (let i = 0; i < 6; i++) b.log(0.1, 1.4, P.bark, { at: [-6.2, i < 4 ? 0 : 0.2, -9.6 + (i % 4) * 0.22], segs: 5 });
+    b.loose(() => { b.blob(1.2, 0x6a5a3c, { at: [-7.8, 0, -8.0], stretch: [1.2, 0.45, 1.0], detail: 0 }); });
+    b.loose(() => { for (let i = 0; i < 6; i++) b.log(0.1, 1.4, P.bark, { at: [-6.2, i < 4 ? 0 : 0.2, -9.6 + (i % 4) * 0.22], segs: 5 }); });
     b.box(2.4, 0.6, 0.8, stone, { at: [-8.8, 0, -2.6], rotY: Math.PI / 2 });
     b.box(0.6, 0.04, 2.2, P.water, { at: [-8.8, 0.58, -2.6], mat: 'glass', jitter: false });
     cart(b, [-1.2, 0, -1.2], 2.4, P.oak);

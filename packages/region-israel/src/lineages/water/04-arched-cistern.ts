@@ -240,13 +240,15 @@ function patchAt(b: Builder, y: number, color: number): void {
 }
 
 function boat(b: Builder, x: number, z: number, r: number, color: number): void {
-  b.group({ at: [x, WATER - 0.08, z], rotY: r }, () => {
-    const H = new Bag(), I = new Bag(), L: V2[] = [[0, 1.5], [0.48, 0.8], [0.52, -0.6], [0.4, -1.3], [-0.4, -1.3], [-0.52, -0.6], [-0.48, 0.8]];
-    L.forEach(([u, v], i) => { const [p, q] = L[(i + 1) % L.length]; H.quad([u * 0.8, 0, v * 0.9], [p * 0.8, 0, q * 0.9], [p, 0.42, q], [u, 0.42, v]); });
-    I.sheet(L.map(([u, v]): V2 => [u * 0.9, v * 0.94]), 0.16);
-    H.put(b, color, J);
-    I.put(b, P.larch, J);
-    boxes(b, [[0, 0.16, 0.1, 0.92, 0.2, 0.26], [0, 0.16, -0.9, 0.84, 0.2, 0.26]], P.pine);
-    b.sym((s) => b.beam([s * 0.3, 0.45, 0], [s * 1.05, 0.12, 0.35], 0.05, 0.05, P.pine, J));
+  return b.loose(() => {
+    b.group({ at: [x, WATER - 0.08, z], rotY: r }, () => {
+      const H = new Bag(), I = new Bag(), L: V2[] = [[0, 1.5], [0.48, 0.8], [0.52, -0.6], [0.4, -1.3], [-0.4, -1.3], [-0.52, -0.6], [-0.48, 0.8]];
+      L.forEach(([u, v], i) => { const [p, q] = L[(i + 1) % L.length]; H.quad([u * 0.8, 0, v * 0.9], [p * 0.8, 0, q * 0.9], [p, 0.42, q], [u, 0.42, v]); });
+      I.sheet(L.map(([u, v]): V2 => [u * 0.9, v * 0.94]), 0.16);
+      H.put(b, color, J);
+      I.put(b, P.larch, J);
+      boxes(b, [[0, 0.16, 0.1, 0.92, 0.2, 0.26], [0, 0.16, -0.9, 0.84, 0.2, 0.26]], P.pine);
+      b.sym((s) => b.beam([s * 0.3, 0.45, 0], [s * 1.05, 0.12, 0.35], 0.05, 0.05, P.pine, J));
+    });
   });
 }

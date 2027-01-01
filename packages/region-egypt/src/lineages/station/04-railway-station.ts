@@ -64,7 +64,7 @@ function build(b: Builder): void {
     soup(b, out, P.terracotta);
     boxes(b, [[x, 3.78, PZ + 0.1, w, 0.17, 0.16]], iron, { under: true });
     boxes(b, [x0 + 0.5, x0 + 2.2, x0 + 3.9, x0 + 5.6].map((u): Bx => [s * u, PY, PZ, 0.13, 3.1, 0.13]), iron);
-    boxes(b, [[s * 5.2, PY + 0.42, Z1 + 0.35, 1.9, 0.08, 0.45], [s * 5.2, PY, Z1 + 0.35, 1.5, 0.42, 0.25]], P.oak);
+    b.loose(() => boxes(b, [[s * 5.2, PY + 0.42, Z1 + 0.35, 1.9, 0.08, 0.45], [s * 5.2, PY, Z1 + 0.35, 1.5, 0.42, 0.25]], P.oak));
   });
 
   // the middle: a brick porch with one round arch
@@ -109,9 +109,9 @@ function build(b: Builder): void {
   semaphore(b, [-25.6, 0, T1 + 2.1], 6.5, true);
 
   // ---- things on the platform and in the forecourt
-  boxes(b, [-8.5, -3.6, 3.6, 8.5].flatMap((x): Bx[] => [[x, PY + 0.42, Z0 - 0.45, 1.7, 0.08, 0.45], [x, PY, Z0 - 0.45, 1.4, 0.42, 0.25]]), P.oak);
+  b.loose(() => boxes(b, [-8.5, -3.6, 3.6, 8.5].flatMap((x): Bx[] => [[x, PY + 0.42, Z0 - 0.45, 1.7, 0.08, 0.45], [x, PY, Z0 - 0.45, 1.4, 0.42, 0.25]]), P.oak));
   waterJars(b, [0, PY, Z0 - 0.5], Math.PI, { kind: 'zir', n: 3 });
-  boxes(b, [[13.9, PY, 1.7, 1.0, 0.7, 0.8], [13.9, PY, 0.7, 0.8, 0.55, 0.7], [14.4, PY + 0.7, 1.6, 0.8, 0.6, 0.7]], P.reedMat);
+  b.loose(() => boxes(b, [[13.9, PY, 1.7, 1.0, 0.7, 0.8], [13.9, PY, 0.7, 0.8, 0.55, 0.7], [14.4, PY + 0.7, 1.6, 0.8, 0.6, 0.7]], P.reedMat));
   for (const x of [-12.6, 25]) {
     b.sym((s) => b.box(0.14, 2.6, 0.14, P.oakDark, { at: [x + s * 1.75, PY, -3.7], ...Q }));
     b.box(3.5, 0.85, 0.1, P.white, { at: [x, PY + 1.65, -3.7], ...Q });

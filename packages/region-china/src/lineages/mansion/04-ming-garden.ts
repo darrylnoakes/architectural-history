@@ -138,7 +138,7 @@ export const mingGarden1530: BuildingDef = {
     mingHouse(b);
     // a pair of paper lanterns at the gate
     const { AX, Z1 } = PLAN;
-    b.sym((s) => b.cyl(0.18, 0.42, P.windowLit, { at: [AX + s * 1.4, 2.5, Z1 + 0.45], segs: 6 }));
+    b.loose(() => { b.sym((s) => b.cyl(0.18, 0.42, P.windowLit, { at: [AX + s * 1.4, 2.5, Z1 + 0.45], segs: 6 })); });
     b.light([AX, 0, Z1 + 0.5], 3.2, 0xffb060);
 
     // ---- revisions: a public park, then a World Heritage site (built last, so nothing else moves)

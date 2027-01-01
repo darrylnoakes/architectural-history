@@ -121,9 +121,11 @@ export function door(b: Builder, at: [number, number, number], facing: Facing, w
 
 /** A small oil lamp in a wall niche or on a bracket, with its faint pool of light on the floor below. */
 export function oilLamp(b: Builder, at: [number, number, number], r = 2.4, floor = 0) {
-  b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6 });
-  b.cone(0.045, 0.13, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, jitter: false });
-  b.light([at[0], floor, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6 });
+    b.cone(0.045, 0.13, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, jitter: false });
+    b.light([at[0], floor, at[2]], r, 0xffa850);
+  });
 }
 
 /** A masonry well with a round kerb, two posts and a pulley beam. */
@@ -141,12 +143,14 @@ export function well(b: Builder, at: [number, number, number], r: number, color:
 
 /** A few earthen water pots. */
 export function pots(b: Builder, at: [number, number, number], n: number, r = 0.24) {
-  for (let i = 0; i < n; i++) {
-    b.lathe([[r * 0.4, 0], [r, r * 0.8], [r * 0.9, r * 1.4], [r * 0.4, r * 1.75], [r * 0.55, r * 2]], P.terracotta, {
-      at: [at[0] + (i % 3) * r * 2.2, at[1], at[2] + Math.floor(i / 3) * r * 2.2],
-      segs: 7,
-    });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      b.lathe([[r * 0.4, 0], [r, r * 0.8], [r * 0.9, r * 1.4], [r * 0.4, r * 1.75], [r * 0.55, r * 2]], P.terracotta, {
+        at: [at[0] + (i % 3) * r * 2.2, at[1], at[2] + Math.floor(i / 3) * r * 2.2],
+        segs: 7,
+      });
+    }
+  });
 }
 
 /** A flat quadrilateral, for painted soffits and awnings. */
@@ -291,9 +295,11 @@ export function kiosk(b: Builder, at: [number, number, number], w: number, h: nu
 
 /** An orange, pomegranate or other small round garden tree: about 60 triangles. */
 export function gardenTree(b: Builder, at: [number, number, number], h: number, color: number = P.leafDark) {
-  b.cyl(h * 0.045, h * 0.5, P.bark, { at, segs: 4 });
-  b.blob(h * 0.34, color, { at: [at[0], at[1] + h * 0.64, at[2]], detail: 0, stretch: [1.1, 0.95, 1.1], rotY: b.range(0, 6) });
-  b.blob(h * 0.3, tint(color, 0.025), { at: [at[0] + h * 0.07, at[1] + h * 0.7, at[2] - h * 0.05], detail: 0, rotY: b.range(0, 6) });
+  return b.lasting(() => {
+    b.cyl(h * 0.045, h * 0.5, P.bark, { at, segs: 4 });
+    b.blob(h * 0.34, color, { at: [at[0], at[1] + h * 0.64, at[2]], detail: 0, stretch: [1.1, 0.95, 1.1], rotY: b.range(0, 6) });
+    b.blob(h * 0.3, tint(color, 0.025), { at: [at[0] + h * 0.07, at[1] + h * 0.7, at[2] - h * 0.05], detail: 0, rotY: b.range(0, 6) });
+  });
 }
 
 /** A run of low carved lozenges along a wall, for friezes and the panels under a balcony. `at` is the bottom middle of the run. */

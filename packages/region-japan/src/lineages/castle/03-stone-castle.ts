@@ -193,11 +193,13 @@ export const stoneCastle: BuildingDef = {
     }
     for (const [x, z] of [[24, -14], [-24, -14], [25.5, -37]]) b.tree(6.5, { kind: 'pine', at: [x, HIGH, z] });
     // a fire basket inside the gate
-    b.group({ at: [GX + 5.5, LOW, 18.6] }, () => {
-      b.cyl(0.07, 1.2, TIMBER, { segs: 5 });
-      b.cyl(0.2, 0.3, P.iron, { at: [0, 1.15, 0], rTop: 0.33, segs: 6 });
-      b.cone(0.22, 0.4, P.windowLit, { at: [0, 1.4, 0], segs: 5, jitter: false });
-      b.light([0, 0, 0], 4, 0xffa850);
+    b.loose(() => {
+      b.group({ at: [GX + 5.5, LOW, 18.6] }, () => {
+        b.cyl(0.07, 1.2, TIMBER, { segs: 5 });
+        b.cyl(0.2, 0.3, P.iron, { at: [0, 1.15, 0], rTop: 0.33, segs: 6 });
+        b.cone(0.22, 0.4, P.windowLit, { at: [0, 1.4, 0], segs: 5, jitter: false });
+        b.light([0, 0, 0], 4, 0xffa850);
+      });
     });
   },
 };

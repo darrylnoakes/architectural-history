@@ -93,14 +93,14 @@ export const coachHotel: BuildingDef = {
     // the loft: a dormer gable with a hoist
     b.box(2.3, 2.1, 1.2, stone, { at: [kx, kh, kf - 0.55], ...Q });
     b.gable(2.3, 2.6, 0.9, P.marseillesTile, { at: [kx, kh + 2.1, kf - 1.25], ridge: 'z', overhang: 0.25, wall: stone, thick: 0.1 });
-    b.panel(1.3, 1.6, DARK, { at: [kx, kh + 0.25, kf + 0.05], depth: 0.03 }).box(1.1, 0.7, 0.35, P.barleyField, { at: [kx, kh + 0.27, kf + 0.1], ...Q });
+    b.loose(() => { b.panel(1.3, 1.6, DARK, { at: [kx, kh + 0.25, kf + 0.05], depth: 0.03 }).box(1.1, 0.7, 0.35, P.barleyField, { at: [kx, kh + 0.27, kf + 0.1], ...Q }); });
     b.beam([kx, kh + 2.2, kf], [kx, kh + 2.2, kf + 1], 0.14, 0.14, wood, Q);
     for (const x of [-5, 0, 5]) b.panel(0.7, 0.6, DARK, { at: [kx + x, 2.5, kz - kd / 2], facing: '-z', depth: 0.03 });
     // the pump and its trough
     b.cyl(0.17, 1.35, P.iron, { at: [2.4, 0.05, -4], segs: 8, ...Q }).cone(0.22, 0.25, P.iron, { at: [2.4, 1.4, -4], segs: 8, ...Q });
     b.beam([2.4, 1.2, -4], [2.95, 1.05, -4], 0.09, 0.09, P.iron, Q).beam([2.4, 1.3, -4], [1.75, 0.6, -4], 0.05, 0.07, P.iron, Q);
     b.box(0.75, 0.55, 2.4, trim, { at: [3.2, 0.05, -4], ...Q }).box(0.5, 0.03, 2.1, P.water, { at: [3.2, 0.59, -4], ...Q });
-    b.blob(1.2, P.barleyField, { at: [17, 0.5, -6.6], stretch: [1.1, 0.8, 1], ...Q });
+    b.loose(() => { b.blob(1.2, P.barleyField, { at: [17, 0.5, -6.6], stretch: [1.1, 0.8, 1], ...Q }); });
     // ---- traffic, and the garden after the railway
     if (!y1892) {
       coach(b, [-7, 0.05, 11.7], Math.PI / 2);
@@ -112,7 +112,7 @@ export const coachHotel: BuildingDef = {
       coach(b, [14.2, 0.05, -4.4], 2.7, { horses: false });
       b.box(8.4, 0.1, 7.2, P.hamraSoil, { at: [4.4, 0.04, 4.6], ...Q }).box(1, 0.05, 7.2, yard, { at: [4.4, 0.12, 4.6], ...Q });
       for (const [i, [x, z]] of ([[1.8, 2.4], [1.8, 5], [7, 2.4], [7, 5]] as const).entries()) citrusTree(b, 2.6, [x, 0.1, z], { seed: i + 3, fruit: i % 2 === 0 });
-      for (const x of [1, 2.2, 6.4, 7.6]) b.blob(0.42, x > 5 ? 0xc0606a : P.oliveLeaf, { at: [x, 0.35, 7.3], detail: 0, ...Q });
+      b.lasting(() => { for (const x of [1, 2.2, 6.4, 7.6]) b.blob(0.42, x > 5 ? 0xc0606a : P.oliveLeaf, { at: [x, 0.35, 7.3], detail: 0, ...Q }); });
       eucalyptus(b, 12, [-14.5, 0, -13], { seed: 2 });
       eucalyptus(b, 13, [-5, 0, -13.2], { seed: 5 });
       donkey(b, [14.5, 0.05, 3.4], 0.7);

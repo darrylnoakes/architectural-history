@@ -81,10 +81,12 @@ export const worldAshram: BuildingDef = {
     b.lathe([[1.25, Y0], [1.25, Y0 + 0.5], [0.95, Y0 + 0.5], [0.95, Y0 + 0.3]], white, { at: [0, 0, 4.2], segs: 8 });
     b.cyl(0.95, 0.03, P.soil, { at: [0, Y0 + 0.3, 4.2], segs: 8 });
     const lf = mix(P.leafDark, P.cypress, 0.45);
-    b.beam([0, Y0, 4.2], [0.35, 4.6, 4.0], 0.32, 0.32, P.lacquerBlack);
-    b.beam([0.2, 3.4, 4.1], [-1.1, 5.4, 4.7], 0.2, 0.2, P.lacquerBlack);
-    b.blob(1.9, lf, { at: [0.5, 5.7, 3.9], stretch: [1.25, 0.72, 1.2] });
-    b.blob(1.3, tint(lf, 0.04), { at: [-1.4, 5.8, 4.9], detail: 0, stretch: [1.2, 0.7, 1.1] });
+    b.lasting(() => {
+      b.beam([0, Y0, 4.2], [0.35, 4.6, 4.0], 0.32, 0.32, P.lacquerBlack);
+      b.beam([0.2, 3.4, 4.1], [-1.1, 5.4, 4.7], 0.2, 0.2, P.lacquerBlack);
+      b.blob(1.9, lf, { at: [0.5, 5.7, 3.9], stretch: [1.25, 0.72, 1.2] });
+      b.blob(1.3, tint(lf, 0.04), { at: [-1.4, 5.8, 4.9], detail: 0, stretch: [1.2, 0.7, 1.1] });
+    });
 
     // ---- arcades on three sides of the court, with a roof terrace over them
     const h1 = 4.6;
@@ -248,8 +250,10 @@ export const worldAshram: BuildingDef = {
     b.group({ at: [-18.6, 0, 22.2] }, () => {
       if (!b.since(1984)) {
         b.box(12, 0.1, 11, P.grass, J); // a garden; the grave is in it from 1977
-        b.blob(0.8, P.leafDark, { at: [-3, 0.5, 2], detail: 0, ...J });
-        b.blob(0.8, P.leafDark, { at: [3, 0.5, 2], detail: 0, ...J });
+        b.lasting(() => {
+          b.blob(0.8, P.leafDark, { at: [-3, 0.5, 2], detail: 0, ...J });
+          b.blob(0.8, P.leafDark, { at: [3, 0.5, 2], detail: 0, ...J });
+        });
         return;
       }
       // the memorial: an eight-sided marble hall under a dome, four small ones round it
@@ -302,7 +306,7 @@ export const worldAshram: BuildingDef = {
           for (const s of [-1, 1]) b.box(0.16, 2.2, 0.55, P.cladGrey, { at: [x + s * 0.5, 0.06, 0], ...J });
           b.box(1.16, 0.25, 0.55, P.cladGrey, { at: [x, 2.26, 0], ...J });
         }
-        b.box(1.6, 0.85, 0.7, P.stainless, { at: [3.2, 0.06, 0], ...J });
+        b.loose(() => b.box(1.6, 0.85, 0.7, P.stainless, { at: [3.2, 0.06, 0], ...J }));
         b.box(6, 0.07, 0.1, P.windowLit, { at: [0, 2.92, 0], ...J });
         b.light([0, 0.08, 0], 5, 0xe8f0ff);
       });

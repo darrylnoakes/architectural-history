@@ -2,8 +2,9 @@
 /**
  * Screenshot buildings from the gallery page.
  *
- *   node tools/shot.mjs <lineage> [buildingId|all|row] [views] [--seed=N] [--variant=N] [--closed] [--year=N] [--night]
- *   (--year shows a building with the revisions it had by that year)
+ *   node tools/shot.mjs <lineage> [buildingId|all|row] [views] [--seed=N] [--variant=N] [--closed] [--year=N] [--night] [--ruin[=dry]]
+ *   (--year shows a building with the revisions it had by that year; --ruin shows it abandoned, and the
+ *   files are then named -ruin)
  *   node tools/shot.mjs extra <buildingId> [views]
  *
  *   node tools/shot.mjs home roundhouse            -> shots/home/roundhouse-iso.png, -front.png
@@ -112,16 +113,16 @@ async function shootOnce(params, file, size) {
 try {
   const seed = flags.seed ?? '1';
   // --variant=1 builds as on a plot other than the main one; --closed shows the form a building has in the townscape
-  const more = { ...(flags.variant ? { variant: flags.variant } : {}), ...(flags.closed ? { cutaway: '0' } : {}), ...(flags.year ? { year: flags.year } : {}), ...(flags.night ? { night: '1' } : {}) };
+  const more = { ...(flags.variant ? { variant: flags.variant } : {}), ...(flags.closed ? { cutaway: '0' } : {}), ...(flags.year ? { year: flags.year } : {}), ...(flags.night ? { night: '1' } : {}), ...(flags.ruin ? { ruin: flags.ruin === 'dry' ? 'dry' : '1' } : {}) };
   if (lineage === 'extra') {
     const views = (viewArg ?? 'iso,front').split(',');
     for (const view of views) {
-      const r = await shoot({ extra: which, view, seed, ...more }, `${which}-${view}.png`, { width: 1000, height: 750 });
+      const r = await shoot({ extra: which, view, seed, ...more }, `${which}-${view}${flags.ruin ? '-ruin' : ''}.png`, { width: 1000, height: 750 });
       console.log(r.path);
       if (view === views[0] && r.info) console.log('  ' + r.info.join('\n  '));
     }
   } else if (which === 'row') {
-    const r = await shoot({ lineage, view: viewArg ?? 'iso', seed, marks: '0', ...more }, `_row.png`, { width: 2400, height: 800 });
+    const r = await shoot({ lineage, view: viewArg ?? 'iso', seed, marks: '0', ...more }, `_row${flags.ruin ? '-ruin' : ''}.png`, { width: 2400, height: 800 });
     console.log(r.path);
     if (r.info) console.log('  ' + r.info.join('\n  '));
   } else {
@@ -139,7 +140,7 @@ try {
     const views = (viewArg ?? 'iso,front').split(',');
     for (const id of ids) {
       for (const view of views) {
-        const r = await shoot({ lineage, id, view, seed, ...more }, `${id}-${view}${flags.variant ? '-v' + flags.variant : ''}${flags.closed ? '-closed' : ''}${flags.year ? '-y' + flags.year : ''}${flags.night ? '-night' : ''}.png`, { width: 1000, height: 750 });
+        const r = await shoot({ lineage, id, view, seed, ...more }, `${id}-${view}${flags.variant ? '-v' + flags.variant : ''}${flags.closed ? '-closed' : ''}${flags.year ? '-y' + flags.year : ''}${flags.ruin ? '-ruin' : ''}${flags.night ? '-night' : ''}.png`, { width: 1000, height: 750 });
         console.log(r.path);
         if (view === views[0] && r.info) console.log('  ' + r.info.join('\n  '));
       }

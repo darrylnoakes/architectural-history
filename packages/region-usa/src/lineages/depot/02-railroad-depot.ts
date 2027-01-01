@@ -133,12 +133,16 @@ export const railroadDepot: BuildingDef = {
     b.box(X1 - XF + 2.0, dockY, 2.4, plank, { at: [(XF + X1) / 2 + 1.0, 0, ZF + 1.2] });
     b.deck(X1 - XF + 2.0, 2.4, dockY, { at: [(XF + X1) / 2 + 1.0, 0, ZF + 1.2] });
     b.stairs(1.2, dockY, 1.4, 4, plank, { at: [XF - 0.8, 0, ZF + 1.2], rotY: -Math.PI / 2 });
-    for (const [x, zz] of [[X1 + 0.5, ZF + 0.6], [X1 + 0.5, ZF + 1.3], [X1 - 0.3, ZF + 1.8]]) b.cyl(0.32, 0.85, mix(P.oak, P.cedar, 0.4), { at: [x, dockY, zz], segs: 8 });
-    b.box(1.0, 0.7, 0.8, P.oak, { at: [XF + 1.2, dockY, ZF + 1.4] });
+    b.loose(() => {
+      for (const [x, zz] of [[X1 + 0.5, ZF + 0.6], [X1 + 0.5, ZF + 1.3], [X1 - 0.3, ZF + 1.8]]) b.cyl(0.32, 0.85, mix(P.oak, P.cedar, 0.4), { at: [x, dockY, zz], segs: 8 });
+      b.box(1.0, 0.7, 0.8, P.oak, { at: [XF + 1.2, dockY, ZF + 1.4] });
+    });
     // a hitching rail and a bench on the street side
     b.box(3.0, 0.08, 0.08, P.oakDark, { at: [X0 + 3.0, 1.0, 6.6] });
     for (const x of [X0 + 1.6, X0 + 4.4]) b.box(0.12, 1.05, 0.12, P.oakDark, { at: [x, 0, 6.6] });
-    b.box(2.0, 0.45, 0.5, P.oak, { at: [X0 + 1.5, FL, ZB - 0.6] });
+    b.loose(() => {
+      b.box(2.0, 0.45, 0.5, P.oak, { at: [X0 + 1.5, FL, ZB - 0.6] });
+    });
     baggageCart(b, [X0 + 8.0, FL, -5.4], 0.15);
     for (const x of [-15.5, 16.5]) b.tree(6.5, { kind: 'round', at: [x, 0, 8.5], color: mix(P.leaf, P.leafDark, 0.3) });
 

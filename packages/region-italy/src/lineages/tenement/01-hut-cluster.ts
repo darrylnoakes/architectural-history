@@ -44,17 +44,19 @@ function hut(b: Builder, x: number, z: number, L: number, W: number, turn: numbe
 
 /** A sheep or goat, for scale and life. */
 function beast(b: Builder, x: number, z: number, rotY: number, coat: number): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    for (const [lx, lz] of [
-      [0.22, 0.12],
-      [0.22, -0.12],
-      [-0.22, 0.12],
-      [-0.22, -0.12],
-    ]) {
-      b.box(0.06, 0.34, 0.06, P.timberBlack, { at: [lx, 0, lz] });
-    }
-    b.blob(0.3, coat, { at: [0, 0.52, 0], stretch: [1.45, 0.9, 0.95], detail: 0 });
-    b.box(0.17, 0.2, 0.15, tint(coat, -0.35), { at: [0.5, 0.55, 0] });
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      for (const [lx, lz] of [
+        [0.22, 0.12],
+        [0.22, -0.12],
+        [-0.22, 0.12],
+        [-0.22, -0.12],
+      ]) {
+        b.box(0.06, 0.34, 0.06, P.timberBlack, { at: [lx, 0, lz] });
+      }
+      b.blob(0.3, coat, { at: [0, 0.52, 0], stretch: [1.45, 0.9, 0.95], detail: 0 });
+      b.box(0.17, 0.2, 0.15, tint(coat, -0.35), { at: [0.5, 0.55, 0] });
+    });
   });
 }
 
@@ -107,36 +109,40 @@ export const hutCluster: BuildingDef = {
     b.cyl(0.75, 0.12, P.mud, { at: [1.5, 0, 5.2], segs: 10 });
     b.cyl(0.55, 0.02, P.timberBlack, { at: [1.5, 0.12, 5.2], segs: 10 });
     b.cyl(0.6, 0.1, P.tufa, { at: [1.95, 0.08, 5.55], segs: 7, rotY: 0.4 });
-    b.lathe(
-      [
-        [0.01, 0],
-        [0.3, 0.05],
-        [0.45, 0.4],
-        [0.38, 0.8],
-        [0.22, 0.95],
-        [0.25, 1.02],
-      ],
-      P.terracotta,
-      { at: [0.3, 0, 5.6], segs: 9 },
-    );
+    b.loose(() => {
+      b.lathe(
+        [
+          [0.01, 0],
+          [0.3, 0.05],
+          [0.45, 0.4],
+          [0.38, 0.8],
+          [0.22, 0.95],
+          [0.25, 1.02],
+        ],
+        P.terracotta,
+        { at: [0.3, 0, 5.6], segs: 9 },
+      );
+    });
     // outdoor hearth with a ring of stones, a pot and a woodpile
     for (let i = 0; i < 7; i++) {
       const a = (i / 7) * Math.PI * 2;
       b.box(0.25, 0.18, 0.2, P.peperino, { at: [-3.4 + Math.cos(a) * 0.55, 0, 3.6 + Math.sin(a) * 0.55], rotY: a });
     }
     b.cyl(0.35, 0.06, P.timberBlack, { at: [-3.4, 0, 3.6], segs: 8 });
-    b.lathe(
-      [
-        [0.01, 0],
-        [0.22, 0.04],
-        [0.27, 0.22],
-        [0.18, 0.36],
-        [0.2, 0.4],
-      ],
-      P.mud,
-      { at: [-3.4, 0.06, 3.6], segs: 8 },
-    );
-    for (let i = 0; i < 5; i++) b.log(0.1, 1.4, P.bark, { at: [-5.6 + (i % 3) * 0.22, i < 3 ? 0 : 0.18, 4.4], axis: 'x', segs: 5, rotY: 0.6 });
+    b.loose(() => {
+      b.lathe(
+        [
+          [0.01, 0],
+          [0.22, 0.04],
+          [0.27, 0.22],
+          [0.18, 0.36],
+          [0.2, 0.4],
+        ],
+        P.mud,
+        { at: [-3.4, 0.06, 3.6], segs: 8 },
+      );
+    });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.log(0.1, 1.4, P.bark, { at: [-5.6 + (i % 3) * 0.22, i < 3 ? 0 : 0.18, 4.4], axis: 'x', segs: 5, rotY: 0.6 }); });
 
     // pen at the back left, with sheep and goats
     const x0 = -12.4;

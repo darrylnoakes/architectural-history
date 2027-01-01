@@ -201,7 +201,9 @@ export const grandTheatre: BuildingDef = {
     b.box(hallW, 0.4, ad, tint(oak, -0.05), { at: [0, PLINTH, (AUD_Z0 + STAIR_Z0) / 2] });
     for (let r = 0; r < 5; r++) b.box(5.6, 0.45, 0.5, red, { at: [0, PLINTH + 0.4, -4.4 + r * 1.0] });
     b.panel(10.6, 8.6, gold, { at: [0, PLINTH + 0.6, AUD_Z0], depth: 0.06 }); // proscenium frame
-    b.panel(9.4, 7.6, red, { at: [0, PLINTH + 1.0, AUD_Z0], depth: 0.09 }); // curtain
+    b.loose(() => {
+      b.panel(9.4, 7.6, red, { at: [0, PLINTH + 1.0, AUD_Z0], depth: 0.09 }); // curtain
+    });
     b.panel(3.2, 1.2, gold, { at: [0, PLINTH + 8.9, AUD_Z0], shape: 'segmental', depth: 0.08 }); // the arms over the stage
     b.box(9.6, 1.6, 0.8, oak, { at: [0, 0, AUD_Z0 + 0.4] }); // forestage
     const front = horseshoe(0);

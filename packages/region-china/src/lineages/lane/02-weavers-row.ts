@@ -113,7 +113,7 @@ export const weaversRow: BuildingDef = {
     wallRects(b, seams, tint(board, -0.14), [0, 0, ZF], '+z', 0.065);
     wallRects(b, opens, P.lacquerBlack, [0, 0, ZF], '+z', 0.03, { glow: false });
     // a loom bench and stacked boards just inside an open bay
-    for (const r of opens) boxes(b, [[r[0] + r[2] / 2 - 0.4, 0, ZF - 0.05, 0.5, 1.8, 0.12]], tint(board, 0.05));
+    b.loose(() => { for (const r of opens) boxes(b, [[r[0] + r[2] / 2 - 0.4, 0, ZF - 0.05, 0.5, 1.8, 0.12]], tint(board, 0.05)); });
     b.eaveSkirt(W, FD, 0.85, 0.42, tile, { at: [0, G + 0.02, fc], only: ['+z'], sag: 0.3, upturn: 0.05, segs: 2, ridgeColor: P.greyTileLight });
     // the gallery: boarded below the sill rail, a lattice in every bay above
     wallRects(b, mids.map((c): Rect => [c, G + 0.05, u - 0.3, 0.45]), board, [0, 0, ZF], '+z', 0.04);

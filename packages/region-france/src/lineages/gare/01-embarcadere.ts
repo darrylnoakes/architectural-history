@@ -151,7 +151,7 @@ export const embarcadere: BuildingDef = {
       b.extrude([[SZ0 - 0.0, 0], [SZ1, 0], [zm, RIDGE - EAVE]].map(([z, y]) => [-z, y] as [number, number]), 0.08, tint(timber, 0.08), { at: [x, EAVE + 0.15, 0], rotY: Math.PI / 2 });
     });
     // a bench and a lamp on the platform
-    b.box(2.0, 0.45, 0.5, P.oak, { at: [8.0, PLAT.y, -4.2] });
+    b.loose(() => { b.box(2.0, 0.45, 0.5, P.oak, { at: [8.0, PLAT.y, -4.2] }); });
     b.cyl(0.06, 3.0, iron, { at: [11.6, PLAT.y, -5.8], segs: 6 });
     b.box(0.35, 0.45, 0.35, mix(P.glass, P.windowLit, 0.5), { at: [11.6, PLAT.y + 3.0, -5.8] });
 

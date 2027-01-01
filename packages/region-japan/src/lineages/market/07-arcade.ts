@@ -42,62 +42,74 @@ function trade(b: Builder, kind: Trade, x: number, w: number, c: number): void {
     b.box(0.47, 0.08, 0.34, fill, { at: [cx, y + 0.2, z], ...j });
   };
   if (kind === 'greens') {
-    b.box(w - 0.7, 0.45, 0.95, P.sugiBoard, { at: [x, 0.12, ZF + 0.4], ...j });
-    b.box(w - 0.7, 0.75, 0.5, P.sugiBoard, { at: [x, 0.12, ZF - 0.35], ...j });
-    const f = [P.cladRed, P.leaf, P.doorYellow, P.brickOrange, P.white, P.leafDark, P.cladGreen, P.lacquerRed];
-    const n = Math.floor((w - 0.8) / 0.62);
-    for (let i = 0; i < n; i++) {
-      crate(x - ((n - 1) * 0.62) / 2 + i * 0.62, 0.57, ZF + 0.6, f[i % 8]);
-      crate(x - ((n - 1) * 0.62) / 2 + i * 0.62, 0.87, ZF - 0.35, f[(i + 3) % 8]);
-    }
+    b.loose(() => {
+      b.box(w - 0.7, 0.45, 0.95, P.sugiBoard, { at: [x, 0.12, ZF + 0.4], ...j });
+      b.box(w - 0.7, 0.75, 0.5, P.sugiBoard, { at: [x, 0.12, ZF - 0.35], ...j });
+      const f = [P.cladRed, P.leaf, P.doorYellow, P.brickOrange, P.white, P.leafDark, P.cladGreen, P.lacquerRed];
+      const n = Math.floor((w - 0.8) / 0.62);
+      for (let i = 0; i < n; i++) {
+        crate(x - ((n - 1) * 0.62) / 2 + i * 0.62, 0.57, ZF + 0.6, f[i % 8]);
+        crate(x - ((n - 1) * 0.62) / 2 + i * 0.62, 0.87, ZF - 0.35, f[(i + 3) % 8]);
+      }
+    });
   } else if (kind === 'clothes') {
-    for (const s of [-1, 1]) {
-      b.box(1.5, 0.05, 0.05, P.steel, { at: [x + s * 1.05, 1.6, ZF + 0.45], ...j });
-      for (const k of [-1, 1]) b.box(0.05, 1.5, 0.05, P.steel, { at: [x + s * 1.05 + k * 0.72, 0.12, ZF + 0.45], ...j });
-      for (let i = 0; i < 7; i++) b.box(0.13, 0.85, 0.42, [P.cladRed, P.cream, P.cladBlue, P.doorYellow, P.white, P.doorGreen, P.lacquerRed][i], { at: [x + s * 1.05 - 0.6 + i * 0.2, 0.72, ZF + 0.45], ...j });
-    }
-    for (let i = 0; i < 4; i++) b.box(0.6, 1.0, 0.05, [P.cladBlue, P.cream, P.cladRed, P.doorYellow][i], { at: [x - 1.2 + i * 0.8, 1.2, zi + 0.1], ...j });
+    b.loose(() => {
+      for (const s of [-1, 1]) {
+        b.box(1.5, 0.05, 0.05, P.steel, { at: [x + s * 1.05, 1.6, ZF + 0.45], ...j });
+        for (const k of [-1, 1]) b.box(0.05, 1.5, 0.05, P.steel, { at: [x + s * 1.05 + k * 0.72, 0.12, ZF + 0.45], ...j });
+        for (let i = 0; i < 7; i++) b.box(0.13, 0.85, 0.42, [P.cladRed, P.cream, P.cladBlue, P.doorYellow, P.white, P.doorGreen, P.lacquerRed][i], { at: [x + s * 1.05 - 0.6 + i * 0.2, 0.72, ZF + 0.45], ...j });
+      }
+      for (let i = 0; i < 4; i++) b.box(0.6, 1.0, 0.05, [P.cladBlue, P.cream, P.cladRed, P.doorYellow][i], { at: [x - 1.2 + i * 0.8, 1.2, zi + 0.1], ...j });
+    });
   } else if (kind === 'shoes') {
-    for (let r = 0; r < 3; r++) {
-      b.box(w - 0.9, 0.06, 0.45, P.pine, { at: [x, 0.5 + r * 0.4, ZF + 0.5 - r * 0.42], ...j });
-      for (let i = 0; i < 6; i++) b.box(0.3, 0.13, 0.28, [P.black, P.bark, P.cladRed, P.white, P.oak, P.black][(i + r) % 6], { at: [x - (w - 1.4) / 2 + (i * (w - 1.4)) / 5, 0.56 + r * 0.4, ZF + 0.5 - r * 0.42], ...j });
-    }
-    for (const k of [-1, 1]) b.box(0.06, 1.35, 1.3, P.pine, { at: [x + k * (w / 2 - 0.45), 0.12, ZF + 0.1], ...j });
-    for (let i = 0; i < 4; i++) b.box(0.42, 0.36, 0.18, [P.bark, P.black, P.cladRed, P.oak][i], { at: [x - 1.2 + i * 0.8, 2.0, ZF - 0.5], ...j });
+    b.loose(() => {
+      for (let r = 0; r < 3; r++) {
+        b.box(w - 0.9, 0.06, 0.45, P.pine, { at: [x, 0.5 + r * 0.4, ZF + 0.5 - r * 0.42], ...j });
+        for (let i = 0; i < 6; i++) b.box(0.3, 0.13, 0.28, [P.black, P.bark, P.cladRed, P.white, P.oak, P.black][(i + r) % 6], { at: [x - (w - 1.4) / 2 + (i * (w - 1.4)) / 5, 0.56 + r * 0.4, ZF + 0.5 - r * 0.42], ...j });
+      }
+      for (const k of [-1, 1]) b.box(0.06, 1.35, 1.3, P.pine, { at: [x + k * (w / 2 - 0.45), 0.12, ZF + 0.1], ...j });
+      for (let i = 0; i < 4; i++) b.box(0.42, 0.36, 0.18, [P.bark, P.black, P.cladRed, P.oak][i], { at: [x - 1.2 + i * 0.8, 2.0, ZF - 0.5], ...j });
+    });
   } else if (kind === 'radio') {
-    for (let i = 0; i < 3; i++) {
-      b.box(0.85, 0.65, 0.5, i === 1 ? P.white : P.keyaki, { at: [x - 1.15 + i * 1.15, 0.85, ZF - 0.2], ...j });
-      b.box(0.5, 0.42, 0.03, i === 1 ? P.windowDark : P.neonBlue, { at: [x - 1.22 + i * 1.15, 0.97, ZF + 0.07], ...j });
-    }
-    b.box(w - 0.8, 0.73, 0.7, P.white, { at: [x, 0.12, ZF - 0.2], ...j });
-    b.box(0.75, 1.45, 0.65, P.white, { at: [x - w / 2 + 0.85, 0.12, ZF + 0.5], ...j });
-    b.box(0.72, 0.9, 0.62, P.voletBleu, { at: [x + w / 2 - 0.8, 0.12, ZF + 0.5], ...j });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) {
+        b.box(0.85, 0.65, 0.5, i === 1 ? P.white : P.keyaki, { at: [x - 1.15 + i * 1.15, 0.85, ZF - 0.2], ...j });
+        b.box(0.5, 0.42, 0.03, i === 1 ? P.windowDark : P.neonBlue, { at: [x - 1.22 + i * 1.15, 0.97, ZF + 0.07], ...j });
+      }
+      b.box(w - 0.8, 0.73, 0.7, P.white, { at: [x, 0.12, ZF - 0.2], ...j });
+      b.box(0.75, 1.45, 0.65, P.white, { at: [x - w / 2 + 0.85, 0.12, ZF + 0.5], ...j });
+      b.box(0.72, 0.9, 0.62, P.voletBleu, { at: [x + w / 2 - 0.8, 0.12, ZF + 0.5], ...j });
+    });
   } else if (kind === 'books' || kind === 'chemist') {
-    const cs = kind === 'books' ? [P.cladRed, P.cream, P.cladBlue, P.doorYellow, P.white, P.doorGreen] : [P.white, P.cladGreen, P.white, P.cladRed, P.white, P.cladBlue];
-    for (const s of [-1, 1]) {
-      b.box(1.8, 0.75, 0.7, P.white, { at: [x + s * 1.35, 0.12, ZF + 0.35], ...j });
-      for (let i = 0; i < 5; i++) b.box(0.28, 0.14, 0.5, cs[(i + (s > 0 ? 2 : 0)) % 6], { at: [x + s * 1.35 - 0.68 + i * 0.34, 0.87, ZF + 0.35], ...j });
-    }
-    b.box(w - 0.7, 1.9, 0.3, P.pine, { at: [x, 0.12, zi + 0.2], ...j });
-    for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) b.box(0.9, 0.32, 0.05, cs[(i * 2 + r) % 6], { at: [x - 1.7 + i * 1.13, 0.25 + r * 0.45, zi + 0.36], ...j });
+    b.loose(() => {
+      const cs = kind === 'books' ? [P.cladRed, P.cream, P.cladBlue, P.doorYellow, P.white, P.doorGreen] : [P.white, P.cladGreen, P.white, P.cladRed, P.white, P.cladBlue];
+      for (const s of [-1, 1]) {
+        b.box(1.8, 0.75, 0.7, P.white, { at: [x + s * 1.35, 0.12, ZF + 0.35], ...j });
+        for (let i = 0; i < 5; i++) b.box(0.28, 0.14, 0.5, cs[(i + (s > 0 ? 2 : 0)) % 6], { at: [x + s * 1.35 - 0.68 + i * 0.34, 0.87, ZF + 0.35], ...j });
+      }
+      b.box(w - 0.7, 1.9, 0.3, P.pine, { at: [x, 0.12, zi + 0.2], ...j });
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 4; i++) b.box(0.9, 0.32, 0.05, cs[(i * 2 + r) % 6], { at: [x - 1.7 + i * 1.13, 0.25 + r * 0.45, zi + 0.36], ...j });
+    });
   } else if (kind === 'cafe') {
     // a timber front with glass, a bench, a curtain and a board
     b.box(w - 0.3, 2.65, 0.1, P.hinoki, { at: [x, 0.12, ZF - 0.02], ...j });
     for (const s of [-1, 1]) b.panel(1.7, 1.45, P.windowLit, { at: [x + s * 1.65, 0.95, ZF + 0.03], facing: '+z', depth: 0.03 });
     b.panel(1.1, 2.1, P.windowDark, { at: [x, 0.16, ZF + 0.03], facing: '+z', depth: 0.03 });
-    b.noren(1.4, 0.6, c, { at: [x, 1.75, ZF + 0.12], facing: '+z', crest: 'dot', panels: 3 });
-    b.box(1.7, 0.42, 0.45, P.pine, { at: [x - 1.7, 0.12, ZF + 0.55], ...j });
-    b.box(0.6, 0.95, 0.06, P.black, { at: [x + 1.3, 0.12, ZF + 0.85], rot: [-0.18, 0, 0], ...j });
+    b.loose(() => b.noren(1.4, 0.6, c, { at: [x, 1.75, ZF + 0.12], facing: '+z', crest: 'dot', panels: 3 }));
+    b.loose(() => {
+      b.box(1.7, 0.42, 0.45, P.pine, { at: [x - 1.7, 0.12, ZF + 0.55], ...j });
+      b.box(0.6, 0.95, 0.06, P.black, { at: [x + 1.3, 0.12, ZF + 0.85], rot: [-0.18, 0, 0], ...j });
+    });
     b.box(0.8, 0.45, 0.4, P.hinoki, { at: [x + 2.2, 0.12, ZF + 0.5], ...j });
-    b.blob(0.42, P.leaf, { at: [x + 2.2, 0.8, ZF + 0.5], ...j });
+    b.lasting(() => { b.blob(0.42, P.leaf, { at: [x + 2.2, 0.8, ZF + 0.5], ...j }); });
   } else if (kind === 'cycles') {
     for (let i = 0; i < 4; i++) bicycle(b, [x - 1.5 + i * 0.85, 0.12, ZF + 0.55 + (i % 2) * 0.12], Math.PI / 2 - 0.12, [P.cladBlue, P.black, P.cladRed, P.white][i]);
     bicycle(b, [x, 1.25, ZF - 0.7], 0, P.cladGreen);
-    b.box(w - 1, 0.9, 0.5, P.cladRed, { at: [x, 0.12, zi + 0.35], ...j });
+    b.loose(() => { b.box(w - 1, 0.9, 0.5, P.cladRed, { at: [x, 0.12, zi + 0.35], ...j }); });
   } else {
     // a convenience store: a wall of glass lit white, a rack of papers, a stripe above
     b.box(w - 0.3, 2.6, 0.05, TUBE, { at: [x, 0.14, ZF - 0.3], ...j, glow: true });
-    for (let i = 0; i < 5; i++) b.box(0.75, 1.15, 0.05, [P.cladRed, P.white, P.cladBlue, P.doorYellow, P.cladGreen][i], { at: [x - 2.2 + i * 0.85, 0.3, ZF - 0.2], ...j });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.box(0.75, 1.15, 0.05, [P.cladRed, P.white, P.cladBlue, P.doorYellow, P.cladGreen][i], { at: [x - 2.2 + i * 0.85, 0.3, ZF - 0.2], ...j }); });
     for (let i = 0; i <= 5; i++) b.box(0.07, 2.65, 0.08, P.aluminium, { at: [x - (w - 0.35) / 2 + (i * (w - 0.35)) / 5, 0.12, ZF + 0.02], ...j });
     b.box(w - 0.3, 0.08, 0.08, P.aluminium, { at: [x, 1.0, ZF + 0.02], ...j });
     b.light([x, 0.1, ZF + 1.2], 5.5, 0xdfe9ff);
@@ -200,7 +212,7 @@ export const arcade: BuildingDef = {
         b.window(1.9, 1.75, { at: [x + 0.7, y + 0.3, ZB], facing: '-z', frame: P.aluminium, bars: [2, 1], border: 0.06 });
         if ((i + f) % 2 === 0) {
           b.box(2.4, 0.04, 0.04, P.bamboo, { at: [x + 0.4, y + 2.0, ZB - 0.95] });
-          for (let k = 0; k < 4; k++) b.box(0.46, 0.7 + (k % 2) * 0.2, 0.03, [P.white, P.voletBleu, P.pinkWash, P.cream][k], { at: [x - 0.45 + k * 0.56, y + 1.1, ZB - 0.95] });
+          b.loose(() => { for (let k = 0; k < 4; k++) b.box(0.46, 0.7 + (k % 2) * 0.2, 0.03, [P.white, P.voletBleu, P.pinkWash, P.cream][k], { at: [x - 0.45 + k * 0.56, y + 1.1, ZB - 0.95] }); });
         }
       });
     }
@@ -225,8 +237,8 @@ export const arcade: BuildingDef = {
     // the yard behind: a lane, a van, gas bottles, a block wall
     b.box(25.6, 1.4, 0.15, P.concreteDark, { at: [0, 0.12, -12.7] });
     keiTruck(b, P.white, [-7.5, 0.12, -9.6], Math.PI / 2, { load: P.pine });
-    for (const x of [-10.6, 1.2]) for (const k of [0, 1]) b.cyl(0.16, 1.05, P.steel, { at: [x + k * 0.38, 0.12, ZB - 1.4], segs: 7 });
-    for (let i = 0; i < 3; i++) b.box(0.6, 0.35, 0.45, P.doorYellow, { at: [2.6, 0.12 + i * 0.35, -6.6] });
+    b.loose(() => { for (const x of [-10.6, 1.2]) for (const k of [0, 1]) b.cyl(0.16, 1.05, P.steel, { at: [x + k * 0.38, 0.12, ZB - 1.4], segs: 7 }); });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.box(0.6, 0.35, 0.45, P.doorYellow, { at: [2.6, 0.12 + i * 0.35, -6.6] }); });
     utilityPole(b, 'concrete', [0.4, 0, -12.0], Math.PI / 2, { transformer: true });
 
     // ================================================================ what the years change
@@ -289,7 +301,7 @@ export const arcade: BuildingDef = {
         b.beam([x, 3.5, POST], [x, 4.42, POST - 1.1], 0.06, 0.06, steel, j);
         // a loudspeaker, and a spray of plastic flowers on a bracket
         b.cone(0.17, 0.3, P.sidingGrey, { at: [x, 3.55, POST - 0.2], rot: [Math.PI / 2.4, 0, 0], segs: 7, ...j });
-        for (let k = 0; k < 6; k++) b.box(0.17, 0.17, 0.17, [P.pinkWash, P.cladRed, P.doorYellow][k % 3], { at: [x + Math.sin(k * 1.05) * 0.3, 2.65 + Math.cos(k * 1.05) * 0.26, POST - 0.1], rot: [k, k, 0], ...j });
+        b.loose(() => { for (let k = 0; k < 6; k++) b.box(0.17, 0.17, 0.17, [P.pinkWash, P.cladRed, P.doorYellow][k % 3], { at: [x + Math.sin(k * 1.05) * 0.3, 2.65 + Math.cos(k * 1.05) * 0.26, POST - 0.1], rot: [k, k, 0], ...j }); });
       }
       for (const x of [-13 + 0.05, 13 - 0.05, -6.5, 0, 6.5]) b.beam([x, 4.4, POST + 0.3], [x, 4.95, ZF + 0.1], 0.07, 0.12, steel, j);
       // corrugated plastic in sheets of two tints, yellowed; the ribs run down the slope
@@ -299,7 +311,7 @@ export const arcade: BuildingDef = {
       for (let k = 0; k <= 24; k++) b.box(0.08, 0.05, L, 0xb4c7ba, { at: [-12.9 + k * 1.075, 4.79, (ZF + POST) / 2 + 0.18], rot: [slope, 0, 0], ...j });
       // the fascia along the kerb with painted diamonds and the name of the street in lights
       b.box(26, 0.42, 0.08, P.cream, { at: [0, 4.12, EDGE - 0.06], ...j });
-      for (let k = 0; k < 16; k++) b.box(0.26, 0.26, 0.02, k % 2 ? P.cladRed : P.doorYellow, { at: [-12.19 + k * 1.625, 4.16, EDGE - 0.015], rot: [0, 0, Math.PI / 4], ...j });
+      b.loose(() => { for (let k = 0; k < 16; k++) b.box(0.26, 0.26, 0.02, k % 2 ? P.cladRed : P.doorYellow, { at: [-12.19 + k * 1.625, 4.16, EDGE - 0.015], rot: [0, 0, Math.PI / 4], ...j }); });
       b.box(5.0, 0.95, 0.12, P.doorBlue, { at: [0, 4.6, EDGE - 0.06], ...j });
       strokes(b, 4.4, 0.75, P.neonRed, 7, { at: [0, 4.7, EDGE + 0.01], n: 5, weight: 0.15 });
       for (const y of [4.62, 5.48]) b.box(4.9, 0.05, 0.04, P.neonBlue, { at: [0, y, EDGE + 0.01], ...j });

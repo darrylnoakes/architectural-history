@@ -7,7 +7,7 @@ export function tenter(b: Builder, x: number, z: number, len: number, cloth: num
   for (const px of lin(posts, x - len / 2, x + len / 2)) b.box(0.12, 1.9, 0.12, timber, { at: [px, 0, z] });
   b.box(len + 0.2, 0.12, 0.14, timber, { at: [x, 1.75, z] });
   b.box(len + 0.2, 0.1, 0.14, timber, { at: [x, 0.3, z] });
-  b.box(len - 0.5, 1.3, 0.03, cloth, { at: [x, 0.42, z + 0.08], jitter: false });
+  b.loose(() => { b.box(len - 0.5, 1.3, 0.03, cloth, { at: [x, 0.42, z + 0.08], jitter: false }); });
 }
 
 /** A pair of fulling stocks: two heavy hammers on long hafts, pivoted at the back, over a trough. */
@@ -115,7 +115,7 @@ export const fullingMill: BuildingDef = {
     tenter(b, -6, 5.6, 12, b.pick(cloths));
     tenter(b, -6, 8.2, 12, b.pick(cloths));
     tenter(b, 9, 7.0, 10, b.pick(cloths));
-    for (let i = 0; i < 4; i++) b.log(0.25, 1.6, b.pick(cloths), { at: [sx - 2.6, i * 0.45, fz + 1.6], axis: 'z', segs: 8 });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.25, 1.6, b.pick(cloths), { at: [sx - 2.6, i * 0.45, fz + 1.6], axis: 'z', segs: 8 }); });
     b.box(30, 0.04, 8, tint(P.grassDry, 0.04), { at: [0, 0, 6.5], jitter: false });
     b.tree(9, { at: [-16.5, 0, 9.5], kind: 'cypress' });
     b.tree(8.5, { at: [16.5, 0, 9.5], kind: 'cypress' });

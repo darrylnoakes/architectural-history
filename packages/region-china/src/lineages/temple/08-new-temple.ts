@@ -64,15 +64,17 @@ function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', 
 
 /** A tour coach, about 12 m long, nose toward local +Z. */
 function coach(b: Builder, at: [number, number, number], rotY: number, body: number): void {
-  b.collider(2.6, 12, { at, rotY });
-  b.group({ at, rotY }, () => {
-    const L = 11.8;
-    b.box(2.5, 2.9, L, body, { at: [0, 0.45, 0] });
-    b.box(2.46, 0.4, L - 0.4, tint(body, 0.06), { at: [0, 3.35, -0.1] });
-    b.sym((s) => b.panel(L - 2.2, 1.15, P.glassDark, { at: [s * 1.26, 1.95, -0.5], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.04 }));
-    b.panel(2.2, 1.5, P.glassDark, { at: [0, 1.75, L / 2], facing: '+z', glow: false, depth: 0.04 });
-    b.panel(2.4, 0.35, mix(body, P.cladBlue, 0.6), { at: [0, 1.0, 0], facing: '+x', depth: 0.02 });
-    for (const z of [-L * 0.32, L * 0.3]) b.sym((s) => b.log(0.5, 0.3, 0x1d1d1f, { at: [s * 1.12, 0, z], segs: 6 }));
+  return b.loose(() => {
+    b.collider(2.6, 12, { at, rotY });
+    b.group({ at, rotY }, () => {
+      const L = 11.8;
+      b.box(2.5, 2.9, L, body, { at: [0, 0.45, 0] });
+      b.box(2.46, 0.4, L - 0.4, tint(body, 0.06), { at: [0, 3.35, -0.1] });
+      b.sym((s) => b.panel(L - 2.2, 1.15, P.glassDark, { at: [s * 1.26, 1.95, -0.5], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.04 }));
+      b.panel(2.2, 1.5, P.glassDark, { at: [0, 1.75, L / 2], facing: '+z', glow: false, depth: 0.04 });
+      b.panel(2.4, 0.35, mix(body, P.cladBlue, 0.6), { at: [0, 1.0, 0], facing: '+x', depth: 0.02 });
+      for (const z of [-L * 0.32, L * 0.3]) b.sym((s) => b.log(0.5, 0.3, 0x1d1d1f, { at: [s * 1.12, 0, z], segs: 6 }));
+    });
   });
 }
 
@@ -204,7 +206,7 @@ export const newTemple: BuildingDef = {
 
     // ---- a few lights at night: the lamps by the road, lanterns at the gate and the main hall
     b.sym((s) => {
-      b.box(0.5, 0.7, 0.5, P.windowLit, { at: [s * 2.6, 4.6, GATE_CZ + GATE_Z[2] + 0.5], jitter: false });
+      b.loose(() => { b.box(0.5, 0.7, 0.5, P.windowLit, { at: [s * 2.6, 4.6, GATE_CZ + GATE_Z[2] + 0.5], jitter: false }); });
       b.light([s * 2.6, 4.4, GATE_CZ + GATE_Z[2] + 1.2], 6, 0xffc070);
     });
     b.light([0, BASE + 2, HALL_CZ + OD / 2 + 3], 9, 0xffd08a);

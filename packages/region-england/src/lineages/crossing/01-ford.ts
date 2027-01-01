@@ -66,38 +66,44 @@ export const ford: BuildingDef = {
       // ford marker stakes either side of the approach
       b.sym((t) => b.cyl(0.07, 1.4, P.oak, { at: [t * 2.4, 0, s * (BANK + 0.4)], segs: 5, rTop: 0.05 }));
       // reeds along the water's edge
-      for (const x of [-5.6, -4.4, 4.0, 5.6]) {
-        for (let k = 0; k < 5; k++) {
-          b.cone(0.05, b.range(0.9, 1.4), P.reed, {
-            at: [x + b.range(-0.4, 0.4), 0, s * (BANK + b.range(0.2, 0.8))],
-            segs: 3,
-          });
+      b.lasting(() => {
+        for (const x of [-5.6, -4.4, 4.0, 5.6]) {
+          for (let k = 0; k < 5; k++) {
+            b.cone(0.05, b.range(0.9, 1.4), P.reed, {
+              at: [x + b.range(-0.4, 0.4), 0, s * (BANK + b.range(0.2, 0.8))],
+              segs: 3,
+            });
+          }
         }
-      }
+      });
     });
 
     // dugout canoe moored in the shallows, tied to a post on the bank
-    b.group({ at: [4.4, WATER - 0.18, 5.2], rotY: 0.12 }, () => {
-      const oak = tint(P.oak, 0.04);
-      const outer: [number, number][] = [];
-      const inner: [number, number][] = [];
-      for (let k = 0; k <= 8; k++) {
-        const t = Math.PI + (Math.PI * k) / 8;
-        outer.push([0.42 * Math.cos(t), 0.5 + 0.5 * Math.sin(t)]);
-        inner.push([0.32 * Math.cos(t), 0.5 + 0.4 * Math.sin(t)]);
-      }
-      // hull cross-section (U), lying along X
-      b.extrude([...outer, ...inner.reverse()], 3.6, oak, { rotY: Math.PI / 2 });
-      // solid bow and stern
-      b.sym((s) => {
-        b.extrude(outer, 0.4, oak, { at: [s * 2.0, 0, 0], rotY: Math.PI / 2 });
-        b.extrude(outer.map(([x, y]) => [x * 0.7, 0.15 + y * 0.7] as [number, number]), 0.3, oak, { at: [s * 2.32, 0.1, 0], rotY: Math.PI / 2 });
+    b.loose(() => {
+      b.group({ at: [4.4, WATER - 0.18, 5.2], rotY: 0.12 }, () => {
+        const oak = tint(P.oak, 0.04);
+        const outer: [number, number][] = [];
+        const inner: [number, number][] = [];
+        for (let k = 0; k <= 8; k++) {
+          const t = Math.PI + (Math.PI * k) / 8;
+          outer.push([0.42 * Math.cos(t), 0.5 + 0.5 * Math.sin(t)]);
+          inner.push([0.32 * Math.cos(t), 0.5 + 0.4 * Math.sin(t)]);
+        }
+        // hull cross-section (U), lying along X
+        b.extrude([...outer, ...inner.reverse()], 3.6, oak, { rotY: Math.PI / 2 });
+        // solid bow and stern
+        b.sym((s) => {
+          b.extrude(outer, 0.4, oak, { at: [s * 2.0, 0, 0], rotY: Math.PI / 2 });
+          b.extrude(outer.map(([x, y]) => [x * 0.7, 0.15 + y * 0.7] as [number, number]), 0.3, oak, { at: [s * 2.32, 0.1, 0], rotY: Math.PI / 2 });
+        });
+        // paddle resting inside
+        bar(b, [-1.2, 0.35, 0.05], [1.0, 0.62, -0.1], 0.05, P.oakDark);
+        b.box(0.5, 0.03, 0.16, P.oakDark, { at: [1.15, 0.62, -0.11], rot: [0, 0, 0.12] });
       });
-      // paddle resting inside
-      bar(b, [-1.2, 0.35, 0.05], [1.0, 0.62, -0.1], 0.05, P.oakDark);
-      b.box(0.5, 0.03, 0.16, P.oakDark, { at: [1.15, 0.62, -0.11], rot: [0, 0, 0.12] });
     });
     b.cyl(0.08, 2.6, P.oakDark, { at: [5.6, BED, BANK - 0.25], segs: 5 });
-    bar(b, [5.55, 0.2, BANK - 0.3], [4.4 + 1.9, WATER + 0.35, 5.45], 0.03, P.reed);
+    b.loose(() => {
+      bar(b, [5.55, 0.2, BANK - 0.3], [4.4 + 1.9, WATER + 0.35, 5.45], 0.03, P.reed);
+    });
   },
 };

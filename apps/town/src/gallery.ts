@@ -9,7 +9,7 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { Builder, P, construct, lampLevel, type BuildingDef, type Lineage, cutGround, getMaterials, placeCut, type Cut } from '@ah/kit';
+import { Builder, P, construct, lampLevel, type BuildingDef, type Lineage, cutGround, getMaterials, getRuinMaterials, placeCut, type Cut } from '@ah/kit';
 import { createStage } from '@ah/engine';
 
 const lineageModules = import.meta.glob<{ default: Lineage }>('../../../packages/region-*/src/lineages/*/index.ts');
@@ -87,6 +87,21 @@ async function main() {
 
   // build them all first: a stage on a larger plot of its own is given the room it needs in the row
   const builts = defs.map((entry) => construct(entry.def, seed, variant, cutaway, year));
+  // &ruin=1 (or ruin=dry for a dry country) shows each building as the town shows it abandoned
+  if (q.get('ruin')) {
+    const ruin = getRuinMaterials(q.get('ruin') === 'dry');
+    for (const built of builts) {
+      built.object.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        if (mesh.userData.kind === 'light' || mesh.userData.kind === 'glass') mesh.visible = false;
+        else {
+          mesh.material = ruin.surface;
+          mesh.customDepthMaterial = ruin.depth;
+        }
+      });
+    }
+  }
   const slots = builts.map((b) => Math.max(spacing, b.bounds.isEmpty() ? 0 : b.bounds.max.x - b.bounds.min.x + 8));
   const rowWidth = slots.reduce((a, w) => a + w, 0);
   let cursor = -rowWidth / 2;

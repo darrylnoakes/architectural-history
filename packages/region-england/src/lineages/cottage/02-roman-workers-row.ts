@@ -25,19 +25,21 @@ function tiledRoof(b: Builder, x: number, h: number, ov: number, color: number):
 }
 
 function amphora(b: Builder, x: number, z: number): void {
-  b.lathe(
-    [
-      [0.01, 0],
-      [0.06, 0.08],
-      [0.2, 0.4],
-      [0.19, 0.62],
-      [0.07, 0.78],
-      [0.06, 0.95],
-      [0.08, 0.98],
-    ],
-    P.terracotta,
-    { at: [x, 0, z], segs: 7 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [0.01, 0],
+        [0.06, 0.08],
+        [0.2, 0.4],
+        [0.19, 0.62],
+        [0.07, 0.78],
+        [0.06, 0.95],
+        [0.08, 0.98],
+      ],
+      P.terracotta,
+      { at: [x, 0, z], segs: 7 },
+    );
+  });
 }
 
 export const romanWorkersRow: BuildingDef = {
@@ -93,13 +95,15 @@ export const romanWorkersRow: BuildingDef = {
       b.box(0.9, 2.0, 0.06, P.oakSilver, { at: [x + side * 1.6, 0.35, FRONT + 0.08] });
       b.panel(0.85, 1.95, P.oakDark, { at: [x + side * 1.6, 0.35, FRONT + 0.12], facing: '+z' });
       // goods on the counter or the street
-      if (b.chance(0.6)) {
-        amphora(b, x - side * 1.4, FRONT + 0.85);
-        amphora(b, x - side * 1.0, FRONT + 0.95);
-      } else {
-        b.box(0.5, 0.25, 0.35, P.wattle, { at: [x - side * 0.6, 1.27, FRONT + 0.3] });
-        b.cyl(0.13, 0.2, P.mud, { at: [x - side * 1.3, 1.27, FRONT + 0.3], segs: 7 });
-      }
+      b.loose(() => {
+        if (b.chance(0.6)) {
+          amphora(b, x - side * 1.4, FRONT + 0.85);
+          amphora(b, x - side * 1.0, FRONT + 0.95);
+        } else {
+          b.box(0.5, 0.25, 0.35, P.wattle, { at: [x - side * 0.6, 1.27, FRONT + 0.3] });
+          b.cyl(0.13, 0.2, P.mud, { at: [x - side * 1.3, 1.27, FRONT + 0.3], segs: 7 });
+        }
+      });
       // small shuttered windows high in the side walls and a back door
       for (const s of [-1, 1] as const) {
         for (const z of [zc - 2.2, zc + 1.6]) {
@@ -130,6 +134,8 @@ export const romanWorkersRow: BuildingDef = {
     // back yard: a well head and a woodpile
     b.cyl(0.55, 0.6, P.rubble, { at: [-6.5, 0, -6.4], segs: 9 });
     b.cyl(0.42, 0.05, P.water, { at: [-6.5, 0.56, -6.4], segs: 9 });
-    for (let i = 0; i < 3; i++) b.log(0.12, 1.5, P.bark, { at: [5.4, i * 0.2, -6.3 + (i % 2) * 0.1], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.log(0.12, 1.5, P.bark, { at: [5.4, i * 0.2, -6.3 + (i % 2) * 0.1], segs: 6 });
+    });
   },
 };

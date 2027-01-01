@@ -121,7 +121,7 @@ export const touristBungalow: BuildingDef = {
     neem(b, 7, [6.2, 0, 4.5], { seed: 8 });
     for (const x of [-3.6, -0.6, 2.4]) {
       b.cyl(0.4, 0.4, brick, { at: [x, 0, 8.2], segs: 7 });
-      b.blob(0.42, [P.sindoor, P.marigold, P.distemperPink][Math.round((x + 3.6) / 3)]!, { at: [x, 0.6, 8.2], detail: 0 });
+      b.lasting(() => b.blob(0.42, [P.sindoor, P.marigold, P.distemperPink][Math.round((x + 3.6) / 3)]!, { at: [x, 0.6, 8.2], detail: 0 }));
     }
 
     // tube lights along the corridors and in the porch

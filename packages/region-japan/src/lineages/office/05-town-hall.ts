@@ -202,6 +202,7 @@ export const townHall: BuildingDef = {
       i.box(cr, hx0 + t, hx0 + 4.4, hy, ht, sz - 0.3, sz);
       i.box(cr, hx1 - 4.4, hx1 - t, hy, ht, sz - 0.3, sz);
       i.box(cr, hx0 + 4.4, hx1 - 4.4, hy + 5.4, ht, sz - 0.3, sz, true);
+      i.flush();
       for (const e of [1, -1]) i.block(P.doorRed, 2.0, 4.4, 0.22, [hcx + e * 5.6, hy + 1.05, sz - 0.7]);
       i.block(P.doorRed, 13.4, 0.9, 0.2, [hcx, hy + 4.6, sz - 0.6], true);
       i.block(P.oakDark, 1.0, 1.15, 0.6, [hcx, hy + 1.05, sz - 1.6]);
@@ -210,7 +211,7 @@ export const townHall: BuildingDef = {
         i.block(P.oakDark, 7.6, 0.42, 0.42, [hcx + e * 4.8, hy + 0.08, sz + 2.4 + k * 1.15]);
         i.block(P.oakDark, 7.6, 0.9, 0.08, [hcx + e * 4.8, hy + 0.08, sz + 2.62 + k * 1.15]);
       }
-      i.flush();
+      b.loose(() => i.flush()); // curtains, lectern and benches
     }
 
     // ------------------------------------------------ steps, paving, flag, and solids
@@ -253,8 +254,11 @@ export const townHall: BuildingDef = {
       // glass on the balcony; planters on the old dwarf wall; the restaurant's tables and awning
       r.box(P.steel, tx - 2.4, tx + 2.4, 6.2, 6.25, tz1 + 1.0, tz1 + 1.05, true);
       r.box(P.glassGreen, tx - 2.4, tx + 2.4, 5.35, 6.2, tz1 + 1.01, tz1 + 1.04, true);
+      r.flush();
       for (const x of [-12, -4.8, 2.4]) { r.block(P.hedge, 5.6, 0.45, 0.4, [x, 0.45, kz]); }
+      b.lasting(() => r.flush());
       for (const x of [-12.6, -8.0, -3.4]) r.quad(P.cladGreen, [x - 1.8, y1 + 3.2, fz1 + 0.1], [x + 1.8, y1 + 3.2, fz1 + 0.1], [x + 1.8, y1 + 2.7, fz1 + 1.3], [x - 1.8, y1 + 2.7, fz1 + 1.3]);
+      b.loose(() => r.flush()); // the awnings
       // a ramp beside the steps, and a sign board
       r.box(P.concrete, tx + 2.5, tx + 4.0, 0, 0.8, tz1 - 4.4, tz1 + 0.6);
       r.quad(P.concrete, [tx + 2.5, 0.8, tz1 + 0.6], [tx + 4.0, 0.8, tz1 + 0.6], [tx + 4.0, 0.05, tz1 + 4.8], [tx + 2.5, 0.05, tz1 + 4.8]);
@@ -266,12 +270,14 @@ export const townHall: BuildingDef = {
     // the balcony slab itself stays
     b.box(5.0, 0.25, 1.2, trim, { at: [tx, 5.1, tz1 + 0.6], jitter: false });
     if (b.since(2010)) {
-      for (const x of [-12.6, -8.6, -4.6, -0.8]) {
-        b.cyl(0.42, 0.05, P.pine, { at: [x, 0.72, 19.3], segs: 8, jitter: false });
-        b.cyl(0.05, 2.5, P.steel, { at: [x, 0, 19.3], segs: 4, jitter: false });
-        b.cone(1.25, 0.5, P.cream, { at: [x, 2.3, 19.3], segs: 6, jitter: false });
-        for (const e of [1, -1]) b.box(0.42, 0.45, 0.42, P.oak, { at: [x + e * 0.8, 0, 19.3], jitter: false });
-      }
+      b.loose(() => {
+        for (const x of [-12.6, -8.6, -4.6, -0.8]) {
+          b.cyl(0.42, 0.05, P.pine, { at: [x, 0.72, 19.3], segs: 8, jitter: false });
+          b.cyl(0.05, 2.5, P.steel, { at: [x, 0, 19.3], segs: 4, jitter: false });
+          b.cone(1.25, 0.5, P.cream, { at: [x, 2.3, 19.3], segs: 6, jitter: false });
+          for (const e of [1, -1]) b.box(0.42, 0.45, 0.42, P.oak, { at: [x + e * 0.8, 0, 19.3], jitter: false });
+        }
+      });
     }
   },
 };

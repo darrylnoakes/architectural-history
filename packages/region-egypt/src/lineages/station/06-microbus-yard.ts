@@ -49,7 +49,7 @@ function buildMicrobusYard(b: Builder): void {
       const x = (i - (n - 1) / 2) * w;
       b.box(w - 0.04, 3.3, 3.2, SHOPS[i]!, { at: [x, 0.06, 1.6], ...Q });
       wallRects(b, [[x, 0.1, w - 0.7, 2.2]], P.windowLit, [0, 0, 3.2], '+z', 0.03);
-      boxes(b, [[x - 0.7, 0.1, 3.3, 1.2, 0.95, 0.5]], i % 2 ? P.aluminium : P.oak);
+      b.loose(() => boxes(b, [[x - 0.7, 0.1, 3.3, 1.2, 0.95, 0.5]], i % 2 ? P.aluminium : P.oak));
       b.box(w - 0.3, 0.72, 0.12, [P.doorRed, P.steelRoofBlue, P.berseemGreen, P.doorYellow, P.hoardingRed][i]!, { at: [x, 2.5, 3.28], glow: true, ...Q });
       strokes(b, w - 0.8, 0.7, i === 3 ? P.black : P.white, [x, 2.51, 3.34], '+z', 2);
     }

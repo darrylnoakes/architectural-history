@@ -59,7 +59,7 @@ export const housingAssociationHomes: BuildingDef = {
     // planting at the ends of the court
     b.sym((s) => {
       b.box(4.0, 0.15, 4.2, P.soil, { at: [s * 10.8, 0, 4.6] });
-      for (let k = 0; k < 4; k++) b.blob(0.55, b.pick([P.leaf, P.leafDark, P.hedge]), { at: [s * (9.6 + (k % 2) * 1.9), 0.45, 3.4 + Math.floor(k / 2) * 2.1], detail: 0 });
+      b.lasting(() => { for (let k = 0; k < 4; k++) b.blob(0.55, b.pick([P.leaf, P.leafDark, P.hedge]), { at: [s * (9.6 + (k % 2) * 1.9), 0.45, 3.4 + Math.floor(k / 2) * 2.1], detail: 0 }); });
     });
     b.tree(5.5, { at: [-11.2, 0.15, 5.6], kind: 'round', color: P.leaf });
 

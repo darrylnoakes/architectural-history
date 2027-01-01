@@ -76,33 +76,39 @@ export const brickLanding: BuildingDef = {
       b.box(0.14, 1.9, 3.9, P.gobarPlaster, { at: [-1.62, 0.3, 0] });
       b.box(3.2, 1.9, 0.14, P.gobarPlaster, { at: [0, 0.3, -1.85] });
       b.gable(3.6, 4.4, 1.15, P.khaprail, { at: [0, 2.5, 0], ridge: 'z', overhang: 0.4, thick: 0.16, wall: P.gobarPlaster });
-      b.box(1.3, 0.35, 1.1, wood, { at: [-0.5, 0.3, 0.6] });
+      b.loose(() => b.box(1.3, 0.35, 1.1, wood, { at: [-0.5, 0.3, 0.6] }));
       person(b, [-0.5, 0.65, 0.6], Math.PI / 2, { sit: true, head: P.sindoor });
-      b.box(0.6, 0.4, 0.42, P.oakDark, { at: [0.6, 0.3, -0.8] });
-      // a lamp on a stand
-      b.cyl(0.05, 0.8, P.bronze, { at: [1.2, 0.3, 1.5], segs: 5 });
-      b.cone(0.07, 0.14, P.windowLit, { at: [1.2, 1.12, 1.5], segs: 5, jitter: false });
-      b.light([1.4, 0.05, 1.6], 3.2, 0xffa048);
+      b.loose(() => {
+        b.box(0.6, 0.4, 0.42, P.oakDark, { at: [0.6, 0.3, -0.8] });
+        // a lamp on a stand
+        b.cyl(0.05, 0.8, P.bronze, { at: [1.2, 0.3, 1.5], segs: 5 });
+        b.loose(() => b.cone(0.07, 0.14, P.windowLit, { at: [1.2, 1.12, 1.5], segs: 5, jitter: false }));
+        b.light([1.4, 0.05, 1.6], 3.2, 0xffa048);
+      });
     });
 
-    // goods: blocks of red stone on rollers, bales, jars
-    for (const [x, z, w, h, d] of [[6.6, -25.2, 1.5, 0.62, 0.8], [6.7, -26.2, 1.7, 0.7, 0.75], [6.5, -25.25, 0.9, 0.5, 0.65]] as const) {
-      b.box(w, h, d, P.mathuraSpotted, { at: [x, z === -25.25 ? T + 0.74 : T + 0.12, z] });
-    }
-    for (const x of [6.1, 7.1]) b.log(0.07, 2.4, wood, { at: [x, T - 0.02, -25.4], axis: 'z', segs: 6 });
-    for (const [x, y, z] of [[4.3, T, -24.4], [5.1, T, -24.5], [4.7, T + 0.5, -24.45], [4.4, T, -23.6]]) b.box(0.75, 0.5, 0.6, b.pick([P.limewash, P.rushMat, P.limewashOld]), { at: [x, y, z], rotY: b.range(-0.1, 0.1) });
-    for (const [x, z] of [[7.4, -23.6], [7.5, -22.9], [6.9, -23.3]]) b.lathe([[0.12, 0], [0.3, 0.3], [0.26, 0.55], [0.12, 0.66], [0.17, 0.76]], P.terracotta, { at: [x, T, z], segs: 8 });
+    b.loose(() => {
+      // goods: blocks of red stone on rollers, bales, jars
+      for (const [x, z, w, h, d] of [[6.6, -25.2, 1.5, 0.62, 0.8], [6.7, -26.2, 1.7, 0.7, 0.75], [6.5, -25.25, 0.9, 0.5, 0.65]] as const) {
+        b.box(w, h, d, P.mathuraSpotted, { at: [x, z === -25.25 ? T + 0.74 : T + 0.12, z] });
+      }
+      for (const x of [6.1, 7.1]) b.log(0.07, 2.4, wood, { at: [x, T - 0.02, -25.4], axis: 'z', segs: 6 });
+      for (const [x, y, z] of [[4.3, T, -24.4], [5.1, T, -24.5], [4.7, T + 0.5, -24.45], [4.4, T, -23.6]]) b.box(0.75, 0.5, 0.6, b.pick([P.limewash, P.rushMat, P.limewashOld]), { at: [x, y, z], rotY: b.range(-0.1, 0.1) });
+      for (const [x, z] of [[7.4, -23.6], [7.5, -22.9], [6.9, -23.3]]) b.lathe([[0.12, 0], [0.3, 0.3], [0.26, 0.55], [0.12, 0.66], [0.17, 0.76]], P.terracotta, { at: [x, T, z], segs: 8 });
+    });
 
     // a boat loading at the platform's edge with a block of stone amidships
     boat(b, [1.2, WATER, -11.6], Math.PI, { L: 10.5, W: 2.8, D: 0.95, draft: 0.35, color: wood, bow: 0.9, stern: 0.7, blunt: 0.45 });
     b.group({ at: [1.2, WATER, -11.6], rotY: Math.PI }, () => {
       mattingCabin(b, [0, 0.1, -1.9], 2.0, 3.0);
-      b.box(1.2, 0.6, 1.5, P.mathuraSpotted, { at: [0, 0.08, 1.3] });
+      b.loose(() => b.box(1.2, 0.6, 1.5, P.mathuraSpotted, { at: [0, 0.08, 1.3] }));
       steeringOar(b, -5.2, 0.9, wood);
       person(b, [0.2, 0.5, -4.1], 0);
     });
-    b.beam([1.2, 0.0, -16.4], [3.05, 1.0, -19.0], 0.05, 0.05, P.rushMat);
-    b.beam([0.4, -0.35, -16.3], [0.3, -1.1, -18.6], 0.5, 0.07, wood);
+    b.loose(() => {
+      b.beam([1.2, 0.0, -16.4], [3.05, 1.0, -19.0], 0.05, 0.05, P.rushMat);
+      b.beam([0.4, -0.35, -16.3], [0.3, -1.1, -18.6], 0.5, 0.07, wood);
+    });
 
     // the ferry in midstream, bound for the far bank
     boat(b, [4.6, WATER, 1.6], 0.05, { L: 11, W: 3.0, D: 0.95, draft: 0.35, color: tint(wood, 0.03), bow: 1.0, stern: 0.8, blunt: 0.45, thwarts: 0 });
@@ -114,7 +120,9 @@ export const brickLanding: BuildingDef = {
       person(b, [0.7, 0.08, 0.7], -0.2, { sit: true, cloth: P.saffron, top: P.saffron, head: 0x9a6a4a });
       person(b, [-0.6, 0.08, 1.9], 0.1, { cloth: P.limewash });
       person(b, [0.6, 0.08, 3.1], 0, { pole: 2.4 });
-      for (const [x, z] of [[0.5, 1.9], [0.1, 2.4]]) b.box(0.6, 0.45, 0.5, P.rushMat, { at: [x, 0.08, z] });
+      b.loose(() => {
+        for (const [x, z] of [[0.5, 1.9], [0.1, 2.4]]) b.box(0.6, 0.45, 0.5, P.rushMat, { at: [x, 0.08, z] });
+      });
     });
     for (const [x, z] of [[4.6, 7.8], [1.2, -5.2], [-4, 5], [-6, -8], [-2, 13]]) ripple(b, x, z, 2.0, 0.14, b.range(-0.2, 0.2));
 

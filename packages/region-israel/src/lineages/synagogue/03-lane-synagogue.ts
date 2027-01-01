@@ -63,7 +63,7 @@ export const laneSynagogue: BuildingDef = {
 
     // ---- the hall: floor, mats, four odd columns, arches between them and the dome
     b.box(XR - XL - T * 2, 0.08, 8, tint(stone, -0.05), { at: [0, 0, HZ], ...solid });
-    for (const [x, z, w, d] of [[-3.1, 0, 1.9, 6.2], [3.1, 0, 1.9, 6.2], [0, 3, 3.6, 1.4]] as const) b.box(w, 0.03, d, P.reedMat, { at: [HC + x, 0.08, HZ + z] });
+    b.loose(() => { for (const [x, z, w, d] of [[-3.1, 0, 1.9, 6.2], [3.1, 0, 1.9, 6.2], [0, 3, 3.6, 1.4]] as const) b.box(w, 0.03, d, P.reedMat, { at: [HC + x, 0.08, HZ + z] }); });
     let k = 0;
     for (const sx of [1, -1]) for (const sz of [1, -1]) {
       const base = [0.16, 0.34, 0.24, 0.16][k];

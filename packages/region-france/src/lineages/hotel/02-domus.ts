@@ -98,8 +98,10 @@ export const domus: BuildingDef = {
     onFace(b, '+x', [11, 0, -9.2], () => {
       plate(b, archPts(0, 0, 1.5, 1.4, 'round', 6), 0.12, P.brickRed);
       plate(b, archPts(0, 0, 0.9, 1.0, 'round', 6), 0.14, 0x3a2418);
-      b.box(0.6, 0.25, 0.5, 0xd8642a, { at: [0, 0, 0.3] });
-      b.box(1.8, 0.7, 0.6, P.oakDark, { at: [0, 0, 0.9] }); // the woodpile (deliberately crude)
+      b.loose(() => { b.box(0.6, 0.25, 0.5, 0xd8642a, { at: [0, 0, 0.3] }); });
+      b.loose(() => {
+        b.box(1.8, 0.7, 0.6, P.oakDark, { at: [0, 0, 0.9] }); // the woodpile (deliberately crude)
+      });
     });
     b.shed(1.0, 3.2, 0.7, tile, { at: [11.5, 2.2, -9.2], high: '-x' });
     for (const z of [-10.6, -7.8]) b.cyl(0.08, 2.2, P.oak, { at: [11.9, 0, z], segs: 5 });
@@ -112,9 +114,11 @@ export const domus: BuildingDef = {
         b.box(0.8, 0.12, 0.6, P.oak, { at: [x + 1.0, 1.2, 0.32] });
       }
       // amphorae and a stack of pots at one shop
-      for (const dx of [-0.9, -0.5]) {
-        b.cyl(0.18, 0.7, P.terracotta, { at: [-8.4 + dx, 1.2, 0.3], segs: 6, rTop: 0.08 });
-      }
+      b.loose(() => {
+        for (const dx of [-0.9, -0.5]) {
+          b.cyl(0.18, 0.7, P.terracotta, { at: [-8.4 + dx, 1.2, 0.3], segs: 6, rTop: 0.08 });
+        }
+      });
       // the doorway with a stone threshold
       b.box(passW + 0.6, 3.3, 0.12, stone, { at: [0, 0.3, 0.02] });
       b.box(passW - 0.2, 2.9, 0.16, 0x3b3128, { at: [0, 0.3, 0.04] });

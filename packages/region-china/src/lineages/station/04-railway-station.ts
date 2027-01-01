@@ -123,8 +123,8 @@ export const railwayStation: BuildingDef = {
     b.box(vL, 0.4, 0.05, mix(P.cream, P.oak, 0.3), { at: [0, vY - 0.42, BZ0 - vD + 0.02], jitter: false });
     for (let i = 0; i <= 9; i++) b.collider(0.3, 0.3, { at: [-vL / 2 + 0.3 + (i * (vL - 0.6)) / 9, 0, BZ0 - vD + 0.3] });
     // benches, a bell and a semaphore signal at the end of the platform
-    boxes(b, [[-12.0, RAIL.plat.y, BZ0 - 0.6, 2.2, 0.45, 0.5], [10.0, RAIL.plat.y, BZ0 - 0.6, 2.2, 0.45, 0.5]], P.oak);
-    b.cyl(0.18, 0.3, P.gold, { at: [4.6, 2.4, BZ0 - 0.1], segs: 6 });
+    b.loose(() => { boxes(b, [[-12.0, RAIL.plat.y, BZ0 - 0.6, 2.2, 0.45, 0.5], [10.0, RAIL.plat.y, BZ0 - 0.6, 2.2, 0.45, 0.5]], P.oak); });
+    b.loose(() => { b.cyl(0.18, 0.3, P.gold, { at: [4.6, 2.4, BZ0 - 0.1], segs: 6 }); });
     b.box(0.2, 7.0, 0.2, P.white, { at: [HXS - 1.2, 0, RAIL.plat.edge + 0.4] });
     b.box(1.2, 0.25, 0.06, P.doorRed, { at: [HXS - 1.8, 6.2, RAIL.plat.edge + 0.55] });
     b.box(0.5, 0.06, 0.5, P.black, { at: [HXS - 1.2, 7.0, RAIL.plat.edge + 0.4] });

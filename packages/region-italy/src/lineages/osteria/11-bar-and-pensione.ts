@@ -12,28 +12,32 @@ const TOP = G + F * NF;
 
 /** A Fiat 500 (1957), front toward local +X. */
 function fiat500(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(2.95, 0.6, 1.3, color, { at: [0, 0.25, 0] });
-    b.box(1.6, 0.5, 1.2, color, { at: [-0.25, 0.85, 0] });
-    b.box(1.4, 0.36, 1.24, P.windowDark, { at: [-0.25, 0.92, 0] });
-    b.box(1.0, 0.04, 1.0, P.black, { at: [-0.3, 1.36, 0] });
-    b.sym((s) => {
-      b.sphere(0.09, P.windowLit, { at: [1.45, 0.65, s * 0.45], segs: 6 });
-      for (const x of [0.95, -0.95]) b.log(0.26, 0.16, P.timberBlack, { at: [x, 0, s * 0.6], axis: 'z', segs: 10 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.95, 0.6, 1.3, color, { at: [0, 0.25, 0] });
+      b.box(1.6, 0.5, 1.2, color, { at: [-0.25, 0.85, 0] });
+      b.box(1.4, 0.36, 1.24, P.windowDark, { at: [-0.25, 0.92, 0] });
+      b.box(1.0, 0.04, 1.0, P.black, { at: [-0.3, 1.36, 0] });
+      b.sym((s) => {
+        b.sphere(0.09, P.windowLit, { at: [1.45, 0.65, s * 0.45], segs: 6 });
+        for (const x of [0.95, -0.95]) b.log(0.26, 0.16, P.timberBlack, { at: [x, 0, s * 0.6], axis: 'z', segs: 10 });
+      });
+      b.box(0.05, 0.08, 1.3, P.aluminium, { at: [1.48, 0.35, 0] });
     });
-    b.box(0.05, 0.08, 1.3, P.aluminium, { at: [1.48, 0.35, 0] });
   });
 }
 
 /** A Vespa scooter, front toward local +X. */
 function vespa(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.9, 0.45, 0.5, color, { at: [-0.35, 0.25, 0] });
-    b.box(0.4, 0.12, 0.3, P.black, { at: [-0.35, 0.7, 0] });
-    b.box(0.5, 0.06, 0.3, color, { at: [0.25, 0.22, 0] });
-    b.box(0.12, 0.8, 0.4, color, { at: [0.55, 0.2, 0] });
-    b.box(0.08, 0.05, 0.65, P.aluminium, { at: [0.58, 1.0, 0] });
-    for (const x of [-0.5, 0.6]) b.log(0.18, 0.1, P.timberBlack, { at: [x, 0, 0], axis: 'z', segs: 8 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.9, 0.45, 0.5, color, { at: [-0.35, 0.25, 0] });
+      b.box(0.4, 0.12, 0.3, P.black, { at: [-0.35, 0.7, 0] });
+      b.box(0.5, 0.06, 0.3, color, { at: [0.25, 0.22, 0] });
+      b.box(0.12, 0.8, 0.4, color, { at: [0.55, 0.2, 0] });
+      b.box(0.08, 0.05, 0.65, P.aluminium, { at: [0.58, 1.0, 0] });
+      for (const x of [-0.5, 0.6]) b.log(0.18, 0.1, P.timberBlack, { at: [x, 0, 0], axis: 'z', segs: 8 });
+    });
   });
 }
 
@@ -85,8 +89,10 @@ export const barAndPensione: BuildingDef = {
     // inside: the counter and the espresso machine, seen through the glass
     b.box(4.0, 1.05, 0.7, P.marble, { at: [-4.6, 0, ZF - 1.6] });
     b.box(4.0, 0.06, 0.8, P.aluminium, { at: [-4.6, 1.05, ZF - 1.6] });
-    b.box(0.9, 0.55, 0.45, P.steel, { at: [-5.6, 1.11, ZF - 1.75] });
-    b.sphere(0.2, P.aluminium, { at: [-5.6, 1.86, ZF - 1.75], segs: 6 });
+    b.loose(() => {
+      b.box(0.9, 0.55, 0.45, P.steel, { at: [-5.6, 1.11, ZF - 1.75] });
+      b.sphere(0.2, P.aluminium, { at: [-5.6, 1.86, ZF - 1.75], segs: 6 });
+    });
     // the pensione door, with a small plaque
     b.box(1.2, 2.5, 0.1, P.aluminium, { at: [X1 - 1.4, 0, ZF - 0.28] });
     b.box(1.0, 2.3, 0.1, P.glassDark, { at: [X1 - 1.4, 0.1, ZF - 0.25], mat: 'glass' });
@@ -134,8 +140,10 @@ export const barAndPensione: BuildingDef = {
     }
     // washing on lines between the back balconies
     b.box(w - 1, 0.12, 0.9, frame, { at: [xm, G + F, ZB - 0.45] });
-    b.box(w - 2, 0.02, 0.02, P.white, { at: [xm, G + F + 1.4, ZB - 0.7] });
-    for (const x of spread(6, X0 + 1.5, X1 - 1.5)) b.box(0.5, 0.6, 0.02, b.pick([P.white, P.cladBlue, P.cladYellow, P.pinkWash]), { at: [x, G + F + 0.8, ZB - 0.7] });
+    b.loose(() => {
+      b.box(w - 2, 0.02, 0.02, P.white, { at: [xm, G + F + 1.4, ZB - 0.7] });
+      for (const x of spread(6, X0 + 1.5, X1 - 1.5)) b.box(0.5, 0.6, 0.02, b.pick([P.white, P.cladBlue, P.cladYellow, P.pinkWash]), { at: [x, G + F + 0.8, ZB - 0.7] });
+    });
 
     // ---------------- outside: tables under red umbrellas, a Vespa, a Fiat 500
     for (const x of [-6.6, -3.4, -0.2]) {
@@ -150,7 +158,7 @@ export const barAndPensione: BuildingDef = {
     b.panel(2.6, 2.2, P.aluminium, { at: [X0 + 2.2, 0, -6.4], facing: '+z' });
     for (const [x, z] of [[0, -5.0], [4.0, -5.0], [0, -8.6], [4.0, -8.6]] as const) b.box(0.12, 2.5, 0.12, P.castIron, { at: [x, 0, z] });
     for (const z of spread(6, -8.6, -5.0)) b.box(4.2, 0.06, 0.08, P.castIron, { at: [2.0, 2.5, z] });
-    b.blob(1.4, P.leaf, { at: [2.0, 2.7, -6.8], stretch: [1.5, 0.3, 1.3], detail: 0 });
+    b.lasting(() => { b.blob(1.4, P.leaf, { at: [2.0, 2.7, -6.8], stretch: [1.5, 0.3, 1.3], detail: 0 }); });
     for (const [x, z] of [[1.0, -6.2], [3.0, -7.4]] as const) cafeTable(b, [x, 0.04, z], P.white, P.aluminium, 2);
 
     b.collider(w, ZF - ZB, { at: [xm, 0, zm] });

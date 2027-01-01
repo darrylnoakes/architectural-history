@@ -102,8 +102,10 @@ export const ringWells: BuildingDef = {
 
     // ---- jars, spare rings, a shelter where the water carrier sits
     for (const [x, z, r] of [[-5.4, 4.6, 0.26], [-5.0, 3.9, 0.22], [-5.7, 5.3, 0.24], [-0.2, -0.6, 0.26], [0.35, -1.1, 0.22], [0.1, -2.0, 0.24], [-3.2, -0.4, 0.2]] as const) pot(b, r, [x, TOP, z], b.pick([P.terracotta, tint(P.terracotta, -0.08), P.greyBrickDark]));
-    for (const [x, z, n] of [[3.4, -6.6, 4], [4.9, -7.2, 2]] as const)
-      for (let i = 0; i < n; i++) b.lathe([[0.42, 0], [0.5, 0.03], [0.5, 0.24], [0.42, 0.27]], b.pick([clay, tint(clay, 0.04), tint(clay, -0.04)]), { at: [x + (i % 2) * 0.05, TOP + i * 0.28, z], segs: 12 });
+    b.loose(() => {
+      for (const [x, z, n] of [[3.4, -6.6, 4], [4.9, -7.2, 2]] as const)
+        for (let i = 0; i < n; i++) b.lathe([[0.42, 0], [0.5, 0.03], [0.5, 0.24], [0.42, 0.27]], b.pick([clay, tint(clay, 0.04), tint(clay, -0.04)]), { at: [x + (i % 2) * 0.05, TOP + i * 0.28, z], segs: 12 });
+    });
     const hx = -7.6, hz = -7.4;
     b.box(6.4, 0.35, 5, P.mudWall, { at: [hx, TOP, hz] });
     boxes(b, [[hx, 0.45, hz - 2.05, 5.6, 2.1, 0.32], [hx - 2.65, 0.45, hz - 0.3, 0.32, 2.1, 3.3], [hx + 2.65, 0.45, hz - 0.9, 0.32, 2.1, 2.1]], P.gobarPlaster);

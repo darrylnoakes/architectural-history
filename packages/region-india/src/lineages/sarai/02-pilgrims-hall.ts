@@ -95,8 +95,10 @@ export const pilgrimsHall: BuildingDef = {
 
     // ---- inside: sleeping benches with bedding, jars, the kitchen fire
     b.box(X * 2 - 1.6, 0.5, 2.1, brick, { at: [0, PL, -Z + hw + 1.05] });
-    for (const [i, x] of spread(8, -10.5, 10.5).entries()) if (i % 3 !== 1) b.box(0.8, 0.1, 1.8, [P.limewash, P.saffron, P.ochreWash][i % 3]!, { at: [x, PL + 0.5, -Z + hw + 1.05] });
-    for (const [x, z, r] of [[-8.9, 0.6, 0.3], [-8.9, 1.3, 0.24], [-8.8, -1.7, 0.32], [-8.9, 0, 0.2]] as const) b.sphere(r, P.kiln, { at: [x, PL + r, z], segs: 7 });
+    b.loose(() => {
+      for (const [i, x] of spread(8, -10.5, 10.5).entries()) if (i % 3 !== 1) b.box(0.8, 0.1, 1.8, [P.limewash, P.saffron, P.ochreWash][i % 3]!, { at: [x, PL + 0.5, -Z + hw + 1.05] });
+      for (const [x, z, r] of [[-8.9, 0.6, 0.3], [-8.9, 1.3, 0.24], [-8.8, -1.7, 0.32], [-8.9, 0, 0.2]] as const) b.sphere(r, P.kiln, { at: [x, PL + r, z], segs: 7 });
+    });
     hearth(b, [8.4, PL, 1.6]);
     hearth(b, [8.4, PL, 0.6]);
     b.box(0.8, 0.8, 0.5, tint(P.khaprail, -0.04), { at: [10, y + 1.9, 0.6] }); // smoke vent on the kitchen roof

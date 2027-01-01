@@ -87,7 +87,7 @@ export const widowsAshram: BuildingDef = {
     b.box(W - 1, 0.08, HALL - 1, P.sandstone, { at: [CX, FL, hz] });
     const mats = new Tri();
     for (let j = 0; j < 4; j++) for (const s of [-1, 1]) mats.box(CX + s * 5.4 - 4.2, CX + s * 5.4 + 4.2, FL + 0.08, FL + 0.12, Z0 + 2.6 + j * 1.35, Z0 + 3.35 + j * 1.35);
-    mats.put(b, P.rushMat);
+    b.loose(() => mats.put(b, P.rushMat));
     // a low stage with a harmonium, and a curtained shelf where Krishna's picture hangs
     b.box(3.4, 0.4, 1.6, P.oak, { at: [CX, FL + 0.08, Z0 + 1.4] });
     b.box(0.8, 0.35, 0.45, P.lacquerBrown, { at: [CX - 0.6, FL + 0.48, Z0 + 1.6] });
@@ -187,12 +187,14 @@ export const widowsAshram: BuildingDef = {
     b.box(1.6, 0.35, 1.6, trim, { at: [CX, 0.12, 0.8] });
     b.box(0.85, 1.0, 0.85, wash, { at: [CX, 0.47, 0.8] });
     b.box(1.0, 0.12, 1.0, trim, { at: [CX, 1.47, 0.8] });
-    b.blob(0.42, P.leaf, { at: [CX, 1.9, 0.8], detail: 0 });
+    b.lasting(() => b.blob(0.42, P.leaf, { at: [CX, 1.9, 0.8], detail: 0 }));
     b.box(0.16, 0.12, 0.16, P.windowLit, { at: [CX + 0.6, 0.47, 1.4], jitter: false });
     b.light([CX + 0.6, 0.13, 1.5], 2.4, 0xffa850);
     b.box(2.2, 0.5, 0.9, P.cementRender, { at: [cx0 + G + 1.6, 0.12, 5.6] });
     b.box(1.9, 0.03, 0.6, P.water, { at: [cx0 + G + 1.6, 0.6, 5.6], mat: 'glass', jitter: false });
-    for (const [x, z] of [[-4.0, 4.4], [-3.6, 4.8]]) b.sphere(0.2, P.kalashGold, { at: [CX + x, 0.3, z], segs: 6 });
+    b.loose(() => {
+      for (const [x, z] of [[-4.0, 4.4], [-3.6, 4.8]]) b.sphere(0.2, P.kalashGold, { at: [CX + x, 0.3, z], segs: 6 });
+    });
     // lanterns by the hall and in the passage
     b.box(0.2, 0.3, 0.2, P.windowLit, { at: [CX, FL + 2.45, Z1 - 0.7], jitter: false });
     b.light([CX, 0.02, Z1 + 1.2], 3.0, 0xffb060);
@@ -224,8 +226,10 @@ export const widowsAshram: BuildingDef = {
     const col = b.since(2013);
     const cloth = col ? [P.distemperPink, P.white, P.marigold, P.distemperGreen, P.sindoor, P.distemperBlue] : [P.white, P.white, 0xf2f0ea, P.white, P.white, 0xf2f0ea];
     for (const [k, z] of [[0, -5.4], [1, -3.6]] as const) {
-      b.beam([gl, 2.75, z], [gr, 2.75, z], 0.03, 0.03, P.iron, J);
-      for (let i = 0; i < 3; i++) b.box(1.7, 1.5 + 0.15 * ((i + k) % 2), 0.03, cloth[i + k * 3], { at: [CX - 2.9 + i * 2.55 + k * 0.4, 1.18, z], ...J });
+      b.loose(() => {
+        b.beam([gl, 2.75, z], [gr, 2.75, z], 0.03, 0.03, P.iron, J);
+        for (let i = 0; i < 3; i++) b.box(1.7, 1.5 + 0.15 * ((i + k) % 2), 0.03, cloth[i + k * 3], { at: [CX - 2.9 + i * 2.55 + k * 0.4, 1.18, z], ...J });
+      });
     }
     if (col) {
       const pts: [number, number, number, number][] = [[-2.2, 3.2, 0.8, P.sindoor], [1.9, 4.4, 0.9, P.marigold], [2.6, -0.6, 0.7, P.distemperPink], [-2.6, -1.4, 0.8, P.islamicGreen], [0.4, 6.0, 0.7, P.sindoor], [-0.6, -2.4, 0.6, P.marigold]];

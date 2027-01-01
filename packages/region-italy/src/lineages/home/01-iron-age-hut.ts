@@ -92,9 +92,11 @@ export const ironAgeHut: BuildingDef = {
     b.gable(1.9, 1.5, 0.75, thatch, { at: [0, 1.82, zf + 0.55], ridge: 'z', overhang: 0.15, thick: 0.25 });
 
     // household things: a storage jar, a quern, a log pile, a fenced plot with a pig
-    b.cyl(0.32, 0.7, tint(P.mud, 0.08), { at: [-1.4, 0, zf - 0.1], rTop: 0.2, segs: 8 });
-    b.cyl(0.3, 0.25, P.peperino, { at: [1.5, 0, zf - 0.3], segs: 8 });
-    for (let i = 0; i < 4; i++) b.log(0.09, 1.3, P.bark, { at: [2.5, i * 0.17, -1.2 + (i % 2) * 0.1], axis: 'z', segs: 5 });
+    b.loose(() => {
+      b.cyl(0.32, 0.7, tint(P.mud, 0.08), { at: [-1.4, 0, zf - 0.1], rTop: 0.2, segs: 8 });
+      b.cyl(0.3, 0.25, P.peperino, { at: [1.5, 0, zf - 0.3], segs: 8 });
+      for (let i = 0; i < 4; i++) b.log(0.09, 1.3, P.bark, { at: [2.5, i * 0.17, -1.2 + (i % 2) * 0.1], axis: 'z', segs: 5 });
+    });
 
     // a hearth outside for summer cooking
     b.cyl(0.55, 0.12, P.peperino, { at: [-2.9, 0, 2.6], segs: 8 });
@@ -112,9 +114,11 @@ export const ironAgeHut: BuildingDef = {
     pen(-5.5, -7.8, -1.5, -7.8);
     pen(-5.5, -4.6, -5.5, -7.8);
     pen(-1.5, -4.6, -1.5, -6.6);
-    b.group({ at: [-3.3, 0, -6.4], rotY: 0.6 }, () => {
-      b.box(0.45, 0.45, 0.9, 0x6a5048, { at: [0, 0.22, 0] });
-      b.box(0.3, 0.3, 0.3, 0x6a5048, { at: [0, 0.32, 0.55] });
+    b.loose(() => {
+      b.group({ at: [-3.3, 0, -6.4], rotY: 0.6 }, () => {
+        b.box(0.45, 0.45, 0.9, 0x6a5048, { at: [0, 0.22, 0] });
+        b.box(0.3, 0.3, 0.3, 0x6a5048, { at: [0, 0.32, 0.55] });
+      });
     });
     vegBed(b, 3.4, -6.0, 3.0, 4.4, { rows: 5, color: P.crop });
     b.tree(b.range(5, 6), { at: [-5.0, 0, -1.6], kind: 'round' });

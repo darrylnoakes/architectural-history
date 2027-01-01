@@ -149,7 +149,7 @@ export const operaHouse: BuildingDef = {
       { at: [0, 0, AUD_Z0 + 0.3], holes: [[[-5.4, 1.4], [5.4, 1.4], [5.4, 10.8], [-5.4, 10.8]]] },
     );
     b.panel(11.6, 10.0, gold, { at: [0, 1.1, AUD_Z0 + 0.6], depth: 0.05 });
-    b.panel(10.8, 9.4, red, { at: [0, 1.4, AUD_Z0 + 0.62], depth: 0.07 });
+    b.loose(() => { b.panel(10.8, 9.4, red, { at: [0, 1.4, AUD_Z0 + 0.62], depth: 0.07 }); });
     b.panel(3.0, 1.6, gold, { at: [0, 12.0, AUD_Z0 + 0.6], shape: 'segmental', depth: 0.08 }); // the arms over the stage
     b.box(11.2, 1.2, 1.2, oak, { at: [0, 0, AUD_Z0 + 1.2] }); // stage front
 

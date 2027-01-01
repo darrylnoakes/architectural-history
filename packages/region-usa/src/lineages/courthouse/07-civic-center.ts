@@ -20,13 +20,15 @@ const LIB = { x0: 4, x1: 20.5, z0: -5, z1: 11, h: 8.4 };
 
 /** An abstract sculpture of welded weathering-steel plates, on a low base. */
 function sculpture(b: Builder, x: number, z: number): void {
-  const steel = P.rust;
-  b.box(3.2, 0.4, 3.2, P.concreteDark, { at: [x, PLAZA, z] });
-  b.group({ at: [x, PLAZA + 0.4, z] }, () => {
-    b.extrude([[-0.3, 0], [0.3, 0], [0.9, 4.2], [0.3, 7.4], [0.0, 7.0], [0.2, 4.4]], 0.18, steel, { rotY: 0.3 });
-    b.extrude([[-0.4, 0], [0.2, 0], [-0.4, 3.6], [-1.6, 5.6], [-1.9, 5.3], [-0.8, 3.4]], 0.18, steel, { rotY: -0.9 });
-    b.extrude([[0, 0], [0.5, 0], [1.6, 2.6], [2.2, 3.0], [2.0, 3.3], [1.2, 2.8]], 0.18, tint(steel, -0.05), { rotY: 1.9 });
-    b.box(0.9, 0.18, 0.9, steel, { at: [0.6, 4.1, 0.1], rot: [0.3, 0.4, 0.5] });
+  return b.lasting(() => {
+    const steel = P.rust;
+    b.box(3.2, 0.4, 3.2, P.concreteDark, { at: [x, PLAZA, z] });
+    b.group({ at: [x, PLAZA + 0.4, z] }, () => {
+      b.extrude([[-0.3, 0], [0.3, 0], [0.9, 4.2], [0.3, 7.4], [0.0, 7.0], [0.2, 4.4]], 0.18, steel, { rotY: 0.3 });
+      b.extrude([[-0.4, 0], [0.2, 0], [-0.4, 3.6], [-1.6, 5.6], [-1.9, 5.3], [-0.8, 3.4]], 0.18, steel, { rotY: -0.9 });
+      b.extrude([[0, 0], [0.5, 0], [1.6, 2.6], [2.2, 3.0], [2.0, 3.3], [1.2, 2.8]], 0.18, tint(steel, -0.05), { rotY: 1.9 });
+      b.box(0.9, 0.18, 0.9, steel, { at: [0.6, 4.1, 0.1], rot: [0.3, 0.4, 0.5] });
+    });
   });
 }
 
@@ -139,7 +141,9 @@ export const civicCenter: BuildingDef = {
     sculpture(b, 1, 13);
     b.box(9, 0.5, 4.4, conc, { at: [-10, PLAZA, 15.5] });
     b.box(8.4, 0.05, 3.8, P.water, { at: [-10, PLAZA + 0.42, 15.5], mat: 'glass', jitter: false });
-    for (const x of [-12.5, -10, -7.5]) b.cyl(0.08, 1.4, P.white, { at: [x, PLAZA + 0.45, 15.5], segs: 4, rTop: 0.02 });
+    b.loose(() => {
+      for (const x of [-12.5, -10, -7.5]) b.cyl(0.08, 1.4, P.white, { at: [x, PLAZA + 0.45, 15.5], segs: 4, rTop: 0.02 });
+    });
     for (const x of [-19.5, -17, -14.5]) flagpole(b, [x, PLAZA, 19.2], 12, { w: 2.2, h: 1.3 });
     for (const [x, z] of [
       [-18, 9],

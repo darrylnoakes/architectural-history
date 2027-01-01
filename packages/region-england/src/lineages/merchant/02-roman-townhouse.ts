@@ -86,7 +86,9 @@ export const romanTownhouse: BuildingDef = {
     b.panel(0.7, 0.8, 0x1d1714, { at: [7, 0, -11.05], facing: '-z', shape: 'round', depth: 0.02 });
     b.sym((s) => b.cyl(0.08, 1.5, P.oak, { at: [7 + s * 1.2, 0, -11.85], segs: 5 }));
     b.shed(2.8, 1.0, 0.45, tile, { at: [7, 1.5, -11.5], high: '+z' });
-    for (let i = 0; i < 4; i++) b.log(0.12, 1.1, P.bark, { at: [5.4, i * 0.2, -11.5 - (i % 2) * 0.12], axis: 'x', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.12, 1.1, P.bark, { at: [5.4, i * 0.2, -11.5 - (i % 2) * 0.12], axis: 'x', segs: 6 });
+    });
 
     // ---- the colonnaded courtyard
     b.box(11, 0.06, 12.5, P.paving, { at: [0, 0, 0.25] });
@@ -95,9 +97,11 @@ export const romanTownhouse: BuildingDef = {
     b.box(7.0, 0.11, 1.0, P.gravel, { at: [0, 0, 0.25] });
     b.cyl(1.0, 0.35, P.limestone, { at: [0, 0, 0.25], segs: 12 });
     b.cyl(0.85, 0.36, P.water, { at: [0, 0, 0.25], segs: 12, mat: 'glass' });
-    for (const [x, z] of [[-2.2, -2.6], [2.2, -2.6], [-2.2, 3.1], [2.2, 3.1]]) {
-      b.blob(0.5, P.hedge, { at: [x, 0.4, z], stretch: [1, 0.8, 1] });
-    }
+    b.lasting(() => {
+      for (const [x, z] of [[-2.2, -2.6], [2.2, -2.6], [-2.2, 3.1], [2.2, 3.1]]) {
+        b.blob(0.5, P.hedge, { at: [x, 0.4, z], stretch: [1, 0.8, 1] });
+      }
+    });
     const colX = 3.7;
     const zBack = -4.2;
     const zFront = 4.7;

@@ -194,9 +194,11 @@ export const barrage: BuildingDef = {
       b.stairs(2.0, 0.55, 0.9, 3, stone, { at: [0, 0, 4.6] });
       b.light([0, 0.6, 3.4], 5, 0xffc070);
     });
-    for (let i = 0; i < 5; i++) b.box(1.7, 0.75, 0.6, P.hedge, { at: [-13.4 + i * 2.3, 0.05, -57.8] });
+    b.lasting(() => {
+      for (let i = 0; i < 5; i++) b.box(1.7, 0.75, 0.6, P.hedge, { at: [-13.4 + i * 2.3, 0.05, -57.8] });
+    });
     acacia(b, 6, [-11.6, 0, -61.0]);
-    b.box(1.6, 0.42, 0.6, P.oak, { at: [-7.4, 0.1, -62.6], rotY: 0.3 });
+    b.loose(() => b.box(1.6, 0.42, 0.6, P.oak, { at: [-7.4, 0.1, -62.6], rotY: 0.3 }));
     // the lock-keeper's office on the other side of the ramp
     b.group({ at: [10.8, 0, -66.4] }, () => {
       b.box(4.6, 3.0, 5.6, P.limewashNile);

@@ -120,20 +120,22 @@ export function niches(b: Builder, r: number, y: number, h: number, n: number, w
 
 /** Swags of flowers hung from pegs round a surface of radius r (at the pegs) that leans in by `lean` a metre. */
 export function garlands(b: Builder, r: number, y: number, n: number, sag: number, lean: number, color: number): void {
-  const T = new Tri(), G = new Tri();
-  const at = (a: number, dy: number, out: number): Vec3 => [Math.sin(a) * (r - lean * dy + out), y + dy, Math.cos(a) * (r - lean * dy + out)];
-  for (let i = 0; i < n; i++) {
-    const a0 = (i / n) * Math.PI * 2, da = (Math.PI * 2) / n;
-    for (let j = 0; j < 4; j++) {
-      const u0 = j / 4, u1 = (j + 1) / 4;
-      const s0 = -sag * 4 * u0 * (1 - u0), s1 = -sag * 4 * u1 * (1 - u1);
-      T.quad(at(a0 + da * u0, s0 - 0.24, 0.14), at(a0 + da * u1, s1 - 0.24, 0.14), at(a0 + da * u1, s1, 0.1), at(a0 + da * u0, s0, 0.1));
+  return b.loose(() => {
+    const T = new Tri(), G = new Tri();
+    const at = (a: number, dy: number, out: number): Vec3 => [Math.sin(a) * (r - lean * dy + out), y + dy, Math.cos(a) * (r - lean * dy + out)];
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2, da = (Math.PI * 2) / n;
+      for (let j = 0; j < 4; j++) {
+        const u0 = j / 4, u1 = (j + 1) / 4;
+        const s0 = -sag * 4 * u0 * (1 - u0), s1 = -sag * 4 * u1 * (1 - u1);
+        T.quad(at(a0 + da * u0, s0 - 0.24, 0.14), at(a0 + da * u1, s1 - 0.24, 0.14), at(a0 + da * u1, s1, 0.1), at(a0 + da * u0, s0, 0.1));
+      }
+      const f = frame(...at(a0, -0.1, 0), a0);
+      G.obox(f, -0.08, 0.08, 0, 0.18, -0.1, 0.3, true);
     }
-    const f = frame(...at(a0, -0.1, 0), a0);
-    G.obox(f, -0.08, 0.08, 0, 0.18, -0.1, 0.3, true);
-  }
-  T.put(b, color);
-  G.put(b, P.sikriRedDark);
+    T.put(b, color);
+    G.put(b, P.sikriRedDark);
+  });
 }
 
 /** A small solid stupa given by a pilgrim or in memory of a monk. `r` is the radius of its dome. */

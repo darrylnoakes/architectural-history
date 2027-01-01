@@ -127,7 +127,7 @@ export const grandeesHouse: BuildingDef = {
     pots(b, [-0.8, Y, -7], 3);
     // a sacred shrub in its square planter, and a tree in the front court
     b.box(0.9, 0.9, 0.9, brick, { at: [4.2, Y, -8.2] });
-    b.blob(0.5, P.leafDark, { at: [4.2, Y + 1.3, -8.2], detail: 0 });
+    b.lasting(() => b.blob(0.5, P.leafDark, { at: [4.2, Y + 1.3, -8.2], detail: 0 }));
     b.tree(5.6, { at: [-4.6, Y, 9.6] });
     b.box(1.8, 0.35, 1.8, brick, { at: [-4.6, Y, 9.6] });
     oilLamp(b, [4.6, Y + 1.5, -14.25], 2.4, Y);

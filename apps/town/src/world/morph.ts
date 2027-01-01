@@ -106,8 +106,8 @@ function movingDepth(src: THREE.Material | undefined): THREE.Material {
   return m;
 }
 
-/** What every vertex of a model carries: where it is, which way it faces, its colour, and what it does at night. */
-const SHARED = ['position', 'normal', 'color', 'glow'];
+/** What every vertex of a model carries: where it is, which way it faces, its colour, what it does at night, and what becomes of it in a ruin. */
+const SHARED = ['position', 'normal', 'color', 'glow', 'ruin'];
 
 function meshOf(b: Built, kind: MatKind): THREE.Mesh | undefined {
   return b.object.children.find((c) => c.userData.kind === kind) as THREE.Mesh | undefined;
@@ -133,8 +133,8 @@ function subset(b: Built, kind: MatKind, parts: Part[]): { mesh: THREE.Mesh; lis
       continue;
     }
     const size = attr.itemSize;
-    const from = attr.array as Float32Array;
-    const to = new Float32Array(n * size);
+    const from = attr.array as Float32Array | Int16Array;
+    const to = new (from.constructor as Float32ArrayConstructor | Int16ArrayConstructor)(n * size);
     let k = 0;
     for (const p of list) {
       to.set(from.subarray(p.start * size, (p.start + p.count) * size), k);

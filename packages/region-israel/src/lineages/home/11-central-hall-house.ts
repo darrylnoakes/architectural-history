@@ -94,7 +94,7 @@ export const centralHallHouse: BuildingDef = {
       flats(b, [[sx, 0.12, 1.9, 2.45]], SHADE, 0.055);
       const shop = maybe(b, 'shop', 0.65);
       flats(b, shop ? [[sx - 1.18, 0.12, 0.46, 2.4], [sx + 1.18, 0.12, 0.46, 2.4]] : [[sx - 0.48, 0.12, 0.92, 2.42], [sx + 0.48, 0.12, 0.92, 2.42]], tint(P.cedarBeam, 0.03), 0.08);
-      if (shop) { bx(b, sx - 0.8, sx + 0.8, 0.1, 0.85, 0.05, 0.6, P.cedarBeam); flats(b, [[sx - 0.4, 0.86, 0.6, 0.35], [sx + 0.35, 0.86, 0.5, 0.25]], 0xe08a2e, 0.35); }
+      if (shop) b.loose(() => { bx(b, sx - 0.8, sx + 0.8, 0.1, 0.85, 0.05, 0.6, P.cedarBeam); flats(b, [[sx - 0.4, 0.86, 0.6, 0.35], [sx + 0.35, 0.86, 0.5, 0.25]], 0xe08a2e, 0.35); });
       lampNiche(b, -s * 1.15, 1.7);
     });
     // the balcony on its iron brackets
@@ -123,7 +123,7 @@ export const centralHallHouse: BuildingDef = {
     if (tree === 'palm') datePalm(b, size(b, 'palm', 5.6, 6.9, 6.8), [-s * 3.95, 0, 6.3], { seed: 1 + (b.seed % 7), fronds: 9 });
     if (tree === 'orange') citrusTree(b, 3.2, [-s * 4.0, 0, 6.3], { fruit: true });
     for (let i = 0; i < 2; i++) jar(b, [-s * (1.4 + i * 0.6), 0.04, zf + 0.5], 0.2, P.terracotta);
-    if (tree === 'jars') for (let i = 0; i < 3; i++) b.blob(0.42, P.vineLeaf, { at: [-s * (2.4 + i * 1.0), 0.35, 6.9], detail: 0 });
+    b.lasting(() => { if (tree === 'jars') for (let i = 0; i < 3; i++) b.blob(0.42, P.vineLeaf, { at: [-s * (2.4 + i * 1.0), 0.35, 6.9], detail: 0 }); });
 
     // ---- later
     if (b.since(1925)) {

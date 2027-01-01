@@ -106,7 +106,9 @@ export const mamlukMosque: BuildingDef = {
     b.box(2.3, 0.03, 4.3, P.water, { at: [-14.8, 0.6, 5.8], mat: 'glass' });
     slab(b, -W + 0.4, -X, HF + 0.3, 1.6, 0, 2.6, OUTER, { solid: true });
     flat(b, [-16.2, -14.7, -13.2].map((x) => rect(x, 0, 0.8, 1.8)), P.cedarMast, { at: [0, 0, 1.6] });
-    for (const [x, z] of [[13.8, 3], [15.8, 6.5]]) { b.box(1.0, 0.3, 2.1, P.limewashOld, { at: [x, 0, z], rotY: Math.PI / 2 }); b.box(0.7, 0.3, 1.7, P.limewashOld, { at: [x, 0.3, z], rotY: Math.PI / 2 }); }
+    b.lasting(() => {
+      for (const [x, z] of [[13.8, 3], [15.8, 6.5]]) { b.box(1.0, 0.3, 2.1, P.limewashOld, { at: [x, 0, z], rotY: Math.PI / 2 }); b.box(0.7, 0.3, 1.7, P.limewashOld, { at: [x, 0.3, z], rotY: Math.PI / 2 }); }
+    });
     b.tree(4.2, { at: [14.6, 0, 10.4], kind: 'olive' });
 
     // ---- the niche of coloured marble, the pulpit of 1155, the Koran stand, lamps
@@ -114,8 +116,10 @@ export const mamlukMosque: BuildingDef = {
     flat(b, [-0.5, -0.25, 0, 0.25, 0.5].map((d) => rect(d, 0.2, 0.12, 1.5)), P.marble, { at: [0, 0, Q + 0.94], z: 0.04 });
     flat(b, strokes(0, 3.75, 3.1, 0.45), P.reliefGreen, { at: [0, 0, Q + 1.13], z: 0.05 });
     pulpit(b, [2.8, 0.06, Q + 1.15], P.cedarMast);
-    b.box(1.1, 0.9, 0.8, P.mashrabiyaWood, { at: [-2.6, 0.1, Q + 3.4] });
-    for (const s of [-1, 1]) b.box(0.6, 0.06, 0.7, P.cedarMast, { at: [-2.6 + s * 0.24, 1.0, Q + 3.4], rot: [0, 0, s * 0.5] });
+    b.loose(() => b.box(1.1, 0.9, 0.8, P.mashrabiyaWood, { at: [-2.6, 0.1, Q + 3.4] }));
+    b.loose(() => {
+      for (const s of [-1, 1]) b.box(0.6, 0.06, 0.7, P.cedarMast, { at: [-2.6 + s * 0.24, 1.0, Q + 3.4], rot: [0, 0, s * 0.5] });
+    });
     for (const [x, z] of [[0, Q + 3], [-6.8, -7.2], [6.8, -7.2], [-14.6, -7.2], [14.6, -7.2]]) hangingLamp(b, [x, 3.4, z], 3.6);
     hangingLamp(b, [0, 4.6, 18.0], 3.2);
     // the fountain in the court, a stone basin under a small dome on columns

@@ -186,9 +186,11 @@ export const galleria: BuildingDef = {
       [-7.0, 1.3],
       [-9.0, -1.3],
     ] as [number, number][]) {
-      b.cyl(0.35, 0.05, P.marble, { at: [x, 0.85, z], segs: 8 });
-      b.cyl(0.04, 0.73, P.castIron, { at: [x, 0.12, z], segs: 4 });
-      for (const s of [-1, 1]) b.box(0.36, 0.85, 0.36, P.castIron, { at: [x + s * 0.55, 0.12, z] });
+      b.loose(() => {
+        b.cyl(0.35, 0.05, P.marble, { at: [x, 0.85, z], segs: 8 });
+        b.cyl(0.04, 0.73, P.castIron, { at: [x, 0.12, z], segs: 4 });
+        for (const s of [-1, 1]) b.box(0.36, 0.85, 0.36, P.castIron, { at: [x + s * 0.55, 0.12, z] });
+      });
     }
     for (const [x, z] of [
       [1.9, 1.9],

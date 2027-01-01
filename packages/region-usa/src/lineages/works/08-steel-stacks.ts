@@ -100,7 +100,9 @@ export const steelStacks: BuildingDef = {
       [14.0, 1.2],
       [25.0, 1.2],
     ]) b.tree(7, { at: [x, 0, z], kind: 'round' });
-    for (const x of lin(4, 11, 28)) b.box(1.8, 0.45, 0.5, P.larch, { at: [x, 0, 2.6] }); // benches facing the furnaces
+    b.loose(() => {
+      for (const x of lin(4, 11, 28)) b.box(1.8, 0.45, 0.5, P.larch, { at: [x, 0, 2.6] }); // benches facing the furnaces
+    });
 
     // ---- the floodlights round the furnace and the stoves
     const { fx, fz } = SW;

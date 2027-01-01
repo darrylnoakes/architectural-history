@@ -1636,3 +1636,56 @@ A lineage's `index.ts` lists its stages. Besides `from`, a stage can say when it
 being built (`builtUntil`) and what became of it if nothing replaced it in time (`end`: renewed,
 ruined or cleared). Ruins need no modelling: any building can be shown as its own ruin. The rules
 are set out under "Timing rules" in `docs/LINEAGES.md`.
+
+## What a ruin keeps
+
+The town shows an abandoned building as the same model, cut off at a ragged height and weathered.
+Most of it is left as stumps of wall, knee to shoulder high, broken in steps as masonry breaks; here
+and there a stretch still stands tall. The builder works the rest out from the pieces themselves:
+
+- Upstairs floors, flat roofs and roof coverings go (a piece upstairs that is nearly all slope is
+  taken for a covering), and so do rafters, purlins and other long timbers that do not stand upright.
+  The glass is out of the frames. No lid is left on a shell.
+- Whatever else is upstairs stays only if something that still stands carries it: a wall under it, or
+  a wall beside it as a wall carries a window. A chimney in the middle of a roof, a dormer, a finial, a
+  bench on an upper floor go with what they stood on. Nothing is left hanging in the air.
+- A small piece (under 4 m in plan) goes whole where the wall under it has broken down below its
+  foot, so a window frame is never left cut in half.
+- A low broad solid on the ground (a platform, a podium, a terrace, a flight of steps: at most 1.7 m
+  high and 2.5 m or more both ways) is not cut, and a floor laid on it stays. Only walls break down.
+
+Two things the builder cannot guess, and you must say:
+
+- **What is carried off.** Wrap it in `b.loose(() => { … })`: every person and animal; goods and
+  movable furniture (jars, sacks, bales, barrels, trestle stalls, benches that can be lifted, tools,
+  ladders); cloth and paper (awnings, tents, washing, flags, hanging signs, lanterns); vehicles and
+  boats; smoke, steam and fire. It is gone from the ruin, whole. Without this the ruin keeps its
+  shoppers for a century, cut off at the knee.
+- **What outlasts the building.** Wrap it in `b.lasting(() => { … })`: living plants (trees, hedges,
+  vines, crops in the plot) and stone markers in the open air (gravestones, steles, obelisks, stone
+  lanterns, statues out of doors). It stands whole in the ruin and is not weathered, as long as it
+  stands on the ground or on a platform: a tree on a roof terrace goes with the roof.
+
+Everything else is fabric and needs no mark: walls, roofs, floors, doors, stairs, ovens, troughs,
+built counters and benches, fences, wells, paving, fixed machinery. When unsure, leave it as fabric.
+
+Both return what the function returns, so the whole body of a helper can be wrapped:
+
+```ts
+function porter(b: Builder, at: Vec3) {
+  return b.loose(() => {
+    b.cyl(0.2, 1.3, P.doorBlue, { at, rTop: 0.16, segs: 6 });
+    b.sphere(0.15, 0xe0b89a, { at: [at[0], at[1] + 1.45, at[2]], segs: 6 });
+  });
+}
+```
+
+Mark the helper that draws, not each call to it. `b.tree`, `b.figure` and the kit's own animals,
+vehicles, boats and trees are marked already. Where the two are nested, loose wins: a shrub in a tub
+on a cart goes with the cart. A helper that writes triangles into a bag makes no piece of its own;
+the mark goes round the call that empties the bag, so keep loose things in a bag of their own.
+
+See any building as its ruin with `--ruin` (`--ruin=dry` for a dry country) in `tools/shot.mjs`, or
+`&ruin=1` in the gallery. `npx tsx tools/ruin-report.ts <region> [lineage] [building]` (from
+`apps/town`) lists what becomes of every piece, and prints for each building a triangle count and a
+sum over all its corners and colours: marking something loose or lasting must leave both unchanged.

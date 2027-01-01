@@ -108,7 +108,7 @@ function build(b: Builder): void {
     b.light([x, PY, 0.2], 5, 0xffcc88);
     b.light([x, PY, -15], 5, 0xffcc88);
   }
-  boxes(b, [-19, -5, 9].flatMap((x): Bx[] => [[x, PY + 0.4, -17.3, 2.2, 0.08, 0.5], [x, PY, -17.3, 1.8, 0.4, 0.3], [x, PY + 0.4, 2.9, 2.2, 0.08, 0.5], [x, PY, 2.9, 1.8, 0.4, 0.3]]), P.oak);
+  b.loose(() => boxes(b, [-19, -5, 9].flatMap((x): Bx[] => [[x, PY + 0.4, -17.3, 2.2, 0.08, 0.5], [x, PY, -17.3, 1.8, 0.4, 0.3], [x, PY + 0.4, 2.9, 2.2, 0.08, 0.5], [x, PY, 2.9, 1.8, 0.4, 0.3]]), P.oak));
   people(b, [[-12, PY, -2.2], [-10.8, PY, -2.8], [8, PY, -1.4], [-3, PY, -14], [12, PY, -14.2]], [P.white, P.distemperBlue, P.saffron, P.whitewashAged]);
   people(b, [[-15, PY, -2.6], [3.6, PY, -2.8], [-6, 0.05, 16.6]], [P.hoardingRed]);
   bundles(b, [[-11.6, PY, -2.0], [8.7, PY, -1.7], [-2.3, PY, -14.4], [-15.7, PY, -2.4]]);
@@ -151,7 +151,7 @@ function build(b: Builder): void {
     });
     [[28.8, P.saffron], [31.2, P.islamicGreen]].forEach(([x, c]) => {
       b.box(1.3, 0.8, 0.8, trim, { at: [x!, PY, 2.9], jitter: false });
-      b.sym((s) => b.cyl(0.2, 0.45, P.kiln, { at: [x! + s * 0.32, PY + 0.8, 2.9], rTop: 0.12, segs: 7, jitter: false }));
+      b.loose(() => b.sym((s) => b.cyl(0.2, 0.45, P.kiln, { at: [x! + s * 0.32, PY + 0.8, 2.9], rTop: 0.12, segs: 7, jitter: false })));
       boxes(b, [[x!, PY + 1.9, 3.1, 1.2, 0.35, 0.06], [x! - 0.55, PY, 3.1, 0.06, 1.9, 0.06], [x! + 0.55, PY, 3.1, 0.06, 1.9, 0.06]], c!);
     });
   }

@@ -196,28 +196,30 @@ export const jeuDePaume: BuildingDef = {
       b.box(0.22, 1.5, 0.22, black, { at: [x, 1.0, gz] });
     }
     b.box(IX1 - IX0 - GAL, 0.2, 0.3, black, { at: [(IX0 + GAL + IX1) / 2, 2.5, gz] });
-    b.panel(IX1 - IX0 - GAL, 1.5, net, { at: [(IX0 + GAL + IX1) / 2, 1.0, gz - 0.1], depth: 0.01 });
+    b.loose(() => { b.panel(IX1 - IX0 - GAL, 1.5, net, { at: [(IX0 + GAL + IX1) / 2, 1.0, gz - 0.1], depth: 0.01 }); });
     b.beam([(IX0 + GAL + IX1) / 2, 2.62, gz + 0.12], [(IX0 + GAL + IX1) / 2, 3.95, IZ0], IX1 - IX0 - GAL, 0.16, tile);
     // benches in the gallery
-    b.box(IX1 - IX0 - GAL - 0.4, 0.45, 0.4, oak, { at: [(IX0 + GAL + IX1) / 2, 0, IZ0 + 0.5] });
+    b.loose(() => { b.box(IX1 - IX0 - GAL - 0.4, 0.45, 0.4, oak, { at: [(IX0 + GAL + IX1) / 2, 0, IZ0 + 0.5] }); });
     // the end gallery and its penthouse
     const gx = IX0 + GAL;
     b.box(0.3, 1.0, IZ1 - IZ0, black, { at: [gx, 0, (IZ0 + IZ1) / 2] });
     for (let i = 0; i <= 5; i++) b.box(0.22, 1.5, 0.22, black, { at: [gx, 1.0, IZ0 + ((IZ1 - IZ0) * i) / 5] });
     b.box(0.3, 0.2, IZ1 - IZ0, black, { at: [gx, 2.5, (IZ0 + IZ1) / 2] });
-    b.panel(IZ1 - IZ0, 1.5, net, { at: [gx - 0.1, 1.0, (IZ0 + IZ1) / 2], facing: '+x', depth: 0.01 });
+    b.loose(() => { b.panel(IZ1 - IZ0, 1.5, net, { at: [gx - 0.1, 1.0, (IZ0 + IZ1) / 2], facing: '+x', depth: 0.01 }); });
     b.beam([gx + 0.12, 2.62, (IZ0 + IZ1) / 2], [IX0, 3.95, (IZ0 + IZ1) / 2], IZ1 - IZ0, 0.16, tile);
-    b.box(0.4, 0.45, IZ1 - IZ0 - 0.4, oak, { at: [IX0 + 0.5, 0, (IZ0 + IZ1) / 2] });
+    b.loose(() => { b.box(0.4, 0.45, IZ1 - IZ0 - 0.4, oak, { at: [IX0 + 0.5, 0, (IZ0 + IZ1) / 2] }); });
     // the net: a cord sagging across the middle, with a fringe
     const nx = -4.4;
-    const cord: [number, number, number, number][] = [];
-    for (let i = 0; i <= 6; i++) {
-      const u = i / 6;
-      const z = gz + 0.2 + (IZ1 - gz - 0.2) * u;
-      const y = 0.95 + 0.6 * Math.pow(2 * u - 1, 2);
-      cord.push([nx, z, y - 0.55, y]);
-    }
-    strip(b, cord, mix(P.cream, P.white, 0.5));
+    b.loose(() => {
+      const cord: [number, number, number, number][] = [];
+      for (let i = 0; i <= 6; i++) {
+        const u = i / 6;
+        const z = gz + 0.2 + (IZ1 - gz - 0.2) * u;
+        const y = 0.95 + 0.6 * Math.pow(2 * u - 1, 2);
+        cord.push([nx, z, y - 0.55, y]);
+      }
+      strip(b, cord, mix(P.cream, P.white, 0.5));
+    });
     b.box(0.12, 1.6, 0.12, oak, { at: [nx, 0, IZ1 - 0.15] });
 
     // ------------------------------------------------ the keeper's house, at the street end
@@ -245,9 +247,11 @@ export const jeuDePaume: BuildingDef = {
     b.window(1.2, 1.5, { at: [HX1, 0.9, hzm + 2], facing: '+x', frame: stone, bars: [2, 2] });
     for (const z of [hzm - 2.5, hzm + 2.5]) b.window(1.0, 1.4, { at: [HX1 + 0.06, G + 0.7, z], facing: '+x', frame: oak, bars: [2, 3] });
     // a sign: an iron bracket with a painted board showing a racket
-    b.box(0.08, 0.08, 1.3, P.iron, { at: [hxm + 3.6, 3.0, HZ1 + 0.65] });
-    b.box(0.08, 0.8, 0.8, tint(P.doorRed, 0.05), { at: [hxm + 3.6, 2.1, HZ1 + 0.75] });
-    b.box(0.1, 0.4, 0.04, P.cream, { at: [hxm + 3.6, 2.3, HZ1 + 0.75], rot: [0.6, 0, 0] });
+    b.loose(() => {
+      b.box(0.08, 0.08, 1.3, P.iron, { at: [hxm + 3.6, 3.0, HZ1 + 0.65] });
+      b.box(0.08, 0.8, 0.8, tint(P.doorRed, 0.05), { at: [hxm + 3.6, 2.1, HZ1 + 0.75] });
+      b.box(0.1, 0.4, 0.04, P.cream, { at: [hxm + 3.6, 2.3, HZ1 + 0.75], rot: [0.6, 0, 0] });
+    });
 
     // ------------------------------------------------ walk collisions: walls, galleries and the house
     b.collider(X1 - X0, T, { at: [XM, 0, Z0 + T / 2] });

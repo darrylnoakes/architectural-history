@@ -8,10 +8,12 @@ function member(b: Builder, p0: Vec3, p1: Vec3, w: number, h: number, color: num
 
 /** A trail bench of timber slats on two iron ends, facing local +Z. */
 function bench(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.sym((k) => b.box(0.06, 0.45, 0.5, P.iron, { at: [k * 0.75, 0, 0], jitter: false }));
-    b.box(1.7, 0.06, 0.48, P.cedar, { at: [0, 0.45, 0], jitter: false });
-    b.box(1.7, 0.35, 0.05, P.cedar, { at: [0, 0.6, -0.25], rot: [-0.15, 0, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((k) => b.box(0.06, 0.45, 0.5, P.iron, { at: [k * 0.75, 0, 0], jitter: false }));
+      b.box(1.7, 0.06, 0.48, P.cedar, { at: [0, 0.45, 0], jitter: false });
+      b.box(1.7, 0.35, 0.05, P.cedar, { at: [0, 0.6, -0.25], rot: [-0.15, 0, 0], jitter: false });
+    });
   });
 }
 

@@ -57,7 +57,7 @@ export const domedMonastery: BuildingDef = {
     waterJars(b, [CX - 3.6, 0, 8.6], 0.2, { kind: 'zir', n: 2 });
     b.box(1.7, 0.45, 0.6, white, { at: [CX + 3.6, 0, ZS + 1.5], jitter: false });
     for (const x of [-1.8, 1.8]) {
-      b.box(0.2, 0.28, 0.2, P.windowLit, { at: [CX + x, 2.9, ZS + 1.05], jitter: false });
+      b.loose(() => b.box(0.2, 0.28, 0.2, P.windowLit, { at: [CX + x, 2.9, ZS + 1.05], jitter: false }));
       b.light([CX + x, 0.06, ZS + 2.2], 2.6, 0xffa850);
     }
 
@@ -68,7 +68,9 @@ export const domedMonastery: BuildingDef = {
     well(b, [9.6, 0, 23.5]);
     b.box(2.4, 0.05, 14.6, tint(P.desertSand, 0.06), { at: [CX, 0, 23.4], jitter: false });
     // the garden
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box(2.7, 0.22, 3.2, (i + j) % 2 ? P.berseemGreen : tint(P.leaf, 0.04), { at: [-18.6 + i * 3.1, 0, 21.4 + j * 3.6], jitter: false });
+    b.lasting(() => {
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box(2.7, 0.22, 3.2, (i + j) % 2 ? P.berseemGreen : tint(P.leaf, 0.04), { at: [-18.6 + i * 3.1, 0, 21.4 + j * 3.6], jitter: false });
+    });
     datePalm(b, 8, [-19.4, 0, 28.6]);
     datePalm(b, 6.6, [-9.4, 0, 28.8]);
     datePalm(b, 7.2, [12.8, 0, 28.6]);
@@ -76,7 +78,7 @@ export const domedMonastery: BuildingDef = {
     // lamps by the sanctuary door and in the court
     for (const [x, z] of [[1.7, -16.5], [-3.4, 3.2]] as const) {
       b.box(0.1, 1.5, 0.1, P.palmLog, { at: [CX + x, 0, z], jitter: false });
-      b.box(0.24, 0.3, 0.24, P.windowLit, { at: [CX + x, 1.5, z], jitter: false });
+      b.loose(() => b.box(0.24, 0.3, 0.24, P.windowLit, { at: [CX + x, 1.5, z], jitter: false }));
       b.light([CX + x, 0.08, z], 3, 0xffa850);
     }
     churchColliders(b, false);

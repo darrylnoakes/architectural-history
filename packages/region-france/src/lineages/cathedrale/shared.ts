@@ -735,7 +735,7 @@ export function transeptSite(b: Builder, c: Ctx) {
   b.shed(6.4, 3.8, 1.3, TILE, { at: [12.2, 3.0, 1.6], high: '-z' });
   b.group({ at: [12.2, 0, 3.3], rotY: 0 }, () => flat(b, rectPts(-0.5, 0, 0.5, 2.0), P.oak, 0.03));
   const blocks: Vec3[] = [[10.0, 0, -1.8], [11.2, 0, -1.6], [10.6, 0.6, -1.7], [12.4, 0, -2.2], [9.6, 0, -2.9], [13.2, 0, 6.4], [12.0, 0, 6.6]];
-  for (const p of blocks) b.box(1.0, 0.6, 0.65, tint(wall, 0.04), { at: p });
+  b.loose(() => { for (const p of blocks) b.box(1.0, 0.6, 0.65, tint(wall, 0.04), { at: p }); });
   b.collider(6, 3.4, { at: [12.2, 0, 1.6] });
   b.collider(2 * TW + 2, td, { at: [0, 0, CZ] });
 }
@@ -1230,17 +1230,21 @@ export function lettering(b: Builder, text: string, at: Vec3, size: number, colo
 export function revolution(b: Builder) {
   b.box(6.2, 1.0, 0.1, P.cream, { at: [0, 10.3, PZ + 0.08], jitter: false });
   lettering(b, 'TEMPLE DE LA RAISON', [0, 10.5, PZ + 0.1], 0.55, P.black);
-  b.box(0.12, 5.2, 0.12, P.oakDark, { at: [0, BEL0 + 5.3, FZ - 0.15] });
-  [P.doorBlue, P.white, P.postRed].forEach((col, i) => b.box(0.95, 1.7, 0.05, col, { at: [0.55 + i * 0.95, BEL0 + 8.6, FZ - 0.15], jitter: false }));
+  b.loose(() => {
+    b.box(0.12, 5.2, 0.12, P.oakDark, { at: [0, BEL0 + 5.3, FZ - 0.15] });
+    [P.doorBlue, P.white, P.postRed].forEach((col, i) => b.box(0.95, 1.7, 0.05, col, { at: [0.55 + i * 0.95, BEL0 + 8.6, FZ - 0.15], jitter: false }));
+  });
   // hay carted in through the central doors
-  for (const [x, z, r] of [[-1.2, PZ + 1.2, 1.3], [1.0, PZ + 0.7, 1.0], [0.2, PZ - 0.6, 1.1]] as const) {
-    b.blob(r, HAY, { at: [x, 0.2, z], stretch: [1.3, 0.55, 1.0], detail: 0 });
-  }
-  b.group({ at: [4.2, 0, PZ + 4.2], rotY: 0.3 }, () => {
-    b.box(1.8, 0.25, 3.2, P.oak, { at: [0, 0.8, 0] });
-    for (const s of [-1, 1]) b.cyl(0.75, 0.12, P.oakDark, { at: [s * 0.98, 0.75, 0.3], rot: [0, 0, Math.PI / 2], segs: 8 });
-    b.blob(1.2, HAY, { at: [0, 1.6, 0], stretch: [0.9, 0.6, 1.5], detail: 0 });
-    b.beam([0, 0.9, 1.6], [0, 0.5, 3.4], 0.12, 0.12, P.oak);
+  b.loose(() => {
+    for (const [x, z, r] of [[-1.2, PZ + 1.2, 1.3], [1.0, PZ + 0.7, 1.0], [0.2, PZ - 0.6, 1.1]] as const) {
+      b.blob(r, HAY, { at: [x, 0.2, z], stretch: [1.3, 0.55, 1.0], detail: 0 });
+    }
+    b.group({ at: [4.2, 0, PZ + 4.2], rotY: 0.3 }, () => {
+      b.box(1.8, 0.25, 3.2, P.oak, { at: [0, 0.8, 0] });
+      for (const s of [-1, 1]) b.cyl(0.75, 0.12, P.oakDark, { at: [s * 0.98, 0.75, 0.3], rot: [0, 0, Math.PI / 2], segs: 8 });
+      b.blob(1.2, HAY, { at: [0, 1.6, 0], stretch: [0.9, 0.6, 1.5], detail: 0 });
+      b.beam([0, 0.9, 1.6], [0, 0.5, 3.4], 0.12, 0.12, P.oak);
+    });
   });
 }
 
@@ -1279,11 +1283,13 @@ export function shelled(b: Builder, c: Ctx) {
   b.beam([2.0, H + 1.4, -1.0], [-1.5, H + 0.9, 3.0], 0.22, 0.22, char);
   // sandbags walling up the three portals
   const bag = SANDBAG;
-  for (const [xc, w, h] of [[0, 5.4, 4.6], [-7.15, 4.0, 3.6], [7.15, 4.0, 3.6]] as const) {
-    for (let i = 0; i < Math.round(h / 0.4); i++) {
-      b.box(w - (i % 2) * 0.15, 0.38, 1.3 - i * 0.04, i % 2 ? bag : tint(bag, -0.05), { at: [xc, i * 0.4, PZ - 0.35], jitter: false });
+  b.loose(() => {
+    for (const [xc, w, h] of [[0, 5.4, 4.6], [-7.15, 4.0, 3.6], [7.15, 4.0, 3.6]] as const) {
+      for (let i = 0; i < Math.round(h / 0.4); i++) {
+        b.box(w - (i % 2) * 0.15, 0.38, 1.3 - i * 0.04, i % 2 ? bag : tint(bag, -0.05), { at: [xc, i * 0.4, PZ - 0.35], jitter: false });
+      }
     }
-  }
+  });
   // the burnt scaffolding on the north tower, where the fire started
   const sx = -TX;
   const r = BEL / 2 + 1.0;

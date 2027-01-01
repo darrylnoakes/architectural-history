@@ -68,7 +68,7 @@ export const normanAlehouse: BuildingDef = {
       // wide opening on the front, showing the copper on its hearth
       b.panel(2.2, 1.8, P.windowDark, { at: [lx, 0, (D - 0.6) / 2 + 0.02], facing: '+z', depth: 0.06 });
       b.box(0.9, 0.5, 0.9, P.rubble, { at: [lx, 0, D / 2 - 0.6] });
-      b.lathe([[0.01, 0], [0.38, 0.02], [0.45, 0.3], [0.42, 0.55], [0.46, 0.58]], P.bronze, { at: [lx, 0.5, D / 2 - 0.6], segs: 10 });
+      b.loose(() => b.lathe([[0.01, 0], [0.38, 0.02], [0.45, 0.3], [0.42, 0.55], [0.46, 0.58]], P.bronze, { at: [lx, 0.5, D / 2 - 0.6], segs: 10 }));
       b.cyl(0.08, 1.5, P.rubble, { at: [lx + 1.0, 2.2, -1.0], segs: 6 });
     });
 
@@ -85,13 +85,17 @@ export const normanAlehouse: BuildingDef = {
     b.sym((s) => b.box(0.12, 1.7, 0.12, P.oak, { at: [7.4 + s * 0.65, 0.8, 6.6] }));
     b.gable(1.6, 1.2, 0.5, thatch, { at: [7.4, 2.5, 6.6], overhang: 0.1 });
     // hand-cart
-    b.group({ at: [-8.4, 0, -6.6], rotY: 0.4 }, () => {
-      b.box(1.6, 0.4, 1.0, P.oak, { at: [0, 0.6, 0] });
-      b.sym((s) => b.log(0.45, 0.08, P.oakDark, { at: [0, 0.15, s * 0.6], axis: 'z', segs: 10 }));
-      b.sym((s) => b.box(1.4, 0.08, 0.08, P.oak, { at: [1.4, 0.7, s * 0.35] }));
+    b.loose(() => {
+      b.group({ at: [-8.4, 0, -6.6], rotY: 0.4 }, () => {
+        b.box(1.6, 0.4, 1.0, P.oak, { at: [0, 0.6, 0] });
+        b.sym((s) => b.log(0.45, 0.08, P.oakDark, { at: [0, 0.15, s * 0.6], axis: 'z', segs: 10 }));
+        b.sym((s) => b.box(1.4, 0.08, 0.08, P.oak, { at: [1.4, 0.7, s * 0.35] }));
+      });
     });
     // stack of firewood for the brewing fire
-    for (let i = 0; i < 4; i++) b.log(0.12, 1.6, P.bark, { at: [HX + W / 2 + 2, 0, HZ - D / 2 - 1.0 - i * 0.26], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.12, 1.6, P.bark, { at: [HX + W / 2 + 2, 0, HZ - D / 2 - 1.0 - i * 0.26], segs: 6 });
+    });
     b.tree(7.5, { at: [-8.6, 0, 7.8] });
 
     b.collider(W + 3.6, D, { at: [HX + 1.8, 0, HZ] });

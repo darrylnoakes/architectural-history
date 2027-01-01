@@ -99,9 +99,11 @@ export const bakery: BuildingDef = {
     b.box(3.4, 1.0, 0.7, P.marble, { at: [sx - 0.6, 0, front - 0.1] });
     b.box(0.7, 1.0, 1.8, P.marble, { at: [sx - 2.0, 0, front - 1.2] });
     b.box(3.5, 0.06, 0.78, tint(P.marble, -0.06), { at: [sx - 0.6, 1.0, front - 0.1] });
-    for (const x of [sx - 1.6, sx - 0.4, sx + 0.6]) b.dome(0.2, P.pietraForte, { at: [x, 1.06, front - 0.1], squash: 0.45, segs: 8 }); // loaves
+    b.loose(() => {
+      for (const x of [sx - 1.6, sx - 0.4, sx + 0.6]) b.dome(0.2, P.pietraForte, { at: [x, 1.06, front - 0.1], squash: 0.45, segs: 8 }); // loaves
+    });
     // shelves of loaves behind the counter
-    b.box(4.4, 1.4, 0.4, P.oak, { at: [sx, 0.4, front - 2.0] });
+    b.loose(() => { b.box(4.4, 1.4, 0.4, P.oak, { at: [sx, 0.4, front - 2.0] }); });
     // the house door, a carriage gate to the court, and small upper windows
     b.panel(1.4, 2.6, P.oakDark, { at: [4.5, 0, front], facing: '+z' });
     b.box(1.8, 0.2, 0.25, P.travertine, { at: [4.5, 2.6, front + 0.05] });
@@ -123,7 +125,7 @@ export const bakery: BuildingDef = {
     donkey(b, [-10.6, 0, 2.6], 0.4);
     donkey(b, [-2.2, 0, -0.8], 3.6, 0x6f6458);
     // sacks of grain waiting
-    for (let i = 0; i < 4; i++) b.blob(0.35, P.wattle, { at: [-14.5 + (i % 2) * 0.6, 0.3 + Math.floor(i / 2) * 0.45, -2.2], stretch: [1, 1.2, 0.8] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.blob(0.35, P.wattle, { at: [-14.5 + (i % 2) * 0.6, 0.3 + Math.floor(i / 2) * 0.45, -2.2], stretch: [1, 1.2, 0.8] }); });
 
     // ---- the bakehouse: oven, kneading room, under a tiled roof on the court’s east side
     const ox = 9.0;
@@ -162,7 +164,7 @@ export const bakery: BuildingDef = {
     b.box(0.9, 2.4, 0.9, brick, { at: [ox, 2.4, oz + 2.6] }); // flue
     b.box(1.1, 0.15, 1.1, brick, { at: [ox, 4.8, oz + 2.6] });
     // wood store and a water jar beside the oven
-    for (let i = 0; i < 6; i++) b.log(0.08, 1.6, P.bark, { at: [ox + 3.2, 0.05 + Math.floor(i / 3) * 0.16, oz + 1.2 + (i % 3) * 0.18], axis: 'z', segs: 5 });
+    b.loose(() => { for (let i = 0; i < 6; i++) b.log(0.08, 1.6, P.bark, { at: [ox + 3.2, 0.05 + Math.floor(i / 3) * 0.16, oz + 1.2 + (i % 3) * 0.18], axis: 'z', segs: 5 }); });
     jar(b, [ox - 3.0, 0, oz + 1.6], 1.1);
 
     // ---- the stable and grain store on the river side, with a door to the landing
@@ -180,21 +182,23 @@ export const bakery: BuildingDef = {
     donkey(b, [gx - 3.2, 0, gz + 4.0], Math.PI, 0x7d7064);
     // the grain landing: travertine steps down to a barge with sacks
     b.stairs(2.4, -WATER + 0.15, 1.8, 5, P.travertine, { at: [gx + 4.5, WATER - 0.15, BANK - 0.7], rotY: Math.PI });
-    b.group({ at: [gx + 4.5, WATER - 0.2, BANK - 3.2] }, () => {
-      b.extrude(
-        [
-          [-3.2, 0.9],
-          [-2.6, 0],
-          [2.4, 0],
-          [3.2, 1.1],
-          [2.9, 1.1],
-          [2.4, 0.9],
-        ],
-        2.0,
-        P.oak,
-      );
-      b.box(5.0, 0.06, 1.8, P.oakDark, { at: [0, 0.6, 0] });
-      for (let i = 0; i < 5; i++) b.blob(0.32, P.wattle, { at: [-1.5 + i * 0.7, 0.85, (i % 2) * 0.4 - 0.2], stretch: [1, 0.7, 1.2] });
+    b.loose(() => {
+      b.group({ at: [gx + 4.5, WATER - 0.2, BANK - 3.2] }, () => {
+        b.extrude(
+          [
+            [-3.2, 0.9],
+            [-2.6, 0],
+            [2.4, 0],
+            [3.2, 1.1],
+            [2.9, 1.1],
+            [2.4, 0.9],
+          ],
+          2.0,
+          P.oak,
+        );
+        b.box(5.0, 0.06, 1.8, P.oakDark, { at: [0, 0.6, 0] });
+        for (let i = 0; i < 5; i++) b.blob(0.32, P.wattle, { at: [-1.5 + i * 0.7, 0.85, (i % 2) * 0.4 - 0.2], stretch: [1, 0.7, 1.2] });
+      });
     });
     for (let i = 0; i < 3; i++) amphora(b, [gx + 6.4 + i * 0.45, 0, gz + 2.8]);
 

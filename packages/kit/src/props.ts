@@ -3,42 +3,44 @@ import { P, tint } from './palette';
 
 /** A parked car of one of three generations, about 4 m long, nose toward local +Z. */
 export function car(b: Builder, style: 'thirties' | 'sixties' | 'modern', color: number, at: [number, number, number], rotY: number) {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    if (style === 'thirties') {
-      b.box(1.45, 0.55, 3.7, color, { at: [0, 0.42, 0] });
-      b.box(1.35, 0.72, 1.9, color, { at: [0, 0.97, -0.35] });
-      b.box(1.2, 0.5, 1.0, tint(color, 0.03), { at: [0, 0.97, 1.25] });
-      b.panel(1.1, 0.42, P.windowDark, { at: [0, 1.15, 0.6], facing: '+z', glow: false });
-      b.sym((s) => {
-        b.panel(1.5, 0.4, P.windowDark, { at: [s * 0.675, 1.15, -0.35], facing: s > 0 ? '+x' : '-x', glow: false });
-        b.box(0.3, 0.12, 4.1, 0x18181a, { at: [s * 0.82, 0.5, 0] });
-        b.sphere(0.13, 0xe8e2c0, { at: [s * 0.45, 0.95, 1.8], segs: 6 });
-      });
-      for (const z of [-1.25, 1.3]) b.sym((s) => b.log(0.36, 0.2, tyre, { at: [s * 0.78, 0, z], segs: 8 }));
-      return;
-    }
-    const L = style === 'sixties' ? 3.9 : 4.2;
-    const W = style === 'sixties' ? 1.5 : 1.75;
-    b.box(W, 0.55, L, color, { at: [0, 0.3, 0] });
-    if (style === 'sixties') {
-      b.box(W - 0.12, 0.5, L * 0.48, tint(color, 0.05), { at: [0, 0.85, -0.15] });
-      b.sym((s) => b.panel(L * 0.42, 0.34, P.windowDark, { at: [s * (W / 2 - 0.06), 0.93, -0.15], facing: s > 0 ? '+x' : '-x', glow: false }));
-      b.panel(W - 0.3, 0.34, P.windowDark, { at: [0, 0.93, L * 0.24 - 0.15], facing: '+z', glow: false });
-      b.panel(W - 0.3, 0.34, P.windowDark, { at: [0, 0.93, -L * 0.24 - 0.15], facing: '-z', glow: false });
-      b.box(W + 0.06, 0.1, 0.12, P.aluminium, { at: [0, 0.34, L / 2] });
-      b.box(W + 0.06, 0.1, 0.12, P.aluminium, { at: [0, 0.34, -L / 2] });
-    } else {
-      // a wedge-fronted hatchback: the cabin is one extruded profile
-      b.extrude(
-        [[-L * 0.42, 0], [L * 0.3, 0], [L * 0.12, 0.58], [-L * 0.34, 0.6]],
-        W - 0.14,
-        tint(color, 0.02),
-        { at: [0, 0.85, 0], rotY: -Math.PI / 2 },
-      );
-      b.sym((s) => b.panel(L * 0.5, 0.36, P.glassDark, { at: [s * (W / 2 - 0.07), 0.93, -0.25], facing: s > 0 ? '+x' : '-x', glow: false }));
-    }
-    for (const z of [-L * 0.3, L * 0.31]) b.sym((s) => b.log(0.32, 0.22, tyre, { at: [s * (W / 2 - 0.08), 0, z], segs: 8 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      if (style === 'thirties') {
+        b.box(1.45, 0.55, 3.7, color, { at: [0, 0.42, 0] });
+        b.box(1.35, 0.72, 1.9, color, { at: [0, 0.97, -0.35] });
+        b.box(1.2, 0.5, 1.0, tint(color, 0.03), { at: [0, 0.97, 1.25] });
+        b.panel(1.1, 0.42, P.windowDark, { at: [0, 1.15, 0.6], facing: '+z', glow: false });
+        b.sym((s) => {
+          b.panel(1.5, 0.4, P.windowDark, { at: [s * 0.675, 1.15, -0.35], facing: s > 0 ? '+x' : '-x', glow: false });
+          b.box(0.3, 0.12, 4.1, 0x18181a, { at: [s * 0.82, 0.5, 0] });
+          b.sphere(0.13, 0xe8e2c0, { at: [s * 0.45, 0.95, 1.8], segs: 6 });
+        });
+        for (const z of [-1.25, 1.3]) b.sym((s) => b.log(0.36, 0.2, tyre, { at: [s * 0.78, 0, z], segs: 8 }));
+        return;
+      }
+      const L = style === 'sixties' ? 3.9 : 4.2;
+      const W = style === 'sixties' ? 1.5 : 1.75;
+      b.box(W, 0.55, L, color, { at: [0, 0.3, 0] });
+      if (style === 'sixties') {
+        b.box(W - 0.12, 0.5, L * 0.48, tint(color, 0.05), { at: [0, 0.85, -0.15] });
+        b.sym((s) => b.panel(L * 0.42, 0.34, P.windowDark, { at: [s * (W / 2 - 0.06), 0.93, -0.15], facing: s > 0 ? '+x' : '-x', glow: false }));
+        b.panel(W - 0.3, 0.34, P.windowDark, { at: [0, 0.93, L * 0.24 - 0.15], facing: '+z', glow: false });
+        b.panel(W - 0.3, 0.34, P.windowDark, { at: [0, 0.93, -L * 0.24 - 0.15], facing: '-z', glow: false });
+        b.box(W + 0.06, 0.1, 0.12, P.aluminium, { at: [0, 0.34, L / 2] });
+        b.box(W + 0.06, 0.1, 0.12, P.aluminium, { at: [0, 0.34, -L / 2] });
+      } else {
+        // a wedge-fronted hatchback: the cabin is one extruded profile
+        b.extrude(
+          [[-L * 0.42, 0], [L * 0.3, 0], [L * 0.12, 0.58], [-L * 0.34, 0.6]],
+          W - 0.14,
+          tint(color, 0.02),
+          { at: [0, 0.85, 0], rotY: -Math.PI / 2 },
+        );
+        b.sym((s) => b.panel(L * 0.5, 0.36, P.glassDark, { at: [s * (W / 2 - 0.07), 0.93, -0.25], facing: s > 0 ? '+x' : '-x', glow: false }));
+      }
+      for (const z of [-L * 0.3, L * 0.31]) b.sym((s) => b.log(0.32, 0.22, tyre, { at: [s * (W / 2 - 0.08), 0, z], segs: 8 }));
+    });
   });
 }
 

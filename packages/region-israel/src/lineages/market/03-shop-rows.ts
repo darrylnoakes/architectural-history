@@ -79,9 +79,11 @@ export const shopRows: BuildingDef = {
     b.stairs(1.1, H, 5.6, 14, stone, { at: [-X1 - 0.56, 0, -5.4] });
 
     // ---- left yard: figs drying on mats, soap cakes stacked to dry, oil jars
-    floors(b, [[-13.2, -9.4, 9.6, 12.8], [-13.2, -9.4, 5.6, 8.8]], 0.05, P.rushMat);
-    floors(b, [[-13.0, -9.6, 9.8, 12.6]], 0.075, 0x7d5a44); floors(b, [[-13.0, -9.6, 5.8, 8.6]], 0.075, 0x9a7048);
-    for (let i = 0; i < 3; i++) boxes(b, [0, 1, 2, 3].map((k): Box6 => [-12.9 + i * 1.35 + k * 0.1, -11.9 + i * 1.35 - k * 0.1, 0.05 + k * 0.38, 0.39 + k * 0.38, 1.6 + k * 0.1, 2.6 - k * 0.1]), tint(0xd3cda8, i * 0.02 - 0.02));
+    b.loose(() => {
+      floors(b, [[-13.2, -9.4, 9.6, 12.8], [-13.2, -9.4, 5.6, 8.8]], 0.05, P.rushMat);
+      floors(b, [[-13.0, -9.6, 9.8, 12.6]], 0.075, 0x7d5a44); floors(b, [[-13.0, -9.6, 5.8, 8.6]], 0.075, 0x9a7048);
+      for (let i = 0; i < 3; i++) boxes(b, [0, 1, 2, 3].map((k): Box6 => [-12.9 + i * 1.35 + k * 0.1, -11.9 + i * 1.35 - k * 0.1, 0.05 + k * 0.38, 0.39 + k * 0.38, 1.6 + k * 0.1, 2.6 - k * 0.1]), tint(0xd3cda8, i * 0.02 - 0.02));
+    });
     b.group({ at: [-13.2, 0.04, -5], rotY: Math.PI / 2 }, () => jarRow(b, -3, 3, 7, 0, 0, 0.95, 0xb8835c));
     person(b, [-10.2, 0.04, 4], P.linenSail, { head: P.white });
     // ---- right yard: a glass furnace and cotton bales

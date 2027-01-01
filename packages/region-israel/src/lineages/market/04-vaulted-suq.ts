@@ -181,17 +181,19 @@ export const vaultedSuq: BuildingDef = {
     }
     // after about 1927: stalls on trestles, first under cloth and then under tin
     const stall = (x: number, z: number, i: number, tin: boolean) => {
-      boxes(b, [[x - 1.4, x + 1.4, 0.72, 0.8, z - 0.55, z + 0.55]], P.stockadeTimber);
-      boxes(b, [-1, 1].flatMap((e): Box6[] => [[x + e * 1.25 - 0.05, x + e * 1.25 + 0.05, 0, 0.72, z - 0.45, z + 0.45]]), P.cedarBeam);
-      goods(b, (['fruit', 'fruit', 'jars', 'fruit', 'cotton', 'figs'] as Trade[])[i % 6], [x, 0, z], '+z', 0.8, i);
-      if (tin) {
-        boxes(b, [[x - 1.7, x - 1.62, 0, 2.7, z - 1.0, z - 0.92], [x + 1.62, x + 1.7, 0, 2.7, z - 1.0, z - 0.92], [x - 1.7, x - 1.62, 0, 2.3, z + 1.25, z + 1.33], [x + 1.62, x + 1.7, 0, 2.3, z + 1.25, z + 1.33]], P.iron);
-        b.box(3.7, 0.06, 2.9, [P.tinSheet, P.giSheetRust, tint(P.tinSheet, 0.05)][i % 3], { at: [x, 2.5, z + 0.12], rot: [0.17, 0, 0], ...Q });
-      } else awning(b, x - 1.5, x + 1.5, z - 0.9, 2.6, z + 1.2, 2.1, [P.linenSail, 0xa86a4a, 0x7f9a86][i % 3], { posts: 0, stripe: i % 2 ? P.linenSail : undefined });
-      if (i % 2 === 0) person(b, [x + 0.3, 0.02, z - 0.9], cleared ? 0x4f6a86 : 0x5e5a50, { head: cleared ? 0x3b2c22 : P.white });
+      b.loose(() => {
+        boxes(b, [[x - 1.4, x + 1.4, 0.72, 0.8, z - 0.55, z + 0.55]], P.stockadeTimber);
+        boxes(b, [-1, 1].flatMap((e): Box6[] => [[x + e * 1.25 - 0.05, x + e * 1.25 + 0.05, 0, 0.72, z - 0.45, z + 0.45]]), P.cedarBeam);
+        goods(b, (['fruit', 'fruit', 'jars', 'fruit', 'cotton', 'figs'] as Trade[])[i % 6], [x, 0, z], '+z', 0.8, i);
+        if (tin) {
+          boxes(b, [[x - 1.7, x - 1.62, 0, 2.7, z - 1.0, z - 0.92], [x + 1.62, x + 1.7, 0, 2.7, z - 1.0, z - 0.92], [x - 1.7, x - 1.62, 0, 2.3, z + 1.25, z + 1.33], [x + 1.62, x + 1.7, 0, 2.3, z + 1.25, z + 1.33]], P.iron);
+          b.box(3.7, 0.06, 2.9, [P.tinSheet, P.giSheetRust, tint(P.tinSheet, 0.05)][i % 3], { at: [x, 2.5, z + 0.12], rot: [0.17, 0, 0], ...Q });
+        } else awning(b, x - 1.5, x + 1.5, z - 0.9, 2.6, z + 1.2, 2.1, [P.linenSail, 0xa86a4a, 0x7f9a86][i % 3], { posts: 0, stripe: i % 2 ? P.linenSail : undefined });
+        if (i % 2 === 0) person(b, [x + 0.3, 0.02, z - 0.9], cleared ? 0x4f6a86 : 0x5e5a50, { head: cleared ? 0x3b2c22 : P.white });
+      });
     };
     for (let i = 0; i < 6; i++) stall(3.2 + (i % 2) * 5.4, 7.4 - Math.floor(i / 2) * 5.2, i, cleared);
-    boxes(b, [0, 1, 2, 3, 4].map((i): Box6 => [11.8 + (i % 3) * 0.7, 12.4 + (i % 3) * 0.7, i > 2 ? 0.36 : 0.02, i > 2 ? 0.68 : 0.36, -5.4, -4.6]), P.stockadeTimber);
+    b.loose(() => { boxes(b, [0, 1, 2, 3, 4].map((i): Box6 => [11.8 + (i % 3) * 0.7, 12.4 + (i % 3) * 0.7, i > 2 ? 0.36 : 0.02, i > 2 ? 0.68 : 0.36, -5.4, -4.6]), P.stockadeTimber); });
     if (!cleared) { donkey(b, [12.4, 0.02, 5.4], 2.2, { panniers: true }); return; }
 
     // ---- after 1958: the cut end patched in concrete block, tin stalls on the ground of the lost bays

@@ -179,7 +179,7 @@ export const carnegieLibrary: BuildingDef = {
     b.sym((s) => {
       b.box(7.0, 0.08, 4.6, P.grass, { at: [s * 9.2, 0, ZF + 3.0] });
       for (const x of [6.6, 11.8]) b.tree(1.6, { at: [s * x, 0, ZF + 4.6], kind: 'bush', color: P.hedge });
-      b.cone(0.5, 2.6, P.hedge, { at: [s * 9.2, 0, ZF + 3.0], segs: 6 });
+      b.lasting(() => { b.cone(0.5, 2.6, P.hedge, { at: [s * 9.2, 0, ZF + 3.0], segs: 6 }); });
     });
 
     // ------------------------------------------------ walk collisions: the blocks and the porch piers

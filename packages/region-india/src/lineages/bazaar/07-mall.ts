@@ -70,7 +70,7 @@ export const mall: BuildingDef = {
     boxes(b, [[ex - 5.6, ex - 5.3, 0, 4.2, 15.6, 15.9], [ex + 5.3, ex + 5.6, 0, 4.2, 15.6, 15.9]], P.steel);
     // the metal detector, the guard and his table
     boxes(b, [[ex - 0.7, ex - 0.5, 0.05, 2.3, 13.6, 14.2], [ex + 0.5, ex + 0.7, 0.05, 2.3, 13.6, 14.2], [ex - 0.7, ex + 0.7, 2.3, 2.6, 13.6, 14.2]], P.cladGrey);
-    boxes(b, [[ex + 1.1, ex + 2.3, 0.05, 0.9, 13.6, 14.2]], P.cladWhite);
+    b.loose(() => boxes(b, [[ex + 1.1, ex + 2.3, 0.05, 0.9, 13.6, 14.2]], P.cladWhite));
     person(b, [ex + 1.7, 0.05, 13.2], P.norenIndigo, { head: P.norenIndigo, top: P.distemperBlue });
 
     // ---- the ground floor: shopfronts, half of them papered over under blank boards
@@ -117,9 +117,11 @@ export const mall: BuildingDef = {
     for (let i = 0; i < 7; i++) {
       const x = 7 + (i % 4) * 5.2, z = i < 4 ? 6.4 : 1.4;
       if (Math.hypot(Math.max(0, x - cx), Math.max(0, z - cz)) > R - 1.6) continue;
-      b.cyl(0.05, 2.3, P.steel, { at: [x, H, z], segs: 4, ...Q });
-      b.cone(1.5, 0.6, uc[i % 3], { at: [x, H + 2.0, z], segs: 8, ...Q });
-      b.cyl(0.6, 0.06, P.cladWhite, { at: [x, H + 0.72, z], segs: 8, ...Q });
+      b.loose(() => {
+        b.cyl(0.05, 2.3, P.steel, { at: [x, H, z], segs: 4, ...Q });
+        b.cone(1.5, 0.6, uc[i % 3], { at: [x, H + 2.0, z], segs: 8, ...Q });
+        b.cyl(0.6, 0.06, P.cladWhite, { at: [x, H + 0.72, z], segs: 8, ...Q });
+      });
       if (i % 2) person(b, [x + 0.9, H, z + 0.3], uc[(i + 1) % 3], { sit: true, head: P.oakDark });
     }
     // the kitchens and stair of the food court behind its terrace, glazed to the front
@@ -164,7 +166,7 @@ export const mall: BuildingDef = {
     autoRickshaw(b, [10, 0.03, 26.4], Math.PI / 2);
     autoRickshaw(b, [14, 0.03, 26.4], Math.PI / 2);
     boxes(b, [[-36.4, -8, 0, 0.6, 28.2, 28.6], [18, 29, 0, 0.6, 28.2, 28.6]], P.concrete);
-    for (const x of [-20, -12, 20, 26]) { b.cyl(0.07, 1.8, P.bark, { at: [x, 0, 27.4], segs: 4, ...Q }); b.blob(0.95, P.leaf, { at: [x, 2.4, 27.4], detail: 0, ...Q }); }
+    for (const x of [-20, -12, 20, 26]) b.lasting(() => { b.cyl(0.07, 1.8, P.bark, { at: [x, 0, 27.4], segs: 4, ...Q }); b.blob(0.95, P.leaf, { at: [x, 2.4, 27.4], detail: 0, ...Q }); });
     // the tall sign by the road
     boxes(b, [[-34.8, -34.4, 0, 14, 25.6, 26], [-30.6, -30.2, 0, 14, 25.6, 26]], P.steel);
     boxes(b, [[-35.2, -29.8, 6, 14.4, 25.5, 26.1]], P.cladWhite);

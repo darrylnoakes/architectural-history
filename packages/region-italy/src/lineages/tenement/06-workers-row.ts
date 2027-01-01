@@ -52,7 +52,7 @@ export const workersRow: BuildingDef = {
     tenter(b, -9.8, -5.0, 3.4, b.pick([P.cream, P.white, P.doorGreen]));
     wellHead(b, rowX(2), -5.4, stone);
     for (let k = 0; k < 3; k++) patch(b, 3.6, 0.5, P.soil, [rowX(1), -3.8 - k * 1.1], 0.1);
-    for (let k = 0; k < 6; k++) b.blob(0.22, P.leaf, { at: [rowX(1) - 1.4 + (k % 3) * 1.4, 0.2, -3.8 - Math.floor(k / 3) * 1.1], detail: 0 });
+    b.lasting(() => { for (let k = 0; k < 6; k++) b.blob(0.22, P.leaf, { at: [rowX(1) - 1.4 + (k % 3) * 1.4, 0.2, -3.8 - Math.floor(k / 3) * 1.1], detail: 0 }); });
     b.box(1.2, 2.0, 1.1, stone, { at: [rowX(4) + 1.4, 0, -6.9] });
     b.shed(1.4, 1.3, 0.35, roof, { at: [rowX(4) + 1.4, 2.0, -6.9], high: '-z' });
     b.panel(0.7, 1.6, P.oakDark, { at: [rowX(4) + 1.4, 0.02, -6.35], facing: '+z' });

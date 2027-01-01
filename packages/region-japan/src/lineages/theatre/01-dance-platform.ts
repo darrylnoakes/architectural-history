@@ -69,17 +69,21 @@ export const dancePlatform: BuildingDef = {
       // steps at the front corner
       b.stairs(1.1, FL - 0.1, 0.8, 3, timber, { at: [-1.5, 0, S + 0.4] });
       // the musicians' mat at the back, three players and a big drum on its stand
-      b.box(3.6, 0.04, 1.2, P.tatami, { at: [0, FL, -1.6], jitter: false });
-      for (const [x, c] of [[-1.2, P.shikkuiAged], [-0.3, P.norenIndigo], [0.6, P.shikkuiAged]] as const) sitter(b, [x, FL + 0.04, -1.6], c);
-      b.log(0.3, 0.5, P.bengara, { at: [1.5, FL + 0.25, -1.6], axis: 'z', segs: 8 });
-      b.box(0.5, 0.26, 0.4, timber, { at: [1.5, FL, -1.6] });
+      b.loose(() => {
+        b.box(3.6, 0.04, 1.2, P.tatami, { at: [0, FL, -1.6], jitter: false });
+        for (const [x, c] of [[-1.2, P.shikkuiAged], [-0.3, P.norenIndigo], [0.6, P.shikkuiAged]] as const) sitter(b, [x, FL + 0.04, -1.6], c);
+        b.log(0.3, 0.5, P.bengara, { at: [1.5, FL + 0.25, -1.6], axis: 'z', segs: 8 });
+        b.box(0.5, 0.26, 0.4, timber, { at: [1.5, FL, -1.6] });
+      });
       // the dancer: a wide robe, a white mask, a tall black hat, a fan
-      b.group({ at: [0.3, FL, 0.5] }, () => {
-        b.cone(0.55, 1.3, P.shuNuri, { segs: 6 });
-        b.box(1.5, 0.42, 0.14, tint(P.gold, 0.02), { at: [0, 0.8, 0] });
-        b.blob(0.15, P.whiteRender, { at: [0, 1.4, 0.02], detail: 0, jitter: false });
-        b.cyl(0.12, 0.32, P.black, { at: [0, 1.5, -0.02], rTop: 0.08, segs: 5, jitter: false });
-        b.cyl(0.26, 0.02, P.white, { at: [0.86, 0.95, 0.02], rot: [Math.PI / 2, 0, 0], segs: 6, jitter: false });
+      b.loose(() => {
+        b.group({ at: [0.3, FL, 0.5] }, () => {
+          b.cone(0.55, 1.3, P.shuNuri, { segs: 6 });
+          b.box(1.5, 0.42, 0.14, tint(P.gold, 0.02), { at: [0, 0.8, 0] });
+          b.blob(0.15, P.whiteRender, { at: [0, 1.4, 0.02], detail: 0, jitter: false });
+          b.cyl(0.12, 0.32, P.black, { at: [0, 1.5, -0.02], rTop: 0.08, segs: 5, jitter: false });
+          b.cyl(0.26, 0.02, P.white, { at: [0.86, 0.95, 0.02], rot: [Math.PI / 2, 0, 0], segs: 6, jitter: false });
+        });
       });
     });
 
@@ -88,7 +92,7 @@ export const dancePlatform: BuildingDef = {
       b.box(4.6, 2.0, 3.0, P.sugiBoard);
       for (const x of [-2.3, -0.8, 0.8, 2.3]) b.box(0.16, 2.0, 0.16, timber, { at: [x, 0, 1.5] });
       b.box(1.4, 1.75, 0.05, P.black, { at: [0, 0.05, 1.51], jitter: false });
-      b.noren(1.45, 1.5, P.norenIndigo, { at: [0, 0.35, 1.6], facing: '+z', crest: 'ring', panels: 3 });
+      b.loose(() => b.noren(1.45, 1.5, P.norenIndigo, { at: [0, 0.35, 1.6], facing: '+z', crest: 'ring', panels: 3 }));
       b.thatchRoof(4.6, 3.0, 1.9, thatch, { at: [0, 2.0, 0], form: 'kirizuma', thick: 0.35, overhang: 0.6, verge: 0.5, wall: P.sugiBoard, ridge: 'boards' });
     });
     b.beam([-4.2, 0.36, -8.6], [-1.9, FL - 0.1, -4.6], 1.0, 0.08, timber);
@@ -121,7 +125,7 @@ export const dancePlatform: BuildingDef = {
       }
     }
     for (const x of [-5.4, 5.0]) stander(b, [x, 0, 9.3], b.pick(CLOTH));
-    b.box(2.0, 0.03, 1.2, P.tatami, { at: [-7.6, 0.05, 1.2], rotY: 0.2 });
+    b.loose(() => { b.box(2.0, 0.03, 1.2, P.tatami, { at: [-7.6, 0.05, 1.2], rotY: 0.2 }); });
     sitter(b, [-7.9, 0.06, 1.2], P.norenBrown);
 
     // ---- fire baskets for a play that runs on after dark

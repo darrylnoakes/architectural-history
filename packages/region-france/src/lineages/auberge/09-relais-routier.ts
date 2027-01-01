@@ -26,17 +26,19 @@ function pump(b: Builder, x: number, z: number, color: number): void {
 
 /** A lorry of the period: a snub-nosed cab and an open trailer with a tarpaulin, nose to local +Z. */
 function lorry(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    b.box(2.3, 1.4, 2.0, color, { at: [0, 0.8, 2.6] });
-    b.box(2.2, 0.9, 1.2, color, { at: [0, 0.6, 3.9] });
-    b.box(2.0, 0.08, 1.0, P.aluminium, { at: [0, 0.85, 4.5] });
-    b.panel(1.9, 0.6, P.windowDark, { at: [0, 1.55, 3.61], facing: '+z' });
-    b.sym((s) => b.panel(0.9, 0.55, P.windowDark, { at: [s * 1.16, 1.55, 2.7], facing: s > 0 ? '+x' : '-x' }));
-    b.box(2.4, 0.35, 6.4, P.oakDark, { at: [0, 0.9, -1.6] });
-    b.box(2.4, 1.7, 6.2, P.voletVert, { at: [0, 1.25, -1.6] });
-    b.box(2.42, 0.12, 6.2, tint(P.voletVert, -0.08), { at: [0, 2.6, -1.6] });
-    for (const z of [3.7, 1.0, -3.4, -4.6]) b.sym((s) => b.log(0.48, 0.32, tyre, { at: [s * 1.0, 0, z], segs: 8 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      b.box(2.3, 1.4, 2.0, color, { at: [0, 0.8, 2.6] });
+      b.box(2.2, 0.9, 1.2, color, { at: [0, 0.6, 3.9] });
+      b.box(2.0, 0.08, 1.0, P.aluminium, { at: [0, 0.85, 4.5] });
+      b.panel(1.9, 0.6, P.windowDark, { at: [0, 1.55, 3.61], facing: '+z' });
+      b.sym((s) => b.panel(0.9, 0.55, P.windowDark, { at: [s * 1.16, 1.55, 2.7], facing: s > 0 ? '+x' : '-x' }));
+      b.box(2.4, 0.35, 6.4, P.oakDark, { at: [0, 0.9, -1.6] });
+      b.box(2.4, 1.7, 6.2, P.voletVert, { at: [0, 1.25, -1.6] });
+      b.box(2.42, 0.12, 6.2, tint(P.voletVert, -0.08), { at: [0, 2.6, -1.6] });
+      for (const z of [3.7, 1.0, -3.4, -4.6]) b.sym((s) => b.log(0.48, 0.32, tyre, { at: [s * 1.0, 0, z], segs: 8 }));
+    });
   });
 }
 
@@ -85,27 +87,33 @@ export const relaisRoutier: BuildingDef = {
     b.window(1.6, 1.8, { at: [-8.6, 0.8, ZF], facing: '+z', frame: P.white, bars: [2, 1], border: 0.08 });
     for (const x of [2.0, 4.4]) b.window(1.6, 1.8, { at: [x, 0.8, ZF], facing: '+z', frame: P.white, bars: [2, 2], border: 0.08 });
     // a striped awning over the café window
-    b.box(4.2, 0.08, 1.4, P.postRed, { at: [-3.4, 2.4, ZF + 0.7], rot: [0.3, 0, 0] });
-    for (const x of spread(5, -5.1, -1.7)) b.box(0.35, 0.09, 1.42, P.white, { at: [x, 2.41, ZF + 0.7], rot: [0.3, 0, 0], jitter: false });
-    b.box(4.2, 0.25, 0.04, P.postRed, { at: [-3.4, 1.95, ZF + 1.36] });
+    b.loose(() => {
+      b.box(4.2, 0.08, 1.4, P.postRed, { at: [-3.4, 2.4, ZF + 0.7], rot: [0.3, 0, 0] });
+      for (const x of spread(5, -5.1, -1.7)) b.box(0.35, 0.09, 1.42, P.white, { at: [x, 2.41, ZF + 0.7], rot: [0.3, 0, 0], jitter: false });
+      b.box(4.2, 0.25, 0.04, P.postRed, { at: [-3.4, 1.95, ZF + 1.36] });
+    });
     // lettering painted on the render: CAFE TABAC over the ground floor, HOTEL RESTAURANT above
     word(b, 'CAFE TABAC', 0.09, P.doorRed, { at: [-4.6, G - 0.55, ZF], facing: '+z', depth: 0.02 });
     word(b, 'RESTAURANT', 0.09, P.doorBlue, { at: [3.2, G - 0.6, ZF], facing: '+z', depth: 0.02 });
     word(b, 'HOTEL', 0.12, P.doorBlue, { at: [-0.6, TOP - 0.75, ZF], facing: '+z', depth: 0.02 });
     // the carotte on its bracket
-    b.box(0.06, 0.06, 0.9, P.iron, { at: [-6.8, G + 0.55, ZF + 0.45] });
-    b.group({ at: [-6.8, G - 0.35, ZF + 0.9] }, () => {
-      b.cone(0.28, 0.45, P.postRed, { at: [0, 0.45, 0], segs: 4 });
-      b.group({ rot: [Math.PI, 0, 0], at: [0, 0.45, 0] }, () => b.cone(0.28, 0.45, P.postRed, { segs: 4 }));
-      b.box(0.06, 0.2, 0.06, P.iron, { at: [0, 0.9, 0] });
+    b.loose(() => {
+      b.box(0.06, 0.06, 0.9, P.iron, { at: [-6.8, G + 0.55, ZF + 0.45] });
+      b.group({ at: [-6.8, G - 0.35, ZF + 0.9] }, () => {
+        b.cone(0.28, 0.45, P.postRed, { at: [0, 0.45, 0], segs: 4 });
+        b.group({ rot: [Math.PI, 0, 0], at: [0, 0.45, 0] }, () => b.cone(0.28, 0.45, P.postRed, { segs: 4 }));
+        b.box(0.06, 0.2, 0.06, P.iron, { at: [0, 0.9, 0] });
+      });
     });
     // the Les Routiers roundel, red and blue
     // the Les Routiers roundel, red and blue, on a bracket at the corner so drivers see it from the road
-    b.box(0.06, 0.06, 1.3, P.iron, { at: [X1 - 0.5, G + 1.55, ZF + 0.65] });
-    b.group({ at: [X1 - 0.5, G + 0.45, ZF + 1.0], rotY: Math.PI / 2 }, () => {
-      b.panel(1.1, 1.1, P.doorBlue, { shape: 'circle', depth: 0.04, at: [0, 0, -0.02] });
-      b.panel(0.8, 0.8, P.postRed, { shape: 'circle', depth: 0.06, at: [0, 0.15, -0.03] });
-      b.panel(0.6, 0.12, P.white, { depth: 0.08, at: [0, 0.49, -0.04] });
+    b.loose(() => {
+      b.box(0.06, 0.06, 1.3, P.iron, { at: [X1 - 0.5, G + 1.55, ZF + 0.65] });
+      b.group({ at: [X1 - 0.5, G + 0.45, ZF + 1.0], rotY: Math.PI / 2 }, () => {
+        b.panel(1.1, 1.1, P.doorBlue, { shape: 'circle', depth: 0.04, at: [0, 0, -0.02] });
+        b.panel(0.8, 0.8, P.postRed, { shape: 'circle', depth: 0.06, at: [0, 0.15, -0.03] });
+        b.panel(0.6, 0.12, P.white, { depth: 0.08, at: [0, 0.49, -0.04] });
+      });
     });
     // the rooms upstairs: louvred shutters
     for (const x of [-8.6, -6.0, -3.4, 2.0, 4.4]) shutteredWindow(b, 0.9, 1.5, { at: [x, G + 0.6, ZF], facing: '+z', frame: P.white, shutter, louvred: true, bars: [2, 2] });

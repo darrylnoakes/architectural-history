@@ -143,9 +143,9 @@ export const artsAndCraftsHouse: BuildingDef = {
     b.sym((s) => b.box(8.0, 0.75, 0.4, P.rubble, { at: [s * 5.8, 0, 11.8] }));
     b.box(1.4, 0.04, 2.2, P.paving, { at: [cx, 0, 11.4] });
     b.box(18, 0.04, 9, P.grass, { at: [0, 0, -6.8] });
-    b.cyl(0.4, 0.9, P.oak, { at: [-W / 2 - 0.55, 0, zf - 1.6], segs: 10 });
+    b.loose(() => b.cyl(0.4, 0.9, P.oak, { at: [-W / 2 - 0.55, 0, zf - 1.6], segs: 10 }));
     b.tree(6, { at: [5.5, 0, -7.5], kind: 'round' });
     b.tree(5, { at: [-1.5, 0, -9], kind: 'round', color: P.leaf });
-    b.box(1.8, 1.2, 0.8, P.hedge, { at: [-8.8, 0, 11.2] });
+    b.lasting(() => b.box(1.8, 1.2, 0.8, P.hedge, { at: [-8.8, 0, 11.2] }));
   },
 };

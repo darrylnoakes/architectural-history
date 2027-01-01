@@ -158,14 +158,14 @@ export const capannone: BuildingDef = {
     for (const x of lin(16, ocx - ow / 2 + 0.6, ocx + ow / 2 - 0.6)) b.box(0.04, 0.95, 0.04, P.castIron, { at: [x, g + 0.18, oz1 + 1.17], jitter: false });
     for (const x of [ocx - 3, ocx + 3]) {
       b.box(1.2, 0.3, 0.3, P.terracotta, { at: [x, g + 1.15, oz1 + 1.1] });
-      b.blob(0.3, P.leaf, { at: [x, g + 1.5, oz1 + 1.1], stretch: [1.8, 0.7, 0.8] });
+      b.lasting(() => { b.blob(0.3, P.leaf, { at: [x, g + 1.5, oz1 + 1.1], stretch: [1.8, 0.7, 0.8] }); });
     }
     // the firm's name board over the office door
     b.panel(5.0, 0.6, P.cladBlue, { at: [ocx + 2.8, 2.85, oz1 + 0.01], facing: '+z' });
     b.panel(3.6, 0.12, P.white, { at: [ocx + 2.8, 3.1, oz1 + 0.02], facing: '+z', depth: 0.08 });
     // a strip of garden in front of the office
     b.box(ow, 0.12, 2.0, P.grass, { at: [ocx, 0, 12.4], jitter: false });
-    b.box(ow, 0.6, 0.5, tint(P.hedge, -0.03), { at: [ocx - 1, 0.12, 13.0] });
+    b.lasting(() => { b.box(ow, 0.6, 0.5, tint(P.hedge, -0.03), { at: [ocx - 1, 0.12, 13.0] }); });
     for (const x of [ocx - 4.5, ocx + 4.2]) b.tree(1.8, { at: [x, 0.12, 12.0], kind: 'bush', color: P.leafDark });
 
     // ---- the street front: a low wall with steel railings, and the sliding gate
@@ -209,7 +209,9 @@ export const capannone: BuildingDef = {
     for (const z of [-12.5, -8.5, -4.5]) b.box(0.18, 4.6, 0.18, P.steel, { at: [16.6, 0, z] });
     b.beam([X1 + 0.2, 5.4, -8.5], [16.9, 4.6, -8.5], 9.0, 0.12, tint(P.concrete, -0.05));
     for (let i = 0; i < 4; i++) pallet(b, [13.4 + (i % 2) * 1.5, 0, -11 + Math.floor(i / 2) * 3], 1.2, b.pick(loads));
-    b.box(2.2, 1.4, 4.0, P.cladYellow, { at: [17.6, 0, -1.6] }); // a skip
+    b.loose(() => {
+      b.box(2.2, 1.4, 4.0, P.cladYellow, { at: [17.6, 0, -1.6] }); // a skip
+    });
     lamp(b, 'modern', [10.4, 0, 12.6], Math.PI);
     car(b, 'sixties', b.pick([P.cream, P.doorBlue, P.cladRed]), [-4.2, 0, 9.4], 0);
 

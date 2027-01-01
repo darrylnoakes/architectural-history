@@ -119,11 +119,13 @@ export const shoppingCentre: BuildingDef = {
     // docks at the right-hand end, with a lorry
     for (const z of [-17, -12.5]) b.panel(3.2, 3.4, P.steel, { at: [X1, 0.1, z], facing: '+x', depth: 0.08 });
     b.box(1.2, 0.2, 11, P.sidingGrey, { at: [X1 + 0.7, 4.0, -15] });
-    b.group({ at: [X1 + 4.6, 0, -17] }, () => {
-      b.box(5.6, 2.4, 2.2, P.white, { at: [-0.6, 0.85, 0] });
-      b.box(1.5, 1.9, 2.1, P.cladGreen, { at: [3.1, 0.5, 0] });
-      b.box(0.04, 0.8, 1.8, P.windowDark, { at: [3.86, 1.4, 0], ...j, glow: false });
-      for (const wx of [-2.2, 2.9]) b.box(0.8, 0.8, 2.24, P.black, { at: [wx, 0, 0], ...j });
+    b.loose(() => {
+      b.group({ at: [X1 + 4.6, 0, -17] }, () => {
+        b.box(5.6, 2.4, 2.2, P.white, { at: [-0.6, 0.85, 0] });
+        b.box(1.5, 1.9, 2.1, P.cladGreen, { at: [3.1, 0.5, 0] });
+        b.box(0.04, 0.8, 1.8, P.windowDark, { at: [3.86, 1.4, 0], ...j, glow: false });
+        for (const wx of [-2.2, 2.9]) b.box(0.8, 0.8, 2.24, P.black, { at: [wx, 0, 0], ...j });
+      });
     });
 
     // ---- the ground floor front: shop windows under a long canopy; the food court glazed at the left end
@@ -204,7 +206,7 @@ export const shoppingCentre: BuildingDef = {
     // a long shed for bicycles: schoolchildren come too
     b.box(12, 0.08, 2.2, P.totanBlue, { at: [22, 2.3, ZF + 4.4] });
     for (const x of [16.4, 22, 27.6]) b.box(0.09, 2.2, 0.09, P.steel, { at: [x, 0.1, ZF + 5.2] });
-    for (let i = 0; i < 14; i++) b.box(0.07, 0.75, 1.5, i % 3 ? P.black : P.cladBlue, { at: [16.8 + i * 0.8, 0.16, ZF + 4.3], ...j });
+    b.loose(() => { for (let i = 0; i < 14; i++) b.box(0.07, 0.75, 1.5, i % 3 ? P.black : P.cladBlue, { at: [16.8 + i * 0.8, 0.16, ZF + 4.3], ...j }); });
 
     // ================================================================ the skin and signs, before and after the refit
     const refit = b.since(2023);

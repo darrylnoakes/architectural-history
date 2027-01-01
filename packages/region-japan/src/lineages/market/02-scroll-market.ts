@@ -53,17 +53,17 @@ export const scrollMarket: BuildingDef = {
       bales(b, [-1.7, FL, -0.4], 3, 2, Math.PI / 2);
       basket(b, [-0.5, FL, 0.5], P.cream, 0.34);
       basket(b, [0.3, FL, 0.5], P.cream, 0.34);
-      b.box(0.32, 0.22, 0.32, P.hinoki, { at: [-0.1, FL, -0.1] });
+      b.loose(() => { b.box(0.32, 0.22, 0.32, P.hinoki, { at: [-0.1, FL, -0.1] }); });
       person(b, [0.3, FL, -0.5], robes[0], { sit: true });
       matRolls(b, [2.0, FL, -0.3], 5);
     }, true, th(0));
     shed(b, [L, 0, 3.0], Math.PI / 2, () => {
       cloth(b, [-1.9, FL, 0.3], [P.norenIndigo, P.daub, P.bengara], 6, 0.6);
       cloth(b, [-1.2, FL, 0.4], [P.cream, P.kawaraBrown], 4, 0.6);
-      for (const [x, c] of [[-1.6, P.norenIndigo], [-0.6, P.bengara], [0.4, P.daub]] as const) b.box(0.75, 1.0, 0.03, c, { at: [x, 0.98, -0.9] });
+      b.loose(() => { for (const [x, c] of [[-1.6, P.norenIndigo], [-0.6, P.bengara], [0.4, P.daub]] as const) b.box(0.75, 1.0, 0.03, c, { at: [x, 0.98, -0.9] }); });
       person(b, [-0.3, FL, -0.2], robes[2], { sit: true });
       fish(b, [1.4, FL, 0.5], 1.5);
-      for (let i = 0; i < 6; i++) b.box(0.07, 0.45, 0.05, i % 2 ? P.zinc : P.oakSilver, { at: [0.9 + i * 0.28, 1.5, 1.1] });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.box(0.07, 0.45, 0.05, i % 2 ? P.zinc : P.oakSilver, { at: [0.9 + i * 0.28, 1.5, 1.1] }); });
       person(b, [1.6, FL, -0.4], robes[4], { sit: true });
     }, false, th(1));
     shed(b, [L, 0, -3.0], Math.PI / 2, () => {
@@ -75,20 +75,20 @@ export const scrollMarket: BuildingDef = {
       basket(b, [-1.7, FL, 0.4], P.leaf, 0.36);
       basket(b, [-0.9, FL, 0.4], P.leafAutumn, 0.3);
       basket(b, [0, FL, 0.45], P.white, 0.3);
-      b.box(1.3, 0.16, 0.5, P.hinoki, { at: [1.4, FL, 0.4] });
+      b.loose(() => { b.box(1.3, 0.16, 0.5, P.hinoki, { at: [1.4, FL, 0.4] }); });
       person(b, [0.4, FL, -0.4], robes[3], { sit: true });
     }, false, th(3));
 
     // ---- the empty row on the right
     const R = 5.3;
     shed(b, [R, 0, 8.4], -Math.PI / 2, () => {
-      b.box(1.6, 0.05, 0.9, P.rushMat, { at: [-1.2, FL, 0] });
+      b.loose(() => { b.box(1.6, 0.05, 0.9, P.rushMat, { at: [-1.2, FL, 0] }); });
     }, false, th(1));
     shed(b, [R, 0, 2.4], -Math.PI / 2, null, true, th(0));
     shed(b, [R, 0, -3.6], -Math.PI / 2, () => {
       person(b, [1.0, FL, -0.3], P.oakSilver, { sit: true });
       person(b, [1.8, FL, 0.1], P.mud, { sit: true });
-      b.cyl(0.12, 0.08, P.oakDark, { at: [1.3, FL, 0.5], rTop: 0.17, segs: 6 });
+      b.loose(() => { b.cyl(0.12, 0.08, P.oakDark, { at: [1.3, FL, 0.5], rTop: 0.17, segs: 6 }); });
     }, false, th(3));
     // a low shed without a floor, its thatch slipping
     b.group({ at: [R + 0.2, -0.12, -9.4], rot: [0, 0, 0.03] }, () => shed(b, [0, 0, 0], -Math.PI / 2, null, false, tint(P.kayaThatchOld, -0.05), false));

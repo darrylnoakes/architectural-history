@@ -114,7 +114,9 @@ export const arena: BuildingDef = {
     for (const x of [-5.0, 5.0]) b.box(0.3, 0.02, RINK_Z * 2, P.cladBlue, { at: [x, 0.2, CZ], jitter: false }); // blue lines
     for (const x of [-RINK_X + 2.0, RINK_X - 2.0]) {
       b.box(0.08, 0.02, RINK_Z * 2 - 1.0, P.cladRed, { at: [x, 0.2, CZ], jitter: false }); // goal lines
-      b.box(0.9, 0.6, 0.5, P.cladRed, { at: [x + Math.sign(x) * 0.35, 0.2, CZ], jitter: false }); // nets
+      b.loose(() => {
+        b.box(0.9, 0.6, 0.5, P.cladRed, { at: [x + Math.sign(x) * 0.35, 0.2, CZ], jitter: false }); // nets
+      });
     }
     b.cyl(2.2, 0.02, P.cladBlue, { at: [0, 0.2, CZ], segs: 12 });
     b.cyl(2.0, 0.03, ice, { at: [0, 0.2, CZ], segs: 12 });
@@ -187,14 +189,16 @@ export const arena: BuildingDef = {
     liner(-AX - 1.5, BANK_X0);
     liner(BANK_X1, ATR_X0);
     // awnings and blade signs over a café and a restaurant
-    b.box(6.0, 0.15, 1.8, tint(P.shutterGreen, 0.15), { at: [-0.5, 3.6, ZS + 0.9] });
-    b.box(5.0, 0.15, 1.8, tint(P.doorRed, 0.1), { at: [7.5, 3.6, ZS + 0.9] });
-    b.box(0.15, 1.6, 1.0, team, { at: [-22, 5.6, ZS + 0.6] });
-    // café tables on the sidewalk
-    for (const x of [-2.5, 1.5]) {
-      b.cyl(0.4, 0.75, P.black, { at: [x, 0, ZS + 1.4], segs: 6 });
-      b.sym((s) => b.box(0.4, 0.45, 0.4, P.black, { at: [x + s * 0.7, 0, ZS + 1.4] }));
-    }
+    b.loose(() => {
+      b.box(6.0, 0.15, 1.8, tint(P.shutterGreen, 0.15), { at: [-0.5, 3.6, ZS + 0.9] });
+      b.box(5.0, 0.15, 1.8, tint(P.doorRed, 0.1), { at: [7.5, 3.6, ZS + 0.9] });
+      b.box(0.15, 1.6, 1.0, team, { at: [-22, 5.6, ZS + 0.6] });
+      // café tables on the sidewalk
+      for (const x of [-2.5, 1.5]) {
+        b.cyl(0.4, 0.75, P.black, { at: [x, 0, ZS + 1.4], segs: 6 });
+        b.sym((s) => b.box(0.4, 0.45, 0.4, P.black, { at: [x + s * 0.7, 0, ZS + 1.4] }));
+      }
+    });
 
     // ------------------------------------------------ the old limestone bank, kept as an entrance
     const bw = BANK_X1 - BANK_X0;

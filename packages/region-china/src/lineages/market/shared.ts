@@ -115,50 +115,58 @@ export function plaque(
  * and down it: `at` is the top of the hanging point; the board hangs w wide (along Z) and h tall.
  */
 export function hangingSign(b: Builder, w: number, h: number, board: number, ink: number, at: Vec3, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.06, 0.06, w + 0.5, P.lacquerBlack, { at: [0, 0, w / 2 + 0.1] });
-    b.box(0.02, 0.25, 0.02, P.lacquerBlack, { at: [0, -0.25, 0.4] });
-    b.box(0.02, 0.25, 0.02, P.lacquerBlack, { at: [0, -0.25, w + 0.1] });
-    b.box(0.1, h, w, board, { at: [0, -0.25 - h, w / 2 + 0.25] });
-    for (const s of [-1, 1]) {
-      b.group({ at: [s * 0.05, -0.25 - h, w / 2 + 0.25], rotY: (s * Math.PI) / 2 }, () =>
-        strokes(b, w * 0.7, h * 0.85, ink, { at: [0, h * 0.07, 0], n: 3, vertical: true }),
-      );
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.06, 0.06, w + 0.5, P.lacquerBlack, { at: [0, 0, w / 2 + 0.1] });
+      b.box(0.02, 0.25, 0.02, P.lacquerBlack, { at: [0, -0.25, 0.4] });
+      b.box(0.02, 0.25, 0.02, P.lacquerBlack, { at: [0, -0.25, w + 0.1] });
+      b.box(0.1, h, w, board, { at: [0, -0.25 - h, w / 2 + 0.25] });
+      for (const s of [-1, 1]) {
+        b.group({ at: [s * 0.05, -0.25 - h, w / 2 + 0.25], rotY: (s * Math.PI) / 2 }, () =>
+          strokes(b, w * 0.7, h * 0.85, ink, { at: [0, h * 0.07, 0], n: 3, vertical: true }),
+        );
+      }
+    });
   });
 }
 
 /** A cloth banner hanging from a pole leaning out from a wall: `at` is the foot of the pole on the wall. */
 export function banner(b: Builder, cloth: number, ink: number, at: Vec3, h = 2.2, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    b.beam([0, 0, 0], [0, 0.4, 1.3], 0.06, 0.06, P.bamboo);
-    b.box(0.03, h, 0.7, cloth, { at: [0, 0.35 - h, 1.0] });
-    b.box(0.03, 0.18, 0.78, tint(cloth, -0.15), { at: [0, 0.35 - 0.18, 1.0] });
-    b.group({ at: [0.02, 0.35 - h, 1.0], rotY: Math.PI / 2 }, () => strokes(b, 0.5, h * 0.75, ink, { at: [0, h * 0.08, 0], n: 3, vertical: true }));
-    b.group({ at: [-0.02, 0.35 - h, 1.0], rotY: -Math.PI / 2 }, () => strokes(b, 0.5, h * 0.75, ink, { at: [0, h * 0.08, 0], n: 3, vertical: true }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.beam([0, 0, 0], [0, 0.4, 1.3], 0.06, 0.06, P.bamboo);
+      b.box(0.03, h, 0.7, cloth, { at: [0, 0.35 - h, 1.0] });
+      b.box(0.03, 0.18, 0.78, tint(cloth, -0.15), { at: [0, 0.35 - 0.18, 1.0] });
+      b.group({ at: [0.02, 0.35 - h, 1.0], rotY: Math.PI / 2 }, () => strokes(b, 0.5, h * 0.75, ink, { at: [0, h * 0.08, 0], n: 3, vertical: true }));
+      b.group({ at: [-0.02, 0.35 - h, 1.0], rotY: -Math.PI / 2 }, () => strokes(b, 0.5, h * 0.75, ink, { at: [0, h * 0.08, 0], n: 3, vertical: true }));
+    });
   });
 }
 
 /** A pottery storage jar on the ground. */
 export function jar(b: Builder, at: Vec3, s = 1, color: number = P.terracotta): void {
-  b.lathe(
-    [
-      [0.01, 0],
-      [0.18 * s, 0],
-      [0.3 * s, 0.3 * s],
-      [0.22 * s, 0.6 * s],
-      [0.14 * s, 0.66 * s],
-      [0.01, 0.66 * s],
-    ],
-    color,
-    { at, segs: 6 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [0.01, 0],
+        [0.18 * s, 0],
+        [0.3 * s, 0.3 * s],
+        [0.22 * s, 0.6 * s],
+        [0.14 * s, 0.66 * s],
+        [0.01, 0.66 * s],
+      ],
+      color,
+      { at, segs: 6 },
+    );
+  });
 }
 
 /** A round shallow basket of produce. */
 export function basket(b: Builder, at: Vec3, fill: number, r = 0.32): void {
-  b.cyl(r, 0.22, P.bamboo, { at, rTop: r * 1.15, segs: 7 });
-  b.cyl(r * 1.05, 0.06, fill, { at: [at[0], at[1] + 0.18, at[2]], segs: 7 });
+  return b.loose(() => {
+    b.cyl(r, 0.22, P.bamboo, { at, rTop: r * 1.15, segs: 7 });
+    b.cyl(r * 1.05, 0.06, fill, { at: [at[0], at[1] + 0.18, at[2]], segs: 7 });
+  });
 }
 
 /**
@@ -166,48 +174,54 @@ export function basket(b: Builder, at: Vec3, fill: number, r = 0.32): void {
  * gives it the arched black mat awning of a covered boat (wupeng).
  */
 export function boat(b: Builder, at: Vec3, rotY: number, cover = true, hull: number = P.tungOilWood): void {
-  b.group({ at, rotY }, () => {
-    b.extrude(
-      [
-        [-3.1, 0.35],
-        [-2.4, -0.25],
-        [2.3, -0.25],
-        [3.0, 0.45],
-        [2.6, 0.5],
-        [2.1, 0.2],
-        [-2.1, 0.2],
-        [-2.7, 0.42],
-      ],
-      1.4,
-      hull,
-      { rot: [0, 0, 0] },
-    );
-    b.box(4.4, 0.05, 1.3, tint(hull, 0.08), { at: [0, 0.15, 0] });
-    if (cover) b.vault(1.4, 2.2, P.lacquerBlack, { at: [-0.2, 0.2, 0], axis: 'x', squash: 0.7, segs: 6 });
-    b.beam([2.2, 0.3, 0], [4.4, 0.9, 0], 0.06, 0.06, P.timberBlack);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.extrude(
+        [
+          [-3.1, 0.35],
+          [-2.4, -0.25],
+          [2.3, -0.25],
+          [3.0, 0.45],
+          [2.6, 0.5],
+          [2.1, 0.2],
+          [-2.1, 0.2],
+          [-2.7, 0.42],
+        ],
+        1.4,
+        hull,
+        { rot: [0, 0, 0] },
+      );
+      b.box(4.4, 0.05, 1.3, tint(hull, 0.08), { at: [0, 0.15, 0] });
+      if (cover) b.vault(1.4, 2.2, P.lacquerBlack, { at: [-0.2, 0.2, 0], axis: 'x', squash: 0.7, segs: 6 });
+      b.beam([2.2, 0.3, 0], [4.4, 0.9, 0], 0.06, 0.06, P.timberBlack);
+    });
   });
 }
 
 /** A bicycle, about 1.8 m long along local X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x1d1d1f, { at: [x, 0, 0], axis: 'z', segs: 7, jitter: false });
-    b.beam([-0.55, 0.33, 0], [0.05, 0.75, 0], 0.04, 0.04, color);
-    b.beam([0.55, 0.33, 0], [0.4, 0.85, 0], 0.04, 0.04, color);
-    b.beam([0.05, 0.75, 0], [0.4, 0.8, 0], 0.04, 0.04, color);
-    b.box(0.08, 0.05, 0.55, P.steel, { at: [0.42, 0.88, 0] });
-    b.box(0.25, 0.06, 0.12, P.black, { at: [-0.05, 0.8, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x1d1d1f, { at: [x, 0, 0], axis: 'z', segs: 7, jitter: false });
+      b.beam([-0.55, 0.33, 0], [0.05, 0.75, 0], 0.04, 0.04, color);
+      b.beam([0.55, 0.33, 0], [0.4, 0.85, 0], 0.04, 0.04, color);
+      b.beam([0.05, 0.75, 0], [0.4, 0.8, 0], 0.04, 0.04, color);
+      b.box(0.08, 0.05, 0.55, P.steel, { at: [0.42, 0.88, 0] });
+      b.box(0.25, 0.06, 0.12, P.black, { at: [-0.05, 0.8, 0] });
+    });
   });
 }
 
 /** A rickshaw, shafts toward local +X. */
 export function rickshaw(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    for (const s of [-1, 1]) b.log(0.55, 0.05, P.lacquerBlack, { at: [0, 0, s * 0.55], axis: 'z', segs: 8 });
-    b.box(0.8, 0.5, 1.0, P.lacquerBlack, { at: [-0.1, 0.65, 0] });
-    b.box(0.35, 0.6, 1.0, P.lacquerBlack, { at: [-0.4, 1.1, 0] });
-    b.vault(1.0, 0.7, P.lacquerBlack, { at: [-0.35, 1.55, 0], axis: 'x', squash: 0.6, segs: 5 });
-    for (const s of [-1, 1]) b.beam([0.2, 0.75, s * 0.45], [1.9, 0.55, s * 0.45], 0.05, 0.05, P.tungOilWood);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const s of [-1, 1]) b.log(0.55, 0.05, P.lacquerBlack, { at: [0, 0, s * 0.55], axis: 'z', segs: 8 });
+      b.box(0.8, 0.5, 1.0, P.lacquerBlack, { at: [-0.1, 0.65, 0] });
+      b.box(0.35, 0.6, 1.0, P.lacquerBlack, { at: [-0.4, 1.1, 0] });
+      b.vault(1.0, 0.7, P.lacquerBlack, { at: [-0.35, 1.55, 0], axis: 'x', squash: 0.6, segs: 5 });
+      for (const s of [-1, 1]) b.beam([0.2, 0.75, s * 0.45], [1.9, 0.55, s * 0.45], 0.05, 0.05, P.tungOilWood);
+    });
   });
 }
 
@@ -224,10 +238,12 @@ export function electricLamp(b: Builder, at: Vec3, rotY = 0): void {
 
 /** A paper lantern hanging at `at` (its top): dim and warm at night. */
 export function lantern(b: Builder, at: Vec3, color: number = P.windowLit, light = true): void {
-  b.box(0.02, 0.3, 0.02, P.lacquerBlack, { at: [at[0], at[1] - 0.3, at[2]] });
-  b.cyl(0.18, 0.4, color, { at: [at[0], at[1] - 0.7, at[2]], segs: 6 });
-  b.cyl(0.13, 0.05, P.lacquerBlack, { at: [at[0], at[1] - 0.75, at[2]], segs: 6 });
-  if (light) b.light([at[0], 0, at[2]], 2.5, 0xffb060);
+  return b.loose(() => {
+    b.box(0.02, 0.3, 0.02, P.lacquerBlack, { at: [at[0], at[1] - 0.3, at[2]] });
+    b.cyl(0.18, 0.4, color, { at: [at[0], at[1] - 0.7, at[2]], segs: 6 });
+    b.cyl(0.13, 0.05, P.lacquerBlack, { at: [at[0], at[1] - 0.75, at[2]], segs: 6 });
+    if (light) b.light([at[0], 0, at[2]], 2.5, 0xffb060);
+  });
 }
 
 /**

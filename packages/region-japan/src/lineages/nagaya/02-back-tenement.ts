@@ -61,14 +61,14 @@ function row(b: Builder, side: 1 | -1): void {
       b.box(2.2, 0.05, UW - 0.3, P.tatami, { at: [fx(2.4), 0.32, zc], jitter: false });
       boxes(b, [[fx(2.4), 0.36, zc, 2.2, 0.02, 0.05], [fx(1.7), 0.36, zc, 0.05, 0.02, UW - 0.3]], P.norenIndigo);
       b.box(0.6, 0.45, 0.85, P.tsuchikabe, { at: [fx(0.55), 0, zc - 0.75] });
-      b.cyl(0.19, 0.18, P.black, { at: [fx(0.55), 0.45, zc - 0.75], segs: 7 });
-      b.cyl(0.26, 0.5, P.hinokiAged, { at: [fx(0.45), 0, zc - 0.05], segs: 7 });
-      b.box(0.7, 0.35, 1.0, i % 2 ? P.norenIndigo : P.norenBrown, { at: [fx(3.1), 0.37, zc + 0.7] });
-      b.box(0.4, 0.6, 0.7, P.sugiBoard, { at: [fx(3.2), 0.37, zc - 0.85] });
+      b.loose(() => { b.cyl(0.19, 0.18, P.black, { at: [fx(0.55), 0.45, zc - 0.75], segs: 7 }); });
+      b.loose(() => { b.cyl(0.26, 0.5, P.hinokiAged, { at: [fx(0.45), 0, zc - 0.05], segs: 7 }); });
+      b.loose(() => { b.box(0.7, 0.35, 1.0, i % 2 ? P.norenIndigo : P.norenBrown, { at: [fx(3.1), 0.37, zc + 0.7] }); });
+      b.loose(() => { b.box(0.4, 0.6, 0.7, P.sugiBoard, { at: [fx(3.2), 0.37, zc - 0.85] }); });
     }
   }
   // tubs and pots under the eaves
-  boxes(b, [0, 2, 3].map((i) => [side * (ALLEY - 0.25), 0, Z0 + i * UW + 0.35, 0.3, 0.45, 0.35]), P.hinokiAged);
+  b.loose(() => { boxes(b, [0, 2, 3].map((i) => [side * (ALLEY - 0.25), 0, Z0 + i * UW + 0.35, 0.3, 0.45, 0.35]), P.hinokiAged); });
 }
 
 /** The roof of a row: boards held down by poles and stones, the eaves nearly meeting over the alley. */
@@ -161,7 +161,7 @@ export const backTenement: BuildingDef = {
       washing(b, [s * 6.5, 2.0, -3.6], [s * 6.5, 2.0, 1.4], 6, [P.norenIndigo, P.shikkuiAged, P.norenBrown, P.totanBlue]);
       boxes(b, [[s * 6.5, 0, -3.6, 0.09, 2.05, 0.09], [s * 6.5, 0, 1.4, 0.09, 2.05, 0.09]], P.oakSilver);
       // split firewood stacked under the back eave
-      for (let i = 0; i < 4; i++) b.box(0.5, 0.21, 1.9 - i * 0.12, i % 2 ? P.oak : P.cedarShake, { at: [s * 5.25, 0.05 + i * 0.22, 5.4] });
+      b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.5, 0.21, 1.9 - i * 0.12, i % 2 ? P.oak : P.cedarShake, { at: [s * 5.25, 0.05 + i * 0.22, 5.4] }); });
       b.box(0.07, 1.6, 17.2, P.sugiBoard, { at: [s * 8.4, 0, 0.1] });
       boxes(b, Array.from({ length: 8 }, (_, i): BoxSpec => [s * 8.32, 0, -8.3 + i * 2.4, 0.1, 1.7, 0.1]), dark);
     }

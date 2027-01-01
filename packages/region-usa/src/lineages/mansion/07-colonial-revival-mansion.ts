@@ -3,22 +3,24 @@ import { balustrade, dormer, georgianHouse, onFace, quads, sash } from './shared
 
 /** An open touring car of the 1910s, about 3.9 m long, nose toward local +Z. */
 function touringCar(b: Builder, color: number, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    for (const z of [-1.25, 1.25]) for (const s of [-1, 1]) b.log(0.4, 0.12, tyre, { at: [s * 0.72, 0, z], segs: 10 });
-    b.box(1.5, 0.12, 3.4, 0x18181a, { at: [0, 0.38, 0] });
-    b.box(1.3, 0.6, 2.2, color, { at: [0, 0.5, -0.5] });
-    b.box(0.9, 0.5, 1.2, color, { at: [0, 0.55, 1.2] });
-    b.box(0.9, 0.55, 0.08, P.steel, { at: [0, 0.5, 1.82] });
-    // seats, windscreen and the folded hood
-    b.box(1.1, 0.3, 0.5, P.oakDark, { at: [0, 1.0, 0.0] });
-    b.box(1.1, 0.3, 0.5, P.oakDark, { at: [0, 1.0, -1.2] });
-    b.box(1.2, 0.5, 0.04, P.glass, { at: [0, 1.1, 0.55], mat: 'glass' });
-    b.box(1.3, 0.25, 0.4, 0x2a2a2a, { at: [0, 1.1, -1.7] });
-    for (const s of [-1, 1]) {
-      b.box(0.3, 0.05, 2.2, 0x18181a, { at: [s * 0.78, 0.38, 0.1] });
-      b.sphere(0.12, P.gold, { at: [s * 0.42, 1.0, 1.8], segs: 6 });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      for (const z of [-1.25, 1.25]) for (const s of [-1, 1]) b.log(0.4, 0.12, tyre, { at: [s * 0.72, 0, z], segs: 10 });
+      b.box(1.5, 0.12, 3.4, 0x18181a, { at: [0, 0.38, 0] });
+      b.box(1.3, 0.6, 2.2, color, { at: [0, 0.5, -0.5] });
+      b.box(0.9, 0.5, 1.2, color, { at: [0, 0.55, 1.2] });
+      b.box(0.9, 0.55, 0.08, P.steel, { at: [0, 0.5, 1.82] });
+      // seats, windscreen and the folded hood
+      b.box(1.1, 0.3, 0.5, P.oakDark, { at: [0, 1.0, 0.0] });
+      b.box(1.1, 0.3, 0.5, P.oakDark, { at: [0, 1.0, -1.2] });
+      b.box(1.2, 0.5, 0.04, P.glass, { at: [0, 1.1, 0.55], mat: 'glass' });
+      b.box(1.3, 0.25, 0.4, 0x2a2a2a, { at: [0, 1.1, -1.7] });
+      for (const s of [-1, 1]) {
+        b.box(0.3, 0.05, 2.2, 0x18181a, { at: [s * 0.78, 0.38, 0.1] });
+        b.sphere(0.12, P.gold, { at: [s * 0.42, 1.0, 1.8], segs: 6 });
+      }
+    });
   });
 }
 
@@ -164,7 +166,9 @@ export const colonialRevivalMansion: BuildingDef = {
     b.box(gw, 0.05, 2.6, P.gravel, { at: [gx, 0, gz + gd / 2 + 1.3] });
     b.box(2.0, 0.04, 13.0 - (zc + D / 2) - 1.6, P.paving, { at: [0, 0, (13.0 + zc + D / 2 + 1.6) / 2] });
     for (const [x0, x1] of [[-12.6, -1.4], [1.4, drX - 2.0]]) {
-      b.box(x1 - x0, 0.9, 0.7, P.hedge, { at: [(x0 + x1) / 2, 0, 13.0] });
+      b.lasting(() => {
+        b.box(x1 - x0, 0.9, 0.7, P.hedge, { at: [(x0 + x1) / 2, 0, 13.0] });
+      });
     }
     for (const x of [-1.3, 1.3]) {
       b.box(0.5, 1.2, 0.5, brick, { at: [x, 0, 13.0] });

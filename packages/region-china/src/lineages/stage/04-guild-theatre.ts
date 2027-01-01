@@ -156,8 +156,10 @@ export const guildTheatre: BuildingDef = {
       b.box(2.0, 1.6, 0.05, tint(P.glazeGreen, 0.12), { at: [0, SB + 0.7, bz + 0.13] });
       plaque(b, [0, beamY - 0.9, bz + 0.1], '+z', 2.6, 0.6, P.lacquerBlack, P.gold, 4);
       // a table and two chairs
-      b.box(1.1, 0.85, 0.6, red, { at: [0, SB, -0.4] });
-      b.sym((s) => b.box(0.5, 1.0, 0.5, tint(red, -0.06), { at: [s * 1.0, SB, -0.2] }));
+      b.loose(() => {
+        b.box(1.1, 0.85, 0.6, red, { at: [0, SB, -0.4] });
+        b.sym((s) => b.box(0.5, 1.0, 0.5, tint(red, -0.06), { at: [s * 1.0, SB, -0.2] }));
+      });
       b.figure({ at: [-1.6, SB, 1.4], color: P.templeYellow });
       b.figure({ at: [1.3, SB, 1.0], color: tint(P.lacquerRed, 0.12) });
       // the bracket band, the ceiling and its caisson

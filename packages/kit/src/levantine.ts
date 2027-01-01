@@ -681,31 +681,55 @@ function block(B: Bags, [x0, x1, z0, z1]: Rect, I: BlockIn) {
     q(brick, Math.max(a, Math.min(b, from)), b);
   };
   const hidden = (s: Side) => I.hide?.includes(s) ?? false;
+  // A thick wall that is broken shows how it was built: two faces of laid stone and a core of rubble between
+  // them, which has sunk lower. Across its thickness it is cut in three strips, each with its own height.
+  const W = alongX ? z1 - z0 : x1 - x0, w0 = alongX ? z0 : x0, cored = !!I.broken && W >= 1.6, face = Math.max(0.45, Math.min(0.9, W * 0.22));
+  const cuts = cored ? [w0, w0 + face, w0 + W - face, w0 + W] : [w0, w0 + W], strips = cuts.length - 1;
+  const heights = (i: number): number[] => {
+    const y = height(i);
+    if (!cored) return [y];
+    const [a, b, c, d] = cell(i), k = hash2(Math.round((a + b) * 3.1), Math.round((c + d) * 3.1), I.lay?.seed ?? 7), floor = y0 + 0.05;
+    const ya = k < 0.3 ? y - 0.22 : y, yb = k > 0.72 ? y - 0.22 : y;
+    return [Math.max(floor, ya), Math.max(floor, Math.min(ya, yb) - (k * 7 % 1 < 0.45 ? 0.44 : 0.22)), Math.max(floor, yb)];
+  };
+  // a point on the plan from its place along the wall and across it
+  const at = (u: number, v: number): V2 => (alongX ? [u, v] : [v, u]);
+  const rubble = cored ? B.of(tint(I.color, -0.05)) : undefined;
+  // `at` mirrors the plan for a wall that runs along z, so its faces are wound the other way
+  const side = (p0: V2, p1: V2, a: number, b: number) => (alongX ? up(p0, p1, a, b) : up(p1, p0, a, b));
+  let before: number[] | undefined;
   for (let i = 0; i < n; i++) {
-    const [a, b, c, d] = cell(i), y = height(i);
-    if (alongX || i === n - 1) if (!hidden('+z')) up([a, d], [b, d], y0, y);
-    if (alongX || i === 0) if (!hidden('-z')) up([b, c], [a, c], y0, y);
-    if (!alongX || i === n - 1) if (!hidden('+x')) up([b, d], [b, c], y0, y);
-    if (!alongX || i === 0) if (!hidden('-x')) up([a, c], [a, d], y0, y);
-    const T = B.of(tint(y > from ? I.brick!.color : I.color, 0.015));
-    T.quad([a, y, d], [b, y, d], [b, y, c], [a, y, c]);
-    if (i) {
-      const y2 = height(i - 1), lo = Math.min(y, y2), hi = Math.max(y, y2);
-      if (alongX) up([a, d], [a, c], lo, hi);
-      else up([a, c], [b, c], lo, hi);
+    const [a, b, c, d] = cell(i), H = heights(i), u0 = alongX ? a : c, u1 = alongX ? b : d;
+    // the two long faces
+    const lo = alongX ? '-z' : '-x', hi = alongX ? '+z' : '+x', first = alongX ? '-x' : '-z', last = alongX ? '+x' : '+z';
+    if (!hidden(hi)) side(at(u0, cuts[strips]), at(u1, cuts[strips]), y0, H[strips - 1]);
+    if (!hidden(lo)) side(at(u1, cuts[0]), at(u0, cuts[0]), y0, H[0]);
+    for (let k = 0; k < strips; k++) {
+      const y = H[k], T = cored && k === 1 ? rubble! : B.of(tint(y > from ? I.brick!.color : I.color, 0.015));
+      const p0 = at(u0, cuts[k + 1]), p1 = at(u1, cuts[k + 1]), p2 = at(u1, cuts[k]), p3 = at(u0, cuts[k]);
+      if (alongX) T.quad([p0[0], y, p0[1]], [p1[0], y, p1[1]], [p2[0], y, p2[1]], [p3[0], y, p3[1]]);
+      else T.quad([p3[0], y, p3[1]], [p2[0], y, p2[1]], [p1[0], y, p1[1]], [p0[0], y, p0[1]]);
+      // the two ends of the wall
+      if (i === n - 1 && !hidden(last)) side(at(u1, cuts[k + 1]), at(u1, cuts[k]), y0, y);
+      if (i === 0 && !hidden(first)) side(at(u0, cuts[k]), at(u0, cuts[k + 1]), y0, y);
+      // the step down to the strip beside it, and to the cell before
+      if (k) side(at(u0, cuts[k]), at(u1, cuts[k]), Math.min(y, H[k - 1]), Math.max(y, H[k - 1]));
+      if (before) side(at(u0, cuts[k + 1]), at(u0, cuts[k]), Math.min(y, before[k]), Math.max(y, before[k]));
     }
+    before = H;
   }
   if (!I.lay) return;
-  const hi = Math.min(I.h, from);
+  const top = Math.min(I.h, from);
   for (const s of I.dress ?? SIDES) {
     if (hidden(s)) continue;
     const i = SIDES.indexOf(s), a = (i * Math.PI) / 2, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, dist = (i % 2 ? x1 - x0 : z1 - z0) / 2, hw = (i % 2 ? z1 - z0 : x1 - x0) / 2;
     const p = frame([cx + Math.sin(a) * dist, 0, cz + Math.cos(a) * dist], a);
     const topAt = I.broken ? (u: number) => {
-      const v = p(u, 0, 0), t = alongX ? v[0] - x0 : v[2] - z0;
-      return height(Math.max(0, Math.min(n - 1, Math.floor((t / L) * n))));
+      const v = p(u, 0, 0), t = alongX ? v[0] - x0 : v[2] - z0, across = (alongX ? v[2] : v[0]) - w0;
+      const H = heights(Math.max(0, Math.min(n - 1, Math.floor((t / L) * n))));
+      return cored ? H[across < face ? 0 : across > W - face ? 2 : 1] : H[0];
     } : undefined;
-    lay(B, p, -hw, hw, y0, hi, I.lay, [], topAt);
+    lay(B, p, -hw, hw, y0, top, I.lay, [], topAt);
   }
 }
 

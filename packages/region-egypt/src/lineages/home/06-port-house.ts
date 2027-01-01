@@ -88,7 +88,7 @@ export const portHouse: BuildingDef = {
     flight(b, 0.8, h1 - 0.5, 3.3, 10, tint(mud, 0.02), [-s * (cw - 0.42), 0.03, z1 - 0.1]);
     jar(b, [s * 1.55, 0.03, 0.3], 0.3, P.mudBrickPale, 1.2);
     b.light([0, 0.03, -1.4], 2.2, 0xff9a48);
-    b.box(0.12, 0.2, 0.12, P.windowLit, { at: [0.51, 2.3, z0 - 0.5], ...Q });
+    b.loose(() => b.box(0.12, 0.2, 0.12, P.windowLit, { at: [0.51, 2.3, z0 - 0.5], ...Q }));
 
     // ---- the party walls and the back
     for (const [k, f, z] of [[bk, '+x', -3.8], [bk, '-x', -3.8], [sa, s > 0 ? '+x' : '-x', 1], [sb, s > 0 ? '-x' : '+x', 1], [fa, s > 0 ? '+x' : '-x', 6], [fb, s > 0 ? '-x' : '+x', 6]] as const)

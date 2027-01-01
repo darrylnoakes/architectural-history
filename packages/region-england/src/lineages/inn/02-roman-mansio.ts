@@ -165,7 +165,7 @@ export const romanMansio: BuildingDef = {
     b.box(1.4, 0.12, 0.12, P.oak, { at: [0, 2.3, zM] });
 
     // milestone by the road
-    b.cyl(0.3, 1.5, P.limestone, { at: [X1 - 0.4, 0, 10.6], segs: 10 });
+    b.lasting(() => b.cyl(0.3, 1.5, P.limestone, { at: [X1 - 0.4, 0, 10.6], segs: 10 }));
 
     // ---- colliders: each range is solid, the gate and yard are open
     b.collider(fw, DEP, { at: [X0 + fw / 2, 0, ZF - DEP / 2] });

@@ -7,43 +7,47 @@ import { barrel, beast, goods, pot, sack, trestle } from './shared';
  * Front faces local +Z.
  */
 function booth(b: Builder, w: number, at: [number, number, number], rotY: number, kinds: Parameters<typeof goods>[4], plank: number): void {
-  const d = 2.0;
-  const h = 2.2;
-  b.group({ at, rotY }, () => {
-    for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) b.box(0.14, h, 0.14, P.oakDark, { at: [x, 0, z] });
-    // plank back and sides
-    b.box(w, h, 0.06, plank, { at: [0, 0, -d / 2] });
-    for (const s of [-1, 1]) b.box(0.06, h, d, plank, { at: [s * w / 2, 0, 0] });
-    for (let x = -w / 2 + 0.3; x < w / 2; x += 0.3) b.box(0.02, h, 0.02, tint(plank, -0.12), { at: [x, 0, -d / 2 - 0.035], jitter: false });
-    // front: the lower shutter let down as a counter, the upper propped up as an awning
-    b.box(w - 0.1, 0.9, 0.06, plank, { at: [0, 0, d / 2] });
-    b.box(w - 0.1, 0.06, 0.7, tint(plank, 0.05), { at: [0, 0.9, d / 2 + 0.32] });
-    goods(b, w - 0.5, [0, 0.96, d / 2 + 0.3], 0, kinds);
-    b.box(w - 0.1, 0.06, 0.9, tint(plank, 0.03), { at: [0, h - 0.1, d / 2 + 0.38], rot: [-0.32, 0, 0] });
-    for (const s of [-1, 1]) b.beam([s * (w / 2 - 0.2), 0.95, d / 2 + 0.75], [s * (w / 2 - 0.2), h + 0.05, d / 2 + 0.78], 0.05, 0.05, P.oak);
-    // shingled gable roof, ridge along the row
-    b.gable(w + 0.3, d + 0.2, 1.1, P.shingle, { at: [0, h, 0], overhang: 0.2, wall: plank, thick: 0.1 });
+  return b.loose(() => {
+    const d = 2.0;
+    const h = 2.2;
+    b.group({ at, rotY }, () => {
+      for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) b.box(0.14, h, 0.14, P.oakDark, { at: [x, 0, z] });
+      // plank back and sides
+      b.box(w, h, 0.06, plank, { at: [0, 0, -d / 2] });
+      for (const s of [-1, 1]) b.box(0.06, h, d, plank, { at: [s * w / 2, 0, 0] });
+      for (let x = -w / 2 + 0.3; x < w / 2; x += 0.3) b.box(0.02, h, 0.02, tint(plank, -0.12), { at: [x, 0, -d / 2 - 0.035], jitter: false });
+      // front: the lower shutter let down as a counter, the upper propped up as an awning
+      b.box(w - 0.1, 0.9, 0.06, plank, { at: [0, 0, d / 2] });
+      b.box(w - 0.1, 0.06, 0.7, tint(plank, 0.05), { at: [0, 0.9, d / 2 + 0.32] });
+      goods(b, w - 0.5, [0, 0.96, d / 2 + 0.3], 0, kinds);
+      b.box(w - 0.1, 0.06, 0.9, tint(plank, 0.03), { at: [0, h - 0.1, d / 2 + 0.38], rot: [-0.32, 0, 0] });
+      for (const s of [-1, 1]) b.beam([s * (w / 2 - 0.2), 0.95, d / 2 + 0.75], [s * (w / 2 - 0.2), h + 0.05, d / 2 + 0.78], 0.05, 0.05, P.oak);
+      // shingled gable roof, ridge along the row
+      b.gable(w + 0.3, d + 0.2, 1.1, P.shingle, { at: [0, h, 0], overhang: 0.2, wall: plank, thick: 0.1 });
+    });
   });
 }
 
 /** A ridge tent of cloth on two poles and a ridge pole, its sides pegged out; open at the front (+Z). */
 function tent(b: Builder, w: number, d: number, at: [number, number, number], rotY: number, cloth: number, stripe: number): void {
-  b.group({ at, rotY }, () => {
-    const h = 2.4;
-    for (const z of [-d / 2, d / 2]) b.cyl(0.05, h + 0.25, P.oak, { at: [0, 0, z], segs: 5 });
-    b.cyl(0.03, 0.6, P.oak, { at: [0, h + 0.25, d / 2], segs: 4 });
-    b.box(0.25, 0.18, 0.02, stripe, { at: [0.13, h + 0.62, d / 2] }); // pennant
-    const n = Math.max(3, Math.round(d / 0.6));
-    const ang = Math.atan2(h - 0.25, w / 2);
-    const len = Math.hypot(w / 2, h - 0.25);
-    for (const s of [-1, 1]) {
-      for (let i = 0; i < n; i++) {
-        const z = -d / 2 + ((i + 0.5) * d) / n;
-        b.box(len, 0.03, d / n, i % 2 ? stripe : cloth, { at: [s * w / 4, 0.25 + (h - 0.25) / 2 - 0.02, z], rot: [0, 0, -s * ang], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const h = 2.4;
+      for (const z of [-d / 2, d / 2]) b.cyl(0.05, h + 0.25, P.oak, { at: [0, 0, z], segs: 5 });
+      b.cyl(0.03, 0.6, P.oak, { at: [0, h + 0.25, d / 2], segs: 4 });
+      b.box(0.25, 0.18, 0.02, stripe, { at: [0.13, h + 0.62, d / 2] }); // pennant
+      const n = Math.max(3, Math.round(d / 0.6));
+      const ang = Math.atan2(h - 0.25, w / 2);
+      const len = Math.hypot(w / 2, h - 0.25);
+      for (const s of [-1, 1]) {
+        for (let i = 0; i < n; i++) {
+          const z = -d / 2 + ((i + 0.5) * d) / n;
+          b.box(len, 0.03, d / n, i % 2 ? stripe : cloth, { at: [s * w / 4, 0.25 + (h - 0.25) / 2 - 0.02, z], rot: [0, 0, -s * ang], jitter: false });
+        }
       }
-    }
-    // the back closed by a triangle of cloth
-    b.extrude([[-w / 2, 0.25], [w / 2, 0.25], [0, h]], 0.03, cloth, { at: [0, 0, -d / 2] });
+      // the back closed by a triangle of cloth
+      b.extrude([[-w / 2, 0.25], [w / 2, 0.25], [0, h]], 0.03, cloth, { at: [0, 0, -d / 2] });
+    });
   });
 }
 
@@ -101,19 +105,25 @@ export const fair: BuildingDef = {
     barrel(b, [4.6, 0, -2.4], true, 0.3);
     barrel(b, [4.4, 0.66, -2.4], true, 0.3);
     for (let i = 0; i < 5; i++) pot(b, [-4.2 + i * 0.35, 0, -3.6], 1.1, P.tileBrown);
-    for (let i = 0; i < 3; i++) b.box(0.9, 0.6, 0.6, P.cream, { at: [-4.4 + i * 0.95, 0, 3.0], rotY: 0.1 * i });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.box(0.9, 0.6, 0.6, P.cream, { at: [-4.4 + i * 0.95, 0, 3.0], rotY: 0.1 * i }); });
     for (let i = 0; i < 4; i++) sack(b, [3.8 + (i % 2) * 0.5, 0, 3.0 + Math.floor(i / 2) * 0.5]);
 
     // ---- the toll table of the abbey's agent at the way in, a chest for the takings
     trestle(b, 1.8, 0.8, [-1.9, 0, 9.4]);
-    b.box(0.5, 0.3, 0.3, P.oakDark, { at: [-2.3, 0.88, 9.4] });
-    b.box(0.4, 0.02, 0.3, P.cream, { at: [-1.5, 0.88, 9.4] }); // the tally
-    b.box(0.6, 0.45, 0.4, P.oakDark, { at: [-3.2, 0, 9.0] });
-    b.box(0.62, 0.05, 0.42, P.iron, { at: [-3.2, 0.45, 9.0] });
+    b.loose(() => {
+      b.box(0.5, 0.3, 0.3, P.oakDark, { at: [-2.3, 0.88, 9.4] });
+      b.box(0.4, 0.02, 0.3, P.cream, { at: [-1.5, 0.88, 9.4] }); // the tally
+    });
+    b.loose(() => {
+      b.box(0.6, 0.45, 0.4, P.oakDark, { at: [-3.2, 0, 9.0] });
+      b.box(0.62, 0.05, 0.42, P.iron, { at: [-3.2, 0.45, 9.0] });
+    });
     // a banner of the abbey on a tall pole
-    b.cyl(0.05, 5.0, P.oak, { at: [2.0, 0, 9.6], segs: 5 });
-    b.box(0.03, 1.4, 0.9, P.doorRed, { at: [2.0, 3.4, 9.1] });
-    b.box(0.035, 0.2, 0.5, P.gold, { at: [2.0, 4.1, 9.1] });
+    b.loose(() => {
+      b.cyl(0.05, 5.0, P.oak, { at: [2.0, 0, 9.6], segs: 5 });
+      b.box(0.03, 1.4, 0.9, P.doorRed, { at: [2.0, 3.4, 9.1] });
+      b.box(0.035, 0.2, 0.5, P.gold, { at: [2.0, 4.1, 9.1] });
+    });
 
     // ---- horse dealers: a rope corral and a cart
     for (const [x, z] of [[-7.6, -1.0], [-4.6, -1.0], [-4.6, 2.0], [-7.6, 2.0]] as [number, number][]) b.box(0.1, 1.1, 0.1, P.oakDark, { at: [x, 0, z] });
@@ -121,14 +131,16 @@ export const fair: BuildingDef = {
     beast(b, [-6.6, 0, -0.2], 0.3, 'horse', P.oak);
     beast(b, [-5.6, 0, 1.0], 2.8, 'horse', tint(P.oakDark, 0.05));
     beast(b, [-6.8, 0, 1.4], 4.2, 'horse', tint(P.cream, -0.12));
-    b.group({ at: [6.2, 0, 0.0], rotY: 1.2 }, () => {
-      b.box(1.5, 0.12, 2.6, P.oak, { at: [0, 0.75, 0] });
-      for (const s of [-1, 1]) {
-        b.box(0.08, 0.4, 2.6, P.oak, { at: [s * 0.72, 0.87, 0] });
-        b.cyl(0.6, 0.12, P.oakDark, { at: [s * 0.86, 0.6, 0], rot: [0, 0, Math.PI / 2], segs: 10 });
-      }
-      b.beam([0, 0.8, 1.3], [0, 0.4, 3.0], 0.1, 0.1, P.oak);
-      for (let i = 0; i < 2; i++) barrel(b, [-0.35 + i * 0.7, 0.87, -0.5], true);
+    b.loose(() => {
+      b.group({ at: [6.2, 0, 0.0], rotY: 1.2 }, () => {
+        b.box(1.5, 0.12, 2.6, P.oak, { at: [0, 0.75, 0] });
+        for (const s of [-1, 1]) {
+          b.box(0.08, 0.4, 2.6, P.oak, { at: [s * 0.72, 0.87, 0] });
+          b.cyl(0.6, 0.12, P.oakDark, { at: [s * 0.86, 0.6, 0], rot: [0, 0, Math.PI / 2], segs: 10 });
+        }
+        b.beam([0, 0.8, 1.3], [0, 0.4, 3.0], 0.1, 0.1, P.oak);
+        for (let i = 0; i < 2; i++) barrel(b, [-0.35 + i * 0.7, 0.87, -0.5], true);
+      });
     });
   },
 };

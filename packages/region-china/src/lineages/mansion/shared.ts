@@ -125,64 +125,74 @@ export function rock(b: Builder, at: Vec3, r: number, stretch: Vec3, rotY: numbe
  * against a white wall.
  */
 export function peak(b: Builder, x: number, z: number, h: number, seed: number): void {
-  const R = rng(seed);
-  b.cyl(0.55, 0.3, P.jinshanGranite, { at: [x, 0, z], segs: 6 });
-  rock(b, [x, 0.3 + h * 0.3, z], h * 0.22, [1.0, 1.6, 0.8], R() * 6.28);
-  rock(b, [x + 0.12, 0.3 + h * 0.68, z - 0.05], h * 0.2, [1.25, 1.4, 0.8], R() * 6.28, tint(P.taihuStone, 0.04));
-  rock(b, [x - 0.1, 0.3 + h * 0.93, z], h * 0.12, [1.4, 0.9, 0.9], R() * 6.28);
+  return b.lasting(() => {
+    const R = rng(seed);
+    b.cyl(0.55, 0.3, P.jinshanGranite, { at: [x, 0, z], segs: 6 });
+    rock(b, [x, 0.3 + h * 0.3, z], h * 0.22, [1.0, 1.6, 0.8], R() * 6.28);
+    rock(b, [x + 0.12, 0.3 + h * 0.68, z - 0.05], h * 0.2, [1.25, 1.4, 0.8], R() * 6.28, tint(P.taihuStone, 0.04));
+    rock(b, [x - 0.1, 0.3 + h * 0.93, z], h * 0.12, [1.4, 0.9, 0.9], R() * 6.28);
+  });
 }
 
 // ------------------------------------------------------------------ plants
 
 /** A clump of bamboo: thin canes and a few loose clouds of leaves. */
 export function bamboo(b: Builder, x: number, z: number, rx: number, rz: number, n: number, seed: number, h = 5.5): void {
-  const R = rng(seed);
-  const leaf = mix(P.leaf, P.bamboo, 0.35);
-  for (let i = 0; i < n; i++) {
-    const a = R() * 6.28;
-    const r = Math.sqrt(R());
-    const cx = x + Math.cos(a) * rx * r;
-    const cz = z + Math.sin(a) * rz * r;
-    const ch = h * (0.75 + R() * 0.35);
-    b.beam([cx, 0, cz], [cx + (R() - 0.5) * 0.6, ch, cz + (R() - 0.5) * 0.6], 0.07, 0.07, P.bamboo);
-  }
-  const m = Math.max(2, Math.round(n / 2));
-  for (let i = 0; i < m; i++) {
-    const a = (i / m) * 6.28 + R();
-    const rr = 0.35 + R() * 0.55;
-    b.blob(0.55 + R() * 0.2, tint(leaf, (R() - 0.5) * 0.1), {
-      at: [x + Math.cos(a) * rx * rr, h * (0.55 + R() * 0.35), z + Math.sin(a) * rz * rr],
-      stretch: [0.9, 2.1, 0.9],
-      rotY: R() * 6.28,
-      detail: 0,
-    });
-  }
+  return b.lasting(() => {
+    const R = rng(seed);
+    const leaf = mix(P.leaf, P.bamboo, 0.35);
+    for (let i = 0; i < n; i++) {
+      const a = R() * 6.28;
+      const r = Math.sqrt(R());
+      const cx = x + Math.cos(a) * rx * r;
+      const cz = z + Math.sin(a) * rz * r;
+      const ch = h * (0.75 + R() * 0.35);
+      b.beam([cx, 0, cz], [cx + (R() - 0.5) * 0.6, ch, cz + (R() - 0.5) * 0.6], 0.07, 0.07, P.bamboo);
+    }
+    const m = Math.max(2, Math.round(n / 2));
+    for (let i = 0; i < m; i++) {
+      const a = (i / m) * 6.28 + R();
+      const rr = 0.35 + R() * 0.55;
+      b.blob(0.55 + R() * 0.2, tint(leaf, (R() - 0.5) * 0.1), {
+        at: [x + Math.cos(a) * rx * rr, h * (0.55 + R() * 0.35), z + Math.sin(a) * rz * rr],
+        stretch: [0.9, 2.1, 0.9],
+        rotY: R() * 6.28,
+        detail: 0,
+      });
+    }
+  });
 }
 
 /** A garden pine: a leaning trunk and flat clouds of needles, as painters drew them. */
 export function pine(b: Builder, x: number, y: number, z: number, h: number, seed: number): void {
-  const R = rng(seed);
-  const lx = (R() - 0.5) * h * 0.3;
-  const lz = (R() - 0.5) * h * 0.2;
-  const top: Vec3 = [x + lx, y + h * 0.8, z + lz];
-  b.beam([x, y, z], top, 0.24, 0.24, P.bark);
-  const col = tint(P.leafDark, -0.04);
-  b.blob(h * 0.24, col, { at: [top[0], y + h * 0.86, top[2]], stretch: [1.5, 0.38, 1.2], detail: 1 });
-  b.blob(h * 0.19, col, { at: [x + lx * 0.45 + h * 0.15, y + h * 0.58, z + lz * 0.4], stretch: [1.4, 0.35, 1.1], detail: 0 });
-  b.blob(h * 0.16, tint(col, 0.03), { at: [x + lx * 0.6 - h * 0.14, y + h * 0.68, z + lz * 0.6 + 0.2], stretch: [1.4, 0.35, 1.1], detail: 0 });
+  return b.lasting(() => {
+    const R = rng(seed);
+    const lx = (R() - 0.5) * h * 0.3;
+    const lz = (R() - 0.5) * h * 0.2;
+    const top: Vec3 = [x + lx, y + h * 0.8, z + lz];
+    b.beam([x, y, z], top, 0.24, 0.24, P.bark);
+    const col = tint(P.leafDark, -0.04);
+    b.blob(h * 0.24, col, { at: [top[0], y + h * 0.86, top[2]], stretch: [1.5, 0.38, 1.2], detail: 1 });
+    b.blob(h * 0.19, col, { at: [x + lx * 0.45 + h * 0.15, y + h * 0.58, z + lz * 0.4], stretch: [1.4, 0.35, 1.1], detail: 0 });
+    b.blob(h * 0.16, tint(col, 0.03), { at: [x + lx * 0.6 - h * 0.14, y + h * 0.68, z + lz * 0.6 + 0.2], stretch: [1.4, 0.35, 1.1], detail: 0 });
+  });
 }
 
 /** A broad-leaved tree (an elm, a maple, an osmanthus): a trunk and two crowns. */
 export function broadTree(b: Builder, x: number, y: number, z: number, h: number, color: number = P.leaf): void {
-  b.cyl(h * 0.045, h * 0.5, P.bark, { at: [x, y, z], rTop: h * 0.03, segs: 5 });
-  b.blob(h * 0.3, color, { at: [x, y + h * 0.68, z], stretch: [1.15, 0.85, 1.1], detail: 1 });
-  b.blob(h * 0.2, tint(color, 0.04), { at: [x + h * 0.17, y + h * 0.55, z - h * 0.08], detail: 0 });
+  return b.lasting(() => {
+    b.cyl(h * 0.045, h * 0.5, P.bark, { at: [x, y, z], rTop: h * 0.03, segs: 5 });
+    b.blob(h * 0.3, color, { at: [x, y + h * 0.68, z], stretch: [1.15, 0.85, 1.1], detail: 1 });
+    b.blob(h * 0.2, tint(color, 0.04), { at: [x + h * 0.17, y + h * 0.55, z - h * 0.08], detail: 0 });
+  });
 }
 
 /** A weeping willow by the water: a trunk and a hanging curtain. */
 export function willow(b: Builder, x: number, z: number, h: number): void {
-  b.beam([x, 0, z], [x + 0.4, h * 0.6, z + 0.2], 0.28, 0.28, P.bark);
-  b.blob(h * 0.32, mix(P.leaf, P.grassDry, 0.25), { at: [x + 0.4, h * 0.6, z + 0.2], stretch: [1.0, 1.25, 1.0], detail: 1 });
+  return b.lasting(() => {
+    b.beam([x, 0, z], [x + 0.4, h * 0.6, z + 0.2], 0.28, 0.28, P.bark);
+    b.blob(h * 0.32, mix(P.leaf, P.grassDry, 0.25), { at: [x + 0.4, h * 0.6, z + 0.2], stretch: [1.0, 1.25, 1.0], detail: 1 });
+  });
 }
 
 // ------------------------------------------------------------------ walls

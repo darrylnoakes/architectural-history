@@ -135,7 +135,9 @@ export const operaHouse: BuildingDef = {
         b.box(3.0, 2.6, 0.1, glass, { at: [x, 1.2, fz + 0.05], mat: 'glass' });
         b.box(3.0, 0.08, 0.14, iron, { at: [x, 3.25, fz + 0.07] });
         // a striped awning on iron arms
-        b.shed(3.1, 1.4, 0.7, x < 0 ? tint(P.shutterGreen, 0.1) : tint(P.doorRed, 0.1), { at: [x, 3.35, fz + 0.75], high: '-z' });
+        b.loose(() => {
+          b.shed(3.1, 1.4, 0.7, x < 0 ? tint(P.shutterGreen, 0.1) : tint(P.doorRed, 0.1), { at: [x, 3.35, fz + 0.75], high: '-z' });
+        });
       }
     }
     // the hall front: five tall arches between brick piers
@@ -179,11 +181,13 @@ export const operaHouse: BuildingDef = {
     b.panel(11.2, 7.6, gold, { at: [0, FLOOR + 0.6, ZP + WT / 2], facing: 0, shape: 'segmental', depth: 0.08 });
     b.panel(10.0, 6.6, P.windowDark, { at: [0, FLOOR + 1.0, ZP + WT / 2], facing: 0, shape: 'segmental', depth: 0.1 });
     // the painted drop: sky, distant hills, a lake and a foreground of trees
-    b.panel(9.4, 5.6, mix(P.glass, P.white, 0.3), { at: [0, FLOOR + 1.0, ZP + WT / 2], facing: 0, depth: 0.12 });
-    b.panel(9.4, 1.6, tint(P.leafDark, 0.08), { at: [0, FLOOR + 2.6, ZP + WT / 2], facing: 0, depth: 0.14 });
-    b.panel(9.4, 0.9, tint(P.water, 0.05), { at: [0, FLOOR + 1.7, ZP + WT / 2], facing: 0, depth: 0.15 });
-    b.panel(9.4, 0.7, tint(P.leaf, -0.05), { at: [0, FLOOR + 1.0, ZP + WT / 2], facing: 0, depth: 0.16 });
-    b.panel(9.6, 0.5, red, { at: [0, FLOOR + 6.2, ZP + WT / 2], facing: 0, depth: 0.15 }); // valance
+    b.loose(() => {
+      b.panel(9.4, 5.6, mix(P.glass, P.white, 0.3), { at: [0, FLOOR + 1.0, ZP + WT / 2], facing: 0, depth: 0.12 });
+      b.panel(9.4, 1.6, tint(P.leafDark, 0.08), { at: [0, FLOOR + 2.6, ZP + WT / 2], facing: 0, depth: 0.14 });
+      b.panel(9.4, 0.9, tint(P.water, 0.05), { at: [0, FLOOR + 1.7, ZP + WT / 2], facing: 0, depth: 0.15 });
+      b.panel(9.4, 0.7, tint(P.leaf, -0.05), { at: [0, FLOOR + 1.0, ZP + WT / 2], facing: 0, depth: 0.16 });
+      b.panel(9.6, 0.5, red, { at: [0, FLOOR + 6.2, ZP + WT / 2], facing: 0, depth: 0.15 }); // valance
+    });
     b.box(HX * 2 - WT * 2, EAVES, WT, brick, { at: [0, 0, ZP] }); // the proscenium wall
     b.sym((s) => b.box(0.9, 4.2, 0.6, ivory, { at: [s * 6.6, FLOOR + 1.0, ZP + 0.5] })); // the stage boxes
     b.sym((s) => b.box(1.0, 0.2, 0.8, gold, { at: [s * 6.6, FLOOR + 5.2, ZP + 0.6] }));

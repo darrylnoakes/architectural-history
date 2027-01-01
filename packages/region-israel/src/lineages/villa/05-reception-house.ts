@@ -106,11 +106,13 @@ export const receptionHouse: BuildingDef = {
       b.panel(7.2, 0.45, stucco, { at: [0, 1.1, -Z + t], depth: 0.07 });
       for (let i = 0; i < 9; i++) b.panel(0.4, 0.28, tint(pl, -0.07), { at: [-3.2 + i * 0.8, 1.18, -Z + t], depth: 0.1 });
       for (const x of [-1.8, 1.8]) b.panel(1.5, 1.3, tint(stucco, -0.03), { at: [x, 1.9, -Z + t], depth: 0.06, shape: 'pointed' });
-      b.box(6.0, 0.2, 0.9, P.frescoRed, { at: [0, 0.12, -11.8], jitter: false });
-      for (let i = 0; i < 4; i++) b.box(1.1, 0.34, 0.25, i % 2 ? P.mosaicOchre : P.mosaicBlue, { at: [-2.2 + i * 1.47, 0.32, -12.1], jitter: false });
-      b.box(1.2, 0.07, 1.2, P.bronze, { at: [0, 0.32, -9.4], jitter: false });
-      b.box(0.5, 0.2, 0.5, P.oakDark, { at: [0, 0.12, -9.4], jitter: false });
-      for (const s of [1, -1]) b.box(1.1, 0.24, 2.0, s > 0 ? P.frescoOchre : P.mosaicBlue, { at: [s * 8.6, 0.06, -10.8], jitter: false });
+      b.loose(() => {
+        b.box(6.0, 0.2, 0.9, P.frescoRed, { at: [0, 0.12, -11.8], jitter: false });
+        for (let i = 0; i < 4; i++) b.box(1.1, 0.34, 0.25, i % 2 ? P.mosaicOchre : P.mosaicBlue, { at: [-2.2 + i * 1.47, 0.32, -12.1], jitter: false });
+        b.box(1.2, 0.07, 1.2, P.bronze, { at: [0, 0.32, -9.4], jitter: false });
+        b.box(0.5, 0.2, 0.5, P.oakDark, { at: [0, 0.12, -9.4], jitter: false });
+        for (const s of [1, -1]) b.box(1.1, 0.24, 2.0, s > 0 ? P.frescoOchre : P.mosaicBlue, { at: [s * 8.6, 0.06, -10.8], jitter: false });
+      });
       for (let i = 0; i < 4; i++) jar(b, [5.0 + i * 0.6, 0.06, -6.7], 0.85);
       oilLamp(b, [0, 0.4, -9.4], 2.6);
     }

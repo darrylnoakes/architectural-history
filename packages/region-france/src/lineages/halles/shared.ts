@@ -74,49 +74,55 @@ export function paving(b: Builder, w: number, d: number, color: number, h = 0.08
 
 /** Turned pot or jar. */
 export function pot(b: Builder, at: Vec3, s = 1, color: number = P.terracotta): void {
-  b.lathe(
-    [
-      [0.01, 0],
-      [0.13 * s, 0],
-      [0.2 * s, 0.17 * s],
-      [0.1 * s, 0.36 * s],
-      [0.11 * s, 0.4 * s],
-    ],
-    color,
-    { at, segs: 6 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [0.01, 0],
+        [0.13 * s, 0],
+        [0.2 * s, 0.17 * s],
+        [0.1 * s, 0.36 * s],
+        [0.11 * s, 0.4 * s],
+      ],
+      color,
+      { at, segs: 6 },
+    );
+  });
 }
 
 /** Wine amphora of the Italian kind (Dressel 1), standing propped or leant on its point. */
 export function amphora(b: Builder, at: Vec3, color: number = P.terracotta, tilt = 0, rotY = 0): void {
-  b.lathe(
-    [
-      [0.01, 0],
-      [0.05, 0.12],
-      [0.16, 0.42],
-      [0.15, 0.72],
-      [0.05, 0.84],
-      [0.045, 1.05],
-      [0.065, 1.08],
-    ],
-    color,
-    { at, segs: 6, rot: [tilt, rotY, 0] },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [0.01, 0],
+        [0.05, 0.12],
+        [0.16, 0.42],
+        [0.15, 0.72],
+        [0.05, 0.84],
+        [0.045, 1.05],
+        [0.065, 1.08],
+      ],
+      color,
+      { at, segs: 6, rot: [tilt, rotY, 0] },
+    );
+  });
 }
 
 /** A wooden barrel on its end (the Gauls' invention), or lying on its side if `lying`. */
 export function barrel(b: Builder, at: Vec3, lying = false, rotY = 0): void {
-  const prof: [number, number][] = [
-    [0.01, 0],
-    [0.27, 0],
-    [0.33, 0.4],
-    [0.27, 0.8],
-    [0.01, 0.8],
-  ];
-  if (lying) b.lathe(prof, P.oak, { at: [at[0], at[1] + 0.33, at[2]], segs: 8, rot: [Math.PI / 2, rotY, 0] });
-  else b.lathe(prof, P.oak, { at, segs: 8 });
-  // hoops
-  if (!lying) for (const y of [0.12, 0.68]) b.cyl(0.31, 0.05, P.oakDark, { at: [at[0], at[1] + y, at[2]], segs: 8 });
+  return b.loose(() => {
+    const prof: [number, number][] = [
+      [0.01, 0],
+      [0.27, 0],
+      [0.33, 0.4],
+      [0.27, 0.8],
+      [0.01, 0.8],
+    ];
+    if (lying) b.lathe(prof, P.oak, { at: [at[0], at[1] + 0.33, at[2]], segs: 8, rot: [Math.PI / 2, rotY, 0] });
+    else b.lathe(prof, P.oak, { at, segs: 8 });
+    // hoops
+    if (!lying) for (const y of [0.12, 0.68]) b.cyl(0.31, 0.05, P.oakDark, { at: [at[0], at[1] + y, at[2]], segs: 8 });
+  });
 }
 
 /** Little heaps of produce on a surface: baskets, sacks, pots, cloth, fruit, fish, cheese. Laid out along local X. */
@@ -127,38 +133,42 @@ export function goods(
   rotY = 0,
   kinds: ('basket' | 'sack' | 'pot' | 'cloth' | 'fruit' | 'fish' | 'cheese')[] = ['basket', 'sack', 'pot'],
 ): void {
-  b.group({ at, rotY }, () => {
-    const n = Math.max(1, Math.floor(w / 0.55));
-    for (let i = 0; i < n; i++) {
-      const x = -w / 2 + ((i + 0.5) * w) / n;
-      const k = kinds[(i + Math.floor(b.rand() * 3)) % kinds.length];
-      if (k === 'basket') {
-        b.cyl(0.2, 0.16, P.wattle, { at: [x, 0, 0], rTop: 0.24, segs: 7 });
-        b.blob(0.17, b.pick([P.crop, P.leaf, P.doorRed, P.leafAutumn, P.olive]), { at: [x, 0.17, 0], stretch: [1, 0.45, 1], detail: 0 });
-      } else if (k === 'sack') {
-        b.blob(0.2, P.daub, { at: [x, 0.18, 0], stretch: [1, 1.2, 0.9], detail: 0 });
-      } else if (k === 'pot') {
-        pot(b, [x, 0, 0], 0.9, b.pick([P.terracotta, P.tileBrown, P.tuilePlate]));
-      } else if (k === 'cloth') {
-        b.box(0.42, 0.14, 0.32, b.pick([P.doorBlue, P.doorRed, P.ochreWash, P.doorGreen, P.porphyry]), { at: [x, 0, 0] });
-        b.box(0.38, 0.1, 0.3, b.pick([P.cream, P.pinkWash, P.cladBlue, P.gold]), { at: [x, 0.14, 0] });
-      } else if (k === 'fish') {
-        for (let j = 0; j < 3; j++) b.box(0.1, 0.06, 0.38, tint(P.steel, 0.06 * j), { at: [x - 0.13 + j * 0.13, 0, (j % 2) * 0.06 - 0.03], rotY: 0.2 * (j - 1) });
-      } else if (k === 'cheese') {
-        b.cyl(0.17, 0.12, P.cream, { at: [x, 0, 0], segs: 8 });
-        b.cyl(0.13, 0.1, P.limestoneWarm, { at: [x, 0.12, 0], segs: 8 });
-      } else {
-        b.blob(0.18, b.pick([P.doorRed, P.leafAutumn, P.leaf, P.cladYellow]), { at: [x, 0.07, 0], stretch: [1.1, 0.5, 0.9], detail: 0 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const n = Math.max(1, Math.floor(w / 0.55));
+      for (let i = 0; i < n; i++) {
+        const x = -w / 2 + ((i + 0.5) * w) / n;
+        const k = kinds[(i + Math.floor(b.rand() * 3)) % kinds.length];
+        if (k === 'basket') {
+          b.cyl(0.2, 0.16, P.wattle, { at: [x, 0, 0], rTop: 0.24, segs: 7 });
+          b.blob(0.17, b.pick([P.crop, P.leaf, P.doorRed, P.leafAutumn, P.olive]), { at: [x, 0.17, 0], stretch: [1, 0.45, 1], detail: 0 });
+        } else if (k === 'sack') {
+          b.blob(0.2, P.daub, { at: [x, 0.18, 0], stretch: [1, 1.2, 0.9], detail: 0 });
+        } else if (k === 'pot') {
+          pot(b, [x, 0, 0], 0.9, b.pick([P.terracotta, P.tileBrown, P.tuilePlate]));
+        } else if (k === 'cloth') {
+          b.box(0.42, 0.14, 0.32, b.pick([P.doorBlue, P.doorRed, P.ochreWash, P.doorGreen, P.porphyry]), { at: [x, 0, 0] });
+          b.box(0.38, 0.1, 0.3, b.pick([P.cream, P.pinkWash, P.cladBlue, P.gold]), { at: [x, 0.14, 0] });
+        } else if (k === 'fish') {
+          for (let j = 0; j < 3; j++) b.box(0.1, 0.06, 0.38, tint(P.steel, 0.06 * j), { at: [x - 0.13 + j * 0.13, 0, (j % 2) * 0.06 - 0.03], rotY: 0.2 * (j - 1) });
+        } else if (k === 'cheese') {
+          b.cyl(0.17, 0.12, P.cream, { at: [x, 0, 0], segs: 8 });
+          b.cyl(0.13, 0.1, P.limestoneWarm, { at: [x, 0.12, 0], segs: 8 });
+        } else {
+          b.blob(0.18, b.pick([P.doorRed, P.leafAutumn, P.leaf, P.cladYellow]), { at: [x, 0.07, 0], stretch: [1.1, 0.5, 0.9], detail: 0 });
+        }
       }
-    }
+    });
   });
 }
 
 /** A plain trestle table w × d whose top is at about 0.85 m. Front (customer side) faces local +Z. */
 export function trestle(b: Builder, w: number, d: number, at: Vec3, rotY = 0, top: number = P.oak): void {
-  b.group({ at, rotY }, () => {
-    b.box(w, 0.06, d, top, { at: [0, 0.82, 0] });
-    for (const sx of [-1, 1]) b.box(0.07, 0.82, d * 0.85, tint(top, -0.08), { at: [sx * (w / 2 - 0.2), 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(w, 0.06, d, top, { at: [0, 0.82, 0] });
+      for (const sx of [-1, 1]) b.box(0.07, 0.82, d * 0.85, tint(top, -0.08), { at: [sx * (w / 2 - 0.2), 0, 0] });
+    });
   });
 }
 
@@ -167,54 +177,60 @@ export function trestle(b: Builder, w: number, d: number, at: Vec3, rotY = 0, to
  * down to the customer side (+Z). `stripe` gives a second awning colour in bands.
  */
 export function stall(b: Builder, w: number, at: Vec3, rotY: number, cloth: number, stripe?: number, kinds?: Parameters<typeof goods>[4]): void {
-  const d = 1.0;
-  b.group({ at, rotY }, () => {
-    trestle(b, w, d, [0, 0, 0], 0, P.pine);
-    goods(b, w - 0.3, [0, 0.88, 0], 0, kinds);
-    const hb = 2.45;
-    const hf = 2.05;
-    for (const sx of [-1, 1]) {
-      b.box(0.07, hb, 0.07, P.oakDark, { at: [sx * (w / 2 + 0.05), 0, -d / 2 - 0.25] });
-      b.box(0.07, hf, 0.07, P.oakDark, { at: [sx * (w / 2 + 0.05), 0, d / 2 + 0.35] });
-    }
-    const run = d + 0.6 + 0.4;
-    const ang = Math.atan2(hb - hf, run - 0.4);
-    const len = Math.hypot(run, hb - hf);
-    const n = stripe ? Math.max(3, Math.round(w / 0.5)) : 1;
-    for (let i = 0; i < n; i++) {
-      const sw = (w + 0.4) / n;
-      b.box(sw, 0.04, len, i % 2 && stripe ? stripe : cloth, {
-        at: [-(w + 0.4) / 2 + (i + 0.5) * sw, (hb + hf) / 2 + 0.02, 0.05],
-        rot: [ang, 0, 0],
-        jitter: false,
-      });
-    }
-    b.box(w + 0.4, 0.22, 0.03, stripe ?? tint(cloth, -0.08), { at: [0, hf - 0.2, d / 2 + 0.55] });
+  return b.loose(() => {
+    const d = 1.0;
+    b.group({ at, rotY }, () => {
+      trestle(b, w, d, [0, 0, 0], 0, P.pine);
+      goods(b, w - 0.3, [0, 0.88, 0], 0, kinds);
+      const hb = 2.45;
+      const hf = 2.05;
+      for (const sx of [-1, 1]) {
+        b.box(0.07, hb, 0.07, P.oakDark, { at: [sx * (w / 2 + 0.05), 0, -d / 2 - 0.25] });
+        b.box(0.07, hf, 0.07, P.oakDark, { at: [sx * (w / 2 + 0.05), 0, d / 2 + 0.35] });
+      }
+      const run = d + 0.6 + 0.4;
+      const ang = Math.atan2(hb - hf, run - 0.4);
+      const len = Math.hypot(run, hb - hf);
+      const n = stripe ? Math.max(3, Math.round(w / 0.5)) : 1;
+      for (let i = 0; i < n; i++) {
+        const sw = (w + 0.4) / n;
+        b.box(sw, 0.04, len, i % 2 && stripe ? stripe : cloth, {
+          at: [-(w + 0.4) / 2 + (i + 0.5) * sw, (hb + hf) / 2 + 0.02, 0.05],
+          rot: [ang, 0, 0],
+          jitter: false,
+        });
+      }
+      b.box(w + 0.4, 0.22, 0.03, stripe ?? tint(cloth, -0.08), { at: [0, hf - 0.2, d / 2 + 0.55] });
+    });
   });
 }
 
 /** Grain sack standing on end, tied at the top. */
 export function sack(b: Builder, at: Vec3, s = 1): void {
-  b.blob(0.24 * s, P.daub, { at: [at[0], at[1] + 0.26 * s, at[2]], stretch: [1, 1.35, 0.9], detail: 0 });
-  b.cyl(0.06 * s, 0.1 * s, tint(P.daub, -0.1), { at: [at[0], at[1] + 0.56 * s, at[2]], segs: 5 });
+  return b.loose(() => {
+    b.blob(0.24 * s, P.daub, { at: [at[0], at[1] + 0.26 * s, at[2]], stretch: [1, 1.35, 0.9], detail: 0 });
+    b.cyl(0.06 * s, 0.1 * s, tint(P.daub, -0.1), { at: [at[0], at[1] + 0.56 * s, at[2]], segs: 5 });
+  });
 }
 
 /** Cattle, sheep or pig for the pens. Head toward local +X. The Gaulish breeds were small. */
 export function beast(b: Builder, at: Vec3, rotY: number, kind: 'cow' | 'sheep' | 'pig' | 'horse' = 'cow', color?: number): void {
-  const body = color ?? (kind === 'sheep' ? P.cream : kind === 'pig' ? tint(P.oakDark, 0.08) : kind === 'horse' ? P.oak : P.sandstone);
-  const s = kind === 'cow' ? 1.35 : kind === 'horse' ? 1.5 : 1;
-  b.group({ at, rotY }, () => {
-    const legH = kind === 'horse' ? 0.48 : 0.34;
-    for (const x of [-0.2, 0.2]) for (const z of [-0.1, 0.1]) b.box(0.07 * s, legH * s, 0.07 * s, kind === 'sheep' || kind === 'pig' ? P.oakDark : tint(body, -0.12), { at: [x * s, 0, z * s] });
-    const by = (legH + 0.16) * s;
-    b.blob(0.3 * s, body, { at: [0, by, 0], stretch: [1.4, 0.8, 0.8], detail: 0 });
-    if (kind === 'horse') {
-      b.beam([0.3 * s, by + 0.1 * s, 0], [0.5 * s, by + 0.45 * s, 0], 0.14 * s, 0.2 * s, body);
-      b.box(0.14 * s, 0.13 * s, 0.32 * s, body, { at: [0.6 * s, by + 0.38 * s, 0], rotY: Math.PI / 2 });
-    } else {
-      b.blob(0.13 * s, kind === 'sheep' ? P.timberBlack : body, { at: [0.45 * s, by + 0.1 * s, 0], stretch: [1.2, 1, 0.9], detail: 0 });
-    }
-    if (kind === 'cow') for (const z of [-1, 1]) b.beam([0.47 * s, by + 0.2 * s, 0.05 * z * s], [0.48 * s, by + 0.3 * s, 0.16 * z * s], 0.03, 0.03, P.cream);
+  return b.loose(() => {
+    const body = color ?? (kind === 'sheep' ? P.cream : kind === 'pig' ? tint(P.oakDark, 0.08) : kind === 'horse' ? P.oak : P.sandstone);
+    const s = kind === 'cow' ? 1.35 : kind === 'horse' ? 1.5 : 1;
+    b.group({ at, rotY }, () => {
+      const legH = kind === 'horse' ? 0.48 : 0.34;
+      for (const x of [-0.2, 0.2]) for (const z of [-0.1, 0.1]) b.box(0.07 * s, legH * s, 0.07 * s, kind === 'sheep' || kind === 'pig' ? P.oakDark : tint(body, -0.12), { at: [x * s, 0, z * s] });
+      const by = (legH + 0.16) * s;
+      b.blob(0.3 * s, body, { at: [0, by, 0], stretch: [1.4, 0.8, 0.8], detail: 0 });
+      if (kind === 'horse') {
+        b.beam([0.3 * s, by + 0.1 * s, 0], [0.5 * s, by + 0.45 * s, 0], 0.14 * s, 0.2 * s, body);
+        b.box(0.14 * s, 0.13 * s, 0.32 * s, body, { at: [0.6 * s, by + 0.38 * s, 0], rotY: Math.PI / 2 });
+      } else {
+        b.blob(0.13 * s, kind === 'sheep' ? P.timberBlack : body, { at: [0.45 * s, by + 0.1 * s, 0], stretch: [1.2, 1, 0.9], detail: 0 });
+      }
+      if (kind === 'cow') for (const z of [-1, 1]) b.beam([0.47 * s, by + 0.2 * s, 0.05 * z * s], [0.48 * s, by + 0.3 * s, 0.16 * z * s], 0.03, 0.03, P.cream);
+    });
   });
 }
 

@@ -125,10 +125,12 @@ export const podiumTemple: BuildingDef = {
     // ---- statue bases with plain blocks, lamps at the door
     b.sym((s) => {
       const x = s * 6.6;
-      b.box(1.5, 0.3, 1.5, fine, { at: [x, 0.1, 9.6], ...q });
-      b.box(1.1, 1.2, 1.1, marble, { at: [x, 0.4, 9.6], ...q });
-      b.box(1.35, 0.18, 1.35, marble, { at: [x, 1.6, 9.6], ...q });
-      if (!(s < 0 && b.since(330))) b.box(0.6, 1.1, 0.5, marble, { at: [x, 1.78, 9.6], ...q });
+      b.lasting(() => {
+        b.box(1.5, 0.3, 1.5, fine, { at: [x, 0.1, 9.6], ...q });
+        b.box(1.1, 1.2, 1.1, marble, { at: [x, 0.4, 9.6], ...q });
+        b.box(1.35, 0.18, 1.35, marble, { at: [x, 1.6, 9.6], ...q });
+        if (!(s < 0 && b.since(330))) b.box(0.6, 1.1, 0.5, marble, { at: [x, 1.78, 9.6], ...q });
+      });
       b.collider(1.5, 1.5, { at: [x, 0, 9.6] });
       flame(b, [s * 1.9, PH + 2.6, cz + 0.32], 1.1, 0);
       b.box(0.16, 0.12, 0.3, P.bronze, { at: [s * 1.9, PH + 2.48, cz + 0.3], ...q });
@@ -156,10 +158,12 @@ export const podiumTemple: BuildingDef = {
       const cloth = [P.linenSail, P.mosaicOchre, mix(P.frescoRed, P.linenSail, 0.35), P.goatHair, P.linenSail];
       ([[-10.2, 14.4, 1.57], [-10.2, 6.2, 1.57], [10.2, 6.6, -1.57], [10.2, 13.6, -1.57], [-1.2, 11.2, 0]] as const).forEach(([x, z, a], i) => {
         b.group({ at: [x, 0.12, z], rotY: a }, () => {
-          for (const px of [-1.5, 1.5]) { b.box(0.1, 2.5, 0.1, P.cedarBeam, { at: [px, 0, -0.9], ...q }); b.box(0.1, 2.05, 0.1, P.cedarBeam, { at: [px, 0, 0.9], ...q }); }
-          b.beam([0, 2.52, -1.1], [0, 2.0, 1.15], 3.4, 0.05, cloth[i], q);
-          b.box(2.8, 0.75, 0.8, P.cedarBeam, { at: [0, 0, 0.3], ...q });
-          for (let k = 0; k < 4; k++) b.cyl(0.2, 0.18, [P.barleyField, P.oliveLeaf, P.terracotta, P.mosaicRed][(k + i) % 4], { at: [-1 + k * 0.66, 0.75, 0.3], rTop: 0.26, segs: 7, ...q });
+          b.loose(() => {
+            for (const px of [-1.5, 1.5]) { b.box(0.1, 2.5, 0.1, P.cedarBeam, { at: [px, 0, -0.9], ...q }); b.box(0.1, 2.05, 0.1, P.cedarBeam, { at: [px, 0, 0.9], ...q }); }
+            b.beam([0, 2.52, -1.1], [0, 2.0, 1.15], 3.4, 0.05, cloth[i], q);
+            b.box(2.8, 0.75, 0.8, P.cedarBeam, { at: [0, 0, 0.3], ...q });
+            for (let k = 0; k < 4; k++) b.cyl(0.2, 0.18, [P.barleyField, P.oliveLeaf, P.terracotta, P.mosaicRed][(k + i) % 4], { at: [-1 + k * 0.66, 0.75, 0.3], rTop: 0.26, segs: 7, ...q });
+          });
         });
         b.collider(i < 4 ? 1.6 : 3, i < 4 ? 3 : 1.6, { at: [x, 0, z] });
       });

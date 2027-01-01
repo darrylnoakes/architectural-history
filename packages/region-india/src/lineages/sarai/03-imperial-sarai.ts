@@ -251,10 +251,14 @@ export const imperialSarai: BuildingDef = {
         b.light([x, 0, z], 3.2, 0xffa050);
       }
       // bales, and a cloth stretched on poles
-      for (const [x, z, r] of [[11, -18, 0.2], [12.2, -18.4, 0.7], [-15, -17, 0.1], [25, 11.5, 0.4]] as const) b.box(1.1, 0.7, 0.8, P.cob, { at: [x, 0, z], rotY: r });
+      b.loose(() => {
+        for (const [x, z, r] of [[11, -18, 0.2], [12.2, -18.4, 0.7], [-15, -17, 0.1], [25, 11.5, 0.4]] as const) b.box(1.1, 0.7, 0.8, P.cob, { at: [x, 0, z], rotY: r });
+      });
       b.group({ at: [-15, 0, 24], rotY: 0.2 }, () => {
-        for (const x of [-2.2, 2.2]) b.box(0.1, 2.6, 0.1, P.oakDark, { at: [x, 0, 0] });
-        b.gable(4.8, 4.2, 1.7, P.limewash, { at: [0, 0.9, 0], thick: 0.05, wall: P.limewashOld });
+        b.loose(() => {
+          for (const x of [-2.2, 2.2]) b.box(0.1, 2.6, 0.1, P.oakDark, { at: [x, 0, 0] });
+          b.gable(4.8, 4.2, 1.7, P.limewash, { at: [0, 0.9, 0], thick: 0.05, wall: P.limewashOld });
+        });
       });
     }
 

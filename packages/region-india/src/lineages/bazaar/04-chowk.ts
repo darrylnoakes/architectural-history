@@ -157,7 +157,7 @@ export const chowk: BuildingDef = {
     const stalls = (b2: Builder) => {
       for (let i = 0; i < 3; i++) {
         const z = 11.4 - i * 3.6;
-        boxes(b2, [[Math.min(px + s * 0.36, px + s * 2.5), Math.max(px + s * 0.36, px + s * 2.5), 0.04, 0.4, z - 1.4, z + 1.4]], P.oak);
+        b.loose(() => boxes(b2, [[Math.min(px + s * 0.36, px + s * 2.5), Math.max(px + s * 0.36, px + s * 2.5), 0.04, 0.4, z - 1.4, z + 1.4]], P.oak));
         b2.group({ at: [px + s * 0.36, 0, z], rotY: s > 0 ? Math.PI / 2 : -Math.PI / 2 }, () => {
           stock(b2, TRADES[(i * 3 + 7 + k0) % 8], 0, 2.5, 0.4, 0.05, 2.0, 'S' + i);
           awning(b2, -1.55, 1.55, 0.05, 2.9, 2.7, 2.1, cloth[(i + c0 + 3) % 6], { posts: 0.04, ...(i % 2 ? {} : { stripe: P.white }) });
@@ -172,8 +172,10 @@ export const chowk: BuildingDef = {
     b.cyl(1.9, 0.75, red, { at: [qx, 0.04, 0.2], segs: 8, rotY: Math.PI / 8 });
     b.cyl(2.0, 0.12, lite, { at: [qx, 0.79, 0.2], segs: 8, rotY: Math.PI / 8, ...Q });
     boxes(b, [[qx - 0.7, qx + 0.7, 0.04, 0.45, 1.9, 2.5]], red);
-    b.lathe([[0.2, 0], [0.42, 0.25], [0.42, 0.5]], P.brickRed, { at: [qx - 0.7, 0.91, 0.1], segs: 9, ...Q });
-    b.cyl(0.42, 0.03, P.cream, { at: [qx - 0.7, 1.4, 0.1], segs: 9, ...Q });
+    b.loose(() => {
+      b.lathe([[0.2, 0], [0.42, 0.25], [0.42, 0.5]], P.brickRed, { at: [qx - 0.7, 0.91, 0.1], segs: 9, ...Q });
+      b.cyl(0.42, 0.03, P.cream, { at: [qx - 0.7, 1.4, 0.1], segs: 9, ...Q });
+    });
     person(b, [qx + 0.4, 0.91, 0.2], P.sindoor, { head: P.white, top: P.cream });
     const wx = s * 5.3, wz = -0.4;
     b.cyl(2.3, 0.35, red, { at: [wx, 0.04, wz], segs: 8, rotY: Math.PI / 8 });
@@ -182,7 +184,7 @@ export const chowk: BuildingDef = {
     for (const q of [-1.0, 1.0]) b.box(0.24, 2.3, 0.24, red, { at: [wx + q, 0.39, wz], ...Q });
     b.box(2.7, 0.2, 0.26, red, { at: [wx, 2.69, wz], ...Q });
     b.log(0.16, 0.3, P.oak, { at: [wx, 2.3, wz], axis: 'z', segs: 8, ...Q });
-    b.beam([wx, 2.35, wz], [wx, 1.2, wz], 0.03, 0.03, P.wattle, Q);
+    b.loose(() => b.beam([wx, 2.35, wz], [wx, 1.2, wz], 0.03, 0.03, P.wattle, Q));
     if (hero || trait(b, 'tree') < 0.6) neem(b, 8.5, [s * -7.6, 0, 5.4], { seed: 5 });
     else cow(b, [s * -6.6, 0.04, 5.2], 0.5, { lying: true });
 
@@ -194,7 +196,9 @@ export const chowk: BuildingDef = {
     person(b, [s * 1.2, 0.04, -4.4], P.white, { head: P.sindoor });
     cow(b, [s * 1.8, 0.04, 11.6], s * 1.2);
     // a hawker's basket stands on the edge of the street
-    for (let i = 0; i < 3; i++) b.cone(0.5, 0.4, [P.marigold, P.leaf, P.brickRed][i], { at: [s * (4.2 + i * 1.2), 0.05, 12.8], segs: 7, ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.cone(0.5, 0.4, [P.marigold, P.leaf, P.brickRed][i], { at: [s * (4.2 + i * 1.2), 0.05, 12.8], segs: 7, ...Q });
+    });
     person(b, [s * 5.0, 0.04, 12.0], P.norenIndigo, { sit: true, head: P.cream });
 
     // lamps: one at the gate, a few in the shops, one on the platform

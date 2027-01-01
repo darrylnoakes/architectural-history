@@ -8,13 +8,15 @@ const C: [number, number] = [-9.6, 6.2]; // the small house on the left, its doo
 
 /** A clump of prickly pear for a long hedge: flat pads leaning every way, four triangles each. */
 function pear(m: Batch, x: number, z: number, h: number, key: number): void {
-  for (let i = 0; i < 17; i++) {
-    const r = (k: number) => { const s = Math.sin((key * 17 + i * 5.3 + k) * 12.9898) * 43758.5453; return s - Math.floor(s); };
-    const tier = i < 8 ? 0 : i < 14 ? 1 : 2, y = (tier * h) / 3.1, k = h * (0.24 - tier * 0.025), a = r(1) * Math.PI, u = Math.cos(a), w = Math.sin(a);
-    const px = x + (r(2) - 0.5) * (2.3 - tier * 0.4), pz = z + (r(3) - 0.5) * (1.0 - tier * 0.25), lean = (r(4) - 0.5) * 0.4;
-    const pad = ([s, t]: number[]): V => [px + u * s * k + lean * t * k * w, y + t * k * 1.9, pz + w * s * k - lean * t * k * u];
-    m.face([[-0.3, 0], [0.3, 0], [0.85, 0.5], [0.45, 1], [-0.45, 1], [-0.85, 0.5]].map(pad), tint(0x74905a, (i % 4) * 0.02 - 0.04));
-  }
+  return m.lasting(() => {
+    for (let i = 0; i < 17; i++) {
+      const r = (k: number) => { const s = Math.sin((key * 17 + i * 5.3 + k) * 12.9898) * 43758.5453; return s - Math.floor(s); };
+      const tier = i < 8 ? 0 : i < 14 ? 1 : 2, y = (tier * h) / 3.1, k = h * (0.24 - tier * 0.025), a = r(1) * Math.PI, u = Math.cos(a), w = Math.sin(a);
+      const px = x + (r(2) - 0.5) * (2.3 - tier * 0.4), pz = z + (r(3) - 0.5) * (1.0 - tier * 0.25), lean = (r(4) - 0.5) * 0.4;
+      const pad = ([s, t]: number[]): V => [px + u * s * k + lean * t * k * w, y + t * k * 1.9, pz + w * s * k - lean * t * k * u];
+      m.face([[-0.3, 0], [0.3, 0], [0.85, 0.5], [0.45, 1], [-0.45, 1], [-0.85, 0.5]].map(pad), tint(0x74905a, (i % 4) * 0.02 - 0.04));
+    }
+  });
 }
 
 export const fellahYard: BuildingDef = {
@@ -59,10 +61,12 @@ export const fellahYard: BuildingDef = {
       m.floor(-13.4, 13.4, -11.6, 13, 0.04, P.rendzinaSoil);
       m.floor(-2.6, 5.2, -4, 13.4, 0.055, tint(P.rendzinaSoil, 0.025));
       // straw stack, dung cakes, a mat of drying figs, jars, a trough
-      m.turn([[1.5, 0], [1.6, 0.9], [1.25, 1.5], [0, 2.0]], 9, 11, 0.03, 6.2, P.barleyField);
-      for (let i = 0; i < 3; i++) for (let k = 0; k < 4 - i; k++) m.turn([[0.2, 0], [0.18, 0.12], [0, 0.14]], 6, 7.6 + k * 0.4 + i * 0.2, 0.04 + i * 0.13, 10.9, 0x6b573f);
-      m.floor(-3.2, -1.4, -2.6, -1.2, 0.08, P.barleyField);
-      m.floor(-3.0, -1.6, -2.45, -1.35, 0.1, 0x8a5f45);
+      m.loose(() => {
+        m.turn([[1.5, 0], [1.6, 0.9], [1.25, 1.5], [0, 2.0]], 9, 11, 0.03, 6.2, P.barleyField);
+        for (let i = 0; i < 3; i++) for (let k = 0; k < 4 - i; k++) m.turn([[0.2, 0], [0.18, 0.12], [0, 0.14]], 6, 7.6 + k * 0.4 + i * 0.2, 0.04 + i * 0.13, 10.9, 0x6b573f);
+        m.floor(-3.2, -1.4, -2.6, -1.2, 0.08, P.barleyField);
+        m.floor(-3.0, -1.6, -2.45, -1.35, 0.1, 0x8a5f45);
+      });
       for (const [px, pz, r] of [[-3.2, -3.6, 0.32], [-3.9, -3.7, 0.26], [5.9, -6.3, 0.3]]) pot(m, px, 0.04, pz, r, tint(P.terracotta, -0.03));
       m.box(-1.2, 0.6, 0, 0.42, -11, -10.4, stone);
       m.floor(-1.05, 0.45, -10.88, -10.52, 0.43, SHADE);

@@ -147,6 +147,6 @@ export const libertyVilla: BuildingDef = {
     b.tree(9, { kind: 'pine', at: [-8.0, 0, 8.0] });
     b.tree(6, { kind: 'cypress', at: [9.5, 0, -8.0] });
     b.tree(5, { kind: 'round', at: [8.5, 0, 9.0] });
-    for (const [x, z] of [[-5, 7.8], [-2.5, 8.5], [6.5, 6.5]]) b.blob(0.7, P.hedge, { at: [x, 0.45, z], stretch: [1.2, 0.8, 1] });
+    b.lasting(() => { for (const [x, z] of [[-5, 7.8], [-2.5, 8.5], [6.5, 6.5]]) b.blob(0.7, P.hedge, { at: [x, 0.45, z], stretch: [1.2, 0.8, 1] }); });
   },
 };

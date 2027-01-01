@@ -81,8 +81,12 @@ export const longhouse: BuildingDef = {
     if (b.chance(0.7)) cow(b, [0.8, 0, -7.0], -0.4, b.pick([0xe6dccb, 0x6a4a34]));
     // vegetable plot
     for (const x of spread(6, -6.0, -2.4)) b.box(0.45, 0.12, 3.2, P.soil, { at: [x, 0, -6.4] });
-    for (const x of spread(6, -6.0, -2.4)) for (const z of spread(4, -7.6, -5.2)) b.blob(0.17, P.leaf, { at: [x, 0.22, z], detail: 0 });
+    b.lasting(() => {
+      for (const x of spread(6, -6.0, -2.4)) for (const z of spread(4, -7.6, -5.2)) b.blob(0.17, P.leaf, { at: [x, 0.22, z], detail: 0 });
+    });
     // woodpile by the hall end
-    for (let i = 0; i < 3; i++) b.log(0.11, 1.8, tint(P.bark, 0.04 * i), { at: [-L / 2 - 0.6, i * 0.19, z0 + 0.8 + (i % 2) * 0.1], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.log(0.11, 1.8, tint(P.bark, 0.04 * i), { at: [-L / 2 - 0.6, i * 0.19, z0 + 0.8 + (i % 2) * 0.1], axis: 'z', segs: 6 });
+    });
   },
 };

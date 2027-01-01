@@ -10,23 +10,27 @@ const H = 13.5;
 
 /** A 53-foot trailer backed up to a dock, its nose (with the landing legs) toward +X. */
 function trailer(b: Builder, z: number, x0: number, color: number) {
-  const L = 16.2;
-  b.box(L, 2.9, 2.6, color, { at: [x0 + L / 2, 1.2, z] });
-  b.box(L, 0.3, 2.4, P.castIron, { at: [x0 + L / 2, 0.9, z] });
-  for (const x of [x0 + 1.4, x0 + 2.6]) for (const s of [-1, 1]) b.log(0.5, 0.5, P.timberBlack, { at: [x, 0, z + s * 0.9], axis: 'z', segs: 8 });
-  for (const s of [-1, 1]) b.box(0.15, 1.2, 0.15, P.castIron, { at: [x0 + L - 3.0, 0, z + s * 0.9] });
-  b.box(L - 0.4, 0.4, 0.04, tint(color, -0.1), { at: [x0 + L / 2, 3.0, z + 1.31], jitter: false });
+  return b.loose(() => {
+    const L = 16.2;
+    b.box(L, 2.9, 2.6, color, { at: [x0 + L / 2, 1.2, z] });
+    b.box(L, 0.3, 2.4, P.castIron, { at: [x0 + L / 2, 0.9, z] });
+    for (const x of [x0 + 1.4, x0 + 2.6]) for (const s of [-1, 1]) b.log(0.5, 0.5, P.timberBlack, { at: [x, 0, z + s * 0.9], axis: 'z', segs: 8 });
+    for (const s of [-1, 1]) b.box(0.15, 1.2, 0.15, P.castIron, { at: [x0 + L - 3.0, 0, z + s * 0.9] });
+    b.box(L - 0.4, 0.4, 0.04, tint(color, -0.1), { at: [x0 + L / 2, 3.0, z + 1.31], jitter: false });
+  });
 }
 
 /** A highway tractor (cab-behind-engine) coupled to the trailer whose nose is at x. */
 function tractor(b: Builder, x: number, z: number, color: number) {
-  b.box(6.4, 0.6, 2.4, P.castIron, { at: [x + 2.4, 0.9, z] });
-  b.box(2.6, 2.8, 2.5, color, { at: [x + 3.2, 1.2, z] }); // the cab
-  b.box(2.0, 1.4, 2.4, color, { at: [x + 5.1, 1.2, z] }); // the hood
-  b.box(0.1, 1.0, 2.0, P.glassDark, { at: [x + 4.55, 2.6, z], jitter: false });
-  b.box(1.4, 0.9, 2.5, tint(color, -0.06), { at: [x + 1.6, 4.0, z] }); // the sleeper fairing
-  for (const s of [-1, 1]) b.cyl(0.12, 3.0, P.stainless, { at: [x + 1.7, 1.6, z + s * 1.3], segs: 6 });
-  for (const xx of [x + 0.8, x + 2.0, x + 5.2]) for (const s of [-1, 1]) b.log(0.5, 0.5, P.timberBlack, { at: [xx, 0, z + s * 0.95], axis: 'z', segs: 8 });
+  return b.loose(() => {
+    b.box(6.4, 0.6, 2.4, P.castIron, { at: [x + 2.4, 0.9, z] });
+    b.box(2.6, 2.8, 2.5, color, { at: [x + 3.2, 1.2, z] }); // the cab
+    b.box(2.0, 1.4, 2.4, color, { at: [x + 5.1, 1.2, z] }); // the hood
+    b.box(0.1, 1.0, 2.0, P.glassDark, { at: [x + 4.55, 2.6, z], jitter: false });
+    b.box(1.4, 0.9, 2.5, tint(color, -0.06), { at: [x + 1.6, 4.0, z] }); // the sleeper fairing
+    for (const s of [-1, 1]) b.cyl(0.12, 3.0, P.stainless, { at: [x + 1.7, 1.6, z + s * 1.3], segs: 6 });
+    for (const xx of [x + 0.8, x + 2.0, x + 5.2]) for (const s of [-1, 1]) b.log(0.5, 0.5, P.timberBlack, { at: [xx, 0, z + s * 0.95], axis: 'z', segs: 8 });
+  });
 }
 
 export const fulfilmentCenter: BuildingDef = {

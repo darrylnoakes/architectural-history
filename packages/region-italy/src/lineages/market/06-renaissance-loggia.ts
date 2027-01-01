@@ -8,20 +8,24 @@ function boarFountain(b: Builder, at: [number, number, number], rotY: number): v
     // basin and pedestal
     b.box(1.9, 0.45, 1.0, P.marble, { at: [0, 0, 0.55] });
     b.box(1.7, 0.04, 0.8, P.water, { at: [0, 0.43, 0.55], jitter: false });
-    b.box(1.6, 1.0, 1.2, P.pietraSerena, { at: [0, 0, -0.5] });
-    b.box(1.8, 0.12, 1.4, tint(P.pietraSerena, 0.08), { at: [0, 1.0, -0.5] });
-    // bronze base with plants and creatures, the boar sitting up on it
-    b.blob(0.6, br, { at: [0, 1.25, -0.5], stretch: [1.3, 0.35, 0.9], detail: 0 });
-    b.blob(0.5, br, { at: [0, 1.75, -0.7], stretch: [0.8, 1.15, 1.0], detail: 1 }); // body, sitting
-    b.blob(0.3, br, { at: [0, 2.05, -0.2], stretch: [0.75, 0.85, 1.2], detail: 0 }); // head
-    b.cyl(0.11, 0.3, br, { at: [0, 1.95, 0.08], rot: [Math.PI / 2 - 0.3, 0, 0], segs: 6 }); // snout
-    for (const s of [-1, 1]) {
-      b.box(0.12, 0.6, 0.12, br, { at: [s * 0.22, 1.3, -0.15] }); // forelegs
-      b.cone(0.08, 0.22, br, { at: [s * 0.18, 2.25, -0.35], segs: 4, rot: [-0.3, 0, s * 0.3] }); // ears
-      b.cone(0.03, 0.14, P.cream, { at: [s * 0.1, 1.92, 0.2], segs: 4, rot: [1.2, 0, 0] }); // tusks
-    }
-    b.cone(0.12, 0.08, P.gold, { at: [0, 1.95, 0.34], rot: [Math.PI / 2, 0, 0], segs: 6 }); // the snout rubbed bright
-    b.beam([0, 1.82, 0.32], [0, 0.45, 0.6], 0.04, 0.04, P.water, { jitter: false }); // the jet
+    b.lasting(() => {
+      b.box(1.6, 1.0, 1.2, P.pietraSerena, { at: [0, 0, -0.5] });
+      b.box(1.8, 0.12, 1.4, tint(P.pietraSerena, 0.08), { at: [0, 1.0, -0.5] });
+      // bronze base with plants and creatures, the boar sitting up on it
+      b.blob(0.6, br, { at: [0, 1.25, -0.5], stretch: [1.3, 0.35, 0.9], detail: 0 });
+      b.blob(0.5, br, { at: [0, 1.75, -0.7], stretch: [0.8, 1.15, 1.0], detail: 1 }); // body, sitting
+      b.blob(0.3, br, { at: [0, 2.05, -0.2], stretch: [0.75, 0.85, 1.2], detail: 0 }); // head
+      b.cyl(0.11, 0.3, br, { at: [0, 1.95, 0.08], rot: [Math.PI / 2 - 0.3, 0, 0], segs: 6 }); // snout
+      for (const s of [-1, 1]) {
+        b.box(0.12, 0.6, 0.12, br, { at: [s * 0.22, 1.3, -0.15] }); // forelegs
+        b.cone(0.08, 0.22, br, { at: [s * 0.18, 2.25, -0.35], segs: 4, rot: [-0.3, 0, s * 0.3] }); // ears
+        b.cone(0.03, 0.14, P.cream, { at: [s * 0.1, 1.92, 0.2], segs: 4, rot: [1.2, 0, 0] }); // tusks
+      }
+      b.cone(0.12, 0.08, P.gold, { at: [0, 1.95, 0.34], rot: [Math.PI / 2, 0, 0], segs: 6 }); // the snout rubbed bright
+    });
+    b.loose(() => {
+      b.beam([0, 1.82, 0.32], [0, 0.45, 0.6], 0.04, 0.04, P.water, { jitter: false }); // the jet
+    });
   });
   b.collider(1.9, 2.2, { at: [at[0], 0, at[2]], rotY });
 }
@@ -162,15 +166,19 @@ export const renaissanceLoggia: BuildingDef = {
       [2.5, -4.4, Math.PI],
       [7.5, -4.4, Math.PI],
     ];
-    benches.forEach(([x, z, r], i) => {
-      if (b.variant === 1 && i === 4) return;
-      b.box(2.6, 0.8, 0.9, P.oak, { at: [x, y0, z], rotY: r });
-      goods(b, 2.4, [x, y0 + 0.8, z], r, ['cloth']);
+    b.loose(() => {
+      benches.forEach(([x, z, r], i) => {
+        if (b.variant === 1 && i === 4) return;
+        b.box(2.6, 0.8, 0.9, P.oak, { at: [x, y0, z], rotY: r });
+        goods(b, 2.4, [x, y0 + 0.8, z], r, ['cloth']);
+      });
     });
-    b.box(1.8, 0.8, 0.9, P.oakDark, { at: [2.6, y0, 0.4] });
-    b.box(1.9, 0.04, 1.0, P.doorGreen, { at: [2.6, y0 + 0.8, 0.4] });
-    for (let i = 0; i < 3; i++) b.cyl(0.07, 0.05 + i * 0.03, P.gold, { at: [2.2 + i * 0.3, y0 + 0.84, 0.3], segs: 6 });
-    b.box(0.5, 0.25, 0.35, P.oakDark, { at: [3.1, y0 + 0.84, 0.5] }); // strongbox
+    b.loose(() => {
+      b.box(1.8, 0.8, 0.9, P.oakDark, { at: [2.6, y0, 0.4] });
+      b.box(1.9, 0.04, 1.0, P.doorGreen, { at: [2.6, y0 + 0.8, 0.4] });
+      for (let i = 0; i < 3; i++) b.cyl(0.07, 0.05 + i * 0.03, P.gold, { at: [2.2 + i * 0.3, y0 + 0.84, 0.3], segs: 6 });
+      b.box(0.5, 0.25, 0.35, P.oakDark, { at: [3.1, y0 + 0.84, 0.5] }); // strongbox
+    });
 
     // the bronze boar on the south side, from about 1640 (built last, so nothing else moves)
     if (b.since(1640)) boarFountain(b, [5.8, 0.1, 9.8], 0);

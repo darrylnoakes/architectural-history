@@ -55,7 +55,7 @@ export const innovationHub: BuildingDef = {
     curtainWall(b, 1.4, H, [x0 - W / 2 + 0.58, 0.6, z0 - D / 2 - 1.7], -Math.PI / 2, { cols: 1, rows: 6 });
     // a museum banner on the columns and a new lettering band
     b.panel(6.0, 0.7, P.cladYellow, { at: [x0 - W / 2 + 4.5, H - 0.75, front + 0.15], facing: '+z' });
-    b.box(1.2, 7.0, 0.05, P.cladRed, { at: [x0 - 8, fl, front + 0.3], jitter: false });
+    b.loose(() => { b.box(1.2, 7.0, 0.05, P.cladRed, { at: [x0 - 8, fl, front + 0.3], jitter: false }); });
 
     // ---- the roof: garden, glass meeting room, a solar canopy, a glass rail all round
     const ry = H + 0.45;
@@ -69,7 +69,9 @@ export const innovationHub: BuildingDef = {
       b.box(2.2, 0.7, 2.2, P.brickDark, { at: [x0 + x + 2, ry, z] });
       b.tree(4.5, { at: [x0 + x + 2, ry + 0.7, z], kind: 'round', color: P.leaf });
     }
-    for (const x of lin(4, x0 - 10, x0 + 2)) b.box(2.6, 0.5, 1.0, P.larch, { at: [x, ry + 0.4, z0 + 0.2] }); // benches
+    b.loose(() => {
+      for (const x of lin(4, x0 - 10, x0 + 2)) b.box(2.6, 0.5, 1.0, P.larch, { at: [x, ry + 0.4, z0 + 0.2] }); // benches
+    });
     // the glass meeting room: a transparent box on slim legs
     const mx = x0 + 9;
     b.box(6.5, 0.25, 5.0, P.steel, { at: [mx, ry + 0.4, z0] });
@@ -118,11 +120,13 @@ export const innovationHub: BuildingDef = {
     }
     b.box(10, 2.4, 3, P.windowLit, { at: [cx, 0.6, cz], jitter: false });
     // umbrellas and tables on the river deck
-    for (const x of lin(4, cx - 5, cx + 5)) {
-      b.cyl(0.04, 2.2, P.steel, { at: [x, 0.3, -10.4], segs: 4 });
-      b.cone(1.1, 0.4, P.cream, { at: [x, 2.3, -10.4], segs: 8 });
-      b.cyl(0.4, 0.75, P.white, { at: [x, 0.3, -10.4], segs: 8, rTop: 0.45 });
-    }
+    b.loose(() => {
+      for (const x of lin(4, cx - 5, cx + 5)) {
+        b.cyl(0.04, 2.2, P.steel, { at: [x, 0.3, -10.4], segs: 4 });
+        b.cone(1.1, 0.4, P.cream, { at: [x, 2.3, -10.4], segs: 8 });
+        b.cyl(0.4, 0.75, P.white, { at: [x, 0.3, -10.4], segs: 8, rTop: 0.45 });
+      }
+    });
 
     // ---- the riverside promenade: a timber boardwalk on the old quay, cantilevered over the water
     b.box(35, 0.3, 2.4, P.larch, { at: [0, 0.15, BANK - 0.6] });
@@ -147,11 +151,13 @@ export const innovationHub: BuildingDef = {
 
     // ---- forecourt: bicycles, two modern cars, the pines kept from the 1950s garden
     b.box(30, 0.05, 2.4, P.paving, { at: [x0, 0, front + 1.6], jitter: false });
-    for (const x of lin(8, 6, 12)) {
-      b.log(0.33, 0.04, P.black, { at: [x, 0, front + 1.2], axis: 'x', segs: 8 });
-      b.log(0.33, 0.04, P.black, { at: [x, 0, front + 2.2], axis: 'x', segs: 8 });
-      b.beam([x, 0.7, front + 1.2], [x, 0.9, front + 2.2], 0.04, 0.05, b.pick([P.cladRed, P.cladBlue, P.cladYellow, P.black]));
-    }
+    b.loose(() => {
+      for (const x of lin(8, 6, 12)) {
+        b.log(0.33, 0.04, P.black, { at: [x, 0, front + 1.2], axis: 'x', segs: 8 });
+        b.log(0.33, 0.04, P.black, { at: [x, 0, front + 2.2], axis: 'x', segs: 8 });
+        b.beam([x, 0.7, front + 1.2], [x, 0.9, front + 2.2], 0.04, 0.05, b.pick([P.cladRed, P.cladBlue, P.cladYellow, P.black]));
+      }
+    });
     car(b, 'modern', P.cladWhite, [-12, 0, 10.0], Math.PI / 2);
     car(b, 'modern', P.cladGrey, [-7, 0, 10.0], Math.PI / 2);
     b.tree(8, { at: [-14.8, 0, -1.6], kind: 'pine' });

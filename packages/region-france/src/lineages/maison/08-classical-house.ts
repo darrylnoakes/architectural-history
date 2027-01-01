@@ -123,10 +123,12 @@ export const classicalHouse: BuildingDef = {
     // garden: gravel walks, box-edged beds, a clipped yew
     b.box(6.4, 0.04, 7.0, P.gravel, { at: [3.4, 0, -5.1], jitter: false });
     for (const [x, z] of [[2.0, -3.4], [5.0, -3.4], [2.0, -6.8], [5.0, -6.8]]) {
-      b.box(2.4, 0.3, 2.6, P.hedge, { at: [x, 0, z] });
-      b.box(2.0, 0.32, 2.2, b.pick([P.leaf, P.soil, tint(P.leaf, 0.08)]), { at: [x, 0, z], jitter: false });
+      b.lasting(() => {
+        b.box(2.4, 0.3, 2.6, P.hedge, { at: [x, 0, z] });
+        b.box(2.0, 0.32, 2.2, b.pick([P.leaf, P.soil, tint(P.leaf, 0.08)]), { at: [x, 0, z], jitter: false });
+      });
     }
-    b.cone(0.55, 2.0, P.leafDark, { at: [3.5, 0, -5.1], segs: 7 });
+    b.lasting(() => { b.cone(0.55, 2.0, P.leafDark, { at: [3.5, 0, -5.1], segs: 7 }); });
     well(b, YARD_WELL, P.pierreBlonde, { frame: 'iron' });
 
     // the ground-floor windows last, so that the shop cut into two of them in 1860 moves nothing else

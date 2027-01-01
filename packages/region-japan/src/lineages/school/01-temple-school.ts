@@ -80,7 +80,7 @@ export const templeSchool: BuildingDef = {
     // sandals, in pairs, on the step and the ground beside it
     for (let i = 0; i < 9; i++) {
       const x = -4.85 + (i % 6) * 0.29 + (i > 5 ? 0.3 : 0), z = Z1 + (i > 5 ? 2.15 : 1.62), y = i > 5 ? 0.04 : 0.24;
-      b.sym((s) => b.box(0.075, 0.03, 0.2, i % 3 ? P.thatch : P.oakDark, { at: [x + s * 0.05, y, z], jitter: false }));
+      b.loose(() => { b.sym((s) => b.box(0.075, 0.03, 0.2, i % 3 ? P.thatch : P.oakDark, { at: [x + s * 0.05, y, z], jitter: false })); });
     }
     // side and back windows of paper and bars
     for (const z of [-4.9, -0.4]) screens(b, 1.3, 0.95, timber, [X0, 1.15, z - 0.3], '-x', { cols: 3, rows: 3 });
@@ -101,13 +101,15 @@ export const templeSchool: BuildingDef = {
     const xs = spread(5, X0 + 0.95, X1 - 0.1);
     const zs = spread(6, Z0 + 0.25, Z1 - 0.15);
     const y = FL + 0.05;
-    zs.forEach((z, j) => xs.forEach((x, i) => {
-      if (j === 5 && i === 2) return; // the way in
-      b.box(0.72, 0.27, 0.3, tint(P.cedar, ((i * 7 + j * 3) % 5) * 0.012), { at: [x, y, z], jitter: false });
-      b.box(0.12, 0.06, 0.2, P.black, { at: [x + 0.27, y + 0.27, z], jitter: false });
-      if ((i + j) % 2 === 0) b.box(0.36, 0.012, 0.25, P.white, { at: [x - 0.08, y + 0.27, z], jitter: false });
-    }));
-    b.box(0.42, 0.3, 1.1, P.lacquerBlack, { at: [X0 + 0.62, y, -3.0], jitter: false });
+    b.loose(() => {
+      zs.forEach((z, j) => xs.forEach((x, i) => {
+        if (j === 5 && i === 2) return; // the way in
+        b.box(0.72, 0.27, 0.3, tint(P.cedar, ((i * 7 + j * 3) % 5) * 0.012), { at: [x, y, z], jitter: false });
+        b.box(0.12, 0.06, 0.2, P.black, { at: [x + 0.27, y + 0.27, z], jitter: false });
+        if ((i + j) % 2 === 0) b.box(0.36, 0.012, 0.25, P.white, { at: [x - 0.08, y + 0.27, z], jitter: false });
+      }));
+    });
+    b.loose(() => { b.box(0.42, 0.3, 1.1, P.lacquerBlack, { at: [X0 + 0.62, y, -3.0], jitter: false }); });
     b.box(0.04, 1.1, 0.5, P.paperWindow, { at: [X0 + 0.15, 1.3, -3.0], jitter: false, glow: false }); // the picture of Tenjin
     b.box(0.045, 0.5, 0.26, P.norenIndigo, { at: [X0 + 0.155, 1.5, -3.0], jitter: false });
     if (b.cutaway) {
@@ -121,12 +123,14 @@ export const templeSchool: BuildingDef = {
 
     // ---- the yard: papers on a line, the plum, a well, a privy, a bed of radishes, two pupils
     b.sym((s) => b.box(0.09, 2.1, 0.09, P.bamboo, { at: [-9.3, 0, 6 + s * 2.6] }));
-    b.beam([-9.3, 2.02, 3.4], [-9.3, 2.02, 8.6], 0.03, 0.03, P.bamboo, { jitter: false });
-    for (let i = 0; i < 8; i++) {
-      const z = 3.75 + i * 0.62;
-      b.box(0.02, 0.62, 0.44, P.white, { at: [-9.3, 1.38, z], jitter: false });
-      if (i % 3 !== 1) for (const dz of [-0.1, 0.09]) b.box(0.03, 0.44, 0.06, P.black, { at: [-9.3, 1.47, z + dz], jitter: false });
-    }
+    b.loose(() => {
+      b.beam([-9.3, 2.02, 3.4], [-9.3, 2.02, 8.6], 0.03, 0.03, P.bamboo, { jitter: false });
+      for (let i = 0; i < 8; i++) {
+        const z = 3.75 + i * 0.62;
+        b.box(0.02, 0.62, 0.44, P.white, { at: [-9.3, 1.38, z], jitter: false });
+        if (i % 3 !== 1) for (const dz of [-0.1, 0.09]) b.box(0.03, 0.44, 0.06, P.black, { at: [-9.3, 1.47, z + dz], jitter: false });
+      }
+    });
     blossomTree(b, 4.0, [5.2, 0, 7.2], PLUM);
     b.box(1.1, 0.7, 1.1, timber, { at: [7.6, 0, 1.6] });
     b.box(0.86, 0.02, 0.86, P.black, { at: [7.6, 0.7, 1.6], jitter: false });

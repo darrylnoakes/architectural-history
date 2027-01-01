@@ -124,8 +124,10 @@ export const brickMill: BuildingDef = {
       const x = S.x0 + (i + 0.5) * S.tooth;
       if (craft) {
         for (const z of linspace(4, S.z0 + 4, S.z1 - 4)) {
-          b.box(2.6, 0.8, 1.1, P.pine, { at: [x, 0.06, z] });
-          b.box(1.2, 0.35, 0.5, b.pick([P.norenIndigo, P.shuNuri, P.kawaraBlue, P.hinoki]), { at: [x - 0.4, 0.86, z] });
+          b.loose(() => {
+            b.box(2.6, 0.8, 1.1, P.pine, { at: [x, 0.06, z] });
+            b.box(1.2, 0.35, 0.5, b.pick([P.norenIndigo, P.shuNuri, P.kawaraBlue, P.hinoki]), { at: [x - 0.4, 0.86, z] });
+          });
           worker(b, [x + 0.6, 0.06, z + 1.1], Math.PI, P.cladGrey);
         }
         continue;
@@ -249,17 +251,21 @@ export const brickMill: BuildingDef = {
       track(b, -35.4, 35.4, -19.6);
       goodsVan(b, [-6, 0, -19.6], P.brickDark);
       goodsVan(b, [0.4, 0, -19.6], tint(P.oakDark, 0.05));
-      b.cone(2.4, 1.6, 0x26262a, { at: [22, 0, -17.6], segs: 9 });
-      b.cone(1.6, 1.0, 0x2c2b2e, { at: [18.6, 0, -17.4], segs: 8 });
+      b.loose(() => {
+        b.cone(2.4, 1.6, 0x26262a, { at: [22, 0, -17.6], segs: 9 });
+        b.cone(1.6, 1.0, 0x2c2b2e, { at: [18.6, 0, -17.4], segs: 8 });
+      });
       smoke(b, [c.x, c.h + 0.2, c.z], 1.3, 0x8d8a86, 6, -1);
-      for (let i = 0; i < 6; i++) b.box(1.3, 0.8, 0.9, P.cream, { at: [2 + (i % 3) * 1.5, 0.8 * Math.floor(i / 3), 11.8] }); // bales at the door
+      b.loose(() => { for (let i = 0; i < 6; i++) b.box(1.3, 0.8, 0.9, P.cream, { at: [2 + (i % 3) * 1.5, 0.8 * Math.floor(i / 3), 11.8] }); }); // bales at the door
       for (const [x, z] of [[-9.6, 14.4], [-8.7, 14.9], [-9.2, 15.6], [-14, 12.6]] as [number, number][]) worker(b, [x, 0, z], 2.8, P.norenBrown);
     } else if (!craft) {
-      for (const x of [2, 10]) {
-        b.box(2.1, 1.6, 1.5, P.cladGreen, { at: [x + 3, 0.5, 14], jitter: false });
-        b.box(4.4, 1.3, 2.2, tint(P.oak, 0.08), { at: [x, 0.7, 14], jitter: false });
-        for (const w of [-1.4, 3]) b.log(0.42, 2.0, 0x1d1d1f, { at: [x + w, 0, 14], axis: 'z', segs: 8, jitter: false });
-      }
+      b.loose(() => {
+        for (const x of [2, 10]) {
+          b.box(2.1, 1.6, 1.5, P.cladGreen, { at: [x + 3, 0.5, 14], jitter: false });
+          b.box(4.4, 1.3, 2.2, tint(P.oak, 0.08), { at: [x, 0.7, 14], jitter: false });
+          for (const w of [-1.4, 3]) b.log(0.42, 2.0, 0x1d1d1f, { at: [x + w, 0, 14], axis: 'z', segs: 8, jitter: false });
+        }
+      });
     } else {
       const px = S.x0 + 3.5 * S.tooth;
       b.box(6.4, 3.7, 3.4, P.glass, { at: [px, 0, S.z1 + 2.1], mat: 'glass', jitter: false });

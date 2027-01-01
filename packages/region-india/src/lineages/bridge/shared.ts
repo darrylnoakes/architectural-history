@@ -140,12 +140,14 @@ export function embank(b: Builder, o: { x?: number; w: number; f: Line; z0: numb
 
 /** Reeds in a clump on the bank or in the shallows. */
 export function reeds(b: Builder, x: number, z: number, n = 6): void {
-  for (let k = 0; k < n; k++) {
-    const h = b.range(1.0, 1.9);
-    const zz = z + b.range(-0.4, 0.4);
-    const y = Math.max(natural(zz), BED) - 0.05;
-    b.cone(0.07, Math.max(0.5, h - y), mix(P.reed, P.leaf, b.range(0.2, 0.6)), { at: [x + b.range(-0.6, 0.6), y, zz], segs: 3 });
-  }
+  return b.lasting(() => {
+    for (let k = 0; k < n; k++) {
+      const h = b.range(1.0, 1.9);
+      const zz = z + b.range(-0.4, 0.4);
+      const y = Math.max(natural(zz), BED) - 0.05;
+      b.cone(0.07, Math.max(0.5, h - y), mix(P.reed, P.leaf, b.range(0.2, 0.6)), { at: [x + b.range(-0.6, 0.6), y, zz], segs: 3 });
+    }
+  });
 }
 
 // ------------------------------------------------------------------ boats
@@ -170,7 +172,7 @@ export interface BoatOpts {
  * A flat-bottomed plank boat of the Yamuna, bow toward local +Z. `at` is on the water at its middle;
  * the inside floor stands 0.06 above the water, so the river never shows through.
  */
-export function boat(b: Builder, at: Vec3, rotY: number, o: BoatOpts): void {
+export function hull(b: Builder, at: Vec3, rotY: number, o: BoatOpts): void {
   const D = o.D ?? 0.75;
   const dr = o.draft ?? 0.25;
   const n = o.n ?? 8;
@@ -182,25 +184,25 @@ export function boat(b: Builder, at: Vec3, rotY: number, o: BoatOpts): void {
     const up = (t > 0 ? (o.bow ?? 0.55) : (o.stern ?? 0.35)) * Math.pow(a, 2.4);
     return { z: (t * o.L) / 2, w, y0: -dr + up * 0.85, y1: D - dr + up, yf: 0.06 + up * 0.75 };
   };
-  const hull: number[] = [];
+  const sides: number[] = [];
   const floor: number[] = [];
   const rim: number[] = [];
   for (let i = 0; i < n; i++) {
     const a = sec(i);
     const c = sec(i + 1);
     for (const k of [-1, 1]) {
-      quad(hull, [k * a.w * 0.74, a.y0, a.z], [k * c.w * 0.74, c.y0, c.z], [k * c.w, c.y1, c.z], [k * a.w, a.y1, a.z]);
+      quad(sides, [k * a.w * 0.74, a.y0, a.z], [k * c.w * 0.74, c.y0, c.z], [k * c.w, c.y1, c.z], [k * a.w, a.y1, a.z]);
       quad(rim, [k * (a.w + 0.03), a.y1, a.z], [k * (c.w + 0.03), c.y1, c.z], [k * (c.w - 0.1), c.y1, c.z], [k * (a.w - 0.1), a.y1, a.z]);
     }
-    quad(hull, [-a.w * 0.74, a.y0, a.z], [a.w * 0.74, a.y0, a.z], [c.w * 0.74, c.y0, c.z], [-c.w * 0.74, c.y0, c.z]);
+    quad(sides, [-a.w * 0.74, a.y0, a.z], [a.w * 0.74, a.y0, a.z], [c.w * 0.74, c.y0, c.z], [-c.w * 0.74, c.y0, c.z]);
     quad(floor, [-a.w * 0.92, a.yf, a.z], [a.w * 0.92, a.yf, a.z], [c.w * 0.92, c.yf, c.z], [-c.w * 0.92, c.yf, c.z]);
   }
   for (const i of [0, n]) {
     const e = sec(i);
-    quad(hull, [-e.w * 0.74, e.y0, e.z], [e.w * 0.74, e.y0, e.z], [e.w, e.y1, e.z], [-e.w, e.y1, e.z]);
+    quad(sides, [-e.w * 0.74, e.y0, e.z], [e.w * 0.74, e.y0, e.z], [e.w, e.y1, e.z], [-e.w, e.y1, e.z]);
   }
   b.group({ at, rotY }, () => {
-    soup(b, hull, o.color);
+    soup(b, sides, o.color);
     soup(b, floor, tint(o.color, -0.09));
     soup(b, rim, tint(o.color, 0.09));
     const m = o.thwarts ?? 2;
@@ -208,49 +210,62 @@ export function boat(b: Builder, at: Vec3, rotY: number, o: BoatOpts): void {
   });
 }
 
+/** A boat that leaves with its owner: none is left in a ruin. */
+export function boat(b: Builder, at: Vec3, rotY: number, o: BoatOpts): void {
+  b.loose(() => hull(b, at, rotY, o));
+}
+
 /** A long steering oar over the stern (-Z) of a boat, in the boat's frame. */
 export function steeringOar(b: Builder, stern: number, y: number, color: number): void {
-  b.beam([0.15, y + 0.75, stern + 1.5], [0.35, -0.35, stern - 1.5], 0.08, 0.08, color);
-  b.beam([0.32, -0.12, stern - 1.15], [0.38, -0.55, stern - 1.95], 0.06, 0.42, color);
-  b.cyl(0.06, 0.55, color, { at: [0.2, y - 0.1, stern + 0.3], segs: 5 });
+  return b.loose(() => {
+    b.beam([0.15, y + 0.75, stern + 1.5], [0.35, -0.35, stern - 1.5], 0.08, 0.08, color);
+    b.beam([0.32, -0.12, stern - 1.15], [0.38, -0.55, stern - 1.95], 0.06, 0.42, color);
+    b.cyl(0.06, 0.55, color, { at: [0.2, y - 0.1, stern + 0.3], segs: 5 });
+  });
 }
 
 /** A barrel-shaped cabin of matting on hoops, L long along Z and w wide, floor at `at`. */
 export function mattingCabin(b: Builder, at: Vec3, w: number, L: number, color: number = P.rushMat): void {
-  b.vault(w, L, color, { at: [at[0], at[1] + 0.35, at[2]], squash: 0.95, segs: 8 });
-  for (const k of [-1, 1]) b.box(0.06, 0.4, L, tint(color, -0.05), { at: [at[0] + k * (w / 2 - 0.03), at[1], at[2]] });
-  for (const z of [-L / 2, L / 2]) b.vault(w + 0.06, 0.1, P.sugiBoard, { at: [at[0], at[1] + 0.36, at[2] + z], squash: 0.97, segs: 8 });
+  return b.loose(() => {
+    b.vault(w, L, color, { at: [at[0], at[1] + 0.35, at[2]], squash: 0.95, segs: 8 });
+    for (const k of [-1, 1]) b.box(0.06, 0.4, L, tint(color, -0.05), { at: [at[0] + k * (w / 2 - 0.03), at[1], at[2]] });
+    for (const z of [-L / 2, L / 2]) b.vault(w + 0.06, 0.1, P.sugiBoard, { at: [at[0], at[1] + 0.36, at[2] + z], squash: 0.97, segs: 8 });
+  });
 }
 
 // ------------------------------------------------------------------ people and beasts
 
 /** A small plain figure facing local +Z: a wrapped lower cloth, bare or covered shoulders, a turban or a veil. */
 export function person(b: Builder, at: Vec3, rotY: number, o?: { cloth?: number; top?: number; head?: number; pole?: number; load?: number; sit?: boolean }): void {
-  const cloth = o?.cloth ?? P.limewash;
-  b.group({ at, rotY }, () => {
-    const s = o?.sit ? 0.45 : 0;
-    if (!o?.sit) b.cyl(0.2, 0.85, cloth, { rTop: 0.18, segs: 6 });
-    else b.cyl(0.34, 0.4, cloth, { rTop: 0.2, segs: 6 });
-    b.cyl(0.17, 0.6, o?.top ?? 0x9a6a4a, { at: [0, 0.82 - s, 0], rTop: 0.2, segs: 6 });
-    b.blob(0.135, 0x9a6a4a, { at: [0, 1.55 - s, 0.02], detail: 0 });
-    b.blob(0.18, o?.head ?? P.limewash, { at: [0, 1.65 - s, -0.03], stretch: [1, 0.8, 1], detail: 0 });
-    if (o?.pole) b.beam([0.3, 1.25 + o.pole * 0.45, -0.1], [0.36, 1.25 - o.pole * 0.55, 0.9], 0.05, 0.05, P.bamboo);
-    if (o?.load !== undefined) b.blob(0.3, o.load, { at: [0, 1.95 - s, 0], stretch: [1.3, 0.75, 1], detail: 0 });
+  return b.loose(() => {
+    const cloth = o?.cloth ?? P.limewash;
+    b.group({ at, rotY }, () => {
+      const s = o?.sit ? 0.45 : 0;
+      if (!o?.sit) b.cyl(0.2, 0.85, cloth, { rTop: 0.18, segs: 6 });
+      else b.cyl(0.34, 0.4, cloth, { rTop: 0.2, segs: 6 });
+      b.cyl(0.17, 0.6, o?.top ?? 0x9a6a4a, { at: [0, 0.82 - s, 0], rTop: 0.2, segs: 6 });
+      b.blob(0.135, 0x9a6a4a, { at: [0, 1.55 - s, 0.02], detail: 0 });
+      b.blob(0.18, o?.head ?? P.limewash, { at: [0, 1.65 - s, -0.03], stretch: [1, 0.8, 1], detail: 0 });
+      if (o?.pole) b.beam([0.3, 1.25 + o.pole * 0.45, -0.1], [0.36, 1.25 - o.pole * 0.55, 0.9], 0.05, 0.05, P.bamboo);
+      if (o?.load !== undefined) b.blob(0.3, o.load, { at: [0, 1.95 - s, 0], stretch: [1.3, 0.75, 1], detail: 0 });
+    });
   });
 }
 
 /** A baggage camel facing local +Z. */
 export function camel(b: Builder, at: Vec3, rotY: number, load: number): void {
-  const c = 0xb08e62;
-  b.group({ at, rotY }, () => {
-    b.blob(0.5, c, { at: [0, 1.5, 0], stretch: [0.72, 0.8, 1.7], detail: 0 });
-    b.cone(0.36, 0.55, c, { at: [0, 1.75, -0.05], segs: 6 });
-    for (const z of [-0.6, 0.6]) b.sym((k) => b.cyl(0.07, 1.3, tint(c, -0.04), { at: [k * 0.2, 0, z], rTop: 0.12, segs: 5 }));
-    b.beam([0, 1.45, 0.65], [0, 1.4, 1.2], 0.2, 0.28, c);
-    b.beam([0, 1.32, 1.15], [0, 2.2, 1.5], 0.16, 0.2, c);
-    b.beam([0, 2.2, 1.4], [0, 2.08, 1.95], 0.16, 0.2, c);
-    b.sym((k) => b.log(0.27, 0.95, load, { at: [k * 0.48, 1.25, -0.05], axis: 'z', segs: 7 }));
-    b.box(0.75, 0.12, 0.8, P.sindoor, { at: [0, 1.95, -0.05] });
+  return b.loose(() => {
+    const c = 0xb08e62;
+    b.group({ at, rotY }, () => {
+      b.blob(0.5, c, { at: [0, 1.5, 0], stretch: [0.72, 0.8, 1.7], detail: 0 });
+      b.cone(0.36, 0.55, c, { at: [0, 1.75, -0.05], segs: 6 });
+      for (const z of [-0.6, 0.6]) b.sym((k) => b.cyl(0.07, 1.3, tint(c, -0.04), { at: [k * 0.2, 0, z], rTop: 0.12, segs: 5 }));
+      b.beam([0, 1.45, 0.65], [0, 1.4, 1.2], 0.2, 0.28, c);
+      b.beam([0, 1.32, 1.15], [0, 2.2, 1.5], 0.16, 0.2, c);
+      b.beam([0, 2.2, 1.4], [0, 2.08, 1.95], 0.16, 0.2, c);
+      b.sym((k) => b.log(0.27, 0.95, load, { at: [k * 0.48, 1.25, -0.05], axis: 'z', segs: 7 }));
+      b.box(0.75, 0.12, 0.8, P.sindoor, { at: [0, 1.95, -0.05] });
+    });
   });
 }
 

@@ -120,28 +120,32 @@ export const palisadeFort: BuildingDef = {
     b.group({ at: [-19.5, LOW, 5], rotY: 0.35 }, () => {
       for (const x of [-2.4, 2.4]) for (const [z, h] of [[-1.4, 1.7], [1.4, 2.3]]) b.box(0.16, h, 0.16, timber, { at: [x, 0, z] });
       b.beam([0, 1.6, -2.0], [0, 2.55, 2.0], 5.6, 0.16, P.kayaThatchOld);
-      b.box(3.4, 0.7, 1.0, P.thatch, { at: [-0.4, 0, -0.6] });
-      b.box(1.1, 0.5, 0.8, P.sugiBoard, { at: [1.6, 0, 0.6] });
+      b.loose(() => { b.box(3.4, 0.7, 1.0, P.thatch, { at: [-0.4, 0, -0.6] }); });
+      b.loose(() => { b.box(1.1, 0.5, 0.8, P.sugiBoard, { at: [1.6, 0, 0.6] }); });
     });
     // the beacon on the highest corner: a crib of logs filled with brush, and a stack beside it
     b.group({ at: [15, HIGH, -31] }, () => {
       for (let i = 0; i < 4; i++) b.sym((s) => b.log(0.13, 2.3, timber, i % 2 ? { at: [s * 0.8, i * 0.26, 0], axis: 'z', segs: 5 } : { at: [0, i * 0.26, s * 0.8], segs: 5 }));
       b.cone(1.0, 1.9, mix(P.thatchOld, P.bark, 0.3), { at: [0, 0.7, 0], segs: 7 });
-      for (let i = 0; i < 5; i++) b.log(0.14, 1.8, tint(timber, -0.03), { at: [2.8 + (i % 3) * 0.29 + (i > 2 ? 0.15 : 0), i > 2 ? 0.25 : 0, 0.6], axis: 'z', segs: 5 });
+      b.loose(() => { for (let i = 0; i < 5; i++) b.log(0.14, 1.8, tint(timber, -0.03), { at: [2.8 + (i % 3) * 0.29 + (i > 2 ? 0.15 : 0), i > 2 ? 0.25 : 0, 0.6], axis: 'z', segs: 5 }); });
     });
     // water jars, a fire basket by the gate, and banners of plain cloth
-    for (const [x, z, r] of [[6.4, -17.6, 0.36], [7.3, -17.2, 0.3], [5.7, -18.2, 0.32]]) b.lathe([[r * 0.6, 0], [r, r * 1.1], [r * 0.95, r * 1.7], [r * 0.6, r * 2.1]], mix(P.soil, P.black, 0.2), { at: [x, HIGH, z], segs: 7 });
-    b.group({ at: [GATE + 3.2, LOW, 18.6] }, () => {
-      for (const t of [0, 2.1, 4.2]) b.beam([Math.sin(t) * 0.55, 0, Math.cos(t) * 0.55], [-Math.sin(t) * 0.16, 1.3, -Math.cos(t) * 0.16], 0.07, 0.07, timber);
-      b.cyl(0.2, 0.32, P.iron, { at: [0, 1.05, 0], rTop: 0.34, segs: 6 });
-      b.cone(0.22, 0.42, P.windowLit, { at: [0, 1.32, 0], segs: 5, jitter: false });
-      b.light([0, 0, 0], 4, 0xffa850);
+    b.loose(() => { for (const [x, z, r] of [[6.4, -17.6, 0.36], [7.3, -17.2, 0.3], [5.7, -18.2, 0.32]]) b.lathe([[r * 0.6, 0], [r, r * 1.1], [r * 0.95, r * 1.7], [r * 0.6, r * 2.1]], mix(P.soil, P.black, 0.2), { at: [x, HIGH, z], segs: 7 }); });
+    b.loose(() => {
+      b.group({ at: [GATE + 3.2, LOW, 18.6] }, () => {
+        for (const t of [0, 2.1, 4.2]) b.beam([Math.sin(t) * 0.55, 0, Math.cos(t) * 0.55], [-Math.sin(t) * 0.16, 1.3, -Math.cos(t) * 0.16], 0.07, 0.07, timber);
+        b.cyl(0.2, 0.32, P.iron, { at: [0, 1.05, 0], rTop: 0.34, segs: 6 });
+        b.cone(0.22, 0.42, P.windowLit, { at: [0, 1.32, 0], segs: 5, jitter: false });
+        b.light([0, 0, 0], 4, 0xffa850);
+      });
     });
-    for (const [x, z, y] of [[GATE - 5.5, 18.4, LOW], [24.5, 11, LOW], [-3, -8.6, HIGH]]) {
-      b.box(0.09, 5.0, 0.09, P.bamboo, { at: [x, y, z] });
-      b.box(0.6, 2.9, 0.03, P.shikkuiAged, { at: [x + 0.36, y + 1.9, z], jitter: false });
-      b.box(0.6, 0.35, 0.04, P.kuroShikkui, { at: [x + 0.36, y + 4.0, z], jitter: false });
-    }
+    b.loose(() => {
+      for (const [x, z, y] of [[GATE - 5.5, 18.4, LOW], [24.5, 11, LOW], [-3, -8.6, HIGH]]) {
+        b.box(0.09, 5.0, 0.09, P.bamboo, { at: [x, y, z] });
+        b.box(0.6, 2.9, 0.03, P.shikkuiAged, { at: [x + 0.36, y + 1.9, z], jitter: false });
+        b.box(0.6, 0.35, 0.04, P.kuroShikkui, { at: [x + 0.36, y + 4.0, z], jitter: false });
+      }
+    });
     // stumps and a few pines left standing on the slope
     for (const [x, z] of [[-38.5, 14], [38, -12], [-34, -24], [34, -32]]) b.tree(6.5, { kind: 'pine', at: [x, 0, z] });
     for (const [x, z] of [[24, 8], [27, 5.5], [-27, 12], [20, -2.5]]) b.cyl(0.3, 0.4, P.bark, { at: [x, LOW, z], segs: 6 });

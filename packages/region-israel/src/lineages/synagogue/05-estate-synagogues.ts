@@ -63,7 +63,7 @@ export const estateSynagogues: BuildingDef = {
         b.box(0.45, 0.45, 8, P.larch, { at: at(W / 2 - 0.6, 0.2, 0.6), ...o });
         pews(b, 4.6, x, 0.2, [z + 1.6, z + 2.8], P.larch);
         // the women's end: a curtain across the last bays
-        b.box(W - T * 2 - 0.1, 1.5, 0.05, P.linenSail, { at: at(0, 0.5, 3.6), ...o });
+        b.loose(() => { b.box(W - T * 2 - 0.1, 1.5, 0.05, P.linenSail, { at: at(0, 0.5, 3.6), ...o }); });
       }
       b.collider(W, D, { at: [x, 0, z] });
     };
@@ -108,13 +108,15 @@ export const estateSynagogues: BuildingDef = {
     for (const x of [-6.4, -5.9, -5.4]) b.box(0.06, 0.07, 0.22, P.bronze, { at: [x, 1.12, 5.55], ...solid });
     b.tree(6.2, { at: [-6.6, 0, 9.9], kind: 'round', color: P.leafDark });
     b.cyl(1.2, 0.42, con, { at: [-6.6, 0, 9.9], segs: 10 });
-    b.box(2.4, 0.08, 0.4, P.larch, { at: [-10.4, 0.42, 9.4], ...solid });
-    b.sym((s) => b.box(0.1, 0.42, 0.36, con, { at: [-10.4 + s * 0.9, 0, 9.4], ...solid }));
-    for (const x of [3.2, 7.6]) for (const z of [8.7, 11.5]) b.box(0.1, 2.4, 0.1, P.larch, { at: [x, 0, z], ...solid });
-    for (const z of [8.7, 11.5]) b.box(4.7, 0.1, 0.1, P.larch, { at: [5.4, 2.4, z], ...solid });
-    for (let i = 0; i < 7; i++) b.box(0.08, 0.07, 3.2, P.larch, { at: [3.4 + i * 0.67, 2.5, 10.1], ...solid });
-    b.box(3.4, 0.08, 0.8, P.larch, { at: [5.4, 0.72, 10.1], ...solid });
-    b.sym((s) => b.box(0.08, 0.72, 0.7, P.larch, { at: [5.4 + s * 1.4, 0, 10.1], ...solid }));
+    b.loose(() => {
+      b.box(2.4, 0.08, 0.4, P.larch, { at: [-10.4, 0.42, 9.4], ...solid });
+      b.sym((s) => b.box(0.1, 0.42, 0.36, con, { at: [-10.4 + s * 0.9, 0, 9.4], ...solid }));
+      for (const x of [3.2, 7.6]) for (const z of [8.7, 11.5]) b.box(0.1, 2.4, 0.1, P.larch, { at: [x, 0, z], ...solid });
+      for (const z of [8.7, 11.5]) b.box(4.7, 0.1, 0.1, P.larch, { at: [5.4, 2.4, z], ...solid });
+      for (let i = 0; i < 7; i++) b.box(0.08, 0.07, 3.2, P.larch, { at: [3.4 + i * 0.67, 2.5, 10.1], ...solid });
+      b.box(3.4, 0.08, 0.8, P.larch, { at: [5.4, 0.72, 10.1], ...solid });
+      b.sym((s) => b.box(0.08, 0.72, 0.7, P.larch, { at: [5.4 + s * 1.4, 0, 10.1], ...solid }));
+    });
     b.sym((s) => {
       b.box(15.9, 0.55, 0.2, pl, { at: [s * 9.55, 0, 12.4], ...solid });
       b.box(0.3, 1.2, 0.3, pl, { at: [s * 1.6, 0, 12.4], ...solid });

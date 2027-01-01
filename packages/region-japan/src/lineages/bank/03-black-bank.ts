@@ -54,7 +54,7 @@ export const blackBankDef: BuildingDef = {
     b.cyl(0.46, 0.02, P.black, { at: [0, 0.71, -9.0], segs: 8 });
     b.tree(5, { at: [1.0, 0, -2.4] });
     // fuel for the stoves, stacked by the back wall
-    for (let i = 0; i < 4; i++) b.box(0.8, 0.5, 0.6, P.sugiBoard, { at: [-8.4 + (i % 2) * 0.85, 0.02 + Math.floor(i / 2) * 0.5, -1.2] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.8, 0.5, 0.6, P.sugiBoard, { at: [-8.4 + (i % 2) * 0.85, 0.02 + Math.floor(i / 2) * 0.5, -1.2] }); });
 
     // ---- the street: a timber pole, a lamp at the corner
     utilityPole(b, 'timber', [6.4, 0, 14.1], Math.PI / 2, { h: 8, wires: 3 });

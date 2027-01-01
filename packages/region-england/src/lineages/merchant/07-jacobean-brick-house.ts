@@ -154,7 +154,9 @@ export const jacobeanBrickHouse: BuildingDef = {
     // garden behind: a simple parterre and boundary wall
     b.box(14, 0.05, 9, P.gravel, { at: [0, 0, -6.2] });
     for (const x of [-4.5, 0, 4.5]) for (const z of [-4, -8.4]) b.box(3.6, 0.3, 3.2, P.grass, { at: [x, 0, z] });
-    for (const x of [-4.5, 0, 4.5]) for (const z of [-4, -8.4]) b.blob(0.45, P.hedge, { at: [x, 0.5, z], stretch: [1, 1.4, 1] });
+    b.lasting(() => {
+      for (const x of [-4.5, 0, 4.5]) for (const z of [-4, -8.4]) b.blob(0.45, P.hedge, { at: [x, 0.5, z], stretch: [1, 1.4, 1] });
+    });
     gardenWalls(b); // the old stone garden walls, kept
   },
 };

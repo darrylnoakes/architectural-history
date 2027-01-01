@@ -177,11 +177,13 @@ export const developmentOffice: BuildingDef = {
     b.group({ at: [21, 0, 14.6] }, () => {
       for (const x of [-4.5, 0, 4.5]) b.cyl(0.05, 2.2, P.steel, { at: [x, 0, -0.9], segs: 5 });
       b.box(10, 0.07, 2.6, P.giSheet, { at: [0, 2.2, 0], rot: [0.1, 0, 0] });
-      for (let i = 0; i < 8; i++) {
-        const x = -3.9 + i * 1.1;
-        for (const z of [-0.45, 0.55]) b.log(0.32, 0.04, P.castIron, { at: [x, 0, z], segs: 8 });
-        b.beam([x, 0.75, -0.3], [x, 0.7, 0.4], 0.05, 0.05, P.castIron);
-      }
+      b.loose(() => {
+        for (let i = 0; i < 8; i++) {
+          const x = -3.9 + i * 1.1;
+          for (const z of [-0.45, 0.55]) b.log(0.32, 0.04, P.castIron, { at: [x, 0, z], segs: 8 });
+          b.beam([x, 0.75, -0.3], [x, 0.7, 0.4], 0.05, 0.05, P.castIron);
+        }
+      });
     });
 
     // ================ revision

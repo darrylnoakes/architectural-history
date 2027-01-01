@@ -97,10 +97,12 @@ export const shadufGarden: BuildingDef = {
     for (const z of [6.4, 9.2, 12.0]) A.push([10.1, 2.34, z, 4.8, 0.1, 0.11]);
     boxes(b, A, P.palmLog, { jitter: false });
     const vine = mix(P.reliefGreen, P.caneGreen, 0.35);
-    for (const [x, z, r] of [[8.4, 7.0, 0.95], [10.0, 7.5, 1.1], [11.8, 7.2, 0.95], [8.6, 9.0, 1.0], [11.5, 9.4, 1.1], [8.5, 11.2, 1.0], [10.2, 11.0, 1.05], [11.9, 11.6, 0.9]] as const) b.blob(r, tint(vine, (r - 1) * 0.3), { at: [x, 2.5, z], stretch: [1.15, 0.28, 1.2], detail: 0, rotY: x + z });
+    b.lasting(() => {
+      for (const [x, z, r] of [[8.4, 7.0, 0.95], [10.0, 7.5, 1.1], [11.8, 7.2, 0.95], [8.6, 9.0, 1.0], [11.5, 9.4, 1.1], [8.5, 11.2, 1.0], [10.2, 11.0, 1.05], [11.9, 11.6, 0.9]] as const) b.blob(r, tint(vine, (r - 1) * 0.3), { at: [x, 2.5, z], stretch: [1.15, 0.28, 1.2], detail: 0, rotY: x + z });
+    });
     const G = new Bag();
     for (const [x, z] of [[8.7, 7.8], [9.7, 8.4], [11.0, 8.1], [9.2, 10.2], [10.9, 10.3], [11.4, 6.9], [8.9, 12.3], [10.8, 12.2]] as const) for (const a of [0, 1.57]) G.quad([x - Math.cos(a) * 0.13, 2.2, z - Math.sin(a) * 0.13], [x + Math.cos(a) * 0.13, 2.2, z + Math.sin(a) * 0.13], [x + Math.cos(a) * 0.03, 1.75, z + Math.sin(a) * 0.03], [x - Math.cos(a) * 0.03, 1.75, z - Math.sin(a) * 0.03]);
-    G.put(b, P.porphyry, { jitter: false });
+    b.lasting(() => G.put(b, P.porphyry, { jitter: false }));
     b.box(2.0, 0.38, 0.6, wall, { at: [10.1, 0, 12.75], jitter: false });
 
     // ---- trees and pots; each palm stands in its own ring of earth

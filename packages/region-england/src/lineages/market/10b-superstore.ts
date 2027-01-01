@@ -255,7 +255,7 @@ export const superstore: BuildingDef = {
     }
     // a verge with shrubs along the road edge
     b.box(39, 0.2, 1.6, P.grass, { at: [cx, 0, 24.2] });
-    b.box(W - 1, 0.9, 0.9, P.hedge, { at: [cx, 0.2, 24.3] });
+    b.lasting(() => b.box(W - 1, 0.9, 0.9, P.hedge, { at: [cx, 0.2, 24.3] }));
 
     // ---- the service yard to the east: a brick screen wall, a loading bay and a lorry
     const YW = 2.4;

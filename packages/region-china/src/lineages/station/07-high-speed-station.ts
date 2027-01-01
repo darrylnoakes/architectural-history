@@ -45,43 +45,45 @@ function rampY(ax: number): number {
  * train of eight or sixteen. Centred on its track at local z = 0, rail tops at local y = 0, from x0 to x1.
  */
 function train(b: Builder, x0: number, x1: number): void {
-  const W = 3.3;
-  const y0 = 0.4;
-  const H = 3.4;
-  const NOSE = 10.0;
-  const white = mix(P.white, P.aluminium, 0.15);
-  const blue = mix(P.cladBlue, P.doorBlue, 0.4);
-  const body0 = x0 + NOSE;
-  const body1 = x1 - NOSE;
-  const L = body1 - body0;
-  const xc = (body0 + body1) / 2;
-  b.box(L, H - 0.35, W, white, { at: [xc, y0, 0], jitter: false });
-  b.vault(W, L, white, { at: [xc, y0 + H - 0.35, 0], axis: 'x', squash: 0.2, segs: 6, jitter: false });
-  // the noses, in side view, either end
-  const nose: [number, number][] = [[0, y0], [0, y0 + H], [-2.6, y0 + H - 0.15], [-5.5, y0 + 2.6], [-8.2, y0 + 1.3], [-NOSE, y0 + 0.45], [-NOSE, y0]];
-  b.group({ at: [body0, 0, 0] }, () => b.extrude(nose, W, white, { jitter: false }));
-  b.group({ at: [body1, 0, 0], rotY: Math.PI }, () => b.extrude(nose, W, white, { jitter: false }));
-  // the window band, the stripe, the skirt over the bogies, the joints between cars, the cab windows
-  const band: [number, number, number, number, number, number][] = [];
-  const stripe: [number, number, number, number, number, number][] = [];
-  const dark: [number, number, number, number, number, number][] = [];
-  for (const s of [-1, 1]) {
-    band.push([xc, y0 + 1.55, s * (W / 2 + 0.01), L - 1.0, 0.75, 0.04]);
-    stripe.push([xc, y0 + 1.05, s * (W / 2 + 0.015), L + 2 * NOSE - 6.0, 0.22, 0.04]);
-    stripe.push([xc, y0 + 2.4, s * (W / 2 + 0.015), L, 0.07, 0.04]);
-  }
-  dark.push([xc, 0.05, 0, L + 2 * NOSE - 4, y0 - 0.05 + 0.1, W - 0.5]);
-  const cars = 3;
-  for (let i = 1; i < cars; i++) {
-    const x = x0 + ((x1 - x0) * i) / cars;
-    for (const s of [-1, 1]) dark.push([x, y0 + 0.3, s * (W / 2 + 0.02), 0.25, H - 0.6, 0.04]);
-  }
-  boxes(b, band, P.glassDark, { mat: 'glass', glow: false });
-  boxes(b, stripe, blue);
-  boxes(b, dark, P.black);
-  for (const [x, f] of [[body0 - 3.6, 1], [body1 + 3.6, -1]] as const) {
-    b.beam([x - f * 1.3, y0 + 2.75, 0], [x + f * 1.3, y0 + 3.3, 0], W - 0.7, 0.06, P.glassDark, { mat: 'glass' });
-  }
+  return b.loose(() => {
+    const W = 3.3;
+    const y0 = 0.4;
+    const H = 3.4;
+    const NOSE = 10.0;
+    const white = mix(P.white, P.aluminium, 0.15);
+    const blue = mix(P.cladBlue, P.doorBlue, 0.4);
+    const body0 = x0 + NOSE;
+    const body1 = x1 - NOSE;
+    const L = body1 - body0;
+    const xc = (body0 + body1) / 2;
+    b.box(L, H - 0.35, W, white, { at: [xc, y0, 0], jitter: false });
+    b.vault(W, L, white, { at: [xc, y0 + H - 0.35, 0], axis: 'x', squash: 0.2, segs: 6, jitter: false });
+    // the noses, in side view, either end
+    const nose: [number, number][] = [[0, y0], [0, y0 + H], [-2.6, y0 + H - 0.15], [-5.5, y0 + 2.6], [-8.2, y0 + 1.3], [-NOSE, y0 + 0.45], [-NOSE, y0]];
+    b.group({ at: [body0, 0, 0] }, () => b.extrude(nose, W, white, { jitter: false }));
+    b.group({ at: [body1, 0, 0], rotY: Math.PI }, () => b.extrude(nose, W, white, { jitter: false }));
+    // the window band, the stripe, the skirt over the bogies, the joints between cars, the cab windows
+    const band: [number, number, number, number, number, number][] = [];
+    const stripe: [number, number, number, number, number, number][] = [];
+    const dark: [number, number, number, number, number, number][] = [];
+    for (const s of [-1, 1]) {
+      band.push([xc, y0 + 1.55, s * (W / 2 + 0.01), L - 1.0, 0.75, 0.04]);
+      stripe.push([xc, y0 + 1.05, s * (W / 2 + 0.015), L + 2 * NOSE - 6.0, 0.22, 0.04]);
+      stripe.push([xc, y0 + 2.4, s * (W / 2 + 0.015), L, 0.07, 0.04]);
+    }
+    dark.push([xc, 0.05, 0, L + 2 * NOSE - 4, y0 - 0.05 + 0.1, W - 0.5]);
+    const cars = 3;
+    for (let i = 1; i < cars; i++) {
+      const x = x0 + ((x1 - x0) * i) / cars;
+      for (const s of [-1, 1]) dark.push([x, y0 + 0.3, s * (W / 2 + 0.02), 0.25, H - 0.6, 0.04]);
+    }
+    boxes(b, band, P.glassDark, { mat: 'glass', glow: false });
+    boxes(b, stripe, blue);
+    boxes(b, dark, P.black);
+    for (const [x, f] of [[body0 - 3.6, 1], [body1 + 3.6, -1]] as const) {
+      b.beam([x - f * 1.3, y0 + 2.75, 0], [x + f * 1.3, y0 + 3.3, 0], W - 0.7, 0.06, P.glassDark, { mat: 'glass' });
+    }
+  });
 }
 
 export const highSpeedStation: BuildingDef = {
@@ -207,7 +209,7 @@ export const highSpeedStation: BuildingDef = {
     // inside: the security gates and rows of seats on the departure floor, the boards above the gates to the platforms
     const seats: [number, number, number, number, number, number][] = [];
     for (const x of [-20, -10, 10, 20]) for (const z of [-2.0, 0.5, 3.0]) seats.push([x, LEVEL, z, 7.0, 0.5, 0.6]);
-    boxes(b, seats, P.cladBlue);
+    b.loose(() => { boxes(b, seats, P.cladBlue); });
     boxes(b, [[0, LEVEL, 7.6, 14.0, 1.6, 0.8]], P.cladGrey);
     boxes(b, [[-18, LEVEL + 3.4, HALL.z0 + 0.4, 8.0, 1.2, 0.2], [18, LEVEL + 3.4, HALL.z0 + 0.4, 8.0, 1.2, 0.2]], P.black);
     boxes(b, [[-18, LEVEL + 3.55, HALL.z0 + 0.52, 7.4, 0.9, 0.04], [18, LEVEL + 3.55, HALL.z0 + 0.52, 7.4, 0.9, 0.04]], P.cladRed, { glow: true });
@@ -320,13 +322,15 @@ export const highSpeedStation: BuildingDef = {
         roofs.push([x + 0.2, 0.95, z, 2.1, 0.55, 1.55]);
       }
     }
-    boxes(b, parked, mix(P.white, P.cladGrey, 0.35));
-    boxes(b, roofs, P.glassDark);
-    b.group({ at: [-37.6, 0.07, 2.0] }, () => {
-      const L = 11.8;
-      b.box(2.5, 2.9, L, mix(P.white, P.aluminium, 0.2), { at: [0, 0.35, 0] });
-      b.sym((s) => b.box(0.04, 1.1, L - 1.6, P.glassDark, { at: [s * 1.26, 1.55, 0.4], mat: 'glass', jitter: false }));
-      b.box(2.52, 0.35, L, P.cladGreen, { at: [0, 0.45, 0], jitter: false });
+    b.loose(() => { boxes(b, parked, mix(P.white, P.cladGrey, 0.35)); });
+    b.loose(() => { boxes(b, roofs, P.glassDark); });
+    b.loose(() => {
+      b.group({ at: [-37.6, 0.07, 2.0] }, () => {
+        const L = 11.8;
+        b.box(2.5, 2.9, L, mix(P.white, P.aluminium, 0.2), { at: [0, 0.35, 0] });
+        b.sym((s) => b.box(0.04, 1.1, L - 1.6, P.glassDark, { at: [s * 1.26, 1.55, 0.4], mat: 'glass', jitter: false }));
+        b.box(2.52, 0.35, L, P.cladGreen, { at: [0, 0.45, 0], jitter: false });
+      });
     });
     b.collider(2.5, 11.8, { at: [-37.6, 0, 2.0] }); // the bus: colliders do not follow a group
     // lamps, figures with luggage, trees along the front and the ends

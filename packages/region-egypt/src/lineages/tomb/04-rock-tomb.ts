@@ -132,7 +132,7 @@ export const rockTomb: BuildingDef = {
     Wl.put(b, tint(rock, -0.06));
     const V0 = new Paint();
     for (const [x, z] of [[-1.6, -4.4], [1.75, -4.3], [2.1, -4.55]]) blackTop(V0, 0.16, [x, FL, z], 2.6);
-    V0.m.forEach((B) => B.put(b, P.terracotta));
+    b.loose(() => V0.m.forEach((B) => B.put(b, P.terracotta)));
 
     // ---- the shaft, cut 4 m down from the chapel floor
     b.dig([[-2.6, -15.4], [2.6, -15.4], [2.6, -9.4], [-2.6, -9.4]], 3.15, { slope: 1.5, color: P.desertGravel });
@@ -224,8 +224,8 @@ export const rockTomb: BuildingDef = {
       boxes(b, [[-2.3, FL + 1.5, PZ1 + 0.25, 1.4, 0.08, 0.45]], P.palmLog, o); // the shelf
       const j = new Bag();
       j.box([-2.6, FL + 1.58, PZ1 + 0.25, 0.3, 0.12, 0.22]); j.box([-2.1, FL + 1.58, PZ1 + 0.25, 0.18, 0.28, 0.18]);
-      j.put(b, P.terracotta, o);
-      b.lathe([[0.1, 0], [0.28, 0.4], [0.24, 0.72], [0.14, 0.8]], P.terracotta, { at: [3.6, FL, -4.4], segs: 7, ...o });
+      b.loose(() => j.put(b, P.terracotta, o));
+      b.loose(() => b.lathe([[0.1, 0], [0.28, 0.4], [0.24, 0.72], [0.14, 0.8]], P.terracotta, { at: [3.6, FL, -4.4], segs: 7, ...o }));
       b.collider(PX * 2, 0.4, { at: [0, 0, z] });
     }
   },

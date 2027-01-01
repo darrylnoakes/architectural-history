@@ -88,8 +88,10 @@ export const cafeRestaurant: BuildingDef = {
     b.panel(2.0, 2.4, P.glass, { at: [CX, 1.05, ZS - RD], facing: '+z', depth: 0.07, mat: 'glass' });
     b.box(2.2, 1.0, 0.6, paint, { at: [CX, 0.05, ZS - RD + 0.9] });
     b.box(2.3, 0.06, 0.7, marble, { at: [CX, 1.05, ZS - RD + 0.9] });
-    b.cyl(0.02, 0.5, gilt, { at: [CX, 3.1, ZS - 1.6], segs: 4 });
-    b.cyl(0.35, 0.1, gilt, { at: [CX, 3.0, ZS - 1.6], segs: 6 });
+    b.loose(() => {
+      b.cyl(0.02, 0.5, gilt, { at: [CX, 3.1, ZS - 1.6], segs: 4 });
+      b.cyl(0.35, 0.1, gilt, { at: [CX, 3.0, ZS - 1.6], segs: 6 });
+    });
     cafeTable(b, [CX, 0.08, ZS - 1.0], marble, P.castIron, 2);
     // the trades on the fascias
     word(b, 'CAFE', 0.08, gilt, { at: [-XO + 1.5 * PITCH, 3.25, ZS + 0.1], facing: '+z', depth: 0.03 });

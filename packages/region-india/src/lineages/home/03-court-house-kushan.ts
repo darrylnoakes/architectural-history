@@ -74,8 +74,10 @@ export const courtHouseKushan: BuildingDef = {
       const x = -s * (X - 1.7);
       flats(b, [[0, 0.75, 2.2, 1.6]], SHADE, [x, 0, F], '+z', 0.03);
       bx(b, x - 1.25, x + 1.25, 0, 0.75, F, F + 0.7, tint(br, 0.03), Q);
-      b.box(2.7, 0.05, 1.5, oneOf(b, 'cloth', [P.saffron, P.ochreWash, P.cream]), { at: [x, 2.35, F + 0.7], rot: [0.18, 0, 0], ...Q });
-      for (const k of [-1.2, 1.2]) b.cyl(0.04, 2.25, P.bamboo, { at: [x + k, 0, F + 1.35], segs: 4, ...Q });
+      b.loose(() => {
+        b.box(2.7, 0.05, 1.5, oneOf(b, 'cloth', [P.saffron, P.ochreWash, P.cream]), { at: [x, 2.35, F + 0.7], rot: [0.18, 0, 0], ...Q });
+        for (const k of [-1.2, 1.2]) b.cyl(0.04, 2.25, P.bamboo, { at: [x + k, 0, F + 1.35], segs: 4, ...Q });
+      });
       for (const k of [-0.7, 0, 0.7]) pot(b, [x + k, 0.75, F + 0.35], 0.17, k ? P.terracotta : P.mathuraSpotted);
     } else for (const x of [-s * 0.6, -s * (X - 1.2)]) {
       flats(b, [[0, 0, 0.75, 0.8]], wood, [x, 1.6, F], '+z', 0.03);
@@ -161,7 +163,7 @@ export const courtHouseKushan: BuildingDef = {
       leaves(b, 0.8, 1.7, wood, [(x0 + x1) / 2, h1 - 0.08, z1], '+z');
     } else charpoy(b, [s * 1.2, h1 - 0.08, -4.6], 0.4);
     // grain spread to dry on the roof
-    b.box(1.5, 0.04, 1.2, P.wheatRipe, { at: [s * 1.6, h1 - 0.09, B + 1.6], ...Q });
+    b.loose(() => b.box(1.5, 0.04, 1.2, P.wheatRipe, { at: [s * 1.6, h1 - 0.09, B + 1.6], ...Q }));
     // the back door and small vents
     opening(b, 0.85, 1.85, 'flat', wood, [-s * 1.5, 0, B], '-z');
     for (const x of [-X + 1.2, 0.6, X - 1.2]) flats(b, [[0, 0, 0.35, 0.3]], SHADE, [x, 2.2, B], '-z');

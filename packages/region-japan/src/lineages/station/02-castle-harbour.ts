@@ -82,7 +82,7 @@ function office(b: Builder, x: number, z: number): void {
     boxes(b, f, wood);
     // to the yard: the entrance in the middle bay with a curtain, screens beside it; to the quay: screens and a barred window
     b.panel(1.7, 1.95, P.black, { at: [0, 0.2, D / 2 + 0.05], facing: '+z', depth: 0.02 });
-    b.noren(1.6, 0.6, P.norenIndigo, { at: [0, 1.55, D / 2 + 0.14], facing: '+z', crest: 'bars' });
+    b.loose(() => b.noren(1.6, 0.6, P.norenIndigo, { at: [0, 1.55, D / 2 + 0.14], facing: '+z', crest: 'bars' }));
     for (const u of [-3.84, 1.92, 3.84]) b.lattice(1.6, 1.0, wood, { at: [u, 1.15, D / 2 + 0.03], facing: '+z', pattern: 'bars', cells: [6, 1], backing: P.shojiPaper });
     for (const u of [-1.92 - 0.42, -1.92 + 0.42]) b.lattice(0.82, 1.9, wood, { at: [u, 0.25, D / 2 + 0.05], facing: '+z', preset: 'shoji', lower: 0.3 });
     b.panel(1.7, 1.95, P.black, { at: [0, 0.2, -D / 2 - 0.05], facing: '-z', depth: 0.02 });
@@ -148,35 +148,37 @@ function harbourLight(b: Builder, x: number, y: number, z: number): void {
 
 /** Ichiban-maru, the first steamer on the lake: a small wooden paddle boat with a tall thin funnel. Bow at local +X. */
 function paddleSteamer(b: Builder, x: number, z: number): void {
-  const w = WATER;
-  const j = { jitter: false as const };
-  b.group({ at: [x, 0, z] }, () => {
-    hull(b, [
-      [-7.0, 0.75, 0.3, w - 0.1, w + 1.05],
-      [-4.5, 1.25, 0.8, w - 0.45, w + 0.85],
-      [2.5, 1.25, 0.8, w - 0.45, w + 0.85],
-      [5.4, 0.8, 0.35, w - 0.4, w + 1.0],
-      [7.6, 0.08, 0.04, w + 0.1, w + 1.35],
-    ], P.lacquerBlack, { deck: 0.1, deckColor: P.hinokiAged, rim: P.white });
-    // the paddle boxes, half round, amidships on each side, with the wheels under them
-    b.sym((s) => {
-      b.vault(2.8, 0.75, P.white, { at: [-0.2, w + 0.55, s * 1.62], axis: 'z', squash: 0.85, segs: 10, ...j });
-      b.vault(2.0, 0.78, P.bengara, { at: [-0.2, w + 0.6, s * 1.62], axis: 'z', squash: 0.8, segs: 8, ...j });
-      b.box(3.2, 0.12, 0.8, P.sugiBoard, { at: [-0.2, w + 0.45, s * 1.62], ...j });
-      for (let i = 0; i < 4; i++) b.box(0.1, 2.1, 0.6, P.bengara, { at: [-0.2, w + 0.55, s * 1.62], rot: [0, 0, (i * Math.PI) / 4], ...j });
+  return b.loose(() => {
+    const w = WATER;
+    const j = { jitter: false as const };
+    b.group({ at: [x, 0, z] }, () => {
+      hull(b, [
+        [-7.0, 0.75, 0.3, w - 0.1, w + 1.05],
+        [-4.5, 1.25, 0.8, w - 0.45, w + 0.85],
+        [2.5, 1.25, 0.8, w - 0.45, w + 0.85],
+        [5.4, 0.8, 0.35, w - 0.4, w + 1.0],
+        [7.6, 0.08, 0.04, w + 0.1, w + 1.35],
+      ], P.lacquerBlack, { deck: 0.1, deckColor: P.hinokiAged, rim: P.white });
+      // the paddle boxes, half round, amidships on each side, with the wheels under them
+      b.sym((s) => {
+        b.vault(2.8, 0.75, P.white, { at: [-0.2, w + 0.55, s * 1.62], axis: 'z', squash: 0.85, segs: 10, ...j });
+        b.vault(2.0, 0.78, P.bengara, { at: [-0.2, w + 0.6, s * 1.62], axis: 'z', squash: 0.8, segs: 8, ...j });
+        b.box(3.2, 0.12, 0.8, P.sugiBoard, { at: [-0.2, w + 0.45, s * 1.62], ...j });
+        for (let i = 0; i < 4; i++) b.box(0.1, 2.1, 0.6, P.bengara, { at: [-0.2, w + 0.55, s * 1.62], rot: [0, 0, (i * Math.PI) / 4], ...j });
+      });
+      // the funnel, stayed; the engine casing; a deck-house aft under an awning; one mast forward
+      b.box(2.0, 0.7, 1.4, P.sugiBoard, { at: [0.2, w + 0.75, 0], ...j });
+      b.cyl(0.24, 4.3, P.black, { at: [0.5, w + 1.4, 0], segs: 8, ...j });
+      b.cyl(0.32, 0.22, P.black, { at: [0.5, w + 5.6, 0], segs: 8, ...j });
+      b.cyl(0.26, 0.4, P.bengara, { at: [0.5, w + 4.5, 0], segs: 8, ...j });
+      b.box(3.2, 1.55, 1.7, P.white, { at: [-3.4, w + 0.75, 0], ...j });
+      b.box(3.7, 0.1, 2.2, P.sugiBoard, { at: [-3.4, w + 2.3, 0], ...j });
+      boxes(b, [-1, 0, 1].flatMap((k) => [-1, 1].map((s) => [-3.4 + k, w + 1.35, s * 0.86, 0.5, 0.5, 0.05] as Bx)), P.windowDark);
+      b.cyl(0.09, 5.6, P.hinokiAged, { at: [4.2, w + 0.8, 0], rTop: 0.05, segs: 5, ...j });
+      for (const p of [-6.6, 7.2]) b.beam([4.2, w + 6.3, 0], [p, w + 1.3, 0], 0.03, 0.03, P.black, j);
+      b.box(0.03, 0.55, 0.9, P.white, { at: [-6.95, w + 2.1, 0.45], ...j });
+      b.box(0.05, 1.6, 0.05, P.hinokiAged, { at: [-6.95, w + 1.05, 0], ...j });
     });
-    // the funnel, stayed; the engine casing; a deck-house aft under an awning; one mast forward
-    b.box(2.0, 0.7, 1.4, P.sugiBoard, { at: [0.2, w + 0.75, 0], ...j });
-    b.cyl(0.24, 4.3, P.black, { at: [0.5, w + 1.4, 0], segs: 8, ...j });
-    b.cyl(0.32, 0.22, P.black, { at: [0.5, w + 5.6, 0], segs: 8, ...j });
-    b.cyl(0.26, 0.4, P.bengara, { at: [0.5, w + 4.5, 0], segs: 8, ...j });
-    b.box(3.2, 1.55, 1.7, P.white, { at: [-3.4, w + 0.75, 0], ...j });
-    b.box(3.7, 0.1, 2.2, P.sugiBoard, { at: [-3.4, w + 2.3, 0], ...j });
-    boxes(b, [-1, 0, 1].flatMap((k) => [-1, 1].map((s) => [-3.4 + k, w + 1.35, s * 0.86, 0.5, 0.5, 0.05] as Bx)), P.windowDark);
-    b.cyl(0.09, 5.6, P.hinokiAged, { at: [4.2, w + 0.8, 0], rTop: 0.05, segs: 5, ...j });
-    for (const p of [-6.6, 7.2]) b.beam([4.2, w + 6.3, 0], [p, w + 1.3, 0], 0.03, 0.03, P.black, j);
-    b.box(0.03, 0.55, 0.9, P.white, { at: [-6.95, w + 2.1, 0.45], ...j });
-    b.box(0.05, 1.6, 0.05, P.hinokiAged, { at: [-6.95, w + 1.05, 0], ...j });
   });
 }
 
@@ -232,9 +234,9 @@ export const castleHarbour: BuildingDef = {
       // masts, spars and oars under a lean-to; stone anchors and tubs
       boxes(b, [[-2.6, 0, -1, 0.14, 2.3, 0.14], [2.6, 0, -1, 0.14, 2.3, 0.14], [-2.6, 0, 1, 0.14, 2.7, 0.14], [2.6, 0, 1, 0.14, 2.7, 0.14]], P.sugiBoard);
       b.beam([0, 2.35, -1.5], [0, 2.8, 1.4], 6.2, 0.09, P.kokera);
-      for (let i = 0; i < 4; i++) b.log(0.13, 5.6, tint(P.hinokiAged, i * 0.02), { at: [0.1 * i, 0.3 + (i % 2) * 0.26, -0.5 + i * 0.3], segs: 5 });
+      b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.13, 5.6, tint(P.hinokiAged, i * 0.02), { at: [0.1 * i, 0.3 + (i % 2) * 0.26, -0.5 + i * 0.3], segs: 5 }); });
     });
-    for (const [x, z] of [[-9.0, 2.6], [-8.0, 3.0]] as const) b.cyl(0.42, 0.6, P.hinokiAged, { at: [x, 0.04, z], segs: 8 });
+    b.loose(() => { for (const [x, z] of [[-9.0, 2.6], [-8.0, 3.0]] as const) b.cyl(0.42, 0.6, P.hinokiAged, { at: [x, 0.04, z], segs: 8 }); });
     packhorse(b, [2.4, 0.04, 11.2], -Math.PI / 2 + 0.2);
     people(b, [[5.8, 0.04, 2.1], [1.7, 0.04, 11.0], [-1.0, 0.04, 1.6], [10.8, 0.04, -0.4], [-5.6, 0.04, 11.6]], [P.norenIndigo, P.norenBrown, P.cladGrey, P.reed]);
     pine(b, 6.5, [-19.2, 0, 11.4], { seed: 4, rotY: 0.6 });

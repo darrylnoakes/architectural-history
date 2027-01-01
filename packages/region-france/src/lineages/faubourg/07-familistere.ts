@@ -253,7 +253,7 @@ export const familistere: BuildingDef = {
     }
 
     // ------------------------------------------------ the square: benches and bollards
-    for (const x of [-7.5, 7.5]) b.box(1.8, 0.45, 0.45, P.oak, { at: [x + b.range(-0.4, 0.4), 0, 7.5] });
+    b.loose(() => { for (const x of [-7.5, 7.5]) b.box(1.8, 0.45, 0.45, P.oak, { at: [x + b.range(-0.4, 0.4), 0, 7.5] }); });
     for (const x of [-2.2, 2.2]) b.cyl(0.12, 0.8, P.castIron, { at: [x, 0, 7.6], segs: 6 });
   },
 };

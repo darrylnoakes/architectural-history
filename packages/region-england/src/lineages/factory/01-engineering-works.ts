@@ -10,18 +10,20 @@ const F = { x: 13.75, z: -8.5, w: 11.5, d: 10, h: 6.5 };
 
 /** A portable steam engine half put together on the erecting-shop floor: boiler, firebox, wheels. */
 function engineOnTheFloor(b: Builder, at: [number, number, number]): void {
-  b.group({ at }, () => {
-    b.log(0.55, 3.2, P.doorGreen, { at: [0, 0.75, 0], axis: 'z', segs: 10 });
-    b.box(1.3, 1.6, 1.0, P.doorGreen, { at: [0, 0.6, -2.0] }); // firebox
-    b.log(0.6, 0.5, P.castIron, { at: [0, 0.7, 1.75], axis: 'z', segs: 10 }); // smokebox
-    b.cyl(0.18, 1.7, P.castIron, { at: [0, 1.9, 1.75], segs: 8 });
-    b.sym((s) => {
-      b.log(0.9, 0.18, P.cladRed, { at: [s * 0.85, 0, -1.6], segs: 12 });
-      b.log(0.6, 0.15, P.cladRed, { at: [s * 0.75, 0, 1.4], segs: 10 });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.log(0.55, 3.2, P.doorGreen, { at: [0, 0.75, 0], axis: 'z', segs: 10 });
+      b.box(1.3, 1.6, 1.0, P.doorGreen, { at: [0, 0.6, -2.0] }); // firebox
+      b.log(0.6, 0.5, P.castIron, { at: [0, 0.7, 1.75], axis: 'z', segs: 10 }); // smokebox
+      b.cyl(0.18, 1.7, P.castIron, { at: [0, 1.9, 1.75], segs: 8 });
+      b.sym((s) => {
+        b.log(0.9, 0.18, P.cladRed, { at: [s * 0.85, 0, -1.6], segs: 12 });
+        b.log(0.6, 0.15, P.cladRed, { at: [s * 0.75, 0, 1.4], segs: 10 });
+      });
+      b.box(0.9, 0.5, 0.5, P.steel, { at: [0, 1.85, 0.3] }); // cylinder block
+      // timber trestles still under the front, the wheels not yet bolted home
+      b.box(1.8, 0.7, 0.3, P.oak, { at: [0, 0, 0.6] });
     });
-    b.box(0.9, 0.5, 0.5, P.steel, { at: [0, 1.85, 0.3] }); // cylinder block
-    // timber trestles still under the front, the wheels not yet bolted home
-    b.box(1.8, 0.7, 0.3, P.oak, { at: [0, 0, 0.6] });
   });
 }
 
@@ -158,7 +160,9 @@ export const engineeringWorks: BuildingDef = {
     b.box(1.6, 0.7, 1.4, P.doorGreen, { at: [E.x + 2, 9.85, cz] }); // the crab
     b.box(0.05, 6.2, 0.05, P.black, { at: [E.x + 2, 3.7, cz] });
     b.box(0.4, 0.5, 0.25, P.castIron, { at: [E.x + 2, 3.2, cz] });
-    b.log(0.55, 2.6, P.castIron, { at: [E.x + 2, 2.1, cz], axis: 'z', segs: 10 }); // a boiler shell on the hook
+    b.loose(() => {
+      b.log(0.55, 2.6, P.castIron, { at: [E.x + 2, 2.1, cz], axis: 'z', segs: 10 }); // a boiler shell on the hook
+    });
     engineOnTheFloor(b, [E.x - 2.6, 0, E.z - 4]);
     if (!b.cutaway) {
       b.gable(E.w, E.d, E.rise, P.slate, { at: [E.x, E.h, E.z], ridge: 'z', overhang: 0.4, wall: brick });
@@ -209,7 +213,9 @@ export const engineeringWorks: BuildingDef = {
       const t = i / 8;
       b.box(0.55, 0.05, 0.05, P.oak, { at: [kx + 2.0, 5.2 * t, kz + 3.2 - 1.8 * t] });
     }
-    b.blob(1.1, P.black, { at: [kx - 0.2, 0, kz + 4.4], stretch: [1.0, 0.55, 0.8] }); // coke
+    b.loose(() => {
+      b.blob(1.1, P.black, { at: [kx - 0.2, 0, kz + 4.4], stretch: [1.0, 0.55, 0.8] }); // coke
+    });
 
     // ---- boiler house and the square chimney
     const hx = 17.25;
@@ -235,34 +241,44 @@ export const engineeringWorks: BuildingDef = {
     // a flywheel stood against the wall, and its hub and arms
     const wx = 14.2;
     const wz = 12.3;
-    b.extrude(
-      Array.from({ length: 16 }, (_, i) => [Math.cos((i / 16) * Math.PI * 2) * 1.7, Math.sin((i / 16) * Math.PI * 2) * 1.7] as [number, number]),
-      0.3,
-      P.castIron,
-      { at: [wx, 1.75, wz], holes: [Array.from({ length: 16 }, (_, i) => [Math.cos((-i / 16) * Math.PI * 2) * 1.45, Math.sin((-i / 16) * Math.PI * 2) * 1.45] as [number, number])] },
-    );
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI + 0.3;
-      b.beam([wx - Math.cos(a) * 1.5, 1.75 - Math.sin(a) * 1.5, wz], [wx + Math.cos(a) * 1.5, 1.75 + Math.sin(a) * 1.5, wz], 0.14, 0.14, P.castIron);
-    }
-    b.log(0.3, 0.5, P.castIron, { at: [wx, 1.45, wz], axis: 'z', segs: 8 });
+    b.loose(() => {
+      b.extrude(
+        Array.from({ length: 16 }, (_, i) => [Math.cos((i / 16) * Math.PI * 2) * 1.7, Math.sin((i / 16) * Math.PI * 2) * 1.7] as [number, number]),
+        0.3,
+        P.castIron,
+        { at: [wx, 1.75, wz], holes: [Array.from({ length: 16 }, (_, i) => [Math.cos((-i / 16) * Math.PI * 2) * 1.45, Math.sin((-i / 16) * Math.PI * 2) * 1.45] as [number, number])] },
+      );
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI + 0.3;
+        b.beam([wx - Math.cos(a) * 1.5, 1.75 - Math.sin(a) * 1.5, wz], [wx + Math.cos(a) * 1.5, 1.75 + Math.sin(a) * 1.5, wz], 0.14, 0.14, P.castIron);
+      }
+      b.log(0.3, 0.5, P.castIron, { at: [wx, 1.45, wz], axis: 'z', segs: 8 });
+    });
     // pipes and columns in a stack, and pigs of iron
-    for (const [y, z] of [[0, 10.2], [0, 10.8], [0, 11.4], [0.52, 10.5], [0.52, 11.1]]) b.log(0.27, 3.4, P.castIron, { at: [15.5, y, z - 4.2], segs: 8 });
-    for (let i = 0; i < 4; i++) b.box(1.6, 0.18, 0.5, tint(P.castIron, 0.04), { at: [17.0, i * 0.18, 9.6 + (i % 2) * 0.1], rotY: (i % 2) * 0.15 });
-    for (let i = 0; i < 3; i++) b.box(1.6, 0.18, 0.5, tint(P.castIron, 0.04), { at: [17.0, i * 0.18, 10.4 - (i % 2) * 0.1] });
+    b.loose(() => {
+      for (const [y, z] of [[0, 10.2], [0, 10.8], [0, 11.4], [0.52, 10.5], [0.52, 11.1]]) b.log(0.27, 3.4, P.castIron, { at: [15.5, y, z - 4.2], segs: 8 });
+    });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.box(1.6, 0.18, 0.5, tint(P.castIron, 0.04), { at: [17.0, i * 0.18, 9.6 + (i % 2) * 0.1], rotY: (i % 2) * 0.15 });
+    });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.box(1.6, 0.18, 0.5, tint(P.castIron, 0.04), { at: [17.0, i * 0.18, 10.4 - (i % 2) * 0.1] });
+    });
     // a timber jib crane for loading carts
     b.cyl(0.18, 5.2, P.oak, { at: [12.0, 0, 6.6], segs: 6 });
     b.beam([12.0, 4.9, 6.6], [12.0, 4.4, 10.2], 0.2, 0.25, P.oak);
     b.beam([12.0, 1.8, 6.6], [12.0, 4.4, 9.4], 0.14, 0.14, P.oak);
     b.box(0.04, 2.6, 0.04, P.black, { at: [12.0, 1.8, 10.1] });
     // a flat dray with a gear wheel on it, waiting by the gate
-    b.box(1.8, 0.2, 3.6, P.oak, { at: [6.4, 0.75, 7.4] });
-    b.sym((s) => b.log(0.55, 0.12, P.oakDark, { at: [6.4 + s * 0.95, 0, 6.4], segs: 10 }));
-    b.sym((s) => b.log(0.42, 0.12, P.oakDark, { at: [6.4 + s * 0.95, 0, 8.6], segs: 10 }));
-    b.beam([6.1, 0.85, 9.2], [6.1, 0.4, 11.0], 0.1, 0.1, P.oak);
-    b.beam([6.7, 0.85, 9.2], [6.7, 0.4, 11.0], 0.1, 0.1, P.oak);
-    b.cyl(1.0, 0.3, P.castIron, { at: [6.4, 0.95, 7.2], segs: 16 });
-    b.cyl(0.3, 0.5, P.castIron, { at: [6.4, 0.95, 7.2], segs: 8 });
+    b.loose(() => {
+      b.box(1.8, 0.2, 3.6, P.oak, { at: [6.4, 0.75, 7.4] });
+      b.sym((s) => b.log(0.55, 0.12, P.oakDark, { at: [6.4 + s * 0.95, 0, 6.4], segs: 10 }));
+      b.sym((s) => b.log(0.42, 0.12, P.oakDark, { at: [6.4 + s * 0.95, 0, 8.6], segs: 10 }));
+      b.beam([6.1, 0.85, 9.2], [6.1, 0.4, 11.0], 0.1, 0.1, P.oak);
+      b.beam([6.7, 0.85, 9.2], [6.7, 0.4, 11.0], 0.1, 0.1, P.oak);
+      b.cyl(1.0, 0.3, P.castIron, { at: [6.4, 0.95, 7.2], segs: 16 });
+      b.cyl(0.3, 0.5, P.castIron, { at: [6.4, 0.95, 7.2], segs: 8 });
+    });
 
     b.collider(O.w, O.d, { at: [O.x, 0, O.z] });
     b.collider(E.w + 0.4, E.d, { at: [E.x, 0, E.z] });

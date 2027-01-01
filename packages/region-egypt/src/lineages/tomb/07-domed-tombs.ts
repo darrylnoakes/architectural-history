@@ -74,7 +74,7 @@ export const domedTombs: BuildingDef = {
     G.put(b, mud);
     W.put(b, tint(P.limewashNile, -0.04));
     boxes(b, S, P.marble);
-    b.lathe([[0.12, 0], [0.32, 0.45], [0.27, 0.8], [0.16, 0.9]], P.terracotta, { at: [-3.6, 0, 5.0], segs: 8 });
+    b.loose(() => b.lathe([[0.12, 0], [0.32, 0.45], [0.27, 0.8], [0.16, 0.9]], P.terracotta, { at: [-3.6, 0, 5.0], segs: 8 }));
 
     // ---- the great one, last, because its whitewash changes
     const A: MudDomeOpts = { profile: 'hemisphere', rise: 1.12, finial: true }, w = 5.0, h = 3.8;
@@ -89,9 +89,11 @@ export const domedTombs: BuildingDef = {
 
     if (saint) {
       const o = { jitter: false } as const, y = mudDomeHeight(w, h, { ...A, zone: 'horns' });
-      b.cyl(0.05, 2.6, P.palmLog, { at: [-6.6, y - 0.05, 2.2], segs: 5, ...o });
-      b.box(1.3, 0.75, 0.04, P.islamicGreen, { at: [-5.95, y + 1.7, 2.2], ...o });
-      b.box(1.6, 0.85, 0.72, P.islamicGreen, { at: [-6.6, 0.05, 2.2], ...o }); // the cloth over the grave
+      b.loose(() => {
+        b.cyl(0.05, 2.6, P.palmLog, { at: [-6.6, y - 0.05, 2.2], segs: 5, ...o });
+        b.box(1.3, 0.75, 0.04, P.islamicGreen, { at: [-5.95, y + 1.7, 2.2], ...o });
+        b.box(1.6, 0.85, 0.72, P.islamicGreen, { at: [-6.6, 0.05, 2.2], ...o }); // the cloth over the grave
+      });
       b.box(1.7, 0.42, 0.5, P.whitewash, { at: [-10.0, 0, 3.6], ...o });
     }
     if (modern) {

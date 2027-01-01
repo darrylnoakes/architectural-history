@@ -135,11 +135,13 @@ export const casaASchiera: BuildingDef = {
     for (const [cx, ours] of [[OURS, true], [THEIRS, false]] as [number, boolean][]) {
       const sx = cx - 0.8;
       if (!glazed) {
-        b.box(3.0, 0.95, 0.5, P.oak, { at: [sx, 0, zf + 0.25], jitter: false }); // counter board on trestles
+        b.loose(() => {
+          b.box(3.0, 0.95, 0.5, P.oak, { at: [sx, 0, zf + 0.25], jitter: false }); // counter board on trestles
+        });
         b.box(3.0, 0.12, 0.4, P.travertine, { at: [sx, 0, zf + 0.2], jitter: false });
         const wares = ours ? [P.cream, P.doorRed, 0x5a6f8a, P.cream, P.ochreWash] : [P.terracotta, P.bronze, P.terracotta, P.iron];
-        wares.forEach((c, i) => b.box(0.4, 0.22, 0.32, c, { at: [sx - 1.15 + i * (2.3 / (wares.length - 1)), 0.95, zf + 0.25], jitter: false }));
-        b.group({ at: [sx, 3.15, zf + 0.06], rot: [-1.3, 0, 0] }, () => b.box(2.6, 0.06, 0.9, P.oak, { at: [0, 0, 0.45], jitter: false }));
+        b.loose(() => { wares.forEach((c, i) => b.box(0.4, 0.22, 0.32, c, { at: [sx - 1.15 + i * (2.3 / (wares.length - 1)), 0.95, zf + 0.25], jitter: false })); });
+        b.loose(() => { b.group({ at: [sx, 3.15, zf + 0.06], rot: [-1.3, 0, 0] }, () => b.box(2.6, 0.06, 0.9, P.oak, { at: [0, 0, 0.45], jitter: false })); });
       } else {
         b.window(2.9, 1.35, { at: [sx, 0.35, zf + 0.04], facing: '+z', frame: P.oakDark, glass: 0x3e4f60, bars: [3, 1] });
         b.box(3.0, 0.35, 0.1, P.oakDark, { at: [sx, 0, zf + 0.05], jitter: false });

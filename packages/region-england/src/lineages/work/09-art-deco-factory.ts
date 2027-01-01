@@ -116,7 +116,7 @@ export const artDecoFactory: BuildingDef = {
     b.box(4.4, 0.04, 1.6, P.paving, { at: [0, 0, 9.9], jitter: false });
     b.sym((s) => b.box(13.6, 0.5, 0.25, white, { at: [s * 8.8, 0, 10.8] }));
     b.cyl(0.06, 9.0, P.white, { at: [-9, 0, 9.9], segs: 6 });
-    b.box(1.4, 0.8, 0.02, P.cladRed, { at: [-8.3, 8.0, 9.9], jitter: false });
+    b.loose(() => b.box(1.4, 0.8, 0.02, P.cladRed, { at: [-8.3, 8.0, 9.9], jitter: false }));
 
     b.collider(31, fd, { at: [0, 0, fz] });
     b.collider(7.6, cd, { at: [0, 0, cz] });

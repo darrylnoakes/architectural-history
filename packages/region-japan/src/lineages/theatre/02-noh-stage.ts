@@ -143,20 +143,22 @@ export const nohStage: BuildingDef = {
     b.group({ at: [SX, 0, 9.6] }, () => {
       b.raisedFloor(5.6, 2.8, 0.5, timber, { square: true, r: 0.08, xs: [-2.7, 0, 2.7], zs: [-1.3, 1.3] });
       b.box(5.4, 0.05, 2.6, P.tatami, { at: [0, 0.5, 0], jitter: false });
-      for (let i = 0; i < 6; i++) b.box(0.62, 1.3, 0.05, P.gold, { at: [-1.5 + i * 0.6, 0.55, 0.95], rotY: i % 2 ? 0.3 : -0.3, jitter: false });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.box(0.62, 1.3, 0.05, P.gold, { at: [-1.5 + i * 0.6, 0.55, 0.95], rotY: i % 2 ? 0.3 : -0.3, jitter: false }); });
       sitter(b, [0, 0.55, 0.1], P.shikkuiAged);
       for (const x of [-1.9, 1.9]) sitter(b, [x, 0.55, 0.0], P.norenBrown);
-      const cloth = P.norenIndigo;
-      const run = (x0: number, z0: number, x1: number, z1: number, n: number) => {
-        b.beam([x0, 1.05, z0], [x1, 1.05, z1], 0.04, 1.0, cloth, { jitter: false });
-        b.beam([x0, 1.34, z0], [x1, 1.34, z1], 0.06, 0.12, P.shikkui, { jitter: false });
-        for (let i = 0; i <= n; i++) b.cyl(0.05, 1.75, timber, { at: [x0 + ((x1 - x0) * i) / n, 0, z0 + ((z1 - z0) * i) / n], segs: 4 });
-      };
-      run(-4.0, 2.7, -0.8, 2.7, 2);
-      run(0.8, 2.7, 4.0, 2.7, 2);
-      run(-4.0, 2.7, -4.0, -0.6, 2);
-      run(4.0, 2.7, 4.0, -0.6, 2);
-      for (const x of [-2.4, 2.4]) b.panel(0.55, 0.55, P.shikkui, { at: [x, 0.6, 2.73], shape: 'circle', depth: 0.02 });
+      b.loose(() => {
+        const cloth = P.norenIndigo;
+        const run = (x0: number, z0: number, x1: number, z1: number, n: number) => {
+          b.beam([x0, 1.05, z0], [x1, 1.05, z1], 0.04, 1.0, cloth, { jitter: false });
+          b.beam([x0, 1.34, z0], [x1, 1.34, z1], 0.06, 0.12, P.shikkui, { jitter: false });
+          for (let i = 0; i <= n; i++) b.cyl(0.05, 1.75, timber, { at: [x0 + ((x1 - x0) * i) / n, 0, z0 + ((z1 - z0) * i) / n], segs: 4 });
+        };
+        run(-4.0, 2.7, -0.8, 2.7, 2);
+        run(0.8, 2.7, 4.0, 2.7, 2);
+        run(-4.0, 2.7, -4.0, -0.6, 2);
+        run(4.0, 2.7, 4.0, -0.6, 2);
+        for (const x of [-2.4, 2.4]) b.panel(0.55, 0.55, P.shikkui, { at: [x, 0.6, 2.73], shape: 'circle', depth: 0.02 });
+      });
     });
 
     // ---- a fence of split bamboo round the back and side of the precinct
@@ -167,7 +169,7 @@ export const nohStage: BuildingDef = {
     }
 
     // ---- townspeople on mats at the side, lanterns, trees behind
-    b.box(4.6, 0.04, 3.4, P.tatami, { at: [-6.2, 0, 4.0], rotY: 0.42, jitter: false });
+    b.loose(() => { b.box(4.6, 0.04, 3.4, P.tatami, { at: [-6.2, 0, 4.0], rotY: 0.42, jitter: false }); });
     for (const [x, z] of [[-7.4, 3.9], [-6.4, 3.2], [-5.3, 2.8], [-6.9, 5.0], [-5.8, 4.6], [-4.9, 4.0]]) sitter(b, [x, 0.04, z], b.pick([P.norenIndigo, P.norenBrown, tint(P.sugiBoard, -0.08)]));
     stoneLantern(b, 'kasuga', [-2.4, 0, 8.6], { lit: true });
     stoneLantern(b, 'kasuga', [9.8, 0, 6.6], { lit: true });

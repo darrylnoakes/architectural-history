@@ -316,7 +316,9 @@ export function well(b: Builder, stone: number) {
 
 /** The monks' vegetable garden behind the east range (560, kept to 1090). */
 export function garden(b: Builder) {
-  for (let i = 0; i < 5; i++) b.box(1.2, 0.18, 7, i % 2 ? P.soil : mix(P.soil, P.leaf, 0.35), { at: [-1.5 + i * 1.6, 0, -15.5] });
+  return b.lasting(() => {
+    for (let i = 0; i < 5; i++) b.box(1.2, 0.18, 7, i % 2 ? P.soil : mix(P.soil, P.leaf, 0.35), { at: [-1.5 + i * 1.6, 0, -15.5] });
+  });
 }
 
 // ------------------------------------------------------------------ the church
@@ -755,30 +757,36 @@ export function churchRemains(b: Builder, ph: Phase) {
   for (const [x, z, r] of [[-11, 2, 2.4], [-14, -9, 2.0], [-3.6, -15, 2.2], [-11, -7, 1.8], [-15, 6, 1.5]] as const) {
     b.blob(r, mix(P.rubble, STONE, 0.4), { at: [x, -r * 0.12, z], stretch: [1.3, 0.5, 1.1], detail: 0 });
   }
-  for (const [x, z] of [[-5.5, 12.5], [-3.5, 14.5]] as const) {
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box(0.9, 0.5, 0.6, tint(STONE, -0.02 * i), { at: [x + (i - 1) * 0.92, j * 0.5, z] });
-  }
+  b.loose(() => {
+    for (const [x, z] of [[-5.5, 12.5], [-3.5, 14.5]] as const) {
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) b.box(0.9, 0.5, 0.6, tint(STONE, -0.02 * i), { at: [x + (i - 1) * 0.92, j * 0.5, z] });
+    }
+  });
   // shear-legs over the crossing, lowering a block on to a cart
   const top: Vec3 = [-9.5, 9, -7];
   for (const [x, z] of [[-12.5, -8.5], [-6.5, -8.5], [-9.5, -3.5]] as const) b.beam([x, 0, z], top, 0.25, 0.25, P.oak);
-  b.beam(top, [-9.5, 3.4, -7], 0.04, 0.04, P.timberBlack);
-  b.box(0.9, 0.6, 0.7, STONE, { at: [-9.5, 2.8, -7] });
+  b.loose(() => {
+    b.beam(top, [-9.5, 3.4, -7], 0.04, 0.04, P.timberBlack);
+    b.box(0.9, 0.6, 0.7, STONE, { at: [-9.5, 2.8, -7] });
+  });
   cart(b, [-7.5, 0, 9.5], Math.PI / 2, true);
 }
 
 /** A two-wheeled cart, optionally loaded with stone blocks. */
 export function cart(b: Builder, at: Vec3, rotY: number, stone: boolean) {
-  b.group({ at, rotY }, () => {
-    b.box(1.5, 0.15, 2.6, P.oak, { at: [0, 0.75, 0] });
-    b.sym((s) => b.log(0.6, 0.12, P.oakDark, { at: [s * 0.85, 0.15, 0], segs: 8 }));
-    b.beam([0.4, 0.8, 1.3], [0.4, 0.6, 3.2], 0.1, 0.1, P.oak);
-    b.beam([-0.4, 0.8, 1.3], [-0.4, 0.6, 3.2], 0.1, 0.1, P.oak);
-    if (stone) {
-      b.box(0.8, 0.5, 0.6, STONE, { at: [0, 0.9, -0.5] });
-      b.box(0.8, 0.5, 0.6, tint(STONE, -0.05), { at: [0, 0.9, 0.4] });
-    } else {
-      for (const z of [-0.6, 0.2]) b.box(1.1, 0.7, 0.7, P.cream, { at: [0, 0.9, z] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.5, 0.15, 2.6, P.oak, { at: [0, 0.75, 0] });
+      b.sym((s) => b.log(0.6, 0.12, P.oakDark, { at: [s * 0.85, 0.15, 0], segs: 8 }));
+      b.beam([0.4, 0.8, 1.3], [0.4, 0.6, 3.2], 0.1, 0.1, P.oak);
+      b.beam([-0.4, 0.8, 1.3], [-0.4, 0.6, 3.2], 0.1, 0.1, P.oak);
+      if (stone) {
+        b.box(0.8, 0.5, 0.6, STONE, { at: [0, 0.9, -0.5] });
+        b.box(0.8, 0.5, 0.6, tint(STONE, -0.05), { at: [0, 0.9, 0.4] });
+      } else {
+        for (const z of [-0.6, 0.2]) b.box(1.1, 0.7, 0.7, P.cream, { at: [0, 0.9, z] });
+      }
+    });
   });
 }
 
@@ -844,7 +852,7 @@ export function cloister(b: Builder, ph: Phase) {
   // well or fountain in the middle of the garth
   if (museum) {
     for (const [w, d] of [[g.x1 - g.x0 - 1, 1.2], [1.2, g.z1 - g.z0 - 1]] as const) b.box(w, 0.06, d, P.gravel, { at: [gx, 0, gz], jitter: false });
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box(3.6, 0.5, 2.8, P.hedge, { at: [gx + sx * 3.3, 0, gz + sz * 2.8] });
+    b.lasting(() => { for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.box(3.6, 0.5, 2.8, P.hedge, { at: [gx + sx * 3.3, 0, gz + sz * 2.8] }); });
   }
   well(b, STONE);
   if (ph !== CAROL) {

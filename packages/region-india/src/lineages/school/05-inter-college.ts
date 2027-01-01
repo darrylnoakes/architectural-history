@@ -66,7 +66,7 @@ export const interCollege: BuildingDef = {
       b.box(0.08, 2.5, 0.08, P.bark, { at: [15.5, 0, 12 + s * 4.6] });
     });
     b.box(0.09, 0.09, 3.3, P.white, { at: [27.6, 2.2, 12] });
-    b.box(0.02, 0.75, 9.1, tint(P.white, -0.12), { at: [15.5, 1.65, 12] });
+    b.loose(() => b.box(0.02, 0.75, 9.1, tint(P.white, -0.12), { at: [15.5, 1.65, 12] }));
 
     // ---- the front wall, the gate and the watchman's box
     const gx = -4;

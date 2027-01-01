@@ -46,7 +46,7 @@ function tower(b: Builder, x: number, z: number) {
       b.box(0.5, 0.12, 0.07, P.black, { at: [sx, floor + 0.45, 2.02], ...NJ });
     }
     b.thatchRoof(3.4, 3.0, 2.0, P.kayaThatch, { at: [0, top, 0], form: 'yosemune', thick: 0.4, overhang: 0.95, round: 0.7, ridge: 'boards', ridgeLen: 1.6 });
-    ladder(b, [1.4, 0, -3.5], [1.4, floor + 0.9, -2.05], 0.6, post);
+    b.loose(() => { ladder(b, [1.4, 0, -3.5], [1.4, floor + 0.9, -2.05], 0.6, post); });
   });
 }
 
@@ -176,12 +176,12 @@ export const ringedDitch: BuildingDef = {
     b.raisedFloor(2.6, 2.2, 1.7, P.hinokiAged, { at: [-14.8, 0, -14.6], xs: [-1.1, 1.1], zs: [-0.9, 0.9], guards: P.sugiBoard, r: 0.12, ladder: { side: '+x' } });
     b.box(2.4, 1.3, 2.0, P.sugiBoard, { at: [-14.8, 1.7, -14.6] });
     b.thatchRoof(2.4, 2.0, 1.4, P.kayaThatch, { at: [-14.8, 3.0, -14.6], form: 'kirizuma', thick: 0.32, overhang: 0.45, verge: 0.5, sag: 0, ridge: 'boards' });
-    for (let i = 0; i < 3; i++) b.lathe([[0.1, 0], [0.24, 0.2], [0.26, 0.38], [0.14, 0.52], [0.2, 0.62]], P.haniwa, { at: [4.6 + i * 0.6, 0, -9.0 - (i % 2) * 0.5], segs: 8 });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.lathe([[0.1, 0], [0.24, 0.2], [0.26, 0.38], [0.14, 0.52], [0.2, 0.62]], P.haniwa, { at: [4.6 + i * 0.6, 0, -9.0 - (i % 2) * 0.5], segs: 8 }); });
     b.tree(6, { at: [15.4, 0, -15.6], kind: 'round' });
     b.light([-3.4, 0, -9.0], 3.2, 0xff9a50);
     // a fire of brushwood for the guard
     b.cyl(0.55, 0.12, P.ishigaki, { at: [-3.4, 0, -9.0], segs: 7 });
-    b.cone(0.3, 0.55, P.windowLit, { at: [-3.4, 0.1, -9.0], segs: 5 });
+    b.loose(() => { b.cone(0.3, 0.55, P.windowLit, { at: [-3.4, 0.1, -9.0], segs: 5 }); });
 
     // ---- walking: the banks and what stands on them; the ditches can be walked into
     b.sym((s) => {

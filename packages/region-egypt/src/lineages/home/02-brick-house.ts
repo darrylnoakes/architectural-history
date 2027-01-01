@@ -102,7 +102,7 @@ export const brickHouse: BuildingDef = {
       flight(b, 0.85, roofW, 3.5, 10, tint(mud, 0.01), [s * 3.7, 0, 3.55]);
       bx(b, s * 3.7 - 0.5, s * 3.7 + 0.5, h1 - 0.42, h1 + 0.12, -0.42, 0.03, tint(mud, -0.05));
       shelter(b, wm - 1.35, wm + 1.35, -3.6, -1.2, roofW, 1.85);
-      bench(b, wm - 1.0, wm + 0.2, -3.2, -2.5, 0.25, tint(P.reedMat, -0.05), roofW);
+      b.loose(() => bench(b, wm - 1.0, wm + 0.2, -3.2, -2.5, 0.25, tint(P.reedMat, -0.05), roofW));
     } else ladder(b, [s * 3.5, 0, 1.0], [s * 3.5, h1 + 0.4, -0.1]);
 
     b.collider(9, 8, { at: [0, 0, -4] });

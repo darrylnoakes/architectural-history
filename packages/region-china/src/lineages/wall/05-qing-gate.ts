@@ -92,9 +92,11 @@ export function qingTower(b: Builder, timber: number, plaster: number, nj: boole
 
   // lanterns hung under the lower eave on the town side
   for (const x of [xs[1], xs[2]]) {
-    b.box(0.03, 0.5, 0.03, P.black, { at: [x, base + colH - 0.5, zs[0] - 0.9], ...J });
-    b.lathe([[0, 0], [0.22, 0.06], [0.3, 0.3], [0.22, 0.56], [0, 0.6]], P.neonRed, { at: [x, base + colH - 1.1, zs[0] - 0.9], segs: 8, ...J });
-    b.light([x, Y, zs[0] - 0.7], 1.4, 0xffb070);
+    b.loose(() => {
+      b.box(0.03, 0.5, 0.03, P.black, { at: [x, base + colH - 0.5, zs[0] - 0.9], ...J });
+      b.lathe([[0, 0], [0.22, 0.06], [0.3, 0.3], [0.22, 0.56], [0, 0.6]], P.neonRed, { at: [x, base + colH - 1.1, zs[0] - 0.9], segs: 8, ...J });
+      b.light([x, Y, zs[0] - 0.7], 1.4, 0xffb070);
+    });
   }
 }
 

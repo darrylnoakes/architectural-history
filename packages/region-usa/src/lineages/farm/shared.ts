@@ -224,53 +224,63 @@ export function deadTree(b: Builder, at: Vec3, h: number, rot = 0): void {
 
 /** A cow of the old red or brown kind, or a black-and-white Holstein, facing local +Z. */
 export function cow(b: Builder, at: Vec3, rotY: number, color: number, o: { holstein?: boolean } = {}): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.62, 0.66, 1.55, color, { at: [0, 0.62, 0] });
-    b.box(0.32, 0.36, 0.48, color, { at: [0, 0.92, 0.95], rot: [0.45, 0, 0] });
-    b.box(0.26, 0.2, 0.2, tint(color, -0.1), { at: [0, 0.82, 1.28] });
-    for (const [x, z] of [[-0.22, -0.6], [0.22, -0.6], [-0.22, 0.6], [0.22, 0.6]]) b.box(0.13, 0.64, 0.13, color, { at: [x, 0, z] });
-    b.box(0.05, 0.55, 0.05, color, { at: [0, 0.75, -0.8], rot: [-0.25, 0, 0] });
-    if (o.holstein) {
-      b.box(0.64, 0.4, 0.5, P.black, { at: [0, 0.82, -0.35] });
-      b.box(0.64, 0.3, 0.38, P.black, { at: [0, 0.7, 0.45] });
-      b.box(0.33, 0.2, 0.3, P.black, { at: [0, 1.0, 0.95] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.62, 0.66, 1.55, color, { at: [0, 0.62, 0] });
+      b.box(0.32, 0.36, 0.48, color, { at: [0, 0.92, 0.95], rot: [0.45, 0, 0] });
+      b.box(0.26, 0.2, 0.2, tint(color, -0.1), { at: [0, 0.82, 1.28] });
+      for (const [x, z] of [[-0.22, -0.6], [0.22, -0.6], [-0.22, 0.6], [0.22, 0.6]]) b.box(0.13, 0.64, 0.13, color, { at: [x, 0, z] });
+      b.box(0.05, 0.55, 0.05, color, { at: [0, 0.75, -0.8], rot: [-0.25, 0, 0] });
+      if (o.holstein) {
+        b.box(0.64, 0.4, 0.5, P.black, { at: [0, 0.82, -0.35] });
+        b.box(0.64, 0.3, 0.38, P.black, { at: [0, 0.7, 0.45] });
+        b.box(0.33, 0.2, 0.3, P.black, { at: [0, 1.0, 0.95] });
+      }
+    });
   });
 }
 
 /** A horse standing, facing local +Z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
-    for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
-    b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
-    b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
-    b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
+      for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
+      b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
+      b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
+      b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+    });
   });
 }
 
 /** A pig, facing local +Z. */
 export function pig(b: Builder, at: Vec3, rotY: number, color = 0xd8a890): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.42, 0.4, 0.9, color, { at: [0, 0.22, 0] });
-    b.box(0.3, 0.28, 0.25, color, { at: [0, 0.3, 0.55] });
-    for (const [x, z] of [[-0.14, 0.3], [0.14, 0.3], [-0.14, -0.3], [0.14, -0.3]]) b.box(0.09, 0.22, 0.09, tint(color, -0.1), { at: [x, 0, z] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.42, 0.4, 0.9, color, { at: [0, 0.22, 0] });
+      b.box(0.3, 0.28, 0.25, color, { at: [0, 0.3, 0.55] });
+      for (const [x, z] of [[-0.14, 0.3], [0.14, 0.3], [-0.14, -0.3], [0.14, -0.3]]) b.box(0.09, 0.22, 0.09, tint(color, -0.1), { at: [x, 0, z] });
+    });
   });
 }
 
 /** A stack of firewood, logs lying along X. */
 export function woodpile(b: Builder, at: Vec3, len: number, rows = 4): void {
-  for (let r = 0; r < rows; r++) {
-    for (let i = 0; i < rows - r + 1; i++) {
-      b.log(0.11, len, tint(P.bark, (i + r) % 2 ? 0.04 : -0.02), { at: [at[0], at[1] + r * 0.19, at[2] - (rows - r) * 0.11 + i * 0.22], segs: 5 });
+  return b.loose(() => {
+    for (let r = 0; r < rows; r++) {
+      for (let i = 0; i < rows - r + 1; i++) {
+        b.log(0.11, len, tint(P.bark, (i + r) % 2 ? 0.04 : -0.02), { at: [at[0], at[1] + r * 0.19, at[2] - (rows - r) * 0.11 + i * 0.22], segs: 5 });
+      }
     }
-  }
+  });
 }
 
 /** Simple four-legged ground-hugging squash or pumpkin leaf mass with a fruit or two. */
 export function squash(b: Builder, at: Vec3, s: number, fruit: number): void {
-  b.blob(0.42 * s, P.leafDark, { at: [at[0], at[1] + 0.12 * s, at[2]], stretch: [1.5, 0.45, 1.2], detail: 0 });
-  b.sphere(0.15 * s, fruit, { at: [at[0] + 0.3 * s, at[1] + 0.12 * s, at[2] + 0.2 * s], segs: 5 });
+  return b.lasting(() => {
+    b.blob(0.42 * s, P.leafDark, { at: [at[0], at[1] + 0.12 * s, at[2]], stretch: [1.5, 0.45, 1.2], detail: 0 });
+    b.sphere(0.15 * s, fruit, { at: [at[0] + 0.3 * s, at[1] + 0.12 * s, at[2] + 0.2 * s], segs: 5 });
+  });
 }
 
 /**
@@ -278,30 +288,32 @@ export function squash(b: Builder, at: Vec3, s: number, fruit: number): void {
  * unevenness (so it reads as a crop, not a slab) and sides down to the ground.
  */
 export function cropField(b: Builder, x0: number, x1: number, z0: number, z1: number, h: number, color: number, cell = 0.7): void {
-  const nx = Math.max(1, Math.round((x1 - x0) / cell));
-  const nz = Math.max(1, Math.round((z1 - z0) / cell));
-  const H: number[][] = [];
-  for (let i = 0; i <= nx; i++) {
-    H.push([]);
-    for (let j = 0; j <= nz; j++) H[i].push(h + b.range(-0.13, 0.13));
-  }
-  const X = (i: number) => x0 + ((x1 - x0) * i) / nx;
-  const Z = (j: number) => z0 + ((z1 - z0) * j) / nz;
-  const top: number[] = [];
-  for (let i = 0; i < nx; i++) {
-    for (let j = 0; j < nz; j++) quad(top, [X(i), H[i][j], Z(j)], [X(i), H[i][j + 1], Z(j + 1)], [X(i + 1), H[i + 1][j + 1], Z(j + 1)], [X(i + 1), H[i + 1][j], Z(j)]);
-  }
-  soup(b, top, color);
-  const side: number[] = [];
-  for (let i = 0; i < nx; i++) {
-    quad(side, [X(i), 0, z0], [X(i + 1), 0, z0], [X(i + 1), H[i + 1][0], z0], [X(i), H[i][0], z0]);
-    quad(side, [X(i), 0, z1], [X(i + 1), 0, z1], [X(i + 1), H[i + 1][nz], z1], [X(i), H[i][nz], z1]);
-  }
-  for (let j = 0; j < nz; j++) {
-    quad(side, [x0, 0, Z(j)], [x0, 0, Z(j + 1)], [x0, H[0][j + 1], Z(j + 1)], [x0, H[0][j], Z(j)]);
-    quad(side, [x1, 0, Z(j)], [x1, 0, Z(j + 1)], [x1, H[nx][j + 1], Z(j + 1)], [x1, H[nx][j], Z(j)]);
-  }
-  soup(b, side, tint(color, -0.08));
+  return b.lasting(() => {
+    const nx = Math.max(1, Math.round((x1 - x0) / cell));
+    const nz = Math.max(1, Math.round((z1 - z0) / cell));
+    const H: number[][] = [];
+    for (let i = 0; i <= nx; i++) {
+      H.push([]);
+      for (let j = 0; j <= nz; j++) H[i].push(h + b.range(-0.13, 0.13));
+    }
+    const X = (i: number) => x0 + ((x1 - x0) * i) / nx;
+    const Z = (j: number) => z0 + ((z1 - z0) * j) / nz;
+    const top: number[] = [];
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < nz; j++) quad(top, [X(i), H[i][j], Z(j)], [X(i), H[i][j + 1], Z(j + 1)], [X(i + 1), H[i + 1][j + 1], Z(j + 1)], [X(i + 1), H[i + 1][j], Z(j)]);
+    }
+    soup(b, top, color);
+    const side: number[] = [];
+    for (let i = 0; i < nx; i++) {
+      quad(side, [X(i), 0, z0], [X(i + 1), 0, z0], [X(i + 1), H[i + 1][0], z0], [X(i), H[i][0], z0]);
+      quad(side, [X(i), 0, z1], [X(i + 1), 0, z1], [X(i + 1), H[i + 1][nz], z1], [X(i), H[i][nz], z1]);
+    }
+    for (let j = 0; j < nz; j++) {
+      quad(side, [x0, 0, Z(j)], [x0, 0, Z(j + 1)], [x0, H[0][j + 1], Z(j + 1)], [x0, H[0][j], Z(j)]);
+      quad(side, [x1, 0, Z(j)], [x1, 0, Z(j + 1)], [x1, H[nx][j + 1], Z(j + 1)], [x1, H[nx][j], Z(j)]);
+    }
+    soup(b, side, tint(color, -0.08));
+  });
 }
 
 /**
@@ -366,14 +378,16 @@ export function gambrel(
 
 /** A ten-gallon milk can, upright or upside down on a rack. */
 export function milkCan(b: Builder, at: Vec3, down = false): void {
-  const c = P.aluminium;
-  if (!down) {
-    b.cyl(0.17, 0.48, c, { at, segs: 8 });
-    b.cyl(0.17, 0.12, c, { at: [at[0], at[1] + 0.48, at[2]], rTop: 0.09, segs: 8 });
-    b.cyl(0.1, 0.1, tint(c, -0.06), { at: [at[0], at[1] + 0.6, at[2]], segs: 8 });
-  } else {
-    b.cyl(0.1, 0.1, tint(c, -0.06), { at, segs: 8 });
-    b.cyl(0.09, 0.12, c, { at: [at[0], at[1] + 0.1, at[2]], rTop: 0.17, segs: 8 });
-    b.cyl(0.17, 0.48, c, { at: [at[0], at[1] + 0.22, at[2]], segs: 8 });
-  }
+  return b.loose(() => {
+    const c = P.aluminium;
+    if (!down) {
+      b.cyl(0.17, 0.48, c, { at, segs: 8 });
+      b.cyl(0.17, 0.12, c, { at: [at[0], at[1] + 0.48, at[2]], rTop: 0.09, segs: 8 });
+      b.cyl(0.1, 0.1, tint(c, -0.06), { at: [at[0], at[1] + 0.6, at[2]], segs: 8 });
+    } else {
+      b.cyl(0.1, 0.1, tint(c, -0.06), { at, segs: 8 });
+      b.cyl(0.09, 0.12, c, { at: [at[0], at[1] + 0.1, at[2]], rTop: 0.17, segs: 8 });
+      b.cyl(0.17, 0.48, c, { at: [at[0], at[1] + 0.22, at[2]], segs: 8 });
+    }
+  });
 }

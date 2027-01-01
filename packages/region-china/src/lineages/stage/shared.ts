@@ -98,23 +98,27 @@ export function plaque(b: Builder, at: Vec3, facing: Side, w: number, h: number,
 
 /** A cloth banner hanging from a pole with a cross-arm: `h` the pole, the cloth hanging toward +X of the frame turned `rotY`. */
 export function banner(b: Builder, at: Vec3, h: number, cloth: number, o: { rotY?: number; w?: number; len?: number; pole?: number } = {}): void {
-  const w = o.w ?? 0.7;
-  const len = o.len ?? h * 0.45;
-  b.group({ at, rotY: o.rotY ?? 0 }, () => {
-    b.cyl(0.07, h, o.pole ?? P.bamboo, { segs: 5, rTop: 0.05 });
-    b.box(w + 0.25, 0.06, 0.06, o.pole ?? P.bamboo, { at: [w / 2, h - 0.25, 0] });
-    b.box(w, len, 0.03, cloth, { at: [w / 2 + 0.05, h - 0.3 - len, 0] });
-    // a notched tail
-    b.extrude([[-w / 2, 0], [w / 2, 0], [w / 2, -0.4], [0, -0.15], [-w / 2, -0.4]], 0.03, cloth, { at: [w / 2 + 0.05, h - 0.3 - len, 0] });
+  return b.loose(() => {
+    const w = o.w ?? 0.7;
+    const len = o.len ?? h * 0.45;
+    b.group({ at, rotY: o.rotY ?? 0 }, () => {
+      b.cyl(0.07, h, o.pole ?? P.bamboo, { segs: 5, rTop: 0.05 });
+      b.box(w + 0.25, 0.06, 0.06, o.pole ?? P.bamboo, { at: [w / 2, h - 0.25, 0] });
+      b.box(w, len, 0.03, cloth, { at: [w / 2 + 0.05, h - 0.3 - len, 0] });
+      // a notched tail
+      b.extrude([[-w / 2, 0], [w / 2, 0], [w / 2, -0.4], [0, -0.15], [-w / 2, -0.4]], 0.03, cloth, { at: [w / 2 + 0.05, h - 0.3 - len, 0] });
+    });
   });
 }
 
 /** A paper lantern hung at `at` (its bottom): warm, dim and few before electricity. */
 export function lantern(b: Builder, at: Vec3, r = 0.22, pool = 3.0): void {
-  b.cyl(r, r * 1.6, P.windowLit, { at, segs: 6, rTop: r });
-  b.cyl(r * 0.6, 0.06, P.lacquerBlack, { at: [at[0], at[1] + r * 1.6, at[2]], segs: 6 });
-  b.cyl(r * 0.6, 0.06, P.lacquerBlack, { at: [at[0], at[1] - 0.06, at[2]], segs: 6 });
-  if (pool > 0) b.light([at[0], 0, at[2]], pool, 0xffb468);
+  return b.loose(() => {
+    b.cyl(r, r * 1.6, P.windowLit, { at, segs: 6, rTop: r });
+    b.cyl(r * 0.6, 0.06, P.lacquerBlack, { at: [at[0], at[1] + r * 1.6, at[2]], segs: 6 });
+    b.cyl(r * 0.6, 0.06, P.lacquerBlack, { at: [at[0], at[1] - 0.06, at[2]], segs: 6 });
+    if (pool > 0) b.light([at[0], 0, at[2]], pool, 0xffb468);
+  });
 }
 
 /** A five-pointed star of radius r, standing on a surface facing `facing`, its centre at `at`. */
@@ -144,12 +148,14 @@ export function roofSeat(bandTop: number, rise: number, sag: number, halfSpan: n
 
 /** Rows of benches along X, `n` rows stepping back from z0 toward z1 and up by `step` each row. */
 export function benches(b: Builder, x: number, w: number, z0: number, z1: number, n: number, y0: number, step: number, color: number): void {
-  for (let i = 0; i < n; i++) {
-    const z = z0 + ((z1 - z0) * (i + 0.5)) / n;
-    const y = y0 + i * step;
-    b.box(w, 0.08, 0.36, color, { at: [x, y + 0.42, z], jitter: false });
-    b.sym((s) => b.box(0.08, 0.42, 0.3, tint(color, -0.1), { at: [x + s * (w / 2 - 0.2), y, z], jitter: false }));
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      const z = z0 + ((z1 - z0) * (i + 0.5)) / n;
+      const y = y0 + i * step;
+      b.box(w, 0.08, 0.36, color, { at: [x, y + 0.42, z], jitter: false });
+      b.sym((s) => b.box(0.08, 0.42, 0.3, tint(color, -0.1), { at: [x + s * (w / 2 - 0.2), y, z], jitter: false }));
+    }
+  });
 }
 
 /** A pair of round painted columns (or one) with a stone drum, quick. */
@@ -160,10 +166,12 @@ export function post(b: Builder, x: number, z: number, y: number, r: number, h: 
 
 /** A plain tree for courts and gardens: a camphor or an osmanthus. */
 export function roundTree(b: Builder, at: Vec3, h: number, color: number = P.leafDark): void {
-  b.group({ at }, () => {
-    b.cyl(h * 0.05, h * 0.45, P.bark, { segs: 5, rTop: h * 0.03 });
-    b.blob(h * 0.3, color, { at: [0, h * 0.62, 0], stretch: [1.2, 0.85, 1.2] });
-    b.blob(h * 0.2, tint(color, 0.04), { at: [h * 0.18, h * 0.5, h * 0.08] });
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.cyl(h * 0.05, h * 0.45, P.bark, { segs: 5, rTop: h * 0.03 });
+      b.blob(h * 0.3, color, { at: [0, h * 0.62, 0], stretch: [1.2, 0.85, 1.2] });
+      b.blob(h * 0.2, tint(color, 0.04), { at: [h * 0.18, h * 0.5, h * 0.08] });
+    });
   });
 }
 
@@ -340,11 +348,13 @@ export function bulbs(b: Builder, p0: Vec3, p1: Vec3, n: number, size = 0.12): v
 
 /** A rickshaw parked with its shafts toward local +Z. */
 export function rickshaw(b: Builder, at: Vec3, rotY: number, hood: number = P.lacquerBlack): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => b.log(0.55, 0.06, P.lacquerBlack, { at: [s * 0.55, 0, 0], segs: 10 }));
-    b.box(0.9, 0.12, 0.7, P.lacquerBlack, { at: [0, 0.6, 0] });
-    b.box(0.9, 0.5, 0.12, P.lacquerBlack, { at: [0, 0.72, -0.35] });
-    b.box(0.95, 0.06, 0.75, hood, { at: [0, 1.22, -0.05], rot: [-0.25, 0, 0] });
-    b.sym((s) => b.beam([s * 0.4, 0.62, 0.3], [s * 0.4, 0.1, 2.0], 0.05, 0.05, P.tungOilWood));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => b.log(0.55, 0.06, P.lacquerBlack, { at: [s * 0.55, 0, 0], segs: 10 }));
+      b.box(0.9, 0.12, 0.7, P.lacquerBlack, { at: [0, 0.6, 0] });
+      b.box(0.9, 0.5, 0.12, P.lacquerBlack, { at: [0, 0.72, -0.35] });
+      b.box(0.95, 0.06, 0.75, hood, { at: [0, 1.22, -0.05], rot: [-0.25, 0, 0] });
+      b.sym((s) => b.beam([s * 0.4, 0.62, 0.3], [s * 0.4, 0.1, 2.0], 0.05, 0.05, P.tungOilWood));
+    });
   });
 }

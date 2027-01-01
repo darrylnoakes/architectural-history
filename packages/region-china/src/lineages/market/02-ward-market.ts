@@ -59,20 +59,22 @@ function shopRow(b: Builder, timber: number, plaster: number, tile: number, trad
     const w = xs[i + 1] - xs[i] - 0.4;
     b.box(w, 0.85, 0.5, tint(timber, 0.1), { at: [x - 0.3, base, D / 2 - 0.6] });
     const y = base + 0.85;
-    if (trade === 'cloth') {
-      for (let k = 0; k < 3; k++) b.box(0.7, 0.18, 0.4, b.pick([P.cream, P.doorRed, P.doorBlue, P.ochreWash, P.leaf]), { at: [x - 1.0 + k * 0.75, y, D / 2 - 0.6] });
-      b.box(w - 0.4, 1.4, 0.4, tint(timber, -0.05), { at: [x, base, -D / 2 + 0.5] });
-      for (let k = 0; k < 3; k++) b.box(w - 0.6, 0.2, 0.36, b.pick([P.cream, P.doorRed, P.doorBlue, P.ochreWash]), { at: [x, base + 1.45 + k * 0.32, -D / 2 + 0.5] });
-    } else if (trade === 'pottery') {
-      for (let k = 0; k < 3; k++) jar(b, [x - 0.9 + k * 0.8, y, D / 2 - 0.6], 0.5, b.pick([P.terracotta, P.greyBrick, P.cream, P.glazeGreen]));
-      for (let k = 0; k < 3; k++) jar(b, [x - 0.8 + k * 0.9, base, 0.2], 1.0, b.pick([P.terracotta, P.mud]));
-    } else if (trade === 'grain') {
-      for (let k = 0; k < 3; k++) basket(b, [x - 0.9 + k * 0.8, y, D / 2 - 0.6], b.pick([P.crop, P.sand, P.leafAutumn]), 0.28);
-      for (let k = 0; k < 2; k++) b.box(0.6, 0.7, 0.5, P.sand, { at: [x - 0.5 + k * 0.9, base, 0] });
-    } else {
-      for (let k = 0; k < 4; k++) jar(b, [x - 1.0 + k * 0.6, base, 0.4], 0.9, P.mud);
-      b.box(0.6, 0.12, 0.3, P.cream, { at: [x, y, D / 2 - 0.6] });
-    }
+    b.loose(() => {
+      if (trade === 'cloth') {
+        for (let k = 0; k < 3; k++) b.box(0.7, 0.18, 0.4, b.pick([P.cream, P.doorRed, P.doorBlue, P.ochreWash, P.leaf]), { at: [x - 1.0 + k * 0.75, y, D / 2 - 0.6] });
+        b.box(w - 0.4, 1.4, 0.4, tint(timber, -0.05), { at: [x, base, -D / 2 + 0.5] });
+        for (let k = 0; k < 3; k++) b.box(w - 0.6, 0.2, 0.36, b.pick([P.cream, P.doorRed, P.doorBlue, P.ochreWash]), { at: [x, base + 1.45 + k * 0.32, -D / 2 + 0.5] });
+      } else if (trade === 'pottery') {
+        for (let k = 0; k < 3; k++) jar(b, [x - 0.9 + k * 0.8, y, D / 2 - 0.6], 0.5, b.pick([P.terracotta, P.greyBrick, P.cream, P.glazeGreen]));
+        for (let k = 0; k < 3; k++) jar(b, [x - 0.8 + k * 0.9, base, 0.2], 1.0, b.pick([P.terracotta, P.mud]));
+      } else if (trade === 'grain') {
+        for (let k = 0; k < 3; k++) basket(b, [x - 0.9 + k * 0.8, y, D / 2 - 0.6], b.pick([P.crop, P.sand, P.leafAutumn]), 0.28);
+        for (let k = 0; k < 2; k++) b.box(0.6, 0.7, 0.5, P.sand, { at: [x - 0.5 + k * 0.9, base, 0] });
+      } else {
+        for (let k = 0; k < 4; k++) jar(b, [x - 1.0 + k * 0.6, base, 0.4], 0.9, P.mud);
+        b.box(0.6, 0.12, 0.3, P.cream, { at: [x, y, D / 2 - 0.6] });
+      }
+    });
   }
   if (trade === 'wine') banner(b, P.cream, P.lacquerBlack, [xs[3], base + colH - 0.7, D / 2 - 0.2], 1.6);
 }
@@ -148,16 +150,20 @@ export const wardMarket: BuildingDef = {
     });
 
     // ---- the drum on its stand and the gong on its frame, just inside the gate
-    b.group({ at: [-3.4, 0, WALL_Z - GD - 1.6] }, () => {
-      for (const s of [-1, 1]) b.box(0.14, 1.6, 0.14, timber, { at: [s * 0.62, 0, 0] });
-      b.box(1.4, 0.12, 0.2, timber, { at: [0, 0.9, 0] });
-      b.log(0.6, 0.85, P.lacquerRed, { at: [0, 0.95, 0], segs: 10, axis: 'z' });
-      b.log(0.55, 0.9, tint(P.cream, -0.1), { at: [0, 1.0, 0], segs: 10, axis: 'z' });
+    b.loose(() => {
+      b.group({ at: [-3.4, 0, WALL_Z - GD - 1.6] }, () => {
+        for (const s of [-1, 1]) b.box(0.14, 1.6, 0.14, timber, { at: [s * 0.62, 0, 0] });
+        b.box(1.4, 0.12, 0.2, timber, { at: [0, 0.9, 0] });
+        b.log(0.6, 0.85, P.lacquerRed, { at: [0, 0.95, 0], segs: 10, axis: 'z' });
+        b.log(0.55, 0.9, tint(P.cream, -0.1), { at: [0, 1.0, 0], segs: 10, axis: 'z' });
+      });
     });
-    b.group({ at: [3.4, 0, WALL_Z - GD - 1.6] }, () => {
-      for (const s of [-1, 1]) b.box(0.12, 2.2, 0.12, timber, { at: [s * 0.6, 0, 0] });
-      b.box(1.4, 0.12, 0.14, timber, { at: [0, 2.1, 0] });
-      b.cyl(0.45, 0.06, P.bronze, { at: [0, 1.55, 0], rot: [Math.PI / 2, 0, 0], segs: 10 });
+    b.loose(() => {
+      b.group({ at: [3.4, 0, WALL_Z - GD - 1.6] }, () => {
+        for (const s of [-1, 1]) b.box(0.12, 2.2, 0.12, timber, { at: [s * 0.6, 0, 0] });
+        b.box(1.4, 0.12, 0.14, timber, { at: [0, 2.1, 0] });
+        b.cyl(0.45, 0.06, P.bronze, { at: [0, 1.55, 0], rot: [Math.PI / 2, 0, 0], segs: 10 });
+      });
     });
 
     // ---- the two shop rows facing each other across the inner street, each of one trade
@@ -168,10 +174,12 @@ export const wardMarket: BuildingDef = {
     b.group({ at: [ROW_X + ROW_D / 2, 0, ROW_Z], rotY: -Math.PI / 2 }, () => shopRow(b, timber, plaster, tile, right));
 
     // ---- the yards behind the rows: storage jars, a well
-    for (const s of [-1, 1]) {
-      const x = s * 11.3;
-      for (let i = 0; i < 3; i++) jar(b, [x, 0, -7 + i * 1.2], 1.1, P.mud);
-    }
+    b.loose(() => {
+      for (const s of [-1, 1]) {
+        const x = s * 11.3;
+        for (let i = 0; i < 3; i++) jar(b, [x, 0, -7 + i * 1.2], 1.1, P.mud);
+      }
+    });
     b.cyl(0.6, 0.7, P.greyBrick, { at: [0, 0, -7.6], segs: 8 });
     b.box(1.6, 0.12, 0.12, timber, { at: [0, 1.6, -7.6] });
     for (const s of [-1, 1]) b.box(0.12, 1.7, 0.12, timber, { at: [s * 0.8, 0, -7.6] });

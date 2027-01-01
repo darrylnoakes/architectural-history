@@ -198,27 +198,33 @@ export function pond(b: Builder): void {
   }
   b.dig(pts, 1.0, { slope: 1.5, color: P.mud });
   b.cyl(r - 1.05, 0.04, P.water, { at: [x, -0.62, z], segs: 8, mat: 'glass', ...J });
-  for (const a of [0.4, 0.9, 1.5, 3.6, 4.1, 5.5]) {
-    const rr = r - 0.75;
-    b.cone(0.18, 1.1, P.reed, { at: [x + rr * Math.sin(a), -0.45, z + rr * Math.cos(a)], segs: 5, ...J });
-  }
+  b.lasting(() => {
+    for (const a of [0.4, 0.9, 1.5, 3.6, 4.1, 5.5]) {
+      const rr = r - 0.75;
+      b.cone(0.18, 1.1, P.reed, { at: [x + rr * Math.sin(a), -0.45, z + rr * Math.cos(a)], segs: 5, ...J });
+    }
+  });
 }
 
 /** The hedge along the road, with gaps for the garden wall and the farm track. */
 export function roadHedge(b: Builder): void {
-  const runs: [number, number][] = [
-    [-23, HOUSE.x - HOUSE.w / 2 - 0.1],
-    [HOUSE.x + HOUSE.w / 2 + 0.1, TRACK - 1.8],
-    [TRACK + 1.8, 23],
-  ];
-  for (const [x0, x1] of runs) b.box(x1 - x0, 1.45, 0.9, P.hedge, { at: [(x0 + x1) / 2, 0, ROAD_Z], ...J });
+  return b.lasting(() => {
+    const runs: [number, number][] = [
+      [-23, HOUSE.x - HOUSE.w / 2 - 0.1],
+      [HOUSE.x + HOUSE.w / 2 + 0.1, TRACK - 1.8],
+      [TRACK + 1.8, 23],
+    ];
+    for (const [x0, x1] of runs) b.box(x1 - x0, 1.45, 0.9, P.hedge, { at: [(x0 + x1) / 2, 0, ROAD_Z], ...J });
+  });
 }
 
 /** A hedge of hawthorn (quickthorn), the enclosure fence, between two points along X or Z. */
 export function quickset(b: Builder, x0: number, z0: number, x1: number, z1: number): void {
-  const len = Math.hypot(x1 - x0, z1 - z0);
-  b.group({ at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], rotY: Math.atan2(x1 - x0, z1 - z0) }, () => {
-    b.box(0.85, 1.4, len, tint(P.hedge, 0.02));
+  return b.lasting(() => {
+    const len = Math.hypot(x1 - x0, z1 - z0);
+    b.group({ at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], rotY: Math.atan2(x1 - x0, z1 - z0) }, () => {
+      b.box(0.85, 1.4, len, tint(P.hedge, 0.02));
+    });
   });
 }
 
@@ -239,19 +245,23 @@ export function roundRick(b: Builder, x: number, z: number, r = 1.9): void {
     b.cyl(0.12, 0.55, P.limestone, { at, segs: 4 });
     b.cyl(0.3, 0.1, P.limestone, { at: [at[0], 0.55, at[2]], segs: 5 });
   }
-  b.cyl(r, 2.45, P.crop, { at: [x, 0.65, z], rTop: r + 0.15, segs: 8 });
-  b.cone(r + 0.35, 2.0, P.thatch, { at: [x, 3.05, z], segs: 8 });
-  b.cyl(0.08, 0.5, P.oak, { at: [x, 4.95, z], segs: 4 });
+  b.loose(() => {
+    b.cyl(r, 2.45, P.crop, { at: [x, 0.65, z], rTop: r + 0.15, segs: 8 });
+    b.cone(r + 0.35, 2.0, P.thatch, { at: [x, 3.05, z], segs: 8 });
+    b.cyl(0.08, 0.5, P.oak, { at: [x, 4.95, z], segs: 4 });
+  });
 }
 
 /** A two-wheeled farm cart (a tumbril), shafts toward local +Z. */
 export function cart(b: Builder, at: Vec3, rotY: number, color: number = P.cedar): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.5, 0.7, 2.4, color, { at: [0, 0.75, -0.3] });
-    b.box(1.3, 0.05, 2.2, tint(color, -0.15), { at: [0, 1.42, -0.3] });
-    for (const s of [-1, 1]) {
-      b.log(0.65, 0.12, P.oakDark, { at: [s * 0.85, 0.0, -0.3], segs: 10 });
-      b.beam([s * 0.5, 0.95, 0.9], [s * 0.45, 0.5, 2.6], 0.08, 0.08, P.oak);
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.5, 0.7, 2.4, color, { at: [0, 0.75, -0.3] });
+      b.box(1.3, 0.05, 2.2, tint(color, -0.15), { at: [0, 1.42, -0.3] });
+      for (const s of [-1, 1]) {
+        b.log(0.65, 0.12, P.oakDark, { at: [s * 0.85, 0.0, -0.3], segs: 10 });
+        b.beam([s * 0.5, 0.95, 0.9], [s * 0.45, 0.5, 2.6], 0.08, 0.08, P.oak);
+      }
+    });
   });
 }

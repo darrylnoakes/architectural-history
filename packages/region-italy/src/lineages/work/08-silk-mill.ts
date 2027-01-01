@@ -147,7 +147,7 @@ export const silkMill: BuildingDef = {
     b.box(11.9, 0.18, 0.7, P.coppi, { at: [11.65, 2.6, 10.4] });
     b.sym((s) => b.box(0.7, 3.2, 0.7, stone, { at: [3.5 + s * 2.3, 0, 10.4] }));
     for (const x of [-14, -6.5]) b.tree(5, { at: [x, 0, 7.2], kind: 'round', color: P.leafDark });
-    for (let i = 0; i < 4; i++) b.box(0.8, 0.6, 0.8, P.cream, { at: [7 + (i % 2) * 0.9, Math.floor(i / 2) * 0.6, 4.5] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.8, 0.6, 0.8, P.cream, { at: [7 + (i % 2) * 0.9, Math.floor(i / 2) * 0.6, 4.5] }); });
     b.tree(9.5, { at: [16.5, 0, 6], kind: 'cypress' });
 
     b.collider(W, D, { at: [x0, 0, z0] });
@@ -169,7 +169,7 @@ export const silkMill: BuildingDef = {
       b.box(bw, 0.12, D, tint(P.paving, -0.05), { at: [bx, 0, z0] });
       throwingMachine(b, bx, z0, 2.9, 3 * fl - 0.4, 4);
       // the top floor: reeling and storage, a stair, bales of silk
-      for (let i = 0; i < 3; i++) b.box(0.9, 0.7, 0.9, P.cream, { at: [bx - 1.5 + i * 1.1, 3 * fl + 0.3, z0 + 2.0] });
+      b.loose(() => { for (let i = 0; i < 3; i++) b.box(0.9, 0.7, 0.9, P.cream, { at: [bx - 1.5 + i * 1.1, 3 * fl + 0.3, z0 + 2.0] }); });
       b.stairs(1.0, fl, 3.0, 9, timber, { at: [cutX + 0.8, 3 * fl - fl, z0 - 2.6], rotY: -Math.PI / 2 });
     } else {
       // as it really stood: the bay closed like the rest of the block

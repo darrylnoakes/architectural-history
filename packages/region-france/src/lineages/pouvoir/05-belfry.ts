@@ -31,9 +31,11 @@ export const belfryDef: BuildingDef = {
       [6, 14, 0x6f8ea6],
       [12, 15, P.cream],
     ] as [number, number, number][]) {
-      b.box(2.6, 0.9, 1.4, P.oak, { at: [x, 0, z] });
-      for (const s of [-1, 1]) b.box(0.12, 2.3, 0.12, P.oak, { at: [x + s * 1.2, 0, z - 0.6] });
-      b.box(2.9, 0.06, 2.0, c, { at: [x, 2.3, z], rot: [0.25, 0, 0] });
+      b.loose(() => {
+        b.box(2.6, 0.9, 1.4, P.oak, { at: [x, 0, z] });
+        for (const s of [-1, 1]) b.box(0.12, 2.3, 0.12, P.oak, { at: [x + s * 1.2, 0, z - 0.6] });
+        b.box(2.9, 0.06, 2.0, c, { at: [x, 2.3, z], rot: [0.25, 0, 0] });
+      });
       b.collider(2.6, 1.4, { at: [x, 0, z] });
     }
     b.cyl(0.9, 0.9, mix(P.pierreBlonde, P.rubble, 0.4), { at: [-8, 0, 12], segs: 8 });

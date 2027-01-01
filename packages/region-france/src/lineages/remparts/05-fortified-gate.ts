@@ -43,10 +43,12 @@ function boulevard(b: Builder): void {
       }
       // a light gun (veuglaire) on its wooden bed, behind the parapet
       const a = s * 0.95;
-      b.group({ at: [Math.sin(a) * (RO - 1.6), BH, Math.cos(a) * (RO - 1.6)], rotY: a }, () => {
-        b.box(0.7, 0.35, 1.7, mix(P.oak, P.oakDark, 0.4), { at: [0, 0, -0.1] });
-        b.log(0.17, 1.6, P.iron, { at: [0, 0.3, 0.1], axis: 'z', segs: 8 });
-        b.log(0.22, 0.5, P.iron, { at: [0, 0.25, -0.6], axis: 'z', segs: 8 }); // the powder chamber
+      b.loose(() => {
+        b.group({ at: [Math.sin(a) * (RO - 1.6), BH, Math.cos(a) * (RO - 1.6)], rotY: a }, () => {
+          b.box(0.7, 0.35, 1.7, mix(P.oak, P.oakDark, 0.4), { at: [0, 0, -0.1] });
+          b.log(0.17, 1.6, P.iron, { at: [0, 0.3, 0.1], axis: 'z', segs: 8 });
+          b.log(0.22, 0.5, P.iron, { at: [0, 0.25, -0.6], axis: 'z', segs: 8 }); // the powder chamber
+        });
       });
     });
   }

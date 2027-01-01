@@ -81,13 +81,15 @@ export const hiddenChurch: BuildingDef = {
       b.box(W - 1.4, 0.2, gd, P.palmLog, { at: [CXh, 3, gz + gd / 2], jitter: false });
       for (const x of xs) b.lattice(3.8, 1.35, wood, { at: [x, 3.2, gz - 0.62], facing: '-z', pattern: 'diamond', cells: [9, 3], backing: null });
       // mats, a lectern, hanging lamps
-      b.box(4.2, 0.04, 6.6, P.reedMat, { at: [CXh, 0.05, -2.4], jitter: false });
-      b.box(0.6, 1.2, 0.5, wood, { at: [CXh + 1.5, 0.05, -5], jitter: false });
-      for (const x of xs) {
-        b.cyl(0.14, 0.24, P.windowLit, { at: [x, 2.9, sz + 0.7], segs: 6, rTop: 0.2, jitter: false });
-        b.box(0.03, 2.4, 0.03, wood, { at: [x, 3.1, sz + 0.7], jitter: false });
-        b.light([x, 0.1, sz + 1.2], 2.4, 0xffb060);
-      }
+      b.loose(() => b.box(4.2, 0.04, 6.6, P.reedMat, { at: [CXh, 0.05, -2.4], jitter: false }));
+      b.loose(() => b.box(0.6, 1.2, 0.5, wood, { at: [CXh + 1.5, 0.05, -5], jitter: false }));
+      b.loose(() => {
+        for (const x of xs) {
+          b.cyl(0.14, 0.24, P.windowLit, { at: [x, 2.9, sz + 0.7], segs: 6, rTop: 0.2, jitter: false });
+          b.box(0.03, 2.4, 0.03, wood, { at: [x, 3.1, sz + 0.7], jitter: false });
+          b.light([x, 0.1, sz + 1.2], 2.4, 0xffb060);
+        }
+      });
     }
 
     // ---- the rooms along the side: baptistery at the east, then the stair to the gallery and the priest's room
@@ -127,10 +129,10 @@ export const hiddenChurch: BuildingDef = {
     b.lathe([[0.7, 0], [0.66, 0.65], [0.46, 0.65], [0.45, 0.15]], P.thebanLimestone, { at: [2.6, 0, 10.2], segs: 9, jitter: false });
     waterJars(b, [5, 0, 11.4], Math.PI, { kind: 'zir', n: 2 });
     b.box(4.4, 0.42, 0.5, white, { at: [-6.4, 0, 11.5], jitter: false });
-    b.cyl(0.08, 2.8, P.bark, { at: [1.2, 0, 8], segs: 5, jitter: false });
-    b.blob(1.1, P.leaf, { at: [1.3, 3, 8.3], stretch: [1.7, 0.4, 0.9], jitter: false });
-    b.box(0.2, 0.26, 0.2, P.windowLit, { at: [CXh + 1.5, 2.2, zf + 0.12], jitter: false });
-    b.box(0.2, 0.28, 0.2, P.windowLit, { at: [dx + 1.15, 2.3, zl + 0.14], jitter: false });
+    b.lasting(() => b.cyl(0.08, 2.8, P.bark, { at: [1.2, 0, 8], segs: 5, jitter: false }));
+    b.lasting(() => b.blob(1.1, P.leaf, { at: [1.3, 3, 8.3], stretch: [1.7, 0.4, 0.9], jitter: false }));
+    b.loose(() => b.box(0.2, 0.26, 0.2, P.windowLit, { at: [CXh + 1.5, 2.2, zf + 0.12], jitter: false }));
+    b.loose(() => b.box(0.2, 0.28, 0.2, P.windowLit, { at: [dx + 1.15, 2.3, zl + 0.14], jitter: false }));
     b.light([dx + 0.4, 0.05, zl + 0.9], 2, 0xffa850);
     b.light([CXh + 1.2, 0.06, zf + 1.1], 2.4, 0xffa850);
 

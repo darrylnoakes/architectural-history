@@ -271,7 +271,7 @@ export function hedge(b: Builder, L: Layout) {
   run(-WX + 0.4, ZB + 0.3, WX - 0.4, ZB + 0.3);
   b.sym((s) => run(s * (WX - 0.2), ZB + 0.8, s * (WX - 0.2), ZF - 0.8));
   for (const [x0, x1] of frontRuns(L.gates, 2.7)) run(x0 + 0.4, ZF - 0.3, x1 - 0.4, ZF - 0.3);
-  T.add(b, mix(P.olive, P.hedge, 0.55));
+  b.lasting(() => T.add(b, mix(P.olive, P.hedge, 0.55)));
   E.add(b, P.earth);
 }
 
@@ -295,11 +295,13 @@ export function grounds(b: Builder, L: Layout, o: { lawn: number; drive: number;
 
 /** A mango: a short trunk under a dense, dark, round crown. About 170 triangles. */
 export function mangoTree(b: Builder, h: number, at: Vec3, seed: number) {
-  b.group({ at, rotY: seed }, () => {
-    b.cyl(h * 0.045, h * 0.4, P.bark, { segs: 5, rTop: h * 0.035, ...Q });
-    b.blob(h * 0.34, P.leafDark, { at: [0, h * 0.62, 0], stretch: [1.2, 0.95, 1.2], ...Q });
-    b.blob(h * 0.24, tint(P.leafDark, 0.03), { at: [h * 0.24, h * 0.5, h * 0.1], detail: 0, ...Q });
-    b.blob(h * 0.24, tint(P.leafDark, -0.02), { at: [-h * 0.2, h * 0.48, -h * 0.16], detail: 0, ...Q });
+  return b.lasting(() => {
+    b.group({ at, rotY: seed }, () => {
+      b.cyl(h * 0.045, h * 0.4, P.bark, { segs: 5, rTop: h * 0.035, ...Q });
+      b.blob(h * 0.34, P.leafDark, { at: [0, h * 0.62, 0], stretch: [1.2, 0.95, 1.2], ...Q });
+      b.blob(h * 0.24, tint(P.leafDark, 0.03), { at: [h * 0.24, h * 0.5, h * 0.1], detail: 0, ...Q });
+      b.blob(h * 0.24, tint(P.leafDark, -0.02), { at: [-h * 0.2, h * 0.48, -h * 0.16], detail: 0, ...Q });
+    });
   });
 }
 
@@ -356,8 +358,10 @@ export function cookhouse(b: Builder, at: Vec3, o: { roof: LineRoof; wall: numbe
     panes(b, [{ x: -1.6, y: 0, z: d / 2, w: 1.1, h: 2.0, f: '+z' }, { x: 1.4, y: 1.0, z: d / 2, w: 0.9, h: 0.9, f: '+z' }], o.door, 0.05);
     if (o.roof !== 'thatch') b.chimney(0.7, h + 2.2, 0.7, o.wall, { at: [w / 2 - 0.9, 0, -d / 2 - 0.2] });
     b.box(1.5, 0.75, 0.6, P.gobarPlaster, { at: [1.3, 0, d / 2 + 0.6], ...Q });
-    b.box(0.5, 0.1, 0.3, P.saffron, { at: [1.3, 0.72, d / 2 + 0.65], glow: true, ...Q });
-    b.light([1.3, 0, d / 2 + 1], 3, 0xffa050);
+    b.loose(() => {
+      b.box(0.5, 0.1, 0.3, P.saffron, { at: [1.3, 0.72, d / 2 + 0.65], glow: true, ...Q });
+      b.light([1.3, 0, d / 2 + 1], 3, 0xffa050);
+    });
     b.collider(w, d, inGroup(at, o.rotY));
   });
 }
@@ -381,12 +385,14 @@ export function stable(b: Builder, n: number, at: Vec3, o: { roof: LineRoof; wal
 
 /** A saddle horse, plainly blocked out; its nose is toward local +Z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    b.box(0.46, 0.56, 1.45, color, { at: [0, 0.85, 0], ...Q });
-    b.beam([0, 1.25, 0.6], [0, 1.85, 1.0], 0.24, 0.38, color, Q);
-    b.beam([0, 1.85, 0.9], [0, 1.62, 1.42], 0.2, 0.24, color, Q);
-    for (const x of [-0.15, 0.15]) for (const z of [-0.58, 0.58]) b.box(0.13, 0.88, 0.15, tint(color, -0.05), { at: [x, 0, z], ...Q });
-    b.beam([0, 1.35, -0.72], [0, 0.7, -0.9], 0.1, 0.1, tint(color, -0.12), Q);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.46, 0.56, 1.45, color, { at: [0, 0.85, 0], ...Q });
+      b.beam([0, 1.25, 0.6], [0, 1.85, 1.0], 0.24, 0.38, color, Q);
+      b.beam([0, 1.85, 0.9], [0, 1.62, 1.42], 0.2, 0.24, color, Q);
+      for (const x of [-0.15, 0.15]) for (const z of [-0.58, 0.58]) b.box(0.13, 0.88, 0.15, tint(color, -0.05), { at: [x, 0, z], ...Q });
+      b.beam([0, 1.35, -0.72], [0, 0.7, -0.9], 0.1, 0.1, tint(color, -0.12), Q);
+    });
   });
 }
 
@@ -406,19 +412,23 @@ export function well(b: Builder, at: Vec3, stone: number, frame: number) {
 
 /** A row of flower pots: canna, crotons and the rest. */
 export function pots(b: Builder, list: [number, number, number][], flower: number, pot: number = P.terracotta) {
-  for (const [x, y, z] of list) {
-    b.cyl(0.17, 0.3, pot, { at: [x, y, z], rTop: 0.24, segs: 6, ...Q });
-    b.cone(0.3, 0.75, P.leaf, { at: [x, y + 0.28, z], segs: 5, ...Q });
-    b.box(0.17, 0.17, 0.17, flower, { at: [x, y + 0.92, z], ...Q });
-  }
+  return b.loose(() => {
+    for (const [x, y, z] of list) {
+      b.cyl(0.17, 0.3, pot, { at: [x, y, z], rTop: 0.24, segs: 6, ...Q });
+      b.cone(0.3, 0.75, P.leaf, { at: [x, y + 0.28, z], segs: 5, ...Q });
+      b.box(0.17, 0.17, 0.17, flower, { at: [x, y + 0.92, z], ...Q });
+    }
+  });
 }
 
 /** A long cane chair for the veranda. */
 export function longChair(b: Builder, at: Vec3, rotY: number) {
-  b.group({ at, rotY }, () => {
-    b.box(0.65, 0.08, 1.3, P.reed, { at: [0, 0.36, 0.15], ...Q });
-    b.beam([0, 0.4, -0.45], [0, 1.05, -0.85], 0.65, 0.07, P.reed, Q);
-    b.sym((s) => b.box(0.08, 0.6, 1.0, P.bark, { at: [s * 0.36, 0, -0.1], ...Q }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.65, 0.08, 1.3, P.reed, { at: [0, 0.36, 0.15], ...Q });
+      b.beam([0, 0.4, -0.45], [0, 1.05, -0.85], 0.65, 0.07, P.reed, Q);
+      b.sym((s) => b.box(0.08, 0.6, 1.0, P.bark, { at: [s * 0.36, 0, -0.1], ...Q }));
+    });
   });
 }
 
@@ -431,7 +441,9 @@ export function acUnit(b: Builder, x: number, y: number, z: number, f: Side) {
 
 /** The tall narrow mast trees (called ashoka in the nurseries) that line every gate after about 1980. */
 export function mastTree(b: Builder, h: number, at: Vec3) {
-  b.cyl(0.09, h * 0.25, P.bark, { at, segs: 4, ...Q });
-  b.cyl(h * 0.1, h * 0.45, P.leafDark, { at: [at[0], at[1] + h * 0.18, at[2]], rTop: h * 0.085, segs: 6, ...Q });
-  b.cone(h * 0.085, h * 0.4, P.leafDark, { at: [at[0], at[1] + h * 0.63, at[2]], segs: 6, ...Q });
+  return b.lasting(() => {
+    b.cyl(0.09, h * 0.25, P.bark, { at, segs: 4, ...Q });
+    b.cyl(h * 0.1, h * 0.45, P.leafDark, { at: [at[0], at[1] + h * 0.18, at[2]], rTop: h * 0.085, segs: 6, ...Q });
+    b.cone(h * 0.085, h * 0.4, P.leafDark, { at: [at[0], at[1] + h * 0.63, at[2]], segs: 6, ...Q });
+  });
 }

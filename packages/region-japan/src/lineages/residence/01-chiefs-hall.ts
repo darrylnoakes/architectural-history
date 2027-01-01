@@ -77,12 +77,14 @@ export const chiefsHall: BuildingDef = {
     // the square: a fire pit, jars and sheaves of rice drying on a rack
     b.cyl(0.95, 0.12, P.ishigaki, { at: [4.5, 0, 3], segs: 9 });
     b.cyl(0.7, 0.05, P.black, { at: [4.5, 0.1, 3], segs: 8, jitter: false });
-    const jar = (x: number, z: number, k: number) => b.lathe([[0.08 * k, 0], [0.32 * k, 0.36 * k], [0.2 * k, 0.66 * k], [0.27 * k, 0.78 * k], [0.18 * k, 0.76 * k]], P.haniwa, { at: [x, 0, z], segs: 7 });
+    const jar = (x: number, z: number, k: number) => b.loose(() => b.lathe([[0.08 * k, 0], [0.32 * k, 0.36 * k], [0.2 * k, 0.66 * k], [0.27 * k, 0.78 * k], [0.18 * k, 0.76 * k]], P.haniwa, { at: [x, 0, z], segs: 7 }));
     jar(6.6, 2.2, 1.1); jar(7.3, 3.0, 0.9); jar(6.7, 3.8, 0.8); jar(-3.8, -6.2, 1);
     const rack = (x: number, z: number, len: number) => {
-      for (const s of [-1, 1]) for (const e of [-1, 1]) b.beam([x + e * 0.35, 0, z + s * len / 2], [x - e * 0.05, 1.7, z + s * len / 2], 0.08, 0.08, post);
-      b.box(0.09, 0.09, len + 0.5, post, { at: [x, 1.5, z] });
-      b.extrude([[-0.38, 0], [0.38, 0], [0.12, 1.05], [-0.12, 1.05]], len - 0.3, P.paddyStubble, { at: [x, 0.62, z] });
+      return b.loose(() => {
+        for (const s of [-1, 1]) for (const e of [-1, 1]) b.beam([x + e * 0.35, 0, z + s * len / 2], [x - e * 0.05, 1.7, z + s * len / 2], 0.08, 0.08, post);
+        b.box(0.09, 0.09, len + 0.5, post, { at: [x, 1.5, z] });
+        b.extrude([[-0.38, 0], [0.38, 0], [0.12, 1.05], [-0.12, 1.05]], len - 0.3, P.paddyStubble, { at: [x, 0.62, z] });
+      });
     };
     rack(14.4, 4, 5); rack(14.4, 11.5, 5);
     b.tree(6.5, { at: [15, 0, -14.5], color: P.leafDark });

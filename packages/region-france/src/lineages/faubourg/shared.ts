@@ -152,12 +152,14 @@ export function paling(b: Builder, p0: [number, number], p1: [number, number], o
 
 /** Rows of vegetables in a garden bed: low green ridges along X. */
 export function vegBed(b: Builder, w: number, d: number, at: [number, number], o: { rows?: number; color?: number } = {}): void {
-  patch(b, w, d, P.soil, at, 0.06);
-  const n = o.rows ?? Math.max(2, Math.round(d / 0.6));
-  for (let i = 0; i < n; i++) {
-    const z = at[1] - d / 2 + (d * (i + 0.5)) / n;
-    b.box(w - 0.4, 0.22, 0.25, o.color ?? (i % 3 === 2 ? P.leafAutumn : P.leaf), { at: [at[0], 0.06, z] });
-  }
+  return b.lasting(() => {
+    patch(b, w, d, P.soil, at, 0.06);
+    const n = o.rows ?? Math.max(2, Math.round(d / 0.6));
+    for (let i = 0; i < n; i++) {
+      const z = at[1] - d / 2 + (d * (i + 0.5)) / n;
+      b.box(w - 0.4, 0.22, 0.25, o.color ?? (i % 3 === 2 ? P.leafAutumn : P.leaf), { at: [at[0], 0.06, z] });
+    }
+  });
 }
 
 /** A storage pit with a clay lip, its lid of wicker and daub half pulled aside. */
@@ -187,23 +189,27 @@ export function granary(b: Builder, x: number, z: number, w: number, d: number, 
 
 /** A rough heap of stuff (firewood, dung, manure, sand): a squashed blob. */
 export function heap(b: Builder, x: number, z: number, r: number, color: number): void {
-  b.blob(r, color, { at: [x, 0, z], stretch: [1.4, 0.5, 1], detail: 0 });
+  return b.loose(() => {
+    b.blob(r, color, { at: [x, 0, z], stretch: [1.4, 0.5, 1], detail: 0 });
+  });
 }
 
 /** A washing line from p0 to p1 with `n` garments pegged on it. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n: number): void {
-  b.beam(p0, p1, 0.02, 0.02, P.oakSilver, { jitter: false });
-  const cols = [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.voletBleu, P.white, P.cladRed];
-  const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2);
-    const x = p0[0] + (p1[0] - p0[0]) * t;
-    const y = p0[1] + (p1[1] - p0[1]) * t;
-    const z = p0[2] + (p1[2] - p0[2]) * t;
-    const w = b.range(0.4, 0.75);
-    const h = b.range(0.45, 0.85);
-    b.box(w, h, 0.03, b.pick(cols), { at: [x, y - h, z], rotY: yaw });
-  }
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.oakSilver, { jitter: false });
+    const cols = [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.voletBleu, P.white, P.cladRed];
+    const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.2);
+      const x = p0[0] + (p1[0] - p0[0]) * t;
+      const y = p0[1] + (p1[1] - p0[1]) * t;
+      const z = p0[2] + (p1[2] - p0[2]) * t;
+      const w = b.range(0.4, 0.75);
+      const h = b.range(0.45, 0.85);
+      b.box(w, h, 0.03, b.pick(cols), { at: [x, y - h, z], rotY: yaw });
+    }
+  });
 }
 
 /** An iron railing from p0 to p1 (top rail, bottom rail, uprights every `gap` metres), `h` tall. */

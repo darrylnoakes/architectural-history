@@ -91,7 +91,7 @@ export const kushanTank: BuildingDef = {
     const beds: Bx[] = [], plants: Bx[] = [];
     for (const z of [-8.5, -5, -1.5, 2]) for (const x of [-1.6, 1.6]) { beds.push([gx + x, 0, z, 2.6, 0.14, 2.8]); plants.push([gx + x, 0.14, z, 2.0, 0.4, 0.5], [gx + x, 0.14, z + 0.85, 2.0, 0.32, 0.45], [gx + x, 0.14, z - 0.85, 2.0, 0.36, 0.45]); }
     boxes(b, beds, P.soil);
-    boxes(b, plants, P.leaf);
+    b.lasting(() => boxes(b, plants, P.leaf));
     for (const [x, z, s] of [[-14.6, 11.5, 2], [13.6, -14.4, 5], [-10, -15, 6]] as const) neem(b, b.range(7.5, 9.5), [x, 0, z], { seed: s });
 
     // ---- lamps at the serpent's stone

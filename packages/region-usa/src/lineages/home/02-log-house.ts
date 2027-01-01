@@ -106,10 +106,12 @@ export const logHouse: BuildingDef = {
     wormFence(b, 1.4, 7.4, 7.2, 7.4);
 
     // chopping block, woodpile and a stump or two
-    b.cyl(0.3, 0.5, P.bark, { at: [xc + m * 5.0, 0, zc + 3.4], segs: 7 });
-    b.beam([xc + m * 5.0, 0.5, zc + 3.4], [xc + m * 5.3, 0.9, zc + 3.6], 0.05, 0.05, P.oak);
-    for (let j = 0; j < 3; j++) b.log(0.12, 2.2, P.bark, { at: [xc - m * 5.2, j * 0.2, zc - 1.0 + j * 0.1], axis: 'z', segs: 5 });
-    b.log(0.12, 2.2, P.bark, { at: [xc - m * 5.45, 0, zc - 1.0], axis: 'z', segs: 5 });
+    b.loose(() => {
+      b.cyl(0.3, 0.5, P.bark, { at: [xc + m * 5.0, 0, zc + 3.4], segs: 7 });
+      b.beam([xc + m * 5.0, 0.5, zc + 3.4], [xc + m * 5.3, 0.9, zc + 3.6], 0.05, 0.05, P.oak);
+      for (let j = 0; j < 3; j++) b.log(0.12, 2.2, P.bark, { at: [xc - m * 5.2, j * 0.2, zc - 1.0 + j * 0.1], axis: 'z', segs: 5 });
+      b.log(0.12, 2.2, P.bark, { at: [xc - m * 5.45, 0, zc - 1.0], axis: 'z', segs: 5 });
+    });
     for (const [x, z] of [[-6.4, 3.0], [5.8, 4.6], [-3.0, -8.4]]) b.cyl(0.32, 0.4, tint(P.bark, 0.08), { at: [x * m, 0, z], segs: 7 });
     b.tree(b.range(6.5, 7.5), { at: [-m * 5.6, 0, -6.6], kind: 'round' });
   },

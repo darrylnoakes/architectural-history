@@ -104,8 +104,10 @@ function build(b: Builder): void {
     b.box(3.6, 0.14, 3.6, brick, { at: [0, 1.7, 0] });
     b.stairs(1.1, 1.8, 2.0, 8, plaster, { at: [2.7, 0, 0.9], rotY: Math.PI / 2 });
     b.sym((s) => {
-      b.cyl(0.18, 0.5, P.bronze, { at: [s * 0.55, 1.84, 0], rTop: 0.45, segs: 10 });
-      b.cyl(0.46, 0.05, P.cream, { at: [s * 0.55, 2.34, 0], segs: 10 });
+      b.loose(() => {
+        b.cyl(0.18, 0.5, P.bronze, { at: [s * 0.55, 1.84, 0], rTop: 0.45, segs: 10 });
+        b.cyl(0.46, 0.05, P.cream, { at: [s * 0.55, 2.34, 0], segs: 10 });
+      });
     });
     boxes(b, [[-1.5, 1.84, -1.5, 0.12, 2.1, 0.12], [1.5, 1.84, -1.5, 0.12, 2.1, 0.12], [-1.5, 1.84, 1.5, 0.12, 2.1, 0.12], [1.5, 1.84, 1.5, 0.12, 2.1, 0.12]], P.oak);
     b.pyramid(3.4, 3.4, 1.1, P.thatchOld, { at: [0, 3.9, 0], overhang: 0.35 });

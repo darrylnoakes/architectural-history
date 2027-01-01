@@ -143,18 +143,20 @@ export function channel(b: Builder, pts: readonly XZ[], w: number, h: number, co
 
 /** Standing crop in rows along X, ragged at the top. 4 triangles a tuft. */
 export function rows(b: Builder, [x0, x1, z0, z1]: Rect, n: number, h: number, color: number, o?: { seg?: number; keep?: (x: number, z: number) => boolean }): void {
-  const T = new Bag(), dz = (z1 - z0) / n, k = Math.max(1, Math.round((x1 - x0) / (o?.seg ?? 1.8))), dx = (x1 - x0) / k;
-  for (let i = 0; i < n; i++) {
-    const z = z0 + (i + 0.5) * dz, y = (j: number) => h * (0.75 + 0.5 * hash(j * 1.7 + x0, z));
-    for (let j = 0; j < k; j++) {
-      const a = x0 + j * dx, c = a + dx;
-      if (o?.keep && !o.keep((a + c) / 2, z)) continue;
-      const p: V = [a, y(j), z], q: V = [c, y(j + 1), z], w = dz * 0.34;
-      T.quad([a, 0, z + w], [c, 0, z + w], q, p);
-      T.quad([c, 0, z - w], [a, 0, z - w], p, q);
+  return b.lasting(() => {
+    const T = new Bag(), dz = (z1 - z0) / n, k = Math.max(1, Math.round((x1 - x0) / (o?.seg ?? 1.8))), dx = (x1 - x0) / k;
+    for (let i = 0; i < n; i++) {
+      const z = z0 + (i + 0.5) * dz, y = (j: number) => h * (0.75 + 0.5 * hash(j * 1.7 + x0, z));
+      for (let j = 0; j < k; j++) {
+        const a = x0 + j * dx, c = a + dx;
+        if (o?.keep && !o.keep((a + c) / 2, z)) continue;
+        const p: V = [a, y(j), z], q: V = [c, y(j + 1), z], w = dz * 0.34;
+        T.quad([a, 0, z + w], [c, 0, z + w], q, p);
+        T.quad([c, 0, z - w], [a, 0, z - w], p, q);
+      }
     }
-  }
-  T.put(b, color, { jitter: false });
+    T.put(b, color, { jitter: false });
+  });
 }
 
 /** The old basin canal behind the field plot: the same bed and water in every stage. Its bed is at -2.3. */
@@ -166,30 +168,38 @@ export function canal(b: Builder): void {
 
 /** A stand of reeds at the water's edge. */
 export function reeds(b: Builder, x: number, z: number, n: number, y = -1.1, color: number = P.papyrusGreen): void {
-  const T = new Bag();
-  for (let i = 0; i < n; i++) {
-    const a = hash(x + i, z) * 6.28, r = hash(z, x + i * 2) * 0.75, h = 1.5 + hash(i, x) * 1.0, px = x + Math.cos(a) * r * 1.6, pz = z + Math.sin(a) * r * 0.7, lx = (hash(i, z) - 0.5) * 0.7, w = 0.09;
-    T.tri([px - w, y, pz], [px + w, y, pz], [px + lx, y + h, pz + 0.1]);
-    T.tri([px, y, pz - w], [px, y, pz + w], [px + lx * 0.6, y + h * 0.9, pz - 0.2]);
-  }
-  T.put(b, color, { jitter: false });
+  return b.lasting(() => {
+    const T = new Bag();
+    for (let i = 0; i < n; i++) {
+      const a = hash(x + i, z) * 6.28, r = hash(z, x + i * 2) * 0.75, h = 1.5 + hash(i, x) * 1.0, px = x + Math.cos(a) * r * 1.6, pz = z + Math.sin(a) * r * 0.7, lx = (hash(i, z) - 0.5) * 0.7, w = 0.09;
+      T.tri([px - w, y, pz], [px + w, y, pz], [px + lx, y + h, pz + 0.1]);
+      T.tri([px, y, pz - w], [px, y, pz + w], [px + lx * 0.6, y + h * 0.9, pz - 0.2]);
+    }
+    T.put(b, color, { jitter: false });
+  });
 }
 
 export function basket(b: Builder, r: number, at: V, color: number = P.reedMat, load?: number): void {
-  b.lathe([[r * 0.7, 0], [r, r * 0.9], [r * 0.86, r * 0.9], [0.01, r * 0.6]], color, { at, segs: 7, jitter: false });
-  if (load !== undefined) b.lathe([[r * 0.84, 0], [0.01, r * 0.5]], load, { at: [at[0], at[1] + r * 0.8, at[2]], segs: 7, jitter: false });
+  return b.loose(() => {
+    b.lathe([[r * 0.7, 0], [r, r * 0.9], [r * 0.86, r * 0.9], [0.01, r * 0.6]], color, { at, segs: 7, jitter: false });
+    if (load !== undefined) b.lathe([[r * 0.84, 0], [0.01, r * 0.5]], load, { at: [at[0], at[1] + r * 0.8, at[2]], segs: 7, jitter: false });
+  });
 }
 
 /** A round pot with a neck. */
 export function pot(b: Builder, r: number, at: V, color: number = P.terracotta): void {
-  b.lathe([[r * 0.35, 0], [r, r * 0.75], [r * 0.85, r * 1.3], [r * 0.42, r * 1.6], [r * 0.6, r * 1.85]], color, { at, segs: 7, jitter: false });
+  return b.loose(() => {
+    b.lathe([[r * 0.35, 0], [r, r * 0.75], [r * 0.85, r * 1.3], [r * 0.42, r * 1.6], [r * 0.6, r * 1.85]], color, { at, segs: 7, jitter: false });
+  });
 }
 
 /** A short-handled hoe leaning at `at`: the wooden hoe of every age before iron. */
 export function hoe(b: Builder, at: V, rotY: number, color: number = P.oak): void {
-  b.group({ at, rotY }, () => {
-    b.beam([0, 0, 0], [0, 1.15, -0.45], 0.05, 0.05, color, { jitter: false });
-    b.beam([0, 1.1, -0.43], [0, 0.62, 0.12], 0.16, 0.05, tint(color, 0.05), { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.beam([0, 0, 0], [0, 1.15, -0.45], 0.05, 0.05, color, { jitter: false });
+      b.beam([0, 1.1, -0.43], [0, 0.62, 0.12], 0.16, 0.05, tint(color, 0.05), { jitter: false });
+    });
   });
 }
 
@@ -314,7 +324,7 @@ export function squares(b: Builder, [x0, x1, z0, z1]: Rect, nx: number, nz: numb
       C[k].quad([x + a, 0.05, zz - e], [x - a, 0.05, zz - e], [x - a * 0.8, 0.05 + t, zz], [x + a * 0.8, 0.05 + t, zz]);
     }
   }
-  C.forEach((c, i) => c.put(b, tones[i], { jitter: false }));
+  b.lasting(() => C.forEach((c, i) => c.put(b, tones[i], { jitter: false })));
 }
 
 /** River water off the bank of the pump house and the waterworks: just under the town's own, so the two do not flicker. */

@@ -64,7 +64,7 @@ export const gardenVilla: BuildingDef = {
     // the shrine at the back of its court
     b.batterWall(2.9, 2.0, 1.7, lime, { at: [gx, 0.8, cz - 1.75], batter: 0.04, cavetto: 0.36, door: { w: 0.85, h: 1.5, color: red, reveal: 0.25, frame: stone, cavetto: false } });
     b.box(0.8, 0.7, 0.8, stone, { at: [gx, 0.8, cz + 0.4] });
-    b.box(0.6, 0.12, 0.6, P.reliefGreen, { at: [gx, 1.5, cz + 0.4] });
+    b.loose(() => b.box(0.6, 0.12, 0.6, P.reliefGreen, { at: [gx, 1.5, cz + 0.4] }));
 
     // ---- the pool in its kerb, lotus on the water, trees in rows round it
     const px = -4.6, pz = 10.6;
@@ -125,8 +125,10 @@ export const gardenVilla: BuildingDef = {
     }
     b.egyptColumn(0.24, top - 0.35, red, { at: [hx, base + 0.05, hz - 0.1], xs: [-1.35, 1.35], zs: [-1.35, 1.35], form: 'papyrus-bud', low: true, base: stone, capColor: P.reliefGreen, bands: [P.reliefYellow, blue] });
     b.box(2.4, 0.4, 1.0, stone, { at: [hx, base + 0.05, inner.z0 + 0.6] }); // the low dais where the owner sat
-    b.sym((s) => b.box(0.55, 0.45, 0.5, P.cedarMast, { at: [hx + s * 0.55, base + 0.45, inner.z0 + 0.6] }));
-    b.cyl(0.35, 0.25, P.terracotta, { at: [hx, base + 0.05, hz - 0.1], rTop: 0.42, segs: 8 }); // a brazier
+    b.loose(() => {
+      b.sym((s) => b.box(0.55, 0.45, 0.5, P.cedarMast, { at: [hx + s * 0.55, base + 0.45, inner.z0 + 0.6] }));
+      b.cyl(0.35, 0.25, P.terracotta, { at: [hx, base + 0.05, hz - 0.1], rTop: 0.42, segs: 8 }); // a brazier
+    });
     const wy = base + low + 0.62, xs = [-2.3, 0, 2.3];
     const grille = (x: number, z: number, facing: '+z' | '-z' | '+x' | '-x') => {
       b.panel(1.15, 0.85, stone, { at: [x, wy, z], facing, depth: 0.05, jitter: false });
@@ -158,8 +160,10 @@ export const gardenVilla: BuildingDef = {
     b.box(1.9, 0.14, 3.0, roof, { at: [hx + 5.6, base + low + 1.9, hz + 0.6] });
     b.panel(0.8, 1.6, P.cedarMast, { at: [hx + 5.6, base + low + 0.05, hz + 2.0], jitter: false });
     b.malqaf(1.9, 0.95, lime, { at: [hx - 4.3, base + low + 0.03, hz - 5.2], kind: 'vent', facing: '+z' });
-    for (const x of [-0.6, 2.6]) for (const z of [-6.6, -4.6]) b.box(0.1, 1.9, 0.1, P.palmLog, { at: [hx + x, base + low, hz + z] });
-    b.box(3.8, 0.1, 2.6, P.reedMat, { at: [hx + 1, base + low + 1.9, hz - 5.6] });
+    b.loose(() => {
+      for (const x of [-0.6, 2.6]) for (const z of [-6.6, -4.6]) b.box(0.1, 1.9, 0.1, P.palmLog, { at: [hx + x, base + low, hz + z] });
+      b.box(3.8, 0.1, 2.6, P.reedMat, { at: [hx + 1, base + low + 1.9, hz - 5.6] });
+    });
     pots(b, [hx - 6.6, base + low + 0.04, hz + 1.4], 3);
 
     // ---- the service side to the east: granaries, kitchen and well

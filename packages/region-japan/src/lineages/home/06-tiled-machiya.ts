@@ -91,7 +91,7 @@ export const tiledMachiya: BuildingDef = {
         bench(b, fx, FRONT + 0.03, f2, P.hinokiAged);
       }
       doorway(b, lx, FRONT, LW - 0.3, 2.04, wood, { side: s, leaf: restored ? 'glass' : 'lattice' });
-      b.noren(LW - 0.32, 0.75, restored ? P.shikkuiAged : [P.norenIndigo, P.norenBrown, P.norenIndigo][L.style], { at: [lx, 1.29, FRONT + 0.05], facing: '+z', crest: (['ring', 'diamond', 'bars'] as const)[L.style], crestColor: restored ? P.norenIndigo : undefined });
+      b.loose(() => b.noren(LW - 0.32, 0.75, restored ? P.shikkuiAged : [P.norenIndigo, P.norenBrown, P.norenIndigo][L.style], { at: [lx, 1.29, FRONT + 0.05], facing: '+z', crest: (['ring', 'diamond', 'bars'] as const)[L.style], crestColor: restored ? P.norenIndigo : undefined }));
       // the stone kerb and gutter along the street
       b.box(W, 0.1, 0.4, P.ishigaki, { at: [xc, 0, FRONT + 0.3], jitter: false });
     }
@@ -124,10 +124,12 @@ export const tiledMachiya: BuildingDef = {
         F.put(b, P.cladRed);
         b.beam([X(room - 0.2), 0.3, Zs[0]], [X(room - 0.2), 3.5, Zs[1]], 0.05, 0.05, P.cladRed, { jitter: false });
         b.beam([X(room - 0.2), 3.5, Zs[0]], [X(room - 0.2), 0.3, Zs[1]], 0.05, 0.05, P.cladRed, { jitter: false });
-        for (const z of [10.4, 9.2]) {
-          b.box(0.7, 0.05, 0.6, P.hinoki, { at: [X(2.9), 1.12, z], jitter: false });
-          b.box(0.08, 0.66, 0.08, P.iron, { at: [X(2.9), 0.46, z], jitter: false });
-        }
+        b.loose(() => {
+          for (const z of [10.4, 9.2]) {
+            b.box(0.7, 0.05, 0.6, P.hinoki, { at: [X(2.9), 1.12, z], jitter: false });
+            b.box(0.08, 0.66, 0.08, P.iron, { at: [X(2.9), 0.46, z], jitter: false });
+          }
+        });
       }
     }
 

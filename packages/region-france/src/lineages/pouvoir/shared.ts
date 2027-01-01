@@ -215,12 +215,14 @@ export function pilaster(b: Builder, at: V3, facing: Facing, w: number, h: numbe
 
 /** A low-poly flag on a pole: `stripes` are colours hung vertically (the tricolour) or one colour. */
 export function flag(b: Builder, at: V3, pole: number, stripes: number[], o?: { w?: number; h?: number; rotY?: number }): void {
-  const w = o?.w ?? 1.8;
-  const h = o?.h ?? 1.2;
-  b.group({ at, rotY: o?.rotY ?? 0 }, () => {
-    b.cyl(0.05, pole, P.iron, { segs: 4 });
-    const sw = w / stripes.length;
-    stripes.forEach((c, i) => b.box(sw, h, 0.04, c, { at: [0.06 + sw * (i + 0.5), pole - h - 0.1, 0], jitter: false }));
+  return b.loose(() => {
+    const w = o?.w ?? 1.8;
+    const h = o?.h ?? 1.2;
+    b.group({ at, rotY: o?.rotY ?? 0 }, () => {
+      b.cyl(0.05, pole, P.iron, { segs: 4 });
+      const sw = w / stripes.length;
+      stripes.forEach((c, i) => b.box(sw, h, 0.04, c, { at: [0.06 + sw * (i + 0.5), pole - h - 0.1, 0], jitter: false }));
+    });
   });
 }
 
@@ -644,18 +646,20 @@ export function square(b: Builder, x0: number, x1: number, z0: number, surface: 
 
 /** A monument aux morts of the 1920s: a stone stele on steps with a soldier (poilu) before it. */
 export function warMemorial(b: Builder, x: number, z: number): void {
-  const stone = mix(P.pierreBlonde, P.granite, 0.3);
-  b.group({ at: [x, 0, z] }, () => {
-    b.box(5.0, 0.3, 4.0, stone);
-    b.box(4.2, 0.3, 3.2, stone, { at: [0, 0.3, 0] });
-    b.box(2.0, 4.6, 0.9, stone, { at: [0, 0.6, -0.4] });
-    b.extrude([[-1.1, 0], [1.1, 0], [0.6, 0.9], [-0.6, 0.9]], 1.0, stone, { at: [0, 5.2, -0.4], jitter: false });
-    b.box(1.5, 2.2, 0.05, tint(stone, -0.18), { at: [0, 1.6, 0.06], jitter: false }); // the names of the dead
-    b.box(1.2, 0.9, 1.0, stone, { at: [0, 0.6, 0.6] });
-    statue(b, [0, 1.5, 0.6], 1.9, P.bronze, { arm: true });
-    b.panel(0.9, 0.9, P.bronze, { at: [0, 5.2, 0.06], shape: 'circle' }); // a wreath of laurel
+  return b.lasting(() => {
+    const stone = mix(P.pierreBlonde, P.granite, 0.3);
+    b.group({ at: [x, 0, z] }, () => {
+      b.box(5.0, 0.3, 4.0, stone);
+      b.box(4.2, 0.3, 3.2, stone, { at: [0, 0.3, 0] });
+      b.box(2.0, 4.6, 0.9, stone, { at: [0, 0.6, -0.4] });
+      b.extrude([[-1.1, 0], [1.1, 0], [0.6, 0.9], [-0.6, 0.9]], 1.0, stone, { at: [0, 5.2, -0.4], jitter: false });
+      b.box(1.5, 2.2, 0.05, tint(stone, -0.18), { at: [0, 1.6, 0.06], jitter: false }); // the names of the dead
+      b.box(1.2, 0.9, 1.0, stone, { at: [0, 0.6, 0.6] });
+      statue(b, [0, 1.5, 0.6], 1.9, P.bronze, { arm: true });
+      b.panel(0.9, 0.9, P.bronze, { at: [0, 5.2, 0.06], shape: 'circle' }); // a wreath of laurel
+    });
+    b.collider(5.0, 4.0, { at: [x, 0, z] });
   });
-  b.collider(5.0, 4.0, { at: [x, 0, z] });
 }
 
 /** A cast-iron gas lamp. */

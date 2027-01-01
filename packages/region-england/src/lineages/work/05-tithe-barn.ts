@@ -121,8 +121,10 @@ export const titheBarn: BuildingDef = {
       b.cyl(0.12, 0.6, stone, { at: [rx + x, 0, rz + z], segs: 6 });
       b.cyl(0.32, 0.12, stone, { at: [rx + x, 0.6, rz + z], segs: 8 });
     }
-    b.box(3.6, 2.0, 3.0, P.crop, { at: [rx, 0.72, rz] });
-    b.gable(3.6, 3.0, 1.8, P.thatch, { at: [rx, 2.72, rz], overhang: 0.2, thick: 0.3 });
+    b.loose(() => {
+      b.box(3.6, 2.0, 3.0, P.crop, { at: [rx, 0.72, rz] });
+      b.gable(3.6, 3.0, 1.8, P.thatch, { at: [rx, 2.72, rz], overhang: 0.2, thick: 0.3 });
+    });
     for (let i = 0; i < 9; i++) b.box(0.12, 1.1, 0.12, P.oak, { at: [9.4 + i * 1.0, 0, 10] });
     b.box(8.2, 0.12, 0.08, P.oak, { at: [13.4, 0.9, 10] });
     b.box(8.2, 0.12, 0.08, P.oak, { at: [13.4, 0.5, 10] });

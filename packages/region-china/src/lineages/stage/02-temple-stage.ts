@@ -136,15 +136,19 @@ export const templeStage: BuildingDef = {
         b.box(0.6, wH, 0.5, plaster, { at: [s * (SC + 0.1), wy, SC - 2.55] }); // the splayed ends of the side walls
       });
       // the curtain across the back third, with two openings, and the troupe's valance above
-      b.sym((s) => b.box(2.6, 2.7, 0.05, curtain, { at: [s * 2.25, wy + 0.25, 1.2] }));
-      b.box(1.5, 2.95, 0.05, tint(curtain, -0.06), { at: [0, wy, 1.22] });
-      b.box(SC * 2 - 0.4, 0.75, 0.06, valance, { at: [0, wy + 2.95, 1.2] });
-      plaque(b, [0, wy + 3.0, 1.15], '-z', 2.2, 0.6, tint(valance, -0.08), P.lacquerBlack, 4);
+      b.loose(() => {
+        b.sym((s) => b.box(2.6, 2.7, 0.05, curtain, { at: [s * 2.25, wy + 0.25, 1.2] }));
+        b.box(1.5, 2.95, 0.05, tint(curtain, -0.06), { at: [0, wy, 1.22] });
+        b.box(SC * 2 - 0.4, 0.75, 0.06, valance, { at: [0, wy + 2.95, 1.2] });
+        plaque(b, [0, wy + 3.0, 1.15], '-z', 2.2, 0.6, tint(valance, -0.08), P.lacquerBlack, 4);
+      });
       b.box(SC * 2 - 0.3, 0.12, 0.12, timber, { at: [0, wy + 3.7, 1.2] });
       // the musicians at the side and a table and two chairs, the whole of the scenery
-      b.box(1.1, 0.8, 0.6, tint(P.lacquerBrown, 0.05), { at: [0, wy, -0.4] });
-      b.sym((s) => b.box(0.5, 0.9, 0.5, tint(P.lacquerBrown, 0.08), { at: [s * 1.0, wy, -0.2] }));
-      b.cyl(0.34, 0.45, P.lacquerRed, { at: [-2.9, wy, 0.5], segs: 8 });
+      b.loose(() => {
+        b.box(1.1, 0.8, 0.6, tint(P.lacquerBrown, 0.05), { at: [0, wy, -0.4] });
+        b.sym((s) => b.box(0.5, 0.9, 0.5, tint(P.lacquerBrown, 0.08), { at: [s * 1.0, wy, -0.2] }));
+        b.cyl(0.34, 0.45, P.lacquerRed, { at: [-2.9, wy, 0.5], segs: 8 });
+      });
       b.figure({ at: [1.6, wy, -1.6], color: tint(P.lacquerRed, 0.1) });
       b.figure({ at: [-1.2, wy, -2.4], color: tint(P.templeYellow, -0.05) });
       // the roof
@@ -165,17 +169,19 @@ export const templeStage: BuildingDef = {
       });
       // festival lanterns hung from the lintel
       b.sym((s) => lantern(b, [s * 2.6, BASE + COLH - 0.9, -SC - 0.05], 0.2, s > 0 ? 4 : 0));
-      b.sym((s) => b.box(0.04, 0.5, 0.04, P.lacquerBlack, { at: [s * 2.6, BASE + COLH - 0.5, -SC - 0.05], jitter: false }));
+      b.loose(() => { b.sym((s) => b.box(0.04, 0.5, 0.04, P.lacquerBlack, { at: [s * 2.6, BASE + COLH - 0.5, -SC - 0.05], jitter: false })); });
     });
 
     // ---- the court: an incense burner, a stele on its tortoise, two old cypresses
     b.box(0.8, 0.5, 0.8, stone, { at: [0, 0, -4.2] });
     b.cyl(0.42, 0.55, P.bronze, { at: [0, 0.5, -4.2], rTop: 0.5, segs: 8 });
     b.cyl(0.08, 0.2, P.bronze, { at: [0, 1.05, -4.2], segs: 5 });
-    b.group({ at: [9.2, 0, -5.4] }, () => {
-      b.blob(0.8, tint(stone, -0.08), { at: [0, 0.35, 0], stretch: [1.0, 0.55, 1.5] });
-      b.box(1.1, 2.4, 0.3, tint(stone, -0.04), { at: [0, 0.6, 0] });
-      b.box(1.25, 0.5, 0.36, tint(stone, -0.06), { at: [0, 3.0, 0] });
+    b.lasting(() => {
+      b.group({ at: [9.2, 0, -5.4] }, () => {
+        b.blob(0.8, tint(stone, -0.08), { at: [0, 0.35, 0], stretch: [1.0, 0.55, 1.5] });
+        b.box(1.1, 2.4, 0.3, tint(stone, -0.04), { at: [0, 0.6, 0] });
+        b.box(1.25, 0.5, 0.36, tint(stone, -0.06), { at: [0, 3.0, 0] });
+      });
     });
     b.tree(9, { at: [-8.6, 0, -4.8], kind: 'conifer', color: P.leafDark });
     b.tree(8, { at: [12.8, 0, -12.6], kind: 'conifer', color: P.leafDark });
@@ -218,9 +224,11 @@ export const templeStage: BuildingDef = {
       });
       // the plaque under the eave, and the god inside on his altar
       plaque(b, [0, HB + HCOL - 1.0, fz + 0.15], '+z', 1.6, 0.6, P.lacquerBlack, P.gold, 3);
-      b.box(3.0, 1.0, 1.4, tint(P.lacquerRed, -0.1), { at: [0, HB, -1.2] });
-      b.cyl(0.5, 1.3, P.templeYellow, { at: [0, HB + 1.0, -1.4], rTop: 0.35, segs: 6 });
-      b.sphere(0.28, P.gold, { at: [0, HB + 2.55, -1.4], segs: 6 });
+      b.loose(() => {
+        b.box(3.0, 1.0, 1.4, tint(P.lacquerRed, -0.1), { at: [0, HB, -1.2] });
+        b.cyl(0.5, 1.3, P.templeYellow, { at: [0, HB + 1.0, -1.4], rTop: 0.35, segs: 6 });
+        b.sphere(0.28, P.gold, { at: [0, HB + 2.55, -1.4], segs: 6 });
+      });
     });
   },
 };

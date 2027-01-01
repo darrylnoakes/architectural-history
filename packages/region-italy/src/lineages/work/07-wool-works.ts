@@ -68,10 +68,12 @@ export const woolWorks: BuildingDef = {
       }
       // lengths of cloth hanging on the stretching frames inside
       const cols = [P.intonacoRed, P.doorBlue, P.cream, P.doorGreen, P.intonacoRed, P.cream];
-      for (const [i, x] of lin(6, tx - 5.8, tx + 5.8).entries()) {
-        b.box(1.3, fl - 0.8, 0.04, cols[(i + k) % cols.length], { at: [x, y + 0.5, tz + 1.2], jitter: false });
-        b.box(1.3, fl - 0.8, 0.04, cols[(i + k + 2) % cols.length], { at: [x, y + 0.5, tz - 1.2], jitter: false });
-      }
+      b.loose(() => {
+        for (const [i, x] of lin(6, tx - 5.8, tx + 5.8).entries()) {
+          b.box(1.3, fl - 0.8, 0.04, cols[(i + k) % cols.length], { at: [x, y + 0.5, tz + 1.2], jitter: false });
+          b.box(1.3, fl - 0.8, 0.04, cols[(i + k + 2) % cols.length], { at: [x, y + 0.5, tz - 1.2], jitter: false });
+        }
+      });
     }
     b.box(TW, 0.3, TD, tint(timber, -0.1), { at: [tx, top, tz] });
     coppiRoof(b, TW + 0.4, TD + 0.4, [tx, top + 0.3, tz], { overhang: 1.1, wall: tint(timber, -0.05) });
@@ -109,12 +111,14 @@ export const woolWorks: BuildingDef = {
     b.box(4.0, 0.14, 2.0, timber, { at: [dx + 3, -0.2, BANK - 1.0] });
     for (const x of [dx + 1.2, dx + 4.8]) b.cyl(0.12, 1.2, P.oakDark, { at: [x, WATER - 0.2, BANK - 1.8], segs: 5 });
     // a length of blue cloth being rinsed, trailing into the river
-    b.beam([dx + 2.4, -0.05, BANK - 1.0], [dx + 2.0, WATER + 0.2, BANK - 2.2], 1.0, 0.03, 0x34558a);
+    b.loose(() => { b.beam([dx + 2.4, -0.05, BANK - 1.0], [dx + 2.0, WATER + 0.2, BANK - 2.2], 1.0, 0.03, 0x34558a); });
     // woad balls and madder in baskets, firewood, and jars of mordant (alum)
-    for (let i = 0; i < 4; i++) b.cyl(0.35, 0.5, P.wattle, { at: [dx + 6.8 + (i % 2) * 0.8, 0, dz + 4.2 + Math.floor(i / 2) * 0.8], segs: 8 });
-    for (let i = 0; i < 4; i++) b.sphere(0.2, 0x4a5a3a, { at: [dx + 6.8 + (i % 2) * 0.8, 0.55, dz + 4.2 + Math.floor(i / 2) * 0.8], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.cyl(0.35, 0.5, P.wattle, { at: [dx + 6.8 + (i % 2) * 0.8, 0, dz + 4.2 + Math.floor(i / 2) * 0.8], segs: 8 });
+      for (let i = 0; i < 4; i++) b.sphere(0.2, 0x4a5a3a, { at: [dx + 6.8 + (i % 2) * 0.8, 0.55, dz + 4.2 + Math.floor(i / 2) * 0.8], segs: 6 });
+    });
     for (let i = 0; i < 3; i++) jar(b, [dx - 6.2, 0, dz + 4.0 + i * 0.9], 0.9);
-    for (let i = 0; i < 8; i++) b.log(0.1, 2.0, P.bark, { at: [dx + 1.0, 0.05 + Math.floor(i / 4) * 0.2, dz + 4.0 + (i % 4) * 0.22], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 8; i++) b.log(0.1, 2.0, P.bark, { at: [dx + 1.0, 0.05 + Math.floor(i / 4) * 0.2, dz + 4.0 + (i % 4) * 0.22], segs: 5 }); });
 
     // ---- a small counting house for the guild’s officials, plastered, on the street
     const ox = 10.5;
@@ -133,13 +137,15 @@ export const woolWorks: BuildingDef = {
       b.box(0.12, 2.4, 0.12, timber, { at: [x - 2, 0, -3] });
       b.box(0.12, 2.4, 0.12, timber, { at: [x + 2, 0, -3] });
       b.box(4.2, 0.1, 0.1, timber, { at: [x, 2.3, -3] });
-      for (const [i, c] of [0x2f4f7a, 0x9a2e2a, P.cream, 0x2f4f7a, 0xc9a03a].entries()) b.box(0.4, 1.1, 0.08, c, { at: [x - 1.6 + i * 0.8, 1.2, -3] });
+      b.loose(() => { for (const [i, c] of [0x2f4f7a, 0x9a2e2a, P.cream, 0x2f4f7a, 0xc9a03a].entries()) b.box(0.4, 1.1, 0.08, c, { at: [x - 1.6 + i * 0.8, 1.2, -3] }); });
     }
     // bales of raw wool from the hill farms, and a handcart
-    for (let i = 0; i < 6; i++) b.box(1.1, 0.8, 0.8, i % 2 ? P.cream : tint(P.cream, -0.06), { at: [-5 + (i % 3) * 1.2, Math.floor(i / 3) * 0.8, -8.4] });
-    b.box(1.4, 0.15, 2.2, timber, { at: [-9.5, 0.6, -8.0] });
-    b.sym((s) => b.log(0.45, 0.1, P.oakDark, { at: [-9.5 + s * 0.8, 0, -8.0], axis: 'x', segs: 10 }));
-    b.beam([-9.5, 0.7, -6.9], [-9.5, 0.3, -5.6], 0.5, 0.08, timber);
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) b.box(1.1, 0.8, 0.8, i % 2 ? P.cream : tint(P.cream, -0.06), { at: [-5 + (i % 3) * 1.2, Math.floor(i / 3) * 0.8, -8.4] });
+      b.box(1.4, 0.15, 2.2, timber, { at: [-9.5, 0.6, -8.0] });
+      b.sym((s) => b.log(0.45, 0.1, P.oakDark, { at: [-9.5 + s * 0.8, 0, -8.0], axis: 'x', segs: 10 }));
+      b.beam([-9.5, 0.7, -6.9], [-9.5, 0.3, -5.6], 0.5, 0.08, timber);
+    });
     b.tree(9, { at: [-17, 0, -8.5], kind: 'cypress' });
 
     b.collider(TW, TD, { at: [tx, 0, tz] });

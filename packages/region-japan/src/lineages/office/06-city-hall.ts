@@ -154,7 +154,9 @@ export const cityHall: BuildingDef = {
     q.box(P.water, -9.2, 0.2, 0.42, 0.44, 5.8, 10.8);
     for (const x of [-13.6, 3.4]) { q.box(con, x - 0.35, x + 0.35, 0.32, 0.46, 5.8, 10.8, true); for (const z of [6.4, 10.2]) q.block(con, 0.5, 0.32, 0.3, [x, 0, z]); }
     // bicycles under the slab, as plain dark shapes in a rack
+    q.flush();
     for (let i = 0; i < 9; i++) { const x = -18.6 + i * 0.7; q.block(P.iron, 0.05, 0.5, 1.5, [x, 0.25, 1.6], true); q.block([P.cladBlue, P.doorRed, P.doorBlack][i % 3], 0.07, 0.12, 0.9, [x, 0.8, 1.6], true); }
+    b.loose(() => q.flush());
     q.box(P.hedge, -23, -8, 0, 0.8, -17.6, -16.9);
     q.flush();
     b.blob(0.9, P.ishigaki, { at: [-6.6, 0.6, 8.2], stretch: [1.2, 1, 0.8], jitter: false });

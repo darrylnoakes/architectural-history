@@ -167,10 +167,12 @@ export const waterTunnel: BuildingDef = {
       for (const x of [-1.5, 1.5]) for (const s of [1, -1]) b.beam([x, SH - 1.38, 10.6 + s * 0.9], [x, 2, 10.6], 0.12, 0.12, wood, J);
       b.log(0.14, 3.6, wood, { at: [0, 1.86, 10.6], segs: 7, ...J });
       for (const s of [1, -1]) boxes(b, [[s * 1.85, 1.5, 10.6, 0.06, 1.0, 0.1]], P.iron);
-      b.beam([0.2, 1.9, 10.6], [0.2, -0.2, 10.6], 0.05, 0.05, P.rushMat, J);
-      b.lathe([[0.2, 0], [0.32, 0.36], [0.26, 0.36], [0, 0.2]], P.reedMat, { at: [0.2, -0.5, 10.6], segs: 7, ...J });
+      b.loose(() => {
+        b.beam([0.2, 1.9, 10.6], [0.2, -0.2, 10.6], 0.05, 0.05, P.rushMat, J);
+        b.lathe([[0.2, 0], [0.32, 0.36], [0.26, 0.36], [0, 0.2]], P.reedMat, { at: [0.2, -0.5, 10.6], segs: 7, ...J });
+      });
       b.lathe([[2.3, 0], [1.2, 0.95], [0.2, 1.35], [0, 1.35]], mix(P.rendzinaSoil, P.chalkCut, 0.3), { at: [-10.6, 0, 9], segs: 9, ...J });
-      for (const [x, z] of [[-6, 11.6], [-6.4, 12.2]] as const) b.lathe([[0.2, 0], [0.32, 0.36], [0.26, 0.36], [0, 0.2]], P.reedMat, { at: [x, SH, z], segs: 7, ...J });
+      b.loose(() => { for (const [x, z] of [[-6, 11.6], [-6.4, 12.2]] as const) b.lathe([[0.2, 0], [0.32, 0.36], [0.26, 0.36], [0, 0.2]], P.reedMat, { at: [x, SH, z], segs: 7, ...J }); });
     }
     if (park) {
       const steel = P.steel;

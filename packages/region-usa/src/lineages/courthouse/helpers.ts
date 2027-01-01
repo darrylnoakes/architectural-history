@@ -290,9 +290,11 @@ export function flagpole(b: Builder, at: V3, pole: number, o?: { w?: number; h?:
     b.sphere(0.12, P.gold, { at: [0, pole + 0.1, 0], segs: 6 });
     // the Stars and Stripes: seven red stripes on white, a blue canton
     const y0 = pole - h - 0.15;
-    b.box(w, h, 0.03, P.white, { at: [0.08 + w / 2, y0, 0], jitter: false });
-    for (let i = 0; i < 7; i++) b.box(w, h / 13, 0.05, 0xb3343a, { at: [0.08 + w / 2, y0 + (h * 2 * i) / 13, 0], jitter: false });
-    b.box(w * 0.4, h * (7 / 13), 0.06, 0x2c3e6b, { at: [0.08 + w * 0.2, y0 + h * (6 / 13), 0], jitter: false });
+    b.loose(() => {
+      b.box(w, h, 0.03, P.white, { at: [0.08 + w / 2, y0, 0], jitter: false });
+      for (let i = 0; i < 7; i++) b.box(w, h / 13, 0.05, 0xb3343a, { at: [0.08 + w / 2, y0 + (h * 2 * i) / 13, 0], jitter: false });
+      b.box(w * 0.4, h * (7 / 13), 0.06, 0x2c3e6b, { at: [0.08 + w * 0.2, y0 + h * (6 / 13), 0], jitter: false });
+    });
   });
 }
 

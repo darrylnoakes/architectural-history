@@ -79,9 +79,9 @@ export const fulleryAndKilns: BuildingDef = {
     }
     // counter in the potter’s shop with stacked wares; cloth on a rail in the fuller’s
     b.box(2.0, 0.9, 0.5, plaster, { at: [0.6, 0, front - 0.7] });
-    for (const x of lin(4, -0.1, 1.3)) b.cyl(0.14, 0.12, 0x2a2a2c, { at: [x, 0.9, front - 0.7], rTop: 0.2, segs: 8 });
+    b.loose(() => { for (const x of lin(4, -0.1, 1.3)) b.cyl(0.14, 0.12, 0x2a2a2c, { at: [x, 0.9, front - 0.7], rTop: 0.2, segs: 8 }); });
     b.box(3.0, 0.06, 0.06, timber, { at: [-11, 2.2, front - 0.6] });
-    for (const [i, c] of [P.cream, P.doorRed, P.limewash].entries()) b.box(0.7, 1.2, 0.04, c, { at: [-12 + i * 0.9, 1.0, front - 0.6] });
+    b.loose(() => { for (const [i, c] of [P.cream, P.doorRed, P.limewash].entries()) b.box(0.7, 1.2, 0.04, c, { at: [-12 + i * 0.9, 1.0, front - 0.6] }); });
     // painted shop signs
     b.panel(1.4, 0.5, P.cream, { at: [-11, 3.25, front], facing: '+z' });
     b.panel(1.4, 0.5, P.cream, { at: [0, 3.25, front], facing: '+z' });
@@ -114,9 +114,9 @@ export const fulleryAndKilns: BuildingDef = {
     for (const z of [-1.5]) {
       for (const x of [ux - 4.5, ux + 4.5]) b.box(0.12, 2.2, 0.12, timber, { at: [x, 0, z] });
       b.box(9.2, 0.08, 0.08, timber, { at: [ux, 2.1, z] });
-      for (const [i, c] of [P.cream, P.limewash, P.doorRed, P.cream, P.doorBlue].entries()) b.box(1.3, 1.3, 0.04, c, { at: [ux - 3.5 + i * 1.75, 0.8, z] });
+      b.loose(() => { for (const [i, c] of [P.cream, P.limewash, P.doorRed, P.cream, P.doorBlue].entries()) b.box(1.3, 1.3, 0.04, c, { at: [ux - 3.5 + i * 1.75, 0.8, z] }); });
     }
-    b.cone(0.6, 1.1, P.wattle, { at: [ux - 1.0, 0, 0.5], segs: 8 });
+    b.loose(() => { b.cone(0.6, 1.1, P.wattle, { at: [ux - 1.0, 0, 0.5], segs: 8 }); });
 
     // ---- the potters’ yard (middle): two round kilns with stoke tunnels, drying shed, sherd heap
     for (const [kx, kz, r] of [
@@ -132,9 +132,11 @@ export const fulleryAndKilns: BuildingDef = {
       b.box(1.4, 0.05, 1.2, P.soil, { at: [kx, 0.01, kz + r + 2.3], jitter: false });
     }
     // stacks of black-gloss bowls drying and finished
-    for (const x of lin(4, -0.5, 3.0)) {
-      for (let k = 0; k < 3; k++) b.cyl(0.25 - k * 0.02, 0.12, k === 2 ? P.mudbrick : 0x2a2a2c, { at: [x, 0.06 + k * 0.12, -1.6], rTop: 0.3, segs: 8 });
-    }
+    b.loose(() => {
+      for (const x of lin(4, -0.5, 3.0)) {
+        for (let k = 0; k < 3; k++) b.cyl(0.25 - k * 0.02, 0.12, k === 2 ? P.mudbrick : 0x2a2a2c, { at: [x, 0.06 + k * 0.12, -1.6], rTop: 0.3, segs: 8 });
+      }
+    });
     b.blob(1.0, tint(P.terracotta, -0.1), { at: [-1.6, 0, -9.3], stretch: [1.4, 0.45, 1] }); // waste heap of sherds
     for (let i = 0; i < 3; i++) amphora(b, [3.0 + i * 0.5, 0.05, -9.6]);
 
@@ -152,7 +154,9 @@ export const fulleryAndKilns: BuildingDef = {
     b.box(1.0, 0.3, 0.4, P.oakDark, { at: [ox, 2.8, oz - 1.9] });
     b.beam([ox, 1.9, oz - 2.1], [ox, 0.9, oz + 4.2], 0.34, 0.34, P.oakDark);
     b.cyl(0.7, 0.25, P.peperino, { at: [ox, 0, oz - 0.2], segs: 12 }); // press bed
-    for (let k = 0; k < 4; k++) b.cyl(0.45, 0.12, P.wattle, { at: [ox, 0.25 + k * 0.13, oz - 0.2], segs: 10 }); // baskets of pulp
+    b.loose(() => {
+      for (let k = 0; k < 4; k++) b.cyl(0.45, 0.12, P.wattle, { at: [ox, 0.25 + k * 0.13, oz - 0.2], segs: 10 }); // baskets of pulp
+    });
     // capstan (sucula) between two posts, its rope to the tip of the lever, and the counterweight stone
     b.box(1.2, 0.7, 0.9, P.peperino, { at: [ox, 0, oz + 4.4] });
     b.sym((s) => b.box(0.16, 1.1, 0.16, P.oak, { at: [ox + s * 0.7, 0, oz + 4.2] }));

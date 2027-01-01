@@ -120,7 +120,7 @@ export const gateAndBoulevard: BuildingDef = {
       b.tree(5.0, { kind: 'round', at: [xc, 0.3, z0 + 1.8], color: mix(P.leaf, P.leafDark, 0.35) });
       b.tree(4.6, { kind: 'round', at: [xc + s * 0.6, 0.3, z1 - 1.8], color: mix(P.leaf, P.leafDark, 0.35) });
       // a bench outside the railings, facing the gate
-      b.box(1.6, 0.45, 0.45, P.doorGreen, { at: [s * (x0 - 0.8), 0.1, z1 - 1.6], rotY: Math.PI / 2 });
+      b.loose(() => { b.box(1.6, 0.45, 0.45, P.doorGreen, { at: [s * (x0 - 0.8), 0.1, z1 - 1.6], rotY: Math.PI / 2 }); });
     });
 
     // ---------------------------------------------------------------- walking

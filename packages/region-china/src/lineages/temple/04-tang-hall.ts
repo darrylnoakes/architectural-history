@@ -26,15 +26,17 @@ const ZBK = -26; // back wall
 
 /** A dharani pillar (jingchuang): an octagonal stone shaft carved with a spell, on a lotus base, under a little canopy. */
 function dharaniPillar(b: Builder, at: [number, number, number]): void {
-  const stone = tint(P.jinshanGranite, -0.04);
-  b.group({ at }, () => {
-    b.cyl(0.9, 0.35, stone, { segs: 8 });
-    b.cyl(0.62, 0.45, stone, { at: [0, 0.35, 0], rTop: 0.78, segs: 8 });
-    b.cyl(0.32, 2.6, stone, { at: [0, 0.8, 0], segs: 8 });
-    b.cyl(0.62, 0.22, stone, { at: [0, 3.4, 0], rTop: 0.55, segs: 8 });
-    b.cyl(0.26, 0.7, stone, { at: [0, 3.62, 0], segs: 8 });
-    b.cone(0.55, 0.5, stone, { at: [0, 4.32, 0], segs: 8 });
-    b.sphere(0.16, stone, { at: [0, 4.9, 0], segs: 6 });
+  return b.lasting(() => {
+    const stone = tint(P.jinshanGranite, -0.04);
+    b.group({ at }, () => {
+      b.cyl(0.9, 0.35, stone, { segs: 8 });
+      b.cyl(0.62, 0.45, stone, { at: [0, 0.35, 0], rTop: 0.78, segs: 8 });
+      b.cyl(0.32, 2.6, stone, { at: [0, 0.8, 0], segs: 8 });
+      b.cyl(0.62, 0.22, stone, { at: [0, 3.4, 0], rTop: 0.55, segs: 8 });
+      b.cyl(0.26, 0.7, stone, { at: [0, 3.62, 0], segs: 8 });
+      b.cone(0.55, 0.5, stone, { at: [0, 4.32, 0], segs: 8 });
+      b.sphere(0.16, stone, { at: [0, 4.9, 0], segs: 6 });
+    });
   });
 }
 

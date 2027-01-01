@@ -186,7 +186,9 @@ export const gateFarm: BuildingDef = {
     bamboo(b, [15.2, 0, -7.0], 5.5, 3);
     farmer(b, [-4.4, 0, 8.0], 2.8);
     farmer(b, [-2.6, 0, 6.6], -0.7, { color: P.norenBrown, hat: false });
-    for (const [x, z] of [[1.6, 10.6], [2.4, 10.4], [2.0, 9.6]]) b.log(0.3, 0.75, tint(P.paddyStubble, -0.02), { at: [x, 0, z], segs: 7 }); // straw rice bales
-    b.log(0.3, 0.75, tint(P.paddyStubble, 0.02), { at: [2.0, 0.52, 10.4], segs: 7 });
+    b.loose(() => {
+      for (const [x, z] of [[1.6, 10.6], [2.4, 10.4], [2.0, 9.6]]) b.log(0.3, 0.75, tint(P.paddyStubble, -0.02), { at: [x, 0, z], segs: 7 }); // straw rice bales
+      b.log(0.3, 0.75, tint(P.paddyStubble, 0.02), { at: [2.0, 0.52, 10.4], segs: 7 });
+    });
   },
 };

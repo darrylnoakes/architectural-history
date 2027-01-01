@@ -37,19 +37,23 @@ export const sacredEnclosure: BuildingDef = {
       const ring: [number, number][] = [];
       for (let i = 0; i <= 6; i++) ring.push([-hw + (2 * hw * i) / 6, hd], [-hw + (2 * hw * i) / 6, -hd]);
       for (let i = 1; i < 8; i++) ring.push([-hw, -hd + (2 * hd * i) / 8], [hw, -hd + (2 * hd * i) / 8]);
-      for (const [x, z] of ring) {
-        if (z > 0 && Math.abs(x) < 2) continue; // the way in
-        const h = b.range(0.9, 1.4);
-        b.box(b.range(0.4, 0.55), h, b.range(0.3, 0.4), tint(TUFA, b.range(-0.06, 0.04)), { at: [x, 0, z], rotY: b.range(-0.3, 0.3) });
-      }
+      b.lasting(() => {
+        for (const [x, z] of ring) {
+          if (z > 0 && Math.abs(x) < 2) continue; // the way in
+          const h = b.range(0.9, 1.4);
+          b.box(b.range(0.4, 0.55), h, b.range(0.3, 0.4), tint(TUFA, b.range(-0.06, 0.04)), { at: [x, 0, z], rotY: b.range(-0.3, 0.3) });
+        }
+      });
       // two taller stones at the entrance
-      b.sym((s) => b.box(0.6, 1.8, 0.5, tint(TUFA, -0.03), { at: [s * 2.2, 0, hd] }));
+      b.lasting(() => { b.sym((s) => b.box(0.6, 1.8, 0.5, tint(TUFA, -0.03), { at: [s * 2.2, 0, hd] })); });
 
       // the altar: stacked tufa blocks with ash and a fire on top
       b.group({ at: [0, 0, -OZ] }, () => oldAltar(b, TUFA));
       b.box(1.2, 0.08, 0.8, P.soil, { at: [0, 1.2, 1.2], jitter: false });
-      for (let i = 0; i < 4; i++) b.log(0.06, 0.9, P.oakDark, { at: [b.range(-0.4, 0.4), 1.25, 1.2 + b.range(-0.2, 0.2)], rotY: b.range(0, 3) });
-      b.cone(0.3, 0.6, 0xe0883a, { at: [0, 1.3, 1.2], segs: 5 });
+      b.loose(() => {
+        for (let i = 0; i < 4; i++) b.log(0.06, 0.9, P.oakDark, { at: [b.range(-0.4, 0.4), 1.25, 1.2 + b.range(-0.2, 0.2)], rotY: b.range(0, 3) });
+        b.cone(0.3, 0.6, 0xe0883a, { at: [0, 1.3, 1.2], segs: 5 });
+      });
 
       // the votive pit: a ring of stones round a dark hole, with offerings beside it
       b.cyl(1.0, 0.03, P.soil, { at: [4.6, 0.02, 4.0], segs: 8, jitter: false });
@@ -58,9 +62,11 @@ export const sacredEnclosure: BuildingDef = {
         const t = (i / 9) * Math.PI * 2;
         b.blob(0.22, tint(TUFA, -0.1), { at: [4.6 + Math.cos(t) * 1.05, 0.1, 4.0 + Math.sin(t) * 1.05], stretch: [1, 0.6, 1], detail: 0 });
       }
-      for (const [x, z, r, h] of [[5.9, 5.2, 0.18, 0.35], [6.2, 4.7, 0.13, 0.25], [3.4, 5.5, 0.15, 0.3], [5.6, 2.8, 0.1, 0.2]] as const) {
-        b.cyl(r, h, P.mud, { at: [x, 0, z], rTop: r * 0.7, segs: 6 });
-      }
+      b.loose(() => {
+        for (const [x, z, r, h] of [[5.9, 5.2, 0.18, 0.35], [6.2, 4.7, 0.13, 0.25], [3.4, 5.5, 0.15, 0.3], [5.6, 2.8, 0.1, 0.2]] as const) {
+          b.cyl(r, h, P.mud, { at: [x, 0, z], rTop: r * 0.7, segs: 6 });
+        }
+      });
 
       // a wooden post for hanging gifts, and a cut-turf seat for the priest
       b.cyl(0.12, 2.4, P.oak, { at: [-3.2, 0, 2.4], segs: 5 });

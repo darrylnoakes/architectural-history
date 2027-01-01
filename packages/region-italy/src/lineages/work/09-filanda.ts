@@ -118,7 +118,7 @@ export const filanda: BuildingDef = {
       { at: [cx, 2.7, cz], segs: 12 },
     );
     // a coal heap and barrows
-    b.blob(1.5, 0x3e3e40, { at: [bx - 0.5, 0, bz + 5.4], stretch: [1.2, 0.45, 0.9] });
+    b.loose(() => { b.blob(1.5, 0x3e3e40, { at: [bx - 0.5, 0, bz + 5.4], stretch: [1.2, 0.45, 0.9] }); });
 
     // ---- the river side: a pump house drawing water for the boiler and basins
     b.box(3.0, 3.0, 2.6, brick, { at: [-11, 0, -8.6] });

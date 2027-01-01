@@ -165,13 +165,17 @@ export const goulan: BuildingDef = {
     b.sym((s) => b.box(0.14, EAVE - 0.3, SZB - ZB, board, { at: [s * (SX + 1.5), 0, (SZB + ZB) / 2] }));
     b.box(SX * 2 + 3, 0.12, SZB - ZB, timber, { at: [0, EAVE - 0.42, (SZB + ZB) / 2] }); // its ceiling
     b.sym((s) => {
-      b.box(1.3, 2.3, 0.06, s > 0 ? clothB : clothA, { at: [s * 2.7, SH, SZB + 0.1] }); // curtains
+      b.loose(() => {
+        b.box(1.3, 2.3, 0.06, s > 0 ? clothB : clothA, { at: [s * 2.7, SH, SZB + 0.1] }); // curtains
+      });
       b.box(1.6, 0.18, 0.12, red, { at: [s * 2.7, SH + 2.3, SZB + 0.12] });
     });
     // a painted hanging between the doors
-    b.box(2.6, 2.4, 0.05, tint(P.paperWindow, -0.05), { at: [0, SH + 0.4, SZB + 0.1] });
-    b.box(1.8, 0.8, 0.04, tint(P.glazeGreen, 0.15), { at: [0, SH + 1.0, SZB + 0.14] });
-    b.box(1.2, 0.5, 0.04, tint(P.qingLimestone, -0.05), { at: [0.2, SH + 1.8, SZB + 0.14] });
+    b.loose(() => {
+      b.box(2.6, 2.4, 0.05, tint(P.paperWindow, -0.05), { at: [0, SH + 0.4, SZB + 0.1] });
+      b.box(1.8, 0.8, 0.04, tint(P.glazeGreen, 0.15), { at: [0, SH + 1.0, SZB + 0.14] });
+      b.box(1.2, 0.5, 0.04, tint(P.qingLimestone, -0.05), { at: [0.2, SH + 1.8, SZB + 0.14] });
+    });
 
     // ---- the stage: a boarded platform with railings on three sides and a cloth valance on two posts
     b.box(SX * 2, SH, SZF - SZB, tint(timber, -0.06), { at: [0, 0, (SZF + SZB) / 2] });
@@ -193,13 +197,15 @@ export const goulan: BuildingDef = {
     rail(SX, SZF, SX, SZB + 1.6);
     for (const x of [-SX, SX]) for (const z of [SZF]) b.box(0.14, 1.0, 0.14, red, { at: [x, SH, z] });
     // the stage posts and a valance between them
-    b.box(SX * 2, 0.7, 0.06, clothA, { at: [0, EAVE + 0.2, Z2 + 0.15] });
+    b.loose(() => { b.box(SX * 2, 0.7, 0.06, clothA, { at: [0, EAVE + 0.2, Z2 + 0.15] }); });
     b.box(SX * 2, 0.24, 0.22, red, { at: [0, EAVE + 0.9, Z2] });
     // steps down from the dressing room side
     b.sym((s) => b.stairs(1.1, SH, 1.6, 4, timber, { at: [s * (SX + 0.75), 0, SZB + 1.5], rotY: s * Math.PI / 2 }));
     // the musicians' drum and bench at the back of the stage
-    b.cyl(0.35, 0.5, red, { at: [-3.8, SH + 0.08, SZB + 1.0], segs: 8 });
-    b.box(1.4, 0.45, 0.4, timber, { at: [-2.6, SH + 0.08, SZB + 0.9] });
+    b.loose(() => {
+      b.cyl(0.35, 0.5, red, { at: [-3.8, SH + 0.08, SZB + 1.0], segs: 8 });
+      b.box(1.4, 0.45, 0.4, timber, { at: [-2.6, SH + 0.08, SZB + 0.9] });
+    });
 
     // ---- the stands: tiers of benches along both sides and across the back, either side of the gate
     const tier = tint(timber, -0.1);
@@ -219,9 +225,11 @@ export const goulan: BuildingDef = {
       });
     }
     // a few stools on the floor in front of the stage
-    for (const [x, z] of [[-3, 0.6], [-1.2, 1.4], [1.0, 0.9], [2.8, 1.8], [-2.2, 3.0], [0.4, 3.4], [2.4, 4.4], [-0.8, 5.2]] as const) {
-      b.box(0.9, 0.45, 0.32, board, { at: [x, 0, z] });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[-3, 0.6], [-1.2, 1.4], [1.0, 0.9], [2.8, 1.8], [-2.2, 3.0], [0.4, 3.4], [2.4, 4.4], [-0.8, 5.2]] as const) {
+        b.box(0.9, 0.45, 0.32, board, { at: [x, 0, z] });
+      }
+    });
 
     // ---- the gate: a small tiled roof over the opening, a playbill and lanterns
     b.sym((s) => b.cyl(0.15, 3.0, red, { at: [s * 1.8, 0, ZF + 0.2], segs: 6 }));
@@ -237,13 +245,15 @@ export const goulan: BuildingDef = {
     for (const [x, c] of [[-7.5, clothA], [-4.2, clothB], [4.2, clothA], [7.5, clothB]] as const) {
       banner(b, [x, 0, ZF + 2.4], 5.6, c, { rotY: x < 0 ? Math.PI : 0, w: 0.6, len: 2.6 });
     }
-    b.sym((s) => {
-      b.group({ at: [s * 12.6, 0, ZF + 4.0] }, () => {
-        b.box(2.2, 0.85, 0.9, timber);
-        for (const [x, z] of [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.9], [1.1, 0.9]] as const) b.box(0.08, 2.4, 0.08, P.bamboo, { at: [x, 0, z], jitter: false });
-        b.shed(2.6, 2.0, 0.35, s > 0 ? tint(P.reed, -0.05) : tint(P.whitewash, -0.08), { at: [0, 2.4, 0.1], high: '-z' });
-        b.cyl(0.25, 0.4, tint(P.terracotta, -0.1), { at: [-0.5, 0.85, 0], segs: 6 });
-        b.cyl(0.22, 0.3, tint(P.bamboo, -0.15), { at: [0.5, 0.85, 0], segs: 6 });
+    b.loose(() => {
+      b.sym((s) => {
+        b.group({ at: [s * 12.6, 0, ZF + 4.0] }, () => {
+          b.box(2.2, 0.85, 0.9, timber);
+          for (const [x, z] of [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.9], [1.1, 0.9]] as const) b.box(0.08, 2.4, 0.08, P.bamboo, { at: [x, 0, z], jitter: false });
+          b.shed(2.6, 2.0, 0.35, s > 0 ? tint(P.reed, -0.05) : tint(P.whitewash, -0.08), { at: [0, 2.4, 0.1], high: '-z' });
+          b.cyl(0.25, 0.4, tint(P.terracotta, -0.1), { at: [-0.5, 0.85, 0], segs: 6 });
+          b.cyl(0.22, 0.3, tint(P.bamboo, -0.15), { at: [0.5, 0.85, 0], segs: 6 });
+        });
       });
     });
     plaque(b, [0, 2.38, ZF + 0.35], '+z', 1.8, 0.5, P.lacquerBlack, P.gold, 3);

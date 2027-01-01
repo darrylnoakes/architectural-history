@@ -49,9 +49,11 @@ export const shindenHall: BuildingDef = {
       b.box(3.4, 0.16, 0.16, timber, { at: [cx, y - 0.62, z1 - 0.35] });
     }
     // inside: a few loose mats, a dais with curtains on a stand, a folding screen, seen through the open bay
-    b.box(1.8, 0.07, 0.9, P.tatami, { at: [cx, floor, cz + 2.6] });
-    b.box(2.6, 1.75, 0.05, mix(P.shikkui, P.gold, 0.25), { at: [cx, floor, cz + 0.6], jitter: false });
-    b.box(1.5, 1.3, 0.06, mix(P.shuNuri, P.shikkui, 0.65), { at: [cx - 0.3, floor, cz + 1.6] });
+    b.loose(() => {
+      b.box(1.8, 0.07, 0.9, P.tatami, { at: [cx, floor, cz + 2.6] });
+      b.box(2.6, 1.75, 0.05, mix(P.shikkui, P.gold, 0.25), { at: [cx, floor, cz + 0.6], jitter: false });
+      b.box(1.5, 1.3, 0.06, mix(P.shuNuri, P.shikkui, 0.65), { at: [cx - 0.3, floor, cz + 1.6] });
+    });
 
     // ---- the east pavilion (tai), its ridge at right angles, and the corridors
     const ex = 15.6, ez = -10.4;
@@ -82,9 +84,11 @@ export const shindenHall: BuildingDef = {
     bridge(b, [-3.4, 3.6], [-3.4, 9.3], { w: 1.9, rise: 0.95, color: P.sugiBoard, rail: P.shuNuri, down: 1.1, n: 7, posts: 4, bed: tint(P.sugiBoard, 0.05) });
     bridge(b, [-4.6, 14.6], [-6, 18.6], { w: 1.5, color: P.sugiBoard, down: 1.1, posts: 2 });
     rockGroup(b, -0.6, 12.4, 1.0, 31);
-    b.group({ at: [5.6, -0.42, 11.5], rotY: 0.9 }, () => {
-      b.extrude([[-2.2, 0.55], [-1.6, -0.05], [1.5, -0.05], [2.3, 0.75], [1.4, 0.38], [-1.4, 0.34]], 1.05, P.sugiBoard);
-      b.box(2.4, 0.03, 0.8, P.windowDark, { at: [0, 0.36, 0], jitter: false, glow: false });
+    b.loose(() => {
+      b.group({ at: [5.6, -0.42, 11.5], rotY: 0.9 }, () => {
+        b.extrude([[-2.2, 0.55], [-1.6, -0.05], [1.5, -0.05], [2.3, 0.75], [1.4, 0.38], [-1.4, 0.34]], 1.05, P.sugiBoard);
+        b.box(2.4, 0.03, 0.8, P.windowDark, { at: [0, 0.36, 0], jitter: false, glow: false });
+      });
     });
     pines(b, [[-5.6, 12.2, 4.4, 3], [14, 20.8, 5.2, 7], [-9.5, 20.6, 5.6, 9], [-18.6, 4.5, 5, 5]]);
     maple(b, 8.4, 21.6, 4.6, mix(P.leaf, P.leafAutumn, 0.15));

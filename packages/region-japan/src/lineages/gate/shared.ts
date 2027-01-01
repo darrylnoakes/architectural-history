@@ -110,20 +110,24 @@ export function buckets(b: Builder, at: Vec3, rotY: number, color: number, troug
     b.box(1.5, 0.02, 0.52, P.water, { at: [0, 0.62, 0], mat: 'glass', ...NJ });
     for (const y of [0.1, 0.44]) b.box(1.76, 0.06, 0.78, P.sugiBoard, { at: [0, y, 0], ...NJ });
     b.box(1.8, 0.07, 0.5, trough, { at: [0, 0.68, 0] });
-    for (let r = 0; r < 3; r++) {
-      const n = 4 - r;
-      for (let i = 0; i < n; i++) b.cyl(0.17, 0.3, color, { at: [(i - (n - 1) / 2) * 0.4, 0.75 + r * 0.31, 0], rTop: 0.2, segs: 7 });
-    }
+    b.loose(() => {
+      for (let r = 0; r < 3; r++) {
+        const n = 4 - r;
+        for (let i = 0; i < n; i++) b.cyl(0.17, 0.3, color, { at: [(i - (n - 1) / 2) * 0.4, 0.75 + r * 0.31, 0], rTop: 0.2, segs: 7 });
+      }
+    });
   });
 }
 
 /** A round-headed stone figure of Jizo about 0.9 m high with a red bib, facing +Z in its own frame. */
 export function jizo(b: Builder, at: Vec3, h: number, rotY = 0): void {
-  b.group({ at, rotY, scale: h / 0.95 }, () => {
-    b.box(0.46, 0.2, 0.4, P.ishigaki);
-    b.lathe([[0.17, 0], [0.2, 0.2], [0.17, 0.42], [0.08, 0.5], [0.07, 0.53]], P.ishigaki, { at: [0, 0.2, 0], segs: 8 });
-    b.sphere(0.12, tint(P.ishigaki, 0.05), { at: [0, 0.82, 0], segs: 8 });
-    b.box(0.26, 0.2, 0.06, P.doorRed, { at: [0, 0.44, 0.18], rot: [-0.12, 0, 0], ...NJ });
+  return b.lasting(() => {
+    b.group({ at, rotY, scale: h / 0.95 }, () => {
+      b.box(0.46, 0.2, 0.4, P.ishigaki);
+      b.lathe([[0.17, 0], [0.2, 0.2], [0.17, 0.42], [0.08, 0.5], [0.07, 0.53]], P.ishigaki, { at: [0, 0.2, 0], segs: 8 });
+      b.sphere(0.12, tint(P.ishigaki, 0.05), { at: [0, 0.82, 0], segs: 8 });
+      b.box(0.26, 0.2, 0.06, P.doorRed, { at: [0, 0.44, 0.18], rot: [-0.12, 0, 0], ...NJ });
+    });
   });
 }
 

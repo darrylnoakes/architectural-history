@@ -126,7 +126,7 @@ export const hanFarmstead: BuildingDef = {
     b.sym((s) => b.panel(0.36, 0.3, P.windowDark, { at: [gx + s * 0.8, 2.4, gz + 1.05], facing: '+z', depth: 0.04 }));
     b.panel(0.7, 1.1, tint(P.oak, -0.12), { at: [gx, 1.1, gz + 1.05], facing: '+z', depth: 0.06 });
     hanRoof(b, 2.8, 2.1, 0.8, [gx, 2.96, gz], { overhang: 0.5, wall: plaster });
-    b.beam([gx + 0.2, 0.05, gz + 2.3], [gx + 0.2, 1.05, gz + 1.2], 0.3, 0.08, tint(P.oak, -0.08));
+    b.loose(() => { b.beam([gx + 0.2, 0.05, gz + 2.3], [gx + 0.2, 1.05, gz + 1.2], 0.3, 0.08, tint(P.oak, -0.08)); });
     b.collider(3.1, 2.5, { at: [gx, 0, gz] });
 
     // ---- the pigsty with the privy on posts over its corner, in the east front corner

@@ -103,19 +103,19 @@ export const templeQuay: BuildingDef = {
 
     // the god's boat at the front, with a towing boat ahead, and priests waiting
     godsBoat(b, 1, -44.6);
-    b.beam([0, T + 0.14, -48.3], [0.4, 0.4, -46.0], 1.3, 0.1, P.cedarMast);
+    b.loose(() => b.beam([0, T + 0.14, -48.3], [0.4, 0.4, -46.0], 1.3, 0.1, P.cedarMast));
     rope(b, [-6.2, T + 0.5, -48.4], [-6.6, 0.6, -45.2], 0.1);
     rope(b, [6.2, T + 0.5, -48.4], [7.6, 0.6, -45.2], 0.1);
     for (const [x, z, r] of [[-1.2, -51, 0], [1.2, -51.2, 0], [0, -53.6, 0]]) person(b, [x, T + 0.12, z], r, { cloth: P.gypsumWhite, head: 0x8a5a3c });
     // the portable shrine on their poles
-    b.sym((k) => b.box(0.1, 0.1, 4.0, P.cedarMast, { at: [k * 0.45, T + 1.42, -52.2] }));
-    b.batterWall(0.95, 0.95, 1.2, P.giltElectrum, { at: [0, T + 1.52, -52.2], batter: 0.05, cavetto: 0.24 });
+    b.loose(() => b.sym((k) => b.box(0.1, 0.1, 4.0, P.cedarMast, { at: [k * 0.45, T + 1.42, -52.2] })));
+    b.loose(() => b.batterWall(0.95, 0.95, 1.2, P.giltElectrum, { at: [0, T + 1.52, -52.2], batter: 0.05, cavetto: 0.24 }));
     // torches for a feast night
     for (const [x, z] of [[-6.0, -49.2], [6.0, -49.2], [-3.2, -66.2], [3.2, -66.2]]) {
       const y = z > -60 ? T + 0.12 : 0;
       b.cyl(0.07, 1.7, P.cedarMast, { at: [x, y, z], segs: 5 });
       b.cyl(0.1, 0.16, P.bronze, { at: [x, y + 1.66, z], rTop: 0.2, segs: 6 });
-      b.cone(0.13, 0.34, P.windowLit, { at: [x, y + 1.8, z], segs: 5, jitter: false });
+      b.loose(() => b.cone(0.13, 0.34, P.windowLit, { at: [x, y + 1.8, z], segs: 5, jitter: false }));
       b.light([x, y + 0.05, z], 4.5, 0xff9a3c);
     }
 

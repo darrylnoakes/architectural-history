@@ -73,7 +73,9 @@ export const glassPavilionHouse: BuildingDef = {
     for (const [x, z] of [[gx0, gz0], [gx1, gz0], [0, gz0]]) b.box(0.16, gH - 0.3, 0.16, steel, { at: [x, 0.3, z] });
     // inside: a kitchen island, a long sofa, a fireplace block against the stone wall
     b.box(3.0, 0.95, 1.0, P.white, { at: [3.0, 0.3, 0.6] });
-    b.box(3.2, 0.45, 1.0, P.clapboardGrey, { at: [-3.0, 0.3, -0.8] });
+    b.loose(() => {
+      b.box(3.2, 0.45, 1.0, P.clapboardGrey, { at: [-3.0, 0.3, -0.8] });
+    });
     b.box(2.2, 2.4, 0.7, stone, { at: [-3.0, 0.3, gz1 - 0.35] });
     // the thin roof slab with its deep overhang and dark steel fascia
     const ov = 1.6;
@@ -145,17 +147,21 @@ export const glassPavilionHouse: BuildingDef = {
     b.box(20.0, 0.3, 3.6, P.paving, { at: [-1.0, 0, pz] });
     b.box(17.0, 0.06, 2.2, P.water, { at: [-1.0, 0.28, pz], mat: 'glass', jitter: false });
     b.box(17.4, 0.02, 2.6, tint(P.water, -0.15), { at: [-1.0, 0.27, pz] });
-    for (const x of [-7.5, -5.5]) b.box(0.7, 0.35, 1.8, P.white, { at: [x, 0.3, pz + 2.6] });
+    b.loose(() => {
+      for (const x of [-7.5, -5.5]) b.box(0.7, 0.35, 1.8, P.white, { at: [x, 0.3, pz + 2.6] });
+    });
 
     // ---- the garden and the drive
     b.box(5.4, 0.05, 3.8, P.concrete, { at: [6.2, 0, 12.0] });
     car(b, 'modern', b.pick([P.white, P.cladGrey, P.cladBlue]), [6.4, 0, 12.0], 0);
     b.box(1.4, 0.05, 4.0, P.paving, { at: [cx0 - 1.8, 0, 12.0] });
-    for (let i = 0; i < 14; i++) {
-      const x = b.range(-12, -5);
-      const z = b.range(6, 13);
-      b.cone(0.35, b.range(0.6, 1.0), b.pick([P.grassDry, P.crop, P.meadow]), { at: [x, 0, z], segs: 5 });
-    }
+    b.lasting(() => {
+      for (let i = 0; i < 14; i++) {
+        const x = b.range(-12, -5);
+        const z = b.range(6, 13);
+        b.cone(0.35, b.range(0.6, 1.0), b.pick([P.grassDry, P.crop, P.meadow]), { at: [x, 0, z], segs: 5 });
+      }
+    });
     b.tree(9, { at: [-9.7, 0, -2.6], kind: 'round', color: P.leafDark });
     b.tree(8, { at: [10.0, 0, -5.0], kind: 'round' });
     b.tree(7, { at: [-9.0, 0, 9.0], kind: 'round', color: P.leaf });

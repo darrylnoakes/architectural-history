@@ -6,29 +6,37 @@ function hearth(b: Builder, at: Vec3, clay: number) {
   const [x, y, z] = at;
   b.box(1.5, 0.75, 1.1, clay, { at: [x, y, z] });
   b.box(0.7, 0.12, 0.6, P.timberBlack, { at: [x, y + 0.75, z + 0.1] }); // the charcoal fire bed
-  b.box(0.35, 0.06, 0.3, 0xd8762f, { at: [x, y + 0.86, z + 0.1], jitter: false }); // glowing coals
+  b.loose(() => {
+    b.box(0.35, 0.06, 0.3, 0xd8762f, { at: [x, y + 0.86, z + 0.1], jitter: false }); // glowing coals
+  });
   // a clay wall shielding the bellows, with the nozzle (tuyère) through it
   b.box(1.5, 0.5, 0.25, tint(clay, -0.06), { at: [x, y + 0.75, z - 0.42] });
   // two leather bag bellows, worked by hand
-  for (const dx of [-0.35, 0.35]) {
-    b.blob(0.32, 0x6b4a32, { at: [x + dx, y + 0.95, z - 0.95], stretch: [0.8, 0.5, 1.3], detail: 0 });
-    b.beam([x + dx, y + 1.05, z - 1.3], [x + dx, y + 1.4, z - 1.55], 0.05, 0.05, P.oak);
-  }
+  b.loose(() => {
+    for (const dx of [-0.35, 0.35]) {
+      b.blob(0.32, 0x6b4a32, { at: [x + dx, y + 0.95, z - 0.95], stretch: [0.8, 0.5, 1.3], detail: 0 });
+      b.beam([x + dx, y + 1.05, z - 1.3], [x + dx, y + 1.4, z - 1.55], 0.05, 0.05, P.oak);
+    }
+  });
 }
 
 /** An anvil block on an oak stump, with a hammer laid on it. */
 function anvil(b: Builder, at: Vec3) {
-  const [x, y, z] = at;
-  b.cyl(0.32, 0.55, P.oakDark, { at: [x, y, z], segs: 7 });
-  b.box(0.36, 0.22, 0.24, P.iron, { at: [x, y + 0.55, z] });
-  b.box(0.05, 0.05, 0.35, P.oak, { at: [x + 0.1, y + 0.78, z + 0.1], jitter: false });
+  return b.loose(() => {
+    const [x, y, z] = at;
+    b.cyl(0.32, 0.55, P.oakDark, { at: [x, y, z], segs: 7 });
+    b.box(0.36, 0.22, 0.24, P.iron, { at: [x, y + 0.55, z] });
+    b.box(0.05, 0.05, 0.35, P.oak, { at: [x + 0.1, y + 0.78, z + 0.1], jitter: false });
+  });
 }
 
 /** A bipyramidal iron ingot (the Gaulish trade bar), lying along X. */
 function ingot(b: Builder, at: Vec3) {
-  b.group({ at, rot: [0, 0, Math.PI / 2] }, () => {
-    b.cone(0.07, 0.25, P.iron, { at: [0, 0, 0], segs: 4 });
-    b.cone(0.07, 0.25, P.iron, { at: [0, 0, 0], segs: 4, rot: [Math.PI, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rot: [0, 0, Math.PI / 2] }, () => {
+      b.cone(0.07, 0.25, P.iron, { at: [0, 0, 0], segs: 4 });
+      b.cone(0.07, 0.25, P.iron, { at: [0, 0, 0], segs: 4, rot: [Math.PI, 0, 0] });
+    });
   });
 }
 
@@ -85,11 +93,11 @@ export const gaulishForge: BuildingDef = {
     b.box(1.3, 0.45, 0.55, P.oakDark, { at: [sx + 2.6, 0, sz - 0.3] }); // quenching trough (a hollowed log)
     water(b, 1.1, 0.4, [sx + 2.6, 0.42, sz - 0.3]);
     // tools hung on the back wall: tongs and hammers
-    for (const x of lin(5, sx + 0.8, sx + 3.2)) b.box(0.05, 0.7, 0.05, P.iron, { at: [x, 1.0, sz - SD / 2 + 0.28], jitter: false });
+    b.loose(() => { for (const x of lin(5, sx + 0.8, sx + 3.2)) b.box(0.05, 0.7, 0.05, P.iron, { at: [x, 1.0, sz - SD / 2 + 0.28], jitter: false }); });
     b.box(2.6, 0.08, 0.1, P.oak, { at: [sx + 2.0, 1.7, sz - SD / 2 + 0.28] });
     // a stock of iron trade bars by the door and a heap of scale and slag outside
     for (let i = 0; i < 6; i++) ingot(b, [sx + 3.6 + (i % 3) * 0.14, 0.1 + Math.floor(i / 3) * 0.12, sz + SD / 2 + 0.3]);
-    b.box(0.8, 0.1, 0.5, P.oak, { at: [sx + 3.8, 0, sz + SD / 2 + 0.3] });
+    b.loose(() => { b.box(0.8, 0.1, 0.5, P.oak, { at: [sx + 3.8, 0, sz + SD / 2 + 0.3] }); });
     heap(b, [sx - SW / 2 - 1.2, 0, sz - 1.4], 1.0, 0.6, 0x4a423c);
 
     // ---- the bronze-caster's shelter: smaller, on four posts, with a crucible hearth in a pit
@@ -105,13 +113,17 @@ export const gaulishForge: BuildingDef = {
     // the crucible hearth: a clay-lined ring with the crucible sitting in the coals
     b.cyl(0.6, 0.3, tint(clay, -0.08), { at: [bx, 0, bz - 0.2], segs: 9 });
     b.cyl(0.42, 0.04, P.timberBlack, { at: [bx, 0.28, bz - 0.2], segs: 9, jitter: false });
-    b.cyl(0.12, 0.22, 0xb07850, { at: [bx, 0.3, bz - 0.2], rTop: 0.15, segs: 7 });
-    b.blob(0.25, 0x6b4a32, { at: [bx - 0.85, 0.3, bz - 0.4], stretch: [1.2, 0.6, 0.9], detail: 0 }); // bellows
+    b.loose(() => { b.cyl(0.12, 0.22, 0xb07850, { at: [bx, 0.3, bz - 0.2], rTop: 0.15, segs: 7 }); });
+    b.loose(() => {
+      b.blob(0.25, 0x6b4a32, { at: [bx - 0.85, 0.3, bz - 0.4], stretch: [1.2, 0.6, 0.9], detail: 0 }); // bellows
+    });
     // a bench with clay moulds, and a basket of scrap bronze
     b.box(2.0, 0.7, 0.6, P.oak, { at: [bx + 1.1, 0, bz + 1.2] });
-    for (const x of lin(4, bx + 0.4, bx + 1.8)) b.box(0.28, 0.14, 0.2, tint(clay, -0.12), { at: [x, 0.7, bz + 1.2] });
-    b.cyl(0.3, 0.4, P.wattle, { at: [bx - 1.6, 0, bz + 1.3], rTop: 0.36, segs: 8 });
-    b.cyl(0.26, 0.04, P.bronze, { at: [bx - 1.6, 0.38, bz + 1.3], segs: 8, jitter: false });
+    b.loose(() => { for (const x of lin(4, bx + 0.4, bx + 1.8)) b.box(0.28, 0.14, 0.2, tint(clay, -0.12), { at: [x, 0.7, bz + 1.2] }); });
+    b.loose(() => {
+      b.cyl(0.3, 0.4, P.wattle, { at: [bx - 1.6, 0, bz + 1.3], rTop: 0.36, segs: 8 });
+      b.cyl(0.26, 0.04, P.bronze, { at: [bx - 1.6, 0.38, bz + 1.3], segs: 8, jitter: false });
+    });
 
     // ---- the smith's house: wattle and daub walls on posts, a door to the yard, a steep thatch
     const hx = 11.2;
@@ -129,13 +141,15 @@ export const gaulishForge: BuildingDef = {
     charcoalStack(b, [-14.2, 0, -5.5], 2.2, 1.7);
     charcoalStack(b, [-13.0, 0, -1.2], 1.4, 1.0, tint(P.timberBlack, 0.08)); // a heap of finished charcoal
     logPile(b, [-14.5, 0, 3.5], 3.2, 3);
-    for (const [x, z] of [
-      [-11.4, 0.4],
-      [-11.0, 1.2],
-    ]) {
-      b.cyl(0.32, 0.55, P.wattle, { at: [x, 0, z], rTop: 0.4, segs: 8 });
-      b.cyl(0.36, 0.05, P.timberBlack, { at: [x, 0.52, z], segs: 8, jitter: false });
-    }
+    b.loose(() => {
+      for (const [x, z] of [
+        [-11.4, 0.4],
+        [-11.0, 1.2],
+      ]) {
+        b.cyl(0.32, 0.55, P.wattle, { at: [x, 0, z], rTop: 0.4, segs: 8 });
+        b.cyl(0.36, 0.05, P.timberBlack, { at: [x, 0.52, z], segs: 8, jitter: false });
+      }
+    });
     fence(b, -17.6, -1.6, 9.6);
     fence(b, 2.2, 17.6, 9.6);
     for (const x of [-1.6, 2.2]) b.cyl(0.14, 2.0, P.oakDark, { at: [x, 0, 9.6], segs: 6 });

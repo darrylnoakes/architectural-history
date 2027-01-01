@@ -171,7 +171,7 @@ function guardhouse(b: Builder) {
     b.box(5.5, 0.18, 0.16, wood, { at: [0, 2.2, 1.1] });
     b.box(1.7, 1.5, 0.08, P.sugiBoard, { at: [-1.75, 0.62, 1.05] });
     // the guard's lances, pikes and man-catchers in their rack
-    stakes(b, [0, 1, 2, 3, 4].map((i) => ({ p0: [0.6 + i * 0.35, 0.6, -1.0], p1: [0.6 + i * 0.35, 2.3, -1.03], r: 0.025 })), P.lacquerRed);
+    b.loose(() => { stakes(b, [0, 1, 2, 3, 4].map((i) => ({ p0: [0.6 + i * 0.35, 0.6, -1.0], p1: [0.6 + i * 0.35, 2.3, -1.03], r: 0.025 })), P.lacquerRed); });
     b.gable(5.6, 2.6, 0.95, TILE, { at: [0, 2.38, 0], overhang: 0.5, thick: 0.13, wall: P.shikkuiAged });
     b.box(6.7, 0.28, 0.24, P.ibushiTileOld, { at: [0, 3.42, 0] });
     b.box(0.24, 0.34, 0.24, P.windowLit, { at: [2.0, 1.75, 1.35] });

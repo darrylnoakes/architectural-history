@@ -5,49 +5,51 @@ type Goods = 'rice' | 'salt' | 'cloth' | 'fish' | 'jars' | 'greens' | 'mats' | '
 
 /** A stall: four poles, a reed mat laid sloping over them, and another mat on the ground for the goods. The open side is local +Z. */
 function stall(b: Builder, at: Vec3, rotY: number, goods: Goods, w: number, seller: number): void {
-  b.group({ at, rotY }, () => {
-    const d = 1.9;
-    for (const x of [-w / 2, w / 2]) {
-      b.cyl(0.05, 2.05, P.bark, { at: [x, 0, d / 2], segs: 5 });
-      b.cyl(0.05, 1.55, P.bark, { at: [x, 0, -d / 2], segs: 5 });
-    }
-    const mat = b.pick([P.rushMat, P.reed, tint(P.rushMat, -0.06), P.kayaThatch]);
-    b.beam([0, 2.13, d / 2 + 0.3], [0, 1.5, -d / 2 - 0.25], w + 0.5, 0.06, mat);
-    for (const z of [-0.6, 0.5]) b.beam([-w / 2 - 0.3, 1.88 + z * 0.255, z], [w / 2 + 0.3, 1.88 + z * 0.255, z], 0.06, 0.05, P.bamboo);
-    if (b.chance(0.5)) b.box(w, 1.25, 0.04, tint(mat, -0.05), { at: [0, 0.28, -d / 2] });
-    b.box(w - 0.1, 0.05, 1.7, tint(P.tatami, -0.05), { at: [0, 0.03, 0.1] });
-    const y = 0.08;
-    if (goods === 'rice') {
-      bales(b, [-w / 4, y, -0.1], 2, 2, Math.PI / 2);
-      basket(b, [w / 4, y, 0.35], P.cream, 0.32);
-      b.box(0.3, 0.2, 0.3, P.hinoki, { at: [w / 4 + 0.05, y, -0.35] }); // the measuring box (masu)
-    } else if (goods === 'salt') {
-      for (const x of [-0.75, 0, 0.7]) basket(b, [x, y, 0.3], P.white, 0.28);
-      jar(b, [-0.35, y, -0.4], 0.8, P.greyBrick);
-    } else if (goods === 'cloth') {
-      cloth(b, [-0.65, y, 0.2], [P.daub, P.norenIndigo, P.bengara], 5);
-      cloth(b, [0.1, y, 0.25], [P.cream, P.daub], 4);
-      b.box(1.0, 0.85, 0.03, P.daub, { at: [0.55, 0.85, -0.5] });
-      b.box(0.45, 0.7, 0.03, P.kawaraBrown, { at: [-0.6, 0.95, -0.5] });
-    } else if (goods === 'fish') {
-      fish(b, [-0.5, y, 0.25], 1.0);
-      fish(b, [0.6, y, 0.25], 0.8);
-      for (let i = 0; i < 4; i++) b.box(0.06, 0.4, 0.05, P.oakSilver, { at: [-0.7 + i * 0.4, 1.3, 0.75] });
-    } else if (goods === 'jars') {
-      for (const [x, z, s] of [[-0.8, 0.3, 1.1], [-0.15, 0.35, 0.8], [0.45, 0.25, 1.0], [-0.45, -0.35, 0.9], [0.85, -0.3, 0.7]] as const) jar(b, [x, y, z], s, tint(P.greyBrick, s * 0.06 - 0.05));
-    } else if (goods === 'greens') {
-      basket(b, [-0.6, y, 0.3], P.leaf, 0.32);
-      basket(b, [0.15, y, 0.35], P.white, 0.28);
-      basket(b, [0.75, y, 0.1], P.leafAutumn, 0.28);
-    } else if (goods === 'mats') {
-      matRolls(b, [-0.5, y, 0], 5);
-      coil(b, [0.45, y, 0.3]);
-      coil(b, [0.8, y, -0.2]);
-    } else {
-      b.box(1.3, 0.12, 0.5, P.sugiBoard, { at: [-0.1, y, 0.3] });
-      for (let i = 0; i < 5; i++) b.box(0.16, 0.05, 0.3, P.iron, { at: [-0.6 + i * 0.25, y + 0.12, 0.3] });
-    }
-    person(b, [0.15, 0.08, -0.55], seller, { sit: true, hat: b.chance(0.3) });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const d = 1.9;
+      for (const x of [-w / 2, w / 2]) {
+        b.cyl(0.05, 2.05, P.bark, { at: [x, 0, d / 2], segs: 5 });
+        b.cyl(0.05, 1.55, P.bark, { at: [x, 0, -d / 2], segs: 5 });
+      }
+      const mat = b.pick([P.rushMat, P.reed, tint(P.rushMat, -0.06), P.kayaThatch]);
+      b.beam([0, 2.13, d / 2 + 0.3], [0, 1.5, -d / 2 - 0.25], w + 0.5, 0.06, mat);
+      for (const z of [-0.6, 0.5]) b.beam([-w / 2 - 0.3, 1.88 + z * 0.255, z], [w / 2 + 0.3, 1.88 + z * 0.255, z], 0.06, 0.05, P.bamboo);
+      if (b.chance(0.5)) b.box(w, 1.25, 0.04, tint(mat, -0.05), { at: [0, 0.28, -d / 2] });
+      b.box(w - 0.1, 0.05, 1.7, tint(P.tatami, -0.05), { at: [0, 0.03, 0.1] });
+      const y = 0.08;
+      if (goods === 'rice') {
+        bales(b, [-w / 4, y, -0.1], 2, 2, Math.PI / 2);
+        basket(b, [w / 4, y, 0.35], P.cream, 0.32);
+        b.box(0.3, 0.2, 0.3, P.hinoki, { at: [w / 4 + 0.05, y, -0.35] }); // the measuring box (masu)
+      } else if (goods === 'salt') {
+        for (const x of [-0.75, 0, 0.7]) basket(b, [x, y, 0.3], P.white, 0.28);
+        jar(b, [-0.35, y, -0.4], 0.8, P.greyBrick);
+      } else if (goods === 'cloth') {
+        cloth(b, [-0.65, y, 0.2], [P.daub, P.norenIndigo, P.bengara], 5);
+        cloth(b, [0.1, y, 0.25], [P.cream, P.daub], 4);
+        b.box(1.0, 0.85, 0.03, P.daub, { at: [0.55, 0.85, -0.5] });
+        b.box(0.45, 0.7, 0.03, P.kawaraBrown, { at: [-0.6, 0.95, -0.5] });
+      } else if (goods === 'fish') {
+        fish(b, [-0.5, y, 0.25], 1.0);
+        fish(b, [0.6, y, 0.25], 0.8);
+        for (let i = 0; i < 4; i++) b.box(0.06, 0.4, 0.05, P.oakSilver, { at: [-0.7 + i * 0.4, 1.3, 0.75] });
+      } else if (goods === 'jars') {
+        for (const [x, z, s] of [[-0.8, 0.3, 1.1], [-0.15, 0.35, 0.8], [0.45, 0.25, 1.0], [-0.45, -0.35, 0.9], [0.85, -0.3, 0.7]] as const) jar(b, [x, y, z], s, tint(P.greyBrick, s * 0.06 - 0.05));
+      } else if (goods === 'greens') {
+        basket(b, [-0.6, y, 0.3], P.leaf, 0.32);
+        basket(b, [0.15, y, 0.35], P.white, 0.28);
+        basket(b, [0.75, y, 0.1], P.leafAutumn, 0.28);
+      } else if (goods === 'mats') {
+        matRolls(b, [-0.5, y, 0], 5);
+        coil(b, [0.45, y, 0.3]);
+        coil(b, [0.8, y, -0.2]);
+      } else {
+        b.box(1.3, 0.12, 0.5, P.sugiBoard, { at: [-0.1, y, 0.3] });
+        for (let i = 0; i < 5; i++) b.box(0.16, 0.05, 0.3, P.iron, { at: [-0.6 + i * 0.25, y + 0.12, 0.3] });
+      }
+      person(b, [0.15, 0.08, -0.55], seller, { sit: true, hat: b.chance(0.3) });
+    });
   });
 }
 
@@ -91,10 +93,12 @@ export const crossingMarket: BuildingDef = {
       b.cyl(0.1, 2.7, P.hinokiAged, { at: [0, 0.2, 0], segs: 6 });
       b.blob(0.5, P.leafDark, { at: [0, 3.15, 0], stretch: [0.9, 1.25, 0.9] });
       b.cyl(0.15, 0.14, P.thatch, { at: [0, 2.2, 0], segs: 7 });
-      for (let i = 0; i < 4; i++) {
-        const a = (i / 4) * Math.PI * 2 + 0.5;
-        b.box(0.12, 0.55, 0.02, P.white, { at: [Math.sin(a) * 0.17, 1.7, Math.cos(a) * 0.17], rotY: a, jitter: false });
-      }
+      b.loose(() => {
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * Math.PI * 2 + 0.5;
+          b.box(0.12, 0.55, 0.02, P.white, { at: [Math.sin(a) * 0.17, 1.7, Math.cos(a) * 0.17], rotY: a, jitter: false });
+        }
+      });
     });
 
     // ---- the well and the hitching rail with packhorses, a big old tree for shade
@@ -114,13 +118,13 @@ export const crossingMarket: BuildingDef = {
       b.box(w - 0.2, 0.32, d - 0.8, P.sugiBoard, { at: [0, 0, -0.3] });
       b.thatchRoof(w, d, 1.5, P.kayaThatch, { at: [0, h, 0], form: 'kirizuma', thick: 0.3, overhang: 0.55, verge: 0.45, ridge: 'boards', wall: P.wattle });
       person(b, [0, 0.32, -0.2], P.doorGreen, { sit: true });
-      b.box(0.5, 0.35, 0.35, P.hinoki, { at: [0.9, 0.32, 0.1] });
+      b.loose(() => { b.box(0.5, 0.35, 0.35, P.hinoki, { at: [0.9, 0.32, 0.1] }); });
     });
 
     // ---- buyers, a man with a pack, a low fire
     for (const [x, z, i, hat] of [[-6.6, 8.3, 0, 1], [-1.0, 7.4, 3, 0], [2.6, 7.6, 1, 1], [6.8, 8.4, 5, 0], [-1.4, -2.4, 4, 1], [7.0, 2.8, 2, 0], [1.0, -8.0, 0, 0]] as const) person(b, [x, 0.04, z], robes[i], { hat: !!hat, load: i === 0 ? P.reed : undefined, rotY: x });
     b.cyl(0.4, 0.1, P.black, { at: [2.6, 0.04, -8.6], segs: 7 });
-    b.cone(0.16, 0.3, P.windowLit, { at: [2.6, 0.1, -8.6], segs: 5 });
+    b.loose(() => { b.cone(0.16, 0.3, P.windowLit, { at: [2.6, 0.1, -8.6], segs: 5 }); });
     b.light([2.6, 0, -8.6], 3.5, 0xff9040);
 
     b.collider(3.8, 3, { at: [9.0, 0, -8.6], rotY: -0.35 });

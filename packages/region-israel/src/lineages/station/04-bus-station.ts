@@ -111,10 +111,12 @@ function build(b: Builder): void {
   wallRects(b, [[-(BX1 - 4.3), 1.2, 1.4, 1.2]], P.windowDark, [0, 0, BZ - BR], '-z', 0.04);
   wallRects(b, [[-2, FH + 1.3, 1.6, 1.35], [-2, 1.2, 1.6, 1.3]], P.windowDark, [BX0, 0, BZ], '-x', 0.04);
   // tables outside the cafe
-  for (const [x, z] of [[-7.3, 16.4], [-10.4, 16.8], [-13.4, 16.5]] as const) {
-    b.cyl(0.42, 0.05, P.white, { at: [x, 0.75, z], segs: 8, ...Q });
-    boxes(b, [[x, 0.06, z, 0.07, 0.7, 0.07], [x - 0.8, 0.06, z, 0.4, 0.45, 0.4], [x + 0.8, 0.06, z, 0.4, 0.45, 0.4]], P.shutterBlueLevant, { under: true });
-  }
+  b.loose(() => {
+    for (const [x, z] of [[-7.3, 16.4], [-10.4, 16.8], [-13.4, 16.5]] as const) {
+      b.cyl(0.42, 0.05, P.white, { at: [x, 0.75, z], segs: 8, ...Q });
+      boxes(b, [[x, 0.06, z, 0.07, 0.7, 0.07], [x - 0.8, 0.06, z, 0.4, 0.45, 0.4], [x + 0.8, 0.06, z, 0.4, 0.45, 0.4]], P.shutterBlueLevant, { under: true });
+    }
+  });
 
   // ---- the platform under the canopy, and the kerbs between the bays
   sector(b, RI + 0.2, RO - 0.5, 0, 0.24, -A + 0.02, A - 0.02, 10, P.concrete);

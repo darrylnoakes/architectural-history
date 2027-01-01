@@ -369,8 +369,8 @@ export function stove(b: Builder, at: Vec3, facing: Facing, n = 2, color: number
     for (let i = 0; i < n; i++) {
       const x = (i - (n - 1) / 2) * 0.62;
       b.panel(0.3, 0.3, P.black, { at: [x, 0.05, 0.35], shape: 'round', depth: 0.01 });
-      b.cyl(0.21, 0.18, P.castIron, { at: [x, 0.55, 0], segs: 7, rTop: 0.24, jitter: false });
-      b.cyl(0.22, 0.06, P.sugiBoard, { at: [x, 0.73, 0], segs: 7, jitter: false });
+      b.loose(() => { b.cyl(0.21, 0.18, P.castIron, { at: [x, 0.55, 0], segs: 7, rTop: 0.24, jitter: false }); });
+      b.loose(() => { b.cyl(0.22, 0.06, P.sugiBoard, { at: [x, 0.73, 0], segs: 7, jitter: false }); });
     }
     b.panel(0.2, 0.1, P.windowLit, { at: [-((n - 1) / 2) * 0.62, 0.06, 0.36], depth: 0.012 });
   });
@@ -430,21 +430,23 @@ export function well(b: Builder, at: Vec3, o: { hood?: boolean; pump?: boolean; 
 
 /** A vegetable bed w × d: rows of earth with green tufts. */
 export function vegBed(b: Builder, w: number, d: number, at: Vec3, rnd: () => number): void {
-  b.group({ at }, () => {
-    b.box(w, 0.05, d, P.soil, { jitter: false });
-    const rows = Math.max(2, Math.round(w / 0.75));
-    const E = new Geo();
-    const L = [new Geo(), new Geo()];
-    for (let i = 0; i < rows; i++) {
-      const x = -w / 2 + ((i + 0.5) * w) / rows;
-      E.quad([x - 0.26, 0.05, -d / 2 + 0.1], [x - 0.26, 0.05, d / 2 - 0.1], [x, 0.17, d / 2 - 0.1], [x, 0.17, -d / 2 + 0.1]);
-      E.quad([x, 0.17, -d / 2 + 0.1], [x, 0.17, d / 2 - 0.1], [x + 0.26, 0.05, d / 2 - 0.1], [x + 0.26, 0.05, -d / 2 + 0.1]);
-      const n = Math.round(d / 0.62);
-      for (let k = 0; k < n; k++) L[i % 2].lump(x, 0.16, -d / 2 + ((k + 0.5) * d) / n, 0.17 + rnd() * 0.06, 0.2 + rnd() * 0.12, rnd() * 3);
-    }
-    E.put(b, tint(P.soil, 0.05));
-    L[0].put(b, P.leaf);
-    L[1].put(b, P.moss);
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.box(w, 0.05, d, P.soil, { jitter: false });
+      const rows = Math.max(2, Math.round(w / 0.75));
+      const E = new Geo();
+      const L = [new Geo(), new Geo()];
+      for (let i = 0; i < rows; i++) {
+        const x = -w / 2 + ((i + 0.5) * w) / rows;
+        E.quad([x - 0.26, 0.05, -d / 2 + 0.1], [x - 0.26, 0.05, d / 2 - 0.1], [x, 0.17, d / 2 - 0.1], [x, 0.17, -d / 2 + 0.1]);
+        E.quad([x, 0.17, -d / 2 + 0.1], [x, 0.17, d / 2 - 0.1], [x + 0.26, 0.05, d / 2 - 0.1], [x + 0.26, 0.05, -d / 2 + 0.1]);
+        const n = Math.round(d / 0.62);
+        for (let k = 0; k < n; k++) L[i % 2].lump(x, 0.16, -d / 2 + ((k + 0.5) * d) / n, 0.17 + rnd() * 0.06, 0.2 + rnd() * 0.12, rnd() * 3);
+      }
+      E.put(b, tint(P.soil, 0.05));
+      L[0].put(b, P.leaf);
+      L[1].put(b, P.moss);
+    });
   });
 }
 
@@ -493,22 +495,26 @@ export function backFence(b: Builder, zTop: number, h: number, kind: 'bamboo' | 
 
 /** A round clay jar. */
 export function jar(b: Builder, at: Vec3, r = 0.26, color: number = P.haniwa): void {
-  b.lathe([[r * 0.5, 0], [r, r * 0.9], [r * 0.6, r * 1.7], [r * 0.75, r * 1.95]], color, { at, segs: 7 });
+  return b.loose(() => {
+    b.lathe([[r * 0.5, 0], [r, r * 0.9], [r * 0.6, r * 1.7], [r * 0.75, r * 1.95]], color, { at, segs: 7 });
+  });
 }
 
 /** A stack of firewood along X. */
 export function firewood(b: Builder, at: Vec3, w: number, h: number, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    b.box(w, h, 0.4, P.bark, { jitter: false });
-    const G = new Geo();
-    const nx = Math.round(w / 0.2);
-    const ny = Math.round(h / 0.2);
-    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
-      const x = -w / 2 + ((i + 0.5) * w) / nx;
-      const y = ((j + 0.5) * h) / ny;
-      G.quad([x - 0.07, y, 0.205], [x, y - 0.07, 0.205], [x + 0.07, y, 0.205], [x, y + 0.07, 0.205]);
-    }
-    G.put(b, P.hinoki);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(w, h, 0.4, P.bark, { jitter: false });
+      const G = new Geo();
+      const nx = Math.round(w / 0.2);
+      const ny = Math.round(h / 0.2);
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+        const x = -w / 2 + ((i + 0.5) * w) / nx;
+        const y = ((j + 0.5) * h) / ny;
+        G.quad([x - 0.07, y, 0.205], [x, y - 0.07, 0.205], [x + 0.07, y, 0.205], [x, y + 0.07, 0.205]);
+      }
+      G.put(b, P.hinoki);
+    });
   });
 }
 
@@ -559,25 +565,29 @@ export function kura(b: Builder, x: number, zf: number, w: number, d: number, o:
 
 /** Washing on a bamboo pole between two posts, along X. */
 export function washing(b: Builder, at: Vec3, w: number, rnd: () => number): void {
-  b.group({ at }, () => {
-    const G = new Geo();
-    for (const e of [-1, 1]) G.box(e * (w / 2) - 0.03, e * (w / 2) + 0.03, 0, 2.0, -0.03, 0.03);
-    G.box(-w / 2 - 0.2, w / 2 + 0.2, 1.95, 2.0, -0.025, 0.025, true);
-    G.put(b, P.bamboo);
-    const cols = [P.norenIndigo, P.white, P.shikkuiAged];
-    const n = Math.max(2, Math.floor(w / 0.75));
-    for (let i = 0; i < n; i++) {
-      const x = -w / 2 + ((i + 0.5) * w) / n;
-      const h = 0.6 + rnd() * 0.5;
-      new Geo().quad([x - 0.27, 1.96 - h, 0.02], [x + 0.27, 1.96 - h, 0.04], [x + 0.27, 1.97, 0], [x - 0.27, 1.97, 0]).put(b, cols[i % 3]);
-    }
+  return b.loose(() => {
+    b.group({ at }, () => {
+      const G = new Geo();
+      for (const e of [-1, 1]) G.box(e * (w / 2) - 0.03, e * (w / 2) + 0.03, 0, 2.0, -0.03, 0.03);
+      G.box(-w / 2 - 0.2, w / 2 + 0.2, 1.95, 2.0, -0.025, 0.025, true);
+      G.put(b, P.bamboo);
+      const cols = [P.norenIndigo, P.white, P.shikkuiAged];
+      const n = Math.max(2, Math.floor(w / 0.75));
+      for (let i = 0; i < n; i++) {
+        const x = -w / 2 + ((i + 0.5) * w) / n;
+        const h = 0.6 + rnd() * 0.5;
+        new Geo().quad([x - 0.27, 1.96 - h, 0.02], [x + 0.27, 1.96 - h, 0.04], [x + 0.27, 1.97, 0], [x - 0.27, 1.97, 0]).put(b, cols[i % 3]);
+      }
+    });
   });
 }
 
 /** A small tree or shrub with a clear trunk: 40 triangles. */
 export function shrub(b: Builder, at: Vec3, h: number, color: number = P.leafDark): void {
-  b.cyl(h * 0.03, h * 0.55, P.bark, { at, segs: 4 });
-  b.blob(h * 0.3, color, { at: [at[0], at[1] + h * 0.72, at[2]], detail: 0, stretch: [1.1, 0.9, 1.1] });
+  return b.lasting(() => {
+    b.cyl(h * 0.03, h * 0.55, P.bark, { at, segs: 4 });
+    b.blob(h * 0.3, color, { at: [at[0], at[1] + h * 0.72, at[2]], detail: 0, stretch: [1.1, 0.9, 1.1] });
+  });
 }
 
 /** The wicket and the path in the slip beside a narrow house. */
@@ -650,9 +660,11 @@ export function machiyaInside(
   jar(b, [X(p.W - 0.42), 0, p.stoveZ - 2.85], 0.3, tint(P.bengara, -0.04));
   // the living room: a sunken hearth or brazier, a low table
   const zl = (p.rooms[0] + (p.rooms[1] ?? back)) / 2;
-  b.cyl(0.24, 0.22, P.tileBrown, { at: [X(room - 1.1), 0.46, zl - 0.5], segs: 8, jitter: false });
-  b.cyl(0.18, 0.02, P.windowLit, { at: [X(room - 1.1), 0.68, zl - 0.5], segs: 8, jitter: false });
-  b.light([X(room - 1.1), 0.46, zl - 0.5], 1.7, 0xffa860);
+  b.loose(() => {
+    b.cyl(0.24, 0.22, P.tileBrown, { at: [X(room - 1.1), 0.46, zl - 0.5], segs: 8, jitter: false });
+    b.cyl(0.18, 0.02, P.windowLit, { at: [X(room - 1.1), 0.68, zl - 0.5], segs: 8, jitter: false });
+    b.light([X(room - 1.1), 0.46, zl - 0.5], 1.7, 0xffa860);
+  });
 }
 
 /** Wing walls (sodekabe) at the ends of an upper storey, under the eave: plastered, with a tile cap. */

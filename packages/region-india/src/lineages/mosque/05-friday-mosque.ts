@@ -339,8 +339,10 @@ export const fridayMosque: BuildingDef = {
 
     // awnings and goods before the shops: thatch until the steel shutters come
     if (!q1995) {
-      for (const x of [-19.4, -12.2, 12.2, 23.0]) b.box(3.2, 0.12, 1.9, P.thatchOld, { at: [x, 3.0, Z1 + 0.95], rot: [0.32, 0, 0], ...STILL });
-      for (const [x, c] of [[-15.8, P.wheatRipe], [8.6, P.terracotta], [15.8, P.marigold]] as const) for (const d of [-0.7, 0.1, 0.9]) b.cyl(0.32, 0.3, c, { at: [x + d, 0.45, Z1 + 0.5], rTop: 0.38, segs: 7, ...STILL });
+      b.loose(() => {
+        for (const x of [-19.4, -12.2, 12.2, 23.0]) b.box(3.2, 0.12, 1.9, P.thatchOld, { at: [x, 3.0, Z1 + 0.95], rot: [0.32, 0, 0], ...STILL });
+        for (const [x, c] of [[-15.8, P.wheatRipe], [8.6, P.terracotta], [15.8, P.marigold]] as const) for (const d of [-0.7, 0.1, 0.9]) b.cyl(0.32, 0.3, c, { at: [x + d, 0.45, Z1 + 0.5], rTop: 0.38, segs: 7, ...STILL });
+      });
       for (const x of [-19.4, -8.6, 15.8]) oilLamp(b, [x + 1.0, 1.7, Z1 + 0.3], 2.8, 0);
       oilLamp(b, [-1.9, C + 1.7, GZ + GF + 0.5], 3.2, C);
       b.sym((s) => oilLamp(b, [s * 3.4, C + 2, HZ + 6.7], 3.4, C));
@@ -349,7 +351,9 @@ export const fridayMosque: BuildingDef = {
       flat(b, [rectOutline(-15.2, 3.45, 20.4, 0.3), rectOutline(15.2, 3.45, 20.4, 0.3)], P.islamicGreen, { at: [0, 0, Z1], z: 0.04 });
       for (const s of [1, -1]) flat(b, [rectOutline(0, 0, W - 24, 1.5)], P.islamicGreen, { at: [s * W / 2, C, HZ], facing: s > 0 ? '+x' : '-x', z: 0.02 });
       flat(b, [-19.4, -12.2, -8.6, 12.2, 19.4].map((x) => rectOutline(x, 0.45, 2.4, 2.2)), P.giSheet, { at: [0, 0, Z1], z: 0.1 });
-      for (const [x, c] of [[-15.8, P.hoardingRed], [15.8, P.tarpBlue], [23, P.hoardingYellow], [8.6, P.tarpBlue], [-23, P.marigold]] as const) b.box(3.0, 0.06, 1.7, c, { at: [x, 2.95, Z1 + 0.85], rot: [0.3, 0, 0], ...STILL });
+      b.loose(() => {
+        for (const [x, c] of [[-15.8, P.hoardingRed], [15.8, P.tarpBlue], [23, P.hoardingYellow], [8.6, P.tarpBlue], [-23, P.marigold]] as const) b.box(3.0, 0.06, 1.7, c, { at: [x, 2.95, Z1 + 0.85], rot: [0.3, 0, 0], ...STILL });
+      });
       for (const x of [-15.8, 15.8, 23, 8.6]) { b.box(1.2, 0.08, 0.08, P.windowLit, { at: [x, 2.7, Z1 + 0.2], ...STILL }); b.light([x, 0, Z1 + 1], 4, 0xdfe8ff); }
       b.sym((s) => b.box(1.2, 0.08, 0.08, P.windowLit, { at: [s * 2.7, C + 5.3, GZ + GF + 0.45], ...STILL }));
       b.sym((s) => b.light([s * 2.7, C, GZ + GF + 0.8], 4.5, 0xdfe8ff));

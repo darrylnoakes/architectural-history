@@ -123,8 +123,10 @@ export const romanMausoleum: BuildingDef = {
     if (shrine) {
       const G = new Bag(), M = new Bag();
       for (const [x, z, r] of [[6.6, -2.2, 0.03], [6.7, -4.2, -0.05], [6.4, -6.4, 0.06], [-6.6, -5.8, -0.04]]) graveBench(G, M, x, z, 2.0, r);
-      G.put(b, tint(P.fieldStone, 0.03));
-      M.put(b, P.nariChalk);
+      b.lasting(() => {
+        G.put(b, tint(P.fieldStone, 0.03));
+        M.put(b, P.nariChalk);
+      });
     }
     oliveTree(b, 4.4, [-6.6, 0, 6.8], { seed: 6 });
     stones(b, [[-6.8, 3.4, 0.7], [6.4, 6.6, 0.5], [7.2, 1.4, 0.6], [2.4, -7.6, 0.6], [-3.2, -8.0, 0.5]], P.nariChalk);

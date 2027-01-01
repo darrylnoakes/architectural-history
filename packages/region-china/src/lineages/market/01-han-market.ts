@@ -28,7 +28,7 @@ function stallRow(b: Builder, x: number, z: number, len: number, wood: number, t
   for (const s of [-1, 1]) b.box(len + 0.2, 0.18, 0.2, wood, { at: [x, h - 0.18, z + (s * d) / 2] });
   b.gable(len, d, 0.75, tile, { at: [x, h, z], overhang: 0.55, wall: tint(P.rammedEarth, 0.06) });
   // the counter of trestle boards along the open side(s), with wares on it
-  for (const s of backWall ? [1] : [-1, 1]) b.box(len - 0.4, 0.75, 0.6, tint(wood, 0.08), { at: [x, 0, z + s * (d / 2 - 0.45)] });
+  b.loose(() => { for (const s of backWall ? [1] : [-1, 1]) b.box(len - 0.4, 0.75, 0.6, tint(wood, 0.08), { at: [x, 0, z + s * (d / 2 - 0.45)] }); });
 }
 
 export const hanMarket: BuildingDef = {
@@ -132,19 +132,21 @@ export const hanMarket: BuildingDef = {
 
     // ---- wares on the counters: jars, baskets, cloth, and a cart in the street
     const wares = [P.crop, P.leaf, P.doorRed, P.leafAutumn, P.sand];
-    for (const s of [-1, 1]) {
-      for (const fz of [1, -1]) {
-        const zRow = fz * 4.2;
-        const kind = b.pick(['jars', 'baskets', 'cloth'] as const);
-        for (let i = 0; i < 4; i++) {
-          const x = s * (sx + 1.2 + i * 2.2);
-          if (kind === 'jars') jar(b, [x, 0.75, zRow + 0.85], 0.7, b.pick([P.terracotta, P.greyBrick, P.mud]));
-          else if (kind === 'baskets') basket(b, [x, 0.75, zRow + 0.85], b.pick(wares));
-          else b.box(0.9, 0.18, 0.4, b.pick([P.doorBlue, P.cream, P.doorRed, P.ochreWash]), { at: [x, 0.75, zRow + 0.85] });
+    b.loose(() => {
+      for (const s of [-1, 1]) {
+        for (const fz of [1, -1]) {
+          const zRow = fz * 4.2;
+          const kind = b.pick(['jars', 'baskets', 'cloth'] as const);
+          for (let i = 0; i < 4; i++) {
+            const x = s * (sx + 1.2 + i * 2.2);
+            if (kind === 'jars') jar(b, [x, 0.75, zRow + 0.85], 0.7, b.pick([P.terracotta, P.greyBrick, P.mud]));
+            else if (kind === 'baskets') basket(b, [x, 0.75, zRow + 0.85], b.pick(wares));
+            else b.box(0.9, 0.18, 0.4, b.pick([P.doorBlue, P.cream, P.doorRed, P.ochreWash]), { at: [x, 0.75, zRow + 0.85] });
+          }
+          for (let i = 0; i < 3; i++) jar(b, [s * (sx + 1.8 + i * 2.6), 0, fz * (WZ - WT - 2.4)], 0.9, b.pick([P.terracotta, P.mud]));
         }
-        for (let i = 0; i < 3; i++) jar(b, [s * (sx + 1.8 + i * 2.6), 0, fz * (WZ - WT - 2.4)], 0.9, b.pick([P.terracotta, P.mud]));
       }
-    }
+    });
 
     // ---- the market tower: a timber storey on an earth base, a balcony, an open upper storey with the drum
     const T = 3.8;
@@ -172,15 +174,15 @@ export const hanMarket: BuildingDef = {
     b.box(U, 0.95, 0.06, P.mudPlaster, { at: [0, ry, -U / 2] });
     b.box(0.12, 0.9, 0.12, wood, { at: [-0.7, ry, 0] });
     b.box(0.12, 0.9, 0.12, wood, { at: [0.7, ry, 0] });
-    b.log(0.55, 0.7, P.lacquerRed, { at: [0, ry + 0.75, 0], segs: 10 });
-    b.log(0.5, 0.74, tint(P.cream, -0.08), { at: [0, ry + 0.8, 0], segs: 10 });
+    b.loose(() => { b.log(0.55, 0.7, P.lacquerRed, { at: [0, ry + 0.75, 0], segs: 10 }); });
+    b.loose(() => { b.log(0.5, 0.74, tint(P.cream, -0.08), { at: [0, ry + 0.8, 0], segs: 10 }); });
     b.box(U + 0.3, 0.25, U + 0.3, wood, { at: [0, ry + 2.5, 0] });
     // its roof: a straight hip, the tiles grey, no curve
     const ty = ry + 2.75;
     b.curvedRoof(U, U, 1.25, tile, { at: [0, ty, 0], form: 'hip', overhang: 0.9, sag: 0, upturn: 0, ridgeEnds: 'none', ridgeColor: P.greyTileLight, segs: 2 });
     // the flag on its pole
     b.cyl(0.05, 3.2, wood, { at: [0.9, ty, 0.9], segs: 5 });
-    b.box(0.04, 0.8, 1.2, b.pick([P.doorRed, P.ochreWash, P.cream]), { at: [0.9, ty + 2.2, 1.52], rot: [0, 0.2, 0] });
+    b.loose(() => { b.box(0.04, 0.8, 1.2, b.pick([P.doorRed, P.ochreWash, P.cream]), { at: [0.9, ty + 2.2, 1.52], rot: [0, 0.2, 0] }); });
     // a ladder stair up to the balcony at the back
     b.beam([-1.0, 0, -T / 2 - 1.6], [-1.0, fy + 0.1, -T / 2 - 0.1], 0.1, 0.1, wood);
     b.beam([-0.4, 0, -T / 2 - 1.6], [-0.4, fy + 0.1, -T / 2 - 0.1], 0.1, 0.1, wood);
@@ -190,11 +192,13 @@ export const hanMarket: BuildingDef = {
     }
 
     // a two-wheeled handcart left in the street
-    b.group({ at: [1.2, 0, 7.4], rotY: 0.3 }, () => {
-      b.box(1.0, 0.35, 1.4, wood, { at: [0, 0.55, 0] });
-      for (const s of [-1, 1]) b.log(0.5, 0.07, tint(wood, -0.1), { at: [s * 0.6, 0, 0], axis: 'z', segs: 8 });
-      for (const s of [-1, 1]) b.beam([s * 0.35, 0.7, 0.6], [s * 0.35, 0.4, 2.0], 0.06, 0.06, wood);
-      basket(b, [0, 0.9, 0], P.crop, 0.35);
+    b.loose(() => {
+      b.group({ at: [1.2, 0, 7.4], rotY: 0.3 }, () => {
+        b.box(1.0, 0.35, 1.4, wood, { at: [0, 0.55, 0] });
+        for (const s of [-1, 1]) b.log(0.5, 0.07, tint(wood, -0.1), { at: [s * 0.6, 0, 0], axis: 'z', segs: 8 });
+        for (const s of [-1, 1]) b.beam([s * 0.35, 0.7, 0.6], [s * 0.35, 0.4, 2.0], 0.06, 0.06, wood);
+        basket(b, [0, 0.9, 0], P.crop, 0.35);
+      });
     });
 
     for (const z of [WZ - WT / 2, -WZ + WT / 2]) {

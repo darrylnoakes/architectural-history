@@ -133,7 +133,7 @@ export const domusSolarata: BuildingDef = {
     // vine pergola
     for (const [x, z] of [[-6.0, -6.0], [-1.2, -6.0], [-6.0, -7.4], [-1.2, -7.4]] as [number, number][]) b.box(0.12, 2.2, 0.12, P.oak, { at: [x, 0, z] });
     for (const z of [-6.0, -7.4]) b.box(5.0, 0.1, 0.1, P.oak, { at: [-3.6, 2.2, z] });
-    b.box(5.2, 0.25, 1.9, P.leaf, { at: [-3.6, 2.3, -6.7] });
+    b.lasting(() => { b.box(5.2, 0.25, 1.9, P.leaf, { at: [-3.6, 2.3, -6.7] }); });
     b.tree(b.range(3.6, 4.2), { at: [5.6, 0, -1.6], kind: 'round', color: P.leafDark }); // fig
     b.log(0.3, 0.9, P.marble, { at: [-5.6, 0, -1.4], segs: 9, rotY: 0.5 }); // a column drum
   },

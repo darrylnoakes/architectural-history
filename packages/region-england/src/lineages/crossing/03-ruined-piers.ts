@@ -85,18 +85,22 @@ export const ruinedPiers: BuildingDef = {
     });
     const ropeY = (z: number) => 2.6 - 1.0 * (1 - (z / (BANK + 1.6)) ** 2);
     const rz = [-(BANK + 1.6), -6, -3, 0, 3, 6, BANK + 1.6];
-    for (let i = 0; i < rz.length - 1; i++) bar(b, [fx - 0.8, ropeY(rz[i]), rz[i]], [fx - 0.8, ropeY(rz[i + 1]), rz[i + 1]], 0.05, P.reed);
+    b.loose(() => {
+      for (let i = 0; i < rz.length - 1; i++) bar(b, [fx - 0.8, ropeY(rz[i]), rz[i]], [fx - 0.8, ropeY(rz[i + 1]), rz[i + 1]], 0.05, P.reed);
+    });
 
-    b.group({ at: [fx, WATER - 0.15, -2.0] }, () => {
-      const hull = tint(P.oak, 0.02);
-      // flat bottom with raked ends (a punt-like ferry flat)
-      side(b, [[-2.1, 0.55], [-1.6, 0], [1.6, 0], [2.1, 0.55]], 1.9, hull);
-      b.box(1.6, 0.08, 3.6, tint(P.oak, 0.1), { at: [0, 0.5, 0] });
-      b.sym((s) => b.box(0.1, 0.4, 4.0, tint(hull, -0.08), { at: [s * 0.9, 0.5, 0] }));
-      b.figure({ at: [-0.3, 0.58, 0.6], color: tint(P.wattle, -0.25) });
-      // hauling line from the boat up to the ferry rope
-      bar(b, [-0.8, 0.9, 0.0], [-0.8, ropeY(-2.0) - (WATER - 0.15), 0.0], 0.04, P.reed);
-      b.box(0.5, 0.45, 0.5, P.wattle, { at: [0.3, 0.58, -1.0] }); // a bale of goods
+    b.loose(() => {
+      b.group({ at: [fx, WATER - 0.15, -2.0] }, () => {
+        const hull = tint(P.oak, 0.02);
+        // flat bottom with raked ends (a punt-like ferry flat)
+        side(b, [[-2.1, 0.55], [-1.6, 0], [1.6, 0], [2.1, 0.55]], 1.9, hull);
+        b.box(1.6, 0.08, 3.6, tint(P.oak, 0.1), { at: [0, 0.5, 0] });
+        b.sym((s) => b.box(0.1, 0.4, 4.0, tint(hull, -0.08), { at: [s * 0.9, 0.5, 0] }));
+        b.figure({ at: [-0.3, 0.58, 0.6], color: tint(P.wattle, -0.25) });
+        // hauling line from the boat up to the ferry rope
+        bar(b, [-0.8, 0.9, 0.0], [-0.8, ropeY(-2.0) - (WATER - 0.15), 0.0], 0.04, P.reed);
+        b.box(0.5, 0.45, 0.5, P.wattle, { at: [0.3, 0.58, -1.0] }); // a bale of goods
+      });
     });
   },
 };

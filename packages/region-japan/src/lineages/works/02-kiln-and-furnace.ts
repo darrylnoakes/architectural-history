@@ -62,13 +62,15 @@ export const kilnAndFurnace: BuildingDef = {
       };
       shell(Math.PI / 2, Math.PI / 2); // the far half of the vault
       // the ware set on the slope: jars and stacks of tiles, seen when the near half is cut away
-      for (const [i, x] of linspace(10, -L / 2 + 1.6, L / 2 - 3.6).entries()) {
-        for (const z of [-0.45, 0.3]) {
-          if ((i + (z > 0 ? 1 : 0)) % 3 === 0) b.box(0.62, 0.42, 0.42, P.ibushiTileOld, { at: [x, 0.08, z] });
-          else b.lathe([[0.13, 0], [0.27, 0.2], [0.27, 0.32], [0.12, 0.46], [0.17, 0.56]], P.ibushiTile, { at: [x, 0.08, z], segs: 7 });
+      b.loose(() => {
+        for (const [i, x] of linspace(10, -L / 2 + 1.6, L / 2 - 3.6).entries()) {
+          for (const z of [-0.45, 0.3]) {
+            if ((i + (z > 0 ? 1 : 0)) % 3 === 0) b.box(0.62, 0.42, 0.42, P.ibushiTileOld, { at: [x, 0.08, z] });
+            else b.lathe([[0.13, 0], [0.27, 0.2], [0.27, 0.32], [0.12, 0.46], [0.17, 0.56]], P.ibushiTile, { at: [x, 0.08, z], segs: 7 });
+          }
         }
-      }
-      b.box(1.5, 0.25, 1.3, EMBER, { at: [L / 2 - 1.4, 0.06, 0], glow: true, jitter: false });
+      });
+      b.loose(() => { b.box(1.5, 0.25, 1.3, EMBER, { at: [L / 2 - 1.4, 0.06, 0], glow: true, jitter: false }); });
       for (const x of linspace(5, -L / 2 + 0.4, L / 2 - 0.4)) b.sym((s) => b.blob(0.34, P.ishigakiMoss, { at: [x, 0.05, s * (r + 0.15)], detail: 0 }));
       if (!b.cutaway) shell(0, Math.PI / 2);
     });
@@ -80,7 +82,7 @@ export const kilnAndFurnace: BuildingDef = {
     b.cyl(0.32, 0.05, P.black, { at: [K.top - 0.1, K.rise + 1.18, K.z], segs: 9 });
     smoke(b, [K.top - 0.1, K.rise + 1.3, K.z], 0.6, 0xb4b1aa, 5);
     // split pine for the fire, and the stokers
-    for (let r = 0; r < 4; r++) b.box(3.4, 0.28, 0.9, tint(P.pine, r % 2 ? -0.06 : 0), { at: [15.2, r * 0.28, K.z - 2.6] });
+    b.loose(() => { for (let r = 0; r < 4; r++) b.box(3.4, 0.28, 0.9, tint(P.pine, r % 2 ? -0.06 : 0), { at: [15.2, r * 0.28, K.z - 2.6] }); });
     worker(b, [12.6, 0, K.z + 0.2], -Math.PI / 2, P.daub, { bow: 0.25 });
     worker(b, [14.6, 0, K.z - 1.2], -2.2, P.wattle);
 
@@ -89,7 +91,7 @@ export const kilnAndFurnace: BuildingDef = {
     b.panel(0.7, 0.8, P.black, { at: [-15.6, 0, -1.78], facing: '+z', shape: 'round', depth: 0.15 });
     b.cyl(0.2, 0.7, clay, { at: [-15.6, 1.1, -3.9], segs: 6 });
     smoke(b, [-15.6, 1.8, -3.9], 0.35, 0xcfccc4, 4);
-    b.cone(1.0, 0.7, 0x2b2928, { at: [-17.6, 0, -0.8], segs: 8 });
+    b.loose(() => { b.cone(1.0, 0.7, 0x2b2928, { at: [-17.6, 0, -0.8], segs: 8 }); });
 
     // ---- the tile-drying shed: a long open thatched roof over racks of raw tiles
     const D = { x: -11.5, z: 6, w: 11, d: 4.2, h: 2.1 };
@@ -99,12 +101,12 @@ export const kilnAndFurnace: BuildingDef = {
     for (const z of [-1.5, 1.5]) {
       for (const y of [0.35, 1.0]) {
         b.box(D.w - 1, 0.06, 0.7, P.bamboo, { at: [D.x, y, D.z + z] });
-        for (const x of linspace(11, -D.w / 2 + 1, D.w / 2 - 1)) b.box(0.62, 0.3, 0.32, tint(P.mudPlaster, (x * 7) % 1 > 0 ? 0.02 : -0.03), { at: [D.x + x, y + 0.06, D.z + z] });
+        b.loose(() => { for (const x of linspace(11, -D.w / 2 + 1, D.w / 2 - 1)) b.box(0.62, 0.3, 0.32, tint(P.mudPlaster, (x * 7) % 1 > 0 ? 0.02 : -0.03), { at: [D.x + x, y + 0.06, D.z + z] }); });
       }
     }
     // fired tiles stacked in the yard, ready to go to the temple
-    for (const [x, z, n] of [[-3.6, 9.6, 4], [-2.4, 9.8, 3], [-4.8, 9.5, 3], [-3.0, 11.0, 2]] as [number, number, number][]) for (let k = 0; k < n; k++) b.box(0.95, 0.26, 0.9, k % 2 ? P.ibushiTile : P.ibushiTileOld, { at: [x, k * 0.27, z] });
-    for (const [x, z] of [[-6.4, 11.2], [-7.2, 11.6], [-6.7, 12.1]] as [number, number][]) b.lathe([[0.14, 0], [0.34, 0.28], [0.32, 0.45], [0.14, 0.62], [0.22, 0.78]], P.ibushiTile, { at: [x, 0, z], segs: 8 });
+    b.loose(() => { for (const [x, z, n] of [[-3.6, 9.6, 4], [-2.4, 9.8, 3], [-4.8, 9.5, 3], [-3.0, 11.0, 2]] as [number, number, number][]) for (let k = 0; k < n; k++) b.box(0.95, 0.26, 0.9, k % 2 ? P.ibushiTile : P.ibushiTileOld, { at: [x, k * 0.27, z] }); });
+    b.loose(() => { for (const [x, z] of [[-6.4, 11.2], [-7.2, 11.6], [-6.7, 12.1]] as [number, number][]) b.lathe([[0.14, 0], [0.34, 0.28], [0.32, 0.45], [0.14, 0.62], [0.22, 0.78]], P.ibushiTile, { at: [x, 0, z], segs: 8 }); });
     worker(b, [-8.6, 0, 9.4], 2.6, P.cob, { bow: 0.25 });
     worker(b, [-4.6, 0, 11.4], 0.9, P.daub);
 

@@ -20,13 +20,15 @@ export function worker(b: Builder, at: Vec3, rotY: number, color: number = P.nor
 
 /** A drift of smoke or steam from a chimney's mouth, leaning with the wind towards +X (`dir` 1) or -X (-1): inward over the plot. */
 export function smoke(b: Builder, at: Vec3, size: number, color: number = 0xb9b7b2, n = 5, dir: 1 | -1 = 1): void {
-  for (let i = 0; i < n; i++) {
-    const r = size * (0.5 + i * 0.27);
-    b.blob(r, tint(color, i * 0.02), {
-      at: [at[0] + dir * size * i * i * 0.22, at[1] + size * (0.35 + i * 0.95), at[2] + (i % 2 ? 0.15 : -0.1) * size],
-      stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3,
-    });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      const r = size * (0.5 + i * 0.27);
+      b.blob(r, tint(color, i * 0.02), {
+        at: [at[0] + dir * size * i * i * 0.22, at[1] + size * (0.35 + i * 0.95), at[2] + (i % 2 ? 0.15 : -0.1) * size],
+        stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3,
+      });
+    }
+  });
 }
 
 /** A roof of thin boards held down by poles and stones; ridge along X. `at` is the wall-top centre. */
@@ -68,10 +70,12 @@ export function hoop(b: Builder, r: number, h: number, at: Vec3, color: number =
 
 /** A coopered cedar tub, open at the top, bound with bamboo hoops. */
 export function tub(b: Builder, r: number, h: number, at: Vec3, o?: { fill?: number; color?: number; segs?: number; hoops?: number[] }): void {
-  const segs = o?.segs ?? 12;
-  b.add(new THREE.CylinderGeometry(r, r * 0.9, h, segs, 1, true), o?.color ?? P.hinoki, { at: [at[0], at[1] + h / 2, at[2]] });
-  for (const k of o?.hoops ?? [0.12, 0.45, 0.82]) hoop(b, r * (0.9 + 0.1 * k) + 0.03, 0.09, [at[0], at[1] + h * k, at[2]], P.bamboo, segs);
-  b.add(new THREE.CircleGeometry(r * 0.99, segs), o?.fill ?? P.oakDark, { at: [at[0], at[1] + h - 0.06, at[2]], rot: [-Math.PI / 2, 0, 0], jitter: false });
+  return b.loose(() => {
+    const segs = o?.segs ?? 12;
+    b.add(new THREE.CylinderGeometry(r, r * 0.9, h, segs, 1, true), o?.color ?? P.hinoki, { at: [at[0], at[1] + h / 2, at[2]] });
+    for (const k of o?.hoops ?? [0.12, 0.45, 0.82]) hoop(b, r * (0.9 + 0.1 * k) + 0.03, 0.09, [at[0], at[1] + h * k, at[2]], P.bamboo, segs);
+    b.add(new THREE.CircleGeometry(r * 0.99, segs), o?.fill ?? P.oakDark, { at: [at[0], at[1] + h - 0.06, at[2]], rot: [-Math.PI / 2, 0, 0], jitter: false });
+  });
 }
 
 /** Abstract strokes on a sign: plain bars, never characters. `at` is the bottom centre on the surface. */
@@ -116,58 +120,68 @@ export function track(b: Builder, x0: number, x1: number, z: number): void {
 
 /** A small four-wheeled goods van of the Meiji railways, 6 m long, along X. */
 export function goodsVan(b: Builder, at: Vec3, color: number): void {
-  b.group({ at }, () => {
-    b.box(5.6, 0.25, 2.1, P.black, { at: [0, 0.95, 0] });
-    b.box(5.4, 2.1, 2.1, color, { at: [0, 1.2, 0] });
-    b.vault(2.3, 5.7, P.cladGrey, { at: [0, 3.3, 0], axis: 'x', squash: 0.3, segs: 6 });
-    for (const s of [1, -1]) {
-      b.panel(1.5, 1.8, tint(color, -0.05), { at: [0, 1.3, s * 1.05], facing: s > 0 ? '+z' : '-z' });
-      for (const x of [-1.6, 1.6]) b.log(0.42, 0.1, P.castIron, { at: [x, 0.27, s * 0.55], axis: 'z', segs: 8 });
-    }
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.box(5.6, 0.25, 2.1, P.black, { at: [0, 0.95, 0] });
+      b.box(5.4, 2.1, 2.1, color, { at: [0, 1.2, 0] });
+      b.vault(2.3, 5.7, P.cladGrey, { at: [0, 3.3, 0], axis: 'x', squash: 0.3, segs: 6 });
+      for (const s of [1, -1]) {
+        b.panel(1.5, 1.8, tint(color, -0.05), { at: [0, 1.3, s * 1.05], facing: s > 0 ? '+z' : '-z' });
+        for (const x of [-1.6, 1.6]) b.log(0.42, 0.1, P.castIron, { at: [x, 0.27, s * 0.55], axis: 'z', segs: 8 });
+      }
+    });
   });
 }
 
 /** A parked car of the 1980s on, reduced to its essentials (84 triangles), nose toward local +Z. */
 export function plainCar(b: Builder, color: number, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.66, 0.52, 4.1, color, { at: [0, 0.32, 0], jitter: false });
-    b.extrude([[-1.6, 0], [1.05, 0], [0.45, 0.52], [-1.3, 0.52]], 1.5, P.glassDark, { at: [0, 0.84, 0], rotY: -Math.PI / 2, jitter: false, glow: false });
-    b.box(1.44, 0.06, 1.7, color, { at: [0, 1.35, -0.42], jitter: false });
-    for (const z of [-1.25, 1.3]) b.log(0.31, 1.7, 0x1d1d1f, { at: [0, 0, z], segs: 6, jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.66, 0.52, 4.1, color, { at: [0, 0.32, 0], jitter: false });
+      b.extrude([[-1.6, 0], [1.05, 0], [0.45, 0.52], [-1.3, 0.52]], 1.5, P.glassDark, { at: [0, 0.84, 0], rotY: -Math.PI / 2, jitter: false, glow: false });
+      b.box(1.44, 0.06, 1.7, color, { at: [0, 1.35, -0.42], jitter: false });
+      for (const z of [-1.25, 1.3]) b.log(0.31, 1.7, 0x1d1d1f, { at: [0, 0, z], segs: 6, jitter: false });
+    });
   });
 }
 
 /** A country bus, about 9 m long, nose toward local +Z. */
 export function bus(b: Builder, body: number, band: number, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(2.4, 2.3, 9, body, { at: [0, 0.5, 0], jitter: false });
-    b.box(2.44, 0.42, 9.04, band, { at: [0, 0.85, 0], jitter: false });
-    b.box(2.2, 0.16, 8.6, tint(body, -0.05), { at: [0, 2.8, 0], jitter: false });
-    for (const s of [1, -1]) for (const z of linspace(5, -3.4, 2.6)) b.panel(1.25, 0.78, P.windowDark, { at: [s * 1.2, 1.65, z], facing: s > 0 ? '+x' : '-x', depth: 0.03, glow: false });
-    b.panel(2.1, 0.95, P.windowDark, { at: [0, 1.5, 4.5], facing: '+z', depth: 0.03, glow: false });
-    b.panel(1.9, 0.7, P.windowDark, { at: [0, 1.7, -4.5], facing: '-z', depth: 0.03, glow: false });
-    for (const z of [-2.7, 2.9]) b.log(0.46, 2.36, 0x1d1d1f, { at: [0, 0, z], segs: 8, jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.4, 2.3, 9, body, { at: [0, 0.5, 0], jitter: false });
+      b.box(2.44, 0.42, 9.04, band, { at: [0, 0.85, 0], jitter: false });
+      b.box(2.2, 0.16, 8.6, tint(body, -0.05), { at: [0, 2.8, 0], jitter: false });
+      for (const s of [1, -1]) for (const z of linspace(5, -3.4, 2.6)) b.panel(1.25, 0.78, P.windowDark, { at: [s * 1.2, 1.65, z], facing: s > 0 ? '+x' : '-x', depth: 0.03, glow: false });
+      b.panel(2.1, 0.95, P.windowDark, { at: [0, 1.5, 4.5], facing: '+z', depth: 0.03, glow: false });
+      b.panel(1.9, 0.7, P.windowDark, { at: [0, 1.7, -4.5], facing: '-z', depth: 0.03, glow: false });
+      for (const z of [-2.7, 2.9]) b.log(0.46, 2.36, 0x1d1d1f, { at: [0, 0, z], segs: 8, jitter: false });
+    });
   });
 }
 
 /** A box lorry, nose toward local +Z, about 7.5 m long. */
 export function boxLorry(b: Builder, cab: number, box: number, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(2.2, 2.1, 1.7, cab, { at: [0, 0.6, 2.9], jitter: false });
-    b.panel(1.9, 0.8, P.windowDark, { at: [0, 1.65, 3.75], facing: '+z', depth: 0.03, glow: false });
-    b.box(2.4, 2.6, 5.5, box, { at: [0, 0.95, -0.9], jitter: false });
-    b.box(2.0, 0.3, 7, 0x26282a, { at: [0, 0.6, -0.2], jitter: false });
-    for (const z of [2.7, -2.2, -3.1]) b.log(0.46, 2.2, 0x1d1d1f, { at: [0, 0, z], segs: 8, jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.2, 2.1, 1.7, cab, { at: [0, 0.6, 2.9], jitter: false });
+      b.panel(1.9, 0.8, P.windowDark, { at: [0, 1.65, 3.75], facing: '+z', depth: 0.03, glow: false });
+      b.box(2.4, 2.6, 5.5, box, { at: [0, 0.95, -0.9], jitter: false });
+      b.box(2.0, 0.3, 7, 0x26282a, { at: [0, 0.6, -0.2], jitter: false });
+      for (const z of [2.7, -2.2, -3.1]) b.log(0.46, 2.2, 0x1d1d1f, { at: [0, 0, z], segs: 8, jitter: false });
+    });
   });
 }
 
 /** A bicycle along local X, very simple (about 80 triangles). */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.5, 0.5]) b.log(0.32, 0.04, 0x1d1d1f, { at: [x, 0, 0], axis: 'z', segs: 6, jitter: false });
-    b.beam([-0.5, 0.32, 0], [0.4, 0.85, 0], 0.04, 0.05, color);
-    b.beam([0.5, 0.32, 0], [0.38, 1.0, 0], 0.04, 0.05, color);
-    b.box(0.24, 0.06, 0.14, 0x1d1d1f, { at: [-0.2, 0.82, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.5, 0.5]) b.log(0.32, 0.04, 0x1d1d1f, { at: [x, 0, 0], axis: 'z', segs: 6, jitter: false });
+      b.beam([-0.5, 0.32, 0], [0.4, 0.85, 0], 0.04, 0.05, color);
+      b.beam([0.5, 0.32, 0], [0.38, 1.0, 0], 0.04, 0.05, color);
+      b.box(0.24, 0.06, 0.14, 0x1d1d1f, { at: [-0.2, 0.82, 0], jitter: false });
+    });
   });
 }
 

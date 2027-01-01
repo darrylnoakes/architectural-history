@@ -14,25 +14,29 @@ const EAVE = 2.75; // height of the veranda posts
 
 /** A planter's long chair: a sloping cane seat and arms twice as long as they need be, to put the feet on. */
 function longChair(b: Builder, x: number, y: number, z: number): void {
-  b.group({ at: [x, y, z] }, () => {
-    b.beam([0, 0.38, 0.45], [0, 0.32, -0.1], 0.6, 0.06, P.wattle);
-    b.beam([0, 0.32, -0.1], [0, 1.0, -0.6], 0.6, 0.06, P.wattle);
-    b.sym((s) => {
-      b.box(0.1, 0.05, 1.45, P.oakDark, { at: [s * 0.36, 0.55, 0.2] });
-      for (const zz of [-0.4, 0.4]) b.box(0.06, 0.55, 0.06, P.oakDark, { at: [s * 0.34, 0, zz] });
+  return b.loose(() => {
+    b.group({ at: [x, y, z] }, () => {
+      b.beam([0, 0.38, 0.45], [0, 0.32, -0.1], 0.6, 0.06, P.wattle);
+      b.beam([0, 0.32, -0.1], [0, 1.0, -0.6], 0.6, 0.06, P.wattle);
+      b.sym((s) => {
+        b.box(0.1, 0.05, 1.45, P.oakDark, { at: [s * 0.36, 0.55, 0.2] });
+        for (const zz of [-0.4, 0.4]) b.box(0.06, 0.55, 0.06, P.oakDark, { at: [s * 0.34, 0, zz] });
+      });
     });
   });
 }
 
 /** The government jeep of the 1960s. */
 function jeep(b: Builder, x: number, z: number, rotY: number): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    const c = tint(P.olive, -0.18);
-    b.box(1.5, 0.5, 3.3, c, { at: [0, 0.45, 0], jitter: false });
-    b.box(1.0, 0.35, 1.1, c, { at: [0, 0.95, 1.05], jitter: false });
-    b.box(1.45, 0.85, 1.75, tint(P.jurakuWall, -0.05), { at: [0, 0.98, -0.72], jitter: false });
-    b.panel(1.25, 0.45, P.windowDark, { at: [0, 1.25, 0.16], facing: '+z', glow: false });
-    for (const zz of [-1.05, 1.1]) b.sym((s) => b.log(0.36, 0.22, 0x1d1d1f, { at: [s * 0.74, 0, zz], segs: 8 }));
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      const c = tint(P.olive, -0.18);
+      b.box(1.5, 0.5, 3.3, c, { at: [0, 0.45, 0], jitter: false });
+      b.box(1.0, 0.35, 1.1, c, { at: [0, 0.95, 1.05], jitter: false });
+      b.box(1.45, 0.85, 1.75, tint(P.jurakuWall, -0.05), { at: [0, 0.98, -0.72], jitter: false });
+      b.panel(1.25, 0.45, P.windowDark, { at: [0, 1.25, 0.16], facing: '+z', glow: false });
+      for (const zz of [-1.05, 1.1]) b.sym((s) => b.log(0.36, 0.22, 0x1d1d1f, { at: [s * 0.74, 0, zz], segs: 8 }));
+    });
   });
 }
 
@@ -131,8 +135,10 @@ export const dakBungalow: BuildingDef = {
     b.light([-11.4, 0, -13.6], 3, 0xffa050);
     well(b, [12.5, 0, -9.5], 0.9, P.lakhauri, { kerb: 0.8, frame: P.oakDark });
     for (const [x, z] of [[-9.6, -12.4], [-8.9, -13.1], [-10.5, -11.6]] as const) {
-      b.blob(0.17, P.oakSilver, { at: [x, 0.22, z], detail: 0, stretch: [0.8, 0.9, 1.2] });
-      b.box(0.07, 0.2, 0.08, P.sindoor, { at: [x, 0.28, z + 0.2] });
+      b.loose(() => {
+        b.blob(0.17, P.oakSilver, { at: [x, 0.22, z], detail: 0, stretch: [0.8, 0.9, 1.2] });
+        b.box(0.07, 0.2, 0.08, P.sindoor, { at: [x, 0.28, z + 0.2] });
+      });
     }
 
     // ---- trees, and who has just arrived

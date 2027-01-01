@@ -171,13 +171,13 @@ export const floodGate: BuildingDef = {
     for (let i = 0; i < 2; i++) {
       b.group({ at: [18.2, 0.35 + i * 0.75, 9.8] }, () => {
         b.sym((s) => b.box(1.5, 0.08, 0.1, P.steel, { at: [0, -0.02, s * 1.2] }));
-        b.blob(0.65, i ? P.cladYellow : P.neonRed, { at: [0, 0.08, 0], stretch: [1, 0.5, 2.6], glow: false });
+        b.loose(() => { b.blob(0.65, i ? P.cladYellow : P.neonRed, { at: [0, 0.08, 0], stretch: [1, 0.5, 2.6], glow: false }); });
       });
     }
     b.sym((s) => b.sym((t) => b.box(0.08, 1.7, 0.08, P.steel, { at: [18.2 + s * 0.78, 0, 9.8 + t * 1.2] })));
     b.collider(1.8, 3.4, { at: [18.2, 0, 9.8] });
     // sandbags stacked ready
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) b.blob(0.32, mix(P.sand, P.white, 0.4), { at: [8.2 + (i + r / 2) * 0.55 - 0.5, 0.2 + r * 0.26, 8.2], stretch: [1, 0.5, 0.8], detail: 0 });
+    b.loose(() => { for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) b.blob(0.32, mix(P.sand, P.white, 0.4), { at: [8.2 + (i + r / 2) * 0.55 - 0.5, 0.2 + r * 0.26, 8.2], stretch: [1, 0.5, 0.8], detail: 0 }); });
     // the hazard map, and the post banded with flood depths
     b.group({ at: [-8.6, 0, 9.3] }, () => {
       b.sym((s) => b.box(0.1, 2.3, 0.1, P.steel, { at: [s * 1.25, 0, 0] }));
@@ -201,6 +201,6 @@ export const floodGate: BuildingDef = {
       const z = b.range(-12.7, -10.6);
       reeds.push({ p0: [x, 0, z], p1: [x + b.range(-0.3, 0.3), b.range(1.4, 2.3), z + b.range(-0.2, 0.3)], r: 0.04 });
     }
-    stakes(b, reeds, mix(P.reed, P.leaf, 0.45));
+    b.lasting(() => { stakes(b, reeds, mix(P.reed, P.leaf, 0.45)); });
   },
 };

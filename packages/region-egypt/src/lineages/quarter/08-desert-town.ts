@@ -106,12 +106,14 @@ export const desertTown: BuildingDef = {
       for (const z of [-7.8, -13.4]) { m.box(6.6, 8.8, 0.38, 0.5, z - 0.22, z + 0.22, P.concrete, { under: true }); for (const x of [6.8, 8.6]) m.box(x - 0.1, x + 0.1, 0, 0.38, z - 0.2, z + 0.2, P.concrete); }
       // thin trees, each in its basin
       const trees = [[-21.2, 17.4], [-16.6, 17.8], [-7.4, 17.8], [1.9, 17.6], [5.8, 17.8], [15.2, 17.8], [21.4, 17.4], [6.4, -10.6], [16.6, -8.0], [16.6, -13.6], [1.9, 0.4]];
-      trees.forEach(([x, z], i) => {
-        const k = trait(b, `tr${i}`), h = 2.0 + k * 1.5;
-        m.turn([[0.62, 0.1], [0.5, 0.12], [0, 0.03]], 6, x, 0, z, P.floodSilt);
-        if (k < 0.1) { m.rod([x, 0, z], [x, h * 0.7, z], 0.06, P.bark); return; }
-        m.rod([x, 0, z], [x, h * 0.7, z], 0.07, P.bark);
-        m.turn([[0, 0], [0.55, 0.25], [0.62, 0.7], [0, 1.15]], 6, x, h * 0.55, z, tint(0x86915a, (k - 0.5) * 0.08), undefined, k * 3);
+      m.lasting(() => {
+        trees.forEach(([x, z], i) => {
+          const k = trait(b, `tr${i}`), h = 2.0 + k * 1.5;
+          m.turn([[0.62, 0.1], [0.5, 0.12], [0, 0.03]], 6, x, 0, z, P.floodSilt);
+          if (k < 0.1) { m.rod([x, 0, z], [x, h * 0.7, z], 0.06, P.bark); return; }
+          m.rod([x, 0, z], [x, h * 0.7, z], 0.07, P.bark);
+          m.turn([[0, 0], [0.55, 0.25], [0.62, 0.7], [0, 1.15]], 6, x, h * 0.55, z, tint(0x86915a, (k - 0.5) * 0.08), undefined, k * 3);
+        });
       });
       for (const k of [0, 1]) m.at(SPOTS[k][0], 0, SPOTS[k][1], () => block(m, k));
     });

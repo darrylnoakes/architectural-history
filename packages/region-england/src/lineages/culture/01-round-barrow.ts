@@ -32,13 +32,15 @@ export const roundBarrow: BuildingDef = {
     );
 
     // the standing stone, leaning a little
-    b.extrude(
-      [[-0.55, 0], [0.5, 0], [0.42, 1.6], [0.3, 2.7], [0.05, 3.15], [-0.35, 2.9], [-0.5, 1.8]],
-      0.55,
-      P.granite,
-      { at: [11.8, 0, 8.6], rotY: 0.6, rot: [0, 0, -0.07] },
-    );
-    b.blob(0.35, tint(P.granite, -0.06), { at: [12.6, 0.1, 9.4], stretch: [1.2, 0.5, 0.9], detail: 0 });
+    b.lasting(() => {
+      b.extrude(
+        [[-0.55, 0], [0.5, 0], [0.42, 1.6], [0.3, 2.7], [0.05, 3.15], [-0.35, 2.9], [-0.5, 1.8]],
+        0.55,
+        P.granite,
+        { at: [11.8, 0, 8.6], rotY: 0.6, rot: [0, 0, -0.07] },
+      );
+      b.blob(0.35, tint(P.granite, -0.06), { at: [12.6, 0.1, 9.4], stretch: [1.2, 0.5, 0.9], detail: 0 });
+    });
 
     // hawthorn and gorse on the common
     b.tree(4.2, { at: [-13.5, 0, 9.5], color: P.leafDark });

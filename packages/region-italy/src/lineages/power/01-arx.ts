@@ -170,10 +170,12 @@ export const arx: BuildingDef = {
       if (i === 3) continue;
       b.beam([x0, 1.4, z0], [x1, 1.4, z1], 0.12, 0.9, P.wattle);
     }
-    for (const [x, z] of [[7, 6], [8.6, 7.5], [9.6, 5], [6.5, 9]] as const) {
-      b.box(0.5, 0.45, 0.9, P.limewash, { at: [x, 0.85, z], rotY: x });
-      b.box(0.22, 0.25, 0.3, P.doorBlack, { at: [x + Math.sin(x) * 0.5, 1.05, z + Math.cos(x) * 0.5], rotY: x });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[7, 6], [8.6, 7.5], [9.6, 5], [6.5, 9]] as const) {
+        b.box(0.5, 0.45, 0.9, P.limewash, { at: [x, 0.85, z], rotY: x });
+        b.box(0.22, 0.25, 0.3, P.doorBlack, { at: [x + Math.sin(x) * 0.5, 1.05, z + Math.cos(x) * 0.5], rotY: x });
+      }
+    });
 
     // colliders: the rampart all round except the gateway; the huts and granary
     lineColliders(b, RING, 3.6);

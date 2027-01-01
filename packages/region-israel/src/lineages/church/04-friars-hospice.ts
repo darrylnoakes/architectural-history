@@ -16,8 +16,10 @@ function cells(b: Builder, n: number, y: number, open: boolean, top: boolean, co
     wallX(b, [[-L / 2, y], ...Array.from({ length: n }, (_, i) => [[x(i) - 0.45, y], [x(i) - 0.45, y + 1.95], [x(i) + 0.45, y + 1.95], [x(i) + 0.45, y]] as Pt[]).flat(), [L / 2, y], [L / 2, y + H], [-L / 2, y + H]], zf - 0.3, 0.6, color);
     for (let i = 0; i < n; i++) {
       // a plank bed, a chest and a niche
-      b.box(0.9, 0.42, 2, WOOD, { at: [x(i) - 1.5, y + 0.15, -1.2], ...Q }).box(0.8, 0.12, 1.9, i % 2 ? 0xd8cdb6 : 0x8a6f52, { at: [x(i) - 1.5, y + 0.57, -1.2], ...Q });
-      b.box(1, 0.5, 0.5, tint(WOOD, -0.06), { at: [x(i) + 1.2, y + 0.15, -1.8], ...Q });
+      b.loose(() => {
+        b.box(0.9, 0.42, 2, WOOD, { at: [x(i) - 1.5, y + 0.15, -1.2], ...Q }).box(0.8, 0.12, 1.9, i % 2 ? 0xd8cdb6 : 0x8a6f52, { at: [x(i) - 1.5, y + 0.57, -1.2], ...Q });
+        b.box(1, 0.5, 0.5, tint(WOOD, -0.06), { at: [x(i) + 1.2, y + 0.15, -1.8], ...Q });
+      });
     }
   } else b.box(L, H, DEEP, color, { at: [0, y, 0], ...Q });
   for (let i = 0; i < n; i++) {

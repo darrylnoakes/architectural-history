@@ -55,7 +55,9 @@ export const shoppingCenter: BuildingDef = {
     b.box(SW - 1.6, 0.12, 0.16, P.aluminium, { at: [sxc, 2.4, ZF + 0.08] });
     for (const dx of [-3.0, 3.0]) b.box(1.8, 2.2, 0.12, P.windowDark, { at: [sxc + dx, 0.18, ZF + 0.12] }); // the in and out doors
     // inside the glass: checkouts and the ends of the aisles under bright light
-    for (let k = 0; k < 4; k++) b.box(0.7, 0.9, 2.0, P.stainless, { at: [X0 + 3.0 + k * 3.4, 0.18, ZF - 1.6] });
+    b.loose(() => {
+      for (let k = 0; k < 4; k++) b.box(0.7, 0.9, 2.0, P.stainless, { at: [X0 + 3.0 + k * 3.4, 0.18, ZF - 1.6] });
+    });
     b.box(SW - 1.8, 0.05, 1.0, P.windowLit, { at: [sxc, 4.0, ZF - 0.6] });
     // the tilted fascia over the glass, the market's name in red
     b.box(SW + 0.6, 2.2, 0.25, enamel, { at: [sxc, 4.45, ZF + 0.6], rot: [-0.2, 0, 0] });

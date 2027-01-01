@@ -112,8 +112,8 @@ export const riverGhat: BuildingDef = {
       umbrella(b, 1.35, 2.5, [x - 0.5, TOP, z - 0.8], fresh ? b.pick([P.saffron, P.tarpBlue, P.marigold]) : P.thatch);
       pot(b, 0.16, [x + 0.6, TOP + 0.51, z + 0.3], P.bronze, 6);
     }
-    boxes(b, wood, P.oakSilver);
-    boxes(b, legs, P.oakDark);
+    b.loose(() => boxes(b, wood, P.oakSilver));
+    b.loose(() => boxes(b, legs, P.oakDark));
     neem(b, 9.5, [-23.6, 0, -4.4], { seed: 6 });
     b.cyl(1.9, 0.6, red, { at: [-23.6, 0, -4.4], segs: 8 });
 
@@ -123,8 +123,10 @@ export const riverGhat: BuildingDef = {
     boat(b, 7.4, [2.6, wy, 13.6], Math.PI - 0.1, P.oakDark, { awning: fresh ? P.tarpBlue : P.rushMat });
     boat(b, 6.2, [15.8, wy, 13.1], -0.08, tint(P.oak, -0.05));
     for (const [x, z] of [[-4, 12.6], [-5.3, 13.4], [8.2, 13.9], [-21.5, 13.6]] as const) if (!fresh || x === -4) {
-      b.sphere(0.42, mix(P.algaeGreen, P.mud, 0.5), { at: [x, wy - 0.12, z], segs: 7 });
-      b.sphere(0.1, P.mud, { at: [x + 0.5, wy + 0.04, z + 0.1], segs: 5 });
+      b.loose(() => {
+        b.sphere(0.42, mix(P.algaeGreen, P.mud, 0.5), { at: [x, wy - 0.12, z], segs: 7 });
+        b.sphere(0.1, P.mud, { at: [x + 0.5, wy + 0.04, z + 0.1], segs: 5 });
+      });
     }
 
     // ---- small lamps along the top step

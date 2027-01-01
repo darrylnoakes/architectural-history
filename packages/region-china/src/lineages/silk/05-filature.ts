@@ -185,15 +185,19 @@ export const filature: BuildingDef = {
     }
     b.panel(2.2, 2.8, P.doorBlack, { at: [w.x + 0.6, 0.3, wf], facing: '+z' });
     // baskets of cocoons and a wheelbarrow at its door
-    for (const [x, z] of [[-12.4, -6.6], [-11.4, -6.9], [-11.9, -5.9], [-17.5, -6.7]] as [number, number][]) {
-      b.cyl(0.38, 0.55, P.bamboo, { at: [x, 0, z], segs: 7, rTop: 0.45 });
-      b.cyl(0.4, 0.06, P.white, { at: [x, 0.55, z], segs: 7 });
-    }
-    b.group({ at: [-9.4, 0, -6.4], rotY: 0.4 }, () => {
-      b.log(0.45, 0.12, P.oakDark, { at: [0, 0, 0.7], axis: 'x', segs: 8 });
-      b.box(0.9, 0.12, 1.6, P.tungOilWood, { at: [0, 0.6, -0.1] });
-      b.sym((s) => b.box(0.06, 0.06, 2.4, P.tungOilWood, { at: [s * 0.38, 0.55, -0.4] }));
-      b.sym((s) => b.cyl(0.32, 0.5, P.bamboo, { at: [s * 0.55, 0.65, -0.1], segs: 7 }));
+    b.loose(() => {
+      for (const [x, z] of [[-12.4, -6.6], [-11.4, -6.9], [-11.9, -5.9], [-17.5, -6.7]] as [number, number][]) {
+        b.cyl(0.38, 0.55, P.bamboo, { at: [x, 0, z], segs: 7, rTop: 0.45 });
+        b.cyl(0.4, 0.06, P.white, { at: [x, 0.55, z], segs: 7 });
+      }
+    });
+    b.loose(() => {
+      b.group({ at: [-9.4, 0, -6.4], rotY: 0.4 }, () => {
+        b.log(0.45, 0.12, P.oakDark, { at: [0, 0, 0.7], axis: 'x', segs: 8 });
+        b.box(0.9, 0.12, 1.6, P.tungOilWood, { at: [0, 0.6, -0.1] });
+        b.sym((s) => b.box(0.06, 0.06, 2.4, P.tungOilWood, { at: [s * 0.38, 0.55, -0.4] }));
+        b.sym((s) => b.cyl(0.32, 0.5, P.bamboo, { at: [s * 0.55, 0.65, -0.1], segs: 7 }));
+      });
     });
 
     // ---- a few trees along the wall

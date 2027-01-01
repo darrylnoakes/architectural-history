@@ -130,14 +130,16 @@ export const farmhouse: BuildingDef = {
     box(px - 3.3, px + 3.3, 0.34, 0.1, pz - 6.8, pz + 6.8, white);
     b.box(6, 0.04, 13, P.water, { at: [px, 0.43, pz], mat: 'glass', jitter: false });
     b.deck(10.8, 18, 0.34, { at: [px, 0, pz] });
-    for (const z of [-4.5, -1.5, 1.5, 4.5]) {
-      b.box(0.7, 0.3, 1.5, P.white, { at: [px + 4.4, 0.34, pz + z], jitter: false });
-      b.beam([px + 4.4, 0.62, pz + z - 0.7], [px + 4.4, 1.1, pz + z - 1.2], 0.7, 0.07, P.white, { jitter: false });
-    }
-    for (const z of [-3, 3]) {
-      b.cyl(0.04, 2.4, P.steel, { at: [px + 4.4, 0.34, pz + z], segs: 5, jitter: false });
-      b.cone(1.5, 0.6, z < 0 ? P.tarpBlue : P.white, { at: [px + 4.4, 2.5, pz + z], segs: 8, jitter: false });
-    }
+    b.loose(() => {
+      for (const z of [-4.5, -1.5, 1.5, 4.5]) {
+        b.box(0.7, 0.3, 1.5, P.white, { at: [px + 4.4, 0.34, pz + z], jitter: false });
+        b.beam([px + 4.4, 0.62, pz + z - 0.7], [px + 4.4, 1.1, pz + z - 1.2], 0.7, 0.07, P.white, { jitter: false });
+      }
+      for (const z of [-3, 3]) {
+        b.cyl(0.04, 2.4, P.steel, { at: [px + 4.4, 0.34, pz + z], segs: 5, jitter: false });
+        b.cone(1.5, 0.6, z < 0 ? P.tarpBlue : P.white, { at: [px + 4.4, 2.5, pz + z], segs: 8, jitter: false });
+      }
+    });
     box(px - 9, px - 6.2, 0, 2.8, pz - 3, pz + 3, wall);
     box(px - 9.2, px - 5.8, 2.8, 0.16, pz - 3.3, pz + 3.3, white);
     panes(b, [-1.4, 1.4].map((z) => ({ x: px - 6.2, y: 0, z: pz + z, w: 0.95, h: 2.1, f: '+x' as const })), P.tileBrown, 0.05);
@@ -157,7 +159,7 @@ export const farmhouse: BuildingDef = {
     box(18.2, 20.4, 0, 2.2, -39.2, -37.4, wall);
     const veg = new Bag();
     for (let i = 0; i < 6; i++) veg.box(-28 + i * 2.4, -26.7 + i * 2.4, 0.09, 0.45, -42, -34.5);
-    veg.add(b, P.leaf);
+    b.lasting(() => veg.add(b, P.leaf));
 
     // ---- the caretaker by the gate
     box(-29.6, -25.2, 0, 2.7, 34.6, 38.6, wall);
@@ -198,33 +200,41 @@ export const farmhouse: BuildingDef = {
       const sx = 20, sz = -11.2;
       box(sx - 7, sx + 7, 0, 0.9, sz - 3, sz + 3, P.doorRed);
       for (const x of [-6.6, -2.2, 2.2, 6.6]) b.cyl(0.12, 5, P.kalashGold, { at: [sx + x, 0.9, sz + 2.6], segs: 6, jitter: false });
-      box(sx - 7, sx + 7, 0.9, 4.8, sz - 3, sz - 2.8, P.distemperPink);
-      for (const x of [-4.4, 0, 4.4]) b.pyramid(4.7, 6.2, 2.4, P.white, { at: [sx + x, 5.8, sz], jitter: false });
-      b.sym((s) => b.box(1.0, 1.0, 0.9, P.kalashGold, { at: [sx + s * 0.8, 0.9, sz - 1.4], jitter: false }));
+      b.loose(() => box(sx - 7, sx + 7, 0.9, 4.8, sz - 3, sz - 2.8, P.distemperPink));
+      b.loose(() => {
+        for (const x of [-4.4, 0, 4.4]) b.pyramid(4.7, 6.2, 2.4, P.white, { at: [sx + x, 5.8, sz], jitter: false });
+        b.sym((s) => b.box(1.0, 1.0, 0.9, P.kalashGold, { at: [sx + s * 0.8, 0.9, sz - 1.4], jitter: false }));
+      });
       b.collider(14, 6, { at: [sx, 0, sz] });
       // the buffet shed down the side wall
       const T = new Bag();
       for (let i = 0; i <= 6; i++) for (const x of [28.4, 33.4]) T.box(x - 0.08, x + 0.08, 0, 3.2, -4 + i * 5 - 0.08, -4 + i * 5 + 0.08, false);
       T.add(b, P.steel);
       b.beam([33.8, 3.9, 11], [28, 3.1, 11], 31.5, 0.08, P.white, { jitter: false });
-      box(30.2, 31.2, 0, 0.95, -3, 25, P.white);
-      for (let i = 0; i < 8; i++) b.cyl(0.3, 0.3, P.stainless, { at: [30.7, 0.95, -1.5 + i * 3.5], segs: 7, jitter: false });
+      b.loose(() => {
+        box(30.2, 31.2, 0, 0.95, -3, 25, P.white);
+        for (let i = 0; i < 8; i++) b.cyl(0.3, 0.3, P.stainless, { at: [30.7, 0.95, -1.5 + i * 3.5], segs: 7, jitter: false });
+      });
       // strings of lights over the lawn, and guests' tables
       const bulbs: [number, number, number][] = [];
-      for (const z of [0, 9, 18, 27]) {
-        b.beam([6, 5.0, z], [16.7, 4.0, z], 0.03, 0.03, P.black, { jitter: false });
-        b.beam([16.7, 4.0, z], [27.4, 5.0, z], 0.03, 0.03, P.black, { jitter: false });
-        for (const x of [6, 27.4]) b.box(0.12, 5.1, 0.12, P.steel, { at: [x, 0, z], jitter: false });
-        for (let i = 0; i <= 9; i++) bulbs.push([6 + i * 2.38, 4.0 + Math.abs(i - 4.5) * 0.21, z]);
-      }
+      b.loose(() => {
+        for (const z of [0, 9, 18, 27]) {
+          b.beam([6, 5.0, z], [16.7, 4.0, z], 0.03, 0.03, P.black, { jitter: false });
+          b.beam([16.7, 4.0, z], [27.4, 5.0, z], 0.03, 0.03, P.black, { jitter: false });
+          for (const x of [6, 27.4]) b.box(0.12, 5.1, 0.12, P.steel, { at: [x, 0, z], jitter: false });
+          for (let i = 0; i <= 9; i++) bulbs.push([6 + i * 2.38, 4.0 + Math.abs(i - 4.5) * 0.21, z]);
+        }
+      });
       for (const [k, c] of [[0, P.windowLit], [1, P.neonRed], [2, P.neonBlue]] as const) {
         const B = new Bag();
         bulbs.forEach(([x, yy, z], i) => { if (i % 3 === k) B.box(x - 0.13, x + 0.13, yy - 0.26, yy, z - 0.13, z + 0.13, true, true); });
-        B.add(b, c);
+        b.loose(() => B.add(b, c));
       }
-      for (const x of [11, 16.5, 22]) for (const z of [4.5, 13.5, 22.5]) {
-        b.cyl(0.95, 0.75, P.white, { at: [x, 0, z], rTop: 0.85, segs: 8, jitter: false });
-      }
+      b.loose(() => {
+        for (const x of [11, 16.5, 22]) for (const z of [4.5, 13.5, 22.5]) {
+          b.cyl(0.95, 0.75, P.white, { at: [x, 0, z], rTop: 0.85, segs: 8, jitter: false });
+        }
+      });
       b.light([sx, 0.1, sz + 5], 9, 0xffb0d0);
       b.light([16, 0.1, 10], 12, 0xffe0b0);
       b.light([0, 0.1, gz], 8, 0xffc0e0);

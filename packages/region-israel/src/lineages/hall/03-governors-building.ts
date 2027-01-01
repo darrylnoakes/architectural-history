@@ -131,15 +131,17 @@ export const governorsBuilding: BuildingDef = {
     b.sym((s) => { slab(b, s < 0 ? rect(-2.4, -1.5, cr - 0.15, cr + 0.75) : rect(1.5, 2.4, cr - 0.15, cr + 0.75), 0, 2.3, ash); });
     slab(b, rect(-1.5, 1.5, cr, cr + 0.6), 0.06, 0.08, ash);
     b.cyl(0.55, 0.7, ash, { at: [-6.2, 0.1, 3.4], segs: 9 });
-    b.beam([-6.2, 0.8, 3.4], [-6.2, 2.1, 3.4], 0.1, 0.1, wood);
-    b.beam([-7.0, 2.1, 3.4], [-5.4, 2.1, 3.4], 0.08, 0.08, wood);
-    for (const s of [-1, 1]) { b.beam([-6.2 + s * 0.78, 2.1, 3.4], [-6.2 + s * 0.78, 1.45, 3.4], 0.03, 0.03, P.linenSail); b.cyl(0.24, 0.08, P.bronze, { at: [-6.2 + s * 0.78, 1.38, 3.4], segs: 7 }); }
+    b.loose(() => {
+      b.beam([-6.2, 0.8, 3.4], [-6.2, 2.1, 3.4], 0.1, 0.1, wood);
+      b.beam([-7.0, 2.1, 3.4], [-5.4, 2.1, 3.4], 0.08, 0.08, wood);
+      for (const s of [-1, 1]) { b.beam([-6.2 + s * 0.78, 2.1, 3.4], [-6.2 + s * 0.78, 1.45, 3.4], 0.03, 0.03, P.linenSail); b.cyl(0.24, 0.08, P.bronze, { at: [-6.2 + s * 0.78, 1.38, 3.4], segs: 7 }); }
+    });
     jars(b, [0, 1, 2, 3, 4, 5].map((i): V3 => [-8.8 + (i % 2) * 0.55, 0.1, -0.6 + i * 0.5]), 0.95);
     waterJars(b, [8.9, 0.1, 1.2], -Math.PI / 2, { n: 2 });
     tabun(b, [8.6, 0.1, 11.2], -2.2, { r: 0.5, lit: true });
     const sacks = new Sheet();
     for (let i = 0; i < 7; i++) sacks.box(-7.6 + (i % 4) * 0.75 + (i > 3 ? 0.35 : 0), 0.1 + (i > 3 ? 0.4 : 0), 8.6 + (i % 2) * 0.08, 0.66, 0.4, 0.5);
-    sacks.put(b, tint(P.linenSail, -0.12));
+    b.loose(() => { sacks.put(b, tint(P.linenSail, -0.12)); });
     donkey(b, [2.4, 0.1, 6.4], Math.PI + 0.3, { panniers: true });
     donkey(b, [4.8, 0.1, 7.6], Math.PI - 0.2, { panniers: true });
   },

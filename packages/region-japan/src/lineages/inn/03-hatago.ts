@@ -126,7 +126,7 @@ export const hatago: BuildingDef = {
     b.panel(0.85, 1.75, tint(dark, -0.06), { at: [-0.4, 0, -10.1] });
     const fw = new Quads();
     for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) fw.slab(2.5, 3.2, r * 0.2, r * 0.2 + 0.17, -12.9 + i * 0.36, -12.6 + i * 0.36);
-    b.add(fw.geometry(), P.bark);
+    b.loose(() => { b.add(fw.geometry(), P.bark); });
     b.box(1.5, 2.1, 1.5, dark, { at: [-2.4, 0, -12.9] });
     b.shed(1.9, 1.9, 0.4, P.kokera, { at: [-2.4, 2.1, -12.9] });
     b.panel(0.75, 1.7, tint(dark, -0.06), { at: [-2.4, 0, -12.15] });
@@ -145,13 +145,13 @@ export const hatago: BuildingDef = {
     b.tree(4.4, { at: [1.2, 0, -7.6], color: P.leafDark });
 
     // ---- the street: tub, straw hats, club boards, the hanging sign
-    b.cyl(0.32, 0.22, P.hinoki, { at: [x0 + 2.4, 0.04, zf - 0.02], rTop: 0.36, segs: 9 });
-    b.cyl(0.31, 0.02, P.water, { at: [x0 + 2.4, 0.22, zf - 0.02], segs: 9, ...Q });
+    b.loose(() => { b.cyl(0.32, 0.22, P.hinoki, { at: [x0 + 2.4, 0.04, zf - 0.02], rTop: 0.36, segs: 9 }); });
+    b.loose(() => { b.cyl(0.31, 0.02, P.water, { at: [x0 + 2.4, 0.22, zf - 0.02], segs: 9, ...Q }); });
     strawHats(b, [x0 + 0.9, x0 + 1.5, x0 + 4.0, x0 + 4.6, x0 + 5.2], 2.05, zf + 0.1);
     lantern(b, [x0 + 3.2, 2.5, zf + 0.75], { h: 0.75, pool: 3 });
     lantern(b, [x0 + 9.6, 2.5, zf + 0.75], { h: 0.75, pool: 3 });
-    for (let i = 0; i < 3; i++) sign(b, 0.36, 0.95, [x1 - 4.0 + i * 0.62, 1.5, zf + 0.6 + (i % 2) * 0.2], '+z', { board: [P.hinoki, P.hinokiAged, P.keyaki][i], n: 3 });
-    sign(b, 2.4, 0.62, [hx - 1.0, 3.4, zf + 0.12], '+z', { board: P.keyaki, ink: P.gold, n: 4 });
+    b.loose(() => { for (let i = 0; i < 3; i++) sign(b, 0.36, 0.95, [x1 - 4.0 + i * 0.62, 1.5, zf + 0.6 + (i % 2) * 0.2], '+z', { board: [P.hinoki, P.hinokiAged, P.keyaki][i], n: 3 }); });
+    b.loose(() => { sign(b, 2.4, 0.62, [hx - 1.0, 3.4, zf + 0.12], '+z', { board: P.keyaki, ink: P.gold, n: 4 }); });
 
     // ---- what the dates changed on the front
     if (glass) {
@@ -161,7 +161,7 @@ export const hatago: BuildingDef = {
       b.cone(0.27, 0.2, P.castIron, { at: [x1 + 0.2, 3.42, 14.4], segs: 4, ...Q });
       b.light([x1 + 0.2, 0, 14.4], 5, 0xffb060);
     } else {
-      b.noren(2.6, 0.7, P.norenIndigo, { at: [x1 - 2.4, 1.6, zf + 0.02], crest: 'bars', panels: 5, ...Q });
+      b.loose(() => b.noren(2.6, 0.7, P.norenIndigo, { at: [x1 - 2.4, 1.6, zf + 0.02], crest: 'bars', panels: 5, ...Q }));
       andon(b, [x1 - 0.7, 0.04, 14.2]);
     }
     if (now) {

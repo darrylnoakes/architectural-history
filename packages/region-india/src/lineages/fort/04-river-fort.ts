@@ -379,11 +379,13 @@ function squatters(b: Builder) {
   b.sym((s) => b.sym((q) => b.box(0.2, 3, 0.2, P.rccGrey, { at: [-7.4 + s * 3.8, COURT, -6.4 + q * 3.8] })));
   b.box(8.6, 0.12, 8.6, P.giSheetRust, { at: [-7.4, COURT + 3, -6.4] });
   // the tea stall on the approach, on the way in
-  b.box(2.8, 0.9, 1.4, P.doorGreen, { at: [10.6, 0, -22] });
-  for (const x of [9.2, 12]) for (const z of [-23.4, -20.6]) b.box(0.1, 2.3, 0.1, P.bamboo, { at: [x, 0, z] });
-  b.box(3.6, 0.07, 3.4, P.tarpBlue, { at: [10.6, 2.3, -22], rot: [-0.08, 0, 0] });
-  b.box(2.2, 0.42, 0.5, P.oak, { at: [10.6, 0, -24.2] });
-  b.cyl(0.24, 0.4, P.aluminium, { at: [10.1, 0.9, -22], segs: 8 });
+  b.loose(() => {
+    b.box(2.8, 0.9, 1.4, P.doorGreen, { at: [10.6, 0, -22] });
+    for (const x of [9.2, 12]) for (const z of [-23.4, -20.6]) b.box(0.1, 2.3, 0.1, P.bamboo, { at: [x, 0, z] });
+    b.box(3.6, 0.07, 3.4, P.tarpBlue, { at: [10.6, 2.3, -22], rot: [-0.08, 0, 0] });
+    b.box(2.2, 0.42, 0.5, P.oak, { at: [10.6, 0, -24.2] });
+    b.cyl(0.24, 0.4, P.aluminium, { at: [10.1, 0.9, -22], segs: 8 });
+  });
   b.cyl(0.09, 7, P.concrete, { at: [5.6, 0, -25.4], segs: 6 });
   b.box(1.4, 0.1, 0.1, P.iron, { at: [5.6, 6.4, -25.4] });
   b.box(0.2, 0.1, 0.5, P.windowLit, { at: [5.6, 5.9, -25.7] });

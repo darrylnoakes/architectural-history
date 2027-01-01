@@ -88,8 +88,8 @@ export const railwayBungalows: BuildingDef = {
       m.floor(-1.05, 3.05, 1.7, 15, 0.045, P.wadiGravel);
       m.floor(-0.75, 2.75, 1.0, 15, 0.07, P.asphalt);
       // hedges along the road, round the lawns and between the gardens
-      const hedge = (x0: number, z0: number, x1: number, z1: number) => { const lx = Math.abs(x1 - x0) > Math.abs(z1 - z0); m.box(Math.min(x0, x1) - (lx ? 0 : 0.32), Math.max(x0, x1) + (lx ? 0 : 0.32), 0, 0.95, Math.min(z0, z1) - (lx ? 0.32 : 0), Math.max(z0, z1) + (lx ? 0.32 : 0), P.hedge); };
-      const along = (x0: number, x1: number, o: number) => { const k = Math.round((x1 - x0) / 2.2); for (let i = 0; i < k; i++) { const a = x0 + ((x1 - x0) * i) / k, d = x0 + ((x1 - x0) * (i + 1)) / k, z = road((a + d) / 2) + o; hedge(a, z, d, z); } };
+      const hedge = (x0: number, z0: number, x1: number, z1: number) => { m.lasting(() => { const lx = Math.abs(x1 - x0) > Math.abs(z1 - z0); m.box(Math.min(x0, x1) - (lx ? 0 : 0.32), Math.max(x0, x1) + (lx ? 0 : 0.32), 0, 0.95, Math.min(z0, z1) - (lx ? 0.32 : 0), Math.max(z0, z1) + (lx ? 0.32 : 0), P.hedge); }); };
+      const along = (x0: number, x1: number, o: number) => { m.lasting(() => { const k = Math.round((x1 - x0) / 2.2); for (let i = 0; i < k; i++) { const a = x0 + ((x1 - x0) * i) / k, d = x0 + ((x1 - x0) * (i + 1)) / k, z = road((a + d) / 2) + o; hedge(a, z, d, z); } }); };
       along(-21.6, -14.4, -2.75); along(-12.0, 4.3, -2.75); along(6.6, 21.6, -2.75);
       along(-21.6, -12.0, 2.75); along(-9.6, -1.8, 2.75); along(3.8, 12.0, 2.75); along(14.4, 21.6, 2.75);
       hedge(-1.8, 3.2, -1.8, 14.6); hedge(3.8, 3.4, 3.8, 14.6);
@@ -118,7 +118,7 @@ export const railwayBungalows: BuildingDef = {
       m.slope(1.0, 4.8, -9.05, 2.5, -10.9, 2.1, P.tinSheet);
       m.pane('-z', -10.7, 2.0, 2.8, 0.05, 1.9, 0x6d7a5c, 0.03);
       const zz = 0.55;
-      for (const u of [-5.2, -1.4]) m.rod([u * -s, 0, zz], [u * -s, 2, zz], 0.1, P.steel);
+      m.loose(() => { for (const u of [-5.2, -1.4]) m.rod([u * -s, 0, zz], [u * -s, 2, zz], 0.1, P.steel); });
       washing(m, [-5.2 * -s, 1.9, zz], [-1.4 * -s, 1.9, zz], 5, i);
     }, h.rot)));
     for (const h of HOUSES) {

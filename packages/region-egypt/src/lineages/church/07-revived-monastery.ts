@@ -4,13 +4,15 @@ import { LOW_DOMES, lowDomes, mendCornice, mudFront, patches } from './late';
 
 /** A coach of the 1980s on, front to +Z. */
 function coach(b: Builder, x: number, z: number, rotY: number, body: number, band: number): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    b.box(2.5, 2.5, 10.6, body, { at: [0, 0.55, 0], jitter: false });
-    b.box(2.54, 0.35, 10.64, band, { at: [0, 1.15, 0], jitter: false });
-    b.box(2.55, 0.85, 10, P.glassDark, { at: [0, 1.85, -0.2], jitter: false, glow: false });
-    b.box(2.2, 1.2, 0.1, P.glassDark, { at: [0, 1.5, 5.3], jitter: false, glow: false });
-    b.box(1.8, 0.25, 3, tint(body, -0.05), { at: [0, 3.05, -1.5], jitter: false });
-    for (const zz of [-3.3, 3.4]) for (const s of [1, -1]) b.log(0.48, 0.3, P.tarmac, { at: [s * 1.12, 0, zz], segs: 8, jitter: false });
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      b.box(2.5, 2.5, 10.6, body, { at: [0, 0.55, 0], jitter: false });
+      b.box(2.54, 0.35, 10.64, band, { at: [0, 1.15, 0], jitter: false });
+      b.box(2.55, 0.85, 10, P.glassDark, { at: [0, 1.85, -0.2], jitter: false, glow: false });
+      b.box(2.2, 1.2, 0.1, P.glassDark, { at: [0, 1.5, 5.3], jitter: false, glow: false });
+      b.box(1.8, 0.25, 3, tint(body, -0.05), { at: [0, 3.05, -1.5], jitter: false });
+      for (const zz of [-3.3, 3.4]) for (const s of [1, -1]) b.log(0.48, 0.3, P.tarmac, { at: [s * 1.12, 0, zz], segs: 8, jitter: false });
+    });
   });
 }
 
@@ -164,17 +166,19 @@ export const revivedMonastery: BuildingDef = {
 
     // ---- the festival: coaches, stalls under coloured cloth, strings of bulbs
     b.box(17.5, 0.04, 13.5, tint(P.concrete, 0.06), { at: [1.4, 0, 23], jitter: false });
-    coach(b, 7.6, 21.4, 0.05, P.white, P.hajjBlue);
-    coach(b, 4.2, 21.8, 0.03, P.concreteWhite, P.ablaqRed);
+    b.loose(() => coach(b, 7.6, 21.4, 0.05, P.white, P.hajjBlue));
+    b.loose(() => coach(b, 4.2, 21.8, 0.03, P.concreteWhite, P.ablaqRed));
     b.collider(6.2, 10.8, { at: [5.9, 0, 21.6] });
-    for (const [x, z, c] of [[-1.2, 18.2, P.ablaqRed], [-1.2, 21, P.hajjBlue], [-7.7, 18.2, P.khedivalOchre]] as const) {
-      b.box(2, 0.85, 1.1, P.cedarMast, { at: [x, 0, z], jitter: false });
-      b.box(1.8, 0.25, 0.9, x < -5 ? P.reliefYellow : P.marigold, { at: [x, 0.85, z], jitter: false });
-      for (const sx of [1, -1]) for (const sz of [1, -1]) b.box(0.07, 2.3, 0.07, P.iron, { at: [x + sx * 1.1, 0, z + sz * 0.9], jitter: false });
-      b.gable(2.5, 2.1, 0.5, c, { at: [x, 2.3, z], thick: 0.05, jitter: false });
-      b.box(0.14, 0.14, 0.14, P.windowLit, { at: [x, 2.1, z], jitter: false });
-      b.light([x, 0.06, z + 0.4], 2.4);
-    }
+    b.loose(() => {
+      for (const [x, z, c] of [[-1.2, 18.2, P.ablaqRed], [-1.2, 21, P.hajjBlue], [-7.7, 18.2, P.khedivalOchre]] as const) {
+        b.box(2, 0.85, 1.1, P.cedarMast, { at: [x, 0, z], jitter: false });
+        b.box(1.8, 0.25, 0.9, x < -5 ? P.reliefYellow : P.marigold, { at: [x, 0.85, z], jitter: false });
+        for (const sx of [1, -1]) for (const sz of [1, -1]) b.box(0.07, 2.3, 0.07, P.iron, { at: [x + sx * 1.1, 0, z + sz * 0.9], jitter: false });
+        b.gable(2.5, 2.1, 0.5, c, { at: [x, 2.3, z], thick: 0.05, jitter: false });
+        b.box(0.14, 0.14, 0.14, P.windowLit, { at: [x, 2.1, z], jitter: false });
+        b.light([x, 0.06, z + 0.4], 2.4);
+      }
+    });
     car(b, 'modern', P.white, [-6.9, 0, 27.2], 0);
     lamp(b, 'modern', [1.2, 0, 25], Math.PI);
     // bulbs from the gate to the old west door
@@ -182,10 +186,12 @@ export const revivedMonastery: BuildingDef = {
     for (let i = 0; i < 8; i++) {
       const z = 17 + (13 * i) / 8, z1 = 17 + (13 * (i + 1)) / 8;
       b.beam([CX, wire(z), z], [CX, wire(z1), z1], 0.04, 0.04, P.iron, { jitter: false });
-      if (i) b.box(0.18, 0.22, 0.18, P.windowLit, { at: [CX, wire(z) - 0.22, z], jitter: false });
+      b.loose(() => {
+        if (i) b.box(0.18, 0.22, 0.18, P.windowLit, { at: [CX, wire(z) - 0.22, z], jitter: false });
+      });
     }
     // a garden behind the new church
-    b.box(9.4, 0.12, 8, P.berseemGreen, { at: [15.9, 0, -25], jitter: false });
+    b.lasting(() => b.box(9.4, 0.12, 8, P.berseemGreen, { at: [15.9, 0, -25], jitter: false }));
     datePalm(b, 7, [12.6, 0, -23]);
 
     // ---- the sanctuary, before and after its restoration

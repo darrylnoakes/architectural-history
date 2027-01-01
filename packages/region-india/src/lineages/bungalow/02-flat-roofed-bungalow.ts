@@ -165,7 +165,7 @@ export const flatRoofedBungalow: BuildingDef = {
       tonga(b, [m * 4.6, 0.1, L.moon ? 12.9 : 11.9], m * (Math.PI / 2 + 0.25), { color: P.doorBlack, hood: P.black });
       const T = new Bag();
       T.box(-3.6, -2.2, F, F + 0.06, HZ - D / 2 + 1.2, HZ - D / 2 + 2.6);
-      T.add(b, P.norenIndigo);
+      b.loose(() => T.add(b, P.norenIndigo));
       b.beam([-2.6, F + 2.9, zb + 0.05], [-2.9, F + 0.5, HZ - D / 2 + 1.9], 0.09, 0.09, P.reed, { jitter: false });
       panes(b, [{ x: -2.6, y: F + 2.75, z: zb, w: 0.32, h: 0.32, f: '-z' }], 0x2c2824, 0.05);
     } else {

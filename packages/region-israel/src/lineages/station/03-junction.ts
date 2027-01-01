@@ -204,7 +204,7 @@ function build(b: Builder): void {
   rails(b, TC, -E, cut ? 14 : E, STANDARD, { pitch: 1.2, steel: cut ? P.rust : undefined });
   if (cut) {
     bufferStop(b, 14, TC, 1);
-    for (const [x, r] of [[17, 0.6], [20.5, 0.8], [24, 0.5], [28.4, 0.9], [33, 0.6]] as const) b.blob(r, P.bathaScrub, { at: [x, 0.3, TC + (r - 0.7) * 2], stretch: [1.5, 0.6, 1], detail: 0, ...Q });
+    for (const [x, r] of [[17, 0.6], [20.5, 0.8], [24, 0.5], [28.4, 0.9], [33, 0.6]] as const) b.lasting(() => { b.blob(r, P.bathaScrub, { at: [x, 0.3, TC + (r - 0.7) * 2], stretch: [1.5, 0.6, 1], detail: 0, ...Q }); });
   }
   const goods = mix(P.rust, P.oakDark, 0.3);
   for (const x of cut ? [-13.5, -6.8, 9.6] : [-13.5, -6.8, 14, 20.7, 27.4]) wagon(b, x, TC, STANDARD, goods, Math.round(x) === -7 || Math.round(x) === 21 ? { load: P.basaltGalilee } : undefined);
@@ -213,7 +213,7 @@ function build(b: Builder): void {
   boxes(b, [[kx, 0.2, kz, 9, 1.5, 4.6]], P.oakSilver);
   boxes(b, range(6, kx - 4.4, kx + 4.4).flatMap((x): Bx[] => [[x, 0.2, kz + 2.36, 0.24, 1.7, 0.16], [x, 0.2, kz - 2.36, 0.24, 1.7, 0.16]]), P.oakDark);
   if (!diesel) {
-    for (const [x, z, r] of [[kx - 2.4, kz - 0.5, 1.5], [kx, kz - 0.7, 1.7], [kx + 2.2, kz - 0.3, 1.3]] as const) b.blob(r, 0x232325, { at: [x, 1.7, z], stretch: [1.2, 0.75, 1], detail: 0, ...Q });
+    b.loose(() => { for (const [x, z, r] of [[kx - 2.4, kz - 0.5, 1.5], [kx, kz - 0.7, 1.7], [kx + 2.2, kz - 0.3, 1.3]] as const) b.blob(r, 0x232325, { at: [x, 1.7, z], stretch: [1.2, 0.75, 1], detail: 0, ...Q }); });
     b.cyl(0.16, 2.6, P.castIron, { at: [kx + 3.7, 1.7, kz + 1.2], segs: 6, ...Q });
     b.beam([kx + 3.7, 3.0, kz + 1.2], [kx + 3.2, 4.9, kz + 3.7], 0.14, 0.14, P.castIron, Q);
     bars(b, [[[kx + 3.7, 4.3, kz + 1.2], [kx + 3.2, 4.9, kz + 3.7]], [[kx + 3.2, 4.9, kz + 3.7], [kx + 3.2, 2.6, kz + 3.7]]], 0.025, P.iron);
@@ -225,14 +225,14 @@ function build(b: Builder): void {
   } else {
     dieselEngine(b, -24.6, TA, P.steelRoofBlue, P.cream);
     b.group({ at: [S0 - 4, 0, t1] }, () => dieselEngine(b, 0, 0, P.steelRoofBlue, P.cream));
-    for (const [x, z, r] of [[CX - 3, CZ + 3.6, 0.7], [CX + 3.6, CZ - 3.2, 0.9], [CX + 1.4, CZ + 3.9, 0.5], [kx, kz, 1.0], [kx - 3, kz + 1, 0.7]] as const) b.blob(r, P.bathaScrub, { at: [x, Math.abs(x - kx) < 4 ? 1.8 : 0.15, z], stretch: [1.3, 0.6, 1.2], detail: 0, ...Q });
+    for (const [x, z, r] of [[CX - 3, CZ + 3.6, 0.7], [CX + 3.6, CZ - 3.2, 0.9], [CX + 1.4, CZ + 3.9, 0.5], [kx, kz, 1.0], [kx - 3, kz + 1, 0.7]] as const) b.lasting(() => { b.blob(r, P.bathaScrub, { at: [x, Math.abs(x - kx) < 4 ? 1.8 : 0.15, z], stretch: [1.3, 0.6, 1.2], detail: 0, ...Q }); });
   }
   const coat = diesel ? P.steelRoofBlue : mix(P.oakDark, P.doorRed, 0.3);
   for (const x of [-4.3, 10.2, 24.7]) carriage(b, x, TA, 14, STANDARD, coat, { band: P.cream });
   people(b, [[-16, PY, zi + 1.4], [-14.6, PY, zi + 1.7], [4.2, PY, zi + 1.2], [5.2, PY, zi + 1.6], [14, PY, zi + 1.5], [-3, PY, 6.4], [6.3, PY, 7], [3, 0.1, 23.4], [-8, 0.1, 24.2]],
     diesel ? [P.whitewash, P.shutterBlueLevant, P.khakiCanvas] : [P.khakiCanvas, P.whitewashAged, P.norenIndigo, P.goatHair]);
   car(b, diesel ? 'sixties' : 'thirties', diesel ? P.whitewashAged : P.black, [-13.5, 0.1, 25.2], Math.PI / 2);
-  if (!diesel) boxes(b, [[14, PY, 6.4, 1, 0.7, 0.8], [14, PY, 7.4, 0.9, 0.6, 0.8], [15.2, PY, 6.6, 1.0, 0.9, 0.8], [14, PY + 0.7, 6.4, 0.8, 0.5, 0.6]], P.pine);
+  if (!diesel) b.loose(() => { boxes(b, [[14, PY, 6.4, 1, 0.7, 0.8], [14, PY, 7.4, 0.9, 0.6, 0.8], [15.2, PY, 6.6, 1.0, 0.9, 0.8], [14, PY + 0.7, 6.4, 0.8, 0.5, 0.6]], P.pine); });
 }
 
 export const junction: BuildingDef = {

@@ -107,33 +107,37 @@ export const vatBrewery: BuildingDef = {
     // ---- fuel: crooked acacia branches
     const F = new Bag();
     for (let i = 0; i < 16; i++) F.bar([3.6 + 0.1 * (i % 5), 0.1 + 0.17 * Math.floor(i / 5), -12.2 + (i % 5) * 0.34], [6.6 - 0.2 * (i % 3), 0.16 + 0.17 * Math.floor(i / 5), -12.4 + (i % 5) * 0.36 + 0.3 * Math.sin(i * 2)], 0.15);
-    F.put(b, P.oakSilver);
+    b.loose(() => F.put(b, P.oakSilver));
 
     // ---- the potter's shelter: pots shaped by hand on a mat, a block of clay under wet cloth
     matShelter(b, 5.8, 11.2, -3.4, -0.2, 2.45, 1.95);
-    boxes(b, [[8.5, 0.05, -1.7, 4.4, 0.03, 2.4]], tint(P.rushMat, 0.02));
+    b.loose(() => boxes(b, [[8.5, 0.05, -1.7, 4.4, 0.03, 2.4]], tint(P.rushMat, 0.02)));
     heap(b, 10.3, -2.6, 0.75, 0.6, P.floodSilt); heap(b, 6.5, -2.6, 0.5, 0.35, P.reedMat);
     pots(b, [[7.6, 0.09, -1.2], [8.4, 0.09, -0.9], [9.2, 0.09, -1.3], [7.9, 0.09, -2.2]], [[0.1, 0], [0.24, 0.24], [0.2, 0.46], [0.15, 0.46]], tint(P.nileMud, 0.02));
     // rows drying and rows finished: red with black tops; a few pale jars with painted lines
     const ware = grid(3.0, 8.2, 8, 9.2, 11.6, 4, 0.08), tall = ware.filter((_, i) => i % 3 !== 1), low = ware.filter((_, i) => i % 3 === 1);
-    boxes(b, [[5.6, 0.05, 10.4, 6.4, 0.03, 3.6]], P.reedMat);
+    b.loose(() => boxes(b, [[5.6, 0.05, 10.4, 6.4, 0.03, 3.6]], P.reedMat));
     pots(b, tall, [[0.06, 0], [0.22, 0.3], [0.21, 0.52]], red, { n: 5, vary: 0 }); pots(b, tall, [[0.21, 0.52], [0.17, 0.64], [0.2, 0.7], [0, 0.62]], 0x2f2927, { n: 5, vary: 0 });
     pots(b, low, [[0.12, 0], [0.29, 0.24]], red, { n: 5, vary: 0 }); pots(b, low, [[0.29, 0.24], [0.31, 0.31], [0, 0.18]], 0x2f2927, { n: 5, vary: 0 });
     pots(b, [[10.2, 0.08, 9.2], [10.9, 0.08, 9.9], [10.1, 0.08, 10.4]], [[0.1, 0], [0.3, 0.26], [0.24, 0.46], [0.12, 0.5], [0, 0.5]], P.mudBrickPale);
     const swirl = new Bag();
     for (const [x, zz] of [[10.2, 9.2], [10.9, 9.9], [10.1, 10.4]]) swirl.turn(x, zz, [[0.275, 0.26], [0.33, 0.33], [0.285, 0.4]], 7);
-    swirl.put(b, P.reliefRed, { jitter: false });
+    b.loose(() => swirl.put(b, P.reliefRed, { jitter: false }));
 
     // ---- grain and saddle querns
     heap(b, -1.0, 8.4, 0.95, 0.5, P.wheatRipe); heap(b, 0.7, 9.4, 0.6, 0.3, 0xc3a067);
-    for (const [x, zz, r] of [[-1.9, 10.2, 0.3], [-0.4, 10.6, -0.2], [-3.3, 9.6, 0.7]]) b.group({ at: [x, 0.05, zz], rotY: r }, () => { b.box(0.42, 0.2, 0.75, P.sandstone, { rot: [0.12, 0, 0] }); b.log(0.07, 0.34, P.greyGranite, { at: [0, 0.2, 0.05], segs: 6 }); });
+    b.loose(() => {
+      for (const [x, zz, r] of [[-1.9, 10.2, 0.3], [-0.4, 10.6, -0.2], [-3.3, 9.6, 0.7]]) b.group({ at: [x, 0.05, zz], rotY: r }, () => { b.box(0.42, 0.2, 0.75, P.sandstone, { rot: [0.12, 0, 0] }); b.log(0.07, 0.34, P.greyGranite, { at: [0, 0.2, 0.05], segs: 6 }); });
+    });
 
     // ---- the stone borer: a bench of mud, bowls of black and speckled stone, the weighted drill
     b.box(2.6, 0.62, 0.95, mud, { at: [13.0, 0.03, 3.4] });
     pots(b, [[12.2, 0.65, 3.4], [13.85, 0.65, 3.3]], [[0.14, 0], [0.26, 0.12], [0.24, 0.26], [0.18, 0.28], [0, 0.1]], P.basaltBlack, { n: 9 });
     pots(b, [[13.0, 0.65, 3.4]], [[0.16, 0], [0.28, 0.14], [0.25, 0.3], [0.18, 0.32], [0, 0.12]], P.egyptianAlabaster, { n: 9 });
-    b.cyl(0.035, 0.95, P.oakDark, { at: [13.0, 0.8, 3.4], segs: 5 }); b.beam([12.85, 1.72, 3.4], [13.35, 1.85, 3.4], 0.05, 0.05, P.oakDark);
-    boxes(b, [[12.82, 1.38, 3.4, 0.2, 0.26, 0.2], [13.18, 1.38, 3.4, 0.2, 0.26, 0.2]], P.greyGranite);
+    b.loose(() => {
+      b.cyl(0.035, 0.95, P.oakDark, { at: [13.0, 0.8, 3.4], segs: 5 }); b.beam([12.85, 1.72, 3.4], [13.35, 1.85, 3.4], 0.05, 0.05, P.oakDark);
+      boxes(b, [[12.82, 1.38, 3.4, 0.2, 0.26, 0.2], [13.18, 1.38, 3.4, 0.2, 0.26, 0.2]], P.greyGranite);
+    });
     heap(b, 14.6, 4.6, 0.7, 0.35, P.greyGranite, { n: 7 }); heap(b, 11.4, 4.7, 0.55, 0.22, P.desertSand, { n: 7 });
 
     // ---- a beast with grain, trees at the edge

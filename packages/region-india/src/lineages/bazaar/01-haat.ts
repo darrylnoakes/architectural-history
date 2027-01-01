@@ -36,32 +36,36 @@ export const haat: BuildingDef = {
     // the platform of beaten earth on the near side of the trunk
     battered(b, 6.6, 0.55, 4.6, 0.3, P.mudWall, [TX + 0.9, 0, TZ + 2.5]);
     floors(b, [[TX - 2.0, TX + 3.8, TZ + 0.6, TZ + 4.4]], 0.565, P.dungFloor);
-    floors(b, [[TX - 0.8, TX + 0.9, TZ + 1.9, TZ + 3.4]], 0.59, P.rushMat);
+    b.loose(() => floors(b, [[TX - 0.8, TX + 0.9, TZ + 1.9, TZ + 3.4]], 0.59, P.rushMat));
     person(b, [TX, 0.58, TZ + 2.6], P.white, { sit: true, head: P.saffron });
     person(b, [TX - 1.3, 0.56, TZ + 3.4], P.limewashOld, { sit: true });
-    // silver on a dark cloth, and the balance that weighs it
-    floors(b, [[TX + 1.4, TX + 2.7, TZ + 2.6, TZ + 3.8]], 0.6, P.norenIndigo);
-    const bits: [number, number, number, number][] = [];
-    for (let i = 0; i < 12; i++) {
-      const x = TX + 1.55 + (i % 4) * 0.27, z = TZ + 2.75 + Math.floor(i / 4) * 0.33 + ((i * 5) % 3) * 0.03;
-      bits.push([x, x + 0.13, z, z + 0.1 + (i % 3) * 0.03]);
-    }
-    floors(b, bits, 0.625, 0xdfe6ea);
-    b.beam([TX + 3.2, 0.56, TZ + 3.2], [TX + 3.2, 1.5, TZ + 3.2], 0.05, 0.05, P.oak, Q);
-    b.beam([TX + 2.8, 1.46, TZ + 3.2], [TX + 3.6, 1.5, TZ + 3.2], 0.04, 0.04, P.oak, Q);
-    for (const s of [-0.4, 0.4]) {
-      b.cone(0.18, 0.4, P.bronze, { at: [TX + 3.2 + s, 1.05, TZ + 3.2], segs: 4, ...Q });
-    }
+    b.loose(() => {
+      // silver on a dark cloth, and the balance that weighs it
+      floors(b, [[TX + 1.4, TX + 2.7, TZ + 2.6, TZ + 3.8]], 0.6, P.norenIndigo);
+      const bits: [number, number, number, number][] = [];
+      for (let i = 0; i < 12; i++) {
+        const x = TX + 1.55 + (i % 4) * 0.27, z = TZ + 2.75 + Math.floor(i / 4) * 0.33 + ((i * 5) % 3) * 0.03;
+        bits.push([x, x + 0.13, z, z + 0.1 + (i % 3) * 0.03]);
+      }
+      floors(b, bits, 0.625, 0xdfe6ea);
+      b.beam([TX + 3.2, 0.56, TZ + 3.2], [TX + 3.2, 1.5, TZ + 3.2], 0.05, 0.05, P.oak, Q);
+      b.beam([TX + 2.8, 1.46, TZ + 3.2], [TX + 3.6, 1.5, TZ + 3.2], 0.04, 0.04, P.oak, Q);
+      for (const s of [-0.4, 0.4]) {
+        b.cone(0.18, 0.4, P.bronze, { at: [TX + 3.2 + s, 1.05, TZ + 3.2], segs: 4, ...Q });
+      }
+    });
 
     // ---- the sellers: mats, some with a cloth on sticks
     const cloths = [P.limewashOld, mix(P.sindoor, P.jurakuWall, 0.35), mix(P.norenIndigo, P.white, 0.25), mix(P.marigold, P.jurakuWall, 0.45), P.cream];
     const k = b.pick([0, 1, 2, 3]);
     const stall = (x: number, z: number, i: number, roof: boolean, w = 3, d = 2.2) => {
-      floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], 0.05, i % 2 ? P.rushMat : P.wattle);
-      if (!roof) return;
-      const c = cloths[(i + k) % 5];
-      awning(b, x - w / 2 - 0.15, x + w / 2 + 0.15, z - d / 2, 2.35, z + d / 2 + 0.4, 1.95, c, { posts: 0, valance: 0.12, sag: 0.16 });
-      for (const s of [-1, 1]) b.cyl(0.045, 2.35, P.oakSilver, { at: [x + s * (w / 2 + 0.08), 0, z - d / 2 + 0.03], segs: 4, ...Q });
+      b.loose(() => {
+        floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], 0.05, i % 2 ? P.rushMat : P.wattle);
+        if (!roof) return;
+        const c = cloths[(i + k) % 5];
+        awning(b, x - w / 2 - 0.15, x + w / 2 + 0.15, z - d / 2, 2.35, z + d / 2 + 0.4, 1.95, c, { posts: 0, valance: 0.12, sag: 0.16 });
+        for (const s of [-1, 1]) b.cyl(0.045, 2.35, P.oakSilver, { at: [x + s * (w / 2 + 0.08), 0, z - d / 2 + 0.03], segs: 4, ...Q });
+      });
     };
     // potter
     stall(-9.4, 7.2, 0, false, 4.2, 2.8);
@@ -96,14 +100,20 @@ export const haat: BuildingDef = {
 
     // fowl baskets, rope and mats, sugar cane, along the path
     stall(-1.6, 4.4, 6, false, 2.2, 1.6);
-    for (const [x, z] of [[-2.2, 4.3], [-1.3, 4.6]]) b.dome(0.42, P.wattle, { at: [x, 0.05, z], segs: 7, ...Q });
+    b.loose(() => {
+      for (const [x, z] of [[-2.2, 4.3], [-1.3, 4.6]]) b.dome(0.42, P.wattle, { at: [x, 0.05, z], segs: 7, ...Q });
+    });
     person(b, [-1.8, 0.05, 3.7], P.cream, { sit: true, head: P.marigold });
     stall(3.9, 9.9, 7, false, 2.6, 1.5);
-    for (let i = 0; i < 4; i++) b.log(0.13, 1.5, i % 2 ? P.rushMat : P.reed, { at: [3.9, 0.05 + (i === 3 ? 0.22 : 0), 9.5 + (i % 3) * 0.28], segs: 6, ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.13, 1.5, i % 2 ? P.rushMat : P.reed, { at: [3.9, 0.05 + (i === 3 ? 0.22 : 0), 9.5 + (i % 3) * 0.28], segs: 6, ...Q });
+    });
     person(b, [5.0, 0.05, 9.4], P.norenIndigo, { sit: true, head: P.white });
-    for (let i = 0; i < 5; i++) b.beam([-10.8 + i * 0.12, 0, 3.4], [-10.6 + i * 0.12, 2.3, 2.6], 0.05, 0.05, P.leaf, Q);
-    b.beam([-11.4, 1.9, 2.7], [-9.4, 1.9, 2.7], 0.06, 0.06, P.oakSilver, Q);
-    for (const x of [-11.3, -9.5]) b.cyl(0.05, 1.95, P.oakSilver, { at: [x, 0, 2.7], segs: 4, ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.beam([-10.8 + i * 0.12, 0, 3.4], [-10.6 + i * 0.12, 2.3, 2.6], 0.05, 0.05, P.leaf, Q);
+      b.beam([-11.4, 1.9, 2.7], [-9.4, 1.9, 2.7], 0.06, 0.06, P.oakSilver, Q);
+      for (const x of [-11.3, -9.5]) b.cyl(0.05, 1.95, P.oakSilver, { at: [x, 0, 2.7], segs: 4, ...Q });
+    });
     person(b, [-9.4, 0.04, 3.6], P.wattle, { head: P.sindoor });
 
     // ---- buyers, carts, animals
@@ -119,16 +129,18 @@ export const haat: BuildingDef = {
     cow(b, [10.8, 0, -3.0], 0.6);
     cow(b, [2.4, 0, -8.6], 1.9, { lying: true });
     cow(b, [-12.6, 0, 2.0], 0.4);
-    floors(b, [[9.6, 11.6, -2.0, -1.2]], 0.05, P.thatch);
+    b.loose(() => floors(b, [[9.6, 11.6, -2.0, -1.2]], 0.05, P.thatch));
     for (const x of [8.6, 9.3]) sack(b, [x, 0, -6.0], P.jurakuWall, x);
 
     // dusk: a lamp on the platform and one by the salt
     flame(b, [TX - 0.2, 0.6, TZ + 3.7], 2.6, 0.58);
     flame(b, [3.4, 0.06, 7.3], 2.6, 0.05);
-    // and the carters' fire by the carts
-    for (const a of [0, 1, 2]) b.log(0.07, 0.8, P.oakDark, { at: [8.8, 0, -7.6], rotY: a * 1.05, segs: 4, ...Q });
-    b.cone(0.17, 0.4, P.windowLit, { at: [8.8, 0.1, -7.6], segs: 5, ...Q });
-    b.light([8.8, 0, -7.6], 4.5, 0xff8a3a);
+    b.loose(() => {
+      // and the carters' fire by the carts
+      for (const a of [0, 1, 2]) b.log(0.07, 0.8, P.oakDark, { at: [8.8, 0, -7.6], rotY: a * 1.05, segs: 4, ...Q });
+      b.cone(0.17, 0.4, P.windowLit, { at: [8.8, 0.1, -7.6], segs: 5, ...Q });
+      b.light([8.8, 0, -7.6], 4.5, 0xff8a3a);
+    });
     b.collider(2.2, 2.2, { at: [TX, 0, TZ] });
     b.collider(2.2, 4, { at: [11.5, 0, -8] });
     b.deck(5.8, 3.8, 0.56, { at: [TX + 0.9, 0, TZ + 2.5] });

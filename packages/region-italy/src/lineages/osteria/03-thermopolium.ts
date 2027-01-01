@@ -123,9 +123,9 @@ export const thermopolium: BuildingDef = {
     b.cyl(0.22, 0.05, P.timberBlack, { at: [ax1 - 0.35, cy + ch + 0.06, az - 1.5], segs: 10 });
     // stepped shelf for cups at the inner end of the counter, and a little stove for hot water
     b.stairs(0.7, 0.45, 0.6, 3, P.marble, { at: [ax1 - 0.35, cy + ch + 0.08, az - 2.1], rotY: Math.PI });
-    for (const x of [-0.18, 0.12]) b.cyl(0.06, 0.12, P.terracotta, { at: [ax1 - 0.35 + x, cy + ch + 0.08 + 0.45, az - 2.32], segs: 6 });
+    b.loose(() => { for (const x of [-0.18, 0.12]) b.cyl(0.06, 0.12, P.terracotta, { at: [ax1 - 0.35 + x, cy + ch + 0.08 + 0.45, az - 2.32], segs: 6 }); });
     b.box(0.9, 0.8, 0.7, plaster, { at: [BX0 + 0.5, cy, BZ + 0.4] });
-    b.lathe([[0, 0], [0.18, 0], [0.22, 0.22], [0.12, 0.36], [0, 0.36]], P.bronze, { at: [BX0 + 0.5, cy + 0.8, BZ + 0.4], segs: 7 });
+    b.loose(() => { b.lathe([[0, 0], [0.18, 0], [0.22, 0.22], [0.12, 0.36], [0, 0.36]], P.bronze, { at: [BX0 + 0.5, cy + 0.8, BZ + 0.4], segs: 7 }); });
     // the lararium: a niche with a little pediment, painted with the gods and a serpent
     const lx = -6.6;
     b.panel(1.6, 1.15, P.limewash, { at: [lx, 1.65, BZ], facing: '+z', depth: 0.03 });
@@ -165,7 +165,7 @@ export const thermopolium: BuildingDef = {
     b.archWall(2 * XO - 1, sH, 0.45, brick, { at: [0, 0, ZS1 - 0.22], facing: '+z', openings: 5, openW: 2.6, openH: 2.9 });
     b.box(2 * XO - 1, 0.9, 0.6, plaster, { at: [0, 0, ZS0 + 0.8] });
     b.box(2 * XO - 1, 0.1, 0.4, P.timberBlack, { at: [0, 0.85, ZS0 + 0.85], jitter: false });
-    for (const x of spread(5, -XO + 0.5, XO - 0.5)) b.blob(0.4, P.thatch, { at: [x, 1.0, ZS0 + 0.8], stretch: [1.6, 0.5, 0.8], detail: 0 });
+    b.loose(() => { for (const x of spread(5, -XO + 0.5, XO - 0.5)) b.blob(0.4, P.thatch, { at: [x, 1.0, ZS0 + 0.8], stretch: [1.6, 0.5, 0.8], detail: 0 }); });
     for (const x of spread(6, -XO + 1, XO - 1)) b.panel(0.25, 0.8, P.windowDark, { at: [x, 2.2, ZS0], facing: '-z' });
     tiledGable(b, 2 * XO, ZS1 - ZS0, ((ZS1 - ZS0) / 2) * 0.42, tile, { at: [0, sH, sz], overhang: 0.4, wall: brick, step: 0.8 });
 
@@ -176,10 +176,12 @@ export const thermopolium: BuildingDef = {
     b.cyl(0.55, 0.85, trav, { at: [4.0, 0, 0.4], segs: 10 });
     b.cyl(0.42, 0.05, P.windowDark, { at: [4.0, 0.82, 0.4], segs: 10 });
     // a two-wheeled cart, shafts down
-    b.group({ at: [3.0, 0, -3.4], rotY: 0.5 }, () => {
-      b.box(1.6, 0.6, 2.2, P.oak, { at: [0, 0.75, 0] });
-      b.sym((s) => b.log(0.6, 0.12, P.oakDark, { at: [s * 0.9, 0, 0], segs: 10 }));
-      b.sym((s) => b.beam([s * 0.4, 0.8, 1.1], [s * 0.35, 0.05, 3.0], 0.1, 0.1, P.oak));
+    b.loose(() => {
+      b.group({ at: [3.0, 0, -3.4], rotY: 0.5 }, () => {
+        b.box(1.6, 0.6, 2.2, P.oak, { at: [0, 0.75, 0] });
+        b.sym((s) => b.log(0.6, 0.12, P.oakDark, { at: [s * 0.9, 0, 0], segs: 10 }));
+        b.sym((s) => b.beam([s * 0.4, 0.8, 1.1], [s * 0.35, 0.05, 3.0], 0.1, 0.1, P.oak));
+      });
     });
     for (let i = 0; i < 4; i++) amphora(b, [-4.4 + i * 0.5, 0, ZY - 0.5], tint(P.terracotta, i * 0.02), 0.2, Math.PI);
 

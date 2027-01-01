@@ -32,33 +32,37 @@ function channel(b: Builder, x0: number, x1: number, z0: number, z1: number): vo
 
 /** A small two-row combine harvester of the late 1970s on rubber crawlers, facing local +Z. */
 function combine(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => {
-      b.extrude([[-1.0, 0.1], [-0.8, 0], [0.8, 0], [1.05, 0.2], [0.95, 0.42], [-0.95, 0.42]], 0.32, 0x1d1d1f, { at: [s * 0.5, 0, 0], rotY: -Math.PI / 2, jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => {
+        b.extrude([[-1.0, 0.1], [-0.8, 0], [0.8, 0], [1.05, 0.2], [0.95, 0.42], [-0.95, 0.42]], 0.32, 0x1d1d1f, { at: [s * 0.5, 0, 0], rotY: -Math.PI / 2, jitter: false });
+      });
+      b.box(1.3, 0.75, 2.0, P.vendingRed, { at: [0, 0.42, -0.2], jitter: false });
+      b.box(0.6, 0.55, 1.1, P.white, { at: [-0.32, 1.17, -0.5], jitter: false });
+      b.box(0.45, 0.12, 0.45, P.black, { at: [0.35, 1.2, 0.0], jitter: false });
+      b.box(0.45, 0.5, 0.1, P.black, { at: [0.35, 1.25, -0.25], jitter: false });
+      b.box(1.35, 0.35, 0.5, P.cladGrey, { at: [0, 0.2, 1.05], jitter: false });
+      for (const x of [-0.6, 0, 0.6]) b.beam([x, 0.75, 1.15], [x, 0.1, 1.9], 0.1, 0.06, P.doorYellow, { jitter: false });
+      b.beam([-0.5, 1.6, -1.0], [-1.0, 2.2, -0.3], 0.16, 0.16, P.steel, { jitter: false });
     });
-    b.box(1.3, 0.75, 2.0, P.vendingRed, { at: [0, 0.42, -0.2], jitter: false });
-    b.box(0.6, 0.55, 1.1, P.white, { at: [-0.32, 1.17, -0.5], jitter: false });
-    b.box(0.45, 0.12, 0.45, P.black, { at: [0.35, 1.2, 0.0], jitter: false });
-    b.box(0.45, 0.5, 0.1, P.black, { at: [0.35, 1.25, -0.25], jitter: false });
-    b.box(1.35, 0.35, 0.5, P.cladGrey, { at: [0, 0.2, 1.05], jitter: false });
-    for (const x of [-0.6, 0, 0.6]) b.beam([x, 0.75, 1.15], [x, 0.1, 1.9], 0.1, 0.06, P.doorYellow, { jitter: false });
-    b.beam([-0.5, 1.6, -1.0], [-1.0, 2.2, -0.3], 0.16, 0.16, P.steel, { jitter: false });
   });
 }
 
 /** A small riding tractor with its tines, facing local +Z. */
 function tractor(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    b.box(0.5, 0.55, 1.3, P.cladBlue, { at: [0, 0.6, 0.55], jitter: false });
-    b.box(0.9, 0.2, 0.9, P.cladBlue, { at: [0, 0.75, -0.5], jitter: false });
-    b.box(0.42, 0.45, 0.4, P.black, { at: [0, 0.9, -0.55], jitter: false });
-    b.sym((s) => {
-      b.log(0.5, 0.26, tyre, { at: [s * 0.55, 0, -0.45], segs: 10 });
-      b.log(0.3, 0.18, tyre, { at: [s * 0.45, 0, 0.95], segs: 8 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      b.box(0.5, 0.55, 1.3, P.cladBlue, { at: [0, 0.6, 0.55], jitter: false });
+      b.box(0.9, 0.2, 0.9, P.cladBlue, { at: [0, 0.75, -0.5], jitter: false });
+      b.box(0.42, 0.45, 0.4, P.black, { at: [0, 0.9, -0.55], jitter: false });
+      b.sym((s) => {
+        b.log(0.5, 0.26, tyre, { at: [s * 0.55, 0, -0.45], segs: 10 });
+        b.log(0.3, 0.18, tyre, { at: [s * 0.45, 0, 0.95], segs: 8 });
+      });
+      b.box(1.3, 0.4, 0.5, P.cladGrey, { at: [0, 0.15, -1.3], jitter: false });
+      b.beam([0, 0.9, 0.0], [0, 1.25, -0.2], 0.05, 0.05, P.black, { jitter: false });
     });
-    b.box(1.3, 0.4, 0.5, P.cladGrey, { at: [0, 0.15, -1.3], jitter: false });
-    b.beam([0, 0.9, 0.0], [0, 1.25, -0.2], 0.05, 0.05, P.black, { jitter: false });
   });
 }
 
@@ -133,7 +137,7 @@ export const tileFarm: BuildingDef = {
       b.cone(0.28, 0.2, P.steel, { at: [-5.25, 4.1, -2.0], segs: 7, jitter: false });
       combine(b, [-1.2, 0, 0.4], 0.0);
       tractor(b, [2.4, 0, 0.3], 0.0);
-      for (const [x, z] of [[4.3, -2.4], [4.3, -1.7], [3.6, -2.4]]) b.box(0.75, 0.9, 0.55, tint(P.rushMat, 0.06), { at: [x, 0, z] }); // sacks
+      b.loose(() => { for (const [x, z] of [[4.3, -2.4], [4.3, -1.7], [3.6, -2.4]]) b.box(0.75, 0.9, 0.55, tint(P.rushMat, 0.06), { at: [x, 0, z] }); }); // sacks
       b.box(0.3, 0.06, 1.2, P.windowLit, { at: [0, h - 0.5, 1.6], jitter: false });
       b.light([0, 0, 2.4], 4.5, 0xe8f0ff);
     });

@@ -75,8 +75,8 @@ export const pawnshop: BuildingDef = {
       for (let k = 0; k <= 14; k++) b.box(0.04, 0.9, 0.04, P.castIron, { at: [-WP / 2 + 0.6 + ((WP - 1.2) * k) / 14, 2.1, 4.4] });
       b.box(WP - 0.8, 0.06, 0.06, P.castIron, { at: [0, 3.0, 4.4] });
       b.box(WP - 0.8, 0.6, 0.4, tint(wood, 0.08), { at: [0, 0.12, 3.6] });
-      for (let k = 0; k < 4; k++) b.box(WP - 1.4, 0.08, 0.6, wood, { at: [0, 0.6 + k * 0.7, HZ0 + 0.8] });
-      for (let k = 0; k < 3; k++) for (let j = 0; j < 6; j++) b.box(0.7, 0.35, 0.45, b.pick([P.doorBlue, P.cream, P.lacquerBlack, P.sand, P.bronze]), { at: [-4.5 + j * 1.8, 0.7 + k * 0.7, HZ0 + 0.8] });
+      b.loose(() => { for (let k = 0; k < 4; k++) b.box(WP - 1.4, 0.08, 0.6, wood, { at: [0, 0.6 + k * 0.7, HZ0 + 0.8] }); });
+      b.loose(() => { for (let k = 0; k < 3; k++) for (let j = 0; j < 6; j++) b.box(0.7, 0.35, 0.45, b.pick([P.doorBlue, P.cream, P.lacquerBlack, P.sand, P.bronze]), { at: [-4.5 + j * 1.8, 0.7 + k * 0.7, HZ0 + 0.8] }); });
       // the hall's own roof, hidden behind the high walls (left off in the cut-away to show the counter)
       if (!b.cutaway) {
         b.curvedRoof(WP - 0.8, hd - 0.8, 1.7, tile, { at: [0, 5.8, hc], form: 'yingshan', ridge: 'x', overhang: 0.2, sag: 0.35, ridgeEnds: 'none', ridgeColor: P.greyTileLight, wall: plaster, segs: 3 });
@@ -134,9 +134,9 @@ export const pawnshop: BuildingDef = {
         const bw = x1 - x0 - 0.24;
         if (i === 1) {
           b.box(bw - 0.6, 0.95, 0.55, tint(wood, 0.1), { at: [(x0 + x1) / 2, 0.15, ZF - 1.2] });
-          b.box(bw, gF - 0.4, 0.4, tint(wood, -0.15), { at: [(x0 + x1) / 2, 0.15, SZ1 + 0.5] });
-          for (let k = 0; k < 4; k++) for (let j = 0; j < 4; j++) b.box(bw / 4 - 0.1, 0.32, 0.36, b.pick([P.doorRed, P.glazeGreen, P.cream, P.doorBlue, P.ochreWash, P.templeRed]), { at: [(x0 + x1) / 2 - bw / 2 + (bw / 4) * (j + 0.5), 0.5 + k * 0.62, SZ1 + 0.52] });
-          for (let k = 0; k < 3; k++) b.box(0.9, 0.12, 0.4, b.pick([P.doorRed, P.cream, P.glazeGreen]), { at: [(x0 + x1) / 2 - 1 + k, 1.1, ZF - 1.2] });
+          b.loose(() => { b.box(bw, gF - 0.4, 0.4, tint(wood, -0.15), { at: [(x0 + x1) / 2, 0.15, SZ1 + 0.5] }); });
+          b.loose(() => { for (let k = 0; k < 4; k++) for (let j = 0; j < 4; j++) b.box(bw / 4 - 0.1, 0.32, 0.36, b.pick([P.doorRed, P.glazeGreen, P.cream, P.doorBlue, P.ochreWash, P.templeRed]), { at: [(x0 + x1) / 2 - bw / 2 + (bw / 4) * (j + 0.5), 0.5 + k * 0.62, SZ1 + 0.52] }); });
+          b.loose(() => { for (let k = 0; k < 3; k++) b.box(0.9, 0.12, 0.4, b.pick([P.doorRed, P.cream, P.glazeGreen]), { at: [(x0 + x1) / 2 - 1 + k, 1.1, ZF - 1.2] }); });
         } else {
           const n = 4;
           for (let k = 0; k < n; k++) b.lattice(bw / n - 0.04, gF - 0.35, wood, { at: [x0 + 0.12 + (bw / n) * (k + 0.5), 0.15, ZF - 0.2], facing: '+z', pattern: 'grid', lower: 0.35, cells: [3, 6] });

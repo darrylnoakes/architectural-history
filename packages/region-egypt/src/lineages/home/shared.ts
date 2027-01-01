@@ -306,9 +306,11 @@ export function bench(b: Builder, x0: number, x1: number, z0: number, z1: number
 
 /** A round pot with a dark mouth, standing on `at`: 42 triangles. */
 export function jar(b: Builder, at: Vec3, r: number, color: number = P.terracotta, tall = 1): void {
-  const h = r * 2.3 * tall;
-  b.lathe([[r * 0.45, 0], [r, h * 0.5], [r * 0.9, h * 0.74], [r * 0.5, h * 0.93]], color, { at, segs: 7, ...Q });
-  b.cyl(r * 0.6, h * 0.08, tint(color, -0.2), { at: [at[0], at[1] + h * 0.92, at[2]], segs: 4, ...Q });
+  return b.loose(() => {
+    const h = r * 2.3 * tall;
+    b.lathe([[r * 0.45, 0], [r, h * 0.5], [r * 0.9, h * 0.74], [r * 0.5, h * 0.93]], color, { at, segs: 7, ...Q });
+    b.cyl(r * 0.6, h * 0.08, tint(color, -0.2), { at: [at[0], at[1] + h * 0.92, at[2]], segs: 4, ...Q });
+  });
 }
 
 /** A domed bread oven of clay with its mouth toward local +Z, lit inside if `fire`: about 45 triangles. */
@@ -326,16 +328,18 @@ export function oven(b: Builder, at: Vec3, r: number, rotY: number, color: numbe
 
 /** An open fire: a few sticks, a glow and its light. */
 export function fire(b: Builder, at: Vec3, r = 0.3): void {
-  b.cyl(r * 1.35, 0.07, tint(P.nileMud, -0.14), { at, segs: 7, ...Q });
-  for (const a of [0.3, 1.4, 2.5]) b.beam([at[0] - Math.cos(a) * r, at[1] + 0.08, at[2] - Math.sin(a) * r], [at[0] + Math.cos(a) * r, at[1] + 0.2, at[2] + Math.sin(a) * r], 0.06, 0.06, P.bark, Q);
-  b.cone(r * 0.45, r * 0.8, P.windowLit, { at: [at[0], at[1] + 0.07, at[2]], segs: 4, ...Q });
-  b.light(at, 2.6, 0xff8a3c);
+  return b.loose(() => {
+    b.cyl(r * 1.35, 0.07, tint(P.nileMud, -0.14), { at, segs: 7, ...Q });
+    for (const a of [0.3, 1.4, 2.5]) b.beam([at[0] - Math.cos(a) * r, at[1] + 0.08, at[2] - Math.sin(a) * r], [at[0] + Math.cos(a) * r, at[1] + 0.2, at[2] + Math.sin(a) * r], 0.06, 0.06, P.bark, Q);
+    b.cone(r * 0.45, r * 0.8, P.windowLit, { at: [at[0], at[1] + 0.07, at[2]], segs: 4, ...Q });
+    b.light(at, 2.6, 0xff8a3c);
+  });
 }
 
 /** The lamp in its niche beside a door: the one light an ordinary house shows. Call inside `onFace` of a block that stands on the ground. */
 export function lampNiche(b: Builder, u: number, v: number): void {
   flats(b, [[u, v, 0.26, 0.3]], SHADE, 0.035);
-  flats(b, [[u, v + 0.04, 0.08, 0.12]], P.windowLit, 0.05);
+  b.loose(() => flats(b, [[u, v + 0.04, 0.08, 0.12]], P.windowLit, 0.05));
   b.light([u, 0, 0.6], 1.7, 0xff9a48);
 }
 
@@ -350,72 +354,84 @@ export function silo(b: Builder, at: Vec3, r: number, h: number, rotY: number, c
 
 /** A light roof of mats or palm sticks on four poles: a shelter on a flat roof or over a yard oven. About 90 triangles. */
 export function shelter(b: Builder, x0: number, x1: number, z0: number, z1: number, y: number, h: number, color: number = P.reedMat): void {
-  for (const x of [x0 + 0.12, x1 - 0.12]) for (const z of [z0 + 0.12, z1 - 0.12]) b.cyl(0.05, h, P.palmLog, { at: [x, y, z], segs: 4, ...Q });
-  const m = new Mesh(), D = new Mesh(), n = 4, Y = y + h;
-  // a mat that sags a little and hangs in points at its edges
-  const p = (i: number, k: number): Vec3 => [x0 - 0.15 + ((x1 - x0 + 0.3) * i) / n, Y - 0.07 * Math.sin((i / n) * Math.PI) + (k ? 0.05 : 0), k ? z0 - 0.2 : z1 + 0.2];
-  for (let i = 0; i < n; i++) {
-    m.quad(p(i, 0), p(i + 1, 0), p(i + 1, 1), p(i, 1));
-    for (const k of [0, 1]) {
-      const a = p(i, k), c = p(i + 1, k);
-      D.quad(a, c, [c[0], c[1] - 0.14 - (i % 2) * 0.05, c[2]], [a[0], a[1] - 0.17, a[2]]);
+  return b.loose(() => {
+    for (const x of [x0 + 0.12, x1 - 0.12]) for (const z of [z0 + 0.12, z1 - 0.12]) b.cyl(0.05, h, P.palmLog, { at: [x, y, z], segs: 4, ...Q });
+    const m = new Mesh(), D = new Mesh(), n = 4, Y = y + h;
+    // a mat that sags a little and hangs in points at its edges
+    const p = (i: number, k: number): Vec3 => [x0 - 0.15 + ((x1 - x0 + 0.3) * i) / n, Y - 0.07 * Math.sin((i / n) * Math.PI) + (k ? 0.05 : 0), k ? z0 - 0.2 : z1 + 0.2];
+    for (let i = 0; i < n; i++) {
+      m.quad(p(i, 0), p(i + 1, 0), p(i + 1, 1), p(i, 1));
+      for (const k of [0, 1]) {
+        const a = p(i, k), c = p(i + 1, k);
+        D.quad(a, c, [c[0], c[1] - 0.14 - (i % 2) * 0.05, c[2]], [a[0], a[1] - 0.17, a[2]]);
+      }
     }
-  }
-  m.add(b, color);
-  D.add(b, tint(color, -0.07));
+    m.add(b, color);
+    D.add(b, tint(color, -0.07));
+  });
 }
 
 /** Bundles of stalks laid out along local X, for fuel or fodder: 12 triangles a bundle. */
 export function stalks(b: Builder, at: Vec3, len: number, rows: number, color: number, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    for (let i = 0; i < rows; i++) {
-      const up = i % 2, s = 0.14;
-      const m = new Mesh(), z = (i - (rows - 1) / 2) * 0.24, y = up * 0.13, a = len / 2 + ((i * 7) % 5) * 0.06, c = -len / 2 - ((i * 3) % 4) * 0.07;
-      const r = (x: number, k: number): Vec3[] => [[x, y, z - s * k], [x, y + s * 1.7 * k, z], [x, y, z + s * k]];
-      const p = r(c, 1), q = r(0, 0.85), t = r(a, 1.15);
-      for (const [f, g] of [[p, q], [q, t]]) { m.quad(f[0], g[0], g[1], f[1]); m.quad(f[1], g[1], g[2], f[2]); }
-      m.tri(p[0], p[1], p[2]).tri(t[0], t[1], t[2]);
-      m.add(b, tint(color, (i % 3) * 0.03 - 0.03));
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (let i = 0; i < rows; i++) {
+        const up = i % 2, s = 0.14;
+        const m = new Mesh(), z = (i - (rows - 1) / 2) * 0.24, y = up * 0.13, a = len / 2 + ((i * 7) % 5) * 0.06, c = -len / 2 - ((i * 3) % 4) * 0.07;
+        const r = (x: number, k: number): Vec3[] => [[x, y, z - s * k], [x, y + s * 1.7 * k, z], [x, y, z + s * k]];
+        const p = r(c, 1), q = r(0, 0.85), t = r(a, 1.15);
+        for (const [f, g] of [[p, q], [q, t]]) { m.quad(f[0], g[0], g[1], f[1]); m.quad(f[1], g[1], g[2], f[2]); }
+        m.tri(p[0], p[1], p[2]).tri(t[0], t[1], t[2]);
+        m.add(b, tint(color, (i % 3) * 0.03 - 0.03));
+      }
+    });
   });
 }
 
 /** A crop spread to dry on a mat: dates, peppers, grain. 4 triangles and a low heap. */
 export function drying(b: Builder, x: number, z: number, y: number, w: number, d: number, crop: number): void {
-  floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], y + 0.03, P.reedMat);
-  floors(b, [[x - w * 0.42, x + w * 0.42, z - d * 0.38, z + d * 0.38]], y + 0.055, crop);
+  return b.loose(() => {
+    floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], y + 0.03, P.reedMat);
+    floors(b, [[x - w * 0.42, x + w * 0.42, z - d * 0.38, z + d * 0.38]], y + 0.055, crop);
+  });
 }
 
 /** A ladder of two poles from its foot to its head: 72 triangles. */
 export function ladder(b: Builder, p0: Vec3, p1: Vec3, w = 0.5): void {
-  const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]), dx = Math.cos(yaw) * (w / 2), dz = -Math.sin(yaw) * (w / 2);
-  for (const s of [1, -1]) b.beam([p0[0] + s * dx, p0[1], p0[2] + s * dz], [p1[0] + s * dx, p1[1], p1[2] + s * dz], 0.07, 0.07, P.palmLog, Q);
-  for (let i = 1; i <= 5; i++) {
-    const t = i / 6, c: Vec3 = [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, p0[2] + (p1[2] - p0[2]) * t];
-    b.beam([c[0] - dx, c[1], c[2] - dz], [c[0] + dx, c[1], c[2] + dz], 0.05, 0.05, P.palmLog, Q);
-  }
+  return b.loose(() => {
+    const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]), dx = Math.cos(yaw) * (w / 2), dz = -Math.sin(yaw) * (w / 2);
+    for (const s of [1, -1]) b.beam([p0[0] + s * dx, p0[1], p0[2] + s * dz], [p1[0] + s * dx, p1[1], p1[2] + s * dz], 0.07, 0.07, P.palmLog, Q);
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 6, c: Vec3 = [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, p0[2] + (p1[2] - p0[2]) * t];
+      b.beam([c[0] - dx, c[1], c[2] - dz], [c[0] + dx, c[1], c[2] + dz], 0.05, 0.05, P.palmLog, Q);
+    }
+  });
 }
 
 /** A goat or a sheep, 0.65 m at the shoulder, nose toward local +Z: about 70 triangles. */
 export function goat(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.log(0.17, 0.7, color, { at: [0, 0.36, 0], axis: 'z', segs: 6, ...Q });
-    for (const x of [-0.1, 0.1]) for (const z of [-0.26, 0.26]) b.cone(0.055, 0.42, tint(color, -0.1), { at: [x, 0.42, z], rot: [Math.PI, 0, 0], segs: 3, ...Q });
-    b.beam([0, 0.6, 0.3], [0, 0.86, 0.46], 0.13, 0.14, color, Q);
-    b.beam([0, 0.88, 0.4], [0, 0.76, 0.66], 0.12, 0.13, tint(color, -0.05), Q);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.log(0.17, 0.7, color, { at: [0, 0.36, 0], axis: 'z', segs: 6, ...Q });
+      for (const x of [-0.1, 0.1]) for (const z of [-0.26, 0.26]) b.cone(0.055, 0.42, tint(color, -0.1), { at: [x, 0.42, z], rot: [Math.PI, 0, 0], segs: 3, ...Q });
+      b.beam([0, 0.6, 0.3], [0, 0.86, 0.46], 0.13, 0.14, color, Q);
+      b.beam([0, 0.88, 0.4], [0, 0.76, 0.66], 0.12, 0.13, tint(color, -0.05), Q);
+    });
   });
 }
 
 /** `poles`: how far down to the roof the poles at its ends reach (0: tied to something already there). Washing on a line between two points: coloured cloths, 12 triangles each. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, colors: number[], key: string, poles = 0): void {
-  b.beam(p0, p1, 0.02, 0.02, P.oakDark, Q);
-  if (poles) for (const p of [p0, p1]) b.beam([p[0], p[1] - poles, p[2]], [p[0], p[1] + 0.12, p[2]], 0.07, 0.07, P.palmLog, Q);
-  const n = colors.length, k = Math.floor(trait(b, key) * n), W = [0.75, 0.5, 0.9, 0.6];
-  const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), ux = (p1[0] - p0[0]) / len, uz = (p1[2] - p0[2]) / len;
-  colors.forEach((_, i) => {
-    const t = (i + 0.6) / (n + 0.2), h = 0.6 + ((i + k) % 3) * 0.22, w = W[(i + k) % 4] / 2;
-    const x = p0[0] + (p1[0] - p0[0]) * t, y = p0[1] + (p1[1] - p0[1]) * t, z = p0[2] + (p1[2] - p0[2]) * t;
-    new Mesh().quad([x - ux * w, y - h, z - uz * w], [x + ux * w, y - h + 0.05, z + uz * w], [x + ux * w, y, z + uz * w], [x - ux * w, y, z - uz * w]).add(b, colors[(i + k) % n]);
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.oakDark, Q);
+    if (poles) for (const p of [p0, p1]) b.beam([p[0], p[1] - poles, p[2]], [p[0], p[1] + 0.12, p[2]], 0.07, 0.07, P.palmLog, Q);
+    const n = colors.length, k = Math.floor(trait(b, key) * n), W = [0.75, 0.5, 0.9, 0.6];
+    const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]), ux = (p1[0] - p0[0]) / len, uz = (p1[2] - p0[2]) / len;
+    colors.forEach((_, i) => {
+      const t = (i + 0.6) / (n + 0.2), h = 0.6 + ((i + k) % 3) * 0.22, w = W[(i + k) % 4] / 2;
+      const x = p0[0] + (p1[0] - p0[0]) * t, y = p0[1] + (p1[1] - p0[1]) * t, z = p0[2] + (p1[2] - p0[2]) * t;
+      new Mesh().quad([x - ux * w, y - h, z - uz * w], [x + ux * w, y - h + 0.05, z + uz * w], [x + ux * w, y, z + uz * w], [x - ux * w, y, z - uz * w]).add(b, colors[(i + k) % n]);
+    });
   });
 }
 
@@ -435,17 +451,21 @@ export function pigeonPots(b: Builder, u0: number, n: number, v: number, rows = 
 
 /** Straw heaped or trodden about a trough: a low cone. */
 export function heap(b: Builder, at: Vec3, r: number, h: number, color: number): void {
-  b.cone(r, h, color, { at, segs: 7, ...Q });
+  return b.loose(() => {
+    b.cone(r, h, color, { at, segs: 7, ...Q });
+  });
 }
 
 /** A quern: a slab with a rubbing stone, or two round stones once `rotary`. */
 export function quern(b: Builder, at: Vec3, rotary = false, color: number = tint(P.silsilaSandstoneDark, -0.1)): void {
-  if (rotary) {
-    b.cyl(0.36, 0.24, color, { at, segs: 9, ...Q });
-    b.cyl(0.33, 0.14, tint(color, 0.06), { at: [at[0], at[1] + 0.26, at[2]], segs: 9, ...Q });
-    b.cyl(0.03, 0.25, P.palmLog, { at: [at[0] + 0.22, at[1] + 0.38, at[2]], segs: 4, ...Q });
-    return;
-  }
-  b.box(0.36, 0.2, 0.7, color, { at, rot: [0.12, 0, 0], ...Q });
-  b.log(0.07, 0.4, tint(color, 0.07), { at: [at[0], at[1] + 0.22, at[2]], segs: 5, ...Q });
+  return b.loose(() => {
+    if (rotary) {
+      b.cyl(0.36, 0.24, color, { at, segs: 9, ...Q });
+      b.cyl(0.33, 0.14, tint(color, 0.06), { at: [at[0], at[1] + 0.26, at[2]], segs: 9, ...Q });
+      b.cyl(0.03, 0.25, P.palmLog, { at: [at[0] + 0.22, at[1] + 0.38, at[2]], segs: 4, ...Q });
+      return;
+    }
+    b.box(0.36, 0.2, 0.7, color, { at, rot: [0.12, 0, 0], ...Q });
+    b.log(0.07, 0.4, tint(color, 0.07), { at: [at[0], at[1] + 0.22, at[2]], segs: 5, ...Q });
+  });
 }

@@ -127,25 +127,31 @@ export function roundTower(b: Builder, o: RoundOpts): void {
 
 /** A torch in a bracket at a gate, with its pool of light on the ground. */
 export function torch(b: Builder, at: Vec3, ground: Vec3, r = 4.5): void {
-  b.cyl(0.05, 0.6, P.cedarBeam, { at: [at[0], at[1] - 0.6, at[2]], rTop: 0.1, segs: 5, ...NJ });
-  b.cone(0.13, 0.36, P.windowLit, { at, segs: 5, ...NJ });
-  b.light(ground, r, 0xff9a50);
+  return b.loose(() => {
+    b.cyl(0.05, 0.6, P.cedarBeam, { at: [at[0], at[1] - 0.6, at[2]], rTop: 0.1, segs: 5, ...NJ });
+    b.cone(0.13, 0.36, P.windowLit, { at, segs: 5, ...NJ });
+    b.light(ground, r, 0xff9a50);
+  });
 }
 
 /** Storage jars standing in a row. */
 export function jars(b: Builder, at: Vec3, n: number, dx = 0.55, dz = 0, s = 1): void {
-  for (let i = 0; i < n; i++) b.lathe([[0.08 * s, 0], [0.26 * s, 0.4 * s], [0.24 * s, 0.68 * s], [0.1 * s, 0.82 * s], [0.13 * s, 0.92 * s]], tint(P.terracotta, (i % 3) * 0.03 - 0.03), { at: [at[0] + i * dx, at[1], at[2] + i * dz], segs: 7, ...NJ });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.lathe([[0.08 * s, 0], [0.26 * s, 0.4 * s], [0.24 * s, 0.68 * s], [0.1 * s, 0.82 * s], [0.13 * s, 0.92 * s]], tint(P.terracotta, (i % 3) * 0.03 - 0.03), { at: [at[0] + i * dx, at[1], at[2] + i * dz], segs: 7, ...NJ });
+  });
 }
 
 /** A market stall: four poles, a sloping cloth, a mat with heaps on it. */
 export function stall(b: Builder, x: number, z: number, cloth: number, rotY = 0): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    for (const sx of [1, -1]) for (const [pz, h] of [[0.95, 1.95], [-0.95, 2.4]]) b.box(0.09, h, 0.09, P.cedarBeam, { at: [sx * 1.35, 0, pz], ...NJ });
-    b.beam([0, 2.43, -1.05], [0, 1.96, 1.15], 3, 0.06, cloth, NJ);
-    b.box(2.5, 0.06, 1.5, P.reed, { at: [0, 0.03, 0], ...NJ });
-    b.cone(0.34, 0.34, P.wheatRipe, { at: [-0.8, 0.08, 0.1], segs: 7, ...NJ });
-    b.cone(0.3, 0.28, P.terraRossa, { at: [0, 0.08, 0.25], segs: 7, ...NJ });
-    jars(b, [0.6, 0.08, 0], 2, 0.45, 0.1, 0.7);
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      for (const sx of [1, -1]) for (const [pz, h] of [[0.95, 1.95], [-0.95, 2.4]]) b.box(0.09, h, 0.09, P.cedarBeam, { at: [sx * 1.35, 0, pz], ...NJ });
+      b.beam([0, 2.43, -1.05], [0, 1.96, 1.15], 3, 0.06, cloth, NJ);
+      b.box(2.5, 0.06, 1.5, P.reed, { at: [0, 0.03, 0], ...NJ });
+      b.cone(0.34, 0.34, P.wheatRipe, { at: [-0.8, 0.08, 0.1], segs: 7, ...NJ });
+      b.cone(0.3, 0.28, P.terraRossa, { at: [0, 0.08, 0.25], segs: 7, ...NJ });
+      jars(b, [0.6, 0.08, 0], 2, 0.45, 0.1, 0.7);
+    });
   });
 }
 

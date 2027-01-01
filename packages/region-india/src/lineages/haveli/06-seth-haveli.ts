@@ -80,7 +80,7 @@ export const sethHaveli: BuildingDef = {
       xs.forEach((x, i) => {
         flatRect(b, [x, 0.5, 19.3], '+z', 2.3, 2.9, i % 2 ? P.oakDark : tint(P.oakDark, 0.05));
         const goods = [P.marigold, P.sindoor, P.wheatGreen, P.glazeBlue, P.limewashOld, P.terracotta][(i + (s > 0 ? 3 : 0)) % 6];
-        b.box(1.7, 0.6, 0.6, goods, { at: [x, 0.5, 19.8] });
+        b.loose(() => b.box(1.7, 0.6, 0.6, goods, { at: [x, 0.5, 19.8] }));
       });
       // the frieze, then the balconies on their corbels
       lozenges(b, W, 0.34, 16, light, [wx, G - 0.42, 21.1]);
@@ -192,7 +192,7 @@ export const sethHaveli: BuildingDef = {
     templeFlag(b, 4.6, [-7.1, 0.7, -12.5], { color: P.marigold, len: 0.9 });
     oilLamp(b, [-8.2, 1.9, -11.1], 2.2);
     b.box(0.8, 1.0, 0.8, light, { at: [cx, 0.1, -7.6] });
-    b.blob(0.42, P.leaf, { at: [cx, 1.4, -7.6], detail: 0 });
+    b.lasting(() => b.blob(0.42, P.leaf, { at: [cx, 1.4, -7.6], detail: 0 }));
     well(b, [3.8, 0.1, -11.4], 0.8, buff);
     gardenTree(b, [3.6, 0.1, -4.6], 5, P.leaf);
 
@@ -251,17 +251,21 @@ export const sethHaveli: BuildingDef = {
       b.box(7.4, 1.3, 0.05, P.distemperBlue, { at: [-8.5, 0.1, 4.14], ...q });
       b.box(2.6, 1.2, 0.08, 0x2b3a34, { at: [-8.5, 1.3, 4.2], ...q });
       for (const y of [2.2, 1.95, 1.7]) b.box(1.8 - (2.2 - y), 0.05, 0.02, P.white, { at: [-8.7, y, 4.29], ...q });
-      for (const z of [6.4, 7.6, 8.8]) b.sym((s) => b.box(2.2, 0.45, 0.35, P.oak, { at: [-8.5 + s * 1.4, 0.1, z], ...q }));
+      b.loose(() => {
+        for (const z of [6.4, 7.6, 8.8]) b.sym((s) => b.box(2.2, 0.45, 0.35, P.oak, { at: [-8.5 + s * 1.4, 0.1, z], ...q }));
+      });
       b.box(3.9, 0.9, 0.06, P.marigold, { at: [cx, 3.6, 21.6], ...q });
       for (const [y, w] of [[4.12, 2.8], [3.82, 2.0]]) b.box(w, 0.12, 0.02, P.sindoor, { at: [cx, y, 21.64], ...q });
       // lean-to kitchens and washing in the family court and on the roofs
       b.box(3.0, 2.3, 2.4, P.brickOrange, { at: [-0.4, 0.1, -13.7], ...q });
       b.box(3.3, 0.07, 2.8, P.tinRoof, { at: [-0.4, 2.45, -13.6], rot: [0.08, 0, 0], ...q });
       const cloths = [P.sindoor, P.marigold, P.white, P.glazeBlue, P.glazeTileGreen];
-      for (const [x, y, z] of [[1.4, 1.2, -8.6], [-15, R + 0.75, 2], [10, R + 0.75, -6]] as const) {
-        b.box(0.02, 0.02, 5.2, P.castIron, { at: [x, y + 1.1, z], ...q });
-        for (let i = 0; i < 4; i++) b.box(0.03, 0.95, 0.9, cloths[(i + Math.round(y)) % 5], { at: [x, y + 0.15, z - 1.9 + i * 1.25], ...q });
-      }
+      b.loose(() => {
+        for (const [x, y, z] of [[1.4, 1.2, -8.6], [-15, R + 0.75, 2], [10, R + 0.75, -6]] as const) {
+          b.box(0.02, 0.02, 5.2, P.castIron, { at: [x, y + 1.1, z], ...q });
+          for (let i = 0; i < 4; i++) b.box(0.03, 0.95, 0.9, cloths[(i + Math.round(y)) % 5], { at: [x, y + 0.15, z - 1.9 + i * 1.25], ...q });
+        }
+      });
       handPump(b, [5.6, 0.1, 8.2], 0.4);
       for (const x of [-9, 6.5]) {
         b.box(0.05, 2.4, 0.05, P.steel, { at: [x, T + 0.05, 17], ...q });

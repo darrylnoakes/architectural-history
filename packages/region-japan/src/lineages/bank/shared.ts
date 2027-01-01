@@ -203,31 +203,35 @@ export function boardFence(b: Builder, len: number, h: number, at: Vec3, rotY = 
 
 /** A two-wheeled rickshaw, its shafts on the ground, facing local +Z. */
 export function rickshaw(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => b.log(0.52, 0.05, P.castIron, { at: [s * 0.52, 0, 0], segs: 12 }));
-    b.sym((s) => b.log(0.42, 0.07, P.keyaki, { at: [s * 0.52, 0.1, 0], segs: 8 }));
-    b.box(0.8, 0.14, 0.75, P.black, { at: [0, 0.62, 0.05] });
-    b.box(0.72, 0.12, 0.5, P.postRed, { at: [0, 0.76, 0.02], jitter: false });
-    b.box(0.78, 0.6, 0.12, P.black, { at: [0, 0.76, -0.3] });
-    b.vault(0.9, 0.8, P.black, { at: [0, 1.36, -0.12], axis: 'x', squash: 0.6, segs: 8 });
-    b.sym((s) => b.beam([s * 0.36, 0.66, 0.3], [s * 0.3, 0.12, 2.0], 0.05, 0.05, P.black));
-    b.box(0.66, 0.05, 0.05, P.black, { at: [0, 0.12, 1.95] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => b.log(0.52, 0.05, P.castIron, { at: [s * 0.52, 0, 0], segs: 12 }));
+      b.sym((s) => b.log(0.42, 0.07, P.keyaki, { at: [s * 0.52, 0.1, 0], segs: 8 }));
+      b.box(0.8, 0.14, 0.75, P.black, { at: [0, 0.62, 0.05] });
+      b.box(0.72, 0.12, 0.5, P.postRed, { at: [0, 0.76, 0.02], jitter: false });
+      b.box(0.78, 0.6, 0.12, P.black, { at: [0, 0.76, -0.3] });
+      b.vault(0.9, 0.8, P.black, { at: [0, 1.36, -0.12], axis: 'x', squash: 0.6, segs: 8 });
+      b.sym((s) => b.beam([s * 0.36, 0.66, 0.3], [s * 0.3, 0.12, 2.0], 0.05, 0.05, P.black));
+      b.box(0.66, 0.05, 0.05, P.black, { at: [0, 0.12, 1.95] });
+    });
   });
 }
 
 /** A roadster bicycle standing along local Z. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const z of [-0.52, 0.52]) {
-      b.log(0.34, 0.03, P.castIron, { at: [0, 0, z], segs: 10 });
-      b.log(0.28, 0.035, P.zinc, { at: [0, 0.06, z], segs: 8 });
-    }
-    b.beam([0, 0.34, -0.52], [0, 0.78, -0.12], 0.04, 0.04, color);
-    b.beam([0, 0.74, -0.16], [0, 0.78, 0.36], 0.04, 0.04, color);
-    b.beam([0, 0.34, 0.52], [0, 0.98, 0.34], 0.04, 0.04, color);
-    b.beam([0, 0.3, -0.04], [0, 0.76, 0.36], 0.04, 0.04, color);
-    b.box(0.48, 0.04, 0.05, color, { at: [0, 0.98, 0.32] });
-    b.box(0.16, 0.06, 0.26, P.norenBrown, { at: [0, 0.84, -0.18] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const z of [-0.52, 0.52]) {
+        b.log(0.34, 0.03, P.castIron, { at: [0, 0, z], segs: 10 });
+        b.log(0.28, 0.035, P.zinc, { at: [0, 0.06, z], segs: 8 });
+      }
+      b.beam([0, 0.34, -0.52], [0, 0.78, -0.12], 0.04, 0.04, color);
+      b.beam([0, 0.74, -0.16], [0, 0.78, 0.36], 0.04, 0.04, color);
+      b.beam([0, 0.34, 0.52], [0, 0.98, 0.34], 0.04, 0.04, color);
+      b.beam([0, 0.3, -0.04], [0, 0.76, 0.36], 0.04, 0.04, color);
+      b.box(0.48, 0.04, 0.05, color, { at: [0, 0.98, 0.32] });
+      b.box(0.16, 0.06, 0.26, P.norenBrown, { at: [0, 0.84, -0.18] });
+    });
   });
 }
 

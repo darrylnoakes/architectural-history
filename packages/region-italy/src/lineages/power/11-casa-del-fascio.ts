@@ -105,7 +105,7 @@ export const casaDelFascio: BuildingDef = {
     // behind: the party's paved yard with a flagpole
     pave(b, 15, 13.5, 14, -14.5, mix(P.paving, P.travertine, 0.4));
     b.cyl(0.08, 12, P.steel, { at: [14, 0, -12], segs: 6 });
-    b.box(1.8, 1.2, 0.04, P.black, { at: [14.95, 10.6, -12], jitter: false });
+    b.loose(() => { b.box(1.8, 1.2, 0.04, P.black, { at: [14.95, 10.6, -12], jitter: false }); });
 
     if (!alone) {
       palaceColliders(b, true);

@@ -232,10 +232,12 @@ export function republicanPodiumCore(b: Builder, color: number) {
 
 /** An honorific bronze statue on a stone base, put up in front of the Republican temple and left standing. */
 export function honorificStatue(b: Builder) {
-  const [x, z] = [-8.5, 9.3];
-  b.box(1.2, 1.6, 1.2, P.travertine, { at: [x, 0, z] });
-  b.cyl(0.35, 1.9, P.bronze, { at: [x, 1.6, z], rTop: 0.25, segs: 6 });
-  b.sphere(0.24, P.bronze, { at: [x, 3.65, z], segs: 6 });
+  return b.lasting(() => {
+    const [x, z] = [-8.5, 9.3];
+    b.box(1.2, 1.6, 1.2, P.travertine, { at: [x, 0, z] });
+    b.cyl(0.35, 1.9, P.bronze, { at: [x, 1.6, z], rTop: 0.25, segs: 6 });
+    b.sphere(0.24, P.bronze, { at: [x, 3.65, z], segs: 6 });
+  });
 }
 
 /** The paved precinct of the Augustan temple, still underfoot when the first church is built in it. */

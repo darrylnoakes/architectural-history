@@ -104,10 +104,14 @@ export const basinDike: BuildingDef = {
     boxes(b, Array.from({ length: 10 }, (_, i) => [wx + Math.sin((i / 10) * 6.283) * 0.95, 0, wz + Math.cos((i / 10) * 6.283) * 0.95, 0.09, 0.62 + hash(i, 7) * 0.15, 0.09] as Bx), P.palmLog, { jitter: false });
     b.cyl(0.9, 0.04, P.nileWater, { at: [wx, WATER - 0.04, wz], segs: 12, mat: 'glass', jitter: false });
     // jars, baskets and hoes; a mat on four posts for shade
-    for (const [x, z, r] of [[-8.6, 9.6, 0.24], [-8.2, 9.0, 0.2]] as const) b.lathe([[0.02, 0], [r, r * 1.5], [r * 0.8, r * 2.4], [r * 0.5, r * 2.7]], tint(P.reliefRed, 0.04), { at: [x, 0.1, z], segs: 7, jitter: false });
-    boxes(b, [[-12.9, 0, 10.6], [-10.6, 0, 10.6], [-12.9, 0, 12.2], [-10.6, 0, 12.2]].map(([x, , z]) => [x, 0, z, 0.1, 1.95, 0.1] as Bx), P.palmLog, { jitter: false });
-    b.box(2.9, 0.1, 2.2, P.reedMat, { at: [-11.75, 1.92, 11.4], rot: [0.06, 0, 0.03] });
-    b.box(1.5, 0.04, 0.9, tint(P.reedMat, -0.06), { at: [-11.7, 0.1, 11.4] });
+    b.loose(() => {
+      for (const [x, z, r] of [[-8.6, 9.6, 0.24], [-8.2, 9.0, 0.2]] as const) b.lathe([[0.02, 0], [r, r * 1.5], [r * 0.8, r * 2.4], [r * 0.5, r * 2.7]], tint(P.reliefRed, 0.04), { at: [x, 0.1, z], segs: 7, jitter: false });
+    });
+    b.loose(() => {
+      boxes(b, [[-12.9, 0, 10.6], [-10.6, 0, 10.6], [-12.9, 0, 12.2], [-10.6, 0, 12.2]].map(([x, , z]) => [x, 0, z, 0.1, 1.95, 0.1] as Bx), P.palmLog, { jitter: false });
+      b.box(2.9, 0.1, 2.2, P.reedMat, { at: [-11.75, 1.92, 11.4], rot: [0.06, 0, 0.03] });
+      b.box(1.5, 0.04, 0.9, tint(P.reedMat, -0.06), { at: [-11.7, 0.1, 11.4] });
+    });
     const tools: [V, number | undefined][] = [[[5.6, 2.02, -4.2], silt], [[5.0, 2.02, -4.9], undefined], [[10.5, 2.02, -4.3], silt]];
     for (const [at, load] of tools) basket(b, 0.32, at, P.reedMat, load);
     hoe(b, [10.9, 2.0, -5.0], 0.8);

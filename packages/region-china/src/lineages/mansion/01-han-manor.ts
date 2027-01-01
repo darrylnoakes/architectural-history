@@ -113,7 +113,7 @@ export const hanManor: BuildingDef = {
     b.box(0.3, 1.1, 3.6, P.rammedEarth, { at: [-4.65, 0, -21.4] });
     b.box(2.2, 2.2, 2.0, P.whitewash, { at: [-5.8, 0, -22.6] });
     b.curvedRoof(2.2, 2.0, 0.9, P.greyTile, { at: [-5.8, 2.2, -22.6], form: 'xuanshan', overhang: 0.4, sag: 0, upturn: 0, ridgeEnds: 'none', segs: 1 });
-    b.blob(0.45, 0xd9b8a8, { at: [-7.8, 0.35, -21.0], stretch: [1.5, 0.8, 0.9], detail: 0 });
+    b.loose(() => { b.blob(0.45, 0xd9b8a8, { at: [-7.8, 0.35, -21.0], stretch: [1.5, 0.8, 0.9], detail: 0 }); });
     well(b, 6.0, -9.6);
     b.box(1.6, 0.12, 1.6, P.greyTile, { at: [6.0, 2.3, -9.6] });
     b.sym((s) => b.box(0.12, 2.3, 0.12, timber, { at: [6.0 + s * 0.6, 0, -9.6] }));
@@ -121,11 +121,13 @@ export const hanManor: BuildingDef = {
 
     // ---- the fields and the mulberry trees on the west side, inside the wall
     const crop = [P.crop, tint(P.crop, -0.06), P.grassDry];
-    for (let i = 0; i < 5; i++) {
-      for (let j = 0; j < 2; j++) {
-        b.box(4.6, 0.12, 4.8, b.pick(crop), { at: [-18.2 + j * 5.4, 0, 6.6 - i * 6.0] });
+    b.lasting(() => {
+      for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 2; j++) {
+          b.box(4.6, 0.12, 4.8, b.pick(crop), { at: [-18.2 + j * 5.4, 0, 6.6 - i * 6.0] });
+        }
       }
-    }
+    });
     for (let i = 0; i < 4; i++) broadTree(b, -15.5, 0, 9.0 - i * 7.0, 4.2, P.mulberry);
     // a dim lamp at the gate and one in the hall
     b.light([AX, 2.6, Z1 + 0.4], 4, 0xffc070);

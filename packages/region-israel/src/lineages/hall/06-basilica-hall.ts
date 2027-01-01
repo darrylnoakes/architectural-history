@@ -107,13 +107,13 @@ export const basilicaHall: BuildingDef = {
     for (const [r0, y] of [[ra - 0.7, 1.2], [ra - 1.4, 0.98]]) b.lathe([[r0, PL + 0.75], [r0, PL + y], [r0 + 0.7, PL + y]], stone, { at: [0, 0, eb], ...seg });
     b.box(0.9, 0.55, 0.8, marble, { at: [0, PL + 0.75, eb - 1.6], jitter: false });
     b.box(0.9, 1.0, 0.16, marble, { at: [0, PL + 1.3, eb - 1.95], jitter: false });
-    b.box(1.8, 0.08, 0.7, wood, { at: [0, PL + 1.5, eb + 0.7], jitter: false }); b.sym((s) => b.box(0.1, 0.75, 0.6, wood, { at: [s * 0.8, PL + 0.75, eb + 0.7], jitter: false }));
+    b.loose(() => { b.box(1.8, 0.08, 0.7, wood, { at: [0, PL + 1.5, eb + 0.7], jitter: false }); }); b.sym((s) => b.box(0.1, 0.75, 0.6, wood, { at: [s * 0.8, PL + 0.75, eb + 0.7], jitter: false }));
     if (christian) { b.box(0.14, 1.5, 0.05, P.frescoOchre, { at: [0, spr - 1.75, eb - ra + 0.1], jitter: false }); b.box(0.95, 0.14, 0.05, P.frescoOchre, { at: [0, spr - 0.85, eb - ra + 0.1], jitter: false }); }
     const base = (x: number, z: number, y: number, fig: boolean) => {
       b.box(0.95, 1.25, 0.95, marble, { at: [x, y, z], jitter: false }); b.box(1.12, 0.12, 1.12, marble, { at: [x, y + 1.25, z], jitter: false });
       strokes(b, 0.7, 3, 0.24, shade, [x, y + 0.3, z + 0.48]);
       b.collider(1, 1, { at: [x, 0, z] });
-      if (fig) b.box(0.55, 1.7, 0.45, tint(marble, -0.04), { at: [x, y + 1.37, z], jitter: false });
+      if (fig) b[z > Z1 ? 'lasting' : 'loose'](() => { b.box(0.55, 1.7, 0.45, tint(marble, -0.04), { at: [x, y + 1.37, z], jitter: false }); });
     };
     b.sym((s) => base(s * 2.6, eb + 3.6, PL, !christian));
     b.sym((s) => base(s * 11.6, 21.2, 0.08, !christian));
@@ -121,7 +121,7 @@ export const basilicaHall: BuildingDef = {
     const tb = new Sheet();
     for (const z of [-8.5, -1.4, 5.8]) { tb.box(-6.6, PL + 0.75, z, 0.8, 0.07, 1.6); tb.box(-6.6, PL, z - 0.65, 0.6, 0.75, 0.1); tb.box(-6.6, PL, z + 0.65, 0.6, 0.75, 0.1); }
     for (const z of [-5, 2.2, 9.4]) { tb.box(7.4, PL + 0.42, z, 0.45, 0.07, 2.4); tb.box(7.4, PL, z - 0.9, 0.4, 0.42, 0.1); tb.box(7.4, PL, z + 0.9, 0.4, 0.42, 0.1); }
-    tb.put(b, wood);
+    b.loose(() => { tb.put(b, wood); });
 
     // ---- the porch
     for (const x of [-8.6, -5.2, -1.9, 1.9, 5.2, 8.6]) { b.column(0.33, 4.2, stone, { at: [x, PL, 18.35], order: 'corinthian', segs: 8 }); b.collider(0.8, 0.8, { at: [x, 0, 18.35] }); }

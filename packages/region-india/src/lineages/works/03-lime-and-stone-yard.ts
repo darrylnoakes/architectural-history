@@ -57,12 +57,12 @@ export const limeAndStoneYard: BuildingDef = {
     new Bag().turn(K[0], K[2], [[3.2, 0], [2.65, kh], [1.9, kh], [1.8, kh - 0.7]], 18).put(b, brick);
     new Bag().turn(K[0], K[2], [[3.1, 1.3], [3.16, 1.3], [3.13, 1.55], [3.0, 1.55]], 18).turn(K[0], K[2], [[2.76, 3.4], [2.9, 3.4], [2.86, 3.7], [2.7, 3.7]], 18).put(b, tint(brick, -0.08));
     heap(b, K[0], K[2], 1.82, 0.45, tint(P.limewashOld, -0.08), { y: kh - 0.7, n: 10 });
-    b.cyl(0.6, 0.05, EMBER, { at: [K[0] + 0.2, kh - 0.32, K[2] + 0.1], segs: 8, glow: true, jitter: false });
+    b.loose(() => b.cyl(0.6, 0.05, EMBER, { at: [K[0] + 0.2, kh - 0.32, K[2] + 0.1], segs: 8, glow: true, jitter: false }));
     smoke(b, [K[0], kh, K[2]], 0.85, 0xbdb9b0, 5);
     // the draw hole
     b.box(2.2, 2.1, 1.0, brick, { at: [K[0], 0, K[2] + 2.9] });
     b.panel(1.25, 1.45, 0x2b2422, { at: [K[0], 0.05, K[2] + 3.4], facing: '+z', shape: 'pointed', depth: 0.03 });
-    b.panel(0.8, 0.45, EMBER, { at: [K[0], 0.08, K[2] + 3.42], facing: '+z', shape: 'pointed', depth: 0.05, glow: true });
+    b.loose(() => b.panel(0.8, 0.45, EMBER, { at: [K[0], 0.08, K[2] + 3.42], facing: '+z', shape: 'pointed', depth: 0.05, glow: true }));
     b.light([K[0], 0, K[2] + 4.2], 4, 0xff8a3a);
     heap(b, K[0] + 0.8, K[2] + 5.0, 1.0, 0.45, P.whitewash);
     // the ramp up the right-hand side, on a brick and earth bank
@@ -72,9 +72,11 @@ export const limeAndStoneYard: BuildingDef = {
     heap(b, 1.8, -8.6, 1.5, 1.0, mix(P.limewashOld, P.mudWall, 0.45), { sx: 1.2 });
     // baskets on the ramp, dung cakes and brushwood for fuel
     pots(b, [[-6.2, 1.98, -7.7], [-5.0, 1.45, -8.3]], 0.3, P.rushMat, { dish: true });
-    b.cone(1.2, 1.5, tint(P.gobarPlaster, -0.12), { at: [-16.2, 0, -3.0], segs: 10 });
-    b.cone(1.0, 1.25, tint(P.gobarPlaster, -0.09), { at: [-16.6, 0, -0.6], segs: 10 });
-    bars(b, Array.from({ length: 14 }, (_, i) => [[-17.3 + (i % 5) * 0.26, 0.15 + Math.floor(i / 5) * 0.2, -13.2], [-17.2 + (i % 5) * 0.26, 0.2 + Math.floor(i / 5) * 0.2, -10.2], 0.13] as [V, V, number]), P.bark);
+    b.loose(() => {
+      b.cone(1.2, 1.5, tint(P.gobarPlaster, -0.12), { at: [-16.2, 0, -3.0], segs: 10 });
+      b.cone(1.0, 1.25, tint(P.gobarPlaster, -0.09), { at: [-16.6, 0, -0.6], segs: 10 });
+      bars(b, Array.from({ length: 14 }, (_, i) => [[-17.3 + (i % 5) * 0.26, 0.15 + Math.floor(i / 5) * 0.2, -13.2], [-17.2 + (i % 5) * 0.26, 0.2 + Math.floor(i / 5) * 0.2, -10.2], 0.13] as [V, V, number]), P.bark);
+    });
 
     // ---- the store: a flat-roofed brick shed of three pointed arches
     const S = { x: 3.4, z: -13.4, w: 11.4, d: 4.4, h: 3.2 };
@@ -94,7 +96,7 @@ export const limeAndStoneYard: BuildingDef = {
     }
     smoke(b, [B[0] - 0.4, 0.5, B[2]], 0.5, 0xe6e5e0, 3);
     heap(b, 10.6, -11.6, 0.9, 0.6, P.whitewash);
-    bars(b, [[[B[0] - 1.6, 0.9, B[2] + 3.4], [B[0] + 0.4, 0.5, B[2] + 3.0], 0.06]], wood);
+    b.loose(() => bars(b, [[[B[0] - 1.6, 0.9, B[2] + 3.4], [B[0] + 0.4, 0.5, B[2] + 3.0], 0.06]], wood));
 
     // ---- the mortar mill: a ring trough, a stone wheel on a beam from a post, a bullock
     const M: V = [6.0, 0, -4.4], r = 2.5;
@@ -150,8 +152,10 @@ export const limeAndStoneYard: BuildingDef = {
 
     // ---- thin bricks in stacks, dressed stone, a cart
     const st: Bx[] = [[13.8, 0.05, 6.4, 2.4, 1.3, 1.1], [16.4, 0.05, 6.2, 1.8, 1.0, 1.1], [14.0, 0.05, 8.4, 2.0, 0.8, 1.1], [16.6, 0.05, 8.4, 1.4, 1.25, 1.1]];
-    boxes(b, st, P.lakhauri);
-    boxes(b, st.flatMap(([x, y, z, w, h, d]) => Array.from({ length: Math.floor(h / 0.2) }, (_, i) => [x, y + 0.1 + i * 0.2, z, w + 0.03, 0.035, d + 0.03] as Bx)), tint(P.lakhauri, -0.1));
+    b.loose(() => {
+      boxes(b, st, P.lakhauri);
+      boxes(b, st.flatMap(([x, y, z, w, h, d]) => Array.from({ length: Math.floor(h / 0.2) }, (_, i) => [x, y + 0.1 + i * 0.2, z, w + 0.03, 0.035, d + 0.03] as Bx)), tint(P.lakhauri, -0.1));
+    });
     boxes(b, [[8.6, 0.05, 6.2, 1.5, 0.5, 0.8], [8.8, 0.05, 7.4, 1.6, 0.45, 0.7], [8.5, 0.55, 6.3, 1.2, 0.4, 0.7]], P.buffSandstone);
     b.log(0.24, 2.6, P.buffSandstone, { at: [8.4, 0.05, 4.4], segs: 8 });
     scatter(b, 6.6, 6.6, 1.6, 1.8, 20, 0.1, P.buffSandstone);

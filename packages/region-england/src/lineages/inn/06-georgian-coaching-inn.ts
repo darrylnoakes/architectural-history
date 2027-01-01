@@ -14,21 +14,23 @@ const BAYS = [-8.7, -6.0, -3.3, 0, 3.3, 6.0, 8.7];
 
 /** A stagecoach, front toward local +X. */
 function coach(b: Builder, body: number) {
-  const wheelC = P.postRed;
-  b.box(2.4, 1.3, 1.5, body, { at: [0, 1.0, 0] });
-  b.box(2.5, 0.4, 1.55, P.black, { at: [0, 2.0, 0] });
-  b.box(2.2, 0.1, 1.4, P.black, { at: [0, 2.6, 0] });
-  b.box(1.4, 0.5, 1.2, tint(P.mud, -0.1), { at: [-0.1, 2.5, 0] });
-  b.sym((s) => b.window(0.7, 0.55, { at: [0.0, 1.55, s * 0.76], facing: s > 0 ? '+z' : '-z', frame: P.black, border: 0.06 }));
-  b.box(0.7, 0.6, 1.4, P.black, { at: [1.55, 1.3, 0] }); // driver's box
-  b.box(0.5, 0.1, 1.4, P.black, { at: [1.6, 1.9, 0] });
-  b.box(1.2, 0.08, 0.08, P.oakDark, { at: [2.4, 0.6, 0] }); // pole
-  b.sym((s) => {
-    b.log(0.75, 0.1, wheelC, { at: [-0.85, 0, s * 0.85], axis: 'z', segs: 12 });
-    b.log(0.55, 0.1, wheelC, { at: [1.1, 0, s * 0.85], axis: 'z', segs: 10 });
+  return b.loose(() => {
+    const wheelC = P.postRed;
+    b.box(2.4, 1.3, 1.5, body, { at: [0, 1.0, 0] });
+    b.box(2.5, 0.4, 1.55, P.black, { at: [0, 2.0, 0] });
+    b.box(2.2, 0.1, 1.4, P.black, { at: [0, 2.6, 0] });
+    b.box(1.4, 0.5, 1.2, tint(P.mud, -0.1), { at: [-0.1, 2.5, 0] });
+    b.sym((s) => b.window(0.7, 0.55, { at: [0.0, 1.55, s * 0.76], facing: s > 0 ? '+z' : '-z', frame: P.black, border: 0.06 }));
+    b.box(0.7, 0.6, 1.4, P.black, { at: [1.55, 1.3, 0] }); // driver's box
+    b.box(0.5, 0.1, 1.4, P.black, { at: [1.6, 1.9, 0] });
+    b.box(1.2, 0.08, 0.08, P.oakDark, { at: [2.4, 0.6, 0] }); // pole
+    b.sym((s) => {
+      b.log(0.75, 0.1, wheelC, { at: [-0.85, 0, s * 0.85], axis: 'z', segs: 12 });
+      b.log(0.55, 0.1, wheelC, { at: [1.1, 0, s * 0.85], axis: 'z', segs: 10 });
+    });
+    b.box(0.08, 0.08, 1.8, P.black, { at: [-0.85, 0.71, 0] });
+    b.box(0.08, 0.08, 1.8, P.black, { at: [1.1, 0.51, 0] });
   });
-  b.box(0.08, 0.08, 1.8, P.black, { at: [-0.85, 0.71, 0] });
-  b.box(0.08, 0.08, 1.8, P.black, { at: [1.1, 0.51, 0] });
 }
 
 export const georgianCoachingInn: BuildingDef = {

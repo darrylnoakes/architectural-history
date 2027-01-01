@@ -93,69 +93,83 @@ export function tiledShed(
  * meets the wall.
  */
 export function frasca(b: Builder, at: Vec3, facing: Facing, len = 1.8): void {
-  const a = facingAngle(facing);
-  const end: Vec3 = [at[0] + Math.sin(a) * len, at[1] + 0.25, at[2] + Math.cos(a) * len];
-  pole(b, at, end, 0.05, P.oakDark);
-  b.blob(0.42, P.leafDark, { at: [end[0], end[1] - 0.45, end[2]], stretch: [0.9, 1.4, 0.9], detail: 0 });
-  b.blob(0.3, P.olive, { at: [end[0], end[1] - 0.85, end[2]], detail: 0 });
+  return b.loose(() => {
+    const a = facingAngle(facing);
+    const end: Vec3 = [at[0] + Math.sin(a) * len, at[1] + 0.25, at[2] + Math.cos(a) * len];
+    pole(b, at, end, 0.05, P.oakDark);
+    b.blob(0.42, P.leafDark, { at: [end[0], end[1] - 0.45, end[2]], stretch: [0.9, 1.4, 0.9], detail: 0 });
+    b.blob(0.3, P.olive, { at: [end[0], end[1] - 0.85, end[2]], detail: 0 });
+  });
 }
 
 /** A wooden barrel standing on end. */
 export function barrel(b: Builder, at: Vec3, color: number = P.oak): void {
-  b.lathe([[0.0, 0], [0.26, 0], [0.32, 0.4], [0.26, 0.8], [0.0, 0.8]], color, { at, segs: 8 });
-  b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.18, at[2]], segs: 8 });
-  b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.58, at[2]], segs: 8 });
+  return b.loose(() => {
+    b.lathe([[0.0, 0], [0.26, 0], [0.32, 0.4], [0.26, 0.8], [0.0, 0.8]], color, { at, segs: 8 });
+    b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.18, at[2]], segs: 8 });
+    b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.58, at[2]], segs: 8 });
+  });
 }
 
 /** A Roman transport amphora standing in a stand or leaning (tilt in radians about X). */
 export function amphora(b: Builder, at: Vec3, color: number = P.terracotta, tilt = 0, rotY = 0): void {
-  b.group({ at, rotY, rot: [tilt, 0, 0] }, () => {
-    b.lathe([[0.0, 0], [0.05, 0.02], [0.17, 0.25], [0.2, 0.6], [0.15, 0.85], [0.06, 0.92], [0.06, 1.12], [0.08, 1.15], [0.0, 1.15]], color, { segs: 7 });
-    b.box(0.32, 0.04, 0.04, color, { at: [0, 1.02, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY, rot: [tilt, 0, 0] }, () => {
+      b.lathe([[0.0, 0], [0.05, 0.02], [0.17, 0.25], [0.2, 0.6], [0.15, 0.85], [0.06, 0.92], [0.06, 1.12], [0.08, 1.15], [0.0, 1.15]], color, { segs: 7 });
+      b.box(0.32, 0.04, 0.04, color, { at: [0, 1.02, 0] });
+    });
   });
 }
 
 /** A big storage jar (dolium or impasto jar), mostly round. */
 export function bigJar(b: Builder, at: Vec3, h: number, color: number = P.terracotta): void {
-  const r = h * 0.42;
-  b.lathe([[0.0, 0], [r * 0.5, 0], [r, h * 0.35], [r * 0.95, h * 0.7], [r * 0.55, h * 0.95], [r * 0.6, h], [0.0, h]], color, { at, segs: 9 });
+  return b.loose(() => {
+    const r = h * 0.42;
+    b.lathe([[0.0, 0], [r * 0.5, 0], [r, h * 0.35], [r * 0.95, h * 0.7], [r * 0.55, h * 0.95], [r * 0.6, h], [0.0, h]], color, { at, segs: 9 });
+  });
 }
 
 /** A plain wooden table with two benches; `rotY` turns it. */
 export function tableBenches(b: Builder, at: Vec3, rotY = 0, color: number = P.oak, len = 1.6): void {
-  b.group({ at, rotY }, () => {
-    b.box(len, 0.06, 0.7, color, { at: [0, 0.72, 0] });
-    b.sym((s) => b.box(0.08, 0.72, 0.55, tint(color, -0.08), { at: [s * (len / 2 - 0.15), 0, 0] }));
-    b.sym((s) => {
-      b.box(len, 0.05, 0.26, color, { at: [0, 0.42, s * 0.6] });
-      b.sym((t) => b.box(0.06, 0.42, 0.22, tint(color, -0.08), { at: [t * (len / 2 - 0.15), 0, s * 0.6] }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(len, 0.06, 0.7, color, { at: [0, 0.72, 0] });
+      b.sym((s) => b.box(0.08, 0.72, 0.55, tint(color, -0.08), { at: [s * (len / 2 - 0.15), 0, 0] }));
+      b.sym((s) => {
+        b.box(len, 0.05, 0.26, color, { at: [0, 0.42, s * 0.6] });
+        b.sym((t) => b.box(0.06, 0.42, 0.22, tint(color, -0.08), { at: [t * (len / 2 - 0.15), 0, s * 0.6] }));
+      });
     });
   });
 }
 
 /** A small round café table with two or three chairs. */
 export function cafeTable(b: Builder, at: Vec3, top: number, frame: number, chairs = 2, rot = 0): void {
-  b.group({ at, rotY: rot }, () => {
-    b.cyl(0.36, 0.04, top, { at: [0, 0.72, 0], segs: 10 });
-    b.cyl(0.03, 0.72, frame, { segs: 5 });
-    b.cyl(0.22, 0.03, frame, { segs: 6 });
-    for (let i = 0; i < chairs; i++) {
-      const a = (i / chairs) * Math.PI * 2;
-      b.group({ at: [Math.sin(a) * 0.68, 0, Math.cos(a) * 0.68], rotY: a }, () => {
-        b.box(0.42, 0.04, 0.42, frame, { at: [0, 0.44, 0] });
-        b.box(0.42, 0.42, 0.04, frame, { at: [0, 0.46, 0.2] });
-        b.sym((s) => b.box(0.03, 0.44, 0.03, frame, { at: [s * 0.18, 0, -0.18] }));
-        b.sym((s) => b.box(0.03, 0.44, 0.03, frame, { at: [s * 0.18, 0, 0.18] }));
-      });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY: rot }, () => {
+      b.cyl(0.36, 0.04, top, { at: [0, 0.72, 0], segs: 10 });
+      b.cyl(0.03, 0.72, frame, { segs: 5 });
+      b.cyl(0.22, 0.03, frame, { segs: 6 });
+      for (let i = 0; i < chairs; i++) {
+        const a = (i / chairs) * Math.PI * 2;
+        b.group({ at: [Math.sin(a) * 0.68, 0, Math.cos(a) * 0.68], rotY: a }, () => {
+          b.box(0.42, 0.04, 0.42, frame, { at: [0, 0.44, 0] });
+          b.box(0.42, 0.42, 0.04, frame, { at: [0, 0.46, 0.2] });
+          b.sym((s) => b.box(0.03, 0.44, 0.03, frame, { at: [s * 0.18, 0, -0.18] }));
+          b.sym((s) => b.box(0.03, 0.44, 0.03, frame, { at: [s * 0.18, 0, 0.18] }));
+        });
+      }
+    });
   });
 }
 
 /** A square market umbrella on a pole. */
 export function umbrella(b: Builder, at: Vec3, size: number, color: number): void {
-  b.cyl(0.03, 2.3, P.white, { at, segs: 5 });
-  b.pyramid(size, size, 0.45, color, { at: [at[0], at[1] + 2.1, at[2]] });
-  b.box(size, 0.14, size, color, { at: [at[0], at[1] + 1.97, at[2]], jitter: false });
+  return b.loose(() => {
+    b.cyl(0.03, 2.3, P.white, { at, segs: 5 });
+    b.pyramid(size, size, 0.45, color, { at: [at[0], at[1] + 2.1, at[2]] });
+    b.box(size, 0.14, size, color, { at: [at[0], at[1] + 1.97, at[2]], jitter: false });
+  });
 }
 
 /**
@@ -294,12 +308,14 @@ export function word(
 
 /** A Canary palm, the favourite tree of the Belle Époque hotel garden. */
 export function palm(b: Builder, at: Vec3, h: number): void {
-  b.cyl(0.22, h, P.bark, { at, rTop: 0.18, segs: 7 });
-  const top: Vec3 = [at[0], at[1] + h, at[2]];
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2;
-    const droop = i % 2 ? -0.9 : -0.5;
-    b.beam(top, [top[0] + Math.sin(a) * 2.0, top[1] + droop, top[2] + Math.cos(a) * 2.0], 0.45, 0.05, P.leafDark);
-  }
-  b.blob(0.35, P.leafDark, { at: [top[0], top[1] - 0.1, top[2]], detail: 0 });
+  return b.lasting(() => {
+    b.cyl(0.22, h, P.bark, { at, rTop: 0.18, segs: 7 });
+    const top: Vec3 = [at[0], at[1] + h, at[2]];
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2;
+      const droop = i % 2 ? -0.9 : -0.5;
+      b.beam(top, [top[0] + Math.sin(a) * 2.0, top[1] + droop, top[2] + Math.cos(a) * 2.0], 0.45, 0.05, P.leafDark);
+    }
+    b.blob(0.35, P.leafDark, { at: [top[0], top[1] - 0.1, top[2]], detail: 0 });
+  });
 }

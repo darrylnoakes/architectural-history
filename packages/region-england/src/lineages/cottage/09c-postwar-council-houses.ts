@@ -90,7 +90,7 @@ export const postwarCouncilHouses: BuildingDef = {
       if (wl > 0.1) b.box(wl, 0.6, 0.25, brick, { at: [g0 + wl / 2, 0, 6.75] });
       if (wr > 0.1) b.box(wr, 0.6, 0.25, brick, { at: [g1 - wr / 2, 0, 6.75] });
       for (const [a, w] of [[g0 + wl / 2, wl], [g1 - wr / 2, wr]]) if (w > 0.1) b.box(w + 0.04, 0.06, 0.32, P.concrete, { at: [a, 0.6, 6.75] });
-      if (i === 0 || i === 2) b.box(0.4, 0.7, 7 - ZF - 0.45, P.hedge, { at: [x + HW / 2, 0, (7 + ZF) / 2 - 0.1] });
+      if (i === 0 || i === 2) b.lasting(() => b.box(0.4, 0.7, 7 - ZF - 0.45, P.hedge, { at: [x + HW / 2, 0, (7 + ZF) / 2 - 0.1] }));
 
       // back garden: shed at the end, washing line down the middle, a vegetable patch
       const ss = b.chance(0.5) ? 1 : -1;
@@ -98,7 +98,7 @@ export const postwarCouncilHouses: BuildingDef = {
       b.collider(1.9, 1.4, { at: [x + ss * 1.6, 0, -6.1] });
       washingLine(b, [x - ss * 1.3, ZB - 0.7], [x - ss * 1.3, -6.2], b.chance(0.5) ? [P.white, P.cream, P.cladBlue] : []);
       if (b.chance(0.7)) {
-        for (let r = 0; r < 3; r++) b.box(1.6, 0.22, 0.25, r % 2 ? P.leaf : P.leafDark, { at: [x + ss * 0.2, 0.02, -4.2 - r * 0.5] });
+        b.lasting(() => { for (let r = 0; r < 3; r++) b.box(1.6, 0.22, 0.25, r % 2 ? P.leaf : P.leafDark, { at: [x + ss * 0.2, 0.02, -4.2 - r * 0.5] }); });
       }
     }
     // fences between the back gardens, either side of the path from the passage, and across the end

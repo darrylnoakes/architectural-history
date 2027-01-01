@@ -116,8 +116,8 @@ export const floatStore: BuildingDef = {
       }
       // open in the middle: a glimpse of mats and a gilt screen behind the striped festival curtain
       b.box(3.2, 2.1, 0.05, P.timberBlack, { at: [0, 0.25, z - 0.18], jitter: false });
-      b.box(2.2, 1.2, 0.05, P.gold, { at: [0, 0.6, z - 0.14], jitter: false });
-      for (let i = 0; i < 12; i++) b.box(0.75, 0.6, 0.04, i % 2 ? P.shikkui : tint(P.norenIndigo, 0.05), { at: [-4.13 + i * 0.75, 1.9, z + 0.98], jitter: false });
+      b.loose(() => { b.box(2.2, 1.2, 0.05, P.gold, { at: [0, 0.6, z - 0.14], jitter: false }); });
+      b.loose(() => { for (let i = 0; i < 12; i++) b.box(0.75, 0.6, 0.04, i % 2 ? P.shikkui : tint(P.norenIndigo, 0.05), { at: [-4.13 + i * 0.75, 1.9, z + 0.98], jitter: false }); });
       for (const x of [-4.4, -1.6, 1.6, 4.4]) b.box(0.1, 2.5, 0.1, P.bengara, { at: [x, 0, z + 0.98] });
       b.lattice(1.8, 0.9, wood, { at: [-1.8, 1.2, -z], facing: '-z', preset: 'shoji', cells: [4, 3] });
       b.panel(0.9, 1.8, P.sugiBoard, { at: [2.2, 0.25, -z], facing: '-z' });
@@ -135,12 +135,12 @@ export const floatStore: BuildingDef = {
     });
 
     // ---- water butts for fire, a pine, the wall at the back
-    for (const [x, z] of [[0.6, -3.4], [1.5, -3.4], [1.05, -4.0]]) b.cyl(0.38, 0.8, P.sugiBoard, { at: [x, 0, z], rTop: 0.44, segs: 8 });
+    b.loose(() => { for (const [x, z] of [[0.6, -3.4], [1.5, -3.4], [1.05, -4.0]]) b.cyl(0.38, 0.8, P.sugiBoard, { at: [x, 0, z], rTop: 0.44, segs: 8 }); });
     b.plasterWall(28, 1.8, { at: [0, 0, -14.2], color: P.tsuchikabe });
     pine(b, 4.4, [11.6, 0, -12.6], { seed: 6, rotY: 2.8 });
 
     // ---- the crowd on their mats, the men waiting at the ropes, banners at the street
-    b.box(7.6, 0.03, 5.0, tint(P.reed, 0.05), { at: [1.6, 0, 3.6], jitter: false });
+    b.loose(() => { b.box(7.6, 0.03, 5.0, tint(P.reed, 0.05), { at: [1.6, 0, 3.6], jitter: false }); });
     for (let r = 0; r < 4; r++) {
       for (let i = 0; i < 6; i++) if (!b.chance(0.2)) sitter(b, [-1.4 + i * 1.2 + (r % 2) * 0.4, 0.03, 1.8 + r * 1.2], b.pick(CLOTH), b.chance(0.3) ? 0.7 : 1);
     }
@@ -159,81 +159,83 @@ export const floatStore: BuildingDef = {
 
 /** The float, standing on y = 0.1 with its front (the stage) at +Z. About 7.3 m high. */
 function float(b: Builder): void {
-  const black = P.lacquerBlack;
-  const red = P.lacquerRed;
-  const gold = P.gold;
-  b.group({ at: [X, 0.1, FZ] }, () => {
-    // four solid wheels bound in iron, two axles, the undercarriage
-    for (const z of [-1.7, 1.7]) {
+  return b.loose(() => {
+    const black = P.lacquerBlack;
+    const red = P.lacquerRed;
+    const gold = P.gold;
+    b.group({ at: [X, 0.1, FZ] }, () => {
+      // four solid wheels bound in iron, two axles, the undercarriage
+      for (const z of [-1.7, 1.7]) {
+        b.sym((s) => {
+          b.cyl(0.58, 0.26, P.keyaki, { at: [s * 1.33, 0.58, z], rot: [0, 0, Math.PI / 2], segs: 14 });
+          b.cyl(0.2, 0.34, P.iron, { at: [s * 1.37, 0.58, z], rot: [0, 0, Math.PI / 2], segs: 8 });
+          b.add(new THREE.TorusGeometry(0.58, 0.035, 3, 14), P.iron, { at: [s * 1.2, 0.58, z], rotY: Math.PI / 2, jitter: false });
+        });
+        b.box(2.7, 0.2, 0.2, P.oakDark, { at: [0, 0.5, z] });
+      }
+      b.sym((s) => b.box(0.24, 0.3, 5.4, P.oakDark, { at: [s * 0.85, 0.72, 0] }));
+      // the body: black lacquer panels, gilt edges, carving in colours
+      b.box(2.5, 0.75, 4.9, black, { at: [0, 1.0, 0], jitter: false });
+      for (const y of [1.0, 1.66]) b.box(2.58, 0.09, 4.98, gold, { at: [0, y, 0], jitter: false });
       b.sym((s) => {
-        b.cyl(0.58, 0.26, P.keyaki, { at: [s * 1.33, 0.58, z], rot: [0, 0, Math.PI / 2], segs: 14 });
-        b.cyl(0.2, 0.34, P.iron, { at: [s * 1.37, 0.58, z], rot: [0, 0, Math.PI / 2], segs: 8 });
-        b.add(new THREE.TorusGeometry(0.58, 0.035, 3, 14), P.iron, { at: [s * 1.2, 0.58, z], rotY: Math.PI / 2, jitter: false });
+        for (let i = 0; i < 4; i++) b.box(0.05, 0.36, 0.86, [P.glazeGreen, red, P.shinkansenBlue, red][i], { at: [s * 1.27, 1.2, -1.8 + i * 1.2], jitter: false });
       });
-      b.box(2.7, 0.2, 0.2, P.oakDark, { at: [0, 0.5, z] });
-    }
-    b.sym((s) => b.box(0.24, 0.3, 5.4, P.oakDark, { at: [s * 0.85, 0.72, 0] }));
-    // the body: black lacquer panels, gilt edges, carving in colours
-    b.box(2.5, 0.75, 4.9, black, { at: [0, 1.0, 0], jitter: false });
-    for (const y of [1.0, 1.66]) b.box(2.58, 0.09, 4.98, gold, { at: [0, y, 0], jitter: false });
-    b.sym((s) => {
-      for (let i = 0; i < 4; i++) b.box(0.05, 0.36, 0.86, [P.glazeGreen, red, P.shinkansenBlue, red][i], { at: [s * 1.27, 1.2, -1.8 + i * 1.2], jitter: false });
+      for (const x of [-0.75, 0, 0.75]) b.box(0.56, 0.36, 0.05, x ? red : P.glazeGreen, { at: [x, 1.2, 2.47], jitter: false });
+      // the stage floor, wider than the body, and its red rail with gilt caps
+      const F = 1.78;
+      b.box(3.0, 0.14, 5.3, P.hinoki, { at: [0, F - 0.02, 0], jitter: false });
+      b.box(3.06, 0.08, 5.36, black, { at: [0, F - 0.05, 0], jitter: false });
+      b.sym((s) => {
+        b.box(0.07, 0.07, 2.6, red, { at: [s * 1.45, F + 0.42, 1.3], jitter: false });
+        b.box(0.06, 0.06, 2.6, red, { at: [s * 1.45, F + 0.24, 1.3], jitter: false });
+        for (const z of [0.1, 1.3, 2.55]) b.box(0.1, 0.55, 0.1, red, { at: [s * 1.45, F + 0.1, z], jitter: false });
+        b.box(0.13, 0.1, 0.13, gold, { at: [s * 1.45, F + 0.63, 2.55], jitter: false });
+      });
+      b.box(2.9, 0.06, 0.06, red, { at: [0, F + 0.24, 2.58], jitter: false });
+      // posts, the gilt screen across the middle, the musicians' room behind, hangings on its sides and back
+      const R = F + 2.15; // the stage roof's eaves
+      for (const z of [2.3, 0.05, -2.3]) b.sym((s) => b.box(0.13, R - F + 0.1, 0.13, black, { at: [s * 1.28, F + 0.1, z], jitter: false }));
+      b.box(2.5, 1.9, 0.07, gold, { at: [0, F + 0.12, 0.05], jitter: false });
+      b.box(0.6, 1.45, 0.03, red, { at: [-0.85, F + 0.12, 0.1], jitter: false }); // the curtained door the actors use
+      b.box(0.9, 0.9, 0.03, P.leafDark, { at: [0.45, F + 0.5, 0.1], jitter: false });
+      b.sym((s) => b.box(0.06, 1.85, 2.25, tint(P.bengara, -0.02), { at: [s * 1.27, F + 0.12, -1.12], jitter: false }));
+      b.sym((s) => b.lattice(1.3, 0.7, gold, { at: [s * 1.3, F + 0.75, -1.1], facing: s > 0 ? '+x' : '-x', pattern: 'grid', cells: [5, 3], backing: P.timberBlack, border: 0.05 }));
+      // the great hanging at the back
+      b.box(2.7, 2.9, 0.07, P.shinkansenBlue, { at: [0, 1.0, -2.68], jitter: false });
+      b.box(2.2, 2.4, 0.09, red, { at: [0, 1.25, -2.69], jitter: false });
+      b.box(1.5, 1.6, 0.11, gold, { at: [0, 1.65, -2.7], jitter: false });
+      b.box(0.9, 0.9, 0.13, P.glazeGreen, { at: [0, 2.0, -2.7], jitter: false });
+      // eave beams with gilt ends and carving
+      for (const z of [2.36, -2.36]) b.box(2.9, 0.26, 0.16, red, { at: [0, R - 0.12, z], jitter: false });
+      b.sym((s) => b.box(0.16, 0.26, 4.8, red, { at: [s * 1.32, R - 0.12, 0], jitter: false }));
+      b.sym((s) => b.box(0.05, 0.12, 4.9, gold, { at: [s * 1.43, R - 0.05, 0], jitter: false }));
+      b.box(1.7, 0.3, 0.1, gold, { at: [0, R - 0.42, 2.36], jitter: false });
+      // the stage roof: black boards, a curving gable to the front and back
+      b.karahafu(3.5, 5.7, 0.75, tint(black, 0.05), { at: [0, R + 0.14, 0], thick: 0.12, barge: gold, bargeH: 0.2, wall: red, recess: 0.5, soffit: red, ridge: null, gegyo: true });
+      b.panel(0.62, 0.62, gold, { at: [0, R + 0.24, 2.42], shape: 'circle', depth: 0.03 });
+      // the pavilion on top: a railed floor, four posts, open sides, a pyramid roof with a gilt bird
+      const U = R + 0.85;
+      b.box(2.1, 0.12, 2.4, black, { at: [0, U, -0.6], jitter: false });
+      b.box(2.16, 0.06, 2.46, gold, { at: [0, U + 0.1, -0.6], jitter: false });
+      for (const [x, z, w, d] of [[0, 0.55, 2.0, 0.05], [0, -1.75, 2.0, 0.05], [1.0, -0.6, 0.05, 2.3], [-1.0, -0.6, 0.05, 2.3]] as const) {
+        b.box(w, 0.05, d, red, { at: [x, U + 0.4, z], jitter: false });
+        b.box(w, 0.05, d, red, { at: [x, U + 0.26, z], jitter: false });
+      }
+      for (const x of [-1.0, 1.0]) for (const z of [0.55, -1.75]) b.box(0.08, 0.42, 0.08, gold, { at: [x, U + 0.12, z], jitter: false });
+      for (const x of [-0.7, 0.7]) for (const z of [0.2, -1.4]) b.box(0.1, 1.2, 0.1, red, { at: [x, U + 0.12, z], jitter: false });
+      b.box(1.3, 0.95, 1.5, P.timberBlack, { at: [0, U + 0.15, -0.6], jitter: false });
+      b.box(1.6, 0.14, 1.8, gold, { at: [0, U + 1.2, -0.6], jitter: false });
+      b.curvedRoof(1.5, 1.7, 0.72, tint(black, 0.05), { at: [0, U + 1.34, -0.6], form: 'xieshan', ridge: 'z', overhang: 0.42, verge: 0.2, sag: 0.3, upturn: 0.1, sweep: 1, thick: 0.08, segs: 3, hips: false, ridgeH: 0.12, ridgeW: 0.12, ridgeColor: gold, ridgeEnds: 'none', wall: gold, barge: gold, bargeH: 0.1, gegyo: false });
+      b.cone(0.16, 0.5, gold, { at: [0, U + 2.12, -0.6], segs: 5, jitter: false });
+      b.box(0.7, 0.05, 0.2, gold, { at: [0, U + 2.35, -0.6], jitter: false });
+      // two boys in the middle of a play
+      for (const [x, z, c, c2] of [[-0.65, 1.5, P.shuNuri, gold], [0.55, 1.2, P.shinkansenBlue, P.white]] as const) {
+        b.cone(0.38, 1.0, c, { at: [x, F + 0.12, z], segs: 5, jitter: false });
+        b.box(0.9, 0.28, 0.12, c2, { at: [x, F + 0.68, z], jitter: false });
+        b.blob(0.13, P.whiteRender, { at: [x, F + 1.2, z], detail: 0, jitter: false });
+        b.blob(0.15, P.black, { at: [x, F + 1.29, z - 0.06], detail: 0, jitter: false });
+      }
     });
-    for (const x of [-0.75, 0, 0.75]) b.box(0.56, 0.36, 0.05, x ? red : P.glazeGreen, { at: [x, 1.2, 2.47], jitter: false });
-    // the stage floor, wider than the body, and its red rail with gilt caps
-    const F = 1.78;
-    b.box(3.0, 0.14, 5.3, P.hinoki, { at: [0, F - 0.02, 0], jitter: false });
-    b.box(3.06, 0.08, 5.36, black, { at: [0, F - 0.05, 0], jitter: false });
-    b.sym((s) => {
-      b.box(0.07, 0.07, 2.6, red, { at: [s * 1.45, F + 0.42, 1.3], jitter: false });
-      b.box(0.06, 0.06, 2.6, red, { at: [s * 1.45, F + 0.24, 1.3], jitter: false });
-      for (const z of [0.1, 1.3, 2.55]) b.box(0.1, 0.55, 0.1, red, { at: [s * 1.45, F + 0.1, z], jitter: false });
-      b.box(0.13, 0.1, 0.13, gold, { at: [s * 1.45, F + 0.63, 2.55], jitter: false });
-    });
-    b.box(2.9, 0.06, 0.06, red, { at: [0, F + 0.24, 2.58], jitter: false });
-    // posts, the gilt screen across the middle, the musicians' room behind, hangings on its sides and back
-    const R = F + 2.15; // the stage roof's eaves
-    for (const z of [2.3, 0.05, -2.3]) b.sym((s) => b.box(0.13, R - F + 0.1, 0.13, black, { at: [s * 1.28, F + 0.1, z], jitter: false }));
-    b.box(2.5, 1.9, 0.07, gold, { at: [0, F + 0.12, 0.05], jitter: false });
-    b.box(0.6, 1.45, 0.03, red, { at: [-0.85, F + 0.12, 0.1], jitter: false }); // the curtained door the actors use
-    b.box(0.9, 0.9, 0.03, P.leafDark, { at: [0.45, F + 0.5, 0.1], jitter: false });
-    b.sym((s) => b.box(0.06, 1.85, 2.25, tint(P.bengara, -0.02), { at: [s * 1.27, F + 0.12, -1.12], jitter: false }));
-    b.sym((s) => b.lattice(1.3, 0.7, gold, { at: [s * 1.3, F + 0.75, -1.1], facing: s > 0 ? '+x' : '-x', pattern: 'grid', cells: [5, 3], backing: P.timberBlack, border: 0.05 }));
-    // the great hanging at the back
-    b.box(2.7, 2.9, 0.07, P.shinkansenBlue, { at: [0, 1.0, -2.68], jitter: false });
-    b.box(2.2, 2.4, 0.09, red, { at: [0, 1.25, -2.69], jitter: false });
-    b.box(1.5, 1.6, 0.11, gold, { at: [0, 1.65, -2.7], jitter: false });
-    b.box(0.9, 0.9, 0.13, P.glazeGreen, { at: [0, 2.0, -2.7], jitter: false });
-    // eave beams with gilt ends and carving
-    for (const z of [2.36, -2.36]) b.box(2.9, 0.26, 0.16, red, { at: [0, R - 0.12, z], jitter: false });
-    b.sym((s) => b.box(0.16, 0.26, 4.8, red, { at: [s * 1.32, R - 0.12, 0], jitter: false }));
-    b.sym((s) => b.box(0.05, 0.12, 4.9, gold, { at: [s * 1.43, R - 0.05, 0], jitter: false }));
-    b.box(1.7, 0.3, 0.1, gold, { at: [0, R - 0.42, 2.36], jitter: false });
-    // the stage roof: black boards, a curving gable to the front and back
-    b.karahafu(3.5, 5.7, 0.75, tint(black, 0.05), { at: [0, R + 0.14, 0], thick: 0.12, barge: gold, bargeH: 0.2, wall: red, recess: 0.5, soffit: red, ridge: null, gegyo: true });
-    b.panel(0.62, 0.62, gold, { at: [0, R + 0.24, 2.42], shape: 'circle', depth: 0.03 });
-    // the pavilion on top: a railed floor, four posts, open sides, a pyramid roof with a gilt bird
-    const U = R + 0.85;
-    b.box(2.1, 0.12, 2.4, black, { at: [0, U, -0.6], jitter: false });
-    b.box(2.16, 0.06, 2.46, gold, { at: [0, U + 0.1, -0.6], jitter: false });
-    for (const [x, z, w, d] of [[0, 0.55, 2.0, 0.05], [0, -1.75, 2.0, 0.05], [1.0, -0.6, 0.05, 2.3], [-1.0, -0.6, 0.05, 2.3]] as const) {
-      b.box(w, 0.05, d, red, { at: [x, U + 0.4, z], jitter: false });
-      b.box(w, 0.05, d, red, { at: [x, U + 0.26, z], jitter: false });
-    }
-    for (const x of [-1.0, 1.0]) for (const z of [0.55, -1.75]) b.box(0.08, 0.42, 0.08, gold, { at: [x, U + 0.12, z], jitter: false });
-    for (const x of [-0.7, 0.7]) for (const z of [0.2, -1.4]) b.box(0.1, 1.2, 0.1, red, { at: [x, U + 0.12, z], jitter: false });
-    b.box(1.3, 0.95, 1.5, P.timberBlack, { at: [0, U + 0.15, -0.6], jitter: false });
-    b.box(1.6, 0.14, 1.8, gold, { at: [0, U + 1.2, -0.6], jitter: false });
-    b.curvedRoof(1.5, 1.7, 0.72, tint(black, 0.05), { at: [0, U + 1.34, -0.6], form: 'xieshan', ridge: 'z', overhang: 0.42, verge: 0.2, sag: 0.3, upturn: 0.1, sweep: 1, thick: 0.08, segs: 3, hips: false, ridgeH: 0.12, ridgeW: 0.12, ridgeColor: gold, ridgeEnds: 'none', wall: gold, barge: gold, bargeH: 0.1, gegyo: false });
-    b.cone(0.16, 0.5, gold, { at: [0, U + 2.12, -0.6], segs: 5, jitter: false });
-    b.box(0.7, 0.05, 0.2, gold, { at: [0, U + 2.35, -0.6], jitter: false });
-    // two boys in the middle of a play
-    for (const [x, z, c, c2] of [[-0.65, 1.5, P.shuNuri, gold], [0.55, 1.2, P.shinkansenBlue, P.white]] as const) {
-      b.cone(0.38, 1.0, c, { at: [x, F + 0.12, z], segs: 5, jitter: false });
-      b.box(0.9, 0.28, 0.12, c2, { at: [x, F + 0.68, z], jitter: false });
-      b.blob(0.13, P.whiteRender, { at: [x, F + 1.2, z], detail: 0, jitter: false });
-      b.blob(0.15, P.black, { at: [x, F + 1.29, z - 0.06], detail: 0, jitter: false });
-    }
   });
 }
 

@@ -185,10 +185,12 @@ function grounds(b: Builder, red: number, stone: number, green: number, late: bo
   gum(b, 11, [17.4, 0, 12.8], 2.2);
   gum(b, 12, [6.4, 0, -12], 4);
   datePalm(b, 8, [5.4, 0, 13.6], { seed: 5 });
-  for (const x of [-3.1, 1.1]) for (const z of [6, 8.2, 12.6, 14.8]) b.blob(0.45, P.leafDark, { at: [x, 0.35, z], detail: 0, ...Q });
+  b.lasting(() => {
+    for (const x of [-3.1, 1.1]) for (const z of [6, 8.2, 12.6, 14.8]) b.blob(0.45, P.leafDark, { at: [x, 0.35, z], detail: 0, ...Q });
+  });
   for (const x of [-8.4, 3.2]) {
-    b.box(1.8, 0.08, 0.42, P.oak, { at: [x, 0.45, 8.6], ...Q });
-    b.sym((s) => b.box(0.08, 0.45, 0.4, P.castIron, { at: [x + s * 0.7, 0, 8.6], ...Q }));
+    b.loose(() => b.box(1.8, 0.08, 0.42, P.oak, { at: [x, 0.45, 8.6], ...Q }));
+    b.loose(() => b.sym((s) => b.box(0.08, 0.45, 0.4, P.castIron, { at: [x + s * 0.7, 0, 8.6], ...Q })));
   }
   flag(b, [-4.8, 0, 8.4], 8.5, state ? [P.sloganRed, P.white, P.black] : [late ? P.doorGreen : P.postRed]);
   if (state) {

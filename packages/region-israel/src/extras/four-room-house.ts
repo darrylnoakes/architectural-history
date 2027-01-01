@@ -112,14 +112,18 @@ export const fourRoomHouse: BuildingDef = {
 
     // ---- a ladder from the middle space to the upper doorway
     const foot = 1.35, y1 = floor2 + 0.75;
-    for (const x of [0.62, 1.08]) b.beam([x, 0.05, zb + foot], [x, y1, zb + 0.06], 0.07, 0.07, P.cedarBeam);
-    for (let i = 1; i < 9; i++) { const k = i / 9; b.box(0.5, 0.05, 0.06, P.cedarBeam, { at: [0.85, 0.05 + (y1 - 0.05) * k, zb + foot + (0.06 - foot) * k] }); }
+    b.loose(() => {
+      for (const x of [0.62, 1.08]) b.beam([x, 0.05, zb + foot], [x, y1, zb + 0.06], 0.07, 0.07, P.cedarBeam);
+      for (let i = 1; i < 9; i++) { const k = i / 9; b.box(0.5, 0.05, 0.06, P.cedarBeam, { at: [0.85, 0.05 + (y1 - 0.05) * k, zb + foot + (0.06 - foot) * k] }); }
+    });
 
     // ---- the household: an oven, the mouth of the cistern, a grinding stone, jars, goats
     tabun(b, [-0.95, 0.08, 3.6], 0.7, { color: tint(mud, -0.06), lit: true });
     cisternHead(b, [0.55, 0.05, 2.1], 0, { r: 0.36, h: 0.42, color: tint(stone, 0.02), trough: false });
-    b.box(0.34, 0.14, 0.62, P.basaltGalilee, { at: [-0.95, 0.08, 0.6], rotY: 0.4 });
-    b.box(0.16, 0.08, 0.3, tint(P.basaltGalilee, 0.06), { at: [-0.95, 0.22, 0.6], rotY: 1.9 });
+    b.loose(() => {
+      b.box(0.34, 0.14, 0.62, P.basaltGalilee, { at: [-0.95, 0.08, 0.6], rotY: 0.4 });
+      b.box(0.16, 0.08, 0.3, tint(P.basaltGalilee, 0.06), { at: [-0.95, 0.22, 0.6], rotY: 1.9 });
+    });
     waterJars(b, [-3.2, 0.08, 0.6], Math.PI / 2, { kind: 'zir', n: 4 });
     goat(b, [3.4, 0.12, 3.4], 2.4);
     goat(b, [3.1, 0.12, 0.6], 0.4, { grazing: true });

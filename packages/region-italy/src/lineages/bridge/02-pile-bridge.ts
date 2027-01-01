@@ -100,7 +100,7 @@ export const pileBridge: BuildingDef = {
       b.box(1.1, 0.25, 0.8, P.tufa);
       b.box(0.85, 0.75, 0.6, tint(P.tufa, 0.05), { at: [0, 0.25, 0] });
       b.box(1.0, 0.12, 0.72, tint(P.tufa, 0.08), { at: [0, 1.0, 0] });
-      b.blob(0.14, P.terracotta, { at: [0.15, 1.18, 0], detail: 0 });
+      b.loose(() => { b.blob(0.14, P.terracotta, { at: [0.15, 1.18, 0], detail: 0 }); });
     });
     b.tree(7.5, { kind: 'pine', at: [-4.6, 0, -16.0] });
     b.tree(8.0, { kind: 'poplar', at: [-6.0, 0, 15.6] });

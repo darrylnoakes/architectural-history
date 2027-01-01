@@ -70,7 +70,7 @@ export const closedTemple: BuildingDef = {
     datePalm(b, 9.5, [-20, 0, 12], { seed: 3 });
     datePalm(b, 9, [24.5, 0, -7], { seed: 11 });
     // ---- night: a lamp at the church door, an oven
-    b.box(0.24, 0.3, 0.24, P.reliefYellow, { at: [-6.9, 2.3, 24.2], glow: true, jitter: false });
+    b.loose(() => b.box(0.24, 0.3, 0.24, P.reliefYellow, { at: [-6.9, 2.3, 24.2], glow: true, jitter: false }));
     b.light([-5.6, 0.1, 23], 3.8, 0xffb066);
     b.light([-19.4, 0.1, -20.6], 2.6, 0xff9a50);
   },

@@ -126,7 +126,7 @@ export const crystalPalace: BuildingDef = {
     for (const [x, z, c] of [[0, 0, P.postRed], [-L / 2 + 0.4, d2 / 2, P.cladBlue], [L / 2 - 0.4, d2 / 2, P.cladBlue], [-L / 2 + 0.4, -d2 / 2, P.postRed], [L / 2 - 0.4, -d2 / 2, P.postRed]] as const) {
       const y = x === 0 ? h2 + tw / 2 : h2;
       b.cyl(0.05, 3.2, P.white, { at: [x, y, z], segs: 5 });
-      b.box(1.4, 0.8, 0.03, c, { at: [x > 1 ? x - 0.72 : x + 0.72, y + 2.3, z] });
+      b.loose(() => b.box(1.4, 0.8, 0.03, c, { at: [x > 1 ? x - 0.72 : x + 0.72, y + 2.3, z] }));
     }
 
     // ---------------------------------------------------------------- entrance and grounds

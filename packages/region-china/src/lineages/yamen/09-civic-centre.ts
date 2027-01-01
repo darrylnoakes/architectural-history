@@ -121,8 +121,10 @@ export const civicCentre: BuildingDef = {
       b.collider(9.4, 15.4, { at: [fx, 0, fz] });
       for (const dx of [-2.4, 0, 2.4]) {
         for (const dz of spread(5, -6, 6)) {
-          b.cyl(0.07, 1.6, 0xeaf3f5, { at: [fx + dx, 0.45, fz + dz], rTop: 0.02, segs: 4, jitter: false });
-          b.cyl(0.3, 0.12, 0xeaf3f5, { at: [fx + dx, 0.45, fz + dz], rTop: 0.1, segs: 5, jitter: false });
+          b.loose(() => {
+            b.cyl(0.07, 1.6, 0xeaf3f5, { at: [fx + dx, 0.45, fz + dz], rTop: 0.02, segs: 4, jitter: false });
+            b.cyl(0.3, 0.12, 0xeaf3f5, { at: [fx + dx, 0.45, fz + dz], rTop: 0.1, segs: 5, jitter: false });
+          });
         }
       }
       for (const z of [6, 24]) lamp(b, 'modern', [s * 7, 0, z], s > 0 ? -Math.PI / 2 : Math.PI / 2);

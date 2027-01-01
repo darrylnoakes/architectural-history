@@ -291,20 +291,22 @@ export function doubleArrowSign(b: Builder, at: Vec3, facing: Facing, h = 2.6): 
 
 /** A horse cab (a four-wheeled "growler") with its horse, nose toward local +X. */
 export function horseCab(b: Builder, at: Vec3, rotY: number, body: number): void {
-  const horse = b.pick([P.oakDark, mix(P.oakDark, P.black, 0.4), mix(P.oak, P.oakDark, 0.6)]);
-  b.group({ at, rotY }, () => {
-    b.box(2.2, 1.35, 1.45, body, { at: [0, 0.75, 0] });
-    b.box(2.3, 0.1, 1.55, P.black, { at: [0, 2.1, 0] });
-    b.sym((s) => b.panel(0.6, 0.55, P.windowDark, { at: [-0.3, 1.4, s * 0.725], facing: s > 0 ? '+z' : '-z', glow: false }));
-    b.box(0.7, 0.5, 1.3, body, { at: [1.45, 0.95, 0] }); // the box seat
-    for (const [x, r] of [[-0.75, 0.55], [1.35, 0.42]] as const) b.sym((s) => b.log(r, 0.08, P.black, { at: [x, 0, s * 0.8], axis: 'z', segs: 8 }));
-    b.sym((s) => b.beam([1.7, 0.95, s * 0.35], [3.6, 1.1, s * 0.35], 0.06, 0.06, P.black)); // shafts
-    // the horse between the shafts
-    b.group({ at: [3.0, 0, 0] }, () => {
-      b.box(1.6, 0.7, 0.55, horse, { at: [0, 1.0, 0] });
-      for (const x of [-0.6, 0.6]) b.sym((s) => b.box(0.14, 1.0, 0.14, horse, { at: [x, 0, s * 0.18] }));
-      b.beam([0.7, 1.5, 0], [1.05, 2.1, 0], 0.32, 0.4, horse);
-      b.box(0.6, 0.3, 0.26, horse, { at: [1.25, 1.85, 0] });
+  return b.loose(() => {
+    const horse = b.pick([P.oakDark, mix(P.oakDark, P.black, 0.4), mix(P.oak, P.oakDark, 0.6)]);
+    b.group({ at, rotY }, () => {
+      b.box(2.2, 1.35, 1.45, body, { at: [0, 0.75, 0] });
+      b.box(2.3, 0.1, 1.55, P.black, { at: [0, 2.1, 0] });
+      b.sym((s) => b.panel(0.6, 0.55, P.windowDark, { at: [-0.3, 1.4, s * 0.725], facing: s > 0 ? '+z' : '-z', glow: false }));
+      b.box(0.7, 0.5, 1.3, body, { at: [1.45, 0.95, 0] }); // the box seat
+      for (const [x, r] of [[-0.75, 0.55], [1.35, 0.42]] as const) b.sym((s) => b.log(r, 0.08, P.black, { at: [x, 0, s * 0.8], axis: 'z', segs: 8 }));
+      b.sym((s) => b.beam([1.7, 0.95, s * 0.35], [3.6, 1.1, s * 0.35], 0.06, 0.06, P.black)); // shafts
+      // the horse between the shafts
+      b.group({ at: [3.0, 0, 0] }, () => {
+        b.box(1.6, 0.7, 0.55, horse, { at: [0, 1.0, 0] });
+        for (const x of [-0.6, 0.6]) b.sym((s) => b.box(0.14, 1.0, 0.14, horse, { at: [x, 0, s * 0.18] }));
+        b.beam([0.7, 1.5, 0], [1.05, 2.1, 0], 0.32, 0.4, horse);
+        b.box(0.6, 0.3, 0.26, horse, { at: [1.25, 1.85, 0] });
+      });
     });
   });
 }

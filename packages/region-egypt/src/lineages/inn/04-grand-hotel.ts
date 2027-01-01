@@ -230,10 +230,12 @@ export const grandHotel: BuildingDef = {
     if (!motor) palms.push([7, 13.6, 10], [13.4, 17.4, 11], [20, 14.2, 10.5]);
     for (const [x, z, h] of palms) b.tree(h + b.range(-0.5, 0.5), { kind: 'palm', at: [x, 0, z] });
     for (const [x, z, r] of [[-12, 12.8, 1.0], [-18.9, 4.1, 1.15], [18.9, 4.1, 1.15], [-9.6, 4.3, 0.95], [9.6, 4.3, 0.95]] as const) bloom(b, r, [x, 0, z], BOUGAINVILLEA, [1.3, 0.95, 0.8]);
-    for (const [x, y, r] of [[-13.9, 5.9, 0.85], [-12.6, 6.15, 0.7], [-14.1, 4.4, 0.6]] as const) b.blob(r, BOUGAINVILLEA, { at: [x, y, VZ + 0.1], stretch: [1.2, 0.75, 0.55] });
+    b.lasting(() => {
+      for (const [x, y, r] of [[-13.9, 5.9, 0.85], [-12.6, 6.15, 0.7], [-14.1, 4.4, 0.6]] as const) b.blob(r, BOUGAINVILLEA, { at: [x, y, VZ + 0.1], stretch: [1.2, 0.75, 0.55] });
+    });
     const hedge = new Bag();
     for (const s of [-1, 1]) hedge.box(o, s * 2.6 - 0.25, s * 2.6 + 0.25, 0, 0.6, 11.4, 19.4);
-    hedge.add(b, P.leafDark);
+    b.lasting(() => hedge.add(b, P.leafDark));
     b.box(4.6, 0.03, WALL - 6.6, tint(P.desertSand, 0.06), { at: [0, 0.05, (WALL + 6.6) / 2], ...q });
 
     // ---- chairs and tables, on the veranda and on the terrace
@@ -262,7 +264,7 @@ export const grandHotel: BuildingDef = {
     for (const x of [-21, -18.6, -16.2]) S.box(o, x - 0.07, x + 0.07, 0, 2.3, WALL + 0.35, WALL + 0.49);
     S.box(o, -21.2, -16, 0.95, 1.05, WALL + 0.36, WALL + 0.48, true);
     S.add(b, P.palmLog);
-    b.beam([-18.6, 2.35, WALL - 1.4], [-18.6, 2.6, WALL + 1.3], 5.8, 0.1, P.reedMat);
+    b.loose(() => b.beam([-18.6, 2.35, WALL - 1.4], [-18.6, 2.6, WALL + 1.3], 5.8, 0.1, P.reedMat));
     if (!now) for (const [x, c] of [[-20.2, P.reliefRed], [-18.5, P.egyptianBlue], [-16.9, P.reliefRed]] as const) donkey(b, [x, 0, WALL + 1.7], Math.PI + b.range(-0.15, 0.15), { saddle: c });
     else b.box(4.6, 0.45, 0.5, P.palmLog, { at: [-18.6, 0, WALL + 0.9] });
 
@@ -283,10 +285,10 @@ export const grandHotel: BuildingDef = {
       if (!faded) {
         const N = new Bag();
         for (const s of [-1, 1]) N.box(o, cx - 0.05, cx + 0.05, 0, 1.05, cz + s * 4.1 - 0.05, cz + s * 4.1 + 0.05);
-        N.add(b, P.oakDark);
-        b.box(0.03, 0.75, 8.2, tint(P.concrete, 0.05), { at: [cx, 0.22, cz], ...q });
-        b.box(0.05, 0.08, 8.2, P.whitewash, { at: [cx, 0.95, cz], ...q });
-        b.box(1.6, 0.45, 0.45, P.whitewash, { at: [cx, 0, cz - 4.9], ...q });
+        b.loose(() => N.add(b, P.oakDark));
+        b.loose(() => b.box(0.03, 0.75, 8.2, tint(P.concrete, 0.05), { at: [cx, 0.22, cz], ...q }));
+        b.loose(() => b.box(0.05, 0.08, 8.2, P.whitewash, { at: [cx, 0.95, cz], ...q }));
+        b.loose(() => b.box(1.6, 0.45, 0.45, P.whitewash, { at: [cx, 0, cz - 4.9], ...q }));
       }
     }
 
@@ -299,7 +301,7 @@ export const grandHotel: BuildingDef = {
       E.add(b, P.egyptianBlue);
       const R = new Bag();
       for (const x of spread(6, 6.6, 22.2)) lounger(R, x, 0.36, cz - 3.5, Math.PI);
-      R.add(b, P.whitewash);
+      b.loose(() => R.add(b, P.whitewash));
       for (const x of [8.2, 14.4, 20.6]) shade(b, [x, 0.36, cz - 3.7], 1.2, P.whitewash);
       const A = new Bag();
       for (const y of [F1 + 0.2, F2 + 0.1]) for (const x of spread(9, -15.2, 19.6)) if (x < 19) A.box(BF, x - 0.4, x + 0.4, y, y + 0.55, 0.05, 0.36, true);

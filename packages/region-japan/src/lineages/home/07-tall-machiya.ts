@@ -83,7 +83,7 @@ export const tallMachiya: BuildingDef = {
       b.lattice(f1, 1.68, wood, { at: [X(0.16 + f1 / 2), 0.51, FRONT + 0.08], facing: '+z', preset: 'koshi', cells: [Math.round(f1 / (L.style === 2 ? 0.13 : 0.2)), 1], bar: 0.035 });
       if (L.style === 0) b.lattice(f1, 1.68, wood, { at: [X(room - 0.12 - f1 / 2), 0.51, FRONT - 0.02], facing: '+z', pattern: 'grid', cells: [4, 3], bar: 0.035, backing: P.windowDark });
       doorway(b, lx, FRONT, LW - 0.3, 2.18, wood, { side: s, leaf: 'glass' });
-      b.noren(LW - 0.32, 0.7, [P.norenBrown, P.norenIndigo, P.norenIndigo][L.style], { at: [lx, 1.48, FRONT + 0.05], facing: '+z', crest: (['bars', 'dot', 'ring'] as const)[L.style] });
+      b.loose(() => b.noren(LW - 0.32, 0.7, [P.norenBrown, P.norenIndigo, P.norenIndigo][L.style], { at: [lx, 1.48, FRONT + 0.05], facing: '+z', crest: (['bars', 'dot', 'ring'] as const)[L.style] }));
       // the lamp in its glass case
       const px = X(room);
       b.box(0.04, 0.04, 0.42, P.iron, { at: [px, 2.62, FRONT + 0.23], jitter: false });

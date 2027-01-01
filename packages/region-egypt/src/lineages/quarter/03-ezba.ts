@@ -125,9 +125,11 @@ export const ezba: BuildingDef = {
       m.pane('+z', sz + 1.68, sx - 0.5, sx + 0.5, 0, 1.75, P.reliefGreen, 0.03);
       m.pane('+z', sz + 1.68, sx - 0.36, sx + 0.36, 0, 1.62, SHADE, 0.045);
       m.pane('+z', sz + 1.68, sx - 0.05, sx + 0.05, 0.75, 0.9, P.windowLit, 0.06);
-      m.rod([sx + 1.4, 2.35, sz + 1.4], [sx + 1.4, 4.7, sz + 1.4], 0.07, P.palmLog);
-      m.face([[sx + 1.4, 4.65, sz + 1.4], [sx + 1.4, 4.1, sz + 1.4], [sx + 2.5, 4.3, sz + 1.6]], [0, 0, 1], P.reliefGreen);
-      m.face([[sx + 1.4, 4.65, sz + 1.4], [sx + 1.4, 4.1, sz + 1.4], [sx + 2.5, 4.3, sz + 1.6]], [0, 0, -1], P.reliefGreen);
+      m.loose(() => m.rod([sx + 1.4, 2.35, sz + 1.4], [sx + 1.4, 4.7, sz + 1.4], 0.07, P.palmLog));
+      m.loose(() => {
+        m.face([[sx + 1.4, 4.65, sz + 1.4], [sx + 1.4, 4.1, sz + 1.4], [sx + 2.5, 4.3, sz + 1.6]], [0, 0, 1], P.reliefGreen);
+        m.face([[sx + 1.4, 4.65, sz + 1.4], [sx + 1.4, 4.1, sz + 1.4], [sx + 2.5, 4.3, sz + 1.6]], [0, 0, -1], P.reliefGreen);
+      });
 
       // the shared ovens, the straw, and what stands about the yard
       m.taper(2.6, 6.4, 0, 0.5, -4.3, -2.2, 0.05, mud);
@@ -136,8 +138,12 @@ export const ezba: BuildingDef = {
       heap(m, 8.6, 0, -8.7, 1.5, 1.5, P.wheatStubble);
       for (let i = 0; i < 6; i++) if (trait(b, `w${i}`) < 0.7) pot(m, 2.4 + (i % 3) * 0.55, 0, -1.7 + Math.floor(i / 3) * 0.55, 0.23, i % 2 ? P.terracotta : P.mudBrickPale);
       const n = maybe(b, 'washing', 0.6) ? 2 : 0;
-      for (let i = 0; i < n; i++) m.rod([-10.5, 0, -6 + i * 4], [-10.5, 1.9, -6 + i * 4], 0.08, P.palmLog);
-      if (n) { m.rod([-10.5, 1.85, -6], [-10.5, 1.85, -2], 0.03, P.reedMat); for (const [z, c] of [[-5.2, 0x4a5a86], [-4.2, P.linenSail], [-3, 0x333038]]) { m.pane('+x', -10.5, z - 0.35, z + 0.35, 0.85, 1.85, c, 0.01); m.pane('-x', -10.5, z - 0.35, z + 0.35, 0.85, 1.85, c, 0.01); } }
+      m.loose(() => {
+        for (let i = 0; i < n; i++) m.rod([-10.5, 0, -6 + i * 4], [-10.5, 1.9, -6 + i * 4], 0.08, P.palmLog);
+      });
+      m.loose(() => {
+        if (n) { m.rod([-10.5, 1.85, -6], [-10.5, 1.85, -2], 0.03, P.reedMat); for (const [z, c] of [[-5.2, 0x4a5a86], [-4.2, P.linenSail], [-3, 0x333038]]) { m.pane('+x', -10.5, z - 0.35, z + 0.35, 0.85, 1.85, c, 0.01); m.pane('-x', -10.5, z - 0.35, z + 0.35, 0.85, 1.85, c, 0.01); } }
+      });
     }));
     b.light([-4.5, Y, 6.8], 1.7, 0xff9a48);
     const bx = maybe(b, 'side', 0.5) ? 1 : -1;

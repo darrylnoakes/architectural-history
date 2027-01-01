@@ -137,14 +137,16 @@ export const boutiqueHotel: BuildingDef = {
       for (const s of [-1, 1]) b.box(gw, 0.04, Math.hypot(sd / 2, 0.6), P.glass, { at: [0, 0.4, s * sd / 4], rot: [s * Math.atan2(0.6, sd / 2), 0, 0], mat: 'glass', jitter: false });
     });
     // the lounge under the glass: low sofas and a table
-    for (const x of [-7.6, -3.6]) {
-      b.box(2.0, 0.42, 0.8, P.cream, { at: [x, BASE, sz + 0.6] });
-      b.box(1.0, 0.4, 0.7, wood, { at: [x, BASE, sz - 0.4] });
-    }
+    b.loose(() => {
+      for (const x of [-7.6, -3.6]) {
+        b.box(2.0, 0.42, 0.8, P.cream, { at: [x, BASE, sz + 0.6] });
+        b.box(1.0, 0.4, 0.7, wood, { at: [x, BASE, sz - 0.4] });
+      }
+    });
     // the open skywell: a stone basin, a tree, potted plants
     b.cyl(0.6, 0.6, P.qingLimestone, { at: [3.4, BASE, sz], segs: 8 });
     b.tree(5.6, { at: [7.6, BASE, sz], kind: 'round' });
-    for (const x of [1.4, 9.8]) b.cyl(0.28, 0.5, P.terracotta, { at: [x, BASE, sz + 1.1], segs: 6 });
+    b.loose(() => { for (const x of [1.4, 9.8]) b.cyl(0.28, 0.5, P.terracotta, { at: [x, BASE, sz + 1.1], segs: 6 }); });
 
     // ---- the new rear range: two storeys, white walls, steel windows to the canal and the skywells
     const rd = ZR - ZB;
@@ -165,31 +167,37 @@ export const boutiqueHotel: BuildingDef = {
     }
 
     // ---- the café on the canal walk: tables, chairs, umbrellas, a counter of planters, warm string lights
-    for (const x of [-9.6, -6.4, -3.2, 0.0, 3.2]) {
-      const z = -7.25 + (x === 0 ? 0.15 : 0);
-      b.cyl(0.42, 0.05, P.white, { at: [x, 0.72, z], segs: 8 });
-      b.cyl(0.05, 0.72, P.steel, { at: [x, 0, z], segs: 4 });
-      for (const s of [-1, 1]) b.box(0.42, 0.45, 0.42, P.lacquerBrown, { at: [x + s * 0.7, 0, z] });
-      b.cyl(0.03, 2.3, P.steel, { at: [x, 0.77, z], segs: 4 });
-      b.cone(1.25, 0.45, P.cream, { at: [x, 2.65, z], segs: 8 });
-    }
+    b.loose(() => {
+      for (const x of [-9.6, -6.4, -3.2, 0.0, 3.2]) {
+        const z = -7.25 + (x === 0 ? 0.15 : 0);
+        b.cyl(0.42, 0.05, P.white, { at: [x, 0.72, z], segs: 8 });
+        b.cyl(0.05, 0.72, P.steel, { at: [x, 0, z], segs: 4 });
+        for (const s of [-1, 1]) b.box(0.42, 0.45, 0.42, P.lacquerBrown, { at: [x + s * 0.7, 0, z] });
+        b.cyl(0.03, 2.3, P.steel, { at: [x, 0.77, z], segs: 4 });
+        b.cone(1.25, 0.45, P.cream, { at: [x, 2.65, z], segs: 8 });
+      }
+    });
     b.box(16.4, 0.5, 0.4, P.greyBrickDark, { at: [-3.0, 0, -6.0] });
-    b.box(16.2, 0.22, 0.3, P.leaf, { at: [-3.0, 0.5, -6.0] });
+    b.lasting(() => { b.box(16.2, 0.22, 0.3, P.leaf, { at: [-3.0, 0.5, -6.0] }); });
     for (const x of spread(10, -10.6, 3.8)) b.box(0.1, 0.1, 0.1, P.windowLit, { at: [x, 2.95 + 0.12 * Math.cos(x * 1.3), -6.0], jitter: false });
     b.light([-3.4, 0, -7.2], 8, 0xffd8a0);
     // a boat for guests tied at the steps
-    b.group({ at: [CANAL.stepX - 5.2, CANAL.water, CANAL.face - 1.1] }, () => {
-      b.box(5.2, 0.45, 1.5, P.tungOilWood, { at: [0, -0.25, 0] });
-      b.box(1.6, 0.08, 1.6, P.cream, { at: [0.4, 0.2, 0] });
+    b.loose(() => {
+      b.group({ at: [CANAL.stepX - 5.2, CANAL.water, CANAL.face - 1.1] }, () => {
+        b.box(5.2, 0.45, 1.5, P.tungOilWood, { at: [0, -0.25, 0] });
+        b.box(1.6, 0.08, 1.6, P.cream, { at: [0.4, 0.2, 0] });
+      });
     });
 
     // ---- the lane: a bicycle against the wall, potted bamboo by the gate
     bicycle(b, [-9.0, 0, ZF + 0.45], 0, P.doorGreen);
-    for (const x of [xsW[1] + 0.4, xsW[2] + 0.2]) {
-      b.cyl(0.32, 0.6, P.greyBrickDark, { at: [x, 0, ZF + 0.5], segs: 6 });
-      for (const d of [-0.1, 0.1]) b.beam([x + d, 0.6, ZF + 0.5], [x + d * 3, 2.4, ZF + 0.5], 0.04, 0.04, P.bamboo);
-      b.blob(0.4, P.leaf, { at: [x, 2.2, ZF + 0.5], stretch: [1, 1.6, 1] });
-    }
+    b.loose(() => {
+      for (const x of [xsW[1] + 0.4, xsW[2] + 0.2]) {
+        b.cyl(0.32, 0.6, P.greyBrickDark, { at: [x, 0, ZF + 0.5], segs: 6 });
+        for (const d of [-0.1, 0.1]) b.beam([x + d, 0.6, ZF + 0.5], [x + d * 3, 2.4, ZF + 0.5], 0.04, 0.04, P.bamboo);
+        b.blob(0.4, P.leaf, { at: [x, 2.2, ZF + 0.5], stretch: [1, 1.6, 1] });
+      }
+    });
 
     b.collider(W, ZF - ZB, { at: [0, 0, (ZF + ZB) / 2] });
   },
