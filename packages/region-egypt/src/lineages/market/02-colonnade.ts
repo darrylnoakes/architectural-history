@@ -45,7 +45,6 @@ export const colonnade: BuildingDef = {
     { year: 550, note: 'By about 550 lean-to booths of boards and mats fill the spaces between the columns, one bay has fallen and lies where it fell, and carts and beasts use what is left of the paving. The same happened in many cities of the empire.' },
   ],
   build(b) {
-    b.noCollide();
     const late = b.since(550);
     const stone = P.thebanLimestone, plaster = P.stuccoIvory, mud = P.mudPlasterNile;
     // ---- paving: big slabs, a gutter down each side, the walks raised one step

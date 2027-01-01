@@ -82,7 +82,6 @@ export const shopStreet: BuildingDef = {
     { year: 2005, note: 'By 2005 the cinema is a wedding hall with a tiled front and strings of lights. Dishes, tanks and air conditioners have settled on the old block.' },
   ],
   build(b) {
-    b.noCollide();
     const cin = b.since(1938), coop = b.since(1962), late = b.since(2005);
     const x1 = cin ? CX : X, n = cin ? 3 : 5;
     const wall = mix(P.khedivalOchre, P.stuccoIvory, late ? 0.2 : 0.38), trim = late ? tint(P.stuccoIvory, -0.06) : P.stuccoIvory;

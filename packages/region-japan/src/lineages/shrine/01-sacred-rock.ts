@@ -98,6 +98,5 @@ export const sacredRock: BuildingDef = {
 
     // ---- a trodden path up from the fields
     for (const [x, z, w, d, r] of [[1.5, 23.5, 2, 13, 0.08], [-0.2, 12, 1.9, 11, 0.24], [-3.6, 1.8, 1.8, 11.5, 0.42]] as const) b.box(w, 0.03 + r * 0.02, d, mix(P.earth, P.gravel, 0.3), { at: [x, 0, z], rotY: r, ...Q });
-    b.noCollide();
   },
 };

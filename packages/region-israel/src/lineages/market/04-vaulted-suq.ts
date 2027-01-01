@@ -60,7 +60,6 @@ export const vaultedSuq: BuildingDef = {
     { year: 1958, note: 'In July 1948 Israeli forces took the town, and on the army’s order most of its Arab inhabitants, the shopkeepers among them, were expelled eastwards. The model supposes that immigrants, many of whom came to the town from Bulgaria and North Africa, and some of the Arab families who had stayed kept shop here afterwards. In the 1950s the authorities declared much of the old town unsafe and pulled it down, and the three bays at the back went with it (the year stands for the decade). Stalls under tin awnings fill the space.' },
   ],
   build(b) {
-    b.noCollide();
     const iron = b.since(1880), quake = b.since(1927), cleared = b.since(1958), cut = b.cutaway;
     const stone = P.mizziLimestone, plaster = P.vaultPlaster;
     const ground = mix(P.hamraSoil, P.wadiGravel, 0.8);

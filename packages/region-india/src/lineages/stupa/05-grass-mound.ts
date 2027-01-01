@@ -199,8 +199,8 @@ export const grassMound: BuildingDef = {
         b.box(4.0, 0.14, 3.7, P.rccGrey, { at: [0, 2.6, 0.1], jitter: false });
         b.panel(0.85, 1.95, P.doorGreen, { at: [-0.7, 0, 1.5], jitter: false });
         b.window(0.8, 0.8, { at: [0.8, 1.1, 1.5], frame: P.doorGreen });
-        b.collider(3.4, 3, { at: [-21.5, 0, 30.4] });
       });
+      b.collider(3.4, 3, { at: [-21.5, 0, 30.4] }); // outside the group: colliders do not follow it
       handPump(b, [-17.8, 0, 31], 0.4);
     }
     // the slopes can be climbed
@@ -208,7 +208,9 @@ export const grassMound: BuildingDef = {
       const r = 14.6 - 11.5 * inverse(y / 4.7);
       b.deck(r * 1.6, r * 1.6, y, { at: [0, 0, SZ] });
     }
-    b.noCollide();
+    // the mound stops nobody. From 1960 the hut does: its collider is the only one declared, which already
+    // replaces the bounding box, and noCollide() would throw it away with the rest
+    if (!kept) b.noCollide();
   },
 };
 

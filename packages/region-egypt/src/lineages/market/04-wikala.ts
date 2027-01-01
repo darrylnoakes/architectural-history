@@ -38,7 +38,6 @@ export const wikala: BuildingDef = {
     { year: 2021, note: 'Repaired and opened to visitors in 2021, as at Esna. The brick is cleaned, the gallery is made good, and the stores hold craft stalls.' },
   ],
   build(b) {
-    b.noCollide();
     const coffee = b.since(1890) && !b.since(1970), wreck = b.since(1970) && !b.since(2021), now = b.since(2021);
     const old = !b.since(1970);
     const brick = now ? tint(mix(P.romanBrickEgypt, P.mudBrickPale, 0.22), 0.06) : wreck ? mix(P.romanBrickEgypt, P.mudBrickEgypt, 0.4) : tint(mix(P.romanBrickEgypt, P.mudBrickPale, 0.22), 0.01);

@@ -29,7 +29,6 @@ export const shopRows: BuildingDef = {
   ],
   modelledOn: 'Generic, after the market street of the caliph Hisham excavated at Beth Shean (738, destroyed in the earthquake of 749), at a smaller scale',
   build(b) {
-    b.noCollide();
     const stone = P.mizziLimestone, pl = b.pick([P.limePlasterLevant, tint(P.limePlasterLevant, -0.025)]), roofC = tint(P.vaultPlaster, -0.03), cut = b.cutaway;
     const earth = tint(P.hamraSoil, 0.09);
     floors(b, [[-XY, XY, Z0, 14.4], [-6, 6, -19, Z0], [-X1, X1, 14.4, 18]], 0.03, mix(earth, P.wadiGravel, 0.72));

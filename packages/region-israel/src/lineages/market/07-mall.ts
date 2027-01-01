@@ -28,7 +28,6 @@ export const mall: BuildingDef = {
     { year: 2018, note: 'About 2018 a floor of offices is added on the roof, and solar panels cover what is left of it. Building upwards is the cheapest way to get more from land in the crowded centre of the country.' },
   ],
   build(b) {
-    b.noCollide();
     const up = b.since(2018);
     const cream = P.shikunPlaster, panel = tint(P.shikunPlaster, 0.09), glass = P.windowDark, steel = P.steel;
     // ---- ground

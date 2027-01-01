@@ -32,7 +32,6 @@ export const columnStreet: BuildingDef = {
     { year: 550, note: 'By about 550 shopkeepers have walled up the spaces between half the columns and moved their counters out to the roadway. The same thing happened in many cities of the East under Byzantine rule, and imperial laws to limit it are known. The street is on its way to becoming a lane.' },
   ],
   build(b) {
-    b.noCollide();
     const late = b.since(550), cut = b.cutaway;
     const stone = P.melekeLimestone, wall = b.pick([P.limePlasterLevant, tint(P.limePlasterLevant, -0.02)]), tile = P.romanTile, slab = tint(P.mizziLimestone, -0.04);
 

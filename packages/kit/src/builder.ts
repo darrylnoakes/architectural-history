@@ -1091,7 +1091,10 @@ export class Builder {
     return this;
   }
 
-  /** Nothing here blocks walkers (open stalls, a ford, a ruin). */
+  /**
+   * Nothing here blocks walkers (open stalls, a ford, a ruin). This also throws away every collider()
+   * the build declares, so do not call both: declaring one collider already replaces the bounding box.
+   */
   noCollide(): this {
     this._noCollide = true;
     return this;

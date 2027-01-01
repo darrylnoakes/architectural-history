@@ -92,7 +92,6 @@ export const coveredSuq: BuildingDef = {
     { year: 1400, note: 'By about 1400 half the shops are shut and part of the matting has not been replaced. Plague had returned again and again since 1348, and the pilgrims and spice merchants no longer came by this road.' },
   ],
   build(b) {
-    b.noCollide();
     const thin = b.since(1400);
     const mud = P.mudPlasterNile, br = P.mudBrickEgypt, fired = mix(P.romanBrickEgypt, P.mudBrickEgypt, 0.3);
     const cut = b.cutaway;

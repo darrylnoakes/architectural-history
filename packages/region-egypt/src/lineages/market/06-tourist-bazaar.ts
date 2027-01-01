@@ -94,7 +94,6 @@ export const touristBazaar: BuildingDef = {
     { year: 2018, note: 'By 2018 a wide canopy of steel and cloth shades the aisle, paid for as part of a new visitor entrance. Several booths are shut for want of trade.' },
   ],
   build(b) {
-    b.noCollide();
     const nu = b.since(2018);
     const block = 0xcdb48c, con = P.concrete;
     // ---- ground: asphalt for the coaches, paving in the aisle

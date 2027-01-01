@@ -45,7 +45,6 @@ export const marketHall: BuildingDef = {
     { year: 1990, note: 'By about 1990 the market has spilled out into the street under a tin canopy, with cheap clothes and housewares beside the vegetables. Weekly shopping has gone to the supermarket.' },
   ],
   build(b) {
-    b.noCollide();
     const rail = b.since(1950), tin = b.since(1990), cut = b.cutaway;
     const wall = P.whiteCityCream, green = P.doorGreenLevant, conc = tint(wall, -0.05), tile = P.tileWhite;
     // ---- ground: pavement round the hall, a yard behind

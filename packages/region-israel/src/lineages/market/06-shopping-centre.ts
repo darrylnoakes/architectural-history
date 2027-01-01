@@ -33,7 +33,6 @@ export const shoppingCentre: BuildingDef = {
     { year: 2015, note: 'About 2015 the town repaves the square and puts a playground under a shade sail. The flower bed and the telephone booth go; the canopy stays.' },
   ],
   build(b) {
-    b.noCollide();
     const shut = b.since(1985), sail = b.since(2015);
     const wall = P.shikunPlaster, conc = P.concrete, slab = tint(P.concreteWhite, -0.03);
     const paint = [0x5f8a9c, 0xb9704a, 0x7d9a6a, 0xc9a24a, 0x8a6a7a];
