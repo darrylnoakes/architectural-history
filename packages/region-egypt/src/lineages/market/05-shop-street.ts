@@ -21,7 +21,7 @@ function goods(b: Builder, i: number, x: number, coop: boolean, late: boolean): 
     flats(b, ys.map((v): [number, number, number, number] => [0, v - 0.05, 5.8, 0.05]), P.cedarMast, [x, y, ZR], '+z', 0.1);
     cols.forEach((c, k) => flats(b, ys.flatMap((v, j) => Array.from({ length: 4 }, (_, m): [number, number, number, number] => [-2.6 + ((m * cols.length + k + j) % (cols.length * 4)) * (5.2 / (cols.length * 4 - 1)), v, 5.2 / (cols.length * 4) * 0.8, h * (0.75 + ((k + j) % 3) * 0.12)])), c, [x, y, ZR], '+z', 0.12));
   };
-  const counter = (c: number, z = 2.8) => { boxes(b, [[x - 2.4, x + 1.2, y, y + 0.95, z - 0.35, z + 0.35]], c); boxes(b, [[x - 2.5, x + 1.3, y + 0.95, y + 1.02, z - 0.4, z + 0.4]], P.marble); };
+  const counter = (c: number, z = 2.8) => { boxes(b, [[x - 2.4, x + 1.2, y, y + 0.95, z - 0.35, z + 0.35]], c); boxes(b, [[x - 2.5, x + 1.3, y + 0.95, y + 1.02, z - 0.4, z + 0.4]], P.marble); b.collider(3.8, 0.8, { at: [x - 0.6, 0, z] }); };
   if (i === 0 && coop) { // everything the same, in heaps
     counter(P.doorTurquoise);
     shelves([1.2, 1.9, 2.6], [P.linenSail, P.white, P.linenSail], 0.45);
@@ -102,6 +102,7 @@ export const shopStreet: BuildingDef = {
     for (const s of cin ? [-1] : [-1, 1]) {
       const f = s > 0 ? '+x' : '-x';
       boxes(b, [[s > 0 ? X - 0.45 : -X, s > 0 ? X : -X + 0.45, 0, G, ZR, ZF - 0.01]], wall);
+      b.collider(0.53, ZF - ZR, { at: [s * (X - 0.265), 0, (ZF + ZR) / 2] }); // the end wall, with the half pier of the front
       flats(b, [[0, 0, ZF - ZB, G]], wall, [s * X, 0, (ZF + ZB) / 2], f, 0.01);
       flats(b, [[0, G - 0.12, ZF - ZB, 0.24], [0, H - 0.3, ZF - ZB, 0.3], [0, PY, ZF - ZB, 0.7]], trim, [s * X, 0, (ZF + ZB) / 2], f, 0.05);
       const ws: [number, number, number, number][] = [-4.4, 0, 4.4].map((u) => [u, 5.5, 1.0, 1.9]);
@@ -126,6 +127,10 @@ export const shopStreet: BuildingDef = {
       const p: number[] = [], a = W / 2 - 0.12;
       for (const s of [-a, a]) p.push(x + s, 0, ZF - 0.4, x + s, 0, ZR, x + s, G, ZR, x + s, 0, ZF - 0.4, x + s, G, ZR, x + s, G, ZF - 0.4);
       mesh(b, p, tint(SHADE, 0.12));
+      // the pier between the two arches; the pier and the wall towards the next shop
+      b.collider(0.74, 0.45, { at: [x, 0, ZF - 0.225] });
+      if (i < n - 1) { b.collider(1.06, 0.45, { at: [x + W / 2, 0, ZF - 0.225] }); b.collider(0.24, ZF - ZR, { at: [x + W / 2, 0, (ZF + ZR) / 2] }); }
+      else if (cin) b.collider(0.53, 0.45, { at: [CX - 0.265, 0, ZF - 0.225] });
       flats(b, [[0, 0, W, G]], tint(SHADE, 0.05), [x, 0, ZR], '+z', 0.04);
       goods(b, i, x, coop, late);
       // a lamp in each shop
@@ -169,7 +174,11 @@ export const shopStreet: BuildingDef = {
     boxes(b, [[-X, x1, G - 0.1, G + 0.06, ZB - 1.5, ZB], ...Array.from({ length: n * 2 + 1 }, (_, i): Box6 => { const c = -X + 0.1 + (i * (w - 0.2)) / (n * 2); return [c - 0.06, c + 0.06, 0, G - 0.1, ZB - 1.45, ZB - 1.33]; })], P.cedarMast);
     boxes(b, [[-X + 1.6, x1, G + 0.95, G + 1.02, ZB - 1.46, ZB - 1.38], ...Array.from({ length: Math.round(w / 1.8) - 1 }, (_, i): Box6 => { const c = -X + 1.7 + i * 1.8; return [c - 0.03, c + 0.03, G + 0.06, G + 0.95, ZB - 1.45, ZB - 1.39]; })], P.cedarMast);
     b.stairs(1.2, G + 0.06, 5.2, 14, P.cliffLimestone, { at: [-X + 5.8, 0, ZB - 2.2], rotY: Math.PI / 2, ...Q });
+    b.collider(5.2, 1.2, { at: [-X + 5.8, 0, ZB - 2.2] });
     boxes(b, [[-X, -X + 0.3, 0, 2.2, -12.7, ZB], [X - 0.3, X, 0, 2.2, -12.7, ZB], [-X, -2, 0, 2.2, -12.7, -12.4], [0.4, X, 0, 2.2, -12.7, -12.4]], tint(P.mudBrickEgypt, 0.05));
+    // the yard walls, open at the back gate
+    for (const s of [-1, 1]) b.collider(0.3, ZB + 12.7, { at: [s * (X - 0.15), 0, (ZB - 12.7) / 2] });
+    b.collider(X - 2, 0.3, { at: [-(X + 2) / 2, 0, -12.55] }); b.collider(X - 0.4, 0.3, { at: [(X + 0.4) / 2, 0, -12.55] });
     jarRow(b, -7.6, -6.2, 3, 0, -9.3, 0.9, 0xb58560);
     b.group({ at: [-8, 0, -11.4] }, () => hangings(b, -2.6, 2.6, 1.9, 0, [P.linenSail, P.white, P.doorTurquoise, P.linenSail, P.reliefRed], 0.9)); poles(b, [[-10.7, 0, -11.4, 1.95], [-5.3, 0, -11.4, 1.95]]);
     heap(b, [2.2, 0, -10.8], 0.9, P.wheatStubble, 0.6);
@@ -197,10 +206,11 @@ export const shopStreet: BuildingDef = {
     } else {
       lamp(b, 'modern', [-17.4, 0, 9.3], 0);
       utilityPole(b, late ? 'concrete' : 'timber', [3.4, 0, 9.3], 0, { h: 8, lamp: true });
+      b.collider(0.35, 0.35, { at: [3.4, 0, 9.3] });
       for (const x of [-17.0, 3.4]) b.light([x, 0, 10], 4.2, late ? 0xfff0d8 : 0xffdca8);
-      if (!coop) { car(b, 'thirties', 0x23262b, [9.8, 0, 11.0], Math.PI / 2); donkey(b, [-10.4, 0, 10.8], 1.3, { panniers: true }); }
-      else if (!late) { car(b, 'sixties', 0x9db3a8, [-4.6, 0, 11.0], Math.PI / 2); folk([[-16.4, 6.6, 0x3a3430, 0x3a3430], [-15.8, 7.2, P.linenSail, P.white], [-15.2, 7.8, 0x5f7f9a, 0x2b2320]]); }
-      else { car(b, 'modern', P.white, [-6.6, 0, 11.0], Math.PI / 2); tukTuk(b, [0.6, 0, 10.8], Math.PI / 2); }
+      if (!coop) { car(b, 'thirties', 0x23262b, [9.8, 0, 11.0], Math.PI / 2); b.collider(4.1, 1.9, { at: [9.8, 0, 11.0] }); donkey(b, [-10.4, 0, 10.8], 1.3, { panniers: true }); }
+      else if (!late) { car(b, 'sixties', 0x9db3a8, [-4.6, 0, 11.0], Math.PI / 2); b.collider(4.0, 1.5, { at: [-4.6, 0, 11.0] }); folk([[-16.4, 6.6, 0x3a3430, 0x3a3430], [-15.8, 7.2, P.linenSail, P.white], [-15.2, 7.8, 0x5f7f9a, 0x2b2320]]); }
+      else { car(b, 'modern', P.white, [-6.6, 0, 11.0], Math.PI / 2); b.collider(4.2, 1.75, { at: [-6.6, 0, 11.0] }); tukTuk(b, [0.6, 0, 10.8], Math.PI / 2); b.collider(2.6, 1.3, { at: [0.6, 0, 10.8] }); }
       folk(late ? [[-13.6, 7.4, 0x5b4f6b, P.reliefRed], [-5.4, 7.2, P.linenSail, P.white], [-4.6, 7.4, 0x3e5670, 0x2b2320]] : [[-13.4, 7.2, 0x4a4038, P.reliefRed], [-5.6, 7.4, 0x3a3430, 0x3a3430], [-4.4, 7.0, P.linenSail, P.white]]);
     }
     b.collider(w, ZR - ZB + 0.4, { at: [m, 0, (ZR + ZB) / 2] });

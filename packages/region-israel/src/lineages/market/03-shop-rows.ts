@@ -61,6 +61,7 @@ export const shopRows: BuildingDef = {
       });
       b.collider(X1 - L, Z1 - Z0, { at: [x((L + X1) / 2), 0, (Z0 + Z1) / 2] });
         boxes(b, [[...sp(L + 0.9, X1 - 2.2), 0, H, Z1, 15.75]], pl);
+      b.collider(X1 - L - 3.1, 1.35, { at: [x((L + X1 - 1.3) / 2), 0, Z1 + 0.675] }); // the wall between the row and the gate
       // awnings on poles
       zs.forEach((z, i) => {
         if ([1, 4, 6].includes(i + (s > 0 ? 1 : 0))) b.group({ at: [x(L), 0, z], rotY: (-s * Math.PI) / 2 }, () => awning(b, -1.35, 1.35, 0, 3.35, 1.45, 2.75, [P.linenSail, 0xa86a4a, 0x7f9a86][i % 3], { stripe: i % 2 ? P.linenSail : undefined, posts: 0.06 }));
@@ -76,6 +77,7 @@ export const shopRows: BuildingDef = {
     });
     // a stair to the terrace from the left yard
     b.stairs(1.1, H, 5.6, 14, stone, { at: [-X1 - 0.56, 0, -5.4] });
+    b.collider(1.1, 4.4, { at: [-X1 - 0.56, 0, -6] }); // all but the lowest steps
 
     // ---- left yard: figs drying on mats, soap cakes stacked to dry, oil jars
     floors(b, [[-13.2, -9.4, 9.6, 12.8], [-13.2, -9.4, 5.6, 8.8]], 0.05, P.rushMat);
@@ -86,6 +88,7 @@ export const shopRows: BuildingDef = {
     // ---- right yard: a glass furnace and cotton bales
     b.dome(1.15, tint(P.mudBrickCanaan, -0.04), { at: [11.2, 0.55, 6.4], segs: 9, ...Q });
     b.cyl(1.25, 0.6, P.mudBrickCanaan, { at: [11.2, 0.03, 6.4], segs: 9, ...Q });
+    b.collider(2.3, 2.3, { at: [11.2, 0, 6.4] });
     b.cyl(0.24, 0.5, tint(P.mudBrickCanaan, -0.1), { at: [11.2, 1.6, 6.4], segs: 6, ...Q });
     flats(b, [[0, 0.62, 0.4, 0.4]], P.windowLit, [11.2, 0, 7.5], '+z', 0.07);
     flats(b, [[0, 0.62, 0.4, 0.4]], P.windowLit, [10.1, 0, 6.4], '-x', 0.09);
@@ -107,6 +110,7 @@ export const shopRows: BuildingDef = {
       strokes(b, 1.0, 1.0, P.mosaicOchre, [s * 2.75, 3.32, gz + 0.06], '+z', 'gate' + s, { off: 0.06 });
       b.collider(3.6, 1.7, { at: [s * 3.6, 0, gz - 0.85] });
       b.box(0.1, 3.0, 1.7, P.cedarBeam, { at: [s * 1.72, 0.06, gz - 2.55], ...Q });
+      b.collider(0.1, 1.7, { at: [s * 1.72, 0, gz - 2.55] }); // the gate leaf, folded back
       b.box(0.16, 0.26, 0.16, P.windowLit, { at: [s * 2.1, 2.7, gz + 0.2], ...Q });
     });
     b.light([0, 0, gz + 1.2], 4, 0xff9a48);

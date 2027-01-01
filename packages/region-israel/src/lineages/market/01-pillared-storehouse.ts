@@ -75,6 +75,7 @@ export const pillaredStorehouse: BuildingDef = {
       const run = D - T * 2;
       b.sym((s) => {
         b.pillarRow(run, 2.75, tint(P.mizziLimestone, -0.03), { at: [cx + s * PX, 0.05, ZC], axis: 'z', n: 9, size: 0.5, between: 'troughs', gaps: [0, 3, 7], lintel: cut ? 'none' : 'timber', seed: seed + 4 + s });
+        for (let i = 0; i < 9; i++) b.collider(0.5, 0.5, { at: [cx + s * PX, 0, ZC - run / 2 + 0.25 + (i * (run - 0.5)) / 8] }); // the pillars; the troughs are low
         b.ashlar(2.75, run, 0, stone, { at: [cx + s * (PX + 1.65), 0.07, ZC + run / 2], rot: [-Math.PI / 2, 0, 0], manner: 'rubble', course: 0.6, stone: 0.6, stones: 48 });
       });
       const J = 0xb08a68;

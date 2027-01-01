@@ -141,14 +141,18 @@ export const marketHall: BuildingDef = {
     leaves(b, 1.7, 2.3, P.whiteCityPlaster, [-6.6, 0.05, -11.9], '+z', 0.06);
     flats(b, [[-1.8, 2.5, 0.8, 0.5], [1.4, 2.5, 0.8, 0.5]], P.windowDark, [-9.5, 0, -16.5], '-z', 0.03);
     boxes(b, [[-12.6, -10.8, 0.05, 1.3, -11.8, -11.0]], P.steel);
+    b.collider(1.8, 0.8, { at: [-11.7, 0, -11.4] }); // the compressor
     b.collider(9.4, 4.6, { at: [-9.5, 0, -14.2] });
     boxes(b, [[-4.6, 8.4, 0, 1.9, -16.7, -16.4], [13.4, 19.7, 0, 1.9, -16.7, -16.4], [19.4, 19.7, 0, 1.9, -16.4, -10.6]], tint(wall, -0.04));
     b.collider(13, 0.3, { at: [1.9, 0, -16.5] }); b.collider(6.3, 0.3, { at: [16.5, 0, -16.5] });
+    b.collider(0.3, 5.8, { at: [19.55, 0, -13.5] });
     lorry(b, 4.0, -13.6, 0, 0x4f6a5c, P.stockadeTimber);
+    b.collider(5.6, 1.9, { at: [4.1, 0, -13.6] });
     // a two-wheeled cart resting on its shafts, and the beast that drew it
     boxes(b, [[13.6, 16.0, 0.75, 0.86, -14.6, -13.2], [13.6, 16.0, 0.86, 1.25, -14.6, -14.52], [13.6, 16.0, 0.86, 1.25, -13.28, -13.2]], P.stockadeTimber);
     for (const z of [-14.75, -13.05]) b.log(0.62, 0.1, P.cedarBeam, { at: [14.8, 0.02, z], axis: 'z', segs: 10, ...Q });
     for (const z of [-14.4, -13.4]) b.beam([13.6, 0.8, z], [11.9, 0.1, z], 0.08, 0.08, P.cedarBeam, Q);
+    b.collider(2.4, 1.9, { at: [14.8, 0, -13.9] }); // the cart's bed and wheels; the shafts lie low
     donkey(b, [17.4, 0.03, -13.8], 1.2);
     boxes(b, [[-3.6, -2.7, 0.03, 0.4, -12.2, -11.5], [-3.5, -2.6, 0.4, 0.77, -12.15, -11.5], [-2.5, -1.6, 0.03, 0.4, -12.2, -11.5]], P.stockadeTimber);
     sack(b, [-1.0, 0.03, -11.9], tint(P.linenSail, -0.1)); sack(b, [-0.3, 0.03, -12.0], tint(P.linenSail, -0.13), 1);
@@ -169,6 +173,7 @@ export const marketHall: BuildingDef = {
       for (let i = 0; i < 5; i++) {
         const x = cx0 + 2.6 + i * 5.08;
         boxes(b, [[x - 1.4, x + 1.4, 0.7, 0.78, 13.4, 14.4], [x - 1.35, x - 1.25, 0.04, 0.7, 13.5, 14.3], [x + 1.25, x + 1.35, 0.04, 0.7, 13.5, 14.3]], P.steel);
+        b.collider(2.8, 1, { at: [x, 0, 13.9] });
         goods(b, i % 2 ? 'cotton' : 'fruit', [x, 0, 13.9], '+z', 0.78, i);
         if (i % 2 === 0) flats(b, [[0, 0, 1.4, 0.07]], P.windowLit, [x, 2.95, 14.4], '+z', 0);
         if (i < 4) person(b, [x + 2.3, 0.04, 13.4 + (i % 2) * 1.4], [0x3c5a80, 0x9b2f2b, 0x5b6066, 0xc9a24a][i], { head: 0x3b2c22 });

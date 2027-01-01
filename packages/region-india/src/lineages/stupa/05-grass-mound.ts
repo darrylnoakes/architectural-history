@@ -188,6 +188,11 @@ export const grassMound: BuildingDef = {
       }
       Q.put(b, P.concrete, { jitter: false });
       R.put(b, P.steel, { jitter: false });
+      // the fence keeps people out except at the gap in the front
+      b.sym((s) => b.collider(0.3, 70, { at: [s * 29, 0, -0.1] }));
+      b.collider(58, 0.3, { at: [0, 0, -34.8] });
+      b.collider(25.8, 0.3, { at: [-16.1, 0, 34.8] });
+      b.collider(25.6, 0.3, { at: [16.2, 0, 34.8] });
       b.sym((s) => b.cyl(0.05, 2.1, P.iron, { at: [-6 + s * 0.9, 0, 33.4], segs: 5, jitter: false }));
       b.box(2.3, 1.3, 0.06, 0x2b5a9c, { at: [-6, 0.95, 33.45], jitter: false });
       // the notice is a block of pale strokes, not writing
@@ -208,8 +213,8 @@ export const grassMound: BuildingDef = {
       const r = 14.6 - 11.5 * inverse(y / 4.7);
       b.deck(r * 1.6, r * 1.6, y, { at: [0, 0, SZ] });
     }
-    // the mound stops nobody. From 1960 the hut does: its collider is the only one declared, which already
-    // replaces the bounding box, and noCollide() would throw it away with the rest
+    // the mound stops nobody. From 1960 the fence and the hut do: declaring their colliders already replaces
+    // the bounding box, and noCollide() would throw them away with the rest
     if (!kept) b.noCollide();
   },
 };
