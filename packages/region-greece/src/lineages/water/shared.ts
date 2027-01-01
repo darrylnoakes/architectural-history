@@ -291,14 +291,16 @@ export function springRock(b: Builder, o: { open: boolean; walls: 'four' | 'six'
   }
   B.put(b, o.screen === 'ionic' ? P.stucco : POROS);
   F.put(b, tint(P.porosStone, -0.06));
-  C.put(b, ROCK);
-  M.put(b, MARL);
-  S.put(b, tint(ROCK, -0.08));
+  b.solid(() => {
+    C.put(b, ROCK);
+    M.put(b, MARL);
+    S.put(b, tint(ROCK, -0.08));
+  });
   W.put(b, PLASTER);
   D.put(b, tint(P.cisternPlaster, -0.3));
-  T.put(b, o.top === 'paved' ? tint(P.wadiGravel, -0.02) : mix(P.summerGrass, P.bathaScrub, 0.45));
+  b.solid(() => T.put(b, o.top === 'paved' ? tint(P.wadiGravel, -0.02) : mix(P.summerGrass, P.bathaScrub, 0.45)));
   // rocks fallen from the shelf
-  for (const [x, z, r] of [[9.4, -3.9, 0.5], [12.6, -4.6, 0.7], [-9.9, -3.9, 0.6], [-13.4, -5.4, 0.55]] as const) b.blob(r, tint(ROCK, -0.03), { at: [x, r * 0.35, z], stretch: [1.2, 0.8, 1], detail: 0, ...J });
+  for (const [x, z, r] of [[9.4, -3.9, 0.5], [12.6, -4.6, 0.7], [-9.9, -3.9, 0.6], [-13.4, -5.4, 0.55]] as const) b.solid(() => b.blob(r, tint(ROCK, -0.03), { at: [x, r * 0.35, z], stretch: [1.2, 0.8, 1], detail: 0, ...J }));
   // pebbles standing out of the shelf
   const Q = new Bag();
   for (let i = 0; i < 46; i++) {
@@ -306,7 +308,7 @@ export function springRock(b: Builder, o: { open: boolean; walls: 'four' | 'six'
     Q.frame(x, y, ZF + 0.035);
     Q.quad([-r, -r * 0.4, 0], [r * 0.3, -r * 0.8, 0], [r, r * 0.4, 0], [-r * 0.4, r * 0.8, 0]);
   }
-  Q.put(b, tint(P.rubble, 0.05));
+  b.solid(() => Q.put(b, tint(P.rubble, 0.05)));
 
   b.deck(XE * 2, 3, 0.1, { at: [0, 0, -5.6] });
   b.deck(27, 2.6, LEDGE, { at: [0, 0, -14.6] });

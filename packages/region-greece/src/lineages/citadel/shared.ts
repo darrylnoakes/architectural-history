@@ -74,9 +74,11 @@ export function ground(b: Builder, x0: number, x1: number, z0: number, z1: numbe
     const a = p(i, j), c = p(i + 1, j), d = p(i + 1, j + 1), e = p(i, j + 1);
     if ((i + j) % 2) { put(a, e, d); put(a, d, c); } else { put(a, e, c); put(e, d, c); }
   }
-  A.add(b, soft);
-  B.add(b, hard);
-  C.add(b, tint(hard, -0.05));
+  b.solid(() => {
+    A.add(b, soft);
+    B.add(b, hard);
+    C.add(b, tint(hard, -0.05));
+  });
 }
 
 /** A paved way through a list of points [x, y, z], w wide, a little above the ground, and walkable. */
@@ -101,8 +103,10 @@ export function way(b: Builder, pts: Vec3[], w: number, color: number, o: { side
     }
   }
   if (o.sides !== undefined) { const e = L[n - 1], f = R[n - 1]; S.quad(low(f), low(e), e, f); }
-  M.add(b, color);
-  S.add(b, tint(color, -0.08));
+  b.solid(() => {
+    M.add(b, color);
+    S.add(b, tint(color, -0.08));
+  });
 }
 
 // ---------------------------------------------------------------- masonry drawn cheaply: two triangles a stone
@@ -580,7 +584,7 @@ export function castle(b: Builder, o: CastleOpts = {}): void {
     const lip = tint(P.rubble, -0.03), up: Vec3[] = [[-17, 0.05, 19], [-4, 2.1, 19], [2.2, 2.25, 19]];
     way(b, up, 2, P.cobble, { sides: -0.1 });
     way(b, [[2.2, 2.24, 19], [12, 1.1, 19], [20.5, 0.05, 19]], 1.9, SCRUB, { sides: -0.1, deck: false });
-    b.group({ at: [0, 0, 18.02], rotY: Math.PI }, () => skin(b, -4, 4, 0.1, 2, 0, lip, { seed: 44, fill: 0.7 }));
+    b.solid(() => b.group({ at: [0, 0, 18.02], rotY: Math.PI }, () => skin(b, -4, 4, 0.1, 2, 0, lip, { seed: 44, fill: 0.7 })));
     bx(b, -1.6, 1.6, 2.06, 2.26, L1 + 0.3, 18.6, P.oakSilver);
     for (const z of [14.8, 16, 17.2]) bx(b, -1.62, 1.62, 1.86, 2.06, z - 0.12, z + 0.12, P.oakDark);
     b.sym((s) => { b.beam([s * 1.5, 3.1, 14], [s * 1.5, 3.1, 18], 0.09, 0.09, P.oakSilver, Q); for (const z of [14, 18]) bx(b, s * 1.5 - 0.3, s * 1.5 + 0.3, 0, 3.5, z - 0.3, z + 0.3, P.porosStone); });

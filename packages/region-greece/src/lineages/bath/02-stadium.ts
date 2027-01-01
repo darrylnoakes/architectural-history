@@ -71,8 +71,10 @@ export const stadium: BuildingDef = {
       for (let k = 0; k < A.length - 1; k++) (k === A.length - 2 ? out : k % 2 ? top : k < 7 ? ledge : list).push([v(A[k], q), v(A[k], p), v(A[k + 1], p), v(A[k + 1], q)].map((x, j, r) => r[[1, 0, 3, 2][j]]) as [Vec3, Vec3, Vec3, Vec3]);
     }
     // the end faces of the ledges, where they meet the straight banks
-    b.sym((s) => b.extrude(prof(0).map(([x, y]): [number, number] => [s * x, y]), 0.06, dry, { at: [0, 0, Z0], ...Q }));
-    quads(b, list, grass); quads(b, top, tint(grass, 0.03)); quads(b, out, tint(dry, -0.04)); quads(b, ledge, dry);
+    b.solid(() => {
+      b.sym((s) => b.extrude(prof(0).map(([x, y]): [number, number] => [s * x, y]), 0.06, dry, { at: [0, 0, Z0], ...Q }));
+      quads(b, list, grass); quads(b, top, tint(grass, 0.03)); quads(b, out, tint(dry, -0.04)); quads(b, ledge, dry);
+    });
 
     solid(b, 14.5, 22, Z0, 98);
     solid(b, -22, -14.5, Z0, a0 + 0.6);
@@ -138,13 +140,15 @@ export const stadium: BuildingDef = {
       const yAt = (x: number) => (x <= p[1][0] ? ((x - p[0][0]) / (p[1][0] - p[0][0])) * p[1][1] : p[1][1]);
       const g: typeof list = [], X = -TX;
       g.push([[-X, Math.max(yAt(X), 3.1), z1], [-X, Math.max(yAt(X), 3.1), z0], [-p[1][0], p[1][1], z0], [-p[1][0], p[1][1], z1]]);
-      quads(b, g, grass);
-      quads(b, [[[-p[1][0], p[1][1], z1], [-p[1][0], p[1][1], z0], [-22, p[1][1], z0], [-22, p[1][1], z1]]], tint(grass, 0.03));
+      b.solid(() => {
+        quads(b, g, grass);
+        quads(b, [[[-p[1][0], p[1][1], z1], [-p[1][0], p[1][1], z0], [-22, p[1][1], z0], [-22, p[1][1], z1]]], tint(grass, 0.03));
+      });
     };
     over(a0, cut ? TZ : a1);
     if (cut) {
       // the earth seen in section behind the near edge of the vault
-      quads(b, [[[-22, TR + 0.45 + SP, TZ], [TX, TR + 0.45 + SP, TZ], [TX, 3.1, TZ], [-22, 3.1, TZ]], [[-22, 3.1, TZ], [TX, 3.1, TZ], [-p[1][0], p[1][1], TZ], [-22, p[1][1], TZ]]], mix(P.terraRossa, P.rendzinaSoil, 0.6));
+      b.solid(() => quads(b, [[[-22, TR + 0.45 + SP, TZ], [TX, TR + 0.45 + SP, TZ], [TX, 3.1, TZ], [-22, 3.1, TZ]], [[-22, 3.1, TZ], [TX, 3.1, TZ], [-p[1][0], p[1][1], TZ], [-22, p[1][1], TZ]]], mix(P.terraRossa, P.rendzinaSoil, 0.6)));
     }
     // the mouth towards the track, and the plain outer face
     const face = (x: number, h: number, f: '+x' | '-x') => {

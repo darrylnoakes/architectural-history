@@ -152,9 +152,11 @@ export function mound(b: Builder, o: MoundOpts, cut: boolean): V2[] {
     T.quad(at(P2[i], h2[i]), at(P2[j], h2[j]), at(P3[j], h3[j]), at(P3[i], h3[i]));
     T.tri(at(P3[i], h3[i]), at(P3[j], h3[j]), [0, H * 1.06, cz]);
   }
-  R.put(b, rock, { jitter: false });
-  R2.put(b, tint(rock, -0.03), { jitter: false });
-  T.put(b, turf, { jitter: false });
+  b.solid(() => {
+    R.put(b, rock, { jitter: false });
+    R2.put(b, tint(rock, -0.03), { jitter: false });
+    T.put(b, turf, { jitter: false });
+  });
   return P1;
 }
 

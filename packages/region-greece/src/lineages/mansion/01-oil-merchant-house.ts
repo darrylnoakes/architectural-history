@@ -31,7 +31,7 @@ export const oilMerchantHouse: BuildingDef = {
     m.quad([-X, F, -0.2], [X, F, -0.2], [X, F, e], [-X, F, e]);
     m.quad([-X, F, e], [X, F, e], [X - 1.5, 0, g], [-X + 1.5, 0, g]);
     for (const s of [1, -1]) { const a = [s * X, F, e], c = [s * X, 0, e], d = [s * (X - 1.5), 0, g]; s > 0 ? m.tri(a as never, c as never, d as never) : m.tri(a as never, d as never, c as never); }
-    m.add(b, mix(P.terraRossa, P.winterGrass, 0.75));
+    b.solid(() => m.add(b, mix(P.terraRossa, P.winterGrass, 0.75)));
     for (let i = 0; i < 9; i++) b.box(1.7, 0.18, 0.62, tint(stone, i % 2 ? 0.02 : -0.03), { at: [-1.4, (i + 1) * (F / 9.4) - 0.1, g + 0.35 + i * 0.55], jitter: false });
     b.collider(X * 2, zf + 0.2 - e + 1.5, { at: [0, 0, (zf + e) / 2 - 0.6] });
 

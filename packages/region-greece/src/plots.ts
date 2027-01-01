@@ -72,7 +72,7 @@ const pieces: Plot[] = [
   only('theatre', 'roman-theatre', THEATRE.x, THEATRE.z, N, ['roman-theatre'], { since: 20, ruinFor: 164 }),
   only('theatre', 'odeion', THEATRE.x, 110, N, ['odeion'], { since: 95, ruinFor: 250 }),
   // ---- the agora and the forum
-  only('market', 'agora-stalls', 38, 124, S, ['stalls-by-the-spring', 'forum-shops', 'workshop-lane'], { hero: true, ruinFor: 14 }),
+  only('market', 'agora-stalls', 38, 124, S, ['stalls-by-the-spring', 'forum-shops', 'workshop-lane'], { hero: true, ruinFor: 160 }),
   only('market', 'south-stoa', -5, 205.4, N, ['south-stoa'], { since: -300, ruinFor: 330 }),
   only('hall', 'council-hall', -108, 160, E, ['hypostyle-hall'], { since: -460, until: -40 }),
   only('temple', 'podium-temple', -111.2, 160, E, ['podium-temple'], { since: 20, ruinFor: 260 }),
@@ -83,7 +83,7 @@ const pieces: Plot[] = [
   only('bath', 'great-bath', 25.6, 57, W, ['great-bath'], { since: 200, ruinFor: 420 }),
   only('bath', 'late-bath', -62, 178, S, ['late-bath'], { since: 540, ruinFor: 200 }),
   only('inn', 'tavern', -125, 45, S, ['roman-tavern'], { since: 60, ruinFor: 120 }),
-  only('works', 'lamp-works', 137, LANES_E[2] - LANE - 13, S, ['lamp-and-dye-works'], { since: 150, ruinFor: 14 }),
+  only('works', 'lamp-works', 137, LANES_E[2] - LANE - 13, S, ['lamp-and-dye-works'], { since: 150, ruinFor: 150 }),
   only('mansion', 'peristyle-1', -162, 198.9 - LANE - 13, S, ['peristyle-house'], { since: -330, ruinFor: 100 }),
   only('mansion', 'peristyle-2', -186.4, 198.9 - LANE - 13, S, ['peristyle-house'], { since: -330, ruinFor: 100, lag: 0.1 }),
   // ---- the gates
@@ -117,7 +117,7 @@ const pieces: Plot[] = [
   only('church', 'forum-church', -34, 160, W, ['cross-in-square'], { since: 1000, keep: 'cross-in-square', hero: true }),
   only('mansion', 'archon-house', 20, 172, S, ['archon-house'], { since: 1090, ruinFor: 170 }),
   only('bath', 'forum-bath', -5, 172, S, ['byzantine-bath'], { since: 1095, ruinFor: 180 }),
-  only('works', 'glass-and-silk', 78, FORUM_N + 16, N, ['glass-and-silk-yard'], { since: 1080, ruinFor: 14 }),
+  only('works', 'glass-and-silk', 78, FORUM_N + 16, N, ['glass-and-silk-yard'], { since: 1080, ruinFor: 160 }),
   ...([[-64, 160, W], [-82.4, 160, E], [-64, 184.6, W], [-82.4, 184.6, E], [66, 188, S]] as [number, number, number][]).map(([x, z, t], i) => only('quarter', `lane-rooms-${i + 1}`, x, z, t, ['lane-rooms'], { since: 1050, lag: [0.02, 0.2, 0.35, 0.1, 0.5][i], ruinFor: [120, 60, 88, 70, 40][i] })),
   only('church', 'edge-church', 112, -21, W, ['cloisonne-church'], { since: 1130, keep: 'cloisonne-church' }),
   only('church', 'village-church', -352, 180, W, ['moerbeke-church'], { since: 1279, keep: 'moerbeke-church' }),

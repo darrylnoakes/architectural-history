@@ -43,8 +43,10 @@ export const motorwayViaduct: BuildingDef = {
     for (const s of [-1, 1]) {
       // the end of the bank, held by walls of concrete panels
       const y1 = SOFFIT - BEAM - 0.1;
-      b.box(OUT * 2, ROAD - 0.3, E - ZA - 0.6, tint(c, -0.04), { at: [0, 0, s * (ZA + 0.6 + (E - ZA - 0.6) / 2)], jitter: false });
-      b.box(OUT * 2 + 0.1, y1, 1.4, tint(c, -0.01), { at: [0, 0, s * (ZA + 0.7)], jitter: false });
+      b.solid(() => {
+        b.box(OUT * 2, ROAD - 0.3, E - ZA - 0.6, tint(c, -0.04), { at: [0, 0, s * (ZA + 0.6 + (E - ZA - 0.6) / 2)], jitter: false });
+        b.box(OUT * 2 + 0.1, y1, 1.4, tint(c, -0.01), { at: [0, 0, s * (ZA + 0.7)], jitter: false });
+      });
       const J: number[] = [];
       const face = s * (ZA - 0.03);
       for (let j = 1; j < 5; j++) quad(J, [-OUT, j * 1.35, face], [OUT, j * 1.35, face], [OUT, j * 1.35 + 0.05, face], [-OUT, j * 1.35 + 0.05, face]);
@@ -54,14 +56,14 @@ export const motorwayViaduct: BuildingDef = {
         for (let j = 1; j < 6; j++) quad(J, [x, j * 1.35, s * ZA], [x, j * 1.35, s * E], [x, j * 1.35 + 0.05, s * E], [x, j * 1.35 + 0.05, s * ZA]);
         for (const z of [ZA + 2, ZA + 4]) quad(J, [x, 0, s * z], [x, 0, s * z + 0.05], [x, ROAD - 0.4, s * z + 0.05], [x, ROAD - 0.4, s * z]);
       }
-      soup(b, J, tint(c, -0.16));
+      b.solid(() => soup(b, J, tint(c, -0.16)));
       // where the sample is cut: rolled earth between the walls, and the layers of the road on top
       const end = s * (E + 0.02), bands: [number, number, number][] = [[ROAD - 1.0, ROAD - 0.55, P.gravel], [ROAD - 0.55, ROAD - 0.32, tint(P.gravel, -0.1)]];
       for (let j = 0; j < 8; j++) bands.push([j * 0.9, (j + 1) * 0.9, tint(mix(P.terraRossa, P.wadiGravel, 0.62), j % 2 ? 0.02 : -0.02)]);
       for (const [y0, y2, col] of bands) {
         const F: number[] = [];
         quad(F, [-OUT + 0.25, y0, end], [OUT - 0.25, y0, end], [OUT - 0.25, y2, end], [-OUT + 0.25, y2, end]);
-        soup(b, F, col);
+        b.solid(() => soup(b, F, col));
       }
       b.collider(OUT * 2, E - ZA, { at: [0, 0, s * (ZA + (E - ZA) / 2)] });
       for (const k of [-1, 1]) {

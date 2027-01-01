@@ -28,7 +28,7 @@ export const greatTheatre: BuildingDef = {
   ],
   build(b) {
     const c = P.porosStone, cut = b.cutaway, stone = tint(c, 0.04), earth = tint(P.rendzinaSoil, 0.05);
-    b.cavea(10.7, 18, stone, { at: [0, 0, Z0], upper: 11, steps: 29, wedges: 12, bank: { w: 8.4 }, walls: tint(c, -0.03), collide: true, ...Q });
+    b.solid(() => b.cavea(10.7, 18, stone, { at: [0, 0, Z0], upper: 11, steps: 29, wedges: 12, bank: { w: 8.4 }, walls: tint(c, -0.03), collide: true, ...Q }));
     // ---- the floor, its ring and the middle stone
     b.cyl(10, 0.08, earth, { at: [0, 0, Z0], segs: 32, ...Q });
     b.lathe([[9.8, 0.08], [9.8, 0.16], [10.72, 0.16], [10.72, 0]], P.marble, { at: [0, 0, Z0], segs: 32, ...Q });
@@ -83,7 +83,7 @@ export const greatTheatre: BuildingDef = {
 
     // ---- ramps up to the roof of the stage front, and the gateways
     b.sym((k) => {
-      b.extrude([[0, 0], [9.6, 0], [0, PH + 0.08]], 2.4, c, { at: [k * SW, 0, PF + 1.6], rotY: k > 0 ? 0 : Math.PI, ...Q });
+      b.solid(() => b.extrude([[0, 0], [9.6, 0], [0, PH + 0.08]], 2.4, c, { at: [k * SW, 0, PF + 1.6], rotY: k > 0 ? 0 : Math.PI, ...Q }));
       const z = PF + 0.5, posts = [12.6, 16.6, 20.6];
       for (const x of posts) { bx(b, k * x - 0.35, k * x + 0.35, 0, 3.9, z - 0.3, z + 0.35, stone); bx(b, k * x - 0.45, k * x + 0.45, 3.9, 4.15, z - 0.4, z + 0.45, stone); }
       bx(b, k * 12, k * 21.2, 4.15, 4.6, z - 0.32, z + 0.37, stone);

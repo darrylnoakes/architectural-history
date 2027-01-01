@@ -115,7 +115,7 @@ export const citadelCistern: BuildingDef = {
       const [a, c] = [xs[i], xs[i + 1]], low = (x: number) => Math.min(hump(x, z1) - 0.05, crown(x));
       C.quad([a, low(a), z1], [c, low(c), z1], [c, hump(c, z1), z1], [a, hump(a, z1), z1]);
     }
-    G.put(b, EARTH); C.put(b, CUT);
+    b.solid(() => { G.put(b, EARTH); C.put(b, CUT); });
 
     // ---- the citadel wall
     const mouth = { w: A * 2, h: H, shape: 'corbel' as const, color: null, sill: 1.6 };

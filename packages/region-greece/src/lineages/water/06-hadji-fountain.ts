@@ -126,7 +126,7 @@ export const hadjiFountain: BuildingDef = {
     const top = (x: number, k: number): V => { const e = 1 - Math.min(1, Math.abs(x) / 11) ** 2.2; return ([[x, 0.02, -1.5 - Math.abs(x) * 0.09], [x, (1.5 + 0.35 * hash(x, 1)) * e, -3.0], [x, (2.1 + 0.5 * hash(x, 2)) * e, -4.7], [x, (1.2 + 0.4 * hash(x, 3)) * e, -7], [x, 0.02, -9.2]] as V[])[k]; };
     const xs = [-11, -8.4, -6, -3.55, 0, 3.55, 6, 8.4, 11];
     for (let i = 0; i + 1 < xs.length; i++) for (let k = 0; k < 4; k++) { const mid = i === 3 || i === 4, f = (x: number, q: number): V => (mid && q === 0 ? [x, 0, -2.62] : Math.abs(x) === 3.55 && q === 0 ? [x, 0.02, -1.7] : top(x, q)); G.quad(f(xs[i], k), f(xs[i + 1], k), f(xs[i + 1], k + 1), f(xs[i], k + 1)); }
-    G.put(b, mix(P.summerGrass, P.bathaScrub, 0.4));
+    b.solid(() => G.put(b, mix(P.summerGrass, P.bathaScrub, 0.4)));
     for (const [x, y, z, q] of [[-7, 0.7, -3.2, 0.8], [6.6, 0.8, -3.6, 0.7], [8.6, 0.2, -2.6, 0.5], [-4.6, 0.1, -0.9, 0.35], [4.7, 0.1, -0.3, 0.4]] as const) b.blob(q, tint(P.citadelStone, 0.03), { at: [x, y, z], stretch: [1.2, 0.8, 1], detail: 0, ...J });
     b.tree(9.5, { at: [-7.2, 0, 0.6], color: mix(P.leaf, P.oliveLeaf, 0.15) });
     for (const [x, y, z] of [[2.2, 1.7, -5], [-2, 1.8, -5.2], [7.4, 0.8, -5]] as const) b.tree(0.8, { kind: 'bush', at: [x, y, z], color: P.bathaScrub });

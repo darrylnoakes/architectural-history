@@ -35,10 +35,11 @@ export const greatTholos: BuildingDef = {
   build(b) {
     const cut = b.cutaway, c = 0xa8987f, grass = mix(P.bathaScrub, P.summerGrass, 0.3);
     const left = b.since(-1190), robbed = b.since(1810), cleared = b.since(1878);
-    b.tholosTomb(R, HH, c, {
+    // the mound, and the walls that hold it back: nothing of this breaks down
+    b.solid(() => b.tholosTomb(R, HH, c, {
       at: [0, 0, CZ], dromos: { len: LEN, w: W }, door: { w: DW, h: DH, deep: DEEP }, front: FRONT, mound: { r: 13, h: HH * 1.12 }, earth: grass, open: cut, collide: true,
       relief: robbed ? null : tint(P.marbleRed, 0.02),
-    });
+    }));
     // ---- the half-columns: narrower at the foot, with a cushion and a slab on top
     if (!robbed) {
       const T = new Bag(), S: Bx[] = [];

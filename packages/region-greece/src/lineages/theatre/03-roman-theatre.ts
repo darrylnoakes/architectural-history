@@ -39,15 +39,17 @@ export const romanTheatre: BuildingDef = {
     const c = P.porosStone, stone = tint(c, 0.04), steep = b.since(80), y130 = b.since(130), arena = b.since(215), cut = b.cutaway, plaster = P.stucco, sand = tint(P.sand, 0.02);
     const rh = steep ? RH : RH1, h0 = steep ? H : H1;
     // ---- the seats, whole or with the front rows cut away
-    if (!arena) seats(b, Z0, { r: R0, rows: LOW, upper: UP, rowD: RD, rowH: rh, wedges: 6, color: stone });
-    else seats(b, Z0, { r: RA, y0: HA, rows: LOW - GONE, upper: UP, rowD: RD, rowH: RH, wedges: 6, color: stone });
+    b.solid(() => {
+      if (!arena) seats(b, Z0, { r: R0, rows: LOW, upper: UP, rowD: RD, rowH: rh, wedges: 6, color: stone });
+      else seats(b, Z0, { r: RA, y0: HA, rows: LOW - GONE, upper: UP, rowD: RD, rowH: RH, wedges: 6, color: stone });
+    });
     const half = { start: Math.PI / 2, sweep: Math.PI, segs: 24, ...Q };
     b.lathe([[0, 0.07], [arena ? RA : R0, 0.07]], arena ? sand : tint(P.marble, -0.04), { at: [0, 0, Z0], ...half });
     bx(b, arena ? -RA : -R0, arena ? RA : R0, 0, 0.07, Z0, PF, arena ? sand : tint(P.marble, -0.04));
 
     // ---- the walk along the top, the outer wall and the earth against it
     b.lathe([[RI, h0], [RO, h0]], tint(P.paving, 0.02), { at: [0, 0, Z0], ...half });
-    b.lathe([[44.6, 0], [40, 4], [36.6, 6.6], [RO - 0.05, 6.9]], P.bathaScrub, { at: [0, 0, Z0], ...half });
+    b.solid(() => b.lathe([[44.6, 0], [40, 4], [36.6, 6.6], [RO - 0.05, 6.9]], P.bathaScrub, { at: [0, 0, Z0], ...half }));
     if (steep) coveredWalk(); else openWalk();
 
     /** From about 80: a porch on columns, the outer wall raised behind it, masts, and doors under the seats. */
@@ -94,7 +96,7 @@ export const romanTheatre: BuildingDef = {
       for (let i = 0; i < 2; i++) bx(b, k * (x0 + 0.4), k * (x0 + 6), HB, HB + 0.45 * (2 - i), Z0 + 0.1 + i * 0.9, Z0 + 1 + i * 0.9, stone);
       bx(b, k * x0, k * x1, HB, HB + 0.35, PF - 0.3, PF, stone);
       // the earth's end beside the covered walk
-      b.extrude([[RO - 0.1, 0], [44.6, 0], [40, 4], [36.6, 6.6], [RO - 0.1, 6.9]], 0.6, tint(c, -0.05), { at: [0, 0, Z0 + 0.3], rotY: k > 0 ? 0 : Math.PI, ...Q });
+      b.solid(() => b.extrude([[RO - 0.1, 0], [44.6, 0], [40, 4], [36.6, 6.6], [RO - 0.1, 6.9]], 0.6, tint(c, -0.05), { at: [0, 0, Z0 + 0.3], rotY: k > 0 ? 0 : Math.PI, ...Q }));
       bx(b, k * (RI + 0.1), k * RO, 4.4, steep ? TOP - 0.9 : H1 + 1, Z0, Z0 + 0.5, c);
       solid(b, k * x0, k * x1, Z0, PF);
     });

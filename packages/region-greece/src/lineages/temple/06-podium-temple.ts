@@ -89,18 +89,22 @@ function second(b: Builder, cut: boolean): void {
   const mb = P.marble, py = 3.4, h = 8.7, S = orderSize(h, { order: 'corinthian' }), eh = S.entablature, E = entablatureSize(eh, { order: 'ionic' }), t = S.top * 2;
   // podium: 37.9 m under the temple, and 4.8 m of stair between two side walls
   const z0 = ZF - 42.7, zp = ZF - 4.8, zc = (z0 + zp) / 2, W = 18.2;
-  bx(b, -W / 2 + 0.12, W / 2 - 0.12, 0, py - 0.3, z0 + 0.12, zp, mb);
-  bx(b, -W / 2 - 0.12, W / 2 + 0.12, 0, 0.42, z0 - 0.12, zp, tint(mb, -0.04));
-  bx(b, -W / 2 - 0.1, W / 2 + 0.1, py - 0.3, py, z0 - 0.1, zp, tint(mb, 0.02));
+  b.solid(() => {
+    bx(b, -W / 2 + 0.12, W / 2 - 0.12, 0, py - 0.3, z0 + 0.12, zp, mb);
+    bx(b, -W / 2 - 0.12, W / 2 + 0.12, 0, 0.42, z0 - 0.12, zp, tint(mb, -0.04));
+    bx(b, -W / 2 - 0.1, W / 2 + 0.1, py - 0.3, py, z0 - 0.1, zp, tint(mb, 0.02));
+  });
   for (const s of [1, -1]) for (let i = 1; i < 9; i++) b.box(0.03, py - 0.72, 0.05, tint(mb, -0.16), { at: [s * (W / 2 - 0.11), 0.42, z0 + i * 4.2], ...Q });
   for (const s of [1, -1]) {
-    bx(b, s * (W / 2 - 1.5), s * (W / 2), 0, py - 0.3, zp, ZF, mb);
-    bx(b, s * (W / 2 - 1.6), s * (W / 2 + 0.1), py - 0.3, py, zp, ZF + 0.1, tint(mb, 0.02));
+    b.solid(() => {
+      bx(b, s * (W / 2 - 1.5), s * (W / 2), 0, py - 0.3, zp, ZF, mb);
+      bx(b, s * (W / 2 - 1.6), s * (W / 2 + 0.1), py - 0.3, py, zp, ZF + 0.1, tint(mb, 0.02));
+    });
     b.lasting(() => {
       b.lathe([[0.4, 0], [0.42, 0.12], [0.14, 0.3], [0.12, 1.1], [0.5, 1.35], [0.4, 1.4]], P.bronze, { at: [s * (W / 2 - 0.75), py, ZF - 0.8], segs: 9, ...Q });
     });
   }
-  b.stairs(W - 3, py, 4.8, 17, mb, { at: [0, 0, ZF - 2.4], ...Q });
+  b.solid(() => b.stairs(W - 3, py, 4.8, 17, mb, { at: [0, 0, ZF - 2.4], ...Q }));
   // six by twelve columns
   const dx = 3.28, xs = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map((i) => i * dx), zs = Array.from({ length: 12 }, (_, i) => (i - 5.5) * dx);
   xs.forEach((x, i) => zs.forEach((v, k) => {

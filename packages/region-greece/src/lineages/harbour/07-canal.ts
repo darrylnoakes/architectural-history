@@ -78,7 +78,7 @@ export const canal: BuildingDef = {
         if (y0 >= Math.max(height(cols[k]), height(cols[k + 1]))) continue;
         m[j % 4].quad(p(y0, k), p(y0, k + 1), p(y1, k + 1), p(y1, k));
       }
-      m.forEach((q, i) => q.add(b, rock[i]));
+      b.solid(() => m.forEach((q, i) => q.add(b, rock[i])));
       // the hillside behind, falling to the ground on the far side
       const g = [new Mesh(), new Mesh()];
       const out = (t: number, k: number): Vec3 => {
@@ -89,28 +89,30 @@ export const canal: BuildingDef = {
       };
       for (let k = 0; k + 1 < cols.length; k++) for (let t = 0; t < 4; t++) g[(k + t) % 2].quad(out(t, k), out(t, k + 1), out(t + 1, k + 1), out(t + 1, k));
       const scrub = mix(mix(P.bathaScrub, P.oliveLeaf, 0.45), P.rendzinaSoil, 0.2);
-      g[0].add(b, scrub);
-      g[1].add(b, tint(scrub, 0.035));
+      b.solid(() => {
+        g[0].add(b, scrub);
+        g[1].add(b, tint(scrub, 0.035));
+      });
       for (const [x, z, h] of [[14.6, 8, 0.9], [18.5, 3, 1.1], [21.5, -4, 1], [17.8, -9, 0.9], [24.4, 6, 1], [22, 11, 0.8], [13.2, -5.4, 0.8], [26, -1, 1], [16, 13, 0.8], [19.6, -13, 0.9], [15.4, -1.5, 1.1], [24, -8, 0.9], [27, 4, 0.8], [20, 7.4, 1]] as const) {
         const zz = z * s, H = Math.max(height(zz), 0), x0 = face(H), u = (x - x0) / (29.6 - 3.4 * (zz / 20) ** 2 - x0);
         const v = u < 0.3 ? 1 - u * 0.05 : u < 0.55 ? 0.985 - (u - 0.3) * 1.3 : u < 0.8 ? 0.66 - (u - 0.55) * 1.56 : 0.27 - (u - 0.8) * 1.35;
         b.tree(h * 1.3, { at: [s * x, Math.max(0, H * v - 0.4), zz], kind: 'bush', color: P.oliveLeaf });
       }
       // facing at the water's edge, with a ledge to walk on
-      b.box(0.55, 1.75, 40, tint(P.limestone, -0.02), { at: [s * (HW + 0.02), WATER - 0.2, 0], ...Q });
+      b.solid(() => b.box(0.55, 1.75, 40, tint(P.limestone, -0.02), { at: [s * (HW + 0.02), WATER - 0.2, 0], ...Q }));
       const j = new Mesh();
       for (let i = 0; i < 16; i++) j.quad([s * (HW - 0.27), WATER, -18.8 + i * 2.5], [s * (HW - 0.27), WATER, -18.72 + i * 2.5], [s * (HW - 0.27), 0.5, -18.72 + i * 2.5], [s * (HW - 0.27), 0.5, -18.8 + i * 2.5]);
-      j.add(b, tint(P.limestone, -0.16));
+      b.solid(() => j.add(b, tint(P.limestone, -0.16)));
     }
 
     // ---- the bridge and its abutments, and the road that leads to it
     const X = 11.4;
     b.sym((s) => {
-      b.box(3.4, 2.4, 6.4, tint(P.limestone, -0.05), { at: [s * 11.5, TOP - 2.05, 0], ...Q });
+      b.solid(() => b.box(3.4, 2.4, 6.4, tint(P.limestone, -0.05), { at: [s * 11.5, TOP - 2.05, 0], ...Q }));
       const r = new Mesh();
       r.quad([s * 13, DECK, 2.4], [s * 13, DECK, -2.4], [s * 16.4, TOP + 0.02, -2.4], [s * 16.4, TOP + 0.02, 2.4]);
       r.quad([s * 13, DECK, 2.4], [s * 16.4, TOP + 0.02, 2.4], [s * 16.4, TOP - 1.4, 2.4], [s * 13, TOP - 1.4, 2.4]).quad([s * 13, DECK, -2.4], [s * 16.4, TOP + 0.02, -2.4], [s * 16.4, TOP - 1.4, -2.4], [s * 13, TOP - 1.4, -2.4]);
-      r.add(b, tint(P.gravel, 0.04));
+      b.solid(() => r.add(b, tint(P.gravel, 0.04)));
     });
     const iron = tint(P.castIron, 0.1);
     if (!fallen) {
@@ -165,7 +167,7 @@ export const canal: BuildingDef = {
         const [a, c] = [L[i], L[i + 1]], ma = (a[1] + a[2]) / 2 + 0.6, mc = (c[1] + c[2]) / 2 - 0.5;
         scar.quad(at(a[0], ma), at(a[0], a[1]), at(c[0], c[1]), at(c[0], mc)).quad(at(a[0], a[2]), at(a[0], ma), at(c[0], mc), at(c[0], c[2]));
       }
-      scar.add(b, pale);
+      b.solid(() => scar.add(b, pale));
     }
     if (blocked) {
       const heap = (cx: number, cz: number, r: number, h: number, c: number, seed: number) => {
@@ -175,7 +177,7 @@ export const canal: BuildingDef = {
           return [Math.max(0.1 - face(y), Math.min(face(y) - 0.1, cx + Math.cos(a) * q)), y, cz + Math.sin(a) * q];
         };
         for (let k = 0; k < n; k++) m.quad(p(k, 1, BED), p(k + 1, 1, BED), p(k + 1, 0.58, h * 0.42), p(k, 0.58, h * 0.42)).quad(p(k, 0.58, h * 0.42), p(k + 1, 0.58, h * 0.42), p(k + 1, 0.2, h * 0.86), p(k, 0.2, h * 0.86)).tri(p(k, 0.2, h * 0.86), p(k + 1, 0.2, h * 0.86), [cx, h, cz]);
-        m.add(b, c);
+        b.solid(() => m.add(b, c));
       };
       heap(-5.2, 11.2, 7.6, 7.2, mix(rock[2], rock[0], 0.5), 1);
       heap(4.6, -7.6, 8, 5.4, rock[0], 3);
@@ -184,7 +186,7 @@ export const canal: BuildingDef = {
         const x = b.range(-5.5, 5), z = b.range(4, 17), r = b.range(0.35, 0.9);
         stones.turn([[r, -0.5 * r], [r * 0.9, r * 0.5], [r * 0.3, r]], 5, x, z, WATER + b.range(0, 0.5));
       }
-      stones.add(b, tint(rock[2], -0.06));
+      b.solid(() => stones.add(b, tint(rock[2], -0.06)));
       // goods wagons, tipped in
       b.loose(() => {
         for (const [x, y, z, rx, ry, rz] of [[2.8, -1.1, 6.8, 0.25, -0.5, -0.35], [3.2, -0.6, 13.4, -0.4, -1.2, -0.2], [-2, 1, 1.6, 0.1, -0.2, -1.25]]) b.group({ at: [x, y, z], rot: [rx, ry, rz] }, () => {

@@ -111,7 +111,8 @@ export const rockLane: BuildingDef = {
       else if (life === 2) m.loose(() => { for (let q = 0; q < 5; q++) m.rod([s * 9.3 + q * 0.16, y + 0.08 + (q % 2) * 0.12, z0], [s * 9.3 + q * 0.16, y + 0.08 + (q % 2) * 0.12, z0 + 1.1], 0.15, P.bark); });
     };
 
-    batch(b, (m) => {
+    // the terraces and the lane on them are solid ground
+    b.solid(() => batch(b, (m) => {
       // the rock: three terraces with rough faces
       const g = mix(P.earth, P.bathaScrub, 0.35);
       m.floor(-11.7, 11.7, -8.8, 8.8, 0.02, g);
@@ -125,6 +126,9 @@ export const rockLane: BuildingDef = {
       // the lane
       const n = 12;
       for (let j = 0; j < n; j++) { const z = 8.8 - j * 1.45; m.pane('+z', z, -1.42, 1.42, j ? 0.06 + (j - 1) * 0.177 : 0, 0.06 + j * 0.177, tint(P.paving, -0.08), 0); m.floor(-1.42, 1.42, j === n - 1 ? -8.8 : z - 1.45, z, 0.06 + j * 0.177, j % 2 ? P.paving : tint(P.paving, -0.04)); }
+    }, h));
+
+    batch(b, (m) => {
       for (let i = 0; i < 6; i++) house(m, i);
       if (maybe(b, 'pot', 0.7)) jar(m, 1.1, 0.1, 8.3, 0.7);
     }, h);

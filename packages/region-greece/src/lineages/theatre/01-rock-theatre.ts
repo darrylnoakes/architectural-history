@@ -43,7 +43,7 @@ export const rockTheatre: BuildingDef = {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(o), 3));
       g.computeVertexNormals();
-      b.add(g, color, Q);
+      b.solid(() => b.add(g, color, Q));
     };
     put(r, tint(rock, -0.07));
     put(t, tint(rock, 0.03));
