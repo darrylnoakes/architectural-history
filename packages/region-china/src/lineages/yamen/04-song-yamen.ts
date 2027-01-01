@@ -157,7 +157,7 @@ export const songYamen: BuildingDef = {
     const { x0, x1, z0, z1 } = POND;
     b.dig([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], 1.0, { slope: 1.4, color: P.water });
     for (const [x, z, r] of [[x0 + 0.6, z1 - 0.6, 0.9], [x1 - 1.2, z0 + 1.6, 1.2], [x0 + 3.5, z0 + 0.8, 0.8]] as [number, number, number][]) {
-      b.blob(r, P.taihuStone, { at: [x, r * 0.5, z], stretch: [1, 1.4, 0.9], detail: 0 });
+      b.solid(() => { b.blob(r, P.taihuStone, { at: [x, r * 0.5, z], stretch: [1, 1.4, 0.9], detail: 0 }); });
     }
     const px = 14.3;
     const pzc = -15.2;

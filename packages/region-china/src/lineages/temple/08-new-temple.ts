@@ -178,9 +178,11 @@ export const newTemple: BuildingDef = {
     // ---- the main hall on its marble terrace
     b.collider(OW + 1.2, OD + 1.2, { at: [0, 0, HALL_CZ] });
     b.group({ at: [0, 0, TERR_CZ] }, () => {
-      b.terrace(TERR_W, TERR_D, BASE, marble, { profile: 'sumeru', stairs: [{ side: '+z', w: 12 }, { side: '-z', w: 5 }], balustrade: marble, top: tint(marble, -0.04) });
-      // a carved ramp of marble up the middle of the front stair (the "imperial way")
-      b.beam([0, 0.1, TERR_D / 2 + 3.2], [0, BASE + 0.05, TERR_D / 2 - 0.2], 3.0, 0.18, tint(marble, 0.03));
+      b.solid(() => {
+        b.terrace(TERR_W, TERR_D, BASE, marble, { profile: 'sumeru', stairs: [{ side: '+z', w: 12 }, { side: '-z', w: 5 }], balustrade: marble, top: tint(marble, -0.04) });
+        // a carved ramp of marble up the middle of the front stair (the "imperial way")
+        b.beam([0, 0.1, TERR_D / 2 + 3.2], [0, BASE + 0.05, TERR_D / 2 - 0.2], 3.0, 0.18, tint(marble, 0.03));
+      });
     });
     b.group({ at: [0, 0, HALL_CZ] }, () => {
       const lowBr = { size: 0.28, tiers: 2, perBay: 0, only: ['+z'] as '+z'[] };

@@ -122,8 +122,10 @@ export function bank(b: Builder, pts: readonly XZ[], foot: number, top: number, 
   }
   const f = rows[0], l = rows[rows.length - 1];
   T.quad(f.a, f.b, f.c, f.d); T.quad(l.a, l.b, l.c, l.d);
-  T.put(b, color, { jitter: false });
-  if (o?.path !== undefined) W.put(b, o.path, { jitter: false });
+  b.solid(() => {
+    T.put(b, color, { jitter: false });
+    if (o?.path !== undefined) W.put(b, o.path, { jitter: false });
+  });
 }
 
 /** A field channel on its own little bank: `w` the width of the water, `h` the height of its lips. `y1` is the height at the far end. */

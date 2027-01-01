@@ -687,5 +687,5 @@ export function mound(b: Builder, height: (x: number, z: number) => number, step
     const T = bags[steep ? 2 : hash(i, j) < 0.4 ? 1 : 0];
     if ((i + j) % 2) { T.tri(q[0], q[1], q[2]); T.tri(q[0], q[2], q[3]); } else { T.tri(q[0], q[1], q[3]); T.tri(q[1], q[2], q[3]); }
   }
-  bags.forEach((t, i) => t.put(b, cols[i]));
+  b.solid(() => bags.forEach((t, i) => t.put(b, cols[i])));
 }

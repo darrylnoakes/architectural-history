@@ -141,7 +141,7 @@ export const barrage: BuildingDef = {
     mitre(b, -10, steel, false);
     mitre(b, 10.6, steel, false);
     for (const x of [-13, -4.5, 7.6, 13]) b.cyl(0.18, 0.6, P.castIron, { at: [x, 0.5, -52.4], segs: 7, rTop: 0.22 });
-    b.box(7.2, T - 0.35 - 0.4, 2.2, stone, { at: [1.85, 0.4, -52.5] });
+    b.solid(() => b.box(7.2, T - 0.35 - 0.4, 2.2, stone, { at: [1.85, 0.4, -52.5] }));
     b.box(6.6, 0.4, 8.4, P.iron, { at: [1.85, T - 0.42, -47.4] });
     b.sym((k) => {
       b.box(0.24, 1.1, 8.6, P.iron, { at: [1.85 + k * 3.3, T - 0.3, -47.4] });
@@ -157,7 +157,7 @@ export const barrage: BuildingDef = {
     }
     const ramp = through([[-75, 0.12], [-53.4, T], [HALF, T], [75, 0.12]]);
     for (const [z0, z1] of [[-75, -53.4], [HALF + 1.4, 75]]) {
-      embank(b, { x: xr, w: 7.5, f: ramp, z0, z1, batter: 0.12, color: stone, top: P.asphalt, n: 5 });
+      b.solid(() => embank(b, { x: xr, w: 7.5, f: ramp, z0, z1, batter: 0.12, color: stone, top: P.asphalt, n: 5 }));
       for (const x of [XA + 0.2, XB - 0.2]) {
         const s: number[] = [];
         const zs = steps(1, z0, z1);

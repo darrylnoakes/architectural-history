@@ -39,12 +39,14 @@ export const etruscanTemple: BuildingDef = {
   build(b) {
     const front = TZ + D / 2;
     const back = TZ - D / 2;
-    // the podium with a heavy rounded moulding near the top
-    b.box(W + 0.6, 0.35, D + 0.6, tint(TUFA, -0.05), { at: [0, 0, TZ] });
-    b.box(W, PH, D, TUFA, { at: [0, 0, TZ] });
-    b.box(W + 0.5, 0.45, D + 0.5, tint(TUFA, 0.05), { at: [0, PH - 0.75, TZ] });
-    b.box(W + 0.2, 0.2, D + 0.2, tint(TUFA, 0.08), { at: [0, PH - 0.2, TZ] });
-    b.stairs(9, PH, 3.4, 7, tint(TUFA, 0.04), { at: [0, 0, front + 1.7] });
+    b.solid(() => {
+      // the podium with a heavy rounded moulding near the top
+      b.box(W + 0.6, 0.35, D + 0.6, tint(TUFA, -0.05), { at: [0, 0, TZ] });
+      b.box(W, PH, D, TUFA, { at: [0, 0, TZ] });
+      b.box(W + 0.5, 0.45, D + 0.5, tint(TUFA, 0.05), { at: [0, PH - 0.75, TZ] });
+      b.box(W + 0.2, 0.2, D + 0.2, tint(TUFA, 0.08), { at: [0, PH - 0.2, TZ] });
+      b.stairs(9, PH, 3.4, 7, tint(TUFA, 0.04), { at: [0, 0, front + 1.7] });
+    });
 
     // three cellae across the back half: a stone footing, then plastered mud brick
     const cFront = TZ - 0.5;

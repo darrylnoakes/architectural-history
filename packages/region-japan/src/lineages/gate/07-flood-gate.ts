@@ -50,19 +50,21 @@ export const floodGate: BuildingDef = {
     const inner = QUAY + 0.9;
     b.sym((s) => {
       const p: [number, number][] = s > 0 ? [[inner, 0], [20, 0]] : [[-20, 0], [-inner, 0]];
-      sweep(b, p, SEC, P.turf);
       const xm = (s * (inner + 20)) / 2;
       const L = 20 - inner;
-      // block facing: a slab, joints across and along it, a toe beam
-      const slope = Math.hypot(5.4, CREST);
-      b.group({ at: [xm, CREST / 2 + 0.05, -6.7], rot: [-Math.atan2(CREST, 5.4), 0, 0] }, () => {
-        b.box(L, 0.1, slope, pale, { ...NJ });
-        for (let i = 1; i < 9; i++) b.box(0.06, 0.03, slope, P.concreteDark, { at: [-L / 2 + (L * i) / 9, 0.09, 0], ...NJ });
-        for (let i = 1; i < 5; i++) b.box(L, 0.03, 0.06, P.concreteDark, { at: [0, 0.09, -slope / 2 + (slope * i) / 5], ...NJ });
+      b.solid(() => {
+        sweep(b, p, SEC, P.turf);
+        // block facing: a slab, joints across and along it, a toe beam
+        const slope = Math.hypot(5.4, CREST);
+        b.group({ at: [xm, CREST / 2 + 0.05, -6.7], rot: [-Math.atan2(CREST, 5.4), 0, 0] }, () => {
+          b.box(L, 0.1, slope, pale, { ...NJ });
+          for (let i = 1; i < 9; i++) b.box(0.06, 0.03, slope, P.concreteDark, { at: [-L / 2 + (L * i) / 9, 0.09, 0], ...NJ });
+          for (let i = 1; i < 5; i++) b.box(L, 0.03, 0.06, P.concreteDark, { at: [0, 0.09, -slope / 2 + (slope * i) / 5], ...NJ });
+        });
+        b.box(L, 0.45, 0.5, conc, { at: [xm, 0, -9.5] });
+        // the wing wall that ends the bank at the river: the same section, a hand higher
+        b.extrude([[9.7, -0.3], [9.7, 0.3], [4.1, CREST + 0.3], [-2.9, CREST + 0.05], [-7.5, 0.3], [-7.5, -0.3]], 0.9, conc, { at: [s * (QUAY + 0.55), 0, 0], rotY: Math.PI / 2, ...NJ });
       });
-      b.box(L, 0.45, 0.5, conc, { at: [xm, 0, -9.5] });
-      // the wing wall that ends the bank at the river: the same section, a hand higher
-      b.extrude([[9.7, -0.3], [9.7, 0.3], [4.1, CREST + 0.3], [-2.9, CREST + 0.05], [-7.5, 0.3], [-7.5, -0.3]], 0.9, conc, { at: [s * (QUAY + 0.55), 0, 0], rotY: Math.PI / 2, ...NJ });
       // the path along the top, and its rail on the lake side
       b.box(L, 0.06, 2.4, P.tarmac, { at: [xm, CREST, 1.3], ...NJ });
       for (let i = 0; i < 6; i++) b.box(0.08, 1.0, 0.08, P.steel, { at: [s * (inner + 1.4 + i * 2.45), CREST, -3.7], ...NJ });

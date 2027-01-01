@@ -68,10 +68,12 @@ export const dugGate: BuildingDef = {
     else {
       // two squares cut down to the floor of the old gate, with a baulk of earth between and round them
       const xs = [-20, -19.2, -15.5, -14.7, -10.9, -10.2], z0 = -13.8, z1 = -6.6;
-      for (const [a, c] of [[0, 1], [2, 3], [4, 5]]) b.box(xs[c] - xs[a], H, 9.6, earth, { at: [(xs[a] + xs[c]) / 2, 0, -10.2], ...NJ });
-      for (const [a, c] of [[1, 2], [3, 4]]) for (const [p, q] of [[-15, z0], [z1, -5.4]]) b.box(xs[c] - xs[a], H, q - p, earth, { at: [(xs[a] + xs[c]) / 2, 0, (p + q) / 2], ...NJ });
-      for (const [a, c] of [[0, 1], [2, 3], [4, 5]]) b.box(xs[c] - xs[a], 0.04, 9.6, grass, { at: [(xs[a] + xs[c]) / 2, H, -10.2], ...NJ });
-      for (const [a, c] of [[1, 2], [3, 4]]) for (const [p, q] of [[-15, z0], [z1, -5.4]]) b.box(xs[c] - xs[a], 0.04, q - p, grass, { at: [(xs[a] + xs[c]) / 2, H, (p + q) / 2], ...NJ });
+      b.solid(() => {
+        for (const [a, c] of [[0, 1], [2, 3], [4, 5]]) b.box(xs[c] - xs[a], H, 9.6, earth, { at: [(xs[a] + xs[c]) / 2, 0, -10.2], ...NJ });
+        for (const [a, c] of [[1, 2], [3, 4]]) for (const [p, q] of [[-15, z0], [z1, -5.4]]) b.box(xs[c] - xs[a], H, q - p, earth, { at: [(xs[a] + xs[c]) / 2, 0, (p + q) / 2], ...NJ });
+        for (const [a, c] of [[0, 1], [2, 3], [4, 5]]) b.box(xs[c] - xs[a], 0.04, 9.6, grass, { at: [(xs[a] + xs[c]) / 2, H, -10.2], ...NJ });
+        for (const [a, c] of [[1, 2], [3, 4]]) for (const [p, q] of [[-15, z0], [z1, -5.4]]) b.box(xs[c] - xs[a], 0.04, q - p, grass, { at: [(xs[a] + xs[c]) / 2, H, (p + q) / 2], ...NJ });
+      });
       b.box(9, 0.05, 8, tint(floor, -0.03), { at: [-15.1, 0, -10.2], ...NJ });
       // a wall coming to light in one of them
       b.ashlar(3.6, 0.7, 0.8, P.fieldStone, { at: [-12.8, 0.04, -9.4], manner: 'rubble', stones: 30, only: ['+z', '-z'], ...NJ });

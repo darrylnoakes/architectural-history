@@ -41,8 +41,10 @@ export const brickMound: BuildingDef = {
     const wood = P.oakSilver;
     b.group({ at: [0, 0, SZ] }, () => {
       b.cyl(FENCE + 0.7, 0.06, P.dungFloor, { segs: 28 });
-      b.cyl(R + 0.7, DRUM, P.kushanBrick, { segs: 28 });
-      b.indoDome(R, mix(P.limewashOld, P.gobarPlaster, 0.25), { at: [0, DRUM, 0], profile: 'hemisphere', rise: RISE, segs: 28, rows: 8, finial: 'none' });
+      b.solid(() => {
+        b.cyl(R + 0.7, DRUM, P.kushanBrick, { segs: 28 });
+        b.indoDome(R, mix(P.limewashOld, P.gobarPlaster, 0.25), { at: [0, DRUM, 0], profile: 'hemisphere', rise: RISE, segs: 28, rows: 8, finial: 'none' });
+      });
       crown(b, DRUM + R * RISE - 0.12, 1.5, 1.9, 1, 1.1, wood);
       garlands(b, R - 0.35, DRUM + 1.75, 14, 0.45, 0.35, P.marigold);
       // where the plaster has come away the brick shows, laid in courses
@@ -57,7 +59,7 @@ export const brickMound: BuildingDef = {
           brick.quad(pt(a - w + off, y0 + j * 0.32), pt(a + w + off, y0 + j * 0.32), pt(a + w + off, y0 + j * 0.32 + 0.27), pt(a - w + off, y0 + j * 0.32 + 0.27));
         }
       }
-      brick.put(b, P.kushanBrick);
+      b.solid(() => brick.put(b, P.kushanBrick));
 
       // ---- the timber fence: posts, three rails and a coping, open at the four quarters
       const T = new Tri(), C = new Tri();

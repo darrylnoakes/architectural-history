@@ -71,13 +71,15 @@ export const podiumTemple: BuildingDef = {
 
     // ---- the podium and its stair between two cheek walls
     const D = Z1 - Z0, zm = (Z0 + Z1) / 2;
-    b.ashlar(X * 2, PH - 0.02, D, lime, { at: [0, 0, zm], manner: 'block', course: 0.5, stone: 1.3, stones: 130, only: ['+x', '-x', '-z'], ...q, seed: 6 });
-    b.box(X * 2 + 0.44, 0.3, D + 0.44, fine, { at: [0, 0.02, zm], ...q });
-    b.box(X * 2 + 0.36, 0.22, D + 0.36, fine, { at: [0, PH - 0.2, zm], ...q });
-    b.stairs(X * 2 - 1.8, PH, 4, 10, fine, { at: [0, 0.02, Z1 + 2.18] });
-    b.sym((s) => {
-      b.box(0.9, PH - 0.35, 4, lime, { at: [s * (X - 0.45), 0, Z1 + 2.15], ...q });
-      b.box(1.04, 0.2, 4.1, fine, { at: [s * (X - 0.45), PH - 0.38, Z1 + 2.2], ...q });
+    b.solid(() => {
+      b.ashlar(X * 2, PH - 0.02, D, lime, { at: [0, 0, zm], manner: 'block', course: 0.5, stone: 1.3, stones: 130, only: ['+x', '-x', '-z'], ...q, seed: 6 });
+      b.box(X * 2 + 0.44, 0.3, D + 0.44, fine, { at: [0, 0.02, zm], ...q });
+      b.box(X * 2 + 0.36, 0.22, D + 0.36, fine, { at: [0, PH - 0.2, zm], ...q });
+      b.stairs(X * 2 - 1.8, PH, 4, 10, fine, { at: [0, 0.02, Z1 + 2.18] });
+      b.sym((s) => {
+        b.box(0.9, PH - 0.35, 4, lime, { at: [s * (X - 0.45), 0, Z1 + 2.15], ...q });
+        b.box(1.04, 0.2, 4.1, fine, { at: [s * (X - 0.45), PH - 0.38, Z1 + 2.2], ...q });
+      });
     });
 
     // ---- the closed room, with flat pilasters, behind a porch 4.4 m deep

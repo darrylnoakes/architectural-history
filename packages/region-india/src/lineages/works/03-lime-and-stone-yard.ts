@@ -66,8 +66,10 @@ export const limeAndStoneYard: BuildingDef = {
     b.light([K[0], 0, K[2] + 4.2], 4, 0xff8a3a);
     heap(b, K[0] + 0.8, K[2] + 5.0, 1.0, 0.45, P.whitewash);
     // the ramp up the right-hand side, on a brick and earth bank
-    b.extrude([[0, 0], [8.4, 0], [0, 4.1]], 2.0, tint(brick, 0.03), { at: [K[0] + 2.4, 0, K[2] - 0.6] });
-    b.beam([K[0] + 2.3, 4.18, K[2] - 0.6], [K[0] + 10.7, 0.08, K[2] - 0.6], 2.1, 0.1, P.dungFloor);
+    b.solid(() => {
+      b.extrude([[0, 0], [8.4, 0], [0, 4.1]], 2.0, tint(brick, 0.03), { at: [K[0] + 2.4, 0, K[2] - 0.6] });
+      b.beam([K[0] + 2.3, 4.18, K[2] - 0.6], [K[0] + 10.7, 0.08, K[2] - 0.6], 2.1, 0.1, P.dungFloor);
+    });
     boxes(b, Array.from({ length: 9 }, (_, i) => [K[0] + 3.0 + i * 0.86, 3.92 - i * 0.42, K[2] - 0.6, 0.1, 0.09, 1.9] as Bx), wood);
     heap(b, 1.8, -8.6, 1.5, 1.0, mix(P.limewashOld, P.mudWall, 0.45), { sx: 1.2 });
     // baskets on the ramp, dung cakes and brushwood for fuel

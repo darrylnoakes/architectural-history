@@ -56,13 +56,15 @@ export const marbleTemple: BuildingDef = {
 
     // ---- terrace, in two levels, with long steps
     const terrace = (w: number, d: number, y0: number, y1: number, z: number) => {
-      b.box(w, y1 - y0 - 0.25, d, shade, { at: [0, y0, z] });
-      b.box(w + 0.4, 0.25, d + 0.4, white, { at: [0, y1 - 0.25, z] });
+      b.solid(() => {
+        b.box(w, y1 - y0 - 0.25, d, shade, { at: [0, y0, z] });
+        b.box(w + 0.4, 0.25, d + 0.4, white, { at: [0, y1 - 0.25, z] });
+      });
       b.deck(w, d, y1, { at: [0, 0, z] });
     };
     terrace(58, 40, 0, TER, MZ);
     terrace(42, 37, TER, FL, MZ);
-    b.stairs(22, TER, 4, 11, white, { at: [0, 0, MZ + 22] });
+    b.solid(() => b.stairs(22, TER, 4, 11, white, { at: [0, 0, MZ + 22] }));
     b.stairs(14, FL - TER, 1.4, 5, white, { at: [0, TER, MZ + 19.2] });
     // balustrade of the terrace
     const rail = new Bag();

@@ -90,10 +90,12 @@ export const grassMound: BuildingDef = {
       const T = pit ? E : hash(i, j) < 0.3 ? G2 : G;
       T.quad(a, c, d, e);
     }
-    G.put(b, mix(P.grassDry, P.grass, 0.45), { jitter: false });
-    G2.put(b, mix(P.grassDry, P.earth, 0.3), { jitter: false });
-    E.put(b, mix(P.earth, P.kushanBrick, 0.35), { jitter: false });
-    F.put(b, P.earth, { jitter: false });
+    b.solid(() => {
+      G.put(b, mix(P.grassDry, P.grass, 0.45), { jitter: false });
+      G2.put(b, mix(P.grassDry, P.earth, 0.3), { jitter: false });
+      E.put(b, mix(P.earth, P.kushanBrick, 0.35), { jitter: false });
+      F.put(b, P.earth, { jitter: false });
+    });
 
     // broken brick on the slopes and round the pits, and a few courses still in place
     const B = new Tri();
@@ -112,7 +114,7 @@ export const grassMound: BuildingDef = {
       B.box(x - w, x + w, 0, Math.max(ground(x - w, z), ground(x + w, z), ground(x, z)) + 0.22, z - d, z + d);
     // three courses of the square terrace, bared by the pit at the front corner
     for (let i = 0; i < 3; i++) B.box(7.6 + i * 0.7, 10.6 - i * 0.12, i * 0.26, i * 0.26 + 0.24, SZ + 7.6, SZ + 10.0 - i * 0.12);
-    B.put(b, P.kushanBrick);
+    b.solid(() => B.put(b, P.kushanBrick));
 
     // ---- posts of the railing where they always stood, one leaning, one fallen
     const S = new Tri();

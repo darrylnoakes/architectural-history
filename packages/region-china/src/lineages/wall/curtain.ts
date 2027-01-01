@@ -215,7 +215,7 @@ function brickStretch(b: Builder, x0: number, x1: number): void {
   prismX(b, x0, x1, [[outer[0], 0], [outer[1], h], [inner, h], [inner, 0]], c.brick, NJ);
   // a plinth of larger bricks, and the earth bank behind the brick face
   prismX(b, x0, x1, [[outer[0] + 0.12, 0], [outer[0] + 0.05, 0.7], [outer[0] - 0.4, 0.7], [outer[0] - 0.4, 0]], tint(c.brick, -0.05), NJ);
-  prismX(b, x0, x1, [[inner + 0.05, h - 0.04], [slopeFoot, 0], [inner + 0.05, 0]], c.earth, NJ);
+  b.solid(() => prismX(b, x0, x1, [[inner + 0.05, h - 0.04], [slopeFoot, 0], [inner + 0.05, 0]], c.earth, NJ));
   b.box(x1 - x0, 0.04, outer[1] - inner - 0.6, c.path, { at: [(x0 + x1) / 2, h, (outer[1] + inner - 0.6) / 2], ...NJ });
   b.group({ at: [x0, h, outer[1]] }, () => outerParapet(b, 'brick', x1 - x0));
 }
@@ -322,7 +322,7 @@ function gaps(x0: number, x1: number, xs: number[], hw: number): [number, number
 
 /** A square platform of rammed earth, `half` about its centre (cx, cz) at the foot, rising to h. */
 function earthPlatform(b: Builder, cx: number, cz: number, half: number, h: number, batter: number): void {
-  earthBlock(b, [cx - half, cx + half, cz - half, cz + half], [cx - half + batter, cx + half - batter, cz - half + batter, cz + half - batter], h, 0, h, P.rammedEarth);
+  b.solid(() => earthBlock(b, [cx - half, cx + half, cz - half, cz + half], [cx - half + batter, cx + half - batter, cz - half + batter, cz + half - batter], h, 0, h, P.rammedEarth));
 }
 
 /** A timber lookout on posts with a thatched or tiled pyramid roof, standing on y. */

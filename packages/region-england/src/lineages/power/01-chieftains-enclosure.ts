@@ -61,7 +61,7 @@ export const chieftainsEnclosure: BuildingDef = {
     const earth = tint(P.turf, 0.02);
     const ditchCol = mix(P.earth, P.chalk, 0.3);
     // bank (with a gap at the gate) and the outer ditch, with a causeway left across it
-    arcLathe(
+    b.solid(() => arcLathe(
       b,
       [
         [19.3, 0],
@@ -74,7 +74,7 @@ export const chieftainsEnclosure: BuildingDef = {
       FRONT + Math.PI * 2 - GAP,
       44,
       earth,
-    );
+    ));
     // the ditch, a V about 1.6 m deep dug out beyond the foot of the bank, stopping either side
     // of the causeway that leads to the gate
     const d0 = FRONT + GAP * 1.3;
@@ -82,7 +82,7 @@ export const chieftainsEnclosure: BuildingDef = {
     b.dig([...arcPts(0, 0, 19.3, d0, d1, 44), ...arcPts(0, 0, 22.3, d1, d0, 44)], 1.6, { slope: 1.4, color: ditchCol });
     // inturned bank ends: short banks running into the enclosure either side of the gate passage
     b.sym((s) => {
-      b.extrude([[-1.8, 0], [0, 1.75], [1.8, 0]], 5.2, earth, { at: [s * 4.3, 0, 13.8] });
+      b.solid(() => b.extrude([[-1.8, 0], [0, 1.75], [1.8, 0]], 5.2, earth, { at: [s * 4.3, 0, 13.8] }));
     });
 
     // palisade on the crest, and returning inwards along the gate passage

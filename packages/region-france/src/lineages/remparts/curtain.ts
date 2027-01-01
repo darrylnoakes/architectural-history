@@ -112,8 +112,10 @@ export function gaulishStretch(b: Builder, x0: number, x1: number, o?: { ditch?:
   const xc = (x0 + x1) / 2;
   // the dry-stone face, and the earth core and ramp behind it
   b.box(L, h, 0.7, c.stone, { at: [xc, 0, face - 0.35], ...NJ });
-  prismX(b, x0, x1, [[face - 0.68, 0], [face - 0.68, h], [top, h], [toe, 0]], c.earth);
-  prismX(b, x0, x1, [[top - 0.25, h - 0.17], [toe + 0.05, 0.05]], c.grass);
+  b.solid(() => {
+    prismX(b, x0, x1, [[face - 0.68, 0], [face - 0.68, h], [top, h], [toe, 0]], c.earth);
+    prismX(b, x0, x1, [[top - 0.25, h - 0.17], [toe + 0.05, 0.05]], c.grass);
+  });
   // the timber lacing: beam ends in rows, and thin dark joints between the courses of stone
   const ends: number[] = [];
   beamEnds(ends, x0, x1, face + 0.012);
@@ -137,8 +139,10 @@ function gaulishCorner(b: Builder): void {
   const { face, h, ditch } = GAULISH;
   const q = { segs: 5, start: 0, sweep: Math.PI / 2, ...NJ };
   // the face swept round the outer quadrant, the core top inside it, the breastwork and the ditch
-  b.lathe([[face, 0], [face, h]], c.stone, q);
-  b.lathe([[0.001, h], [face, h]], c.earth, q);
+  b.solid(() => {
+    b.lathe([[face, 0], [face, h]], c.stone, q);
+    b.lathe([[0.001, h], [face, h]], c.earth, q);
+  });
   b.lathe([[face - 0.25, h], [face - 0.25, h + 1.15]], c.wattle, q);
   b.dig(quarterRing(ditch[0], ditch[1]), GAULISH.depth, { slope: GAULISH.slope, color: c.ditch, open: ringEnds() });
   b.lathe([[ditch[1], 0], [ditch[1] + 0.3, 0.45], [ditch[1] + 0.75, 0.4], [ditch[1] + 0.8, 0]], c.grass, q);
@@ -176,7 +180,7 @@ function gaulishTerminal(b: Builder, sx: number): void {
     }
   });
   soup(b, ends, c.beam);
-  b.group({ at: [sx * 0.02, 0, 0], rotY: Math.PI / 2 }, () => b.extrude([[-top, h], [-toe, 0], [-top + 0.01, 0]], 0.04, c.earth, NJ));
+  b.solid(() => b.group({ at: [sx * 0.02, 0, 0], rotY: Math.PI / 2 }, () => b.extrude([[-top, h], [-toe, 0], [-top + 0.01, 0]], 0.04, c.earth, NJ)));
   riverDitch(b, sx, ditch[0], ditch[1], GAULISH.depth, GAULISH.slope, c.ditch);
 }
 
@@ -761,10 +765,10 @@ function vaubanStretch(b: Builder, x0: number, x1: number, o?: { ravelins?: bool
   // the terreplein: one fill behind the curtain, and one inside each bastion, built up from the bottom of the ditch
   const ta = x0 + (endLo ? 6 : 0);
   const tb = x1 - (endHi ? 6 : 0);
-  if (tb > ta) slab(b, [[ta, -1.5], [tb, -1.5], [tb, -6.0], [ta, -6.0]], -D, top, grass);
+  if (tb > ta) b.solid(() => slab(b, [[ta, -1.5], [tb, -1.5], [tb, -6.0], [ta, -6.0]], -D, top, grass));
   for (const c of cs) {
     const poly = clipPolyX([[c - G + 1, -1.5], [c - G + 1, SH - 0.4], [c, SH + K * G - 1.9], [c + G - 1, SH - 0.4], [c + G - 1, -1.5]], x0, x1);
-    if (poly.length > 2) slab(b, poly, -D, top, grass);
+    if (poly.length > 2) b.solid(() => slab(b, poly, -D, top, grass));
     if (c >= x0 && c <= x1) guerite(b, c, 6.3, SH + K * G - 0.75, 0);
   }
   if (o?.ravelins !== false) {
@@ -772,7 +776,7 @@ function vaubanStretch(b: Builder, x0: number, x1: number, o?: { ravelins?: bool
     for (const r of ravelinCentres(all)) if (r + VAUBAN.ravelin.half > x0 && r - VAUBAN.ravelin.half < x1) ravelin(b, r, x0, x1);
   }
   // the inner slope down to the town
-  prismX(b, x0, x1, [[-6.0, top], [-8, 0], [-6.0, 0]], tint(grass, -0.04));
+  b.solid(() => prismX(b, x0, x1, [[-6.0, top], [-8, 0], [-6.0, 0]], tint(grass, -0.04)));
   const line = counterscarpLine(cs, x0, x1, endLo, endHi);
   counterscarpWorks(b, line, x0, x1);
   const closeLo = plot && Math.abs(x0 + HALF) < eps;
@@ -785,7 +789,7 @@ function vaubanCorner(b: Builder): void {
   const { grass, ditch } = WALL_COLOURS.vauban;
   scarpRuns(b, [[-G, CF], [-G, SH], [S, S], [SH, -G], [CF, -G]], -1e9, 1e9);
   // the fill, taking in the inner angle of the two stretches' terrepleins
-  slab(b, [[-G + 1, -1.5], [-G + 1, SH - 0.4], [S - 2.2, S - 2.2], [SH - 0.4, -G + 1], [-1.5, -G + 1], [-1.5, -6], [-6, -6], [-6, -1.5]], -D, top, grass);
+  b.solid(() => slab(b, [[-G + 1, -1.5], [-G + 1, SH - 0.4], [S - 2.2, S - 2.2], [SH - 0.4, -G + 1], [-1.5, -G + 1], [-1.5, -6], [-6, -6], [-6, -1.5]], -D, top, grass));
   guerite(b, S - 0.6, 6.3, S - 0.6, Math.PI / 4);
   // the counterscarp round the salient
   const dc = dOn(CORNER_CS);
@@ -811,7 +815,7 @@ function vaubanTerminal(b: Builder, sx: number): void {
   const end = mx([[0, ZS], [0, CF - 0.01]]);
   scarpRuns(b, sx > 0 ? trace : trace.reverse(), -1e9, 1e9);
   scarpRuns(b, sx > 0 ? end : end.reverse(), -1e9, 1e9, { parapet: [] });
-  slab(b, mx([[-G + 1, -1.5], [-G + 1, SH - 0.4], [-1.0, ZS - 1.6], [-1.0, CF], [0, CF], [0, -6], [-6, -6], [-6, -1.5]]), -D, top, grass);
+  b.solid(() => slab(b, mx([[-G + 1, -1.5], [-G + 1, SH - 0.4], [-1.0, ZS - 1.6], [-1.0, CF], [0, CF], [0, -6], [-6, -6], [-6, -1.5]]), -D, top, grass));
   const R = RIVER_RUN;
   const line = mx([[0, ZC], [R, ZC + R * CSLOPE]]);
   counterscarpWorks(b, sx > 0 ? line : line.reverse(), -1e9, 1e9);

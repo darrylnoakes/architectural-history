@@ -140,15 +140,17 @@ export const gunsmith: BuildingDef = {
 
     // ---- the powder store in its bank of earth, open on the yard side
     const w = { x: 14.6, z: -5 };
-    b.sym((q) => b.extrude([[-1.4, 0], [1.4, 0], [0.4, 1.7], [-0.4, 1.7]], 4.6, P.grass, { at: [w.x + q * 2.5, 0, w.z] }));
-    b.extrude([[-1.4, 0], [1.4, 0], [0.4, 1.7], [-0.4, 1.7]], 6, P.grass, { at: [w.x, 0, w.z - 2.2], rotY: Math.PI / 2 });
+    b.solid(() => {
+      b.sym((q) => b.extrude([[-1.4, 0], [1.4, 0], [0.4, 1.7], [-0.4, 1.7]], 4.6, P.grass, { at: [w.x + q * 2.5, 0, w.z] }));
+      b.extrude([[-1.4, 0], [1.4, 0], [0.4, 1.7], [-0.4, 1.7]], 6, P.grass, { at: [w.x, 0, w.z - 2.2], rotY: Math.PI / 2 });
+    });
     b.box(2.2, 2.0, 2.2, P.shikkui, { at: [w.x, 0, w.z] });
     b.panel(0.8, 1.4, P.oakDark, { at: [w.x, 0.15, w.z + 1.1], facing: '+z', depth: 0.1 });
     b.gable(2.2, 2.2, 0.8, tiled ? P.ibushiTileOld : P.kokera, { at: [w.x, 2.0, w.z], overhang: 0.4, wall: P.shikkui });
 
     // ---- the range along the back: a rest under a small roof, targets before a bank of earth
     const rz = -10.8;
-    b.extrude([[-1.9, 0], [1.3, 0], [0.5, 2.3], [-0.6, 2.3]], 4.2, P.earth, { at: [-16.6, 0, rz] });
+    b.solid(() => { b.extrude([[-1.9, 0], [1.3, 0], [0.5, 2.3], [-0.6, 2.3]], 4.2, P.earth, { at: [-16.6, 0, rz] }); });
     for (const z of [-1.1, 0, 1.1]) {
       b.box(0.08, 0.75, 0.75, P.hinoki, { at: [-15.0, 0.75, rz + z] });
       b.log(0.2, 0.1, P.black, { at: [-14.96, 0.92, rz + z], segs: 8 });

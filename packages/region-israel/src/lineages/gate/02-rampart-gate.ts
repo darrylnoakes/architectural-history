@@ -35,7 +35,7 @@ export const rampartGate: BuildingDef = {
     // ---- the bank on both sides of the gate, and the wall that stands on it
     const bankO = { top: TOP, angle: ANGLE, footing: 1.6, plaster: chalk, earth, stone, deck: false };
     const run = rampartRun(BANK, bankO);
-    b.sym((s) => b.rampart(SW, BANK, { ...bankO, at: [s * SX, 0, WZ] }));
+    b.solid(() => b.sym((s) => b.rampart(SW, BANK, { ...bankO, at: [s * SX, 0, WZ] })));
     b.collider(SW, run.out + run.back, { at: [-SX, 0, WZ + (run.out - run.back) / 2] });
     b.collider(SW, run.out + run.back, { at: [SX, 0, WZ + (run.out - run.back) / 2] });
     b.casemateWall(SW + 0.2, WH, P.fieldStone, { at: [-SX + 0.1, BANK, WZ], form: 'solid', t: WT, bay: 6.8, brick: { from: 1.1, color: brick }, parapet: 'merlons', stones: 110, seed: 3 });

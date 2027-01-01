@@ -131,7 +131,7 @@ export const arx: BuildingDef = {
     // the ditch outside the rampart, dug out of the hillside, with a causeway left to the gate
     b.dig(DITCH, 1.5, { slope: 1.3, color: tint(P.soil, -0.05) });
     // rampart and stockade
-    bank(b, RING, 4.2, 2.0, mix(P.earth, P.turf, 0.45));
+    b.solid(() => bank(b, RING, 4.2, 2.0, mix(P.earth, P.turf, 0.45)));
     stockade(b, RING.map(([x, z]) => [x * 1.01, z * 1.01] as XZ), 2.0, 2.4, P.oakSilver);
 
     // the gate: two heavy posts each side, a fighting platform and a little roof

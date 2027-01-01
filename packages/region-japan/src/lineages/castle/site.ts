@@ -24,15 +24,18 @@ const TIMBER = P.sugiBoard;
 
 /** The stone terraces: the same stones from 1606 to today, only the ground on top changes. */
 function terraces(b: Builder, ground: number, court: number) {
-  const stone = { style: 'uchikomi' as const, moss: P.ishigakiMoss, corner: tint(P.ishigaki, 0.04) };
-  // the front, seen close from the approach, in smaller stones than the long sides
-  b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, 0, -17.75], ...stone, stone: 2.0, only: ['+z'], top: ground });
-  b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, -0.03, -17.75], ...stone, stone: 2.9, only: ['+x', '-x', '-z'], top: ground, seed: 9 });
-  b.stoneBase(22, 18, MAIN, P.ishigaki, { at: [23, 0, 29], ...stone, stone: 1.9, top: ground, seed: 5 });
-  b.stoneBase(66, 32, INNER - MAIN, ROCK, { at: [1, MAIN, -25], style: 'nozura', batter: 0.55, stone: 3.0, top: court, moss: P.ishigakiMoss, seed: 7 });
-  // steps up to the inner bailey, and the long stair to the gate bailey
-  flight(b, 5, 0, INNER - MAIN, 3.0, 6, tint(P.ishigaki, 0.02), [6.5, MAIN, -5.8]);
-  flight(b, 5.4, 0, MAIN, 10.4, 16, tint(P.ishigaki, 0.02), [1.6, 0, 32], -Math.PI / 2);
+  // filled stone bases: solid ground
+  b.solid(() => {
+    const stone = { style: 'uchikomi' as const, moss: P.ishigakiMoss, corner: tint(P.ishigaki, 0.04) };
+    // the front, seen close from the approach, in smaller stones than the long sides
+    b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, 0, -17.75], ...stone, stone: 2.0, only: ['+z'], top: ground });
+    b.stoneBase(77, 51.5, MAIN, P.ishigaki, { at: [0, -0.03, -17.75], ...stone, stone: 2.9, only: ['+x', '-x', '-z'], top: ground, seed: 9 });
+    b.stoneBase(22, 18, MAIN, P.ishigaki, { at: [23, 0, 29], ...stone, stone: 1.9, top: ground, seed: 5 });
+    b.stoneBase(66, 32, INNER - MAIN, ROCK, { at: [1, MAIN, -25], style: 'nozura', batter: 0.55, stone: 3.0, top: court, moss: P.ishigakiMoss, seed: 7 });
+    // steps up to the inner bailey, and the long stair to the gate bailey
+    flight(b, 5, 0, INNER - MAIN, 3.0, 6, tint(P.ishigaki, 0.02), [6.5, MAIN, -5.8]);
+    flight(b, 5.4, 0, MAIN, 10.4, 16, tint(P.ishigaki, 0.02), [1.6, 0, 32], -Math.PI / 2);
+  });
 }
 
 /**
@@ -40,26 +43,28 @@ function terraces(b: Builder, ground: number, court: number) {
  * a skin just proud of the old wall and following its curve.
  */
 function rebuiltWall(b: Builder) {
-  const x0 = 7.6, x1 = 20.0, h = MAIN, batter = 0.36 * h;
-  const z = (v: number) => 8 + batter * Math.pow(1 - Math.min(1, Math.max(0, v)), 1.7);
-  const at = (x: number, v: number, out: number): Vec3 => [x, v * h, z(v) + out];
-  const back = new Bag();
-  for (let i = 0; i < 6; i++) back.quad(at(x0, i / 6, 0.15), at(x1, i / 6, 0.15), at(x1, (i + 1) / 6, 0.15), at(x0, (i + 1) / 6, 0.15));
-  back.add(b, tint(P.ishigaki, -0.16), { jitter: false });
-  const bags = [new Bag(), new Bag(), new Bag()];
-  const nx = 8, ny = 4;
-  const cw = (x1 - x0) / nx, ch = 1 / ny;
-  for (let j = 0; j <= ny * 2; j++) {
-    for (let i = 0; i <= nx; i++) {
-      const cx = x0 + (i + (j % 2 ? 0.5 : 0)) * cw, cv = (j * ch) / 2;
-      const k = 0.94;
-      const pts = ([[0, -0.5], [0.5, 0], [0, 0.5], [-0.5, 0]] as Pt[]).map(([u, v]) => [Math.min(x1, Math.max(x0, cx + u * cw * k)), Math.min(1, Math.max(0, cv + v * ch * k))] as Pt);
-      if (cx > x1 + 0.1) continue;
-      const g = bags[(i * 7 + j * 3) % 3];
-      g.quad(at(pts[0][0], pts[0][1], 0.21), at(pts[1][0], pts[1][1], 0.21), at(pts[2][0], pts[2][1], 0.21), at(pts[3][0], pts[3][1], 0.21));
+  b.solid(() => {
+    const x0 = 7.6, x1 = 20.0, h = MAIN, batter = 0.36 * h;
+    const z = (v: number) => 8 + batter * Math.pow(1 - Math.min(1, Math.max(0, v)), 1.7);
+    const at = (x: number, v: number, out: number): Vec3 => [x, v * h, z(v) + out];
+    const back = new Bag();
+    for (let i = 0; i < 6; i++) back.quad(at(x0, i / 6, 0.15), at(x1, i / 6, 0.15), at(x1, (i + 1) / 6, 0.15), at(x0, (i + 1) / 6, 0.15));
+    back.add(b, tint(P.ishigaki, -0.16), { jitter: false });
+    const bags = [new Bag(), new Bag(), new Bag()];
+    const nx = 8, ny = 4;
+    const cw = (x1 - x0) / nx, ch = 1 / ny;
+    for (let j = 0; j <= ny * 2; j++) {
+      for (let i = 0; i <= nx; i++) {
+        const cx = x0 + (i + (j % 2 ? 0.5 : 0)) * cw, cv = (j * ch) / 2;
+        const k = 0.94;
+        const pts = ([[0, -0.5], [0.5, 0], [0, 0.5], [-0.5, 0]] as Pt[]).map(([u, v]) => [Math.min(x1, Math.max(x0, cx + u * cw * k)), Math.min(1, Math.max(0, cv + v * ch * k))] as Pt);
+        if (cx > x1 + 0.1) continue;
+        const g = bags[(i * 7 + j * 3) % 3];
+        g.quad(at(pts[0][0], pts[0][1], 0.21), at(pts[1][0], pts[1][1], 0.21), at(pts[2][0], pts[2][1], 0.21), at(pts[3][0], pts[3][1], 0.21));
+      }
     }
-  }
-  bags.forEach((g, i) => g.add(b, tint(P.ishigaki, 0.02 + i * 0.03), { jitter: false }));
+    bags.forEach((g, i) => g.add(b, tint(P.ishigaki, 0.02 + i * 0.03), { jitter: false }));
+  });
 }
 
 interface Look {

@@ -44,12 +44,14 @@ export const basinDike: BuildingDef = {
     b.collider(4.6, 4, { at: [11.7, 0, DZ] });
 
     // ---- the cut: cheeks of mud brick going down to the bed of the ditch, stakes, reeds, clay
-    for (const s of [1, -1] as const) {
-      const x = CUT + s * 1.55;
-      b.box(0.65, 2.95, 4.4, P.mudBrickEgypt, { at: [x, -0.95, DZ], jitter: false });
-      boxes(b, [[x + s * 0.75, -0.6, DZ - 2.0, 1.6, 1.7, 0.45], [x + s * 0.75, -0.6, DZ + 2.0, 1.6, 1.7, 0.45]], tint(P.mudBrickEgypt, -0.03), { jitter: false });
-      b.box(0.85, 0.12, 4.6, P.mudBrickPale, { at: [x, 2.0, DZ], jitter: false });
-    }
+    b.solid(() => {
+      for (const s of [1, -1] as const) {
+        const x = CUT + s * 1.55;
+        b.box(0.65, 2.95, 4.4, P.mudBrickEgypt, { at: [x, -0.95, DZ], jitter: false });
+        boxes(b, [[x + s * 0.75, -0.6, DZ - 2.0, 1.6, 1.7, 0.45], [x + s * 0.75, -0.6, DZ + 2.0, 1.6, 1.7, 0.45]], tint(P.mudBrickEgypt, -0.03), { jitter: false });
+        b.box(0.85, 0.12, 4.6, P.mudBrickPale, { at: [x, 2.0, DZ], jitter: false });
+      }
+    });
     // half taken down: the last of the water runs out between the reeds
     const st: Bx[] = [];
     for (let i = 0; i < 6; i++) st.push([CUT - 1.05 + i * 0.42, -0.9, DZ - 0.6, 0.1, 2.35 + hash(i, 3) * 0.5, 0.1]);

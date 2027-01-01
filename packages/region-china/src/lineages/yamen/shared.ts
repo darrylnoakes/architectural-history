@@ -258,12 +258,15 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
   let roofY = beamTop;
   b.group({ at: o.at }, () => {
     if (o.base > 0) {
-      b.terrace(W + m * 2, D + m * 2, o.base, o.baseColor ?? P.jinshanGranite, {
+      const platform = () => b.terrace(W + m * 2, D + m * 2, o.base, o.baseColor ?? P.jinshanGranite, {
         stairs: o.stairs ?? ['+z'],
         top: o.baseTop ?? tint(o.baseColor ?? P.jinshanGranite, 0.04),
         profile: o.profile,
         balustrade: o.balustrade,
       });
+      // a high terrace is solid ground in the ruin; a low one the builder knows by itself
+      if (o.base > 1.7) b.solid(platform);
+      else platform();
     }
     b.pillars(xs, zs, r, o.colH, T, { at: [0, floor, 0], only: 'perimeter', segs: o.segs ?? 6 });
     const frontZ = zs[zs.length - 1];

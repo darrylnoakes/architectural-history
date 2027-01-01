@@ -141,8 +141,10 @@ export function garlands(b: Builder, r: number, y: number, n: number, sag: numbe
 /** A small solid stupa given by a pilgrim or in memory of a monk. `r` is the radius of its dome. */
 export function votive(b: Builder, x: number, z: number, r: number, color: number, stone: number): void {
   b.group({ at: [x, 0, z] }, () => {
-    b.box(r * 2.9, r * 0.9, r * 2.9, tint(color, -0.04));
-    b.lathe([[r * 1.2, r * 0.9], [r * 1.18, r * 1.55], [r, r * 1.6], [r * 0.82, r * 2.3], [r * 0.3, r * 2.78]], color, { segs: 8 });
+    b.solid(() => {
+      b.box(r * 2.9, r * 0.9, r * 2.9, tint(color, -0.04));
+      b.lathe([[r * 1.2, r * 0.9], [r * 1.18, r * 1.55], [r, r * 1.6], [r * 0.82, r * 2.3], [r * 0.3, r * 2.78]], color, { segs: 8 });
+    });
     b.box(r * 0.5, r * 0.36, r * 0.5, stone, { at: [0, r * 2.75, 0] });
     b.lathe([[0.05, r * 3.1], [0.04, r * 3.5], [r * 0.42, r * 3.5], [0.02, r * 3.68]], stone, { segs: 6 });
   });
@@ -309,7 +311,7 @@ export interface StupaLook {
 export function kushanStupa(b: Builder, c: StupaLook): void {
   b.group({ at: [0, 0, SZ] }, () => {
     const H = TERR / 2;
-    b.terrace(TERR, TERR, TERR_H, c.terrace, { stairs: [{ side: '+z', w: 3.6 }], top: tint(c.terrace, 0.03), stairColor: c.stone });
+    b.solid(() => b.terrace(TERR, TERR, TERR_H, c.terrace, { stairs: [{ side: '+z', w: 3.6 }], top: tint(c.terrace, 0.03), stairColor: c.stone }));
     // a plinth and a cornice, and flat pilasters along the walls
     const T = new Tri();
     for (let k = 0; k < 4; k++) {
@@ -325,7 +327,7 @@ export function kushanStupa(b: Builder, c: StupaLook): void {
         }
       }
     }
-    T.put(b, c.trim);
+    b.solid(() => T.put(b, c.trim));
     squareRailing(b, TERR - 0.5, TERR_H, 1.05, 3.2, c.stone, 3.8);
     // the two free-standing pillars that flank the head of the stair on the carved slabs
     b.sym((s) => {
@@ -339,11 +341,13 @@ export function kushanStupa(b: Builder, c: StupaLook): void {
     // the drum in two tiers, each with its cornice
     let y = TERR_H;
     for (const [t, n] of [[T1, 16], [T2, 14]] as const) {
-      b.lathe([[t.r + 0.22, y], [t.r, y + 0.34], [t.r, y + t.h - 0.36], [t.r + 0.3, y + t.h - 0.3], [t.r + 0.3, y + t.h], [t.r - 1.6, y + t.h + 0.02]], c.body, { segs: 26 });
-      niches(b, t.r, y + 0.34, t.h - 0.7, n, c.trim, c.niche);
+      b.solid(() => {
+        b.lathe([[t.r + 0.22, y], [t.r, y + 0.34], [t.r, y + t.h - 0.36], [t.r + 0.3, y + t.h - 0.3], [t.r + 0.3, y + t.h], [t.r - 1.6, y + t.h + 0.02]], c.body, { segs: 26 });
+        niches(b, t.r, y + 0.34, t.h - 0.7, n, c.trim, c.niche);
+      });
       y += t.h;
     }
-    b.indoDome(DOME, c.body, { at: [0, y, 0], profile: 'hemisphere', rise: DOME_RISE, segs: 26, rows: 6, finial: 'none' });
+    b.solid(() => b.indoDome(DOME, c.body, { at: [0, y, 0], profile: 'hemisphere', rise: DOME_RISE, segs: 26, rows: 6, finial: 'none' }));
     crown(b, DOME_TOP - 0.25, 2.5, 7.0, 7, 1.75, c.stone);
     b.lathe([[DOME + 0.16, y], [DOME + 0.16, y + 0.35], [DOME - 0.05, y + 0.42]], c.trim, { segs: 26 });
   });

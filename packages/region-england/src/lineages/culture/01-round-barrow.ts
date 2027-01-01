@@ -25,11 +25,11 @@ export const roundBarrow: BuildingDef = {
     b.lathe([[12.4, 0.48], [13.2, 0.38], [14.4, 0.12], [14.8, 0]], tint(grass, -0.02), { segs: 28 });
     b.lathe([[10.1, 0.5], [10.5, 0.18], [11.6, 0.1], [12.4, 0.48]], mix(P.hedge, P.soil, 0.35), { segs: 28 });
     // the mound itself
-    b.lathe(
+    b.solid(() => b.lathe(
       [[0, 2.85], [2.5, 2.78], [4.6, 2.5], [6.4, 2.0], [7.9, 1.4], [9.2, 0.85], [10.1, 0.52], [10.2, 0.4]],
       grass,
       { segs: 24 },
-    );
+    ));
 
     // the standing stone, leaning a little
     b.lasting(() => {

@@ -355,9 +355,11 @@ export function earthGateway(b: Builder, stage: 'earth' | 'han', timber: number)
   const px1 = ROAD_X + EP.pw / 2;
   const bot: [number, number, number, number] = [EP.x0, EP.x1, EP.z0, EP.z1];
   const top: [number, number, number, number] = [EP_TOP.x0, EP_TOP.x1, EP_TOP.z0, EP_TOP.z1];
-  earthBlock(b, [EP.x0, px0, EP.z0, EP.z1], [EP_TOP.x0, px0, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
-  earthBlock(b, [px1, EP.x1, EP.z0, EP.z1], [px1, EP_TOP.x1, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
-  earthBlock(b, bot, top, H, EP.ph, H, P.rammedEarth);
+  b.solid(() => {
+    earthBlock(b, [EP.x0, px0, EP.z0, EP.z1], [EP_TOP.x0, px0, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
+    earthBlock(b, [px1, EP.x1, EP.z0, EP.z1], [px1, EP_TOP.x1, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
+    earthBlock(b, bot, top, H, EP.ph, H, P.rammedEarth);
+  });
   const zIn = EP.z0 + (EP.batter * EP.ph) / H;
   const zOut = EP.z1 - (EP.batter * EP.ph) / H;
   timberPassage(b, ROAD_X, EP.pw, EP.ph, zIn, zOut, timber);

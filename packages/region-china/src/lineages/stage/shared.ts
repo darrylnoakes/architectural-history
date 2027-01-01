@@ -290,7 +290,7 @@ export function pond(b: Builder, outline: Pt[], o: { depth?: number; water?: num
       for (let j = 0; j < n; j++) {
         const t = (j + 0.25 + b.rand() * 0.5) / n;
         const r = 0.38 + b.rand() * 0.3;
-        b.blob(r, tint(P.taihuStone, (b.rand() - 0.5) * 0.1), { at: [p[0] + (q[0] - p[0]) * t, -0.2 + r * 0.25, p[1] + (q[1] - p[1]) * t], stretch: [1.3, 0.75, 1.0], rotY: b.rand() * 6.28, detail: 0 });
+        b.solid(() => { b.blob(r, tint(P.taihuStone, (b.rand() - 0.5) * 0.1), { at: [p[0] + (q[0] - p[0]) * t, -0.2 + r * 0.25, p[1] + (q[1] - p[1]) * t], stretch: [1.3, 0.75, 1.0], rotY: b.rand() * 6.28, detail: 0 }); });
       }
     }
   }

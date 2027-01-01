@@ -133,7 +133,7 @@ archSlab(b, w, h, open, openH, light, dark, [x, y, z], facing);
       const choir = at(plainPlan(7.0), 0, -15.0);
       raise(choir, [...FOOT, ...LOWER, ...UPPER]);
       b.box(5.6, ROOF - 0.1, 3.4, red, { at: [0, 0, -12.6] });
-      raise(rect(-4.0, 4.0, -25, -18), FOOT);
+      b.solid(() => raise(rect(-4.0, 4.0, -25, -18), FOOT));
       b.sym((s) => arch(1.9, 3.3, s * 3.5, FLOOR + 0.5, -15.0, s > 0 ? '+x' : '-x', 1.0, 2.5));
       b.sym((s) => arch(1.9, 2.8, s * 3.5, MID + 0.35, -15.0, s > 0 ? '+x' : '-x', 1.0, 2.1));
 

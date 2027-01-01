@@ -146,15 +146,15 @@ function bankBarn(b: Builder, boards: number): void {
   for (const s of [-1, 1]) {
     const x0 = s < 0 ? XB0 : XC + 2.9;
     const x1 = s < 0 ? XC - 2.9 : XB1;
-    b.extrude(
+    b.solid(() => b.extrude(
       [[-ZR, 0], [-ZR, LH - 0.35], [-(ZR - 1.2), LH - 0.75], [-(ZR - 2.4), 1.3], [-(ZR - 3.4), 0.45], [-(ZR - 4.0), 0]],
       x1 - x0,
       turf,
       { at: [(x0 + x1) / 2, 0, 0], rotY: Math.PI / 2 },
-    );
+    ));
     b.collider(x1 - x0, 3.6, { at: [(x0 + x1) / 2, 0, ZR - 1.8] });
   }
-  b.extrude([[-ZR, 0], [-ZR, LH], [-(ZR - RAMP), 0]], 5.2, tint(P.earth, 0.04), { at: [XC, 0, 0], rotY: Math.PI / 2 });
+  b.solid(() => b.extrude([[-ZR, 0], [-ZR, LH], [-(ZR - RAMP), 0]], 5.2, tint(P.earth, 0.04), { at: [XC, 0, 0], rotY: Math.PI / 2 }));
   // the wheel track up the ramp
   const k = LH / RAMP;
   const track: number[] = [];

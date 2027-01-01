@@ -70,46 +70,51 @@ export function grow(pts: Pt[], r: number): Pt[] {
 
 /** A terrace cut in earth: a flat top `pts` at height y1, its scarp falling to y0 over `run`. The scarp is raw earth above and turf below. */
 export function scarp(b: Builder, pts: Pt[], y0: number, y1: number, run: number, top: number, side: number, bare: number) {
-  // points along the edge every few metres, a little uneven
-  const rnd = mulberry32(Math.round(pts[0][0] * 31 + y1 * 77));
-  const line: Pt[] = [];
-  pts.forEach((p, i) => {
-    const q = pts[(i + 1) % pts.length];
-    const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5));
-    for (let j = 0; j < n; j++) line.push([p[0] + ((q[0] - p[0]) * j) / n, p[1] + ((q[1] - p[1]) * j) / n]);
+  // a terrace cut in the hill: solid ground
+  b.solid(() => {
+    // points along the edge every few metres, a little uneven
+    const rnd = mulberry32(Math.round(pts[0][0] * 31 + y1 * 77));
+    const line: Pt[] = [];
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length];
+      const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5));
+      for (let j = 0; j < n; j++) line.push([p[0] + ((q[0] - p[0]) * j) / n, p[1] + ((q[1] - p[1]) * j) / n]);
+    });
+    // raw earth above, turf creeping up from the foot, the edge between them uneven
+    const k = line.map(() => 0.38 + rnd() * 0.34);
+    const foot = grow(line, run);
+    const mid = line.map(([x, z], i) => [x + (foot[i][0] - x) * k[i] * 0.86, z + (foot[i][1] - z) * k[i] * 0.86] as Pt);
+    const G = new Bag(), E = new Bag(), T = new Bag();
+    const ym = (i: number) => y1 + (y0 - y1) * k[i];
+    for (let i = 0; i < line.length; i++) {
+      const j = (i + 1) % line.length;
+      E.quad([line[i][0], y1, line[i][1]], [line[j][0], y1, line[j][1]], [mid[j][0], ym(j), mid[j][1]], [mid[i][0], ym(i), mid[i][1]]);
+      G.quad([mid[i][0], ym(i), mid[i][1]], [mid[j][0], ym(j), mid[j][1]], [foot[j][0], y0 - 0.05, foot[j][1]], [foot[i][0], y0 - 0.05, foot[i][1]]);
+    }
+    T.flat(line, (x, z) => [x, y1, z]);
+    T.add(b, top);
+    G.add(b, side);
+    E.add(b, bare);
   });
-  // raw earth above, turf creeping up from the foot, the edge between them uneven
-  const k = line.map(() => 0.38 + rnd() * 0.34);
-  const foot = grow(line, run);
-  const mid = line.map(([x, z], i) => [x + (foot[i][0] - x) * k[i] * 0.86, z + (foot[i][1] - z) * k[i] * 0.86] as Pt);
-  const G = new Bag(), E = new Bag(), T = new Bag();
-  const ym = (i: number) => y1 + (y0 - y1) * k[i];
-  for (let i = 0; i < line.length; i++) {
-    const j = (i + 1) % line.length;
-    E.quad([line[i][0], y1, line[i][1]], [line[j][0], y1, line[j][1]], [mid[j][0], ym(j), mid[j][1]], [mid[i][0], ym(i), mid[i][1]]);
-    G.quad([mid[i][0], ym(i), mid[i][1]], [mid[j][0], ym(j), mid[j][1]], [foot[j][0], y0 - 0.05, foot[j][1]], [foot[i][0], y0 - 0.05, foot[i][1]]);
-  }
-  T.flat(line, (x, z) => [x, y1, z]);
-  T.add(b, top);
-  G.add(b, side);
-  E.add(b, bare);
 }
 
 /** A bank of earth along a line: `w` wide at the foot, `h` high, standing at y. */
 export function bank(b: Builder, pts: Pt[], y: number, w: number, h: number, color: number) {
-  const T = new Bag();
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const [p, q] = [pts[i], pts[i + 1]];
-    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l;
-    const at = (e: Pt, k: number, yy: number): V => [e[0] + nx * k, yy, e[1] + nz * k];
-    const a = w / 2, c = w * 0.2;
-    T.quad(at(p, a, y), at(q, a, y), at(q, c, y + h), at(p, c, y + h));
-    T.quad(at(p, c, y + h), at(q, c, y + h), at(q, -c, y + h), at(p, -c, y + h));
-    T.quad(at(p, -c, y + h), at(q, -c, y + h), at(q, -a, y), at(p, -a, y));
-    for (const e of [p, q]) T.quad(at(e, a, y), at(e, c, y + h), at(e, -c, y + h), at(e, -a, y));
-  }
-  T.add(b, color);
+  b.solid(() => {
+    const T = new Bag();
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [p, q] = [pts[i], pts[i + 1]];
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l;
+      const at = (e: Pt, k: number, yy: number): V => [e[0] + nx * k, yy, e[1] + nz * k];
+      const a = w / 2, c = w * 0.2;
+      T.quad(at(p, a, y), at(q, a, y), at(q, c, y + h), at(p, c, y + h));
+      T.quad(at(p, c, y + h), at(q, c, y + h), at(q, -c, y + h), at(p, -c, y + h));
+      T.quad(at(p, -c, y + h), at(q, -c, y + h), at(q, -a, y), at(p, -a, y));
+      for (const e of [p, q]) T.quad(at(e, a, y), at(e, c, y + h), at(e, -c, y + h), at(e, -a, y));
+    }
+    T.add(b, color);
+  });
 }
 
 /** Walkers stop at a line. */

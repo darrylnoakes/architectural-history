@@ -200,7 +200,7 @@ export const taipingPalace: BuildingDef = {
     const pond: [number, number][] = [[-19.6, 12], [-6, 13], [-3.4, 4], [-6.6, -6], [-12, -9], [-19.6, -7]];
     b.dig(pond, 1.1, { slope: 1.3, color: P.water });
     for (const [x, z, r] of [[-19.2, 14.5, 1.3], [-17.6, 15.8, 0.9], [-4.4, -8.4, 1.0], [-20, -9.4, 1.1], [-15.6, 15.4, 0.7]] as [number, number, number][]) {
-      b.blob(r, P.taihuStone, { at: [x, r * 0.6, z], stretch: [1, 1.6, 0.9], detail: 0 });
+      b.solid(() => { b.blob(r, P.taihuStone, { at: [x, r * 0.6, z], stretch: [1, 1.6, 0.9], detail: 0 }); });
     }
     // a square pavilion on the bank, half over the water
     const px = -13;
