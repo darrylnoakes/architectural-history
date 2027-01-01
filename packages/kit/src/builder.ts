@@ -289,7 +289,7 @@ function isBar(g: THREE.BufferGeometry): boolean {
 }
 
 /** What `add` knows of a piece when it is made; the rest is settled when the building is finished. */
-interface RuinNote { fate: 'fabric' | 'loose' | 'lasting'; group: number; roof: 'cover' | 'fill' | null }
+interface RuinNote { fate: 'fabric' | 'loose' | 'lasting' | 'solid'; group: number; roof: 'cover' | 'fill' | null }
 
 /**
  * How much of a piece's surface stands upright (within about 68° of it), from 0 to 1, and how much
@@ -316,15 +316,18 @@ const RUIN_UPPER = 0.9;
 
 function ruinVertex(shader: { vertexShader: string }) {
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', `#include <common>\nattribute vec3 ruin;\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\nvarying float vRuinSmall;\n${RUIN_GLSL}`)
+    .replace('#include <common>', `#include <common>\nattribute vec4 ruin;\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\nvarying float vRuinSmall;\nvarying float vRuinBase;\n${RUIN_GLSL}`)
     // the ragged cut is drawn across the world (so neighbours differ) but measured from the building's
-    // own ground: a ruin on a hill or a terrace must not be cut away whole
+    // own ground: a ruin on a hill or a terrace must not be cut away whole. Within the building it is
+    // measured from the solid ground the piece stands on (`ruin.w`): a column on a podium is a stump
+    // on the podium, not a column cut off below its own foot
     .replace(
       '#include <begin_vertex>',
       `#include <begin_vertex>
       vRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
       vRuinPos.y = transformed.y;
-      // how high the foot of the piece is, or -1 for a piece that stands whole, -2 for one that is only weathered
+      vRuinBase = ruin.w * 0.01;
+      // how high the foot of the piece is above that ground, or -1 for a piece that stands whole, -2 for one that is only weathered
       vRuinSmall = ruin.z >= 0.0 && ruin.z < 32000.0 ? 1.0 : 0.0;
       vRuinFoot = ruin.z > 32766.5 ? -1.0 : ruin.z > 32000.0 ? -2.0 : (ruin.z < 0.0 ? -ruin.z - 1.0 : ruin.z) * 0.01;
       // a piece that was carried off is not drawn (all its corners fall on one point), and nor is a
@@ -345,13 +348,15 @@ function ruinVertex(shader: { vertexShader: string }) {
 const RUIN_CUT = /* glsl */ `
   bool ruinWhole = vRuinFoot < -0.5;
   float ruinTop = ruinHeight(vRuinPos);
+  // how high this point is above the solid ground its piece stands on
+  float ruinY = vRuinPos.y - vRuinBase;
   if (!ruinWhole) {
     vec3 ruinN = normalize(cross(dFdx(vRuinPos), dFdy(vRuinPos)));
     // a level face is cut along the steps alone: the ragged edge would speckle it where it lies near a step
-    if (vRuinPos.y > (abs(ruinN.y) > 0.9 ? ruinStep(vRuinPos) - 0.03 : ruinTop)) discard;
+    if (ruinY > (abs(ruinN.y) > 0.9 ? ruinStep(vRuinPos) - 0.03 : ruinTop)) discard;
     if (vRuinFoot > ${RUIN_UPPER.toFixed(2)} && abs(ruinN.y) > 0.38) discard;
     // and no lid is left on a shell whose walls happen to stand to their full height
-    if (vRuinSmall < 0.5 && vRuinPos.y > 0.6 && abs(ruinN.y) > 0.9) discard;
+    if (vRuinSmall < 0.5 && ruinY > 0.6 && abs(ruinN.y) > 0.9) discard;
     // the underside of a solid that stood on the ground shows once its top is off, and flickers against the ground
     if (vRuinPos.y < 0.012 && abs(ruinN.y) > 0.9) discard;
   }`;
@@ -374,9 +379,9 @@ export function getRuinMaterials(dry = false): { surface: THREE.Material; depth:
   if (!_ruin[key]) {
     const weather = dry
       ? `diffuseColor.rgb = mix(diffuseColor.rgb, vec3(ruinLum) * vec3(1.0, 0.95, 0.84), 0.4) * 0.95;
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.66, 0.57, 0.43), smoothstep(0.55, 0.0, ruinTop - vRuinPos.y) * 0.6);`
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.66, 0.57, 0.43), smoothstep(0.55, 0.0, ruinTop - ruinY) * 0.6);`
       : `diffuseColor.rgb = mix(diffuseColor.rgb, vec3(ruinLum) * vec3(0.96, 0.98, 0.9), 0.55) * 0.9;
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.17, 0.24, 0.11), smoothstep(0.55, 0.0, ruinTop - vRuinPos.y) * 0.65);`;
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.17, 0.24, 0.11), smoothstep(0.55, 0.0, ruinTop - ruinY) * 0.65);`;
     const surface = new THREE.MeshStandardMaterial({
       vertexColors: true,
       flatShading: true,
@@ -387,12 +392,12 @@ export function getRuinMaterials(dry = false): { surface: THREE.Material; depth:
     surface.onBeforeCompile = (shader) => {
       ruinVertex(shader);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\nvarying float vRuinSmall;\n${RUIN_GLSL}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\nvarying float vRuinSmall;\nvarying float vRuinBase;\n${RUIN_GLSL}`)
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
           ${RUIN_CUT}
-          if (vRuinFoot < -1.5) ruinTop = vRuinPos.y + 1.0;
+          if (vRuinFoot < -1.5) ruinTop = ruinY + 1.0;
           if (!ruinWhole || vRuinFoot < -1.5) {
             float ruinLum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
             ${weather}
@@ -404,7 +409,7 @@ export function getRuinMaterials(dry = false): { surface: THREE.Material; depth:
     depth.onBeforeCompile = (shader) => {
       ruinVertex(shader);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\nvarying float vRuinSmall;\n${RUIN_GLSL}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\nvarying float vRuinSmall;\nvarying float vRuinBase;\n${RUIN_GLSL}`)
         .replace('void main() {', `void main() {\n${RUIN_CUT}`);
     };
     depth.customProgramCacheKey = () => 'ruin-depth';
@@ -482,7 +487,7 @@ export class Builder {
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
-  private _fate: 'fabric' | 'loose' | 'lasting' = 'fabric';
+  private _fate: 'fabric' | 'loose' | 'lasting' | 'solid' = 'fabric';
   /** Which outermost `lasting` call a piece was made in (0: none), so that a tree is judged as one thing. */
   private _lastingId = 0;
   private _lastingCount = 0;
@@ -607,10 +612,22 @@ export class Builder {
     return this.fated('lasting', fn);
   }
 
-  /** Both give back whatever `fn` gives back, so the body of a helper can be wrapped whole. */
-  private fated<T>(fate: 'loose' | 'lasting', fn: () => T): T {
+  /**
+   * What is built inside `fn` is solid ground, however high: living rock, an earth bank, a mound, the
+   * filled podium of a temple, a terrace and the fill behind its wall. A ruin does not break it down,
+   * and whatever stands on it is measured from its top, so a castle on its rock falls into stumps on
+   * the rock. (A low broad platform needs no marking: the builder knows one when it sees it. Mark
+   * what is taller than a man.) Do not wrap a building's own walls in this, or they never fall.
+   */
+  solid<T>(fn: () => T): T {
+    return this.fated('solid', fn);
+  }
+
+  /** All three give back whatever `fn` gives back, so the body of a helper can be wrapped whole. */
+  private fated<T>(fate: 'loose' | 'lasting' | 'solid', fn: () => T): T {
     const was = this._fate, id = this._lastingId;
-    if (was !== 'loose') this._fate = fate;
+    // loose wins over everything; a tree or a statue on the rock is still lasting
+    if (was !== 'loose' && !(fate === 'solid' && was === 'lasting')) this._fate = fate;
     if (fate === 'lasting' && was === 'fabric') this._lastingId = ++this._lastingCount;
     try {
       return fn();
@@ -1373,29 +1390,35 @@ export class Builder {
 
   /**
    * Decide what becomes of every piece in a ruin, and write it on the piece (the `ruin` attribute: the
-   * middle of the piece on the ground, in centimetres, and a mark or the height of its foot).
+   * middle of the piece on the ground, in centimetres; a mark or the height of its foot; and the
+   * height of the solid ground it stands on, from which its foot and the cut are measured).
    *
-   * - Loose pieces go. Lasting ones stand whole, if they stand on the ground or on a platform.
-   * - A low broad solid on the ground (a platform, a podium, steps) is not cut: only walls break down.
-   *   A floor laid on one stays with it.
+   * - Loose pieces go. Lasting ones stand whole, if they stand on the ground or on solid ground.
+   * - Solid ground is not cut: whatever is marked `solid`, and a low broad solid lying on the ground
+   *   or on solid ground (a platform, a podium, steps, the next step, a floor laid on a platform).
+   *   Only walls break down.
+   * - Whatever stands on solid ground is measured from its top, so a column on a podium is a stump
+   *   on the podium. What a standing piece carries is measured from the same ground as the piece.
    * - Upstairs, floors and flat roofs go, and so do roof coverings (whatever is nearly all slope) and
-   *   long timbers that do not stand upright. Whatever else is upstairs stays only if something that still stands carries it: a piece
-   *   that stood on a floor, on a roof or on nothing goes with them. Nothing is left hanging in the air.
+   *   long timbers that do not stand upright or lie on standing fabric. Whatever else is upstairs
+   *   stays only if something that still stands carries it: a piece that stood on a floor, on a roof
+   *   or on nothing goes with them. Nothing is left hanging in the air.
    * - What stays is cut at the ragged height by the shader, which also takes a small piece whole when
    *   the wall under it has gone.
    */
   private markRuins(): void {
-    type Piece = { g: THREE.BufferGeometry; bb: THREE.Box3; glass: boolean; note: RuinNote; small: boolean; mark: number };
+    type Piece = { g: THREE.BufferGeometry; bb: THREE.Box3; glass: boolean; note: RuinNote; small: boolean; mark: number; base: number; flat: boolean };
     const pieces: Piece[] = [];
     for (const kind of ['matte', 'glass'] as MatKind[]) {
       for (const g of this.buckets[kind]) {
         const bb = g.boundingBox!;
-        pieces.push({ g, bb, glass: kind === 'glass', note: g.userData.ruin as RuinNote, small: Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) < RUIN_SMALL, mark: 0 });
+        pieces.push({ g, bb, glass: kind === 'glass', note: g.userData.ruin as RuinNote, small: Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) < RUIN_SMALL, mark: 0, base: 0, flat: true });
       }
     }
     const cm = (v: number) => Math.max(-32000, Math.min(32000, Math.round(v * 100)));
-    // the foot of a small piece is written as it is, that of a large one as -(foot + 1)
-    const standing = (p: Piece) => { const f = Math.max(0, cm(p.bb.min.y)); return p.small ? f : -f - 1; };
+    // the foot of a piece is measured from the solid ground it stands on; that of a small piece is
+    // written as it is, that of a large one as -(foot + 1)
+    const standing = (p: Piece) => { const f = Math.max(0, cm(p.bb.min.y - p.base)); return p.small ? f : -f - 1; };
 
     // what can carry something: found by the squares of ground it covers
     const CELL = 4, grid = new Map<number, Piece[]>(), wide: Piece[] = [];
@@ -1408,85 +1431,203 @@ export class Builder {
         if (list) list.push(p); else grid.set(k, [p]);
       }
     };
-    /** Whether something that stands carries the piece: under it, or beside it as a wall carries a window. */
-    const carried = (p: Piece, massOnly = false): boolean => {
+
+    /** How high the top of a solid is at a point (`m` is how far beyond its edge still counts), or -Infinity where it is not under the point. */
+    const surface = (q: Piece, x: number, z: number, m: number): number => {
+      const b = q.bb;
+      if (x < b.min.x - m || x > b.max.x + m || z < b.min.z - m || z > b.max.z + m) return -Infinity;
+      if (q.flat) return b.max.y;
+      // rock and banks are not boxes: look at the faces themselves, and a little way in from an edge
+      const a = q.g.attributes.position.array as Float32Array, cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+      for (const [px, pz] of [[x, z], [x + Math.sign(cx - x) * m, z], [x, z + Math.sign(cz - z) * m], [x + Math.sign(cx - x) * m, z + Math.sign(cz - z) * m]]) {
+        let top = -Infinity;
+        for (let i = 0; i + 8 < a.length; i += 9) {
+          const x0 = a[i] - px, z0 = a[i + 2] - pz, x1 = a[i + 3] - px, z1 = a[i + 5] - pz, x2 = a[i + 6] - px, z2 = a[i + 8] - pz;
+          const d0 = x0 * z1 - x1 * z0, d1 = x1 * z2 - x2 * z1, d2 = x2 * z0 - x0 * z2;
+          if ((d0 < 0 || d1 < 0 || d2 < 0) && (d0 > 0 || d1 > 0 || d2 > 0)) continue;
+          const sum = d0 + d1 + d2;
+          if (Math.abs(sum) < 1e-7) continue;
+          const y = (d1 * a[i + 1] + d2 * a[i + 4] + d0 * a[i + 7]) / sum;
+          if (y > top) top = y;
+        }
+        if (top > -Infinity) return top;
+      }
+      return -Infinity;
+    };
+    /** Whether the top of a solid is one level face the size of the solid (then its box says how high it is everywhere). */
+    const flatTop = (p: Piece): boolean => {
+      const a = p.g.attributes.position.array as Float32Array, top = p.bb.max.y - 0.03;
+      let area = 0;
+      for (let i = 0; i + 8 < a.length; i += 9) {
+        if (a[i + 1] < top || a[i + 4] < top || a[i + 7] < top) continue;
+        area += Math.abs((a[i + 3] - a[i]) * (a[i + 8] - a[i + 2]) - (a[i + 6] - a[i]) * (a[i + 5] - a[i + 2])) / 2;
+      }
+      return area > 0.97 * (p.bb.max.x - p.bb.min.x) * (p.bb.max.z - p.bb.min.z);
+    };
+    const solid = (p: Piece) => { p.mark = RUIN_MASS; p.flat = flatTop(p); carry(p); };
+    /**
+     * The solid ground a piece stands on or in (a platform, a podium, rock): how high its top is under
+     * the piece, how much of the piece's foot is over it, and whether its middle is. Nothing (`share`
+     * 0) if less than half of the foot is over solid ground.
+     */
+    const ground = (p: Piece, reach = 0.35): { base: number; share: number; mid: boolean } => {
+      const foot = p.bb.min.y, head = p.bb.max.y, m = p.small ? 0.45 : 0.7;
+      const at = (x: number, z: number): number => {
+        let top = -Infinity;
+        const see = (q: Piece) => {
+          if (q === p || q.mark !== RUIN_MASS || q.bb.max.y < foot - reach) return;
+          const y = surface(q, x, z, m);
+          // it stands on the solid or rises out of it: not something buried in it, or far above it
+          if (y > top && y >= foot - reach && y < head - 0.02) top = y;
+        };
+        grid.get(Math.floor(x / CELL) * 8192 + Math.floor(z / CELL))?.forEach(see);
+        wide.forEach(see);
+        return top;
+      };
+      const mid = at((p.bb.min.x + p.bb.max.x) / 2, (p.bb.min.z + p.bb.max.z) / 2);
+      if (p.small) return mid > -Infinity ? { base: mid, share: 1, mid: true } : { base: 0, share: 0, mid: false };
+      const pos = p.g.attributes.position.array as Float32Array, n = pos.length / 3, step = Math.max(1, Math.floor(n / 160));
+      let feet = 0, on = 0, low = Infinity;
+      for (let i = 0; i < n; i += step) {
+        if (pos[i * 3 + 1] > foot + 0.12) continue;
+        feet++;
+        const y = at(pos[i * 3], pos[i * 3 + 2]);
+        if (y > -Infinity) { on++; if (y < low) low = y; }
+      }
+      return on > 0 && on * 2 >= feet ? { base: low, share: on / feet, mid: mid > -Infinity } : { base: 0, share: 0, mid: false };
+    };
+
+    /** What still stands and carries the piece, under it or beside it as a wall carries a window; nothing if it stood on a floor, a roof or the air. */
+    const carrier = (p: Piece): Piece | null => {
       const foot = p.bb.min.y, cx = (p.bb.min.x + p.bb.max.x) / 2, cz = (p.bb.min.z + p.bb.max.z) / 2;
+      // what a carrier's own ground is to the piece it carries
+      const under = (q: Piece) => (q.mark === RUIN_MASS ? Math.min(q.bb.max.y, foot) : q.base);
+      if (!p.small) {
+        // a large piece is carried where its foot is: most of the points it stands on must have something under them
+        const pos = p.g.attributes.position.array as Float32Array, n = pos.length / 3, step = Math.max(1, Math.floor(n / 400));
+        const holders = new Map<Piece, number>();
+        let feet = 0, held = 0;
+        for (let i = 0; i < n; i += step) {
+          if (pos[i * 3 + 1] > foot + 0.12) continue;
+          const vx = pos[i * 3], vz = pos[i * 3 + 2];
+          const holds = (q: Piece) => q !== p && q.bb.min.y < foot - 0.02 && q.bb.max.y > foot - 0.35
+            && vx > q.bb.min.x - 0.7 && vx < q.bb.max.x + 0.7 && vz > q.bb.min.z - 0.7 && vz < q.bb.max.z + 0.7;
+          feet++;
+          const q = grid.get(Math.floor(vx / CELL) * 8192 + Math.floor(vz / CELL))?.find(holds) ?? wide.find(holds);
+          if (q) { held++; holders.set(q, (holders.get(q) ?? 0) + 1); }
+        }
+        if (held * 2 < feet || held === 0) return null;
+        let best: Piece | null = null, most = 0;
+        for (const [q, k] of holders) if (k > most || (k === most && best && under(q) > under(best))) { best = q; most = k; }
+        return best;
+      }
       const ok = (q: Piece) => {
         if (q === p || q.bb.min.y > foot - 0.02 || q.bb.max.y < foot - 0.35) return false;
-        if (massOnly && q.mark !== RUIN_MASS) return false;
         if (q.note.roof === 'fill') return false;
         const inX = Math.min(cx - q.bb.min.x, q.bb.max.x - cx), inZ = Math.min(cz - q.bb.min.z, q.bb.max.z - cz);
         if (inX < -0.45 || inZ < -0.45) return false;
         // at one of its faces, or on its wall head; deep inside it stood on a floor or a roof, which is gone
         return Math.min(inX, inZ) < 0.6 || ((q.small || q.mark === RUIN_MASS) && foot > q.bb.max.y - 0.35);
       };
-      if (!p.small) {
-        // a large piece is carried where its foot is: most of the points it stands on must have something under them
-        const pos = p.g.attributes.position.array as Float32Array, n = pos.length / 3, step = Math.max(1, Math.floor(n / 400));
-        let feet = 0, held = 0;
-        for (let i = 0; i < n; i += step) {
-          if (pos[i * 3 + 1] > foot + 0.12) continue;
-          const vx = pos[i * 3], vz = pos[i * 3 + 2];
-          const holds = (q: Piece) => q !== p && q.bb.min.y < foot - 0.02 && q.bb.max.y > foot - 0.35 && (!massOnly || q.mark === RUIN_MASS)
-            && vx > q.bb.min.x - 0.7 && vx < q.bb.max.x + 0.7 && vz > q.bb.min.z - 0.7 && vz < q.bb.max.z + 0.7;
-          feet++;
-          if (grid.get(Math.floor(vx / CELL) * 8192 + Math.floor(vz / CELL))?.some(holds) || wide.some(holds)) held++;
-        }
-        return held * 2 >= feet && held > 0;
-      }
+      let best: Piece | null = null;
+      const see = (q: Piece) => { if (ok(q) && (!best || under(q) > under(best))) best = q; };
       const [x0, x1, z0, z1] = cells(p.bb, 0.45);
-      for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
-        const list = grid.get(x * 8192 + z);
-        if (list) for (const q of list) if (ok(q)) return true;
-      }
-      return wide.some(ok);
+      for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) grid.get(x * 8192 + z)?.forEach(see);
+      wide.forEach(see);
+      return best;
     };
 
-    const upstairs: Piece[] = [], floors: Piece[] = [];
+    /**
+     * Whether a level timber lies on standing fabric along its length, as a log lies on the log under
+     * it and a wall plate on its wall. A beam across a room is held at its ends only, and goes. Gives
+     * back what it lies on.
+     */
+    const laid = (p: Piece): Piece | null => {
+      const foot = p.bb.min.y, x = p.bb.max.x - p.bb.min.x, z = p.bb.max.z - p.bb.min.z, cx = (p.bb.min.x + p.bb.max.x) / 2, cz = (p.bb.min.z + p.bb.max.z) / 2;
+      const holders = new Map<Piece, number>();
+      let held = 0;
+      for (let k = 0; k < 7; k++) {
+        const t = (k + 0.5) / 7 - 0.5, px = x > z ? cx + t * x : cx, pz = x > z ? cz : cz + t * z;
+        const under = (q: Piece) => q !== p && !q.note.roof && q.bb.max.y > foot - 0.12 && q.bb.max.y < foot + 0.1
+          && px > q.bb.min.x - 0.15 && px < q.bb.max.x + 0.15 && pz > q.bb.min.z - 0.15 && pz < q.bb.max.z + 0.15;
+        const q = grid.get(Math.floor(px / CELL) * 8192 + Math.floor(pz / CELL))?.find(under) ?? wide.find(under);
+        if (q) { held++; holders.set(q, (holders.get(q) ?? 0) + 1); }
+      }
+      if (held < 5) return null;
+      let best: Piece | null = null, most = 0;
+      for (const [q, k] of holders) if (k > most) { best = q; most = k; }
+      return best;
+    };
+
     /** A roof covering built by hand (nearly all slope), or a spread of rafters or trusses: it goes with the roof. */
     const loft = (p: Piece) => {
       const { upright, area } = uprightShare(p.g), x = p.bb.max.x - p.bb.min.x, y = p.bb.max.y - p.bb.min.y, z = p.bb.max.z - p.bb.min.z;
       return upright < 0.2 || (Math.min(x, z) > 0.5 && area < 0.25 * 2 * (x * y + y * z + z * x));
     };
+
+    const fabric: Piece[] = [];
     for (const p of pieces) {
-      const { bb, note } = p, h = bb.max.y - bb.min.y, upper = bb.min.y > RUIN_UPPER;
-      if (note.fate === 'loose') p.mark = RUIN_GONE;
+      if (p.note.fate === 'loose') p.mark = RUIN_GONE;
       else if (p.glass) p.mark = RUIN_SLAB; // the glass is out, and carries nothing
-      else if (note.fate === 'lasting') p.mark = RUIN_WHOLE;
-      else if (!p.small && h < 0.6 && bb.min.y > 0.6) floors.push(p);
-      else if (!upper) {
-        const mass = bb.min.y < 0.3 && bb.max.y <= 1.7 && Math.min(bb.max.x - bb.min.x, bb.max.z - bb.min.z) >= 2.5;
-        p.mark = mass ? RUIN_MASS : standing(p);
-        carry(p);
-      } else if (note.roof === 'cover' || isBar(p.g) || loft(p)) p.mark = RUIN_SLAB;
-      else upstairs.push(p);
+      else if (p.note.fate === 'lasting') p.mark = RUIN_WHOLE;
+      else fabric.push(p);
     }
-    // a floor laid on a solid platform stays with it; one that spanned a room has fallen in
-    for (const p of floors.sort((a, b) => a.bb.min.y - b.bb.min.y)) {
-      const on = (q: Piece) => q.mark === RUIN_MASS && q.bb.max.y > p.bb.min.y - 0.35 && q.bb.max.y < p.bb.min.y + 0.06
-        && q.bb.min.x < p.bb.min.x + 0.6 && q.bb.max.x > p.bb.max.x - 0.6 && q.bb.min.z < p.bb.min.z + 0.6 && q.bb.max.z > p.bb.max.z - 0.6;
-      if (p.bb.max.y <= 2.2 && pieces.some(on)) { p.mark = RUIN_MASS; carry(p); }
-      else p.mark = RUIN_SLAB;
+    // from the lowest up, so that what is under a piece has been settled before it
+    fabric.sort((a, b) => a.bb.min.y - b.bb.min.y);
+
+    // first the solid ground: what is marked as such, and a low broad solid lying on the ground or on
+    // solid ground (a platform, a podium, steps, the next step on them, a floor laid on one)
+    const walls: Piece[] = [];
+    for (const p of fabric) {
+      const { bb } = p, h = bb.max.y - bb.min.y, broad = Math.min(bb.max.x - bb.min.x, bb.max.z - bb.min.z) >= 2.5;
+      if (p.note.fate === 'solid') { solid(p); continue; }
+      if (bb.min.y < 0.3) {
+        if (broad && bb.max.y <= 1.7) solid(p); else walls.push(p);
+        continue;
+      }
+      // only what is broad passes solid ground on: a plank or a moulding lying on a platform is not a platform
+      if (h > 1.7 || !broad) { walls.push(p); continue; }
+      const g = ground(p);
+      if (g.share >= 0.9 && g.mid && bb.min.y - g.base < 0.3) solid(p);
+      else walls.push(p);
     }
-    // from the lowest up, so that what carries a piece has been settled before it
-    upstairs.sort((a, b) => a.bb.min.y - b.bb.min.y);
-    for (const p of upstairs) {
-      if (carried(p)) { p.mark = standing(p); carry(p); }
-      else p.mark = RUIN_SLAB;
+    // then everything else
+    for (const p of walls) {
+      const { bb, note } = p, h = bb.max.y - bb.min.y, g = ground(p);
+      if (g.share > 0) p.base = g.base;
+      const foot = Math.max(0, bb.min.y - p.base), x = bb.max.x - bb.min.x, z = bb.max.z - bb.min.z;
+      // a log, a plate or a rail lying level: long and narrow
+      const timber = h < 0.6 && Math.min(x, z) < 0.7 && Math.max(x, z) > 1.5;
+      const on = (q: Piece | null) => {
+        if (q) { p.base = q.mark === RUIN_MASS ? Math.min(q.bb.max.y, bb.min.y) : q.base; p.mark = standing(p); carry(p); }
+        else p.mark = RUIN_SLAB;
+      };
+      if (timber && foot > 0.6) on(note.roof ? null : laid(p));
+      else if (!p.small && h < 0.6 && foot > 0.6) p.mark = RUIN_SLAB; // a floor that spanned a room has fallen in
+      else if (foot <= RUIN_UPPER) { p.mark = standing(p); carry(p); }
+      else if (note.roof === 'cover' || isBar(p.g) || loft(p)) p.mark = RUIN_SLAB;
+      else on(carrier(p));
     }
-    // a tree on a roof terrace goes with the roof: what is lasting must stand on the ground or on a platform
+    // a tree on a roof terrace goes with the roof: what is lasting must stand on the ground or on solid ground
     const groups = new Map<number, Piece[]>();
     for (const p of pieces) if (p.note.fate === 'lasting') { const l = groups.get(p.note.group); if (l) l.push(p); else groups.set(p.note.group, [p]); }
     for (const list of groups.values()) {
       const lowest = list.reduce((a, b) => (b.bb.min.y < a.bb.min.y ? b : a));
-      if (lowest.bb.min.y > RUIN_UPPER && !carried(lowest, true)) for (const p of list) p.mark = RUIN_GONE;
+      if (lowest.bb.min.y <= RUIN_UPPER || ground(lowest, 1).share > 0) continue;
+      // or within the bounds of a solid that reaches up to it (a bush on the rim of a rock-cut court)
+      const foot = lowest.bb.min.y, cx = (lowest.bb.min.x + lowest.bb.max.x) / 2, cz = (lowest.bb.min.z + lowest.bb.max.z) / 2;
+      const by = (q: Piece) => q.mark === RUIN_MASS && q.bb.min.y < foot && q.bb.max.y > foot - 1
+        && cx > q.bb.min.x - 0.7 && cx < q.bb.max.x + 0.7 && cz > q.bb.min.z - 0.7 && cz < q.bb.max.z + 0.7;
+      if (grid.get(Math.floor(cx / CELL) * 8192 + Math.floor(cz / CELL))?.some(by) || wide.some(by)) continue;
+      for (const p of list) p.mark = RUIN_GONE;
     }
 
     for (const p of pieces) {
       const n = p.g.attributes.position.count, rx = cm((p.bb.min.x + p.bb.max.x) / 2), rz = cm((p.bb.min.z + p.bb.max.z) / 2);
-      const ruin = new Int16Array(n * 3);
-      for (let i = 0; i < n; i++) { ruin[i * 3] = rx; ruin[i * 3 + 1] = rz; ruin[i * 3 + 2] = p.mark; }
-      p.g.setAttribute('ruin', new THREE.BufferAttribute(ruin, 3));
+      const own = p.mark === RUIN_MASS || p.mark === RUIN_WHOLE || p.mark === RUIN_GONE || p.mark === RUIN_SLAB ? 0 : cm(p.base);
+      const ruin = new Int16Array(n * 4);
+      for (let i = 0; i < n; i++) { ruin[i * 4] = rx; ruin[i * 4 + 1] = rz; ruin[i * 4 + 2] = p.mark; ruin[i * 4 + 3] = own; }
+      p.g.setAttribute('ruin', new THREE.BufferAttribute(ruin, 4));
     }
   }
 

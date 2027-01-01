@@ -1417,16 +1417,31 @@ and there a stretch still stands tall. The builder works the rest out from the p
 
 - Upstairs floors, flat roofs and roof coverings go (a piece upstairs that is nearly all slope is
   taken for a covering), and so do rafters, purlins and other long timbers that do not stand upright.
-  The glass is out of the frames. No lid is left on a shell.
+  A level timber that lies on standing fabric along its length (a log on the log under it, a plate on
+  its wall) is part of the wall and stays with it. The glass is out of the frames. No lid is left on
+  a shell.
 - Whatever else is upstairs stays only if something that still stands carries it: a wall under it, or
   a wall beside it as a wall carries a window. A chimney in the middle of a roof, a dormer, a finial, a
   bench on an upper floor go with what they stood on. Nothing is left hanging in the air.
 - A small piece (under 4 m in plan) goes whole where the wall under it has broken down below its
   foot, so a window frame is never left cut in half.
 - A low broad solid on the ground (a platform, a podium, a terrace, a flight of steps: at most 1.7 m
-  high and 2.5 m or more both ways) is not cut, and a floor laid on it stays. Only walls break down.
+  high and 2.5 m or more both ways) is solid ground. It is not cut, and nor is the next low broad
+  solid lying on it (the second step, a floor laid on the platform). Only walls break down.
+- Whatever stands on solid ground is measured from its top. A column on a stylobate is a stump on
+  the stylobate, a shrine on its platform a ring of low walls on the platform; neither is cut off at
+  stump height above the *ground*, which would be below its own foot.
 
-Two things the builder cannot guess, and you must say:
+Three things the builder cannot guess, and you must say:
+
+- **What is solid ground though it is tall.** The builder cannot tell a crag from the body of a
+  house: both are big blocks. Wrap in `b.solid(() => { … })` living rock, cliffs and crags, earth
+  (banks, mounds, ramparts, embankments, ramps), filled podia, platforms and terraces taller than
+  1.7 m, quays and moles, dams, the solid base of a keep. It is never broken down, and what stands
+  on it falls into stumps on top of it. Never wrap the walls of anything with rooms in it: they
+  would stand for ever.
+  `npx tsx tools/ruin-report.ts <region> --tall` lists pieces that have the build of solid ground
+  and are not marked (most of them are house bodies, and want nothing).
 
 - **What is carried off.** Wrap it in `b.loose(() => { … })`: every person and animal; goods and
   movable furniture (jars, sacks, bales, barrels, trestle stalls, benches that can be lifted, tools,
@@ -1436,12 +1451,13 @@ Two things the builder cannot guess, and you must say:
 - **What outlasts the building.** Wrap it in `b.lasting(() => { … })`: living plants (trees, hedges,
   vines, crops in the plot) and stone markers in the open air (gravestones, steles, obelisks, stone
   lanterns, statues out of doors). It stands whole in the ruin and is not weathered, as long as it
-  stands on the ground or on a platform: a tree on a roof terrace goes with the roof.
+  stands on the ground or on solid ground: a tree on a roof terrace goes with the roof, and a tree on
+  a crag goes too unless the crag is marked solid.
 
 Everything else is fabric and needs no mark: walls, roofs, floors, doors, stairs, ovens, troughs,
 built counters and benches, fences, wells, paving, fixed machinery. When unsure, leave it as fabric.
 
-Both return what the function returns, so the whole body of a helper can be wrapped:
+All three return what the function returns, so the whole body of a helper can be wrapped:
 
 ```ts
 function porter(b: Builder, at: Vec3) {
@@ -1460,4 +1476,6 @@ the mark goes round the call that empties the bag, so keep loose things in a bag
 See any building as its ruin with `--ruin` (`--ruin=dry` for a dry country) in `tools/shot.mjs`, or
 `&ruin=1` in the gallery. `npx tsx tools/ruin-report.ts <region> [lineage] [building]` (from
 `apps/town`) lists what becomes of every piece, and prints for each building a triangle count and a
-sum over all its corners and colours: marking something loose or lasting must leave both unchanged.
+sum over all its corners and colours: marking something loose, lasting or solid must leave both
+unchanged. In the list of one building's pieces, `on 3.20` after a piece means it is measured from
+solid ground 3.2 m up.
