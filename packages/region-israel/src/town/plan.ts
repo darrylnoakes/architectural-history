@@ -169,11 +169,11 @@ export const CLIMB: [number, number, number][] = [[446, -160, 0], [456, -160, 0]
 /** The hill lane, and its climb to the villa. */
 export const HILL_LANE: [number, number, number][] = [[484, -161, 1.4], [470, -120, 0.6], [462, -40, 0], [462, 60, 0], [474, 106, 1], [505, 122, 4.6], [556, 122, 11.6], [584, 110, 15.2], [591, 92, 15.6], [591, 60, 15.6]];
 /** The track from the Jerusalem road up to the keep on its spur. */
-export const KEEP_WAY: [number, number, number][] = [[590, -129, 11], [562, -118, 14.5], [540, -98, 18], [538, -76, 21], [548, -62, 23], [566, -62, 23]];
+export const KEEP_WAY: [number, number, number][] = [[590, -129, 11], [562, -118, 15.2], [540, -98, 18], [538, -76, 21], [548, -62, 23], [566, -62, 23]];
 const WAYS: Way[] = [
   { pts: RAMP, half: 3.6, k: 0.6, round: 4 },
   { pts: HILL_LANE, half: 3.6, k: 0.8 },
-  { pts: KEEP_WAY, half: 3, k: 0.9 },
+  { pts: KEEP_WAY, half: 5, k: 0.72, round: 5 },
   // (last, so that the level ends of the two ways above do not stand up through the road)
   { pts: CLIMB, half: 8, k: 0.5 },
 ];
@@ -181,8 +181,8 @@ const WAYS: Way[] = [
 export const KEEP = { x: 588, z: -62, h: 23 };
 export const VILLA = { x: 564, z: 76, h: 15.6 };
 export const CEMETERY = { x: 459, z: -190 };
-const SHELVES: { x: number; z: number; w: number; d: number; h: number; k: number }[] = [
-  { x: KEEP.x, z: KEEP.z, w: 26, d: 25, h: KEEP.h, k: 0.62 },
+const SHELVES: { x: number; z: number; w: number; d: number; h: number; k: number; round?: number }[] = [
+  { x: KEEP.x, z: KEEP.z, w: 26, d: 25, h: KEEP.h, k: 0.62, round: 7 },
   { x: VILLA.x, z: VILLA.z, w: 23, d: 25, h: VILLA.h, k: 0.6 },
   { x: CEMETERY.x, z: CEMETERY.z, w: 27, d: 22, h: 0, k: 0.6 },
 ];
@@ -212,13 +212,20 @@ export function rise(x: number, z: number): number {
   return 1 - smoothstep(0, 1, Math.hypot(dx, dz));
 }
 
+/** The height `h` brought to within `lim` of `y`, with the edge where the two meet rounded over `s` metres. */
+function eased(h: number, y: number, lim: number, s: number): number {
+  const d = Math.abs(h - y);
+  return y + Math.sign(h - y) * Math.max(0, Math.min(d, lim) - Math.max(0, s - Math.abs(d - lim)) ** 2 / (4 * s) * Math.min(1, lim / s));
+}
+
 export function relief(x: number, z: number): number {
   let h = MOUND.h * mound(x, z) + RISE.h * rise(x, z);
   if (x > 440) h += hills(x, z);
   if (x < 60) return h;
   for (const s of SHELVES) {
     const d = Math.hypot(Math.max(0, Math.abs(x - s.x) - s.w), Math.max(0, Math.abs(z - s.z) - s.d)) * s.k;
-    h = Math.min(Math.max(h, s.h - d), s.h + d);
+    // (the sides of the keep's spur swell and sink a little, or each would be one flat face)
+    h = s.round ? eased(h, s.h, d * (1 + 0.16 * Math.sin(x / 9 + 1.2 * Math.sin(z / 13)) * Math.sin(z / 10 + 0.6)), s.round) : Math.min(Math.max(h, s.h - d), s.h + d);
   }
   for (const w of WAYS) {
     let [best, y] = [Infinity, 0];
@@ -230,10 +237,8 @@ export function relief(x: number, z: number): number {
       if (d < best) [best, y] = [d, ay + (by - ay) * t];
     }
     const lim = Math.max(0, best - w.half) * w.k;
-    if (w.round) {
-      const [d, s] = [Math.abs(h - y), w.round];
-      h = y + Math.sign(h - y) * Math.max(0, Math.min(d, lim) - Math.max(0, s - Math.abs(d - lim)) ** 2 / (4 * s) * Math.min(1, lim / s));
-    } else h = Math.min(Math.max(h, y - lim), y + lim);
+    if (w.round) h = eased(h, y, lim, w.round);
+    else h = Math.min(Math.max(h, y - lim), y + lim);
   }
   // (the bank of the road runs out before the court of the soldiers' cemetery)
   h = Math.min(h, Math.hypot(Math.max(0, Math.abs(x - CEMETERY.x) - 24.6), Math.max(0, Math.abs(z - CEMETERY.z) - 20.2)) * 0.6);

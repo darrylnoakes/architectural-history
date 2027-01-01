@@ -2,7 +2,7 @@ import { P, type Site } from '@ah/kit';
 import { CENTRE, DETAIL, PATCHES, RADIUS } from './town/ground';
 import { RIVER_HALF, X, fertile, relief, riverZ } from './town/plan';
 import { railProps } from './town/railway';
-import { roads } from './town/roads';
+import { corners, roads } from './town/roads';
 import { AVENUE_LINES, HEDGES, HILL_WOOD, ORCHARDS, VINES, sceneryProps } from './town/scenery';
 import { PLANTED, PLOT_GROUND } from './town/taken';
 import { WALL_ROUNDS } from './town/wallground';
@@ -60,7 +60,7 @@ export const site: Site = {
   detail: DETAIL,
   detailPatches: PATCHES,
   roads,
-  squares: [],
+  squares: corners,
   trees: [{ kind: 'olive', share: 1 }],
   clearings,
   // props draw their chances from their place in this list: add new ones at the end of their own list, not in between
