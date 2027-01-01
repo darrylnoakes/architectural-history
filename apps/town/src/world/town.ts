@@ -192,8 +192,9 @@ export class Town {
         o.userData.plotId = p.plot.id;
         const mesh = o as THREE.Mesh;
         if (ruin && mesh.isMesh) {
-          // (a ruin's lamps are out)
-          if (mesh.userData.kind === 'light') mesh.visible = false;
+          // a ruin's lamps are out,
+          // and its glass is out of the frames
+          if (mesh.userData.kind === 'light' || mesh.userData.kind === 'glass') mesh.visible = false;
           else {
             mesh.material = ruin.surface;
             mesh.customDepthMaterial = ruin.depth;

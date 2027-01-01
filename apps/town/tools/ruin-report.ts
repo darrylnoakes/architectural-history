@@ -1,0 +1,105 @@
+// What becomes of each building when it stands as a ruin, and a fingerprint of its shape.
+//   cd apps/town && npx tsx tools/ruin-report.ts <region> [lineage]
+//     one line per building: its triangles, how many are carried off (loose), how many go as floors and
+//     flat roofs (slab), how many stand whole (lasting), and a sum over every corner and colour that does
+//     not depend on the order the pieces were made in. Marking a helper loose or lasting must leave the
+//     triangle count and the sum of every building as they were: compare two runs with diff.
+//   cd apps/town && npx tsx tools/ruin-report.ts <region> <lineage> <building>
+//     the pieces of one building, largest first, with the fate of each
+import * as THREE from 'three';
+import { construct, type Built, type Region } from '@ah/kit';
+import england from '@ah/england';
+import italy from '@ah/italy';
+import france from '@ah/france';
+import usa from '@ah/usa';
+import china from '@ah/china';
+import japan from '@ah/japan';
+import india from '@ah/india';
+import egypt from '@ah/egypt';
+import israel from '@ah/israel';
+
+const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt, israel };
+const [regionId, onlyLineage, onlyStage] = process.argv.slice(2);
+const region = regions[regionId];
+if (!region) {
+  console.error(`usage: ruin-report <${Object.keys(regions).join('|')}> [lineage] [building]`);
+  process.exit(1);
+}
+
+const GONE = -32768;
+const SLAB = -32767;
+const WHOLE = 32767;
+
+function meshes(b: Built): THREE.Mesh[] {
+  const out: THREE.Mesh[] = [];
+  b.object.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh && m.geometry.attributes.ruin) out.push(m);
+  });
+  return out;
+}
+
+/** Triangles by fate, and the order-free sum. */
+function tally(b: Built) {
+  let tris = 0, loose = 0, slab = 0, lasting = 0, small = 0, sum = 0;
+  for (const m of meshes(b)) {
+    const pos = m.geometry.attributes.position.array as Float32Array;
+    const col = m.geometry.attributes.color.array as Float32Array;
+    const ruin = m.geometry.attributes.ruin.array as Int16Array;
+    const n = pos.length / 3;
+    tris += n / 3;
+    for (let i = 0; i < n; i++) {
+      const z = ruin[i * 3 + 2];
+      if (z === GONE) loose += 1 / 3;
+      else if (z === SLAB) slab += 1 / 3;
+      else if (z === WHOLE) lasting += 1 / 3;
+      else if (z > 0) small += 1 / 3;
+      // one number per corner from its place (to the millimetre) and colour, summed
+      let h = 2166136261;
+      for (const v of [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]) h = Math.imul(h ^ Math.round(v * 1000), 16777619);
+      for (const v of [col[i * 3], col[i * 3 + 1], col[i * 3 + 2]]) h = Math.imul(h ^ Math.round(v * 4096), 16777619);
+      sum = (sum + (h >>> 0)) % 4294967296;
+    }
+  }
+  return { tris: Math.round(tris), loose: Math.round(loose), slab: Math.round(slab), lasting: Math.round(lasting), small: Math.round(small), sum };
+}
+
+function pieces(b: Built) {
+  const rows: string[] = [];
+  for (const m of meshes(b)) {
+    const pos = m.geometry.attributes.position.array as Float32Array;
+    const ruin = m.geometry.attributes.ruin.array as Int16Array;
+    for (const p of b.parts.filter((q) => q.kind === m.userData.kind)) {
+      const box = new THREE.Box3();
+      const v = new THREE.Vector3();
+      for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
+      const z = ruin[p.start * 3 + 2];
+      const fate = z === GONE ? 'gone' : z === SLAB ? 'slab, gone' : z === WHOLE ? 'whole' : z > 0 ? `small, foot ${(z / 100).toFixed(2)}` : `fabric, foot ${(Math.max(0, -z - 1) / 100).toFixed(2)}`;
+      const s = box.getSize(new THREE.Vector3());
+      rows.push(
+        `${String(p.count / 3).padStart(5)} tris  ${s.x.toFixed(1).padStart(5)} × ${s.y.toFixed(1).padStart(5)} × ${s.z.toFixed(1).padStart(5)}  y ${box.min.y.toFixed(2).padStart(6)}..${box.max.y.toFixed(2).padStart(6)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  ${m.userData.kind}  ${fate}`,
+      );
+    }
+  }
+  rows.sort((a, c) => parseInt(c) - parseInt(a));
+  return rows;
+}
+
+for (const lineage of region.lineages) {
+  if (onlyLineage && lineage.id !== onlyLineage) continue;
+  for (const stage of lineage.stages) {
+    const def = stage.def;
+    if (onlyStage && def.id !== onlyStage) continue;
+    for (const variant of onlyStage ? [0] : [0, 1]) {
+      const built = construct(def, 1, variant, false);
+      if (onlyStage) {
+        console.log(pieces(built).join('\n'));
+        continue;
+      }
+      const t = tally(built);
+      console.log(
+        `${lineage.id}/${def.id} v${variant}  ${t.tris} tris  loose ${t.loose}  slab ${t.slab}  lasting ${t.lasting}  small ${t.small}  sum ${t.sum.toString(16).padStart(8, '0')}`,
+      );
+    }
+  }
+}

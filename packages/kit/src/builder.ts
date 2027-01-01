@@ -223,19 +223,62 @@ float ruinNoise(vec2 p) {
   vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(ruinHash(i), ruinHash(i + vec2(1.0, 0.0)), f.x), mix(ruinHash(i + vec2(0.0, 1.0)), ruinHash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
-// the height to which the walls still stand at a point on the ground: mostly low, with the odd tall fragment
+// The height to which the walls still stand at a point on the ground. Whole stretches of wall stand or
+// fall together (the broad part, which changes over four or five metres), and the broken top is ragged
+// by a hand or two (the fine part). Nothing here can leave a spike a brick wide: the fine part is small.
 float ruinHeight(vec3 p) {
-  float n = ruinNoise(p.xz * 0.42) * 0.65 + ruinNoise(p.xz * 1.9) * 0.35;
-  return 0.4 + n * n * 4.8;
+  float n = ruinNoise(p.xz * 0.23 + 7.3);
+  float r = ruinNoise(p.xz * 1.7) + 0.5 * ruinNoise(p.xz * 4.1 + 3.1) - 0.75;
+  return max(0.12, 0.45 + n * n * n * 6.4 + r * (0.3 + 0.35 * n));
 }`;
+
+/** `ruin.z` of a piece that is carried off, and of one that stands whole (see `Builder.loose` and `lasting`). */
+const RUIN_GONE = -32768;
+/** A floor, ceiling or flat roof upstairs: gone like a loose piece, but counted apart. */
+const RUIN_SLAB = -32767;
+const RUIN_WHOLE = 32767;
+/** A piece narrower than this in plan goes whole when what it stood on has gone. */
+const RUIN_SMALL = 4;
+/** A piece whose foot is higher than this is upstairs: its floors and roof slopes go, and if it is thin and flat all of it goes. */
+const RUIN_UPPER = 0.9;
 
 function ruinVertex(shader: { vertexShader: string }) {
   shader.vertexShader = shader.vertexShader
-    .replace('#include <common>', '#include <common>\nvarying vec3 vRuinPos;')
+    .replace('#include <common>', `#include <common>\nattribute vec3 ruin;\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\n${RUIN_GLSL}`)
     // the ragged cut is drawn across the world (so neighbours differ) but measured from the building's
     // own ground: a ruin on a hill or a terrace must not be cut away whole
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvRuinPos.y = transformed.y;');
+    .replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+      vRuinPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+      vRuinPos.y = transformed.y;
+      // how high the foot of the piece is, or -1 for a piece that stands whole
+      vRuinFoot = ruin.z > 32000.0 ? -1.0 : (ruin.z < 0.0 ? -ruin.z - 1.0 : ruin.z) * 0.01;
+      // a piece that was carried off is not drawn (all its corners fall on one point), and nor is a
+      // small piece whose foot is above what still stands under it, or a floor or flat roof
+      if (ruin.z < -32000.0) transformed = vec3(0.0);
+      else if (ruin.z > 0.0 && ruin.z < 32000.0) {
+        vec3 ruinUnder = (modelMatrix * vec4(ruin.x * 0.01, 0.0, ruin.y * 0.01, 1.0)).xyz;
+        if (vRuinFoot > ruinHeight(ruinUnder) + 0.12) transformed = vec3(0.0);
+      }`,
+    );
 }
+
+/**
+ * What the fragment shaders of the ruin do first: nothing to a piece that stands whole; otherwise cut
+ * everything above the ragged height, and take the floors, ceilings and roof slopes (whatever faces up
+ * or down) out of any piece that starts above the ground floor, because a ruin keeps walls, not roofs.
+ */
+const RUIN_CUT = /* glsl */ `
+  bool ruinWhole = vRuinFoot < -0.5;
+  float ruinTop = ruinHeight(vRuinPos);
+  if (!ruinWhole) {
+    if (vRuinPos.y > ruinTop) discard;
+    if (vRuinFoot > ${RUIN_UPPER.toFixed(2)}) {
+      vec3 ruinN = normalize(cross(dFdx(vRuinPos), dFdy(vRuinPos)));
+      if (abs(ruinN.y) > 0.38) discard;
+    }
+  }`;
 
 const _ruin: Record<string, { surface: THREE.Material; depth: THREE.Material }> = {};
 
@@ -244,6 +287,11 @@ const _ruin: Record<string, { surface: THREE.Material; depth: THREE.Material }> 
  * so roofs go and walls stand to uneven heights, and what is left is weathered and mossed. Swap them
  * onto a built mesh (`mesh.material` and `mesh.customDepthMaterial`) to show it abandoned. In a dry
  * country (`dry`) nothing grows on the broken tops: they are bleached and dusted with sand instead.
+ *
+ * Three things are decided piece by piece, from the `ruin` attribute the builder gives every piece:
+ * what was `loose` (people, animals, goods, cloth, carts, boats) is gone; what is `lasting` (a tree, a
+ * statue, a gravestone) stands whole and is not weathered; and a small piece whose foot is above what
+ * still stands under it (a chimney pot, a shutter, a table upstairs) goes whole, not in slices.
  */
 export function getRuinMaterials(dry = false): { surface: THREE.Material; depth: THREE.Material } {
   const key = dry ? 'dry' : 'wet';
@@ -263,14 +311,15 @@ export function getRuinMaterials(dry = false): { surface: THREE.Material; depth:
     surface.onBeforeCompile = (shader) => {
       ruinVertex(shader);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\n${RUIN_GLSL}`)
+        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\n${RUIN_GLSL}`)
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
-          float ruinTop = ruinHeight(vRuinPos);
-          if (vRuinPos.y > ruinTop) discard;
-          float ruinLum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
-          ${weather}`,
+          ${RUIN_CUT}
+          if (!ruinWhole) {
+            float ruinLum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
+            ${weather}
+          }`,
         );
     };
     surface.customProgramCacheKey = () => `ruin-surface-${key}`;
@@ -278,8 +327,8 @@ export function getRuinMaterials(dry = false): { surface: THREE.Material; depth:
     depth.onBeforeCompile = (shader) => {
       ruinVertex(shader);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\n${RUIN_GLSL}`)
-        .replace('void main() {', 'void main() {\n  if (vRuinPos.y > ruinHeight(vRuinPos)) discard;');
+        .replace('#include <common>', `#include <common>\nvarying vec3 vRuinPos;\nvarying float vRuinFoot;\n${RUIN_GLSL}`)
+        .replace('void main() {', `void main() {\n${RUIN_CUT}`);
     };
     depth.customProgramCacheKey = () => 'ruin-depth';
     _ruin[key] = { surface, depth };
@@ -356,6 +405,7 @@ export class Builder {
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
+  private _fate: 'fabric' | 'loose' | 'lasting' = 'fabric';
 
   constructor(
     public readonly seed = 1,
@@ -456,6 +506,36 @@ export class Builder {
     return this;
   }
 
+  /**
+   * What is built inside `fn` is not part of the fabric: people, animals, goods, cloth, furniture in the
+   * open, carts, cars and boats. It is as it always was while the building is in use, and it is gone
+   * from the building's ruin, whole. Without this a ruin keeps its shoppers for a hundred years, cut
+   * off at the knee. Loose wins: a tree in a tub on a cart goes with the cart, and a woman at a lasting
+   * well goes though the well stays.
+   */
+  loose<T>(fn: () => T): T {
+    return this.fated('loose', fn);
+  }
+
+  /**
+   * What is built inside `fn` outlives the building and stands whole in its ruin, unweathered: a tree,
+   * a hedge, a statue, a gravestone, a well head, a standing stone, water.
+   */
+  lasting<T>(fn: () => T): T {
+    return this.fated('lasting', fn);
+  }
+
+  /** Both give back whatever `fn` gives back, so the body of a helper can be wrapped whole. */
+  private fated<T>(fate: 'loose' | 'lasting', fn: () => T): T {
+    const was = this._fate;
+    if (was !== 'loose') this._fate = fate;
+    try {
+      return fn();
+    } finally {
+      this._fate = was;
+    }
+  }
+
   /** Add any THREE geometry directly (advanced). It is transformed by the current frame and `o`. */
   add(geom: THREE.BufferGeometry, color: number, o?: Opts, extraRotY = 0): this {
     let g = geom.index ? geom.toNonIndexed() : geom;
@@ -484,6 +564,25 @@ export class Builder {
     else if (PANES.has(color)) glow = litPanes(g, this.seed);
     else glow = new Float32Array(n);
     g.setAttribute('glow', new THREE.BufferAttribute(glow, 1));
+    // what becomes of the piece in a ruin (see `getRuinMaterials`): where its middle is on the ground
+    // and how high its foot is, in centimetres, or one of the two marks
+    g.computeBoundingBox();
+    const bb = g.boundingBox!;
+    const cm = (v: number) => Math.max(-32000, Math.min(32000, Math.round(v * 100)));
+    const small = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) < RUIN_SMALL;
+    // a floor, a ceiling or a flat roof: thin, flat and upstairs
+    const slab = !small && bb.min.y > RUIN_UPPER && bb.max.y - bb.min.y < 0.6;
+    const f = Math.max(0, cm(bb.min.y));
+    // the foot of a small piece is written as it is, that of a large one as -(foot + 1)
+    const foot = this._fate === 'loose' ? RUIN_GONE : this._fate === 'fabric' && slab ? RUIN_SLAB : this._fate === 'lasting' ? RUIN_WHOLE : small ? f : -f - 1;
+    const rx = cm((bb.min.x + bb.max.x) / 2), rz = cm((bb.min.z + bb.max.z) / 2);
+    const ruin = new Int16Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      ruin[i * 3] = rx;
+      ruin[i * 3 + 1] = rz;
+      ruin[i * 3 + 2] = foot;
+    }
+    g.setAttribute('ruin', new THREE.BufferAttribute(ruin, 3));
     this._parts[kind].push(fingerprint(g, kind));
     this.buckets[kind].push(g);
     if (g !== geom) geom.dispose();
@@ -1012,7 +1111,7 @@ export class Builder {
     const col =
       o?.color ??
       (kind === 'conifer' ? P.leafDark : kind === 'cypress' ? P.cypress : kind === 'pine' ? P.leafDark : kind === 'olive' ? P.olive : kind === 'palm' ? 0x5f7d48 : kind === 'acacia' ? 0x77854f : P.leaf);
-    this.group({ at: o?.at, rotY: this.rng() * 6.28 }, () => {
+    this.lasting(() => this.group({ at: o?.at, rotY: this.rng() * 6.28 }, () => {
       if (kind === 'bush') {
         this.blob(h * 0.6, col, { at: [0, h * 0.45, 0], stretch: [1.2, 0.8, 1.2] });
         return;
@@ -1066,16 +1165,16 @@ export class Builder {
       this.cyl(h * 0.045, h * 0.45, P.bark, { segs: 5, rTop: h * 0.03 });
       this.blob(h * 0.3, col, { at: [0, h * 0.66, 0], stretch: [1.15, 0.95, 1.15] });
       this.blob(h * 0.2, col, { at: [h * 0.16, h * 0.56, h * 0.06] });
-    });
+    }));
     return this;
   }
 
   /** A person-sized figure (1.7 m) for scale. Used by the gallery, rarely by buildings. */
   figure(o?: Opts & { color?: number }): this {
-    this.group({ at: o?.at, rotY: o?.rotY }, () => {
+    this.loose(() => this.group({ at: o?.at, rotY: o?.rotY }, () => {
       this.cyl(0.2, 1.35, o?.color ?? P.doorBlue, { rTop: 0.16, segs: 6, jitter: false });
       this.sphere(0.16, 0xe0b89a, { at: [0, 1.53, 0], segs: 6, jitter: false });
-    });
+    }));
     return this;
   }
 
