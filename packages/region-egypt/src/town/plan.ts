@@ -1,17 +1,17 @@
-import { smoothstep } from '@ah/kit';
+import { P, mix, riverField, smoothstep, type WindingRiver } from '@ah/kit';
 
 /*
  * The frame of the town plan, shared by the ground, the water, the roads, the scenery and the plots.
  * World axes: +x east, +z SOUTH, metres. The plain is level at y = 0 and all water stands at -1.2.
  *
- *  z -665        the desert hills of the far bank
- *  z -545        the far bank's own desert edge; its village on the path up from the ferry (x -112)
- *  z -405..-295  the Nile, flowing from east to west (toward -x)
- *  z -293..-259  the bank: from west to east the railway bridge (x -455), the sugar factory (-335), the pump
+ *  z -760        the desert hills of the far bank
+ *  z -640..-545  the far bank's own desert edge; its village on the path up from the ferry (x -112)
+ *  z -520..-285  the Nile, flowing from east to west (toward -x) in bends, with an island of fields at x 90..320
+ *  z -309..-240  the bank: from west to east the railway bridge (x -455), the sugar factory (-335), the pump
  *                house (-205), the nilometer (-140), the town landing (-110), the waterworks (0), the
  *                river market, the consul's house (130), a hotel of domes (345), the barrage (468)
- *  z -254        the corniche of 1898 (a bank path before it, at -250); hotels, palace, museum on its south side
- *  z -180        the trunk canal of the basins, along the whole plain, and the canal road at -165
+ *  z -277..-233  the river road of 1896, a promenade since 1956 (a bank path before it); hotels, palace, museum on its south side
+ *  z -180        the feeder of the flood basins, along the whole plain, a trunk canal since 1930; the canal road at -165
  *  z -156..-122  the old harbour basin (x -96..-44) and its canal to the river (x -64): silted about AD 880
  *  z -150..-105  the mound's northern spur (x -10..190): the medieval port quarter
  *  z -105..85    the mound (x -168..192, lobed), level on top at y 3
@@ -35,8 +35,55 @@ export const QIBLA = -2.18;
 export const WATER = -1.2;
 export const RIVER_Z = -350;
 export const RIVER_HALF = 55;
-/** Straight past the town (the landing, the bridge and the barrage rely on it), bending north at both ends of the map. */
-export const riverZ = (x: number): number => RIVER_Z - 0.00035 * Math.max(0, Math.abs(x) - 490) ** 2;
+/*
+ * The Nile, from east to west. It winds as it does in the bend of Qena, but at a fifth of its true width (500 to 750 m
+ * there, 110 to 210 here), so that both banks are in one view. It is 110 m wide, straight and at z -350 where
+ * the landing (x -110), the railway bridge (-455) and the barrage (468) stand; between them it swings out in bays and
+ * round a farmed island. Its bed does not change with the years: what does (bars, reeds, weed, flood water) is in
+ * water.ts.
+ */
+const held = (x: number): [number, number, number][] => [26, 0, -26].map((d) => [x + d, RIVER_Z, RIVER_HALF]);
+/** The island of fields in the river (gezira): its middle, length and width. */
+export const ISLAND = { x: 205, z: -440, l: 230, w: 52 };
+/** The bars of sand: x, z, length, width. */
+export const BARS: [number, number, number, number][] = [[-288, -412, 120, 18], [-14, -420, 60, 12], [-700, -312, 104, 17], [58, -447, 62, 12]];
+export const RIVER: WindingRiver = {
+  broad: true,
+  path: [
+    [1560, -40, 62], [1250, -150, 60], [1060, -190, 60], [900, -310, 62], [780, -400, 60], [700, -425, 55], [600, -408, 60], ...held(468), [380, -363, 76], [290, -394, 106], [200, -412, 107], [90, -410, 90], [30, -394, 77], [-40, -365, 60],
+    ...held(-110), [-180, -361, 64], [-250, -370, 80], [-335, -366, 82], [-400, -355, 65], ...held(-455), [-560, -335, 60], [-680, -270, 75], [-800, -240, 80], [-940, -300, 70], [-1060, -460, 65], [-1120, -700, 60], [-1150, -1000, 60],
+  ],
+  islands: [{ at: [ISLAND.x, ISLAND.z], length: ISLAND.l, width: ISLAND.w, kind: 'eyot' }, ...BARS.map(([x, z, l, w]) => ({ at: [x, z] as [number, number], length: l, width: w, kind: 'bar' as const }))],
+  banks: { slip: 1.1, mud: 1.6, bar: mix(P.floodSilt, P.desertSand, 0.62), earth: mix(P.floodSilt, P.nileMud, 0.4), bed: P.floodSilt, mudTone: mix(P.floodSilt, P.nileMud, 0.3), deep: P.nileWater, shallow: mix(P.nileWater, P.nileFlood, 0.3) },
+};
+export const field = riverField(RIVER);
+/** The water's edge on both sides and the middle of the stream, abreast of every metre of x. */
+const SHORE = (() => {
+  const [x0, n] = [-1000, 2500];
+  const [south, north, mid] = [new Float32Array(n), new Float32Array(n), new Float32Array(n)];
+  const c = field.courses[0];
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i;
+    let k = 0;
+    for (let j = 0; j < c.n; j++) if (Math.abs(c.x[j] - x) < Math.abs(c.x[k] - x)) k = j;
+    let [a, b] = [c.z[k] + c.half[k] * 0.7, c.z[k] - c.half[k] * 0.7];
+    while (field.edge(x, a) < 0) a += 0.5;
+    while (field.edge(x, b) < 0) b -= 0.5;
+    [south[i], north[i], mid[i]] = [a, b, c.z[k]];
+  }
+  return { x0, n, south, north, mid };
+})();
+const abreast = (l: Float32Array, x: number): number => {
+  const u = Math.min(SHORE.n - 1.001, Math.max(0, x - SHORE.x0));
+  const i = Math.floor(u);
+  return l[i] + (l[i + 1] - l[i]) * (u - i);
+};
+/** The z of the water's edge at the town's side, and at the far side; and of the middle of the stream. */
+export const shoreS = (x: number): number => abreast(SHORE.south, x);
+export const shoreN = (x: number): number => abreast(SHORE.north, x);
+export const riverZ = (x: number): number => abreast(SHORE.mid, x);
+/** How far a point is from the water: negative in it. */
+export const wet = (x: number, z: number): number => (z > -40 ? 60 : field.edge(x, z));
 
 /** How far out along x the long things (roads, canal, railway) are drawn. */
 export const FAR = 900;
@@ -49,12 +96,68 @@ export interface Rect {
 }
 
 export const X = { temple: -110, main: 50, avenue: 262, second: 365, barrage: 466.15, bridge: -455, harbour: -64, dike: -232, west: -157, alley: 111, alley2: 146.5, copt: -10, foot: 208 };
-export const Z = { bank: -250, corniche: -254, back: -190, canal: -180, canalRoad: -165, spur: -119, gate: -89, gov: -66, row: -43.3, mid: -3.6, bazaar: 42.2, templeLane: 69, wallLane: 80.7, southWall: 83, railStreet: 100, rail: 126.7, rail2: 130.9, edge: 143, track: 176, westRoad: -30, eastRoad: -50, new: -120 };
-export const CANAL_HALF = 3.1;
+export const Z = { back: -200, canal: -180, canalRoad: -165, spur: -119, gate: -89, gov: -66, row: -43.3, mid: -3.6, bazaar: 42.2, templeLane: 69, wallLane: 80.7, southWall: 83, railStreet: 100, rail: 126.7, rail2: 130.9, edge: 143, track: 176, westRoad: -30, eastRoad: -50, new: -120 };
+/*
+ * The canal. Until 1930 it is the feeder of the flood basins: a winding ditch that carries water from the river above the
+ * town from August to November and is low and muddy in the rest of the year. The barrage of 1930 makes it a trunk canal, straight, twice
+ * as wide and full in every month. Both lie in one strip of ground (z -188 to -172).
+ */
+export const CANAL_HALF = 2.5;
+export const TRUNK_HALF = 6.2;
+/** The line of the old feeder (it has the trunk canal's own line where the temple's way and the main street cross). */
+export const feederZ = (x: number): number => -180 + 3.3 * Math.sin(x / 50 + 2.2);
+/** Where the canal leaves the river above the town and where its tail runs back into it. */
+export const CANAL_ENDS = [-664, 992];
+/** The branch that waters the western fields: south along the dike at x -243, then west along z -100. */
+export const BRANCH = { x: -243, z: -100, z0: -158, west: -660, half: 2.2 };
 export const BASIN: Rect = { x0: -96, x1: -44, z0: -156, z1: -122 };
 
 /** The lines of the town walls: one north side, and two or three places for each of the others. */
 export const WALL = { north: Z.gate, west: -67, westRoman: -160, east: 95.5, eastRoman: 187.5, south: 44.5, southRoman: Z.southWall };
+
+// ------------------------------------------------------------------ the lines that follow the river
+
+type P2 = [number, number];
+/** A smooth line through points, a point about every `step` metres. */
+export function bend(pts: P2[], step = 12): P2[] {
+  const out: P2[] = [pts[0]];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [p, q, t, u] = [pts[Math.max(0, i - 1)], pts[i], pts[i + 1], pts[Math.min(pts.length - 1, i + 2)]];
+    const n = Math.max(1, Math.round(Math.hypot(t[0] - q[0], t[1] - q[1]) / step));
+    for (let k = 1; k <= n; k++) {
+      const v = k / n;
+      out.push([0, 1].map((c) => Math.round(50 * (2 * q[c] + (t[c] - p[c]) * v + (2 * p[c] - 5 * q[c] + 4 * t[c] - u[c]) * v * v + (3 * q[c] - p[c] - 3 * t[c] + u[c]) * v * v * v)) / 100) as P2);
+    }
+  }
+  return out;
+}
+/** z at x on a line that runs on along x. */
+export const alongX = (l: P2[], x: number): number => {
+  let i = 0;
+  while (i < l.length - 2 && l[i + 1][0] < x) i++;
+  const [[ax, az], [bx, bz]] = [l[i], l[i + 1]];
+  return az + (bz - az) * Math.min(1, Math.max(0, (x - ax) / (bx - ax)));
+};
+/**
+ * The river road of 1896, which keeps its distance from the bank and so bends with it. It is a plain road with trees until it is
+ * made a promenade in 1956, as the capital's was in 1955 and 1956 (the year here is a typical choice).
+ */
+export const CORNICHE: P2[] = bend([[-264, -247], [-200, -256], [-150, -255], [-110, -254], [-70, -256], [-30, -260.5], [30, -272], [86, -277], [150, -272], [210, -262], [262, -250], [300, -239.5], [345, -233.5], [390, -237], [430, -247], [466.15, -254]], 9);
+export const cornicheZ = (x: number): number => alongX(CORNICHE, x);
+/** The path along the bank before it, four metres farther from the water, and its way on past both ends of the town. */
+const BANK: P2[] = [...bend([[-584, -206], [-540, -232], [-490, -248], [-420, -250], [-340, -248], [-280, -248]], 14), ...CORNICHE.filter(([x]) => x > -262 && x < 462).map(([x, z]): P2 => [x, Math.round((z + 4) * 100) / 100]), ...bend([[480, -250], [540, -262], [600, -296], [660, -322], [720, -322], [780, -288], [850, -232], [900, -200]], 14)];
+export const bankLine = (x0: number, x1: number): P2[] => [[x0, bankZ(x0)], ...BANK.filter(([x]) => x > x0 + 3 && x < x1 - 3), [x1, bankZ(x1)]];
+export const bankZ = (x: number): number => alongX(BANK, x);
+/** The track of the far bank. */
+const FAR_LINE: P2[] = bend([[-900, -392], [-760, -350], [-640, -396], [-560, -415], [-474, -424], [-436, -432], [-380, -455], [-300, -467], [-220, -462], [-160, -446], [-111.7, -431], [-60, -440], [-10, -470], [30, -500], [100, -524], [180, -537], [260, -530], [340, -507], [400, -478], [440, -450], [480, -436], [540, -462], [620, -492], [700, -499], [780, -484], [840, -450], [900, -406], [980, -344]], 16);
+export const farLine = (x0: number, x1: number): P2[] => [[x0, farZ(x0)], ...FAR_LINE.filter(([x]) => x > x0 + 3 && x < x1 - 3), [x1, farZ(x1)]];
+export const farZ = (x: number): number => alongX(FAR_LINE, x);
+/** A place beside one of these lines: abreast of x, `off` metres to the south (+) or north of it, and the turn of a front that faces the line. */
+export const beside = (line: (x: number) => number, x: number, off: number): { x: number; z: number; rotY: number } => {
+  const t = Math.atan2(line(x + 6) - line(x - 6), 12);
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  return { x: r2(x - Math.sin(t) * off), z: r2(line(x) + Math.cos(t) * off), rotY: Math.round(((off > 0 ? Math.PI : 0) - t) * 1000) / 1000 };
+};
 
 // ------------------------------------------------------------------ the lie of the land
 
@@ -132,7 +235,9 @@ function lobes(x: number, z: number): number {
 /** Where the black land ends and the red begins, south of the town and on the far bank. */
 export const desertEdge = (x: number): number =>
   148 + 4.5 * Math.sin(x / 67 + 0.6) + 3 * Math.sin(x / 27) + 16 * Math.sin((x + 470) / 74) * smoothstep(-470, -560, x) + 15 * Math.sin((x - 500) / 66) * smoothstep(500, 570, x);
-export const farEdge = (x: number): number => -545 + 13 * Math.sin(x / 83) + 7 * Math.sin(x / 34 + 2);
+// (it keeps back from the water where the river bulges, and goes off north with it in the west)
+export const farEdge = (x: number): number =>
+  -548 - 92 * smoothstep(-330, -20, x) * (1 - 0.35 * smoothstep(330, 620, x)) - 700 * smoothstep(-700, -1150, x) + 13 * Math.sin(x / 83) + 7 * Math.sin(x / 34 + 2);
 
 export function fertile(x: number, z: number): number {
   const south = 1 - smoothstep(-5, 5, z - desertEdge(x));
@@ -219,11 +324,12 @@ export function cliff(x: number, z: number, pockets = true): number {
   const d = z - cliffFoot(x) + (1 - calm) * (2.6 * Math.sin(x / 7.3) + 1.8 * Math.sin(x / 3.1 + z / 9));
   let h = d > 0 ? face(d) * (0.86 + 0.14 * Math.sin(x / 47)) : 0;
   // the hill on the north side of the desert road's valley
-  const e = Math.min(x - 588 - 10 * Math.sin(z / 19), z - 192, 270 + 6 * Math.sin(x / 21) - z);
+  const e = Math.min(x - 990 - 10 * Math.sin(z / 19), 1130 + 9 * Math.sin(z / 15) - x, z - 192, 270 + 6 * Math.sin(x / 21) - z);
   if (e > 0) h = Math.max(h, 0.72 * face(e * 1.15));
-  // the hills behind the far bank
+  // the hills behind the far bank, with a gap where the track to the western desert, and since 2021 the axis, goes out
+  const gap = smoothstep(26, 90, Math.abs(x - 712 - 0.1 * Math.max(0, -620 - z)));
   const n = farEdge(x) - 120 + 22 * Math.sin(x / 95 + 1) - z;
-  if (n > 0) h = Math.max(h, 0.5 * face(n * 0.5));
+  if (n > 0) h = Math.max(h, 0.5 * face(n * 0.5) * gap * smoothstep(60, 190, field.edge(x, z)));
   return h;
 }
 
@@ -235,8 +341,8 @@ export function relief(x: number, z: number): number {
   if (z < f) h = 2.4 * smoothstep(8, 34, f - z);
   return h + (z > 185 || z < -640 ? cliff(x, z) : 0);
 }
-/** The ground as it lies, with the river's bank taken off (as the engine does it). */
+/** The ground as it lies, with the river's bed and banks cut into it (as the engine does it). */
 export function ground(x: number, z: number): number {
-  const d = Math.abs(z - riverZ(x));
-  return relief(x, z) * smoothstep(RIVER_HALF + 2, RIVER_HALF + 30, d) - 2.4 * (1 - smoothstep(RIVER_HALF - 1.8, RIVER_HALF + 2.5, d));
+  const h = relief(x, z);
+  return z > -40 ? h : field.carve(x, z, h);
 }

@@ -217,11 +217,14 @@ and `revisions`. The tables give them after **Fate**. In them:
 ## The town plan
 
 As built in `site.ts`, `plots.ts` and the files under `town/`. World axes: +x east, +z south; figures are metres. The
-site is about 1,300 by 1,200 m; `town/plan.ts` holds the frame, and every other file takes its lines from there.
+site is about 1,500 by 1,200 m; `town/plan.ts` holds the frame, and every other file takes its lines from there.
 
-- **The river** runs along x at z = -350, flowing from east to west, 110 m wide (`half` 55): a tenth of its true width,
-  as the valley is squeezed to a twentieth of its own. It bends north beyond x = ±490. Water stands at y = -1.2. The
-  far bank has a strip of fields, five farms, a village on the lane at x = -112, and bare hills behind.
+- **The river** flows from east to west in three bends past the town (`RIVER` in `town/plan.ts`), about a tenth of its true
+  width, as the valley is squeezed to a twentieth of its own. Water stands at y = -1.2. A farmed island (a gezira) lies at
+  (205, -440), 230 by 52 m, with strips sown from bank to bank, reed huts until about 1905 and two brick houses since 1984 (typical
+  choice); sand bars lie upstream and down. Before the barrage the flood leaves a bare margin below the banks; after it reeds grow
+  there, and since the dam weed on the water. The barrage (x 468), the landing (x -110) and the railway bridge (x -455) each stand on
+  a straight reach. The far bank has fields, farms, three small villages, and bare hills behind.
 - **The mound** (kom) is 3 m high and level where anything is built: about x -168 to 192, z -105 to 85, with a spur to the
   north-east (x -10 to 190, to z = -150) for the river port of the Romans and the Middle Ages. Its outline (`RIM` in
   `town/plan.ts`) is that of a natural rise of sand, with lobes in the north-west, south-west and south-east, bays by the
@@ -240,8 +243,8 @@ site is about 1,300 by 1,200 m; `town/plan.ts` holds the frame, and every other 
 - **The temple** stands at (-110, 18) on the south-west of the mound inside its own wall. Its gate faces north down a
   paved way with sphinxes (from about 1400 BC) to the landing at x = -110.
 - **Water in the plain.** A canal joins the river to a basin under the mound until about AD 880, then silts up and is
-  gardens. A basin canal runs east to west at z = -180 from about 2900 BC and carries water all year in later
-  times; dikes with paths on them divide the fields. Every street crosses on a culvert or bridge.
+  gardens. A feeder of the flood basins winds from east to west about z = -180 from about 2900 BC; in 1930 a
+  trunk canal with its own gates above the barrage takes its place, and is lined with stone from 2021; a branch waters the western fields; dikes with paths on them divide the fields. Every street crosses on a culvert or bridge.
 - **The plain** has farms on their own ground, crops laid out in square basins until 1826 and in long strips of cane and
   clover after it, threshing floors at the foot of the mound, palms on the banks.
 - **The desert edge** wavers about z = 148; there the ground rises 3 m to a gravel terrace. On it from west to east: the
@@ -261,7 +264,23 @@ site is about 1,300 by 1,200 m; `town/plan.ts` holds the frame, and every other 
   it. The corniche (z = -254) carries the hotels; the sugar factory and its rows are downstream; the barrage (1930) is at
   x = 468.
 - **After 1952** walk-ups stand by the railway in the west and the governorate by the second avenue; from the 1970s red-brick
-  houses line every road over the fields; the desert highway, the smelter and a block of the desert town are in the south-east.
+  houses line every road over the fields; the smelter and a block of the desert town are in the south-east.
+- **The houses between the plots** (`town/fill.ts`). Every free length of a lane inside the town's reach is filled with plain houses
+  wall to wall, and the ground behind with courts, in 17 ages from 2650 BC; each age is built in three lots some years apart. The
+  fronts are in `town/fronts.ts`: mud, tower, fired brick, stucco, walk-up and today's brick, each with at least five kinds. They
+  have no card of their own. What stands where is a typical choice; only the kinds of house follow sources. The same code sets the **ribbon** of red brick along
+  the roads over the fields in four waves (1976, 1991, 2005, 2012), with green fields shut in behind, and three villages.
+- **The main roads** (`town/highways.ts`, made with the kit's roadworks). The valley's agricultural road crosses the railway on the level at
+  (-455, -161) in the west and leaves at the barrage's road in the east: paved about 1945, widened 1960, two carriageways 1985. The desert road is
+  two lanes from 1968 and two carriageways from 2010, with a roundabout at (636, 186) from which the new town's boulevard starts; a flyover
+  carries a road over the railway since 2017. In 2021 an axis over the Nile opens at x = 700, as such bridges did at Qus, Qena and elsewhere on the river in the
+  programme of these years: a diamond with two roundabouts at the agricultural road, a roundabout at the desert road, a toll plaza of six
+  booths. None of these is a copy of one real road, and their years here are typical choices. Traffic lights at the barrage's road (1985), a round place at the station
+  (1960) and a gate over the road (1986, rebuilt 2019) are typical choices too.
+- **The new town** in the desert (from 2011) stands for New Qena and its like: wide streets, pale blocks of five and six floors, many plots
+  empty. Its site and the year of each block are typical choices.
+- **Dates.** A type of house is not rebuilt in one year: `renewedBy(year, spread)` sets the plots over 92 to 190 years after it. The busiest years are 1262 (28 plots:
+  22 houses of the river port given up, 6 rebuilt elsewhere) and 1348 (27, the plague).
 - **Growth and shrinking.** Some 23 huts stand in 3300 BC, about 170 houses inside and outside the walls in AD 500. Some 27 house
   plots are given up between 660 and 980 and 19 more after 1400, and the port on the spur falls empty from the 1260s to 1690.
   Of the 26 houses emptied by the plague of 1348, 11 are lived in again before 1400, 7 are dug away between 1400 and 1480 and 8

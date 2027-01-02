@@ -2,8 +2,9 @@ import { P, mix, type Era } from '@ah/kit';
 
 /*
  * Dates before 664 BC follow Shaw (ed.), The Oxford History of Ancient Egypt, and are approximate.
- * Until the 1860s the fields are flooded each summer and sown once, in November, with wheat (emmer,
- * then durum), barley, flax and clover; perennial canals bring cotton and, on this stretch, cane.
+ * The fields are flooded each summer and sown once, in November, with wheat (emmer, then durum), barley, flax and clover.
+ * On this stretch the basins lasted until the barrage of 1930; before that only land with a pump or a well on it had water all
+ * year, for cane from the 1860s. Since then canals bring it to every field, and the last flood came in 1964.
  * Tree cover is low throughout: the palms, acacias and figs are planted by the town plan.
  */
 /** Wet black mud, not yet green: a little lighter than the silt itself, so that no field is a hole in the ground. */

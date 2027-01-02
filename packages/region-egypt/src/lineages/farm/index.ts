@@ -15,8 +15,8 @@ const lineage: Lineage = {
   plotSize: [34, 34],
   ground: P.desertSand,
   stages: [
-    { from: -2400, end: renewedBy(150), def: estateFarm },
-    { from: 150, end: renewedBy(1600), def: dovecoteFarm },
+    { from: -2400, end: renewedBy(150, 150), def: estateFarm },
+    { from: 150, end: renewedBy(1600, 140), def: dovecoteFarm },
     { from: 1600, builtUntil: 1930, def: pigeonFarm },
     { from: 1905, end: renewedBy(1960), def: canalFarm },
     { from: 1960, end: renewedBy(2005), def: reformFarm },

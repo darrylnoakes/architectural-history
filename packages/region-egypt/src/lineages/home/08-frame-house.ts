@@ -1,5 +1,5 @@
-import { P, satelliteDish, tint, type BuildingDef } from '@ah/kit';
-import { Mesh, Q, SHADE, STRAW, bx, doorSide, flats, floors, heap, jar, maybe, onFace, oneOf, trait, washing, type Block, type Rect } from './shared';
+import { P, tint, type BuildingDef } from '@ah/kit';
+import { Mesh, Q, SHADE, STRAW, bx, dish, doorSide, flats, floors, heap, jar, maybe, onFace, oneOf, trait, washing, type Block, type Rect } from './shared';
 
 /** 1965 to today: a concrete frame that gains a floor when there is money. */
 export const frameHouse: BuildingDef = {
@@ -46,7 +46,8 @@ export const frameHouse: BuildingDef = {
       bx(b, -4.5, 4.5, y, y + h, zb, zf, tint(brick, ((i * 5) % 3) * 0.02 - 0.02));
       for (const f of ['+x', '-x', '-z'] as const)
         onFace(b, k, f, (u) => {
-          const r: Rect[] = f === '-z' ? [-4.35, -1.45, 1.45, 4.35].map((x): Rect => [x, 0, 0.3, h]) : cols.map((z): Rect => [u(z), 0, 0.4, h]);
+          // (the posts run up through every floor: they are drawn once, from the ground floor)
+          const r: Rect[] = i ? [] : f === '-z' ? [-4.35, -1.45, 1.45, 4.35].map((x): Rect => [x, 0, 0.3, top]) : cols.map((z): Rect => [u(z), 0, 0.4, top]);
           r.push([f === '-z' ? 0 : u(zm), h - 0.34, f === '-z' ? 9 : D, 0.34]);
           flats(b, r, conc, 0.02);
           if (f === '-z') {
@@ -122,7 +123,7 @@ export const frameHouse: BuildingDef = {
           flats(b, [[(x0 + x1) / 2, 0.3, x1 - x0 - 0.8, 0.3]], trim, d + 0.015);
         } else {
           const rail = (w: number, m: number): Rect[] => [[0, 0.9, w, 0.07], [0, 0.1, w, 0.05], ...Array.from({ length: m }, (_, j): Rect => [-w / 2 + ((j + 0.5) * w) / m, 0.1, 0.05, 0.8])];
-          b.group({ at: [(x0 + x1) / 2, 0, d - 0.05] }, () => flats(b, rail(x1 - x0, 12), trim, 0));
+          b.group({ at: [(x0 + x1) / 2, 0, d - 0.05] }, () => flats(b, rail(x1 - x0, 9), trim, 0));
           for (const x of [x0 + 0.03, x1 - 0.03]) b.group({ at: [x, 0, d / 2], rotY: Math.PI / 2 }, () => flats(b, rail(d - 0.1, 3), trim, 0));
         }
         if (trait(b, `line${i}`) < 0.4) washing(b, [x0 + 0.2, 2.3, d - 0.1], [x1 - 0.2, 2.3, d - 0.1], [P.white, P.reliefRed, P.hajjBlue], `cloth${i}`);
@@ -131,19 +132,27 @@ export const frameHouse: BuildingDef = {
 
     // ---- the roof: stubs of the next floor's posts and their rods, a low wall, the stair head
     floors(b, [[-4.4, 4.4, zb + 0.1, zf - 0.1]], top + 0.02, tint(conc, -0.04));
-    const R = new Mesh();
+    const R = new Mesh(), C = new Mesh();
+    const stub = (x: number, z: number) => {
+      const q = (k: number, y: number): [number, number, number] => [x + (k === 1 || k === 2 ? 0.16 : -0.16), top + y, z + (k < 2 ? 0.18 : -0.18)];
+      for (let k = 0; k < 4; k++) C.quad(q(k, 0), q((k + 1) % 4, 0), q((k + 1) % 4, 0.42), q(k, 0.42));
+      C.quad(q(0, 0.42), q(1, 0.42), q(2, 0.42), q(3, 0.42));
+    };
     for (const x of [-4.3, 0, 4.3])
       for (const z of cols) {
         if (x === 0 && z < 1) continue;
-        b.box(0.32, 0.42, 0.36, conc, { at: [x, top, z], ...Q });
+        stub(x, z);
         for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
           const X = x + i * 0.1, Z = z + j * 0.12, h = 1.25 + ((i + 2 * j + 5 + Math.round(x + z)) % 3) * 0.14, t = 0.024;
           const e = i * 0.05;
-          R.quad([X - t, top + 0.4, Z], [X + t, top + 0.4, Z], [X + t + e, top + h, Z + e], [X - t + e, top + h, Z + e]);
-          R.quad([X, top + 0.4, Z - t], [X, top + 0.4, Z + t], [X + e, top + h, Z + t + e], [X + e, top + h, Z - t + e]);
+          // (one blade each, half of them turned across the others)
+          const [p, q] = b.variant && i === j ? [0, t * 1.3] : [t * 1.3, 0];
+          R.quad([X - p, top + 0.4, Z - q], [X + p, top + 0.4, Z + q], [X + p + e, top + h, Z + q + e], [X - p + e, top + h, Z - q + e]);
+          if (!b.variant) R.quad([X, top + 0.4, Z - t], [X, top + 0.4, Z + t], [X + e, top + h, Z + t + e], [X + e, top + h, Z - t + e]);
         }
       }
     R.add(b, 0x6b4a3a);
+    C.add(b, conc);
     const pw = 0.75;
     bx(b, -4.5, 4.5, top, top + pw, zf - 0.12, zf, tint(paints[p0], -0.02));
     for (const x of [-4.5, 4.38]) bx(b, x, x + 0.12, top, top + pw - 0.15, zb, zf - 0.12, brick);
@@ -164,9 +173,9 @@ export const frameHouse: BuildingDef = {
       const tanks = b.variant ? 1 + Math.floor(trait(b, 'tanks') * 3) : 2;
       for (let i = 0; i < tanks; i++) {
         const c = i % 2 ? P.sintexBlack : tint(P.hajjBlue, -0.05), at: [number, number, number] = [hx - 0.75 + i * 0.95, top + 2.56, -4.6 + (i % 2) * 0.9];
-        b.lathe([[0.45, 0], [0.45, 0.8], [0.2, 1.05], [0.2, 1.13], [0, 1.13]], c, { at, segs: 9, ...Q });
+        b.lathe([[0.45, 0], [0.45, 0.8], [0.2, 1.07], [0, 1.1]], c, { at, segs: 8, ...Q });
       }
-      for (let i = 0, m = b.variant ? 1 + Math.floor(trait(b, 'dishes') * 4) : 3; i < m; i++) satelliteDish(b, [-s * (3.7 - i * 1.15), top, 2.9 + (i % 2) * 0.9], 0.7, { r: 0.5, h: 1.0 });
+      for (let i = 0, m = b.variant ? 1 + Math.floor(trait(b, 'dishes') * 4) : 3; i < m; i++) dish(b, [-s * (3.7 - i * 1.15), top, 2.9 + (i % 2) * 0.9], 0.7);
     } else if (b.since(1985)) {
       // a television aerial
       b.cyl(0.03, 2.6, P.steel, { at: [-s * 2, top, 3], segs: 4, ...Q });

@@ -22,6 +22,9 @@ import school from './lineages/school';
 import inn from './lineages/inn';
 import station from './lineages/station';
 
+/** Every model leaves out what lies hidden in its own walls: a good part of them stand in the town many times over. */
+const lineages = [home, quarter, villa, temple, church, mosque, tomb, fort, gate, water, harbour, market, works, farm, hall, school, inn, station].map((l) => ({ ...l, stages: l.stages.map((s) => ({ ...s, def: { ...s.def, trim: true } })) }));
+
 export { eras, influences, plots };
 
 export const egypt: Region = {
@@ -40,7 +43,7 @@ export const egypt: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, quarter, villa, temple, church, mosque, tomb, fort, gate, water, harbour, market, works, farm, hall, school, inn, station],
+  lineages,
   plots,
   site,
 };

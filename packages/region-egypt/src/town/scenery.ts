@@ -1,14 +1,18 @@
+import './fill';
+import './places';
 import { P, buffalo, camel, car, donkey, mix, nileBoat, saqiya, shaduf, sphinx, sycamoreFig, tint, tukTuk, waterJars, type Builder, type NileBoatKind, type SiteProp } from '@ah/kit';
 import { Bag } from '../lineages/gate/shared';
-import { MOUND, QIBLA, RIVER_HALF, SPUR, TOP, WATER, X, Z, ground, mound, riverZ } from './plan';
+import { MOUND, QIBLA, SPUR, TOP, WATER, X, Z, bankZ, cornicheZ, ground, mound, riverZ, shoreS, wet } from './plan';
 import { free, freeIn, near, reserve, rng, soft } from './taken';
 import { Layers, awning, bricks, cart, dungCakes, frame, goat, jars, kiosk, lorry, microbus, oven, pen, rubbish, straw, threshing } from './small';
+import { groveProps } from './groves';
 import { hamletYards } from './hamlet';
 import { terraceProps } from './terrace';
+import { tree } from './trees';
 import { cliffTombs, hermitages, robbers, uncut } from './tombs';
 
 /*
- * What stands about in each age: trees along the bank, the canal and the roads; the open ground between the
+ * What stands about in each age (the trees are in groves.ts): the open ground between the
  * houses (ovens, straw and dung fuel, pens, jars, donkeys, later bricks and cars); threshing floors and rubbish
  * mounds at the edge of the town; boats; water lifted from the river by pole, by ox and by engine; the
  * temple's sphinxes; graves on the desert edge; traffic.
@@ -25,73 +29,6 @@ const prop = (id: string, since: number, until: number, build: SiteProp['build']
   if (until < END) p.until = until;
   return p;
 };
-
-// ------------------------------------------------------------------ trees
-
-type Tree = 'palm' | 'acacia' | 'round' | 'bush' | 'fig';
-const plant = (b: Builder, kind: Tree, x: number, z: number, h: number) => {
-  const at: [number, number, number] = [x, ground(x, z) - 0.1, z];
-  if (kind === 'fig') sycamoreFig(b, h, at, { seed: Math.round(x + z) });
-  else b.tree(h, { kind, at, ...(kind === 'bush' ? { color: mix(P.papyrusGreen, P.desertGravel, 0.35) } : {}) });
-};
-/** Groves: [x, z, how many, spread along x, spread along z, kind]. */
-const GROVES: [number, number, number, number, number, Tree][] = [
-  // the south bank
-  [-250, -276, 9, 26, 9, 'palm'], [-172, -274, 6, 14, 9, 'palm'], [-82, -272, 6, 10, 10, 'palm'], [-34, -272, 7, 13, 9, 'palm'], [170, -274, 9, 24, 9, 'palm'], [225, -274, 6, 18, 9, 'palm'], [292, -276, 7, 18, 8, 'palm'], [400, -276, 9, 26, 8, 'palm'], [530, -276, 8, 26, 8, 'palm'], [-560, -278, 9, 30, 8, 'palm'], [-420, -278, 5, 14, 8, 'palm'],
-  // the far bank and its village
-  [-160, -442, 9, 26, 10, 'palm'], [-60, -500, 7, 22, 24, 'palm'], [-150, -520, 7, 16, 18, 'palm'], [30, -422, 7, 40, 5, 'palm'], [180, -424, 8, 40, 5, 'palm'], [340, -424, 8, 44, 5, 'palm'], [-330, -424, 7, 40, 5, 'palm'], [140, -520, 6, 40, 14, 'acacia'], [-300, -520, 6, 50, 14, 'acacia'],
-  // the edge of the desert
-  [-380, 146, 7, 60, 5, 'bush'], [-60, 151, 7, 80, 4, 'bush'], [130, 151, 7, 70, 4, 'bush'], [380, 151, 8, 80, 5, 'bush'], [-250, 133, 5, 40, 6, 'acacia'], [330, 133, 5, 50, 6, 'acacia'], [-540, 120, 6, 40, 12, 'palm'],
-  // under the mound, north and east
-  [-20, -146, 6, 16, 6, 'palm'], [-130, -132, 6, 18, 9, 'palm'], [230, -130, 6, 14, 22, 'palm'], [-188, -120, 5, 10, 24, 'palm'], [-186, 60, 5, 6, 26, 'palm'], [222, 30, 5, 8, 40, 'palm'], [20, 112, 7, 60, 7, 'palm'], [150, 112, 6, 40, 7, 'palm'], [-90, 112, 6, 40, 7, 'palm'],
-];
-const TREE_AGES: [number, number, number][] = [[-3500, -1550, 0.6], [-1550, 100, 0.75], [100, 1100, 0.8], [1100, 1700, 0.8], [1700, 1890, 1], [1890, 1964, 1], [1964, 1990, 0.9], [1990, END, 0.62]];
-const groves = TREE_AGES.map(([a, c, share], n) => {
-  const r = rng(300);
-  const open = freeIn(a, c);
-  const trees: [Tree, number, number, number][] = [];
-  const add = (kind: Tree, x: number, z: number, h: number) => {
-    trees.push([kind, x, z, h]);
-    soft(x, z, 0.8, a, c);
-  };
-  for (const [x, z, count, w, d, kind] of GROVES)
-    for (let i = 0; i < count; i++) {
-      const [px, pz, h, k] = [x + (r() * 2 - 1) * w, z + (r() * 2 - 1) * d, 0.75 + r() * 0.5, r()];
-      // (the same places in every age: a grove thins or thickens, it does not jump)
-      if (k > share || !open(px, pz, 2) || Math.abs(pz - riverZ(px)) < RIVER_HALF + 3) continue;
-      add(kind, px, pz, (kind === 'palm' ? 11 : kind === 'acacia' ? 7.5 : 3) * h);
-    }
-  // along the canal: acacias and tamarisks, in later times broad-leaved trees too
-  for (let x = -640; x < 620; x += 23) {
-    const [px, k, h] = [x + r() * 12, r(), 0.8 + r() * 0.5];
-    if (a < -2900 || k > 0.62) continue;
-    const pz = Z.canal + 8.6;
-    if (open(px, pz, 1.6)) add(k < 0.25 ? 'acacia' : k < 0.42 ? 'bush' : k < 0.52 && n > 4 ? 'round' : 'palm', px, pz, (k < 0.25 ? 7 : k < 0.42 ? 3 : 10) * h);
-  }
-  return prop(`trees-grove-${a}`, a, c, (b) => trees.forEach(([kind, x, z, h]) => plant(b, kind, x, z, h)));
-});
-/** Trees set out by the state along its new streets. */
-const streetTrees = (a: number, c: number): SiteProp =>
-  prop(`trees-street-${a}`, a, c, (b) => {
-    const r = rng(77);
-    const open = freeIn(a, c);
-    const line = (x0: number, z0: number, x1: number, z1: number, step: number, off: number) => {
-      const L = Math.hypot(x1 - x0, z1 - z0);
-      const [ux, uz] = [(x1 - x0) / L, (z1 - z0) / L];
-      for (let t = step / 2; t < L; t += step)
-        for (const s of [-1, 1]) {
-          const [x, z, h] = [x0 + ux * t - uz * off * s, z0 + uz * t + ux * off * s, 5 + r() * 2.5];
-          if (!open(x, z, 0.7)) continue;
-          b.tree(h, { kind: 'round', at: [x, ground(x, z), z], color: mix(P.leafDark, P.leaf, 0.3) });
-        }
-    };
-    line(X.avenue, -248, X.avenue, 92, 21, 7.2);
-    if (a >= 1890) {
-      line(-90, Z.corniche, 450, Z.corniche, 28, 7.2);
-      line(X.second, -160, X.second, 92, 28, 7.2);
-      line(80, Z.railStreet, 450, Z.railStreet, 30, 7.4);
-    }
-  });
 
 // ------------------------------------------------------------------ yards
 
@@ -157,7 +94,7 @@ const yards = (g: Age): SiteProp =>
         } else if (k < 0.72 && g.camels) {
           if (!place(x, z, 1.8) || beasts++ > 13) continue;
           camel(b, [x, MOUND, z], rot, { kneeling: r() < 0.6, load: r() < 0.5 });
-        } else if (k < 0.78) place(x, z, 3) && plant(b, r() < 0.3 ? 'fig' : 'palm', x, z, 8 + r() * 3);
+        } else if (k < 0.78) place(x, z, 3) && tree(L, f, 0, 0, 8 + r() * 3, r() < 0.3 ? 'fig' : 'palm', r());
         else if (k < 0.84) place(x, z, 2.4) && rubbish(L, f, 0.8, EARTH[Math.floor(r() * 2)]);
         else if (k < 0.88) for (let i = 0; i < 3; i++) goat(L, frame(x + (r() - 0.5) * 3, MOUND, z + (r() - 0.5) * 3, r() * 6), HIDE[Math.floor(r() * 3)]);
       } else {
@@ -166,15 +103,15 @@ const yards = (g: Age): SiteProp =>
         else if (k < 0.2) place(x, z, 2.2) && rubbish(L, f, 0.75, mix(P.desertSand, P.concreteRaw, 0.4));
         else if (k < 0.3) {
           // (few had a car before the 1950s)
-          if (k > (g.since < 1955 ? 0.215 : g.since < 1975 ? 0.3 : 0.24) || !place(x, z, 2.4)) continue;
+          if (k > (g.since < 1955 ? 0.215 : g.since < 1975 ? 0.25 : 0.215) || !place(x, z, 2.4)) continue;
           car(b, g.since < 1955 ? 'thirties' : g.since < 1975 ? 'sixties' : 'modern', b.pick([P.white, 0xb7bbb8, 0x3c4a5c, 0x8c2f2a, P.white]), [x, MOUND, z], rot);
-        } else if (k < 0.34 && g.since >= 2000) place(x, z, 1.7) && tukTuk(b, [x, MOUND, z], rot);
+        } else if (k < 0.33 && g.since >= 2000) place(x, z, 1.7) && tukTuk(b, [x, MOUND, z], rot);
         else if (k < 0.45) k > 0.38 && place(x, z, 1.4) && jars(L, f, 5);
         else if (k < 0.52) place(x, z, 1.8) && awning(L, f, 3.2, 2.4, b.pick([P.linenSail, P.hajjBlue, P.reedMat]));
-        else if (k < 0.62) place(x, z, 3) && plant(b, r() < 0.7 ? 'palm' : 'round', x, z, 7 + r() * 3);
+        else if (k < 0.62) place(x, z, 3) && tree(L, f, 0, 0, 7 + r() * 3, r() < 0.7 ? 'palm' : 'fig', r());
         else if (k < 0.7) place(x, z, 1.9) && straw(L, f, 0.8);
         else if (k < 0.76) {
-          if (!place(x, z, 1.4) || beasts++ > (g.since < 2000 ? 8 : 4)) continue;
+          if (!place(x, z, 1.4) || beasts++ > (g.since < 1975 ? 6 : 3)) continue;
           donkey(b, [x, MOUND, z], rot, { panniers: true });
         } else if (k < 0.82) for (let i = 0; i < 3; i++) goat(L, frame(x + (r() - 0.5) * 3, MOUND, z + (r() - 0.5) * 3, r() * 6), HIDE[Math.floor(r() * 3)]);
         else if (k < 0.86) place(x, z, 3.4) && pen(L, f, 5, 4, red, 1.3);
@@ -216,17 +153,23 @@ const tips = ([[-600, 640], [640, 1690], [1690, 1890]] as P2[]).map(([a, c]) => 
 
 /** Boats of an age: kind, x, how far from the middle of the river (+ is the town's side), heading (0 downstream, 1 upstream), sail. */
 type Boat = [NileBoatKind, number, number, 0 | 1, boolean?, number?];
+/** The place nearest to where a boat is wanted that has so much water on all sides of it: clear of the island and the bars. */
+const afloat = (x: number, off: number, room: number): number => {
+  const z = riverZ(x) + off;
+  for (let k = 0; k < 90; k++) for (const s of [1, -1]) if (-wet(x, z + s * k) > room && -wet(x - room, z + s * k) > room * 0.7 && -wet(x + room, z + s * k) > room * 0.7) return z + s * k;
+  return z;
+};
 const fleet = (id: string, a: number, c: number, l: Boat[]): SiteProp =>
   prop(`boats-${id}`, a, c, (b) => {
-    for (const [kind, x, off, up, sail, masts] of l) nileBoat(b, kind, [x, WATER, riverZ(x) + off], up ? Math.PI / 2 : -Math.PI / 2, { sail: sail !== false, ...(masts === 2 ? { masts: 2, len: 18 } : {}), ...(kind === 'wooden' ? { cabin: true } : {}) });
+    for (const [kind, x, off, up, sail, masts] of l) nileBoat(b, kind, [x, WATER, afloat(x, off, kind === 'cruise' || kind === 'steamer' ? 15 : kind === 'papyrus' ? 6 : 9)], up ? Math.PI / 2 : -Math.PI / 2, { sail: sail !== false, ...(masts === 2 ? { masts: 2, len: 18 } : {}), ...(kind === 'wooden' ? { cabin: true } : {}) });
   });
 const boats: SiteProp[] = [
-  fleet('reed', -3500, -2700, [['papyrus', -170, 34, 0], ['papyrus', -30, 28, 1], ['papyrus', 60, 40, 0], ['papyrus', -260, 12, 1], ['papyrus', 190, 20, 1]]),
+  fleet('reed', -3500, -2700, [['papyrus', -170, 34, 0], ['papyrus', -30, 28, 1], ['papyrus', 60, 40, 0], ['papyrus', -260, 12, 1], ['papyrus', 190, 20, 1], ['papyrus', -520, 20, 0], ['papyrus', 560, 10, 1]]),
   fleet('old', -2700, -1450, [['wooden', 60, 8, 1], ['wooden', -230, -8, 0, false], ['papyrus', -30, 40, 0], ['papyrus', 170, 38, 1], ['papyrus', -190, 42, 1], ['wooden', 330, 2, 0, false]]),
   fleet('new', -1450, -30, [['wooden', 50, 4, 1], ['wooden', 190, 16, 1], ['wooden', -230, -6, 0, false], ['papyrus', -30, 42, 0], ['papyrus', 110, 41, 1], ['wooden', 370, -4, 0, false], ['papyrus', -300, 40, 0]]),
   fleet('roman', -30, 800, [['wooden', 60, 8, 1], ['wooden', 170, 20, 1], ['wooden', -220, -6, 0, false], ['wooden', 250, -10, 0, false], ['papyrus', -40, 42, 0], ['wooden', -330, 10, 1], ['wooden', 400, 6, 1]]),
-  fleet('arab', 800, 1826, [['lateen', 40, 6, 1], ['lateen', 180, 14, 1, true, 2], ['lateen', -220, -8, 0], ['lateen', 260, -10, 0], ['lateen', -40, 38, 1, false], ['lateen', -330, 8, 1, true, 2], ['lateen', 400, 4, 0]]),
-  fleet('khedive', 1826, 1930, [['lateen', 40, 4, 1], ['lateen', 210, 18, 1, true, 2], ['dahabiya', 100, -16, 0], ['lateen', -190, -8, 0], ['lateen', 330, -8, 0, true, 2], ['lateen', -260, 10, 1]]),
+  fleet('arab', 800, 1826, [['lateen', 40, 6, 1], ['lateen', 180, 14, 1, true, 2], ['lateen', -220, -8, 0], ['lateen', 260, -10, 0], ['lateen', -40, 38, 1, false], ['lateen', -330, 8, 1, true, 2], ['lateen', 400, 4, 0], ['lateen', -560, 6, 1], ['lateen', 620, 10, 0, true, 2]]),
+  fleet('khedive', 1826, 1930, [['lateen', 40, 4, 1], ['lateen', 210, 18, 1, true, 2], ['dahabiya', 100, -16, 0], ['lateen', -190, -8, 0], ['lateen', -560, 6, 1], ['lateen', 620, 10, 0, true, 2], ['lateen', 330, -8, 0, true, 2], ['lateen', -260, 10, 1]]),
   fleet('steamer', 1870, 1930, [['steamer', 290, 34, 1]]),
   fleet('late', 1930, 1985, [['lateen', 40, 6, 1], ['lateen', 210, 14, 1], ['lateen', -200, -8, 0], ['lateen', 330, -8, 0, true, 2]]),
   fleet('today', 1985, END, [['cruise', 230, 0, 1], ['lateen', 60, 26, 0], ['lateen', 120, 6, 1], ['lateen', -40, 30, 0], ['lateen', -210, -6, 0], ['cruise', -250, 22, 0]]),
@@ -245,7 +188,7 @@ const lifts: SiteProp[] = [
   prop('pump-diesel', 1960, END, (b) => {
     const L = new Layers();
     for (const x of LIFTS) {
-      const z = riverZ(x) + RIVER_HALF + 5;
+      const z = shoreS(x) + 5;
       if (!free(x, z, 2.4, 1960, END)) continue;
       const f = frame(x, 0, z);
       L.box(P.redBrickInfill, f, -1.3, 1.3, 0, 2.1, -0.4, 2);
@@ -258,13 +201,13 @@ const lifts: SiteProp[] = [
 ];
 function shadufs(b: Builder, a: number, c: number): void {
   for (const x of LIFTS.filter((_, i) => i % 3 !== 1)) {
-    const z = riverZ(x) + RIVER_HALF + 3.6;
+    const z = shoreS(x) + 3.6;
     if (free(x, z, 1.6, a, c)) shaduf(b, [x, 0, z], Math.PI, { drop: 2.4 });
   }
 }
 function oxen(b: Builder, a: number, c: number, iron: boolean): void {
   for (const x of LIFTS.filter((_, i) => i % 3 === 1)) {
-    const z = riverZ(x) + RIVER_HALF + 9;
+    const z = shoreS(x) + 9;
     if (free(x, z, 5, a, c)) saqiya(b, [x, 0.02, z], Math.PI, { iron });
   }
 }
@@ -294,7 +237,7 @@ const way = (id: string, a: number, c: number, sphinxes: boolean): SiteProp =>
     T.add(b, slab);
     if (!sphinxes) return;
     for (let z = -262; z < -36; z += 7.6) {
-      if (Math.abs(z - Z.canal) < 9 || [Z.bank, Z.canalRoad, Z.gov, -104, -207.5].some((k) => Math.abs(z - k) < 3)) continue;
+      if (Math.abs(z - Z.canal) < 9 || [bankZ(X.temple), Z.canalRoad, Z.gov, -104, -207.5].some((k) => Math.abs(z - k) < 3)) continue;
       for (const s of [-1, 1]) {
         const x = X.temple + s * 3.75;
         sphinx(b, 2.4, [x, ground(x, z), z], (-s * Math.PI) / 2, { color: P.silsilaSandstone, plinthColor: P.silsilaSandstoneDark, head: 'ram' });
@@ -355,13 +298,13 @@ const wayside = prop('stalls-water-jars', 1000, 1940, (b) => {
 
 type Lane = [ax: number, az: number, bx: number, bz: number, off: number];
 const LANES: Lane[] = [
-  [-90, Z.corniche, 250, Z.corniche, 1.8], [272, Z.corniche, 455, Z.corniche, 1.8], [X.avenue, -240, X.avenue, 88, 1.8], [X.second, -155, X.second, 88, 1.8], [-140, Z.railStreet, 255, Z.railStreet, 1.8], [272, Z.railStreet, 455, Z.railStreet, 1.8],
-  [-420, Z.canalRoad, 600, Z.canalRoad, 1.3], [X.barrage, -270, X.barrage, 110, 1.8], [-640, Z.westRoad, -165, Z.westRoad, 1.3], [X.main, -240, X.main, 88, 1.3],
+  ...[-90, -30, 30, 86, 150, 210].map((x, i, l): Lane => [x, cornicheZ(x), l[i + 1] ?? 250, cornicheZ(l[i + 1] ?? 250), 1.8]), ...[272, 300, 345, 390].map((x, i, l): Lane => [x, cornicheZ(x), l[i + 1] ?? 455, cornicheZ(l[i + 1] ?? 455), 1.8]), [X.avenue, -238, X.avenue, 88, 1.8], [X.second, -155, X.second, 88, 1.8], [-140, Z.railStreet, 255, Z.railStreet, 1.8], [272, Z.railStreet, 455, Z.railStreet, 1.8],
+  [-322, Z.canalRoad, 455, Z.canalRoad, 1.3], [X.barrage, -270, X.barrage, 110, 1.8], [-640, Z.westRoad, -165, Z.westRoad, 1.3], [X.main, -262, X.main, 88, 1.3],
 ];
 const traffic = (id: string, a: number, c: number, step: number, lanes: number, kind: (r: () => number) => 'car' | 'bus' | 'lorry' | 'cart' | 'tuk' | 'camel' | 'donkey'): SiteProp =>
   prop(`cars-${id}`, a, c, (b) => {
     const [L, r] = [new Layers(), rng(step * 13 + Math.abs(a))];
-    for (const [ax, az, bx, bz, off] of LANES.slice(0, lanes)) {
+    for (const [ax, az, bx, bz, off] of LANES.slice(0, lanes + 8)) {
       const D = Math.hypot(bx - ax, bz - az);
       const [ux, uz] = [(bx - ax) / D, (bz - az) / D];
       for (let t = 6 + r() * step; t < D; t += step * (0.55 + r() * 0.9)) {
@@ -399,11 +342,11 @@ const roads: SiteProp[] = [
 const kiosks = prop('stalls-kiosks', 1960, END, (b) => {
   const L = new Layers();
   const r = rng(5);
-  for (const [x, z, rot] of [[198, 107.5, Math.PI], [190, 107.5, Math.PI], [254, 92.6, 0], [-101, -246, Math.PI], [70, 107.5, Math.PI], [380, 107.5, Math.PI], [254, -246.6, Math.PI], [60, -259.6, 0], [-140, 107.5, Math.PI]] as [number, number, number][]) if (free(x, z, 1.3, 1960, END)) kiosk(L, frame(x, ground(x, z), z, rot), [P.hajjBlue, P.khedivalOchre, P.stuccoIvory][Math.floor(r() * 3)], [P.reliefRed, P.linenSail, P.berseemGreen][Math.floor(r() * 3)]);
+  for (const [x, z, rot] of [[198, 107.5, Math.PI], [190, 107.5, Math.PI], [254, 92.6, 0], [-101, cornicheZ(-101) + 7.4, Math.PI], [70, 107.5, Math.PI], [380, 107.5, Math.PI], [246, cornicheZ(246) + 7.6, Math.PI], [56, cornicheZ(56) - 7.4, 0], [-140, 107.5, Math.PI]] as [number, number, number][]) if (free(x, z, 1.3, 1960, END)) kiosk(L, frame(x, ground(x, z), z, rot), [P.hajjBlue, P.khedivalOchre, P.stuccoIvory][Math.floor(r() * 3)], [P.reliefRed, P.linenSail, P.berseemGreen][Math.floor(r() * 3)]);
   L.add(b);
 });
 const hoardings = prop('hoardings', 1992, END, (b) => {
-  for (const [x, z, rot] of [[180, 111, Math.PI], [420, 109, Math.PI], [-70, 109, Math.PI], [440, -262, 0], [492, 150, -0.6], [-180, -262, 0]] as [number, number, number][]) {
+  for (const [x, z, rot] of [[180, 111, Math.PI], [420, 109, Math.PI], [-70, 109, Math.PI], [440, cornicheZ(440) - 8.5, 0], [492, 150, -0.6], [-180, cornicheZ(-180) - 8.5, 0]] as [number, number, number][]) {
     const y = ground(x, z);
     b.group({ at: [x, y, z], rotY: rot }, () => {
       for (const s of [-2.6, 2.6]) b.box(0.25, 8, 0.25, P.steel, { at: [s, 0, 0], ...flat });
@@ -415,7 +358,7 @@ const hoardings = prop('hoardings', 1992, END, (b) => {
   }
 });
 const masts = prop('poles-mobile', 1998, END, (b) => {
-  for (const [x, z, h] of [[312, 116, 32], [-216, -140, 30], [226, 224, 34], [-10, -452, 30]] as [number, number, number][]) {
+  for (const [x, z, h] of [[312, 116, 32], [-216, -140, 30], [226, 224, 34], [-10, -520, 30]] as [number, number, number][]) {
     const y = ground(x, z);
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2;
@@ -441,15 +384,13 @@ const goods = prop('goods-yard', 1925, END, (b) => {
       L.box(P.steel, f, -4.3, 4.3, 2.8, 2.95, -2.3, 2.3);
       L.box(P.oakDark, f, -1, 1, 0, 2.2, -2.05, -2);
     } else if (k < 0.65) for (let i = 0; i < 3; i++) bricks(L, frame(x - 3 + i * 3, ground(x, z), z, 0), i === 1 ? P.redBrickInfill : P.concreteRaw);
-    else plant(b, k < 0.85 ? 'bush' : 'acacia', x, z, k < 0.85 ? 3 : 6);
+    else tree(L, f, 0, 0, k < 0.85 ? 2.6 : 6, k < 0.85 ? 'bush' : 'acacia', r());
   }
   L.add(b);
 });
 
 export const sceneryProps: SiteProp[] = [
-  ...groves,
-  streetTrees(1835, 1896),
-  streetTrees(1900, END),
+  ...groveProps,
   way('temple-way-sphinxes', -1400, 640, true),
   way('temple-way-paving', 640, 1100, false),
   ...AGES.map((g) => (g.since === -3500 ? hamletYards : yards(g))),

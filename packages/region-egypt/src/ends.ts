@@ -13,8 +13,11 @@ import type { StageEnd } from '@ah/kit';
  * The notes say what dated sources report, in one tone for every party, and nothing about the present.
  */
 
-/** A type that was simply rebuilt in the newer manner once it had had its day. */
-export const renewedBy = (year: number): StageEnd => ({ year, fate: 'renew' });
+/**
+ * A type that was simply rebuilt in the newer manner once it had had its day. With `spread` its plots are rebuilt one by
+ * one over so many years, as streets are (how long it took is a typical choice).
+ */
+export const renewedBy = (year: number, spread?: number): StageEnd => ({ year, fate: 'renew', ...(spread ? { spread } : {}) });
 
 /** The end of the Old Kingdom. The year is a convention. */
 export const oldKingdom2160: StageEnd = {

@@ -1,5 +1,5 @@
 import type { Road } from '@ah/kit';
-import { FAR, X, Z } from './plan';
+import { CORNICHE, FAR, X, Z, bankLine, bankZ, bend, cornicheZ, farLine, farZ } from './plan';
 
 /*
  * The streets and roads, with their years.
@@ -8,8 +8,8 @@ import { FAR, X, Z } from './plan';
  * the temple's way (x -110) and the track along the desert edge: until 2900 BC trodden paths that wander, then
  * laid out straight. The old town's lanes run east and west
  * across the mound: its cross lanes are only footpaths and stay so. From 1826 the state
- * lays out the avenue (x 262) east of the mound, from 1897 Railway Street (z 100) and from 1898 the
- * corniche. Nothing dug is crossed without a culvert or a bridge (water.ts).
+ * lays out the avenue (x 262) east of the mound, from 1897 Railway Street (z 100) and from 1896 the
+ * river road (a corniche only since 1956). Nothing dug is crossed without a culvert or a bridge (water.ts).
  */
 const r = (id: string, kind: Road['kind'], pts: [number, number][], since?: number, until?: number): Road => {
   const road: Road = { id, kind, pts };
@@ -19,8 +19,13 @@ const r = (id: string, kind: Road['kind'], pts: [number, number][], since?: numb
 };
 /** The year the lanes of the brick town are laid out; before it there are only trodden paths. */
 export const LAID_OUT = -2900;
-const EAST = 620;
+const EAST = 660;
 const WEST = -640;
+/**
+ * The road on the canal's south bank. Until 1945 it is earth; then it becomes the agricultural road, the main road up the
+ * valley, which beyond the town leaves the canal to both sides (highways.ts).
+ */
+const CANAL_ROAD: [number, number][] = [...bend([[-1180, -70], [-960, -96], [-800, -128], [-700, -152], [-640, Z.canalRoad]], 30), [-590, Z.canalRoad], [900, Z.canalRoad]];
 
 /** A path as feet make it: the places it goes by, with a bend put in between them. */
 const trodden = (id: string, pts: [number, number][], sway: number, since?: number, until: number = LAID_OUT): Road => {
@@ -58,8 +63,8 @@ const trodden = (id: string, pts: [number, number][], sway: number, since?: numb
 
 export const roads: Road[] = [
   // ---- the first paths, before the lanes were laid out: along the river, through the hamlet, along the desert's edge
-  trodden('first-bank', [[WEST, -251], [-300, -248], [X.temple, -252], [-80, Z.bank], [-70, Z.bank], [-58, Z.bank], [-48, Z.bank], [54, -247], [300, -252], [540, -249]], 3.5),
-  trodden('first-river', [[54, -247], [38, -205], [56, -160], [X.main, -101], [X.main, -89], [X.main, -77]], 4),
+  trodden('first-bank', [-584, -500, -420, -300, -200, X.temple, -80, -70, -58, -48, 54, 130, 210, 300, 380, 460, 540, 620, 700, 780, 900].map((x): [number, number] => [x, bankZ(x)]), 2.5),
+  trodden('first-river', [[54, bankZ(54)], [38, -205], [56, -160], [X.main, -101], [X.main, -89], [X.main, -77]], 4),
   trodden('first-main', [[X.main, -77], [44, -52], [55, -28], [46, -4], [52, 16], [X.main, 38], [X.main, 50], [58, 92], [40, 141]], 2.2),
   trodden('first-north', [[46, -60], [30, -64], [12, -66], [-6, -65], [-24, -66], [-60, -66], [-72, -66], [-92, -48], [X.temple, -34]], 1),
   trodden('first-south', [[46, -4], [28, -7], [10, 11], [-10, 5], [-32, 12], [-56, 20]], 1.2),
@@ -69,22 +74,24 @@ export const roads: Road[] = [
   trodden('first-edge', [[WEST, 141], [-260, 144], [40, 141], [330, 143], [EAST, 141]], 3),
   trodden('first-graves', [[40, 141], [10, 172], [-90, 176], [-300, 178], [-470, 175]], 3),
   trodden('first-desert', [[40, 141], [130, 172], [280, Z.track]], 3),
-  trodden('first-far', [[WEST, -433], [-300, -430], [-111.7, -433], [160, -431], [EAST, -433]], 3),
+  trodden('first-far', [-760, -640, -560, -455, -380, -300, -200, -111.7, -60, 30, 180, 340, 440, 540, 700, 840, 980].map((x): [number, number] => [x, farZ(x)]), 3),
   trodden('first-far-lane', [[-111.7, -425], [-108, -480], [-113, -540]], 2.5),
   // ---- along the river
-  r('bank-path', 'path', [[WEST, Z.bank], [540, Z.bank]], LAID_OUT, 1896),
-  r('corniche', 'main', [[-290, -228], [-264, -254], [X.barrage, Z.corniche]], 1896),
-  r('factory-road', 'lane', [[-436, -228], [-290, -228]], 1896),
-  r('bank-path-west', 'path', [[WEST, Z.bank], [-474, Z.bank]], 1896),
-  r('landing-road', 'lane', [[X.temple, -275], [X.temple, Z.corniche]], 1898),
+  r('bank-path', 'path', bankLine(-584, 900), LAID_OUT, 1896),
+  r('bank-path-foot', 'path', [[-584, bankZ(-584)], [-590, -196], [-590, Z.canalRoad]], LAID_OUT),
+  r('corniche', 'main', [[-288, -217], [-279, -234], ...CORNICHE], 1896),
+  r('factory-road', 'lane', [[-392, -217], [-288, -217]], 1896),
+  r('bank-path-west', 'path', bankLine(-584, -474), 1896),
+  r('bank-path-east', 'path', bankLine(540, 900), 1896),
+  r('landing-road', 'lane', [[X.temple, -275], [X.temple, cornicheZ(X.temple)]], 1898),
   r('hotel-lane', 'lane', [[X.main, Z.back], [X.avenue, Z.back]], 1898),
-  r('canal-road', 'path', [[WEST, Z.canalRoad], [EAST, Z.canalRoad]], LAID_OUT, 1896),
-  r('canal-road-west', 'path', [[WEST, Z.canalRoad], [-464, Z.canalRoad]], 1896),
-  r('canal-road-east', 'path', [[-446, Z.canalRoad], [EAST, Z.canalRoad]], 1896, 1964),
-  r('canal-street', 'lane', [[-436, Z.canalRoad], [EAST, Z.canalRoad]], 1964),
+  r('canal-road', 'path', CANAL_ROAD, LAID_OUT, 1896),
+  r('canal-road-late', 'path', CANAL_ROAD, 1896, 1945),
+  // (the two ends of the town's stretch of the agricultural road: the rest of it is in highways.ts)
+  r('canal-street', 'lane', [[-330, Z.canalRoad], [X.barrage, Z.canalRoad]], 1945),
   // ---- the old town
-  r('river-street', 'lane', [[X.main, Z.bank], [X.main, -18]], LAID_OUT, 1898),
-  r('river-street-late', 'lane', [[X.main, Z.corniche], [X.main, -18]], 1898),
+  r('river-street', 'lane', [[X.main, bankZ(X.main)], [X.main, -18]], LAID_OUT, 1896),
+  r('river-street-late', 'lane', [[X.main, cornicheZ(X.main)], [X.main, -18]], 1896),
   r('main-street', 'lane', [[X.main, -18], [X.main, Z.bazaar]], LAID_OUT, 130),
   r('main-street-3', 'lane', [[X.main, -2.4], [X.main, Z.bazaar]], 1760),
   r('main-street-mid', 'lane', [[X.main, -18], [X.main, -2.4]], 130),
@@ -124,7 +131,7 @@ export const roads: Road[] = [
   r('garden-lane', 'path', [[X.temple, -137.5], [-22, -137.5]], 1975),
   // ---- the temple
   r('temple-way', 'lane', [[X.temple, -275], [X.temple, -30]], LAID_OUT, 1898),
-  r('temple-way-late', 'lane', [[X.temple, Z.corniche], [X.temple, -30]], 1898),
+  r('temple-way-late', 'lane', [[X.temple, cornicheZ(X.temple)], [X.temple, -30]], 1898),
   r('temple-east', 'path', [[-70.5, Z.gov], [-70.5, Z.templeLane]], -370),
   r('temple-south', 'path', [[X.west, Z.templeLane], [-62, Z.templeLane]], -370),
   r('west-path', 'path', [[X.west, -100], [X.west, Z.track]], -1400, 1897),
@@ -135,14 +142,14 @@ export const roads: Road[] = [
   // ---- the fields
   r('west-road', 'path', [[X.west, Z.westRoad], [WEST, Z.westRoad]], -2400, 1964),
   r('west-street-fields', 'lane', [[X.west, Z.westRoad], [WEST, Z.westRoad]], 1964),
-  r('dike-path', 'path', [[X.dike, Z.bank], [X.dike, Z.track]], -2400),
+  r('dike-path', 'path', [[X.dike, bankZ(X.dike)], [X.dike, Z.track]], -2400),
   r('field-path', 'path', [[X.dike, -207.5], [X.temple, -207.5]], -2900),
-  r('far-field-path', 'path', [[-520, Z.bank], [-520, -206]], -2200),
-  r('nilometer-path', 'path', [[-142.5, -271], [-142.5, Z.bank]], -250),
-  r('pump-path', 'path', [[-205, -266], [-205, Z.bank]], 1869),
-  r('rows-path', 'path', [[-284, -185.8], [X.dike, -185.8]], 1896),
+  r('far-field-path', 'path', [[-520, Z.canalRoad], [-520, -127]], -2200),
+  r('nilometer-path', 'path', [[-142.5, -271], [-142.5, bankZ(-142.5)]], -250),
+  r('pump-path', 'path', [[-205, -266], [-205, bankZ(-205)]], 1869),
+  r('rows-path', 'path', [[-284, -191], [X.dike, -191]], 1896),
   r('east-path', 'path', [[190, Z.gov], [X.foot, Z.eastRoad], [EAST, Z.eastRoad]], -1850, 1890),
-  r('east-street', 'lane', [[190, Z.gov], [X.foot, Z.eastRoad], [EAST, Z.eastRoad]], 1890),
+  r('east-street', 'lane', [[190, Z.gov], [X.foot, Z.eastRoad], [606, Z.eastRoad]], 1890),
   r('field-edge', 'path', [[WEST, Z.edge], [EAST, Z.edge]], LAID_OUT, 1968),
   r('field-edge-west', 'path', [[WEST, Z.edge], [-436, Z.edge]], 1968),
   r('edge-road', 'lane', [[-436, Z.edge], [X.barrage, Z.edge]], 1968),
@@ -150,12 +157,17 @@ export const roads: Road[] = [
   // ---- the desert
   r('terrace-track', 'path', [[-470, Z.track], [280, Z.track]], LAID_OUT),
   r('tomb-path', 'path', [[-76, Z.track], [-76, 294], [-60, 306]], -1950),
-  r('desert-road', 'path', [[280, Z.track], [430, 181], [516, 214], [556, 290], [577, 303], [640, 301], [FAR, 300]]),
+  r('desert-road', 'path', [[280, Z.track], [430, 181], [516, 214], [556, 290], [577, 303], [640, 301], [FAR, 298]], undefined, 1968),
+  r('desert-road-old', 'path', [[280, Z.track], [430, 181], [516, 214], [556, 290], [577, 303]], 1968, 2010),
+  // ---- the new town in the desert
+  r('shrine-lane', 'path', [[577, 303], [630, 303]], 2010),
+  r('new-town-a', 'lane', [[548, 268], [628, 268]], 2010),
+  r('new-town-b', 'lane', [[644, 262], [684, 262]], 2010),
   r('saint-lane', 'lane', [[80, Z.track], [92, 196]], 1760),
   r('gourna-path', 'path', [[-456, Z.track], [-439, 200]], 1946),
   // ---- the new town
-  r('avenue', 'main', [[X.avenue, Z.bank], [X.avenue, Z.railStreet]], 1826),
-  r('avenue-corniche', 'main', [[X.avenue, Z.corniche], [X.avenue, Z.bank]], 1898),
+  r('avenue', 'main', [[X.avenue, bankZ(X.avenue)], [X.avenue, Z.railStreet]], 1826),
+  r('avenue-corniche', 'main', [[X.avenue, cornicheZ(X.avenue)], [X.avenue, bankZ(X.avenue)]], 1896),
   r('avenue-south', 'path', [[X.avenue, Z.railStreet], [X.avenue, Z.track]], 1826),
   r('bazaar-new', 'main', [[186, Z.bazaar], [X.avenue, Z.bazaar]], 1826),
   r('bazaar-newer', 'main', [[X.avenue, Z.bazaar], [X.second, Z.bazaar]], 1890),
@@ -166,11 +178,10 @@ export const roads: Road[] = [
   r('new-street', 'lane', [[X.foot, Z.new], [X.barrage, Z.new]], 1905),
   r('barrage-road', 'main', [[X.barrage, -275], [X.barrage, Z.edge]], 1930),
   // ---- the far bank
-  r('far-track', 'path', [[-436, -432], [EAST, -432]], LAID_OUT),
-  r('far-track-west', 'path', [[WEST, -432], [-474, -432]], LAID_OUT),
+  r('far-track', 'path', farLine(-436, 980), LAID_OUT),
+  r('far-track-west', 'path', farLine(-900, -474), LAID_OUT),
   r('far-lane', 'path', [[-111.7, -425], [-111.7, -540]], LAID_OUT),
-  r('barrage-far', 'main', [[X.barrage, -425], [X.barrage, -500], [FAR, -508]], 1930),
-  // ---- after 1968
-  r('desert-highway', 'highway', [[X.barrage, Z.edge], [486, 164], [536, 178], [FAR, 182]], 1968),
+  r('barrage-far', 'main', bend([[X.barrage, -425], [468, -470], [500, -512], [580, -540], [720, -556], [900, -560], [1200, -540]], 24), 1930),
+  // ---- after 1968 (the desert road itself is in highways.ts)
   r('smelter-road', 'main', [[330, 204], [430, 204], [470, 192], [498, 167.5]], 1974),
 ];

@@ -1,7 +1,7 @@
 import type { Plot } from '@ah/kit';
 import { aydhab1370, french1799, hammam1769, plague1348 } from './ends';
 import { LAID_OUT } from './town/roads';
-import { E, N, QIBLA, S, W, X, Z } from './town/plan';
+import { BRANCH, E, N, QIBLA, S, W, X, Z, beside, cornicheZ, farZ } from './town/plan';
 
 /*
  * The plan of the town: every building plot, and the years in which it is one. The frame of the plan
@@ -53,6 +53,11 @@ const only = (lineage: string, id: string, x: number, z: number, rotY: number, s
   return plot(lineage, id, x, z, rotY, { skip: STAGES[lineage].filter((s) => !stages.includes(s)), ...o });
 };
 
+/** A plot beside the river road or the far track, which bend with the river: [x, z, turn]. */
+const alongside = (line: (x: number) => number, x: number, off: number): [number, number, number] => {
+  const p = beside(line, x, off);
+  return [p.x, p.z, p.rotY];
+};
 const STREET = 4.75; // from the middle of a lane to the fronts along it, with its later pavement
 const MAIN = 5.6;
 const FOOT = 1.7;
@@ -79,7 +84,7 @@ const pieces: Plot[] = [
   only('hall', 'mudiriya', X.avenue + MAIN + 17, -85, W, ['mudiriya'], { since: 1835, keep: 'mudiriya' }),
   only('hall', 'governorate', X.second + MAIN + 28.5, Z.railStreet - MAIN - 22, S, ['governorate'], { since: 1966, keep: 'governorate' }),
   // ---- markets
-  only('market', 'river-market', 24, -273, S, ['river-market'], { until: 130 }),
+  only('market', 'river-market', 24, -289, S, ['river-market'], { until: 130 }),
   only('market', 'colonnade', X.main, 17.7, S, ['colonnade', 'covered-suq'], { since: 130, until: 1760, hero: true }),
   only('market', 'wikala', 90, 17.4, S, ['wikala'], { since: 1760, keep: 'wikala' }),
   only('market', 'shop-street', 236.3, Z.railStreet - MAIN - 13, S, ['shop-street'], { since: 1905, keep: 'shop-street' }),
@@ -87,21 +92,21 @@ const pieces: Plot[] = [
   // ---- the craftsmen's yard at the south-east of the mound, and the factories
   only('works', 'craft-yard', 166.2, 16.2, N, ['vat-brewery', 'faience-works', 'weaving-house', 'sugar-press', 'jar-kilns'], { hero: true, keep: 'jar-kilns' }),
   only('works', 'cotton-mill', 293, Z.railStreet - MAIN - 17, S, ['cotton-mill'], { since: 1826, until: 1960 }),
-  only('works', 'sugar-factory', -335, -265, S, ['sugar-factory'], { since: 1896, keep: 'sugar-factory' }),
+  only('works', 'sugar-factory', -335, -253, S, ['sugar-factory'], { since: 1896, keep: 'sugar-factory' }),
   only('works', 'smelter', 440, 250, N, ['smelter'], { since: 1975, keep: 'smelter' }),
   // ---- bath, schools, museum
   only('school', 'bath', 129, 19.45, S, ['public-bath', 'hammam'], { until: 1925, hero: true, ruinFor: 350 }),
   only('school', 'sabil', 119.6, Z.gov + STREET + 8, N, ['sabil-kuttab'], { since: 1690, keep: 'sabil-kuttab' }),
   only('school', 'mission-school', 232.5, Z.bazaar - MAIN - 17, S, ['mission-school'], { since: 1890, keep: 'mission-school' }),
   only('school', 'state-school', X.second - MAIN - 20, -85, E, ['state-school'], { since: 1927, keep: 'state-school' }),
-  only('school', 'museum', 17, Z.corniche + MAIN + 18, N, ['museum'], { since: 1975, keep: 'museum' }),
+  only('school', 'museum', ...alongside(cornicheZ, 15, MAIN + 18), ['museum'], { since: 1975, keep: 'museum' }),
   // ---- inns
   only('inn', 'well-shrine', 575, 330, N, ['well-shrine'], { keep: 'well-shrine' }),
   only('inn', 'funduq', 84, -122.3, QIBLA, ['funduq'], { since: 1270, until: 1460, hero: true }),
-  only('inn', 'consul-house', 130, -289, N, ['consul-house'], { since: 1840, until: 1905 }),
-  only('inn', 'grand-hotel', 226, Z.corniche + MAIN + 24, N, ['grand-hotel'], { since: 1898, keep: 'grand-hotel' }),
-  only('inn', 'slab-hotel', 80, Z.corniche + MAIN + 20, N, ['slab-hotel'], { since: 1974, keep: 'slab-hotel' }),
-  only('inn', 'dome-hotel', 345, -285.4, N, ['dome-hotel'], { since: 2006, keep: 'dome-hotel' }),
+  only('inn', 'consul-house', 130, -297, N, ['consul-house'], { since: 1840, until: 1905 }),
+  only('inn', 'grand-hotel', ...alongside(cornicheZ, 219, MAIN + 24), ['grand-hotel'], { since: 1898, keep: 'grand-hotel' }),
+  only('inn', 'slab-hotel', ...alongside(cornicheZ, 82, MAIN + 20), ['slab-hotel'], { since: 1974, keep: 'slab-hotel' }),
+  only('inn', 'dome-hotel', 345, -261.6, N, ['dome-hotel'], { since: 2006, keep: 'dome-hotel' }),
   // ---- caravan yard, railway station, taxis
   only('station', 'caravan-yard', 250, 195.5, N, ['donkey-yard', 'camel-yard', 'pilgrim-yard'], { hero: true, until: 1650, ruinFor: 300 }),
   only('station', 'railway-station', 225, 120.3, N, ['railway-station'], { since: 1897, keep: 'railway-station' }),
@@ -111,7 +116,7 @@ const pieces: Plot[] = [
   only('fort', 'desert-station', 430, 217, N, ['desert-station'], { since: 100, until: 1960 }),
   only('fort', 'legion-fort', 45, 218, N, ['legion-fort'], { since: 295, hero: true }),
   only('fort', 'citadel', 150, -117.5, QIBLA, ['citadel'], { since: 1290, until: 1690 }),
-  only('fort', 'redoubt', 86, -273, S, ['redoubt'], { since: 1799, until: 1803 }),
+  only('fort', 'redoubt', 86, -296, S, ['redoubt'], { since: 1799, until: 1803 }),
   only('fort', 'barracks', X.avenue + MAIN + 28, -5, W, ['barracks'], { since: 1826, keep: 'barracks' }),
   // ---- the monastery (altar to the east), the hidden church, the cathedral
   only('church', 'monastery', -118, 262, W, ['rule-monastery', 'great-basilica', 'domed-monastery', 'small-church', 'revived-monastery'], { since: 330, hero: true, keep: 'revived-monastery' }),
@@ -139,11 +144,11 @@ const pieces: Plot[] = [
   only('villa', 'painted-house', 159, -41.25, N, ['painted-house'], { since: 320, until: 1090, ruinFor: 200 }),
   only('villa', 'merchant-house', 79.5, -41.25, N, ['merchant-house'], { since: 1320, until: 1690, ruinFor: 150 }),
   only('villa', 'sheikh-house', 159, -41.25, N, ['sheikh-house'], { since: 1740, keep: 'sheikh-house' }),
-  only('villa', 'palace', 144, Z.corniche + MAIN + 26.5, N, ['palace'], { since: 1908, keep: 'palace' }),
+  only('villa', 'palace', ...alongside(cornicheZ, 148, MAIN + 26.5), ['palace'], { since: 1908, keep: 'palace' }),
   // ---- workers' villages and housing
   only('quarter', 'state-terrace', -171, 194, N, ['state-terrace', 'walled-village'], { until: 1840, hero: true }),
   only('quarter', 'ezba', -330, -8.2, N, ['ezba'], { since: 1845, until: 1985 }),
-  only('quarter', 'company-rows', -262, -204.8, S, ['company-rows'], { since: 1896, keep: 'company-rows' }),
+  only('quarter', 'company-rows', -260, -212, S, ['company-rows'], { since: 1896, keep: 'company-rows' }),
   only('quarter', 'new-gourna', -420, 214, QIBLA, ['new-gourna'], { since: 1946, keep: 'new-gourna' }),
   only('quarter', 'walk-ups-1', -268, Z.railStreet - MAIN - 20, S, ['walk-ups'], { since: 1960, keep: 'walk-ups' }),
   only('quarter', 'walk-ups-2', -313, Z.railStreet - MAIN - 20, S, ['walk-ups'], { since: 1960, lag: 0.5, keep: 'walk-ups' }),
@@ -151,11 +156,11 @@ const pieces: Plot[] = [
   only('quarter', 'field-blocks-2', -336, Z.westRoad - STREET - 20, S, ['field-blocks'], { since: 1990, lag: 0.45, keep: 'field-blocks' }),
   only('quarter', 'desert-town-1', 352, 230, N, ['desert-town'], { since: 2005, keep: 'desert-town' }),
   // ---- wells and waterworks
-  only('water', 'west-field', -176, -190.7, N, ['basin-dike', 'shaduf-garden', 'saqiya'], { hero: true }),
-  only('water', 'far-field', -520, -190.7, N, ['basin-dike', 'shaduf-garden', 'saqiya'], { since: -2200, lag: 0.3 }),
+  only('water', 'west-field', -300, BRANCH.z - 10.7, N, ['basin-dike', 'shaduf-garden', 'saqiya'], { hero: true }),
+  only('water', 'far-field', -520, BRANCH.z - 10.7, N, ['basin-dike', 'shaduf-garden', 'saqiya'], { since: -2200, lag: 0.3 }),
   only('water', 'nilometer', -142.5, -284, S, ['nilometer'], { since: -250, keep: 'nilometer' }),
   only('water', 'pump-house', -205, -283, S, ['pump-house'], { since: 1869 }),
-  only('water', 'waterworks', -1, -280, S, ['water-tower'], { since: 1935, keep: 'water-tower' }),
+  only('water', 'waterworks', -1, -292, S, ['water-tower'], { since: 1935, keep: 'water-tower' }),
 ];
 
 // ================================================================== farms
@@ -174,22 +179,22 @@ const farms: Plot[] = [
   farm('west-3', -376, ws, N, { since: -1900 }),
   farm('west-4', -505, wn, S, { since: 100 }),
   farm('west-5', -545, ws, N, { since: 150 }),
-  farm('canal-1', -262, cs, N, { since: -2400, lag: 0.05, keep: 'pigeon-farm' }),
-  farm('canal-2', -352, cs, N, { since: -1300, stages: ['estate-farm', 'dovecote-farm', 'pigeon-farm', 'reform-farm', 'brick-farm'] }),
-  farm('canal-3', -505, cs, N, { since: 1650 }),
+  farm('canal-1', -265, cs, N, { since: -2400, lag: 0.05, keep: 'pigeon-farm' }),
+  farm('canal-2', -352, cs + 3, N, { since: -1300, stages: ['estate-farm', 'dovecote-farm', 'pigeon-farm', 'reform-farm', 'brick-farm'] }),
+  farm('canal-3', -489, cs + 8.5, N, { since: 1650 }),
   farm('canal-4', 300, cs, N, { since: -2300, until: 1900 }),
-  farm('canal-5', 505, cs, N, { since: 200 }),
-  farm('canal-6', 565, cs, N, { since: 1700, keep: 'pigeon-farm' }),
+  farm('canal-5', 530, -112, N, { since: 200 }),
+  farm('canal-6', 838, -62, N, { since: 1700, keep: 'pigeon-farm' }),
   farm('east-1', 300, Z.eastRoad + STREET + 17.2, N, { since: -1900, until: 1820 }),
   farm('east-2', 420, Z.eastRoad - STREET - 17.2, S, { since: -1200 }),
-  farm('east-3', 515, Z.eastRoad + STREET + 17.2, N, { since: 150 }),
+  farm('east-3', 531, Z.eastRoad + STREET + 17.2, N, { since: 150 }),
   farm('east-4', 590, Z.eastRoad - STREET - 17.2, S, { since: 1905 }),
   farm('edge-1', -500, Z.edge - STREET - 17.2, S, { since: 300, keep: 'pigeon-farm' }),
-  farm('far-1', -40, -432 - FOOT - 17.2, S, { since: -2300 }),
-  farm('far-2', 90, -432 - FOOT - 17.2, S, { since: 150, keep: 'pigeon-farm' }),
-  farm('far-3', -250, -432 - FOOT - 17.2, S, { since: 400 }),
-  farm('far-4', 250, -432 - FOOT - 17.2, S, { since: 1650 }),
-  farm('far-5', -560, -432 - FOOT - 17.2, S, { since: 1750 }),
+  farm('far-1', ...alongside(farZ, -40, -FOOT - 17.2), { since: -2300 }),
+  farm('far-2', ...alongside(farZ, 90, -FOOT - 17.2), { since: 150, keep: 'pigeon-farm' }),
+  farm('far-3', ...alongside(farZ, -250, -FOOT - 17.2), { since: 400 }),
+  farm('far-4', ...alongside(farZ, 250, -FOOT - 17.2), { since: 1650 }),
+  farm('far-5', ...alongside(farZ, -560, -FOOT - 17.2), { since: 1750 }),
 ];
 
 // ================================================================== houses
@@ -343,7 +348,7 @@ const homes: Plot[] = [
   ...row('bath-s', [117.5, 126.5, 135.5], ZS(Z.bazaar, STREET), S, (_i, id) => ({ spans: [[1930, undefined]], lag: 0.92 + roll(id, 'l2') * 0.07 })),
   // ---- south of the bazaar street
   ...row('south-w', [-20.3, -29.3, -38.3, -47.3, -56.3], ZN(Z.bazaar, STREET), N, (_i, id) => ({ spans: outer(id, [-1500, -1100, -600]) })),
-  ...row('south-c', [0.3, 9.3, 18.3, 27.3, 36.3], ZN(Z.bazaar, STREET), N, (_i, id) => ({ spans: outer(id, [-1500, -1100, -600]) })),
+  ...row('south-c', [0.3, 9.3, 18.3, 27.3, 36.3], ZN(Z.bazaar, STREET), N, (i, id) => ({ spans: outer(id, [-1500, -1100, -600]), ...(i === 1 ? { lag: 0.02 } : {}) })),
   ...row('south-e', [64, 73, 82, 91, 100.7], ZN(Z.bazaar, STREET), N, (_i, id) => ({ spans: outer(id, [-1500, -1100, -600]) })),
   ...row('south-far', seq(121.4, 9, 7), ZN(Z.bazaar, STREET), N, (_i, id) => ({ spans: outer(id, [-900, -600, 50]) })),
   // ---- the back row, along the lane inside the Romans' south wall
@@ -379,8 +384,8 @@ const homes: Plot[] = [
   ...row('canal-w', seq(-196, -9.6, 3).concat(seq(-292, -9.6, 4)), ZN(Z.canalRoad, STREET), N, (_i, id) => frame(id, 1978)),
   ...row('canal-c', seq(-24, -9.6, 7), ZN(Z.canalRoad, STREET), N, (_i, id) => frame(id, 1975)),
   ...row('canal-e', seq(290, 9.6, 5).concat(seq(402, 9.6, 4)), ZN(Z.canalRoad, STREET), N, (_i, id) => frame(id, 1980)),
-  ...row('bank-e', seq(284, 9.6, 10), ZN(Z.corniche, MAIN), N, (_i, id) => frame(id, 1988)),
-  ...row('bank-w', seq(-24, -9.6, 6), ZN(Z.corniche, MAIN), N, (_i, id) => frame(id, 1985)),
+  ...seq(284, 9.7, 10).flatMap((x, i) => home(`bank-e-${i + 1}`, ...alongside(cornicheZ, x, MAIN + 8), frame(`bank-e-${i + 1}`, 1988))),
+  ...seq(-24, -9.7, 6).flatMap((x, i) => home(`bank-w-${i + 1}`, ...alongside(cornicheZ, x, MAIN + 8), frame(`bank-w-${i + 1}`, 1985))),
   ...row('road-ws', seq(-209.5, -9.6, 2).concat([-245, -254.6, -264.2, -273.8, -283.4]), ZN(Z.westRoad, STREET), N, (_i, id) => frame(id, 1976)),
   ...row('rail-w', seq(-172, -9.6, 5).concat(seq(-245, -9.6, 10)), ZN(Z.railStreet, MAIN), N, (_i, id) => frame(id, 1982)),
   ...row('barrage-w', seq(-105, 9.6, 5).concat(seq(-34, 9.6, 8)), X.barrage - MAIN - 8, E, (_i, id) => frame(id, 1986)),
