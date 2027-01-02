@@ -1106,7 +1106,7 @@ export class RoadNet {
     this.bank(L, c.arc, { ...c.host.style, walk: Math.max(w0, w1), walks, most: c.r - Math.max(w0, w1) }, c);
     if (c.host.style.edgeLines) {
       const k = c.host.style.shoulder * 0.9;
-      const X = L.of(c.host.style.line);
+      const X = L.of(c.host.style.outerLine ?? c.host.style.line);
       for (let i = 0; i + 1 < c.arc.length; i++) {
         const at = (p: Corner['arc'][number], d: number): V => [p.x - p.nx * d, p.y + UP, p.z - p.nz * d];
         const [a, b] = [c.arc[i], c.arc[i + 1]];
@@ -1140,7 +1140,7 @@ export class RoadNet {
       if (t.edgeLines)
         for (const r of minus(all, [...w.noEdge[key], ...w.noLanes])) {
           if (!t.edgeDash) {
-            line(r, (s) => side * w.edge(side, s), 0.18, t.way === 'oneway' && side < 0 ? (t.inner ?? t.line) : t.line);
+            line(r, (s) => side * w.edge(side, s), 0.18, t.way === 'oneway' && side < 0 ? (t.inner ?? t.line) : (t.outerLine ?? t.line));
             continue;
           }
           const close = w.noEdge[key].map(([a, b]): Range => [Math.max(r[0], a - 150), Math.min(r[1], b + 150)]).filter(([a, b]) => b > a);

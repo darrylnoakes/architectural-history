@@ -2,8 +2,8 @@ import type { Site } from '@ah/kit';
 
 /*
  * Where the ground is drawn fine. The engine draws one sheet over the whole land, fine inside `DETAIL`,
- * coarser away from it, and lets in a finer sheet for each patch. `DETAIL` is a short length of the wadi: its rows
- * of vertices run on to both horizons and so draw the banks from end to end. Everything else that has a shape (the mound,
+ * coarser away from it, and lets in a finer sheet for each patch. `DETAIL` is a small
+ * place in the middle of the town: the banks of the wadi have a mesh of their own. Everything that has a shape (the mound,
  * the hills, the colony's rise) or that is dug (tombs, cisterns, presses, baths) has a patch. Two rules:
  *  - a patch is widened to the main sheet's grid lines round it, and patches must not overlap: `snap` works out
  *    those lines as gridLines in apps/town/src/world/terrain.ts does, and takes the nearest;
@@ -12,7 +12,7 @@ import type { Site } from '@ah/kit';
  */
 export const CENTRE: [number, number] = [10, -20];
 export const RADIUS = 650;
-export const DETAIL = { x0: -60, z0: -318, x1: -21, z1: -282 };
+export const DETAIL = { x0: 6, z0: -52, x1: 9, z1: -49, grow: 1.08 };
 
 function lines(centre: number, a: number, b: number): number[] {
   const out: number[] = [];
@@ -22,7 +22,7 @@ function lines(centre: number, a: number, b: number): number[] {
     let x = dir < 0 ? a : b;
     let step = 1.5;
     while (Math.abs(x - centre) < 1700) {
-      step = Math.min(80, step * 1.05);
+      step = Math.min(80, step * DETAIL.grow);
       x += dir * step;
       out.push(x);
     }

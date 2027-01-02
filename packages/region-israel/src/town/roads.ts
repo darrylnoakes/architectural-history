@@ -1,5 +1,8 @@
 import type { Road, Site } from '@ah/kit';
+import { bend, bent } from './bend';
 import { CLIMB, HILL_LANE, KEEP_WAY, MOSQUE, RAMP, X, Z, riverZ, type P2 } from './plan';
+import { LINK_X, LINK_Z } from './highway';
+import { SOUTH_END, SOUTH_FAR } from './south';
 
 /*
  * The streets and roads, with their years.
@@ -8,7 +11,7 @@ import { CLIMB, HILL_LANE, KEEP_WAY, MOSQUE, RAMP, X, Z, riverZ, type P2 } from 
  * (z -160). The way up to the gate leaves the trunk road along z 84 and climbs the south side of the mound. The lanes on the
  * mound go with the town there, about 50 BC. The quarter at the crossroads grows from about 140 BC, the caliphs'
  * square of straight streets west of the trunk road is laid out in 715, the colony's in 1883, the estates' from
- * 1952. The motorway and the fast line run on banks where they cross the other roads (railway.ts draws them).
+ * 1952. The motorway and the fast line run on banks where they cross the other roads (railway.ts and highway.ts draw them).
  */
 const r = (id: string, kind: Road['kind'], pts: P2[], since?: number, until?: number): Road => {
   const road: Road = { id, kind, pts };
@@ -70,10 +73,12 @@ const MALL: P2 = [300.5, -238];
  * street square ends, and draws a bend in one street narrower than the street. `corners` puts the last piece of the pavement
  * round the outside.
  */
-/** The ways by the points they turn at: what scenery keeps clear of. */
+/** The ways by the points they turn at, on the plan (see bend.ts): what scenery keeps clear of. `roads` is the same in the world. */
 export const ways: Road[] = [
   // ---- the two old roads
-  r('trunk-road', 'main', [[X.trunk, FAR], [X.trunk, -FAR]]),
+  r('trunk-road', 'main', [[X.trunk, SOUTH_END], [X.trunk, -FAR]]),
+  r('trunk-road-junction', 'main', [[X.trunk, SOUTH_FAR], [X.trunk, SOUTH_END]], undefined, 1998),
+  r('trunk-road-south', 'main', [[X.trunk, FAR], [X.trunk, SOUTH_FAR]]),
   r('jaffa-road', 'main', [[-FAR, Z.jaffa], [446, Z.jaffa]]),
   r('jerusalem-road', 'main', flat(CLIMB).slice(0, 8)),
   // ---- to the mound and on it
@@ -124,9 +129,14 @@ export const ways: Road[] = [
   // (the streets are wider from 1856 on, and a hand's breadth wider again once they are tarred)
   r('west-corner', 'lane', [[X.west, Z.south], [X.west, Z.south + 2.3]], 1856, TARRED),
   r('west-corner-tarred', 'lane', [[X.west, Z.south], [X.west, Z.south + 2.5]], TARRED),
-  r('blind-alley', 'path', [[X.east, -20], [-181, -20]], 715),
+  r('blind-alley', 'path', [[X.east, -20], [-167, -20]], 715),
   r('palace-alley', 'path', [[X.east, -12], [-52, -12]], 1270),
-  // ---- the country round it
+  // ---- the country round it: tracks that go from place to place as feet and flocks made them, older than any street
+  trodden('ford-track', [[74, 10], [34, -36], [-2, -96], [-30, -150]], 2.6, undefined, -140),
+  trodden('threshing-track', [[84, Z.south], [88, 128], [44, 147], [X.trunk, 145]], 2.2, undefined, 1883),
+  trodden('west-track', [[X.trunk, 130], [-120, 136], [-196, 138], [-300, 108], [-420, 130], [-620, 96]], 3, undefined, 1883),
+  trodden('flock-track', [[-330, Z.jaffa], [-352, -214], [-322, -262], [-328, -306]], 2.6, undefined, 1880),
+  trodden('orchard-track', [[84, 92], [112, 124], [150, 152], [214, 176], [232, Z.farms]], 2.4, undefined, 1950),
   r('fields-road', 'path', [[X.trunk, Z.farms], [463.2, Z.farms]], -720, 1950),
   r('fields-lane', 'lane', [[X.trunk, Z.farms], [343, Z.farms]], 1950),
   r('fields-road-east', 'path', [[343, Z.farms], [463.2, Z.farms]], 1950),
@@ -149,7 +159,7 @@ export const ways: Road[] = [
   r('works-street', 'lane', [[X.station, Z.jaffa], [X.station, Z.works]], 1955),
   r('works-street-east', 'lane', [[X.station, Z.works], [-366, Z.works]], 1955),
   r('works-street-west', 'lane', [[X.station, Z.works], [-560, Z.works]], 1955),
-  r('bungalow-road', 'lane', [[X.station, 37.8], [-417, 37.8]], 1941),
+  r('bungalow-road', 'lane', [[X.station, 37.8], [-421, 37.8]], 1941),
   r('fast-road', 'main', [[X.fastRoad, Z.jaffa], [X.fastRoad, 168]], 2018),
   r('pump-lane', 'lane', [[PUMP[0], Z.jaffa], [PUMP[0], PUMP[1] - 2.5]], 1964),
   r('pump-lane-east', 'lane', [[PUMP[0] - 2.5, PUMP[1]], [-224, PUMP[1]]], 1964),
@@ -158,19 +168,28 @@ export const ways: Road[] = [
   r('estate-street-1', 'main', [[X.avenue, Z.estate], [92, Z.estate]], 1952),
   r('estate-street-2', 'main', [[X.avenue, Z.farms], [X.trunk, Z.farms]], 1957),
   r('estate-street-3', 'main', [[X.avenue - 3.5, Z.estate2], [94.5, Z.estate2]], 1962),
-  r('estate-lane-west', 'lane', [[-143, Z.south], [-143, Z.estate]], 1952),
+  r('estate-lane-west', 'lane', [[-142, Z.south], [-137, 102], [-137, 124], [-143, Z.estate]], 1952),
   r('estate-lane-east', 'lane', [[92, Z.south + 5.4], [92, Z.estate2 + 3.5]], 1957),
   // (its mouth on the path to the tombs, as wide as its carriageway: its pavement would show through the path)
   ...[90.7, 92, 93.3].map((x, i) => r(`estate-lane-mouth-${i + 1}`, 'path', [[x, Z.south + 2.6 + i * 0.5], [x, Z.south + 5.6]], 1957)),
-  r('motorway-south', 'highway', [[X.motorway, FAR], [X.motorway, 12]], 1978),
-  r('motorway-north', 'highway', [[X.motorway, -470], [X.motorway, -FAR]], 1978),
+  r('link-road', 'main', [[X.trunk, LINK_Z], [LINK_X, LINK_Z]], 1978, 1998),
+  // (from 1998 the streets there are in southside.ts)
+  r('avenue-end', 'main', [[X.avenue, Z.estate2], [X.avenue, SOUTH_END]], 1998),
   r('mall-lane', 'lane', [[MALL[0], Z.jaffa], [MALL[0], MALL[1] - 2.5]], 1995),
-  r('mall-lane-east', 'lane', [[MALL[0] - 2.5, MALL[1]], [392, MALL[1]]], 1995),
+  r('mall-lane-east', 'lane', [[MALL[0] - 2.5, MALL[1]], [387, MALL[1]]], 1995),
 ];
 
 /** The same as the engine lays them. */
 const UNEVEN = new Set(['spring-way', 'hill-lane', 'keep-way', 'fields-road-link']);
-export const roads: Road[] = ways.map((w) => (UNEVEN.has(w.id) ? close(w) : w));
+/** (drawn in the world from the first) */
+const TRUE = new Set(['bank-track']);
+/** Two streets that meet at a corner of the old town, as one street with a round corner: they bend, and a square of pavement would not fit. */
+const WEST: P2[] = [[X.west, Z.jaffa], ...[0, 0.25, 0.5, 0.75, 1].map((t): P2 => [X.west + 7 - 7 * Math.cos((t * Math.PI) / 2), Z.south - 7 + 7 * Math.sin((t * Math.PI) / 2)]), [X.trunk, Z.south]];
+export const roads: Road[] = ways.flatMap((w) => {
+  if (w.id === 'south-lane' || w.id.startsWith('west-corner')) return [];
+  const road = { ...w, pts: TRUE.has(w.id) ? w.pts : bent(w.id === 'west-street' ? WEST : w.pts) };
+  return [UNEVEN.has(w.id) ? close(road) : road];
+});
 
 /** The outer corner of the pavement where two streets meet: the corner, the way outward, and the reach of the two pavements (4.2 m from the middle of a lane, 5.2 of a main street). */
 const corner = ([x, z]: P2, sx: number, sz: number, since: number, w = 4.2, d = 4.2): Site['squares'] => {
@@ -184,11 +203,10 @@ const corner = ([x, z]: P2, sx: number, sz: number, since: number, w = 4.2, d = 
   return since < TARRED ? [square(since, false), square(TARRED, true)] : [square(since, true)];
 };
 export const corners: Site['squares'] = [
-  ...corner([X.west, Z.south], -1, 1, 1856),
   ...corner([X.avenue, Z.colony2], 1, 1, 1888, 5.2),
   ...corner([X.station, Z.colony2], -1, 1, 1891, 5.2),
   ...corner([X.avenue, Z.estate2], -1, 1, 1962, 5.2, 5.2),
   ...corner([92, Z.estate2], 1, 1, 1962, 4.2, 5.2),
-  ...corner(PUMP, -1, -1, 1964),
-  ...corner(MALL, -1, -1, 1995),
+  ...corner(bend(...PUMP), -1, -1, 1964),
+  ...corner(bend(...MALL), -1, -1, 1995),
 ];

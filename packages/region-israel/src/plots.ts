@@ -1,7 +1,8 @@
 import type { Plot } from '@ah/kit';
 import { assyria733, babylon586, canaan1550, gallus352, plague1348, quake1033, quake1927, quake749, revolt66 } from './ends';
+import { bend, settle, unbend } from './town/bend';
 import { CEMETERY, E, GATE, KEEP, MOSQUE, N, S, SYNAGOGUE, VILLA, W, WALL_HOUSES, X, Z, relief, rim } from './town/plan';
-import { SHRINE, roads } from './town/roads';
+import { SHRINE, roads, ways } from './town/roads';
 import { LINEAGES, block, meet, sizeOf, stays, strips, type Block } from './town/sizes';
 
 /*
@@ -42,6 +43,83 @@ const STREET = 4.75; // from the middle of a lane to the fronts along it, with i
 const MAIN = 5.6;
 const FOOT = 1.7;
 
+/** Points along every street, on the plan and in the world, and half its breadth with the pavement. */
+const dots = (list: typeof ways) =>
+  list.map((r) => {
+    const at: [number, number][] = [];
+    for (let i = 0; i + 1 < r.pts.length; i++) {
+      const [[x, z], [u, v]] = [r.pts[i], r.pts[i + 1]];
+      const n = Math.max(1, Math.round(Math.hypot(u - x, v - z) / 2));
+      for (let k = 0; k <= n; k++) at.push([x + ((u - x) * k) / n, z + ((v - z) * k) / n]);
+    }
+    return { id: r.id === 'south-lane' ? 'west-street' : r.id, at, half: { main: 5.3, lane: 4.3, path: 0.8, highway: 8 }[r.kind], from: r.since ?? -Infinity, to: r.until ?? Infinity };
+  });
+const [STRAIGHT, BENT] = [dots(ways), dots(roads)];
+/** How far a street reaches over a piece of ground, and the way off it. */
+function over(b: Block, r: (typeof BENT)[number]): [deep: number, x: number, z: number] {
+  let out: [number, number, number] = [0, 0, 0];
+  for (const [x, z] of r.at) {
+    const [dx, dz] = [x - b.x, z - b.z];
+    if (Math.abs(dx) + Math.abs(dz) > b.w + b.d + 12) continue;
+    const [u, v] = [dx * b.cos - dz * b.sin, dx * b.sin + dz * b.cos];
+    const [pu, pv] = [Math.abs(u) - b.w, Math.abs(v) - b.d];
+    const inside = pu < 0 && pv < 0;
+    const far = inside ? Math.max(pu, pv) : Math.hypot(Math.max(pu, 0), Math.max(pv, 0));
+    if (r.half - far <= out[0]) continue;
+    const [nu, nv] = inside ? (pu > pv ? [-Math.sign(u), 0] : [0, -Math.sign(v)]) : far > 1e-6 ? [(-Math.sign(u) * Math.max(pu, 0)) / far, (-Math.sign(v) * Math.max(pv, 0)) / far] : [0, 0];
+    out = [r.half - far, nu * b.cos + nv * b.sin, -nu * b.sin + nv * b.cos];
+  }
+  return out;
+}
+/** A piece of ground of the plan as it lies in the world, along streets that bend: moved off a street that bends over it, by as much as it did not reach over that street on the plan. */
+function lies(x: number, z: number, rotY: number, w: number, d: number, from: number, to: number): Block & { rotY: number } {
+  const plan = block(x, z, w, d, rotY);
+  const meant = new Map<string, number>();
+  const near = BENT.filter((r) => r.from < to && r.to > from);
+  for (const r of STRAIGHT) if (r.from < to && r.to > from) meant.set(r.id, Math.max(meant.get(r.id) ?? 0, over(plan, r)[0]));
+  const worst = (b: Block): [number, number, number] => {
+    let most: [number, number, number] = [0, 0, 0];
+    for (const r of near) {
+      const o = over(b, r);
+      const extra = o[0] - (meant.get(r.id) ?? 0);
+      if (extra > most[0]) most = [extra, o[1], o[2]];
+    }
+    return most;
+  };
+  const front = settle(x, z, rotY, d / 2);
+  const [a, c] = [bend(x - Math.sin(rotY) * (d / 2), z - Math.cos(rotY) * (d / 2)), bend(x + Math.sin(rotY) * (d / 2), z + Math.cos(rotY) * (d / 2))];
+  const side = Math.atan2(c[0] - a[0], c[1] - a[1]);
+  const gap = Math.atan2(Math.sin(side - front.rotY), Math.cos(side - front.rotY));
+  let best: { b: Block; rotY: number; cost: number } | undefined;
+  // (a large plot between two streets may lie truer along the one at its side)
+  for (const share of [0, 0.5, 1]) {
+    const turn = front.rotY + gap * share;
+    const q = share ? { x: front.x + (Math.sin(front.rotY) - Math.sin(turn)) * (d / 2), z: front.z + (Math.cos(front.rotY) - Math.cos(turn)) * (d / 2) } : front;
+    let b = block(q.x, q.z, w, d, turn);
+    for (let i = 0; i < 16; i++) {
+      const m = worst(b);
+      if (m[0] <= 0.15) break;
+      b = block(b.x + m[1] * m[0], b.z + m[2] * m[0], w, d, turn);
+    }
+    const moved = Math.hypot(b.x - q.x, b.z - q.z);
+    const cost = worst(b)[0] * 3 + moved * 0.3 + share;
+    if (!best || cost < best.cost) best = { b, rotY: turn, cost };
+    if (best.cost < 0.8) break;
+  }
+  return { ...best!.b, rotY: best!.rotY };
+}
+/** A plot of the plan as it lies in the world (town/bend.ts). A house of prayer keeps its own bearing. */
+function world(p: Plot): Plot {
+  const all = stays(p);
+  if (Math.abs(Math.sin(2 * p.rotY)) > 0.01 || !all.length) {
+    const [x, z] = bend(p.x, p.z);
+    return { ...p, x: round(x), z: round(z) };
+  }
+  const big = all.map((s) => sizeOf(p.lineage, s.stage));
+  const { x, z, rotY } = lies(p.x, p.z, p.rotY, sizeOf(p.lineage, all[0].stage)[0], Math.max(...big.map((s) => s[1])), all[0].from, all[all.length - 1].to);
+  return { ...p, x: round(x), z: round(z), rotY };
+}
+
 // ================================================================== set pieces
 
 // (`ruinFor` and `until`: in a town that is lived in a ruin is carted away for its stone or its earth)
@@ -80,7 +158,7 @@ const pieces: Plot[] = [
   only('temple', 'podium-temple', -14.5, -133.2, S, ['podium-temple'], { since: 205, ruinFor: 60 }),
   only('hall', 'basilica-hall', 57, -132.2, N, ['basilica-hall'], { since: 215, ruinFor: 250 }),
   only('bath', 'roman-bath', -17, -88.3, N, ['roman-bath'], { since: 230, ruinFor: 150, hero: true }),
-  only('water', 'street-fountain', 46, -91.3, S, ['street-fountain'], { since: 130, ruinFor: 150 }),
+  only('water', 'street-fountain', 47.5, -91.3, S, ['street-fountain'], { since: 130, ruinFor: 150 }),
   only('station', 'road-station', X.trunk + 11.2, -198, W, ['road-station'], { since: 130, ruinFor: 260 }),
   only('villa', 'mosaic-house', 24, Z.jaffa - 4 - 16, S, ['mosaic-house'], { since: 300, ruinFor: 260, hero: true }),
   only('tomb', 'roman-mausoleum', 112, Z.jaffa + 5.2 + 10, N, ['roman-mausoleum'], { since: 300, keep: 'roman-mausoleum' }),
@@ -89,7 +167,7 @@ const pieces: Plot[] = [
   only('works', 'wine-factory', X.trunk - STREET - 17.4, 186, E, ['wine-factory'], { since: 480, ruinFor: 300 }),
   only('farm', 'monastery-farm', X.trunk + STREET + 19, 176, W, ['monastery-farm'], { since: 480, ruinFor: 300 }),
   // ---- the caliphs' town
-  only('mosque', 'great-mosque', -75.4, -72.2, N, ['great-mosque', 'patched-mosque', 'sultans-mosque', 'white-tower', 'tower-among-ruins'], { since: 720, keep: 'tower-among-ruins', hero: true }),
+  only('mosque', 'great-mosque', -76.6, -71.2, N, ['great-mosque', 'patched-mosque', 'sultans-mosque', 'white-tower', 'tower-among-ruins'], { since: 720, keep: 'tower-among-ruins', hero: true }),
   only('hall', 'governors-palace', -75.4, -17.2, S, ['governors-palace'], { since: 720, ruinFor: 200 }),
   only('market', 'suq', -63, -133.9, S, ['shop-rows', 'vaulted-suq'], { since: 740, keep: 'vaulted-suq', ruinFor: 200 }),
   only('water', 'reservoir', X.west - STREET - 15.3, -84, E, ['arched-cistern'], { since: 789, keep: 'arched-cistern' }),
@@ -102,13 +180,13 @@ const pieces: Plot[] = [
   only('tomb', 'saints-shrine', SHRINE.x, SHRINE.z, MOSQUE, ['domed-shrine'], { since: 1274, keep: 'domed-shrine' }),
   only('inn', 'post-khan', X.trunk + MAIN + 22, -190, W, ['post-khan'], { since: 1320, until: 1840 }),
   only('bath', 'hammam', -131, 33, N, ['hammam'], { since: 1330, keep: 'hammam' }),
-  only('church', 'friars', X.trunk + MAIN + 20, 55, W, ['friars-hospice', 'latin-church'], { since: 1400, keep: 'latin-church' }),
+  only('church', 'friars', X.trunk + MAIN + 20, 55.5, W, ['friars-hospice', 'latin-church'], { since: 1400, keep: 'latin-church' }),
   only('fort', 'road-fort', X.trunk + MAIN + 28, -249, W, ['road-fort'], { since: 1573 }),
   only('school', 'fountain-school', -56.6, -0.8, S, ['fountain-school'], { since: 1730, keep: 'fountain-school', hero: true }),
   only('works', 'soap-works', -134, 65, S, ['soap-works'], { since: 1750, keep: 'soap-works' }),
   only('inn', 'town-khan', -64, 57.2, S, ['town-khan'], { since: 1800, keep: 'town-khan', hero: true }),
   // ---- the peasants' yards south of the old town
-  ...[-174, -125, -93, -61, -13, 19].map((x, i) =>
+  ...[-174, -129, -93, -61, -13, 19].map((x, i) =>
     only('quarter', `peasant-yards-${i + 1}`, x, Z.south + STREET + 15, N, ['fellah-yard'], { since: i < 3 ? 1300 : i < 5 ? 1500 : 1700, lag: [0.02, 0.09, 0.05, 0.34, 0.4, 0.66][i], until: 1951 + (i % 3) })),
   // ---- village farms, to 1948
   only('farm', 'village-farm-1', 34, Z.farms - 2 - 20, S, ['village-farm'], { since: 1700, lag: 0.02, ruinFor: 2, hero: true }),
@@ -140,13 +218,13 @@ const pieces: Plot[] = [
   only('fort', 'police-fort', -300, Z.jaffa - MAIN - 30.4, S, ['police-fort'], { since: 1941, keep: 'police-fort' }),
   only('tomb', 'war-cemetery', X.trunk - MAIN - 23.9, -382, E, ['war-cemetery'], { since: 1918, keep: 'war-cemetery' }),
   only('school', 'government-school', -165, Z.jaffa - MAIN - 17.3, S, ['government-school'], { since: 1932, keep: 'government-school' }),
-  only('bath', 'cinema', -129.4, Z.jaffa + MAIN + 20.2, N, ['cinema'], { since: 1934, keep: 'cinema' }),
+  only('bath', 'cinema', -212.5, Z.jaffa - MAIN - 20.2, S, ['cinema'], { since: 1934, keep: 'cinema' }),
   only('market', 'market-hall', -164, Z.jaffa + MAIN + 17.2, N, ['market-hall'], { since: 1935, keep: 'market-hall' }),
   only('station', 'bus-station', -114, Z.jaffa - MAIN - 22, S, ['bus-station'], { since: 1938, keep: 'bus-station' }),
   only('villa', 'garden-villa', VILLA.x, VILLA.z, W, ['garden-villa'], { since: 1936, keep: 'garden-villa' }),
   // ---- the camp and the estates
   ...[[36, 0], [102, 0.5]].map(([x, lag], i) => only('quarter', `camp-${i + 1}`, x, Z.camp - 19, S, ['transit-camp'], { since: 1950, lag })),
-  ...([[-76, Z.estate, 0, 2014], [-178, Z.estate, 0.12], [-4, Z.estate, 0.2, 2015], [57, Z.estate, 0.33], [-140, Z.estate2, 0.45], [-2, Z.estate2, 0.6], [59, Z.estate2, 0.85]] as [number, number, number, number?][]).map(([x, z, lag, until], i) =>
+  ...([[-76, Z.estate, 0, 2014], [-178, Z.estate, 0.12], [-5.4, Z.estate, 0.2, 2015], [57.2, Z.estate, 0.33], [-140, Z.estate2, 0.45], [-3, Z.estate2, 0.6], [57.6, Z.estate2, 0.85]] as [number, number, number, number?][]).map(([x, z, lag, until], i) =>
     only('quarter', `walkup-${i + 1}`, x, z - MAIN - 23.2, S, ['walkup-estate'], { since: 1957, lag, ...(until ? { until } : { keep: 'walkup-estate' }), ...(i === 1 ? { hero: true } : {}) })),
   ...([[-76, 0], [-4, 0.3]] as [number, number][]).map(([x, lag], i) => only('quarter', `tower-${i + 1}`, x, Z.estate - MAIN - 22.2, S, ['renewal-tower'], { since: 2018, lag, keep: 'renewal-tower' })),
   ...([[-76, 0], [-138, 0.3], [-2, 0.5], [58, 0.9]] as [number, number][]).map(([x, lag], i) => only('quarter', `slab-${i + 1}`, x, Z.estate2 + MAIN + 20.2, N, ['slab-estate'], { since: 1972, lag, keep: 'slab-estate' })),
@@ -162,7 +240,7 @@ const pieces: Plot[] = [
   only('works', 'factory-1', -401, Z.works - STREET - 25.2, S, ['factory'], { since: 1955, keep: 'factory' }),
   only('works', 'factory-2', -545, Z.works - STREET - 25.2, S, ['factory'], { since: 1955, lag: 0.4, keep: 'factory' }),
   only('water', 'pumping-station', -224, -236, S, ['pumping-station'], { since: 1964, keep: 'pumping-station' }),
-  only('market', 'mall', 347, Z.jaffa - MAIN - 33, S, ['mall'], { since: 1995, keep: 'mall' }),
+  only('market', 'mall', 343.6, Z.jaffa - MAIN - 33, S, ['mall'], { since: 1995, keep: 'mall' }),
   only('station', 'fast-station', X.fast + 11, 108, E, ['fast-station'], { since: 2018, keep: 'fast-station' }),
 ];
 // ================================================================== houses
@@ -183,7 +261,7 @@ for (const [id, w, d] of [['great-mosque', 60, 64], ['martyrs-church', 32, 56]] 
   const p = pieces.find((k) => k.id === id)!;
   held.push({ b: block(p.x, p.z, w, d, p.rotY), from: p.since!, to: Infinity });
 }
-for (const r of roads) {
+for (const r of ways) {
   const early = (r.until ?? 9999) <= 0;
   const half = r.kind === 'path' ? (early ? 1.2 : 1.5) : r.kind === 'main' ? 5.3 : early ? 1.8 : 4.4;
   for (const b of strips(r.pts, half)) held.push({ b, from: r.since ?? -Infinity, to: r.until ?? Infinity });
@@ -216,6 +294,13 @@ interface Want {
 const homes: Plot[] = [];
 const used = new Set<string>();
 const taken: { b: Block; from: number; to: number }[] = [];
+/** The set pieces and the houses as they lie in the world: where a street bends, two rows back to back may come too close. */
+const lying: { b: Block; from: number; to: number }[] = [];
+for (const p of pieces) for (const s of stays(p)) {
+  const [w, d] = sizeOf(p.lineage, s.stage);
+  const q = world(p);
+  lying.push({ b: block(q.x, q.z, w, d, q.rotY), from: s.from, to: s.to });
+}
 /** Houses of the kinds wanted on a site, wherever and whenever its ground is free. */
 function houses(id: string, x: number, z: number, rotY: number, wants: Want[]): void {
   for (const w of wants) {
@@ -234,6 +319,8 @@ function houses(id: string, x: number, z: number, rotY: number, wants: Want[]): 
       const to = Math.min(c, w.until ?? Infinity);
       if (taken.some((t) => t.from < Math.min(to, end) && t.to > year && meet(b, t.b, -0.2))) continue;
       const pid = `${id}-${{ 'courtyard-house': 'c', 'pillared-house': 'p', 'open-court-house': 'g', 'ritual-bath-house': 'r', 'roman-town-house': 't', 'arched-house': 'a', 'burgess-house': 'f', 'vaulted-house': 'v', 'central-hall-house': 'h', 'balcony-block': 'b', 'oval-house': 'o', 'broad-room-house': 'w' }[w.stages[0]]}${used.has(`${id}-${w.stages[0]}`) ? '2' : ''}`;
+      const q = lies(x, z, rotY, bw, bd, year, to);
+      if (lying.some((t) => t.from < Math.min(to, end) && t.to > year && meet(q, t.b, -0.75))) continue;
       used.add(`${id}-${w.stages[0]}`);
       const p = only('home', pid, x, z, rotY, w.stages, { since: year, lag: Math.min(0.999, Math.max(0, (year - first.from + 0.3) / span)) });
       const extra = w.extra?.(pid, year, to) ?? {};
@@ -246,7 +333,10 @@ function houses(id: string, x: number, z: number, rotY: number, wants: Want[]): 
       if (p.struck && p.struck.year >= leave - 5) delete p.struck;
       homes.push(p);
       const s = stays(p);
-      if (s.length) taken.push({ b, from: s[0].from, to: s[s.length - 1].to });
+      if (s.length) {
+        taken.push({ b, from: s[0].from, to: s[s.length - 1].to });
+        lying.push({ b: q, from: s[0].from, to: s[s.length - 1].to });
+      }
       break;
     }
   }
@@ -381,12 +471,12 @@ row('cardo-s', [8.6], above(Z.church, STREET), S, cross(true, 0.92));
 row('market-en', [36, 48], above(Z.market, STREET), S, cross(true, 0.7));
 row('church-s', [-27.4, -15.4, -3.4, 8.6, 20.6, 32.6, 44.6], below(Z.church, STREET), N, cross(true, 0.92));
 row('trunk-e2', [-41, -20, -8], X.trunk + MAIN + 8, W, cross(true, 0.92));
-row('market-en2', [-15.4, -3.4, 8.6, 20.6], above(Z.market, STREET), S, cross(true, 0.7));
+row('market-en2', [-15.4, -3.4, 8.5, 21], above(Z.market, STREET), S, cross(true, 0.7));
 row('market-es', [-27.4, -15.4, -3.4, 8.6, 20.6, 41, 53], below(Z.market, STREET), N, cross(true, 0.7));
 row('trunk-e', [44, 56, 68], X.trunk + MAIN + 8, W, cross());
 row('alley-w', [42, 54], X.alley - FOOT - 8, E, cross());
 row('alley-w2', [42, 54], X.alley - FOOT - 24.6, W, cross(false));
-row('south-en', [-1, 11, 23, 41, 53], above(Z.south, STREET), S, cross());
+row('south-en', [-1, 10.7, 23.2, 41, 53], above(Z.south, STREET), S, cross());
 row('jaffa-e', [-52, -28, -10, 44, 56, 68], above(Z.jaffa, MAIN), S, (id) => [judaea(-60, 25), ...roman(id), christian(id), after749(id)]);
 row('back-e', [-27, -15, -3, 9], above(Z.back, STREET), S, (id) => [judaea(-120, 25), ...roman(id), christian(id), after749(id), ...oldTown(id, true)]);
 row('jaffa-es', [-27, -15, -3, 9], below(Z.jaffa, MAIN), N, (id) => [judaea(-120, 25), ...roman(id), christian(id), after749(id), ...oldTown(id, true)]);
@@ -406,16 +496,16 @@ row('palace-n', seq(-98.8, 12.05, 5), above(-12, FOOT), S, (id) => oldTown(id, f
 row('market-ws', seq(-179, 12.05, 6).concat(seq(-99, 12.05, 5)), below(Z.market, STREET), N, square(true, 0.3));
 row('west-e', [41, 53], X.west + STREET + 8, W, square(false));
 row('west-e2', [41, 53], X.west + STREET + 24.6, E, square(false));
-row('khan-w', [41, 53], X.east + STREET + 8, W, square(true));
+row('khan-w', [41.6, 53.6], X.east + STREET + 8, W, square(true));
 row('khan-w2', [41, 53, 65], -72, S, (id) => [caliphs(id)]);
 row('south-wn', seq(-179, 12.05, 6).concat([-99, -87, -75, -63, -51]), above(Z.south, STREET), S, square(false));
 row('south-ws', seq(-179, 12.05, 6).concat([-99, -87, -75, -63, -51]), below(Z.south, STREET), N, suburb);
 row('west-w', [-9, 3.05, 22, 34, 46, 58, 70], X.west - STREET - 8, E, (id) => [caliphs(id), ...(roll(id, 'late') < 0.5 ? oldTown(id, false) : [])]);
-row('jaffa-n', seq(-190, 12.05, 12), above(Z.jaffa, MAIN), S, suburb);
+row('jaffa-n', seq(-190, 12.05, 12).map((x, i) => (i ? x : x - 0.8)), above(Z.jaffa, MAIN), S, suburb);
 
 // ---- houses with a central hall, on the road to the station
 const hallHouse = (id: string): Want[] => [{ stages: ['central-hall-house'], build: [1895, 1929], extra: () => (roll(id, 'gone') < 0.2 ? { until: between(id, 'when', 1968, 1990) } : { keep: 'central-hall-house' }) }];
-row('station-road-n', [-248, -235, -222, -209, -196, -354, -367, -380, -393, -406, -419], above(Z.jaffa, MAIN + 1), S, hallHouse);
+row('station-road-n', [-249, -235, -222, -209, -196, -354, -367, -380, -393, -406, -419], above(Z.jaffa, MAIN + 1), S, hallHouse);
 row('station-road-s', [-242, -229, -216, -203, -381, -394], below(Z.jaffa, MAIN + 1), N, hallHouse);
 row('station-street', [-133, -120, -107, -94, -81, -8], X.station + MAIN + 9, W, hallHouse);
 row('avenue-w', [-103, -90, -77, -64], X.avenue - MAIN - 9, E, hallHouse);
@@ -441,4 +531,15 @@ for (const [k, lane] of [Z.back, Z.north, Z.market, Z.south].entries())
 for (const [k, lane] of [Z.back, Z.church, Z.market, Z.south].entries())
   for (const side of [-1, 1]) row(`infill-e${k + 1}${side < 0 ? 'n' : 's'}`, seq(-25, 6.5, k ? 13 : 6), lane + side * (STREET + 10), side < 0 ? S : N, INFILL);
 
-export const plots: Plot[] = [...pieces, ...firstTown.map((p, i) => (i === 0 ? { ...p, hero: true } : p)), ...homes];
+const planned: Plot[] = [...pieces, ...firstTown.map((p, i) => (i === 0 ? { ...p, hero: true } : p)), ...homes];
+/** The plots as they lie in the world. */
+export const plots: Plot[] = planned.map(world);
+/** And brought back on to the plan, which has straight streets: what the town's own files reckon with. */
+export const drawn: Plot[] = plots.map((p, i) => {
+  const q = planned[i];
+  const [x, z] = unbend(p.x, p.z);
+  const [a, c] = [bend(x - 4, z), bend(x + 4, z)];
+  const turn = p.rotY - Math.atan2(a[1] - c[1], c[0] - a[0]);
+  const off = Math.atan2(Math.sin(turn - q.rotY), Math.cos(turn - q.rotY));
+  return Math.hypot(x - q.x, z - q.z) < 0.06 && Math.abs(off) < 0.05 ? q : { ...q, x, z, rotY: Math.abs(off) < 0.05 || Math.abs(Math.sin(2 * q.rotY)) > 0.01 ? q.rotY : q.rotY + off };
+});

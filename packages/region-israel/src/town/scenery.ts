@@ -1,8 +1,9 @@
 import { P, bus, camel, coach, donkey, jeep, mix, oliveTree, oakTree, eucalyptus, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
 import { terraces as farmTerraces } from '../lineages/farm/01-terraced-farm';
-import { plots } from '../plots';
+import { drawn as plots } from '../plots';
 import { blockProps } from './blocks';
-import { KEEP, MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
+import { bend, ground } from './bend';
+import { KEEP, MOSQUE, MOUND, STEP, X, Z, hillSteps, mound, rim, type P2 } from './plan';
 import './railway'; // (first, for its poles and pylons, which the trees keep clear of)
 import { SHRINE } from './roads';
 import { Layers, awning, cart, crown, flat, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
@@ -15,7 +16,7 @@ import { clearIn, freeIn, nearIn, plant, reserve } from './taken';
  *
  * Everything asks taken.ts for free ground over the whole of its years, so it moves aside for whatever is built. Trees
  * set one by one also keep clear of one another: old trees first, then those along the streets, the hedges, the groves,
- * and last the trees in the gardens. The engine's woodland keeps clear of them all (site.ts).
+ * and last the trees in the gardens and those that grow wild. The engine's own woodland is not used: it is ten times as heavy.
  * What grows when: olives, vines, figs, almonds and oaks in every age; citrus groves from about 1700; prickly pear from
  * about 1700; eucalyptus after 1880; pines after 1920. Props draw their chances from their place in the list in
  * site.ts: add new ones at the end.
@@ -96,13 +97,10 @@ const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1952], [1952, 1957], [1
     T.add(b);
   });
 });
-/** The avenues' lines, for the woodland to keep off. */
-export const AVENUE_LINES = AVENUES.map(([x0, z0, x1, z1]) => [x0, z0, x1, z1] as const);
-
 // ------------------------------------------------------------------ hedges
 
 /** Hedges of prickly pear and rows of cypresses round the groves. */
-export const HEDGES: [number, number, number, number, number, number, 'pear' | 'cypress'][] = [
+const HEDGES: [number, number, number, number, number, number, 'pear' | 'cypress'][] = [
   [-254, -290, -254, -212, 1720, 1960, 'pear'], [-196, -288, -196, -240, 1720, 1960, 'pear'], [-108, -288, -108, -222, 1720, 1960, 'pear'], [-52, -286, -52, -224, 1720, 1960, 'pear'],
   [-196, 96, -60, 96, 1710, 1951, 'pear'], [-232, 124, -232, 222, 1710, 1951, 'pear'], [-34, 112, 50, 112, 1710, 1951, 'pear'], [54, 118, 54, 216, 1710, 1951, 'pear'], [4, 192, 4, 226, 1710, 1951, 'pear'], [64, 192, 64, 226, 1710, 1951, 'pear'], [-326, -188, -326, -166, 1710, 1938, 'pear'],
   [-438, -108, -276, -108, 1895, 1955, 'cypress'], [-438, -16, -276, -16, 1895, 1955, 'cypress'], [-500, -126, -640, -126, 1898, 1985, 'cypress'], [-502, 26, -640, 26, 1898, 1985, 'cypress'], [-502, 86, -640, 86, 1925, 1990, 'cypress'], [-254, -404, -66, -404, 1895, 1972, 'cypress'], [-476, -434, -286, -434, 1902, 1990, 'cypress'],
@@ -149,7 +147,7 @@ interface Orchard {
   h?: number;
 }
 const orchard = (kind: LowTree, x0: number, x1: number, z0: number, z1: number, since: number, until: number, step: number, share = 0.92, h = 0): Orchard => ({ kind, x0, x1, z0, z1, since, until, step, share, ...(h ? { h } : {}) });
-export const ORCHARDS: Orchard[] = [
+const ORCHARDS: Orchard[] = [
   // olives of the plain and the foot of the mound
   orchard('olive', 236, 372, 262, 352, -1750, -500, 11), orchard('olive', 236, 372, 262, 352, -200, 1960, 11), orchard('olive', 236, 372, 262, 340, 1960, END, 11, 0.5),
   orchard('olive', 90, 146, 150, 216, -1000, -560, 10.5), orchard('olive', 90, 170, 150, 216, 40, 1903, 10.5),
@@ -164,6 +162,11 @@ export const ORCHARDS: Orchard[] = [
   orchard('citrus', -430, -276, -290, -238, 1882, 1953, 6.4), orchard('citrus', -434, -272, -112, -20, 1890, 1958, 6.4), orchard('citrus', -250, -200, -284, -214, 1720, 1964, 6.4), orchard('citrus', -104, -56, -284, -226, 1720, 1966, 6.4),
   orchard('citrus', -640, -500, -120, 20, 1895, 1985, 7), orchard('citrus', -640, -505, 90, 240, 1908, 1990, 7), orchard('citrus', -250, -70, -400, -326, 1890, 1972, 7), orchard('citrus', -470, -290, -430, -326, 1900, 1990, 7.4),
   orchard('citrus', 170, 296, -290, -240, 1925, 1994, 7), orchard('citrus', 306, 372, -290, -240, 1925, 1990, 7),
+  orchard('citrus', 120, 330, -470, -360, 1898, 1988, 7.6), orchard('citrus', -250, -70, -520, -412, 1904, 1976, 7.6), orchard('citrus', -450, -270, 380, 470, 1912, 1980, 7.6), orchard('citrus', -220, -70, 380, 480, 1921, 1972, 7.6),
+  orchard('citrus', -640, -505, 262, 400, 1926, 1994, 7.6), orchard('citrus', -640, -510, -290, -190, 1905, 1990, 7.6), orchard('citrus', -30, 90, 380, 500, 1928, 1988, 7.6),
+  // the old olive woods of the plain, thin and uneven
+  orchard('olive', -460, -290, 190, 330, -900, 1100, 13, 0.6), orchard('olive', -620, -500, 130, 330, 300, 1890, 13, 0.62), orchard('olive', 120, 330, 400, 540, -700, 1925, 13, 0.66), orchard('olive', -200, -60, 380, 520, 40, 1900, 13, 0.6),
+  orchard('olive', 90, 300, -480, -370, 100, 1880, 13, 0.55), orchard('olive', -440, -280, -470, -380, -300, 1880, 13, 0.55), orchard('almond', -620, -500, -120, 10, 40, 1880, 12, 0.5),
   // in the new century: avocado and olive
   orchard('fig', -470, -290, -430, -326, 1990, END, 9, 0.9, 4.6), orchard('olive', -640, -608, 60, 260, 1992, END, 7), orchard('olive', 170, 292, -286, -242, 1996, END, 7.5),
   // (on the ground of the winery's vines, which die about 1905; citrus stands about the colony's houses too)
@@ -207,7 +210,7 @@ interface Vines {
   gap: number;
 }
 const vines = (x0: number, x1: number, z0: number, z1: number, since: number, until: number, gap = 3): Vines => ({ x0, x1, z0, z1, since, until, gap });
-export const VINES: Vines[] = [
+const VINES: Vines[] = [
   vines(150, 205, -78, 26, -40, 1960), vines(220, 294, -20, 26, -40, 1960), vines(296, 324, -56, 20, -40, 1900), vines(112, 146, -56, 14, 300, 1900),
   vines(152, 200, 140, 200, -1000, -500), vines(176, 200, 140, 200, 300, 700), vines(200, 262, 144, 196, 300, 700),
   vines(388, 440, -128, -40, -700, -560), vines(388, 402, -128, -40, 40, 1130), vines(340, 387, -128, -50, 40, 1130),
@@ -280,7 +283,7 @@ const terraces = ([[-1050, -560, 0.94], [-560, -140, 0.7], [-140, 700, 0.97], [7
   }));
 const HILL_TREES: [number, number, number, number][] = [[-3300, -1050, 0.5, 1], [-1050, -140, 0.26, 0.3], [-140, 700, 0.3, 0.12], [700, 1500, 0.24, 0.3], [1500, 1925, 0.17, 0.25], [1925, 1948, 0.24, 0.2], [1948, END, 0.4, 0.2]];
 /** Where the trees of the hills stand in any age, and how far their crowns reach. */
-export const HILL_WOOD: [number, number, number][] = [];
+const HILL_WOOD: [number, number, number][] = [];
 const hillTrees = HILL_TREES.map(([a, c, share, wild]) => {
   const open = freeIn(a, c);
   const wood: [LowTree, number, number, number, number][] = [];
@@ -510,9 +513,41 @@ const gardens = ([[1892, 1935], [1935, 1960], [1960, 1985], [1985, END]] as P2[]
   });
 });
 
-type Lane = [ax: number, az: number, bx: number, bz: number, off: number, since: number];
+/**
+ * What grows wild or stands alone in the fields: oaks, carobs and terebinths (drawn as oaks), old olives and scrub, in loose
+ * clumps with open ground between them. Less of it in every age; since the 1930s also cypresses and gums along the fields' edges.
+ */
+const WILD: [number, number, number][] = [[-3300, -2000, 1], [-2000, -1150, 0.8], [-1150, -140, 0.62], [-140, 636, 0.5], [636, 1270, 0.55], [1270, 1700, 0.6], [1700, 1890, 0.45], [1890, 1950, 0.42], [1950, 1978, 0.45], [1978, 2018, 0.55], [2018, END, 0.6]];
+const wild = WILD.map(([a, c, share]) => {
+  const r = rng(611);
+  const [open, clear] = [freeIn(a, c), clearIn(a, c)];
+  const got: [LowTree, number, number, number, number][] = [];
+  const clump = (x: number, z: number) => Math.sin(x * 0.021 + 1.3) * Math.sin(z * 0.026 + 0.4) + 0.55 * Math.sin(x * 0.057 - z * 0.049);
+  for (let gx = -720; gx < 740; gx += 17)
+    for (let gz = -740; gz < 700; gz += 17) {
+      const [x, z, k, q, h, more] = [gx + r() * 15, gz + r() * 15, r(), r(), r(), r()];
+      if (Math.hypot(x, z) > 740 || (x > 470 && z > -262 && z < 520)) continue;
+      const n = clump(x, z);
+      if (k > share * (0.13 + Math.max(0, n) * 0.34)) continue;
+      const late = a >= 1930 && q > 0.72;
+      const kind: LowTree = late ? (h < 0.4 ? 'cypress' : h < 0.75 ? 'gum' : 'pine') : q < 0.34 ? 'oak' : q < 0.56 ? 'olive' : 'bush';
+      const tall = { oak: 5 + h * 3.6, olive: 4 + h * 1.6, bush: 1.2 + h * 1.3, cypress: 8 + h * 6, gum: 9 + h * 7, pine: 7 + h * 3 }[kind as 'oak'];
+      const m = Math.max(1.2, crown(kind, tall));
+      for (let i = 0; i < (kind === 'bush' ? 1 + Math.floor(more * 4) : 1); i++) {
+        const [px, pz] = i ? [x + Math.sin(i * 2.3 + q * 9) * 3.4, z + Math.cos(i * 1.9 + h * 9) * 3] : [x, z];
+        if (open(px, pz, m + 0.6) && clear(px, pz, m) && !got.some(([, u, v, w]) => Math.hypot(u - px, v - pz) < m + w * 0.3)) got.push([kind, px, pz, tall * (1 - i * 0.12), (h + i * 0.31) % 1]);
+      }
+    }
+  return prop(`wild-growth-${a}`, a, c, (b) => {
+    const L = new Layers();
+    for (const [kind, x, z, tall, k] of got) lowTree(L, kind, x, ground(x, z), z, tall, k);
+    L.add(b);
+  });
+});
+
+type Lane = [ax: number, az: number, bx: number, bz: number, off: number, since: number, until?: number];
 const LANES: Lane[] = [
-  [-430, Z.jaffa, 380, Z.jaffa, 1.7, -3300], [X.trunk, 620, X.trunk, -270, 1.7, -3300], [X.trunk, -332, X.trunk, -620, 1.7, -3300], [-640, Z.jaffa, -500, Z.jaffa, 1.7, -3300],
+  [-430, Z.jaffa, 380, Z.jaffa, 1.7, -3300], [X.trunk, 384, X.trunk, -270, 1.7, -3300], [X.trunk, 620, X.trunk, 392, 1.7, -3300, 1998], [X.trunk, -332, X.trunk, -620, 1.7, -3300], [-640, Z.jaffa, -500, Z.jaffa, 1.7, -3300],
   [-430, Z.colony, X.avenue - 6, Z.colony, 1.7, 1883], [X.avenue, -150, X.avenue, 312, 1.7, 1883], [X.station, -150, X.station, 256, 1.7, 1891],
   [X.avenue + 6, Z.estate, 88, Z.estate, 1.7, 1957], [X.avenue + 6, Z.estate2, 88, Z.estate2, 1.7, 1965], [X.avenue + 6, Z.farms, -46, Z.farms, 1.7, 1957],
 ];
@@ -530,11 +565,11 @@ interface Moving {
 }
 type Traffic = [id: string, a: number, c: number, step: number, kind: (k: number) => Ride];
 /** What is on the roads in an age: nothing stands in anything else where two roads cross. */
-const moving = ([, a, , step, kind]: Traffic): Moving[] => {
+const moving = ([, a, c, step, kind]: Traffic): Moving[] => {
   const r = rng(step * 13 + Math.abs(a));
   const out: Moving[] = [];
-  for (const [ax, az, bx, bz, off, since] of LANES) {
-    if (since > a + 6) continue;
+  for (const [ax, az, bx, bz, off, since, until = Infinity] of LANES) {
+    if (since > a + 6 || until < c - 20) continue;
     const D = Math.hypot(bx - ax, bz - az);
     const [ux, uz] = [(bx - ax) / D, (bz - az) / D];
     for (let t = 10 + r() * step; t < D - 4; t += step * (0.55 + r() * 0.9)) {
@@ -584,22 +619,6 @@ const TRAFFIC: Traffic[] = [
   ['seventies', 1965, 1985, 44, (k) => (k < 0.7 ? 'car' : k < 0.8 ? 'bus' : k < 0.95 ? 'lorry' : 'tractor')],
   ['today', 1985, END, 30, (k) => (k < 0.82 ? 'car' : k < 0.9 ? 'bus' : 'lorry')],
 ];
-/** On the motorway, on both its carriageways. */
-const motorTraffic = (a: number, c: number, step: number): SiteProp =>
-  prop(`cars-motorway-${a}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(step)];
-    const y = (z: number) => 0.08 + 5.83 * Math.min(1, Math.max(0, z > Z.wadi ? (12 - z) / 152 : (z + 470) / 140));
-    for (const s of [-1, 1])
-      for (const lane of [3.8, 7.2, 10.7])
-        for (let z = -640 + r() * step; z < 640; z += step * (0.4 + r() * 1.2)) {
-          const f = frame(X.motorway + s * lane, y(z), z, s > 0 ? Math.PI : 0);
-          const paint = a < 1985 ? PAINT.mid : PAINT.now;
-          if (Math.abs(z - Z.wadi) < 24) continue; // the bridge has traffic of its own
-          if (lane > 10 && r() < 0.4) lorry(L, f, paint[Math.floor(r() * paint.length)], [P.white, 0x3d6a8a, P.terracotta][Math.floor(r() * 3)], 7);
-          else lowCar(L, f, paint[Math.floor(r() * paint.length)]);
-        }
-    L.add(b);
-  });
 /** Cars standing at the kerbs of the estates and the colony, but not where one drives past in the same years: the roads are too narrow for both. */
 const parked = (a: number, c: number, share: number): SiteProp =>
   prop(`cars-parked-${a}`, a, c, (b) => {
@@ -684,8 +703,6 @@ export const sceneryProps: SiteProp[] = [
   ...streetTrees,
   ...gardens,
   ...TRAFFIC.map(traffic),
-  motorTraffic(1978, 1995, 70),
-  motorTraffic(1995, END, 40),
   parked(1962, 1985, 0.25),
   parked(1985, END, 0.6),
   tunnels,
@@ -694,4 +711,5 @@ export const sceneryProps: SiteProp[] = [
   ...blockProps,
   leftTerraces,
   ledges,
+  ...wild,
 ];

@@ -39,6 +39,8 @@ export interface RoadStyle {
   line: number;
   /** Colour of the line beside the median (yellow in the United States). */
   inner?: number;
+  /** Colour of the line beside the hard shoulder, if not `line` (yellow in Israel). */
+  outerLine?: number;
   /** Painted length and gap of the lines between lanes. */
   dash: [number, number];
   /** Middle line of a single road. */

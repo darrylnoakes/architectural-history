@@ -1,12 +1,15 @@
-import { plots } from '../plots';
-import { X, riverZ, rim } from './plan';
+import { drawn as plots } from '../plots';
+import { bend } from './bend';
+import { lots } from './fabric';
+import { roadLand } from './highway';
+import { X, rim, shore } from './plan';
 import { ways } from './roads';
 import { block, sizeOf, stays, strips, type Block } from './sizes';
 import { WALLED } from './wallground';
 
 /*
  * What ground is taken, and when. The groves, the fields, the yards and everything strewn about ask here before they
- * are placed, so nothing in the landscape has to be moved when a plot or a road is.
+ * are placed, so nothing in the landscape has to be moved when a plot or a road is. All of it is on the plan, before the bends (bend.ts).
  */
 interface Taken extends Block {
   from: number;
@@ -21,6 +24,8 @@ for (const p of plots)
     const [w, d] = sizeOf(p.lineage, s.stage);
     list.push({ ...block(p.x, p.z, w, d, p.rotY), from: s.from, to: s.to, home: p.lineage === 'home' || p.lineage === 'farm' || s.stage === 'fellah-yard' });
   }
+// the houses of the old town that are no plots
+for (const l of lots) for (const v of l.lives) list.push({ ...block(l.x, l.z, l.w, l.d, 0), from: v.from, to: v.to, home: true });
 const HALF = { main: 5.6, lane: 4.4, path: 1.6, highway: 16 };
 for (const r of ways) for (const b of strips(r.pts, HALF[r.kind])) list.push({ ...b, w: b.w + HALF[r.kind] * 0.6, from: r.since ?? -Infinity, to: r.until ?? Infinity });
 for (const w of WALLED) list.push({ ...w.b, from: w.from, to: w.to });
@@ -35,7 +40,13 @@ reserve(-496, -225, 36, 50, 0, 1955, Infinity);
 for (const z of [128, -6]) reserve(-477.4, z, 22, 64, 0, 1920, Infinity);
 reserve(X.fast, 0, 28, 2000, 0, 2018, Infinity);
 reserve(X.motorway, 0, 38, 2000, 0, 1978, Infinity);
-for (let x = -650; x <= 441; x += 99.1) reserve(x, 384, 5, 5, 0, 1958, Infinity);
+// the quarters of 1998 and after, south of the power line
+reserve(-142, 498, 244, 218, 0, 1998, Infinity);
+reserve(90, 460, 262, 140, 0, 1998, Infinity);
+reserve(90, 588, 120, 92, 0, 1998, Infinity);
+reserve(250, 506, 76, 46, 0, 1998, Infinity);
+for (const q of roadLand) reserve(q.x, q.z, q.r * 1.8, q.r * 1.8, 0, 1978, Infinity);
+for (let x = -620; x <= 372; x += 99.1) reserve(x, 384, 5, 5, 0, 1958, Infinity);
 
 const hit = (t: Taken, x: number, z: number, m: number): boolean => {
   const [dx, dz] = [x - t.x, z - t.z];
@@ -46,7 +57,7 @@ const hit = (t: Taken, x: number, z: number, m: number): boolean => {
 export const freeIn = (from: number, to: number, o?: { slopes?: boolean; hard?: boolean; groves?: boolean }): ((x: number, z: number, m: number) => boolean) => {
   const here = list.filter((t) => t.from < to && t.to > from && !(o?.hard && t.soft) && !(o?.groves && !t.soft));
   return (x, z, m) => {
-    if (Math.abs(z - riverZ(x)) < 9 + m) return false;
+    if (shore(...bend(x, z)) < 3 + m) return false;
     if (!o?.slopes) {
       const [d, w] = rim(x, z);
       if (d > -m && d < w + m) return false;
@@ -68,7 +79,7 @@ interface Planted {
   from: number;
   to: number;
 }
-export const PLANTED: Planted[] = [];
+const PLANTED: Planted[] = [];
 export const plant = (x: number, z: number, r: number, from: number, to: number): void => {
   PLANTED.push({ x, z, r, from, to });
 };
@@ -77,8 +88,3 @@ export const clearIn = (from: number, to: number): ((x: number, z: number, r: nu
   const here = PLANTED.filter((t) => t.from < to && t.to > from);
   return (x, z, r) => !here.some((t) => Math.hypot(t.x - x, t.z - z) < t.r + r);
 };
-/** The ground of the plots in each of their years, for the engine's woodland to keep off (site.ts). */
-export const PLOT_GROUND: Block[] = plots.flatMap((p) => [...new Set(stays(p).map((s) => sizeOf(p.lineage, s.stage).join()))].map((k) => {
-  const [w, d] = k.split(',').map(Number);
-  return block(p.x, p.z, w, d, p.rotY);
-}));

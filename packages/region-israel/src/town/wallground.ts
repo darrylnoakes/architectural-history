@@ -32,8 +32,3 @@ export const WALLED: Walled[] = [
   ...AGES.flatMap(([from, to, inn, out]) => WALL_LINE.filter((w) => !w.gate).map((w): Walled => ({ b: along(w.a, w.c, inn, out), from, to }))),
   ...OUTER.flatMap((l) => l.slice(1).map((c, i): Walled => ({ b: along(l[i], c, 2.2, 2.2), from: -920, to: -733 }))),
 ];
-/** Rounds along the line of the wall, kept clear of the engine's woodland: its trees stand through all ages, and are up to nine metres across. */
-export const WALL_ROUNDS: { x: number; z: number; r: number }[] = WALL_LINE.flatMap(({ a, c }) => {
-  const n = Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / 9);
-  return Array.from({ length: n }, (_, i) => ({ x: a[0] + ((c[0] - a[0]) * (i + 0.5)) / n, z: a[1] + ((c[1] - a[1]) * (i + 0.5)) / n, r: 17 }));
-});

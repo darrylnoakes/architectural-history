@@ -44,6 +44,18 @@ plot/plot | wall-houses-* | wall-houses-* | 6 | one row of houses, built wall to
 
 # ---- lines and roads over one another
 rail/street | railway-* | * | 25 | level crossings, with their planks and ramps (railway-crossing-*)
-scenery/street | motorway-carriageways | * | - | the two carriageways are drawn wider than the engine's road beneath them
+plot/scenery | motorway-bridge | motorway-* | 4 | the motorway joins the bridge
+scenery/scenery | motorway-* | motorway-infield | - | the ground between the slip roads lies under the edges of their banks
+scenery/scenery | motorway-* | streets-south | 110 | the road through the junction goes on as a street: one joint across both
+scenery/scenery | streets-south | bus-lanes | 110 | the painted lanes and the edges of the two stops lie on the street
+scenery/scenery | streets-south | filling-station | 70 | its forecourt meets the pavement
+scenery/scenery | streets-south | cycle-path | 60 | the path lies along the back edge of the pavement
+scenery/scenery | supermarket | cycle-path | 30 | the path crosses the way in to the car park
+scenery/scenery | streets-south | supermarket | 12 | the way in to the car park meets the street
+scenery/scenery | streets-south | towers-ring | 12 | the way in to the car park meets the street
+scenery/scenery | streets-south | houses-villas-* | 30 | garden walls and paths meet the pavement
+scenery/scenery | bus-lanes | cycle-path | 14 | the path passes behind the bus stop on its paving
+scenery/scenery | park-south | bus-lanes | 12 | the bus stop stands at the edge of the park
+scenery/street | slopes-wadi-thicket | bank-track | 5 | reeds and bushes at the edge of a farm track
 
 # ---- fields

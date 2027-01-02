@@ -93,7 +93,7 @@ export class Roadworks extends RoadNet {
   private slipStyle(o: RampOpts, main: Way): RoadStyle {
     // (a slip road is paved as the road it leaves, so that they share one surface where they meet)
     const s = o.lanes === 2 ? ROADS.slip2 : ROADS.slip;
-    return { ...s, edgeLines: o.edgeLines ?? (s.edgeLines && (main.style.edgeLines || main.style.medianKind === 'kerb')), inner: main.style.inner, surface: main.style.surface, line: main.style.line, hard: main.style.hard, girder: main.style.girder, parapet: main.style.parapet, rail: main.style.rail, slope: main.style.slope };
+    return { ...s, edgeLines: o.edgeLines ?? (s.edgeLines && (main.style.edgeLines || main.style.medianKind === 'kerb')), inner: main.style.inner, outerLine: main.style.outerLine, surface: main.style.surface, line: main.style.line, hard: main.style.hard, girder: main.style.girder, parapet: main.style.parapet, rail: main.style.rail, slope: main.style.slope };
   }
   /** Offset to the right of the way traffic runs (`dir`) of the middle of an extra lane beside the lanes. */
   private beside(w: Way, slip: RoadStyle): number {

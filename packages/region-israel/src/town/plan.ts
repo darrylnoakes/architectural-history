@@ -1,9 +1,9 @@
-import { smoothstep } from '@ah/kit';
+import { mix, P, riverField, smoothstep, type WindingRiver } from '@ah/kit';
 
 /*
  * The frame of the plan: where things lie, and the lie of the land. World axes: +x east, +z south, metres.
  *
- *   the wadi         along x at z -300, flowing west; level and straight where a bridge crosses it
+ *   the wadi         winds from east to west about z -300; level and straight where a bridge crosses it
  *   the trunk road   x -40, from Egypt (south) to Damascus (north)
  *   the Jaffa road   z -160, from the coast (west) to Jerusalem (east); the crossroads is where they meet
  *   the mound        a long oval about (215, -20): level top about 258 by 146 m, 16 m up, 310 by 195 m at its foot
@@ -37,14 +37,43 @@ export const MOSQUE = -156 * DEG;
 
 // ------------------------------------------------------------------ the wadi
 
+/** Half its breadth where a bridge stands. */
 export const RIVER_HALF = 6;
-/** Where something crosses it square: the bridges' plots. */
+/** Where something crosses it square: the bridges' plots. It runs straight for 30 m on either side of each. */
 export const CROSSINGS = [X.fast, X.rail, X.trunk, X.motorway];
+/** It comes down from the hills in the east and winds over the plain: [x, z, half its breadth]. */
+const COURSE: [number, number, number][] = [
+  [1100, -330, 6], [900, -288, 6], [760, -322, 7], [650, -300, 6], [560, -318, 7], [500, -298, 6], [446, -300, 6], [415, -300, 6], [384, -300, 6], [350, -288, 7], [300, -268, 9], [245, -272, 9], [200, -306, 7],
+  [165, -345, 8], [115, -357, 11], [70, -343, 8], [30, -312, 7], [-6, -300, 6], [-40, -300, 6], [-76, -300, 6], [-115, -288, 7], [-160, -278, 9], [-205, -288, 7], [-240, -322, 7], [-285, -352, 10], [-335, -355, 10], [-385, -332, 7], [-422, -305, 6.3],
+  [-449, -300, 6], [-480, -300, 6], [-511, -300, 6], [-535, -307, 6.6], [-559, -300, 6], [-590, -300, 6], [-622, -300, 6], [-665, -318, 7], [-710, -350, 8], [-790, -345, 7], [-880, -295, 7], [-1000, -310, 6],
+];
+export const river: WindingRiver = {
+  path: COURSE,
+  islands: [{ at: [116, -358], length: 34, width: 7, kind: 'bar' }, { at: [-312, -355], length: 38, width: 7, kind: 'bar' }, { at: [272, -269], length: 26, width: 6, kind: 'bar' }, { at: [-162, -278], length: 24, width: 6, kind: 'bar' }],
+  banks: { slip: 1.1, mud: 0.6, bar: P.wadiGravel, earth: mix(P.rendzinaSoil, P.wadiGravel, 0.35), bed: P.wadiGravel, mudTone: mix(P.wadiGravel, P.mud, 0.3) },
+};
+export const field = riverField(river);
+/** z of its middle at a given x: it never doubles back. */
+const MIDDLE = (() => {
+  const c = field.courses[0];
+  const at = Array.from({ length: c.n }, (_, i) => [c.x[i], c.z[i]]).sort((a, b) => a[0] - b[0]);
+  const out = new Float32Array(1601);
+  let k = 0;
+  for (let i = 0; i <= 1600; i++) {
+    const x = (i - 800) * 2;
+    while (k < at.length - 2 && at[k + 1][0] < x) k++;
+    const [[a, p], [b, q]] = [at[k], at[k + 1]];
+    out[i] = p + (q - p) * Math.min(1, Math.max(0, (x - a) / (b - a || 1)));
+  }
+  return out;
+})();
 export function riverZ(x: number): number {
-  let calm = 1;
-  for (const c of CROSSINGS) calm *= smoothstep(24, 95, Math.abs(x - c));
-  return Z.wadi + calm * (8 * Math.sin(x / 47 + 0.6) + 3 * Math.sin(x / 19));
+  const u = Math.min(1599, Math.max(0, x / 2 + 800));
+  const i = Math.floor(u);
+  return MIDDLE[i] + (MIDDLE[i + 1] - MIDDLE[i]) * (u - i);
 }
+/** Metres from its water, less than 0 in it. */
+export const shore = (x: number, z: number): number => (Math.abs(z - Z.wadi) > 150 ? 99 : field.edge(x, z));
 
 // ------------------------------------------------------------------ the mound
 
@@ -191,7 +220,7 @@ const WAYS: Way[] = [
 /** Level shelves on the slopes: middle, half sizes, height, and the slope beside them. */
 export const KEEP = { x: 588, z: -62, h: 23 };
 export const VILLA = { x: 564, z: 76, h: 15.6 };
-export const CEMETERY = { x: 459, z: -190 };
+export const CEMETERY = { x: 463, z: -190 };
 const SHELVES: { x: number; z: number; w: number; d: number; h: number; k: number; round?: number }[] = [
   { x: KEEP.x, z: KEEP.z, w: 26, d: 25, h: KEEP.h, k: 0.62, round: 7 },
   { x: VILLA.x, z: VILLA.z, w: 23, d: 25, h: VILLA.h, k: 0.6 },
@@ -260,15 +289,13 @@ export function relief(x: number, z: number): number {
   h = Math.min(h, Math.hypot(Math.max(0, Math.abs(x - CEMETERY.x) - 24.6), Math.max(0, Math.abs(z - CEMETERY.z) - 20.2)) * 0.6);
   return h;
 }
+field.on(relief);
 /** The ground as it lies, with the wadi cut into it (as the engine does it). */
-export function ground(x: number, z: number): number {
-  const d = Math.abs(z - riverZ(x));
-  return relief(x, z) * smoothstep(RIVER_HALF + 2, RIVER_HALF + 30, d) - 2.4 * (1 - smoothstep(RIVER_HALF - 1.8, RIVER_HALF + 2.5, d));
-}
+export const ground = (x: number, z: number): number => (Math.abs(z - Z.wadi) > 130 ? relief(x, z) : field.carve(x, z, relief(x, z)));
 
 /** How good the soil is: none on the mound's sides and in the wadi, thin and patchy on the hills, deep on the plain. */
 export function fertile(x: number, z: number): number {
-  const w = Math.abs(z - riverZ(x)) - RIVER_HALF - 2 - 2.5 * Math.sin(x / 23) - 1.5 * Math.sin(x / 9);
+  const w = shore(x, z) - 2 - 2.5 * Math.sin(x / 23) - 1.5 * Math.sin(x / 9);
   let f = smoothstep(-1, 6, w);
   const [d, wide] = rim(x, z);
   if (d < 60) {

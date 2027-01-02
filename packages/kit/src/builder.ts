@@ -436,6 +436,46 @@ export class Builder {
     return this;
   }
 
+  private _bend: ((x: number, z: number) => [number, number]) | null = null;
+  /**
+   * Move everything in plan when the model is finished: each corner at (x, z) goes to `to(x, z)`, its height is kept. For
+   * a prop of a town drawn on straight lines that is then laid along streets that curve. `to` must be smooth and turn
+   * things only a little; lights and colliders go along, a collider as a whole.
+   */
+  bend(to: (x: number, z: number) => [number, number]): this {
+    this._bend = to;
+    return this;
+  }
+  private bendSheets(list: THREE.BufferGeometry[], to: (x: number, z: number) => [number, number]): void {
+    for (const g of list) {
+      const p = g.attributes.position.array as Float32Array;
+      const n = g.attributes.normal.array as Float32Array;
+      for (let i = 0; i < p.length; i += 9) {
+        // (the normals turn as the ground does at the middle of each triangle)
+        if (Math.abs(n[i + 1]) < 0.995 || Math.abs(n[i + 4]) < 0.995 || Math.abs(n[i + 7]) < 0.995) {
+          const [x, z] = [(p[i] + p[i + 3] + p[i + 6]) / 3, (p[i + 2] + p[i + 5] + p[i + 8]) / 3];
+          const [a, b, c] = [to(x, z), to(x + 1, z), to(x, z + 1)];
+          const [xx, zx, xz, zz] = [b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1]];
+          for (let k = i; k < i + 9; k += 3) {
+            const [u, v] = [zz * n[k] - zx * n[k + 2], xx * n[k + 2] - xz * n[k]];
+            const l = Math.hypot(u, n[k + 1], v) || 1;
+            [n[k], n[k + 1], n[k + 2]] = [u / l, n[k + 1] / l, v / l];
+          }
+        }
+        for (let k = i; k < i + 9; k += 3) [p[k], p[k + 2]] = to(p[k], p[k + 2]);
+      }
+    }
+  }
+  private bendRest(to: (x: number, z: number) => [number, number]): void {
+    for (const kind of ['matte', 'glass'] as MatKind[]) for (const q of this._parts[kind]) [q.cx, q.cz] = to(q.cx, q.cz);
+    for (const l of this._lights) [l.x, l.z] = to(l.x, l.z);
+    for (const q of [...this._colliders, ...this._decks]) {
+      const [a, b] = [to(q.x, q.z), to(q.x + 1, q.z)];
+      [q.x, q.z] = a;
+      q.rotY += Math.atan2(a[1] - b[1], b[0] - a[0]);
+    }
+  }
+
   private _askedCutaway = false;
   /**
    * Whether to leave part of the building off so its inside can be studied (the roof of a theatre,
@@ -1429,6 +1469,7 @@ export class Builder {
           return t;
         });
       }
+      if (this._bend) this.bendSheets(list, this._bend);
       const merged = mergeGeometries(list, false);
       for (const g of list) g.dispose();
       this.buckets[kind] = [];
@@ -1452,6 +1493,7 @@ export class Builder {
       mesh.receiveShadow = true;
       object.add(mesh);
     }
+    if (this._bend) this.bendRest(this._bend);
     if (this._lights.length) object.add(this.pools());
     let colliders = this._colliders;
     if (this._noCollide) colliders = [];

@@ -1,16 +1,16 @@
 import { P, mix, tint, utilityPole, type Builder, type SiteProp } from '@ah/kit';
+import { ground as groundOf, laid } from './bend';
 import { X, Z, ground, type P2 } from './plan';
 import { Bag, Layers, flat, frame } from './small';
 import { plant } from './taken';
 
 /*
- * The railways and the motorway, outside the plots that draw their own lengths.
+ * The railways, outside the plots that draw their own lengths.
  *
  * The line of 1892 runs north and south along x -480, on the metre gauge to 1920 and on the standard gauge after
  * that. It crosses the wadi 1.25 m above the plain, so it has a low bank on either side of the bridge. North of the
  * junction it has been out of use since 2003. The fast line of 2018 runs along x -590: on the level through its
  * station, then up a bank and a viaduct over the Jaffa road to the plots over the wadi, whose rails lie 13 m up.
- * The motorway of 1978 crosses the wadi and the Jaffa road 5.9 m up.
  */
 const FAR = 690;
 const RAIL = 0.43;
@@ -243,85 +243,11 @@ const fast: SiteProp = {
   },
 };
 
-// ------------------------------------------------------------------ the motorway of 1978
-
-const ROAD_Y = 5.9;
-const MW = X.motorway;
-/** Height of its carriageways: level over the wadi and the Jaffa road, and down to the plain on both sides. */
-const roadY = (z: number) => 0.07 + (ROAD_Y - 0.07) * Math.min(1, Math.max(0, z > Z.wadi ? (12 - z) / 152 : (z + 470) / 140));
-const OVER: [number, number] = [-172, -148];
-const motorway: SiteProp = {
-  id: 'motorway-carriageways',
-  since: 1978,
-  build(b) {
-    const L = new Layers();
-    const tar = mix(P.asphalt, P.concreteDark, 0.15);
-    const pt = (x: number, y: number, z: number): [number, number, number] => [MW + x, y, z];
-    const run = (zs: number[], bank: boolean) => {
-      for (let i = 0; i + 1 < zs.length; i++) {
-        const [p, q] = [zs[i], zs[i + 1]]; // from south to north
-        const [hp, hq] = [roadY(p), roadY(q)];
-        const flatTo = (c: number, x0: number, x1: number, dy: number) => L.of(c).quad(pt(x0, hp + dy, p), pt(x1, hp + dy, p), pt(x1, hq + dy, q), pt(x0, hq + dy, q));
-        for (const s of [-1, 1]) {
-          const [a, c] = s > 0 ? [0.6, 14.6] : [-14.6, -0.6];
-          flatTo(tar, a, c, 0);
-          flatTo(P.white, s * 2 - 0.08, s * 2 + 0.08, 0.02);
-          flatTo(P.white, s * 12.4 - 0.08, s * 12.4 + 0.08, 0.02);
-        }
-        flatTo(bank ? EARTH : P.concrete, -0.6, 0.6, 0.02);
-        // the broken lines between the lanes
-        const n = Math.max(1, Math.round((p - q) / 12));
-        for (let k = 0; k < n; k++) for (const x of [-9, -5.5, 5.5, 9]) {
-          const [u, v] = [p + ((q - p) * (k + 0.2)) / n, p + ((q - p) * (k + 0.55)) / n];
-          L.of(P.white).quad(pt(x - 0.07, roadY(u) + 0.03, u), pt(x + 0.07, roadY(u) + 0.03, u), pt(x + 0.07, roadY(v) + 0.03, v), pt(x - 0.07, roadY(v) + 0.03, v));
-        }
-        // the steel rail down the middle
-        for (const x of [-0.35, 0.35]) {
-          const e = [pt(x, hp + 0.45, p), pt(x, hq + 0.45, q), pt(x, hq + 0.78, q), pt(x, hp + 0.78, p)];
-          L.of(P.steel).quad(e[0], e[1], e[2], e[3]);
-          L.of(P.steel).quad(e[3], e[2], e[1], e[0]);
-        }
-        if (bank && Math.max(hp, hq) > 0.2) {
-          const foot = (h: number) => 14.7 + Math.min(2.2, h) * 0.6 + Math.max(0, h - 1.5) * 0.35;
-          for (const s of [-1, 1]) {
-            const e = [pt(s * foot(hp), -0.1, p), pt(s * foot(hq), -0.1, q), pt(s * 14.6, hq, q), pt(s * 14.6, hp, p)];
-            if (s > 0) L.of(EARTH).quad(e[0], e[1], e[2], e[3]);
-            else L.of(EARTH).quad(e[3], e[2], e[1], e[0]);
-          }
-        }
-      }
-    };
-    run(steps(1000, 12, 8), true);
-    run(steps(12, OVER[1], 5), true);
-    run(steps(OVER[0], -270, 3), true);
-    run(steps(-330, -470, 5), true);
-    run(steps(-470, -1000, 5), true);
-    run([OVER[1], OVER[0]], false);
-    L.add(b);
-  },
-};
-/** The bridge that carries it over the Jaffa road. */
-const overJaffa: SiteProp = {
-  id: 'overpass-jaffa',
-  since: 1978,
-  build(b) {
-    const L = new Layers();
-    const f = frame(MW, 0, 0);
-    L.box(P.concrete, f, -14.9, 14.9, ROAD_Y - 1.05, ROAD_Y - 0.02, OVER[0], OVER[1]);
-    const under = L.of(tint(P.concrete, -0.08));
-    under.quad([MW - 14.9, ROAD_Y - 1.05, OVER[0]], [MW + 14.9, ROAD_Y - 1.05, OVER[0]], [MW + 14.9, ROAD_Y - 1.05, OVER[1]], [MW - 14.9, ROAD_Y - 1.05, OVER[1]]);
-    for (const z of [OVER[0] - 0.4, OVER[1] + 0.4]) L.box(tint(P.concrete, -0.04), f, -17, 17, -0.2, ROAD_Y - 0.04, z - 0.6, z + 0.6);
-    for (const z of [Z.jaffa - 7.4, Z.jaffa + 7.4]) for (const x of [-11, -4, 4, 11]) L.box(P.concrete, f, x - 0.45, x + 0.45, -0.2, ROAD_Y - 1, z - 0.45, z + 0.45);
-    for (const s of [-1, 1]) L.box(P.concrete, f, s * 14.75 - 0.15, s * 14.75 + 0.15, ROAD_Y, ROAD_Y + 0.9, OVER[0] - 1, OVER[1] + 1);
-    L.add(b);
-  },
-};
-
 // ------------------------------------------------------------------ power
 
 /** Lattice pylons of the high-voltage line, south of the estates. */
 const PYLON_Z = 384;
-const PYLON_X = steps(-650, 440, 11);
+const PYLON_X = steps(-620, 371, 10);
 for (const x of PYLON_X) plant(x, PYLON_Z, 3, 1958, Infinity);
 const pylons: SiteProp = {
   id: 'pylons',
@@ -370,13 +296,13 @@ const poles = (id: string, since: number, lines: PoleLine[], skip: number[] = []
       plant(x, z, 0.4, since, Infinity);
     }
   }
-  return {
+  return laid({
     id: `poles-${id}`,
     since,
     build(b) {
-      for (const [x, z, turn] of at) utilityPole(b, 'concrete', [x, ground(x, z), z], turn, { h: 8, wires: 0, lamp: true });
+      for (const [x, z, turn] of at) utilityPole(b, 'concrete', [x, groundOf(x, z), z], turn, { h: 8, wires: 0, lamp: true });
     },
-  };
+  });
 };
 
 export const railProps: SiteProp[] = [
@@ -391,8 +317,6 @@ export const railProps: SiteProp[] = [
   sidings,
   telegraph,
   fast,
-  motorway,
-  overJaffa,
   pylons,
   poles('old-town', 1936, [[-440, Z.jaffa, 100, Z.jaffa, 5.1], [X.trunk, -150, X.trunk, 80, 5.1]]),
   poles('estates', 1957, [[-250, Z.estate, 88, Z.estate, 5.9], [-250, Z.estate2, 88, Z.estate2, 5.9], [X.avenue, -150, X.avenue, 316, 5.9], [X.trunk, 90, X.trunk, 400, 5.9]]),

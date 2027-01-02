@@ -477,11 +477,14 @@ export interface Site {
    * pattern then runs on through the bends and stops at squares and other main streets. `clip` keeps the pavements of one
    * street out of the carriageway of the next where they meet. `surface` gives a street (by its id) or a square (`square-`
    * and its place in the list) a surface of its own in a year, such as the paved market of a town whose lanes are still
-   * earth; nothing means the age's own.
+   * earth; nothing means the age's own. `earth` is the colour of tracks, paths and streets of trodden earth, where the soil
+   * is not brown, and `stone` that of macadam roads where the stone is not grey.
    */
-  streets?: { dash?: (x: number, z: number) => [number, number]; clip?: boolean; surface?: (id: string, year: number) => StreetSurface | undefined };
+  streets?: { earth?: number; stone?: number; dash?: (x: number, z: number) => [number, number]; clip?: boolean; surface?: (id: string, year: number) => StreetSurface | undefined };
   /** Open paved spaces, as rectangles. */
   squares: { x0: number; x1: number; z0: number; z1: number; since?: number }[];
+  /** The colour of open grassland, where it is not the green of a wet country (the usual): straw and scrub. */
+  grass?: number;
   /** The woodland mix, most common first. `share` values are relative. */
   trees: { kind: TreeKind; share: number }[];
   /**

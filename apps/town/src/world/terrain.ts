@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { P, fieldsIn, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
+import { P, fieldsIn, mix, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
 import { GroundMap } from './groundmap';
 import { groundMaterial } from './groundshader';
 import { riverCells, riverMesh, type RiverMesh } from './rivermesh';
@@ -72,7 +72,7 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   out.open = 0;
 
   // grass, which the shader lays the fields over
-  hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
+  hex(land.site.grass ?? P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
   // barren ground (the desert): sand with patches of gravel, where the site says nothing grows
   const mid = (era.from + era.to) / 2;
   const wood = land.site.woodFloor ? Math.min(1, Math.max(0, land.site.woodFloor.at(x, z, mid))) : 0;
@@ -93,7 +93,7 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
 
   // the built-up area: one round patch about the site's centre, or the patches the era lists
   hex(env.ground, c1);
-  hex(P.grass, c3);
+  hex(land.site.grass ?? P.grass, c3);
   if (barren && fertile < 1) c3.lerp(c4, 1 - fertile);
   let core = 0;
   let inTown = 0;
@@ -119,7 +119,7 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   out.plots = 1 - bare;
 
   // high ground is rougher and darker (in the desert it is bare rock)
-  hex(0x7f9858, c1);
+  hex(land.site.grass === undefined ? 0x7f9858 : mix(land.site.grass, 0x7f9858, 0.3), c1);
   if (barren && fertile < 1) c1.lerp(hex(barren[2], c3), 1 - fertile);
   over(out, c1, smoothstep(5, 34, h) * 0.6);
 
@@ -1217,7 +1217,8 @@ export class Terrain {
     };
     const lines = { pos: [] as number[], idx: [] as number[] };
     const paths = { pos: [] as number[], idx: [] as number[] };
-    this.pathMat.color.setHex(pathColor(era.env.streets), THREE.SRGBColorSpace);
+    const earth = this.land.site.streets?.earth;
+    this.pathMat.color.setHex(earth ?? pathColor(era.env.streets), THREE.SRGBColorSpace);
     // A street lies on the ground as it is drawn: where the coarse mesh far from the town bridges a
     // hollow, on the mesh, so that it does not sink out of sight under it.
     const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)), roadStep: this.land.site.roadStep };
@@ -1250,7 +1251,8 @@ export class Terrain {
     const mats: (readonly [THREE.MeshStandardMaterial, number])[] = [];
     for (const [s, q] of surfaces) {
       const [carriageway, footway] = this.streetMats(s === st ? '' : String(s.color));
-      carriageway.color.setHex(s.color, THREE.SRGBColorSpace);
+      const { stone } = this.land.site.streets ?? {};
+      carriageway.color.setHex((s === STREET_STYLES.macadam ? stone : s === STREET_STYLES.track || s === STREET_STYLES.mud ? earth : undefined) ?? s.color, THREE.SRGBColorSpace);
       footway.color.setHex(s.pavementColor || s.color, THREE.SRGBColorSpace);
       if (q.road.idx.length) this.roadGroup.add(meshFrom(q.road, carriageway));
       if (q.pave.idx.length) this.roadGroup.add(meshFrom(q.pave, footway));

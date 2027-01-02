@@ -418,8 +418,9 @@ export class GroundMap {
     const lawn = rgb(g.lawn ?? (modern ? 0x83a655 : 0x8fa763));
     const border = rgb(0x6c7f45);
     const soil = rgb(0x7a6247);
-    const rough1 = rgb(0x99a468);
-    const rough2 = rgb(0x7f9253);
+    const wild = this.land.site.grass;
+    const rough1 = rgb(wild === undefined ? 0x99a468 : mix(wild, 0x99a468, 0.25));
+    const rough2 = rgb(wild === undefined ? 0x7f9253 : mix(wild, 0x7f9253, 0.35));
     const paved = rgb(mix(st.pavementColor || 0xb1a993, 0xa9a394, 0.55));
     const dust = rgb(mix(era.env.ground, 0xcbb791, 0.45));
     const path = rgb(g.path ?? (modern ? 0xbdb6a6 : made ? 0xa99c83 : 0x95805f));

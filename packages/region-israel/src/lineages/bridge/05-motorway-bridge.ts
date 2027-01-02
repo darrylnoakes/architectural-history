@@ -117,12 +117,12 @@ export const motorwayBridge: BuildingDef = {
     for (const k of [-1, 1]) {
       const c = k * CX;
       const [T, Y]: number[][] = [[], []];
-      const lane = (x: number) => { for (let z = -28.5; z < 29; z += 4.5) quad(T, [x - 0.07, ROAD + 0.02, z - 1], [x - 0.07, ROAD + 0.02, z + 1], [x + 0.07, ROAD + 0.02, z + 1], [x + 0.07, ROAD + 0.02, z - 1]); };
+      const lane = (x: number) => { for (let z = -24; z < 29; z += 12) quad(T, [x - 0.07, ROAD + 0.02, z - 1.5], [x - 0.07, ROAD + 0.02, z + 1.5], [x + 0.07, ROAD + 0.02, z + 1.5], [x + 0.07, ROAD + 0.02, z - 1.5]); };
       const line = (S: number[], x: number) => quad(S, [x - 0.08, ROAD + 0.02, -E], [x - 0.08, ROAD + 0.02, E], [x + 0.08, ROAD + 0.02, E], [x + 0.08, ROAD + 0.02, -E]);
       // measured outward from the inner edge of the deck
       const u = (m: number) => c + k * (m - DW / 2);
-      if (wide) { lane(u(4.6)); lane(u(8.2)); line(Y, u(11.8)); line(T, u(1.0)); }
-      else { lane(u(5.2)); line(Y, u(8.8)); line(T, u(1.6)); }
+      if (wide) { lane(u(4.6)); lane(u(8.2)); line(Y, u(11.8)); line(T, u(0.8)); }
+      else { lane(u(5.2)); line(Y, u(8.8)); line(T, u(1.28)); }
       soup(b, T, P.white);
       soup(b, Y, P.doorYellow);
       if (wide) {

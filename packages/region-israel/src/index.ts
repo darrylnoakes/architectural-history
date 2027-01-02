@@ -1,4 +1,4 @@
-import type { Region } from '@ah/kit';
+import type { Lineage, Region } from '@ah/kit';
 import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
@@ -24,6 +24,9 @@ import bath from './lineages/bath';
 import school from './lineages/school';
 import station from './lineages/station';
 
+/** Faces that lie against other solids are left out of every building: nobody can see them, and the town has hundreds. */
+const light = (l: Lineage): Lineage => ({ ...l, stages: l.stages.map((s) => ({ ...s, def: { ...s.def, build: (b) => s.def.build(b.skipHidden()) } })) });
+
 export { eras, influences, plots };
 
 export const israel: Region = {
@@ -42,7 +45,7 @@ export const israel: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, quarter, villa, temple, synagogue, church, mosque, tomb, gate, fort, water, bridge, market, inn, works, farm, hall, bath, school, station],
+  lineages: [home, quarter, villa, temple, synagogue, church, mosque, tomb, gate, fort, water, bridge, market, inn, works, farm, hall, bath, school, station].map(light),
   plots,
   site,
 };
