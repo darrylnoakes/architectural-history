@@ -1,4 +1,5 @@
 import { P, tint, mix, spread, facingAngle, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { archWindow } from './shared';
 
 // plan: nave, transepts and chancel in a cross, a tower at the front right corner
@@ -183,9 +184,9 @@ export const gothicRevivalChurch: BuildingDef = {
     // ---------------- grounds: steps, a path, conifers and an iron fence on the street
     b.box(3.0, 0.03, 19.6 - fz - 3.4, P.paving, { at: [0, 0, (19.6 + fz + 3.4) / 2], jitter: false });
     b.box(1.6, 0.03, 19.6 - TOZ - TOW / 2 - 0.2, P.paving, { at: [TOX, 0, (19.6 + TOZ + TOW / 2 + 0.2) / 2], jitter: false });
-    b.tree(11, { at: [-9.0, 0, 15.0], kind: 'conifer' });
-    b.tree(8, { at: [-10.5, 0, 6.0], kind: 'conifer' });
-    b.tree(9, { at: [10.0, 0, -2.0], kind: 'round' });
+    shadeTree(b, 11, { at: [-9.0, 0, 15.0], kind: 'conifer' });
+    shadeTree(b, 8, { at: [-10.5, 0, 6.0], kind: 'conifer' });
+    shadeTree(b, 9, { at: [10.0, 0, -2.0], kind: 'round' });
     for (const x of [-12.6, -1.6, 1.6, TOX - 0.9, TOX + 0.9, 12.6]) b.box(0.4, 1.2, 0.4, trim, { at: [x, 0, 19.6] });
     for (const [x0, x1] of [[-12.4, -1.8], [1.8, TOX - 1.1], [TOX + 1.1, 12.4]] as [number, number][]) {
       b.box(x1 - x0, 0.45, 0.35, stone, { at: [(x0 + x1) / 2, 0, 19.6] });

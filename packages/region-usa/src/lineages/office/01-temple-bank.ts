@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { HZ, Soup, Face, patch, railing, rects } from './shared';
 
 // the bank: a podium, a body, a portico of six Doric columns on the front
@@ -137,7 +138,7 @@ export const templeBank: BuildingDef = {
     b.panel(1.6, 0.8, marbleDark, { at: [0, ROOF + 0.2, ZP + 0.31], facing: '+z', shape: 'round', depth: 0.04 });
 
     // ---- trees in the side yards
-    for (const [x, z] of [[-8.4, -8.5], [8.3, -10.2], [-8.6, 4.0]] as [number, number][]) b.tree(b.range(7, 9), { kind: 'round', at: [x, 0, z] });
+    for (const [x, z] of [[-8.4, -8.5], [8.3, -10.2], [-8.6, 4.0]] as [number, number][]) shadeTree(b, b.range(7, 9), { kind: 'round', at: [x, 0, z] });
     // a hitching post by the gate
     b.cyl(0.08, 1.1, P.castIron, { at: [3.0, 0, HZ - 0.2], segs: 6 });
     b.sphere(0.1, P.castIron, { at: [3.0, 1.15, HZ - 0.2], segs: 6 });

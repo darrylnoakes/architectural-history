@@ -50,6 +50,8 @@ export interface RoadworksOpts {
 export interface RampOpts {
   /** Lanes of each slip road. */
   lanes?: 1 | 2;
+  /** Length of the extra lanes where slip roads leave and join, as a share of today's (default 1). Junctions of the 1950s made do with half. */
+  run?: number;
 }
 export type Control = 'signals' | 'stop' | 'none';
 
@@ -182,9 +184,9 @@ export class Roadworks extends RoadNet {
   }
 
   /** Lengths of the extra lanes: a lane to slow down in is shorter than one to gather speed in. */
-  private lanesFor(main: Way, leaves: boolean): { lane: number; taper: number } {
+  private lanesFor(main: Way, leaves: boolean, share = 1): { lane: number; taper: number } {
     const old = main.style.surface !== TAR && !this.o.american;
-    const k = old ? 0.5 : main.style.lane < 3.5 ? 0.65 : 1;
+    const k = share * (old ? 0.5 : main.style.lane < 3.5 ? 0.65 : 1);
     const out = leaves === this.drive > 0;
     return out ? { lane: 120 * k, taper: 65 * k } : { lane: 190 * k, taper: 75 * k };
   }
@@ -234,7 +236,7 @@ export class Roadworks extends RoadNet {
         const joins = go > 0;
         const arrives = joins !== this.drive > 0;
         const tee: LinkEnd = { way: minor, kind: 'tee', corner: 13, ...(arrives ? { flare: 3.4 } : {}) };
-        const merge: LinkEnd = { way: main, kind: 'merge', ...this.lanesFor(main, !joins) };
+        const merge: LinkEnd = { way: main, kind: 'merge', ...this.lanesFor(main, !joins, o.run) };
         const w = this.link(lineOf(pts), st, joins ? tee : merge, joins ? merge : tee, { id: `${main.id}-slip-${side > 0 ? 'a' : 'b'}${joins ? 2 : 1}` });
         out.push(w);
         if (arrives) ends.push({ way: w, stop: joins ? -1 : 1 });
@@ -334,7 +336,7 @@ export class Roadworks extends RoadNet {
         outer = this.sweep(q, dq, sq - dq * (R * 2 + run), this.beside(q, st), p, dp, sp + dp * (R * 2 + run), this.beside(p, st), (t) => [{ turn: t / 2, r: 90, ease: 40 }, { run }, { turn: t / 2, r: 90, ease: 40 }]);
         if (Math.min(...outer.map(([x, z]) => Math.hypot(x - mx, z - mz))) > clear && this.gentle(outer, q, p)) break;
       }
-      out.push(this.link(lineOf(outer), st, { way: q, kind: 'merge', ...this.lanesFor(q, true) }, { way: p, kind: 'merge', ...this.lanesFor(p, false) }, { id: `outer-${out.length}` }));
+      out.push(this.link(lineOf(outer), st, { way: q, kind: 'merge', ...this.lanesFor(q, true, o.run) }, { way: p, kind: 'merge', ...this.lanesFor(p, false, o.run) }, { id: `outer-${out.length}` }));
     }
     for (const [k, e] of ends) if (e.join !== undefined && e.leave !== undefined) this.weave(k[0] === 'a' ? a : b, (k.endsWith('-1') ? -1 : 1) as 1 | -1, e.join, e.leave, st.lanes * st.lane);
     return out;
@@ -378,7 +380,7 @@ export class Roadworks extends RoadNet {
       const [lx, lz] = pts[pts.length - 1];
       const sLoop = minor.line.beside(lx, lz).s;
       const exits = this.drive > 0;
-      const loop = this.link(lineOf(pts), st, { way: main, kind: 'merge', ...this.lanesFor(main, true) }, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? { flare: 3.4 } : {}) }, { id: `loop-${dir}` });
+      const loop = this.link(lineOf(pts), st, { way: main, kind: 'merge', ...this.lanesFor(main, true, o.run) }, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? { flare: 3.4 } : {}) }, { id: `loop-${dir}` });
       // beside it the other slip road, round the outside of the loop
       // (far enough from it for the small corners between the two)
       const sep = st.lanes * st.lane + 2 * st.strip + 3.4 + 9.5;
@@ -392,7 +394,7 @@ export class Roadworks extends RoadNet {
         r = this.reach(x, z, h, main, dir, off, { merge: 38, r0: 75, r1: 180, lead });
         if (Math.min(...r.pts.filter(([u, v]) => Math.hypot(u - x, v - z) > lead * 0.7).map(([u, v]) => Math.hypot(u - mx, v - mz))) > clear) break;
       }
-      const outer = this.link(lineOf(r.pts), st, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? {} : { flare: 3.4 }) }, { way: main, kind: 'merge', ...this.lanesFor(main, false) }, { id: `outer-${dir}` });
+      const outer = this.link(lineOf(r.pts), st, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? {} : { flare: 3.4 }) }, { way: main, kind: 'merge', ...this.lanesFor(main, false, o.run) }, { id: `outer-${dir}` });
       this.terminal(minor, (sLoop + sOut) / 2, [exits ? { way: loop, stop: 1 } : { way: outer, stop: -1 }], o.control ?? 'stop');
       out.push(loop, outer);
     }

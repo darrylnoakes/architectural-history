@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { BANK, BED, WATER, lin } from './shared';
 
 /** A dugout canoe hollowed from one log, lying along X: a pointed hull with its dark hollow showing. */
@@ -162,11 +163,11 @@ export const fishWeir: BuildingDef = {
     b.blob(0.32, P.barkOld, { at: [hx + 0.3, 2.25, hz], stretch: [1, 0.4, 1], detail: 0 });
 
     // ---- sycamores and a tulip tree along the river terrace
-    b.tree(11, { at: [-16.0, 0, -9.0], kind: 'round' });
-    b.tree(12, { at: [15.5, 0, -9.5], kind: 'round' });
+    shadeTree(b, 11, { at: [-16.0, 0, -9.0], kind: 'round' });
+    shadeTree(b, 12, { at: [15.5, 0, -9.5], kind: 'round' });
     // firewood for the smoking fires
     for (let i = 0; i < 6; i++) b.log(0.09, 1.8, P.bark, { at: [1.6, (i % 3) * 0.17 + (i > 2 ? 0.17 : 0), -1.4 + (i % 3) * 0.2 + (i > 2 ? 0.1 : 0)], segs: 5 });
-    b.tree(9, { at: [-17.5, 0, 10.0], kind: 'round', color: P.leafDark });
+    shadeTree(b, 9, { at: [-17.5, 0, 10.0], kind: 'round', color: P.leafDark });
 
     b.collider(4.2, 3.0, { at: [hx, 0, hz] });
   },

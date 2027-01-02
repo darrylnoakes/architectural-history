@@ -1,4 +1,5 @@
 import { P, linspace, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { archPts, balustrade, cornice, onFace, pediment, plate, quads, sash, type Face } from './shared';
 
 export const beauxArtsMansion: BuildingDef = {
@@ -218,8 +219,8 @@ export const beauxArtsMansion: BuildingDef = {
         b.lathe([[0.18, 0], [0.32, 0.14], [0.2, 0.3], [0.36, 0.6], [0.06, 0.68]], stone, { at: [x, 1.8, 0], segs: 8 });
       }
     });
-    b.tree(8, { at: [-9.2, 0, 10.0], kind: 'round', color: P.leafDark });
-    b.tree(6, { at: [-10.5, 0, -9.0], kind: 'conifer' });
-    b.tree(7, { at: [-1.5, 0, -10.5], kind: 'round' });
+    shadeTree(b, 8, { at: [-9.2, 0, 10.0], kind: 'round', color: P.leafDark });
+    shadeTree(b, 6, { at: [-10.5, 0, -9.0], kind: 'conifer' });
+    shadeTree(b, 7, { at: [-1.5, 0, -10.5], kind: 'round' });
   },
 };

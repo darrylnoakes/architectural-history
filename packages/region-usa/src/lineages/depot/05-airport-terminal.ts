@@ -1,4 +1,5 @@
 import { P, car, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { quad, soup, wallRects } from './shared';
 
 /*
@@ -266,7 +267,7 @@ export const airportTerminal: BuildingDef = {
     // parked cars of the late 1940s and a tree or two
     const carCols = [mix(P.doorBlue, P.black, 0.2), P.cream, mix(P.doorGreen, P.black, 0.1), P.black, mix(P.doorRed, P.oak, 0.3)];
     [-15, -12, 6, 9, 15].forEach((x, i) => car(b, 'thirties', carCols[i], [x, 0.06, 17.6], Math.PI));
-    for (const x of [-22, 22]) b.tree(6.0, { kind: 'round', at: [x, 0, 12.5] });
+    for (const x of [-22, 22]) shadeTree(b, 6.0, { kind: 'round', at: [x, 0, 12.5] });
   },
 };
 

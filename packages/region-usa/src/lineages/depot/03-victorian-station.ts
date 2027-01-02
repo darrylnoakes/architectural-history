@@ -1,4 +1,5 @@
 import { P, car, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { HX, PLAT, TRACKS, baggageCart, camelback, clock, lowPlatform, tracks, woodCoach } from './shared';
 
 const X0 = -12; // the station runs from here...
@@ -191,8 +192,8 @@ export const victorianStation: BuildingDef = {
     b.box(4.0, 0.12, 2.0, stone, { at: [PX, 0, ZF + 1.0] }); // the carriage step
     void pz;
 
-    b.tree(7.0, { kind: 'round', at: [-16.5, 0, 8.6], color: mix(P.leaf, P.leafDark, 0.3) });
-    b.tree(6.0, { kind: 'round', at: [15.5, 0, 9.0], color: mix(P.leaf, P.leafDark, 0.3) });
+    shadeTree(b, 7.0, { kind: 'round', at: [-16.5, 0, 8.6], color: mix(P.leaf, P.leafDark, 0.3) });
+    shadeTree(b, 6.0, { kind: 'round', at: [15.5, 0, 9.0], color: mix(P.leaf, P.leafDark, 0.3) });
     for (const x of [-1.0, 10.0]) {
       b.cyl(0.08, 3.6, P.castIron, { at: [x, 0, 9.6], segs: 6 });
       b.cyl(0.18, 0.5, P.windowLit, { at: [x, 3.6, 9.6], segs: 4, rTop: 0.26 });
@@ -220,7 +221,7 @@ export const victorianStation: BuildingDef = {
       for (let x = -HX + 0.4; x <= HX - 0.3; x += 2.0) b.box(0.06, 1.0, 0.06, P.castIron, { at: [x, FL, PLAT.edge + 0.5], jitter: false });
       for (const x of [-11.5, -3.4, 4.0]) {
         b.box(1.0, 0.6, 1.0, stone, { at: [x, 0, ZF + 1.0], jitter: false });
-        b.tree(0.9, { kind: 'bush', at: [x, 0.6, ZF + 1.0], color: P.hedge });
+        shadeTree(b, 0.9, { kind: 'bush', at: [x, 0.6, ZF + 1.0], color: P.hedge });
       }
       car(b, 'modern', P.cladBlue, [11.5, 0.04, 7.4], Math.PI / 2);
       car(b, 'modern', mix(P.white, P.aluminium, 0.5), [15.0, 0.04, 7.4], Math.PI / 2);

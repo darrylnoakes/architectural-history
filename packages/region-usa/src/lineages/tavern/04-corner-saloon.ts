@@ -1,4 +1,5 @@
 import { P, linspace, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { barrel, fence, ground, neon, picnicTable, prism, railing, sash, stringLights } from './shared';
 
 // The saloon stands on the corner of two streets: the main street in front (+Z), a side street to the right (+X).
@@ -235,7 +236,7 @@ export function buildSaloon(b: Builder, restored: boolean): void {
     stringLights(b, [X0, 4.0, 0.0], [-11.2, 4.0, -4.8], 0.5);
     stringLights(b, [-11.2, 4.0, 9.2], [-11.2, 4.0, -4.8], 0.6);
     stringLights(b, [-3.4, 4.0, -4.8], [-11.2, 4.0, -4.8], 0.5);
-    b.tree(6.5, { at: [-7.6, 0.05, 4.2], kind: 'round' });
+    shadeTree(b, 6.5, { at: [-7.6, 0.05, 4.2], kind: 'round' });
     // the grain silo
     b.group({ at: [-4.6, 0.05, -9.8] }, () => {
       for (const [x, z] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]] as const) b.box(0.12, 2.4, 0.12, P.steel, { at: [x, 0, z] });

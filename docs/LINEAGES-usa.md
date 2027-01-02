@@ -114,24 +114,44 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-`packages/region-usa/src/site.ts` is the ground and `plots.ts` says which lineage stands where.
-World axes: +x east, +z south. Center Square is at the origin, with the courthouse in the middle of
-it; Main Street runs north-south through it and Market Street east-west, and the other streets
-make a grid. The river flows west to east south of the town and Main Street crosses it at the old
-ford. A canal leaves the river above a dam west of the town, runs along the north bank and locks
-down into the river again; the railroad runs along the south bank, with the furnaces and the
-workers' rows beside it, and its branch crosses the river and the canal west of the town (a trail
-on the same roadbed from 2013). The hill to the north has the mansions and the college; the suburbs
-of the 1950s are beyond it, and the strip, the mall and the highway bridge are to the east. The two
-first farms stand out in the fields at the ends of their own lanes, one off the road west and one
-off the road north (Sycamore Lane from 1952). The Lenape hamlet stands on the river terrace by the
-ford and is cleared in 1742; the square and Market Street are staked out across its ground that
-year, the first log house of 1741 having gone up beside the old path. In the woods to the
-north-west a run comes down from a spring in the farmland, passes under the branch railroad in a
-stone culvert, falls over the ledge that the house of 1937 is built on and, sixty metres below it,
-goes to ground in a sink: its pool lies lower than the river, and the land rises on every side of
-the town but the river's, so it reaches the river only underground. The site digs the run above and
-below the house's lot (and across it before 1937) to meet the reach that the house digs for itself.
+`packages/region-usa/src/site.ts` puts the town together from `src/town/*.ts`, and `plots.ts` says
+which lineage stands where. World axes: +x east, +z south. Center Square is at the origin, with the
+courthouse in the middle of it.
+
+- `plan.ts`: the winding river with its two islands and the brook off the mountain, the lie of the
+  land (South Mountain with its notch, College Hill, the farmland, the level ridge on the northern
+  horizon), and the lines of everything that is set out from a line: railroad, canal, highways.
+- `roads.ts`: the streets with their years. Two paths older than the town, William Penn's kind of plat
+  (1742), the second grid laid along the railroad and turning with it below the works, the streetcar
+  suburb, the curving subdivisions.
+- `highway.ts`: the showpiece. The turnpike is a numbered highway from 1926 and a divided four-lane
+  road from 1955; the Interstate (1958, under the Act of 1956) passes north and east of the town with
+  no crossing on the level: a full cloverleaf with the numbered highway, a diamond at North Road,
+  bridges over the branch railroad, the river, the river road and the main line. Sound walls 1982, six
+  lanes with a concrete barrier 1994. All of it is laid out with the kit's `roadworks`, whose
+  `problems()` must stay empty. The Interstate's river bridge itself is the plot `highway-bridge`.
+- `railway.ts`, `canal.ts`, `run.ts`, `riverside.ts`: the main line of 1855 with its depot, yard and
+  trains, the branch of 1903 (a trail from 2013); the canal of 1829 from its dam to the lock, dry from
+  the flood of 1942 and filled again as a park in 1978; the run in the woods under the house of 1937;
+  boats, and the floodwall built after the flood of 1955.
+- `blocks.ts`: some six hundred plain houses, shops and barns between the plots, each in its own lot with
+  a year and the fashion of that year. A lot goes when the town takes its ground for something else.
+- `places.ts`: burial ground, gas works, ball field, golf course, airfield, high school with its lit
+  football field, mall, big-box store, office park, scrapyard, and the parking lots.
+- `country.ts`: the woods of 1741 and the years they were cleared tract by tract, with stumps and worm
+  fences after them; the mountain felled for the furnaces and grown over again by the 1930s; hedgerows,
+  orchards, outlying farms, the power line.
+- `streets.ts`: the square, lamps, wires, trolleys, wagons, parked cars by decade, shade trees.
+- `taken.ts` is the register of ground that is taken and when. Everything scattered over the land asks it
+  first, so a plot can be moved without a house or a tree ending up inside it. `small.ts` has the cheap
+  models (a house 90 to 190 triangles, a car 42, a tree 26 to 50).
+
+The Lenape hamlet stands on the river terrace by the ford and is cleared in 1742; the square and Market
+Street are staked out across its ground that year, the first log house of 1741 having gone up beside the
+old path. In the woods to the north-west a run comes down from a spring in the farmland, passes under the
+branch railroad in a stone culvert, falls over the ledge that the house of 1937 is built on and, sixty
+metres below it, goes to ground in a sink. The site digs the run above and below the house's lot (and
+across it before 1937) to meet the reach that the house digs for itself.
 
 ---
 
@@ -294,7 +314,7 @@ bed about y = -2.4. A deck must meet the road (y = 0) at z = ±17. Call `b.noCol
 | 1806 | `covered-bridge` | A covered bridge: timber arch-trusses on stone piers, boarded and roofed to keep the timbers dry, a portal at each end and a toll house. `b.cutaway` to show the truss. Cameo: Timothy Palmer's bridge over the Delaware at Easton (1806), which stood until 1895 |
 | 1896 | `steel-bridge` | A steel bridge wide enough for the trolley: a cantilever truss shaped to look like a suspension bridge, with chains of eyebars slung over tall towers with finials, ornamental portals and sidewalks. Cameo: the Northampton Street Bridge, Easton (James Madison Porter III, 1896) |
 | 1903 | `railroad-bridge` | **(stands alone)** A branch railroad's bridge: a riveted steel through truss on stone piers carrying a single track (along Z, at x = 0, meeting the open line at y = 0 at z = ±17). Revision (2013): the line long abandoned, the rails are lifted and the bridge given a timber deck and railings for walkers and cyclists, a rail trail |
-| 1958 | `highway-bridge` | **(stands alone)** The bypass: steel plate girders on plain concrete piers, four lanes with a median barrier, aluminium rails, a green sign on a gantry. No ornament of any kind, and say why |
+| 1958 | `highway-bridge` | **(stands alone)** The Interstate's bridge over the river, twin decks of steel plate girders on plain concrete piers, two lanes each way. Revision (1994): six lanes with a concrete barrier between. No ornament of any kind, and say why |
 
 ## culture: "Leisure and Learning"
 

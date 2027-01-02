@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { P, facingAngle, tint, type Builder, type Facing, type Vec3 } from '@ah/kit';
+import { shadeTree } from '../../thin';
 
 /*
  * Local helpers for the office lineage. The plot is 24 m along the street (X) by 26 m deep (Z), the
@@ -180,5 +181,5 @@ export function flagpole(b: Builder, at: Vec3, h: number, colors: number[] = [P.
 /** A planted tree in a square of earth with a cast-iron grille, for a downtown sidewalk. */
 export function streetTree(b: Builder, at: [number, number], h: number): void {
   b.box(1.2, 0.12, 1.2, tint(P.castIron, 0.05), { at: [at[0], 0, at[1]], jitter: false });
-  b.tree(h, { kind: 'round', at: [at[0], 0.1, at[1]] });
+  shadeTree(b, h, { kind: 'round', at: [at[0], 0.1, at[1]] });
 }

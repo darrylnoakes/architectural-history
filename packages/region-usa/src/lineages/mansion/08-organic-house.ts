@@ -1,4 +1,5 @@
 import { P, linspace, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { onFace, patches, quads } from './shared';
 
 // The stream runs along X across the plot: a shallow reach upstream (west), then the falls under
@@ -167,8 +168,8 @@ export const organicHouse: BuildingDef = {
       [10.2, -8.0, 11, 'conifer'],
       [10.6, -2.4, 8, 'conifer'],
       [-11.0, 11.0, 8, 'conifer'],
-    ] as [number, number, number, 'conifer' | 'round'][]) b.tree(h, { at: [x, 0, z], kind: k, color: k === 'conifer' ? P.leafDark : P.leaf });
-    for (const [x, z] of [[8.8, -0.6], [-11.6, 0.0], [11.0, 10.4], [6.0, -9.0]]) b.tree(2.0, { at: [x, 0, z], kind: 'bush', color: P.hedge });
+    ] as [number, number, number, 'conifer' | 'round'][]) shadeTree(b, h, { at: [x, 0, z], kind: k, color: k === 'conifer' ? P.leafDark : P.leaf });
+    for (const [x, z] of [[8.8, -0.6], [-11.6, 0.0], [11.0, 10.4], [6.0, -9.0]]) shadeTree(b, 2.0, { at: [x, 0, z], kind: 'bush', color: P.hedge });
 
     b.collider(16, 7.2, { at: [-1, 0, -3.0] });
   },

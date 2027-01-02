@@ -1,4 +1,5 @@
 import { P, car, linspace, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { arrow, ground, neon, prism, railing, star, starPoints } from './shared';
 
 // Two storeys of rooms in an L round a court that opens to the highway (+Z).
@@ -237,9 +238,9 @@ export const motel: BuildingDef = {
       b.collider(4.0, 1.6, { at: [SX1 + GD + 2.6, 0, z] });
     }
     // shrubs along the road and a pair of shade trees
-    for (const x of spread(6, -8.0, 9.0)) b.tree(1.0, { at: [x, 0.05, 16.5], kind: 'bush' });
-    b.tree(7.0, { at: [16.8, 0, 2.0], kind: 'round' });
-    b.tree(6.0, { at: [16.4, 0, -12.6], kind: 'round' });
+    for (const x of spread(6, -8.0, 9.0)) shadeTree(b, 1.0, { at: [x, 0.05, 16.5], kind: 'bush' });
+    shadeTree(b, 7.0, { at: [16.8, 0, 2.0], kind: 'round' });
+    shadeTree(b, 6.0, { at: [16.4, 0, -12.6], kind: 'round' });
 
     // colliders for the wings and galleries
     b.collider(LW + 1.4, LD + GD, { at: [lx + 0.7, 0, lz + GD / 2] });

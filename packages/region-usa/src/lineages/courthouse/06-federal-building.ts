@@ -1,4 +1,5 @@
 import { P, car, mix, spread, tint, type BuildingDef, type Builder, type Facing } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { Flat, flagpole, pave, rectCollider, steps, type V3 } from './helpers';
 
 /** The block: x -X..X, z Z0..Z1; a granite base, three storeys of limestone, an attic band. */
@@ -66,7 +67,7 @@ export const federalBuilding: BuildingDef = {
     // ---------------------------------------------------------- grounds
     pave(b, -21.8, 21.8, Z1, 21.8, mix(P.paving, P.concrete, 0.3), 0, 0.05);
     for (const s of [-1, 1]) pave(b, s * 14.5 - 5.5, s * 14.5 + 5.5, Z1 + 2, 19, tint(P.grass, 0.02), 0, 0.08);
-    for (const s of [-1, 1]) b.tree(7, { kind: 'round', at: [s * 15, 0, 14] });
+    for (const s of [-1, 1]) shadeTree(b, 7, { kind: 'round', at: [s * 15, 0, 14] });
     flagpole(b, [-7.5, 0, 14], 14, { w: 2.8, h: 1.6 });
     b.box(1.6, 0.5, 1.6, gran, { at: [-7.5, 0, 14] });
 

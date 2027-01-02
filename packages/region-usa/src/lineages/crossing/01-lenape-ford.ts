@@ -1,4 +1,5 @@
 import { P, tint, mix, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { BANK, BED, WATER, side, prism, reeds } from './shared';
 
 /** A dugout canoe burned and scraped out of one tulip-poplar trunk, lying along its local Z. */
@@ -111,10 +112,10 @@ export const lenapeFord: BuildingDef = {
     b.box(2.3, 1.1, 0.03, mix(P.rushMat, P.earth, 0.3), { at: [-5.6, 0.6, -BANK - 2.6] });
 
     // sycamores and river birches on the banks
-    b.tree(7.5, { kind: 'round', at: [-5.2, 0, 16.4], color: mix(P.leaf, P.olive, 0.3) });
-    b.tree(6.0, { kind: 'round', at: [5.4, 0, -16.2], color: mix(P.leaf, P.olive, 0.4) });
-    b.tree(6.0, { kind: 'round', at: [2.6, 0, -17.6] });
-    b.tree(5.0, { kind: 'poplar', at: [-6.4, 0, -14.8], color: mix(P.leaf, P.leafDark, 0.4) });
-    b.tree(2.6, { kind: 'bush', at: [6.4, 0, 17.8] });
+    shadeTree(b, 7.5, { kind: 'round', at: [-5.2, 0, 16.4], color: mix(P.leaf, P.olive, 0.3) });
+    shadeTree(b, 6.0, { kind: 'round', at: [5.4, 0, -16.2], color: mix(P.leaf, P.olive, 0.4) });
+    shadeTree(b, 6.0, { kind: 'round', at: [2.6, 0, -17.6] });
+    shadeTree(b, 5.0, { kind: 'poplar', at: [-6.4, 0, -14.8], color: mix(P.leaf, P.leafDark, 0.4) });
+    shadeTree(b, 2.6, { kind: 'bush', at: [6.4, 0, 17.8] });
   },
 };

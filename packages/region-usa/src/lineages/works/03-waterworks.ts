@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { BANK, BED, WATER, archWindow, germanRoof, heap, lin, millRace, railFence, rise, water, waterwheel, type Pt } from './shared';
 
 /** A sunken tan pit: a plank-lined vat let into the ground, full of dark tan liquor. */
@@ -175,7 +176,7 @@ export const waterworks: BuildingDef = {
     b.beam([-2.6, 0.0, -1.8], [-1.0, 0.9, -1.8], 0.35, 0.35, P.oak);
     railFence(b, -19.5, 2.4, 12.4);
     railFence(b, 6.4, 19.5, 12.4);
-    b.tree(8, { at: [16.8, 0, 9.5], kind: 'round' });
+    shadeTree(b, 8, { at: [16.8, 0, 9.5], kind: 'round' });
 
     b.collider(TW, TD, { at: [tx, 0, tz] });
     b.collider(W, D, { at: [wx, 0, zc] });

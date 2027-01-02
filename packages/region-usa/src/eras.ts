@@ -1,4 +1,4 @@
-import { P, type Era } from '@ah/kit';
+import { P, type Era, mix } from '@ah/kit';
 
 export const eras: Era[] = [
   {
@@ -15,7 +15,7 @@ export const eras: Era[] = [
     traits: ['Frames of bent saplings covered with bark', 'Wigwams and small longhouses', 'Unwalled hamlets, moved as soil and firewood ran out', 'Gardens of maize, beans and squash', 'Fish weirs and dugout canoes'],
     materials: ['Saplings and bark cord', 'Elm and chestnut bark', 'Rush mats', 'Stone, bone and fired clay'],
     color: 0x7f9461,
-    env: { streets: 'track', treeCover: 0.95, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30], farmed: 0.12 },
+    env: { streets: 'track', treeCover: 0.9, ground: P.earth, fields: P.meadow, extent: 90, built: [[0, 45, 85]], fieldSize: [26, 30], farmed: 0.12 },
   },
   {
     id: 'contact',
@@ -31,7 +31,7 @@ export const eras: Era[] = [
     traits: ['The same bark houses, with iron tools and brass kettles', 'Fur traders’ log posts', 'Log building arrives on the Delaware', 'Fewer and smaller hamlets', 'Land sold, and land taken'],
     materials: ['Saplings and bark', 'Trade iron, brass and cloth', 'Notched logs', 'Clay and stone'],
     color: 0x9a8f5c,
-    env: { streets: 'track', treeCover: 0.93, ground: P.earth, fields: P.meadow, extent: 70, fieldSize: [26, 30], farmed: 0.12 },
+    env: { streets: 'track', treeCover: 0.9, ground: P.earth, fields: P.meadow, extent: 90, built: [[0, 50, 85]], fieldSize: [26, 30], farmed: 0.12 },
   },
   {
     id: 'colonial',
@@ -47,7 +47,7 @@ export const eras: Era[] = [
     traits: ['A grid of streets round a central square', 'Hewn log houses notched at the corners', 'Fieldstone walls, pent eaves and door hoods', 'Georgian symmetry and small-paned sash windows', 'German house plans round a central chimney'],
     materials: ['Hewn oak and chestnut logs', 'Fieldstone in lime mortar', 'Brick laid in Flemish bond', 'Oak and cedar shingles'],
     color: 0xa58a62,
-    env: { streets: 'mud', treeCover: 0.78, ground: P.earth, fields: P.crop, extent: 95, fieldSize: [44, 60] },
+    env: { streets: 'mud', treeCover: 0.55, ground: P.earth, fields: P.crop, extent: 260, built: [[0, 0, 95], [0, 80, 50], [40, 90, 40]], fieldSize: [44, 60], farmed: 0.6 },
   },
   {
     id: 'federal',
@@ -63,7 +63,7 @@ export const eras: Era[] = [
     traits: ['Fanlights and sidelights round the door', 'Six-over-six sash windows', 'Brick row houses with marble steps', 'Steepled churches', 'Covered bridges and turnpike inns'],
     materials: ['Red brick', 'Marble sills, lintels and steps', 'White-painted woodwork', 'Cedar shingles', 'Heavy timber trusses'],
     color: 0xb9654a,
-    env: { streets: 'mud', treeCover: 0.6, ground: P.earth, fields: P.crop, extent: 125, fieldSize: [50, 70] },
+    env: { streets: 'mud', treeCover: 0.3, ground: P.earth, fields: P.crop, extent: 420, built: [[0, -20, 130], [-80, 20, 90], [70, 70, 60]], fieldSize: [50, 70], farmed: 0.85 },
   },
   {
     id: 'canal',
@@ -79,7 +79,7 @@ export const eras: Era[] = [
     traits: ['Temple fronts with columns and pediments', 'White paint and green shutters', 'Houses turned gable end to the street', 'Canal locks and coal boats', 'Stone blast furnaces and company houses'],
     materials: ['Brick, often painted or stuccoed', 'Marble and granite', 'White pine boards', 'Cast iron', 'The first local slate'],
     color: 0xd8d2bd,
-    env: { streets: 'mud', treeCover: 0.45, ground: P.gravel, fields: P.crop, extent: 155, fieldSize: [50, 70] },
+    env: { streets: 'mud', treeCover: 0.25, ground: P.gravel, fields: P.crop, extent: 480, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110]], fieldSize: [50, 70] },
   },
   {
     id: 'railroad',
@@ -95,7 +95,7 @@ export const eras: Era[] = [
     traits: ['Deep cornices on brackets', 'Tall narrow windows under hoods', 'Mansard roofs with iron cresting', 'Cast-iron shopfronts and plate glass', 'Gothic Revival churches and colleges', 'Towers and cupolas'],
     materials: ['Pressed brick', 'Brownstone', 'Cast iron', 'Plate glass', 'Slate, often in coloured bands'],
     color: 0x8a5a48,
-    env: { streets: 'cobble', treeCover: 0.34, ground: P.gravel, fields: P.crop, extent: 190, fieldSize: [50, 70] },
+    env: { streets: 'cobble', treeCover: 0.2, ground: P.gravel, fields: P.crop, extent: 520, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90]], fieldSize: [50, 70] },
   },
   {
     id: 'gilded',
@@ -112,7 +112,7 @@ export const eras: Era[] = [
     traits: ['Asymmetry, turrets and wraparound porches', 'Patterned shingles and turned spindlework', 'Round arches in rough-faced stone', 'Brick row houses by the hundred', 'Electric streetcars from the 1890s'],
     materials: ['Balloon frames of sawn lumber', 'Pressed brick and terracotta', 'Rock-faced stone', 'Slate', 'Steel beams'],
     color: 0xa0704a,
-    env: { streets: 'setts', treeCover: 0.28, ground: P.gravel, fields: P.crop, extent: 240, fieldSize: [50, 70] },
+    env: { streets: 'setts', treeCover: 0.15, ground: mix(P.gravel, P.grass, 0.25), fields: P.crop, extent: 560, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90], [215, 170, 50]], fieldSize: [50, 70] },
   },
   {
     id: 'steel',
@@ -128,7 +128,7 @@ export const eras: Era[] = [
     traits: ['Steel-framed office buildings', 'Beaux-Arts classicism for anything public', 'Foursquares and bungalows', 'Concrete factories that are all window', 'Movie palaces', 'The first garages and gas stations'],
     materials: ['Steel frames', 'Terracotta and Indiana limestone', 'Reinforced concrete', 'Tapestry brick', 'Asphalt shingles'],
     color: 0x7f8b94,
-    env: { streets: 'macadam', treeCover: 0.26, ground: P.gravel, fields: P.crop, extent: 300, fieldSize: [50, 70] },
+    env: { streets: 'macadam', treeCover: 0.15, ground: mix(P.gravel, P.grass, 0.35), fields: P.crop, extent: 580, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90], [215, 170, 50], [-120, 230, 100], [0, 250, 100], [110, 240, 90], [200, 250, 70], [300, 290, 60], [390, 350, 55], [-130, -270, 95], [0, -280, 70], [-40, -340, 50]], fieldSize: [50, 70] },
   },
   {
     id: 'depression',
@@ -144,7 +144,7 @@ export const eras: Era[] = [
     traits: ['Stripped classicism with eagles and murals', 'Streamlined curves and stainless steel', 'Glass block, neon and porcelain enamel', 'Flat-roofed public housing round open courts', 'Diners and gas stations'],
     materials: ['Limestone', 'Stainless steel and aluminium', 'Glass block and coloured structural glass', 'Porcelain-enamelled steel', 'Concrete'],
     color: 0x6f9a9a,
-    env: { streets: 'tarmac', treeCover: 0.26, ground: P.gravel, fields: P.crop, extent: 310, fieldSize: [50, 70] },
+    env: { streets: 'tarmac', treeCover: 0.15, ground: mix(P.gravel, P.grass, 0.4), fields: P.crop, extent: 580, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90], [215, 170, 50], [-120, 230, 100], [0, 250, 100], [110, 240, 90], [200, 250, 70], [300, 290, 60], [390, 350, 55], [-130, -270, 95], [0, -280, 70], [-40, -340, 50]], fieldSize: [50, 70] },
   },
   {
     id: 'postwar',
@@ -160,7 +160,7 @@ export const eras: Era[] = [
     traits: ['Ranch and split-level houses with a picture window and a lawn', 'The strip: signs larger than buildings', 'Glass-walled office slabs', 'Shopping centers in a sea of parking', 'Blocks of the old town cleared'],
     materials: ['Platform frames and plywood', 'Aluminium siding', 'Plate glass and curtain walls', 'Concrete block', 'Asphalt'],
     color: 0xd49a4a,
-    env: { streets: 'tarmac', treeCover: 0.24, ground: P.gravel, fields: P.crop, extent: 390, fieldSize: [60, 80] },
+    env: { streets: 'tarmac', treeCover: 0.15, ground: mix(P.gravel, P.grass, 0.6), fields: P.crop, extent: 580, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90], [215, 170, 50], [-120, 230, 100], [0, 250, 100], [110, 240, 90], [200, 250, 70], [300, 290, 60], [390, 350, 55], [-130, -270, 95], [0, -280, 70], [-40, -340, 50], [80, -380, 90], [190, -420, 120], [80, -490, 70], [-150, -490, 75], [270, -470, 70], [270, 20, 80], [355, 45, 85], [420, 0, 50]], fieldSize: [60, 80] },
   },
   {
     id: 'rust-belt',
@@ -176,7 +176,7 @@ export const eras: Era[] = [
     traits: ['Enclosed malls and big-box stores', 'Postmodern gables, arches and colour', 'Historic districts and restored fronts', 'Large houses with many gables and a three-car garage', 'Churches the size of arenas', 'Empty mills'],
     materials: ['Steel deck and concrete block', 'Synthetic stucco', 'Vinyl siding', 'Brick veneer', 'Mirror glass'],
     color: 0x9c6b57,
-    env: { streets: 'tarmac', treeCover: 0.27, ground: P.gravel, fields: P.crop, extent: 410, fieldSize: [60, 80] },
+    env: { streets: 'tarmac', treeCover: 0.17, ground: mix(P.gravel, P.grass, 0.65), fields: P.crop, extent: 580, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90], [215, 170, 50], [-120, 230, 100], [0, 250, 100], [110, 240, 90], [200, 250, 70], [300, 290, 60], [390, 350, 55], [-130, -270, 95], [0, -280, 70], [-40, -340, 50], [80, -380, 90], [190, -420, 120], [80, -490, 70], [-150, -490, 75], [270, -470, 70], [270, 20, 80], [355, 45, 85], [420, 0, 50], [335, -130, 95], [430, -140, 65]], fieldSize: [60, 80] },
   },
   {
     id: 'contemporary',
@@ -192,6 +192,6 @@ export const eras: Era[] = [
     traits: ['Industrial buildings reused', 'Five-over-one apartment blocks', 'Giant logistics sheds', 'Glass walls with sun shading', 'Solar panels and planted roofs', 'White board-and-batten “modern farmhouse”'],
     materials: ['Light timber frames and engineered wood', 'Fibre-cement panels', 'Tilt-up concrete', 'Low-energy glass', 'Weathering steel'],
     color: 0x4f9bb0,
-    env: { streets: 'tarmac', treeCover: 0.3, ground: P.gravel, fields: P.crop, extent: 420, fieldSize: [60, 80] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: mix(P.gravel, P.grass, 0.65), fields: P.crop, extent: 580, built: [[0, -40, 150], [-120, -60, 110], [120, -60, 110], [-120, -150, 100], [120, -150, 100], [0, -150, 120], [0, 170, 90], [-120, 170, 90], [120, 170, 90], [215, 170, 50], [-120, 230, 100], [0, 250, 100], [110, 240, 90], [200, 250, 70], [300, 290, 60], [390, 350, 55], [-130, -270, 95], [0, -280, 70], [-40, -340, 50], [80, -380, 90], [190, -420, 120], [80, -490, 70], [-150, -490, 75], [270, -470, 70], [270, 20, 80], [355, 45, 85], [420, 0, 50], [335, -130, 95], [430, -140, 65], [-130, -550, 60]], fieldSize: [60, 80] },
   },
 ];

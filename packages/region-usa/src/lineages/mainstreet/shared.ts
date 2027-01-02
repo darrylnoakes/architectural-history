@@ -1,4 +1,5 @@
 import { P, mix, tint, type Builder, type Facing, type Vec3 } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import * as THREE from 'three';
 
 // Local helpers for the Main Street lineage.
@@ -197,7 +198,7 @@ export function stalls(b: Builder, n: number, pitch: number, len: number, at: Ve
 /** A street tree in an iron grate, for the sidewalk. */
 export function streetTree(b: Builder, at: Vec3, h = 6): void {
   b.box(1.2, 0.02, 1.2, P.castIron, { at, jitter: false });
-  b.tree(h, { at, kind: 'round' });
+  shadeTree(b, h, { at, kind: 'round' });
 }
 
 // ---------------------------------------------------------------- the commercial block of 1868

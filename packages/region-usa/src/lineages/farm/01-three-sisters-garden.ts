@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { deadTree, patch, quad, soup, stump } from './shared';
 
 /*
@@ -225,12 +226,12 @@ export const threeSistersGarden: BuildingDef = {
     ];
     for (const [x, z, kind, h] of trees) {
       const hh = h + b.range(-1, 1);
-      b.tree(hh, { at: [x, 0, z], kind, color: kind === 'conifer' ? P.leafDark : b.pick([P.leaf, tint(P.leaf, -0.05), P.hedge]) });
+      shadeTree(b, hh, { at: [x, 0, z], kind, color: kind === 'conifer' ? P.leafDark : b.pick([P.leaf, tint(P.leaf, -0.05), P.hedge]) });
       b.collider(0.8, 0.8, { at: [x, 0, z] });
     }
     // a young tree and brush coming back where an old field was let go
-    b.tree(1.8, { at: [14.8, 0, -1.8], kind: 'bush', color: P.hedge });
-    b.tree(1.5, { at: [15.0, 0, 12.4], kind: 'bush', color: P.leaf });
-    b.tree(1.3, { at: [-14.2, 0, 12.6], kind: 'bush', color: P.hedge });
+    shadeTree(b, 1.8, { at: [14.8, 0, -1.8], kind: 'bush', color: P.hedge });
+    shadeTree(b, 1.5, { at: [15.0, 0, 12.4], kind: 'bush', color: P.leaf });
+    shadeTree(b, 1.3, { at: [-14.2, 0, 12.6], kind: 'bush', color: P.hedge });
   },
 };

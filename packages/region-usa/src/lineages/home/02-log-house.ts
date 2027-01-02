@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { garden, pitched, wormFence } from './shared';
 
 export const logHouse: BuildingDef = {
@@ -111,6 +112,6 @@ export const logHouse: BuildingDef = {
     for (let j = 0; j < 3; j++) b.log(0.12, 2.2, P.bark, { at: [xc - m * 5.2, j * 0.2, zc - 1.0 + j * 0.1], axis: 'z', segs: 5 });
     b.log(0.12, 2.2, P.bark, { at: [xc - m * 5.45, 0, zc - 1.0], axis: 'z', segs: 5 });
     for (const [x, z] of [[-6.4, 3.0], [5.8, 4.6], [-3.0, -8.4]]) b.cyl(0.32, 0.4, tint(P.bark, 0.08), { at: [x * m, 0, z], segs: 7 });
-    b.tree(b.range(6.5, 7.5), { at: [-m * 5.6, 0, -6.6], kind: 'round' });
+    shadeTree(b, b.range(6.5, 7.5), { at: [-m * 5.6, 0, -6.6], kind: 'round' });
   },
 };

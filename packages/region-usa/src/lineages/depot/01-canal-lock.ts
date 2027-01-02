@@ -1,4 +1,5 @@
 import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { flatPoly, mule, prism, type XZ } from './shared';
 
 /*
@@ -250,7 +251,7 @@ export const canalLock: BuildingDef = {
     // a woodpile and a bench by the back door, a tree, a kitchen garden
     b.box(1.6, 0.9, 0.7, P.oak, { at: [HXC + 3.2, 0, zb - 0.5] });
     b.box(1.3, 0.45, 0.4, P.oakDark, { at: [HXC - 1.6, 0, zb - 0.4] });
-    b.tree(8.5, { kind: 'round', at: [-16.5, 0, 6.5] });
+    shadeTree(b, 8.5, { kind: 'round', at: [-16.5, 0, 6.5] });
     b.box(4.2, 0.12, 2.6, P.soil, { at: [-1.2, 0, 7.4], jitter: false });
     for (const x of [-2.6, -1.2, 0.2]) b.box(0.5, 0.3, 2.2, P.leaf, { at: [x, 0.12, 7.4] });
 
@@ -258,7 +259,7 @@ export const canalLock: BuildingDef = {
     if (b.since(1932)) {
       lockFrame(b, () => {
         gatePair(b, XLG, DOWN.bed + 0.25, timber, true);
-        for (const [x, s] of [[-3, 1], [6, -1], [12.8, 1]] as const) b.tree(1.0, { kind: 'bush', at: [x, COPE, z(s * (CH + 1.8))], color: mix(P.leaf, P.grassDry, 0.4) });
+        for (const [x, s] of [[-3, 1], [6, -1], [12.8, 1]] as const) shadeTree(b, 1.0, { kind: 'bush', at: [x, COPE, z(s * (CH + 1.8))], color: mix(P.leaf, P.grassDry, 0.4) });
       });
     } else {
       lockFrame(b, () => {

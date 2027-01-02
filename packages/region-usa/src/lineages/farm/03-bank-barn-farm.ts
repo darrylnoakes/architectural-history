@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { battens, cow, horse, paling, patch, pitched, quad, soup, stoneWall, wallRects } from './shared';
 
 /*
@@ -360,10 +361,10 @@ export const bankBarnFarm: BuildingDef = {
 
     // apple trees behind the house, a walnut behind the barn
     for (const [x, z, h] of [[3.0, -13.0, 5.0], [5.0, -1.2, 5.5]] as const) {
-      b.tree(h, { at: [x, 0, z], kind: 'round', color: tint(P.leaf, 0.04) });
+      shadeTree(b, h, { at: [x, 0, z], kind: 'round', color: tint(P.leaf, 0.04) });
       b.collider(0.6, 0.6, { at: [x, 0, z] });
     }
-    b.tree(7, { at: [-13.6, 0, -12.2], kind: 'round', color: tint(P.leaf, -0.04) });
+    shadeTree(b, 7, { at: [-13.6, 0, -12.2], kind: 'round', color: tint(P.leaf, -0.04) });
     b.collider(0.8, 0.8, { at: [-13.6, 0, -12.2] });
 
     // ---- revisions, built last so nothing else moves

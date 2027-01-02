@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { chinking, cow, cropField, deadTree, paling, patch, pig, pitched, quad, soup, stump, wallRects, woodpile, wormFence } from './shared';
 
 /*
@@ -216,7 +217,7 @@ export const settlersFarm: BuildingDef = {
       [-14.6, -1.8, 'conifer', 9],
     ];
     for (const [x, z, kind, h] of trees) {
-      b.tree(h + b.range(-0.6, 0.6), { at: [x, 0, z], kind, color: kind === 'conifer' ? P.leafDark : b.pick([P.leaf, tint(P.leaf, -0.05)]) });
+      shadeTree(b, h + b.range(-0.6, 0.6), { at: [x, 0, z], kind, color: kind === 'conifer' ? P.leafDark : b.pick([P.leaf, tint(P.leaf, -0.05)]) });
       b.collider(0.8, 0.8, { at: [x, 0, z] });
     }
     stump(b, [5.2, 0, -8.6], 0.36, 0.6);

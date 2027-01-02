@@ -1,4 +1,5 @@
 import { P, lamp, mix, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { flatOpening, letters, raise, roundedRect, type Pt } from './shared';
 
 // Plan (front at +Z, on the main street): the arena's big box set back behind a street front of
@@ -250,7 +251,7 @@ export const arena: BuildingDef = {
 
     // ------------------------------------------------ the sidewalk, street trees and lamps
     b.box(AX * 2 + 3.0, 0.1, 25 - ZS, tint(P.paving, 0.03), { at: [0, 0, (25 + ZS) / 2], jitter: false });
-    for (const x of [-25, -9.5, 4, 18]) b.tree(7, { at: [x, 0.1, 23.6], kind: 'poplar' });
+    for (const x of [-25, -9.5, 4, 18]) shadeTree(b, 7, { at: [x, 0.1, 23.6], kind: 'poplar' });
     for (const x of [-17, 10]) lamp(b, 'modern', [x, 0.1, 24.5], Math.PI);
 
     // ------------------------------------------------ walk collisions

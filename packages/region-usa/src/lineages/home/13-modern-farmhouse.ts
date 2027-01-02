@@ -1,4 +1,5 @@
 import { P, car, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { battens, pave, pitched, sash, shrub, xFace } from './shared';
 
 export const modernFarmhouse: BuildingDef = {
@@ -143,6 +144,6 @@ export const modernFarmhouse: BuildingDef = {
 
     // planting: ornamental grasses along the porch, a young tree in the front lawn
     for (const x of [-4.6, -3.6, -2.6, -0.6, 0.4]) shrub(b, [m * x, 0, zf + pd + 0.5], 0.32, b.chance(0.5) ? P.grassDry : P.hedge);
-    b.tree(b.range(4.0, 4.6), { at: [m * 5.6, 0, 8.0], kind: 'round', color: P.leaf });
+    shadeTree(b, b.range(4.0, 4.6), { at: [m * 5.6, 0, 8.0], kind: 'round', color: P.leaf });
   },
 };

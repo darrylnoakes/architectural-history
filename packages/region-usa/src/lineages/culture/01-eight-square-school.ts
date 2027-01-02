@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { railFence } from './shared';
 
 const R = 4.6; // circumradius of the octagon
@@ -126,8 +127,8 @@ export const eightSquareSchool: BuildingDef = {
     });
 
     // ------------------------------------------------ shade trees
-    b.tree(9.5, { at: [-7.8, 0, 6.5] });
-    b.tree(8, { at: [8.4, 0, -3.2] });
+    shadeTree(b, 9.5, { at: [-7.8, 0, 6.5] });
+    shadeTree(b, 8, { at: [8.4, 0, -3.2] });
 
     // ------------------------------------------------ walk collisions: the school and the privy; the yard is open
     b.collider(AP * 2, AP * 2);

@@ -1,4 +1,5 @@
 import { P, tint, mix, spread, facingAngle, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { archWindow, onion, slavicCross } from './shared';
 
 const W = 12.0; // nave width
@@ -136,8 +137,8 @@ export const onionDomedChurch: BuildingDef = {
       b.box(x1 - x0, 0.06, 0.06, P.castIron, { at: [(x0 + x1) / 2, 0.15, 17.2], jitter: false });
       for (let x = x0; x <= x1 + 0.01; x += 0.7) b.box(0.05, 1.2, 0.05, P.castIron, { at: [x, 0, 17.2], jitter: false });
     }
-    b.tree(9, { at: [-9.6, 0, 12.0], kind: 'round' });
-    b.tree(8, { at: [9.8, 0, -12.0], kind: 'round' });
+    shadeTree(b, 9, { at: [-9.6, 0, 12.0], kind: 'round' });
+    shadeTree(b, 8, { at: [9.8, 0, -12.0], kind: 'round' });
 
     b.collider(W + 0.8, L + 0.4, { at: [0, 0, ZC] });
     b.collider(TX * 2 + TW + 0.4, TW + 0.4, { at: [0, 0, TZ] });

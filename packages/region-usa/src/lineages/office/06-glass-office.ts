@@ -1,4 +1,5 @@
 import { P, mix, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { HZ, Soup, Face, bays, patch, rects, ribs, streetTree } from './shared';
 
 // a glass box on the street front (+Z), a brick-clad core on its east side, a planted roof
@@ -117,7 +118,7 @@ export const glassOffice: BuildingDef = {
     S.box(fin, X0 + 0.1, X1, top + 1.25, top + 1.32, Z1 - 0.15, Z1 - 0.05, []);
     for (const [x, z] of [[-8.6, Z1 - 1.4], [-3.0, Z1 - 2.4], [3.4, Z1 - 1.4]] as [number, number][]) {
       b.box(1.6, 0.6, 1.6, P.concreteDark, { at: [x, top + 0.15, z] });
-      b.tree(3.0, { kind: 'round', at: [x, top + 0.75, z] });
+      shadeTree(b, 3.0, { kind: 'round', at: [x, top + 0.75, z] });
     }
     // grasses in long planters on the main roof, and the plant behind a screen
     for (const z of [Z0 + 2.5, Z0 + 6.0]) S.box(P.hedge, X0 + 1.5, X0 + 9, ROOF + 0.35, ROOF + 0.75, z - 0.5, z + 0.5, ['bottom']);

@@ -54,16 +54,16 @@ export const plots: Plot[] = [
   // ================================================================ the river
   // the ford, the ferry, the covered bridge and the steel bridge of 1896, all where the path crosses
   { id: 'crossing', lineage: 'crossing', x: 0, z: 116, rotY: S, seed: 11, hero: true, skip: ['railroad-bridge', 'highway-bridge'], keep: 'steel-bridge' },
-  { id: 'railroad-bridge', lineage: 'crossing', x: -250, z: 116, rotY: S, seed: 12, since: 1903, keep: 'railroad-bridge' },
-  { id: 'highway-bridge', lineage: 'crossing', x: 345, z: 116, rotY: S, seed: 13, since: 1958 },
+  { id: 'railroad-bridge', lineage: 'crossing', x: -250, z: 127, rotY: S, seed: 12, since: 1903, keep: 'railroad-bridge' },
+  { id: 'highway-bridge', lineage: 'crossing', x: 680, z: 270, rotY: S, seed: 13, since: 1958 },
 
   // the fishing place, then the mill, the waterworks and the iron furnace, on the bank below Front Street
   { id: 'works', lineage: 'works', x: 40, z: 91, rotY: N, seed: 14, hero: true, skip: ['silk-mill', 'blast-furnaces', 'daylight-factory', 'steel-stacks', 'fulfilment-center'] },
   { id: 'silk-mill', lineage: 'works', x: 150, z: 91, rotY: N, seed: 15, since: 1886, keep: 'silk-mill' },
-  { id: 'daylight-factory', lineage: 'works', x: 250, z: 91, rotY: N, seed: 16, since: 1917, keep: 'daylight-factory' },
+  { id: 'daylight-factory', lineage: 'works', x: 250, z: 93.5, rotY: N, seed: 16, since: 1917, keep: 'daylight-factory' },
   // the steel works south of the tracks: cold from 1995, a monument from 2011
   { id: 'blast-furnaces', lineage: 'works', x: 150, z: 232, rotY: N, seed: 17, since: 1907, skip: ['daylight-factory', 'fulfilment-center'] },
-  { id: 'fulfilment-center', lineage: 'works', x: -390, z: -58, rotY: S, seed: 18, since: 2016 },
+  { id: 'fulfilment-center', lineage: 'works', x: -164, z: -777, rotY: S, seed: 18, since: 2016 },
 
   // the canal lock, where the canal comes back to the river
   { id: 'canal-lock', lineage: 'depot', x: -110, z: 90, rotY: N, seed: 19, since: 1829, keep: 'canal-lock' },
@@ -93,7 +93,7 @@ export const plots: Plot[] = [
   { id: 'gothic-church', lineage: 'church', x: -195, z: 25.5, rotY: N, seed: 35, since: 1867, keep: 'gothic-revival-church' },
   { id: 'onion-domed-church', lineage: 'church', x: -82.5, z: 145.5, rotY: W, seed: 36, since: 1906, keep: 'onion-domed-church' },
   { id: 'synagogue', lineage: 'church', x: 150, z: -190.5, rotY: N, seed: 37, since: 1959, keep: 'modern-synagogue' },
-  { id: 'megachurch', lineage: 'church', x: 395, z: -30.5, rotY: S, seed: 38, since: 1996 },
+  { id: 'megachurch', lineage: 'church', x: -457, z: -117, rotY: -0.353, seed: 38, since: 1996 },
 
   // ================================================================ banks and offices
   { id: 'bank-2', lineage: 'office', x: -85, z: 18.5, rotY: N, seed: 41, since: 1834, lag: 0.5, keep: 'victorian-bank' },
@@ -121,10 +121,10 @@ export const plots: Plot[] = [
   { id: 'turnpike-inn', lineage: 'tavern', x: -126, z: 17.5, rotY: N, seed: 55, since: 1815, until: RENEWAL, keep: 'turnpike-inn' },
   { id: 'railroad-hotel', lineage: 'tavern', x: -17.5, z: 181.5, rotY: E, seed: 56, since: 1873, keep: 'railroad-hotel' },
   { id: 'corner-saloon', lineage: 'tavern', x: 17.5, z: 146.5, rotY: S, seed: 57, since: 1895, skip: ['diner', 'motel', 'hamburger-stand'] },
-  { id: 'diner', lineage: 'tavern', x: 283, z: -17.5, rotY: S, seed: 58, since: 1941, keep: 'diner' },
-  { id: 'motel', lineage: 'tavern', x: 250, z: 22.5, rotY: N, seed: 59, since: 1956, keep: 'motel' },
+  { id: 'diner', lineage: 'tavern', x: 283, z: -25, rotY: S, seed: 58, since: 1941, keep: 'diner' },
+  { id: 'motel', lineage: 'tavern', x: 262, z: 30, rotY: N, seed: 59, since: 1956, keep: 'motel' },
   // (pulled down in 1984, like nearly all of its kind: the stage's own `end` clears the plot)
-  { id: 'hamburger-stand', lineage: 'tavern', x: 312, z: -17.5, rotY: S, seed: 60, since: 1962, skip: ['brewpub'] },
+  { id: 'hamburger-stand', lineage: 'tavern', x: 312, z: -27, rotY: S, seed: 60, since: 1962, skip: ['brewpub'] },
 
   // ================================================================ leisure and learning
   { id: 'schoolhouse', lineage: 'culture', x: -64, z: -131.5, rotY: S, seed: 61, since: 1810, hero: true, keep: 'eight-square-school' },
@@ -133,17 +133,17 @@ export const plots: Plot[] = [
   { id: 'library', lineage: 'culture', x: -23.5, z: -138, rotY: E, seed: 64, since: 1904, keep: 'public-library' },
   { id: 'ballpark', lineage: 'culture', x: 160, z: -250, rotY: S, seed: 65, since: 1909, keep: 'ballpark' },
   { id: 'movie-palace', lineage: 'culture', x: 135, z: 23.5, rotY: N, seed: 66, since: 1927, keep: 'movie-palace' },
-  { id: 'drive-in', lineage: 'culture', x: 280, z: -68, rotY: S, seed: 67, since: 1948, keep: 'drive-in' },
+  { id: 'drive-in', lineage: 'culture', x: 362, z: 66, rotY: N, seed: 67, since: 1948, keep: 'drive-in' },
   { id: 'arena', lineage: 'culture', x: 170, z: -77, rotY: N, seed: 68, since: 2014 },
 
   // ================================================================ the railroad, the road and the air
   { id: 'depot', lineage: 'depot', x: 40, z: 190.5, rotY: N, seed: 69, since: 1855, hero: true, keep: 'victorian-station' },
-  { id: 'gas-station', lineage: 'depot', x: 245, z: -17.5, rotY: S, seed: 70, since: 1937, keep: 'gas-station' },
-  { id: 'airport-terminal', lineage: 'depot', x: 440, z: -195, rotY: S, seed: 71, since: 1950 },
+  { id: 'gas-station', lineage: 'depot', x: 245, z: -25, rotY: S, seed: 70, since: 1937, keep: 'gas-station' },
+  { id: 'airport-terminal', lineage: 'depot', x: -560, z: -230, rotY: S, seed: 71, since: 1950 },
 
   // ================================================================ shopping moves out
-  { id: 'shopping-center', lineage: 'mainstreet', x: 300, z: 23.5, rotY: N, seed: 72, since: 1957, keep: 'shopping-center' },
-  { id: 'shopping-mall', lineage: 'mainstreet', x: 400, z: 30.5, rotY: N, seed: 73, since: 1976, keep: 'shopping-mall' },
+  { id: 'shopping-center', lineage: 'mainstreet', x: 306, z: 32, rotY: N, seed: 72, since: 1957, keep: 'shopping-center' },
+  { id: 'shopping-mall', lineage: 'mainstreet', x: 330, z: -190, rotY: S, seed: 73, since: 1976, keep: 'shopping-mall' },
 
   // ================================================================ where the work was done from: rows
   // cabins, then alley houses, then the iron company's row, beside the works
@@ -154,7 +154,7 @@ export const plots: Plot[] = [
   { id: 'war-housing', lineage: 'row', x: -40, z: 248.5, rotY: S, seed: 79, since: 1918, keep: 'war-housing' },
   { id: 'war-housing-2', lineage: 'row', x: -70, z: 248.5, rotY: S, seed: 80, since: 1918, keep: 'war-housing' },
   { id: 'public-housing', lineage: 'row', x: -150, z: 248.5, rotY: S, seed: 81, since: 1939, keep: 'public-housing' },
-  { id: 'trailer-court', lineage: 'row', x: 290, z: 150.5, rotY: S, seed: 82, since: 1955, keep: 'trailer-court' },
+  { id: 'trailer-court', lineage: 'row', x: 285, z: 86, rotY: N, seed: 82, since: 1955, keep: 'trailer-court' },
   { id: 'garden-apartments', lineage: 'row', x: 260, z: -121.5, rotY: S, seed: 83, since: 1972, keep: 'garden-apartments' },
   { id: 'five-over-one', lineage: 'row', x: -76, z: 59, rotY: S, seed: 84, since: 2019 },
 
@@ -163,7 +163,7 @@ export const plots: Plot[] = [
   // the farm north of the town, sold in 1951 for a subdivision
   { id: 'farm-2', lineage: 'farm', x: 150, z: -360, rotY: S, seed: 86, since: 1745, lag: 0.4, until: 1951, keep: 'bank-barn-farm' },
   // (on the south side of the road west, square to it where it bends)
-  { id: 'dairy-farm', lineage: 'farm', x: -392, z: 13.5, rotY: N - 0.15, seed: 87, since: 1925 },
+  { id: 'dairy-farm', lineage: 'farm', x: -400, z: -18, rotY: N - 0.316, seed: 87, since: 1925 },
 
   // ================================================================ the family home
   // --- Main Street, by the square
@@ -226,8 +226,8 @@ export const plots: Plot[] = [
   { id: 'split-4', lineage: 'home', x: 20, z: -417.5, rotY: S, seed: 255, since: 1966, lag: 0.2, keep: 'split-level' },
   { id: 'split-5', lineage: 'home', x: 44, z: -417.5, rotY: S, seed: 256, since: 1966, lag: 0.6, keep: 'split-level' },
   // --- Orchard Lane: the big houses of the 1990s, and two of the 2010s
-  { id: 'mcmansion-1', lineage: 'home', x: -40, z: -377.5, rotY: S, seed: 257, since: 1998, keep: 'mcmansion' },
-  { id: 'mcmansion-2', lineage: 'home', x: -64, z: -377.5, rotY: S, seed: 258, since: 1998, lag: 0.3, keep: 'mcmansion' },
+  { id: 'mcmansion-1', lineage: 'home', x: -40, z: -379.5, rotY: S, seed: 257, since: 1998, keep: 'mcmansion' },
+  { id: 'mcmansion-2', lineage: 'home', x: -64, z: -379.5, rotY: S, seed: 258, since: 1998, lag: 0.3, keep: 'mcmansion' },
   { id: 'mcmansion-3', lineage: 'home', x: -40, z: -346.5, rotY: N, seed: 259, since: 1998, lag: 0.5, keep: 'mcmansion' },
   { id: 'mcmansion-4', lineage: 'home', x: -64, z: -346.5, rotY: N, seed: 260, since: 1998, lag: 0.7, keep: 'mcmansion' },
   { id: 'farmhouse-1', lineage: 'home', x: -88, z: -346.5, rotY: N, seed: 261, since: 2018 },
@@ -312,7 +312,7 @@ plots.push(
     [178, -123.5, S, 1890, 'queen-anne-house', 0.7],
     [196, -123.5, S, 1911, 'foursquare', 0.2],
     [200.5, -64, E, 1890, 'queen-anne-house', 0.5, RENEWAL + 1],
-    [196, 15.5, N, 1868, 'italianate-house', 0.8],
+    [196, 15, N, 1868, 'italianate-house', 0.8],
   ]),
   ...lots('walnut-west', 'home', [
     [-124, -123.5, S, 1868, 'italianate-house', 0.3],

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { P, facingAngle, mix, spread, tint, type Builder, type Facing, type Opts } from '@ah/kit';
+import { shadeTree as thinTree } from '../../thin';
 
 /*
  * Local helpers for the courthouse lineage (this lineage's shared.ts), and THE COUNTY COURTHOUSE OF 1839 that its enlargement
@@ -298,7 +299,7 @@ export function flagpole(b: Builder, at: V3, pole: number, o?: { w?: number; h?:
 
 /** A deciduous street tree (a maple or an elm) on a short trunk. */
 export function shadeTree(b: Builder, x: number, z: number, h: number): void {
-  b.tree(h, { kind: 'round', at: [x, 0, z] });
+  thinTree(b, h, { kind: 'round', at: [x, 0, z] });
 }
 
 // ------------------------------------------------------------------ THE COURTHOUSE OF 1839 (kept in 1871)

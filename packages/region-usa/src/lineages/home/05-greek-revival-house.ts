@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { courses, garden, pave, picket, pitched, sash, xFace } from './shared';
 
 export const greekRevivalHouse: BuildingDef = {
@@ -124,7 +125,7 @@ export const greekRevivalHouse: BuildingDef = {
     b.shed(1.3, 1.3, 0.3, roof, { at: [-m * 5.8, 2.1, -8.8], high: '-z' });
     b.panel(0.6, 1.8, tint(P.oakSilver, -0.18), { at: [-m * 5.8, 0, -8.25], facing: '+z' });
     garden(b, -m * 5.6, -4.0, 2.8, 4.0, { rows: 4 });
-    b.tree(b.range(6.4, 7.0), { at: [m * 5.5, 0, -7.4], kind: 'round' });
-    b.tree(b.range(1.2, 1.6), { at: [m * 3.4, 0, 5.0], kind: 'bush', color: P.hedge });
+    shadeTree(b, b.range(6.4, 7.0), { at: [m * 5.5, 0, -7.4], kind: 'round' });
+    shadeTree(b, b.range(1.2, 1.6), { at: [m * 3.4, 0, 5.0], kind: 'bush', color: P.hedge });
   },
 };

@@ -1,4 +1,5 @@
 import { P, tint, mix, spread, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { headstone, railings } from './shared';
 
 const W = 13.6; // width (X)
@@ -144,8 +145,8 @@ export const steepledChurch: BuildingDef = {
       b.pyramid(0.6, 0.6, 0.3, tint(P.limestone, -0.05), { at: [s * 1.6, 1.6, 18.8] });
     }
     b.box(3.0, 0.03, 18.8 - TZ - TW / 2 - 1.2, P.paving, { at: [0, 0, (18.8 + TZ + TW / 2 + 1.2) / 2], jitter: false });
-    b.tree(10, { at: [-7.6, 0, 15.6], kind: 'round' });
-    b.tree(9, { at: [8.0, 0, -18.0], kind: 'round' });
+    shadeTree(b, 10, { at: [-7.6, 0, 15.6], kind: 'round' });
+    shadeTree(b, 9, { at: [8.0, 0, -18.0], kind: 'round' });
 
     b.collider(W + 0.6, L + 0.6, { at: [0, 0, ZC] });
     b.collider(TW + 0.4, TW + 0.4, { at: [0, 0, TZ] });

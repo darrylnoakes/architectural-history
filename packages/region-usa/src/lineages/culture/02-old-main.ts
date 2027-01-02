@@ -1,4 +1,5 @@
 import { P, mix, tint, type BuildingDef, type Facing } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { faceAngle, flatOpening, slopeBand } from './shared';
 
 // Plan (front at +Z): a long hall between two end pavilions, a tower in the middle of the front.
@@ -225,9 +226,9 @@ export const oldMain: BuildingDef = {
     // ------------------------------------------------ the lawn and the walk up to the door
     b.box(38, 0.04, 9, P.grass, { at: [0, 0, 13], jitter: false });
     b.box(3.2, 0.06, 8.6, P.gravel, { at: [0, 0, 13.6], jitter: false });
-    b.tree(10, { at: [-13, 0, 13.5] });
-    b.tree(9, { at: [12.5, 0, 14.5] });
-    b.tree(11, { at: [-17.5, 0, -12], kind: 'conifer' });
+    shadeTree(b, 10, { at: [-13, 0, 13.5] });
+    shadeTree(b, 9, { at: [12.5, 0, 14.5] });
+    shadeTree(b, 11, { at: [-17.5, 0, -12], kind: 'conifer' });
 
     // ------------------------------------------------ walk collisions
     b.collider(HX * 2, HZ * 2);
