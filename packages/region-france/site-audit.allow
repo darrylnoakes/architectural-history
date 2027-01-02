@@ -3,18 +3,12 @@
 
 # ---- the gates of the outer wall, each on a plot across its road
 plot/street | porte-* | *-porte | 96 | the gate stands across its road: the road runs through the Gaulish gate tower and then through the middle passage of the Roman arch
-plot/street | porte-* | rue-de-la-porte-* | 100 | the gate stands across its street, a lane from 1200 on: it runs through the one passage and over the gate's own bridges
-plot/pavement | porte-* | rue-de-la-porte-* | 14 | the lane's pavements run up to the jambs of the gate and stop there; only the carriageway goes through the passage
+plot/street | porte-* | rue-de-la-porte-* | 110 | the gate stands across its street, a lane from 1200 on: it runs through the one passage and over the gate's own bridges
+plot/pavement | porte-* | rue-de-la-porte-* | 24 | the lane's pavements run up to the jambs of the gate and stop there; only the carriageway goes through the passage
 street/water | rue-de-la-porte-* | porte-* | 6 | the gate's own bridges over its ditch (4 m of timber, 4.3 m of brick from 1890) are a little narrower than a macadam or tarmac lane: the lane stops at the ditch and the bridge carries the road on
 
 # ---- the late Roman wall's west gate, on a plot across its street
 plot/street | porte-du-castrum | passage-ouest-du-castrum | 64 | the west gate of the late Roman wall stands across the street, which runs through its passage as a lane no wider than the arch
-
-# ---- the bridges
-plot/street | pont | cardo | 5 | the ford's stone ramp laps over the end of the track that leads down to it
-plot/street | pont | rue-de-paris | 5 | the ford's stone ramp laps over the end of the track that leads down to it
-plot/street | pont-suspendu | rue-du-pont-neuf* | 5 | the suspension bridge's towers and anchorages stand at the ends of its two approach streets, which run between them onto the deck
-plot/pavement | pont-suspendu | rue-du-pont-neuf* | 5 | the suspension bridge's towers stand on the pavements at the ends of its approach streets
 
 # ---- level crossings, each drawn with its floor, gates or barriers by a level-crossing prop
 rail/street | railway | new-paris-road | 46 | a level crossing since the line was built in 1849: gates and a keeper's cabin, then automatic half barriers
@@ -23,6 +17,52 @@ rail/street | railway | chemin-des-pres | 33 | a field lane's gated crossing, ma
 rail/street | railway | avenue-de-l-europe | 46 | the avenue of 1962 follows the field lane and keeps its level crossing, with automatic half barriers
 
 # ---- the walls where they meet the river
-wall/water | walls-philippian | river | 6 | the wall of 1200 ends on the river bank with its last tower standing in the edge of the water, so that nobody can walk round the end of the wall
-wall/water | walls-fortified | river | 6 | the same end towers, kept when the wall was strengthened in the fifteenth century
-wall/water | walls-vauban | river | 16 | the Vauban front ends on the river at both ends: its last bastion faces, and the mouths of its own ditch, stand in the edge of the water
+wall/water | walls-philippian | river | 8 | the wall of 1200 ends on the river bank with its last tower standing in the edge of the water, so that nobody can walk round the end of the wall
+wall/water | walls-fortified | river | 8 | the same end towers, kept when the wall was strengthened in the fifteenth century
+wall/water | walls-vauban | river | 40 | the Vauban front ends on the river at both ends: its last bastion faces, and the mouths of its own ditch, stand in the edge of the water
+plot/water | porte-ouest | site:walls-vauban | 4 | the gate stands on the edge of the wall's own ditch
+street/water | route-ouest | river | 32 | the road from the west fords the brook until the stone bridge of the second century
+
+# ---- the railway and its viaduct
+rail/water | railway | river | 40 | the line crosses the river on its viaduct of 1849, drawn with the line
+scenery/street | goods-yard | rue-du-faubourg | 24 | the goods siding shares the level crossing of the faubourg's high street
+scenery/street | goods-yard | boulevard-de-la-gare | 6 | the yard's gravel runs out to the gate on the boulevard
+
+# ---- the by-pass of 1978
+scenery/water | rocade* | river | 340 | the by-pass crosses the river, the canal and the brook on its bridges
+scenery/water | rocade* | site:rocade* | 300 | the by-pass stands in its own cutting
+scenery/scenery | rocade* | rocade-traffic* | 110 | the cars on the by-pass
+scenery/street | rocade* | rue-de-l-industrie* | 190 | the street of the zone industrielle joins the crossing of 1978, and is an arm of the roundabout of 1986
+scenery/street | rocade* | avenue-de-l-esplanade-nord | 40 | the avenue ends on the stretch of the Flanders road that the junction rebuilt
+scenery/street | rocade* | impasse-des-erables | 4 | the turning place ends at the foot of the by-pass's bank
+
+# ---- buildings that are not on a street
+plot/no-street | zone-commerciale | | - | the boxes stand behind their own car park, as they do at the edge of every town
+plot/no-street | plateforme-logistique | | - | the warehouse stands behind its lorry yard
+plot/slope | intendance | | 2.4 | the house fills only the east half of its plot, and that half is levelled
+plot/slope | prefecture | | 4 | the house fills only the east half of its plot, and that half is levelled
+scenery/street | street-paving* | * | - | the paving of the old streets from wall to wall, under the carriageway
+scenery/scenery | houses* | street-paving* | 11 | front steps and the lean of the oldest houses over the edge of the paving
+plot/scenery | atelier | street-paving* | 18 | the workshop's yard opens on the paved lane
+scenery/street | rocade* | rue-du-raccord | 12 | the lane joins the road to Paris where the by-pass begins
+plot/slope | relais-nord | | 2 | one corner of the plot is at the top of the bank behind the next house
+plot/slope | maison-11 | | 2 | the row goes down the end of the terrace in steps, and the plot's edge is at the step
+plot/scenery | zi-4 | rocade* | 6 | the verge of the roundabout's arm runs along the edge of the works' yard
+plot/scenery | intendance | street-paving* | 18 | the forecourt opens on the rue Royale
+
+# ---- houses on the slopes of the terrace and the valley side: each stands on its own levelled yard, at the height of its
+# street within 1.2 m, and the ground steps at the plot's edge, to the next yard or to the pavement of a side street
+plot/slope | hotel-5 | | 3 | its garden stands above the rue des Fossés and below the rue du Marché
+plot/slope | maison-12 | | 2 | the side street goes down the end of the terrace past its gable
+plot/slope | villa-av-1 | | 3 | the avenue climbs the valley side, and each garden is a step above the last
+plot/slope | villa-av-2 | | 3 | the avenue climbs the valley side, and each garden is a step above the last
+plot/slope | maison-av-5 | | 2 | the same
+plot/slope | maison-jardins-1 | | 2 | the same, on the rue des Jardins
+plot/slope | maison-jardins-5 | | 2 | the same, on the rue des Jardins
+plot/slope | pavillon-23 | | 2 | the same, in the lotissements
+plot/slope | porte-nord | | 1 | the gate stands where the street begins to climb out of the valley
+
+plot/pavement | pont-suspendu | rue-du-pont-neuf* | 4 | the blocks that anchor the cables stand on the pavement, either side of the carriageway
+plot/street | pont-suspendu | rue-du-pont-neuf* | 4 | the same blocks, at the edge of the carriageway, which is wider than the deck
+plot/street | pont | grande-rue-sud | 6 | the track runs down into the ford
+plot/street | pont | old-paris-road | 6 | the track runs down into the ford

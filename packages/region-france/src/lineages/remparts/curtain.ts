@@ -57,14 +57,14 @@ function grid(a: number, c: number, step: number, off = 0, margin = 0.15): numbe
 }
 
 /**
- * The outline of a ditch turning a corner: a quarter ring between radii r0 and r1 in the corner's
- * outer quadrant (+X, +Z). Its two straight ends join the stretches either side, so dig it with
- * `open: ringEnds(n)`.
+ * The outline of a ditch turning a corner: part of a ring between radii r0 and r1, from the corner's +Z
+ * round by `turn` (a quarter turn to +X if not given). Its two straight ends join the stretches either
+ * side, so dig it with `open: ringEnds(n)`.
  */
-export function quarterRing(r0: number, r1: number, n = 6): XY[] {
+export function quarterRing(r0: number, r1: number, n = 6, turn = Math.PI / 2): XY[] {
   const pts: XY[] = [];
-  for (let i = 0; i <= n; i++) pts.push([Math.sin((Math.PI / 2) * (i / n)) * r0, Math.cos((Math.PI / 2) * (i / n)) * r0]);
-  for (let i = n; i >= 0; i--) pts.push([Math.sin((Math.PI / 2) * (i / n)) * r1, Math.cos((Math.PI / 2) * (i / n)) * r1]);
+  for (let i = 0; i <= n; i++) pts.push([Math.sin(turn * (i / n)) * r0, Math.cos(turn * (i / n)) * r0]);
+  for (let i = n; i >= 0; i--) pts.push([Math.sin(turn * (i / n)) * r1, Math.cos(turn * (i / n)) * r1]);
   return pts;
 }
 
@@ -132,24 +132,24 @@ export function gaulishStretch(b: Builder, x0: number, x1: number, o?: { ditch?:
   }
 }
 
-function gaulishCorner(b: Builder): void {
+function gaulishCorner(b: Builder, turn: number): void {
   const c = WALL_COLOURS.gaulish;
   const { face, h, ditch } = GAULISH;
-  const q = { segs: 5, start: 0, sweep: Math.PI / 2, ...NJ };
+  const q = { segs: 5, start: 0, sweep: turn, ...NJ };
   // the face swept round the outer quadrant, the core top inside it, the breastwork and the ditch
   b.lathe([[face, 0], [face, h]], c.stone, q);
   b.lathe([[0.001, h], [face, h]], c.earth, q);
   b.lathe([[face - 0.25, h], [face - 0.25, h + 1.15]], c.wattle, q);
-  b.dig(quarterRing(ditch[0], ditch[1]), GAULISH.depth, { slope: GAULISH.slope, color: c.ditch, open: ringEnds() });
+  b.dig(quarterRing(ditch[0], ditch[1], 6, turn), GAULISH.depth, { slope: GAULISH.slope, color: c.ditch, open: ringEnds() });
   b.lathe([[ditch[1], 0], [ditch[1] + 0.3, 0.45], [ditch[1] + 0.75, 0.4], [ditch[1] + 0.8, 0]], c.grass, q);
   // beam ends on the curve
   for (const [i, y] of GAULISH.rows.entries()) {
-    const a = i % 2 ? Math.PI / 4 : Math.PI / 8;
-    for (const t of i % 2 ? [a] : [a, Math.PI / 2 - a]) {
+    const a = i % 2 ? turn / 2 : turn / 4;
+    for (const t of i % 2 ? [a] : [a, turn - a]) {
       b.panel(0.26, 0.26, c.beam, { at: [Math.sin(t) * face, y, Math.cos(t) * face], facing: t, depth: 0.02 });
     }
   }
-  b.box(0.2, 1.45, 0.2, c.timber, { at: [(face - 0.25) * 0.71, h, (face - 0.25) * 0.71], ...NJ });
+  b.box(0.2, 1.45, 0.2, c.timber, { at: [(face - 0.25) * Math.sin(turn / 2), h, (face - 0.25) * Math.cos(turn / 2)], ...NJ });
 }
 
 /**
@@ -388,23 +388,24 @@ export function philipTower(b: Builder, x: number, z: number, r: number, h: numb
 }
 
 /**
- * The outline of a ditch filling a corner's outer quadrant out to radius r: a quarter disc whose two
- * straight sides join the stretches either side (dig it with `open: fanEnds(n)`). Used where the
- * stretches' ditches start right at the corner's origin or inside it.
+ * The outline of a ditch filling the outside of a corner out to radius r: part of a disc (a quarter if
+ * `turn` is not given) whose two straight sides join the stretches either side (dig it with
+ * `open: fanEnds(n)`). Used where the stretches' ditches start right at the corner's origin or inside it.
  */
-export function quarterFan(r: number, n = 6): XY[] {
+export function quarterFan(r: number, n = 6, turn = Math.PI / 2): XY[] {
   const pts: XY[] = [[0, 0]];
-  for (let i = 0; i <= n; i++) pts.push([Math.sin((Math.PI / 2) * (i / n)) * r, Math.cos((Math.PI / 2) * (i / n)) * r]);
+  for (let i = 0; i <= n; i++) pts.push([Math.sin(turn * (i / n)) * r, Math.cos(turn * (i / n)) * r]);
   return pts;
 }
 
 /** The two open sides of a `quarterFan(r, n)` outline. */
 export const fanEnds = (n = 6): number[] => [0, n + 1];
 
-function philipCorner(b: Builder, late: boolean): void {
+function philipCorner(b: Builder, late: boolean, turn: number): void {
   const { ditch } = WALL_COLOURS.philippian;
-  philipTower(b, -2.0, -2.0, 4.1, 13.0, { roof: late, guns: late, loops: [-0.2, 0.78, 1.77] });
-  b.dig(quarterFan(PHILIP.ditch[1]), PHILIP.depth, { slope: PHILIP.slope, color: ditch, open: fanEnds() });
+  const m = turn / 2;
+  philipTower(b, -2.83 * Math.sin(m), -2.83 * Math.cos(m), 4.1, 13.0, { roof: late, guns: late, loops: [m - 0.98, m, m + 0.98] });
+  b.dig(quarterFan(PHILIP.ditch[1], 6, turn), PHILIP.depth, { slope: PHILIP.slope, color: ditch, open: fanEnds() });
 }
 
 function philipTerminal(b: Builder, late: boolean, sx: number): void {
@@ -456,8 +457,6 @@ function faceLine(p: XY, q: XY, w: number): { n: XY; c: number } {
 }
 const zOn = (l: { n: XY; c: number }, x: number): number => (l.c - l.n[0] * x) / l.n[1];
 const xOn = (l: { n: XY; c: number }, z: number): number => (l.c - l.n[1] * z) / l.n[0];
-/** Where the line meets the diagonal x = z (a corner's line of symmetry). */
-const dOn = (l: { n: XY; c: number }): number => l.c / (l.n[0] + l.n[1]);
 
 // a bastion's left face (centred on x = 0), and the counterscarp line W in front of it
 const BASTION_FACE: [XY, XY] = [[-VAUBAN.G, VAUBAN.SH], [0, VAUBAN.SH + VAUBAN.K * VAUBAN.G]];
@@ -496,7 +495,7 @@ function bastionCentres(x0: number, x1: number): number[] {
     return Array.from({ length: n }, (_, i) => -PLOT_C - ((n - 1 - i) * L) / n);
   }
   const L = x1 - x0;
-  if (L < 60) return [];
+  if (L < 100) return [];
   const n = Math.max(1, Math.round(L / spacing));
   return Array.from({ length: n }, (_, i) => x0 + ((i + 0.5) * L) / n);
 }
@@ -780,22 +779,33 @@ function vaubanStretch(b: Builder, x0: number, x1: number, o?: { ravelins?: bool
   vaubanDitch(b, trace, line, gateLo ? x0 - 2 : x0, gateHi && !o?.surviving ? x1 + 2 : x1, !closeLo, !closeHi);
 }
 
-function vaubanCorner(b: Builder): void {
-  const { CF, SH, top, G, S, depth: D, behind, W, cw } = VAUBAN;
+/** The bastion at a corner. The second stretch leaves the corner turned by `turn` from the first; the piece is the same on both sides of the line between them. */
+function vaubanCorner(b: Builder, turn: number): void {
+  const { CF, SH, top, G, depth: D, behind, W, cw } = VAUBAN;
   const { grass, ditch } = WALL_COLOURS.vauban;
-  scarpRuns(b, [[-G, CF], [-G, SH], [S, S], [SH, -G], [CF, -G]], -1e9, 1e9);
+  const [s, c, sm, cm] = [Math.sin(turn), Math.cos(turn), Math.sin(turn / 2), Math.cos(turn / 2)];
+  /** A point of the second arm, `u` metres along it from the corner and `v` outside it. */
+  const arm = (u: number, v: number): XY => [u * c + v * s, -u * s + v * c];
+  /** Where the line z = z0 + slope·x meets the line between the two arms. */
+  const mid = (z0: number, slope: number): XY => {
+    const t = z0 / (cm - slope * sm);
+    return [sm * t, cm * t];
+  };
+  const slope = (CORNER_FACE[1][1] - CORNER_FACE[0][1]) / (CORNER_FACE[1][0] - CORNER_FACE[0][0]);
+  const tip = mid(ZS, slope);
+  const inward = (p: XY, d: number): XY => [p[0] - sm * d, p[1] - cm * d];
+  scarpRuns(b, [[-G, CF], [-G, SH], tip, arm(G, SH), arm(G, CF)], -1e9, 1e9);
   // the fill, taking in the inner angle of the two stretches' terrepleins
-  slab(b, [[-G + 1, -1.5], [-G + 1, SH - 0.4], [S - 2.2, S - 2.2], [SH - 0.4, -G + 1], [-1.5, -G + 1], [-1.5, -6], [-6, -6], [-6, -1.5]], -D, top, grass);
-  guerite(b, S - 0.6, 6.3, S - 0.6, Math.PI / 4);
+  const k = Math.tan(turn / 2);
+  slab(b, [[-G + 1, -1.5], [-G + 1, SH - 0.4], inward(tip, 2.6), arm(G - 1, SH - 0.4), arm(G - 1, -1.5), arm(6 * k + 0.05, -6), [-6 * k - 0.05, -6]], -D, top, grass);
+  const g = inward(tip, 0.85);
+  guerite(b, g[0], 6.3, g[1], turn / 2);
   // the counterscarp round the salient
-  const dc = dOn(CORNER_CS);
-  counterscarpWorks(b, [[0, ZC], [dc, dc], [ZC, 0]], -1e9, 1e9);
-  // the ditch in the outer quadrant; the stretches dig the rest up to the origin
-  const inn = faceLine(...CORNER_FACE, -behind);
-  const out = faceLine(...CORNER_FACE, W + cw);
-  const zi = zOn(inn, 0);
-  const zo = zOn(out, 0);
-  b.dig([[0, zi], [0, zo], [dOn(out), dOn(out)], [zo, 0], [zi, 0], [dOn(inn), dOn(inn)]], D, { slope: behind, color: ditch, open: [0, 3] });
+  counterscarpWorks(b, [[0, ZC], mid(ZC, CSLOPE), arm(0, ZC)], -1e9, 1e9);
+  // the ditch outside the corner; the stretches dig the rest up to the origin
+  const zi = zOn(faceLine(...CORNER_FACE, -behind), 0);
+  const zo = zOn(faceLine(...CORNER_FACE, W + cw), 0);
+  b.dig([[0, zi], [0, zo], mid(zo, CSLOPE), arm(0, zo), arm(0, zi), mid(zi, slope)], D, { slope: behind, color: ditch, open: [0, 3] });
 }
 
 /**
@@ -848,23 +858,23 @@ export function curtain(b: Builder, stage: WallStage, x0: number, x1: number, o?
 }
 
 /**
- * A corner piece centred on the origin, where a stretch arriving along -X (its outside to +Z) meets a
- * stretch arriving along -Z (its outside to +X): the outside of the corner is the +X, +Z quadrant.
- * Both stretches should run up to the origin.
+ * A corner piece centred on the origin, where a stretch arriving along -X (its outside to +Z) meets the
+ * next one, whose own frame is turned by `turn` from it (a quarter turn if not given: a stretch arriving
+ * along -Z, its outside to +X). Both stretches should run up to the origin.
  */
-export function corner(b: Builder, stage: WallStage): void {
+export function corner(b: Builder, stage: WallStage, turn = Math.PI / 2): void {
   switch (stage) {
     case 'gaulish':
-      return gaulishCorner(b);
+      return gaulishCorner(b, turn);
     case 'castrum':
       return castrumTower(b, 1.2, 1.2, 3.5, 12.6, { windows: [-0.3, Math.PI / 4, Math.PI / 2 + 0.3] });
     case 'philippian':
-      return philipCorner(b, false);
+      return philipCorner(b, false, turn);
     case 'fortified':
-      return philipCorner(b, true);
+      return philipCorner(b, true, turn);
     case 'vauban':
     case 'vauban-surviving':
-      return vaubanCorner(b);
+      return vaubanCorner(b, turn);
   }
 }
 

@@ -102,13 +102,14 @@ export function mansard(
   const half = d / 2;
   const ov = o.ov ?? 0.12;
   const [x0, y0, z0] = o.at;
+  // (a hair short of the gable walls, whose faces are in the same plane)
   b.extrude(
     [[-half - ov, 0], [half + ov, 0], [half - inset, hLow], [-half + inset, hLow]],
-    w,
+    w - 0.06,
     low,
     { at: [x0, y0, z0], rotY: Math.PI / 2 },
   );
-  b.extrude([[-half + inset + 0.05, 0], [half - inset - 0.05, 0], [0, hUp]], w, up, { at: [x0, y0 + hLow, z0], rotY: Math.PI / 2 });
+  b.extrude([[-half + inset + 0.05, 0], [half - inset - 0.05, 0], [0, hUp]], w - 0.06, up, { at: [x0, y0 + hLow, z0], rotY: Math.PI / 2 });
   // the break between the slopes: a zinc or lead roll
   b.box(w, 0.08, 0.14, tint(up, 0.08), { at: [x0, y0 + hLow - 0.03, z0 + half - inset], jitter: false });
   b.box(w, 0.08, 0.14, tint(up, 0.08), { at: [x0, y0 + hLow - 0.03, z0 - half + inset], jitter: false });

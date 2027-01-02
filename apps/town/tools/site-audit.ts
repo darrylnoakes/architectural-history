@@ -396,7 +396,8 @@ function toStreet(x: number, z: number, year: number): number {
 
 /** The engine's woodland, as apps/town/src/world/scenery.ts scatters it (at its fullest count). */
 const trees: { k: number; score: number }[] = [];
-if (!process.env.NO_TREES) {
+// (a region that plants every tree itself, as a prop, lists no kinds and gets none from the engine)
+if (!process.env.NO_TREES && site.trees.length) {
   const rng = mulberry32(4242);
   const radii = region.plots.map((p) => {
     const lin = region.lineages.find((l) => l.id === p.lineage);

@@ -31,7 +31,7 @@ function hall(b: Builder, x: number, w: number, z0: number, z1: number, h: numbe
 /*
  * The plot is centred at world (60, -40) facing west: plot +Z is world west, plot +X world north, so
  * world x = 60 - z and world z = -40 + x. Behind its east end (z = WALL_Z, world x = 95) runs the east
- * side of the late Roman circuit (town-walls.ts), which the town draws until 380, the first two
+ * side of the late Roman circuit (town/circuit.ts), which the town draws until 380, the first two
  * cathedrals' models draw from then until 1050, and the town draws again until it comes down in 1200.
  */
 export const WALL_Z = -35;

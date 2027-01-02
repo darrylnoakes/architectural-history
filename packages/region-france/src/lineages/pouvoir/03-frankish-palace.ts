@@ -5,7 +5,7 @@ import { CASTRUM, curtain } from '../remparts/curtain';
 import { NJ, WALL_COLOURS, archPanel, ring } from '../remparts/shared';
 
 /*
- * The plot holds the north-west corner of the late Roman circuit (town-walls.ts), which the town draws
+ * The plot holds the north-west corner of the late Roman circuit (town/circuit.ts), which the town draws
  * until 600 and this model draws from then on, exactly on its line: the west wall along x = WX, the
  * north wall along z = WZ (3.5 m beyond the plot's back edge), and the round tower at the corner. The
  * plot is centred at world (-32, -73) facing south, so plot = world - (-32, -73).
