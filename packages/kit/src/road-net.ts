@@ -1060,6 +1060,19 @@ export class RoadNet {
     this.lit.flush(b, { jitter: false, shade: false, glow: true });
   }
 
+  /** Draw only what `fn` adds to the finished roads (lamps, signs), as a piece of its own that can have other years than they. */
+  drawExtra(b: Builder, fn: () => void): void {
+    this.settle();
+    const [later, lit] = [this.later, this.lit];
+    [this.later, this.lit] = [[], new Bags()];
+    fn();
+    const L = new Bags();
+    for (const f of this.later) f(L, b);
+    L.flush(b, { jitter: false, shade: false });
+    this.lit.flush(b, { jitter: false, shade: false, glow: true });
+    [this.later, this.lit] = [later, lit];
+  }
+
   private fine(w: Way, r: Range): Range {
     // (a bank is followed in steps short enough for the ground to change between them)
     const at: number[] = [];
@@ -1127,7 +1140,7 @@ export class RoadNet {
       if (t.edgeLines)
         for (const r of minus(all, [...w.noEdge[key], ...w.noLanes])) {
           if (!t.edgeDash) {
-            line(r, (s) => side * w.edge(side, s));
+            line(r, (s) => side * w.edge(side, s), 0.18, t.way === 'oneway' && side < 0 ? (t.inner ?? t.line) : t.line);
             continue;
           }
           const close = w.noEdge[key].map(([a, b]): Range => [Math.max(r[0], a - 150), Math.min(r[1], b + 150)]).filter(([a, b]) => b > a);
@@ -1143,8 +1156,8 @@ export class RoadNet {
         const off = (i - t.lanes / 2) * t.lane;
         const middle = t.way === 'single' && i * 2 === t.lanes;
         for (const r of minus(all, w.noLanes)) {
-          if (middle && t.centre === 'double') for (const k of [-0.16, 0.16]) line(r, () => off + k, 0.13);
-          else if (!middle || t.centre !== 'none') this.dashes(X, w, r, () => off, t.dash[0], t.dash[1]);
+          if (middle && t.centre === 'double') for (const k of [-0.16, 0.16]) line(r, () => off + k, 0.13, t.middle ?? t.line);
+          else if (!middle || t.centre !== 'none') this.dashes(middle && t.middle !== undefined ? L.of(t.middle) : X, w, r, () => off, t.dash[0], t.dash[1]);
         }
       }
     }

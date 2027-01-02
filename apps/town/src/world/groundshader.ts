@@ -50,6 +50,11 @@ export function groundMaterial(): GroundMaterial {
     uGrass: { value: [colour(), colour()] },
     uEarth: { value: [colour(), colour()] },
     uOpen: { value: new THREE.Vector2(0, 0) },
+    /** A box of land [x0, z0, x1, z1] laid out otherwise, and how. */
+    uPart: { value: [new THREE.Vector4(1, 1, 0, 0), new THREE.Vector4(1, 1, 0, 0)] },
+    uPartLayout: { value: [new THREE.Vector4(150, 2, 2, 0.5), new THREE.Vector4(150, 2, 2, 0.5)] },
+    uPartStyle: { value: [new THREE.Vector3(1, 0.5, 4), new THREE.Vector3(1, 0.5, 4)] },
+    uPartEdge: { value: [colour(), colour()] },
     uMapA: { value: blank as THREE.Texture },
     uMapB: { value: blank as THREE.Texture },
     uNoise: { value: noiseTexture() as THREE.Texture },
@@ -76,6 +81,10 @@ uniform vec3 uStyle[2];
 uniform vec3 uEdge[2];
 uniform vec3 uGrass[2];
 uniform vec3 uEarth[2];
+uniform vec4 uPart[2];
+uniform vec4 uPartLayout[2];
+uniform vec3 uPartStyle[2];
+uniform vec3 uPartEdge[2];
 uniform vec2 uOpen;
 uniform sampler2D uMapA;
 uniform sampler2D uMapB;
@@ -84,8 +93,10 @@ uniform vec3 uMapAt;
 ${FIELD_GLSL}
 /** The colour of the farmland of one of the two eras, as [x, z] lies in its pattern; px = metres to a dot of the screen. */
 vec3 fieldColour(int k, float px, float mottle) {
-  vec4 L = uLayout[k];
-  vec3 S = uStyle[k];
+  vec4 B = uPart[k];
+  bool part = vWorld.x > B.x && vWorld.y > B.y && vWorld.x < B.z && vWorld.y < B.w;
+  vec4 L = part ? uPartLayout[k] : uLayout[k];
+  vec3 S = part ? uPartStyle[k] : uStyle[k];
   vec4 f = fieldAt(vWorld, L);
   float n = float(uCount[k]);
   int i = min(uCount[k] - 1, int(f.x * f.x * n));
@@ -102,7 +113,7 @@ vec3 fieldColour(int k, float px, float mottle) {
   float half_ = S.x * 0.5;
   float soft = max(px * 0.75, 0.12);
   float edge = (1.0 - smoothstep(half_ - soft, half_ + soft, f.y)) * min(1.0, S.x / soft * 0.8);
-  return mix(c, uEdge[k], edge * 0.85);
+  return mix(c, part ? uPartEdge[k] : uEdge[k], edge * 0.85);
 }`,
       )
       .replace(
@@ -148,19 +159,31 @@ vec3 fieldColour(int k, float px, float mottle) {
       shift(u.uLayout.value);
       shift(u.uStyle.value);
       shift(u.uEdge.value);
+      shift(u.uPart.value);
+      shift(u.uPartLayout.value);
+      shift(u.uPartStyle.value);
+      shift(u.uPartEdge.value);
       shift(u.uGrass.value);
       shift(u.uEarth.value);
       u.uOpen.value.x = u.uOpen.value.y;
       const tones = defaultTones(era).slice(0, TONES);
       tones.forEach((t, i) => put(u.uTones.value[TONES + i], t));
       u.uCount.value[1] = tones.length;
-      const l = fieldLayout(era.env.fieldSize, field);
-      u.uLayout.value[1].set(l.block, l.across, l.along, l.wander);
-      const e = EDGE[field.edge ?? 'balk'];
-      // (small plots are not ploughed in lands and have no headland worth the name)
-      const small = l.block / Math.max(l.across, l.along) < 24;
-      u.uStyle.value[1].set(field.edge === 'none' ? 0 : (field.edgeWidth ?? (small ? e.width * 0.6 : e.width)), (field.furrows ?? 0.5) * (small ? 0.6 : 1), field.headland ?? (small ? 0 : 4));
-      put(u.uEdge.value[1], site.barren ? mix(e.color, era.env.fields, 0.3) : e.color);
+      const lay = (size: [number, number] | undefined, of: FieldStyle, layout: THREE.Vector4, style: THREE.Vector3, edge: THREE.Color) => {
+        const l = fieldLayout(size, of);
+        layout.set(l.block, l.across, l.along, l.wander);
+        const e = EDGE[of.edge ?? 'balk'];
+        // (small plots are not ploughed in lands and have no headland worth the name)
+        const small = l.block / Math.max(l.across, l.along) < 24;
+        style.set(of.edge === 'none' ? 0 : (of.edgeWidth ?? (small ? e.width * 0.6 : e.width)), (of.furrows ?? 0.5) * (small ? 0.6 : 1), of.headland ?? (small ? 0 : 4));
+        put(edge, site.barren ? mix(e.color, era.env.fields, 0.3) : e.color);
+      };
+      lay(era.env.fieldSize, field, u.uLayout.value[1], u.uStyle.value[1], u.uEdge.value[1]);
+      const part = era.env.fieldPart;
+      if (part) {
+        u.uPart.value[1].set(...part.within);
+        lay(part.fieldSize, { ...field, ...part.fieldStyle }, u.uPartLayout.value[1], u.uPartStyle.value[1], u.uPartEdge.value[1]);
+      } else u.uPart.value[1].set(1, 1, 0, 0);
       const o = openGround(era, ground, !!site.barren);
       put(u.uGrass.value[1], o.grass);
       put(u.uEarth.value[1], o.earth);

@@ -36,6 +36,11 @@ export interface BuildingDef {
    * card from that year on.
    */
   revisions?: { year: number; note: string }[];
+  /**
+   * Leave out the triangles of the model that nobody can see: what lies inside its solid boxes (`b.box`) or flat
+   * against them, and the undersides of what stands on the ground. Nothing else changes.
+   */
+  trim?: boolean;
   build(b: Builder): void;
 }
 
@@ -145,6 +150,8 @@ export interface Era {
   /** Hints for the landscape renderer. */
   env: {
     streets: StreetSurface;
+    /** Colour of the line painted down the middle of the streets, if not white. */
+    streetLine?: number;
     /** 0 = open farmland, 1 = wildwood. */
     treeCover: number;
     /** Ground colour inside the settlement. */
@@ -156,9 +163,11 @@ export interface Era {
     /**
      * Where the built-up ground lies, for a town that is not one round patch about the site's centre:
      * each entry is [x, z, radius] in world metres, and the ground is the settlement's inside any of
-     * them. `extent` still says how far out the farmland reaches.
+     * them. `extent` still says how far out the farmland reaches. A fourth number, 0..1, says how much
+     * of that ground is trodden or paved rather than grass, for the close-built middle of an old town
+     * (without it the grass shows through more and more towards the rim).
      */
-    built?: [number, number, number][];
+    built?: [number, number, number, number?][];
     /** Size of one field in the farmland, [width, length] in metres. Long thin cells read as strips. */
     fieldSize?: [number, number];
     /**
@@ -173,6 +182,10 @@ export interface Era {
     farmed?: number;
     /** How the fields are laid out and what parts one from the next. */
     fieldStyle?: FieldStyle;
+    /** Farmland inside a box [x0, z0, x1, z1] that is laid out otherwise than the rest: land enclosed before its neighbours. */
+    fieldPart?: { within: [number, number, number, number]; fieldSize?: [number, number]; fieldStyle?: FieldStyle };
+    /** Changes to the fields within the era, each from its own year on and in order: open fields laid out, or enclosed. */
+    fieldChanges?: ({ from: number } & Pick<Era['env'], 'fieldSize' | 'fieldTones' | 'fieldStyle' | 'fieldPart'>)[];
     /**
      * The ground between the buildings: the plots behind and beside them, trodden yards, verges and
      * the paths to the doors, painted from where the plots and the roads are. See `GroundStyle`.
@@ -259,6 +272,11 @@ export interface Plot {
    * way through the years that type was being built, so neighbours do not all rebuild in the same year.
    */
   lag?: number;
+  /**
+   * Years after the end of a type that is renewed when its time is up (`end.fate` 'renew') at which this plot is renewed
+   * (default 0, all plots in the one year). It spreads the rebuilding of a street over a generation.
+   */
+  late?: number;
   /**
    * Building id at which this plot stops rebuilding: the survivor that still stands in the modern town.
    * Only durable types (stages with no `end`) can be kept.
@@ -433,8 +451,12 @@ export interface Site {
   /**
    * How fertile the ground is at a point, 0..1 (1 everywhere if not given). Where it is 0 nothing is
    * farmed in any era and the open ground is `barren` instead of grass: the desert beside the Nile.
+   * `year` is the middle of the era being painted (not given when a question is about all ages), for
+   * land that is taken out of the plough, such as the ground inside a motorway junction.
    */
-  fertile?(x: number, z: number): number;
+  fertile?(x: number, z: number, year?: number): number;
+  /** The floor of woods the site plants itself: its color, and how much of it shows at a point (0..1) in the middle of an era. Nothing is farmed there. */
+  woodFloor?: { color: number; at(x: number, z: number, year: number): number };
   /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
   barren?: [number, number, number];
   roads: Road[];
@@ -455,14 +477,29 @@ export interface Site {
    * The area with earthworks (town ditches and the like): the ground is meshed finely enough there
    * to be dug into shape. Without it only the middle of the town is fine.
    */
-  detail?: { x0: number; z0: number; x1: number; z1: number };
+  detail?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    /** How much wider each cell of the land is than the last, away from this area (default 1.05). More makes the far land coarser and lighter to draw. */
+    grow?: number;
+  };
   /**
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
    * `step` is the size of the patch's cells in metres (1.5 if not given): a large patch whose digs
    * all have straight edges square to the axes can afford a coarser one.
    */
-  detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number }[];
+  detailPatches?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    step?: number;
+    /** Keep the cells fine only where x (and z) lies in one of these ranges, and `coarse` metres wide between them (default 14): for moats and ditches square to the axes with level ground between. */
+    fine?: { x: [number, number][]; z: [number, number][]; coarse?: number };
+  }[];
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];

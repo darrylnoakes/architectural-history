@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { P, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
+import { P, fieldsIn, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
 import { GroundMap } from './groundmap';
 import { groundMaterial } from './groundshader';
 import { riverCells, riverMesh, type RiverMesh } from './rivermesh';
@@ -74,8 +74,11 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   // grass, which the shader lays the fields over
   hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
   // barren ground (the desert): sand with patches of gravel, where the site says nothing grows
-  const fertile = land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z))) : 1;
+  const mid = (era.from + era.to) / 2;
+  const wood = land.site.woodFloor ? Math.min(1, Math.max(0, land.site.woodFloor.at(x, z, mid))) : 0;
+  const fertile = (land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z, mid))) : 1) * (1 - wood);
   const barren = land.site.barren;
+  if (wood > 0) c2.lerp(hex(land.site.woodFloor!.color, c4), wood * (0.7 + nz * 0.3));
   if (barren && fertile < 1) {
     hex(barren[0], c4);
     hex(barren[1], c3);
@@ -94,22 +97,26 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   if (barren && fertile < 1) c3.lerp(c4, 1 - fertile);
   let core = 0;
   let inTown = 0;
+  let bare = 0;
   if (env.built) {
-    for (const [bx, bz, e] of env.built) {
+    for (const [bx, bz, e, worn] of env.built) {
       const rb = Math.hypot(x - bx, z - bz);
       const t = 1 - smoothstep(e * 0.72, e * 1.08, rb + (nz - 0.5) * 34);
       if (t <= 0) continue;
       // (at its rim a patch is as faint as any patch gets, so the strongest of them changes smoothly)
       inTown = Math.max(inTown, t);
       core = Math.max(core, 0.3 + 0.45 * (1 - smoothstep(25, e, rb)));
+      if (worn) bare = Math.max(bare, worn * t);
     }
   } else {
     core = 0.3 + 0.45 * (1 - smoothstep(25, env.extent, r));
     inTown = 1 - smoothstep(env.extent * 0.72, env.extent * 1.08, r + (nz - 0.5) * 34);
   }
-  c3.lerp(c1, core);
+  c3.lerp(c1, Math.max(core, bare));
   over(out, c3, inTown);
-  out.open = inTown;
+  // (the shader's patches of grass, and the yards it paints round the plots, keep off ground that is worn bare)
+  out.open = inTown * (1 - bare);
+  out.plots = 1 - bare;
 
   // high ground is rougher and darker (in the desert it is bare rock)
   hex(0x7f9858, c1);
@@ -153,10 +160,10 @@ function riverBanks(land: Land, x: number, z: number, out: Paint) {
     const t = q.e / run;
     const inside = Math.max(0, q.inner);
     // (at the crest the turf begins at once; a slip-off slope grasses over little by little)
-    const bare = inside > 0.12 ? 1 - smoothstep(0.55, 1, t + (valueNoise(x * 0.21, z * 0.21) - 0.5) * 0.5) : 1 - smoothstep(0.8, 1, t);
+    const bare = inside > 0.12 ? 1 - smoothstep(0.55, 1, t + (valueNoise(x * 0.08, z * 0.08) - 0.5) * 0.45) : 1 - smoothstep(0.8, 1, t);
     hex(tone.earth, c1).lerp(hex(tone.bar, c3), smoothstep(0.1, 0.45, inside));
     if (mud > 0) c1.lerp(hex(tone.mudTone, c3), 1 - smoothstep(mud * 0.7, mud + 1, q.e));
-    c1.multiplyScalar(0.94 + 0.1 * valueNoise(x * 0.4, z * 0.4));
+    c1.multiplyScalar(0.95 + 0.08 * valueNoise(x * 0.12, z * 0.12));
     over(out, c1, bare * (q.course > 0 && q.half < 3 ? 0.75 : 1));
     out.plots = Math.min(out.plots, 1 - bare);
     return;
@@ -912,6 +919,17 @@ function evenLines(a: number, b: number, step: number): Float32Array {
   return Float32Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 }
 
+/** The same, but `step` apart only inside the given ranges and `coarse` elsewhere. */
+function mixedLines(a: number, b: number, step: number, fine: [number, number][], coarse: number): Float32Array {
+  const at = [...new Set([a, b, ...fine.flat().filter((v) => v > a + 0.5 && v < b - 0.5)])].sort((p, q) => p - q);
+  const out = [a];
+  for (let i = 0; i + 1 < at.length; i++) {
+    const mid = (at[i] + at[i + 1]) / 2;
+    out.push(...evenLines(at[i], at[i + 1], fine.some(([p, q]) => mid > p && mid < q) ? step : coarse).slice(1));
+  }
+  return Float32Array.from(out);
+}
+
 /** The land: relief, field patterns that change with the era, the river, and the streets. */
 export class Terrain {
   readonly group = new THREE.Group();
@@ -956,15 +974,17 @@ export class Terrain {
     const [cx, cz] = land.site.centre;
     // fine enough to shape a ditch where the site says there are earthworks, coarser elsewhere
     const d = land.site.detail;
-    const xs = d ? gridLines(cx, d.x0, d.x1, 1.5, 1.05) : gridLines(cx, cx - 110, cx + 110, 2, 1.035);
-    const zs = d ? gridLines(cz, d.z0, d.z1, 1.5, 1.05) : gridLines(cz, cz - 110, cz + 110, 2, 1.035);
+    const xs = d ? gridLines(cx, d.x0, d.x1, 1.5, d.grow ?? 1.05) : gridLines(cx, cx - 110, cx + 110, 2, 1.035);
+    const zs = d ? gridLines(cz, d.z0, d.z1, 1.5, d.grow ?? 1.05) : gridLines(cz, cz - 110, cz + 110, 2, 1.035);
     const main = new Sheet(land, xs, zs, this.groundMat);
     this.sheets.push(main);
     // earthworks beyond the fine part of the land get a fine sheet of their own, let into it
     for (const want of land.site.detailPatches ?? []) {
       const r = main.open(want);
       const step = want.step ?? 1.5;
-      this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, step), evenLines(r.z0, r.z1, step), this.groundMat, (x, z) => main.edgeHeight(x, z)));
+      const f = want.fine;
+      const lines = (a: number, b: number, at: [number, number][] | undefined) => (at ? mixedLines(a, b, step, at, f?.coarse ?? 14) : evenLines(a, b, step));
+      this.sheets.push(new Sheet(land, lines(r.x0, r.x1, f?.x), lines(r.z0, r.z1, f?.z), this.groundMat, (x, z) => main.edgeHeight(x, z)));
     }
     // the ground and the water along a river that winds are made of triangles of their own
     let river: RiverMesh | null = null;
@@ -1034,7 +1054,8 @@ export class Terrain {
    * only the digging has changed (a building with a pond or a ditch has come or gone), only the
    * ground round it is worked again, and only the streets that pass it.
    */
-  setEra(era: Era, year: number, instant: boolean) {
+  setEra(named: Era, year: number, instant: boolean) {
+    const era = fieldsIn(named, year);
     const squares = this.land.site.squares.filter((q) => (q.since ?? -Infinity) <= year).length;
     const own = this.land.site.streets?.surface;
     const lanes = this.land.roadsAt(year).map((r) => (own ? `${r.id}:${own(r.id, year) ?? ''}` : r.id)).join(',');
@@ -1114,6 +1135,7 @@ export class Terrain {
       this.roadGroup.remove(child);
     }
     const st = STREET_STYLES[era.env.streets];
+    this.lineMat.color.setHex(era.env.streetLine ?? 0xe9e6da, THREE.SRGBColorSpace);
     // (a street may have a surface of its own, before or after the rest: each surface is a sheet of its own colour)
     const surfaces = new Map<StreetStyle, { road: Strip; pave: Strip }>();
     const sheet = (s: StreetStyle) => {
