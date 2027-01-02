@@ -13,7 +13,8 @@ import { HALF } from './lineages/walls/shared';
  * the north-western stretch is left standing beside the north gate.
  */
 
-export const WALL = { west: -150, east: 146, north: -128, river: 81 };
+/** (The river is nearer where the walls come down to it than it is at the old bridge.) */
+export const WALL = { west: -150, east: 146, north: -128, river: 66 };
 
 const STAGES: WallStage[] = ['rampart', 'etruscan', 'roman', 'aurelian', 'communal', 'bastion'];
 /** The year each age's wall goes up: the same years as the stages of the gate lineage. */

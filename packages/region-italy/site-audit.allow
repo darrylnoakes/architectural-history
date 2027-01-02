@@ -34,10 +34,11 @@ street/water | decumanus-east-gate | gate-east | 9 | the road is carried over th
 # ---- the walls at the river
 # The bastioned circuit and its two river ends are one work drawn as two props: each one's scarp stands
 # on the lip of the ditch that the other digs to carry the same ditch on.
-wall/water | walls-bastion-river-ends | site:walls-bastion | 111 | the half-bastion that ends the wall on the river bank, and the brick wall that closes the cut end of the rampart beside it, rise from the ditch of the wall they end: one continuous ditch, dug by the two pieces
-wall/water | walls-bastion | site:walls-bastion-river-ends | 101 | the last stretch of the bastioned wall rises from the ditch that the half-bastion on the river bank carries round its point: one continuous ditch, dug by the two pieces
+wall/water | walls-bastion-river-ends | site:walls-bastion | 155 | the half-bastion that ends the wall on the river bank, and the brick wall that closes the cut end of the rampart beside it, rise from the ditch of the wall they end: one continuous ditch, dug by the two pieces
+wall/water | walls-bastion | site:walls-bastion-river-ends | 110 | the last stretch of the bastioned wall rises from the ditch that the half-bastion on the river bank carries round its point: one continuous ditch, dug by the two pieces
 wall/water | walls-etruscan-river-ends | river | 7 | the wall ends at the river in a tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
 wall/water | walls-roman-river-ends | river | 8 | the wall ends at the river in a round tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
+wall/water | walls-bastion-river-ends | river | 25 | the half-bastion stands at the edge of the river, its foot in the shallows, so that nobody can wade round the end of the wall
 wall/water | walls-communal-river-ends | river | 26 | the wall ends at the river in a tall tower on a footing carried down the bank into the water, so that nobody can wade round the end of the wall
 
 # ---- the kept north gate
@@ -46,10 +47,32 @@ wall/water | walls-communal-river-ends | river | 26 | the wall ends at the river
 wall/water | walls-north-gate-ditch-end | gate-north | 16 | the revetment that closes the cut end of the kept gate's ditch stands in that ditch, across it from the scarp to the counterscarp: that is what it is for
 
 # ---- the railway
-rail/street | railway | new-south-road | 46 | a level crossing: the road south crosses the two tracks on a deck level with the rails, between gates shut by the keeper who lives in the casello beside it (automatic barriers from 1958)
-rail/street | railway | via-del-passaggio | 33 | a level crossing: the street made in 1954 for the quarters beyond the railway crosses the two tracks on an asphalt deck between automatic barriers
+rail/street | railway | new-south-road | 50 | a level crossing: the road south crosses the two tracks on a deck level with the rails, between gates shut by the keeper who lives in the casello beside it (automatic barriers from 1958)
+rail/street | railway | via-del-passaggio | 36 | a level crossing: the street made in 1954 for the quarters beyond the railway crosses the two tracks on an asphalt deck between automatic barriers
 
 # ---- the shopping centre
 # It belongs to the market lineage, whose plot is the 26 by 22 m of a market hall. The audit measures a
 # plot's front from that; the lot is 62 m by 48 m, and its car park comes up to the pavement.
 plot/no-street | centro-1 | | - | the shopping centre stands at the back of its own car park, which fills the ground between it and via dei Tigli and opens on that street
+
+# ---- the old streets paved from wall to wall, and the alleys
+# Before the pavements of the eighteenth century the engine draws only the middle of a street. The region lays paving
+# under it from house front to house front, and paves the alleys, which are only three metres wide.
+scenery/street | paving-* | * | - | the paving of the street itself, laid under the carriageway and out to the houses
+scenery/scenery | paving-* | houses-* | 20 | the houses stand with their feet on the paving of their street
+plot/scenery | * | paving-* | 30 | the front of the building stands on the paving of its street
+
+# ---- the fast roads, which are drawn by props
+scenery/scenery | road-* | traffic-* | - | the traffic on the road
+scenery/scenery | road-* | road-* | 10 | two roads joined end to end
+scenery/street | road-* | * | 10 | the end of the new road laid against the end of the street it goes on from
+scenery/water | road-* | site:road-* | - | the road carried over its own cutting and ditches
+
+# ---- the river's own things
+scenery/water | banks-* | river | - | reeds and willows at the water's edge, and in the shallows of the brook and the ditch
+scenery/water | bar-stones | river | - | stones on the gravel bars
+plot/scenery | works | weir-* | 8 | the mill takes its water from the end of the weir
+plot/street | footbridge | lungofiume | 8 | the steps of the footbridge come down on the walk along the river wall
+plot/pavement | footbridge | lungofiume | 5 | the steps of the footbridge come down on the walk along the river wall
+scenery/scenery | country-* | country-* | 6 | the fields are drawn in four quarters: the hedge on the line between two of them belongs to both
+scenery/scenery | yards-* | country-* | 22 | the last vine of a field hangs over the fence of a garden

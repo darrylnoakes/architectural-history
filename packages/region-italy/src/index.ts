@@ -3,6 +3,7 @@ import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
 import { site } from './site';
+import { lean } from './lineages/lean';
 import home from './lineages/home';
 import tenement from './lineages/tenement';
 import palazzo from './lineages/palazzo';
@@ -35,7 +36,7 @@ export const italy: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, tenement, palazzo, duomo, power, market, work, officina, bridge, spectacle, osteria, walls, station, fountain],
+  lineages: [home, tenement, palazzo, duomo, power, market, work, officina, bridge, spectacle, osteria, walls, station, fountain].map(lean),
   plots,
   site,
 };

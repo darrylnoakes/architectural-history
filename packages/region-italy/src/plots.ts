@@ -6,6 +6,7 @@ import work from './lineages/work';
 import osteria from './lineages/osteria';
 import market from './lineages/market';
 import officina from './lineages/officina';
+import { bank, crossing, south, west } from './town/plan';
 
 const E = Math.PI / 2; // front faces east (+x)
 const W = -Math.PI / 2; // front faces west (-x)
@@ -16,8 +17,10 @@ const ALONG_ROAD = W - Math.atan2(8.7, 78);
 
 /**
  * The city plan. World axes: +x east, +z south. The cardo runs north-south along x = 0 and the
- * decumanus east-west along z = 0; the river flows west to east along z = 96. The streets, the
- * squares and the ground itself are in `site.ts`.
+ * decumanus east-west along z = 0; the river passes the town in a long bend, z 96 at the old bridge and 81 at the ends
+ * of the walls. The land and the river are in `town/plan.ts`, the streets in `town/roads.ts`. What stands on the water
+ * asks the plan for its place (`bank`, `crossing`), and the suburbs whose streets bow are laid out straight here and
+ * bent with them (`south`, `west`).
  *
  * An Italian city keeps what it builds. So where England's plots mostly rebuild in turn, most plots
  * here stop at some point (`keep`) and stand from then on as survivors, and the later stages of each
@@ -37,6 +40,13 @@ const ALONG_ROAD = W - Math.atan2(8.7, 78);
  * 1980s the fields beside it fill with cooperative flats, terraced villette, a shopping centre and,
  * in 2008, a logistics warehouse. The last decades add low-energy and social housing blocks and two villas.
  */
+/** Where a plot with its back to the river stands, and a bridge across it. */
+const onBank = (x: number, side: 1 | -1, off = 11) => bank(x, side, off);
+const across = (x: number) => {
+  const { ends: _, ...at } = crossing(x);
+  return at;
+};
+
 export const plots: Plot[] = [
   // --- the seat of power: on the north side of Piazza Grande, with the fountain in front of it
   // (the old palace goes from the lord's works of 1480 straight to its restoration; the offices of
@@ -54,17 +64,17 @@ export const plots: Plot[] = [
 
   // --- markets: the loggia in the old market square, the arcade by the cathedral, the market hall beyond the river
   { id: 'market', lineage: 'market', x: -46, z: 55, rotY: S, seed: 15, hero: true, keep: 'renaissance-loggia' },
-  { id: 'galleria', lineage: 'market', x: -92, z: -16.5, rotY: S, seed: 16, since: 1877, keep: 'galleria' },
+  { id: 'galleria', lineage: 'market', x: -90.5, z: -16.5, rotY: S, seed: 16, since: 1877, keep: 'galleria' },
   { id: 'market-hall', lineage: 'market', x: -76, z: 152.5, rotY: N, seed: 17, since: 1936, skip: ['centro-commerciale'] },
 
   // --- work: the mills on the north bank, the factories on the south
-  { id: 'works', lineage: 'work', x: 60, z: 73, rotY: N, seed: 18, hero: true, keep: 'hydro-plant' },
+  { id: 'works', lineage: 'work', ...onBank(60, -1), seed: 18, hero: true, keep: 'hydro-plant' },
   { id: 'factory', lineage: 'work', x: -90, z: 119, rotY: S, seed: 19, since: 1926 },
 
   // --- three bridges: the old one, rebuilt as it was; the boulevard bridge downstream; the footbridge upstream
-  { id: 'bridge', lineage: 'bridge', x: 0, z: 96, rotY: S, seed: 20, hero: true, skip: ['iron-bridge'], keep: 'rebuilt-bridge' },
-  { id: 'new-bridge', lineage: 'bridge', x: 146, z: 96, rotY: S, seed: 21, since: 1880, skip: ['rebuilt-bridge'], keep: 'concrete-bridge' },
-  { id: 'footbridge', lineage: 'bridge', x: -36, z: 96, rotY: S, seed: 22, since: 2008 },
+  { id: 'bridge', lineage: 'bridge', ...across(0), seed: 20, hero: true, skip: ['iron-bridge'], keep: 'rebuilt-bridge' },
+  { id: 'new-bridge', lineage: 'bridge', ...across(146), seed: 21, since: 1880, skip: ['rebuilt-bridge'], keep: 'concrete-bridge' },
+  { id: 'footbridge', lineage: 'bridge', ...across(-36), seed: 22, since: 2008 },
 
   // --- spectacle: the amphitheatre that becomes houses, the theatre, and the halls of the twentieth century
   // (the amphitheatre is built in AD 70 on open ground inside the wall; the Etruscan tomb that begins the lineage stands
@@ -81,7 +91,7 @@ export const plots: Plot[] = [
   { id: 'caffe', lineage: 'osteria', x: 69.5, z: -28, rotY: W, seed: 27, since: 1740, keep: 'grand-cafe' },
   { id: 'grand-hotel', lineage: 'osteria', x: 37, z: 164, rotY: W, seed: 28, since: 1898, keep: 'grand-hotel' },
   // (its tables out on the pavement of the viale, so that the yard behind stops at the top of the river bank)
-  { id: 'bar', lineage: 'osteria', x: -60, z: 120.6, rotY: S, seed: 29, since: 1958, keep: 'bar-and-pensione' },
+  { id: 'bar', lineage: 'osteria', x: -60, z: 120.4, rotY: S, seed: 29, since: 1958, keep: 'bar-and-pensione' },
 
   // --- gates: north on the cardo, east and west on the decumanus (the river and the bridge guard the
   // south). All three change with the wall between them, which is drawn by the site (`site.ts`): the
@@ -123,9 +133,9 @@ export const plots: Plot[] = [
   { id: 'home-13', lineage: 'home', x: 88, z: 14.5, rotY: N, seed: 63, since: 100, lag: 0.3, keep: 'umbertine-apartments' },
   { id: 'home-14', lineage: 'home', x: 102, z: 14.5, rotY: N, seed: 64, since: 1200, lag: 0.6, keep: 'baroque-townhouse' },
   { id: 'home-15', lineage: 'home', x: -78, z: 14.5, rotY: N, seed: 65, since: -200, lag: 0.3, skip: ['garden-apartment', 'house-in-ruins'], keep: 'renaissance-house' },
-  { id: 'home-16', lineage: 'home', x: -112, z: -14.5, rotY: S, seed: 66, since: 1200, lag: 0.4, keep: 'casa-a-schiera' },
-  { id: 'home-17', lineage: 'home', x: -126, z: -14.5, rotY: S, seed: 67, since: 1480, lag: 0.5, keep: 'baroque-townhouse' },
-  { id: 'home-18', lineage: 'home', x: 95, z: 69.5, rotY: N, seed: 68, since: 1200, lag: 0.7, keep: 'umbertine-apartments' },
+  { id: 'home-16', lineage: 'home', x: -114, z: -14.5, rotY: S, seed: 66, since: 1200, lag: 0.4, keep: 'casa-a-schiera' },
+  { id: 'home-17', lineage: 'home', x: -128, z: -14.5, rotY: S, seed: 67, since: 1480, lag: 0.5, keep: 'baroque-townhouse' },
+  { id: 'home-18', lineage: 'home', x: 95, z: 66.6, rotY: N, seed: 68, since: 1200, lag: 0.7, keep: 'umbertine-apartments' },
   // beyond the river: the quarter of united Italy, then the boom
   { id: 'home-19', lineage: 'home', x: -14.5, z: 124, rotY: E, seed: 69, since: 1885, lag: 0.1, keep: 'umbertine-apartments' },
   { id: 'home-20', lineage: 'home', x: 14.5, z: 124, rotY: W, seed: 70, since: 1885, lag: 0.4, keep: 'umbertine-apartments' },
@@ -135,7 +145,7 @@ export const plots: Plot[] = [
 
   // --- the tenement: by the mills, then the estates of each generation of public housing
   { id: 'tenement', lineage: 'tenement', x: 44, z: 43.5, rotY: S, seed: 81, hero: true, keep: 'raised-row' },
-  { id: 'tenement-2', lineage: 'tenement', x: 88, z: 43.5, rotY: S, seed: 82, since: -300, lag: 0.3, keep: 'workers-row' },
+  { id: 'tenement-2', lineage: 'tenement', x: 90, z: 41.6, rotY: S, seed: 82, since: -300, lag: 0.3, keep: 'workers-row' },
   { id: 'ringhiera', lineage: 'tenement', x: 40, z: 122.5, rotY: S, seed: 83, since: 1880, keep: 'casa-di-ringhiera' },
   { id: 'case-popolari', lineage: 'tenement', x: 70, z: 122.5, rotY: S, seed: 84, since: 1926, keep: 'case-popolari' },
   { id: 'ina-casa', lineage: 'tenement', x: 100, z: 122.5, rotY: S, seed: 85, since: 1954, keep: 'ina-casa' },
@@ -166,16 +176,15 @@ function builtIn(lineage: string, stage: string, year: number): { since: number;
   return { since: year, lag: window > 0 ? (year - st.from) / window : 0 };
 }
 
+const FILANDA = onBank(261, 1);
 let seed = 400;
 /** One lot: where it is, which way it faces, what is first built on it and when; `more` overrides the rest. */
 type Lot = [x: number, z: number, rotY: number, stage: string, year: number, more?: Partial<Plot>];
-function lots(prefix: string, lineage: string, list: Lot[]): Plot[] {
+function lots(prefix: string, lineage: string, list: Lot[], lay?: (x: number, z: number, rotY: number) => { x: number; z: number; rotY: number }): Plot[] {
   return list.map(([x, z, rotY, stage, year, more], i) => ({
     id: `${prefix}-${i + 1}`,
     lineage,
-    x,
-    z,
-    rotY,
+    ...(lay ? lay(x, z, rotY) : { x, z, rotY }),
     seed: seed++,
     ...builtIn(lineage, stage, year),
     keep: stage,
@@ -222,7 +231,7 @@ plots.push(
     [238, 170.5, S, 'casa-di-ringhiera', 1901],
   ]),
   // (its back on the bank, square to the river where it starts to bend)
-  ...lots('filanda', 'work', [[260.8, 112.3, 0.153, 'filanda', 1886]]),
+  ...lots('filanda', 'work', [[FILANDA.x, FILANDA.z, FILANDA.rotY, 'filanda', 1886]]),
 
   // ---------------------------------------------------------------- 1905 to 1942: the villini
   // Outside the north gate, on a street of villas west of the consular road: Stile Liberty before the
@@ -252,25 +261,25 @@ plots.push(
   // The housing institute's garden suburb north of the road: courtyard blocks in the modest
   // barocchetto of the 1920s and 1930s, finished off after the war in the INA-Casa manner.
   ...lots('borgata', 'tenement', [
-    [-252, -48.5, N, 'case-popolari', 1927],
-    [-252, -71.5, S, 'case-popolari', 1929],
-    [-280, -48.5, N, 'case-popolari', 1931],
-    [-280, -71.5, S, 'case-popolari', 1933],
-    [-328, -48.5, N, 'case-popolari', 1935],
-    [-328, -71.5, S, 'case-popolari', 1937],
-    [-356, -48.5, N, 'case-popolari', 1939],
-    [-356, -71.5, S, 'ina-casa', 1955],
-    [-384, -48.5, N, 'ina-casa', 1958],
-    [-384, -71.5, S, 'ina-casa', 1961],
-  ]),
+    [-252, -47, N, 'case-popolari', 1927],
+    [-252, -73, S, 'case-popolari', 1929],
+    [-280, -47, N, 'case-popolari', 1931],
+    [-280, -73, S, 'case-popolari', 1933],
+    [-328, -47, N, 'case-popolari', 1935],
+    [-328, -73, S, 'case-popolari', 1937],
+    [-356, -47, N, 'case-popolari', 1939],
+    [-356, -73, S, 'ina-casa', 1955],
+    [-384, -47, N, 'ina-casa', 1958],
+    [-384, -73, S, 'ina-casa', 1961],
+  ], west),
 
   // ---------------------------------------------------------------- 1926 to 1975: the factories down the river
-  // On the south bank where the river bends north, each with its back on the water: a car factory of
-  // the 1920s, and two light-industry works of the economic miracle, one of them reused in the 2010s.
+  // On the flat ground across the river, downstream and downwind, where there is room for a siding: a car factory of the
+  // 1920s, and two light-industry works of the economic miracle, one of them reused in the 2010s.
   ...lots('industria', 'work', [
-    [401.7, 78.4, 0.295, 'car-factory', 1929],
-    [447, 64.2, 0.311, 'glass-factory', 1960, { keep: undefined }],
-    [492.1, 49.6, 0.313, 'glass-factory', 1966],
+    [489, 88, -1.369, 'car-factory', 1929],
+    [497.5, 137, -1.45, 'glass-factory', 1960, { keep: undefined }],
+    [441.5, 76, 1.772, 'glass-factory', 1966],
   ]),
 
   // ---------------------------------------------------------------- 1954 to 1980: the boom
@@ -315,12 +324,12 @@ plots.push(
     [308, 121.5, S, PAL, 1963],
     [326, 121.5, S, PAL, 1966],
     [344, 121.5, S, PAL, 1974],
-    [362, 121.5, S, PAL, 1969],
+    [428, -40.5, 0.05, PAL, 1969],
     [308, 150.5, N, PAL, 1962],
-    [326, 150.5, N, PAL, 1965],
+    [322.5, 150.5, N, PAL, 1965],
   ]),
   ...lots('bar', 'osteria', [
-    [358, 152.5, N, 'bar-and-pensione', 1961],
+    [342, 152.5, N, 'bar-and-pensione', 1961],
     [9, 224.5, N, 'bar-and-pensione', 1960],
   ]),
   // Beyond the railway, reached by a level crossing west of the station: INA-Casa blocks along the
@@ -332,7 +341,7 @@ plots.push(
     [-152, 221.5, N, 'ina-casa', 1958],
     [-124, 221.5, N, 'ina-casa', 1960],
     [-96, 221.5, N, 'ina-casa', 1962],
-  ]),
+  ], south),
   ...lots('oltre', 'home', [
     // Via dei Binari
     [-47, 222.5, N, PAL, 1963],
@@ -340,9 +349,9 @@ plots.push(
     [-11, 222.5, N, PAL, 1968],
     [31, 222.5, N, PAL, 1964],
     // Viale Europa, north side
-    [-246, 247.5, S, PAL, 1962],
-    [-228, 247.5, S, PAL, 1963],
-    [-210, 247.5, S, PAL, 1965],
+    [-146, 334.5, N, PAL, 1972],
+    [-228, 245.8, S, PAL, 1963],
+    [-210, 246.2, S, PAL, 1965],
     [-192, 247.5, S, PAL, 1966],
     [-174, 247.5, S, PAL, 1968],
     [-150, 247.5, S, PAL, 1970],
@@ -359,9 +368,9 @@ plots.push(
     [98, 247.5, S, PAL, 1972],
     [116, 247.5, S, PAL, 1974],
     // Viale Europa, south side
-    [-246, 276.5, N, PAL, 1968],
-    [-228, 276.5, N, PAL, 1971],
-    [-210, 276.5, N, PAL, 1975],
+    [-128, 334.5, N, PAL, 1974],
+    [-228, 280, N, PAL, 1971],
+    [-210, 278, N, PAL, 1975],
     [-192, 276.5, N, PAL, 1977],
     [-146, 276.5, N, PAL, 1969],
     [-128, 276.5, N, PAL, 1971],
@@ -382,7 +391,7 @@ plots.push(
     [-22, 309.5, S, PAL, 1978],
     [62, 309.5, S, PAL, 1975],
     [80, 309.5, S, PAL, 1979],
-  ]),
+  ], south),
 
   // ---------------------------------------------------------------- 1978 to today: the edge
   // A housing megastructure at the edge of the fields, by the new tangenziale; then, after a long
@@ -392,7 +401,7 @@ plots.push(
     [-116, 369.5, N, 'social-housing-today', 2018],
     [-86, 369.5, N, 'social-housing-today', 2020],
     [-30, 369.5, N, 'social-housing-today', 2023],
-  ]),
+  ], south),
   ...lots('margine-flats', 'home', [
     [-40, 334.5, N, LOW, 2016],
     [-22, 334.5, N, LOW, 2018],
@@ -401,7 +410,7 @@ plots.push(
     [80, 334.5, N, LOW, 2022],
     [40, 370.5, N, LOW, 2019],
     [58, 370.5, N, LOW, 2024],
-  ]),
+  ], south),
 
   // ---------------------------------------------------------------- 1906 to 2010: the works by the tracks and the south-east edge
   // East of the road south, between the railway and the tangenziale. An engineering works goes up in
@@ -423,21 +432,21 @@ plots.push(
     // via dell'Artigianato, both sides
     [310.5, 254.5, E, 'capannone', 1977],
     [310.5, 296, E, 'capannone', 1983],
-    [349.5, 249.5, W, 'capannone', 1988],
+    [351, 234, W, 'capannone', 1988],
   ]),
   // (its lorry gate at the south end of its front, nearest the ring road)
-  ...lots('logistica', 'officina', [[357.5, 302.5, W, 'logistics-hub', 2008]]),
-  ...lots('centro', 'market', [[152, 351.5, N, 'centro-commerciale', 1993]]),
+  ...lots('logistica', 'officina', [[362, 290, W, 'logistics-hub', 2008]]),
+  ...lots('centro', 'market', [[147, 359, N, 'centro-commerciale', 1993]], south),
   ...lots('peep', 'tenement', [
     // via dei Tigli, north side, then the south side east of the shopping centre
     [147, 308.5, S, 'cooperative-flats', 1987],
     [177, 308.5, S, 'cooperative-flats', 1989],
-    [207, 308.5, S, 'cooperative-flats', 1991],
+    [207, 307.7, S, 'cooperative-flats', 1991],
     [237, 308.5, S, 'cooperative-flats', 1994],
     [200, 335.5, N, 'cooperative-flats', 1997],
     [230, 335.5, N, 'cooperative-flats', 2001],
     [260, 335.5, N, 'cooperative-flats', 2006],
-  ]),
+  ], south),
   // (the street right at the front edge of each lot: the garage ramps are dug into the front yards)
   ...lots('villette', 'home', [
     // via dei Ciliegi, north side
@@ -452,7 +461,9 @@ plots.push(
     [210, 280.2, N, 'villette-a-schiera', 1997],
     [235, 280.2, N, 'villette-a-schiera', 2001],
     [260, 280.2, N, 'villette-a-schiera', 2005],
-  ]),
+  ], south),
+  // A third bridge, from the end of the avenue to the factories, so that the lorries need not go through the town.
+  { id: 'ponte-nuovo', lineage: 'bridge', ...across(402), seed: 403, since: 1972, keep: 'concrete-bridge' },
   // The tomb that begins the spectacle lineage. Etruscans buried their dead outside the city, along the roads that
   // left it, and so does this town: a tumulus beside the road north, 130 m beyond the wall. It is never built over.
   // (Last in the list, with its own seed, so that no other plot's numbers change.)

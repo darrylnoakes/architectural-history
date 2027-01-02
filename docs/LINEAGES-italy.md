@@ -47,83 +47,71 @@ and the England `index.ts` files for examples):
 
 ## The town plan
 
-`packages/region-italy/src/site.ts` is the ground (river, relief, streets, squares, scenery) and
-`plots.ts` says which lineage stands where. Because the city keeps what it builds, most plots in the
-old centre carry `keep` and stop at a medieval, Renaissance or Baroque building, and the later stages
-of each lineage stand on plots that appear later (`since`): villas outside the north gate, the
-theatre and prefecture on the boulevard, the quarter of united Italy and the station south of the
-river, the housing estates beyond the east gate. Every stage of every lineage stands somewhere.
+`packages/region-italy/src/plots.ts` says which lineage stands where, and `src/town/` is everything round
+the plots: `plan.ts` the land and the river, `roads.ts` the streets, `works.ts` the fast roads, `railway.ts`
+the line, `fabric.ts` the ordinary houses that fill the old town, `fill.ts` the gardens and yards on what is
+left, `scenery.ts` the country, `water.ts`, `furniture.ts`, `landmarks.ts`. `taken.ts` is the one
+list of ground that is spoken for, and when: whatever places something asks it first. Because the city keeps
+what it builds, most plots in the old centre carry `keep` and stop at a medieval, Renaissance or Baroque
+building, and the later stages of each lineage stand on plots that appear later (`since`). Every stage of
+every lineage stands somewhere.
 
-From the 1880s the old centre stays as it is and the city grows round it, as the provincial
-capitals of central Italy did, to about 235 plots by today. Each new quarter keeps to its own bank
-(no new crossing is built) and stands on new ground:
+**The land.** The river comes out of the hills in the north-west, swings between gravel bars in the western
+plain, passes the town in one long bend with the walls on its left bank, and leaves to the south-east. A
+slanting weir (pescaia) sends water to the mills: rubble at first, stone from 1150. Hills close in on the
+north (the lord's keep, a friars' convent from 1238, a villa on a spur from 1565); the plain is on the south.
 
-- **1885 to 1914, the quarter by the station.** The viale runs on east of the boulevard bridge
-  through a grid of Umbertine apartment houses in continuous rows, gallery tenements (`casa di
-  ringhiera`) along the street by the tracks, and a silk-reeling mill (`filanda`) on the river bank.
-- **1905 to 1942, the villini.** A street of villas leaves the consular road north of the gate:
-  Stile Liberty before the Great War, white Rationalist houses in the late 1930s.
-- **1926 to 1940, public housing and industry.** The housing institute's garden suburb of `case
-  popolari` west of the west gate; a car factory where the river bends north downstream.
-- **1954 to 1980, the boom.** Two INA-Casa neighbourhoods (a loop between the western road and the
-  river, and a row along the tracks beyond the station), two light-industry works beside the car
-  factory, and then palazzine by the dozen: along the western and eastern roads, at the end of the
-  viale, in the gardens of the villini (one villa is pulled down for one), and street after street
-  beyond the railway, reached by a level crossing. By 1980 they cover more ground than everything
-  before them. A megastructure goes up at the edge in 1978, beside the tangenziale of 1972, which
-  swings round the south of the city.
-- **1906 onward, the works by the tracks.** East of the road south, just over the level crossing, a
-  lane (via delle Officine) leads to an engineering works (`officine-meccaniche`, the hero plot of
-  `officina`) with its siding along the main line. It is kept: the brick sheds and the chimney are
-  still standing today.
-- **1970 to 2010, the south-east edge.** Between the railway and the tangenziale, east of the road
-  south, the town lays out an artisans' zone in 1970: via delle Officine carried on along the tracks
-  and via dell'Artigianato down to the ring road, with five `capannone` sheds of small firms built
-  between 1971 and 1988. From 1985 the fields between it and the road south fill with the housing of
-  the edge: ten rows of `villette-a-schiera` on a close, via dei Ciliegi (1985 to 2005), and seven
-  `cooperative-flats` on PEEP land along via dei Tigli, carried on east of the road south (1987 to
-  2006). On the corner where via dei Tigli meets the road south, backing onto the ring road, a
-  `centro-commerciale` opens in 1993; where via dell'Artigianato reaches the tangenziale a
-  `logistics-hub` follows in 2008.
-- **1980 to today, the last lots.** Low-energy flats and social housing on the last lots beyond the
-  railway and on the eastern road, two contemporary villas at the end of the villini, and one of the
-  1960s works reused.
+**The town by age.**
+
+- **750 to 190 BC.** Huts above the ford, then an Etruscan-influenced town inside an earth rampart. Woods, small
+  fields, a tomb on the road north.
+- **190 BC to AD 560, the colony.** A square net of streets inside the wall, rows of houses along it, tombs along
+  the consular road, an aqueduct (AD 40 to 537), and centuriated fields with vines trained on trees.
+- **560 to 1000.** The net goes out of use. Huts, gardens and ruins lie about inside a wall far too big for them,
+  and the woods come back.
+- **1020 to 1500, the commune.** Lanes bend between and across the old lines (`LANES`), houses share side walls,
+  and about twenty family towers stand over them. The houses built into the amphitheatre keep its oval. Market
+  gardens stay just inside the walls. A suburb grows across the bridge (borgo San Jacopo, from 1210).
+- **1500 to 1860.** The same streets with plastered fronts, a bastioned wall, terraces with olives on the hills,
+  cypress avenues, and farmhouses (case coloniche) on every holding.
+- **1864 to 1914, united Italy.** The railway and a station outside the walls with its avenue; a second bridge; the
+  east wall comes down for a boulevard (1880), the lower west wall for a walk under plane trees (1884); stone
+  embankments (lungofiume, 1888 and 1892). By the tracks an Umbertine quarter of apartment houses, gallery
+  tenements and a silk mill; villas (villini) under the hills from 1905; an engineering works from 1906.
+- **1926 to 1949.** Public housing and the car factory. In 1944 the houses by the old bridge are blown up, as at
+  Florence, and lie in rubble until they are rebuilt in the 1950s.
+- **1954 to 1980, the boom.** Two INA-Casa neighbourhoods, then palazzine street after street beyond the railway;
+  the motorway (1962), the ring road with its own river bridge (1972), a megastructure (1978), an artisans' zone.
+- **1985 to today.** Terraced villette, cooperative flats on PEEP land, a shopping centre (1993), a logistics hub
+  (2008), low-energy flats. The centre is closed to cars from 1992, and a footbridge crosses in 2008.
+
+**The fast roads** are laid by the kit's `roadworks`, so nothing crosses them on the level.
+
+- The **autostrada** (1962; the Autostrada del Sole was built from 1956 to 1964) leaves a tunnel in the hills, crosses
+  the river plain on a viaduct, and has one trumpet junction, so that everybody passes one toll plaza. Green signs.
+- The **tangenziale** (1972) has two carriageways but is not a motorway, so its signs are blue. It bridges the river
+  and the railway, and a diamond joins it to the road south. Its two ends are ordinary crossroads until 1998, then
+  roundabouts: Italian towns take to them in the 1990s.
+- The **railway** crosses the river on an iron truss bridge. The road south and, since 1954, via del Passaggio cross
+  it on the level, between white gates and later automatic barriers, with a keeper's house (`casello`).
 
 The city wall is drawn by the site, not by plots (`town-walls.ts`): it runs between the three gate
 plots on the west, north and east, built from the same pieces as the gates (`lineages/walls/curtain.ts`)
 and replaced in the same years, so wall and gates always match. After 1870 the east side and most
-of the rest come down for the boulevard; the north-western stretch is kept. Each masonry wall ends at
-the river in a tower whose river side is carried down the bank on a footing into the water. A bastioned
-rampart that is cut off square is closed with a brick wall under a stone coping: at the river bank
-beside the half-bastion, either side of the west gate (which keeps its medieval tower and has no
-bastions of its own), and from 1870 along the eastern edge of the kept north gate, where the same wall
-crosses the end of the ditch as a revetment and runs on as a parapet past the glacis.
+of the rest come down; the north-western stretch is kept. Each masonry wall ends at the river in a tower
+carried down the bank on a footing. A bastioned rampart that is cut off square is closed with a brick wall
+under a stone coping.
 
 Some smaller things the plan means, which `apps/town/tools/site-audit.ts italy` checks (what it
 finds and is meant is listed, with reasons, in `packages/region-italy/site-audit.allow`):
 
-- **Every plot has a way to it from the first year.** In the settlement of 750 BC a path (the later
-  via dei Mulini) leaves the cardo for the huts and the potters' yard by the river, and another (the
-  via sacra) climbs from the decumanus to the sacred enclosure and then to the temple, until the
-  cathedral square opens in front of it in 313.
-- **A gate stands across its street.** The street runs through the arch of each of the three gate
-  plots, and over the bastioned gate's own bridge, which is narrower than the street. The boulevard
-  of 1880 on the line of the east wall narrows to a lane (`boulevard-gate`) where it passes in front
-  of the kept east gate: the lane is the carriageway that the gate's little square draws between its
-  kerbs and plane trees.
-- **The railway is crossed on the level, twice.** The road south has had a level crossing since the
-  line opened in 1864: a planked deck between white gates, with the keeper's house (`casello`) beside
-  it, and from 1958 asphalt and automatic barriers. Via del Passaggio, west of the station, has had
-  the second since 1954. The railway crosses no other street and no water.
-- **The villas east of the consular road stand square to it**, which leaves the gate a little east
-  of north: the Rationalist villa clear of the kept gate's glacis, the contemporary one with two
-  cypresses of the old avenue left in its front garden.
-- **The woods keep off the scenery**: clearings follow the tracks, the aqueduct and the ditches and
-  outworks of the bastioned walls (`sceneryClearings` in `site.ts`).
-- **Lamp posts keep off the carriageway and the house fronts.** The posts of the streets laid since
-  1880 are set out at even steps, and one that would fall in the mouth of a side street or against a
-  later house stands a few metres along instead (`LAMP_MOVES` in `site.ts`). The ring road is parted
-  only by a painted line, so its masts stand on the verges, alternately on either side.
+- **A gate stands across its street.** The street runs through the arch of each of the three gate plots, and
+  over the bastioned gate's own bridge, which is narrower than the street. The boulevard of 1880 narrows to a
+  lane (`boulevard-gate`) where it passes in front of the kept east gate.
+- **Old streets are paved from wall to wall** until 1750, and have a carriageway and pavements after that.
+- **The villas east of the consular road stand square to it**, which leaves the gate a little east of north.
+- **The repeated houses are lighter models.** `lineages/lean.ts` leaves thin sticks and hidden faces off a
+  building when it stands in a row of its like; the plot a story visits is always the full model.
 
 Three stages of the power lineage (`prefecture`, `casa-del-fascio`, `regional-offices`) are modelled
 beside the old civic palace when they are on the main plot and as free-standing buildings anywhere
