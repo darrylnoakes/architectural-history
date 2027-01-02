@@ -45,7 +45,6 @@ export const colonnade: BuildingDef = {
     { year: 550, note: 'By about 550 lean-to booths of boards and mats fill the spaces between the columns, one bay has fallen and lies where it fell, and carts and beasts use what is left of the paving. The same happened in many cities of the empire.' },
   ],
   build(b) {
-    b.noCollide();
     const late = b.since(550);
     const stone = P.thebanLimestone, plaster = P.stuccoIvory, mud = P.mudPlasterNile;
     // ---- paving: big slabs, a gutter down each side, the walks raised one step
@@ -63,6 +62,7 @@ export const colonnade: BuildingDef = {
     b.sym((s) => b.sym((e) => {
       const fallen = late && s > 0 && e < 0;
       ROWS.forEach((z, i) => {
+        b.collider(1.1, 1.1, { at: [s * X, 0, e * z] }); // the base of each column, and of the two stumps
         if (fallen && (i === 3 || i === 4)) {
           b.box(1.1, 0.24, 1.1, stone, { at: [s * X, 0.26, e * z], ...Q });
           b.cyl(0.38, i === 3 ? 1.5 : 0.6, tint(shafts[i], -0.03), { at: [s * X, 0.5, e * z], segs: 8, ...Q });
@@ -151,6 +151,7 @@ export const colonnade: BuildingDef = {
     // ---- the four tall columns in the middle
     b.sym((s) => b.sym((e) => {
       const at: Vec3 = [s * 3.5, 0, e * 3.6];
+      b.collider(1.75, 1.75, { at });
       b.box(1.75, 0.3, 1.75, stone, { at });
       b.box(1.35, 1.35, 1.35, tint(stone, 0.02), { at: [at[0], 0.3, at[2]] });
       b.box(1.65, 0.2, 1.65, stone, { at: [at[0], 1.65, at[2]] });
@@ -167,6 +168,7 @@ export const colonnade: BuildingDef = {
     b.cyl(0.98, 0.03, P.water, { at: [-6.1, 0.88, 0], segs: 10, ...Q });
     b.cyl(0.16, 1.15, stone, { at: [-6.1, 0.6, 0], segs: 6, ...Q });
     b.cyl(0.2, 0.14, stone, { at: [-6.1, 1.75, 0], rTop: 0.45, segs: 8, ...Q });
+    b.collider(2.2, 2.2, { at: [-6.1, 0, 0] }); // a little inside the round rim, so the walk behind it stays open
 
     // ---- the street
     if (!late) camel(b, [1.5, 0.06, -9.6], 3.3, { load: P.reliefRed });
@@ -178,6 +180,7 @@ export const colonnade: BuildingDef = {
       // booths of boards and mats between the columns, on the walks and out into the street
       const booth = (s: 1 | -1, z: number, c: number, k: number) => {
         const x0 = 4.0, x1 = 6.6, d = 2.0;
+        b.collider(x1 - x0 + 0.5, d, { at: [s * (x0 - 0.5 + x1) / 2, 0, z] }); // counter and side boards; the walk runs behind
         boxes(b, [[Math.min(s * x0, s * x1), Math.max(s * x0, s * x1), 0.26, 2.3, z - d / 2, z - d / 2 + 0.1], [Math.min(s * x0, s * x1), Math.max(s * x0, s * x1), 0.26, 2.3, z + d / 2 - 0.1, z + d / 2], [Math.min(s * (x0 - 0.5), s * x0), Math.max(s * (x0 - 0.5), s * x0), 0.06, 1.05, z - d / 2, z + d / 2]], c);
         mesh(b, [s * 2.7, 2.15, z - 1.15, s * 2.7, 2.15, z + 1.15, s * 6.8, 2.75, z + 1.15, s * 2.7, 2.15, z - 1.15, s * 6.8, 2.75, z + 1.15, s * 6.8, 2.75, z - 1.15], tint(P.reedMat, (k % 3) * 0.04 - 0.04));
         poles(b, [[s * 2.8, 0, z - 1.05, 2.17], [s * 2.8, 0, z + 1.05, 2.17]]);
@@ -190,6 +193,7 @@ export const colonnade: BuildingDef = {
       b.box(0.7, 0.5, 2.6, plaster, { at: [2.6, 0.06, -18.2], rotY: 0.5, ...Q });
       b.lathe([[0.36, 0], [0.4, 0.25], [0.56, 0.5]], stone, { at: [1.4, 0.36, -13.2], rot: [1.4, 0, 0.4], segs: 8, ...Q });
       rubble(b, 6.5, -14.9, 1.4, 1.0, mud);
+      b.collider(3.2, 4.2, { at: [6.6, 0, -15.3] }); // the fallen roof lies across the walk; the drums in the street can be stepped over
       for (let i = 0; i < 4; i++) b.beam([5.0 + i * 0.4, 0.4 + (i % 2) * 0.3, -17.2 + i * 0.5], [7.8, 1.2 + (i % 3) * 0.7, -16.4 + i * 1.1], 0.15, 0.15, P.palmLog, Q);
     }
   },

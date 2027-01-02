@@ -92,7 +92,6 @@ export const coveredSuq: BuildingDef = {
     { year: 1400, note: 'By about 1400 half the shops are shut and part of the matting has not been replaced. Plague had returned again and again since 1348, and the pilgrims and spice merchants no longer came by this road.' },
   ],
   build(b) {
-    b.noCollide();
     const thin = b.since(1400);
     const mud = P.mudPlasterNile, br = P.mudBrickEgypt, fired = mix(P.romanBrickEgypt, P.mudBrickEgypt, 0.3);
     const cut = b.cutaway;
@@ -113,12 +112,14 @@ export const coveredSuq: BuildingDef = {
       boxes(b, [[s > 0 ? X1 - 0.35 : -X1, s > 0 ? X1 : -X1 + 0.35, 0, H, Z0, Z1], [x0, x1, 0, H, Z1 - 0.02, Z1 + 0.3], [x0, x1, 0, H, Z0 - 0.3, Z0 + 0.02]], br);
       roofFloor(b, x0, x1, Z0 - 0.3, Z1 + 0.3, H, 0.4, tint(br, 0.03), tint(mud, 0.03), 0.28);
       b.collider(D, Z1 - Z0, { at: [(s * (L + X1)) / 2, 0, (Z0 + Z1) / 2] });
+      for (const z of [Z0 - 0.15, Z1 + 0.15]) b.collider(D, 0.3, { at: [(s * (L + X1)) / 2, 0, z] }); // the end walls
     });
 
     // ---- the houses behind: two floors on the right, a store and a yard on the left
     const house = (x0: number, x1: number, z0: number, z1: number, h: number, c: number, key: string) => {
       const m = (x0 + x1) / 2, n = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
       b.batterWall(w, h, d, c, { at: [m, 0, n], batter: 0.025 });
+      b.collider(w, d, { at: [m, 0, n] });
       const i = 0.025 * h;
       roofFloor(b, x0 + i, x1 - i, z0 + i, z1 - i, h - 0.02, 0.5, c, tint(mud, 0.04), 0.3);
       for (const [f, at, len] of [['+x', [x1 - i / 2, 0, n], d], ['-x', [x0 + i / 2, 0, n], d], ['+z', [m, 0, z1 - i / 2], w], ['-z', [m, 0, z0 + i / 2], w]] as const) {
@@ -162,13 +163,22 @@ export const coveredSuq: BuildingDef = {
     person(b, [-8.4, 0.05, pz], P.linenSail, { head: P.white });
     b.collider(12.6, rd, { at: [(hx0 + hx1) / 2, 0, pz + pw / 2 + rd / 2] });
     b.collider(12.6, rd, { at: [(hx0 + hx1) / 2, 0, pz - pw / 2 - rd / 2] });
+    b.sym((s) => b.collider(1.0, (g - 1.9) / 2, { at: [-L - 0.5, 0, pz + (s * (g + 1.9)) / 4] })); // the wall to the lane, either side of the gate
+    b.collider(0.55, pw + 0.2, { at: [hx0 + 0.225, 0, pz] });
 
     // ---- the sugar boiler's yard, its wall along the lane
     const yx = 14.6, yz0 = -19.0, yz1 = Z0 - 0.5;
     boxes(b, [[L, L + 0.45, 0, 3.0, yz0, -11.4], [L, L + 0.45, 0, 3.0, -9.2, yz1], [L, yx, 0, 2.4, yz0, yz0 + 0.45], [yx - 0.45, yx, 0, 2.4, yz0, yz1], [X1, yx, 0, 2.4, yz1 - 0.45, yz1]], tint(br, 0.03));
     boxes(b, [[L - 0.05, L + 0.5, 2.3, 2.6, -11.6, -9.0]], P.palmLog);
+    // the walls, with the way in from the lane left open
+    b.collider(0.45, -11.4 - yz0, { at: [L + 0.225, 0, (yz0 - 11.4) / 2] });
+    b.collider(0.45, yz1 + 9.2, { at: [L + 0.225, 0, (yz1 - 9.2) / 2] });
+    b.collider(yx - L, 0.45, { at: [(L + yx) / 2, 0, yz0 + 0.225] });
+    b.collider(0.45, yz1 - yz0, { at: [yx - 0.225, 0, (yz0 + yz1) / 2] });
+    b.collider(yx - X1, 0.45, { at: [(X1 + yx) / 2, 0, yz1 - 0.225] });
     floors(b, [[L + 0.4, yx - 0.4, yz0 + 0.4, yz1 - 0.4]], 0.035, tint(P.nileMud, 0.06));
     boxes(b, [[7.4, 12.6, 0, 0.95, -10.6, -8.6]], fired);
+    b.collider(5.2, 2.0, { at: [10, 0, -9.6] }); // the furnace under the pans
     for (let i = 0; i < 3; i++) {
       const x = 8.4 + i * 1.6;
       b.cyl(0.62, 0.22, 0xb8693c, { at: [x, 0.92, -9.6], rTop: 0.75, segs: 9, ...Q });
@@ -195,6 +205,8 @@ export const coveredSuq: BuildingDef = {
       b.sym((s) => {
         b.box(0.1, 3.3, 1.65, P.mashrabiyaWood, { at: [s * 1.7, 0.05, back ? z + 1.65 : z - 1.65], ...Q });
         b.collider(1.7, 0.8, { at: [s * 2.6, 0, back ? z + 0.4 : z - 0.4] });
+        if (back) b.collider(1.15, 0.8, { at: [s * 4.025, 0, z + 0.4] }); // this arch has wider piers
+        b.collider(0.2, 1.65, { at: [s * 1.7, 0, back ? z + 1.65 : z - 1.65] }); // the open leaf
       });
     }
 

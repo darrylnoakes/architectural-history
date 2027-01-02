@@ -28,7 +28,6 @@ export const mall: BuildingDef = {
     { year: 2018, note: 'About 2018 a floor of offices is added on the roof, and solar panels cover what is left of it. Building upwards is the cheapest way to get more from land in the crowded centre of the country.' },
   ],
   build(b) {
-    b.noCollide();
     const up = b.since(2018);
     const cream = P.shikunPlaster, panel = tint(P.shikunPlaster, 0.09), glass = P.windowDark, steel = P.steel;
     // ---- ground
@@ -45,6 +44,7 @@ export const mall: BuildingDef = {
     for (let i = 0; i < 27; i++) { const x = -34.7 + i * 2.6; if (taken[i] && x < 35.5) list.push([x, 17.4]); if (taken[(i * 5 + 3) % 27] && i % 3 !== 0 && x < 35.5) list.push([x, 26.8]); }
     list.push([5, 22.2, true], [-22, 31.4, true]);
     cars(b, list.filter((_, i) => i % 4 !== 2));
+    for (const [x, z, along] of list.filter((_, i) => i % 4 !== 2)) b.collider(along ? 4.2 : 1.6, along ? 1.6 : 4.2, { at: [x, 0, z] }); // a walker can just squeeze between two cars
 
     // ---- the box: panels in tall sheets, a dark plinth, a cornice, one band of tinted glass
     const w = B.x1 - B.x0, d = B.z1 - B.z0, cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2;
@@ -80,6 +80,7 @@ export const mall: BuildingDef = {
     flats(b, [[0, 0.16, 3.0, 2.6]], TUBE, [EX, 0, B.z1 + ER], '+z', 0.08, { glow: true });
     flats(b, [[0, 0.16, 0.1, 2.6]], steel, [EX, 0, B.z1 + ER], '+z', 0.1);
     b.collider(ER * 1.7, ER * 0.85, { at: [EX, 0, B.z1 + ER * 0.42] });
+    b.collider(12, 1.8, { at: [EX, 0, B.z1 + 0.9] }); b.collider(4.4, 1, { at: [EX, 0, B.z1 + 5.5] }); // the rest of its curve
     b.light([EX, 0.15, 16], 9, TUBE); b.light([EX, 0.15, 22], 6, TUBE);
 
     // ---- the sign tower: panels lit from inside, nothing written on them
@@ -136,6 +137,7 @@ export const mall: BuildingDef = {
     // ---- palms in tubs, lamp standards, shoppers
     for (const x of [-28, -20, 2]) {
       boxes(b, [[x - 0.7, x + 0.7, 0.1, 1.0, 10, 11.4]], P.concreteWhite);
+      b.collider(1.4, 1.4, { at: [x, 0, 10.7] });
       b.tree(5.4, { at: [x, 0.9, 10.7], kind: 'palm' });
     }
     boxes(b, [-24, 0, 24].flatMap((x): Box6[] => [[x - 0.07, x + 0.07, 0, 8.5, 22.05, 22.2], [x - 0.9, x + 0.9, 8.5, 8.62, 22.0, 22.25]]), steel);

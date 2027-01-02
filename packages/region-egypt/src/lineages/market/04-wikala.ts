@@ -38,7 +38,6 @@ export const wikala: BuildingDef = {
     { year: 2021, note: 'Repaired and opened to visitors in 2021, as at Esna. The brick is cleaned, the gallery is made good, and the stores hold craft stalls.' },
   ],
   build(b) {
-    b.noCollide();
     const coffee = b.since(1890) && !b.since(1970), wreck = b.since(1970) && !b.since(2021), now = b.since(2021);
     const old = !b.since(1970);
     const brick = now ? tint(mix(P.romanBrickEgypt, P.mudBrickPale, 0.22), 0.06) : wreck ? mix(P.romanBrickEgypt, P.mudBrickEgypt, 0.4) : tint(mix(P.romanBrickEgypt, P.mudBrickPale, 0.22), 0.01);
@@ -111,6 +110,13 @@ export const wikala: BuildingDef = {
     b.sym((s) => {
       b.collider(R - S, S * 2, { at: [(s * (R + S)) / 2, 0, ZC] });
       b.collider(R - PW / 2, R - S, { at: [(s * (R + PW / 2)) / 2, 0, ZC + (R + S) / 2] });
+      // the piers of the arcade: sides, back, front, then the corners
+      for (const u of [-4.2, -1.4, 1.4, 4.2]) b.collider(0.6, 0.7, { at: [s * (C + 0.3), 0, ZC + u] });
+      for (const u of [1.4, 4.2]) b.collider(0.7, 0.6, { at: [s * u, 0, ZC - C - 0.3] });
+      for (const u of [1.8, 4.3]) b.collider(0.6, 0.6, { at: [s * u, 0, ZC + C + 0.3] });
+      b.collider(0.95, 0.95, { at: [s * 7.125, 0, ZC - 7.125] });
+      b.collider(1.1, 0.95, { at: [s * 7.05, 0, ZC + 7.125] });
+      b.collider(0.15, S - C - 0.6, { at: [s * (PW / 2 + 0.075), 0, ZC + (S + C + 0.6) / 2] }); // the passage wall where it crosses the walk
     });
 
     // ---- the front: the ground storey in stripes, high barred windows, two boxes of turned wood
@@ -135,6 +141,8 @@ export const wikala: BuildingDef = {
       flats(b, Array.from({ length: 9 }, (_, i): [number, number, number, number] => [(s * (gw + ow + 0.7)) / 4, 0.42 + i * 0.84, (gw - ow - 0.7) / 2, 0.42]), dark, [0, 0, gz], '+z', 0.025);
       flats(b, Array.from({ length: 9 }, (_, i): [number, number, number, number] => [0, 0.42 + i * 0.84, 1.0, 0.42]), dark, [(s * gw) / 2, 0, gz - 0.5], s > 0 ? '+x' : '-x', 0.02);
       boxes(b, [[Math.min(s * 1.28, s * 1.74), Math.max(s * 1.28, s * 1.74), 0.05, 0.75, gz - 1.0, gz - 0.08]], P.thebanLimestone); // the porter's stone bench
+      b.collider((gw - ow) / 2, 1.5, { at: [(s * (gw + ow)) / 4, 0, FRONT + 0.75] }); // the piers of the gate
+      b.collider(0.25, 1.55, { at: [s * 1.375, 0, FRONT - 0.575] }); // the door jamb, and the open leaf behind it
     });
     boxes(b, [[-gw / 2 - 0.12, gw / 2 + 0.12, gh, gh + 0.22, gz - 1.1, gz + 0.12]], P.thebanLimestone);
     b.kangura(gw, 0.6, pale, { at: [0, gh + 0.22, gz - 0.15], ...Q });
@@ -219,6 +227,7 @@ export const wikala: BuildingDef = {
     if (wreck) {
       rubble(b, 3.6, -5.6, 2.0, 1.2, brick); rubble(b, 5.4, -1.4, 1.4, 0.8, brick); rubble(b, -4.4, -8.2, 1.2, 0.7, P.nileMud);
       for (let i = 0; i < 6; i++) b.beam([4.4 + i * 0.3, g + 0.1, -7 + i * 0.9], [6.8, 1.6 + (i % 3) * 0.7, -7.6 + i * 1.2], 0.12, 0.12, wood, Q);
+      b.collider(1.7, 5.8, { at: [5.95, 0, -4.8] }); // the fallen timbers of the gallery; the low rubble can be stepped over
       const holes: [number, number, number, number][] = [[-9.4, 5.9, 2.2, 1.0], [7.9, 7.1, 1.6, 0.7], [11.8, 1.0, 1.8, 1.3], [-4.4, 0.1, 1.9, 1.0]];
       flats(b, holes, P.mudBrickEgypt, [0, 0, FRONT], '+z', 0.06);
       for (const [x, z, r] of [[-3.4, 1.6, 0.6], [1.4, -9.0, 0.5], [-9.6, 11.6, 0.55], [4.4, 11.3, 0.45]] as const) b.blob(r, 0x7f8a55, { at: [x, 0.3, z], stretch: [1, 0.7, 1], ...Q });
@@ -235,6 +244,7 @@ export const wikala: BuildingDef = {
       b.sym((s) => {
         for (const [i, z] of [-0.4, -5.8].entries()) {
           boxes(b, [[Math.min(s * 5.2, s * 6.3), Math.max(s * 5.2, s * 6.3), g, 1.0, z - 1.0, z + 1.0]], P.palmLog);
+          b.collider(1.1, 2.0, { at: [s * 5.75, 0, z] });
           [P.terracotta, P.faienceBlue, P.reliefYellow].forEach((c, k) => b.lathe([[0.1, 0], [0.18, 0.16], [0.09, 0.34], [0.12, 0.38]], c, { at: [s * 5.7, 1.0, z - 0.6 + k * 0.6], segs: 6, ...Q }));
           b.group({ at: [s * 6.75, 0, z], rotY: (-s * Math.PI) / 2 }, () => hangings(b, -1.1, 1.1, 2.7, 0, cloths[i], 1.3));
           person(b, [s * 7.8, g, z], i ? P.linenSail : 0x4d6f8f, { head: i ? P.white : 0x2b2320 });
