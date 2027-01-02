@@ -1,6 +1,6 @@
-import type { Builder, SiteProp } from '@ah/kit';
+import { tint, type Builder, type SiteProp } from '@ah/kit';
 import remparts from '../lineages/remparts';
-import { CASTRUM_GATE, CURTAIN, castrumGate, corner, curtain, terminal, type WallStage } from '../lineages/remparts/curtain';
+import { CASTRUM, CASTRUM_GATE, CURTAIN, WALL_COLOURS, castrumGate, castrumTower, corner, curtain, terminal, type WallStage } from '../lineages/remparts/curtain';
 import { CASTRUM_BOX, TERRACE, type P2 } from './plan';
 
 /*
@@ -149,7 +149,8 @@ export const wallGround: { a: P2; b: P2; out: number; back: number; from: number
  * The late Roman wall (about 290 to 1200): a much smaller circuit than the open town had covered, round the forum, the
  * cathedral and a few streets of houses, with a gate on each of the main streets: single arched passages between two
  * towers. The west gate stands on a plot of its own (`porte-du-castrum`), so that the wall has a card; the other three are
- * drawn here. The whole circuit comes down in 1200, when the longer wall is built outside it.
+ * drawn here. The circuit comes down in 1200, when the longer wall is built outside it, but for a length of the north side with
+ * one tower, which stands among the yards to this day as such pieces do in Senlis or Beauvais.
  *
  * Two stretches are drawn for some of those years by the buildings that stand against them (so that they show the wall
  * when looked at on their own): the north-west corner by the count's hall from 600, and the stretch behind the cathedral
@@ -248,4 +249,28 @@ const castrumProps: SiteProp[] = [
   { id: 'castrum-cathedral-late', ...Q, since: 1050 - HANDOVER, build: (b) => stretch(b, 'e', -57, -23) },
 ];
 
-export const wallProps: SiteProp[] = [...outerProps, ...castrumProps];
+/** The piece of the late Roman wall left standing: its parapet gone, its top broken, its tower roofed and used as a store. */
+export const REMNANT = { x0: 11, x1: 33, tower: 25, z: C.north };
+const remnant: SiteProp = {
+  id: 'castrum-remnant',
+  since: CASTRUM_YEARS.until,
+  solid: true,
+  build(b) {
+    const { stone, brick, spolia } = WALL_COLOURS.castrum;
+    const { t, base, bands, band } = CASTRUM;
+    const { x0, x1, tower, z } = REMNANT;
+    b.group({ at: [0, Y, z] }, () => {
+      b.box(x1 - x0, base + 1, t + 0.3, spolia, { at: [(x0 + x1) / 2, -1, 0], jitter: false });
+      for (const [a, c, h] of [[x0, x0 + 3.5, 3.4], [x0 + 3.5, x0 + 9, 6.3], [x0 + 9, x1 - 4, 7.1], [x1 - 4, x1, 4.6]]) {
+        b.box(c - a, h - base, t, stone, { at: [(a + c) / 2, base, 0], jitter: false });
+        b.box(c - a, 0.12, t - 0.3, tint(stone, -0.12), { at: [(a + c) / 2, h, 0], jitter: false });
+        for (const y of bands) if (y + band < h) b.box(c - a, band, t + 0.06, brick, { at: [(a + c) / 2, y, 0], jitter: false });
+      }
+      b.group({ at: [tower, 0, 0], rotY: Math.PI }, () => castrumTower(b, 0, CASTRUM.tower.z, CASTRUM.tower.r, 10.4));
+    });
+    b.collider(x1 - x0, t + 0.3, { at: [(x0 + x1) / 2, 0, z] });
+    b.collider(6, 4, { at: [tower, 0, z - 2.6] });
+  },
+};
+
+export const wallProps: SiteProp[] = [...outerProps, ...castrumProps, remnant];

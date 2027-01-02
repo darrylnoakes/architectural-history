@@ -1,5 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { bowWindow, cellarFooting, digits, pitched, vegBed, washing, yardBounds } from './shared';
+import { bars, bowWindow, cellarFooting, digits, pitched, vegBed, washing, yardBounds } from './shared';
 
 const HW = 6.8;
 const ZF = 7.9;
@@ -33,12 +33,12 @@ function decoRail(b: Builder, len: number, at: [number, number, number], col: nu
   b.box(len, 0.06, 0.06, col, { at: [x, y + 0.9, z], jitter: false });
   b.box(len, 0.05, 0.05, col, { at: [x, y + 0.06, z], jitter: false });
   const n = Math.max(1, Math.round(len / 0.6));
-  for (let i = 0; i <= n; i++) b.box(0.05, 0.88, 0.05, col, { at: [x - len / 2 + (i * len) / n, y + 0.04, z], jitter: false });
+  bars(b, Array.from({ length: n + 1 }, (_, i) => x - len / 2 + (i * len) / n), 0.05, y + 0.04, y + 0.92, z, col);
+  bars(b, Array.from({ length: n }, (_, i) => x - len / 2 + ((i + 0.5) * len) / n), 0.03, y + 0.04, y + 0.92, z, col);
   for (let i = 0; i < n; i++) {
     const cx = x - len / 2 + ((i + 0.5) * len) / n;
     b.box(0.32, 0.32, 0.04, col, { at: [cx, y + 0.3, z], rot: [0, 0, Math.PI / 4], jitter: false });
     b.box(0.18, 0.18, 0.05, P.white, { at: [cx, y + 0.39, z], rot: [0, 0, Math.PI / 4], jitter: false });
-    b.box(0.03, 0.9, 0.03, col, { at: [cx, y + 0.04, z], jitter: false });
   }
 }
 

@@ -64,6 +64,8 @@ export const RUE_DE_LA_VOIE: P2[] = bend([[-152.4, 230], [-96, 232], [-40, 229],
 export const RUE_DES_TISSERANDS: P2[] = bend([[-142.7, 283], [-91, 284], [-40, 292], [33, 291], [90, 284], [168, 282]]);
 export const AVENUE_DE_L_EUROPE: P2[] = bend([[152, 150], [163, 182], [166, 209.6], [166, 240], [168, 290], [174, 332]]);
 export const ALLEE_DES_PEUPLIERS: P2[] = bend([[166.3, 250], [214, 246], [272, 249], [322, 262], [345, 292], [332, 326], [286, 341], [230, 340], [174, 332]]);
+/** From the end of the avenue round to the garden suburb. */
+export const RUE_DU_STADE: P2[] = bend([[174, 332], [170, 352], [152, 372], [122, 396]]);
 export const ALLEE_DES_TILLEULS: P2[] = bend([[168, 291], [228, 296], [290, 292], [345, 292]]);
 /** The garden suburb of the 1920s: a lane all round an oval green. */
 export const CITE_JARDIN = { x: 78, z: 396, rx: 44, rz: 31, since: 1922 };
@@ -133,7 +135,7 @@ export const endsOf = (id: string): [P2, P2] => {
 export const RING_SINCE = 1986;
 export const INDUSTRIE_ARM = lengthOf(RUE_DE_L_INDUSTRIE) - 62;
 
-export const roads: Road[] = [
+const drawn: Road[] = [
   ...through('cardo', [[0, 0], [0, C.north - 8]], 'grande-rue-cite-nord', 'passage-nord-du-castrum', 'grande-rue'),
   ...through('cardo-sud', [[0, 0], [0, C.south + 8]], 'grande-rue-cite', 'passage-sud-du-castrum', 'grande-rue-milieu'),
   ...through('decumanus-ouest', [[0, 0], [C.west - 8, 0]], 'rue-de-l-ouest-cite', 'passage-ouest-du-castrum', 'rue-de-l-ouest'),
@@ -213,6 +215,7 @@ export const roads: Road[] = [
   { id: 'avenue-de-l-europe', kind: 'main', pts: AVENUE_DE_L_EUROPE, since: 1962 },
   { id: 'allee-des-peupliers', kind: 'lane', pts: ALLEE_DES_PEUPLIERS, since: 1962 },
   { id: 'allee-des-tilleuls', kind: 'lane', pts: ALLEE_DES_TILLEULS, since: 1963 },
+  { id: 'rue-du-stade', kind: 'lane', pts: RUE_DU_STADE, since: 1963 },
   { id: 'rue-des-acacias', kind: 'lane', pts: RUE_DES_ACACIAS, since: 1968 },
   { id: 'rue-des-coquelicots', kind: 'lane', pts: RUE_DES_COQUELICOTS, since: 1970 },
 
@@ -224,6 +227,35 @@ export const roads: Road[] = [
   { id: 'rue-des-entrepots', kind: 'main', pts: ENTREPOTS.pts, since: ENTREPOTS.since },
   { id: 'avenue-de-la-gare-tgv', kind: 'main', pts: [[330, 163], [330, 186.5]], since: 2007 },
 ];
+
+/** Which way a road sets out from its end at `p`, or nothing if it does not end there. */
+const setsOut = (r: Road, p: readonly number[]): P2 | undefined => {
+  for (const [a, b] of [[r.pts[0], r.pts[1]], [r.pts[r.pts.length - 1], r.pts[r.pts.length - 2]]]) {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (Math.hypot(a[0] - p[0], a[1] - p[1]) < 0.5) return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+  }
+  return undefined;
+};
+/** A street that carries on under another name after a slight bend runs a step into it, or a wedge of grass shows on the outside of the bend. */
+const joined = (r: Road): Road => {
+  // (the by-pass lays its own ends)
+  const own = (o: Road) => o.kind === 'path' || /-rocade$|-loin$/.test(o.id);
+  if (own(r)) return r;
+  const step = (p: readonly number[], before: readonly number[]): P2[] => {
+    const l = Math.hypot(p[0] - before[0], p[1] - before[1]);
+    for (const o of drawn) {
+      if (o === r || own(o) || (o.until ?? Infinity) <= (r.since ?? -Infinity) || (r.until ?? Infinity) <= (o.since ?? -Infinity)) continue;
+      const u = setsOut(o, p);
+      const on = u ? (u[0] * (p[0] - before[0]) + u[1] * (p[1] - before[1])) / l : 0;
+      if (u && on > 0.7 && on < 0.9999) return [[p[0] + u[0], p[1] + u[1]]];
+    }
+    return [];
+  };
+  const pts = r.pts as P2[];
+  const n = pts.length;
+  return { ...r, pts: [...step(pts[0], pts[1]), ...pts, ...step(pts[n - 1], pts[n - 2])] };
+};
+export const roads: Road[] = drawn.map(joined);
 
 /**
  * A point every metre where a street comes near another or climbs: laid in longer steps it would cut through the other's
@@ -276,6 +308,9 @@ function trimmed(r: (typeof roads)[number], pts: P2[]): P2[] {
 const laid = roads.map((r) => (r.kind === 'path' ? r.pts : trimmed(r, finely(r))));
 roads.forEach((r, i) => (r.pts = laid[i]));
 
+/** The shopping streets closed to cars: from the crossing up past the Grand'Place, and the lane to the market. */
+export const PEDESTRIAN = { since: 1976, streets: [[[0, -6], [0, -104]], roads.find((r) => r.id === 'rue-du-marche')!.pts as P2[]] as P2[][] };
+
 // (not the Roman side streets, whose ground was built over)
 // (the main streets first: the lanes come to their level)
 for (const kind of ['main', 'lane'])
@@ -289,11 +324,12 @@ export const MARKET_PLACE = { x0: -74, x1: -28, z0: 44, z1: 85 };
 export const STATION_SQUARE = { x0: -12, x1: 44, z0: 171, z1: 188, since: 1849 };
 /** The close along the cathedral's north flank, up to the gate of the bishop's palace (about 1180). */
 export const CLOSE = { x0: 23.5, x1: 93, z0: -62.3, z1: -57, since: 1180 };
-/** The head of the old bridge, and the turning places at the ends of the culs-de-sac (raquettes). */
+/** The turning places at the ends of the culs-de-sac (raquettes), and of the avenue, where the buses turn. */
 export const squares = [
   GRAND_PLACE, PARVIS, MARKET_PLACE, STATION_SQUARE, CLOSE,
   { x0: 40, x1: 54, z0: -386, z1: -374, since: 1980 },
   { x0: 106, x1: 120, z0: -378, z1: -366, since: 1984 },
   { x0: -283, x1: -269, z0: 260, z1: 274, since: ARTISANAT.since },
+  { x0: 321, x1: 339, z0: 154, z1: 173, since: 1838 },
 ];
-addPads(squares.slice(-3).map((q) => ({ x: (q.x0 + q.x1) / 2, z: (q.z0 + q.z1) / 2, w: q.x1 - q.x0 + 2, d: q.z1 - q.z0 + 2, rotY: 0 })));
+addPads(squares.slice(-4).map((q) => ({ x: (q.x0 + q.x1) / 2, z: (q.z0 + q.z1) / 2, w: q.x1 - q.x0 + 2, d: q.z1 - q.z0 + 2, rotY: 0 })));

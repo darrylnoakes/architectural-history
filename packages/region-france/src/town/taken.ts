@@ -1,5 +1,5 @@
 import type { Plot } from '@ah/kit';
-import { wallGround } from './circuit';
+import { CASTRUM_YEARS, REMNANT, wallGround } from './circuit';
 import { beside, lengthOf, nearest } from './lines';
 import { CANAL, RAIL, STATION, TGV, field, type P2 } from './plan';
 import { ROCADE, ROCADE_SINCE, roads, squares } from './roads';
@@ -49,6 +49,7 @@ takeRoad([[-145, 200.5], [-96, 200.5]], 2.6, 1852, 1992, 'rail');
 take(block(-118, 195, 34, 11, 0), 1852, 1992, 'rail');
 takeRoad(CANAL.pts, CANAL.half + 6, CANAL.since, Infinity, 'works');
 for (const w of wallGround) takeRoad([w.a, w.b], w.out, w.from, w.to, 'wall', w.back);
+take(block((REMNANT.x0 + REMNANT.x1) / 2, REMNANT.z - 1.2, REMNANT.x1 - REMNANT.x0 + 1, 7.4, 0), CASTRUM_YEARS.until, Infinity, 'wall');
 // (the by-pass with its banks)
 takeRoad(ROCADE, 24, ROCADE_SINCE, Infinity, 'works');
 

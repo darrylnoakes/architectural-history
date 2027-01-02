@@ -3,7 +3,8 @@ import type { Builder, BuildingDef, Lineage } from '@ah/kit';
 
 /*
  * The plots of the town that no story stops at are built without the faces nobody can see: the backs and the finger-thick
- * edges of panels and glazing bars laid on a wall, and the far sides of rods and rails. A street of apartment blocks then
+ * edges of panels and glazing bars laid on a wall, the far sides of rods and rails, and the undersides
+ * of what stands on the ground; their smallest trees have fewer facets. A street of apartment blocks then
  * takes half the triangles and looks the same. The heroes (variant 0) are built whole.
  */
 /** Keep the triangles of a geometry whose normal passes. */
@@ -34,6 +35,16 @@ function slim(b: Builder): Builder {
       }
       if (h < THIN && d < THIN) return add(keep(g, (x) => Math.abs(x) < 0.5), color, o, turn);
       if (h < THIN && w < THIN) return add(keep(g, (_x, _y, z) => Math.abs(z) < 0.5), color, o, turn);
+    }
+    // what stands on the ground or on another piece has no underside to show, nor has a chimney pot
+    const level = !o?.rot && (o?.at?.[1] ?? 0) <= 0.02;
+    if (g instanceof THREE.BoxGeometry && level) return add(keep(g, (_x, y) => y > -0.5), color, o, turn);
+    if (g instanceof THREE.CylinderGeometry && !o?.rot && g.parameters.radiusBottom < 0.3) return add(keep(g, (_x, y) => y > -0.9), color, o, turn);
+    // the crown of a small garden tree
+    if (g instanceof THREE.IcosahedronGeometry && g.parameters.detail === 1 && g.parameters.radius < 1.3) {
+      const few = new THREE.IcosahedronGeometry(g.parameters.radius * 1.12, 0);
+      const [now, was] = [few, g].map((q) => (q.computeBoundingBox(), q.boundingBox!.getSize(new THREE.Vector3())));
+      return add(few.scale((was.x / now.x) * 1.08, (was.y / now.y) * 1.08, (was.z / now.z) * 1.08), color, o, turn);
     }
     return add(g, color, o, turn);
   };

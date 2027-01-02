@@ -1124,7 +1124,16 @@ export class RoadNet {
       if (!dual && t.hard === undefined) {
         if (side > 0) this.strip(T, w, all, (s) => -w.outer(-1, s), (s) => w.outer(1, s));
       } else for (const r of minus(all, apart)) both(r, t.surface, inner, (s) => w.outer(side, s));
-      if (t.edgeLines) for (const r of minus(all, [...w.noEdge[key], ...w.noLanes])) line(r, (s) => side * w.edge(side, s));
+      if (t.edgeLines)
+        for (const r of minus(all, [...w.noEdge[key], ...w.noLanes])) {
+          if (!t.edgeDash) {
+            line(r, (s) => side * w.edge(side, s));
+            continue;
+          }
+          const close = w.noEdge[key].map(([a, b]): Range => [Math.max(r[0], a - 150), Math.min(r[1], b + 150)]).filter(([a, b]) => b > a);
+          const far = minus(r, close);
+          for (const [list, d] of [[far, t.edgeDash.run], [minus(r, far), t.edgeDash.near]] as const) for (const q of list) this.dashes(X, w, q, (s) => side * w.edge(side, s), d[0], d[1], 0.22);
+        }
       if (!dual) continue;
       if (t.edgeLines) for (const r of minus(all, [...w.noMedian, ...w.noLanes, ...w.taken.map((q) => q.r)])) line(r, (s) => side * (inner(s) + t.strip * 0.8), 0.18, t.inner ?? t.line);
       for (let i = 1; i < t.lanes; i++) for (const r of minus(all, [...w.noLanes, ...w.taken.filter((q) => q.lanes > i).map((q) => q.r)])) this.dashes(X, w, r, () => side * (t.median / 2 + t.strip + i * t.lane), t.dash[0], t.dash[1]);

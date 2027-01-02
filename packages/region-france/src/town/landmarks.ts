@@ -1,5 +1,6 @@
-import { P, tint, treeRow, type SiteProp } from '@ah/kit';
+import { P, tint, treeRow, type SiteProp, type Vec3 } from '@ah/kit';
 import { CITE_JARDIN, MARKET_PLACE, STATION_SQUARE } from './roads';
+import { Layers } from './small';
 
 /*
  * Single things that stand in the town and round it and have no plot of their own: the windmills on the rise, the war
@@ -44,29 +45,39 @@ export const landmarkProps: SiteProp[] = [
       for (const [x, z, r] of MILLS) postMill(b, x, ground(x, z), z, r);
     },
   },
-  {
-    // the war cemetery beyond the town: rows of white crosses, one for each of the dead of 1914 to 1918
-    id: 'war-cemetery',
-    since: 1920,
+  ...[false, true].map((late): SiteProp => ({
+    // the war cemetery beyond the town: rows of crosses, one for each of the dead of 1914 to 1918
+    // the crosses were of wood, painted dark, until the state set up lasting white ones
+    id: late ? 'war-cemetery' : 'war-cemetery-wood',
+    since: late ? 1932 : 1920,
+    ...(late ? {} : { until: 1932 }),
     build(b, ground) {
+      const cross = late ? P.white : 0x2e2822;
       const { x: cx, z: cz } = WAR_CEMETERY;
       const y = ground(cx, cz);
-      b.box(46, 0.12, 34, tint(P.grass, 0.04), { at: [cx, y - 0.02, cz], jitter: false });
+      // (mown grass over the whole of it, a little above the field it was taken from, which slopes)
+      const L = new Layers();
+      const at = (i: number, j: number): Vec3 => {
+        const [x, z] = [cx - 23 + (i * 46) / 16, cz - 17 + (j * 34) / 12];
+        return [x, Math.max(ground(x, z), ground(x + 1.5, z), ground(x - 1.5, z), ground(x, z + 1.5), ground(x, z - 1.5)) + 0.09, z];
+      };
+      for (let i = 0; i < 16; i++) for (let j = 0; j < 12; j++) L.of(tint(P.grass, 0.02)).quad(at(i, j + 1), at(i + 1, j + 1), at(i + 1, j), at(i, j));
+      L.add(b);
       for (const [w, d, ox, oz] of [[46, 0.5, 0, -17], [46, 0.5, 0, 17], [0.5, 34, -23, 0], [0.5, 34, 23, 0]]) b.box(w, 0.9, d, P.craie, { at: [cx + ox, y, cz + oz], jitter: false });
       for (let i = -9; i <= 9; i++) {
         for (let j = -5; j <= 5; j++) {
           if (i === 0) continue; // the central path
           const x = cx + i * 2.2;
           const z = cz + j * 2.7;
-          b.box(0.12, 0.85, 0.08, P.white, { at: [x, y, z], jitter: false });
-          b.box(0.5, 0.12, 0.08, P.white, { at: [x, y + 0.5, z], jitter: false });
+          b.box(0.12, 0.85, 0.08, cross, { at: [x, ground(x, z), z], jitter: false });
+          b.box(0.5, 0.12, 0.08, cross, { at: [x, ground(x, z) + 0.5, z], jitter: false });
         }
       }
       b.box(0.5, 5, 0.5, P.craie, { at: [cx, y, cz - 13] });
       b.box(2.4, 0.5, 0.5, P.craie, { at: [cx, y + 3.4, cz - 13] });
       b.cyl(0.05, 9, P.steel, { at: [cx, y, cz + 12], segs: 5 });
     },
-  },
+  })),
   {
     // the monument aux morts: a bronze infantryman on a stone pier, in the square before the station
     id: 'war-memorial',

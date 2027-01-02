@@ -6,14 +6,16 @@ import { Layers, fine, frame, horse, type Fr } from './small';
 /*
  * The lateral canal (1841). It was carried a little above the meadows between two low banks, as such canals were, with a
  * towpath on the one next to the river and poplars planted along both. One lock lets boats down into the river above the
- * town. Until about 1930 the boats are towed by horses; the locks were lengthened to 38.5 m for the péniche of 300
- * tonnes under the law of 1879 (gabarit Freycinet).
+ * town. Its chamber took boats of 30.4 m by 5.2 m at first (the Becquey gauge); under the law of 1879 (Freycinet) the locks
+ * were lengthened to 39 m for the péniche of 300 tonnes, here in about 1890. The boats are towed by horses until about 1930.
  */
 const zero = () => 0;
 const MUD = 0x7c705a;
 const END = CANAL.pts[CANAL.pts.length - 1];
 /** The lock lies along the last piece of the canal, its lower gates towards the river. */
-export const LOCK = { x: END[0] + 21, z: END[1] + 0.6, rotY: Math.atan2(43, 1.4), long: 42, half: 2.7 };
+export const LOCK = { x: END[0] + 21, z: END[1] + 0.6, rotY: Math.atan2(43, 1.4), long: 42, short: 33, half: 2.7 };
+/** The year the lock was lengthened. */
+const LONGER = 1890;
 /** The cut from the lock to the river. */
 export const TAIL: P2[] = [[END[0] + 42, END[1] + 1.4], [-206, 158], [-196, 149]];
 const LEVEL = CANAL.water + 0.9;
@@ -50,11 +52,21 @@ function banks(b: Builder): void {
 }
 
 /** The lock: a chamber of dressed stone, two pairs of gates, the keeper's house and the cut to the river. */
-function lock(b: Builder): void {
+function lock(b: Builder, long: number): void {
   const stone = P.pierreBlonde;
-  const { long, half } = LOCK;
+  const { half } = LOCK;
+  // (it was lengthened at the upper end: the lower gates, by the river, stay where they are)
+  const up = (LOCK.long - long) / 2;
+  const [hx, hz] = [Math.sin(LOCK.rotY) * up, Math.cos(LOCK.rotY) * up];
   b.dig([...offset(TAIL, -4.6), ...offset(TAIL, 4.6).reverse()], 2.6, { slope: 1.6, color: mix(P.earth, P.grass, 0.4) });
-  b.group({ at: [LOCK.x, 0, LOCK.z], rotY: LOCK.rotY }, () => {
+  if (up) {
+    // the canal comes on to the head of the shorter chamber
+    b.group({ at: [LOCK.x, 0, LOCK.z], rotY: LOCK.rotY }, () => {
+      for (const s of [-1, 1]) b.box(1.2, 1.6, up * 2 + 1, mix(P.grass, P.meadow, 0.5), { at: [s * (half + 0.6), -0.1, -LOCK.long / 2 + up], jitter: false });
+      b.box(half * 2, 0.05, up * 2 + 5, P.water, { at: [0, LEVEL - 0.05, -LOCK.long / 2 + up - 1.5], mat: 'glass', jitter: false });
+    });
+  }
+  b.group({ at: [LOCK.x + hx, 0, LOCK.z + hz], rotY: LOCK.rotY }, () => {
     // (local +z runs downstream)
     b.dig([[-half - 1.4, -long / 2 + 1], [half + 1.4, -long / 2 + 1], [half + 1.4, long / 2 + 1], [-half - 1.4, long / 2 + 1]], 2.8, { slope: 0.3, color: MUD });
     for (const s of [-1, 1]) {
@@ -127,21 +139,22 @@ const ALL = lengthOf(CANAL.pts);
 
 export const canalProps: SiteProp[] = [
   { id: 'canal', since: CANAL.since, build: banks },
-  { id: 'canal-lock', since: CANAL.since, solid: true, build: lock },
-  {
-    // the boats of the horse age: of oak, tarred, with a hut for the horse or a cabin, and a pair of horses on the towpath
-    id: 'canal-boats-towed',
-    since: CANAL.since + 2,
-    until: 1930,
+  { id: 'canal-lock', since: CANAL.since, until: LONGER, solid: true, build: (b) => lock(b, LOCK.short) },
+  { id: 'canal-lock-long', since: LONGER, solid: true, build: (b) => lock(b, LOCK.long) },
+  // the boats of the horse age: of oak, tarred, with a hut for the horse or a cabin, and a pair of horses on the towpath
+  ...([['canal-boats-towed', CANAL.since + 2, LONGER, 30], ['canal-boats-towed-long', LONGER, 1930, 38]] as const).map(([id, since, until, long]): SiteProp => ({
+    id,
+    since,
+    until,
     build(b) {
       const L = new Layers();
-      peniche(L, berth(ALL - 120, 1.6), { long: 30, hull: 0x2c2622, trim: 0x8a5a34, deck: 'hatches' });
-      peniche(L, berth(ALL - 30, 2.2), { long: 30, hull: 0x30302c, trim: 0x53705c, deck: 'coal' });
-      peniche(L, berth(ALL - 250, 2.6), { long: 30, hull: 0x2c2622, trim: 0x9a4a38, deck: 'coal' });
+      peniche(L, berth(ALL - 120, 1.6), { long, hull: 0x2c2622, trim: 0x8a5a34, deck: 'hatches' });
+      peniche(L, berth(ALL - 30, 2.2), { long, hull: 0x30302c, trim: 0x53705c, deck: 'coal' });
+      peniche(L, berth(ALL - 250, 2.6), { long, hull: 0x2c2622, trim: 0x9a4a38, deck: 'coal' });
       for (const k of [0, 3.2]) horse(L, berth(ALL - 78 + k, -CANAL.half - 1.8, LEVEL + 0.45), k ? 0x6b4a33 : 0x9a8c78);
       L.add(b);
     },
-  },
+  })),
   {
     id: 'canal-boats-motor',
     since: 1930,

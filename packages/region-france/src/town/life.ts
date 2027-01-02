@@ -1,21 +1,21 @@
-import { P, busStop, footbridge, lamp, marketStalls, riverBoat, weir, type Builder, type Road, type SiteProp, type Vec3 } from '@ah/kit';
+import { P, footbridge, marketStalls, riverBoat, weir, type Builder, type Road, type SiteProp, type Vec3 } from '@ah/kit';
 import './country';
 import { along, beside, lengthOf, nearest } from './lines';
-import { RIVER, field, type P2 } from './plan';
-import { BOULEVARD_DE_LA_GARE, GRAND_PLACE, MARKET_PLACE, NEW_PARIS, ROUTE_DE_FLANDRE, ROUTE_DE_REIMS_EST, ROUTE_OUEST, RUE_DES_FILATURES, STATION_SQUARE, AVENUE_DE_L_EUROPE, roads } from './roads';
+import { PONT, RIVER, field, over, type P2 } from './plan';
+import { GRAND_PLACE, MARKET_PLACE, PEDESTRIAN, ROUTE_OUEST, STATION_SQUARE, roads } from './roads';
 import { block } from './sizes';
 import { Layers, PAINT, cart, coach, folk, frame, lowCar, rng, van, type Lie } from './small';
-import { RUNS } from './fabric';
-import { HALF, free, hits, take } from './taken';
+import './fabric';
+import { free, hits, take } from './taken';
 
 /*
- * What moves and what stands about: carts, carriages and cars, people, market days, street lamps, and the works and boats
- * on the water. The lamps are oil lanterns from about 1780, gas from 1845 and electric from the 1950s.
+ * What moves and what stands about: carts, carriages and cars, people, market days, and the works and boats on the water.
+ * Lamps, paving and the rest of the street's own things are in `furniture.ts`.
  */
 const END = Infinity;
 const standing = (r: Road, y: number) => (r.since ?? -Infinity) <= y && (r.until ?? Infinity) > y;
 /** Places along the streets of a year, clear of the crossings. */
-function places(from: number, to: number, gap: number, seed: number, edge: (r: Road) => number, o: { kinds?: Road['kind'][]; clear?: number; within?: number } = {}): { x: number; z: number; rotY: number; r: number }[] {
+export function places(from: number, to: number, gap: number, seed: number, edge: (r: Road) => number, o: { kinds?: Road['kind'][]; clear?: number; within?: number } = {}): { x: number; z: number; rotY: number; r: number }[] {
   const out: { x: number; z: number; rotY: number; r: number }[] = [];
   const now = roads.filter((r) => standing(r, from) && standing(r, Math.min(to - 1, 2024)) && r.kind !== 'path');
   const r = rng(seed);
@@ -43,8 +43,9 @@ const parked = (r: Road): number => (r.kind === 'main' ? 2.5 : 1.6);
 // ------------------------------------------------------------------ traffic
 
 const LOADS = [0xb3a75f, 0x8a6f4d, 0xcbb898, 0x7d6a4a, 0xb9a58a, null];
-const traffic = (id: string, from: number, to: number, gap: number, draw: (L: Layers, f: ReturnType<typeof frame>, k: number, q: () => number) => void, edge = driving, kinds?: Road['kind'][]): SiteProp => {
-  const spots = places(from, to, gap, from + 17, edge, { kinds });
+const traffic = (id: string, from: number, to: number, gap: number, draw: (L: Layers, f: ReturnType<typeof frame>, k: number, i: number) => void, edge = driving, kinds?: Road['kind'][]): SiteProp => {
+  // (no cars in the streets that were given back to walkers)
+  const spots = places(from, to, gap, from + 17, edge, { kinds }).filter((s) => to <= PEDESTRIAN.since || !PEDESTRIAN.streets.some((pts) => nearest(pts, s.x, s.z).d < 6));
   return {
     id,
     since: from,
@@ -52,9 +53,8 @@ const traffic = (id: string, from: number, to: number, gap: number, draw: (L: La
     solid: true,
     build(b: Builder, g: Lie) {
       const L = new Layers();
-      const q = rng(from);
-      for (const s of spots) {
-        draw(L, frame(s.x, g(s.x, s.z), s.z, s.rotY), s.r, q);
+      for (const [i, s] of spots.entries()) {
+        draw(L, frame(s.x, g(s.x, s.z), s.z, s.rotY), s.r, i);
         b.collider(1.7, 3.8, { at: [s.x, 0, s.z], rotY: s.rotY });
       }
       L.add(b);
@@ -63,14 +63,17 @@ const traffic = (id: string, from: number, to: number, gap: number, draw: (L: La
 };
 const paint = (age: keyof typeof PAINT, k: number) => PAINT[age][Math.floor(k * 977) % PAINT[age].length];
 const carts = (L: Layers, f: ReturnType<typeof frame>, k: number) => cart(L, f, LOADS[Math.floor(k * 601) % LOADS.length], k < 0.4 ? 0x8a7a66 : 0x6b4a33);
+const cabs = (L: Layers, f: ReturnType<typeof frame>, k: number) => (k < 0.45 ? coach(L, f, [0x26221f, 0x2b2f3a, 0x3a2622][Math.floor(k * 300) % 3], 2.1) : carts(L, f, k));
 const movement: SiteProp[] = [
   traffic('carts-roman', -30, 272, 130, carts),
   traffic('carts-early-medieval', 540, 1100, 200, carts),
   traffic('carts-medieval', 1130, 1520, 120, carts),
   traffic('carts-early-modern', 1524, 1755, 110, carts),
   traffic('carts-and-coaches', 1758, 1846, 105, (L, f, k) => (k < 0.35 ? coach(L, f, [0x4a2f2a, 0x2f4a3c, 0x6d5a2a][Math.floor(k * 300) % 3], k < 0.12 ? 3.4 : 2.2) : carts(L, f, k))),
-  traffic('carts-and-cabs', 1850, 1908, 82, (L, f, k) => (k < 0.45 ? coach(L, f, [0x26221f, 0x2b2f3a, 0x3a2622][Math.floor(k * 300) % 3], 2.1) : carts(L, f, k))),
-  traffic('cars-and-carts', 1910, 1942, 78, (L, f, k) => (k < 0.5 ? lowCar(L, f, paint('twenties', k), 'twenties') : k < 0.62 ? van(L, f, 0x3a3532, 0x6d5a42) : carts(L, f, k))),
+  traffic('carts-and-cabs', 1850, 1904, 82, cabs),
+  // (the doctor's motor car, and the mill owner's)
+  traffic('carts-and-first-cars', 1905, 1920, 82, (L, f, k, i) => (i === 3 || i === 17 ? lowCar(L, f, [0x6d2a24, 0x2f4a3c][i % 2], 'brass') : cabs(L, f, k))),
+  traffic('cars-and-carts', 1922, 1942, 78, (L, f, k) => (k < 0.5 ? lowCar(L, f, paint('twenties', k), 'twenties') : k < 0.62 ? van(L, f, 0x3a3532, 0x6d5a42) : carts(L, f, k))),
   traffic('cars-1950s', 1948, 1971, 50, (L, f, k) => (k < 0.84 ? lowCar(L, f, paint('fifties', k), 'fifties') : van(L, f, 0x8a9296, 0x9aa0a0)), parked),
   traffic('cars-1980s', 1973, 1996, 34, (L, f, k) => (k < 0.9 ? lowCar(L, f, paint('eighties', k), 'eighties') : van(L, f, 0xe6e2d6, 0xe6e2d6)), parked),
   traffic('cars-today', 1998, END, 32, (L, f, k) => (k < 0.88 ? lowCar(L, f, paint('now', k), 'now') : van(L, f, 0xf0efea, 0xf0efea)), parked),
@@ -125,48 +128,6 @@ const markets: SiteProp[] = [
   market('market-stalls-early-modern', 1624, 1868, 'cloth', [[G.x0 + 16, G.z1 - 13, 21, 15]]),
   market('market-stalls-striped', 1872, 1988, 'striped', [[G.x0 + 15, G.z1 - 13, 21, 15], [G.x1 - 10, G.z1 - 13, 7, 10]]),
   market('market-stalls-today', 1992, END, 'gazebo', [[G.x0 + 15, G.z1 - 13, 21, 15], [G.x1 - 10, G.z1 - 13, 7, 10]]),
-];
-
-// ------------------------------------------------------------------ lamps, milestones, stops
-
-const spotsOf = (from: number, to: number, gap: number, seed: number, within = 330) =>
-  places(from, to, gap, seed, (r) => (r.kind === 'main' ? 4.7 : 3.5), { clear: 6.4, within }).filter((s) => free(block(s.x, s.z, 0.7, 0.7, 0), from, Math.min(to, 2024), 0, 0.8, (t) => t.what === 'road' || t.what === 'square'));
-const lights = (id: string, from: number, to: number, kind: 'gas' | 'modern', gap: number, within: number): SiteProp => {
-  const spots = spotsOf(from, to, gap, 99, within);
-  return {
-    id,
-    since: from,
-    ...(to < END ? { until: to } : {}),
-    solid: true,
-    build(b, g) {
-      for (const s of spots) lamp(b, kind, [s.x, g(s.x, s.z), s.z] as Vec3, s.rotY - Math.PI / 2);
-    },
-  };
-};
-const furniture: SiteProp[] = [
-  lights('gas-lamps-first', 1845, 1891, 'gas', 34, 215),
-  lights('gas-lamps', 1891, 1957, 'gas', 38, 330),
-  lights('electric-lamps', 1957, 1996, 'modern', 38, 400),
-  lights('electric-lamps-today', 1996, END, 'modern', 38, 420),
-  {
-    // the milestones of the royal roads, one each thousand toises from Paris (about 1775), and the kilometre stones after them
-    id: 'milestones',
-    since: 1775,
-    build(b, g) {
-      const L = new Layers();
-      for (const pts of [ROUTE_DE_FLANDRE, ROUTE_OUEST, ROUTE_DE_REIMS_EST]) for (const s of [70, 170, 290]) {
-        const p = beside(pts, s, 1, 5.6);
-        const f = frame(p.x, g(p.x, p.z), p.z, p.rotY);
-        L.box(P.craie, f, -0.25, 0.25, -0.3, 0.75, -0.18, 0.18);
-        L.heap(P.craie, f, 0, 0, [[0.25, 0.75], [0.16, 0.95], [0, 1]], 6);
-      }
-      L.add(b);
-    },
-  },
-  ...([['gare', BOULEVARD_DE_LA_GARE, 185, 1], ['filatures', RUE_DES_FILATURES, 60, -1], ['europe', AVENUE_DE_L_EUROPE, 130, 1], ['paris', NEW_PARIS, 110, 1]] as const).map(([id, pts, s, side]): SiteProp => {
-    const p = beside(pts, s, side, 5.1);
-    return { id: `bus-stop-sign-${id}`, since: 1966, solid: true, build: (b, g) => busStop(b, g, [p.x, p.z], p.rotY, { style: 'glass' }) };
-  }),
 ];
 
 // ------------------------------------------------------------------ on the water
@@ -265,6 +226,13 @@ const water: SiteProp[] = [
       L.add(b);
     },
   },
+  // the timber decks laid over the broken arches of the old bridge in each war, until it is built again
+  ...([['bridge-timber-1914', 1915, 1920], ['bridge-timber-1940', 1941, 1947]] as const).map(([id, since, until]): SiteProp => ({
+    id,
+    since,
+    until,
+    build: (b, g) => footbridge(b, g, 'timber', over(PONT, -18), over(PONT, 18), { w: 4.4, rise: 0.55 }),
+  })),
   { id: 'mill-footbridge-timber', since: 1096, until: 1872, build: (b, g) => footbridge(b, g, 'timber', [-110, 94], [-110, 108.5], { w: 2 }) },
   { id: 'mill-footbridge-iron', since: 1872, build: (b, g) => footbridge(b, g, 'iron', [-110, 94], [-110, 108.5], { w: 2 }) },
   {
@@ -302,35 +270,4 @@ const water: SiteProp[] = [
     }
   } },
 ];
-// ---- paving from wall to wall: the streets inside the ramparts had no footway until the nineteenth century
-const CROSS: P2[][] = [[[0, 0], [0, -66]], [[0, 0], [0, 66]], [[0, 0], [66, 0]], [[0, 0], [-66, 0]]];
-const paving: SiteProp[] = ([[1200, 1262], [1262, 1500], [1500, 1762], [1762, 1789]] as const).map(([since, until]) => ({
-  id: `street-paving-${since}`,
-  since,
-  until,
-  build(b, g) {
-    const L = new Layers();
-    const lines: [P2[], number][] = [...CROSS.map((pts): [P2[], number] => [pts, HALF.main]), ...RUNS.filter((r) => r.zone === 'town' && !r.cite && r.kind !== 'path' && r.from <= since + 12 && (r.until ?? until) >= until).map((r): [P2[], number] => [r.pts, HALF[r.kind ?? 'main']])];
-    for (const [pts, half] of lines) {
-      const len = lengthOf(pts);
-      const n = Math.ceil(len / 2);
-      const at = (i: number, v: number): Vec3 => {
-        const p = beside(pts, (len * i) / n, 1, v);
-        // (beside the carriageway the ground is drawn coarsely: the highest point around keeps the setts above it)
-        const e = Math.abs(v) > half * 0.6 ? 1.3 : 0;
-        return [p.x, Math.max(g(p.x, p.z), g(p.x + e, p.z), g(p.x - e, p.z), g(p.x, p.z + e), g(p.x, p.z - e)) + 0.06, p.z];
-      };
-      const T = L.of(0x858073);
-      for (let i = 0; i < n; i++) for (let k = -3; k < 3; k++) {
-        const [u, v] = [(k * (half - 0.1)) / 3, ((k + 1) * (half - 0.1)) / 3];
-        const q = [at(i, u), at(i + 1, u), at(i + 1, v), at(i, v)] as const;
-        const up = (q[1][2] - q[0][2]) * (q[3][0] - q[0][0]) - (q[1][0] - q[0][0]) * (q[3][2] - q[0][2]) > 0;
-        if (up) T.quad(...q);
-        else T.quad(q[3], q[2], q[1], q[0]);
-      }
-    }
-    L.add(b);
-  },
-}));
-
-export const lifeProps: SiteProp[] = [...paving, ...movement, ...people, ...markets, ...furniture, ...water];
+export const lifeProps: SiteProp[] = [...movement, ...people, ...markets, ...water];

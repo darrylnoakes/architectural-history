@@ -16,7 +16,7 @@ import { tree, type Tree } from './trees';
  * vines on the sunny side of the valley, and the meadows by the water.
  *
  * The dates. An order of 1720 had the royal roads planted with a row on each side, and it was done as each road was made
- * up in the years after 1740. The great clearing of the woods was in the eleventh to the thirteenth centuries. Vines stood on the slopes of
+ * up in the years after 1740: with elms in the eighteenth century, and with planes on the road of the railway age. The great clearing of the woods was in the eleventh to the thirteenth centuries. Vines stood on the slopes of
  * the Oise, the Aisne and the Laonnois until the railway brought cheaper wine from the south, and mildew and phylloxera
  * finished them between 1870 and 1890. The plane trees and elms of the main roads were felled from the 1960s for the cars.
  */
@@ -71,10 +71,10 @@ const near = (pts: P2[], m: number) => pts.filter((p) => Math.hypot(p[0], p[1]) 
 const cut = (pts: P2[], axis: 0 | 1, [a, b]: readonly [number, number]) => pts.filter((p) => p[axis] < Math.min(a, b) - 6 || p[axis] > Math.max(a, b) + 6);
 
 // ---- the royal roads, each planted when it was made up; then felled for the cars, but for the road to Flanders
-plant('trees-old-paris-road', both(near(OLD_PARIS, 430), 7.4, 11, 11, 'lime', 60), 1746, 1849);
-plant('trees-flanders-road', both(near(ROUTE_DE_FLANDRE, 700), 7.4, 11, 12, 'lime', 20), 1752, 1978);
-plant('trees-west-road', both(near(ROUTE_OUEST, 620), 7.4, 11, 12, 'lime', 20), 1761, 1966);
-plant('trees-reims-road', both(near(ROUTE_DE_REIMS_EST, 620), 7.4, 11, 12, 'plane', 20), 1769, 1971);
+plant('trees-old-paris-road', both(near(OLD_PARIS, 430), 7.4, 11, 11, 'elm', 60), 1746, 1849);
+plant('trees-flanders-road', both(near(ROUTE_DE_FLANDRE, 700), 7.4, 11, 12, 'elm', 20), 1752, 1978);
+plant('trees-west-road', both(near(ROUTE_OUEST, 620), 7.4, 11, 12, 'elm', 20), 1761, 1966);
+plant('trees-reims-road', both(near(ROUTE_DE_REIMS_EST, 620), 7.4, 11, 12, 'elm', 20), 1769, 1971);
 plant('trees-route-nationale', both(near(NEW_PARIS, 640), 7.4, 11, 12, 'plane', 120), 1853, 1974);
 // ---- the boulevards on the line of the ramparts: two rows of limes on each side, as laid out in 1890
 plant('trees-boulevard', [...both(BOULEVARD, 6.2, 7.5, 8.5, 'lime', 4), ...both(BOULEVARD, 9.6, 7.5, 8.5, 'lime', 8)], 1891, END, { room: 1 });
@@ -135,6 +135,17 @@ for (let i = 0; i < 90; i++) {
 }
 plant('trees-castle-hill-early', hill, -Infinity, 950);
 plant('trees-castle-hill', hill, 1640, END);
+// (once the ruin was something to walk to, the slopes away from the town were let go to wood)
+const slopes: Spot[] = [];
+for (let i = 0; i < 120; i++) {
+  const [a, t] = [2.2 + r() * 3.6, 44 + r() * 52];
+  slopes.push([CASTLE_HILL.x + Math.sin(a) * t, CASTLE_HILL.z + Math.cos(a) * t, 7 + r() * 6, 'wood']);
+}
+plant('castle-wood', slopes, 1812, END, { room: 3 });
+// plane trees on the lawns of the estate
+const lawns: Spot[] = [];
+for (let i = 0; i < 130; i++) lawns.push([176 + r() * 176, 222 + r() * 130, 6.5 + r() * 2.5, r() < 0.75 ? 'plane' : 'lime']);
+plant('trees-estate-lawns', lawns, 1968, END, { room: 5 });
 
 // ---- hedges of trees round a few closes, and single trees in the fields
 const lone: Spot[] = [];

@@ -11,8 +11,8 @@ import { suspensionBridge } from './08-suspension-bridge';
 import { prestressedBridge } from './09-prestressed-bridge';
 import { footbridge } from './10-footbridge';
 
-// The bridges blown up in 1914, 1918 and 1940 are handled by the town plan, so no stage here
-// carries an end for the wars.
+// The bridges blown up in 1914 and 1940 are handled by the town plan (`struck` in plots.ts), so no
+// stage here carries an end for the wars.
 const lineage: Lineage = {
   id: 'pont',
   name: 'Le Pont',

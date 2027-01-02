@@ -150,7 +150,18 @@ export function coach(L: Layers, f: Fr, color: number, long = 2.4): void {
   for (const x of [-0.5, 0.5]) horse(L, (u, y, z) => f(x + u, y, z + long / 2 + 2.4), x < 0 ? 0x6b4a33 : 0x8a7a66);
 }
 /** A car of some sixty triangles for the streets, nose toward local +Z. */
-export function lowCar(L: Layers, f: Fr, color: number, age: 'twenties' | 'fifties' | 'eighties' | 'now'): void {
+export function lowCar(L: Layers, f: Fr, color: number, age: 'brass' | 'twenties' | 'fifties' | 'eighties' | 'now'): void {
+  if (age === 'brass') {
+    // open, high off the ground, on four thin wheels, with a brass radiator and the hood folded behind
+    L.box(P.black, f, -0.5, 0.5, 0.5, 0.68, -1.5, 1.55);
+    L.box(color, f, -0.66, 0.66, 0.68, 1.2, -1.45, -0.2);
+    L.box(color, f, -0.4, 0.4, 0.68, 1.15, 0.55, 1.45);
+    L.box(0xb08a3c, f, -0.42, 0.42, 0.62, 1.2, 1.45, 1.55);
+    L.box(0x3a2a20, f, -0.58, 0.58, 1.2, 1.55, -1.5, -1.2);
+    L.box(0x3a2a20, f, -0.58, 0.58, 1, 1.35, -0.45, -0.25);
+    for (const z of [-1.1, 1.2]) for (const s of [-0.68, 0.68]) L.heap(0x4a4038, (x, y, w) => f(s + y, x + 0.42, z + w), 0, 0, [[0.42, -0.04], [0.42, 0.04], [0, 0.05]], 8);
+    return;
+  }
   if (age === 'twenties') {
     L.box(P.black, f, -0.8, 0.8, 0.35, 0.62, -1.7, 1.75);
     L.box(color, f, -0.68, 0.68, 0.55, 1.15, -1.6, 0.35);

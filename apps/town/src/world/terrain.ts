@@ -245,6 +245,105 @@ function ribbon(
   }
 }
 
+/** The carriageway of a street, to ask how far a place is from its middle. */
+class Carriageway {
+  readonly half: number;
+  readonly main: boolean;
+  private readonly box: [number, number, number, number];
+  constructor(readonly road: Road, st: StreetStyle) {
+    this.half = roadWidth(road.kind, st) / 2;
+    this.main = road.kind === 'main' || road.kind === 'highway';
+    const [xs, zs] = [road.pts.map((p) => p[0]), road.pts.map((p) => p[1])];
+    this.box = [Math.min(...xs) - 12, Math.min(...zs) - 12, Math.max(...xs) + 12, Math.max(...zs) + 12];
+  }
+  /** Whether a straight line passes anywhere close to it. */
+  near(p: readonly number[], q: readonly number[]): boolean {
+    const b = this.box;
+    return Math.max(p[0], q[0]) > b[0] && Math.min(p[0], q[0]) < b[2] && Math.max(p[1], q[1]) > b[1] && Math.min(p[1], q[1]) < b[3];
+  }
+  /** Distance from its middle line; Infinity anywhere well away from it. */
+  distance(x: number, z: number): number {
+    const b = this.box;
+    if (x < b[0] || z < b[1] || x > b[2] || z > b[3]) return Infinity;
+    let best = Infinity;
+    const pts = this.road.pts;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [ax, az] = pts[i];
+      const [dx, dz] = [pts[i + 1][0] - ax, pts[i + 1][1] - az];
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+      best = Math.min(best, Math.hypot(x - ax - dx * t, z - az - dz * t));
+    }
+    return best;
+  }
+}
+
+/** A line cut into painted marks: `dash` gives their length and the gap after them at a place. Each follows the line's bends. */
+function dashesAlong(pts: [number, number][], dash: (x: number, z: number) => [number, number]): [number, number][][] {
+  const s = [0];
+  for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const at = (d: number): [number, number] => {
+    let i = 1;
+    while (i < pts.length - 1 && s[i] < d) i++;
+    const t = (d - s[i - 1]) / (s[i] - s[i - 1] || 1);
+    return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+  };
+  const out: [number, number][][] = [];
+  for (let d = 2; ; ) {
+    if (d >= s[s.length - 1]) return out;
+    const [mark, gap] = dash(...at(d));
+    if (d + mark > s[s.length - 1] - 1) return out;
+    out.push([at(d), ...pts.filter((_, i) => s[i] > d + 0.1 && s[i] < d + mark - 0.1), at(d + mark)]);
+    d += mark + gap;
+  }
+}
+
+/** The pavements of a street as a strip on each side, left out where they would lie in the carriageway of another street. */
+function footways(land: Pick<Land, 'natural' | 'cuts'>, pts: [number, number][], w: number, pavement: number, others: Carriageway[], out: Strip) {
+  const half = w / 2 + pavement;
+  const near = others.filter((o) => pts.some((p, i) => i > 0 && o.near(p, pts[i - 1])));
+  const close = (x: number, z: number) => near.some((o) => o.distance(x, z) < o.half + half + 2);
+  // in short steps past a junction
+  const at: [number, number][] = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [[ax, az], [bx, bz]] = [pts[i], pts[i + 1]];
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az)));
+    let last = -4;
+    for (let k = 0; k < n; k++) {
+      const p: [number, number] = [ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n];
+      if (k === 0 || k - last >= 4 || close(...p)) {
+        at.push(p);
+        last = k;
+      }
+    }
+  }
+  at.push(pts[pts.length - 1]);
+  const base = out.pos.length / 3;
+  const inside: boolean[] = [];
+  at.forEach(([x, z], i) => {
+    const [p, q] = [at[Math.max(0, i - 1)], at[Math.min(at.length - 1, i + 1)]];
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const [nx, nz] = [-(q[1] - p[1]) / l, (q[0] - p[0]) / l];
+    const yl = Math.max(0, land.natural(x - nx * half, z - nz * half));
+    const yr = Math.max(0, land.natural(x + nx * half, z + nz * half));
+    const bulge = Math.max(0, Math.max(0, land.natural(x, z)) - (yl + yr) / 2);
+    const here = close(x, z);
+    // (the inner edge tucks a little under the carriageway)
+    for (const c of [-half, -w / 2 + 0.1, w / 2 - 0.1, half]) {
+      const [px, pz] = [x + nx * c, z + nz * c];
+      out.pos.push(px, yl + (yr - yl) * (0.5 + c / (2 * half)) + bulge + PAVE_Y, pz);
+      inside.push(here && near.some((o) => o.distance(px, pz) < o.half - 0.05));
+    }
+  });
+  for (let i = 0; i + 1 < at.length; i++) {
+    if (!land.cuts.empty && land.cuts.depth((at[i][0] + at[i + 1][0]) / 2, (at[i][1] + at[i + 1][1]) / 2) > 0.05) continue;
+    for (const k of [0, 2]) {
+      const a = i * 4 + k;
+      if (inside[a] && inside[a + 1] && inside[a + 4] && inside[a + 5]) continue;
+      out.idx.push(base + a, base + a + 1, base + a + 4, base + a + 1, base + a + 5, base + a + 4);
+    }
+  }
+}
+
 interface Strip {
   pos: number[];
   idx: number[];
@@ -832,8 +931,16 @@ export class Terrain {
   private cutsVersion = 0;
   private blend = 1;
   private roadGroup = new THREE.Group();
-  private roadMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
-  private paveMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
+  /** A carriageway's and a pavement's material for the era's own surface (''), and for any other a street may have. */
+  private streetMat = new Map<string, [THREE.MeshStandardMaterial, THREE.MeshStandardMaterial]>();
+  private streetMats(key: string) {
+    let m = this.streetMat.get(key);
+    if (!m) {
+      const make = () => new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
+      this.streetMat.set(key, (m = [make(), make()]));
+    }
+    return m;
+  }
   private lineMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xe9e6da, side: THREE.DoubleSide });
   private pathMat = new THREE.MeshStandardMaterial({ roughness: 1, color: 0xffffff, side: THREE.DoubleSide });
   private water: THREE.Mesh;
@@ -929,7 +1036,8 @@ export class Terrain {
    */
   setEra(era: Era, year: number, instant: boolean) {
     const squares = this.land.site.squares.filter((q) => (q.since ?? -Infinity) <= year).length;
-    const lanes = this.land.roadsAt(year).map((r) => r.id).join(',');
+    const own = this.land.site.streets?.surface;
+    const lanes = this.land.roadsAt(year).map((r) => (own ? `${r.id}:${own(r.id, year) ?? ''}` : r.id)).join(',');
     const dug = this.land.cutsVersion !== this.cutsVersion;
     this.cutsVersion = this.land.cutsVersion;
     const where = dug ? this.land.dirty.splice(0) : [];
@@ -1006,10 +1114,18 @@ export class Terrain {
       this.roadGroup.remove(child);
     }
     const st = STREET_STYLES[era.env.streets];
-    this.roadMat.color.setHex(st.color, THREE.SRGBColorSpace);
-    this.paveMat.color.setHex(st.pavementColor || st.color, THREE.SRGBColorSpace);
-    const road = { pos: [] as number[], idx: [] as number[] };
-    const pave = { pos: [] as number[], idx: [] as number[] };
+    // (a street may have a surface of its own, before or after the rest: each surface is a sheet of its own colour)
+    const surfaces = new Map<StreetStyle, { road: Strip; pave: Strip }>();
+    const sheet = (s: StreetStyle) => {
+      let q = surfaces.get(s);
+      if (!q) surfaces.set(s, (q = { road: { pos: [], idx: [] }, pave: { pos: [], idx: [] } }));
+      return q;
+    };
+    const own = this.land.site.streets?.surface;
+    const styleOf = (id: string): StreetStyle => {
+      const s = own?.(id, year);
+      return s ? STREET_STYLES[s] : st;
+    };
     const lines = { pos: [] as number[], idx: [] as number[] };
     const paths = { pos: [] as number[], idx: [] as number[] };
     this.pathMat.color.setHex(pathColor(era.env.streets), THREE.SRGBColorSpace);
@@ -1017,35 +1133,47 @@ export class Terrain {
     // hollow, on the mesh, so that it does not sink out of sight under it.
     const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)) };
     const standing = new Set<string>();
+    let crossing: Carriageway[] | undefined;
     for (const r of this.land.roadsAt(year)) {
       standing.add(r.id);
+      const rs = styleOf(r.id);
       let part = this.laid.get(r.id);
       if (!part || where?.some((q) => q.x1 >= part!.box.x0 && q.x0 <= part!.box.x1 && q.z1 >= part!.box.z0 && q.z0 <= part!.box.z1) || !where) {
-        part = this.layRoad(land, r, st);
+        const others = this.land.site.streets ? (crossing ??= this.land.roadsAt(year).filter((q) => q.kind !== 'path').map((q) => new Carriageway(q, styleOf(q.id)))).filter((c) => c.road !== r) : [];
+        // (lines are painted on a street only in an age that paints them)
+        part = this.layRoad(land, r, rs === st ? st : { ...rs, lines: rs.lines && st.lines }, others);
         this.laid.set(r.id, part);
       }
-      append(road, part.road);
-      append(pave, part.pave);
+      append(sheet(rs).road, part.road);
+      append(sheet(rs).pave, part.pave);
       append(lines, part.lines);
       append(paths, part.paths);
     }
     for (const id of [...this.laid.keys()]) if (!standing.has(id)) this.laid.delete(id);
     // the squares: once streets have pavements they are flagged over rather than left as carriageway
-    for (const sq of this.land.site.squares) {
+    for (const [i, sq] of this.land.site.squares.entries()) {
       if ((sq.since ?? -Infinity) > year) continue;
       const y = this.land.height((sq.x0 + sq.x1) / 2, (sq.z0 + sq.z1) / 2);
-      if (st.pavement) quad(sq.x0 - 1, sq.z0 - 1, sq.x1 + 1, sq.z1 + 1, y + SQUARE_Y, pave);
-      else quad(sq.x0, sq.z0, sq.x1, sq.z1, y + ROAD_Y, road);
+      const s = styleOf(`square-${i}`);
+      if (s.pavement) quad(sq.x0 - 1, sq.z0 - 1, sq.x1 + 1, sq.z1 + 1, y + SQUARE_Y, sheet(s).pave);
+      else quad(sq.x0, sq.z0, sq.x1, sq.z1, y + ROAD_Y, sheet(s).road);
     }
-    if (road.idx.length) this.roadGroup.add(meshFrom(road, this.roadMat));
-    if (pave.idx.length) this.roadGroup.add(meshFrom(pave, this.paveMat));
+    const mats: (readonly [THREE.MeshStandardMaterial, number])[] = [];
+    for (const [s, q] of surfaces) {
+      const [carriageway, footway] = this.streetMats(s === st ? '' : String(s.color));
+      carriageway.color.setHex(s.color, THREE.SRGBColorSpace);
+      footway.color.setHex(s.pavementColor || s.color, THREE.SRGBColorSpace);
+      if (q.road.idx.length) this.roadGroup.add(meshFrom(q.road, carriageway));
+      if (q.pave.idx.length) this.roadGroup.add(meshFrom(q.pave, footway));
+      mats.push([footway, -2], [carriageway, -4]);
+    }
     if (lines.idx.length) this.roadGroup.add(meshFrom(lines, this.lineMat));
     if (paths.idx.length) this.roadGroup.add(meshFrom(paths, this.pathMat));
     // The layers lie at their own heights, so near the camera they order themselves. A constant
     // nudge in depth settles ties far away, where the depth buffer cannot tell centimetres apart.
     // (No slope-scaled offset: it pulls the streets in front of anything a model lays on the ground
     // within a hand's breadth of them, such as the cobbles of a market place.)
-    for (const [mat, units] of [[this.paveMat, -2], [this.pathMat, -3], [this.roadMat, -4], [this.lineMat, -6]] as const) {
+    for (const [mat, units] of [...mats, [this.pathMat, -3], [this.lineMat, -6]] as const) {
       mat.polygonOffset = true;
       mat.polygonOffsetFactor = 0;
       mat.polygonOffsetUnits = units;
@@ -1053,7 +1181,7 @@ export class Terrain {
   }
 
   /** One street laid on the ground as it is now: its carriageway, pavements, painted lines, or the path it is. */
-  private layRoad(land: Pick<Land, 'natural' | 'cuts'>, r: Road, st: StreetStyle): Laid {
+  private layRoad(land: Pick<Land, 'natural' | 'cuts'>, r: Road, st: StreetStyle, others: Carriageway[]): Laid {
     const road = { pos: [] as number[], idx: [] as number[] };
     const pave = { pos: [] as number[], idx: [] as number[] };
     const lines = { pos: [] as number[], idx: [] as number[] };
@@ -1075,7 +1203,10 @@ export class Terrain {
       return part;
     }
     // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
-    if (st.pavement) ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
+    if (st.pavement) {
+      if (this.land.site.streets?.clip) footways(land, r.pts, w, st.pavement, others, pave);
+      else ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
+    }
     ribbon(land, r.pts, w, ROAD_Y, road, 0, w + st.pavement * 2);
     if (r.kind === 'highway') {
       // four lanes: a solid divider down the middle and a dashed line between the two lanes each way
@@ -1099,6 +1230,18 @@ export class Terrain {
     }
     if (st.lines && r.kind === 'main') {
       // dashed centre line
+      const span = w + st.pavement * 2;
+      const dash = this.land.site.streets?.dash;
+      if (dash) {
+        // in a pattern that runs on from end to end, and stops where another main street or a square is crossed
+        const open = (x: number, z: number) =>
+          !others.some((o) => o.main && o.distance(x, z) < o.half + 1) && !this.land.site.squares.some((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1);
+        for (const piece of dashesAlong(r.pts, dash)) {
+          const [a, b] = [piece[0], piece[piece.length - 1]];
+          if (open(a[0], a[1]) && open(b[0], b[1])) ribbon(land, piece, 0.16, LINE_Y, lines, 0, span);
+        }
+        return part;
+      }
       for (let i = 0; i < r.pts.length - 1; i++) {
         const [ax, az] = r.pts[i];
         const [bx, bz] = r.pts[i + 1];
@@ -1117,7 +1260,7 @@ export class Terrain {
             LINE_Y,
             lines,
             0,
-            w + st.pavement * 2,
+            span,
           );
         }
       }
@@ -1128,7 +1271,7 @@ export class Terrain {
   dispose() {
     this.map?.dispose();
     this.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-    for (const m of [this.roadMat, this.paveMat, this.lineMat, this.pathMat, this.groundMat, this.water.material]) (m as THREE.Material).dispose();
+    for (const m of [...[...this.streetMat.values()].flat(), this.lineMat, this.pathMat, this.groundMat, this.water.material]) (m as THREE.Material).dispose();
   }
 
   update(dt: number) {

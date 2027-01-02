@@ -91,7 +91,8 @@ export const CROSSING_X = [-153.3, -95.2, 166];
  * A level crossing on a road running north and south across the two tracks. Until the 1960s it is kept by hand: a floor of
  * oak planks between and beside the rails, white gates that the keeper swings across the road (drawn open, along the
  * verges) and the keeper's house. After that it works itself: a floor of tarmac, and on each side a half barrier across the
- * right-hand lane (drawn raised), with a flashing red light and a St Andrew's cross on a post.
+ * right-hand lane (drawn raised), with a bell and a flashing red light on a post, and under them the small white plate that
+ * warns that one train can hide another.
  */
 function levelCrossing(b: Builder, x: number, w: number, form: 'gates' | 'barriers') {
   const old = form === 'gates';
@@ -136,7 +137,8 @@ function levelCrossing(b: Builder, x: number, w: number, form: 'gates' | 'barrie
         b.cyl(0.06, 3.2, P.steel, { at: [gx + s * 0.9, 0, gz], segs: 6 });
         b.box(0.5, 0.5, 0.08, P.black, { at: [gx + s * 0.9, 2.1, gz + s * 0.06] });
         b.box(0.2, 0.2, 0.05, P.neonRed, { at: [gx + s * 0.9, 2.25, gz + s * 0.12] });
-        for (const a of [-1, 1]) b.box(0.95, 0.12, 0.04, P.white, { at: [gx + s * 0.9, 2.9, gz + s * 0.06], rot: [0, 0, a * 0.6] });
+        b.cyl(0.14, 0.12, P.cladGrey, { at: [gx + s * 0.9, 3.2, gz], segs: 6 });
+        b.box(0.7, 0.3, 0.04, P.white, { at: [gx + s * 0.9, 1.5, gz + s * 0.08] });
       }
     }
   });

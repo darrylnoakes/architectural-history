@@ -42,13 +42,15 @@ plot/no-street | plateforme-logistique | | - | the warehouse stands behind its l
 plot/slope | intendance | | 2.4 | the house fills only the east half of its plot, and that half is levelled
 plot/slope | prefecture | | 4 | the house fills only the east half of its plot, and that half is levelled
 scenery/street | street-paving* | * | - | the paving of the old streets from wall to wall, under the carriageway
-scenery/scenery | houses* | street-paving* | 11 | front steps and the lean of the oldest houses over the edge of the paving
-plot/scenery | atelier | street-paving* | 18 | the workshop's yard opens on the paved lane
+scenery/scenery | houses* | street-paving* | 14 | front steps and the lean of the oldest houses over the edge of the paving
+plot/scenery | atelier | street-paving* | 22 | the workshop's yard opens on the paved lane
 scenery/street | rocade* | rue-du-raccord | 12 | the lane joins the road to Paris where the by-pass begins
 plot/slope | relais-nord | | 2 | one corner of the plot is at the top of the bank behind the next house
 plot/slope | maison-11 | | 2 | the row goes down the end of the terrace in steps, and the plot's edge is at the step
 plot/scenery | zi-4 | rocade* | 6 | the verge of the roundabout's arm runs along the edge of the works' yard
-plot/scenery | intendance | street-paving* | 18 | the forecourt opens on the rue Royale
+plot/scenery | intendance | street-paving* | 20 | the forecourt opens on the rue Royale
+plot/scenery | * | street-paving* | 9 | the front steps and sills of the houses on the edge of the paving, which runs up to their plots
+scenery/water | reeds | river | 12 | they grow in the edge of the water
 
 # ---- houses on the slopes of the terrace and the valley side: each stands on its own levelled yard, at the height of its
 # street within 1.2 m, and the ground steps at the plot's edge, to the next yard or to the pavement of a side street
@@ -66,3 +68,5 @@ plot/pavement | pont-suspendu | rue-du-pont-neuf* | 4 | the blocks that anchor t
 plot/street | pont-suspendu | rue-du-pont-neuf* | 4 | the same blocks, at the edge of the carriageway, which is wider than the deck
 plot/street | pont | grande-rue-sud | 6 | the track runs down into the ford
 plot/street | pont | old-paris-road | 6 | the track runs down into the ford
+scenery/street | pedestrian-streets | * | 10 | the trees in tubs and the benches stand in streets closed to cars
+plot/street | porte-du-castrum | rue-de-l-ouest-basse | 11 | the street outside begins at the mouth of the gate

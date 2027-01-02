@@ -9,6 +9,22 @@ export function onWall(b: Builder, at: Vec3, facing: Facing, fn: () => void): vo
   b.group({ at, rotY: facingAngle(facing) }, fn);
 }
 
+/** Flat four-sided faces in one piece, each with its corners anticlockwise from outside: for parts too thin to need all the sides of a box. */
+export function faces(b: Builder, color: number, quads: [Vec3, Vec3, Vec3, Vec3][]): void {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(quads.flatMap(([p, q, r, s]) => [...p, ...q, ...r, ...p, ...r, ...s]), 3));
+  g.computeVertexNormals();
+  b.add(g, color, { jitter: false });
+}
+
+/** Upright bars of a railing along X, `w` thick, seen from before and behind. */
+export function bars(b: Builder, xs: number[], w: number, y0: number, y1: number, z: number, color: number): void {
+  faces(b, color, xs.flatMap((x): [Vec3, Vec3, Vec3, Vec3][] => [
+    [[x - w / 2, y0, z + w / 2], [x + w / 2, y0, z + w / 2], [x + w / 2, y1, z + w / 2], [x - w / 2, y1, z + w / 2]],
+    [[x + w / 2, y0, z - w / 2], [x - w / 2, y0, z - w / 2], [x - w / 2, y1, z - w / 2], [x + w / 2, y1, z - w / 2]],
+  ]));
+}
+
 /** Cob or plaster infill for timber frames: from raw clay to limewash and ochre. */
 export function infillPick(b: Builder): number {
   return tint(b.pick([P.torchis, P.limewash, P.ochreWash, tint(P.torchis, 0.06), P.plaster, P.enduitGris]), b.range(-0.025, 0.02));
@@ -54,15 +70,19 @@ export function pitched(
   const [x0, y0, z0] = o.at;
   const line = tint(color, -0.07);
   const n = o.courses ?? 0;
+  const lines: [Vec3, Vec3, Vec3, Vec3][] = [];
   for (const s of o.sides ?? [1, -1]) {
     for (let i = 1; i <= n; i++) {
       const f = i / (n + 1);
       const e = (half + ov) * (1 - f);
       const y = y0 - drop + t + (h + drop) * f + 0.015;
-      if (alongX) b.box(L - 0.04, 0.035, 0.06, line, { at: [x0, y, z0 + s * e], jitter: false });
-      else b.box(0.06, 0.035, L - 0.04, line, { at: [x0 + s * e, y, z0], jitter: false });
+      // (the top and the front of a thin batten, which is all that shows of it)
+      const a = L / 2 - 0.02;
+      const p = (u: number, out: number, up: number): Vec3 => (alongX ? [x0 + s * u, y + up, z0 + s * (e + out)] : [x0 + s * (e + out), y + up, z0 - s * u]);
+      lines.push([p(-a, 0.03, 0.035), p(a, 0.03, 0.035), p(a, -0.03, 0.035), p(-a, -0.03, 0.035)], [p(-a, 0.03, -0.02), p(a, 0.03, -0.02), p(a, 0.03, 0.035), p(-a, 0.03, 0.035)]);
     }
   }
+  if (lines.length) faces(b, line, lines);
   if (o.ribs) {
     // the cover tiles (imbrices) of a Roman roof, running from eaves to ridge
     const rib = tint(color, -0.06);

@@ -1,5 +1,5 @@
 import { P, carPark, mix, type Builder, type SiteProp } from '@ah/kit';
-import { homes, yard, type Yard } from './fabric';
+import { homes } from './fabric';
 import { CASTRUM_BOX } from './plan';
 import { level, type Spread } from './places';
 import { CITE_JARDIN } from './roads';
@@ -7,6 +7,7 @@ import { block } from './sizes';
 import { Layers, lowCar, PAINT, rng } from './small';
 import { free, hits, take } from './taken';
 import { tree } from './trees';
+import { yard, type Yard } from './yards';
 
 /*
  * The ground left over within the blocks, which every age used in its own way: closes, orchards and kitchen gardens until

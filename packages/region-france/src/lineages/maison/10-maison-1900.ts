@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { bowWindow, cellarFooting, dormer, pitched, vegBed, yardBounds } from './shared';
+import { bars, bowWindow, cellarFooting, dormer, pitched, vegBed, yardBounds } from './shared';
 
 const HW = 6.8;
 const ZF = 7.9;
@@ -11,8 +11,8 @@ const EAVES = G + F1 + 0.5;
 
 /** A quarter or half circle of iron bar in the plane of a wall facing +z: the whiplash curves of Art Nouveau. */
 function ironArc(b: Builder, at: [number, number, number], r: number, start: number, sweep: number, col: number): void {
-  const g = new THREE.TorusGeometry(r, 0.022, 3, 8, sweep);
-  g.rotateZ(start);
+  // (a flat bar: it is only ever seen from the street)
+  const g = new THREE.RingGeometry(r - 0.022, r + 0.022, Math.max(5, Math.round(sweep * 2)), 1, start, sweep);
   b.add(g, col, { at, jitter: false });
 }
 
@@ -22,7 +22,7 @@ function nouveauRail(b: Builder, len: number, at: [number, number, number], col:
   b.box(len, 0.05, 0.05, col, { at: [x, y + 0.9, z], jitter: false });
   b.box(len, 0.04, 0.04, col, { at: [x, y + 0.05, z], jitter: false });
   const n = Math.max(1, Math.round(len / 0.7));
-  for (let i = 0; i <= n; i++) b.box(0.04, 0.88, 0.04, col, { at: [x - len / 2 + (i * len) / n, y + 0.04, z], jitter: false });
+  bars(b, Array.from({ length: n + 1 }, (_, i) => x - len / 2 + (i * len) / n), 0.04, y + 0.04, y + 0.92, z, col);
   for (let i = 0; i < n; i++) {
     const cx = x - len / 2 + ((i + 0.5) * len) / n;
     ironArc(b, [cx - 0.08, y + 0.55, z], 0.16, 0, Math.PI * 1.3, col);
@@ -44,7 +44,7 @@ function house(b: Builder, cx: number, o: { brick: number; band: number; stone: 
   for (let i = 0; i < n; i++) {
     const x = cx - HW / 2 + (i + 0.5) * (HW / n);
     b.panel(HW / n - 0.03, 0.36, o.tiles[i % o.tiles.length], { at: [x, EAVES - 0.62, ZF], facing: '+z', depth: 0.04 });
-    b.panel(0.12, 0.12, o.tiles[(i + 1) % o.tiles.length], { at: [x, EAVES - 0.5, ZF], facing: '+z', depth: 0.06, shape: 'circle' });
+    b.add(new THREE.CircleGeometry(0.06, 8), o.tiles[(i + 1) % o.tiles.length], { at: [x, EAVES - 0.44, ZF + 0.06], jitter: false });
   }
   // eaves on carved brackets
   for (let i = 0; i < 7; i++) b.box(0.12, 0.25, 0.5, P.oakDark, { at: [cx - HW / 2 + 0.4 + i * ((HW - 0.8) / 6), EAVES - 0.25, ZF + 0.25] });

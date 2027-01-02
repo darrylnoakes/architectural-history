@@ -1,4 +1,7 @@
-import { P, type Era } from '@ah/kit';
+import { P, mix, type Era } from '@ah/kit';
+
+/** The open ground among the houses: grass trodden or graveled here and there, not one bare yard. */
+const open = (c: number): number => mix(c, P.grass, 0.5);
 
 export const eras: Era[] = [
   {
@@ -90,7 +93,7 @@ export const eras: Era[] = [
     traits: ['Round arches', 'Barrel and groin vaults', 'Ambulatory with radiating chapels', 'Carved capitals and portals', 'Mottes and square keeps'],
     materials: ['Cut limestone', 'Rubble walls with ashlar dressings', 'Oak roofs', 'Stone slates and clay tile'],
     color: 0xa58d62,
-    env: { streets: 'mud', treeCover: 0.55, ground: P.earth, fields: P.crop, extent: 115, fieldSize: [14, 110],
+    env: { streets: 'mud', treeCover: 0.55, ground: open(P.earth), fields: P.crop, extent: 115, fieldSize: [14, 110],
       built: [[12, -18, 150], [284, -14, 58], [0, 158, 62], [-272, -60, 60]],
       groundStyle: { plots: ['yard', 'kitchen'], wear: 1, verge: 0.3, paths: 0.8, bounds: 0.8 },
       fieldStyle: { wander: 0.55, edge: 'balk', edgeWidth: 0.9, furrows: 1, headland: 0.8 },
@@ -109,7 +112,7 @@ export const eras: Era[] = [
     traits: ['Pointed arches and rib vaults', 'Flying buttresses', 'Rose windows and stained glass', 'Portals crowded with sculpture', 'Belfries and town walls'],
     materials: ['Fine limestone ashlar', 'Stained glass in lead', 'Oak roof frames', 'Lead and slate'],
     color: 0x6f86ab,
-    env: { streets: 'cobble', treeCover: 0.35, ground: P.earth, fields: P.crop, extent: 135, fieldSize: [14, 110],
+    env: { streets: 'mud', treeCover: 0.35, ground: open(P.earth), fields: P.crop, extent: 135, fieldSize: [14, 110],
       built: [[14, -16, 178], [-104, 122, 36], [158, 62, 46], [282, 4, 66], [-2, 160, 74], [-272, -60, 60]],
       groundStyle: { plots: ['yard', 'kitchen', 'yard'], wear: 1, verge: 0.2, bounds: 0.9 },
       fieldStyle: { wander: 0.55, edge: 'balk', edgeWidth: 0.8, furrows: 1, headland: 0.9 },
@@ -128,7 +131,7 @@ export const eras: Era[] = [
     traits: ['Flame-shaped (flamboyant) tracery', 'Openwork gables and pinnacles', 'Jettied timber-framed houses', 'Stair towers and tall dormers', 'Machicolations and gun ports'],
     materials: ['Limestone carved very fine', 'Oak frames with cob or brick infill', 'Flat clay tiles', 'Slate'],
     color: 0x5f6f9a,
-    env: { streets: 'cobble', treeCover: 0.4, ground: P.earth, fields: P.crop, extent: 135, fieldSize: [14, 110],
+    env: { streets: 'mud', treeCover: 0.4, ground: open(P.earth), fields: P.crop, extent: 135, fieldSize: [14, 110],
       built: [[14, -16, 178], [-104, 122, 36], [158, 62, 46], [284, 8, 70], [-2, 160, 76], [-272, -60, 60]],
       groundStyle: { plots: ['yard', 'kitchen', 'yard'], wear: 1, verge: 0.18, bounds: 0.9 },
       fieldStyle: { wander: 0.55, edge: 'balk', edgeWidth: 0.8, furrows: 1, headland: 0.9 },
@@ -147,7 +150,7 @@ export const eras: Era[] = [
     traits: ['Pilasters, medallions and shell niches', 'Mullion-and-transom windows', 'Steep slate roofs with ornate dormers', 'Symmetrical fronts', 'Châteaux in place of castles'],
     materials: ['Soft white limestone (tuffeau)', 'Slate', 'Brick with stone dressings', 'Carved oak'],
     color: 0xc9a25a,
-    env: { streets: 'cobble', treeCover: 0.32, ground: P.cobble, fields: P.crop, extent: 145, fieldSize: [16, 110],
+    env: { streets: 'mud', treeCover: 0.32, ground: open(P.cobble), fields: P.crop, extent: 145, fieldSize: [16, 110],
       built: [[14, -16, 178], [-104, 122, 36], [158, 62, 46], [290, 10, 76], [-2, 160, 80], [-240, 10, 70], [24, -206, 62]],
       groundStyle: { plots: ['yard', 'kitchen', 'paved'], wear: 0.9, verge: 0.18, bounds: 0.9 },
       fieldStyle: { wander: 0.55, edge: 'balk', edgeWidth: 0.8, furrows: 1, headland: 0.9 },
@@ -166,7 +169,7 @@ export const eras: Era[] = [
     traits: ['Mansard roofs', 'Tall windows in strict rows', 'The hôtel between court and garden', 'Royal squares and formal gardens', 'Bastioned fortifications'],
     materials: ['Cut limestone', 'Brick with stone bands and quoins', 'Slate and lead', 'Wrought iron'],
     color: 0xb88a86,
-    env: { streets: 'cobble', treeCover: 0.28, ground: P.cobble, fields: P.crop, extent: 155, fieldSize: [16, 110],
+    env: { streets: 'mud', treeCover: 0.28, ground: open(P.cobble), fields: P.crop, extent: 155, fieldSize: [16, 110],
       built: [[14, -16, 182], [-104, 122, 36], [158, 62, 46], [300, 10, 86], [-2, 164, 86], [-246, 20, 76], [0, -210, 86]],
       groundStyle: { plots: ['kitchen', 'yard', 'paved'], wear: 0.8, verge: 0.15, bounds: 1 },
       fieldStyle: { wander: 0.5, edge: 'balk', edgeWidth: 0.7, furrows: 1, headland: 0.9 },
@@ -185,7 +188,7 @@ export const eras: Era[] = [
     traits: ['Temple-front public buildings', 'Iron and glass halls', 'Boulevards lined with uniform blocks', 'Mills with tall chimneys', 'Medieval buildings restored'],
     materials: ['Cut stone and plaster', 'Cast and wrought iron', 'Sheet glass', 'Zinc and slate', 'Brick'],
     color: 0x7c6a8c,
-    env: { streets: 'setts', treeCover: 0.24, ground: P.cobble, fields: P.crop, extent: 220, fieldSize: [18, 120],
+    env: { streets: 'setts', treeCover: 0.24, ground: open(P.cobble), fields: P.crop, extent: 220, fieldSize: [18, 120],
       built: [[14, -16, 184], [-104, 122, 36], [158, 62, 46], [310, 12, 96], [20, 170, 128], [-246, 20, 76], [0, -210, 90], [230, 150, 70]],
       groundStyle: { plots: ['kitchen', 'paved', 'yard'], wear: 0.7, verge: 0.12, bounds: 1 },
       fieldStyle: { wander: 0.45, edge: 'balk', edgeWidth: 0.6, furrows: 1, headland: 0.8 },
@@ -204,7 +207,7 @@ export const eras: Era[] = [
     traits: ['Beaux-Arts public buildings', 'Polychrome brick and ceramic', 'Art Nouveau curves in iron and stone', 'Department stores and brasseries', 'The first reinforced concrete'],
     materials: ['Brick and cut stone', 'Iron and steel', 'Glazed ceramic', 'Zinc and slate', 'Reinforced concrete'],
     color: 0xb9a46a,
-    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.crop, extent: 300, fieldSize: [20, 130],
+    env: { streets: 'macadam', treeCover: 0.22, ground: open(P.paving), fields: P.crop, extent: 300, fieldSize: [20, 130],
       built: [[10, -16, 192], [-104, 122, 36], [158, 62, 46], [310, 12, 100], [-92, -210, 130], [20, 232, 190], [230, 160, 84]],
       groundStyle: { plots: ['paved', 'kitchen', 'yard'], wear: 0.7, verge: 0.2, bounds: 1 },
       fieldStyle: { wander: 0.4, edge: 'balk', edgeWidth: 0.5, furrows: 0.9, headland: 0.7 },
@@ -223,7 +226,7 @@ export const eras: Era[] = [
     traits: ['Art Deco: stepped gables, zigzags, sunbursts', 'Concrete frames behind brick and stone', 'Monuments rebuilt as they were', 'Garden suburbs', 'White modern villas on stilts'],
     materials: ['Reinforced concrete', 'Brick', 'Artificial stone and mosaic', 'Wrought iron', 'Clay tile'],
     color: 0x9d7f6b,
-    env: { streets: 'macadam', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 340, fieldSize: [24, 140],
+    env: { streets: 'macadam', treeCover: 0.2, ground: open(P.paving), fields: P.crop, extent: 340, fieldSize: [24, 140],
       built: [[10, -16, 192], [-104, 122, 36], [158, 62, 46], [310, 12, 104], [-90, -220, 140], [20, 240, 196], [230, 160, 90], [78, 396, 84], [60, -262, 110]],
       groundStyle: { plots: ['paved', 'kitchen', 'lawn'], wear: 0.6, verge: 0.12, bounds: 1 },
       fieldStyle: { wander: 0.35, edge: 'balk', edgeWidth: 0.5, furrows: 0.8, headland: 0.6 },
@@ -242,7 +245,7 @@ export const eras: Era[] = [
     traits: ['Slab and tower blocks', 'Prefabricated concrete panels', 'Buildings set in open space', 'Hypermarkets and car parks', 'The detached pavillon'],
     materials: ['Reinforced and prestressed concrete', 'Steel and aluminium', 'Plate glass', 'Asphalt'],
     color: 0x8d8d86,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 380, fieldSize: [70, 150],
+    env: { streets: 'tarmac', treeCover: 0.2, ground: open(P.paving), fields: P.crop, extent: 380, fieldSize: [70, 150],
       built: [[10, -16, 194], [-104, 122, 36], [158, 62, 46], [330, 24, 130], [-96, -230, 150], [20, 240, 200], [250, 250, 150], [78, 396, 84], [70, -300, 140]],
       groundStyle: { plots: ['lawn', 'paved', 'kitchen'], wear: 0.4, verge: 0.18, bounds: 0.9 },
       fieldStyle: { wander: 0.2, edge: 'none', furrows: 0.5, headland: 0.3 },
@@ -262,7 +265,7 @@ export const eras: Era[] = [
     traits: ['Old buildings restored and reused', 'Glass and steel showpieces', 'Pedestrian streets and trams', 'Low-energy timber housing', 'Slabs demolished or remodelled'],
     materials: ['Glass and steel', 'Timber cladding', 'Exposed concrete', 'Zinc', 'Photovoltaic panels'],
     color: 0x5b9bb5,
-    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.crop, extent: 410, fieldSize: [110, 210],
+    env: { streets: 'tarmac', treeCover: 0.26, ground: open(P.paving), fields: P.crop, extent: 410, fieldSize: [110, 210],
       built: [[10, -16, 194], [-104, 122, 36], [158, 62, 46], [330, 10, 140], [-100, -240, 156], [20, 240, 204], [250, 250, 152], [78, 396, 84], [70, -306, 146], [-206, 270, 84], [-10, -540, 54]],
       groundStyle: { plots: ['lawn', 'paved', 'lawn'], wear: 0.3, verge: 0.2, bounds: 0.8 },
       fieldStyle: { wander: 0.15, edge: 'none', furrows: 0.4, headland: 0.3 },

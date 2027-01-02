@@ -1,8 +1,8 @@
-import { P, mix, tint, type Builder, type SiteProp } from '@ah/kit';
+import { P, tint, type Builder, type SiteProp } from '@ah/kit';
 import '../plots';
-import './places';
+import './commons';
 import { beside, lengthOf, part } from './lines';
-import { house, PLAN, type Manner } from './houses';
+import { PLAN, flank, house, type Look, type Manner } from './houses';
 import { land } from './motorways';
 import { CASTRUM_BOX, PONT, STATION, type P2 } from './plan';
 import {
@@ -12,8 +12,8 @@ import {
 } from './roads';
 import { block } from './sizes';
 import { Layers, frame, rng, type Fr } from './small';
-import { HALF, hits, spans, take } from './taken';
-import { tree } from './trees';
+import { HALF, dry, hits, spans, take } from './taken';
+import { yard, type Yard } from './yards';
 
 /*
  * The houses that fill the streets between the town's known buildings, wall to wall as in any old French town, each with
@@ -23,7 +23,7 @@ import { tree } from './trees';
  *
  * The open Roman town shrinks into its wall after 275 and grows out of it again from about 1060. From 1914 to 1918 the
  * centre is shelled, a few houses each year, and it is built up again between 1920 and 1929; the streets by the bridge
- * and the station are burnt in 1940 and rebuilt in the 1950s.
+ * are burnt in 1940, a few houses by the station are bombed with the yards in 1944, and both are rebuilt in the 1950s.
  */
 type Zone = 'town' | 'faubourg' | 'mill' | 'bourgeois' | 'road' | 'villas' | 'lotissement';
 export interface Run {
@@ -131,13 +131,6 @@ interface Home {
   since: number;
   until: number;
 }
-export interface Yard {
-  f: Fr;
-  w: number;
-  d: number;
-  use: 'early' | 'kitchen' | 'court' | 'lawn';
-  seed: number;
-}
 interface Cell {
   since: number;
   until: number;
@@ -172,7 +165,7 @@ for (const [index, run] of RUNS.entries()) {
     let s = loose ? 3 : 0.4;
     while (s < len - 4) {
       const [lo, hi] = BREADTH[run.zone];
-      const w = Math.round((lo + r() * (hi - lo)) * 10) / 10;
+      let w = Math.round((lo + r() * (hi - lo)) * 10) / 10;
       const [k0, k1, k2, k3] = [r(), r(), r(), r()];
       const group = `${run.id}-${side > 0 ? 'd' : 'g'}${Math.floor(s / 125)}`;
       const g = rng(hash(group));
@@ -183,17 +176,22 @@ for (const [index, run] of RUNS.entries()) {
       }
       // the plot, as deep as there is room for
       const gap = (run.gap ?? 0.25) + (loose?.front ?? 0);
-      let found: { at: ReturnType<typeof beside>; d: number; open: [number, number][] } | null = null;
-      for (const d of loose ? [9] : [10.5, 8.5, 6.8]) {
+      let found: { at: ReturnType<typeof beside>; w: number; d: number; open: [number, number][] } | null = null;
+      // (in the town a narrow or a shallow house goes where a whole one does not)
+      const tries: [number, number][] = loose ? [[w, 9]] : [[w, 10.5], [w, 8.5], [w, 6.8], ...(run.zone === 'town' ? ([[5.4, 6.8], [w, 5.4], [4.5, 6.2], [4.5, 5]] as [number, number][]) : [])];
+      for (const [i, [wide1, d]] of tries.entries()) {
+        if (i === 3 && found) break;
+        w = wide1;
         const at = beside(run.pts, s + w / 2, side, HALF[kind] + gap, w / 2.4);
         const [mx, mz] = [at.x - Math.sin(at.rotY) * (d / 2), at.z - Math.cos(at.rotY) * (d / 2)];
         const b = block(mx, mz, w - 0.06, d, at.rotY);
         const open = spans(b, loose ? 1.2 : 0.02, 1.2).filter(([a, c]) => c - a > 14 && c > run.from);
         if (!open.length) continue;
         const ys = [[-1, 0], [1, 0], [-1, -d], [1, -d]].map(([u, v]) => land(at.x + (u * w * Math.cos(at.rotY)) / 2 + v * Math.sin(at.rotY), at.z - (u * w * Math.sin(at.rotY)) / 2 + v * Math.cos(at.rotY)));
-        if (Math.max(...ys) - Math.min(...ys) > 1.9) continue;
+        // (inside the walls the houses on the edge of the terrace have a cellar that comes out behind)
+        if (Math.max(...ys) - Math.min(...ys) > (run.zone === 'town' ? 3.4 : 1.9) || Math.abs(ys[0] - ys[1]) > 1.6) continue;
         const wide = (l: [number, number][]) => l.reduce((t, [a, c]) => t + Math.min(c, 2026) - Math.max(a, run.from), 0);
-        if (!found || wide(open) > wide(found.open) * 1.6) found = { at, d, open };
+        if (!found || wide(open) > wide(found.open) * 1.6) found = { at, d, open, w };
         if (wide(open) > (2026 - run.from) * 0.7) break;
       }
       if (!found) {
@@ -201,8 +199,9 @@ for (const [index, run] of RUNS.entries()) {
         continue;
       }
       const { at, d, open } = found;
+      w = found.w;
       const start = Math.round(run.from + Math.floor(k1 * 3) * (run.fills / 3) + turn * (run.fills / 8));
-      const y0 = Math.min(land(at.x, at.z), land(at.x - Math.sin(at.rotY) * d, at.z - Math.cos(at.rotY) * d) + 0.4);
+      const y0 = land(at.x, at.z);
       const mid = Math.hypot(at.x - 10, at.z + 5);
       const tall = Math.max(0, 1 - mid / 190);
       // what stands on it, one after another
@@ -227,10 +226,11 @@ for (const [index, run] of RUNS.entries()) {
       // shelled between 1914 and 1918, and built up again; burnt in June 1940 near the crossings
       const south = at.z > 130;
       const hit = run.from < 1900 && !loose ? (south ? (at.z < 245 ? 0.42 : 0.14) : Math.abs(at.x) < 200 ? 0.62 : 0.3) : 0;
-      const burnt = Math.min(Math.hypot(at.x - PONT.x, at.z - PONT.z), Math.hypot(at.x - STATION.x, at.z - STATION.z + 20)) < 62;
+      const [toBridge, toStation] = [Math.hypot(at.x - PONT.x, at.z - PONT.z), Math.hypot(at.x - STATION.x, at.z - STATION.z + 20)];
+      const burnt = Math.min(toBridge, toStation) < 62;
       const extra: { at: number; kind: Manner }[] = [];
       if (rng(Math.floor(k2 * 1e6) + 99)() < hit && start < 1905) extra.push({ at: 1914 + Math.floor(turn * 4.99), kind: 'ruin' }, { at: 1920 + Math.floor(g() * 5) * 2 - (k1 < 0.5 ? 0 : 1), kind: 'deco' });
-      if (burnt && rng(Math.floor(k2 * 1e6) + 77)() < 0.55 && start < 1935) extra.push({ at: 1940, kind: 'ruin' }, { at: 1950 + Math.floor(turn * 3) * 2 + (k1 < 0.5 ? 0 : 1), kind: 'rebuilt' });
+      if (burnt && rng(Math.floor(k2 * 1e6) + 77)() < 0.55 && start < 1935) extra.push({ at: toStation < toBridge ? 1944 : 1940, kind: 'ruin' }, { at: 1950 + Math.floor(turn * 3) * 2 + (k1 < 0.5 ? 0 : 1), kind: 'rebuilt' });
       for (const e of extra) {
         for (let i = turns.length - 1; i >= 0; i--) if (turns[i].at >= 1908 && turns[i].at < e.at + 30 && turns[i].kind !== 'ruin' && turns[i].kind !== 'deco') turns.splice(i, 1);
         turns.push(e);
@@ -296,83 +296,88 @@ function garden(group: string, at: { x: number; z: number; rotY: number }, w: nu
 
 // ------------------------------------------------------------------ drawing it
 
-const BRICK = mix(P.briqueNord, 0xa08a74, 0.34);
-const SOIL = [0x8a7152, 0x7d6648, 0x927a58];
-const GREENS = [mix(P.leaf, P.crop, 0.4), P.leafDark, mix(P.leaf, P.leafDark, 0.5), mix(P.leaf, 0xb9c46a, 0.5)];
-
-/** A shed with one slope of roof, high side to +z. */
-function leanTo(L: Layers, f: Fr, x0: number, x1: number, z0: number, z1: number, wall: number, roof: number): void {
-  const W = L.of(wall);
-  W.quad(f(x0, -0.3, z1), f(x1, -0.3, z1), f(x1, 2.5, z1), f(x0, 2.5, z1));
-  W.quad(f(x1, -0.3, z0), f(x0, -0.3, z0), f(x0, 1.7, z0), f(x1, 1.7, z0));
-  W.quad(f(x1, -0.3, z1), f(x1, -0.3, z0), f(x1, 1.7, z0), f(x1, 2.5, z1));
-  W.quad(f(x0, -0.3, z0), f(x0, -0.3, z1), f(x0, 2.5, z1), f(x0, 1.7, z0));
-  L.of(P.oakDark).pane(f, x0 + 0.5, x0 + 1.3, 0, 1.9, z1 + 0.03);
-  L.of(roof).quad(f(x0 - 0.15, 2.58, z1 + 0.2), f(x1 + 0.15, 2.58, z1 + 0.2), f(x1 + 0.15, 1.68, z0 - 0.2), f(x0 - 0.15, 1.68, z0 - 0.2));
-}
-export function yard(L: Layers, y: Yard): void {
-  const r = rng(y.seed * 17 + 5);
-  const { f, w, d } = y;
-  const a = w / 2;
-  const wall = y.use === 'early' ? P.oakSilver : y.use === 'court' ? BRICK : y.use === 'lawn' ? [mix(P.hedge, P.leafDark, 0.3), BRICK, P.oakSilver][Math.floor(r() * 3)] : mix(P.craie, P.gravel, 0.35);
-  const h = y.use === 'early' ? 0.9 : 1.5;
-  // one boundary wall to each strip, and one across its end
-  L.box(wall, f, a - 0.16, a + 0.04, -0.5, h, -d, 0);
-  L.box(tint(wall, -0.02), f, -a, a, -0.5, h, -d, -d + 0.18);
-  const beds = (z0: number, z1: number) => {
-    for (const s of [-1, 1]) for (let z = z0; z > z1 + 1.4; z -= 2.1) {
-      const k = r();
-      const [x0, x1] = s < 0 ? [-a + 0.35, -0.35] : [0.35, a - 0.4];
-      if (k < 0.15) continue;
-      L.box(SOIL[Math.floor(k * 30) % 3], f, x0, x1, -0.15, 0.1, z - 1.7, z);
-      if (k > 0.3) L.box(GREENS[Math.floor(k * 50) % 4], f, x0 + 0.15, x1 - 0.15, 0.05, 0.22 + k * 0.35, z - 1.45, z - 0.25);
-    }
-  };
-  if (y.use === 'early') {
-    beds(-1.5, -Math.min(d, 9));
-    if (d > 10) tree(L, f, 0.5, -d + 2.5, 3.6 + r(), 'fruit', r());
-  } else if (y.use === 'kitchen') {
-    const shed = d > 7 && r() < 0.5;
-    beds(shed ? -4 : -2, d > 11 ? -d + 4.5 : -d + 0.6);
-    if (shed) leanTo(L, f, -a, -a + 2.6, -3.4, 0, mix(P.oakSilver, P.limewash, 0.25), P.thatchOld);
-    if (d > 11) for (const x of [-a * 0.45, a * 0.5]) tree(L, f, x, -d + 2.4, 3.4 + r() * 1.2, 'fruit', r());
-  } else if (y.use === 'court') {
-    // the back buildings of the railway age: workshops and privies round a paved court
-    L.box(P.cobble, f, -a + 0.05, a - 0.2, -0.3, 0.05, -Math.min(d, 9), 0);
-    const len = Math.min(d - 1, 4 + r() * 5);
-    L.box(r() < 0.6 ? BRICK : P.enduitGris, f, -a, -a + w * 0.45, -0.4, 2.7, -d + 0.2, -d + 0.2 + len);
-    L.box(r() < 0.5 ? P.ardoise : mix(P.tuilePlate, 0x7d6350, 0.38), f, -a - 0.05, -a + w * 0.45 + 0.15, 2.7, 2.9, -d + 0.1, -d + 0.35 + len);
-    if (d > 10) tree(L, f, a * 0.45, -d + 3, 5 + r() * 2, r() < 0.5 ? 'fruit' : 'lime', r());
-  } else {
-    if (d > 6) L.box(mix(P.grass, P.leaf, 0.25), f, -a + 0.1, a - 0.25, -0.25, 0.06, -d + 0.3, -3);
-    L.box(P.paving, f, -a + 0.1, a - 0.25, -0.25, 0.07, -3, 0);
-    if (r() < 0.5) leanTo(L, f, -a + 0.3, -a + 2.6, -d + 0.5, -d + 2.6, [P.oakSilver, 0xa9a79c, 0x8a9a86][Math.floor(r() * 3)], 0x6f7678);
-    if (r() < 0.3) L.box(0x4f6f8c, f, 0.1, 1.5, 0.06, 0.75, -2.2, -1);
-    if (d > 7) tree(L, f, a * 0.35, -d + 2.6, 3.6 + r() * 2.5, r() < 0.5 ? 'fruit' : 'lime', r());
-  }
-}
-
-/** A house whose side stands free, at a corner or a gap, has a few windows in it. */
-const CLOSED: Manner[] = ['hut', 'frank', 'ruin', 'farm', 'villa', 'pavillon', 'maison'];
-function gableWindows(L: Layers, h: Home, eaves: number): void {
+/** The sides of a house that stand free, at a corner or a gap. */
+const CLOSED: Manner[] = ['hut', 'ruin'];
+function freeSides(L: Layers, h: Home, look: Look): void {
   if (CLOSED.includes(h.kind)) return;
-  for (const s of [-1, 1]) {
-    const [u, v] = [s * (h.w / 2 + 1.2), -h.d / 2];
+  for (const s of [-1, 1] as const) {
+    const [u, v] = [s * (h.w / 2 + 1.1), -h.d / 2];
     const [c, n] = [Math.cos(h.rotY), Math.sin(h.rotY)];
     if (hits(block(h.x + u * c + v * n, h.z - u * n + v * c, 1.6, h.d * 0.7, h.rotY), h.since, Math.min(h.until, h.since + 30), 0, (t) => t.what === 'garden' || t.what === 'road' || t.what === 'square')) continue;
-    const T = L.of(P.windowDark);
-    const x = s * (h.w / 2 + 0.03);
-    for (let y = 1.1; y + 1.5 < eaves; y += 2.9) for (const k of h.seed % 2 ? [0.3, 0.68] : [0.45]) {
-      const [a, e] = [-h.d * k - 0.42, -h.d * k + 0.42];
-      const q = [h.f(x, y, a), h.f(x, y, e), h.f(x, y + 1.3, e), h.f(x, y + 1.3, a)] as const;
-      if (s > 0) T.quad(q[1], q[0], q[3], q[2]);
-      else T.quad(q[0], q[1], q[2], q[3]);
-    }
+    flank(L, h.f, s, h.w, h.d, look, h.seed);
   }
 }
 
+// ------------------------------------------------------------------ where there is no house
+
+/*
+ * A street of the old town has no open side: where no house stands its line is kept by the wall of a yard or a garden,
+ * of wattle at first, then of rubble with a cap of tiles, then of brick, with a cart gate here and there.
+ */
+const AT = [1096, 1206, 1302, 1422, 1542, 1662, 1764, 1850, 1922, 1948, 2026];
+const fronts: SiteProp[] = AT.slice(0, -1).map((since, i): SiteProp => {
+  const until = AT[i + 1];
+  const list: { a: P2; c: P2; gate: boolean }[] = [];
+  for (const run of RUNS) {
+    if (run.zone !== 'town' || run.from > since + 12 || (run.until ?? END) < until || run.kind === 'path') continue;
+    const len = lengthOf(run.pts);
+    for (const side of run.sides ?? ([1, -1] as const)) {
+      const d = HALF[run.kind ?? 'main'] + 0.25;
+      let from = -1;
+      for (let s = 1; s <= len; s++) {
+        const p = beside(run.pts, Math.min(s, len - 0.01), side, d + 0.3);
+        const b = block(p.x, p.z, 1, 0.4, p.rotY);
+        const deep = block(p.x - Math.sin(p.rotY) * 5, p.z - Math.cos(p.rotY) * 5, 1, 9, p.rotY);
+        // (the big buildings look after their own forecourts)
+        const bare = s < len && dry(b) > 1.5 && !hits(b, since, until, 0.12, (t) => t.what === 'garden' || t.what === 'prop') && !hits(deep, since, until, 0, (t) => t.what !== 'plot' && t.what !== 'square' && t.what !== 'road');
+        if (bare && from < 0) from = s - 0.5;
+        if (!bare && from >= 0) {
+          const end = s - 0.5;
+          const n = Math.ceil((end - from) / 4);
+          for (let k = 0; k < n && end - from > 1.2; k++) {
+            const [u, v] = [from + ((end - from) * k) / n, from + ((end - from) * (k + 1)) / n];
+            const [a, c] = [beside(run.pts, u, side, d), beside(run.pts, v, side, d)];
+            if (Math.abs(land(a.x, a.z) - land(c.x, c.z)) < 2) list.push({ a: [a.x, a.z], c: [c.x, c.z], gate: n > 1 && k % 3 === 1 });
+          }
+          from = -1;
+        }
+      }
+    }
+  }
+  return {
+    id: `yard-walls-${since}`,
+    since,
+    ...(until < 2026 ? { until } : {}),
+    solid: true,
+    build(b, g) {
+      const L = new Layers();
+      const [wall, cap, h, t] = since < 1206 ? [0x8f7a52, 0x8f7a52, 1.5, 0.07] : since < 1850 ? [0xbdb49d, 0x9a5a42, 2.3, 0.2] : [0xa4604a, 0xc4bba8, 2.2, 0.14];
+      for (const { a, c, gate } of list) {
+        const l = Math.hypot(c[0] - a[0], c[1] - a[1]);
+        const turn = Math.atan2(-(c[1] - a[1]), c[0] - a[0]);
+        const [ya, yc] = [g(a[0], a[1]), g(c[0], c[1])];
+        const base = frame(a[0], ya, a[1], turn);
+        const f: Fr = (x, y, z) => base(x, y + ((yc - ya) * x) / l, z);
+        const piece = (x0: number, x1: number) => {
+          L.box(wall, f, x0, x1, -0.6, h, -t, t);
+          if (since >= 1206) L.box(cap, f, x0, x1, h, h + 0.12, -t - 0.09, t + 0.09);
+        };
+        if (gate && l > 3.2) {
+          const [u, v] = [l / 2 - 1.2, l / 2 + 1.2];
+          piece(0, u);
+          piece(v, l);
+          L.box(since < 1850 ? P.oakDark : P.voletVert, f, u, v, 0.05, h - 0.1, -0.05, 0.05);
+          for (const x of [u, v]) L.box(tint(wall, 0.05), f, x - 0.18, x + 0.18, -0.4, h + 0.3, -t - 0.06, t + 0.06);
+        } else piece(0, l);
+        b.collider(l, 0.5, { at: [(a[0] + c[0]) / 2, 0, (a[1] + c[1]) / 2], rotY: turn });
+      }
+      L.add(b);
+    },
+  };
+});
+
 const KIND_YEAR: Partial<Record<Manner, number>> = { farm: 0 };
-export const fabricProps: SiteProp[] = [...cells].map(([key, c]): SiteProp => {
+const housesProps: SiteProp[] = [...cells].map(([key, c]): SiteProp => {
   const id = `houses-${key.split(':').slice(0, 2).join('-')}${c.until === END ? '' : `-to-${c.until}`}`;
   return {
     id,
@@ -382,8 +387,8 @@ export const fabricProps: SiteProp[] = [...cells].map(([key, c]): SiteProp => {
     build(b: Builder) {
       const L = new Layers();
       for (const h of c.homes) {
-        const eaves = house(L, h.f, h.kind, { w: h.w, d: h.d, trade: h.trade, tall: h.tall, year: Math.max(c.since, KIND_YEAR[h.kind] ?? c.since) }, rng(h.seed));
-        gableWindows(L, h, eaves);
+        const look = house(L, h.f, h.kind, { w: h.w, d: h.d, tight: h.kind === 'worker' && !!hits(block(h.x - Math.sin(h.rotY) * (h.d + 1.5), h.z - Math.cos(h.rotY) * (h.d + 1.5), h.w * 0.9, 2.6, h.rotY), h.since, h.until, 0, (t) => t.what === 'garden' || t.what === 'prop'), trade: h.trade, tall: h.tall, year: Math.max(c.since, KIND_YEAR[h.kind] ?? c.since) }, rng(h.seed));
+        freeSides(L, h, look);
         b.collider(h.w, h.d, { at: [h.x - (Math.sin(h.rotY) * h.d) / 2, 0, h.z - (Math.cos(h.rotY) * h.d) / 2], rotY: h.rotY });
       }
       for (const y of c.yards) yard(L, y);
@@ -391,3 +396,4 @@ export const fabricProps: SiteProp[] = [...cells].map(([key, c]): SiteProp => {
     },
   };
 });
+export const fabricProps: SiteProp[] = [...housesProps, ...fronts];

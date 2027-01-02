@@ -1,6 +1,6 @@
-import { P, bandstand, carPark, cemetery, kitchenGarden, park, parterre, playground, sportsGround, type Builder, type SiteProp } from '@ah/kit';
+import { P, bandstand, carPark, cemetery, kitchenGarden, park, playground, sportsGround, type Builder, type SiteProp } from '@ah/kit';
 import '../plots';
-import { yard } from './fabric';
+import { yard } from './yards';
 import { land } from './motorways';
 import { addPads, type P2 } from './plan';
 import { block, type Block } from './sizes';
@@ -38,18 +38,21 @@ export function seek(near: P2, w: number, d: number, from: number, to: number, o
   return null;
 }
 export const lost: string[] = [];
-const own = (id: string, near: P2, w: number, d: number, from: number, to: number, build: (b: Builder, at: P2, rotY: number, g: (x: number, z: number) => number) => void, o: Parameters<typeof seek>[5] & { solid?: boolean; flat?: boolean } = {}): SiteProp[] => {
+/** Where each came to stand, for the town's own tests to see. */
+export const placed: string[] = [];
+export const own = (id: string, near: P2, w: number, d: number, from: number, to: number, build: (b: Builder, at: P2, rotY: number, g: (x: number, z: number) => number) => void, o: Parameters<typeof seek>[5] & { solid?: boolean; flat?: boolean } = {}): SiteProp[] => {
   const s = seek(near, w, d, from, to, o);
   if (!s) {
     lost.push(id);
     return [];
   }
   take(s, from, to, 'garden');
+  placed.push(`${id}: ${s.x.toFixed(0)}, ${s.z.toFixed(0)} turned ${s.rotY.toFixed(2)}`);
   // (a court or a car park is levelled before it is laid)
   if (o.flat) addPads([{ x: s.x, z: s.z, w: w + 1 + w / 14, d: d + 1 + d / 14, rotY: s.rotY }]);
   return [{ id, ...(from > -Infinity ? { since: from } : {}), ...(to < END ? { until: to } : {}), ...(o.solid ? { solid: true } : {}), build: (b, g) => build(b, [s.x, s.z], s.rotY, g) }];
 };
-const WILD = [0, 0.3, -0.3, 0.7, -0.7];
+export const WILD = [0, 0.3, -0.3, 0.7, -0.7];
 
 /** Small plots of beds with their sheds, side by side: the jardins ouvriers that the abbé Lemire's league founded from 1896. */
 const workers = (id: string, near: P2, w: number, d: number, from: number, to: number, rotY: number[]) =>
@@ -87,7 +90,6 @@ export const placeProps: SiteProp[] = [
   // walled kitchen gardens of the religious houses and the great hôtels
   ...own('kitchen-garden-friars', [-146, -52], 24, 28, 1262, 1791, (b, at, r, g) => kitchenGarden(b, g, at, r, 24, 28, { wall: P.craie, h: 2, centre: 'well', seed: 6 }), { rotY: WILD, reach: 50, road: 9 }),
   ...own('kitchen-garden-abbey', [306, -34], 34, 30, 1120, 1791, (b, at, r, g) => kitchenGarden(b, g, at, r, 34, 30, { wall: P.craie, h: 2, centre: 'pond', seed: 9 }), { rotY: WILD, reach: 70 }),
-  ...own('parterre-intendance', [104, -84], 30, 24, 1793, END, (b, at, r, g) => parterre(b, g, at, r, 30, 24, { style: 'broderie', fountain: true, seed: 2 }), { rotY: [0, Math.PI / 2], reach: 60, road: 9 }),
   ...workers('allotments-canal', [-196, 196], 58, 26, 1905, 1988, [0, -0.1, 0.1]),
   ...workers('allotments-line', [-60, 262], 46, 26, 1908, END, [0, 0.08, -0.08]),
   ...workers('allotments-estate', [226, 378], 58, 26, 1946, END, [0, 0.2, -0.2]),

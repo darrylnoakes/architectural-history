@@ -20,6 +20,13 @@ const blown1940 = {
   year: 1940,
   note: 'In June 1940 French engineers blew the bridge to slow the German advance. For some years the river was crossed on a makeshift timber bridge built on what was left of it.',
 };
+/** The old bridge went up in the retreat of 1914 as well, and was built again on its piers after the war. */
+const blown1914 = {
+  year: 1914,
+  note: 'In the first days of September 1914 the bridge was blown up in the retreat to the Marne. The army laid a timber bridge over what was left, which the town used until the arches were built again in 1920.',
+  rebuilt: 1920,
+  again: blown1940,
+};
 
 /**
  * The town plan. World axes: +x east, +z south; the land is in `town/plan.ts` and the streets in `town/roads.ts`. The old
@@ -95,8 +102,8 @@ export const plots: Plot[] = [
   wharf(60, 93, -1, { id: 'atelier', lineage: 'atelier', seed: 27, hero: true, skip: ['iron-frame-mill'], struck: greatWar }),
   wharf(-96, 145, -1, { id: 'moulin', lineage: 'atelier', seed: 28, since: 1872, keep: 'iron-frame-mill' }),
 
-  // --- bridges: the old bridge, blown in 1940; the suspension bridge downstream; the footbridge
-  fixed({ ...PONT, id: 'pont', lineage: 'pont', seed: 29, hero: true, skip: ['suspension-bridge', 'footbridge'], struck: blown1940 }),
+  // --- bridges: the old bridge, blown in 1914 and in 1940; the suspension bridge downstream; the footbridge
+  fixed({ ...PONT, id: 'pont', lineage: 'pont', seed: 29, hero: true, skip: ['suspension-bridge', 'footbridge'], struck: blown1914 }),
   fixed({ ...PONT_SUSPENDU, id: 'pont-suspendu', lineage: 'pont', seed: 30, since: 1830, skip: ['footbridge'], struck: blown1940 }),
   fixed({ ...PASSERELLE, id: 'passerelle', lineage: 'pont', seed: 31, since: 2006 }),
 
