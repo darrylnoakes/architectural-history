@@ -45,13 +45,43 @@ function lot(L: Layers, lie: Lie, r: () => number, q: Place, fill: number, cars:
     drape(L, lie, P.tarmac, q, -w, w, -d, d, 0.1, 12);
     const T = L.of(P.white);
     const f = frame(q.x, 0, q.z, q.rot);
+    let islands = 0;
     bays(q, (x, z) => {
       const p = (a: number, c: number): Vec3 => {
         const [X, , Z] = f(x + a, 0, z + c);
         return [X, lie(X, Z) + 0.14, Z];
       };
       T.quad(p(-1.46, 2.3), p(-1.34, 2.3), p(-1.34, -2.3), p(-1.46, -2.3));
+    }, (x, z) => {
+      const g = on(lie, q, x, z, 0);
+      L.box(0xb9b6ac, g, -1.3, 1.3, -0.1, 0.2, -4.7, 4.7, false);
+      L.of(P.grass).quad(g(-1.3, 0.2, 4.7), g(1.3, 0.2, 4.7), g(1.3, 0.2, -4.7), g(-1.3, 0.2, -4.7));
+      const k = islands++;
+      if (k % 2) {
+        // a light pole with a lamp to each side
+        L.stem(0x6a6560, g(0, 0.2, 0), g(0, 10.5, 0), 0.14, 0.09, 4);
+        for (const m of [-1.3, 1.3]) {
+          L.box(0x4f4b47, g, m - 0.35, m + 0.35, 10.4, 10.6, -0.35, 0.35);
+          L.of(P.windowLit).quad(g(m - 0.3, 10.38, -0.3), g(m + 0.3, 10.38, -0.3), g(m + 0.3, 10.38, 0.3), g(m - 0.3, 10.38, 0.3));
+        }
+        L.box(0x4f4b47, g, -1, 1, 10.45, 10.55, -0.05, 0.05);
+      } else {
+        const [X, Y, Z] = g(0, 0.2, 0);
+        tree(L, r, 'sapling', X, Y, Z, between(r, 5, 7.5));
+      }
     });
+    for (const [u, v] of pens(q)) {
+      // a pen for the carts in two bays
+      const g = on(lie, q, u, v, 0);
+      for (const m of [-1.1, 1.1]) {
+        for (const h of [0.5, 1]) L.wire(0x9aa0a2, g(m, h, -2.2), g(m, h, 2.2), 0.04);
+        for (const e of [-2.2, 2.2]) L.stem(0x9aa0a2, g(m, 0, e), g(m, 1.05, e), 0.05, 0.05, 3);
+      }
+      L.box(0xa9aeb0, g, -0.85, -0.2, 0.45, 1, -2, 1.2);
+      L.box(0xa9aeb0, g, 0.2, 0.85, 0.45, 1, -2, -0.2);
+      L.box(0xc9483a, g, -1.1, 1.1, 2, 2.5, -2.25, -2.15);
+      L.stem(0x9aa0a2, g(0, 0, -2.2), g(0, 2, -2.2), 0.05, 0.05, 3);
+    }
     return;
   }
   const age = carAge(cars);
@@ -59,12 +89,22 @@ function lot(L: Layers, lie: Lie, r: () => number, q: Place, fill: number, cars:
     if (r() < fill) parked(L, on(lie, q, x, z, turn), age, r);
   });
 }
-function bays(q: Place, fn: (x: number, z: number, turn: number) => void): void {
+/** Whether a lot is so big that it is broken up by islands. */
+const wide = (q: Place) => q.w * q.d > 5000;
+/** The pens for shopping carts, each in place of one parking bay. */
+const pens = (q: Place): P2[] => (wide(q) ? [[-0.22, 1], [0.2, 2], [-0.05, 3]].map(([u, v]): P2 => [-q.w / 2 + 2.4 + Math.round((u + 0.5) * q.w / 2.8) * 2.8, -q.d / 2 + 1 + v * 17 + 2.5]) : []);
+function bays(q: Place, fn: (x: number, z: number, turn: number) => void, island?: (x: number, z: number) => void): void {
   const [w, d] = [q.w / 2, q.d / 2];
   for (let z = -d + 1; z + 5 <= d; z += 17) for (const row of [0, 1]) {
     const c = z + row * 5.1 + 2.5;
     if (c + 2.5 > d) continue;
-    for (let x = -w + 2.4; x + 1.5 <= w; x += 2.8) fn(x, c, row ? Math.PI : 0);
+    let n = 0;
+    for (let x = -w + 2.4; x + 1.5 <= w; x += 2.8) {
+      // (the first bay of a double row, the last, and one in ten between, are an island with a tree)
+      if (wide(q) && (n++ % 10 === 0 || x + 4.3 > w)) {
+        if (!row) island?.(x, z + 5.05);
+      } else if (!pens(q).some((p) => Math.abs(p[0] - x) < 1.5 && Math.abs(p[1] - c) < 1)) fn(x, c, row ? Math.PI : 0);
+    }
   }
 }
 const layered = (id: string, since: number, until: number | undefined, fn: (L: Layers, lie: Lie, r: () => number) => void): SiteProp => ({
@@ -80,7 +120,7 @@ const layered = (id: string, since: number, until: number | undefined, fn: (L: L
 /** The paving of a lot, and its cars decade by decade. */
 function parking(id: string, q: Place, fill: number): SiteProp[] {
   const end = Math.min(q.to, 2026);
-  const from = [q.from, ...[1970, 1984, 1998, 2011].filter((y) => y > q.from + 3 && y < end - 3), end];
+  const from = [q.from, ...[1970, 1988, 1998, 2011].filter((y) => y > q.from + 3 && y < end - 3), end];
   return [
     layered(`parking-lot-${id}`, q.from, q.to < 2026 ? q.to : undefined, (L, lie, r) => lot(L, lie, r, q, 0, null)),
     ...from.slice(0, -1).map((y, i) => layered(`cars-at-${id}-${y}`, y, from[i + 1] >= 2026 ? undefined : from[i + 1], (L, lie, r) => lot(L, lie, r, q, fill, y + 2))),
@@ -173,7 +213,7 @@ export const placeProps: SiteProp[] = [
       L.add(b);
     },
   },
-  layered('gasworks', 1872, 1954, (L, lie) => {
+  layered('gasworks', 1855, 1954, (L, lie) => {
     const q = PLACES.gasworks;
     const f = on(lie, q, 6, 0);
     // the holder in its iron guide frame, the retort house, and its stack

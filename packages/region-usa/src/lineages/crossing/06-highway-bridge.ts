@@ -4,7 +4,7 @@ import { FOOT, band, steps, soup, boxSoup } from './shared';
 /** Half its length between the backs of the abutments, and the level of the roadway: the Interstate's own, above the water meadows. */
 const HALF = 20.5;
 const TOP = 9.05;
-/** Half the width over both decks, and half the gap between them. */
+/** Half the width over both decks, and half the gap between them since the widening. */
 const HW = 15.4;
 const GAP = 0.9;
 
@@ -17,9 +17,10 @@ export const highwayBridge: BuildingDef = {
     'The Interstate carries through traffic round the town without a single crossing on the level, and passes high over the river on a bridge drawn up by state highway engineers from standard plans. ' +
     'There are two bridges, in fact, one for each direction, side by side: welded steel plate girders, simply deep I-beams, run in parallel lines from bank to bank on plain concrete piers, with a concrete deck cast across them. ' +
     'There is no ornament of any kind, by choice: nine tenths of the cost came from Washington, by an Act of 1956, for forty thousand miles of road to one standard, and cost, speed of building and the safety of drivers at speed were what counted, while the engineers and the modernists alike held that a structure honestly made needs no dress. ' +
-    'It was built wide, with full shoulders for cars that broke down, and that is what allowed a third lane to be found each way a generation later.',
+    'It was built wide, with full shoulders for cars that broke down and the breadth of a grass median between the two decks, and that is where a third lane was found each way a generation later.',
   materials: ['welded steel plate girders', 'reinforced concrete', 'aluminium', 'asphalt'],
   revisions: [
+    { year: 1973, note: 'Solid lines are painted along the edges of the lanes, white on the right and yellow on the left, as the national manual of 1971 asks.' },
     {
       year: 1994,
       note:
@@ -37,6 +38,9 @@ export const highwayBridge: BuildingDef = {
   build(b) {
     b.noCollide();
     const six = b.since(1994);
+    const lined = b.since(1973);
+    // (the grass median of the open road is 10 m wide, and daylight falls between the decks; the third lanes of 1994 fill most of it)
+    const gap = six ? GAP : 4.2;
     b.deck(2 * HW - 0.8, 2 * HALF, TOP);
     const conc = tint(P.concrete, 0.02);
     const girder = b.variant === 0 ? mix(P.steel, P.shutterGreen, 0.3) : b.pick([mix(P.steel, P.shutterGreen, 0.25), mix(P.steel, P.cladBlue, 0.2)]);
@@ -46,9 +50,9 @@ export const highwayBridge: BuildingDef = {
     const gb = slab - GD;
     const AB = HALF - 2.6;
     const piers = [-7.4, 7.4];
-    const mid = (HW + GAP) / 2;
-    const wide = HW - GAP;
-    const girders = [-1, 1].flatMap((s) => steps(4, GAP + 1.1, HW - 1.1).map((x) => s * x));
+    const mid = (HW + gap) / 2;
+    const wide = HW - gap;
+    const girders = [-1, 1].flatMap((s) => steps(4, gap + 1.1, HW - 1.1).map((x) => s * x));
 
     // ---- piers: for each deck three columns and a beam, on a wall in the water
     for (const z of piers)
@@ -80,7 +84,7 @@ export const highwayBridge: BuildingDef = {
     const road = six ? P.asphalt : P.concrete;
     b.sym((s) => b.box(wide, 0.22, 2 * HALF, conc, { at: [s * mid, slab, 0] }));
     b.sym((s) => b.box(wide - 0.9, 0.04, 2 * HALF, road, { at: [s * mid, slab + 0.22, 0], jitter: false }));
-    if (six) b.box(2 * GAP, 0.25, 2 * HALF, conc, { at: [0, slab, 0] });
+    if (six) b.box(2 * gap, 0.25, 2 * HALF, conc, { at: [0, slab, 0] });
     const paint: number[] = [];
     const yellow: number[] = [];
     const line = (list: number[], x: number, w = 0.15) => boxSoup(list, x - w / 2, x + w / 2, TOP, TOP + 0.012, -HALF, HALF);
@@ -93,10 +97,16 @@ export const highwayBridge: BuildingDef = {
         for (const k of [1, 2]) dash(s * (1.7 + 3.65 * k));
         line(yellow, s * 1.7);
         line(paint, s * (1.7 + 3.65 * 3));
-      } else dash(s * (3.6 + 3.65));
+      } else {
+        dash(s * (5.6 + 3.65));
+        if (lined) {
+          line(yellow, s * 5.3);
+          line(paint, s * (5.6 + 7.3));
+        }
+      }
     }
     soup(b, paint, P.white);
-    if (six) soup(b, yellow, P.cladYellow);
+    if (yellow.length) soup(b, yellow, P.cladYellow);
 
     // ---- what keeps cars on it
     if (six) {
@@ -106,7 +116,7 @@ export const highwayBridge: BuildingDef = {
       return;
     }
     const posts: number[] = [];
-    for (const x of [-HW + 0.2, -GAP - 0.2, GAP + 0.2, HW - 0.2]) {
+    for (const x of [-HW + 0.2, -gap - 0.2, gap + 0.2, HW - 0.2]) {
       b.box(0.4, 0.5, 2 * HALF, P.concreteWhite, { at: [x, slab, 0], jitter: false });
       for (const z of steps(18, -HALF + 0.4, HALF - 0.4)) boxSoup(posts, x - 0.05, x + 0.05, slab + 0.5, slab + 1.25, z - 0.06, z + 0.06);
       for (const y of [0.82, 1.18]) band(b, x, 0.1, -HALF, HALF, () => slab + y, () => slab + y + 0.1, P.aluminium, 1, false);

@@ -2,6 +2,8 @@ import { P, type SiteProp } from '@ah/kit';
 import { roads } from './roads';
 import { Layers, LOT, between, frame, house, parked, pick, rng, tree, carAge, type HouseSort, type Rng } from './small';
 import { lotUntil, reserve } from './taken';
+// (the shops of downtown take their lots first)
+import './commercial';
 import type { P2 } from './plan';
 
 /*
@@ -30,11 +32,6 @@ const fashion = (year: number, r: Rng): HouseSort =>
   : year < 1943 ? pick(r, ['bungalow', 'foursquare', 'cape']) : year < 1957 ? pick(r, ['cape', 'levitt', 'levitt']) : year < 1984 ? pick(r, ['ranch', 'levitt', 'ranch']) : year < 2011 ? 'colonial' : 'gray';
 
 const ROWS: Row[] = [
-  // ---- Main Street and Market Street by the square: shops wall to wall
-  { street: 'main-street-south', years: [1846, 1892], sorts: ['shopfront'], back: 0 },
-  { street: 'market-street-east', years: [1842, 1896], sorts: ['shopfront'], back: 0 },
-  { street: 'market-street-west', years: [1852, 1905], sorts: ['shopfront'], back: 0, until: 1966 },
-  { street: 'north-road', years: [1848, 1900], sorts: ['shopfront'], part: [330, 420], back: 0 },
   // ---- the streets of the plat
   { street: 'front-street-west', years: [1760, 1880], part: [0, 222] },
   { street: 'front-street-east', years: [1765, 1885] },
@@ -50,7 +47,7 @@ const ROWS: Row[] = [
   { street: 'north-road', years: [1800, 1932], part: [20, 320] },
   { street: 'college-avenue', years: [1870, 1918] },
   // ---- the south side
-  { street: 'south-main', years: [1856, 1905], part: [0, 190], sorts: ['shopfront', 'frame', 'brick'], back: 0.2 },
+  { street: 'south-main', years: [1856, 1905], part: [0, 190], sorts: ['frame', 'brick'], back: 1 },
   { street: 'third-street', years: [1858, 1906], sorts: ['double', 'frame', 'double'] },
   { street: 'fourth-street', years: [1889, 1916], sorts: ['double', 'double', 'gabled'] },
   { street: 'fifth-street', years: [1893, 1922], sorts: ['double', 'gabled', 'foursquare'] },
@@ -237,6 +234,55 @@ function build(L: Layers, lie: (x: number, z: number) => number, q: Lot, solid: 
     const z0 = hz + (q.sort === 'ranch' ? 4.9 : q.sort === 'colonial' || q.sort === 'gray' ? 5.3 : q.sort === 'cape' ? -2 : 0);
     walk(x - (q.sort === 'colonial' ? 2.3 : 1.4), x + (q.sort === 'colonial' ? 2.3 : 1.4), z0, front, L.of(0xb3aea2));
   }
+  // what the back yards of the subdivisions have come to hold
+  if (q.from >= 1950 && room > 9) {
+    const k = r();
+    const g = stand(0, rear + 5.2);
+    const bar = (a: [number, number, number], b: [number, number, number], t = 0.045, c = 0xb0b4b4) => L.wire(c, g(...a), g(...b), t);
+    if (k < 0.22) {
+      // a swing set
+      for (const e of [-1.6, 1.6]) for (const z of [-0.8, 0.8]) L.stem(0xa8453a, g(e, 0, z), g(e, 2.1, 0), 0.05, 0.05, 3);
+      bar([-1.6, 2.1, 0], [1.6, 2.1, 0], 0.05, 0xa8453a);
+      for (const e of [-0.7, 0.7]) {
+        for (const o of [-0.22, 0.22]) bar([e + o, 0.5, 0.1], [e + o, 2.1, 0], 0.015);
+        L.box(0x3c6f9a, g, e - 0.25, e + 0.25, 0.45, 0.5, 0, 0.2);
+      }
+    } else if (k < 0.36 && q.w > 15) {
+      // a pool, sunk in a surround of concrete or standing on the grass
+      if (k < 0.3) {
+        walk(-4.2, 4.2, rear + 2.4, rear + 7.6, L.of(0xcfcabd));
+        L.of(0x5fb3c9).quad(g(-3.2, 0.09, 1.5), g(3.2, 0.09, 1.5), g(3.2, 0.09, -1.8), g(-3.2, 0.09, -1.8));
+      } else {
+        L.stem(0xdfe3e2, g(0, 0, 0), g(0, 1.15, 0), 2.2, 2.2, 9);
+        const [cx, cy, cz] = g(0, 1.05, 0);
+        for (let i = 0; i < 9; i++) L.of(0x5fb3c9).tri([cx, cy, cz], [cx + Math.sin(i * 0.698) * 2.2, cy, cz + Math.cos(i * 0.698) * 2.2], [cx + Math.sin((i + 1) * 0.698) * 2.2, cy, cz + Math.cos((i + 1) * 0.698) * 2.2]);
+      }
+    } else if (k < 0.72) {
+      // a patio at the back door with a table under a parasol, or a grill
+      const z = hz + hm - hd;
+      walk(-2.4, 1.8, z - 3.4, z + 0.1, L.of(0xbab2a2));
+      const t = stand(-0.4, z - 1.8);
+      if (k < 0.55) {
+        L.stem(pick(r, [0xc9483a, 0x3f7a66, 0xd9a43a]), t(0, 1.95, 0), t(0, 2.5, 0), 1.35, 0.05, 6);
+        L.stem(P.white, t(0, 0, 0), t(0, 2.4, 0), 0.04, 0.04, 3);
+        L.stem(P.white, t(0, 0.68, 0), t(0, 0.74, 0), 0.6, 0.6, 6);
+      } else L.box(0x2e2f30, t, 1, 1.7, 0.55, 1.05, -0.25, 0.25);
+    }
+    if (r() < 0.4) {
+      // chain link, once the covenants against fences had run out
+      const w = q.w / 2 - 0.2;
+      const z1 = hz + hm - hd + 1;
+      const pts: P2[] = [[-w, z1], [-w, rear + 0.15], [w, rear + 0.15], [w, z1]];
+      const up = (i: number, h: number): [number, number, number] => {
+        const [X, Z] = at(...pts[i]);
+        return [X, lie(X, Z) + h, Z];
+      };
+      for (let i = 0; i < 4; i++) {
+        L.stem(0xa9aeae, up(i, 0), up(i, 1.15), 0.045, 0.045, 3);
+        if (i < 3) for (const h of [0.12, 0.6, 1.1]) L.wire(0xa9aeae, up(i, h), up(i + 1, h), 0.02);
+      }
+    }
+  }
   // bushes under the front windows
   if (r() < 0.6) for (const k of [-1, 1]) {
     const [X, Z] = at(k * (hw - 1.3), hz + (FORE[q.sort] ?? 5) + 0.2);
@@ -271,7 +317,7 @@ export const houseProps: SiteProp[] = [...groups].map(([k, g]): SiteProp => {
 });
 
 /** Cars on the drives of the subdivisions, which change with the decade. (A house stands at the latest four years after its date, see `groups`.) */
-export const driveCars: SiteProp[] = ([[1957, 1961], [1961, 1965], [1965, 1970], [1970, 1984], [1984, 2005], [2005, 2026]] as const).map(([from, to]): SiteProp => ({
+export const driveCars: SiteProp[] = ([[1957, 1961], [1961, 1965], [1965, 1970], [1970, 1988], [1988, 2005], [2005, 2026]] as const).map(([from, to]): SiteProp => ({
   id: `cars-drives-${from}`,
   since: from,
   ...(to < 2026 ? { until: to } : {}),

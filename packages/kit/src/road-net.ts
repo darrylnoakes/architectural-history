@@ -1060,6 +1060,19 @@ export class RoadNet {
     this.lit.flush(b, { jitter: false, shade: false, glow: true });
   }
 
+  /** Draw only what `fn` adds to the finished roads (lamps, signs), as a piece of its own that can have other years than they. */
+  drawExtra(b: Builder, fn: () => void): void {
+    this.settle();
+    const [later, lit] = [this.later, this.lit];
+    [this.later, this.lit] = [[], new Bags()];
+    fn();
+    const L = new Bags();
+    for (const f of this.later) f(L, b);
+    L.flush(b, { jitter: false, shade: false });
+    this.lit.flush(b, { jitter: false, shade: false, glow: true });
+    [this.later, this.lit] = [later, lit];
+  }
+
   private fine(w: Way, r: Range): Range {
     // (a bank is followed in steps short enough for the ground to change between them)
     const at: number[] = [];
@@ -1124,7 +1137,7 @@ export class RoadNet {
       if (!dual && t.hard === undefined) {
         if (side > 0) this.strip(T, w, all, (s) => -w.outer(-1, s), (s) => w.outer(1, s));
       } else for (const r of minus(all, apart)) both(r, t.surface, inner, (s) => w.outer(side, s));
-      if (t.edgeLines) for (const r of minus(all, [...w.noEdge[key], ...w.noLanes])) line(r, (s) => side * w.edge(side, s));
+      if (t.edgeLines) for (const r of minus(all, [...w.noEdge[key], ...w.noLanes])) line(r, (s) => side * w.edge(side, s), 0.18, t.way === 'oneway' && side < 0 ? (t.inner ?? t.line) : t.line);
       if (!dual) continue;
       if (t.edgeLines) for (const r of minus(all, [...w.noMedian, ...w.noLanes, ...w.taken.map((q) => q.r)])) line(r, (s) => side * (inner(s) + t.strip * 0.8), 0.18, t.inner ?? t.line);
       for (let i = 1; i < t.lanes; i++) for (const r of minus(all, [...w.noLanes, ...w.taken.filter((q) => q.lanes > i).map((q) => q.r)])) this.dashes(X, w, r, () => side * (t.median / 2 + t.strip + i * t.lane), t.dash[0], t.dash[1]);
@@ -1134,8 +1147,8 @@ export class RoadNet {
         const off = (i - t.lanes / 2) * t.lane;
         const middle = t.way === 'single' && i * 2 === t.lanes;
         for (const r of minus(all, w.noLanes)) {
-          if (middle && t.centre === 'double') for (const k of [-0.16, 0.16]) line(r, () => off + k, 0.13);
-          else if (!middle || t.centre !== 'none') this.dashes(X, w, r, () => off, t.dash[0], t.dash[1]);
+          if (middle && t.centre === 'double') for (const k of [-0.16, 0.16]) line(r, () => off + k, 0.13, t.middle ?? t.line);
+          else if (!middle || t.centre !== 'none') this.dashes(middle && t.middle !== undefined ? L.of(t.middle) : X, w, r, () => off, t.dash[0], t.dash[1]);
         }
       }
     }

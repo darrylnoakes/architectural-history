@@ -5,7 +5,7 @@ import { Layers, between, carAge, frame, parked, rng, tree, wagon, type Fr } fro
 import { freeIn, onHighway } from './taken';
 
 /*
- * What stands and moves in the streets: the square with its pump, flag and monument, lamps, poles and wires, the trolley,
+ * What stands and moves in the streets: the square with its pump, flag and monument, lamps (gas, then bulbs, then cobra heads), poles and wires, the trolley,
  * shade trees, wagons, and cars at the kerb that change with the decade.
  */
 type Lie = (x: number, z: number) => number;
@@ -47,11 +47,28 @@ function gas(L: Layers, f: Fr): void {
   L.stem(P.windowLit, f(0, 3.1, 0), f(0, 3.6, 0), 0.12, 0.2, 4);
   L.stem(P.castIron, f(0, 3.6, 0), f(0, 3.85, 0), 0.25, 0.02, 4);
 }
+/** An electric lamp of the 1890s: a bulb under a dished reflector, hung from a scrolled arm on an iron post. */
+function pendant(L: Layers, f: Fr): void {
+  L.stem(P.castIron, f(0, 0, 0), f(0, 4.6, 0), 0.1, 0.06, 4);
+  L.wire(P.castIron, f(0, 4.4, 0), f(0, 4.75, 1.1), 0.04);
+  L.stem(0x3a4a42, f(0, 4.45, 1.1), f(0, 4.7, 1.1), 0.34, 0.06, 5);
+  L.stem(P.windowLit, f(0, 4.28, 1.1), f(0, 4.45, 1.1), 0.05, 0.13, 4);
+}
+/** The iron standards with a globe of milk glass that towns put up along their best streets in the 1910s: the White Way. */
+function globe(L: Layers, f: Fr): void {
+  const C = 0x35443c;
+  L.stem(C, f(0, 0, 0), f(0, 0.7, 0), 0.26, 0.14, 6);
+  L.stem(C, f(0, 0.7, 0), f(0, 3.5, 0), 0.11, 0.08, 6);
+  L.stem(0xf6ecd0, f(0, 3.5, 0), f(0, 3.85, 0), 0.12, 0.27, 6);
+  L.stem(0xf6ecd0, f(0, 3.85, 0), f(0, 4.25, 0), 0.27, 0.08, 6);
+}
 /** The bent arm and flat head of a lamp of the 1950s and after. */
 function cobra(L: Layers, f: Fr, h = 8): void {
   L.stem(0x9aa0a2, f(0, 0, 0), f(0, h, 0), 0.1, 0.06, 4);
   L.wire(0x9aa0a2, f(0, h, 0), f(0, h + 0.35, 1.9), 0.05);
-  L.box(0xd9d9cf, frame(...f(0, h + 0.25, 2.2), 0), -0.22, 0.22, 0, 0.14, -0.22, 0.22);
+  const g = frame(...f(0, h + 0.25, 2.2), 0);
+  L.box(0xd9d9cf, g, -0.22, 0.22, 0, 0.14, -0.22, 0.22);
+  L.of(P.windowLit).quad(g(-0.2, -0.02, -0.2), g(0.2, -0.02, -0.2), g(0.2, -0.02, 0.2), g(-0.2, -0.02, 0.2));
 }
 /** Lamps along the lesser streets, one every 40 m, on alternate sides. */
 const LESSER = ['second-street', 'west-street', 'walnut-street', 'walnut-street-west', 'walnut-street-east', 'third-street-north', 'race-street', 'second-street-north', 'west-street-north', 'college-avenue', 'front-street-west', 'front-street-east', 'third-street', 'fourth-street', 'fifth-street', 'polk-street', 'webster-street', 'works-street', 'mill-street', 'furnace-street', 'forge-street', 'highland-avenue', 'summit-street', 'race-street-north', 'west-street-hill', 'sycamore-lane', 'meadow-drive', 'robin-lane', 'cherry-lane'];
@@ -149,7 +166,8 @@ function kerb(L: Layers, lie: Lie, r: () => number, year: number, share: number)
         if (r() > (n / 10) * share) continue;
         const f0 = frame(p.x, 0, p.z, p.yaw);
         const [x, , z] = f0(s * o, 0, 0);
-        if (Math.abs(z - 200) < 9 || Math.abs(x + 250) < 6 || (id === 'south-main' && z > 300) || (id === 'north-road' && z > -36) || !clearOfStreets(x, z, id, 7) || onHighway(x, z, 2)) continue;
+        // (nobody parks on a railroad crossing or on the ramps up to it; at Works Street the yard is crossed too)
+        if ((z > 189.5 && z < (id === 'works-street' ? 218.5 : 210.5)) || Math.abs(x + 250) < 8.5 || (id === 'south-main' && z > 300) || (id === 'north-road' && z > -36) || !clearOfStreets(x, z, id, 7) || onHighway(x, z, 2)) continue;
         parked(L, frame(x, lie(x, z) + 0.12, z, p.yaw + (s < 0 ? 0 : Math.PI)), age, r);
       }
     });
@@ -247,23 +265,31 @@ export const streetProps: SiteProp[] = [
   },
 
   // ============================================================ lamps and wires
-  layered('gas-lamps', 1856, 1955, (L, lie) => {
+  // gas from the works of 1855 until the electric plant that runs the trolleys; then bulbs, which lit the streets until the
+  // first cobra heads at the end of the 1950s
+  layered('gas-lamps', 1856, 1893, (L, lie) => {
     for (const [x, z, q] of lampSpots) if (z < 105) gas(L, frame(x, lie(x, z), z, q));
   }),
-  layered('gas-lamps-south', 1880, 1955, (L, lie) => {
+  layered('gas-lamps-south', 1880, 1893, (L, lie) => {
     for (const [x, z, q] of lampSpots) if (z > 105) gas(L, frame(x, lie(x, z), z, q));
   }),
-  layered('gas-lamps-side-streets', 1894, 1955, (L, lie) => lesser(L, lie, 1894, gas, 41)),
-  layered('street-lights', 1955, undefined, (L, lie) => {
-    lampSpots.filter((_, i) => i % 2 === 0).forEach(([x, z, q]) => cobra(L, frame(x, lie(x, z), z, q)));
-    lesser(L, lie, 1957, (k, f) => cobra(k, f, 7), 55);
+  layered('electric-lamps', 1893, 1914, (L, lie) => {
+    for (const [x, z, q] of lampSpots) pendant(L, frame(x, lie(x, z), z, q));
   }),
+  layered('globe-lamps', 1914, 1958, (L, lie) => {
+    for (const [x, z, q] of lampSpots) globe(L, frame(x, lie(x, z), z, q));
+  }),
+  layered('electric-lamps-side-streets', 1901, 1959, (L, lie) => lesser(L, lie, 1901, pendant, 41)),
+  layered('street-lights', 1958, undefined, (L, lie) => {
+    lampSpots.filter((_, i) => i % 2 === 0).forEach(([x, z, q]) => cobra(L, frame(x, lie(x, z), z, q)));
+  }),
+  layered('street-lights-side-streets', 1959, undefined, (L, lie) => lesser(L, lie, 1957, (k, f) => cobra(k, f, 7), 55)),
   // telephone and electric wires arrive in the 1880s and never leave
   layered('utility-poles', 1886, undefined, (L, lie) => {
-    poles(L, lie, [[-5.9, -44], [-5.9, -322]], 36, 8.6);
-    poles(L, lie, [[5.9, 42], [5.9, 97]], 36, 8.6);
-    poles(L, lie, [[42, -5.9], [209, -5.9]], 36, 8.6);
-    poles(L, lie, [[-42, 5.9], [-209, 5.9]], 36, 8.6);
+    poles(L, lie, [[-4.95, -44], [-4.95, -322]], 36, 8.6);
+    poles(L, lie, [[4.95, 42], [4.95, 97]], 36, 8.6);
+    poles(L, lie, [[42, -4.95], [209, -4.95]], 36, 8.6);
+    poles(L, lie, [[-42, 4.95], [-209, 4.95]], 36, 8.6);
     poles(L, lie, [[-230, THIRD_Z - 5.9], [240, THIRD_Z - 5.9]], 36, 8.6, (x) => Math.abs(x) > 12 && Math.abs(x + 108) > 8);
   }),
   layered('utility-poles-suburb', 1912, undefined, (L, lie) => {
@@ -325,25 +351,30 @@ export const streetProps: SiteProp[] = [
       }
     }),
   ),
-  ...([[1914, 1930, 0.3], [1930, 1946, 0.55], [1946, 1958, 0.8], [1958, 1970, 1], [1970, 1984, 1], [1984, 1998, 1], [1998, 2012, 1.1], [2012, undefined, 1.1]] as [number, number | undefined, number][]).map(([from, to, share]) =>
+  ...([[1914, 1930, 0.3], [1930, 1946, 0.55], [1946, 1958, 0.8], [1958, 1970, 1], [1970, 1988, 1], [1988, 1998, 1], [1998, 2012, 1.1], [2012, undefined, 1.1]] as [number, number | undefined, number][]).map(([from, to, share]) =>
     layered(`cars-${from}`, from, to, (L, lie, r) => kerb(L, lie, r, from + 2, share)),
   ),
 
   // ============================================================ shade trees and signs
-  // elms and maples along the streetcar streets, planted on the verge when the lots were sold
-  layered('street-trees', 1895, undefined, (L, lie, r) => {
-    for (let z = -239; z >= -311; z -= 18) for (const s of [-1, 1]) tree(L, r, 'shade', s * 5.6, lie(s * 5.6, z), z, between(r, 9, 12));
-    for (const id of SHADED) {
+  // elms along the streetcar streets, planted on the verge when the lots were sold. The elm disease came with a load of
+  // logs in 1930 and took the trees of these towns street by street between about 1950 and 1975; maples and planes were
+  // set in their place, and have grown up since
+  ...([['elms', 0, 1895, 1956], ['elms', 1, 1895, 1969], ['saplings', 0, 1959, 1984], ['saplings', 1, 1972, 1997], ['maples', 0, 1984, undefined], ['maples', 1, 1997, undefined]] as ['elms' | 'saplings' | 'maples', 0 | 1, number, number | undefined][]).map(([sort, half2, from, to]) => layered(`street-trees-${sort}-${half2}`, from, to, (L, lie) => {
+    const r = rng(1895 + half2);
+    const put = (x: number, z: number) => tree(L, r, sort === 'saplings' ? 'sapling' : 'shade', x, lie(x, z), z, sort === 'elms' ? between(r, 10, 14) : sort === 'saplings' ? between(r, 4.5, 7) : between(r, 8, 11.5));
+    if (!half2) for (let z = -239; z >= -311; z -= 18) for (const s of [-1, 1]) put(s * 5.6, z);
+    for (const [n, id] of SHADED.entries()) {
+      if (n % 2 !== half2) continue;
       const o = half(id) + 0.8;
       for (const p of stations(street(id), 18, 15)) for (const s of [-1, 1]) {
         const f = frame(p.x, 0, p.z, p.yaw);
         const [x, , z] = f(s * o, 0, 0);
         // (none along the ballpark, whose grandstand stands on the street line, or in the mouths of streets and alleys)
         if ((z < -218 && z > -225 && x > 128 && x < 192) || Math.abs(Math.abs(x) - 29) < 7 || Math.abs(x) < 11 || !clearOfStreets(x, z, id, 7)) continue;
-        tree(L, r, 'shade', x, lie(x, z), z, between(r, 8, 12));
+        put(x, z);
       }
     }
-  }),
+  })),
   // (no strip of a subdivision was without its row of young trees: Levitt planted them himself)
   layered('trees-subdivision', 1957, undefined, (L, lie, r) => {
     for (const id of ['sycamore-lane', 'meadow-drive', 'robin-lane', 'lark-lane', 'cherry-lane', 'wren-court'])

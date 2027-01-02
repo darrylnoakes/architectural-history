@@ -16,13 +16,13 @@ plot/street | crossing | south-main | 9 | the path from the south runs its last 
 plot/street | crossing | main-street-south | 8 | the path from the square runs its last 3 m down the bank onto the gravel of the ford, and later onto the ferry's landing
 
 # ---- the railroad and its branch
-rail/street | railroad | south-main | 46 | a grade crossing, planked between the rails, with crossbucks on both sides (the railroad prop draws them): the two tracks of the main line cross South Main Street at the depot
+rail/street | railroad | south-main | 115 | a grade crossing, planked between the rails (the railroad prop draws it; the warning boards and crossbucks are railroad-crossing-warning-*): the two tracks of the main line cross South Main Street at the depot; the area includes the ramps of 4.5 m by which the street climbs to the rails
 rail/street | railroad | polk-street | 33 | a grade crossing, planked, with crossbucks (prop railroad-crossing-1888), made when Polk Street was opened across the tracks
 rail/street | railroad | webster-street | 33 | a grade crossing, planked, with crossbucks (prop railroad-crossing-1892), made when Webster Street was opened across the tracks
 rail/street | railroad | works-street | 33 | a grade crossing, planked, with crossbucks (prop railroad-crossing-1900), made when Works Street was opened across the tracks
-rail/street | railroad-yard | works-street | 40 | the two sidings of the yard cross Works Street beside the main line, on the same planked crossing
-rail/street | branch-line | road-west | 30 | a grade crossing of the single-track branch, planked, with crossbucks (the branch-line prop draws it)
-rail/street | branch-line | front-street-west | 30 | a grade crossing of the single-track branch, planked, with crossbucks (the branch-line prop draws it)
+rail/street | railroad-yard | works-street | 85 | the two sidings of the yard cross Works Street beside the main line, on the same planked crossing; the area includes the ramps of 4.5 m by which the street climbs to the rails
+rail/street | branch-line | road-west | 88 | a grade crossing of the single-track branch, planked, with crossbucks (the branch-line prop draws it); the area includes the ramps of 4.5 m by which the street climbs to the rails
+rail/street | branch-line | front-street-west | 84 | a grade crossing of the single-track branch, planked, with crossbucks (the branch-line prop draws it); the area includes the ramps of 4.5 m by which the street climbs to the rails
 rail/street | branch-line | webster-street | 22 | the branch turns off the main line just short of the Webster Street crossing and runs over it on the curve
 plot/scenery | railroad-bridge | branch-line | 3 | the branch's track is laid 1.5 m onto the north abutment of its own bridge, so that the rails run unbroken onto the span
 plot/scenery | railroad-bridge | rail-trail | 5 | the trail of 2013 is laid onto the abutment of the old railroad bridge, which carries it over the river
@@ -41,6 +41,7 @@ plot/scenery | highway-bridge | highways-* | 4 | the Interstate runs onto its ow
 scenery/street | highways-* | mall-drive | 15 | the drive crosses the grass verge of the numbered highway to reach its pavement
 scenery/street | highways-* | drive-in-lane | 10 | the lane crosses the grass verge of the numbered highway to reach its pavement
 scenery/scenery | highways-* | highway-cars-* | 300 | the cars drive on it
+scenery/scenery | highways-* | highways-mouth-* | 8 | the mouth of a side lane is asphalt laid over the grass verge, up to the edge of the highway
 scenery/scenery | rail-trail | highways-1994 | 75 | the trail goes under the Interstate through the span built for the branch railroad
 scenery/water | highways-* | site:highways-* | 1300 | not water: where a ramp lies a little lower than the ground beside it, the road prop cuts the ground back for its own verge
 
@@ -55,3 +56,9 @@ plot/no-street | fulfilment-center | | - | the warehouse stands behind its truck
 
 # ---- the house in the woods
 plot/no-street | organic-house | | - | the house is built over a run in the woods, 20 m back from Orchard Lane, and is reached by its own gravel drive (prop house-drive), which the lane's other two houses do without
+
+# ---- the street wall of downtown
+# Shops stand wall to wall, so the sidewalk, steps and awning of a building on a plot run a step or two past its own walls in front of next door.
+plot/scenery | store-3 | shops-market-se-* | 6 | the sidewalk and awning of the store run on a little way in front of the shops against its walls
+plot/scenery | store-3 | downtown-lot-* | 14 | the store's own sidewalk reaches past its wall to the edge of the parking lot where its neighbors stood until 1968
+plot/scenery | federal-building | shops-main-ne-* | 4 | the walk in front of the federal building meets the walk in front of the shops on both sides

@@ -127,9 +127,19 @@ courthouse in the middle of it.
 - `highway.ts`: the showpiece. The turnpike is a numbered highway from 1926 and a divided four-lane
   road from 1955; the Interstate (1958, under the Act of 1956) passes north and east of the town with
   no crossing on the level: a full cloverleaf with the numbered highway, a diamond at North Road,
-  bridges over the branch railroad, the river, the river road and the main line. Sound walls 1982, six
-  lanes with a concrete barrier 1994. All of it is laid out with the kit's `roadworks`, whose
-  `problems()` must stay empty. The Interstate's river bridge itself is the plot `highway-bridge`.
+  bridges over the branch railroad, the river, the river road and the main line. It is four lanes with
+  11 m of median between them at first, and white broken lines only; yellow center lines and solid edge
+  lines follow in 1973 (the national manual of 1971); sound walls in 1982; six lanes in 1994, the third
+  built in the old median, with a concrete barrier. Signs on the numbered highway are black on white
+  until 1982, those on the Interstate green from the start, with exit numbers from 1973. The lamps are
+  props of their own (`highway-columns-*`): mercury, then sodium from 1976, LED from 2012. All of it is laid out with the
+  kit's `roadworks`, whose `problems()` must stay empty. The river bridge itself is the plot
+  `highway-bridge`. Inside the fence of the right of way nothing is ploughed (`beyondFence`, `fertile`).
+- `commercial.ts`: the street wall of downtown. From about 1866 to 1895 the blocks round the square and
+  along Main, Market and Front Street fill with brick commercial blocks wall to wall, of seven kinds;
+  their shopfronts are redone about 1931, 1956 (metal slipcovers) and 1999; some are pulled down for
+  parking lots from 1960 on, and a few of those gaps are built up again after 2012. Yards, sheds, fire
+  escapes and later parking lie behind. `WALLS` gives the real extent of the plots they stand against.
 - `railway.ts`, `canal.ts`, `run.ts`, `riverside.ts`: the main line of 1855 with its depot, yard and
   trains, the branch of 1903 (a trail from 2013); the canal of 1829 from its dam to the lock, dry from
   the flood of 1942 and filled again as a park in 1978; the run in the woods under the house of 1937;
@@ -139,9 +149,11 @@ courthouse in the middle of it.
 - `places.ts`: burial ground, gas works, ball field, golf course, airfield, high school with its lit
   football field, mall, big-box store, office park, scrapyard, and the parking lots.
 - `country.ts`: the woods of 1741 and the years they were cleared tract by tract, with stumps and worm
-  fences after them; the mountain felled for the furnaces and grown over again by the 1930s; hedgerows,
+  fences after them; the mountain felled for the furnaces and grown over again by the 1930s (`woodFloor` paints the litter under the trees); hedgerows,
   orchards, outlying farms, the power line.
-- `streets.ts`: the square, lamps, wires, trolleys, wagons, parked cars by decade, shade trees.
+- `streets.ts`: the square, wires, trolleys, wagons, parked cars by decade; lamps (gas 1856 from the works
+  of 1855, electric bulbs 1893, globes 1914, cobra heads 1958); the elms of 1895, lost street by street
+  in 1956 and 1969, and the maples planted after them.
 - `taken.ts` is the register of ground that is taken and when. Everything scattered over the land asks it
   first, so a plot can be moved without a house or a tree ending up inside it. `small.ts` has the cheap
   models (a house 90 to 190 triangles, a car 42, a tree 26 to 50).
@@ -189,7 +201,7 @@ several small dwellings facing the street (+Z).
 | 1745 | `log-cabins` | Two or three one-room cabins of round or roughly hewn logs with saddle-notched corners, chimneys of sticks and clay, roofs of long shingles held down by weight poles, one door, no glass: the shelter of labourers, newcomers and servants working off the cost of their passage (redemptioners). A cabin is what you build first; a log house (see `home`) is what you build to stay. `end: renewedBy(1810)` |
 | 1808 | `alley-houses` | "Trinity" houses in a back court: three rooms one above another joined by a winding stair, brick, hardly four metres square, in a short row facing a paved court with a pump and a privy. The big-city form, from Philadelphia. Cameo: Elfreth's Alley and Bladen's Court, Philadelphia |
 | 1842 | `company-houses` | The iron company's row beside the furnace: plain stone or brick double houses two rooms deep, shared chimneys, gardens and privies behind, a pump in the street. Cameo: the Crane Iron Company's houses, Catasauqua (1840s) *(verify)* |
-| 1888 | `row-houses` | A block of two-storey brick row houses put up by the dozen by a speculative builder for mill hands, many newly come from Hungary, Slovakia, Poland and Italy: each under five metres wide, a wooden front porch, a pressed-metal cornice, a corner store with a canted entrance at the end, an alley behind. Cameo: South Bethlehem |
+| 1888 | `row-houses` | A block of two-storey brick row houses put up by the dozen by a speculative builder for mill hands, many newly come from Hungary, Slovakia, Poland and Italy: each under five metres wide, a wooden front porch, a pressed-metal cornice, a corner store with a canted entrance at the end, an alley behind. Revision (1948): painted and artificial-stone fronts, aluminum awnings, porches each to its owner's taste. Cameo: South Bethlehem |
 | 1918 | `war-housing` | Housing built by the federal government for war workers: short rows and pairs in brick and stucco round a green, slate roofs, small-paned windows, the planning of the English garden suburb. Cameo: Pembroke Village, Bethlehem (United States Housing Corporation, 1918) *(verify)*; Yorkship Village, Camden |
 | 1939 | `public-housing` | New Deal public housing: flat-roofed brick walk-up blocks of two and three storeys set in open courts, steel casement windows, concrete door canopies, drying yards and a playground. Cameo: the Carl Mackley Houses, Philadelphia (Stonorov and Kastner, 1935) |
 | 1955 | `trailer-court` | A trailer park: three or four factory-built mobile homes of ribbed aluminium, ten feet wide, on blocks with skirting, awnings and gas bottles, a row of mailboxes and a sign |
@@ -314,7 +326,7 @@ bed about y = -2.4. A deck must meet the road (y = 0) at z = ±17. Call `b.noCol
 | 1806 | `covered-bridge` | A covered bridge: timber arch-trusses on stone piers, boarded and roofed to keep the timbers dry, a portal at each end and a toll house. `b.cutaway` to show the truss. Cameo: Timothy Palmer's bridge over the Delaware at Easton (1806), which stood until 1895 |
 | 1896 | `steel-bridge` | A steel bridge wide enough for the trolley: a cantilever truss shaped to look like a suspension bridge, with chains of eyebars slung over tall towers with finials, ornamental portals and sidewalks. Cameo: the Northampton Street Bridge, Easton (James Madison Porter III, 1896) |
 | 1903 | `railroad-bridge` | **(stands alone)** A branch railroad's bridge: a riveted steel through truss on stone piers carrying a single track (along Z, at x = 0, meeting the open line at y = 0 at z = ±17). Revision (2013): the line long abandoned, the rails are lifted and the bridge given a timber deck and railings for walkers and cyclists, a rail trail |
-| 1958 | `highway-bridge` | **(stands alone)** The Interstate's bridge over the river, twin decks of steel plate girders on plain concrete piers, two lanes each way. Revision (1994): six lanes with a concrete barrier between. No ornament of any kind, and say why |
+| 1958 | `highway-bridge` | **(stands alone)** The Interstate's bridge over the river, twin decks of steel plate girders on plain concrete piers, two lanes each way. Revisions (1973): edge lines; (1994): six lanes with a concrete barrier between. No ornament of any kind, and say why |
 
 ## culture: "Leisure and Learning"
 

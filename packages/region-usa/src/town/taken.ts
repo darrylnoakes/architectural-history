@@ -27,6 +27,7 @@ interface Taken {
   to: number;
   /** Kept clear of crops and woods, but not of a house or a garden tree (the yards between houses). */
   soft?: boolean;
+  plot?: string;
 }
 const list: Taken[] = [];
 const box = (x0: number, x1: number, z0: number, z1: number, from = -Infinity, to = Infinity) => list.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: (x1 - x0) / 2, d: (z1 - z0) / 2, cos: 1, sin: 0, from, to });
@@ -60,7 +61,7 @@ export const PLACES = {
   // burial ground of the churches, moved out of the town to the hill in the fashion of the 1840s
   star: place(72, 452, 26, 26, 0, 1937),
   cemetery: place(-292, -128, 58, 62, 0, 1851),
-  gasworks: place(285, 94, 40, 30, 0, 1872, 1954),
+  gasworks: place(285, 94, 40, 30, 0, 1855, 1954),
   ballfield: place(-155, 333, 84, 54, 0, 1912),
   golf: place(-430, -392, 190, 200, 0.12, 1922),
   airfield: place(-700, -298, 360, 34, 0.1, 1934),
@@ -68,7 +69,7 @@ export const PLACES = {
   hangar: place(-500, -252, 44, 34, 0.1, 1934),
   waterTower: place(284, -432, 17, 17, 0, 1956),
   school: place(-96, -508, 62, 34, 0, 1951),
-  football: place(-172, -478, 74, 118, 0, 1951),
+  football: place(-196, -486, 74, 118, 0, 1951),
   mallLot: place(335, -100, 116, 112, 0, 1976),
   anchorWest: place(279, -188, 38, 40, 0, 1976),
   anchorEast: place(381, -188, 38, 40, 0, 1981),
@@ -82,7 +83,7 @@ export const PLACES = {
   scrapyard: place(296, 199, 56, 17, 0.2, 1948, 2004),
   lotWalnut: place(170, -79, 60, 46, 0, 1966, 2014),
   lotFront: place(-80, 57.5, 40, 19, 0, 1966, 2019),
-  lotMarket: place(-185, -16, 36, 20, 0, 1966, 2015),
+  lotMarket: place(-189, -16, 44, 20, 0, 1966, 2015),
 };
 
 /** When a plot is first built on: its `since`, or the first stage of its lineage that it does not skip. */
@@ -101,7 +102,7 @@ for (const p of plots) {
     [w, d] = [Math.max(w, s[0]), Math.max(d, s[1])];
     if (st.def.id === p.keep) break;
   }
-  list.push({ x: p.x, z: p.z, w: w / 2, d: d / 2, cos: Math.cos(p.rotY), sin: Math.sin(p.rotY), from: first(p, l), to: p.until ?? Infinity });
+  list.push({ x: p.x, z: p.z, w: w / 2, d: d / 2, cos: Math.cos(p.rotY), sin: Math.sin(p.rotY), from: first(p, l), to: p.until ?? Infinity, plot: p.id });
 }
 for (const r of roads) strip(r.pts, HALF[r.kind], r.since, r.until);
 box(SQUARE.x0 - 2, SQUARE.x1 + 2, SQUARE.z0 - 2, SQUARE.z1 + 2, SQUARE.since);
@@ -112,16 +113,46 @@ strip(RUN_UP.filter((_, i) => i % 4 === 0), 4.5);
 strip(RUN_DOWN.filter((_, i) => i % 4 === 0), 5);
 // (the highways of 1994 are the widest; what stood in their way went in 1955 and 1957)
 const circles = highways.get(1994)!.clearings(undefined, 4);
-const grid = new Map<string, { x: number; z: number; r: number }[]>();
+const grid = new Map<number, { x: number; z: number; r: number }[]>();
 for (const c of circles)
   for (let i = Math.floor((c.x - c.r - 12) / 40); i <= Math.floor((c.x + c.r + 12) / 40); i++)
     for (let j = Math.floor((c.z - c.r - 12) / 40); j <= Math.floor((c.z + c.r + 12) / 40); j++) {
-      const k = `${i},${j}`;
+      const k = i * 1000 + j;
       let g = grid.get(k);
       if (!g) grid.set(k, (g = []));
       g.push(c);
     }
-export const onHighway = (x: number, z: number, m = 0): boolean => (grid.get(`${Math.floor(x / 40)},${Math.floor(z / 40)}`) ?? []).some((c) => Math.hypot(c.x - x, c.z - z) < c.r + m);
+export const onHighway = (x: number, z: number, m = 0): boolean => (grid.get(Math.floor(x / 40) * 1000 + Math.floor(z / 40)) ?? []).some((c) => Math.hypot(c.x - x, c.z - z) < c.r + m);
+
+/** How much of the ground near a highway lies outside its fence: the right of way is mown grass. */
+export const beyondFence = (x: number, z: number): number => (!onHighway(x, z, 12) ? 1 : onHighway(x, z, 9) ? 0 : 0.5);
+
+/**
+ * How much of a spot is open land in a year, 0..1: not a lot, a yard, a street or its verge, a few metres round them
+ * included. It is asked of every point of the land that is painted, so what is taken is drawn once on a grid for each year.
+ */
+const GRID = 7;
+const WIDE = 300;
+const grids = new Map<number, Uint8Array>();
+export const openLand = (x: number, z: number, year: number): number => {
+  let g = grids.get(year);
+  if (!g) {
+    grids.set(year, (g = new Uint8Array(WIDE * WIDE)));
+    for (const t of list) {
+      if (t.from > year || t.to <= year) continue;
+      const reach = Math.hypot(t.w, t.d) + 8;
+      for (let i = Math.max(0, Math.floor((t.x - reach) / GRID) + WIDE / 2); i <= Math.min(WIDE - 1, Math.ceil((t.x + reach) / GRID) + WIDE / 2); i++)
+        for (let j = Math.max(0, Math.floor((t.z - reach) / GRID) + WIDE / 2); j <= Math.min(WIDE - 1, Math.ceil((t.z + reach) / GRID) + WIDE / 2); j++)
+          if (hit(t, (i - WIDE / 2) * GRID, (j - WIDE / 2) * GRID, 6)) g[i * WIDE + j] = 1;
+    }
+  }
+  const [u, v] = [x / GRID + WIDE / 2, z / GRID + WIDE / 2];
+  const [i, j] = [Math.floor(u), Math.floor(v)];
+  if (i < 0 || j < 0 || i > WIDE - 2 || j > WIDE - 2) return 1;
+  const [a, c] = [u - i, v - j];
+  const k = i * WIDE + j;
+  return 1 - ((g[k] * (1 - a) + g[k + WIDE] * a) * (1 - c) + (g[k + 1] * (1 - a) + g[k + WIDE + 1] * a) * c);
+};
 
 /** Keeps a piece of ground for something the site puts there. */
 export const reserve = (x: number, z: number, w: number, d: number, rotY: number, from = -Infinity, to = Infinity, soft = false): void => {
@@ -146,15 +177,21 @@ export const freeIn = (from: number, to: number, woods = false): ((x: number, z:
   const road = to > 1955;
   return (x, z, m) => water.edge(x, z) > m + 1 && !(road && onHighway(x, z, m)) && !here.some((t) => hit(t, x, z, m));
 };
+/** What the buildings of some plots cover, [x0, x1, z0, z1], where a neighbour is to stand against the wall itself and not at the edge of the lot. */
+export type Walls = Record<string, readonly [number, number, number, number]>;
 /**
  * How long a lot may stand from a given year: until the year something else takes its ground, or null if that is taken
  * already.
  */
-export function lotUntil(x: number, z: number, w: number, d: number, rotY: number, from: number): number | null {
+export function lotUntil(x: number, z: number, w: number, d: number, rotY: number, from: number, walls: Walls = {}): number | null {
   const me: Taken = { x, z, w: w / 2, d: d / 2, cos: Math.cos(rotY), sin: Math.sin(rotY), from, to: Infinity };
   let end = Infinity;
-  for (const t of list) {
-    if (t.soft || t.to <= from || t.from >= end || !meet(me, t, -0.3)) continue;
+  const reach = (w + d) / 2;
+  for (const q of list) {
+    if (q.soft || q.to <= from || q.from >= end || Math.abs(q.x - x) > reach + q.w + q.d || Math.abs(q.z - z) > reach + q.w + q.d) continue;
+    const k = q.plot ? walls[q.plot] : undefined;
+    const t: Taken = k ? { x: (k[0] + k[1]) / 2, z: (k[2] + k[3]) / 2, w: (k[1] - k[0]) / 2, d: (k[3] - k[2]) / 2, cos: 1, sin: 0, from: q.from, to: q.to } : q;
+    if (!meet(me, t, -0.3)) continue;
     if (t.from <= from) return null;
     end = t.from;
   }

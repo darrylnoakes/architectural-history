@@ -1,4 +1,4 @@
-import { P, mix, type SiteProp } from '@ah/kit';
+import { P, mix, type SiteProp, type Vec3 } from '@ah/kit';
 import { BRANCH, BRANCH_GONE, BRANCH_X, CANAL, MAIN_LINE, RAIL_Z, beside, curve, shifted, stations, type P2 } from './plan';
 import { Layers, frame, pick, rng, type Fr } from './small';
 
@@ -44,13 +44,40 @@ function track(L: Layers, lie: Lie, line: P2[], tie: number, bridge?: (x: number
   }
 }
 
-/** A planked crossing of a street `half` wide at a point of a line, and the white crossbucks on both sides. */
-function crossing(L: Layers, lie: Lie, x: number, z: number, yaw: number, half: number, tracks: number): void {
+/**
+ * A planked crossing of a street `half` wide at a point of a line, and what warns of it on both sides: nothing at first, a
+ * painted board from the middle of the century, the white crossbuck from about 1890.
+ */
+function crossing(L: Layers, lie: Lie, x: number, z: number, yaw: number, half: number, tracks: number, warn: 'planks' | 'board' | 'buck' | 'all' = 'all'): void {
   const f = frame(x, lie(x, z), z, yaw);
-  L.box(0x6a5a48, f, -tracks / 2, tracks / 2, 0.05, 0.42, -half, half);
+  if (warn === 'planks' || warn === 'all') {
+    L.box(0x6a5a48, f, -tracks / 2, tracks / 2, 0.05, 0.42, -half, half);
+    // the street is ramped up to the rails on both sides
+    const y0 = lie(x, z);
+    const T = L.of(0x5c5a57);
+    for (const m of [-1, 1]) {
+      const at = (u: number, v: number, top: boolean): Vec3 => {
+        const [X, Y, Z] = f(m * u, 0.42, m * v);
+        return [X, top ? Y : Y - 0.42 + lie(X, Z) - y0 + 0.1, Z];
+      };
+      const [n, o] = [tracks / 2, tracks / 2 + 4.5];
+      T.quad(at(n, half, true), at(o, half, false), at(o, -half, false), at(n, -half, true));
+      for (const v of [half, -half]) {
+        const foot: Vec3 = [at(n, v, true)[0], at(n, v, true)[1] - 0.45, at(n, v, true)[2]];
+        if (v > 0) T.tri(foot, at(o, v, false), at(n, v, true));
+        else T.tri(foot, at(n, v, true), at(o, v, false));
+      }
+    }
+  }
+  if (warn === 'planks') return;
   for (const s of [-1, 1]) {
     const g = frame(...f(s * (tracks / 2 + 2.4), 0, s * (half + 1.5)), yaw + (s > 0 ? Math.PI / 2 : -Math.PI / 2));
     L.stem(P.white, g(0, 0, 0), g(0, 3.3, 0), 0.08, 0.07, 4);
+    if (warn === 'board') {
+      for (const s2 of [0, 2]) L.face(P.white, g, s2, 0.1, -1.1, 1.1, 2.5, 3.2);
+      for (const s2 of [0, 2]) L.face(0x2b2d30, g, s2, 0.12, -0.9, 0.9, 2.72, 2.98);
+      continue;
+    }
     for (const a of [1, -1]) {
       const p = (u: number, v: number): [number, number, number] => g((u * 0.82 - v * 0.57) * a, 2.9 + u * 0.57 + v * 0.82, 0.09);
       for (const turn of [1, -1]) L.of(P.white).quad(p(-0.8 * turn, -0.11), p(0.8 * turn, -0.11), p(0.8 * turn, 0.11), p(-0.8 * turn, 0.11));
@@ -151,10 +178,22 @@ export const railProps: SiteProp[] = [
     build(b, ground) {
       const L = new Layers();
       for (const line of [WEST, EAST]) for (const k of [0, 1] as const) track(L, ground, two(line, k), 1.5);
-      crossing(L, ground, 0, RAIL_Z, Math.PI / 2, 3.6, 6.4);
+      crossing(L, ground, 0, RAIL_Z, Math.PI / 2, 3.6, 6.4, 'planks');
       L.add(b);
     },
   },
+  ...([['board', 1862, 1890], ['buck', 1890, undefined]] as ['board' | 'buck', number, number | undefined][]).map(
+    ([warn, since, until]): SiteProp => ({
+      id: `railroad-crossing-warning-${since}`,
+      since,
+      ...(until === undefined ? {} : { until }),
+      build(b, ground) {
+        const L = new Layers();
+        crossing(L, ground, 0, RAIL_Z, Math.PI / 2, 3.6, 6.4, warn);
+        L.add(b);
+      },
+    }),
+  ),
   ...([[-108, 1888], [-200, 1892], [96, 1900]] as [number, number][]).map(
     ([x, since]): SiteProp => ({
       id: `railroad-crossing-${since}`,

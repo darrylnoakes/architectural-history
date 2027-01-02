@@ -501,7 +501,7 @@ const COLOURS = {
   modern: [0xc9ced2, 0xf0efea, 0x26292d, 0x3f5f84, 0x8e2f2c, 0x7b8086, 0xe8e8e6],
 };
 export type CarAge = keyof typeof COLOURS;
-export const carAge = (year: number): CarAge => (year < 1946 ? 'thirties' : year < 1970 ? 'fifties' : year < 1984 ? 'seventies' : year < 2005 ? 'nineties' : 'modern');
+export const carAge = (year: number): CarAge => (year < 1946 ? 'thirties' : year < 1970 ? 'fifties' : year < 1988 ? 'seventies' : year < 2005 ? 'nineties' : 'modern');
 
 /** A parked car, its nose to +z: 42 triangles. */
 export function parked(L: Layers, f: Fr, age: CarAge, r: Rng): void {

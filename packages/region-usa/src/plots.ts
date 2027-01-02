@@ -168,21 +168,21 @@ export const plots: Plot[] = [
   // ================================================================ the family home
   // --- Main Street, by the square
   { id: 'home-1', lineage: 'home', x: 15.5, z: -47, rotY: W, seed: 201, since: 1741, hero: true, keep: 'italianate-house' },
-  { id: 'home-2', lineage: 'home', x: 15.5, z: -93, rotY: W, seed: 202, since: 1741, lag: 0.3, keep: 'federal-row-house' },
+  { id: 'home-2', lineage: 'home', x: 15.5, z: -93, rotY: W, seed: 202, since: 1741, lag: 0.3, until: 1879, keep: 'federal-row-house' },
   { id: 'home-3', lineage: 'home', x: -15.5, z: -94, rotY: E, seed: 203, since: 1741, lag: 0.5, keep: 'stone-house' },
-  { id: 'home-4', lineage: 'home', x: 15.5, z: 48, rotY: W, seed: 204, since: 1741, lag: 0.15, keep: 'federal-row-house' },
-  { id: 'home-5', lineage: 'home', x: -15.5, z: 48, rotY: E, seed: 205, since: 1741, lag: 0.4, keep: 'greek-revival-house' },
+  { id: 'home-4', lineage: 'home', x: 15.5, z: 48, rotY: W, seed: 204, since: 1741, lag: 0.15, until: 1869, keep: 'federal-row-house' },
+  { id: 'home-5', lineage: 'home', x: -15.5, z: 48, rotY: E, seed: 205, since: 1741, lag: 0.4, until: 1873, keep: 'greek-revival-house' },
   // --- Market Street west
   { id: 'home-6', lineage: 'home', x: -158, z: -15.5, rotY: S, seed: 206, since: 1741, lag: 0.6, keep: 'stone-house' },
-  { id: 'home-7', lineage: 'home', x: -176, z: -15.5, rotY: S, seed: 207, since: 1768, lag: 0.5, until: RENEWAL, keep: 'italianate-house' },
-  { id: 'home-8', lineage: 'home', x: -194, z: -15.5, rotY: S, seed: 208, since: 1805, lag: 0.5, until: RENEWAL, keep: 'queen-anne-house' },
-  { id: 'home-9', lineage: 'home', x: -150, z: 15.5, rotY: N, seed: 209, since: 1805, lag: 0.3, until: RENEWAL, keep: 'federal-row-house' },
-  { id: 'home-10', lineage: 'home', x: -168, z: 15.5, rotY: N, seed: 210, since: 1805, lag: 0.7, until: RENEWAL, keep: 'italianate-house' },
+  { id: 'home-7', lineage: 'home', x: -176, z: -15.5, rotY: S, seed: 207, since: 1768, lag: 0.5, until: 1877, keep: 'italianate-house' },
+  { id: 'home-8', lineage: 'home', x: -194, z: -15.5, rotY: S, seed: 208, since: 1805, lag: 0.5, until: 1881, keep: 'queen-anne-house' },
+  { id: 'home-9', lineage: 'home', x: -150, z: 15.5, rotY: N, seed: 209, since: 1805, lag: 0.3, until: 1874, keep: 'federal-row-house' },
+  { id: 'home-10', lineage: 'home', x: -168, z: 15.5, rotY: N, seed: 210, since: 1805, lag: 0.7, until: 1879, keep: 'italianate-house' },
   // --- Front Street
-  { id: 'home-11', lineage: 'home', x: -48, z: 56.5, rotY: S, seed: 211, since: 1741, lag: 0.7, keep: 'italianate-house' },
+  { id: 'home-11', lineage: 'home', x: -48, z: 56.5, rotY: S, seed: 211, since: 1741, lag: 0.7, until: 1880, keep: 'italianate-house' },
   { id: 'home-12', lineage: 'home', x: -68, z: 56.5, rotY: S, seed: 212, since: 1768, lag: 0.6, until: RENEWAL, keep: 'greek-revival-house' },
   { id: 'home-13', lineage: 'home', x: -88, z: 56.5, rotY: S, seed: 213, since: 1805, lag: 0.6, until: RENEWAL, keep: 'federal-row-house' },
-  { id: 'home-14', lineage: 'home', x: 60, z: 56.5, rotY: S, seed: 214, since: 1768, lag: 0.3, keep: 'federal-row-house' },
+  { id: 'home-14', lineage: 'home', x: 60, z: 56.5, rotY: S, seed: 214, since: 1768, lag: 0.3, until: 1885, keep: 'federal-row-house' },
   // --- Main Street north of Walnut Street
   { id: 'home-15', lineage: 'home', x: 15.5, z: -169.5, rotY: W, seed: 215, since: 1805, lag: 0.8, keep: 'greek-revival-house' },
   { id: 'home-16', lineage: 'home', x: -15.5, z: -169.5, rotY: E, seed: 216, since: 1842, lag: 0.6, keep: 'italianate-house' },
@@ -295,7 +295,7 @@ plots.push(
   ]),
   // --- Front Street
   ...lots('front', 'home', [
-    [42, 56.5, S, 1768, 'stone-house', 0.5],
+    [42, 56.5, S, 1768, 'stone-house', 0.5, 1888],
     [78, 56.5, S, 1805, 'federal-row-house', 0.5],
     [124, 56.5, S, 1842, 'greek-revival-house', 0.2],
     [142, 56.5, S, 1842, 'italianate-house', 0.6],

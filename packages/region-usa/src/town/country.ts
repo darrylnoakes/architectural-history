@@ -1,13 +1,16 @@
 import { FieldPattern, P, smoothstep, type SiteProp, type Vec3 } from '@ah/kit';
 import { eras } from '../eras';
+import { behindShops } from './commercial';
+import { fertile } from './highway';
 import { BRANCH, CENTRE, INTERSTATE, INTERSTATE_SOUTH, MAIN_LINE, NORTH_ROAD, ROAD_EAST, ROAD_WEST, land, stations, type P2 } from './plan';
 import { Layers, between, canopy, frame, house, pick, rng, tree, type Rng } from './small';
-import { freeIn, lotUntil, reserve } from './taken';
+import { beyondFence, freeIn, lotUntil, onHighway, reserve } from './taken';
 
 /*
  * The land round the town. In 1741 it is forest but for the clearings of the Lenape; the farms eat it field by field, with
  * stumps in the new ground and zigzag fences of split rails round it. The mountain is felled last, for the charcoal and
- * the timbers of the furnaces (1830s to 1880s), stands bare, and has grown over again by the 1930s. From then on trees come
+ * the timbers of the furnaces (1830s to 1880s), stands bare, and has grown over again by the 1930s. (About a quarter of the
+ * trees of these woods were chestnuts, all dead of a blight by about 1940; the oaks and maples closed the gaps.) From then on trees come
  * back: along fences, on hill farms given up, and on the verges of the highways.
  */
 type Lie = (x: number, z: number) => number;
@@ -48,6 +51,24 @@ const tracts: Tract[] = [];
   }
 }
 
+/** How much of a wood's floor shows at a point in a year: leaf litter under the standing trees, less under young ones. */
+const byCell = new Map<number, Tract[]>();
+for (const t of tracts) {
+  const k = Math.round((t.x - CENTRE[0]) / CELL) * 1000 + Math.round((t.z - CENTRE[1]) / CELL);
+  byCell.set(k, [...(byCell.get(k) ?? []), t]);
+}
+export const woodFloor = (x: number, z: number, year: number): number => {
+  const [i, j] = [Math.round((x - CENTRE[0]) / CELL), Math.round((z - CENTRE[1]) / CELL)];
+  let most = 0;
+  for (let u = i - 1; u <= i + 1; u++) for (let v = j - 1; v <= j + 1; v++) for (const t of byCell.get(u * 1000 + v) ?? []) {
+    const p = t.phases.find((q) => q.from <= year && q.to > year);
+    if (!p || p.kind === 'stumps' || p.kind === 'cut') continue;
+    const d = Math.max(Math.abs(x - t.x), Math.abs(z - t.z));
+    most = Math.max(most, (p.kind === 'wood' ? 1 : 0.6) * (1 - smoothstep(42, 54, d)));
+  }
+  return year > 1950 ? most * beyondFence(x, z) : most;
+};
+
 /** Far from every line that runs out of the valley. */
 const WAYS = [BRANCH, INTERSTATE, INTERSTATE_SOUTH, MAIN_LINE, NORTH_ROAD, ROAD_EAST, ROAD_WEST, [[-20, 560], [-60, 680], [-40, 860]] as P2[]].flatMap((w) => stations(w, 22));
 const clearOfWays = (x: number, z: number) => WAYS.every((p) => Math.hypot(p.x - x, p.z - z) > 46);
@@ -60,7 +81,7 @@ const YARDS = ([[1790, 1862], [1862, 1918], [1918, undefined]] as [number, numbe
   const spots: [number, number, number][] = [];
   for (let u = -reach; u < reach; u += 11) for (let v = from < 1862 ? -106 : -322; v < (from < 1862 ? 70 : 300); v += 11) {
     const [x, z, k] = [u + between(r, 0, 4), v + between(r, 0, 4), r()];
-    if (k < 0.82 && (from > 1900 || v > -216) && ok(x, z, 4.6)) spots.push([x, z, k]);
+    if (k < 0.82 && (from > 1900 || v > -216) && ok(x, z, 5.2) && !behindShops(x, z) && !(x > -95 && x < -60 && z > 84 && z < 100)) spots.push([x, z, k]);
   }
   return { from, to, spots };
 });
@@ -72,7 +93,7 @@ function grow(L: Layers, lie: Lie, r: Rng, t: Tract, p: Tract['phases'][number])
   const [from, to] = [Math.max(YEAR0, p.from), Math.min(2030, p.to)];
   const ok = freeIn(from, to, true);
   const far = smoothstep(260, 700, Math.hypot(t.x - CENTRE[0], t.z - CENTRE[1]));
-  const gap = p.kind === 'wood' ? 10.5 + far * 3.6 : p.kind === 'young' ? 15 : p.kind === 'cut' ? 19 : 11;
+  const gap = p.kind === 'wood' ? 10.5 + far * 5 : p.kind === 'young' ? 15 : p.kind === 'cut' ? 19 : 11;
   const n = Math.round(CELL / gap);
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
     const x = t.x + ((i + r() * 0.9) / n - 0.5) * (CELL + 4);
@@ -217,7 +238,38 @@ const farmsteads = FARMS.map(([x, z, rot, from, to]): SiteProp | null => {
 /** Lines of the power company, from the water power of the Susquehanna to the steel works' substation: [x, z] of the towers. */
 const PYLONS: P2[] = [[930, -820], [926, -640], [922, -470], [918, -310], [924, -116], [930, 20], [934, 122], [944, 262], [962, 480], [980, 640]];
 
+/** The wire fence along the right of way of the Interstate: the mown verge ends at it, and the fields begin behind it. */
+const wireFence: SiteProp = {
+  id: 'hedgerow-wire-1958',
+  since: 1958,
+  build(b, ground) {
+    const L = new Layers();
+    const ok = freeIn(1958, 2030, true);
+    for (const line of [INTERSTATE, INTERSTATE_SOUTH]) for (const side of [-1, 1]) {
+      let last: Vec3 | null = null;
+      for (const p of stations(line, 15, 4)) {
+        // (out past the last junctions and ramps it bends with them: there it keeps to the edge of what is open)
+        let at: P2 | null = null;
+        for (let off = 27; off < 60 && !at; off += 3) {
+          const [x, , z] = frame(p.x, 0, p.z, p.yaw)(side * off, 0, 0);
+          if (!onHighway(x, z, 6.5) && ok(x, z, 0.6) && (fertile(x, z, 2000) > 0 || fertile(x, z) === 0)) at = [x, z];
+        }
+        if (!at || Math.hypot(at[0] - CENTRE[0], at[1] - CENTRE[1]) > 850) {
+          last = null;
+          continue;
+        }
+        const q: Vec3 = [at[0], ground(...at), at[1]];
+        L.stem(0x8f9598, [q[0], q[1] - 0.2, q[2]], [q[0], q[1] + 1.35, q[2]], 0.05, 0.05, 3);
+        if (last && Math.hypot(q[0] - last[0], q[2] - last[2]) < 24) for (const h of [0.5, 1.25]) L.wire(0x8f9598, [last[0], last[1] + h, last[2]], [q[0], q[1] + h, q[2]], 0.025);
+        last = q;
+      }
+    }
+    L.add(b);
+  },
+};
+
 export const countryProps: SiteProp[] = [
+  wireFence,
   ...woods,
   ...farmsteads,
   ...([[1752, 1785, 300], [1785, 1825, 420], [1825, 1862, 470], [1862, 1898, 470]] as const).map(([from, to, reach]) =>
@@ -264,7 +316,7 @@ export const countryProps: SiteProp[] = [
       const ok = freeIn(from, to ?? 2030);
       for (let i = 0; i < n; i++) {
         const [x, z] = [between(r, -reach, reach), between(r, -Math.min(330, reach * 1.4), Math.min(300, reach))];
-        if (!ok(x, z, 2.4) || inYard(x, z, from, to)) continue;
+        if (!ok(x, z, 2.4) || inYard(x, z, from, to) || (from >= 1876 && behindShops(x, z))) continue;
         tree(L, r, r() < 0.12 ? 'spruce' : r() < 0.3 ? 'apple' : 'shade', x, lie(x, z), z, between(r, 6, 11));
       }
     }),
@@ -299,13 +351,13 @@ export const countryProps: SiteProp[] = [
     build(b, ground) {
       const L = new Layers();
       const r = rng(77);
-      for (let i = 0; i < 1500; i++) {
+      for (let i = 0; i < 1050; i++) {
         const a = r() * 6.2832;
         const d = 800 + 640 * Math.sqrt(r());
         const [x, z] = [CENTRE[0] + Math.cos(a) * d, CENTRE[1] + Math.sin(a) * d];
         const y = ground(x, z);
         if (y < 17 || !clearOfWays(x, z)) continue;
-        canopy(L, r, x, y, z, between(r, 15, 26), between(r, 9, 14));
+        canopy(L, r, x, y, z, between(r, 18, 30), between(r, 10, 15));
       }
       L.add(b);
     },
