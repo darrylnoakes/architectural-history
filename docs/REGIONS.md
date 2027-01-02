@@ -94,6 +94,8 @@ era (`env.groundStyle`, `env.fieldStyle`) or of the whole site (`site.groundStyl
 Functions for `SiteProp.build(b, ground)`, in world metres, deterministic by place and `seed`, following the ground. The
 cost of each in triangles is in its comment. They do not stop walkers. Flat ones need fine ground: give the site a
 `detailPatches` where they lie outside the town.
+A patch may have another cell along x than along z (`step: [x, z]`), and `weld: true` draws those blocks of it that are
+level and not dug as one piece.
 
 - **Along a line** (`landscape.ts`): `hedge` (field or `clipped`), `hedgerow`, `stoneWall` (dry or `mortared`), `fence`
   (`rail`, `picket`, `wire`, `board`, `paling`, `wattle`, `iron`, `mesh`, `zigzag`; with `gaps` and a `gate`), `treeRow`.

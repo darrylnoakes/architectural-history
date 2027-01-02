@@ -54,6 +54,8 @@ export interface StageEnd {
    * renew = rebuilt at once as the next building in the lineage (no plot keeps it longer than this).
    */
   fate: 'ruin' | 'cleared' | 'renew';
+  /** For a renewal: the plots are rebuilt one by one over this many years from `year` on, not all at once. */
+  spread?: number;
   /** One or two sentences on what happened, shown on the card while the plot stands ruined or empty. */
   note?: string;
 }
@@ -489,14 +491,17 @@ export interface Site {
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
    * `step` is the size of the patch's cells in metres (1.5 if not given): a large patch whose digs
-   * all have straight edges square to the axes can afford a coarser one.
+   * all have straight edges square to the axes can afford a coarser one. Two numbers are the sizes along x
+   * and z: a canal that runs along z needs no fine steps that way. With `weld`, level ground that
+   * nothing is dug in is drawn in blocks of 6 by 6 cells (a third of the triangles).
    */
   detailPatches?: {
     x0: number;
     z0: number;
     x1: number;
     z1: number;
-    step?: number;
+    step?: number | [number, number];
+    weld?: boolean;
     /** Keep the cells fine only where x (and z) lies in one of these ranges, and `coarse` metres wide between them (default 14): for moats and ditches square to the axes with level ground between. */
     fine?: { x: [number, number][]; z: [number, number][]; coarse?: number };
   }[];

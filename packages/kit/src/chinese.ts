@@ -357,6 +357,8 @@ export interface LatticeOpts extends Opts {
   bar?: number;
   /** The fraction of the height that is solid boarding below a waist rail: about 0.35 for a door leaf (default 0). */
   lower?: number;
+  /** Bars and frame drawn as flat strips without their edges: a third of the triangles, for houses repeated all over a town. */
+  flat?: boolean;
   /** Seed of the 'ice' pattern (default 1): leaves with the same seed match. */
   seed?: number;
   /**
@@ -580,7 +582,8 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
   const up = o?.upturn ?? 0;
   const edge = o?.edge;
   const t = o?.thick ?? edge ?? 0.18;
-  const segs = Math.max(2, Math.round(o?.segs ?? 4));
+  const lean = this.lean; // (see `Builder.lean`)
+  const segs = Math.max(2, Math.round(o?.segs ?? (lean ? 3 : 4)));
   const rH = o?.ridgeH ?? 0.42;
   const rW = o?.ridgeW ?? 0.3;
   const ridgeColor = o?.ridgeColor ?? color;
@@ -603,7 +606,6 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
   // where no corner rises, a row is one straight line, and an eave with its own fall is one plane
   const flat = this.trim && up === 0;
   const eaves = flat && o?.drop !== undefined ? 1 : 2;
-  const colsUp = flat ? 1 : 4;
   /** Points of a hip line for its ridge: every row at and below the wall line, every other one above. */
   const hipDrop = 0.06 + (X.sag * h) / (segs * segs); // the ridge skips rows, so bed it deeper into the sagging slope
   const thin = (pts: V[], us: number[]) => pts.filter((_, i) => us[i] <= 1e-6 || i === pts.length - 1 || (i - us.findIndex((u) => u > 1e-6)) % 2 === 1);
@@ -673,7 +675,7 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
     }
   };
   const rowsU = (u0: number, top = 1) => {
-    const us = u0 < 0 ? (eaves === 1 ? [u0] : [u0, u0 * 0.5]) : [];
+    const us = u0 < 0 ? (eaves === 1 || (lean && up < 0.3) ? [u0] : [u0, u0 * 0.5]) : [];
     for (let i = 0; i <= segs; i++) us.push((i / segs) * top);
     return us;
   };
@@ -716,7 +718,8 @@ function curvedRoof(this: Builder, w: number, d: number, h: number, color: numbe
       const verge = form === 'yingshan' ? 0 : o?.verge ?? 0.45;
       const ug = form === 'xieshan' ? Math.min(0.85, Math.max(0.15, o?.gableAt ?? 0.42)) : 1;
       const xg = a - ug * e; // xieshan: where the gable stands
-      const colsLong = flat ? 1 : Math.max(4, segs * 2 + 1);
+      const colsLong = flat || (lean && up === 0) ? 1 : lean ? (up < 0.3 ? 3 : 6) : Math.max(4, segs * 2 + 1);
+      const colsUp = flat || lean ? 1 : 4; // (the upper slope of a xieshan roof, whose ends do not rise)
       const colsEnd = flat ? 1 : Math.max(3, segs + 1);
 
       if (gableForm) {
@@ -952,7 +955,7 @@ function coreSides(w: number, d: number, sides: number | undefined, only: string
 
 function eaveSkirt(this: Builder, w: number, d: number, depth: number, h: number, color: number, o?: SkirtOpts): Builder {
   const up = o?.upturn ?? 0;
-  const segs = Math.max(2, Math.round(o?.segs ?? 4));
+  const segs = Math.max(2, Math.round(o?.segs ?? (this.lean ? 2 : 4)));
   const X: SlopeCtx = {
     h,
     t: o?.thick ?? o?.edge ?? 0.16,
@@ -1176,6 +1179,7 @@ function lattice(this: Builder, w: number, h: number, color: number, o?: Lattice
   const thin = this.trim && pattern === 'grid' && bw < 0.035;
   const F = new Tris();
   const B = new Tris();
+  const K = new Tris();
   const zF0 = -0.03, zF1 = 0.085; // frame
   const zB0 = 0.032, zB1 = 0.068; // bars, clear in front of the backing
   // the opening the pattern fills
@@ -1266,10 +1270,7 @@ function lattice(this: Builder, w: number, h: number, color: number, o?: Lattice
         }
       }
     }
-    this.add(F.geometry(), color, { jitter: false, mat: o?.mat });
-    if (!B.empty) this.add(B.geometry(), color, { jitter: false, mat: o?.mat });
     if (backing !== null) {
-      const K = new Tris();
       if (round) {
         const N = 18;
         for (let i = 0; i < N; i++) {
@@ -1277,8 +1278,12 @@ function lattice(this: Builder, w: number, h: number, color: number, o?: Lattice
           K.tri([0, cy, 0.02], [Math.sin(a0) * (R + 0.02), cy + Math.cos(a0) * (R + 0.02), 0.02], [Math.sin(a1) * (R + 0.02), cy + Math.cos(a1) * (R + 0.02), 0.02]);
         }
       } else tbox(K, IDENT, x0 - 0.01, x1 + 0.01, y0 - 0.01, y1 + 0.01, -0.02, 0.02, true, true);
-      this.add(K.geometry(), backing, { jitter: false, mat: o?.mat, glow: o?.glow });
     }
+    const flat = (o?.flat ?? this.lean) && backing !== null;
+    if (flat) for (const T of [F, B, K]) T.frontOnly();
+    this.add(F.geometry(), color, { jitter: false, mat: o?.mat });
+    if (!B.empty) this.add(B.geometry(), color, { jitter: false, mat: o?.mat });
+    if (backing !== null) this.add(K.geometry(), backing, { jitter: false, mat: o?.mat, glow: o?.glow });
   });
   return this;
 }
@@ -1371,8 +1376,9 @@ function moonGate(this: Builder, w: number, h: number, t: number, color: number,
 // ------------------------------------------------------------------ coping
 
 /** The cap's section across a wall `w` thick: a low gable over an overhang, from its eaves up. */
-function capSection(w: number, ov: number, rise: number): V2[] {
+function capSection(w: number, ov: number, rise: number, lean = false): V2[] {
   const W = w / 2 + ov;
+  if (lean) return [[-W, -0.02], [0, 0.05 + rise], [W, -0.02]];
   return [[-W, -0.02], [-W, 0.05], [0, 0.05 + rise], [W, 0.05], [W, -0.02], [w / 2, -0.06], [-w / 2, -0.06]];
 }
 
@@ -1386,7 +1392,7 @@ function coping(this: Builder, len: number, w: number, color: number, o?: Coping
   const ridge = new Tris();
   const end = 0.08;
   this.group({ at: o?.at, rotY: o?.rotY, rot: o?.rot }, () => {
-    tprism(cap, (u, v, ww) => [ww, v, u], capSection(w, ov, rise), -len / 2 - end, len / 2 + end);
+    tprism(cap, (u, v, ww) => [ww, v, u], capSection(w, ov, rise, this.lean), -len / 2 - end, len / 2 + end);
     const ry = 0.05 + rise - 0.03;
     tbox(ridge, IDENT, -len / 2 - end, len / 2 + end, ry, ry + 0.12, -0.07, 0.07, true, false);
     if (o?.curl ?? true) {
@@ -1409,13 +1415,14 @@ function stepGable(this: Builder, d: number, eaveH: number, ridgeH: number, colo
   const roofAt = (x: number) => eaveH + (ridgeH - eaveH) * prof(1 - Math.min(1, Math.abs(x) / (d / 2)), sag);
   const caps = new Tris();
   const ov = 0.12, capRise = 0.16;
-  const section = capSection(t, ov, capRise);
+  const section = capSection(t, ov, capRise, this.lean);
+  const tip = this.lean ? [TILE_END[0], TILE_END[2], TILE_END[3], TILE_END[5]] : TILE_END;
   this.group({ at: o?.at, rotY: facingAngle(o?.facing) + (o?.rotY ?? 0), rot: o?.rot }, () => {
     if (form === 'guanyin') {
       const rise = o?.rise ?? 1.1;
       const yLow = eaveH + 0.35;
       const yTop = ridgeH + rise;
-      const N = 18;
+      const N = this.lean ? 10 : 18;
       const top: V2[] = [];
       for (let i = 0; i <= N; i++) {
         const x = hd - (i / N) * d;
@@ -1470,7 +1477,7 @@ function stepGable(this: Builder, d: number, eaveH: number, ridgeH: number, colo
         for (const side of heads) {
           const xe = side > 0 ? x1 : x0;
           tbox(caps, IDENT, xe - 0.16 * side - 0.12, xe - 0.16 * side + 0.12, y - 0.28, y, -t / 2 - 0.04, t / 2 + 0.04, true, true);
-          tprism(caps, (u, v, ww) => [xe + side * (u - 0.1) * 0.85, y + 0.04 + v * 0.85, ww], TILE_END, -W2, W2);
+          tprism(caps, (u, v, ww) => [xe + side * (u - 0.1) * 0.85, y + 0.04 + v * 0.85, ww], tip, -W2, W2);
         }
       };
       level(-zs[0] - ov, zs[0] + ov, ys[0], [1, -1]);

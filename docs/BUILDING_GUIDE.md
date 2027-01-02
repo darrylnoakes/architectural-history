@@ -1560,5 +1560,6 @@ shot.
 
 A lineage's `index.ts` lists its stages. Besides `from`, a stage can say when its type stopped
 being built (`builtUntil`) and what became of it if nothing replaced it in time (`end`: renewed,
-ruined or cleared). Ruins need no modelling: any building can be shown as its own ruin. The rules
+ruined or cleared; a renewal can have a `spread`, the years over which the plots are rebuilt one by
+one instead of all at once). Ruins need no modelling: any building can be shown as its own ruin. The rules
 are set out under "Timing rules" in `docs/LINEAGES.md`.

@@ -106,7 +106,7 @@ export function plotSchedule(plot: Plot, lineage: Lineage, regionEnd: number): P
       // a type that is renewed when its time is up pulls its successor forward
       const end = stages[prev.index].end;
       // (but never to before the successor itself existed: until then the old type is simply kept up)
-      if (end?.fate === 'renew') from = Math.max(st.from, Math.min(from, end.year + (plot.late ?? 0)));
+      if (end?.fate === 'renew') from = Math.max(st.from, Math.min(from, end.year + (plot.late ?? 0) + Math.round((end.spread ?? 0) * ((plot.seed * 0.618034) % 1))));
       if (from <= prev.from) continue;
     }
     // too late: this type had already had its day before the plot would have adopted it
