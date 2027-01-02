@@ -40,14 +40,18 @@ function bestRoom(b: Builder, timber: number): void {
   b.box(sw * 0.58, 0.05, 0.42, P.keyaki, { at: [sx - sw * 0.21, FLOOR + 0.8, zb - 0.38] });
   b.box(sw * 0.58, 0.05, 0.42, P.keyaki, { at: [sx + sw * 0.21, FLOOR + 1.12, zb - 0.38] });
   b.box(0.05, 0.32, 0.4, P.keyaki, { at: [sx, FLOOR + 0.82, zb - 0.38] });
-  b.box(0.3, 0.16, 0.25, P.lacquerRed, { at: [sx - sw * 0.25, FLOOR + 0.85, zb - 0.38] });
+  b.loose(() => { b.box(0.3, 0.16, 0.25, P.lacquerRed, { at: [sx - sw * 0.25, FLOOR + 0.85, zb - 0.38] }); });
   // the desk under its paper window, with brush stand and an open scroll
   b.box(0.62, 0.08, 1.8, P.keyaki, { at: [x1 + 0.18, FLOOR + 0.42, CZ + 0.5 * KEN] });
-  b.box(0.35, 0.03, 0.7, P.shikkui, { at: [x1 + 0.1, FLOOR + 0.5, CZ + 0.5 * KEN], jitter: false });
-  b.box(0.14, 0.09, 0.22, P.black, { at: [x1 + 0.12, FLOOR + 0.5, CZ + 0.5 * KEN + 0.65] });
+  b.loose(() => {
+    b.box(0.35, 0.03, 0.7, P.shikkui, { at: [x1 + 0.1, FLOOR + 0.5, CZ + 0.5 * KEN], jitter: false });
+    b.box(0.14, 0.09, 0.22, P.black, { at: [x1 + 0.12, FLOOR + 0.5, CZ + 0.5 * KEN + 0.65] });
+  });
   // a tea kettle stand, two cushions' worth of guests' places
-  b.box(0.85, 0.05, 0.42, P.lacquerBlack, { at: [x0 + 2, FLOOR + 0.35, z1 - KEN - 1] });
-  b.cyl(0.16, 0.2, P.castIron, { at: [x0 + 1.85, FLOOR + 0.05, z1 - KEN - 1], segs: 7 });
+  b.loose(() => {
+    b.box(0.85, 0.05, 0.42, P.lacquerBlack, { at: [x0 + 2, FLOOR + 0.35, z1 - KEN - 1] });
+    b.cyl(0.16, 0.2, P.castIron, { at: [x0 + 1.85, FLOOR + 0.05, z1 - KEN - 1], segs: 7 });
+  });
 }
 
 export const shoinHouse1490: BuildingDef = {

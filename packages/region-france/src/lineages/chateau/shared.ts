@@ -198,7 +198,7 @@ export function motteY(x: number, z: number): number {
 
 /** The mound, its walkable summit and (960 and 1100) the ditch dug round its foot on the bailey side. */
 export function motte(b: Builder, color: number, ditch: boolean): void {
-  b.lathe(PROFILE, color, { at: [MOTTE.x, 0, MOTTE.z], segs: 22 });
+  b.solid(() => b.lathe(PROFILE, color, { at: [MOTTE.x, 0, MOTTE.z], segs: 22 }));
   b.deck(MOTTE.rTop * 1.4, MOTTE.rTop * 1.4, MOTTE.h, { at: [MOTTE.x, 0, MOTTE.z] });
   if (ditch) {
     const c = MOTTE_CUTS[0];

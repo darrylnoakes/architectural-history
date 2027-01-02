@@ -9,17 +9,19 @@ const L = 34, ZB = -15, ZF = -5, CZ = -10, GF = 3.8, SH = 3, N = 6, TOP = GF + N
 
 /** A tourist coach, 10.5 m long, its nose to local +Z. About 190 triangles. */
 function coach(b: Builder, at: Vec3, rotY: number, color: number, stripe: number): void {
-  b.group({ at, rotY }, () => {
-    const o = fr([0, 0, 0]), T = new Bag(), S = new Bag();
-    T.box(o, -1.22, 1.22, 0.42, 3.05, -5.25, 5.25, true);
-    S.box(o, -1.235, 1.235, 0.95, 1.2, -5.26, 5.26);
-    S.box(o, -0.9, 0.9, 3.05, 3.25, -2.6, 1.6);
-    T.add(b, color);
-    S.add(b, stripe);
-    b.sym((s) => b.panel(9.2, 1.0, P.windowDark, { at: [s * 1.23, 1.65, -0.2], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.02 }));
-    b.panel(2.2, 1.45, P.windowDark, { at: [0, 1.35, 5.26], glow: false, depth: 0.02 });
-    b.panel(2.0, 0.8, P.windowDark, { at: [0, 1.9, -5.26], facing: '-z', glow: false, depth: 0.02 });
-    for (const z of [-3.1, 3.3]) b.sym((s) => b.log(0.48, 0.3, P.black, { at: [s * 1.08, 0, z], segs: 8 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const o = fr([0, 0, 0]), T = new Bag(), S = new Bag();
+      T.box(o, -1.22, 1.22, 0.42, 3.05, -5.25, 5.25, true);
+      S.box(o, -1.235, 1.235, 0.95, 1.2, -5.26, 5.26);
+      S.box(o, -0.9, 0.9, 3.05, 3.25, -2.6, 1.6);
+      T.add(b, color);
+      S.add(b, stripe);
+      b.sym((s) => b.panel(9.2, 1.0, P.windowDark, { at: [s * 1.23, 1.65, -0.2], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.02 }));
+      b.panel(2.2, 1.45, P.windowDark, { at: [0, 1.35, 5.26], glow: false, depth: 0.02 });
+      b.panel(2.0, 0.8, P.windowDark, { at: [0, 1.9, -5.26], facing: '-z', glow: false, depth: 0.02 });
+      for (const z of [-3.1, 3.3]) b.sym((s) => b.log(0.48, 0.3, P.black, { at: [s * 1.08, 0, z], segs: 8 }));
+    });
   });
 }
 
@@ -100,7 +102,7 @@ export const slabHotel: BuildingDef = {
     back.pane(F, 0, GF, L, N * SH, 0.012);
     back.add(b, shut ? mix(accent, P.concreteWhite, 0.62) : mix(accent, P.concreteWhite, 0.35));
     glass.add(b, P.windowDark);
-    curtain.add(b, P.linenSail);
+    b.loose(() => curtain.add(b, P.linenSail));
     frame.add(b, P.aluminium);
     dead.add(b, tint(P.concrete, -0.05));
 
@@ -209,13 +211,13 @@ export const slabHotel: BuildingDef = {
     if (!shut) {
       const R = new Bag();
       for (const x of spread(7, px - 7, px + 5)) lounger(R, x, 0.45, pz - 3.6, Math.PI);
-      R.add(b, P.whitewash);
+      b.loose(() => R.add(b, P.whitewash));
       for (const x of [px - 6, px - 2, px + 2]) shade(b, [x, 0.45, pz - 3.9], 1.2, accent);
       for (const x of [px + 6.6]) for (const z of [pz - 1, pz + 2.4]) caneSet(b, [x, 0.45, z], 0.3, P.whitewash, accent);
     } else {
       // the chairs stacked, sand in the corner of the basin
-      b.box(0.8, 1.3, 0.9, P.whitewash, { at: [px - 7.6, 0.45, pz - 5.4] });
-      b.box(0.8, 0.9, 0.9, P.whitewash, { at: [px - 6.4, 0.45, pz - 5.4] });
+      b.loose(() => b.box(0.8, 1.3, 0.9, P.whitewash, { at: [px - 7.6, 0.45, pz - 5.4] }));
+      b.loose(() => b.box(0.8, 0.9, 0.9, P.whitewash, { at: [px - 6.4, 0.45, pz - 5.4] }));
       b.blob(1.1, P.desertSand, { at: [px + 3.6, 0.44, pz + 3], stretch: [1.3, 0.12, 0.9] });
     }
     // the bar: a slab on two walls
@@ -247,7 +249,9 @@ export const slabHotel: BuildingDef = {
     for (const [x, z] of [[-10.4, 16.8], [-16.6, 16.4], [-4, 16.6]] as const) bloom(b, 0.8, [x, 0, z], shut ? P.leaf : 0xb0407a, [1.3, 0.8, 0.9]);
     for (const x of [-0.6, 0.6, 1.8]) {
       b.cyl(0.05, 7, P.aluminium, { at: [x, 0, 17.4], segs: 5, ...q });
-      if (!shut) b.box(1.0, 0.6, 0.03, x < 0 ? accent : x < 1 ? P.whitewash : P.faienceBlue, { at: [x + 0.55, 6.2, 17.4], rotY: -0.3, ...q });
+      b.loose(() => {
+        if (!shut) b.box(1.0, 0.6, 0.03, x < 0 ? accent : x < 1 ? P.whitewash : P.faienceBlue, { at: [x + 0.55, 6.2, 17.4], rotY: -0.3, ...q });
+      });
     }
     for (const [x, z] of [[3.6, 16.9], [16.6, 16.9]] as const) {
       b.cyl(0.07, 5, P.steel, { at: [x, 0, z], segs: 5 });

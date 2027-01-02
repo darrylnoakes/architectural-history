@@ -234,8 +234,10 @@ export const danchi: BuildingDef = {
     const g = painted ? 1.75 : 1;
     for (const [x, z, h] of [[-27, 17.6, 3.4], [-4, 17.8, 3.3], [7.5, 18.2, 3.1], [-24, -3.8, 3.2], [3.5, -3.9, 3.0], [28.0, 19.6, 3.4], [16.6, 17.4, 3.0], [28.0, 6.5, 3.0]]) {
       b.group({ at: [x, 0, z] }, () => {
-        b.cyl(0.05 * h * g, 0.5 * h * g, P.bark, { segs: 5, jitter: false });
-        b.blob(0.32 * h * g, P.leaf, { at: [0, 0.68 * h * g, 0], jitter: false });
+        b.lasting(() => {
+          b.cyl(0.05 * h * g, 0.5 * h * g, P.bark, { segs: 5, jitter: false });
+          b.blob(0.32 * h * g, P.leaf, { at: [0, 0.68 * h * g, 0], jitter: false });
+        });
       });
     }
     lamp(b, 'modern', [14.9, 0, 15.2], -Math.PI / 2);
@@ -261,9 +263,11 @@ export const danchi: BuildingDef = {
         }
       });
     }
-    boxes(b, futons[0], P.white);
-    boxes(b, futons[1], P.pinkWash);
-    boxes(b, futons[2], mix(P.totanBlue, P.white, 0.45));
+    b.loose(() => {
+      boxes(b, futons[0], P.white);
+      boxes(b, futons[1], P.pinkWash);
+      boxes(b, futons[2], mix(P.totanBlue, P.white, 0.45));
+    });
     if (!late) for (const [x, y, z] of [[SX - 14.6, 1, AZ], [SX + 11, 2, AZ], [SX - 2.2, 3, BZ]] as Vec3[]) washing(b, [x - 1.6, BASE + y * FH + 2.0, z + D / 2 + 0.7], [x + 1.6, BASE + y * FH + 2.0, z + D / 2 + 0.7], 4);
     if (!painted) {
       // an aerial to a stair, and one small car in the whole estate

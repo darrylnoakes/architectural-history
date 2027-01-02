@@ -70,17 +70,19 @@ export function merlons(b: Builder, len: number, color: number, o: { at: At; rot
 
 /** A one-humped camel, standing or sitting, facing local +Z. */
 export function camel(b: Builder, at: At, rotY: number, o?: { sitting?: boolean; load?: number }): void {
-  const c = tint(P.cob, -0.08);
-  b.group({ at, rotY }, () => {
-    const y = o?.sitting ? 0.35 : 1.3;
-    if (o?.sitting) b.sym((s) => b.box(0.22, 0.3, 1.7, c, { at: [s * 0.32, 0, 0] }));
-    else for (const z of [-0.62, 0.62]) b.sym((s) => b.box(0.15, 1.4, 0.17, c, { at: [s * 0.24, 0, z] }));
-    b.box(0.68, 0.72, 1.75, c, { at: [0, y, 0] });
-    b.cone(0.42, 0.55, c, { at: [0, y + 0.68, -0.05], segs: 5 });
-    b.beam([0, y + 0.35, 0.8], [0, y + 0.42, 1.35], 0.26, 0.3, c);
-    b.beam([0, y + 0.3, 1.3], [0, y + 1.25, 1.55], 0.2, 0.24, c);
-    b.box(0.2, 0.22, 0.52, c, { at: [0, y + 1.18, 1.7] });
-    if (o?.load) b.sym((s) => b.box(0.34, 0.6, 0.95, o.load!, { at: [s * 0.5, y + 0.15, -0.05] }));
+  return b.loose(() => {
+    const c = tint(P.cob, -0.08);
+    b.group({ at, rotY }, () => {
+      const y = o?.sitting ? 0.35 : 1.3;
+      if (o?.sitting) b.sym((s) => b.box(0.22, 0.3, 1.7, c, { at: [s * 0.32, 0, 0] }));
+      else for (const z of [-0.62, 0.62]) b.sym((s) => b.box(0.15, 1.4, 0.17, c, { at: [s * 0.24, 0, z] }));
+      b.box(0.68, 0.72, 1.75, c, { at: [0, y, 0] });
+      b.cone(0.42, 0.55, c, { at: [0, y + 0.68, -0.05], segs: 5 });
+      b.beam([0, y + 0.35, 0.8], [0, y + 0.42, 1.35], 0.26, 0.3, c);
+      b.beam([0, y + 0.3, 1.3], [0, y + 1.25, 1.55], 0.2, 0.24, c);
+      b.box(0.2, 0.22, 0.52, c, { at: [0, y + 1.18, 1.7] });
+      if (o?.load) b.sym((s) => b.box(0.34, 0.6, 0.95, o.load!, { at: [s * 0.5, y + 0.15, -0.05] }));
+    });
   });
 }
 
@@ -89,8 +91,10 @@ export function hearth(b: Builder, at: At, lit = true): void {
   b.group({ at }, () => {
     b.box(0.7, 0.22, 0.12, P.gobarPlaster, { at: [0, 0, -0.25] });
     b.sym((s) => b.box(0.12, 0.22, 0.5, P.gobarPlaster, { at: [s * 0.29, 0, 0] }));
-    if (lit) b.box(0.3, 0.08, 0.3, P.saffron, { at: [0, 0.02, 0.02], glow: true });
-    b.cyl(0.12, 0.3, P.kiln, { at: [0, 0.2, -0.05], rTop: 0.2, segs: 6 });
+    b.loose(() => {
+      if (lit) b.box(0.3, 0.08, 0.3, P.saffron, { at: [0, 0.02, 0.02], glow: true });
+      b.cyl(0.12, 0.3, P.kiln, { at: [0, 0.2, -0.05], rTop: 0.2, segs: 6 });
+    });
   });
 }
 
@@ -110,16 +114,18 @@ export function well(b: Builder, at: At, r: number, stone: number, o?: { kerb?: 
 
 /** A long-distance coach, nose toward local +Z. */
 export function coach(b: Builder, at: At, rotY: number, body: number, band: number, o?: { len?: number; old?: boolean }): void {
-  const L = o?.len ?? 10.5, H = o?.old ? 2.3 : 2.9;
-  b.group({ at, rotY }, () => {
-    b.box(2.45, H - 0.05, L, body, { at: [0, 0.5, 0], jitter: false });
-    b.box(2.5, 0.4, L - 0.3, band, { at: [0, 0.8, 0], jitter: false });
-    b.sym((s) => b.panel(L - (o?.old ? 1.4 : 0.8), o?.old ? 0.75 : 1.1, P.windowDark, { at: [s * 1.225, 1.55, o?.old ? -0.3 : 0], facing: s > 0 ? '+x' : '-x', glow: false }));
-    b.panel(2.2, o?.old ? 0.8 : 1.5, P.windowDark, { at: [0, 1.4, L / 2], facing: '+z', glow: false });
-    b.panel(2.0, 0.7, P.windowDark, { at: [0, 1.7, -L / 2], facing: '-z', glow: false });
-    b.sym((s) => b.panel(0.3, 0.2, 0xe8e2c0, { at: [s * 0.9, 0.75, L / 2], facing: '+z' }));
-    if (o?.old) b.box(1.9, 0.22, L * 0.55, P.aluminium, { at: [0, H + 0.45, -0.5] }); // luggage rack
-    for (const z of [-L * 0.28, L * 0.32]) b.sym((s) => b.log(0.48, 0.28, 0x1d1d1f, { at: [s * 1.1, 0, z], segs: 10 }));
+  return b.loose(() => {
+    const L = o?.len ?? 10.5, H = o?.old ? 2.3 : 2.9;
+    b.group({ at, rotY }, () => {
+      b.box(2.45, H - 0.05, L, body, { at: [0, 0.5, 0], jitter: false });
+      b.box(2.5, 0.4, L - 0.3, band, { at: [0, 0.8, 0], jitter: false });
+      b.sym((s) => b.panel(L - (o?.old ? 1.4 : 0.8), o?.old ? 0.75 : 1.1, P.windowDark, { at: [s * 1.225, 1.55, o?.old ? -0.3 : 0], facing: s > 0 ? '+x' : '-x', glow: false }));
+      b.panel(2.2, o?.old ? 0.8 : 1.5, P.windowDark, { at: [0, 1.4, L / 2], facing: '+z', glow: false });
+      b.panel(2.0, 0.7, P.windowDark, { at: [0, 1.7, -L / 2], facing: '-z', glow: false });
+      b.sym((s) => b.panel(0.3, 0.2, 0xe8e2c0, { at: [s * 0.9, 0.75, L / 2], facing: '+z' }));
+      if (o?.old) b.box(1.9, 0.22, L * 0.55, P.aluminium, { at: [0, H + 0.45, -0.5] }); // luggage rack
+      for (const z of [-L * 0.28, L * 0.32]) b.sym((s) => b.log(0.48, 0.28, 0x1d1d1f, { at: [s * 1.1, 0, z], segs: 10 }));
+    });
   });
 }
 

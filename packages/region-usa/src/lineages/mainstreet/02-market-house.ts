@@ -3,18 +3,20 @@ import { barrel, horse, wagon } from './shared';
 
 /** A hand-pumped fire engine of the eighteenth century: a tub on four wheels, long pump handles, nose toward local +X. */
 function fireEngine(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    const red = P.doorRed;
-    b.box(1.5, 0.75, 0.8, red, { at: [0, 0.55, 0] });
-    b.box(1.55, 0.08, 0.85, P.gold, { at: [0, 1.28, 0] });
-    b.box(0.4, 0.6, 0.4, tint(red, 0.05), { at: [0, 1.3, 0] }); // the air vessel's case
-    b.cyl(0.08, 0.5, P.bronze, { at: [0, 1.9, 0], segs: 6 }); // the branch pipe
-    b.beam([-1.4, 1.75, 0.5], [1.4, 1.75, 0.5], 0.07, 0.07, P.oak); // the brakes (pump handles)
-    b.beam([-1.4, 1.75, -0.5], [1.4, 1.75, -0.5], 0.07, 0.07, P.oak);
-    b.beam([0, 1.4, 0.5], [0, 1.75, 0.5], 0.06, 0.06, P.iron);
-    b.beam([0, 1.4, -0.5], [0, 1.75, -0.5], 0.06, 0.06, P.iron);
-    for (const x of [-0.55, 0.55]) for (const s of [-1, 1]) b.log(0.32, 0.08, P.oakDark, { at: [x, 0, s * 0.48], axis: 'z', segs: 8 });
-    b.beam([0.75, 0.5, 0], [1.7, 0.25, 0], 0.08, 0.08, P.oak); // drag bar
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const red = P.doorRed;
+      b.box(1.5, 0.75, 0.8, red, { at: [0, 0.55, 0] });
+      b.box(1.55, 0.08, 0.85, P.gold, { at: [0, 1.28, 0] });
+      b.box(0.4, 0.6, 0.4, tint(red, 0.05), { at: [0, 1.3, 0] }); // the air vessel's case
+      b.cyl(0.08, 0.5, P.bronze, { at: [0, 1.9, 0], segs: 6 }); // the branch pipe
+      b.beam([-1.4, 1.75, 0.5], [1.4, 1.75, 0.5], 0.07, 0.07, P.oak); // the brakes (pump handles)
+      b.beam([-1.4, 1.75, -0.5], [1.4, 1.75, -0.5], 0.07, 0.07, P.oak);
+      b.beam([0, 1.4, 0.5], [0, 1.75, 0.5], 0.06, 0.06, P.iron);
+      b.beam([0, 1.4, -0.5], [0, 1.75, -0.5], 0.06, 0.06, P.iron);
+      for (const x of [-0.55, 0.55]) for (const s of [-1, 1]) b.log(0.32, 0.08, P.oakDark, { at: [x, 0, s * 0.48], axis: 'z', segs: 8 });
+      b.beam([0.75, 0.5, 0], [1.7, 0.25, 0], 0.08, 0.08, P.oak); // drag bar
+    });
   });
 }
 
@@ -76,28 +78,32 @@ export const marketHouse: BuildingDef = {
     }
     // a hook rail under each plate, joints of meat on the butchers' side
     for (const s of [-1, 1]) b.box(L - 0.4, 0.05, 0.05, P.iron, { at: [xm, F + PH - 0.35, s * (ZP - 0.5)] });
-    for (const x of [xs[1] + 0.6, xs[1] + 1.4, xs[2] + 0.9]) b.blob(0.18, P.cladRed, { at: [x, F + PH - 0.75, -(ZP - 0.5)], stretch: [0.8, 1.5, 0.8], detail: 0 });
+    b.loose(() => {
+      for (const x of [xs[1] + 0.6, xs[1] + 1.4, xs[2] + 0.9]) b.blob(0.18, P.cladRed, { at: [x, F + PH - 0.75, -(ZP - 0.5)], stretch: [0.8, 1.5, 0.8], detail: 0 });
+    });
 
     // ---- stalls: a bench in each bay on both sides, goods on most of them
     const goodsKinds = [P.crop, P.leaf, P.doorRed, P.leafAutumn, P.cream];
-    for (let i = 0; i < n - 1; i++) {
-      const x = (xs[i] + xs[i + 1]) / 2;
-      for (const s of [-1, 1]) {
-        if ((i + (s > 0 ? 1 : 0)) % 4 === 3) continue; // an empty stall now and then
-        const z = s * (ZP - 0.6);
-        b.box(2.0, 0.08, 0.8, P.pine, { at: [x, F + 0.8, z] });
-        for (const dx of [-0.85, 0.85]) b.box(0.08, 0.8, 0.7, tint(P.pine, -0.1), { at: [x + dx, F, z] });
-        if (s < 0 && i < 3) {
-          b.box(0.9, 0.12, 0.6, P.cladRed, { at: [x - 0.4, F + 0.88, z] }); // the butchers' end
-          b.box(0.6, 0.85, 0.6, P.oakDark, { at: [x + 1.15, F, z - 0.1] }); // chopping block
-        } else {
-          for (const dx of [-0.6, 0, 0.6]) {
-            b.cyl(0.2, 0.14, P.wattle, { at: [x + dx, F + 0.88, z], rTop: 0.25, segs: 6 });
-            b.blob(0.17, b.pick(goodsKinds), { at: [x + dx, F + 1.06, z], stretch: [1, 0.45, 1], detail: 0 });
+    b.loose(() => {
+      for (let i = 0; i < n - 1; i++) {
+        const x = (xs[i] + xs[i + 1]) / 2;
+        for (const s of [-1, 1]) {
+          if ((i + (s > 0 ? 1 : 0)) % 4 === 3) continue; // an empty stall now and then
+          const z = s * (ZP - 0.6);
+          b.box(2.0, 0.08, 0.8, P.pine, { at: [x, F + 0.8, z] });
+          for (const dx of [-0.85, 0.85]) b.box(0.08, 0.8, 0.7, tint(P.pine, -0.1), { at: [x + dx, F, z] });
+          if (s < 0 && i < 3) {
+            b.box(0.9, 0.12, 0.6, P.cladRed, { at: [x - 0.4, F + 0.88, z] }); // the butchers' end
+            b.box(0.6, 0.85, 0.6, P.oakDark, { at: [x + 1.15, F, z - 0.1] }); // chopping block
+          } else {
+            for (const dx of [-0.6, 0, 0.6]) {
+              b.cyl(0.2, 0.14, P.wattle, { at: [x + dx, F + 0.88, z], rTop: 0.25, segs: 6 });
+              b.blob(0.17, b.pick(goodsKinds), { at: [x + dx, F + 1.06, z], stretch: [1, 0.45, 1], detail: 0 });
+            }
           }
         }
       }
-    }
+    });
     barrel(b, [xs[4] + 0.6, F, 1.2], 0.8);
     barrel(b, [xs[4] + 1.2, F, 1.3], 0.8);
 
@@ -129,7 +135,9 @@ export const marketHouse: BuildingDef = {
       for (const dx of [-0.9, 1.2]) b.window(1.0, 1.6, { at: [hx + dx, 3.9, zf], facing, bars: [3, 4] });
     }
     // leather fire buckets on pegs by the doors
-    for (let k = 0; k < 4; k++) b.cyl(0.13, 0.32, P.timberBlack, { at: [xf - 0.12, 1.4, -1.9 - k * 0.38], rTop: 0.15, segs: 6 });
+    b.loose(() => {
+      for (let k = 0; k < 4; k++) b.cyl(0.13, 0.32, P.timberBlack, { at: [xf - 0.12, 1.4, -1.9 - k * 0.38], rTop: 0.15, segs: 6 });
+    });
     // the cupola: a square base, an open octagonal belfry with its bell, a dome and a vane
     b.group({ at: [hx, HH + 1.75, 0] }, () => {
       b.box(1.5, 1.2, 1.5, P.white);

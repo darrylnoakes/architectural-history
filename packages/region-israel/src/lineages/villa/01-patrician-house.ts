@@ -66,8 +66,10 @@ export const patricianHouse: BuildingDef = {
     roofRoller(b, [-4.6, top + 0.33, -1.6], 0.4);
     drying(b, [-4.4, top + 0.33, -5.6], 1.9, 1.5, tint(P.frescoRed, 0.03));
     // a light shelter of poles and brush where people slept in the hot months
-    for (const x of [-6.0, -3.2]) for (const z of [-9.0, -7.2]) b.box(0.1, 1.9, 0.1, P.cedarBeam, { at: [x, top + 0.3, z], jitter: false });
-    b.box(3.5, 0.16, 2.5, P.thatchOld, { at: [-4.6, top + 2.2, -8.1] });
+    b.loose(() => {
+      for (const x of [-6.0, -3.2]) for (const z of [-9.0, -7.2]) b.box(0.1, 1.9, 0.1, P.cedarBeam, { at: [x, top + 0.3, z], jitter: false });
+      b.box(3.5, 0.16, 2.5, P.thatchOld, { at: [-4.6, top + 2.2, -8.1] });
+    });
 
     // ---- the hall: posts on flat bases, beams, jars
     if (cut) {

@@ -25,7 +25,7 @@ function build(b: Builder): void {
     // mangers and partitions; two carts and beds of straw inside
     boxes(b, [[2, 0.2, -2.3, 18, 0.65, 0.7]], P.gobarPlaster);
     ekka(b, [7.5, 0.2, -0.3], 0, { horse: false, cloth: P.distemperPink });
-    boxes(b, [[-9.4, 0.2, -0.6, 2.4, 0.9, 2.6]], P.thatch);
+    b.loose(() => boxes(b, [[-9.4, 0.2, -0.6, 2.4, 0.9, 2.6]], P.thatch));
     b.box(0.3, 2.7, D - 0.6, P.limewashOld, { at: [-7.0, 0.2, 0] });
   });
   b.collider(23, 0.8, { at: [-6.5, 0, -13.2] });
@@ -76,10 +76,12 @@ function build(b: Builder): void {
     b.box(3.4, 0.7, 2.2, P.gobarPlaster);
     boxes(b, [[-1.6, 0, 1, 0.12, 2.5, 0.12], [1.6, 0, 1, 0.12, 2.5, 0.12], [-1.6, 0, -1, 0.12, 2.9, 0.12], [1.6, 0, -1, 0.12, 2.9, 0.12]], P.oak);
     b.group({ at: [0, 2.7, 0.1], rot: [0.17, 0, 0] }, () => b.box(4, 0.18, 3, P.thatch));
-    b.sym((s) => b.cyl(0.35, 0.09, P.bronze, { at: [s * 0.5, 0.7, 0.5], segs: 10 }));
-    b.sym((s) => b.cone(0.3, 0.3, P.marigold, { at: [s * 0.5, 0.78, 0.5], segs: 7 }));
-    b.cyl(0.28, 0.35, P.kiln, { at: [-1.2, 0.7, -0.3], rTop: 0.34, segs: 8 });
-    b.box(0.3, 0.05, 0.3, P.saffron, { at: [-1.2, 1.03, -0.3], glow: true });
+    b.loose(() => {
+      b.sym((s) => b.cyl(0.35, 0.09, P.bronze, { at: [s * 0.5, 0.7, 0.5], segs: 10 }));
+      b.sym((s) => b.cone(0.3, 0.3, P.marigold, { at: [s * 0.5, 0.78, 0.5], segs: 7 }));
+      b.cyl(0.28, 0.35, P.kiln, { at: [-1.2, 0.7, -0.3], rTop: 0.34, segs: 8 });
+      b.box(0.3, 0.05, 0.3, P.saffron, { at: [-1.2, 1.03, -0.3], glow: true });
+    });
     b.light([0, 0, 1.6], 4, 0xffa050);
   });
   b.collider(3.4, 2.2, { at: [2.6, 0, 9.4] });

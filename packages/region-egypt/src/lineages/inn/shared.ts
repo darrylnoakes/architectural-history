@@ -191,11 +191,13 @@ export function riverFront(b: Builder, W: number, face: number, front: number, o
 
 /** A gangplank with rope rails, from a bank at y0 to a deck at y1. */
 export function plank(b: Builder, x: number, z0: number, y0: number, z1: number, y1: number, color: number = P.palmLog): void {
-  b.beam([x, y0 + 0.04, z0], [x, y1 + 0.04, z1], 0.75, 0.08, color, { jitter: false });
-  for (let i = 1; i < 6; i++) {
-    const t = i / 6;
-    b.box(0.72, 0.05, 0.06, tint(color, -0.08), { at: [x, y0 + (y1 - y0) * t + 0.07, z0 + (z1 - z0) * t], jitter: false });
-  }
+  return b.loose(() => {
+    b.beam([x, y0 + 0.04, z0], [x, y1 + 0.04, z1], 0.75, 0.08, color, { jitter: false });
+    for (let i = 1; i < 6; i++) {
+      const t = i / 6;
+      b.box(0.72, 0.05, 0.06, tint(color, -0.08), { at: [x, y0 + (y1 - y0) * t + 0.07, z0 + (z1 - z0) * t], jitter: false });
+    }
+  });
 }
 
 // ------------------------------------------------------------------ domes and roofs
@@ -239,30 +241,36 @@ export function well(b: Builder, r: number, at: Vec3, color: number, o?: { h?: n
 
 /** Bales, sacks or jars in a heap. `colors` are taken in turn. 10 triangles each. */
 export function bales(b: Builder, at: Vec3, rotY: number, n: number, colors: number[], s = 0.62): void {
-  const bags = colors.map(() => new Bag());
-  const f = fr([0, 0, 0]);
-  const row = Math.ceil(n * 0.62);
-  for (let i = 0; i < n; i++) {
-    const up = i >= row, k = up ? i - row : i, x = (k - (up ? n - row - 1 : row - 1) / 2) * (s * 1.5), z = (i % 2) * 0.06;
-    bags[i % colors.length]!.box(f, x - s * 0.7, x + s * 0.7, up ? s * 0.72 : 0, up ? s * 1.42 : s * 0.7, z - s * 0.5, z + s * 0.5);
-  }
-  bags.forEach((T, i) => T.add(b, colors[i]!, { at, rotY }));
+  return b.loose(() => {
+    const bags = colors.map(() => new Bag());
+    const f = fr([0, 0, 0]);
+    const row = Math.ceil(n * 0.62);
+    for (let i = 0; i < n; i++) {
+      const up = i >= row, k = up ? i - row : i, x = (k - (up ? n - row - 1 : row - 1) / 2) * (s * 1.5), z = (i % 2) * 0.06;
+      bags[i % colors.length]!.box(f, x - s * 0.7, x + s * 0.7, up ? s * 0.72 : 0, up ? s * 1.42 : s * 0.7, z - s * 0.5, z + s * 0.5);
+    }
+    bags.forEach((T, i) => T.add(b, colors[i]!, { at, rotY }));
+  });
 }
 
 /** A cane chair, or with `table` two of them at a round table. 40 or 130 triangles. */
 export function caneSet(b: Builder, at: Vec3, rotY: number, color: number, cloth: number): void {
-  const T = new Bag();
-  for (const s of [-1, 1]) {
-    const f = fr([s * 0.85, 0, 0], s > 0 ? -Math.PI / 2 : Math.PI / 2);
-    T.box(f, -0.28, 0.28, 0.12, 0.42, -0.26, 0.28).box(f, -0.28, 0.28, 0.42, 0.95, -0.3, -0.22);
-  }
-  T.add(b, color, { at, rotY });
-  b.group({ at, rotY }, () => b.cyl(0.42, 0.7, cloth, { segs: 8, rTop: 0.45, jitter: false }));
+  return b.loose(() => {
+    const T = new Bag();
+    for (const s of [-1, 1]) {
+      const f = fr([s * 0.85, 0, 0], s > 0 ? -Math.PI / 2 : Math.PI / 2);
+      T.box(f, -0.28, 0.28, 0.12, 0.42, -0.26, 0.28).box(f, -0.28, 0.28, 0.42, 0.95, -0.3, -0.22);
+    }
+    T.add(b, color, { at, rotY });
+    b.group({ at, rotY }, () => b.cyl(0.42, 0.7, cloth, { segs: 8, rTop: 0.45, jitter: false }));
+  });
 }
 
 /** A mound of bougainvillea or a clipped bush. */
 export function bloom(b: Builder, r: number, at: Vec3, color: number, stretch: Vec3 = [1, 0.8, 1]): void {
-  b.blob(r, color, { at: [at[0], at[1] + r * stretch[1] * 0.75, at[2]], stretch });
+  return b.lasting(() => {
+    b.blob(r, color, { at: [at[0], at[1] + r * stretch[1] * 0.75, at[2]], stretch });
+  });
 }
 
 export const BOUGAINVILLEA = 0xb0407a;
@@ -277,8 +285,10 @@ export function lounger(T: Bag, x: number, y: number, z: number, yaw: number): v
 
 /** An umbrella of palm ribs or canvas on a post. About 30 triangles. */
 export function shade(b: Builder, at: Vec3, r: number, color: number, h = 2.2): void {
-  b.group({ at }, () => {
-    b.box(0.09, h, 0.09, P.palmLog);
-    b.cone(r, r * 0.42, color, { at: [0, h - 0.1, 0], segs: 8 });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.box(0.09, h, 0.09, P.palmLog);
+      b.cone(r, r * 0.42, color, { at: [0, h - 0.1, 0], segs: 8 });
+    });
   });
 }

@@ -3,32 +3,36 @@ import { BANK, WATER, lin, water } from './shared';
 
 /** A Villanovan double-cone urn: two cones meeting at a sharp shoulder, with a flared neck. */
 function doubleCone(b: Builder, at: Vec3, h: number, color: number) {
-  b.lathe(
-    [
-      [h * 0.14, 0],
-      [h * 0.42, h * 0.48],
-      [h * 0.22, h * 0.82],
-      [h * 0.2, h * 0.9],
-      [h * 0.26, h],
-    ],
-    color,
-    { at, segs: 9 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [h * 0.14, 0],
+        [h * 0.42, h * 0.48],
+        [h * 0.22, h * 0.82],
+        [h * 0.2, h * 0.9],
+        [h * 0.26, h],
+      ],
+      color,
+      { at, segs: 9 },
+    );
+  });
 }
 
 /** A simple round-bellied jar. */
 function pot(b: Builder, at: Vec3, h: number, color: number) {
-  b.lathe(
-    [
-      [h * 0.18, 0],
-      [h * 0.38, h * 0.35],
-      [h * 0.32, h * 0.8],
-      [h * 0.26, h * 0.9],
-      [h * 0.3, h],
-    ],
-    color,
-    { at, segs: 8 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [h * 0.18, 0],
+        [h * 0.38, h * 0.35],
+        [h * 0.32, h * 0.8],
+        [h * 0.26, h * 0.9],
+        [h * 0.3, h],
+      ],
+      color,
+      { at, segs: 8 },
+    );
+  });
 }
 
 export const pottersYard: BuildingDef = {
@@ -79,20 +83,24 @@ export const pottersYard: BuildingDef = {
     b.box(SW - 0.4, 1.6, 0.14, P.wattle, { at: [sx, 0, sz - SD / 2 + 0.2] }); // wattle screen at the back
     b.box(0.14, 1.6, SD - 0.6, P.wattle, { at: [sx - SW / 2 + 0.2, 0, sz] });
     // inside: a bench of planks, a turntable, pots drying on a rack
-    b.box(3.2, 0.7, 0.8, P.oak, { at: [sx + 1.5, 0, sz - 1.4] });
-    b.cyl(0.1, 0.5, P.oakDark, { at: [sx - 1.6, 0, sz + 0.3], segs: 6 });
-    b.cyl(0.45, 0.1, P.oak, { at: [sx - 1.6, 0.5, sz + 0.3], segs: 10 });
+    b.loose(() => {
+      b.box(3.2, 0.7, 0.8, P.oak, { at: [sx + 1.5, 0, sz - 1.4] });
+      b.cyl(0.1, 0.5, P.oakDark, { at: [sx - 1.6, 0, sz + 0.3], segs: 6 });
+      b.cyl(0.45, 0.1, P.oak, { at: [sx - 1.6, 0.5, sz + 0.3], segs: 10 });
+    });
     pot(b, [sx - 1.6, 0.6, sz + 0.3], 0.4, tint(clay, -0.05));
     // drying rack: two shelves of planks on posts with pots in rows
     const rx = sx - 1.0;
     const rz = sz - 2.0;
-    for (const x of [rx - 1.6, rx + 1.6]) b.box(0.1, 1.5, 0.1, post, { at: [x, 0, rz] });
-    for (const y of [0.55, 1.15]) b.box(3.4, 0.06, 0.55, P.oak, { at: [rx, y, rz] });
+    b.loose(() => {
+      for (const x of [rx - 1.6, rx + 1.6]) b.box(0.1, 1.5, 0.1, post, { at: [x, 0, rz] });
+      for (const y of [0.55, 1.15]) b.box(3.4, 0.06, 0.55, P.oak, { at: [rx, y, rz] });
+    });
     for (const x of lin(5, rx - 1.3, rx + 1.3)) pot(b, [x, 0.61, rz], b.range(0.3, 0.4), clay);
     for (const x of lin(4, rx - 1.2, rx + 1.2)) doubleCone(b, [x, 1.21, rz], 0.45, impasto);
     // finished urns set out on the ground by the shelter
     for (let i = 0; i < 4; i++) doubleCone(b, [sx - 2.8 + i * 0.6, 0.05, sz + SD / 2 + 0.6], 0.55, impasto);
-    for (let i = 0; i < 3; i++) b.dome(0.2, impasto, { at: [sx - 2.8 + i * 0.6, 0.6, sz + SD / 2 + 0.6], squash: 0.5, segs: 8 });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.dome(0.2, impasto, { at: [sx - 2.8 + i * 0.6, 0.6, sz + SD / 2 + 0.6], squash: 0.5, segs: 8 }); });
 
     // ---- the updraught kiln: a round clay chamber over a firebox, with a stoking pit in front
     const kx = 6;
@@ -113,8 +121,10 @@ export const pottersYard: BuildingDef = {
     b.panel(0.5, 0.4, 0xd2662f, { at: [kx, 0.1, kz + 1.36], facing: '+z', shape: 'round', depth: 0.04 });
     b.box(1.5, 0.06, 1.6, P.soil, { at: [kx, 0.01, kz + 2.1], jitter: false }); // ash-filled stoking pit
     // firewood stack
-    for (let i = 0; i < 5; i++) b.log(0.09, 1.8, P.bark, { at: [kx + 2.6, 0.05 + (i % 2) * 0.17, kz + 0.2 + i * 0.2], segs: 5 });
-    for (let i = 0; i < 4; i++) b.log(0.09, 1.8, P.bark, { at: [kx + 2.6, 0.35, kz + 0.3 + i * 0.22], segs: 5 });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.log(0.09, 1.8, P.bark, { at: [kx + 2.6, 0.05 + (i % 2) * 0.17, kz + 0.2 + i * 0.2], segs: 5 });
+      for (let i = 0; i < 4; i++) b.log(0.09, 1.8, P.bark, { at: [kx + 2.6, 0.35, kz + 0.3 + i * 0.22], segs: 5 });
+    });
 
     // ---- the clay pit near the bank, a soaking tank and a heap of worked clay
     const px = 10.5;
@@ -122,13 +132,15 @@ export const pottersYard: BuildingDef = {
     b.box(4.4, 0.08, 3.2, tint(P.mud, -0.08), { at: [px, 0.01, pz], jitter: false });
     b.box(4.8, 0.35, 0.4, P.earth, { at: [px, 0, pz + 1.8] });
     b.box(0.4, 0.35, 3.2, P.earth, { at: [px + 2.4, 0, pz] });
-    b.blob(0.9, tint(P.mud, 0.1), { at: [px - 3.2, 0.25, pz + 0.5], stretch: [1.2, 0.5, 1] });
+    b.loose(() => { b.blob(0.9, tint(P.mud, 0.1), { at: [px - 3.2, 0.25, pz + 0.5], stretch: [1.2, 0.5, 1] }); });
     // soaking (levigation) tank lined with clay
     b.box(2.0, 0.3, 1.4, tint(clay, -0.12), { at: [px - 3.6, 0, pz - 2.0] });
     water(b, 1.7, 1.1, [px - 3.6, 0.27, pz - 2.0], 0x8a8a6c);
     // wooden spade and baskets
-    b.beam([px + 1.2, 0.0, pz - 1.0], [px + 1.6, 1.4, pz - 0.8], 0.06, 0.06, P.oak);
-    b.cyl(0.3, 0.35, P.wattle, { at: [px + 0.4, 0.05, pz + 2.6], rTop: 0.36, segs: 8 });
+    b.loose(() => {
+      b.beam([px + 1.2, 0.0, pz - 1.0], [px + 1.6, 1.4, pz - 0.8], 0.06, 0.06, P.oak);
+      b.cyl(0.3, 0.35, P.wattle, { at: [px + 0.4, 0.05, pz + 2.6], rTop: 0.36, segs: 8 });
+    });
 
     // ---- the bronze-casting hearth: clay ring, crucible, bag bellows, stone moulds
     const hx = -1.5;
@@ -143,19 +155,25 @@ export const pottersYard: BuildingDef = {
       tint(clay, -0.1),
       { at: [hx, 0, hz], segs: 12 },
     );
-    b.cyl(0.42, 0.06, 0x2a2420, { at: [hx, 0.35, hz], segs: 10 }); // charcoal bed
-    b.cyl(0.42, 0.04, 0xd8642c, { at: [hx, 0.4, hz], segs: 10 });
-    b.cyl(0.14, 0.22, P.mudbrick, { at: [hx, 0.42, hz], rTop: 0.16, segs: 8 }); // crucible
+    b.loose(() => {
+      b.cyl(0.42, 0.06, 0x2a2420, { at: [hx, 0.35, hz], segs: 10 }); // charcoal bed
+      b.cyl(0.42, 0.04, 0xd8642c, { at: [hx, 0.4, hz], segs: 10 });
+      b.cyl(0.14, 0.22, P.mudbrick, { at: [hx, 0.42, hz], rTop: 0.16, segs: 8 }); // crucible
+    });
     // tuyère and two bag bellows
-    b.beam([hx - 0.6, 0.3, hz], [hx - 1.4, 0.3, hz], 0.1, 0.1, tint(clay, -0.2));
-    for (const dz of [-0.35, 0.35]) {
-      b.blob(0.32, 0x8c6a4a, { at: [hx - 1.75, 0.22, hz + dz], stretch: [1.4, 0.6, 1] });
-      b.beam([hx - 1.4, 0.3, hz], [hx - 1.55, 0.22, hz + dz], 0.06, 0.06, 0x8c6a4a);
-    }
+    b.loose(() => {
+      b.beam([hx - 0.6, 0.3, hz], [hx - 1.4, 0.3, hz], 0.1, 0.1, tint(clay, -0.2));
+      for (const dz of [-0.35, 0.35]) {
+        b.blob(0.32, 0x8c6a4a, { at: [hx - 1.75, 0.22, hz + dz], stretch: [1.4, 0.6, 1] });
+        b.beam([hx - 1.4, 0.3, hz], [hx - 1.55, 0.22, hz + dz], 0.06, 0.06, 0x8c6a4a);
+      }
+    });
     // anvil stone and moulds
-    b.box(0.5, 0.4, 0.4, P.peperino, { at: [hx + 1.3, 0, hz + 0.2] });
-    for (let i = 0; i < 3; i++) b.box(0.4, 0.12, 0.25, P.pietraSerena, { at: [hx + 0.9 + i * 0.3, 0.02, hz - 0.8] });
-    b.blob(0.5, 0x2a2420, { at: [hx - 0.4, 0.05, hz - 1.6], stretch: [1.3, 0.35, 1] }); // charcoal heap
+    b.loose(() => {
+      b.box(0.5, 0.4, 0.4, P.peperino, { at: [hx + 1.3, 0, hz + 0.2] });
+      for (let i = 0; i < 3; i++) b.box(0.4, 0.12, 0.25, P.pietraSerena, { at: [hx + 0.9 + i * 0.3, 0.02, hz - 0.8] });
+      b.blob(0.5, 0x2a2420, { at: [hx - 0.4, 0.05, hz - 1.6], stretch: [1.3, 0.35, 1] }); // charcoal heap
+    });
 
     // ---- the potter's oval hut: wattle and daub under a steep thatch, a porch on two posts
     b.group({ at: [9.5, 0, 5.2], scale: [1.35, 1, 1] }, () => {
@@ -184,8 +202,10 @@ export const pottersYard: BuildingDef = {
     // path down to the river and a landing of flat stones
     b.box(2.2, 0.04, 20, tint(P.earth, -0.12), { at: [-2.5, 0.01, -1], jitter: false });
     for (let i = 0; i < 4; i++) b.box(1.2, 0.2, 0.7, P.rubble, { at: [-2.5 + (i % 2) * 0.6, WATER - 0.1 + i * 0.3, BANK - 1.4 + i * 0.4] });
-    b.log(0.25, 4.2, P.bark, { at: [-6.5, WATER - 0.2, BANK - 1.2], segs: 6 }); // a dugout drawn up
-    b.box(3.0, 0.08, 0.5, P.oakDark, { at: [-6.5, WATER + 0.25, BANK - 1.2] });
+    b.loose(() => {
+      b.log(0.25, 4.2, P.bark, { at: [-6.5, WATER - 0.2, BANK - 1.2], segs: 6 }); // a dugout drawn up
+      b.box(3.0, 0.08, 0.5, P.oakDark, { at: [-6.5, WATER + 0.25, BANK - 1.2] });
+    });
 
     // ---- oaks and scrub at the edges
     b.tree(7.5, { at: [-14, 0, -8] });

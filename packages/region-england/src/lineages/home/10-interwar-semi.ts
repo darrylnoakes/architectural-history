@@ -132,7 +132,7 @@ export const interwarSemi: BuildingDef = {
       b.box(hw - 1.6, 0.05, gzf - zf - 1.0, P.grass, { at: [cx + side * 0.6, 0, (gzf + zf) / 2 - 0.3], jitter: false });
       if (!isOurs) {
         b.box(hw - 1.0, 0.6, 0.25, brick, { at: [cx - 0.5 + side * 0, 0, gzf] });
-        b.box(hw - 1.4, 0.7, 0.6, P.hedge, { at: [cx - 0.4, 0.6, gzf - 0.4] });
+        b.lasting(() => b.box(hw - 1.4, 0.7, 0.6, P.hedge, { at: [cx - 0.4, 0.6, gzf - 0.4] }));
       } else {
         b.box(2.2, 0.6, 0.25, brick, { at: [px + 2.3, 0, gzf] });
       }

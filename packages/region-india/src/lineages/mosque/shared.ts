@@ -141,19 +141,23 @@ export function turret(b: Builder, r: number, h: number, at: Vec3, color: number
 
 /** An orchard mango: a short trunk and one dark round crown, 100 triangles. */
 export function mango(b: Builder, h: number, at: Vec3): void {
-  b.group({ at, rotY: b.rand() * 6 }, () => {
-    b.lathe([[h * 0.055, 0], [h * 0.035, h * 0.45]], P.bark, { segs: 5 });
-    b.blob(h * 0.36, tint(P.leafDark, 0.02), { at: [0, h * 0.64, 0], stretch: [1.12, 0.92, 1.12] });
+  return b.lasting(() => {
+    b.group({ at, rotY: b.rand() * 6 }, () => {
+      b.lathe([[h * 0.055, 0], [h * 0.035, h * 0.45]], P.bark, { segs: 5 });
+      b.blob(h * 0.36, tint(P.leafDark, 0.02), { at: [0, h * 0.64, 0], stretch: [1.12, 0.92, 1.12] });
+    });
   });
 }
 
 /** A Muslim grave: a low oblong with a ridge, its long side north to south. `rotY` 0 lies along Z. */
 export function grave(b: Builder, at: Vec3, o: { rotY?: number; color?: number; cloth?: number; s?: number } = {}): void {
-  const s = o.s ?? 1, c = o.color ?? P.limewashOld;
-  b.group({ at, rotY: o.rotY ?? 0 }, () => {
-    b.box(1.0 * s, 0.16, 2.1 * s, c);
-    b.box(0.62 * s, 0.34, 1.7 * s, o.cloth ?? tint(c, 0.03), { at: [0, 0.16, 0] });
-    if (o.cloth) b.box(0.3 * s, 0.1, 1.5 * s, tint(o.cloth, 0.06), { at: [0, 0.5, 0] });
+  return b.lasting(() => {
+    const s = o.s ?? 1, c = o.color ?? P.limewashOld;
+    b.group({ at, rotY: o.rotY ?? 0 }, () => {
+      b.box(1.0 * s, 0.16, 2.1 * s, c);
+      b.box(0.62 * s, 0.34, 1.7 * s, o.cloth ?? tint(c, 0.03), { at: [0, 0.16, 0] });
+      if (o.cloth) b.loose(() => b.box(0.3 * s, 0.1, 1.5 * s, tint(o.cloth!, 0.06), { at: [0, 0.5, 0] }));
+    });
   });
 }
 
@@ -168,8 +172,10 @@ export function pool(b: Builder, w: number, d: number, at: Vec3, color: number, 
 
 /** An oil lamp in a niche: a small flame and its pool of light on the ground at `ground`. */
 export function oilLamp(b: Builder, at: Vec3, r = 3.2, groundY = 0): void {
-  b.box(0.1, 0.16, 0.1, P.windowLit, { at, ...STILL });
-  b.light([at[0], groundY, at[2]], r, 0xffb066);
+  return b.loose(() => {
+    b.box(0.1, 0.16, 0.1, P.windowLit, { at, ...STILL });
+    b.light([at[0], groundY, at[2]], r, 0xffb066);
+  });
 }
 
 /** A flight of steps with a walkable deck on each tread, climbing towards -Z to `h`; its foot is at z1. */

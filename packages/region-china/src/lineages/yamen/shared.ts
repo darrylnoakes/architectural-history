@@ -258,12 +258,15 @@ export function hall(b: Builder, o: HallOpts): HallInfo {
   let roofY = beamTop;
   b.group({ at: o.at }, () => {
     if (o.base > 0) {
-      b.terrace(W + m * 2, D + m * 2, o.base, o.baseColor ?? P.jinshanGranite, {
+      const platform = () => b.terrace(W + m * 2, D + m * 2, o.base, o.baseColor ?? P.jinshanGranite, {
         stairs: o.stairs ?? ['+z'],
         top: o.baseTop ?? tint(o.baseColor ?? P.jinshanGranite, 0.04),
         profile: o.profile,
         balustrade: o.balustrade,
       });
+      // a high terrace is solid ground in the ruin; a low one the builder knows by itself
+      if (o.base > 1.7) b.solid(platform);
+      else platform();
     }
     b.pillars(xs, zs, r, o.colH, T, { at: [0, floor, 0], only: 'perimeter', segs: o.segs ?? 6 });
     const frontZ = zs[zs.length - 1];
@@ -380,27 +383,33 @@ export function plaque(b: Builder, f: Flat, at: V3, facing: Facing, w: number, h
 
 /** A drum on a wooden stand, its face turned to `rotY`: the grievance drum at a yamen gate. */
 export function drum(b: Builder, at: V3, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => b.box(0.1, 1.5, 0.1, P.lacquerRed, { at: [s * 0.55, 0, 0] }));
-    b.box(1.3, 0.1, 0.12, P.lacquerRed, { at: [0, 0.55, 0] });
-    b.log(0.45, 0.6, P.lacquerRed, { at: [0, 0.65, 0], axis: 'z', segs: 10 });
-    b.cyl(0.43, 0.02, P.paperWindow, { at: [0, 1.1, 0.31], rot: [Math.PI / 2, 0, 0], segs: 10 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => b.box(0.1, 1.5, 0.1, P.lacquerRed, { at: [s * 0.55, 0, 0] }));
+      b.box(1.3, 0.1, 0.12, P.lacquerRed, { at: [0, 0.55, 0] });
+      b.log(0.45, 0.6, P.lacquerRed, { at: [0, 0.65, 0], axis: 'z', segs: 10 });
+      b.cyl(0.43, 0.02, P.paperWindow, { at: [0, 1.1, 0.31], rot: [Math.PI / 2, 0, 0], segs: 10 });
+    });
   });
 }
 
 /** A hanging lantern: a lit paper drum under a small dark cap. Pools a little light on the ground. */
 export function lantern(b: Builder, at: V3, r = 0.24, ground = 0): void {
-  b.cyl(r, r * 2.2, P.windowLit, { at, segs: 8 });
-  b.cyl(r * 0.6, 0.08, P.lacquerBlack, { at: [at[0], at[1] + r * 2.2, at[2]], segs: 8 });
-  b.light([at[0], ground, at[2]], 3.2, 0xffb070);
+  return b.loose(() => {
+    b.cyl(r, r * 2.2, P.windowLit, { at, segs: 8 });
+    b.cyl(r * 0.6, 0.08, P.lacquerBlack, { at: [at[0], at[1] + r * 2.2, at[2]], segs: 8 });
+    b.light([at[0], ground, at[2]], 3.2, 0xffb070);
+  });
 }
 
 /** A stone lion (a crouched blob on a plinth), looking along +Z of its frame. */
 export function lion(b: Builder, at: V3, rotY = 0, stone: number = P.jinshanGranite): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.9, 0.7, 1.2, tint(stone, -0.04), {});
-    b.blob(0.42, stone, { at: [0, 1.1, -0.15], stretch: [1, 1.05, 1.25], detail: 0 });
-    b.blob(0.3, stone, { at: [0, 1.6, 0.2], detail: 0 });
+  return b.lasting(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.9, 0.7, 1.2, tint(stone, -0.04), {});
+      b.blob(0.42, stone, { at: [0, 1.1, -0.15], stretch: [1, 1.05, 1.25], detail: 0 });
+      b.blob(0.3, stone, { at: [0, 1.6, 0.2], detail: 0 });
+    });
   });
 }
 
@@ -408,7 +417,7 @@ export function lion(b: Builder, at: V3, rotY = 0, stone: number = P.jinshanGran
 export function flagpole(b: Builder, at: V3, h: number, flag: number = P.sloganRed, base: number = P.concrete): void {
   b.cyl(0.55, 0.4, base, { at, segs: 8 });
   b.cyl(0.07, h, P.steel, { at: [at[0], at[1] + 0.4, at[2]], rTop: 0.04, segs: 6 });
-  b.box(2.1, 1.4, 0.03, flag, { at: [at[0] + 1.08, at[1] + h - 1.2, at[2]], rot: [0, 0.18, 0] });
+  b.loose(() => b.box(2.1, 1.4, 0.03, flag, { at: [at[0] + 1.08, at[1] + h - 1.2, at[2]], rot: [0, 0.18, 0] }));
 }
 
 /** A tree for a courtyard. */

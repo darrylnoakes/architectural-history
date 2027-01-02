@@ -94,7 +94,7 @@ export const stallsInTheRuins: BuildingDef = {
       const inside = i < 6;
       b.box(w, 0.03, d, tint(P.earth, 0.06), { at: [inside ? b.range(-9, 9) : b.range(-11.5, 11.5), inside ? MF : 0.12, inside ? b.range(-7.5, 7.5) : 10.3], rotY: b.range(-0.1, 0.1) });
     }
-    for (let i = 0; i < 10; i++) b.blob(b.range(0.4, 0.8), P.grassDry, { at: [b.range(-11, 11), MF, b.range(-8.8, 8.8)], stretch: [1.4, 0.25, 1], detail: 0 });
+    b.lasting(() => { for (let i = 0; i < 10; i++) b.blob(b.range(0.4, 0.8), P.grassDry, { at: [b.range(-11, 11), MF, b.range(-8.8, 8.8)], stretch: [1.4, 0.25, 1], detail: 0 }); });
 
     b.group({ at: [0, MF, 0] }, () => {
       // fallen drums and a capital reused as a block, beside a butcher's trestle
@@ -133,7 +133,9 @@ export const stallsInTheRuins: BuildingDef = {
         for (const z of [-1.65, 1.65]) b.box(1.6, 1.9, 0.08, P.wattle, { at: [0.8, 0, z] });
         b.box(1.6, 0.85, 0.6, P.oak, { at: [1.0, 0, 0] });
         goods(b, 2.6, [1.0, 0.85, 0], Math.PI / 2, ['pot', 'basket', 'cheese']);
-        for (let i = 0; i < 3; i++) b.blob(0.14, P.oakDark, { at: [0.3, 1.6 + i * 0.05, -1.0 + i * 0.7], stretch: [0.7, 2.0, 0.7], detail: 0 }); // hanging hams
+        b.loose(() => {
+          for (let i = 0; i < 3; i++) b.blob(0.14, P.oakDark, { at: [0.3, 1.6 + i * 0.05, -1.0 + i * 0.7], stretch: [0.7, 2.0, 0.7], detail: 0 }); // hanging hams
+        });
       });
       b.collider(2.2, 3.8, { at: [-11.0 + 0.9, 0, -2.0] });
 
@@ -143,14 +145,14 @@ export const stallsInTheRuins: BuildingDef = {
         b.cyl(0.9, 0.06, P.timberBlack, { at: [0, 2.2, 0], segs: 10 });
         b.panel(0.8, 1.0, P.timberBlack, { at: [0, 0, 1.45], facing: '+z', shape: 'round', depth: 0.1 });
         for (let i = 0; i < 7; i++) b.box(b.range(0.25, 0.6), b.range(0.15, 0.4), b.range(0.2, 0.5), P.marble, { at: [-2.1 + b.range(-0.6, 0.6), 0, 0.9 + b.range(-0.7, 0.7)], rotY: b.range(0, 3) });
-        b.log(0.06, 1.4, P.oak, { at: [1.5, 0, 1.4], rotY: 0.6 });
+        b.loose(() => { b.log(0.06, 1.4, P.oak, { at: [1.5, 0, 1.4], rotY: 0.6 }); });
       });
       b.collider(3.0, 3.0, { at: [8.2, 0, -5.6] });
 
       // the vegetable garden in the north-east corner of the old court, fenced with stakes
       b.group({ at: [6.6, 0, -1.6] }, () => {
         b.box(4.0, 0.06, 2.6, P.soil);
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) b.blob(0.16, P.leaf, { at: [-1.6 + c * 0.64, 0.12, -0.9 + r * 0.6], detail: 0 });
+        b.lasting(() => { for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) b.blob(0.16, P.leaf, { at: [-1.6 + c * 0.64, 0.12, -0.9 + r * 0.6], detail: 0 }); });
         for (let i = 0; i <= 8; i++) b.box(0.05, 0.7, 0.05, P.oak, { at: [-2.0 + i * 0.5, 0, -1.35] });
       });
 

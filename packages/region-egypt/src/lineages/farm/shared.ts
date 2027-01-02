@@ -206,62 +206,64 @@ function flecks(b: Builder, [x0, x1, z0, z1]: Rect, n: number, y: number, size: 
 
 /** One bed under one crop: a flat of colour and low rows. Rows run along the longer side. */
 export function crop(b: Builder, m: Plan, rect: Rect, kind: Crop): void {
-  const [a, c] = m.lim(rect[0], rect[1]), r: Rect = [a, c, rect[2], rect[3]];
-  const seed = Math.abs(Math.round(rect[0] * 7 + rect[2] * 13)) + b.seed;
-  const base: Record<Crop, number> = {
-    emmer: tint(P.wheatStubble, -0.03), barley: mix(P.wheatStubble, P.wheatGreen, 0.3), wheat: P.wheatGreen, flax: mix(P.papyrusGreen, P.floodSilt, 0.25), vines: mix(P.floodSilt, P.earth, 0.8),
-    clover: tint(P.berseemGreen, -0.03), beans: mix(P.leafDark, P.floodSilt, 0.35), melons: mix(P.floodSilt, P.earth, 0.75), greens: mix(P.floodSilt, P.earth, 0.5), cane: mix(P.caneGreen, P.floodSilt, 0.55), maize: mix(P.floodSilt, P.leafDark, 0.4),
-  };
-  const y = 0.045;
-  m.flat([rect], y, base[kind]);
-  const draw = (q: Rect): void => {
-    const g: Rect = [q[0] + 0.12, q[1] - 0.12, q[2] + 0.15, q[3] - 0.15], area = (q[1] - q[0]) * (q[3] - q[2]);
-    /** A close stand: a solid lower half, and shallow rows on top of it. */
-    const stand = (h: number, color: number, step = 1.15): void => {
-      const S = new Soup(), lo = y + h * 0.55;
-      S.box(g[0], g[1], y, lo, g[2], g[3]);
-      S.add(b, tint(color, -0.05));
-      rows(b, g, lo, h * 0.45, step, 1, color, { flat: 0.12, n: 2, rough: 0.35, seed });
+  return b.lasting(() => {
+    const [a, c] = m.lim(rect[0], rect[1]), r: Rect = [a, c, rect[2], rect[3]];
+    const seed = Math.abs(Math.round(rect[0] * 7 + rect[2] * 13)) + b.seed;
+    const base: Record<Crop, number> = {
+      emmer: tint(P.wheatStubble, -0.03), barley: mix(P.wheatStubble, P.wheatGreen, 0.3), wheat: P.wheatGreen, flax: mix(P.papyrusGreen, P.floodSilt, 0.25), vines: mix(P.floodSilt, P.earth, 0.8),
+      clover: tint(P.berseemGreen, -0.03), beans: mix(P.leafDark, P.floodSilt, 0.35), melons: mix(P.floodSilt, P.earth, 0.75), greens: mix(P.floodSilt, P.earth, 0.5), cane: mix(P.caneGreen, P.floodSilt, 0.55), maize: mix(P.floodSilt, P.leafDark, 0.4),
     };
-    if (kind === 'emmer') stand(0.85, P.wheatStubble);
-    else if (kind === 'barley') stand(0.75, mix(P.wheatRipe, P.wheatGreen, 0.35));
-    else if (kind === 'wheat') stand(0.6, tint(P.wheatGreen, -0.02));
-    else if (kind === 'clover') rows(b, g, y, 0.26, 1.5, 0.95, P.berseemGreen, { flat: 0.75 });
-    else if (kind === 'flax') {
-      stand(0.75, P.papyrusGreen);
-      flecks(b, g, Math.round(area * 0.45), 0.62, 0.19, 0x7f9fd6, seed);
-    } else if (kind === 'beans') {
-      rows(b, g, y, 0.55, 1.1, 0.72, P.leafDark, { flat: 0.4, n: 2, rough: 0.2, seed });
-      flecks(b, g, Math.round(area * 0.2), 0.45, 0.13, P.limewashNile, seed);
-    } else if (kind === 'greens') rows(b, g, y, 0.28, 1.0, 0.6, P.leaf, { flat: 0.4 });
-    else if (kind === 'melons') {
-      rows(b, g, y, 0.15, 1.7, 0.75, mix(P.leaf, P.berseemGreen, 0.5), { flat: 0.6 });
-      const S = new Soup(), rnd = mulberry32(seed);
-      for (let i = 0, n = Math.round(area / 4.5); i < n; i++) {
-        const [x, z] = [g[0] + 0.4 + rnd() * (g[1] - g[0] - 0.8), g[2] + 0.4 + rnd() * (g[3] - g[2] - 0.8)], k = 0.24;
-        const o: Pt[] = [[-k, k], [k, k], [k, -k], [-k, -k]];
-        const f = ([p, q]: Pt, v: number, s: number): Vec3 => [x + p * s, v, z + q * s];
-        for (let j = 0; j < 4; j++) S.quad(f(o[j], 0.16, 1), f(o[(j + 1) % 4], 0.16, 1), f(o[(j + 1) % 4], 0.44, 0.72), f(o[j], 0.44, 0.72));
-        S.quad(f(o[0], 0.44, 0.72), f(o[1], 0.44, 0.72), f(o[2], 0.44, 0.72), f(o[3], 0.44, 0.72));
+    const y = 0.045;
+    m.flat([rect], y, base[kind]);
+    const draw = (q: Rect): void => {
+      const g: Rect = [q[0] + 0.12, q[1] - 0.12, q[2] + 0.15, q[3] - 0.15], area = (q[1] - q[0]) * (q[3] - q[2]);
+      /** A close stand: a solid lower half, and shallow rows on top of it. */
+      const stand = (h: number, color: number, step = 1.15): void => {
+        const S = new Soup(), lo = y + h * 0.55;
+        S.box(g[0], g[1], y, lo, g[2], g[3]);
+        S.add(b, tint(color, -0.05));
+        rows(b, g, lo, h * 0.45, step, 1, color, { flat: 0.12, n: 2, rough: 0.35, seed });
+      };
+      if (kind === 'emmer') stand(0.85, P.wheatStubble);
+      else if (kind === 'barley') stand(0.75, mix(P.wheatRipe, P.wheatGreen, 0.35));
+      else if (kind === 'wheat') stand(0.6, tint(P.wheatGreen, -0.02));
+      else if (kind === 'clover') rows(b, g, y, 0.26, 1.5, 0.95, P.berseemGreen, { flat: 0.75 });
+      else if (kind === 'flax') {
+        stand(0.75, P.papyrusGreen);
+        flecks(b, g, Math.round(area * 0.45), 0.62, 0.19, 0x7f9fd6, seed);
+      } else if (kind === 'beans') {
+        rows(b, g, y, 0.55, 1.1, 0.72, P.leafDark, { flat: 0.4, n: 2, rough: 0.2, seed });
+        flecks(b, g, Math.round(area * 0.2), 0.45, 0.13, P.limewashNile, seed);
+      } else if (kind === 'greens') rows(b, g, y, 0.28, 1.0, 0.6, P.leaf, { flat: 0.4 });
+      else if (kind === 'melons') {
+        rows(b, g, y, 0.15, 1.7, 0.75, mix(P.leaf, P.berseemGreen, 0.5), { flat: 0.6 });
+        const S = new Soup(), rnd = mulberry32(seed);
+        for (let i = 0, n = Math.round(area / 4.5); i < n; i++) {
+          const [x, z] = [g[0] + 0.4 + rnd() * (g[1] - g[0] - 0.8), g[2] + 0.4 + rnd() * (g[3] - g[2] - 0.8)], k = 0.24;
+          const o: Pt[] = [[-k, k], [k, k], [k, -k], [-k, -k]];
+          const f = ([p, q]: Pt, v: number, s: number): Vec3 => [x + p * s, v, z + q * s];
+          for (let j = 0; j < 4; j++) S.quad(f(o[j], 0.16, 1), f(o[(j + 1) % 4], 0.16, 1), f(o[(j + 1) % 4], 0.44, 0.72), f(o[j], 0.44, 0.72));
+          S.quad(f(o[0], 0.44, 0.72), f(o[1], 0.44, 0.72), f(o[2], 0.44, 0.72), f(o[3], 0.44, 0.72));
+        }
+        S.add(b, 0x9db465);
+      } else if (kind === 'vines') {
+        rows(b, g, y + 0.35, 0.85, 2.0, 0.42, P.leaf, { flat: 0.55, n: 2, rough: 0.3, seed });
+        const S = new Soup(), n = Math.max(1, Math.round((g[1] - g[0]) / 2.0)), pitch = (g[1] - g[0]) / n;
+        for (let i = 0; i < n; i++) for (const t of [0.04, 0.5, 0.96]) { const x = g[0] + pitch * (i + 0.5), z = g[2] + (g[3] - g[2]) * t; S.quad([x - 0.05, 0, z], [x + 0.05, 0, z], [x + 0.05, 1.35, z], [x - 0.05, 1.35, z]).quad([x, 0, z - 0.05], [x, 0, z + 0.05], [x, 1.35, z + 0.05], [x, 1.35, z - 0.05]); }
+        S.add(b, P.palmLog);
+      } else if (kind === 'maize') {
+        rows(b, g, y, 1.75, 1.25, 0.7, tint(P.leaf, -0.04), { flat: 0.3, n: Math.max(2, Math.round((g[3] - g[2]) / 3)), rough: 0.3, seed, weave: 0.03 });
+        flecks(b, g, Math.round(area * 0.45), 1.6, 0.13, P.wheatRipe, seed);
+      } else {
+        // cane: a stand of jointed stalks, higher than a man can reach, under a ragged crest of leaves
+        const n = Math.max(2, Math.round((g[3] - g[2]) / 3.6));
+        rows(b, g, y, 1.05, 1.8, 0.94, mix(P.caneGreen, P.bamboo, 0.5), { flat: 0.92 });
+        rows(b, g, 0.75, 2.45, 1.45, 1.12, P.caneGreen, { flat: 0.2, n, rough: 0.55, seed, weave: -0.035 });
       }
-      S.add(b, 0x9db465);
-    } else if (kind === 'vines') {
-      rows(b, g, y + 0.35, 0.85, 2.0, 0.42, P.leaf, { flat: 0.55, n: 2, rough: 0.3, seed });
-      const S = new Soup(), n = Math.max(1, Math.round((g[1] - g[0]) / 2.0)), pitch = (g[1] - g[0]) / n;
-      for (let i = 0; i < n; i++) for (const t of [0.04, 0.5, 0.96]) { const x = g[0] + pitch * (i + 0.5), z = g[2] + (g[3] - g[2]) * t; S.quad([x - 0.05, 0, z], [x + 0.05, 0, z], [x + 0.05, 1.35, z], [x - 0.05, 1.35, z]).quad([x, 0, z - 0.05], [x, 0, z + 0.05], [x, 1.35, z + 0.05], [x, 1.35, z - 0.05]); }
-      S.add(b, P.palmLog);
-    } else if (kind === 'maize') {
-      rows(b, g, y, 1.75, 1.25, 0.7, tint(P.leaf, -0.04), { flat: 0.3, n: Math.max(2, Math.round((g[3] - g[2]) / 3)), rough: 0.3, seed, weave: 0.03 });
-      flecks(b, g, Math.round(area * 0.45), 1.6, 0.13, P.wheatRipe, seed);
-    } else {
-      // cane: a stand of jointed stalks, higher than a man can reach, under a ragged crest of leaves
-      const n = Math.max(2, Math.round((g[3] - g[2]) / 3.6));
-      rows(b, g, y, 1.05, 1.8, 0.94, mix(P.caneGreen, P.bamboo, 0.5), { flat: 0.92 });
-      rows(b, g, 0.75, 2.45, 1.45, 1.12, P.caneGreen, { flat: 0.2, n, rough: 0.55, seed, weave: -0.035 });
-    }
-  };
-  if (c - a > (r[3] - r[2]) * 1.2) b.group({ rotY: Math.PI / 2 }, () => draw([-r[3], -r[2], r[0], r[1]]));
-  else draw(r);
+    };
+    if (c - a > (r[3] - r[2]) * 1.2) b.group({ rotY: Math.PI / 2 }, () => draw([-r[3], -r[2], r[0], r[1]]));
+    else draw(r);
+  });
 }
 
 // ---------------------------------------------------------------- walls and yard
@@ -323,12 +325,16 @@ export function round(b: Builder, m: Plan, x: number, y: number, z: number, r: n
 
 /** A heap: a low cone. */
 export function heap(b: Builder, at: Vec3, r: number, h: number, color: number, segs = 8): void {
-  b.cone(r, h, color, { at, segs, ...Q });
+  return b.loose(() => {
+    b.cone(r, h, color, { at, segs, ...Q });
+  });
 }
 
 /** Sheaves stood together to dry, tied under the ears: about 30 triangles. */
 export function stook(b: Builder, at: Vec3, color: number, h = 1.0): void {
-  b.lathe([[h * 0.36, 0], [h * 0.12, h * 0.62], [h * 0.3, h]], color, { at, segs: 5, ...Q });
+  return b.loose(() => {
+    b.lathe([[h * 0.36, 0], [h * 0.12, h * 0.62], [h * 0.3, h]], color, { at, segs: 5, ...Q });
+  });
 }
 
 /** The tall jar-shaped grain bin of a village house, of mud and chaff, with its lid: about 60 triangles. */
@@ -344,56 +350,64 @@ export function bin(b: Builder, at: Vec3, r: number, h: number, color: number, r
 
 /** Geese, hens or pigeons on the ground: a body, a neck and a tail in eleven triangles each. `size` is the length of the body. */
 export function birds(b: Builder, m: Plan, spots: [number, number, number][], y: number, size: number, color: number): void {
-  const S = new Soup(), k = size;
-  for (const [x0, z0, a] of spots) {
-    const f = (x: number, v: number, z: number): Vec3 => { const [X, , Z] = [x * Math.cos(a) + z * Math.sin(a), 0, -x * Math.sin(a) + z * Math.cos(a)]; return m.p(x0 + X * k, y + v * k, z0 + Z * k); };
-    const l = f(-0.26, 0.5, 0), r = f(0.26, 0.5, 0), t = f(0, 0.62, -0.62), n = f(0, 0.55, 0.45), u = f(0, 0.12, 0), top = f(0, 0.8, 0);
-    S.tri(l, n, top).tri(n, r, top).tri(r, t, top).tri(t, l, top).tri(l, n, u).tri(n, r, u).tri(r, t, u).tri(t, l, u);
-    S.tri(f(-0.07, 0.6, 0.36), f(0.07, 0.6, 0.36), f(0, 1.2, 0.5)).tri(f(0, 1.2, 0.42), f(0, 1.02, 0.46), f(0, 1.05, 0.78));
-  }
-  S.add(b, color);
+  return b.loose(() => {
+    const S = new Soup(), k = size;
+    for (const [x0, z0, a] of spots) {
+      const f = (x: number, v: number, z: number): Vec3 => { const [X, , Z] = [x * Math.cos(a) + z * Math.sin(a), 0, -x * Math.sin(a) + z * Math.cos(a)]; return m.p(x0 + X * k, y + v * k, z0 + Z * k); };
+      const l = f(-0.26, 0.5, 0), r = f(0.26, 0.5, 0), t = f(0, 0.62, -0.62), n = f(0, 0.55, 0.45), u = f(0, 0.12, 0), top = f(0, 0.8, 0);
+      S.tri(l, n, top).tri(n, r, top).tri(r, t, top).tri(t, l, top).tri(l, n, u).tri(n, r, u).tri(r, t, u).tri(t, l, u);
+      S.tri(f(-0.07, 0.6, 0.36), f(0.07, 0.6, 0.36), f(0, 1.2, 0.5)).tri(f(0, 1.2, 0.42), f(0, 1.02, 0.46), f(0, 1.05, 0.78));
+    }
+    S.add(b, color);
+  });
 }
 
 const TYRE = 0x26262a;
 
 /** A tractor, nose toward local +Z, 3.3 m long: about 190 triangles. */
 export function tractor(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    const T = new Soup(), C = new Soup(), H = new Soup();
-    for (const e of [1, -1]) {
-      T.wheel(e * 0.72, 0.68, -0.75, 0.68, 0.34, 10).wheel(e * 0.62, 0.36, 1.25, 0.36, 0.2, 7);
-      C.box(e * 0.72 - 0.2, e * 0.72 + 0.2, 1.36, 1.44, -1.25, -0.2);
-      H.quad([e * 0.9, 0.42, -0.75], [e * 0.9, 0.68, -0.49], [e * 0.9, 0.94, -0.75], [e * 0.9, 0.68, -1.01]);
-      H.quad([e * 0.18 - 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.16, 1.52], [e * 0.18 - 0.08, 1.16, 1.52]);
-    }
-    T.box(-0.28, 0.28, 0.45, 0.85, -1.0, 1.4).box(0.16, 0.22, 1.3, 2.05, 0.7, 0.76).quad([-0.22, 1.36, -0.12], [0.22, 1.36, -0.12], [0.22, 1.5, 0.14], [-0.22, 1.5, 0.14]);
-    T.add(b, TYRE);
-    C.box(-0.3, 0.3, 0.82, 1.32, 0.15, 1.5).box(-0.26, 0.26, 1.05, 1.5, -1.08, -0.62);
-    C.add(b, color);
-    H.add(b, 0xd9d3bd);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const T = new Soup(), C = new Soup(), H = new Soup();
+      for (const e of [1, -1]) {
+        T.wheel(e * 0.72, 0.68, -0.75, 0.68, 0.34, 10).wheel(e * 0.62, 0.36, 1.25, 0.36, 0.2, 7);
+        C.box(e * 0.72 - 0.2, e * 0.72 + 0.2, 1.36, 1.44, -1.25, -0.2);
+        H.quad([e * 0.9, 0.42, -0.75], [e * 0.9, 0.68, -0.49], [e * 0.9, 0.94, -0.75], [e * 0.9, 0.68, -1.01]);
+        H.quad([e * 0.18 - 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.16, 1.52], [e * 0.18 - 0.08, 1.16, 1.52]);
+      }
+      T.box(-0.28, 0.28, 0.45, 0.85, -1.0, 1.4).box(0.16, 0.22, 1.3, 2.05, 0.7, 0.76).quad([-0.22, 1.36, -0.12], [0.22, 1.36, -0.12], [0.22, 1.5, 0.14], [-0.22, 1.5, 0.14]);
+      T.add(b, TYRE);
+      C.box(-0.3, 0.3, 0.82, 1.32, 0.15, 1.5).box(-0.26, 0.26, 1.05, 1.5, -1.08, -0.62);
+      C.add(b, color);
+      H.add(b, 0xd9d3bd);
+    });
   });
 }
 
 /** Cut cane lying in a pile along local Z between two heights: a rough prism, its butts paler. */
 export function canePile(b: Builder, at: Vec3, rotY: number, w: number, len: number, h: number): void {
-  b.group({ at, rotY }, () => {
-    const S = new Soup(), C = new Soup(), pr: Pt[] = [[-w / 2, 0], [-w * 0.52, h * 0.6], [-w * 0.22, h], [w * 0.24, h * 0.94], [w * 0.52, h * 0.55], [w / 2, 0]];
-    for (let i = 0; i < 5; i++) { const [p, q] = [pr[i], pr[i + 1]]; S.quad([p[0], p[1], len / 2], [q[0], q[1], len / 2 + 0.1], [q[0], q[1], -len / 2 - 0.15], [p[0], p[1], -len / 2]); }
-    for (const e of [1, -1]) for (let i = 1; i < 5; i++) C.tri([pr[0][0], pr[0][1], (e * len) / 2], [pr[i][0], pr[i][1], e * (len / 2 + 0.05)], [pr[i + 1][0], pr[i + 1][1], e * (len / 2 + 0.05)]);
-    S.add(b, mix(P.caneGreen, P.bamboo, 0.65));
-    C.add(b, tint(P.bamboo, 0.12));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const S = new Soup(), C = new Soup(), pr: Pt[] = [[-w / 2, 0], [-w * 0.52, h * 0.6], [-w * 0.22, h], [w * 0.24, h * 0.94], [w * 0.52, h * 0.55], [w / 2, 0]];
+      for (let i = 0; i < 5; i++) { const [p, q] = [pr[i], pr[i + 1]]; S.quad([p[0], p[1], len / 2], [q[0], q[1], len / 2 + 0.1], [q[0], q[1], -len / 2 - 0.15], [p[0], p[1], -len / 2]); }
+      for (const e of [1, -1]) for (let i = 1; i < 5; i++) C.tri([pr[0][0], pr[0][1], (e * len) / 2], [pr[i][0], pr[i][1], e * (len / 2 + 0.05)], [pr[i + 1][0], pr[i + 1][1], e * (len / 2 + 0.05)]);
+      S.add(b, mix(P.caneGreen, P.bamboo, 0.65));
+      C.add(b, tint(P.bamboo, 0.12));
+    });
   });
 }
 
 /** Sacks in a stack, laid like bricks: ten triangles a sack. */
 export function sacks(b: Builder, m: Plan, x: number, z: number, y: number, cols: number, tiers: number, color: number): void {
-  const S = new Soup(), D = new Soup();
-  for (let j = 0; j < tiers; j++) for (let i = 0; i < cols - (j % 2); i++) {
-    const X = m.s * (x + (i + (j % 2) * 0.5) * 0.78), Y = y + j * 0.26;
-    ((i + j) % 3 ? S : D).box(X - 0.36, X + 0.36, Y, Y + 0.24, z - 0.27, z + 0.27);
-  }
-  S.add(b, color);
-  D.add(b, tint(color, -0.06));
+  return b.loose(() => {
+    const S = new Soup(), D = new Soup();
+    for (let j = 0; j < tiers; j++) for (let i = 0; i < cols - (j % 2); i++) {
+      const X = m.s * (x + (i + (j % 2) * 0.5) * 0.78), Y = y + j * 0.26;
+      ((i + j) % 3 ? S : D).box(X - 0.36, X + 0.36, Y, Y + 0.24, z - 0.27, z + 0.27);
+    }
+    S.add(b, color);
+    D.add(b, tint(color, -0.06));
+  });
 }
 
 /**

@@ -165,10 +165,12 @@ export function flagpole(b: Builder, at: Vec3, h: number, rotY = 0): void {
     const fw = h * 0.16;
     const fh = fw * 0.53;
     const y0 = h - fh - 0.15;
-    for (let i = 0; i < 7; i++) {
-      b.box(fw, fh / 7, 0.04, i % 2 ? P.white : tint(P.postRed, -0.05), { at: [fw / 2 + 0.08, y0 + (i * fh) / 7, 0], jitter: false });
-    }
-    b.box(fw * 0.4, fh * 0.54, 0.06, P.doorBlue, { at: [fw * 0.2 + 0.08, y0 + fh * 0.46, 0], jitter: false });
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) {
+        b.box(fw, fh / 7, 0.04, i % 2 ? P.white : tint(P.postRed, -0.05), { at: [fw / 2 + 0.08, y0 + (i * fh) / 7, 0], jitter: false });
+      }
+      b.box(fw * 0.4, fh * 0.54, 0.06, P.doorBlue, { at: [fw * 0.2 + 0.08, y0 + fh * 0.46, 0], jitter: false });
+    });
   });
 }
 

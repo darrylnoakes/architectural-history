@@ -68,8 +68,8 @@ export const mayorsHall: BuildingDef = {
     mudBlock(b, 12.6, X - 0.6, -5.6, 14.2, 2.8, mud, { logs: false });
     const dz = [-3.2, 0.8, 4.8, 8.8, 12.2];
     panes(b, dz.map((z) => ({ x: 12.6, y: 0, z, w: 0.95, h: 1.9, f: '-x' as const })), P.cedarMast, { out: 0.06 });
-    boxes(b, [[11.4, 2.45, 4.3, 2.8, 0.13, 19]], P.reedMat);
-    posts(b, [-4.6, 0, 4.4, 8.8, 13.2].map((z) => ({ at: [10.2, 0, z] as Vec3, r: 0.1, h: 2.45 })), P.palmLog, 5);
+    b.loose(() => boxes(b, [[11.4, 2.45, 4.3, 2.8, 0.13, 19]], P.reedMat));
+    b.loose(() => posts(b, [-4.6, 0, 4.4, 8.8, 13.2].map((z) => ({ at: [10.2, 0, z] as Vec3, r: 0.1, h: 2.45 })), P.palmLog, 5));
     jars(b, [[13.6, 3.05, 11.6], [14.4, 3.05, 12.2]], { r: 0.24, h: 0.7 });
     mat(b, [16, 3.05, 2], 3.2, 4.4, P.wheatStubble, 0.06);
 
@@ -77,9 +77,11 @@ export const mayorsHall: BuildingDef = {
     for (const z of [6.4, 10.4]) {
       boxes(b, [[-1.6, 0, z, 5.4, 0.5, 0.9]], tint(mud, 0.04));
       b.collider(5.4, 0.9, { at: [-1.6, 0, z] });
-      for (let i = 0; i < 4; i++) b.blob(0.32, tint(P.linenSail, -0.08), { at: [-3.6 + i * 0.75, 0.7, z], stretch: [1, 0.9, 0.9], detail: 0, jitter: false });
-      boxes(b, [[0.1, 0.5, z, 0.7, 0.4, 0.45], [0.8, 0.5, z, 0.4, 0.3, 0.4]], P.cedarMast);
-      boxes(b, [[-2.6, 0, z + 1.2, 1.1, 0.04, 0.9], [-0.6, 0, z + 1.2, 1.1, 0.04, 0.9]], P.reedMat);
+      b.loose(() => {
+        for (let i = 0; i < 4; i++) b.blob(0.32, tint(P.linenSail, -0.08), { at: [-3.6 + i * 0.75, 0.7, z], stretch: [1, 0.9, 0.9], detail: 0, jitter: false });
+      });
+      b.loose(() => boxes(b, [[0.1, 0.5, z, 0.7, 0.4, 0.45], [0.8, 0.5, z, 0.4, 0.3, 0.4]], P.cedarMast));
+      b.loose(() => boxes(b, [[-2.6, 0, z + 1.2, 1.1, 0.04, 0.9], [-0.6, 0, z + 1.2, 1.1, 0.04, 0.9]], P.reedMat));
     }
     donkey(b, [5.2, 0, 13.4], 2.6, { panniers: true });
     donkey(b, [6.6, 0, 11.6], 2.2, { panniers: true });
@@ -109,8 +111,10 @@ export const mayorsHall: BuildingDef = {
       for (const z of zs) cols.push([CX, HH - 0.12, z, HX1 - HX0 - 1.4, 0.24, 0.26]);
       boxes(b, cols, P.palmLog);
       b.box(3.2, 0.32, 1.7, white, { at: [CX, 0.05, HZ0 + 1.6], jitter: false });
-      boxes(b, [[CX, 0.37, HZ0 + 1.6, 0.62, 0.45, 0.6], [CX, 0.82, HZ0 + 1.34, 0.62, 0.6, 0.08]], P.cedarMast);
-      if (!late) boxes(b, [[CX - 2.2, 0.06, -12.8, 1.4, 0.04, 1.0], [CX + 2.2, 0.06, -12.8, 1.4, 0.04, 1.0], [CX, 0.06, -10, 1.4, 0.04, 1.0]], P.reedMat);
+      b.loose(() => boxes(b, [[CX, 0.37, HZ0 + 1.6, 0.62, 0.45, 0.6], [CX, 0.82, HZ0 + 1.34, 0.62, 0.6, 0.08]], P.cedarMast));
+      b.loose(() => {
+        if (!late) boxes(b, [[CX - 2.2, 0.06, -12.8, 1.4, 0.04, 1.0], [CX + 2.2, 0.06, -12.8, 1.4, 0.04, 1.0], [CX, 0.06, -10, 1.4, 0.04, 1.0]], P.reedMat);
+      });
       panes(b, [{ x: CX, y: 0.06, z: zf - 0.7, w: 1.35, h: 2.6, f: '-z' }], DARK);
     }
     const lean = 0.025 * 4.5;
@@ -153,8 +157,10 @@ export const mayorsHall: BuildingDef = {
         boxes(b, [[CX + 0.4, 4.9, z - 0.1, 3.4, 0.16, 1.1]], P.palmLog);
         b.collider(1.3, 5.6, { at: [CX + 0.4, 0, z + 1.8] });
       }
-      for (let i = 0; i < 5; i++) b.blob(0.36, tint(P.linenSail, -0.08), { at: [-2.3 + (i % 3) * 0.7, 0.3, 1.0 + Math.floor(i / 3) * 0.7], stretch: [1, 0.95, 0.9], detail: 0, jitter: false });
-      b.lathe([[1.5, 0], [0.7, 0.45], [0, 0.75]], P.wheatRipe, { at: [-10.6, 0, 7.4], segs: 9, jitter: false });
+      b.loose(() => {
+        for (let i = 0; i < 5; i++) b.blob(0.36, tint(P.linenSail, -0.08), { at: [-2.3 + (i % 3) * 0.7, 0.3, 1.0 + Math.floor(i / 3) * 0.7], stretch: [1, 0.95, 0.9], detail: 0, jitter: false });
+      });
+      b.loose(() => b.lathe([[1.5, 0], [0.7, 0.45], [0, 0.75]], P.wheatRipe, { at: [-10.6, 0, 7.4], segs: 9, jitter: false }));
     }
   },
 };

@@ -147,41 +147,47 @@ export function longGable(b: Builder, x0: number, x1: number, z: number, d: numb
 
 /** Washing on a pole from p0 to p1. Always draws the same amount from `b.rand`, so later pieces do not shift. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n: number, cols: number[] = [P.white, P.shikkuiAged, P.norenIndigo, P.pinkWash, P.totanBlue, P.cream]): void {
-  b.beam(p0, p1, 0.04, 0.04, P.reed, { jitter: false });
-  const l = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]);
-  const ux = (p1[0] - p0[0]) / l;
-  const uz = (p1[2] - p0[2]) / l;
-  const by = new Map<number, number[]>();
-  for (let i = 0; i < n; i++) {
-    const t = ((i + 0.6) / (n + 0.2)) * l;
-    const w = Math.min(0.75, (l / n) * 0.8) * b.range(0.65, 1);
-    const h = b.range(0.5, 0.9);
-    const c = b.pick(cols);
-    const x = p0[0] + ux * t, y = p0[1], z = p0[2] + uz * t;
-    const out = by.get(c) ?? [];
-    by.set(c, out);
-    quad(out, [x - (ux * w) / 2, y - h, z - (uz * w) / 2], [x + (ux * w) / 2, y - h, z + (uz * w) / 2], [x + (ux * w) / 2, y, z + (uz * w) / 2], [x - (ux * w) / 2, y, z - (uz * w) / 2]);
-  }
-  for (const [c, pos] of by) soup(b, pos, c);
+  return b.loose(() => {
+    b.beam(p0, p1, 0.04, 0.04, P.reed, { jitter: false });
+    const l = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]);
+    const ux = (p1[0] - p0[0]) / l;
+    const uz = (p1[2] - p0[2]) / l;
+    const by = new Map<number, number[]>();
+    for (let i = 0; i < n; i++) {
+      const t = ((i + 0.6) / (n + 0.2)) * l;
+      const w = Math.min(0.75, (l / n) * 0.8) * b.range(0.65, 1);
+      const h = b.range(0.5, 0.9);
+      const c = b.pick(cols);
+      const x = p0[0] + ux * t, y = p0[1], z = p0[2] + uz * t;
+      const out = by.get(c) ?? [];
+      by.set(c, out);
+      quad(out, [x - (ux * w) / 2, y - h, z - (uz * w) / 2], [x + (ux * w) / 2, y - h, z + (uz * w) / 2], [x + (ux * w) / 2, y, z + (uz * w) / 2], [x - (ux * w) / 2, y, z - (uz * w) / 2]);
+    }
+    for (const [c, pos] of by) soup(b, pos, c);
+  });
 }
 
 /** A bicycle about 1.8 m long, along local +X, its wheels eight-sided rims. About 110 triangles. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    const q = { jitter: false as const };
-    for (const x of [-0.55, 0.55]) b.cyl(0.33, 0.035, P.cladGrey, { at: [x, 0.33, -0.018], rot: [Math.PI / 2, 0, 0], segs: 7, ...q });
-    b.beam([-0.55, 0.36, 0], [-0.08, 0.8, 0], 0.04, 0.04, color, q);
-    b.beam([-0.08, 0.5, 0], [0.45, 0.82, 0], 0.05, 0.05, color, q);
-    b.beam([0.42, 0.98, 0], [0.55, 0.33, 0], 0.04, 0.04, color, q);
-    b.box(0.24, 0.06, 0.12, P.black, { at: [-0.12, 0.84, 0], ...q });
-    b.box(0.06, 0.04, 0.5, P.steel, { at: [0.42, 0.98, 0], ...q });
-    b.box(0.26, 0.2, 0.32, P.steel, { at: [0.72, 0.72, 0], ...q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const q = { jitter: false as const };
+      for (const x of [-0.55, 0.55]) b.cyl(0.33, 0.035, P.cladGrey, { at: [x, 0.33, -0.018], rot: [Math.PI / 2, 0, 0], segs: 7, ...q });
+      b.beam([-0.55, 0.36, 0], [-0.08, 0.8, 0], 0.04, 0.04, color, q);
+      b.beam([-0.08, 0.5, 0], [0.45, 0.82, 0], 0.05, 0.05, color, q);
+      b.beam([0.42, 0.98, 0], [0.55, 0.33, 0], 0.04, 0.04, color, q);
+      b.box(0.24, 0.06, 0.12, P.black, { at: [-0.12, 0.84, 0], ...q });
+      b.box(0.06, 0.04, 0.5, P.steel, { at: [0.42, 0.98, 0], ...q });
+      b.box(0.26, 0.2, 0.32, P.steel, { at: [0.72, 0.72, 0], ...q });
+    });
   });
 }
 
 /** Tall grey bottles of propane against a wall, in a pair, at [x, y, z] each. */
 export function gasBottles(b: Builder, list: Vec3[]): void {
-  for (const [x, y, z] of list) b.cyl(0.17, 1.15, P.sidingGrey, { at: [x, y, z], segs: 6, jitter: false });
+  return b.loose(() => {
+    for (const [x, y, z] of list) b.cyl(0.17, 1.15, P.sidingGrey, { at: [x, y, z], segs: 6, jitter: false });
+  });
 }
 
 /** A large painted numeral on a wall, `h` high, as its strokes. */
@@ -200,14 +206,18 @@ export function numeral(b: Builder, n: number, h: number, color: number, at: Vec
 
 /** Rows of vegetables: a dark bed with low ridges of leaf. */
 export function vegetables(b: Builder, x0: number, x1: number, z0: number, z1: number, rows: number): void {
-  patch(b, x0, x1, z0, z1, P.soil, 0.06);
-  const list: BoxSpec[] = [];
-  for (let i = 0; i < rows; i++) list.push([(x0 + x1) / 2, 0.04, z0 + ((i + 0.5) * (z1 - z0)) / rows, x1 - x0 - 0.4, 0.22, 0.3]);
-  boxes(b, list.filter((_, i) => i % 2 === 0), P.leaf);
-  boxes(b, list.filter((_, i) => i % 2 === 1), P.paddyGreen);
+  return b.lasting(() => {
+    patch(b, x0, x1, z0, z1, P.soil, 0.06);
+    const list: BoxSpec[] = [];
+    for (let i = 0; i < rows; i++) list.push([(x0 + x1) / 2, 0.04, z0 + ((i + 0.5) * (z1 - z0)) / rows, x1 - x0 - 0.4, 0.22, 0.3]);
+    boxes(b, list.filter((_, i) => i % 2 === 0), P.leaf);
+    boxes(b, list.filter((_, i) => i % 2 === 1), P.paddyGreen);
+  });
 }
 
 /** A clipped hedge along X or Z between two points. */
 export function hedge(b: Builder, x0: number, z0: number, x1: number, z1: number, h = 1.3, t = 0.6): void {
-  b.box(Math.max(t, Math.abs(x1 - x0)), h, Math.max(t, Math.abs(z1 - z0)), P.hedge, { at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], jitter: false });
+  return b.lasting(() => {
+    b.box(Math.max(t, Math.abs(x1 - x0)), h, Math.max(t, Math.abs(z1 - z0)), P.hedge, { at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], jitter: false });
+  });
 }

@@ -73,19 +73,23 @@ export const galloRomanHouse: BuildingDef = {
     b.box(ow - 1.2, 0.95, 0.6, sill, { at: [xc + 0.6, 0, zF + 0.1] }); // masonry counter
     b.box(ow - 1.1, 0.08, 0.7, P.limestone, { at: [xc + 0.6, 0.95, zF + 0.1], jitter: false });
     // jars sunk in the counter and wares on it
-    for (let i = 0; i < 3; i++) b.cyl(0.18, 0.06, P.timberBlack, { at: [xc - 0.6 + i * 1.0, 1.0, zF + 0.1], segs: 8, jitter: false });
-    b.cyl(0.14, 0.3, P.terracotta, { at: [xc + 2.2, 1.03, zF + 0.1], rTop: 0.08, segs: 8 });
-    b.cyl(0.12, 0.2, tint(P.terracotta, -0.1), { at: [xc + 2.5, 1.03, zF + 0.05], segs: 8 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.cyl(0.18, 0.06, P.timberBlack, { at: [xc - 0.6 + i * 1.0, 1.0, zF + 0.1], segs: 8, jitter: false });
+      b.cyl(0.14, 0.3, P.terracotta, { at: [xc + 2.2, 1.03, zF + 0.1], rTop: 0.08, segs: 8 });
+      b.cyl(0.12, 0.2, tint(P.terracotta, -0.1), { at: [xc + 2.5, 1.03, zF + 0.05], segs: 8 });
+    });
     // amphorae leaning by the door
-    for (let i = 0; i < 3; i++) {
-      b.group({ at: [xc - W / 2 + 0.5 + i * 0.45, 0, zF + 0.5], rot: [0.12, 0, 0] }, () => {
-        b.cyl(0.07, 0.25, P.terracotta, { rTop: 0.2, segs: 7 });
-        b.cyl(0.2, 0.55, P.terracotta, { at: [0, 0.25, 0], rTop: 0.09, segs: 7 });
-        b.cyl(0.06, 0.25, P.terracotta, { at: [0, 0.8, 0], segs: 6 });
-      });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) {
+        b.group({ at: [xc - W / 2 + 0.5 + i * 0.45, 0, zF + 0.5], rot: [0.12, 0, 0] }, () => {
+          b.cyl(0.07, 0.25, P.terracotta, { rTop: 0.2, segs: 7 });
+          b.cyl(0.2, 0.55, P.terracotta, { at: [0, 0.25, 0], rTop: 0.09, segs: 7 });
+          b.cyl(0.06, 0.25, P.terracotta, { at: [0, 0.8, 0], segs: 6 });
+        });
+      }
+    });
     // shutter boards stacked against the wall
-    for (let i = 0; i < 3; i++) b.box(0.6, 2.4, 0.05, P.oak, { at: [xc + W / 2 - 0.75 + i * 0.06, 0, zF + 0.25 + i * 0.06], rot: [-0.08, 0, 0] });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.box(0.6, 2.4, 0.05, P.oak, { at: [xc + W / 2 - 0.75 + i * 0.06, 0, zF + 0.25 + i * 0.06], rot: [-0.08, 0, 0] }); });
     // loft window in the gable, a red band at the foot of the plaster
     b.window(0.9, 0.7, { at: [xc, 3.1, zF + 0.0], facing: '+z', frame: P.oak, glass: P.timberBlack });
     b.box(W - 0.05, 0.22, 0.04, P.intonacoRed, { at: [xc, 2.98, zF - 0.03], jitter: false });

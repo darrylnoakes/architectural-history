@@ -133,17 +133,21 @@ export const silkMill: BuildingDef = {
     b.cyl(1.2, 27, brick, { at: [cx, 3.4, cz], rTop: 0.8, segs: 12 });
     b.cyl(1.05, 1.0, tint(brick, -0.15), { at: [cx, 29.6, cz], rTop: 1.0, segs: 12 });
     // coal for the boilers
-    b.cone(2.4, 1.6, 0x2a2a2c, { at: [ex + 1.0, 0, ez + ED / 2 + 3.0], segs: 7 });
+    b.loose(() => {
+      b.cone(2.4, 1.6, 0x2a2a2c, { at: [ex + 1.0, 0, ez + ED / 2 + 3.0], segs: 7 });
+    });
 
     // ---- the siding along the street, a boxcar, a loading platform; a fence on the other side
     track(b, -20, 20, 9.8);
     b.box(10, 1.2, 2.4, tint(P.oak, -0.05), { at: [-3.0 + 9, 0, 7.4] });
-    b.group({ at: [-11.0, 0.3, 9.8] }, () => {
-      b.box(11.0, 0.5, 2.6, P.timberBlack, { at: [0, 0.6, 0] });
-      b.box(11.0, 3.0, 2.8, P.barnRed, { at: [0, 1.1, 0] });
-      b.box(11.2, 0.2, 3.0, tint(P.barnRed, -0.1), { at: [0, 4.1, 0] });
-      b.panel(1.8, 2.4, tint(P.barnRed, -0.06), { at: [0, 1.3, 1.4], facing: '+z' });
-      for (const x of [-4.0, 4.0]) b.sym((s) => b.log(0.42, 0.15, P.timberBlack, { at: [x, -0.3, s * 0.75], axis: 'x', segs: 8 }));
+    b.loose(() => {
+      b.group({ at: [-11.0, 0.3, 9.8] }, () => {
+        b.box(11.0, 0.5, 2.6, P.timberBlack, { at: [0, 0.6, 0] });
+        b.box(11.0, 3.0, 2.8, P.barnRed, { at: [0, 1.1, 0] });
+        b.box(11.2, 0.2, 3.0, tint(P.barnRed, -0.1), { at: [0, 4.1, 0] });
+        b.panel(1.8, 2.4, tint(P.barnRed, -0.06), { at: [0, 1.3, 1.4], facing: '+z' });
+        for (const x of [-4.0, 4.0]) b.sym((s) => b.log(0.42, 0.15, P.timberBlack, { at: [x, -0.3, s * 0.75], axis: 'x', segs: 8 }));
+      });
     });
     railFence(b, -19.5, 19.5, -12.6, P.castIron);
     b.tree(8, { at: [-17.5, 0, -9.0], kind: 'round' });

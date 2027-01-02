@@ -14,7 +14,9 @@ type Trade = 'potter' | 'bronze' | 'baker' | 'weaver';
 
 /** A pot: a little lathe, cheap. */
 function pot(b: Builder, x: number, y: number, z: number, s: number, color: number): void {
-  b.lathe([[0.01, 0], [0.12 * s, 0.02], [0.17 * s, 0.14 * s], [0.12 * s, 0.28 * s], [0.08 * s, 0.32 * s], [0.1 * s, 0.35 * s]], color, { at: [x, y, z], segs: 6 });
+  return b.loose(() => {
+    b.lathe([[0.01, 0], [0.12 * s, 0.02], [0.17 * s, 0.14 * s], [0.12 * s, 0.28 * s], [0.08 * s, 0.32 * s], [0.1 * s, 0.35 * s]], color, { at: [x, y, z], segs: 6 });
+  });
 }
 
 /** A round updraught pottery kiln of clay and brick, with its stoke-hole facing `turn`. */
@@ -108,32 +110,42 @@ export const artisansRow: BuildingDef = {
         kiln(b, x + 0.2, -6.4, Math.PI / 2 + 0.2);
         // a stack of pots waiting to be fired, and a drying rack
         for (let k = 0; k < 6; k++) pot(b, x + 2.0 + (k % 3) * 0.45, k < 3 ? 0 : 0.35, -6.3 + (k % 2) * 0.1, 1.0, mix(P.cob, P.romanTile, 0.3));
-        b.box(2.0, 0.08, 0.5, oak, { at: [x - 2.0, 0.9, -5.4] });
+        b.loose(() => { b.box(2.0, 0.08, 0.5, oak, { at: [x - 2.0, 0.9, -5.4] }); });
         for (let k = 0; k < 4; k++) pot(b, x - 2.7 + k * 0.45, 0.98, -5.4, 0.9, mix(P.cob, P.romanTile, 0.2));
       } else if (trade === 'bronze') {
         // brooches and pans on the counter, a small furnace and bellows in the yard
-        for (let k = 0; k < 3; k++) b.cyl(0.18, 0.06, P.bronze, { at: [x - 1.6 + k * 0.7, 0.85, cz], segs: 8 });
+        b.loose(() => { for (let k = 0; k < 3; k++) b.cyl(0.18, 0.06, P.bronze, { at: [x - 1.6 + k * 0.7, 0.85, cz], segs: 8 }); });
         b.box(1.2, 0.8, 1.0, P.rubble, { at: [x - 0.8, 0, -6.2] });
         b.cyl(0.32, 0.1, P.timberBlack, { at: [x - 0.8, 0.8, -6.2], segs: 8 });
-        b.cyl(0.13, 0.18, P.brickOrange, { at: [x - 0.8, 0.85, -6.2], segs: 6 }); // the crucible in the coals
-        b.blob(0.35, P.oakDark, { at: [x + 0.1, 0.55, -6.2], stretch: [1.3, 0.5, 0.9], detail: 0 }); // bellows
+        b.loose(() => {
+          b.cyl(0.13, 0.18, P.brickOrange, { at: [x - 0.8, 0.85, -6.2], segs: 6 }); // the crucible in the coals
+        });
+        b.loose(() => {
+          b.blob(0.35, P.oakDark, { at: [x + 0.1, 0.55, -6.2], stretch: [1.3, 0.5, 0.9], detail: 0 }); // bellows
+        });
         heap(b, x + 1.7, -6.5, 0.6, P.timberBlack); // charcoal
       } else if (trade === 'baker') {
-        for (let k = 0; k < 6; k++) b.sphere(0.14, P.ochreWash, { at: [x - 1.8 + k * 0.5, 0.92, cz], segs: 6 });
+        b.loose(() => { for (let k = 0; k < 6; k++) b.sphere(0.14, P.ochreWash, { at: [x - 1.8 + k * 0.5, 0.92, cz], segs: 6 }); });
         oven(b, x, -6.2, 0);
         // a rotary quern on a block
         b.box(0.7, 0.6, 0.7, stone, { at: [x + 2.0, 0, -5.4] });
-        b.cyl(0.32, 0.16, P.granite, { at: [x + 2.0, 0.6, -5.4], segs: 8 });
-        b.cyl(0.3, 0.16, P.granite, { at: [x + 2.0, 0.76, -5.4], segs: 8 });
+        b.loose(() => {
+          b.cyl(0.32, 0.16, P.granite, { at: [x + 2.0, 0.6, -5.4], segs: 8 });
+          b.cyl(0.3, 0.16, P.granite, { at: [x + 2.0, 0.76, -5.4], segs: 8 });
+        });
       } else {
         // a weaver: lengths of cloth on the counter, a warp-weighted loom in the yard under a lean-to
-        for (let k = 0; k < 3; k++) b.box(0.9, 0.12, 0.4, b.pick([P.limewash, P.ochreWash, P.voletBleu, P.terracottaPainted]), { at: [x - 1.6 + k * 1.0, 0.85, cz] });
-        b.group({ at: [x - 0.6, 0, -5.4] }, () => {
-          b.beam([-0.9, 0, -0.3], [-0.9, 2.1, 0], 0.08, 0.08, oak);
-          b.beam([0.9, 0, -0.3], [0.9, 2.1, 0], 0.08, 0.08, oak);
-          b.box(2.0, 0.08, 0.08, oak, { at: [0, 2.05, 0] });
-          b.box(1.6, 1.6, 0.02, P.limewash, { at: [0, 0.4, -0.12], rot: [-0.14, 0, 0] });
-          for (let k = 0; k < 8; k++) b.cyl(0.06, 0.1, P.cob, { at: [-0.7 + k * 0.2, 0.25, -0.33], segs: 5 }); // loom weights
+        b.loose(() => {
+          for (let k = 0; k < 3; k++) b.box(0.9, 0.12, 0.4, b.pick([P.limewash, P.ochreWash, P.voletBleu, P.terracottaPainted]), { at: [x - 1.6 + k * 1.0, 0.85, cz] });
+        });
+        b.loose(() => {
+          b.group({ at: [x - 0.6, 0, -5.4] }, () => {
+            b.beam([-0.9, 0, -0.3], [-0.9, 2.1, 0], 0.08, 0.08, oak);
+            b.beam([0.9, 0, -0.3], [0.9, 2.1, 0], 0.08, 0.08, oak);
+            b.box(2.0, 0.08, 0.08, oak, { at: [0, 2.05, 0] });
+            b.box(1.6, 1.6, 0.02, P.limewash, { at: [0, 0.4, -0.12], rot: [-0.14, 0, 0] });
+            for (let k = 0; k < 8; k++) b.cyl(0.06, 0.1, P.cob, { at: [-0.7 + k * 0.2, 0.25, -0.33], segs: 5 }); // loom weights
+          });
         });
       }
     });

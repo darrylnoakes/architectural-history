@@ -108,29 +108,31 @@ export const consulHouse: BuildingDef = {
     b.stairs(1.9, TER, 1.05, 4, tint(P.thebanLimestone, -0.03), { at: [dx, 0, tz1 + 0.52] });
     // benches against the house
     b.box(3.6, 0.42, 0.7, mud, { at: [X0 + 2.0, TER, Z1 + 0.48], ...q });
-    b.box(3.4, 0.08, 0.6, P.egyptianBlue, { at: [X0 + 2.0, TER + 0.42, Z1 + 0.5], ...q });
+    b.loose(() => b.box(3.4, 0.08, 0.6, P.egyptianBlue, { at: [X0 + 2.0, TER + 0.42, Z1 + 0.5], ...q }));
 
     // ---- the vine arbour over the left of the terrace
     const T = new Bag(), ax0 = X0 - 0.2, ax1 = -5.2;
     for (const x of [ax0, (ax0 + ax1) / 2, ax1]) T.box(o, x - 0.06, x + 0.06, TER, 3.35, 1.7, 1.82).box(o, x - 0.05, x + 0.05, 3.3, 3.42, Z1, 2.1, true);
     for (const z of [-2.4, -1.1, 0.4, 1.75]) T.box(o, ax0 - 0.3, ax1 + 0.3, 3.42, 3.52, z - 0.05, z + 0.05, true);
     T.add(b, P.palmLog);
-    for (const [x, z, r] of [[-8.6, -1.6, 1.15], [-6.4, -0.9, 1.25], [-8.0, 0.8, 1.2], [-5.9, 1.1, 0.9]] as const) b.blob(r, P.leaf, { at: [x, 3.62, z], stretch: [1.2, 0.26, 1], detail: 1 });
-    b.beam([ax1, 0.8, 1.76], [ax1 - 0.15, 3.4, 1.6], 0.12, 0.12, P.bark);
-    b.cyl(0.5, 0.5, P.palmLog, { at: [-7.4, TER, 0], segs: 8, rTop: 0.55 });
+    b.lasting(() => {
+      for (const [x, z, r] of [[-8.6, -1.6, 1.15], [-6.4, -0.9, 1.25], [-8.0, 0.8, 1.2], [-5.9, 1.1, 0.9]] as const) b.blob(r, P.leaf, { at: [x, 3.62, z], stretch: [1.2, 0.26, 1], detail: 1 });
+    });
+    b.lasting(() => b.beam([ax1, 0.8, 1.76], [ax1 - 0.15, 3.4, 1.6], 0.12, 0.12, P.bark));
+    b.loose(() => b.cyl(0.5, 0.5, P.palmLog, { at: [-7.4, TER, 0], segs: 8, rTop: 0.55 }));
 
     // ---- the flagstaff on its corner of the terrace
     const fx = 3.15, fz = 1.9;
     b.cyl(0.32, 0.4, white, { at: [fx, TER, fz], segs: 8 });
-    b.cyl(0.08, 9.3, P.cedarMast, { at: [fx, TER, fz], segs: 6, rTop: 0.05 });
-    b.beam([fx - 0.75, 7.3, fz], [fx + 0.75, 7.3, fz], 0.06, 0.06, P.cedarMast);
+    b.loose(() => b.cyl(0.08, 9.3, P.cedarMast, { at: [fx, TER, fz], segs: 6, rTop: 0.05 }));
+    b.loose(() => b.beam([fx - 0.75, 7.3, fz], [fx + 0.75, 7.3, fz], 0.06, 0.06, P.cedarMast));
     const fl = [new Bag(), new Bag()];
     for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
       const p = (u: number, v: number): [number, number, number] => [fx + 0.08 + u * 0.8, 8.55 + v * 0.42 - u * 0.07, fz + Math.sin(u * 1.9) * 0.14];
       fl[j % 2]!.quad(p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1));
     }
-    fl[0]!.add(b, P.reliefYellow);
-    fl[1]!.add(b, P.whitewash);
+    b.loose(() => fl[0]!.add(b, P.reliefYellow));
+    b.loose(() => fl[1]!.add(b, P.whitewash));
 
     // ---- the roof: mud, a parapet with a line of pots for pigeons, the stair head, a wind catcher
     b.box(W - 0.4, 0.08, D - 0.4, mud, { at: [cx, TOP, cz], ...q });
@@ -138,10 +140,12 @@ export const consulHouse: BuildingDef = {
     b.box(2.4, 2.1, 2.6, mud, { at: [X1 - 1.7, TOP, Z0 + 1.8] });
     b.panel(0.85, 1.7, wood, { at: [X1 - 1.7, TOP + 0.05, Z0 + 3.1] });
     b.malqaf(1.5, 1.7, white, { at: [X0 + 1.7, TOP, Z0 + 2.6], facing: '+z' });
-    for (const x of spread(6, X0 + 4.3, X0 + 7.6)) b.cyl(0.16, 0.4, P.terracotta, { at: [x, TOP + 0.75, Z0 + 0.15], segs: 6, rTop: 0.1 });
-    b.box(1.0, 0.07, 1.9, P.reedMat, { at: [X0 + 1.6, TOP + 0.08, -5.2], ...q });
-    b.box(1.0, 0.07, 1.9, P.linenSail, { at: [X0 + 3.1, TOP + 0.08, -5.4], ...q });
-    b.box(1.8, 0.7, 0.7, tint(P.palmLog, 0.05), { at: [-1.4, TOP, Z0 + 0.9] });
+    b.loose(() => {
+      for (const x of spread(6, X0 + 4.3, X0 + 7.6)) b.cyl(0.16, 0.4, P.terracotta, { at: [x, TOP + 0.75, Z0 + 0.15], segs: 6, rTop: 0.1 });
+    });
+    b.loose(() => b.box(1.0, 0.07, 1.9, P.reedMat, { at: [X0 + 1.6, TOP + 0.08, -5.2], ...q }));
+    b.loose(() => b.box(1.0, 0.07, 1.9, P.linenSail, { at: [X0 + 3.1, TOP + 0.08, -5.4], ...q }));
+    b.loose(() => b.box(1.8, 0.7, 0.7, tint(P.palmLog, 0.05), { at: [-1.4, TOP, Z0 + 0.9] }));
 
     // ---- the yard: wall and gate on the road, stable, oven, jars, antiquities
     const wall = new Bag(), YX = 11.7, YZ = -13.4, FZ = 2.4, h = 2.2, t = 0.36;
@@ -154,7 +158,7 @@ export const consulHouse: BuildingDef = {
     const st = new Bag();
     for (const z of [-4.6, -2.0, 0.6]) st.box(o, 8.7, 8.86, 0, 1.95, z - 0.08, z + 0.08);
     st.add(b, P.palmLog);
-    b.beam([8.6, 2.0, -2], [11.6, 2.35, -2], 6.4, 0.12, P.reedMat);
+    b.loose(() => b.beam([8.6, 2.0, -2], [11.6, 2.35, -2], 6.4, 0.12, P.reedMat));
     b.box(0.6, 0.5, 5, mud, { at: [11.0, 0, -2] });
     donkey(b, [9.9, 0, -3.4], Math.PI / 2, { saddle: P.reliefRed });
     donkey(b, [9.9, 0, -0.8], Math.PI / 2 - 0.15, { saddle: P.egyptianBlue });
@@ -167,13 +171,13 @@ export const consulHouse: BuildingDef = {
     waterJars(b, [4.6, 0, -5.2], Math.PI / 2, { kind: 'zir', n: 2, roof: false });
     // the back room's door, and what stands before it
     b.panel(1.2, 2.1, wood, { at: [X1 + 0.12, 0, -9.3], facing: '+x' });
-    b.box(0.95, 2.1, 0.4, P.thebanLimestone, { at: [8.3, 0.02, -12.6], rot: [-0.16, 0, 0] });
-    b.cyl(0.42, 0.5, P.thebanLimestone, { at: [8.3, 1.95, -12.95], segs: 8 });
-    b.cyl(0.62, 0.75, P.silsilaSandstone, { at: [10.4, 0, -11.6], segs: 12 });
-    b.egyptColumn(0.36, 1.15, P.silsilaSandstone, { at: [9.7, 0, -8.4], form: 'papyrus-bud', base: false, low: true });
-    b.box(1.3, 0.55, 0.8, P.silsilaSandstoneDark, { at: [6.7, 0, -11.2], rotY: 0.3 });
-    b.panel(0.9, 0.32, P.reliefYellow, { at: [6.82, 0.12, -10.81], facing: 0.3, depth: 0.02 });
-    b.box(1.0, 0.45, 1.5, P.greyGranite, { at: [7.0, 0, -8.0], rotY: -0.2 });
+    b.lasting(() => b.box(0.95, 2.1, 0.4, P.thebanLimestone, { at: [8.3, 0.02, -12.6], rot: [-0.16, 0, 0] }));
+    b.lasting(() => b.cyl(0.42, 0.5, P.thebanLimestone, { at: [8.3, 1.95, -12.95], segs: 8 }));
+    b.lasting(() => b.cyl(0.62, 0.75, P.silsilaSandstone, { at: [10.4, 0, -11.6], segs: 12 }));
+    b.lasting(() => b.egyptColumn(0.36, 1.15, P.silsilaSandstone, { at: [9.7, 0, -8.4], form: 'papyrus-bud', base: false, low: true }));
+    b.lasting(() => b.box(1.3, 0.55, 0.8, P.silsilaSandstoneDark, { at: [6.7, 0, -11.2], rotY: 0.3 }));
+    b.lasting(() => b.panel(0.9, 0.32, P.reliefYellow, { at: [6.82, 0.12, -10.81], facing: 0.3, depth: 0.02 }));
+    b.lasting(() => b.box(1.0, 0.45, 1.5, P.greyGranite, { at: [7.0, 0, -8.0], rotY: -0.2 }));
 
     // ---- light: an oil lamp in the loggia and at the door, a kerosene lantern later
     if (later) {
@@ -181,14 +185,14 @@ export const consulHouse: BuildingDef = {
       b.cyl(0.13, 0.36, P.windowLit, { at: [dx, TER + 2.6, Z1 + 0.55], rTop: 0.18, segs: 6 });
     } else b.box(0.12, 0.16, 0.12, P.windowLit, { at: [dx + 0.95, TER + 1.7, Z1 + 0.2], ...q });
     b.light([dx, TER, Z1 + 1.2], 3.6, 0xffa050);
-    b.box(0.14, 0.2, 0.14, P.windowLit, { at: [lx, GF + 0.42, Z1 - LD + 0.4], ...q });
+    b.loose(() => b.box(0.14, 0.2, 0.14, P.windowLit, { at: [lx, GF + 0.42, Z1 - LD + 0.4], ...q }));
 
     // ---- the houseboat, its bow upstream (-X), a plank to the bank
     nileBoat(b, 'dahabiya', [0.4, -1.2, 10.3], -Math.PI / 2, { len: 22.4, sail: false });
     plank(b, -2.9, BANK - 0.4, 0, 8.7, 0.0);
     b.sym((s) => b.cyl(0.09, 0.7, P.palmLog, { at: [s * 8.5, 0, BANK - 0.5], segs: 5 }));
-    b.beam([-8.5, 0.45, BANK - 0.5], [-9.6, 0.35, 9.4], 0.05, 0.05, P.reedMat);
-    b.beam([8.5, 0.45, BANK - 0.5], [9.8, 0.1, 8.9], 0.05, 0.05, P.reedMat);
+    b.loose(() => b.beam([-8.5, 0.45, BANK - 0.5], [-9.6, 0.35, 9.4], 0.05, 0.05, P.reedMat));
+    b.loose(() => b.beam([8.5, 0.45, BANK - 0.5], [9.8, 0.1, 8.9], 0.05, 0.05, P.reedMat));
 
     datePalm(b, 9.5, [6.2, 0, -6.8], { seed: b.seed + 1 });
     datePalm(b, 8, [-11, 0, -6.5], { seed: b.seed + 2 });

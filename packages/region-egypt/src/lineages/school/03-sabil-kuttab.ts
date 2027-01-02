@@ -63,7 +63,9 @@ export const sabilKuttab: BuildingDef = {
       floors(b, [[-1.2, 1.2, 6.76, 7.14]], 0.61, P.floodSilt);
     } else {
       pool(b, -1.35, 1.35, 6.65, 7.25, 0.2, 0.42, P.marble, 0.12);
-      for (const x of [-0.7, 0.1, 0.6]) b.cyl(0.07, 0.12, P.bronze, { at: [x, 0.8, ZF + 0.3], segs: 6, ...Q });
+      b.loose(() => {
+        for (const x of [-0.7, 0.1, 0.6]) b.cyl(0.07, 0.12, P.bronze, { at: [x, 0.8, ZF + 0.3], segs: 6, ...Q });
+      });
     }
     // the door to the stair, on the lane, and the filling mouth of the cistern
     flats(b, [[0, 0, 1.7, 2.7]], P.ablaqCream, [X, 0, -1.7], '+x', 0.03);
@@ -91,10 +93,12 @@ export const sabilKuttab: BuildingDef = {
     if (late) office(b, wood);
     else {
       floors(b, [[-3, 3, 0, 5.4]], F + 0.02, P.reedMat);
-      b.box(1.1, 0.4, 1, P.reliefRed, { at: [-2.4, F, 0.4], ...Q }); // the teacher's seat
+      b.loose(() => {
+        b.box(1.1, 0.4, 1, P.reliefRed, { at: [-2.4, F, 0.4], ...Q }); // the teacher's seat
+      });
       for (const [x, z] of [[-1.6, 2.4], [-0.2, 2.6], [1.3, 2.2], [-1.5, 4], [0.1, 4.2], [1.6, 3.8]]) {
-        b.beam([x - 0.2, F, z], [x + 0.2, F + 0.35, z], 0.4, 0.04, P.cedarMast, Q);
-        b.beam([x + 0.2, F, z], [x - 0.2, F + 0.35, z], 0.4, 0.04, P.cedarMast, Q);
+        b.loose(() => b.beam([x - 0.2, F, z], [x + 0.2, F + 0.35, z], 0.4, 0.04, P.cedarMast, Q));
+        b.loose(() => b.beam([x + 0.2, F, z], [x - 0.2, F + 0.35, z], 0.4, 0.04, P.cedarMast, Q));
       }
       oilLamp(b, [-0.9, F + 1.8, LZ + 0.12], 2.6, F);
     }
@@ -106,9 +110,13 @@ export const sabilKuttab: BuildingDef = {
     bx(b, 0.3, 2.9, TOP + 0.28, TOP + 1.9, -2.7, -0.8, ivory, Q); // over the stair
     b.panel(0.75, 1.4, SHADE, { at: [1.6, TOP + 0.3, -0.8], facing: '+z', depth: 0.03 });
 
-    b.box(1.8, 0.05, 2.6, P.reedMat, { at: [-1.9, TOP + 0.31, 1], ...Q }); // a mat for hot nights, water jars, palm ribs for fuel
-    for (const [x, z] of [[-2.8, -2.1], [-2.2, -2.3], [-2.7, -1.5]]) b.lathe([[0.1, 0], [0.24, 0.3], [0.2, 0.55], [0.12, 0.62]], P.terracotta, { at: [x, TOP + 0.3, z], segs: 7, ...Q });
-    b.box(1.6, 0.45, 0.8, P.palmLog, { at: [2.2, TOP + 0.3, 4.9], ...Q });
+    b.loose(() => {
+      b.box(1.8, 0.05, 2.6, P.reedMat, { at: [-1.9, TOP + 0.31, 1], ...Q }); // a mat for hot nights, water jars, palm ribs for fuel
+    });
+    b.loose(() => {
+      for (const [x, z] of [[-2.8, -2.1], [-2.2, -2.3], [-2.7, -1.5]]) b.lathe([[0.1, 0], [0.24, 0.3], [0.2, 0.55], [0.12, 0.62]], P.terracotta, { at: [x, TOP + 0.3, z], segs: 7, ...Q });
+    });
+    b.loose(() => b.box(1.6, 0.45, 0.8, P.palmLog, { at: [2.2, TOP + 0.3, 4.9], ...Q }));
 
     shops(b, mud, wood, late);
 
@@ -153,8 +161,8 @@ function office(b: Builder, wood: number) {
       b.window(len / 2 - 0.55, 2.0, { at: p, facing: s, frame: wood, bars: [4, 2] });
     }
   }
-  b.box(1.6, 0.78, 0.8, P.bark, { at: [-1.2, F, 2.6], ...Q });
-  b.box(1.4, 1.7, 0.4, P.bark, { at: [-1.6, F, 0], ...Q });
+  b.loose(() => b.box(1.6, 0.78, 0.8, P.bark, { at: [-1.2, F, 2.6], ...Q }));
+  b.loose(() => b.box(1.4, 1.7, 0.4, P.bark, { at: [-1.6, F, 0], ...Q }));
 }
 
 /** Two one-room shops in mud brick with drop shutters, along the lane. */
@@ -169,7 +177,9 @@ function shops(b: Builder, mud: number, wood: number, late: boolean) {
   b.sym((s) => {
     const z = (z0 + z1) / 2 + s * 1.15;
     b.beam([X, 2.35, z], [X + 0.95, 2.0, z], 1.8, 0.07, late ? P.shutterGreenNile : wood, Q);
-    for (let i = 0; i < 3; i++) b.lathe([[0.1, 0], [0.24, 0.16], [0.22, 0.2]], [P.reliefYellow, P.reedMat, P.reliefRed][i], { at: [2.95, 0.6, z - 0.6 + i * 0.6], segs: 7, ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.lathe([[0.1, 0], [0.24, 0.16], [0.22, 0.2]], [P.reliefYellow, P.reedMat, P.reliefRed][i], { at: [2.95, 0.6, z - 0.6 + i * 0.6], segs: 7, ...Q });
+    });
   });
   b.mudRoof(6.8, 4.4, mud, { at: [0, h, (z0 + z1) / 2], parapet: 0.3, only: ['+x'] });
 }

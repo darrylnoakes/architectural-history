@@ -131,29 +131,31 @@ export const grainLoggia: BuildingDef = {
     b.panel(1.05, 1.6, P.doorBlue, { at: [mx - 0.02, y0 + 2.35, 0], facing: '-x', shape: 'round', depth: 0.07 });
     b.panel(0.35, 0.35, P.cream, { at: [mx - 0.03, y0 + 3.3, 0], facing: '-x', shape: 'circle', depth: 0.09 });
     b.box(0.3, 0.08, 1.4, P.oakDark, { at: [mx - 0.15, y0 + 1.9, 0] });
-    for (const z of [-0.4, 0, 0.4]) b.cyl(0.03, 0.22, P.cream, { at: [mx - 0.15, y0 + 1.98, z], segs: 4 });
+    b.loose(() => { for (const z of [-0.4, 0, 0.4]) b.cyl(0.03, 0.22, P.cream, { at: [mx - 0.15, y0 + 1.98, z], segs: 4 }); });
     // grain chutes: hatches with wooden spouts on the inner faces of the front piers
     for (const sx of [-1, 1]) {
       const zf = D / 2 - T;
       b.panel(0.5, 0.5, P.oakDark, { at: [sx * W / 6, y0 + 1.3, zf], facing: '-z', depth: 0.06 });
       b.beam([sx * W / 6, y0 + 1.45, zf - 0.05], [sx * W / 6, y0 + 0.95, zf - 0.7], 0.4, 0.08, P.oak);
       sack(b, [sx * W / 6, y0, zf - 1.0], 1);
-      b.blob(0.45, P.crop, { at: [sx * W / 6 + 0.6, y0, zf - 0.9], stretch: [1, 0.45, 1], detail: 0 });
+      b.loose(() => { b.blob(0.45, P.crop, { at: [sx * W / 6 + 0.6, y0, zf - 0.9], stretch: [1, 0.45, 1], detail: 0 }); });
     }
 
     // ---- the grain market inside: officials' table, measures, sacks and bins
-    b.box(3.0, 0.85, 1.0, P.oak, { at: [0, y0, -2.6] });
-    b.box(3.2, 0.06, 1.2, P.doorGreen, { at: [0, y0 + 0.85, -2.6] }); // the green cloth of the officials’ bench
-    b.box(3.2, 0.5, 0.4, P.oakDark, { at: [0, y0, -3.6] });
-    b.cyl(0.32, 0.4, P.oak, { at: [0.8, y0 + 0.91, -2.6], segs: 8 }); // the staio, the standard grain measure
-    b.box(0.04, 0.5, 0.04, P.iron, { at: [-0.9, y0 + 0.91, -2.4] });
-    b.box(0.8, 0.04, 0.04, P.iron, { at: [-0.9, y0 + 1.4, -2.4] });
-    for (const sx of [-1, 1]) {
-      for (const z of [-1.4, 1.4]) {
-        b.box(2.2, 0.7, 1.0, P.oak, { at: [sx * 5.2, y0, z] });
-        b.box(2.0, 0.12, 0.8, b.pick([P.crop, P.limestoneWarm, tint(P.crop, -0.1)]), { at: [sx * 5.2, y0 + 0.62, z] });
+    b.loose(() => {
+      b.box(3.0, 0.85, 1.0, P.oak, { at: [0, y0, -2.6] });
+      b.box(3.2, 0.06, 1.2, P.doorGreen, { at: [0, y0 + 0.85, -2.6] }); // the green cloth of the officials’ bench
+      b.box(3.2, 0.5, 0.4, P.oakDark, { at: [0, y0, -3.6] });
+      b.cyl(0.32, 0.4, P.oak, { at: [0.8, y0 + 0.91, -2.6], segs: 8 }); // the staio, the standard grain measure
+      b.box(0.04, 0.5, 0.04, P.iron, { at: [-0.9, y0 + 0.91, -2.4] });
+      b.box(0.8, 0.04, 0.04, P.iron, { at: [-0.9, y0 + 1.4, -2.4] });
+      for (const sx of [-1, 1]) {
+        for (const z of [-1.4, 1.4]) {
+          b.box(2.2, 0.7, 1.0, P.oak, { at: [sx * 5.2, y0, z] });
+          b.box(2.0, 0.12, 0.8, b.pick([P.crop, P.limestoneWarm, tint(P.crop, -0.1)]), { at: [sx * 5.2, y0 + 0.62, z] });
+        }
       }
-    }
+    });
     for (let i = 0; i < 6; i++) sack(b, [-2.5 + (i % 3) * 0.55, y0, 2.6 + Math.floor(i / 3) * 0.5], 0.95);
     goods(b, 2.0, [3.4, y0, 2.8], 0, ['sack', 'basket']);
   },

@@ -154,17 +154,19 @@ export const cultureHall: BuildingDef = {
     for (const x of [20.4, 24.4]) b.box(2.6, 1.6, 2.0, P.sidingGrey, { at: [x, 5.96, -7.4] });
 
     // ================================================= the square: sculpture, trees in tubs, lamps, flagpoles, people
-    b.group({ at: [16, 0.08, 20.8] }, () => {
-      b.box(3.4, 0.7, 3.4, P.granite, J);
-      // a twisted ribbon of steel plates closing on itself, a polished ball in its lap
-      const N = 16;
-      const at = (i: number): [number, number, number] => {
-        const t = (i / N) * Math.PI * 2;
-        return [Math.sin(t) * 1.9, 3.5 - Math.cos(t) * 2.7, Math.sin(t * 2) * 0.75];
-      };
-      for (let i = 0; i < N; i++) b.beam(at(i), at(i + 1), 0.95 - 0.35 * Math.cos((i / N) * Math.PI * 2), 0.16, metal, { mat: 'glass', ...J });
-      b.sphere(0.62, P.gold, { at: [0, 3.1, 0], segs: 12, mat: 'glass', ...J });
-      b.light([0, 0, 0], 4, 0xfff0d8);
+    b.lasting(() => {
+      b.group({ at: [16, 0.08, 20.8] }, () => {
+        b.box(3.4, 0.7, 3.4, P.granite, J);
+        // a twisted ribbon of steel plates closing on itself, a polished ball in its lap
+        const N = 16;
+        const at = (i: number): [number, number, number] => {
+          const t = (i / N) * Math.PI * 2;
+          return [Math.sin(t) * 1.9, 3.5 - Math.cos(t) * 2.7, Math.sin(t * 2) * 0.75];
+        };
+        for (let i = 0; i < N; i++) b.beam(at(i), at(i + 1), 0.95 - 0.35 * Math.cos((i / N) * Math.PI * 2), 0.16, metal, { mat: 'glass', ...J });
+        b.sphere(0.62, P.gold, { at: [0, 3.1, 0], segs: 12, mat: 'glass', ...J });
+        b.light([0, 0, 0], 4, 0xfff0d8);
+      });
     });
     for (const x of [-29, -23.6, 24.4, 29.8]) {
       b.box(2.0, 0.55, 2.0, pink, { at: [x, 0.08, 22.0] });
@@ -173,22 +175,24 @@ export const cultureHall: BuildingDef = {
     for (const x of [-19, -1, 10.5, 27]) lamp(b, 'modern', [x, 0.08, 25.4], Math.PI);
     for (let i = 0; i < 3; i++) {
       b.cyl(0.07, 9, metal, { at: [-30.6, 0.08, 11.6 + i * 1.8], rTop: 0.04, segs: 5 });
-      b.box(0.04, 1.0, 1.4, [P.white, P.shinkansenBlue, P.glazeGreen][i], { at: [-30.6, 7.9, 12.35 + i * 1.8], ...J });
-      if (i === 0) b.cyl(0.3, 0.08, P.cladRed, { at: [-30.56, 8.4, 12.35], rot: [0, 0, Math.PI / 2], segs: 10, ...J });
+      b.loose(() => { b.box(0.04, 1.0, 1.4, [P.white, P.shinkansenBlue, P.glazeGreen][i], { at: [-30.6, 7.9, 12.35 + i * 1.8], ...J }); });
+      b.loose(() => { if (i === 0) b.cyl(0.3, 0.08, P.cladRed, { at: [-30.56, 8.4, 12.35], rot: [0, 0, Math.PI / 2], segs: 10, ...J }); });
     }
     for (let i = 0; i < 3; i++) b.box(2.6, 0.45, 0.6, pink, { at: [-16.5 + i * 3.6, 0.08, 25.6], ...J });
     // the yard: a lorry at the dock, staff cars, a hedge
-    b.box(5.0, 2.5, 2.1, P.white, { at: [-10.6, 0.6, -25.4], ...J });
-    b.box(1.6, 1.7, 2.0, P.shinkansenBlue, { at: [-7.2, 0.5, -25.4], ...J });
-    b.box(0.5, 0.7, 2.04, P.windowDark, { at: [-6.8, 1.4, -25.4], glow: false, ...J });
-    for (const x of [-12.2, -7.3]) b.cyl(0.42, 2.14, P.black, { at: [x, 0.42, -26.47], rot: [Math.PI / 2, 0, 0], segs: 10, ...J });
+    b.loose(() => {
+      b.box(5.0, 2.5, 2.1, P.white, { at: [-10.6, 0.6, -25.4], ...J });
+      b.box(1.6, 1.7, 2.0, P.shinkansenBlue, { at: [-7.2, 0.5, -25.4], ...J });
+      b.box(0.5, 0.7, 2.04, P.windowDark, { at: [-6.8, 1.4, -25.4], glow: false, ...J });
+      for (const x of [-12.2, -7.3]) b.cyl(0.42, 2.14, P.black, { at: [x, 0.42, -26.47], rot: [Math.PI / 2, 0, 0], segs: 10, ...J });
+    });
     b.box(0.1, 0.02, 4.6, P.white, { at: [16, 0.05, -19.6], ...J });
     for (let i = 0; i < 5; i++) b.box(0.1, 0.02, 4.6, P.white, { at: [18.7 + i * 2.7, 0.05, -19.6], ...J });
     car(b, 'modern', P.white, [20.1, 0.05, -19.4], 0);
     car(b, 'modern', P.cladGrey, [25.5, 0.05, -19.4], Math.PI);
     car(b, 'modern', P.cladRed, [-20.4, 0.05, -18.6], Math.PI / 2);
-    b.box(0.9, 1.1, 13, P.hedge, { at: [-32, 0, -20] });
-    b.box(0.9, 1.1, 13, P.hedge, { at: [32, 0, -20] });
+    b.lasting(() => { b.box(0.9, 1.1, 13, P.hedge, { at: [-32, 0, -20] }); });
+    b.lasting(() => { b.box(0.9, 1.1, 13, P.hedge, { at: [32, 0, -20] }); });
     b.light([2, TER, pz + 2.0], 7, 0xfff0d8);
     b.light([-22.6, 0, 13.4], 4, 0xfff0d8);
 
@@ -218,11 +222,13 @@ export const cultureHall: BuildingDef = {
     }
     // 2015: the pool drained and planted in tubs, a glass lift by the steps, the day centre's own door
     b.cyl(4.0, 0.14, tint(P.concrete, -0.1), { at: [fx, 0.08, fz], segs: 24, ...J });
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2 + 0.4;
-      b.cyl(0.5, 0.6, P.terracotta, { at: [fx + Math.cos(a) * 2.6, 0.2, fz + Math.sin(a) * 2.6], segs: 7, rTop: 0.62, ...J });
-      b.blob(0.6, i % 2 ? P.leaf : P.leafAutumn, { at: [fx + Math.cos(a) * 2.6, 1.05, fz + Math.sin(a) * 2.6], detail: 0, ...J });
-    }
+    b.lasting(() => {
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 + 0.4;
+        b.cyl(0.5, 0.6, P.terracotta, { at: [fx + Math.cos(a) * 2.6, 0.2, fz + Math.sin(a) * 2.6], segs: 7, rTop: 0.62, ...J });
+        b.blob(0.6, i % 2 ? P.leaf : P.leafAutumn, { at: [fx + Math.cos(a) * 2.6, 1.05, fz + Math.sin(a) * 2.6], detail: 0, ...J });
+      }
+    });
     const lx = 2 + 9.4;
     const lz = FC[1] + FR + 2.2;
     for (const x of [-0.85, 0.85]) for (const z of [-0.85, 0.85]) b.box(0.12, 3.6, 0.12, metal, { at: [lx + x, 0.08, lz + z], ...J });
@@ -233,9 +239,11 @@ export const cultureHall: BuildingDef = {
     b.box(1.8, 0.95, 1.6, P.granite, { at: [lx, 0, lz - 1.7], ...J });
     b.box(3.0, 0.14, 1.8, P.moss, { at: [-28.9 - 0.9, 3.4, 3.4], ...J });
     b.panel(1.8, 2.3, P.windowDark, { at: [-28.8, 0.9, 3.4], facing: '-x', ...J });
-    b.box(2.0, 2.0, 4.6, P.white, { at: [-31.6, 0.35, 5.2], ...J }); // the day centre's minibus
-    b.box(2.04, 0.6, 3.4, P.windowDark, { at: [-31.6, 1.4, 5.4], glow: false, ...J });
-    for (const z of [3.7, 6.7]) b.box(2.06, 0.6, 0.6, P.black, { at: [-31.6, 0.08, z], ...J });
+    b.loose(() => {
+      b.box(2.0, 2.0, 4.6, P.white, { at: [-31.6, 0.35, 5.2], ...J }); // the day centre's minibus
+      b.box(2.04, 0.6, 3.4, P.windowDark, { at: [-31.6, 1.4, 5.4], glow: false, ...J });
+      for (const z of [3.7, 6.7]) b.box(2.06, 0.6, 0.6, P.black, { at: [-31.6, 0.08, z], ...J });
+    });
     for (const [x, z] of [[6.4, 21.6], [-18.2, 21.6]] as const) stander(b, [x, 0.08, z], P.sidingGrey);
   },
 };

@@ -79,9 +79,11 @@ export const chiefsHouse: BuildingDef = {
     slab(b, rect(-hx, hx, -3.8, -3.3), Y, 2.9, old);
     solid(b, rect(-hx, hx, -3.8, -3.3));
     b.sym((s) => door(b, [s * 3.4, Y, -3.3], '+z', 1.0, 1.9, stone));
-    b.box(2.4, 0.4, 1.4, P.oak, { at: [0, Y, -2.3] });
-    b.box(2.2, 0.12, 1.3, P.sindoor, { at: [0, Y + 0.4, -2.3] });
-    b.log(0.17, 1.2, P.limewashOld, { at: [0, Y + 0.52, -2.75], segs: 8 });
+    b.loose(() => {
+      b.box(2.4, 0.4, 1.4, P.oak, { at: [0, Y, -2.3] });
+      b.box(2.2, 0.12, 1.3, P.sindoor, { at: [0, Y + 0.4, -2.3] });
+      b.log(0.17, 1.2, P.limewashOld, { at: [0, Y + 0.52, -2.75], segs: 8 });
+    });
     oilLamp(b, [2.1, Y + 1.7, -3.15], 3, Y);
 
     // ---- rooms of mud and old brick on both sides of the hall, and across the back

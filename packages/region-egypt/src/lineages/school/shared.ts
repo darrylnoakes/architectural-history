@@ -146,9 +146,11 @@ export function flight(b: Builder, at: Vec3, dir: Side, w: number, h: number, ru
 
 /** A small oil lamp in a niche or on a bracket, with its pool of light on the floor below. */
 export function oilLamp(b: Builder, at: Vec3, r = 2.6, floor = 0) {
-  b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6, ...Q });
-  b.cone(0.06, 0.15, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, ...Q });
-  b.light([at[0], floor, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.1, 0.05, P.terracotta, { at, segs: 6, ...Q });
+    b.cone(0.06, 0.15, P.windowLit, { at: [at[0], at[1] + 0.05, at[2]], segs: 5, ...Q });
+    b.light([at[0], floor, at[2]], r, 0xffa850);
+  });
 }
 
 /** A tube light on a wall or ceiling: cold white, from the 1960s. */
@@ -159,14 +161,18 @@ export function tubeLight(b: Builder, at: Vec3, alongX = true, r = 4, floor = 0)
 
 /** Bands of cloth on a pole, from the top down. */
 export function flag(b: Builder, at: Vec3, h: number, bands: number[], w = 1.7) {
-  const k = (w * 0.66) / bands.length;
-  b.cyl(0.08, h, P.aluminium, { at, rTop: 0.045, segs: 6, ...Q });
-  bands.forEach((c, i) => b.box(w, k, 0.03, c, { at: [at[0] + w / 2 + 0.05, at[1] + h - 0.12 - k * (i + 1), at[2]], ...Q }));
+  return b.loose(() => {
+    const k = (w * 0.66) / bands.length;
+    b.cyl(0.08, h, P.aluminium, { at, rTop: 0.045, segs: 6, ...Q });
+    bands.forEach((c, i) => b.box(w, k, 0.03, c, { at: [at[0] + w / 2 + 0.05, at[1] + h - 0.12 - k * (i + 1), at[2]], ...Q }));
+  });
 }
 
 /** A heap: fuel, dung, ash, brushwood. */
 export function heap(b: Builder, at: Vec3, r: number, h: number, color: number) {
-  b.lathe([[r, 0], [r * 0.82, h * 0.42], [r * 0.4, h * 0.85], [0, h]], color, { at, segs: 7, ...Q });
+  return b.loose(() => {
+    b.lathe([[r, 0], [r * 0.82, h * 0.42], [r * 0.4, h * 0.85], [0, h]], color, { at, segs: 7, ...Q });
+  });
 }
 
 /** The well of the bath plot, turned by an ox: the same pit, on the same spot, in the Roman and the medieval bath. */
@@ -213,12 +219,14 @@ export function windows(b: Builder, rects: Rect[], at: Vec3, facing: Facing, o: 
 
 /** A eucalyptus: a tall pale stem, often forked, with loose hanging heads of grey-green. */
 export function gum(b: Builder, h: number, at: Vec3, turn = 0) {
-  b.group({ at, rotY: turn }, () => {
-    const bark = 0xcdbfa8, leaf = 0x7f9474;
-    b.cyl(h * 0.022, h * 0.62, bark, { rTop: h * 0.013, segs: 6, ...Q });
-    b.beam([0, h * 0.42, 0], [h * 0.14, h * 0.7, h * 0.03], h * 0.018, h * 0.018, bark, Q);
-    b.beam([0, h * 0.55, 0], [-h * 0.1, h * 0.78, -h * 0.04], h * 0.018, h * 0.018, bark, Q);
-    for (const [x, y, z, r] of [[0.15, 0.74, 0.03, 0.13], [-0.1, 0.82, -0.05, 0.14], [0.03, 0.92, 0.02, 0.12], [-0.02, 0.66, 0.1, 0.09]])
-      b.blob(h * r, leaf, { at: [h * x, h * y, h * z], stretch: [1, 1.15, 1], detail: 0 });
+  return b.lasting(() => {
+    b.group({ at, rotY: turn }, () => {
+      const bark = 0xcdbfa8, leaf = 0x7f9474;
+      b.cyl(h * 0.022, h * 0.62, bark, { rTop: h * 0.013, segs: 6, ...Q });
+      b.beam([0, h * 0.42, 0], [h * 0.14, h * 0.7, h * 0.03], h * 0.018, h * 0.018, bark, Q);
+      b.beam([0, h * 0.55, 0], [-h * 0.1, h * 0.78, -h * 0.04], h * 0.018, h * 0.018, bark, Q);
+      for (const [x, y, z, r] of [[0.15, 0.74, 0.03, 0.13], [-0.1, 0.82, -0.05, 0.14], [0.03, 0.92, 0.02, 0.12], [-0.02, 0.66, 0.1, 0.09]])
+        b.blob(h * r, leaf, { at: [h * x, h * y, h * z], stretch: [1, 1.15, 1], detail: 0 });
+    });
   });
 }

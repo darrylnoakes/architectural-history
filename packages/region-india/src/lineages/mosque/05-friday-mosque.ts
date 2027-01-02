@@ -92,9 +92,11 @@ export const fridayMosque: BuildingDef = {
 
     // ================================================================ the plinth and its shops
     const L = Z1 - Z0, zm = (Z0 + Z1) / 2;
-    b.box(X * 2, C - 0.25, L, tint(stone, -0.02), { at: [0, 0, zm] });
-    b.box(X * 2 + 0.3, 0.25, L + 0.3, frame, { at: [0, C - 0.25, zm] });
-    b.box(X * 2 - 0.8, 0.03, L - 0.8, tint(P.ghatStone, 0.1), { at: [0, C, zm] });
+    b.solid(() => {
+      b.box(X * 2, C - 0.25, L, tint(stone, -0.02), { at: [0, 0, zm] });
+      b.box(X * 2 + 0.3, 0.25, L + 0.3, frame, { at: [0, C - 0.25, zm] });
+      b.box(X * 2 - 0.8, 0.03, L - 0.8, tint(P.ghatStone, 0.1), { at: [0, C, zm] });
+    });
     b.deck(X * 2, L, C, { at: [0, 0, zm] });
     b.collider(1.0, 1.0, { at: [MX, 0, MZ[0]] }); // the court itself is open; solid parts follow
     const shopX = [8.6, 12.2, 15.8, 19.4, 23.0], shopZ = [-24, -19, -14, -9, -4, 1, 6, 11, 16];
@@ -105,14 +107,16 @@ export const fridayMosque: BuildingDef = {
     // the stone ledge where the shopkeepers sit
     b.sym((s) => b.box(17.4, 0.45, 0.8, P.ghatStone, { at: [s * 15.8, 0, Z1 + 0.4] }));
     b.sym((s) => b.box(0.8, 0.45, 43.4, P.ghatStone, { at: [s * (X + 0.4), 0, -4] }));
-    shop([...shopX.map((x) => -x), ...shopX], [0, 0, Z1], '+z');
-    shop(shopZ.map((z) => -z), [X, 0, 0], '+x');
-    shop(shopZ, [-X, 0, 0], '-x');
-    flat(b, [-22, -16.5, -11, -5.5, 0, 5.5, 11, 16.5, 22].map((x) => archOutline(x, 0.4, 3.6, 2.9)), frame, { at: [0, 0, Z0], facing: '-z' });
+    b.solid(() => {
+      shop([...shopX.map((x) => -x), ...shopX], [0, 0, Z1], '+z');
+      shop(shopZ.map((z) => -z), [X, 0, 0], '+x');
+      shop(shopZ, [-X, 0, 0], '-x');
+      flat(b, [-22, -16.5, -11, -5.5, 0, 5.5, 11, 16.5, 22].map((x) => archOutline(x, 0.4, 3.6, 2.9)), frame, { at: [0, 0, Z0], facing: '-z' });
+    });
 
     // the steps, between sloping side walls
     const stairZ = Z1 + 8.4;
-    climb(b, 9, C, Z1, stairZ, 20, P.ghatStone);
+    b.solid(() => climb(b, 9, C, Z1, stairZ, 20, P.ghatStone));
     b.sym((s) => b.extrude([[Z1, 0], [stairZ, 0], [stairZ, 0.7], [Z1 + 0.8, C + 0.75], [Z1, C + 0.75]], 0.6, wall, { at: [s * 4.8, 0, 0], rotY: -Math.PI / 2 }));
     b.sym((s) => b.collider(0.6, 8.4, { at: [s * 4.8, 0, Z1 + 4.2] }));
 
@@ -339,8 +343,10 @@ export const fridayMosque: BuildingDef = {
 
     // awnings and goods before the shops: thatch until the steel shutters come
     if (!q1995) {
-      for (const x of [-19.4, -12.2, 12.2, 23.0]) b.box(3.2, 0.12, 1.9, P.thatchOld, { at: [x, 3.0, Z1 + 0.95], rot: [0.32, 0, 0], ...STILL });
-      for (const [x, c] of [[-15.8, P.wheatRipe], [8.6, P.terracotta], [15.8, P.marigold]] as const) for (const d of [-0.7, 0.1, 0.9]) b.cyl(0.32, 0.3, c, { at: [x + d, 0.45, Z1 + 0.5], rTop: 0.38, segs: 7, ...STILL });
+      b.loose(() => {
+        for (const x of [-19.4, -12.2, 12.2, 23.0]) b.box(3.2, 0.12, 1.9, P.thatchOld, { at: [x, 3.0, Z1 + 0.95], rot: [0.32, 0, 0], ...STILL });
+        for (const [x, c] of [[-15.8, P.wheatRipe], [8.6, P.terracotta], [15.8, P.marigold]] as const) for (const d of [-0.7, 0.1, 0.9]) b.cyl(0.32, 0.3, c, { at: [x + d, 0.45, Z1 + 0.5], rTop: 0.38, segs: 7, ...STILL });
+      });
       for (const x of [-19.4, -8.6, 15.8]) oilLamp(b, [x + 1.0, 1.7, Z1 + 0.3], 2.8, 0);
       oilLamp(b, [-1.9, C + 1.7, GZ + GF + 0.5], 3.2, C);
       b.sym((s) => oilLamp(b, [s * 3.4, C + 2, HZ + 6.7], 3.4, C));
@@ -349,7 +355,9 @@ export const fridayMosque: BuildingDef = {
       flat(b, [rectOutline(-15.2, 3.45, 20.4, 0.3), rectOutline(15.2, 3.45, 20.4, 0.3)], P.islamicGreen, { at: [0, 0, Z1], z: 0.04 });
       for (const s of [1, -1]) flat(b, [rectOutline(0, 0, W - 24, 1.5)], P.islamicGreen, { at: [s * W / 2, C, HZ], facing: s > 0 ? '+x' : '-x', z: 0.02 });
       flat(b, [-19.4, -12.2, -8.6, 12.2, 19.4].map((x) => rectOutline(x, 0.45, 2.4, 2.2)), P.giSheet, { at: [0, 0, Z1], z: 0.1 });
-      for (const [x, c] of [[-15.8, P.hoardingRed], [15.8, P.tarpBlue], [23, P.hoardingYellow], [8.6, P.tarpBlue], [-23, P.marigold]] as const) b.box(3.0, 0.06, 1.7, c, { at: [x, 2.95, Z1 + 0.85], rot: [0.3, 0, 0], ...STILL });
+      b.loose(() => {
+        for (const [x, c] of [[-15.8, P.hoardingRed], [15.8, P.tarpBlue], [23, P.hoardingYellow], [8.6, P.tarpBlue], [-23, P.marigold]] as const) b.box(3.0, 0.06, 1.7, c, { at: [x, 2.95, Z1 + 0.85], rot: [0.3, 0, 0], ...STILL });
+      });
       for (const x of [-15.8, 15.8, 23, 8.6]) { b.box(1.2, 0.08, 0.08, P.windowLit, { at: [x, 2.7, Z1 + 0.2], ...STILL }); b.light([x, 0, Z1 + 1], 4, 0xdfe8ff); }
       b.sym((s) => b.box(1.2, 0.08, 0.08, P.windowLit, { at: [s * 2.7, C + 5.3, GZ + GF + 0.45], ...STILL }));
       b.sym((s) => b.light([s * 2.7, C, GZ + GF + 0.8], 4.5, 0xdfe8ff));

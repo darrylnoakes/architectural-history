@@ -79,13 +79,13 @@ export const boardMachiya: BuildingDef = {
       const x = ox - ow / 2 + ((i + 0.5) * ow) / 5;
       const z = FRONT + (i % 2 ? 0.05 : 0.3);
       if (L.style === 0) jar(b, [x, 0.66, z], 0.12 + (i % 3) * 0.02, [tint(P.bengara, 0.06), P.haniwa, P.ibushiTile][i % 3]);
-      else if (L.style === 1) b.box(0.3, 0.12 + (i % 3) * 0.06, 0.4, [P.norenIndigo, P.shikkuiAged, P.bengara, P.kayaThatch, P.norenBrown][i], { at: [x, 0.66, z], jitter: false });
-      else b.cyl(0.13, 0.2, P.kayaThatch, { at: [x, 0.66, z], rTop: 0.18, segs: 7, jitter: false });
+      else if (L.style === 1) b.loose(() => b.box(0.3, 0.12 + (i % 3) * 0.06, 0.4, [P.norenIndigo, P.shikkuiAged, P.bengara, P.kayaThatch, P.norenBrown][i], { at: [x, 0.66, z], jitter: false }));
+      else b.loose(() => b.cyl(0.13, 0.2, P.kayaThatch, { at: [x, 0.66, z], rTop: 0.18, segs: 7, jitter: false }));
     }
     const dx = X(W - LW / 2);
     doorway(b, dx, FRONT, LW - 0.3, 1.96, P.sugiBoard, { side: s });
-    b.noren(LW - 0.32, 0.8, curtain, { at: [dx, 1.16, FRONT + 0.04], facing: '+z', crest: L.style === 0 ? 'ring' : L.style === 1 ? 'diamond' : 'bars' });
-    if (L.style !== 1) b.noren(ow, 0.42, curtain, { at: [ox, 1.54, FRONT + 0.04], facing: '+z', crest: 'none' });
+    b.loose(() => b.noren(LW - 0.32, 0.8, curtain, { at: [dx, 1.16, FRONT + 0.04], facing: '+z', crest: L.style === 0 ? 'ring' : L.style === 1 ? 'diamond' : 'bars' }));
+    if (L.style !== 1) b.loose(() => b.noren(ow, 0.42, curtain, { at: [ox, 1.54, FRONT + 0.04], facing: '+z', crest: 'none' }));
     // ---- the roof
     const x0 = X(0.18), x1 = X(W - LW - 1.3), x2 = X(W - 0.18);
     boardRoof(b, o, Math.min(x0, x1), Math.max(x0, x1), b.seed);

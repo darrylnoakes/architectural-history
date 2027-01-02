@@ -79,7 +79,7 @@ export const millLines: BuildingDef = {
           // each family's hearth of clay, and the wall smoked above it
           const u = x + 0.75;
           m.box(u - 0.3, u + 0.3, FL, FL + 0.26, Math.min(zo - s * 0.35, zo - s * 0.85), Math.max(zo - s * 0.35, zo - s * 0.85), P.mudWall);
-          if (i % 3 === 0) m.box(u - 0.09, u + 0.09, FL + 0.26, FL + 0.3, zo - s * 0.6 - 0.09, zo - s * 0.6 + 0.09, P.windowLit);
+          if (i % 3 === 0) m.loose(() => m.box(u - 0.09, u + 0.09, FL + 0.26, FL + 0.3, zo - s * 0.6 - 0.09, zo - s * 0.6 + 0.09, P.windowLit));
           if (trait(b, `pt${s}${i}`) < 0.6) pot(m, x - 0.05, FL, zw + s * 0.35, 0.19, i % 2 ? P.terracotta : 0xb98a4a);
         }
         // the jemadar's door and windows

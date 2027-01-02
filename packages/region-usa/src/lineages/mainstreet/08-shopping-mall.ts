@@ -134,7 +134,9 @@ export const shoppingMall: BuildingDef = {
     b.cyl(2.0, 0.5, trim, { at: [0, 0.06, kzc], segs: 12 });
     b.cyl(1.8, 0.05, P.water, { at: [0, 0.52, kzc], segs: 12, mat: 'glass' });
     b.cyl(0.4, 0.6, trim, { at: [0, 0.5, kzc], segs: 8 });
-    for (const [dx, h] of [[0, 2.2], [-0.9, 1.2], [0.9, 1.2]] as [number, number][]) b.cyl(0.07, h, P.white, { at: [dx, 0.5, kzc], segs: 5, rTop: 0.02 });
+    b.loose(() => {
+      for (const [dx, h] of [[0, 2.2], [-0.9, 1.2], [0.9, 1.2]] as [number, number][]) b.cyl(0.07, h, P.white, { at: [dx, 0.5, kzc], segs: 5, rTop: 0.02 });
+    });
     b.collider(4.0, 4.0, { at: [0, 0, kzc] });
     // planters with trees, benches
     for (const x of [-7.2, 7.2]) {
@@ -142,14 +144,18 @@ export const shoppingMall: BuildingDef = {
       b.box(2.2, 0.06, 1.4, P.soil, { at: [x, 0.66, kzc] });
       b.tree(4.0, { at: [x, 0.66, kzc], kind: 'round' });
       b.collider(2.4, 1.6, { at: [x, 0, kzc] });
-      for (const dz of [-1.6, 1.6]) {
-        b.box(1.8, 0.08, 0.5, P.oak, { at: [x + (x > 0 ? -3.2 : 3.2), 0.5, kzc + dz] });
-        b.box(1.8, 0.44, 0.1, trim, { at: [x + (x > 0 ? -3.2 : 3.2), 0.06, kzc + dz] });
-      }
+      b.loose(() => {
+        for (const dz of [-1.6, 1.6]) {
+          b.box(1.8, 0.08, 0.5, P.oak, { at: [x + (x > 0 ? -3.2 : 3.2), 0.5, kzc + dz] });
+          b.box(1.8, 0.44, 0.1, trim, { at: [x + (x > 0 ? -3.2 : 3.2), 0.06, kzc + dz] });
+        }
+      });
     }
     for (const x of [-3.2, 3.2]) {
       b.cyl(0.5, 0.5, brick, { at: [x, 0.06, kzc + 2.2], segs: 8 });
-      b.blob(0.5, P.leafDark, { at: [x, 0.85, kzc + 2.2], stretch: [1, 0.8, 1], detail: 0 });
+      b.lasting(() => {
+        b.blob(0.5, P.leafDark, { at: [x, 0.85, kzc + 2.2], stretch: [1, 0.8, 1], detail: 0 });
+      });
     }
 
     // ---- the main entrance from the lot: a glass front to the passage, a deep canopy with the mall's name

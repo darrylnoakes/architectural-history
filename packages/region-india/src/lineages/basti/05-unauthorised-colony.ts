@@ -59,7 +59,7 @@ function storey(b: Builder, m: Batch, k: string, f: number, look: number, road?:
         const open = trait(b, k + 'sh' + i) < 0.4;
         m.pane(g, p, z - 0.85, z + 0.85, G, G + 2.1, open ? SHADE : sh, 0.045);
         if (!open) for (let j = 1; j < 5; j++) m.pane(g, p, z - 0.85, z + 0.85, G + j * 0.42, G + j * 0.42 + 0.04, tint(sh, -0.08), 0.055);
-        else m.pane(g, p, z - 0.75, z + 0.75, G, G + 0.8, [P.marigold, P.cladRed, P.distemperBlue][i], 0.07);
+        else m.loose(() => m.pane(g, p, z - 0.75, z + 0.75, G, G + 0.8, [P.marigold, P.cladRed, P.distemperBlue][i], 0.07));
         m.pane(g, p, z - 0.9, z + 0.9, G + 2.12, G + 2.5, [P.hoardingYellow, P.cladBlue, P.hoardingRed][(i + b.seed) % 3], 0.06);
       });
       m.box(Math.min(p, p + n * 0.42), Math.max(p, p + n * 0.42), 0, G * 0.8, -8.6, -1.4, P.cementPatch);
@@ -146,13 +146,17 @@ export const unauthorisedColony: BuildingDef = {
     batch(b, (m) => {
       m.floor(-14.9, 9.3, -12.9, 12.9, 0.012, tint(P.dungFloor, 0.03));
       const crop = oneOf(b, 'crop', [P.mustardField, P.wheatGreen, P.wheatRipe]);
-      m.box(9.6, 14.8, 0, 0.45, -12.8, -2.2, crop);
-      m.box(9.6, 14.8, 0, 0.45, -1.7, 5.2, crop);
+      m.lasting(() => {
+        m.box(9.6, 14.8, 0, 0.45, -12.8, -2.2, crop);
+        m.box(9.6, 14.8, 0, 0.45, -1.7, 5.2, crop);
+      });
       m.floor(9.3, 14.9, 5.2, 12.9, 0.012, P.soil);
       for (const z of [-2.0, 2.6, 7.2, 11.8]) m.box(9.5, 14.8, 0, 0.55, z - 0.12, z + 0.12, tint(BRICK, 0.04));
       for (const z of [7.2, 11.8]) m.box(9.4, 9.64, 0, 0.75, z - 0.12, z + 0.12, P.white);
-      m.box(12.2, 14.0, 0, 1.0, 8.6, 9.8, tint(BRICK, 0.01)); // a stack of bricks, a heap of sand
-      m.turn([[1.3, 0], [0.7, 0.55], [0, 0.95]], 8, 11.4, 0, 10.2, P.riverSand);
+      m.loose(() => {
+        m.box(12.2, 14.0, 0, 1.0, 8.6, 9.8, tint(BRICK, 0.01)); // a stack of bricks, a heap of sand
+        m.turn([[1.3, 0], [0.7, 0.55], [0, 0.95]], 8, 11.4, 0, 10.2, P.riverSand);
+      });
       // two lines of brick footing on the plot not yet built, left of the lane
       const [fx0, fx1, fz] = [LX - LW - DP, LX - LW, zOf(4)];
       if (!late) for (const z of [fz - HW / 2 + 0.12, fz, fz + HW / 2 - 0.12]) m.box(fx0, fx1, 0, 0.5, z - 0.12, z + 0.12, BRICK);
@@ -186,10 +190,12 @@ export const unauthorisedColony: BuildingDef = {
       m.box(-0.72, 0.72, 1.7, 1.8, -0.72, 0.72, P.saffron);
       m.turn([[0.62, 1.8], [0.5, 2.4], [0.24, 2.95], [0.1, 3.05], [0, 3.35]], 8, 0, 0, 0, P.saffron);
       m.pane('-x', -0.6, -0.32, 0.32, 0.6, 1.5, 0x5a3a2a, 0.02);
-      m.box(-0.62, -0.6, 0.68, 0.78, -0.05, 0.05, P.windowLit);
+      m.loose(() => m.box(-0.62, -0.6, 0.68, 0.78, -0.05, 0.05, P.windowLit));
       m.rod([0.5, 1.8, 0.5], [0.5, 4.2, 0.5], 0.04, P.oakDark);
-      m.quad([0.5, 3.8, 0.5], [0.5, 3.95, 1.3], [0.5, 4.15, 1.3], [0.5, 4.2, 0.5], P.sindoor);
-      m.quad([0.5, 4.2, 0.5], [0.5, 4.15, 1.3], [0.5, 3.95, 1.3], [0.5, 3.8, 0.5], P.sindoor);
+      m.loose(() => {
+        m.quad([0.5, 3.8, 0.5], [0.5, 3.95, 1.3], [0.5, 4.15, 1.3], [0.5, 4.2, 0.5], P.sindoor);
+        m.quad([0.5, 4.2, 0.5], [0.5, 4.15, 1.3], [0.5, 3.95, 1.3], [0.5, 3.8, 0.5], P.sindoor);
+      });
     }));
     neem(b, 7.5, [LX + LW + 5.2, 0, zOf(3)], { seed: b.seed, color: P.leaf });
     b.light([LX + 1.2, 0, zOf(3)], 1.6, 0xff9a48);

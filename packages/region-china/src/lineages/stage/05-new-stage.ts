@@ -182,39 +182,47 @@ export const newStage: BuildingDef = {
     flatPoly(b, apron, SF, tint(wood, 0.05));
     strip(b, apron.map(([x, z]) => [x, z, 0.4, SF] as [number, number, number, number]), tint(wood, -0.12));
     // the curtain drawn aside, a valance across the top
-    b.sym((s) => b.box(1.3, 7.2, 0.3, red, { at: [s * 4.9, SF, ZP - 0.5] }));
-    b.box(11.4, 1.0, 0.3, tint(red, -0.06), { at: [0, SF + 6.6, ZP - 0.45] });
+    b.loose(() => {
+      b.sym((s) => b.box(1.3, 7.2, 0.3, red, { at: [s * 4.9, SF, ZP - 0.5] }));
+      b.box(11.4, 1.0, 0.3, tint(red, -0.06), { at: [0, SF + 6.6, ZP - 0.45] });
+    });
     // painted flats down both sides, borders overhead
     const sky = mix(P.glass, P.white, 0.35);
-    for (let i = 0; i < 3; i++) {
-      const z = ZP - 1.6 - i * 2.4;
-      b.sym((s) => {
-        b.box(1.8, 6.4, 0.08, i % 2 ? tint(P.leafDark, 0.12) : tint(P.leaf, -0.05), { at: [s * (5.4 + i * 0.3), SF, z] });
-        b.box(1.8, 1.6, 0.1, tint(P.bark, 0.05), { at: [s * (5.4 + i * 0.3), SF, z + 0.02] });
-      });
-      b.box(12.6, 1.0, 0.08, tint(sky, -0.05), { at: [0, SF + 6.8, z - 0.2] });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) {
+        const z = ZP - 1.6 - i * 2.4;
+        b.sym((s) => {
+          b.box(1.8, 6.4, 0.08, i % 2 ? tint(P.leafDark, 0.12) : tint(P.leaf, -0.05), { at: [s * (5.4 + i * 0.3), SF, z] });
+          b.box(1.8, 1.6, 0.1, tint(P.bark, 0.05), { at: [s * (5.4 + i * 0.3), SF, z + 0.02] });
+        });
+        b.box(12.6, 1.0, 0.08, tint(sky, -0.05), { at: [0, SF + 6.8, z - 0.2] });
+      }
+    });
     // the backdrop: sky, hills, water, a pavilion on the shore
     const bdz = ZB + WT + 0.1;
-    b.box(16.0, 8.5, 0.08, sky, { at: [0, SF, bdz] });
-    b.extrude([[-8, 0], [-5, 2.2], [-2.6, 1.2], [0.5, 3.0], [3.8, 1.4], [6, 2.4], [8, 1.0], [8, 0]], 0.06, tint(P.leafDark, 0.15), { at: [0, SF + 1.6, bdz + 0.06] });
-    b.box(16.0, 1.0, 0.1, tint(P.water, 0.1), { at: [0, SF + 1.0, bdz + 0.04] });
-    b.box(16.0, 1.0, 0.12, tint(P.leaf, -0.05), { at: [0, SF, bdz + 0.04] });
-    b.box(1.4, 0.9, 0.16, P.lacquerRed, { at: [-3.5, SF + 1.9, bdz + 0.05] });
-    b.extrude([[-1.1, 0], [1.1, 0], [0.5, 0.5], [-0.5, 0.5]], 0.16, P.greyTile, { at: [-3.5, SF + 2.8, bdz + 0.06] });
+    b.loose(() => {
+      b.box(16.0, 8.5, 0.08, sky, { at: [0, SF, bdz] });
+      b.extrude([[-8, 0], [-5, 2.2], [-2.6, 1.2], [0.5, 3.0], [3.8, 1.4], [6, 2.4], [8, 1.0], [8, 0]], 0.06, tint(P.leafDark, 0.15), { at: [0, SF + 1.6, bdz + 0.06] });
+      b.box(16.0, 1.0, 0.1, tint(P.water, 0.1), { at: [0, SF + 1.0, bdz + 0.04] });
+      b.box(16.0, 1.0, 0.12, tint(P.leaf, -0.05), { at: [0, SF, bdz + 0.04] });
+      b.box(1.4, 0.9, 0.16, P.lacquerRed, { at: [-3.5, SF + 1.9, bdz + 0.05] });
+      b.extrude([[-1.1, 0], [1.1, 0], [0.5, 0.5], [-0.5, 0.5]], 0.16, P.greyTile, { at: [-3.5, SF + 2.8, bdz + 0.06] });
+    });
     // two players on the stage
     b.figure({ at: [-1.2, SF, ZP - 1.4], color: P.lacquerRed });
     b.figure({ at: [1.0, SF, ZP - 2.2], color: tint(P.glazeGreen, -0.1) });
 
     // ------------------------------------------------ the hall: benches, two horseshoe balconies
     b.box(HX * 2 - WT * 2, 0.1, ZS - ZP - 0.5, tint(wood, -0.08), { at: [0, 0.45, (ZS + ZP) / 2], jitter: false });
-    for (let r = 0; r < 10; r++) {
-      const z = -0.6 + r * 0.95;
-      for (const x of [-3.6, 3.6]) {
-        b.box(5.6, 0.45, 0.4, tint(wood, -0.15), { at: [x, 0.55, z] });
-        b.box(5.6, 0.5, 0.08, tint(wood, -0.2), { at: [x, 1.0, z + 0.18] });
+    b.loose(() => {
+      for (let r = 0; r < 10; r++) {
+        const z = -0.6 + r * 0.95;
+        for (const x of [-3.6, 3.6]) {
+          b.box(5.6, 0.45, 0.4, tint(wood, -0.15), { at: [x, 0.55, z] });
+          b.box(5.6, 0.5, 0.08, tint(wood, -0.2), { at: [x, 1.0, z + 0.18] });
+        }
       }
-    }
+    });
     tier(b, BAL1, 9.4, 4.1, tint(wood, -0.05), plaster, seat, tint(P.cream, -0.02), gold, iron, 0.55);
     tier(b, BAL2, 9.8, 4.5, tint(wood, -0.05), plaster, seat, tint(P.cream, -0.02), gold, iron, BAL1 + 0.55);
     // boxes for honoured guests either side of the proscenium

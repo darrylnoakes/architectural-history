@@ -177,21 +177,29 @@ export const merchantHouse: BuildingDef = {
         b.panel(w, 0.35, P.egyptianBlue, { at: [mx, 2.65, z], facing: f, jitter: false });
         b.box(w - 0.4, 0.35, 0.9, tint(P.reliefRed, -0.02), { at: [mx, 0.58, za2 + (za2 > 0 ? 0 : 0.1)] });
       }
-      for (const z of [-7.6, 6.0]) b.box(3.4, 0.04, 2.4, tint(P.reliefRed, -0.06), { at: [mx, 0.58, z], jitter: false });
+      b.loose(() => {
+        for (const z of [-7.6, 6.0]) b.box(3.4, 0.04, 2.4, tint(P.reliefRed, -0.06), { at: [mx, 0.58, z], jitter: false });
+      });
       // glass lamps hung in the middle
-      for (const [x, y] of [[-1.5, 4.6], [1.5, 4.6], [0, 5.2]]) {
-        b.cyl(0.02, high - 0.4 - y, P.iron, { at: [mx + x, y + 0.4, cz], segs: 3 });
-        b.cyl(0.13, 0.4, P.windowLit, { at: [mx + x, y, cz], rTop: 0.24, segs: 6, jitter: false });
-      }
+      b.loose(() => {
+        for (const [x, y] of [[-1.5, 4.6], [1.5, 4.6], [0, 5.2]]) {
+          b.cyl(0.02, high - 0.4 - y, P.iron, { at: [mx + x, y + 0.4, cz], segs: 3 });
+          b.cyl(0.13, 0.4, P.windowLit, { at: [mx + x, y, cz], rTop: 0.24, segs: 6, jitter: false });
+        }
+      });
     }
 
     // ---- the court at work: a camel, sacks of pepper, a jar stand; and life on the roofs
     camel(b, [-1.2, 0.08, 4.6], 0.5, { kneeling: true, load: P.linenSail });
     donkey(b, [-4.4, 0.08, 7.6], 2.4, { panniers: true });
-    for (const [x, y, z] of [[1.4, 0.08, 7.6], [1.4, 0.08, 6.7], [0.6, 0.08, 7.7], [1.3, 0.62, 7.2]]) b.blob(0.46, tint(P.linenSail, b.range(-0.1, 0)), { at: [x, y + 0.28, z], stretch: [1, 0.65, 0.85], detail: 0 });
+    b.loose(() => {
+      for (const [x, y, z] of [[1.4, 0.08, 7.6], [1.4, 0.08, 6.7], [0.6, 0.08, 7.7], [1.3, 0.62, 7.2]]) b.blob(0.46, tint(P.linenSail, b.range(-0.1, 0)), { at: [x, y + 0.28, z], stretch: [1, 0.65, 0.85], detail: 0 });
+    });
     waterStand(b, [1.6, 0.08, -1.0], 0);
-    for (const x of [-10.6, -7.6]) for (const z of [-15, -12]) b.box(0.1, 2, 0.1, P.palmLog, { at: [x, 10.6, z] });
-    b.box(3.6, 0.1, 3.6, P.reedMat, { at: [-9.1, 12.6, -13.5] });
+    b.loose(() => {
+      for (const x of [-10.6, -7.6]) for (const z of [-15, -12]) b.box(0.1, 2, 0.1, P.palmLog, { at: [x, 10.6, z] });
+      b.box(3.6, 0.1, 3.6, P.reedMat, { at: [-9.1, 12.6, -13.5] });
+    });
     b.box(1.9, 2.1, 2.2, plaster, { at: [0.9, 10.6, -14.8] });
     b.panel(0.8, 1.75, P.oakDark, { at: [0.9, 10.65, -13.7], jitter: false });
     pots(b, [-4.4, 10.66, -12], 3);

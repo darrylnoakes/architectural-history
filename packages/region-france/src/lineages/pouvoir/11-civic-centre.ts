@@ -60,11 +60,13 @@ function forecourt(b: Builder): void {
   ] as [number, number, number, number][]) {
     b.box(w, 0.45, d, edge, { at: [x, 0, z] });
     b.box(w - 0.3, 0.05, d - 0.3, P.grass, { at: [x, 0.45, z], jitter: false });
-    for (const dx of spread(Math.round(w / 1.6), -w / 2 + 0.8, w / 2 - 0.8)) b.blob(0.45, P.grassDry, { at: [x + dx, 0.75, z + (dx > 0 ? 0.6 : -0.5)], stretch: [1, 0.8, 1] });
+    b.lasting(() => {
+      for (const dx of spread(Math.round(w / 1.6), -w / 2 + 0.8, w / 2 - 0.8)) b.blob(0.45, P.grassDry, { at: [x + dx, 0.75, z + (dx > 0 ? 0.6 : -0.5)], stretch: [1, 0.8, 1] });
+    });
     b.tree(7, { kind: 'round', at: [x + w / 2 - 1.2, 0.45, z] });
     b.collider(w, d, { at: [x, 0, z] });
   }
-  for (const x of [3.5, 13]) b.box(2.4, 0.45, 0.6, larch, { at: [x, 0, 14.5] });
+  b.loose(() => { for (const x of [3.5, 13]) b.box(2.4, 0.45, 0.6, larch, { at: [x, 0, 14.5] }); });
 }
 
 /** The tram line: grassed track, two rails, overhead wire, and the stop with its shelter. */

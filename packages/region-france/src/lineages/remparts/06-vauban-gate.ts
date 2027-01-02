@@ -224,11 +224,13 @@ export const vaubanGateStage: BuildingDef = {
         b.group({ at: [s * (GG - 0.4), 0, CS + CW + 0.55], rotY: -s * 1.35 }, () => b.box(GG - 0.6, 1.2, 0.1, oak, { at: [-s * (GG - 0.6) / 2, 0.3, 0], ...NJ }));
       });
       // cannon on the bastions, trained along the ditch
-      b.sym((s) => {
-        b.group({ at: [s * 12.4, VAUBAN.top, 0.9], rotY: -s * 1.35 }, () => {
-          b.box(0.9, 0.5, 1.8, P.oak, { at: [0, 0.32, 0], ...NJ });
-          b.sym((t) => b.log(0.4, 0.14, P.oakDark, { at: [t * 0.55, 0, 0.35], segs: 10, jitter: false }));
-          b.log(0.2, 2.6, P.castIron, { at: [0, 0.82, 0.6], axis: 'z', segs: 8, jitter: false });
+      b.loose(() => {
+        b.sym((s) => {
+          b.group({ at: [s * 12.4, VAUBAN.top, 0.9], rotY: -s * 1.35 }, () => {
+            b.box(0.9, 0.5, 1.8, P.oak, { at: [0, 0.32, 0], ...NJ });
+            b.sym((t) => b.log(0.4, 0.14, P.oakDark, { at: [t * 0.55, 0, 0.35], segs: 10, jitter: false }));
+            b.log(0.2, 2.6, P.castIron, { at: [0, 0.82, 0.6], axis: 'z', segs: 8, jitter: false });
+          });
         });
       });
     } else {

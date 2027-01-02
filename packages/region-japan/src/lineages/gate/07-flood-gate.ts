@@ -50,19 +50,21 @@ export const floodGate: BuildingDef = {
     const inner = QUAY + 0.9;
     b.sym((s) => {
       const p: [number, number][] = s > 0 ? [[inner, 0], [20, 0]] : [[-20, 0], [-inner, 0]];
-      sweep(b, p, SEC, P.turf);
       const xm = (s * (inner + 20)) / 2;
       const L = 20 - inner;
-      // block facing: a slab, joints across and along it, a toe beam
-      const slope = Math.hypot(5.4, CREST);
-      b.group({ at: [xm, CREST / 2 + 0.05, -6.7], rot: [-Math.atan2(CREST, 5.4), 0, 0] }, () => {
-        b.box(L, 0.1, slope, pale, { ...NJ });
-        for (let i = 1; i < 9; i++) b.box(0.06, 0.03, slope, P.concreteDark, { at: [-L / 2 + (L * i) / 9, 0.09, 0], ...NJ });
-        for (let i = 1; i < 5; i++) b.box(L, 0.03, 0.06, P.concreteDark, { at: [0, 0.09, -slope / 2 + (slope * i) / 5], ...NJ });
+      b.solid(() => {
+        sweep(b, p, SEC, P.turf);
+        // block facing: a slab, joints across and along it, a toe beam
+        const slope = Math.hypot(5.4, CREST);
+        b.group({ at: [xm, CREST / 2 + 0.05, -6.7], rot: [-Math.atan2(CREST, 5.4), 0, 0] }, () => {
+          b.box(L, 0.1, slope, pale, { ...NJ });
+          for (let i = 1; i < 9; i++) b.box(0.06, 0.03, slope, P.concreteDark, { at: [-L / 2 + (L * i) / 9, 0.09, 0], ...NJ });
+          for (let i = 1; i < 5; i++) b.box(L, 0.03, 0.06, P.concreteDark, { at: [0, 0.09, -slope / 2 + (slope * i) / 5], ...NJ });
+        });
+        b.box(L, 0.45, 0.5, conc, { at: [xm, 0, -9.5] });
+        // the wing wall that ends the bank at the river: the same section, a hand higher
+        b.extrude([[9.7, -0.3], [9.7, 0.3], [4.1, CREST + 0.3], [-2.9, CREST + 0.05], [-7.5, 0.3], [-7.5, -0.3]], 0.9, conc, { at: [s * (QUAY + 0.55), 0, 0], rotY: Math.PI / 2, ...NJ });
       });
-      b.box(L, 0.45, 0.5, conc, { at: [xm, 0, -9.5] });
-      // the wing wall that ends the bank at the river: the same section, a hand higher
-      b.extrude([[9.7, -0.3], [9.7, 0.3], [4.1, CREST + 0.3], [-2.9, CREST + 0.05], [-7.5, 0.3], [-7.5, -0.3]], 0.9, conc, { at: [s * (QUAY + 0.55), 0, 0], rotY: Math.PI / 2, ...NJ });
       // the path along the top, and its rail on the lake side
       b.box(L, 0.06, 2.4, P.tarmac, { at: [xm, CREST, 1.3], ...NJ });
       for (let i = 0; i < 6; i++) b.box(0.08, 1.0, 0.08, P.steel, { at: [s * (inner + 1.4 + i * 2.45), CREST, -3.7], ...NJ });
@@ -171,13 +173,13 @@ export const floodGate: BuildingDef = {
     for (let i = 0; i < 2; i++) {
       b.group({ at: [18.2, 0.35 + i * 0.75, 9.8] }, () => {
         b.sym((s) => b.box(1.5, 0.08, 0.1, P.steel, { at: [0, -0.02, s * 1.2] }));
-        b.blob(0.65, i ? P.cladYellow : P.neonRed, { at: [0, 0.08, 0], stretch: [1, 0.5, 2.6], glow: false });
+        b.loose(() => { b.blob(0.65, i ? P.cladYellow : P.neonRed, { at: [0, 0.08, 0], stretch: [1, 0.5, 2.6], glow: false }); });
       });
     }
     b.sym((s) => b.sym((t) => b.box(0.08, 1.7, 0.08, P.steel, { at: [18.2 + s * 0.78, 0, 9.8 + t * 1.2] })));
     b.collider(1.8, 3.4, { at: [18.2, 0, 9.8] });
     // sandbags stacked ready
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) b.blob(0.32, mix(P.sand, P.white, 0.4), { at: [8.2 + (i + r / 2) * 0.55 - 0.5, 0.2 + r * 0.26, 8.2], stretch: [1, 0.5, 0.8], detail: 0 });
+    b.loose(() => { for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - r; i++) b.blob(0.32, mix(P.sand, P.white, 0.4), { at: [8.2 + (i + r / 2) * 0.55 - 0.5, 0.2 + r * 0.26, 8.2], stretch: [1, 0.5, 0.8], detail: 0 }); });
     // the hazard map, and the post banded with flood depths
     b.group({ at: [-8.6, 0, 9.3] }, () => {
       b.sym((s) => b.box(0.1, 2.3, 0.1, P.steel, { at: [s * 1.25, 0, 0] }));
@@ -201,6 +203,6 @@ export const floodGate: BuildingDef = {
       const z = b.range(-12.7, -10.6);
       reeds.push({ p0: [x, 0, z], p1: [x + b.range(-0.3, 0.3), b.range(1.4, 2.3), z + b.range(-0.2, 0.3)], r: 0.04 });
     }
-    stakes(b, reeds, mix(P.reed, P.leaf, 0.45));
+    b.lasting(() => { stakes(b, reeds, mix(P.reed, P.leaf, 0.45)); });
   },
 };

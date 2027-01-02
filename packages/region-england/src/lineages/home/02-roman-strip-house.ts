@@ -74,10 +74,14 @@ export const romanStripHouse: BuildingDef = {
     // wares: amphorae and bowls
     const pot = (x: number, z: number, y = 0) =>
       b.lathe([[0.01, 0], [0.08, 0.05], [0.2, 0.35], [0.18, 0.65], [0.06, 0.8], [0.07, 0.95]], P.terracotta, { at: [x, y, z], segs: 8 });
-    pot(-2.4, zf - 2.9);
-    pot(-2.0, zf - 3.0);
-    pot(-1.6, zf - 2.95);
-    for (const x of [-2.0, -1.4, -0.8, -0.2]) b.cyl(0.14, 0.1, tint(P.terracotta, -0.1), { at: [x, 1.01, zf - 0.6], rTop: 0.2, segs: 8 });
+    b.loose(() => {
+      pot(-2.4, zf - 2.9);
+      pot(-2.0, zf - 3.0);
+      pot(-1.6, zf - 2.95);
+    });
+    b.loose(() => {
+      for (const x of [-2.0, -1.4, -0.8, -0.2]) b.cyl(0.14, 0.1, tint(P.terracotta, -0.1), { at: [x, 1.01, zf - 0.6], rTop: 0.2, segs: 8 });
+    });
     // partition with a doorway into the house behind
     b.panel(0.9, 2.0, P.timberBlack, { at: [1.6, sill, zf - shopD], facing: '+z' });
 

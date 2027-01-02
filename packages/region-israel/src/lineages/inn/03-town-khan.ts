@@ -161,10 +161,10 @@ b.group({ at: [X1 + 2.1, 0, CZ], rotY: -Math.PI / 2 }, () => hall(b, 5, CD / 5, 
     if (y1955 && !y2010) for (const [x, z, r] of [[-12, -6, 1.3], [-9.4, -14.8, 1.5], [-3, -13.9, 1.2], [4, -15.4, 1.6], [-13.4, 3, 1.4], [6.8, -9.6, 0.8]] as const) b.blob(r, tint(stone, -0.06), { at: [x, r * 0.15, z], stretch: [1.3, 0.55, 1], detail: 0, ...Q }).blob(r * 0.4, P.bathaScrub, { at: [x + r, 0.2, z + 0.8], detail: 0, ...Q });
     if (y2010) {
       // an awning on steel posts, a stage and rows of benches
-      for (const x of [-8.4, 1.6]) for (const z of [-9.8, -4.4]) b.cyl(0.07, z < -6 ? 4.4 : 3.7, P.iron, { at: [x, 0.06, z], segs: 6, ...Q });
-      b.beam([-3.4, 4.5, -10], [-3.4, 3.8, -4.2], 10.4, 0.07, P.linenSail, Q);
+      b.loose(() => { for (const x of [-8.4, 1.6]) for (const z of [-9.8, -4.4]) b.cyl(0.07, z < -6 ? 4.4 : 3.7, P.iron, { at: [x, 0.06, z], segs: 6, ...Q }); });
+      b.loose(() => { b.beam([-3.4, 4.5, -10], [-3.4, 3.8, -4.2], 10.4, 0.07, P.linenSail, Q); });
       b.box(8, 0.45, 3.4, P.stockadeTimber, { at: [-3.4, 0.06, -8], ...Q });
-      for (const z of [2.6, 4.2, 5.8]) b.box(7, 0.42, 0.45, P.stockadeTimber, { at: [-3.6, 0.06, z], ...Q });
+      b.loose(() => { for (const z of [2.6, 4.2, 5.8]) b.box(7, 0.42, 0.45, P.stockadeTimber, { at: [-3.6, 0.06, z], ...Q }); });
       for (const [x, z] of [[-9.6, 7.8], [8, -9.8], [-9.6, -10.6]] as const) { b.box(0.16, 0.7, 0.16, P.windowLit, { at: [x, 0.06, z], ...Q }); b.light([x, 0, z], 3.6); }
       b.box(6, 0.055, 27.6, P.gravel, { at: [-13.8, 0, -4.6], ...Q });
     }

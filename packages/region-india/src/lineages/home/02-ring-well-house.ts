@@ -130,12 +130,14 @@ export const ringWellHouse: BuildingDef = {
     pot(b, [-s * 0.85, h0, -0.8], 0.2, 0x3a3634); // black polished ware
     // the hearth against the yard wall
     b.box(0.7, 0.3, 0.5, tint(mud, -0.08), { at: [s * 3.45, h0, -3.6], ...Q });
-    b.box(0.25, 0.06, 0.25, P.windowLit, { at: [s * 3.45, h0 + 0.29, -3.6], ...Q });
-    // an oil lamp in a saucer, set down beside the way in
-    b.cyl(0.1, 0.05, P.terracotta, { at: [s * 1.75, h0, 6.05], segs: 6, ...Q });
-    b.box(0.05, 0.08, 0.05, P.windowLit, { at: [s * 1.75, h0 + 0.05, 6.05], ...Q });
-    b.light([s * 1.75, h0, 6.05], 1.8, 0xff9a48);
-    b.light([s * 3.3, h0, -3.4], 2.2, 0xff8a3c);
+    b.loose(() => {
+      b.box(0.25, 0.06, 0.25, P.windowLit, { at: [s * 3.45, h0 + 0.29, -3.6], ...Q });
+      // an oil lamp in a saucer, set down beside the way in
+      b.cyl(0.1, 0.05, P.terracotta, { at: [s * 1.75, h0, 6.05], segs: 6, ...Q });
+      b.box(0.05, 0.08, 0.05, P.windowLit, { at: [s * 1.75, h0 + 0.05, 6.05], ...Q });
+      b.light([s * 1.75, h0, 6.05], 1.8, 0xff9a48);
+      b.light([s * 3.3, h0, -3.4], 2.2, 0xff8a3c);
+    });
     if (trait(b, 'bed') < 0.6) charpoy(b, [s * 1.9, h0, 0.6], 0.3);
 
     b.collider(8.6, 3, { at: [0, 0, plan === 1 ? -6.3 : 3.3] });

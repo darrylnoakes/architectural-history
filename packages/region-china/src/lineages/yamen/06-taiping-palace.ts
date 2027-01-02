@@ -171,9 +171,11 @@ export const taipingPalace: BuildingDef = {
     }
     b.box(0.18, 0.2, 12.2, P.tungOilWood, { at: [hx, 5.2, -10] });
     // bamboo scaffolding and a stack of timber
-    for (const z of [-16.4, -12, -7.6, -3.6]) b.cyl(0.05, 6.0, P.bamboo, { at: [hx - 2.4, 0, z], segs: 4 });
-    for (const y of [2.0, 4.0]) b.box(0.08, 0.08, 13.0, P.bamboo, { at: [hx - 2.4, y, -10] });
-    for (let i = 0; i < 4; i++) b.log(0.14, 5.0, P.tungOilWood, { at: [11.0, i < 3 ? 0 : 0.26, -12.6 + (i < 3 ? i * 0.3 : 0.15)], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (const z of [-16.4, -12, -7.6, -3.6]) b.cyl(0.05, 6.0, P.bamboo, { at: [hx - 2.4, 0, z], segs: 4 });
+      for (const y of [2.0, 4.0]) b.box(0.08, 0.08, 13.0, P.bamboo, { at: [hx - 2.4, y, -10] });
+    });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.14, 5.0, P.tungOilWood, { at: [11.0, i < 3 ? 0 : 0.26, -12.6 + (i < 3 ? i * 0.3 : 0.15)], axis: 'z', segs: 6 }); });
     b.collider(4.6, 13, { at: [hx, 0, -10] });
 
     // ------------------------------------------------ the rear hall: two storeys, a gallery under a pent eave
@@ -198,7 +200,7 @@ export const taipingPalace: BuildingDef = {
     const pond: [number, number][] = [[-19.6, 12], [-6, 13], [-3.4, 4], [-6.6, -6], [-12, -9], [-19.6, -7]];
     b.dig(pond, 1.1, { slope: 1.3, color: P.water });
     for (const [x, z, r] of [[-19.2, 14.5, 1.3], [-17.6, 15.8, 0.9], [-4.4, -8.4, 1.0], [-20, -9.4, 1.1], [-15.6, 15.4, 0.7]] as [number, number, number][]) {
-      b.blob(r, P.taihuStone, { at: [x, r * 0.6, z], stretch: [1, 1.6, 0.9], detail: 0 });
+      b.solid(() => { b.blob(r, P.taihuStone, { at: [x, r * 0.6, z], stretch: [1, 1.6, 0.9], detail: 0 }); });
     }
     // a square pavilion on the bank, half over the water
     const px = -13;

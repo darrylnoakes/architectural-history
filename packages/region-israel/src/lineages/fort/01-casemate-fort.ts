@@ -89,7 +89,7 @@ function build(b: Builder) {
   b.box(3, 0.42, 0.55, P.limePlasterLevant, { at: [-3.4, 0, A + 0.35] });
   const pots = new Bag();
   for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 0.12 * Math.sqrt(i) * 1.6; pots.box(fr([-5.8 + Math.sin(a) * r, 0, 18.75 + Math.cos(a) * r], a), -0.12, 0.12, 0, 0.24 - i * 0.012, -0.05, 0.05); }
-  pots.add(b, P.terracotta);
+  b.loose(() => { pots.add(b, P.terracotta); });
 
   // ---- doors from the yard into the rooms of the wall
   const D = new Bag();

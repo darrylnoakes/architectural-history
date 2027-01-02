@@ -91,7 +91,7 @@ export const dalanHouse: BuildingDef = {
     for (const x of [-5.2, 0, 5.2]) niche(b, [x, DY, -6.7], '+z', 2.2, 3.0, 1.2, 2.3, inner, x ? shade : P.oakDark);
     b.chhajja(15.4, 0.8, stone, { at: [0, DH - 0.35, 0], spacing: 1.9, bracketH: 0.5 });
     parapet(b, rect(-7.6, 7.6, -7.9, 0.05), DH, 0.65, wall);
-    b.box(3.0, 0.08, 2.2, P.sindoor, { at: [-4.6, DY + 0.08, -3.4] });
+    b.loose(() => b.box(3.0, 0.08, 2.2, P.sindoor, { at: [-4.6, DY + 0.08, -3.4] }));
     b.log(0.18, 1.5, P.chunam, { at: [-4.6, DY + 0.16, -4.2], segs: 8 });
 
     // ---- corner rooms flanking it: one with a dome, one with a roof terrace and a stair
@@ -130,7 +130,7 @@ export const dalanHouse: BuildingDef = {
       gardenTree(b, [s * 6.2, 0, -10.4], 4.2);
       gardenTree(b, [s * 9.6, 0, -16.2], 4.8, P.leaf);
       b.tree(1.2, { at: [s * 4.2, 0, -16.4], kind: 'bush', color: P.leaf });
-      b.box(4.4, 0.25, 2.0, P.leafDark, { at: [s * 8.6, 0.05, -11.2] });
+      b.lasting(() => b.box(4.4, 0.25, 2.0, P.leafDark, { at: [s * 8.6, 0.05, -11.2] }));
     });
 
     // string cots carried up for the hot nights
@@ -143,7 +143,9 @@ export const dalanHouse: BuildingDef = {
     gardenTree(b, [4.0, 0.1, 3.8], 5.0, P.leaf);
     b.box(1.5, 0.4, 1.5, stone, { at: [4.0, 0.1, 3.8] });
     const aw = P.saffron;
-    quad(b, [[3.3, 3.2, 11.75], [7.5, 3.2, 11.75], [7.3, 2.5, 8.9], [3.5, 2.5, 8.9]], mix(aw, P.limewash, 0.5));
-    b.sym((s) => b.cyl(0.05, 2.5, P.oak, { at: [5.4 + s * 1.9, 0.1, 8.9], segs: 5 }));
+    b.loose(() => {
+      quad(b, [[3.3, 3.2, 11.75], [7.5, 3.2, 11.75], [7.3, 2.5, 8.9], [3.5, 2.5, 8.9]], mix(aw, P.limewash, 0.5));
+      b.sym((s) => b.cyl(0.05, 2.5, P.oak, { at: [5.4 + s * 1.9, 0.1, 8.9], segs: 5 }));
+    });
   },
 };

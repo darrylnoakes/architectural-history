@@ -103,9 +103,11 @@ export const postStation: BuildingDef = {
     // ---- the yard: well, fodder, a hitching rail, horses ready to go
     well(b, [2.6, 0, 1.6]);
     for (const [x, z, h] of [[9.0, 8.6, 2.3], [6.6, 10.2, 1.9]] as const) {
-      b.cyl(1.05, h * 0.6, P.kayaThatch, { at: [x, 0, z], rTop: 0.95, segs: 9 });
-      b.cone(1.25, h * 0.6, tint(P.kayaThatch, -0.04), { at: [x, h * 0.55, z], segs: 9 });
-      b.cyl(0.05, h + 0.6, P.bark, { at: [x, 0, z], segs: 5 });
+      b.loose(() => {
+        b.cyl(1.05, h * 0.6, P.kayaThatch, { at: [x, 0, z], rTop: 0.95, segs: 9 });
+        b.cone(1.25, h * 0.6, tint(P.kayaThatch, -0.04), { at: [x, h * 0.55, z], segs: 9 });
+        b.cyl(0.05, h + 0.6, P.bark, { at: [x, 0, z], segs: 5 });
+      });
     }
     b.sym((s) => b.cyl(0.08, 1.1, wood, { at: [-2.4 + s * 1.5, 0, 5.2], segs: 5 }));
     b.log(0.06, 3.4, wood, { at: [-2.4, 0.95, 5.2], segs: 5 });

@@ -134,7 +134,9 @@ export const stateMosque: BuildingDef = {
     // ---- inside: niche, pulpit, electric chandeliers
     b.archway(4.4, 6.4, cream, { at: [CX, FL, Z0 + 0.85], t: 0.45, open: 1.9, openH: 4.2, shape: 'pointed', blind: P.marbleGreen, surround: cream, surround2: red });
     pulpit(b, [CX + 3.2, FL, Z0 + 1.1], P.cedarMast);
-    for (const [u, v] of [[-8, -14.5], [0, -14.5], [8, -14.5], [-8, -2], [0, -2], [8, -2]]) { b.lathe([[0.5, 0], [0.62, 0.25], [0.2, 0.5]], P.windowLit, { at: [CX + u, 5.4, v], segs: 6, ...STILL }); b.light([CX + u, FL + 0.1, v], 4.2, 0xffe2b0); }
+    b.loose(() => {
+      for (const [u, v] of [[-8, -14.5], [0, -14.5], [8, -14.5], [-8, -2], [0, -2], [8, -2]]) { b.lathe([[0.5, 0], [0.62, 0.25], [0.2, 0.5]], P.windowLit, { at: [CX + u, 5.4, v], segs: 6, ...STILL }); b.light([CX + u, FL + 0.1, v], 4.2, 0xffe2b0); }
+    });
 
     // ---- the square: lamps on posts, low wall at the sides
     const pave = (y: number, c: number, j = false) => slab(b, -22, 22, 11.4, 25, 0, y, c, { jitter: j });

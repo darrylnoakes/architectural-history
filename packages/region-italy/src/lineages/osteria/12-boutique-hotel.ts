@@ -44,7 +44,7 @@ export const boutiqueHotel: BuildingDef = {
     for (const x of spread(3, 1.0, 8.6)) cafeTable(b, [x, 0.1, 7.9], P.white, P.castIron, 2);
     for (const x of [-0.6, 9.6]) {
       b.box(0.8, 0.6, 0.8, P.cladGrey, { at: [x, 0.1, ZF + 0.9] });
-      b.blob(0.5, P.leafDark, { at: [x, 0.99, ZF + 0.9], detail: 0 });
+      b.lasting(() => { b.blob(0.5, P.leafDark, { at: [x, 0.99, ZF + 0.9], detail: 0 }); });
     }
 
     // the yard: tables, olives in big pots, festoon lights
@@ -53,9 +53,11 @@ export const boutiqueHotel: BuildingDef = {
       b.cyl(0.6, 0.8, P.cotto, { at: [x, 0.04, z], rTop: 0.7, segs: 8 });
       b.tree(3.4, { at: [x, 0.8, z], kind: 'olive' });
     }
-    for (let i = 0; i < 7; i++) {
-      b.beam([-XO + 0.5 + i * 2.2, 4.0, ZFI - 0.1], [-XO + 1.6 + i * 2.2, 3.5, BZI + 0.2 + (i % 2) * 0.3], 0.03, 0.03, P.windowLit);
-    }
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) {
+        b.beam([-XO + 0.5 + i * 2.2, 4.0, ZFI - 0.1], [-XO + 1.6 + i * 2.2, 3.5, BZI + 0.2 + (i % 2) * 0.3], 0.03, 0.03, P.windowLit);
+      }
+    });
     b.collider(1.8, 1.8, { at: [lx, 0, lz] });
   },
 };

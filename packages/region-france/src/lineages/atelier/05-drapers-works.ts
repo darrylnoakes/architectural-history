@@ -136,7 +136,7 @@ export const drapersWorks: BuildingDef = {
     b.chimney(1.2, top + 2.0, 1.2, P.briqueNord, { at: [dx + 3.5, 0, dz - 2.4] });
     // poles hung with dyed hanks in the hall
     b.box(DW - 1.5, 0.1, 0.1, timber, { at: [dx, 3.2, dz + 2.3] });
-    lin(6, dx - 4, dx + 4).forEach((x, i) => b.box(0.5, 1.1, 0.06, [WOAD, MADDER, WELD][i % 3], { at: [x, 2.1, dz + 2.3], jitter: false }));
+    b.loose(() => { lin(6, dx - 4, dx + 4).forEach((x, i) => b.box(0.5, 1.1, 0.06, [WOAD, MADDER, WELD][i % 3], { at: [x, 2.1, dz + 2.3], jitter: false })); });
 
     // ---- the washing stage: a planked platform over the river, steps down to the water, rinsing poles
     const wx = -8.0;
@@ -146,8 +146,10 @@ export const drapersWorks: BuildingDef = {
     b.box(6.0, 0.1, 0.1, P.oak, { at: [wx, 1.1, BANK - 3.3] });
     for (const x of [wx - 2.8, wx + 2.8]) b.box(0.12, 1.1, 0.12, P.oak, { at: [x, 0.1, BANK - 3.3] });
     // lengths of cloth trailing in the current to rinse
-    b.box(0.9, 0.04, 3.0, WOAD, { at: [wx - 1.5, WATER + 0.02, BANK - 4.8], jitter: false });
-    b.box(0.9, 0.04, 2.6, MADDER, { at: [wx + 0.2, WATER + 0.02, BANK - 4.6], jitter: false });
+    b.loose(() => {
+      b.box(0.9, 0.04, 3.0, WOAD, { at: [wx - 1.5, WATER + 0.02, BANK - 4.8], jitter: false });
+      b.box(0.9, 0.04, 2.6, MADDER, { at: [wx + 0.2, WATER + 0.02, BANK - 4.6], jitter: false });
+    });
     b.deck(6.0, 3.8, 0.19, { at: [wx, 0, BANK - 1.5] });
 
     // ---- the tenter ground in front: rows of frames with dyed and undyed cloth
@@ -156,10 +158,12 @@ export const drapersWorks: BuildingDef = {
     tenter(b, 6.0, 8.2, 16, b.pick([P.cream, WELD]), timber);
     tenter(b, -11.0, 5.2, 10, P.cream, timber);
     // bales of wool and a cart of woad balls (coques de guède)
-    for (let i = 0; i < 4; i++) b.box(1.0, 0.7, 0.8, P.cream, { at: [0.6 + (i % 2) * 1.1, Math.floor(i / 2) * 0.7, -1.6] });
-    b.box(2.4, 0.2, 1.3, P.oak, { at: [-12.5, 0.9, 1.4] });
-    for (const z of [0.75, 2.05]) b.log(0.5, 0.1, P.oakDark, { at: [-12.5, 0, z], axis: 'x', segs: 10 });
-    for (let i = 0; i < 6; i++) b.sphere(0.25, 0x4c5a3c, { at: [-13.2 + (i % 3) * 0.55, 1.35, 1.1 + Math.floor(i / 3) * 0.55], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(1.0, 0.7, 0.8, P.cream, { at: [0.6 + (i % 2) * 1.1, Math.floor(i / 2) * 0.7, -1.6] }); });
+    b.loose(() => {
+      b.box(2.4, 0.2, 1.3, P.oak, { at: [-12.5, 0.9, 1.4] });
+      for (const z of [0.75, 2.05]) b.log(0.5, 0.1, P.oakDark, { at: [-12.5, 0, z], axis: 'x', segs: 10 });
+      for (let i = 0; i < 6; i++) b.sphere(0.25, 0x4c5a3c, { at: [-13.2 + (i % 3) * 0.55, 1.35, 1.1 + Math.floor(i / 3) * 0.55], segs: 5 });
+    });
     // the street wall and gate of the monks' works, kept
     precinctWall(b, tint(P.craie, -0.06), P.craie, tile);
 

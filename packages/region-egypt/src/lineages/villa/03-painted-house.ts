@@ -69,9 +69,11 @@ export const paintedHouse: BuildingDef = {
     mudRange(b, rect(-X, -6, zc, 11), 3.2, mud, { roof });
     for (const z of [4, 8.4]) door(b, [-5.95, 0.05, z], '+x', 0.95, 1.95, white, P.cedarMast);
     fuel(b, [-10.6, 3.25, 8.4], 2.2, 1.8, 0.8);
-    b.box(0.1, 1.9, 0.1, P.palmLog, { at: [-8, 3.2, 2] });
-    b.sym((s) => b.sym((k) => b.box(0.1, 1.8, 0.1, P.palmLog, { at: [-9.6 + s * 1.7, 3.22, 3.2 + k * 1.3] })));
-    b.box(3.8, 0.1, 3, P.reedMat, { at: [-9.6, 5.0, 3.2] });
+    b.loose(() => {
+      b.box(0.1, 1.9, 0.1, P.palmLog, { at: [-8, 3.2, 2] });
+      b.sym((s) => b.sym((k) => b.box(0.1, 1.8, 0.1, P.palmLog, { at: [-9.6 + s * 1.7, 3.22, 3.2 + k * 1.3] })));
+      b.box(3.8, 0.1, 3, P.reedMat, { at: [-9.6, 5.0, 3.2] });
+    });
 
     // ---- the dining room: painted walls, and a dome on an eight-sided ring
     const R = 3.1, t = 0.55, h = 3.6, dz = zc - R, cut = b.cutaway;
@@ -121,7 +123,7 @@ export const paintedHouse: BuildingDef = {
       // couches of brick on three sides, and a low table
       slab(b, rect(-2.4, 2.4, iz + 0.05, iz + 1.1), 0.1, 0.5, P.limewashNile);
       b.sym((s) => slab(b, s > 0 ? rect(1.45, 2.5, iz + 1.1, dz + 1.7) : rect(-2.5, -1.45, iz + 1.1, dz + 1.7), 0.1, 0.5, P.limewashNile));
-      b.cyl(0.5, 0.5, P.cedarMast, { at: [0, 0.1, dz + 0.1], segs: 8, rTop: 0.62 });
+      b.loose(() => b.cyl(0.5, 0.5, P.cedarMast, { at: [0, 0.1, dz + 0.1], segs: 8, rTop: 0.62 }));
     }
 
     // ---- vaulted rooms either side of it
@@ -139,7 +141,9 @@ export const paintedHouse: BuildingDef = {
     for (const x of [-12.8, -9.8, -6.8, -3.8]) b.box(0.15, 2.2, 0.15, P.palmLog, { at: [x, 0, -13.7] });
     b.box(9.6, 0.14, 3.2, P.reedMat, { at: [-8.3, 2.2, -15.1] });
     slab(b, rect(-12.9, -3.6, -16.4, -15.8), 0, 0.65, mud);
-    for (let i = 0; i < 5; i++) b.box(1.3, 0.05, 0.36, P.wheatStubble, { at: [-12 + i * 1.85, 0.64, -16.1], jitter: false });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.box(1.3, 0.05, 0.36, P.wheatStubble, { at: [-12 + i * 1.85, 0.64, -16.1], jitter: false });
+    });
     donkey(b, [-10.8, 0.05, -14.6], Math.PI);
     donkey(b, [-7, 0.05, -12.4], 1.1, { panniers: true, color: 0x8d7f72 });
     oven(b, [12.2, 0.05, -11.2], '-x', 0.6);
@@ -174,12 +178,16 @@ export const paintedHouse: BuildingDef = {
       b.beam([6.4, 1.05, 2.2], [12.6, 1.75, 2.2], 0.3, 0.34, P.palmLog, same);
       b.box(0.8, 0.8, 0.8, P.greyGranite, { at: [12.3, 0.35, 2.2], ...same });
       b.cyl(0.05, 0.6, P.linenSail, { at: [12.3, 1.1, 2.2], segs: 4, ...same });
-      for (const [x, z] of [[7.4, 9.9], [8.1, 10], [7.6, 9.3]]) b.lathe([[0.1, 0], [0.3, 0.35], [0.28, 0.62], [0.12, 0.8], [0.15, 0.9]], P.terracotta, { at: [x, 0.05, z], segs: 7, ...same });
+      b.loose(() => {
+        for (const [x, z] of [[7.4, 9.9], [8.1, 10], [7.6, 9.3]]) b.lathe([[0.1, 0], [0.3, 0.35], [0.28, 0.62], [0.12, 0.8], [0.15, 0.9]], P.terracotta, { at: [x, 0.05, z], segs: 7, ...same });
+      });
       slab(b, rect(6.6, 12.9, 0.3, 0.9), 0.05, 0.35, mix(mud, P.mudBrickEgypt, 0.6), same); // fallen roof mud swept to the wall
     } else {
       slab(b, rect(e.x0 + 0.3, e.x1 - 0.3, e.z0, e.z1), 2.8, 0.24, roof, same);
-      b.box(2.2, 0.08, 2.2, P.reedMat, { at: [10.4, 3.04, 7.6], ...same });
-      b.box(1.9, 0.08, 1.9, mix(P.reliefRed, P.mudBrickEgypt, 0.6), { at: [10.4, 3.1, 7.6], ...same });
+      b.loose(() => {
+        b.box(2.2, 0.08, 2.2, P.reedMat, { at: [10.4, 3.04, 7.6], ...same });
+        b.box(1.9, 0.08, 1.9, mix(P.reliefRed, P.mudBrickEgypt, 0.6), { at: [10.4, 3.1, 7.6], ...same });
+      });
     }
   },
 };

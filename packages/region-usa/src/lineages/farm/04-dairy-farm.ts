@@ -178,7 +178,9 @@ function cornCrib(b: Builder): void {
   const slat = tint(P.oakSilver, -0.08);
   for (const x of [-len / 2 + 0.3, 0, len / 2 - 0.3]) for (const s of [-1, 1]) b.box(0.3, y0, 0.3, P.concrete, { at: [cx + x, 0, cz + s * (b0 - 0.15)] });
   b.box(len + 0.1, 0.12, b0 * 2 + 0.1, P.oak, { at: [cx, y0 - 0.12, cz] });
-  b.extrude([[-b0, 0], [b0, 0], [b1, y1 - y0], [-b1, y1 - y0]], len - 0.1, P.gold, { at: [cx, y0, cz], rotY: Math.PI / 2 });
+  b.loose(() => {
+    b.extrude([[-b0, 0], [b0, 0], [b1, y1 - y0], [-b1, y1 - y0]], len - 0.1, P.gold, { at: [cx, y0, cz], rotY: Math.PI / 2 });
+  });
   const out: number[] = [];
   for (const s of [1, -1]) {
     for (let y = 0.05; y < y1 - y0 - 0.1; y += 0.26) {
@@ -200,35 +202,39 @@ function cornCrib(b: Builder): void {
 
 /** A light grey tractor of the Fordson kind: big lugged rear wheels, small front ones, no cab. */
 function tractor(b: Builder, at: [number, number, number], rotY: number): void {
-  const grey = 0x6d7175;
-  b.group({ at, rotY }, () => {
-    b.box(0.62, 0.6, 1.8, grey, { at: [0, 0.55, 0.35] });
-    b.box(0.55, 0.5, 0.3, tint(grey, -0.1), { at: [0, 0.6, 1.35] });
-    b.box(0.5, 0.15, 0.5, tint(grey, 0.05), { at: [0, 1.15, 0.75] });
-    b.cyl(0.05, 0.6, P.black, { at: [0.12, 1.15, 0.95], segs: 6 });
-    b.beam([0, 1.15, -0.2], [0, 1.6, 0.25], 0.05, 0.05, P.black);
-    b.cyl(0.2, 0.04, P.black, { at: [0, 1.6, 0.27], rot: [0.9, 0, 0], segs: 8 });
-    b.box(0.42, 0.06, 0.38, P.black, { at: [0, 1.25, -0.6] });
-    b.box(0.06, 0.45, 0.06, P.black, { at: [0, 0.82, -0.6] });
-    b.sym((s) => {
-      b.log(0.62, 0.32, 0x3a3a3a, { at: [s * 0.62, 0, -0.45], segs: 12 });
-      b.log(0.36, 0.2, 0x3a3a3a, { at: [s * 0.45, 0, 1.25], segs: 10 });
-      b.box(0.32, 0.06, 0.9, grey, { at: [s * 0.62, 1.28, -0.45] });
+  return b.loose(() => {
+    const grey = 0x6d7175;
+    b.group({ at, rotY }, () => {
+      b.box(0.62, 0.6, 1.8, grey, { at: [0, 0.55, 0.35] });
+      b.box(0.55, 0.5, 0.3, tint(grey, -0.1), { at: [0, 0.6, 1.35] });
+      b.box(0.5, 0.15, 0.5, tint(grey, 0.05), { at: [0, 1.15, 0.75] });
+      b.cyl(0.05, 0.6, P.black, { at: [0.12, 1.15, 0.95], segs: 6 });
+      b.beam([0, 1.15, -0.2], [0, 1.6, 0.25], 0.05, 0.05, P.black);
+      b.cyl(0.2, 0.04, P.black, { at: [0, 1.6, 0.27], rot: [0.9, 0, 0], segs: 8 });
+      b.box(0.42, 0.06, 0.38, P.black, { at: [0, 1.25, -0.6] });
+      b.box(0.06, 0.45, 0.06, P.black, { at: [0, 0.82, -0.6] });
+      b.sym((s) => {
+        b.log(0.62, 0.32, 0x3a3a3a, { at: [s * 0.62, 0, -0.45], segs: 12 });
+        b.log(0.36, 0.2, 0x3a3a3a, { at: [s * 0.45, 0, 1.25], segs: 10 });
+        b.box(0.32, 0.06, 0.9, grey, { at: [s * 0.62, 1.28, -0.45] });
+      });
     });
+    b.collider(2.0, 3.0, { at, rotY });
   });
-  b.collider(2.0, 3.0, { at, rotY });
 }
 
 /** A flat hay wagon with a load of loose hay, standing under the hood to be forked up into the mow. */
 function hayWagon(b: Builder, at: [number, number, number]): void {
-  b.group({ at }, () => {
-    b.box(2.0, 0.12, 4.4, P.oak, { at: [0, 1.0, 0] });
-    for (const z of [-2.15, 2.15]) b.box(2.0, 0.9, 0.08, P.oak, { at: [0, 1.1, z] });
-    for (const z of [-1.5, 1.4]) b.sym((s) => b.log(z < 0 ? 0.52 : 0.42, 0.1, P.oakDark, { at: [s * 1.0, 0, z], axis: 'x', segs: 10 }));
-    b.blob(1.3, tint(P.grassDry, 0.04), { at: [0, 1.55, 0], stretch: [0.85, 0.65, 1.55] });
-    b.beam([0, 0.5, 2.2], [0, 0.4, 3.6], 0.08, 0.08, P.oak);
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.box(2.0, 0.12, 4.4, P.oak, { at: [0, 1.0, 0] });
+      for (const z of [-2.15, 2.15]) b.box(2.0, 0.9, 0.08, P.oak, { at: [0, 1.1, z] });
+      for (const z of [-1.5, 1.4]) b.sym((s) => b.log(z < 0 ? 0.52 : 0.42, 0.1, P.oakDark, { at: [s * 1.0, 0, z], axis: 'x', segs: 10 }));
+      b.blob(1.3, tint(P.grassDry, 0.04), { at: [0, 1.55, 0], stretch: [0.85, 0.65, 1.55] });
+      b.beam([0, 0.5, 2.2], [0, 0.4, 3.6], 0.08, 0.08, P.oak);
+    });
+    b.collider(2.2, 4.6, { at });
   });
-  b.collider(2.2, 4.6, { at });
 }
 
 export const dairyFarm: BuildingDef = {

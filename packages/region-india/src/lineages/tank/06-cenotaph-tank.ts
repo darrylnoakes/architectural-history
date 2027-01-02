@@ -57,8 +57,10 @@ export const cenotaphTank: BuildingDef = {
     }
 
     // ---- the terrace, its arcaded front to the water, its two stairs
-    b.box(TX * 2, TH, TF - TB, red, { at: [0, 0, (TF + TB) / 2] });
-    b.box(TX * 2 + 0.5, 0.22, TF - TB + 0.5, pale, { at: [0, TH - 0.1, (TF + TB) / 2] });
+    b.solid(() => {
+      b.box(TX * 2, TH, TF - TB, red, { at: [0, 0, (TF + TB) / 2] });
+      b.box(TX * 2 + 0.5, 0.22, TF - TB + 0.5, pale, { at: [0, TH - 0.1, (TF + TB) / 2] });
+    });
     b.deck(TX * 2, TF - TB, TH + 0.12, { at: [0, 0, (TF + TB) / 2] });
     {
       const A = new Bag(), R = new Bag();
@@ -67,7 +69,7 @@ export const cenotaphTank: BuildingDef = {
       archFlats(A, list.filter(([u]) => Math.abs(u) > 6.5), TF + 0.03);
       archFlats(A, list, TB - 0.03);
       for (const s of [1, -1]) for (let i = 0; i < 9; i++) archFlats(A, [[TB + 1.3 + i * 2, 0.35, 1.25, 1.85]], TX + 0.03, (x, y, z) => [s * z, y, x]);
-      A.put(b, tint(red, -0.1));
+      b.solid(() => A.put(b, tint(red, -0.1)));
       // a low parapet, open where the stairs arrive
       const y = TH + 0.12;
       for (const s of [1, -1]) R.box([s * (TX + 8.1) / 2, y, TF - 0.15, TX - 8.1, 0.55, 0.22]);
@@ -76,8 +78,10 @@ export const cenotaphTank: BuildingDef = {
       for (const s of [1, -1]) R.box([s * (TX - 0.15), y, (TF + TB) / 2, 0.22, 0.55, TF - TB]);
       R.put(b, buff);
       for (const s of [1, -1]) {
-        b.stairs(1.5, TH + 0.1, 5.2, 12, pale, { at: [s * 4.8, 0, TF + 0.8], rotY: (-s * Math.PI) / 2 });
-        b.box(1.0, TH + 0.1, 1.5, red, { at: [s * 7.9, 0, TF + 0.8] });
+        b.solid(() => {
+          b.stairs(1.5, TH + 0.1, 5.2, 12, pale, { at: [s * 4.8, 0, TF + 0.8], rotY: (-s * Math.PI) / 2 });
+          b.box(1.0, TH + 0.1, 1.5, red, { at: [s * 7.9, 0, TF + 0.8] });
+        });
         for (let i = 0; i < 4; i++) b.deck(1.3, 1.5, ((i + 0.5) * (TH + 0.1)) / 4, { at: [s * (2.85 + i * 1.3), 0, TF + 0.8] });
         b.deck(1, 2, TH + 0.1, { at: [s * 7.9, 0, TF + 0.5] });
       }
@@ -85,10 +89,12 @@ export const cenotaphTank: BuildingDef = {
     // kiosks of two storeys along the front, and a pair at the back corners
     for (const x of [-27, -15.5, -9.9, 9.9, 15.5, 27]) {
       const z = TF + 0.2;
-      b.cyl(1.55, TH + 0.12, buff, { at: [x, 0, z], segs: 8, rotY: Math.PI / 8 });
-      const A = new Bag();
-      for (const a of [0, Math.PI / 4, -Math.PI / 4]) archFlats(A, [[0, 0.3, 0.8, 1.9]], 1.55 * Math.cos(Math.PI / 8) + 0.02, turned(a, x, z));
-      A.put(b, shade);
+      b.solid(() => {
+        b.cyl(1.55, TH + 0.12, buff, { at: [x, 0, z], segs: 8, rotY: Math.PI / 8 });
+        const A = new Bag();
+        for (const a of [0, Math.PI / 4, -Math.PI / 4]) archFlats(A, [[0, 0.3, 0.8, 1.9]], 1.55 * Math.cos(Math.PI / 8) + 0.02, turned(a, x, z));
+        A.put(b, shade);
+      });
       kiosk(b, 2.7, 4.0, buff, [x, TH + 0.12, z], { dome: pale, bulb: true });
     }
     // ---- a long shallow pavilion closing the terrace at each end

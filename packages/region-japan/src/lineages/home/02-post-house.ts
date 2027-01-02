@@ -71,7 +71,7 @@ export const postHouse: BuildingDef = {
       b.box(W - 0.1, 0.03, D - 0.1, tint(P.earth, -0.02), { at: [0, 0, Z], jitter: false });
       // the raised end, the stove, jars
       mats(b, s > 0 ? 1.0 : -X + 0.1, s > 0 ? X - 0.1 : -1.0, zb + 0.15, zf - 0.15, 0.35, 'boards');
-      b.box(1.2, 0.05, 1.9, P.kayaThatch, { at: [s * 2.1, 0.35, Z - 0.6], jitter: false });
+      b.loose(() => { b.box(1.2, 0.05, 1.9, P.kayaThatch, { at: [s * 2.1, 0.35, Z - 0.6], jitter: false }); });
       stove(b, [s * 0.1, 0, zb + 0.6], '+z', 1);
       jar(b, [-s * 0.8, 0, zb + 0.5], 0.27, P.ibushiTile);
       jar(b, [-s * 1.5, 0, zb + 0.45], 0.22);

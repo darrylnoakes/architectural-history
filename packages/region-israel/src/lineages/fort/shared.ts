@@ -135,15 +135,17 @@ export function arches(T: Bag, f: Fr, x0: number, x1: number, y0: number, y1: nu
 
 /** A horse standing, nose to local +Z, about 1.45 m at the withers. About 80 triangles. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    const B = new Bag(), f = fr([0, 0, 0]);
-    B.box(f, -0.25, 0.25, 0.85, 1.4, -0.75, 0.7);
-    for (const x of [-0.16, 0.16]) for (const z of [-0.64, 0.58]) B.box(f, x - 0.065, x + 0.065, 0, 0.88, z - 0.075, z + 0.075);
-    B.quad([-0.25, 0.85, 0.7], [0.25, 0.85, 0.7], [0.25, 0.85, -0.75], [-0.25, 0.85, -0.75]);
-    B.add(b, color);
-    b.beam([0, 1.2, 0.55], [0, 1.88, 1.02], 0.22, 0.4, color, { jitter: false });
-    b.beam([0, 1.93, 0.92], [0, 1.56, 1.45], 0.18, 0.22, tint(color, -0.03), { jitter: false });
-    b.beam([0, 1.35, -0.75], [0, 0.68, -0.92], 0.1, 0.12, tint(color, -0.12), { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const B = new Bag(), f = fr([0, 0, 0]);
+      B.box(f, -0.25, 0.25, 0.85, 1.4, -0.75, 0.7);
+      for (const x of [-0.16, 0.16]) for (const z of [-0.64, 0.58]) B.box(f, x - 0.065, x + 0.065, 0, 0.88, z - 0.075, z + 0.075);
+      B.quad([-0.25, 0.85, 0.7], [0.25, 0.85, 0.7], [0.25, 0.85, -0.75], [-0.25, 0.85, -0.75]);
+      B.add(b, color);
+      b.beam([0, 1.2, 0.55], [0, 1.88, 1.02], 0.22, 0.4, color, { jitter: false });
+      b.beam([0, 1.93, 0.92], [0, 1.56, 1.45], 0.18, 0.22, tint(color, -0.03), { jitter: false });
+      b.beam([0, 1.35, -0.75], [0, 0.68, -0.92], 0.1, 0.12, tint(color, -0.12), { jitter: false });
+    });
   });
 }
 
@@ -174,9 +176,11 @@ export function swell(b: Builder, r: number, at: Vec3, color: number, rise = 0.4
 
 /** A torch or cresset on a wall or stake: the flame at `at`, its light on the ground below. */
 export function flame(b: Builder, at: Vec3, r = 4) {
-  b.beam([at[0], at[1] - 0.45, at[2]], [at[0], at[1] + 0.05, at[2]], 0.09, 0.09, P.cedarBeam, { jitter: false });
-  b.cone(0.13, 0.36, P.windowLit, { at, segs: 5 });
-  b.light([at[0], 0, at[2]], r, 0xff9c4a);
+  return b.loose(() => {
+    b.beam([at[0], at[1] - 0.45, at[2]], [at[0], at[1] + 0.05, at[2]], 0.09, 0.09, P.cedarBeam, { jitter: false });
+    b.cone(0.13, 0.36, P.windowLit, { at, segs: 5 });
+    b.light([at[0], 0, at[2]], r, 0xff9c4a);
+  });
 }
 
 /** Fallen masonry: a low heap of blocks. About 40 triangles and 10 a block. */

@@ -91,7 +91,9 @@ export const roundhouse: BuildingDef = {
       b.box(2.0, 0.12, 2.0, P.oak, { at: [0, 1.2, 0] });
       b.box(1.8, 1.0, 1.8, daub, { at: [0, 1.32, 0] });
       b.pyramid(2.4, 2.4, 1.3, thatch, { at: [0, 2.32, 0], overhang: 0.1 });
-      beam(b, [0.9, 0, 1.6], [0.9, 1.25, 0.95], 0.08, 0.08, P.oak); // notched-log ladder
+      b.loose(() => {
+        beam(b, [0.9, 0, 1.6], [0.9, 1.25, 0.95], 0.08, 0.08, P.oak); // notched-log ladder
+      });
     });
 
     // hurdle fence round a small stock pen on the right
@@ -102,7 +104,9 @@ export const roundhouse: BuildingDef = {
 
     // woodpile and a quern stone by the door
     b.group({ at: [-3.2, 0, 4.6], rotY: -0.5 }, () => {
-      for (let i = 0; i < 3; i++) b.log(0.12, 1.6, tint(P.bark, 0.05 * i), { at: [0, i * 0.2, (i % 2) * 0.12 - 0.06], segs: 6 });
+      b.loose(() => {
+        for (let i = 0; i < 3; i++) b.log(0.12, 1.6, tint(P.bark, 0.05 * i), { at: [0, i * 0.2, (i % 2) * 0.12 - 0.06], segs: 6 });
+      });
     });
     b.cyl(0.32, 0.18, P.gritstone, { at: [1.0, 0, 6.6], segs: 9 });
     b.cyl(0.3, 0.14, tint(P.gritstone, 0.05), { at: [1.0, 0.18, 6.6], segs: 9 });

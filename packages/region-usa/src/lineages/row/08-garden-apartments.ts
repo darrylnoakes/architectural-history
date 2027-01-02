@@ -167,7 +167,9 @@ export const gardenApartments: BuildingDef = {
 
     // foundation shrubs, the walk, the parking lot with its stripes, cars, a dumpster, a lamp
     patch(b, 25.6, 15.6, P.grass, [0, 0], 0.03);
-    for (const x of [-10.2, -6.0, -1.8, 1.8, 6.0, 10.2]) b.blob(0.6, P.hedge, { at: [x, 0.35, ZF + 0.5], stretch: [1.6, 0.8, 0.9], detail: 0 });
+    b.lasting(() => {
+      for (const x of [-10.2, -6.0, -1.8, 1.8, 6.0, 10.2]) b.blob(0.6, P.hedge, { at: [x, 0.35, ZF + 0.5], stretch: [1.6, 0.8, 0.9], detail: 0 });
+    });
     const lotZ0 = ZF + 1.7;
     patch(b, 25.0, 7.9 - lotZ0, P.tarmac, [0, (lotZ0 + 7.9) / 2], 0.05);
     const stripes: number[] = [];

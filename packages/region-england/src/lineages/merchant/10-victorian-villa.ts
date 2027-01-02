@@ -133,7 +133,9 @@ export const victorianVilla: BuildingDef = {
     b.box(cw + 0.1, 0.1, cd + 0.1, glazing, { at: [cx, 3.15, cz] });
     b.box(0.12, 0.1, cd + 0.3, glazing, { at: [cx, 4.8, cz] });
     for (const z of linspace(7, cz - cd / 2, cz + cd / 2)) b.cone(0.07, 0.3, P.castIron, { at: [cx, 4.88, z], segs: 4 });
-    for (const z of [cz - 1.5, cz + 0.2, cz + 1.8]) b.blob(0.6, P.leafDark, { at: [cx, 1.4, z], stretch: [1, 1.3, 1] });
+    b.lasting(() => {
+      for (const z of [cz - 1.5, cz + 0.2, cz + 1.8]) b.blob(0.6, P.leafDark, { at: [cx, 1.4, z], stretch: [1, 1.3, 1] });
+    });
 
     // ---- garden: front wall and gate piers, shrubs, a monkey puzzle
     b.sym((s) => b.box(7.6, 0.9, 0.4, brick, { at: [s * 5.8, 0, 11.8] }));

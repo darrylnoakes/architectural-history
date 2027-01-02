@@ -10,14 +10,16 @@ function etruscanDoor(b: Builder, at: Vec3, ang: number, stone: number): void {
 
 /** A cippus, the grave marker: a turned column with a knob for a man, a little house with a pitched roof for a woman. */
 function cippus(b: Builder, at: Vec3, kind: 'column' | 'house', stone: number): void {
-  if (kind === 'column') {
-    b.cyl(0.2, 0.12, stone, { at, segs: 7 });
-    b.cyl(0.16, 0.55, stone, { at: [at[0], at[1] + 0.12, at[2]], rTop: 0.13, segs: 7 });
-    b.sphere(0.13, stone, { at: [at[0], at[1] + 0.72, at[2]], segs: 6 });
-  } else {
-    b.box(0.5, 0.42, 0.32, stone, { at, rotY: 0.2 });
-    b.gable(0.5, 0.32, 0.2, stone, { at: [at[0], at[1] + 0.42, at[2]], rotY: 0.2, ridge: 'x' });
-  }
+  return b.lasting(() => {
+    if (kind === 'column') {
+      b.cyl(0.2, 0.12, stone, { at, segs: 7 });
+      b.cyl(0.16, 0.55, stone, { at: [at[0], at[1] + 0.12, at[2]], rTop: 0.13, segs: 7 });
+      b.sphere(0.13, stone, { at: [at[0], at[1] + 0.72, at[2]], segs: 6 });
+    } else {
+      b.box(0.5, 0.42, 0.32, stone, { at, rotY: 0.2 });
+      b.gable(0.5, 0.32, 0.2, stone, { at: [at[0], at[1] + 0.42, at[2]], rotY: 0.2, ridge: 'x' });
+    }
+  });
 }
 
 const MOUND: [number, number][] = [
@@ -92,35 +94,39 @@ export const tumulus: BuildingDef = {
     b.box(40, 0.05, 2.2, mix(tufa, P.gravel, 0.4), { at: [0, 0, 16.7] });
     for (const x of [-0.75, 0.75]) b.box(40, 0.02, 0.22, tint(tufa, -0.15), { at: [0, 0.05, 16.7 + x] });
 
-    // the drum: plinth, wall, a torus moulding and a sloping cornice
-    b.lathe(
-      [
-        [R + 0.4, 0],
-        [R + 0.4, 0.35],
-        [R + 0.05, 0.42],
-        [R, 0.45],
-        [R, 2.2],
-        [R + 0.2, 2.28],
-        [R + 0.32, 2.42],
-        [R + 0.2, 2.56],
-        [R + 0.05, 2.62],
-        [R + 0.45, 2.95],
-        [R - 0.1, 3.05],
-      ],
-      tufa,
-      { segs },
-    );
-    // courses of the squared blocks
-    for (const y of [1.0, 1.6]) b.lathe([[R + 0.02, y], [R + 0.02, y + 0.06]], tufaDark, { segs });
+    // the drum and the mound on it are filled: rock, blocks and heaped earth
+    b.solid(() => {
+      // the drum: plinth, wall, a torus moulding and a sloping cornice
+      b.lathe(
+        [
+          [R + 0.4, 0],
+          [R + 0.4, 0.35],
+          [R + 0.05, 0.42],
+          [R, 0.45],
+          [R, 2.2],
+          [R + 0.2, 2.28],
+          [R + 0.32, 2.42],
+          [R + 0.2, 2.56],
+          [R + 0.05, 2.62],
+          [R + 0.45, 2.95],
+          [R - 0.1, 3.05],
+        ],
+        tufa,
+        { segs },
+      );
+      // courses of the squared blocks
+      for (const y of [1.0, 1.6]) b.lathe([[R + 0.02, y], [R + 0.02, y + 0.06]], tufaDark, { segs });
 
-    // the earth mound, turfed
-    b.lathe(
-      [
-        ...MOUND,
-      ],
-      grass,
-      { segs },
-    );
+      // the earth mound, turfed
+      b.lathe(
+        [
+          ...MOUND,
+        ],
+        grass,
+        { segs },
+      );
+    });
+
     // scrub on the mound
     for (const [r, a, h] of [[9.5, 0.6, 1.3], [6, 2.4, 1.1], [10.5, 3.6, 1.5], [4, 4.6, 1.0], [8.4, 5.5, 1.2]]) {
       b.tree(h, { at: [r * Math.sin(a), moundY(r) - 0.15, r * Math.cos(a)], kind: 'bush', color: tint(P.hedge, -0.03) });
@@ -149,7 +155,7 @@ export const tumulus: BuildingDef = {
     // ------------------------------------------------ stair up the side of the drum to the top
     const sa = -1.05;
     b.group({ at: [(R + 0.9) * Math.sin(sa), 0, (R + 0.9) * Math.cos(sa)], rotY: sa - Math.PI / 2 }, () => {
-      b.stairs(1.4, 3.0, 4.4, 8, tufa, { rotY: 0 });
+      b.solid(() => b.stairs(1.4, 3.0, 4.4, 8, tufa, { rotY: 0 }));
       b.box(0.3, 1.2, 4.4, tufaDark, { at: [0.85, 0, 0] });
     });
 

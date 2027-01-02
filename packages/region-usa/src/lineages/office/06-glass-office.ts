@@ -117,7 +117,9 @@ export const glassOffice: BuildingDef = {
     S.box(fin, X0 + 0.1, X1, top + 1.25, top + 1.32, Z1 - 0.15, Z1 - 0.05, []);
     for (const [x, z] of [[-8.6, Z1 - 1.4], [-3.0, Z1 - 2.4], [3.4, Z1 - 1.4]] as [number, number][]) {
       b.box(1.6, 0.6, 1.6, P.concreteDark, { at: [x, top + 0.15, z] });
-      b.tree(3.0, { kind: 'round', at: [x, top + 0.75, z] });
+      b.loose(() => {
+        b.tree(3.0, { kind: 'round', at: [x, top + 0.75, z] });
+      });
     }
     // grasses in long planters on the main roof, and the plant behind a screen
     for (const z of [Z0 + 2.5, Z0 + 6.0]) S.box(P.hedge, X0 + 1.5, X0 + 9, ROOF + 0.35, ROOF + 0.75, z - 0.5, z + 0.5, ['bottom']);
@@ -130,12 +132,14 @@ export const glassOffice: BuildingDef = {
     for (const x of [-9.0, -6.4]) b.box(2.2, 0.08, 4.0, P.solar, { at: [x, ROOF + 0.7, Z0 + 4.5], rot: [0.3, 0, 0], jitter: false });
 
     // ---- the sidewalk restaurants: tables and umbrellas, a low planter rail
-    for (const [x, z] of [[-9.0, 9.2], [-6.0, 10.4], [-3.0, 9.2], [0.2, 10.4]] as [number, number][]) {
-      b.cyl(0.4, 0.75, P.castIron, { at: [x, 0.1, z], segs: 8, rTop: 0.42 });
-      b.cyl(0.04, 2.3, P.aluminium, { at: [x, 0.1, z], segs: 4 });
-      b.cone(1.4, 0.55, P.cream, { at: [x, 2.2, z], segs: 8 });
-      for (const a of [0, Math.PI]) b.box(0.42, 0.45, 0.42, P.castIron, { at: [x + Math.cos(a) * 0.75, 0.1, z + Math.sin(a) * 0.75] });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[-9.0, 9.2], [-6.0, 10.4], [-3.0, 9.2], [0.2, 10.4]] as [number, number][]) {
+        b.cyl(0.4, 0.75, P.castIron, { at: [x, 0.1, z], segs: 8, rTop: 0.42 });
+        b.cyl(0.04, 2.3, P.aluminium, { at: [x, 0.1, z], segs: 4 });
+        b.cone(1.4, 0.55, P.cream, { at: [x, 2.2, z], segs: 8 });
+        for (const a of [0, Math.PI]) b.box(0.42, 0.45, 0.42, P.castIron, { at: [x + Math.cos(a) * 0.75, 0.1, z + Math.sin(a) * 0.75] });
+      }
+    });
     for (const x of [-10.8, 1.8]) b.box(0.4, 0.7, 4.0, P.concreteDark, { at: [x, 0.1, 9.6] });
     // bicycle hoops
     for (const x of [5.6, 6.6, 7.6]) {

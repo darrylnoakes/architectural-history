@@ -78,7 +78,7 @@ export const rockWinepress: BuildingDef = {
     for (let i = 0; i < 4; i++) vineRow(b, 9.5, [-12.6 + i * 2.1, 0.03, 6.2], Math.PI / 2, { h: 0.6, seed: i + 2 });
     for (let i = 0; i < 12; i++) {
       const [x, z] = [[-13, -13], [-3, -13], [-12.6, -9], [0.6, -12.6], [12.6, -12.8], [13, -4], [12.6, 2], [13, 6.4], [11, 13.6], [2, 13.8], [-3.2, 12.2], [-1.4, -5.6]][i];
-      b.blob(b.range(0.35, 0.65), P.bathaScrub, { at: [x, 0.2, z], stretch: [1.3, 0.75, 1.1], detail: 0, rotY: i });
+      b.lasting(() => { b.blob(b.range(0.35, 0.65), P.bathaScrub, { at: [x, 0.2, z], stretch: [1.3, 0.75, 1.1], detail: 0, rotY: i }); });
       b.blob(b.range(0.2, 0.42), P.fieldStone, { at: [x + b.range(0.8, 1.4), 0.12, z + b.range(-0.6, 0.6)], stretch: [1.2, 0.7, 1], detail: 0, rotY: i * 2 });
     }
     b.noCollide();

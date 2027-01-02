@@ -111,36 +111,44 @@ export const wigwam: BuildingDef = {
       const a = (i / 8) * Math.PI * 2;
       b.blob(0.16, P.fieldstone, { at: [hx + Math.cos(a) * 0.55, 0.06, hz + Math.sin(a) * 0.55], detail: 0 });
     }
-    b.cyl(0.42, 0.04, P.timberBlack, { at: [hx, 0, hz], segs: 8 });
-    for (const r of [0.3, 1.9, 4.0]) b.beam([hx + Math.cos(r) * 0.4, 0.05, hz + Math.sin(r) * 0.4], [hx, 0.25, hz], 0.07, 0.07, P.bark);
-    b.cyl(0.2, 0.32, tint(P.earth, -0.08), { at: [hx + 0.85, 0, hz - 0.4], rTop: 0.14, segs: 8 });
-    for (let j = 0; j < 3; j++) b.log(0.07, 1.4, P.bark, { at: [hx + 1.6, j * 0.12, hz + 0.4 + (j % 2) * 0.12], axis: 'z', segs: 5 });
+    b.loose(() => {
+      b.cyl(0.42, 0.04, P.timberBlack, { at: [hx, 0, hz], segs: 8 });
+      for (const r of [0.3, 1.9, 4.0]) b.beam([hx + Math.cos(r) * 0.4, 0.05, hz + Math.sin(r) * 0.4], [hx, 0.25, hz], 0.07, 0.07, P.bark);
+      b.cyl(0.2, 0.32, tint(P.earth, -0.08), { at: [hx + 0.85, 0, hz - 0.4], rTop: 0.14, segs: 8 });
+      for (let j = 0; j < 3; j++) b.log(0.07, 1.4, P.bark, { at: [hx + 1.6, j * 0.12, hz + 0.4 + (j % 2) * 0.12], axis: 'z', segs: 5 });
+    });
 
     // a mortar hollowed from a stump, with its pestle
-    b.cyl(0.32, 0.75, P.bark, { at: [-3.9, 0, 5.4], rTop: 0.28, segs: 8 });
-    b.cyl(0.18, 0.06, P.timberBlack, { at: [-3.9, 0.72, 5.4], segs: 8, jitter: false });
-    b.beam([-3.85, 0.72, 5.42], [-3.5, 1.9, 5.6], 0.08, 0.08, P.oak);
+    b.loose(() => {
+      b.cyl(0.32, 0.75, P.bark, { at: [-3.9, 0, 5.4], rTop: 0.28, segs: 8 });
+      b.cyl(0.18, 0.06, P.timberBlack, { at: [-3.9, 0.72, 5.4], segs: 8, jitter: false });
+      b.beam([-3.85, 0.72, 5.42], [-3.5, 1.9, 5.6], 0.08, 0.08, P.oak);
+    });
 
     // a drying rack of poles with strips of fish
     const rx = 3.6;
     const rz = -2.8;
-    for (const [dx, dz2] of [[-1.1, -0.4], [1.1, -0.4], [-1.1, 0.4], [1.1, 0.4]]) b.cyl(0.05, 1.7, pole, { at: [rx + dx, 0, rz + dz2], segs: 4 });
-    b.sym((s) => b.box(2.4, 0.06, 0.06, pole, { at: [rx, 1.65, rz + s * 0.4] }));
-    for (let i = 0; i < 6; i++) b.box(0.06, 0.06, 1.0, pole, { at: [rx - 1.0 + i * 0.4, 1.7, rz] });
-    for (let i = 0; i < 6; i++) b.box(0.12, 0.55, 0.04, i % 2 ? 0x9a7f62 : 0xb28d6b, { at: [rx - 0.9 + i * 0.36, 1.1, rz + (i % 2 ? 0.2 : -0.2)] });
+    b.loose(() => {
+      for (const [dx, dz2] of [[-1.1, -0.4], [1.1, -0.4], [-1.1, 0.4], [1.1, 0.4]]) b.cyl(0.05, 1.7, pole, { at: [rx + dx, 0, rz + dz2], segs: 4 });
+      b.sym((s) => b.box(2.4, 0.06, 0.06, pole, { at: [rx, 1.65, rz + s * 0.4] }));
+      for (let i = 0; i < 6; i++) b.box(0.06, 0.06, 1.0, pole, { at: [rx - 1.0 + i * 0.4, 1.7, rz] });
+      for (let i = 0; i < 6; i++) b.box(0.12, 0.55, 0.04, i % 2 ? 0x9a7f62 : 0xb28d6b, { at: [rx - 0.9 + i * 0.36, 1.1, rz + (i % 2 ? 0.2 : -0.2)] });
+    });
 
     // a small garden behind: hills of maize with beans and squash
     garden(b, -2.6, -6.6, 4.4, 2.6, { rows: 4, color: P.leaf });
-    for (let i = 0; i < 4; i++) {
-      for (let j = 0; j < 2; j++) {
-        const x = -4.2 + i * 1.1;
-        const z = -7.2 + j * 1.2;
-        b.cone(0.3, 0.25, P.soil, { at: [x, 0, z], segs: 6 });
-        b.cyl(0.03, 1.5, P.crop, { at: [x, 0.2, z], segs: 4 });
-        b.blob(0.18, P.leafDark, { at: [x, 1.2, z], stretch: [0.8, 1.6, 0.8], detail: 0 });
+    b.lasting(() => {
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 2; j++) {
+          const x = -4.2 + i * 1.1;
+          const z = -7.2 + j * 1.2;
+          b.cone(0.3, 0.25, P.soil, { at: [x, 0, z], segs: 6 });
+          b.cyl(0.03, 1.5, P.crop, { at: [x, 0.2, z], segs: 4 });
+          b.blob(0.18, P.leafDark, { at: [x, 1.2, z], stretch: [0.8, 1.6, 0.8], detail: 0 });
+        }
       }
-    }
-    b.sphere(0.2, P.cladYellow, { at: [-1.0, 0.18, -5.6], segs: 6 });
+      b.sphere(0.2, P.cladYellow, { at: [-1.0, 0.18, -5.6], segs: 6 });
+    });
 
     // the forest edge
     b.tree(b.range(5.6, 6.4), { at: [-5.2, 0, 7.0], kind: 'round', color: P.leafDark });
@@ -149,11 +157,13 @@ export const wigwam: BuildingDef = {
 
     // traded goods at the door, from 1660 (built last, so nothing else moves)
     if (b.since(1660)) {
-      b.cyl(0.24, 0.3, P.gold, { at: [HX + 0.95, 0, dz + 0.2], rTop: 0.27, segs: 10, jitter: false });
-      b.cyl(0.28, 0.03, tint(P.gold, -0.1), { at: [HX + 0.95, 0.3, dz + 0.2], segs: 10, jitter: false });
-      b.beam([HX + 0.72, 0.3, dz + 0.2], [HX + 1.18, 0.3, dz + 0.2], 0.02, 0.02, P.iron, { jitter: false });
-      b.beam([HX - 0.8, 0.0, dz + 0.3], [HX - 0.95, 0.75, dz + 0.1], 0.05, 0.05, P.oak, { jitter: false });
-      b.box(0.2, 0.12, 0.05, P.iron, { at: [HX - 1.0, 0.68, dz + 0.08], rotY: 0.1, jitter: false });
+      b.loose(() => {
+        b.cyl(0.24, 0.3, P.gold, { at: [HX + 0.95, 0, dz + 0.2], rTop: 0.27, segs: 10, jitter: false });
+        b.cyl(0.28, 0.03, tint(P.gold, -0.1), { at: [HX + 0.95, 0.3, dz + 0.2], segs: 10, jitter: false });
+        b.beam([HX + 0.72, 0.3, dz + 0.2], [HX + 1.18, 0.3, dz + 0.2], 0.02, 0.02, P.iron, { jitter: false });
+        b.beam([HX - 0.8, 0.0, dz + 0.3], [HX - 0.95, 0.75, dz + 0.1], 0.05, 0.05, P.oak, { jitter: false });
+        b.box(0.2, 0.12, 0.05, P.iron, { at: [HX - 1.0, 0.68, dz + 0.08], rotY: 0.1, jitter: false });
+      });
     }
   },
 };

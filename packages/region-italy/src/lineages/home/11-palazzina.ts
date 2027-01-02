@@ -105,7 +105,7 @@ export const palazzina: BuildingDef = {
       });
       // a planter and a deckchair here and there
       if (f % 2 === 1) pot(b, [-2.7, y + 0.15, zf + 0.9], 0.8, P.leaf);
-      else b.box(0.6, 0.45, 1.0, P.cladYellow, { at: [1.2, y + 0.15, zf + 0.75], rot: [-0.3, 0, 0] });
+      else b.loose(() => { b.box(0.6, 0.45, 1.0, P.cladYellow, { at: [1.2, y + 0.15, zf + 0.75], rot: [-0.3, 0, 0] }); });
     }
 
     // the set-back penthouse and its terrace
@@ -119,10 +119,14 @@ export const palazzina: BuildingDef = {
     b.box(W - 1.0, 0.55, 0.5, tint(P.concrete, -0.05), { at: [0, H + 0.4, zf - 0.4] });
     for (const x of spread(7, -X + 1.0, X - 1.0)) b.blob(0.4, P.leafDark, { at: [x, H + 1.15, zf - 0.4], detail: 0 });
     for (const x of [0.2, 3.8]) b.box(0.08, 2.4, 0.08, P.steel, { at: [x, H + 0.4, zf - 1.0] });
-    b.group({ at: [2.0, H + 2.8, (zf - 1.0 + pz1) / 2], rot: [0.12, 0, 0] }, () => {
-      for (let i = 0; i < 6; i++) b.box(0.6, 0.04, 1.6, i % 2 ? P.white : 0x3f6f5a, { at: [-1.5 + i * 0.6, 0, 0] });
+    b.loose(() => {
+      b.group({ at: [2.0, H + 2.8, (zf - 1.0 + pz1) / 2], rot: [0.12, 0, 0] }, () => {
+        for (let i = 0; i < 6; i++) b.box(0.6, 0.04, 1.6, i % 2 ? P.white : 0x3f6f5a, { at: [-1.5 + i * 0.6, 0, 0] });
+      });
     });
-    b.box(1.6, 0.4, 0.7, P.white, { at: [2.0, H + 0.4, pz1 + 1.0] }); // a garden table
+    b.loose(() => {
+      b.box(1.6, 0.4, 0.7, P.white, { at: [2.0, H + 0.4, pz1 + 1.0] }); // a garden table
+    });
     // TV aerials on the roof
     for (const [x, z] of [[-3.0, 0.5], [3.6, -0.6]] as [number, number][]) {
       b.cyl(0.03, 2.2, P.steel, { at: [x, H + 3.6, z], segs: 4 });
@@ -140,17 +144,19 @@ export const palazzina: BuildingDef = {
         tapparella(b, x - 0.5, y + 0.25, zb, 0.9, 2.2, 0.3, shutter, '-z');
       }
       tapparella(b, 0, y + 0.8, zb, 1.0, 1.4, 0.5, shutter, '-z');
-      if (f === 2) b.box(2.2, 0.03, 0.03, P.white, { at: [4.0, y + 1.6, zb - 0.9] });
+      b.loose(() => { if (f === 2) b.box(2.2, 0.03, 0.03, P.white, { at: [4.0, y + 1.6, zb - 0.9] }); });
     }
     for (const x of [-4.5, 0]) b.panel(2.4, 2.2, tint(P.aluminium, -0.15), { at: [x, 0, zb], facing: '-z' });
     pave(b, W, 6.0, tint(P.concrete, -0.05), [0, 0, -5.8]);
     for (const x of [-4.0, -1.0, 2.0]) b.box(0.08, 0.02, 4.5, P.white, { at: [x, 0.05, -6.0] });
     b.tree(b.range(6.8, 7.4), { at: [3.4, 0, -5.8], kind: 'pine' });
     // a small car (Fiat 600-ish) parked behind
-    b.group({ at: [-3.6, 0, -6.4] }, () => {
-      b.box(1.4, 0.7, 3.2, b.pick([0x9fb8c8, P.cream, 0xb5523e]), { at: [0, 0.25, 0] });
-      b.box(1.3, 0.55, 1.6, P.glassDark, { at: [0, 0.95, -0.2] });
-      for (const [x, z] of [[-0.65, -1.0], [0.65, -1.0], [-0.65, 1.0], [0.65, 1.0]]) b.log(0.24, 0.2, P.black, { at: [x, 0, z], segs: 8 });
+    b.loose(() => {
+      b.group({ at: [-3.6, 0, -6.4] }, () => {
+        b.box(1.4, 0.7, 3.2, b.pick([0x9fb8c8, P.cream, 0xb5523e]), { at: [0, 0.25, 0] });
+        b.box(1.3, 0.55, 1.6, P.glassDark, { at: [0, 0.95, -0.2] });
+        for (const [x, z] of [[-0.65, -1.0], [0.65, -1.0], [-0.65, 1.0], [0.65, 1.0]]) b.log(0.24, 0.2, P.black, { at: [x, 0, z], segs: 8 });
+      });
     });
     // boundary
     b.box(W, 1.0, 0.25, P.concrete, { at: [0, 0, -8.75] });

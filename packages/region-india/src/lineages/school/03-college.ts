@@ -102,12 +102,16 @@ function field(b: Builder) {
   b.group({ at: [2.5, 0.03, 9.6], scale: [2.05, 1, 0.82] }, () => b.cyl(13, 0.03, tint(P.grass, 0.03), { segs: 32, ...Q }));
   b.box(20.1, 0.03, 2.9, P.riverSand, { at: [2.5, 0.055, 9.6], ...Q });
   b.sym((s) => {
-    for (const z of [-0.16, 0, 0.16]) b.box(0.06, 0.72, 0.06, P.pine, { at: [2.5 + s * 9.2, 0.08, 9.6 + z], ...Q });
+    b.loose(() => {
+      for (const z of [-0.16, 0, 0.16]) b.box(0.06, 0.72, 0.06, P.pine, { at: [2.5 + s * 9.2, 0.08, 9.6 + z], ...Q });
+    });
     b.box(0.05, 0.012, 2.6, P.white, { at: [2.5 + s * 8.6, 0.085, 9.6], ...Q });
   });
   // the sight screen, a white board on wheels at the end of the pitch
-  b.box(0.12, 2.6, 4.2, P.white, { at: [31.2, 0.5, 9.6] });
-  for (const z of [8.2, 11]) b.beam([31.2, 2.4, z], [32.6, 0.1, z], 0.1, 0.1, P.bark, Q);
+  b.loose(() => {
+    b.box(0.12, 2.6, 4.2, P.white, { at: [31.2, 0.5, 9.6] });
+    for (const z of [8.2, 11]) b.beam([31.2, 2.4, z], [32.6, 0.1, z], 0.1, 0.1, P.bark, Q);
+  });
 }
 
 /** One wing: two floors of classrooms behind scalloped arcades, with a square tower at its end. */

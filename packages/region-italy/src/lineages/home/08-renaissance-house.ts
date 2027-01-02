@@ -113,7 +113,9 @@ export const renaissanceHouse: BuildingDef = {
         pave(b, uw - 0.2, ld, P.cotto, [cx, 0, zb + ld / 2]);
         b.panel(1.0, 2.2, P.oakDark, { at: [cx - 1.0, 0, zb + ld], facing: '-z' });
         b.window(0.9, 1.3, { at: [cx + 1.6, 0.9, zb + ld], facing: '-z', frame: P.oak, glass: cloth, bars: [2, 2] });
-        b.box(1.4, 0.45, 0.5, P.oak, { at: [cx + 1.6, 0, zb + 0.9] }); // a bench
+        b.loose(() => {
+          b.box(1.4, 0.45, 0.5, P.oak, { at: [cx + 1.6, 0, zb + 0.9] }); // a bench
+        });
         pot(b, [cx - 2.6, 0, zb - 0.6], 1.1);
         pot(b, [cx + 1.8, 0, zb - 0.6], 1.1);
       } else {
@@ -133,7 +135,7 @@ export const renaissanceHouse: BuildingDef = {
     rowYards(b, P.rubble, tint(P.pietraSerena, 0.08), tile);
     vegBed(b, -4.6, -6.8, 3.2, 3.2, { rows: 5 });
     pot(b, [-2.6, 0, -7.6], 1.3, P.leaf); // a lemon in a pot
-    b.blob(0.18, P.marbleYellow, { at: [-2.4, 1.2, -7.4], detail: 0 });
+    b.loose(() => { b.blob(0.18, P.marbleYellow, { at: [-2.4, 1.2, -7.4], detail: 0 }); });
     b.tree(b.range(3.6, 4.2), { at: [3.6, 0, -5.6], kind: 'olive' });
 
     // ---- later: louvred shutters (persiane) at the windows of the street front, mostly closed against the sun

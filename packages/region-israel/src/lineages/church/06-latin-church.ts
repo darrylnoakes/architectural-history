@@ -128,8 +128,10 @@ export const latinChurch: BuildingDef = {
       altar(b, CX, ZE + 2.2, 2.8, 0.5);
       b.panel(2.2, 3, P.gold, { at: [CX, 2.6, ZE + T + 0.05], facing: '+z' }).panel(1.8, 2.6, P.frescoRed, { at: [CX, 2.8, ZE + T + 0.1], facing: '+z' });
       for (let i = 0; i < 7; i++) for (const s of [1, -1]) {
-        b.box(4, 0.45, 0.42, P.cedarBeam, { at: [CX + s * 2.7, 0.15, -4 + i * 2.1], ...Q });
-        b.box(4, 0.5, 0.08, P.cedarBeam, { at: [CX + s * 2.7, 0.55, -3.75 + i * 2.1], ...Q });
+        b.loose(() => {
+          b.box(4, 0.45, 0.42, P.cedarBeam, { at: [CX + s * 2.7, 0.15, -4 + i * 2.1], ...Q });
+          b.box(4, 0.5, 0.08, P.cedarBeam, { at: [CX + s * 2.7, 0.55, -3.75 + i * 2.1], ...Q });
+        });
       }
       for (const z of [-5, 4]) lamp(b, [CX, 5, z], 8);
       b.light([CX, 4, 0], 7, 0xffd9a0);

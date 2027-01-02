@@ -128,10 +128,10 @@ export const resettledFarm: BuildingDef = {
     b.collider(4.8, 4.2, { at: [HUT_X, 0, HUT_Z] });
     // a mud stove in the open, jars, a vegetable patch
     b.box(1.0, 0.7, 0.8, tint(P.mud, 0.08), { at: [HUT_X + 3.8, 0, HUT_Z + 1.4] });
-    b.cyl(0.25, 0.08, P.iron, { at: [HUT_X + 3.8, 0.7, HUT_Z + 1.4], segs: 8 });
+    b.loose(() => { b.cyl(0.25, 0.08, P.iron, { at: [HUT_X + 3.8, 0.7, HUT_Z + 1.4], segs: 8 }); });
     jar(b, [HUT_X + 3.6, 0, HUT_Z - 0.6], 0.3);
     field(b, HUT_X - 7.0, HUT_X - 3.4, 7.6, 11.6, 'ploughed');
-    for (let i = 0; i < 4; i++) b.blob(0.32, tint(P.leaf, 0.08), { at: [HUT_X - 6.4 + i * 0.95, 0.25, 9.6], stretch: [1, 0.6, 1], detail: 0 });
+    b.lasting(() => { for (let i = 0; i < 4; i++) b.blob(0.32, tint(P.leaf, 0.08), { at: [HUT_X - 6.4 + i * 0.95, 0.25, 9.6], stretch: [1, 0.6, 1], detail: 0 }); });
 
     // ---- the land: scrub where the mulberry plot was, one field back in rice, the silting pond
     field(b, -16.4, -11.6, -9.4, 12.2, 'weeds');

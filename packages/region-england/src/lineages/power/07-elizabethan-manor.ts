@@ -128,16 +128,18 @@ export const elizabethanManor: BuildingDef = {
     b.group({ at: [8.8, 0, -8] }, () => {
       b.box(12, 0.06, 10, P.gravel, { jitter: false });
       for (const [w, d, x, z] of [[11, 0.4, 0, 4.8], [11, 0.4, 0, -4.8], [0.4, 9.6, 5.3, 0], [0.4, 9.6, -5.3, 0]]) {
-        b.box(w, 0.6, d, P.hedge, { at: [x, 0, z] });
+        b.lasting(() => b.box(w, 0.6, d, P.hedge, { at: [x, 0, z] }));
       }
       for (const sx of [-1, 1])
         for (const sz of [-1, 1]) {
-          b.box(4.2, 0.45, 0.35, P.hedge, { at: [sx * 2.7, 0, sz * 2.2], rotY: sx * sz * 0.6 });
-          b.box(4.2, 0.45, 0.35, P.hedge, { at: [sx * 2.7, 0, sz * 2.2], rotY: -sx * sz * 0.6 });
-          b.cone(0.5, 1.6, P.leafDark, { at: [sx * 4.5, 0, sz * 3.8], segs: 6 });
+          b.lasting(() => b.box(4.2, 0.45, 0.35, P.hedge, { at: [sx * 2.7, 0, sz * 2.2], rotY: sx * sz * 0.6 }));
+          b.lasting(() => b.box(4.2, 0.45, 0.35, P.hedge, { at: [sx * 2.7, 0, sz * 2.2], rotY: -sx * sz * 0.6 }));
+          b.lasting(() => b.cone(0.5, 1.6, P.leafDark, { at: [sx * 4.5, 0, sz * 3.8], segs: 6 }));
         }
-      b.cyl(0.7, 0.8, stone, { segs: 8 }); // sundial
-      b.cyl(0.15, 0.4, stone, { at: [0, 0.8, 0], segs: 6 });
+      b.lasting(() => {
+        b.cyl(0.7, 0.8, stone, { segs: 8 }); // sundial
+        b.cyl(0.15, 0.4, stone, { at: [0, 0.8, 0], segs: 6 });
+      });
     });
 
     // ------------------------------------------------------- the house

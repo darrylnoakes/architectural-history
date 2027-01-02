@@ -129,12 +129,12 @@ export const trainingFarm: BuildingDef = {
       M.floor(9.6, 21.4, 7, 19.4, 0.025, mix(P.hamraSoil, P.rendzinaSoil, 0.4));
     }
     M.floor(15.6, 21.4, -18.4, 5.4, 0.025, mix(P.hamraSoil, P.rendzinaSoil, 0.4));
-    if (!burnt) furrows(M, 15.9, 21.1, -18, 5, 1, 0.32, hostel ? P.vineLeaf : P.barleyField, 'z', 0.04);
+    M.lasting(() => { if (!burnt) furrows(M, 15.9, 21.1, -18, 5, 1, 0.32, hostel ? P.vineLeaf : P.barleyField, 'z', 0.04); });
     for (const s of [-1, 1]) for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) if (!hostel || (i + j) % 2) oliveTree(b, hostel ? 3.6 : burnt ? 2.4 : 1.9, [s * (12.2 + i * 5), 0.03, 9 + j * 4], { seed: b.seed + i + j * 2 });
     if (!hostel && !burnt) { ox(M, -4.6, -7.4, 0.9, P.whiteCityPlaster, { patch: tint(P.mudBrickCanaan, -0.18), y: 0.05 }); ox(M, 5.4, -10.4, -1.7, tint(P.mudBrickCanaan, -0.14), { y: 0.05 }); }
     if (!burnt) {
       // a hay cart in the yard until the hostel; a well head always
-      if (!hostel) { M.box(3, 4.6, 0.8, 0.95, -6.6, -3.4, P.cedarBeam, { under: true }); for (const x of [2.9, 4.7]) for (const z of [-6, -4]) M.wheel(x, 0.5, z, 0.5, 0.1, P.cedarBeam, 9); M.turn([[1.2, 0], [1.25, 0.6], [0, 1.3]], 8, 3.8, 0.95, -5, P.barleyField); }
+      M.loose(() => { if (!hostel) { M.box(3, 4.6, 0.8, 0.95, -6.6, -3.4, P.cedarBeam, { under: true }); for (const x of [2.9, 4.7]) for (const z of [-6, -4]) M.wheel(x, 0.5, z, 0.5, 0.1, P.cedarBeam, 9); M.turn([[1.2, 0], [1.25, 0.6], [0, 1.3]], 8, 3.8, 0.95, -5, P.barleyField); } });
       M.pane('+z', a1 + 0.9, 1.5, 2.1, 0.22, 0.3, P.windowLit, 0.1);
       b.light([0, 0, a1 + 2.4], 3.5, hostel ? 0xffdf9f : 0xffa050);
     }

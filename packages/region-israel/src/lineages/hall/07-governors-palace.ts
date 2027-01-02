@@ -159,7 +159,7 @@ export const governorsPalace: BuildingDef = {
     f.put(b, [0, 0.16, 0]);
     // the governor's place: a platform with carpet and cushions
     slab(b, rect(-1.5, 1.5, hz0 - 1.2, hz0 + 0.9), 0.11, 0.35, marble);
-    b.box(2.2, 0.06, 1.5, P.frescoRed, { at: [0, 0.46, hz0], jitter: false }); b.box(1.7, 0.3, 0.35, tint(P.egyptianBlue, -0.1), { at: [0, 0.5, hz0 - 0.65], jitter: false });
+    b.loose(() => { b.box(2.2, 0.06, 1.5, P.frescoRed, { at: [0, 0.46, hz0], jitter: false }); b.box(1.7, 0.3, 0.35, tint(P.egyptianBlue, -0.1), { at: [0, 0.5, hz0 - 0.65], jitter: false }); });
     b.sym((s) => { b.box(0.14, 1.3, 0.14, P.bronze, { at: [s * 2.0, 0.1, hz0 + 0.9], jitter: false }); oilLamp(b, [s * 2.0, 1.4, hz0 + 0.9], 3); });
     if (cut) for (const z of [-16.6, -13.7, -10.8]) b.box(hx * 2, 0.26, 0.26, wood, { at: [0, HH - 0.32, z], jitter: false });
     else { slab(b, rect(-hx, hx, hz0 - 0.05, hz1), HH - 0.1, 0.65, roof); slab(b, rect(-3.4, 3.4, hz0, hz1), H + 0.35, 0.5, pl); slab(b, rect(-3.5, 3.5, hz0 - 0.1, hz1 + 0.1), H + 0.85, 0.14, roof); }
@@ -170,8 +170,10 @@ export const governorsPalace: BuildingDef = {
     b.lathe([[1.24, 0], [0, 0]], P.water, { at: [0, 0.48, 1.6], segs: 8, rotY: Math.PI / 8 });
     b.collider(2.8, 2.8, { at: [0, 0, 1.6] });
     // awnings, bedding and small roofs above: the household's summer rooms
-    b.box(3.4, 0.05, 2.6, P.linenSail, { at: [14.6, H + 2.4, 3], jitter: false }); for (const x of [13, 16.2]) for (const z of [1.8, 4.2]) b.box(0.09, 2.1, 0.09, wood, { at: [x, H + 0.35, z], jitter: false });
-    b.box(2.6, 0.12, 1.6, P.frescoRed, { at: [14.6, H + 0.35, 3], jitter: false });
+    b.loose(() => {
+      b.box(3.4, 0.05, 2.6, P.linenSail, { at: [14.6, H + 2.4, 3], jitter: false }); for (const x of [13, 16.2]) for (const z of [1.8, 4.2]) b.box(0.09, 2.1, 0.09, wood, { at: [x, H + 0.35, z], jitter: false });
+      b.box(2.6, 0.12, 1.6, P.frescoRed, { at: [14.6, H + 0.35, 3], jitter: false });
+    });
     slab(b, rect(-17.4, -14.2, -4, -1), H + 0.35, 2.3, pl); slab(b, rect(-17.6, -14.0, -4.2, -0.8), H + 2.65, 0.2, roof); b.panel(0.9, 1.9, wood, { at: [-14.2, H + 0.35, -2.5], facing: '+x' });
     // before the gate
     oilLamp(b, [2.1, 2.6, gf + 0.1], 3); oilLamp(b, [-2.1, 2.6, gf + 0.1], 3);

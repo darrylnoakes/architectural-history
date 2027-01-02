@@ -153,7 +153,7 @@ export const ironFrameMill: BuildingDef = {
     for (const x of lin(3, ox - 2.6, ox + 2.6)) b.window(1.1, 1.9, { at: [x, 4.0, 1.0], facing: '-z', frame: P.white, glass: P.windowDark, bars: [2, 3] });
     // rails across the yard to the bridge, and crates of cocoa and bales
     for (const x of [-0.7, 0.7]) b.box(0.08, 0.06, 18, P.steel, { at: [x, 0.04, 0.0], jitter: false });
-    for (let i = 0; i < 4; i++) b.box(1.0, 0.8, 1.0, P.pine, { at: [3.0 + (i % 2) * 1.1, Math.floor(i / 2) * 0.8, -7.0] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(1.0, 0.8, 1.0, P.pine, { at: [3.0 + (i % 2) * 1.1, Math.floor(i / 2) * 0.8, -7.0] }); });
     // the street railings and gate piers
     b.box(13, 0.6, 0.4, RED_BRICK, { at: [-9.5, 0, 10.6] });
     for (const x of lin(14, -15.5, -3.5)) b.box(0.05, 1.4, 0.05, IRON, { at: [x, 0.6, 10.6], jitter: false });

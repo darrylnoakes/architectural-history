@@ -19,8 +19,10 @@ function build(b: Builder) {
   const out = LINE.map(([x, z]): Pt => [x, z]);
   lineWall(Ditch, out, [[0.95, 0.03], [2.7, 0.03]]);
   lineWall(Glacis, out, [[2.7, 0], [3.1, 0.95], [5, 0.02]]);
-  Face.add(b, P.mudBrickEgypt);
-  Bank.add(b, earth);
+  b.solid(() => {
+    Face.add(b, P.mudBrickEgypt);
+    Bank.add(b, earth);
+  });
   Ditch.add(b, tint(P.floodSilt, 0.06));
   Glacis.add(b, tint(P.desertGravel, -0.02));
 
@@ -43,8 +45,10 @@ function build(b: Builder) {
     gun(b, [s * 12.6, 1.33, -9.6], Math.PI - s * 0.38);
     gun(b, [s * 9.9, 1.33, -9.6], Math.PI + s * 0.12);
     // gabions: baskets of earth
-    for (const [x, z] of [[8.5, -11.3], [11.2, -11.6], [13.9, -11.9]] as const) b.cyl(0.42, 1.05, P.reedMat, { at: [s * x, 2.2, z], segs: 7 });
-    b.box(0.8, 0.5, 0.8, tint(P.iron, 0.05), { at: [s * 8.4, 0, -5.4] });
+    b.loose(() => {
+      for (const [x, z] of [[8.5, -11.3], [11.2, -11.6], [13.9, -11.9]] as const) b.cyl(0.42, 1.05, P.reedMat, { at: [s * x, 2.2, z], segs: 7 });
+    });
+    b.loose(() => b.box(0.8, 0.5, 0.8, tint(P.iron, 0.05), { at: [s * 8.4, 0, -5.4] }));
     b.collider(5.2, 4.6, { at: [s * 11.3, 0, -9.3] });
   });
 
@@ -60,15 +64,15 @@ function build(b: Builder) {
 
   // ---- the soldiers' tents, the flag, the water, the animals
   for (const [x, z] of [[5.6, 5.4], [5.6, 2], [5.6, -1.4], [-6.4, 5.4], [-6.4, 2]] as const) ridgeTent(b, 2.9, 3.6, 2.1, [x, 0, z], x > 0 ? -Math.PI / 2 : Math.PI / 2, tint(P.linenSail, x > 0 ? 0 : 0.03));
-  b.cyl(0.1, 9.5, P.cedarMast, { at: [0, 0, 1.6], rTop: 0.05, segs: 6 });
-  [P.doorBlue, P.white, P.postRed].forEach((c, i) => b.box(0.8, 1.5, 0.04, c, { at: [0.46 + i * 0.8, 7.7, 1.6], jitter: false }));
+  b.loose(() => b.cyl(0.1, 9.5, P.cedarMast, { at: [0, 0, 1.6], rTop: 0.05, segs: 6 }));
+  b.loose(() => [P.doorBlue, P.white, P.postRed].forEach((c, i) => b.box(0.8, 1.5, 0.04, c, { at: [0.46 + i * 0.8, 7.7, 1.6], jitter: false })));
   waterJars(b, [-2.4, 0, 6.6], 0.5, { kind: 'ballas', n: 8 });
   donkey(b, [2, 0, 5.4], 2.6, { panniers: true });
   camel(b, [-9, 0, -0.4], 0.4, { kneeling: true, load: true });
   datePalm(b, 8.5, [-0.6, 0, -8.2], { seed: 3 });
   // a cooking fire
-  b.cyl(0.5, 0.12, P.basaltBlack, { at: [1.6, 0, -0.4], segs: 7 });
-  b.cone(0.24, 0.45, tint(P.brickOrange, 0.02), { at: [1.6, 0.1, -0.4], segs: 5, glow: true });
+  b.loose(() => b.cyl(0.5, 0.12, P.basaltBlack, { at: [1.6, 0, -0.4], segs: 7 }));
+  b.loose(() => b.cone(0.24, 0.45, tint(P.brickOrange, 0.02), { at: [1.6, 0.1, -0.4], segs: 5, glow: true }));
   b.light([1.6, 0, -0.4], 5, 0xff9040);
   torch(b, [-2.6, 0, 8], 1.9, 4);
   b.light([-4.2, 0, -0.8], 2.6, 0xffb060);

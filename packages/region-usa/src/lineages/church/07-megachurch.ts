@@ -100,10 +100,12 @@ export const megachurch: BuildingDef = {
     b.lathe([[5.0, 1.1], [6.8, 1.1], [6.8, 0], [5.0, 0]], tint(P.oakDark, 0.05), { at: [FAN_C[0], 0, FAN_C[1]], start: -0.7, sweep: 1.4, segs: 8 });
     b.box(15.6, 1.1, 3.4, tint(P.oakDark, 0.05), { at: [0, 0, -22.2] });
     // the band: a drum kit on a riser, keyboards, a pulpit of clear acrylic
-    b.box(3.0, 0.5, 2.0, P.black, { at: [0, 1.1, -22.6] });
-    b.cyl(0.45, 0.5, P.white, { at: [0, 1.6, -22.6], segs: 8 });
-    b.box(1.6, 0.9, 0.5, P.black, { at: [-3.6, 1.1, -21.5] });
-    b.box(0.6, 1.2, 0.4, mix(P.glass, P.white, 0.5), { at: [0, 1.1, -19.4], mat: 'glass' });
+    b.loose(() => {
+      b.box(3.0, 0.5, 2.0, P.black, { at: [0, 1.1, -22.6] });
+      b.cyl(0.45, 0.5, P.white, { at: [0, 1.6, -22.6], segs: 8 });
+      b.box(1.6, 0.9, 0.5, P.black, { at: [-3.6, 1.1, -21.5] });
+      b.box(0.6, 1.2, 0.4, mix(P.glass, P.white, 0.5), { at: [0, 1.1, -19.4], mat: 'glass' });
+    });
     // three screens on the back wall and a truss of lights over the stage
     for (const [x, w, y] of [[-5.6, 4.0, 6.2], [0, 6.0, 6.6], [5.6, 4.0, 6.2]] as [number, number, number][]) {
       b.box(w + 0.3, w * 0.6 + 0.3, 0.2, P.black, { at: [x, y, -23.6] });

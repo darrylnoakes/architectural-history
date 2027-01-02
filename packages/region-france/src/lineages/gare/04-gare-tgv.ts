@@ -60,15 +60,17 @@ function busStation(b: Builder): void {
     });
   }
   // a town bus at the first stand
-  b.group({ at: [-8.0, 0.08, z0 + 1.5] }, () => {
-    const L = 11.8;
-    const body = mix(P.white, P.aluminium, 0.2);
-    b.box(L, 2.6, 2.5, body, { at: [0, 0.35, 0] });
-    b.box(L, 0.35, 2.52, P.cladGreen, { at: [0, 0.35, 0], jitter: false });
-    b.box(L - 1.0, 0.3, 2.0, tint(body, -0.08), { at: [0.3, 2.95, 0] });
-    b.sym((s) => b.box(L - 1.6, 1.1, 0.04, P.glassDark, { at: [0.4, 1.55, s * 1.26], mat: 'glass', jitter: false }));
-    b.box(0.04, 1.5, 2.2, P.glassDark, { at: [-L / 2 - 0.01, 1.25, 0], mat: 'glass', jitter: false });
-    for (const x of [-L / 2 + 2.5, L / 2 - 3.0]) b.sym((s) => b.log(0.45, 0.3, P.black, { at: [x, 0.45, s * 1.12], axis: 'z', segs: 8 }));
+  b.loose(() => {
+    b.group({ at: [-8.0, 0.08, z0 + 1.5] }, () => {
+      const L = 11.8;
+      const body = mix(P.white, P.aluminium, 0.2);
+      b.box(L, 2.6, 2.5, body, { at: [0, 0.35, 0] });
+      b.box(L, 0.35, 2.52, P.cladGreen, { at: [0, 0.35, 0], jitter: false });
+      b.box(L - 1.0, 0.3, 2.0, tint(body, -0.08), { at: [0.3, 2.95, 0] });
+      b.sym((s) => b.box(L - 1.6, 1.1, 0.04, P.glassDark, { at: [0.4, 1.55, s * 1.26], mat: 'glass', jitter: false }));
+      b.box(0.04, 1.5, 2.2, P.glassDark, { at: [-L / 2 - 0.01, 1.25, 0], mat: 'glass', jitter: false });
+      for (const x of [-L / 2 + 2.5, L / 2 - 3.0]) b.sym((s) => b.log(0.45, 0.3, P.black, { at: [x, 0.45, s * 1.12], axis: 'z', segs: 8 }));
+    });
   });
   b.collider(11.8, 2.5, { at: [-8.0, 0, z0 + 1.5] }); // the bus: colliders do not follow a group
 }
@@ -94,8 +96,10 @@ function carParks(b: Builder): void {
       const x = s * (x0 + (i + 0.5) * bay);
       const z = (z0 + aisle) / 2 - 0.2;
       const col = b.pick(cars);
-      b.box(1.75, 0.75, 4.1, col, { at: [x, 0.2, z] });
-      b.box(1.55, 0.55, 2.1, mix(col, P.glassDark, 0.55), { at: [x, 0.95, z + 0.2] });
+      b.loose(() => {
+        b.box(1.75, 0.75, 4.1, col, { at: [x, 0.2, z] });
+        b.box(1.55, 0.55, 2.1, mix(col, P.glassDark, 0.55), { at: [x, 0.95, z + 0.2] });
+      });
     }
   });
 }
@@ -157,7 +161,7 @@ export const gareTgv: BuildingDef = {
     b.box(3.6, 1.2, 0.05, P.windowLit, { at: [-4.2, 1.2, 1.82] });
     b.collider(4.4, 2.4, { at: [-4.2, 0, 0.6] });
     for (const x of [1.4, 2.4, 3.4]) b.box(0.7, 1.7, 0.5, P.cladRed, { at: [x, 0, 2.6] });
-    b.box(3.0, 0.45, 0.6, P.steel, { at: [5.8, 0, -1.2] });
+    b.loose(() => { b.box(3.0, 0.45, 0.6, P.steel, { at: [5.8, 0, -1.2] }); });
     b.box(3.0, 1.2, 0.15, P.black, { at: [6.0, 3.0, 1.0] });
     b.box(2.7, 0.9, 0.03, P.windowLit, { at: [6.0, 3.15, 1.08] });
 

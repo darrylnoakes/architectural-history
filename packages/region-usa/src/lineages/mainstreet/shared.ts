@@ -41,18 +41,20 @@ export function slab(b: Builder, q: [Vec3, Vec3, Vec3, Vec3], t: number, color: 
 
 /** A wooden barrel on its end, or lying on its side along local X. */
 export function barrel(b: Builder, at: Vec3, s = 1, lying = false, color: number = P.oak): void {
-  const prof: [number, number][] = [
-    [0.01, 0],
-    [0.24 * s, 0],
-    [0.29 * s, 0.38 * s],
-    [0.24 * s, 0.76 * s],
-    [0.01, 0.76 * s],
-  ];
-  if (lying) b.lathe(prof, color, { at: [at[0] - 0.38 * s, at[1] + 0.29 * s, at[2]], segs: 7, rot: [0, 0, -Math.PI / 2] });
-  else {
-    b.lathe(prof, color, { at, segs: 7 });
-    b.cyl(0.275 * s, 0.05, P.oakDark, { at: [at[0], at[1] + 0.6 * s, at[2]], segs: 7 });
-  }
+  return b.loose(() => {
+    const prof: [number, number][] = [
+      [0.01, 0],
+      [0.24 * s, 0],
+      [0.29 * s, 0.38 * s],
+      [0.24 * s, 0.76 * s],
+      [0.01, 0.76 * s],
+    ];
+    if (lying) b.lathe(prof, color, { at: [at[0] - 0.38 * s, at[1] + 0.29 * s, at[2]], segs: 7, rot: [0, 0, -Math.PI / 2] });
+    else {
+      b.lathe(prof, color, { at, segs: 7 });
+      b.cyl(0.275 * s, 0.05, P.oakDark, { at: [at[0], at[1] + 0.6 * s, at[2]], segs: 7 });
+    }
+  });
 }
 
 /** A plain hitching post with a ring, or a pair joined by a rail when `rail` is given. */
@@ -73,39 +75,43 @@ export function hitchingPost(b: Builder, at: Vec3, rail = 0, rotY = 0, color: nu
  * bales; `harness` gives it collar and traces for a cart.
  */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number = P.oak, pack?: number, harness = false): void {
-  b.group({ at, rotY }, () => {
-    const leg = tint(color, -0.08);
-    for (const x of [-0.6, 0.55]) for (const z of [-0.18, 0.18]) b.box(0.13, 0.95, 0.13, leg, { at: [x, 0, z] });
-    b.box(1.55, 0.62, 0.55, color, { at: [0, 0.92, 0] });
-    b.beam([0.62, 1.35, 0], [1.0, 1.9, 0], 0.3, 0.38, color);
-    b.box(0.6, 0.26, 0.24, color, { at: [1.18, 1.72, 0] });
-    b.box(0.1, 0.18, 0.06, leg, { at: [0.98, 2.0, 0.07] });
-    b.box(0.1, 0.18, 0.06, leg, { at: [0.98, 2.0, -0.07] });
-    b.beam([0.55, 1.6, 0], [0.9, 2.0, 0], 0.08, 0.14, P.timberBlack); // mane
-    b.beam([-0.78, 1.4, 0], [-0.95, 0.75, 0], 0.1, 0.12, P.timberBlack); // tail
-    if (pack !== undefined) {
-      b.box(0.7, 0.18, 0.62, P.oakDark, { at: [0, 1.54, 0] });
-      for (const s of [-1, 1]) b.box(0.75, 0.5, 0.36, pack, { at: [0, 1.05, s * 0.48] });
-      b.box(0.6, 0.3, 0.5, tint(pack, 0.06), { at: [0, 1.72, 0] });
-    }
-    if (harness) {
-      b.box(0.16, 0.7, 0.66, P.oakDark, { at: [0.62, 1.12, 0] });
-      for (const s of [-1, 1]) b.box(1.3, 0.06, 0.04, P.timberBlack, { at: [0, 1.15, s * 0.3] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const leg = tint(color, -0.08);
+      for (const x of [-0.6, 0.55]) for (const z of [-0.18, 0.18]) b.box(0.13, 0.95, 0.13, leg, { at: [x, 0, z] });
+      b.box(1.55, 0.62, 0.55, color, { at: [0, 0.92, 0] });
+      b.beam([0.62, 1.35, 0], [1.0, 1.9, 0], 0.3, 0.38, color);
+      b.box(0.6, 0.26, 0.24, color, { at: [1.18, 1.72, 0] });
+      b.box(0.1, 0.18, 0.06, leg, { at: [0.98, 2.0, 0.07] });
+      b.box(0.1, 0.18, 0.06, leg, { at: [0.98, 2.0, -0.07] });
+      b.beam([0.55, 1.6, 0], [0.9, 2.0, 0], 0.08, 0.14, P.timberBlack); // mane
+      b.beam([-0.78, 1.4, 0], [-0.95, 0.75, 0], 0.1, 0.12, P.timberBlack); // tail
+      if (pack !== undefined) {
+        b.box(0.7, 0.18, 0.62, P.oakDark, { at: [0, 1.54, 0] });
+        for (const s of [-1, 1]) b.box(0.75, 0.5, 0.36, pack, { at: [0, 1.05, s * 0.48] });
+        b.box(0.6, 0.3, 0.5, tint(pack, 0.06), { at: [0, 1.72, 0] });
+      }
+      if (harness) {
+        b.box(0.16, 0.7, 0.66, P.oakDark, { at: [0.62, 1.12, 0] });
+        for (const s of [-1, 1]) b.box(1.3, 0.06, 0.04, P.timberBlack, { at: [0, 1.15, s * 0.3] });
+      }
+    });
   });
 }
 
 /** A farm wagon with a box bed and baskets of produce, tongue toward local +X. */
 export function wagon(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(3.2, 0.5, 1.2, P.doorBlue, { at: [0, 0.8, 0] });
-    b.box(3.0, 0.05, 1.0, P.pine, { at: [0, 0.95, 0] });
-    for (const [x, r] of [[-1.1, 0.55], [1.1, 0.45]] as [number, number][]) for (const s of [-1, 1]) b.log(r, 0.08, P.barnRed, { at: [x, 0, s * 0.68], axis: 'z', segs: 10 });
-    for (const x of [-0.9, -0.2, 0.5, 1.1]) {
-      b.cyl(0.24, 0.3, P.wattle, { at: [x, 0.98, 0.15], rTop: 0.28, segs: 7 });
-      b.blob(0.2, b.pick([P.crop, P.leaf, P.doorRed, P.leafAutumn]), { at: [x, 1.3, 0.15], stretch: [1, 0.5, 1], detail: 0 });
-    }
-    b.beam([1.6, 0.6, 0], [3.3, 0.35, 0], 0.08, 0.08, P.oak);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(3.2, 0.5, 1.2, P.doorBlue, { at: [0, 0.8, 0] });
+      b.box(3.0, 0.05, 1.0, P.pine, { at: [0, 0.95, 0] });
+      for (const [x, r] of [[-1.1, 0.55], [1.1, 0.45]] as [number, number][]) for (const s of [-1, 1]) b.log(r, 0.08, P.barnRed, { at: [x, 0, s * 0.68], axis: 'z', segs: 10 });
+      for (const x of [-0.9, -0.2, 0.5, 1.1]) {
+        b.cyl(0.24, 0.3, P.wattle, { at: [x, 0.98, 0.15], rTop: 0.28, segs: 7 });
+        b.blob(0.2, b.pick([P.crop, P.leaf, P.doorRed, P.leafAutumn]), { at: [x, 1.3, 0.15], stretch: [1, 0.5, 1], detail: 0 });
+      }
+      b.beam([1.6, 0.6, 0], [3.3, 0.35, 0], 0.08, 0.08, P.oak);
+    });
   });
 }
 
@@ -138,54 +144,60 @@ export function letters(b: Builder, n: number, h: number, color: number, at: Vec
 
 /** A canvas shop awning on an iron frame, w wide, sloping down and out toward local +Z from a wall at `at`. */
 export function awning(b: Builder, w: number, at: Vec3, cloth: number, stripe?: number, depth = 1.5, drop = 0.75, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    const len = Math.hypot(depth, drop);
-    const ang = Math.atan2(drop, depth);
-    const n = stripe !== undefined ? Math.max(3, Math.round(w / 0.45)) : 1;
-    for (let i = 0; i < n; i++) {
-      const sw = w / n;
-      b.box(sw, 0.03, len, i % 2 && stripe !== undefined ? stripe : cloth, {
-        at: [-w / 2 + (i + 0.5) * sw, -drop / 2, depth / 2],
-        rot: [ang, 0, 0],
-        jitter: false,
-      });
-    }
-    b.box(w, 0.28, 0.03, stripe ?? tint(cloth, -0.08), { at: [0, -drop - 0.26, depth] });
-    for (const s of [-1, 1]) b.beam([(s * w) / 2, -drop, depth], [(s * w) / 2, 0, 0], 0.03, 0.03, P.castIron);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const len = Math.hypot(depth, drop);
+      const ang = Math.atan2(drop, depth);
+      const n = stripe !== undefined ? Math.max(3, Math.round(w / 0.45)) : 1;
+      for (let i = 0; i < n; i++) {
+        const sw = w / n;
+        b.box(sw, 0.03, len, i % 2 && stripe !== undefined ? stripe : cloth, {
+          at: [-w / 2 + (i + 0.5) * sw, -drop / 2, depth / 2],
+          rot: [ang, 0, 0],
+          jitter: false,
+        });
+      }
+      b.box(w, 0.28, 0.03, stripe ?? tint(cloth, -0.08), { at: [0, -drop - 0.26, depth] });
+      for (const s of [-1, 1]) b.beam([(s * w) / 2, -drop, depth], [(s * w) / 2, 0, 0], 0.03, 0.03, P.castIron);
+    });
   });
 }
 
 /** A tail-finned American sedan of the later 1950s, nose toward local +Z. */
 export function finCar(b: Builder, color: number, at: Vec3, rotY: number, roof?: number): void {
-  b.group({ at, rotY }, () => {
-    const L = 5.2;
-    const W = 1.95;
-    b.box(W, 0.6, L, color, { at: [0, 0.28, 0] });
-    b.box(W - 0.15, 0.48, 2.3, roof ?? tint(color, 0.06), { at: [0, 0.88, -0.25] });
-    b.box(W - 0.05, 0.08, 2.5, roof ?? tint(color, 0.06), { at: [0, 1.34, -0.25] });
-    for (const s of [-1, 1]) {
-      b.panel(2.0, 0.34, P.windowDark, { at: [s * (W / 2 - 0.07), 0.94, -0.25], facing: s > 0 ? '+x' : '-x' });
-      b.extrude([[0, 0], [1.4, 0], [0, 0.32]], 0.08, color, { at: [s * (W / 2 - 0.06), 0.88, -L / 2 + 0.05], rotY: -Math.PI / 2 }); // fin
-      b.box(0.2, 0.1, 0.06, P.neonRed, { at: [s * (W / 2 - 0.15), 0.8, -L / 2 - 0.01] });
-    }
-    b.panel(W - 0.35, 0.36, P.windowDark, { at: [0, 0.93, 0.9], facing: '+z' });
-    b.panel(W - 0.35, 0.36, P.windowDark, { at: [0, 0.93, -1.4], facing: '-z' });
-    b.box(W + 0.06, 0.14, 0.16, P.stainless, { at: [0, 0.3, L / 2] });
-    b.box(W + 0.06, 0.14, 0.16, P.stainless, { at: [0, 0.3, -L / 2] });
-    for (const z of [-L * 0.31, L * 0.3]) for (const s of [-1, 1]) b.log(0.34, 0.22, 0x1d1d1f, { at: [s * (W / 2 - 0.12), 0, z], segs: 8 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const L = 5.2;
+      const W = 1.95;
+      b.box(W, 0.6, L, color, { at: [0, 0.28, 0] });
+      b.box(W - 0.15, 0.48, 2.3, roof ?? tint(color, 0.06), { at: [0, 0.88, -0.25] });
+      b.box(W - 0.05, 0.08, 2.5, roof ?? tint(color, 0.06), { at: [0, 1.34, -0.25] });
+      for (const s of [-1, 1]) {
+        b.panel(2.0, 0.34, P.windowDark, { at: [s * (W / 2 - 0.07), 0.94, -0.25], facing: s > 0 ? '+x' : '-x' });
+        b.extrude([[0, 0], [1.4, 0], [0, 0.32]], 0.08, color, { at: [s * (W / 2 - 0.06), 0.88, -L / 2 + 0.05], rotY: -Math.PI / 2 }); // fin
+        b.box(0.2, 0.1, 0.06, P.neonRed, { at: [s * (W / 2 - 0.15), 0.8, -L / 2 - 0.01] });
+      }
+      b.panel(W - 0.35, 0.36, P.windowDark, { at: [0, 0.93, 0.9], facing: '+z' });
+      b.panel(W - 0.35, 0.36, P.windowDark, { at: [0, 0.93, -1.4], facing: '-z' });
+      b.box(W + 0.06, 0.14, 0.16, P.stainless, { at: [0, 0.3, L / 2] });
+      b.box(W + 0.06, 0.14, 0.16, P.stainless, { at: [0, 0.3, -L / 2] });
+      for (const z of [-L * 0.31, L * 0.3]) for (const s of [-1, 1]) b.log(0.34, 0.22, 0x1d1d1f, { at: [s * (W / 2 - 0.12), 0, z], segs: 8 });
+    });
   });
 }
 
 /** A shopping cart, nose toward local +Z. */
 export function cart(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.52, 0.45, 0.85, P.stainless, { at: [0, 0.45, 0] });
-    b.box(0.46, 0.4, 0.8, P.windowDark, { at: [0, 0.52, 0] });
-    for (const s of [-1, 1]) {
-      b.beam([s * 0.25, 0.1, -0.4], [s * 0.25, 1.0, -0.5], 0.03, 0.03, P.stainless);
-      b.beam([s * 0.25, 0.1, 0.4], [s * 0.25, 0.45, 0.42], 0.03, 0.03, P.stainless);
-    }
-    b.box(0.54, 0.04, 0.04, P.cladRed, { at: [0, 1.0, -0.5] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.52, 0.45, 0.85, P.stainless, { at: [0, 0.45, 0] });
+      b.box(0.46, 0.4, 0.8, P.windowDark, { at: [0, 0.52, 0] });
+      for (const s of [-1, 1]) {
+        b.beam([s * 0.25, 0.1, -0.4], [s * 0.25, 1.0, -0.5], 0.03, 0.03, P.stainless);
+        b.beam([s * 0.25, 0.1, 0.4], [s * 0.25, 0.45, 0.42], 0.03, 0.03, P.stainless);
+      }
+      b.box(0.54, 0.04, 0.04, P.cladRed, { at: [0, 1.0, -0.5] });
+    });
   });
 }
 

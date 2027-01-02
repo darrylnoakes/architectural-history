@@ -76,29 +76,33 @@ export function onion(b: Builder, at: Vec3, r: number, h: number, color: number,
 
 /** A fieldstone grave marker: a rough low slab, a little askew. */
 export function fieldMarker(b: Builder, x: number, z: number, color: number): void {
-  const w = b.range(0.32, 0.5);
-  const h = b.range(0.3, 0.62);
-  b.extrude(
-    [[-w / 2, 0], [w / 2, 0], [w / 2 - b.range(0, 0.06), h * b.range(0.75, 1)], [b.range(-0.05, 0.08), h], [-w / 2 + b.range(0, 0.06), h * b.range(0.7, 0.95)]],
-    0.1,
-    color,
-    { at: [x, 0, z], rotY: b.range(-0.15, 0.15), rot: [b.range(-0.08, 0.08), 0, b.range(-0.06, 0.06)] },
-  );
+  return b.lasting(() => {
+    const w = b.range(0.32, 0.5);
+    const h = b.range(0.3, 0.62);
+    b.extrude(
+      [[-w / 2, 0], [w / 2, 0], [w / 2 - b.range(0, 0.06), h * b.range(0.75, 1)], [b.range(-0.05, 0.08), h], [-w / 2 + b.range(0, 0.06), h * b.range(0.7, 0.95)]],
+      0.1,
+      color,
+      { at: [x, 0, z], rotY: b.range(-0.15, 0.15), rot: [b.range(-0.08, 0.08), 0, b.range(-0.06, 0.06)] },
+    );
+  });
 }
 
 /** A round-topped headstone of marble or slate, facing +Z. */
 export function headstone(b: Builder, x: number, z: number, color: number, plain = false): void {
-  const w = plain ? 0.4 : b.range(0.48, 0.62);
-  const h = plain ? 0.4 : b.range(0.7, 1.05);
-  const a = w / 2;
-  const pts: [number, number][] = [[-a, 0], [a, 0], [a, h - a * (plain ? 0.4 : 1)]];
-  const n = 4;
-  for (let i = 1; i < n; i++) {
-    const t = (i / n) * Math.PI;
-    pts.push([a * Math.cos(t), h - a * (plain ? 0.4 : 1) + a * Math.sin(t) * (plain ? 0.4 : 1)]);
-  }
-  pts.push([-a, h - a * (plain ? 0.4 : 1)]);
-  b.extrude(pts, 0.1, color, { at: [x, 0, z], rotY: b.range(-0.05, 0.05) });
+  return b.lasting(() => {
+    const w = plain ? 0.4 : b.range(0.48, 0.62);
+    const h = plain ? 0.4 : b.range(0.7, 1.05);
+    const a = w / 2;
+    const pts: [number, number][] = [[-a, 0], [a, 0], [a, h - a * (plain ? 0.4 : 1)]];
+    const n = 4;
+    for (let i = 1; i < n; i++) {
+      const t = (i / n) * Math.PI;
+      pts.push([a * Math.cos(t), h - a * (plain ? 0.4 : 1) + a * Math.sin(t) * (plain ? 0.4 : 1)]);
+    }
+    pts.push([-a, h - a * (plain ? 0.4 : 1)]);
+    b.extrude(pts, 0.1, color, { at: [x, 0, z], rotY: b.range(-0.05, 0.05) });
+  });
 }
 
 /** A low dry-laid fieldstone wall from (x0, z0) to (x1, z1). */

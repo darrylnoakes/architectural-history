@@ -237,8 +237,8 @@ export const baroquePalazzo: BuildingDef = {
     b.box(14, 0.05, 14, P.gravel, { at: [0, 0, -4] });
     for (const [x, z] of [[-3.2, -2.2], [3.2, -2.2], [-3.2, -7.4], [3.2, -7.4]]) {
       b.box(4.2, 0.12, 3.8, P.grass, { at: [x, 0, z] });
-      b.box(4.2, 0.5, 0.25, P.hedge, { at: [x, 0, z + 1.8] });
-      b.box(4.2, 0.5, 0.25, P.hedge, { at: [x, 0, z - 1.8] });
+      b.lasting(() => { b.box(4.2, 0.5, 0.25, P.hedge, { at: [x, 0, z + 1.8] }); });
+      b.lasting(() => { b.box(4.2, 0.5, 0.25, P.hedge, { at: [x, 0, z - 1.8] }); });
     }
     b.cyl(1.3, 0.6, trav, { at: [0, 0, -4.8], segs: 10 });
     b.cyl(1.15, 0.62, P.water, { at: [0, 0, -4.8], segs: 10, mat: 'glass' });

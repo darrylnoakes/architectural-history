@@ -39,25 +39,31 @@ function mint(b: Builder, at: [number, number, number], rotY: number): void {
     b.box(w + 0.6, 0.05, d + 0.6, tint(P.earth, -0.06), { jitter: false });
     // the furnace: a clay dome with a crucible, bellows of hide beside it
     b.dome(0.55, P.cob, { at: [-1.35, 0, -0.6], squash: 0.9, segs: 8 });
-    b.cyl(0.14, 0.18, P.tileBrown, { at: [-1.35, 0.46, -0.6], segs: 6 });
-    b.box(0.5, 0.16, 0.3, P.oakDark, { at: [-0.75, 0.05, -0.75], rotY: 0.4 });
-    b.blob(0.18, P.timberBlack, { at: [-1.35, 0.25, -0.05], stretch: [1, 0.4, 1], detail: 0 });
+    b.loose(() => { b.cyl(0.14, 0.18, P.tileBrown, { at: [-1.35, 0.46, -0.6], segs: 6 }); });
+    b.loose(() => { b.box(0.5, 0.16, 0.3, P.oakDark, { at: [-0.75, 0.05, -0.75], rotY: 0.4 }); });
+    b.loose(() => { b.blob(0.18, P.timberBlack, { at: [-1.35, 0.25, -0.05], stretch: [1, 0.4, 1], detail: 0 }); });
     // the bench with clay moulds: slabs pitted with rows of little cups for casting blanks
     trestle(b, 1.6, 0.6, [0.2, 0, -1.05]);
     for (let i = 0; i < 3; i++) {
       const x = -0.35 + i * 0.5;
-      b.box(0.38, 0.05, 0.3, P.terracotta, { at: [x, 0.88, -1.05] });
-      for (let k = 0; k < 3; k++) b.box(0.05, 0.02, 0.22, tint(P.terracotta, -0.18), { at: [x - 0.12 + k * 0.12, 0.93, -1.05], jitter: false });
+      b.loose(() => {
+        b.box(0.38, 0.05, 0.3, P.terracotta, { at: [x, 0.88, -1.05] });
+        for (let k = 0; k < 3; k++) b.box(0.05, 0.02, 0.22, tint(P.terracotta, -0.18), { at: [x - 0.12 + k * 0.12, 0.93, -1.05], jitter: false });
+      });
     }
     // the striking block: a log with an iron anvil and the die set in it, a hammer beside
-    b.cyl(0.28, 0.6, P.oak, { at: [1.2, 0, 0.2], segs: 7 });
-    b.box(0.26, 0.14, 0.2, P.iron, { at: [1.2, 0.6, 0.2] });
-    b.cyl(0.04, 0.16, P.bronze, { at: [1.2, 0.74, 0.2], segs: 5 }); // the upper die
-    b.beam([1.55, 0.6, 0.35], [1.75, 0.62, 0.7], 0.04, 0.04, P.oak);
-    b.box(0.14, 0.09, 0.09, P.iron, { at: [1.53, 0.58, 0.31], rotY: 0.6 });
+    b.loose(() => {
+      b.cyl(0.28, 0.6, P.oak, { at: [1.2, 0, 0.2], segs: 7 });
+      b.box(0.26, 0.14, 0.2, P.iron, { at: [1.2, 0.6, 0.2] });
+      b.cyl(0.04, 0.16, P.bronze, { at: [1.2, 0.74, 0.2], segs: 5 }); // the upper die
+      b.beam([1.55, 0.6, 0.35], [1.75, 0.62, 0.7], 0.04, 0.04, P.oak);
+      b.box(0.14, 0.09, 0.09, P.iron, { at: [1.53, 0.58, 0.31], rotY: 0.6 });
+    });
     // a little chest for the coins
-    b.box(0.5, 0.35, 0.35, P.oakDark, { at: [1.5, 0, -1.1] });
-    b.box(0.52, 0.06, 0.37, P.iron, { at: [1.5, 0.35, -1.1] });
+    b.loose(() => {
+      b.box(0.5, 0.35, 0.35, P.oakDark, { at: [1.5, 0, -1.1] });
+      b.box(0.52, 0.06, 0.37, P.iron, { at: [1.5, 0.35, -1.1] });
+    });
   });
 }
 
@@ -111,17 +117,17 @@ export const gaulishMarket: BuildingDef = {
     goods(b, 2.0, [4.4, 0.88, 6.2], -Math.PI / 2, ['cloth', 'basket']);
     // salt in its clay briquetage, broken from the moulds in grey-white cakes
     trestle(b, 1.8, 0.8, [-3.0, 0, -1.2], Math.PI / 2);
-    for (let i = 0; i < 3; i++) b.box(0.36, 0.2, 0.22, P.chalk, { at: [-3.0, 0.88, -1.8 + i * 0.6] });
-    for (let i = 0; i < 2; i++) b.box(0.3, 0.12, 0.18, P.terracotta, { at: [-2.9, 1.08, -1.5 + i * 0.6] });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.box(0.36, 0.2, 0.22, P.chalk, { at: [-3.0, 0.88, -1.8 + i * 0.6] }); });
+    b.loose(() => { for (let i = 0; i < 2; i++) b.box(0.3, 0.12, 0.18, P.terracotta, { at: [-2.9, 1.08, -1.5 + i * 0.6] }); });
     // a smith's goods: bars of iron in the double-pointed trade shape, a sword, sickles
     trestle(b, 1.8, 0.8, [-3.0, 0, 3.6], Math.PI / 2);
-    for (let i = 0; i < 4; i++) b.box(0.08, 0.06, 0.6, P.iron, { at: [-3.1 + (i % 2) * 0.15, 0.88 + Math.floor(i / 2) * 0.06, 3.2 + i * 0.18] });
-    b.box(0.05, 0.03, 0.85, P.steel, { at: [-2.9, 0.88, 4.1] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.08, 0.06, 0.6, P.iron, { at: [-3.1 + (i % 2) * 0.15, 0.88 + Math.floor(i / 2) * 0.06, 3.2 + i * 0.18] }); });
+    b.loose(() => { b.box(0.05, 0.03, 0.85, P.steel, { at: [-2.9, 0.88, 4.1] }); });
     // potter's wares on the ground
     for (let i = 0; i < 5; i++) pot(b, [6.3 + (i % 3) * 0.45, 0, 1.0 + Math.floor(i / 3) * 0.5], 1.3, b.pick([P.tileBrown, P.timberBlack, P.terracotta]));
 
     // ---- a merchant's stack of Italian wine amphorae, some propped, one lying in the straw
-    b.box(2.0, 0.08, 1.4, P.thatch, { at: [4.8, 0, 2.6], jitter: false });
+    b.loose(() => { b.box(2.0, 0.08, 1.4, P.thatch, { at: [4.8, 0, 2.6], jitter: false }); });
     for (let i = 0; i < 5; i++) amphora(b, [4.2 + (i % 3) * 0.42, 0.06, 2.3 + Math.floor(i / 3) * 0.55], P.terracotta, b.range(-0.12, 0.12));
     amphora(b, [5.4, 0.25, 3.1], P.terracotta, Math.PI / 2 - 0.1, 0.5);
 
@@ -131,11 +137,13 @@ export const gaulishMarket: BuildingDef = {
         b.cyl(0.08, 2.2, P.oakDark, { at: [x, 0, -1.0], segs: 5 });
         b.cyl(0.08, 1.5, P.oakDark, { at: [x, 0, 1.0], segs: 5 });
       }
-      b.box(3.6, 0.05, 2.3, tint(P.oak, 0.12), { at: [0, 1.8, 0], rot: [-0.33, 0, 0] });
+      b.loose(() => { b.box(3.6, 0.05, 2.3, tint(P.oak, 0.12), { at: [0, 1.8, 0], rot: [-0.33, 0, 0] }); });
       trestle(b, 2.6, 0.8, [0, 0, 0.1]);
       goods(b, 2.2, [0, 0.88, 0.1], 0, ['cloth', 'cloth', 'basket']);
-      b.box(0.1, 1.6, 0.9, P.oak, { at: [-1.2, 0, -0.75] }); // an upright loom against the back
-      for (let k = 0; k < 5; k++) b.box(0.02, 1.2, 0.02, b.pick([P.doorRed, P.cream, P.ochreWash]), { at: [-1.16, 0.3, -1.1 + k * 0.18] });
+      b.loose(() => {
+        b.box(0.1, 1.6, 0.9, P.oak, { at: [-1.2, 0, -0.75] }); // an upright loom against the back
+      });
+      b.loose(() => { for (let k = 0; k < 5; k++) b.box(0.02, 1.2, 0.02, b.pick([P.doorRed, P.cream, P.ochreWash]), { at: [-1.16, 0.3, -1.1 + k * 0.18] }); });
     });
     b.box(0.1, 0.1, 3.0, P.oak, { at: [10.7, 1.0, 0.6] });
     for (const z of [-0.8, 2.0]) b.box(0.12, 1.1, 0.12, P.oakDark, { at: [10.7, 0, z] });
@@ -144,14 +152,16 @@ export const gaulishMarket: BuildingDef = {
 
     // ---- sacks of grain by the granaries, a cart in from the country
     for (let i = 0; i < 5; i++) sack(b, [-6.4 + (i % 3) * 0.55, 0, -4.6 + Math.floor(i / 3) * 0.55]);
-    b.group({ at: [1.0, 0, -8.2], rotY: 0.15 }, () => {
-      b.box(1.5, 0.12, 2.6, P.oak, { at: [0, 0.75, 0] });
-      for (const s of [-1, 1]) {
-        b.box(0.08, 0.4, 2.6, P.oak, { at: [s * 0.72, 0.87, 0] });
-        b.cyl(0.6, 0.12, P.oakDark, { at: [s * 0.86, 0.6, 0], rot: [0, 0, Math.PI / 2], segs: 10 });
-      }
-      b.beam([0, 0.8, 1.3], [0, 0.4, 3.2], 0.1, 0.1, P.oak);
-      for (let i = 0; i < 3; i++) sack(b, [-0.3 + i * 0.3, 0.87, -0.4 + (i % 2) * 0.5], 0.9);
+    b.loose(() => {
+      b.group({ at: [1.0, 0, -8.2], rotY: 0.15 }, () => {
+        b.box(1.5, 0.12, 2.6, P.oak, { at: [0, 0.75, 0] });
+        for (const s of [-1, 1]) {
+          b.box(0.08, 0.4, 2.6, P.oak, { at: [s * 0.72, 0.87, 0] });
+          b.cyl(0.6, 0.12, P.oakDark, { at: [s * 0.86, 0.6, 0], rot: [0, 0, Math.PI / 2], segs: 10 });
+        }
+        b.beam([0, 0.8, 1.3], [0, 0.4, 3.2], 0.1, 0.1, P.oak);
+        for (let i = 0; i < 3; i++) sack(b, [-0.3 + i * 0.3, 0.87, -0.4 + (i % 2) * 0.5], 0.9);
+      });
     });
   },
 };

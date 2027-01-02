@@ -9,7 +9,7 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { Builder, P, construct, lampLevel, type BuildingDef, type Lineage, cutGround, getMaterials, placeCut, type Cut } from '@ah/kit';
+import { Builder, P, construct, constructRuin, lampLevel, type BuildingDef, type Lineage, cutGround, getMaterials, placeCut, type Cut } from '@ah/kit';
 import { createStage } from '@ah/engine';
 
 const lineageModules = import.meta.glob<{ default: Lineage }>('../../../packages/region-*/src/lineages/*/index.ts');
@@ -86,7 +86,11 @@ async function main() {
   const cuts: Cut[] = [];
 
   // build them all first: a stage on a larger plot of its own is given the room it needs in the row
-  const builts = defs.map((entry) => construct(entry.def, seed, variant, cutaway, year));
+  // &ruin=1 (or ruin=dry for a dry country) shows each building abandoned, &years= how long ago
+  const ruin = q.get('ruin');
+  const builts = defs.map((entry) => ruin
+    ? constructRuin(entry.def, seed, variant, year, { dry: ruin === 'dry', years: Number(q.get('years') ?? 120) })
+    : construct(entry.def, seed, variant, cutaway, year));
   const slots = builts.map((b) => Math.max(spacing, b.bounds.isEmpty() ? 0 : b.bounds.max.x - b.bounds.min.x + 8));
   const rowWidth = slots.reduce((a, w) => a + w, 0);
   let cursor = -rowWidth / 2;

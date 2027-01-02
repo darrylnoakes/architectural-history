@@ -134,37 +134,43 @@ export function ring(x: number, z: number, rx: number, rz = rx, n = 14, wob = 0.
 
 /** A heap of loose stuff: ash, sherds, clay, quartz sand, crushed cane. `sx`, `sz` stretch it. About 45 triangles. */
 export function heap(b: Builder, x: number, z: number, r: number, h: number, color: number, o?: { sx?: number; sz?: number; n?: number; y?: number; jitter?: boolean }): void {
-  const n = o?.n ?? 9, y = o?.y ?? 0, B = new Bag();
-  const f = (q: number, yy: number, i: number, k: number): V => {
-    const a = ((i % n) / n) * Math.PI * 2, w = q * (1 + 0.14 * Math.sin((i % n) * 2.3 + k * 1.7 + x));
-    return [x + Math.sin(a) * w * (o?.sx ?? 1), yy, z + Math.cos(a) * w * (o?.sz ?? 1)];
-  };
-  const T: P2[] = [[r, y], [r * 0.62, y + h * 0.62], [r * 0.22, y + h * 0.95]];
-  for (let i = 0; i < n; i++) {
-    for (let k = 0; k < 2; k++) B.quad(f(T[k][0], T[k][1], i, k), f(T[k][0], T[k][1], i + 1, k), f(T[k + 1][0], T[k + 1][1], i + 1, k + 1), f(T[k + 1][0], T[k + 1][1], i, k + 1));
-    B.tri(f(T[2][0], T[2][1], i, 2), f(T[2][0], T[2][1], i + 1, 2), [x, y + h, z]);
-  }
-  B.put(b, color, { jitter: o?.jitter });
+  return b.loose(() => {
+    const n = o?.n ?? 9, y = o?.y ?? 0, B = new Bag();
+    const f = (q: number, yy: number, i: number, k: number): V => {
+      const a = ((i % n) / n) * Math.PI * 2, w = q * (1 + 0.14 * Math.sin((i % n) * 2.3 + k * 1.7 + x));
+      return [x + Math.sin(a) * w * (o?.sx ?? 1), yy, z + Math.cos(a) * w * (o?.sz ?? 1)];
+    };
+    const T: P2[] = [[r, y], [r * 0.62, y + h * 0.62], [r * 0.22, y + h * 0.95]];
+    for (let i = 0; i < n; i++) {
+      for (let k = 0; k < 2; k++) B.quad(f(T[k][0], T[k][1], i, k), f(T[k][0], T[k][1], i + 1, k), f(T[k + 1][0], T[k + 1][1], i + 1, k + 1), f(T[k + 1][0], T[k + 1][1], i, k + 1));
+      B.tri(f(T[2][0], T[2][1], i, 2), f(T[2][0], T[2][1], i + 1, 2), [x, y + h, z]);
+    }
+    B.put(b, color, { jitter: o?.jitter });
+  });
 }
 
 /** Smoke leaning with the wind: give the way it drifts as dx, dz. */
 export function smoke(b: Builder, at: V, size: number, color = 0xb9b5ad, n = 4, dx = 0.24, dz = 0.1): void {
-  for (let i = 0; i < n; i++) {
-    b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
-      at: [at[0] + size * i * i * dx, at[1] + size * (0.35 + i * 0.95), at[2] + size * i * i * dz + (i % 2 ? 0.15 : -0.1) * size],
-      stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3, jitter: false,
-    });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
+        at: [at[0] + size * i * i * dx, at[1] + size * (0.35 + i * 0.95), at[2] + size * i * i * dz + (i % 2 ? 0.15 : -0.1) * size],
+        stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3, jitter: false,
+      });
+    }
+  });
 }
 
 /** Pots of one shape in one piece; `prof` is [radius, height] from the foot. `lie` gives every pot its own size. */
 export function pots(b: Builder, list: readonly V[], prof: P2[], color: number, o?: Put & { n?: number; vary?: number }): void {
-  const B = new Bag();
-  list.forEach(([x, y, z], i) => {
-    const s = 1 + (o?.vary ?? 0.08) * Math.sin(i * 3.7 + x);
-    B.turn(x, z, prof.map(([r, h]) => [r * s, y + h * s] as P2), o?.n ?? 7);
+  return b.loose(() => {
+    const B = new Bag();
+    list.forEach(([x, y, z], i) => {
+      const s = 1 + (o?.vary ?? 0.08) * Math.sin(i * 3.7 + x);
+      B.turn(x, z, prof.map(([r, h]) => [r * s, y + h * s] as P2), o?.n ?? 7);
+    });
+    B.put(b, color, o);
   });
-  B.put(b, color, o);
 }
 
 /** Points of a grid, for rows of drying ware. */
@@ -299,7 +305,9 @@ export const BIGJAR: P2[] = [[0.2, 0], [0.42, 0.45], [0.38, 0.85], [0.2, 1.05], 
 
 /** Baskets or trays of something: a rim of wicker and what is heaped in it. */
 export function baskets(b: Builder, list: readonly V[], fill: number, r = 0.32): void {
-  const B = new Bag(), F = new Bag();
-  for (const [x, y, z] of list) { B.turn(x, z, [[r * 0.75, y], [r, y + r]], 8); F.turn(x, z, [[r * 0.95, y + r * 0.9], [r * 0.5, y + r * 1.3], [0, y + r * 1.4]], 7); }
-  B.put(b, P.reedMat); F.put(b, fill);
+  return b.loose(() => {
+    const B = new Bag(), F = new Bag();
+    for (const [x, y, z] of list) { B.turn(x, z, [[r * 0.75, y], [r, y + r]], 8); F.turn(x, z, [[r * 0.95, y + r * 0.9], [r * 0.5, y + r * 1.3], [0, y + r * 1.4]], 7); }
+    B.put(b, P.reedMat); F.put(b, fill);
+  });
 }

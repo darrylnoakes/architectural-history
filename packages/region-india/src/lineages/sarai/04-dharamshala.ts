@@ -177,7 +177,9 @@ export const dharamshala: BuildingDef = {
     // ---- the court
     b.box(CX * 2, 0.04, CZF - CZB, y2005 ? P.kotaStone : P.ghatStone, { at: [0, PL, CZ], jitter: false });
     well(b, [2.4, PL, -2.6], 0.8, light, { kerb: 0.65, frame: red });
-    b.sphere(0.17, P.kalashGold, { at: [2.4, PL + 1.2, -2.6], segs: 6 }); // the brass pot
+    b.loose(() => {
+      b.sphere(0.17, P.kalashGold, { at: [2.4, PL + 1.2, -2.6], segs: 6 }); // the brass pot
+    });
     b.group({ at: [-2.8, PL, -3.9] }, () => {
       b.box(1.7, 0.4, 1.7, red);
       b.box(1.25, 1.5, 1.25, P.chunam, { at: [0, 0.4, 0] });
@@ -190,7 +192,9 @@ export const dharamshala: BuildingDef = {
     for (const z of [2.4, 3.4, 4.4]) hearth(b, [4.9, PL, z], z !== 3.4);
     b.light([4.4, PL, 3], 2.6, 0xffa050);
     b.box(0.9, 0.9, 0.9, P.ghatStone, { at: [-4.7, PL, 4.5] });
-    b.blob(0.42, P.leafDark, { at: [-4.7, PL + 1.25, 4.5] }); // the tulsi on its stand
+    b.lasting(() => {
+      b.blob(0.42, P.leafDark, { at: [-4.7, PL + 1.25, 4.5] }); // the tulsi on its stand
+    });
 
     // ---- lamps: niches with oil, then bulbs
     b.sym((s) => b.box(0.14, 0.2, 0.1, y1930 ? P.white : P.windowLit, { at: [s * 2.35, 2.5, ZF + 0.5], glow: true }));

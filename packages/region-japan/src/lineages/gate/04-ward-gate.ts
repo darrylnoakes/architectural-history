@@ -32,8 +32,8 @@ function kido(b: Builder) {
   b.box(6.5, 0.3, 0.26, WOOD, { at: [0, 3.05, 0], ...o });
   b.gable(6.6, 0.8, 0.32, P.kokera, { at: [0, 3.5, 0], overhang: 0.25, thick: 0.08, wall: WOOD, ...o });
   // the ward's lantern, hung from the beam to one side
-  b.cyl(0.17, 0.48, P.windowLit, { at: [1.9, 2.45, 0.25], segs: 8, ...o });
-  for (const y of [2.42, 2.93]) b.cyl(0.13, 0.05, P.black, { at: [1.9, y, 0.25], segs: 8, ...o });
+  b.loose(() => { b.cyl(0.17, 0.48, P.windowLit, { at: [1.9, 2.45, 0.25], segs: 8, ...o }); });
+  b.loose(() => { for (const y of [2.42, 2.93]) b.cyl(0.13, 0.05, P.black, { at: [1.9, y, 0.25], segs: 8, ...o }); });
   b.light([1.9, 0, 0.4], 2.6, 0xffb060);
   b.sym((s) => b.collider(0.5, 2.8, { at: [s * px, 0, -1.2] }));
   b.sym((s) => b.collider(1.5, 0.3, { at: [s * (px + 0.8), 0, 0] }));
@@ -88,8 +88,8 @@ export const wardGate: BuildingDef = {
       // the counter: sandals hung in bunches, sweet potatoes on a tray, a clay stove
       b.box(2.2, 0.08, 0.75, P.hinokiAged, { at: [-0.65, 0.72, d / 2 + 0.2] });
       for (const x of [-1.5, 0.2]) b.box(0.08, 0.72, 0.08, WOOD, { at: [x, 0, d / 2 + 0.5] });
-      for (let i = 0; i < 5; i++) b.box(0.2, 0.42, 0.12, P.rushMat, { at: [-1.5 + i * 0.4, 1.6, d / 2 + 0.05], ...NJ });
-      for (let i = 0; i < 6; i++) b.blob(0.09, P.doorRed, { at: [-1.4 + (i % 3) * 0.2, 0.86, d / 2 + 0.1 + (i > 2 ? 0.2 : 0)], stretch: [1.5, 0.8, 0.8], detail: 0 });
+      b.loose(() => { for (let i = 0; i < 5; i++) b.box(0.2, 0.42, 0.12, P.rushMat, { at: [-1.5 + i * 0.4, 1.6, d / 2 + 0.05], ...NJ }); });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.blob(0.09, P.doorRed, { at: [-1.4 + (i % 3) * 0.2, 0.86, d / 2 + 0.1 + (i > 2 ? 0.2 : 0)], stretch: [1.5, 0.8, 0.8], detail: 0 }); });
       b.lathe([[0.3, 0], [0.34, 0.45], [0.26, 0.5]], P.terracotta, { at: [1.55, 0, d / 2 + 0.55], segs: 8 });
       boardRoof(b, w, d, 0.75, [0, h + 0.1, 0], { overhang: 0.5 });
       b.cyl(0.13, 0.4, P.windowLit, { at: [0.75, 1.6, d / 2 + 0.3], segs: 7 });
@@ -113,7 +113,7 @@ export const wardGate: BuildingDef = {
       // the lookout: a frame of posts standing up through the roof, a ladder and the bell
       const top = 7.7;
       b.sym((s) => b.beam([0.8 + s * 0.62, 1.6, -0.35], [0.8 + s * 0.5, top, -0.35], 0.17, 0.17, WOOD));
-      ladder(b, [0.8, 2.9, 0.6], [0.8, top - 0.7, -0.2], 0.62, WOOD, 0.4);
+      b.loose(() => { ladder(b, [0.8, 2.9, 0.6], [0.8, top - 0.7, -0.2], 0.62, WOOD, 0.4); });
       b.box(1.5, 0.08, 0.9, P.sugiBoard, { at: [0.8, 5.9, -0.8] });
       b.box(1.5, 0.12, 0.14, WOOD, { at: [0.8, top - 0.1, -0.35] });
       b.gable(1.5, 1.0, 0.36, P.kokera, { at: [0.8, top, -0.35], overhang: 0.2, thick: 0.07 });
@@ -128,16 +128,18 @@ export const wardGate: BuildingDef = {
         for (const y of [0.9, 1.7]) b.box(0.1, 0.1, 0.9, WOOD, { at: [s * 1.7, y, -0.15] });
       });
       b.shed(4.2, 1.5, 0.35, P.kokera, { at: [0, 2.3, -0.1], high: '-z' });
-      const poles: { p0: Vec3; p1: Vec3; r: number; blunt: boolean }[] = [];
-      for (let i = 0; i < 4; i++) poles.push({ p0: [-2.4, 1.04 + (i % 2) * 0.8, -0.3 + i * 0.16], p1: [2.5, 1.04 + (i % 2) * 0.8, -0.3 + i * 0.16], r: 0.04, blunt: true });
-      stakes(b, poles, P.hinokiAged);
-      for (let i = 0; i < 4; i++) b.extrude([[0, -0.03], [0.34, -0.03], [0.42, -0.3], [0.32, -0.3], [0.26, -0.08], [0, 0.06]], 0.04, P.iron, { at: [2.5, 1.04 + (i % 2) * 0.8, -0.3 + i * 0.16], ...NJ });
-      // rolled straw mats
-      for (let i = 0; i < 4; i++) b.log(0.15, 1.3, P.rushMat, { at: [-0.8 + (i % 2) * 1.4, 0.02 + Math.floor(i / 2) * 0.28, -0.35 + Math.floor(i / 2) * 0.06], segs: 7 });
-      // the ward's standard (matoi), a pole with strips of paper and leather
-      b.cyl(0.045, 2.9, P.lacquerBlack, { at: [-2.5, 0, 0.75], segs: 5 });
-      b.sphere(0.24, P.shikkui, { at: [-2.5, 3.05, 0.75], segs: 7 });
-      b.cyl(0.38, 0.55, P.shikkui, { at: [-2.5, 2.15, 0.75], rTop: 0.18, segs: 10 });
+      b.loose(() => {
+        const poles: { p0: Vec3; p1: Vec3; r: number; blunt: boolean }[] = [];
+        for (let i = 0; i < 4; i++) poles.push({ p0: [-2.4, 1.04 + (i % 2) * 0.8, -0.3 + i * 0.16], p1: [2.5, 1.04 + (i % 2) * 0.8, -0.3 + i * 0.16], r: 0.04, blunt: true });
+        stakes(b, poles, P.hinokiAged);
+        for (let i = 0; i < 4; i++) b.extrude([[0, -0.03], [0.34, -0.03], [0.42, -0.3], [0.32, -0.3], [0.26, -0.08], [0, 0.06]], 0.04, P.iron, { at: [2.5, 1.04 + (i % 2) * 0.8, -0.3 + i * 0.16], ...NJ });
+        // rolled straw mats
+        for (let i = 0; i < 4; i++) b.log(0.15, 1.3, P.rushMat, { at: [-0.8 + (i % 2) * 1.4, 0.02 + Math.floor(i / 2) * 0.28, -0.35 + Math.floor(i / 2) * 0.06], segs: 7 });
+        // the ward's standard (matoi), a pole with strips of paper and leather
+        b.cyl(0.045, 2.9, P.lacquerBlack, { at: [-2.5, 0, 0.75], segs: 5 });
+        b.sphere(0.24, P.shikkui, { at: [-2.5, 3.05, 0.75], segs: 7 });
+        b.cyl(0.38, 0.55, P.shikkui, { at: [-2.5, 2.15, 0.75], rTop: 0.18, segs: 10 });
+      });
     });
     buckets(b, [4.5, 0, 3.2], -Math.PI / 2, tint(P.sugiBoard, -0.08), P.sugiBoard);
     buckets(b, [-4.6, 0, -2.0], Math.PI / 2, tint(P.sugiBoard, -0.08), P.sugiBoard);

@@ -3,24 +3,26 @@ import { BANK, BED, WATER, END, side, steps, tube, soup, boxSoup, reeds } from '
 
 /** A farm wagon with a box bed and a horse, pointing along local -Z (horse in front). */
 function wagon(b: Builder, at: [number, number, number], rotY: number): void {
-  const wood = mix(P.oak, P.clapboardBuff, 0.25);
-  b.group({ at, rotY }, () => {
-    // box bed on two axles
-    b.box(1.3, 0.55, 3.0, wood, { at: [0, 0.75, 0] });
-    b.box(1.1, 0.05, 2.8, tint(wood, -0.15), { at: [0, 1.26, 0] });
-    for (const z of [-1.0, 1.0]) {
-      b.box(1.5, 0.1, 0.1, P.oakDark, { at: [0, 0.48, z] });
-      b.sym((s) => b.log(z < 0 ? 0.42 : 0.5, 0.1, P.oakDark, { at: [s * 0.78, 0.0, z], segs: 10, axis: 'x' }));
-    }
-    // tongue and horse
-    b.beam([0, 0.55, -1.5], [0, 0.6, -3.0], 0.08, 0.08, P.oakDark);
-    b.group({ at: [0, 0, -3.3] }, () => {
-      const hide = mix(P.oak, P.brickDark, 0.3);
-      b.box(0.55, 0.6, 1.5, hide, { at: [0, 0.85, 0] });
-      for (const z of [-0.6, 0.6]) b.sym((s) => b.box(0.13, 0.9, 0.13, hide, { at: [s * 0.18, 0, z] }));
-      b.beam([0, 1.3, -0.65], [0, 1.85, -1.05], 0.28, 0.32, hide);
-      b.box(0.24, 0.24, 0.55, hide, { at: [0, 1.72, -1.25] });
-      b.box(0.04, 0.5, 0.3, P.oakDark, { at: [0, 1.45, 0.75], rot: [0.4, 0, 0] });
+  return b.loose(() => {
+    const wood = mix(P.oak, P.clapboardBuff, 0.25);
+    b.group({ at, rotY }, () => {
+      // box bed on two axles
+      b.box(1.3, 0.55, 3.0, wood, { at: [0, 0.75, 0] });
+      b.box(1.1, 0.05, 2.8, tint(wood, -0.15), { at: [0, 1.26, 0] });
+      for (const z of [-1.0, 1.0]) {
+        b.box(1.5, 0.1, 0.1, P.oakDark, { at: [0, 0.48, z] });
+        b.sym((s) => b.log(z < 0 ? 0.42 : 0.5, 0.1, P.oakDark, { at: [s * 0.78, 0.0, z], segs: 10, axis: 'x' }));
+      }
+      // tongue and horse
+      b.beam([0, 0.55, -1.5], [0, 0.6, -3.0], 0.08, 0.08, P.oakDark);
+      b.group({ at: [0, 0, -3.3] }, () => {
+        const hide = mix(P.oak, P.brickDark, 0.3);
+        b.box(0.55, 0.6, 1.5, hide, { at: [0, 0.85, 0] });
+        for (const z of [-0.6, 0.6]) b.sym((s) => b.box(0.13, 0.9, 0.13, hide, { at: [s * 0.18, 0, z] }));
+        b.beam([0, 1.3, -0.65], [0, 1.85, -1.05], 0.28, 0.32, hide);
+        b.box(0.24, 0.24, 0.55, hide, { at: [0, 1.72, -1.25] });
+        b.box(0.04, 0.5, 0.3, P.oakDark, { at: [0, 1.45, 0.75], rot: [0.4, 0, 0] });
+      });
     });
   });
 }
@@ -135,29 +137,33 @@ export const ropeFerry: BuildingDef = {
     // the rope: it sags from the posts to hand height over the water
     const ropeY = (z: number) => WATER + 1.45 + (2.2 - (WATER + 1.45)) * Math.pow(Math.abs(z) / (BANK + 2.6), 2.2);
     const zs = steps(16, -(BANK + 2.6), BANK + 2.6);
-    for (let i = 0; i < zs.length - 1; i++) tube(b, [ropeX, ropeY(zs[i]), zs[i]], [ropeX, ropeY(zs[i + 1]), zs[i + 1]], 0.035, rope, 4);
+    b.loose(() => {
+      for (let i = 0; i < zs.length - 1; i++) tube(b, [ropeX, ropeY(zs[i]), zs[i]], [ropeX, ropeY(zs[i + 1]), zs[i + 1]], 0.035, rope, 4);
+    });
 
     // the scow, mid-river: a flat plank hull with raked ends, a plank deck, low sides and an apron at each end
     const zc = -2.0;
     const hw = 1.8;
     const top = WATER + 0.38;
-    b.group({ at: [0.2, 0, zc] }, () => {
-      side(b, [[-5.0, top], [-4.0, WATER - 0.22], [4.0, WATER - 0.22], [5.0, top]], hw * 2, tint(P.oakDark, 0.05), 0);
-      const deck: number[] = [];
-      for (const z of steps(17, -4.7, 4.7)) boxSoup(deck, -hw + 0.12, hw - 0.12, top - 0.04, top + 0.02, z - 0.25, z + 0.25);
-      soup(b, deck, plank);
-      b.sym((k) => {
-        b.box(0.12, 0.45, 9.4, plank, { at: [k * (hw - 0.06), top, 0] });
-        for (const z of steps(4, -4.4, 4.4)) b.box(0.16, 0.6, 0.16, P.oakDark, { at: [k * (hw - 0.06), top, z] });
+    b.loose(() => {
+      b.group({ at: [0.2, 0, zc] }, () => {
+        side(b, [[-5.0, top], [-4.0, WATER - 0.22], [4.0, WATER - 0.22], [5.0, top]], hw * 2, tint(P.oakDark, 0.05), 0);
+        const deck: number[] = [];
+        for (const z of steps(17, -4.7, 4.7)) boxSoup(deck, -hw + 0.12, hw - 0.12, top - 0.04, top + 0.02, z - 0.25, z + 0.25);
+        soup(b, deck, plank);
+        b.sym((k) => {
+          b.box(0.12, 0.45, 9.4, plank, { at: [k * (hw - 0.06), top, 0] });
+          for (const z of steps(4, -4.4, 4.4)) b.box(0.16, 0.6, 0.16, P.oakDark, { at: [k * (hw - 0.06), top, z] });
+        });
+        // aprons: hinged plank flaps, the forward one lowered toward the south landing, the other raised
+        b.beam([0, top + 0.02, 5.0], [0, top - 0.25, 6.3], 2.8, 0.08, plank);
+        b.beam([0, top + 0.02, -5.0], [0, top + 1.1, -5.6], 2.8, 0.08, plank);
+        // the rope runs through a pair of guide posts on the near side
+        for (const z of [-3.6, 3.6]) {
+          b.box(0.14, 1.1, 0.14, P.oakDark, { at: [hw - 0.06, top, z] });
+          b.box(0.32, 0.1, 0.14, P.oakDark, { at: [hw + 0.04, top + 1.0, z] });
+        }
       });
-      // aprons: hinged plank flaps, the forward one lowered toward the south landing, the other raised
-      b.beam([0, top + 0.02, 5.0], [0, top - 0.25, 6.3], 2.8, 0.08, plank);
-      b.beam([0, top + 0.02, -5.0], [0, top + 1.1, -5.6], 2.8, 0.08, plank);
-      // the rope runs through a pair of guide posts on the near side
-      for (const z of [-3.6, 3.6]) {
-        b.box(0.14, 1.1, 0.14, P.oakDark, { at: [hw - 0.06, top, z] });
-        b.box(0.32, 0.1, 0.14, P.oakDark, { at: [hw + 0.04, top + 1.0, z] });
-      }
     });
     wagon(b, [0.0, top + 0.02, zc + 1.2], Math.PI);
     // the ferryman at the rope, the wagoner at his horse's head
@@ -167,7 +173,9 @@ export const ropeFerry: BuildingDef = {
     // the ferry house on the south landing
     b.group({ at: [4.6, 0, 16.2] }, () => ferryHouse(b));
     // a woodpile and a chopping block by the house
-    for (let i = 0; i < 3; i++) b.log(0.14, 1.4, P.oak, { at: [5.0, i * 0.24, 12.8 + (i % 2) * 0.12], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.log(0.14, 1.4, P.oak, { at: [5.0, i * 0.24, 12.8 + (i % 2) * 0.12], segs: 6 });
+    });
 
     // the bell on the north bank, on a little gallows frame
     b.group({ at: [-3.6, 0, -14.6] }, () => {

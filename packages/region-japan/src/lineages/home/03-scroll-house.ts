@@ -70,11 +70,11 @@ export const scrollHouse: BuildingDef = {
     });
     // goods on the shelf: sandals, pots or cloth
     if (L.style === 0) for (let i = 0; i < 4; i++) jar(b, [ox - 0.72 + i * 0.48, 0.68, FRONT + 0.35], 0.12 + (i % 2) * 0.03, i % 2 ? P.ibushiTile : P.haniwa);
-    else for (let i = 0; i < 4; i++) b.box(0.32, 0.1 + (i % 2) * 0.08, 0.36, [P.norenIndigo, P.kayaThatch, P.bengara, P.shikkuiAged][i], { at: [ox - 0.72 + i * 0.48, 0.68, FRONT + 0.32], jitter: false });
+    else b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.32, 0.1 + (i % 2) * 0.08, 0.36, [P.norenIndigo, P.kayaThatch, P.bengara, P.shikkuiAged][i], { at: [ox - 0.72 + i * 0.48, 0.68, FRONT + 0.32], jitter: false }); });
     // the doorway: a plank door slid aside, and the cloth
     const dx = X(W - LW / 2);
     doorway(b, dx, FRONT, LW - 0.3, 1.86, P.sugiBoard, { leaf: 'none' });
-    b.noren(LW - 0.34, 0.62, b.pick([P.shikkuiAged, P.norenBrown, tint(P.norenIndigo, 0.12)]), { at: [dx, 1.22, FRONT + 0.02], facing: '+z', panels: 2, crest: L.style === 1 ? 'bars' : 'none' });
+    b.loose(() => b.noren(LW - 0.34, 0.62, b.pick([P.shikkuiAged, P.norenBrown, tint(P.norenIndigo, 0.12)]), { at: [dx, 1.22, FRONT + 0.02], facing: '+z', panels: 2, crest: L.style === 1 ? 'bars' : 'none' }));
     // ---- the roof: a strip over the room always, the rest unless the house is cut open
     const x0 = X(-0.25), x1 = X(W - LW - 1.2), x2 = X(W + 0.25);
     boardRoof(b, o, Math.min(x0, x1), Math.max(x0, x1), b.seed);

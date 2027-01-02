@@ -132,8 +132,8 @@ export const weaversHouses: BuildingDef = {
     for (let k = 0; k <= 4; k++) b.box(0.1, 1.6, 0.1, oak, { at: [-10.0 + k * 1.6, 0, -6.8] });
     b.box(6.6, 0.07, 0.07, oak, { at: [-6.8, 1.55, -6.8] });
     b.box(6.6, 0.07, 0.07, oak, { at: [-6.8, 0.45, -6.8] });
-    b.box(6.2, 1.0, 0.03, b.pick([P.limewash, P.ochreWash, P.terracottaPainted]), { at: [-6.8, 0.52, -6.75] });
-    b.blob(0.6, P.limewash, { at: [9.4, 0.3, -5.4], stretch: [1.6, 0.6, 1.0], detail: 0 });
+    b.loose(() => { b.box(6.2, 1.0, 0.03, b.pick([P.limewash, P.ochreWash, P.terracottaPainted]), { at: [-6.8, 0.52, -6.75] }); });
+    b.loose(() => { b.blob(0.6, P.limewash, { at: [9.4, 0.3, -5.4], stretch: [1.6, 0.6, 1.0], detail: 0 }); });
     b.box(25.6, 1.4, 0.3, P.pierreBlonde, { at: [0, 0, -7.75] });
     b.collider(25.6, 0.4, { at: [0, 0, -7.75] });
     b.collider(1.6, 1.6, { at: [3.0, 0, -5.6] });

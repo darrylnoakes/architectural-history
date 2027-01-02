@@ -83,11 +83,13 @@ export const industrialEstate: BuildingDef = {
     if (open) {
       const x = SX, z = ZS[2];
       for (const [j, dz] of [-3.6, -0.4, 2.8].entries()) {
-        boxes(b, [[x + 0.4, 0.85, z + dz, 13.4, 0.12, 1.5]], P.pine);
-        boxes(b, linspace(6, x - 6, x + 6.8).map((u) => [u, 0.12, z + dz, 0.1, 0.75, 1.3] as Bx), P.steel);
-        boxes(b, [[x - 1.8 - j * 0.8, 0.98, z + dz, 7.2, 0.03, 1.25]], SARI[j * 2], { jitter: false });
-        boxes(b, linspace(9, x - 5 - j * 0.8, x + 1.4 - j * 0.8).map((u) => [u, 1.02, z + dz, 0.22, 0.015, 1.2] as Bx), P.marigold, { jitter: false });
-        boxes(b, [[x + 2.6 - j * 0.8, 1.02, z + dz, 1.0, 0.1, 1.45]], P.oakDark);
+        b.loose(() => {
+          boxes(b, [[x + 0.4, 0.85, z + dz, 13.4, 0.12, 1.5]], P.pine);
+          boxes(b, linspace(6, x - 6, x + 6.8).map((u) => [u, 0.12, z + dz, 0.1, 0.75, 1.3] as Bx), P.steel);
+          boxes(b, [[x - 1.8 - j * 0.8, 0.98, z + dz, 7.2, 0.03, 1.25]], SARI[j * 2], { jitter: false });
+          boxes(b, linspace(9, x - 5 - j * 0.8, x + 1.4 - j * 0.8).map((u) => [u, 1.02, z + dz, 0.22, 0.015, 1.2] as Bx), P.marigold, { jitter: false });
+          boxes(b, [[x + 2.6 - j * 0.8, 1.02, z + dz, 1.0, 0.1, 1.45]], P.oakDark);
+        });
       }
       pots(b, [[x + 7.4, 0.12, z + 4.6], [x + 6.8, 0.12, z + 4.9]], 0.3, P.tarpBlue); pots(b, [[x + 7.6, 0.12, z + 3.8]], 0.3, P.hoardingRed);
       boxes(b, linspace(3, x - 5.6, x + 5.6).map((u) => [u, H - 0.25, z, 0.16, 0.2, SD - 0.5] as Bx), conc);
@@ -96,19 +98,25 @@ export const industrialEstate: BuildingDef = {
     // ---- each trade spills into the lane and the back yards
     // brass taps: castings in crates, sand, a cupola stack
     b.cyl(0.4, 5.4, P.rust, { at: [-23.6, H, -4.7], segs: 8 }); b.cone(0.6, 0.4, P.rustDark, { at: [-23.6, H + 5.6, -4.7], segs: 8 });
-    boxes(b, [[-3.6, 0.08, -4.4, 1.1, 0.5, 0.8], [-3.5, 0.08, -5.6, 1.1, 0.5, 0.8], [-3.6, 0.58, -4.9, 1.0, 0.45, 0.8]], P.pine);
-    scatter(b, -3.55, -4.45, 0.45, 0.3, 14, 0.09, 0xc79a3c, 0.58); scatter(b, -3.55, -4.9, 0.4, 0.3, 12, 0.09, 0xc79a3c, 1.03);
+    b.loose(() => {
+      boxes(b, [[-3.6, 0.08, -4.4, 1.1, 0.5, 0.8], [-3.5, 0.08, -5.6, 1.1, 0.5, 0.8], [-3.6, 0.58, -4.9, 1.0, 0.45, 0.8]], P.pine);
+      scatter(b, -3.55, -4.45, 0.45, 0.3, 14, 0.09, 0xc79a3c, 0.58); scatter(b, -3.55, -4.9, 0.4, 0.3, 12, 0.09, 0xc79a3c, 1.03);
+    });
     heap(b, -27.6, -8.0, 0.9, 0.6, P.soil);
     // the pit of spent acid, a low brick basin behind the plating shop
     boxes(b, [[-28.0, 0.05, -4.2, 2.0, 0.4, 0.25], [-28.0, 0.05, 1.0, 2.0, 0.4, 0.25], [-28.9, 0.05, -1.6, 0.25, 0.4, 5], [-27.1, 0.05, -1.6, 0.25, 0.4, 5]], P.brickRed);
     b.box(1.6, 0.06, 5, 0x8fae3e, { at: [-28.0, 0.24, -1.6], mat: 'glass', jitter: false });
     // drums
     const D = (l: [number, number, number][], c: number): void => { const B = new Bag(); for (const [x, y, z] of l) B.cyl(x, y, z, 0.3, 0.86, 8); B.put(b, c); };
-    D([[-28.4, 0.05, 3.0], [-27.7, 0.05, 3.2], [-28.2, 0.05, 3.9], [3.5, 0.08, -11.2]], P.tarpBlue); D([[-27.6, 0.05, 4.2], [3.6, 0.08, -10.4], [3.1, 0.08, -10.8]], P.rust);
-    boxes(b, [[27.6, 0.05, -14, 1.6, 1.3, 4], [27.7, 0.05, 1.6, 1.4, 0.9, 3]], P.gobarPlaster);
+    b.loose(() => {
+      D([[-28.4, 0.05, 3.0], [-27.7, 0.05, 3.2], [-28.2, 0.05, 3.9], [3.5, 0.08, -11.2]], P.tarpBlue); D([[-27.6, 0.05, 4.2], [3.6, 0.08, -10.4], [3.1, 0.08, -10.8]], P.rust);
+    });
+    b.loose(() => boxes(b, [[27.6, 0.05, -14, 1.6, 1.3, 4], [27.7, 0.05, 1.6, 1.4, 0.9, 3]], P.gobarPlaster));
     // a handcart and a lorry
-    b.box(1.2, 0.1, 2.6, P.pine, { at: [2.9, 0.7, 2.6], rotY: 0.2 }); for (const s of [0.7, -0.7]) b.log(0.42, 0.08, P.oakDark, { at: [2.9 + s, 0.08, 2.6], segs: 8, rotY: 0.2 });
-    boxes(b, [[2.9, 0.8, 2.5, 0.9, 0.45, 1.4]], 0xb8437c);
+    b.loose(() => {
+      b.box(1.2, 0.1, 2.6, P.pine, { at: [2.9, 0.7, 2.6], rotY: 0.2 }); for (const s of [0.7, -0.7]) b.log(0.42, 0.08, P.oakDark, { at: [2.9 + s, 0.08, 2.6], segs: 8, rotY: 0.2 });
+      boxes(b, [[2.9, 0.8, 2.5, 0.9, 0.45, 1.4]], 0xb8437c);
+    });
     lorry(b, P.saffron, P.doorBlue, [-1.6, 0.08, -13.5], 0, { load: P.gobarPlaster });
 
     // ---- the front strip: substation, tea stall, the sari yard
@@ -125,20 +133,24 @@ export const industrialEstate: BuildingDef = {
     boxes(b, [[T[0], 0.05, T[2] + 0.6, 2.8, 0.95, 0.6], [T[0] - 1.3, 0.05, T[2] - 0.2, 0.3, 0.95, 1.2]], P.brickRed);
     posts(b, [[T[0] - 1.8, T[2] - 1.3], [T[0] + 1.8, T[2] - 1.3], [T[0] - 1.8, T[2] + 1.5], [T[0] + 1.8, T[2] + 1.5]], 2.3, 0.06, P.bamboo);
     b.beam([T[0], 2.62, T[2] - 1.7], [T[0], 2.2, T[2] + 2.0], 4.2, 0.08, P.giSheetRust);
-    b.box(0.5, 0.06, 0.4, 0xe8762c, { at: [T[0] - 0.8, 1.0, T[2] + 0.6], glow: true, jitter: false });
-    pots(b, [[T[0] - 0.8, 1.05, T[2] + 0.6], [T[0] + 0.3, 1.0, T[2] + 0.6]], 0.17, P.aluminium);
-    boxes(b, [[T[0] + 3.2, 0.42, T[2] + 0.6, 0.35, 0.06, 1.8], [T[0] + 3.2, 0.05, T[2] - 0.1, 0.3, 0.37, 0.08], [T[0] + 3.2, 0.05, T[2] + 1.3, 0.3, 0.37, 0.08]], P.oakSilver);
+    b.loose(() => {
+      b.box(0.5, 0.06, 0.4, 0xe8762c, { at: [T[0] - 0.8, 1.0, T[2] + 0.6], glow: true, jitter: false });
+      pots(b, [[T[0] - 0.8, 1.05, T[2] + 0.6], [T[0] + 0.3, 1.0, T[2] + 0.6]], 0.17, P.aluminium);
+      boxes(b, [[T[0] + 3.2, 0.42, T[2] + 0.6, 0.35, 0.06, 1.8], [T[0] + 3.2, 0.05, T[2] - 0.1, 0.3, 0.37, 0.08], [T[0] + 3.2, 0.05, T[2] + 1.3, 0.3, 0.37, 0.08]], P.oakSilver);
+    });
     b.box(0.12, 0.2, 0.12, P.windowLit, { at: [T[0], 2.0, T[2] + 0.4], jitter: false }); b.light([T[0], 0, T[2] + 1.4], 3.6, 0xffc070);
     // saris on bamboo
     const SP: [V, V, number][] = [];
     for (const z of [19.8, 21.6]) { for (const x of [8.4, 13.7, 19, 24.3, 28.6]) SP.push([[x, 0, z], [x, 3.3, z], 0.09]); SP.push([[8.2, 3.2, z], [28.8, 3.2, z], 0.07]); }
-    bars(b, SP, P.bamboo);
+    b.loose(() => bars(b, SP, P.bamboo));
     for (const [j, z] of [19.8, 21.6].entries()) for (let i = 0; i < 9; i++) {
       const x = 9.7 + i * 2.25 + j * 0.3, c = SARI[(i * 3 + j * 4) % SARI.length], B = new Bag(), low = 0.5 + ((i + j) % 3) * 0.2;
       if (i === 4 && j) continue;
-      B.quad([x - 0.75, 3.24, z], [x + 0.75, 3.24, z], [x + 0.8, low, z + 0.22], [x - 0.8, low, z + 0.22]).quad([x - 0.75, 3.24, z], [x + 0.75, 3.24, z], [x + 0.8, low + 0.3, z - 0.2], [x - 0.8, low + 0.3, z - 0.2]);
-      B.put(b, c, { jitter: false });
-      boxes(b, [[x, low + 0.02, z + 0.21, 1.6, 0.22, 0.05]], P.marigold, { jitter: false });
+      b.loose(() => {
+        B.quad([x - 0.75, 3.24, z], [x + 0.75, 3.24, z], [x + 0.8, low, z + 0.22], [x - 0.8, low, z + 0.22]).quad([x - 0.75, 3.24, z], [x + 0.75, 3.24, z], [x + 0.8, low + 0.3, z - 0.2], [x - 0.8, low + 0.3, z - 0.2]);
+        B.put(b, c, { jitter: false });
+        boxes(b, [[x, low + 0.02, z + 0.21, 1.6, 0.22, 0.05]], P.marigold, { jitter: false });
+      });
     }
 
     // ---- boundary wall, gate posts, street lamps, trees

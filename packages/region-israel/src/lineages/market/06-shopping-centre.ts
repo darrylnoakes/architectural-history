@@ -65,8 +65,10 @@ export const shoppingCentre: BuildingDef = {
     b.collider(1.2, 5.8, { at: [x1 + 0.6, 0, zb + 3.6] });
     boxes(b, [[x1, x1 + 1.2, H - 0.1, H + 0.1, zb - 0.0, zb + 0.75], [x1 + 1.15, x1 + 1.2, H + 0.1, H + 1.0, zb, zb + 0.75]], conc);
     flats(b, [[-(zb + 0.45), H + 0.1, 0.8, 2.0]], P.doorGreenLevant, [x1, 0, 0], '+x', 0.04);
-    b.beam([4, H + 1.25, zb - 0.55], [9, H + 1.25, zb - 0.55], 0.03, 0.03, P.steel, Q);
-    boxes(b, [0, 1, 2, 3, 4].map((i): Box6 => [4.3 + i * 0.95, 5.0 + i * 0.95, H + 0.45, H + 1.24, zb - 0.57, zb - 0.54]), P.linenSail);
+    b.loose(() => {
+      b.beam([4, H + 1.25, zb - 0.55], [9, H + 1.25, zb - 0.55], 0.03, 0.03, P.steel, Q);
+      boxes(b, [0, 1, 2, 3, 4].map((i): Box6 => [4.3 + i * 0.95, 5.0 + i * 0.95, H + 0.45, H + 1.24, zb - 0.57, zb - 0.54]), P.linenSail);
+    });
     for (const x of [4, 9]) b.beam([x, H + 1.25, zb], [x, H + 1.25, zb - 0.6], 0.04, 0.04, P.steel, Q);
     for (let i = 0; i < 6; i++) solarHeater(b, [BX[i], H + F + 0.56, zb + 2.6 + (i % 2) * 2.2], 0);
 
@@ -148,7 +150,7 @@ export const shoppingCentre: BuildingDef = {
       const bed = arc(1.4, 10.4, 2.9, 0, Math.PI * 2, 16).slice(0, 16) as Pt[];
       plate(b, bed, 0.05, 0.42, conc);
       plate(b, arc(1.4, 10.4, 2.55, 0, Math.PI * 2, 16).slice(0, 16) as Pt[], 0.4, 0.12, P.soil);
-      for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.5 + (i % 4) * 0.55; b.blob(0.5, shut ? tint(P.olive, -0.05) : i % 3 ? P.leafDark : 0xb5473f, { at: [1.4 + Math.cos(a) * r, 0.7, 10.4 + Math.sin(a) * r], detail: 0, stretch: [1, 0.75, 1], ...Q }); }
+      b.lasting(() => { for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.5 + (i % 4) * 0.55; b.blob(0.5, shut ? tint(P.olive, -0.05) : i % 3 ? P.leafDark : 0xb5473f, { at: [1.4 + Math.cos(a) * r, 0.7, 10.4 + Math.sin(a) * r], detail: 0, stretch: [1, 0.75, 1], ...Q }); } });
       boxes(b, [[10.2, 11.2, 2.15, 2.35, 13.6, 14.6], [10.2, 11.2, 0.05, 0.15, 13.6, 14.6], ...[[10.2, 13.6], [11.12, 13.6], [10.2, 14.52], [11.12, 14.52]].map(([x, z]): Box6 => [x, x + 0.08, 0.15, 2.15, z, z + 0.08])], 0xc9a24a);
       for (const [f, x, z] of [['-z', 10.7, 13.62], ['+x', 11.18, 14.1], ['-x', 10.22, 14.1]] as const) b.panel(0.8, 1.9, P.glass, { at: [x, 0.2, z], facing: f, depth: 0.02, mat: 'glass', glow: false });
       boxes(b, [[10.5, 10.9, 1.1, 1.7, 13.7, 13.85]], P.concreteDark);
@@ -164,10 +166,12 @@ export const shoppingCentre: BuildingDef = {
       goods(b, 'fruit', [kx, 0, kz + 1.0], '+z', 1.06, 1);
       flats(b, [[0, 2.2, 1.6, 0.08]], P.windowLit, [kx, 0, kz + 0.95], '+z', 0.02);
       b.light([kx, 0.05, kz + 2], 4, TUBE);
-      const seats: Box6[] = [];
-      for (const [x, z] of [[0.2, 15.2], [1.0, 16.8], [1.9, 15.1], [3.6, 16.2], [4.6, 17.4]]) seats.push([x - 0.24, x + 0.24, 0.4, 0.46, z - 0.24, z + 0.24], [x - 0.24, x + 0.24, 0.46, 0.9, z - 0.26, z - 0.2], [x - 0.22, x - 0.17, 0.05, 0.4, z - 0.2, z + 0.2], [x + 0.17, x + 0.22, 0.05, 0.4, z - 0.2, z + 0.2]);
-      boxes(b, seats, P.white);
-      boxes(b, [[0.75, 1.45, 0.72, 0.77, 15.65, 16.35], [1.06, 1.14, 0.05, 0.72, 15.96, 16.04], [3.9, 4.6, 0.72, 0.77, 16.5, 17.2], [4.21, 4.29, 0.05, 0.72, 16.81, 16.89]], P.vendingRed);
+      b.loose(() => {
+        const seats: Box6[] = [];
+        for (const [x, z] of [[0.2, 15.2], [1.0, 16.8], [1.9, 15.1], [3.6, 16.2], [4.6, 17.4]]) seats.push([x - 0.24, x + 0.24, 0.4, 0.46, z - 0.24, z + 0.24], [x - 0.24, x + 0.24, 0.46, 0.9, z - 0.26, z - 0.2], [x - 0.22, x - 0.17, 0.05, 0.4, z - 0.2, z + 0.2], [x + 0.17, x + 0.22, 0.05, 0.4, z - 0.2, z + 0.2]);
+        boxes(b, seats, P.white);
+        boxes(b, [[0.75, 1.45, 0.72, 0.77, 15.65, 16.35], [1.06, 1.14, 0.05, 0.72, 15.96, 16.04], [3.9, 4.6, 0.72, 0.77, 16.5, 17.2], [4.21, 4.29, 0.05, 0.72, 16.81, 16.89]], P.vendingRed);
+      });
       person(b, [1.9, 0.05, 15.1], 0x5b6066, { sit: true, head: 0x9a9a98 }); person(b, [0.2, 0.05, 15.2], 0x3c5a80, { sit: true, head: 0x3b2c22 });
     }
     if (sail) {
@@ -175,9 +179,11 @@ export const shoppingCentre: BuildingDef = {
       plate(b, arc(1.6, 7.6, 5.0, 0, Math.PI * 2, 18).slice(0, 18) as Pt[], 0.05, 0.04, 0x4f8f9c);
       plate(b, arc(0.6, 8.4, 2.4, 0, Math.PI * 2, 14).slice(0, 14) as Pt[], 0.08, 0.03, 0xd9a040);
       const tops: [number, number, number][] = [[-3.6, 4.6, 3.2], [6.6, 3.6, 3.6], [6.0, 5.0, 12.4], [-2.8, 3.8, 11.8]];
-      poles(b, tops.map(([x, y, z]): [number, number, number, number] => [x, 0.05, z, y + 0.1]), P.steel, 0.07);
-      const [A, B, C, D] = tops, m: [number, number, number] = [1.6, 3.7, 7.7];
-      for (const [p, q, c] of [[A, B, 0xe0b04a], [B, C, 0xd98a4a], [C, D, 0xe0b04a], [D, A, 0xd98a4a]] as const) mesh(b, [...p, ...m, ...q, ...p, ...q, ...m], c);
+      b.loose(() => {
+        poles(b, tops.map(([x, y, z]): [number, number, number, number] => [x, 0.05, z, y + 0.1]), P.steel, 0.07);
+        const [A, B, C, D] = tops, m: [number, number, number] = [1.6, 3.7, 7.7];
+        for (const [p, q, c] of [[A, B, 0xe0b04a], [B, C, 0xd98a4a], [C, D, 0xe0b04a], [D, A, 0xd98a4a]] as const) mesh(b, [...p, ...m, ...q, ...p, ...q, ...m], c);
+      });
       boxes(b, [[0.2, 1.6, 1.25, 1.33, 7.8, 9.2], ...[[0.2, 7.8], [1.5, 7.8], [0.2, 9.1], [1.5, 9.1]].map(([x, z]): Box6 => [x, x + 0.1, 0.09, 2.3, z, z + 0.1])], 0x9b2f2b);
       b.beam([1.6, 1.3, 8.5], [4.1, 0.15, 8.5], 0.7, 0.07, 0x3f8f6a, Q); b.beam([0.2, 0.1, 8.5], [0.2, 1.3, 8.5], 0.5, 0.05, P.steel, Q);
       b.collider(2, 1.4, { at: [1.2, 0, 8.5] }); // the climbing frame and the high end of its slide

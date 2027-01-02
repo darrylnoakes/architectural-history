@@ -197,18 +197,22 @@ export const mughalHaveli: BuildingDef = {
     b.box(4.7, 0.1, 4.7, light, { at: [0, 0.5, gm] });
     b.box(3.7, 0.04, 3.7, water, { at: [0, 0.6, gm], ...wet });
     b.cyl(0.4, 0.3, buff, { at: [0, 0.62, gm], segs: 8 });
-    b.cone(0.09, 0.9, 0xe4f0f2, { at: [0, 0.9, gm], segs: 5 });
+    b.loose(() => b.cone(0.09, 0.9, 0xe4f0f2, { at: [0, 0.9, gm], segs: 5 }));
     // the lower beds: flowers in blocks, orange trees and cypresses in rows
     for (const s of [1, -1]) {
       for (const [z0, z1] of [[-9.9, -6.5], [-22.2, -13.4]] as const) {
         const zc = (z0 + z1) / 2, d = z1 - z0;
         b.box(5.6, 0.22, d * 0.42, s * zc > 0 ? P.marigold : P.sindoor, { at: [s * 5.4, 0.05, zc] });
-        b.box(5.6, 0.2, d * 0.7, P.leafDark, { at: [s * 5.4, 0.04, zc] });
-        b.box(4.4, 0.2, d * 0.7, P.leaf, { at: [s * 12.2, 0.04, zc] });
+        b.lasting(() => {
+          b.box(5.6, 0.2, d * 0.7, P.leafDark, { at: [s * 5.4, 0.04, zc] });
+          b.box(4.4, 0.2, d * 0.7, P.leaf, { at: [s * 12.2, 0.04, zc] });
+        });
         for (const x of [10.6, 13.6]) gardenTree(b, [s * x, 0, d > 5 ? zc + 1.9 : zc], 3.2);
         if (d > 5) for (const x of [10.6, 13.6]) gardenTree(b, [s * x, 0, zc - 2.2], 3.2);
       }
-      for (const z of [-14.8, -8.2]) b.lathe([[0.1, 0], [0.12, 0.5], [0.62, 1.2], [0.5, 2.6], [0, 4.6]], P.cypress, { at: [s * 2.35, 0, z], segs: 6 });
+      b.lasting(() => {
+        for (const z of [-14.8, -8.2]) b.lathe([[0.1, 0], [0.12, 0.5], [0.62, 1.2], [0.5, 2.6], [0, 4.6]], P.cypress, { at: [s * 2.35, 0, z], segs: 6 });
+      });
     }
 
     // ---- the baradari at the end of the garden

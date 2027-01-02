@@ -34,14 +34,16 @@ function blueWindow(b: Builder, w: number, h: number, at: [number, number, numbe
 
 /** A seated stone lion on a plinth, facing local +Z. */
 function lion(b: Builder, at: [number, number, number], rotY: number): void {
-  const stone = tint(P.jinshanGranite, 0.04);
-  b.group({ at, rotY }, () => {
-    b.box(0.9, 0.7, 1.2, tint(stone, -0.05), { at: [0, 0, 0] });
-    b.box(0.7, 0.5, 1.0, stone, { at: [0, 0.7, -0.05] });
-    b.blob(0.42, stone, { at: [0, 1.4, 0.1], stretch: [0.9, 1.1, 0.8], detail: 0 });
-    b.blob(0.36, tint(stone, -0.03), { at: [0, 1.95, 0.22], stretch: [1.1, 1, 1], detail: 0 });
-    b.box(0.5, 0.25, 0.2, stone, { at: [0, 1.78, 0.5] });
-    b.sym((s) => b.box(0.14, 0.7, 0.16, stone, { at: [s * 0.2, 0.7, 0.4] }));
+  return b.lasting(() => {
+    const stone = tint(P.jinshanGranite, 0.04);
+    b.group({ at, rotY }, () => {
+      b.box(0.9, 0.7, 1.2, tint(stone, -0.05), { at: [0, 0, 0] });
+      b.box(0.7, 0.5, 1.0, stone, { at: [0, 0.7, -0.05] });
+      b.blob(0.42, stone, { at: [0, 1.4, 0.1], stretch: [0.9, 1.1, 0.8], detail: 0 });
+      b.blob(0.36, tint(stone, -0.03), { at: [0, 1.95, 0.22], stretch: [1.1, 1, 1], detail: 0 });
+      b.box(0.5, 0.25, 0.2, stone, { at: [0, 1.78, 0.5] });
+      b.sym((s) => b.box(0.14, 0.7, 0.16, stone, { at: [s * 0.2, 0.7, 0.4] }));
+    });
   });
 }
 
@@ -219,11 +221,13 @@ export const villaFarmhouse: BuildingDef = {
 
     // ---- in the yard: the family's car, potted plants and shrubs, a satellite-free TV aerial
     car(b, 'modern', mix(P.white, P.aluminium, 0.3), [-6.0, 0.06, 6.2], 0.1);
-    for (const x of [-12.4, -10.0, 9.4, 12.2]) b.blob(0.7, P.hedge, { at: [x, 0.6, 10.6], stretch: [1.2, 0.9, 1], detail: 0 });
-    for (const x of [mx - 2.0, mx + 2.0]) {
-      b.cyl(0.32, 0.5, P.terracotta, { at: [x, 0.06, FZ + PROJ + 1.9], segs: 8, rTop: 0.38 });
-      b.blob(0.5, P.leafDark, { at: [x, 0.95, FZ + PROJ + 1.9], detail: 0 });
-    }
+    b.lasting(() => { for (const x of [-12.4, -10.0, 9.4, 12.2]) b.blob(0.7, P.hedge, { at: [x, 0.6, 10.6], stretch: [1.2, 0.9, 1], detail: 0 }); });
+    b.loose(() => {
+      for (const x of [mx - 2.0, mx + 2.0]) {
+        b.cyl(0.32, 0.5, P.terracotta, { at: [x, 0.06, FZ + PROJ + 1.9], segs: 8, rTop: 0.38 });
+        b.blob(0.5, P.leafDark, { at: [x, 0.95, FZ + PROJ + 1.9], detail: 0 });
+      }
+    });
     b.tree(7, { at: [11.0, 0, 7.4], kind: 'round' });
     b.cyl(0.04, 3.0, P.steel, { at: [X - 4.0, TOP + 0.35, Z - 2.5], segs: 4 });
     b.box(1.4, 0.04, 0.04, P.aluminium, { at: [X - 4.0, TOP + 3.0, Z - 2.5] });

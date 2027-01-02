@@ -75,8 +75,8 @@ export const signoriaPalace: BuildingDef = {
     const fz = (gz0 + gz1) / 2 + 1;
     for (const sx of [-1, 1])
       for (const sz of [-1, 1]) {
-        b.box(4.6, 0.6, 6.2, P.hedge, { at: [fx + sx * 3.4, 0, fz + sz * 4.2] });
-        b.box(4.0, 0.1, 5.6, P.leaf, { at: [fx + sx * 3.4, 0.6, fz + sz * 4.2], jitter: false });
+        b.lasting(() => { b.box(4.6, 0.6, 6.2, P.hedge, { at: [fx + sx * 3.4, 0, fz + sz * 4.2] }); });
+        b.lasting(() => { b.box(4.0, 0.1, 5.6, P.leaf, { at: [fx + sx * 3.4, 0.6, fz + sz * 4.2], jitter: false }); });
       }
     b.cyl(1.5, 0.6, P.travertine, { at: [fx, 0, fz], segs: 10 });
     b.cyl(1.3, 0.05, P.water, { at: [fx, 0.58, fz], segs: 10, mat: 'glass' });

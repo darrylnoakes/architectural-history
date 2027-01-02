@@ -66,7 +66,9 @@ export const governorsPalace: BuildingDef = {
     // a basin and a tree in the court, mats for the scribes, jars
     b.box(2.6, 0.35, 1.8, P.thebanLimestone, { at: [-13.4, 0, 13], jitter: false });
     b.box(2.1, 0.05, 1.3, P.nileWater, { at: [-13.4, 0.32, 13], jitter: false });
-    for (const x of [-14.4, -11.3, -2.8]) { mat(b, [x, 0.2, 5.2], 1.8, 1.2, P.reedMat); boxes(b, [[x + 0.4, 0.24, 5.2, 0.5, 0.22, 0.34]], P.cedarMast); }
+    b.loose(() => {
+      for (const x of [-14.4, -11.3, -2.8]) { mat(b, [x, 0.2, 5.2], 1.8, 1.2, P.reedMat); boxes(b, [[x + 0.4, 0.24, 5.2, 0.5, 0.22, 0.34]], P.cedarMast); }
+    });
     jars(b, [[1.4, 0, 10.4], [2.2, 0, 10.6], [3.0, 0, 10.4], [3.6, 0, 11.2], [2.8, 0, 11.5]]);
     datePalm(b, 7.2, [1.6, 0, 15.6], { seed: 4 });
 
@@ -79,7 +81,7 @@ export const governorsPalace: BuildingDef = {
     mudBlock(b, -12.4, -1.7, RZ0, RZ1, 5.0, mud, cut ? { open: { t: 0.8, inner: ochre, floor: tint(mud, 0.05) }, parapet: 0.35 } : { parapet: 0.45 });
     if (cut) {
       boxes(b, [[-7, 0.05, RZ0 + 1.6, 3.0, 0.5, 1.5]], white);
-      b.box(0.8, 0.9, 0.7, P.cedarMast, { at: [-7, 0.55, RZ0 + 1.4], jitter: false });
+      b.loose(() => b.box(0.8, 0.9, 0.7, P.cedarMast, { at: [-7, 0.55, RZ0 + 1.4], jitter: false }));
       panes(b, [{ x: -7, y: 0.06, z: RZ1 - 0.8, w: 1.7, h: 2.5, f: '-z' }], DARK);
       mat(b, [-7, 0.06, -1.2], 2.0, 4.4, mix(P.reedMat, P.reliefRed, 0.3));
       for (const x of [-9.4, -4.6]) for (const z of [-3.6, 0.4]) {
@@ -123,16 +125,16 @@ export const governorsPalace: BuildingDef = {
       b.collider(w, d, { at: [cx, 0, z] });
       b.box(w - 0.6, 0.12, d - 0.6, tint(mud, 0.03), { at: [cx, 4.16, z], jitter: false });
       // the statue of the dead man, a plain seated block, just inside the door
-      boxes(b, [[cx, 0, z + d / 2 - 0.42, 0.5, 0.5, 0.42], [cx, 0.5, z + d / 2 - 0.5, 0.4, 0.55, 0.26], [cx, 1.05, z + d / 2 - 0.5, 0.24, 0.26, 0.22]], k ? P.greyGranite : P.thebanLimestone);
+      b.loose(() => boxes(b, [[cx, 0, z + d / 2 - 0.42, 0.5, 0.5, 0.42], [cx, 0.5, z + d / 2 - 0.5, 0.4, 0.55, 0.26], [cx, 1.05, z + d / 2 - 0.5, 0.24, 0.26, 0.22]], k ? P.greyGranite : P.thebanLimestone));
       // an offering table and two jars before it
-      b.box(1.0, 0.3, 0.7, P.thebanLimestone, { at: [cx, 0, z + d / 2 + 1.5] });
-      boxes(b, [[cx - 0.2, 0.3, z + d / 2 + 1.5, 0.3, 0.12, 0.2], [cx + 0.22, 0.3, z + d / 2 + 1.4, 0.18, 0.2, 0.18]], P.wheatStubble);
+      b.loose(() => b.box(1.0, 0.3, 0.7, P.thebanLimestone, { at: [cx, 0, z + d / 2 + 1.5] }));
+      b.loose(() => boxes(b, [[cx - 0.2, 0.3, z + d / 2 + 1.5, 0.3, 0.12, 0.2], [cx + 0.22, 0.3, z + d / 2 + 1.4, 0.18, 0.2, 0.18]], P.wheatStubble));
       jars(b, [[cx + 1.3, 0, z + d / 2 + 0.5]], { r: 0.18, h: 0.6 });
     }
     // the decree
-    b.box(0.95, 0.35, 0.6, P.thebanLimestone, { at: [12, 0, 12.0] });
-    b.panel(0.75, 1.65, P.thebanLimestone, { at: [12, 0.35, 12.0], shape: 'round', depth: 0.12 });
-    panes(b, [0.75, 0.95, 1.15, 1.35].map((y) => ({ x: 12, y, z: 12.12, w: 0.5, h: 0.07, f: '+z' as const })), tint(P.thebanLimestone, -0.25), { out: 0.02 });
+    b.lasting(() => b.box(0.95, 0.35, 0.6, P.thebanLimestone, { at: [12, 0, 12.0] }));
+    b.lasting(() => b.panel(0.75, 1.65, P.thebanLimestone, { at: [12, 0.35, 12.0], shape: 'round', depth: 0.12 }));
+    b.lasting(() => panes(b, [0.75, 0.95, 1.15, 1.35].map((y) => ({ x: 12, y, z: 12.12, w: 0.5, h: 0.07, f: '+z' as const })), tint(P.thebanLimestone, -0.25), { out: 0.02 }));
     // the gate of the chapels in the front wall
     b.sym((s) => b.batterWall(1.0, 4.0, 1.4, white, { at: [11.9 + s * 1.7, 0, Z - 2.4], batter: 0.03, jitter: false }));
     b.box(4.4, 0.4, 1.2, P.thebanLimestone, { at: [11.9, 3.5, Z - 2.4], jitter: false });
@@ -143,8 +145,8 @@ export const governorsPalace: BuildingDef = {
     panes(b, [{ x: 14.2, y: 0, z: -13.6, w: 0.95, h: 1.85, f: '+z' }, { x: 17, y: 1.7, z: -13.65, w: 0.5, h: 0.4, f: '+z' }], DARK, { out: 0.06 });
     for (const [x, z] of [[8.6, -16.9], [8.6, -12.2]]) { b.silo(1.95, 3.7, P.mudBrickPale, { at: [x, 0, z], rotY: 1.2, segs: 10 }); b.collider(3.4, 3.4, { at: [x, 0, z] }); }
     for (const x of [13.2, 14.9, 16.6]) oven(b, [x, 0, -0.6], Math.PI, 0.62);
-    posts(b, [[12.2, -6.4], [17.6, -6.4], [12.2, -3.4], [17.6, -3.4]].map(([x, z]) => ({ at: [x, 0, z] as Vec3, r: 0.09, h: 2.3 })), P.palmLog, 5);
-    b.box(6.2, 0.14, 3.6, P.reedMat, { at: [14.9, 2.3, -4.9], jitter: false });
+    b.loose(() => posts(b, [[12.2, -6.4], [17.6, -6.4], [12.2, -3.4], [17.6, -3.4]].map(([x, z]) => ({ at: [x, 0, z] as Vec3, r: 0.09, h: 2.3 })), P.palmLog, 5));
+    b.loose(() => b.box(6.2, 0.14, 3.6, P.reedMat, { at: [14.9, 2.3, -4.9], jitter: false }));
     boxes(b, [[14.9, 0, -5, 3.4, 0.4, 1.0]], mud);
     jars(b, [[8.0, 0, -1.2], [8.9, 0, -1.0], [9.8, 0, -1.2], [8.4, 0, -2.1], [9.4, 0, -2.1]], { r: 0.36, h: 1.05 });
 

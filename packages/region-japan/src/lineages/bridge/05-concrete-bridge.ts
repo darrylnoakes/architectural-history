@@ -97,28 +97,34 @@ export const concreteBridge: BuildingDef = {
     });
 
     // traffic: a handcart of rice bales, a bicycle, people on the footways
-    b.group({ at: [1.7, f(1.0), 1.0] }, () => {
-      b.sym((k) => b.log(0.52, 0.09, P.oakDark, { at: [k * 0.62, 0, 0], segs: 12 }));
-      b.box(1.0, 0.09, 2.9, P.sugiBoard, { at: [0, 0.6, 0.2] });
-      for (const [bx, z] of [[-0.26, -0.7], [0.26, -0.7], [-0.26, 0.3], [0.26, 0.3]]) b.log(0.25, 0.9, P.kayaThatch, { at: [bx, 0.69, z], axis: 'z', segs: 7 });
-      b.log(0.25, 0.9, P.kayaThatch, { at: [0, 1.12, -0.2], axis: 'z', segs: 7 });
+    b.loose(() => {
+      b.group({ at: [1.7, f(1.0), 1.0] }, () => {
+        b.sym((k) => b.log(0.52, 0.09, P.oakDark, { at: [k * 0.62, 0, 0], segs: 12 }));
+        b.box(1.0, 0.09, 2.9, P.sugiBoard, { at: [0, 0.6, 0.2] });
+        for (const [bx, z] of [[-0.26, -0.7], [0.26, -0.7], [-0.26, 0.3], [0.26, 0.3]]) b.log(0.25, 0.9, P.kayaThatch, { at: [bx, 0.69, z], axis: 'z', segs: 7 });
+        b.log(0.25, 0.9, P.kayaThatch, { at: [0, 1.12, -0.2], axis: 'z', segs: 7 });
+      });
     });
     person(b, [1.7, f(3.1), 3.1], 0, P.norenIndigo, { hat: P.kayaThatch, legs: P.norenIndigo });
-    b.group({ at: [-1.9, f(-2.6), -2.6], rotY: Math.PI }, () => {
-      for (const z of [-0.52, 0.52]) b.lathe([[0.27, -0.02], [0.33, -0.02], [0.33, 0.02], [0.27, 0.02], [0.27, -0.02]], P.black, { at: [0, 0.33, z], rot: [0, 0, Math.PI / 2], segs: 12 });
-      b.beam([0, 0.36, -0.5], [0, 0.82, -0.15], 0.04, 0.04, P.black);
-      b.beam([0, 0.36, 0.5], [0, 0.95, 0.38], 0.04, 0.04, P.black);
-      b.beam([0, 0.8, -0.15], [0, 0.85, 0.4], 0.04, 0.04, P.black);
-      b.beam([0, 0.35, 0], [0, 0.8, 0.4], 0.04, 0.04, P.black);
-      b.box(0.5, 0.04, 0.04, P.steel, { at: [0, 0.98, 0.36] });
-      b.cyl(0.2, 0.62, P.kuroShikkui, { at: [0, 0.86, -0.12], rTop: 0.17, segs: 6 });
-      b.sphere(0.13, 0xd9ac86, { at: [0, 1.62, -0.05], segs: 6 });
-      b.cone(0.17, 0.12, P.kayaThatch, { at: [0, 1.68, -0.05], segs: 8 });
-      b.sym((k) => b.beam([k * 0.1, 0.88, -0.05], [k * 0.1, 0.36, 0.1], 0.12, 0.12, P.cladGrey));
+    b.loose(() => {
+      b.group({ at: [-1.9, f(-2.6), -2.6], rotY: Math.PI }, () => {
+        for (const z of [-0.52, 0.52]) b.lathe([[0.27, -0.02], [0.33, -0.02], [0.33, 0.02], [0.27, 0.02], [0.27, -0.02]], P.black, { at: [0, 0.33, z], rot: [0, 0, Math.PI / 2], segs: 12 });
+        b.beam([0, 0.36, -0.5], [0, 0.82, -0.15], 0.04, 0.04, P.black);
+        b.beam([0, 0.36, 0.5], [0, 0.95, 0.38], 0.04, 0.04, P.black);
+        b.beam([0, 0.8, -0.15], [0, 0.85, 0.4], 0.04, 0.04, P.black);
+        b.beam([0, 0.35, 0], [0, 0.8, 0.4], 0.04, 0.04, P.black);
+        b.box(0.5, 0.04, 0.04, P.steel, { at: [0, 0.98, 0.36] });
+        b.cyl(0.2, 0.62, P.kuroShikkui, { at: [0, 0.86, -0.12], rTop: 0.17, segs: 6 });
+        b.sphere(0.13, 0xd9ac86, { at: [0, 1.62, -0.05], segs: 6 });
+        b.cone(0.17, 0.12, P.kayaThatch, { at: [0, 1.68, -0.05], segs: 8 });
+        b.sym((k) => b.beam([k * 0.1, 0.88, -0.05], [k * 0.1, 0.36, 0.1], 0.12, 0.12, P.cladGrey));
+      });
     });
     person(b, [4.1, f(-7) + 0.14, -7], 0, P.bengara);
-    b.cone(0.55, 0.28, P.shojiPaper, { at: [4.15, f(-7) + 1.95, -6.9], segs: 10, glow: false });
-    b.cyl(0.015, 1.0, P.hinokiAged, { at: [4.2, f(-7) + 1.0, -6.9], segs: 4 });
+    b.loose(() => {
+      b.cone(0.55, 0.28, P.shojiPaper, { at: [4.15, f(-7) + 1.95, -6.9], segs: 10, glow: false });
+      b.cyl(0.015, 1.0, P.hinokiAged, { at: [4.2, f(-7) + 1.0, -6.9], segs: 4 });
+    });
     person(b, [-4.2, f(7.5) + 0.14, 7.5], Math.PI, P.norenBrown);
 
     // the finials last: the revisions change nothing else

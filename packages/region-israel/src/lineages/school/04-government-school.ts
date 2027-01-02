@@ -101,7 +101,7 @@ export const governmentSchool: BuildingDef = {
       for (let i = 0; i < 5; i++) {
         const z = -0.6 + i * 1.75;
         m.box(9.6, 16.4, 0, 0.16, z, z + 1.1, i % 2 ? P.terraRossa : P.hamraSoil);
-        for (let k = 0; k < 8; k++) m.turn([[0.3, 0], [0.34, 0.25], [0, 0.42 + (i % 2) * 0.35]], 5, 10.1 + k * 0.83, 0.14, z + 0.55, [P.vineLeaf, P.leaf, P.citrusLeaf][i % 3], k);
+        m.lasting(() => { for (let k = 0; k < 8; k++) m.turn([[0.3, 0], [0.34, 0.25], [0, 0.42 + (i % 2) * 0.35]], 5, 10.1 + k * 0.83, 0.14, z + 0.55, [P.vineLeaf, P.leaf, P.citrusLeaf][i % 3], k); });
       }
       const post = (x: number, z: number) => m.rod([x, 0, z], [x, 1, z], 0.1, P.stockadeTimber);
       const line = (p: V, q: V) => { for (const y of [0.45, 0.9]) m.rod([p[0], y, p[2]], [q[0], y, q[2]], 0.035, P.iron); };

@@ -144,45 +144,53 @@ export function openLeaf(b: Builder, x: number, z0: number, z1: number, h: numbe
 
 /** A torch in an iron ring on a wall, or on a post: the flame shines at night. */
 export function torch(b: Builder, at: Vec3, dir: Pt, ground: Vec3) {
-  const [x, y, z] = at;
-  b.beam([x, y, z], [x + dir[0] * 0.35, y + 0.55, z + dir[1] * 0.35], 0.08, 0.08, P.oakDark, NJ);
-  b.cone(0.13, 0.34, P.windowLit, { at: [x + dir[0] * 0.38, y + 0.55, z + dir[1] * 0.38], segs: 5, ...NJ });
-  b.light(ground, 3.4, 0xff9a50);
+  return b.loose(() => {
+    const [x, y, z] = at;
+    b.beam([x, y, z], [x + dir[0] * 0.35, y + 0.55, z + dir[1] * 0.35], 0.08, 0.08, P.oakDark, NJ);
+    b.cone(0.13, 0.34, P.windowLit, { at: [x + dir[0] * 0.38, y + 0.55, z + dir[1] * 0.38], segs: 5, ...NJ });
+    b.light(ground, 3.4, 0xff9a50);
+  });
 }
 
 /** A steelyard on a tripod with a sack in its sling: the weighing of dutiable goods. */
 export function scales(b: Builder, at: Vec3, rotY = 0) {
-  b.group({ at, rotY }, () => {
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI * 2 + 0.5;
-      b.beam([Math.sin(a) * 0.75, 0, Math.cos(a) * 0.75], [0, 2.1, 0], 0.07, 0.07, P.oakDark, NJ);
-    }
-    b.beam([-0.95, 1.9, 0], [0.95, 1.9, 0], 0.07, 0.09, P.oakDark, NJ);
-    b.sym((s) => {
-      for (const k of [-1, 1]) b.beam([s * 0.9, 1.9, 0], [s * 0.9 + k * 0.24, 0.92, 0], 0.025, 0.025, P.rushMat, NJ);
-      b.cyl(0.32, 0.06, P.bronze, { at: [s * 0.9, 0.87, 0], segs: 8, ...NJ });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + 0.5;
+        b.beam([Math.sin(a) * 0.75, 0, Math.cos(a) * 0.75], [0, 2.1, 0], 0.07, 0.07, P.oakDark, NJ);
+      }
+      b.beam([-0.95, 1.9, 0], [0.95, 1.9, 0], 0.07, 0.09, P.oakDark, NJ);
+      b.sym((s) => {
+        for (const k of [-1, 1]) b.beam([s * 0.9, 1.9, 0], [s * 0.9 + k * 0.24, 0.92, 0], 0.025, 0.025, P.rushMat, NJ);
+        b.cyl(0.32, 0.06, P.bronze, { at: [s * 0.9, 0.87, 0], segs: 8, ...NJ });
+      });
+      b.blob(0.27, P.gobarPlaster, { at: [0.9, 1.14, 0], detail: 0, ...NJ });
+      b.box(0.3, 0.22, 0.3, P.iron, { at: [-0.9, 0.93, 0], ...NJ });
     });
-    b.blob(0.27, P.gobarPlaster, { at: [0.9, 1.14, 0], detail: 0, ...NJ });
-    b.box(0.3, 0.22, 0.3, P.iron, { at: [-0.9, 0.93, 0], ...NJ });
   });
 }
 
 /** Sacks in a heap. */
 export function sacks(b: Builder, at: Vec3, n: number, color: number = P.gobarPlaster) {
-  for (let i = 0; i < n; i++) b.blob(0.36, tint(color, (i % 3) * 0.03 - 0.03), { at: [at[0] + (i % 3) * 0.55 - (i > 2 ? -0.25 : 0), at[1] + 0.22 + (i > 2 ? 0.36 : 0), at[2] + ((i * 7) % 3) * 0.12], stretch: [0.95, 0.62, 0.8], detail: 0, ...NJ });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.blob(0.36, tint(color, (i % 3) * 0.03 - 0.03), { at: [at[0] + (i % 3) * 0.55 - (i > 2 ? -0.25 : 0), at[1] + 0.22 + (i > 2 ? 0.36 : 0), at[2] + ((i * 7) % 3) * 0.12], stretch: [0.95, 0.62, 0.8], detail: 0, ...NJ });
+  });
 }
 
 /** A steel bicycle, nose along local +Z: two hoops and a frame. About 90 triangles. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    const T = new Bag();
-    for (const z of [-0.5, 0.55]) for (let i = 0; i < 8; i++) {
-      const p = (k: number, r: number): Vec3 => [0, 0.34 + Math.sin((k / 8) * Math.PI * 2) * r, z + Math.cos((k / 8) * Math.PI * 2) * r];
-      T.quad(p(i, 0.34), p(i + 1, 0.34), p(i + 1, 0.29), p(i, 0.29));
-    }
-    T.add(b, P.black);
-    for (const [p, q] of [[[0, 0.34, -0.5], [0, 0.36, 0]], [[0, 0.36, 0], [0, 0.85, -0.18]], [[0, 0.8, -0.16], [0, 0.82, 0.36]], [[0, 0.36, 0], [0, 0.8, 0.36]], [[0, 0.95, 0.32], [0, 0.34, 0.55]], [[-0.26, 0.97, 0.26], [0.26, 0.97, 0.26]]] as [Vec3, Vec3][]) b.beam(p, q, 0.035, 0.035, color, NJ);
-    b.box(0.14, 0.06, 0.24, P.black, { at: [0, 0.88, -0.2], ...NJ });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const T = new Bag();
+      for (const z of [-0.5, 0.55]) for (let i = 0; i < 8; i++) {
+        const p = (k: number, r: number): Vec3 => [0, 0.34 + Math.sin((k / 8) * Math.PI * 2) * r, z + Math.cos((k / 8) * Math.PI * 2) * r];
+        T.quad(p(i, 0.34), p(i + 1, 0.34), p(i + 1, 0.29), p(i, 0.29));
+      }
+      T.add(b, P.black);
+      for (const [p, q] of [[[0, 0.34, -0.5], [0, 0.36, 0]], [[0, 0.36, 0], [0, 0.85, -0.18]], [[0, 0.8, -0.16], [0, 0.82, 0.36]], [[0, 0.36, 0], [0, 0.8, 0.36]], [[0, 0.95, 0.32], [0, 0.34, 0.55]], [[-0.26, 0.97, 0.26], [0.26, 0.97, 0.26]]] as [Vec3, Vec3][]) b.beam(p, q, 0.035, 0.035, color, NJ);
+      b.box(0.14, 0.06, 0.24, P.black, { at: [0, 0.88, -0.2], ...NJ });
+    });
   });
 }
 
@@ -192,7 +200,7 @@ export function flagstaff(b: Builder, h: number, at: Vec3, bands: number[]) {
   b.cyl(0.5, 0.3, P.limewash, { at, segs: 8, ...NJ });
   b.cyl(0.07, h, P.white, { at: [x, y + 0.3, z], rTop: 0.04, segs: 6, ...NJ });
   const fh = 1.05, n = bands.length;
-  bands.forEach((c, i) => b.box(1.6, fh / n, 0.035, c, { at: [x + 0.86, y + h + 0.2 - (fh * (i + 1)) / n, z], ...NJ }));
+  b.loose(() => bands.forEach((c, i) => b.box(1.6, fh / n, 0.035, c, { at: [x + 0.86, y + h + 0.2 - (fh * (i + 1)) / n, z], ...NJ })));
 }
 
 /** Four-petalled flowers in low relief, on a grid over a rectangle of a wall; `skip` leaves out what an opening cuts away. 8 triangles each. */

@@ -77,7 +77,7 @@ export const workersClub: BuildingDef = {
     b.panel(1.9, 1.9, red, { at: [0, POD + COLH + 1.65, ZF + 4.3], shape: 'circle', depth: 0.1 });
     star(b, [0, POD + COLH + 2.6, ZF + 4.42], 0.85, tint(P.gold, 0.02), '+z', 0.1);
     b.cyl(0.07, 6.0, P.steel, { at: [0, POD + COLH + 3.95, ZF + 4.0], segs: 6 }); // flagpole
-    b.box(1.8, 1.2, 0.04, red, { at: [0.95, POD + COLH + 8.6, ZF + 4.0], jitter: false });
+    b.loose(() => { b.box(1.8, 1.2, 0.04, red, { at: [0.95, POD + COLH + 8.6, ZF + 4.0], jitter: false }); });
     // the name board under the entablature, and the doors
     plaque(b, [0, POD + COLH - 1.3, ZF + 0.02], '+z', 7.0, 1.0, red, tint(P.gold, 0.05), 6);
     for (const x of [-4.5, 0, 4.5]) {
@@ -141,12 +141,18 @@ export const workersClub: BuildingDef = {
     b.archWall(12.4, SF + 7.8, 0.15, render, { at: [0, 0, ZP + 0.32], facing: '+z', openings: 1, openW: 11, openH: 7.0, sill: SF, shape: 'rect' });
     b.box(IN * 2, SF, ZP - ZB - WT, wood, { at: [0, 0, (ZP + ZB + WT) / 2] });
     b.box(11.4, SF, 1.6, tint(wood, 0.04), { at: [0, 0, ZP + 0.8] }); // the forestage
-    b.sym((s) => b.box(1.6, 6.8, 0.3, tint(red, -0.08), { at: [s * 4.6, SF, ZP - 0.5] }));
-    b.box(11.2, 0.9, 0.3, tint(red, -0.12), { at: [0, SF + 6.1, ZP - 0.45] });
-    b.box(10.0, 1.0, 0.1, red, { at: [0, SF + 7.5, ZP + 0.45], jitter: false });
-    strokes(b, [0, SF + 7.6, ZP + 0.5], '+z', 8, 0.75, P.white);
-    b.box(9.0, 5.0, 0.1, tint(P.cementRender, -0.1), { at: [0, SF, ZB + WT + 0.3] }); // a plain backcloth
-    b.box(4.0, 0.8, 1.0, tint(P.white, -0.1), { at: [0, SF, ZP - 2.5] }); // a table for the platform
+    b.loose(() => {
+      b.sym((s) => b.box(1.6, 6.8, 0.3, tint(red, -0.08), { at: [s * 4.6, SF, ZP - 0.5] }));
+      b.box(11.2, 0.9, 0.3, tint(red, -0.12), { at: [0, SF + 6.1, ZP - 0.45] });
+    });
+    b.loose(() => {
+      b.box(10.0, 1.0, 0.1, red, { at: [0, SF + 7.5, ZP + 0.45], jitter: false });
+      strokes(b, [0, SF + 7.6, ZP + 0.5], '+z', 8, 0.75, P.white);
+    });
+    b.loose(() => {
+      b.box(9.0, 5.0, 0.1, tint(P.cementRender, -0.1), { at: [0, SF, ZB + WT + 0.3] }); // a plain backcloth
+      b.box(4.0, 0.8, 1.0, tint(P.white, -0.1), { at: [0, SF, ZP - 2.5] }); // a table for the platform
+    });
     for (const x of [-1.2, 0, 1.2]) b.figure({ at: [x, SF, ZP - 3.3], color: tint(P.glassBlue, -0.1) });
     // rows of seats on a gently raked floor
     b.box(IN * 2, 0.3, ad - 0.4, tint(wood, -0.05), { at: [0, 0, az] });
@@ -155,7 +161,7 @@ export const workersClub: BuildingDef = {
       const z = ZP + 2.6 + r * 0.95;
       const y = 0.3 + r * 0.06;
       if (r > 0) b.box(IN * 2, 0.06, 0.95, tint(wood, -0.05), { at: [0, y - 0.06, z], jitter: false });
-      for (const x of [-4.4, 4.4]) b.box(6.4, 0.5, 0.5, r % 2 ? tint(wood, -0.18) : tint(wood, -0.14), { at: [x, y, z] });
+      b.loose(() => { for (const x of [-4.4, 4.4]) b.box(6.4, 0.5, 0.5, r % 2 ? tint(wood, -0.18) : tint(wood, -0.14), { at: [x, y, z] }); });
     }
     for (const [x, z] of [[-3.0, -3.0], [2.6, -1.1], [-5.2, 0.8], [4.8, 2.7], [1.8, 4.6], [-2.0, 3.7]] as [number, number][]) {
       b.figure({ at: [x, 0.3 + ((z - ZP - 2.6) / 0.95) * 0.06, z], color: b.pick([P.glassBlue, tint(P.glassBlue, -0.15), tint(P.cementRender, -0.2)]) });

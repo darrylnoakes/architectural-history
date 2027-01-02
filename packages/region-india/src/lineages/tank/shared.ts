@@ -76,7 +76,9 @@ export function sheet(b: Builder, [x0, x1, z0, z1]: Rect, y: number, color: numb
 
 /** A round pot with a neck. */
 export function pot(b: Builder, r: number, at: V, color: number = P.terracotta, segs = 7): void {
-  b.lathe([[r * 0.35, 0], [r, r * 0.75], [r * 0.85, r * 1.3], [r * 0.42, r * 1.6], [r * 0.6, r * 1.85]], color, { at, segs });
+  return b.loose(() => {
+    b.lathe([[r * 0.35, 0], [r, r * 0.75], [r * 0.85, r * 1.3], [r * 0.42, r * 1.6], [r * 0.6, r * 1.85]], color, { at, segs });
+  });
 }
 
 /** Rows of short strokes standing for an inscription (never letters), on a surface facing +z. */
@@ -92,31 +94,35 @@ export function strokes(b: Builder, w: number, h: number, rows: number, at: V, c
 
 /** A straw or cloth umbrella on a pole, as the ghat priests use. */
 export function umbrella(b: Builder, r: number, h: number, at: V, color: number): void {
-  b.cyl(0.04, h, P.bamboo, { at, segs: 5 });
-  b.cone(r, r * 0.42, color, { at: [at[0], at[1] + h - r * 0.3, at[2]], segs: 8 });
+  return b.loose(() => {
+    b.cyl(0.04, h, P.bamboo, { at, segs: 5 });
+    b.cone(r, r * 0.42, color, { at: [at[0], at[1] + h - r * 0.3, at[2]], segs: 8 });
+  });
 }
 
 /** A flat-bottomed plank boat L long, bow towards local +x, floating with the water at `at`'s level. */
 export function boat(b: Builder, L: number, at: V, rotY: number, color: number, o?: { awning?: number }): void {
-  const W = L * 0.13;
-  const S: [number, number, number, number][] = [[-L / 2, W * 0.45, 0.05, 0.62], [-L * 0.25, W, -0.25, 0.4], [L * 0.2, W, -0.25, 0.4], [L / 2, W * 0.12, 0.2, 0.85]];
-  b.group({ at, rotY }, () => {
-    const H = new Bag(), D = new Bag();
-    for (let i = 0; i < 3; i++) {
-      const [x, w, y, t] = S[i], [X, w2, y2, t2] = S[i + 1];
-      for (const s of [1, -1]) H.quad([x, y, s * w * 0.6], [X, y2, s * w2 * 0.6], [X, t2, s * w2], [x, t, s * w]);
-      H.quad([x, y, -w * 0.6], [X, y2, -w2 * 0.6], [X, y2, w2 * 0.6], [x, y, w * 0.6]);
-      D.quad([x, t - 0.22, -w], [X, t2 - 0.22, -w2], [X, t2 - 0.22, w2], [x, t - 0.22, w]);
-    }
-    const [x, w, y, t] = S[0];
-    H.quad([x, y, -w * 0.6], [x, y, w * 0.6], [x, t, w], [x, t, -w]);
-    H.put(b, color);
-    D.put(b, tint(P.pine, -0.1));
-    if (o?.awning !== undefined) {
-      const l = L * 0.34;
-      boxes(b, [-1, 1].flatMap((s) => [-1, 1].map((k) => [s * l * 0.46 - L * 0.03, 0.2, k * W * 0.85, 0.06, 1.35, 0.06] as Bx)), P.bamboo);
-      b.vault(W * 2, l, o.awning, { at: [-L * 0.03, 1.5, 0], axis: 'x', squash: 0.3, segs: 6 });
-    }
+  return b.loose(() => {
+    const W = L * 0.13;
+    const S: [number, number, number, number][] = [[-L / 2, W * 0.45, 0.05, 0.62], [-L * 0.25, W, -0.25, 0.4], [L * 0.2, W, -0.25, 0.4], [L / 2, W * 0.12, 0.2, 0.85]];
+    b.group({ at, rotY }, () => {
+      const H = new Bag(), D = new Bag();
+      for (let i = 0; i < 3; i++) {
+        const [x, w, y, t] = S[i], [X, w2, y2, t2] = S[i + 1];
+        for (const s of [1, -1]) H.quad([x, y, s * w * 0.6], [X, y2, s * w2 * 0.6], [X, t2, s * w2], [x, t, s * w]);
+        H.quad([x, y, -w * 0.6], [X, y2, -w2 * 0.6], [X, y2, w2 * 0.6], [x, y, w * 0.6]);
+        D.quad([x, t - 0.22, -w], [X, t2 - 0.22, -w2], [X, t2 - 0.22, w2], [x, t - 0.22, w]);
+      }
+      const [x, w, y, t] = S[0];
+      H.quad([x, y, -w * 0.6], [x, y, w * 0.6], [x, t, w], [x, t, -w]);
+      H.put(b, color);
+      D.put(b, tint(P.pine, -0.1));
+      if (o?.awning !== undefined) {
+        const l = L * 0.34;
+        boxes(b, [-1, 1].flatMap((s) => [-1, 1].map((k) => [s * l * 0.46 - L * 0.03, 0.2, k * W * 0.85, 0.06, 1.35, 0.06] as Bx)), P.bamboo);
+        b.vault(W * 2, l, o.awning, { at: [-L * 0.03, 1.5, 0], axis: 'x', squash: 0.3, segs: 6 });
+      }
+    });
   });
 }
 

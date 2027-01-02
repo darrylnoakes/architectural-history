@@ -164,7 +164,9 @@ export const motteAndBailey: BuildingDef = {
     baileyWell(b);
     b.box(1.9, 0.12, 0.12, P.oakDark, { at: [5, 1.7, 6] });
     b.sym((s) => b.box(0.12, 1.8, 0.12, P.oakDark, { at: [5 + s * 0.9, 0, 6] }));
-    for (let i = 0; i < 3; i++) b.log(0.16, 2.4, P.bark, { at: [12, i * 0.28, 12 + i * 0.1], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.log(0.16, 2.4, P.bark, { at: [12, i * 0.28, 12 + i * 0.1], axis: 'z', segs: 6 });
+    });
 
     // ----------------------------------------------------------- colliders
     lineColliders(b, BAILEY_RIGHT.slice(1), 1.6);

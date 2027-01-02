@@ -53,10 +53,12 @@ export function washingLine(b: Builder, p0: [number, number], p1: [number, numbe
     b.box(0.08, h, 0.08, P.oakSilver, { at: [p[0], 0, p[1]] });
     b.group({ at: [p[0], h - 0.08, p[1]], rotY: ang }, () => b.box(0.06, 0.06, 0.5, P.oakSilver));
   }
-  b.beam([p0[0], h - 0.06, p0[1]], [p1[0], h - 0.06, p1[1]], 0.02, 0.02, P.white);
-  washing.forEach((c, i) => {
-    const t = (i + 1) / (washing.length + 1);
-    b.group({ at: [p0[0] + dx * t, h - 0.08 - 0.62, p0[1] + dz * t], rotY: ang }, () => b.box(0.55, 0.6, 0.02, c));
+  b.loose(() => {
+    b.beam([p0[0], h - 0.06, p0[1]], [p1[0], h - 0.06, p1[1]], 0.02, 0.02, P.white);
+    washing.forEach((c, i) => {
+      const t = (i + 1) / (washing.length + 1);
+      b.group({ at: [p0[0] + dx * t, h - 0.08 - 0.62, p0[1] + dz * t], rotY: ang }, () => b.box(0.55, 0.6, 0.02, c));
+    });
   });
 }
 
@@ -80,9 +82,11 @@ export function gardenShed(
 
 /** A wheelie bin (from the late 1980s): green, black or blue. */
 export function wheelieBin(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.58, 1.0, 0.72, color);
-    b.box(0.62, 0.06, 0.78, tint(color, -0.05), { at: [0, 1.0, 0.02] });
-    b.log(0.1, 0.62, 0x1d1d1f, { at: [0, 0, -0.3], segs: 6 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.58, 1.0, 0.72, color);
+      b.box(0.62, 0.06, 0.78, tint(color, -0.05), { at: [0, 1.0, 0.02] });
+      b.log(0.1, 0.62, 0x1d1d1f, { at: [0, 0, -0.3], segs: 6 });
+    });
   });
 }

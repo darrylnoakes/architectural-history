@@ -80,10 +80,10 @@ export const diwan: BuildingDef = {
     // inside: a painted dado, cushions on a raised bench, a rug, a lamp
     panes(b, [{ x: -3.8, y: PL + 0.1, z: -15.4, w: 13.4, h: 1.5, f: '+z' }], P.doorTurquoise, { out: 0.03 });
     boxes(b, [[-3.8, PL + 0.1, -14.8, 9, 0.42, 1.0]], P.reliefRed);
-    boxes(b, [-7.2, -3.8, -0.4].map((x) => [x, PL + 0.52, -15.1, 1.5, 0.5, 0.25]), P.reliefYellow);
+    b.loose(() => boxes(b, [-7.2, -3.8, -0.4].map((x) => [x, PL + 0.52, -15.1, 1.5, 0.5, 0.25]), P.reliefYellow));
     mat(b, [-3.8, PL + 0.1, -12.8], 5.4, 1.9, mix(P.reliefRed, P.hajjBlue, 0.12));
-    b.box(0.3, 0.4, 0.3, P.windowLit, { at: [-3.8, PL + 3.7, -12.9], jitter: false });
-    b.box(0.03, 1.6, 0.03, P.iron, { at: [-3.8, PL + 4.1, -12.9], jitter: false });
+    b.loose(() => b.box(0.3, 0.4, 0.3, P.windowLit, { at: [-3.8, PL + 3.7, -12.9], jitter: false }));
+    b.loose(() => b.box(0.03, 1.6, 0.03, P.iron, { at: [-3.8, PL + 4.1, -12.9], jitter: false }));
     b.light([-3.8, PL, -12.4], 4, 0xffb060);
     // steps up to the middle arch
     b.stairs(3.2, PL, 2.8, 7, P.cairoLimestone, { at: [-3.8, 0, -9.6], jitter: false });
@@ -109,7 +109,7 @@ export const diwan: BuildingDef = {
     mudStair(b, [-12.4, 4.0, -9.9], 0, 1.1, 3.8, 5.4, mud);
     b.box(2.6, 1.8, 2.2, mud, { at: [13.6, 7.6, -6.6], jitter: false });
     panes(b, [0.4, 0.95].flatMap((y) => [-0.8, 0, 0.8].map((u) => ({ x: 13.6 + u, y: 7.6 + y, z: -5.5, w: 0.25, h: 0.25, f: '+z' as const }))), DARK);
-    b.blob(1.2, P.wheatStubble, { at: [-14.6, 4.3, 6.6], stretch: [1.1, 0.7, 1.6], jitter: false });
+    b.loose(() => b.blob(1.2, P.wheatStubble, { at: [-14.6, 4.3, 6.6], stretch: [1.1, 0.7, 1.6], jitter: false }));
     jars(b, [[14.4, 7.6, 4], [15.2, 7.6, 4.4], [14.6, 7.6, 5]], { r: 0.24, h: 0.7 });
     mat(b, [13.4, 7.62, 0], 2.4, 3.4, P.reedMat);
     mat(b, [-8, 7.22, 13.4], 2.4, 3.2, P.reedMat, 0.1);
@@ -124,7 +124,9 @@ export const diwan: BuildingDef = {
     datePalm(b, 9.5, [3.6, 0, 5.4], { seed: 12 });
     for (const [x, z] of [[-3.4, -4.8], [0.2, -5.6]]) mat(b, [x, 0.03, z], 1.7, 1.2, P.reedMat, 0.2);
     // a lance rack of the horsemen by the gate
-    for (let i = 0; i < 5; i++) b.beam([-5.0 + i * 0.35, 0, 9.4], [-5.0 + i * 0.35, 3.0, 10.1], 0.05, 0.05, P.palmLog, { jitter: false });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.beam([-5.0 + i * 0.35, 0, 9.4], [-5.0 + i * 0.35, 3.0, 10.1], 0.05, 0.05, P.palmLog, { jitter: false });
+    });
     torch(b, [-3.0, 0, 9.0]);
     torch(b, [4.8, 0, ZF + 1.3]);
     torch(b, [-4.8, 0, ZF + 1.3]);

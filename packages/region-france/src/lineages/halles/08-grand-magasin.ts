@@ -36,11 +36,13 @@ function front(b: Builder, len: number, at: Vec3, rotY: number, bays: number, aw
         b.panel(w - 0.25, 3.65, GLASS, { at: [x, LV[0] + 0.62, 0], depth: 0.1, mat: 'glass' });
         b.panel(w, 0.5, tint(STONE, -0.05), { at: [x, LV[0], 0], depth: 0.1 });
         // the awning, let down in stripes
-        const n = 3;
-        for (let k = 0; k < n; k++) {
-          b.box(w / n, 0.04, 0.95, k % 2 ? awning[1] : awning[0], { at: [x - w / 2 + (k + 0.5) * (w / n), 3.98, 0.45], rot: [0.5, 0, 0], jitter: false });
-        }
-        b.box(w, 0.25, 0.03, awning[0], { at: [x, 3.48, 0.86] });
+        b.loose(() => {
+          const n = 3;
+          for (let k = 0; k < n; k++) {
+            b.box(w / n, 0.04, 0.95, k % 2 ? awning[1] : awning[0], { at: [x - w / 2 + (k + 0.5) * (w / n), 3.98, 0.45], rot: [0.5, 0, 0], jitter: false });
+          }
+          b.box(w, 0.25, 0.03, awning[0], { at: [x, 3.48, 0.86] });
+        });
       }
       // first and second floors: tall windows filling the bay, iron mullions and transoms
       for (const [y0, y1] of [[LV[1] + 0.4, LV[2] - 0.5], [LV[2] + 0.4, LV[3] - 0.5]]) {
@@ -166,7 +168,7 @@ export const grandMagasin: BuildingDef = {
       b.cone(0.7, 1.2, P.ardoise, { at: [0, 8.6, 0], segs: 8 });
       b.sphere(0.25, P.gold, { at: [0, 9.9, 0], segs: 8 });
       b.cyl(0.03, 1.8, IRON, { at: [0, 10.0, 0], segs: 4 });
-      b.box(0.9, 0.55, 0.03, P.cladBlue, { at: [0.45, 11.1, 0] });
+      b.loose(() => { b.box(0.9, 0.55, 0.03, P.cladBlue, { at: [0.45, 11.1, 0] }); });
     });
 
     // ---- the light well: galleries on each floor, iron columns, the staircase, the glass roof

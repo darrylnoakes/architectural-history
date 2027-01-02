@@ -66,12 +66,14 @@ export const thatchFarm: BuildingDef = {
     sheafRack(b, [12.3, 0, 1.4], 0, 7.0, { tiers: 3 });
 
     // ---- the yard: grain drying on straw mats, the persimmon, the well by the kitchen
-    for (const [x, z] of [[-3.4, 4.2], [-0.9, 4.2], [1.6, 4.2], [-3.4, 6.6], [-0.9, 6.6]]) {
-      patch(b, 2.1, 1.9, tint(P.rushMat, -0.05), [x, z], 0.06);
-      patch(b, 1.8, 1.6, mix(P.paddyStubble, P.crop, 0.5), [x, z], 0.1);
-    }
+    b.loose(() => {
+      for (const [x, z] of [[-3.4, 4.2], [-0.9, 4.2], [1.6, 4.2], [-3.4, 6.6], [-0.9, 6.6]]) {
+        patch(b, 2.1, 1.9, tint(P.rushMat, -0.05), [x, z], 0.06);
+        patch(b, 1.8, 1.6, mix(P.paddyStubble, P.crop, 0.5), [x, z], 0.1);
+      }
+    });
     farmer(b, [-2.2, 0, 5.5], 1.3);
-    b.beam([-2.0, 0.9, 5.6], [-0.9, 0.12, 6.2], 0.04, 0.04, P.bamboo, { jitter: false });
+    b.loose(() => { b.beam([-2.0, 0.9, 5.6], [-0.9, 0.12, 6.2], 0.04, 0.04, P.bamboo, { jitter: false }); });
     persimmon(b, 5.8, [5.7, 0, 8.0], { leaf: true, seed: 5 });
     well(b, [-14.0, 0, -5.6], { roof: P.sugiBoard, stone: true });
     jar(b, [-13.6, 0, -2.6], 0.32, 0x8a5a40);
@@ -102,8 +104,8 @@ export const thatchFarm: BuildingDef = {
       b.sym((s) => b.box(3.8, 2.2, 0.1, tint(P.sugiBoard, 0.03), { at: [0, 0, s * 3.2] }));
       b.box(0.1, 2.2, 2.1, tint(P.sugiBoard, 0.0), { at: [1.9, 0, 2.1] });
       // tools and straw inside
-      b.box(1.2, 1.1, 2.0, tint(P.paddyStubble, -0.05), { at: [-1.1, 0, 1.9] });
-      for (const z of [-2.4, -2.0, -1.6]) b.beam([-1.0, 0, z], [-1.7, 1.7, z], 0.05, 0.05, P.oak, { jitter: false });
+      b.loose(() => { b.box(1.2, 1.1, 2.0, tint(P.paddyStubble, -0.05), { at: [-1.1, 0, 1.9] }); });
+      b.loose(() => { for (const z of [-2.4, -2.0, -1.6]) b.beam([-1.0, 0, z], [-1.7, 1.7, z], 0.05, 0.05, P.oak, { jitter: false }); });
       b.group({ rotY: Math.PI / 2 }, () => {
         if (motor) {
           b.gable(6.4, 3.8, 1.0, P.totanRust, { at: [0, 2.3, 0], overhang: 0.45, thick: 0.05, wall: tint(P.sugiBoard, -0.03), jitter: false });

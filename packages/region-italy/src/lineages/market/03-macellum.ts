@@ -255,8 +255,10 @@ export const macellum: BuildingDef = {
       b.box(3.6, 7.0, 2.4, plaster, { at: [0, 0, -1.2] });
       b.panel(2.0, 3.4, P.windowDark, { at: [0, 1.0, 0.0], facing: '+z', depth: 0.03 });
       b.panel(1.2, 2.6, P.intonacoRed, { at: [0, 1.4, 0.0], facing: '+z', shape: 'round', depth: 0.05 });
-      b.column(0.13, 1.7, P.marble, { at: [0, 1.4, 0.25], order: 'plain', segs: 6 }); // the statue, simplified
-      b.sphere(0.17, P.marble, { at: [0, 3.25, 0.25], segs: 6 });
+      b.loose(() => {
+        b.column(0.13, 1.7, P.marble, { at: [0, 1.4, 0.25], order: 'plain', segs: 6 }); // the statue, simplified
+        b.sphere(0.17, P.marble, { at: [0, 3.25, 0.25], segs: 6 });
+      });
       b.box(3.8, 0.5, 4.0, P.marble, { at: [0, 6.2, -0.45] });
       b.gable(3.9, 4.0, 1.1, tile, { at: [0, 6.7, -0.45], ridge: 'z', overhang: 0.2, wall: P.marble });
     });

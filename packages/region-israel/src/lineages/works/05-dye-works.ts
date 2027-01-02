@@ -53,7 +53,7 @@ export const dyeWorks: BuildingDef = {
       b.mudRoof(w, pd, lime, { at: [x, 4.0, pz], parapet: 0.5, only: [], logs: 0 });
       // a counter with goods: dyed cloth on one side, jugs on the other
       boxes(b, [[x, 0, Z + 0.1, 2.0, 0.75, 0.7]], P.cedarBeam);
-      if (s < 0) [blue, red, ochre].forEach((c, i) => boxes(b, [[x - 0.6 + i * 0.6, 0.75, Z + 0.1, 0.5, 0.3 - i * 0.05, 0.5]], c)); else pots(b, grid(x - 0.75, x + 0.75, 5, Z - 0.05, Z + 0.25, 2, 0.75, 0), [[0.07, 0], [0.12, 0.13], [0.05, 0.24], [0.07, 0.36], [0, 0.34]], pale, { n: 6 });
+      b.loose(() => { if (s < 0) [blue, red, ochre].forEach((c, i) => boxes(b, [[x - 0.6 + i * 0.6, 0.75, Z + 0.1, 0.5, 0.3 - i * 0.05, 0.5]], c)); else pots(b, grid(x - 0.75, x + 0.75, 5, Z - 0.05, Z + 0.25, 2, 0.75, 0), [[0.07, 0], [0.12, 0.13], [0.05, 0.24], [0.07, 0.36], [0, 0.34]], pale, { n: 6 }); });
     });
     boxes(b, [[0, 0.02, pz, pw, 0.06, pd]], tint(stone, 0.02), STILL);
 
@@ -81,10 +81,12 @@ export const dyeWorks: BuildingDef = {
     // ---- lines of cloth
     const L: [V, V, number][] = [], cloth: [number, number, number, number][] = [];
     [-1.4, 1.2, 3.8, 6.4].forEach((z, r) => { for (const x of [1.6, 7.1, 12.6]) L.push([[x, 0.05, z], [x, 2.9, z], 0.13]); L.push([[1.6, 2.8, z], [12.6, 2.8, z], 0.05]); let x = 1.9; let k = r; while (x < 11.8) { const w = 1.25 + 0.5 * ((k * 7) % 3) / 2; if (Math.abs(x + w / 2 - 7.1) > w / 2 + 0.05 && x + w < 12.5) cloth.push([x + w / 2, z, w, k]); x += w + 0.22; k++; } });
-    bars(b, L, P.cedarBeam);
+    b.loose(() => { bars(b, L, P.cedarBeam); });
     const tones = [blue, P.linenSail, red, tint(blue, 0.1), ochre, red], CB = tones.map(() => new Bag());
-    for (const [x, z, w, k] of cloth) { const h = 1.6 + 0.3 * ((k * 5) % 3) / 2, n = 3; for (let i = 0; i < n; i++) { const e = (j: number) => 0.09 * (j % 2 ? 1 : -1), u = (j: number) => x - w / 2 + (j * w) / n; CB[k % 6].quad([u(i), 2.8 - h, z + e(i)], [u(i + 1), 2.8 - h, z + e(i + 1)], [u(i + 1), 2.82, z], [u(i), 2.82, z]); } }
-    CB.forEach((B, i) => B.put(b, tones[i]));
+    b.loose(() => {
+      for (const [x, z, w, k] of cloth) { const h = 1.6 + 0.3 * ((k * 5) % 3) / 2, n = 3; for (let i = 0; i < n; i++) { const e = (j: number) => 0.09 * (j % 2 ? 1 : -1), u = (j: number) => x - w / 2 + (j * w) / n; CB[k % 6].quad([u(i), 2.8 - h, z + e(i)], [u(i + 1), 2.8 - h, z + e(i + 1)], [u(i + 1), 2.82, z], [u(i), 2.82, z]); } }
+      CB.forEach((B, i) => B.put(b, tones[i]));
+    });
 
     // ---- the potters: a workshop along the back wall with racks of jugs, a wheel, a heap of clay, the kiln
     const px = -6.6, pw2 = 13;
@@ -92,9 +94,9 @@ export const dyeWorks: BuildingDef = {
     if (!open) b.mudRoof(pw2, 5, lime, { at: [px, 3.2, -12.7], parapet: 0.35, logColor: P.cedarBeam, only: ['+z'], spacing: 1.1 });
     const R = new Bag(), jug: P2[] = [[0.07, 0], [0.13, 0.14], [0.05, 0.27], [0.08, 0.42], [0, 0.4]], J: V[] = [];
     for (const [x, z] of [[-3.4, -12.0], [-8.4, -13.8]]) { for (const y of [0.55, 1.15, 1.75]) R.box(x, y, z, 4.2, 0.06, 0.55); for (const u of [-2, 0, 2]) R.box(x + u, 0.05, z, 0.08, 1.75, 0.5); if (open) for (const y of [0.61, 1.21, 1.81]) J.push(...grid(x - 1.8, x + 1.8, 8, z, z, 1, y, 0.03)); }
-    R.put(b, P.cedarBeam); pots(b, J, jug, pale, { n: 5 });
+    b.loose(() => { R.put(b, P.cedarBeam); }); pots(b, J, jug, pale, { n: 5 });
     pots(b, grid(1.4, 5.0, 8, -13.4, -11.8, 3, 0.05), jug, pale, { n: 5 }); heap(b, 3.6, -8.2, 1.3, 0.8, mix(P.cisternPlaster, P.rendzinaSoil, 0.5)); boxes(b, [[6.2, 0.04, -7.2, 1.8, 0.35, 1.2]], P.cisternPlaster);
-    b.cyl(0.45, 0.1, stone, { at: [-10.6, 0.65, -11.6], segs: 10 }); b.cyl(0.1, 0.6, P.cedarBeam, { at: [-10.6, 0.05, -11.6], segs: 6 });
+    b.loose(() => { b.cyl(0.45, 0.1, stone, { at: [-10.6, 0.65, -11.6], segs: 10 }); b.cyl(0.1, 0.6, P.cedarBeam, { at: [-10.6, 0.05, -11.6], segs: 6 }); });
     new Bag().turn(KX, KZ, [[1.35, 0], [1.3, 1.5], [1.1, 2.1], [0.6, 2.55], [0.32, 2.6], [0.3, 2.4]], 14).put(b, mix(P.redBrickInfill, P.mudBrickCanaan, 0.4)); b.cyl(0.3, 0.04, DARK, { at: [KX, 2.42, KZ], segs: 10, ...STILL });
     boxes(b, [[KX - 1.6, 0.05, KZ, 1.0, 1.05, 1.1]], P.mudBrickCanaan); panes(b, [[[KX - 2.1, 0.05, KZ], 0.65, 0.7]], '-x', DARK, STILL); panes(b, [[[KX - 2.1, 0.05, KZ], 0.45, 0.4]], '-x', EMBER, { out: 0.09, glow: true, jitter: false }); b.light([KX - 3.1, 0.05, KZ], 3.4, 0xff9a4a);
     smoke(b, [KX, 2.6, KZ], 0.45, 0xa8a49b, 4, 0.18, 0.1); heap(b, 12.0, -13.4, 1.2, 0.8, pale); heap(b, 12.2, -8.0, 0.9, 0.7, P.oakSilver);

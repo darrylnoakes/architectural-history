@@ -149,17 +149,19 @@ export function patch(b: Builder, w: number, d: number, color: number, at: [numb
 
 /** A sheep, for scale and life. */
 export function sheep(b: Builder, x: number, z: number, rotY: number): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    for (const [lx, lz] of [
-      [0.22, 0.12],
-      [0.22, -0.12],
-      [-0.22, 0.12],
-      [-0.22, -0.12],
-    ]) {
-      b.box(0.06, 0.32, 0.06, P.timberBlack, { at: [lx, 0, lz] });
-    }
-    b.blob(0.3, P.cream, { at: [0, 0.5, 0], stretch: [1.45, 0.95, 1], detail: 0 });
-    b.box(0.17, 0.2, 0.15, P.timberBlack, { at: [0.5, 0.5, 0] });
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      for (const [lx, lz] of [
+        [0.22, 0.12],
+        [0.22, -0.12],
+        [-0.22, 0.12],
+        [-0.22, -0.12],
+      ]) {
+        b.box(0.06, 0.32, 0.06, P.timberBlack, { at: [lx, 0, lz] });
+      }
+      b.blob(0.3, P.cream, { at: [0, 0.5, 0], stretch: [1.45, 0.95, 1], detail: 0 });
+      b.box(0.17, 0.2, 0.15, P.timberBlack, { at: [0.5, 0.5, 0] });
+    });
   });
 }
 

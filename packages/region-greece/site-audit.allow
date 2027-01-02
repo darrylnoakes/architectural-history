@@ -1,0 +1,88 @@
+# What `apps/town/tools/site-audit.ts greece` finds and is meant. One to a line:
+#   type | a | b | up to m² | why it is meant
+# (* matches any run of characters; the area is the largest allowed, so a contact that grows is listed again.)
+
+# ---- plots that stand alone, or have their own way in
+plot/no-street | viaduct | | - | the viaduct has no street: the motorway itself runs over it
+plot/no-street | citadel-shrine | | - | inside the wall on the knoll, where there are no streets
+plot/no-street | palace | | - | inside the wall on the knoll; its court opens to the south as the hall does
+plot/no-street | knoll-citadel | | - | its first gate is at the end of a ramp at the corner of the plot, and the path comes to that ramp
+plot/no-street | citadel-cistern | | - | beside the citadel's north wall, from which its stair goes down
+plot/no-street | temple-hill | | - | the temple faces east on its open hill; the streets go round the foot of the hill
+plot/no-street | forum-church | | - | stands free in the old forum, with its door to the west
+plot/no-street | cist-graves-* | | - | graves in the fields below the terrace
+plot/no-street | chamber-tomb-* | | - | cut in the north foot of the knoll, away from the houses
+plot/no-street | great-tholos | | - | cut in the north foot of the knoll, with its own long way in
+plot/no-street | grave-mound | | - | a mound of graves beside the way to the houses
+plot/no-street | guest-house | | - | belongs to the sanctuary and the games in the country, reached by the path along its north side
+plot/no-street | palaestra | | - | belongs to the games in the country, reached by the path beside it
+plot/no-street | stadium | | - | a running track in the country, open at its north end towards the path
+plot/no-street | theatre | | - | looks north over the plain from the slope; people come in from the streets behind and beside it
+plot/no-street | roman-theatre | | - | on the ground of the older theatre, and facing north as it did
+plot/no-street | long-house-farm-1 | | - | no farm stands here from 1345 to 1720: open field beside the old track, and the farm's own way is grown over
+plot/no-street | tower-farm-1 | | - | nothing stands here from 504 to 580: the tower has fallen and gone, the press is not built in its foot yet, and the track is grown over among olives
+plot/no-street | odeion | | - | looks north to the theatre; the open ground between the two is its forecourt
+plot/no-street | martyr-basilica | | - | stands by the shore outside the town, with its court to the west
+plot/no-street | cloister | | - | a house of monks alone in the country, with its door to the west
+plot/no-street | lane-rooms-* | | - | rooms on both sides of a lane of their own, which the plots bring with them, in the old forum
+plot/no-street | late-bath | | - | a small bath among the ruins of the forum, reached over the open ground
+plot/no-street | south-stoa | | - | faces the open square of the forum
+plot/no-street | council-hall | | - | faces the open square of the forum
+plot/no-street | forum-basilica | | - | faces the open square of the forum
+plot/no-street | podium-temple | | - | faces the open square of the forum, with its back to the south road
+plot/no-street | domus-* | | - | faces the open square of the forum beside the end of the stoa
+plot/no-street | shore-hotel | | - | its front looks to the sea; the drive comes in at the back
+plot/no-street | rooms-to-let-* | | - | the balconies look to the sea; the beach road passes at the back
+plot/no-street | old-harbour | | - | its front is the quay on the sea
+plot/no-street | new-quay | | - | its front is the quay on the sea
+plot/no-street | ship-sheds | | - | its front is the slips on the sea; the quay path passes at the back
+plot/no-street | canal | | - | its front is the water of the canal itself
+plot/no-street | dragway | | - | a paved way of its own over the neck of land, met by the path at its side
+plot/no-street | edge-church | | - | a church among gardens below the terrace, with its door to the west
+plot/no-street | cemetery-church | | - | stands among the graves beside the harbour road, with its door to the west
+plot/no-street | village-church | | - | stands beside the west road, with its door to the west and not to the road
+plot/no-street | edge-mosque | | - | set to its own bearing and not to the street beside it
+plot/no-street | turbaned-stones | | - | a burial ground set to its own bearing in the fields by the isthmus road
+plot/no-street | cemetery | | - | a walled burial ground set back from the coast road
+plot/no-street | aqueduct | | - | a length of water channel on arches in the fields
+plot/no-street | chiftlik-2 | | - | an estate house alone among its fields; the field track passes behind it
+plot/no-street | village-14 | | - | a house of the first village, whose houses stand as they please about a few trodden paths
+plot/no-street | village-16 | | - | a house of the first village, whose houses stand as they please about a few trodden paths
+plot/no-street | e5n-3-o | | - | no house stands here from 1370 to 1701: its lane was given up in 1475 and a new one comes in 1680
+plot/no-street | e5n-4-o | | - | no house stands here from 1358 to 1699: its lane was given up in 1475 and a new one comes in 1680
+plot/no-street | ww-3-a | | - | no house stands here from 74 BC to AD 20: the city is empty, and the street runs only as far as the next lane
+plot/no-street | berbati-kiln | | - | a potter's yard outside the houses, a few steps from the country road
+plot/no-street | terrace-house | | - | the mansion's yard and gate look south over its garden; the village road passes at its side
+plot/no-street | rock-citadel | | - | from 1700 the road comes in along the front edge from the corner, as the bridge before the gate asks
+
+# ---- plots on a slope
+plot/slope | citadel-cistern | | - | the stair goes down through the edge of the knoll
+plot/slope | citadel-shrine | | - | the back of the plot reaches the edge of the knoll; the shrine stands on the level part
+plot/slope | merchant-house | | - | set against the foot of the knoll, on a terrace of its own
+plot/slope | great-spring | | - | the spring comes out under the lip of the terrace; its back is cut into the slope
+plot/slope | odeion | | - | the seats are built against the lip of the terrace
+plot/slope | castle-fountain | | - | the fountain is cut into the foot of the rock
+plot/slope | ship-sheds | | - | the slips run down into the sea
+plot/slope | old-harbour | | - | the plot goes from the shore into the water
+plot/slope | new-quay | | - | the plot goes from the shore into the water
+
+# ---- bridges, gates and a fountain on their roads
+plot/street | main-bridge | south-* | 260 | the bridge carries the road
+plot/pavement | main-bridge | south-road | 40 | the bridge carries the road
+plot/street | country-bridge | country-road | 90 | the bridge carries the road
+plot/street | harbour-gate | harbour-road | 110 | the gate stands over the road
+plot/pavement | harbour-gate | harbour-road | 8 | the gate stands over the road
+plot/street | west-gate | west-road | 70 | the gate stands over the road
+plot/street | castle-fountain | south-road | 120 | the paved place before the fountain is on the road, which passes in front of the basin
+plot/pavement | castle-fountain | south-road | 16 | the paved place before the fountain is on the road
+street/water | south-road | river | 75 | before 120, and while the bridge is down, the road goes through the bed by a ford
+street/water | south-path | river | 25 | a ford
+street/water | country-road | river | 30 | a ford until the corbelled bridge of 1250 BC
+street/water | harbour-road | harbour-gate | 42 | the timber bridge of the land gate carries the road over the ditch
+
+# ---- the railway and the motorway
+rail/street | railway-metre* | harbour-road* | 22 | a level crossing with its gates and the keeper's hut
+rail/street | railway-metre* | new-station-road | 16 | a level crossing
+scenery/scenery | motorway-carriageways | motorway-south | 200 | the lanes of the junction open from the motorway's edge and close into it, and its pillar stands in the middle
+scenery/scenery | paving-square | square-1890 | 5 | the kiosk and lamps of 1890 stand on the paving of the square
+scenery/water | quay-plain | river | 5 | the caiques lie on the water of the gulf beside the plain quay

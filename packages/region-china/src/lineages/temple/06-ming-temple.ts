@@ -57,8 +57,10 @@ function tower(b: Builder, at: [number, number, number], kind: 'bell' | 'drum', 
       b.box(2.8, 0.2, 0.2, timber, { at: [0, 6.5, 0] });
       bell(b, [0, 4.6, 0], 1.9);
     } else {
-      b.log(0.9, 1.0, P.lacquerRed, { at: [0, 4.4, -0.5], axis: 'z', segs: 10 });
-      b.box(1.8, 0.4, 0.3, timber, { at: [0, 4.25, 0] });
+      b.loose(() => {
+        b.log(0.9, 1.0, P.lacquerRed, { at: [0, 4.4, -0.5], axis: 'z', segs: 10 });
+        b.box(1.8, 0.4, 0.3, timber, { at: [0, 4.25, 0] });
+      });
     }
     b.curvedRoof(3.8, 3.8, 2.0, tile, { at: [0, 7.05, 0], form: 'xieshan', overhang: 1.2, sag: 0.42, upturn: 1.0, sweep: 0.5, segs: 2, ridgeColor: ridge, ridgeEnds: 'curl', ridgeH: 0.3, wall: plaster });
   });

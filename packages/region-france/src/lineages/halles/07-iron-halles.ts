@@ -185,12 +185,14 @@ export const ironHalles: BuildingDef = {
       goods(b, 2.3, [x, y0 + 0.95, z], 0, ['fish', 'cheese']);
     }
     // a hand-cart outside
-    b.group({ at: [9.6, y0, 10.2], rotY: Math.PI / 2 }, () => {
-      b.box(1.0, 0.1, 1.6, P.pine, { at: [0, 0.65, 0] });
-      for (const s of [-1, 1]) b.cyl(0.45, 0.06, P.oakDark, { at: [s * 0.55, 0.45, 0], rot: [0, 0, Math.PI / 2], segs: 10 });
-      b.beam([0.3, 0.7, -0.8], [0.3, 0.5, -1.8], 0.05, 0.05, P.oak);
-      b.beam([-0.3, 0.7, -0.8], [-0.3, 0.5, -1.8], 0.05, 0.05, P.oak);
-      goods(b, 0.8, [0, 0.75, 0], Math.PI / 2, ['basket', 'fruit']);
+    b.loose(() => {
+      b.group({ at: [9.6, y0, 10.2], rotY: Math.PI / 2 }, () => {
+        b.box(1.0, 0.1, 1.6, P.pine, { at: [0, 0.65, 0] });
+        for (const s of [-1, 1]) b.cyl(0.45, 0.06, P.oakDark, { at: [s * 0.55, 0.45, 0], rot: [0, 0, Math.PI / 2], segs: 10 });
+        b.beam([0.3, 0.7, -0.8], [0.3, 0.5, -1.8], 0.05, 0.05, P.oak);
+        b.beam([-0.3, 0.7, -0.8], [-0.3, 0.5, -1.8], 0.05, 0.05, P.oak);
+        goods(b, 0.8, [0, 0.75, 0], Math.PI / 2, ['basket', 'fruit']);
+      });
     });
   },
 };

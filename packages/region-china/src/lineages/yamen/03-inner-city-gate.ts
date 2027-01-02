@@ -40,12 +40,14 @@ export const innerCityGate: BuildingDef = {
     const f = new Flat(b);
 
     // ---- the gate base: brick-faced earth, the passage through it
-    b.extrude(
-      [[-GW, 0], [-PASS_W / 2, 0], [-PASS_W / 2, 4.6], [-PASS_W / 2 + 0.9, 5.9], [PASS_W / 2 - 0.9, 5.9], [PASS_W / 2, 4.6], [PASS_W / 2, 0], [GW, 0], [GW, WALL_H], [-GW, WALL_H]],
-      GD * 2,
-      brick,
-      { at: [0, 0, WZ] },
-    );
+    b.solid(() => {
+      b.extrude(
+        [[-GW, 0], [-PASS_W / 2, 0], [-PASS_W / 2, 4.6], [-PASS_W / 2 + 0.9, 5.9], [PASS_W / 2 - 0.9, 5.9], [PASS_W / 2, 4.6], [PASS_W / 2, 0], [GW, 0], [GW, WALL_H], [-GW, WALL_H]],
+        GD * 2,
+        brick,
+        { at: [0, 0, WZ] },
+      );
+    });
     // the timber frame lining the passage: posts along both sides and raking struts at the head
     for (const z of [WZ - GD + 0.4, WZ - 2, WZ + 2, WZ + GD - 0.4]) {
       b.sym((s) => {
@@ -57,10 +59,14 @@ export const innerCityGate: BuildingDef = {
     // the leaves of the gate, open against the passage walls, studded with bosses
     b.sym((s) => b.box(0.14, 4.4, 2.5, P.lacquerRed, { at: [s * (PASS_W / 2 - 0.4), 0, WZ + 3.2] }));
     // courses of the brick facing, and a stone plinth
-    for (const y of [1.6, 3.2, 4.8, 6.2]) {
-      b.sym((s) => f.rect(tint(brick, -0.06), [s * (GW + PASS_W / 2) / 2, 0, WZ + GD], '+z', 0, y, GW - PASS_W / 2, 0.06, 0.01));
-    }
-    b.sym((s) => b.box(GW - PASS_W / 2 + 0.1, 0.6, GD * 2 + 0.2, P.jinshanGranite, { at: [s * (GW + PASS_W / 2 + 0.1) / 2, 0, WZ] }));
+    b.solid(() => {
+      const faces = new Flat(b);
+      for (const y of [1.6, 3.2, 4.8, 6.2]) {
+        b.sym((s) => faces.rect(tint(brick, -0.06), [s * (GW + PASS_W / 2) / 2, 0, WZ + GD], '+z', 0, y, GW - PASS_W / 2, 0.06, 0.01));
+      }
+      faces.flush();
+      b.sym((s) => b.box(GW - PASS_W / 2 + 0.1, 0.6, GD * 2 + 0.2, P.jinshanGranite, { at: [s * (GW + PASS_W / 2 + 0.1) / 2, 0, WZ] }));
+    });
     // parapets along the front of the base and the wall top
     b.box(GW * 2, 1.1, 0.5, brick, { at: [0, WALL_H, WZ + GD - 0.25] });
     b.box(GW * 2, 0.8, 0.4, brick, { at: [0, WALL_H, WZ - GD + 0.2] });

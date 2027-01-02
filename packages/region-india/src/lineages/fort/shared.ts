@@ -243,15 +243,17 @@ export function flatBlock(b: Builder, w: number, h: number, d: number, wall: num
 
 /** A horse standing, nose to local +Z, about 1.5 m at the withers. About 80 triangles. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    const B = new Bag(), f = fr([0, 0, 0]);
-    B.box(f, -0.27, 0.27, 0.85, 1.45, -0.8, 0.75);
-    for (const x of [-0.18, 0.18]) for (const z of [-0.68, 0.62]) B.box(f, x - 0.07, x + 0.07, 0, 0.9, z - 0.08, z + 0.08);
-    B.quad([-0.27, 0.85, 0.75], [0.27, 0.85, 0.75], [0.27, 0.85, -0.8], [-0.27, 0.85, -0.8]);
-    B.add(b, color);
-    b.beam([0, 1.25, 0.6], [0, 1.95, 1.1], 0.24, 0.42, color, { jitter: false });
-    b.beam([0, 2.0, 1.0], [0, 1.62, 1.55], 0.2, 0.24, tint(color, -0.03), { jitter: false });
-    b.beam([0, 1.4, -0.8], [0, 0.7, -0.98], 0.1, 0.12, tint(color, -0.12), { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const B = new Bag(), f = fr([0, 0, 0]);
+      B.box(f, -0.27, 0.27, 0.85, 1.45, -0.8, 0.75);
+      for (const x of [-0.18, 0.18]) for (const z of [-0.68, 0.62]) B.box(f, x - 0.07, x + 0.07, 0, 0.9, z - 0.08, z + 0.08);
+      B.quad([-0.27, 0.85, 0.75], [0.27, 0.85, 0.75], [0.27, 0.85, -0.8], [-0.27, 0.85, -0.8]);
+      B.add(b, color);
+      b.beam([0, 1.25, 0.6], [0, 1.95, 1.1], 0.24, 0.42, color, { jitter: false });
+      b.beam([0, 2.0, 1.0], [0, 1.62, 1.55], 0.2, 0.24, tint(color, -0.03), { jitter: false });
+      b.beam([0, 1.4, -0.8], [0, 0.7, -0.98], 0.1, 0.12, tint(color, -0.12), { jitter: false });
+    });
   });
 }
 
@@ -274,19 +276,23 @@ export function well(b: Builder, r: number, at: Vec3, color: number, o?: { posts
 
 /** An oil torch or brazier on an iron stake, with its pool of light. */
 export function torch(b: Builder, at: Vec3, h = 1.9, r = 4) {
-  b.group({ at }, () => {
-    b.cyl(0.05, h, P.oakDark, { segs: 5 });
-    b.cone(0.13, 0.34, P.windowLit, { at: [0, h, 0], segs: 5 });
-    b.light([0, 0, 0], r, 0xff9c4a);
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.cyl(0.05, h, P.oakDark, { segs: 5 });
+      b.cone(0.13, 0.34, P.windowLit, { at: [0, h, 0], segs: 5 });
+      b.light([0, 0, 0], r, 0xff9c4a);
+    });
   });
 }
 
 /** A field gun of the Company or the Mughals on its carriage, muzzle to local +Z. */
 export function gun(b: Builder, at: Vec3, rotY: number) {
-  b.group({ at, rotY }, () => {
-    b.beam([0, 0.95, -0.7], [0, 1.15, 1.1], 0.26, 0.26, P.bronze);
-    b.beam([0, 0.85, 0.2], [0, 0.12, -1.7], 0.3, 0.2, P.oakDark);
-    b.sym((s) => b.log(0.62, 0.1, P.oak, { at: [s * 0.55, 0, 0.1], segs: 10 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.beam([0, 0.95, -0.7], [0, 1.15, 1.1], 0.26, 0.26, P.bronze);
+      b.beam([0, 0.85, 0.2], [0, 0.12, -1.7], 0.3, 0.2, P.oakDark);
+      b.sym((s) => b.log(0.62, 0.1, P.oak, { at: [s * 0.55, 0, 0.1], segs: 10 }));
+    });
   });
 }
 

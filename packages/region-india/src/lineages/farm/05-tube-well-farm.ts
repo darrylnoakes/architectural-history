@@ -93,7 +93,7 @@ export const tubeWellFarm: BuildingDef = {
       G.quad(m.p(x0, y0, pz - 0.36), m.p(x0, y0, pz - 0.12), m.p(x1, y1, pz - 0.08), m.p(x1, y1, pz - 0.4));
       G.quad(m.p(x0, y0, pz - 0.24), m.p(x0, y0 - 0.18, pz - 0.24), m.p(x1, y1 - 0.18, pz - 0.24), m.p(x1, y1, pz - 0.24));
     }
-    G.add(b, 0xdcebee);
+    b.loose(() => G.add(b, 0xdcebee));
     const [tx0, tx1, tz0, tz1] = [px + 1.95, px + 4.3, pz - 1.35, pz + 0.85];
     for (const [x0, x1, z0, z1] of [[tx0, tx1, tz0, tz0 + 0.2], [tx0, tx1, tz1 - 0.2, tz1], [tx0, tx0 + 0.2, tz0, tz1], [tx1 - 0.2, tx1, tz0, tz1]]) m.box(x0, x1, 0, 0.8, z0, z1, P.concrete);
     water(b, m, [tx0 + 0.2, tx1 - 0.2, tz0 + 0.2, tz1 - 0.2], 0.64);
@@ -124,7 +124,9 @@ export const tubeWellFarm: BuildingDef = {
     if (drive < 0.75) tractor(b, m.p(4.6, 0.05, 7.6), 0, col);
     if (drive < 0.5 || drive > 0.6) trolley(b, m.p(4.6, 0.05, 3.2), 0, tint(P.doorBlue, 0.08), trait(b, 'load') < 0.4 ? P.wheatRipe : undefined);
     // sacks of fertiliser by the veranda
-    for (const [x, z, k] of [[-6.1, 13.9, 0], [-6.1, 14.5, 0], [-6.1, 14.2, 0.28]]) m.box(x - 0.4, x + 0.4, 0.05 + k, 0.33 + k, z - 0.27, z + 0.27, k ? P.cladWhite : 0xe3ded0);
+    b.loose(() => {
+      for (const [x, z, k] of [[-6.1, 13.9, 0], [-6.1, 14.5, 0], [-6.1, 14.2, 0.28]]) m.box(x - 0.4, x + 0.4, 0.05 + k, 0.33 + k, z - 0.27, z + 0.27, k ? P.cladWhite : 0xe3ded0);
+    });
     buffalo(b, m.p(-2.4, 0.05, 6), m.r(0.8));
     if (trait(b, 'b2') < 0.5) buffalo(b, m.p(-5, 0.05, 7.2), m.r(1.9), true);
     if (hero || trait(b, 'bit') < 0.6) bitaura(b, m, -0.9, 8.8, 2.4);

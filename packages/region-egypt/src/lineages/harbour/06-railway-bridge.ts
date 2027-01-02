@@ -104,7 +104,7 @@ export const railwayBridge: BuildingDef = {
     shore(b, { s: -1, land: 62, toe: 46.5, x0: -13, x1: 13, color: silt, seed: 3 });
     shore(b, { s: 1, land: 62, toe: 46.5, x0: -13, x1: 13, color: tint(silt, 0.02), seed: 5 });
     for (const k of [-1, 1]) {
-      b.batterWall(12, LOW - FOOT - 0.05, 4.4, tint(P.greyGranite, 0.08), { at: [0, FOOT, k * 59.5], batter: 0.04, courses: 0.8 });
+      b.solid(() => b.batterWall(12, LOW - FOOT - 0.05, 4.4, tint(P.greyGranite, 0.08), { at: [0, FOOT, k * 59.5], batter: 0.04, courses: 0.8 }));
       b.sym((s) => b.batterWall(1.1, 6.2 - LOW + 0.1, 3.4, tint(P.greyGranite, 0.11), { at: [s * 5.3, LOW - 0.1, k * 59.7], batter: 0.03 }));
       b.sym((s) => b.box(1.35, 0.22, 3.7, tint(P.greyGranite, 0.14), { at: [s * 5.3, 6.2, k * 59.7] }));
     }
@@ -128,7 +128,7 @@ export const railwayBridge: BuildingDef = {
 
     // the embankments, cut off at the ends of the plot, and the track from end to end
     const top = Y - 0.35;
-    for (const k of [-1, 1]) embank(b, { w: 8.6, f: () => top, z0: k < 0 ? -75 : 61.2, z1: k < 0 ? -61.2 : 75, batter: 0.75, color: tint(silt, 0.05), top: P.desertGravel, n: 3 });
+    for (const k of [-1, 1]) b.solid(() => embank(b, { w: 8.6, f: () => top, z0: k < 0 ? -75 : 61.2, z1: k < 0 ? -61.2 : 75, batter: 0.75, color: tint(silt, 0.05), top: P.desertGravel, n: 3 }));
     const s: number[] = [];
     for (let z = -74.6; z < 75; z += 1.8) boxSoup(s, -1.3, 1.3, Y - 0.36, Y - 0.16, z - 0.14, z + 0.14, true);
     if (!heavy) soup(b, s, P.oakDark);
@@ -163,7 +163,7 @@ export const railwayBridge: BuildingDef = {
     }
 
     // the keeper's hut and the signal, beside the line on a platform of its own
-    b.box(5.4, top - 0.02, 5.6, tint(silt, 0.03), { at: [-5.6, 0, -66.6] });
+    b.solid(() => b.box(5.4, top - 0.02, 5.6, tint(silt, 0.03), { at: [-5.6, 0, -66.6] }));
     b.group({ at: [-6.0, top, -66.8] }, () => {
       b.box(3.6, 2.7, 3.6, P.khedivalOchre);
       b.box(3.75, 0.3, 3.75, P.limewashNile, { at: [0, 0, 0] });

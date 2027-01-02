@@ -115,8 +115,10 @@ export const ironFurnace: BuildingDef = {
       b.beam([bx0, H - 3.5, fz + s * 1.0], [(bx0 + bx1) / 2, H - 0.1, fz + s * 1.0], 0.2, 0.2, P.oakDark);
     }
     // a barrow on the bridge
-    b.box(0.7, 0.4, 1.0, P.oak, { at: [(bx0 + bx1) / 2 + 0.5, H + 0.2, fz + 0.3] });
-    b.box(0.6, 0.15, 0.9, ore, { at: [(bx0 + bx1) / 2 + 0.5, H + 0.6, fz + 0.3] });
+    b.loose(() => {
+      b.box(0.7, 0.4, 1.0, P.oak, { at: [(bx0 + bx1) / 2 + 0.5, H + 0.2, fz + 0.3] });
+      b.box(0.6, 0.15, 0.9, ore, { at: [(bx0 + bx1) / 2 + 0.5, H + 0.6, fz + 0.3] });
+    });
 
     // ---- the casting house: an open timber shed against the casting arch, the pig beds in its sand floor
     const cz0 = fz + base / 2;
@@ -171,20 +173,24 @@ export const ironFurnace: BuildingDef = {
     heap(b, [-16.4, 0, -0.4], 2.8, 2.1, ore);
     heap(b, [-16.8, 0, 5.4], 2.4, 1.7, flux);
     heap(b, [-13.6, 0, 9.0], 2.0, 1.2, tint(ore, 0.06));
-    for (const [x, z] of [
-      [9.0, 3.0],
-      [10.6, 3.0],
-      [12.2, 3.0],
-      [9.0, 5.0],
-      [10.6, 5.0],
-    ]) pigPile(b, x, z, 5);
+    b.loose(() => {
+      for (const [x, z] of [
+        [9.0, 3.0],
+        [10.6, 3.0],
+        [12.2, 3.0],
+        [9.0, 5.0],
+        [10.6, 5.0],
+      ]) pigPile(b, x, z, 5);
+    });
     // a wagon for the pigs
-    b.group({ at: [14.6, 0, 7.6], rotY: -0.3 }, () => {
-      b.box(1.7, 0.25, 3.6, P.oak, { at: [0, 0.85, 0] });
-      b.sym((s) => b.box(0.08, 0.45, 3.6, P.oak, { at: [s * 0.82, 1.1, 0] }));
-      b.sym((s) => b.log(0.6, 0.1, P.oakDark, { at: [s * 0.95, 0, 1.1], axis: 'x', segs: 10 }));
-      b.sym((s) => b.log(0.6, 0.1, P.oakDark, { at: [s * 0.95, 0, -1.1], axis: 'x', segs: 10 }));
-      b.box(1.2, 0.3, 2.0, P.castIron, { at: [0, 1.1, 0] });
+    b.loose(() => {
+      b.group({ at: [14.6, 0, 7.6], rotY: -0.3 }, () => {
+        b.box(1.7, 0.25, 3.6, P.oak, { at: [0, 0.85, 0] });
+        b.sym((s) => b.box(0.08, 0.45, 3.6, P.oak, { at: [s * 0.82, 1.1, 0] }));
+        b.sym((s) => b.log(0.6, 0.1, P.oakDark, { at: [s * 0.95, 0, 1.1], axis: 'x', segs: 10 }));
+        b.sym((s) => b.log(0.6, 0.1, P.oakDark, { at: [s * 0.95, 0, -1.1], axis: 'x', segs: 10 }));
+        b.box(1.2, 0.3, 2.0, P.castIron, { at: [0, 1.1, 0] });
+      });
     });
 
     // ---- a canal boat of coal moored at the quay, a plank to the bank

@@ -32,8 +32,10 @@ export const railedStupa: BuildingDef = {
     b.group({ at: [0, 0, SZ] }, () => {
       const plaster = mix(P.chunam, P.limewashOld, 0.35);
       // drum, with a moulded foot and lip
-      b.lathe([[DR + 0.25, 0], [DR + 0.25, 0.35], [DR, 0.42], [DR, DH - 0.25], [DR + 0.2, DH - 0.2], [DR + 0.2, DH], [R - 0.5, DH]], tint(P.kushanBrick, 0.03), { segs: 36 });
-      b.indoDome(R, plaster, { at: [0, DH, 0], profile: 'hemisphere', rise: RISE, segs: 30, rows: 8, finial: 'none' });
+      b.solid(() => {
+        b.lathe([[DR + 0.25, 0], [DR + 0.25, 0.35], [DR, 0.42], [DR, DH - 0.25], [DR + 0.2, DH - 0.2], [DR + 0.2, DH], [R - 0.5, DH]], tint(P.kushanBrick, 0.03), { segs: 36 });
+        b.indoDome(R, plaster, { at: [0, DH, 0], profile: 'hemisphere', rise: RISE, segs: 30, rows: 8, finial: 'none' });
+      });
       crown(b, DH + R * RISE - 0.22, 3.0, 4.2, 3, 1.75, stone);
       b.lathe([[R + 0.14, DH], [R + 0.14, DH + 0.4], [R - 0.02, DH + 0.46]], tint(P.sikriRed, 0.05), { segs: 30 });
       garlands(b, R - 0.7, DH + 3.3, 20, 0.8, 0.45, P.marigold);

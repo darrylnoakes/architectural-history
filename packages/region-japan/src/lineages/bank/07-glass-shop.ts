@@ -59,26 +59,30 @@ export const glassShop: BuildingDef = {
     b.cyl(0.24, 5.2, P.steel, { at: [wx - 1.6, 1.9, wz + 1.0], segs: 8 });
     b.cone(0.42, 0.3, P.steel, { at: [wx - 1.6, 7.1, wz + 1.0], segs: 8 });
     b.box(1.7, 0.75, 0.6, P.steel, { at: [wx + 1.7, 0.05, wz + 1.0] });
-    for (const [i, u] of [-0.6, -0.1, 0.45].entries()) b.sphere(0.14, [P.neonBlue, P.copperGreen, P.cladYellow][i], { at: [wx + 1.7 + u, 0.95, wz + 1.0], segs: 6, jitter: false });
+    b.loose(() => { for (const [i, u] of [-0.6, -0.1, 0.45].entries()) b.sphere(0.14, [P.neonBlue, P.copperGreen, P.cladYellow][i], { at: [wx + 1.7 + u, 0.95, wz + 1.0], segs: 6, jitter: false }); });
     b.figure({ at: [wx + 0.2, 0.05, wz + 2.4], color: P.norenIndigo });
-    b.beam([wx + 0.2, 1.35, wz + 2.5], [wx - 1.0, 1.15, wz + 2.8], 0.04, 0.04, P.steel);
-    b.sphere(0.15, P.windowLit, { at: [wx - 1.05, 1.15, wz + 2.8], segs: 6, jitter: false });
+    b.loose(() => {
+      b.beam([wx + 0.2, 1.35, wz + 2.5], [wx - 1.0, 1.15, wz + 2.8], 0.04, 0.04, P.steel);
+      b.sphere(0.15, P.windowLit, { at: [wx - 1.05, 1.15, wz + 2.8], segs: 6, jitter: false });
+    });
     b.lattice(1.6, 0.9, P.sugiBoard, { at: [wx, 1.5, wz - wd / 2 - 0.08], facing: '-z', preset: 'koshi' });
 
     // ---- the cafe in the strongroom
-    b.noren(1.5, 0.75, P.norenIndigo, { at: [STRONG.x, 1.6, STRONG.z + STRONG.d / 2 + 1.08], facing: '+z' });
-    b.box(0.9, 1.0, 0.06, P.black, { at: [STRONG.x + 2.3, 0.05, STRONG.z + STRONG.d / 2 + 1.3], rot: [-0.2, 0.3, 0] });
+    b.loose(() => b.noren(1.5, 0.75, P.norenIndigo, { at: [STRONG.x, 1.6, STRONG.z + STRONG.d / 2 + 1.08], facing: '+z' }));
+    b.loose(() => { b.box(0.9, 1.0, 0.06, P.black, { at: [STRONG.x + 2.3, 0.05, STRONG.z + STRONG.d / 2 + 1.3], rot: [-0.2, 0.3, 0] }); });
 
     // ---- tables, a parasol or two, a tree, a scrap of tea garden with a lantern
-    for (const [x, z] of [[1.6, -3.0], [3.9, -4.6], [0.9, -6.2]]) {
-      b.cyl(0.42, 0.05, P.hinoki, { at: [x, 0.7, z], segs: 8 });
-      b.cyl(0.05, 0.7, P.iron, { at: [x, 0, z], segs: 5 });
-      for (const a of [0.4, 2.5, 4.6]) b.box(0.36, 0.45, 0.36, P.sugiBoard, { at: [x + Math.cos(a) * 0.8, 0, z + Math.sin(a) * 0.8], rotY: a });
-    }
-    for (const [x, z] of [[1.6, -3.0], [3.9, -4.6]]) {
-      b.cyl(0.03, 2.4, P.sugiBoard, { at: [x, 0, z], segs: 5 });
-      b.cone(1.25, 0.45, P.doorRed, { at: [x, 2.1, z], segs: 10 });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[1.6, -3.0], [3.9, -4.6], [0.9, -6.2]]) {
+        b.cyl(0.42, 0.05, P.hinoki, { at: [x, 0.7, z], segs: 8 });
+        b.cyl(0.05, 0.7, P.iron, { at: [x, 0, z], segs: 5 });
+        for (const a of [0.4, 2.5, 4.6]) b.box(0.36, 0.45, 0.36, P.sugiBoard, { at: [x + Math.cos(a) * 0.8, 0, z + Math.sin(a) * 0.8], rotY: a });
+      }
+      for (const [x, z] of [[1.6, -3.0], [3.9, -4.6]]) {
+        b.cyl(0.03, 2.4, P.sugiBoard, { at: [x, 0, z], segs: 5 });
+        b.cone(1.25, 0.45, P.doorRed, { at: [x, 2.1, z], segs: 10 });
+      }
+    });
     b.box(2.6, 0.22, 2.4, P.ishigaki, { at: [7.7, 0, -2.4] });
     b.box(2.4, 0.06, 2.2, P.moss, { at: [7.7, 0.2, -2.4], jitter: false });
     b.tree(5.2, { at: [8.1, 0.2, -2.0], color: P.leaf });
@@ -91,9 +95,11 @@ export const glassShop: BuildingDef = {
       for (const x of spread(Math.max(2, Math.round((x1 - x0) / 0.8)), x0, x1)) R.box(0.05, 0.9, 0.05, x, 0, 14.3);
     }
     R.flush();
-    b.group({ at: [XR + 1.0, 0, ZF - 0.2], rotY: 0.3 }, () => {
-      b.box(0.8, 1.15, 0.06, P.black, { at: [0, 0.02, 0.12], rot: [-0.16, 0, 0] });
-      crest(b, 0.2, [0, 0.75, 0.08], '+z', P.neonBlue, P.black);
+    b.loose(() => {
+      b.group({ at: [XR + 1.0, 0, ZF - 0.2], rotY: 0.3 }, () => {
+        b.box(0.8, 1.15, 0.06, P.black, { at: [0, 0.02, 0.12], rot: [-0.16, 0, 0] });
+        crest(b, 0.2, [0, 0.75, 0.08], '+z', P.neonBlue, P.black);
+      });
     });
     const folk: [number, number, number][] = [[-6.4, 13.9, P.doorRed], [-5.9, 13.8, P.sidingBeige], [5.3, 9.6, P.cladBlue], [5.9, 9.9, P.white], [6.8, 3.0, P.cladYellow], [2.6, -2.4, P.doorGreen], [-3.0, -4.3, P.pinkWash], [-3.6, -4.2, P.totanBlue], [DOOR_X + 0.4, 14.0, P.cladGrey]];
     for (const [x, z, c] of folk) b.figure({ at: [x, 0, z], color: c, rotY: x });

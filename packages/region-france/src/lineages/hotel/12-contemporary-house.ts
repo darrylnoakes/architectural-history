@@ -103,11 +103,15 @@ export const contemporaryHouse: BuildingDef = {
     b.box(4.0, 2.2, 0.06, P.glassDark, { at: [lx, 0.15, cz1 + 0.03], mat: 'glass' });
     for (const x of [-2.0, 0, 2.0]) b.box(0.06, 2.2, 0.1, steel, { at: [lx + x, 0.15, cz1 + 0.05] });
     // thermal curtains hung inside the polycarbonate, half drawn
-    b.box(0.05, eave - 0.3, 6.0, curtain, { at: [-W + 0.15, 0.2, -5.0] });
-    b.box(4.0, eave - 0.3, 0.05, curtain, { at: [lx - 2.0, 0.2, L / 2 - 0.15] });
+    b.loose(() => {
+      b.box(0.05, eave - 0.3, 6.0, curtain, { at: [-W + 0.15, 0.2, -5.0] });
+      b.box(4.0, eave - 0.3, 0.05, curtain, { at: [lx - 2.0, 0.2, L / 2 - 0.15] });
+    });
     // a table and chairs in the winter-garden end of the left greenhouse
-    b.box(1.6, 0.75, 0.9, P.pine, { at: [lx, 0.15, 5.8] });
-    for (const s of [-1, 1]) b.box(0.45, 0.45, 0.45, P.cladRed, { at: [lx + s * 1.1, 0.15, 5.8] });
+    b.loose(() => {
+      b.box(1.6, 0.75, 0.9, P.pine, { at: [lx, 0.15, 5.8] });
+      for (const s of [-1, 1]) b.box(0.45, 0.45, 0.45, P.cladRed, { at: [lx + s * 1.1, 0.15, 5.8] });
+    });
 
     // ---- the right greenhouse: all winter garden, plants and a sliding side opened up
     const rx = W / 2;
@@ -117,7 +121,7 @@ export const contemporaryHouse: BuildingDef = {
       b.tree(h, { at: [x, 0.6, z], kind: h > 2.5 ? 'round' : 'bush', color: P.leafDark });
     }
     b.box(2.2, 0.4, 0.8, P.pine, { at: [rx + 1.5, 0.15, 1.0] });
-    b.box(2.0, 0.08, 2.0, 0xb9644a, { at: [rx - 1.0, 0.16, -1.0] });
+    b.loose(() => { b.box(2.0, 0.08, 2.0, 0xb9644a, { at: [rx - 1.0, 0.16, -1.0] }); });
 
     // ---- colliders: the core and each greenhouse's outer walls, the winter gardens walkable
     b.collider(W - 1.6, cl, { at: [lx, 0, (cz0 + cz1) / 2] });
@@ -129,7 +133,9 @@ export const contemporaryHouse: BuildingDef = {
 
     // ---- the garden: a few trees, a hedge to the street, a bicycle shed
     for (const [x, z, h] of [[-10.2, -11.0, 4.6], [10.2, -11.0, 4.4], [10.0, 11.0, 4.2]] as [number, number, number][]) b.tree(h, { at: [x, 0, z], kind: 'round' });
-    b.box(9.0, 1.2, 0.6, P.hedge, { at: [6.4, 0, 12.4] });
-    b.box(7.0, 1.2, 0.6, P.hedge, { at: [-8.3, 0, 12.4] });
+    b.lasting(() => {
+      b.box(9.0, 1.2, 0.6, P.hedge, { at: [6.4, 0, 12.4] });
+      b.box(7.0, 1.2, 0.6, P.hedge, { at: [-8.3, 0, 12.4] });
+    });
   },
 };

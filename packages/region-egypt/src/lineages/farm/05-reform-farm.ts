@@ -73,8 +73,10 @@ export const reformFarm: BuildingDef = {
     const D = new Soup();
     for (let i = 0; i < 4; i++) D.wheel(m.s * 3.6 + (i - 1.5) * 0.45, 0.42, -10.4 + i * 0.3, 0.36, 0.05, 8);
     D.box(m.s * 3.6 - 0.9, m.s * 3.6 + 0.9, 0.75, 0.87, -10.1, -9.95);
-    D.add(b, P.rust);
-    for (let i = 0; i < 3; i++) b.cyl(0.3, 0.88, i === 1 ? P.hajjBlue : P.rust, { at: m.p(6.3 + i * 0.68, 0.07, -13.2 + (i % 2) * 0.4), segs: 8, ...Q });
+    b.loose(() => D.add(b, P.rust));
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.cyl(0.3, 0.88, i === 1 ? P.hajjBlue : P.rust, { at: m.p(6.3 + i * 0.68, 0.07, -13.2 + (i % 2) * 0.4), segs: 8, ...Q });
+    });
 
     // ---- the lined canal and the diesel pump under a tin roof
     canal(b, m, 'z', [-E, E], 10.6, 1.2, 0.55, P.concreteRaw, 0.22);

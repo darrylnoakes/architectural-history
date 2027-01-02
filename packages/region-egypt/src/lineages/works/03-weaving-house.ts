@@ -81,10 +81,14 @@ export const weavingHouse: BuildingDef = {
     boxes(b, [[1.2, 0.01, (Z0 + RZ1) / 2, RX1 - X1 - 0.4, 0.05, RZ1 - Z0 - 0.6]], tint(earth, 0.03));
     const LF = new Bag(), LW = new Bag(), LD = new Bag();
     wx.forEach((x, i) => loom(b, x, -10.6, [CREAM, RED, CREAM, INDIGO][i], LF, LW, LD));
-    LF.put(b, P.oak); LW.put(b, tint(CREAM, -0.02), STILL); LD.put(b, DARK, STILL);
+    b.loose(() => {
+      LF.put(b, P.oak); LW.put(b, tint(CREAM, -0.02), STILL); LD.put(b, DARK, STILL);
+    });
     // shelves of yarn along the back wall
-    boxes(b, [[1.2, 0.9, Z0 + 0.75, 13, 0.06, 0.45], [1.2, 1.5, Z0 + 0.75, 13, 0.06, 0.45]], P.palmLog);
-    DYES.forEach((c, i) => boxes(b, [0, 1, 2].map((k) => [-4.6 + i * 2.05 + k * 0.5, k % 2 ? 1.56 : 0.96, Z0 + 0.75, 0.4, 0.3, 0.35] as Bx), c, STILL));
+    b.loose(() => {
+      boxes(b, [[1.2, 0.9, Z0 + 0.75, 13, 0.06, 0.45], [1.2, 1.5, Z0 + 0.75, 13, 0.06, 0.45]], P.palmLog);
+      DYES.forEach((c, i) => boxes(b, [0, 1, 2].map((k) => [-4.6 + i * 2.05 + k * 0.5, k % 2 ? 1.56 : 0.96, Z0 + 0.75, 0.4, 0.3, 0.35] as Bx), c, STILL));
+    });
     b.light([1.2, 0, -9.6], 4, 0xffb060);
     if (!b.cutaway) b.mudRoof(RX1 - X1 + 0.1, RZ1 - Z0, wall, { at: [(RX1 + X1) / 2, h, (RZ1 + Z0) / 2], parapet: 0.4, spacing: 0.9, only: ['+z'] });
 
@@ -102,7 +106,7 @@ export const weavingHouse: BuildingDef = {
     b.light([BX - 1.9, 0, 1], 5, 0xff9a4a); b.collider(2.4, 12.6, { at: [BX, 0, 0] });
     const PD = new Bag();
     for (const z of [-3, 1, 5]) PD.bar([BX - 0.3, 1.0, z], [BX - 1.0, 2.1, z + 0.5], 0.08);
-    PD.put(b, P.oakDark);
+    b.loose(() => PD.put(b, P.oakDark));
     // splashes on the ground in front
     DYES.slice(0, 4).forEach((c, i) => ground(b, ring(10.7, -4.2 + i * 2.6, 0.45, 0.6, 8), mix(earth, c, 0.45), 0.08));
 
@@ -117,18 +121,24 @@ export const weavingHouse: BuildingDef = {
     const post = new Bag(), rope = new Bag();
     for (const z of [2.2, 5.0]) for (const x of [-5.4, 0.4, 6.2]) post.bar([x, 0, z], [x, 2.15, z], 0.12);
     for (const z of [2.2, 5.0]) for (const x of [-5.4, 0.4]) rope.bar([x, 2.05, z], [x + 2.9, 1.9, z], 0.04).bar([x + 2.9, 1.9, z], [x + 5.8, 2.05, z], 0.04);
-    post.put(b, P.palmLog); rope.put(b, P.reedMat);
-    for (let c = 0; c < 6; c++) {
-      const S = new Bag();
-      for (let i = 0; i < 21; i++) if ((i * 7 + Math.floor(i / 4)) % 6 === c) S.box(-4.9 + i * 0.52, 1.0 + 0.07 * Math.sin(i * 2), 2.2, 0.27, 0.95, 0.13);
-      S.put(b, DYES[c], STILL);
-    }
+    b.loose(() => {
+      post.put(b, P.palmLog); rope.put(b, P.reedMat);
+    });
+    b.loose(() => {
+      for (let c = 0; c < 6; c++) {
+        const S = new Bag();
+        for (let i = 0; i < 21; i++) if ((i * 7 + Math.floor(i / 4)) % 6 === c) S.box(-4.9 + i * 0.52, 1.0 + 0.07 * Math.sin(i * 2), 2.2, 0.27, 0.95, 0.13);
+        S.put(b, DYES[c], STILL);
+      }
+    });
     const cloth: [number, number, number, number][] = [[-3.6, 1.7, CREAM, PURPLE], [-1.3, 1.5, CREAM, RED], [2.0, 1.9, RED, WELD], [4.5, 1.6, CREAM, INDIGO]];
-    for (const [x, w, c, d] of cloth) {
-      b.box(w, 1.45, 0.05, c, { at: [x, 0.52, 5.0], ...STILL });
-      boxes(b, [[x, 0.62, 5.0, w + 0.01, 0.12, 0.08], [x - w * 0.38, 0.8, 5.0, 0.13, 1.16, 0.08], [x + w * 0.38, 0.8, 5.0, 0.13, 1.16, 0.08]], d, STILL);
-      for (const f of ['+z', '-z'] as const) b.panel(w * 0.32, 0, d, { at: [x, 1.05, 5.0 + (f === '+z' ? 0.02 : -0.02)], facing: f, shape: 'circle', depth: 0.03, ...STILL });
-    }
+    b.loose(() => {
+      for (const [x, w, c, d] of cloth) {
+        b.box(w, 1.45, 0.05, c, { at: [x, 0.52, 5.0], ...STILL });
+        boxes(b, [[x, 0.62, 5.0, w + 0.01, 0.12, 0.08], [x - w * 0.38, 0.8, 5.0, 0.13, 1.16, 0.08], [x + w * 0.38, 0.8, 5.0, 0.13, 1.16, 0.08]], d, STILL);
+        for (const f of ['+z', '-z'] as const) b.panel(w * 0.32, 0, d, { at: [x, 1.05, 5.0 + (f === '+z' ? 0.02 : -0.02)], facing: f, shape: 'circle', depth: 0.03, ...STILL });
+      }
+    });
 
     // ---- well, jars, fleeces, flax, a donkey with bales
     wellHead(b, -1.6, -3.4, 0.75, 0.55, mix(P.silsilaSandstone, wall, 0.4));
@@ -137,7 +147,7 @@ export const weavingHouse: BuildingDef = {
     heap(b, -13.8, 3.2, 1.3, 0.75, CREAM); heap(b, -13.4, 5.8, 0.9, 0.5, 0x7a6350);
     const fx = new Bag();
     for (let i = 0; i < 7; i++) fx.turn(-14.6 + (i % 4) * 0.75, 9.4 + Math.floor(i / 4) * 0.8, [[0.34, 0.03], [0.14, 0.6], [0.3, 1.25], [0, 1.2]], 6);
-    fx.put(b, P.wheatStubble);
+    b.loose(() => fx.put(b, P.wheatStubble));
     donkey(b, [-3.4, 0.04, 10.4], 1.3, { panniers: CREAM, saddle: RED });
     datePalm(b, 7.6, [13.8, 0, 11.8], { seed: 4 });
   },

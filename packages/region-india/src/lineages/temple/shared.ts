@@ -210,9 +210,11 @@ export function clustered(b: Builder, w: number, H: number, color: number, at: V
 
 /** A small oil lamp: a clay dish with a flame, and its little pool of light. */
 export function oilLamp(b: Builder, at: V, r = 1.8, ground = 0) {
-  b.cyl(0.05, 0.04, P.terracotta, { at, rTop: 0.09, segs: 5, jitter: false });
-  b.cone(0.035, 0.12, P.windowLit, { at: [at[0], at[1] + 0.04, at[2]], segs: 4, jitter: false });
-  b.light([at[0], ground + 0.02, at[2]], r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.05, 0.04, P.terracotta, { at, rTop: 0.09, segs: 5, jitter: false });
+    b.cone(0.035, 0.12, P.windowLit, { at: [at[0], at[1] + 0.04, at[2]], segs: 4, jitter: false });
+    b.light([at[0], ground + 0.02, at[2]], r, 0xffa850);
+  });
 }
 
 /** A wall round a w × d yard with an opening in the front, `gate` wide at x = `gx`. `at` is the yard's centre. */
@@ -244,22 +246,26 @@ export function well(b: Builder, at: V, color: number, r = 0.9) {
 
 /** A pipal: a pale fluted trunk that forks low, and an open, spreading, light green crown. */
 export function pipal(b: Builder, h: number, at: V) {
-  b.group({ at }, () => {
-    const bark = mix(P.bark, P.oakSilver, 0.45);
-    b.cyl(h * 0.075, h * 0.3, bark, { rTop: h * 0.045, segs: 7 });
-    for (const [a, r, y] of [[0.4, 0.26, 0.6], [2.3, 0.28, 0.56], [4.1, 0.25, 0.62], [5.4, 0.2, 0.72]] as V[]) b.beam([0, h * 0.24, 0], [Math.sin(a) * h * r, h * y, Math.cos(a) * h * r], h * 0.035, h * 0.035, bark);
-    const leaf = mix(P.leaf, P.wheatGreen, 0.4);
-    for (const [x, y, z, r, k] of [[0.24, 0.62, 0.22, 0.2, 0], [-0.25, 0.6, 0.18, 0.21, 0.02], [0.2, 0.66, -0.24, 0.2, -0.02], [-0.22, 0.68, -0.2, 0.19, 0.01], [0, 0.82, 0, 0.23, 0.03], [0.02, 0.6, 0.02, 0.22, -0.05]] as [number, number, number, number, number][])
-      b.blob(h * r, tint(leaf, k), { at: [x * h, y * h, z * h], stretch: [1.1, 0.72, 1.1] });
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      const bark = mix(P.bark, P.oakSilver, 0.45);
+      b.cyl(h * 0.075, h * 0.3, bark, { rTop: h * 0.045, segs: 7 });
+      for (const [a, r, y] of [[0.4, 0.26, 0.6], [2.3, 0.28, 0.56], [4.1, 0.25, 0.62], [5.4, 0.2, 0.72]] as V[]) b.beam([0, h * 0.24, 0], [Math.sin(a) * h * r, h * y, Math.cos(a) * h * r], h * 0.035, h * 0.035, bark);
+      const leaf = mix(P.leaf, P.wheatGreen, 0.4);
+      for (const [x, y, z, r, k] of [[0.24, 0.62, 0.22, 0.2, 0], [-0.25, 0.6, 0.18, 0.21, 0.02], [0.2, 0.66, -0.24, 0.2, -0.02], [-0.22, 0.68, -0.2, 0.19, 0.01], [0, 0.82, 0, 0.23, 0.03], [0.02, 0.6, 0.02, 0.22, -0.05]] as [number, number, number, number, number][])
+        b.blob(h * r, tint(leaf, k), { at: [x * h, y * h, z * h], stretch: [1.1, 0.72, 1.1] });
+    });
   });
 }
 
 /** A plain standing stone with a cloth tied round it and a red mark: no figure is drawn. */
 export function standingStone(b: Builder, h: number, at: V, color: number, cloth?: number, rotY = 0) {
-  b.group({ at, rotY }, () => {
-    b.box(h * 0.46, h * 0.07, h * 0.36, tint(color, -0.04));
-    b.extrude([[-h * 0.17, 0], [h * 0.17, 0], [h * 0.2, h * 0.5], [h * 0.17, h * 0.72], [h * 0.09, h * 0.82], [h * 0.09, h * 0.93], [0, h], [-h * 0.09, h * 0.93], [-h * 0.09, h * 0.82], [-h * 0.17, h * 0.72], [-h * 0.2, h * 0.5]], h * 0.2, color, { at: [0, h * 0.07, 0] });
-    if (cloth !== undefined) b.box(h * 0.42, h * 0.2, h * 0.25, cloth, { at: [0, h * 0.34, 0] });
+  return b.lasting(() => {
+    b.group({ at, rotY }, () => {
+      b.box(h * 0.46, h * 0.07, h * 0.36, tint(color, -0.04));
+      b.extrude([[-h * 0.17, 0], [h * 0.17, 0], [h * 0.2, h * 0.5], [h * 0.17, h * 0.72], [h * 0.09, h * 0.82], [h * 0.09, h * 0.93], [0, h], [-h * 0.09, h * 0.93], [-h * 0.09, h * 0.82], [-h * 0.17, h * 0.72], [-h * 0.2, h * 0.5]], h * 0.2, color, { at: [0, h * 0.07, 0] });
+      if (cloth !== undefined) b.loose(() => b.box(h * 0.42, h * 0.2, h * 0.25, cloth, { at: [0, h * 0.34, 0] }));
+    });
   });
 }
 

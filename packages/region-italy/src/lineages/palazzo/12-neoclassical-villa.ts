@@ -102,7 +102,7 @@ export const neoclassicalVilla: BuildingDef = {
     for (const [x, z] of [[10.5, -5.5], [10.5, -3.5], [-10.8, 10.5], [10.6, 10.6]]) b.tree(7, { kind: 'cypress', at: [x, 0, z] });
     b.tree(6, { kind: 'round', at: [-1.0, 0, -10.8], color: P.leafDark });
     b.tree(5, { kind: 'olive', at: [4.0, 0, -10.0] });
-    for (const [x, z] of [[-6.5, 9.5], [6.6, 9.6], [-0.5, -5.6]]) b.blob(0.8, P.hedge, { at: [x, 0.5, z], stretch: [1.2, 0.8, 1] });
+    b.lasting(() => { for (const [x, z] of [[-6.5, 9.5], [6.6, 9.6], [-0.5, -5.6]]) b.blob(0.8, P.hedge, { at: [x, 0.5, z], stretch: [1.2, 0.8, 1] }); });
     // gate piers on the road
     b.sym((s) => {
       b.box(0.8, 2.4, 0.8, trav, { at: [s * 4.2, 0, 12.2] });

@@ -123,9 +123,11 @@ export const mughalGate: BuildingDef = {
       scales(b, [1.2, 0.84, 0.3], 0.2);
       sacks(b, [-0.6, 0.84, -0.9], 5);
       for (const x of [-2.2, 0.1]) for (const z of [-1.3, 1.3]) b.box(0.08, 2.3, 0.08, P.oakDark, { at: [x, 0.84, z], ...NJ });
-      b.box(2.7, 0.06, 3.1, P.saffron, { at: [-1.05, 3.12, 0], rot: [0.06, 0, 0], ...NJ });
-      b.box(1.5, 0.14, 1.1, P.sindoor, { at: [-1.3, 0.84, 0.5], ...NJ }); // the clerk's rug and writing desk
-      b.box(0.55, 0.3, 0.4, P.oakDark, { at: [-1.2, 0.98, 0.5], ...NJ });
+      b.loose(() => {
+        b.box(2.7, 0.06, 3.1, P.saffron, { at: [-1.05, 3.12, 0], rot: [0.06, 0, 0], ...NJ });
+        b.box(1.5, 0.14, 1.1, P.sindoor, { at: [-1.3, 0.84, 0.5], ...NJ }); // the clerk's rug and writing desk
+        b.box(0.55, 0.3, 0.4, P.oakDark, { at: [-1.2, 0.98, 0.5], ...NJ });
+      });
     });
     neem(b, 9, [-13.6, 0, -8.6]);
 

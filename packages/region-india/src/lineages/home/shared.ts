@@ -226,34 +226,42 @@ export function battered(b: Builder, w: number, h: number, d: number, inset: num
 
 /** A round pot standing on `at`: about 45 triangles. */
 export function pot(b: Builder, at: Vec3, r: number, color: number): void {
-  b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.6, r * 1.7]], color, { at, segs: 7, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.6, r * 1.7]], color, { at, segs: 7, ...Q });
+  });
 }
 
 /** A row of round dung cakes drying on a wall. */
 export function dungCakes(b: Builder, n: number, rows: number, at: Vec3, facing: Facing): void {
-  const r: Rect[] = [];
-  for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) r.push([(i - (n - 1) / 2) * 0.27 + (j % 2) * 0.1, j * 0.26, 0.2, 0.2]);
-  flats(b, r, 0x6b5a3e, at, facing, 0.04);
+  return b.loose(() => {
+    const r: Rect[] = [];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) r.push([(i - (n - 1) / 2) * 0.27 + (j % 2) * 0.1, j * 0.26, 0.2, 0.2]);
+    flats(b, r, 0x6b5a3e, at, facing, 0.04);
+  });
 }
 
 /** A small stack of firewood or canes lying along local X. */
 export function firewood(b: Builder, at: Vec3, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    for (const [z, y] of [[-0.2, 0], [0.05, 0], [0.3, 0], [-0.08, 0.2], [0.18, 0.2]]) b.log(0.1, 1.3, P.bark, { at: [0, y, z], segs: 4 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const [z, y] of [[-0.2, 0], [0.05, 0], [0.3, 0], [-0.08, 0.2], [0.18, 0.2]]) b.log(0.1, 1.3, P.bark, { at: [0, y, z], segs: 4 });
+    });
   });
 }
 
 /** Washing on a line between two points: long cloths, as a length of sari or dhoti hangs. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, key: string, n = 3): void {
-  b.beam(p0, p1, 0.02, 0.02, P.oakDark, Q);
-  const cols = [P.saffron, P.white, P.distemperBlue, P.sindoor, P.marigold, P.distemperPink, P.white];
-  const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
-  const k = Math.floor(trait(b, key) * 7);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.7) / (n + 0.4);
-    const h = 0.75 + ((i + k) % 3) * 0.3;
-    b.box(0.03, h, i % 2 ? 0.95 : 0.6, cols[(k + i * 2) % 7], { at: [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - h, p0[2] + (p1[2] - p0[2]) * t], rotY: yaw, ...Q });
-  }
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.oakDark, Q);
+    const cols = [P.saffron, P.white, P.distemperBlue, P.sindoor, P.marigold, P.distemperPink, P.white];
+    const yaw = Math.atan2(p1[0] - p0[0], p1[2] - p0[2]);
+    const k = Math.floor(trait(b, key) * 7);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.7) / (n + 0.4);
+      const h = 0.75 + ((i + k) % 3) * 0.3;
+      b.box(0.03, h, i % 2 ? 0.95 : 0.6, cols[(k + i * 2) % 7], { at: [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - h, p0[2] + (p1[2] - p0[2]) * t], rotY: yaw, ...Q });
+    }
+  });
 }
 
 /** The black plastic roof tank at a third of the cost of the kit's (`roofTank`), for houses repeated by the dozen. */
@@ -271,25 +279,29 @@ export function wire(b: Builder, p0: Vec3, p1: Vec3, sag = 0.4, t = 0.03): void 
 
 /** A scooter (or motor cycle), 1.7 m long, nose toward local +Z. */
 export function scooter(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    for (const z of [-0.55, 0.6]) b.log(0.24, 0.1, 0x1d1d1f, { at: [0, 0, z], segs: 7, ...Q });
-    b.box(0.34, 0.42, 0.75, color, { at: [0, 0.35, -0.42], ...Q });
-    b.box(0.26, 0.12, 0.8, P.black, { at: [0, 0.77, -0.38], ...Q });
-    b.box(0.3, 0.08, 0.5, color, { at: [0, 0.27, 0.18], ...Q });
-    b.box(0.36, 0.7, 0.1, color, { at: [0, 0.3, 0.48], ...Q });
-    b.box(0.62, 0.05, 0.05, P.black, { at: [0, 1.02, 0.42], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const z of [-0.55, 0.6]) b.log(0.24, 0.1, 0x1d1d1f, { at: [0, 0, z], segs: 7, ...Q });
+      b.box(0.34, 0.42, 0.75, color, { at: [0, 0.35, -0.42], ...Q });
+      b.box(0.26, 0.12, 0.8, P.black, { at: [0, 0.77, -0.38], ...Q });
+      b.box(0.3, 0.08, 0.5, color, { at: [0, 0.27, 0.18], ...Q });
+      b.box(0.36, 0.7, 0.1, color, { at: [0, 0.3, 0.48], ...Q });
+      b.box(0.62, 0.05, 0.05, P.black, { at: [0, 1.02, 0.42], ...Q });
+    });
   });
 }
 
 /** An upright bicycle, nose toward local +X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, 0], axis: 'z', segs: 8, ...Q });
-    b.beam([-0.55, 0.33, 0], [0.1, 0.85, 0], 0.04, 0.04, P.black, Q);
-    b.beam([-0.15, 0.85, 0], [0.55, 0.33, 0], 0.04, 0.04, P.black, Q);
-    b.beam([0.55, 0.33, 0], [0.42, 1.0, 0], 0.04, 0.04, P.black, Q);
-    b.box(0.05, 0.05, 0.5, P.black, { at: [0.4, 1.0, 0], ...Q });
-    b.box(0.25, 0.08, 0.14, P.oakDark, { at: [-0.2, 0.9, 0], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, 0], axis: 'z', segs: 8, ...Q });
+      b.beam([-0.55, 0.33, 0], [0.1, 0.85, 0], 0.04, 0.04, P.black, Q);
+      b.beam([-0.15, 0.85, 0], [0.55, 0.33, 0], 0.04, 0.04, P.black, Q);
+      b.beam([0.55, 0.33, 0], [0.42, 1.0, 0], 0.04, 0.04, P.black, Q);
+      b.box(0.05, 0.05, 0.5, P.black, { at: [0.4, 1.0, 0], ...Q });
+      b.box(0.25, 0.08, 0.14, P.oakDark, { at: [-0.2, 0.9, 0], ...Q });
+    });
   });
 }
 
@@ -297,15 +309,17 @@ export function bicycle(b: Builder, at: Vec3, rotY: number): void {
 export function tulsi(b: Builder, at: Vec3): void {
   b.box(0.6, 0.75, 0.6, P.limewash, { at, ...Q });
   b.box(0.74, 0.1, 0.74, P.sindoor, { at: [at[0], at[1] + 0.75, at[2]], ...Q });
-  b.blob(0.3, P.leafDark, { at: [at[0], at[1] + 1.1, at[2]], detail: 0, ...Q });
+  b.lasting(() => b.blob(0.3, P.leafDark, { at: [at[0], at[1] + 1.1, at[2]], detail: 0, ...Q }));
 }
 
 /** An oil lamp burning in a wall niche. */
 export function nicheLamp(b: Builder, at: Vec3, facing: Facing): void {
   opening(b, 0.26, 0.36, 'four', SHADE, at, facing, 0.02);
-  flats(b, [[0, 0.05, 0.07, 0.1]], P.windowLit, at, facing, 0.04);
-  const a = facingAngle(facing);
-  b.light([at[0] + Math.sin(a) * 0.6, 0, at[2] + Math.cos(a) * 0.6], 1.8, 0xff9a48);
+  b.loose(() => {
+    flats(b, [[0, 0.05, 0.07, 0.1]], P.windowLit, at, facing, 0.04);
+    const a = facingAngle(facing);
+    b.light([at[0] + Math.sin(a) * 0.6, 0, at[2] + Math.cos(a) * 0.6], 1.8, 0xff9a48);
+  });
 }
 
 // ---------------------------------------------------------------- the brick house round a court, 1640 onward

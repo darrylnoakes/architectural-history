@@ -100,8 +100,8 @@ export const canalArcade: BuildingDef = {
         // open for business: a counter, goods behind, the boards stacked against the post
         b.box(w - 0.3, gF - 0.25, 0.1, tint(wood, -0.2), { at: [xc, 0.15, ZF - 3.0] });
         b.box(w - 1.6, 0.9, 0.55, tint(wood, 0.1), { at: [xc + 0.3, 0.15, ZF - 0.9] });
-        for (let k = 0; k < 3; k++) b.box(w - 1.0, 0.14, 0.35, b.pick([P.doorBlue, P.cream, P.sand, P.ochreWash, P.leafDark]), { at: [xc, 0.6 + k * 0.55, ZF - 2.8] });
-        b.box(0.5, gF - 0.5, 0.12, tint(wood, 0.12), { at: [x0 + 0.5, 0.15, ZF - 0.5], rot: [0.06, 0, 0] });
+        b.loose(() => { for (let k = 0; k < 3; k++) b.box(w - 1.0, 0.14, 0.35, b.pick([P.doorBlue, P.cream, P.sand, P.ochreWash, P.leafDark]), { at: [xc, 0.6 + k * 0.55, ZF - 2.8] }); });
+        b.loose(() => { b.box(0.5, gF - 0.5, 0.12, tint(wood, 0.12), { at: [x0 + 0.5, 0.15, ZF - 0.5], rot: [0.06, 0, 0] }); });
         basket(b, [xc - 0.6, 1.05, ZF - 0.9], b.pick([P.crop, P.leaf, P.sand]), 0.22);
         jar(b, [x1 - 0.6, 0, ZF + 0.5], 0.8, P.greyBrickDark);
       }

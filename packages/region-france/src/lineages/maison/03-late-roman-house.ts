@@ -108,14 +108,16 @@ export const lateRomanHouse: BuildingDef = {
     for (const y of [0.6, 1.4]) b.box(5.62, 0.18, 0.72, P.brickOrange, { at: [ox, y, -7.9], jitter: false });
     b.box(1.6, 0.9, 0.72, rubble, { at: [ox - 1.6, 2.4, -7.9] });
     b.box(1.2, 0.45, 0.72, rubble, { at: [ox + 1.2, 2.4, -7.9] });
-    b.blob(0.5, P.leafDark, { at: [ox + 2.4, 2.4, -7.7], detail: 0 });
+    b.lasting(() => { b.blob(0.5, P.leafDark, { at: [ox + 2.4, 2.4, -7.7], detail: 0 }); });
     hurdle(b, -6.7, -8.6, 0.9, -8.6);
     hurdle(b, -6.7, -8.6, -6.7, zB);
     hurdle(b, 6.7, -7.5, 6.7, 8.6);
     hurdle(b, 3.1, 8.6, 6.7, 8.6);
     vegBed(b, -3.6, -5.2, 5.2, 3.6, { rows: 6 });
     vegBed(b, 3.8, -4.6, 3.6, 3.0, { rows: 4, color: P.leafDark });
-    b.box(1.8, 0.5, 1.4, tint(P.soil, 0.1), { at: [4.9, 0, -1.6] }); // dung heap
+    b.loose(() => {
+      b.box(1.8, 0.5, 1.4, tint(P.soil, 0.1), { at: [4.9, 0, -1.6] }); // dung heap
+    });
     // the well of the Roman yard came through the raids and is still in use
     well(b, [4.3, 0, 0.6], P.limestone, { frame: 'wood' });
     b.tree(b.range(3.6, 4.4), { at: [-0.6, 0, -7.4], kind: 'round', color: P.leaf });

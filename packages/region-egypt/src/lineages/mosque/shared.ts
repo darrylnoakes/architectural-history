@@ -157,20 +157,24 @@ export function rim(b: Builder, x0: number, x1: number, z0: number, z1: number, 
 
 /** A wooden pulpit against the prayer wall, its stair rising towards -Z. `plain` is a few steps and a seat. */
 export function pulpit(b: Builder, at: Vec3, color: number, plain = false): void {
-  b.group({ at }, () => {
-    b.stairs(0.8, plain ? 1.1 : 1.9, plain ? 1.2 : 2.3, plain ? 3 : 6, color, { at: [0, 0, plain ? 0.9 : 1.6] });
-    b.box(0.8, plain ? 1.1 : 1.9, 0.6, color, { at: [0, 0, 0] });
-    if (plain) return void b.box(0.8, 0.7, 0.1, color, { at: [0, 1.1, -0.25] });
-    for (const x of [-0.36, 0.36]) for (const z of [-0.26, 0.26]) b.box(0.08, 1.5, 0.08, color, { at: [x, 1.9, z] });
-    b.box(0.95, 0.15, 0.8, color, { at: [0, 3.4, 0] });
-    b.pyramid(0.8, 0.7, 0.6, color, { at: [0, 3.55, 0] });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.stairs(0.8, plain ? 1.1 : 1.9, plain ? 1.2 : 2.3, plain ? 3 : 6, color, { at: [0, 0, plain ? 0.9 : 1.6] });
+      b.box(0.8, plain ? 1.1 : 1.9, 0.6, color, { at: [0, 0, 0] });
+      if (plain) return void b.box(0.8, 0.7, 0.1, color, { at: [0, 1.1, -0.25] });
+      for (const x of [-0.36, 0.36]) for (const z of [-0.26, 0.26]) b.box(0.08, 1.5, 0.08, color, { at: [x, 1.9, z] });
+      b.box(0.95, 0.15, 0.8, color, { at: [0, 3.4, 0] });
+      b.pyramid(0.8, 0.7, 0.6, color, { at: [0, 3.55, 0] });
+    });
   });
 }
 
 /** A hanging glass lamp and its light on the floor. */
 export function hangingLamp(b: Builder, at: Vec3, r = 3.4, color = 0xffb066): void {
-  b.box(0.16, 0.24, 0.16, P.windowLit, { at, ...STILL });
-  b.light([at[0], 0.1, at[2]], r, color);
+  return b.loose(() => {
+    b.box(0.16, 0.24, 0.16, P.windowLit, { at, ...STILL });
+    b.light([at[0], 0.1, at[2]], r, color);
+  });
 }
 
 /** A pointed dome with round-backed ribs, r at the foot and h high: 20 triangles a rib. */
@@ -356,7 +360,7 @@ export function backTomb(b: Builder): void {
 export function fridayCore(b: Builder, o: { concrete?: boolean } = {}): void {
   const { X, Q, HF, CF, FZ, G, ROOF } = F, roofC = P.mudPlasterNile;
   slab(b, -X, X, Q, FZ, 0, 0.06, tint(P.thebanLimestone, -0.05));
-  slab(b, -X + 0.6, X - 0.6, Q + 0.6, HF - 0.3, 0.06, 0.1, P.reedMat);
+  b.loose(() => slab(b, -X + 0.6, X - 0.6, Q + 0.6, HF - 0.3, 0.06, 0.1, P.reedMat));
   const p = (2 * X) / 7;
   const row = { spring: SPRING, rise: 1.45, top: ROOF };
   // the hall: a front of seven keel arches and three rows behind it
@@ -411,8 +415,10 @@ export function tombChamber(b: Builder): void {
   slab(b, x - 0.65, x + 0.65, z + e - t, z + e, 2.2, h, c);
   slab(b, x - e + t, x + e - t, z - e + t, z + e - t, 0, 0.08, P.thebanLimestone);
   // the marker over the grave lies at right angles to the direction of prayer
-  b.box(2.5, 1.0, 1.25, P.islamicGreen, { at: [x, 0.08, z] });
-  b.box(2.2, 0.35, 0.6, tint(P.islamicGreen, 0.06), { at: [x, 1.08, z] });
-  b.box(2.56, 0.16, 1.3, P.reliefYellow, { at: [x, 0.62, z] });
+  b.loose(() => {
+    b.box(2.5, 1.0, 1.25, P.islamicGreen, { at: [x, 0.08, z] });
+    b.box(2.2, 0.35, 0.6, tint(P.islamicGreen, 0.06), { at: [x, 1.08, z] });
+    b.box(2.56, 0.16, 1.3, P.reliefYellow, { at: [x, 0.62, z] });
+  });
   flat(b, [arched(x, 0.1, 1.1, 2.2, 'round')], tint(P.limewashNile, -0.14), { at: [0, 0, z - e + t] });
 }

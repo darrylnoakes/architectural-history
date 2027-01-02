@@ -46,7 +46,9 @@ export const treeShrine: BuildingDef = {
     standingStone(b, 2.7, [-1.2, 0.22, CZ + 3.55], P.mathuraSpotted, P.marigold);
     b.box(1.7, 0.16, 0.8, P.sandstone, { at: [-1.2, 0.5, CZ + 4.7] });
     b.sym((s) => b.box(0.2, 0.5, 0.6, P.sandstoneRed, { at: [-1.2 + s * 0.55, 0, CZ + 4.7] }));
-    for (const [x, c] of [[-1.7, P.marigold], [-1.25, P.saffron], [-0.8, P.sindoor]] as [number, number][]) b.blob(0.13, c, { at: [x, 0.72, CZ + 4.7], detail: 0, stretch: [1.2, 0.6, 1] });
+    b.loose(() => {
+      for (const [x, c] of [[-1.7, P.marigold], [-1.25, P.saffron], [-0.8, P.sindoor]] as [number, number][]) b.blob(0.13, c, { at: [x, 0.72, CZ + 4.7], detail: 0, stretch: [1.2, 0.6, 1] });
+    });
     for (const x of [-1.95, -0.45]) oilLamp(b, [x, 0.66, CZ + 4.95], 1.8);
     for (const [x, z] of [[2.2, 2.3], [-2.4, 2.3], [2.4, -1.5]] as [number, number][]) oilLamp(b, [x, 0.95, CZ + z], 1.6);
 
@@ -57,14 +59,16 @@ export const treeShrine: BuildingDef = {
     for (let i = 1; i + 1 < pond.length; i++) W.tri([pond[0][0], -0.55, pond[0][1]], [pond[i][0], -0.55, pond[i][1]], [pond[i + 1][0], -0.55, pond[i + 1][1]]);
     W.put(b, mix(P.water, P.algaeGreen, 0.3), { mat: 'glass', jitter: false });
     // lotus leaves
-    for (const [x, z, r] of [[-10.6, 8.2, 0.4], [-9.7, 9.1, 0.32], [-10.9, 9.6, 0.36], [-7.4, 13.2, 0.4], [-8.2, 12.5, 0.3]] as [number, number, number][]) b.cyl(r, 0.03, P.leafDark, { at: [x, -0.55, z], segs: 7 });
+    b.lasting(() => {
+      for (const [x, z, r] of [[-10.6, 8.2, 0.4], [-9.7, 9.1, 0.32], [-10.9, 9.6, 0.36], [-7.4, 13.2, 0.4], [-8.2, 12.5, 0.3]] as [number, number, number][]) b.cyl(r, 0.03, P.leafDark, { at: [x, -0.55, z], segs: 7 });
+    });
     // the serpent stone at its edge: a slab with a spread hood and a coil below
     b.group({ at: [-6.2, 0, 4.2], rotY: 0.25 }, () => {
       b.box(1.3, 0.25, 0.9, tint(brick, -0.02));
       b.extrude([[-0.26, 0], [0.26, 0], [0.22, 0.5], [0.5, 0.95], [0.46, 1.25], [0.24, 1.45], [0, 1.52], [-0.24, 1.45], [-0.46, 1.25], [-0.5, 0.95], [-0.22, 0.5]], 0.16, P.mathuraSpotted, { at: [0, 0.25, 0] });
       b.cyl(0.36, 0.2, tint(P.mathuraSpotted, -0.04), { at: [0, 0.25, 0.1], segs: 9 });
       b.cyl(0.26, 0.16, P.mathuraSpotted, { at: [0, 0.45, 0.1], segs: 9 });
-      b.box(0.5, 0.05, 0.3, P.marigold, { at: [0, 0.25, 0.42] });
+      b.loose(() => b.box(0.5, 0.05, 0.3, P.marigold, { at: [0, 0.25, 0.42] }));
       oilLamp(b, [0.5, 0.25, 0.35], 1.4);
     });
 
@@ -72,8 +76,10 @@ export const treeShrine: BuildingDef = {
     templeFlag(b, 6.6, [-4.0, 0, CZ + 5.2], { color: P.sindoor, rotY: 0.3 });
     datePalm(b, 8.5, [-12.6, 0, 2.2]);
     datePalm(b, 7, [11.2, 0, 9], { seed: 5 });
-    b.blob(1.1, P.leafDark, { at: [10.4, 0.5, -15], stretch: [1.4, 0.7, 1.1] });
-    b.blob(0.9, P.leaf, { at: [-10.8, 0.4, -14], stretch: [1.2, 0.8, 1.2] });
+    b.lasting(() => {
+      b.blob(1.1, P.leafDark, { at: [10.4, 0.5, -15], stretch: [1.4, 0.7, 1.1] });
+      b.blob(0.9, P.leaf, { at: [-10.8, 0.4, -14], stretch: [1.2, 0.8, 1.2] });
+    });
 
     // the fence, last, because it is what changes
     const stone = b.since(-20);

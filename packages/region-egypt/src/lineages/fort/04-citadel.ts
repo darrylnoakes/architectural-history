@@ -53,8 +53,8 @@ function build(b: Builder) {
   for (const x of [-2.4, 2.4]) for (const z of [-1.6, 1.6]) b.box(0.22, 2.5, 0.22, P.mashrabiyaWood, { at: [x, gh, gz + z] });
   b.pyramid(5.6, 4, 1, P.mashrabiyaWood, { at: [0, gh + 2.5, gz], overhang: 0.35 });
   for (const x of [-1.5, -0.5, 0.5, 1.5]) {
-    b.lathe([[0.15, 0], [0.4, 0.35], [0.45, 0.6]], P.bronze, { at: [x, gh, gz + 0.7], segs: 8 });
-    b.cyl(0.45, 0.05, P.linenSail, { at: [x, gh + 0.6, gz + 0.7], segs: 8 });
+    b.loose(() => b.lathe([[0.15, 0], [0.4, 0.35], [0.45, 0.6]], P.bronze, { at: [x, gh, gz + 0.7], segs: 8 }));
+    b.loose(() => b.cyl(0.45, 0.05, P.linenSail, { at: [x, gh + 0.6, gz + 0.7], segs: 8 }));
   }
 
   // ---- the audience hall: a loggia to the court, a high middle room under a wooden dome
@@ -99,7 +99,7 @@ function build(b: Builder) {
   st.add(b, brick);
   b.box(4.9, 0.35, 14.3, tint(plaster, -0.03), { at: [sx + 2.4, y1, 4.4] });
   b.box(0.8, 0.8, 12.8, P.mudPlasterNile, { at: [sx + 0.6, 0, 4.4] });
-  b.box(0.5, 0.1, 12.4, P.wheatRipe, { at: [sx + 0.6, 0.78, 4.4] });
+  b.loose(() => b.box(0.5, 0.1, 12.4, P.wheatRipe, { at: [sx + 0.6, 0.78, 4.4] }));
   for (const [i, c] of [0x6b4630, 0xb7aa98].entries()) horse(b, [sx + 2.4, 0, -1.2 + i * 8.4], -Math.PI / 2, c);
   horse(b, [-8.8, 0, 9.2], 0.5, 0x8a6a4a);
   horse(b, [-6.6, 0, 8.4], 0.2, 0x3f2c22);
@@ -110,7 +110,9 @@ function build(b: Builder) {
   clutter(b, [X - T - 2, 3.02, 11], 1.5);
   oven(b, [13.6, 0, 7.2], -0.6, 0.8);
   waterJars(b, [14.2, 0, 14.6], -Math.PI / 2, { kind: 'zir', n: 3, roof: true });
-  for (let i = 0; i < 5; i++) b.box(0.9, 0.5, 0.6, P.linenSail, { at: [14.6 + (i % 2) * 0.15, Math.floor(i / 2) * 0.5, -2.5 + (i % 3) * 0.9], rotY: 0.1 * i });
+  b.loose(() => {
+    for (let i = 0; i < 5; i++) b.box(0.9, 0.5, 0.6, P.linenSail, { at: [14.6 + (i % 2) * 0.15, Math.floor(i / 2) * 0.5, -2.5 + (i % 3) * 0.9], rotY: 0.1 * i });
+  });
 
   // ---- the prison: a pit with a grating, and the guard's room over against the gate
   block(b, 4.6, 3, 4, brick, { at: [8.2, 0, CZ + Z - T - 2.1], rotY: Math.PI, doors: [0.8] });
@@ -129,8 +131,8 @@ function build(b: Builder) {
   donkey(b, [10.6, 0, 1.4], -1.2, { panniers: true });
   // the emir's banners, plain yellow
   b.sym((s) => {
-    b.cyl(0.05, 3.6, P.cedarMast, { at: [s * 4, gh, gz + 3.1], segs: 5 });
-    b.box(1.2, 0.8, 0.04, P.doorYellow, { at: [s * 4 + 0.65, gh + 2.7, gz + 3.1] });
+    b.loose(() => b.cyl(0.05, 3.6, P.cedarMast, { at: [s * 4, gh, gz + 3.1], segs: 5 }));
+    b.loose(() => b.box(1.2, 0.8, 0.04, P.doorYellow, { at: [s * 4 + 0.65, gh + 2.7, gz + 3.1] }));
     torch(b, [s * 3.2, 0, 14], 2, 5);
   });
   torch(b, [hx - 4.2, 0, hz + 9.6], 2, 4.5);

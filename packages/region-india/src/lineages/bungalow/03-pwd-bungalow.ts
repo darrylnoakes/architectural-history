@@ -147,18 +147,20 @@ export const pwdBungalow: BuildingDef = {
       for (const z of [-11.9, -6.4, 6.4, 11.9]) ln(-4.1, 4.1, z - 0.07, z + 0.07);
       ln(-0.07, 0.07, -6.4, 6.4);
       N.add(b, P.white);
-      b.sym((s) => b.box(0.08, 1.1, 0.08, P.bark, { at: [tx + s * 4.9, 0, tz], jitter: false }));
+      b.loose(() => b.sym((s) => b.box(0.08, 1.1, 0.08, P.bark, { at: [tx + s * 4.9, 0, tz], jitter: false })));
       const net = new Bag();
       net.quad([tx - 4.9, 0.95, tz], [tx + 4.9, 0.95, tz], [tx + 4.9, 1.05, tz], [tx - 4.9, 1.05, tz]);
       for (let i = 0; i <= 14; i++) { const x = tx - 4.9 + (9.8 * i) / 14; net.quad([x - 0.02, 0.1, tz], [x + 0.02, 0.1, tz], [x + 0.02, 1, tz], [x - 0.02, 1, tz]); }
       for (const y of [0.35, 0.65]) net.quad([tx - 4.9, y, tz], [tx + 4.9, y, tz], [tx + 4.9, y + 0.03, tz], [tx - 4.9, y + 0.03, tz]);
-      net.add(b, P.white);
+      b.loose(() => net.add(b, P.white));
     } else {
       b.box(11.6, 0.1, 25, P.soil, { at: [tx, 0.03, tz], jitter: false });
       const R = new Bag(), R2 = new Bag();
       for (let i = 0; i < 9; i++) (i % 3 === 2 ? R2 : R).box(tx - 5.3 + i * 1.2, tx - 4.6 + i * 1.2, 0.1, i % 3 === 2 ? 0.75 : 0.42, tz - 12, tz + 12);
-      R.add(b, P.leaf);
-      R2.add(b, P.wheatGreen);
+      b.lasting(() => {
+        R.add(b, P.leaf);
+        R2.add(b, P.wheatGreen);
+      });
     }
     if (y1912) {
       const Z1 = 13.8;

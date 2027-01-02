@@ -37,16 +37,20 @@ export const castIronBlock1868: BuildingDef = {
     // ---- the street: hitching posts, a gas lamp, a horse and delivery wagon, barrels at the door
     for (const x of [-11.5, -3.2, 3.2]) hitchingPost(b, [x, 0.12, Z1 + 3.0], 0, 0, P.castIron);
     lamp(b, 'gas', [10.4, 0.12, Z1 + 3.0], 0);
-    b.group({ at: [-8.6, 0, Z1 + 4.6] }, () => {
-      horse(b, [3.0, 0, 0], 0, tint(P.oak, -0.05), undefined, true);
-      b.box(2.8, 0.6, 1.3, P.doorBlack, { at: [0, 0.75, 0] });
-      b.box(0.5, 0.9, 1.2, P.doorBlack, { at: [-0.7, 1.35, 0] });
-      for (const [x, r] of [[-0.9, 0.55], [0.9, 0.45]] as [number, number][]) for (const s of [-1, 1]) b.log(r, 0.06, P.barnRed, { at: [x, 0, s * 0.72], axis: 'z', segs: 10 });
-      for (const s of [-1, 1]) b.beam([1.3, 0.75, s * 0.32], [2.6, 1.1, s * 0.32], 0.06, 0.06, P.oak);
-      barrel(b, [0.6, 1.35, 0.25], 0.65);
-      b.box(0.6, 0.4, 0.5, P.pine, { at: [0.0, 1.35, -0.2] });
+    b.loose(() => {
+      b.group({ at: [-8.6, 0, Z1 + 4.6] }, () => {
+        horse(b, [3.0, 0, 0], 0, tint(P.oak, -0.05), undefined, true);
+        b.box(2.8, 0.6, 1.3, P.doorBlack, { at: [0, 0.75, 0] });
+        b.box(0.5, 0.9, 1.2, P.doorBlack, { at: [-0.7, 1.35, 0] });
+        for (const [x, r] of [[-0.9, 0.55], [0.9, 0.45]] as [number, number][]) for (const s of [-1, 1]) b.log(r, 0.06, P.barnRed, { at: [x, 0, s * 0.72], axis: 'z', segs: 10 });
+        for (const s of [-1, 1]) b.beam([1.3, 0.75, s * 0.32], [2.6, 1.1, s * 0.32], 0.06, 0.06, P.oak);
+        barrel(b, [0.6, 1.35, 0.25], 0.65);
+        b.box(0.6, 0.4, 0.5, P.pine, { at: [0.0, 1.35, -0.2] });
+      });
     });
     for (const [x, z] of [[9.2, Z1 + 0.6], [9.8, Z1 + 0.5]] as [number, number][]) barrel(b, [x, 0.12, z], 0.8);
-    b.box(0.7, 0.5, 0.5, P.pine, { at: [-2.4, 0.12, Z1 + 0.5] });
+    b.loose(() => {
+      b.box(0.7, 0.5, 0.5, P.pine, { at: [-2.4, 0.12, Z1 + 0.5] });
+    });
   },
 };

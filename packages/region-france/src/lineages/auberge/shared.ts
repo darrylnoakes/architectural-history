@@ -21,9 +21,11 @@ export function pole(b: Builder, a: Vec3, c: Vec3, r: number, color: number, seg
 
 /** A wooden barrel standing on end. */
 export function barrel(b: Builder, at: Vec3, color: number = P.oak): void {
-  b.lathe([[0.0, 0], [0.26, 0], [0.32, 0.4], [0.26, 0.8], [0.0, 0.8]], color, { at, segs: 7 });
-  b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.18, at[2]], segs: 7 });
-  b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.58, at[2]], segs: 7 });
+  return b.loose(() => {
+    b.lathe([[0.0, 0], [0.26, 0], [0.32, 0.4], [0.26, 0.8], [0.0, 0.8]], color, { at, segs: 7 });
+    b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.18, at[2]], segs: 7 });
+    b.cyl(0.33, 0.05, P.iron, { at: [at[0], at[1] + 0.58, at[2]], segs: 7 });
+  });
 }
 
 /**
@@ -31,63 +33,73 @@ export function barrel(b: Builder, at: Vec3, color: number = P.oak): void {
  * with two straight handles and a solid spike at the foot. `tilt` leans it (radians about X).
  */
 export function amphora(b: Builder, at: Vec3, color: number = P.terracotta, tilt = 0, rotY = 0): void {
-  b.group({ at, rotY, rot: [tilt, 0, 0] }, () => {
-    b.lathe(
-      [[0.0, 0], [0.03, 0], [0.04, 0.18], [0.14, 0.4], [0.16, 0.7], [0.15, 0.82], [0.06, 0.88], [0.05, 1.2], [0.075, 1.24], [0.0, 1.25]],
-      color,
-      { segs: 6 },
-    );
-    b.sym((s) => b.box(0.03, 0.32, 0.04, color, { at: [s * 0.1, 0.86, 0] }));
+  return b.loose(() => {
+    b.group({ at, rotY, rot: [tilt, 0, 0] }, () => {
+      b.lathe(
+        [[0.0, 0], [0.03, 0], [0.04, 0.18], [0.14, 0.4], [0.16, 0.7], [0.15, 0.82], [0.06, 0.88], [0.05, 1.2], [0.075, 1.24], [0.0, 1.25]],
+        color,
+        { segs: 6 },
+      );
+      b.sym((s) => b.box(0.03, 0.32, 0.04, color, { at: [s * 0.1, 0.86, 0] }));
+    });
   });
 }
 
 /** A low wooden table with a pair of benches; `rotY` turns it. */
 export function tableBenches(b: Builder, at: Vec3, rotY = 0, color: number = P.oak, len = 1.8): void {
-  b.group({ at, rotY }, () => {
-    b.box(len, 0.06, 0.7, color, { at: [0, 0.72, 0] });
-    b.sym((s) => b.box(0.08, 0.72, 0.55, tint(color, -0.08), { at: [s * (len / 2 - 0.15), 0, 0] }));
-    b.sym((s) => {
-      b.box(len, 0.05, 0.26, color, { at: [0, 0.42, s * 0.6] });
-      b.sym((t) => b.box(0.06, 0.42, 0.22, tint(color, -0.08), { at: [t * (len / 2 - 0.15), 0, s * 0.6] }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(len, 0.06, 0.7, color, { at: [0, 0.72, 0] });
+      b.sym((s) => b.box(0.08, 0.72, 0.55, tint(color, -0.08), { at: [s * (len / 2 - 0.15), 0, 0] }));
+      b.sym((s) => {
+        b.box(len, 0.05, 0.26, color, { at: [0, 0.42, s * 0.6] });
+        b.sym((t) => b.box(0.06, 0.42, 0.22, tint(color, -0.08), { at: [t * (len / 2 - 0.15), 0, s * 0.6] }));
+      });
     });
   });
 }
 
 /** A small round café table with chairs (bentwood in spirit). */
 export function cafeTable(b: Builder, at: Vec3, top: number, frame: number, chairs = 2, rot = 0): void {
-  b.group({ at, rotY: rot }, () => {
-    b.cyl(0.34, 0.04, top, { at: [0, 0.72, 0], segs: 8 });
-    b.cyl(0.03, 0.72, frame, { segs: 4 });
-    for (let i = 0; i < chairs; i++) {
-      const a = (i / chairs) * Math.PI * 2 + Math.PI / 2;
-      b.group({ at: [Math.sin(a) * 0.62, 0, Math.cos(a) * 0.62], rotY: a }, () => {
-        b.box(0.4, 0.44, 0.4, frame, { at: [0, 0, 0], jitter: false });
-        b.box(0.4, 0.45, 0.04, frame, { at: [0, 0.44, 0.19], jitter: false });
-      });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY: rot }, () => {
+      b.cyl(0.34, 0.04, top, { at: [0, 0.72, 0], segs: 8 });
+      b.cyl(0.03, 0.72, frame, { segs: 4 });
+      for (let i = 0; i < chairs; i++) {
+        const a = (i / chairs) * Math.PI * 2 + Math.PI / 2;
+        b.group({ at: [Math.sin(a) * 0.62, 0, Math.cos(a) * 0.62], rotY: a }, () => {
+          b.box(0.4, 0.44, 0.4, frame, { at: [0, 0, 0], jitter: false });
+          b.box(0.4, 0.45, 0.04, frame, { at: [0, 0.44, 0.19], jitter: false });
+        });
+      }
+    });
   });
 }
 
 /** A horse standing, facing local +Z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
-    for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
-    b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
-    b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
-    b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
+      for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
+      b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
+      b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
+      b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+    });
   });
 }
 
 /** A two-wheeled cart with shafts, facing local +Z. */
 export function cart(b: Builder, at: Vec3, rotY: number, wood: number = P.oak): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.4, 0.12, 2.2, wood, { at: [0, 0.75, 0] });
-    b.sym((s) => b.box(0.08, 0.4, 2.2, tint(wood, -0.06), { at: [s * 0.68, 0.87, 0] }));
-    b.box(1.4, 0.4, 0.08, tint(wood, -0.06), { at: [0, 0.87, -1.08] });
-    b.sym((s) => {
-      b.log(0.62, 0.08, P.oakDark, { at: [s * 0.82, 0, 0], segs: 10 });
-      b.beam([s * 0.45, 0.8, 1.0], [s * 0.4, 0.35, 2.8], 0.08, 0.08, wood);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.4, 0.12, 2.2, wood, { at: [0, 0.75, 0] });
+      b.sym((s) => b.box(0.08, 0.4, 2.2, tint(wood, -0.06), { at: [s * 0.68, 0.87, 0] }));
+      b.box(1.4, 0.4, 0.08, tint(wood, -0.06), { at: [0, 0.87, -1.08] });
+      b.sym((s) => {
+        b.log(0.62, 0.08, P.oakDark, { at: [s * 0.82, 0, 0], segs: 10 });
+        b.beam([s * 0.45, 0.8, 1.0], [s * 0.4, 0.35, 2.8], 0.08, 0.08, wood);
+      });
     });
   });
 }

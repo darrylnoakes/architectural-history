@@ -94,48 +94,56 @@ export function ring(x: number, z: number, r: number, n = 14, wob = 0): [number,
 
 /** A heap of loose stuff: ash, chips, kankar, cotton. `sx`, `sz` stretch it. */
 export function heap(b: Builder, x: number, z: number, r: number, h: number, color: number, o?: { sx?: number; sz?: number; n?: number; y?: number; jitter?: boolean }): void {
-  const n = o?.n ?? 9, y = o?.y ?? 0, B = new Bag();
-  const f = (q: number, yy: number, i: number, k: number): V => {
-    const a = ((i % n) / n) * Math.PI * 2, w = q * (1 + 0.14 * Math.sin((i % n) * 2.3 + k * 1.7 + x));
-    return [x + Math.sin(a) * w * (o?.sx ?? 1), yy, z + Math.cos(a) * w * (o?.sz ?? 1)];
-  };
-  const T: [number, number][] = [[r, y], [r * 0.62, y + h * 0.62], [r * 0.22, y + h * 0.95]];
-  for (let i = 0; i < n; i++) {
-    for (let k = 0; k < 2; k++) B.quad(f(T[k][0], T[k][1], i, k), f(T[k][0], T[k][1], i + 1, k), f(T[k + 1][0], T[k + 1][1], i + 1, k + 1), f(T[k + 1][0], T[k + 1][1], i, k + 1));
-    B.tri(f(T[2][0], T[2][1], i, 2), f(T[2][0], T[2][1], i + 1, 2), [x, y + h, z]);
-  }
-  B.put(b, color, { jitter: o?.jitter });
+  return b.loose(() => {
+    const n = o?.n ?? 9, y = o?.y ?? 0, B = new Bag();
+    const f = (q: number, yy: number, i: number, k: number): V => {
+      const a = ((i % n) / n) * Math.PI * 2, w = q * (1 + 0.14 * Math.sin((i % n) * 2.3 + k * 1.7 + x));
+      return [x + Math.sin(a) * w * (o?.sx ?? 1), yy, z + Math.cos(a) * w * (o?.sz ?? 1)];
+    };
+    const T: [number, number][] = [[r, y], [r * 0.62, y + h * 0.62], [r * 0.22, y + h * 0.95]];
+    for (let i = 0; i < n; i++) {
+      for (let k = 0; k < 2; k++) B.quad(f(T[k][0], T[k][1], i, k), f(T[k][0], T[k][1], i + 1, k), f(T[k + 1][0], T[k + 1][1], i + 1, k + 1), f(T[k + 1][0], T[k + 1][1], i, k + 1));
+      B.tri(f(T[2][0], T[2][1], i, 2), f(T[2][0], T[2][1], i + 1, 2), [x, y + h, z]);
+    }
+    B.put(b, color, { jitter: o?.jitter });
+  });
 }
 
 /** Scattered chips and lumps, as one piece: n of them round x, z. */
 export function scatter(b: Builder, x: number, z: number, rx: number, rz: number, n: number, size: number, color: number, y = 0.05): void {
-  const B = new Bag();
-  for (let i = 0; i < n; i++) {
-    const a = i * 2.399, q = Math.sqrt((i + 0.5) / n), s = size * (0.55 + ((i * 7) % 5) * 0.18);
-    const u = x + Math.sin(a) * q * rx, v = z + Math.cos(a) * q * rz;
-    B.tri([u - s, y, v + s * 0.6], [u + s, y, v + s * 0.5], [u, y + s, v]).tri([u + s, y, v + s * 0.5], [u, y, v - s], [u, y + s, v]).tri([u, y, v - s], [u - s, y, v + s * 0.6], [u, y + s, v]);
-  }
-  B.put(b, color);
+  return b.loose(() => {
+    const B = new Bag();
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.399, q = Math.sqrt((i + 0.5) / n), s = size * (0.55 + ((i * 7) % 5) * 0.18);
+      const u = x + Math.sin(a) * q * rx, v = z + Math.cos(a) * q * rz;
+      B.tri([u - s, y, v + s * 0.6], [u + s, y, v + s * 0.5], [u, y + s, v]).tri([u + s, y, v + s * 0.5], [u, y, v - s], [u, y + s, v]).tri([u, y, v - s], [u - s, y, v + s * 0.6], [u, y + s, v]);
+    }
+    B.put(b, color);
+  });
 }
 
 /** A drift of smoke or steam leaning with the wind towards +X or -X. */
 export function smoke(b: Builder, at: V, size: number, color: number = 0xb9b7b2, n = 4, dir: 1 | -1 = 1): void {
-  for (let i = 0; i < n; i++) {
-    b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
-      at: [at[0] + dir * size * i * i * 0.24, at[1] + size * (0.35 + i * 0.95), at[2] + (i % 2 ? 0.15 : -0.1) * size],
-      stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3,
-    });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
+        at: [at[0] + dir * size * i * i * 0.24, at[1] + size * (0.35 + i * 0.95), at[2] + (i % 2 ? 0.15 : -0.1) * size],
+        stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3,
+      });
+    }
+  });
 }
 
 /** A round pot with a neck, or a shallow dish (`dish`). */
 export function pots(b: Builder, list: readonly V[], r: number, color: number, o?: { dish?: boolean; n?: number }): void {
-  const B = new Bag();
-  for (const [x, y, z] of list) {
-    if (o?.dish) B.turn(x, z, [[r * 0.6, y], [r, y + r * 0.5], [r * 0.85, y + r * 0.5], [0, y + r * 0.2]], o.n ?? 7);
-    else B.turn(x, z, [[r * 0.4, y], [r, y + r * 0.75], [r * 0.85, y + r * 1.3], [r * 0.42, y + r * 1.6], [r * 0.6, y + r * 1.85], [0, y + r * 1.75]], o?.n ?? 7);
-  }
-  B.put(b, color);
+  return b.loose(() => {
+    const B = new Bag();
+    for (const [x, y, z] of list) {
+      if (o?.dish) B.turn(x, z, [[r * 0.6, y], [r, y + r * 0.5], [r * 0.85, y + r * 0.5], [0, y + r * 0.2]], o.n ?? 7);
+      else B.turn(x, z, [[r * 0.4, y], [r, y + r * 0.75], [r * 0.85, y + r * 1.3], [r * 0.42, y + r * 1.6], [r * 0.6, y + r * 1.85], [0, y + r * 1.75]], o?.n ?? 7);
+    }
+    B.put(b, color);
+  });
 }
 
 /** A row of round posts as one piece. */
@@ -167,16 +175,18 @@ export function wellHead(b: Builder, x: number, z: number, r: number, h: number,
 
 /** A lorry of the 1960s on, nose toward local +Z, about 7 m long: open body (`load`) or a tank (`tank`). */
 export function lorry(b: Builder, cab: number, body: number, at: V, rotY: number, o?: { load?: number; tank?: boolean }): void {
-  b.group({ at, rotY }, () => {
-    boxes(b, [[0, 0.75, 2.7, 2.1, 1.75, 1.5], [0, 0.75, 3.75, 1.7, 0.9, 0.7]], cab, { jitter: false });
-    b.box(1.8, 0.7, 0.05, P.windowDark, { at: [0, 1.7, 3.46], glow: false, jitter: false });
-    if (o?.tank) b.log(1.1, 5, body, { at: [0, 0.95, -0.75], axis: 'z', segs: 10, jitter: false });
-    else {
-      boxes(b, [[-1.1, 0.9, -0.75, 0.08, 1.2, 5], [1.1, 0.9, -0.75, 0.08, 1.2, 5], [0, 0.9, 1.7, 2.2, 1.5, 0.08], [0, 0.9, -3.2, 2.2, 1.2, 0.08], [0, 0.85, -0.75, 2.2, 0.12, 5]], body, { jitter: false });
-      if (o?.load !== undefined) b.box(2.0, 1.3, 4.6, o.load, { at: [0, 0.97, -0.75], jitter: false });
-    }
-    b.box(1.0, 0.25, 6.6, 0x26282a, { at: [0, 0.6, 0], jitter: false });
-    for (const z of [2.8, -1.4, -2.5]) b.log(0.46, 2.1, 0x1d1d1f, { at: [0, 0, z], segs: 8, jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      boxes(b, [[0, 0.75, 2.7, 2.1, 1.75, 1.5], [0, 0.75, 3.75, 1.7, 0.9, 0.7]], cab, { jitter: false });
+      b.box(1.8, 0.7, 0.05, P.windowDark, { at: [0, 1.7, 3.46], glow: false, jitter: false });
+      if (o?.tank) b.log(1.1, 5, body, { at: [0, 0.95, -0.75], axis: 'z', segs: 10, jitter: false });
+      else {
+        boxes(b, [[-1.1, 0.9, -0.75, 0.08, 1.2, 5], [1.1, 0.9, -0.75, 0.08, 1.2, 5], [0, 0.9, 1.7, 2.2, 1.5, 0.08], [0, 0.9, -3.2, 2.2, 1.2, 0.08], [0, 0.85, -0.75, 2.2, 0.12, 5]], body, { jitter: false });
+        if (o?.load !== undefined) b.box(2.0, 1.3, 4.6, o.load, { at: [0, 0.97, -0.75], jitter: false });
+      }
+      b.box(1.0, 0.25, 6.6, 0x26282a, { at: [0, 0.6, 0], jitter: false });
+      for (const z of [2.8, -1.4, -2.5]) b.log(0.46, 2.1, 0x1d1d1f, { at: [0, 0, z], segs: 8, jitter: false });
+    });
   });
 }
 

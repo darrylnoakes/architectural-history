@@ -78,7 +78,9 @@ export const smelter: BuildingDef = {
     panes(b, [-24, -12].map((x) => [[x, 0, 24.4], 3.6, 4.4] as [V, number, number]), '+z', 0x5d666b, STILL); panes(b, [-18].map((x) => [[x, 3.8, 24.4], 5, 0.9] as [V, number, number]), '+z', P.windowDark, STILL); b.collider(22, 8, { at: [-18, 0, 20.4] });
     const AN: Bx[] = [], IG: Bx[] = [];
     for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) { AN.push([-4 + i * 1.3, 0.05, 18 + k * 1.9, 1.0, 0.95, 1.6]); IG.push([6.4 + i * 1.3, 0.05, 18 + k * 2.1, 1.0, 0.8 + 0.4 * ((i + k) % 2), 1.8]); }
-    boxes(b, AN, 0x2f3032, STILL); boxes(b, IG, 0xdfe3e6, STILL); b.collider(17.6, 4, { at: [4.5, 0, 19] });
+    b.loose(() => {
+      boxes(b, AN, 0x2f3032, STILL); boxes(b, IG, 0xdfe3e6, STILL); b.collider(17.6, 4, { at: [4.5, 0, 19] });
+    });
 
     // ---- the office, the gate, the flag; water tower
     boxes(b, [[29, 0, 21, 16, 7.0, 7.4]], P.concreteWhite, STILL); boxes(b, [[29, 3.3, 21, 16.3, 0.35, 7.7], [29, 7.0, 21, 16.6, 0.4, 8.0], [29, 0.1, 21, 16.2, 0.5, 7.6]], P.concrete, STILL);
@@ -116,7 +118,9 @@ export const smelter: BuildingDef = {
     // rows of thirsty young trees along the road, watered by pipe
     const TK = new Bag(), LF = new Bag();
     for (let i = 0; i < 12; i++) { const x = -47 + i * 3.6; if (x > -3) continue; TK.box(x, 0, 33.2, 0.16, 1.4, 0.16); LF.turn(x, 33.2, [[0.3, 1.1], [0.95, 2.1], [0.6, 3.3], [0, 3.9]], 6); }
-    TK.put(b, P.oakSilver, STILL); LF.put(b, mix(P.leafDark, P.olive, 0.5), STILL);
+    b.lasting(() => {
+      TK.put(b, P.oakSilver, STILL); LF.put(b, mix(P.leafDark, P.olive, 0.5), STILL);
+    });
     // mast lamps along the road
     const LM = new Bag(), LH = new Bag();
     for (const x of [-34, -14, 20, 40]) { LM.bar([x, 0, 26.0], [x, 9, 26.0], 0.16).bar([x, 9, 26.0], [x, 9.2, 27.6], 0.1); LH.box(x, 9.05, 27.7, 0.35, 0.14, 0.8); b.light([x, 0, 28.4], 8, 0xf2f6ff); }

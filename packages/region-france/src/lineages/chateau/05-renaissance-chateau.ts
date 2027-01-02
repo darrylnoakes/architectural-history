@@ -230,11 +230,13 @@ function build(b: Builder) {
       const cx = gx + sx * 2.6;
       const cz = gz + sz2 * 3.0;
       b.box(4.4, 0.06, 5.2, mix(P.grass, P.meadow, 0.4), { at: [cx, 0, cz], jitter: false });
-      for (const [w, d, dx, dz] of [[4.6, 0.35, 0, 2.6], [4.6, 0.35, 0, -2.6], [0.35, 5.2, 2.2, 0], [0.35, 5.2, -2.2, 0]] as const) {
-        b.box(w, 0.45, d, P.hedge, { at: [cx + dx, 0, cz + dz], jitter: false });
-      }
-      b.box(2.8, 0.4, 0.3, P.hedge, { at: [cx, 0, cz], rotY: Math.PI / 4, jitter: false });
-      b.box(2.8, 0.4, 0.3, P.hedge, { at: [cx, 0, cz], rotY: -Math.PI / 4, jitter: false });
+      b.lasting(() => {
+        for (const [w, d, dx, dz] of [[4.6, 0.35, 0, 2.6], [4.6, 0.35, 0, -2.6], [0.35, 5.2, 2.2, 0], [0.35, 5.2, -2.2, 0]] as const) {
+          b.box(w, 0.45, d, P.hedge, { at: [cx + dx, 0, cz + dz], jitter: false });
+        }
+        b.box(2.8, 0.4, 0.3, P.hedge, { at: [cx, 0, cz], rotY: Math.PI / 4, jitter: false });
+        b.box(2.8, 0.4, 0.3, P.hedge, { at: [cx, 0, cz], rotY: -Math.PI / 4, jitter: false });
+      });
     }
   }
   b.cyl(1.0, 0.6, TRIM, { at: [gx, 0, gz], segs: 10 });

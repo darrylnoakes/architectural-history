@@ -95,8 +95,10 @@ export const postKhan: BuildingDef = {
     b.box(0.8, 0.5, 3.6, trim, { at: [-8.6, 0.04, 5.4], ...Q }).box(0.5, 0.03, 3.3, P.water, { at: [-8.6, 0.53, 5.4], ...Q });
     // ---- stabling: mangers along the back wall, post horses in the left hall
     const mx = OUT - T - 0.45, fodder = P.barleyField;
-    b.box(0.7, 0.75, 22.4, tint(stone, 0.03), { at: [-mx, 0.05, 0], ...Q }).box(0.42, 0.08, 21.6, fodder, { at: [-mx, 0.76, 0], ...Q });
-    b.box(24, 0.75, 0.7, tint(stone, 0.03), { at: [0, 0.05, -mx], ...Q }).box(23.6, 0.08, 0.42, fodder, { at: [0, 0.76, -mx], ...Q });
+    b.box(0.7, 0.75, 22.4, tint(stone, 0.03), { at: [-mx, 0.05, 0], ...Q });
+    b.loose(() => { b.box(0.42, 0.08, 21.6, fodder, { at: [-mx, 0.76, 0], ...Q }); });
+    b.box(24, 0.75, 0.7, tint(stone, 0.03), { at: [0, 0.05, -mx], ...Q });
+    b.loose(() => { b.box(23.6, 0.08, 0.42, fodder, { at: [0, 0.76, -mx], ...Q }); });
     for (const [z, c] of [[-7.6, 0x6b4a34], [-2.6, 0x8a6b4d], [2.2, 0x4f3a2d]] as const) horse(b, [-14.6, 0.05, z], -Math.PI / 2, c, z === -2.6 ? P.ablaqRed : undefined);
     donkey(b, [-7.4, 0.05, -14.6], Math.PI);
     // ---- who is staying: camels unloaded in the court, bales, a hearth in the right-hand hall
@@ -105,8 +107,10 @@ export const postKhan: BuildingDef = {
     bales(b, [-6.8, 0.05, -5.6], 8, [P.linenSail, P.goatHair, tint(P.linenSail, -0.08)], 0.3);
     bales(b, [14.4, 0.05, 6.6], 7, [P.linenSail, P.ablaqRed, P.goatHair], Math.PI / 2);
     waterJars(b, [12.7, 0.05, -9.6], -Math.PI / 2, { n: 3 });
-    for (const z of [-4.8, 0.2]) b.box(2, 0.06, 1, z > 0 ? P.ablaqRed : P.reedMat, { at: [15.4, 0.06, z], ...Q });
-    b.cyl(0.4, 0.12, 0x3b3430, { at: [13.8, 0.05, -2.4], segs: 7, ...Q }).cone(0.2, 0.32, 0xe07a35, { at: [13.8, 0.14, -2.4], segs: 5, glow: true, ...Q });
+    b.loose(() => {
+      for (const z of [-4.8, 0.2]) b.box(2, 0.06, 1, z > 0 ? P.ablaqRed : P.reedMat, { at: [15.4, 0.06, z], ...Q });
+      b.cyl(0.4, 0.12, 0x3b3430, { at: [13.8, 0.05, -2.4], segs: 7, ...Q }).cone(0.2, 0.32, 0xe07a35, { at: [13.8, 0.14, -2.4], segs: 5, glow: true, ...Q });
+    });
     b.light([13.8, 0, -2.4], 4, 0xff9a4c);
     hung(b, [-11.6, 3, -5], 1.4, 3.4);
     // ---- colliders: outer walls, and the piers along the court

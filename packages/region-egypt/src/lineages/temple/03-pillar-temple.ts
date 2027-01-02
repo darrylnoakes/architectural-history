@@ -54,7 +54,7 @@ export const pillarTemple: BuildingDef = {
       T.put(b, tint(P.cedarMast, -0.06), { jitter: false });
       b.sym((k) => b.box(0.9, 4.7, 8.6, s, { at: [k * 2.8, 0, -9.3] }));
       b.egyptColumn(0.42, 4.7, pale, { at: [0, 0.15, 0.4], xs: [-5.2, -1.9, 1.9, 5.2], form: 'polygonal', sides: 8, shaftBand: P.reliefYellow });
-      for (const x of [-5.6, 0, 5.6]) { b.box(1.3, 1, 1.3, P.aswanGranite, { at: [x, 0.15, -11.2] }); b.box(0.9, 1.5, 0.9, x ? P.cedarMast : P.giltElectrum, { at: [x, 1.15, -11.2] }); }
+      for (const x of [-5.6, 0, 5.6]) { b.box(1.3, 1, 1.3, P.aswanGranite, { at: [x, 0.15, -11.2] }); b.loose(() => b.box(0.9, 1.5, 0.9, x ? P.cedarMast : P.giltElectrum, { at: [x, 1.15, -11.2] })); }
     }
     // ---- a paved way and two seated kings, blocks without faces
     b.box(3, 0.1, 13, tint(s, -0.02), { at: [0, 0, 17.6] });
@@ -84,7 +84,7 @@ export const pillarTemple: BuildingDef = {
     datePalm(b, 9.5, [17.4, 0, -14.6], { seed: 2 });
     datePalm(b, 8, [-16.8, 0, 16.6], { seed: 9 });
     // ---- night: a lamp by the door
-    b.sym((k) => b.box(0.24, 0.3, 0.24, P.reliefYellow, { at: [k * 1.35, 1.6, 6.45], glow: true, jitter: false }));
+    b.loose(() => b.sym((k) => b.box(0.24, 0.3, 0.24, P.reliefYellow, { at: [k * 1.35, 1.6, 6.45], glow: true, jitter: false })));
     b.light([0, 0.2, 7.4], 4.4, 0xffb066);
     // ---- walkers
     b.sym((k) => {

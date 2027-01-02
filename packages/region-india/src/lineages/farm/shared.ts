@@ -161,43 +161,45 @@ function flecks(b: Builder, [x0, x1, z0, z1]: Rect, n: number, y: number, size: 
 
 /** One field strip under one crop. Its rows run along Z (or along X if `across`, on a strip wider than deep). */
 export function crop(b: Builder, m: Mirror, rect: Rect, kind: Crop, seed: number): void {
-  const [a, c] = m.s > 0 ? [rect[0], rect[1]] : [-rect[1], -rect[0]];
-  const r: Rect = [a, c, rect[2], rect[3]];
-  const wide = c - a > (r[3] - r[2]) * 1.4;
-  const tone = ((seed * 7) % 5) * 0.008 - 0.016;
-  const soil: Partial<Record<Crop, number>> = { ripe: P.wheatRipe, millet: 0xbfa878, fodder: 0x8a9a5c };
-  floors(b, [r], 0.035, tint(soil[kind] ?? SOIL, tone));
-  const draw = (q: Rect): void => {
-    const area = (q[1] - q[0]) * (q[3] - q[2]);
-    if (kind === 'wheat') rows(b, q, 0.03, 0.24, 1.0, 0.86, tint(P.wheatGreen, tone));
-    else if (kind === 'barley') rows(b, q, 0.03, 0.3, 1.05, 0.84, tint(mix(P.wheatGreen, P.wheatRipe, 0.35), tone));
-    else if (kind === 'ripe') rows(b, q, 0.03, 0.55, 1.1, 0.95, tint(P.wheatRipe, tone), { flat: 0.4 });
-    else if (kind === 'gram') rows(b, q, 0.03, 0.2, 1.2, 0.6, tint(P.leaf, tone));
-    else if (kind === 'fodder') rows(b, q, 0.03, 0.3, 0.95, 0.9, tint(mix(P.leaf, P.wheatGreen, 0.4), tone), { flat: 0.55 });
-    else if (kind === 'rice') rows(b, q, 0.03, 0.42, 1.0, 0.7, tint(mix(P.paddyGreen, P.paddyStubble, 0.6), tone));
-    else if (kind === 'ploughed') rows(b, q, 0.02, 0.14, 0.95, 0.96, tint(SOIL, -0.06));
-    else if (kind === 'indigo') rows(b, q, 0.03, 0.6, 1.2, 0.7, tint(0x5c8268, tone), { flat: 0.3 });
-    else if (kind === 'tobacco') rows(b, q, 0.03, 0.5, 1.4, 0.72, tint(0x7f9a4a, tone), { flat: 0.45, n: 5, rough: 0.5, seed });
-    else if (kind === 'mustard') {
-      rows(b, q, 0.03, 0.6, 1.15, 0.95, tint(0x809a48, tone), { flat: 0.5 });
-      rows(b, q, 0.5, 0.45, 1.15, 0.85, tint(P.mustardField, tone), { flat: 0.3, n: 4, rough: 0.4, seed });
-    } else if (kind === 'cotton') {
-      rows(b, q, 0.03, 0.72, 1.35, 0.62, tint(mix(P.leafDark, P.bark, 0.18), tone), { flat: 0.35, n: 3, rough: 0.35, seed });
-      flecks(b, q, Math.round(area * 0.75), 0.5, 0.17, P.white, seed);
-    } else if (kind === 'cane') {
-      rows(b, q, 0.03, 1.5, 1.25, 0.72, tint(0xa3a45e, tone), { flat: 0.75 });
-      rows(b, q, 1.2, 1.35, 1.25, 1.0, tint(0x86a452, tone), { flat: 0.25, n: 6, rough: 0.45, seed });
-    } else {
-      // millet cut and stooked on its stubble
-      rows(b, q, 0.03, 0.14, 1.1, 0.35, tint(P.thatchOld, 0.06));
-      const n = Math.max(3, Math.round(area / 15));
-      const long = q[3] - q[2];
-      for (let i = 0; i < n; i++) b.cyl(0.52, 1.7, tint(P.reed, (i % 3) * 0.03 - 0.05), { at: [(q[0] + q[1]) / 2 + (i % 2 ? 1 : -1) * (q[1] - q[0]) * 0.22, 0.03, q[2] + (long * (i + 0.5)) / n], segs: 6, rTop: 0.2, ...Q });
-    }
-  };
-  // rows that run across: the strip is drawn turned a quarter round
-  if (wide) b.group({ rotY: Math.PI / 2 }, () => draw([-r[3], -r[2], r[0], r[1]]));
-  else draw(r);
+  return b.lasting(() => {
+    const [a, c] = m.s > 0 ? [rect[0], rect[1]] : [-rect[1], -rect[0]];
+    const r: Rect = [a, c, rect[2], rect[3]];
+    const wide = c - a > (r[3] - r[2]) * 1.4;
+    const tone = ((seed * 7) % 5) * 0.008 - 0.016;
+    const soil: Partial<Record<Crop, number>> = { ripe: P.wheatRipe, millet: 0xbfa878, fodder: 0x8a9a5c };
+    floors(b, [r], 0.035, tint(soil[kind] ?? SOIL, tone));
+    const draw = (q: Rect): void => {
+      const area = (q[1] - q[0]) * (q[3] - q[2]);
+      if (kind === 'wheat') rows(b, q, 0.03, 0.24, 1.0, 0.86, tint(P.wheatGreen, tone));
+      else if (kind === 'barley') rows(b, q, 0.03, 0.3, 1.05, 0.84, tint(mix(P.wheatGreen, P.wheatRipe, 0.35), tone));
+      else if (kind === 'ripe') rows(b, q, 0.03, 0.55, 1.1, 0.95, tint(P.wheatRipe, tone), { flat: 0.4 });
+      else if (kind === 'gram') rows(b, q, 0.03, 0.2, 1.2, 0.6, tint(P.leaf, tone));
+      else if (kind === 'fodder') rows(b, q, 0.03, 0.3, 0.95, 0.9, tint(mix(P.leaf, P.wheatGreen, 0.4), tone), { flat: 0.55 });
+      else if (kind === 'rice') rows(b, q, 0.03, 0.42, 1.0, 0.7, tint(mix(P.paddyGreen, P.paddyStubble, 0.6), tone));
+      else if (kind === 'ploughed') rows(b, q, 0.02, 0.14, 0.95, 0.96, tint(SOIL, -0.06));
+      else if (kind === 'indigo') rows(b, q, 0.03, 0.6, 1.2, 0.7, tint(0x5c8268, tone), { flat: 0.3 });
+      else if (kind === 'tobacco') rows(b, q, 0.03, 0.5, 1.4, 0.72, tint(0x7f9a4a, tone), { flat: 0.45, n: 5, rough: 0.5, seed });
+      else if (kind === 'mustard') {
+        rows(b, q, 0.03, 0.6, 1.15, 0.95, tint(0x809a48, tone), { flat: 0.5 });
+        rows(b, q, 0.5, 0.45, 1.15, 0.85, tint(P.mustardField, tone), { flat: 0.3, n: 4, rough: 0.4, seed });
+      } else if (kind === 'cotton') {
+        rows(b, q, 0.03, 0.72, 1.35, 0.62, tint(mix(P.leafDark, P.bark, 0.18), tone), { flat: 0.35, n: 3, rough: 0.35, seed });
+        flecks(b, q, Math.round(area * 0.75), 0.5, 0.17, P.white, seed);
+      } else if (kind === 'cane') {
+        rows(b, q, 0.03, 1.5, 1.25, 0.72, tint(0xa3a45e, tone), { flat: 0.75 });
+        rows(b, q, 1.2, 1.35, 1.25, 1.0, tint(0x86a452, tone), { flat: 0.25, n: 6, rough: 0.45, seed });
+      } else {
+        // millet cut and stooked on its stubble
+        rows(b, q, 0.03, 0.14, 1.1, 0.35, tint(P.thatchOld, 0.06));
+        const n = Math.max(3, Math.round(area / 15));
+        const long = q[3] - q[2];
+        for (let i = 0; i < n; i++) b.cyl(0.52, 1.7, tint(P.reed, (i % 3) * 0.03 - 0.05), { at: [(q[0] + q[1]) / 2 + (i % 2 ? 1 : -1) * (q[1] - q[0]) * 0.22, 0.03, q[2] + (long * (i + 0.5)) / n], segs: 6, rTop: 0.2, ...Q });
+      }
+    };
+    // rows that run across: the strip is drawn turned a quarter round
+    if (wide) b.group({ rotY: Math.PI / 2 }, () => draw([-r[3], -r[2], r[0], r[1]]));
+    else draw(r);
+  });
 }
 
 /** `n` crops for this plot, all different, from the list given. The main plot takes the first ones. */
@@ -260,94 +262,102 @@ export function water(b: Builder, m: Mirror, r: Rect, y: number): void {
 
 /** A water buffalo, black, long-backed and without a hump, its horns laid back, nose toward local +Z: about 70 triangles. */
 export function buffalo(b: Builder, at: Vec3, rotY: number, lying = false): void {
-  const d = lying ? -0.55 : 0;
-  const S = new Soup();
-  const ring = (z: number, w: number, y0: number, y1: number): Vec3[] => [[-w, y0 + d, z], [w, y0 + d, z], [w * 0.75, y1 + d, z], [-w * 0.75, y1 + d, z]];
-  const R = [ring(-0.95, 0.24, 0.8, 1.2), ring(-0.5, 0.4, 0.58, 1.36), ring(0.5, 0.38, 0.6, 1.34), ring(0.85, 0.2, 0.86, 1.3), ring(1.4, 0.11, 0.88, 1.12)];
-  for (let i = 0; i + 1 < R.length; i++) for (let j = 0; j < 4; j++) S.quad(R[i][j], R[i][(j + 1) % 4], R[i + 1][(j + 1) % 4], R[i + 1][j]);
-  S.quad(R[0][0], R[0][1], R[0][2], R[0][3]);
-  S.quad(R[4][0], R[4][1], R[4][2], R[4][3]);
-  if (!lying) for (const x of [-0.24, 0.24]) for (const z of [-0.65, 0.5]) S.box(x - 0.08, x + 0.08, 0, 0.72, z - 0.08, z + 0.08, false);
-  S.add(b, 0x3b3633, at, rotY);
-  const H = new Soup();
-  for (const e of [1, -1]) {
-    H.tri([e * 0.12, 1.24 + d, 0.98], [e * 0.12, 1.3 + d, 0.88], [e * 0.42, 1.3 + d, 0.62]);
-    H.tri([e * 0.42, 1.3 + d, 0.62], [e * 0.34, 1.24 + d, 0.66], [e * 0.36, 1.44 + d, 0.42]);
-  }
-  H.add(b, 0x6b6156, at, rotY);
+  return b.loose(() => {
+    const d = lying ? -0.55 : 0;
+    const S = new Soup();
+    const ring = (z: number, w: number, y0: number, y1: number): Vec3[] => [[-w, y0 + d, z], [w, y0 + d, z], [w * 0.75, y1 + d, z], [-w * 0.75, y1 + d, z]];
+    const R = [ring(-0.95, 0.24, 0.8, 1.2), ring(-0.5, 0.4, 0.58, 1.36), ring(0.5, 0.38, 0.6, 1.34), ring(0.85, 0.2, 0.86, 1.3), ring(1.4, 0.11, 0.88, 1.12)];
+    for (let i = 0; i + 1 < R.length; i++) for (let j = 0; j < 4; j++) S.quad(R[i][j], R[i][(j + 1) % 4], R[i + 1][(j + 1) % 4], R[i + 1][j]);
+    S.quad(R[0][0], R[0][1], R[0][2], R[0][3]);
+    S.quad(R[4][0], R[4][1], R[4][2], R[4][3]);
+    if (!lying) for (const x of [-0.24, 0.24]) for (const z of [-0.65, 0.5]) S.box(x - 0.08, x + 0.08, 0, 0.72, z - 0.08, z + 0.08, false);
+    S.add(b, 0x3b3633, at, rotY);
+    const H = new Soup();
+    for (const e of [1, -1]) {
+      H.tri([e * 0.12, 1.24 + d, 0.98], [e * 0.12, 1.3 + d, 0.88], [e * 0.42, 1.3 + d, 0.62]);
+      H.tri([e * 0.42, 1.3 + d, 0.62], [e * 0.34, 1.24 + d, 0.66], [e * 0.36, 1.44 + d, 0.42]);
+    }
+    H.add(b, 0x6b6156, at, rotY);
+  });
 }
 
 /** A farm cart resting on its pole (which points along local +Z): solid wheels for the early centuries, spoked later. 110 to 150 triangles. */
 export function cart(b: Builder, at: Vec3, rotY: number, solid: boolean, load?: number): void {
-  const wood = solid ? P.sugiBoard : P.tungOilWood;
-  const W = new Soup();
-  for (const e of [1, -1]) solid ? W.wheel(e * 0.8, 0.6, -0.5, 0.6, 0.12, 10) : W.spoked(e * 0.85, 0.72, -0.5, 0.72);
-  W.add(b, tint(wood, -0.1), at, rotY);
-  b.group({ at, rotY }, () => {
-    const T = new Soup();
-    T.box(-0.68, 0.68, 0.72, 0.84, -1.6, 0.7);
-    for (const e of [1, -1]) {
-      T.box(e * 0.66 - 0.04, e * 0.66 + 0.04, 0.84, 1.16, -1.6, 0.7);
-      T.quad([e * 0.5, 0.7, 0.6], [e * 0.5, 0.84, 0.6], [e * 0.08, 0.2, 3.0], [e * 0.08, 0.06, 3.0]);
-    }
-    T.box(-0.8, 0.8, 0.08, 0.2, 2.9, 3.02);
-    T.add(b, wood);
-    if (load !== undefined) {
-      const L = new Soup();
-      const lo: Vec3[] = [[-0.62, 0.84, 0.6], [0.62, 0.84, 0.6], [0.62, 0.84, -1.55], [-0.62, 0.84, -1.55]];
-      const mid: Vec3[] = [[-0.95, 1.45, 0.85], [0.95, 1.45, 0.85], [0.95, 1.45, -1.8], [-0.95, 1.45, -1.8]];
-      const hi: Vec3[] = [[-0.4, 2.0, 0.4], [0.4, 2.0, 0.4], [0.4, 2.0, -1.4], [-0.4, 2.0, -1.4]];
-      for (let i = 0; i < 4; i++) {
-        L.quad(lo[i], lo[(i + 1) % 4], mid[(i + 1) % 4], mid[i]);
-        L.quad(mid[i], mid[(i + 1) % 4], hi[(i + 1) % 4], hi[i]);
+  return b.loose(() => {
+    const wood = solid ? P.sugiBoard : P.tungOilWood;
+    const W = new Soup();
+    for (const e of [1, -1]) solid ? W.wheel(e * 0.8, 0.6, -0.5, 0.6, 0.12, 10) : W.spoked(e * 0.85, 0.72, -0.5, 0.72);
+    W.add(b, tint(wood, -0.1), at, rotY);
+    b.group({ at, rotY }, () => {
+      const T = new Soup();
+      T.box(-0.68, 0.68, 0.72, 0.84, -1.6, 0.7);
+      for (const e of [1, -1]) {
+        T.box(e * 0.66 - 0.04, e * 0.66 + 0.04, 0.84, 1.16, -1.6, 0.7);
+        T.quad([e * 0.5, 0.7, 0.6], [e * 0.5, 0.84, 0.6], [e * 0.08, 0.2, 3.0], [e * 0.08, 0.06, 3.0]);
       }
-      L.quad(hi[0], hi[1], hi[2], hi[3]);
-      L.add(b, load);
-    }
+      T.box(-0.8, 0.8, 0.08, 0.2, 2.9, 3.02);
+      T.add(b, wood);
+      if (load !== undefined) {
+        const L = new Soup();
+        const lo: Vec3[] = [[-0.62, 0.84, 0.6], [0.62, 0.84, 0.6], [0.62, 0.84, -1.55], [-0.62, 0.84, -1.55]];
+        const mid: Vec3[] = [[-0.95, 1.45, 0.85], [0.95, 1.45, 0.85], [0.95, 1.45, -1.8], [-0.95, 1.45, -1.8]];
+        const hi: Vec3[] = [[-0.4, 2.0, 0.4], [0.4, 2.0, 0.4], [0.4, 2.0, -1.4], [-0.4, 2.0, -1.4]];
+        for (let i = 0; i < 4; i++) {
+          L.quad(lo[i], lo[(i + 1) % 4], mid[(i + 1) % 4], mid[i]);
+          L.quad(mid[i], mid[(i + 1) % 4], hi[(i + 1) % 4], hi[i]);
+        }
+        L.quad(hi[0], hi[1], hi[2], hi[3]);
+        L.add(b, load);
+      }
+    });
   });
 }
 
 /** A tractor, nose toward local +Z, 3.3 m long, of the plain make of the 1960s and after: about 190 triangles. */
 export function tractor(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    const T = new Soup();
-    for (const e of [1, -1]) {
-      T.wheel(e * 0.72, 0.68, -0.75, 0.68, 0.34, 11);
-      T.wheel(e * 0.62, 0.36, 1.25, 0.36, 0.2, 8);
-    }
-    T.box(-0.28, 0.28, 0.45, 0.85, -1.0, 1.4);
-    T.box(-0.24, 0.24, 1.05, 1.15, -0.95, -0.5);
-    T.box(0.16, 0.22, 1.3, 2.05, 0.7, 0.76);
-    T.quad([-0.22, 1.36, -0.12], [0.22, 1.36, -0.12], [0.22, 1.5, 0.14], [-0.22, 1.5, 0.14]);
-    T.add(b, TYRE);
-    const C = new Soup();
-    C.box(-0.3, 0.3, 0.82, 1.32, 0.15, 1.5);
-    for (const e of [1, -1]) C.box(e * 0.72 - 0.2, e * 0.72 + 0.2, 1.36, 1.44, -1.25, -0.2);
-    C.box(-0.26, 0.26, 1.15, 1.5, -1.08, -0.98);
-    C.add(b, color);
-    const H = new Soup();
-    for (const e of [1, -1]) {
-      H.wheel(e * 0.9, 0.68, -0.75, 0.3, 0.04, 6);
-      H.quad([e * 0.18 - 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.16, 1.52], [e * 0.18 - 0.08, 1.16, 1.52]);
-    }
-    H.add(b, 0xd9d3bd);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const T = new Soup();
+      for (const e of [1, -1]) {
+        T.wheel(e * 0.72, 0.68, -0.75, 0.68, 0.34, 11);
+        T.wheel(e * 0.62, 0.36, 1.25, 0.36, 0.2, 8);
+      }
+      T.box(-0.28, 0.28, 0.45, 0.85, -1.0, 1.4);
+      T.box(-0.24, 0.24, 1.05, 1.15, -0.95, -0.5);
+      T.box(0.16, 0.22, 1.3, 2.05, 0.7, 0.76);
+      T.quad([-0.22, 1.36, -0.12], [0.22, 1.36, -0.12], [0.22, 1.5, 0.14], [-0.22, 1.5, 0.14]);
+      T.add(b, TYRE);
+      const C = new Soup();
+      C.box(-0.3, 0.3, 0.82, 1.32, 0.15, 1.5);
+      for (const e of [1, -1]) C.box(e * 0.72 - 0.2, e * 0.72 + 0.2, 1.36, 1.44, -1.25, -0.2);
+      C.box(-0.26, 0.26, 1.15, 1.5, -1.08, -0.98);
+      C.add(b, color);
+      const H = new Soup();
+      for (const e of [1, -1]) {
+        H.wheel(e * 0.9, 0.68, -0.75, 0.3, 0.04, 6);
+        H.quad([e * 0.18 - 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.0, 1.52], [e * 0.18 + 0.08, 1.16, 1.52], [e * 0.18 - 0.08, 1.16, 1.52]);
+      }
+      H.add(b, 0xd9d3bd);
+    });
   });
 }
 const TYRE = 0x26262a;
 
 /** The two-wheeled steel trolley a tractor pulls, its drawbar toward local +Z: about 110 triangles. */
 export function trolley(b: Builder, at: Vec3, rotY: number, color: number, load?: number): void {
-  b.group({ at, rotY }, () => {
-    const W = new Soup();
-    for (const e of [1, -1]) W.wheel(e * 0.85, 0.45, -0.3, 0.45, 0.24, 9);
-    W.box(-0.06, 0.06, 0.5, 0.6, 1.5, 2.9);
-    W.add(b, TYRE);
-    const T = new Soup();
-    T.box(-0.95, 0.95, 0.75, 0.87, -1.7, 1.5);
-    for (const e of [1, -1]) T.box(e * 0.92 - 0.04, e * 0.92 + 0.04, 0.87, 1.4, -1.7, 1.5);
-    for (const z of [-1.67, 1.47]) T.box(-0.9, 0.9, 0.87, 1.4, z - 0.04, z + 0.04);
-    T.add(b, color);
-    if (load !== undefined) b.group({ at: [0, 1.15, -0.1] }, () => b.hip(1.75, 3.0, 0.65, load, { ridge: 1.4, ...Q }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const W = new Soup();
+      for (const e of [1, -1]) W.wheel(e * 0.85, 0.45, -0.3, 0.45, 0.24, 9);
+      W.box(-0.06, 0.06, 0.5, 0.6, 1.5, 2.9);
+      W.add(b, TYRE);
+      const T = new Soup();
+      T.box(-0.95, 0.95, 0.75, 0.87, -1.7, 1.5);
+      for (const e of [1, -1]) T.box(e * 0.92 - 0.04, e * 0.92 + 0.04, 0.87, 1.4, -1.7, 1.5);
+      for (const z of [-1.67, 1.47]) T.box(-0.9, 0.9, 0.87, 1.4, z - 0.04, z + 0.04);
+      T.add(b, color);
+      if (load !== undefined) b.group({ at: [0, 1.15, -0.1] }, () => b.hip(1.75, 3.0, 0.65, load, { ridge: 1.4, ...Q }));
+    });
   });
 }
 
@@ -355,22 +365,26 @@ export function trolley(b: Builder, at: Vec3, rotY: number, color: number, load?
 
 /** A round stack of straw or cut stalks with a thatched cap: about 65 triangles. */
 export function stack(b: Builder, at: Vec3, r: number, h: number, color: number): void {
-  b.lathe([[r * 0.85, 0], [r, h * 0.55], [r * 0.62, h * 0.82], [0, h]], color, { at, segs: 9 });
-  b.cone(r * 0.28, h * 0.12, tint(color, -0.1), { at: [at[0], at[1] + h * 0.92, at[2]], segs: 6, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.85, 0], [r, h * 0.55], [r * 0.62, h * 0.82], [0, h]], color, { at, segs: 9 });
+    b.cone(r * 0.28, h * 0.12, tint(color, -0.1), { at: [at[0], at[1] + h * 0.92, at[2]], segs: 6, ...Q });
+  });
 }
 
 /** A bitaura: dung cakes piled for the rains and plastered over, long and round-backed, scored by hand. About 50 triangles. */
 export function bitaura(b: Builder, m: Mirror, x: number, z: number, l: number, rotY = 0): void {
-  b.group({ at: m.p(x, 0, z), rotY: m.r(rotY) }, () => {
-    const S = new Soup();
-    const pr: Pt[] = [[0.75, 0], [0.82, 0.8], [0.5, 1.45], [0, 1.72], [-0.5, 1.45], [-0.82, 0.8], [-0.75, 0]];
-    for (let i = 0; i + 1 < pr.length; i++) {
-      const [[a, y0], [c, y1]] = [pr[i], pr[i + 1]];
-      S.quad([a, y0, l / 2], [a, y0, -l / 2], [c, y1, -l / 2 + y1 * 0.12], [c, y1, l / 2 - y1 * 0.12]);
-      for (const e of [1, -1]) S.tri([a, y0, e * (l / 2 - y0 * 0.12)], [c, y1, e * (l / 2 - y1 * 0.12)], [0, 0, e * (l / 2)]);
-    }
-    S.add(b, 0x8a7656);
-    for (const [f, x0] of [['+x', 0.83], ['-x', -0.83]] as const) flats(b, [0.25, 0.5, 0.75].map((k): Rect => [(k - 0.5) * l, 0.1, 0.09, 0.62]), 0x74624a, [x0, 0, 0], f, 0.01);
+  return b.loose(() => {
+    b.group({ at: m.p(x, 0, z), rotY: m.r(rotY) }, () => {
+      const S = new Soup();
+      const pr: Pt[] = [[0.75, 0], [0.82, 0.8], [0.5, 1.45], [0, 1.72], [-0.5, 1.45], [-0.82, 0.8], [-0.75, 0]];
+      for (let i = 0; i + 1 < pr.length; i++) {
+        const [[a, y0], [c, y1]] = [pr[i], pr[i + 1]];
+        S.quad([a, y0, l / 2], [a, y0, -l / 2], [c, y1, -l / 2 + y1 * 0.12], [c, y1, l / 2 - y1 * 0.12]);
+        for (const e of [1, -1]) S.tri([a, y0, e * (l / 2 - y0 * 0.12)], [c, y1, e * (l / 2 - y1 * 0.12)], [0, 0, e * (l / 2)]);
+      }
+      S.add(b, 0x8a7656);
+      for (const [f, x0] of [['+x', 0.83], ['-x', -0.83]] as const) flats(b, [0.25, 0.5, 0.75].map((k): Rect => [(k - 0.5) * l, 0.1, 0.09, 0.62]), 0x74624a, [x0, 0, 0], f, 0.01);
+    });
   });
 }
 
@@ -396,9 +410,11 @@ export function door(b: Builder, m: Mirror, x: number, z: number, facing: '+x' |
 /** A cooking hearth of clay, burning, with a pot on it. */
 export function hearth(b: Builder, m: Mirror, x: number, z: number, mud: number): void {
   b.lathe([[0.42, 0], [0.4, 0.24], [0.24, 0.24], [0.24, 0]], tint(mud, -0.1), { at: m.p(x, 0.04, z), segs: 6, start: 0.5, sweep: 5.3, ...Q });
-  b.cyl(0.2, 0.07, P.windowLit, { at: m.p(x, 0.07, z), segs: 5, ...Q });
-  pot(b, m.p(x, 0.26, z), 0.2, 0x5a4a42);
-  b.light(m.p(x, 0, z), 2.6, 0xff8a3c);
+  b.loose(() => {
+    b.cyl(0.2, 0.07, P.windowLit, { at: m.p(x, 0.07, z), segs: 5, ...Q });
+    pot(b, m.p(x, 0.26, z), 0.2, 0x5a4a42);
+    b.light(m.p(x, 0, z), 2.6, 0xff8a3c);
+  });
 }
 
 // ---------------------------------------------------------------- the mud house, 1300 to the 1980s
@@ -495,7 +511,9 @@ export function byre(b: Builder, m: Mirror, h: House, n: number): void {
 
 /** Dung cakes drying on the outside of a wall. */
 export function cakes(b: Builder, m: Mirror, x: number, z: number, facing: '+x' | '-x' | '+z' | '-z', n = 8, rows = 4): void {
-  dungCakes(b, n, rows, m.p(x, 0.35, z), m.f(facing));
+  return b.loose(() => {
+    dungCakes(b, n, rows, m.p(x, 0.35, z), m.f(facing));
+  });
 }
 
 // ---------------------------------------------------------------- the bullock well
@@ -542,11 +560,13 @@ export function bullockWell(b: Builder, m: Mirror, working: boolean): void {
   const W = new Soup();
   W.wheel(m.s * x, h + 1.55, pz, 0.36, 0.14, 9);
   W.add(b, P.oak);
-  // the rope over the wheel: down to the bucket, and down the ramp to the yoke
-  const y = 1.05;
-  const end = foot - 2.4;
-  b.beam(m.p(x, h + 1.9, pz), m.p(x, y + 0.02, end - 0.2), 0.06, 0.06, 0x9a865c, Q);
-  b.beam(m.p(x, h + 1.6, pz - 0.36), m.p(x, h + 0.75, pz - 0.36), 0.06, 0.06, 0x9a865c, Q);
-  b.lathe([[0.1, -0.3], [0.42, 0], [0.46, 0.42], [0.36, 0.45]], 0x5e4030, { at: m.p(x, h + 0.36, pz - 0.5), segs: 7, ...Q });
-  b.beam(m.p(x - 0.85, 1.36, end + 1.0), m.p(x + 0.85, 1.36, end + 1.0), 0.13, 0.12, P.oak, Q);
+  b.loose(() => {
+    // the rope over the wheel: down to the bucket, and down the ramp to the yoke
+    const y = 1.05;
+    const end = foot - 2.4;
+    b.beam(m.p(x, h + 1.9, pz), m.p(x, y + 0.02, end - 0.2), 0.06, 0.06, 0x9a865c, Q);
+    b.beam(m.p(x, h + 1.6, pz - 0.36), m.p(x, h + 0.75, pz - 0.36), 0.06, 0.06, 0x9a865c, Q);
+    b.lathe([[0.1, -0.3], [0.42, 0], [0.46, 0.42], [0.36, 0.45]], 0x5e4030, { at: m.p(x, h + 0.36, pz - 0.5), segs: 7, ...Q });
+    b.beam(m.p(x - 0.85, 1.36, end + 1.0), m.p(x + 0.85, 1.36, end + 1.0), 0.13, 0.12, P.oak, Q);
+  });
 }

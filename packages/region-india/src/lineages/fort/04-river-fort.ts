@@ -107,64 +107,66 @@ function wellMouth(b: Builder, y: number) {
 
 /** What is never pulled down: the filled platform, the river wall and the lower part of the land walls. */
 function substructure(b: Builder) {
-  const L = new Bag(), S = new Bag();
-  b.group({ at: [0, 0, ZC] }, () => {
-    ringWall(L, X, HZ, [[out(COURT), COURT], [out(0), 0], [out(FOOT), FOOT]], { gaps: { '-z': [[-GATE, GATE]] } });
-    ringWall(L, X, HZ, [[out(TERR), TERR], [out(COURT), COURT]], { sides: ['+z'] });
-    for (const y of [COURT, TERR - 0.32]) ringWall(S, X, HZ, [[out(y) + 0.1, y], [out(y) + 0.1, y + 0.26], [out(y), y + 0.26]], { sides: y === COURT ? undefined : ['+z'], gaps: { '-z': [[-GATE, GATE]] } });
-    L.add(b, RED);
-    S.add(b, TRIM);
-    // dressed blocks picked out on the red facing
-    for (const [s, n] of [['+z', 84], ['+x', 22], ['-x', 22], ['-z', 20]] as const) {
-      const { f, hl } = sideOf(X, HZ, s);
-      if (s === '-z') for (const g of [-1, 1]) patches(b, f, g < 0 ? -hl + 4 : 9.5, g < 0 ? -9.5 : hl - 4, 0.3, COURT, out, n / 2, RED, { w: 1.2, h: 0.5, seed: g + 5, spread: 0.028 });
-      else patches(b, f, -hl + 4, hl - 4, s === '+z' ? -2 : 0.3, s === '+z' ? TERR - 0.2 : COURT, out, n, RED, { w: 1.2, h: 0.5, seed: n, spread: 0.028 });
+  b.solid(() => {
+    const L = new Bag(), S = new Bag();
+    b.group({ at: [0, 0, ZC] }, () => {
+      ringWall(L, X, HZ, [[out(COURT), COURT], [out(0), 0], [out(FOOT), FOOT]], { gaps: { '-z': [[-GATE, GATE]] } });
+      ringWall(L, X, HZ, [[out(TERR), TERR], [out(COURT), COURT]], { sides: ['+z'] });
+      for (const y of [COURT, TERR - 0.32]) ringWall(S, X, HZ, [[out(y) + 0.1, y], [out(y) + 0.1, y + 0.26], [out(y), y + 0.26]], { sides: y === COURT ? undefined : ['+z'], gaps: { '-z': [[-GATE, GATE]] } });
+      L.add(b, RED);
+      S.add(b, TRIM);
+      // dressed blocks picked out on the red facing
+      for (const [s, n] of [['+z', 84], ['+x', 22], ['-x', 22], ['-z', 20]] as const) {
+        const { f, hl } = sideOf(X, HZ, s);
+        if (s === '-z') for (const g of [-1, 1]) patches(b, f, g < 0 ? -hl + 4 : 9.5, g < 0 ? -9.5 : hl - 4, 0.3, COURT, out, n / 2, RED, { w: 1.2, h: 0.5, seed: g + 5, spread: 0.028 });
+        else patches(b, f, -hl + 4, hl - 4, s === '+z' ? -2 : 0.3, s === '+z' ? TERR - 0.2 : COURT, out, n, RED, { w: 1.2, h: 0.5, seed: n, spread: 0.028 });
+      }
+    });
+    // sunk arched panels between the bastions, and slits low down to air the vaults
+    const A1 = new Bag(), A2 = new Bag(), A3 = new Bag(), rf = fr([0, 0, ZF]);
+    const zo = (y: number) => out(y) + 0.06;
+    for (const x of [-20.4, -16.4, -4.4, 0, 4.4, 16.4, 20.4, 24.4]) {
+      blindArch(A1, rf, x, 5.55, 2.6, 3.3, zo(5.55), zo(8.85));
+      blindArch(A2, rf, x, 5.55, 2.0, 2.95, zo(5.55) + 0.05, zo(8.5) + 0.05);
+      A3.box(rf, x - 0.17, x + 0.17, 6.2, 7.2, 1, out(6.2) + 0.13);
+      A3.box(rf, x - 0.15, x + 0.15, 2.6, 3.5, 1, out(2.6) + 0.05);
     }
+    A1.add(b, TRIM);
+    A2.add(b, tint(RED, -0.04));
+    A3.add(b, P.black);
+    // the fill: court and terrace floors, the wall that holds the terrace, the ramp in its cutting
+    const F = new Bag(), W = new Bag(), R = new Bag();
+    const xi = X - 1.2, z1 = 7.5;
+    for (const s of [-1, 1]) F.flat(Math.min(s * RAMP, s * xi), Math.max(s * RAMP, s * xi), COURT, ZB + 1.2, T0);
+    F.flat(-RAMP, RAMP, COURT, z1, T0);
+    F.flat(-xi, xi, TERR, T0, ZF);
+    F.add(b, mix(P.earth, P.sand, 0.3));
+    W.quad([-xi, COURT, T0], [xi, COURT, T0], [xi, TERR, T0], [-xi, TERR, T0]);
+    for (const s of [-1, 1]) W.tri([s * RAMP, 0, ZB - 1], [s * RAMP, COURT, ZB - 1], [s * RAMP, COURT, z1]);
+    W.add(b, tint(CORE, -0.02));
+    R.quad([-RAMP, 0, ZB - 1], [RAMP, 0, ZB - 1], [RAMP, COURT, z1], [-RAMP, COURT, z1]);
+    R.add(b, mix(P.gravel, P.sikriRed, 0.25));
+    // where it can be walked
+    const n = 12, run = z1 - ZB + 1;
+    for (let i = 0; i < n; i++) b.deck(RAMP * 2, run / n + 0.05, ((i + 0.5) / n) * COURT, { at: [0, 0, ZB - 1 + ((i + 0.5) / n) * run] });
+    b.sym((s) => b.deck(xi - RAMP, T0 - ZB - 1.2, COURT, { at: [(s * (xi + RAMP)) / 2, 0, (T0 + ZB + 1.2) / 2] }));
+    b.deck(RAMP * 2, T0 - z1, COURT, { at: [0, 0, (T0 + z1) / 2] });
+    b.deck(xi * 2, ZF - T0, TERR, { at: [0, 0, (ZF + T0) / 2] });
+    // two flights up to the terrace, against its wall
+    b.sym((s) => {
+      b.group({ at: [s * 6.6, COURT, T0 - 1.1], rotY: (s * Math.PI) / 2 }, () => flight(b, 2.2, TERR - COURT, 7, 16, tint(RED, 0.02)));
+      for (let i = 0; i < 6; i++) b.deck(1.2, 2.2, COURT + ((i + 0.5) / 6) * (TERR - COURT), { at: [s * (10.1 - ((i + 0.5) / 6) * 7), 0, T0 - 1.1] });
+    });
+    // the river bastions, half of each standing out from the wall, and the well tower at the west end
+    for (const x of [-10.4, 10.4]) bastion(b, x, ZF + 0.6, 3.56, FOOT, TERR);
+    bastion(b, X, ZF, 3.96, FOOT, TERR);
+    bastion(b, X, ZB, 3.9, 0, COURT);
+    bastion(b, -X, ZB, 3.9, 0, COURT);
+    // the well tower: solid masonry round a shaft; the mouth of the shaft is drawn as a dark disc in its kerb
+    const wx = -X, wz = ZF - 0.4;
+    b.lathe([[5.4, FOOT], [4.77, TERR], [0, TERR]], RED, { at: [wx, 0, wz], segs: 18, jitter: false });
+    for (const [y, r] of [[COURT, 5.12], [TERR - 0.32, 4.88]] as const) b.cyl(r, 0.26, TRIM, { at: [wx, y, wz], segs: 18, jitter: false });
   });
-  // sunk arched panels between the bastions, and slits low down to air the vaults
-  const A1 = new Bag(), A2 = new Bag(), A3 = new Bag(), rf = fr([0, 0, ZF]);
-  const zo = (y: number) => out(y) + 0.06;
-  for (const x of [-20.4, -16.4, -4.4, 0, 4.4, 16.4, 20.4, 24.4]) {
-    blindArch(A1, rf, x, 5.55, 2.6, 3.3, zo(5.55), zo(8.85));
-    blindArch(A2, rf, x, 5.55, 2.0, 2.95, zo(5.55) + 0.05, zo(8.5) + 0.05);
-    A3.box(rf, x - 0.17, x + 0.17, 6.2, 7.2, 1, out(6.2) + 0.13);
-    A3.box(rf, x - 0.15, x + 0.15, 2.6, 3.5, 1, out(2.6) + 0.05);
-  }
-  A1.add(b, TRIM);
-  A2.add(b, tint(RED, -0.04));
-  A3.add(b, P.black);
-  // the fill: court and terrace floors, the wall that holds the terrace, the ramp in its cutting
-  const F = new Bag(), W = new Bag(), R = new Bag();
-  const xi = X - 1.2, z1 = 7.5;
-  for (const s of [-1, 1]) F.flat(Math.min(s * RAMP, s * xi), Math.max(s * RAMP, s * xi), COURT, ZB + 1.2, T0);
-  F.flat(-RAMP, RAMP, COURT, z1, T0);
-  F.flat(-xi, xi, TERR, T0, ZF);
-  F.add(b, mix(P.earth, P.sand, 0.3));
-  W.quad([-xi, COURT, T0], [xi, COURT, T0], [xi, TERR, T0], [-xi, TERR, T0]);
-  for (const s of [-1, 1]) W.tri([s * RAMP, 0, ZB - 1], [s * RAMP, COURT, ZB - 1], [s * RAMP, COURT, z1]);
-  W.add(b, tint(CORE, -0.02));
-  R.quad([-RAMP, 0, ZB - 1], [RAMP, 0, ZB - 1], [RAMP, COURT, z1], [-RAMP, COURT, z1]);
-  R.add(b, mix(P.gravel, P.sikriRed, 0.25));
-  // where it can be walked
-  const n = 12, run = z1 - ZB + 1;
-  for (let i = 0; i < n; i++) b.deck(RAMP * 2, run / n + 0.05, ((i + 0.5) / n) * COURT, { at: [0, 0, ZB - 1 + ((i + 0.5) / n) * run] });
-  b.sym((s) => b.deck(xi - RAMP, T0 - ZB - 1.2, COURT, { at: [(s * (xi + RAMP)) / 2, 0, (T0 + ZB + 1.2) / 2] }));
-  b.deck(RAMP * 2, T0 - z1, COURT, { at: [0, 0, (T0 + z1) / 2] });
-  b.deck(xi * 2, ZF - T0, TERR, { at: [0, 0, (ZF + T0) / 2] });
-  // two flights up to the terrace, against its wall
-  b.sym((s) => {
-    b.group({ at: [s * 6.6, COURT, T0 - 1.1], rotY: (s * Math.PI) / 2 }, () => flight(b, 2.2, TERR - COURT, 7, 16, tint(RED, 0.02)));
-    for (let i = 0; i < 6; i++) b.deck(1.2, 2.2, COURT + ((i + 0.5) / 6) * (TERR - COURT), { at: [s * (10.1 - ((i + 0.5) / 6) * 7), 0, T0 - 1.1] });
-  });
-  // the river bastions, half of each standing out from the wall, and the well tower at the west end
-  for (const x of [-10.4, 10.4]) bastion(b, x, ZF + 0.6, 3.56, FOOT, TERR);
-  bastion(b, X, ZF, 3.96, FOOT, TERR);
-  bastion(b, X, ZB, 3.9, 0, COURT);
-  bastion(b, -X, ZB, 3.9, 0, COURT);
-  // the well tower: solid masonry round a shaft; the mouth of the shaft is drawn as a dark disc in its kerb
-  const wx = -X, wz = ZF - 0.4;
-  b.lathe([[5.4, FOOT], [4.77, TERR], [0, TERR]], RED, { at: [wx, 0, wz], segs: 18, jitter: false });
-  for (const [y, r] of [[COURT, 5.12], [TERR - 0.32, 4.88]] as const) b.cyl(r, 0.26, TRIM, { at: [wx, y, wz], segs: 18, jitter: false });
 }
 
 /** The walls, gate, palace and garden of 1590. */
@@ -379,11 +381,13 @@ function squatters(b: Builder) {
   b.sym((s) => b.sym((q) => b.box(0.2, 3, 0.2, P.rccGrey, { at: [-7.4 + s * 3.8, COURT, -6.4 + q * 3.8] })));
   b.box(8.6, 0.12, 8.6, P.giSheetRust, { at: [-7.4, COURT + 3, -6.4] });
   // the tea stall on the approach, on the way in
-  b.box(2.8, 0.9, 1.4, P.doorGreen, { at: [10.6, 0, -22] });
-  for (const x of [9.2, 12]) for (const z of [-23.4, -20.6]) b.box(0.1, 2.3, 0.1, P.bamboo, { at: [x, 0, z] });
-  b.box(3.6, 0.07, 3.4, P.tarpBlue, { at: [10.6, 2.3, -22], rot: [-0.08, 0, 0] });
-  b.box(2.2, 0.42, 0.5, P.oak, { at: [10.6, 0, -24.2] });
-  b.cyl(0.24, 0.4, P.aluminium, { at: [10.1, 0.9, -22], segs: 8 });
+  b.loose(() => {
+    b.box(2.8, 0.9, 1.4, P.doorGreen, { at: [10.6, 0, -22] });
+    for (const x of [9.2, 12]) for (const z of [-23.4, -20.6]) b.box(0.1, 2.3, 0.1, P.bamboo, { at: [x, 0, z] });
+    b.box(3.6, 0.07, 3.4, P.tarpBlue, { at: [10.6, 2.3, -22], rot: [-0.08, 0, 0] });
+    b.box(2.2, 0.42, 0.5, P.oak, { at: [10.6, 0, -24.2] });
+    b.cyl(0.24, 0.4, P.aluminium, { at: [10.1, 0.9, -22], segs: 8 });
+  });
   b.cyl(0.09, 7, P.concrete, { at: [5.6, 0, -25.4], segs: 6 });
   b.box(1.4, 0.1, 0.1, P.iron, { at: [5.6, 6.4, -25.4] });
   b.box(0.2, 0.1, 0.5, P.windowLit, { at: [5.6, 5.9, -25.7] });

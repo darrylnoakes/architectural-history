@@ -165,17 +165,21 @@ export function slab(b: Builder, x0: number, x1: number, z0: number, z1: number,
 }
 /** A hanging glass lamp and its light on the floor. */
 export function hangingLamp(b: Builder, at: Vec3, r = 3.6, color = 0xffb066): void {
-  b.box(0.18, 0.26, 0.18, P.windowLit, { at, ...STILL });
-  b.beam([at[0], at[1] + 0.26, at[2]], [at[0], at[1] + 1.2, at[2]], 0.03, 0.03, P.iron);
-  b.light([at[0], 0.1, at[2]], r, color);
+  return b.loose(() => {
+    b.box(0.18, 0.26, 0.18, P.windowLit, { at, ...STILL });
+    b.beam([at[0], at[1] + 0.26, at[2]], [at[0], at[1] + 1.2, at[2]], 0.03, 0.03, P.iron);
+    b.light([at[0], 0.1, at[2]], r, color);
+  });
 }
 /** A wooden pulpit against the prayer wall, its stair rising towards -Z. */
 export function pulpit(b: Builder, at: Vec3, color: number = P.cedarBeam): void {
-  b.group({ at }, () => {
-    b.stairs(0.85, 1.7, 2.2, 6, color, { at: [0, 0, 1.5] });
-    b.box(0.85, 1.7, 0.7, color, { at: [0, 0, 0.05] });
-    for (const x of [-0.38, 0.38]) for (const z of [-0.26, 0.34]) b.box(0.08, 1.5, 0.08, color, { at: [x, 1.7, z] });
-    b.pyramid(0.95, 0.85, 0.7, color, { at: [0, 3.2, 0.05] });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.stairs(0.85, 1.7, 2.2, 6, color, { at: [0, 0, 1.5] });
+      b.box(0.85, 1.7, 0.7, color, { at: [0, 0, 0.05] });
+      for (const x of [-0.38, 0.38]) for (const z of [-0.26, 0.34]) b.box(0.08, 1.5, 0.08, color, { at: [x, 1.7, z] });
+      b.pyramid(0.95, 0.85, 0.7, color, { at: [0, 3.2, 0.05] });
+    });
   });
 }
 /** The kerb round an opening in a cistern's vault: a square ring of stone with darkness inside. 26 triangles. */
@@ -201,10 +205,12 @@ export function stack(b: Builder, x: number, z: number, color: number, along: 'x
 }
 /** A Muslim grave: a low plastered bed with two upright stones, lying across the direction of prayer. 38 triangles. */
 export function grave(b: Builder, x: number, z: number, color: number, s = 1): void {
-  const S = new Sheet();
-  S.block(-0.95 * s, 0.95 * s, 0, 0.34 * s, -0.42 * s, 0.42 * s);
-  for (const e of [-1, 1]) S.block(e * 0.84 * s - 0.08, e * 0.84 * s + 0.08, 0.3 * s, (e > 0 ? 0.95 : 0.75) * s, -0.2 * s, 0.2 * s);
-  S.put(b, color, { at: [x, 0, z] });
+  return b.lasting(() => {
+    const S = new Sheet();
+    S.block(-0.95 * s, 0.95 * s, 0, 0.34 * s, -0.42 * s, 0.42 * s);
+    for (const e of [-1, 1]) S.block(e * 0.84 * s - 0.08, e * 0.84 * s + 0.08, 0.3 * s, (e > 0 ? 0.95 : 0.75) * s, -0.2 * s, 0.2 * s);
+    S.put(b, color, { at: [x, 0, z] });
+  });
 }
 
 // ------------------------------------------------------------------ the square tower
@@ -551,9 +557,11 @@ export function greatMosque(b: Builder, o: GreatOpts): void {
 }
 /** Reed mats in rows before the prayer wall, between the supports k0 and k1. */
 export function mats(b: Builder, k0: number, k1: number): void {
-  const S = new Sheet();
-  for (let k = k0; k < k1; k++) for (const z of [-28, -26.4, -22, -20.4]) S.poly([col(k) + 0.6, 0.125, z], [col(k + 1) - 0.6, 0.125, z], [col(k + 1) - 0.6, 0.125, z + 1.1], [col(k) + 0.6, 0.125, z + 1.1]);
-  S.put(b, mix(P.reedMat, P.mosaicOchre, 0.25), STILL);
+  return b.loose(() => {
+    const S = new Sheet();
+    for (let k = k0; k < k1; k++) for (const z of [-28, -26.4, -22, -20.4]) S.poly([col(k) + 0.6, 0.125, z], [col(k + 1) - 0.6, 0.125, z], [col(k + 1) - 0.6, 0.125, z + 1.1], [col(k) + 0.6, 0.125, z + 1.1]);
+    S.put(b, mix(P.reedMat, P.mosaicOchre, 0.25), STILL);
+  });
 }
 
 /** The great tower of 1318, the same in 05 and 06. */

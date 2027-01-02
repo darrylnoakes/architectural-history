@@ -259,14 +259,16 @@ function dress(b: Builder, cut: boolean): void {
 
   // the drum tower's curtain, with crests, and its two white tufts
   const cloth = tint(P.norenIndigo, 0.02);
-  b.group({ at: [0, 3.55, ZF + 1.0] }, () => {
-    b.box(3.0, 1.5, 0.05, cloth, { at: [0, 0.3, 0.78], ...J });
-    b.sym((s) => b.box(0.05, 1.5, 1.5, cloth, { at: [s * 1.5, 0.3, 0], ...J }));
-    b.box(3.02, 0.14, 0.06, P.shikkui, { at: [0, 0.42, 0.79], ...J });
-    crest(b, [0, 1.12, 0.81], 0.42, P.shikkui, cloth);
-    b.sym((s) => {
-      b.cyl(0.05, 1.6, P.bamboo, { at: [s * 1.2, 2.1, 0.5], segs: 4, ...J });
-      b.blob(0.3, P.white, { at: [s * 1.2, 3.7, 0.5], detail: 0, stretch: [1, 0.8, 1], ...J });
+  b.loose(() => {
+    b.group({ at: [0, 3.55, ZF + 1.0] }, () => {
+      b.box(3.0, 1.5, 0.05, cloth, { at: [0, 0.3, 0.78], ...J });
+      b.sym((s) => b.box(0.05, 1.5, 1.5, cloth, { at: [s * 1.5, 0.3, 0], ...J }));
+      b.box(3.02, 0.14, 0.06, P.shikkui, { at: [0, 0.42, 0.79], ...J });
+      crest(b, [0, 1.12, 0.81], 0.42, P.shikkui, cloth);
+      b.sym((s) => {
+        b.cyl(0.05, 1.6, P.bamboo, { at: [s * 1.2, 2.1, 0.5], segs: 4, ...J });
+        b.blob(0.3, P.white, { at: [s * 1.2, 3.7, 0.5], detail: 0, stretch: [1, 0.8, 1], ...J });
+      });
     });
   });
   // the row of painted boards above the pent roof: actors as patches of colour, or film scenes
@@ -316,7 +318,7 @@ function inside(b: Builder, film: boolean, again: boolean): void {
   const J = { jitter: false as const };
   // inside: the striped draw-curtain bunched at the left of the stage, lanterns along the galleries
   const stripe = [P.black, 0xb8653a, P.leafDark];
-  for (let i = 0; i < 6; i++) b.box(0.24, 3.9, 0.16, stripe[i % 3], { at: [-6.35 + i * 0.24, ST, ZS - 0.1 - (i % 2) * 0.12], ...J });
+  b.loose(() => { for (let i = 0; i < 6; i++) b.box(0.24, 3.9, 0.16, stripe[i % 3], { at: [-6.35 + i * 0.24, ST, ZS - 0.1 - (i % 2) * 0.12], ...J }); });
   for (const z of [0.7, 2.9, 5.1, 7.3]) {
     lantern(b, [-GX + 0.25, G2 - 0.85, z], 0.17, { band: P.shuNuri });
   }
@@ -333,10 +335,12 @@ function inside(b: Builder, film: boolean, again: boolean): void {
   }
   if (film) {
     // the screen in front of the set, the narrator at his desk, the projection box at the back
-    b.box(5.6, 0.12, 0.12, P.timberBlack, { at: [-0.4, ST + 3.75, ZS - 0.7], ...J });
-    b.box(5.2, 3.4, 0.06, P.white, { at: [-0.4, ST + 0.35, ZS - 0.7], glow: true, ...J });
-    for (const x of [-3.1, 2.3]) b.box(0.14, 3.9, 0.14, P.timberBlack, { at: [x, ST, ZS - 0.7], ...J });
-    b.box(0.8, 0.9, 0.5, P.oakDark, { at: [-4.2, ST, ZS - 1.0], ...J });
+    b.loose(() => {
+      b.box(5.6, 0.12, 0.12, P.timberBlack, { at: [-0.4, ST + 3.75, ZS - 0.7], ...J });
+      b.box(5.2, 3.4, 0.06, P.white, { at: [-0.4, ST + 0.35, ZS - 0.7], glow: true, ...J });
+      for (const x of [-3.1, 2.3]) b.box(0.14, 3.9, 0.14, P.timberBlack, { at: [x, ST, ZS - 0.7], ...J });
+    });
+    b.loose(() => { b.box(0.8, 0.9, 0.5, P.oakDark, { at: [-4.2, ST, ZS - 1.0], ...J }); });
     stander(b, [-4.2, ST, ZS - 1.6], P.black);
     b.box(2.6, 2.1, 1.7, P.totanRust, { at: [0, G2 + 0.02, ZG + 1.4], ...J });
     b.box(0.35, 0.35, 0.1, P.windowLit, { at: [0, G2 + 1.3, ZG + 0.52], ...J });

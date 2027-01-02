@@ -109,13 +109,15 @@ export const victorianMill: BuildingDef = {
     b.cyl(0.35, 4.0, P.castIron, { at: [kx, 0, BANK + 0.8], segs: 8 });
     b.group({ at: [kx, 3.6, BANK + 0.8], rot: [0.45, 0, 0] }, () => b.box(0.25, 0.25, 4.6, P.castIron, { at: [0, 0, -2.0] }));
     b.box(0.04, 3.4, 0.04, P.black, { at: [kx, 2.0, BANK - 3.05] });
-    b.group({ at: [-4, WATER - 0.2, BANK - 2.8] }, () => {
-      b.box(12, 0.9, 3.0, P.timberBlack);
-      b.box(11, 0.1, 2.6, P.oakDark, { at: [0, 0.82, 0] });
-      for (const x of [-3.5, 0, 3.5]) b.blob(1.0, P.castIron, { at: [x, 0.8, 0], stretch: [1.5, 0.7, 1.1], detail: 0 });
-      b.box(0.15, 5, 0.15, P.oak, { at: [-4.5, 0.9, 0] });
+    b.loose(() => {
+      b.group({ at: [-4, WATER - 0.2, BANK - 2.8] }, () => {
+        b.box(12, 0.9, 3.0, P.timberBlack);
+        b.box(11, 0.1, 2.6, P.oakDark, { at: [0, 0.82, 0] });
+        for (const x of [-3.5, 0, 3.5]) b.blob(1.0, P.castIron, { at: [x, 0.8, 0], stretch: [1.5, 0.7, 1.1], detail: 0 });
+        b.box(0.15, 5, 0.15, P.oak, { at: [-4.5, 0.9, 0] });
+      });
     });
-    b.blob(1.2, P.black, { at: [16.6, 0, -6.6], stretch: [0.9, 0.6, 1.8] });
+    b.loose(() => b.blob(1.2, P.black, { at: [16.6, 0, -6.6], stretch: [0.9, 0.6, 1.8] }));
 
     b.collider(ew, ed, { at: [ex, 0, ez] });
     b.collider(bw, bd, { at: [bx, 0, bz] });

@@ -75,7 +75,9 @@ export const colonyMosque: BuildingDef = {
     // ---- inside: the niche in the back wall, tiled; mats in rows; a tube light and ceiling fans
     b.archway(2.2, 3.1, tile, { at: [0, 0.38, ZB + 0.4], t: 0.2, open: 1.2, openH: 2.5, shape: 'pointed', blind: green });
     b.stairs(0.7, 0.7, 0.9, 3, P.terrazzo, { at: [1.7, 0.38, ZB + 0.85] });
-    for (const z of [-8.6, -6.6, -4.6, -2.6, -0.6, 1.4]) b.box(13.4, 0.02, 1.15, green, { at: [0, 0.38, z], ...STILL });
+    b.loose(() => {
+      for (const z of [-8.6, -6.6, -4.6, -2.6, -0.6, 1.4]) b.box(13.4, 0.02, 1.15, green, { at: [0, 0.38, z], ...STILL });
+    });
     flat(b, [rectOutline(0, 0.8, 5.4, 5.2)], tint(wall, -0.05), { at: [0, 0, ZB], facing: '-z' });
     for (const [x, y] of [[-5.2, 1.9], [5.2, 1.9], [-5.2, 5.4], [5.2, 5.4]] as const) b.window(1.1, 1.3, { at: [x, y, ZB], facing: '-z', frame: slab });
 
@@ -102,7 +104,7 @@ export const colonyMosque: BuildingDef = {
     });
     flat(b, [0.8, 1.15, 1.5, 1.85, 2.2].map((y) => rectOutline(-5.3, y, 3.4, 0.04)), tint(P.giSheet, -0.12), { at: [0, 0, 11.6], z: 0.05 });
     flat(b, [rectOutline(4.6, 1.2, 1.2, 0.08), rectOutline(6.0, 1.7, 1.2, 0.08)], P.pine, { at: [0, 0, 11.6], z: 0.05 });
-    flat(b, [rectOutline(4.3, 1.28, 0.3, 0.3), rectOutline(4.9, 1.28, 0.4, 0.22), rectOutline(5.8, 1.78, 0.5, 0.3)], P.marigold, { at: [0, 0, 11.6], z: 0.06 });
+    b.loose(() => flat(b, [rectOutline(4.3, 1.28, 0.3, 0.3), rectOutline(4.9, 1.28, 0.4, 0.22), rectOutline(5.8, 1.78, 0.5, 0.3)], P.marigold, { at: [0, 0, 11.6], z: 0.06 }));
     b.box(3.2, 0.9, 0.5, P.tungOilWood, { at: [5.3, 0.2, 11.55] });
     // the gate: a pointed arch between the shops, its iron leaves open
     b.archway(6.2, 4.4, wall, { at: [0, 0.2, 11.3], t: 0.35, open: 2.6, openH: 3.4, shape: 'pointed', surround: green });

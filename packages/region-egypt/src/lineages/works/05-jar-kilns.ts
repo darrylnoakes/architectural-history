@@ -11,11 +11,13 @@ const QULLA: P2[] = [[0.07, 0], [0.13, 0.11], [0.04, 0.24], [0.085, 0.38]];
 
 /** A net of jars hung over a beast's back: rows of round shapes either side. */
 function netLoad(b: Builder, at: V, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    const J = new Bag();
-    for (const s of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - (r % 2); i++) J.turn(s * (0.42 + 0.06 * (2 - r)), -0.52 + i * 0.33 + (r % 2) * 0.16, [[0.05, 0.5 + r * 0.29], [0.18, 0.66 + r * 0.29], [0, 0.84 + r * 0.29]], 6);
-    J.put(b, color, STILL);
-    bars(b, [-0.6, 0, 0.55].map((z) => [[-0.62, 0.62, z], [0.62, 0.62, z], 0.04] as [V, V, number]), P.oakSilver, STILL);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const J = new Bag();
+      for (const s of [-1, 1]) for (let r = 0; r < 3; r++) for (let i = 0; i < 4 - (r % 2); i++) J.turn(s * (0.42 + 0.06 * (2 - r)), -0.52 + i * 0.33 + (r % 2) * 0.16, [[0.05, 0.5 + r * 0.29], [0.18, 0.66 + r * 0.29], [0, 0.84 + r * 0.29]], 6);
+      J.put(b, color, STILL);
+      bars(b, [-0.6, 0, 0.55].map((z) => [[-0.62, 0.62, z], [0.62, 0.62, z], 0.04] as [V, V, number]), P.oakSilver, STILL);
+    });
   });
 }
 
@@ -92,7 +94,7 @@ export const jarKilns: BuildingDef = {
     // ---- fuel, ash, sherds
     const F = new Bag();
     for (let i = 0; i < 9; i++) F.turn(0.2 + (i % 3) * 0.8, -13.6 + Math.floor(i / 3) * 0.75, [[0.4, 0.03], [0.24, 0.8], [0.42, 1.7], [0, 1.6]], 6);
-    F.put(b, mix(P.reedMat, P.oakSilver, 0.4));
+    b.loose(() => F.put(b, mix(P.reedMat, P.oakSilver, 0.4)));
     heap(b, 14.9, -12.6, 1.6, 0.9, ash); heap(b, 9.0, -13.4, 2.2, 1.1, tint(P.terracotta, 0.08), { sz: 0.8 });
 
     // ---- jars: drying rows, grey when wet and pale when dry, with gangways between
@@ -120,9 +122,11 @@ export const jarKilns: BuildingDef = {
     // ================= 1990: tourist ware, plastic
     if (late) {
       for (const [c, k] of [[P.faienceBlue, 0], [P.reliefGreen, 1], [P.terracotta, 2], [P.terracotta, 3]]) pots(b, grid(7.6 + k * 1.75, 8.7 + k * 1.75, 3, 5.4, 6.8, 3, 0.62, 0.03), k > 1 ? [[0.13, 0], [0.2, 0.3], [0.22, 0.34], [0, 0.26]] : [[0.08, 0], [0.18, 0.2], [0.09, 0.36], [0.12, 0.42], [0, 0.4]], c, { n: 6, ...STILL });
-      boxes(b, [[10.8, 0.5, 6.1, 7.2, 0.12, 2.0], ...[7.6, 10.8, 14.0].map((x) => [x, 0, 6.1, 0.2, 0.5, 1.8] as Bx)], P.oakSilver, STILL);
-      bars(b, [[[7.2, 0, 4.7], [7.2, 2.5, 4.7], 0.08], [[14.4, 0, 4.7], [14.4, 2.5, 4.7], 0.08], [[7.2, 0, 7.5], [7.2, 2.3, 7.5], 0.08], [[14.4, 0, 7.5], [14.4, 2.3, 7.5], 0.08]], P.steel, STILL);
-      new Bag().quad([7.0, 2.32, 7.8], [14.6, 2.32, 7.8], [14.6, 2.56, 4.4], [7.0, 2.56, 4.4]).quad([7.0, 2.3, 4.4 + 3.4], [7.0, 2.54, 4.4], [14.6, 2.54, 4.4], [14.6, 2.3, 7.8]).put(b, 0x3f78a8, STILL);
+      b.loose(() => boxes(b, [[10.8, 0.5, 6.1, 7.2, 0.12, 2.0], ...[7.6, 10.8, 14.0].map((x) => [x, 0, 6.1, 0.2, 0.5, 1.8] as Bx)], P.oakSilver, STILL));
+      b.loose(() => {
+        bars(b, [[[7.2, 0, 4.7], [7.2, 2.5, 4.7], 0.08], [[14.4, 0, 4.7], [14.4, 2.5, 4.7], 0.08], [[7.2, 0, 7.5], [7.2, 2.3, 7.5], 0.08], [[14.4, 0, 7.5], [14.4, 2.3, 7.5], 0.08]], P.steel, STILL);
+        new Bag().quad([7.0, 2.32, 7.8], [14.6, 2.32, 7.8], [14.6, 2.56, 4.4], [7.0, 2.56, 4.4]).quad([7.0, 2.3, 4.4 + 3.4], [7.0, 2.54, 4.4], [14.6, 2.54, 4.4], [14.6, 2.3, 7.8]).put(b, 0x3f78a8, STILL);
+      });
       pots(b, [[-10.2, 0.05, 1.0], [-10.0, 0.05, 2.0], [-10.4, 0.05, 5.4]], [[0.28, 0], [0.36, 0.55], [0.3, 0.55], [0, 0.4]], 0x2f6fb0, { n: 9, ...STILL });
       pots(b, [[-9.4, 0.05, 1.6], [-9.7, 0.05, 6.2]], [[0.2, 0], [0.26, 0.42], [0, 0.32]], 0xc23b34, { n: 9, ...STILL });
       heap(b, KB[0] + 0.3, KB[1] + 5.2, 1.0, 0.4, P.terracotta, { n: 7, ...STILL });

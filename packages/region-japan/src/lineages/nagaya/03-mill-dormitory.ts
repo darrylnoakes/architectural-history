@@ -56,8 +56,8 @@ function range(b: Builder): void {
       for (let i = 0; i < 5; i++) for (const row of [0, 1]) quilts[(i + row) % 2].push([x - 1.7 + i * 0.85, upper + 0.06, ZF - 1.3 - row * 2.35, 0.7, 0.16, 1.7]);
     }
     boxes(b, seams, P.norenIndigo);
-    boxes(b, quilts[0], mix(P.norenIndigo, P.white, 0.25));
-    boxes(b, quilts[1], P.pinkWash);
+    b.loose(() => { boxes(b, quilts[0], mix(P.norenIndigo, P.white, 0.25)); });
+    b.loose(() => { boxes(b, quilts[1], P.pinkWash); });
   }
   // boarding below the sills, a boarded band at the floor
   b.box(X1 - X0 + 0.08, 0.95, D + 0.08, board, { at: [0, BASE, CZ] });

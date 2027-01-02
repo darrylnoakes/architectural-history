@@ -383,10 +383,12 @@ export function rangeAt(b: Builder, x: number, z: number, rotY: number, ...args:
 
 /** A ginkgo, the tree of Confucian temples: a tall trunk and a high, narrow crown. `h` its height. */
 export function ginkgo(b: Builder, x: number, z: number, h: number): void {
-  const leaf = mix(P.leaf, P.glazeYellow, 0.22);
-  b.cyl(h * 0.04, h * 0.6, P.bark, { at: [x, 0, z], rTop: h * 0.025, segs: 6 });
-  b.blob(h * 0.22, leaf, { at: [x, h * 0.62, z], stretch: [1, 1.5, 1], detail: 0 });
-  b.blob(h * 0.15, tint(leaf, 0.03), { at: [x + h * 0.08, h * 0.45, z - h * 0.04], detail: 0 });
+  return b.lasting(() => {
+    const leaf = mix(P.leaf, P.glazeYellow, 0.22);
+    b.cyl(h * 0.04, h * 0.6, P.bark, { at: [x, 0, z], rTop: h * 0.025, segs: 6 });
+    b.blob(h * 0.22, leaf, { at: [x, h * 0.62, z], stretch: [1, 1.5, 1], detail: 0 });
+    b.blob(h * 0.15, tint(leaf, 0.03), { at: [x + h * 0.08, h * 0.45, z - h * 0.04], detail: 0 });
+  });
 }
 
 /**
@@ -580,15 +582,17 @@ function linsp(n: number, a: number, b: number): number[] {
 
 /** A stele: a stone slab with a carved head, on a plain base (or a tortoise, `tortoise`). Faces +Z. */
 export function stele(b: Builder, x: number, z: number, h: number, o?: { rotY?: number; tortoise?: boolean; stone?: number }): void {
-  const stone = o?.stone ?? tint(P.qingLimestone, -0.06);
-  b.group({ at: [x, 0, z], rotY: o?.rotY ?? 0 }, () => {
-    if (o?.tortoise) {
-      b.blob(0.7, stone, { at: [0, 0.35, 0], stretch: [1, 0.55, 1.5], detail: 0 });
-      b.box(0.3, 0.25, 0.4, stone, { at: [0, 0.2, 0.95] });
-    }
-    const y0 = o?.tortoise ? 0.6 : 0;
-    b.box(0.9, h, 0.24, stone, { at: [0, y0, 0] });
-    b.box(1.0, 0.45, 0.28, tint(stone, 0.04), { at: [0, y0 + h, 0] });
+  return b.lasting(() => {
+    const stone = o?.stone ?? tint(P.qingLimestone, -0.06);
+    b.group({ at: [x, 0, z], rotY: o?.rotY ?? 0 }, () => {
+      if (o?.tortoise) {
+        b.blob(0.7, stone, { at: [0, 0.35, 0], stretch: [1, 0.55, 1.5], detail: 0 });
+        b.box(0.3, 0.25, 0.4, stone, { at: [0, 0.2, 0.95] });
+      }
+      const y0 = o?.tortoise ? 0.6 : 0;
+      b.box(0.9, h, 0.24, stone, { at: [0, y0, 0] });
+      b.box(1.0, 0.45, 0.28, tint(stone, 0.04), { at: [0, y0 + h, 0] });
+    });
   });
 }
 
@@ -601,9 +605,11 @@ export function burner(b: Builder, x: number, z: number): void {
 
 /** A paper lantern hanging from a beam (dim and warm at night). */
 export function lantern(b: Builder, x: number, y: number, z: number): void {
-  b.box(0.03, 0.3, 0.03, P.lacquerBlack, { at: [x, y - 0.3, z], jitter: false });
-  b.cyl(0.2, 0.5, P.windowLit, { at: [x, y - 0.8, z], rTop: 0.2, segs: 6, jitter: false });
-  b.light([x, 0, z], 3.2, 0xffb060);
+  return b.loose(() => {
+    b.box(0.03, 0.3, 0.03, P.lacquerBlack, { at: [x, y - 0.3, z], jitter: false });
+    b.cyl(0.2, 0.5, P.windowLit, { at: [x, y - 0.8, z], rTop: 0.2, segs: 6, jitter: false });
+    b.light([x, 0, z], 3.2, 0xffb060);
+  });
 }
 
 /** Paving: a flat slab laid on the ground. */
@@ -737,9 +743,11 @@ export function dachengHall(b: Builder, x: number, z: number): number {
 
 /** A round broadleaf tree, placed without randomness so that it stays put from stage to stage. */
 export function roundTree(b: Builder, x: number, z: number, h: number, color: number = P.leaf): void {
-  b.cyl(h * 0.045, h * 0.45, P.bark, { at: [x, 0, z], rTop: h * 0.03, segs: 5 });
-  b.blob(h * 0.3, color, { at: [x, h * 0.66, z], stretch: [1.15, 0.95, 1.15], detail: 0 });
-  b.blob(h * 0.2, tint(color, -0.03), { at: [x + h * 0.16, h * 0.56, z + h * 0.06], detail: 0 });
+  return b.lasting(() => {
+    b.cyl(h * 0.045, h * 0.45, P.bark, { at: [x, 0, z], rTop: h * 0.03, segs: 5 });
+    b.blob(h * 0.3, color, { at: [x, h * 0.66, z], stretch: [1.15, 0.95, 1.15], detail: 0 });
+    b.blob(h * 0.2, tint(color, -0.03), { at: [x + h * 0.16, h * 0.56, z + h * 0.06], detail: 0 });
+  });
 }
 
 /**
@@ -799,8 +807,10 @@ export function garden(b: Builder): void {
   roundTree(b, -5.5, -24.6, 8.5, P.leafDark);
   roundTree(b, 8.0, -23.0, 7.0);
   roundTree(b, 15.6, -17.4, 8.0, P.leafDark);
-  b.cyl(0.2, 5.2, P.bark, { at: [1.8, 0, -16.2], rTop: 0.14, segs: 5 });
-  b.blob(2.2, P.leafDark, { at: [1.8, 6.0, -16.2], stretch: [1.25, 0.42, 1.25] });
+  b.lasting(() => {
+    b.cyl(0.2, 5.2, P.bark, { at: [1.8, 0, -16.2], rTop: 0.14, segs: 5 });
+    b.blob(2.2, P.leafDark, { at: [1.8, 6.0, -16.2], stretch: [1.25, 0.42, 1.25] });
+  });
   b.box(6.0, 0.3, 4.0, P.jinshanGranite, { at: [-7.0, 0, -22.2], jitter: false });
   b.box(5.4, 0.04, 3.4, P.water, { at: [-7.0, 0.28, -22.2], mat: 'glass', jitter: false });
 }
@@ -899,9 +909,11 @@ export function mingRevisions(b: Builder): void {
     // the hall's doors boarded up, stores stacked in the court
     b.box(4.6, 2.4, 0.1, tint(P.tungOilWood, -0.1), { at: [TX, 1.4, HALL_Z + 4.55], ...q });
     for (const bx of [-0.7, 0.7]) b.box(4.8, 0.16, 0.06, P.lacquerBlack, { at: [TX, 1.6 + bx + 0.7, HALL_Z + 4.62], ...q });
-    for (const [x, z] of [[TX - 3.0, 4.2], [TX - 1.9, 3.9], [TX + 2.6, 4.4]] as [number, number][]) {
-      b.box(1.0, 0.8, 0.9, P.tungOilWood, { at: [x, 1.25, z], ...q });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[TX - 3.0, 4.2], [TX - 1.9, 3.9], [TX + 2.6, 4.4]] as [number, number][]) {
+        b.box(1.0, 0.8, 0.9, P.tungOilWood, { at: [x, 1.25, z], ...q });
+      }
+    });
   }
   if (b.since(1985)) {
     // steles gathered in the galleries and the court, a museum board by the gate

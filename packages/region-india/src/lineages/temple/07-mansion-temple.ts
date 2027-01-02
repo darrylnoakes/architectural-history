@@ -42,7 +42,7 @@ export const mansionTemple: BuildingDef = {
     const paint = [P.sindoor, P.glazeTileGreen, P.kalashGold];
 
     // ---- the raised ground of the court, with plain brick sides on the lanes
-    b.box(X * 2 - 0.1, UP, F0 - BACK, mix(P.lakhauri, P.limewashOld, 0.35), { at: [0, 0, (F0 + BACK) / 2] });
+    b.solid(() => b.box(X * 2 - 0.1, UP, F0 - BACK, mix(P.lakhauri, P.limewashOld, 0.35), { at: [0, 0, (F0 + BACK) / 2] }));
     b.deck(X * 2, F0 - BACK, UP, { at: [0, 0, (F0 + BACK) / 2] });
 
     // ---- the front range: two storeys and a parapet over the street
@@ -56,7 +56,9 @@ export const mansionTemple: BuildingDef = {
       for (let i = 0; i < 5; i++) {
         const x = cx - w / 2 + ((i + 0.5) * w) / 5;
         // goods laid out on the shop's edge
-        if (b.chance(0.75)) b.box(1.3, 0.28, 0.5, b.pick([P.marigold, P.sindoor, P.khaprail, P.glazeTileYellow]), { at: [x, 0.42, F1 + 0.55] });
+        b.loose(() => {
+          if (b.chance(0.75)) b.box(1.3, 0.28, 0.5, b.pick([P.marigold, P.sindoor, P.khaprail, P.glazeTileYellow]), { at: [x, 0.42, F1 + 0.55] });
+        });
       }
       b.chhajja(w, 0.95, light, { at: [cx, S1 + 0.12, F1 + 0.3], spacing: w / 5, bracketH: 0.55, bracketForm: 'strut' });
       // upper storey: screens in shallow arches, and one projecting balcony
@@ -173,7 +175,7 @@ export const mansionTemple: BuildingDef = {
     // sacred basil in its pot, a cow in the street
     b.box(1.0, 1.1, 1.0, wash, { at: [7.6, UP, 7.4] });
     b.box(1.2, 0.14, 1.2, light, { at: [7.6, UP + 1.1, 7.4] });
-    b.blob(0.42, P.leaf, { at: [7.6, UP + 1.55, 7.4], detail: 0 });
+    b.lasting(() => b.blob(0.42, P.leaf, { at: [7.6, UP + 1.55, 7.4], detail: 0 }));
     cow(b, [-7.2, 0, 21], 1.3);
 
     // ---- colliders
@@ -223,7 +225,7 @@ export const mansionTemple: BuildingDef = {
       b.box(1.32, 0.25, 0.55, P.acpSilver, { at: [0, 2.1, F1 + 1.9], jitter: false });
       b.sym((s) => b.box(0.05, 0.9, 1.6, P.stainless, { at: [s * 1.3, 0, F1 + 2.0], jitter: false }));
       // awnings over the queue
-      b.sym((s) => b.beam([s * 7.6, UP + 4.6, 9.4], [s * 7.6, UP + 4.2, 5.6], 6.4, 0.04, s > 0 ? P.saffron : P.marigold, { jitter: false }));
+      b.loose(() => b.sym((s) => b.beam([s * 7.6, UP + 4.6, 9.4], [s * 7.6, UP + 4.2, 5.6], 6.4, 0.04, s > 0 ? P.saffron : P.marigold, { jitter: false })));
       b.box(0.8, 0.5, 0.12, P.sintexBlack, { at: [0, 5.5, F1 + 1.1], jitter: false });
     }
   },

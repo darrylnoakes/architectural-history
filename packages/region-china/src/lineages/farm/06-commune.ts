@@ -147,28 +147,36 @@ export const commune: BuildingDef = {
     patch(b, FX1 - FX0, FZ1 - FZ0, concrete, [(FX0 + FX1) / 2, (FZ0 + FZ1) / 2], 0.08);
     b.deck(FX1 - FX0, FZ1 - FZ0, 0.08, { at: [(FX0 + FX1) / 2, 0, (FZ0 + FZ1) / 2] });
     const grain = mix(P.crop, P.gold, 0.2);
-    for (const [x, z, w, d] of [[-1.0, 6.5, 6.0, 4.0], [5.6, 6.5, 5.0, 4.0], [2.4, 11.2, 9.0, 2.4]] as const) {
-      patch(b, w, d, grain, [x, z], 0.11);
-    }
+    b.loose(() => {
+      for (const [x, z, w, d] of [[-1.0, 6.5, 6.0, 4.0], [5.6, 6.5, 5.0, 4.0], [2.4, 11.2, 9.0, 2.4]] as const) {
+        patch(b, w, d, grain, [x, z], 0.11);
+      }
+    });
     // a pedal thresher: a drum of wire teeth turned by a treadle, in a wooden tub
     const tx = 4.4;
     const tz = 1.2;
-    b.box(1.6, 0.55, 1.1, tint(P.oak, -0.04), { at: [tx, 0.08, tz] });
-    b.log(0.3, 1.3, P.iron, { at: [tx, 0.5, tz + 0.1], segs: 8 });
-    b.box(1.8, 0.7, 0.06, tint(P.oak, -0.04), { at: [tx, 0.6, tz - 0.55] });
-    b.beam([tx - 0.3, 0.1, tz + 0.9], [tx - 0.3, 0.35, tz + 0.3], 0.1, 0.04, P.iron);
+    b.loose(() => {
+      b.box(1.6, 0.55, 1.1, tint(P.oak, -0.04), { at: [tx, 0.08, tz] });
+      b.log(0.3, 1.3, P.iron, { at: [tx, 0.5, tz + 0.1], segs: 8 });
+      b.box(1.8, 0.7, 0.06, tint(P.oak, -0.04), { at: [tx, 0.6, tz - 0.55] });
+      b.beam([tx - 0.3, 0.1, tz + 0.9], [tx - 0.3, 0.35, tz + 0.3], 0.1, 0.04, P.iron);
+    });
     // a winnowing machine: a wooden box with a hopper on top and the fan drum at one end
     const wx = 8.6;
     const wz = 2.0;
-    b.box(1.8, 0.9, 0.6, tint(P.oak, 0.04), { at: [wx, 0.38, wz] });
-    b.extrude([[-0.35, 0], [0.35, 0], [0.5, 0.5], [-0.5, 0.5]], 0.6, tint(P.oak, 0.04), { at: [wx + 0.2, 1.28, wz] });
-    b.log(0.55, 0.62, tint(P.oak, 0.02), { at: [wx - 0.9, 0.35, wz], axis: 'x', segs: 10, rotY: Math.PI / 2 });
-    b.sym((s) => b.box(0.08, 0.4, 0.08, tint(P.oak, -0.1), { at: [wx + s * 0.8, 0.08, wz] }));
+    b.loose(() => {
+      b.box(1.8, 0.9, 0.6, tint(P.oak, 0.04), { at: [wx, 0.38, wz] });
+      b.extrude([[-0.35, 0], [0.35, 0], [0.5, 0.5], [-0.5, 0.5]], 0.6, tint(P.oak, 0.04), { at: [wx + 0.2, 1.28, wz] });
+      b.log(0.55, 0.62, tint(P.oak, 0.02), { at: [wx - 0.9, 0.35, wz], axis: 'x', segs: 10, rotY: Math.PI / 2 });
+      b.sym((s) => b.box(0.08, 0.4, 0.08, tint(P.oak, -0.1), { at: [wx + s * 0.8, 0.08, wz] }));
+    });
     for (const [x, z] of [[-3.6, 0.6], [9.6, 12.2], [-3.8, 12.0], [11.8, -0.4]] as const) strawStack(b, [x, 0.08, z], 1.2, 3.0);
     // carrying baskets and a handcart
-    b.box(0.9, 0.12, 2.0, tint(P.oak, 0.02), { at: [-1.4, 0.45, 1.0] });
-    b.sym((s) => b.log(0.32, 0.08, P.castIron, { at: [-1.4 + s * 0.5, 0.08, 1.0], axis: 'x', segs: 8 }));
-    b.beam([-1.4, 0.55, 2.0], [-1.4, 0.35, 3.4], 0.6, 0.06, tint(P.oak, 0.02));
+    b.loose(() => {
+      b.box(0.9, 0.12, 2.0, tint(P.oak, 0.02), { at: [-1.4, 0.45, 1.0] });
+      b.sym((s) => b.log(0.32, 0.08, P.castIron, { at: [-1.4 + s * 0.5, 0.08, 1.0], axis: 'x', segs: 8 }));
+      b.beam([-1.4, 0.55, 2.0], [-1.4, 0.35, 3.4], 0.6, 0.06, tint(P.oak, 0.02));
+    });
 
     // ---- the ancestral hall, now the canteen: three bays, curved fire gables, a lattice front
     const hw = HXS[3] - HXS[0];
@@ -237,11 +245,13 @@ export const commune: BuildingDef = {
       // the canteen's red board over the door, and its long tables and benches out front
       b.panel(3.4, 0.8, P.sloganRed, { at: [HX, HE - 0.7, hfz + 0.15], facing: '+z', depth: 0.06, jitter: false });
       strokes(b, 4, 0.5, P.gold, [HX, HE - 0.55, hfz + 0.2], '+z', 7, 0.25);
-      for (const x of [-2.6, 2.4, 7.4]) {
-        b.box(3.6, 0.08, 0.8, tint(P.oak, 0.04), { at: [x, 0.72, -3.0], jitter: false });
-        b.sym((s) => b.box(0.08, 0.72, 0.7, tint(P.oak, -0.04), { at: [x + s * 1.6, 0, -3.0], jitter: false }));
-        b.sym((s) => b.box(3.4, 0.42, 0.25, tint(P.oak, -0.02), { at: [x, 0, -3.0 + s * 0.65], jitter: false }));
-      }
+      b.loose(() => {
+        for (const x of [-2.6, 2.4, 7.4]) {
+          b.box(3.6, 0.08, 0.8, tint(P.oak, 0.04), { at: [x, 0.72, -3.0], jitter: false });
+          b.sym((s) => b.box(0.08, 0.72, 0.7, tint(P.oak, -0.04), { at: [x + s * 1.6, 0, -3.0], jitter: false }));
+          b.sym((s) => b.box(3.4, 0.42, 0.25, tint(P.oak, -0.02), { at: [x, 0, -3.0 + s * 0.65], jitter: false }));
+        }
+      });
     } else {
       b.panel(2.2, 0.55, P.white, { at: [HX, HE - 0.55, hfz + 0.15], facing: '+z', depth: 0.06, jitter: false });
       strokes(b, 3, 0.36, P.black, [HX, HE - 0.47, hfz + 0.2], '+z', 3, 0.3);

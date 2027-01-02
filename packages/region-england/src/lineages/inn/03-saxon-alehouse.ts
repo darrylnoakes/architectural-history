@@ -76,7 +76,7 @@ export const saxonAlehouse: BuildingDef = {
       // mash tubs and a vat by the door
       barrel(b, [3.0, 0, 0.9], tint(P.oak, 0.04));
       barrel(b, [3.1, 0, -0.9], P.oak);
-      b.lathe([[0.01, 0], [0.55, 0], [0.62, 0.5], [0.58, 0.52]], tint(P.oak, -0.04), { at: [3.4, 0, 0], segs: 10 });
+      b.loose(() => b.lathe([[0.01, 0], [0.55, 0], [0.62, 0.5], [0.58, 0.52]], tint(P.oak, -0.04), { at: [3.4, 0, 0], segs: 10 }));
     });
 
     // ---- outside: trestle and benches, barrels, a wattle fence round the yard
@@ -97,12 +97,16 @@ export const saxonAlehouse: BuildingDef = {
     fence(-10, -10, 10, -10);
     fence(10, -10, 10, 6);
     // log pile and chopping block
-    b.group({ at: [-8.2, 0, -7.6] }, () => {
-      for (let i = 0; i < 4; i++) b.log(0.13, 1.8, P.bark, { at: [0, 0, i * 0.27], segs: 6 });
-      for (let i = 0; i < 3; i++) b.log(0.13, 1.8, tint(P.bark, 0.05), { at: [0, 0.22, 0.13 + i * 0.27], segs: 6 });
+    b.loose(() => {
+      b.group({ at: [-8.2, 0, -7.6] }, () => {
+        for (let i = 0; i < 4; i++) b.log(0.13, 1.8, P.bark, { at: [0, 0, i * 0.27], segs: 6 });
+        for (let i = 0; i < 3; i++) b.log(0.13, 1.8, tint(P.bark, 0.05), { at: [0, 0.22, 0.13 + i * 0.27], segs: 6 });
+      });
     });
-    b.cyl(0.3, 0.55, P.bark, { at: [-6.6, 0, -6.6], segs: 7 });
-    pole(b, [-6.6, 0.55, -6.6], [-6.3, 1.1, -6.4], 0.03, P.oak, 4);
+    b.loose(() => {
+      b.cyl(0.3, 0.55, P.bark, { at: [-6.6, 0, -6.6], segs: 7 });
+      pole(b, [-6.6, 0.55, -6.6], [-6.3, 1.1, -6.4], 0.03, P.oak, 4);
+    });
     b.tree(7, { at: [-7.5, 0, 7.5] });
 
     b.collider(W, D, { at: [HX, 0, HZ] });

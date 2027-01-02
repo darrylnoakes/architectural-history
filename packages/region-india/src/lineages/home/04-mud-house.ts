@@ -108,11 +108,15 @@ export const mudHouse: BuildingDef = {
     for (const z of [-1.3, 1.3]) for (const k of [1, -1]) b.cyl(0.06, k > 0 ? 1.95 : 1.55, P.oakDark, { at: [lx + s * k * 0.95, 0, lz + z], segs: 4, ...Q });
     b.extrude([[-1.25, 1.5], [1.25, 2.0], [1.25, 2.22], [-1.25, 1.74]], 3.1, oneOf(b, 'lean', [P.thatch, P.thatchOld]), { at: [lx, 0, lz], rotY: s > 0 ? 0 : Math.PI });
     b.box(0.7, 0.32, 0.55, tint(mud, -0.06), { at: [lx, 0, lz + 0.9], ...Q });
-    b.box(0.22, 0.05, 0.22, P.windowLit, { at: [lx, 0.32, lz + 0.9], ...Q });
-    b.light([lx - s * 0.3, 0, lz + 0.9], 2.2, 0xff8a3c);
+    b.loose(() => {
+      b.box(0.22, 0.05, 0.22, P.windowLit, { at: [lx, 0.32, lz + 0.9], ...Q });
+      b.light([lx - s * 0.3, 0, lz + 0.9], 2.2, 0xff8a3c);
+    });
     // the grain jar, a smaller one, the water pots
-    b.lathe([[0.42, 0], [0.62, 0.55], [0.58, 1.25], [0.34, 1.55], [0.36, 1.66], [0, 1.72]], tint(P.gobarPlaster, 0.05), { at: [0.2, 0, -1.5 + (plan === 0 ? -2.3 : 0)], segs: 9, ...Q });
-    if (plan === 0) b.lathe([[0.3, 0], [0.45, 0.4], [0.4, 0.9], [0, 1.15]], tint(P.gobarPlaster, -0.02), { at: [-s * 0.9, 0, -3.9], segs: 8, ...Q });
+    b.loose(() => b.lathe([[0.42, 0], [0.62, 0.55], [0.58, 1.25], [0.34, 1.55], [0.36, 1.66], [0, 1.72]], tint(P.gobarPlaster, 0.05), { at: [0.2, 0, -1.5 + (plan === 0 ? -2.3 : 0)], segs: 9, ...Q }));
+    b.loose(() => {
+      if (plan === 0) b.lathe([[0.3, 0], [0.45, 0.4], [0.4, 0.9], [0, 1.15]], tint(P.gobarPlaster, -0.02), { at: [-s * 0.9, 0, -3.9], segs: 8, ...Q });
+    });
     pot(b, [-s * 0.6, 0, 1.4], 0.25, P.terracotta);
     pot(b, [-s * 0.05, 0, 1.45], 0.22, tint(P.terracotta, -0.05));
 
@@ -122,7 +126,7 @@ export const mudHouse: BuildingDef = {
       block(ux - 1.55, ux + 1.55, 2.2, 5.0, h + 0.05, 2.0, 1);
       leaves(b, 0.8, 1.6, P.oak, [ux + s * 1.5, h + 0.06, 3.6], s > 0 ? '+x' : '-x', 0.03);
     } else {
-      b.box(1.7, 0.05, 1.3, oneOf(b, 'dry', [P.wheatRipe, P.mustardField, P.khaprail]), { at: [-s * 1.4, h + 0.05, 4.3], ...Q });
+      b.loose(() => b.box(1.7, 0.05, 1.3, oneOf(b, 'dry', [P.wheatRipe, P.mustardField, P.khaprail]), { at: [-s * 1.4, h + 0.05, 4.3], ...Q }));
       if (trait(b, 'bed') < 0.6) charpoy(b, [-s * 2.6, h + 0.05, 3.3], 0.15);
     }
     flight(b, 0.75, h + 0.05, 2.7, 10, tint(mud, 0.02), [s * 0.35, 0, -0.85], Math.PI);
@@ -141,8 +145,10 @@ export const mudHouse: BuildingDef = {
     if (b.since(1400)) nicheLamp(b, [lampX, 1.25, zf + 0.05], '+z');
     else {
       flats(b, [[0, 0, 0.26, 0.28]], SHADE, [lampX, 1.25, zf], '+z', 0.05);
-      flats(b, [[0, 0.04, 0.07, 0.1]], P.windowLit, [lampX, 1.25, zf], '+z', 0.07);
-      b.light([lampX, 0, zf + 0.65], 1.8, 0xff9a48);
+      b.loose(() => {
+        flats(b, [[0, 0.04, 0.07, 0.1]], P.windowLit, [lampX, 1.25, zf], '+z', 0.07);
+        b.light([lampX, 0, zf + 0.65], 1.8, 0xff9a48);
+      });
     }
     if (b.since(1400)) {
       const lime = tint(P.limewashOld, 0.02);

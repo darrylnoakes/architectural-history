@@ -101,28 +101,40 @@ export const hearthHut: BuildingDef = {
       b.blob(0.2, b.pick([P.rubble, P.tufa, P.peperino]), { at: [hx + Math.sin(a) * 1.1, 0.1, hz + Math.cos(a) * 1.1], stretch: [1, 0.7, 1], detail: 0 });
     }
     // embers and ash
-    b.blob(0.35, 0x8a8178, { at: [hx, 0.08, hz], stretch: [1.4, 0.3, 1.2], detail: 0 });
-    b.blob(0.18, P.cladRed, { at: [hx + 0.1, 0.13, hz - 0.1], stretch: [1.4, 0.5, 1], detail: 0 });
-    b.blob(0.12, P.doorYellow, { at: [hx - 0.15, 0.15, hz + 0.1], detail: 0 });
-    // spit on two forked posts, with a joint on it
-    b.sym((s) => {
-      pole(b, [hx + s * 0.95, 0, hz], [hx + s * 0.95, 1.05, hz], 0.05, post);
-      b.beam([hx + s * 0.95, 0.95, hz], [hx + s * 1.1, 1.2, hz], 0.05, 0.05, post);
-      b.beam([hx + s * 0.95, 0.95, hz], [hx + s * 0.8, 1.2, hz], 0.05, 0.05, post);
+    b.loose(() => {
+      b.blob(0.35, 0x8a8178, { at: [hx, 0.08, hz], stretch: [1.4, 0.3, 1.2], detail: 0 });
+      b.blob(0.18, P.cladRed, { at: [hx + 0.1, 0.13, hz - 0.1], stretch: [1.4, 0.5, 1], detail: 0 });
+      b.blob(0.12, P.doorYellow, { at: [hx - 0.15, 0.15, hz + 0.1], detail: 0 });
     });
-    pole(b, [hx - 1.25, 1.08, hz], [hx + 1.25, 1.08, hz], 0.035, P.oakDark);
-    b.blob(0.22, 0x8c4a3a, { at: [hx, 0.98, hz], stretch: [1.5, 0.8, 0.9], detail: 0 });
+    // spit on two forked posts, with a joint on it
+    b.loose(() => {
+      b.sym((s) => {
+        pole(b, [hx + s * 0.95, 0, hz], [hx + s * 0.95, 1.05, hz], 0.05, post);
+        b.beam([hx + s * 0.95, 0.95, hz], [hx + s * 1.1, 1.2, hz], 0.05, 0.05, post);
+        b.beam([hx + s * 0.95, 0.95, hz], [hx + s * 0.8, 1.2, hz], 0.05, 0.05, post);
+      });
+    });
+    b.loose(() => {
+      pole(b, [hx - 1.25, 1.08, hz], [hx + 1.25, 1.08, hz], 0.035, P.oakDark);
+      b.blob(0.22, 0x8c4a3a, { at: [hx, 0.98, hz], stretch: [1.5, 0.8, 0.9], detail: 0 });
+    });
     // a clay cooking stand (fornello) with a pot on it
-    b.cyl(0.32, 0.5, tint(impasto, 0.12), { at: [hx + 1.2, 0, hz + 1.5], rTop: 0.28, segs: 8 });
-    b.panel(0.22, 0.2, P.timberBlack, { at: [hx + 1.2, 0.05, hz + 1.5 + 0.31], facing: '+z', depth: 0.03 });
-    b.lathe([[0.0, 0], [0.18, 0.02], [0.3, 0.2], [0.26, 0.4], [0.28, 0.44], [0.0, 0.44]], impasto, { at: [hx + 1.2, 0.5, hz + 1.5], segs: 8 });
+    b.loose(() => {
+      b.cyl(0.32, 0.5, tint(impasto, 0.12), { at: [hx + 1.2, 0, hz + 1.5], rTop: 0.28, segs: 8 });
+      b.panel(0.22, 0.2, P.timberBlack, { at: [hx + 1.2, 0.05, hz + 1.5 + 0.31], facing: '+z', depth: 0.03 });
+      b.lathe([[0.0, 0], [0.18, 0.02], [0.3, 0.2], [0.26, 0.4], [0.28, 0.44], [0.0, 0.44]], impasto, { at: [hx + 1.2, 0.5, hz + 1.5], segs: 8 });
+    });
     // log benches round the fire, and a pile of firewood
-    for (const [x, z, r] of [[hx - 2.3, hz + 0.3, 0.2], [hx + 0.3, hz - 2.2, 1.6], [hx - 0.4, hz + 2.3, 1.5]] as const) {
-      b.log(0.18, 1.9, P.bark, { at: [x, 0, z], rotY: r, segs: 6 });
-    }
-    for (let i = 0; i < 6; i++) {
-      b.log(0.09, 1.3, tint(P.bark, (i % 3) * 0.04), { at: [hx + 2.6 + (i % 3) * 0.2, (i > 2 ? 0.17 : 0), hz - 1.6 + (i % 3) * 0.18], axis: 'z', segs: 5 });
-    }
+    b.loose(() => {
+      for (const [x, z, r] of [[hx - 2.3, hz + 0.3, 0.2], [hx + 0.3, hz - 2.2, 1.6], [hx - 0.4, hz + 2.3, 1.5]] as const) {
+        b.log(0.18, 1.9, P.bark, { at: [x, 0, z], rotY: r, segs: 6 });
+      }
+    });
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) {
+        b.log(0.09, 1.3, tint(P.bark, (i % 3) * 0.04), { at: [hx + 2.6 + (i % 3) * 0.2, (i > 2 ? 0.17 : 0), hz - 1.6 + (i % 3) * 0.18], axis: 'z', segs: 5 });
+      }
+    });
 
     // ---------------- storage: jars beside the hut, a pit, a raised granary
     bigJar(b, [-7.2, 0, 0.4], 1.0, impasto);
@@ -141,7 +153,7 @@ export const hearthHut: BuildingDef = {
     b.box(2.1, 1.1, 1.9, daub, { at: [gx, 1.3, gz] });
     b.panel(0.6, 0.8, P.timberBlack, { at: [gx, 1.35, gz + 0.95], facing: '+z', depth: 0.04 });
     b.gable(2.1, 1.9, 1.25, thatch, { at: [gx, 2.4, gz], overhang: 0.3, thick: 0.18, wall: daub });
-    b.beam([gx - 0.3, 0, gz + 2.1], [gx - 0.3, 1.2, gz + 1.15], 0.4, 0.06, P.oak);
+    b.loose(() => { b.beam([gx - 0.3, 0, gz + 2.1], [gx - 0.3, 1.2, gz + 1.15], 0.4, 0.06, P.oak); });
 
     // ---------------- a wattle fence behind, and oaks
     for (const x of spread(14, -10, 9.5)) {

@@ -138,68 +138,76 @@ export function water(b: Builder, w: number, d: number, at: Vec3, color: number 
 
 /** A Roman amphora standing on `at` (about 1.1 m tall). */
 export function amphora(b: Builder, at: Vec3, color: number = P.terracotta): void {
-  b.lathe(
-    [
-      [0.02, 0],
-      [0.06, 0.12],
-      [0.17, 0.4],
-      [0.19, 0.62],
-      [0.15, 0.78],
-      [0.07, 0.84],
-      [0.06, 1.05],
-      [0.08, 1.1],
-    ],
-    color,
-    { at, segs: 8 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [0.02, 0],
+        [0.06, 0.12],
+        [0.17, 0.4],
+        [0.19, 0.62],
+        [0.15, 0.78],
+        [0.07, 0.84],
+        [0.06, 1.05],
+        [0.08, 1.1],
+      ],
+      color,
+      { at, segs: 8 },
+    );
+  });
 }
 
 /** A rounded storage jar (dolium or orcio), its base on `at`. */
 export function jar(b: Builder, at: Vec3, h: number, color: number = P.terracotta): void {
-  b.lathe(
-    [
-      [h * 0.15, 0],
-      [h * 0.34, h * 0.25],
-      [h * 0.36, h * 0.55],
-      [h * 0.24, h * 0.88],
-      [h * 0.18, h * 0.92],
-      [h * 0.2, h],
-    ],
-    color,
-    { at, segs: 9 },
-  );
+  return b.loose(() => {
+    b.lathe(
+      [
+        [h * 0.15, 0],
+        [h * 0.34, h * 0.25],
+        [h * 0.36, h * 0.55],
+        [h * 0.24, h * 0.88],
+        [h * 0.18, h * 0.92],
+        [h * 0.2, h],
+      ],
+      color,
+      { at, segs: 9 },
+    );
+  });
 }
 
 /** A donkey (or mule), about 1.2 m at the shoulder, facing +X before rotY. */
 export function donkey(b: Builder, at: Vec3, rotY = 0, color = 0x8a7b6c): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.1, 0.5, 0.42, color, { at: [0, 0.65, 0] });
-    for (const x of [-0.42, 0.42]) for (const z of [-0.13, 0.13]) b.box(0.1, 0.68, 0.1, color, { at: [x, 0, z] });
-    b.beam([0.5, 1.0, 0], [0.75, 1.25, 0], 0.22, 0.24, color);
-    b.box(0.42, 0.2, 0.2, color, { at: [0.92, 1.12, 0], rot: [0, 0, -0.5] });
-    for (const z of [-0.06, 0.06]) b.box(0.05, 0.28, 0.06, color, { at: [0.72, 1.32, z] });
-    b.beam([-0.55, 1.05, 0], [-0.7, 0.55, 0], 0.05, 0.05, color);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.1, 0.5, 0.42, color, { at: [0, 0.65, 0] });
+      for (const x of [-0.42, 0.42]) for (const z of [-0.13, 0.13]) b.box(0.1, 0.68, 0.1, color, { at: [x, 0, z] });
+      b.beam([0.5, 1.0, 0], [0.75, 1.25, 0], 0.22, 0.24, color);
+      b.box(0.42, 0.2, 0.2, color, { at: [0.92, 1.12, 0], rot: [0, 0, -0.5] });
+      for (const z of [-0.06, 0.06]) b.box(0.05, 0.28, 0.06, color, { at: [0.72, 1.32, z] });
+      b.beam([-0.55, 1.05, 0], [-0.7, 0.55, 0], 0.05, 0.05, color);
+    });
   });
 }
 
 /** A rowing or cargo boat: a hull of length L and beam w along X, its waterline at WATER. */
 export function boat(b: Builder, at: Vec3, L: number, w: number, color: number = P.oak, rotY = 0): void {
-  b.group({ at: [at[0], WATER - 0.25, at[2]], rotY }, () => {
-    // hull profile in XY, extruded across the beam, then the deck inside
-    const h = Math.min(1.1, w * 0.45);
-    b.extrude(
-      [
-        [-L / 2, h],
-        [-L / 2 + 0.6, 0],
-        [L / 2 - 0.9, 0],
-        [L / 2, h + 0.2],
-        [L / 2 - 0.3, h + 0.2],
-        [L / 2 - 0.9, h],
-      ],
-      w,
-      color,
-    );
-    b.box(L - 1.2, 0.06, w - 0.24, P.oakDark, { at: [-0.1, h - 0.18, 0] });
+  return b.loose(() => {
+    b.group({ at: [at[0], WATER - 0.25, at[2]], rotY }, () => {
+      // hull profile in XY, extruded across the beam, then the deck inside
+      const h = Math.min(1.1, w * 0.45);
+      b.extrude(
+        [
+          [-L / 2, h],
+          [-L / 2 + 0.6, 0],
+          [L / 2 - 0.9, 0],
+          [L / 2, h + 0.2],
+          [L / 2 - 0.3, h + 0.2],
+          [L / 2 - 0.9, h],
+        ],
+        w,
+        color,
+      );
+      b.box(L - 1.2, 0.06, w - 0.24, P.oakDark, { at: [-0.1, h - 0.18, 0] });
+    });
   });
 }
 

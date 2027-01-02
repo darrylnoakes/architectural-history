@@ -81,7 +81,7 @@ export const merchantHouse: BuildingDef = {
     const px = (xs[4] + xs[5]) / 2;
     b.box(1.9, 2.2, 0.06, P.black, { at: [px, 0.1, ZF], jitter: false });
     b.lattice(0.95, 2.1, wood, { at: [px + 0.46, 0.14, ZF + 0.03], facing: '+z', pattern: 'bars', cells: [6, 1], lower: 0.4, backing: P.shojiPaper });
-    b.noren(1.8, 0.7, P.norenIndigo, { at: [px, 1.6, ZF + 0.12], facing: '+z' });
+    b.loose(() => b.noren(1.8, 0.7, P.norenIndigo, { at: [px, 1.6, ZF + 0.12], facing: '+z' }));
 
     // ---- inside the shop: a matted floor, screens at the back, and the counting place
     const zi = ZF - ROOM / 2;
@@ -92,11 +92,13 @@ export const merchantHouse: BuildingDef = {
     b.box(4.0, 0.34, 0.07, board, { at: [XC, H1 - 0.74, ZF + 0.02] });
     const f = FLOOR + 0.05;
     const cx = xs[3] - 0.35;
-    b.box(1.1, 0.42, 0.5, P.keyaki, { at: [cx, f, ZF - 1.5] });
-    b.box(0.4, 0.05, 0.3, P.shikkui, { at: [cx, f + 0.42, ZF - 1.5] });
-    const fold = { pattern: 'bars' as const, backing: null };
-    b.lattice(1.5, 0.6, wood, { at: [cx, f, ZF - 1.0], facing: '+z', cells: [10, 1], ...fold });
-    b.lattice(0.9, 0.6, wood, { at: [cx - 0.75, f, ZF - 1.45], facing: '-x', cells: [6, 1], ...fold });
+    b.loose(() => {
+      b.box(1.1, 0.42, 0.5, P.keyaki, { at: [cx, f, ZF - 1.5] });
+      b.box(0.4, 0.05, 0.3, P.shikkui, { at: [cx, f + 0.42, ZF - 1.5] });
+      const fold = { pattern: 'bars' as const, backing: null };
+      b.lattice(1.5, 0.6, wood, { at: [cx, f, ZF - 1.0], facing: '+z', cells: [10, 1], ...fold });
+      b.lattice(0.9, 0.6, wood, { at: [cx - 0.75, f, ZF - 1.45], facing: '-x', cells: [6, 1], ...fold });
+    });
     b.figure({ at: [cx, f - 0.6, ZF - 2.0], color: P.norenIndigo });
     // the balance on its stand
     const sx = XC + 1.15;
@@ -181,8 +183,8 @@ export const merchantHouse: BuildingDef = {
     b.cyl(0.5, 0.02, P.black, { at: [-0.4, 0.76, -3.8], segs: 8 });
     b.sym((s) => b.box(0.14, 2.3, 0.14, wood, { at: [-0.4 + s * 0.95, 0, -3.8] }));
     b.gable(2.4, 1.6, 0.55, P.kokera, { at: [-0.4, 2.3, -3.8], overhang: 0.2, thick: 0.07 });
-    for (const [x, z] of [[1.4, -1.6], [2.1, -1.9], [1.7, -2.5]]) b.cyl(0.36, 0.8, P.sugiBoard, { at: [x, 0, z], segs: 8, rTop: 0.4 });
-    for (const [x, y] of [[-8.6, 0], [-7.9, 0], [-8.25, 0.45]]) b.box(0.66, 0.44, 0.95, P.rushMat, { at: [x, y + 0.03, -8.2] });
+    b.loose(() => { for (const [x, z] of [[1.4, -1.6], [2.1, -1.9], [1.7, -2.5]]) b.cyl(0.36, 0.8, P.sugiBoard, { at: [x, 0, z], segs: 8, rTop: 0.4 }); });
+    b.loose(() => { for (const [x, y] of [[-8.6, 0], [-7.9, 0], [-8.25, 0.45]]) b.box(0.66, 0.44, 0.95, P.rushMat, { at: [x, y + 0.03, -8.2] }); });
 
     // ---- the three storehouses at the bottom of the plot, as far as may be from the kitchen fire
     b.group({ at: [-5.8, 0, -12.0] }, () => kura(b, 6.1, 3.9, 8.0, { storeys: 3, boards: 1.6, rise: 1.4 }));
@@ -196,11 +198,13 @@ export const merchantHouse: BuildingDef = {
 
     // ---- a pedlar setting out, his goods on a pole
     b.figure({ at: [-0.6, 0, 14.4], color: P.norenBrown });
-    b.beam([-1.6, 1.42, 14.4], [0.4, 1.42, 14.4], 0.05, 0.05, P.bamboo);
-    for (const x of [-1.5, 0.3]) {
-      b.box(0.42, 0.5, 0.42, P.rushMat, { at: [x, 0.45, 14.4] });
-      b.box(0.02, 0.5, 0.02, P.rushMat, { at: [x, 0.93, 14.4] });
-    }
+    b.loose(() => {
+      b.beam([-1.6, 1.42, 14.4], [0.4, 1.42, 14.4], 0.05, 0.05, P.bamboo);
+      for (const x of [-1.5, 0.3]) {
+        b.box(0.42, 0.5, 0.42, P.rushMat, { at: [x, 0.45, 14.4] });
+        b.box(0.02, 0.5, 0.02, P.rushMat, { at: [x, 0.93, 14.4] });
+      }
+    });
 
     b.collider(W, D, { at: [XC, 0, ZC] });
     b.collider(rw, rd, { at: [rc, 0, (RZ1 + ZB) / 2] });

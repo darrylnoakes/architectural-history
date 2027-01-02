@@ -28,7 +28,7 @@ export const contemporaryVilla: BuildingDef = {
     const BANK = { w: 23.6, d: 12.6, h: 4.0, z: -6.5, ridge: 12 };
     const bankAt = (x: number, z: number) =>
       BANK.h * Math.max(0, Math.min(1, (BANK.d / 2 - Math.abs(z - BANK.z)) / (BANK.d / 2), (BANK.w / 2 - Math.abs(x)) / ((BANK.w - BANK.ridge) / 2)));
-    b.hip(BANK.w, BANK.d, BANK.h, P.grassDry, { at: [0, 0, BANK.z], ridge: BANK.ridge });
+    b.solid(() => b.hip(BANK.w, BANK.d, BANK.h, P.grassDry, { at: [0, 0, BANK.z], ridge: BANK.ridge }));
     b.box(23, 0.03, 25, P.grassDry, { at: [0, 0, 0] });
     b.collider(23, 8, { at: [0, 0, -8.8] });
     // ---- lower floor: stone walls and a glass front, its planted roof meeting the slope

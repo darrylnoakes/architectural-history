@@ -225,7 +225,7 @@ export function buildBrasserie(b: Builder, restored: boolean): void {
     // planters marking the terrace, young trees in the paving, a bicycle stand
     for (const x of [-4.4, -0.2, 4.2]) {
       b.box(1.4, 0.7, 0.6, P.cladGrey, { at: [x, 0.06, 10.2] });
-      b.blob(0.55, P.leafDark, { at: [x, 0.95, 10.2], stretch: [1.4, 0.7, 0.8], detail: 0 });
+      b.lasting(() => { b.blob(0.55, P.leafDark, { at: [x, 0.95, 10.2], stretch: [1.4, 0.7, 0.8], detail: 0 }); });
     }
     b.tree(5.0, { at: [-8.6, 0.06, 10.0], kind: 'round', color: P.leaf });
     b.tree(5.0, { at: [9.0, 0.06, 10.0], kind: 'round', color: P.leaf });
@@ -236,11 +236,13 @@ export function buildBrasserie(b: Builder, restored: boolean): void {
     b.cyl(0.08, 3.6, iron, { at: [-1.8, 0.12, 9.4], segs: 6 });
     b.cyl(0.16, 0.45, P.windowLit, { at: [-1.8, 3.7, 9.4], rTop: 0.24, segs: 4 });
     b.cone(0.28, 0.25, iron, { at: [-1.8, 4.15, 9.4], segs: 4 });
-    b.group({ at: [3.4, 0, 10.2], rotY: -Math.PI / 2 }, () => {
-      b.box(1.6, 0.15, 3.0, P.doorGreen, { at: [0, 0.8, 0] });
-      b.sym((s) => b.log(0.55, 0.1, P.oakDark, { at: [s * 0.85, 0, 0.8], segs: 8 }));
-      b.sym((s) => b.log(0.45, 0.1, P.oakDark, { at: [s * 0.85, 0, -0.9], segs: 8 }));
-      for (const z of [-0.9, 0, 0.9]) b.log(0.3, 1.2, P.oak, { at: [0, 0.95, z], segs: 7 });
+    b.loose(() => {
+      b.group({ at: [3.4, 0, 10.2], rotY: -Math.PI / 2 }, () => {
+        b.box(1.6, 0.15, 3.0, P.doorGreen, { at: [0, 0.8, 0] });
+        b.sym((s) => b.log(0.55, 0.1, P.oakDark, { at: [s * 0.85, 0, 0.8], segs: 8 }));
+        b.sym((s) => b.log(0.45, 0.1, P.oakDark, { at: [s * 0.85, 0, -0.9], segs: 8 }));
+        for (const z of [-0.9, 0, 0.9]) b.log(0.3, 1.2, P.oak, { at: [0, 0.95, z], segs: 7 });
+      });
     });
     horse(b, [6.6, 0, 10.2], Math.PI / 2, 0x6b4a32);
   }

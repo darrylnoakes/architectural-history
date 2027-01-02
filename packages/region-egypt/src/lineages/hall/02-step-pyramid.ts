@@ -67,7 +67,7 @@ export const stepPyramid: BuildingDef = {
     const old = b.since(300), dug = b.since(1895), office = !b.since(-2300);
     const stone = P.cliffLimestone;
     const c = old ? mix(stone, P.desertGravel, 0.25) : stone;
-    pile(b, dug ? STUMP : old ? WORN : WHOLE, c, dug);
+    b.solid(() => pile(b, dug ? STUMP : old ? WORN : WHOLE, c, dug));
     b.collider(A * 2 - 0.4, A * 2 - 0.4, { at: [PX, 0, PZ] });
 
     // ---- courses of rough blocks standing out of the faces of the lower steps
@@ -81,21 +81,23 @@ export const stepPyramid: BuildingDef = {
         blk.push([u, y, out, w, h, s, 0]);
       }
     });
-    if (!old) for (let s = 0; s < 4; s++) b.group({ at: [PX, 0, PZ], rotY: (s * Math.PI) / 2 }, () => {
-      const l = blk.filter((k) => k[5] === s);
-      const p: number[] = [];
-      for (const [x, y, z, w, h] of l) {
-        const q = (a: Vec3, d: Vec3, e: Vec3, g: Vec3) => p.push(...a, ...d, ...e, ...a, ...e, ...g);
-        const Z = z + 0.17, B = z - 0.3, a = x - w / 2, e = x + w / 2;
-        q([a, y, Z], [e, y, Z], [e, y + h, Z - 0.05], [a, y + h, Z - 0.05]);
-        q([a, y + h, Z - 0.05], [e, y + h, Z - 0.05], [e, y + h, B], [a, y + h, B]);
-        q([a, y, B], [a, y, Z], [a, y + h, Z - 0.05], [a, y + h, B]);
-        q([e, y, Z], [e, y, B], [e, y + h, B], [e, y + h, Z - 0.05]);
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-      g.computeVertexNormals();
-      b.add(g, tint(c, -0.045), { jitter: false });
+    b.solid(() => {
+      if (!old) for (let s = 0; s < 4; s++) b.group({ at: [PX, 0, PZ], rotY: (s * Math.PI) / 2 }, () => {
+        const l = blk.filter((k) => k[5] === s);
+        const p: number[] = [];
+        for (const [x, y, z, w, h] of l) {
+          const q = (a: Vec3, d: Vec3, e: Vec3, g: Vec3) => p.push(...a, ...d, ...e, ...a, ...e, ...g);
+          const Z = z + 0.17, B = z - 0.3, a = x - w / 2, e = x + w / 2;
+          q([a, y, Z], [e, y, Z], [e, y + h, Z - 0.05], [a, y + h, Z - 0.05]);
+          q([a, y + h, Z - 0.05], [e, y + h, Z - 0.05], [e, y + h, B], [a, y + h, B]);
+          q([a, y, B], [a, y, Z], [a, y + h, Z - 0.05], [a, y + h, B]);
+          q([e, y, Z], [e, y, B], [e, y + h, B], [e, y + h, Z - 0.05]);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+        g.computeVertexNormals();
+        b.add(g, tint(c, -0.045), { jitter: false });
+      });
     });
 
     // ---- fallen stone and sand about the foot

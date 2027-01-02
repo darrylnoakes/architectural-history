@@ -117,7 +117,7 @@ export const highSpeedStation: BuildingDef = {
     for (const x of [-14, -7, 0, 7, 14]) b.cyl(0.15, 4.6 - PY, steel, { at: [x, PY, -3.6], segs: 6 });
     b.beam([12, PY, -1.6], [16.4, 4.6, -1.6], 1.1, 0.4, P.steel); // escalator up to it
     // seats and the departures board
-    b.box(3, 0.45, 0.6, P.steel, { at: [-14, PY, 2.2] });
+    b.loose(() => { b.box(3, 0.45, 0.6, P.steel, { at: [-14, PY, 2.2] }); });
     b.box(3.4, 1.4, 0.2, P.black, { at: [0, PY + 2.4, 3.8] });
     b.box(3.0, 1.0, 0.03, P.windowLit, { at: [0, PY + 2.6, 3.92] });
     b.cyl(0.08, 2.4, P.steel, { at: [0, PY, 3.8], segs: 5 });

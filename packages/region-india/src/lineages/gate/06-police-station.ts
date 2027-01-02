@@ -6,36 +6,40 @@ const GX = 10.1, GW = 8.6; // the fire station: its middle and width
 
 /** A fire engine of the 1960s, 6 m long, nose toward +Z: bonnet, cab, body, ladder on top. About 250 triangles. */
 function engine(b: Builder, at: Vec3) {
-  const red = P.sindoor;
-  b.group({ at }, () => {
-    b.box(2.1, 0.7, 1.3, red, { at: [0, 0.6, 2.35], ...NJ });
-    b.box(2.2, 1.7, 1.5, red, { at: [0, 0.6, 1.0], ...NJ });
-    b.panel(1.8, 0.65, P.windowDark, { at: [0, 1.5, 1.75], facing: '+z', glow: false });
-    b.box(2.25, 1.45, 3.1, red, { at: [0, 0.6, -1.3], ...NJ });
-    b.box(2.3, 0.12, 3.12, P.white, { at: [0, 1.2, -1.3], ...NJ });
-    b.box(1.3, 0.4, 0.08, P.aluminium, { at: [0, 0.75, 3.0], ...NJ });
-    b.sym((s) => {
-      for (const z of [2.2, -1.7]) b.log(0.45, 0.32, P.black, { at: [s * 0.9, 0, z], segs: 9, ...NJ });
-      b.box(0.08, 0.1, 4.6, P.aluminium, { at: [s * 0.35, 2.4, -0.6], ...NJ });
-      b.sphere(0.12, 0xe8e2c0, { at: [s * 0.8, 1.05, 3.0], segs: 6, ...NJ });
+  return b.loose(() => {
+    const red = P.sindoor;
+    b.group({ at }, () => {
+      b.box(2.1, 0.7, 1.3, red, { at: [0, 0.6, 2.35], ...NJ });
+      b.box(2.2, 1.7, 1.5, red, { at: [0, 0.6, 1.0], ...NJ });
+      b.panel(1.8, 0.65, P.windowDark, { at: [0, 1.5, 1.75], facing: '+z', glow: false });
+      b.box(2.25, 1.45, 3.1, red, { at: [0, 0.6, -1.3], ...NJ });
+      b.box(2.3, 0.12, 3.12, P.white, { at: [0, 1.2, -1.3], ...NJ });
+      b.box(1.3, 0.4, 0.08, P.aluminium, { at: [0, 0.75, 3.0], ...NJ });
+      b.sym((s) => {
+        for (const z of [2.2, -1.7]) b.log(0.45, 0.32, P.black, { at: [s * 0.9, 0, z], segs: 9, ...NJ });
+        b.box(0.08, 0.1, 4.6, P.aluminium, { at: [s * 0.35, 2.4, -0.6], ...NJ });
+        b.sphere(0.12, 0xe8e2c0, { at: [s * 0.8, 1.05, 3.0], segs: 6, ...NJ });
+      });
+      for (let i = 0; i < 9; i++) b.box(0.7, 0.05, 0.06, P.aluminium, { at: [0, 2.42, -2.7 + i * 0.52], ...NJ });
+      b.box(0.26, 0.2, 0.26, P.tarpBlue, { at: [0, 2.3, 1.2], ...NJ });
     });
-    for (let i = 0; i < 9; i++) b.box(0.7, 0.05, 0.06, P.aluminium, { at: [0, 2.42, -2.7 + i * 0.52], ...NJ });
-    b.box(0.26, 0.2, 0.26, P.tarpBlue, { at: [0, 2.3, 1.2], ...NJ });
   });
 }
 
 /** A line of steel crowd barricades along X, painted yellow. */
 function barricade(b: Builder, at: Vec3, n: number, rotY = 0) {
-  b.group({ at, rotY }, () => {
-    const T = new Bag(), id = fr([0, 0, 0]);
-    for (let i = 0; i < n; i++) {
-      const x = (i - (n - 1) / 2) * 2.05;
-      for (const k of [-0.95, -0.32, 0.32, 0.95]) T.box(id, x + k - 0.025, x + k + 0.025, 0.1, 1.15, -0.025, 0.025);
-      for (const y of [0.2, 1.12]) T.box(id, x - 0.97, x + 0.97, y, y + 0.06, -0.03, 0.03);
-      for (const k of [-0.8, 0.8]) T.box(id, x + k - 0.03, x + k + 0.03, 0, 0.06, -0.35, 0.35);
-    }
-    T.add(b, P.hoardingYellow);
-    for (let i = 0; i < n; i++) b.box(1.2, 0.35, 0.04, i % 2 ? P.sindoor : P.doorBlue, { at: [(i - (n - 1) / 2) * 2.05, 0.55, 0.04], ...NJ });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const T = new Bag(), id = fr([0, 0, 0]);
+      for (let i = 0; i < n; i++) {
+        const x = (i - (n - 1) / 2) * 2.05;
+        for (const k of [-0.95, -0.32, 0.32, 0.95]) T.box(id, x + k - 0.025, x + k + 0.025, 0.1, 1.15, -0.025, 0.025);
+        for (const y of [0.2, 1.12]) T.box(id, x - 0.97, x + 0.97, y, y + 0.06, -0.03, 0.03);
+        for (const k of [-0.8, 0.8]) T.box(id, x + k - 0.03, x + k + 0.03, 0, 0.06, -0.35, 0.35);
+      }
+      T.add(b, P.hoardingYellow);
+      for (let i = 0; i < n; i++) b.box(1.2, 0.35, 0.04, i % 2 ? P.sindoor : P.doorBlue, { at: [(i - (n - 1) / 2) * 2.05, 0.55, 0.04], ...NJ });
+    });
   });
 }
 
@@ -158,7 +162,9 @@ export const policeStation: BuildingDef = {
       }
       b.box(3.4, 0.18, 3.4, conc, { at: [0, th, 0], ...NJ });
       b.box(2.8, th, 0.14, wall, { at: [0, 0, -1.33], ...NJ });
-      for (const x of [-0.7, -0.35, 0, 0.35]) b.box(0.13, 8.6, 0.05, P.gobarPlaster, { at: [x, 2.8, 0.7], ...NJ });
+      b.loose(() => {
+        for (const x of [-0.7, -0.35, 0, 0.35]) b.box(0.13, 8.6, 0.05, P.gobarPlaster, { at: [x, 2.8, 0.7], ...NJ });
+      });
       for (const z of [-0.3, 0.3]) b.box(0.06, th - 0.4, 0.06, P.steel, { at: [1.5, 0, z], ...NJ });
       for (let i = 1; i < 26; i++) b.box(0.05, 0.05, 0.6, P.steel, { at: [1.5, i * 0.43, 0], ...NJ });
     });
@@ -206,9 +212,11 @@ export const policeStation: BuildingDef = {
       b.group({ at: [4.7, 0, 13.0] }, () => {
         b.cyl(0.95, 0.4, P.white, { segs: 12, ...NJ });
         b.cyl(0.97, 0.13, P.hoardingRed, { at: [0, 0.14, 0], segs: 12, ...NJ });
-        b.cyl(0.045, 2.6, P.steel, { at: [0, 0.4, 0], segs: 6, ...NJ });
-        for (let i = 0; i < 5; i++) b.box(0.05, 0.9, 0.05, P.doorBlue, { at: [Math.sin(i * 0.9 + 1.35) * 0.85, 0.4, Math.cos(i * 0.9 + 1.35) * 0.85], ...NJ });
-        for (let i = 0; i < 2; i++) b.lathe([[1.35, 2.55], [0.75, 2.95], [0, 3.15]], i ? P.doorBlue : P.white, { segs: 4, start: i * Math.PI, sweep: Math.PI, ...NJ });
+        b.loose(() => {
+          b.cyl(0.045, 2.6, P.steel, { at: [0, 0.4, 0], segs: 6, ...NJ });
+          for (let i = 0; i < 5; i++) b.box(0.05, 0.9, 0.05, P.doorBlue, { at: [Math.sin(i * 0.9 + 1.35) * 0.85, 0.4, Math.cos(i * 0.9 + 1.35) * 0.85], ...NJ });
+          for (let i = 0; i < 2; i++) b.lathe([[1.35, 2.55], [0.75, 2.95], [0, 3.15]], i ? P.doorBlue : P.white, { segs: 4, start: i * Math.PI, sweep: Math.PI, ...NJ });
+        });
       });
     }
 

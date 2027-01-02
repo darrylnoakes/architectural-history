@@ -66,7 +66,7 @@ export function baileyYard(b: Builder) {
     b.shed(4.2, 3, 0.8, P.thatchOld, { at: [0, 2.4, 0], high: '-z' });
     b.box(1.2, 0.9, 1.0, P.rubble, { at: [0, 0, -0.5] });
   });
-  b.blob(1.4, P.thatch, { at: [11, 0.9, 13], stretch: [1, 1.1, 1] });
+  b.loose(() => { b.blob(1.4, P.thatch, { at: [11, 0.9, 13], stretch: [1, 1.1, 1] }); });
 }
 
 function build(b: Builder) {

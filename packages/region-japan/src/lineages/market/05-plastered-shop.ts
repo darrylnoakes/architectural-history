@@ -158,7 +158,7 @@ export const plasteredShop: BuildingDef = {
     well(b, [2.4, 0.03, -3.6], P.oakSilver, { roof: P.ibushiTile });
     b.box(1.3, 2.0, 1.2, P.sugiBoard, { at: [-11.4, 0, -7.4] });
     b.gable(1.3, 1.2, 0.35, P.ibushiTile, { at: [-11.4, 2.0, -7.4], overhang: 0.2, thick: 0.1 });
-    for (let r = 0; r < 3; r++) b.box(2.6, 0.28, 0.5, tint(P.bark, r * 0.03), { at: [-7.6, 0.03 + r * 0.28, -11.8] });
+    b.loose(() => { for (let r = 0; r < 3; r++) b.box(2.6, 0.28, 0.5, tint(P.bark, r * 0.03), { at: [-7.6, 0.03 + r * 0.28, -11.8] }); });
     b.plasterWall(25.2, 1.8, { at: [0, 0, -12.45], t: 0.3, footing: 0.25, color: P.shikkuiAged });
     b.plasterWall(22.4, 1.8, { at: [12.52, 0, -0.9], facing: '+x', t: 0.3, footing: 0.25, color: P.shikkuiAged });
     b.plasterWall(7.2, 1.8, { at: [-12.52, 0, -8.8], facing: '-x', t: 0.3, footing: 0.25, color: P.shikkuiAged });
@@ -188,18 +188,20 @@ export const plasteredShop: BuildingDef = {
       b.box(2 * KEN - 0.34, 1.5, 0.1, P.cream, { at: [sx, 0.72, ZF + 0.14], ...j });
       b.box(2 * KEN - 0.3, 0.14, 0.72, P.oakDark, { at: [sx, 2.2, ZF + 0.4], ...j });
       for (let i = 0; i <= 3; i++) b.box(0.06, 1.5, 0.06, P.oakDark, { at: [sx - KEN + 0.2 + (i * (2 * KEN - 0.4)) / 3, 0.72, ZF + 0.71], ...j });
-      for (const [i, c] of [P.bengara, P.norenIndigo, P.gold, P.leafDark, P.cream].entries()) {
-        b.box(0.42, 0.5 + (i % 2) * 0.35, 0.05, c, { at: [sx - 1.4 + i * 0.7, 1.05, ZF + 0.24], ...j });
-        b.box(0.5, 0.2, 0.3, tint(c, 0.05), { at: [sx - 1.4 + i * 0.7, 0.73, ZF + 0.44], ...j });
-      }
+      b.loose(() => {
+        for (const [i, c] of [P.bengara, P.norenIndigo, P.gold, P.leafDark, P.cream].entries()) {
+          b.box(0.42, 0.5 + (i % 2) * 0.35, 0.05, c, { at: [sx - 1.4 + i * 0.7, 1.05, ZF + 0.24], ...j });
+          b.box(0.5, 0.2, 0.3, tint(c, 0.05), { at: [sx - 1.4 + i * 0.7, 0.73, ZF + 0.44], ...j });
+        }
+      });
       b.box(2 * KEN - 0.5, 0.08, 0.05, P.windowLit, { at: [sx, 2.1, ZF + 0.3], ...j });
       b.light([sx, 0, ZF + 1.0], 3, 0xffd090);
     }
     // the shop curtain and the long curtain at the passage: renewed in 1999 in another colour
     const nc = b.since(1999) ? (cloth === P.norenBrown ? P.norenIndigo : P.norenBrown) : cloth;
-    b.noren(2 * KEN - 0.3, 0.75, nc, { at: [X0 + 4 * KEN, H1 - 1.16, ZF + 0.2], facing: '+z', crest: 'none', panels: 6 });
+    b.loose(() => b.noren(2 * KEN - 0.3, 0.75, nc, { at: [X0 + 4 * KEN, H1 - 1.16, ZF + 0.2], facing: '+z', crest: 'none', panels: 6 }));
     for (const k of [-1, 0, 1]) shopMark(b, mark, 0.4, P.shikkui, { at: [X0 + 4 * KEN + k * 1.2, H1 - 0.8, ZF + 0.36] });
-    b.noren(KEN - 0.5, 1.5, nc, { at: [bay(7) - 0.05, 0.85, ZF + 0.2], facing: '+z', crest: 'none', panels: 3 });
+    b.loose(() => b.noren(KEN - 0.5, 1.5, nc, { at: [bay(7) - 0.05, 0.85, ZF + 0.2], facing: '+z', crest: 'none', panels: 3 }));
     shopMark(b, mark, 0.75, P.shikkui, { at: [bay(7) - 0.05, 1.7, ZF + 0.36] });
 
     if (!b.since(1892)) {
@@ -239,10 +241,12 @@ export const plasteredShop: BuildingDef = {
       b.light([5.2, 0, 12.6], 6, 0xffe0b0);
       for (const x of [8.2, 10.4]) {
         b.box(1.2, 0.45, 0.5, P.timberBlack, { at: [x, 0.05, 12.2], ...j });
-        b.box(1.05, 0.4, 0.4, P.leafDark, { at: [x, 0.48, 12.2], ...j });
+        b.lasting(() => { b.box(1.05, 0.4, 0.4, P.leafDark, { at: [x, 0.48, 12.2], ...j }); });
       }
-      b.box(0.5, 1.5, 0.4, P.hinokiAged, { at: [bay(4) + 0.6, 0.05, ZF + 0.75], ...j });
-      for (const y of [0.7, 1.05, 1.35]) b.box(0.44, 0.2, 0.06, P.white, { at: [bay(4) + 0.6, y, ZF + 0.96], ...j });
+      b.loose(() => {
+        b.box(0.5, 1.5, 0.4, P.hinokiAged, { at: [bay(4) + 0.6, 0.05, ZF + 0.75], ...j });
+        for (const y of [0.7, 1.05, 1.35]) b.box(0.44, 0.2, 0.06, P.white, { at: [bay(4) + 0.6, y, ZF + 0.96], ...j });
+      });
       lantern(b, [X0 + 5 * KEN, H1 - 0.32, ZF + 0.62], { light: 4 });
     }
 

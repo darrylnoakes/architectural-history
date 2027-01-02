@@ -63,10 +63,12 @@ export const warCemetery: BuildingDef = {
       }
     }));
     boxes(b, B, tint(P.rendzinaSoil, -0.06), { jitter: false });
-    S.put(b, P.portland, { jitter: false });
-    F[0].put(b, P.olive);
-    F[1].put(b, tint(P.frescoRed, 0.06));
-    F[2].put(b, 0xd9c9d6);
+    b.lasting(() => {
+      S.put(b, P.portland, { jitter: false });
+      F[0].put(b, P.olive);
+      F[1].put(b, tint(P.frescoRed, 0.06));
+      F[2].put(b, 0xd9c9d6);
+    });
 
     // ---- the tall cross on its eight-sided base
     b.group({ at: [0, 0.05, 8.4] }, () => {

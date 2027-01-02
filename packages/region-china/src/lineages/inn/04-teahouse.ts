@@ -20,15 +20,17 @@ const QING = { sag: 0.38, upturn: 0.25, sweep: 0.5, ridgeColor: P.greyTileLight 
 
 /** A square table with a bench on two sides, cheaply: a top, a pedestal and two plank benches. */
 function teaTable(b: Builder, x: number, y: number, z: number, wood: number, rot = 0): void {
-  b.group({ at: [x, y, z], rotY: rot }, () => {
-    b.box(0.92, 0.07, 0.92, wood, { at: [0, 0.75, 0] });
-    b.box(0.7, 0.75, 0.7, tint(wood, -0.12), { at: [0, 0, 0] });
-    for (const s of [-1, 1]) {
-      b.box(1.0, 0.06, 0.24, tint(wood, 0.05), { at: [0, 0.42, s * 0.72] });
-      b.box(0.9, 0.42, 0.12, tint(wood, -0.15), { at: [0, 0, s * 0.72] });
-    }
-    b.cyl(0.07, 0.12, P.whitewash, { at: [0.15, 0.82, 0.1], segs: 5 }); // a teapot and a cup
-    b.cyl(0.04, 0.06, P.whitewash, { at: [-0.2, 0.82, -0.15], segs: 4 });
+  return b.loose(() => {
+    b.group({ at: [x, y, z], rotY: rot }, () => {
+      b.box(0.92, 0.07, 0.92, wood, { at: [0, 0.75, 0] });
+      b.box(0.7, 0.75, 0.7, tint(wood, -0.12), { at: [0, 0, 0] });
+      for (const s of [-1, 1]) {
+        b.box(1.0, 0.06, 0.24, tint(wood, 0.05), { at: [0, 0.42, s * 0.72] });
+        b.box(0.9, 0.42, 0.12, tint(wood, -0.15), { at: [0, 0, s * 0.72] });
+      }
+      b.cyl(0.07, 0.12, P.whitewash, { at: [0.15, 0.82, 0.1], segs: 5 }); // a teapot and a cup
+      b.cyl(0.04, 0.06, P.whitewash, { at: [-0.2, 0.82, -0.15], segs: 4 });
+    });
   });
 }
 
@@ -152,23 +154,29 @@ export const teahouse: BuildingDef = {
     b.box(2.4, 0.85, 0.8, P.greyBrick, { at: [sx, 0, sz] });
     b.box(2.5, 0.08, 0.9, P.greyBrickDark, { at: [sx, 0.85, sz] });
     b.panel(0.4, 0.3, P.windowLit, { at: [sx - 0.6, 0.2, sz + 0.4], facing: '+z' }); // the fire door, glowing
-    for (const x of spread(3, sx - 1.2, sx + 0.6)) {
-      b.cyl(0.22, 0.32, P.bronze, { at: [x, 0.93, sz], rTop: 0.14, segs: 7 });
-      b.beam([x + 0.16, 1.1, sz], [x + 0.34, 1.25, sz], 0.04, 0.04, P.bronze);
-    }
+    b.loose(() => {
+      for (const x of spread(3, sx - 1.2, sx + 0.6)) {
+        b.cyl(0.22, 0.32, P.bronze, { at: [x, 0.93, sz], rTop: 0.14, segs: 7 });
+        b.beam([x + 0.16, 1.1, sz], [x + 0.34, 1.25, sz], 0.04, 0.04, P.bronze);
+      }
+    });
     b.box(0.45, 1.6, 0.45, P.greyBrick, { at: [sx + 1.0, 0.93, sz - 0.1] });
     jar(b, [sx - 1.7, 0, sz], 1.1, P.greyBrickDark);
 
     // ---- upstairs: rows of tables facing the storyteller's platform at the east end
     const px = xs[4] + 1.5;
     b.box(2.6, 0.38, 3.8, tint(P.tungOilWood, -0.04), { at: [px, Y1, zc] });
-    b.box(0.9, 0.8, 1.6, P.lacquerRed, { at: [px + 0.2, Y1 + 0.38, zc] });
-    b.box(1.0, 0.05, 1.7, P.lacquerRed, { at: [px + 0.2, Y1 + 1.18, zc] });
-    for (const s of [-1, 1]) {
-      b.box(0.5, 0.45, 0.5, wood, { at: [px + 0.95, Y1 + 0.38, zc + s * 0.5] });
-      b.box(0.06, 0.6, 0.5, wood, { at: [px + 1.2, Y1 + 0.83, zc + s * 0.5] });
-    }
-    b.box(0.3, 0.9, 0.08, P.tungOilWood, { at: [px + 0.7, Y1 + 0.85, zc + 0.5], rot: [0, 0, 0.3] }); // a pipa leaning on a chair
+    b.loose(() => { b.box(0.9, 0.8, 1.6, P.lacquerRed, { at: [px + 0.2, Y1 + 0.38, zc] }); });
+    b.loose(() => { b.box(1.0, 0.05, 1.7, P.lacquerRed, { at: [px + 0.2, Y1 + 1.18, zc] }); });
+    b.loose(() => {
+      for (const s of [-1, 1]) {
+        b.box(0.5, 0.45, 0.5, wood, { at: [px + 0.95, Y1 + 0.38, zc + s * 0.5] });
+        b.box(0.06, 0.6, 0.5, wood, { at: [px + 1.2, Y1 + 0.83, zc + s * 0.5] });
+      }
+    });
+    b.loose(() => {
+      b.box(0.3, 0.9, 0.08, P.tungOilWood, { at: [px + 0.7, Y1 + 0.85, zc + 0.5], rot: [0, 0, 0.3] }); // a pipa leaning on a chair
+    });
     for (const x of [-6.4, -2.6, 1.2]) for (const z of [zc + 2.2, zc - 1.8]) teaTable(b, x, Y1, z, tint(wood, 0.1), Math.PI / 2);
 
     // ---- the roof: flush gables, a moderate Qing sag and a small lift; fire gables standing above it

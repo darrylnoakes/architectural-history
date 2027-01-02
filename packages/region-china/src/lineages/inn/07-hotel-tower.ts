@@ -27,7 +27,7 @@ function flag(b: Builder, x: number, z: number, colors: number[]): void {
   b.cyl(0.08, 10, P.aluminium, { at: [x, 0, z], rTop: 0.05, segs: 5, jitter: false });
   b.sphere(0.1, P.gold, { at: [x, 10.05, z], segs: 4 });
   const n = colors.length;
-  colors.forEach((c, i) => b.box(1.9 / n, 1.25, 0.03, c, { at: [x + 0.1 + (1.9 * (i + 0.5)) / n, 8.55, z], jitter: false }));
+  b.loose(() => { colors.forEach((c, i) => b.box(1.9 / n, 1.25, 0.03, c, { at: [x + 0.1 + (1.9 * (i + 0.5)) / n, 8.55, z], jitter: false })); });
 }
 
 export const hotelTower: BuildingDef = {
@@ -149,11 +149,13 @@ export const hotelTower: BuildingDef = {
     car(b, 'modern', tint(P.glazeYellow, -0.1), [TCX + 3.4, 0, PZF + 4.0], Math.PI / 2);
     for (const [z, c] of [[-13.6, P.black], [-9.2, P.white], [-4.6, P.cladGrey], [3.2, P.white], [7.4, P.postRed]] as const) car(b, 'modern', c, [15.8, 0, z + 1.2], -Math.PI / 2);
     for (const [z, c] of [[-11.2, P.doorBlue], [-2.4, P.black]] as const) car(b, 'modern', c, [12.4, 0, z + 1.2], Math.PI / 2);
-    b.group({ at: [12.4, 0, 9.6] }, () => {
-      b.box(2.5, 3.0, 11.0, P.white, { at: [0, 0.5, 0] });
-      b.box(2.52, 1.0, 10.6, P.glassDark, { at: [0, 2.1, 0.1] });
-      b.box(2.52, 0.3, 11.0, P.doorBlue, { at: [0, 1.0, 0], jitter: false });
-      for (const z of [-3.8, 3.4]) for (const s of [-1, 1]) b.log(0.5, 0.3, 0x1d1d1f, { at: [s * 1.1, 0, z], segs: 8 });
+    b.loose(() => {
+      b.group({ at: [12.4, 0, 9.6] }, () => {
+        b.box(2.5, 3.0, 11.0, P.white, { at: [0, 0.5, 0] });
+        b.box(2.52, 1.0, 10.6, P.glassDark, { at: [0, 2.1, 0.1] });
+        b.box(2.52, 0.3, 11.0, P.doorBlue, { at: [0, 1.0, 0], jitter: false });
+        for (const z of [-3.8, 3.4]) for (const s of [-1, 1]) b.log(0.5, 0.3, 0x1d1d1f, { at: [s * 1.1, 0, z], segs: 8 });
+      });
     });
     // street lamps along the drive, palms in tubs
     for (const x of [-14.5, 6.5]) {

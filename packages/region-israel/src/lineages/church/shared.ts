@@ -265,8 +265,10 @@ export function bell(b: Builder, r: number, at: Vec3): void {
 }
 /** A hanging glass lamp: one small light on a chain. */
 export function lamp(b: Builder, at: Vec3, up: number): void {
-  b.cyl(0.14, 0.24, P.windowLit, { at, rTop: 0.2, segs: 6, ...Q });
-  b.box(0.03, up, 0.03, P.iron, { at: [at[0], at[1] + 0.24, at[2]], ...Q });
+  return b.loose(() => {
+    b.cyl(0.14, 0.24, P.windowLit, { at, rTop: 0.2, segs: 6, ...Q });
+    b.box(0.03, up, 0.03, P.iron, { at: [at[0], at[1] + 0.24, at[2]], ...Q });
+  });
 }
 /** A plain stone altar. */
 export function altar(b: Builder, x: number, z: number, w = 2, y = FL): void {

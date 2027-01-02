@@ -42,40 +42,44 @@ const SROOF = PLAT_Y + 3.2;
  * windscreen, a pale body with a coloured band, sliding plug doors and bogies.
  */
 function unitCar(b: Builder, body: number, band: number): void {
-  const L = 19.6;
-  const W = 2.8;
-  const H = 3.85;
-  const x0 = -L / 2;
-  const nose: XY[] = [[x0 + 0.05, 0.6], [x0 + 1.7, 0.6], [x0 + 1.7, H], [x0 + 0.95, H], [x0 + 0.15, 2.3], [x0, 1.5]];
-  b.extrude(nose, W, P.doorYellow);
-  // the windscreen on the rake of the nose
-  const p = (t: number, o: number): XY => [x0 + 0.15 + 0.8 * t - 0.9 * o, 2.3 + 1.55 * t + 0.43 * o];
-  b.extrude([p(0.12, 0), p(0.9, 0), p(0.9, 0.06), p(0.12, 0.06)], W - 0.5, P.glassDark, { glow: false });
-  b.box(L - 1.7, H - 0.6, W, body, { at: [0.85, 0.6, 0] });
-  b.box(L - 2.2, 0.14, W - 0.5, tint(body, -0.12), { at: [0.9, H, 0] });
-  b.box(L - 1.7, 0.4, W + 0.04, band, { at: [0.85, 0.95, 0], jitter: false });
-  for (const s of [-1, 1] as const) {
-    const panes: [number, number, number, number][] = [];
-    for (const wx of [-6.6, -5.0, -1.6, 0, 1.6, 3.2, 6.6, 8.2]) panes.push([wx, 2.05, 1.3, 0.95]);
-    paneRects(b, panes, P.windowDark, s * 1.42, s);
-    paneRects(b, [[-3.3, 0.7, 1.3, 2.0], [4.9, 0.7, 1.3, 2.0]], band, s * 1.42, s);
-    paneRects(b, [[-3.3, 1.6, 1.1, 0.9], [4.9, 1.6, 1.1, 0.9]], P.glassDark, s * 1.43, s);
-  }
-  b.box(L - 4, 0.4, 2.1, P.black, { at: [1, 0.2, 0] });
-  b.box(0.3, 2.6, 1.3, P.black, { at: [L / 2 - 0.1, 0.8, 0] }); // gangway to the next car
-  for (const bx of [-L / 2 + 2.8, L / 2 - 2.6]) {
-    b.box(2.4, 0.4, 2.2, mix(P.black, P.cladGrey, 0.3), { at: [bx, 0.12, 0] });
-    for (const dx of [-0.8, 0.8]) wheels(b, bx + dx, 0.42, P.black);
-  }
-  b.sym((s) => b.panel(0.22, 0.14, P.windowLit, { at: [x0 + 0.03, 1.0, s * 0.95], facing: '-x', depth: 0.03 })); // headlights
+  return b.loose(() => {
+    const L = 19.6;
+    const W = 2.8;
+    const H = 3.85;
+    const x0 = -L / 2;
+    const nose: XY[] = [[x0 + 0.05, 0.6], [x0 + 1.7, 0.6], [x0 + 1.7, H], [x0 + 0.95, H], [x0 + 0.15, 2.3], [x0, 1.5]];
+    b.extrude(nose, W, P.doorYellow);
+    // the windscreen on the rake of the nose
+    const p = (t: number, o: number): XY => [x0 + 0.15 + 0.8 * t - 0.9 * o, 2.3 + 1.55 * t + 0.43 * o];
+    b.extrude([p(0.12, 0), p(0.9, 0), p(0.9, 0.06), p(0.12, 0.06)], W - 0.5, P.glassDark, { glow: false });
+    b.box(L - 1.7, H - 0.6, W, body, { at: [0.85, 0.6, 0] });
+    b.box(L - 2.2, 0.14, W - 0.5, tint(body, -0.12), { at: [0.9, H, 0] });
+    b.box(L - 1.7, 0.4, W + 0.04, band, { at: [0.85, 0.95, 0], jitter: false });
+    for (const s of [-1, 1] as const) {
+      const panes: [number, number, number, number][] = [];
+      for (const wx of [-6.6, -5.0, -1.6, 0, 1.6, 3.2, 6.6, 8.2]) panes.push([wx, 2.05, 1.3, 0.95]);
+      paneRects(b, panes, P.windowDark, s * 1.42, s);
+      paneRects(b, [[-3.3, 0.7, 1.3, 2.0], [4.9, 0.7, 1.3, 2.0]], band, s * 1.42, s);
+      paneRects(b, [[-3.3, 1.6, 1.1, 0.9], [4.9, 1.6, 1.1, 0.9]], P.glassDark, s * 1.43, s);
+    }
+    b.box(L - 4, 0.4, 2.1, P.black, { at: [1, 0.2, 0] });
+    b.box(0.3, 2.6, 1.3, P.black, { at: [L / 2 - 0.1, 0.8, 0] }); // gangway to the next car
+    for (const bx of [-L / 2 + 2.8, L / 2 - 2.6]) {
+      b.box(2.4, 0.4, 2.2, mix(P.black, P.cladGrey, 0.3), { at: [bx, 0.12, 0] });
+      for (const dx of [-0.8, 0.8]) wheels(b, bx + dx, 0.42, P.black);
+    }
+    b.sym((s) => b.panel(0.22, 0.14, P.windowLit, { at: [x0 + 0.03, 1.0, s * 0.95], facing: '-x', depth: 0.03 })); // headlights
+  });
 }
 
 /** A two-car diesel unit, facing -X, its front at x. */
 function dieselUnit(b: Builder, x: number): void {
-  const body = mix(P.white, P.aluminium, 0.35);
-  const band = b.pick([mix(P.cladBlue, P.doorBlue, 0.4), mix(P.cladGreen, P.doorGreen, 0.4), mix(P.doorRed, P.cladRed, 0.5)]);
-  b.group({ at: [x + 9.8, RAIL_TOP, TRACK] }, () => unitCar(b, body, band));
-  b.group({ at: [x + 29.8, RAIL_TOP, TRACK], rotY: Math.PI }, () => unitCar(b, body, band));
+  return b.loose(() => {
+    const body = mix(P.white, P.aluminium, 0.35);
+    const band = b.pick([mix(P.cladBlue, P.doorBlue, 0.4), mix(P.cladGreen, P.doorGreen, 0.4), mix(P.doorRed, P.cladRed, 0.5)]);
+    b.group({ at: [x + 9.8, RAIL_TOP, TRACK] }, () => unitCar(b, body, band));
+    b.group({ at: [x + 29.8, RAIL_TOP, TRACK], rotY: Math.PI }, () => unitCar(b, body, band));
+  });
 }
 
 /** An arch let to a tenant: a glazed steel screen across the front, brick infill behind. */
@@ -175,10 +179,12 @@ export const stationToday: BuildingDef = {
     machine([3.3, PLAT_Y, -2.3], Math.PI);
     machine([4.3, PLAT_Y, -2.3], Math.PI);
     machine([4.6, 0, 1.8], 0);
-    for (const x of [-15.5, -2.5]) {
-      b.box(2.4, 0.08, 0.4, pale, { at: [x, PLAT_Y + 0.75, -2.3] });
-      b.sym((s) => b.box(0.06, 0.75, 0.3, steel, { at: [x + s * 1.0, PLAT_Y, -2.3] }));
-    }
+    b.loose(() => {
+      for (const x of [-15.5, -2.5]) {
+        b.box(2.4, 0.08, 0.4, pale, { at: [x, PLAT_Y + 0.75, -2.3] });
+        b.sym((s) => b.box(0.06, 0.75, 0.3, steel, { at: [x + s * 1.0, PLAT_Y, -2.3] }));
+      }
+    });
     // the station's name on a modern board
     b.group({ at: [-18.5, PLAT_Y, -2.25] }, () => {
       b.sym((s) => b.box(0.1, 2.3, 0.1, steel, { at: [s * 2.0, 0, 0] }));
@@ -238,12 +244,14 @@ export const stationToday: BuildingDef = {
         const x = -2.4 + i * 1.2;
         b.sym((s) => b.box(0.05, 0.8, 0.05, pale, { at: [x, 0, s * 0.35] }));
         b.box(0.05, 0.05, 0.75, pale, { at: [x, 0.78, 0] });
-        if (i % 2 === 0 || b.chance(0.4)) {
-          const bike = b.pick([P.doorRed, P.doorBlue, P.black, P.doorGreen]);
-          b.sym((s) => b.log(0.33, 0.04, P.black, { at: [x + 0.12, 0, s * 0.52], segs: 8 }));
-          b.beam([x + 0.12, 0.36, -0.52], [x + 0.12, 0.62, 0.2], 0.04, 0.04, bike);
-          b.beam([x + 0.12, 0.62, 0.2], [x + 0.12, 0.36, 0.52], 0.04, 0.04, bike);
-        }
+        b.loose(() => {
+          if (i % 2 === 0 || b.chance(0.4)) {
+            const bike = b.pick([P.doorRed, P.doorBlue, P.black, P.doorGreen]);
+            b.sym((s) => b.log(0.33, 0.04, P.black, { at: [x + 0.12, 0, s * 0.52], segs: 8 }));
+            b.beam([x + 0.12, 0.36, -0.52], [x + 0.12, 0.62, 0.2], 0.04, 0.04, bike);
+            b.beam([x + 0.12, 0.62, 0.2], [x + 0.12, 0.36, 0.52], 0.04, 0.04, bike);
+          }
+        });
       }
     });
     b.group({ at: [16.5, 0, 11.0] }, () => {

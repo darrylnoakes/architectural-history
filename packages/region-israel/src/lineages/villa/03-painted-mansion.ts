@@ -118,9 +118,11 @@ export const paintedMansion: BuildingDef = {
       for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) b.panel(1.55, 0.42, tint(P.limePlasterLevant, 0.025), { at: [-8.2 + i * 1.75 + (j % 2 ? 0.5 : 0), 3.45 + j * 0.5, hz0], depth: 0.07 });
       b.mosaicFloor(HX - 0.8 - (-X + t) - 0.1, z1 - z0 - 0.2, { at: [(-X + t + HX - 0.6) / 2, 0.06, (z0 + z1) / 2], field: 'plain', borders: ['line', 'meander', 'line'], borderW: 0.34, colors: [P.mosaicRed, P.mosaicBlack] });
       // stone tables and couches
-      b.box(1.5, 0.08, 0.8, P.nariChalk, { at: [-6.6, 0.85, -3.6] });
-      b.box(0.25, 0.72, 0.25, P.nariChalk, { at: [-6.6, 0.12, -3.6] });
-      for (const [x, z, r] of [[-8.6, -1.6, Math.PI / 2], [-8.6, 2.4, Math.PI / 2], [-6.2, 4.2, 0]] as const) b.group({ at: [x, 0.12, z], rotY: r }, () => { b.box(2.1, 0.42, 0.85, P.cedarBeam); b.box(2.0, 0.14, 0.75, P.frescoRed, { at: [0, 0.42, 0] }); });
+      b.loose(() => {
+        b.box(1.5, 0.08, 0.8, P.nariChalk, { at: [-6.6, 0.85, -3.6] });
+        b.box(0.25, 0.72, 0.25, P.nariChalk, { at: [-6.6, 0.12, -3.6] });
+      });
+      b.loose(() => { for (const [x, z, r] of [[-8.6, -1.6, Math.PI / 2], [-8.6, 2.4, Math.PI / 2], [-6.2, 4.2, 0]] as const) b.group({ at: [x, 0.12, z], rotY: r }, () => { b.box(2.1, 0.42, 0.85, P.cedarBeam); b.box(2.0, 0.14, 0.75, P.frescoRed, { at: [0, 0.42, 0] }); }); });
       for (let i = 0; i < 4; i++) jar(b, [8.75, 0.12, -0.9 + i * 0.55], 0.75, P.nariChalk);
       oilLamp(b, [-6.6, 0.93, -3.6], 2.6);
       oilLamp(b, [BX + 0.62, 1.2, 1.0], 1.8);

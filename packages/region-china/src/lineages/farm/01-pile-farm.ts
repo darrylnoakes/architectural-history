@@ -96,7 +96,7 @@ export const pileFarm: BuildingDef = {
     fowl(b, [GX - 1.8, 0, GZ + 1.6], 2.2);
     jar(b, [HX + W / 2 + 0.6, 0, HZ + 1.0], 0.32, tint(P.mud, 0.05));
     jar(b, [HX + W / 2 + 0.6, 0, HZ + 0.2], 0.26, tint(P.mud, -0.05));
-    for (let i = 0; i < 4; i++) b.log(0.07, 1.4, tint(P.bark, 0.05), { at: [HX - 1.0, i * 0.13, HZ - D / 2 - 0.4], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.07, 1.4, tint(P.bark, 0.05), { at: [HX - 1.0, i * 0.13, HZ - D / 2 - 0.4], segs: 5 }); });
     b.collider(W + 0.6, D + 1.6, { at: [HX, 0, HZ + 0.6] });
 
     // ---- the granary on four posts, each with a rat guard, under its own little thatch
@@ -114,7 +114,7 @@ export const pileFarm: BuildingDef = {
     b.panel(0.6, 0.8, 0x2a2018, { at: [GX, GH + 0.3, GZ + gd / 2], facing: '+z', depth: 0.05 });
     thatchRoof(b, gw, gd, 1.45, [GX, GH + 1.47, GZ], { overhang: 0.45, color: thatch, thick: 0.28, wall: tint(P.tungOilWood, -0.12) });
     // its ladder, taken down and laid on the ground so nothing can climb it
-    b.beam([GX + 1.4, 0.08, GZ - 0.6], [GX + 1.4, 0.08, GZ + 1.7], 0.22, 0.16, P.oakDark);
+    b.loose(() => { b.beam([GX + 1.4, 0.08, GZ - 0.6], [GX + 1.4, 0.08, GZ + 1.7], 0.22, 0.16, P.oakDark); });
     b.collider(gw + 0.4, gd + 0.4, { at: [GX, 0, GZ] });
 
     // ---- the paddies: two rows of four behind the yard, two more at the front right

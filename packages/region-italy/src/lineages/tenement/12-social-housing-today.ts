@@ -116,7 +116,7 @@ export const socialHousingToday: BuildingDef = {
       b.box(2.4, 0.5, 1.0, P.larch, { at: [-11.0 + k * 3.0, 0, -2.0] });
       b.box(2.2, 0.06, 0.8, P.soil, { at: [-11.0 + k * 3.0, 0.5, -2.0] });
     }
-    b.box(2.0, 0.45, 0.5, P.larch, { at: [-4.6, 0, -2.4] });
+    b.loose(() => { b.box(2.0, 0.45, 0.5, P.larch, { at: [-4.6, 0, -2.4] }); });
     b.box(3.6, 0.1, 2.0, P.cladGrey, { at: [-0.2, 2.2, -6.6] });
     for (const x of [-1.8, 1.4]) b.box(0.08, 2.2, 0.08, P.cladGrey, { at: [x, 0, -7.4] });
     b.collider(sw, ZF - ZR, { at: [sx, 0, (ZF + ZR) / 2] });

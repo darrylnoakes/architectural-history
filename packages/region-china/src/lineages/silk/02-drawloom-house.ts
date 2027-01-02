@@ -99,13 +99,17 @@ export const drawloomHouse: BuildingDef = {
     // ---- in the yard: a well, skeins of dyed silk drying on a bamboo pole, a winding wheel
     b.cyl(0.6, 0.6, P.jinshanGranite, { at: [-9, 0, 3], segs: 8 });
     b.cyl(0.42, 0.02, P.windowDark, { at: [-9, 0.6, 3], segs: 8 });
-    b.sym((s) => b.box(0.1, 2.2, 0.1, P.bamboo, { at: [1.0 + s * 2.2, 0, 4.5] }));
-    b.box(4.8, 0.06, 0.06, P.bamboo, { at: [1.0, 2.2, 4.5] });
+    b.loose(() => {
+      b.sym((s) => b.box(0.1, 2.2, 0.1, P.bamboo, { at: [1.0 + s * 2.2, 0, 4.5] }));
+      b.box(4.8, 0.06, 0.06, P.bamboo, { at: [1.0, 2.2, 4.5] });
+    });
     const dyes = [0x9c3a2e, 0x2f466b, 0xd6a536, SILK, 0x3f7a55, 0x9c3a2e];
-    dyes.forEach((c, i) => b.box(0.22, 0.95, 0.06, c, { at: [-0.9 + i * 0.75, 1.25, 4.5] }));
-    b.sym((s) => b.box(0.08, 1.1, 0.08, timber, { at: [3.6, 0, 1.5 + s * 0.3] }));
-    b.log(0.45, 0.12, tint(timber, 0.08), { at: [3.6, 0.65, 1.5], axis: 'x', segs: 8 });
-    b.box(0.5, 0.45, 0.35, timber, { at: [2.8, 0, 1.5] });
+    b.loose(() => { dyes.forEach((c, i) => b.box(0.22, 0.95, 0.06, c, { at: [-0.9 + i * 0.75, 1.25, 4.5] })); });
+    b.loose(() => {
+      b.sym((s) => b.box(0.08, 1.1, 0.08, timber, { at: [3.6, 0, 1.5 + s * 0.3] }));
+      b.log(0.45, 0.12, tint(timber, 0.08), { at: [3.6, 0.65, 1.5], axis: 'x', segs: 8 });
+      b.box(0.5, 0.45, 0.35, timber, { at: [2.8, 0, 1.5] });
+    });
 
     b.collider(HW + 1.6, 7.6, { at: [hx, 0, hz] });
     b.collider(LW + 0.8, LD + 0.8, { at: [LX, 0, LZ] });

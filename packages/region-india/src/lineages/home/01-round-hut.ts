@@ -78,7 +78,7 @@ export const roundHut: BuildingDef = {
       // an open shed for calves: four posts and a slope of thatch
       for (const x of [-1.2, 1.2]) for (const z of [-1, 1]) b.cyl(0.07, z > 0 ? 1.5 : 2.1, P.oakDark, { at: [kx + x * 0.9, 0, -2.6 + z], segs: 5 });
       b.extrude([[-1.4, 2.2], [1.4, 1.4], [1.4, 1.62], [-1.4, 2.45]], 3.0, thatch, { at: [kx, 0, -2.6], rotY: -Math.PI / 2 });
-      b.box(2.0, 0.35, 0.8, tint(P.thatch, 0.05), { at: [kx, 0, -3.1] });
+      b.loose(() => b.box(2.0, 0.35, 0.8, tint(P.thatch, 0.05), { at: [kx, 0, -3.1] }));
     }
 
     // the grain pit: a clay rim, the dark mouth, the lid leaning by it
@@ -90,9 +90,11 @@ export const roundHut: BuildingDef = {
     // the hearth in the yard, and the grey ware and water pots by the door
     const fx = s * 2.6;
     b.lathe([[0.42, 0], [0.4, 0.24], [0.24, 0.24], [0.24, 0]], tint(mud, -0.1), { at: [fx, 0, 4.4], segs: 7, start: 0.5, sweep: 5.3, ...Q });
-    b.cyl(0.2, 0.07, P.windowLit, { at: [fx, 0.03, 4.4], segs: 5, ...Q });
-    pot(b, [fx, 0.22, 4.38], 0.21, 0x5a4a42);
-    b.light([fx, 0, 4.4], 2.6, 0xff8a3c);
+    b.loose(() => {
+      b.cyl(0.2, 0.07, P.windowLit, { at: [fx, 0.03, 4.4], segs: 5, ...Q });
+      pot(b, [fx, 0.22, 4.38], 0.21, 0x5a4a42);
+      b.light([fx, 0, 4.4], 2.6, 0xff8a3c);
+    });
     pot(b, [hx + s * 1.55, 0.05, 5.0], 0.27, P.terracotta);
     pot(b, [hx + s * 2.0, 0.05, 4.6], 0.2, 0x8f918e);
     // a saddle quern

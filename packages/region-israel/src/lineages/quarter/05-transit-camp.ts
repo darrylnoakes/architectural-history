@@ -55,7 +55,7 @@ export const transitCamp: BuildingDef = {
       m.box(tx - 0.09, tx + 0.09, 0, 1.25, tz - 0.09, tz + 0.09, P.concrete);
       m.rod([tx, 1.05, tz], [tx, 1.05, tz + 0.4], 0.09, P.iron);
       m.rod([tx, 1.05, tz + 0.38], [tx, 0.85, tz + 0.4], 0.09, P.iron);
-      for (let i = 0; i < 9; i++) m.box(tx + 0.7 + i * 0.62, tx + 1.0 + i * 0.62, 0.05, 0.45 + (i % 3) * 0.05, tz + 0.5 + (i % 2) * 0.15, tz + 0.72 + (i % 2) * 0.15, [0x5d6348, P.tinSheet, 0x5d6348, 0x7d6a48][i % 4]);
+      m.loose(() => { for (let i = 0; i < 9; i++) m.box(tx + 0.7 + i * 0.62, tx + 1.0 + i * 0.62, 0.05, 0.45 + (i % 3) * 0.05, tz + 0.5 + (i % 2) * 0.15, tz + 0.72 + (i % 2) * 0.15, [0x5d6348, P.tinSheet, 0x5d6348, 0x7d6a48][i % 4]); });
       // privies along the back
       for (let i = 0; i < 8; i++) {
         const x = -20 + i * 1.9, c = i % 3 === 1 ? P.tinSheet : tint(plank, (i % 2) * 0.03);
@@ -64,7 +64,7 @@ export const transitCamp: BuildingDef = {
         m.pane('+z', -18.6, x - 0.35, x + 0.35, 0.05, 1.75, tint(0x7a6a50, (i % 3) * 0.03), 0.03);
       }
       // a rubbish drum or two, and the only lamp
-      for (const [x, z] of [[14.8, -4], [-28.6, 7.9]]) m.turn([[0.3, 0], [0.3, 0.85], [0, 0.8]], 7, x, 0.03, z, 0x6d5a4a);
+      m.loose(() => { for (const [x, z] of [[14.8, -4], [-28.6, 7.9]]) m.turn([[0.3, 0], [0.3, 0.85], [0, 0.8]], 7, x, 0.03, z, 0x6d5a4a); });
       lampPost(b, m, 15.4, 9.6, 5.6, 8);
       for (const [x0, x1] of [[15.4, 29]]) { m.rod([x1, 0, 9.6], [x1, 5.6, 9.6], 0.16, 0x7a624a); m.wire([x0, 5.5, 9.6], [x1, 5.5, 9.6], 0.5); }
       // two wooden huts from the north, on short posts
@@ -93,7 +93,8 @@ export const transitCamp: BuildingDef = {
       tinHut(b, [x, 0.03, ROW.tin], 0, { roof: 'pitched', color: tint(P.tinSheet, (i % 3) * 0.025 - 0.03), door: [0x6d7a5c, 0x5f7890, 0x8a5f48][i % 3] });
     });
     batch(b, (m) => {
-      const line = (x0: number, x1: number, z: number, k: number) => { for (const x of [x0, x1]) m.box(x - 0.05, x + 0.05, 0, 1.95, z - 0.05, z + 0.05, plank); washing(m, [x0, 1.9, z], [x1, 1.9, z], 6, k, 0.75); };
+      const line = (x0: number, x1: number, z: number, k: number) => { m.loose(() => { for (const x of [x0, x1]) m.box(x - 0.05, x + 0.05, 0, 1.95, z - 0.05, z + 0.05, plank); washing(m, [x0, 1.9, z], [x1, 1.9, z], 6, k, 0.75); }); };
+
       line(-24.4, -19.4, -12.2, 1);
       line(1.6, 6.8, -12.2, 4);
       line(19.6, 26.0, 8.0, 2);
@@ -126,14 +127,16 @@ function wooden(m: Batch, x: number, z: number, X: number, Z: number, c: number)
 function canvasHut(m: Batch, x: number, z: number, i: number): void {
   const c = tint(mix(P.khakiCanvas, P.limePlasterLevant, 0.45), ((i * 3) % 4) * 0.015 - 0.02), lath = 0x7d654a, X = 1.85, Z = 2.3, h = 2.1;
   m.floor(x - 2.1, x + 2.1, z - 2.5, z + 2.9, 0.08, P.concrete);
-  m.box(x - X, x + X, 0.08, h, z - Z, z + Z, c, { top: false });
-  m.at(x, 0, z, () => m.roof(-Z, Z, -X, X, h, 0.85, tint(c, 0.03), { ov: 0.15, verge: 0.12, wall: c }), Math.PI / 2);
-  for (const s of [-1, 1]) for (const u of [-1, 0, 1]) m.pane(s > 0 ? '+x' : '-x', x + s * X, z + u * (Z - 0.05) - 0.05, z + u * (Z - 0.05) + 0.05, 0.08, h, lath, 0.03);
-  for (const s of [-1, 1]) for (const f of ['+z', '-z'] as const) m.pane(f, f === '+z' ? z + Z : z - Z, x + s * (X - 0.05) - 0.05, x + s * (X - 0.05) + 0.05, 0.08, h, lath, 0.03);
-  m.pane('+z', z + Z, x - 0.5, x + 0.5, 0.08, 1.95, lath, 0.03);
-  m.pane('+z', z + Z, x - 0.42, x + (i % 2 ? 0.42 : 0.05), 0.08, 1.87, SHADE, 0.045);
-  if (i % 2 === 0) m.pane('+z', z + Z, x + 0.05, x + 0.42, 0.08, 1.87, tint(c, -0.06), 0.05);
-  m.pane('+x', x + X, z - 1.4, z - 0.7, 1.1, 1.65, P.windowDark, 0.03);
+  m.loose(() => {
+    m.box(x - X, x + X, 0.08, h, z - Z, z + Z, c, { top: false });
+    m.at(x, 0, z, () => m.roof(-Z, Z, -X, X, h, 0.85, tint(c, 0.03), { ov: 0.15, verge: 0.12, wall: c }), Math.PI / 2);
+    for (const s of [-1, 1]) for (const u of [-1, 0, 1]) m.pane(s > 0 ? '+x' : '-x', x + s * X, z + u * (Z - 0.05) - 0.05, z + u * (Z - 0.05) + 0.05, 0.08, h, lath, 0.03);
+    for (const s of [-1, 1]) for (const f of ['+z', '-z'] as const) m.pane(f, f === '+z' ? z + Z : z - Z, x + s * (X - 0.05) - 0.05, x + s * (X - 0.05) + 0.05, 0.08, h, lath, 0.03);
+    m.pane('+z', z + Z, x - 0.5, x + 0.5, 0.08, 1.95, lath, 0.03);
+    m.pane('+z', z + Z, x - 0.42, x + (i % 2 ? 0.42 : 0.05), 0.08, 1.87, SHADE, 0.045);
+    if (i % 2 === 0) m.pane('+z', z + Z, x + 0.05, x + 0.42, 0.08, 1.87, tint(c, -0.06), 0.05);
+    m.pane('+x', x + X, z - 1.4, z - 0.7, 1.1, 1.65, P.windowDark, 0.03);
+  });
 }
 
 /** A hut of asbestos-cement sheet with a porch, and its vegetable plot. It faces the path at -z. */
@@ -148,12 +151,14 @@ function asbestos(m: Batch, x: number, z: number, i: number): void {
   m.pane('-z', z - Z, x - 0.45, x + 0.45, 0.07, 2.0, [0x5f7890, 0x6d7a5c, 0x8a5f48][i % 3], 0.03);
   m.pane('-z', z - Z, x + 0.95, x + 1.75, 1.05, 1.8, P.windowDark, 0.03);
   m.pane('+z', z + Z, x - 1.0, x - 0.2, 1.05, 1.8, P.windowDark, 0.03);
-  for (let k = 0; k < 4; k++) m.box(x - 2.2, x + 2.2, 0, 0.2 + (k % 2) * 0.12, z + 3.3 + k * 1.0, z + 3.75 + k * 1.0, [0x6f8f45, 0x8aa04e, 0x5c8046][(k + i) % 3]);
+  m.lasting(() => { for (let k = 0; k < 4; k++) m.box(x - 2.2, x + 2.2, 0, 0.2 + (k % 2) * 0.12, z + 3.3 + k * 1.0, z + 3.75 + k * 1.0, [0x6f8f45, 0x8aa04e, 0x5c8046][(k + i) % 3]); });
 }
 
 /** What stands outside a door: a suitcase or crate, a primus tin, a basin. */
 function goods(m: Batch, x: number, z: number, i: number): void {
-  m.box(x - 0.35, x + 0.35, 0.03, 0.5, z - 0.25, z + 0.25, [0x8a6a48, 0x6a4a3a, 0x9a8464][i % 3]);
-  if (i % 2) m.turn([[0.22, 0], [0.34, 0.24], [0, 0.18]], 7, x + 0.1, 0.5, z, P.tinSheet);
-  else m.box(x + 0.5, x + 0.72, 0.03, 0.42, z - 0.1, z + 0.12, P.tinSheet);
+  return m.loose(() => {
+    m.box(x - 0.35, x + 0.35, 0.03, 0.5, z - 0.25, z + 0.25, [0x8a6a48, 0x6a4a3a, 0x9a8464][i % 3]);
+    if (i % 2) m.turn([[0.22, 0], [0.34, 0.24], [0, 0.18]], 7, x + 0.1, 0.5, z, P.tinSheet);
+    else m.box(x + 0.5, x + 0.72, 0.03, 0.42, z - 0.1, z + 0.12, P.tinSheet);
+  });
 }

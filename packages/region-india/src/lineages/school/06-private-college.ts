@@ -40,8 +40,10 @@ export const privateCollege: BuildingDef = {
     floors(b, [[-39.6, 39.6, ZF - 0.5, 27.4]], 0.03, tint(P.concrete, 0.03));
     floors(b, [[-25, -8.6, 8.4, 23.6], [6.6, 18.6, 11.4, 23.6]], 0.07, P.grass);
     for (const [x0, x1, z0, z1] of [[-25, -8.6, 8.4, 23.6], [6.6, 18.6, 11.4, 23.6]]) {
-      bx(b, x0, x1, 0, 0.35, z0, z0 + 0.4, P.leafDark);
-      bx(b, x0, x1, 0, 0.35, z1 - 0.4, z1, P.leafDark);
+      b.lasting(() => {
+        bx(b, x0, x1, 0, 0.35, z0, z0 + 0.4, P.leafDark);
+        bx(b, x0, x1, 0, 0.35, z1 - 0.4, z1, P.leafDark);
+      });
     }
 
     ring(b, cream, band);
@@ -194,16 +196,20 @@ function halfBuilt(b: Builder) {
   bx(b, x1 - 0.33, x1 - 0.1, h, h + 1.6, z0 + 0.4, z0 + 9, raw);
   // a slope of slab for the stair, a heap of sand, a stack of bricks
   b.beam([x0 + 3, 0.1, z1 - 2.6], [x0 + 6, h - 0.2, z1 - 2.6], 1.5, 0.2, c);
-  b.cone(1.7, 1.1, P.riverSand, { at: [x0 + 3.2, 0, z1 + 2.6], segs: 9 });
-  b.box(2.2, 0.9, 1.2, raw, { at: [x0 + 7.4, 0, z1 + 2.4] });
+  b.loose(() => {
+    b.cone(1.7, 1.1, P.riverSand, { at: [x0 + 3.2, 0, z1 + 2.6], segs: 9 });
+    b.box(2.2, 0.9, 1.2, raw, { at: [x0 + 7.4, 0, z1 + 2.4] });
+  });
 }
 
 /** Lawn with its statue, the coaches, the wall, the gate and the hoardings. */
 function grounds(b: Builder, cream: number, band: number) {
   // the statue of the founder, as a plain block on a plinth under a small canopy
-  b.box(2.6, 0.3, 2.6, cream, { at: [-16.8, 0.05, 16] });
-  b.box(1.3, 1.7, 1.3, P.sikriRed, { at: [-16.8, 0.35, 16] });
-  b.box(0.7, 1.5, 0.5, P.bronze, { at: [-16.8, 2.05, 16] });
+  b.lasting(() => {
+    b.box(2.6, 0.3, 2.6, cream, { at: [-16.8, 0.05, 16] });
+    b.box(1.3, 1.7, 1.3, P.sikriRed, { at: [-16.8, 0.35, 16] });
+    b.box(0.7, 1.5, 0.5, P.bronze, { at: [-16.8, 2.05, 16] });
+  });
   b.collider(2.6, 2.6, { at: [-16.8, 0, 16] });
   for (const x of [-1.5, 1.5]) for (const z of [-1.5, 1.5]) b.cyl(0.06, 3.9, P.steel, { at: [-16.8 + x, 0, 16 + z], segs: 5 });
   b.cone(2.5, 0.8, band, { at: [-16.8, 3.9, 16], segs: 4, rotY: Math.PI / 4 });

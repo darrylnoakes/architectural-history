@@ -142,7 +142,9 @@ export const ruinedBaths: BuildingDef = {
 
     // the plunge pool, silted and reedy
     b.box(5.8, 0.06, 2.8, mix(P.water, P.leafDark, 0.5), { at: [-5, 0.46, 3.8] });
-    for (const x of spread(5, -7.5, -2.5)) b.cone(0.25, b.range(0.8, 1.3), P.reed, { at: [x, 0.45, 3.8 + b.range(-1, 1)], segs: 4 });
+    b.lasting(() => {
+      for (const x of spread(5, -7.5, -2.5)) b.cone(0.25, b.range(0.8, 1.3), P.reed, { at: [x, 0.45, 3.8 + b.range(-1, 1)], segs: 4 });
+    });
 
     b.tree(8, { at: [6, 0, 9.5] });
     b.tree(5, { at: [-12, 0, 11.5], color: P.leafDark });

@@ -89,15 +89,19 @@ function weighingShed(b: Builder, timber: number): void {
   b.curvedRoof(W, D, 1.2, P.greyTile, { at: [SX, H, SZ], form: 'xuanshan', ridge: 'x', overhang: 0.9, verge: 0.5, sag: 0.15, upturn: 0.15, sweep: 1, ridgeEnds: 'none', wall: P.mudPlaster, segs: 3 });
   // the great steelyard (gancheng) hanging from a beam: the arm, the weight, the pan of grain
   b.box(0.2, 0.2, D + 0.3, timber, { at: [SX, H - 0.5, SZ] });
-  b.box(0.04, 0.6, 0.04, P.iron, { at: [SX, H - 1.1, SZ - 0.6] });
-  b.beam([SX - 1.9, H - 1.05, SZ - 0.6], [SX + 1.3, H - 1.2, SZ - 0.6], 0.09, 0.09, P.oakDark);
-  b.box(0.03, 0.9, 0.03, P.iron, { at: [SX + 1.0, H - 2.1, SZ - 0.6] });
-  b.cyl(0.14, 0.25, P.iron, { at: [SX + 1.0, H - 2.35, SZ - 0.6], segs: 6 });
-  b.box(0.03, 1.1, 0.03, P.iron, { at: [SX - 1.6, H - 2.15, SZ - 0.6] });
-  b.cyl(0.5, 0.35, mix(P.bamboo, P.reed, 0.5), { at: [SX - 1.6, H - 2.5, SZ - 0.6], segs: 8, rTop: 0.55 });
+  b.loose(() => {
+    b.box(0.04, 0.6, 0.04, P.iron, { at: [SX, H - 1.1, SZ - 0.6] });
+    b.beam([SX - 1.9, H - 1.05, SZ - 0.6], [SX + 1.3, H - 1.2, SZ - 0.6], 0.09, 0.09, P.oakDark);
+    b.box(0.03, 0.9, 0.03, P.iron, { at: [SX + 1.0, H - 2.1, SZ - 0.6] });
+    b.cyl(0.14, 0.25, P.iron, { at: [SX + 1.0, H - 2.35, SZ - 0.6], segs: 6 });
+    b.box(0.03, 1.1, 0.03, P.iron, { at: [SX - 1.6, H - 2.15, SZ - 0.6] });
+    b.cyl(0.5, 0.35, mix(P.bamboo, P.reed, 0.5), { at: [SX - 1.6, H - 2.5, SZ - 0.6], segs: 8, rTop: 0.55 });
+  });
   // the clerk's table
-  b.box(1.4, 0.75, 0.7, timber, { at: [SX + 1.4, 0.25, SZ + 1.1] });
-  b.box(0.5, 0.04, 0.35, P.paperWindow, { at: [SX + 1.4, 1.0, SZ + 1.1] });
+  b.loose(() => {
+    b.box(1.4, 0.75, 0.7, timber, { at: [SX + 1.4, 0.25, SZ + 1.1] });
+    b.box(0.5, 0.04, 0.35, P.paperWindow, { at: [SX + 1.4, 1.0, SZ + 1.1] });
+  });
 }
 
 export const canalWharf: BuildingDef = {
@@ -145,11 +149,11 @@ export const canalWharf: BuildingDef = {
     for (let i = 0; i < 4; i++) pile.push([-3.1 + i * 0.75, 0.48, -3.0, 0.65, 0.42, 0.9]);
     for (let i = 0; i < 3; i++) pile.push([7.0 + i * 0.75, 0.03, -2.9, 0.65, 0.45, 0.9]);
     for (let i = 0; i < 4; i++) pile.push([GX + 5.5 + (i - 1.5) * 0.75, 0.03, GZ + GD / 2 + 4.0, 0.65, 0.45, 0.9]);
-    boxes(b, pile, sack);
+    b.loose(() => { boxes(b, pile, sack); });
 
     // the boats: one loaded beside the quay with a gangplank, one with a mast waiting further out
     canalBoat(b, [-2, -8.6], 15, 3.6, { load: sack, loadH: 0.8, cabin: mix(P.bamboo, P.reed, 0.6) });
-    b.beam([-0.5, 0.05, CANAL.face + 0.4], [-0.5, CANAL.water + 0.5, -7.2], 0.6, 0.06, tint(timber, 0.1));
+    b.loose(() => { b.beam([-0.5, 0.05, CANAL.face + 0.4], [-0.5, CANAL.water + 0.5, -7.2], 0.6, 0.06, tint(timber, 0.1)); });
     canalBoat(b, [11.2, -10.2], 12.5, 3.0, { mast: true, cabin: mix(P.bamboo, P.reed, 0.6), load: sack, loadH: 0.5 });
 
     // porters with carrying poles

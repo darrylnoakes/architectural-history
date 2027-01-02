@@ -189,7 +189,7 @@ export function motteY(x: number, z: number): number {
  */
 export function motte(b: Builder, o?: { color?: number }): void {
   const col = o?.color ?? P.turf;
-  b.lathe(MOTTE_PROFILE, col, { at: [MOTTE.x, 0, MOTTE.z], segs: 20 });
+  b.solid(() => b.lathe(MOTTE_PROFILE, col, { at: [MOTTE.x, 0, MOTTE.z], segs: 20 }));
   b.deck(MOTTE.rTop * 1.4, MOTTE.rTop * 1.4, MOTTE.h, { at: [MOTTE.x, 0, MOTTE.z] });
 }
 

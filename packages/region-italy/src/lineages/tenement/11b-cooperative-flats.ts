@@ -186,17 +186,19 @@ export const cooperativeFlats: BuildingDef = {
     b.box(1.8, 0.3, 1.8, P.concrete, { at: [-1.6, 0, -1.4] });
     b.box(1.6, 0.31, 1.6, P.sand, { at: [-1.6, 0, -1.4], jitter: false });
     // benches, trees, a low fence and gate to the street
-    for (const z of [0.6, 2.6]) {
-      b.box(0.5, 0.45, 1.6, P.oak, { at: [-cx + 0.6, 0, z] });
-      b.box(0.1, 0.4, 1.6, P.oak, { at: [-cx + 0.38, 0.45, z] });
-    }
+    b.loose(() => {
+      for (const z of [0.6, 2.6]) {
+        b.box(0.5, 0.45, 1.6, P.oak, { at: [-cx + 0.6, 0, z] });
+        b.box(0.1, 0.4, 1.6, P.oak, { at: [-cx + 0.38, 0.45, z] });
+      }
+    });
     b.tree(b.range(5.5, 6.5), { at: [2.0, 0, 2.6], kind: 'round' });
     b.tree(b.range(4.4, 4.7), { at: [-0.8, 0, -5.9], kind: 'pine' });
     railing(b, [-cx, 0.05, Z1 + 0.2], [-0.8, 0.05, Z1 + 0.2], 1.1, P.cladGreen, 0.6);
     railing(b, [0.8, 0.05, Z1 + 0.2], [cx, 0.05, Z1 + 0.2], 1.1, P.cladGreen, 0.6);
 
     // ---- behind: a hedge along the back of the plot
-    b.box(PW, 1.4, 0.6, P.hedge, { at: [0, 0, -7.6] });
+    b.lasting(() => { b.box(PW, 1.4, 0.6, P.hedge, { at: [0, 0, -7.6] }); });
 
     // ---- cars of the 1980s in front of the garages
     car(b, 'modern', b.pick([P.cladRed, P.white, 0x9aa3a8, P.doorBlue]), [-BX - 2.6, 0.05, 7.0], -Math.PI / 2);

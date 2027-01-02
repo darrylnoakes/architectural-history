@@ -174,8 +174,10 @@ export const museum: BuildingDef = {
 
     // ---- bamboo against the white walls, a pine in the court
     for (const [x, z] of [[-14.0, -22.0], [13.5, -22.0], [-14.0, 1.5], [14.0, 17.0], [-14.0, 17.0]] as [number, number][]) bamboo(b, x, z);
-    b.blob(1.8, P.leafDark, { at: [8.0, 3.2, -21.0], stretch: [1.6, 0.5, 1.0], detail: 0 });
-    b.cyl(0.18, 3.0, P.bark, { at: [8.0, 0, -21.0], segs: 5 });
+    b.lasting(() => {
+      b.blob(1.8, P.leafDark, { at: [8.0, 3.2, -21.0], stretch: [1.6, 0.5, 1.0], detail: 0 });
+      b.cyl(0.18, 3.0, P.bark, { at: [8.0, 0, -21.0], segs: 5 });
+    });
 
     // ---- lights and colliders
     b.light([0, 0, 18.0], 7, 0xfff0d8);

@@ -35,10 +35,12 @@ export const springPool: BuildingDef = {
     const kerbed = b.since(-900), arched = b.since(200), pump = b.since(1880);
 
     // ---- the scarp: three faces of rock, the cleft in the middle one
-    b.rockFront(8.4, 3.7, rock, { at: [0, 0, -8], d: 5.6, door: { kind: 'arch', w: 0.85, h: 2.5, deep: 1.5, color: P.black }, rough: 0.8, seed: 3, topColor: mix(P.bathaScrub, P.summerGrass, 0.35) });
-    b.rockFront(8.6, 2.9, tint(rock, -0.02), { at: [-8, 0, -8.5], d: 5, door: false, rough: 1, seed: 8, topColor: mix(P.bathaScrub, P.summerGrass, 0.35) });
-    b.rockFront(8.6, 2.6, tint(rock, -0.025), { at: [8, 0, -8.4], d: 5, door: false, rough: 1, seed: 5, topColor: mix(P.bathaScrub, P.summerGrass, 0.35) });
-    for (const [x, z, r] of [[-5.4, -7.6, 0.7], [4.7, -7.5, 0.6], [10.6, -7.4, 0.8], [-11, -7.4, 0.65]] as const) b.blob(r, tint(rock, -0.03), { at: [x, r * 0.35, z], detail: 0, stretch: [1.3, 0.8, 1] });
+    b.solid(() => {
+      b.rockFront(8.4, 3.7, rock, { at: [0, 0, -8], d: 5.6, door: { kind: 'arch', w: 0.85, h: 2.5, deep: 1.5, color: P.black }, rough: 0.8, seed: 3, topColor: mix(P.bathaScrub, P.summerGrass, 0.35) });
+      b.rockFront(8.6, 2.9, tint(rock, -0.02), { at: [-8, 0, -8.5], d: 5, door: false, rough: 1, seed: 8, topColor: mix(P.bathaScrub, P.summerGrass, 0.35) });
+      b.rockFront(8.6, 2.6, tint(rock, -0.025), { at: [8, 0, -8.4], d: 5, door: false, rough: 1, seed: 5, topColor: mix(P.bathaScrub, P.summerGrass, 0.35) });
+      for (const [x, z, r] of [[-5.4, -7.6, 0.7], [4.7, -7.5, 0.6], [10.6, -7.4, 0.8], [-11, -7.4, 0.65]] as const) b.blob(r, tint(rock, -0.03), { at: [x, r * 0.35, z], detail: 0, stretch: [1.3, 0.8, 1] });
+    });
     for (const [x, z] of [[-9.6, -11.6], [-3.4, -13.6], [4.6, -13.4], [9.4, -11.8]] as const) b.tree(1.2, { kind: 'bush', at: [x, x > -5 && x < 5 ? 0.3 : 0.75, z], color: P.bathaScrub });
 
     // ---- the shelf with the pool in it

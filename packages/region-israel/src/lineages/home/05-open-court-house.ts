@@ -48,12 +48,16 @@ export const openCourtHouse: BuildingDef = {
       // two rooms with their things: jars, a bench, a mat, a loom leaning on the wall
       bx(b, ax + s * 0.36, s * 5.6, 0.09, 1.5, 2.5, 2.85, mud);
       bx(b, s * 5.15, s * 5.6, 0.09, 0.5, 3.0, 7.2, tint(mud, -0.03));
-      floors(b, [[s * 3.2, s * 4.9, 5.2, 6.8]], 0.11, P.reedMat);
-      floors(b, [[s * 3.4, s * 4.7, 5.35, 6.65]], 0.125, 0x7d4438);
+      b.loose(() => {
+        floors(b, [[s * 3.2, s * 4.9, 5.2, 6.8]], 0.11, P.reedMat);
+        floors(b, [[s * 3.4, s * 4.7, 5.35, 6.65]], 0.125, 0x7d4438);
+      });
       for (const i of [0, 1, 2]) jar(b, [s * (5.2 - (i % 2) * 0.55), 0.09, -2.6 + i * 0.45], 0.25, i % 2 ? P.terracotta : tint(P.mudPlasterLevant, 0.02), 1.4);
-      for (const k of [0, 1]) b.beam([s * (3.4 + k * 1.3), 0.09, 1.85], [s * (3.4 + k * 1.3), 1.9, 2.4], 0.07, 0.07, P.cedarBeam, Q);
-      b.beam([s * 3.25, 1.85, 2.39], [s * 4.85, 1.85, 2.39], 0.08, 0.08, P.cedarBeam, Q);
-      b.box(1.1, 1.25, 0.03, 0xb99a72, { at: [s * 4.05, 0.62, 2.0], rot: [0.295, 0, 0], ...Q });
+      b.loose(() => {
+        for (const k of [0, 1]) b.beam([s * (3.4 + k * 1.3), 0.09, 1.85], [s * (3.4 + k * 1.3), 1.9, 2.4], 0.07, 0.07, P.cedarBeam, Q);
+        b.beam([s * 3.25, 1.85, 2.39], [s * 4.85, 1.85, 2.39], 0.08, 0.08, P.cedarBeam, Q);
+        b.box(1.1, 1.25, 0.03, 0xb99a72, { at: [s * 4.05, 0.62, 2.0], rot: [0.295, 0, 0], ...Q });
+      });
     } else if (maybe(b, 'crop', 0.6)) drying(b, s * 4.15, 5.0, A.roof, 2.3, 2.6, oneOf(b, 'crop', [P.barleyField, 0x5b2b3c, P.mosaicOchre]));
 
     // ---- the back range: brick, and from 225 BC limestone with an upper room

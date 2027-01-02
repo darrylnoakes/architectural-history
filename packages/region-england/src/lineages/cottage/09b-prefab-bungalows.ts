@@ -134,14 +134,14 @@ export const prefabBungalows: BuildingDef = {
       const gate = 0.55;
       const e0 = s < 0 ? -12.9 : 0.15;
       const e1 = s < 0 ? -0.15 : 12.9;
-      b.box(gx - gate - e0, 0.9, 0.5, P.hedge, { at: [(e0 + gx - gate) / 2, 0, zh] });
-      b.box(e1 - gx - gate, 0.9, 0.5, P.hedge, { at: [(gx + gate + e1) / 2, 0, zh] });
+      b.lasting(() => b.box(gx - gate - e0, 0.9, 0.5, P.hedge, { at: [(e0 + gx - gate) / 2, 0, zh] }));
+      b.lasting(() => b.box(e1 - gx - gate, 0.9, 0.5, P.hedge, { at: [(gx + gate + e1) / 2, 0, zh] }));
       b.sym((k) => b.box(0.18, 1.0, 0.18, P.concrete, { at: [gx + k * gate, 0, zh] }));
       b.box(0.95, 0.85, 0.04, b.pick([P.white, P.cream, P.doorGreen]), { at: [gx, 0.05, zh] });
       b.box(0.9, 0.04, zh - (ZC + D / 2 + 0.7), P.paving, { at: [gx, 0, (zh + ZC + D / 2 + 0.7) / 2] });
       b.box(4.0, 0.12, 0.7, P.soil, { at: [gx + (flip ? 2.8 : -2.8), 0, 5.6] });
       for (let i = 0; i < 4; i++) {
-        b.blob(0.28, b.pick([P.leaf, P.postRed, P.doorYellow, P.leafDark]), { at: [gx + (flip ? 1.4 : -4.2) + i * 0.95, 0.3, 5.6], detail: 0 });
+        b.lasting(() => b.blob(0.28, b.pick([P.leaf, P.postRed, P.doorYellow, P.leafDark]), { at: [gx + (flip ? 1.4 : -4.2) + i * 0.95, 0.3, 5.6], detail: 0 }));
       }
 
       // back garden: rows of vegetables, a shed, a washing line, a fence of posts and wire
@@ -149,7 +149,7 @@ export const prefabBungalows: BuildingDef = {
       for (let r = 0; r < 4; r++) {
         const z = -6.2 + r * 0.55;
         b.box(3.8, 0.1, 0.4, P.soil, { at: [gx + vs * 2.6, 0, z] });
-        b.box(3.6, 0.28, 0.24, r % 2 ? P.leaf : P.leafDark, { at: [gx + vs * 2.6, 0.08, z] });
+        b.lasting(() => b.box(3.6, 0.28, 0.24, r % 2 ? P.leaf : P.leafDark, { at: [gx + vs * 2.6, 0.08, z] }));
       }
       gardenShed(b, [gx - vs * 3.6, 0, -5.6], 0, {
         w: 1.9,
