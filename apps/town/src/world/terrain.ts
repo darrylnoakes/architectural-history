@@ -820,6 +820,17 @@ function evenLines(a: number, b: number, step: number): Float32Array {
   return Float32Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 }
 
+/** The same, but `step` apart only inside the given ranges and `coarse` elsewhere. */
+function mixedLines(a: number, b: number, step: number, fine: [number, number][], coarse: number): Float32Array {
+  const at = [...new Set([a, b, ...fine.flat().filter((v) => v > a + 0.5 && v < b - 0.5)])].sort((p, q) => p - q);
+  const out = [a];
+  for (let i = 0; i + 1 < at.length; i++) {
+    const mid = (at[i] + at[i + 1]) / 2;
+    out.push(...evenLines(at[i], at[i + 1], fine.some(([p, q]) => mid > p && mid < q) ? step : coarse).slice(1));
+  }
+  return Float32Array.from(out);
+}
+
 /** The land: relief, field patterns that change with the era, the river, and the streets. */
 export class Terrain {
   readonly group = new THREE.Group();
@@ -856,15 +867,17 @@ export class Terrain {
     const [cx, cz] = land.site.centre;
     // fine enough to shape a ditch where the site says there are earthworks, coarser elsewhere
     const d = land.site.detail;
-    const xs = d ? gridLines(cx, d.x0, d.x1, 1.5, 1.05) : gridLines(cx, cx - 110, cx + 110, 2, 1.035);
-    const zs = d ? gridLines(cz, d.z0, d.z1, 1.5, 1.05) : gridLines(cz, cz - 110, cz + 110, 2, 1.035);
+    const xs = d ? gridLines(cx, d.x0, d.x1, 1.5, d.grow ?? 1.05) : gridLines(cx, cx - 110, cx + 110, 2, 1.035);
+    const zs = d ? gridLines(cz, d.z0, d.z1, 1.5, d.grow ?? 1.05) : gridLines(cz, cz - 110, cz + 110, 2, 1.035);
     const main = new Sheet(land, xs, zs, this.groundMat);
     this.sheets.push(main);
     // earthworks beyond the fine part of the land get a fine sheet of their own, let into it
     for (const want of land.site.detailPatches ?? []) {
       const r = main.open(want);
       const step = want.step ?? 1.5;
-      this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, step), evenLines(r.z0, r.z1, step), this.groundMat, (x, z) => main.edgeHeight(x, z)));
+      const f = want.fine;
+      const lines = (a: number, b: number, at: [number, number][] | undefined) => (at ? mixedLines(a, b, step, at, f?.coarse ?? 14) : evenLines(a, b, step));
+      this.sheets.push(new Sheet(land, lines(r.x0, r.x1, f?.x), lines(r.z0, r.z1, f?.z), this.groundMat, (x, z) => main.edgeHeight(x, z)));
     }
     // the ground and the water along a river that winds are made of triangles of their own
     let river: RiverMesh | null = null;

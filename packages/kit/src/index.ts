@@ -39,6 +39,7 @@ export function revisionYear(def: BuildingDef, year: number): number {
  */
 export function construct(def: BuildingDef, seed = 1, variant = 0, cutaway = true, year = -Infinity): Built {
   const b = new Builder(seed, variant, cutaway, revisionYear(def, year));
+  b.trim = !!def.trim;
   def.build(b);
   return b.finish();
 }
