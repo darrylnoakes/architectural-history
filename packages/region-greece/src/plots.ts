@@ -1,6 +1,6 @@
 import type { Plot } from '@ah/kit';
 import { flats1965, herulians267, mummius146, quake1858, quake1928, sgouros1210 } from './ends';
-import { AVENUES, CASTLE, CITADEL, E, HILL, N, QIBLA, S, SPRING, THEATRE, W, X, Z } from './town/plan';
+import { AVENUES, BRIDGES, CASTLE, CITADEL, E, HILL, N, QIBLA, S, SPRING, THEATRE, W, X, Z } from './town/plan';
 import { E1, E2, FORUM_N, LANES_E, LANES_W, roads } from './town/roads';
 import { LINEAGES, block, meet, sizeOf, stays, strips, type Block } from './town/sizes';
 import { WALLED } from './town/wallground';
@@ -64,7 +64,9 @@ const pieces: Plot[] = [
   // ---- the bridges
   only('bridge', 'main-bridge', X.south, Z.torrent, S, ['corbelled-bridge', 'roman-arch-bridge', 'pack-bridge', 'iron-bridge', 'concrete-bridge'], { keep: 'concrete-bridge', hero: true, struck: { ...OLD_BRIDGE, cleared: -1100 }, ruinFor: 500 }),
   only('bridge', 'country-bridge', 330, Z.torrent, S, ['corbelled-bridge'], { keep: 'corbelled-bridge' }),
-  only('bridge', 'viaduct', X.viaduct, Z.torrent, S, ['motorway-viaduct'], { since: 2008, keep: 'motorway-viaduct' }),
+  only('bridge', 'west-bridge', BRIDGES.west.x, BRIDGES.west.z, E, ['roman-arch-bridge', 'pack-bridge', 'iron-bridge', 'concrete-bridge'], { since: 120, lag: 0.25, keep: 'concrete-bridge', ruinFor: 300 }),
+  only('bridge', 'viaduct', BRIDGES.motorway.x, BRIDGES.motorway.z, E, ['motorway-viaduct'], { since: 2014, lag: 0.667, keep: 'motorway-viaduct' }),
+  only('bridge', 'coast-bridge', BRIDGES.coast.x, BRIDGES.coast.z, E, ['pack-bridge', 'iron-bridge', 'concrete-bridge'], { since: 1640, lag: 0.7, keep: 'concrete-bridge' }),
   // ---- the temple hill, the spring, the theatre
   only('temple', 'temple-hill', HILL.x, HILL.z, E, ['apsidal-temple', 'tiled-house-of-hera', 'doric-temple', 'temple-restored', 'temple-quarry', 'seven-columns'], { keep: 'seven-columns', hero: true }),
   only('water', 'great-spring', SPRING.x, SPRING.z, N, ['spring-caves', 'peirene-court', 'peirene-triconch', 'fountain-dig'], { since: -560, keep: 'fountain-dig', hero: true }),
@@ -91,7 +93,7 @@ const pieces: Plot[] = [
   only('gate', 'west-gate', -284, 160, W, ['mud-brick-wall'], { until: -400 }),
   // ---- the potters, the tile works, the road of tombs
   only('works', 'potters', -273.2, 100, E, ['potters-quarter'], { since: -650, until: -500, hero: true }),
-  only('works', 'tile-works', 21, -226, W, ['tile-works'], { since: -500, ruinFor: 120 }),
+  only('works', 'tile-works', 180, -218, W, ['tile-works'], { since: -500, ruinFor: 120 }),
   only('tomb', 'cist-graves-1', 146, -18, N, ['cist-graves'], { since: -780, until: -380 }),
   only('tomb', 'cist-graves-2', 171, -18, N, ['cist-graves'], { since: -780, lag: 0.2, until: -380 }),
   only('tomb', 'coffins-1', -16.4, -95, E, ['sarcophagus-field'], { since: -560, ruinFor: 260 }),
@@ -101,17 +103,17 @@ const pieces: Plot[] = [
   only('church', 'cemetery-church', -26, -154, W, ['cemetery-basilica', 'chapel-in-the-ruin'], { since: 500, until: 1000 }),
   only('water', 'aqueduct', 292, 222, S, ['aqueduct'], { since: 125, ruinFor: 700 }),
   // ---- the old harbours, the dragway, the great church on the shore
-  only('harbour', 'ship-sheds', 30, -459, N, ['ship-sheds'], { since: -480, ruinFor: 140 }),
-  only('harbour', 'old-harbour', -68, -462, N, ['roman-harbour', 'landing-stage', 'venetian-quay'], { since: 45, keep: 'venetian-quay', hero: true, ruinFor: 180 }),
-  only('harbour', 'dragway', 484, -440, E, ['dragway'], { until: -100 }),
-  only('church', 'martyr-basilica', -228, -437, W, ['martyr-basilica'], { since: 470, ruinFor: 330 }),
+  only('harbour', 'ship-sheds', 30, -332.2, N, ['ship-sheds'], { since: -480, ruinFor: 140 }),
+  only('harbour', 'old-harbour', -68, -332, N, ['roman-harbour', 'landing-stage', 'venetian-quay'], { since: 45, keep: 'venetian-quay', hero: true, ruinFor: 180 }),
+  only('harbour', 'dragway', 484, -310, E, ['dragway'], { until: -100 }),
+  only('church', 'martyr-basilica', -228, -307, W, ['martyr-basilica'], { since: 470, ruinFor: 330 }),
   // ---- the games and the sanctuary beyond the torrent
   only('bath', 'stadium', 232, 432, N, ['stadium'], { since: -320, until: -100 }),
   only('bath', 'palaestra', 286, 345, W, ['palaestra'], { since: -330, hero: true, ruinFor: 200 }),
   only('inn', 'guest-house', 284, 394, W, ['sanctuary-guest-house'], { since: -300, ruinFor: 300 }),
   // ---- the rock
   only('citadel', 'rock-citadel', CASTLE.x, CASTLE.z, W, ['acropolis-wall', 'rock-refuge', 'theme-castle', 'frankish-keep', 'three-gates', 'castle-monument'], { since: -480, keep: 'castle-monument', hero: true }),
-  ...[-36, -11.5, 13, 37.5].map((x, i) => only('quarter', `rock-lane-${i + 1}`, x, 436, N, ['rock-lane'], { since: 1400, lag: [0, 0.12, 0.3, 0.55][i], ruinFor: 200, })),
+  ...[-36, -11.5, 13, 37.5].map((x, i) => only('quarter', `rock-lane-${i + 1}`, x, 436, N, ['rock-lane'], { since: 1400, lag: [0, 0.12, 0.3, 0.55][i], ruinFor: 400, })),
   only('water', 'castle-fountain', -195, 345, N, ['hadji-fountain'], { since: 1515, keep: 'hadji-fountain' }),
   // ---- the medieval town on the old forum, and round about
   only('church', 'forum-church', -34, 160, W, ['cross-in-square'], { since: 1000, keep: 'cross-in-square', hero: true }),
@@ -122,7 +124,7 @@ const pieces: Plot[] = [
   only('church', 'edge-church', 112, -21, W, ['cloisonne-church'], { since: 1130, keep: 'cloisonne-church' }),
   only('church', 'village-church', -352, 180, W, ['moerbeke-church'], { since: 1279, keep: 'moerbeke-church' }),
   only('monastery', 'monastery', 176, 500, W, ['founder-monastery', 'walled-monastery', 'closed-monastery'], { since: 1149, keep: 'closed-monastery', hero: true }),
-  only('monastery', 'cloister', -352, -418, W, ['latin-cloister'], { since: 1230, ruinFor: 420 }),
+  only('monastery', 'cloister', -318, -286, W, ['latin-cloister'], { since: 1230, ruinFor: 420 }),
   // ---- the Ottoman town
   only('mosque', 'town-mosque', 199, 142, QIBLA, ['garrison-mosque', 'domed-mosque', 'mosque-school'], { since: 1460, struck: { ...by(quake1858), cleared: 1896 }, hero: true }),
   only('mosque', 'edge-mosque', -190, 226, QIBLA, ['courtyard-mosque'], { since: 1760, keep: 'courtyard-mosque' }),
@@ -135,43 +137,43 @@ const pieces: Plot[] = [
   only('tomb', 'turbaned-stones', 272, -34, QIBLA, ['turbaned-stones'], { since: 1500, ruinFor: 80 }),
   only('hall', 'barracks', 172, -28.5, N, ['kapodistrias-barracks'], { since: 1829, keep: 'kapodistrias-barracks' }),
   only('school', 'mutual-school', 204, 200 + 3 + 13, N, ['mutual-school'], { since: 1830, struck: { ...by(quake1858), cleared: 1866 }, until: 1900 }),
-  only('tomb', 'cemetery', -178, -338, W, ['marble-cemetery'], { since: 1840, keep: 'marble-cemetery' }),
+  only('tomb', 'cemetery', -210, -208, W, ['marble-cemetery'], { since: 1840, keep: 'marble-cemetery' }),
   // ---- farms
-  only('farm', 'tower-farm-1', -520, 60, S, ['tower-farm', 'press-in-the-tower'], { hero: true, ruinFor: 650, until: 1300 }),
+  only('farm', 'tower-farm-1', -392, 60, S, ['tower-farm', 'press-in-the-tower'], { hero: true, ruinFor: 650, until: 1300 }),
   only('farm', 'tower-farm-2', 566, 190, S, ['tower-farm'], { lag: 0.4, ruinFor: 500 }),
   only('farm', 'tower-farm-3', 420, -168, S, ['tower-farm'], { lag: 0.7, ruinFor: 300 }),
   only('farm', 'tower-farm-4', -500, 400, S, ['tower-farm'], { lag: 0.9, ruinFor: 900 }),
   only('farm', 'villa-farm', -366, -64, S, ['villa-farm'], { since: 160, ruinFor: 400 }),
   ...([[-540, -174, 0.05], [600, 50, 0.3], [420, 400, 0.5], [-560, 262, 0.8]] as P3[]).map(([x, z, lag], i) =>
     only('farm', `long-house-farm-${i + 1}`, x, z, S, i === 0 ? ['long-house-farm', 'chiftlik'] : ['long-house-farm'], { since: 1150, lag: i === 0 ? 0 : lag, ruinFor: i === 0 ? 45 : 60 + i * 40 })),
-  only('farm', 'chiftlik-2', 286, -132, S, ['chiftlik'], { since: 1720, lag: 0.25, ruinFor: 40 }),
-  ...([[64, -160], [100, -160], [136, -160], [100, -120], [212, -160], [248, -160]] as [number, number][]).map(([x, z], i) => only('farm', `currant-farm-${i + 1}`, x, z, i === 3 ? N : S, ['currant-farm'], { since: 1850, lag: [0, 0.2, 0.35, 0.5, 0.65, 0.8][i], keep: 'currant-farm' })),
-  ...[-566, -531, -496, -461, -426].map((x, i) => only('farm', `orange-farm-${i + 1}`, x, -336, S, ['orange-farm'], { since: 1955, lag: [0.1, 0, 0.2, 0.4, 0.6][i], keep: 'orange-farm' })),
+  only('farm', 'chiftlik-2', 300, -126.8, S, ['chiftlik'], { since: 1720, lag: 0.25, ruinFor: 40 }),
+  ...([[-300, -213, N], [-262, -213, N], [-110, -213, N], [528, -37, N], [580, -37, N], [-158, -213, N]] as P3[]).map(([x, z, t], i) => only('farm', `currant-farm-${i + 1}`, x, z, t, ['currant-farm'], { since: 1850, lag: [0, 0.2, 0.35, 0.5, 0.65, 0.8][i], ...(x === -300 ? { until: 2012 } : x > -200 && x < 0 ? { until: 1956 } : { keep: 'currant-farm' }) })),
+  ...[-566, -531, -496, -461, -426].map((x, i) => only('farm', `orange-farm-${i + 1}`, x, -206, S, ['orange-farm'], { since: 1955, lag: [0.1, 0, 0.2, 0.4, 0.6][i], keep: 'orange-farm' })),
   // ---- the new town by the sea
-  only('harbour', 'new-quay', X.station, -462, N, ['currant-quay', 'ferry-quay'], { since: 1862, keep: 'ferry-quay', ruinFor: 3 }),
-  only('station', 'railway-station', X.station, -310, N, ['railway-station'], { since: 1885, keep: 'railway-station', hero: true }),
-  only('church', 'cathedral', 201, -370.5, W, ['cathedral', 'concrete-cathedral'], { since: 1870, keep: 'concrete-cathedral' }),
-  only('hall', 'town-hall', 147.5, -417.8, S, ['town-hall'], { since: 1885, keep: 'town-hall' }),
-  only('hall', 'prefecture', 324.5, -418, S, ['prefecture'], { since: 1972, keep: 'prefecture' }),
-  only('market', 'market-hall', 265.5, -370.5, S, ['market-hall'], { since: 1889, keep: 'market-hall' }),
-  only('market', 'supermarket', -30, -324, N, ['supermarket'], { since: 1992, keep: 'supermarket' }),
-  only('inn', 'square-hotel', 137, -329, N, ['kafeneio-hotel'], { since: 1887, ruinFor: 5 }),
-  only('mansion', 'town-mansion-1', 76.5, -421, N, ['neoclassical-mansion'], { since: 1860, lag: 0.46, struck: { ...by(flats1965), cleared: 1966 } }),
-  only('mansion', 'town-mansion-2', 100.6, -414, S, ['neoclassical-mansion'], { since: 1860, lag: 0.6, struck: { ...by(quake1928), cleared: 1932 } }),
-  only('mansion', 'currant-villa', 18.6, -375.2, N, ['currant-villa'], { since: 1890, keep: 'currant-villa' }),
-  only('school', 'town-school-1', 314.2, -375.5, N, ['syngros-school', 'interwar-school'], { since: 1905, struck: { ...by(quake1928), cleared: 1931 }, until: 1931 }),
-  only('school', 'town-school-2', 314.2, -366, S, ['interwar-school'], { since: 1932, keep: 'interwar-school' }),
-  only('school', 'frame-school', -30, -420, S, ['frame-school'], { since: 1976, keep: 'frame-school', hero: true }),
-  only('works', 'currant-store', 222, -328, N, ['currant-store'], { since: 1870, ruinFor: 6 }),
-  only('works', 'cannery', 395, -328, N, ['cannery'], { since: 1930, until: 1998 }),
-  only('works', 'edge-works', -92, -352, N, ['edge-of-town-works'], { since: 1985, keep: 'edge-of-town-works' }),
-  only('theatre', 'cinema', 32, -322, N, ['summer-cinema', 'culture-hall'], { since: 1936, keep: 'culture-hall' }),
+  only('harbour', 'new-quay', X.station, -332, N, ['currant-quay', 'ferry-quay'], { since: 1862, keep: 'ferry-quay', ruinFor: 3 }),
+  only('station', 'railway-station', X.station, -180, N, ['railway-station'], { since: 1885, keep: 'railway-station', hero: true }),
+  only('church', 'cathedral', 201, -240.5, W, ['cathedral', 'concrete-cathedral'], { since: 1870, keep: 'concrete-cathedral' }),
+  only('hall', 'town-hall', 147.5, -287.8, S, ['town-hall'], { since: 1885, keep: 'town-hall' }),
+  only('hall', 'prefecture', 324.5, -288, S, ['prefecture'], { since: 1972, keep: 'prefecture' }),
+  only('market', 'market-hall', 265.5, -240.5, S, ['market-hall'], { since: 1889, keep: 'market-hall' }),
+  only('market', 'supermarket', -30, -194, N, ['supermarket'], { since: 1992, keep: 'supermarket' }),
+  only('inn', 'square-hotel', 137, -199, N, ['kafeneio-hotel'], { since: 1887, ruinFor: 5 }),
+  only('mansion', 'town-mansion-1', 76.5, -291, N, ['neoclassical-mansion'], { since: 1860, lag: 0.46, struck: { ...by(flats1965), cleared: 1966 } }),
+  only('mansion', 'town-mansion-2', 100.6, -284, S, ['neoclassical-mansion'], { since: 1860, lag: 0.6, struck: { ...by(quake1928), cleared: 1932 } }),
+  only('mansion', 'currant-villa', 18.6, -245.2, N, ['currant-villa'], { since: 1890, keep: 'currant-villa' }),
+  only('school', 'town-school-1', 314.2, -245.5, N, ['syngros-school', 'interwar-school'], { since: 1905, struck: { ...by(quake1928), cleared: 1931 }, until: 1931 }),
+  only('school', 'town-school-2', 314.2, -236, S, ['interwar-school'], { since: 1932, keep: 'interwar-school' }),
+  only('school', 'frame-school', -30, -290, S, ['frame-school'], { since: 1976, keep: 'frame-school', hero: true }),
+  only('works', 'currant-store', 222, -198, N, ['currant-store'], { since: 1870, ruinFor: 6 }),
+  only('works', 'cannery', 395, -198, N, ['cannery'], { since: 1930, until: 1998 }),
+  only('works', 'edge-works', -92, -222, N, ['edge-of-town-works'], { since: 1985, keep: 'edge-of-town-works' }),
+  only('theatre', 'cinema', 32, -192, N, ['summer-cinema', 'culture-hall'], { since: 1936, keep: 'culture-hall' }),
   only('station', 'bus-station', 265.5, Z.coast - MAIN - 14, S, ['bus-station'], { since: 1958, keep: 'bus-station' }),
-  only('bath', 'sports-hall', 383.5, -418, S, ['sports-hall'], { since: 1984, keep: 'sports-hall' }),
-  only('station', 'suburban-station', 354, -254, N, ['suburban-station'], { since: 2005, keep: 'suburban-station' }),
-  only('harbour', 'canal', 552, -454, S, ['canal'], { since: 1893, keep: 'canal' }),
-  only('inn', 'shore-hotel', -505, -437, N, ['xenia-hotel'], { since: 1961, keep: 'xenia-hotel', hero: true }),
-  ...[-402, -366, -330, -294, -258, -222, -186, -150].map((x, i) => only('inn', `rooms-to-let-${i + 1}`, x, i < 2 ? -442.5 : -446, N, ['rooms-to-let'], { since: 1979, lag: [0.7, 0.35, 0, 0.2, 0.5, 0.1, 0.6, 0.4][i], keep: 'rooms-to-let' })),
+  only('bath', 'sports-hall', 383.5, -288, S, ['sports-hall'], { since: 1984, keep: 'sports-hall' }),
+  only('station', 'suburban-station', 354, -124, N, ['suburban-station'], { since: 2005, keep: 'suburban-station' }),
+  only('harbour', 'canal', 552, -324, S, ['canal'], { since: 1893, keep: 'canal' }),
+  only('inn', 'shore-hotel', -505, -307, N, ['xenia-hotel'], { since: 1961, keep: 'xenia-hotel', hero: true }),
+  ...[-300, -264, -228, -192, -156].map((x, i) => only('inn', `rooms-to-let-${i + 1}`, x, -316, N, ['rooms-to-let'], { since: 1979, lag: [0.7, 0, 0.5, 0.1, 0.4][i], keep: 'rooms-to-let' })),
 ];
 // ================================================================== houses
 
@@ -182,7 +184,7 @@ interface Held {
   to: number;
 }
 const held: Held[] = [
-  { b: block(148.5, -370.5, 45, 34, 0), from: 1858, to: Infinity },
+  { b: block(148.5, -240.5, 45, 34, 0), from: 1858, to: Infinity },
   ...pieces.flatMap((p) =>
     stays(p).map((s): Held => {
       const [w, d] = sizeOf(p.lineage, s.stage);
@@ -260,7 +262,14 @@ const later1 = ['w3n-1', 'stoan-11'];
 const HAMLETS: [number, number, number][] = [[190, 104, 30], [-200, 190, 30], [70, 84, 22]];
 const RUIN_HOUSES = ['springn-1', 'springn-2', 'springn-3'];
 const gone = (id: string, a: number, c: number) => between(id, 'dug', a, c);
+/**
+ * About a quarter of the sites have a house that can be opened and looked into; the others are filled by the plainer
+ * houses of town/fabric.ts, which close the streets.
+ */
+const NAMED = new Set(['w3n-1', 'stoan-11', 'e4n-2', 'e3s-6', 'e2s-3', 'e5n-7', 'e4n-7', 'springn-1', 'springn-2', 'springn-3']);
+const detailed = (id: string): boolean => NAMED.has(id) || roll(id, 'detailed') < 0.26;
 for (const { id, x, z, rotY } of sites) {
+  if (!detailed(id)) continue;
   const near = Math.min(...HAMLETS.map(([a, c, m]) => Math.hypot(x - a, z - c) / m));
   const south = rotY === S;
   // the ancient city: hamlets first, then the tyrants' city, the classical one, and the colony on its ruins
@@ -304,6 +313,7 @@ for (const [id, year] of LATE) {
 // ---- the Ottoman town: groups of houses in their gardens, and the village that follows
 const GROUPS: [number, number, number][] = [[170, 90, 62], [170, 176, 62], [-196, 196, 46], [80, 84, 34]];
 for (const { id, x, z, rotY } of sites) {
+  if (!detailed(id)) continue;
   const near = Math.min(...GROUPS.map(([a, c, m]) => Math.hypot(x - a, z - c) / m));
   // (where a medieval house stood on the same ground, one plot carries both; the same for the village house that follows)
   const yard = near < 1 && roll(id, 'yard') < 0.52 && !later.has(id);
@@ -366,6 +376,7 @@ AV.slice(0, -1).forEach((a, i) => {
 });
 for (const [n, x] of [[1, -41.4], [2, -17.4]] as const) halves.push({ id: `west-s-${n}`, x, z: Z.coast + MAIN + 9, rotY: N }, { id: `west-n-${n}`, x, z: Z.inland - STREET - 9, rotY: S });
 halves.forEach(({ id, x, z, rotY }) => {
+  if (roll(id, 'detailed') > 0.26) return;
   const k = roll(id, 'kind');
   const edge = x > 354 || x < 0;
   const inlandSide = id.startsWith('inland');

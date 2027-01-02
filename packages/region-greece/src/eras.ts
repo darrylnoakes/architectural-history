@@ -15,28 +15,38 @@ const SCRUB = mix(P.bathaScrub, P.summerGrass, 0.4);
 const YARD = mix(P.mudbrick, P.rendzinaSoil, 0.45);
 const LANE = mix(P.limestoneWarm, P.earth, 0.4);
 
-const GRAIN = [P.barleyField, P.wheatStubble, OLIVES, P.wheatGreen, LOAM];
-const MIXED = [P.barleyField, OLIVES, VINES, P.wheatStubble, LOAM];
-const CURRANTS = [VINES, VINES, OLIVES, P.barleyField, LOAM];
-const MODERN = [CITRUS, OLIVES, VINES, P.wheatStubble, LOAM];
+/** Every field is half bare earth in this light. */
+const pale = (c: number, part = 0.36) => mix(c, mix(P.rendzinaSoil, P.limestone, 0.25), part);
+const DRY = mix(P.wheatStubble, P.rendzinaSoil, 0.6);
+const BARLEY = pale(P.barleyField);
+const STUBBLE = pale(P.wheatStubble);
+const GROVE = pale(OLIVES, 0.5);
+const GRAIN = [BARLEY, STUBBLE, DRY, pale(P.barleyField, 0.6), pale(LOAM, 0.25)];
+const MIXED = [BARLEY, GROVE, DRY, STUBBLE, pale(LOAM, 0.25), pale(SCRUB, 0.3)];
+const CURRANTS = [pale(VINES, 0.25), DRY, GROVE, BARLEY, pale(LOAM, 0.2)];
+const MODERN = [GROVE, DRY, pale(CITRUS, 0.3), STUBBLE, pale(LOAM, 0.2), BARLEY];
 
 /** Where the built-up ground lies in each age: see the plan in town/plan.ts. */
-type Built = [number, number, number][];
-const KNOLL: Built = [[290, 112, 62], [420, 118, 46]];
-const HAMLETS: Built = [[190, 104, 34], [-200, 190, 34], [70, 84, 26]];
-const EAST: Built = [[170, 90, 62], [170, 190, 62]];
-const WEST: Built = [[-205, 190, 58], [-215, 90, 52]];
-const MIDDLE: Built = [[0, 90, 62], [-10, 185, 76], [-90, 160, 50]];
-const CITY: Built = [...EAST, ...WEST, ...MIDDLE];
-const HARBOUR: Built = [[20, -445, 34], [-70, -445, 34]];
-const LATE_CITY: Built = [...MIDDLE, [80, 90, 44], [80, 200, 44]];
-const ROCK: Built = [[10, 436, 40], [-75, 430, 26]];
-const REMNANT: Built = [[80, 84, 34]];
-const FORUM_TOWN: Built = [[0, 165, 66], [70, 110, 44], ...EAST];
-const OLD_TOWN: Built = [[165, 128, 66], [90, 90, 34], [-196, 200, 40]];
-const VILLAGE: Built = [[170, 140, 62], [-60, 150, 78]];
-const NEW_TOWN: Built = [[60, -394, 52], [148, -394, 58], [236, -390, 58]];
-const SUBURBS: Built = [[325, -392, 56], [395, -392, 46], [-30, -370, 44]];
+type Built = [number, number, number, number?][];
+/** How much of the ground between the houses is trodden or paved: nearly all of it, in this dry air. */
+const bare = (l: Built, part = 0.92): Built => l.map(([x, z, r]) => [x, z, r, part]);
+const KNOLL: Built = bare([[290, 112, 62], [420, 118, 46]]);
+const HAMLETS: Built = bare([[190, 104, 34], [-200, 190, 34], [70, 84, 26]]);
+const EAST: Built = bare([[170, 90, 62], [170, 190, 62]]);
+const WEST: Built = bare([[-205, 190, 58], [-215, 90, 52]]);
+const MIDDLE: Built = bare([[0, 90, 62], [-10, 185, 76], [-95, 160, 62], [-75, 96, 62], [70, 190, 50]]);
+const CITY: Built = bare([...EAST, ...WEST, ...MIDDLE]);
+const HARBOUR: Built = bare([[20, -290, 62], [-70, -280, 52], [100, -275, 62]]);
+const HARBOUR_ROAD: Built = bare([[0, -205, 20], [0, -165, 20], [0, -125, 20], [0, -85, 20]]);
+const LATE_CITY: Built = bare([...MIDDLE, [80, 90, 44], [80, 200, 44]]);
+const ROCK: Built = bare([[10, 436, 40], [-75, 430, 26]]);
+const UNDER_ROCK: Built = bare([[-120, 322, 22], [-70, 326, 22], [-20, 326, 22], [30, 326, 22], [80, 322, 22]]);
+const REMNANT: Built = bare([[80, 84, 34]]);
+const FORUM_TOWN: Built = bare([[-10, 175, 96], [70, 120, 60], ...EAST, ...UNDER_ROCK]);
+const OLD_TOWN: Built = bare([[165, 128, 70], [20, 185, 88], [-90, 185, 66], ...UNDER_ROCK]);
+const VILLAGE: Built = bare([[170, 140, 62], [-60, 150, 78]]);
+const NEW_TOWN: Built = bare([[30, -240, 74], [118, -240, 74], [206, -240, 74]]);
+const SUBURBS: Built = bare([[294, -240, 74], [370, -240, 74], [-60, -230, 62], [-30, -150, 40], [90, -130, 40], [180, -130, 40], [270, -130, 40]]);
 
 export const eras: Era[] = [
   {
@@ -48,7 +58,7 @@ export const eras: Era[] = [
       'The next houses are smaller, and nobody makes roof tiles again for a very long time.',
     traits: ['Herringbone stone footings', 'The corridor house', 'Fired roof tiles', 'Clay sealings on stores'],
     materials: ['Mud brick', 'Field stone', 'Terracotta', 'Reed and clay'], color: 0xb0714a,
-    env: { streets: 'track', treeCover: 0.42, ground: YARD, fields: P.barleyField, fieldTones: GRAIN, extent: 300, built: KNOLL, fieldSize: [20, 28], farmed: 0.3 },
+    env: { streets: 'track', treeCover: 0.42, ground: YARD, fields: BARLEY, fieldTones: GRAIN, extent: 300, built: KNOLL, fieldSize: [12, 22], farmed: 0.3 },
   },
   {
     id: 'long-houses', name: 'Barrows and Long Houses', from: -2000, to: -1600,
@@ -59,7 +69,7 @@ export const eras: Era[] = [
       'Little is built that needs an architect. Towards 1650 BC a few families at Mycenae begin to be buried with gold.',
     traits: ['Long houses with a rounded end', 'Graves among the houses', 'Burial mounds'],
     materials: ['Mud brick', 'Thatch', 'Field stone', 'Storage jars'], color: 0x8a7a52,
-    env: { streets: 'track', treeCover: 0.4, ground: YARD, fields: P.barleyField, fieldTones: GRAIN, extent: 280, built: KNOLL, fieldSize: [20, 28], farmed: 0.3 },
+    env: { streets: 'track', treeCover: 0.4, ground: YARD, fields: BARLEY, fieldTones: GRAIN, extent: 280, built: KNOLL, fieldSize: [12, 22], farmed: 0.3 },
   },
   {
     id: 'mycenaean', name: 'Citadels and Palaces', from: -1600, to: -1190,
@@ -70,7 +80,7 @@ export const eras: Era[] = [
       'Roads and bridges for chariots join the strongholds, and rulers lie in domed tombs under earth. About 1200 to 1190 BC the palaces burn. The cause is not known: earthquake, war and revolt have all been proposed.',
     traits: ['Cyclopean walls', 'The megaron with its round hearth', 'Corbelled tombs and galleries', 'Columns narrower at the foot'],
     materials: ['Great limestone boulders', 'Sawn conglomerate', 'Timber-laced rubble', 'Painted plaster'], color: 0x9c5a3c,
-    env: { streets: 'track', treeCover: 0.33, ground: YARD, fields: P.barleyField, fieldTones: MIXED, extent: 360, built: KNOLL, fieldSize: [24, 32], farmed: 0.6 },
+    env: { streets: 'track', treeCover: 0.33, ground: YARD, fields: BARLEY, fieldTones: MIXED, extent: 360, built: KNOLL, fieldSize: [15, 26], farmed: 0.6 },
   },
   {
     id: 'early-iron', name: 'After the Palaces', from: -1190, to: -760,
@@ -81,7 +91,7 @@ export const eras: Era[] = [
       'Trade and wealth come back in the ninth and eighth centuries, and so does the alphabet, borrowed from the Phoenicians. The first small temples look like the houses.',
     traits: ['Oval and round-ended houses', 'Steep thatched roofs', 'Graves beside each hamlet', 'The first temples'],
     materials: ['Mud brick', 'Thatch', 'Timber posts', 'Slabs of stone for graves'], color: 0x6f6b5a,
-    env: { streets: 'track', treeCover: 0.4, ground: YARD, fields: P.barleyField, fieldTones: GRAIN, extent: 280, built: HAMLETS, fieldSize: [20, 28], farmed: 0.35 },
+    env: { streets: 'track', treeCover: 0.4, ground: YARD, fields: BARLEY, fieldTones: GRAIN, extent: 280, built: HAMLETS, fieldSize: [12, 22], farmed: 0.35 },
   },
   {
     id: 'archaic', name: 'Tyrants and the First Stone Temples', from: -760, to: -480,
@@ -92,7 +102,7 @@ export const eras: Era[] = [
       'In two or three generations the temple passes from mud and thatch to cut stone, fired tiles and rows of Doric columns. Timber forms are kept in stone, or so the Greeks themselves explained them.',
     traits: ['The Doric order', 'Fired roof tiles', 'Columns of a single block', 'A paved way for ships'],
     materials: ['Poros limestone', 'White stucco and colour', 'Terracotta', 'Mud brick'], color: 0xc08a3e,
-    env: { streets: 'track', treeCover: 0.3, ground: YARD, fields: P.barleyField, fieldTones: MIXED, extent: 360, built: [...CITY, HARBOUR[0]!], fieldSize: [24, 32], farmed: 0.75 },
+    env: { streets: 'track', treeCover: 0.3, ground: YARD, fields: BARLEY, fieldTones: MIXED, extent: 360, built: [...CITY, ...HARBOUR], fieldSize: [15, 26], farmed: 0.75 },
   },
   {
     id: 'classical', name: 'The City of Citizens', from: -480, to: -338,
@@ -103,7 +113,7 @@ export const eras: Era[] = [
       'Citizens, a minority among women, foreigners and slaves, meet in halls, porches and theatres. Their houses turn a blank wall to the street and open on a court.',
     traits: ['Courtyard houses facing the winter sun', 'City walls in even courses', 'Council halls full of columns', 'Theatres on hillsides'],
     materials: ['Poros ashlar', 'Mud brick', 'Roof tiles', 'Imported marble'], color: 0x4f7d9a,
-    env: { streets: 'track', treeCover: 0.24, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 430, built: [...CITY, ...HARBOUR], fieldSize: [26, 34], farmed: 0.9 },
+    env: { streets: 'track', treeCover: 0.24, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 430, built: [...CITY, ...HARBOUR, ...HARBOUR_ROAD], fieldSize: [16, 27], farmed: 0.9 },
   },
   {
     id: 'hellenistic', name: 'Under the Macedonian Garrison', from: -338, to: -146,
@@ -114,7 +124,7 @@ export const eras: Era[] = [
       'In 243 BC the city joins the Achaean League, is given back to Macedon about twenty years later, and rejoins about 196. The League’s war with Rome ends in 146 BC with the city sacked.',
     traits: ['The long stoa in two orders', 'The great theatre', 'Pebble mosaics', 'The first true arches'],
     materials: ['Poros in white stucco', 'Pebbles', 'Painted plaster', 'Corinthian tiles'], color: 0x7a6aa0,
-    env: { streets: 'track', treeCover: 0.21, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 440, built: [...CITY, ...HARBOUR], fieldSize: [26, 34], farmed: 0.95 },
+    env: { streets: 'track', treeCover: 0.21, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 440, built: [...CITY, ...HARBOUR, ...HARBOUR_ROAD], fieldSize: [16, 27], farmed: 0.95 },
   },
   {
     id: 'empty-century', name: 'The Empty City', from: -146, to: -44,
@@ -125,7 +135,7 @@ export const eras: Era[] = [
       'Cicero passed through as a young man and was moved by the sight.',
     traits: ['Roofless porches', 'Cart tracks across the square', 'Farmers among the ruins'],
     materials: ['Fallen stone', 'Reused tiles'], color: 0x857f70,
-    env: { streets: 'track', treeCover: 0.24, ground: SCRUB, fields: P.wheatStubble, fieldTones: GRAIN, extent: 300, built: REMNANT, fieldSize: [26, 34], farmed: 0.5 },
+    env: { streets: 'track', treeCover: 0.24, ground: SCRUB, fields: STUBBLE, fieldTones: GRAIN, extent: 300, built: REMNANT, fieldSize: [16, 27], farmed: 0.5 },
   },
   {
     id: 'roman-colony', name: 'The Roman Colony', from: -44, to: 267,
@@ -136,7 +146,7 @@ export const eras: Era[] = [
       'The apostle Paul stays for a year and a half about AD 50. Hadrian gives an aqueduct 85 kilometres long.',
     traits: ['Temples on a podium', 'Vaults and brick-faced concrete', 'A forum ringed with shops', 'Baths and a covered hall for music'],
     materials: ['Poros and marble', 'Concrete faced with brick', 'Fresco', 'Mosaic'], color: 0xb0483e,
-    env: { streets: 'paved', treeCover: 0.2, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 450, built: [...CITY, ...HARBOUR], fieldSize: [30, 38] },
+    env: { streets: 'paved', treeCover: 0.2, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 450, built: [...CITY, ...HARBOUR, ...HARBOUR_ROAD], fieldSize: [19, 30] },
   },
   {
     id: 'late-antique', name: 'Raids, Earthquakes and Basilicas', from: 267, to: 600,
@@ -147,7 +157,7 @@ export const eras: Era[] = [
       'Plague comes in 542 and another great earthquake about 551. From the 580s Slavs settle in the Peloponnese; how many and how violently is still argued.',
     traits: ['Walls of reused stone', 'Timber-roofed basilicas', 'Marble shipped ready cut', 'Small baths'],
     materials: ['Spolia', 'Rubble and brick bands', 'Marble from Proconnesus', 'Mosaic'], color: 0x8b5a83,
-    env: { streets: 'paved', treeCover: 0.24, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 400, built: [...LATE_CITY, ...HARBOUR], fieldSize: [28, 36], farmed: 0.8 },
+    env: { streets: 'paved', treeCover: 0.24, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 400, built: [...LATE_CITY, ...HARBOUR, ...HARBOUR_ROAD], fieldSize: [17, 29], farmed: 0.8 },
   },
   {
     id: 'on-the-rock', name: 'The Town on the Rock', from: 600, to: 960,
@@ -158,7 +168,7 @@ export const eras: Era[] = [
       'The card for these years is short because the evidence is.',
     traits: ['Life behind the walls of the rock', 'Small chapels in great ruins', 'Few coins, few new buildings'],
     materials: ['Rubble', 'Reused marble', 'Mud mortar'], color: 0x64705f,
-    env: { streets: 'track', treeCover: 0.36, ground: SCRUB, fields: P.wheatStubble, fieldTones: GRAIN, extent: 240, built: [...ROCK, ...REMNANT], fieldSize: [22, 30], farmed: 0.35 },
+    env: { streets: 'track', treeCover: 0.36, ground: SCRUB, fields: STUBBLE, fieldTones: GRAIN, extent: 240, built: [...ROCK, ...REMNANT], fieldSize: [14, 24], farmed: 0.35 },
   },
   {
     id: 'middle-byzantine', name: 'Silk, Glass and Small Domes', from: 960, to: 1210,
@@ -169,7 +179,7 @@ export const eras: Era[] = [
       'In 1147 a fleet of the Norman king of Sicily sacks the town and carries off its silk workers. From 1204 a Greek lord, Leo Sgouros, holds the rock against the Crusaders.',
     traits: ['The cross-in-square church', 'Stone framed in brick', 'Court houses with sunken jars', 'Workshops in a crooked lane'],
     materials: ['Squared stone and brick', 'Spolia', 'Glazed bowls', 'Curved tiles'], color: 0xb5662f,
-    env: { streets: 'track', treeCover: 0.28, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 360, built: [...FORUM_TOWN, ...ROCK], fieldSize: [26, 34], farmed: 0.75 },
+    env: { streets: 'track', treeCover: 0.28, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 360, built: [...FORUM_TOWN, ...ROCK], fieldSize: [16, 27], farmed: 0.75 },
   },
   {
     id: 'franks-despots', name: 'Franks and Despots', from: 1210, to: 1458,
@@ -180,7 +190,7 @@ export const eras: Era[] = [
       'The rock passes to a Florentine banker’s family in 1358, to the Greek despots of Mystras in 1395, to the Knights Hospitaller from 1397 to 1404, and in 1458 to the Ottoman sultan. Plague, raids and Albanian settlers change the countryside.',
     traits: ['A keep on the peak', 'A few pointed arches', 'Churches between two rites', 'Gate before gate'],
     materials: ['Rubble and tile', 'Poros', 'Spolia'], color: 0x5f6f8e,
-    env: { streets: 'track', treeCover: 0.32, ground: LANE, fields: P.barleyField, fieldTones: GRAIN, extent: 340, built: [...FORUM_TOWN, ...ROCK], fieldSize: [24, 32], farmed: 0.55 },
+    env: { streets: 'track', treeCover: 0.32, ground: LANE, fields: BARLEY, fieldTones: GRAIN, extent: 340, built: [...FORUM_TOWN, ...ROCK], fieldSize: [15, 26], farmed: 0.55 },
   },
   {
     id: 'ottoman', name: 'Under the Sultans', from: 1458, to: 1687,
@@ -191,7 +201,7 @@ export const eras: Era[] = [
       'The lower town is a scatter of houses in gardens and corn. A good deal of what is known comes from travellers such as Evliya Çelebi, in 1668.',
     traits: ['Domed mosques and baths', 'Fountains given for piety', 'Low churches', 'Houses in walled gardens'],
     materials: ['Rubble', 'Lead and tile', 'Timber and plaster', 'Spolia'], color: 0x3f7f72,
-    env: { streets: 'track', treeCover: 0.3, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 330, built: [...OLD_TOWN, ...ROCK], fieldSize: [26, 34], farmed: 0.6 },
+    env: { streets: 'track', treeCover: 0.3, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 330, built: [...OLD_TOWN, ...ROCK], fieldSize: [16, 27], farmed: 0.6 },
   },
   {
     id: 'venetian', name: 'The Lion of Saint Mark', from: 1687, to: 1715,
@@ -202,7 +212,7 @@ export const eras: Era[] = [
       'In 1715 an Ottoman army retakes the whole country in a hundred days or so. The rock falls that July after a short siege.',
     traits: ['Angled bastions', 'Barracks and naval stores', 'Mosques used as Catholic churches', 'A census and survey maps'],
     materials: ['Squared stone', 'Brick arches', 'Curved tiles'], color: 0xa33b4a,
-    env: { streets: 'track', treeCover: 0.29, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 330, built: [...OLD_TOWN, ...ROCK], fieldSize: [26, 34], farmed: 0.6 },
+    env: { streets: 'track', treeCover: 0.29, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 330, built: [...OLD_TOWN, ...ROCK], fieldSize: [16, 27], farmed: 0.6 },
   },
   {
     id: 'beys', name: 'Beys and Kapetans', from: 1715, to: 1821,
@@ -213,7 +223,7 @@ export const eras: Era[] = [
       'More currants are grown for sale to England. European travellers come to draw the temple. Twelve of its columns stood in 1766; by 1795 there are seven, four of the others pulled down to make room for new buildings.',
     traits: ['Projecting upper rooms', 'The bey’s house and garden', 'Landlords’ farms', 'Khans for mule trains'],
     materials: ['Rubble', 'Timber frame and plaster', 'Curved tiles'], color: 0x9a7b2f,
-    env: { streets: 'cobble', treeCover: 0.27, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 360, built: [...OLD_TOWN, ...ROCK], fieldSize: [26, 36], farmed: 0.7 },
+    env: { streets: 'cobble', treeCover: 0.27, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 360, built: [...OLD_TOWN, ...ROCK], fieldSize: [16, 29], farmed: 0.7 },
   },
   {
     id: 'revolution', name: 'War and a New Kingdom', from: 1821, to: 1858,
@@ -224,7 +234,7 @@ export const eras: Era[] = [
       'A Bavarian prince arrives as king in 1833, and with him architects who bring the Greek temple front back to Greece.',
     traits: ['Town plans with squares', 'Barracks and schools first', 'The neoclassical front', 'Mosques turned to other uses'],
     materials: ['Rubble and stucco', 'Curved tiles', 'A little marble'], color: 0x4b78b0,
-    env: { streets: 'track', treeCover: 0.23, ground: LANE, fields: P.barleyField, fieldTones: MIXED, extent: 360, built: OLD_TOWN, fieldSize: [28, 38], farmed: 0.75 },
+    env: { streets: 'track', treeCover: 0.23, ground: LANE, fields: BARLEY, fieldTones: MIXED, extent: 360, built: OLD_TOWN, fieldSize: [17, 30], farmed: 0.75 },
   },
   {
     id: 'currants', name: 'Currants, Rails and a Canal', from: 1858, to: 1922,
@@ -235,7 +245,7 @@ export const eras: Era[] = [
       'Thousands leave for America. American archaeologists begin to dig the old city in 1896.',
     traits: ['Antefixes along every eave', 'Marble balconies', 'The market hall', 'Currant stores and drying grounds'],
     materials: ['Coloured stucco', 'Marble', 'Cast iron', 'Flat tiles from Marseilles'], color: 0x7d3b5e,
-    env: { streets: 'macadam', treeCover: 0.16, ground: LANE, fields: mix(P.vineLeaf, P.terraRossa, 0.3), fieldTones: CURRANTS, extent: 460, built: [...NEW_TOWN, ...VILLAGE], fieldSize: [30, 40] },
+    env: { streets: 'macadam', treeCover: 0.16, ground: LANE, fields: mix(P.vineLeaf, P.terraRossa, 0.3), fieldTones: CURRANTS, extent: 460, built: [...NEW_TOWN, ...VILLAGE], fieldSize: [19, 32] },
   },
   {
     id: 'refugees-war', name: 'Refugees, Earthquake and War', from: 1922, to: 1950,
@@ -246,7 +256,7 @@ export const eras: Era[] = [
       'Italian and German troops hold the town from 1941 to 1944. A civil war follows, from 1946 to 1949.',
     traits: ['Refugee streets', 'Concrete frames after the earthquake', 'Schools of light and air', 'Summer cinemas'],
     materials: ['Reinforced concrete', 'Brick', 'Flat tiles', 'Terrazzo'], color: 0x5b6470,
-    env: { streets: 'macadam', treeCover: 0.15, ground: LANE, fields: P.barleyField, fieldTones: CURRANTS, extent: 470, built: [...NEW_TOWN, ...SUBURBS, ...VILLAGE], fieldSize: [30, 40] },
+    env: { streets: 'macadam', treeCover: 0.15, ground: LANE, fields: BARLEY, fieldTones: CURRANTS, extent: 470, built: [...NEW_TOWN, ...SUBURBS, ...VILLAGE], fieldSize: [19, 32] },
   },
   {
     id: 'flats', name: 'Flats for Land', from: 1950, to: 1981,
@@ -257,7 +267,7 @@ export const eras: Era[] = [
       'On 24 February 1981, a few weeks after Greece joins the European Community, an earthquake in the Gulf kills about twenty people and destroys some eight thousand houses.',
     traits: ['Blocks of flats with full balconies', 'Awnings and roof aerials', 'State hotels', 'Orange groves on pumped water'],
     materials: ['Concrete frame and brick infill', 'Terrazzo and marble chips', 'Canvas', 'Aluminium'], color: 0xc77b3a,
-    env: { streets: 'tarmac', treeCover: 0.14, ground: P.paving, fields: P.barleyField, fieldTones: MODERN, extent: 480, built: [...NEW_TOWN, ...SUBURBS, ...VILLAGE], fieldSize: [30, 42] },
+    env: { streets: 'tarmac', treeCover: 0.14, ground: P.paving, fields: BARLEY, fieldTones: MODERN, extent: 480, built: [...NEW_TOWN, ...SUBURBS, ...VILLAGE], fieldSize: [19, 34] },
   },
   {
     id: 'today', name: 'Motorway, Crisis and After', from: 1981, to: 2025,
@@ -268,6 +278,6 @@ export const eras: Era[] = [
       'The motorway to Patras is finished in 2017. Old neoclassical houses, once pulled down without a thought, are repaired as hotels.',
     traits: ['The motorway and the suburban line', 'Unfinished frames', 'Solar panels', 'Old houses restored'],
     materials: ['Reinforced concrete', 'Glass', 'Steel sheet', 'Solar glass'], color: 0x2f8f9d,
-    env: { streets: 'tarmac', treeCover: 0.17, ground: P.paving, fields: P.barleyField, fieldTones: MODERN, extent: 480, built: [...NEW_TOWN, ...SUBURBS, ...VILLAGE], fieldSize: [30, 42] },
+    env: { streets: 'tarmac', treeCover: 0.17, ground: P.paving, fields: BARLEY, fieldTones: MODERN, extent: 480, built: [...NEW_TOWN, ...SUBURBS, ...VILLAGE], fieldSize: [19, 34] },
   },
 ];

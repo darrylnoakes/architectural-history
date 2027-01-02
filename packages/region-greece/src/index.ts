@@ -1,4 +1,4 @@
-import type { Region } from '@ah/kit';
+import type { Region, Lineage } from '@ah/kit';
 import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
@@ -28,6 +28,9 @@ import bridge from './lineages/bridge';
 
 export { eras, influences, plots };
 
+/** In the town the hidden faces of boxes are left out. A house that is opened, and a ruin, are built whole. */
+const light = (l: Lineage): Lineage => ({ ...l, stages: l.stages.map((s) => ({ ...s, def: { ...s.def, build: (b) => s.def.build(b.skipHidden()) } })) });
+
 export const greece: Region = {
   id: 'greece',
   name: 'Greece',
@@ -41,7 +44,7 @@ export const greece: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, quarter, mansion, temple, church, monastery, mosque, tomb, citadel, gate, market, hall, theatre, bath, water, harbour, works, farm, inn, school, station, bridge],
+  lineages: [home, quarter, mansion, temple, church, monastery, mosque, tomb, citadel, gate, market, hall, theatre, bath, water, harbour, works, farm, inn, school, station, bridge].map(light),
   plots,
   site,
 };

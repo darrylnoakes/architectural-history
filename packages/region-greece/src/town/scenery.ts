@@ -1,7 +1,11 @@
 import { P, bus, coach, currantFloor, donkey, lamp, mix, oliveTree, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
 import { plots } from '../plots';
 import { AVENUES, BLUFF, ROCK, X, Z, ground, inland, knoll, relief, rock, terrace, type P2 } from './plan';
-import { JOIN_Z, SLIPS, TUNNEL_Z, motorwayY, southY } from './railway';
+import { agoraProps } from './agora';
+import { countryProps } from './country';
+import { fabricProps } from './fabric';
+import { seafrontProps } from './seafront';
+import { highwayTraffic } from './highway';
 import { E1, E2, E3 } from './roads';
 import { Layers, awning, cart, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
 import { freeIn, nearIn, reserve } from './taken';
@@ -42,16 +46,21 @@ interface Orchard {
 const orchard = (kind: LowTree, x0: number, x1: number, z0: number, z1: number, since: number, until: number, step = 11, part = 0.85): Orchard => ({ kind, x0, x1, z0, z1, since, until, step, share: part });
 export const ORCHARDS: Orchard[] = [
   // olives of the plain, of the strip under the terrace, and beyond the torrent
-  orchard('olive', -420, -330, 40, 130, -1400, 2008), orchard('olive', -640, -470, 190, 250, -650, END, 12), orchard('olive', -110, -20, -150, -86, -650, 1969, 11, 0.8),
-  orchard('olive', 110, 205, 322, 420, -1400, 600, 11.5), orchard('olive', 80, 205, 322, 430, 960, END, 11.5, 0.8), orchard('olive', 380, 470, 318, 372, -1400, END, 12, 0.8),
+  orchard('olive', -420, -392, 84, 140, -1400, 2008), orchard('olive', -640, -480, 180, 250, -650, END, 12), orchard('olive', -110, -20, -64, -34, -650, END, 11, 0.8),
+  orchard('olive', 110, 205, 322, 420, -1400, 600, 11.5), orchard('olive', 80, 205, 322, 430, 960, END, 11.5, 0.8), orchard('olive', 384, 470, 400, 450, -1400, END, 12, 0.8),
   orchard('olive', 480, 620, -40, 30, -650, 1100, 12), orchard('olive', 480, 570, -40, 20, 1300, END, 12), orchard('olive', 520, 640, 240, 330, -480, END, 12, 0.75),
-  orchard('olive', -420, -300, 196, 256, -2000, 2008, 11, 0.7), orchard('almond', -420, -330, -10, 32, -480, 1955, 10, 0.75),
-  orchard('olive', -190, -164, 90, 142, 960, END, 11, 0.7), orchard('olive', 126, 222, -8, 24, -300, 1829, 11, 0.55), orchard('olive', -240, -160, -44, -14, -100, END, 11, 0.7),
+  orchard('olive', -420, -300, 196, 256, -2000, END, 11, 0.7), orchard('almond', -440, -362, -4, 32, -480, 1955, 10, 0.75), orchard('olive', -640, -556, 20, 120, -1000, END, 12, 0.7),
+  orchard('olive', -190, -164, 90, 142, 960, END, 11, 0.7), orchard('olive', 126, 222, -8, 24, -300, 1829, 11, 0.55), orchard('olive', -240, -160, -20, -10, -100, END, 11, 0.7),
+  orchard('olive', -300, -60, 322, 336, 960, END, 11, 0.6), orchard('olive', 250, 318, 322, 420, -900, END, 12, 0.7), orchard('olive', 246, 330, -44, 24, -500, 1950, 12, 0.7),
+  // the olives of the plain between the city and the sea, and under the hills
+  orchard('olive', -230, -130, -198, -150, -650, 1838, 11, 0.7), orchard('olive', 90, 180, -232, -196, -550, 1836, 11, 0.7), orchard('olive', 250, 340, -232, -180, -900, 1836, 11.5, 0.7), orchard('olive', 350, 450, -60, -16, -700, END, 11.5, 0.75),
+  orchard('olive', -560, -470, -40, 30, -480, END, 11.5, 0.75), orchard('olive', -340, -262, -30, 40, -300, END, 11.5, 0.65), orchard('olive', 180, 250, 440, 530, -600, END, 11.5, 0.7), orchard('olive', -420, -260, 352, 440, -700, END, 12, 0.7),
+  orchard('olive', -600, -440, 380, 500, -350, END, 13, 0.7), orchard('olive', 480, 620, 340, 420, -350, END, 12.5, 0.7), orchard('olive', 130, 210, -56, -14, 1300, END, 11, 0.6), orchard('olive', -330, -250, 262, 300, -600, END, 11, 0.7),
   // on the empty ground of the old city
-  orchard('olive', -248, -160, 88, 150, 640, 1922, 11.5, 0.75), orchard('olive', -248, -156, -16, 78, 760, 1922, 12, 0.55), orchard('fig', 124, 226, 206, 236, 620, 1720, 11, 0.5), orchard('olive', -132, -30, 200, 236, 640, 1896, 11, 0.7),
+  orchard('olive', -248, -160, 88, 150, 640, 1922, 11.5, 0.75), orchard('olive', -248, -156, 52, 78, 760, 1922, 12, 0.55), orchard('fig', 124, 226, 206, 236, 620, 1720, 11, 0.5), orchard('olive', -248, -160, 206, 236, 1460, END, 11, 0.7),
   // groves of oranges, lemons and apricots after 1950
-  orchard('citrus', -640, -590, -360, -314, 1950, END, 7), orchard('citrus', -392, -210, -352, -312, 1952, END, 7), orchard('citrus', 210, 330, -186, -140, 1955, 1985, 7), orchard('citrus', -320, -30, -186, -144, 1952, END, 7.4, 0.9),
-  orchard('almond', -330, -230, -96, -64, 1955, END, 8, 0.9), orchard('citrus', 420, 560, -290, -226, 1958, END, 7.4), orchard('almond', -230, -40, -290, -262, 1955, 2005, 8, 0.85),
+  orchard('citrus', -640, -590, -230, -184, 1950, END, 7), orchard('citrus', 210, 330, -126, -116, 1955, END, 7), orchard('citrus', -540, -450, -200, -158, 1952, END, 7.4, 0.9),
+  orchard('almond', -640, -560, -110, -50, 1955, END, 8, 0.9), orchard('citrus', 480, 640, -162, -118, 1958, END, 7.4), orchard('citrus', 480, 640, -36, 30, 1958, END, 7.4), orchard('citrus', -470, -360, -112, -60, 1955, 2012, 7.4),
 ];
 const orchards = AGES.map(([a, c], n): SiteProp => {
   const open = freeIn(a, c);
@@ -74,7 +83,7 @@ for (const [a, c] of AGES) for (const o of ORCHARDS) if (share(a, c, o.since, o.
 
 // ------------------------------------------------------------------ vines and currants
 
-const VINE = mix(P.vineLeaf, P.oliveLeaf, 0.3);
+const VINE = mix(mix(P.vineLeaf, P.oliveLeaf, 0.45), P.rendzinaSoil, 0.18);
 interface Vines {
   x0: number;
   x1: number;
@@ -86,14 +95,14 @@ interface Vines {
 }
 const vines = (x0: number, x1: number, z0: number, z1: number, since: number, until: number, gap = 3): Vines => ({ x0, x1, z0, z1, since, until, gap });
 export const VINES: Vines[] = [
-  vines(40, 100, -120, -90, -1400, 1830), vines(-250, -150, -130, -90, -650, 1830), vines(230, 290, 250, 274, -1000, 1900), vines(380, 460, 200, 256, -1400, 1960), vines(-60, 60, 322, 336, -400, 1958),
-  vines(120, 200, -110, -74, -480, 1829), vines(-560, -470, 0, 34, -320, 200), vines(540, 610, 214, 240, -320, 300),
-  vines(-118, -88, 192, 234, 640, 1896), vines(20, 104, 196, 232, 640, 1090), vines(140, 224, -44, 24, 640, 1300), vines(184, 220, 60, 80, 640, 1100),
+  vines(40, 100, -120, -76, -1400, 1830), vines(-300, -150, -130, -90, -650, 1830), vines(230, 290, 250, 274, -1000, 1900), vines(380, 460, 200, 256, -1400, 1960), vines(-60, 60, 322, 336, -400, 1958),
+  vines(120, 200, -110, -74, -480, 1829), vines(-630, -572, -8, 14, -320, END), vines(540, 610, 214, 240, -320, 300), vines(-250, -150, -80, -48, -650, 1968),
+  vines(184, 220, 60, 80, 640, 1100), vines(140, 224, -44, 24, 640, 1300),
   // currants on the whole plain by the sea
-  vines(-330, -200, -280, -224, 1826, 1935, 3.2), vines(-190, -20, -284, -222, 1840, 1932, 3.2), vines(20, 110, -284, -232, 1836, 1930, 3.2), vines(190, 330, -286, -226, 1840, 1938, 3.2), vines(340, 440, -286, -226, 1846, 1934, 3.2),
-  vines(-320, -170, -182, -140, 1832, 1940, 3.2), vines(-160, -20, -190, -140, 1838, 1938, 3.2), vines(300, 420, -190, -110, 1840, 1938, 3.2), vines(-560, -420, -300, -240, 1836, 1934, 3.2), vines(-420, -300, -360, -316, 1850, 1930, 3.2),
+  vines(-310, -200, -206, -178, 1826, 1935, 3.2), vines(-190, -20, -164, -100, 1832, 1940, 3.2), vines(20, 330, -164, -76, 1836, 1938, 3.2), vines(-310, -200, -164, -84, 1840, 1940, 3.2), vines(340, 460, -164, -76, 1846, 1934, 3.2),
+  vines(-580, -440, -236, -178, 1836, 1934, 3.2), vines(-360, -240, -290, -250, 1850, 1930, 3.2), vines(-480, -360, -110, -40, 1840, 1938, 3.2), vines(480, 640, -180, -70, 1842, 1936, 3.2), vines(-360, -230, -76, -10, 1842, 1940, 3.2),
   // and vineyards of today
-  vines(-600, -480, -120, -60, 1935, END, 3), vines(470, 610, 60, 150, 1700, END, 3.4), vines(340, 440, -180, -120, 1965, END, 3),
+  vines(-640, -560, -160, -124, 1935, END, 3), vines(470, 610, 60, 150, 1700, END, 3.4), vines(560, 650, 160, 200, 1800, END, 3.2), vines(244, 336, 220, 250, 1900, END, 3.2), vines(-640, -470, 262, 330, -300, END, 3.2), vines(-240, -60, -62, -30, 1968, END, 3),
 ];
 const vineyards = AGES.map(([a, c], n): SiteProp => {
   const open = freeIn(a, c);
@@ -120,7 +129,7 @@ const vineyards = AGES.map(([a, c], n): SiteProp => {
 /** Trays and floors of drying currants beside the vineyards, in the August of every year. */
 const drying = prop('fields-currant-floors', 1850, 1935, (b) => {
   const open = freeIn(1850, 1935);
-  for (const [x, z] of [[-196, -262], [-196, -240], [14, -262], [116, -270], [184, -272], [184, -250], [336, -250], [-14, -160], [-330, -160], [84, -196], [160, -196]] as P2[]) if (open(x, z, 4.5)) currantFloor(b, 7, 5, [x, ground(x, z), z], 0, { covers: x % 4 === 0 });
+  for (const [x, z] of [[-194, -190], [-194, -140], [14, -140], [12, -110], [336, -140], [336, -100], [-11.7, -120], [-320, -140], [-420, -205], [-230, -262], [474, -120]] as P2[]) if (open(x, z, 4.5)) currantFloor(b, 7, 5, [x, ground(x, z), z], 0, { covers: x % 4 === 0 });
 });
 
 // ------------------------------------------------------------------ rock, knoll and hills
@@ -214,7 +223,7 @@ type Area = readonly [number, number, number, number];
 const KNOLL_AREA: Area = [246, 340, 36, 210];
 const CITY_AREA: Area = [-276, 236, -40, 246];
 const EAST_AREA: Area = [40, 236, 30, 246];
-const TOWN_AREA: Area = [-56, 420, -436, -306];
+const TOWN_AREA: Area = [-56, 420, -306, -176];
 const YARDS: [number, number, Area, number][] = [
   [-2700, -2200, KNOLL_AREA, 1], [-2200, -1950, KNOLL_AREA, 1], [-1950, -1400, KNOLL_AREA, 1], [-1400, -1190, KNOLL_AREA, 1], [-1190, -1050, KNOLL_AREA, 0.7],
   [-950, -760, CITY_AREA, 1], [-760, -650, CITY_AREA, 0.9], [-650, -480, CITY_AREA, 0.8], [-480, -320, CITY_AREA, 0.6], [-320, -146, CITY_AREA, 0.6], [-146, 20, CITY_AREA, 0.25],
@@ -239,10 +248,12 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
       for (let gz = z0; gz < z1; gz += 6) {
         const [x, z, k, rot, s] = [gx + (r() - 0.5) * 4.5, gz + (r() - 0.5) * 4.5, r() / full, r() * 6.28, r()];
         if (k > 1 || !near(x, z, 9)) continue;
+        // (the market place and the forum are kept clear)
+        if (a >= -650 && a < 600 && x > -98 && x < 84 && z > 140 && z < 197) continue;
         // (and the two threshing floors at the ends of the first village's lanes)
         if (FLOORS.slice(-2).some(([u, v]) => Math.hypot(u - x, v - z) < 9.5)) continue;
         // (the ground of the refugees' tents of 1922 is kept clear in those years)
-        if (a < 1925 && c > 1922 && x > -60 && x < -2 && z > -384 && z < -342) continue;
+        if (a < 1925 && c > 1922 && x > -60 && x < -2 && z > -254 && z < -212) continue;
         const y = ground(x, z);
         const f = frame(x, y + 0.01, z, rot);
         if (k < 0.08) place(x, z, 1) && oven(L, f);
@@ -295,7 +306,7 @@ const oldGardens = ([[1500, 1690], [1690, 1822], [1822, 1896]] as P2[]).map(([a,
 
 // ------------------------------------------------------------------ the open country
 
-const FLOORS: P2[] = [[336, 210], [354, 262], [240, 60], [246, 40], [-300, 200], [-316, 210], [130, 6], [150, -4], [-120, 214], [-40, 222], [100, 222], [246, 150], [250, 170], [-330, 226], [560, 150], [-470, 60], [-560, -150], [560, 60], [266, 197], [266, 38]];
+const FLOORS: P2[] = [[336, 210], [354, 262], [240, 60], [246, 40], [-300, 200], [-316, 210], [130, 6], [150, -4], [-120, 214], [-40, 222], [100, 222], [246, 150], [250, 170], [-330, 226], [560, 150], [-470, 60], [-580, -140], [560, 60], [266, 197], [266, 38]];
 const floors = ([[-2700, -1190], [-1190, -480], [-480, 20], [20, 600], [600, 1050], [1050, 1312], [1312, 1690], [1690, 1858], [1858, 1950]] as P2[]).map(([a, c]) =>
   prop(`fields-threshing-${a}`, a, c, (b) => {
     const open = freeIn(a, c);
@@ -314,7 +325,7 @@ const flocks = ([[-2700, -1190], [-1190, -650], [-650, -146], [-146, 20], [20, 6
     const [L, r] = [new Layers(), rng(300 + n)];
     const open = freeIn(a, c);
     const wild = n === 1 || n === 3 || n === 5;
-    for (const [x0, z0] of [[250, 220], [500, 180], [-60, 350], [-400, 330], [-330, -210], [220, -300], [40, 170], [440, 330], [-560, -40], [450, 120]] as P2[])
+    for (const [x0, z0] of [[250, 220], [500, 180], [-60, 350], [-400, 330], [-330, -60], [480, -110], [40, 170], [440, 330], [-560, -40], [450, 120]] as P2[])
       for (let i = 0; i < (wild ? 18 : 10); i++) {
         const [x, z] = [x0 + (r() + r() - 1) * 16, z0 + (r() + r() - 1) * 11];
         if (open(x, z, 0.8)) goat(L, frame(x, ground(x, z), z, r() * 6.28), HIDE[Math.floor(r() * 4)]);
@@ -460,23 +471,23 @@ const paved = (id: string, a: number, c: number, x0: number, x1: number, z0: num
     for (let z = z0 + 4; z < z1; z += 4) L.box(tint(color, -0.05), frame(0, y, 0), x0, x1, 0.07, 0.076, z - 0.06, z + 0.06);
     L.add(b);
   });
-const [SQ0, SQ1, SZ0, SZ1] = [127, 170, -386.5, -354.5];
+const [SQ0, SQ1, SZ0, SZ1] = [127, 170, -256.5, -224.5];
 const square = ([[1862, 1890], [1890, 1931], [1931, 1965], [1965, END]] as P2[]).map(([a, c]) =>
   prop(`square-${a}`, a, c, (b) => {
     const L = new Layers();
-    const g = ground(148, -370) + 0.07;
+    const g = ground(148, -240) + 0.07;
     const grown = Math.min(1, 0.45 + (a - 1862) / 90);
     for (let x = SQ0 + 5; x < SQ1 - 2; x += 8.2) for (const z of [SZ0 + 4, SZ1 - 4]) lowTree(L, 'street', x, g, z, 8 * grown, (x * 0.13) % 1);
-    for (const x of [SQ0 + 4, SQ1 - 4]) for (const z of [-376, -365]) lowTree(L, a < 1931 ? 'cypress' : 'street', x, g, z, 7 * grown, 0.4);
+    for (const x of [SQ0 + 4, SQ1 - 4]) for (const z of [-246, -235]) lowTree(L, a < 1931 ? 'cypress' : 'street', x, g, z, 7 * grown, 0.4);
     // a round basin in the middle, benches, lamps
-    L.heap(P.limestone, frame(148.5, g, -370.5), 0, 0, [[3, 0], [3, 0.6], [2.6, 0.6], [2.6, 0.3]], 14);
-    L.heap(P.water, frame(148.5, g, -370.5), 0, 0, [[2.6, 0.42], [0, 0.42]], 14);
-    L.heap(P.marble, frame(148.5, g, -370.5), 0, 0, [[0.35, 0.3], [0.25, 1.3], [0.9, 1.6], [0, 1.6]], 8);
-    for (const [x, z] of [[140, -375], [157, -375], [140, -366], [157, -366]] as P2[]) L.box(P.oakDark, frame(x, g, z), -0.9, 0.9, 0.35, 0.45, -0.25, 0.25);
-    for (const x of [136, 161]) lamp(b, a < 1931 ? 'gas' : 'modern', [x, g, -370.5], 0);
+    L.heap(P.limestone, frame(148.5, g, -240.5), 0, 0, [[3, 0], [3, 0.6], [2.6, 0.6], [2.6, 0.3]], 14);
+    L.heap(P.water, frame(148.5, g, -240.5), 0, 0, [[2.6, 0.42], [0, 0.42]], 14);
+    L.heap(P.marble, frame(148.5, g, -240.5), 0, 0, [[0.35, 0.3], [0.25, 1.3], [0.9, 1.6], [0, 1.6]], 8);
+    for (const [x, z] of [[140, -245], [157, -245], [140, -236], [157, -236]] as P2[]) L.box(P.oakDark, frame(x, g, z), -0.9, 0.9, 0.35, 0.45, -0.25, 0.25);
+    for (const x of [136, 161]) lamp(b, a < 1931 ? 'gas' : 'modern', [x, g, -240.5], 0);
     if (a >= 1890) {
       // the kiosk for newspapers and tobacco
-      const f = frame(131.5, g, -381.5);
+      const f = frame(131.5, g, -251.5);
       L.box(P.limewash, f, -1.1, 1.1, 0, 2.3, -1.1, 1.1);
       L.box(P.windowDark, f, -0.8, 0.8, 1, 1.9, 1.1, 1.13);
       L.box(P.linenSail, f, -1.8, 1.8, 2.3, 2.42, -1.8, 1.8);
@@ -487,7 +498,7 @@ const square = ([[1862, 1890], [1890, 1931], [1931, 1965], [1965, END]] as P2[])
 // ------------------------------------------------------------------ streets
 
 const AVENUE: [number, number, number, number, number, LowTree, number, number][] = [
-  [X.station, -346, X.station, -330, 1886, 'street', 8, 7], [X.harbour, -330, X.harbour, -90, 1875, 'cypress', 14, 7.6], [4, Z.quay, 410, Z.quay, 1925, 'street', 17, 6.4], [6, Z.coast, 408, Z.coast, 1935, 'street', 21, 5.9], [-640, -372, -130, -372, 1890, 'gum', 26, 8], [440, Z.isthmus, 640, Z.isthmus, 1935, 'pine', 24, 7.6],
+  [X.station, -216, X.station, -200, 1886, 'street', 8, 7], [X.harbour, -200, X.harbour, -66, 1875, 'cypress', 14, 7.6], [4, Z.quay, 410, Z.quay, 1925, 'street', 17, 6.4], [6, Z.coast, 408, Z.coast, 1935, 'street', 21, 5.9], [-640, -242, -130, -242, 1890, 'gum', 26, 8], [440, Z.isthmus, 640, Z.isthmus, 1935, 'pine', 24, 7.6],
 ];
 const streetTrees = ([[1875, 1890], [1890, 1928], [1928, 1950], [1950, 1965], [1965, 1985], [1985, END]] as P2[]).map(([a, c]) =>
   prop(`trees-street-${a}`, a, c, (b) => {
@@ -511,7 +522,7 @@ const gardens = ([[1862, 1928], [1931, 1965], [1965, 1985], [1985, END]] as P2[]
     const got: Planted[] = [];
     const r = rng(67);
     const open = freeIn(a, c);
-    const zones: [number, number, number, number, number, number][] = [[4, 412, -436, -308, 1862, 7], [-56, -4, -436, -308, 1922, 8], [-420, -110, -458, -432, 1979, 9], [-548, -462, -424, -408, 1961, 8], [300, 410, -290, -262, 2005, 10], [120, 224, 40, 236, 1862, 10]];
+    const zones: [number, number, number, number, number, number][] = [[4, 412, -306, -178, 1862, 7], [-56, -4, -306, -178, 1922, 8], [-310, -110, -328, -302, 1979, 9], [-548, -462, -294, -278, 1961, 8], [120, 224, 40, 236, 1862, 10]];
     for (const [x0, x1, z0, z1, since, step] of zones) for (let x = x0; x < x1; x += step) for (let z = z0; z < z1; z += step) {
       const [px, pz, k, h] = [x + (r() - 0.5) * 5, z + (r() - 0.5) * 5, r(), r()];
       if (since > a + 20 || k > 0.6 || (px > SQ0 - 4 && px < SQ1 + 4 && pz > SZ0 - 3 && pz < SZ1 + 3) || !open(px, pz, 2)) continue;
@@ -523,9 +534,9 @@ const gardens = ([[1862, 1928], [1931, 1965], [1965, 1985], [1985, END]] as P2[]
 
 type Lane = [ax: number, az: number, bx: number, bz: number, off: number, since: number, until?: number];
 const LANES: Lane[] = [
-  [X.harbour, Z.quay + 8, X.harbour, 110, 1.7, -760, 1898], [X.harbour, Z.quay + 8, X.harbour, -90, 1.7, 1898], [48, Z.isthmus, 640, Z.isthmus, 1.7, -700], [-640, 151.2, -310, 160, 1.7, -700], [X.south, 70, X.south, 262, 1.7, -700], [X.south, 320, X.south, 314, 1.7, -700],
+  [X.harbour, Z.quay + 8, X.harbour, 110, 1.7, -760, 1898], [X.harbour, Z.quay + 8, X.harbour, -110, 1.7, 1898], [48, Z.isthmus, 640, Z.isthmus, 1.7, -700], [-640, 151.2, -310, 160, 1.7, -700], [X.south, 70, X.south, 262, 1.7, -700], [X.south, 320, X.south, 314, 1.7, -700],
   [314, -40, 314, 150, 0.6, -2700, -760], [330, 330, 330, 256, 0.6, -2700, 1900],
-  [-640, -372, -120, -372, 1.7, -1400], [6, Z.coast, 408, Z.coast, 1.7, 1862], [6, Z.quay, 408, Z.quay, 1.7, 1862], [6, Z.inland, 408, Z.inland, 1.1, 1950], [E1, 46, E1, 200, 0.5, -650, 1858], [E2, 46, E2, 200, 0.5, -650, 1858], [E3, 46, E3, 200, 0.5, -480, 1858],
+  [-640, -242, -120, -242, 1.7, -1400], [6, Z.coast, 408, Z.coast, 1.7, 1862], [6, Z.quay, 408, Z.quay, 1.7, 1862], [6, Z.inland, 408, Z.inland, 1.1, 1950], [E1, 46, E1, 200, 0.5, -650, 1858], [E2, 46, E2, 200, 0.5, -650, 1858], [E3, 46, E3, 200, 0.5, -480, 1858],
 ];
 type Ride = 'car' | 'bus' | 'lorry' | 'cart' | 'donkey' | 'coach' | 'tractor';
 const PAINT = { old: [P.castIron, 0x5a2c26, 0x2f3f33, 0x6a624e], mid: [P.white, 0x9fb4bd, 0x7c8d6b, 0xc9bfa4, 0x9a3f31], now: [P.white, 0xb9bdbd, 0x4b4f54, 0x34506e, 0x8f2f2a, P.white, 0xd8d8d4] };
@@ -541,7 +552,7 @@ const traffic = (id: string, a: number, c: number, step: number, kind: (k: numbe
         const s = r() < 0.5 ? 1 : -1; // they drive on the right
         const [x, z] = [ax + ux * t - uz * off * s, az + uz * t + ux * off * s];
         // clear of the gate, the level crossing and the arch
-        if (uz && (Math.abs(z + 55) < 22 || Math.abs(z - Z.rail) < 9 || Math.abs(z - 249) < 8) || (a >= -480 && a < 760 && Math.abs(x - 241) < 7)) continue;
+        if ((Math.abs(x + 440) < 22 || Math.abs(x + 385) < 22 || (a >= 2014 && (Math.abs(x + 332) < 60 || Math.abs(x + 376) < 64)) || (a < 120 && Math.abs(x + 440) < 30)) && Math.abs(uz) < 0.5 || Math.abs(uz) > 0.5 && (Math.abs(z + 55) < 22 || Math.abs(z - Z.rail) < 9 || Math.abs(z - 249) < 8) || (a >= -480 && a < 760 && Math.abs(x - 241) < 7)) continue;
         const rot = Math.atan2(ux * s, uz * s);
         const y = ground(x, z) + 0.08;
         const f = frame(x, y, z, rot);
@@ -561,41 +572,6 @@ const traffic = (id: string, a: number, c: number, step: number, kind: (k: numbe
     }
     L.add(b);
   });
-/** Sets down a car, or on the slow lane now and then a lorry. */
-const vehicle = (L: Layers, r: () => number, paint: number[]) => (x: number, y: number, z: number, rot: number, slow: boolean): void => {
-  const f = frame(x, y + 0.06, z, rot);
-  if (slow && r() < 0.4) lorry(L, f, paint[Math.floor(r() * paint.length)], [P.white, 0x3d6a8a, P.terracotta][Math.floor(r() * 3)], 7);
-  else lowCar(L, f, paint[Math.floor(r() * paint.length)]);
-};
-/** On the motorway, on both its carriageways, and on the road to the south. */
-const motorTraffic = (a: number, c: number, step: number): SiteProp =>
-  prop(`cars-motorway-${a}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(step)];
-    const put = vehicle(L, r, a < 1985 ? PAINT.mid : PAINT.now);
-    for (const s of [-1, 1])
-      for (const lane of [3.8, 7.2, 10.7]) {
-        for (let x = -640 + r() * step; x < 640; x += step * (0.4 + r() * 1.2)) put(x, Math.abs(x) < 170 ? motorwayY(x) : ground(x, Z.motorway) + 0.1, Z.motorway + s * lane, s > 0 ? Math.PI / 2 : -Math.PI / 2, lane > 10);
-        if (a < 2008) continue;
-        for (let z = JOIN_Z + 6 + r() * step; z < TUNNEL_Z - 6; z += step * (0.4 + r() * 1.2)) if (Math.abs(z - Z.torrent) > 34) put(X.viaduct + s * lane, southY(z), z, s > 0 ? Math.PI : 0, lane > 10);
-      }
-    L.add(b);
-  });
-/** On the two ways of the junction, each of two lanes; lorries keep to the right. */
-const junctionTraffic = prop('cars-junction', 2008, END, (b) => {
-  const [L, r] = [new Layers(), rng(47)];
-  const [put, step] = [vehicle(L, r, PAINT.now), 46];
-  for (const pts of SLIPS) for (const lane of [2.4, 6.1]) {
-    let next = r() * step;
-    for (let i = 0; i + 1 < pts.length; i++) {
-      const [p, q] = [pts[i], pts[i + 1]];
-      const d = Math.hypot(q.x - p.x, q.z - p.z);
-      const [ux, uz] = [(q.x - p.x) / d, (q.z - p.z) / d];
-      for (; next < d; next += Math.max(13, step * (0.4 + r() * 1.2))) put(p.x + ux * next - uz * lane, p.y + ((q.y - p.y) * next) / d, p.z + uz * next + ux * lane, Math.atan2(ux, uz), lane > 5);
-      next -= d;
-    }
-  }
-  L.add(b);
-});
 /** Cars standing at the kerbs of the new town. */
 /** The lamp poles of the streets by the sea stand every 43 m from x 14 (railway.ts). */
 const atPole = (x: number) => Math.abs(((((x - 14) % 43) + 64.5) % 43) - 21.5) < 3.6;
@@ -615,15 +591,15 @@ const parked = (a: number, c: number, part: number): SiteProp =>
 const beach = prop('beach-shades', 1965, END, (b) => {
   const [L, r] = [new Layers(), rng(9)];
   const hues = [P.reedMat, P.white, 0x3d7a96, P.reedMat];
-  for (const [x0, x1] of [[-556, -454], [-410, -140]] as P2[])
+  for (const [x0, x1] of [[-556, -454], [-300, -140]] as P2[])
     for (let x = x0; x < x1; x += 6.2) for (const d of [3.2, 7]) {
       const [k, q] = [r(), r()];
       if (k > 0.62) continue;
       const px = x + q * 2;
-      let z = -486;
-      while (z < -455 && inland(px, z) < d) z += 0.5;
+      let z = -356;
+      while (z < -325 && inland(px, z) < d) z += 0.5;
       const y = ground(px, z);
-      if (y > 0.6 || (px > -420 && z > -461) || (px < BLUFF.x + 40 && z > BLUFF.z - 21)) continue;
+      if (y > 0.6 || (px > -420 && z > -331) || (px < BLUFF.x + 40 && z > BLUFF.z - 21)) continue;
       const f = frame(px, y, z);
       L.box(P.oak, f, -0.04, 0.04, 0, 2.1, -0.04, 0.04);
       L.heap(hues[Math.floor(q * 4)], f, 0, 0, [[1.35, 1.85], [0, 2.35]], 8);
@@ -635,7 +611,7 @@ const beach = prop('beach-shades', 1965, END, (b) => {
 /** Masts of the telephone companies. */
 const masts = prop('poles-mobile', 1998, END, (b) => {
   const L = new Layers();
-  for (const [x, z, h] of [[-118, -300 + 24, 28], [600, 250, 30]] as const) {
+  for (const [x, z, h] of [[-118, -150, 28], [600, 250, 30]] as const) {
     const f = frame(x, ground(x, z), z);
     L.box(P.steel, f, -0.35, 0.35, 0, h * 0.5, -0.35, 0.35);
     L.box(P.steel, f, -0.2, 0.2, h * 0.5, h, -0.2, 0.2);
@@ -648,13 +624,13 @@ export const sceneryProps: SiteProp[] = [
   ...orchards, ...vineyards, drying, crags, ...knollScrub, ...hillTrees, ...ward, ...yards, ...oldGardens, ...floors, ...flocks,
   camp('herders', -1040, -950, [[180, 100], [196, 112], [-200, 190]], 'goat-hair'),
   camp('empty-century', -140, 10, [[-20, 160], [-2, 166], [150, 150]], 'goat-hair'),
-  camp('1858', 1858, 1860, field(20, -372, 6, 2, 9), 'ridge'),
-  camp('refugees', 1922, 1925, field(-52, -376, 6, 4, 8), 'ridge'),
-  camp('1928', 1928, 1931, field(300, -326, 9, 2, 8), 'ridge'),
+  camp('1858', 1858, 1860, field(20, -236, 6, 2, 9), 'ridge'),
+  camp('refugees', 1922, 1925, field(-52, -246, 6, 4, 8), 'ridge'),
+  camp('1928', 1928, 1931, field(300, -206, 9, 2, 8), 'ridge'),
   ...lone,
   paved('forum', 20, 600, -76, 70, 142.5, 190, tint(P.limestone, -0.02)),
   paved('square', 1862, END, SQ0, SQ1, SZ0, SZ1, P.paving),
-  paved('market', 1889, END, 240.5, 290.5, -353.6, -351.8, P.paving),
+  paved('market', 1889, END, 240.5, 290.5, -223.6, -221.8, P.paving),
   ...square, ...streetTrees, ...gardens,
   traffic('first', -2700, -760, 90, () => 'donkey'),
   traffic('ancient', -760, 600, 85, (k) => (k < 0.6 ? 'donkey' : 'cart')),
@@ -664,7 +640,6 @@ export const sceneryProps: SiteProp[] = [
   traffic('fifties', 1950, 1969, 56, (k) => (k < 0.45 ? 'car' : k < 0.6 ? 'bus' : k < 0.8 ? 'lorry' : k < 0.9 ? 'tractor' : 'donkey')),
   traffic('seventies', 1969, 1985, 46, (k) => (k < 0.72 ? 'car' : k < 0.8 ? 'bus' : k < 0.93 ? 'lorry' : 'tractor')),
   traffic('today', 1985, END, 34, (k) => (k < 0.84 ? 'car' : k < 0.9 ? 'bus' : 'lorry')),
-  motorTraffic(1969, 1990, 80), motorTraffic(1990, 2008, 50), motorTraffic(2008, END, 46),
   parked(1960, 1985, 0.25), parked(1985, END, 0.55),
   beach, masts,
   ...southBank,
@@ -674,5 +649,9 @@ export const sceneryProps: SiteProp[] = [
   folds('folds-thin', 660, 1050, [[190, 176], [148, 66], [-210, 180], [60, 220], [-90, 214]], [[[126, 150], [214, 150]], [[142, 206], [142, 236]], [[126, 104], [166, 104]], [[-240, 180], [-160, 180]], [[20, 226], [100, 226]]], [[-52, -166], [-60, 108]]),
   folds('folds-late', 1400, 1680, [[196, 104], [148, 216], [-206, 180], [40, 160], [258, 150]], [[[126, 104], [160, 104]], [[182, 62], [218, 62]], [[-240, 182], [-160, 182]], [[128, 180], [160, 180]], [[60, 200], [60, 236]]]),
   camp('knoll', -1050, -950, [[296, 128], [306, 118], [240, 100]], 'goat-hair'),
-  junctionTraffic,
+  ...highwayTraffic,
+  ...fabricProps,
+  ...agoraProps,
+  ...seafrontProps,
+  ...countryProps,
 ];

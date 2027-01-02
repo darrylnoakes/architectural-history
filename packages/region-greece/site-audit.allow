@@ -60,6 +60,8 @@ plot/slope | citadel-cistern | | - | the stair goes down through the edge of the
 plot/slope | citadel-shrine | | - | the back of the plot reaches the edge of the knoll; the shrine stands on the level part
 plot/slope | merchant-house | | - | set against the foot of the knoll, on a terrace of its own
 plot/slope | great-spring | | - | the spring comes out under the lip of the terrace; its back is cut into the slope
+plot/slope | theatre | | - | the seats are built against the lip of the terrace
+plot/slope | roman-theatre | | - | the seats are built against the lip of the terrace
 plot/slope | odeion | | - | the seats are built against the lip of the terrace
 plot/slope | castle-fountain | | - | the fountain is cut into the foot of the rock
 plot/slope | ship-sheds | | - | the slips run down into the sea
@@ -69,6 +71,10 @@ plot/slope | new-quay | | - | the plot goes from the shore into the water
 # ---- bridges, gates and a fountain on their roads
 plot/street | main-bridge | south-* | 260 | the bridge carries the road
 plot/pavement | main-bridge | south-road | 40 | the bridge carries the road
+plot/street | west-bridge | west-road* | 260 | the bridge carries the road
+plot/pavement | west-bridge | west-road* | 40 | the bridge carries the road
+plot/street | coast-bridge | coast-road* | 260 | the bridge carries the road
+plot/pavement | coast-bridge | coast-road* | 40 | the bridge carries the road
 plot/street | country-bridge | country-road | 90 | the bridge carries the road
 plot/street | harbour-gate | harbour-road | 110 | the gate stands over the road
 plot/pavement | harbour-gate | harbour-road | 8 | the gate stands over the road
@@ -78,11 +84,21 @@ plot/pavement | castle-fountain | south-road | 16 | the paved place before the f
 street/water | south-road | river | 75 | before 120, and while the bridge is down, the road goes through the bed by a ford
 street/water | south-path | river | 25 | a ford
 street/water | country-road | river | 30 | a ford until the corbelled bridge of 1250 BC
+street/water | west-road | river | 80 | a ford before the bridge and while it is down
+street/water | coast-road | river | 40 | the bridge of 1787 and its successors carry the road
+street/water | coast-path | river | 26 | a ford
+street/water | west-field-track | river | 90 | a ford for carts through the dry bed
 street/water | harbour-road | harbour-gate | 42 | the timber bridge of the land gate carries the road over the ditch
 
 # ---- the railway and the motorway
 rail/street | railway-metre* | harbour-road* | 22 | a level crossing with its gates and the keeper's hut
 rail/street | railway-metre* | new-station-road | 16 | a level crossing
-scenery/scenery | motorway-carriageways | motorway-south | 200 | the lanes of the junction open from the motorway's edge and close into it, and its pillar stands in the middle
+rail/water | railway-metre* | river | 60 | the line's own girder bridge over the torrent
+rail/water | railway-suburban | river | 110 | the line's own girder bridge over the torrent
+scenery/water | slopes-torrent-thicket | river | 200 | planes and oleanders stand in the dry bed
+scenery/water | quay-* | river | 110 | the quay stands in the sea
+scenery/scenery | quay-* | promenade-* | 100 | the beds of the palms and the lamps stand on the quay
+scenery/scenery | slopes-torrent-thicket | houses-* | 3 | a bush of the bed at the foot of a yard wall
+scenery/scenery | houses-* | houses-* | 8 | houses in a row share their side walls
 scenery/scenery | paving-square | square-1890 | 5 | the kiosk and lamps of 1890 stand on the paving of the square
 scenery/water | quay-plain | river | 5 | the caiques lie on the water of the gulf beside the plain quay

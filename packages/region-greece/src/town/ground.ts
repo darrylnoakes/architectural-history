@@ -12,7 +12,7 @@ import type { Site } from '@ah/kit';
  */
 export const CENTRE: [number, number] = [50, -20];
 export const RADIUS = 660;
-export const DETAIL = { x0: -96, z0: -481, x1: -40, z1: -446 };
+export const DETAIL = { x0: -96, z0: -351, x1: -40, z1: -316, grow: 1.075 };
 
 function lines(centre: number, a: number, b: number): number[] {
   const out: number[] = [];
@@ -22,7 +22,7 @@ function lines(centre: number, a: number, b: number): number[] {
     let x = dir < 0 ? a : b;
     let step = 1.5;
     while (Math.abs(x - centre) < 1700) {
-      step = Math.min(80, step * 1.05);
+      step = Math.min(80, step * DETAIL.grow);
       x += dir * step;
       out.push(x);
     }
@@ -37,9 +37,9 @@ const patch = (x0: number, x1: number, z0: number, z1: number, step: number): No
 
 export const PATCHES = [
   // the shore: basins, ship sheds, quays, the neck with its canal, the bluff
-  patch(-312, -100, -481, -374, 2.6), patch(4, 56, -481, -430, 2), patch(146, 208, -481, -446, 1.6), patch(448, 610, -481, -338, 2.4), patch(-572, -440, -481, -372, 3.4),
+  patch(-312, -100, -351, -244, 2.8), patch(4, 56, -351, -300, 2), patch(146, 208, -351, -316, 1.6), patch(448, 610, -351, -208, 2.6), patch(-572, -440, -351, -242, 4),
   // the lip of the terrace: theatre, gate and ramp, spring
-  patch(-330, -240, -38, 92, 2.2), patch(-330, -240, 92, 200, 2.2), patch(-240, -138, -38, 92, 2.2), patch(-138, -34, -20, 132, 3.2), patch(-34, 30, -78, 44, 1.7), patch(30, 72, -30, 40, 1.4), patch(72, 132, -30, 34, 3.2), patch(132, 186, -30, 34, 1.6), patch(186, 268, -30, 34, 3.2),
-  // the harbour road's tombs, the torrent, the knoll with its cistern, the tombs before it, the rock
-  patch(-34, 34, -142, -78, 1.8), patch(-640, 640, 273, 307, 2.6), patch(322, 542, 36, 204, 2.7), patch(326, 486, -24, 36, 1.7), patch(-240, 114, 334, 562, 3), patch(344, 384, 214, 254, 1.6),
+  patch(-330, -240, -38, 92, 2.4), patch(-330, -240, 92, 200, 3), patch(-240, -138, -38, 92, 2.4), patch(-138, -34, -20, 132, 3.2), patch(-34, 30, -78, 44, 1.7), patch(30, 72, -30, 40, 1.4), patch(72, 132, -30, 34, 3.2), patch(132, 186, -30, 34, 1.6), patch(186, 268, -30, 34, 3.2),
+  // the harbour road's tombs, the knoll with its cistern, the tombs before it, the rock
+  patch(-34, 34, -142, -78, 1.8), patch(322, 542, 36, 204, 2.9), patch(326, 486, -24, 36, 1.7), patch(-240, 114, 334, 562, 3.3), patch(344, 384, 214, 254, 1.6),
 ];
