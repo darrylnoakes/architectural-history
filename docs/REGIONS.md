@@ -36,6 +36,83 @@ can be written and reviewed in the gallery without appearing anywhere.
 When two regions are compared, the timeline is one bar for both: each region's eras are drawn on
 their own row, and a year sits at the average of where each region's own bar would put it.
 
+### A river that winds
+
+`Site.river` takes either of two forms. `{ z(x), half }` is a river of one width whose centre line is a function of x
+(it can swing, but never turn back). `{ path, ... }` is a river that really winds:
+
+```ts
+river: {
+  path: [[-620, -190, 8], [-480, -20, 9], [-350, -130, 9], [-300, 80, 11], ...riverPath(() => 78, 8, -90, 150), [245, 140, 10]],
+  streams: [
+    { path: [[-380, 330, 0.9], [-345, 220, 1.3], [-262, 100, 2.2]], depth: 1.3 },       // a brook, from its spring to where it joins
+    { path: [[-420, -40, 5], [-380, 25, 6], [-450, 20, 4]], still: true },                // an oxbow lake
+  ],
+  islands: [{ at: [-212, 86], length: 62, width: 13 }, { at: [300, 228], length: 30, width: 6, kind: 'bar' }],
+  weirs: [{ at: [-120, 78], drop: 0.6 }],
+  quays: [{ from: [12, 70], to: [60, 70], side: 'left', since: 1180, style: 'stone' }],
+  banks: { slip: 1, mud: 0 },
+}
+```
+
+- **`path`** is the centre line in the direction of flow, `[x, z, half the width of the water]`. It is smoothed, may
+  double back, and runs on straight past both ends. Points half a bend apart are enough; set them closer where the line must
+  be exact, as at a bridge. `riverPath(z, half, x0, x1, step)` turns an old `z(x)` into points.
+- **The channel shapes itself.** Inside a bend the bank is a low slope of gravel, sand or mud and the water shelves; outside
+  it the bank is steep bare earth and the water deep. `banks.slip` 0 makes the even banks of a canal, `banks.mud` adds bare
+  mud beside the water (an estuary, a dry season), and the other fields of `banks` are colours.
+- **`streams`** are brooks, side channels (both ends in the river) and, with `still`, standing water. A brook finds its
+  own fall from the relief. **`islands`** are eyots (earth and turf) or bars (gravel); widen the river there. Above a
+  **weir** the water stands higher by `drop`; build the weir itself with `weir(b, river, at)`. **`quays`** are built by
+  the engine, for the years they stand, but the bank is steep there in every year.
+- **Asking about it.** `riverField(river)` is shared by everyone: `.edge(x, z)` is the distance to the water (negative in
+  it), `.along(x, z)` metres along it, `.beside(s, side, e)` a place `e` metres from the water with the angles that
+  face it and point downstream, `.line(s0, s1, side, e)` a line beside it. Side +1 is the right bank. In `relief`, use
+  `riverField(river).edge(x, z)` where the old form used `Math.abs(z - riverZ(x))`: the valley has to follow the river too.
+  The field levels about 28 m of ground beside the water by itself.
+- Roads and buildings are not moved out of its way: give each crossing a bridge, and run `tools/site-audit.ts`.
+
+- **A big town on a plain** can spend fewer triangles on its ground: `grain` in the river (1.35 puts the points of the banks
+  a third further apart), `site.detail.grow` (1.09 widens the rows of the land's sheet faster) and `site.roadStep` (12 lays
+  level roads in long pieces). Look at the banks near afterwards.
+
+The ground and the water are one mesh along the banks, so the water has no gaps or overlaps on any bend. With two brooks, an
+oxbow and 1.7 km of river it adds about 0.4 s when the region opens; a region with the old form pays nothing.
+
+### The ground of the town and the fields
+
+Both are drawn from what the region already says (plots, roads, squares, eras), and need no work. They are options of an
+era (`env.groundStyle`, `env.fieldStyle`) or of the whole site (`site.groundStyle`, `site.fieldStyle`; the era wins).
+
+- **`groundStyle`**: behind and beside each building lies its own ground: trodden `yard`, `kitchen` garden, `lawn`, `rough`
+  grass, `paved` or `dust` (`plots` lists the mix; by default it follows the era's streets). `wear` is the bare earth
+  round the walls, `verge` the strip along roads, `paths` the way from door to road, `bounds` the line between plots, `reach`
+  how far a plot extends. `strength: 0` turns it all off.
+- **`fieldStyle`**: fields have clean edges at any distance. `edge` is what lies between two of them, painted on the
+  ground (`balk`, `hedge`, `ditch`, `wall`, `none`), `edgeWidth` its width, `wander` 0 for surveyed land to 1 for old crooked
+  land, `furrows` and `headland` the marks of the plough. For hedges that stand up, build `hedge` along
+  `FieldPattern.of(era, site).edges(x, z, r)`.
+
+### Pieces of landscape
+
+Functions for `SiteProp.build(b, ground)`, in world metres, deterministic by place and `seed`, following the ground. The
+cost of each in triangles is in its comment. They do not stop walkers. Flat ones need fine ground: give the site a
+`detailPatches` where they lie outside the town.
+A patch may have another cell along x than along z (`step: [x, z]`), and `weld: true` draws those blocks of it that are
+level and not dug as one piece.
+
+- **Along a line** (`landscape.ts`): `hedge` (field or `clipped`), `hedgerow`, `stoneWall` (dry or `mortared`), `fence`
+  (`rail`, `picket`, `wire`, `board`, `paling`, `wattle`, `iron`, `mesh`, `zigzag`; with `gaps` and a `gate`), `treeRow`.
+- **Gardens**: `cottageGarden`, `backGarden` (by `year`), `allotments`, `kitchenGarden`, `parterre` (`knot`, `broderie`, `italian`).
+- **Trees**: `orchard`, `vineyard` (`row`, `bush`, `tree`), `copse`, `plantings` (twelve kinds of small tree).
+- **Public places**: `park` (by `year`), `gardenPond`, `bandstand`, `playground`, `sportsGround` (eight sports), `cemetery`
+  (`churchyard`, `victorian`, `lawn`, `war`), `carPark`, `busStop`, `marketStalls` (`cloth`, `striped`, `gazebo`).
+- **The farm**: `haystacks` (`cock`, `rick`, `round`, `stook`, `bales`, `rolls`), `herd` (sheep, cattle, horses, pigs, geese), `ploughland` (furrows, or ridge and furrow).
+- **By the water** (`waterside.ts`): `reedBed`, `lilyPads`, `barStones`, `bankTrees`, `towpath`, `quay`, `jetty` (or
+  `pontoon`), `landingSteps`, `slipway`, `weir`, `sluice`, `millRace`, `footbridge` (`plank`, `timber`, `stone`, `iron`,
+  `modern`), `steppingStones`, `ford`, `riverBoat` (`dugout`, `raft`, `punt`, `rowing`, `barge`, `narrowboat`, `lighter`,
+  `launch`, `cruiser`), and `waterLevel(river, x, z)` for the height of the water.
+
 ## How a region gets built
 
 The England process, which worked and should be repeated:

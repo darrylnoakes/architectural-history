@@ -21,6 +21,14 @@ export class Tris {
     this.tri(a, b, c);
     this.tri(a, c, d);
   }
+  /** Keep only the triangles that face +z. */
+  frontOnly(): void {
+    const old = this.p.splice(0);
+    for (let i = 0; i < old.length; i += 9) {
+      const ax = old[i + 3] - old[i], ay = old[i + 4] - old[i + 1], bx = old[i + 6] - old[i], by = old[i + 7] - old[i + 1];
+      if (ax * by - ay * bx > 1e-9) for (let k = 0; k < 9; k++) this.p.push(old[i + k]);
+    }
+  }
   get empty(): boolean {
     return this.p.length === 0;
   }
@@ -176,7 +184,7 @@ export function topMatrix(b: Builder): THREE.Matrix4 {
 }
 
 /** The options every piece passes on to `Builder.add`. */
-export const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow });
+export const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow, shade: o?.shade });
 
 // ------------------------------------------------------------------ placing pieces (shared by the Indian and Egyptian parts of the kit)
 
@@ -270,8 +278,9 @@ export class Bags {
   take(o: Bags) {
     for (const [c, T] of o.m) for (const v of T.p) this.of(c).p.push(v);
   }
-  flush(b: Builder, o?: Opts) {
-    for (const [c, T] of this.m) put(b, T, c, o);
+  /** Put every colour's triangles into the model; the options can depend on the colour. */
+  flush(b: Builder, o?: Opts | ((color: number) => Opts)) {
+    for (const [c, T] of this.m) put(b, T, c, typeof o === 'function' ? o(c) : o);
   }
 }
 

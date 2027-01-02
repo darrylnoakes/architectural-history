@@ -1,4 +1,4 @@
-import { CutField, smoothstep, type Cut, type Road, type Site, type StreetSurface } from '@ah/kit';
+import { CutField, riverField, smoothstep, type Cut, type RiverField, type Road, type Site, type StreetSurface } from '@ah/kit';
 
 export const WATER_Y = -1.2;
 
@@ -37,6 +37,11 @@ export function roadWidth(kind: 'main' | 'lane' | 'highway' | 'path', st: Street
   return kind === 'path' ? Math.min(PATH_WIDTH, st.lane) : kind === 'highway' ? highwayWidth(st) : kind === 'main' ? st.main : st.lane;
 }
 
+/** The same for one road, which may have a width of its own. */
+export const carriageway = (r: Pick<Road, 'kind' | 'width'>, st: StreetStyle): number => r.width ?? roadWidth(r.kind, st);
+/** The width of a road's pavement on each side. */
+export const pavementOf = (r: Pick<Road, 'kind' | 'pavement'>, st: StreetStyle): number => (r.kind === 'path' || r.pavement === false ? 0 : st.pavement);
+
 /** The carriageway of a highway: twice a main street and a divider. */
 export function highwayWidth(st: StreetStyle): number {
   return st.main * 2 + 0.4;
@@ -57,6 +62,8 @@ export interface Rect {
  */
 export class Land {
   readonly riverHalf: number;
+  /** A river that winds, with its streams and islands; null if there is none or it is a plain function of x. */
+  readonly water: RiverField | null;
   /** The ditches and other hollows dug by whatever stands in the current year. */
   cuts = new CutField([]);
   /** Goes up each time the cuts change, so the terrain and the roads know to follow. */
@@ -98,17 +105,26 @@ export class Land {
   }
 
   constructor(readonly site: Site) {
-    this.riverHalf = site.river?.half ?? 0;
+    const river = site.river;
+    this.water = river?.path ? riverField(river).on(site.relief) : null;
+    this.riverHalf = river && !river.path ? river.half : 0;
   }
 
-  /** z of the river's centre line at x, or NaN if the site has no river. */
+  /** z of the centre line at x of a river that is a function of x (NaN if the site has no such river). */
   riverZ(x: number): number {
-    return this.site.river ? this.site.river.z(x) : NaN;
+    const r = this.site.river;
+    return r && !r.path ? r.z(x) : NaN;
   }
 
-  /** Distance from the river's centre line (Infinity without a river). */
+  /**
+   * How far (x, z) is from the river, so that `riverDist - riverHalf` is the distance to the water of
+   * any kind of river (Infinity without one). For a river that winds that is this number itself:
+   * its `riverHalf` is 0, and in the water the distance is negative.
+   */
   riverDist(x: number, z: number): number {
-    return this.site.river ? Math.abs(z - this.site.river.z(x)) : Infinity;
+    if (this.water) return this.water.edge(x, z);
+    const r = this.site.river;
+    return r && !r.path ? Math.abs(z - r.z(x)) : Infinity;
   }
 
   /** Height of the ground as it is now: the natural ground less whatever has been dug out of it. */
@@ -127,8 +143,17 @@ export class Land {
   /** Height of the natural ground: the site's relief with the river channel cut into it. */
   natural = (x: number, z: number): number => {
     let h = this.site.relief(x, z);
-    if (this.site.river) {
-      const d = Math.abs(z - this.site.river.z(x));
+    const river = this.site.river;
+    if (this.water) {
+      if (h <= 0 && this.site.lake) {
+        // (a lake bed has no banks: only the channel runs on into it)
+        const q = this.water.at(x, z);
+        return q.e < 0 ? Math.min(h, q.water - 1.2) : h;
+      }
+      return this.water.carve(x, z, h);
+    }
+    if (river && !river.path) {
+      const d = Math.abs(z - river.z(x));
       const half = this.riverHalf;
       // level the banks (a lake bed has none: the river simply runs out into it), then cut the channel
       if (h > 0 || !this.site.lake) h *= smoothstep(half + 2, half + 30, d);

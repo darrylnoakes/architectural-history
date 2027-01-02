@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Builder, P, getMaterials, mulberry32, type Collider, type Cut, type Era, type Region, type TreeKind } from '@ah/kit';
+import { Builder, P, getMaterials, mulberry32, quay, type Collider, type Cut, type Era, type Region, type SiteProp, type TreeKind } from '@ah/kit';
 import type { Land } from './land';
 
 interface TreeInst {
@@ -184,7 +184,10 @@ export class Scenery {
 
   private makeProps() {
     const site = this.land.site;
-    site.props.forEach((prop, i) => {
+    const river = site.river;
+    // the walls of the river's quays are built here, each for the years it stands
+    const quays: SiteProp[] = river?.path ? (river.quays ?? []).map((q, i) => ({ id: `quay-${i}`, since: q.since, until: q.until, build: (b, ground) => quay(b, ground, river, q) })) : [];
+    [...site.props, ...quays].forEach((prop, i) => {
       const b = new Builder(77 + i);
       try {
         prop.build(b, this.land.height);

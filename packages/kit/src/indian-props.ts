@@ -76,7 +76,7 @@ export function banyan(b: Builder, h: number, at: At, o?: { seed?: number; rotY?
 }
 
 /** A neem of height h (8 to 14 m): a short straight trunk that forks, and a tall, full, rounded crown. About 180 triangles. */
-export function neem(b: Builder, h: number, at: At, o?: { seed?: number; rotY?: number; color?: number }) {
+export function neem(b: Builder, h: number, at: At, o?: { seed?: number; rotY?: number; color?: number; detail?: number }) {
   const rnd = mulberry32((o?.seed ?? 1) * 57 + 3);
   const col = o?.color ?? mix(P.leaf, P.leafDark, 0.35);
   b.group({ at, rotY: o?.rotY ?? rnd() * 6 }, () => {
@@ -87,7 +87,7 @@ export function neem(b: Builder, h: number, at: At, o?: { seed?: number; rotY?: 
       limb(T, [0, h * 0.28, 0], [Math.sin(a) * h * 0.15, h * 0.52, Math.cos(a) * h * 0.15], r * 0.7, r * 0.35, 4);
     }
     b.add(T.geometry(), P.bark, STILL);
-    b.blob(h * 0.27, col, { at: [0, h * 0.7, 0], stretch: [1, 1.08, 1] });
+    b.blob(h * 0.27, col, { at: [0, h * 0.7, 0], stretch: [1, 1.08, 1], ...(o?.detail === undefined ? {} : { detail: o.detail, rotY: rnd() * 6 }) });
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * TAU + rnd();
       b.blob(h * 0.2, tint(col, (rnd() - 0.5) * 0.06), { at: [Math.sin(a) * h * 0.18, h * (0.52 + rnd() * 0.08), Math.cos(a) * h * 0.18], detail: 0, rotY: rnd() * 6 });

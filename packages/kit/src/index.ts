@@ -15,7 +15,12 @@ export * from './egyptian-props';
 export * from './levantine-props';
 export * from './circuit';
 export * from './cut';
+export * from './river';
+export * from './fields';
+export * from './landscape';
+export * from './waterside';
 export * from './night';
+export * from './roadworks';
 
 import { Builder, type Built } from './builder';
 import type { BuildingDef } from './types';
@@ -30,10 +35,19 @@ export function revisionYear(def: BuildingDef, year: number): number {
 /**
  * Build a building definition into a ready-to-add THREE.Group. `cutaway` is for buildings that can
  * open themselves up to show the inside: on by default, off for the townscape. `year` picks which of
- * its `revisions` are in force (none by default: the building as first built).
+ * its `revisions` are in force (none by default: the building as first built). `ruin`: it is to be shown
+ * broken open, so nothing may be left out of it for being hidden (`BuildingDef.trim`); nor is anything left
+ * out of a building that opens itself up.
  */
-export function construct(def: BuildingDef, seed = 1, variant = 0, cutaway = true, year = -Infinity): Built {
-  const b = new Builder(seed, variant, cutaway, revisionYear(def, year));
-  def.build(b);
-  return b.finish();
+export function construct(def: BuildingDef, seed = 1, variant = 0, cutaway = true, year = -Infinity, ruin = false): Built {
+  const make = (whole: boolean) => {
+    const b = new Builder(seed, variant, cutaway, revisionYear(def, year));
+    b.whole = whole;
+    b.trim = !!def.trim && !whole;
+    def.build(b);
+    const built = b.finish();
+    return { built, thinned: b.thinned };
+  };
+  const { built, thinned } = make(ruin);
+  return thinned && cutaway && built.hasCutaway ? make(true).built : built;
 }
