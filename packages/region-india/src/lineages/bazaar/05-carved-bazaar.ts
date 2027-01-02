@@ -238,7 +238,7 @@ export const carvedBazaar: BuildingDef = {
     for (const u of [-9, 0, 9]) leaves(b, 1.1, 2.0, wood, [u, 0.05, -14], '-z', 0.03);
     if (back) flats(b, [-11, -5.5, 0, 5.5, 11].map((u): [number, number, number, number] => [u, 5.0, 0.8, 1.2]), P.windowDark, [0, 0, -14], '-z', 0.03);
     b.tree(4.2, { at: [3.6, 0, -2.4], color: P.leafDark });
-    boxes(b, [[-7.6, -6.4, 0.04, 0.9, -3.4, -2.2], [-6.3, -5.4, 0.04, 0.7, -3.3, -2.5]], P.jurakuWall);
+    b.loose(() => boxes(b, [[-7.6, -6.4, 0.04, 0.9, -3.4, -2.2], [-6.3, -5.4, 0.04, 0.7, -3.3, -2.5]], P.jurakuWall));
 
     // ---- the shops: one shut with boards, the others open to the street
     const shut = Math.floor(trait(b, 'shut') * shops.length);
@@ -251,14 +251,16 @@ export const carvedBazaar: BuildingDef = {
       if (i % 2 === 0) {
         // some goods brought out on the platform
         const c = [P.marigold, P.sindoor, P.glazeTileGreen, P.white, P.saffron, P.glazeBlue], k = i + k0;
-        boxes(b, [[s.x - s.w * 0.45, s.x + s.w * 0.45, FL, FL + 0.38, ZF + 0.35, ZF + 1.05]], P.oak);
+        b.loose(() => boxes(b, [[s.x - s.w * 0.45, s.x + s.w * 0.45, FL, FL + 0.38, ZF + 0.35, ZF + 1.05]], P.oak));
         for (const u of [0, 1, 2]) heap(b, [s.x + (u - 1) * s.w * 0.29, FL + 0.38, ZF + 0.7], 0.27, c[(k + u * 2) % 6], 0.7);
       }
       if (i % 3 === 0) person(b, [s.x + s.w * 0.3, FL, ZF - 1.0], [P.white, P.cream, P.saffron][(i + k0) % 3], { sit: true, head: [P.sindoor, P.white, P.norenIndigo][i % 3] });
     });
     // saris hung out from the gallery over a cloth shop
     const sari = shops.findIndex((_, i) => TRADES[(i + k0) % 10] === 'cloth' && i !== shut && !steel(i));
-    if (sari >= 0) [P.sindoor, P.marigold, P.glazeBlue, P.distemperPink].forEach((c, i) => flats(b, [[(i - 1.5) * 0.5, 2.0 - (i % 2) * 0.25, 0.42, 1.35 + (i % 2) * 0.25]], c, [shops[sari].x, FL, ZF + 0.5], '+z', 0));
+    b.loose(() => {
+      if (sari >= 0) [P.sindoor, P.marigold, P.glazeBlue, P.distemperPink].forEach((c, i) => flats(b, [[(i - 1.5) * 0.5, 2.0 - (i % 2) * 0.25, 0.42, 1.35 + (i % 2) * 0.25]], c, [shops[sari].x, FL, ZF + 0.5], '+z', 0));
+    });
 
     // ---- in the street: a bull, buyers, a pilgrim or two
     const sx = hero ? -11.6 : -12 + trait(b, 'bull') * 6;
@@ -294,10 +296,12 @@ export const carvedBazaar: BuildingDef = {
       shops.forEach((s, i) => {
         if (i % 2 || i === shut) return;
         const u = s.x - s.bw / 2 + (Math.abs(s.x - s.bw / 2) > 15.8 ? 0.2 : 0);
-        boxes(b, [[u - 0.03, u + 0.03, 3.0, 3.06, ZF + 0.1, ZF + 0.75]], P.castIron);
-        b.box(0.2, 0.3, 0.2, P.windowLit, { at: [u, 2.62, ZF + 0.66], ...Q });
-        b.cone(0.2, 0.14, P.castIron, { at: [u, 2.92, ZF + 0.66], segs: 4, ...Q });
-        b.light([u, 0, ZF + 1.9], 4.2, 0xffb060);
+        b.loose(() => {
+          boxes(b, [[u - 0.03, u + 0.03, 3.0, 3.06, ZF + 0.1, ZF + 0.75]], P.castIron);
+          b.box(0.2, 0.3, 0.2, P.windowLit, { at: [u, 2.62, ZF + 0.66], ...Q });
+          b.cone(0.2, 0.14, P.castIron, { at: [u, 2.92, ZF + 0.66], segs: 4, ...Q });
+          b.light([u, 0, ZF + 1.9], 4.2, 0xffb060);
+        });
       });
     }
     if (b.since(1965)) modern(b, shops.map((s) => ({ ...s })), steel, shut, houses, gx, k0, H1, BZ);

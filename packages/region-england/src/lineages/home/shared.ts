@@ -78,12 +78,14 @@ export function paling(b: Builder, x0: number, z0: number, x1: number, z1: numbe
 
 /** A cow-ish beast for scale (about 1.3 m at the shoulder) standing on `at`, facing +Z then rotated. */
 export function cow(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.7, 0.7, 1.6, color, { at: [0, 0.6, 0] });
-    b.box(0.36, 0.4, 0.5, color, { at: [0, 0.95, 1.0], rot: [0.5, 0, 0] });
-    for (const [x, z] of [[-0.25, -0.6], [0.25, -0.6], [-0.25, 0.6], [0.25, 0.6]]) {
-      b.box(0.14, 0.62, 0.14, color, { at: [x, 0, z] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.7, 0.7, 1.6, color, { at: [0, 0.6, 0] });
+      b.box(0.36, 0.4, 0.5, color, { at: [0, 0.95, 1.0], rot: [0.5, 0, 0] });
+      for (const [x, z] of [[-0.25, -0.6], [0.25, -0.6], [-0.25, 0.6], [0.25, 0.6]]) {
+        b.box(0.14, 0.62, 0.14, color, { at: [x, 0, z] });
+      }
+    });
   });
 }
 

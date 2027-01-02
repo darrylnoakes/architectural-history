@@ -91,12 +91,14 @@ function build(b: Builder) {
   if (b.since(1856)) garrisonChurch(b);
   else {
     // the ground where the church will stand: officers' tents
-    for (const [x, z] of [[25, 14], [32, 14], [25, 23], [32, 23], [39, 18.5]] as const) {
-      b.box(4, 1.3, 4, P.whitewash, { at: [x, 0.02, z] });
-      b.pyramid(4.6, 4.6, 2, P.limewash, { at: [x, 1.32, z] });
-      b.cyl(0.05, 0.6, P.oakDark, { at: [x, 3.2, z], segs: 4 });
-      b.panel(0.9, 1.25, P.oakDark, { at: [x, 0.02, z + 2], depth: 0.02 });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[25, 14], [32, 14], [25, 23], [32, 23], [39, 18.5]] as const) {
+        b.box(4, 1.3, 4, P.whitewash, { at: [x, 0.02, z] });
+        b.pyramid(4.6, 4.6, 2, P.limewash, { at: [x, 1.32, z] });
+        b.cyl(0.05, 0.6, P.oakDark, { at: [x, 3.2, z], segs: 4 });
+        b.panel(0.9, 1.25, P.oakDark, { at: [x, 0.02, z + 2], depth: 0.02 });
+      }
+    });
   }
 }
 

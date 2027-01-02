@@ -7,6 +7,7 @@ import japan from '@ah/japan';
 import india from '@ah/india';
 import egypt from '@ah/egypt';
 import israel from '@ah/israel';
+import greece from '@ah/greece';
 import { TimeScale, formatYear } from '@ah/engine';
 import type { Region } from '@ah/kit';
 
@@ -34,7 +35,7 @@ function hasTown(region: Region | undefined): region is Region {
  * Regions whose content is built and loaded. A region joins the list when its town plan is laid out;
  * until then its buildings can be worked on in the gallery without showing here.
  */
-export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china, japan, india, egypt, israel].filter(hasTown).map((r) => [r.id, r]));
+export const REGIONS: Record<string, Region> = Object.fromEntries([england, italy, france, usa, china, japan, india, egypt, israel, greece].filter(hasTown).map((r) => [r.id, r]));
 
 const scales = new Map<string, TimeScale>();
 /** The timeline of a region: its eras laid out on a 0..1 bar. */
@@ -65,15 +66,7 @@ export const REGION_LIST: RegionInfo[] = [
   built(italy, 'Etruscan and Roman beginnings, the classical orders at their source, the communes and their towers, the Renaissance, the Baroque and after: a city that was never abandoned.'),
   built(france, 'A Gaulish stronghold and a Gallo-Roman town, the birthplace of Gothic, châteaux and Vauban’s bastions, the Revolution, a centre shelled in 1914 and rebuilt in Art Deco, and the slab blocks of the boom years.'),
   built(usa, 'A Lenape hamlet of bark houses, a colonial town on a grid, Greek temples and a coal canal, iron and steel, the skyscraper, the suburb, the strip and the mall, and what a city does when its mills close.'),
-  {
-    id: 'greece',
-    name: 'Greece',
-    subtitle: 'A city-state by the sea',
-    span: '1500 BC to today',
-    location: [37.9, 23.2],
-    status: 'planned',
-    blurb: 'Mycenaean citadel, the temple and the orders, the Hellenistic city, Byzantine churches, Ottoman and neoclassical Athens.',
-  },
+  built(greece, 'A house of tiles at the dawn of the Bronze Age, a cyclopean citadel and its beehive tomb, the first tiled temple and a Doric one, porches, a great theatre, a Roman colony, basilicas, small domed churches, a castle with three gates, a bey’s house, currant villas, a canal and the block of flats.'),
   {
     id: 'germany',
     name: 'Germany',

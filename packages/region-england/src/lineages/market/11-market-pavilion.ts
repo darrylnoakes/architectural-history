@@ -12,12 +12,14 @@ function roofY(x: number): number {
 
 /** A modern market stall with a coloured canvas awning. */
 function stall(b: Builder, x: number, z: number, rotY: number, canvas: number, kinds: ('basket' | 'sack' | 'pot' | 'cloth' | 'fruit')[]): void {
-  b.group({ at: [x, 0.1, z], rotY }, () => {
-    trestle(b, 2.6, 1.0, [0, 0, 0], 0, P.pine);
-    goods(b, 2.2, [0, 0.88, 0], 0, kinds);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.cyl(0.03, 2.3, P.aluminium, { at: [sx * 1.3, 0, sz * 0.6], segs: 5 });
-    b.gable(2.7, 1.4, 0.4, canvas, { at: [0, 2.3, 0], ridge: 'x', overhang: 0.1, thick: 0.04 });
-    for (let i = 0; i < 6; i++) b.box(0.45, 0.25, 0.02, i % 2 ? P.white : canvas, { at: [-1.125 + i * 0.45, 2.05, 0.75] });
+  return b.loose(() => {
+    b.group({ at: [x, 0.1, z], rotY }, () => {
+      trestle(b, 2.6, 1.0, [0, 0, 0], 0, P.pine);
+      goods(b, 2.2, [0, 0.88, 0], 0, kinds);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.cyl(0.03, 2.3, P.aluminium, { at: [sx * 1.3, 0, sz * 0.6], segs: 5 });
+      b.gable(2.7, 1.4, 0.4, canvas, { at: [0, 2.3, 0], ridge: 'x', overhang: 0.1, thick: 0.04 });
+      for (let i = 0; i < 6; i++) b.box(0.45, 0.25, 0.02, i % 2 ? P.white : canvas, { at: [-1.125 + i * 0.45, 2.05, 0.75] });
+    });
   });
 }
 
@@ -127,6 +129,6 @@ export const marketPavilion: BuildingDef = {
       b.tree(4.4, { at: [x, 0.1, z] });
       b.collider(0.6, 0.6, { at: [x, 0, z] });
     }
-    b.box(2.2, 0.45, 0.5, larch, { at: [5.0, 0.1, 7.9] });
+    b.loose(() => b.box(2.2, 0.45, 0.5, larch, { at: [5.0, 0.1, 7.9] }));
   },
 };

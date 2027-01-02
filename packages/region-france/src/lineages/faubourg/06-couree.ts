@@ -173,7 +173,7 @@ export const couree: BuildingDef = {
     pump(b, cx + 0.9, -2.4, -Math.PI / 2);
     washing(b, [cx - CW / 2, RG + 0.5, RZ0 - HW * 0.7], [cx + CW / 2, RG + 0.5, RZ0 - HW * 0.85], 4);
     washing(b, [cx - CW / 2, RG + 0.4, RZ0 - HW * 2.3], [cx + CW / 2, RG + 0.6, RZ0 - HW * 2.2], 3);
-    b.cyl(0.35, 0.4, P.oak, { at: [cx - 1.1, 0.06, -4.6], segs: 8 });
+    b.loose(() => { b.cyl(0.35, 0.4, P.oak, { at: [cx - 1.1, 0.06, -4.6], segs: 8 }); });
 
     // ------------------------------------------------ the yards either side: walls, wash-houses, a mill wall behind
     const yz = (SB + PZ0) / 2;

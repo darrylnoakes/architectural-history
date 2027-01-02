@@ -283,16 +283,22 @@ export const officineMeccaniche: BuildingDef = {
     b.cyl(0.98, 0.6, tint(brick, -0.08), { at: [kx, 22.45, cz], rTop: 1.05, segs: 4, rotY: Math.PI / 4 });
     b.cyl(1.05, 0.3, tint(brick, -0.08), { at: [kx, 23.05, cz], segs: 4, rotY: Math.PI / 4 });
     b.box(1.2, 1.4, 1.6, brick, { at: [kx, 0, cz + 1.8] }); // flue from the boiler
-    b.blob(1.4, 0x3e3e40, { at: [11.5, 0, kz - 1.0], stretch: [0.6, 0.45, 1.2] }); // coal heap
+    b.loose(() => {
+      b.blob(1.4, 0x3e3e40, { at: [11.5, 0, kz - 1.0], stretch: [0.6, 0.45, 1.2] }); // coal heap
+    });
 
     // ---- the yard: iron bars, a casting, a handcart, a tree by the office
-    for (let i = 0; i < 4; i++) b.box(5.5, 0.18, 0.2, P.iron, { at: [-2, 0.04 + i * 0.18, 9.6 + (i % 2) * 0.12] });
-    for (const x of [-4.5, 0.5]) b.box(0.3, 0.2, 1.2, P.oakDark, { at: [x, 0, 9.7] });
-    b.cyl(0.9, 0.7, P.iron, { at: [-6.6, 0, 10.4], segs: 12 });
-    b.group({ at: [-14, 0, 10.2], rotY: 0.4 }, () => {
-      b.box(1.2, 0.12, 2.0, P.oak, { at: [0, 0.6, 0] });
-      b.sym((k) => b.log(0.55, 0.08, P.oakDark, { at: [k * 0.68, 0.05, 0.2], segs: 10 }));
-      b.sym((k) => b.beam([k * 0.45, 0.7, -1.0], [k * 0.45, 0.6, -2.2], 0.06, 0.06, P.oak));
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.box(5.5, 0.18, 0.2, P.iron, { at: [-2, 0.04 + i * 0.18, 9.6 + (i % 2) * 0.12] });
+      for (const x of [-4.5, 0.5]) b.box(0.3, 0.2, 1.2, P.oakDark, { at: [x, 0, 9.7] });
+      b.cyl(0.9, 0.7, P.iron, { at: [-6.6, 0, 10.4], segs: 12 });
+    });
+    b.loose(() => {
+      b.group({ at: [-14, 0, 10.2], rotY: 0.4 }, () => {
+        b.box(1.2, 0.12, 2.0, P.oak, { at: [0, 0.6, 0] });
+        b.sym((k) => b.log(0.55, 0.08, P.oakDark, { at: [k * 0.68, 0.05, 0.2], segs: 10 }));
+        b.sym((k) => b.beam([k * 0.45, 0.7, -1.0], [k * 0.45, 0.6, -2.2], 0.06, 0.06, P.oak));
+      });
     });
     b.tree(6.5, { at: [17, 0, 2.6], kind: 'round' });
 

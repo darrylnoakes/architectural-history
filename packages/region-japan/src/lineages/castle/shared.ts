@@ -70,46 +70,51 @@ export function grow(pts: Pt[], r: number): Pt[] {
 
 /** A terrace cut in earth: a flat top `pts` at height y1, its scarp falling to y0 over `run`. The scarp is raw earth above and turf below. */
 export function scarp(b: Builder, pts: Pt[], y0: number, y1: number, run: number, top: number, side: number, bare: number) {
-  // points along the edge every few metres, a little uneven
-  const rnd = mulberry32(Math.round(pts[0][0] * 31 + y1 * 77));
-  const line: Pt[] = [];
-  pts.forEach((p, i) => {
-    const q = pts[(i + 1) % pts.length];
-    const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5));
-    for (let j = 0; j < n; j++) line.push([p[0] + ((q[0] - p[0]) * j) / n, p[1] + ((q[1] - p[1]) * j) / n]);
+  // a terrace cut in the hill: solid ground
+  b.solid(() => {
+    // points along the edge every few metres, a little uneven
+    const rnd = mulberry32(Math.round(pts[0][0] * 31 + y1 * 77));
+    const line: Pt[] = [];
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length];
+      const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 5));
+      for (let j = 0; j < n; j++) line.push([p[0] + ((q[0] - p[0]) * j) / n, p[1] + ((q[1] - p[1]) * j) / n]);
+    });
+    // raw earth above, turf creeping up from the foot, the edge between them uneven
+    const k = line.map(() => 0.38 + rnd() * 0.34);
+    const foot = grow(line, run);
+    const mid = line.map(([x, z], i) => [x + (foot[i][0] - x) * k[i] * 0.86, z + (foot[i][1] - z) * k[i] * 0.86] as Pt);
+    const G = new Bag(), E = new Bag(), T = new Bag();
+    const ym = (i: number) => y1 + (y0 - y1) * k[i];
+    for (let i = 0; i < line.length; i++) {
+      const j = (i + 1) % line.length;
+      E.quad([line[i][0], y1, line[i][1]], [line[j][0], y1, line[j][1]], [mid[j][0], ym(j), mid[j][1]], [mid[i][0], ym(i), mid[i][1]]);
+      G.quad([mid[i][0], ym(i), mid[i][1]], [mid[j][0], ym(j), mid[j][1]], [foot[j][0], y0 - 0.05, foot[j][1]], [foot[i][0], y0 - 0.05, foot[i][1]]);
+    }
+    T.flat(line, (x, z) => [x, y1, z]);
+    T.add(b, top);
+    G.add(b, side);
+    E.add(b, bare);
   });
-  // raw earth above, turf creeping up from the foot, the edge between them uneven
-  const k = line.map(() => 0.38 + rnd() * 0.34);
-  const foot = grow(line, run);
-  const mid = line.map(([x, z], i) => [x + (foot[i][0] - x) * k[i] * 0.86, z + (foot[i][1] - z) * k[i] * 0.86] as Pt);
-  const G = new Bag(), E = new Bag(), T = new Bag();
-  const ym = (i: number) => y1 + (y0 - y1) * k[i];
-  for (let i = 0; i < line.length; i++) {
-    const j = (i + 1) % line.length;
-    E.quad([line[i][0], y1, line[i][1]], [line[j][0], y1, line[j][1]], [mid[j][0], ym(j), mid[j][1]], [mid[i][0], ym(i), mid[i][1]]);
-    G.quad([mid[i][0], ym(i), mid[i][1]], [mid[j][0], ym(j), mid[j][1]], [foot[j][0], y0 - 0.05, foot[j][1]], [foot[i][0], y0 - 0.05, foot[i][1]]);
-  }
-  T.flat(line, (x, z) => [x, y1, z]);
-  T.add(b, top);
-  G.add(b, side);
-  E.add(b, bare);
 }
 
 /** A bank of earth along a line: `w` wide at the foot, `h` high, standing at y. */
 export function bank(b: Builder, pts: Pt[], y: number, w: number, h: number, color: number) {
-  const T = new Bag();
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const [p, q] = [pts[i], pts[i + 1]];
-    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l;
-    const at = (e: Pt, k: number, yy: number): V => [e[0] + nx * k, yy, e[1] + nz * k];
-    const a = w / 2, c = w * 0.2;
-    T.quad(at(p, a, y), at(q, a, y), at(q, c, y + h), at(p, c, y + h));
-    T.quad(at(p, c, y + h), at(q, c, y + h), at(q, -c, y + h), at(p, -c, y + h));
-    T.quad(at(p, -c, y + h), at(q, -c, y + h), at(q, -a, y), at(p, -a, y));
-    for (const e of [p, q]) T.quad(at(e, a, y), at(e, c, y + h), at(e, -c, y + h), at(e, -a, y));
-  }
-  T.add(b, color);
+  b.solid(() => {
+    const T = new Bag();
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [p, q] = [pts[i], pts[i + 1]];
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l;
+      const at = (e: Pt, k: number, yy: number): V => [e[0] + nx * k, yy, e[1] + nz * k];
+      const a = w / 2, c = w * 0.2;
+      T.quad(at(p, a, y), at(q, a, y), at(q, c, y + h), at(p, c, y + h));
+      T.quad(at(p, c, y + h), at(q, c, y + h), at(q, -c, y + h), at(p, -c, y + h));
+      T.quad(at(p, -c, y + h), at(q, -c, y + h), at(q, -a, y), at(p, -a, y));
+      for (const e of [p, q]) T.quad(at(e, a, y), at(e, c, y + h), at(e, -c, y + h), at(e, -a, y));
+    }
+    T.add(b, color);
+  });
 }
 
 /** Walkers stop at a line. */
@@ -362,13 +367,15 @@ export function koran(b: Builder, w: number, d: number, h: number, at: Vec3, col
 
 /** A cherry tree: a short forked trunk and a wide, low crown; `bloom` 0 for summer green. */
 export function cherry(b: Builder, h: number, at: Vec3, bloom: boolean, seed = 1) {
-  const rnd = mulberry32(seed * 91 + 3);
-  const leaf = bloom ? mix(P.white, P.vendingRed, 0.2) : tint(P.leaf, -0.02);
-  b.group({ at, rotY: rnd() * 6 }, () => {
-    b.cyl(h * 0.045, h * 0.45, P.bark, { rTop: h * 0.03, segs: 5, jitter: false });
-    for (const [x, y, z, r] of [[0.2, 0.6, 0.06, 0.3], [-0.2, 0.57, 0.16, 0.28], [-0.02, 0.72, -0.12, 0.31]] as const) {
-      b.blob(h * r, tint(leaf, (rnd() - 0.5) * 0.04), { at: [h * x, h * y, h * z], stretch: [1.15, 0.75, 1.1], detail: 0, rotY: x * 9, jitter: false });
-    }
+  return b.lasting(() => {
+    const rnd = mulberry32(seed * 91 + 3);
+    const leaf = bloom ? mix(P.white, P.vendingRed, 0.2) : tint(P.leaf, -0.02);
+    b.group({ at, rotY: rnd() * 6 }, () => {
+      b.cyl(h * 0.045, h * 0.45, P.bark, { rTop: h * 0.03, segs: 5, jitter: false });
+      for (const [x, y, z, r] of [[0.2, 0.6, 0.06, 0.3], [-0.2, 0.57, 0.16, 0.28], [-0.02, 0.72, -0.12, 0.31]] as const) {
+        b.blob(h * r, tint(leaf, (rnd() - 0.5) * 0.04), { at: [h * x, h * y, h * z], stretch: [1.15, 0.75, 1.1], detail: 0, rotY: x * 9, jitter: false });
+      }
+    });
   });
 }
 
@@ -670,15 +677,17 @@ export function gatelet(b: Builder, w: number, h: number, at: Vec3, timber: numb
 
 /** A stone lantern in few pieces. */
 export function lantern(b: Builder, at: Vec3) {
-  const T = new Bag(), L = new Bag();
-  T.box(-0.32, 0.32, 0, 0.18, -0.32, 0.32);
-  T.box(-0.11, 0.11, 0.18, 1.0, -0.11, 0.11);
-  T.box(-0.27, 0.27, 1.0, 1.16, -0.27, 0.27, true);
-  L.box(-0.17, 0.17, 1.16, 1.5, -0.17, 0.17);
-  for (const [a, c] of [[[-0.42, -0.42], [0.42, -0.42]], [[0.42, -0.42], [0.42, 0.42]], [[0.42, 0.42], [-0.42, 0.42]], [[-0.42, 0.42], [-0.42, -0.42]]]) T.tri([a[0], 1.48, a[1]], [c[0], 1.48, c[1]], [0, 1.9, 0]);
-  T.add(b, P.ishigaki, { at, jitter: false });
-  L.add(b, P.windowLit, { at, jitter: false });
-  b.light(at, 2.4);
+  return b.lasting(() => {
+    const T = new Bag(), L = new Bag();
+    T.box(-0.32, 0.32, 0, 0.18, -0.32, 0.32);
+    T.box(-0.11, 0.11, 0.18, 1.0, -0.11, 0.11);
+    T.box(-0.27, 0.27, 1.0, 1.16, -0.27, 0.27, true);
+    L.box(-0.17, 0.17, 1.16, 1.5, -0.17, 0.17);
+    for (const [a, c] of [[[-0.42, -0.42], [0.42, -0.42]], [[0.42, -0.42], [0.42, 0.42]], [[0.42, 0.42], [-0.42, 0.42]], [[-0.42, 0.42], [-0.42, -0.42]]]) T.tri([a[0], 1.48, a[1]], [c[0], 1.48, c[1]], [0, 1.9, 0]);
+    T.add(b, P.ishigaki, { at, jitter: false });
+    L.add(b, P.windowLit, { at, jitter: false });
+    b.light(at, 2.4);
+  });
 }
 
 /** Gilded end tiles: a row of small discs along the eaves of a roof over a w × d core, `out` from it at the height `y` of the eave's middle. */

@@ -120,7 +120,7 @@ export const fountainSchool: BuildingDef = {
       m.box(YX + 0.45, YX + 1, 0, 0.45, -4.5, 1.5, fine);
       m.floor(-6.1, -4.3, -2.3, -0.5, 0.09, P.terraRossa);
       tree(m, 'mulberry', -5.2, -1.4, 5.8, 3);
-      for (const [x, z, k] of [[-2.2, -5.2, 0.3], [-2.9, -5.3, 0.26], [-2.4, -4.55, 0.24]]) m.turn([[k * 0.5, 0], [k, k * 1.1], [k * 0.5, k * 2.1], [k * 0.6, k * 2.3]], 7, x, 0.05, z, P.terracotta);
+      m.loose(() => { for (const [x, z, k] of [[-2.2, -5.2, 0.3], [-2.9, -5.3, 0.26], [-2.4, -4.55, 0.24]]) m.turn([[k * 0.5, 0], [k, k * 1.1], [k * 0.5, k * 2.1], [k * 0.6, k * 2.3]], 7, x, 0.05, z, P.terracotta); });
       m.floor(CX - 1.5, CX + 1.5, zr, ZF, 0.06, tint(stone, -0.05));
       // the fountain: the panel of strokes, spout, water, trough
       const fz = ZF - 1.22;

@@ -75,7 +75,7 @@ export const pigeonFarm: BuildingDef = {
       for (let i = 0; i < 2; i++) jar(b, m.p(-6.6 + i * 0.6, 0, -8.1), 0.25, i ? P.mudBrickPale : P.terracotta, 1.3);
       shelter(b, ...m.lim(1.4, 5.2), 0.6, 4.8, 0, 2.15);
       m.box(4.5, 5.2, 0, 0.6, 1.0, 4.6, tint(mud, 0.02));
-      m.flat([[4.58, 5.12, 1.1, 4.5]], 0.61, P.berseemGreen);
+      b.loose(() => m.flat([[4.58, 5.12, 1.1, 4.5]], 0.61, P.berseemGreen));
       const beasts = b.variant === 0 ? 0 : Math.floor(trait(b, 'beasts') * 3);
       if (beasts !== 1) buffalo(b, m.p(2.9, 0, 3.2), m.r(1.5));
       if (beasts !== 2) donkey(b, m.p(-9.4, 0, 2.2), m.r(2.2), { panniers: maybe(b, 'load', 0.5) });
@@ -89,8 +89,8 @@ export const pigeonFarm: BuildingDef = {
         m.box(-14.8, -11.9, 0, 2.1, -0.1, 0.2, wall);
         for (const z of [3.0]) b.cyl(0.1, 2.1, P.palmLog, { at: m.p(-12.1, 0, z), segs: 5, ...Q });
         b.beam(m.p(-10.1, 2.45, -8.7), m.p(-10.1, 2.45, -8.0), 0.05, 0.05, P.iron, Q);
-        m.box(-10.2, -10.0, 1.98, 2.24, -8.2, -8.0, P.windowLit);
-        m.box(-10.24, -9.96, 2.24, 2.32, -8.24, -7.96, P.iron);
+        b.loose(() => m.box(-10.2, -10.0, 1.98, 2.24, -8.2, -8.0, P.windowLit));
+        b.loose(() => m.box(-10.24, -9.96, 2.24, 2.32, -8.24, -7.96, P.iron));
         b.light(m.p(-10.1, 0, -7.6), 3, 0xffb060);
       }
     });

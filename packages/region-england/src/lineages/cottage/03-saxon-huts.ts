@@ -75,7 +75,9 @@ export const saxonHuts: BuildingDef = {
 
     // garden beds and a hearth outside the hall
     for (let i = 0; i < 5; i++) b.box(3.4, 0.16, 0.55, P.soil, { at: [1.5, 0, -3.6 - i * 0.75] });
-    for (let i = 0; i < 5; i++) if (i % 2 === 0) b.box(3.2, 0.24, 0.28, P.leaf, { at: [1.5, 0.12, -3.6 - i * 0.75] });
+    b.lasting(() => {
+      for (let i = 0; i < 5; i++) if (i % 2 === 0) b.box(3.2, 0.24, 0.28, P.leaf, { at: [1.5, 0.12, -3.6 - i * 0.75] });
+    });
     b.cyl(0.6, 0.12, P.rubble, { at: [-0.6, 0, 4.4], segs: 7 });
     b.cyl(0.45, 0.13, P.timberBlack, { at: [-0.6, 0, 4.4], segs: 7 });
 

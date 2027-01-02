@@ -62,9 +62,11 @@ function shrine(b: Builder, x: number, z: number): void {
       b.curvedRoof(1.5, 1.1, 0.85, P.hiwada, { at: [0, 2.6, -0.1], form: 'xuanshan', edge: 0.16, overhang: 0.45, front: 1.05, sag: 0.3, verge: 0.4, hips: false, ridgeEnds: 'none', ridgeH: 0.16, ridgeW: 0.2, ridgeColor: P.sugiBoard, wall: wood, barge: wood, bargeH: 0.12, gegyo: false, segs: 3 });
     });
     // the offering: a model boat hollowed from a billet of wood, on a stand before the shrine
-    b.group({ at: [1.45, 0, 0.3] }, () => {
-      boxes(b, [[-0.4, 0, 0, 0.08, 0.75, 0.5], [0.4, 0, 0, 0.08, 0.75, 0.5], [0, 0.75, 0, 1.2, 0.06, 0.6]], wood);
-      smallBoat(b, [0, 0.81, 0], 0, { L: 1.3, color: P.hinoki });
+    b.loose(() => {
+      b.group({ at: [1.45, 0, 0.3] }, () => {
+        boxes(b, [[-0.4, 0, 0, 0.08, 0.75, 0.5], [0.4, 0, 0, 0.08, 0.75, 0.5], [0, 0.75, 0, 1.2, 0.06, 0.6]], wood);
+        smallBoat(b, [0, 0.81, 0], 0, { L: 1.3, color: P.hinoki });
+      });
     });
     b.torii(2.0, 2.7, wood, { at: [0, 0, 3.6], style: 'shinmei' });
     // a fence of stakes round three sides
@@ -79,30 +81,32 @@ function shrine(b: Builder, x: number, z: number): void {
 
 /** Nets hung to dry over poles along the top of the beach. */
 function nets(b: Builder, x0: number, x1: number, z: number): void {
-  const wood = P.oak;
-  const n = 4;
-  const posts: Bx[] = [];
-  for (let i = 0; i < n; i++) posts.push([x0 + ((x1 - x0) * i) / (n - 1), beach(z) - 0.1, z, 0.1, 1.95 - beach(z), 0.1]);
-  posts.push([(x0 + x1) / 2, 1.72, z, x1 - x0 + 0.6, 0.09, 0.09]);
-  boxes(b, posts, wood);
-  const net: number[] = [];
-  const t = 0.028;
-  const col = mix(P.reed, P.oakDark, 0.45);
-  const dip = (u: number) => 0.55 + 0.35 * Math.abs(Math.sin(u * 9.4));
-  for (const side of [-1, 1]) {
-    const pt = (u: number, v: number): [number, number, number] => [x0 + (x1 - x0) * u, 1.78 - v * (1.78 - dip(u)), z + side * (0.06 + v * 0.45)];
-    const N = 22;
-    for (let i = 0; i <= N; i++) {
-      const u = i / N;
-      const a = pt(u, 0), c = pt(u, 1);
-      quad(net, [a[0] - t, a[1], a[2]], [a[0] + t, a[1], a[2]], [c[0] + t, c[1], c[2]], [c[0] - t, c[1], c[2]]);
+  return b.loose(() => {
+    const wood = P.oak;
+    const n = 4;
+    const posts: Bx[] = [];
+    for (let i = 0; i < n; i++) posts.push([x0 + ((x1 - x0) * i) / (n - 1), beach(z) - 0.1, z, 0.1, 1.95 - beach(z), 0.1]);
+    posts.push([(x0 + x1) / 2, 1.72, z, x1 - x0 + 0.6, 0.09, 0.09]);
+    boxes(b, posts, wood);
+    const net: number[] = [];
+    const t = 0.028;
+    const col = mix(P.reed, P.oakDark, 0.45);
+    const dip = (u: number) => 0.55 + 0.35 * Math.abs(Math.sin(u * 9.4));
+    for (const side of [-1, 1]) {
+      const pt = (u: number, v: number): [number, number, number] => [x0 + (x1 - x0) * u, 1.78 - v * (1.78 - dip(u)), z + side * (0.06 + v * 0.45)];
+      const N = 22;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const a = pt(u, 0), c = pt(u, 1);
+        quad(net, [a[0] - t, a[1], a[2]], [a[0] + t, a[1], a[2]], [c[0] + t, c[1], c[2]], [c[0] - t, c[1], c[2]]);
+      }
+      for (const v of [0.35, 0.7, 1]) for (let i = 0; i < N; i++) {
+        const a = pt(i / N, v), c = pt((i + 1) / N, v);
+        quad(net, [a[0], a[1] - t, a[2]], [c[0], c[1] - t, c[2]], [c[0], c[1] + t, c[2]], [a[0], a[1] + t, a[2]]);
+      }
     }
-    for (const v of [0.35, 0.7, 1]) for (let i = 0; i < N; i++) {
-      const a = pt(i / N, v), c = pt((i + 1) / N, v);
-      quad(net, [a[0], a[1] - t, a[2]], [c[0], c[1] - t, c[2]], [c[0], c[1] + t, c[2]], [a[0], a[1] + t, a[2]]);
-    }
-  }
-  soup(b, net, col);
+    soup(b, net, col);
+  });
 }
 
 export const lakeLanding: BuildingDef = {
@@ -172,12 +176,14 @@ export const lakeLanding: BuildingDef = {
     nets(b, 10.2, 18.4, 0.2);
     // bales on their way down, oars and poles stacked by the shed, fish drying on a rack, a hearth
     bales(b, [4.4, 0.02, 2.9], 4, 2, 1, 0.3);
-    for (let i = 0; i < 4; i++) b.beam([-6.9 + i * 0.16, 0.05, 6.4 + i * 0.25], [-7.45, 2.2, 6.0 + i * 0.3], 0.07, 0.07, P.oak);
-    const rack: Bx[] = [[-1.4, 0, 5.4, 0.08, 1.5, 0.08], [-1.4, 0, 8.2, 0.08, 1.5, 0.08], [-1.4, 1.4, 6.8, 0.07, 0.07, 3.0], [-1.4, 0.9, 6.8, 0.07, 0.07, 3.0]];
-    boxes(b, rack, P.oak);
-    boxes(b, Array.from({ length: 14 }, (_, i) => [-1.4, i % 2 ? 1.05 : 0.55, 5.6 + i * 0.18, 0.03, 0.36, 0.1] as Bx), P.aluminium);
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.beam([-6.9 + i * 0.16, 0.05, 6.4 + i * 0.25], [-7.45, 2.2, 6.0 + i * 0.3], 0.07, 0.07, P.oak);
+      const rack: Bx[] = [[-1.4, 0, 5.4, 0.08, 1.5, 0.08], [-1.4, 0, 8.2, 0.08, 1.5, 0.08], [-1.4, 1.4, 6.8, 0.07, 0.07, 3.0], [-1.4, 0.9, 6.8, 0.07, 0.07, 3.0]];
+      boxes(b, rack, P.oak);
+      boxes(b, Array.from({ length: 14 }, (_, i) => [-1.4, i % 2 ? 1.05 : 0.55, 5.6 + i * 0.18, 0.03, 0.36, 0.1] as Bx), P.aluminium);
+    });
     b.cyl(0.45, 0.16, P.ishigaki, { at: [5.8, 0, 11.6], segs: 7 });
-    b.cone(0.2, 0.28, P.windowLit, { at: [5.8, 0.14, 11.6], segs: 5 });
+    b.loose(() => { b.cone(0.2, 0.28, P.windowLit, { at: [5.8, 0.14, 11.6], segs: 5 }); });
     b.light([5.8, 0, 11.6], 4, 0xff9a4a);
     packhorse(b, [-7.0, 0, 11.4], -0.3);
     packhorse(b, [-4.6, 0, 12.6], -0.2, false);

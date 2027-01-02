@@ -129,7 +129,7 @@ export const pitHouse: BuildingDef = {
       const K = new Geo().quad([-dw, -0.3, zf - 0.55], [dw, -0.3, zf - 0.55], [dw, dh, zf - 0.55], [-dw, dh, zf - 0.55]).tri([-dw - 0.1, dh, zf - 0.55], [dw + 0.1, dh, zf - 0.55], [0, dh + 0.45, zf - 0.55]);
       K.put(b, P.black);
       // a mat rolled up over the door
-      b.log(0.08, 1.1, P.kayaThatch, { at: [0, dh - 0.12, zf - 0.2], segs: 6, jitter: false });
+      b.loose(() => { b.log(0.08, 1.1, P.kayaThatch, { at: [0, dh - 0.12, zf - 0.2], segs: 6, jitter: false }); });
 
       // ---- the flue of the later stove, showing at the foot of the roof behind
       if (square) {
@@ -164,7 +164,7 @@ export const pitHouse: BuildingDef = {
       // the notched log down to the floor
       b.beam([0, 0.05, 3.0], [0, FLOOR, 2.35], 0.24, 0.12, P.bark, { jitter: false });
       // a sleeping place of mats, jars and a basket
-      b.box(1.5, 0.07, 2.3, P.kayaThatch, { at: [-2.0, FLOOR, 0.1], jitter: false });
+      b.loose(() => { b.box(1.5, 0.07, 2.3, P.kayaThatch, { at: [-2.0, FLOOR, 0.1], jitter: false }); });
       for (const [x, z, r] of [[1.9, -1.5, 0.24], [2.3, -0.9, 0.2], [1.45, -2.1, 0.28]]) jar(b, [x, FLOOR, z], r);
       if (square) {
         // the stove: a clay hood against the back wall, with a pot let into its top
@@ -179,7 +179,7 @@ export const pitHouse: BuildingDef = {
         const C = new Geo();
         for (let i = 0; i < 9; i++) C.lump(Math.cos(i * 0.698) * 0.45, FLOOR + 0.02, Math.sin(i * 0.698) * 0.45, 0.13, 0.12, i);
         C.put(b, P.ishigaki);
-        b.cyl(0.2, 0.04, P.windowLit, { at: [0.05, FLOOR + 0.05, 0.05], segs: 6, jitter: false });
+        b.loose(() => { b.cyl(0.2, 0.04, P.windowLit, { at: [0.05, FLOOR + 0.05, 0.05], segs: 6, jitter: false }); });
         jar(b, [0, FLOOR + 0.07, 0], 0.18, tint(P.haniwa, -0.12));
       }
       b.light([0, FLOOR, square ? -1.6 : 0], 2.2, 0xff9a50);
@@ -204,13 +204,17 @@ export const pitHouse: BuildingDef = {
         G.quad([x - w * 0.5, y + 0.1, z], [x + w * 0.5, y + 0.1, z], [x + w, y - 0.52, z - 0.17], [x - w, y - 0.52, z - 0.17]);
       }
     }
-    RK.put(b, pole);
-    rice[0].put(b, P.paddyStubble);
-    rice[1].put(b, tint(P.paddyStubble, -0.07));
+    b.loose(() => {
+      RK.put(b, pole);
+      rice[0].put(b, P.paddyStubble);
+      rice[1].put(b, tint(P.paddyStubble, -0.07));
+    });
     firewood(b, [s * 2.6, 0, -1.5], 1.5, 0.7, s * 0.4);
     // a wooden mortar and its long pestle, for hulling rice
-    b.lathe([[0.26, 0], [0.16, 0.3], [0.28, 0.62], [0.2, 0.62], [0.05, 0.4]], P.keyaki, { at: [s * 1.2, 0, 9.3], segs: 8 });
-    b.beam([s * 1.2, 0.45, 9.3], [s * 1.65, 1.5, 9.5], 0.07, 0.07, P.hinokiAged);
+    b.loose(() => {
+      b.lathe([[0.26, 0], [0.16, 0.3], [0.28, 0.62], [0.2, 0.62], [0.05, 0.4]], P.keyaki, { at: [s * 1.2, 0, 9.3], segs: 8 });
+      b.beam([s * 1.2, 0.45, 9.3], [s * 1.65, 1.5, 9.5], 0.07, 0.07, P.hinokiAged);
+    });
     jar(b, [s * 2.0, 0, 9.0], 0.24);
     jar(b, [s * 2.45, 0, 9.35], 0.2, tint(P.haniwa, -0.06));
     b.collider(7.4, 7.4, { at: [0, 0, Z] });

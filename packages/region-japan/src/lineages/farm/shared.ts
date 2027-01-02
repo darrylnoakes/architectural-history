@@ -72,80 +72,82 @@ export type FieldState = 'flooded' | 'green' | 'ripe' | 'stubble' | 'barley' | '
  * (puddled mud) or 'weeds' (given up).
  */
 export function paddy(b: Builder, c: [P2, P2, P2, P2], state: FieldState, o: { inset?: number; pitch?: number; cell?: number } = {}): void {
-  // draw the corners in from the banks
-  const k = o.inset ?? 0.2;
-  const mx = (c[0][0] + c[1][0] + c[2][0] + c[3][0]) / 4;
-  const mz = (c[0][1] + c[1][1] + c[2][1] + c[3][1]) / 4;
-  const q = c.map(([x, z]) => [x + Math.sign(mx - x) * k, z + Math.sign(mz - z) * k] as P2);
-  const at = (u: number, v: number): P2 => [
-    (q[0][0] * (1 - u) + q[1][0] * u) * (1 - v) + (q[3][0] * (1 - u) + q[2][0] * u) * v,
-    (q[0][1] * (1 - u) + q[1][1] * u) * (1 - v) + (q[3][1] * (1 - u) + q[2][1] * u) * v,
-  ];
-  const p3 = (u: number, v: number, y: number) => {
-    const [x, z] = at(u, v);
-    return [x, y, z];
-  };
-  const w = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]);
-  const d = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]);
-  const sheet = (y: number, color: number, glass = false) => {
-    const s: number[] = [];
-    quad(s, p3(0, 1, y), p3(1, 1, y), p3(1, 0, y), p3(0, 0, y));
-    soup(b, s, color, { mat: glass ? 'glass' : 'matte' });
-  };
-  const rows = (pitch: number, half: number, y0: number, h: number, color: number) => {
-    const n = Math.max(2, Math.round(d / pitch));
-    const out: number[] = [];
-    for (let i = 0; i < n; i++) {
-      const v = (i + 0.5) / n;
-      const e = half / d;
-      const u0 = 0.15 / w;
-      const u1 = 1 - u0;
-      quad(out, p3(u0, v + e, y0), p3(u1, v + e, y0), p3(u1, v, y0 + h), p3(u0, v, y0 + h));
-      quad(out, p3(u1, v - e, y0), p3(u0, v - e, y0), p3(u0, v, y0 + h), p3(u1, v, y0 + h));
+  return b.lasting(() => {
+    // draw the corners in from the banks
+    const k = o.inset ?? 0.2;
+    const mx = (c[0][0] + c[1][0] + c[2][0] + c[3][0]) / 4;
+    const mz = (c[0][1] + c[1][1] + c[2][1] + c[3][1]) / 4;
+    const q = c.map(([x, z]) => [x + Math.sign(mx - x) * k, z + Math.sign(mz - z) * k] as P2);
+    const at = (u: number, v: number): P2 => [
+      (q[0][0] * (1 - u) + q[1][0] * u) * (1 - v) + (q[3][0] * (1 - u) + q[2][0] * u) * v,
+      (q[0][1] * (1 - u) + q[1][1] * u) * (1 - v) + (q[3][1] * (1 - u) + q[2][1] * u) * v,
+    ];
+    const p3 = (u: number, v: number, y: number) => {
+      const [x, z] = at(u, v);
+      return [x, y, z];
+    };
+    const w = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]);
+    const d = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]);
+    const sheet = (y: number, color: number, glass = false) => {
+      const s: number[] = [];
+      quad(s, p3(0, 1, y), p3(1, 1, y), p3(1, 0, y), p3(0, 0, y));
+      soup(b, s, color, { mat: glass ? 'glass' : 'matte' });
+    };
+    const rows = (pitch: number, half: number, y0: number, h: number, color: number) => {
+      const n = Math.max(2, Math.round(d / pitch));
+      const out: number[] = [];
+      for (let i = 0; i < n; i++) {
+        const v = (i + 0.5) / n;
+        const e = half / d;
+        const u0 = 0.15 / w;
+        const u1 = 1 - u0;
+        quad(out, p3(u0, v + e, y0), p3(u1, v + e, y0), p3(u1, v, y0 + h), p3(u0, v, y0 + h));
+        quad(out, p3(u1, v - e, y0), p3(u0, v - e, y0), p3(u0, v, y0 + h), p3(u1, v, y0 + h));
+      }
+      soup(b, out, color);
+    };
+    if (state === 'flooded') {
+      sheet(0.06, P.paddyWater, true);
+      rows(o.pitch ?? 0.6, 0.07, 0.055, 0.2, tint(P.paddyGreen, 0.03));
+      return;
     }
-    soup(b, out, color);
-  };
-  if (state === 'flooded') {
-    sheet(0.06, P.paddyWater, true);
-    rows(o.pitch ?? 0.6, 0.07, 0.055, 0.2, tint(P.paddyGreen, 0.03));
-    return;
-  }
-  if (state === 'bare') {
-    sheet(0.05, tint(P.mud, -0.03));
-    return;
-  }
-  if (state === 'stubble') {
-    sheet(0.05, mix(P.earth, P.paddyStubble, 0.45));
-    rows(o.pitch ?? 0.5, 0.1, 0.05, 0.12, tint(P.paddyStubble, 0.02));
-    return;
-  }
-  if (state === 'barley') {
-    sheet(0.05, tint(P.soil, 0.06));
-    rows(o.pitch ?? 0.75, 0.24, 0.05, 0.28, tint(P.paddyGreen, -0.04));
-    return;
-  }
-  const h = state === 'weeds' ? 0.45 : 0.55;
-  const color = state === 'green' ? P.paddyGreen : state === 'ripe' ? mix(P.paddyStubble, P.crop, 0.6) : tint(P.grassDry, -0.03);
-  const cell = o.cell ?? 1.3;
-  const nx = Math.max(1, Math.round(w / cell));
-  const nz = Math.max(1, Math.round(d / cell));
-  const jit = state === 'weeds' ? 0.25 : 0.07;
-  const H: number[][] = [];
-  for (let i = 0; i <= nx; i++) {
-    H.push([]);
-    for (let j = 0; j <= nz; j++) H[i].push(i === 0 || j === 0 || i === nx || j === nz ? h * 0.8 : h + b.range(-jit, jit));
-  }
-  const top: number[] = [];
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) quad(top, p3(i / nx, (j + 1) / nz, H[i][j + 1]), p3((i + 1) / nx, (j + 1) / nz, H[i + 1][j + 1]), p3((i + 1) / nx, j / nz, H[i + 1][j]), p3(i / nx, j / nz, H[i][j]));
-  soup(b, top, color);
-  const side: number[] = [];
-  const y0 = 0.02;
-  const e = h * 0.8;
-  quad(side, p3(0, 1, y0), p3(1, 1, y0), p3(1, 1, e), p3(0, 1, e));
-  quad(side, p3(1, 0, y0), p3(0, 0, y0), p3(0, 0, e), p3(1, 0, e));
-  quad(side, p3(0, 0, y0), p3(0, 1, y0), p3(0, 1, e), p3(0, 0, e));
-  quad(side, p3(1, 1, y0), p3(1, 0, y0), p3(1, 0, e), p3(1, 1, e));
-  soup(b, side, tint(color, -0.1));
+    if (state === 'bare') {
+      sheet(0.05, tint(P.mud, -0.03));
+      return;
+    }
+    if (state === 'stubble') {
+      sheet(0.05, mix(P.earth, P.paddyStubble, 0.45));
+      rows(o.pitch ?? 0.5, 0.1, 0.05, 0.12, tint(P.paddyStubble, 0.02));
+      return;
+    }
+    if (state === 'barley') {
+      sheet(0.05, tint(P.soil, 0.06));
+      rows(o.pitch ?? 0.75, 0.24, 0.05, 0.28, tint(P.paddyGreen, -0.04));
+      return;
+    }
+    const h = state === 'weeds' ? 0.45 : 0.55;
+    const color = state === 'green' ? P.paddyGreen : state === 'ripe' ? mix(P.paddyStubble, P.crop, 0.6) : tint(P.grassDry, -0.03);
+    const cell = o.cell ?? 1.3;
+    const nx = Math.max(1, Math.round(w / cell));
+    const nz = Math.max(1, Math.round(d / cell));
+    const jit = state === 'weeds' ? 0.25 : 0.07;
+    const H: number[][] = [];
+    for (let i = 0; i <= nx; i++) {
+      H.push([]);
+      for (let j = 0; j <= nz; j++) H[i].push(i === 0 || j === 0 || i === nx || j === nz ? h * 0.8 : h + b.range(-jit, jit));
+    }
+    const top: number[] = [];
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) quad(top, p3(i / nx, (j + 1) / nz, H[i][j + 1]), p3((i + 1) / nx, (j + 1) / nz, H[i + 1][j + 1]), p3((i + 1) / nx, j / nz, H[i + 1][j]), p3(i / nx, j / nz, H[i][j]));
+    soup(b, top, color);
+    const side: number[] = [];
+    const y0 = 0.02;
+    const e = h * 0.8;
+    quad(side, p3(0, 1, y0), p3(1, 1, y0), p3(1, 1, e), p3(0, 1, e));
+    quad(side, p3(1, 0, y0), p3(0, 0, y0), p3(0, 0, e), p3(1, 0, e));
+    quad(side, p3(0, 0, y0), p3(0, 1, y0), p3(0, 1, e), p3(0, 0, e));
+    quad(side, p3(1, 1, y0), p3(1, 0, y0), p3(1, 0, e), p3(1, 1, e));
+    soup(b, side, tint(color, -0.1));
+  });
 }
 
 /** The colour of the turfed earth banks (aze) between paddies. */
@@ -194,24 +196,26 @@ export function ditch(b: Builder, w: number, d: number, at: P2): void {
 
 /** A vegetable patch: dark raised beds along X, each row with its own crop. */
 export function vegetables(b: Builder, x0: number, x1: number, z0: number, z1: number, o: { pitch?: number } = {}): void {
-  patch(b, x1 - x0, z1 - z0, tint(P.soil, 0.04), [(x0 + x1) / 2, (z0 + z1) / 2]);
-  const n = Math.max(1, Math.round((z1 - z0) / (o.pitch ?? 0.95)));
-  const cols = [tint(P.leaf, -0.02), tint(P.leafDark, 0.05), tint(P.paddyGreen, 0.02), mix(P.leaf, P.grassDry, 0.4)];
-  for (let i = 0; i < n; i++) {
-    const z = z0 + ((i + 0.5) * (z1 - z0)) / n;
-    b.box(x1 - x0 - 0.3, 0.14, 0.5, tint(P.soil, 0.0), { at: [(x0 + x1) / 2, 0, z], jitter: false });
-    // plants: little pyramids along the bed
-    const m = Math.max(2, Math.round((x1 - x0 - 0.5) / 0.55));
-    const out: number[] = [];
-    const h = 0.22 + 0.12 * ((i * 7) % 3);
-    for (let j = 0; j < m; j++) {
-      const x = x0 + 0.4 + (j * (x1 - x0 - 0.8)) / Math.max(1, m - 1);
-      const r = 0.2;
-      const A = [x - r, 0.13, z + r], B = [x + r, 0.13, z + r], C = [x + r, 0.13, z - r], D = [x - r, 0.13, z - r], T = [x, 0.13 + h, z];
-      out.push(...A, ...B, ...T, ...B, ...C, ...T, ...C, ...D, ...T, ...D, ...A, ...T);
+  return b.lasting(() => {
+    patch(b, x1 - x0, z1 - z0, tint(P.soil, 0.04), [(x0 + x1) / 2, (z0 + z1) / 2]);
+    const n = Math.max(1, Math.round((z1 - z0) / (o.pitch ?? 0.95)));
+    const cols = [tint(P.leaf, -0.02), tint(P.leafDark, 0.05), tint(P.paddyGreen, 0.02), mix(P.leaf, P.grassDry, 0.4)];
+    for (let i = 0; i < n; i++) {
+      const z = z0 + ((i + 0.5) * (z1 - z0)) / n;
+      b.box(x1 - x0 - 0.3, 0.14, 0.5, tint(P.soil, 0.0), { at: [(x0 + x1) / 2, 0, z], jitter: false });
+      // plants: little pyramids along the bed
+      const m = Math.max(2, Math.round((x1 - x0 - 0.5) / 0.55));
+      const out: number[] = [];
+      const h = 0.22 + 0.12 * ((i * 7) % 3);
+      for (let j = 0; j < m; j++) {
+        const x = x0 + 0.4 + (j * (x1 - x0 - 0.8)) / Math.max(1, m - 1);
+        const r = 0.2;
+        const A = [x - r, 0.13, z + r], B = [x + r, 0.13, z + r], C = [x + r, 0.13, z - r], D = [x - r, 0.13, z - r], T = [x, 0.13 + h, z];
+        out.push(...A, ...B, ...T, ...B, ...C, ...T, ...C, ...D, ...T, ...D, ...A, ...T);
+      }
+      soup(b, out, cols[i % cols.length]);
     }
-    soup(b, out, cols[i % cols.length]);
-  }
+  });
 }
 
 /**
@@ -219,144 +223,162 @@ export function vegetables(b: Builder, x0: number, x1: number, z0: number, z1: n
  * sheaves parted over it. Along local X, `len` long.
  */
 export function sheafRack(b: Builder, at: Vec3, rotY: number, len: number, o: { tiers?: number; color?: number; empty?: boolean } = {}): void {
-  const tiers = o.tiers ?? 2;
-  const wood = tint(P.bark, 0.08);
-  const col = o.color ?? tint(P.paddyStubble, 0.02);
-  b.group({ at, rotY }, () => {
-    const n = Math.max(1, Math.round(len / 2.2));
-    const top = 0.35 + tiers * 0.72;
-    for (let i = 0; i <= n; i++) b.box(0.09, top + 0.15, 0.09, wood, { at: [-len / 2 + (len * i) / n, 0, 0], jitter: false });
-    for (let t = 0; t < tiers; t++) {
-      const y = 0.35 + (t + 1) * 0.72;
-      b.box(len + 0.4, 0.06, 0.06, wood, { at: [0, y - 0.05, 0], jitter: false });
-      if (o.empty) continue;
-      const m = Math.round((len - 0.2) / 0.3);
-      const out: number[] = [];
-      for (let j = 0; j < m; j++) {
-        const x = -len / 2 + 0.25 + (j * (len - 0.5)) / Math.max(1, m - 1);
-        for (const s of [1, -1]) {
-          const lo = y - 0.62 - 0.05 * ((j * 5) % 3);
-          quad(out, [x - s * 0.17, lo, s * 0.24], [x + s * 0.17, lo, s * 0.24], [x + s * 0.09, y + 0.07, 0], [x - s * 0.09, y + 0.07, 0]);
+  return b.loose(() => {
+    const tiers = o.tiers ?? 2;
+    const wood = tint(P.bark, 0.08);
+    const col = o.color ?? tint(P.paddyStubble, 0.02);
+    b.group({ at, rotY }, () => {
+      const n = Math.max(1, Math.round(len / 2.2));
+      const top = 0.35 + tiers * 0.72;
+      for (let i = 0; i <= n; i++) b.box(0.09, top + 0.15, 0.09, wood, { at: [-len / 2 + (len * i) / n, 0, 0], jitter: false });
+      for (let t = 0; t < tiers; t++) {
+        const y = 0.35 + (t + 1) * 0.72;
+        b.box(len + 0.4, 0.06, 0.06, wood, { at: [0, y - 0.05, 0], jitter: false });
+        if (o.empty) continue;
+        const m = Math.round((len - 0.2) / 0.3);
+        const out: number[] = [];
+        for (let j = 0; j < m; j++) {
+          const x = -len / 2 + 0.25 + (j * (len - 0.5)) / Math.max(1, m - 1);
+          for (const s of [1, -1]) {
+            const lo = y - 0.62 - 0.05 * ((j * 5) % 3);
+            quad(out, [x - s * 0.17, lo, s * 0.24], [x + s * 0.17, lo, s * 0.24], [x + s * 0.09, y + 0.07, 0], [x - s * 0.09, y + 0.07, 0]);
+          }
         }
+        soup(b, out, col);
       }
-      soup(b, out, col);
-    }
+    });
   });
 }
 
 /** Sheaves of rice stood together in the stubble. */
 export function stooks(b: Builder, pts: P2[], color: number = tint(P.paddyStubble, 0.03)): void {
-  for (const [x, z] of pts) {
-    b.cyl(0.3, 0.55, color, { at: [x, 0.04, z], rTop: 0.12, segs: 6 });
-    b.cyl(0.12, 0.35, tint(color, 0.05), { at: [x, 0.55, z], rTop: 0.28, segs: 6 });
-  }
+  return b.loose(() => {
+    for (const [x, z] of pts) {
+      b.cyl(0.3, 0.55, color, { at: [x, 0.04, z], rTop: 0.12, segs: 6 });
+      b.cyl(0.12, 0.35, tint(color, 0.05), { at: [x, 0.55, z], rTop: 0.28, segs: 6 });
+    }
+  });
 }
 
 // ------------------------------------------------------------------ plants, beasts and things
 
 /** A persimmon tree: open, crooked, bare or in thin leaf, hung with orange fruit. About 200 triangles. */
 export function persimmon(b: Builder, h: number, at: Vec3, o: { leaf?: boolean; fruit?: boolean; seed?: number } = {}): void {
-  const bark = tint(P.bark, 0.05);
-  const [x, y, z] = at;
-  const s0 = o.seed ?? 1;
-  const rnd = (i: number) => {
-    const v = Math.sin(i * 12.9898 + s0 * 78.233) * 43758.5453;
-    return v - Math.floor(v);
-  };
-  const fork: Vec3 = [x + 0.15 * h * 0.3, y + h * 0.36, z];
-  b.beam([x, y, z], fork, 0.042 * h, 0.042 * h, bark, { jitter: false });
-  const tips: Vec3[] = [];
-  for (let i = 0; i < 4; i++) {
-    const a = (i / 4) * Math.PI * 2 + rnd(i) * 0.8;
-    const mid: Vec3 = [fork[0] + Math.cos(a) * h * 0.2, y + h * (0.52 + 0.2 * rnd(i + 9)), fork[2] + Math.sin(a) * h * 0.2];
-    b.beam(fork, mid, 0.024 * h, 0.024 * h, bark, { jitter: false });
-    for (const k of [0, 1, 2]) {
-      if (o.leaf && (i * 3 + k) % 2) continue;
-      const a2 = a + [-0.7, 0.75, 2.6][k];
-      const tip: Vec3 = [mid[0] + Math.cos(a2) * h * 0.19, mid[1] + h * (k === 2 ? 0.26 : 0.03 + 0.16 * rnd(i * 3 + k + 20)), mid[2] + Math.sin(a2) * h * 0.19];
-      b.beam(mid, tip, 0.012 * h, 0.012 * h, bark, { jitter: false });
-      tips.push(tip);
-    }
-  }
-  if (o.leaf) tips.forEach((t, i) => { b.blob(h * 0.17, tint(mix(P.leaf, P.leafAutumn, 0.3), rnd(i + 40) * 0.04), { at: t, stretch: [1.2, 0.8, 1.2], detail: 0 }); });
-  if (o.fruit ?? true) {
-    const out: number[] = [];
-    const r = 0.13;
-    tips.forEach((t, i) => {
-      for (let k = 0; k < (o.leaf ? 4 : 2); k++) {
-        // round the skirts of a leafy clump, or strung along a bare twig
-        const a = (k / 4) * Math.PI * 2 + rnd(i * 3 + k + 60) * 1.2;
-        const f = o.leaf ? h * 0.165 : h * 0.03;
-        const cx = t[0] + Math.cos(a) * f;
-        const cy = t[1] - h * (o.leaf ? 0.02 + 0.08 * rnd(i * 3 + k + 90) : 0.02 + 0.05 * k);
-        const cz = t[2] + Math.sin(a) * f;
-        const R: number[][] = [[cx + r, cy, cz], [cx, cy, cz + r], [cx - r, cy, cz], [cx, cy, cz - r]];
-        for (let e = 0; e < 4; e++) {
-          const n = R[(e + 1) % 4];
-          out.push(...n, ...R[e], cx, cy + r * 0.8, cz, ...R[e], ...n, cx, cy - r * 0.8, cz);
-        }
+  return b.lasting(() => {
+    const bark = tint(P.bark, 0.05);
+    const [x, y, z] = at;
+    const s0 = o.seed ?? 1;
+    const rnd = (i: number) => {
+      const v = Math.sin(i * 12.9898 + s0 * 78.233) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    const fork: Vec3 = [x + 0.15 * h * 0.3, y + h * 0.36, z];
+    b.beam([x, y, z], fork, 0.042 * h, 0.042 * h, bark, { jitter: false });
+    const tips: Vec3[] = [];
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + rnd(i) * 0.8;
+      const mid: Vec3 = [fork[0] + Math.cos(a) * h * 0.2, y + h * (0.52 + 0.2 * rnd(i + 9)), fork[2] + Math.sin(a) * h * 0.2];
+      b.beam(fork, mid, 0.024 * h, 0.024 * h, bark, { jitter: false });
+      for (const k of [0, 1, 2]) {
+        if (o.leaf && (i * 3 + k) % 2) continue;
+        const a2 = a + [-0.7, 0.75, 2.6][k];
+        const tip: Vec3 = [mid[0] + Math.cos(a2) * h * 0.19, mid[1] + h * (k === 2 ? 0.26 : 0.03 + 0.16 * rnd(i * 3 + k + 20)), mid[2] + Math.sin(a2) * h * 0.19];
+        b.beam(mid, tip, 0.012 * h, 0.012 * h, bark, { jitter: false });
+        tips.push(tip);
       }
-    });
-    soup(b, out, 0xdf7426);
-  }
+    }
+    if (o.leaf) tips.forEach((t, i) => { b.blob(h * 0.17, tint(mix(P.leaf, P.leafAutumn, 0.3), rnd(i + 40) * 0.04), { at: t, stretch: [1.2, 0.8, 1.2], detail: 0 }); });
+    if (o.fruit ?? true) {
+      const out: number[] = [];
+      const r = 0.13;
+      tips.forEach((t, i) => {
+        for (let k = 0; k < (o.leaf ? 4 : 2); k++) {
+          // round the skirts of a leafy clump, or strung along a bare twig
+          const a = (k / 4) * Math.PI * 2 + rnd(i * 3 + k + 60) * 1.2;
+          const f = o.leaf ? h * 0.165 : h * 0.03;
+          const cx = t[0] + Math.cos(a) * f;
+          const cy = t[1] - h * (o.leaf ? 0.02 + 0.08 * rnd(i * 3 + k + 90) : 0.02 + 0.05 * k);
+          const cz = t[2] + Math.sin(a) * f;
+          const R: number[][] = [[cx + r, cy, cz], [cx, cy, cz + r], [cx - r, cy, cz], [cx, cy, cz - r]];
+          for (let e = 0; e < 4; e++) {
+            const n = R[(e + 1) % 4];
+            out.push(...n, ...R[e], cx, cy + r * 0.8, cz, ...R[e], ...n, cx, cy - r * 0.8, cz);
+          }
+        }
+      });
+      soup(b, out, 0xdf7426);
+    }
+  });
 }
 
 /** A small black ox, facing local +Z: the draught beast of the Omi farm. */
 export function ox(b: Builder, at: Vec3, rotY: number, o: { color?: number } = {}): void {
-  const c = o.color ?? 0x3b322e;
-  b.group({ at, rotY }, () => {
-    b.box(0.62, 0.62, 1.55, c, { at: [0, 0.6, 0] });
-    b.box(0.5, 0.2, 0.5, tint(c, 0.03), { at: [0, 1.14, 0.45] });
-    b.box(0.32, 0.36, 0.4, c, { at: [0, 0.88, 0.92], rot: [0.35, 0, 0] });
-    b.box(0.24, 0.24, 0.24, tint(c, 0.06), { at: [0, 0.76, 1.2] });
-    b.sym((s) => b.beam([s * 0.12, 1.2, 0.98], [s * 0.28, 1.36, 1.06], 0.05, 0.05, 0xb0a58e, { jitter: false }));
-    for (const [x, z] of [[-0.2, -0.6], [0.2, -0.6], [-0.2, 0.55], [0.2, 0.55]]) b.box(0.13, 0.62, 0.13, tint(c, -0.04), { at: [x, 0, z] });
-    b.box(0.05, 0.5, 0.05, c, { at: [0, 0.6, -0.8] });
+  return b.loose(() => {
+    const c = o.color ?? 0x3b322e;
+    b.group({ at, rotY }, () => {
+      b.box(0.62, 0.62, 1.55, c, { at: [0, 0.6, 0] });
+      b.box(0.5, 0.2, 0.5, tint(c, 0.03), { at: [0, 1.14, 0.45] });
+      b.box(0.32, 0.36, 0.4, c, { at: [0, 0.88, 0.92], rot: [0.35, 0, 0] });
+      b.box(0.24, 0.24, 0.24, tint(c, 0.06), { at: [0, 0.76, 1.2] });
+      b.sym((s) => b.beam([s * 0.12, 1.2, 0.98], [s * 0.28, 1.36, 1.06], 0.05, 0.05, 0xb0a58e, { jitter: false }));
+      for (const [x, z] of [[-0.2, -0.6], [0.2, -0.6], [-0.2, 0.55], [0.2, 0.55]]) b.box(0.13, 0.62, 0.13, tint(c, -0.04), { at: [x, 0, z] });
+      b.box(0.05, 0.5, 0.05, c, { at: [0, 0.6, -0.8] });
+    });
   });
 }
 
 /** A hen, facing local +Z. */
 export function fowl(b: Builder, at: Vec3, rotY: number, color = 0xa8743c): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.18, 0.18, 0.28, color, { at: [0, 0.12, 0] });
-    b.box(0.1, 0.12, 0.1, color, { at: [0, 0.28, 0.12] });
-    b.box(0.03, 0.05, 0.05, P.shuNuri, { at: [0, 0.39, 0.12], jitter: false });
-    b.box(0.05, 0.12, 0.05, P.doorYellow, { at: [0, 0, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.18, 0.18, 0.28, color, { at: [0, 0.12, 0] });
+      b.box(0.1, 0.12, 0.1, color, { at: [0, 0.28, 0.12] });
+      b.box(0.03, 0.05, 0.05, P.shuNuri, { at: [0, 0.39, 0.12], jitter: false });
+      b.box(0.05, 0.12, 0.05, P.doorYellow, { at: [0, 0, 0], jitter: false });
+    });
   });
 }
 
 /** Someone at work, in a sedge hat (or bareheaded): for scale and life. */
 export function farmer(b: Builder, at: Vec3, rotY: number, o: { color?: number; hat?: boolean } = {}): void {
-  b.group({ at, rotY }, () => {
-    b.cyl(0.17, 1.2, o.color ?? P.norenIndigo, { rTop: 0.15, segs: 6, jitter: false });
-    b.sphere(0.13, 0xd8b08a, { at: [0, 1.34, 0], segs: 5, jitter: false });
-    if (o.hat ?? true) b.cone(0.33, 0.17, tint(P.reed, 0.06), { at: [0, 1.42, 0], segs: 7 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.cyl(0.17, 1.2, o.color ?? P.norenIndigo, { rTop: 0.15, segs: 6, jitter: false });
+      b.sphere(0.13, 0xd8b08a, { at: [0, 1.34, 0], segs: 5, jitter: false });
+      if (o.hat ?? true) b.cone(0.33, 0.17, tint(P.reed, 0.06), { at: [0, 1.42, 0], segs: 7 });
+    });
   });
 }
 
 /** A stack of rice straw built round a pole. */
 export function strawStack(b: Builder, at: Vec3, r = 0.95, h = 2.5): void {
-  const c = tint(P.paddyStubble, -0.03);
-  b.cyl(r, h * 0.55, c, { at, segs: 8, rTop: r * 1.08 });
-  b.cone(r * 1.14, h * 0.5, tint(c, -0.05), { at: [at[0], at[1] + h * 0.55, at[2]], segs: 8 });
-  b.cyl(0.04, 0.35, P.bark, { at: [at[0], at[1] + h * 1.0, at[2]], segs: 4 });
+  return b.loose(() => {
+    const c = tint(P.paddyStubble, -0.03);
+    b.cyl(r, h * 0.55, c, { at, segs: 8, rTop: r * 1.08 });
+    b.cone(r * 1.14, h * 0.5, tint(c, -0.05), { at: [at[0], at[1] + h * 0.55, at[2]], segs: 8 });
+    b.cyl(0.04, 0.35, P.bark, { at: [at[0], at[1] + h * 1.0, at[2]], segs: 4 });
+  });
 }
 
 /** An earthen or glazed storage jar. */
 export function jar(b: Builder, at: Vec3, r = 0.3, color: number = 0x6a4a36): void {
-  b.lathe([[r * 0.55, 0], [r, r * 0.8], [r * 0.95, r * 1.5], [r * 0.6, r * 1.8], [r * 0.66, r * 2]], color, { at, segs: 8 });
+  return b.loose(() => {
+    b.lathe([[r * 0.55, 0], [r, r * 0.8], [r * 0.95, r * 1.5], [r * 0.6, r * 1.8], [r * 0.66, r * 2]], color, { at, segs: 8 });
+  });
 }
 
 /** A clump of bamboo: thin leaning culms with feathery tops. */
 export function bamboo(b: Builder, at: Vec3, h = 7, n = 4): void {
-  b.group({ at, rotY: b.range(0, 6.28) }, () => {
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + b.range(-0.3, 0.3);
-      const lean = b.range(0.5, 1.1);
-      const hh = h * b.range(0.82, 1.04);
-      b.beam([Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3], [Math.cos(a) * lean, hh * 0.9, Math.sin(a) * lean], 0.07, 0.07, P.bamboo, { jitter: false });
-      b.blob(h * 0.14, tint(P.leaf, 0.04), { at: [Math.cos(a) * lean * 1.05, hh * 0.78, Math.sin(a) * lean * 1.05], stretch: [0.8, 1.7, 0.8], detail: 0 });
-    }
+  return b.lasting(() => {
+    b.group({ at, rotY: b.range(0, 6.28) }, () => {
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + b.range(-0.3, 0.3);
+        const lean = b.range(0.5, 1.1);
+        const hh = h * b.range(0.82, 1.04);
+        b.beam([Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3], [Math.cos(a) * lean, hh * 0.9, Math.sin(a) * lean], 0.07, 0.07, P.bamboo, { jitter: false });
+        b.blob(h * 0.14, tint(P.leaf, 0.04), { at: [Math.cos(a) * lean * 1.05, hh * 0.78, Math.sin(a) * lean * 1.05], stretch: [0.8, 1.7, 0.8], detail: 0 });
+      }
+    });
   });
 }
 
@@ -385,9 +407,11 @@ export function brushFence(b: Builder, p0: P2, p1: P2, h = 1.15, color: number =
 
 /** A clipped hedge from p0 to p1. */
 export function hedge(b: Builder, p0: P2, p1: P2, h = 1.2, t = 0.7, color: number = P.hedge): void {
-  const dx = p1[0] - p0[0];
-  const dz = p1[1] - p0[1];
-  b.box(Math.hypot(dx, dz), h, t, color, { at: [(p0[0] + p1[0]) / 2, 0, (p0[1] + p1[1]) / 2], rotY: Math.atan2(-dz, dx) });
+  return b.lasting(() => {
+    const dx = p1[0] - p0[0];
+    const dz = p1[1] - p0[1];
+    b.box(Math.hypot(dx, dz), h, t, color, { at: [(p0[0] + p1[0]) / 2, 0, (p0[1] + p1[1]) / 2], rotY: Math.atan2(-dz, dx) });
+  });
 }
 
 /** A square well curb with its bucket, and if `roof` a little roof on four posts (or two). */
@@ -461,16 +485,18 @@ export function kura(b: Builder, w: number, d: number, h: number, at: Vec3, rotY
 
 /** A walk-behind power tiller (koun-ki), its handles toward local -Z. */
 export function powerTiller(b: Builder, at: Vec3, rotY: number, color: number = P.vendingRed): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    b.box(0.42, 0.42, 0.75, color, { at: [0, 0.5, 0.35], jitter: false });
-    b.box(0.34, 0.26, 0.4, P.cladGrey, { at: [0, 0.35, 0.8], jitter: false });
-    b.cyl(0.05, 0.4, P.black, { at: [0.14, 0.9, 0.45], segs: 5 });
-    b.sym((s) => {
-      b.log(0.3, 0.16, tyre, { at: [s * 0.36, 0, 0], segs: 9 });
-      b.beam([s * 0.12, 0.7, 0], [s * 0.3, 0.98, -1.15], 0.05, 0.05, P.steel, { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      b.box(0.42, 0.42, 0.75, color, { at: [0, 0.5, 0.35], jitter: false });
+      b.box(0.34, 0.26, 0.4, P.cladGrey, { at: [0, 0.35, 0.8], jitter: false });
+      b.cyl(0.05, 0.4, P.black, { at: [0.14, 0.9, 0.45], segs: 5 });
+      b.sym((s) => {
+        b.log(0.3, 0.16, tyre, { at: [s * 0.36, 0, 0], segs: 9 });
+        b.beam([s * 0.12, 0.7, 0], [s * 0.3, 0.98, -1.15], 0.05, 0.05, P.steel, { jitter: false });
+      });
+      b.box(0.7, 0.32, 0.45, P.cladGrey, { at: [0, 0.12, -0.5], jitter: false });
     });
-    b.box(0.7, 0.32, 0.45, P.cladGrey, { at: [0, 0.12, -0.5], jitter: false });
   });
 }
 
@@ -667,19 +693,19 @@ function interior(b: Builder, xs: number[], beast: boolean): void {
     b.box(2.6, 0.7, 0.85, tint(P.tsuchikabe, -0.04));
     for (const x of [-0.85, 0, 0.85]) {
       b.panel(0.36, 0.34, P.black, { at: [x, 0.05, 0.43], facing: '+z', shape: 'round', depth: 0.02 });
-      b.cyl(0.3, 0.22, P.iron, { at: [x, 0.68, 0], segs: 8 });
-      b.cyl(0.34, 0.06, P.hinokiAged, { at: [x, 0.9, 0], segs: 8 });
+      b.loose(() => { b.cyl(0.3, 0.22, P.iron, { at: [x, 0.68, 0], segs: 8 }); });
+      b.loose(() => { b.cyl(0.34, 0.06, P.hinokiAged, { at: [x, 0.9, 0], segs: 8 }); });
     }
     b.panel(0.3, 0.2, P.windowLit, { at: [0, 0.06, 0.45], facing: '+z', depth: 0.02 });
   });
   jar(b, [-7.6, 0.04, -3.4], 0.36);
   jar(b, [-6.8, 0.04, -3.5], 0.3);
-  b.cyl(0.26, 0.55, P.keyaki, { at: [-3.2, 0.04, -0.9], rTop: 0.32, segs: 8 }); // the mortar for pounding rice
+  b.loose(() => { b.cyl(0.26, 0.55, P.keyaki, { at: [-3.2, 0.04, -0.9], rTop: 0.32, segs: 8 }); }); // the mortar for pounding rice
   b.box(4.2, 0.09, 0.09, P.sugiBoard, { at: [-6.3, 1.1, 0.4], jitter: false });
   b.box(4.2, 0.09, 0.09, P.sugiBoard, { at: [-6.3, 0.6, 0.4], jitter: false });
   b.box(0.09, 0.09, 3.7, P.sugiBoard, { at: [-4.25, 1.1, 2.3], jitter: false });
   b.box(0.14, 1.5, 0.14, black, { at: [-4.25, 0, 0.4], jitter: false });
-  patch(b, 3.9, 3.4, tint(P.paddyStubble, -0.06), [-6.3, 2.35], 0.1);
+  b.loose(() => { patch(b, 3.9, 3.4, tint(P.paddyStubble, -0.06), [-6.3, 2.35], 0.1); });
   if (beast) ox(b, [-6.3, 0.08, 2.2], 1.2);
 
   // ---- four rooms in a square: two floored with boards beside the kitchen, two with mats beyond
@@ -705,8 +731,8 @@ function interior(b: Builder, xs: number[], beast: boolean): void {
   b.box(1.0, 0.03, 1.0, P.oakDark, { at: [0.5, floor, -2.1], jitter: false });
   b.box(0.78, 0.04, 0.78, tint(P.granite, 0.05), { at: [0.5, floor, -2.1], jitter: false });
   b.box(0.2, 0.06, 0.2, P.windowLit, { at: [0.5, floor + 0.03, -2.1], jitter: false });
-  b.box(0.05, 2.2, 0.05, P.bamboo, { at: [0.5, floor + 0.45, -2.1], jitter: false });
-  b.sphere(0.17, P.iron, { at: [0.5, floor + 0.42, -2.1], segs: 6 });
+  b.loose(() => { b.box(0.05, 2.2, 0.05, P.bamboo, { at: [0.5, floor + 0.45, -2.1], jitter: false }); });
+  b.loose(() => { b.sphere(0.17, P.iron, { at: [0.5, floor + 0.42, -2.1], segs: 6 }); });
   // sliding partitions between the rooms, some pushed back
   const door = (x0: number, x1: number, z: number, alongX: boolean, c: number) =>
     alongX ? b.box(x1 - x0, 1.8, 0.05, c, { at: [(x0 + x1) / 2, floor, z], jitter: false }) : b.box(0.05, 1.8, x1 - x0, c, { at: [z, floor, (x0 + x1) / 2], jitter: false });
@@ -717,9 +743,11 @@ function interior(b: Builder, xs: number[], beast: boolean): void {
   door(2.1, 4.1, 3.15, false, paper);
   for (const [x, z, ax] of [[(doma + X) / 2, 0, true], [3.15, 0, false]] as [number, number, boolean][]) b.box(ax ? X - doma : 0.12, 0.12, ax ? 0.12 : D, black, { at: [x, floor + 1.8, z], jitter: false });
   // the household altar (butsudan) in the back of the mat parlour, black and gold
-  b.box(1.1, 1.65, 0.5, P.lacquerBlack, { at: [7.0, floor, 0.32], jitter: false });
-  b.panel(0.85, 1.15, P.gold, { at: [7.0, floor + 0.4, 0.57], facing: '+z', depth: 0.02 });
-  b.panel(0.25, 0.6, P.lacquerBlack, { at: [7.0, floor + 0.55, 0.59], facing: '+z', depth: 0.02 });
+  b.loose(() => {
+    b.box(1.1, 1.65, 0.5, P.lacquerBlack, { at: [7.0, floor, 0.32], jitter: false });
+    b.panel(0.85, 1.15, P.gold, { at: [7.0, floor + 0.4, 0.57], facing: '+z', depth: 0.02 });
+    b.panel(0.25, 0.6, P.lacquerBlack, { at: [7.0, floor + 0.55, 0.59], facing: '+z', depth: 0.02 });
+  });
 }
 
 // ------------------------------------------------------------------ the rest of the same farm

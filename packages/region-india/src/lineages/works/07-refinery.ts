@@ -162,8 +162,10 @@ export const refinery: BuildingDef = {
     track(b, -58, 58, -38, 1.68, 3);
     boxes(b, linspace(8, -24, 18).map((x) => [x, 0, -35.2, 0.35, 6.4, 0.35] as Bx), steel); b.box(46, 0.35, 2.4, steel, { at: [-3, 4.4, -35.2] });
     b.beam([-3, 6.5, -34.0], [-3, 6.9, -40.6], 47, 0.15, P.giSheet);
-    boxes(b, linspace(6, -24, 14).map((x) => [x, 1.0, -38, 8.2, 0.4, 2.0] as Bx), P.oakDark);
-    { const W = new Bag(); for (const x of linspace(6, -24, 14)) hcyl(W, x, 1.4, -38, 1.35, 8); W.put(b, P.sintexBlack); }
+    b.loose(() => {
+      boxes(b, linspace(6, -24, 14).map((x) => [x, 1.0, -38, 8.2, 0.4, 2.0] as Bx), P.oakDark);
+      { const W = new Bag(); for (const x of linspace(6, -24, 14)) hcyl(W, x, 1.4, -38, 1.35, 8); W.put(b, P.sintexBlack); }
+    });
 
     // ---- control room, offices, gate and wall with watch posts
     const off = P.limewash;
@@ -193,7 +195,7 @@ export const refinery: BuildingDef = {
     let n = 0;
     for (const x of linspace(17, -61.5, 61.5)) { put(x, -46.8, n++); if (Math.abs(x - 4) > 7) put(x, 47, n++); }
     for (const z of linspace(12, -40, 40)) { put(-61.6, z, n++); put(61.6, z, n++); }
-    TR.put(b, P.bark, { jitter: false }); CR.put(b, P.leafDark, { jitter: false }); CR2.put(b, P.leaf, { jitter: false });
+    b.lasting(() => { TR.put(b, P.bark, { jitter: false }); CR.put(b, P.leafDark, { jitter: false }); CR2.put(b, P.leaf, { jitter: false }); });
 
     // ================= 1999 and 2000: diesel desulphurisation and the hydrocracker
     if (later) {

@@ -122,7 +122,7 @@ export const naqadaHut: BuildingDef = {
     reeds(b, w, 1.25, 'break');
     for (const i of [0, 6, 12, 18]) b.cyl(0.05, 1.5, P.bark, { at: [w[i][0], 0, w[i][1]], segs: 4, ...Q });
     fire(b, [wx, 0.01, wz], 0.32);
-    floors(b, [[wx - 1.2, wx - 0.3, wz + 0.25, wz + 1.0]], 0.04, P.reedMat);
+    b.loose(() => floors(b, [[wx - 1.2, wx - 0.3, wz + 0.25, wz + 1.0]], 0.04, P.reedMat));
     // jars: the black-topped red ware of the time, one let into the ground
     const red = 0x9c4b36;
     jar(b, [wx + s * 0.8, 0, wz - 0.75], 0.2, red);

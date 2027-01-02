@@ -15,23 +15,25 @@ const VD = 2.6; // veranda depth
 
 /** A horse-drawn hotel omnibus: a long box body with side windows and a roof rail for luggage, facing local +Z. */
 function omnibus(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.75, 1.7, 3.6, color, { at: [0, 0.9, -0.3] });
-    b.box(1.85, 0.1, 3.8, tint(color, -0.15), { at: [0, 2.6, -0.3] });
-    b.sym((s) => {
-      for (const z of spread(4, -1.9, 1.3)) b.panel(0.65, 0.6, P.windowDark, { at: [s * 0.875, 1.75, z], facing: s > 0 ? '+x' : '-x' });
-      b.panel(3.4, 0.12, P.gold, { at: [s * 0.875, 1.5, -0.3], facing: s > 0 ? '+x' : '-x', depth: 0.03 });
-      railing(b, [s * 0.85, 2.7, -2.0], [s * 0.85, 2.7, 1.4], 0.25, P.iron, 0.6, 0.03);
-      wheel(b, [s * 0.95, 0, -1.4], 0.62, P.doorRed, 8);
-      wheel(b, [s * 0.95, 0, 1.0], 0.48, P.doorRed, 8);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.75, 1.7, 3.6, color, { at: [0, 0.9, -0.3] });
+      b.box(1.85, 0.1, 3.8, tint(color, -0.15), { at: [0, 2.6, -0.3] });
+      b.sym((s) => {
+        for (const z of spread(4, -1.9, 1.3)) b.panel(0.65, 0.6, P.windowDark, { at: [s * 0.875, 1.75, z], facing: s > 0 ? '+x' : '-x' });
+        b.panel(3.4, 0.12, P.gold, { at: [s * 0.875, 1.5, -0.3], facing: s > 0 ? '+x' : '-x', depth: 0.03 });
+        railing(b, [s * 0.85, 2.7, -2.0], [s * 0.85, 2.7, 1.4], 0.25, P.iron, 0.6, 0.03);
+        wheel(b, [s * 0.95, 0, -1.4], 0.62, P.doorRed, 8);
+        wheel(b, [s * 0.95, 0, 1.0], 0.48, P.doorRed, 8);
+      });
+      b.panel(1.0, 1.4, P.windowDark, { at: [0, 0.9, -2.1], facing: '-z' }); // the door at the back
+      b.box(0.6, 0.1, 0.4, P.iron, { at: [0, 0.4, -2.3] });
+      b.box(1.5, 0.12, 0.8, tint(color, -0.15), { at: [0, 1.9, 1.75] }); // the driver's box
+      b.box(1.3, 0.5, 0.1, tint(color, -0.15), { at: [0, 1.95, 2.15] });
+      b.box(0.1, 0.1, 2.8, P.oakDark, { at: [0, 0.6, 2.9] });
+      horse(b, [-0.45, 0, 3.4], 0, 0x3d2c22);
+      horse(b, [0.45, 0, 3.4], 0, 0x6b4a32);
     });
-    b.panel(1.0, 1.4, P.windowDark, { at: [0, 0.9, -2.1], facing: '-z' }); // the door at the back
-    b.box(0.6, 0.1, 0.4, P.iron, { at: [0, 0.4, -2.3] });
-    b.box(1.5, 0.12, 0.8, tint(color, -0.15), { at: [0, 1.9, 1.75] }); // the driver's box
-    b.box(1.3, 0.5, 0.1, tint(color, -0.15), { at: [0, 1.95, 2.15] });
-    b.box(0.1, 0.1, 2.8, P.oakDark, { at: [0, 0.6, 2.9] });
-    horse(b, [-0.45, 0, 3.4], 0, 0x3d2c22);
-    horse(b, [0.45, 0, 3.4], 0, 0x6b4a32);
   });
 }
 

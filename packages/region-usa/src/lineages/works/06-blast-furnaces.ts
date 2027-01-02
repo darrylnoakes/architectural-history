@@ -260,31 +260,37 @@ export function steelWorks(b: Builder, o: SteelWorksOpts = {}): void {
 
 /** A hot-metal ladle car: a steel bowl on a four-wheeled frame. */
 function ladleCar(b: Builder, x: number, z: number, full: boolean) {
-  const q = { jitter: false as const };
-  b.box(5.0, 0.6, 2.4, P.castIron, { at: [x, 0.7, z], ...q });
-  for (const dx of [-1.6, 1.6]) b.sym((s) => b.log(0.42, 0.2, P.timberBlack, { at: [x + dx, 0.2, z + s * 0.75], axis: 'x', segs: 8, ...q }));
-  b.cyl(1.4, 2.0, P.iron, { at: [x, 1.3, z], rTop: 1.8, segs: 10, ...q });
-  if (full) b.cyl(1.7, 0.1, 0xe0702c, { at: [x, 3.2, z], segs: 10, ...q });
+  return b.loose(() => {
+    const q = { jitter: false as const };
+    b.box(5.0, 0.6, 2.4, P.castIron, { at: [x, 0.7, z], ...q });
+    for (const dx of [-1.6, 1.6]) b.sym((s) => b.log(0.42, 0.2, P.timberBlack, { at: [x + dx, 0.2, z + s * 0.75], axis: 'x', segs: 8, ...q }));
+    b.cyl(1.4, 2.0, P.iron, { at: [x, 1.3, z], rTop: 1.8, segs: 10, ...q });
+    if (full) b.cyl(1.7, 0.1, 0xe0702c, { at: [x, 3.2, z], segs: 10, ...q });
+  });
 }
 
 /** A small hopper car of ore on the trestle. */
 function oreCar(b: Builder, x: number, y: number, z: number) {
-  const q = { jitter: false as const };
-  b.extrude([[-2.2, 0], [2.2, 0], [2.6, 1.4], [-2.6, 1.4]], 2.2, P.castIron, { at: [x, y + 0.5, z], ...q });
-  b.box(4.6, 0.4, 1.8, 0x7a4a32, { at: [x, y + 1.7, z], ...q });
-  b.sym((s) => b.log(0.32, 0.2, P.timberBlack, { at: [x + s * 1.6, y, z], axis: 'z', segs: 6, ...q }));
+  return b.loose(() => {
+    const q = { jitter: false as const };
+    b.extrude([[-2.2, 0], [2.2, 0], [2.6, 1.4], [-2.6, 1.4]], 2.2, P.castIron, { at: [x, y + 0.5, z], ...q });
+    b.box(4.6, 0.4, 1.8, 0x7a4a32, { at: [x, y + 1.7, z], ...q });
+    b.sym((s) => b.log(0.32, 0.2, P.timberBlack, { at: [x + s * 1.6, y, z], axis: 'z', segs: 6, ...q }));
+  });
 }
 
 /** A saddle-tank locomotive for the hot-metal cars. */
 function locomotive(b: Builder, x: number, z: number) {
-  const q = { jitter: false as const };
-  b.group({ at: [x, 0.3, z] }, () => {
-    b.box(6.0, 0.6, 2.4, P.castIron, { at: [0, 0.5, 0], ...q });
-    b.log(0.9, 3.4, P.iron, { at: [0.8, 1.1, 0], segs: 10, ...q });
-    b.box(2.0, 2.6, 2.4, P.iron, { at: [-1.8, 1.1, 0], ...q });
-    b.box(2.3, 0.15, 2.6, P.timberBlack, { at: [-1.8, 3.7, 0], ...q });
-    b.cyl(0.25, 1.1, P.timberBlack, { at: [2.0, 2.6, 0], segs: 6, ...q });
-    for (const xx of [-1.6, 0.4, 2.0]) b.sym((s) => b.log(0.5, 0.15, P.timberBlack, { at: [xx, -0.3, s * 0.75], axis: 'x', segs: 8, ...q }));
+  return b.loose(() => {
+    const q = { jitter: false as const };
+    b.group({ at: [x, 0.3, z] }, () => {
+      b.box(6.0, 0.6, 2.4, P.castIron, { at: [0, 0.5, 0], ...q });
+      b.log(0.9, 3.4, P.iron, { at: [0.8, 1.1, 0], segs: 10, ...q });
+      b.box(2.0, 2.6, 2.4, P.iron, { at: [-1.8, 1.1, 0], ...q });
+      b.box(2.3, 0.15, 2.6, P.timberBlack, { at: [-1.8, 3.7, 0], ...q });
+      b.cyl(0.25, 1.1, P.timberBlack, { at: [2.0, 2.6, 0], segs: 6, ...q });
+      for (const xx of [-1.6, 0.4, 2.0]) b.sym((s) => b.log(0.5, 0.15, P.timberBlack, { at: [xx, -0.3, s * 0.75], axis: 'x', segs: 8, ...q }));
+    });
   });
 }
 

@@ -117,7 +117,9 @@ export const diner: BuildingDef = {
     b.box(0.6, 1.8, 0.6, P.steel, { at: [kx + 2.5, 3.2, kz - 0.8] });
     b.cone(0.5, 0.35, P.steel, { at: [kx + 2.5, 5.0, kz - 0.8], segs: 4 });
     b.box(0.8, 1.6, 0.8, P.brickRed, { at: [KX0 + 1.0, 3.2, kz] });
-    for (const x of [KX0 + 4.5, KX0 + 5.3]) b.cyl(0.32, 1.0, P.cladGreen, { at: [x, 0.03, KZ0 - 0.5], segs: 8 });
+    b.loose(() => {
+      for (const x of [KX0 + 4.5, KX0 + 5.3]) b.cyl(0.32, 1.0, P.cladGreen, { at: [x, 0.03, KZ0 - 0.5], segs: 8 });
+    });
 
     // ---------------- the roof sign: a long enamel board in a neon frame, with a star at each end
     const SY = EV + 1.0;

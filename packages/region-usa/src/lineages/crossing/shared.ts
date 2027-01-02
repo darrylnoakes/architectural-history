@@ -136,7 +136,9 @@ export function cutwaterPier(b: Builder, o: { z: number; len: number; thick: num
 
 /** Reeds in a clump at the water's edge. */
 export function reeds(b: Builder, x: number, z: number, color: number, n = 5): void {
-  for (let k = 0; k < n; k++) {
-    b.cone(0.05, b.range(0.9, 1.5), color, { at: [x + b.range(-0.5, 0.5), 0, z + b.range(-0.3, 0.3)], segs: 3 });
-  }
+  return b.lasting(() => {
+    for (let k = 0; k < n; k++) {
+      b.cone(0.05, b.range(0.9, 1.5), color, { at: [x + b.range(-0.5, 0.5), 0, z + b.range(-0.3, 0.3)], segs: 3 });
+    }
+  });
 }

@@ -176,18 +176,22 @@ export const mountainCastle: BuildingDef = {
     plankWall(b, crest, y3, 1.7, plank);
     lineCollider(b, crest);
     // banners along the front in one plain device
-    for (const x of [-18, -12, 14, 19.5]) {
-      b.box(0.08, 4.6, 0.08, P.bamboo, { at: [x, y2, -0.2] });
-      b.box(0.5, 2.7, 0.03, P.norenIndigo, { at: [x + 0.3, y2 + 1.8, -0.2], jitter: false });
-      b.box(0.3, 0.3, 0.05, P.shikkui, { at: [x + 0.3, y2 + 3.6, -0.2], jitter: false });
-    }
+    b.loose(() => {
+      for (const x of [-18, -12, 14, 19.5]) {
+        b.box(0.08, 4.6, 0.08, P.bamboo, { at: [x, y2, -0.2] });
+        b.box(0.5, 2.7, 0.03, P.norenIndigo, { at: [x + 0.3, y2 + 1.8, -0.2], jitter: false });
+        b.box(0.3, 0.3, 0.05, P.shikkui, { at: [x + 0.3, y2 + 3.6, -0.2], jitter: false });
+      }
+    });
     // fire baskets by the two gates
-    for (const [x, y, z] of [[OX + 4.2, y1, 28.0], [MX + 3.6, y2, -0.8]]) {
-      b.cyl(0.07, 1.2, timber, { at: [x, y, z], segs: 5 });
-      b.cyl(0.2, 0.3, P.iron, { at: [x, y + 1.15, z], rTop: 0.33, segs: 6 });
-      b.cone(0.22, 0.4, P.windowLit, { at: [x, y + 1.4, z], segs: 5, jitter: false });
-      b.light([x, y, z], 4, 0xffa850);
-    }
+    b.loose(() => {
+      for (const [x, y, z] of [[OX + 4.2, y1, 28.0], [MX + 3.6, y2, -0.8]]) {
+        b.cyl(0.07, 1.2, timber, { at: [x, y, z], segs: 5 });
+        b.cyl(0.2, 0.3, P.iron, { at: [x, y + 1.15, z], rTop: 0.33, segs: 6 });
+        b.cone(0.22, 0.4, P.windowLit, { at: [x, y + 1.4, z], segs: 5, jitter: false });
+        b.light([x, y, z], 4, 0xffa850);
+      }
+    });
     for (const [x, z] of [[-38.5, -24], [38.5, -16], [36, -34], [-35, -38]]) b.tree(7, { kind: 'pine', at: [x, 0, z] });
     // last, because it changes: the front wall of the outer bailey, bare planks and later daubed with clay
     const daub = b.since(1560) ? tint(P.tsuchikabe, 0.03) : undefined;

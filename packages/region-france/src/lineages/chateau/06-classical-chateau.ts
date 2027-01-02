@@ -42,14 +42,18 @@ function railing(b: Builder, p: Pt, q: Pt, h: number) {
 
 /** A clipped yew: a cone of dark green. */
 function yew(b: Builder, x: number, z: number, h = 2.4) {
-  b.cone(0.6, h, P.leafDark, { at: [x, 0, z], segs: 6 });
+  return b.lasting(() => {
+    b.cone(0.6, h, P.leafDark, { at: [x, 0, z], segs: 6 });
+  });
 }
 
 /** A scroll of box hedge in the broderie: an arc of short hedge pieces. */
 function scroll(b: Builder, cx: number, cz: number, r: number, a0: number, a1: number, n = 6) {
-  const pts: Pt[] = [];
-  for (let i = 0; i <= n; i++) pts.push(pol(cx, cz, r, a0 + ((a1 - a0) * i) / n));
-  for (let i = 0; i < n; i++) wallSeg(b, pts[i], pts[i + 1], 0, 0.32, 0.3, P.hedge, 0.12);
+  return b.lasting(() => {
+    const pts: Pt[] = [];
+    for (let i = 0; i <= n; i++) pts.push(pol(cx, cz, r, a0 + ((a1 - a0) * i) / n));
+    for (let i = 0; i < n; i++) wallSeg(b, pts[i], pts[i + 1], 0, 0.32, 0.3, P.hedge, 0.12);
+  });
 }
 
 function build(b: Builder) {
@@ -193,31 +197,35 @@ function build(b: Builder) {
     const cx = s * 8.5;
     const cz = gz0 - 3.0;
     b.box(11, 0.05, 5, red, { at: [cx, 0, cz], jitter: false });
-    for (const [w, d, dx, dz] of [[11, 0.3, 0, 2.5], [11, 0.3, 0, -2.5], [0.3, 5, 5.5, 0], [0.3, 5, -5.5, 0]] as const) {
-      b.box(w, 0.32, d, P.hedge, { at: [cx + dx, 0, cz + dz], jitter: false });
-    }
+    b.lasting(() => {
+      for (const [w, d, dx, dz] of [[11, 0.3, 0, 2.5], [11, 0.3, 0, -2.5], [0.3, 5, 5.5, 0], [0.3, 5, -5.5, 0]] as const) {
+        b.box(w, 0.32, d, P.hedge, { at: [cx + dx, 0, cz + dz], jitter: false });
+      }
+    });
     // embroidery of box: mirrored scrolls round a central palmette
     for (const m of [-1, 1]) {
       scroll(b, cx + m * 2.6, cz, 1.5, m > 0 ? -Math.PI * 0.2 : Math.PI * 0.2, m > 0 ? Math.PI * 1.2 : -Math.PI * 1.2);
       scroll(b, cx + m * 4.1, cz + 1.2, 0.65, 0, m * Math.PI * 1.5, 4);
       scroll(b, cx + m * 4.1, cz - 1.2, 0.65, Math.PI, Math.PI + m * Math.PI * 1.5, 4);
     }
-    b.box(0.3, 0.32, 3.2, P.hedge, { at: [cx, 0, cz], jitter: false });
+    b.lasting(() => { b.box(0.3, 0.32, 3.2, P.hedge, { at: [cx, 0, cz], jitter: false }); });
     // clipped yews along the borders
     for (const x of [-5.5, -1.8, 1.8, 5.5]) {
       yew(b, cx + x, cz + 3.1);
       yew(b, cx + x, cz - 3.1, 2.1);
     }
     // groves (bosquets) of clipped trees at the sides
-    b.box(3.6, 3.4, 7, P.hedge, { at: [s * 19.2, 0, gz0 - 4] });
-    for (const z of [gz0 - 1.5, gz0 - 4, gz0 - 6.5]) b.blob(1.7, P.leafDark, { at: [s * 19.2, 4.2, z], stretch: [1, 0.8, 1], detail: 0 });
+    b.lasting(() => {
+      b.box(3.6, 3.4, 7, P.hedge, { at: [s * 19.2, 0, gz0 - 4] });
+      for (const z of [gz0 - 1.5, gz0 - 4, gz0 - 6.5]) b.blob(1.7, P.leafDark, { at: [s * 19.2, 4.2, z], stretch: [1, 0.8, 1], detail: 0 });
+    });
     b.collider(3.6, 7, { at: [s * 19.2, 0, gz0 - 4] });
   });
   // the round basin with its jet on the axis
   const bz = gz0 - 7.2;
   b.cyl(1.9, 0.45, TRIM, { at: [0, 0, bz], segs: 16 });
   b.cyl(1.65, 0.05, P.water, { at: [0, 0.42, bz], segs: 16, mat: 'glass' });
-  b.cyl(0.1, 3.2, mix(P.white, P.water, 0.3), { at: [0, 0.45, bz], segs: 6, rTop: 0.03, mat: 'glass' });
+  b.loose(() => { b.cyl(0.1, 3.2, mix(P.white, P.water, 0.3), { at: [0, 0.45, bz], segs: 6, rTop: 0.03, mat: 'glass' }); });
   b.collider(3.8, 3.8, { at: [0, 0, bz] });
   // the canal across the bottom of the garden, as at Vaux
   const cz0 = -21.2;

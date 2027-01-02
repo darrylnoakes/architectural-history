@@ -65,19 +65,23 @@ export const earthWall: BuildingDef = {
       segs: 3,
     });
     // a ladder up from the town side of the platform
-    b.group({ at: [ROAD_X - 4.2, 0, t.z0 - 2.6] }, () => {
-      b.sym((s) => b.beam([s * 0.3, 0, -0.4], [s * 0.3, H + 0.3, 2.4], 0.1, 0.12, timber));
-      for (let i = 1; i < 16; i++) {
-        const f = i / 16;
-        b.box(0.7, 0.07, 0.07, timber, { at: [0, f * (H + 0.3), -0.4 + f * 2.8], jitter: false });
-      }
+    b.loose(() => {
+      b.group({ at: [ROAD_X - 4.2, 0, t.z0 - 2.6] }, () => {
+        b.sym((s) => b.beam([s * 0.3, 0, -0.4], [s * 0.3, H + 0.3, 2.4], 0.1, 0.12, timber));
+        for (let i = 1; i < 16; i++) {
+          const f = i / 16;
+          b.box(0.7, 0.07, 0.07, timber, { at: [0, f * (H + 0.3), -0.4 + f * 2.8], jitter: false });
+        }
+      });
     });
 
     // the water gate's grid, lowered for the night
     waterGrid(b, timber, 0);
     // a dugout tied up inside the gate
-    b.group({ at: [CANAL.x - 2, CANAL.water - 0.3, -9.5] }, () => {
-      b.extrude([[-3.2, 0.5], [-2.6, 0], [2.6, 0], [3.2, 0.5]], 0.9, tint(P.oak, -0.05), { rotY: Math.PI / 2 });
+    b.loose(() => {
+      b.group({ at: [CANAL.x - 2, CANAL.water - 0.3, -9.5] }, () => {
+        b.extrude([[-3.2, 0.5], [-2.6, 0], [2.6, 0], [3.2, 0.5]], 0.9, tint(P.oak, -0.05), { rotY: Math.PI / 2 });
+      });
     });
     sampan(b, CANAL.x + 1.8, 9.5, 6.5, tint(P.tungOilWood, -0.05), false);
     void EW;

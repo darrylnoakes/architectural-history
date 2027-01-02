@@ -7,12 +7,14 @@ export * from './japanese';
 export * from './indian';
 export * from './egyptian';
 export * from './levantine';
+export * from './greek';
 export * from './noise';
 export * from './props';
 export * from './japanese-props';
 export * from './indian-props';
 export * from './egyptian-props';
 export * from './levantine-props';
+export * from './greek-props';
 export * from './circuit';
 export * from './cut';
 export * from './river';
@@ -21,8 +23,10 @@ export * from './landscape';
 export * from './waterside';
 export * from './night';
 export * from './roadworks';
+export * from './ruin';
 
 import { Builder, type Built } from './builder';
+import { makeRuin, type RuinOpts } from './ruin';
 import type { BuildingDef } from './types';
 
 /** The year of the latest of a building's revisions made by `year`, or -Infinity if it is still as built. */
@@ -50,4 +54,19 @@ export function construct(def: BuildingDef, seed = 1, variant = 0, cutaway = tru
   };
   const { built, thinned } = make(ruin);
   return thinned && cutaway && built.hasCutaway ? make(true).built : built;
+}
+
+/**
+ * The ruin of a building: what is left of it `years` after it was abandoned (see `ruin.ts`). `year`
+ * is when that was, so that it is wrecked with the revisions it had by then.
+ */
+export function constructRuin(def: BuildingDef, seed = 1, variant = 0, year = -Infinity, opts: Omit<RuinOpts, 'materials' | 'seed'> = {}): Built {
+  const b = new Builder(seed, variant, false, revisionYear(def, year));
+  b.whole = true; // (what was hidden shows when the walls are broken)
+  def.build(b);
+  const plan = b.ruinPlan();
+  const whole = b.finish();
+  const ruin = makeRuin(plan, whole, { ...opts, materials: def.materials, seed });
+  whole.object.traverse((o) => (o as { geometry?: { dispose(): void } }).geometry?.dispose());
+  return ruin;
 }

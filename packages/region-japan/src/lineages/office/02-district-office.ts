@@ -30,7 +30,9 @@ function sideHall(b: Builder, side: 1 | -1): void {
     }
     // a dark back wall seen through the open front, writing tables in front of it
     s.block(tint(P.sugiBoard, -0.25), 0.06, h - 0.3, D - 0.3, [side * (W / 2 - 0.12), 0.05, 0]);
+    s.flush();
     for (const z of [-5.4, -3.2, 3.4, 5.6]) s.block(P.keyaki, 0.6, 0.35, 1.4, [side * 0.5, 0.05, z]);
+    b.loose(() => s.flush()); // the writing tables
     s.block(P.earth, W + 0.6, 0.06, D + 0.6, [0, 0, 0]);
     s.flush();
     b.curvedRoof(W, D, 1.75, P.hiwada, {
@@ -184,8 +186,9 @@ export const districtOffice: BuildingDef = {
       for (let i = 0; i < 6; i++) s.block(P.hinokiAged, 0.16, 1.7, 0.16, [e * (5.4 + i * 2.6), 0, -11.6]);
     }
     // sacks of rice waiting under the eaves, a jar and a rack of tallies
-    for (let i = 0; i < 5; i++) s.block(P.thatch, 0.8, 0.42, 0.45, [-10.4 + (i % 3) * 0.86, i < 3 ? 0 : 0.42, -13.1]);
     s.flush();
+    for (let i = 0; i < 5; i++) s.block(P.thatch, 0.8, 0.42, 0.45, [-10.4 + (i % 3) * 0.86, i < 3 ? 0 : 0.42, -13.1]);
+    b.loose(() => s.flush());
     for (const x of [-12.4, 0, 12.4]) {
       granary(b, x);
       b.collider(5.8, 4.8, { at: [x, 0, -16.6] });

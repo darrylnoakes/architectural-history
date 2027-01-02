@@ -136,7 +136,7 @@ export const groveWell: BuildingDef = {
     if (!shut) {
       for (const [x, z] of [[-10.9, -10.2], [-10.3, -9.9]] as const) jar(b, 0.26, [x, 0.04, z]);
       flame(b, [VX + 1.0, 2.6, zf + 0.12], 3);
-      if (!concrete) for (const [x, z] of [[-2.6, -9.6], [-2.0, -9.2], [-2.7, -8.8]] as const) { b.lathe([[0.26, 0], [0.4, 0.4], [0.36, 0.4]], P.reedMat, { at: [x, 0.04, z], segs: 8, ...J }); b.blob(0.33, 0xdf8a2e, { at: [x, 0.42, z], detail: 0, stretch: [1, 0.5, 1] }); }
+      b.loose(() => { if (!concrete) for (const [x, z] of [[-2.6, -9.6], [-2.0, -9.2], [-2.7, -8.8]] as const) { b.lathe([[0.26, 0], [0.4, 0.4], [0.36, 0.4]], P.reedMat, { at: [x, 0.04, z], segs: 8, ...J }); b.blob(0.33, 0xdf8a2e, { at: [x, 0.42, z], detail: 0, stretch: [1, 0.5, 1] }); } });
       if (!concrete) donkey(b, [-0.2, 0.05, 11.4], 0.1, { panniers: 0xdf8a2e });
     }
 

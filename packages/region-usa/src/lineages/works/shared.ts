@@ -126,35 +126,41 @@ export function water(b: Builder, w: number, d: number, at: Vec3, color: number 
 
 /** A heap of loose material (ore, coal, limestone, bark) on `at`. */
 export function heap(b: Builder, at: Vec3, r: number, h: number, color: number, segs = 7): void {
-  b.cone(r, h, color, { at, segs });
+  return b.loose(() => {
+    b.cone(r, h, color, { at, segs });
+  });
 }
 
 /** A long heap (a stockpile) along X: a ridge of material w long, d wide and h high. */
 export function longHeap(b: Builder, at: Vec3, w: number, d: number, h: number, color: number, jitter = true): void {
-  b.extrude([[-d / 2, 0], [d / 2, 0], [d * 0.12, h], [-d * 0.12, h]], w, color, { at, rotY: Math.PI / 2, jitter });
-  b.cone(d / 2, h, color, { at: [at[0] - w / 2, at[1], at[2]], segs: 6, jitter });
-  b.cone(d / 2, h, color, { at: [at[0] + w / 2, at[1], at[2]], segs: 6, jitter });
+  return b.loose(() => {
+    b.extrude([[-d / 2, 0], [d / 2, 0], [d * 0.12, h], [-d * 0.12, h]], w, color, { at, rotY: Math.PI / 2, jitter });
+    b.cone(d / 2, h, color, { at: [at[0] - w / 2, at[1], at[2]], segs: 6, jitter });
+    b.cone(d / 2, h, color, { at: [at[0] + w / 2, at[1], at[2]], segs: 6, jitter });
+  });
 }
 
 /** A river or canal boat: hull of length L and beam w along X, floating at the water line. */
 export function boat(b: Builder, at: Vec3, L: number, w: number, color: number = P.oak, rotY = 0, cargo?: number, square = false): void {
-  b.group({ at: [at[0], WATER - 0.35, at[2]], rotY }, () => {
-    const h = Math.min(1.3, w * 0.42);
-    const rake = square ? 0.35 : Math.min(1.2, L * 0.15);
-    b.extrude(
-      [
-        [-L / 2, h],
-        [-L / 2 + rake, 0],
-        [L / 2 - rake, 0],
-        [L / 2, h],
-        [L / 2 - 0.2, h + 0.1],
-        [-L / 2 + 0.2, h + 0.1],
-      ],
-      w,
-      color,
-    );
-    b.box(L - rake * 2, 0.06, w - 0.2, P.oakDark, { at: [0, h - 0.25, 0] });
-    if (cargo !== undefined) b.box(L * 0.62, 0.55, w * 0.7, cargo, { at: [0, h - 0.2, 0] });
+  return b.loose(() => {
+    b.group({ at: [at[0], WATER - 0.35, at[2]], rotY }, () => {
+      const h = Math.min(1.3, w * 0.42);
+      const rake = square ? 0.35 : Math.min(1.2, L * 0.15);
+      b.extrude(
+        [
+          [-L / 2, h],
+          [-L / 2 + rake, 0],
+          [L / 2 - rake, 0],
+          [L / 2, h],
+          [L / 2 - 0.2, h + 0.1],
+          [-L / 2 + 0.2, h + 0.1],
+        ],
+        w,
+        color,
+      );
+      b.box(L - rake * 2, 0.06, w - 0.2, P.oakDark, { at: [0, h - 0.25, 0] });
+      if (cargo !== undefined) b.box(L * 0.62, 0.55, w * 0.7, cargo, { at: [0, h - 0.2, 0] });
+    });
   });
 }
 

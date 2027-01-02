@@ -202,8 +202,10 @@ export const academy: BuildingDef = {
     library(b, brown, plaster);
     kuixingTower(b, mix(brown, P.lacquerRed, 0.4), plaster);
     // an osmanthus in the court
-    b.blob(1.6, P.leafDark, { at: [3.2, 1.9, -16.4], stretch: [1, 1.1, 1], detail: 0 });
-    b.cyl(0.12, 1.0, P.bark, { at: [3.2, 0, -16.4], segs: 5 });
+    b.lasting(() => {
+      b.blob(1.6, P.leafDark, { at: [3.2, 1.9, -16.4], stretch: [1, 1.1, 1], detail: 0 });
+      b.cyl(0.12, 1.0, P.bark, { at: [3.2, 0, -16.4], segs: 5 });
+    });
 
     // ---- revisions, built last: 1904 the normal school, then the temple's fortunes
     if (b.since(1904)) {
@@ -213,8 +215,10 @@ export const academy: BuildingDef = {
       b.box(3.2, 1.2, 0.06, mix(P.lacquerBlack, P.glazeGreen, 0.25), { at: [LECT_X, 1.4, back], ...q });
       // (each row of desks, and its bench, one long piece)
       for (const z of [-0.6, 0.4, 1.4]) {
-        b.box(8.6, 0.75, 0.5, P.tungOilWood, { at: [LECT_X, 0.5, LECT_Z + z], ...q });
-        b.box(8.4, 0.45, 0.3, tint(P.tungOilWood, -0.08), { at: [LECT_X, 0.5, LECT_Z + z - 0.55], ...q });
+        b.loose(() => {
+          b.box(8.6, 0.75, 0.5, P.tungOilWood, { at: [LECT_X, 0.5, LECT_Z + z], ...q });
+          b.box(8.4, 0.45, 0.3, tint(P.tungOilWood, -0.08), { at: [LECT_X, 0.5, LECT_Z + z - 0.55], ...q });
+        });
       }
       // a flagpole in the court
       b.box(0.8, 0.3, 0.8, P.jinshanGranite, { at: [-12.6, 0, -16.6], ...q });
@@ -222,7 +226,7 @@ export const academy: BuildingDef = {
       b.box(0.2, 0.2, 0.2, P.gold, { at: [-12.6, 9.3, -16.6], ...q });
     }
     if (b.since(1966)) {
-      b.box(0.02, 1.0, 1.5, P.sloganRed, { at: [-12.6, 8.0, -15.8], jitter: false });
+      b.loose(() => { b.box(0.02, 1.0, 1.5, P.sloganRed, { at: [-12.6, 8.0, -15.8], jitter: false }); });
     }
     mingRevisions(b);
   },

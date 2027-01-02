@@ -120,41 +120,43 @@ export interface MoundOpts {
  * left to right and then round the back; `cut` leaves off all that is above.
  */
 export function mound(b: Builder, o: MoundOpts, cut: boolean): V2[] {
-  const { hw, zf, zb, yc, H } = o, sd = o.seed ?? 1, rock = o.color ?? P.nariChalk, turf = o.turf ?? mix(P.bathaScrub, P.rendzinaSoil, 0.45);
-  const m = o.must ?? [-1, 1], fr = [-hw, (-hw * 2 + m[0]) / 3, (-hw + m[0] * 2) / 3, m[0], m[1], (m[1] * 2 + hw) / 3, (m[1] + hw * 2) / 3, hw];
-  const flat = (x: number) => x >= m[0] - 0.01 && x <= m[1] + 0.01;
-  const back = 11, D = zf - zb, cz = zf - D * 0.45;
-  const P0: V2[] = [], P1: V2[] = [], P2: V2[] = [], P3: V2[] = [], h2: number[] = [], h3: number[] = [];
-  const add = (x: number, z: number, front: boolean, i: number) => {
-    const f = front && flat(x), n = hash(i, sd);
-    const pull = (k: number, kz: number): V2 => [x * (1 - k), z + (cz - z) * kz];
-    P0.push([x, z + (front && !f ? n * 0.5 : 0)]);
-    const s = (yc + 0.12) / (H + 0.12);
-    P1.push(front ? [x * (1 - 0.04 * s), z - (f ? 0 : n * 0.25)] : pull(0.2 * s, 0.22 * s));
-    P2.push(front ? [x * 0.95, z - 0.12 - n * 0.35] : pull(0.24 + 0.05 * n, 0.27));
-    P3.push(pull(0.42, 0.5));
-    h2.push((H - yc) * (front ? 0.74 + 0.2 * n : 0.62 + 0.2 * n) + yc);
-    h3.push(H * (0.95 + 0.12 * hash(i, sd + 3)));
-  };
-  fr.forEach((x, i) => { const k = Math.max(0, (Math.abs(x) - Math.max(m[1], -m[0])) / (hw - Math.max(m[1], -m[0]))); add(x, zf - 1.5 * k * k, true, i); });
-  for (let i = 1; i < back; i++) {
-    const a = (i / back) * Math.PI, e = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 0.62), k = 0.95 + 0.07 * hash(i, sd + 9);
-    add(hw * e(Math.cos(a)) * k, zf - D * e(Math.sin(a)) * k, false, i + 20);
-  }
-  const n = P0.length, R = new Bag(), R2 = new Bag(), T = new Bag();
-  const at = (p: V2, y: number): V => [p[0], y, p[1]];
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n, open = o.mouth && i === 3, side = i % 3 === 1 ? R2 : R;
-    if (!open) side.quad(at(P0[i], -0.12), at(P0[j], -0.12), at(P1[j], yc), at(P1[i], yc));
-    if (cut) continue;
-    side.quad(at(P1[i], yc), at(P1[j], yc), at(P2[j], h2[j]), at(P2[i], h2[i]));
-    T.quad(at(P2[i], h2[i]), at(P2[j], h2[j]), at(P3[j], h3[j]), at(P3[i], h3[i]));
-    T.tri(at(P3[i], h3[i]), at(P3[j], h3[j]), [0, H * 1.06, cz]);
-  }
-  R.put(b, rock, { jitter: false });
-  R2.put(b, tint(rock, -0.03), { jitter: false });
-  T.put(b, turf, { jitter: false });
-  return P1;
+  return b.solid(() => {
+    const { hw, zf, zb, yc, H } = o, sd = o.seed ?? 1, rock = o.color ?? P.nariChalk, turf = o.turf ?? mix(P.bathaScrub, P.rendzinaSoil, 0.45);
+    const m = o.must ?? [-1, 1], fr = [-hw, (-hw * 2 + m[0]) / 3, (-hw + m[0] * 2) / 3, m[0], m[1], (m[1] * 2 + hw) / 3, (m[1] + hw * 2) / 3, hw];
+    const flat = (x: number) => x >= m[0] - 0.01 && x <= m[1] + 0.01;
+    const back = 11, D = zf - zb, cz = zf - D * 0.45;
+    const P0: V2[] = [], P1: V2[] = [], P2: V2[] = [], P3: V2[] = [], h2: number[] = [], h3: number[] = [];
+    const add = (x: number, z: number, front: boolean, i: number) => {
+      const f = front && flat(x), n = hash(i, sd);
+      const pull = (k: number, kz: number): V2 => [x * (1 - k), z + (cz - z) * kz];
+      P0.push([x, z + (front && !f ? n * 0.5 : 0)]);
+      const s = (yc + 0.12) / (H + 0.12);
+      P1.push(front ? [x * (1 - 0.04 * s), z - (f ? 0 : n * 0.25)] : pull(0.2 * s, 0.22 * s));
+      P2.push(front ? [x * 0.95, z - 0.12 - n * 0.35] : pull(0.24 + 0.05 * n, 0.27));
+      P3.push(pull(0.42, 0.5));
+      h2.push((H - yc) * (front ? 0.74 + 0.2 * n : 0.62 + 0.2 * n) + yc);
+      h3.push(H * (0.95 + 0.12 * hash(i, sd + 3)));
+    };
+    fr.forEach((x, i) => { const k = Math.max(0, (Math.abs(x) - Math.max(m[1], -m[0])) / (hw - Math.max(m[1], -m[0]))); add(x, zf - 1.5 * k * k, true, i); });
+    for (let i = 1; i < back; i++) {
+      const a = (i / back) * Math.PI, e = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 0.62), k = 0.95 + 0.07 * hash(i, sd + 9);
+      add(hw * e(Math.cos(a)) * k, zf - D * e(Math.sin(a)) * k, false, i + 20);
+    }
+    const n = P0.length, R = new Bag(), R2 = new Bag(), T = new Bag();
+    const at = (p: V2, y: number): V => [p[0], y, p[1]];
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, open = o.mouth && i === 3, side = i % 3 === 1 ? R2 : R;
+      if (!open) side.quad(at(P0[i], -0.12), at(P0[j], -0.12), at(P1[j], yc), at(P1[i], yc));
+      if (cut) continue;
+      side.quad(at(P1[i], yc), at(P1[j], yc), at(P2[j], h2[j]), at(P2[i], h2[i]));
+      T.quad(at(P2[i], h2[i]), at(P2[j], h2[j]), at(P3[j], h3[j]), at(P3[i], h3[i]));
+      T.tri(at(P3[i], h3[i]), at(P3[j], h3[j]), [0, H * 1.06, cz]);
+    }
+    R.put(b, rock, { jitter: false });
+    R2.put(b, tint(rock, -0.03), { jitter: false });
+    T.put(b, turf, { jitter: false });
+    return P1;
+  });
 }
 
 /** A skin of bare rock over level ground, with holes in it: it hides the sloping edge of what is dug below. */
@@ -228,34 +230,40 @@ export function stones(b: Builder, list: readonly [number, number, number, numbe
 
 /** Tufts of the low thorny scrub of the chalk hills. */
 export function scrub(b: Builder, list: readonly [number, number, number, number?][]): void {
-  const T = new Bag();
-  list.forEach(([x, z, r, y], i) => T.turn([[r * 0.8, -0.05], [r, r * 0.4], [r * 0.6, r * 0.8], [0, r * 0.95]], 6, [x, y ?? 0, z + hash(i) * 0.1]));
-  T.put(b, P.bathaScrub);
+  return b.lasting(() => {
+    const T = new Bag();
+    list.forEach(([x, z, r, y], i) => T.turn([[r * 0.8, -0.05], [r, r * 0.4], [r * 0.6, r * 0.8], [0, r * 0.95]], 6, [x, y ?? 0, z + hash(i) * 0.1]));
+    T.put(b, P.bathaScrub);
+  });
 }
 
 // ------------------------------------------------------------------ grave goods
 
 /** Pots of one colour, in one piece: kind, scale and place. */
 export function pots(b: Builder, list: readonly ['jar' | 'jug' | 'bowl' | 'flask' | 'chalice', number, V][], color: number): void {
-  const T = new Bag();
-  const pr: Record<string, V2[]> = {
-    jar: [[0.1, 0], [0.3, 0.36], [0.27, 0.6], [0.12, 0.72], [0.15, 0.82]],
-    jug: [[0.08, 0], [0.15, 0.14], [0.05, 0.27], [0.08, 0.36]],
-    bowl: [[0.08, 0], [0.22, 0.11], [0.19, 0.11], [0, 0.03]],
-    flask: [[0.05, 0], [0.09, 0.05], [0.03, 0.16], [0.045, 0.22]],
-    chalice: [[0.12, 0], [0.04, 0.08], [0.17, 0.22], [0.14, 0.22], [0, 0.14]],
-  };
-  for (const [k, s, at] of list) T.turn(pr[k].map(([r, h]) => [r * s, h * s]), k === 'jar' ? 8 : 7, at);
-  T.put(b, color);
+  return b.loose(() => {
+    const T = new Bag();
+    const pr: Record<string, V2[]> = {
+      jar: [[0.1, 0], [0.3, 0.36], [0.27, 0.6], [0.12, 0.72], [0.15, 0.82]],
+      jug: [[0.08, 0], [0.15, 0.14], [0.05, 0.27], [0.08, 0.36]],
+      bowl: [[0.08, 0], [0.22, 0.11], [0.19, 0.11], [0, 0.03]],
+      flask: [[0.05, 0], [0.09, 0.05], [0.03, 0.16], [0.045, 0.22]],
+      chalice: [[0.12, 0], [0.04, 0.08], [0.17, 0.22], [0.14, 0.22], [0, 0.14]],
+    };
+    for (const [k, s, at] of list) T.turn(pr[k].map(([r, h]) => [r * s, h * s]), k === 'jar' ? 8 : 7, at);
+    T.put(b, color);
+  });
 }
 
 /** A pottery lamp with its flame, and the little it lights. */
 export function lamp(b: Builder, [x, y, z]: V, r = 1.6, spouts = 1): void {
-  const T = new Bag();
-  T.turn([[0.05, 0], [spouts > 1 ? 0.13 : 0.1, 0.05], [0, 0.03]], spouts > 1 ? 4 : 7, [x, y, z]);
-  T.put(b, P.terracotta);
-  b.sphere(0.045, P.windowLit, { at: [x, y + 0.09, z + (spouts > 1 ? 0.1 : 0.07)], segs: 5, jitter: false });
-  b.light([x, y, z], r, 0xffa850);
+  return b.loose(() => {
+    const T = new Bag();
+    T.turn([[0.05, 0], [spouts > 1 ? 0.13 : 0.1, 0.05], [0, 0.03]], spouts > 1 ? 4 : 7, [x, y, z]);
+    T.put(b, P.terracotta);
+    b.sphere(0.045, P.windowLit, { at: [x, y + 0.09, z + (spouts > 1 ? 0.1 : 0.07)], segs: 5, jitter: false });
+    b.light([x, y, z], r, 0xffa850);
+  });
 }
 
 /** A Muslim grave: a low stepped bench of plastered stone lying along X, a slab at the head and a smaller one at the foot. */

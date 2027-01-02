@@ -145,9 +145,11 @@ export const citeJardin: BuildingDef = {
     }
     paling(b, [-12.8, 6.55], [12.8, 6.55], { h: 0.85, color: b.pick([P.white, P.voletVert, P.oakSilver]) });
     // the hedges between the gardens, front and back
-    for (const x of [0.3, -12.7, 12.7]) b.box(0.6, 1.1, 3.0, P.hedge, { at: [x, 0, 5.0] });
-    for (const x of [-12.7, leftX, 0.3, rightX, 12.7]) b.box(0.5, 1.2, 3.0, P.hedge, { at: [x, 0, -6.2] });
-    b.box(25.6, 1.2, 0.5, P.hedge, { at: [0, 0, -7.6] });
+    b.lasting(() => {
+      for (const x of [0.3, -12.7, 12.7]) b.box(0.6, 1.1, 3.0, P.hedge, { at: [x, 0, 5.0] });
+      for (const x of [-12.7, leftX, 0.3, rightX, 12.7]) b.box(0.5, 1.2, 3.0, P.hedge, { at: [x, 0, -6.2] });
+      b.box(25.6, 1.2, 0.5, P.hedge, { at: [0, 0, -7.6] });
+    });
 
     // back gardens: vegetable beds, a shed, fruit trees, a rabbit hutch
     const beds: [number, number][] = [[-9.6, -5.4], [-3.2, -5.6], [3.6, -5.2], [9.8, -5.6]];

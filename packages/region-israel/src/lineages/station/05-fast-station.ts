@@ -109,23 +109,25 @@ function train(b: Builder, x0: number, z: number, coaches: number): void {
 
 /** Parked cars as one mesh for each colour, about thirty triangles each. The nose is at +Z. */
 function cars(b: Builder, list: readonly [x: number, z: number, turn: number][]): void {
-  const paint = [P.white, P.cladGrey, P.steel, P.cladRed, 0x3d5a78, P.white, 0x2a2d31], by = new Map<number, number[]>(), glass: number[] = [], tyre: Bx[] = [], roofs = new Map<number, number[]>();
-  for (const [x, z, f] of list) {
-    const c = b.pick(paint), o = by.get(c) ?? [], r = roofs.get(c) ?? [];
-    by.set(c, o); roofs.set(c, r);
-    const p = (u: number, y: number, v: number): V => [x + u * f, 0.05 + y, z + v * f];
-    const ring = (out: number[], a: V[], d: V[]) => { for (let i = 0; i < 4; i++) quad(out, a[i]!, a[(i + 1) % 4]!, d[(i + 1) % 4]!, d[i]!); };
-    const sq = (w: number, y: number, z0: number, z1: number): V[] => [p(-w, y, z1), p(w, y, z1), p(w, y, z0), p(-w, y, z0)];
-    const lo = sq(0.88, 0.28, -2.1, 2.1), mid = sq(0.9, 0.86, -2.12, 2.05), sill = sq(0.84, 0.88, -1.75, 1.0), top = sq(0.66, 1.42, -1.2, 0.35);
-    ring(o, lo, mid);
-    quad(o, mid[0]!, mid[1]!, mid[2]!, mid[3]!);
-    ring(glass, sill, top);
-    quad(r, top[0]!, top[1]!, top[2]!, top[3]!);
-    tyre.push([x, 0.05, z, 1.72, 0.3, 3.2]);
-  }
-  for (const [c, o] of by) soup(b, [...o, ...roofs.get(c)!], c);
-  soup(b, glass, DARK);
-  boxes(b, tyre, P.black);
+  return b.loose(() => {
+    const paint = [P.white, P.cladGrey, P.steel, P.cladRed, 0x3d5a78, P.white, 0x2a2d31], by = new Map<number, number[]>(), glass: number[] = [], tyre: Bx[] = [], roofs = new Map<number, number[]>();
+    for (const [x, z, f] of list) {
+      const c = b.pick(paint), o = by.get(c) ?? [], r = roofs.get(c) ?? [];
+      by.set(c, o); roofs.set(c, r);
+      const p = (u: number, y: number, v: number): V => [x + u * f, 0.05 + y, z + v * f];
+      const ring = (out: number[], a: V[], d: V[]) => { for (let i = 0; i < 4; i++) quad(out, a[i]!, a[(i + 1) % 4]!, d[(i + 1) % 4]!, d[i]!); };
+      const sq = (w: number, y: number, z0: number, z1: number): V[] => [p(-w, y, z1), p(w, y, z1), p(w, y, z0), p(-w, y, z0)];
+      const lo = sq(0.88, 0.28, -2.1, 2.1), mid = sq(0.9, 0.86, -2.12, 2.05), sill = sq(0.84, 0.88, -1.75, 1.0), top = sq(0.66, 1.42, -1.2, 0.35);
+      ring(o, lo, mid);
+      quad(o, mid[0]!, mid[1]!, mid[2]!, mid[3]!);
+      ring(glass, sill, top);
+      quad(r, top[0]!, top[1]!, top[2]!, top[3]!);
+      tyre.push([x, 0.05, z, 1.72, 0.3, 3.2]);
+    }
+    for (const [c, o] of by) soup(b, [...o, ...roofs.get(c)!], c);
+    soup(b, glass, DARK);
+    boxes(b, tyre, P.black);
+  });
 }
 
 /** A steel roof over parked cars, tilted to the south, with panels. */
@@ -266,7 +268,7 @@ function build(b: Builder): void {
     for (const [x0, x1] of [[-40.8, -7.2], [15.6, 40.8]] as const) canopy(b, x0, x1, (a + c) / 2);
   }
   wires(b);
-  train(b, -40.5, T[3], 3);
+  b.loose(() => { train(b, -40.5, T[3], 3); });
   footbridge(b);
   hall(b);
   // the fence between the square and the track
@@ -292,19 +294,21 @@ function build(b: Builder): void {
   for (const x of range(8, -40, -8)) line(x - 1.2, 21.1, x + 1.2, 21.25);
 
   // ---- bicycles by the hall
-  const bx = range(9, -26.4, -18.4);
-  bars(b, bx.flatMap((x): [V, V][] => [[[x, 0.12, 7.1], [x, 0.95, 7.1]], [[x, 0.95, 7.1], [x, 0.95, 7.9]], [[x, 0.95, 7.9], [x, 0.12, 7.9]]]), 0.06, P.steel);
-  const spokes: [V, V][] = [], tyres: number[] = [];
-  for (const x0 of [bx[0]!, bx[1]!, bx[4]!]) {
-    const x = x0 + 0.2;
-    spokes.push([[x, 0.46, 6.9], [x, 0.98, 7.2]], [[x, 0.98, 7.2], [x, 0.46, 7.5]], [[x, 0.98, 7.2], [x, 1.0, 7.8]], [[x, 0.46, 7.5], [x, 0.98, 7.8]], [[x, 1.12, 7.76], [x, 0.46, 7.98]]);
-    for (const zc of [6.9, 7.98]) for (let i = 0; i < 8; i++) {
-      const p = (k: number, r: number): V => [x, 0.46 + Math.sin((k * Math.PI) / 4) * r, zc + Math.cos((k * Math.PI) / 4) * r];
-      quad(tyres, p(i, 0.28), p(i, 0.34), p(i + 1, 0.34), p(i + 1, 0.28)); quad(tyres, p(i + 1, 0.28), p(i + 1, 0.34), p(i, 0.34), p(i, 0.28));
+  b.loose(() => {
+    const bx = range(9, -26.4, -18.4);
+    bars(b, bx.flatMap((x): [V, V][] => [[[x, 0.12, 7.1], [x, 0.95, 7.1]], [[x, 0.95, 7.1], [x, 0.95, 7.9]], [[x, 0.95, 7.9], [x, 0.12, 7.9]]]), 0.06, P.steel);
+    const spokes: [V, V][] = [], tyres: number[] = [];
+    for (const x0 of [bx[0]!, bx[1]!, bx[4]!]) {
+      const x = x0 + 0.2;
+      spokes.push([[x, 0.46, 6.9], [x, 0.98, 7.2]], [[x, 0.98, 7.2], [x, 0.46, 7.5]], [[x, 0.98, 7.2], [x, 1.0, 7.8]], [[x, 0.46, 7.5], [x, 0.98, 7.8]], [[x, 1.12, 7.76], [x, 0.46, 7.98]]);
+      for (const zc of [6.9, 7.98]) for (let i = 0; i < 8; i++) {
+        const p = (k: number, r: number): V => [x, 0.46 + Math.sin((k * Math.PI) / 4) * r, zc + Math.cos((k * Math.PI) / 4) * r];
+        quad(tyres, p(i, 0.28), p(i, 0.34), p(i + 1, 0.34), p(i + 1, 0.28)); quad(tyres, p(i + 1, 0.28), p(i + 1, 0.34), p(i, 0.34), p(i, 0.28));
+      }
     }
-  }
-  bars(b, spokes, 0.04, P.cladRed);
-  soup(b, tyres, P.black);
+    bars(b, spokes, 0.04, P.cladRed);
+    soup(b, tyres, P.black);
+  });
 
   // ---- the car park: three rows of twelve under roofs with solar panels
   const cx = range(12, 13.2, 40.2), pitch = (40.2 - 13.2) / 11;
@@ -318,8 +322,10 @@ function build(b: Builder): void {
 
   // ---- young trees in the paving, lamps, passengers
   const leaf: V[] = [[-39.5, 0.12, 8], [-34, 0.12, 8], [-28.6, 0.12, 8], [9.9, 0.05, 23.4]];
-  boxes(b, leaf.map(([x, y, z]): Bx => [x, y, z, 0.16, 2.6, 0.16]), P.oakSilver);
-  for (const [x, y, z] of leaf) { b.blob(b.range(1.25, 1.6), b.pick([P.oliveLeaf, P.leafDark]), { at: [x, y + 3.2, z], stretch: [1, 0.9, 1] }); b.collider(0.3, 0.3, { at: [x, 0, z] }); }
+  b.lasting(() => {
+    boxes(b, leaf.map(([x, y, z]): Bx => [x, y, z, 0.16, 2.6, 0.16]), P.oakSilver);
+    for (const [x, y, z] of leaf) { b.blob(b.range(1.25, 1.6), b.pick([P.oliveLeaf, P.leafDark]), { at: [x, y + 3.2, z], stretch: [1, 0.9, 1] }); b.collider(0.3, 0.3, { at: [x, 0, z] }); }
+  });
   for (const x of [-40.5, -24.5, -8]) lamp(b, 'modern', [x, 0.05, 23.8], Math.PI);
   people(b, [[-30, PY, -3], [-22, PY, -5.2], [22, PY, -3.2], [31, PY, -5], [25, PY, -16.4], [-1, 0.12, 15.8], [-4.4, 0.12, 13.9], [-20, 0.12, 15.6], [-33.4, 0.12, 15.7], [-12, 0.12, 15.8]], [P.steelRoofBlue, P.whitewash, P.cladRed, P.iron, P.khakiCanvas]);
 }

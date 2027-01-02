@@ -97,12 +97,16 @@ export const cottonMill: BuildingDef = {
     const cloth = new Bag(), rp = new Bag();
     for (const x of [-9, -3, 3]) rp.box(x, 0, -13.4, 0.14, 2.7, 0.14); rp.bar([-9, 2.6, -13.4], [3, 2.6, -13.4], 0.05);
     for (const x of [-7.9, -6.3, -4.7, -1.8, -0.2, 1.5]) cloth.box(x, 0.6, -13.4, 1.3, 2.0, 0.05);
-    rp.put(b, wood); cloth.put(b, 0x40598a, STILL);
+    b.loose(() => {
+      rp.put(b, wood); cloth.put(b, 0x40598a, STILL);
+    });
 
     // ---- the court: bales, yarn, sacks of raw cotton, camels unloading
     const B1: Bx[] = [], Bn = new Bag();
     for (let r = 0; r < 2; r++) for (let i = 0; i < 5 - r; i++) for (let j = 0; j < 2; j++) B1.push([12.6 + i * 1.25 + r * 0.6, r * 0.8, 7.4 + j * 1.1, 1.15, 0.78, 1.0]);
-    boxes(b, B1, P.linenSail); for (const [x, y, z] of B1) for (const u of [-0.3, 0.3]) Bn.box(x + u, y, z, 0.05, 0.8, 1.02); Bn.put(b, P.oakDark, STILL);
+    b.loose(() => {
+      boxes(b, B1, P.linenSail); for (const [x, y, z] of B1) for (const u of [-0.3, 0.3]) Bn.box(x + u, y, z, 0.05, 0.8, 1.02); Bn.put(b, P.oakDark, STILL);
+    });
     heap(b, 19.8, 9.6, 1.3, 1.0, P.white); heap(b, 21.8, 8.2, 0.9, 0.7, P.white);
     b.collider(6, 2.2, { at: [15.1, 0, 7.9] });
     camel(b, [-6.4, 0.04, 8.8], 1.2, { load: P.linenSail }); camel(b, [-10.4, 0.04, 9.8], 0.9, { kneeling: true, load: P.linenSail });

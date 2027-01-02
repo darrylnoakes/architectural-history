@@ -174,8 +174,10 @@ export const renaissancePalazzo: BuildingDef = {
     courtFace('+x', [-ci, 0, 0], 2 * cz, 4);
     // doors in the walk; a garden statue in the court
     for (const x of [-2.7, 2.7]) b.panel(1.4, 2.8, wood, { at: [x, 0, -zf + gD], facing: '+z', shape: 'round', depth: 0.08 });
-    b.box(1.0, 1.2, 1.0, P.marble, { at: [0, 0, 0] });
-    b.cyl(0.25, 1.7, P.bronze, { at: [0, 1.2, 0], segs: 6, rTop: 0.18 });
-    b.sphere(0.18, P.bronze, { at: [0, 3.05, 0], segs: 6 });
+    b.lasting(() => {
+      b.box(1.0, 1.2, 1.0, P.marble, { at: [0, 0, 0] });
+      b.cyl(0.25, 1.7, P.bronze, { at: [0, 1.2, 0], segs: 6, rTop: 0.18 });
+      b.sphere(0.18, P.bronze, { at: [0, 3.05, 0], segs: 6 });
+    });
   },
 };

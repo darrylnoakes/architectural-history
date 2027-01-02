@@ -199,15 +199,19 @@ export function buildSaloon(b: Builder, restored: boolean): void {
       for (const x of spread(16, X0 + 0.6, X1 - CH - 0.6)) b.panel(0.26, 0.42, P.gold, { at: [x, G - 0.68, ZF + 0.14], facing: '+z', depth: 0.03, jitter: false });
       for (const z of spread(14, ZB + 1.0, ZF - CH - 0.6)) b.panel(0.26, 0.42, P.gold, { at: [X1 + 0.14, G - 0.68, z], facing: '+x', depth: 0.03, jitter: false });
       b.box(0.08, 0.08, 1.3, iron, { at: [X1 + 0.65, G - 0.1, 0.3], rotY: Math.PI / 2, jitter: false });
-      b.box(0.12, 1.3, 1.3, P.doorBlue, { at: [X1 + 1.0, G - 1.6, 0.3], jitter: false });
-      brewersStar(b, [X1 + 1.0, G - 0.95, 0.3], 0.5, P.gold);
+      b.loose(() => {
+        b.box(0.12, 1.3, 1.3, P.doorBlue, { at: [X1 + 1.0, G - 1.6, 0.3], jitter: false });
+        brewersStar(b, [X1 + 1.0, G - 0.95, 0.3], 0.5, P.gold);
+      });
     }
     if (blinds) {
-      // the blinds stay drawn: buff roller blinds down over every window of the barroom
-      b.panel(rw - 0.1, WT - SF - 0.9, P.clapboardBuff, { at: [rx, SF + 0.9, ZF - 0.06], facing: '+z', depth: 0.03, jitter: false });
-      b.panel(1.6, WT - SF - 1.0, P.clapboardBuff, { at: [4.8, SF + 0.9, ZF], facing: '+z', depth: 0.11, jitter: false });
-      b.panel(1.2, WT - SF - 1.0, P.clapboardBuff, { at: [7.0, SF + 0.9, ZF], facing: '+z', depth: 0.11, jitter: false });
-      b.panel(2.3, WT - SF - 1.0, P.clapboardBuff, { at: [X1, SF + 0.9, 5.6], facing: '+x', depth: 0.11, jitter: false });
+      b.loose(() => {
+        // the blinds stay drawn: buff roller blinds down over every window of the barroom
+        b.panel(rw - 0.1, WT - SF - 0.9, P.clapboardBuff, { at: [rx, SF + 0.9, ZF - 0.06], facing: '+z', depth: 0.03, jitter: false });
+        b.panel(1.6, WT - SF - 1.0, P.clapboardBuff, { at: [4.8, SF + 0.9, ZF], facing: '+z', depth: 0.11, jitter: false });
+        b.panel(1.2, WT - SF - 1.0, P.clapboardBuff, { at: [7.0, SF + 0.9, ZF], facing: '+z', depth: 0.11, jitter: false });
+        b.panel(2.3, WT - SF - 1.0, P.clapboardBuff, { at: [X1, SF + 0.9, 5.6], facing: '+x', depth: 0.11, jitter: false });
+      });
     }
     if (b.since(1933)) {
       // a neon beer sign hung in the big window: a red ring round a blue bar
@@ -250,8 +254,10 @@ export function buildSaloon(b: Builder, restored: boolean): void {
     b.panel(5.6, 2.0, P.doorGreen, { at: [X0, 0.15 + G + 0.5, 2.0], facing: '-x', depth: 0.03, jitter: false });
     b.group({ at: [X0 - 0.06, 0.15 + G + 1.5, 2.0], rotY: Math.PI }, () => brewersStar(b, [0, 0, 0], 0.75, P.gold));
     b.box(0.08, 0.08, 1.3, P.castIron, { at: [X1 + 0.65, G - 0.1, 0.3], rotY: Math.PI / 2, jitter: false });
-    b.box(0.12, 1.3, 1.3, P.doorGreen, { at: [X1 + 1.0, G - 1.6, 0.3], jitter: false });
-    brewersStar(b, [X1 + 1.0, G - 0.95, 0.3], 0.5, P.gold);
+    b.loose(() => {
+      b.box(0.12, 1.3, 1.3, P.doorGreen, { at: [X1 + 1.0, G - 1.6, 0.3], jitter: false });
+      brewersStar(b, [X1 + 1.0, G - 0.95, 0.3], 0.5, P.gold);
+    });
   }
 }
 

@@ -134,7 +134,7 @@ export const missionSchool: BuildingDef = {
       batch(b, (m) => {
         const bed = (x: number, y: number, z: number) => { m.box(x - 0.95, x + 0.95, y + 0.35, y + 0.52, z - 0.38, z + 0.38, P.white, { under: true }); m.box(x - 0.9, x - 0.5, y + 0.52, y + 0.62, z - 0.3, z + 0.3, P.cream); for (const s of [-1, 1]) m.box(x + s * 0.95 - 0.03, x + s * 0.95 + 0.03, y, y + 0.85, z - 0.38, z + 0.38, P.iron); };
         for (const i of [0, 1, 2, 4, 5, 6]) { bed(bay(i), G, ZF - 1.3); bed(bay(i), F2, ZF - 1.3); }
-        m.box(4, 6.4, 0, 0.7, 11, 12, P.stockadeTimber); // crates of stores
+        m.loose(() => { m.box(4, 6.4, 0, 0.7, 11, 12, P.stockadeTimber); }); // crates of stores
         m.box(4.3, 5.4, 0.7, 1.2, 11.1, 11.9, P.khakiCanvas);
         lantern(b, m, -4.2, 2.3, 0.4, 3, 0xffb060);
       });

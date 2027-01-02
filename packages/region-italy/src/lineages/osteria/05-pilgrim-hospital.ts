@@ -166,9 +166,9 @@ export const pilgrimHospital: BuildingDef = {
     b.box(1.5, 0.15, 0.25, stone, { at: [1.8, 2.3, -3.2] });
     for (const z of [-6.0, -7.6, -9.2]) {
       b.box(5.0, 0.2, 1.1, P.soil, { at: [4.4, 0, z], jitter: false });
-      for (const x of spread(6, 2.2, 6.6)) b.blob(0.28, b.pick([P.olive, P.leaf, P.leafDark]), { at: [x, 0.22, z], stretch: [1, 0.7, 1], detail: 0 });
+      b.lasting(() => { for (const x of spread(6, 2.2, 6.6)) b.blob(0.28, b.pick([P.olive, P.leaf, P.leafDark]), { at: [x, 0.22, z], stretch: [1, 0.7, 1], detail: 0 }); });
     }
-    for (let i = 0; i < 8; i++) b.log(0.1, 1.2, tint(P.bark, (i % 3) * 0.05), { at: [-0.4 + (i % 4) * 0.22, i > 3 ? 0.2 : 0, -6.2], axis: 'z', segs: 5 });
+    b.loose(() => { for (let i = 0; i < 8; i++) b.log(0.1, 1.2, tint(P.bark, (i % 3) * 0.05), { at: [-0.4 + (i % 4) * 0.22, i > 3 ? 0.2 : 0, -6.2], axis: 'z', segs: 5 }); });
     b.tree(6, { at: [-2.0, 0, -3.0], kind: 'olive' });
     b.tree(9, { at: [9.2, 0, -8.6], kind: 'cypress' });
 

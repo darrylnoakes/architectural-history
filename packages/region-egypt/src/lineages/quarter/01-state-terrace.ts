@@ -49,10 +49,10 @@ export const stateTerrace: BuildingDef = {
       if (open) {
         m.box(a + 0.28, 0.5, 0.06, 2.9, MID - 0.12, MID + 0.12, tint(c, -0.03));
         m.box(1.4, d - 0.28, 0.06, 2.9, MID - 0.12, MID + 0.12, tint(c, -0.03));
-        m.floor(-1.9, 0.6, -5.2, -3.6, 0.09, P.reedMat);
+        m.loose(() => m.floor(-1.9, 0.6, -5.2, -3.6, 0.09, P.reedMat));
         m.taper(a + 0.28, a + 0.95, 0.06, 0.42, MID + 0.12, -3.2, 0.03, tint(c, 0.04));
         for (const [x, z, r] of [[1.75, -4.9, 0.24], [-1.6, -7.6, 0.33], [-0.8, -7.8, 0.3], [0.1, -7.7, 0.34], [1.4, -7.5, 0.26]]) pot(m, x, 0.06, z, r, r > 0.29 ? P.mudBrickPale : P.terracotta);
-        m.box(1.2, 1.9, 0.06, 0.2, -4.0, -3.6, P.silsilaSandstone);
+        m.loose(() => m.box(1.2, 1.9, 0.06, 0.2, -4.0, -3.6, P.silsilaSandstone));
       } else if (vaulted(k)) m.vault(a + 0.1, d - 0.1, -D + 0.2, MID, 2.66, 0.98, 'x', tint(P.mudBrickEgypt, 0.05), 4, true);
       const roof = 2.68;
       // the front room, its own low roof, and the court beside it open to the sky
@@ -108,7 +108,9 @@ export const stateTerrace: BuildingDef = {
       patches(m, '-x', -13.97, [[-6, 0.4, 2.4, 1.1], [5, 0.6, 2.0, 1.0]], tint(P.mudBrickEgypt, 0.05));
       // in the street
       heap(m, -12.3, 0, 11.6, 0.7, 0.45, tint(P.nileMud, 0.12));
-      for (let i = 0; i < 3; i++) if (trait(b, `br${i}`) < 0.8) m.box(6.2 + i * 0.75, 6.85 + i * 0.75, 0, 0.35 + 0.18 * i, 11.5, 12.15, P.mudBrickEgypt); // bricks for repairs
+      m.loose(() => {
+        for (let i = 0; i < 3; i++) if (trait(b, `br${i}`) < 0.8) m.box(6.2 + i * 0.75, 6.85 + i * 0.75, 0, 0.35 + 0.18 * i, 11.5, 12.15, P.mudBrickEgypt); // bricks for repairs
+      });
     });
     waterJars(b, [9.2, 0, 11.85], Math.PI, { n: 3, color: P.mudBrickPale });
     if (maybe(b, 'donkey', 0.6)) donkey(b, [2.2, 0, 11.3], 1.4, { panniers: true, saddle: P.reedMat });

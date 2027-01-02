@@ -207,8 +207,8 @@ export function parish(b: Builder, o: ParishOpts): void {
   };
   for (const z of [-24.2, -26.6, -29.0]) row(-20.5, 12.5, z);
   K.put(b, tint(stone, -0.05));
-  G1.put(b, tint(stone, 0.05));
-  G2.put(b, P.ishigakiMoss);
+  b.lasting(() => { G1.put(b, tint(stone, 0.05)); });
+  b.lasting(() => { G2.put(b, P.ishigakiMoss); });
 
   // ---- what the later centuries moved out of the way
   if (!o.modern) {
@@ -229,7 +229,7 @@ export function parish(b: Builder, o: ParishOpts): void {
       B.box(x - 0.26, x + 0.26, 0.7, 2.0, z - 0.26, z + 0.26);
     }
     A.put(b, stone);
-    B.put(b, tint(stone, 0.05));
+    b.lasting(() => { B.put(b, tint(stone, 0.05)); });
   }
 
   // ---- the gate

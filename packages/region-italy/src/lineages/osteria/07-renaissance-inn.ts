@@ -181,8 +181,8 @@ export function buildRenaissanceInn(b: Builder, restored: boolean): void {
     for (const x of spread(4, -XO + 1, -1)) for (const z of [ZBI - 0.6, ZB + 0.8]) b.box(0.1, 2.4, 0.1, P.castIron, { at: [x, BTOP + 0.25, z] });
     for (const x of spread(4, -XO + 1, -1)) b.box(0.08, 0.1, ZBI - ZB - 1.2, P.castIron, { at: [x, BTOP + 2.65, tz] });
     for (const z of spread(7, ZB + 0.8, ZBI - 0.6)) b.box(9.4, 0.05, 0.08, P.oak, { at: [-5.6, BTOP + 2.75, z] });
-    b.blob(1.1, P.leaf, { at: [-8.6, BTOP + 2.8, tz], stretch: [1.4, 0.3, 1.6], detail: 0 });
-    b.blob(0.9, P.leafDark, { at: [-4.0, BTOP + 2.8, tz + 0.6], stretch: [1.6, 0.3, 1.2], detail: 0 });
+    b.lasting(() => { b.blob(1.1, P.leaf, { at: [-8.6, BTOP + 2.8, tz], stretch: [1.4, 0.3, 1.6], detail: 0 }); });
+    b.lasting(() => { b.blob(0.9, P.leafDark, { at: [-4.0, BTOP + 2.8, tz + 0.6], stretch: [1.6, 0.3, 1.2], detail: 0 }); });
   }
 
   // ---------------- left side of the yard: the old inn's wall, given a tiled coping

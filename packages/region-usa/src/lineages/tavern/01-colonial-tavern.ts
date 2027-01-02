@@ -17,25 +17,27 @@ const INSET = 1.15;
  * four horses, facing local +Z.
  */
 function stageWagon(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    const wood = P.oak;
-    const red = tint(P.barnRed, 0.05);
-    b.box(1.5, 0.5, 3.8, wood, { at: [0, 0.85, 0] });
-    b.box(1.6, 0.08, 3.9, tint(wood, -0.1), { at: [0, 1.35, 0] });
-    // the canvas tilt on its hoops, with the ends open
-    b.vault(1.7, 3.6, P.cream, { at: [0, 1.55, 0], squash: 0.75, segs: 8 });
-    b.sym((s) => b.box(0.08, 0.2, 3.7, tint(wood, -0.05), { at: [s * 0.8, 1.35, 0] }));
-    for (const z of [-1.3, 0, 1.3]) b.box(1.3, 0.08, 0.3, wood, { at: [0, 1.4, z] }); // benches
-    b.box(1.3, 0.5, 0.06, P.windowDark, { at: [0, 1.7, -1.78] });
-    b.box(0.08, 0.08, 3.2, tint(wood, -0.1), { at: [0, 0.55, 3.2] }); // the pole
-    b.sym((s) => {
-      wheel(b, [s * 0.85, 0, -1.2], 0.68, red);
-      wheel(b, [s * 0.85, 0, 1.25], 0.5, red);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const wood = P.oak;
+      const red = tint(P.barnRed, 0.05);
+      b.box(1.5, 0.5, 3.8, wood, { at: [0, 0.85, 0] });
+      b.box(1.6, 0.08, 3.9, tint(wood, -0.1), { at: [0, 1.35, 0] });
+      // the canvas tilt on its hoops, with the ends open
+      b.vault(1.7, 3.6, P.cream, { at: [0, 1.55, 0], squash: 0.75, segs: 8 });
+      b.sym((s) => b.box(0.08, 0.2, 3.7, tint(wood, -0.05), { at: [s * 0.8, 1.35, 0] }));
+      for (const z of [-1.3, 0, 1.3]) b.box(1.3, 0.08, 0.3, wood, { at: [0, 1.4, z] }); // benches
+      b.box(1.3, 0.5, 0.06, P.windowDark, { at: [0, 1.7, -1.78] });
+      b.box(0.08, 0.08, 3.2, tint(wood, -0.1), { at: [0, 0.55, 3.2] }); // the pole
+      b.sym((s) => {
+        wheel(b, [s * 0.85, 0, -1.2], 0.68, red);
+        wheel(b, [s * 0.85, 0, 1.25], 0.5, red);
+      });
+      horse(b, [-0.45, 0, 3.3], 0, 0x6b4a32);
+      horse(b, [0.45, 0, 3.3], 0, 0x3d2c22);
+      horse(b, [-0.45, 0, 5.4], 0, 0x8a6a4a);
+      horse(b, [0.45, 0, 5.4], 0, 0x5a4030);
     });
-    horse(b, [-0.45, 0, 3.3], 0, 0x6b4a32);
-    horse(b, [0.45, 0, 3.3], 0, 0x3d2c22);
-    horse(b, [-0.45, 0, 5.4], 0, 0x8a6a4a);
-    horse(b, [0.45, 0, 5.4], 0, 0x5a4030);
   });
 }
 
@@ -142,18 +144,20 @@ export const colonialTavern: BuildingDef = {
       b.box(0.24, 4.3, 0.24, wood);
       b.box(1.6, 0.14, 0.12, wood, { at: [0.7, 4.0, 0] });
       b.beam([0, 3.4, 0], [0.6, 4.0, 0], 0.08, 0.08, wood);
-      b.box(1.3, 1.3, 0.1, P.doorBlue, { at: [0.75, 2.55, 0] });
-      b.box(1.4, 0.08, 0.14, wood, { at: [0.75, 3.85, 0] });
-      for (const z of [0.06, -0.06]) {
-        const f = z > 0 ? '+z' : '-z';
-        b.panel(0.6, 0.6, P.gold, { at: [0.75, 2.9, z], facing: f, shape: 'circle', depth: 0.03 });
-        for (let i = 0; i < 8; i++) {
-          const a = (i / 8) * Math.PI * 2;
-          b.panel(0.07, 0.24, P.gold, { at: [0.75 + Math.sin(a) * 0.36, 3.2 + Math.cos(a) * 0.36 - 0.12, z], facing: f, rot: [0, 0, -a], depth: 0.02 });
+      b.loose(() => {
+        b.box(1.3, 1.3, 0.1, P.doorBlue, { at: [0.75, 2.55, 0] });
+        b.box(1.4, 0.08, 0.14, wood, { at: [0.75, 3.85, 0] });
+        for (const z of [0.06, -0.06]) {
+          const f = z > 0 ? '+z' : '-z';
+          b.panel(0.6, 0.6, P.gold, { at: [0.75, 2.9, z], facing: f, shape: 'circle', depth: 0.03 });
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2;
+            b.panel(0.07, 0.24, P.gold, { at: [0.75 + Math.sin(a) * 0.36, 3.2 + Math.cos(a) * 0.36 - 0.12, z], facing: f, rot: [0, 0, -a], depth: 0.02 });
+          }
         }
-      }
-      b.box(0.04, 0.12, 0.04, P.iron, { at: [0.3, 3.85 - 0.12, 0] });
-      b.box(0.04, 0.12, 0.04, P.iron, { at: [1.2, 3.85 - 0.12, 0] });
+        b.box(0.04, 0.12, 0.04, P.iron, { at: [0.3, 3.85 - 0.12, 0] });
+        b.box(0.04, 0.12, 0.04, P.iron, { at: [1.2, 3.85 - 0.12, 0] });
+      });
     });
 
     // ---------------- the stable yard: a stone-and-log stable, pump and trough, a fence and gate

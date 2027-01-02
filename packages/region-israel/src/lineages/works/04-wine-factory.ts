@@ -106,7 +106,7 @@ export const wineFactory: BuildingDef = {
     // a pile in each arch, two high
     const J = new Bag();
     for (let a = 0; a < 5; a++) { if (a === 2) continue; const z = sz + (a - 2) * ((sd - 2 * tw) / 5); for (let r = 0; r < 2; r++) for (let i = 0; i < 5 - r; i++) lying(SX0 + 1.75, 0.06 + r * 0.26, z + (i - (4 - r) / 2) * 0.32, J, -1); }
-    J.put(b, jar);
+    b.loose(() => { J.put(b, jar); });
     if (open) pots(b, [...grid(10.4, 12.2, 5, SZ0 + 1.2, SZ1 - 1.4, 7, 0.06, 0.04)], [[0.06, 0], [0.16, 0.3], [0.09, 0.82], [0, 0.82]], tint(jar, 0.03), { n: 5 });
 
     // ---- the kiln at the back, its stoke hole, a heap of wasters, jars drying

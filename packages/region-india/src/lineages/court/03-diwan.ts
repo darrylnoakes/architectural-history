@@ -84,12 +84,14 @@ export const diwan: BuildingDef = {
     // ---- the platform of judgement, in the court, with an awning on poles
     b.box(7.6, 1.15, 3.9, slab, { at: [HX, 0, HZ + 7.8] });
     b.box(7.9, 0.14, 4.2, tint(slab, 0.06), { at: [HX, 1.15, HZ + 7.8] });
-    b.box(4.2, 0.06, 2.4, P.sindoor, { at: [HX, 1.29, HZ + 7.7], jitter: false });
-    b.log(0.24, 1.6, P.chunam, { at: [HX, 1.33, HZ + 7.0], segs: 7 });
-    b.sym((s) => {
-      for (const z of [6.15, 9.4]) b.cyl(0.06, z < 7 ? 2.9 : 2.4, P.bark, { at: [HX + s * 2.9, 1.29, HZ + z], segs: 5 });
+    b.loose(() => {
+      b.box(4.2, 0.06, 2.4, P.sindoor, { at: [HX, 1.29, HZ + 7.7], jitter: false });
+      b.log(0.24, 1.6, P.chunam, { at: [HX, 1.33, HZ + 7.0], segs: 7 });
+      b.sym((s) => {
+        for (const z of [6.15, 9.4]) b.cyl(0.06, z < 7 ? 2.9 : 2.4, P.bark, { at: [HX + s * 2.9, 1.29, HZ + z], segs: 5 });
+      });
+      b.beam([HX, 4.22, HZ + 5.8], [HX, 3.62, HZ + 9.75], 6.4, 0.06, P.saffron);
     });
-    b.beam([HX, 4.22, HZ + 5.8], [HX, 3.62, HZ + 9.75], 6.4, 0.06, P.saffron);
     b.collider(7.6, 3.9, { at: [HX, 0, HZ + 7.8] });
 
     // ---- the treasury: a battered tower with one door

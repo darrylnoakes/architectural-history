@@ -92,9 +92,11 @@ export const weavingBureau: BuildingDef = {
     b.sym((s) => plaque(b, 0.5, 2.0, P.lacquerBlack, P.gold, { at: [s * 2.35, 1.2, GZ + 0.2], facing: '+z', n: 4, vertical: true }));
     b.curvedRoof(9.4, 4.0, 1.9, tile, { at: [0, 4.5, GZ], form: 'xieshan', ...jn, overhang: 1.0, upturn: 0.8, gableAt: 0.45, segs: 3 });
     // a pair of paper lanterns at the gate
-    b.sym((s) => {
-      b.cyl(0.24, 0.5, P.windowLit, { at: [s * 1.95, 3.3, GZ + 2.05], segs: 8, rTop: 0.2 });
-      b.box(0.04, 0.3, 0.04, P.lacquerBlack, { at: [s * 1.95, 3.8, GZ + 2.05] });
+    b.loose(() => {
+      b.sym((s) => {
+        b.cyl(0.24, 0.5, P.windowLit, { at: [s * 1.95, 3.3, GZ + 2.05], segs: 8, rTop: 0.2 });
+        b.box(0.04, 0.3, 0.04, P.lacquerBlack, { at: [s * 1.95, 3.8, GZ + 2.05] });
+      });
     });
     b.light([0, 0, GZ + 3.2], 4.5, 0xffb060);
 
@@ -128,9 +130,11 @@ export const weavingBureau: BuildingDef = {
     }
     b.sym((s) => b.box(0.1, 2.6, 0.1, P.bamboo, { at: [s * 8.2, 0, -6.4] }));
     b.box(16.6, 0.07, 0.07, P.bamboo, { at: [0, 2.6, -6.4] });
-    for (const [i, c] of [0x2f466b, SILK, 0x9c3a2e, 0x2f466b, 0xd6a536, SILK, 0x3f7a55, 0x2f466b].entries()) {
-      b.box(0.3, 1.1, 0.06, c, { at: [-6.5 + i * 1.85, 1.5, -6.4] });
-    }
+    b.loose(() => {
+      for (const [i, c] of [0x2f466b, SILK, 0x9c3a2e, 0x2f466b, 0xd6a536, SILK, 0x3f7a55, 0x2f466b].entries()) {
+        b.box(0.3, 1.1, 0.06, c, { at: [-6.5 + i * 1.85, 1.5, -6.4] });
+      }
+    });
     const sz = -10.4;
     b.box(16, 3.4, 4, plaster, { at: [0, 0, sz] });
     b.box(16.1, 0.45, 4.1, P.greyBrick, { at: [0, 0, sz] });

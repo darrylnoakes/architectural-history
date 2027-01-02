@@ -73,7 +73,7 @@ export const buriedTemple: BuildingDef = {
     const S = new Tri();
     for (let i = 0; i < 9; i++) { const y = 5.4 + i * 0.36, z = -1.4 - i * 0.62; S.box((u, v, w) => [14.6 - i * 0.28 + u, v, z + w], -1.0, 1.0, 3.6, y, -0.36, 0.36); }
     S.box((u, v, w) => [11.2 + u, v, -7.6 + w], -2.6, 2.6, 6.6, 8.3, -1, 1);
-    S.put(b, tint(P.silsilaSandstone, -0.05));
+    b.solid(() => S.put(b, tint(P.silsilaSandstone, -0.05)));
     // ---- animals, trees, a stand of jars by the way in
     donkey(b, [-3.4, G(-3.4, 19.4), 19.4], 0.6, { panniers: true });
     waterJars(b, [4.6, G(4.6, 21.4) - 0.05, 21.4], -0.3, { n: 2, roof: true });
@@ -81,8 +81,10 @@ export const buriedTemple: BuildingDef = {
     datePalm(b, 9.5, [16.2, G(16.2, 14) - 0.3, 14], { seed: 7 });
     // ---- night: two ovens and a lamp or so
     for (const [x, y, z] of [[6.2, G(6.2, 17.8), 17.9], [-1.8, R, -15.7], [2.6, F, 5.3]]) {
-      b.box(0.3, 0.2, 0.08, P.reliefYellow, { at: [x, y + 0.14, z - 0.24], glow: true, jitter: false });
-      b.light([x, y + 0.1, z], 2.4, 0xff9a50);
+      b.loose(() => {
+        b.box(0.3, 0.2, 0.08, P.reliefYellow, { at: [x, y + 0.14, z - 0.24], glow: true, jitter: false });
+        b.light([x, y + 0.1, z], 2.4, 0xff9a50);
+      });
     }
     // ---- walkers go up and over: the mound in steps of 4 m, and the roof
     for (let x = -34; x <= 34; x += 4) for (let z = -46; z <= 42; z += 4) {

@@ -5,7 +5,7 @@ town followed through its whole history. Every plot keeps its purpose while its 
 in the manner of each age, so you can watch a family home go from Iron Age hut to low-energy flats
 without leaving the spot.
 
-Nine regions are built:
+Ten regions are built:
 
 - **England**: a market town on a river, 500 BC to today. 128 buildings. The Roman town falls into
   ruin and is forgotten; almost everything is rebuilt again and again. From 1850 it spreads:
@@ -102,6 +102,23 @@ Nine regions are built:
   inhabitants are expelled; immigrants are housed in a camp of tents and huts and then in estates
   of plain blocks, and much of the old town is pulled down. Towers, a motorway and a fast railway
   come last. The mound is a park, with its gate and its stones dug out.
+- **Greece**: a town of the north-east Peloponnese, between a gulf and a citadel rock, 2700 BC to
+  today. 151 buildings. It begins beside a low knoll, with a great house roofed in baked tiles
+  that burns about 2200 BC, and goes on there as a citadel of huge stones with a beehive tomb in
+  the slope. After the palaces fall the town starts again on a terrace above the plain: a temple
+  of stone and tile whose seven columns stand in every later age, a long porch beside the market,
+  a theatre in the hillside, potters' yards, and ship sheds on the shore. Rome destroys it in
+  146 BC and leaves it all but empty for a century, then founds a colony on the same ground with a
+  forum, a basilica, baths, a fountain court and an aqueduct. Earthquakes, raids and plague thin
+  it, and from about 600 the town is on the rock, with a few rooms built into the ruins below.
+  It comes down again under Byzantium, with small domed churches, a monastery, and yards for
+  glass and silk. Franks, Venetians and Ottomans hold the castle and its three gates in turn, over
+  a loose town of gardens with mosques, a bath, a khan and a bey's house. The war of 1821 leaves
+  little of it with a roof. The earthquake of 1858 moves the town to a grid of streets by the
+  sea, where currant stores, a railway, a canal and neoclassical houses follow, and the
+  earthquake of 1928 has it rebuilt in concrete. Refugees' houses, blocks of flats, a motorway
+  and rooms to let come last. On the terrace the old village is cleared from its middle outward,
+  so that the ancient city can be dug and shown.
 
 What you can do in any of them:
 
@@ -156,6 +173,7 @@ packages/
   region-india/      And for India: 124 buildings in eighteen lineages.
   region-egypt/      And for Egypt: 125 buildings in eighteen lineages.
   region-israel/     And for Israel: 138 buildings in twenty lineages.
+  region-greece/     And for Greece: 151 buildings in twenty-two lineages.
 docs/
   BUILDING_GUIDE.md  How to write a building.
   LINEAGES.md        The brief for every lineage and stage in the England region, and the timing rules.
@@ -167,6 +185,7 @@ docs/
   LINEAGES-india.md  The brief for India.
   LINEAGES-egypt.md  The brief for Egypt.
   LINEAGES-israel.md The brief for Israel.
+  LINEAGES-greece.md The brief for Greece.
   REGIONS.md         How regions fit the platform, and the plan for further ones.
 tools/
   shot.mjs           Screenshots of buildings from the gallery page, for authoring.
@@ -174,7 +193,7 @@ tools/
 
 A **region** is data: a list of eras, a list of lineages (a plot of land and the sequence of buildings
 on it), the site the town stands on, and a town plan saying where each lineage stands, which plots stop
-rebuilding and survive, and which appear late. A new region (Israel, Greece) is a new
+rebuilding and survive, and which appear late. A new region (Germany, Mesoamerica) is a new
 `packages/region-*`, registered in `apps/town/src/regions.ts`; a new presentation (for example a long road where distance is time) is a new
 `apps/*` that reads the same regions.
 
@@ -205,7 +224,7 @@ next step up, waiting longer after each try that fails (`apps/town/src/world/pac
 on a device set to reduce motion. Choosing one of the three by name holds to it.
 
 Handy URL parameters: `/?y=1350` opens the town in a given year and skips the introduction;
-`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan`, `?r=india`, `?r=egypt` or `?r=israel` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
+`?r=italy`, `?r=france`, `?r=usa`, `?r=china`, `?r=japan`, `?r=india`, `?r=egypt`, `?r=israel` or `?r=greece` opens another region; `?q=low` (or `?q=high`) sets the graphics for that visit; `?a=full`, `minimal`, `none` or `auto` sets the animation; `?n=1` opens it at night.
 
 ## Ideas for later
 
@@ -217,7 +236,7 @@ Recorded here so they are not lost; none of this is built.
   and vegetation. The kit already tags every surface with a named material, which is the hook for it.
 - **The long road.** A second app where distance is time: one road, each era a district along it,
   with driving as well as walking and flying.
-- **More regions.** Israel and others, each as its own town. The
+- **More regions.** Germany, Mesoamerica and others, each as its own town. The
   plan is in `docs/REGIONS.md`.
 - **Links between regions.** Where an idea crossed a border and both ends are built ("Palladio
   reaches England"), let the entry open the other region in that year.

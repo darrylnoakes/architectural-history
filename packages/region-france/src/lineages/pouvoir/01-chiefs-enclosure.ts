@@ -68,7 +68,7 @@ function granary(b: Builder, x: number, z: number, rot: number): void {
     b.box(3.0, 0.2, 3.0, P.oak, { at: [0, 1.6, 0] });
     b.box(2.6, 1.8, 2.6, P.wattle, { at: [0, 1.8, 0] });
     b.pyramid(3.4, 3.4, 2.2, P.thatch, { at: [0, 3.5, 0] });
-    b.beam([0, 0, 2.4], [0, 1.7, 1.3], 0.25, 0.2, P.oakDark);
+    b.loose(() => { b.beam([0, 0, 2.4], [0, 1.7, 1.3], 0.25, 0.2, P.oakDark); });
   });
   b.collider(3.0, 3.0, { at: [x, 0, z] });
 }
@@ -119,10 +119,12 @@ export const chiefsEnclosure: BuildingDef = {
     // the assembly ground: a hearth ringed with log seats
     b.cyl(1.2, 0.25, P.rubble, { at: [0, 0, 7], segs: 8 });
     b.cyl(0.7, 0.3, P.soil, { at: [0, 0, 7], segs: 8 });
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2 + 0.3;
-      b.log(0.25, 2.6, P.oak, { at: [Math.cos(a) * 4, 0, 7 + Math.sin(a) * 4], rotY: -a + Math.PI / 2, segs: 6 });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.3;
+        b.log(0.25, 2.6, P.oak, { at: [Math.cos(a) * 4, 0, 7 + Math.sin(a) * 4], rotY: -a + Math.PI / 2, segs: 6 });
+      }
+    });
     // a cattle pen and storage pits with their lids
     const pen: XZ[] = [[-19.5, -6], [-11, -6], [-11, -2], [-19.5, -2]];
     for (let i = 0; i < pen.length - 1; i++) wallSeg(b, pen[i], pen[i + 1], 0.12, 1.1, P.oakDark);

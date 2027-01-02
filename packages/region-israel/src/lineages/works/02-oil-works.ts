@@ -85,19 +85,19 @@ export const oilWorks: BuildingDef = {
     boxes(b, [[X0 + 1.1, 0.05, 9.3, 0.6, 0.42, 3.6]], tint(mud, -0.04)); pots(b, [[X0 + 1.1, 0.47, 8.4], [X0 + 1.1, 0.47, 9.2], [CX + 1.6, 0.06, 7.8], [CX + 2.2, 0.06, 7.8]], JAR, P.terracotta, { n: 7 });
 
     // an oil lamp on the bench
-    b.box(0.16, 0.1, 0.16, P.windowLit, { at: [X0 + 1.1, 0.47, 10.2] }); b.light([X0 + 2.2, 0.05, 10.2], 3.2, 0xffb060);
+    b.loose(() => { b.box(0.16, 0.1, 0.16, P.windowLit, { at: [X0 + 1.1, 0.47, 10.2] }); b.light([X0 + 2.2, 0.05, 10.2], 3.2, 0xffb060); });
 
     // ---- the roof: beams, brush and rolled earth, a parapet, olives drying, the roller
     if (!open) {
       b.mudRoof(W, Z1 - Z0, mud, { at: [CX, H, (Z0 + Z1) / 2], parapet: 0.45, only: ['+z', '+x'], spacing: 0.9, logColor: P.cedarBeam });
       roofRoller(b, [CX + 2.6, H + 0.28, 8.6], 0.5);
-      ground(b, [[CX - 4, -2], [CX - 1, -2], [CX - 1, 1.6], [CX - 4, 1.6]], P.reedMat, H + 0.33); heap(b, CX - 2.5, -0.2, 1.2, 0.2, 0x55502f, { y: H + 0.33 });
+      b.loose(() => { ground(b, [[CX - 4, -2], [CX - 1, -2], [CX - 1, 1.6], [CX - 4, 1.6]], P.reedMat, H + 0.33); heap(b, CX - 2.5, -0.2, 1.2, 0.2, 0x55502f, { y: H + 0.33 }); });
       pots(b, [[X0 + 1, H + 0.28, 10.6], [X0 + 1.6, H + 0.28, 10.8]], JAR, P.terracotta);
     }
 
     // ---- the yard: a ladder to the roof, heaps of olives and of black pulp, broken weights, a donkey
     yard(b, [-10, 10, -12.2, 12], 1.5, 0.45, tint(mud, -0.03), [['+z', 5.6, 2.8], ['+z', CX, W - 0.4]]);
-    if (!open) { const L: [V, V, number][] = [-0.25, 0.25].map((e) => [[2.5, 0.05, 1 + e], [1.04, H + 1.0, 1 + e], 0.07]); for (let i = 1; i < 11; i++) { const k = i / 11; L.push([[2.5 - 1.46 * k, 0.05 + (H + 0.95) * k, 0.72], [2.5 - 1.46 * k, 0.05 + (H + 0.95) * k, 1.28], 0.05]); } bars(b, L, P.cedarBeam); }
+    if (!open) { const L: [V, V, number][] = [-0.25, 0.25].map((e) => [[2.5, 0.05, 1 + e], [1.04, H + 1.0, 1 + e], 0.07]); for (let i = 1; i < 11; i++) { const k = i / 11; L.push([[2.5 - 1.46 * k, 0.05 + (H + 0.95) * k, 0.72], [2.5 - 1.46 * k, 0.05 + (H + 0.95) * k, 1.28], 0.05]); } b.loose(() => { bars(b, L, P.cedarBeam); }); }
     heap(b, 6.4, -6.2, 2.1, 1.05, pulp, { n: 11 }); heap(b, 3.6, -8.6, 1.4, 0.7, tint(pulp, 0.05)); heap(b, 7.4, 3.8, 1.3, 0.6, 0x55502f, { sx: 1.2 });
     baskets(b, [[5.6, 0.05, 4.6], [5.9, 0.05, 5.4], [6.8, 0.05, 5.7]], 0x55502f, 0.36);
     const spare: Bx[] = [[3.0, 0.04, -3.2, 1.1, 0.7, 1.1], [4.2, 0.04, -2.6, 0.6, 0.4, 0.8]]; boxes(b, spare, tint(P.mizziLimestone, -0.01));

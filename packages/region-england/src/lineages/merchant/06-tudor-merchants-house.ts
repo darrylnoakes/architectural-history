@@ -152,13 +152,15 @@ export const tudorMerchantsHouse: BuildingDef = {
     const kz = -6;
     well(b, kx, kz, hallStone, hallOak);
     b.box(7, 0.05, 7, P.gravel, { at: [kx, 0, kz] });
-    for (const [w, d, x, z] of [
-      [6.4, 0.35, 0, -3.1], [6.4, 0.35, 0, 3.1], [0.35, 6.4, -3.1, 0], [0.35, 6.4, 3.1, 0],
-    ] as const) b.box(w, 0.4, d, P.hedge, { at: [kx + x, 0, kz + z] });
-    // diagonal beds running in from the corners towards the well
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      b.box(2.6, 0.38, 0.3, P.hedge, { at: [kx + sx * 2.0, 0, kz + sz * 2.0], rotY: sx * sz * -Math.PI / 4 });
-    }
+    b.lasting(() => {
+      for (const [w, d, x, z] of [
+        [6.4, 0.35, 0, -3.1], [6.4, 0.35, 0, 3.1], [0.35, 6.4, -3.1, 0], [0.35, 6.4, 3.1, 0],
+      ] as const) b.box(w, 0.4, d, P.hedge, { at: [kx + x, 0, kz + z] });
+      // diagonal beds running in from the corners towards the well
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        b.box(2.6, 0.38, 0.3, P.hedge, { at: [kx + sx * 2.0, 0, kz + sz * 2.0], rotY: sx * sz * -Math.PI / 4 });
+      }
+    });
     gardenWalls(b, { toStreet: true });
     // a lean-to kitchen against the back of the street range
     b.box(4, 2.6, 3.4, infill, { at: [5.5, 0, 3.3] });

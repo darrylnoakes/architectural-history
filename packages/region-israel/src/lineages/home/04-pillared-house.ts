@@ -73,7 +73,7 @@ export const pillaredHouse: BuildingDef = {
         if (i === n - 1 || i === (k === s ? 3 : 1)) continue;
         const d = (run - 0.45) / (n - 1);
         bx(b, k * px - 0.17, k * px + 0.17, 0, k === s ? 0.55 : 0.75, z + 0.2, z + d - 0.2, tint(stone, -0.05));
-        if (k === s) floors(b, [[k * px - 0.1, k * px + 0.1, z + 0.28, z + d - 0.28]], 0.56, P.barleyField);
+        b.loose(() => { if (k === s) floors(b, [[k * px - 0.1, k * px + 0.1, z + 0.28, z + d - 0.28]], 0.56, P.barleyField); });
       }
 
     // ---- the broad room, two storeys, and the upper rooms over the side spaces

@@ -145,7 +145,7 @@ export const saidiHouse: BuildingDef = {
     b.group({ at: [0, 0, -7.58] }, () => flats(b, [[s * 2.4, 0, 1.3, 1.9]], SHADE, 0.02));
     // a stand of water jars, the oven, the beasts
     for (const i of [0, 1]) jar(b, [s * 3.8, 0.3, -0.3 - i * 0.65], 0.28, P.mudBrickPale, 1.25);
-    bx(b, ...span(s * 3.5, s * 4.1), 0, 0.3, -1.3, 0.05, tint(P.palmLog, 0.05));
+    b.loose(() => bx(b, ...span(s * 3.5, s * 4.1), 0, 0.3, -1.3, 0.05, tint(P.palmLog, 0.05)));
     oven(b, [s * 3.5, 0, -3.6], 0.58, -s * 1.4, tint(P.mudBrickEgypt, -0.03), true);
     const beast = oneOf(b, 'beast', ['donkey', 'goats', 'none', 'donkey']);
     if (beast === 'donkey') donkey(b, [s * 0.6, 0, -6.4], s * 1.2, { panniers: maybe(b, 'load', 0.4) });

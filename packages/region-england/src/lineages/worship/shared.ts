@@ -501,28 +501,32 @@ export function ballflower(b: Builder, x0: number, z0: number, x1: number, z1: n
 
 /** A stone churchyard cross on a stepped base. */
 export function churchyardCross(b: Builder, at: Vec3, stone: number, broken = false) {
-  b.group({ at }, () => {
-    b.box(1.9, 0.3, 1.9, stone);
-    b.box(1.4, 0.3, 1.4, stone, { at: [0, 0.3, 0] });
-    b.box(0.95, 0.3, 0.95, stone, { at: [0, 0.6, 0] });
-    b.box(0.55, 0.45, 0.55, stone, { at: [0, 0.9, 0] });
-    const sh = broken ? 1.1 : 3.2;
-    b.cyl(0.16, sh, stone, { at: [0, 1.35, 0], rTop: 0.12, segs: 8 });
-    if (!broken) {
-      b.box(0.8, 0.18, 0.18, stone, { at: [0, 4.0, 0] });
-      b.box(0.18, 0.7, 0.18, stone, { at: [0, 3.8, 0] });
-    }
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.box(1.9, 0.3, 1.9, stone);
+      b.box(1.4, 0.3, 1.4, stone, { at: [0, 0.3, 0] });
+      b.box(0.95, 0.3, 0.95, stone, { at: [0, 0.6, 0] });
+      b.box(0.55, 0.45, 0.55, stone, { at: [0, 0.9, 0] });
+      const sh = broken ? 1.1 : 3.2;
+      b.cyl(0.16, sh, stone, { at: [0, 1.35, 0], rTop: 0.12, segs: 8 });
+      if (!broken) {
+        b.box(0.8, 0.18, 0.18, stone, { at: [0, 4.0, 0] });
+        b.box(0.18, 0.7, 0.18, stone, { at: [0, 3.8, 0] });
+      }
+    });
   });
 }
 
 /** A Saxon-style tall preaching cross with a wheel head (a flat slab cross). */
 export function saxonCross(b: Builder, at: Vec3, stone: number) {
-  b.group({ at, rotY: Math.PI / 2 }, () => {
-    b.box(0.9, 0.5, 0.7, stone);
-    b.box(0.42, 3.2, 0.26, stone, { at: [0, 0.5, 0] });
-    b.box(1.2, 0.36, 0.26, stone, { at: [0, 3.3, 0] });
-    b.box(0.42, 0.55, 0.26, stone, { at: [0, 3.66, 0] });
-    b.extrude(circlePts(0, 3.48, 0.52, 10), 0.18, tint(stone, -0.05), { at: [0, 0, 0], holes: [circlePts(0, 3.48, 0.36, 10)] });
+  return b.lasting(() => {
+    b.group({ at, rotY: Math.PI / 2 }, () => {
+      b.box(0.9, 0.5, 0.7, stone);
+      b.box(0.42, 3.2, 0.26, stone, { at: [0, 0.5, 0] });
+      b.box(1.2, 0.36, 0.26, stone, { at: [0, 3.3, 0] });
+      b.box(0.42, 0.55, 0.26, stone, { at: [0, 3.66, 0] });
+      b.extrude(circlePts(0, 3.48, 0.52, 10), 0.18, tint(stone, -0.05), { at: [0, 0, 0], holes: [circlePts(0, 3.48, 0.36, 10)] });
+    });
   });
 }
 

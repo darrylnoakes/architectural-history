@@ -18,12 +18,14 @@ const CH = 5.2; // coach-house height
 
 /** A horse standing, facing local +Z. */
 function horse(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
-    for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
-    b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
-    b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
-    b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
+      for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
+      b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
+      b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
+      b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+    });
   });
 }
 
@@ -165,16 +167,18 @@ export const postingInn: BuildingDef = {
     b.box(3.8, 0.05, 0.8, P.water, { at: [0, 0.74, ZS + 0.6], jitter: false, mat: 'glass' });
 
     // ---------------- in the court: a travelling coach and the post horses
-    b.group({ at: [-1.6, 0, -1.2], rotY: 0.15 }, () => {
-      b.box(1.5, 1.4, 2.4, P.doorRed, { at: [0, 1.0, 0] });
-      b.box(1.6, 0.1, 2.5, P.black, { at: [0, 2.4, 0] });
-      b.sym((s) => b.window(0.7, 0.6, { at: [s * 0.76, 1.55, 0], facing: s > 0 ? '+x' : '-x', frame: P.gold, border: 0.05 }));
-      b.box(1.3, 0.12, 1.0, P.black, { at: [0, 1.3, 1.6] });
-      b.box(1.2, 0.5, 0.1, P.black, { at: [0, 1.4, 2.05] });
-      b.box(0.08, 0.08, 4.6, P.oakDark, { at: [0, 0.6, 0.3] });
-      b.sym((s) => {
-        b.log(0.6, 0.08, P.oakDark, { at: [s * 0.85, 0, -0.8], segs: 10 });
-        b.log(0.45, 0.08, P.oakDark, { at: [s * 0.85, 0, 1.0], segs: 10 });
+    b.loose(() => {
+      b.group({ at: [-1.6, 0, -1.2], rotY: 0.15 }, () => {
+        b.box(1.5, 1.4, 2.4, P.doorRed, { at: [0, 1.0, 0] });
+        b.box(1.6, 0.1, 2.5, P.black, { at: [0, 2.4, 0] });
+        b.sym((s) => b.window(0.7, 0.6, { at: [s * 0.76, 1.55, 0], facing: s > 0 ? '+x' : '-x', frame: P.gold, border: 0.05 }));
+        b.box(1.3, 0.12, 1.0, P.black, { at: [0, 1.3, 1.6] });
+        b.box(1.2, 0.5, 0.1, P.black, { at: [0, 1.4, 2.05] });
+        b.box(0.08, 0.08, 4.6, P.oakDark, { at: [0, 0.6, 0.3] });
+        b.sym((s) => {
+          b.log(0.6, 0.08, P.oakDark, { at: [s * 0.85, 0, -0.8], segs: 10 });
+          b.log(0.45, 0.08, P.oakDark, { at: [s * 0.85, 0, 1.0], segs: 10 });
+        });
       });
     });
     horse(b, [1.8, 0, 1.6], 2.6, 0x6b4a32);

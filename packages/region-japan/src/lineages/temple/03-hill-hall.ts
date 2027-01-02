@@ -42,16 +42,18 @@ export const hillHall: BuildingDef = {
     const white = P.shikkuiAged;
 
     // ---- the bank, and the rocks that break out of it
-    const G = new Tri();
-    const nx = 18, nz = 12;
-    const gx = (i: number) => -23.6 + (47.2 * i) / nx, gz = (j: number) => -31.8 + (32.4 * j) / nz;
-    const at = (i: number, j: number): Vec3 => [gx(i), bank(gx(i), gz(j)) + 0.02, gz(j)];
-    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) G.quad(at(i, j + 1), at(i + 1, j + 1), at(i + 1, j), at(i, j));
-    G.put(b, mix(P.moss, P.grass, 0.2));
     const rock = P.ishigaki;
-    for (const [x, z, r] of [[-11, -4.6, 1.9], [-13.6, -6.6, 1.5], [-9.6, -2.2, 1.1], [10.6, -7.4, 1.6], [-5.4, -5.6, 1.4], [2.4, -5.2, 1.3], [-17, -9.6, 1.6], [6.6, -3.6, 0.9]]) {
-      b.blob(r, tint(rock, ((x * 7) % 5) * 0.012 - 0.03), { at: [x, bank(x, z) + r * 0.15, z], stretch: [1.2, 0.9, 0.9], detail: 0, rotY: x });
-    }
+    b.solid(() => {
+      const G = new Tri();
+      const nx = 18, nz = 12;
+      const gx = (i: number) => -23.6 + (47.2 * i) / nx, gz = (j: number) => -31.8 + (32.4 * j) / nz;
+      const at = (i: number, j: number): Vec3 => [gx(i), bank(gx(i), gz(j)) + 0.02, gz(j)];
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) G.quad(at(i, j + 1), at(i + 1, j + 1), at(i + 1, j), at(i, j));
+      G.put(b, mix(P.moss, P.grass, 0.2));
+      for (const [x, z, r] of [[-11, -4.6, 1.9], [-13.6, -6.6, 1.5], [-9.6, -2.2, 1.1], [10.6, -7.4, 1.6], [-5.4, -5.6, 1.4], [2.4, -5.2, 1.3], [-17, -9.6, 1.6], [6.6, -3.6, 0.9]]) {
+        b.blob(r, tint(rock, ((x * 7) % 5) * 0.012 - 0.03), { at: [x, bank(x, z) + r * 0.15, z], stretch: [1.2, 0.9, 0.9], detail: 0, rotY: x });
+      }
+    });
 
     const roof = { form: 'hip' as const, edge: 0.3, sag: 0.3, upturn: 0.14, sweep: 1, hips: false, segs: 3, ridgeEnds: 'oni' as const, ridgeForm: 'noshi' as const, ridgeH: 0.42, ridgeColor: P.ibushiTileOld, soffit: wood };
 

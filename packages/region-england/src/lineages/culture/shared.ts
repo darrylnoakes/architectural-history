@@ -62,12 +62,14 @@ export function roundArch(xc: number, y0: number, w: number, h: number, segs = 8
 
 /** A grazing sheep, about 1.3 m long, facing rotY. */
 export function sheep(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.blob(0.42, P.cream, { at: [0, 0.68, 0], stretch: [0.9, 0.75, 1.45], detail: 0 });
-    b.blob(0.17, P.black, { at: [0, 0.6, 0.62], stretch: [0.8, 0.9, 1.3], detail: 0 });
-    for (const [x, z] of [[-0.18, 0.3], [0.18, 0.3], [-0.18, -0.3], [0.18, -0.3]] as Pt[]) {
-      b.box(0.08, 0.42, 0.08, P.black, { at: [x, 0, z] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.blob(0.42, P.cream, { at: [0, 0.68, 0], stretch: [0.9, 0.75, 1.45], detail: 0 });
+      b.blob(0.17, P.black, { at: [0, 0.6, 0.62], stretch: [0.8, 0.9, 1.3], detail: 0 });
+      for (const [x, z] of [[-0.18, 0.3], [0.18, 0.3], [-0.18, -0.3], [0.18, -0.3]] as Pt[]) {
+        b.box(0.08, 0.42, 0.08, P.black, { at: [x, 0, z] });
+      }
+    });
   });
 }
 

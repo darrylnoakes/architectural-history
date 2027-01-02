@@ -68,11 +68,13 @@ export const sixtiesFactory: BuildingDef = {
     b.box(14.8, 1.1, 2.0, P.concrete, { at: [8.5, 0, front + 1.0] }); // loading dock
     b.box(15.6, 0.3, 3.6, P.cladWhite, { at: [8.5, 4.6, front + 1.8] });
     // a lorry backed up to the dock
-    b.group({ at: [13.5, 0, front + 5.5] }, () => {
-      b.box(2.4, 2.8, 6.0, P.cladWhite, { at: [0, 1.1, -0.9] });
-      b.box(2.3, 2.0, 1.8, P.cladRed, { at: [0, 0.6, 3.0] });
-      b.box(2.1, 0.8, 0.06, P.glassDark, { at: [0, 1.6, 3.92], mat: 'glass' });
-      for (const z of [-2.8, -1.6, 3.0]) b.sym((s) => b.log(0.45, 0.3, P.black, { at: [s * 1.05, 0, z], segs: 10 }));
+    b.loose(() => {
+      b.group({ at: [13.5, 0, front + 5.5] }, () => {
+        b.box(2.4, 2.8, 6.0, P.cladWhite, { at: [0, 1.1, -0.9] });
+        b.box(2.3, 2.0, 1.8, P.cladRed, { at: [0, 0.6, 3.0] });
+        b.box(2.1, 0.8, 0.06, P.glassDark, { at: [0, 1.6, 3.92], mat: 'glass' });
+        for (const z of [-2.8, -1.6, 3.0]) b.sym((s) => b.log(0.45, 0.3, P.black, { at: [s * 1.05, 0, z], segs: 10 }));
+      });
     });
     b.box(16, 0.03, 7.4, P.tarmac, { at: [8.5, 0, front + 5.1], jitter: false });
 

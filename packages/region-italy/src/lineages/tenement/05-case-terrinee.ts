@@ -86,37 +86,41 @@ export const caseTerrinee: BuildingDef = {
     for (const gx of [-8.6, 0.4, 8.8]) {
       for (let k = 0; k < 4; k++) {
         patch(b, 4.4, 0.6, P.soil, [gx, -1.6 - k * 1.25], 0.1);
-        for (let j = 0; j < 4; j++) b.blob(0.22, b.pick([P.leaf, P.leafDark, P.hedge]), { at: [gx - 1.6 + j * 1.05, 0.18, -1.6 - k * 1.25], detail: 0 });
+        b.lasting(() => { for (let j = 0; j < 4; j++) b.blob(0.22, b.pick([P.leaf, P.leafDark, P.hedge]), { at: [gx - 1.6 + j * 1.05, 0.18, -1.6 - k * 1.25], detail: 0 }); });
       }
     }
     for (const fx of [-4.2, 4.6]) hurdles(b, [fx, -0.6], [fx, -7.2], { h: 0.95 });
     hurdles(b, [-12.6, -7.4], [12.6, -7.4], { h: 0.95 });
     // bean poles in one plot
-    for (let k = 0; k < 6; k++) {
-      const px = 7.0 + (k % 3) * 0.8;
-      const pz = -5.4 - Math.floor(k / 3) * 0.9;
-      b.beam([px, 0, pz], [px + 0.2, 1.8, pz + 0.1], 0.04, 0.04, P.oakSilver);
-    }
+    b.lasting(() => {
+      for (let k = 0; k < 6; k++) {
+        const px = 7.0 + (k % 3) * 0.8;
+        const pz = -5.4 - Math.floor(k / 3) * 0.9;
+        b.beam([px, 0, pz], [px + 0.2, 1.8, pz + 0.1], 0.04, 0.04, P.oakSilver);
+      }
+    });
     // a shared well at the edge of the gardens, a fig tree, a pig in a little sty
     wellHead(b, -4.2, 5.8, P.tufa);
     b.tree(4.2, { at: [-0.6, 0, -6.4], kind: 'round', color: P.leafDark });
     b.box(2.0, 0.8, 1.6, P.oakSilver, { at: [11.6, 0, -2.0] });
     b.shed(2.2, 1.8, 0.5, P.thatchOld, { at: [11.6, 0.8, -2.0], high: '-z' });
-    b.group({ at: [10.9, 0.05, -0.6], rotY: 0.3 }, () => {
-      for (const [lx, lz] of [
-        [0.22, 0.12],
-        [0.22, -0.12],
-        [-0.22, 0.12],
-        [-0.22, -0.12],
-      ]) b.box(0.07, 0.25, 0.07, tint(P.pinkWash, -0.15), { at: [lx, 0, lz] });
-      b.blob(0.3, tint(P.pinkWash, -0.12), { at: [0, 0.42, 0], stretch: [1.6, 0.85, 0.95], detail: 0 });
-      b.box(0.2, 0.2, 0.2, tint(P.pinkWash, -0.15), { at: [0.5, 0.33, 0] });
+    b.loose(() => {
+      b.group({ at: [10.9, 0.05, -0.6], rotY: 0.3 }, () => {
+        for (const [lx, lz] of [
+          [0.22, 0.12],
+          [0.22, -0.12],
+          [-0.22, 0.12],
+          [-0.22, -0.12],
+        ]) b.box(0.07, 0.25, 0.07, tint(P.pinkWash, -0.15), { at: [lx, 0, lz] });
+        b.blob(0.3, tint(P.pinkWash, -0.12), { at: [0, 0.42, 0], stretch: [1.6, 0.85, 0.95], detail: 0 });
+        b.box(0.2, 0.2, 0.2, tint(P.pinkWash, -0.15), { at: [0.5, 0.33, 0] });
+      });
     });
     // a stack of firewood and a bread oven shared by the households
     b.dome(0.9, P.mud, { at: [4.8, 0.3, 5.9], squash: 0.85, segs: 8 });
     b.box(2.0, 0.3, 2.0, P.rubble, { at: [4.8, 0, 5.9] });
     b.panel(0.45, 0.4, P.timberBlack, { at: [4.8, 0.35, 6.8], facing: '+z', shape: 'round', depth: 0.05 });
-    for (let i = 0; i < 4; i++) b.log(0.1, 1.5, P.bark, { at: [-12.0, i < 3 ? 0 : 0.18, 3.2 + (i % 3) * 0.22], axis: 'x', segs: 5 });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.1, 1.5, P.bark, { at: [-12.0, i < 3 ? 0 : 0.18, 3.2 + (i % 3) * 0.22], axis: 'x', segs: 5 }); });
 
     b.collider(6.1, 4.3, { at: [-8.6, 0, z] });
     b.collider(5.7, 4.1, { at: [0.4, 0, z + 0.3] });

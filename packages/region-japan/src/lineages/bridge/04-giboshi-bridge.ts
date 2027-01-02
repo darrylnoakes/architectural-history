@@ -116,10 +116,12 @@ export const giboshiBridge: BuildingDef = {
     // ---------------------------------------------------------------- traffic
     if (late) {
       // a loaded two-wheeled cart
-      b.group({ at: [1.2, f(0), -1.6], rotY: 0 }, () => {
-        b.sym((k) => b.log(0.55, 0.09, P.oakDark, { at: [k * 0.62, 0, 0], segs: 12 }));
-        b.box(1.0, 0.09, 3.0, P.sugiBoard, { at: [0, 0.62, 0.2] });
-        for (const [x, z] of [[-0.25, -0.7], [0.27, -0.6], [0, 0.35]]) b.log(0.27, 0.95, P.kayaThatch, { at: [x, 0.7, z], axis: 'z', segs: 7 });
+      b.loose(() => {
+        b.group({ at: [1.2, f(0), -1.6], rotY: 0 }, () => {
+          b.sym((k) => b.log(0.55, 0.09, P.oakDark, { at: [k * 0.62, 0, 0], segs: 12 }));
+          b.box(1.0, 0.09, 3.0, P.sugiBoard, { at: [0, 0.62, 0.2] });
+          for (const [x, z] of [[-0.25, -0.7], [0.27, -0.6], [0, 0.35]]) b.log(0.27, 0.95, P.kayaThatch, { at: [x, 0.7, z], axis: 'z', segs: 7 });
+        });
       });
       person(b, [1.2, f(0), 0.55], 0, P.norenIndigo, { hat: P.kayaThatch });
     } else {
@@ -130,9 +132,9 @@ export const giboshiBridge: BuildingDef = {
     person(b, [-1.2, f(-5.5), -5.5], Math.PI, P.bengara, { hat: P.kayaThatch });
     // a lake boat going down under the middle span with reeds, another moored
     boat(b, [-2.8, WATER, 0], -Math.PI / 2, 7.0, 1.6, mix(P.sugiBoard, P.hinokiAged, 0.4));
-    b.log(0.34, 2.2, P.reed, { at: [-2.2, WATER + 0.25, 0], segs: 7 });
+    b.loose(() => { b.log(0.34, 2.2, P.reed, { at: [-2.2, WATER + 0.25, 0], segs: 7 }); });
     person(b, [-4.9, WATER + 0.12, 0.1], -Math.PI / 2, P.norenIndigo, { hat: P.kayaThatch });
-    b.beam([-5.2, 1.6, 0.5], [-4.3, FOOT, 0.7], 0.05, 0.05, P.bamboo);
+    b.loose(() => { b.beam([-5.2, 1.6, 0.5], [-4.3, FOOT, 0.7], 0.05, 0.05, P.bamboo); });
     for (const [x, z] of [[-6.9, 9.0], [6.9, 8.9], [-7.0, -8.9], [6.6, -9.0]]) reeds(b, x, z);
   },
 };

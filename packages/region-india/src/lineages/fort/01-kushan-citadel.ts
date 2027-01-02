@@ -30,12 +30,14 @@ function build(b: Builder) {
   ringWall(R, X, Z, SEC.slice(0, 4), { gaps: { '+z': [GATE] } });
   ringWall(F, X, Z, [[4, 1.7], [4.3, 0]], { gaps: { '+z': [GATE] } });
   // the cut ends of the bank either side of the gate are walled in brick
-  R.add(b, earth);
-  F.add(b, burnt);
+  b.solid(() => {
+    R.add(b, earth);
+    F.add(b, burnt);
+  });
   for (const s of ['+z', '+x', '-z', '-x'] as const) {
     const { f, hl } = sideOf(X, Z, s);
     const parts: Pt[] = s === '+z' ? [[-hl + 2.6, GATE[0] - 2.4], [GATE[1] + 2.4, hl - 2.6]] : [[-hl + 2.6, hl - 2.6]];
-    for (const [x0, x1] of parts) patches(b, f, x0, x1, 0, 1.6, (y) => 4.3 - y * 0.176, Math.round((x1 - x0) * 1.5), brick, { w: 0.9, h: 0.4, seed: x0, spread: 0.06 });
+    for (const [x0, x1] of parts) b.solid(() => patches(b, f, x0, x1, 0, 1.6, (y) => 4.3 - y * 0.176, Math.round((x1 - x0) * 1.5), brick, { w: 0.9, h: 0.4, seed: x0, spread: 0.06 }));
     // a parapet of mud brick along the outer edge of the walk
     const M = new Bag();
     for (const [x0, x1] of parts) {
@@ -48,8 +50,10 @@ function build(b: Builder) {
   // ---- half-round bastions at the corners, brick below and mud above
   for (const [x, z] of [[-X, Z], [X, Z], [X, -Z], [-X, -Z]] as Pt[]) {
     const cx = x + Math.sign(x) * 1, cz = z + Math.sign(z) * 1;
-    b.cyl(5.1, 1.7, burnt, { at: [cx, 0, cz], rTop: 4.75, segs: 18 });
-    b.cyl(4.75, H - 1.7 + 0.5, earth, { at: [cx, 1.7, cz], rTop: 3.9, segs: 18 });
+    b.solid(() => {
+      b.cyl(5.1, 1.7, burnt, { at: [cx, 0, cz], rTop: 4.75, segs: 18 });
+      b.cyl(4.75, H - 1.7 + 0.5, earth, { at: [cx, 1.7, cz], rTop: 3.9, segs: 18 });
+    });
     const M = new Bag();
     merlonRing(M, cx, cz, H + 0.5, 3.8, 10, { h: 1.1, form: 'square', fill: 0.62 });
     M.add(b, tint(earth, 0.05));

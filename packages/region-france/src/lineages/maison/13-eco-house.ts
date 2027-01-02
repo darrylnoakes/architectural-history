@@ -110,19 +110,23 @@ export const ecoHouse: BuildingDef = {
     // front garden: a path, low planting, no fence; a bicycle shelter with a green roof
     b.box(1.2, 0.04, 2.6, P.paving, { at: [xc + W / 2 - 1.2, 0, 7.4], jitter: false });
     b.box(3.2, 0.04, 2.0, P.gravel, { at: [xc - 1.2, 0, 7.2], jitter: false });
-    for (let i = 0; i < 7; i++) b.blob(0.32, b.pick([P.leaf, P.grassDry, P.hedge, 0x8a7aa8]), { at: [-6.2 + i * 0.4, 0.25, 7.4 + (i % 2) * 0.5], detail: 0 });
+    b.lasting(() => {
+      for (let i = 0; i < 7; i++) b.blob(0.32, b.pick([P.leaf, P.grassDry, P.hedge, 0x8a7aa8]), { at: [-6.2 + i * 0.4, 0.25, 7.4 + (i % 2) * 0.5], detail: 0 });
+    });
     const bx = 5.4;
     b.box(2.2, 0.04, 4.0, P.paving, { at: [bx, 0, 5.0], jitter: false });
     for (const [x, z] of [[-0.95, -1.6], [0.95, -1.6], [-0.95, 1.6], [0.95, 1.6]]) b.box(0.1, 2.1, 0.1, larch, { at: [bx + x, 0, 5.0 + z] });
     b.box(2.2, 0.25, 3.6, larch, { at: [bx, 2.1, 5.0] });
     b.box(2.1, 0.1, 3.5, P.grassDry, { at: [bx, 2.35, 5.0] });
-    for (let i = 0; i < 3; i++) {
-      b.group({ at: [bx - 0.5 + i * 0.5, 0, 5.0], rotY: Math.PI / 2 }, () => {
-        b.log(0.33, 0.04, P.black, { at: [-0.55, 0, 0], axis: 'z', segs: 10 });
-        b.log(0.33, 0.04, P.black, { at: [0.55, 0, 0], axis: 'z', segs: 10 });
-        b.beam([-0.55, 0.33, 0], [0.55, 0.33, 0], 0.04, 0.04, b.pick([P.cladRed, P.cladBlue, P.cladYellow]));
-      });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) {
+        b.group({ at: [bx - 0.5 + i * 0.5, 0, 5.0], rotY: Math.PI / 2 }, () => {
+          b.log(0.33, 0.04, P.black, { at: [-0.55, 0, 0], axis: 'z', segs: 10 });
+          b.log(0.33, 0.04, P.black, { at: [0.55, 0, 0], axis: 'z', segs: 10 });
+          b.beam([-0.55, 0.33, 0], [0.55, 0.33, 0], 0.04, 0.04, b.pick([P.cladRed, P.cladBlue, P.cladYellow]));
+        });
+      }
+    });
 
     // the shared garden behind: raised beds, compost bins, a bench, a tree, paths
     b.box(1.0, 0.04, 6.0, P.gravel, { at: [xc + 2.0, 0, -5.8], jitter: false });
@@ -132,8 +136,10 @@ export const ecoHouse: BuildingDef = {
       b.group({ at: [0, 0.4, 0] }, () => vegBed(b, x, z, 1.8, 1.4, { rows: 3, color: P.leaf }));
     }
     for (let i = 0; i < 3; i++) b.box(0.9, 0.9, 0.9, tint(larch, -0.08), { at: [4.2 + i * 0.95, 0, -8.2] });
-    b.box(1.6, 0.45, 0.45, larch, { at: [3.6, 0, -6.2] });
-    b.box(1.6, 0.5, 0.06, larch, { at: [3.6, 0.45, -6.42] });
+    b.loose(() => {
+      b.box(1.6, 0.45, 0.45, larch, { at: [3.6, 0, -6.2] });
+      b.box(1.6, 0.5, 0.06, larch, { at: [3.6, 0.45, -6.42] });
+    });
     b.tree(b.range(4.2, 4.8), { at: [4.9, 0, -3.8], kind: 'round', color: P.leaf });
     b.tree(b.range(2.5, 3.0), { at: [-5.6, 0, -5.6], kind: 'round', color: P.leafAutumn });
   },

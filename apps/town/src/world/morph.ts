@@ -133,8 +133,8 @@ function subset(b: Built, kind: MatKind, parts: Part[]): { mesh: THREE.Mesh; lis
       continue;
     }
     const size = attr.itemSize;
-    const from = attr.array as Float32Array;
-    const to = new Float32Array(n * size);
+    const from = attr.array as Float32Array | Int16Array;
+    const to = new (from.constructor as Float32ArrayConstructor | Int16ArrayConstructor)(n * size);
     let k = 0;
     for (const p of list) {
       to.set(from.subarray(p.start * size, (p.start + p.count) * size), k);

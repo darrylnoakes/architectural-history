@@ -81,7 +81,7 @@ export const undergroundPress: BuildingDef = {
       N.put(b, 0x6d6558, STILL); L.put(b, tint(chalk, 0.02), STILL);
       // doves
       const V = new Bag(); for (const [x, z] of [[DX + 0.4, DZ + 2], [DX - 0.3, DZ + 0.4], [DX + 1.9, DZ + 0.3], [DX - 2, DZ - 0.4]]) V.turn(x, z, [[0, -D], [0.09, -D + 0.08], [0.05, -D + 0.18], [0, -D + 0.24]], 5);
-      V.put(b, 0xc9c6c0);
+      b.loose(() => { V.put(b, 0xc9c6c0); });
     } else {
       // the birds' hole in the crust, with a low ring of stones
       new Bag().turn(DX, DZ, [[0.75, 0.09], [0.7, 0.45], [0.45, 0.45], [0.42, 0.12]], 10).put(b, stone); b.cyl(0.42, 0.03, DARK, { at: [DX, 0.1, DZ], segs: 10, ...STILL });
@@ -110,7 +110,7 @@ export const undergroundPress: BuildingDef = {
     b.box(0.2, 0.14, 0.05, P.windowLit, { at: [-1.6, 1.5, -7.56] }); b.light([-1.6, 0.1, -6.4], 3.2, 0xffb060);
 
     // olives spread on mats, a vine on poles, a tree in a pocket of earth
-    boxes(b, [[-9.6, 0.09, -3.0, 3.4, 0.04, 2.2], [-5.4, 0.09, -3.0, 3.4, 0.04, 2.2]], P.reedMat); boxes(b, [[-9.6, 0.13, -3.0, 2.9, 0.06, 1.8], [-5.4, 0.13, -3.0, 2.9, 0.06, 1.8]], 0x55502f);
+    b.loose(() => { boxes(b, [[-9.6, 0.09, -3.0, 3.4, 0.04, 2.2], [-5.4, 0.09, -3.0, 3.4, 0.04, 2.2]], P.reedMat); boxes(b, [[-9.6, 0.13, -3.0, 2.9, 0.06, 1.8], [-5.4, 0.13, -3.0, 2.9, 0.06, 1.8]], 0x55502f); });
     vineRow(b, 8, [-6.2, 0.09, 11.4], 0, { trellis: true }); ground(b, [[-1.6, -3.9], [0.4, -4.1], [0.8, -2.2], [-1.2, -1.9]], P.terraRossa, 0.13); oliveTree(b, 4.4, [-0.4, 0.05, -3], { seed: 5 });
 
     // ---- the crust can be walked on; below, the floors (the kit's own cuts do this for boxes)

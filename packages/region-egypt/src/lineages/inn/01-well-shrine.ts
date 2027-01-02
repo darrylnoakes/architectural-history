@@ -34,10 +34,12 @@ function rock(b: Builder, xs: number[], color: number, cut: number, a = 0, floor
     const c: Vec3 = [r[0]![0], floor ? HH + 1.6 : 2.6, floor ? -9.4 : -11.6];
     for (let k = 0; k < r.length; k++) end.tri(c, r[k]!, r[(k + 1) % r.length]!);
   }
-  even.add(b, color);
-  odd.add(b, tint(color, -0.025));
-  dark.add(b, tint(color, -0.075));
-  end.add(b, cut);
+  b.solid(() => {
+    even.add(b, color);
+    odd.add(b, tint(color, -0.025));
+    dark.add(b, tint(color, -0.075));
+    end.add(b, cut);
+  });
 }
 
 /** A shelter of piled desert stones, open to local +Z, with a mat over half of it. */
@@ -57,17 +59,21 @@ function shelter(b: Builder, at: Vec3, rotY: number, w: number, color: number, s
   b.group({ at, rotY }, () => {
     T.add(b, color);
     U.add(b, tint(color, -0.05));
-    for (const x of [-w * 0.4, w * 0.36]) b.box(0.09, 1.75, 0.09, P.palmLog, { at: [x, 0, 0.7], jitter: false });
-    b.beam([-w * 0.1, 1.33, -1.35], [-w * 0.02, 1.78, 0.95], w * 0.92, 0.07, P.reedMat);
-    b.box(1.6, 0.05, 0.8, P.reedMat, { at: [0, 0, -0.3], jitter: false });
+    b.loose(() => {
+      for (const x of [-w * 0.4, w * 0.36]) b.box(0.09, 1.75, 0.09, P.palmLog, { at: [x, 0, 0.7], jitter: false });
+    });
+    b.loose(() => b.beam([-w * 0.1, 1.33, -1.35], [-w * 0.02, 1.78, 0.95], w * 0.92, 0.07, P.reedMat));
+    b.loose(() => b.box(1.6, 0.05, 0.8, P.reedMat, { at: [0, 0, -0.3], jitter: false }));
   });
 }
 
 /** Three poles with full water skins hung from them. */
 function skins(b: Builder, at: Vec3): void {
-  b.group({ at }, () => {
-    for (const a of [0.3, 2.4, 4.5]) b.beam([Math.sin(a) * 0.8, 0, Math.cos(a) * 0.8], [0, 1.9, 0], 0.07, 0.07, P.palmLog);
-    for (const [x, z] of [[0.18, 0.12], [-0.2, 0.02]] as const) b.blob(0.27, tint(P.oakDark, 0.05), { at: [x, 1.0, z], stretch: [0.75, 1.35, 0.75], detail: 0 });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      for (const a of [0.3, 2.4, 4.5]) b.beam([Math.sin(a) * 0.8, 0, Math.cos(a) * 0.8], [0, 1.9, 0], 0.07, 0.07, P.palmLog);
+      for (const [x, z] of [[0.18, 0.12], [-0.2, 0.02]] as const) b.blob(0.27, tint(P.oakDark, 0.05), { at: [x, 1.0, z], stretch: [0.75, 1.35, 0.75], detail: 0 });
+    });
   });
 }
 
@@ -121,7 +127,7 @@ export const wellShrine: BuildingDef = {
       for (let k = 1; k + 1 < p.length; k++) back.quad(p[k]!, q[k]!, q[k + 1]!, p[k + 1]!);
       back.quad(p[0]!, q[0]!, q[1]!, p[1]!);
     }
-    back.add(b, cliff);
+    b.solid(() => back.add(b, cliff));
     if (!b.cutaway) {
       // over it: from the head of the porch's back wall to the back of the hall
       const lid = new Bag();
@@ -130,7 +136,7 @@ export const wellShrine: BuildingDef = {
         const p = at(mid[i]!), q = at(mid[i + 1]!);
         for (let k = 0; k < p.length; k++) lid.quad(p[k]!, q[k]!, q[(k + 1) % q.length]!, p[(k + 1) % p.length]!);
       }
-      lid.add(b, tint(cliff, -0.01));
+      b.solid(() => lid.add(b, tint(cliff, -0.01)));
     }
 
     // ---- the hall
@@ -175,8 +181,8 @@ export const wellShrine: BuildingDef = {
     // two standing kings in shallow niches, as plain blocks, and painted panels
     for (const s of [-1, 1]) {
       b.panel(1.0, 2.5, tint(stone, -0.12), { at: [s * 2.0, 0.35, -5], depth: 0.02 });
-      b.box(0.52, 1.75, 0.22, pale, { at: [s * 2.0, 0.4, -4.88] });
-      b.box(0.3, 0.42, 0.24, pale, { at: [s * 2.0, 2.15, -4.88] });
+      b.lasting(() => b.box(0.52, 1.75, 0.22, pale, { at: [s * 2.0, 0.4, -4.88] }));
+      b.lasting(() => b.box(0.3, 0.42, 0.24, pale, { at: [s * 2.0, 2.15, -4.88] }));
       b.panel(0.85, 2.3, s > 0 ? P.reliefRed : P.reliefYellow, { at: [s * 3.3, 0.6, -5], depth: 0.02 });
       b.batterWall(0.8, ph, F + 5.0 + 0.3, stone, { at: [s * PX, 0, (F - 5.0) / 2], batter: 0.035 });
       for (const [k, c] of [[-0.75, P.reliefYellow], [0.55, P.faienceBlue]] as const) b.panel(1.1, 1.9, c, { at: [s * (PX - 0.36), 0.8, -2.9 + k], facing: s > 0 ? '-x' : '+x', depth: 0.03 });
@@ -192,7 +198,7 @@ export const wellShrine: BuildingDef = {
     if (!later) b.box(0.05, 0.42, 0.02, tint(stone, -0.3), { at: [1.75, ph + 0.04, F + 0.06], jitter: false });
     else b.box(0.55, ph - 0.12, 0.55, tint(stone, -0.05), { at: [1.86, 0.12, F - 0.35], jitter: false });
     // a lamp or two at the feet of the kings: seen only at night
-    b.sym((s) => b.box(0.14, 0.1, 0.14, P.windowLit, { at: [s * 1.35, 0.13, -4.6], jitter: false }));
+    b.loose(() => b.sym((s) => b.box(0.14, 0.1, 0.14, P.windowLit, { at: [s * 1.35, 0.13, -4.6], jitter: false })));
     b.light([0, 0, -3.4], 3.4, 0xff9c4a);
 
     // ---- marks on the rock: boats and strokes, abstract, and a smoothed panel with lines
@@ -203,11 +209,11 @@ export const wellShrine: BuildingDef = {
       for (const k of [-0.5, 0.5]) mark(x + k, y, 0.08, 0.34);
       for (const k of [-0.2, 0, 0.2]) mark(x + k, y + 0.09, 0.05, 0.22);
     }
-    M.add(b, tint(cliff, -0.3));
-    b.box(1.5, 2.1, 0.3, tint(cliff, 0.06), { at: [7.2, 1.3, faceZ(7.2) + 0.02] });
+    b.solid(() => M.add(b, tint(cliff, -0.3)));
+    b.solid(() => b.box(1.5, 2.1, 0.3, tint(cliff, 0.06), { at: [7.2, 1.3, faceZ(7.2) + 0.02] }));
     const lines = new Bag();
     for (let i = 0; i < 6; i++) lines.pane(fr([7.2, 1.55 + i * 0.28, faceZ(7.2) + 0.18]), 0, 0, 1.2, 0.09, 0);
-    lines.add(b, tint(cliff, -0.18));
+    b.solid(() => lines.add(b, tint(cliff, -0.18)));
 
     // ---- fallen stones along the foot of the cliff
     const r = mulberry32(b.seed + 17);
@@ -220,7 +226,9 @@ export const wellShrine: BuildingDef = {
     tr.add(b, rubble, { jitter: true });
     b.box(2.8, 0.42, 0.7, P.nileWater, { at: [TX, 0, TZ], jitter: false });
     skins(b, [-2.9, 0, 7.6]);
-    for (let i = 0; i < 4; i++) b.lathe([[0.1, 0], [0.24, 0.3], [0.22, 0.52], [0.1, 0.66], [0.13, 0.74]], P.terracotta, { at: [-3.7 + i * 0.5, 0, 5.6 + (i % 2) * 0.3], segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.lathe([[0.1, 0], [0.24, 0.3], [0.22, 0.52], [0.1, 0.66], [0.13, 0.74]], P.terracotta, { at: [-3.7 + i * 0.5, 0, 5.6 + (i % 2) * 0.3], segs: 6 });
+    });
     donkey(b, [-5.5, 0, 10.6], Math.PI + 0.25, { panniers: true });
     donkey(b, [-7.9, 0, 10.7], Math.PI - 0.2);
     donkey(b, [3.0, 0, 11.4], -0.9, { panniers: P.reedMat });
@@ -229,7 +237,7 @@ export const wellShrine: BuildingDef = {
     // ---- the camp, or the water station that took its place
     const fire = (x: number, z: number) => {
       b.cyl(0.42, 0.14, tint(rubble, -0.1), { at: [x, 0, z], segs: 7 });
-      b.cyl(0.24, 0.06, P.brickOrange, { at: [x, 0.13, z], segs: 6, glow: true, jitter: false });
+      b.loose(() => b.cyl(0.24, 0.06, P.brickOrange, { at: [x, 0.13, z], segs: 6, glow: true, jitter: false }));
       b.light([x, 0, z], 3.8, 0xff8c40);
     };
     if (!later) {

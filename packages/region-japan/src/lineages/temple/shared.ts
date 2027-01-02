@@ -481,11 +481,13 @@ export function bonsho(b: Builder, at: Vec3, h: number, metal: number): void {
 
 /** A tall straight cedar (sugi): a bare lower trunk and a narrow dark crown. About 40 triangles. */
 export function sugi(b: Builder, at: Vec3, h: number, color: number = P.leafDark): void {
-  b.group({ at }, () => {
-    b.cyl(h * 0.026, h * 0.5, mix(P.bark, P.bengara, 0.25), { segs: 5, rTop: h * 0.018 });
-    b.cone(h * 0.15, h * 0.42, color, { at: [0, h * 0.26, 0], segs: 7 });
-    b.cone(h * 0.115, h * 0.42, tint(color, 0.03), { at: [0, h * 0.5, 0], segs: 7 });
-    b.cone(h * 0.07, h * 0.28, tint(color, 0.05), { at: [0, h * 0.74, 0], segs: 6 });
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.cyl(h * 0.026, h * 0.5, mix(P.bark, P.bengara, 0.25), { segs: 5, rTop: h * 0.018 });
+      b.cone(h * 0.15, h * 0.42, color, { at: [0, h * 0.26, 0], segs: 7 });
+      b.cone(h * 0.115, h * 0.42, tint(color, 0.03), { at: [0, h * 0.5, 0], segs: 7 });
+      b.cone(h * 0.07, h * 0.28, tint(color, 0.05), { at: [0, h * 0.74, 0], segs: 6 });
+    });
   });
 }
 

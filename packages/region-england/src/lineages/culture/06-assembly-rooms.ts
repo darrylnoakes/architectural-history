@@ -139,12 +139,14 @@ export const assemblyRooms: BuildingDef = {
       b.pyramid(0.44, 0.44, 0.3, P.castIron, { at: [s * 3.0, 3.5, rz - 1.2] });
     });
     // a sedan chair waiting at the steps
-    b.group({ at: [-4.4, 0, 11.2], rotY: 0.2 }, () => {
-      b.box(0.8, 1.5, 0.9, P.black, { at: [0, 0.2, 0] });
-      b.box(0.86, 0.12, 0.96, P.gold, { at: [0, 1.7, 0] });
-      b.vault(0.86, 0.96, P.black, { at: [0, 1.82, 0], axis: 'x', squash: 0.4, segs: 6 });
-      b.window(0.4, 0.6, { at: [0.4, 0.9, 0], facing: '+x', frame: P.gold });
-      b.sym((s) => b.box(0.06, 0.06, 3.0, P.oakDark, { at: [s * 0.46, 1.0, 0] }));
+    b.loose(() => {
+      b.group({ at: [-4.4, 0, 11.2], rotY: 0.2 }, () => {
+        b.box(0.8, 1.5, 0.9, P.black, { at: [0, 0.2, 0] });
+        b.box(0.86, 0.12, 0.96, P.gold, { at: [0, 1.7, 0] });
+        b.vault(0.86, 0.96, P.black, { at: [0, 1.82, 0], axis: 'x', squash: 0.4, segs: 6 });
+        b.window(0.4, 0.6, { at: [0.4, 0.9, 0], facing: '+x', frame: P.gold });
+        b.sym((s) => b.box(0.06, 0.06, 3.0, P.oakDark, { at: [s * 0.46, 1.0, 0] }));
+      });
     });
 
     b.collider(W + 2 * ww + 0.6, wd + 0.6, { at: [0, 0, wz] });

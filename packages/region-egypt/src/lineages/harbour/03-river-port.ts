@@ -95,12 +95,14 @@ export const riverPort: BuildingDef = {
       b.box(7.4, 0.35, 0.42, tint(stone, 0.04), { at: [0, 2.85, 5.75] });
       b.box(7.9, 0.24, 2.75, P.mudPlasterNile, { at: [0, 3.2, 4.85] });
       // the balance and the clerk
-      b.cyl(0.06, 1.9, P.oakDark, { at: [2.3, 0.2, 5.0], segs: 5 });
-      b.box(1.5, 0.07, 0.07, P.bronze, { at: [2.3, 2.0, 5.0] });
-      b.sym((k) => { b.box(0.03, 0.8, 0.03, P.bronze, { at: [2.3 + k * 0.7, 1.2, 5.0] }); b.cyl(0.26, 0.06, P.bronze, { at: [2.3 + k * 0.7, 1.16, 5.0], segs: 7 }); });
+      b.loose(() => b.cyl(0.06, 1.9, P.oakDark, { at: [2.3, 0.2, 5.0], segs: 5 }));
+      b.loose(() => b.box(1.5, 0.07, 0.07, P.bronze, { at: [2.3, 2.0, 5.0] }));
+      b.loose(() => {
+        b.sym((k) => { b.box(0.03, 0.8, 0.03, P.bronze, { at: [2.3 + k * 0.7, 1.2, 5.0] }); b.cyl(0.26, 0.06, P.bronze, { at: [2.3 + k * 0.7, 1.16, 5.0], segs: 7 }); });
+      });
       person(b, [-1.8, 0.2, 5.0], 0.4, { cloth: P.gypsumWhite, sit: true });
       // a lamp in the porch
-      b.cone(0.08, 0.16, P.windowLit, { at: [0.95, 1.7, 3.72], segs: 5, jitter: false });
+      b.loose(() => b.cone(0.08, 0.16, P.windowLit, { at: [0.95, 1.7, 3.72], segs: 5, jitter: false }));
       b.light([0.9, 0.22, 4.4], 3, 0xffa048);
     });
 
@@ -108,8 +110,8 @@ export const riverPort: BuildingDef = {
     const wood = P.cedarMast;
     b.sym((k) => b.beam([5.9 + k * 1.3, T, Z - 1.7], [5.9, 6.2, Z + 1.7], 0.18, 0.18, wood));
     b.beam([5.9, 6.1, Z + 1.7], [5.9, T, Z - 6.0], 0.06, 0.06, P.reedMat);
-    b.beam([5.9, 6.1, Z + 1.75], [5.9, 1.95, Z + 1.75], 0.05, 0.05, P.reedMat);
-    b.box(1.1, 0.7, 0.9, P.linenSail, { at: [5.9, 1.25, Z + 1.75], rotY: 0.3 });
+    b.loose(() => b.beam([5.9, 6.1, Z + 1.75], [5.9, 1.95, Z + 1.75], 0.05, 0.05, P.reedMat));
+    b.loose(() => b.box(1.1, 0.7, 0.9, P.linenSail, { at: [5.9, 1.25, Z + 1.75], rotY: 0.3 }));
     b.log(0.16, 1.9, wood, { at: [5.9, T + 0.55, Z - 1.6], segs: 7 });
     for (const a of [0, 1.05, 2.1]) b.box(0.07, 1.2, 0.07, wood, { at: [6.75, T + 0.71 - 0.6 * Math.cos(a), Z - 1.6 + 0.6 * Math.sin(a) * -1], rot: [a, 0, 0] });
     b.box(0.3, 0.75, 0.3, stone, { at: [5.9, T, Z - 6.0] });
@@ -120,8 +122,8 @@ export const riverPort: BuildingDef = {
     jars(b, [-12.2, y, -60.6], 3, 3, { h: 0.95, r: 0.2, color: 0xa86d4b, pitch: 0.44 });
     sacks(b, [2.6, y, -60.4], 0.1, 4, P.linenSail);
     sacks(b, [-6.0, y, -61.6], -0.1, 4, P.reedMat);
-    b.box(1.2, 0.8, 0.8, P.oak, { at: [2.0, y, -56.6], rotY: 0.2 });
-    b.box(0.9, 0.6, 0.7, P.oakDark, { at: [3.4, y, -56.9], rotY: -0.2 });
+    b.loose(() => b.box(1.2, 0.8, 0.8, P.oak, { at: [2.0, y, -56.6], rotY: 0.2 }));
+    b.loose(() => b.box(0.9, 0.6, 0.7, P.oakDark, { at: [3.4, y, -56.9], rotY: -0.2 }));
     camel(b, [9.6, y, -59.6], -1.9, { kneeling: true, load: P.linenSail });
     camel(b, [12.2, y, -60.8], -1.5, { load: P.reedMat });
     for (const [x, z, r, l] of [[4.0, -55.2, 0, undefined], [-3.6, -55.6, 2.2, 0xa86d4b], [-8.4, -57.8, 1.4, undefined], [8.4, -57.2, 2.4, undefined], [0.4, -64.4, 0.2, P.linenSail]] as const) person(b, [x, z < -63 ? 0.45 : y, z], r, { cloth: [P.linenSail, P.reliefYellow, P.gypsumWhite][Math.abs(Math.round(x)) % 3], load: l });

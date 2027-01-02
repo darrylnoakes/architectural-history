@@ -62,23 +62,31 @@ export const loomShed: BuildingDef = {
     inclinedLoom(b, [3.4, 0.1, -2.5], 0, post);
     trayRack(b, [6.4, 0.1, -4.6], 0, 5);
     trayRack(b, [7.7, 0.1, -3.4], Math.PI / 2, 4);
-    b.cyl(0.35, 0.45, P.bamboo, { at: [6.4, 0.1, -2.2], segs: 8, rTop: 0.42 });
-    b.blob(0.32, P.mulberry, { at: [6.4, 0.55, -2.2], stretch: [1.1, 0.5, 1.1] });
+    b.loose(() => {
+      b.cyl(0.35, 0.45, P.bamboo, { at: [6.4, 0.1, -2.2], segs: 8, rTop: 0.42 });
+      b.blob(0.32, P.mulberry, { at: [6.4, 0.55, -2.2], stretch: [1.1, 0.5, 1.1] });
+    });
 
     // ---- in the yard: the reeling stove with its pot, and the hand reel beside it
     b.box(1.1, 0.75, 0.85, P.mudPlaster, { at: [2.0, 0, 1.8] });
-    b.cyl(0.36, 0.35, tint(P.mud, -0.05), { at: [2.0, 0.75, 1.8], segs: 8, rTop: 0.42 });
-    b.cyl(0.3, 0.05, P.paddyWater, { at: [2.0, 1.05, 1.8], segs: 8 });
+    b.loose(() => {
+      b.cyl(0.36, 0.35, tint(P.mud, -0.05), { at: [2.0, 0.75, 1.8], segs: 8, rTop: 0.42 });
+      b.cyl(0.3, 0.05, P.paddyWater, { at: [2.0, 1.05, 1.8], segs: 8 });
+    });
     b.box(0.25, 1.1, 0.25, tint(P.mud, -0.1), { at: [1.6, 0.75, 1.5] }); // the flue
-    b.sym((s) => b.box(0.08, 1.35, 0.08, post, { at: [2.0 + s * 0.45, 0, 2.75] }));
-    b.log(0.32, 0.8, tint(post, 0.08), { at: [2.0, 1.02, 2.75], segs: 6 });
-    b.box(1.2, 0.4, 0.5, post, { at: [2.0, 0, 3.4] }); // the reeler's stool
-    b.cyl(0.32, 0.3, P.bamboo, { at: [3.3, 0, 2.2], segs: 8, rTop: 0.38 }); // a basket of cocoons
-    b.cyl(0.3, 0.04, P.white, { at: [3.3, 0.3, 2.2], segs: 8 });
+    b.loose(() => {
+      b.sym((s) => b.box(0.08, 1.35, 0.08, post, { at: [2.0 + s * 0.45, 0, 2.75] }));
+      b.log(0.32, 0.8, tint(post, 0.08), { at: [2.0, 1.02, 2.75], segs: 6 });
+      b.box(1.2, 0.4, 0.5, post, { at: [2.0, 0, 3.4] }); // the reeler's stool
+      b.cyl(0.32, 0.3, P.bamboo, { at: [3.3, 0, 2.2], segs: 8, rTop: 0.38 }); // a basket of cocoons
+      b.cyl(0.3, 0.04, P.white, { at: [3.3, 0.3, 2.2], segs: 8 });
+    });
 
     // ---- a woodpile, a water jar, the bamboo fence along the lane with its gap for a gate
-    b.box(2.0, 0.9, 0.8, tint(post, -0.08), { at: [-12.5, 0, -6.5] });
-    b.cyl(0.35, 0.7, P.mud, { at: [-3.0, 0, -1.3], segs: 8, rTop: 0.28 });
+    b.loose(() => {
+      b.box(2.0, 0.9, 0.8, tint(post, -0.08), { at: [-12.5, 0, -6.5] });
+      b.cyl(0.35, 0.7, P.mud, { at: [-3.0, 0, -1.3], segs: 8, rTop: 0.28 });
+    });
     const fz = 10.6;
     for (const [x0, x1] of [[-14.5, -1.2], [1.2, 14.5]]) {
       for (const y of [0.45, 0.95]) b.box(x1 - x0, 0.06, 0.06, P.bamboo, { at: [(x0 + x1) / 2, y, fz], jitter: false });

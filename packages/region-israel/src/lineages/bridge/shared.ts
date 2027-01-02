@@ -202,28 +202,32 @@ export function boulders(b: Builder, list: [number, number, number][], toe = 4.2
 
 /** A tamarisk: a loose grey-green bush of leaning sprays, h high. */
 export function tamariskBush(b: Builder, x: number, z: number, h: number): void {
-  for (let i = 0; i < 6; i++) {
-    const a = i * 1.05 + b.range(0, 0.5);
-    const lean = i ? 0.42 : 0;
-    const k = i ? b.range(0.62, 0.85) : 1;
-    const top = [x + Math.sin(a) * lean * h, h * k * 0.62, z + Math.cos(a) * lean * h] as Vec3;
-    b.beam([x, 0, z], top, 0.07, 0.07, P.bark, { jitter: false });
-    b.blob(h * 0.2, mix(P.oliveLeaf, P.bathaScrub, b.range(0.1, 0.7)), { at: top, stretch: [1, 1.75 * k, 1], detail: 0, rot: [Math.cos(a) * lean, 0, -Math.sin(a) * lean] });
-  }
+  return b.lasting(() => {
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.05 + b.range(0, 0.5);
+      const lean = i ? 0.42 : 0;
+      const k = i ? b.range(0.62, 0.85) : 1;
+      const top = [x + Math.sin(a) * lean * h, h * k * 0.62, z + Math.cos(a) * lean * h] as Vec3;
+      b.beam([x, 0, z], top, 0.07, 0.07, P.bark, { jitter: false });
+      b.blob(h * 0.2, mix(P.oliveLeaf, P.bathaScrub, b.range(0.1, 0.7)), { at: top, stretch: [1, 1.75 * k, 1], detail: 0, rot: [Math.cos(a) * lean, 0, -Math.sin(a) * lean] });
+    }
+  });
 }
 
 /** A clump of reeds and rushes. */
 export function reeds(b: Builder, x: number, z: number, n = 7): void {
-  const s: number[] = [];
-  for (let k = 0; k < n * 2; k++) {
-    const [px, pz] = [x + b.range(-0.7, 0.7), z + b.range(-0.35, 0.35)];
-    const h = b.range(0.9, 1.9);
-    const a = b.range(0, Math.PI);
-    const [dx, dz] = [Math.cos(a) * 0.07, Math.sin(a) * 0.07];
-    const [lx, lz] = [b.range(-0.25, 0.25), b.range(-0.25, 0.25)];
-    s.push(px - dx, -1.3, pz - dz, px + dx, -1.3, pz + dz, px + lx, BED + h, pz + lz);
-  }
-  soup(b, s, mix(P.reed, P.leaf, 0.35));
+  return b.lasting(() => {
+    const s: number[] = [];
+    for (let k = 0; k < n * 2; k++) {
+      const [px, pz] = [x + b.range(-0.7, 0.7), z + b.range(-0.35, 0.35)];
+      const h = b.range(0.9, 1.9);
+      const a = b.range(0, Math.PI);
+      const [dx, dz] = [Math.cos(a) * 0.07, Math.sin(a) * 0.07];
+      const [lx, lz] = [b.range(-0.25, 0.25), b.range(-0.25, 0.25)];
+      s.push(px - dx, -1.3, pz - dz, px + dx, -1.3, pz + dz, px + lx, BED + h, pz + lz);
+    }
+    soup(b, s, mix(P.reed, P.leaf, 0.35));
+  });
 }
 
 // ------------------------------------------------------------------ arched masonry

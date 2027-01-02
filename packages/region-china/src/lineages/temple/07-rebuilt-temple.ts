@@ -115,8 +115,10 @@ export const rebuiltTemple: BuildingDef = {
     });
     // lanterns at the gate
     b.sym((s) => {
-      b.box(0.1, 0.5, 0.1, timber, { at: [s * 2.2, 3.4, ZF + 0.45] });
-      b.cyl(0.26, 0.55, P.windowLit, { at: [s * 2.2, 2.85, ZF + 0.45], segs: 6 });
+      b.loose(() => {
+        b.box(0.1, 0.5, 0.1, timber, { at: [s * 2.2, 3.4, ZF + 0.45] });
+        b.cyl(0.26, 0.55, P.windowLit, { at: [s * 2.2, 2.85, ZF + 0.45], segs: 6 });
+      });
     });
     b.light([0, 0, ZF + 1.5], 4.5, 0xffb060);
 
@@ -188,7 +190,7 @@ export const rebuiltTemple: BuildingDef = {
       slogan(b, [-CX + 0.3, 1.6, 4], 18, 1.4, '+x');
       // crates and a cart in the court, a board over the gate plaque
       b.panel(2.8, 0.95, P.sloganRed, { at: [0, 4.0, ZF - 2.4 + 2.8], facing: '+z', depth: 0.1, jitter: false });
-      for (const [x, z] of [[-6, 6], [-5, 7.4], [6.5, 5.5]] as [number, number][]) b.box(1.2, 0.9, 1.0, P.pine, { at: [x, 0, z], jitter: false });
+      b.loose(() => { for (const [x, z] of [[-6, 6], [-5, 7.4], [6.5, 5.5]] as [number, number][]) b.box(1.2, 0.9, 1.0, P.pine, { at: [x, 0, z], jitter: false }); });
       range(b, [12.5, 0, -14], -Math.PI / 2, 6, 3, 2.6, 0.5, { wall: P.greyBrick, timber: P.pine, form: 'xuanshan', sag: 0, overhang: 0.3, rooms: 1, segs: 2, roof: P.concreteDark });
     }
     // the image in the hall: gone from 1966, a new one from 1980 (only seen in the cut-away)

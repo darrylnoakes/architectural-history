@@ -5,25 +5,27 @@ const BRACED = 1998;
 
 /** A fire engine about 6.5 m long, nose toward local +Z. */
 function engine(b: Builder, ladderOn: boolean) {
-  const red = P.vendingRed;
-  b.box(2.1, 0.3, 6.4, P.black, { at: [0, 0.45, 0] });
-  b.box(2.2, 1.7, 2.1, red, { at: [0, 0.7, 2.1] });
-  b.box(2.2, 1.5, 4.1, red, { at: [0, 0.7, -1.05] });
-  b.box(2.24, 0.14, 6.3, P.white, { at: [0, 1.1, 0] });
-  b.panel(1.9, 0.75, P.windowDark, { at: [0, 1.45, 3.15], facing: '+z', glow: false });
-  b.sym((s) => {
-    b.panel(1.2, 0.7, P.windowDark, { at: [s * 1.1, 1.45, 2.2], facing: s > 0 ? '+x' : '-x', glow: false });
-    b.panel(3.4, 0.85, P.aluminium, { at: [s * 1.1, 1.28, -1.05], facing: s > 0 ? '+x' : '-x' });
-    b.sphere(0.16, P.cream, { at: [s * 0.75, 0.95, 3.15], segs: 6 });
-    for (const z of [-1.9, 1.95]) b.log(0.46, 0.28, 0x1d1d1f, { at: [s * 0.98, 0, z], segs: 10 });
+  return b.loose(() => {
+    const red = P.vendingRed;
+    b.box(2.1, 0.3, 6.4, P.black, { at: [0, 0.45, 0] });
+    b.box(2.2, 1.7, 2.1, red, { at: [0, 0.7, 2.1] });
+    b.box(2.2, 1.5, 4.1, red, { at: [0, 0.7, -1.05] });
+    b.box(2.24, 0.14, 6.3, P.white, { at: [0, 1.1, 0] });
+    b.panel(1.9, 0.75, P.windowDark, { at: [0, 1.45, 3.15], facing: '+z', glow: false });
+    b.sym((s) => {
+      b.panel(1.2, 0.7, P.windowDark, { at: [s * 1.1, 1.45, 2.2], facing: s > 0 ? '+x' : '-x', glow: false });
+      b.panel(3.4, 0.85, P.aluminium, { at: [s * 1.1, 1.28, -1.05], facing: s > 0 ? '+x' : '-x' });
+      b.sphere(0.16, P.cream, { at: [s * 0.75, 0.95, 3.15], segs: 6 });
+      for (const z of [-1.9, 1.95]) b.log(0.46, 0.28, 0x1d1d1f, { at: [s * 0.98, 0, z], segs: 10 });
+    });
+    b.box(2.2, 0.12, 0.12, P.aluminium, { at: [0, 0.5, 3.25] });
+    b.cyl(0.13, 0.22, P.neonRed, { at: [-0.6, 2.4, 2.4], segs: 7, ...NJ });
+    b.cyl(0.13, 0.22, P.neonRed, { at: [0.6, 2.4, 2.4], segs: 7, ...NJ });
+    if (ladderOn) {
+      b.sym((s) => b.box(0.08, 0.12, 5.4, P.aluminium, { at: [s * 0.35, 2.5, -0.4] }));
+      for (let i = 0; i < 9; i++) b.box(0.7, 0.05, 0.06, P.aluminium, { at: [0, 2.54, -2.8 + i * 0.6] });
+    }
   });
-  b.box(2.2, 0.12, 0.12, P.aluminium, { at: [0, 0.5, 3.25] });
-  b.cyl(0.13, 0.22, P.neonRed, { at: [-0.6, 2.4, 2.4], segs: 7, ...NJ });
-  b.cyl(0.13, 0.22, P.neonRed, { at: [0.6, 2.4, 2.4], segs: 7, ...NJ });
-  if (ladderOn) {
-    b.sym((s) => b.box(0.08, 0.12, 5.4, P.aluminium, { at: [s * 0.35, 2.5, -0.4] }));
-    for (let i = 0; i < 9; i++) b.box(0.7, 0.05, 0.06, P.aluminium, { at: [0, 2.54, -2.8 + i * 0.6] });
-  }
 }
 
 export const fireStation: BuildingDef = {
@@ -130,7 +132,7 @@ export const fireStation: BuildingDef = {
       }
       b.box(w + 0.4, 0.25, w + 0.4, conc, { at: [0, h - 0.1, 0] });
       // hoses hanging down the open side
-      for (const x of [-0.9, -0.5, 0.5, 0.9]) b.box(0.13, 8.5, 0.05, P.cream, { at: [x, 8.0, w / 2 + 0.08] });
+      b.loose(() => { for (const x of [-0.9, -0.5, 0.5, 0.9]) b.box(0.13, 8.5, 0.05, P.cream, { at: [x, 8.0, w / 2 + 0.08] }); });
       // horn siren and mast
       b.sym((s) => b.sym((t) => b.box(0.08, 1.7, 0.08, P.steel, { at: [s * 1.2, h + 0.15, t * 1.2] })));
       b.box(2.6, 0.08, 2.6, P.steel, { at: [0, h + 1.8, 0] });

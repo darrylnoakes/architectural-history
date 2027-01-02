@@ -15,7 +15,9 @@ function granary(b: Builder, x: number, z: number, rotY: number): void {
     b.panel(0.7, 0.95, P.oakDark, { at: [0, F + 0.05, (S - 0.1) / 2], facing: '+z' });
     b.gable(S - 0.1, S - 0.1, 1.85, P.thatch, { at: [0, F + H, 0], ridge: 'x', overhang: 0.45, thick: 0.4, wall: P.daub });
     // notched-log ladder up to the door
-    beam(b, [0, 0, S / 2 + 0.9], [0, F, S / 2 + 0.05], 0.2, P.oak, 0.12);
+    b.loose(() => {
+      beam(b, [0, 0, S / 2 + 0.9], [0, F, S / 2 + 0.05], 0.2, P.oak, 0.12);
+    });
   });
 }
 
@@ -82,11 +84,13 @@ export const tradingGround: BuildingDef = {
 
     // windbreak stalls: a hurdle screen with goods laid out on hides in front
     const stall = (x: number, z: number, r: number, kinds: ('basket' | 'sack' | 'pot' | 'cloth')[]) => {
-      b.group({ at: [x, 0, z], rotY: r }, () => {
-        hurdle(b, 2.8, 1.4, [0, 0, -0.7]);
-        beam(b, [-1.3, 0, -0.7], [-1.3, 1.6, -0.6], 0.08, P.bark);
-        b.box(2.4, 0.03, 1.2, P.oak, { at: [0, 0, 0.1] }); // hide laid on the ground
-        goods(b, 2.2, [0, 0.03, 0.1], 0, kinds);
+      return b.loose(() => {
+        b.group({ at: [x, 0, z], rotY: r }, () => {
+          hurdle(b, 2.8, 1.4, [0, 0, -0.7]);
+          beam(b, [-1.3, 0, -0.7], [-1.3, 1.6, -0.6], 0.08, P.bark);
+          b.box(2.4, 0.03, 1.2, P.oak, { at: [0, 0, 0.1] }); // hide laid on the ground
+          goods(b, 2.2, [0, 0.03, 0.1], 0, kinds);
+        });
       });
     };
     stall(0.2, 1.2, 0, ['pot', 'basket', 'pot']);
@@ -96,7 +100,9 @@ export const tradingGround: BuildingDef = {
     // cooking hearth and a few big storage jars
     b.cyl(0.6, 0.08, P.rubble, { at: [-1.6, 0, 5.2], segs: 8 });
     b.cyl(0.4, 0.1, P.timberBlack, { at: [-1.6, 0.02, 5.2], segs: 8 });
-    for (const s of [-1, 1]) beam(b, [-1.6 + s * 0.55, 0, 5.2], [-1.6, 1.3, 5.2], 0.05, P.bark);
+    b.loose(() => {
+      for (const s of [-1, 1]) beam(b, [-1.6 + s * 0.55, 0, 5.2], [-1.6, 1.3, 5.2], 0.05, P.bark);
+    });
     pot(b, [-1.6, 0.6, 5.2], 1.1, P.oakDark);
     pot(b, [-4.6, 0, -1.2], 1.6, P.tileBrown);
     pot(b, [-4.1, 0, -1.4], 1.3, P.tileBrown);

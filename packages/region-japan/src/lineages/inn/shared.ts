@@ -273,21 +273,25 @@ export function kura(b: Builder, w: number, d: number, h: number, at: Vec3, o: {
 
 /** A hanging paper lantern whose TOP is at `at`; lit at night, with a pool on the ground if `pool`. */
 export function lantern(b: Builder, at: Vec3, o: { h?: number; r?: number; color?: number; pool?: number } = {}): void {
-  const h = o.h ?? 0.6;
-  const r = o.r ?? h * 0.33;
-  b.lathe([[r * 0.6, 0], [r, h * 0.25], [r, h * 0.75], [r * 0.6, h]], o.color ?? P.shojiPaper, { at: [at[0], at[1] - h, at[2]], segs: 6, glow: true, jitter: false });
-  b.box(r * 1.2, 0.05, r * 1.2, P.black, { at: [at[0], at[1] - 0.02, at[2]], jitter: false });
-  b.box(r * 1.2, 0.05, r * 1.2, P.black, { at: [at[0], at[1] - h - 0.03, at[2]], jitter: false });
-  if (o.pool) b.light([at[0], 0, at[2]], o.pool, 0xffb060);
+  return b.loose(() => {
+    const h = o.h ?? 0.6;
+    const r = o.r ?? h * 0.33;
+    b.lathe([[r * 0.6, 0], [r, h * 0.25], [r, h * 0.75], [r * 0.6, h]], o.color ?? P.shojiPaper, { at: [at[0], at[1] - h, at[2]], segs: 6, glow: true, jitter: false });
+    b.box(r * 1.2, 0.05, r * 1.2, P.black, { at: [at[0], at[1] - 0.02, at[2]], jitter: false });
+    b.box(r * 1.2, 0.05, r * 1.2, P.black, { at: [at[0], at[1] - h - 0.03, at[2]], jitter: false });
+    if (o.pool) b.light([at[0], 0, at[2]], o.pool, 0xffb060);
+  });
 }
 
 /** An upright framed paper lantern on the ground (andon), the inn's sign after dark. */
 export function andon(b: Builder, at: Vec3, h = 1.35): void {
-  b.box(0.42, 0.12, 0.42, P.timberBlack, { at });
-  b.box(0.34, h - 0.25, 0.34, P.shojiPaper, { at: [at[0], at[1] + 0.12, at[2]], glow: true, jitter: false });
-  b.box(0.46, 0.08, 0.46, P.timberBlack, { at: [at[0], at[1] + h - 0.13, at[2]] });
-  strokes(b, 0.14, h - 0.6, P.timberBlack, [at[0], at[1] + 0.3, at[2] + 0.175], '+z', 2, true);
-  b.light([at[0], 0, at[2]], 2.6, 0xffb060);
+  return b.loose(() => {
+    b.box(0.42, 0.12, 0.42, P.timberBlack, { at });
+    b.box(0.34, h - 0.25, 0.34, P.shojiPaper, { at: [at[0], at[1] + 0.12, at[2]], glow: true, jitter: false });
+    b.box(0.46, 0.08, 0.46, P.timberBlack, { at: [at[0], at[1] + h - 0.13, at[2]] });
+    strokes(b, 0.14, h - 0.6, P.timberBlack, [at[0], at[1] + 0.3, at[2] + 0.175], '+z', 2, true);
+    b.light([at[0], 0, at[2]], 2.6, 0xffb060);
+  });
 }
 
 /** Plain dabs of ink standing for writing: `n` blocks in a column or a row filling w × h. Never real or false characters. */
@@ -332,7 +336,9 @@ export function steppingStones(b: Builder, pts: [number, number][], r = 0.27): v
 
 /** A low round clipped bush, 20 triangles. */
 export function bush(b: Builder, x: number, z: number, r: number, color: number = P.hedge): void {
-  b.blob(r, color, { at: [x, r * 0.45, z], detail: r > 0.9 ? 1 : 0, stretch: [1.1, 0.8, 1.1] });
+  return b.lasting(() => {
+    b.blob(r, color, { at: [x, r * 0.45, z], detail: r > 0.9 ? 1 : 0, stretch: [1.1, 0.8, 1.1] });
+  });
 }
 
 /** The low stone basin (tsukubai) for rinsing the hands, with its bamboo ladle and flat stones. */
@@ -348,63 +354,71 @@ export function basin(b: Builder, at: Vec3): void {
 
 /** A small, sturdy native horse, its nose toward local +Z. `load` puts a pack of that colour on its back; `rest` false drops the legs (standing in a stall). */
 export function horse(b: Builder, color: number, at: Vec3, rotY: number, o: { load?: number; saddle?: number; legs?: boolean } = {}): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.46, 0.55, 1.35, color, { at: [0, 0.68, 0] });
-    b.beam([0, 1.0, 0.55], [0, 1.5, 0.98], 0.24, 0.36, color);
-    b.beam([0, 1.55, 0.9], [0, 1.28, 1.36], 0.2, 0.24, tint(color, -0.02));
-    b.beam([0, 1.16, 0.48], [0, 1.66, 0.9], 0.08, 0.16, P.timberBlack);
-    b.beam([0, 1.15, -0.68], [0, 0.55, -0.88], 0.12, 0.14, P.timberBlack);
-    if (o.legs !== false) {
-      const q = new Quads();
-      for (const x of [-0.16, 0.16]) for (const z of [-0.55, 0.52]) q.slab(x - 0.065, x + 0.065, 0, 0.72, z - 0.075, z + 0.075);
-      b.add(q.geometry(), tint(color, -0.06));
-    }
-    if (o.saddle !== undefined) {
-      b.box(0.54, 0.1, 0.6, o.saddle, { at: [0, 1.2, 0] });
-      b.box(0.3, 0.14, 0.12, P.oakDark, { at: [0, 1.28, 0.22] });
-    }
-    if (o.load !== undefined) {
-      b.sym((s) => b.box(0.36, 0.62, 0.85, o.load!, { at: [s * 0.4, 0.75, 0] }));
-      b.box(0.6, 0.34, 0.8, tint(o.load, 0.04), { at: [0, 1.24, 0] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.46, 0.55, 1.35, color, { at: [0, 0.68, 0] });
+      b.beam([0, 1.0, 0.55], [0, 1.5, 0.98], 0.24, 0.36, color);
+      b.beam([0, 1.55, 0.9], [0, 1.28, 1.36], 0.2, 0.24, tint(color, -0.02));
+      b.beam([0, 1.16, 0.48], [0, 1.66, 0.9], 0.08, 0.16, P.timberBlack);
+      b.beam([0, 1.15, -0.68], [0, 0.55, -0.88], 0.12, 0.14, P.timberBlack);
+      if (o.legs !== false) {
+        const q = new Quads();
+        for (const x of [-0.16, 0.16]) for (const z of [-0.55, 0.52]) q.slab(x - 0.065, x + 0.065, 0, 0.72, z - 0.075, z + 0.075);
+        b.add(q.geometry(), tint(color, -0.06));
+      }
+      if (o.saddle !== undefined) {
+        b.box(0.54, 0.1, 0.6, o.saddle, { at: [0, 1.2, 0] });
+        b.box(0.3, 0.14, 0.12, P.oakDark, { at: [0, 1.28, 0.22] });
+      }
+      if (o.load !== undefined) {
+        b.sym((s) => b.box(0.36, 0.62, 0.85, o.load!, { at: [s * 0.4, 0.75, 0] }));
+        b.box(0.6, 0.34, 0.8, tint(o.load, 0.04), { at: [0, 1.24, 0] });
+      }
+    });
   });
 }
 
 /** A lord's lacquered palanquin (norimono) standing on the ground, its long pole along Z. */
 export function palanquin(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.85, 0.95, 1.25, P.lacquerBlack, { at: [0, 0.14, 0] });
-    b.gable(0.9, 1.3, 0.14, P.lacquerBlack, { at: [0, 1.09, 0], ridge: 'z', overhang: 0.06, thick: 0.05 });
-    b.sym((s) => {
-      b.panel(0.55, 0.42, P.bamboo, { at: [s * 0.425, 0.55, 0], facing: s > 0 ? '+x' : '-x', depth: 0.02 });
-      b.box(0.06, 0.14, 1.2, P.oakDark, { at: [s * 0.35, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.85, 0.95, 1.25, P.lacquerBlack, { at: [0, 0.14, 0] });
+      b.gable(0.9, 1.3, 0.14, P.lacquerBlack, { at: [0, 1.09, 0], ridge: 'z', overhang: 0.06, thick: 0.05 });
+      b.sym((s) => {
+        b.panel(0.55, 0.42, P.bamboo, { at: [s * 0.425, 0.55, 0], facing: s > 0 ? '+x' : '-x', depth: 0.02 });
+        b.box(0.06, 0.14, 1.2, P.oakDark, { at: [s * 0.35, 0, 0] });
+      });
+      b.box(0.1, 0.12, 4.4, P.lacquerBlack, { at: [0, 1.24, 0] });
+      b.sym((s) => b.box(0.12, 0.14, 0.05, P.gold, { at: [0, 1.23, s * 2.2] }));
     });
-    b.box(0.1, 0.12, 4.4, P.lacquerBlack, { at: [0, 1.24, 0] });
-    b.sym((s) => b.box(0.12, 0.14, 0.05, P.gold, { at: [0, 1.23, s * 2.2] }));
   });
 }
 
 /** A rickshaw (jinrikisha), shafts resting on the ground toward local +Z. */
 export function rickshaw(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => {
-      b.lathe([[0.5, -0.03], [0.55, -0.03], [0.55, 0.03], [0.5, 0.03]], P.timberBlack, { at: [s * 0.47, 0.55, 0], rot: [0, 0, Math.PI / 2], segs: 12 });
-      b.box(0.02, 1.0, 0.04, P.oak, { at: [s * 0.47, 0.05, 0] });
-      b.box(0.02, 0.04, 1.0, P.oak, { at: [s * 0.47, 0.53, 0] });
-      b.beam([s * 0.32, 0.62, 0.1], [s * 0.3, 0.12, 1.9], 0.05, 0.05, P.timberBlack);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => {
+        b.lathe([[0.5, -0.03], [0.55, -0.03], [0.55, 0.03], [0.5, 0.03]], P.timberBlack, { at: [s * 0.47, 0.55, 0], rot: [0, 0, Math.PI / 2], segs: 12 });
+        b.box(0.02, 1.0, 0.04, P.oak, { at: [s * 0.47, 0.05, 0] });
+        b.box(0.02, 0.04, 1.0, P.oak, { at: [s * 0.47, 0.53, 0] });
+        b.beam([s * 0.32, 0.62, 0.1], [s * 0.3, 0.12, 1.9], 0.05, 0.05, P.timberBlack);
+      });
+      b.box(0.72, 0.3, 0.62, P.lacquerBlack, { at: [0, 0.62, 0] });
+      b.box(0.7, 0.1, 0.5, P.doorRed, { at: [0, 0.92, 0.05] });
+      b.box(0.72, 0.55, 0.1, P.doorRed, { at: [0, 0.95, -0.28], rot: [-0.2, 0, 0] });
+      // the folded hood
+      b.box(0.78, 0.26, 0.24, P.timberBlack, { at: [0, 1.28, -0.5], rot: [-0.5, 0, 0] });
+      b.box(0.6, 0.06, 0.3, P.lacquerBlack, { at: [0, 0.4, 0.55] });
     });
-    b.box(0.72, 0.3, 0.62, P.lacquerBlack, { at: [0, 0.62, 0] });
-    b.box(0.7, 0.1, 0.5, P.doorRed, { at: [0, 0.92, 0.05] });
-    b.box(0.72, 0.55, 0.1, P.doorRed, { at: [0, 0.95, -0.28], rot: [-0.2, 0, 0] });
-    // the folded hood
-    b.box(0.78, 0.26, 0.24, P.timberBlack, { at: [0, 1.28, -0.5], rot: [-0.5, 0, 0] });
-    b.box(0.6, 0.06, 0.3, P.lacquerBlack, { at: [0, 0.4, 0.55] });
   });
 }
 
 /** Straw hats (kasa) hung in a row under an eave. */
 export function strawHats(b: Builder, xs: number[], y: number, z: number): void {
-  xs.forEach((x, i) => b.cone(0.26, 0.14, i % 3 ? P.kayaThatch : tint(P.kayaThatch, -0.08), { at: [x, y, z], rot: [Math.PI / 2 - 0.12, 0, 0], segs: 8 }));
+  return b.loose(() => {
+    xs.forEach((x, i) => b.cone(0.26, 0.14, i % 3 ? P.kayaThatch : tint(P.kayaThatch, -0.08), { at: [x, y, z], rot: [Math.PI / 2 - 0.12, 0, 0], segs: 8 }));
+  });
 }
 
 /** A timber well curb with a pulley under a little roof. */
@@ -487,19 +501,21 @@ export function jetty(b: Builder, x: number, z0: number, z1: number, w: number, 
 
 /** A small boat afloat, its bow toward local -Z. */
 export function boat(b: Builder, len: number, w: number, at: Vec3, rotY: number, color: number, o: { inside?: number } = {}): void {
-  b.group({ at, rotY }, () => {
-    const L = len / 2;
-    const W = w / 2;
-    const h = 0.5;
-    const low: Vec3[] = [[-W * 0.6, 0, L * 0.9], [W * 0.6, 0, L * 0.9], [W * 0.65, 0, -L * 0.3], [0, 0.12, -L * 0.85], [-W * 0.65, 0, -L * 0.3]];
-    const top: Vec3[] = [[-W * 0.85, h, L], [W * 0.85, h, L], [W, h, -L * 0.25], [0, h + 0.18, -L], [-W, h, -L * 0.25]];
-    const q = new Quads();
-    for (let i = 0; i < 5; i++) q.quad(low[i], low[(i + 1) % 5], top[(i + 1) % 5], top[i]);
-    b.add(q.geometry(), color);
-    const f = new Quads();
-    const m = top.map(([x, , z]) => [x * 0.93, h * 0.45, z * 0.95] as Vec3);
-    f.quad(m[0], m[1], m[2], m[4]).quad(m[2], m[3], m[3], m[4]);
-    b.add(f.geometry(), o.inside ?? tint(color, 0.05));
-    for (const z of [L * 0.45, -L * 0.1]) b.box(w * 0.85, 0.05, 0.25, tint(color, -0.05), { at: [0, h * 0.8, z] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const L = len / 2;
+      const W = w / 2;
+      const h = 0.5;
+      const low: Vec3[] = [[-W * 0.6, 0, L * 0.9], [W * 0.6, 0, L * 0.9], [W * 0.65, 0, -L * 0.3], [0, 0.12, -L * 0.85], [-W * 0.65, 0, -L * 0.3]];
+      const top: Vec3[] = [[-W * 0.85, h, L], [W * 0.85, h, L], [W, h, -L * 0.25], [0, h + 0.18, -L], [-W, h, -L * 0.25]];
+      const q = new Quads();
+      for (let i = 0; i < 5; i++) q.quad(low[i], low[(i + 1) % 5], top[(i + 1) % 5], top[i]);
+      b.add(q.geometry(), color);
+      const f = new Quads();
+      const m = top.map(([x, , z]) => [x * 0.93, h * 0.45, z * 0.95] as Vec3);
+      f.quad(m[0], m[1], m[2], m[4]).quad(m[2], m[3], m[3], m[4]);
+      b.add(f.geometry(), o.inside ?? tint(color, 0.05));
+      for (const z of [L * 0.45, -L * 0.1]) b.box(w * 0.85, 0.05, 0.25, tint(color, -0.05), { at: [0, h * 0.8, z] });
+    });
   });
 }

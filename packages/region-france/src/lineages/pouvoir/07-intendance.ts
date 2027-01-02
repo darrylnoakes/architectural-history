@@ -136,26 +136,28 @@ export function intendance(b: Builder): void {
 
 /** The statue of Louis XV in Roman armour on a tall pedestal with two seated virtues, inside a railing. */
 export function kingStatue(b: Builder): void {
-  const { x, z } = KING;
-  const ped = mix(P.marble, P.pierreBlonde, 0.3);
-  b.group({ at: [x, 0, z] }, () => {
-    b.box(5.4, 0.3, 5.4, tint(ped, -0.06));
-    b.box(2.4, 0.6, 3.2, tint(ped, -0.04), { at: [0, 0.3, 0] });
-    b.box(1.8, 3.0, 2.6, ped, { at: [0, 0.9, 0] });
-    b.box(2.2, 0.35, 3.0, tint(ped, -0.04), { at: [0, 3.9, 0], jitter: false });
-    b.box(1.2, 1.0, 0.04, P.bronze, { at: [0, 1.8, 1.31], jitter: false }); // inscription plaque
-    statue(b, [0, 4.25, 0], 2.8, P.bronze, { arm: true });
-    b.box(0.9, 0.5, 0.5, P.bronze, { at: [0, 6.2, -0.1], jitter: false }); // the cloak over the shoulders
-    for (const s of [-1, 1]) {
-      // the virtues seated at the foot of the pedestal
-      b.box(0.7, 0.6, 0.9, P.bronze, { at: [s * 1.5, 0.3, 0.8], jitter: false });
-      statue(b, [s * 1.5, 0.9, 0.7], 1.1, P.bronze);
-    }
-    // the railing
-    for (const [w, d, px, pz] of [[5.0, 0.05, 0, 2.5], [5.0, 0.05, 0, -2.5], [0.05, 5.0, 2.5, 0], [0.05, 5.0, -2.5, 0]]) b.box(w, 0.06, d, P.castIron, { at: [px, 1.2, pz], jitter: false });
-    for (const sx of [-2.5, 2.5]) for (const sz of [-2.5, 2.5]) b.box(0.12, 1.4, 0.12, P.castIron, { at: [sx, 0, sz], jitter: false });
+  return b.lasting(() => {
+    const { x, z } = KING;
+    const ped = mix(P.marble, P.pierreBlonde, 0.3);
+    b.group({ at: [x, 0, z] }, () => {
+      b.box(5.4, 0.3, 5.4, tint(ped, -0.06));
+      b.box(2.4, 0.6, 3.2, tint(ped, -0.04), { at: [0, 0.3, 0] });
+      b.box(1.8, 3.0, 2.6, ped, { at: [0, 0.9, 0] });
+      b.box(2.2, 0.35, 3.0, tint(ped, -0.04), { at: [0, 3.9, 0], jitter: false });
+      b.box(1.2, 1.0, 0.04, P.bronze, { at: [0, 1.8, 1.31], jitter: false }); // inscription plaque
+      statue(b, [0, 4.25, 0], 2.8, P.bronze, { arm: true });
+      b.box(0.9, 0.5, 0.5, P.bronze, { at: [0, 6.2, -0.1], jitter: false }); // the cloak over the shoulders
+      for (const s of [-1, 1]) {
+        // the virtues seated at the foot of the pedestal
+        b.box(0.7, 0.6, 0.9, P.bronze, { at: [s * 1.5, 0.3, 0.8], jitter: false });
+        statue(b, [s * 1.5, 0.9, 0.7], 1.1, P.bronze);
+      }
+      // the railing
+      for (const [w, d, px, pz] of [[5.0, 0.05, 0, 2.5], [5.0, 0.05, 0, -2.5], [0.05, 5.0, 2.5, 0], [0.05, 5.0, -2.5, 0]]) b.box(w, 0.06, d, P.castIron, { at: [px, 1.2, pz], jitter: false });
+      for (const sx of [-2.5, 2.5]) for (const sz of [-2.5, 2.5]) b.box(0.12, 1.4, 0.12, P.castIron, { at: [sx, 0, sz], jitter: false });
+    });
+    b.collider(5.4, 5.4, { at: [x, 0, z] });
   });
-  b.collider(5.4, 5.4, { at: [x, 0, z] });
 }
 
 export const intendanceDef: BuildingDef = {

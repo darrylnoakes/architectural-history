@@ -46,24 +46,30 @@ export function tablets(b: Builder, h: number, at: Vec3, color: number) {
 
 /** A glass oil lamp or a ring of them on a chain from height `top`; it lights the floor under it. */
 export function hangingLamp(b: Builder, x: number, y: number, z: number, top: number, r = 0.28) {
-  b.cyl(r * 1.15, 0.05, P.bronze, { at: [x, y, z], segs: 8, jitter: false });
-  b.cyl(r, 0.13, P.windowLit, { at: [x, y + 0.05, z], segs: 8, jitter: false });
-  b.box(0.03, top - y - 0.1, 0.03, P.bronze, { at: [x, y + 0.1, z], jitter: false });
-  b.light([x, 0.1, z], 3.4, 0xffb060);
+  return b.loose(() => {
+    b.cyl(r * 1.15, 0.05, P.bronze, { at: [x, y, z], segs: 8, jitter: false });
+    b.cyl(r, 0.13, P.windowLit, { at: [x, y + 0.05, z], segs: 8, jitter: false });
+    b.box(0.03, top - y - 0.1, 0.03, P.bronze, { at: [x, y + 0.1, z], jitter: false });
+    b.light([x, 0.1, z], 3.4, 0xffb060);
+  });
 }
 
 /** A row of long wooden benches with backs, facing -Z (the ark). */
 export function pews(b: Builder, w: number, x: number, y: number, zs: number[], color: number) {
-  for (const z of zs) {
-    b.box(w, 0.44, 0.38, color, { at: [x, y, z], jitter: false });
-    b.box(w, 0.5, 0.06, tint(color, -0.04), { at: [x, y + 0.42, z + 0.2], jitter: false });
-  }
+  return b.loose(() => {
+    for (const z of zs) {
+      b.box(w, 0.44, 0.38, color, { at: [x, y, z], jitter: false });
+      b.box(w, 0.5, 0.06, tint(color, -0.04), { at: [x, y + 0.42, z + 0.2], jitter: false });
+    }
+  });
 }
 
 /** A wooden cupboard for the scrolls with a curtain over its doors, its back at z and its front towards +Z. */
 export function ark(b: Builder, w: number, h: number, at: Vec3, wood: number, cloth: number) {
-  const [x, y, z] = at, d = 0.6;
-  b.box(w, h, d, wood, { at: [x, y, z + d / 2], jitter: false });
-  b.box(w * 1.14, h * 0.07, d + 0.16, tint(wood, 0.05), { at: [x, y + h, z + d / 2], jitter: false });
-  b.panel(w * 0.68, h * 0.8, cloth, { at: [x, y + h * 0.06, z + d], depth: 0.05 });
+  return b.loose(() => {
+    const [x, y, z] = at, d = 0.6;
+    b.box(w, h, d, wood, { at: [x, y, z + d / 2], jitter: false });
+    b.box(w * 1.14, h * 0.07, d + 0.16, tint(wood, 0.05), { at: [x, y + h, z + d / 2], jitter: false });
+    b.panel(w * 0.68, h * 0.8, cloth, { at: [x, y + h * 0.06, z + d], depth: 0.05 });
+  });
 }

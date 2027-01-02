@@ -24,51 +24,53 @@ function ruinWall(b: Builder, x0: number, z0: number, x1: number, z1: number, t:
  * the wheel hung between them in the current, the millstones in a hut on the larger hull.
  */
 function boatMill(b: Builder, x: number, zIn: number, spin: number, roof: number) {
-  const L = 8;
-  const wa = 2.6; // main hull, toward the bank
-  const wb = 1.6; // outrigger hull
-  const gap = 1.3;
-  const za = zIn - wa / 2;
-  const zw = zIn - wa - gap / 2;
-  const zb = zIn - wa - gap - wb / 2;
-  const hull = (z: number, w: number, len: number) => {
-    b.group({ at: [x, WATER - 0.3, z] }, () => {
-      b.extrude(
-        [
-          [-len / 2, 1.0],
-          [-len / 2 + 0.9, 0],
-          [len / 2 - 0.9, 0],
-          [len / 2, 1.0],
-        ],
-        w,
-        P.oakDark,
-      );
-      b.box(len - 1.6, 0.08, w - 0.1, P.oak, { at: [0, 0.92, 0] });
-    });
-  };
-  hull(za, wa, L);
-  hull(zb, wb, L - 1.5);
-  const deck = WATER + 0.7;
-  // cross-beams tying the hulls together over the wheel
-  for (const dx of [-2.8, 2.8]) b.box(0.25, 0.25, wa + gap + wb, P.oak, { at: [x + dx, deck, zIn - (wa + gap + wb) / 2] });
-  // the wheel, turned by the current running along the river (+X)
-  const r = 2.0;
-  waterwheel(b, { at: [x, WATER - 0.55 + r, zw], r, width: gap - 0.3, paddles: 12, spokes: 6, spin, axle: 2.6, axleDir: 1 });
-  // the mill hut on the main hull: planked walls, a pitched roof of tiles or shingles
-  const hw = 4.2;
-  const hd = wa - 0.3;
-  const hh = 2.2;
-  b.box(hw, hh, hd, tint(P.oak, 0.06), { at: [x, deck, za] });
-  for (const dx of lin(6, -hw / 2 + 0.05, hw / 2 - 0.05)) b.box(0.08, hh, hd + 0.04, P.oakDark, { at: [x + dx, deck, za] });
-  b.gable(hw, hd, roofRise(hd, 30), roof, { at: [x, deck + hh, za], overhang: 0.3, wall: tint(P.oak, 0.06) });
-  b.panel(0.9, 1.7, P.timberBlack, { at: [x + 1.2, deck, za + hd / 2], facing: '+z' });
-  b.panel(0.6, 0.5, P.timberBlack, { at: [x - 1.0, deck + 1.2, za + hd / 2], facing: '+z' });
-  // the gangplank to the bank
-  b.beam([x + 1.2, deck + 0.05, za + hd / 2 + 0.1], [x + 1.2, 0.2, BANK + 0.4], 0.8, 0.08, P.oak);
-  // mooring ropes, bow and stern, to stones in the old quay
-  for (const dx of [-L / 2 + 0.4, L / 2 - 0.4]) b.beam([x + dx, deck + 0.1, za + 0.6], [x + dx * 1.3, -0.3, BANK - 0.25], 0.05, 0.05, P.wattle);
-  // an anchor line out into the stream from the outrigger
-  b.beam([x - L / 2 + 1.2, deck, zb], [x - L / 2 - 2.0, WATER, zb - 1.2], 0.05, 0.05, P.wattle);
+  return b.loose(() => {
+    const L = 8;
+    const wa = 2.6; // main hull, toward the bank
+    const wb = 1.6; // outrigger hull
+    const gap = 1.3;
+    const za = zIn - wa / 2;
+    const zw = zIn - wa - gap / 2;
+    const zb = zIn - wa - gap - wb / 2;
+    const hull = (z: number, w: number, len: number) => {
+      b.group({ at: [x, WATER - 0.3, z] }, () => {
+        b.extrude(
+          [
+            [-len / 2, 1.0],
+            [-len / 2 + 0.9, 0],
+            [len / 2 - 0.9, 0],
+            [len / 2, 1.0],
+          ],
+          w,
+          P.oakDark,
+        );
+        b.box(len - 1.6, 0.08, w - 0.1, P.oak, { at: [0, 0.92, 0] });
+      });
+    };
+    hull(za, wa, L);
+    hull(zb, wb, L - 1.5);
+    const deck = WATER + 0.7;
+    // cross-beams tying the hulls together over the wheel
+    for (const dx of [-2.8, 2.8]) b.box(0.25, 0.25, wa + gap + wb, P.oak, { at: [x + dx, deck, zIn - (wa + gap + wb) / 2] });
+    // the wheel, turned by the current running along the river (+X)
+    const r = 2.0;
+    waterwheel(b, { at: [x, WATER - 0.55 + r, zw], r, width: gap - 0.3, paddles: 12, spokes: 6, spin, axle: 2.6, axleDir: 1 });
+    // the mill hut on the main hull: planked walls, a pitched roof of tiles or shingles
+    const hw = 4.2;
+    const hd = wa - 0.3;
+    const hh = 2.2;
+    b.box(hw, hh, hd, tint(P.oak, 0.06), { at: [x, deck, za] });
+    for (const dx of lin(6, -hw / 2 + 0.05, hw / 2 - 0.05)) b.box(0.08, hh, hd + 0.04, P.oakDark, { at: [x + dx, deck, za] });
+    b.gable(hw, hd, roofRise(hd, 30), roof, { at: [x, deck + hh, za], overhang: 0.3, wall: tint(P.oak, 0.06) });
+    b.panel(0.9, 1.7, P.timberBlack, { at: [x + 1.2, deck, za + hd / 2], facing: '+z' });
+    b.panel(0.6, 0.5, P.timberBlack, { at: [x - 1.0, deck + 1.2, za + hd / 2], facing: '+z' });
+    // the gangplank to the bank
+    b.beam([x + 1.2, deck + 0.05, za + hd / 2 + 0.1], [x + 1.2, 0.2, BANK + 0.4], 0.8, 0.08, P.oak);
+    // mooring ropes, bow and stern, to stones in the old quay
+    for (const dx of [-L / 2 + 0.4, L / 2 - 0.4]) b.beam([x + dx, deck + 0.1, za + 0.6], [x + dx * 1.3, -0.3, BANK - 0.25], 0.05, 0.05, P.wattle);
+    // an anchor line out into the stream from the outrigger
+    b.beam([x - L / 2 + 1.2, deck, zb], [x - L / 2 - 2.0, WATER, zb - 1.2], 0.05, 0.05, P.wattle);
+  });
 }
 
 export const floatingMills: BuildingDef = {
@@ -149,7 +151,7 @@ export const floatingMills: BuildingDef = {
     b.gable(7.4, dw + 0.2, roofRise(dw + 0.2, 22), tint(P.romanTile, -0.08), { at: [px, y + 4.0, pz], overhang: 0.35, wall: brick });
     b.panel(1.3, 2.2, P.oakDark, { at: [px + 1.2, y, pz + dw / 2], facing: '+z' });
     b.panel(1.3, 2.2, P.oakDark, { at: [px - 1.0, y, pz - dw / 2], facing: '-z' });
-    for (let i = 0; i < 5; i++) b.blob(0.32, P.wattle, { at: [px - 1.4 + (i % 3) * 0.6, y + 0.3, pz + 3.1 + Math.floor(i / 3) * 0.5], stretch: [1, 0.9, 1.2] });
+    b.loose(() => { for (let i = 0; i < 5; i++) b.blob(0.32, P.wattle, { at: [px - 1.4 + (i % 3) * 0.6, y + 0.3, pz + 3.1 + Math.floor(i / 3) * 0.5], stretch: [1, 0.9, 1.2] }); });
     for (let i = 0; i < 2; i++) amphora(b, [px + 2.8 + i * 0.5, y, pz + 2.9]);
     // a lean-to shelter of poles and thatch against the ruin, where the millers live
     b.shed(5, 3, 1.2, P.thatchOld, { at: [-9, y + 1.6, z0 + 2.0], high: '-z' });
@@ -160,7 +162,7 @@ export const floatingMills: BuildingDef = {
     boatMill(b, -6, BANK - 1.0, b.rand(), P.shingle);
     boatMill(b, 6, BANK - 1.0, b.rand(), tint(P.romanTile, -0.08));
     // sacks waiting at the top of the gangplanks
-    for (let i = 0; i < 3; i++) b.blob(0.3, P.wattle, { at: [-4 + i * 0.6, 0.25, BANK + 1.1], stretch: [1, 1.1, 0.8] });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.blob(0.3, P.wattle, { at: [-4 + i * 0.6, 0.25, BANK + 1.1], stretch: [1, 1.1, 0.8] }); });
 
     b.collider(W + 0.6, z1 - z0 + 0.6, { at: [0, 0, (z0 + z1) / 2] });
   },

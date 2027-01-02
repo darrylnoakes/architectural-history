@@ -97,10 +97,12 @@ export const romanBridge: BuildingDef = {
     });
 
     // a milestone at the north bridgehead
-    b.group({ at: [4.6, 0, 15.4] }, () => {
-      b.box(0.8, 0.3, 0.8, ring);
-      b.cyl(0.3, 1.7, stone, { at: [0, 0.3, 0], segs: 10 });
-      b.panel(0.4, 0.6, tint(stone, -0.12), { at: [-0.29, 1.05, 0], facing: '-x', depth: 0.02 });
+    b.lasting(() => {
+      b.group({ at: [4.6, 0, 15.4] }, () => {
+        b.box(0.8, 0.3, 0.8, ring);
+        b.cyl(0.3, 1.7, stone, { at: [0, 0.3, 0], segs: 10 });
+        b.panel(0.4, 0.6, tint(stone, -0.12), { at: [-0.29, 1.05, 0], facing: '-x', depth: 0.02 });
+      });
     });
     b.tree(6.5, { kind: 'poplar', at: [-5.4, 0, -16.0] });
     b.tree(5.5, { kind: 'round', at: [5.8, 0, -16.6] });

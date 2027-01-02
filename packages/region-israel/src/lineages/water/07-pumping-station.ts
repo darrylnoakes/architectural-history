@@ -137,7 +137,7 @@ export const pumpingStation: BuildingDef = {
       b.light([x, 0, -1.6], 6, 0xeaf2ff);
     }
     if (!b.since(2010)) {
-      for (const [x, z] of [[-20.5, 6], [-20.2, 15.6]] as const) { b.cyl(0.16, 2, P.oakDark, { at: [x, 0, z], segs: 5, ...J }); b.blob(1.8, P.citrusLeaf, { at: [x, 3.1, z], detail: 0, stretch: [1, 0.85, 1] }); }
+      b.lasting(() => { for (const [x, z] of [[-20.5, 6], [-20.2, 15.6]] as const) { b.cyl(0.16, 2, P.oakDark, { at: [x, 0, z], segs: 5, ...J }); b.blob(1.8, P.citrusLeaf, { at: [x, 3.1, z], detail: 0, stretch: [1, 0.85, 1] }); } });
     } else {
       // the filter building: a flat box in metal panels, and its pipe
       b.box(9.6, 5.2, 15, P.cladWhite, { at: [-18.4, 0, 9.6] });

@@ -26,39 +26,43 @@ const STEEL = mix(P.doorGreen, P.concreteWhite, 0.4); // steel window frames, pa
 
 /** A walking tractor (the two-wheeled hand tractor) hitched to its trailer, facing local +Z. */
 function handTractor(b: Builder, at: [number, number, number], rotY: number): void {
-  const red = 0x9c3a30;
-  b.group({ at, rotY }, () => {
-    // the engine unit on its two big wheels, the long handlebars reaching back over the trailer
-    b.box(0.55, 0.5, 0.9, red, { at: [0, 0.45, 1.5] });
-    b.box(0.5, 0.3, 0.3, tint(red, -0.1), { at: [0, 0.95, 1.35] });
-    b.cyl(0.07, 0.4, P.castIron, { at: [0.15, 0.95, 1.7], segs: 6 });
-    b.box(0.3, 0.32, 0.3, 0x2a2a2a, { at: [0, 0.6, 2.05] });
-    b.sym((s) => b.log(0.36, 0.16, 0x2a2a2a, { at: [s * 0.45, 0, 1.4], segs: 10 }));
-    b.sym((s) => b.beam([s * 0.12, 0.9, 1.1], [s * 0.35, 1.25, 0.2], 0.04, 0.04, P.castIron));
-    // the trailer
-    b.box(1.5, 0.08, 2.4, P.steel, { at: [0, 0.55, -0.8] });
-    for (const z of [0.4, -2.0]) b.box(1.5, 0.4, 0.05, tint(red, 0.05), { at: [0, 0.63, z] });
-    b.sym((s) => b.box(0.05, 0.4, 2.4, tint(red, 0.05), { at: [s * 0.75, 0.63, -0.8] }));
-    b.sym((s) => b.log(0.3, 0.14, 0x2a2a2a, { at: [s * 0.82, 0, -1.1], segs: 10 }));
-    b.beam([0, 0.5, 0.4], [0, 0.45, 1.05], 0.08, 0.08, P.castIron);
-    // a load of sacks of grain
-    for (const [x, z] of [[-0.4, -0.3], [0.35, -0.4], [-0.3, -1.3], [0.4, -1.4]] as const) b.box(0.5, 0.32, 0.75, 0xd8ceb0, { at: [x, 0.63, z] });
+  return b.loose(() => {
+    const red = 0x9c3a30;
+    b.group({ at, rotY }, () => {
+      // the engine unit on its two big wheels, the long handlebars reaching back over the trailer
+      b.box(0.55, 0.5, 0.9, red, { at: [0, 0.45, 1.5] });
+      b.box(0.5, 0.3, 0.3, tint(red, -0.1), { at: [0, 0.95, 1.35] });
+      b.cyl(0.07, 0.4, P.castIron, { at: [0.15, 0.95, 1.7], segs: 6 });
+      b.box(0.3, 0.32, 0.3, 0x2a2a2a, { at: [0, 0.6, 2.05] });
+      b.sym((s) => b.log(0.36, 0.16, 0x2a2a2a, { at: [s * 0.45, 0, 1.4], segs: 10 }));
+      b.sym((s) => b.beam([s * 0.12, 0.9, 1.1], [s * 0.35, 1.25, 0.2], 0.04, 0.04, P.castIron));
+      // the trailer
+      b.box(1.5, 0.08, 2.4, P.steel, { at: [0, 0.55, -0.8] });
+      for (const z of [0.4, -2.0]) b.box(1.5, 0.4, 0.05, tint(red, 0.05), { at: [0, 0.63, z] });
+      b.sym((s) => b.box(0.05, 0.4, 2.4, tint(red, 0.05), { at: [s * 0.75, 0.63, -0.8] }));
+      b.sym((s) => b.log(0.3, 0.14, 0x2a2a2a, { at: [s * 0.82, 0, -1.1], segs: 10 }));
+      b.beam([0, 0.5, 0.4], [0, 0.45, 1.05], 0.08, 0.08, P.castIron);
+      // a load of sacks of grain
+      for (const [x, z] of [[-0.4, -0.3], [0.35, -0.4], [-0.3, -1.3], [0.4, -1.4]] as const) b.box(0.5, 0.32, 0.75, 0xd8ceb0, { at: [x, 0.63, z] });
+    });
+    b.collider(1.8, 4.0, { at: [at[0] + Math.sin(rotY) * 0.4, 0, at[2] + Math.cos(rotY) * 0.4], rotY });
   });
-  b.collider(1.8, 4.0, { at: [at[0] + Math.sin(rotY) * 0.4, 0, at[2] + Math.cos(rotY) * 0.4], rotY });
 }
 
 /** A bicycle standing on its stand, along local X. */
 function bicycle(b: Builder, at: [number, number, number], rotY: number): void {
-  const black = 0x24262a;
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.cyl(0.34, 0.03, black, { at: [x, 0.34, 0], rot: [Math.PI / 2, 0, 0], segs: 10 });
-    b.beam([-0.55, 0.36, 0], [0.0, 0.8, 0], 0.04, 0.04, black);
-    b.beam([0.0, 0.8, 0], [0.5, 0.85, 0], 0.04, 0.04, black);
-    b.beam([0.0, 0.8, 0], [-0.05, 0.35, 0], 0.04, 0.04, black);
-    b.beam([0.55, 0.36, 0], [0.5, 1.0, 0], 0.04, 0.04, black);
-    b.box(0.08, 0.03, 0.5, black, { at: [0.5, 1.0, 0] });
-    b.box(0.22, 0.05, 0.1, 0x3a3030, { at: [-0.05, 0.86, 0] });
-    b.box(0.4, 0.03, 0.18, black, { at: [-0.45, 0.72, 0] });
+  return b.loose(() => {
+    const black = 0x24262a;
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.55, 0.55]) b.cyl(0.34, 0.03, black, { at: [x, 0.34, 0], rot: [Math.PI / 2, 0, 0], segs: 10 });
+      b.beam([-0.55, 0.36, 0], [0.0, 0.8, 0], 0.04, 0.04, black);
+      b.beam([0.0, 0.8, 0], [0.5, 0.85, 0], 0.04, 0.04, black);
+      b.beam([0.0, 0.8, 0], [-0.05, 0.35, 0], 0.04, 0.04, black);
+      b.beam([0.55, 0.36, 0], [0.5, 1.0, 0], 0.04, 0.04, black);
+      b.box(0.08, 0.03, 0.5, black, { at: [0.5, 1.0, 0] });
+      b.box(0.22, 0.05, 0.1, 0x3a3030, { at: [-0.05, 0.86, 0] });
+      b.box(0.4, 0.03, 0.18, black, { at: [-0.45, 0.72, 0] });
+    });
   });
 }
 
@@ -193,15 +197,19 @@ export const newFarmhouse: BuildingDef = {
     b.collider(3.2, 4.2, { at: [px, 0, pz] });
 
     // ---- in the yard: rice spread to dry, the hand tractor, a bicycle, washing on a bamboo pole
-    patch(b, 7.0, 3.6, mix(P.crop, P.gold, 0.2), [-6.4, 9.6], 0.1);
-    patch(b, 4.6, 2.6, mix(P.crop, P.gold, 0.15), [-2.2, 11.6], 0.1);
-    b.box(0.06, 0.04, 1.4, P.oak, { at: [-2.2, 0.16, 10.0] });
+    b.loose(() => {
+      patch(b, 7.0, 3.6, mix(P.crop, P.gold, 0.2), [-6.4, 9.6], 0.1);
+      patch(b, 4.6, 2.6, mix(P.crop, P.gold, 0.15), [-2.2, 11.6], 0.1);
+      b.box(0.06, 0.04, 1.4, P.oak, { at: [-2.2, 0.16, 10.0] });
+    });
     handTractor(b, [4.4, 0.07, 9.6], -0.35);
     bicycle(b, [mid - 2.0, 0.07, FZ + 1.0], 0.1);
-    for (const x of [-12.4, -8.8]) b.cyl(0.04, 2.2, P.bamboo, { at: [x, 0.07, 6.0], segs: 4 });
-    b.box(3.6, 0.03, 0.03, P.bamboo, { at: [-10.6, 2.2, 6.0] });
-    const cloth = [0x4a6a9a, 0xd8d4c8, 0x9a4a4a, 0x6a8a5a];
-    for (let i = 0; i < 4; i++) b.box(0.6, 0.8, 0.02, cloth[i], { at: [-11.9 + i * 0.85, 1.4, 6.0] });
+    b.loose(() => {
+      for (const x of [-12.4, -8.8]) b.cyl(0.04, 2.2, P.bamboo, { at: [x, 0.07, 6.0], segs: 4 });
+      b.box(3.6, 0.03, 0.03, P.bamboo, { at: [-10.6, 2.2, 6.0] });
+      const cloth = [0x4a6a9a, 0xd8d4c8, 0x9a4a4a, 0x6a8a5a];
+      for (let i = 0; i < 4; i++) b.box(0.6, 0.8, 0.02, cloth[i], { at: [-11.9 + i * 0.85, 1.4, 6.0] });
+    });
     // the concrete ring of the well
     b.cyl(0.55, 0.7, concrete, { at: [-11.8, 0.07, 10.6], segs: 10 });
     b.cyl(0.44, 0.02, P.windowDark, { at: [-11.8, 0.77, 10.6], segs: 10, glow: false });

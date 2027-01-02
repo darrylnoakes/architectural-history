@@ -14,9 +14,9 @@ function kiosk(b: Builder, x: number, z: number): void {
     b.box(4.6, 0.36, 4.6, tint(P.cairoLimestone, -0.04));
     b.mudDome(3.7, 3.0, P.stuccoIvory, { at: [0, 0.36, 0], profile: 'pointed', opening: { sides: ['+z', '+x'], shape: 'pointed', w: 1.5, h: 2.3, color: tint(P.oakDark, -0.04) }, finial: true });
     b.kangura(3.66, 0.4, P.stuccoIvory, { at: [0, 3.36, 1.75], t: 0.14 });
-    b.box(1.7, 0.42, 0.7, P.oak, { at: [0, 0.36, 2.0] });
+    b.loose(() => b.box(1.7, 0.42, 0.7, P.oak, { at: [0, 0.36, 2.0] }));
     person(b, [0, 0.55, 1.95], 0, { cloth: P.gypsumWhite, head: P.gypsumWhite, sit: true });
-    b.cyl(0.1, 0.24, P.windowLit, { at: [1.15, 2.0, 2.02], segs: 5, jitter: false });
+    b.loose(() => b.cyl(0.1, 0.24, P.windowLit, { at: [1.15, 2.0, 2.02], segs: 5, jitter: false }));
     b.light([1.1, 0.4, 2.4], 3.5, 0xffa850);
   });
 }
@@ -83,7 +83,7 @@ export const spiceLanding: BuildingDef = {
       for (const x of [-2.2, 1.8]) b.panel(0.35, 0.35, tint(P.oakDark, -0.05), { at: [x, 2.3, 2.94], facing: '+z' });
       for (const x of [-3.6, 0, 3.6]) b.panel(0.35, 0.35, tint(P.oakDark, -0.05), { at: [x, 2.2, -2.95], facing: '-z' });
       jars(b, [-3.4, 3.2, 0.6], 3, 2, { h: 0.6, r: 0.22, color: P.mudBrickPale });
-      b.box(2.4, 0.5, 1.6, P.caneGreen, { at: [3.2, 3.2, -0.6] });
+      b.loose(() => b.box(2.4, 0.5, 1.6, P.caneGreen, { at: [3.2, 3.2, -0.6] }));
       b.box(3.0, 0.42, 0.5, P.mudPlasterNile, { at: [1.8, 0, 3.3] });
     });
 
@@ -106,10 +106,12 @@ export const spiceLanding: BuildingDef = {
       person(b, [7.0, y, -62.6], 0.9, { cloth: P.reliefGreen, head: P.gypsumWhite });
     } else {
       b.box(4.6, 0.2, 4.6, tint(P.cairoLimestone, -0.08), { at: [10.6, 0, -65.6] });
-      for (let i = 0; i < 16; i++) {
-        const k = 1 + (i % 5);
-        b.blob(b.range(0.16, 0.34), mix(P.papyrusGreen, P.olive, b.rand()), { at: [b.range(-12, 12), top(k) + 0.08, ZT + (k + 0.2) * run], stretch: [1.4, 0.8, 1], detail: 0 });
-      }
+      b.lasting(() => {
+        for (let i = 0; i < 16; i++) {
+          const k = 1 + (i % 5);
+          b.blob(b.range(0.16, 0.34), mix(P.papyrusGreen, P.olive, b.rand()), { at: [b.range(-12, 12), top(k) + 0.08, ZT + (k + 0.2) * run], stretch: [1.4, 0.8, 1], detail: 0 });
+        }
+      });
     }
     person(b, [1.0, y, -60.6], 2.6, { cloth: P.linenSail, head: P.gypsumWhite });
     donkeys(b, [0.6, 0.02, -69.4], 0.1, 1, P.reedMat);
@@ -143,11 +145,13 @@ export const spiceLanding: BuildingDef = {
     // the far bank: a raft on its rope, fields of cane, buffalo in the shallows
     shore(b, { s: 1, land: 61, toe: 47, x0: -13, x1: 14, color: tint(silt, 0.02), seed: 5 });
     path(b, 1.5, 1.8, 60, 75, silt);
-    b.box(4.4, 0.4, 7.0, P.oakDark, { at: [1.2, WATER - 0.12, 42.4] });
-    b.box(4.2, 0.06, 6.8, P.oak, { at: [1.2, WATER + 0.28, 42.4] });
-    b.sym((k) => { for (const z of [39.6, 42.4, 45.2]) b.cyl(0.07, 0.95, P.palmLog, { at: [1.2 + k * 2.0, WATER + 0.3, z], segs: 5 }); b.box(0.07, 0.07, 6.4, P.palmLog, { at: [1.2 + k * 2.0, WATER + 1.15, 42.4] }); });
-    b.beam([-0.9, WATER + 1.0, 45.4], [-1.6, 0.85, 57.6], 0.07, 0.07, P.reedMat);
-    b.beam([-0.9, WATER + 1.0, 39.4], [-0.9, WATER - 0.2, 31.5], 0.07, 0.07, P.reedMat);
+    b.loose(() => b.box(4.4, 0.4, 7.0, P.oakDark, { at: [1.2, WATER - 0.12, 42.4] }));
+    b.loose(() => b.box(4.2, 0.06, 6.8, P.oak, { at: [1.2, WATER + 0.28, 42.4] }));
+    b.loose(() => {
+      b.sym((k) => { for (const z of [39.6, 42.4, 45.2]) b.cyl(0.07, 0.95, P.palmLog, { at: [1.2 + k * 2.0, WATER + 0.3, z], segs: 5 }); b.box(0.07, 0.07, 6.4, P.palmLog, { at: [1.2 + k * 2.0, WATER + 1.15, 42.4] }); });
+    });
+    b.loose(() => b.beam([-0.9, WATER + 1.0, 45.4], [-1.6, 0.85, 57.6], 0.07, 0.07, P.reedMat));
+    b.loose(() => b.beam([-0.9, WATER + 1.0, 39.4], [-0.9, WATER - 0.2, 31.5], 0.07, 0.07, P.reedMat));
     b.cyl(0.16, 1.3, P.palmLog, { at: [-1.6, 0, 57.6], segs: 6 });
     donkeys(b, [1.6, WATER + 0.34, 43.6], 0, 1, P.linenSail);
     person(b, [0.4, WATER + 0.34, 41.2], -1.2, { cloth: P.hajjBlue, head: P.gypsumWhite });

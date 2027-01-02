@@ -186,7 +186,7 @@ export const decoHouse: BuildingDef = {
     for (const y of [F - 0.45, F + S]) for (const z of [-5, -8.5]) inner.push({ x: -4.9, y, z, w: 1.0, h: 2.2, f: '+x' }, { x: 4.9, y, z, w: 1.0, h: 2.2, f: '-x' });
     panes(b, inner, P.doorGreen, 0.05);
     b.box(0.8, 0.95, 0.8, P.whiteRender, { at: [0, 0.1, -6.2], jitter: false });
-    b.cone(0.38, 0.75, P.leafDark, { at: [0, 1.05, -6.2], segs: 6, jitter: false });
+    b.lasting(() => b.cone(0.38, 0.75, P.leafDark, { at: [0, 1.05, -6.2], segs: 6, jitter: false }));
 
     // ---- the prayer room on the roof
     const py = TOP + 0.2;

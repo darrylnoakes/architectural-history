@@ -93,8 +93,10 @@ export const monasteryFarm: BuildingDef = {
     R.box(cx - 0.05, cx + 0.05, ch + 1.85, ch + 2.75, c1 - 0.35, c1 - 0.25, P.iron);
     R.box(cx - 0.3, cx + 0.3, ch + 2.3, ch + 2.4, c1 - 0.35, c1 - 0.25, P.iron);
     // a glass lamp on a chain
-    R.rod([cx, ch, -8], [cx, 3.1, -8], 0.03, P.iron);
-    R.turn([[0.05, 0], [0.16, 0.24]], 6, cx, 2.86, -8, P.windowLit);
+    R.loose(() => {
+      R.rod([cx, ch, -8], [cx, 3.1, -8], 0.03, P.iron);
+      R.turn([[0.05, 0], [0.16, 0.24]], 6, cx, 2.86, -8, P.windowLit);
+    });
     R.put(b);
     b.light([cx, 0, -8], 3.2, 0xffb468);
     for (const s of [-1, 1]) b.collider(0.6, c1 - c0, { at: [cx + s * (cw / 2 - 0.3), 0, (c0 + c1) / 2] });
@@ -144,7 +146,7 @@ export const monasteryFarm: BuildingDef = {
     // ---- the court: a cistern, a kitchen garden, an oven, beasts
     cisternHead(b, [1.6, 0.05, -5], 0.4, { r: 0.5, h: 0.55, color: pale });
     G.floor(-3.6, 5.6, 2.2, 6.4, 0.07, tint(P.soil, 0.06));
-    furrows(G, -3.4, 5.4, 2.4, 6.2, 0.75, 0.28, P.leaf);
+    G.lasting(() => { furrows(G, -3.4, 5.4, 2.4, 6.2, 0.75, 0.28, P.leaf); });
     tabun(b, [-4.4, 0.05, -7.6], 0.8, { r: 0.6, lit: true });
     waterJars(b, [-2.8, 0.05, -9.4], 0, { kind: 'zir', n: 3 });
     donkey(b, [-3.6, 0.05, -1.6], 1.2, { panniers: true });

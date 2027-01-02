@@ -79,7 +79,7 @@ export const stationRyokan: BuildingDef = {
     b.box(3.2, 0.34, 0.6, P.granite, { at: [px, 0, zf + 0.35] });
     b.panel(3.0, 2.05, P.black, { at: [px, 0.34, zf + 0.06], depth: 0.02 });
     b.sym((s) => screens(b, 0.75, 2.05, wood, [px + s * 1.15, 0.34, zf + 0.09], '+z', { leaves: 1, cells: [2, 4], pane: P.shojiPaper }));
-    b.noren(3.2, 0.6, P.norenIndigo, { at: [px, 2.0, zf + 2.95], crest: 'ring', panels: 5 });
+    b.loose(() => b.noren(3.2, 0.6, P.norenIndigo, { at: [px, 2.0, zf + 2.95], crest: 'ring', panels: 5 }));
     sign(b, 2.2, 0.6, [px, 2.85, zf + 3.05], '+z', { board: P.keyaki, ink: P.gold, n: 4 });
     b.sym((s) => lantern(b, [px + s * 1.75, 2.75, zf + 3.1], { h: 0.8, pool: 3.4 }));
     for (const x of [-10.4, -8.2, -6.0, 1.2, 3.4, 5.6]) lantern(b, [x, F[1] - 0.42, zf + 1.1], { h: 0.42, color: P.shojiPaper });
@@ -134,8 +134,8 @@ export const stationRyokan: BuildingDef = {
     // ---- the forecourt: rickshaws, trunks from the train, a pine by the door
     rickshaw(b, [5.0, 0.07, 12.4], 0.5);
     rickshaw(b, [6.7, 0.07, 12.5], 0.5);
-    b.box(0.8, 0.4, 0.45, P.cedar, { at: [0.6, 0.07, 11.8], rotY: 0.2 });
-    b.box(0.6, 0.3, 0.4, P.norenBrown, { at: [0.6, 0.47, 11.8], rotY: -0.1 });
+    b.loose(() => { b.box(0.8, 0.4, 0.45, P.cedar, { at: [0.6, 0.07, 11.8], rotY: 0.2 }); });
+    b.loose(() => { b.box(0.6, 0.3, 0.4, P.norenBrown, { at: [0.6, 0.47, 11.8], rotY: -0.1 }); });
     pine(b, 3.8, [-9.8, 0, 12.6], { seed: 4, rotY: 0.2 });
     bush(b, -7.8, 13.2, 0.55);
 

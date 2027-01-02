@@ -58,12 +58,12 @@ export const smallChurch: BuildingDef = {
     // a shaft where it fell, and an old capital used as a seat
     b.log(0.36, 3.4, P.aswanGranite, { at: [CX + 3.2, 0, 6.4], rotY: 0.5, segs: 8, jitter: false });
     b.box(0.9, 0.5, 0.9, STONE, { at: [CX + 1.4, 0, 11.4], rotY: 0.3, jitter: false });
-    b.box(0.2, 0.28, 0.2, P.windowLit, { at: [CX + 1.3, 2.2, ZS + 0.95], jitter: false });
+    b.loose(() => b.box(0.2, 0.28, 0.2, P.windowLit, { at: [CX + 1.3, 2.2, ZS + 0.95], jitter: false }));
     b.light([CX, 0.06, ZS + 2], 2.6, 0xffa850);
     // lamps by the sanctuary door and in the court
     for (const [x, z] of [[1.7, -16.2], [-3.4, 3.2]] as const) {
       b.box(0.1, 1.5, 0.1, P.palmLog, { at: [CX + x, 0, z], jitter: false });
-      b.box(0.24, 0.3, 0.24, P.windowLit, { at: [CX + x, 1.5, z], jitter: false });
+      b.loose(() => b.box(0.24, 0.3, 0.24, P.windowLit, { at: [CX + x, 1.5, z], jitter: false }));
       b.light([CX + x, 0.08, z], 3, 0xffa850);
     }
     churchColliders(b, false);
@@ -94,8 +94,8 @@ export const smallChurch: BuildingDef = {
       donkey(b, [CX - 2, 0, 4], 1.2);
       b.lathe([[0.75, 0], [0.7, 0.6], [0.4, 1.05], [0.14, 1.1]], P.mudBrickEgypt, { at: [CX + 3.6, 0, -3.4], segs: 8, jitter: false });
       waterJars(b, [CX - 4.2, 0, -8.6], 1.2, { kind: 'ballas', n: 4 });
-      b.blob(0.8, P.wheatStubble, { at: [CX - 8.4, 3.75, 5.4], stretch: [1.4, 0.55, 1.2], detail: 0, jitter: false });
-      b.blob(0.7, P.palmLog, { at: [CX + 8.6, 3.4, 10.4], stretch: [1.4, 0.45, 1.2], detail: 0, jitter: false });
+      b.loose(() => b.blob(0.8, P.wheatStubble, { at: [CX - 8.4, 3.75, 5.4], stretch: [1.4, 0.55, 1.2], detail: 0, jitter: false }));
+      b.loose(() => b.blob(0.7, P.palmLog, { at: [CX + 8.6, 3.4, 10.4], stretch: [1.4, 0.45, 1.2], detail: 0, jitter: false }));
     } else {
       // the cornice made good in new, paler stone, the patches in stone too
       patches(b, tint(STONE, 0.05));

@@ -41,8 +41,10 @@ export const brickMound: BuildingDef = {
     const wood = P.oakSilver;
     b.group({ at: [0, 0, SZ] }, () => {
       b.cyl(FENCE + 0.7, 0.06, P.dungFloor, { segs: 28 });
-      b.cyl(R + 0.7, DRUM, P.kushanBrick, { segs: 28 });
-      b.indoDome(R, mix(P.limewashOld, P.gobarPlaster, 0.25), { at: [0, DRUM, 0], profile: 'hemisphere', rise: RISE, segs: 28, rows: 8, finial: 'none' });
+      b.solid(() => {
+        b.cyl(R + 0.7, DRUM, P.kushanBrick, { segs: 28 });
+        b.indoDome(R, mix(P.limewashOld, P.gobarPlaster, 0.25), { at: [0, DRUM, 0], profile: 'hemisphere', rise: RISE, segs: 28, rows: 8, finial: 'none' });
+      });
       crown(b, DRUM + R * RISE - 0.12, 1.5, 1.9, 1, 1.1, wood);
       garlands(b, R - 0.35, DRUM + 1.75, 14, 0.45, 0.35, P.marigold);
       // where the plaster has come away the brick shows, laid in courses
@@ -57,7 +59,7 @@ export const brickMound: BuildingDef = {
           brick.quad(pt(a - w + off, y0 + j * 0.32), pt(a + w + off, y0 + j * 0.32), pt(a + w + off, y0 + j * 0.32 + 0.27), pt(a - w + off, y0 + j * 0.32 + 0.27));
         }
       }
-      brick.put(b, P.kushanBrick);
+      b.solid(() => brick.put(b, P.kushanBrick));
 
       // ---- the timber fence: posts, three rails and a coping, open at the four quarters
       const T = new Tri(), C = new Tri();
@@ -97,14 +99,18 @@ export const brickMound: BuildingDef = {
       b.thatchRoof(5, 3.4, 1.4, P.thatch, { at: [0, 2.3, 0], form: 'kirizuma', thick: 0.28, overhang: 0.4, verge: 0.4, ridge: 'none', wall: P.reed });
     });
     // water jars, a hearth, washing of ochre robes
-    for (const [x, z] of [[2.0, -13.2], [2.5, -12.7], [1.7, -12.5]]) b.sphere(0.27, P.terracotta, { at: [x, 0.27, z], segs: 6 });
-    b.cyl(0.5, 0.14, P.earth, { at: [-1.6, 0.04, -10.6], segs: 7 });
-    b.box(0.22, 0.1, 0.22, P.windowLit, { at: [-1.6, 0.16, -10.6], jitter: false });
-    b.light([-1.6, 0.05, -10.6], 3.2, 0xff9a48);
-    b.beam([2.6, 1.6, -21], [6.8, 1.6, -21.4], 0.04, 0.04, P.oak);
-    for (const [x, z] of [[2.6, -21], [6.8, -21.4]]) b.cyl(0.05, 1.7, P.oak, { at: [x, 0, z], segs: 5 });
-    b.box(1.5, 1.0, 0.03, P.saffron, { at: [4.0, 0.6, -21.13], rotY: 0.095 });
-    b.box(1.2, 0.8, 0.03, mix(P.saffron, P.kiln, 0.35), { at: [5.6, 0.8, -21.28], rotY: 0.095 });
+    b.loose(() => {
+      for (const [x, z] of [[2.0, -13.2], [2.5, -12.7], [1.7, -12.5]]) b.sphere(0.27, P.terracotta, { at: [x, 0.27, z], segs: 6 });
+      b.cyl(0.5, 0.14, P.earth, { at: [-1.6, 0.04, -10.6], segs: 7 });
+      b.box(0.22, 0.1, 0.22, P.windowLit, { at: [-1.6, 0.16, -10.6], jitter: false });
+      b.light([-1.6, 0.05, -10.6], 3.2, 0xff9a48);
+    });
+    b.loose(() => {
+      b.beam([2.6, 1.6, -21], [6.8, 1.6, -21.4], 0.04, 0.04, P.oak);
+      for (const [x, z] of [[2.6, -21], [6.8, -21.4]]) b.cyl(0.05, 1.7, P.oak, { at: [x, 0, z], segs: 5 });
+      b.box(1.5, 1.0, 0.03, P.saffron, { at: [4.0, 0.6, -21.13], rotY: 0.095 });
+      b.box(1.2, 0.8, 0.03, mix(P.saffron, P.kiln, 0.35), { at: [5.6, 0.8, -21.28], rotY: 0.095 });
+    });
 
     grove(b, [0, 1, 2, 3]);
     b.tree(7, { at: [-12, 0, -21] });

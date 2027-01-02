@@ -63,19 +63,21 @@ function chainPump(b: Builder): void {
 
 /** The curved-beam plough, pulled by the buffalo along local +Z (the buffalo stands at the origin). */
 function plough(b: Builder): void {
-  const wood = tint(P.oak, -0.04);
-  const iron = P.iron;
-  // the curved beam, in two pieces, running back from the yoke to the stock
-  b.beam([0, 0.95, 0.7], [0, 0.85, -0.9], 0.08, 0.08, wood);
-  b.beam([0, 0.85, -0.9], [0, 0.45, -2.0], 0.09, 0.09, wood);
-  // the sole, the share and the mouldboard
-  b.box(0.12, 0.08, 1.0, wood, { at: [0, 0.05, -2.25] });
-  b.beam([0, 0.1, -1.7], [0, 0.0, -1.45], 0.2, 0.06, iron);
-  b.box(0.04, 0.26, 0.38, iron, { at: [0.12, 0.05, -1.8], rot: [0, 0.5, 0] });
-  // the handle
-  b.beam([0, 0.1, -2.6], [0, 1.0, -3.0], 0.07, 0.07, wood);
-  // the yoke over the buffalo's neck
-  b.box(1.0, 0.08, 0.1, wood, { at: [0, 1.2, 0.75] });
+  return b.loose(() => {
+    const wood = tint(P.oak, -0.04);
+    const iron = P.iron;
+    // the curved beam, in two pieces, running back from the yoke to the stock
+    b.beam([0, 0.95, 0.7], [0, 0.85, -0.9], 0.08, 0.08, wood);
+    b.beam([0, 0.85, -0.9], [0, 0.45, -2.0], 0.09, 0.09, wood);
+    // the sole, the share and the mouldboard
+    b.box(0.12, 0.08, 1.0, wood, { at: [0, 0.05, -2.25] });
+    b.beam([0, 0.1, -1.7], [0, 0.0, -1.45], 0.2, 0.06, iron);
+    b.box(0.04, 0.26, 0.38, iron, { at: [0.12, 0.05, -1.8], rot: [0, 0.5, 0] });
+    // the handle
+    b.beam([0, 0.1, -2.6], [0, 1.0, -3.0], 0.07, 0.07, wood);
+    // the yoke over the buffalo's neck
+    b.box(1.0, 0.08, 0.1, wood, { at: [0, 1.2, 0.75] });
+  });
 }
 
 export const polderFarm: BuildingDef = {

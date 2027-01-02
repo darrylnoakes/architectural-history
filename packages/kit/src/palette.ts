@@ -446,6 +446,12 @@ export const P = {
   doorBlack: 0x24262a,
   doorYellow: 0xd8a93a,
   postRed: 0xc23b2e,
+  // --- Greek stone, tile and drying grounds
+  porosStone: 0xcdb98c, // the soft yellowish limestone of Corinth: temples and most dressed work
+  citadelStone: 0x9a958a, // hard grey limestone: cyclopean and polygonal walls, thresholds, castles
+  corinthTile: 0xd9c39b, // pale buff fired clay: public roofs, about 670 BC to AD 400
+  currantDry: 0x3a2a35, // dried currants
+  awningCanvas: 0xb9793f, // faded orange canvas
   // --- landscape
   grass: 0x8fae62,
   grassDry: 0xa8ad6c,

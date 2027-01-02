@@ -156,9 +156,11 @@ export const peoplesCommittee: BuildingDef = {
     // The flag is 2.1 by 1.4 m, centred 1.08 m from the pole and turned 0.18 rad; the stars sit in its plane.
     const FLAG_TOP = 14 - 1.2 + 1.4;
     const onFlag = (lx: number, down: number, r: number): void => {
-      b.extrude(star(r), 0.06, P.gold, {
-        at: [1.08 + lx * Math.cos(0.18), FLAG_TOP - down, 9.2 - lx * Math.sin(0.18) - 0.03],
-        rot: [0, 0.18, 0],
+      b.loose(() => {
+        b.extrude(star(r), 0.06, P.gold, {
+          at: [1.08 + lx * Math.cos(0.18), FLAG_TOP - down, 9.2 - lx * Math.sin(0.18) - 0.03],
+          rot: [0, 0.18, 0],
+        });
       });
     };
     onFlag(-0.7, 0.35, 0.21);
@@ -199,8 +201,10 @@ export const peoplesCommittee: BuildingDef = {
 
 /** A bicycle standing along Z: two wheels and a dark frame. */
 function bicycle(b: Parameters<BuildingDef['build']>[0], at: V3, color: number): void {
-  for (const dz of [-0.52, 0.52]) b.cyl(0.33, 0.04, P.doorBlack, { at: [at[0], at[1] + 0.33, at[2] + dz], rot: [0, 0, Math.PI / 2], segs: 8, jitter: false });
-  b.beam([at[0], at[1] + 0.35, at[2] - 0.52], [at[0], at[1] + 0.8, at[2] + 0.1], 0.04, 0.04, color);
-  b.beam([at[0], at[1] + 0.8, at[2] + 0.1], [at[0], at[1] + 0.35, at[2] + 0.52], 0.04, 0.04, color);
-  b.beam([at[0], at[1] + 0.8, at[2] - 0.3], [at[0], at[1] + 0.85, at[2] + 0.35], 0.04, 0.04, color);
+  return b.loose(() => {
+    for (const dz of [-0.52, 0.52]) b.cyl(0.33, 0.04, P.doorBlack, { at: [at[0], at[1] + 0.33, at[2] + dz], rot: [0, 0, Math.PI / 2], segs: 8, jitter: false });
+    b.beam([at[0], at[1] + 0.35, at[2] - 0.52], [at[0], at[1] + 0.8, at[2] + 0.1], 0.04, 0.04, color);
+    b.beam([at[0], at[1] + 0.8, at[2] + 0.1], [at[0], at[1] + 0.35, at[2] + 0.52], 0.04, 0.04, color);
+    b.beam([at[0], at[1] + 0.8, at[2] - 0.3], [at[0], at[1] + 0.85, at[2] + 0.35], 0.04, 0.04, color);
+  });
 }

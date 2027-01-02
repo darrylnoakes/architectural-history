@@ -193,12 +193,14 @@ export function cresting(b: Builder, p0: Vec3, p1: Vec3, h: number, color: numbe
 
 /** A horse standing, facing local +Z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
-    for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
-    b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
-    b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
-    b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.65, 1.5, color, { at: [0, 0.85, 0] });
+      for (const [x, z] of [[-0.17, 0.6], [0.17, 0.6], [-0.17, -0.6], [0.17, -0.6]] as const) b.box(0.12, 0.88, 0.12, tint(color, -0.08), { at: [x, 0, z] });
+      b.box(0.26, 0.8, 0.32, color, { at: [0, 1.3, 0.75], rot: [0.5, 0, 0] });
+      b.box(0.22, 0.24, 0.6, color, { at: [0, 1.75, 1.05], rot: [0.3, 0, 0] });
+      b.box(0.08, 0.6, 0.1, tint(color, -0.25), { at: [0, 0.75, -0.8], rot: [-0.3, 0, 0] });
+    });
   });
 }
 
@@ -269,35 +271,41 @@ export function neon(b: Builder, pts: [number, number][], color: number, o: { at
 
 /** A string of festoon lights between two points, sagging in the middle: a wire and a bulb every metre or so. */
 export function stringLights(b: Builder, p0: Vec3, p1: Vec3, sag = 0.5, bulb: number = P.windowLit): void {
-  const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]);
-  const n = Math.max(3, Math.round(len / 1.4));
-  const pt = (t: number): Vec3 => [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - sag * 4 * t * (1 - t), p0[2] + (p1[2] - p0[2]) * t];
-  for (let i = 0; i < n; i++) {
-    const a = pt(i / n);
-    const c = pt((i + 1) / n);
-    b.beam(a, c, 0.025, 0.025, P.black, { jitter: false });
-    if (i > 0) b.box(0.11, 0.13, 0.11, bulb, { at: [a[0], a[1] - 0.15, a[2]], jitter: false });
-  }
+  return b.loose(() => {
+    const len = Math.hypot(p1[0] - p0[0], p1[2] - p0[2]);
+    const n = Math.max(3, Math.round(len / 1.4));
+    const pt = (t: number): Vec3 => [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - sag * 4 * t * (1 - t), p0[2] + (p1[2] - p0[2]) * t];
+    for (let i = 0; i < n; i++) {
+      const a = pt(i / n);
+      const c = pt((i + 1) / n);
+      b.beam(a, c, 0.025, 0.025, P.black, { jitter: false });
+      if (i > 0) b.box(0.11, 0.13, 0.11, bulb, { at: [a[0], a[1] - 0.15, a[2]], jitter: false });
+    }
+  });
 }
 
 /** A picnic table with its benches attached, as in a beer garden; `rotY` turns it. */
 export function picnicTable(b: Builder, at: Vec3, rotY = 0, color: number = P.cedar): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.8, 0.06, 0.75, color, { at: [0, 0.74, 0] });
-    b.sym((s) => {
-      b.box(1.8, 0.05, 0.28, color, { at: [0, 0.44, s * 0.62] });
-      b.beam([s * 0.7, 0, -0.75], [s * 0.7, 0.74, 0.15], 0.07, 0.07, tint(color, -0.1));
-      b.beam([s * 0.7, 0, 0.75], [s * 0.7, 0.74, -0.15], 0.07, 0.07, tint(color, -0.1));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.8, 0.06, 0.75, color, { at: [0, 0.74, 0] });
+      b.sym((s) => {
+        b.box(1.8, 0.05, 0.28, color, { at: [0, 0.44, s * 0.62] });
+        b.beam([s * 0.7, 0, -0.75], [s * 0.7, 0.74, 0.15], 0.07, 0.07, tint(color, -0.1));
+        b.beam([s * 0.7, 0, 0.75], [s * 0.7, 0.74, -0.15], 0.07, 0.07, tint(color, -0.1));
+      });
     });
   });
 }
 
 /** A wooden barrel (or keg) standing on end. */
 export function barrel(b: Builder, at: Vec3, color: number = P.oak, h = 0.8): void {
-  const r = h * 0.33;
-  b.lathe([[0.0, 0], [r * 0.82, 0], [r, h / 2], [r * 0.82, h], [0.0, h]], color, { at, segs: 7 });
-  b.cyl(r * 1.02, 0.05, P.iron, { at: [at[0], at[1] + h * 0.22, at[2]], segs: 7 });
-  b.cyl(r * 1.02, 0.05, P.iron, { at: [at[0], at[1] + h * 0.72, at[2]], segs: 7 });
+  return b.loose(() => {
+    const r = h * 0.33;
+    b.lathe([[0.0, 0], [r * 0.82, 0], [r, h / 2], [r * 0.82, h], [0.0, h]], color, { at, segs: 7 });
+    b.cyl(r * 1.02, 0.05, P.iron, { at: [at[0], at[1] + h * 0.22, at[2]], segs: 7 });
+    b.cyl(r * 1.02, 0.05, P.iron, { at: [at[0], at[1] + h * 0.72, at[2]], segs: 7 });
+  });
 }
 
 /** A run of plain railings: a top rail and uprights every `step` metres between two points at the same height. */

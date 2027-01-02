@@ -118,7 +118,7 @@ export const moatedHall: BuildingDef = {
     b.box(0.3, 0.12, 5.4, P.water, { at: [-7.9, 0, 3.4], mat: 'glass', jitter: false });
     palisade(b, [[[-13.4, 5], [-6.6, 5]], [[-6.6, 5], [-6.6, 7]], [[-6.6, 10], [-6.6, 12.2]], [[-6.6, 12.2], [-13.4, 12.2]], [[-13.4, 12.2], [-13.4, 5]]], { h: 1.2, every: 0.75, r: 0.07, rails: [0.8], color: P.sugiBoard, seed: 8 });
     const R = rng(4);
-    for (let i = 0; i < 6; i++) b.lathe([[0.05, 0], [0.16, 0.15], [0.1, 0.3], [0.14, 0.38]], P.haniwa, { at: [-8 - R() * 1.2, 0.05, 10.2 + R() * 1.2], segs: 6 });
+    b.loose(() => { for (let i = 0; i < 6; i++) b.lathe([[0.05, 0], [0.16, 0.15], [0.1, 0.3], [0.14, 0.38]], P.haniwa, { at: [-8 - R() * 1.2, 0.05, 10.2 + R() * 1.2], segs: 6 }); });
 
     // ---- the two fences
     const ring = (x: number, zz: number, g: number): [Pt, Pt][] => [[[-x, zz], [-g, zz]], [[g, zz], [x, zz]], [[x, zz], [x, -zz]], [[x, -zz], [-x, -zz]], [[-x, -zz], [-x, zz]]];

@@ -11,18 +11,20 @@ const KERB = 0.2;
 
 /** A goods lorry of the 1950s and after, wooden-bodied, 6.4 m long, nose toward local +Z. */
 function lorry(b: Builder, at: Vec3, rotY: number, tilt: number): void {
-  b.group({ at, rotY }, () => b.group({ rot: [tilt, 0, 0] }, () => {
-    b.box(2.0, 0.3, 6.0, P.castIron, { at: [0, 0.6, 0] });
-    b.box(2.1, 1.25, 1.1, P.doorYellow, { at: [0, 0.95, 1.55] });
-    b.box(1.5, 0.75, 1.0, P.doorYellow, { at: [0, 0.85, 2.55] });
-    b.box(2.2, 0.35, 1.2, P.sindoor, { at: [0, 2.2, 1.55] });
-    b.panel(1.7, 0.6, P.windowDark, { at: [0, 1.5, 2.1], facing: '+z', glow: false });
-    b.sym((k) => b.panel(0.7, 0.5, P.windowDark, { at: [k * 1.05, 1.55, 1.6], facing: k > 0 ? '+x' : '-x', glow: false }));
-    b.box(2.2, 1.15, 3.9, P.sindoor, { at: [0, 0.95, -1.05] });
-    b.sym((k) => b.box(0.05, 0.35, 3.7, P.doorYellow, { at: [k * 1.11, 1.4, -1.05] }));
-    b.blob(1.1, P.rushMat, { at: [0, 2.05, -1.05], stretch: [0.92, 0.5, 1.65], detail: 1 });
-    for (const z of [2.2, -1.9]) b.sym((k) => b.log(0.45, 0.3, 0x1d1d1f, { at: [k * 0.9, 0, z], segs: 9 }));
-  }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => b.group({ rot: [tilt, 0, 0] }, () => {
+      b.box(2.0, 0.3, 6.0, P.castIron, { at: [0, 0.6, 0] });
+      b.box(2.1, 1.25, 1.1, P.doorYellow, { at: [0, 0.95, 1.55] });
+      b.box(1.5, 0.75, 1.0, P.doorYellow, { at: [0, 0.85, 2.55] });
+      b.box(2.2, 0.35, 1.2, P.sindoor, { at: [0, 2.2, 1.55] });
+      b.panel(1.7, 0.6, P.windowDark, { at: [0, 1.5, 2.1], facing: '+z', glow: false });
+      b.sym((k) => b.panel(0.7, 0.5, P.windowDark, { at: [k * 1.05, 1.55, 1.6], facing: k > 0 ? '+x' : '-x', glow: false }));
+      b.box(2.2, 1.15, 3.9, P.sindoor, { at: [0, 0.95, -1.05] });
+      b.sym((k) => b.box(0.05, 0.35, 3.7, P.doorYellow, { at: [k * 1.11, 1.4, -1.05] }));
+      b.blob(1.1, P.rushMat, { at: [0, 2.05, -1.05], stretch: [0.92, 0.5, 1.65], detail: 1 });
+      for (const z of [2.2, -1.9]) b.sym((k) => b.log(0.45, 0.3, 0x1d1d1f, { at: [k * 0.9, 0, z], segs: 9 }));
+    }));
+  });
 }
 
 export const roadBridge: BuildingDef = {

@@ -78,7 +78,7 @@ export const rockTomb: BuildingDef = {
       }
       for (let i = il; i < Math.min(ir, last); i++) E.quad(flat(F(i, jt)), flat(F(i + 1, jt)), F(i + 1, jt), F(i, jt));
     }
-    beds.forEach((B, i) => B.put(b, tint(rock, [0, -0.045, 0.03][i])));
+    b.solid(() => beds.forEach((B, i) => B.put(b, tint(rock, [0, -0.045, 0.03][i]))));
 
     // ---- the dressed face with the porch cut into it
     const xr = cut ? CUT : PX, fr = cut ? CUT : FX;
@@ -86,39 +86,47 @@ export const rockTomb: BuildingDef = {
     const front = turned(0, 0, -5);
     faceHoles(D, In, null, front, -FX, fr, FY, 0.06, [{ x0: -PX, x1: xr, y0: FL, y1: PTOP }], -5 - PZ1);
     faceHoles(Bk, In, null, turned(0, 0, PZ1), -PX, xr, PTOP, 0, [{ x0: -0.75, x1: 0.75, y0: FL, y1: 3.8 }], PZ1 - CZ0);
-    D.put(b, dressed);
-    In.put(b, tint(dressed, -0.07));
-    Bk.put(b, tint(dressed, -0.03));
-    if (!cut) b.box(1.5, 2.6, 0.12, tint(rock, -0.42), { at: [0, FL, CZ0 + 0.1], glow: false, jitter: false });
-    // the frame of the door, with its band of strokes
-    boxes(b, [[-0.95, FL, PZ1 + 0.05, 0.4, 2.6, 0.12], [0.95, FL, PZ1 + 0.05, 0.4, 2.6, 0.12], [0, 3.8, PZ1 + 0.05, 2.3, 0.45, 0.12]], tint(P.reliefRed, 0.12));
-    const Mk: Bx[] = [];
-    for (let i = 0; i < 9; i++) { Mk.push([-0.95, FL + 0.2 + i * 0.27, PZ1 + 0.12, i % 3 ? 0.14 : 0.22, 0.1, 0.03], [0.95, FL + 0.2 + i * 0.27, PZ1 + 0.12, i % 2 ? 0.2 : 0.12, 0.1, 0.03]); if (i < 8) Mk.push([-0.9 + i * 0.26, 3.94, PZ1 + 0.12, 0.13, i % 2 ? 0.2 : 0.14, 0.03]); }
-    boxes(b, Mk, P.reliefYellow);
-    // beam and carved rafter ends over the porch
-    const raft: Bx[] = [], n = 13;
-    for (let i = 0; i < n; i++) { const x = -3.9 + (i * 7.8) / (n - 1); if (x < fr - 0.15) raft.push([x, PTOP + 0.5, face(5.6) + 0.1, 0.3, 0.26, 0.45]); }
-    boxes(b, raft, tint(dressed, 0.02));
-    const bw = Math.min(fr, 4.2) + 4.2;
-    boxes(b, [[-4.2 + bw / 2, PTOP + 0.76, face(5.9) + 0.18, bw, 0.32, 0.7], [-3.8 + (Math.min(fr, 3.8) + 3.8) / 2, PTOP + 0.04, face(5.2) + 0.03, Math.min(fr, 3.8) + 3.8, 0.4, 0.2]], tint(dressed, 0.04));
-    b.egyptColumn(0.43, PTOP - FL, tint(dressed, 0.03), { at: [0, FL, -5.95], xs: [-1.3, 1.3], form: 'polygonal', sides: 16, abacus: 0.28 });
+    b.solid(() => {
+      D.put(b, dressed);
+      In.put(b, tint(dressed, -0.07));
+      Bk.put(b, tint(dressed, -0.03));
+      if (!cut) b.box(1.5, 2.6, 0.12, tint(rock, -0.42), { at: [0, FL, CZ0 + 0.1], glow: false, jitter: false });
+    });
+    b.solid(() => {
+      // the frame of the door, with its band of strokes
+      boxes(b, [[-0.95, FL, PZ1 + 0.05, 0.4, 2.6, 0.12], [0.95, FL, PZ1 + 0.05, 0.4, 2.6, 0.12], [0, 3.8, PZ1 + 0.05, 2.3, 0.45, 0.12]], tint(P.reliefRed, 0.12));
+      const Mk: Bx[] = [];
+      for (let i = 0; i < 9; i++) { Mk.push([-0.95, FL + 0.2 + i * 0.27, PZ1 + 0.12, i % 3 ? 0.14 : 0.22, 0.1, 0.03], [0.95, FL + 0.2 + i * 0.27, PZ1 + 0.12, i % 2 ? 0.2 : 0.12, 0.1, 0.03]); if (i < 8) Mk.push([-0.9 + i * 0.26, 3.94, PZ1 + 0.12, 0.13, i % 2 ? 0.2 : 0.14, 0.03]); }
+      boxes(b, Mk, P.reliefYellow);
+      // beam and carved rafter ends over the porch
+      const raft: Bx[] = [], n = 13;
+      for (let i = 0; i < n; i++) { const x = -3.9 + (i * 7.8) / (n - 1); if (x < fr - 0.15) raft.push([x, PTOP + 0.5, face(5.6) + 0.1, 0.3, 0.26, 0.45]); }
+      boxes(b, raft, tint(dressed, 0.02));
+      const bw = Math.min(fr, 4.2) + 4.2;
+      boxes(b, [[-4.2 + bw / 2, PTOP + 0.76, face(5.9) + 0.18, bw, 0.32, 0.7], [-3.8 + (Math.min(fr, 3.8) + 3.8) / 2, PTOP + 0.04, face(5.2) + 0.03, Math.min(fr, 3.8) + 3.8, 0.4, 0.2]], tint(dressed, 0.04));
+      b.egyptColumn(0.43, PTOP - FL, tint(dressed, 0.03), { at: [0, FL, -5.95], xs: [-1.3, 1.3], form: 'polygonal', sides: 16, abacus: 0.28 });
+    });
 
     // ---- the terrace before it, banks of rock and scree on both sides, and the causeway
-    b.box(13.0, FL, 13.1, tint(rock, 0.02), { at: [0, 0, -1.45] });
-    boxes(b, [[-4.1, FL, 4.8, 4.9, 0.45, 0.45], [4.1, FL, 4.8, 4.9, 0.45, 0.45]], tint(rock, -0.05));
-    const S = new Bag(), us = [6.4, 9.6, 13], vs = [-6.2, -1.4, 3.4, 9.5], hs = [[3.2, 3.8, 3.3], [2.5, 2.9, 2.0], [1.75, 1.6, 0.9], [0, 0, 0]];
-    b.sym((s) => {
-      const p = (i: number, k: number): V => [s * us[i], hs[k][i] * (0.9 + 0.2 * hash(i + (s > 0 ? 5 : 0), k)), vs[k] + (k && k < 3 ? (hash(k, i) - 0.5) * 1.2 : 0)];
-      const g = (v: V): V => [v[0], 0, v[2]];
-      const q = (a: V, c: V, d: V, e: V) => (s > 0 ? S.quad(a, c, d, e) : S.quad(e, d, c, a));
-      for (let k = 0; k < 3; k++) {
-        for (let i = 0; i < 2; i++) q(p(i, k + 1), p(i + 1, k + 1), p(i + 1, k), p(i, k));
-        q(g(p(0, k)), g(p(0, k + 1)), p(0, k + 1), p(0, k));
-        q(g(p(2, k + 1)), g(p(2, k)), p(2, k), p(2, k + 1));
-      }
-      for (let i = 0; i < 2; i++) q(p(i, 0), p(i + 1, 0), g(p(i + 1, 0)), g(p(i, 0)));
+    b.solid(() => {
+      b.box(13.0, FL, 13.1, tint(rock, 0.02), { at: [0, 0, -1.45] });
+      boxes(b, [[-4.1, FL, 4.8, 4.9, 0.45, 0.45], [4.1, FL, 4.8, 4.9, 0.45, 0.45]], tint(rock, -0.05));
     });
-    S.put(b, tint(rock, -0.03));
+    const S = new Bag(), us = [6.4, 9.6, 13], vs = [-6.2, -1.4, 3.4, 9.5], hs = [[3.2, 3.8, 3.3], [2.5, 2.9, 2.0], [1.75, 1.6, 0.9], [0, 0, 0]];
+    b.solid(() => {
+      b.sym((s) => {
+        const p = (i: number, k: number): V => [s * us[i], hs[k][i] * (0.9 + 0.2 * hash(i + (s > 0 ? 5 : 0), k)), vs[k] + (k && k < 3 ? (hash(k, i) - 0.5) * 1.2 : 0)];
+        const g = (v: V): V => [v[0], 0, v[2]];
+        const q = (a: V, c: V, d: V, e: V) => (s > 0 ? S.quad(a, c, d, e) : S.quad(e, d, c, a));
+        for (let k = 0; k < 3; k++) {
+          for (let i = 0; i < 2; i++) q(p(i, k + 1), p(i + 1, k + 1), p(i + 1, k), p(i, k));
+          q(g(p(0, k)), g(p(0, k + 1)), p(0, k + 1), p(0, k));
+          q(g(p(2, k + 1)), g(p(2, k)), p(2, k), p(2, k + 1));
+        }
+        for (let i = 0; i < 2; i++) q(p(i, 0), p(i + 1, 0), g(p(i + 1, 0)), g(p(i, 0)));
+      });
+      S.put(b, tint(rock, -0.03));
+    });
     const W = new Bag(), Wl = new Bag(), w = 1.5, z0 = 5.05, z1 = 17.8;
     W.quad([-w, 0.02, z1], [w, 0.02, z1], [w, FL, z0], [-w, FL, z0]);
     for (const s of [-1, 1]) {
@@ -128,11 +136,13 @@ export const rockTomb: BuildingDef = {
       Wl.quad([a, 0, z0], [a, 0, z1], [a, h, z1], [a, FL + h, z0]);
       Wl.quad([a, 0, z1], [c, 0, z1], [c, h, z1], [a, h, z1]);
     }
-    W.put(b, tint(P.desertGravel, 0.03));
-    Wl.put(b, tint(rock, -0.06));
+    b.solid(() => {
+      W.put(b, tint(P.desertGravel, 0.03));
+      Wl.put(b, tint(rock, -0.06));
+    });
     const V0 = new Paint();
     for (const [x, z] of [[-1.6, -4.4], [1.75, -4.3], [2.1, -4.55]]) blackTop(V0, 0.16, [x, FL, z], 2.6);
-    V0.m.forEach((B) => B.put(b, P.terracotta));
+    b.loose(() => V0.m.forEach((B) => B.put(b, P.terracotta)));
 
     // ---- the shaft, cut 4 m down from the chapel floor
     b.dig([[-2.6, -15.4], [2.6, -15.4], [2.6, -9.4], [-2.6, -9.4]], 3.15, { slope: 1.5, color: P.desertGravel });
@@ -224,8 +234,8 @@ export const rockTomb: BuildingDef = {
       boxes(b, [[-2.3, FL + 1.5, PZ1 + 0.25, 1.4, 0.08, 0.45]], P.palmLog, o); // the shelf
       const j = new Bag();
       j.box([-2.6, FL + 1.58, PZ1 + 0.25, 0.3, 0.12, 0.22]); j.box([-2.1, FL + 1.58, PZ1 + 0.25, 0.18, 0.28, 0.18]);
-      j.put(b, P.terracotta, o);
-      b.lathe([[0.1, 0], [0.28, 0.4], [0.24, 0.72], [0.14, 0.8]], P.terracotta, { at: [3.6, FL, -4.4], segs: 7, ...o });
+      b.loose(() => j.put(b, P.terracotta, o));
+      b.loose(() => b.lathe([[0.1, 0], [0.28, 0.4], [0.24, 0.72], [0.14, 0.8]], P.terracotta, { at: [3.6, FL, -4.4], segs: 7, ...o }));
       b.collider(PX * 2, 0.4, { at: [0, 0, z] });
     }
   },

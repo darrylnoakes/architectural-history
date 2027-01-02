@@ -187,7 +187,7 @@ export const bridgeStation: BuildingDef = {
     car(b, 'modern', P.black, [4.2, 0.05, 12.4], Math.PI / 2);
     car(b, 'modern', P.white, [9.6, 0.05, 12.4], Math.PI / 2);
     b.box(6.0, 0.45, 1.3, P.concrete, { at: [15.4, 0.14, 9.0] });
-    b.box(5.7, 0.35, 1.0, P.hedge, { at: [15.4, 0.55, 9.0] });
+    b.lasting(() => { b.box(5.7, 0.35, 1.0, P.hedge, { at: [15.4, 0.55, 9.0] }); });
     bicycles(b, 12.6, 9, 1.0 - 0.1, 0.14);
     for (const x of [-18.6, 12.0]) lamp(b, 'modern', [x, 0.1, 10.8], 0);
     people(b, [[-9.4, 0.14, 9.7], [-12.8, 0.14, 9.6], [2.4, 0.14, 8.8], [-15.0, PLAT, -2.0], [-12.4, PLAT, -11.0], [20.6, 0.14, 7.2]], [P.cladRed, P.black, P.cream, P.cladBlue, P.norenIndigo, P.cladGrey]);

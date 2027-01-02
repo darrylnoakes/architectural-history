@@ -151,9 +151,11 @@ export const archaicHouse: BuildingDef = {
     well(b, [3.4, 0, yz], tufa, { frame: 'wood' });
     b.dome(0.9, tint(P.cob, -0.05), { at: [-4.6, 0, -4.4], squash: 0.85, segs: 10 });
     b.panel(0.45, 0.4, P.timberBlack, { at: [-4.6, 0, -3.52], facing: '+z', shape: 'round' });
-    for (const [x, z] of [[-W / 2 + 0.6, 4.4], [-W / 2 + 1.25, 4.5], [W / 2 - 0.7, 4.3]] as [number, number][]) {
-      b.cyl(0.3, 0.75, tint(P.terracotta, -0.05), { at: [x, 0.18, z], rTop: 0.18, segs: 8 });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[-W / 2 + 0.6, 4.4], [-W / 2 + 1.25, 4.5], [W / 2 - 0.7, 4.3]] as [number, number][]) {
+        b.cyl(0.3, 0.75, tint(P.terracotta, -0.05), { at: [x, 0.18, z], rTop: 0.18, segs: 8 });
+      }
+    });
     vegBed(b, -2.0, -6.6, 4.2, 3.4, { rows: 6 });
     b.tree(b.range(3.6, 4.4), { at: [4.6, 0, -7.2], kind: 'olive' });
     // the yard enclosed by a low wall of rubble

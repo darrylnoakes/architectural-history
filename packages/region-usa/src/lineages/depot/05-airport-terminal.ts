@@ -39,71 +39,75 @@ function slab(b: Builder, pts: [number, number, number][], t: number, color: num
  * the main wheels at the origin. About 19.7 m long with a span of 29 m.
  */
 function dc3(b: Builder, livery: number): void {
-  const alu = mix(P.aluminium, P.white, 0.25);
-  const dark = P.windowDark;
-  const pitch = 0.12;
-  const h = 2.5; // the fuselage axis above the main wheels
-  b.group({ rot: [0, 0, pitch] }, () => {
-    // the fuselage, turned on a lathe and laid along X, tail at x = -13
-    b.group({ at: [-13.0, h, 0], rot: [0, 0, -Math.PI / 2] }, () => {
-      b.lathe(
-        [[0.05, 0], [0.32, 0.6], [0.75, 4.2], [1.12, 9.0], [1.18, 12.0], [1.16, 15.0], [1.0, 16.9], [0.62, 18.1], [0.08, 18.6]],
-        alu,
-        { segs: 12 },
-      );
-    });
-    // a coloured cheat line and the row of cabin windows down each side
-    for (const s of [-1, 1]) {
-      b.box(12.5, 0.3, 0.04, livery, { at: [-3.4, h - 0.05, s * 1.17], jitter: false });
-      const rects: Rect[] = [];
-      for (let i = 0; i < 8; i++) rects.push([-7.6 + i * 1.05, h + 0.35, 0.45, 0.4]);
-      wallRects(b, rects, dark, [0, 0, s * 1.15], s > 0 ? '+z' : '-z', 0.02);
-      b.panel(0.75, 0.55, dark, { at: [4.0, h + 0.35, s * 0.86], facing: s > 0 ? 0.55 : Math.PI - 0.55, depth: 0.03 });
-    }
-    b.panel(0.9, 1.6, tint(alu, -0.12), { at: [-9.0, h - 0.9, -1.12], facing: '-z', depth: 0.03 }); // the passenger door, port side aft
-    // the wings: a wide centre section, then tapering outer panels with dihedral
-    const wy = h - 0.85;
-    slab(b, [[1.6, wy, -3.6], [1.6, wy, 3.6], [-2.8, wy, 3.6], [-2.8, wy, -3.6]], 0.4, alu);
-    for (const s of [-1, 1]) {
-      slab(b, [[1.6, wy, s * 3.6], [0.6, wy + 0.9, s * 14.4], [-0.9, wy + 0.9, s * 14.4], [-2.8, wy, s * 3.6]], 0.26, alu);
-      // engine nacelle, cowling and three-bladed propeller
-      const nz = s * 2.95;
-      b.log(0.62, 3.6, alu, { at: [1.6, wy - 0.45, nz], segs: 10 });
-      b.log(0.68, 0.9, tint(alu, -0.08), { at: [4.7, wy - 0.5, nz], segs: 10 });
-      b.sphere(0.25, P.black, { at: [5.3, wy + 0.18, nz], segs: 6 });
-      for (let k = 0; k < 3; k++) {
-        const a = k * ((2 * Math.PI) / 3) + 0.4;
-        const ex = Math.cos(a) * 1.7;
-        const ey = Math.sin(a) * 1.7;
-        b.beam([5.35, wy + 0.18, nz], [5.35, wy + 0.18 + ey, nz + ex], 0.06, 0.22, P.black);
+  return b.loose(() => {
+    const alu = mix(P.aluminium, P.white, 0.25);
+    const dark = P.windowDark;
+    const pitch = 0.12;
+    const h = 2.5; // the fuselage axis above the main wheels
+    b.group({ rot: [0, 0, pitch] }, () => {
+      // the fuselage, turned on a lathe and laid along X, tail at x = -13
+      b.group({ at: [-13.0, h, 0], rot: [0, 0, -Math.PI / 2] }, () => {
+        b.lathe(
+          [[0.05, 0], [0.32, 0.6], [0.75, 4.2], [1.12, 9.0], [1.18, 12.0], [1.16, 15.0], [1.0, 16.9], [0.62, 18.1], [0.08, 18.6]],
+          alu,
+          { segs: 12 },
+        );
+      });
+      // a coloured cheat line and the row of cabin windows down each side
+      for (const s of [-1, 1]) {
+        b.box(12.5, 0.3, 0.04, livery, { at: [-3.4, h - 0.05, s * 1.17], jitter: false });
+        const rects: Rect[] = [];
+        for (let i = 0; i < 8; i++) rects.push([-7.6 + i * 1.05, h + 0.35, 0.45, 0.4]);
+        wallRects(b, rects, dark, [0, 0, s * 1.15], s > 0 ? '+z' : '-z', 0.02);
+        b.panel(0.75, 0.55, dark, { at: [4.0, h + 0.35, s * 0.86], facing: s > 0 ? 0.55 : Math.PI - 0.55, depth: 0.03 });
       }
-      // tailplane
-      slab(b, [[-11.0, h + 0.2, s * 0.4], [-11.6, h + 0.2, s * 4.3], [-12.7, h + 0.2, s * 4.3], [-13.0, h + 0.2, s * 0.4]], 0.14, alu);
+      b.panel(0.9, 1.6, tint(alu, -0.12), { at: [-9.0, h - 0.9, -1.12], facing: '-z', depth: 0.03 }); // the passenger door, port side aft
+      // the wings: a wide centre section, then tapering outer panels with dihedral
+      const wy = h - 0.85;
+      slab(b, [[1.6, wy, -3.6], [1.6, wy, 3.6], [-2.8, wy, 3.6], [-2.8, wy, -3.6]], 0.4, alu);
+      for (const s of [-1, 1]) {
+        slab(b, [[1.6, wy, s * 3.6], [0.6, wy + 0.9, s * 14.4], [-0.9, wy + 0.9, s * 14.4], [-2.8, wy, s * 3.6]], 0.26, alu);
+        // engine nacelle, cowling and three-bladed propeller
+        const nz = s * 2.95;
+        b.log(0.62, 3.6, alu, { at: [1.6, wy - 0.45, nz], segs: 10 });
+        b.log(0.68, 0.9, tint(alu, -0.08), { at: [4.7, wy - 0.5, nz], segs: 10 });
+        b.sphere(0.25, P.black, { at: [5.3, wy + 0.18, nz], segs: 6 });
+        for (let k = 0; k < 3; k++) {
+          const a = k * ((2 * Math.PI) / 3) + 0.4;
+          const ex = Math.cos(a) * 1.7;
+          const ey = Math.sin(a) * 1.7;
+          b.beam([5.35, wy + 0.18, nz], [5.35, wy + 0.18 + ey, nz + ex], 0.06, 0.22, P.black);
+        }
+        // tailplane
+        slab(b, [[-11.0, h + 0.2, s * 0.4], [-11.6, h + 0.2, s * 4.3], [-12.7, h + 0.2, s * 4.3], [-13.0, h + 0.2, s * 0.4]], 0.14, alu);
+      }
+      // the fin and rudder, with the airline's colour
+      b.extrude([[-10.6, 0], [-12.9, 2.9], [-13.6, 2.9], [-13.5, 0]], 0.16, alu, { at: [0, h + 0.4, 0] });
+      b.extrude([[-12.75, 1.2], [-13.15, 2.85], [-13.6, 2.85], [-13.55, 1.2]], 0.2, livery, { at: [0, h + 0.4, 0], jitter: false });
+    });
+    // main wheels under the nacelles, and the tail wheel
+    for (const s of [-1, 1]) {
+      const nz = s * 2.95;
+      b.log(0.62, 0.36, P.black, { at: [0.0, 0, nz], axis: 'z', segs: 10 });
+      b.beam([0.0, 0.62, nz], [0.6, 1.5, nz], 0.16, 0.16, P.steel);
+      b.beam([0.4, 0.62, nz], [1.6, 1.5, nz], 0.1, 0.1, P.steel);
     }
-    // the fin and rudder, with the airline's colour
-    b.extrude([[-10.6, 0], [-12.9, 2.9], [-13.6, 2.9], [-13.5, 0]], 0.16, alu, { at: [0, h + 0.4, 0] });
-    b.extrude([[-12.75, 1.2], [-13.15, 2.85], [-13.6, 2.85], [-13.55, 1.2]], 0.2, livery, { at: [0, h + 0.4, 0], jitter: false });
+    b.log(0.22, 0.16, P.black, { at: [-12.6, 0, 0], axis: 'z', segs: 8 });
+    b.beam([-12.6, 0.3, 0], [-12.4, 0.95, 0], 0.08, 0.08, P.steel);
   });
-  // main wheels under the nacelles, and the tail wheel
-  for (const s of [-1, 1]) {
-    const nz = s * 2.95;
-    b.log(0.62, 0.36, P.black, { at: [0.0, 0, nz], axis: 'z', segs: 10 });
-    b.beam([0.0, 0.62, nz], [0.6, 1.5, nz], 0.16, 0.16, P.steel);
-    b.beam([0.4, 0.62, nz], [1.6, 1.5, nz], 0.1, 0.1, P.steel);
-  }
-  b.log(0.22, 0.16, P.black, { at: [-12.6, 0, 0], axis: 'z', segs: 8 });
-  b.beam([-12.6, 0.3, 0], [-12.4, 0.95, 0], 0.08, 0.08, P.steel);
 }
 
 /** A low baggage cart with a few suitcases. */
 function cart(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(2.2, 0.12, 1.3, P.steel, { at: [0, 0.4, 0] });
-    for (const x of [-0.8, 0.8]) for (const s of [-1, 1]) b.log(0.2, 0.12, P.black, { at: [x, 0, s * 0.6], axis: 'z', segs: 6 });
-    b.box(0.6, 0.45, 0.4, mix(P.oak, P.doorRed, 0.4), { at: [-0.6, 0.52, -0.2] });
-    b.box(0.7, 0.4, 0.45, P.oakDark, { at: [0.2, 0.52, 0.25] });
-    b.box(0.55, 0.35, 0.4, P.cream, { at: [0.75, 0.52, -0.2] });
-    b.box(0.5, 0.35, 0.35, mix(P.doorBlue, P.white, 0.2), { at: [-0.5, 0.97, -0.2] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.2, 0.12, 1.3, P.steel, { at: [0, 0.4, 0] });
+      for (const x of [-0.8, 0.8]) for (const s of [-1, 1]) b.log(0.2, 0.12, P.black, { at: [x, 0, s * 0.6], axis: 'z', segs: 6 });
+      b.box(0.6, 0.45, 0.4, mix(P.oak, P.doorRed, 0.4), { at: [-0.6, 0.52, -0.2] });
+      b.box(0.7, 0.4, 0.45, P.oakDark, { at: [0.2, 0.52, 0.25] });
+      b.box(0.55, 0.35, 0.4, P.cream, { at: [0.75, 0.52, -0.2] });
+      b.box(0.5, 0.35, 0.35, mix(P.doorBlue, P.white, 0.2), { at: [-0.5, 0.97, -0.2] });
+    });
   });
 }
 
@@ -230,26 +234,32 @@ export const airportTerminal: BuildingDef = {
     // ------------------------------------------------ on the apron: the airliner, carts, wind sock, flagpole
     b.group({ at: [PLANE.x, 0.08, PLANE.z], rotY: PLANE.rot }, () => dc3(b, P.cladRed));
     // the boarding stair at the rear door (on the plane's left, here towards +X)
-    b.group({ at: [PLANE.x, 0.08, PLANE.z], rotY: PLANE.rot }, () => {
-      b.stairs(0.9, 1.3, 1.6, 5, P.aluminium, { at: [-9.0, 0, -2.0], rotY: Math.PI });
+    b.loose(() => {
+      b.group({ at: [PLANE.x, 0.08, PLANE.z], rotY: PLANE.rot }, () => {
+        b.stairs(0.9, 1.3, 1.6, 5, P.aluminium, { at: [-9.0, 0, -2.0], rotY: Math.PI });
+      });
     });
     b.collider(4.0, 20.0, { at: [PLANE.x, 0, PLANE.z], rotY: PLANE.rot + Math.PI / 2 });
     cart(b, [8.0, 0.08, -5.0], 0.3);
     cart(b, [10.6, 0.08, -4.2], 0.3);
-    b.group({ at: [13.4, 0.08, -3.4], rotY: 0.3 }, () => {
-      b.box(1.8, 0.8, 1.2, P.cladYellow, { at: [0, 0.3, 0] });
-      b.box(0.8, 0.6, 1.1, P.windowDark, { at: [-0.2, 1.1, 0] });
-      for (const x of [-0.6, 0.6]) for (const s of [-1, 1]) b.log(0.28, 0.16, P.black, { at: [x, 0, s * 0.6], axis: 'z', segs: 6 });
+    b.loose(() => {
+      b.group({ at: [13.4, 0.08, -3.4], rotY: 0.3 }, () => {
+        b.box(1.8, 0.8, 1.2, P.cladYellow, { at: [0, 0.3, 0] });
+        b.box(0.8, 0.6, 1.1, P.windowDark, { at: [-0.2, 1.1, 0] });
+        for (const x of [-0.6, 0.6]) for (const s of [-1, 1]) b.log(0.28, 0.16, P.black, { at: [x, 0, s * 0.6], axis: 'z', segs: 6 });
+      });
     });
     // the wind sock
     b.cyl(0.08, 6.0, P.white, { at: [-21.5, 0.08, -16.0], segs: 6 });
-    b.group({ at: [-21.5, 5.6, -16.0], rotY: -0.4 }, () => {
-      for (let i = 0; i < 4; i++) {
-        const r0 = 0.45 - i * 0.07;
-        b.group({ at: [0.1 + i * 0.6, 0, 0], rot: [0, 0, -Math.PI / 2 - 0.25] }, () => {
-          b.cyl(r0, 0.6, i % 2 === 0 ? P.cladRed : P.white, { segs: 8, rTop: r0 - 0.07 });
-        });
-      }
+    b.loose(() => {
+      b.group({ at: [-21.5, 5.6, -16.0], rotY: -0.4 }, () => {
+        for (let i = 0; i < 4; i++) {
+          const r0 = 0.45 - i * 0.07;
+          b.group({ at: [0.1 + i * 0.6, 0, 0], rot: [0, 0, -Math.PI / 2 - 0.25] }, () => {
+            b.cyl(r0, 0.6, i % 2 === 0 ? P.cladRed : P.white, { segs: 8, rTop: r0 - 0.07 });
+          });
+        }
+      });
     });
     // apron floodlights, a flagpole and a fence at the ends of the building
     for (const x of [-23, 23]) {
@@ -257,8 +267,10 @@ export const airportTerminal: BuildingDef = {
       b.box(1.2, 0.5, 0.4, P.steel, { at: [x, 9.0, 2.4] });
     }
     b.cyl(0.07, 10.0, P.white, { at: [-8.5, 0, 14.0], segs: 6 });
-    b.box(1.8, 1.1, 0.03, P.doorBlue, { at: [-7.6, 8.7, 14.0] });
-    b.box(1.8, 0.5, 0.035, P.cladRed, { at: [-7.6, 8.4, 14.0] });
+    b.loose(() => {
+      b.box(1.8, 1.1, 0.03, P.doorBlue, { at: [-7.6, 8.7, 14.0] });
+      b.box(1.8, 0.5, 0.035, P.cladRed, { at: [-7.6, 8.4, 14.0] });
+    });
     for (const s of [-1, 1]) {
       b.box(5.8, 1.8, 0.03, mix(P.steel, P.white, 0.3), { at: [s * 22, 0.0, 8.0], jitter: false });
       b.collider(5.8, 0.2, { at: [s * 22, 0, 8.0] });

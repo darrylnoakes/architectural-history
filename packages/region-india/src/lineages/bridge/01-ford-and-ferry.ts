@@ -88,21 +88,25 @@ export const fordAndFerry: BuildingDef = {
       person(b, [0.5, 0.06, -1.0], -0.3, { sit: true });
       person(b, [-0.4, 0.06, 2.0], 0.2, { cloth: P.limewashOld });
       cow(b, [0.45, 0.06, 0.8], 0, { lying: true, color: 0xb48a66 });
-      for (const [x, z] of [[-0.65, 0.2], [-0.6, 0.75], [-0.25, 0.45]]) b.sphere(0.22, P.terracotta, { at: [x, 0.24, z], segs: 7 });
+      b.loose(() => {
+        for (const [x, z] of [[-0.65, 0.2], [-0.6, 0.75], [-0.25, 0.45]]) b.sphere(0.22, P.terracotta, { at: [x, 0.24, z], segs: 7 });
+      });
     });
     for (const z of [0.2, 10.0]) ripple(b, 4.2, z, 1.8, 0.14);
 
     // the second boat, its bow on the near landing
     boat(b, [4.2, WATER + 0.02, -17.0], Math.PI, { L: 7.6, W: 2.1, color: tint(wood, -0.03), bow: 0.75, stern: 0.35, blunt: 0.62, thwarts: 2 });
-    b.beam([4.2, -0.2, -20.4], [2.6, 0.35, -23.8], 0.05, 0.05, P.rushMat);
+    b.loose(() => b.beam([4.2, -0.2, -20.4], [2.6, 0.35, -23.8], 0.05, 0.05, P.rushMat));
     b.cyl(0.09, 0.9, wood, { at: [2.6, -0.4, -23.8], segs: 6 });
 
     // the raft: ten skins under a bamboo frame
-    b.group({ at: [7.0, WATER, -17.0], rotY: 0.2 }, () => {
-      for (let i = 0; i < 5; i++) for (const k of [-1, 1]) b.blob(0.32, tint(0x8a6a4e, (i % 3) * 0.03), { at: [k * 0.62, 0.05, -1.2 + i * 0.6], stretch: [1.6, 0.85, 0.85], detail: 1 });
-      for (let i = 0; i < 6; i++) b.beam([-1.0, 0.36, -1.4 + i * 0.56], [1.0, 0.36, -1.4 + i * 0.56], 0.07, 0.07, P.bamboo);
-      for (const x of [-0.85, -0.3, 0.3, 0.85]) b.beam([x, 0.43, -1.7], [x, 0.43, 1.7], 0.07, 0.07, tint(P.bamboo, -0.05));
-      b.blob(0.42, P.thatch, { at: [0, 0.7, -0.4], stretch: [1.4, 0.7, 1.1], detail: 0 });
+    b.loose(() => {
+      b.group({ at: [7.0, WATER, -17.0], rotY: 0.2 }, () => {
+        for (let i = 0; i < 5; i++) for (const k of [-1, 1]) b.blob(0.32, tint(0x8a6a4e, (i % 3) * 0.03), { at: [k * 0.62, 0.05, -1.2 + i * 0.6], stretch: [1.6, 0.85, 0.85], detail: 1 });
+        for (let i = 0; i < 6; i++) b.beam([-1.0, 0.36, -1.4 + i * 0.56], [1.0, 0.36, -1.4 + i * 0.56], 0.07, 0.07, P.bamboo);
+        for (const x of [-0.85, -0.3, 0.3, 0.85]) b.beam([x, 0.43, -1.7], [x, 0.43, 1.7], 0.07, 0.07, tint(P.bamboo, -0.05));
+        b.blob(0.42, P.thatch, { at: [0, 0.7, -0.4], stretch: [1.4, 0.7, 1.1], detail: 0 });
+      });
     });
 
     // the ferryman's hut on the high bank
@@ -117,12 +121,14 @@ export const fordAndFerry: BuildingDef = {
     });
     // his cooking fire, water pots and a net hung to dry
     b.cyl(0.28, 0.12, P.mudWall, { at: [3.6, 0, -27.6], segs: 7 });
-    b.cone(0.13, 0.26, P.windowLit, { at: [3.6, 0.1, -27.6], segs: 5, jitter: false });
-    b.light([3.6, 0, -27.6], 3, 0xff9a40);
-    for (const [x, z] of [[4.3, -28.6], [4.75, -28.8]]) b.sphere(0.24, P.terracotta, { at: [x, 0.22, z], segs: 7 });
+    b.loose(() => {
+      b.cone(0.13, 0.26, P.windowLit, { at: [3.6, 0.1, -27.6], segs: 5, jitter: false });
+      b.light([3.6, 0, -27.6], 3, 0xff9a40);
+      for (const [x, z] of [[4.3, -28.6], [4.75, -28.8]]) b.sphere(0.24, P.terracotta, { at: [x, 0.22, z], segs: 7 });
+    });
     for (const z of [-28.9, -25.8]) b.cyl(0.05, 1.9, P.bamboo, { at: [8.7, 0, z], segs: 5 });
     b.beam([8.7, 1.8, -28.9], [8.7, 1.8, -25.8], 0.04, 0.04, P.bamboo);
-    b.box(0.03, 1.1, 2.7, mix(P.reed, P.bark, 0.3), { at: [8.7, 0.68, -27.35] });
+    b.loose(() => b.box(0.03, 1.1, 2.7, mix(P.reed, P.bark, 0.3), { at: [8.7, 0.68, -27.35] }));
 
     // people waiting on the far bank; reeds, tamarisk and a neem
     person(b, [3.6, 0.05, 25.8], Math.PI, { cloth: P.limewashOld, load: P.thatch });

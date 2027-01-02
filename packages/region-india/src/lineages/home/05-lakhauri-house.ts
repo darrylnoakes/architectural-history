@@ -76,8 +76,10 @@ export const lakhauriHouse: BuildingDef = {
       // an open shop: the platform is its floor, boards let down over it at night
       opening(b, 2.0, 1.95, 'four', SHADE, [rx, ph, F], '+z', 0.03);
       band(b, 2.0, 1.95, 'four', 0.1, stone, [rx, ph, F], '+z', 0.05);
-      for (const k of [-0.6, 0, 0.6]) b.box(0.42, 0.24, 0.42, [P.ochreWash, P.terracotta, P.leafDark][Math.round(k * 1.6) + 1], { at: [rx + k, ph, F + 0.45], ...Q });
-      b.box(2.5, 0.05, 1.1, oneOf(b, 'awning', [P.reed, P.saffron, P.sindoor, P.cream]), { at: [rx, ph + 2.05, F + 0.5], rot: [0.28, 0, 0], ...Q });
+      b.loose(() => {
+        for (const k of [-0.6, 0, 0.6]) b.box(0.42, 0.24, 0.42, [P.ochreWash, P.terracotta, P.leafDark][Math.round(k * 1.6) + 1], { at: [rx + k, ph, F + 0.45], ...Q });
+        b.box(2.5, 0.05, 1.1, oneOf(b, 'awning', [P.reed, P.saffron, P.sindoor, P.cream]), { at: [rx, ph + 2.05, F + 0.5], rot: [0.28, 0, 0], ...Q });
+      });
     } else {
       casement(b, 0.6, 0.8, stone, [rx - 0.75, 1.9, F], '+z', { bars: 4 });
       casement(b, 0.6, 0.8, stone, [rx + 0.75, 1.9, F], '+z', { bars: 4 });

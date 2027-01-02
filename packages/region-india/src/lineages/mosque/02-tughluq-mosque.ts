@@ -40,19 +40,21 @@ export const tughluqMosque: BuildingDef = {
 
     // ---- the plinth, 32 x 34 m, its face opened by the doors of small arched cells
     const PW = 32, z0 = -17, z1 = 15;
-    battered(b, PW, BASE, z1 - z0, 0.25, tint(white, -0.05), [0, 0, (z0 + z1) / 2]);
+    b.solid(() => battered(b, PW, BASE, z1 - z0, 0.25, tint(white, -0.05), [0, 0, (z0 + z1) / 2]));
     b.box(PW - 0.6, 0.06, z1 - z0 - 0.6, tint(P.limewashOld, -0.12), { at: [0, BASE, (z0 + z1) / 2] });
     b.deck(PW - 0.4, z1 - z0 - 0.4, BASE, { at: [0, 0, (z0 + z1) / 2] });
     // the cells' doors lie on the sloping face, so each is set in a small upright frame
-    for (const x of [-13.4, -10.6, -7.8, 7.8, 10.6, 13.4]) {
-      b.box(1.7, 1.75, 0.4, white, { at: [x, 0, z1 - 0.12] });
-      flat(b, [archOutline(x, 0, 1.0, 1.5)], dark, { at: [0, 0, z1 + 0.08] });
-    }
-    for (const z of [-10, -5, 0, 5, 10])
-      b.sym((s) => {
-        b.box(0.4, 1.75, 1.7, white, { at: [s * (PW / 2 - 0.12), 0, z] });
-        flat(b, [archOutline(0, 0, 1.0, 1.5)], dark, { at: [s * (PW / 2 + 0.08), 0, z], facing: s > 0 ? '+x' : '-x' });
-      });
+    b.solid(() => {
+      for (const x of [-13.4, -10.6, -7.8, 7.8, 10.6, 13.4]) {
+        b.box(1.7, 1.75, 0.4, white, { at: [x, 0, z1 - 0.12] });
+        flat(b, [archOutline(x, 0, 1.0, 1.5)], dark, { at: [0, 0, z1 + 0.08] });
+      }
+      for (const z of [-10, -5, 0, 5, 10])
+        b.sym((s) => {
+          b.box(0.4, 1.75, 1.7, white, { at: [s * (PW / 2 - 0.12), 0, z] });
+          flat(b, [archOutline(0, 0, 1.0, 1.5)], dark, { at: [s * (PW / 2 + 0.08), 0, z], facing: s > 0 ? '+x' : '-x' });
+        });
+    });
 
     // ---- the prayer hall
     const t = 1.5; // thickness at the head of the wall

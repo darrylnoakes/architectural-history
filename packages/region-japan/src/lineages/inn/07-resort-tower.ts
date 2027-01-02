@@ -194,18 +194,20 @@ export const resortTower: BuildingDef = {
     b.add(lines.geometry(), P.white, Q);
     for (const [x, z, c] of [[16.9, 11.2, P.white], [19.5, 11.2, P.black], [24.7, 11.2, P.white], [22.1, 18.0, P.cladGrey]] as const) car(b, 'modern', c, [x, 0.09, z], Math.PI);
     car(b, 'modern', P.black, [-2.4, 0.1, 6.6], Math.PI / 2);
-    b.group({ at: [-9.6, 0.1, 15.6] }, () => {
-      b.box(2.4, 2.9, 10.4, P.white, { at: [0, 0.45, 0] });
-      b.box(2.44, 1.0, 10.0, P.windowDark, { at: [0, 1.95, 0.1], ...Q, glow: false });
-      b.box(2.44, 0.3, 10.4, P.totanBlue, { at: [0, 1.0, 0], ...Q });
-      for (const z of [-3.4, 3.2]) b.sym((s) => b.log(0.48, 0.3, 0x1d1d1f, { at: [s * 1.05, 0, z], segs: 7 }));
+    b.loose(() => {
+      b.group({ at: [-9.6, 0.1, 15.6] }, () => {
+        b.box(2.4, 2.9, 10.4, P.white, { at: [0, 0.45, 0] });
+        b.box(2.44, 1.0, 10.0, P.windowDark, { at: [0, 1.95, 0.1], ...Q, glow: false });
+        b.box(2.44, 0.3, 10.4, P.totanBlue, { at: [0, 1.0, 0], ...Q });
+        for (const z of [-3.4, 3.2]) b.sym((s) => b.log(0.48, 0.3, 0x1d1d1f, { at: [s * 1.05, 0, z], segs: 7 }));
+      });
     });
     // the name on a low wall, as blocks, and three flagpoles
     b.box(6.4, 1.3, 0.35, P.granite, { at: [0, 0.4, 20.9] });
     for (const x of linspace(6, -2.3, 2.3)) b.box(0.55, 0.6, 0.06, P.windowLit, { at: [x, 0.75, 21.1], ...Q });
     for (const x of [-4.6, 0, 4.6]) {
       b.cyl(0.07, 9, P.aluminium, { at: [x, 0.4, 18.2], segs: 5 });
-      b.box(1.7, 1.1, 0.03, [P.white, P.totanBlue, P.moss][Math.round(x / 4.6) + 1], { at: [x + 0.95, 8.1, 18.2], ...Q });
+      b.loose(() => { b.box(1.7, 1.1, 0.03, [P.white, P.totanBlue, P.moss][Math.round(x / 4.6) + 1], { at: [x + 0.95, 8.1, 18.2], ...Q }); });
     }
     for (const [x, z] of [[-13.2, 9.8], [13.2, 9.8], [-13.4, 21.4], [13.0, 21.4]] as const) lamp(b, 'modern', [x, 0, z], x > 0 ? -Math.PI / 2 : Math.PI / 2);
     for (const [x, z, h] of [[-28.4, 18, 6], [-24, 20, 5.4], [-19, 17.6, 6.4], [-28.5, -9, 6], [-24.6, -12.4, 5.2], [14.6, 1.0, 5], [29.6, 6.0, 5.4]] as const) b.tree(h, { at: [x, 0, z], kind: 'round', color: x < -26 ? P.leaf : P.leafDark });

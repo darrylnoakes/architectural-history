@@ -128,7 +128,7 @@ export const artsCentre: BuildingDef = {
       b.box(fw * 2 - 0.5, SF - PODIUM, fd - 0.5, tint(wood, -0.25), { at: [0, PODIUM, (FZ0 + FZ1) / 2] });
       b.box(12.4, SF - PODIUM, 2.0, tint(wood, -0.2), { at: [0, PODIUM, FZ1 + 1.0] }); // the forestage
       b.box(11.0, 7.0, 0.1, mix(P.glass, P.white, 0.5), { at: [0, SF, FZ0 + 0.6] }); // a lit cyclorama
-      b.sym((s) => b.box(1.4, 8.0, 0.3, tint(P.lacquerRed, -0.05), { at: [s * 5.6, SF, FZ1 - 0.4] }));
+      b.loose(() => { b.sym((s) => b.box(1.4, 8.0, 0.3, tint(P.lacquerRed, -0.05), { at: [s * 5.6, SF, FZ1 - 0.4] })); });
       for (const [x, c] of [[-1.5, P.white], [0.4, tint(P.glassBlue, 0.1)], [2.0, P.white]] as [number, number][]) b.figure({ at: [x, SF, FZ1 - 2.5 + x * 0.3], color: c });
       // stalls raked toward the back of the drum, two horseshoe balconies above
       const zc = TZ - 1.0;
@@ -232,8 +232,10 @@ export const artsCentre: BuildingDef = {
     for (const [x, z] of [[2.0, 9.0], [-1.0, 11.0], [4.5, 12.2], [17.0, 10.0], [-19.0, 6.0], [0.5, -14.0]] as [number, number][]) {
       b.figure({ at: [x, PODIUM, z], color: b.pick([P.lacquerBlack, P.glassBlue, P.white, tint(P.lacquerRed, 0.1)]) });
     }
-    b.box(1.2, 1.1, 1.2, wood, { at: [2.5, PODIUM, 4.0] }); // a ticket desk
-    b.box(5.0, 1.1, 1.0, wood, { at: [2.5, PODIUM, 4.0] });
+    b.loose(() => {
+      b.box(1.2, 1.1, 1.2, wood, { at: [2.5, PODIUM, 4.0] }); // a ticket desk
+      b.box(5.0, 1.1, 1.0, wood, { at: [2.5, PODIUM, 4.0] });
+    });
     b.box(46.0, 0.06, 8.4, tint(P.paving, 0.06), { at: [0, 0, ZC + RZ + 5.2], jitter: false });
     b.box(30.0, 0.2, 3.0, stone, { at: [0, 0, ZC + RZ + 5.0] }); // the pool's kerb
     b.box(29.4, 0.06, 2.4, P.water, { at: [0, 0.18, ZC + RZ + 5.0], mat: 'glass', jitter: false });

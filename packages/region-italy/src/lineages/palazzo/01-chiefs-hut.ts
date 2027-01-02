@@ -39,9 +39,11 @@ export const chiefsHut: BuildingDef = {
     // hearth, storage jars and a covered storage pit
     b.cyl(0.9, 0.12, P.rubble, { at: [-3.6, 0, 6.4], segs: 8 });
     b.cyl(0.6, 0.14, P.soil, { at: [-3.6, 0, 6.4], segs: 8 });
-    for (const [x, z] of [[4.4, 2.4], [4.9, 3.1], [3.9, 3.2]]) {
-      b.lathe([[0.01, 0], [0.32, 0.1], [0.42, 0.45], [0.3, 0.8], [0.18, 0.9], [0.2, 0.98]], P.terracotta, { at: [x, 0, z], segs: 7 });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[4.4, 2.4], [4.9, 3.1], [3.9, 3.2]]) {
+        b.lathe([[0.01, 0], [0.32, 0.1], [0.42, 0.45], [0.3, 0.8], [0.18, 0.9], [0.2, 0.98]], P.terracotta, { at: [x, 0, z], segs: 7 });
+      }
+    });
     b.cyl(0.8, 0.1, P.oakDark, { at: [-5.0, 0, 2.5], segs: 7 });
     // a pen of hurdles with a couple of sheep
     const pen: [number, number][] = [[-9.2, 4.0], [-5.6, 4.0], [-5.6, 0.4], [-9.2, 0.4]];
@@ -50,10 +52,12 @@ export const chiefsHut: BuildingDef = {
       const [x1, z1] = pen[(i + 1) % 4];
       b.beam([x0, 0.45, z0], [x1, 0.45, z1], 0.06, 0.9, P.wattle);
     }
-    for (const [x, z] of [[-7.8, 2.6], [-6.8, 1.6]]) {
-      b.blob(0.35, P.limewash, { at: [x, 0.55, z], stretch: [1.4, 0.9, 0.9] });
-      b.sphere(0.16, P.oakDark, { at: [x + 0.5, 0.7, z], segs: 5 });
-    }
+    b.loose(() => {
+      for (const [x, z] of [[-7.8, 2.6], [-6.8, 1.6]]) {
+        b.blob(0.35, P.limewash, { at: [x, 0.55, z], stretch: [1.4, 0.9, 0.9] });
+        b.sphere(0.16, P.oakDark, { at: [x + 0.5, 0.7, z], segs: 5 });
+      }
+    });
     // the palisade: posts and woven hurdles, with a gate at the front
     const ring = ovalPlan(10.6, 11.6, 27, 2.6);
     for (let i = 0; i < ring.length; i++) {

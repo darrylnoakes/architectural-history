@@ -117,25 +117,33 @@ export const logCabins: BuildingDef = {
     for (const [sx, sz] of [[3.8, 4.6], [-2.2, 4.2], [11.6, -5.8], [-11.8, -5.2], [5.8, -6.6], [-4.6, -6.8], [12.0, 6.6], [-11.4, 6.4]] as const) {
       stump(b, sx + b.range(-0.3, 0.3), sz + b.range(-0.3, 0.3), b.range(0.22, 0.34));
     }
-    for (let i = 0; i < 6; i++) {
-      const row = i < 3 ? 0 : 1;
-      b.log(0.14, 1.8, tint(P.hewnLog, -0.05 + (i % 3) * 0.03), { at: [-4.2, row * 0.25, -1.0 + (i % 3) * 0.3 + row * 0.15], axis: 'z', segs: 6 });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) {
+        const row = i < 3 ? 0 : 1;
+        b.log(0.14, 1.8, tint(P.hewnLog, -0.05 + (i % 3) * 0.03), { at: [-4.2, row * 0.25, -1.0 + (i % 3) * 0.3 + row * 0.15], axis: 'z', segs: 6 });
+      }
+    });
     // chopping block with its axe, and a kettle on a tripod over an outdoor fire
-    b.cyl(0.3, 0.55, P.bark, { at: [-3.2, 0, 0.6], segs: 7 });
-    b.beam([-3.2, 0.55, 0.6], [-3.0, 1.05, 0.9], 0.05, 0.05, P.oak);
-    b.box(0.05, 0.16, 0.2, P.iron, { at: [-3.2, 0.5, 0.58] });
+    b.loose(() => {
+      b.cyl(0.3, 0.55, P.bark, { at: [-3.2, 0, 0.6], segs: 7 });
+      b.beam([-3.2, 0.55, 0.6], [-3.0, 1.05, 0.9], 0.05, 0.05, P.oak);
+      b.box(0.05, 0.16, 0.2, P.iron, { at: [-3.2, 0.5, 0.58] });
+    });
     const kx = 3.4;
     const kz = 1.8;
-    for (let k = 0; k < 3; k++) {
-      const a = (k * Math.PI * 2) / 3;
-      b.beam([kx + Math.cos(a) * 0.7, 0, kz + Math.sin(a) * 0.7], [kx, 1.5, kz], 0.06, 0.06, P.oakDark);
-    }
-    b.cyl(0.22, 0.28, P.castIron, { at: [kx, 0.6, kz], rTop: 0.18, segs: 8 });
-    b.beam([kx, 0.88, kz], [kx, 1.5, kz], 0.015, 0.015, P.iron);
-    b.cyl(0.5, 0.08, P.timberBlack, { at: [kx, 0, kz], segs: 7 });
+    b.loose(() => {
+      for (let k = 0; k < 3; k++) {
+        const a = (k * Math.PI * 2) / 3;
+        b.beam([kx + Math.cos(a) * 0.7, 0, kz + Math.sin(a) * 0.7], [kx, 1.5, kz], 0.06, 0.06, P.oakDark);
+      }
+      b.cyl(0.22, 0.28, P.castIron, { at: [kx, 0.6, kz], rTop: 0.18, segs: 8 });
+      b.beam([kx, 0.88, kz], [kx, 1.5, kz], 0.015, 0.015, P.iron);
+      b.cyl(0.5, 0.08, P.timberBlack, { at: [kx, 0, kz], segs: 7 });
+    });
     // a little brush-fenced garden patch
     patch(b, 3.4, 2.2, P.soil, [-0.4, 3.6], 0.06);
-    for (let i = 0; i < 4; i++) b.box(2.9, 0.2, 0.22, i % 2 ? P.leafAutumn : P.leaf, { at: [-0.4, 0.06, 2.85 + i * 0.5] });
+    b.lasting(() => {
+      for (let i = 0; i < 4; i++) b.box(2.9, 0.2, 0.22, i % 2 ? P.leafAutumn : P.leaf, { at: [-0.4, 0.06, 2.85 + i * 0.5] });
+    });
   },
 };

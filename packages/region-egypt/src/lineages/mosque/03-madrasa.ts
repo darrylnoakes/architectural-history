@@ -140,8 +140,8 @@ export const madrasa: BuildingDef = {
     // stair heads and mats on the terraces
     slab(b, -12.4, -10, -9, -6, H, H + 2.1, outer);
     flat(b, [rect(0, H, 0.85, 1.75)], wood, { at: [-10, 0, -7.4], facing: '+x' });
-    b.box(2, 0.05, 1.4, P.reedMat, { at: [9, H, -11] });
-    b.box(1.6, 0.05, 2, P.reedMat, { at: [-7, H, -12.5] });
+    b.loose(() => b.box(2, 0.05, 1.4, P.reedMat, { at: [9, H, -11] }));
+    b.loose(() => b.box(1.6, 0.05, 2, P.reedMat, { at: [-7, H, -12.5] }));
     donkey(b, [-2.2, 0, 17.4], 1.5, { panniers: true });
 
     // ---- 1420: two halls walled up, the upper cells blocked

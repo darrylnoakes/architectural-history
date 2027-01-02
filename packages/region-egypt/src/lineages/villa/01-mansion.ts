@@ -52,7 +52,9 @@ export const mansion: BuildingDef = {
     mudRange(b, rect(-X, -10.6, 3.2, 14.6), 3.0, mud, { roof });
     for (const z of [12.8, 9.4, 6]) door(b, [-10.57, 0, z], '+x', 0.85, 1.8, white);
     mudWall(b, [-8.0, 13.8], [-8.0, 3.6], 0, 2.7, 0.5, mud, { collide: true });
-    for (const z of [5.2, 8.6, 12]) b.box(0.5, 0.08, 0.36, P.reedMat, { at: [-10.2, 0.45, z] });
+    b.loose(() => {
+      for (const z of [5.2, 8.6, 12]) b.box(0.5, 0.08, 0.36, P.reedMat, { at: [-10.2, 0.45, z] });
+    });
     pots(b, [-10.2, 0.06, 10.8], 3);
 
     // ---- the main court, its sunken basin and two young trees
@@ -133,7 +135,7 @@ export const mansion: BuildingDef = {
     for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
       const open = b.cutaway && i === 1 && j >= 0;
       if (open) {
-        b.box(g - 0.5, 0.05, g - 0.5, j ? P.wheatRipe : tint(P.wheatStubble, 0.03), { at: [gx + i * g, 3.9, gz + j * g], jitter: false });
+        b.loose(() => b.box(g - 0.5, 0.05, g - 0.5, j ? P.wheatRipe : tint(P.wheatStubble, 0.03), { at: [gx + i * g, 3.9, gz + j * g], jitter: false }));
       } else {
         b.box(g - 0.5, 0.16, g - 0.5, roof, { at: [gx + i * g, 3.9, gz + j * g] });
         b.box(0.75, 0.16, 0.75, P.cedarMast, { at: [gx + i * g, 4.05, gz + j * g] });
@@ -172,7 +174,7 @@ export const mansion: BuildingDef = {
     door(b, [5.33, 0, -7.0], '+x', 0.85, 1.8, white);
     for (const x of [7.6, 12]) door(b, [x, 0, -10.62], '+z', 0.85, 1.8, red);
     pots(b, [12.2, 0.06, 0.6], 4);
-    b.box(0.7, 1.0, 0.7, P.reedMat, { at: [5.95, 0.05, -4.6] });
+    b.loose(() => b.box(0.7, 1.0, 0.7, P.reedMat, { at: [5.95, 0.05, -4.6] }));
     fuel(b, [12.4, 3.15, -17.4], 2, 1.6, 0.8);
     vents(b, [[8, 2.2, -19.55], [12, 2.2, -19.55]], '-z', 0.4, 0.35);
 
@@ -188,8 +190,10 @@ export const mansion: BuildingDef = {
     b.box(0.5, 0.25, 0.4, P.greyGranite, { at: [-11.6, 0.05, 1.8] }); // a grinding stone
 
     // ---- on the flat roofs: a mat shelter, grain and fuel
-    for (const x of [1.4, 4.2]) for (const z of [15.6, 17.8]) b.box(0.1, 1.9, 0.1, P.palmLog, { at: [x, 3.42, z] });
-    b.box(3.4, 0.1, 2.8, P.reedMat, { at: [2.8, 5.3, 16.7] });
+    b.loose(() => {
+      for (const x of [1.4, 4.2]) for (const z of [15.6, 17.8]) b.box(0.1, 1.9, 0.1, P.palmLog, { at: [x, 3.42, z] });
+      b.box(3.4, 0.1, 2.8, P.reedMat, { at: [2.8, 5.3, 16.7] });
+    });
     drying(b, [8.6, 3.44, 16.7], 3.4, 2.2, P.wheatRipe);
     pots(b, [-6.8, 3.44, 17.2], 3);
     fuel(b, [-12.6, 3.05, 5.4], 1.8, 1.6, 0.9);

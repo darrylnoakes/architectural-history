@@ -211,36 +211,40 @@ export function canalBoat(
   W: number,
   o: { hull?: number; cabin?: number; mast?: boolean; load?: number; loadH?: number; rotY?: number; oar?: boolean } = {},
 ): void {
-  const wl = CANAL.water;
-  const hull = o.hull ?? mix(P.tungOilWood, P.oakDark, 0.45);
-  b.group({ at: [at[0], 0, at[1]], rotY: o.rotY ?? 0 }, () => {
-    const bot = wl - 0.45;
-    const top = wl + 0.45;
-    const h = L / 2;
-    b.extrude([[-h, top + 0.35], [-h + 1.0, bot], [h - 1.4, bot], [h, top + 0.5], [h - 0.5, top + 0.1], [-h + 0.4, top + 0.05]], W, hull);
-    b.box(L - 1.6, 0.06, W - 0.3, tint(hull, 0.08), { at: [0, top - 0.1, 0] });
-    if (o.load !== undefined) {
-      const lh = o.loadH ?? 0.7;
-      b.hip(L * 0.42, W - 0.5, lh, o.load, { at: [L * 0.06, top - 0.05, 0], ridge: L * 0.3 });
-    }
-    if (o.cabin !== undefined) {
-      b.vault(W - 0.2, L * 0.28, o.cabin, { at: [-L * 0.28, top - 0.05, 0], axis: 'x', squash: 0.75, segs: 6 });
-    }
-    if (o.mast) {
-      b.cyl(0.1, 7.0, P.oakDark, { at: [L * 0.22, top, 0], segs: 5, rTop: 0.06 });
-      b.box(0.3, 2.6, 0.3, mix(P.reed, P.oakDark, 0.3), { at: [L * 0.22 + 0.2, top + 0.9, 0] });
-    }
-    // the long stern oar (yuloh)
-    if (o.oar !== false) b.beam([-h + 0.3, top + 0.4, 0], [-h - 2.0, wl + 0.05, 0.4], 0.08, 0.08, P.oakDark);
+  return b.loose(() => {
+    const wl = CANAL.water;
+    const hull = o.hull ?? mix(P.tungOilWood, P.oakDark, 0.45);
+    b.group({ at: [at[0], 0, at[1]], rotY: o.rotY ?? 0 }, () => {
+      const bot = wl - 0.45;
+      const top = wl + 0.45;
+      const h = L / 2;
+      b.extrude([[-h, top + 0.35], [-h + 1.0, bot], [h - 1.4, bot], [h, top + 0.5], [h - 0.5, top + 0.1], [-h + 0.4, top + 0.05]], W, hull);
+      b.box(L - 1.6, 0.06, W - 0.3, tint(hull, 0.08), { at: [0, top - 0.1, 0] });
+      if (o.load !== undefined) {
+        const lh = o.loadH ?? 0.7;
+        b.hip(L * 0.42, W - 0.5, lh, o.load, { at: [L * 0.06, top - 0.05, 0], ridge: L * 0.3 });
+      }
+      if (o.cabin !== undefined) {
+        b.vault(W - 0.2, L * 0.28, o.cabin, { at: [-L * 0.28, top - 0.05, 0], axis: 'x', squash: 0.75, segs: 6 });
+      }
+      if (o.mast) {
+        b.cyl(0.1, 7.0, P.oakDark, { at: [L * 0.22, top, 0], segs: 5, rTop: 0.06 });
+        b.box(0.3, 2.6, 0.3, mix(P.reed, P.oakDark, 0.3), { at: [L * 0.22 + 0.2, top + 0.9, 0] });
+      }
+      // the long stern oar (yuloh)
+      if (o.oar !== false) b.beam([-h + 0.3, top + 0.4, 0], [-h - 2.0, wl + 0.05, 0.4], 0.08, 0.08, P.oakDark);
+    });
   });
 }
 
 /** A small black-awninged boat (wupeng chuan), the water taxi of the canals. */
 export function awningBoat(b: Builder, at: [number, number], rotY = 0): void {
-  const wl = CANAL.water;
-  b.group({ at: [at[0], 0, at[1]], rotY }, () => {
-    b.extrude([[-3.2, wl + 0.55], [-2.4, wl - 0.35], [2.3, wl - 0.35], [3.3, wl + 0.6], [3.0, wl + 0.3], [-2.9, wl + 0.3]], 1.6, mix(P.oakDark, P.lacquerBlack, 0.3));
-    for (const x of [-1.1, 0.5]) b.vault(1.7, 1.3, P.lacquerBlack, { at: [x, wl + 0.3, 0], axis: 'x', squash: 0.6, segs: 5 });
+  return b.loose(() => {
+    const wl = CANAL.water;
+    b.group({ at: [at[0], 0, at[1]], rotY }, () => {
+      b.extrude([[-3.2, wl + 0.55], [-2.4, wl - 0.35], [2.3, wl - 0.35], [3.3, wl + 0.6], [3.0, wl + 0.3], [-2.9, wl + 0.3]], 1.6, mix(P.oakDark, P.lacquerBlack, 0.3));
+      for (const x of [-1.1, 0.5]) b.vault(1.7, 1.3, P.lacquerBlack, { at: [x, wl + 0.3, 0], axis: 'x', squash: 0.6, segs: 5 });
+    });
   });
 }
 
@@ -284,18 +288,20 @@ function wheels(b: Builder, x: number, r: number, color: number, segs = 10): voi
 
 /** A two-axle or bogie passenger carriage of teak, `L` long, centred at local x, with a low arched roof. */
 export function teakCoach(b: Builder, cx: number, L: number, body: number): void {
-  b.group({ at: [cx, 0, 0] }, () => {
-    b.box(L + 0.3, 0.3, 2.3, P.black, { at: [0, 0.95, 0] });
-    b.box(L, 2.1, 2.6, body, { at: [0, 1.25, 0] });
-    b.vault(2.75, L + 0.1, tint(P.castIron, 0.15), { at: [0, 3.35, 0], axis: 'x', squash: 0.22, segs: 6 });
-    const n = Math.round(L / 1.2);
-    for (const s of [-1, 1]) {
-      const rects: [number, number, number, number][] = [];
-      for (let i = 0; i < n; i++) rects.push([-L / 2 + (i + 0.5) * (L / n), 2.2, 0.6, 0.7]);
-      wallRects(b, rects, P.windowDark, [0, 0, s * 1.3], s > 0 ? '+z' : '-z', 0.02);
-      b.box(L + 0.02, 0.07, 0.04, P.gold, { at: [0, 2.05, s * 1.31], jitter: false });
-    }
-    for (const x of [-L * 0.32, L * 0.32]) wheels(b, x, 0.48, P.black, 8);
+  return b.loose(() => {
+    b.group({ at: [cx, 0, 0] }, () => {
+      b.box(L + 0.3, 0.3, 2.3, P.black, { at: [0, 0.95, 0] });
+      b.box(L, 2.1, 2.6, body, { at: [0, 1.25, 0] });
+      b.vault(2.75, L + 0.1, tint(P.castIron, 0.15), { at: [0, 3.35, 0], axis: 'x', squash: 0.22, segs: 6 });
+      const n = Math.round(L / 1.2);
+      for (const s of [-1, 1]) {
+        const rects: [number, number, number, number][] = [];
+        for (let i = 0; i < n; i++) rects.push([-L / 2 + (i + 0.5) * (L / n), 2.2, 0.6, 0.7]);
+        wallRects(b, rects, P.windowDark, [0, 0, s * 1.3], s > 0 ? '+z' : '-z', 0.02);
+        b.box(L + 0.02, 0.07, 0.04, P.gold, { at: [0, 2.05, s * 1.31], jitter: false });
+      }
+      for (const x of [-L * 0.32, L * 0.32]) wheels(b, x, 0.48, P.black, 8);
+    });
   });
 }
 
@@ -305,33 +311,35 @@ export function teakCoach(b: Builder, cx: number, L: number, body: number): void
  * `at` is the front buffer beam on the track centre line.
  */
 export function tankEngine(b: Builder, at: Vec3): void {
-  const green = mix(P.doorGreen, P.black, 0.35);
-  const lining = P.gold;
-  b.group({ at }, () => {
-    b.box(9.0, 0.35, 2.3, P.black, { at: [4.5, 0.85, 0] });
-    b.box(0.3, 0.55, 2.6, P.doorRed, { at: [0.15, 0.75, 0] });
-    b.sym((s) => b.cyl(0.13, 0.3, P.black, { at: [0, 0.95, s * 0.85], segs: 6, rot: [0, 0, Math.PI / 2] }));
-    b.log(0.7, 1.2, P.black, { at: [1.3, 1.2, 0], segs: 12 }); // smokebox
-    b.log(0.68, 3.8, green, { at: [3.6, 1.25, 0], segs: 12 });
-    b.cyl(0.22, 1.1, P.black, { at: [1.2, 2.5, 0], segs: 8, rTop: 0.25 });
-    b.cyl(0.3, 0.12, P.black, { at: [1.2, 3.6, 0], segs: 8 });
-    b.cyl(0.32, 0.45, P.gold, { at: [3.2, 2.55, 0], segs: 8 });
-    b.dome(0.32, P.gold, { at: [3.2, 3.0, 0], segs: 8 });
-    // side tanks, with a line of lining
-    b.sym((s) => {
-      b.box(3.4, 1.3, 0.7, green, { at: [3.8, 1.2, s * 0.95] });
-      b.box(3.42, 0.05, 0.72, lining, { at: [3.8, 2.2, s * 0.95], jitter: false });
+  return b.loose(() => {
+    const green = mix(P.doorGreen, P.black, 0.35);
+    const lining = P.gold;
+    b.group({ at }, () => {
+      b.box(9.0, 0.35, 2.3, P.black, { at: [4.5, 0.85, 0] });
+      b.box(0.3, 0.55, 2.6, P.doorRed, { at: [0.15, 0.75, 0] });
+      b.sym((s) => b.cyl(0.13, 0.3, P.black, { at: [0, 0.95, s * 0.85], segs: 6, rot: [0, 0, Math.PI / 2] }));
+      b.log(0.7, 1.2, P.black, { at: [1.3, 1.2, 0], segs: 12 }); // smokebox
+      b.log(0.68, 3.8, green, { at: [3.6, 1.25, 0], segs: 12 });
+      b.cyl(0.22, 1.1, P.black, { at: [1.2, 2.5, 0], segs: 8, rTop: 0.25 });
+      b.cyl(0.3, 0.12, P.black, { at: [1.2, 3.6, 0], segs: 8 });
+      b.cyl(0.32, 0.45, P.gold, { at: [3.2, 2.55, 0], segs: 8 });
+      b.dome(0.32, P.gold, { at: [3.2, 3.0, 0], segs: 8 });
+      // side tanks, with a line of lining
+      b.sym((s) => {
+        b.box(3.4, 1.3, 0.7, green, { at: [3.8, 1.2, s * 0.95] });
+        b.box(3.42, 0.05, 0.72, lining, { at: [3.8, 2.2, s * 0.95], jitter: false });
+      });
+      // cab and coal bunker
+      b.box(1.9, 2.25, 2.5, green, { at: [6.55, 1.2, 0] });
+      b.box(2.2, 0.12, 2.7, P.black, { at: [6.6, 3.45, 0] });
+      b.box(1.3, 1.6, 2.4, green, { at: [8.2, 1.2, 0] });
+      b.sym((s) => b.panel(0.5, 0.75, P.windowDark, { at: [6.6, 2.3, s * 1.25], facing: s > 0 ? '+z' : '-z', depth: 0.03 }));
+      b.sym((s) => b.panel(0.38, 0.38, P.windowDark, { at: [5.58, 2.7, s * 0.6], facing: '-x', shape: 'circle', depth: 0.03 }));
+      b.panel(0.32, 0.32, P.windowLit, { at: [-0.02, 1.4, 0], facing: '-x', shape: 'circle', depth: 0.04 });
+      for (const x of [2.3, 3.9, 5.5]) wheels(b, x, 0.7, P.black, 12);
+      wheels(b, 7.9, 0.48, P.black, 8);
+      b.sym((s) => b.box(3.3, 0.1, 0.06, P.steel, { at: [3.9, 0.82, s * 1.12], jitter: false }));
     });
-    // cab and coal bunker
-    b.box(1.9, 2.25, 2.5, green, { at: [6.55, 1.2, 0] });
-    b.box(2.2, 0.12, 2.7, P.black, { at: [6.6, 3.45, 0] });
-    b.box(1.3, 1.6, 2.4, green, { at: [8.2, 1.2, 0] });
-    b.sym((s) => b.panel(0.5, 0.75, P.windowDark, { at: [6.6, 2.3, s * 1.25], facing: s > 0 ? '+z' : '-z', depth: 0.03 }));
-    b.sym((s) => b.panel(0.38, 0.38, P.windowDark, { at: [5.58, 2.7, s * 0.6], facing: '-x', shape: 'circle', depth: 0.03 }));
-    b.panel(0.32, 0.32, P.windowLit, { at: [-0.02, 1.4, 0], facing: '-x', shape: 'circle', depth: 0.04 });
-    for (const x of [2.3, 3.9, 5.5]) wheels(b, x, 0.7, P.black, 12);
-    wheels(b, 7.9, 0.48, P.black, 8);
-    b.sym((s) => b.box(3.3, 0.1, 0.06, P.steel, { at: [3.9, 0.82, s * 1.12], jitter: false }));
   });
 }
 
@@ -340,49 +348,53 @@ export function tankEngine(b: Builder, at: Vec3): void {
  * three-axle bogies, cab windows at each end, green below and pale above with a yellow band.
  */
 export function dieselLoco(b: Builder, at: Vec3): void {
-  const green = mix(P.doorGreen, P.black, 0.15);
-  const L = 20.5;
-  b.group({ at }, () => {
-    b.box(L, 0.4, 2.9, P.black, { at: [L / 2, 1.0, 0] });
-    b.box(L - 0.4, 1.4, 3.0, green, { at: [L / 2, 1.4, 0] });
-    b.box(L - 0.4, 1.4, 3.0, mix(P.cream, P.concreteWhite, 0.4), { at: [L / 2, 2.8, 0] });
-    b.box(L - 0.6, 0.18, 3.02, P.cladYellow, { at: [L / 2, 2.7, 0], jitter: false });
-    b.box(L - 1.2, 0.35, 2.7, tint(green, -0.05), { at: [L / 2, 4.2, 0] });
-    for (const e of [-1, 1]) {
-      const x = L / 2 + e * (L / 2 - 0.2);
-      b.sym((s) => b.panel(1.05, 0.75, P.windowDark, { at: [x, 3.0, s * 0.62], facing: e > 0 ? '+x' : '-x', depth: 0.04 }));
-      b.sym((s) => b.panel(0.7, 0.7, P.windowDark, { at: [L / 2 + e * (L / 2 - 1.3), 3.05, s * 1.5], facing: s > 0 ? '+z' : '-z', depth: 0.03 }));
-    }
-    b.sym((s) => {
-      const rects: [number, number, number, number][] = [];
-      for (let i = 0; i < 7; i++) rects.push([-6.0 + i * 2.0, 3.05, 1.2, 0.8]);
-      wallRects(b, rects, tint(green, -0.18), [L / 2, 0, s * 1.5], s > 0 ? '+z' : '-z', 0.02);
+  return b.loose(() => {
+    const green = mix(P.doorGreen, P.black, 0.15);
+    const L = 20.5;
+    b.group({ at }, () => {
+      b.box(L, 0.4, 2.9, P.black, { at: [L / 2, 1.0, 0] });
+      b.box(L - 0.4, 1.4, 3.0, green, { at: [L / 2, 1.4, 0] });
+      b.box(L - 0.4, 1.4, 3.0, mix(P.cream, P.concreteWhite, 0.4), { at: [L / 2, 2.8, 0] });
+      b.box(L - 0.6, 0.18, 3.02, P.cladYellow, { at: [L / 2, 2.7, 0], jitter: false });
+      b.box(L - 1.2, 0.35, 2.7, tint(green, -0.05), { at: [L / 2, 4.2, 0] });
+      for (const e of [-1, 1]) {
+        const x = L / 2 + e * (L / 2 - 0.2);
+        b.sym((s) => b.panel(1.05, 0.75, P.windowDark, { at: [x, 3.0, s * 0.62], facing: e > 0 ? '+x' : '-x', depth: 0.04 }));
+        b.sym((s) => b.panel(0.7, 0.7, P.windowDark, { at: [L / 2 + e * (L / 2 - 1.3), 3.05, s * 1.5], facing: s > 0 ? '+z' : '-z', depth: 0.03 }));
+      }
+      b.sym((s) => {
+        const rects: [number, number, number, number][] = [];
+        for (let i = 0; i < 7; i++) rects.push([-6.0 + i * 2.0, 3.05, 1.2, 0.8]);
+        wallRects(b, rects, tint(green, -0.18), [L / 2, 0, s * 1.5], s > 0 ? '+z' : '-z', 0.02);
+      });
+      for (const x of [3.6, L - 3.6]) {
+        b.box(3.8, 0.55, 2.5, P.black, { at: [x, 0.4, 0] });
+        for (const dx of [-1.25, 0, 1.25]) wheels(b, x + dx, 0.53, P.black, 8);
+      }
     });
-    for (const x of [3.6, L - 3.6]) {
-      b.box(3.8, 0.55, 2.5, P.black, { at: [x, 0.4, 0] });
-      for (const dx of [-1.25, 0, 1.25]) wheels(b, x + dx, 0.53, P.black, 8);
-    }
   });
 }
 
 /** A green steel coach of the 1960s and 1970s (the "22" type, in general terms), centred at local x. */
 export function greenCoach(b: Builder, cx: number): void {
-  const L = 23.6;
-  const green = mix(P.doorGreen, P.leafDark, 0.35);
-  b.group({ at: [cx, 0, 0] }, () => {
-    b.box(L, 2.7, 3.0, green, { at: [0, 1.15, 0] });
-    b.vault(3.05, L + 0.1, mix(P.concrete, P.steel, 0.4), { at: [0, 3.85, 0], axis: 'x', squash: 0.24, segs: 6 });
-    for (const s of [-1, 1]) {
-      b.box(L + 0.02, 0.12, 0.04, P.cladYellow, { at: [0, 1.6, s * 1.51], jitter: false });
-      b.box(L + 0.02, 0.12, 0.04, P.cladYellow, { at: [0, 3.45, s * 1.51], jitter: false });
-      const rects: [number, number, number, number][] = [];
-      for (let i = 0; i < 12; i++) rects.push([-L / 2 + 1.6 + i * 1.86, 2.15, 1.1, 1.0]);
-      wallRects(b, rects, P.windowDark, [0, 0, s * 1.5], s > 0 ? '+z' : '-z', 0.02);
-    }
-    for (const x of [-L / 2 + 2.8, L / 2 - 2.8]) {
-      b.box(2.6, 0.45, 2.3, P.black, { at: [x, 0.45, 0] });
-      for (const dx of [-0.8, 0.8]) wheels(b, x + dx, 0.45, P.black, 8);
-    }
+  return b.loose(() => {
+    const L = 23.6;
+    const green = mix(P.doorGreen, P.leafDark, 0.35);
+    b.group({ at: [cx, 0, 0] }, () => {
+      b.box(L, 2.7, 3.0, green, { at: [0, 1.15, 0] });
+      b.vault(3.05, L + 0.1, mix(P.concrete, P.steel, 0.4), { at: [0, 3.85, 0], axis: 'x', squash: 0.24, segs: 6 });
+      for (const s of [-1, 1]) {
+        b.box(L + 0.02, 0.12, 0.04, P.cladYellow, { at: [0, 1.6, s * 1.51], jitter: false });
+        b.box(L + 0.02, 0.12, 0.04, P.cladYellow, { at: [0, 3.45, s * 1.51], jitter: false });
+        const rects: [number, number, number, number][] = [];
+        for (let i = 0; i < 12; i++) rects.push([-L / 2 + 1.6 + i * 1.86, 2.15, 1.1, 1.0]);
+        wallRects(b, rects, P.windowDark, [0, 0, s * 1.5], s > 0 ? '+z' : '-z', 0.02);
+      }
+      for (const x of [-L / 2 + 2.8, L / 2 - 2.8]) {
+        b.box(2.6, 0.45, 2.3, P.black, { at: [x, 0.45, 0] });
+        for (const dx of [-0.8, 0.8]) wheels(b, x + dx, 0.45, P.black, 8);
+      }
+    });
   });
 }
 
@@ -390,33 +402,39 @@ export function greenCoach(b: Builder, cx: number): void {
 
 /** A rickshaw, shafts toward local +Z, hood up. */
 export function rickshaw(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => b.log(0.6, 0.06, P.black, { at: [s * 0.55, 0, -0.2], axis: 'x', segs: 10 }));
-    b.box(0.9, 0.45, 0.7, P.lacquerBlack, { at: [0, 0.6, -0.2] });
-    b.box(0.9, 0.6, 0.12, P.lacquerBlack, { at: [0, 1.05, -0.55] });
-    b.box(0.95, 0.06, 0.7, mix(P.lacquerBlack, P.oak, 0.3), { at: [0, 1.6, -0.35], rot: [0.35, 0, 0] });
-    b.sym((s) => b.beam([s * 0.35, 0.6, 0.1], [s * 0.3, 0.45, 1.7], 0.05, 0.05, P.oak));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => b.log(0.6, 0.06, P.black, { at: [s * 0.55, 0, -0.2], axis: 'x', segs: 10 }));
+      b.box(0.9, 0.45, 0.7, P.lacquerBlack, { at: [0, 0.6, -0.2] });
+      b.box(0.9, 0.6, 0.12, P.lacquerBlack, { at: [0, 1.05, -0.55] });
+      b.box(0.95, 0.06, 0.7, mix(P.lacquerBlack, P.oak, 0.3), { at: [0, 1.6, -0.35], rot: [0.35, 0, 0] });
+      b.sym((s) => b.beam([s * 0.35, 0.6, 0.1], [s * 0.3, 0.45, 1.7], 0.05, 0.05, P.oak));
+    });
   });
 }
 
 /** A bicycle standing on its stand, along local X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.5, 0.5]) b.cyl(0.34, 0.04, color, { at: [x, 0.34, 0], rot: [Math.PI / 2, 0, 0], segs: 8 });
-    b.beam([-0.5, 0.36, 0], [0.1, 0.85, 0], 0.04, 0.04, color);
-    b.beam([0.5, 0.36, 0], [0.4, 0.95, 0], 0.04, 0.04, color);
-    b.beam([0.1, 0.85, 0], [0.4, 0.9, 0], 0.04, 0.04, color);
-    b.box(0.1, 0.05, 0.45, color, { at: [0.42, 0.95, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.5, 0.5]) b.cyl(0.34, 0.04, color, { at: [x, 0.34, 0], rot: [Math.PI / 2, 0, 0], segs: 8 });
+      b.beam([-0.5, 0.36, 0], [0.1, 0.85, 0], 0.04, 0.04, color);
+      b.beam([0.5, 0.36, 0], [0.4, 0.95, 0], 0.04, 0.04, color);
+      b.beam([0.1, 0.85, 0], [0.4, 0.9, 0], 0.04, 0.04, color);
+      b.box(0.1, 0.05, 0.45, color, { at: [0.42, 0.95, 0] });
+    });
   });
 }
 
 /** A row of bicycles parked side by side along X, as one cheap piece of frames and wheels. */
 export function bicycleRow(b: Builder, x0: number, x1: number, z: number, color: number = P.black): void {
-  const list: [number, number, number, number, number, number][] = [];
-  for (let x = x0; x <= x1; x += 0.6) {
-    list.push([x, 0, z - 0.5, 0.05, 0.68, 0.06], [x, 0, z + 0.5, 0.05, 0.68, 0.06], [x, 0.4, z, 0.05, 0.4, 1.0], [x, 0.85, z + 0.35, 0.45, 0.05, 0.05]);
-  }
-  boxes(b, list, color);
+  return b.loose(() => {
+    const list: [number, number, number, number, number, number][] = [];
+    for (let x = x0; x <= x1; x += 0.6) {
+      list.push([x, 0, z - 0.5, 0.05, 0.68, 0.06], [x, 0, z + 0.5, 0.05, 0.68, 0.06], [x, 0.4, z, 0.05, 0.4, 1.0], [x, 0.85, z + 0.35, 0.45, 0.05, 0.05]);
+    }
+    boxes(b, list, color);
+  });
 }
 
 /** A rectangular pole flag on a mast: the cloth hangs toward local +X. */
@@ -424,5 +442,5 @@ export function flag(b: Builder, at: Vec3, h: number, cloth: number, o?: { w?: n
   b.cyl(0.07, h, o?.mast ?? P.steel, { at, segs: 6, rTop: 0.05 });
   const w = o?.w ?? 1.8;
   const d = o?.d ?? 1.2;
-  b.box(w, d, 0.03, cloth, { at: [at[0] + w / 2 + 0.06, at[1] + h - d - 0.1, at[2]] });
+  b.loose(() => b.box(w, d, 0.03, cloth, { at: [at[0] + w / 2 + 0.06, at[1] + h - d - 0.1, at[2]] }));
 }

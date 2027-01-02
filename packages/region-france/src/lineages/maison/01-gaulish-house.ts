@@ -87,10 +87,12 @@ export const gaulishHouse: BuildingDef = {
     b.panel(0.6, 0.45, P.oakDark, { at: [xc + W / 2, 1.0, 1.5], facing: '+x', depth: 0.06 });
     b.panel(0.6, 0.45, P.oakDark, { at: [xc - W / 2, 1.0, -1.5], facing: '-x', depth: 0.06 });
     // things in the porch: a storage jar, a rotary quern
-    b.cyl(0.3, 0.7, tint(P.mud, 0.1), { at: [xc - 1.9, 0, z1 + 0.6], rTop: 0.18, segs: 8 });
-    b.cyl(0.3, 0.14, P.gritstone, { at: [xc + 1.6, 0, z1 + 0.6], segs: 8 });
-    b.cyl(0.29, 0.12, tint(P.gritstone, 0.06), { at: [xc + 1.6, 0.14, z1 + 0.6], segs: 8 });
-    b.box(0.04, 0.25, 0.04, P.oak, { at: [xc + 1.75, 0.26, z1 + 0.6] });
+    b.loose(() => {
+      b.cyl(0.3, 0.7, tint(P.mud, 0.1), { at: [xc - 1.9, 0, z1 + 0.6], rTop: 0.18, segs: 8 });
+      b.cyl(0.3, 0.14, P.gritstone, { at: [xc + 1.6, 0, z1 + 0.6], segs: 8 });
+      b.cyl(0.29, 0.12, tint(P.gritstone, 0.06), { at: [xc + 1.6, 0.14, z1 + 0.6], segs: 8 });
+      b.box(0.04, 0.25, 0.04, P.oak, { at: [xc + 1.75, 0.26, z1 + 0.6] });
+    });
 
     // granary on four posts, with a notched log ladder
     const gx = 4.0;
@@ -121,9 +123,11 @@ export const gaulishHouse: BuildingDef = {
     // a pig pen and a vegetable plot behind the house
     hurdle(b, -6.4, -5.6, -3.0, -5.6, 0.9);
     hurdle(b, -3.0, -5.6, -3.0, -8.4, 0.9);
-    b.group({ at: [-4.8, 0, -7.0], rotY: 0.5 }, () => {
-      b.box(0.45, 0.45, 0.9, 0x5c4438, { at: [0, 0.2, 0] });
-      b.box(0.3, 0.3, 0.3, 0x5c4438, { at: [0, 0.3, 0.55] });
+    b.loose(() => {
+      b.group({ at: [-4.8, 0, -7.0], rotY: 0.5 }, () => {
+        b.box(0.45, 0.45, 0.9, 0x5c4438, { at: [0, 0.2, 0] });
+        b.box(0.3, 0.3, 0.3, 0x5c4438, { at: [0, 0.3, 0.55] });
+      });
     });
     vegBed(b, 1.2, -6.8, 3.4, 2.8, { rows: 5, color: P.crop });
     woodpile(b, [-5.95, 0, 2.0], 2.4);

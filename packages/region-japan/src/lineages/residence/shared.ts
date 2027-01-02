@@ -170,33 +170,39 @@ export function pond(b: Builder, outline: Pt[], o: { depth?: number; water?: num
 
 /** Rocks scattered along an outline where the bank meets the water. */
 export function shoreRocks(b: Builder, outline: Pt[], inset: number, every: number, size: number, seed: number, y = -0.25): void {
-  const R = rng(seed);
-  const ring = insetPoly(outline, inset);
-  ring.forEach((p, i) => {
-    const q = ring[(i + 1) % ring.length];
-    const n = Math.max(0, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / every + R() - 0.5));
-    for (let j = 0; j < n; j++) {
-      const t = (j + 0.2 + R() * 0.6) / n;
-      rock(b, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, size * (0.6 + R() * 0.8), Math.floor(R() * 999), y, 0.8);
-    }
+  return b.lasting(() => {
+    const R = rng(seed);
+    const ring = insetPoly(outline, inset);
+    ring.forEach((p, i) => {
+      const q = ring[(i + 1) % ring.length];
+      const n = Math.max(0, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / every + R() - 0.5));
+      for (let j = 0; j < n; j++) {
+        const t = (j + 0.2 + R() * 0.6) / n;
+        rock(b, p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, size * (0.6 + R() * 0.8), Math.floor(R() * 999), y, 0.8);
+      }
+    });
   });
 }
 
 /** One rock: a low-poly lump sunk a little in the ground. `up` stretches it upright. */
 export function rock(b: Builder, x: number, z: number, r: number, seed: number, y = 0, up = 1): void {
-  const R = rng(seed);
-  b.blob(r, tint(mix(P.ishigaki, P.ishigakiMoss, R()), (R() - 0.6) * 0.14), {
-    at: [x, y + r * 0.35 * up, z], stretch: [1.05 + R() * 0.4, up * (0.8 + R() * 0.25), 0.75 + R() * 0.3], rotY: R() * 6.28, detail: 0,
+  return b.lasting(() => {
+    const R = rng(seed);
+    b.blob(r, tint(mix(P.ishigaki, P.ishigakiMoss, R()), (R() - 0.6) * 0.14), {
+      at: [x, y + r * 0.35 * up, z], stretch: [1.05 + R() * 0.4, up * (0.8 + R() * 0.25), 0.75 + R() * 0.3], rotY: R() * 6.28, detail: 0,
+    });
   });
 }
 
 /** A group of rocks as a gardener sets it: one upright, one lower at its side, one flat in front. */
 export function rockGroup(b: Builder, x: number, z: number, h: number, seed: number, y = 0): void {
-  const R = rng(seed);
-  const a = R() * 6.28;
-  rock(b, x, z, h * 0.5, seed, y, 1.7);
-  rock(b, x + Math.cos(a) * h * 0.6, z + Math.sin(a) * h * 0.5, h * 0.4, seed + 1, y, 1.0);
-  rock(b, x + Math.cos(a + 2.2) * h * 0.75, z + Math.sin(a + 2.2) * h * 0.6, h * 0.42, seed + 2, y - 0.05, 0.55);
+  return b.lasting(() => {
+    const R = rng(seed);
+    const a = R() * 6.28;
+    rock(b, x, z, h * 0.5, seed, y, 1.7);
+    rock(b, x + Math.cos(a) * h * 0.6, z + Math.sin(a) * h * 0.5, h * 0.4, seed + 1, y, 1.0);
+    rock(b, x + Math.cos(a + 2.2) * h * 0.75, z + Math.sin(a + 2.2) * h * 0.6, h * 0.42, seed + 2, y - 0.05, 0.55);
+  });
 }
 
 /** Raked gravel: a pale bed with the furrows of the rake drawn as fine lines, running along X. */
@@ -228,34 +234,40 @@ export function pines(b: Builder, list: [number, number, number, number, number?
 
 /** A clipped azalea: a low green dome. */
 export function shrub(b: Builder, x: number, z: number, r: number, y = 0, color: number = P.hedge): void {
-  b.blob(r, color, { at: [x, y + r * 0.35, z], stretch: [1.15, 0.75, 1.1], detail: r > 0.8 ? 1 : 0 });
+  return b.lasting(() => {
+    b.blob(r, color, { at: [x, y + r * 0.35, z], stretch: [1.15, 0.75, 1.1], detail: r > 0.8 ? 1 : 0 });
+  });
 }
 
 /** A Japanese maple or other broad-leaved tree: a forked stem under two or three layered crowns. */
 export function maple(b: Builder, x: number, z: number, h: number, color: number = P.leaf, y = 0): void {
-  b.beam([x, y - 0.1, z], [x + h * 0.08, y + h * 0.55, z], h * 0.05, h * 0.05, P.bark);
-  b.beam([x + h * 0.03, y + h * 0.25, z], [x - h * 0.2, y + h * 0.6, z + h * 0.06], h * 0.035, h * 0.035, P.bark);
-  b.blob(h * 0.3, color, { at: [x + h * 0.1, y + h * 0.74, z], stretch: [1.25, 0.72, 1.2], detail: 1 });
-  b.blob(h * 0.22, tint(color, 0.03), { at: [x - h * 0.24, y + h * 0.6, z + h * 0.08], stretch: [1.25, 0.65, 1.1], detail: 0 });
+  return b.lasting(() => {
+    b.beam([x, y - 0.1, z], [x + h * 0.08, y + h * 0.55, z], h * 0.05, h * 0.05, P.bark);
+    b.beam([x + h * 0.03, y + h * 0.25, z], [x - h * 0.2, y + h * 0.6, z + h * 0.06], h * 0.035, h * 0.035, P.bark);
+    b.blob(h * 0.3, color, { at: [x + h * 0.1, y + h * 0.74, z], stretch: [1.25, 0.72, 1.2], detail: 1 });
+    b.blob(h * 0.22, tint(color, 0.03), { at: [x - h * 0.24, y + h * 0.6, z + h * 0.08], stretch: [1.25, 0.65, 1.1], detail: 0 });
+  });
 }
 
 /** A bamboo grove: a stand of canes and the loose cloud of leaves over it. */
 export function bamboo(b: Builder, x0: number, x1: number, z0: number, z1: number, n: number, h: number, seed: number): void {
-  const R = rng(seed);
-  const canes = new Bag();
-  for (let i = 0; i < n; i++) {
-    const x = x0 + R() * (x1 - x0), z = z0 + R() * (z1 - z0), hh = h * (0.7 + R() * 0.25);
-    const l = (R() - 0.5) * 0.8, m = (R() - 0.5) * 0.8, r = 0.05;
-    const p = [[r, 0], [-r / 2, r], [-r / 2, -r]];
-    for (let k = 0; k < 3; k++) {
-      const a = p[k], c = p[(k + 1) % 3];
-      canes.quad([x + a[0], 0, z + a[1]], [x + c[0], 0, z + c[1]], [x + l + c[0], hh, z + m + c[1]], [x + l + a[0], hh, z + m + a[1]]);
+  return b.lasting(() => {
+    const R = rng(seed);
+    const canes = new Bag();
+    for (let i = 0; i < n; i++) {
+      const x = x0 + R() * (x1 - x0), z = z0 + R() * (z1 - z0), hh = h * (0.7 + R() * 0.25);
+      const l = (R() - 0.5) * 0.8, m = (R() - 0.5) * 0.8, r = 0.05;
+      const p = [[r, 0], [-r / 2, r], [-r / 2, -r]];
+      for (let k = 0; k < 3; k++) {
+        const a = p[k], c = p[(k + 1) % 3];
+        canes.quad([x + a[0], 0, z + a[1]], [x + c[0], 0, z + c[1]], [x + l + c[0], hh, z + m + c[1]], [x + l + a[0], hh, z + m + a[1]]);
+      }
+      if (i % 4 !== 3) {
+        b.blob(0.95 + R() * 0.45, tint(mix(P.leaf, P.bamboo, 0.45), (R() - 0.5) * 0.12), { at: [x + l * 0.8, hh * (0.55 + R() * 0.45), z + m * 0.8], stretch: [1.1, 1.35, 1.1], rotY: R() * 6.28, detail: 0 });
+      }
     }
-    if (i % 4 !== 3) {
-      b.blob(0.95 + R() * 0.45, tint(mix(P.leaf, P.bamboo, 0.45), (R() - 0.5) * 0.12), { at: [x + l * 0.8, hh * (0.55 + R() * 0.45), z + m * 0.8], stretch: [1.1, 1.35, 1.1], rotY: R() * 6.28, detail: 0 });
-    }
-  }
-  canes.add(b, P.bamboo);
+    canes.add(b, P.bamboo);
+  });
 }
 
 /** A row of upright stakes along a line, each a three-sided post, with rails: a palisade. */
@@ -317,13 +329,15 @@ export function well(b: Builder, x: number, z: number, o: { curb?: number; roof?
 
 /** A horse standing nose toward local +Z (Kiso ponies were about 1.3 m at the withers). */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.46, 0.55, 1.35, color, { at: [0, 0.72, 0] });
-    b.beam([0, 1.12, 0.55], [0, 1.62, 1.0], 0.24, 0.36, color);
-    b.beam([0, 1.66, 0.94], [0, 1.44, 1.42], 0.2, 0.24, color);
-    b.beam([0, 1.3, 0.55], [0, 1.78, 0.9], 0.07, 0.14, P.black);
-    b.beam([0, 1.2, -0.66], [0, 0.6, -0.86], 0.12, 0.12, P.black);
-    for (const sx of [-1, 1]) for (const z of [-0.55, 0.52]) b.box(0.13, 0.76, 0.15, tint(color, -0.05), { at: [sx * 0.15, 0, z] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.46, 0.55, 1.35, color, { at: [0, 0.72, 0] });
+      b.beam([0, 1.12, 0.55], [0, 1.62, 1.0], 0.24, 0.36, color);
+      b.beam([0, 1.66, 0.94], [0, 1.44, 1.42], 0.2, 0.24, color);
+      b.beam([0, 1.3, 0.55], [0, 1.78, 0.9], 0.07, 0.14, P.black);
+      b.beam([0, 1.2, -0.66], [0, 0.6, -0.86], 0.12, 0.12, P.black);
+      for (const sx of [-1, 1]) for (const z of [-0.55, 0.52]) b.box(0.13, 0.76, 0.15, tint(color, -0.05), { at: [sx * 0.15, 0, z] });
+    });
   });
 }
 

@@ -7,33 +7,37 @@ const stone = tint(P.granite, 0.08);
 
 /** A guardian dog (komainu) seated on a tall plinth, facing the path; `open` is the one with its mouth open. */
 function komainu(b: Builder, at: Vec3, s: 1 | -1, open: boolean): void {
-  b.group({ at, rotY: -s * 1.1 }, () => {
-    b.box(1.3, 0.35, 1.5, stone, Q);
-    b.box(0.95, 1.0, 1.15, stone, { at: [0, 0.35, 0], ...Q });
-    b.box(1.15, 0.15, 1.35, stone, { at: [0, 1.35, 0], ...Q });
-    const c = tint(P.ishigaki, 0.04);
-    b.beam([0, 1.75, -0.32], [0, 2.3, 0.12], 0.42, 0.42, c, Q);
-    b.blob(0.32, c, { at: [0, 1.75, -0.3], detail: 0, stretch: [1, 0.8, 1], ...Q });
-    b.sym((q) => b.beam([q * 0.14, 1.5, 0.32], [q * 0.13, 2.15, 0.16], 0.13, 0.14, c, Q));
-    b.blob(0.34, tint(c, -0.03), { at: [0, 2.42, 0.12], detail: 0, ...Q }); // the mane
-    b.box(0.34, 0.3, 0.34, c, { at: [0, 2.32, 0.3], ...Q });
-    b.box(0.26, 0.1, 0.24, c, { at: [0, 2.42, 0.5], ...Q });
-    b.box(0.24, 0.07, 0.2, c, { at: [0, open ? 2.27 : 2.34, 0.48], ...Q });
-    b.cone(0.16, 0.6, c, { at: [0, 1.75, -0.55], segs: 5, ...Q });
+  return b.lasting(() => {
+    b.group({ at, rotY: -s * 1.1 }, () => {
+      b.box(1.3, 0.35, 1.5, stone, Q);
+      b.box(0.95, 1.0, 1.15, stone, { at: [0, 0.35, 0], ...Q });
+      b.box(1.15, 0.15, 1.35, stone, { at: [0, 1.35, 0], ...Q });
+      const c = tint(P.ishigaki, 0.04);
+      b.beam([0, 1.75, -0.32], [0, 2.3, 0.12], 0.42, 0.42, c, Q);
+      b.blob(0.32, c, { at: [0, 1.75, -0.3], detail: 0, stretch: [1, 0.8, 1], ...Q });
+      b.sym((q) => b.beam([q * 0.14, 1.5, 0.32], [q * 0.13, 2.15, 0.16], 0.13, 0.14, c, Q));
+      b.blob(0.34, tint(c, -0.03), { at: [0, 2.42, 0.12], detail: 0, ...Q }); // the mane
+      b.box(0.34, 0.3, 0.34, c, { at: [0, 2.32, 0.3], ...Q });
+      b.box(0.26, 0.1, 0.24, c, { at: [0, 2.42, 0.5], ...Q });
+      b.box(0.24, 0.07, 0.2, c, { at: [0, open ? 2.27 : 2.34, 0.48], ...Q });
+      b.cone(0.16, 0.6, c, { at: [0, 1.75, -0.55], segs: 5, ...Q });
+    });
   });
 }
 
 /** The bronze horse, given to the god in place of a living one. */
 function bronzeHorse(b: Builder, at: Vec3, rotY: number): void {
-  const c = mix(P.bronze, P.copperGreen, 0.22);
-  b.group({ at, rotY }, () => {
-    b.log(0.34, 1.5, c, { at: [0, 0.92, 0], axis: 'z', segs: 7, ...Q });
-    for (const [x, z] of [[-0.2, 0.6], [0.2, 0.62], [-0.2, -0.62], [0.2, -0.6]] as const) b.beam([x, 0, z], [x, 1.1, z * 0.95], 0.13, 0.15, c, Q);
-    b.beam([0, 1.35, 0.6], [0, 2.05, 1.05], 0.24, 0.42, c, Q);
-    b.beam([0, 2.1, 0.95], [0, 1.78, 1.45], 0.2, 0.26, c, Q);
-    b.sym((s) => b.cone(0.05, 0.18, c, { at: [s * 0.08, 2.18, 0.98], segs: 4, ...Q }));
-    b.beam([0, 1.5, -0.75], [0, 0.75, -1.05], 0.12, 0.16, tint(c, -0.05), Q);
-    b.box(0.76, 0.06, 0.6, P.gold, { at: [0, 1.58, -0.05], ...Q });
+  return b.lasting(() => {
+    const c = mix(P.bronze, P.copperGreen, 0.22);
+    b.group({ at, rotY }, () => {
+      b.log(0.34, 1.5, c, { at: [0, 0.92, 0], axis: 'z', segs: 7, ...Q });
+      for (const [x, z] of [[-0.2, 0.6], [0.2, 0.62], [-0.2, -0.62], [0.2, -0.6]] as const) b.beam([x, 0, z], [x, 1.1, z * 0.95], 0.13, 0.15, c, Q);
+      b.beam([0, 1.35, 0.6], [0, 2.05, 1.05], 0.24, 0.42, c, Q);
+      b.beam([0, 2.1, 0.95], [0, 1.78, 1.45], 0.2, 0.26, c, Q);
+      b.sym((s) => b.cone(0.05, 0.18, c, { at: [s * 0.08, 2.18, 0.98], segs: 4, ...Q }));
+      b.beam([0, 1.5, -0.75], [0, 0.75, -1.05], 0.12, 0.16, tint(c, -0.05), Q);
+      b.box(0.76, 0.06, 0.6, P.gold, { at: [0, 1.58, -0.05], ...Q });
+    });
   });
 }
 
@@ -182,8 +186,10 @@ function modern(b: Builder): void {
   car(b, 'sixties', P.white, [-6.8, 0.06, 25.4], 0.0);
   car(b, 'sixties', P.totanBlue, [-9.6, 0.06, 25.6], 0.05);
   // the priest's table with a branch and paper strips
-  b.box(0.9, 0.75, 0.5, P.hinoki, { at: [-8.2, 0, 28.4], ...Q });
-  b.cyl(0.02, 0.9, P.bark, { at: [-8.2, 0.75, 28.4], segs: 4, ...Q });
-  b.blob(0.18, P.leafDark, { at: [-8.2, 1.5, 28.4], detail: 0, ...Q });
-  b.sym((s) => b.box(0.06, 0.4, 0.02, P.white, { at: [-8.2 + s * 0.15, 1.1, 28.42], ...Q }));
+  b.loose(() => {
+    b.box(0.9, 0.75, 0.5, P.hinoki, { at: [-8.2, 0, 28.4], ...Q });
+    b.cyl(0.02, 0.9, P.bark, { at: [-8.2, 0.75, 28.4], segs: 4, ...Q });
+    b.blob(0.18, P.leafDark, { at: [-8.2, 1.5, 28.4], detail: 0, ...Q });
+    b.sym((s) => b.box(0.06, 0.4, 0.02, P.white, { at: [-8.2 + s * 0.15, 1.1, 28.42], ...Q }));
+  });
 }

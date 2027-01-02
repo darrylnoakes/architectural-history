@@ -129,37 +129,43 @@ export function ring(x: number, z: number, rx: number, rz = rx, n = 14, wob = 0.
 
 /** A heap of loose stuff: ash, sherds, clay, quartz sand, crushed cane. `sx`, `sz` stretch it. About 45 triangles. */
 export function heap(b: Builder, x: number, z: number, r: number, h: number, color: number, o?: { sx?: number; sz?: number; n?: number; y?: number; jitter?: boolean }): void {
-  const n = o?.n ?? 9, y = o?.y ?? 0, B = new Bag();
-  const f = (q: number, yy: number, i: number, k: number): V => {
-    const a = ((i % n) / n) * Math.PI * 2, w = q * (1 + 0.14 * Math.sin((i % n) * 2.3 + k * 1.7 + x));
-    return [x + Math.sin(a) * w * (o?.sx ?? 1), yy, z + Math.cos(a) * w * (o?.sz ?? 1)];
-  };
-  const T: P2[] = [[r, y], [r * 0.62, y + h * 0.62], [r * 0.22, y + h * 0.95]];
-  for (let i = 0; i < n; i++) {
-    for (let k = 0; k < 2; k++) B.quad(f(T[k][0], T[k][1], i, k), f(T[k][0], T[k][1], i + 1, k), f(T[k + 1][0], T[k + 1][1], i + 1, k + 1), f(T[k + 1][0], T[k + 1][1], i, k + 1));
-    B.tri(f(T[2][0], T[2][1], i, 2), f(T[2][0], T[2][1], i + 1, 2), [x, y + h, z]);
-  }
-  B.put(b, color, { jitter: o?.jitter });
+  return b.loose(() => {
+    const n = o?.n ?? 9, y = o?.y ?? 0, B = new Bag();
+    const f = (q: number, yy: number, i: number, k: number): V => {
+      const a = ((i % n) / n) * Math.PI * 2, w = q * (1 + 0.14 * Math.sin((i % n) * 2.3 + k * 1.7 + x));
+      return [x + Math.sin(a) * w * (o?.sx ?? 1), yy, z + Math.cos(a) * w * (o?.sz ?? 1)];
+    };
+    const T: P2[] = [[r, y], [r * 0.62, y + h * 0.62], [r * 0.22, y + h * 0.95]];
+    for (let i = 0; i < n; i++) {
+      for (let k = 0; k < 2; k++) B.quad(f(T[k][0], T[k][1], i, k), f(T[k][0], T[k][1], i + 1, k), f(T[k + 1][0], T[k + 1][1], i + 1, k + 1), f(T[k + 1][0], T[k + 1][1], i, k + 1));
+      B.tri(f(T[2][0], T[2][1], i, 2), f(T[2][0], T[2][1], i + 1, 2), [x, y + h, z]);
+    }
+    B.put(b, color, { jitter: o?.jitter });
+  });
 }
 
 /** Smoke leaning with the wind, which here blows from the north: give the way it drifts as dx, dz. */
 export function smoke(b: Builder, at: V, size: number, color = 0xb9b5ad, n = 4, dx = 0.24, dz = 0.1): void {
-  for (let i = 0; i < n; i++) {
-    b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
-      at: [at[0] + size * i * i * dx, at[1] + size * (0.35 + i * 0.95), at[2] + size * i * i * dz + (i % 2 ? 0.15 : -0.1) * size],
-      stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3, jitter: false,
-    });
-  }
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) {
+      b.blob(size * (0.5 + i * 0.28), tint(color, i * 0.02), {
+        at: [at[0] + size * i * i * dx, at[1] + size * (0.35 + i * 0.95), at[2] + size * i * i * dz + (i % 2 ? 0.15 : -0.1) * size],
+        stretch: [1.25, 0.85, 1], detail: 0, rotY: i * 1.3, jitter: false,
+      });
+    }
+  });
 }
 
 /** Pots of one shape in one piece; `prof` is [radius, height] from the foot. `lie` gives every pot its own size. */
 export function pots(b: Builder, list: readonly V[], prof: P2[], color: number, o?: Put & { n?: number; vary?: number }): void {
-  const B = new Bag();
-  list.forEach(([x, y, z], i) => {
-    const s = 1 + (o?.vary ?? 0.08) * Math.sin(i * 3.7 + x);
-    B.turn(x, z, prof.map(([r, h]) => [r * s, y + h * s] as P2), o?.n ?? 7);
+  return b.loose(() => {
+    const B = new Bag();
+    list.forEach(([x, y, z], i) => {
+      const s = 1 + (o?.vary ?? 0.08) * Math.sin(i * 3.7 + x);
+      B.turn(x, z, prof.map(([r, h]) => [r * s, y + h * s] as P2), o?.n ?? 7);
+    });
+    B.put(b, color, o);
   });
-  B.put(b, color, o);
 }
 
 /** Points of a grid, for rows of drying ware. */
@@ -242,19 +248,21 @@ export function windows(b: Builder, list: readonly [V, number, number][], facing
 
 /** A light roof of reeds or matting on forked poles: `hi` at the back edge, `lo` at the front (+z). */
 export function matShelter(b: Builder, x0: number, x1: number, z0: number, z1: number, hi: number, lo: number, o?: { color?: number; bays?: number; jitter?: boolean }): void {
-  const n = o?.bays ?? 2, B = new Bag(), S = new Bag(), q: Put = { jitter: o?.jitter };
-  for (let i = 0; i <= n; i++) {
-    const x = x0 + ((x1 - x0) * i) / n;
-    B.bar([x, 0, z0], [x, hi, z0], 0.14).bar([x, 0, z1], [x, lo, z1], 0.14).bar([x, hi, z0 - 0.3], [x, lo - ((hi - lo) * 0.4) / (z1 - z0), z1 + 0.4], 0.1);
-  }
-  for (const [z, y] of [[z0, hi], [z1, lo]]) B.bar([x0 - 0.3, y, z], [x1 + 0.3, y, z], 0.11);
-  const k = (hi - lo) / (z1 - z0), a = z0 - 0.45, c = z1 + 0.55, ya = hi + 0.45 * k + 0.08, yc = lo - 0.55 * k + 0.08;
-  S.quad([x0 - 0.5, ya + 0.12, a], [x0 - 0.5, yc + 0.12, c], [x1 + 0.5, yc + 0.12, c], [x1 + 0.5, ya + 0.12, a]);
-  S.quad([x0 - 0.5, ya, a], [x1 + 0.5, ya, a], [x1 + 0.5, yc, c], [x0 - 0.5, yc, c]);
-  S.quad([x0 - 0.5, yc, c], [x1 + 0.5, yc, c], [x1 + 0.5, yc + 0.12, c], [x0 - 0.5, yc + 0.12, c]).quad([x0 - 0.5, ya, a], [x0 - 0.5, ya + 0.12, a], [x1 + 0.5, ya + 0.12, a], [x1 + 0.5, ya, a]);
-  B.put(b, P.palmLog, q); S.put(b, o?.color ?? P.reedMat, q);
-  // the battens that hold the mats down
-  bars(b, [0.2, 0.5, 0.8].map((u) => [[x0 - 0.5, ya + (yc - ya) * u + 0.15, a + (c - a) * u], [x1 + 0.5, ya + (yc - ya) * u + 0.15, a + (c - a) * u], 0.07] as [V, V, number]), tint(P.palmLog, -0.05), q);
+  return b.loose(() => {
+    const n = o?.bays ?? 2, B = new Bag(), S = new Bag(), q: Put = { jitter: o?.jitter };
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + ((x1 - x0) * i) / n;
+      B.bar([x, 0, z0], [x, hi, z0], 0.14).bar([x, 0, z1], [x, lo, z1], 0.14).bar([x, hi, z0 - 0.3], [x, lo - ((hi - lo) * 0.4) / (z1 - z0), z1 + 0.4], 0.1);
+    }
+    for (const [z, y] of [[z0, hi], [z1, lo]]) B.bar([x0 - 0.3, y, z], [x1 + 0.3, y, z], 0.11);
+    const k = (hi - lo) / (z1 - z0), a = z0 - 0.45, c = z1 + 0.55, ya = hi + 0.45 * k + 0.08, yc = lo - 0.55 * k + 0.08;
+    S.quad([x0 - 0.5, ya + 0.12, a], [x0 - 0.5, yc + 0.12, c], [x1 + 0.5, yc + 0.12, c], [x1 + 0.5, ya + 0.12, a]);
+    S.quad([x0 - 0.5, ya, a], [x1 + 0.5, ya, a], [x1 + 0.5, yc, c], [x0 - 0.5, yc, c]);
+    S.quad([x0 - 0.5, yc, c], [x1 + 0.5, yc, c], [x1 + 0.5, yc + 0.12, c], [x0 - 0.5, yc + 0.12, c]).quad([x0 - 0.5, ya, a], [x0 - 0.5, ya + 0.12, a], [x1 + 0.5, ya + 0.12, a], [x1 + 0.5, ya, a]);
+    B.put(b, P.palmLog, q); S.put(b, o?.color ?? P.reedMat, q);
+    // the battens that hold the mats down
+    bars(b, [0.2, 0.5, 0.8].map((u) => [[x0 - 0.5, ya + (yc - ya) * u + 0.15, a + (c - a) * u], [x1 + 0.5, ya + (yc - ya) * u + 0.15, a + (c - a) * u], 0.07] as [V, V, number]), tint(P.palmLog, -0.05), q);
+  });
 }
 
 /** The mouth of a well: a low ring of masonry with a dark disc of shade inside it. Nothing is dug. */
@@ -297,13 +305,15 @@ export function millWindows(b: Builder, list: readonly [V, number, number][], fa
 
 /** A lorry from the 1970s on, facing +z, with a load on its bed. About 110 triangles. */
 export function lorry(b: Builder, at: V, rotY: number, cab: number, load: number, kind: 'cane' | 'box' = 'cane'): void {
-  b.group({ at, rotY }, () => {
-    const W = new Bag();
-    for (const x of [-1.0, 1.0]) for (const z of [2.6, -1.2, -2.4]) W.roll(x, 0.48, z, 0.48, 0.3, 'x', 8);
-    W.box(0, 0.6, 0, 1.0, 0.25, 7.0); W.put(b, 0x1f1f21, STILL);
-    boxes(b, [[0, 0.75, 2.85, 2.3, 1.75, 1.6], [0, 0.95, -1.0, 2.4, 0.15, 5.4]], cab, STILL);
-    panes(b, [[[0, 1.6, 3.65], 1.9, 0.75]], '+z', P.glassDark, { glow: false, ...STILL });
-    if (kind === 'box') boxes(b, [[0, 1.1, -1.0, 2.3, 1.5, 5.2]], load, STILL);
-    else { const C = new Bag(); caneStack(C, 0, 0, 5.0, 2.4, 2.1); b.group({ at: [0, 1.1, -1.0], rotY: Math.PI / 2 }, () => C.put(b, load, STILL)); }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const W = new Bag();
+      for (const x of [-1.0, 1.0]) for (const z of [2.6, -1.2, -2.4]) W.roll(x, 0.48, z, 0.48, 0.3, 'x', 8);
+      W.box(0, 0.6, 0, 1.0, 0.25, 7.0); W.put(b, 0x1f1f21, STILL);
+      boxes(b, [[0, 0.75, 2.85, 2.3, 1.75, 1.6], [0, 0.95, -1.0, 2.4, 0.15, 5.4]], cab, STILL);
+      panes(b, [[[0, 1.6, 3.65], 1.9, 0.75]], '+z', P.glassDark, { glow: false, ...STILL });
+      if (kind === 'box') boxes(b, [[0, 1.1, -1.0, 2.3, 1.5, 5.2]], load, STILL);
+      else { const C = new Bag(); caneStack(C, 0, 0, 5.0, 2.4, 2.1); b.group({ at: [0, 1.1, -1.0], rotY: Math.PI / 2 }, () => C.put(b, load, STILL)); }
+    });
   });
 }

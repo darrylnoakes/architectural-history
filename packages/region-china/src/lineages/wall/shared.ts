@@ -206,10 +206,12 @@ export function canal(b: Builder, kind: 'earth' | 'stone', stone: number = P.wuk
 
 /** A Jiangnan boat (a sampan with a mat awning), along Z, floating on the canal. */
 export function sampan(b: Builder, x: number, z: number, L: number, color: number = P.tungOilWood, awning = true): void {
-  b.group({ at: [x, CANAL.water - 0.25, z], rotY: Math.PI / 2 }, () => {
-    b.extrude([[-L / 2, 0.75], [-L / 2 + 0.9, 0.05], [L / 2 - 0.9, 0.05], [L / 2, 0.75], [L / 2 - 0.1, 0.82], [-L / 2 + 0.1, 0.82]], 1.5, color);
-    b.box(L - 1.6, 0.05, 1.3, tint(color, -0.15), { at: [0, 0.6, 0], jitter: false });
-    if (awning) b.vault(1.5, L * 0.35, mix(P.reed, P.bamboo, 0.3), { at: [-L * 0.08, 0.82, 0], axis: 'x', segs: 6, squash: 0.75 });
+  return b.loose(() => {
+    b.group({ at: [x, CANAL.water - 0.25, z], rotY: Math.PI / 2 }, () => {
+      b.extrude([[-L / 2, 0.75], [-L / 2 + 0.9, 0.05], [L / 2 - 0.9, 0.05], [L / 2, 0.75], [L / 2 - 0.1, 0.82], [-L / 2 + 0.1, 0.82]], 1.5, color);
+      b.box(L - 1.6, 0.05, 1.3, tint(color, -0.15), { at: [0, 0.6, 0], jitter: false });
+      if (awning) b.vault(1.5, L * 0.35, mix(P.reed, P.bamboo, 0.3), { at: [-L * 0.08, 0.82, 0], axis: 'x', segs: 6, squash: 0.75 });
+    });
   });
 }
 
@@ -353,9 +355,11 @@ export function earthGateway(b: Builder, stage: 'earth' | 'han', timber: number)
   const px1 = ROAD_X + EP.pw / 2;
   const bot: [number, number, number, number] = [EP.x0, EP.x1, EP.z0, EP.z1];
   const top: [number, number, number, number] = [EP_TOP.x0, EP_TOP.x1, EP_TOP.z0, EP_TOP.z1];
-  earthBlock(b, [EP.x0, px0, EP.z0, EP.z1], [EP_TOP.x0, px0, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
-  earthBlock(b, [px1, EP.x1, EP.z0, EP.z1], [px1, EP_TOP.x1, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
-  earthBlock(b, bot, top, H, EP.ph, H, P.rammedEarth);
+  b.solid(() => {
+    earthBlock(b, [EP.x0, px0, EP.z0, EP.z1], [EP_TOP.x0, px0, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
+    earthBlock(b, [px1, EP.x1, EP.z0, EP.z1], [px1, EP_TOP.x1, EP_TOP.z0, EP_TOP.z1], H, 0, EP.ph, P.rammedEarth);
+    earthBlock(b, bot, top, H, EP.ph, H, P.rammedEarth);
+  });
   const zIn = EP.z0 + (EP.batter * EP.ph) / H;
   const zOut = EP.z1 - (EP.batter * EP.ph) / H;
   timberPassage(b, ROAD_X, EP.pw, EP.ph, zIn, zOut, timber);

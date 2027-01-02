@@ -113,18 +113,20 @@ function wheels(b: Builder, zs: number[], half: number, r: number, w = 0.3): voi
  * standing on `at`.
  */
 export function van(b: Builder, color: number, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    const W = 1.9;
-    b.box(W, 1.75, 3.1, color, { at: [0, 0.35, -0.65] });
-    b.box(W, 0.9, 1.4, color, { at: [0, 0.35, 1.6] });
-    // sloping windscreen and cab roof
-    b.extrude([[0, 0], [0.95, 0], [0.5, 0.85], [0, 0.85]], W - 0.06, P.glassDark, { at: [0, 1.25, 0.9], rotY: -Math.PI / 2, glow: false });
-    b.box(W, 0.12, 0.5, color, { at: [0, 2.0, 1.15] });
-    b.box(W + 0.04, 0.22, 0.12, P.black, { at: [0, 0.32, 2.3] });
-    b.box(W + 0.04, 0.22, 0.12, P.black, { at: [0, 0.32, -2.2] });
-    b.box(W + 0.02, 0.12, 4.4, tint(color, -0.15), { at: [0, 0.95, -0.05], jitter: false }); // a coloured stripe
-    b.panel(W - 0.3, 0.5, P.windowDark, { at: [0, 1.25, -2.2], facing: '-z', glow: false });
-    wheels(b, [-1.45, 1.45], W / 2 - 0.12, 0.34);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const W = 1.9;
+      b.box(W, 1.75, 3.1, color, { at: [0, 0.35, -0.65] });
+      b.box(W, 0.9, 1.4, color, { at: [0, 0.35, 1.6] });
+      // sloping windscreen and cab roof
+      b.extrude([[0, 0], [0.95, 0], [0.5, 0.85], [0, 0.85]], W - 0.06, P.glassDark, { at: [0, 1.25, 0.9], rotY: -Math.PI / 2, glow: false });
+      b.box(W, 0.12, 0.5, color, { at: [0, 2.0, 1.15] });
+      b.box(W + 0.04, 0.22, 0.12, P.black, { at: [0, 0.32, 2.3] });
+      b.box(W + 0.04, 0.22, 0.12, P.black, { at: [0, 0.32, -2.2] });
+      b.box(W + 0.02, 0.12, 4.4, tint(color, -0.15), { at: [0, 0.95, -0.05], jitter: false }); // a coloured stripe
+      b.panel(W - 0.3, 0.5, P.windowDark, { at: [0, 1.25, -2.2], facing: '-z', glow: false });
+      wheels(b, [-1.45, 1.45], W / 2 - 0.12, 0.34);
+    });
   });
 }
 
@@ -133,24 +135,26 @@ export function van(b: Builder, color: number, at: Vec3, rotY: number): void {
  * false. Its back (the end that goes to a loading dock) is at local z = 0 and it runs toward +Z.
  */
 export function trailer(b: Builder, color: number, stripe: number, coupled: boolean): void {
-  const L = 13.6;
-  const W = 2.55;
-  b.box(W, 2.75, L, color, { at: [0, 1.25, L / 2] });
-  b.box(W + 0.02, 0.35, L - 0.4, stripe, { at: [0, 3.1, L / 2], jitter: false });
-  b.box(W - 0.1, 0.2, L, P.castIron, { at: [0, 1.05, L / 2] });
-  // rear doors and lamps
-  b.panel(0.05, 2.6, tint(color, -0.12), { at: [0, 1.32, 0], facing: '-z' });
-  b.sym((s) => b.panel(0.35, 0.16, P.neonRed, { at: [s * 1.0, 1.05, 0], facing: '-z' }));
-  b.box(W - 0.2, 0.15, 0.15, P.castIron, { at: [0, 0.55, 0.25] }); // under-run bar
-  // three axles at the back, landing legs at the front
-  wheels(b, [1.5, 2.85, 4.2], W / 2 - 0.15, 0.5, 0.5);
-  b.sym((s) => b.box(1.2, 0.5, 0.06, P.steel, { at: [s * (W / 2 - 0.62), 0.55, 2.85] }));
-  if (!coupled) {
-    b.sym((s) => {
-      b.box(0.14, 1.05, 0.14, P.steel, { at: [s * 0.9, 0, 10.6] });
-      b.box(0.3, 0.06, 0.3, P.steel, { at: [s * 0.9, 0, 10.6] });
-    });
-  }
+  return b.loose(() => {
+    const L = 13.6;
+    const W = 2.55;
+    b.box(W, 2.75, L, color, { at: [0, 1.25, L / 2] });
+    b.box(W + 0.02, 0.35, L - 0.4, stripe, { at: [0, 3.1, L / 2], jitter: false });
+    b.box(W - 0.1, 0.2, L, P.castIron, { at: [0, 1.05, L / 2] });
+    // rear doors and lamps
+    b.panel(0.05, 2.6, tint(color, -0.12), { at: [0, 1.32, 0], facing: '-z' });
+    b.sym((s) => b.panel(0.35, 0.16, P.neonRed, { at: [s * 1.0, 1.05, 0], facing: '-z' }));
+    b.box(W - 0.2, 0.15, 0.15, P.castIron, { at: [0, 0.55, 0.25] }); // under-run bar
+    // three axles at the back, landing legs at the front
+    wheels(b, [1.5, 2.85, 4.2], W / 2 - 0.15, 0.5, 0.5);
+    b.sym((s) => b.box(1.2, 0.5, 0.06, P.steel, { at: [s * (W / 2 - 0.62), 0.55, 2.85] }));
+    if (!coupled) {
+      b.sym((s) => {
+        b.box(0.14, 1.05, 0.14, P.steel, { at: [s * 0.9, 0, 10.6] });
+        b.box(0.3, 0.06, 0.3, P.steel, { at: [s * 0.9, 0, 10.6] });
+      });
+    }
+  });
 }
 
 /**
@@ -158,16 +162,18 @@ export function trailer(b: Builder, color: number, stripe: number, coupled: bool
  * nose toward +Z, the coupling under local z = 0.
  */
 export function tractorUnit(b: Builder, cab: number): void {
-  const W = 2.5;
-  b.box(W - 0.3, 0.45, 5.6, P.castIron, { at: [0, 0.65, 0.9] });
-  b.box(W, 2.0, 2.3, cab, { at: [0, 1.3, 2.75] });
-  b.box(W - 0.1, 0.7, 1.9, tint(cab, 0.04), { at: [0, 3.3, 2.65] }); // high roof
-  b.panel(W - 0.3, 0.95, P.glassDark, { at: [0, 2.15, 3.9], facing: '+z', glow: false });
-  b.sym((s) => b.panel(0.9, 0.8, P.glassDark, { at: [s * W / 2, 2.25, 3.25], facing: s > 0 ? '+x' : '-x', glow: false }));
-  b.box(W + 0.02, 0.5, 0.15, tint(cab, -0.2), { at: [0, 0.9, 3.9] });
-  b.sym((s) => b.box(0.35, 0.18, 0.08, P.windowLit, { at: [s * 0.9, 1.2, 3.95] }));
-  b.sym((s) => b.box(0.5, 0.55, 1.0, P.steel, { at: [s * (W / 2 - 0.2), 0.6, 1.2] })); // fuel tanks
-  wheels(b, [-1.2, 2.75], W / 2 - 0.15, 0.5, 0.45);
+  return b.loose(() => {
+    const W = 2.5;
+    b.box(W - 0.3, 0.45, 5.6, P.castIron, { at: [0, 0.65, 0.9] });
+    b.box(W, 2.0, 2.3, cab, { at: [0, 1.3, 2.75] });
+    b.box(W - 0.1, 0.7, 1.9, tint(cab, 0.04), { at: [0, 3.3, 2.65] }); // high roof
+    b.panel(W - 0.3, 0.95, P.glassDark, { at: [0, 2.15, 3.9], facing: '+z', glow: false });
+    b.sym((s) => b.panel(0.9, 0.8, P.glassDark, { at: [s * W / 2, 2.25, 3.25], facing: s > 0 ? '+x' : '-x', glow: false }));
+    b.box(W + 0.02, 0.5, 0.15, tint(cab, -0.2), { at: [0, 0.9, 3.9] });
+    b.sym((s) => b.box(0.35, 0.18, 0.08, P.windowLit, { at: [s * 0.9, 1.2, 3.95] }));
+    b.sym((s) => b.box(0.5, 0.55, 1.0, P.steel, { at: [s * (W / 2 - 0.2), 0.6, 1.2] })); // fuel tanks
+    wheels(b, [-1.2, 2.75], W / 2 - 0.15, 0.5, 0.45);
+  });
 }
 
 /** A mesh security fence from (x0, z0) to (x1, z1), `h` high: posts, rails and a top line. */

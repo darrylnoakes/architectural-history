@@ -106,7 +106,7 @@ export const brickFarm: BuildingDef = {
     for (const x of [-0.4, 2.7, -3.5]) m.box(x - 0.08, x + 0.08, 0, 2.2, -4.7, -4.54, P.palmLog);
     m.box(-3.9, 3.1, 2.2, 2.42, -8.1, -4.3, mix(P.reedMat, P.caneGreen, 0.3));
     m.box(-3.3, 2.5, 0, 0.6, -7.6, -7.0, block);
-    m.flat([[-3.2, 2.4, -7.5, -7.1]], 0.61, P.berseemGreen);
+    b.loose(() => m.flat([[-3.2, 2.4, -7.5, -7.1]], 0.61, P.berseemGreen));
     m.solid(-3.6, 2.8, -7.9, -7.0);
     const herd = b.variant === 0 ? 0 : Math.floor(trait(b, 'herd') * 3);
     if (herd !== 1) buffalo(b, m.p(-1.9, 0.05, -5.6), m.r(Math.PI + 0.1));
@@ -129,8 +129,8 @@ export const brickFarm: BuildingDef = {
     T.box(-0.98, 0.98, 0.78, 0.92, -2.0, 1.9);
     for (const e of [1, -1]) T.box(e * 0.95 - 0.04, e * 0.95 + 0.04, 0.92, 1.45, -2.0, 1.9);
     for (const z of [-1.96, 1.86]) T.box(-0.95, 0.95, 0.92, z > 0 ? 2.1 : 1.45, z - 0.04, z + 0.04);
-    Y.add(b, 0x26262a, m.p(5.0, 0.05, tz - 4.0));
-    T.add(b, P.reliefGreen, m.p(5.0, 0.05, tz - 4.0));
+    b.loose(() => Y.add(b, 0x26262a, m.p(5.0, 0.05, tz - 4.0)));
+    b.loose(() => T.add(b, P.reliefGreen, m.p(5.0, 0.05, tz - 4.0)));
     canePile(b, m.p(5.0, 1.0, tz - 4.05), 0, 1.85, 3.6, 1.45);
 
     // ---- the electric pump, and the hoses it feeds
@@ -143,7 +143,7 @@ export const brickFarm: BuildingDef = {
     const H = new Soup();
     for (let i = 0; i < 9; i++) { const x = m.s * (-6.1 + i * 1.04); H.box(x - 0.045, x + 0.045, 0.05, 0.13, 3.9, 16.3); }
     H.box(...m.lim(-6.4, 2.5), 0.05, 0.19, 3.75, 3.9);
-    H.add(b, 0x232325);
+    b.loose(() => H.add(b, 0x232325));
 
     // ---- the field at the foot of the wall
     crop(b, m, [-16.5, -7.2, 4.3, 16.5], maybe(b, 'left', 0.5) ? 'clover' : 'maize');

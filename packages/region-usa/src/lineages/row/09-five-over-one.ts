@@ -130,7 +130,9 @@ export const fiveOverOne: BuildingDef = {
     for (let k = 0; k < 4; k++) plant.push([dx0 + 7.0 + k * 1.5, TOP + 0.12, dz1 - 0.4, 1.0, 0.5, 0.5]);
     boxes(b, plant, P.cladGrey);
     for (let k = 0; k < 4; k++) b.blob(0.42, P.leaf, { at: [dx0 + 7.0 + k * 1.5, TOP + 0.85, dz1 - 0.4], detail: 0 });
-    b.box(2.2, 0.75, 0.9, P.cedar, { at: [dx0 + 3.0, TOP + 0.12, dz0 + 2.6] });
+    b.loose(() => {
+      b.box(2.2, 0.75, 0.9, P.cedar, { at: [dx0 + 3.0, TOP + 0.12, dz0 + 2.6] });
+    });
     const glass: number[] = [];
     for (const [a, c2] of [[[dx0, dz0], [dx1, dz0]], [[dx1, dz0], [dx1, dz1]]] as const) {
       quad(glass, [a[0], TOP + 0.12, a[1]], [c2[0], TOP + 0.12, c2[1]], [c2[0], TOP + 1.2, c2[1]], [a[0], TOP + 1.2, a[1]]);
@@ -159,15 +161,19 @@ export const fiveOverOne: BuildingDef = {
     // planters along the curb, and a bike rack
     for (const tx of [-9.0, 0.0, 9.0]) {
       b.box(2.4, 0.5, 0.8, P.cladGrey, { at: [tx, 0.08, 7.3] });
-      b.blob(0.55, P.hedge, { at: [tx - 0.5, 0.75, 7.3], stretch: [1.3, 0.8, 0.9], detail: 0 });
-      b.blob(0.5, tint(P.hedge, 0.05), { at: [tx + 0.6, 0.72, 7.3], stretch: [1.2, 0.8, 0.9], detail: 0 });
+      b.lasting(() => {
+        b.blob(0.55, P.hedge, { at: [tx - 0.5, 0.75, 7.3], stretch: [1.3, 0.8, 0.9], detail: 0 });
+        b.blob(0.5, tint(P.hedge, 0.05), { at: [tx + 0.6, 0.72, 7.3], stretch: [1.2, 0.8, 0.9], detail: 0 });
+      });
     }
     for (let k = 0; k < 4; k++) b.beam([-4.2 + k * 0.7, 0.08, 7.1], [-4.2 + k * 0.7, 0.85, 7.1], 0.05, 0.05, P.stainless);
     const caf = flip ? -9.0 : 9.0;
-    for (const k of [-1.6, 1.6]) {
-      b.cyl(0.35, 0.05, P.black, { at: [caf + k, 0.72, 7.0], segs: 8 });
-      b.cyl(0.04, 0.72, P.black, { at: [caf + k, 0.08, 7.0], segs: 5 });
-    }
+    b.loose(() => {
+      for (const k of [-1.6, 1.6]) {
+        b.cyl(0.35, 0.05, P.black, { at: [caf + k, 0.72, 7.0], segs: 8 });
+        b.cyl(0.04, 0.72, P.black, { at: [caf + k, 0.08, 7.0], segs: 5 });
+      }
+    });
     // the side street: the podium's garage entrance and its ventilation screens
     b.panel(5.0, 3.2, P.windowDark, { at: [-W / 2, 0.05, ZB + 3.5], facing: '-x', depth: 0.04 });
     const grille: Rect[] = [];

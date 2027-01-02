@@ -100,13 +100,17 @@ export const normanWatermill: BuildingDef = {
     b.group({ at: [3.6, 0, 2.2], rot: [0.25, 0.3, 0] }, () => {
       b.log(0.65, 0.28, P.gritstone, { axis: 'z', segs: 12 });
     });
-    for (let i = 0; i < 4; i++) b.blob(0.3, P.wattle, { at: [mx - 4.3 + i * 0.6, 0.3, fz + 0.8], stretch: [1, 1.3, 1] });
-    b.group({ at: [-7, 0, 5], rotY: 0.4 }, () => {
-      b.box(1.6, 0.12, 2.6, P.oak, { at: [0, 0.75, 0] });
-      b.sym((s) => b.box(0.08, 0.35, 2.6, P.oak, { at: [s * 0.8, 0.87, 0] }));
-      b.sym((s) => b.log(0.55, 0.12, P.oakDark, { at: [s * 0.9, 0, 0.1], segs: 10 }));
-      b.sym((s) => b.box(0.08, 0.08, 2.2, P.oak, { at: [s * 0.4, 0.7, 2.3] }));
-      for (let i = 0; i < 3; i++) b.blob(0.3, P.wattle, { at: [0, 1.15, -0.8 + i * 0.7], stretch: [1.2, 0.9, 1] });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.blob(0.3, P.wattle, { at: [mx - 4.3 + i * 0.6, 0.3, fz + 0.8], stretch: [1, 1.3, 1] });
+    });
+    b.loose(() => {
+      b.group({ at: [-7, 0, 5], rotY: 0.4 }, () => {
+        b.box(1.6, 0.12, 2.6, P.oak, { at: [0, 0.75, 0] });
+        b.sym((s) => b.box(0.08, 0.35, 2.6, P.oak, { at: [s * 0.8, 0.87, 0] }));
+        b.sym((s) => b.log(0.55, 0.12, P.oakDark, { at: [s * 0.9, 0, 0.1], segs: 10 }));
+        b.sym((s) => b.box(0.08, 0.08, 2.2, P.oak, { at: [s * 0.4, 0.7, 2.3] }));
+        for (let i = 0; i < 3; i++) b.blob(0.3, P.wattle, { at: [0, 1.15, -0.8 + i * 0.7], stretch: [1.2, 0.9, 1] });
+      });
     });
     for (let i = 0; i < 20; i++) b.cyl(0.05, 1.0, P.wattle, { at: [-17 + i * 1.79, 0, 9.5], segs: 4 });
     b.box(34, 0.5, 0.08, P.wattle, { at: [0, 0.4, 9.5] });

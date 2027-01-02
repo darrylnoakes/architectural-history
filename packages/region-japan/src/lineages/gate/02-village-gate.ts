@@ -75,7 +75,7 @@ export const villageGate: BuildingDef = {
     strip(b, [[-X, 9.5], [X, 9.5]], 1.85, WATER, P.water, { mat: 'glass' });
     const bank = mix(P.earth, P.turf, 0.45);
     b.sym((s) => sweep(b, [[s * 2.9, 4.2], [s * X, 4.2]], [[-1.95, 0], [-0.7, 1.35], [0.7, 1.35], [1.95, 0]], bank));
-    b.sym((s) => bambooHedge(b, s * 3.4, s * (X - 0.5), 4.2, 1.2));
+    b.lasting(() => { b.sym((s) => bambooHedge(b, s * 3.4, s * (X - 0.5), 4.2, 1.2)); });
     // the ends of the bank faced with stones beside the lane
     b.sym((s) => {
       for (let i = 0; i < 9; i++) b.blob(b.range(0.28, 0.42), P.ishigaki, { at: [s * (2.85 + (i % 3) * 0.08), 0.18 + Math.floor(i / 3) * 0.42, 4.2 + ((i % 3) - 1) * (1.05 - Math.floor(i / 3) * 0.3)], stretch: [0.7, 0.8, 1.2], detail: 0 });
@@ -138,8 +138,8 @@ export const villageGate: BuildingDef = {
       b.box(4.2, 0.14, 0.16, P.hinokiAged, { at: [0, 1.95, 1.5] });
       boardRoof(b, 4.0, 3.0, 0.85, [0, 2.1, 0]);
       // spears and a plank shield by the door
-      stakes(b, [0, 1, 2].map((i) => ({ p0: [2.15 + i * 0.12, 0, 1.75 - i * 0.2] as Vec3, p1: [2.05, 2.7, 1.5 - i * 0.2] as Vec3, r: 0.03 })), P.hinokiAged);
-      b.box(0.6, 1.3, 0.06, P.sugiBoard, { at: [-0.55, 0, 1.85], rot: [-0.2, 0, 0] });
+      b.loose(() => { stakes(b, [0, 1, 2].map((i) => ({ p0: [2.15 + i * 0.12, 0, 1.75 - i * 0.2] as Vec3, p1: [2.05, 2.7, 1.5 - i * 0.2] as Vec3, r: 0.03 })), P.hinokiAged); });
+      b.loose(() => { b.box(0.6, 1.3, 0.06, P.sugiBoard, { at: [-0.55, 0, 1.85], rot: [-0.2, 0, 0] }); });
     });
     b.group({ at: [9.8, 0, -11.6] }, () => {
       b.box(7.4, 2.3, 4.8, P.tsuchikabe);
@@ -152,7 +152,7 @@ export const villageGate: BuildingDef = {
       b.thatchRoof(7.4, 4.8, 3.1, P.kayaThatchOld, { at: [0, 2.3, 0], form: 'yosemune', thick: 0.6, overhang: 0.95 });
     });
     ground(b, -14.5, -5.0, -15.5, -9.5, P.soil, 0.06);
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) b.blob(0.26, j % 3 ? P.leaf : P.paddyGreen, { at: [-14 + j * 1.4, 0.2, -15 + i * 1.25], stretch: [1.4, 0.8, 1], detail: 0 });
+    b.lasting(() => { for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) b.blob(0.26, j % 3 ? P.leaf : P.paddyGreen, { at: [-14 + j * 1.4, 0.2, -15 + i * 1.25], stretch: [1.4, 0.8, 1], detail: 0 }); });
     b.tree(8.5, { at: [15.0, 0, -3.0], kind: 'round', color: P.leafDark });
     b.tree(5, { at: [-15.4, 0, -4.6], kind: 'round', color: P.leafAutumn });
     b.light([-6.0, 0, -2.2], 2.2, 0xff9a50);

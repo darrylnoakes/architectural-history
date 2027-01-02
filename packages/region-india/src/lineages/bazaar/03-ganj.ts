@@ -10,9 +10,11 @@ const X = 15.2, ZB = -13, ZF = 11.4, H = 3.3;
 /** A bullock with a pack on either side. */
 function packBullock(b: Builder, x: number, z: number, r: number, load: number, lying = false): void {
   cow(b, [x, 0, z], r, { lying });
-  b.group({ at: [x, lying ? -0.5 : 0, z], rotY: r }, () => {
-    for (const s of [-1, 1]) b.blob(0.42, load, { at: [s * 0.4, 1.0, -0.15], stretch: [0.62, 0.8, 1.15], detail: 0, ...Q });
-    b.box(0.5, 0.08, 0.7, P.sindoor, { at: [0, 1.27, -0.15], ...Q });
+  b.loose(() => {
+    b.group({ at: [x, lying ? -0.5 : 0, z], rotY: r }, () => {
+      for (const s of [-1, 1]) b.blob(0.42, load, { at: [s * 0.4, 1.0, -0.15], stretch: [0.62, 0.8, 1.15], detail: 0, ...Q });
+      b.box(0.5, 0.08, 0.7, P.sindoor, { at: [0, 1.27, -0.15], ...Q });
+    });
   });
 }
 
@@ -107,16 +109,18 @@ export const ganj: BuildingDef = {
     // ---- the open yard: the scale, heaps, carriers and their beasts
     const cx = -1.6, cz = 0.4;
     const top: [number, number, number] = [cx, 3.3, cz];
-    for (const a of [0.3, 2.4, 4.5]) b.beam([cx + Math.sin(a) * 1.5, 0, cz + Math.cos(a) * 1.5], top, 0.09, 0.09, P.oakSilver, Q);
-    b.beam([cx - 1.05, 2.42, cz], [cx + 1.05, 2.52, cz], 0.08, 0.08, P.oakDark, Q);
-    b.beam([cx, 2.47, cz], top, 0.04, 0.04, P.oakDark, Q);
-    for (const s of [-1, 1]) {
-      const y = 0.75 + s * 0.05;
-      for (const [dx, dz] of [[-0.42, 0], [0.42, 0], [0, 0.42]]) b.beam([cx + s + dx, y, cz + dz], [cx + s, 2.45, cz], 0.02, 0.02, P.oakDark, Q);
-      b.cyl(0.46, 0.06, P.wattle, { at: [cx + s, y, cz], segs: 9, ...Q });
-      if (s < 0) sack(b, [cx + s, y + 0.05, cz], P.jurakuWall, 0.4, true);
-      else b.box(0.4, 0.34, 0.4, P.ghatStone, { at: [cx + s, y + 0.06, cz], ...Q });
-    }
+    b.loose(() => {
+      for (const a of [0.3, 2.4, 4.5]) b.beam([cx + Math.sin(a) * 1.5, 0, cz + Math.cos(a) * 1.5], top, 0.09, 0.09, P.oakSilver, Q);
+      b.beam([cx - 1.05, 2.42, cz], [cx + 1.05, 2.52, cz], 0.08, 0.08, P.oakDark, Q);
+      b.beam([cx, 2.47, cz], top, 0.04, 0.04, P.oakDark, Q);
+      for (const s of [-1, 1]) {
+        const y = 0.75 + s * 0.05;
+        for (const [dx, dz] of [[-0.42, 0], [0.42, 0], [0, 0.42]]) b.beam([cx + s + dx, y, cz + dz], [cx + s, 2.45, cz], 0.02, 0.02, P.oakDark, Q);
+        b.cyl(0.46, 0.06, P.wattle, { at: [cx + s, y, cz], segs: 9, ...Q });
+        if (s < 0) sack(b, [cx + s, y + 0.05, cz], P.jurakuWall, 0.4, true);
+        else b.box(0.4, 0.34, 0.4, P.ghatStone, { at: [cx + s, y + 0.06, cz], ...Q });
+      }
+    });
     heap(b, [-5.8, 0.03, -3.6], 1.7, P.wheatRipe, 0.6);
     heap(b, [-2.2, 0.03, -5.2], 1.3, tint(P.wheatRipe, 0.07), 0.6);
     heap(b, [2.4, 0.03, 2.2], 1.0, P.white, 0.75);
@@ -132,20 +136,24 @@ export const ganj: BuildingDef = {
     // ---- the controller's platform, a carpet, a cloth on poles
     battered(b, 4.4, 0.8, 3.4, 0.12, wall, [5.4, 0, -5.2]);
     boxes(b, [[4.7, 6.1, 0, 0.4, -3.5, -3.0]], P.ghatStone);
-    floors(b, [[3.7, 7.1, -6.5, -4.0]], 0.82, mix(P.sindoor, P.black, 0.15));
-    floors(b, [[4.0, 6.8, -6.2, -4.3]], 0.835, P.norenIndigo);
+    b.loose(() => {
+      floors(b, [[3.7, 7.1, -6.5, -4.0]], 0.82, mix(P.sindoor, P.black, 0.15));
+      floors(b, [[4.0, 6.8, -6.2, -4.3]], 0.835, P.norenIndigo);
+    });
     awning(b, 3.5, 7.3, -6.7, 3.2, -3.8, 2.95, P.cream, { stripe: P.sindoor, posts: 0.8, sag: 0.05, valance: 0.3 });
-    for (const x of [3.56, 7.24]) b.cyl(0.05, 2.4, P.oakSilver, { at: [x, 0.8, -6.66], segs: 4, ...Q });
+    b.loose(() => {
+      for (const x of [3.56, 7.24]) b.cyl(0.05, 2.4, P.oakSilver, { at: [x, 0.8, -6.66], segs: 4, ...Q });
+    });
     person(b, [5.4, 0.84, -5.5], P.white, { sit: true, head: P.glazeTileGreen });
     person(b, [6.4, 0.84, -4.9], P.cream, { sit: true, head: P.white });
-    b.box(0.6, 0.25, 0.4, P.oak, { at: [6.0, 0.84, -4.4], ...Q });
+    b.loose(() => b.box(0.6, 0.25, 0.4, P.oak, { at: [6.0, 0.84, -4.4], ...Q }));
 
     neem(b, 8, [8.2, 0, -1.6], { seed: 4 });
 
     // ---- outside on the road: a cook, a sweetmeat tray, a man asleep on his sacks, a loaded beast going in
     awning(b, -13.6, -10.2, ZF + 0.62, 2.6, 13.8, 2.1, P.jurakuWall, { stripe: P.sindoor, posts: 0, valance: 0.15 });
     battered(b, 3.2, 0.45, 1.0, 0.08, P.mudWall, [-11.9, 0, 12.6]);
-    b.cone(0.42, 0.3, P.iron, { at: [-12.6, 0.75, 12.6], rot: [Math.PI, 0, 0], segs: 8, ...Q });
+    b.loose(() => b.cone(0.42, 0.3, P.iron, { at: [-12.6, 0.75, 12.6], rot: [Math.PI, 0, 0], segs: 8, ...Q }));
     for (let i = 0; i < 3; i++) heap(b, [-11.9 + i * 0.55, 0.45, 12.7], 0.24, [P.cream, P.saffron, P.marigold][i], 0.8);
     person(b, [-10.4, 0, 12.6], P.white, { sit: true, head: P.saffron });
     person(b, [-11.6, 0, 13.6], P.norenIndigo, { head: P.white });
@@ -156,7 +164,7 @@ export const ganj: BuildingDef = {
 
     // torches at the gate, a lamp by the controller
     for (const s of [-1, 1]) {
-      b.beam([s * 2.34, 2.7, GZ + 0.05], [s * 2.3, 3.2, GZ + 0.35], 0.07, 0.07, P.oakDark, Q);
+      b.loose(() => b.beam([s * 2.34, 2.7, GZ + 0.05], [s * 2.3, 3.2, GZ + 0.35], 0.07, 0.07, P.oakDark, Q));
       flame(b, [s * 2.3, 3.18, GZ + 0.36], 3.6);
     }
     flame(b, [4.2, 0.84, -4.6], 2.6, 0.84);

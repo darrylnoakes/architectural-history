@@ -84,7 +84,7 @@ export const dovecoteFarm: BuildingDef = {
       m.box(-7.4, -5.2, 0, 0.35, -9.1, -8.5, wall);
       for (let i = 0; i < 2; i++) jar(b, m.p(-6.7 + i * 0.7, 0.35, -8.8), 0.22, i % 2 ? P.mudBrickPale : P.terracotta, 1.35);
       m.box(-14.6, -13.8, 0, 0.62, -0.4, 4.4, tint(mud, 0.02));
-      m.flat([[-14.5, -13.95, -0.3, 4.3]], 0.63, P.berseemGreen);
+      b.loose(() => m.flat([[-14.5, -13.95, -0.3, 4.3]], 0.63, P.berseemGreen));
       if (!b.since(1300)) donkey(b, m.p(-12.7, 0, 1.4), m.r(-Math.PI / 2 + 0.2), { color: trait(b, 'ass') < 0.5 ? 0x8c857c : 0x6f6257 });
       round(b, m, -1.6, 0.04, 1.6, 2.5, mix(P.wheatStubble, P.desertSand, 0.35), 12);
       heap(b, m.p(-1.3, 0.04, 1.3), 0.95, 0.75, P.wheatStubble, 7);
@@ -101,7 +101,7 @@ export const dovecoteFarm: BuildingDef = {
         b.cyl(0.07, 1.3, P.palmLog, { at: m.p(x, 0.36, z), segs: 5, ...Q });
         // the lever and its basket of pulp
         b.beam(m.p(0.2, 1.3, -13.3), m.p(4.9, 0.85, -12.9), 0.24, 0.24, P.palmLog, Q);
-        b.cyl(0.5, 0.75, P.reedMat, { at: m.p(1.7, 0.25, -13.2), segs: 8, ...Q });
+        b.loose(() => b.cyl(0.5, 0.75, P.reedMat, { at: m.p(1.7, 0.25, -13.2), segs: 8, ...Q }));
         m.box(1.0, 2.4, 0, 0.25, -13.9, -12.5, P.basaltBlack);
         b.box(0.5, 0.45, 0.5, tint(P.basaltBlack, 0.12), { at: m.p(4.7, 0.1, -12.9), ...Q });
       } else {

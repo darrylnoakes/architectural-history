@@ -177,7 +177,9 @@ export const marketHall: BuildingDef = {
         if (Math.abs(x) < 2 && z > 4) continue; // the aisle from the front door
         b.box(1.0, 0.9, 2.6, P.white, { at: [x, 0.72, z] });
         b.box(1.15, 0.05, 2.7, P.marble, { at: [x, 1.62, z] });
-        for (const dz of [-0.6, 0.6]) b.blob(0.22, b.pick(kinds), { at: [x, 1.75, z + dz], stretch: [1, 0.5, 1.4], detail: 0 });
+        b.loose(() => {
+          for (const dz of [-0.6, 0.6]) b.blob(0.22, b.pick(kinds), { at: [x, 1.75, z + dz], stretch: [1, 0.5, 1.4], detail: 0 });
+        });
         b.box(1.0, 1.2, 0.05, b.pick([P.white, P.cream]), { at: [x + (x > 0 ? 0.55 : -0.55), 1.62, z], rotY: Math.PI / 2 }); // the stand's sign board
       }
     }

@@ -139,14 +139,16 @@ export const pachinko: BuildingDef = {
     stander(b, [14.3, 0.05, -6.9], P.norenIndigo);
 
     // ---- opening-day wreaths on stands, banners along the road, machines for drinks, cars
-    for (let i = 0; i < 4; i++) {
-      const x = i < 2 ? -6.2 + i * 1.5 : 1.7 + i * 1.5;
-      b.beam([x - 0.4, 0.05, ZF + 3.0], [x, 1.3, ZF + 2.7], 0.06, 0.06, P.bamboo);
-      b.beam([x + 0.4, 0.05, ZF + 3.0], [x, 1.3, ZF + 2.7], 0.06, 0.06, P.bamboo);
-      b.cyl(0.62, 0.1, [P.cladRed, P.cladYellow][i % 2], { at: [x, 1.75, ZF + 2.7], rot: [Math.PI / 2, 0, 0], segs: 12, ...J });
-      b.cyl(0.4, 0.14, P.white, { at: [x, 1.75, ZF + 2.7], rot: [Math.PI / 2, 0, 0], segs: 10, ...J });
-      b.cyl(0.2, 0.18, [P.cladYellow, P.cladRed][i % 2], { at: [x, 1.75, ZF + 2.7], rot: [Math.PI / 2, 0, 0], segs: 8, ...J });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) {
+        const x = i < 2 ? -6.2 + i * 1.5 : 1.7 + i * 1.5;
+        b.beam([x - 0.4, 0.05, ZF + 3.0], [x, 1.3, ZF + 2.7], 0.06, 0.06, P.bamboo);
+        b.beam([x + 0.4, 0.05, ZF + 3.0], [x, 1.3, ZF + 2.7], 0.06, 0.06, P.bamboo);
+        b.cyl(0.62, 0.1, [P.cladRed, P.cladYellow][i % 2], { at: [x, 1.75, ZF + 2.7], rot: [Math.PI / 2, 0, 0], segs: 12, ...J });
+        b.cyl(0.4, 0.14, P.white, { at: [x, 1.75, ZF + 2.7], rot: [Math.PI / 2, 0, 0], segs: 10, ...J });
+        b.cyl(0.2, 0.18, [P.cladYellow, P.cladRed][i % 2], { at: [x, 1.75, ZF + 2.7], rot: [Math.PI / 2, 0, 0], segs: 8, ...J });
+      }
+    });
     [P.cladRed, P.cladYellow, P.glazeGreen, P.cladRed, P.shinkansenBlue].forEach((c, i) => nobori(b, [-13.8 + i * 3.4, 0.05, 15.0], 3.0, c, { w: 0.6, pole: P.steel }));
     vendingMachine(b, P.vendingRed, [8.4, 0.05, ZF + 0.75], 0);
     vendingMachine(b, P.shinkansenBlue, [9.6, 0.05, ZF + 0.75], 0);

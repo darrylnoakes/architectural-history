@@ -91,7 +91,7 @@ export const hasmoneanHouse: BuildingDef = {
     for (let j = 0; j < 2; j++) for (let i = 0; i < 7; i++) b.panel(1.6, 0.5, tint(pl, 0.03), { at: [-5.4 + i * 1.8 + (j ? 0.45 : -0.1), 2.85 + j * 0.62, zb], depth: 0.08 });
     slab(b, rect(-hx, hx, zb, zb + 0.22), 4.15, 0.18, pale);
     slab(b, rect(-hx, hx, zb, zb + 0.65), 0.14, 0.42, pl);
-    b.box(1.5, 0.08, 0.8, P.nariChalk, { at: [0, 0.8, -13], jitter: false }); b.box(0.3, 0.68, 0.3, P.nariChalk, { at: [0, 0.14, -13], jitter: false });
+    b.loose(() => { b.box(1.5, 0.08, 0.8, P.nariChalk, { at: [0, 0.8, -13], jitter: false }); b.box(0.3, 0.68, 0.3, P.nariChalk, { at: [0, 0.14, -13], jitter: false }); });
     oilLamp(b, [0.3, 0.88, -13], 3); oilLamp(b, [-3.4, 0.56, zb + 0.3], 2.4);
     // the bath-tub room, east: a plastered tub, a basin, jars of water
     slab(b, rect(7.0, 7.9, zb + 0.4, zb + 2.0), 0.1, 0.62, pl); slab(b, rect(7.15, 7.75, zb + 0.55, zb + 1.85), 0.72, 0.02, P.cisternPlaster);

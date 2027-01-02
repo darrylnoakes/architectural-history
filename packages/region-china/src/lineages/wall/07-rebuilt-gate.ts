@@ -77,8 +77,10 @@ export const rebuiltGate: BuildingDef = {
       b.light([x, 0, PARK.prom + 1.4], 3, 0xfff0d8);
     }
     for (const x of [-11, 11]) {
-      b.box(1.8, 0.45, 0.5, P.tungOilWood, { at: [x, 0, PARK.prom - 1.6] });
-      b.box(1.8, 0.45, 0.08, P.tungOilWood, { at: [x, 0.45, PARK.prom - 1.85] });
+      b.loose(() => {
+        b.box(1.8, 0.45, 0.5, P.tungOilWood, { at: [x, 0, PARK.prom - 1.6] });
+        b.box(1.8, 0.45, 0.08, P.tungOilWood, { at: [x, 0.45, PARK.prom - 1.85] });
+      });
     }
     for (const [x, z, h] of [[-17, 7.2, 6], [-8.5, 6.8, 5], [8.6, 7.0, 5.5], [17.2, 7.4, 6]]) b.tree(h, { kind: 'round', at: [x, 0, z] });
     // floodlights at the foot of the wall

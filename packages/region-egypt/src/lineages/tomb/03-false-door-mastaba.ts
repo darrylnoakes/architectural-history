@@ -35,62 +35,66 @@ export const falseDoorMastaba: BuildingDef = {
 
     // ---- the body: brick skin and filling. The north part lifts off
     const z1 = FRONT - SKIN;
-    const S = new Bag();
-    softBlock(S, [X0, XC, BACK, z1], 0, H, [BT, 0, BT, BT]);
-    S.put(b, mud);
-    if (!cut) {
-      const N = new Bag();
-      softBlock(N, [XC, X1, BACK, z1], 0, H, [0, BT, BT, BT]);
-      N.put(b, mud, { jitter: false });
-      // the filling, out of sight until the walls have worn down to a ruin
-      const Fi = new Bag();
-      heap(Fi, 13.5, 12.6, 2.6, [-6.6, 0, 0.6], 0, 4); heap(Fi, 10.5, 12.4, 2.1, [4.4, 0.1, 0.6], 0, 5);
-      Fi.put(b, P.desertGravel, { jitter: false });
-    } else {
-      // the section: a wall of brick on either side, gravel between
-      const e = turned(Math.PI / 2, XC + 0.02, 0), G = new Bag(), K = new Bag();
-      // along the section local x runs towards -z
-      const l = -z1, r = -BACK;
-      const lean = (x: number, y: number) => (x < 0 ? x + BT * y : x - BT * y);
-      const strip = (T: Bag, a: number, c: number, y0: number, y1: number) => T.quad(e(lean(a, y0), y0, 0), e(lean(c, y0), y0, 0), e(lean(c, y1), y1, 0), e(lean(a, y1), y1, 0));
-      strip(K, l, l + 1.6, 0, H - 0.3); strip(K, r - 1.6, r, 0, H - 0.3);
-      strip(G, l + 1.6, r - 1.6, 0, H - 0.62);
-      K.quad(e(l + 1.6 + BT * 3.38, H - 0.62, 0), e(r - 1.6 - BT * 3.38, H - 0.62, 0), e(r - 1.6 - BT * 3.7, H - 0.3, 0), e(l + 1.6 + BT * 3.7, H - 0.3, 0));
-      K.put(b, brick);
-      G.put(b, P.desertGravel);
-      // its outline on the ground
-      boxes(b, [[(XC + X1) / 2, 0, z1 - 0.8, X1 - XC, 0.45, 1.6], [(XC + X1) / 2, 0, BACK + 0.8, X1 - XC, 0.45, 1.6], [X1 - 0.8, 0, (PZ + 1.0 + z1 - 1.6) / 2, 1.6, 0.45, z1 - 1.6 - PZ - 1.0], [X1 - 0.8, 0, (BACK + 1.6 + PZ - 1.0) / 2, 1.6, 0.45, PZ - 1.0 - BACK - 1.6]], brick);
-    }
+    b.solid(() => {
+      const S = new Bag();
+      softBlock(S, [X0, XC, BACK, z1], 0, H, [BT, 0, BT, BT]);
+      S.put(b, mud);
+      if (!cut) {
+        const N = new Bag();
+        softBlock(N, [XC, X1, BACK, z1], 0, H, [0, BT, BT, BT]);
+        N.put(b, mud, { jitter: false });
+        // the filling, out of sight until the walls have worn down to a ruin
+        const Fi = new Bag();
+        heap(Fi, 13.5, 12.6, 2.6, [-6.6, 0, 0.6], 0, 4); heap(Fi, 10.5, 12.4, 2.1, [4.4, 0.1, 0.6], 0, 5);
+        Fi.put(b, P.desertGravel, { jitter: false });
+      } else {
+        // the section: a wall of brick on either side, gravel between
+        const e = turned(Math.PI / 2, XC + 0.02, 0), G = new Bag(), K = new Bag();
+        // along the section local x runs towards -z
+        const l = -z1, r = -BACK;
+        const lean = (x: number, y: number) => (x < 0 ? x + BT * y : x - BT * y);
+        const strip = (T: Bag, a: number, c: number, y0: number, y1: number) => T.quad(e(lean(a, y0), y0, 0), e(lean(c, y0), y0, 0), e(lean(c, y1), y1, 0), e(lean(a, y1), y1, 0));
+        strip(K, l, l + 1.6, 0, H - 0.3); strip(K, r - 1.6, r, 0, H - 0.3);
+        strip(G, l + 1.6, r - 1.6, 0, H - 0.62);
+        K.quad(e(l + 1.6 + BT * 3.38, H - 0.62, 0), e(r - 1.6 - BT * 3.38, H - 0.62, 0), e(r - 1.6 - BT * 3.7, H - 0.3, 0), e(l + 1.6 + BT * 3.7, H - 0.3, 0));
+        K.put(b, brick);
+        G.put(b, P.desertGravel);
+        // its outline on the ground
+        boxes(b, [[(XC + X1) / 2, 0, z1 - 0.8, X1 - XC, 0.45, 1.6], [(XC + X1) / 2, 0, BACK + 0.8, X1 - XC, 0.45, 1.6], [X1 - 0.8, 0, (PZ + 1.0 + z1 - 1.6) / 2, 1.6, 0.45, z1 - 1.6 - PZ - 1.0], [X1 - 0.8, 0, (BACK + 1.6 + PZ - 1.0) / 2, 1.6, 0.45, PZ - 1.0 - BACK - 1.6]], brick);
+      }
 
-    // ---- the east face: a leaf of brick with the niches in it, limewashed
-    const niches: Hole[] = [-11.6, -9.5, -7.6, -5.2, -2.8, -0.9, 1.0, 2.9, 4.8, 6.7, 8.6].map((x) => (x === -5.2 ? { x0: x - 0.95, x1: x + 0.95, y0: 0, y1: 3.0 } : { x0: x - 0.32, x1: x + 0.32, y0: 0.35, y1: 2.75 }));
-    const F = new Bag(), R = new Bag(), Bk = new Bag();
-    const f = turned(0, 0, FRONT);
-    faceHoles(F, R, Bk, f, X0 + 0.45, X1 - 0.45, H - 0.3, BT * 0.55, niches, SKIN - 0.02);
-    {
-      const x0 = X0 + 0.45, x1 = X1 - 0.45, y = H - 0.3, z = FRONT - BT * 0.55 * y, w = z1 - BT * y - 0.1;
-      F.quad([x0, y, z], [x1, y, z], [x1, y, w], [x0, y, w]);
-      F.quad([x1, 0, FRONT], [x1, 0, z1 - 0.4], [x1, y, w], [x1, y, z]);
-      F.quad([x0, 0, z1 - 0.4], [x0, 0, FRONT], [x0, y, z], [x0, y, w]);
-    }
-    F.put(b, wash);
-    R.put(b, tint(wash, -0.08));
-    Bk.put(b, tint(P.reliefRed, 0.12));
+      // ---- the east face: a leaf of brick with the niches in it, limewashed
+      const niches: Hole[] = [-11.6, -9.5, -7.6, -5.2, -2.8, -0.9, 1.0, 2.9, 4.8, 6.7, 8.6].map((x) => (x === -5.2 ? { x0: x - 0.95, x1: x + 0.95, y0: 0, y1: 3.0 } : { x0: x - 0.32, x1: x + 0.32, y0: 0.35, y1: 2.75 }));
+      const F = new Bag(), R = new Bag(), Bk = new Bag();
+      const f = turned(0, 0, FRONT);
+      faceHoles(F, R, Bk, f, X0 + 0.45, X1 - 0.45, H - 0.3, BT * 0.55, niches, SKIN - 0.02);
+      {
+        const x0 = X0 + 0.45, x1 = X1 - 0.45, y = H - 0.3, z = FRONT - BT * 0.55 * y, w = z1 - BT * y - 0.1;
+        F.quad([x0, y, z], [x1, y, z], [x1, y, w], [x0, y, w]);
+        F.quad([x1, 0, FRONT], [x1, 0, z1 - 0.4], [x1, y, w], [x1, y, z]);
+        F.quad([x0, 0, z1 - 0.4], [x0, 0, FRONT], [x0, y, z], [x0, y, w]);
+      }
+      F.put(b, wash);
+      R.put(b, tint(wash, -0.08));
+      Bk.put(b, tint(P.reliefRed, 0.12));
+    });
 
     // ---- the false door: frames within frames round one narrow slot
     const st = P.thebanLimestone, dx = -5.2;
     const zf = z1 + 0.02;
-    boxes(b, [[dx, 0, zf + 0.08, 1.9, 2.98, 0.16]], st);
-    boxes(b, [[dx - 0.76, 0, zf + 0.26, 0.34, 2.5, 0.22], [dx + 0.76, 0, zf + 0.26, 0.34, 2.5, 0.22], [dx, 2.5, zf + 0.26, 1.86, 0.3, 0.22]], tint(st, 0.03));
-    boxes(b, [[dx - 0.42, 0, zf + 0.2, 0.26, 1.55, 0.12], [dx + 0.42, 0, zf + 0.2, 0.26, 1.55, 0.12], [dx, 1.35, zf + 0.2, 1.1, 0.2, 0.12], [dx, 1.72, zf + 0.2, 0.62, 0.66, 0.1]], tint(st, -0.02));
-    b.log(0.07, 0.56, P.reliefRed, { at: [dx, 1.18, zf + 0.2], segs: 7 });
-    b.box(0.3, 1.2, 0.03, tint(st, -0.4), { at: [dx, 0, zf + 0.17] });
-    const Mk = new Bag();
-    for (const s of [-0.76, 0.76]) for (let i = 0; i < 9; i++) Mk.box([dx + s, 0.3 + i * 0.23, zf + 0.375, i % 3 ? 0.12 : 0.18, 0.09, 0.02]);
-    for (let i = 0; i < 6; i++) Mk.box([dx - 0.7 + i * 0.28, 2.6, zf + 0.375, 0.13, 0.12, 0.02]);
-    Mk.box([dx + 0.05, 1.82, zf + 0.255, 0.34, 0.06, 0.02]); // the table of loaves on the panel
-    for (let i = 0; i < 4; i++) Mk.box([dx - 0.07 + i * 0.08, 1.88, zf + 0.255, 0.05, 0.22, 0.02]);
-    Mk.put(b, P.reliefRed);
+    b.solid(() => {
+      boxes(b, [[dx, 0, zf + 0.08, 1.9, 2.98, 0.16]], st);
+      boxes(b, [[dx - 0.76, 0, zf + 0.26, 0.34, 2.5, 0.22], [dx + 0.76, 0, zf + 0.26, 0.34, 2.5, 0.22], [dx, 2.5, zf + 0.26, 1.86, 0.3, 0.22]], tint(st, 0.03));
+      boxes(b, [[dx - 0.42, 0, zf + 0.2, 0.26, 1.55, 0.12], [dx + 0.42, 0, zf + 0.2, 0.26, 1.55, 0.12], [dx, 1.35, zf + 0.2, 1.1, 0.2, 0.12], [dx, 1.72, zf + 0.2, 0.62, 0.66, 0.1]], tint(st, -0.02));
+      b.log(0.07, 0.56, P.reliefRed, { at: [dx, 1.18, zf + 0.2], segs: 7 });
+      b.box(0.3, 1.2, 0.03, tint(st, -0.4), { at: [dx, 0, zf + 0.17] });
+      const Mk = new Bag();
+      for (const s of [-0.76, 0.76]) for (let i = 0; i < 9; i++) Mk.box([dx + s, 0.3 + i * 0.23, zf + 0.375, i % 3 ? 0.12 : 0.18, 0.09, 0.02]);
+      for (let i = 0; i < 6; i++) Mk.box([dx - 0.7 + i * 0.28, 2.6, zf + 0.375, 0.13, 0.12, 0.02]);
+      Mk.box([dx + 0.05, 1.82, zf + 0.255, 0.34, 0.06, 0.02]); // the table of loaves on the panel
+      for (let i = 0; i < 4; i++) Mk.box([dx - 0.07 + i * 0.08, 1.88, zf + 0.255, 0.05, 0.22, 0.02]);
+      Mk.put(b, P.reliefRed);
+    });
 
     // ---- the narrow court: outer wall, floor, offering slab, jars
     boxes(b, [[-2.6, 0, 11.9, 22.4, 1.6, 0.55], [X0 - 0.05, 0, 10.1, 0.55, 1.6, 3.9], [X1 - 0.1, 0, 11.0, 0.55, 1.6, 2.35]], mud);
@@ -100,7 +104,7 @@ export const falseDoorMastaba: BuildingDef = {
     b.box(0.3, 0.02, 0.3, P.nileWater, { at: [dx + 0.42, 0.281, 9.2], jitter: false });
     const J = new Bag();
     for (const [x, z] of [[-6.5, 8.75], [-6.8, 9.15], [-3.9, 8.7], [-3.6, 9.05], [-3.95, 9.3], [2.1, 11.2], [2.5, 11.35], [2.9, 11.2]]) jar(J, 0.17, 0.55, [x, 0.06, z]);
-    J.put(b, P.terracotta);
+    b.loose(() => J.put(b, P.terracotta));
     oilLamp(b, [dx, 0.33, 9.45], 3.2);
 
     // ---- the passage and the burial room under the north end
@@ -130,11 +134,13 @@ export const falseDoorMastaba: BuildingDef = {
         V.quad(p(i, rh, k1), p(i, rh - 0.25, k1), p(i + 1, rh - 0.25, k1), p(i + 1, rh, k1));
       }
       V.put(b, brick);
-      b.box(2.1, 0.75, 0.8, P.cedarMast, { at: [mx + 0.4, FLOOR + 0.05, PZ] });
-      b.box(2.2, 0.12, 0.9, tint(P.cedarMast, 0.05), { at: [mx + 0.4, FLOOR + 0.8, PZ] });
+      b.loose(() => {
+        b.box(2.1, 0.75, 0.8, P.cedarMast, { at: [mx + 0.4, FLOOR + 0.05, PZ] });
+        b.box(2.2, 0.12, 0.9, tint(P.cedarMast, 0.05), { at: [mx + 0.4, FLOOR + 0.8, PZ] });
+      });
       const j = new Bag();
       for (const [x, z] of [[4.8, 0.95], [4.4, 1.05], [4.9, -0.9]]) jar(j, 0.16, 0.5, [x, FLOOR + 0.05, PZ + z]);
-      j.put(b, P.terracotta);
+      b.loose(() => j.put(b, P.terracotta));
     }
 
     // ---- the family behind: two small mastabas with two niches each, and brick-vaulted graves of the household
@@ -156,7 +162,7 @@ export const falseDoorMastaba: BuildingDef = {
     for (const [x, z] of [[12.6, -9.4], [14.2, -9.6], [13.4, -14.2]]) b.brickVault(1.1, 2.4, 0.55, tint(brick, 0.04), { at: [x, 0, z], walls: 0.3, front: 'wall', profile: 'round', low: true });
     const heapOf: Bx[] = [];
     for (let i = 0; i < 9; i++) heapOf.push([-14.6 + (i % 3) * 0.42, Math.floor(i / 6) * 0.12, -9.4 - (Math.floor(i / 3) % 2) * 0.3, 0.36, 0.12, 0.18]);
-    boxes(b, heapOf, brick);
+    b.loose(() => boxes(b, heapOf, brick));
 
     b.collider(X1 - X0, FRONT - BACK, { at: [(X0 + X1) / 2, 0, (FRONT + BACK) / 2] });
     b.collider(22.4, 0.55, { at: [-2.6, 0, 11.9] });

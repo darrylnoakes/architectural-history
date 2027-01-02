@@ -166,38 +166,44 @@ export function people(b: Builder, list: readonly V[], colors: readonly number[]
 
 /** A person's bundles, set down. */
 export function bundles(b: Builder, list: readonly V[]): void {
-  const c = [P.whitewashAged, P.saffron, P.distemperPink, P.tarpBlue];
-  list.forEach(([x, y, z], i) => b.blob(0.32, c[i % 4]!, { at: [x, y + 0.22, z], stretch: [1.2, 0.75, 1], detail: 0 }));
+  return b.loose(() => {
+    const c = [P.whitewashAged, P.saffron, P.distemperPink, P.tarpBlue];
+    list.forEach(([x, y, z], i) => b.blob(0.32, c[i % 4]!, { at: [x, y + 0.22, z], stretch: [1.2, 0.75, 1], detail: 0 }));
+  });
 }
 
 /** A small country horse facing local +Z, about 130 triangles less than the kit's tonga horse. */
 export function horse(b: Builder, at: Vec3, rotY: number, coat: number, o?: { saddle?: number }): void {
-  b.group({ at, rotY }, () => {
-    boxes(b, [
-      [0, 0.82, 0, 0.42, 0.52, 1.3],
-      [0.13, 0, 0.5, 0.11, 0.85, 0.13], [-0.13, 0, 0.5, 0.11, 0.85, 0.13],
-      [0.13, 0, -0.5, 0.11, 0.85, 0.13], [-0.13, 0, -0.5, 0.11, 0.85, 0.13],
-    ], coat, { under: true });
-    b.beam([0, 1.15, 0.52], [0, 1.72, 0.9], 0.2, 0.32, coat, { jitter: false });
-    b.beam([0, 1.72, 0.82], [0, 1.45, 1.26], 0.17, 0.21, coat, { jitter: false });
-    b.beam([0, 1.4, 0.45], [0, 1.88, 0.78], 0.07, 0.13, tint(P.oakDark, -0.05), { jitter: false });
-    b.beam([0, 1.25, -0.62], [0, 0.55, -0.8], 0.09, 0.09, P.oakDark, { jitter: false });
-    if (o?.saddle) b.box(0.5, 0.08, 0.55, o.saddle, { at: [0, 1.33, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      boxes(b, [
+        [0, 0.82, 0, 0.42, 0.52, 1.3],
+        [0.13, 0, 0.5, 0.11, 0.85, 0.13], [-0.13, 0, 0.5, 0.11, 0.85, 0.13],
+        [0.13, 0, -0.5, 0.11, 0.85, 0.13], [-0.13, 0, -0.5, 0.11, 0.85, 0.13],
+      ], coat, { under: true });
+      b.beam([0, 1.15, 0.52], [0, 1.72, 0.9], 0.2, 0.32, coat, { jitter: false });
+      b.beam([0, 1.72, 0.82], [0, 1.45, 1.26], 0.17, 0.21, coat, { jitter: false });
+      b.beam([0, 1.4, 0.45], [0, 1.88, 0.78], 0.07, 0.13, tint(P.oakDark, -0.05), { jitter: false });
+      b.beam([0, 1.25, -0.62], [0, 0.55, -0.8], 0.09, 0.09, P.oakDark, { jitter: false });
+      if (o?.saddle) b.box(0.5, 0.08, 0.55, o.saddle, { at: [0, 1.33, 0], jitter: false });
+    });
   });
 }
 
 /** An ekka: a light one-horse cart with a square platform under a small cloth roof, facing local +Z. */
 export function ekka(b: Builder, at: Vec3, rotY: number, o?: { horse?: boolean; cloth?: number; coat?: number }): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => {
-      b.lathe([[0.52, -0.04], [0.62, -0.04], [0.62, 0.04], [0.52, 0.04], [0.52, -0.04]], P.oakDark, { at: [s * 0.62, 0.62, -0.7], rot: [0, 0, Math.PI / 2], segs: 12, jitter: false });
-      for (const a of [0, 1, 2]) b.group({ at: [s * 0.62, 0.62, -0.7], rot: [(a * Math.PI) / 3, 0, 0] }, () => b.box(0.04, 1.08, 0.05, P.oakDark, { at: [0, -0.54, 0], jitter: false }));
-      b.beam([s * 0.42, 0.85, -0.2], [s * 0.36, 1.0, 1.9], 0.05, 0.06, P.oak, { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => {
+        b.lathe([[0.52, -0.04], [0.62, -0.04], [0.62, 0.04], [0.52, 0.04], [0.52, -0.04]], P.oakDark, { at: [s * 0.62, 0.62, -0.7], rot: [0, 0, Math.PI / 2], segs: 12, jitter: false });
+        for (const a of [0, 1, 2]) b.group({ at: [s * 0.62, 0.62, -0.7], rot: [(a * Math.PI) / 3, 0, 0] }, () => b.box(0.04, 1.08, 0.05, P.oakDark, { at: [0, -0.54, 0], jitter: false }));
+        b.beam([s * 0.42, 0.85, -0.2], [s * 0.36, 1.0, 1.9], 0.05, 0.06, P.oak, { jitter: false });
+      });
+      boxes(b, [[0, 0.86, -0.7, 1.15, 0.1, 1.05], [0, 0.96, -0.7, 1.05, 0.1, 0.95]], P.doorRed, { under: true });
+      boxes(b, [-1, 1].flatMap((s) => [-1.15, -0.25].map((z): Bx => [s * 0.5, 0.96, z, 0.05, 1.15, 0.05])), P.oak);
+      b.pyramid(1.25, 1.15, 0.4, o?.cloth ?? P.cream, { at: [0, 2.1, -0.7], overhang: 0.1, jitter: false });
+      if (o?.horse !== false) horse(b, [0, 0, 1.55], 0, o?.coat ?? 0x8a5a3c);
     });
-    boxes(b, [[0, 0.86, -0.7, 1.15, 0.1, 1.05], [0, 0.96, -0.7, 1.05, 0.1, 0.95]], P.doorRed, { under: true });
-    boxes(b, [-1, 1].flatMap((s) => [-1.15, -0.25].map((z): Bx => [s * 0.5, 0.96, z, 0.05, 1.15, 0.05])), P.oak);
-    b.pyramid(1.25, 1.15, 0.4, o?.cloth ?? P.cream, { at: [0, 2.1, -0.7], overhang: 0.1, jitter: false });
-    if (o?.horse !== false) horse(b, [0, 0, 1.55], 0, o?.coat ?? 0x8a5a3c);
   });
 }
 
@@ -231,86 +237,94 @@ function wheels(b: Builder, xs: readonly number[], r: number, gauge: number, seg
 
 /** A steam engine facing -X with its front buffer beam at x: a small side-tank engine, or with `tender` a main-line one 15 m long. */
 export function steamEngine(b: Builder, x: number, z: number, gauge: number, paint: number, tender = false): void {
-  const k = tender ? 1.28 : 1;
-  b.group({ at: [x, 0, z] }, () => {
-    const y = 0.95, r = 0.52 * k, L = tender ? 9.2 : 6.6;
-    b.box(L, 0.28, 1.9 * k, P.black, { at: [L / 2, y, 0] });
-    b.box(0.2, 0.42, 2.0 * k, P.doorRed, { at: [0.05, y - 0.06, 0] });
-    const by = y + (tender ? 0.6 : 0.3);
-    b.log(r + 0.03, 1.0, P.black, { at: [1.0, by, 0], segs: 10 });
-    b.log(r, L - 3.4, paint, { at: [1.5 + (L - 3.4) / 2, by + 0.03, 0], segs: 10 });
-    b.cyl(0.16 * k, 1.15, P.black, { at: [0.95, by + r * 2 - 0.05, 0], rTop: 0.22 * k, segs: 8 });
-    b.cyl(0.24 * k, 0.5, P.gold, { at: [2.7, by + r * 2 - 0.08, 0], rTop: 0.18 * k, segs: 8 });
-    if (!tender) boxes(b, [[2.9, y + 0.28, 0.75, 2.5, 0.95, 0.42], [2.9, y + 0.28, -0.75, 2.5, 0.95, 0.42]], paint);
-    // cab
-    const cx = L - 1.0, w = 1.95 * k;
-    boxes(b, [[cx - 0.75, y + 0.28, 0, 0.1, 2.0, w], [cx, y + 0.28, w / 2, 1.5, 1.05, 0.07], [cx, y + 0.28, -w / 2, 1.5, 1.05, 0.07], [cx + 0.7, y + 1.0, w / 2, 0.08, 1.3, 0.07], [cx + 0.7, y + 1.0, -w / 2, 0.08, 1.3, 0.07]], paint);
-    b.vault(w + 0.25, 1.9, P.black, { at: [cx, y + 2.28, 0], axis: 'x', squash: 0.2, segs: 6 });
-    b.panel(0.26, 0.26, P.windowLit, { at: [-0.05, y + 0.55, 0], facing: '-x', shape: 'circle', depth: 0.04 });
-    if (tender) {
-      wheels(b, [1.1, 2.3], 0.42, gauge, 6);
-      wheels(b, [3.8, 5.6, 7.4], 0.78, gauge, 10);
-      b.box(5.0, 0.28, 2.0, P.black, { at: [11.9, y, 0] });
-      b.box(4.8, 1.35, 2.6, paint, { at: [11.9, y + 0.28, 0] });
-      b.hip(3.0, 2.0, 0.5, 0x1b1b1d, { at: [11.4, y + 1.63, 0] });
-      wheels(b, [10.3, 11.9, 13.5], 0.45, gauge, 6);
-    } else {
-      wheels(b, [2.2, 3.9], 0.55, gauge, 11);
-      wheels(b, [0.9, 5.8], 0.38, gauge, 8);
-    }
+  return b.loose(() => {
+    const k = tender ? 1.28 : 1;
+    b.group({ at: [x, 0, z] }, () => {
+      const y = 0.95, r = 0.52 * k, L = tender ? 9.2 : 6.6;
+      b.box(L, 0.28, 1.9 * k, P.black, { at: [L / 2, y, 0] });
+      b.box(0.2, 0.42, 2.0 * k, P.doorRed, { at: [0.05, y - 0.06, 0] });
+      const by = y + (tender ? 0.6 : 0.3);
+      b.log(r + 0.03, 1.0, P.black, { at: [1.0, by, 0], segs: 10 });
+      b.log(r, L - 3.4, paint, { at: [1.5 + (L - 3.4) / 2, by + 0.03, 0], segs: 10 });
+      b.cyl(0.16 * k, 1.15, P.black, { at: [0.95, by + r * 2 - 0.05, 0], rTop: 0.22 * k, segs: 8 });
+      b.cyl(0.24 * k, 0.5, P.gold, { at: [2.7, by + r * 2 - 0.08, 0], rTop: 0.18 * k, segs: 8 });
+      if (!tender) boxes(b, [[2.9, y + 0.28, 0.75, 2.5, 0.95, 0.42], [2.9, y + 0.28, -0.75, 2.5, 0.95, 0.42]], paint);
+      // cab
+      const cx = L - 1.0, w = 1.95 * k;
+      boxes(b, [[cx - 0.75, y + 0.28, 0, 0.1, 2.0, w], [cx, y + 0.28, w / 2, 1.5, 1.05, 0.07], [cx, y + 0.28, -w / 2, 1.5, 1.05, 0.07], [cx + 0.7, y + 1.0, w / 2, 0.08, 1.3, 0.07], [cx + 0.7, y + 1.0, -w / 2, 0.08, 1.3, 0.07]], paint);
+      b.vault(w + 0.25, 1.9, P.black, { at: [cx, y + 2.28, 0], axis: 'x', squash: 0.2, segs: 6 });
+      b.panel(0.26, 0.26, P.windowLit, { at: [-0.05, y + 0.55, 0], facing: '-x', shape: 'circle', depth: 0.04 });
+      if (tender) {
+        wheels(b, [1.1, 2.3], 0.42, gauge, 6);
+        wheels(b, [3.8, 5.6, 7.4], 0.78, gauge, 10);
+        b.box(5.0, 0.28, 2.0, P.black, { at: [11.9, y, 0] });
+        b.box(4.8, 1.35, 2.6, paint, { at: [11.9, y + 0.28, 0] });
+        b.hip(3.0, 2.0, 0.5, 0x1b1b1d, { at: [11.4, y + 1.63, 0] });
+        wheels(b, [10.3, 11.9, 13.5], 0.45, gauge, 6);
+      } else {
+        wheels(b, [2.2, 3.9], 0.55, gauge, 11);
+        wheels(b, [0.9, 5.8], 0.38, gauge, 8);
+      }
+    });
   });
 }
 
 /** A passenger carriage L long centred at x, with shuttered windows and a pale roof. */
 export function carriage(b: Builder, x: number, z: number, L: number, gauge: number, body: number, o?: { band?: number; third?: boolean; roof?: number }): void {
-  const w = gauge > 1.3 ? 3.0 : 2.4, h = gauge > 1.3 ? 2.4 : 2.0;
-  b.group({ at: [x, 0, z] }, () => {
-    b.box(L, 0.25, w - 0.5, P.black, { at: [0, 0.9, 0], jitter: false });
-    b.box(L, h, w, body, { at: [0, 1.15, 0], jitter: false });
-    b.vault(w + 0.15, L + 0.1, o?.roof ?? mix(P.concreteWhite, P.steel, 0.3), { at: [0, 1.15 + h, 0], axis: 'x', squash: 0.25, segs: 6, jitter: false });
-    const n = Math.round(L / 1.3), r: Rect[] = [], d: Rect[] = [];
-    for (let i = 0; i < n; i++) {
-      const u = (i + 0.5 - n / 2) * (L / n);
-      if (i % 4 === 1) d.push([u, 1.2, 0.75, h - 0.2]);
-      r.push([u, 1.15 + h * 0.45, (L / n) * 0.6, h * 0.34]);
-    }
-    for (const f of ['+z', '-z'] as const) {
-      const at: Vec3 = [0, 0, f === '+z' ? w / 2 : -w / 2];
-      wallRects(b, d, tint(body, -0.08), at, f, 0.015);
-      wallRects(b, r, P.windowDark, at, f, 0.03);
-      if (o?.band) wallRects(b, [[0, 1.15 + h * 0.3, L, 0.14]], o.band, at, f, 0.02);
-    }
-    wheels(b, L > 9 ? [-L / 2 + 1.4, -L / 2 + 3, L / 2 - 3, L / 2 - 1.4] : [-L * 0.32, L * 0.32], 0.44, gauge, 6);
+  return b.loose(() => {
+    const w = gauge > 1.3 ? 3.0 : 2.4, h = gauge > 1.3 ? 2.4 : 2.0;
+    b.group({ at: [x, 0, z] }, () => {
+      b.box(L, 0.25, w - 0.5, P.black, { at: [0, 0.9, 0], jitter: false });
+      b.box(L, h, w, body, { at: [0, 1.15, 0], jitter: false });
+      b.vault(w + 0.15, L + 0.1, o?.roof ?? mix(P.concreteWhite, P.steel, 0.3), { at: [0, 1.15 + h, 0], axis: 'x', squash: 0.25, segs: 6, jitter: false });
+      const n = Math.round(L / 1.3), r: Rect[] = [], d: Rect[] = [];
+      for (let i = 0; i < n; i++) {
+        const u = (i + 0.5 - n / 2) * (L / n);
+        if (i % 4 === 1) d.push([u, 1.2, 0.75, h - 0.2]);
+        r.push([u, 1.15 + h * 0.45, (L / n) * 0.6, h * 0.34]);
+      }
+      for (const f of ['+z', '-z'] as const) {
+        const at: Vec3 = [0, 0, f === '+z' ? w / 2 : -w / 2];
+        wallRects(b, d, tint(body, -0.08), at, f, 0.015);
+        wallRects(b, r, P.windowDark, at, f, 0.03);
+        if (o?.band) wallRects(b, [[0, 1.15 + h * 0.3, L, 0.14]], o.band, at, f, 0.02);
+      }
+      wheels(b, L > 9 ? [-L / 2 + 1.4, -L / 2 + 3, L / 2 - 3, L / 2 - 1.4] : [-L * 0.32, L * 0.32], 0.44, gauge, 6);
+    });
   });
 }
 
 /** A covered iron goods wagon, centred at x. */
 export function wagon(b: Builder, x: number, z: number, gauge: number, color: number): void {
-  b.group({ at: [x, 0, z] }, () => {
-    b.box(5.4, 0.25, 1.7, P.black, { at: [0, 0.9, 0], jitter: false });
-    b.box(5.2, 1.85, 2.2, color, { at: [0, 1.15, 0], jitter: false });
-    b.vault(2.3, 5.3, tint(color, 0.08), { at: [0, 3.0, 0], axis: 'x', squash: 0.25, segs: 6, jitter: false });
-    boxes(b, [-2, -0.85, 0.85, 2].map((x0): Bx => [x0, 1.15, 0, 0.08, 1.85, 2.3]), tint(color, -0.08));
-    wheels(b, [-1.6, 1.6], 0.42, gauge, 6);
+  return b.loose(() => {
+    b.group({ at: [x, 0, z] }, () => {
+      b.box(5.4, 0.25, 1.7, P.black, { at: [0, 0.9, 0], jitter: false });
+      b.box(5.2, 1.85, 2.2, color, { at: [0, 1.15, 0], jitter: false });
+      b.vault(2.3, 5.3, tint(color, 0.08), { at: [0, 3.0, 0], axis: 'x', squash: 0.25, segs: 6, jitter: false });
+      boxes(b, [-2, -0.85, 0.85, 2].map((x0): Bx => [x0, 1.15, 0, 0.08, 1.85, 2.3]), tint(color, -0.08));
+      wheels(b, [-1.6, 1.6], 0.42, gauge, 6);
+    });
   });
 }
 
 /** An electric engine of the 1980s with a cab at each end, 17 m long, its nose at x and facing -X. */
 export function electricEngine(b: Builder, x: number, z: number): void {
-  const L = 16.5, red = P.claddingRed;
-  b.group({ at: [x, 0, z] }, () => {
-    b.box(L - 0.6, 0.45, 2.4, P.black, { at: [L / 2, 0.75, 0], jitter: false });
-    b.extrude([[0, 0], [L, 0], [L, 1.1], [L - 0.7, 2.5], [0.7, 2.5], [0, 1.1]], 3.0, red, { at: [0, 1.2, 0], jitter: false });
-    for (const f of ['+z', '-z'] as const) {
-      const at: Vec3 = [L / 2, 0, f === '+z' ? 1.5 : -1.5];
-      wallRects(b, [[0, 1.75, L, 0.32]], P.cream, at, f, 0.02);
-      wallRects(b, [-6.2, 6.2].map((u): Rect => [u, 2.55, 1.1, 0.75]), P.windowDark, at, f, 0.03, { glow: false });
-      wallRects(b, [-3.2, -1.1, 1.1, 3.2].map((u): Rect => [u, 2.5, 1.5, 0.8]), tint(red, -0.12), at, f, 0.02);
-    }
-    b.group({ at: [0.34, 2.45, 0], rot: [0, 0, -0.46] }, () => b.box(0.06, 1.0, 2.5, P.windowDark, { jitter: false, glow: false }));
-    b.sym((s) => b.panel(0.3, 0.3, P.windowLit, { at: [0, 1.45, s * 0.95], facing: '-x', shape: 'circle', depth: 0.04 }));
-    bars(b, [[[3.2, 3.75, 0], [4.3, 4.7, 0]], [[4.3, 4.7, 0], [3.5, 5.6, 0]], [[3.5, 5.6, -0.8], [3.5, 5.6, 0.8]]], 0.05, P.steel);
-    wheels(b, [1.8, 3.6, 5.4, L - 5.4, L - 3.6, L - 1.8], 0.5, BROAD, 8);
+  return b.loose(() => {
+    const L = 16.5, red = P.claddingRed;
+    b.group({ at: [x, 0, z] }, () => {
+      b.box(L - 0.6, 0.45, 2.4, P.black, { at: [L / 2, 0.75, 0], jitter: false });
+      b.extrude([[0, 0], [L, 0], [L, 1.1], [L - 0.7, 2.5], [0.7, 2.5], [0, 1.1]], 3.0, red, { at: [0, 1.2, 0], jitter: false });
+      for (const f of ['+z', '-z'] as const) {
+        const at: Vec3 = [L / 2, 0, f === '+z' ? 1.5 : -1.5];
+        wallRects(b, [[0, 1.75, L, 0.32]], P.cream, at, f, 0.02);
+        wallRects(b, [-6.2, 6.2].map((u): Rect => [u, 2.55, 1.1, 0.75]), P.windowDark, at, f, 0.03, { glow: false });
+        wallRects(b, [-3.2, -1.1, 1.1, 3.2].map((u): Rect => [u, 2.5, 1.5, 0.8]), tint(red, -0.12), at, f, 0.02);
+      }
+      b.group({ at: [0.34, 2.45, 0], rot: [0, 0, -0.46] }, () => b.box(0.06, 1.0, 2.5, P.windowDark, { jitter: false, glow: false }));
+      b.sym((s) => b.panel(0.3, 0.3, P.windowLit, { at: [0, 1.45, s * 0.95], facing: '-x', shape: 'circle', depth: 0.04 }));
+      bars(b, [[[3.2, 3.75, 0], [4.3, 4.7, 0]], [[4.3, 4.7, 0], [3.5, 5.6, 0]], [[3.5, 5.6, -0.8], [3.5, 5.6, 0.8]]], 0.05, P.steel);
+      wheels(b, [1.8, 3.6, 5.4, L - 5.4, L - 3.6, L - 1.8], 0.5, BROAD, 8);
+    });
   });
 }
 
@@ -404,37 +418,41 @@ export function footbridge(b: Builder, x: number, zn: number, zf: number, floor:
 
 /** A country bus, 9 m long, nose toward local +Z: a boxy body on a lorry chassis, open windows with bars, a rack on the roof. */
 export function roadwaysBus(b: Builder, at: Vec3, rotY: number, body: number, band: number, o?: { rack?: boolean }): void {
-  const L = 8.6, W = 2.4, H = 2.3;
-  b.group({ at, rotY }, () => {
-    b.box(W, H, L, body, { at: [0, 0.6, 0], jitter: false });
-    b.box(W + 0.04, 0.55, L + 0.04, band, { at: [0, 0.62, 0], jitter: false });
-    b.box(W - 0.2, 0.12, L - 0.2, P.whitewash, { at: [0, 0.6 + H, 0], jitter: false });
-    const r: Rect[] = [];
-    for (let i = 0; i < 7; i++) r.push([(i - 3) * 1.1, 1.75, 0.85, 0.72]);
-    for (const f of ['+x', '-x'] as const) wallRects(b, r, P.windowDark, [f === '+x' ? W / 2 : -W / 2, 0, 0], f, 0.02, { glow: false });
-    wallRects(b, [[-0.53, 1.65, 0.95, 0.85], [0.53, 1.65, 0.95, 0.85]], P.windowDark, [0, 0, L / 2], '+z', 0.02, { glow: false });
-    wallRects(b, [[0, 1.75, 1.7, 0.7]], P.windowDark, [0, 0, -L / 2], '-z', 0.02, { glow: false });
-    wallRects(b, [[0, 2.58, 1.6, 0.24]], P.black, [0, 0, L / 2], '+z', 0.03);
-    wallRects(b, [[0, 0.75, 1.0, 0.45]], P.castIron, [0, 0, L / 2], '+z', 0.04);
-    wallRects(b, [[-0.85, 0.85, 0.26, 0.26], [0.85, 0.85, 0.26, 0.26]], 0xe8e2c0, [0, 0, L / 2], '+z', 0.04);
-    if (o?.rack !== false) {
-      boxes(b, [[0, 3.02, -0.8, 1.9, 0.05, 5], [0.95, 3.02, -0.8, 0.05, 0.35, 5], [-0.95, 3.02, -0.8, 0.05, 0.35, 5]], P.steel);
-      bundles(b, [[0.3, 3.05, -1.8], [-0.4, 3.05, 0.2]]);
-    }
-    for (const z of [-2.5, 2.9]) b.sym((s) => b.log(0.48, 0.3, P.black, { at: [s * (W / 2 - 0.12), 0, z], segs: 9, jitter: false }));
+  return b.loose(() => {
+    const L = 8.6, W = 2.4, H = 2.3;
+    b.group({ at, rotY }, () => {
+      b.box(W, H, L, body, { at: [0, 0.6, 0], jitter: false });
+      b.box(W + 0.04, 0.55, L + 0.04, band, { at: [0, 0.62, 0], jitter: false });
+      b.box(W - 0.2, 0.12, L - 0.2, P.whitewash, { at: [0, 0.6 + H, 0], jitter: false });
+      const r: Rect[] = [];
+      for (let i = 0; i < 7; i++) r.push([(i - 3) * 1.1, 1.75, 0.85, 0.72]);
+      for (const f of ['+x', '-x'] as const) wallRects(b, r, P.windowDark, [f === '+x' ? W / 2 : -W / 2, 0, 0], f, 0.02, { glow: false });
+      wallRects(b, [[-0.53, 1.65, 0.95, 0.85], [0.53, 1.65, 0.95, 0.85]], P.windowDark, [0, 0, L / 2], '+z', 0.02, { glow: false });
+      wallRects(b, [[0, 1.75, 1.7, 0.7]], P.windowDark, [0, 0, -L / 2], '-z', 0.02, { glow: false });
+      wallRects(b, [[0, 2.58, 1.6, 0.24]], P.black, [0, 0, L / 2], '+z', 0.03);
+      wallRects(b, [[0, 0.75, 1.0, 0.45]], P.castIron, [0, 0, L / 2], '+z', 0.04);
+      wallRects(b, [[-0.85, 0.85, 0.26, 0.26], [0.85, 0.85, 0.26, 0.26]], 0xe8e2c0, [0, 0, L / 2], '+z', 0.04);
+      if (o?.rack !== false) {
+        boxes(b, [[0, 3.02, -0.8, 1.9, 0.05, 5], [0.95, 3.02, -0.8, 0.05, 0.35, 5], [-0.95, 3.02, -0.8, 0.05, 0.35, 5]], P.steel);
+        bundles(b, [[0.3, 3.05, -1.8], [-0.4, 3.05, 0.2]]);
+      }
+      for (const z of [-2.5, 2.9]) b.sym((s) => b.log(0.48, 0.3, P.black, { at: [s * (W / 2 - 0.12), 0, z], segs: 9, jitter: false }));
+    });
   });
 }
 
 /** A lorry with a high painted body, nose toward local +Z, 8 m long. */
 export function lorry(b: Builder, at: Vec3, rotY: number, cab: number, load: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(2.3, 2.1, 1.9, cab, { at: [0, 0.7, 2.9], jitter: false });
-    b.box(2.35, 0.5, 1.0, P.hoardingYellow, { at: [0, 2.8, 2.9], jitter: false });
-    b.box(2.4, 1.7, 5.4, load, { at: [0, 1.05, -0.8], jitter: false });
-    b.box(2.3, 0.4, 5.2, P.tarpBlue, { at: [0, 2.7, -0.8], jitter: false });
-    boxes(b, [[0, 0.65, -0.4, 1.4, 0.4, 7]], P.black);
-    wallRects(b, [[0, 1.75, 2.0, 0.75]], P.windowDark, [0, 0, 3.85], '+z', 0.03, { glow: false });
-    for (const f of ['+x', '-x'] as const) wallRects(b, [[0, 1.8, 0.9, 0.65]], P.windowDark, [f === '+x' ? 1.15 : -1.15, 0, 2.9], f, 0.03, { glow: false });
-    for (const z of [-2.6, -1.4, 2.8]) b.sym((s) => b.log(0.5, 0.35, P.black, { at: [s * 0.98, 0, z], segs: 9, jitter: false }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.3, 2.1, 1.9, cab, { at: [0, 0.7, 2.9], jitter: false });
+      b.box(2.35, 0.5, 1.0, P.hoardingYellow, { at: [0, 2.8, 2.9], jitter: false });
+      b.box(2.4, 1.7, 5.4, load, { at: [0, 1.05, -0.8], jitter: false });
+      b.box(2.3, 0.4, 5.2, P.tarpBlue, { at: [0, 2.7, -0.8], jitter: false });
+      boxes(b, [[0, 0.65, -0.4, 1.4, 0.4, 7]], P.black);
+      wallRects(b, [[0, 1.75, 2.0, 0.75]], P.windowDark, [0, 0, 3.85], '+z', 0.03, { glow: false });
+      for (const f of ['+x', '-x'] as const) wallRects(b, [[0, 1.8, 0.9, 0.65]], P.windowDark, [f === '+x' ? 1.15 : -1.15, 0, 2.9], f, 0.03, { glow: false });
+      for (const z of [-2.6, -1.4, 2.8]) b.sym((s) => b.log(0.5, 0.35, P.black, { at: [s * 0.98, 0, z], segs: 9, jitter: false }));
+    });
   });
 }

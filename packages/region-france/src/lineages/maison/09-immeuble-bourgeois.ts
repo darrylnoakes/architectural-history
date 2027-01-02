@@ -83,7 +83,9 @@ export const immeubleBourgeois: BuildingDef = {
       b.box(4.0, 0.3, 0.37, P.cream, { at: [sx, 3.25, zF + 0.12], jitter: false });
       for (const dx of [-0.8, 0.4]) b.box(0.06, 2.5, 0.14, col, { at: [sx + dx, 0.55, zF + 0.24] });
       // an awning on its arms
-      b.group({ at: [sx, 3.05, zF + 0.3], rot: [0.35, 0, 0] }, () => b.box(4.8, 0.05, 0.95, b.pick([0xc84a3a, 0x3a6a4a, 0xd8cdb4]), { at: [0, 0, 0.45] }));
+      b.loose(() => {
+        b.group({ at: [sx, 3.05, zF + 0.3], rot: [0.35, 0, 0] }, () => b.box(4.8, 0.05, 0.95, b.pick([0xc84a3a, 0x3a6a4a, 0xd8cdb4]), { at: [0, 0, 0.45] }));
+      });
     }
     b.panel(2.4, 4.4, dress, { at: [0, 0, zF], facing: '+z', shape: 'round', depth: 0.05 });
     b.panel(2.0, 4.1, P.doorGreen, { at: [0, 0, zF], facing: '+z', shape: 'round', depth: 0.1 });

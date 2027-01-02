@@ -108,7 +108,7 @@ export const newGourna: BuildingDef = {
       for (let i = 0; i < n; i++) {
         const u = x0 + w * (i + 0.5), t = trait(b, `st${i}`);
         if (t < 0.3) heap(m, u, 0, -7.4, 0.7, 0.6, P.wheatRipe);
-        else if (t < 0.8) { m.box(u - 0.8, u + 0.8, 0, 0.55, -7.9, -7.0, P.palmLog); m.box(u - 0.7, u + 0.7, 0.55, 0.7, -7.8, -7.1, [P.doorTurquoise, P.reliefYellow, P.reliefRed, P.berseemGreen][i]); }
+        else if (t < 0.8) m.loose(() => { m.box(u - 0.8, u + 0.8, 0, 0.55, -7.9, -7.0, P.palmLog); m.box(u - 0.7, u + 0.7, 0.55, 0.7, -7.8, -7.1, [P.doorTurquoise, P.reliefYellow, P.reliefRed, P.berseemGreen][i]); });
       }
     });
 
@@ -125,9 +125,15 @@ export const newGourna: BuildingDef = {
       m.mudWall(10.8, -11.2, 21.4, -11.2, 1.5, 0.4, base, 31);
       m.mudWall(21.4, -11.2, 21.4, -19.3, 1.3, 0.4, base, 32);
       m.mudWall(21.4, -19.4, 10.8, -19.4, 1.5, 0.4, base, 33);
-      for (let i = 0; i < 4; i++) m.box(13.2 + i * 1.3, 14.3 + i * 1.3, 0, 0.5 + (i % 3) * 0.25, -17.9, -17.1, P.mudBrickEgypt);
-      m.floor(12.4, 17.6, -15.6, -12.6, 0.02, P.floodSilt); // bricks laid out to dry
-      for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) m.box(12.7 + i * 0.68, 13.15 + i * 0.68, 0, 0.12, -15.3 + j * 0.7, -15.0 + j * 0.7, P.mudBrickEgypt);
+      m.loose(() => {
+        for (let i = 0; i < 4; i++) m.box(13.2 + i * 1.3, 14.3 + i * 1.3, 0, 0.5 + (i % 3) * 0.25, -17.9, -17.1, P.mudBrickEgypt);
+      });
+      m.loose(() => {
+        m.floor(12.4, 17.6, -15.6, -12.6, 0.02, P.floodSilt); // bricks laid out to dry
+      });
+      m.loose(() => {
+        for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) m.box(12.7 + i * 0.68, 13.15 + i * 0.68, 0, 0.12, -15.3 + j * 0.7, -15.0 + j * 0.7, P.mudBrickEgypt);
+      });
     });
     for (const [x, z, h] of [[19.4, -16.2, 9], [7.6, 13.6, 8], [-19.2, -8.5, 10]] as const) datePalm(b, h, [x, 0, z], { seed: b.seed + Math.round(x) });
     donkey(b, [-1.6, 0, 4.2], 0.9, { panniers: true, saddle: P.reliefRed });

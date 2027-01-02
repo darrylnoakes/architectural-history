@@ -236,7 +236,7 @@ export const modelFarm: BuildingDef = {
     b.cyl(1.1, 14.2, brick, { at: [chx, 1.6, chz], rTop: 0.78, segs: 4, rotY: Math.PI / 4 });
     b.cyl(1.0, 0.3, dress, { at: [chx, 8.0, chz], rTop: 0.98, segs: 4, rotY: Math.PI / 4 });
     b.box(1.35, 0.45, 1.35, dress, { at: [chx, 15.8, chz] });
-    b.blob(0.9, 0x2a2a2c, { at: [gxc + 0.6, 0.15, gz + gd / 2 + 0.9], stretch: [1.4, 0.5, 0.7] });
+    b.loose(() => b.blob(0.9, 0x2a2a2c, { at: [gxc + 0.6, 0.15, gz + gd / 2 + 0.9], stretch: [1.4, 0.5, 0.7] }));
 
     // ---- the stackyard by the engine, and the orchard beyond the stables
     roundRick(b, 20.2, -16.2, 1.7);

@@ -76,8 +76,8 @@ export const councilHouse: BuildingDef = {
     boxes(b, bench, stone);
     boxes(b, [[0, y0, HB + 0.2, 5.2, 0.45, 2.6], [0, y0 + 0.45, HB - 1.7, 3.6, 0.5, 0.8]], stone);
     b.box(HW * 2 - t * 2, 0.05, HF - HB - t * 2, tint(stone, -0.06), { at: [0, y0, (HF + HB) / 2], jitter: false });
-    boxes(b, [[0, y0, -10.2, 1.8, 0.75, 0.8]], P.cedarMast);
-    boxes(b, [[-0.4, y0 + 0.75, -10.2, 0.5, 0.12, 0.3], [0.4, y0 + 0.75, -10.1, 0.4, 0.1, 0.3]], P.linenSail);
+    b.loose(() => boxes(b, [[0, y0, -10.2, 1.8, 0.75, 0.8]], P.cedarMast));
+    b.loose(() => boxes(b, [[-0.4, y0 + 0.75, -10.2, 0.5, 0.12, 0.3], [0.4, y0 + 0.75, -10.1, 0.4, 0.1, 0.3]], P.linenSail));
     const roofY = y0 + HH;
     if (!cut) {
       b.mudRoof(HW * 2 - 0.1, HF - HB - 0.1, mud, { at: [0, roofY + 0.3, (HF + HB) / 2], only: [], parapet: 0.5, jitter: false });
@@ -128,9 +128,9 @@ export const councilHouse: BuildingDef = {
           for (let i = 0; i < 9; i++) if ((i * 7 + y * 10) % 4 > 0.5) rolls.push([s * (a1 - 0.9), y + 0.06, z0 + 1.9 + i * 1.05, 0.5, 0.36, 0.8], [s * (a0 + 0.35), y + 0.06, z0 + 1.9 + i * 1.05, 0.5, 0.3, 0.75]);
           for (let i = 0; i < 4; i++) rolls.push([xc - 2 + i * 1.3, y + 0.06, z0 + 0.9, 0.95, 0.34, 0.5]);
         }
-        boxes(b, sh, P.cedarMast);
-        boxes(b, rolls, tint(P.linenSail, -0.03));
-        boxes(b, [[xc, 0, -7, 1.0, 0.7, 2.2]], P.cedarMast);
+        b.loose(() => boxes(b, sh, P.cedarMast));
+        b.loose(() => boxes(b, rolls, tint(P.linenSail, -0.03)));
+        b.loose(() => boxes(b, [[xc, 0, -7, 1.0, 0.7, 2.2]], P.cedarMast));
       } else {
         b.box(a1 - a0, RH, z1 - z0, lime, { at: [xc, 0, (z0 + z1) / 2], jitter: false });
         b.mudRoof(a1 - a0 - 0.1, z1 - z0 - 0.1, mud, { at: [xc, RH, (z0 + z1) / 2], only: [], parapet: 0.35, jitter: false });

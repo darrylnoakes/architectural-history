@@ -208,8 +208,8 @@ export const grandeGare: BuildingDef = {
     // platform furniture: a kiosk, benches, a water crane
     b.box(1.6, 2.4, 1.2, P.voletVert, { at: [9.0, PLAT.y, -4.6] });
     b.box(1.9, 0.12, 1.5, P.zincParis, { at: [9.0, PLAT.y + 2.4, -4.6] });
-    b.box(2.0, 0.45, 0.5, P.oak, { at: [-4.0, PLAT.y, -4.2] });
-    b.box(2.0, 0.45, 0.5, P.oak, { at: [13.6, PLAT.y, -4.2] });
+    b.loose(() => { b.box(2.0, 0.45, 0.5, P.oak, { at: [-4.0, PLAT.y, -4.2] }); });
+    b.loose(() => { b.box(2.0, 0.45, 0.5, P.oak, { at: [13.6, PLAT.y, -4.2] }); });
 
     for (const x of [-12.5, 12.5]) {
       b.cyl(0.1, 4.2, P.castIron, { at: [x, 0, 10.6], segs: 6 });

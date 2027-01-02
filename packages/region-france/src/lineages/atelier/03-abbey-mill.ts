@@ -102,12 +102,14 @@ export const abbeyMill: BuildingDef = {
     b.box(MW - 0.4, 0.06, MD - 0.4, tint(P.earth, -0.02), { at: [mx, 0.6, mz], jitter: false });
     millGear(b, [mx, 0.5, -8.0], 1.1, floorY);
     // a ladder to the stone floor and sacks of grain and flour
-    b.beam([mx + 2.6, 0.6, mz + 2.4], [mx + 2.6, floorY, mz + 1.5], 0.6, 0.08, timber);
-    for (const [x, z] of [
-      [mx - 2.4, mz + 2.0],
-      [mx - 1.8, mz + 2.3],
-      [mx - 2.1, mz + 1.4],
-    ]) b.blob(0.32, P.cream, { at: [x, 0.95, z], stretch: [1, 1.3, 1], detail: 0 });
+    b.loose(() => { b.beam([mx + 2.6, 0.6, mz + 2.4], [mx + 2.6, floorY, mz + 1.5], 0.6, 0.08, timber); });
+    b.loose(() => {
+      for (const [x, z] of [
+        [mx - 2.4, mz + 2.0],
+        [mx - 1.8, mz + 2.3],
+        [mx - 2.1, mz + 1.4],
+      ]) b.blob(0.32, P.cream, { at: [x, 0.95, z], stretch: [1, 1.3, 1], detail: 0 });
+    });
 
     // the wheel in the race, its shaft into the mill
     waterwheel(b, { at: [mx, WATER - 0.3 + 2.1, RACE_C - 0.2], r: 2.1, width: 1.0, paddles: 14, spokes: 6, spin: b.rand(), axle: 4.2, axleDir: 1 });
@@ -141,8 +143,10 @@ export const abbeyMill: BuildingDef = {
     b.panel(1.1, 1.9, P.oakDark, { at: [kx - 1.2, 0.5, kz + 2.25], facing: '+z' });
     breadOven(b, [kx + 3.2 + 1.2, 0, kz - 1.0], Math.PI / 2, tint(clay, -0.06), stone);
     b.box(1.6, 0.8, 0.8, P.oak, { at: [kx + 1.5, 0, kz + 3.0] }); // a kneading trough
-    b.box(2.4, 0.9, 1.2, P.bark, { at: [kx + 5.0, 0, kz + 1.6] }); // faggots for the oven
-    b.box(2.2, 0.35, 1.0, tint(P.bark, 0.05), { at: [kx + 5.0, 0.9, kz + 1.6] });
+    b.loose(() => {
+      b.box(2.4, 0.9, 1.2, P.bark, { at: [kx + 5.0, 0, kz + 1.6] }); // faggots for the oven
+      b.box(2.2, 0.35, 1.0, tint(P.bark, 0.05), { at: [kx + 5.0, 0.9, kz + 1.6] });
+    });
 
     // ---- the brewhouse: a longer thatched hall with a smoke louvre, vats and casks outside
     const rx = 7.6;
@@ -162,7 +166,7 @@ export const abbeyMill: BuildingDef = {
     ]) vat(b, 0.75, 1.0, [x, 0, z], 0xa47a3a);
     for (let i = 0; i < 3; i++) barrel(b, [rx + 3.0 + i * 0.75, 0, rz - 3.4], true);
     barrel(b, [rx + 3.7, 0.8, rz - 3.4], false);
-    for (const x of lin(3, 3.4, 5.4)) b.blob(0.32, P.cream, { at: [x, 0.3, -9.0], stretch: [1, 1.3, 1], detail: 0 });
+    b.loose(() => { for (const x of lin(3, 3.4, 5.4)) b.blob(0.32, P.cream, { at: [x, 0.3, -9.0], stretch: [1, 1.3, 1], detail: 0 }); });
 
     // ---- the abbey's fence and gate to the road, and a cart for the grain
     b.box(12, 1.6, 0.2, P.oakDark, { at: [-11.6, 0, 10.4] });
@@ -170,10 +174,12 @@ export const abbeyMill: BuildingDef = {
     for (const x of [-5.6, -1.2]) b.box(0.3, 2.6, 0.3, P.oakDark, { at: [x, 0, 10.4] });
     b.box(4.8, 0.3, 0.4, P.oakDark, { at: [-3.4, 2.6, 10.4] });
     b.gable(5.4, 1.2, 0.7, P.shingle, { at: [-3.4, 2.9, 10.4] });
-    b.box(2.6, 0.2, 1.3, P.oak, { at: [-1.5, 0.9, 1.5] });
-    for (const z of [0.85, 2.15]) b.log(0.5, 0.1, P.oakDark, { at: [-1.5, 0, z], axis: 'x', segs: 10 });
-    b.beam([-0.2, 0.95, 1.3], [1.8, 0.6, 1.0], 0.1, 0.1, P.oak);
-    b.beam([-0.2, 0.95, 1.7], [1.8, 0.6, 2.0], 0.1, 0.1, P.oak);
+    b.loose(() => {
+      b.box(2.6, 0.2, 1.3, P.oak, { at: [-1.5, 0.9, 1.5] });
+      for (const z of [0.85, 2.15]) b.log(0.5, 0.1, P.oakDark, { at: [-1.5, 0, z], axis: 'x', segs: 10 });
+      b.beam([-0.2, 0.95, 1.3], [1.8, 0.6, 1.0], 0.1, 0.1, P.oak);
+      b.beam([-0.2, 0.95, 1.7], [1.8, 0.6, 2.0], 0.1, 0.1, P.oak);
+    });
     b.tree(7, { at: [-15.0, 0, 4.0], kind: 'round' });
     b.tree(6, { at: [15.8, 0, -1.0], kind: 'round' });
 

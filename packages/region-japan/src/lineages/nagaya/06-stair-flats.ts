@@ -132,7 +132,7 @@ export const stairFlats: BuildingDef = {
     wallRects(b, small, P.windowDark, [0, 0, ZB], '-z', 0.03);
     boxes(b, rail, steel);
     boxes(b, ac, P.white);
-    boxes(b, fut, mix(P.pinkWash, P.white, 0.4));
+    b.loose(() => { boxes(b, fut, mix(P.pinkWash, P.white, 0.4)); });
     washing(b, [X0 + 3.9, 2.05, ZB - 0.75], [X0 + 6.6, 2.05, ZB - 0.75], 4);
     washing(b, [X0 + 10.9, 2.05, ZB - 0.75], [X0 + 13.6, 2.05, ZB - 0.75], 4);
     // the ends: a small window each, the name of the building as a plain board, gas bottles in a row

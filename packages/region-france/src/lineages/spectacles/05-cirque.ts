@@ -208,7 +208,7 @@ export const cirque: BuildingDef = {
     // the ring entrance with its curtain and, above, the band box
     const ez = CZ - RING - 1.2;
     b.sym((s) => b.box(0.5, 4.2, 6.0, tint(P.plaster, -0.12), { at: [s * 2.3, 0, ez - 3.2] }));
-    b.panel(4.2, 3.6, red, { at: [0, 0, CZ - AP + WALL_T + 0.1], facing: '+z', depth: 0.1 });
+    b.loose(() => { b.panel(4.2, 3.6, red, { at: [0, 0, CZ - AP + WALL_T + 0.1], facing: '+z', depth: 0.1 }); });
     b.box(5.4, 0.35, 4.0, tint(P.plaster, -0.12), { at: [0, 4.2, ez - 2.6] });
     b.box(5.4, 0.9, 0.2, gold, { at: [0, 4.55, ez - 0.7] });
     b.panel(4.8, 1.3, red, { at: [0, 5.3, CZ - AP + WALL_T + 0.1], facing: '+z', shape: 'segmental', depth: 0.1 });

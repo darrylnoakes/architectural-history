@@ -154,10 +154,12 @@ export const carFactory: BuildingDef = {
     b.box(25, 0.3, 2.6, P.gravel, { at: [-5, 0, -9.4] });
     for (const dz of [-0.72, 0.72]) b.box(25, 0.14, 0.1, P.steel, { at: [-5, 0.3, -9.4 + dz] });
     for (const x of lin(14, -17, 7)) b.box(0.25, 0.1, 2.2, P.oakDark, { at: [x, 0.22, -9.4] });
-    b.group({ at: [-8, 0.45, -9.4] }, () => {
-      b.box(8, 2.6, 2.6, P.cladRed, { at: [0, 0.5, 0] });
-      b.vault(2.6, 8, tint(P.cladRed, -0.1), { at: [0, 3.1, 0], axis: 'x', squash: 0.25 });
-      b.sym((s) => b.sym((t) => b.log(0.45, 0.15, P.iron, { at: [s * 2.8, 0, t * 1.25], segs: 8 })));
+    b.loose(() => {
+      b.group({ at: [-8, 0.45, -9.4] }, () => {
+        b.box(8, 2.6, 2.6, P.cladRed, { at: [0, 0.5, 0] });
+        b.vault(2.6, 8, tint(P.cladRed, -0.1), { at: [0, 3.1, 0], axis: 'x', squash: 0.25 });
+        b.sym((s) => b.sym((t) => b.log(0.45, 0.15, P.iron, { at: [s * 2.8, 0, t * 1.25], segs: 8 })));
+      });
     });
     b.box(4.0, 2.8, 0.3, P.cladGrey, { at: [-11, 1.2, bz - 0.05] });
     b.box(4.0, 2.8, 0.3, P.cladGrey, { at: [-2, 1.2, bz - 0.05] });

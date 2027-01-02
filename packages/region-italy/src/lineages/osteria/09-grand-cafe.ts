@@ -14,17 +14,19 @@ const LW = 3.0; // half-width of the upper loggia
 
 /** A couchant lion in the Egyptian manner, facing local +Z, on a plinth. */
 function lion(b: Builder, at: [number, number, number], color: number): void {
-  b.group({ at }, () => {
-    b.box(0.95, 0.75, 1.9, tint(color, -0.04), { at: [0, 0, 0] });
-    b.box(1.05, 0.1, 2.0, tint(color, -0.08), { at: [0, 0.75, 0] });
-    const y = 0.85;
-    b.box(0.62, 0.45, 1.3, color, { at: [0, y, -0.2] });
-    b.box(0.68, 0.55, 0.5, color, { at: [0, y, -0.55] });
-    b.sym((s) => b.box(0.16, 0.14, 0.62, color, { at: [s * 0.18, y, 0.65] }));
-    b.box(0.58, 0.72, 0.48, tint(color, -0.03), { at: [0, y + 0.2, 0.35] });
-    b.box(0.36, 0.34, 0.34, color, { at: [0, y + 0.52, 0.62] });
-    b.box(0.2, 0.12, 0.1, tint(color, -0.15), { at: [0, y + 0.6, 0.8] });
-    b.beam([0.2, y + 0.1, -0.85], [0.3, y + 0.05, 0.1], 0.06, 0.06, color);
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.box(0.95, 0.75, 1.9, tint(color, -0.04), { at: [0, 0, 0] });
+      b.box(1.05, 0.1, 2.0, tint(color, -0.08), { at: [0, 0.75, 0] });
+      const y = 0.85;
+      b.box(0.62, 0.45, 1.3, color, { at: [0, y, -0.2] });
+      b.box(0.68, 0.55, 0.5, color, { at: [0, y, -0.55] });
+      b.sym((s) => b.box(0.16, 0.14, 0.62, color, { at: [s * 0.18, y, 0.65] }));
+      b.box(0.58, 0.72, 0.48, tint(color, -0.03), { at: [0, y + 0.2, 0.35] });
+      b.box(0.36, 0.34, 0.34, color, { at: [0, y + 0.52, 0.62] });
+      b.box(0.2, 0.12, 0.1, tint(color, -0.15), { at: [0, y + 0.6, 0.8] });
+      b.beam([0.2, y + 0.1, -0.85], [0.3, y + 0.05, 0.1], 0.06, 0.06, color);
+    });
   });
 }
 

@@ -119,21 +119,23 @@ export const megastructure: BuildingDef = {
       b.cyl(0.06, 4.5, P.steel, { at: [x, 0, 7.4], segs: 6 });
       b.box(0.8, 0.15, 0.3, P.steel, { at: [x + 0.3, 4.5, 7.4] });
     }
-    for (const [x, c] of [
-      [-10, P.cladRed],
-      [-6, P.cladWhite],
-      [2, P.cladBlue],
-      [6, P.cladYellow],
-    ] as const) {
-      b.box(1.5, 0.6, 3.4, c, { at: [x, 0.2, -6.6] });
-      b.box(1.3, 0.5, 1.8, tint(c, -0.05), { at: [x, 0.8, -6.8] });
-      for (const [wx, wz] of [
-        [-0.75, 1.1],
-        [0.75, 1.1],
-        [-0.75, -1.1],
-        [0.75, -1.1],
-      ]) b.log(0.28, 0.18, P.black, { at: [x + wx, 0, -6.6 + wz], segs: 8 });
-    }
+    b.loose(() => {
+      for (const [x, c] of [
+        [-10, P.cladRed],
+        [-6, P.cladWhite],
+        [2, P.cladBlue],
+        [6, P.cladYellow],
+      ] as const) {
+        b.box(1.5, 0.6, 3.4, c, { at: [x, 0.2, -6.6] });
+        b.box(1.3, 0.5, 1.8, tint(c, -0.05), { at: [x, 0.8, -6.8] });
+        for (const [wx, wz] of [
+          [-0.75, 1.1],
+          [0.75, 1.1],
+          [-0.75, -1.1],
+          [0.75, -1.1],
+        ]) b.log(0.28, 0.18, P.black, { at: [x + wx, 0, -6.6 + wz], segs: 8 });
+      }
+    });
     b.collider(L, D, { at: [0, 0, ZC] });
     b.collider(3.6, 2.4, { at: [3.25, 0, ZF + 1.2] });
     b.collider(3.6, 2.4, { at: [-6.5, 0, ZB - 1.2] });

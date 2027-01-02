@@ -76,13 +76,15 @@ export function strokes(b: Builder, w: number, h: number, ink: number, seed: num
 
 /** A paper lantern hanging from `at` (its top), about 0.55 m long: dim and warm at night. */
 export function lantern(b: Builder, at: Vec3, o?: { r?: number; h?: number; light?: number; band?: number }): void {
-  const r = o?.r ?? 0.17;
-  const h = o?.h ?? 0.46;
-  const [x, y, z] = at;
-  b.lathe([[r * 0.55, 0], [r, h * 0.25], [r, h * 0.75], [r * 0.55, h]], P.windowLit, { at: [x, y - h - 0.06, z], segs: 7, ...Q });
-  b.cyl(r * 0.6, 0.06, P.black, { at: [x, y - 0.07, z], segs: 6, ...Q });
-  b.cyl(r * 0.6, 0.05, P.black, { at: [x, y - h - 0.1, z], segs: 6, ...Q });
-  if (o?.light) b.light([x, 0, z], o.light, 0xffb060);
+  return b.loose(() => {
+    const r = o?.r ?? 0.17;
+    const h = o?.h ?? 0.46;
+    const [x, y, z] = at;
+    b.lathe([[r * 0.55, 0], [r, h * 0.25], [r, h * 0.75], [r * 0.55, h]], P.windowLit, { at: [x, y - h - 0.06, z], segs: 7, ...Q });
+    b.cyl(r * 0.6, 0.06, P.black, { at: [x, y - 0.07, z], segs: 6, ...Q });
+    b.cyl(r * 0.6, 0.05, P.black, { at: [x, y - h - 0.1, z], segs: 6, ...Q });
+    if (o?.light) b.light([x, 0, z], o.light, 0xffb060);
+  });
 }
 
 const stoneGeo = (r: number) => {
@@ -142,89 +144,111 @@ export function boardPent(b: Builder, w: number, depth: number, fall: number, o:
 
 /** A storage jar: grey for Sue ware, red-brown for the medieval kilns. */
 export function jar(b: Builder, at: Vec3, s: number, color: number): void {
-  b.lathe([[0.13 * s, 0], [0.3 * s, 0.32 * s], [0.27 * s, 0.52 * s], [0.13 * s, 0.62 * s], [0.18 * s, 0.7 * s]], color, { at, segs: 7 });
+  return b.loose(() => {
+    b.lathe([[0.13 * s, 0], [0.3 * s, 0.32 * s], [0.27 * s, 0.52 * s], [0.13 * s, 0.62 * s], [0.18 * s, 0.7 * s]], color, { at, segs: 7 });
+  });
 }
 
 /** Straw rice bales (tawara) in a stack: `n` in the lowest row, lying along X. */
 export function bales(b: Builder, at: Vec3, n: number, rows: number, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    for (let r = 0; r < rows; r++) for (let i = 0; i < n - r; i++) b.log(0.24, 0.78, tint(P.thatch, (i % 2) * 0.03), { at: [0, r * 0.42, (i - (n - r - 1) / 2) * 0.5], segs: 7 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (let r = 0; r < rows; r++) for (let i = 0; i < n - r; i++) b.log(0.24, 0.78, tint(P.thatch, (i % 2) * 0.03), { at: [0, r * 0.42, (i - (n - r - 1) / 2) * 0.5], segs: 7 });
+    });
   });
 }
 
 /** A flat basket heaped with something. */
 export function basket(b: Builder, at: Vec3, fill: number, r = 0.3): void {
-  b.cyl(r * 0.85, 0.16, P.bamboo, { at, rTop: r, segs: 7 });
-  b.cone(r * 0.9, 0.16, fill, { at: [at[0], at[1] + 0.14, at[2]], segs: 7 });
+  return b.loose(() => {
+    b.cyl(r * 0.85, 0.16, P.bamboo, { at, rTop: r, segs: 7 });
+    b.cone(r * 0.9, 0.16, fill, { at: [at[0], at[1] + 0.14, at[2]], segs: 7 });
+  });
 }
 
 /** A tray or low board of dried fish, w along X. */
 export function fish(b: Builder, at: Vec3, w = 0.9): void {
-  b.box(w, 0.07, 0.5, P.sugiBoard, { at });
-  const n = Math.round(w / 0.16);
-  for (let i = 0; i < n; i++) b.box(0.07, 0.04, 0.38, i % 3 ? P.zinc : P.oakSilver, { at: [at[0] - w / 2 + 0.1 + i * 0.16, at[1] + 0.07, at[2]] });
+  return b.loose(() => {
+    b.box(w, 0.07, 0.5, P.sugiBoard, { at });
+    const n = Math.round(w / 0.16);
+    for (let i = 0; i < n; i++) b.box(0.07, 0.04, 0.38, i % 3 ? P.zinc : P.oakSilver, { at: [at[0] - w / 2 + 0.1 + i * 0.16, at[1] + 0.07, at[2]] });
+  });
 }
 
 /** Folded cloth in a pile: `n` pieces in the colours given. */
 export function cloth(b: Builder, at: Vec3, colors: number[], n = 4, w = 0.5): void {
-  for (let i = 0; i < n; i++) b.box(w - (i % 2) * 0.04, 0.09, 0.32, colors[i % colors.length], { at: [at[0], at[1] + i * 0.09, at[2]] });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.box(w - (i % 2) * 0.04, 0.09, 0.32, colors[i % colors.length], { at: [at[0], at[1] + i * 0.09, at[2]] });
+  });
 }
 
 /** A coil of rope on its side or flat. */
 export function coil(b: Builder, at: Vec3, r = 0.24): void {
-  b.add(new THREE.TorusGeometry(r * 0.72, r * 0.3, 4, 8).rotateX(Math.PI / 2).translate(0, r * 0.3, 0), P.reed, { at });
+  return b.loose(() => {
+    b.add(new THREE.TorusGeometry(r * 0.72, r * 0.3, 4, 8).rotateX(Math.PI / 2).translate(0, r * 0.3, 0), P.reed, { at });
+  });
 }
 
 /** Rolled mats standing in a bundle. */
 export function matRolls(b: Builder, at: Vec3, n = 4, h = 0.95): void {
-  for (let i = 0; i < n; i++) b.cyl(0.1, h - (i % 2) * 0.08, i % 2 ? P.tatami : P.rushMat, { at: [at[0] + (i % 3) * 0.2 - 0.2, at[1], at[2] + Math.floor(i / 3) * 0.2], segs: 6 });
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) b.cyl(0.1, h - (i % 2) * 0.08, i % 2 ? P.tatami : P.rushMat, { at: [at[0] + (i % 3) * 0.2 - 0.2, at[1], at[2] + Math.floor(i / 3) * 0.2], segs: 6 });
+  });
 }
 
 /** Chests of small drawers against a wall, facing +Z: a medicine or thread shop. */
 export function drawers(b: Builder, w: number, h: number, at: Vec3, color: number = P.keyaki): void {
-  b.box(w, h, 0.4, color, { at });
-  const n = Math.round(w / 0.45);
-  const m = Math.round(h / 0.32);
-  for (let j = 1; j < m; j++) b.box(w - 0.04, 0.025, 0.02, P.black, { at: [at[0], at[1] + (h * j) / m, at[2] + 0.2], ...Q });
-  for (let i = 1; i < n; i++) b.box(0.025, h - 0.04, 0.02, P.black, { at: [at[0] - w / 2 + (w * i) / n, at[1] + 0.02, at[2] + 0.2], ...Q });
+  return b.loose(() => {
+    b.box(w, h, 0.4, color, { at });
+    const n = Math.round(w / 0.45);
+    const m = Math.round(h / 0.32);
+    for (let j = 1; j < m; j++) b.box(w - 0.04, 0.025, 0.02, P.black, { at: [at[0], at[1] + (h * j) / m, at[2] + 0.2], ...Q });
+    for (let i = 1; i < n; i++) b.box(0.025, h - 0.04, 0.02, P.black, { at: [at[0] - w / 2 + (w * i) / n, at[1] + 0.02, at[2] + 0.2], ...Q });
+  });
 }
 
 // ------------------------------------------------------------------ living things
 
 /** A person in a plain robe, standing or (`sit`) sitting on the ground, with a sedge hat if given. */
 export function person(b: Builder, at: Vec3, robe: number, o?: { hat?: boolean; sit?: boolean; load?: number; rotY?: number }): void {
-  const h = o?.sit ? 0.62 : 1.32;
-  b.group({ at, rotY: o?.rotY }, () => {
-    b.cyl(o?.sit ? 0.3 : 0.2, h, robe, { rTop: 0.14, segs: 6 });
-    b.sphere(0.13, 0xd8ae8c, { at: [0, h + 0.11, 0], segs: 5 });
-    if (o?.hat) b.cone(0.3, 0.17, P.reed, { at: [0, h + 0.17, 0], segs: 7 });
-    else b.sphere(0.1, P.black, { at: [0, h + 0.2, -0.04], segs: 5 });
-    if (o?.load) b.box(0.42, 0.55, 0.3, o.load, { at: [0, h - 0.6, -0.3] });
+  return b.loose(() => {
+    const h = o?.sit ? 0.62 : 1.32;
+    b.group({ at, rotY: o?.rotY }, () => {
+      b.cyl(o?.sit ? 0.3 : 0.2, h, robe, { rTop: 0.14, segs: 6 });
+      b.sphere(0.13, 0xd8ae8c, { at: [0, h + 0.11, 0], segs: 5 });
+      if (o?.hat) b.cone(0.3, 0.17, P.reed, { at: [0, h + 0.17, 0], segs: 7 });
+      else b.sphere(0.1, P.black, { at: [0, h + 0.2, -0.04], segs: 5 });
+      if (o?.load) b.box(0.42, 0.55, 0.3, o.load, { at: [0, h - 0.6, -0.3] });
+    });
   });
 }
 
 /** A small stocky horse, nose toward local +X, with a pack on its saddle if a colour is given. */
 export function horse(b: Builder, at: Vec3, rotY: number, coat: number, pack?: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.15, 0.5, 0.42, coat, { at: [0, 0.68, 0] });
-    for (const x of [-0.45, 0.45]) for (const z of [-0.13, 0.13]) b.box(0.12, 0.7, 0.11, tint(coat, -0.04), { at: [x, 0, z] });
-    b.beam([0.42, 1.0, 0], [0.82, 1.42, 0], 0.2, 0.32, coat);
-    b.beam([0.74, 1.46, 0], [1.14, 1.2, 0], 0.17, 0.2, coat);
-    b.beam([0.3, 1.18, 0], [0.7, 1.58, 0], 0.06, 0.14, P.oakDark);
-    b.beam([-0.56, 1.1, 0], [-0.76, 0.5, 0], 0.09, 0.09, P.oakDark);
-    if (pack) {
-      for (const k of [-1, 1]) b.box(0.6, 0.42, 0.28, pack, { at: [-0.05, 0.8, k * 0.35] });
-      b.box(0.5, 0.18, 0.44, P.oakDark, { at: [-0.05, 1.16, 0] });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.15, 0.5, 0.42, coat, { at: [0, 0.68, 0] });
+      for (const x of [-0.45, 0.45]) for (const z of [-0.13, 0.13]) b.box(0.12, 0.7, 0.11, tint(coat, -0.04), { at: [x, 0, z] });
+      b.beam([0.42, 1.0, 0], [0.82, 1.42, 0], 0.2, 0.32, coat);
+      b.beam([0.74, 1.46, 0], [1.14, 1.2, 0], 0.17, 0.2, coat);
+      b.beam([0.3, 1.18, 0], [0.7, 1.58, 0], 0.06, 0.14, P.oakDark);
+      b.beam([-0.56, 1.1, 0], [-0.76, 0.5, 0], 0.09, 0.09, P.oakDark);
+      if (pack) {
+        for (const k of [-1, 1]) b.box(0.6, 0.42, 0.28, pack, { at: [-0.05, 0.8, k * 0.35] });
+        b.box(0.5, 0.18, 0.44, P.oakDark, { at: [-0.05, 1.16, 0] });
+      }
+    });
   });
 }
 
 export function dog(b: Builder, at: Vec3, rotY: number, coat: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.2, 0.18, coat, { at: [0, 0.24, 0] });
-    for (const x of [-0.19, 0.19]) b.box(0.06, 0.26, 0.16, coat, { at: [x, 0, 0] });
-    b.box(0.22, 0.17, 0.15, coat, { at: [0.33, 0.38, 0] });
-    b.beam([-0.24, 0.4, 0], [-0.36, 0.58, 0], 0.06, 0.06, coat);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.2, 0.18, coat, { at: [0, 0.24, 0] });
+      for (const x of [-0.19, 0.19]) b.box(0.06, 0.26, 0.16, coat, { at: [x, 0, 0] });
+      b.box(0.22, 0.17, 0.15, coat, { at: [0.33, 0.38, 0] });
+      b.beam([-0.24, 0.4, 0], [-0.36, 0.58, 0], 0.06, 0.06, coat);
+    });
   });
 }
 
@@ -246,23 +270,27 @@ export function well(b: Builder, at: Vec3, color: number, o?: { roof?: number })
 
 /** A bicycle along local X, front wheel at +X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.52, 0.52]) b.add(new THREE.TorusGeometry(0.31, 0.025, 3, 9), 0x1d1d1f, { at: [x, 0.33, 0], ...Q });
-    b.beam([-0.52, 0.33, 0], [-0.08, 0.78, 0], 0.035, 0.035, color, Q);
-    b.beam([-0.1, 0.3, 0], [0.4, 0.78, 0], 0.035, 0.035, color, Q);
-    b.beam([0.52, 0.33, 0], [0.38, 0.92, 0], 0.035, 0.035, color, Q);
-    b.box(0.06, 0.04, 0.5, P.steel, { at: [0.36, 0.9, 0], ...Q });
-    b.box(0.24, 0.06, 0.13, P.black, { at: [-0.1, 0.8, 0], ...Q });
-    b.box(0.28, 0.2, 0.3, P.steel, { at: [0.6, 0.72, 0], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.52, 0.52]) b.add(new THREE.TorusGeometry(0.31, 0.025, 3, 9), 0x1d1d1f, { at: [x, 0.33, 0], ...Q });
+      b.beam([-0.52, 0.33, 0], [-0.08, 0.78, 0], 0.035, 0.035, color, Q);
+      b.beam([-0.1, 0.3, 0], [0.4, 0.78, 0], 0.035, 0.035, color, Q);
+      b.beam([0.52, 0.33, 0], [0.38, 0.92, 0], 0.035, 0.035, color, Q);
+      b.box(0.06, 0.04, 0.5, P.steel, { at: [0.36, 0.9, 0], ...Q });
+      b.box(0.24, 0.06, 0.13, P.black, { at: [-0.1, 0.8, 0], ...Q });
+      b.box(0.28, 0.2, 0.3, P.steel, { at: [0.6, 0.72, 0], ...Q });
+    });
   });
 }
 
 /** A parked car for a big car park: a body, a glass band and a roof, 24 triangles and a few more. Nose toward +Z. */
 export function simpleCar(b: Builder, at: Vec3, rotY: number, color: number, kind: 'car' | 'van' = 'car'): void {
-  const h = kind === 'van' ? 1.55 : 1.0;
-  b.group({ at, rotY }, () => {
-    b.box(1.62, 0.6, 3.9, color, { at: [0, 0.22, 0], ...Q });
-    b.box(1.46, 0.42, kind === 'van' ? 3.1 : 2.1, P.windowDark, { at: [0, 0.82, -0.2], ...Q, glow: false });
-    b.box(1.4, 0.08, kind === 'van' ? 2.9 : 1.7, color, { at: [0, h - 0.0 + (kind === 'van' ? -0.33 : 0.23), -0.2], ...Q });
+  return b.loose(() => {
+    const h = kind === 'van' ? 1.55 : 1.0;
+    b.group({ at, rotY }, () => {
+      b.box(1.62, 0.6, 3.9, color, { at: [0, 0.22, 0], ...Q });
+      b.box(1.46, 0.42, kind === 'van' ? 3.1 : 2.1, P.windowDark, { at: [0, 0.82, -0.2], ...Q, glow: false });
+      b.box(1.4, 0.08, kind === 'van' ? 2.9 : 1.7, color, { at: [0, h - 0.0 + (kind === 'van' ? -0.33 : 0.23), -0.2], ...Q });
+    });
   });
 }

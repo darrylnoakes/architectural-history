@@ -144,7 +144,7 @@ export const royalManufactory: BuildingDef = {
 
     // ---- the court: tenter frames and bales; behind, a washing place on the river
     for (const z of [2.0, 4.0, 6.0]) tenter(b, 6.0, z, 7, b.pick([P.doorBlue, P.cream, P.voletGris, 0x7a2e2a]));
-    for (let i = 0; i < 4; i++) b.box(0.9, 0.7, 0.8, P.cream, { at: [-6.5 + (i % 2), Math.floor(i / 2) * 0.7, 3.0] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.box(0.9, 0.7, 0.8, P.cream, { at: [-6.5 + (i % 2), Math.floor(i / 2) * 0.7, 3.0] }); });
     washingSteps(b, 7.38, stone);
     washingSteps(b, -7.38, stone);
 

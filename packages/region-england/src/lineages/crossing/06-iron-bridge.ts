@@ -54,7 +54,7 @@ export const ironBridge: BuildingDef = {
     };
 
     // abutments: sandstone, with a skewback ledge where the ribs spring
-    b.sym((s) => {
+    b.solid(() => b.sym((s) => {
       const pts: ZY[] = [];
       for (const z of steps(8, A + 0.3, END)) pts.push([s * z, under(z)]);
       pts.push([s * END, -0.4], [s * BANK, -0.4], [s * BANK, BED - 0.1], [s * A, BED - 0.1], [s * A, spring], [s * (A + 0.3), spring + 0.4]);
@@ -62,7 +62,7 @@ export const ironBridge: BuildingDef = {
       // ashlar quoins and a projecting plinth
       b.box(W + 1.4, 0.4, 0.5, tint(stone, -0.05), { at: [0, BED - 0.1, s * (A + 0.15)] });
       b.sym((t) => b.box(0.5, under(A + 0.6) - BED, 0.6, tint(stone, 0.05), { at: [t * (W / 2 + 0.4), BED - 0.1, s * (A + 0.55)] }));
-    });
+    }));
 
     // the five rib frames
     const main = (n: number) => {

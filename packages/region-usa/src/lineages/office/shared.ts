@@ -172,8 +172,10 @@ export function flagpole(b: Builder, at: Vec3, h: number, colors: number[] = [P.
   b.sphere(0.11, P.gold, { at: [at[0], at[1] + h + 0.05, at[2]], segs: 6 });
   const fw = 1.6;
   const fh = 1.0;
-  colors.forEach((c, i) => {
-    b.box(0.03, fh / colors.length, fw, c, { at: [at[0], at[1] + h - 0.15 - ((i + 1) * fh) / colors.length, at[2] + fw / 2 + 0.06], jitter: false });
+  b.loose(() => {
+    colors.forEach((c, i) => {
+      b.box(0.03, fh / colors.length, fw, c, { at: [at[0], at[1] + h - 0.15 - ((i + 1) * fh) / colors.length, at[2] + fw / 2 + 0.06], jitter: false });
+    });
   });
 }
 

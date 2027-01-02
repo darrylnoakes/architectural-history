@@ -41,7 +41,7 @@ export const stockade: BuildingDef = {
     for (const x of [6.4, 10.6]) b.collider(3, 3.8, { at: [x, 0, 13] });
 
     // ---- the day's work: planks, gravel, a generator, a kitchen fire under a lean-to
-    for (let i = 0; i < 4; i++) M.box(-6.8 + (i % 2) * 0.1, -3.4, 0.03 + i * 0.16, 0.17 + i * 0.16, 12.2 + (i % 2) * 0.1, 13.6, tint(P.stockadeTimber, 0.03 - i * 0.02));
+    M.loose(() => { for (let i = 0; i < 4; i++) M.box(-6.8 + (i % 2) * 0.1, -3.4, 0.03 + i * 0.16, 0.17 + i * 0.16, 12.2 + (i % 2) * 0.1, 13.6, tint(P.stockadeTimber, 0.03 - i * 0.02)); });
     M.turn([[1.7, 0], [0.9, 0.7], [0, 1.05]], 9, -10.4, 0.03, 13.6, P.gravel);
     M.box(-1.1, 1.1, 0.05, 1.05, -8.6, -7.2, tint(P.doorGreenLevant, -0.05));
     M.lean(-1.6, 1.6, -9, -6.8, 1.9, 2.2, P.tinSheet);
@@ -49,8 +49,10 @@ export const stockade: BuildingDef = {
     M.rod([1, 1.9, -7], [0.4, 7.6, -1], 0.04, P.iron);
     b.collider(2.4, 1.6, { at: [0, 0, -7.9] });
     // shower and wash stand at the back, a long table
-    M.box(-2.6, 2.6, 0.72, 0.8, -14.4, -13.6, P.stockadeTimber, { under: true });
-    for (const s of [-1, 1]) { M.box(-2.6, 2.6, 0.42, 0.48, -14 + s * 0.8 - 0.15, -14 + s * 0.8 + 0.15, P.stockadeTimber, { under: true }); M.box(s * 2 - 0.06, s * 2 + 0.06, 0, 0.72, -14.8, -13.2, P.stockadeTimber); }
+    M.loose(() => {
+      M.box(-2.6, 2.6, 0.72, 0.8, -14.4, -13.6, P.stockadeTimber, { under: true });
+      for (const s of [-1, 1]) { M.box(-2.6, 2.6, 0.42, 0.48, -14 + s * 0.8 - 0.15, -14 + s * 0.8 + 0.15, P.stockadeTimber, { under: true }); M.box(s * 2 - 0.06, s * 2 + 0.06, 0, 0.72, -14.8, -13.2, P.stockadeTimber); }
+    });
     waterCart(M, 5.2, -13.6, 0.5);
     lampPost(b, M, -6.4, 9.8, 4.2, 5);
     lampPost(b, M, 6.4, -3, 4.2, 5);

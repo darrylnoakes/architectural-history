@@ -115,9 +115,13 @@ export const fieldBlocks: BuildingDef = {
       if (t < 0.35) {
         // a pigeon loft of scrap boards on legs
         const x = xm - s * 2.4;
-        for (const q of [-0.8, 0.8]) m.box(x + q - 0.05, x + q + 0.05, y, y + 0.9, zc - 0.1, zc + 0.1, 0x8a6a48);
-        m.box(x - 1, x + 1, y + 0.9, y + 2.0, zc - 0.6, zc + 0.6, tint(0x8a6a48, 0.05), { under: true });
-        for (const q of [-0.6, 0, 0.6]) m.pane('+z', zc + 0.6, x + q - 0.14, x + q + 0.14, y + 1.2, y + 1.6, SHADE, 0.02);
+        m.loose(() => {
+          for (const q of [-0.8, 0.8]) m.box(x + q - 0.05, x + q + 0.05, y, y + 0.9, zc - 0.1, zc + 0.1, 0x8a6a48);
+        });
+        m.loose(() => m.box(x - 1, x + 1, y + 0.9, y + 2.0, zc - 0.6, zc + 0.6, tint(0x8a6a48, 0.05), { under: true }));
+        m.loose(() => {
+          for (const q of [-0.6, 0, 0.6]) m.pane('+z', zc + 0.6, x + q - 0.14, x + q + 0.14, y + 1.2, y + 1.6, SHADE, 0.02);
+        });
       } else if (t < 0.7) stalks(m, xm - s * 2.2, y, zc, 3, 5, 0xa88f62, 0.2);
       else washing(m, [x0 + 0.8, y + 1.8, z1 - 3], [x1 - 0.8, y + 1.8, z1 - 3.4], 6, i);
       if (late || trait(b, k + 'k') < 0.4) tank(m, xm - s * 3.2, y, z0 + 2.2, 0.6, i % 3 ? P.sintexBlack : P.cladBlue);
@@ -129,14 +133,14 @@ export const fieldBlocks: BuildingDef = {
       m.floor(-19.95, 19.95, -19.9, 19.9, 0.012, dirt);
       for (const [x0, x1] of [[-10.3, -7.3], [7.1, 10.1]]) m.floor(x0 + 0.3, x1 - 0.3, -19.9, 19.9, 0.022, tint(dirt, -0.03));
       // the strip that is still a field, its ditch, and what grows on it
-      m.box(2.9, 6.5, 0, 0.32, -13.5, 18.8, P.berseemGreen);
+      m.lasting(() => m.box(2.9, 6.5, 0, 0.32, -13.5, 18.8, P.berseemGreen));
       for (let i = 0; i < 5; i++) m.box(2.9, 6.5, 0, 0.4, -7.2 + i * 6.4 - 0.12, -7.2 + i * 6.4 + 0.12, P.floodSilt);
       m.floor(6.55, 7.0, -13.5, 18.8, 0.03, P.nileWater);
       m.box(2.9, 6.5, 0, 0.12, -19.6, -13.9, mix(P.floodSilt, P.mudPlasterNile, 0.55));
       for (const h of list) m.box(h.x0, h.x1, 0, G, h.z0, h.z1, conc, { top: false });
       // rubble, sand and bricks for the next piece of work
-      m.turn([[1.1, 0], [0.6, 0.5], [0, 0.85]], 7, 8.9, 0, -18.2, P.desertSand);
-      m.box(-9.9, -8.9, 0, 0.8, -19.6, -18.2, P.redBrickInfill);
+      m.loose(() => m.turn([[1.1, 0], [0.6, 0.5], [0, 0.85]], 7, 8.9, 0, -18.2, P.desertSand));
+      m.loose(() => m.box(-9.9, -8.9, 0, 0.8, -19.6, -18.2, P.redBrickInfill));
       pot(m, -7.0, 0, 1.2, 0.26);
       for (const z of [18.9, 1.2, -16]) pole(m, 7.6, z, 7.6);
       for (const o of [-0.5, 0.5]) { m.wire([7.6 + o, 7.3, 18.9], [7.6 + o, 7.3, 1.2], 0.5); m.wire([7.6 + o, 7.3, 1.2], [7.6 + o, 7.3, -16], 0.5); }

@@ -126,8 +126,10 @@ export const domedShrine: BuildingDef = {
     if (!later) {
       const G = new Bag(), M = new Bag();
       for (const [x, z, l, r] of [[8.7, -11.2, 2.1, 0.03], [8.6, -9, 2.0, -0.04], [8.9, -6.7, 2.2, 0.02], [8.5, -4.4, 2.0, 0.05], [8.8, -2.2, 1.5, -0.03], [8.6, 0.2, 2.1, 0.02], [-8.6, -11, 2.1, -0.03], [-8.8, -8.8, 1.4, 0.04], [-8.5, -6.6, 2.1, 0.02], [-8.7, -4.2, 2.0, -0.02], [8.4, 2.6, 2.0, 0.04]]) graveBench(G, M, x, z, l, r);
-      G.put(b, P.limePlasterLevant);
-      M.put(b, P.melekeLimestone);
+      b.lasting(() => {
+        G.put(b, P.limePlasterLevant);
+        M.put(b, P.melekeLimestone);
+      });
     }
     cisternHead(b, [6.9, 0.06, 8.6], 0, { r: 0.6 });
     carob(b, 8.2, [-7.6, 0, 6.4], { seed: 4 });

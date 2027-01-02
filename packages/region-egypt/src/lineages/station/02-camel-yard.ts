@@ -32,8 +32,8 @@ function build(b: Builder): void {
   b.box(1.2, 2.2, 0.12, P.cedarMast, { at: [-3.4, 0.05, oz - od / 2 - 0.02], ...Q });
   wallRects(b, [[4.4, 2.0, 0.55, 0.6], [1.4, 2.0, 0.55, 0.6]], SHADE, [-3.4, 0, oz - od / 2], '-z', 0.02);
   // the strongbox and a jar inside the door
-  boxes(b, [[-5.4, 0.05, oz - od / 2 - 0.6, 1.1, 0.65, 0.65]], P.cedarMast);
-  boxes(b, [[-5.75, 0.04, oz - od / 2 - 0.6, 0.08, 0.68, 0.69], [-5.05, 0.04, oz - od / 2 - 0.6, 0.08, 0.68, 0.69]], P.iron);
+  b.loose(() => boxes(b, [[-5.4, 0.05, oz - od / 2 - 0.6, 1.1, 0.65, 0.65]], P.cedarMast));
+  b.loose(() => boxes(b, [[-5.75, 0.04, oz - od / 2 - 0.6, 0.08, 0.68, 0.69], [-5.05, 0.04, oz - od / 2 - 0.6, 0.08, 0.68, 0.69]], P.iron));
 
   // ---- the tariff: a plain slab with rows of strokes, set up where everyone must pass
   const tx = -1.4, tz = fz + 0.55;
@@ -67,12 +67,12 @@ function build(b: Builder): void {
 
   // ---- the scale: a beam on a post frame, a bale in one pan and weights in the other
   const sx = -2.6, sz = 4.6;
-  bars(b, [[[sx - 0.9, 0, sz - 0.7], [sx, 2.7, sz]], [[sx + 0.9, 0, sz - 0.7], [sx, 2.7, sz]], [[sx, 0, sz + 1], [sx, 2.7, sz]]], 0.07, P.cedarMast);
-  bars(b, [[[sx - 1.6, 2.3, sz], [sx + 1.6, 2.3, sz]]], 0.07, P.oakDark);
-  bars(b, [[sx, 2.7, sz, sx, 2.3, sz], ...[-1.5, 1.5].flatMap((u) => [-0.4, 0.4].map((e) => [sx + u, 2.3, sz, sx + u + e, 0.8, sz]))].map((r) => [[r[0]!, r[1]!, r[2]!], [r[3]!, r[4]!, r[5]!]] as const), 0.02, P.reedMat);
-  boxes(b, [[sx - 1.5, 0.74, sz, 1.0, 0.07, 0.8], [sx + 1.5, 0.74, sz, 1.0, 0.07, 0.8]], P.bronze, { under: true });
+  b.loose(() => bars(b, [[[sx - 0.9, 0, sz - 0.7], [sx, 2.7, sz]], [[sx + 0.9, 0, sz - 0.7], [sx, 2.7, sz]], [[sx, 0, sz + 1], [sx, 2.7, sz]]], 0.07, P.cedarMast));
+  b.loose(() => bars(b, [[[sx - 1.6, 2.3, sz], [sx + 1.6, 2.3, sz]]], 0.07, P.oakDark));
+  b.loose(() => bars(b, [[sx, 2.7, sz, sx, 2.3, sz], ...[-1.5, 1.5].flatMap((u) => [-0.4, 0.4].map((e) => [sx + u, 2.3, sz, sx + u + e, 0.8, sz]))].map((r) => [[r[0]!, r[1]!, r[2]!], [r[3]!, r[4]!, r[5]!]] as const), 0.02, P.reedMat));
+  b.loose(() => boxes(b, [[sx - 1.5, 0.74, sz, 1.0, 0.07, 0.8], [sx + 1.5, 0.74, sz, 1.0, 0.07, 0.8]], P.bronze, { under: true }));
   bales(b, [[sx - 1.5, 0.81, sz]], P.linenSail, 0.85, 0.42, 0.55);
-  boxes(b, [[sx + 1.3, 0.81, sz, 0.35, 0.28, 0.35], [sx + 1.72, 0.81, sz, 0.28, 0.22, 0.28]], P.basaltBlack);
+  b.loose(() => boxes(b, [[sx + 1.3, 0.81, sz, 0.35, 0.28, 0.35], [sx + 1.72, 0.81, sz, 0.28, 0.22, 0.28]], P.basaltBlack));
 
   // ---- camels loading and leaving, two donkeys, jars waiting in rows
   camel(b, [4.2, 0, 9.6], 0, { load: P.terracotta });
@@ -85,12 +85,12 @@ function build(b: Builder): void {
   donkey(b, [11.4, 0, 7.6], -0.7, { panniers: true });
   jars(b, [...grid(6, 3, 0.5, 0.52, -10.6, 5.6)], P.terracotta, true);
   bales(b, [...baleStack(-15.6, 7.4, 3, 2), [-15.6, 0, 8.5]], P.linenSail);
-  turned(b, [[0.32, 0], [0.42, 0.36], [0, 0.34]], 7, [[12.6, 0, 11.6], [13.6, 0, 11.9], [13.0, 0, 12.8]], P.palmLog);
+  b.loose(() => turned(b, [[0.32, 0], [0.42, 0.36], [0, 0.34]], 7, [[12.6, 0, 11.6], [13.6, 0, 11.9], [13.0, 0, 12.8]], P.palmLog));
   datePalm(b, 9, [15.6, 0, 11.6], { seed: 3 });
   datePalm(b, 7.5, [-16.4, 0, 12.2], { seed: 7 });
 
   // a lamp in a niche by the counter, and one over the gate
-  boxes(b, [[-9.0, 1.7, fz + 0.03, 0.14, 0.16, 0.08], [GX - 1.9, 2.4, Z + 0.7, 0.14, 0.16, 0.08]], P.windowLit);
+  b.loose(() => boxes(b, [[-9.0, 1.7, fz + 0.03, 0.14, 0.16, 0.08], [GX - 1.9, 2.4, Z + 0.7, 0.14, 0.16, 0.08]], P.windowLit));
   b.light([-8.6, 0, fz + 0.9], 2.6, 0xffa850);
   b.light([GX - 1.4, 0, Z + 1.3], 2.4, 0xffa850);
 

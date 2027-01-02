@@ -30,9 +30,12 @@ export type Side = '+z' | '-z' | '+x' | '-x';
 export type V = [number, number, number];
 interface Look { mat?: 'matte' | 'glass'; glow?: boolean }
 
+type Fate = '' | 'loose' | 'lasting';
+
 /** Collects triangles by colour; `flush` turns each colour into one piece of the model. */
 export class Batch {
-  private sets = new Map<string, { c: number; o: Look; pos: number[] }>();
+  private sets = new Map<string, { c: number; o: Look; fate: Fate; pos: number[] }>();
+  private fate: Fate = '';
   private ox = 0;
   private oy = 0;
   private oz = 0;
@@ -50,10 +53,30 @@ export class Batch {
     [this.ox, this.oy, this.oz, this.sx] = keep;
   }
 
+  /** What `fn` draws into the batch is loose (see `Builder.loose`): it is kept apart, and is gone from a ruin. */
+  loose<T>(fn: () => T): T {
+    return this.fated('loose', fn);
+  }
+
+  /** What `fn` draws stands whole in a ruin (see `Builder.lasting`). */
+  lasting<T>(fn: () => T): T {
+    return this.fated('lasting', fn);
+  }
+
+  private fated<T>(fate: Fate, fn: () => T): T {
+    const was = this.fate;
+    if (was !== 'loose') this.fate = fate;
+    try {
+      return fn();
+    } finally {
+      this.fate = was;
+    }
+  }
+
   tri(p: V, q: V, r: V, c: number, o: Look = {}): void {
-    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}`;
+    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}|${this.fate}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, o: { mat: o.mat, glow: o.glow }, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, o: { mat: o.mat, glow: o.glow }, fate: this.fate, pos: [] }));
     for (const v of this.sx > 0 ? [p, q, r] : [p, r, q]) s.pos.push(this.ox + this.sx * v[0], this.oy + v[1], this.oz + v[2]);
   }
 
@@ -252,11 +275,13 @@ export class Batch {
   }
 
   flush(): void {
-    for (const { c, o, pos } of this.sets.values()) {
+    for (const { c, o, fate, pos } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
-      this.b.add(g, c, { ...o, jitter: false });
+      const add = () => this.b.add(g, c, { ...o, jitter: false });
+      if (fate) this.b[fate](add);
+      else add();
     }
     this.sets.clear();
   }
@@ -302,22 +327,26 @@ export function brickwork(m: Batch, f: Side, p: number, u0: number, u1: number, 
 
 /** A round pot: 30 triangles, dark inside. */
 export function pot(m: Batch, x: number, y: number, z: number, r: number, c: number): void {
-  m.turn([[r * 0.5, 0], [r, r * 0.85], [r * 0.55, r * 1.65]], 6, x, y, z, c);
-  m.turn([[r * 0.55, r * 1.65], [0, r * 1.5]], 6, x, y, z, SHADE);
+  return m.loose(() => {
+    m.turn([[r * 0.5, 0], [r, r * 0.85], [r * 0.55, r * 1.65]], 6, x, y, z, c);
+    m.turn([[r * 0.55, r * 1.65], [0, r * 1.5]], 6, x, y, z, SHADE);
+  });
 }
 
 /** Cloths on a line between two points; both sides show. */
 export function washing(m: Batch, p: V, q: V, n: number, key: number): void {
-  m.rod(p, q, 0.025, P.oakDark);
-  const cols = [P.saffron, P.white, P.distemperBlue, P.sindoor, P.marigold, P.distemperPink, P.white, P.doorGreen];
-  const l = Math.hypot(q[0] - p[0], q[2] - p[2]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2), w = Math.min(0.55, (l / n) * 0.4) / l, h = 0.7 + ((i + key) % 3) * 0.28;
-    const A = (s: number, dy: number): V => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s - dy, p[2] + (q[2] - p[2]) * s];
-    const c = cols[(key + i * 3) % 8];
-    m.quad(A(t - w, h), A(t + w, h), A(t + w, 0), A(t - w, 0), c);
-    m.quad(A(t + w, h), A(t - w, h), A(t - w, 0), A(t + w, 0), c);
-  }
+  return m.loose(() => {
+    m.rod(p, q, 0.025, P.oakDark);
+    const cols = [P.saffron, P.white, P.distemperBlue, P.sindoor, P.marigold, P.distemperPink, P.white, P.doorGreen];
+    const l = Math.hypot(q[0] - p[0], q[2] - p[2]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.2), w = Math.min(0.55, (l / n) * 0.4) / l, h = 0.7 + ((i + key) % 3) * 0.28;
+      const A = (s: number, dy: number): V => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s - dy, p[2] + (q[2] - p[2]) * s];
+      const c = cols[(key + i * 3) % 8];
+      m.quad(A(t - w, h), A(t + w, h), A(t + w, 0), A(t - w, 0), c);
+      m.quad(A(t + w, h), A(t - w, h), A(t - w, 0), A(t + w, 0), c);
+    }
+  });
 }
 
 /** The black plastic water tank. */
@@ -348,48 +377,54 @@ export function dish(m: Batch, x: number, y: number, z: number): void {
 
 /** A scooter or motor cycle, its nose toward local +z. */
 export function scooter(b: Builder, at: Vec3, rotY: number, c: number): void {
-  b.group({ at, rotY }, () => batch(b, (m) => {
-    for (const z of [-0.55, 0.6]) m.wheel(0, 0.25, z, 0.25, 0.1, 0x1d1d1f, 6);
-    m.box(-0.17, 0.17, 0.35, 0.77, -0.8, -0.05, c);
-    m.box(-0.13, 0.13, 0.77, 0.89, -0.78, 0.02, P.black);
-    m.box(-0.15, 0.15, 0.27, 0.35, -0.07, 0.43, c);
-    m.box(-0.18, 0.18, 0.3, 1.0, 0.43, 0.53, c);
-    m.box(-0.31, 0.31, 1.02, 1.07, 0.4, 0.45, P.black);
-  }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => batch(b, (m) => {
+      for (const z of [-0.55, 0.6]) m.wheel(0, 0.25, z, 0.25, 0.1, 0x1d1d1f, 6);
+      m.box(-0.17, 0.17, 0.35, 0.77, -0.8, -0.05, c);
+      m.box(-0.13, 0.13, 0.77, 0.89, -0.78, 0.02, P.black);
+      m.box(-0.15, 0.15, 0.27, 0.35, -0.07, 0.43, c);
+      m.box(-0.18, 0.18, 0.3, 1.0, 0.43, 0.53, c);
+      m.box(-0.31, 0.31, 1.02, 1.07, 0.4, 0.45, P.black);
+    }));
+  });
 }
 
 /** A bicycle on its stand, along local z. */
 export function bicycle(b: Builder, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => batch(b, (m) => {
-    for (const z of [-0.55, 0.55]) m.wheel(0, 0.33, z, 0.33, 0.04, 0x3a3a3a, 8);
-    m.rod([0, 0.33, -0.55], [0, 0.85, 0.05], 0.05, P.black);
-    m.rod([0, 0.85, -0.15], [0, 0.33, 0.05], 0.05, P.black);
-    m.rod([0, 0.4, 0], [0, 0.85, 0.4], 0.05, P.black);
-    m.rod([0, 0.33, 0.55], [0, 1.0, 0.4], 0.05, P.black);
-    m.box(-0.26, 0.26, 0.98, 1.03, 0.36, 0.42, P.steel);
-    m.box(-0.08, 0.08, 0.9, 0.97, -0.3, -0.05, P.oakDark);
-  }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => batch(b, (m) => {
+      for (const z of [-0.55, 0.55]) m.wheel(0, 0.33, z, 0.33, 0.04, 0x3a3a3a, 8);
+      m.rod([0, 0.33, -0.55], [0, 0.85, 0.05], 0.05, P.black);
+      m.rod([0, 0.85, -0.15], [0, 0.33, 0.05], 0.05, P.black);
+      m.rod([0, 0.4, 0], [0, 0.85, 0.4], 0.05, P.black);
+      m.rod([0, 0.33, 0.55], [0, 1.0, 0.4], 0.05, P.black);
+      m.box(-0.26, 0.26, 0.98, 1.03, 0.36, 0.42, P.steel);
+      m.box(-0.08, 0.08, 0.9, 0.97, -0.3, -0.05, P.oakDark);
+    }));
+  });
 }
 
 /** A donkey, nose toward local +z, with a pair of panniers if it is at work. */
 export function donkey(b: Builder, at: Vec3, rotY: number, load: boolean, c: number = 0x8c857b): void {
-  b.group({ at, rotY }, () => batch(b, (m) => {
-    for (const x of [-0.14, 0.14]) for (const z of [-0.42, 0.4]) m.box(x - 0.05, x + 0.05, 0, 0.6, z - 0.06, z + 0.06, tint(c, -0.06), { top: false });
-    m.box(-0.22, 0.22, 0.55, 1.0, -0.55, 0.5, c, { under: true });
-    m.quad([-0.1, 0.8, 0.5], [0.1, 0.8, 0.5], [0.09, 1.2, 0.78], [-0.09, 1.2, 0.78], c);
-    m.quad([0.1, 1.0, 0.3], [-0.1, 1.0, 0.3], [-0.09, 1.36, 0.62], [0.09, 1.36, 0.62], tint(c, -0.12));
-    for (const x of [-1, 1]) {
-      const s: V[] = [[x * 0.1, 0.8, 0.5], [x * 0.1, 1.0, 0.3], [x * 0.09, 1.36, 0.62], [x * 0.09, 1.2, 0.78]];
-      if (x > 0) m.quad(s[0], s[1], s[2], s[3], c);
-      else m.quad(s[3], s[2], s[1], s[0], c);
-      m.tri([x * 0.04, 1.36, 0.62], [x * 0.12, 1.36, 0.62], [x * 0.12, 1.62, 0.56], c);
-      m.tri([x * 0.12, 1.36, 0.62], [x * 0.04, 1.36, 0.62], [x * 0.12, 1.62, 0.56], c);
-      if (load) m.taper(x > 0 ? 0.22 : -0.55, x > 0 ? 0.55 : -0.22, 0.55, 1.05, -0.35, 0.3, -0.04, P.rushMat);
-    }
-    m.box(-0.1, 0.1, 1.1, 1.36, 0.55, 1.0, c, { under: true });
-    m.box(-0.08, 0.08, 1.1, 1.26, 1.0, 1.08, P.white, { under: true });
-    m.rod([0, 0.95, -0.55], [0, 0.45, -0.66], 0.05, tint(c, -0.12));
-  }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => batch(b, (m) => {
+      for (const x of [-0.14, 0.14]) for (const z of [-0.42, 0.4]) m.box(x - 0.05, x + 0.05, 0, 0.6, z - 0.06, z + 0.06, tint(c, -0.06), { top: false });
+      m.box(-0.22, 0.22, 0.55, 1.0, -0.55, 0.5, c, { under: true });
+      m.quad([-0.1, 0.8, 0.5], [0.1, 0.8, 0.5], [0.09, 1.2, 0.78], [-0.09, 1.2, 0.78], c);
+      m.quad([0.1, 1.0, 0.3], [-0.1, 1.0, 0.3], [-0.09, 1.36, 0.62], [0.09, 1.36, 0.62], tint(c, -0.12));
+      for (const x of [-1, 1]) {
+        const s: V[] = [[x * 0.1, 0.8, 0.5], [x * 0.1, 1.0, 0.3], [x * 0.09, 1.36, 0.62], [x * 0.09, 1.2, 0.78]];
+        if (x > 0) m.quad(s[0], s[1], s[2], s[3], c);
+        else m.quad(s[3], s[2], s[1], s[0], c);
+        m.tri([x * 0.04, 1.36, 0.62], [x * 0.12, 1.36, 0.62], [x * 0.12, 1.62, 0.56], c);
+        m.tri([x * 0.12, 1.36, 0.62], [x * 0.04, 1.36, 0.62], [x * 0.12, 1.62, 0.56], c);
+        if (load) m.taper(x > 0 ? 0.22 : -0.55, x > 0 ? 0.55 : -0.22, 0.55, 1.05, -0.35, 0.3, -0.04, P.rushMat);
+      }
+      m.box(-0.1, 0.1, 1.1, 1.36, 0.55, 1.0, c, { under: true });
+      m.box(-0.08, 0.08, 1.1, 1.26, 1.0, 1.08, P.white, { under: true });
+      m.rod([0, 0.95, -0.55], [0, 0.45, -0.66], 0.05, tint(c, -0.12));
+    }));
+  });
 }
 
 /** A ring of wall round a well, the dark water in it, and (if `frame`) two posts with a beam and a rope. */
@@ -400,8 +435,10 @@ export function well(m: Batch, x: number, z: number, r: number, wall: number, ap
   if (!frame) return;
   for (const s of [-1, 1]) m.box(x + s * (r + 0.1) - 0.07, x + s * (r + 0.1) + 0.07, 0.2, 2.1, z - 0.07, z + 0.07, P.oakDark);
   m.box(x - r - 0.35, x + r + 0.35, 2.1, 2.24, z - 0.07, z + 0.07, P.oakDark, { under: true });
-  m.rod([x, 2.1, z], [x, 0.9, z], 0.03, P.rushMat);
-  m.turn([[0.1, 0], [0.18, 0.28], [0, 0.28]], 6, x, 0.72, z, P.bark);
+  m.loose(() => {
+    m.rod([x, 2.1, z], [x, 0.9, z], 0.03, P.rushMat);
+    m.turn([[0.1, 0], [0.18, 0.28], [0, 0.28]], 6, x, 0.72, z, P.bark);
+  });
 }
 
 /** The potters' open kiln: a low round wall, the pots and dung cakes heaped in it under ash and straw. */
@@ -409,19 +446,21 @@ export function kiln(b: Builder, m: Batch, x: number, z: number, r: number): voi
   m.turn([[r + 0.45, 0], [r + 0.3, 0.75], [r, 0.8]], 12, x, 0, z, P.kiln);
   m.turn([[r, 0.7], [r * 0.82, 1.15], [r * 0.45, 1.6], [0, 1.75]], 12, x, 0, z, 0x8f887c);
   const rnd = mulberry32(Math.floor(trait(b, 'kiln') * 1e6) + 1);
-  for (let i = 0; i < 18; i++) {
-    const a = rnd() * 6.28, k = 0.25 + rnd() * 0.68, R = r * k;
-    const y = k > 0.82 ? 0.9 : k > 0.45 ? 1.6 - (k - 0.45) * 1.2 : 1.68;
-    const [px, pz, s] = [x + Math.sin(a) * R, z + Math.cos(a) * R, 0.24];
-    m.taper(px - s, px + s, y - 0.2, y + 0.03, pz - s, pz + s, 0.12, i % 5 ? 0x6b6046 : P.terracotta);
-  }
+  m.loose(() => {
+    for (let i = 0; i < 18; i++) {
+      const a = rnd() * 6.28, k = 0.25 + rnd() * 0.68, R = r * k;
+      const y = k > 0.82 ? 0.9 : k > 0.45 ? 1.6 - (k - 0.45) * 1.2 : 1.68;
+      const [px, pz, s] = [x + Math.sin(a) * R, z + Math.cos(a) * R, 0.24];
+      m.taper(px - s, px + s, y - 0.2, y + 0.03, pz - s, pz + s, 0.12, i % 5 ? 0x6b6046 : P.terracotta);
+    }
+  });
   // the stoke holes, where the fire shows
   for (const a of [0.5, 2.2, 3.9, 5.4]) {
     const [px, pz] = [x + Math.sin(a) * (r + 0.4), z + Math.cos(a) * (r + 0.4)];
     m.taper(px - 0.22, px + 0.22, 0.02, 0.42, pz - 0.22, pz + 0.22, 0.05, SHADE);
   }
   const [ex, ez] = [x + Math.sin(0.5) * (r + 0.6), z + Math.cos(0.5) * (r + 0.6)];
-  m.box(ex - 0.12, ex + 0.12, 0.1, 0.24, ez - 0.1, ez + 0.1, P.windowLit);
+  m.loose(() => m.box(ex - 0.12, ex + 0.12, 0.1, 0.24, ez - 0.1, ez + 0.1, P.windowLit));
 }
 
 /** Where the lane's old well, the leather workers' well, the kiln and the tree stand; the houses of 2018 keep them. */

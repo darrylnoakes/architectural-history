@@ -116,21 +116,23 @@ function shieldHaniwa(s: Soup, x: number, y: number, z: number, side: 1 | -1): v
 
 /** A cheap woodland tree: a trunk and one or two blobs, or a red pine with flat layers. */
 function woodTree(b: Builder, kind: 'pine' | 'broad' | 'cedar', x: number, y: number, z: number, h: number, turn: number): void {
-  b.group({ at: [x, y - 0.3, z], rotY: turn }, () => {
-    if (kind === 'cedar') {
-      b.cyl(h * 0.03, h * 0.3, P.bark, { segs: 4, jitter: false });
-      b.cone(h * 0.2, h * 0.55, P.leafDark, { at: [0, h * 0.18, 0], segs: 6, jitter: false });
-      b.cone(h * 0.14, h * 0.5, tint(P.leafDark, 0.02), { at: [0, h * 0.52, 0], segs: 6, jitter: false });
-    } else if (kind === 'pine') {
-      const lx = h * 0.12;
-      b.beam([0, 0, 0], [lx, h * 0.8, 0], h * 0.05, h * 0.05, mix(P.bark, P.brickRed, 0.3), { jitter: false });
-      b.blob(h * 0.3, P.leafDark, { at: [lx, h * 0.85, 0], stretch: [1.2, 0.4, 1.1], detail: 0, jitter: false });
-      b.blob(h * 0.22, tint(P.leafDark, 0.03), { at: [lx * 0.6 - h * 0.18, h * 0.62, h * 0.06], stretch: [1.2, 0.4, 1], detail: 0, jitter: false });
-    } else {
-      b.cyl(h * 0.04, h * 0.45, P.bark, { segs: 4, jitter: false });
-      b.blob(h * 0.34, P.leaf, { at: [0, h * 0.62, 0], stretch: [1.1, 0.9, 1.1], detail: 0, jitter: false });
-      b.blob(h * 0.24, tint(P.leafDark, 0.02), { at: [h * 0.17, h * 0.5, h * 0.12], detail: 0, jitter: false });
-    }
+  return b.lasting(() => {
+    b.group({ at: [x, y - 0.3, z], rotY: turn }, () => {
+      if (kind === 'cedar') {
+        b.cyl(h * 0.03, h * 0.3, P.bark, { segs: 4, jitter: false });
+        b.cone(h * 0.2, h * 0.55, P.leafDark, { at: [0, h * 0.18, 0], segs: 6, jitter: false });
+        b.cone(h * 0.14, h * 0.5, tint(P.leafDark, 0.02), { at: [0, h * 0.52, 0], segs: 6, jitter: false });
+      } else if (kind === 'pine') {
+        const lx = h * 0.12;
+        b.beam([0, 0, 0], [lx, h * 0.8, 0], h * 0.05, h * 0.05, mix(P.bark, P.brickRed, 0.3), { jitter: false });
+        b.blob(h * 0.3, P.leafDark, { at: [lx, h * 0.85, 0], stretch: [1.2, 0.4, 1.1], detail: 0, jitter: false });
+        b.blob(h * 0.22, tint(P.leafDark, 0.03), { at: [lx * 0.6 - h * 0.18, h * 0.62, h * 0.06], stretch: [1.2, 0.4, 1], detail: 0, jitter: false });
+      } else {
+        b.cyl(h * 0.04, h * 0.45, P.bark, { segs: 4, jitter: false });
+        b.blob(h * 0.34, P.leaf, { at: [0, h * 0.62, 0], stretch: [1.1, 0.9, 1.1], detail: 0, jitter: false });
+        b.blob(h * 0.24, tint(P.leafDark, 0.02), { at: [h * 0.17, h * 0.5, h * 0.12], detail: 0, jitter: false });
+      }
+    });
   });
 }
 
@@ -228,15 +230,7 @@ export const keyholeTomb: BuildingDef = {
     slope(k1b, k2, Y1, Y2, 2);
     const c3 = circle(R3, 40), c4 = circle(R4, 40);
     slope(c3, c4, Y2, Y3, 3);
-    for (const [key, pts] of Object.entries(parts)) {
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts.flat()), 3));
-      g.computeVertexNormals();
-      const front = key[0] === 'f';
-      const k = Number(key[1]);
-      b.add(g, k === 4 ? flat(front) : shades(front)[k], { jitter: false });
-    }
-    // the level tops: the front's, the round part's second step and its summit
+    // the mound itself
     const plane = (line: [number, number][], y: number, color: number, hole?: [number, number][]) => {
       const sh = new THREE.Shape(line.map(([x, z]) => new THREE.Vector2(x, -z)));
       if (hole) sh.holes.push(new THREE.Path(hole.map(([x, z]) => new THREE.Vector2(x, -z))));
@@ -245,27 +239,38 @@ export const keyholeTomb: BuildingDef = {
       g.translate(0, y, 0);
       b.add(g, color, { jitter: false });
     };
-    const isFront = ([, z]: [number, number]) => z > NSEAM;
-    plane(k2.filter(isFront), Y2, flat(true));
-    plane(k2.filter((p) => !isFront(p)), Y2, flat(false));
-    // close the seam between the two, a strip one facet deep
-    const fr = k2.filter(isFront), ro = k2.filter((p) => !isFront(p));
-    const zr = Math.max(...ro.map((p) => p[1])), zf = Math.min(...fr.map((p) => p[1]));
-    const xw = Math.max(...fr.filter((p) => p[1] === zf).map((p) => Math.abs(p[0])));
-    b.box(xw * 2 + 0.1, 0.04, zf - zr + 0.4, flat(true), { at: [0, Y2 - 0.03, (zf + zr) / 2], jitter: false });
-    // a ramp from the front up to the round part
-    const ramp = new Soup(b);
     const rz0 = ZC + R3 + 4.5, rz1 = ZC + R4 + 0.3;
-    ramp.quad(flat(false), [-2.2, Y2, rz0], [2.2, Y2, rz0], [1.6, Y3, rz1], [-1.6, Y3, rz1]);
-    for (const e of [1, -1]) ramp.tri(shades(false)[1], [e * 2.2, Y2, rz0], [e * 1.6, Y3, rz1], [e * 2.6, Y2, rz1]);
-    ramp.flush();
+    b.solid(() => {
+      for (const [key, pts] of Object.entries(parts)) {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts.flat()), 3));
+        g.computeVertexNormals();
+        const front = key[0] === 'f';
+        const k = Number(key[1]);
+        b.add(g, k === 4 ? flat(front) : shades(front)[k], { jitter: false });
+      }
+      // the level tops: the front's, the round part's second step and its summit
+      const isFront = ([, z]: [number, number]) => z > NSEAM;
+      plane(k2.filter(isFront), Y2, flat(true));
+      plane(k2.filter((p) => !isFront(p)), Y2, flat(false));
+      // close the seam between the two, a strip one facet deep
+      const fr = k2.filter(isFront), ro = k2.filter((p) => !isFront(p));
+      const zr = Math.max(...ro.map((p) => p[1])), zf = Math.min(...fr.map((p) => p[1]));
+      const xw = Math.max(...fr.filter((p) => p[1] === zf).map((p) => Math.abs(p[0])));
+      b.box(xw * 2 + 0.1, 0.04, zf - zr + 0.4, flat(true), { at: [0, Y2 - 0.03, (zf + zr) / 2], jitter: false });
+      // a ramp from the front up to the round part
+      const ramp = new Soup(b);
+      ramp.quad(flat(false), [-2.2, Y2, rz0], [2.2, Y2, rz0], [1.6, Y3, rz1], [-1.6, Y3, rz1]);
+      for (const e of [1, -1]) ramp.tri(shades(false)[1], [e * 2.2, Y2, rz0], [e * 1.6, Y3, rz1], [e * 2.6, Y2, rz1]);
+      ramp.flush();
+    });
 
     // ------------------------------------------------ the summit, and under it the chamber (open only in the cut-away)
     const px = 1.7, pz = 4.2;
     const pit: [number, number][] = [[-px, ZC - pz], [px, ZC - pz], [px, ZC + pz], [-px, ZC + pz]];
     const top = flat(false);
     if (b.cutaway) {
-      plane(c4, Y3, top, pit);
+      b.solid(() => plane(c4, Y3, top, pit));
       const s = new Soup(b);
       const y0 = Y3 - 2.3;
       // the pit's sides and floor, then the stacked-stone chamber with a coffin and half its roofing slabs
@@ -283,7 +288,7 @@ export const keyholeTomb: BuildingDef = {
       s.flush();
       b.log(0.42, 5.2, P.hinokiAged, { at: [0, y0 + 0.08, ZC], axis: 'z', segs: 8, jitter: false });
       for (let i = 0; i < 4; i++) b.box(2.5, 0.24, 0.8, tint(P.ishigaki, (i % 2) * 0.06 - 0.02), { at: [0, y0 + 1.45, ZC - 3.1 + i * 0.86], jitter: false });
-    } else plane(c4, Y3, top);
+    } else b.solid(() => plane(c4, Y3, top));
 
     // ------------------------------------------------ haniwa
     const h = new Soup(b);
@@ -309,7 +314,7 @@ export const keyholeTomb: BuildingDef = {
         for (const p of along(line, 1.75)) if (p.z > NSEAM + 1) haniwa(h, p.x, y, p.z, { flare: i++ % 6 === 3 });
       }
     }
-    h.flush();
+    b.lasting(() => { h.flush(); });
 
     // ------------------------------------------------ pines, and later a wood
     const trees = mulberry32(97);
@@ -363,9 +368,11 @@ export const keyholeTomb: BuildingDef = {
       s.rect(P.grass, [10.7, 0, 50.05], '+z', -0.65, 1.0, 0.9, 0.75, 0.02);
       for (let i = 0; i < 4; i++) s.rect(P.cladGrey, [10.7, 0, 50.05], '+z', 0.55, 1.05 + i * 0.18, 1.1 - (i % 2) * 0.25, 0.06, 0.02);
       s.flush();
-      // the stone marker of a designated historic site
-      b.box(0.36, 2.0, 0.36, P.granite, { at: [-3.2, 0, 50.4], jitter: false });
-      b.box(0.8, 0.25, 0.8, P.granite, { at: [-3.2, 0, 50.4], jitter: false });
+      b.lasting(() => {
+        // the stone marker of a designated historic site
+        b.box(0.36, 2.0, 0.36, P.granite, { at: [-3.2, 0, 50.4], jitter: false });
+        b.box(0.8, 0.25, 0.8, P.granite, { at: [-3.2, 0, 50.4], jitter: false });
+      });
     }
 
     // solid: the slopes stop a walker; the causeway and the ground about it do not

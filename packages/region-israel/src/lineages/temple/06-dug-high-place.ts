@@ -64,21 +64,23 @@ export const dugHighPlace: BuildingDef = {
     spoil(b, -8.2, -9.6, 5.6, 4.6, 2.4, heapC, 1);
     spoil(b, 1.4, -11.6, 6, 3.9, 1.7, tint(heapC, -0.02), 2);
     spoil(b, 10, -10.4, 4.2, 4.2, 2, heapC, 3);
-    if (later) for (let i = 0; i < 9; i++) b.blob(0.42 + 0.3 * hash(i, 6), P.bathaScrub, { at: [-13 + 3.2 * i, 0.15, i % 2 ? -4.6 - hash(i, 8) : -15.2], stretch: [1.2, 0.8, 1.1], detail: 0, ...q });
+    b.lasting(() => { if (later) for (let i = 0; i < 9; i++) b.blob(0.42 + 0.3 * hash(i, 6), P.bathaScrub, { at: [-13 + 3.2 * i, 0.15, i % 2 ? -4.6 - hash(i, 8) : -15.2], stretch: [1.2, 0.8, 1.1], detail: 0, ...q }); });
 
     if (!later) {
       // ---- rails along the pit, two tip-wagons, a tripod over the basin, baskets and planks
       tipTruck(b, [1, 0, -3], Math.PI / 2, { n: 2, track: 23, load: tint(earth, 0.03) });
       const apex: [number, number, number] = [5.3, 3.4, 10.6];
-      for (const [x, z] of [[3.9, 10.2], [6.7, 10.0], [5.3, 12.6]] as const) b.beam([x, z > 12 ? 0 : -DEPTH, z], [apex[0] + (apex[0] - x) * 0.06, apex[1] + 0.18, apex[2] + (apex[2] - z) * 0.06], 0.11, 0.11, P.stockadeTimber, q);
-      b.box(0.16, 0.26, 0.16, P.iron, { at: [apex[0], apex[1] - 0.42, apex[2]], ...q });
-      b.box(0.035, 2.9, 0.035, P.linenSail, { at: [apex[0], -0.1, apex[2]], ...q });
-      b.cyl(0.24, 0.3, P.reedMat, { at: [apex[0], -0.36, apex[2]], rTop: 0.32, segs: 8, ...q });
-      for (const [x, z] of [[-7.4, 3.0], [-6.7, 3.2], [8.2, -1.2], [8.9, -1.0], [9.4, -1.5]] as const) b.cyl(0.2, 0.24, tint(P.reedMat, 0.04 * (hash(x, z) - 0.5)), { at: [x, z > 0 ? -DEPTH : 0, z], rTop: 0.28, segs: 7, ...q });
+      b.loose(() => {
+        for (const [x, z] of [[3.9, 10.2], [6.7, 10.0], [5.3, 12.6]] as const) b.beam([x, z > 12 ? 0 : -DEPTH, z], [apex[0] + (apex[0] - x) * 0.06, apex[1] + 0.18, apex[2] + (apex[2] - z) * 0.06], 0.11, 0.11, P.stockadeTimber, q);
+        b.box(0.16, 0.26, 0.16, P.iron, { at: [apex[0], apex[1] - 0.42, apex[2]], ...q });
+        b.box(0.035, 2.9, 0.035, P.linenSail, { at: [apex[0], -0.1, apex[2]], ...q });
+        b.cyl(0.24, 0.3, P.reedMat, { at: [apex[0], -0.36, apex[2]], rTop: 0.32, segs: 8, ...q });
+        for (const [x, z] of [[-7.4, 3.0], [-6.7, 3.2], [8.2, -1.2], [8.9, -1.0], [9.4, -1.5]] as const) b.cyl(0.2, 0.24, tint(P.reedMat, 0.04 * (hash(x, z) - 0.5)), { at: [x, z > 0 ? -DEPTH : 0, z], rTop: 0.28, segs: 7, ...q });
+      });
       // the ramp of planks out of the pit towards the rails
-      b.beam([-2.4, -DEPTH + 0.08, 4.3], [-2.4, 0.16, 1.2], 1.0, 0.07, P.stockadeTimber, q);
+      b.loose(() => { b.beam([-2.4, -DEPTH + 0.08, 4.3], [-2.4, 0.16, 1.2], 1.0, 0.07, P.stockadeTimber, q); });
       // picks and a surveyor's staff leaning by the edge
-      for (const x of [10.6, 11.1]) { b.beam([x, 0, -0.4], [x + 0.15, 1.05, -0.9], 0.05, 0.05, P.stockadeTimber, q); b.beam([x - 0.18, 1.0, -0.86], [x + 0.46, 1.06, -0.9], 0.05, 0.07, P.iron, q); }
+      b.loose(() => { for (const x of [10.6, 11.1]) { b.beam([x, 0, -0.4], [x + 0.15, 1.05, -0.9], 0.05, 0.05, P.stockadeTimber, q); b.beam([x - 0.18, 1.0, -0.86], [x + 0.46, 1.06, -0.9], 0.05, 0.07, P.iron, q); } });
       donkey(b, [-11.6, 0, -3.6], 1.2, { panniers: true });
     }
     if (park) {

@@ -233,43 +233,53 @@ export function battered(b: Builder, w: number, h: number, d: number, inset: num
  * second colour is given, with a short valance and, if `posts`, two poles under the low edge.
  */
 export function awning(b: Builder, x0: number, x1: number, z0: number, y0: number, z1: number, y1: number, color: number, o: { stripe?: number; posts?: number; sag?: number; valance?: number } = {}): void {
-  const main: number[] = [], alt: number[] = [];
-  const n = o.stripe === undefined ? 1 : Math.max(3, Math.round((x1 - x0) / 0.7) | 1);
-  const sag = o.sag ?? 0.12, v = o.valance ?? 0.18;
-  const row: Pt[] = [[z0, y0], [(z0 + z1) / 2, (y0 + y1) / 2 - sag], [z1, y1], [z1, y1 - v]];
-  for (let i = 0; i < n; i++) {
-    const a = x0 + ((x1 - x0) * i) / n, c = x0 + ((x1 - x0) * (i + 1)) / n, p = i % 2 ? alt : main;
-    for (let k = 0; k < 3; k++) {
-      const [za, ya] = row[k], [zc, yc] = row[k + 1];
-      p.push(a, ya, za, a, yc, zc, c, yc, zc, a, ya, za, c, yc, zc, c, ya, za);
+  return b.loose(() => {
+    const main: number[] = [], alt: number[] = [];
+    const n = o.stripe === undefined ? 1 : Math.max(3, Math.round((x1 - x0) / 0.7) | 1);
+    const sag = o.sag ?? 0.12, v = o.valance ?? 0.18;
+    const row: Pt[] = [[z0, y0], [(z0 + z1) / 2, (y0 + y1) / 2 - sag], [z1, y1], [z1, y1 - v]];
+    for (let i = 0; i < n; i++) {
+      const a = x0 + ((x1 - x0) * i) / n, c = x0 + ((x1 - x0) * (i + 1)) / n, p = i % 2 ? alt : main;
+      for (let k = 0; k < 3; k++) {
+        const [za, ya] = row[k], [zc, yc] = row[k + 1];
+        p.push(a, ya, za, a, yc, zc, c, yc, zc, a, ya, za, c, yc, zc, c, ya, za);
+      }
     }
-  }
-  mesh(b, main, color);
-  if (o.stripe !== undefined) mesh(b, alt, o.stripe);
-  if (o.posts !== undefined) for (const x of [x0 + 0.06, x1 - 0.06]) b.cyl(0.045, y1 - o.posts + 0.05, P.oakSilver, { at: [x, o.posts, z1 - 0.04], segs: 4, ...Q });
+    mesh(b, main, color);
+    if (o.stripe !== undefined) mesh(b, alt, o.stripe);
+    if (o.posts !== undefined) for (const x of [x0 + 0.06, x1 - 0.06]) b.cyl(0.045, y1 - o.posts + 0.05, P.oakSilver, { at: [x, o.posts, z1 - 0.04], segs: 4, ...Q });
+  });
 }
 
 /** A heap of grain, salt or spice. */
 export function heap(b: Builder, at: Vec3, r: number, color: number, k = 0.6): void {
-  const p: number[] = [];
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * Math.PI * 2, c = ((i + 1) / 7) * Math.PI * 2;
-    p.push(r * Math.cos(c), 0, r * Math.sin(c), r * Math.cos(a), 0, r * Math.sin(a), 0, r * k, 0);
-  }
-  mesh(b, p, color, at);
+  return b.loose(() => {
+    const p: number[] = [];
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2, c = ((i + 1) / 7) * Math.PI * 2;
+      p.push(r * Math.cos(c), 0, r * Math.sin(c), r * Math.cos(a), 0, r * Math.sin(a), 0, r * k, 0);
+    }
+    mesh(b, p, color, at);
+  });
 }
 /** A full sack, standing or lying. */
 export function sack(b: Builder, at: Vec3, color: number, rotY = 0, lying = false): void {
-  b.blob(0.36, color, { at: [at[0], at[1] + (lying ? 0.22 : 0.4), at[2]], stretch: lying ? [1.5, 0.66, 0.85] : [0.85, 1.2, 0.75], detail: 0, rotY, ...Q });
+  return b.loose(() => {
+    b.blob(0.36, color, { at: [at[0], at[1] + (lying ? 0.22 : 0.4), at[2]], stretch: lying ? [1.5, 0.66, 0.85] : [0.85, 1.2, 0.75], detail: 0, rotY, ...Q });
+  });
 }
 /** A round basket heaped with something. */
 export function basket(b: Builder, at: Vec3, r: number, fill: number): void {
-  b.cyl(r * 0.75, r * 0.6, P.wattle, { at, rTop: r, segs: 7, ...Q });
-  b.cone(r * 0.94, r * 0.55, fill, { at: [at[0], at[1] + r * 0.56, at[2]], segs: 7, ...Q });
+  return b.loose(() => {
+    b.cyl(r * 0.75, r * 0.6, P.wattle, { at, rTop: r, segs: 7, ...Q });
+    b.cone(r * 0.94, r * 0.55, fill, { at: [at[0], at[1] + r * 0.56, at[2]], segs: 7, ...Q });
+  });
 }
 /** A round-bellied pot. */
 export function pot(b: Builder, at: Vec3, r: number, color: number): void {
-  b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.62, r * 1.72]], color, { at, segs: 7, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.62, r * 1.72]], color, { at, segs: 7, ...Q });
+  });
 }
 /** A pyramid of pots, n along the foot. */
 export function potStack(b: Builder, at: Vec3, n: number, r: number, color: number): void {
@@ -278,11 +288,13 @@ export function potStack(b: Builder, at: Vec3, n: number, r: number, color: numb
 
 /** A person as a plain peg of cloth with a head: standing or sitting on the ground, with a turban or a veil's colour on the head. */
 export function person(b: Builder, at: Vec3, cloth: number, o: { sit?: boolean; head?: number; top?: number; rotY?: number } = {}): void {
-  const h = o.sit ? 0.62 : 1.32;
-  b.cyl(o.sit ? 0.3 : 0.2, h, cloth, { at, rTop: 0.15, segs: 6, ...Q });
-  if (o.top !== undefined && !o.sit) b.cyl(0.2, 0.55, o.top, { at: [at[0], at[1] + 0.79, at[2]], rTop: 0.17, segs: 6, ...Q });
-  b.blob(0.15, 0x8a5c40, { at: [at[0], at[1] + h + 0.15, at[2]], detail: 0, stretch: [1, 1.15, 1], ...Q });
-  if (o.head !== undefined) b.cyl(0.18, 0.13, o.head, { at: [at[0], at[1] + h + 0.2, at[2]], rTop: 0.13, segs: 6, ...Q });
+  return b.loose(() => {
+    const h = o.sit ? 0.62 : 1.32;
+    b.cyl(o.sit ? 0.3 : 0.2, h, cloth, { at, rTop: 0.15, segs: 6, ...Q });
+    if (o.top !== undefined && !o.sit) b.cyl(0.2, 0.55, o.top, { at: [at[0], at[1] + 0.79, at[2]], rTop: 0.17, segs: 6, ...Q });
+    b.blob(0.15, 0x8a5c40, { at: [at[0], at[1] + h + 0.15, at[2]], detail: 0, stretch: [1, 1.15, 1], ...Q });
+    if (o.head !== undefined) b.cyl(0.18, 0.13, o.head, { at: [at[0], at[1] + h + 0.2, at[2]], rTop: 0.13, segs: 6, ...Q });
+  });
 }
 
 /** The two leaves of a plank door. */
@@ -293,17 +305,21 @@ export function leaves(b: Builder, w: number, h: number, color: number, at: Vec3
 
 /** An oil lamp: a flame on a dish, lighting the floor or ground at height y. */
 export function flame(b: Builder, at: Vec3, r = 2.2, y = 0): void {
-  b.box(0.11, 0.17, 0.11, P.windowLit, { at, ...Q });
-  b.light([at[0], y, at[2] + 0.3], r, 0xff9a48);
+  return b.loose(() => {
+    b.box(0.11, 0.17, 0.11, P.windowLit, { at, ...Q });
+    b.light([at[0], y, at[2] + 0.3], r, 0xff9a48);
+  });
 }
 
 /** Two trestles and rods with lengths of cloth hung over them. */
 export function clothFrame(b: Builder, at: Vec3, rotY: number, cols: number[], w = 2.4): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-w / 2, w / 2]) for (const s of [1, -1]) b.beam([x, 0, s * 0.4], [x, 1.85, -s * 0.06], 0.06, 0.06, P.oakSilver, Q);
-    b.beam([-w / 2 - 0.15, 1.8, 0], [w / 2 + 0.15, 1.8, 0], 0.06, 0.06, P.oakSilver, Q);
-    const n = cols.length, k = (w - 0.2) / n;
-    cols.forEach((c, i) => boxes(b, [[-w / 2 + 0.1 + i * k, -w / 2 + 0.06 + (i + 1) * k, 0.35 + ((i * 7) % 3) * 0.18, 1.86, -0.05, 0.05]], c));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-w / 2, w / 2]) for (const s of [1, -1]) b.beam([x, 0, s * 0.4], [x, 1.85, -s * 0.06], 0.06, 0.06, P.oakSilver, Q);
+      b.beam([-w / 2 - 0.15, 1.8, 0], [w / 2 + 0.15, 1.8, 0], 0.06, 0.06, P.oakSilver, Q);
+      const n = cols.length, k = (w - 0.2) / n;
+      cols.forEach((c, i) => boxes(b, [[-w / 2 + 0.1 + i * k, -w / 2 + 0.06 + (i + 1) * k, 0.35 + ((i * 7) % 3) * 0.18, 1.86, -0.05, 0.05]], c));
+    });
   });
 }
 
@@ -314,59 +330,61 @@ export type Trade = 'sweets' | 'brass' | 'beads' | 'cloth' | 'grain' | 'flowers'
  * About 80 to 180 triangles: something on the floor in front and something on the back wall at z0.
  */
 export function stock(b: Builder, kind: Trade, x: number, w: number, y: number, z0: number, z1: number, key: string): void {
-  const rnd = mulberry32(Math.floor(trait(b, key) * 1e6) + 5);
-  const f = z1 - 0.42, m = (z0 + z1) / 2;
-  const shelf = (ys: number[], cols: number[], h = 0.3) => {
-    flats(b, ys.map((s): Rect => [0, s - 0.05, w * 0.88, 0.05]), P.oak, [x, y, z0], '+z', 0.1);
-    const n = Math.max(3, Math.round(w / 0.45));
-    const by: Rect[][] = cols.map(() => []);
-    ys.forEach((s) => {
-      for (let i = 0; i < n; i++) by[Math.floor(rnd() * cols.length)].push([-w * 0.42 + ((i + 0.5) * w * 0.84) / n, s, ((w * 0.84) / n) * 0.78, h * (0.65 + rnd() * 0.35)]);
-    });
-    by.forEach((r, i) => flats(b, r, cols[i], [x, y, z0], '+z', 0.12));
-  };
-  const three = [-w * 0.3, 0, w * 0.3];
-  if (kind === 'sweets') {
-    // trays in steps, piled with milk sweets, and a wide iron pan
-    boxes(b, [0, 1, 2].map((i): Box6 => [x - w * 0.42, x + w * 0.42, y, y + 0.2 + i * 0.2, f - 0.3 - i * 0.3, f - i * 0.3]), P.oak);
-    [P.cream, P.saffron, P.marigold].forEach((c, i) => three.forEach((dx, j) => heap(b, [x + dx, y + 0.2 + i * 0.2, f - 0.15 - i * 0.3], 0.17, (i + j) % 2 ? c : tint(c, -0.06), 0.8)));
-    shelf([1.3], [P.cream, P.brickRed, P.marigold]);
-  } else if (kind === 'brass') {
-    three.forEach((dx, i) => pot(b, [x + dx, y, f - (i % 2) * 0.3], 0.2 + (i % 2) * 0.05, i === 1 ? P.brickOrange : P.gold));
-    flats(b, [0.7, 1.15, 1.6].flatMap((s) => three.map((dx): Rect => [dx, s, 0.32, 0.32])), P.gold, [x, y, z0], '+z', 0.1);
-    pot(b, [x + w * 0.15, y, m], 0.28, P.gold);
-  } else if (kind === 'beads') {
-    const c = [P.sindoor, P.marigold, P.glazeBlue, P.oakDark, P.glazeTileGreen, P.white];
-    c.forEach((k, i) => flats(b, [[-w * 0.4 + ((i + 0.5) * w * 0.8) / 6, 0.7, 0.13, 1.25]], k, [x, y, z0], '+z', 0.1));
-    bx(b, x - w * 0.4, x + w * 0.4, y, y + 0.35, f - 0.55, f, P.oak);
-    floors(b, c.slice(0, 3).map((_, i): Rect => [x - w * 0.36 + i * w * 0.25, x - w * 0.16 + i * w * 0.25, f - 0.48, f - 0.08]), y + 0.37, P.sindoor);
-    floors(b, [[x - w * 0.09, x + w * 0.09, f - 0.46, f - 0.1]], y + 0.38, P.glazeTileGreen);
-  } else if (kind === 'cloth') {
-    shelf([0.5, 0.95, 1.4], [P.sindoor, P.norenIndigo, P.marigold, P.distemperPink, P.white], 0.34);
-    boxes(b, [[x - w * 0.36, x - w * 0.02, y, y + 0.16, f - 0.45, f]], P.saffron);
-    boxes(b, [[x - w * 0.34, x - w * 0.04, y + 0.16, y + 0.3, f - 0.45, f], [x + w * 0.08, x + w * 0.38, y, y + 0.14, f - 0.4, f]], P.glazeBlue);
-    floors(b, [[x - w * 0.42, x + w * 0.42, z0 + 0.3, f + 0.1]], y + 0.02, P.white);
-  } else if (kind === 'grain') {
-    [P.wheatRipe, P.cream, P.marigold].forEach((c, i) => { sack(b, [x + three[i], y, f - 0.1], P.jurakuWall); heap(b, [x + three[i], y + 0.7, f - 0.1], 0.22, c, 0.5); });
-    for (const dx of [-0.4, 0.4]) sack(b, [x + dx, y, m - 0.2], P.jurakuWall, dx);
-    shelf([1.2], [P.jurakuWall, P.wheatRipe, P.brickOrange]);
-  } else if (kind === 'flowers') {
-    three.forEach((dx, i) => basket(b, [x + dx, y, f], 0.27, [P.marigold, P.white, P.sindoor][i]));
-    flats(b, [-0.4, -0.24, -0.08, 0.08, 0.24, 0.4].map((k): Rect => [k * w, 0.75, 0.1, 1.25]), P.marigold, [x, y, z0], '+z', 0.1);
-    flats(b, [-0.32, 0, 0.32].map((k): Rect => [k * w, 0.95, 0.1, 1.05]), P.saffron, [x, y, z0], '+z', 0.13);
-  } else if (kind === 'images') {
-    // small plain blocks and tablets: what they show is left to the reader
-    shelf([0.55, 1.05, 1.5], [P.makrana, P.gold, P.slate, P.buffSandstone], 0.36);
-    boxes(b, three.map((dx, i): Box6 => [x + dx - 0.12, x + dx + 0.12, y, y + 0.42 + (i % 2) * 0.16, f - 0.3, f - 0.06]), P.makrana);
-  } else if (kind === 'fruit') {
-    three.forEach((dx, i) => basket(b, [x + dx, y, f], 0.3, [P.saffron, P.leaf, P.glazeTileYellow][i]));
-    basket(b, [x - w * 0.14, y, f - 0.62], 0.3, P.brickRed);
-    shelf([1.2], [P.leaf, P.marigold, P.jurakuWall]);
-  } else {
-    potStack(b, [x - w * 0.12, y, f - 0.1], 2, 0.2, P.terracotta);
-    pot(b, [x + w * 0.32, y, f - 0.15], 0.3, P.kiln);
-    shelf([0.9, 1.35], [P.terracotta, P.kiln]);
-  }
+  return b.loose(() => {
+    const rnd = mulberry32(Math.floor(trait(b, key) * 1e6) + 5);
+    const f = z1 - 0.42, m = (z0 + z1) / 2;
+    const shelf = (ys: number[], cols: number[], h = 0.3) => {
+      flats(b, ys.map((s): Rect => [0, s - 0.05, w * 0.88, 0.05]), P.oak, [x, y, z0], '+z', 0.1);
+      const n = Math.max(3, Math.round(w / 0.45));
+      const by: Rect[][] = cols.map(() => []);
+      ys.forEach((s) => {
+        for (let i = 0; i < n; i++) by[Math.floor(rnd() * cols.length)].push([-w * 0.42 + ((i + 0.5) * w * 0.84) / n, s, ((w * 0.84) / n) * 0.78, h * (0.65 + rnd() * 0.35)]);
+      });
+      by.forEach((r, i) => flats(b, r, cols[i], [x, y, z0], '+z', 0.12));
+    };
+    const three = [-w * 0.3, 0, w * 0.3];
+    if (kind === 'sweets') {
+      // trays in steps, piled with milk sweets, and a wide iron pan
+      boxes(b, [0, 1, 2].map((i): Box6 => [x - w * 0.42, x + w * 0.42, y, y + 0.2 + i * 0.2, f - 0.3 - i * 0.3, f - i * 0.3]), P.oak);
+      [P.cream, P.saffron, P.marigold].forEach((c, i) => three.forEach((dx, j) => heap(b, [x + dx, y + 0.2 + i * 0.2, f - 0.15 - i * 0.3], 0.17, (i + j) % 2 ? c : tint(c, -0.06), 0.8)));
+      shelf([1.3], [P.cream, P.brickRed, P.marigold]);
+    } else if (kind === 'brass') {
+      three.forEach((dx, i) => pot(b, [x + dx, y, f - (i % 2) * 0.3], 0.2 + (i % 2) * 0.05, i === 1 ? P.brickOrange : P.gold));
+      flats(b, [0.7, 1.15, 1.6].flatMap((s) => three.map((dx): Rect => [dx, s, 0.32, 0.32])), P.gold, [x, y, z0], '+z', 0.1);
+      pot(b, [x + w * 0.15, y, m], 0.28, P.gold);
+    } else if (kind === 'beads') {
+      const c = [P.sindoor, P.marigold, P.glazeBlue, P.oakDark, P.glazeTileGreen, P.white];
+      c.forEach((k, i) => flats(b, [[-w * 0.4 + ((i + 0.5) * w * 0.8) / 6, 0.7, 0.13, 1.25]], k, [x, y, z0], '+z', 0.1));
+      bx(b, x - w * 0.4, x + w * 0.4, y, y + 0.35, f - 0.55, f, P.oak);
+      floors(b, c.slice(0, 3).map((_, i): Rect => [x - w * 0.36 + i * w * 0.25, x - w * 0.16 + i * w * 0.25, f - 0.48, f - 0.08]), y + 0.37, P.sindoor);
+      floors(b, [[x - w * 0.09, x + w * 0.09, f - 0.46, f - 0.1]], y + 0.38, P.glazeTileGreen);
+    } else if (kind === 'cloth') {
+      shelf([0.5, 0.95, 1.4], [P.sindoor, P.norenIndigo, P.marigold, P.distemperPink, P.white], 0.34);
+      boxes(b, [[x - w * 0.36, x - w * 0.02, y, y + 0.16, f - 0.45, f]], P.saffron);
+      boxes(b, [[x - w * 0.34, x - w * 0.04, y + 0.16, y + 0.3, f - 0.45, f], [x + w * 0.08, x + w * 0.38, y, y + 0.14, f - 0.4, f]], P.glazeBlue);
+      floors(b, [[x - w * 0.42, x + w * 0.42, z0 + 0.3, f + 0.1]], y + 0.02, P.white);
+    } else if (kind === 'grain') {
+      [P.wheatRipe, P.cream, P.marigold].forEach((c, i) => { sack(b, [x + three[i], y, f - 0.1], P.jurakuWall); heap(b, [x + three[i], y + 0.7, f - 0.1], 0.22, c, 0.5); });
+      for (const dx of [-0.4, 0.4]) sack(b, [x + dx, y, m - 0.2], P.jurakuWall, dx);
+      shelf([1.2], [P.jurakuWall, P.wheatRipe, P.brickOrange]);
+    } else if (kind === 'flowers') {
+      three.forEach((dx, i) => basket(b, [x + dx, y, f], 0.27, [P.marigold, P.white, P.sindoor][i]));
+      flats(b, [-0.4, -0.24, -0.08, 0.08, 0.24, 0.4].map((k): Rect => [k * w, 0.75, 0.1, 1.25]), P.marigold, [x, y, z0], '+z', 0.1);
+      flats(b, [-0.32, 0, 0.32].map((k): Rect => [k * w, 0.95, 0.1, 1.05]), P.saffron, [x, y, z0], '+z', 0.13);
+    } else if (kind === 'images') {
+      // small plain blocks and tablets: what they show is left to the reader
+      shelf([0.55, 1.05, 1.5], [P.makrana, P.gold, P.slate, P.buffSandstone], 0.36);
+      boxes(b, three.map((dx, i): Box6 => [x + dx - 0.12, x + dx + 0.12, y, y + 0.42 + (i % 2) * 0.16, f - 0.3, f - 0.06]), P.makrana);
+    } else if (kind === 'fruit') {
+      three.forEach((dx, i) => basket(b, [x + dx, y, f], 0.3, [P.saffron, P.leaf, P.glazeTileYellow][i]));
+      basket(b, [x - w * 0.14, y, f - 0.62], 0.3, P.brickRed);
+      shelf([1.2], [P.leaf, P.marigold, P.jurakuWall]);
+    } else {
+      potStack(b, [x - w * 0.12, y, f - 0.1], 2, 0.2, P.terracotta);
+      pot(b, [x + w * 0.32, y, f - 0.15], 0.3, P.kiln);
+      shelf([0.9, 1.35], [P.terracotta, P.kiln]);
+    }
+  });
 }
 
 /** Abstract strokes on a signboard: they stand for writing and say nothing. */
@@ -393,18 +411,20 @@ export function wire(b: Builder, p0: Vec3, p1: Vec3, sag = 0.4, t = 0.035): void
 
 /** A bicycle in about 45 triangles, nose toward local +X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  const c = Math.cos(rotY), s = Math.sin(rotY);
-  const p: number[] = [];
-  const f = (x: number, y: number, z: number) => [at[0] + x * c + z * s, at[1] + y, at[2] - x * s + z * c];
-  const bar = (x0: number, y0: number, x1: number, y1: number, t = 0.035) => p.push(...f(x0, y0 - t, 0), ...f(x1, y1 - t, 0), ...f(x1, y1 + t, 0), ...f(x0, y0 - t, 0), ...f(x1, y1 + t, 0), ...f(x0, y0 + t, 0));
-  for (const w of [-0.52, 0.52]) for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2, e = ((i + 1) / 8) * Math.PI * 2;
-    bar(w + Math.cos(a) * 0.31, 0.34 + Math.sin(a) * 0.31, w + Math.cos(e) * 0.31, 0.34 + Math.sin(e) * 0.31, 0.028);
-  }
-  bar(-0.52, 0.34, -0.18, 0.86); bar(-0.18, 0.8, 0.4, 0.86); bar(-0.05, 0.34, 0.4, 0.82); bar(0.52, 0.34, 0.38, 1.0); bar(-0.05, 0.34, -0.2, 0.9);
-  p.push(...f(0.38, 0.98, -0.25), ...f(0.38, 0.98, 0.25), ...f(0.42, 1.03, 0.25), ...f(0.38, 0.98, -0.25), ...f(0.42, 1.03, 0.25), ...f(0.42, 1.03, -0.25));
-  p.push(...f(-0.36, 0.93, -0.08), ...f(-0.36, 0.93, 0.08), ...f(-0.1, 0.93, 0), ...f(-0.36, 0.93, -0.08), ...f(-0.1, 0.93, 0), ...f(-0.1, 0.9, 0));
-  mesh(b, p, color);
+  return b.loose(() => {
+    const c = Math.cos(rotY), s = Math.sin(rotY);
+    const p: number[] = [];
+    const f = (x: number, y: number, z: number) => [at[0] + x * c + z * s, at[1] + y, at[2] - x * s + z * c];
+    const bar = (x0: number, y0: number, x1: number, y1: number, t = 0.035) => p.push(...f(x0, y0 - t, 0), ...f(x1, y1 - t, 0), ...f(x1, y1 + t, 0), ...f(x0, y0 - t, 0), ...f(x1, y1 + t, 0), ...f(x0, y0 + t, 0));
+    for (const w of [-0.52, 0.52]) for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2, e = ((i + 1) / 8) * Math.PI * 2;
+      bar(w + Math.cos(a) * 0.31, 0.34 + Math.sin(a) * 0.31, w + Math.cos(e) * 0.31, 0.34 + Math.sin(e) * 0.31, 0.028);
+    }
+    bar(-0.52, 0.34, -0.18, 0.86); bar(-0.18, 0.8, 0.4, 0.86); bar(-0.05, 0.34, 0.4, 0.82); bar(0.52, 0.34, 0.38, 1.0); bar(-0.05, 0.34, -0.2, 0.9);
+    p.push(...f(0.38, 0.98, -0.25), ...f(0.38, 0.98, 0.25), ...f(0.42, 1.03, 0.25), ...f(0.38, 0.98, -0.25), ...f(0.42, 1.03, 0.25), ...f(0.42, 1.03, -0.25));
+    p.push(...f(-0.36, 0.93, -0.08), ...f(-0.36, 0.93, 0.08), ...f(-0.1, 0.93, 0), ...f(-0.36, 0.93, -0.08), ...f(-0.1, 0.93, 0), ...f(-0.1, 0.9, 0));
+    mesh(b, p, color);
+  });
 }
 
 /** A black plastic roof tank at a third of the cost of the kit's. */

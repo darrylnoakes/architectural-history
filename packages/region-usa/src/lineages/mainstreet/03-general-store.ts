@@ -124,35 +124,43 @@ export const generalStore: BuildingDef = {
     // ---- inside the shop (seen with the end wall off): shelves, counter, barrels, the post office, a stove
     const shelf = tint(P.pine, -0.12);
     b.box(W - 1.6, 2.6, 0.5, shelf, { at: [xc + 0.4, F + 0.15, ZB + T + 0.25] });
-    for (let k = 0; k < 5; k++) {
-      const y = F + 0.55 + k * 0.48;
-      for (let i = 0; i < 9; i++) {
-        b.box(0.8, 0.28, 0.06, b.pick([P.doorBlue, P.doorRed, P.cream, P.ochreWash, P.oak, P.white, P.doorGreen]), { at: [XA + 1.5 + i * 1.05, y, ZB + T + 0.53] });
+    b.loose(() => {
+      for (let k = 0; k < 5; k++) {
+        const y = F + 0.55 + k * 0.48;
+        for (let i = 0; i < 9; i++) {
+          b.box(0.8, 0.28, 0.06, b.pick([P.doorBlue, P.doorRed, P.cream, P.ochreWash, P.oak, P.white, P.doorGreen]), { at: [XA + 1.5 + i * 1.05, y, ZB + T + 0.53] });
+        }
       }
-    }
-    b.box(W - 2.6, 1.0, 0.7, tint(P.pine, -0.05), { at: [xc + 0.6, F + 0.15, ZB + 2.0] }); // the counter
-    b.box(W - 2.4, 0.06, 0.85, P.oak, { at: [xc + 0.6, F + 1.15, ZB + 2.0] });
-    b.box(0.5, 0.25, 0.3, P.bronze, { at: [7.4, F + 1.21, ZB + 2.0] }); // scales
+    });
+    b.loose(() => {
+      b.box(W - 2.6, 1.0, 0.7, tint(P.pine, -0.05), { at: [xc + 0.6, F + 0.15, ZB + 2.0] }); // the counter
+      b.box(W - 2.4, 0.06, 0.85, P.oak, { at: [xc + 0.6, F + 1.15, ZB + 2.0] });
+      b.box(0.5, 0.25, 0.3, P.bronze, { at: [7.4, F + 1.21, ZB + 2.0] }); // scales
+    });
     for (const [x, z] of [[3.2, 1.2], [3.8, 1.5], [8.6, 1.1], [9.2, 1.6]] as [number, number][]) barrel(b, [x, F + 0.15, z], 0.8);
-    b.blob(0.32, P.daub, { at: [6.4, F + 0.5, 1.4], stretch: [1, 1.3, 0.9], detail: 0 });
-    b.blob(0.32, P.daub, { at: [6.9, F + 0.5, 1.6], stretch: [1, 1.3, 0.9], detail: 0 });
+    b.loose(() => {
+      b.blob(0.32, P.daub, { at: [6.4, F + 0.5, 1.4], stretch: [1, 1.3, 0.9], detail: 0 });
+      b.blob(0.32, P.daub, { at: [6.9, F + 0.5, 1.6], stretch: [1, 1.3, 0.9], detail: 0 });
+    });
     // a Pennsylvania iron stove with its pipe into the chimney
     b.box(0.7, 0.75, 0.5, P.iron, { at: [XB - 2.0, F + 0.15, zc + 1.0] });
     b.beam([XB - 2.0, F + 0.9, zc + 1.0], [XB - 2.0, F + 2.6, zc + 1.0], 0.12, 0.12, P.iron);
     b.beam([XB - 2.0, F + 2.6, zc + 1.0], [XB - 0.9, F + 2.6, zc + 0.4], 0.12, 0.12, P.iron);
     // the post office: a cabinet of pigeonholes and a little window in the front corner
-    b.box(1.3, 1.8, 0.4, P.oak, { at: [XA + 1.2, F + 0.15, ZF - T - 1.6], rotY: Math.PI / 2 });
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
-      b.box(0.04, 0.18, 0.22, P.windowDark, { at: [XA + 1.42, F + 1.0 + r * 0.22, ZF - T - 2.05 + c * 0.3] });
-    }
-    b.box(0.08, 0.04, 0.12, P.white, { at: [XA + 1.46, F + 1.2, ZF - T - 1.75] });
-    // upstairs: the family's room, a bed, a table and chairs, a chest; in the attic, boxes
-    b.box(1.5, 0.5, 2.0, P.oakDark, { at: [XB - 1.6, F + G, ZB + 1.5] });
-    b.box(1.45, 0.15, 1.6, P.cream, { at: [XB - 1.6, F + G + 0.5, ZB + 1.6] });
-    b.box(1.2, 0.75, 0.8, P.oak, { at: [XB - 3.0, F + G, ZF - 2.0] });
-    for (const dx of [-0.8, 0.8]) b.box(0.4, 0.95, 0.4, P.oakDark, { at: [XB - 3.0 + dx, F + G, ZF - 2.0] });
-    b.box(1.1, 0.6, 0.55, P.doorBlue, { at: [XB - 5.2, F + G, ZB + 0.8] });
-    for (const [x, z] of [[XB - 2.5, zc - 0.5], [XB - 3.4, zc + 0.6], [XB - 1.6, zc + 0.9]] as [number, number][]) b.box(0.8, 0.6, 0.7, P.pine, { at: [x, H, z] });
+    b.loose(() => {
+      b.box(1.3, 1.8, 0.4, P.oak, { at: [XA + 1.2, F + 0.15, ZF - T - 1.6], rotY: Math.PI / 2 });
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        b.box(0.04, 0.18, 0.22, P.windowDark, { at: [XA + 1.42, F + 1.0 + r * 0.22, ZF - T - 2.05 + c * 0.3] });
+      }
+      b.box(0.08, 0.04, 0.12, P.white, { at: [XA + 1.46, F + 1.2, ZF - T - 1.75] });
+      // upstairs: the family's room, a bed, a table and chairs, a chest; in the attic, boxes
+      b.box(1.5, 0.5, 2.0, P.oakDark, { at: [XB - 1.6, F + G, ZB + 1.5] });
+      b.box(1.45, 0.15, 1.6, P.cream, { at: [XB - 1.6, F + G + 0.5, ZB + 1.6] });
+      b.box(1.2, 0.75, 0.8, P.oak, { at: [XB - 3.0, F + G, ZF - 2.0] });
+      for (const dx of [-0.8, 0.8]) b.box(0.4, 0.95, 0.4, P.oakDark, { at: [XB - 3.0 + dx, F + G, ZF - 2.0] });
+      b.box(1.1, 0.6, 0.55, P.doorBlue, { at: [XB - 5.2, F + G, ZB + 0.8] });
+      for (const [x, z] of [[XB - 2.5, zc - 0.5], [XB - 3.4, zc + 0.6], [XB - 1.6, zc + 0.9]] as [number, number][]) b.box(0.8, 0.6, 0.7, P.pine, { at: [x, H, z] });
+    });
 
     // ---- the storehouse: fieldstone, gable to the street, wagon doors and a loft door under a hoist beam
     const SX0 = -10.4;
@@ -183,15 +191,19 @@ export const generalStore: BuildingDef = {
     b.panel(1.3, 1.6, P.oakDark, { at: [sxc, SH + 0.2, SZ1], depth: 0.08 });
     b.panel(1.1, 1.45, P.barnRed, { at: [sxc, SH + 0.25, SZ1], depth: 0.11 });
     b.box(0.25, 0.25, 1.6, P.oak, { at: [sxc, SH + 2.25, SZ1 + 0.5] });
-    b.beam([sxc, SH + 2.25, SZ1 + 1.2], [sxc, 2.4, SZ1 + 1.2], 0.03, 0.03, P.oakDark);
+    b.loose(() => {
+      b.beam([sxc, SH + 2.25, SZ1 + 1.2], [sxc, 2.4, SZ1 + 1.2], 0.03, 0.03, P.oakDark);
+    });
     barrel(b, [sxc, 1.6, SZ1 + 1.2], 0.75);
     b.panel(0.6, 0.8, P.oakDark, { at: [sxc, 2.0, SZ0], facing: '-z', depth: 0.06 });
 
     // ---- the sidewalk: hitching posts at the kerb, barrels and crates, a bench
     for (const x of [-7.5, -3.0, 2.0, 9.0, 12.6]) hitchingPost(b, [x, 0.12, ZF + 3.2]);
     for (const [x, z] of [[9.8, 7.4], [10.4, 7.2], [10.1, 7.9]] as [number, number][]) barrel(b, [x, 0.12, z], 0.8);
-    for (const [x, z, y] of [[0.0, 7.6, 0.12], [-2.6, 7.2, 0.12], [-2.6, 7.2, 0.6]] as [number, number, number][]) b.box(0.7, 0.48, 0.5, P.pine, { at: [x, y, z] });
-    b.box(1.8, 0.08, 0.4, P.oak, { at: [3.2, 0.55, 7.0] });
-    for (const dx of [-0.75, 0.75]) b.box(0.08, 0.43, 0.35, P.oak, { at: [3.2 + dx, 0.12, 7.0] });
+    b.loose(() => {
+      for (const [x, z, y] of [[0.0, 7.6, 0.12], [-2.6, 7.2, 0.12], [-2.6, 7.2, 0.6]] as [number, number, number][]) b.box(0.7, 0.48, 0.5, P.pine, { at: [x, y, z] });
+      b.box(1.8, 0.08, 0.4, P.oak, { at: [3.2, 0.55, 7.0] });
+      for (const dx of [-0.75, 0.75]) b.box(0.08, 0.43, 0.35, P.oak, { at: [3.2 + dx, 0.12, 7.0] });
+    });
   },
 };

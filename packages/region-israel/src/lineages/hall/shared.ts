@@ -71,29 +71,37 @@ export function beamEnds(b: Builder, s: Side, from: number, to: number, face: nu
 
 /** A small clay or glass oil lamp: a point of light and its pool. */
 export function oilLamp(b: Builder, at: V3, r = 2.2) {
-  b.box(0.16, 0.08, 0.16, tint(P.mudBrickCanaan, -0.08), { at, jitter: false });
-  b.box(0.06, 0.1, 0.06, P.windowLit, { at: [at[0], at[1] + 0.08, at[2]], jitter: false });
-  b.light([at[0], 0, at[2]], r, 0xffb868);
+  return b.loose(() => {
+    b.box(0.16, 0.08, 0.16, tint(P.mudBrickCanaan, -0.08), { at, jitter: false });
+    b.box(0.06, 0.1, 0.06, P.windowLit, { at: [at[0], at[1] + 0.08, at[2]], jitter: false });
+    b.light([at[0], 0, at[2]], r, 0xffb868);
+  });
 }
 
 /** A tall storage jar. */
 export function jar(b: Builder, at: V3, h = 0.95, color: number = P.mudBrickCanaan, segs = 7) {
-  b.lathe([[h * 0.08, 0], [h * 0.27, h * 0.45], [h * 0.25, h * 0.75], [h * 0.1, h * 0.88], [h * 0.13, h]], color, { at, segs });
+  return b.loose(() => {
+    b.lathe([[h * 0.08, 0], [h * 0.27, h * 0.45], [h * 0.25, h * 0.75], [h * 0.1, h * 0.88], [h * 0.13, h]], color, { at, segs });
+  });
 }
 /** Many jars as one piece, for a storeroom: about 30 triangles each. */
 export function jars(b: Builder, list: V3[], h: number, color: number = P.mudBrickCanaan) {
-  const S = new Sheet(), prof = [[0.08, 0], [0.27, 0.48], [0.24, 0.76], [0.11, 0.96]], n = 5;
-  list.forEach(([x, y, z], k) => {
-    const s = h * (0.92 + ((k * 37) % 17) / 100), q = (i: number, j: number): V3 => { const a = ((i + k * 0.3) / n) * Math.PI * 2; return [x + Math.sin(a) * prof[j][0] * s, y + prof[j][1] * s, z + Math.cos(a) * prof[j][0] * s]; };
-    for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) S.poly(q(i, j), q(i + 1, j), q(i + 1, j + 1), q(i, j + 1));
+  return b.loose(() => {
+    const S = new Sheet(), prof = [[0.08, 0], [0.27, 0.48], [0.24, 0.76], [0.11, 0.96]], n = 5;
+    list.forEach(([x, y, z], k) => {
+      const s = h * (0.92 + ((k * 37) % 17) / 100), q = (i: number, j: number): V3 => { const a = ((i + k * 0.3) / n) * Math.PI * 2; return [x + Math.sin(a) * prof[j][0] * s, y + prof[j][1] * s, z + Math.cos(a) * prof[j][0] * s]; };
+      for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) S.poly(q(i, j), q(i + 1, j), q(i + 1, j + 1), q(i, j + 1));
+    });
+    S.put(b, color);
   });
-  S.put(b, color);
 }
 
 /** Crops or cloth spread to dry on a roof. */
 export function drying(b: Builder, at: V3, w: number, d: number, color: number) {
-  b.box(w, 0.06, d, tint(P.mudPlasterLevant, 0.05), { at, jitter: false });
-  b.blob(0.5, color, { at: [at[0], at[1] + 0.04, at[2]], stretch: [w * 0.8, 0.22, d * 0.8], jitter: false });
+  return b.loose(() => {
+    b.box(w, 0.06, d, tint(P.mudPlasterLevant, 0.05), { at, jitter: false });
+    b.blob(0.5, color, { at: [at[0], at[1] + 0.04, at[2]], stretch: [w * 0.8, 0.22, d * 0.8], jitter: false });
+  });
 }
 
 /** Paving: a slab with a few joints drawn across it. */

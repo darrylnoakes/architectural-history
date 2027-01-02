@@ -138,8 +138,10 @@ export const bab: BuildingDef = {
     // outside: a caravan coming in, a shelter with goods
     camel(b, [5.4, 0, 8.0], -2.5, { load: true });
     b.group({ at: [-7.4, 0, 7.4] }, () => {
-      for (const x of [-1.4, 1.4]) for (const z of [-1, 1]) b.box(0.1, z > 0 ? 2.1 : 2.4, 0.1, P.palmLog, { at: [x, 0, z], ...NJ });
-      b.beam([0, 2.45, -1.25], [0, 2.1, 1.35], 3.2, 0.1, P.reedMat, NJ);
+      b.loose(() => {
+        for (const x of [-1.4, 1.4]) for (const z of [-1, 1]) b.box(0.1, z > 0 ? 2.1 : 2.4, 0.1, P.palmLog, { at: [x, 0, z], ...NJ });
+      });
+      b.loose(() => b.beam([0, 2.45, -1.25], [0, 2.1, 1.35], 3.2, 0.1, P.reedMat, NJ));
       b.box(2.2, 0.4, 0.7, P.mudPlasterNile, { at: [0, 0, -0.7], ...NJ });
     });
     sacks(b, [-8.2, 0, 7.8], 5);

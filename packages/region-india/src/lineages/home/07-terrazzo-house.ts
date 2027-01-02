@@ -122,7 +122,9 @@ export const terrazzoHouse: BuildingDef = {
     if (b.variant !== 0 && trait(b, 'tree') < 0.4) neem(b, 5.6, [X(1.9), 0, 8.3], { seed: b.seed });
     else {
       neem(b, 6.4, [X(9.7), 0, -7.6], { seed: b.seed });
-      for (const [u, r] of [[0.9, 0.5], [1.9, 0.38], [2.8, 0.45]]) b.blob(r, oneOf(b, `bed${u}`, [P.leafDark, P.leaf]), { at: [X(u), r * 0.9, 9.0] });
+      b.lasting(() => {
+        for (const [u, r] of [[0.9, 0.5], [1.9, 0.38], [2.8, 0.45]]) b.blob(r, oneOf(b, `bed${u}`, [P.leafDark, P.leaf]), { at: [X(u), r * 0.9, 9.0] });
+      });
     }
     handPump(b, [X(w - 1.4), 0, 8.5], g > 0 ? 0.6 : -0.6, { color: P.castIron, apron: false });
     if (!b.since(2004)) {

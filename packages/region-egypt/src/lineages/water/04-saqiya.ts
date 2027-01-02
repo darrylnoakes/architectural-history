@@ -73,12 +73,14 @@ export const saqiya: BuildingDef = {
 
     // ---- shade, the boy's mat and jar, the next animal waiting
     sycamoreFig(b, 7.6, [-9.7, 0, 0.0], { seed: 4 });
-    b.box(1.8, 0.05, 0.85, P.reedMat, { at: [-9.4, 0.02, 3.4], rotY: 0.3, jitter: false });
-    b.log(0.12, 0.6, tint(P.reedMat, -0.12), { at: [-10.1, 0.06, 3.6], rotY: 1.87, segs: 6, jitter: false });
+    b.loose(() => {
+      b.box(1.8, 0.05, 0.85, P.reedMat, { at: [-9.4, 0.02, 3.4], rotY: 0.3, jitter: false });
+      b.log(0.12, 0.6, tint(P.reedMat, -0.12), { at: [-10.1, 0.06, 3.6], rotY: 1.87, segs: 6, jitter: false });
+    });
     pot(b, 0.22, [-8.6, 0, 4.1]);
     pot(b, 0.22, [-9.0, 0, 4.5]);
     boxes(b, [[-11.9, 0, 5.6, 1.9, 0.5, 0.7]], mud, { jitter: false });
-    boxes(b, [[-11.9, 0.5, 5.6, 1.6, 0.06, 0.45]], clover, { jitter: false });
+    b.loose(() => boxes(b, [[-11.9, 0.5, 5.6, 1.6, 0.06, 0.45]], clover, { jitter: false }));
     buffalo(b, [-11.8, 0, 7.2], Math.PI);
     donkey(b, [1.4, 0, 7.0], -0.6, { panniers: clover });
     // the canal path

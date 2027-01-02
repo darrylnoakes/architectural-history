@@ -14,8 +14,9 @@ import japan from '@ah/japan';
 import india from '@ah/india';
 import egypt from '@ah/egypt';
 import israel from '@ah/israel';
+import greece from '@ah/greece';
 
-const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt, israel };
+const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt, israel, greece };
 const only = process.argv[2];
 const byPlot = process.argv[3] === 'plots';
 const onlyLineage = byPlot ? process.argv[4] : process.argv[3];

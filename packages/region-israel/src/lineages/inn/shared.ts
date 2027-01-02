@@ -47,61 +47,71 @@ export function parapet(b: Builder, w: number, d: number, h: number, color: numb
 
 /** A hanging oil or kerosene lamp with its pool of light on the ground below. */
 export function hung(b: Builder, at: Vec3, up: number, r = 3): void {
-  b.cyl(0.11, 0.26, P.windowLit, { at, rTop: 0.17, segs: 6 });
-  b.box(0.03, up, 0.03, P.iron, { at: [at[0], at[1] + 0.26, at[2]], ...Q });
-  b.light([at[0], 0, at[2]], r, 0xffb060);
+  return b.loose(() => {
+    b.cyl(0.11, 0.26, P.windowLit, { at, rTop: 0.17, segs: 6 });
+    b.box(0.03, up, 0.03, P.iron, { at: [at[0], at[1] + 0.26, at[2]], ...Q });
+    b.light([at[0], 0, at[2]], r, 0xffb060);
+  });
 }
 
 /** A saddle or carriage horse, facing +z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number, saddle?: number): void {
-  b.group({ at, rotY }, () => {
-    const mane = tint(color, -0.14);
-    b.beam([0, 1.15, -0.72], [0, 1.15, 0.55], 0.46, 0.54, color, Q);
-    b.beam([0, 1.22, 0.42], [0, 1.78, 0.88], 0.2, 0.34, color, Q);
-    b.beam([0, 1.82, 0.78], [0, 1.52, 1.26], 0.17, 0.22, color, Q);
-    b.beam([0, 1.42, 0.3], [0, 1.95, 0.74], 0.07, 0.12, mane, Q);
-    b.beam([0, 1.3, -0.74], [0, 0.62, -0.92], 0.1, 0.1, mane, Q);
-    for (const z of [-0.6, 0.42]) for (const s of [1, -1]) b.box(0.12, 0.95, 0.14, tint(color, -0.04), { at: [s * 0.16, 0, z], ...Q });
-    if (saddle !== undefined) b.box(0.52, 0.12, 0.62, saddle, { at: [0, 1.38, -0.12], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const mane = tint(color, -0.14);
+      b.beam([0, 1.15, -0.72], [0, 1.15, 0.55], 0.46, 0.54, color, Q);
+      b.beam([0, 1.22, 0.42], [0, 1.78, 0.88], 0.2, 0.34, color, Q);
+      b.beam([0, 1.82, 0.78], [0, 1.52, 1.26], 0.17, 0.22, color, Q);
+      b.beam([0, 1.42, 0.3], [0, 1.95, 0.74], 0.07, 0.12, mane, Q);
+      b.beam([0, 1.3, -0.74], [0, 0.62, -0.92], 0.1, 0.1, mane, Q);
+      for (const z of [-0.6, 0.42]) for (const s of [1, -1]) b.box(0.12, 0.95, 0.14, tint(color, -0.04), { at: [s * 0.16, 0, z], ...Q });
+      if (saddle !== undefined) b.box(0.52, 0.12, 0.62, saddle, { at: [0, 1.38, -0.12], ...Q });
+    });
   });
 }
 
 /** A small lorry of the 1920s with an open plank body, facing +z. */
 export function lorry(b: Builder, at: Vec3, rotY: number, color: number, load?: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.8, 0.14, 4.7, 0x35332f, { at: [0, 0.62, 0], ...Q });
-    b.box(1, 0.68, 1.1, color, { at: [0, 0.74, 1.78], ...Q });
-    b.box(0.8, 0.5, 0.05, 0x2f3032, { at: [0, 0.8, 2.34], ...Q });
-    b.box(1.6, 0.75, 1.2, color, { at: [0, 0.74, 0.64], ...Q });
-    b.box(1.5, 0.62, 1.05, 0x34414b, { at: [0, 1.49, 0.62], glow: false, ...Q });
-    b.box(1.66, 0.08, 1.3, tint(color, -0.05), { at: [0, 2.1, 0.62], ...Q });
-    b.box(1.85, 0.1, 2.5, 0x7a634a, { at: [0, 0.86, -1.25], ...Q });
-    for (const s of [1, -1]) {
-      b.box(0.06, 0.45, 2.5, 0x86705a, { at: [s * 0.9, 0.96, -1.25], ...Q });
-      b.box(0.36, 0.06, 1, tint(color, -0.08), { at: [s * 0.72, 0.96, 1.7], ...Q });
-      for (const z of [1.7, -1.5]) b.cyl(0.43, 0.2, 0x2c2b29, { at: [s * 0.66 + 0.1, 0.43, z], rot: [0, 0, Math.PI / 2], segs: 10, ...Q });
-    }
-    if (load !== undefined) for (let i = 0; i < 6; i++) b.box(0.74, 0.5, 0.7, tint(load, (i % 3) * 0.02 - 0.02), { at: [i % 2 ? 0.42 : -0.42, 0.96, -2 + Math.floor(i / 2) * 0.76], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.8, 0.14, 4.7, 0x35332f, { at: [0, 0.62, 0], ...Q });
+      b.box(1, 0.68, 1.1, color, { at: [0, 0.74, 1.78], ...Q });
+      b.box(0.8, 0.5, 0.05, 0x2f3032, { at: [0, 0.8, 2.34], ...Q });
+      b.box(1.6, 0.75, 1.2, color, { at: [0, 0.74, 0.64], ...Q });
+      b.box(1.5, 0.62, 1.05, 0x34414b, { at: [0, 1.49, 0.62], glow: false, ...Q });
+      b.box(1.66, 0.08, 1.3, tint(color, -0.05), { at: [0, 2.1, 0.62], ...Q });
+      b.box(1.85, 0.1, 2.5, 0x7a634a, { at: [0, 0.86, -1.25], ...Q });
+      for (const s of [1, -1]) {
+        b.box(0.06, 0.45, 2.5, 0x86705a, { at: [s * 0.9, 0.96, -1.25], ...Q });
+        b.box(0.36, 0.06, 1, tint(color, -0.08), { at: [s * 0.72, 0.96, 1.7], ...Q });
+        for (const z of [1.7, -1.5]) b.cyl(0.43, 0.2, 0x2c2b29, { at: [s * 0.66 + 0.1, 0.43, z], rot: [0, 0, Math.PI / 2], segs: 10, ...Q });
+      }
+      if (load !== undefined) for (let i = 0; i < 6; i++) b.box(0.74, 0.5, 0.7, tint(load, (i % 3) * 0.02 - 0.02), { at: [i % 2 ? 0.42 : -0.42, 0.96, -2 + Math.floor(i / 2) * 0.76], ...Q });
+    });
   });
 }
 
 /** A small round table with chairs about it. */
 export function table(b: Builder, at: Vec3, color: number, chair: number, n = 3, turn = 0): void {
-  b.group({ at, rotY: turn }, () => {
-    b.cyl(0.05, 0.7, P.iron, { segs: 5, ...Q }).cyl(0.42, 0.05, color, { at: [0, 0.7, 0], segs: 9, ...Q });
-    for (let i = 0; i < n; i++) b.group({ rotY: (i * Math.PI * 2) / n }, () => {
-      b.box(0.44, 0.42, 0.44, chair, { at: [0, 0, 0.82], ...Q }).box(0.44, 0.45, 0.07, tint(chair, -0.03), { at: [0, 0.42, 1.02], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY: turn }, () => {
+      b.cyl(0.05, 0.7, P.iron, { segs: 5, ...Q }).cyl(0.42, 0.05, color, { at: [0, 0.7, 0], segs: 9, ...Q });
+      for (let i = 0; i < n; i++) b.group({ rotY: (i * Math.PI * 2) / n }, () => {
+        b.box(0.44, 0.42, 0.44, chair, { at: [0, 0, 0.82], ...Q }).box(0.44, 0.45, 0.07, tint(chair, -0.03), { at: [0, 0.42, 1.02], ...Q });
+      });
     });
   });
 }
 
 /** Bales and sacks in a heap. */
 export function bales(b: Builder, at: Vec3, n: number, colors: number[], rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    for (let i = 0; i < n; i++) {
-      const low = Math.ceil(n * 0.65), up = i >= low, k = up ? i - low : i;
-      b.box(0.95, 0.52, 0.65, colors[i % colors.length], { at: [(k % 3) * 1.02 - 1 + (up ? 0.45 : 0), up ? 0.52 : 0, Math.floor(k / 3) * 0.74], ...Q });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (let i = 0; i < n; i++) {
+        const low = Math.ceil(n * 0.65), up = i >= low, k = up ? i - low : i;
+        b.box(0.95, 0.52, 0.65, colors[i % colors.length], { at: [(k % 3) * 1.02 - 1 + (up ? 0.45 : 0), up ? 0.52 : 0, Math.floor(k / 3) * 0.74], ...Q });
+      }
+    });
   });
 }
 

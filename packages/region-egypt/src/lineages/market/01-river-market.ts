@@ -9,25 +9,27 @@ import { Q, SHADE, amphora, basket, battered, boxes, bx, flame, floors, hangings
 
 /** A skiff of papyrus bundles lying on the ground, bow to local +Z: a shallow crescent with bound ends. */
 function skiff(b: Builder, at: Vec3, rotY: number, L: number): void {
-  const n = 9, col = mix(P.papyrusGreen, P.reedMat, 0.62);
-  const body: number[] = [], inside: number[] = [];
-  const row = (i: number): Vec3[] => {
-    const t = (i / n) * 2 - 1, a = Math.abs(t);
-    const w = 0.62 * (1 - 0.86 * a ** 2.6), up = 0.82 * a ** 3, z = (t * L) / 2;
-    return [[-w, up + 0.5, z], [-w * 0.8, up + 0.06, z], [w * 0.8, up + 0.06, z], [w, up + 0.5, z], [w * 0.55, up + 0.34, z], [-w * 0.55, up + 0.34, z]];
-  };
-  const quad = (o: number[], p: Vec3, q: Vec3, r: Vec3, s: Vec3) => o.push(...p, ...q, ...r, ...p, ...r, ...s);
-  for (let i = 0; i < n; i++) {
-    const [c, d] = [row(i), row(i + 1)];
-    for (let j = 0; j < 6; j++) quad(j < 3 ? body : inside, c[j], d[j], d[(j + 1) % 6], c[(j + 1) % 6]);
-  }
-  b.group({ at, rotY }, () => {
-    mesh(b, body, col);
-    mesh(b, inside, tint(col, 0.05));
-    for (const i of [2, 4, 5, 7]) {
-      const r = row(i);
-      b.box(r[3][0] * 2 + 0.06, 0.5, 0.07, tint(col, -0.16), { at: [0, r[1][1], r[0][2]], ...Q });
+  return b.loose(() => {
+    const n = 9, col = mix(P.papyrusGreen, P.reedMat, 0.62);
+    const body: number[] = [], inside: number[] = [];
+    const row = (i: number): Vec3[] => {
+      const t = (i / n) * 2 - 1, a = Math.abs(t);
+      const w = 0.62 * (1 - 0.86 * a ** 2.6), up = 0.82 * a ** 3, z = (t * L) / 2;
+      return [[-w, up + 0.5, z], [-w * 0.8, up + 0.06, z], [w * 0.8, up + 0.06, z], [w, up + 0.5, z], [w * 0.55, up + 0.34, z], [-w * 0.55, up + 0.34, z]];
+    };
+    const quad = (o: number[], p: Vec3, q: Vec3, r: Vec3, s: Vec3) => o.push(...p, ...q, ...r, ...p, ...r, ...s);
+    for (let i = 0; i < n; i++) {
+      const [c, d] = [row(i), row(i + 1)];
+      for (let j = 0; j < 6; j++) quad(j < 3 ? body : inside, c[j], d[j], d[(j + 1) % 6], c[(j + 1) % 6]);
     }
+    b.group({ at, rotY }, () => {
+      mesh(b, body, col);
+      mesh(b, inside, tint(col, 0.05));
+      for (const i of [2, 4, 5, 7]) {
+        const r = row(i);
+        b.box(r[3][0] * 2 + 0.06, 0.5, 0.07, tint(col, -0.16), { at: [0, r[1][1], r[0][2]], ...Q });
+      }
+    });
   });
 }
 
@@ -69,33 +71,39 @@ export const riverMarket: BuildingDef = {
     skiff(b, [-10.2, 0.06, -14.4], -0.2, 4.8);
     skiff(b, [6.6, 0.06, -15.2], 0.05, 5.8);
     for (const [x, z] of [[-8.0, -11.7], [-4.6, -12.0], [6.9, -11.4], [2.4, -12.6]]) b.cyl(0.09, 0.9, P.palmLog, { at: [x, 0, z], segs: 5, rot: [0.12, 0, 0.08], ...Q });
-    for (const [p, q] of [[[-4.6, 0.7, -12.0], [-5.8, 1.5, -13.0]], [[6.9, 0.6, -11.4], [6.75, 1.5, -12.6]]] as [Vec3, Vec3][]) b.beam(p, q, 0.04, 0.04, P.reedMat, Q);
+    b.loose(() => {
+      for (const [p, q] of [[[-4.6, 0.7, -12.0], [-5.8, 1.5, -13.0]], [[6.9, 0.6, -11.4], [6.75, 1.5, -12.6]]] as [Vec3, Vec3][]) b.beam(p, q, 0.04, 0.04, P.reedMat, Q);
+    });
 
     const linen: number = P.linenSail, mat: number = P.reedMat;
-    const spread = (x: number, z: number, w: number, d: number, c = mat) => { floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], 0.075, c); };
+    const spread = (x: number, z: number, w: number, d: number, c = mat) => { b.loose(() => floors(b, [[x - w / 2, x + w / 2, z - d / 2, z + d / 2]], 0.075, c)); };
     const man = (x: number, z: number, o: { sit?: boolean } = {}) => person(b, [x, 0.06, z], linen, { bare: true, ...o });
     const woman = (x: number, z: number, o: { sit?: boolean } = {}) => person(b, [x, 0.06, z], tint(linen, 0.02), o);
 
     // fish: a mat, baskets, and a drying line
     spread(-5.6, -8.4, 3.6, 2.2);
     const fish = (x: number, z: number, c: number) => mesh(b, [x - 0.35, 0.12, z, x, 0.16, z + 0.12, x + 0.25, 0.12, z, x - 0.35, 0.12, z, x + 0.25, 0.12, z, x, 0.16, z - 0.12, x + 0.2, 0.12, z, x + 0.42, 0.12, z + 0.12, x + 0.42, 0.12, z - 0.12], c);
-    for (let i = 0; i < 7; i++) fish(-6.7 + (i % 4) * 0.72, -8.0 - Math.floor(i / 4) * 0.55, i % 2 ? 0x9fa6a4 : 0xb3a893);
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) fish(-6.7 + (i % 4) * 0.72, -8.0 - Math.floor(i / 4) * 0.55, i % 2 ? 0x9fa6a4 : 0xb3a893);
+    });
     basket(b, [-4.3, 0.06, -8.9], 0.36, 0x9fa6a4);
-    poles(b, [[-7.4, 0, -9.7, 1.75], [-3.9, 0, -9.7, 1.75]]);
-    b.beam([-7.6, 1.65, -9.7], [-3.7, 1.65, -9.7], 0.05, 0.05, P.palmLog, Q);
-    boxes(b, Array.from({ length: 9 }, (_, i): [number, number, number, number, number, number] => [-7.1 + i * 0.37, -6.95 + i * 0.37, 1.05, 1.62, -9.72, -9.68]), 0xb39f86);
+    b.loose(() => poles(b, [[-7.4, 0, -9.7, 1.75], [-3.9, 0, -9.7, 1.75]]));
+    b.loose(() => b.beam([-7.6, 1.65, -9.7], [-3.7, 1.65, -9.7], 0.05, 0.05, P.palmLog, Q));
+    b.loose(() => boxes(b, Array.from({ length: 9 }, (_, i): [number, number, number, number, number, number] => [-7.1 + i * 0.37, -6.95 + i * 0.37, 1.05, 1.62, -9.72, -9.68]), 0xb39f86));
     man(-5.4, -9.1, { sit: true });
     woman(-6.6, -6.6);
 
     // the barber, his customer on a stool, and the cobbler with sandals
-    bx(b, 2.5, 2.9, 0.05, 0.42, -7.6, -7.2, P.palmLog);
+    b.loose(() => bx(b, 2.5, 2.9, 0.05, 0.42, -7.6, -7.2, P.palmLog));
     person(b, [2.7, 0.42, -7.4], linen, { bare: true, sit: true });
     man(2.7, -8.0);
     spread(6.4, -7.6, 3.2, 2.0, tint(mat, -0.04));
-    boxes(b, Array.from({ length: 10 }, (_, i): [number, number, number, number, number, number] => {
-      const x = 5.3 + (i % 5) * 0.48, z = -7.1 - Math.floor(i / 5) * 0.5;
-      return [x, x + 0.13, 0.08, 0.13, z, z + 0.34];
-    }), 0x9b6b40);
+    b.loose(() => {
+      boxes(b, Array.from({ length: 10 }, (_, i): [number, number, number, number, number, number] => {
+        const x = 5.3 + (i % 5) * 0.48, z = -7.1 - Math.floor(i / 5) * 0.5;
+        return [x, x + 0.13, 0.08, 0.13, z, z + 0.34];
+      }), 0x9b6b40);
+    });
     man(6.4, -8.2, { sit: true });
     man(8.4, -6.8);
 
@@ -103,13 +111,17 @@ export const riverMarket: BuildingDef = {
     matRoof(b, -8.8, -5.2, -3.6, 2.5, -0.6, 2.1, mat, 0);
     spread(-7.0, -1.9, 3.4, 2.6, tint(mat, 0.05));
     [P.leaf, P.papyrusGreen, 0xe6ddc0, P.leafDark].forEach((c, i) => basket(b, [-8.1 + i * 0.75, 0.06, -1.2 + (i % 2) * 0.2], 0.33, c));
-    for (let i = 0; i < 5; i++) b.log(0.09, 0.7, i % 2 ? P.leaf : 0xd9d6b8, { at: [-8.1 + i * 0.5, 0.08, -2.2], segs: 5, axis: 'z', ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.log(0.09, 0.7, i % 2 ? P.leaf : 0xd9d6b8, { at: [-8.1 + i * 0.5, 0.08, -2.2], segs: 5, axis: 'z', ...Q });
+    });
     woman(-6.3, -2.7, { sit: true });
     man(-4.7, 0.4);
 
     matRoof(b, 3.4, 7.0, 7.1, 2.55, 4.1, 2.15, tint(mat, 0.04), 0);
     spread(5.2, 5.5, 3.4, 2.6);
-    for (let i = 0; i < 9; i++) b.cone(0.2, 0.2 + (i % 3) * 0.05, i % 2 ? 0xc39a5c : 0xb0854b, { at: [3.95 + (i % 3) * 0.45, 0.08, 4.7 + Math.floor(i / 3) * 0.42], segs: 6, ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 9; i++) b.cone(0.2, 0.2 + (i % 3) * 0.05, i % 2 ? 0xc39a5c : 0xb0854b, { at: [3.95 + (i % 3) * 0.45, 0.08, 4.7 + Math.floor(i / 3) * 0.42], segs: 6, ...Q });
+    });
     jarRow(b, 5.5, 6.7, 3, 0.06, 4.9, 0.85, 0xa9714c);
     jarRow(b, 5.7, 6.5, 2, 0.06, 5.4, 0.85, 0xa9714c);
     woman(5.4, 6.4, { sit: true });
@@ -119,8 +131,8 @@ export const riverMarket: BuildingDef = {
       matRoof(b, 8.8, 12.4, 1.6, 2.4, -1.4, 2.05, tint(mat, -0.03), 0);
       spread(10.6, 0, 3.4, 2.6);
       hangings(b, 9.2, 12.0, 1.8, -0.9, [P.linenSail, tint(P.linenSail, 0.04), tint(P.linenSail, -0.05), P.linenSail], 1.3);
-      bx(b, 9.5, 10.6, 0.08, 0.32, 0.1, 0.7, P.linenSail);
-      bx(b, 9.6, 10.5, 0.32, 0.5, 0.15, 0.65, tint(P.linenSail, -0.05));
+      b.loose(() => bx(b, 9.5, 10.6, 0.08, 0.32, 0.1, 0.7, P.linenSail));
+      b.loose(() => bx(b, 9.6, 10.5, 0.32, 0.5, 0.15, 0.65, tint(P.linenSail, -0.05)));
       man(11.4, 0.6, { sit: true });
       potStack(b, [11.0, 0.05, 6.6], 3, 0.26, 0xa86f4b);
       potStack(b, [13.0, 0.05, 6.2], 2, 0.3, 0x9a6246);
@@ -136,8 +148,8 @@ export const riverMarket: BuildingDef = {
         const z = (zs[i] + zs[i + 1]) / 2;
         boxes(b, [[x0 - 0.1, x1 + 0.1, 2.5, 2.68, z - 2.05, z + 2.05]], tint(P.mudPlasterNile, -0.02 * i));
         boxes(b, [-1.4, 0, 1.4].map((d): [number, number, number, number, number, number] => [x0 - 0.35, x0, 2.36, 2.5, z + d - 0.07, z + d + 0.07]), P.palmLog);
-        mesh(b, [x0 - 0.05, 2.5, z - 1.8, x0 - 1.7, 2.1, z - 1.8, x0 - 1.7, 2.1, z + 1.8, x0 - 0.05, 2.5, z - 1.8, x0 - 1.7, 2.1, z + 1.8, x0 - 0.05, 2.5, z + 1.8], tint(mat, 0.03 * i));
-        poles(b, [[x0 - 1.62, 0, z - 1.7, 2.1], [x0 - 1.62, 0, z + 1.7, 2.1]], P.palmLog, 0.05);
+        b.loose(() => mesh(b, [x0 - 0.05, 2.5, z - 1.8, x0 - 1.7, 2.1, z - 1.8, x0 - 1.7, 2.1, z + 1.8, x0 - 0.05, 2.5, z - 1.8, x0 - 1.7, 2.1, z + 1.8, x0 - 0.05, 2.5, z + 1.8], tint(mat, 0.03 * i)));
+        b.loose(() => poles(b, [[x0 - 1.62, 0, z - 1.7, 2.1], [x0 - 1.62, 0, z + 1.7, 2.1]], P.palmLog, 0.05));
         boxes(b, [[x1 - 0.7, x1 - 0.2, 0.75, 0.85, z - 1.8, z + 1.8], [x1 - 0.7, x1 - 0.2, 1.5, 1.6, z - 1.8, z + 1.8], [x0 + 0.1, x0 + 0.7, 0, 0.55, z - 1.8, z + 0.6]], br);
         const stock = [0xa86f4b, P.linenSail, P.faienceBlue][i];
         boxes(b, Array.from({ length: 10 }, (_, k): [number, number, number, number, number, number] => [x1 - 0.62, x1 - 0.28, k < 5 ? 0.85 : 1.6, (k < 5 ? 0.85 : 1.6) + 0.26 + (k % 3) * 0.08, z - 1.6 + (k % 5) * 0.68, z - 1.2 + (k % 5) * 0.68]), stock);
@@ -154,19 +166,23 @@ export const riverMarket: BuildingDef = {
     heap(b, [-7.7, 0.07, 4.5], 0.62, 0xc7ac74, 0.62);
     basket(b, [-8.5, 0.07, 3.2], 0.32, P.wheatRipe);
     sack(b, [-10.4, 0.05, 2.9], P.linenSail, 0.5);
-    poles(b, [[-8.5, 0, 2.1, 2.0]], P.palmLog, 0.07);
-    b.beam([-9.3, 1.88, 2.1], [-7.7, 1.96, 2.1], 0.06, 0.07, P.cedarMast, Q);
-    for (const [x, y] of [[-9.25, 0.95], [-7.75, 1.05]]) {
-      for (const d of [-0.2, 0.2]) b.beam([x + d, y, 2.1], [x, 1.9, 2.1], 0.025, 0.025, SHADE, Q);
-      b.cyl(0.26, 0.07, 0xb06a3c, { at: [x, y - 0.03, 2.1], rTop: 0.32, segs: 7, ...Q });
-    }
+    b.loose(() => poles(b, [[-8.5, 0, 2.1, 2.0]], P.palmLog, 0.07));
+    b.loose(() => b.beam([-9.3, 1.88, 2.1], [-7.7, 1.96, 2.1], 0.06, 0.07, P.cedarMast, Q));
+    b.loose(() => {
+      for (const [x, y] of [[-9.25, 0.95], [-7.75, 1.05]]) {
+        for (const d of [-0.2, 0.2]) b.beam([x + d, y, 2.1], [x, 1.9, 2.1], 0.025, 0.025, SHADE, Q);
+        b.cyl(0.26, 0.07, 0xb06a3c, { at: [x, y - 0.03, 2.1], rTop: 0.32, segs: 7, ...Q });
+      }
+    });
     man(-7.2, 2.4);
     man(-9.8, 1.7);
 
     // cloth held out between two people, as it is measured in the reliefs
-    b.box(1.9, 0.5, 0.05, P.gypsumWhite, { at: [0, 0.75, 9.4], ...Q });
+    b.loose(() => b.box(1.9, 0.5, 0.05, P.gypsumWhite, { at: [0, 0.75, 9.4], ...Q }));
     man(-1.1, 9.4); woman(1.1, 9.4);
-    woman(0.9, -3.2); b.cyl(0.2, 0.24, P.reedMat, { at: [0.9, 1.72, -3.2], rTop: 0.28, segs: 7, ...Q });
+    b.loose(() => {
+      woman(0.9, -3.2); b.cyl(0.2, 0.24, P.reedMat, { at: [0.9, 1.72, -3.2], rTop: 0.28, segs: 7, ...Q });
+    });
     man(-1.0, 13.8); woman(-0.6, 4.6);
 
     // two more pitches by the path, one under a high shade of reeds, one with nothing over it
@@ -177,7 +193,9 @@ export const riverMarket: BuildingDef = {
     woman(-5.6, 8.5, { sit: true });
     man(-3.2, 11.6);
     spread(5.4, 11.2, 3.0, 2.0, tint(mat, 0.02));
-    for (let i = 0; i < 4; i++) b.log(0.13, 1.3, i % 2 ? mat : P.papyrusGreen, { at: [5.0, 0.08 + (i === 3 ? 0.22 : 0), 10.7 + (i % 3) * 0.28], segs: 6, ...Q });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.13, 1.3, i % 2 ? mat : P.papyrusGreen, { at: [5.0, 0.08 + (i === 3 ? 0.22 : 0), 10.7 + (i % 3) * 0.28], segs: 6, ...Q });
+    });
     man(6.6, 10.9, { sit: true });
 
     // jars coming up from the boats, a man with a load
@@ -190,15 +208,17 @@ export const riverMarket: BuildingDef = {
     donkey(b, [-13.2, 0, 8.6], 1.5, { panniers: P.wheatRipe });
     donkey(b, [11.6, 0, 11.4], -2.2, { panniers: true });
     cow(b, [-13.0, 0, -5.4], 1.9);
-    b.cyl(0.07, 0.6, P.palmLog, { at: [-11.6, 0, -6.1], segs: 5, ...Q });
-    b.beam([-11.6, 0.4, -6.1], [-12.0, 1.1, -5.7], 0.03, 0.03, P.reedMat, Q);
+    b.loose(() => b.cyl(0.07, 0.6, P.palmLog, { at: [-11.6, 0, -6.1], segs: 5, ...Q }));
+    b.loose(() => b.beam([-11.6, 0.4, -6.1], [-12.0, 1.1, -5.7], 0.03, 0.03, P.reedMat, Q));
     sycamoreFig(b, 6.6, [-12.0, 0, 14.2], { seed: 2 });
     datePalm(b, 8.6, [14.4, 0, 13.6], { seed: 4, fronds: 11 });
     datePalm(b, 6.8, [15.2, 0, 11.4], { seed: 6, fronds: 10 });
 
     // a cooking fire by the boats and one lamp left burning
-    for (const a of [0, 1.05, 2.1]) b.log(0.06, 0.8, P.bark, { at: [-2.4, 0.05, -9.2], rotY: a, segs: 4, ...Q });
-    b.cone(0.16, 0.36, P.windowLit, { at: [-2.4, 0.15, -9.2], segs: 5, ...Q });
+    b.loose(() => {
+      for (const a of [0, 1.05, 2.1]) b.log(0.06, 0.8, P.bark, { at: [-2.4, 0.05, -9.2], rotY: a, segs: 4, ...Q });
+    });
+    b.loose(() => b.cone(0.16, 0.36, P.windowLit, { at: [-2.4, 0.15, -9.2], segs: 5, ...Q }));
     b.light([-2.4, 0, -9.2], 4, 0xff8a3a);
     flame(b, [6.8, 0.08, 5.9], 2.2, 0.05);
   },

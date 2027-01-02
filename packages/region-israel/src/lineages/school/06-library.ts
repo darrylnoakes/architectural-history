@@ -83,13 +83,15 @@ export const library: BuildingDef = {
       for (const x of [5, 8, 11]) m.box(x, x + 1.8, PY + 7.75, PY + 9, -2.6, -1.2, P.cladGrey);
 
       // ---- cafe tables, a blank banner, seats, a bicycle rack, trees behind
-      for (const [x, z] of [[7.6, 5.6], [10.4, 6.2], [13, 5.5]]) {
-        m.turn([[0.45, 0.72], [0.45, 0.76], [0, 0.76]], 8, x, PY, z, P.white);
-        m.rod([x, PY, z], [x, PY + 0.72, z], 0.08, steel);
-        for (const s of [-1, 1]) { m.box(x + s * 0.85 - 0.2, x + s * 0.85 + 0.2, PY + 0.4, PY + 0.45, z - 0.2, z + 0.2, P.cladRed, { under: true }); m.box(x + s * 1.03 - 0.02, x + s * 1.03 + 0.02, PY + 0.45, PY + 0.85, z - 0.2, z + 0.2, P.cladRed); m.rod([x + s * 0.85, PY, z], [x + s * 0.85, PY + 0.4, z], 0.06, steel); }
-      }
-      m.pane('+z', ZF, -14.4, -12.5, PY + 0.7, PY + 3.7, 0xd98a3a, 0.14);
-      for (const y of [0.7, 3.7]) m.rod([-14.5, PY + y, ZF + 0.14], [-12.4, PY + y, ZF + 0.14], 0.08, steel);
+      m.loose(() => {
+        for (const [x, z] of [[7.6, 5.6], [10.4, 6.2], [13, 5.5]]) {
+          m.turn([[0.45, 0.72], [0.45, 0.76], [0, 0.76]], 8, x, PY, z, P.white);
+          m.rod([x, PY, z], [x, PY + 0.72, z], 0.08, steel);
+          for (const s of [-1, 1]) { m.box(x + s * 0.85 - 0.2, x + s * 0.85 + 0.2, PY + 0.4, PY + 0.45, z - 0.2, z + 0.2, P.cladRed, { under: true }); m.box(x + s * 1.03 - 0.02, x + s * 1.03 + 0.02, PY + 0.45, PY + 0.85, z - 0.2, z + 0.2, P.cladRed); m.rod([x + s * 0.85, PY, z], [x + s * 0.85, PY + 0.4, z], 0.06, steel); }
+        }
+        m.pane('+z', ZF, -14.4, -12.5, PY + 0.7, PY + 3.7, 0xd98a3a, 0.14);
+        for (const y of [0.7, 3.7]) m.rod([-14.5, PY + y, ZF + 0.14], [-12.4, PY + y, ZF + 0.14], 0.08, steel);
+      });
       const O: V = [-7.2, 0, 15.6];
       m.turn([[2, 0.05], [2, 0.55], [1.5, 0.55], [1.5, 0.42], [0, 0.42]], 14, O[0], 0, O[2], clad);
       m.floor(O[0] - 0.95, O[0] + 0.95, O[2] - 0.95, O[2] + 0.95, 0.44, P.hamraSoil);

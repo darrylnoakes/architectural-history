@@ -88,7 +88,7 @@ export const hostelry: BuildingDef = {
       b.sym((s) => b.box(0.14, 2.1, 0.14, post, { at: [s * 1.1, 0, 1.2] }));
       b.sym((s) => b.box(0.14, 2.1, 0.14, post, { at: [s * 1.1, 0, -1.2] }));
     });
-    for (let i = 0; i < 6; i++) b.log(0.1, 1.4, P.bark, { at: [-1.4, i < 4 ? 0 : 0.2, -8.2 + (i % 4) * 0.22], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 6; i++) b.log(0.1, 1.4, P.bark, { at: [-1.4, i < 4 ? 0 : 0.2, -8.2 + (i % 4) * 0.22], segs: 5 }); });
 
     // ---------------- the stable
     b.group({ at: [5.4, 0, -6.0] }, () => {

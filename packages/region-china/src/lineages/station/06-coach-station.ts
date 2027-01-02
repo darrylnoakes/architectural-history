@@ -126,7 +126,7 @@ export const coachStation: BuildingDef = {
     const boards: [number, number, number, number, number, number][] = [];
     for (let i = 0; i < 6; i++) boards.push([-18.6 + i * 3.6, CANOPY.y - 0.8, CANOPY.z0 + 0.4, 1.0, 0.6, 0.06]);
     boxes(b, boards, P.cladBlue);
-    boxes(b, [[-12, 0.2, -1.2, 3.0, 0.45, 0.6], [-3, 0.2, -1.2, 3.0, 0.45, 0.6], [6, 0.2, -1.2, 3.0, 0.45, 0.6]], P.cladRed);
+    b.loose(() => { boxes(b, [[-12, 0.2, -1.2, 3.0, 0.45, 0.6], [-3, 0.2, -1.2, 3.0, 0.45, 0.6], [6, 0.2, -1.2, 3.0, 0.45, 0.6]], P.cladRed); });
 
     // ---- the coaches in their bays, nose to the concourse; the yard and the gate on the east side
     const bands = [P.cladBlue, P.cladRed, P.cladGreen, P.cladBlue, P.cladRed];

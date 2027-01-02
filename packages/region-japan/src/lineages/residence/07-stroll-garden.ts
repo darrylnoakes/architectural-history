@@ -20,16 +20,18 @@ const ROCKROOM: Pt = [-25, -20.6]; // the tea room of 1813 on its bed of rocks
 
 /** A hill of earth: rings of an uneven oval, with a level top. */
 function hill(b: Builder, x: number, z: number, rx: number, rz: number, h: number): void {
-  const T = new Bag(), N = 14, R = rng(77);
-  const k = Array.from({ length: N }, () => 0.92 + R() * 0.16);
-  const ring = [[1, 0], [0.84, 0.3], [0.62, 0.72], [0.42, 0.97], [0.36, 1]];
-  const at = (i: number, j: number): Vec3 => {
-    const a = (i / N) * Math.PI * 2, [r, y] = ring[j];
-    return [x + Math.cos(a) * rx * r * k[i % N], y * h, z + Math.sin(a) * rz * r * k[i % N]];
-  };
-  for (let j = 0; j + 1 < ring.length; j++) for (let i = 0; i < N; i++) T.quad(at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j));
-  for (let i = 0; i < N; i++) T.tri(at(i, 4), [x, h, z], at(i + 1, 4));
-  T.add(b, mix(P.leaf, P.moss, 0.55), { jitter: false });
+  b.solid(() => {
+    const T = new Bag(), N = 14, R = rng(77);
+    const k = Array.from({ length: N }, () => 0.92 + R() * 0.16);
+    const ring = [[1, 0], [0.84, 0.3], [0.62, 0.72], [0.42, 0.97], [0.36, 1]];
+    const at = (i: number, j: number): Vec3 => {
+      const a = (i / N) * Math.PI * 2, [r, y] = ring[j];
+      return [x + Math.cos(a) * rx * r * k[i % N], y * h, z + Math.sin(a) * rz * r * k[i % N]];
+    };
+    for (let j = 0; j + 1 < ring.length; j++) for (let i = 0; i < N; i++) T.quad(at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j));
+    for (let i = 0; i < N; i++) T.tri(at(i, 4), [x, h, z], at(i + 1, 4));
+    T.add(b, mix(P.leaf, P.moss, 0.55), { jitter: false });
+  });
 }
 
 export const strollGarden: BuildingDef = {
@@ -116,7 +118,7 @@ export const strollGarden: BuildingDef = {
     b.box(3.4, 0.35, 3.0, timber, { at: [hx, hh, hz] });
     b.box(3.0, 1.75, 0.08, P.jurakuWall, { at: [hx, hh + 0.35, hz - 1.3] });
     bark(b, 3.0, 2.6, 1.2, P.kokera, [hx, hh + 2.2, hz], { form: 'pyramid', overhang: 0.8, drop: 0.18, edge: 0.13, finial: 0.35, segs: 2, soffit: undefined });
-    for (let i = 0; i < 9; i++) b.box(1.1, 0.28, 0.42, P.ishigaki, { at: [hx - 1 + Math.sin(i * 0.9) * 0.35, i * 0.36, hz + 7.7 - i * 0.56] });
+    b.solid(() => { for (let i = 0; i < 9; i++) b.box(1.1, 0.28, 0.42, P.ishigaki, { at: [hx - 1 + Math.sin(i * 0.9) * 0.35, i * 0.36, hz + 7.7 - i * 0.56] }); });
     [[24.6, -28, 0.9], [27.4, -21.6, 0.8], [35.6, -21.4, 0.9], [38, -26, 0.8], [33.8, -19.9, 0.65]].forEach(([x, z, r]) => shrub(b, x, z, r, 0.5));
     pines(b, [[36.4, -29.6, 6, 5, 0.9]]);
     // a dry cascade of rocks down the hill to the pond

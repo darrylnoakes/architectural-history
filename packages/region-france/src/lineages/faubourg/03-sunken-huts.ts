@@ -23,8 +23,10 @@ function sunkenHut(b: Builder, x: number, z: number, turn: number, thatch: numbe
     b.box(0.9, 0.06, 1.0, tint(P.soil, -0.06), { at: [L / 2 + 0.6, 0, 0], jitter: false });
     if (loom) {
       // seen through the door: the uprights of a warp-weighted loom against the back gable
-      b.box(0.08, 1.5, 0.08, P.oak, { at: [-L / 2 + 0.4, 0.1, 0.55] });
-      b.box(0.08, 1.5, 0.08, P.oak, { at: [-L / 2 + 0.4, 0.1, -0.55] });
+      b.loose(() => {
+        b.box(0.08, 1.5, 0.08, P.oak, { at: [-L / 2 + 0.4, 0.1, 0.55] });
+        b.box(0.08, 1.5, 0.08, P.oak, { at: [-L / 2 + 0.4, 0.1, -0.55] });
+      });
     }
   });
 }
@@ -83,7 +85,7 @@ export const sunkenHuts: BuildingDef = {
     hurdles(b, [-12.6, -7.6], [-5.8, -7.6]);
     hurdles(b, [-5.8, -7.6], [-5.8, -3.0]);
     patch(b, 6.4, 5.2, P.soil, [-9.2, -5.0], 0.06);
-    for (let i = 0; i < 6; i++) b.box(5.8, 0.18, 0.25, P.leaf, { at: [-9.2, 0.06, -7.0 + i * 0.8] });
+    b.lasting(() => { for (let i = 0; i < 6; i++) b.box(5.8, 0.18, 0.25, P.leaf, { at: [-9.2, 0.06, -7.0 + i * 0.8] }); });
     hurdles(b, [-12.6, 5.8], [-3.0, 5.8], { h: 0.9 });
     hurdles(b, [4.6, 5.8], [12.6, 5.8], { h: 0.9 });
     heap(b, 0.8, -1.4, 0.8, P.mud);

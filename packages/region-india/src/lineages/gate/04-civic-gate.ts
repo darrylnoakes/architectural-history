@@ -133,14 +133,16 @@ export const civicGate: BuildingDef = {
       b.box(WW + 0.1, 0.5, WD, light, { at: [x, WH, 0], ...NJ });
       // what the shop sells: a counter board, baskets and brass
       b.box(2.6, 0.55, 1.5, deep, { at: [x, 0, 0.95], ...NJ });
-      if (s > 0) for (let i = 0; i < 6; i++) b.lathe([[0.08, 0], [0.17, 0.1], [0.15, 0.2], [0.08, 0.25], [0.12, 0.31]], P.kalashGold, { at: [x - 1.0 + (i % 3) * 0.75, 0.55, 0.75 + (i > 2 ? 0.45 : 0)], segs: 7, ...NJ });
+      if (s > 0) b.loose(() => { for (let i = 0; i < 6; i++) b.lathe([[0.08, 0], [0.17, 0.1], [0.15, 0.2], [0.08, 0.25], [0.12, 0.31]], P.kalashGold, { at: [x - 1.0 + (i % 3) * 0.75, 0.55, 0.75 + (i > 2 ? 0.45 : 0)], segs: 7, ...NJ }); });
       else sacks(b, [x - 0.8, 0.5, 0.8], 5, P.saffron);
       b.panel(1.15, 2.0, P.oakDark, { at: [x, 0.05, -0.15], facing: '-z' });
     });
     // cloth awnings over the shops, as in the engraving
-    b.sym((s) => {
-      b.shed(3.6, 1.7, 0.7, s > 0 ? CLOTH : tint(CLOTH, -0.06), { at: [s * WX, 2.55, WD / 2 + 0.85], high: '-z', ...NJ });
-      for (const k of [-1, 1]) b.box(0.06, 2.6, 0.06, P.oakDark, { at: [s * WX + k * 1.7, 0, WD / 2 + 1.62], ...NJ });
+    b.loose(() => {
+      b.sym((s) => {
+        b.shed(3.6, 1.7, 0.7, s > 0 ? CLOTH : tint(CLOTH, -0.06), { at: [s * WX, 2.55, WD / 2 + 0.85], high: '-z', ...NJ });
+        for (const k of [-1, 1]) b.box(0.06, 2.6, 0.06, P.oakDark, { at: [s * WX + k * 1.7, 0, WD / 2 + 1.62], ...NJ });
+      });
     });
 
     // ---- lamps: oil on brackets at first, then electricity

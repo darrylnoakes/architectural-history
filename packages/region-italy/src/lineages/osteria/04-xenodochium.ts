@@ -130,7 +130,7 @@ export const xenodochium: BuildingDef = {
     // vegetable beds
     for (const z of [2.0, 4.0, 6.0, 8.0]) {
       b.box(4.4, 0.2, 1.3, P.soil, { at: [-7.0, 0, z], jitter: false });
-      for (const x of spread(5, -8.8, -5.2)) b.blob(0.3, b.pick([P.leaf, P.leafDark, P.grass]), { at: [x, 0.25, z], stretch: [1, 0.6, 1], detail: 0 });
+      b.lasting(() => { for (const x of spread(5, -8.8, -5.2)) b.blob(0.3, b.pick([P.leaf, P.leafDark, P.grass]), { at: [x, 0.25, z], stretch: [1, 0.6, 1], detail: 0 }); });
     }
     // fallen column drums and a stack of reused blocks
     b.log(0.32, 2.4, marble, { at: [2.6, 0, 7.6], rotY: 0.3, segs: 9 });

@@ -147,9 +147,11 @@ export const frontierStockade: BuildingDef = {
       [5, sz - 1.0, 0.35],
       [-sx + 1.0, -4, Math.PI / 2 + 0.35],
     ] as [number, number, number][]) {
-      b.group({ at: [x, 0, z], rotY: r }, () => {
-        for (const u of [-0.25, 0.25]) b.beam([u, 0, -0.55], [u, STAGE + 0.6, 0.15], 0.08, 0.08, wood);
-        for (let k = 1; k <= 5; k++) b.box(0.5, 0.05, 0.05, wood, { at: [0, (k * STAGE) / 5.5, -0.55 + (0.7 * k) / 5.5], jitter: false });
+      b.loose(() => {
+        b.group({ at: [x, 0, z], rotY: r }, () => {
+          for (const u of [-0.25, 0.25]) b.beam([u, 0, -0.55], [u, STAGE + 0.6, 0.15], 0.08, 0.08, wood);
+          for (let k = 1; k <= 5; k++) b.box(0.5, 0.05, 0.05, wood, { at: [0, (k * STAGE) / 5.5, -0.55 + (0.7 * k) / 5.5], jitter: false });
+        });
       });
     }
 
@@ -158,13 +160,15 @@ export const frontierStockade: BuildingDef = {
     blockhouse(b, f, BH_AT[1][0], BH_AT[1][1], logC, '-x');
 
     // ---------------------------------------------------------- the swivel gun on the front-right corner
-    b.group({ at: [PX - 1.0, STAGE + 0.1, PZ - 1.0] }, () => {
-      b.box(0.9, 0.12, 0.9, boards);
-      b.box(0.22, 0.95, 0.22, P.oak, { at: [0, 0.12, 0] });
-      b.group({ at: [0, 1.07, 0], rotY: Math.PI / 4 }, () => {
-        b.box(0.36, 0.22, 0.08, P.iron, { at: [0, 0, 0] });
-        b.log(0.1, 1.15, P.iron, { at: [0.15, 0.14, 0], axis: 'z', segs: 6, rot: [0.08, 0, 0] });
-        b.beam([0, 0.2, -0.2], [0, 0.05, -0.9], 0.04, 0.04, P.iron); // the tiller
+    b.loose(() => {
+      b.group({ at: [PX - 1.0, STAGE + 0.1, PZ - 1.0] }, () => {
+        b.box(0.9, 0.12, 0.9, boards);
+        b.box(0.22, 0.95, 0.22, P.oak, { at: [0, 0.12, 0] });
+        b.group({ at: [0, 1.07, 0], rotY: Math.PI / 4 }, () => {
+          b.box(0.36, 0.22, 0.08, P.iron, { at: [0, 0, 0] });
+          b.log(0.1, 1.15, P.iron, { at: [0.15, 0.14, 0], axis: 'z', segs: 6, rot: [0.08, 0, 0] });
+          b.beam([0, 0.2, -0.2], [0, 0.05, -0.9], 0.04, 0.04, P.iron); // the tiller
+        });
       });
     });
 
@@ -191,8 +195,10 @@ export const frontierStockade: BuildingDef = {
     b.log(0.1, 1.9, P.oak, { at: [6, 1.35, 3], segs: 6 });
     b.gable(2.0, 1.4, 0.5, P.cedarShake, { at: [6, 1.6, 3], ridge: 'x' });
     // firewood and a cart by the barracks
-    b.log(0.25, 1.6, P.oak, { at: [3.2, 0, -3.4], segs: 6 });
-    b.log(0.25, 1.6, P.oak, { at: [3.2, 0.42, -3.4], segs: 6 });
+    b.loose(() => {
+      b.log(0.25, 1.6, P.oak, { at: [3.2, 0, -3.4], segs: 6 });
+      b.log(0.25, 1.6, P.oak, { at: [3.2, 0.42, -3.4], segs: 6 });
+    });
     f.flush();
 
     // ---------------------------------------------------------- colliders: walls, blockhouses, buildings

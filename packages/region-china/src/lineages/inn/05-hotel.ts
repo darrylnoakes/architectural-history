@@ -144,15 +144,21 @@ export const hotel: BuildingDef = {
     for (const x of linspace(5, -1.0, 7.0)) for (const z of [0.8, 4.6]) b.box(0.14, 2.5, 0.14, P.white, { at: [x, RG, z], jitter: false });
     for (const z of [0.8, 4.6]) b.box(8.4, 0.14, 0.14, P.white, { at: [3.0, RG + 2.5, z], jitter: false });
     for (const x of linspace(9, -1.0, 7.0)) b.box(0.08, 0.1, 4.4, P.white, { at: [x, RG + 2.64, 2.7], jitter: false });
-    b.box(7.6, 0.3, 3.4, P.leaf, { at: [3.0, RG + 2.7, 2.7], rot: [0.05, 0, 0] }); // a vine over the pergola
-    for (const [x, z] of [[0.6, 2.7], [4.4, 2.7]] as const) {
-      b.cyl(0.45, 0.72, P.white, { at: [x, RG, z], segs: 6 });
-      for (const s of [-1, 1]) b.box(0.4, 0.45, 0.4, P.lacquerBrown, { at: [x + s * 0.8, RG, z] });
-    }
-    for (const [x, z] of [[-6.5, 6.3], [7.5, 6.3], [-8.6, 3.6]] as const) {
-      b.cyl(0.32, 0.5, P.terracotta, { at: [x, RG, z], rTop: 0.4, segs: 6 });
-      b.blob(0.55, P.leafDark, { at: [x, RG + 0.9, z], stretch: [1, 1.1, 1] });
-    }
+    b.loose(() => {
+      b.box(7.6, 0.3, 3.4, P.leaf, { at: [3.0, RG + 2.7, 2.7], rot: [0.05, 0, 0] }); // a vine over the pergola
+    });
+    b.loose(() => {
+      for (const [x, z] of [[0.6, 2.7], [4.4, 2.7]] as const) {
+        b.cyl(0.45, 0.72, P.white, { at: [x, RG, z], segs: 6 });
+        for (const s of [-1, 1]) b.box(0.4, 0.45, 0.4, P.lacquerBrown, { at: [x + s * 0.8, RG, z] });
+      }
+    });
+    b.loose(() => {
+      for (const [x, z] of [[-6.5, 6.3], [7.5, 6.3], [-8.6, 3.6]] as const) {
+        b.cyl(0.32, 0.5, P.terracotta, { at: [x, RG, z], rTop: 0.4, segs: 6 });
+        b.blob(0.55, P.leafDark, { at: [x, RG + 0.9, z], stretch: [1, 1.1, 1] });
+      }
+    });
 
     // ---- behind: a kitchen wing in the yard, a wall to each side, a back gate to the canal path
     b.box(5.0, 3.4, 3.8, render, { at: [X0 + 2.5, 0, ZB - 1.9] });
@@ -167,7 +173,7 @@ export const hotel: BuildingDef = {
     b.box(5.4, 0.12, 0.42, P.greyTile, { at: [9.225, 2.2, CANAL.edge + 0.15] });
     b.box(0.08, 0.08, 6.0, P.castIron, { at: [3.0, 2.0, ZB - 2.5], rotY: Math.PI / 2 });
     for (const x of [0.4, 5.6]) b.box(0.1, 2.0, 0.1, P.castIron, { at: [x, 0, ZB - 2.5] });
-    for (const x of [1.2, 2.2, 3.5, 4.6]) b.box(0.7, 0.9, 0.03, b.pick([P.white, P.cream, P.doorBlue]), { at: [x, 1.1, ZB - 2.5] });
+    b.loose(() => { for (const x of [1.2, 2.2, 3.5, 4.6]) b.box(0.7, 0.9, 0.03, b.pick([P.white, P.cream, P.doorBlue]), { at: [x, 1.1, ZB - 2.5] }); });
     b.tree(6.0, { at: [7.6, 0, ZB - 2.6], kind: 'round' });
 
     // ---- rickshaws waiting at the porch

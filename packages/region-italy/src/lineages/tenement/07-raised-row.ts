@@ -83,11 +83,13 @@ export const raisedRow: BuildingDef = {
     b.box(0.12, 2.4, 0.12, P.oakSilver, { at: [rowX(4), 0, -6.4] });
     washing(b, [rowX(0), 2.35, -6.6], [rowX(4), 2.35, -6.4], 9);
     b.box(1.4, 0.8, 0.6, P.travertine, { at: [rowX(4) + 0.6, 0, ROW.zb - 0.4] });
-    for (let k = 0; k < 4; k++) {
-      const px = rowX(0) - 1.6 + k * 0.5;
-      b.cyl(0.18, 0.3, P.terracotta, { at: [px, 0, ROW.zb - 0.4], rTop: 0.22, segs: 6 });
-      b.blob(0.24, P.leaf, { at: [px, 0.45, ROW.zb - 0.4], detail: 0 });
-    }
+    b.loose(() => {
+      for (let k = 0; k < 4; k++) {
+        const px = rowX(0) - 1.6 + k * 0.5;
+        b.cyl(0.18, 0.3, P.terracotta, { at: [px, 0, ROW.zb - 0.4], rTop: 0.22, segs: 6 });
+        b.blob(0.24, P.leaf, { at: [px, 0.45, ROW.zb - 0.4], detail: 0 });
+      }
+    });
     // the old back wall of the yards, raised, with a gate cut in the middle; the old privy kept
     b.sym((s) => {
       b.box(L * 0.42, 1.1, 0.35, stone, { at: [s * L * 0.29, 0, -7.75] });

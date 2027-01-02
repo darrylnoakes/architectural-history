@@ -153,19 +153,23 @@ export const hotelDieu: BuildingDef = {
       b.box(hl - 1.0, 0.06, hd - 1.2, P.tileRed, { at: [hx, 0.5, hz], jitter: false });
       for (const s of [1, -1] as const) {
         const z = hz + s * (hd / 2 - 1.3);
-        for (const x of spread(6, -5.4, XP - 1.2)) {
-          b.box(1.0, 0.62, 1.8, P.white, { at: [x, 0.5, z] });
-          // the curtained alcove: a red tester and back, curtains drawn back at the foot
-          b.box(1.3, 0.45, 2.1, P.doorRed, { at: [x, 2.5, z - s * 0.05] });
-          b.box(1.3, 2.0, 0.08, P.doorRed, { at: [x, 0.5, z + s * 1.0] });
-          b.box(0.1, 2.0, 0.5, tint(P.doorRed, -0.06), { at: [x + 0.6, 0.5, z - s * 0.8] });
-        }
+        b.loose(() => {
+          for (const x of spread(6, -5.4, XP - 1.2)) {
+            b.box(1.0, 0.62, 1.8, P.white, { at: [x, 0.5, z] });
+            // the curtained alcove: a red tester and back, curtains drawn back at the foot
+            b.box(1.3, 0.45, 2.1, P.doorRed, { at: [x, 2.5, z - s * 0.05] });
+            b.box(1.3, 2.0, 0.08, P.doorRed, { at: [x, 0.5, z + s * 1.0] });
+            b.box(0.1, 2.0, 0.5, tint(P.doorRed, -0.06), { at: [x + 0.6, 0.5, z - s * 0.8] });
+          }
+        });
       }
       // the chapel screen across the hall, open in the middle, and the altar beyond
       b.sym((t) => b.box(0.2, 3.2, 1.8, timber, { at: [-6.6, 0.5, hz + t * 1.9] }));
       b.box(0.2, 0.8, hd - 1.2, timber, { at: [-6.6, 3.7, hz] });
-      b.box(1.0, 1.1, 2.2, stone, { at: [-9.2, 0.5, hz] });
-      b.box(0.2, 1.0, 1.6, P.gold, { at: [-9.6, 1.6, hz] });
+      b.loose(() => {
+        b.box(1.0, 1.1, 2.2, stone, { at: [-9.2, 0.5, hz] });
+        b.box(0.2, 1.0, 1.6, P.gold, { at: [-9.6, 1.6, hz] });
+      });
     }
 
     // the canopy (auvent) over the street door: a pointed slate hood on brackets, with pinnacles

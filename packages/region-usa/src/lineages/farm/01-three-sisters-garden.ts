@@ -31,93 +31,97 @@ function hillGrid(b: Builder): [number, number][] {
 
 /** Hills of earth with two or three maize stalks each, beans twining up them; all in a few merged meshes. */
 function field(b: Builder, hills: [number, number][]): void {
-  const mound: number[] = [];
-  const stalk: number[] = [];
-  const leaf: number[] = [];
-  const tassel: number[] = [];
-  const bean: number[] = [];
-  for (const [x, z] of hills) {
-    // a hexagonal hill of hoed earth
-    const r0 = 0.48;
-    const r1 = 0.26;
-    const h = 0.26;
-    for (let k = 0; k < 5; k++) {
-      const a0 = (k / 5) * Math.PI * 2;
-      const a1 = ((k + 1) / 5) * Math.PI * 2;
-      quad(
-        mound,
-        [x + Math.cos(a0) * r0, 0.02, z + Math.sin(a0) * r0],
-        [x + Math.cos(a1) * r0, 0.02, z + Math.sin(a1) * r0],
-        [x + Math.cos(a1) * r1, h, z + Math.sin(a1) * r1],
-        [x + Math.cos(a0) * r1, h, z + Math.sin(a0) * r1],
-      );
-      mound.push(x, h, z, x + Math.cos(a1) * r1, h, z + Math.sin(a1) * r1, x + Math.cos(a0) * r1, h, z + Math.sin(a0) * r1);
-    }
-    const n = b.chance(0.55) ? 3 : 2;
-    for (let s = 0; s < n; s++) {
-      const a = (s / n) * Math.PI * 2 + b.range(0, 1);
-      const sx = x + Math.cos(a) * 0.12;
-      const sz = z + Math.sin(a) * 0.12;
-      const H = b.range(1.45, 2.0);
-      const w = 0.035;
-      // the stalk: two crossed tapering strips
-      stalk.push(sx - w, h, sz, sx + w, h, sz, sx, h + H, sz);
-      stalk.push(sx, h, sz - w, sx, h, sz + w, sx, h + H, sz);
-      // long arching leaves
-      for (let l = 0; l < 3; l++) {
-        const y = h + H * (0.22 + l * 0.22);
-        const la = a + l * 2.2 + b.range(-0.3, 0.3);
-        const L = 0.7 - l * 0.08;
-        const ca = Math.cos(la);
-        const sa = Math.sin(la);
-        const mx = sx + ca * L * 0.45;
-        const mz = sz + sa * L * 0.45;
-        const my = y + 0.2;
-        const tip = [sx + ca * L, y + b.range(-0.12, 0.05), sz + sa * L];
-        // a long blade: up and out, then drooping to its tip
-        leaf.push(sx, y, sz, mx - sa * 0.07, my, mz + ca * 0.07, mx + sa * 0.07, my, mz - ca * 0.07);
-        leaf.push(mx - sa * 0.07, my, mz + ca * 0.07, tip[0], tip[1], tip[2], mx + sa * 0.07, my, mz - ca * 0.07);
+  return b.lasting(() => {
+    const mound: number[] = [];
+    const stalk: number[] = [];
+    const leaf: number[] = [];
+    const tassel: number[] = [];
+    const bean: number[] = [];
+    for (const [x, z] of hills) {
+      // a hexagonal hill of hoed earth
+      const r0 = 0.48;
+      const r1 = 0.26;
+      const h = 0.26;
+      for (let k = 0; k < 5; k++) {
+        const a0 = (k / 5) * Math.PI * 2;
+        const a1 = ((k + 1) / 5) * Math.PI * 2;
+        quad(
+          mound,
+          [x + Math.cos(a0) * r0, 0.02, z + Math.sin(a0) * r0],
+          [x + Math.cos(a1) * r0, 0.02, z + Math.sin(a1) * r0],
+          [x + Math.cos(a1) * r1, h, z + Math.sin(a1) * r1],
+          [x + Math.cos(a0) * r1, h, z + Math.sin(a0) * r1],
+        );
+        mound.push(x, h, z, x + Math.cos(a1) * r1, h, z + Math.sin(a1) * r1, x + Math.cos(a0) * r1, h, z + Math.sin(a0) * r1);
       }
-      // tassel
-      tassel.push(sx - 0.06, h + H - 0.05, sz, sx + 0.06, h + H - 0.05, sz, sx, h + H + 0.28, sz);
-      // bean leaves climbing the stalk
-      if (s === 0 || b.chance(0.4)) {
+      const n = b.chance(0.55) ? 3 : 2;
+      for (let s = 0; s < n; s++) {
+        const a = (s / n) * Math.PI * 2 + b.range(0, 1);
+        const sx = x + Math.cos(a) * 0.12;
+        const sz = z + Math.sin(a) * 0.12;
+        const H = b.range(1.45, 2.0);
+        const w = 0.035;
+        // the stalk: two crossed tapering strips
+        stalk.push(sx - w, h, sz, sx + w, h, sz, sx, h + H, sz);
+        stalk.push(sx, h, sz - w, sx, h, sz + w, sx, h + H, sz);
+        // long arching leaves
         for (let l = 0; l < 3; l++) {
-          const y = h + 0.3 + l * H * 0.25;
-          const ba = a + l * 1.7;
-          const cx = sx + Math.cos(ba) * 0.12;
-          const cz = sz + Math.sin(ba) * 0.12;
-          bean.push(sx, y, sz, cx, y + 0.1, cz, cx + Math.cos(ba + 1.6) * 0.1, y + 0.2, cz + Math.sin(ba + 1.6) * 0.1);
+          const y = h + H * (0.22 + l * 0.22);
+          const la = a + l * 2.2 + b.range(-0.3, 0.3);
+          const L = 0.7 - l * 0.08;
+          const ca = Math.cos(la);
+          const sa = Math.sin(la);
+          const mx = sx + ca * L * 0.45;
+          const mz = sz + sa * L * 0.45;
+          const my = y + 0.2;
+          const tip = [sx + ca * L, y + b.range(-0.12, 0.05), sz + sa * L];
+          // a long blade: up and out, then drooping to its tip
+          leaf.push(sx, y, sz, mx - sa * 0.07, my, mz + ca * 0.07, mx + sa * 0.07, my, mz - ca * 0.07);
+          leaf.push(mx - sa * 0.07, my, mz + ca * 0.07, tip[0], tip[1], tip[2], mx + sa * 0.07, my, mz - ca * 0.07);
+        }
+        // tassel
+        tassel.push(sx - 0.06, h + H - 0.05, sz, sx + 0.06, h + H - 0.05, sz, sx, h + H + 0.28, sz);
+        // bean leaves climbing the stalk
+        if (s === 0 || b.chance(0.4)) {
+          for (let l = 0; l < 3; l++) {
+            const y = h + 0.3 + l * H * 0.25;
+            const ba = a + l * 1.7;
+            const cx = sx + Math.cos(ba) * 0.12;
+            const cz = sz + Math.sin(ba) * 0.12;
+            bean.push(sx, y, sz, cx, y + 0.1, cz, cx + Math.cos(ba + 1.6) * 0.1, y + 0.2, cz + Math.sin(ba + 1.6) * 0.1);
+          }
         }
       }
     }
-  }
-  soup(b, mound, tint(P.soil, 0.06));
-  soup(b, stalk, 0x8aa65a);
-  soup(b, leaf, 0x7a9e4c);
-  soup(b, bean, 0x4e7a3a);
-  soup(b, tassel, 0xd6c48a);
+    soup(b, mound, tint(P.soil, 0.06));
+    soup(b, stalk, 0x8aa65a);
+    soup(b, leaf, 0x7a9e4c);
+    soup(b, bean, 0x4e7a3a);
+    soup(b, tassel, 0xd6c48a);
+  });
 }
 
 /** Squash vines sprawling in the gaps between the hills: flat fans of big leaves, a fruit here and there. */
 function squashes(b: Builder, spots: [number, number][]): void {
-  const lv: number[] = [];
-  for (const [x, z] of spots) {
-    const n = 6;
-    const r = b.range(0.55, 0.8);
-    const a0 = b.range(0, 6.28);
-    for (let k = 0; k < n; k++) {
-      const a = a0 + (k / n) * Math.PI * 2;
-      const tx = x + Math.cos(a) * r;
-      const tz = z + Math.sin(a) * r;
-      lv.push(x, 0.22, z, tx + Math.cos(a + 1.3) * 0.25, 0.12, tz + Math.sin(a + 1.3) * 0.25, tx + Math.cos(a - 1.3) * 0.25, 0.08, tz + Math.sin(a - 1.3) * 0.25);
+  return b.lasting(() => {
+    const lv: number[] = [];
+    for (const [x, z] of spots) {
+      const n = 6;
+      const r = b.range(0.55, 0.8);
+      const a0 = b.range(0, 6.28);
+      for (let k = 0; k < n; k++) {
+        const a = a0 + (k / n) * Math.PI * 2;
+        const tx = x + Math.cos(a) * r;
+        const tz = z + Math.sin(a) * r;
+        lv.push(x, 0.22, z, tx + Math.cos(a + 1.3) * 0.25, 0.12, tz + Math.sin(a + 1.3) * 0.25, tx + Math.cos(a - 1.3) * 0.25, 0.08, tz + Math.sin(a - 1.3) * 0.25);
+      }
     }
-  }
-  soup(b, lv, P.leafDark);
-  spots.forEach(([x, z], i) => {
-    if (i % 2) return;
-    const c = i % 4 === 0 ? 0xd99a3a : 0xc9b25a;
-    b.cyl(0.17, 0.2, c, { at: [x + 0.2, 0.02, z - 0.15], rTop: 0.12, segs: 6 });
+    soup(b, lv, P.leafDark);
+    spots.forEach(([x, z], i) => {
+      if (i % 2) return;
+      const c = i % 4 === 0 ? 0xd99a3a : 0xc9b25a;
+      b.cyl(0.17, 0.2, c, { at: [x + 0.2, 0.02, z - 0.15], rTop: 0.12, segs: 6 });
+    });
   });
 }
 
@@ -127,12 +131,14 @@ function pit(b: Builder, x: number, z: number, open: boolean): void {
     b.cyl(0.95, 0.06, tint(P.soil, 0.1), { at: [x, 0, z], segs: 10 });
     b.cyl(0.72, 0.075, P.barkOld, { at: [x, 0, z], segs: 10, jitter: false });
     b.cyl(0.58, 0.085, P.timberBlack, { at: [x, 0, z], segs: 10, jitter: false });
-    // spare sheets of bark leaned beside it, for the lid
-    b.box(1.0, 0.04, 0.7, P.barkSheet, { at: [x + 1.2, 0.25, z + 0.2], rot: [0, 0.3, 0.45] });
-    b.box(0.9, 0.04, 0.6, tint(P.barkSheet, -0.05), { at: [x + 1.25, 0.22, z - 0.45], rot: [0, -0.2, 0.5] });
-    // a woven basket of maize ears beside it
-    b.cyl(0.26, 0.42, P.rushMat, { at: [x - 0.95, 0, z + 0.7], rTop: 0.32, segs: 8 });
-    b.cyl(0.28, 0.06, 0xd8b84a, { at: [x - 0.95, 0.38, z + 0.7], segs: 8 });
+    b.loose(() => {
+      // spare sheets of bark leaned beside it, for the lid
+      b.box(1.0, 0.04, 0.7, P.barkSheet, { at: [x + 1.2, 0.25, z + 0.2], rot: [0, 0.3, 0.45] });
+      b.box(0.9, 0.04, 0.6, tint(P.barkSheet, -0.05), { at: [x + 1.25, 0.22, z - 0.45], rot: [0, -0.2, 0.5] });
+      // a woven basket of maize ears beside it
+      b.cyl(0.26, 0.42, P.rushMat, { at: [x - 0.95, 0, z + 0.7], rTop: 0.32, segs: 8 });
+      b.cyl(0.28, 0.06, 0xd8b84a, { at: [x - 0.95, 0.38, z + 0.7], segs: 8 });
+    });
   } else {
     b.dome(0.95, tint(P.earth, 0.04), { at: [x, 0, z], squash: 0.32, segs: 10 });
     b.box(0.9, 0.04, 0.7, P.barkSheet, { at: [x, 0.3, z], rotY: 0.5, rot: [0.08, 0, 0] });
@@ -198,12 +204,14 @@ export const threeSistersGarden: BuildingDef = {
     const rz = 3.4;
     b.sym((s) => b.cyl(0.07, 2.05, P.bark, { at: [rx + s * 1.5, 0, rz], segs: 5 }));
     b.log(0.05, 3.4, P.oakSilver, { at: [rx, 1.95, rz], segs: 5 });
-    for (let i = 0; i < 7; i++) {
-      const x = rx - 1.2 + i * 0.4;
-      const c = b.pick([0xd8b84a, 0xc98a3a, 0xe0c870, 0x9a4a3a]);
-      b.box(0.16, 0.55, 0.14, c, { at: [x, 1.38, rz] });
-      b.box(0.06, 0.08, 0.06, P.rushMat, { at: [x, 1.93, rz] });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) {
+        const x = rx - 1.2 + i * 0.4;
+        const c = b.pick([0xd8b84a, 0xc98a3a, 0xe0c870, 0x9a4a3a]);
+        b.box(0.16, 0.55, 0.14, c, { at: [x, 1.38, rz] });
+        b.box(0.06, 0.08, 0.06, P.rushMat, { at: [x, 1.93, rz] });
+      }
+    });
     b.collider(3.2, 0.4, { at: [rx, 0, rz] });
 
     // storage pits by the path: one open, two filled and capped

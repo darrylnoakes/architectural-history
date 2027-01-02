@@ -24,13 +24,15 @@ function fence(b: Builder, pts: [number, number][], h: number) {
 
 /** A standing block figure on no base, the legs in one mass: shoulders, head, and a belt as a band. */
 function figure(b: Builder, x: number, z: number, h: number, a: number, lean = 0) {
-  b.group({ at: [x, 0, z], rotY: a, rot: [lean, 0, 0] }, () => {
-    const s = P.thebanLimestone, u = h / 4;
-    b.cyl(0.42 * u, 2.95 * u, s, { rTop: 0.52 * u, segs: 8 });
-    b.cyl(0.46 * u, 0.2 * u, tint(s, -0.06), { at: [0, 1.6 * u, 0], rTop: 0.5 * u, segs: 8 });
-    b.cyl(0.52 * u, 0.25 * u, s, { at: [0, 2.95 * u, 0], rTop: 0.26 * u, segs: 8 });
-    b.cyl(0.27 * u, 0.75 * u, s, { at: [0, 3.2 * u, 0], rTop: 0.25 * u, segs: 8 });
-    b.sym((k) => b.box(0.17 * u, 1.35 * u, 0.26 * u, tint(s, 0.02), { at: [k * 0.54 * u, 1.55 * u, 0.02] }));
+  return b.lasting(() => {
+    b.group({ at: [x, 0, z], rotY: a, rot: [lean, 0, 0] }, () => {
+      const s = P.thebanLimestone, u = h / 4;
+      b.cyl(0.42 * u, 2.95 * u, s, { rTop: 0.52 * u, segs: 8 });
+      b.cyl(0.46 * u, 0.2 * u, tint(s, -0.06), { at: [0, 1.6 * u, 0], rTop: 0.5 * u, segs: 8 });
+      b.cyl(0.52 * u, 0.25 * u, s, { at: [0, 2.95 * u, 0], rTop: 0.26 * u, segs: 8 });
+      b.cyl(0.27 * u, 0.75 * u, s, { at: [0, 3.2 * u, 0], rTop: 0.25 * u, segs: 8 });
+      b.sym((k) => b.box(0.17 * u, 1.35 * u, 0.26 * u, tint(s, 0.02), { at: [k * 0.54 * u, 1.55 * u, 0.02] }));
+    });
   });
 }
 
@@ -108,8 +110,8 @@ export const reedShrine: BuildingDef = {
     b.panel(1.3, 2.9, tint(P.nileMud, -0.14), { at: [0, 0, zf] });
     b.box(1.7, 0.2, 0.2, P.palmLog, { at: [0, 2.95, zf + 0.05] });
     // an offering mat with bowls and jars
-    b.box(1.8, 0.06, 1.1, tint(P.reedMat, 0.05), { at: [0, 0.07, zf + 1.7] });
-    for (const x of [-0.5, 0, 0.5]) b.cyl(0.13, 0.28, P.reliefRed, { at: [x, 0.13, zf + 1.7], rTop: 0.17, segs: 6 });
+    b.loose(() => b.box(1.8, 0.06, 1.1, tint(P.reedMat, 0.05), { at: [0, 0.07, zf + 1.7] }));
+    b.loose(() => { for (const x of [-0.5, 0, 0.5]) b.cyl(0.13, 0.28, P.reliefRed, { at: [x, 0.13, zf + 1.7], rTop: 0.17, segs: 6 }); });
     // ---- the figures, set up near the way in
     figure(b, -8.4, 7.4, 4.1, 0.15);
     figure(b, 8.4, 7.4, 4.0, -0.15);
@@ -120,14 +122,14 @@ export const reedShrine: BuildingDef = {
     hut(b, -20.5, 5, 1.9, 0.9);
     hut(b, -23.6, -2.4, 1.6, 1.3);
     hut(b, 20.8, -8.4, 1.8, -0.8);
-    b.cyl(0.9, 0.16, P.nileMud, { at: [-17.6, 0, 8.6], segs: 9 });
-    b.blob(0.35, P.black, { at: [-17.6, 0.16, 8.6], stretch: [1.3, 0.4, 1.3], detail: 0 });
-    for (let i = 0; i < 5; i++) b.lathe([[0.1, 0], [0.24, 0.25], [0.2, 0.5], [0.13, 0.6]], i % 2 ? P.reliefRed : tint(P.terracotta, -0.05), { at: [17.7 + i * 0.55, 0, -5.4 + 0.3 * hash(i, 9)], segs: 6 });
-    b.box(1.6, 0.5, 0.9, P.papyrusGreen, { at: [-18.8, 0, -5.6], rotY: 0.4 });
+    b.loose(() => b.cyl(0.9, 0.16, P.nileMud, { at: [-17.6, 0, 8.6], segs: 9 }));
+    b.loose(() => b.blob(0.35, P.black, { at: [-17.6, 0.16, 8.6], stretch: [1.3, 0.4, 1.3], detail: 0 }));
+    b.loose(() => { for (let i = 0; i < 5; i++) b.lathe([[0.1, 0], [0.24, 0.25], [0.2, 0.5], [0.13, 0.6]], i % 2 ? P.reliefRed : tint(P.terracotta, -0.05), { at: [17.7 + i * 0.55, 0, -5.4 + 0.3 * hash(i, 9)], segs: 6 }); });
+    b.loose(() => b.box(1.6, 0.5, 0.9, P.papyrusGreen, { at: [-18.8, 0, -5.6], rotY: 0.4 }));
     // ---- night: the fire in the court
-    b.cyl(0.6, 0.18, P.mudBrickPale, { at: [-6.5, 0.05, -2], segs: 8 });
-    b.cone(0.28, 0.6, P.reliefYellow, { at: [-6.5, 0.2, -2], segs: 5, glow: true });
-    b.light([-6.5, 0.1, -2], 5, 0xffb066);
+    b.loose(() => b.cyl(0.6, 0.18, P.mudBrickPale, { at: [-6.5, 0.05, -2], segs: 8 }));
+    b.loose(() => b.cone(0.28, 0.6, P.reliefYellow, { at: [-6.5, 0.2, -2], segs: 5, glow: true }));
+    b.loose(() => b.light([-6.5, 0.1, -2], 5, 0xffb066));
     // ---- walkers
     b.collider(W, 8, { at: [0, 0, zf - 4] });
     for (const x of [-4.6, -1.7, 1.7, 4.6]) b.collider(0.9, 0.9, { at: [x, 0, 4.75] });

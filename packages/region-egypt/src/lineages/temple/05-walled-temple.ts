@@ -35,9 +35,11 @@ export const walledTemple: BuildingDef = {
     datePalm(b, 9, [20, 0, 29], { seed: 11 });
     b.sym((s) => {
       for (const z of [13.9, 43]) {
-        b.cyl(0.09, 2.1, P.palmLog, { at: [s * 2.35, 0, z], segs: 5 });
-        b.cone(0.2, 0.55, P.reliefYellow, { at: [s * 2.35, 2.05, z], segs: 5, glow: true, jitter: false });
-        b.light([s * 2.35, 0.1, z], 4.5, 0xffb066);
+        b.loose(() => {
+          b.cyl(0.09, 2.1, P.palmLog, { at: [s * 2.35, 0, z], segs: 5 });
+          b.cone(0.2, 0.55, P.reliefYellow, { at: [s * 2.35, 2.05, z], segs: 5, glow: true, jitter: false });
+          b.light([s * 2.35, 0.1, z], 4.5, 0xffb066);
+        });
       }
     });
   },

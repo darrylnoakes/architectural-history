@@ -107,7 +107,8 @@ export const apartmentBlock: BuildingDef = {
     for (let k = 0; k < 4; k++) {
       const x = -10 + k * 6.5;
       b.box(1.6, 0.5, 0.7, P.cladGrey, { at: [x, top + 0.33, ZF - 0.8] });
-      b.tree(1.1, { at: [x, top + 0.8, ZF - 0.8], kind: 'bush', color: P.leaf });
+      // loose, not the tree's own lasting: its roof terrace is gone from a ruin
+      b.loose(() => b.tree(1.1, { at: [x, top + 0.8, ZF - 0.8], kind: 'bush', color: P.leaf }));
     }
     // photovoltaic panels on the main roof
     for (let k = 0; k < 6; k++) b.box(2.4, 0.08, 1.4, P.solar, { at: [-7.5 + k * 3, top + FH + 0.7, tz - 0.4], rot: [-0.25, 0, 0] });

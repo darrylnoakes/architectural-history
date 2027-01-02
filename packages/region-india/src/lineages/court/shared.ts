@@ -58,41 +58,49 @@ export function compound(
 
 /** A torch or oil lamp on a post, for the years before kerosene. */
 export function torch(b: Builder, at: Vec3, h = 1.9) {
-  b.cyl(0.05, h, P.bark, { at, segs: 5 });
-  b.cyl(0.07, 0.16, P.terracotta, { at: [at[0], at[1] + h, at[2]], rTop: 0.13, segs: 6 });
-  b.cone(0.07, 0.2, P.windowLit, { at: [at[0], at[1] + h + 0.14, at[2]], segs: 5, jitter: false });
-  b.light(at, 3.6, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.05, h, P.bark, { at, segs: 5 });
+    b.cyl(0.07, 0.16, P.terracotta, { at: [at[0], at[1] + h, at[2]], rTop: 0.13, segs: 6 });
+    b.cone(0.07, 0.2, P.windowLit, { at: [at[0], at[1] + h + 0.14, at[2]], segs: 5, jitter: false });
+    b.light(at, 3.6, 0xffa850);
+  });
 }
 
 /** A saddle horse, plainly blocked out; its nose is toward local +Z. */
 export function horse(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    b.box(0.46, 0.56, 1.45, color, { at: [0, 0.85, 0] });
-    b.beam([0, 1.25, 0.6], [0, 1.85, 1.0], 0.24, 0.38, color);
-    b.beam([0, 1.85, 0.9], [0, 1.62, 1.42], 0.2, 0.24, color);
-    for (const x of [-0.15, 0.15]) for (const z of [-0.58, 0.58]) b.box(0.13, 0.88, 0.15, tint(color, -0.05), { at: [x, 0, z] });
-    b.beam([0, 1.35, -0.72], [0, 0.7, -0.9], 0.1, 0.1, tint(color, -0.12));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.46, 0.56, 1.45, color, { at: [0, 0.85, 0] });
+      b.beam([0, 1.25, 0.6], [0, 1.85, 1.0], 0.24, 0.38, color);
+      b.beam([0, 1.85, 0.9], [0, 1.62, 1.42], 0.2, 0.24, color);
+      for (const x of [-0.15, 0.15]) for (const z of [-0.58, 0.58]) b.box(0.13, 0.88, 0.15, tint(color, -0.05), { at: [x, 0, z] });
+      b.beam([0, 1.35, -0.72], [0, 0.7, -0.9], 0.1, 0.1, tint(color, -0.12));
+    });
   });
 }
 
 /** A petition writer's pitch: a mat, a sloping desk on the ground and a tin or wooden box. */
 export function writersMat(b: Builder, at: Vec3, rotY: number, mat: number) {
-  b.group({ at, rotY }, () => {
-    b.box(2.0, 0.04, 1.5, mat, { at: [0, 0, 0] });
-    b.box(0.7, 0.3, 0.45, P.bark, { at: [0, 0.04, 0.2] });
-    b.box(0.5, 0.02, 0.34, P.white, { at: [0, 0.34, 0.2] });
-    b.box(0.5, 0.32, 0.36, P.doorRed, { at: [-0.65, 0.04, -0.4] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(2.0, 0.04, 1.5, mat, { at: [0, 0, 0] });
+      b.box(0.7, 0.3, 0.45, P.bark, { at: [0, 0.04, 0.2] });
+      b.box(0.5, 0.02, 0.34, P.white, { at: [0, 0.34, 0.2] });
+      b.box(0.5, 0.32, 0.36, P.doorRed, { at: [-0.65, 0.04, -0.4] });
+    });
   });
 }
 
 /** A typist's or lawyer's table with a bench. */
 export function deskAndBench(b: Builder, at: Vec3, rotY: number) {
-  b.group({ at, rotY }, () => {
-    b.box(1.3, 0.06, 0.65, P.bark, { at: [0, 0.72, 0] });
-    b.sym((s) => b.box(0.06, 0.72, 0.6, P.bark, { at: [s * 0.58, 0, 0] }));
-    b.box(0.36, 0.2, 0.34, P.castIron, { at: [0.2, 0.78, 0] });
-    b.box(1.4, 0.06, 0.3, tint(P.bark, 0.06), { at: [0, 0.42, 0.75] });
-    b.sym((s) => b.box(0.06, 0.42, 0.28, P.bark, { at: [s * 0.6, 0, 0.75] }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.3, 0.06, 0.65, P.bark, { at: [0, 0.72, 0] });
+      b.sym((s) => b.box(0.06, 0.72, 0.6, P.bark, { at: [s * 0.58, 0, 0] }));
+      b.box(0.36, 0.2, 0.34, P.castIron, { at: [0.2, 0.78, 0] });
+      b.box(1.4, 0.06, 0.3, tint(P.bark, 0.06), { at: [0, 0.42, 0.75] });
+      b.sym((s) => b.box(0.06, 0.42, 0.28, P.bark, { at: [s * 0.6, 0, 0.75] }));
+    });
   });
 }
 
@@ -112,22 +120,26 @@ export function indianFlag(b: Builder, at: Vec3, h: number) {
   const q = { jitter: false as const };
   b.cyl(0.09, h, P.aluminium, { at, rTop: 0.05, segs: 6, ...q });
   const [x, y, z] = at;
-  [P.islamicGreen, P.white, P.saffron].forEach((c, i) => b.box(1.8, 0.4, 0.04, c, { at: [x + 0.95, y + h - 1.35 + i * 0.4, z], ...q }));
-  b.panel(0.3, 0.3, P.doorBlue, { shape: 'circle', at: [x + 0.95, y + h - 0.9, z + 0.02], depth: 0.02 });
+  b.loose(() => {
+    [P.islamicGreen, P.white, P.saffron].forEach((c, i) => b.box(1.8, 0.4, 0.04, c, { at: [x + 0.95, y + h - 1.35 + i * 0.4, z], ...q }));
+    b.panel(0.3, 0.3, P.doorBlue, { shape: 'circle', at: [x + 0.95, y + h - 0.9, z + 0.02], depth: 0.02 });
+  });
 }
 
 /** A utility jeep with a canvas hood, nose toward local +Z. */
 export function jeep(b: Builder, color: number, at: Vec3, rotY: number) {
-  b.group({ at, rotY }, () => {
-    b.box(1.45, 0.5, 3.3, color, { at: [0, 0.42, 0] });
-    b.box(1.1, 0.34, 1.1, tint(color, 0.03), { at: [0, 0.92, 1.05] });
-    b.box(1.42, 0.86, 1.9, P.limewashOld, { at: [0, 0.92, -0.6] });
-    panes(b, [{ x: 0, y: 1.15, z: 0.35, w: 1.2, h: 0.45, f: '+z' }], P.windowDark, { glow: false });
-    b.sym((s) => {
-      b.box(0.28, 0.1, 0.9, color, { at: [s * 0.72, 0.78, 1.15] });
-      panes(b, [{ x: s * 0.71, y: 1.1, z: -0.1, w: 0.7, h: 0.5, f: s > 0 ? '+x' : '-x' }], P.windowDark, { glow: false });
-      b.sphere(0.11, 0xe8e2c0, { at: [s * 0.4, 0.95, 1.62], segs: 6 });
-      for (const z of [-1.05, 1.1]) b.log(0.35, 0.2, 0x1d1d1f, { at: [s * 0.7, 0, z], segs: 8 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.45, 0.5, 3.3, color, { at: [0, 0.42, 0] });
+      b.box(1.1, 0.34, 1.1, tint(color, 0.03), { at: [0, 0.92, 1.05] });
+      b.box(1.42, 0.86, 1.9, P.limewashOld, { at: [0, 0.92, -0.6] });
+      panes(b, [{ x: 0, y: 1.15, z: 0.35, w: 1.2, h: 0.45, f: '+z' }], P.windowDark, { glow: false });
+      b.sym((s) => {
+        b.box(0.28, 0.1, 0.9, color, { at: [s * 0.72, 0.78, 1.15] });
+        panes(b, [{ x: s * 0.71, y: 1.1, z: -0.1, w: 0.7, h: 0.5, f: s > 0 ? '+x' : '-x' }], P.windowDark, { glow: false });
+        b.sphere(0.11, 0xe8e2c0, { at: [s * 0.4, 0.95, 1.62], segs: 6 });
+        for (const z of [-1.05, 1.1]) b.log(0.35, 0.2, 0x1d1d1f, { at: [s * 0.7, 0, z], segs: 8 });
+      });
     });
   });
 }

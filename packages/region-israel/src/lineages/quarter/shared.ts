@@ -27,10 +27,32 @@ export type V = [number, number, number];
 interface Look { mat?: 'matte' | 'glass'; glow?: boolean }
 
 export class Batch {
-  private sets = new Map<string, { c: number; o: Look; pos: number[] }>();
+  private sets = new Map<string, { c: number; o: Look; pos: number[]; fate?: 'loose' | 'lasting' }>();
   private m = new THREE.Matrix4();
   private v = new THREE.Vector3();
   constructor(private b: Builder) {}
+
+  private fate?: 'loose' | 'lasting';
+
+  /** What `fn` draws is gone from a ruin (see `Builder.loose`). Loose wins over lasting. */
+  loose<T>(fn: () => T): T {
+    return this.fated('loose', fn);
+  }
+
+  /** What `fn` draws stands whole in a ruin (see `Builder.lasting`). */
+  lasting<T>(fn: () => T): T {
+    return this.fated('lasting', fn);
+  }
+
+  private fated<T>(fate: 'loose' | 'lasting', fn: () => T): T {
+    const was = this.fate;
+    if (was !== 'loose') this.fate = fate;
+    try {
+      return fn();
+    } finally {
+      this.fate = was;
+    }
+  }
 
   /** Draw `fn` in a frame moved to (x, y, z) and turned by `rot` about the vertical. */
   at(x: number, y: number, z: number, fn: () => void, rot = 0): void {
@@ -41,9 +63,9 @@ export class Batch {
   }
 
   tri(p: V, q: V, r: V, c: number, o: Look = {}): void {
-    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}`;
+    const k = `${c}|${o.mat ?? ''}|${o.glow ?? ''}|${this.fate ?? ''}`;
     let s = this.sets.get(k);
-    if (!s) this.sets.set(k, (s = { c, o, pos: [] }));
+    if (!s) this.sets.set(k, (s = { c, o, pos: [], fate: this.fate }));
     for (const e of [p, q, r]) {
       this.v.set(e[0], e[1], e[2]).applyMatrix4(this.m);
       s.pos.push(this.v.x, this.v.y, this.v.z);
@@ -160,11 +182,13 @@ export class Batch {
   }
 
   flush(): void {
-    for (const { c, o, pos } of this.sets.values()) {
+    for (const { c, o, pos, fate } of this.sets.values()) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.computeVertexNormals();
-      this.b.add(g, c, { ...o, jitter: false });
+      const add = () => this.b.add(g, c, { ...o, jitter: false });
+      if (fate) this.b[fate](add);
+      else add();
     }
     this.sets.clear();
   }
@@ -200,25 +224,31 @@ export function segHead(m: Batch, p: number, u: number, w: number, y: number, ri
 
 /** A round pot, dark inside: 36 triangles. */
 export function pot(m: Batch, x: number, y: number, z: number, r: number, c: number = P.terracotta): void {
-  m.turn([[r * 0.5, 0], [r, r], [r * 0.55, r * 2]], 6, x, y, z, c);
-  m.floor(x - r * 0.3, x + r * 0.3, z - r * 0.3, z + r * 0.3, y + r * 1.95, SHADE);
+  return m.loose(() => {
+    m.turn([[r * 0.5, 0], [r, r], [r * 0.55, r * 2]], 6, x, y, z, c);
+    m.floor(x - r * 0.3, x + r * 0.3, z - r * 0.3, z + r * 0.3, y + r * 1.95, SHADE);
+  });
 }
 
 /** A ladder from its foot to its head, `w` wide across x. */
 export function ladder(m: Batch, x: number, foot: [number, number], head: [number, number], n = 7, w = 0.45): void {
-  for (const s of [-1, 1]) m.rod([x + (s * w) / 2, foot[0], foot[1]], [x + (s * w) / 2, head[0], head[1]], 0.09, P.cedarBeam);
-  for (let i = 1; i < n; i++) { const k = i / n, y = foot[0] + (head[0] - foot[0]) * k, z = foot[1] + (head[1] - foot[1]) * k; m.rod([x - w / 2, y, z], [x + w / 2, y, z], 0.07, P.cedarBeam); }
+  return m.loose(() => {
+    for (const s of [-1, 1]) m.rod([x + (s * w) / 2, foot[0], foot[1]], [x + (s * w) / 2, head[0], head[1]], 0.09, P.cedarBeam);
+    for (let i = 1; i < n; i++) { const k = i / n, y = foot[0] + (head[0] - foot[0]) * k, z = foot[1] + (head[1] - foot[1]) * k; m.rod([x - w / 2, y, z], [x + w / 2, y, z], 0.07, P.cedarBeam); }
+  });
 }
 
 const CLOTHS = [P.white, 0x6f8fb0, P.cream, 0xb5645a, P.white, 0x5a6d8c, 0xd9b765, 0x7f8f75];
 /** Cloths on a line between two points: 6 triangles and 2 a cloth. */
 export function washing(m: Batch, p: V, q: V, n: number, key: number, h = 0.7): void {
-  m.rod(p, q, 0.025, P.iron);
-  for (let i = 0; i < n; i++) {
-    const a = (i + 0.12) / n, e = (i + 0.85) / n, k = h * (0.7 + ((i + key) % 3) * 0.22);
-    const at = (s: number, dy: number): V => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s - dy, p[2] + (q[2] - p[2]) * s];
-    m.face([at(a, k), at(e, k), at(e, 0), at(a, 0)], CLOTHS[(key + i * 3) % 8]);
-  }
+  return m.loose(() => {
+    m.rod(p, q, 0.025, P.iron);
+    for (let i = 0; i < n; i++) {
+      const a = (i + 0.12) / n, e = (i + 0.85) / n, k = h * (0.7 + ((i + key) % 3) * 0.22);
+      const at = (s: number, dy: number): V => [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s - dy, p[2] + (q[2] - p[2]) * s];
+      m.face([at(a, k), at(e, k), at(e, 0), at(a, 0)], CLOTHS[(key + i * 3) % 8]);
+    }
+  });
 }
 
 /** A solar water heater facing +z, cheap enough for a roof of thirty: panel, prop and white drum, 14 triangles. */
@@ -236,15 +266,17 @@ export function dish(m: Batch, x: number, y: number, z: number, r = 0.45): void 
 
 /** A tree cheap enough to stand in rows: 'round', a tall thin 'gum', a 'pepper' that droops, or an open 'pine'. 45 to 95 triangles. */
 export function tree(m: Batch, kind: 'round' | 'gum' | 'pepper' | 'pine', x: number, z: number, h: number, key: number, y = 0): void {
-  const c = { round: P.citrusLeaf, gum: 0x7d9070, pepper: 0x84a05c, pine: 0x55693f }[kind];
-  const ball = (dx: number, cy: number, dz: number, r: number, v: number, k: number) =>
-    m.turn([[0, -r * v * 0.8], [r * 0.85, -r * v * 0.45], [r, r * v * 0.15], [r * 0.6, r * v * 0.7], [0, r * v * 0.9]], 7, x + dx, y + cy, z + dz, tint(c, k), key);
-  m.turn([[h * 0.04, 0], [h * 0.022, h * 0.62]], 5, x, y, z, kind === 'gum' ? 0xb9ab98 : P.bark);
-  const a = key * 2.1, u = Math.cos(a), w = Math.sin(a);
-  if (kind === 'round') ball(0, h * 0.64, 0, h * 0.34, 1, 0);
-  else if (kind === 'gum') { ball(0, h * 0.78, 0, h * 0.13, 1.7, 0); ball(u * h * 0.1, h * 0.6, w * h * 0.1, h * 0.09, 1.5, -0.03); }
-  else if (kind === 'pepper') { ball(0, h * 0.62, 0, h * 0.4, 0.85, 0); ball(u * h * 0.24, h * 0.5, w * h * 0.24, h * 0.24, 1.1, -0.03); }
-  else { ball(0, h * 0.82, 0, h * 0.27, 0.6, 0); ball(u * h * 0.14, h * 0.64, w * h * 0.14, h * 0.2, 0.6, -0.03); }
+  return m.lasting(() => {
+    const c = { round: P.citrusLeaf, gum: 0x7d9070, pepper: 0x84a05c, pine: 0x55693f }[kind];
+    const ball = (dx: number, cy: number, dz: number, r: number, v: number, k: number) =>
+      m.turn([[0, -r * v * 0.8], [r * 0.85, -r * v * 0.45], [r, r * v * 0.15], [r * 0.6, r * v * 0.7], [0, r * v * 0.9]], 7, x + dx, y + cy, z + dz, tint(c, k), key);
+    m.turn([[h * 0.04, 0], [h * 0.022, h * 0.62]], 5, x, y, z, kind === 'gum' ? 0xb9ab98 : P.bark);
+    const a = key * 2.1, u = Math.cos(a), w = Math.sin(a);
+    if (kind === 'round') ball(0, h * 0.64, 0, h * 0.34, 1, 0);
+    else if (kind === 'gum') { ball(0, h * 0.78, 0, h * 0.13, 1.7, 0); ball(u * h * 0.1, h * 0.6, w * h * 0.1, h * 0.09, 1.5, -0.03); }
+    else if (kind === 'pepper') { ball(0, h * 0.62, 0, h * 0.4, 0.85, 0); ball(u * h * 0.24, h * 0.5, w * h * 0.24, h * 0.24, 1.1, -0.03); }
+    else { ball(0, h * 0.82, 0, h * 0.27, 0.6, 0); ball(u * h * 0.14, h * 0.64, w * h * 0.14, h * 0.2, 0.6, -0.03); }
+  });
 }
 
 /** An electric lamp on a post, its arm toward +z: a light that shines and its pool on the ground. */
@@ -264,13 +296,15 @@ export function lantern(b: Builder, m: Batch, x: number, y: number, z: number, r
 
 /** A parked car for an estate, seen from above and afar: body, cabin, glass and wheels in 44 triangles. Its length runs along x. */
 export function parked(m: Batch, x: number, y: number, z: number, c: number, modern = false): void {
-  const h = modern ? 0.95 : 0.85;
-  m.box(x - 2.1, x + 2.1, y + 0.28, y + h, z - 0.82, z + 0.82, c, { under: true });
-  const [a, d, t] = [x - 1.35, x + (modern ? 0.9 : 0.75), y + (modern ? 1.5 : 1.42)];
-  m.box(a, d, y + h, t, z - 0.7, z + 0.7, c);
-  for (const f of ['+z', '-z'] as const) {
-    m.pane(f, z + (f === '+z' ? 0.7 : -0.7), a + 0.12, d - 0.12, y + h + 0.04, t - 0.1, 0x27323a, 0.01);
-    for (const u of [-1.3, 1.3]) m.pane(f, z + (f === '+z' ? 0.82 : -0.82), x + u - 0.32, x + u + 0.32, y, y + 0.62, 0x232326, 0.01);
-  }
-  for (const f of ['+x', '-x'] as const) m.pane(f, f === '+x' ? d : a, z - 0.6, z + 0.6, y + h + 0.04, t - 0.1, 0x27323a, 0.01);
+  return m.loose(() => {
+    const h = modern ? 0.95 : 0.85;
+    m.box(x - 2.1, x + 2.1, y + 0.28, y + h, z - 0.82, z + 0.82, c, { under: true });
+    const [a, d, t] = [x - 1.35, x + (modern ? 0.9 : 0.75), y + (modern ? 1.5 : 1.42)];
+    m.box(a, d, y + h, t, z - 0.7, z + 0.7, c);
+    for (const f of ['+z', '-z'] as const) {
+      m.pane(f, z + (f === '+z' ? 0.7 : -0.7), a + 0.12, d - 0.12, y + h + 0.04, t - 0.1, 0x27323a, 0.01);
+      for (const u of [-1.3, 1.3]) m.pane(f, z + (f === '+z' ? 0.82 : -0.82), x + u - 0.32, x + u + 0.32, y, y + 0.62, 0x232326, 0.01);
+    }
+    for (const f of ['+x', '-x'] as const) m.pane(f, f === '+x' ? d : a, z - 0.6, z + 0.6, y + h + 0.04, t - 0.1, 0x27323a, 0.01);
+  });
 }

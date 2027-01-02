@@ -1,11 +1,12 @@
 import { Builder, type Facing, type Opts } from './builder';
 // mixed in after the Indian and Egyptian pieces: arches, merlons and vault curves are shared with them
 import './egyptian';
-import { archCurve, archOver, openingOutline, type IndianArch } from './arches';
+import { archCurve, type IndianArch } from './arches';
+import { brokenAt, gapOf, hash2, headOf, jointOf, lay, layOf, lining, sheet, surroundT, type Gap, type Lay, type Pt } from './masonry';
 import { P, mix, tint } from './palette';
 import { mulberry32 } from './rng';
 import {
-  Bags, IDENT, SIDES, TAU, Tris, colliderHere, deckHere, frame, place, put, tbox, tflat, tprism, turn,
+  Bags, IDENT, SIDES, TAU, Tris, colliderHere, deckHere, frame, place, put, strut, tbox, tflat, tprism, turn,
   type Frame, type Side, type V, type V2,
 } from './tris';
 import * as THREE from 'three';
@@ -581,206 +582,6 @@ declare module './builder' {
   }
 }
 
-// ------------------------------------------------------------------ faces, openings and stones
-
-/** A point on a wall face: x along it, y up, n out from it. */
-type Pt = Frame;
-
-const hash2 = (x: number, y: number, s: number): number => {
-  const h = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
-  return h - Math.floor(h);
-};
-/** Smooth noise 0..1 over the ground, for broken wall tops. */
-function noise2(x: number, z: number, s: number): number {
-  const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v);
-  const m = (p: number, r: number, t: number) => p + (r - p) * t;
-  return m(m(hash2(i, j, s), hash2(i + 1, j, s), a), m(hash2(i, j + 1, s), hash2(i + 1, j + 1, s), a), b);
-}
-/** The height at which a wall h high still stands at a point, in steps of a course. */
-function brokenAt(h: number, ruin: number, seed: number): (x: number, z: number) => number {
-  const r = Math.max(0, Math.min(1, ruin));
-  return (x, z) => {
-    const n = noise2(x * 0.42, z * 0.42, seed) * 0.7 + noise2(x * 1.3, z * 1.3, seed + 5) * 0.3;
-    const low = Math.min(h, 0.45 + 1.9 * n), high = h * (1 - r * (0.25 + 0.55 * (1 - n)));
-    return Math.max(0.3, Math.round((high + (low - high) * r) / 0.22) * 0.22);
-  };
-}
-
-/** An opening on a face, ready to be cut out of it: its middle, foot, half-width, springing and curve. */
-interface Gap { x: number; y0: number; y1: number; a: number; ys: number; right: V2[]; line: V2[] }
-
-function gapOf(x: number, y0: number, w: number, h: number, shape: IndianArch | undefined): Gap {
-  const A = archOver(w, h, { shape: shape ?? 'flat' });
-  // the right half of the curve as [half-width, height], from the springing up
-  const right = A.curve.filter(([u]) => u >= -1e-6).map(([u, v]) => [u, y0 + A.ys + v] as V2).sort((p, r) => p[1] - r[1] || r[0] - p[0]);
-  return { x, y0, y1: y0 + h, a: w / 2, ys: y0 + A.ys, right, line: openingOutline(A, x, y0) };
-}
-/** Half its width at a height (0 outside it). */
-function gapHalf(g: Gap, y: number): number {
-  if (y < g.y0 - 1e-6 || y > g.y1 + 1e-6) return 0;
-  if (y <= g.ys + 1e-6) return g.a;
-  for (let i = 1; i < g.right.length; i++) if (g.right[i][1] >= y - 1e-9) {
-    const [xa, ya] = g.right[i - 1], [xb, yb] = g.right[i];
-    return yb - ya < 1e-9 ? xb : xa + ((xb - xa) * (y - ya)) / (yb - ya);
-  }
-  return 0;
-}
-
-/** A flat face with openings cut in it. `pts` is its outline from the foot of the left edge anticlockwise; openings on the ground notch it. */
-function sheet(T: Tris, p: Pt, pts: V2[], gaps: Gap[], n = 0, foot = 0) {
-  const out: V2[] = [pts[0]];
-  const down = gaps.filter((g) => g.y0 <= foot + 1e-4).sort((a, b) => a.x - b.x);
-  for (const g of down) out.push(...g.line.map(([u, v]) => [u, Math.max(foot, v)] as V2));
-  out.push(...pts.slice(1));
-  const clean = out.filter((v, i) => i === 0 || Math.hypot(v[0] - out[i - 1][0], v[1] - out[i - 1][1]) > 1e-5);
-  const holes = gaps.filter((g) => g.y0 > foot + 1e-4).map((g) => g.line);
-  const vec = (l: V2[]) => l.map(([u, v]) => new THREE.Vector2(u, v));
-  const all = [clean, ...holes].flat();
-  for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(vec(clean), holes.map(vec))) T.tri(p(all[i][0], all[i][1], n), p(all[j][0], all[j][1], n), p(all[k][0], all[k][1], n));
-}
-/** The sides and head of an opening between two depths. */
-function lining(T: Tris, p: Pt, g: Gap, n0: number, n1: number, sill = true) {
-  const L = g.line, m = L.length;
-  for (let i = 0; i < m; i++) {
-    const last = i === m - 1;
-    if (last && !sill) break;
-    const a = L[i], b = L[(i + 1) % m];
-    T.quad(p(a[0], a[1], n0), p(b[0], b[1], n0), p(b[0], b[1], n1), p(a[0], a[1], n1));
-  }
-}
-/** Raised jambs and head round an opening, bw wide and `up` proud. */
-function surroundT(T: Tris, p: Pt, g: Gap, bw: number, up: number) {
-  const L = g.line, m = L.length;
-  const out = L.map((v, i): V2 => {
-    if (i === 0) return [v[0] - bw, v[1]];
-    if (i === m - 1) return [v[0] + bw, v[1]];
-    const a = L[i - 1], c = L[i + 1], n1 = unit(a, v), n2 = unit(v, c);
-    // out along the bisector of the two edges
-    const bx = n1[0] + n2[0], by = n1[1] + n2[1], l2 = bx * bx + by * by || 1;
-    const k = Math.min(2.2, 2 / l2);
-    return [v[0] + bx * k * bw, v[1] + by * k * bw];
-  });
-  for (let i = 0; i + 1 < m; i++) {
-    T.quad(p(L[i][0], L[i][1], up), p(L[i + 1][0], L[i + 1][1], up), p(out[i + 1][0], out[i + 1][1], up), p(out[i][0], out[i][1], up));
-    T.quad(p(out[i][0], out[i][1], up), p(out[i + 1][0], out[i + 1][1], up), p(out[i + 1][0], out[i + 1][1], 0), p(out[i][0], out[i][1], 0));
-    T.quad(p(L[i][0], L[i][1], up), p(L[i + 1][0], L[i + 1][1], up), p(L[i + 1][0], L[i + 1][1], -0.02), p(L[i][0], L[i][1], -0.02));
-  }
-}
-/** The curved head of an opening alone, for a ring of arch stones round it. */
-const headOf = (g: Gap): Gap => ({ ...g, line: g.line.slice(1, -1) });
-/** The outward normal of an edge of an opening's outline (which runs up the left side and over). */
-function unit(a: V2, b: V2): V2 {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];
-}
-
-const COURSE: Record<Masonry, [number, number]> = { plain: [1, 1], rubble: [0.36, 0.46], 'header-stretcher': [0.5, 1], drafted: [0.62, 1.25], tooled: [0.32, 0.5], block: [0.45, 0.85] };
-
-/** Everything needed to lay stones, worked out once for a whole wall so that the courses run on round its corners. */
-interface Lay { manner: Masonry; rough: boolean; course: number; stone: number; color: number; stripes?: number; seed: number }
-
-function layOf(color: number, o: MasonryOpts, area: number, dflt: Masonry): Lay {
-  const manner = o.manner ?? dflt, [c0, s0] = COURSE[manner];
-  let course = o.course ?? c0, stone = o.stone ?? (o.course ? (s0 / c0) * o.course : s0);
-  const cap = o.stones ?? 260, n = area / (course * stone);
-  if (n > cap) {
-    // keep a course that was asked for, up to a point, and lengthen the stones first
-    const k = n / cap, long = Math.min(o.course ? 2.2 : 1.25, k);
-    stone *= long * Math.sqrt(k / long);
-    course *= Math.sqrt(k / long);
-  }
-  return { manner, rough: o.boss === 'rough', course, stone, color, stripes: o.stripes, seed: o.seed ?? 1 };
-}
-/** The colour of the wall behind the stones: their joints. */
-const jointOf = (color: number, o: MasonryOpts, dflt: Masonry) => {
-  const m = o.manner ?? dflt;
-  return o.joint ?? (m === 'plain' ? color : tint(color, m === 'rubble' ? -0.13 : m === 'tooled' ? -0.12 : -0.1));
-};
-
-/**
- * Lay stones on a face from x0 to x1 and y0 to y1. They stand a centimetre or two proud of it and leave its colour
- * showing as the joints. `gaps` are left free; `top` gives the broken upper edge; `lean` draws the ends in as they rise.
- */
-function lay(B: Bags, p: Pt, x0: number, x1: number, y0: number, y1: number, L: Lay, gaps: Gap[] = [], top?: (x: number) => number, lean = 0) {
-  if (L.manner === 'plain' || y1 - y0 < 0.12 || x1 - x0 < 0.1) return;
-  const rnd = mulberry32(Math.round((L.seed * 97 + x0 * 13 + x1 * 7 + y0 * 31 + p(0, 0, 0)[0] * 17 + p(0, 0, 0)[2] * 23) * 100) >>> 0);
-  const n = Math.max(1, Math.round((y1 - y0) / L.course)), ch = (y1 - y0) / n, m = L.manner;
-  const spread = m === 'rubble' ? 0.034 : m === 'tooled' ? 0.026 : 0.018;
-  const shade = (c: number, k: number) => tint(c, k * spread);
-  const g = m === 'rubble' ? 0.018 : m === 'block' ? 0.02 : m === 'drafted' ? 0.018 : 0.016;
-  for (let i = 0; i < n; i++) {
-    const a = y0 + i * ch, b = a + ch, mid = (a + b) / 2, col = L.stripes !== undefined && i % 2 ? L.stripes : L.color;
-    const X0 = x0 + lean * mid, X1 = x1 - lean * mid;
-    // what the openings leave of this course
-    let spans: V2[] = [[X0, X1]];
-    for (const q of gaps) {
-      const e = Math.max(gapHalf(q, a + 0.01), gapHalf(q, b - 0.01), q.y0 > a && q.y0 < b ? q.a : 0, q.y1 > a && q.y1 < b ? gapHalf(q, q.y1 - 0.02) : 0);
-      if (e > 0.01) spans = spans.flatMap(([s, t]): V2[] => ((q.x + e <= s || q.x - e >= t ? [[s, t]] : [[s, q.x - e], [q.x + e, t]]) as V2[]).filter(([u, v]) => v - u > 0.05));
-    }
-    // the joints of the course, laid out from beyond its left end
-    const cuts: { at: number; head: boolean }[] = [];
-    let x = X0 - (m === 'header-stretcher' ? (i % 3) * ch * 1.1 : (i % 2 ? 0.5 : 0.02) * L.stone + rnd() * L.stone * 0.2), k = i;
-    while (x < X1) {
-      const head = m === 'header-stretcher' && k % 3 !== 0;
-      cuts.push({ at: x, head });
-      x += m === 'header-stretcher' ? (head ? 0.62 : 1.76) * L.stone : L.stone * (m === 'rubble' ? 0.6 + rnd() * 0.85 : m === 'block' ? 0.86 + rnd() * 0.28 : 0.7 + rnd() * 0.6);
-      k++;
-    }
-    cuts.push({ at: x, head: false });
-    for (const [s, t] of spans) for (let j = 0; j + 1 < cuts.length; j++) {
-      let c = Math.max(s, cuts[j].at), d = Math.min(t, cuts[j + 1].at);
-      // a sliver at an end is taken into its neighbour
-      if (c === s && j + 1 < cuts.length && cuts[j + 1].at - s < L.stone * 0.18) continue;
-      if (cuts[j].at > s && cuts[j].at - s < L.stone * 0.18) c = s;
-      if (d < c + 0.06) continue;
-      if (t - d > 0 && t - d < L.stone * 0.18) d = t;
-      if (c > d - 0.06 || (c > s && t - c < L.stone * 0.18)) continue;
-      let hi = b;
-      if (top) {
-        hi = Math.min(b, top(c + 0.02), top(d - 0.02), top((c + d) / 2));
-        if (hi - a < ch * 0.45) continue;
-      }
-      const l = c > s + 1e-6 ? c + g : c, r = d < t - 1e-6 ? d - g : d, lo = a + (i ? g : 0), up = hi - (hi < b ? 0.01 : g);
-      const w = r - l, h = up - lo;
-      if (w < 0.05 || h < 0.04) continue;
-      const sh = Math.floor(rnd() * 5) - 2;
-      if (m === 'block' || m === 'header-stretcher') {
-        B.of(shade(col, sh + (m === 'header-stretcher' ? (cuts[j].head ? 1.6 : -0.6) : 0))).quad(p(l, lo, 0.02), p(r, lo, 0.02), p(r, up, 0.02), p(l, up, 0.02));
-      } else if (m === 'tooled') {
-        // a cushion: four facets round a point off its middle
-        const T = B.of(shade(col, sh)), c0 = p(l + w * (0.35 + rnd() * 0.3), lo + h * (0.4 + rnd() * 0.35), 0.035 + rnd() * 0.035);
-        const q = [p(l, lo, 0.012), p(r, lo, 0.012), p(r, up, 0.012), p(l, up, 0.012)];
-        for (let e = 0; e < 4; e++) T.tri(q[e], q[(e + 1) % 4], c0);
-      } else if (m === 'drafted') {
-        const e = Math.min(0.1, h * 0.17, w * 0.2);
-        B.of(shade(col, -1)).quad(p(l, lo, 0.014), p(r, lo, 0.014), p(r, up, 0.014), p(l, up, 0.014));
-        const T = B.of(shade(col, sh * 0.5 + 1.5));
-        if (!L.rough) T.quad(p(l + e, lo + e, 0.036), p(r - e, lo + e, 0.036), p(r - e, up - e, 0.036), p(l + e, up - e, 0.036));
-        else {
-          const f = Math.min(0.13, h * 0.2, w * 0.2), z = 0.07 + rnd() * 0.06, J = () => (rnd() - 0.5) * f * 0.9;
-          const q = [[l + e, lo + e], [r - e, lo + e], [r - e, up - e], [l + e, up - e]] as V2[];
-          const v = [p(q[0][0] + f + J(), q[0][1] + f + J(), z + J() * 0.4), p(q[1][0] - f + J(), q[1][1] + f + J(), z + J() * 0.4), p(q[2][0] - f + J(), q[2][1] - f + J(), z + J() * 0.4), p(q[3][0] + f + J(), q[3][1] - f + J(), z + J() * 0.4)];
-          for (let e2 = 0; e2 < 4; e2++) T.quad(p(q[e2][0], q[e2][1], 0.014), p(q[(e2 + 1) % 4][0], q[(e2 + 1) % 4][1], 0.014), v[(e2 + 1) % 4], v[e2]);
-          T.quad(v[0], v[1], v[2], v[3]);
-        }
-      } else {
-        // a field stone: six uneven corners, each a little differently proud, so that it catches its own light
-        const T = B.of(shade(col, sh)), J = (k2: number) => rnd() * k2, z = () => 0.014 + rnd() * 0.035;
-        const q: V[] = [
-          p(l + (l > s ? J(w * 0.17) : 0), lo + J(h * 0.12), z()), p(r - (r < t ? J(w * 0.17) : 0), lo + J(h * 0.12), z()), p(r, lo + h * (0.35 + J(0.3)), z()),
-          p(r - (r < t ? J(w * 0.2) : 0), up - J(h * 0.12), z()), p(l + (l > s ? J(w * 0.2) : 0), up - J(h * 0.12), z()), p(l, lo + h * (0.35 + J(0.3)), z()),
-        ];
-        for (let e = 1; e < 5; e++) T.tri(q[0], q[e], q[e + 1]);
-        // now and then a chinking stone in the joint
-        if (r < t && rnd() < 0.3) {
-          const cx = r + g, cy = lo + (rnd() < 0.5 ? 0.02 : h * 0.86), e = 0.05 + rnd() * 0.05;
-          B.of(shade(col, 1.6)).quad(p(cx - e, cy, 0.03), p(cx, cy - e * 0.6, 0.03), p(cx + e, cy, 0.03), p(cx, cy + e * 0.7, 0.03));
-        }
-      }
-    }
-  }
-}
-
 function ashlar(this: Builder, w: number, h: number, d: number, color: number, o: AshlarOpts = {}): Builder {
   const B = new Bags(), only = o.only ?? SIDES, skin = d <= 0, ruin = o.ruin ?? 0;
   const faces = (skin ? ['+z'] : SIDES) as Side[];
@@ -880,31 +681,55 @@ function block(B: Bags, [x0, x1, z0, z1]: Rect, I: BlockIn) {
     q(brick, Math.max(a, Math.min(b, from)), b);
   };
   const hidden = (s: Side) => I.hide?.includes(s) ?? false;
+  // A thick wall that is broken shows how it was built: two faces of laid stone and a core of rubble between
+  // them, which has sunk lower. Across its thickness it is cut in three strips, each with its own height.
+  const W = alongX ? z1 - z0 : x1 - x0, w0 = alongX ? z0 : x0, cored = !!I.broken && W >= 1.6, face = Math.max(0.45, Math.min(0.9, W * 0.22));
+  const cuts = cored ? [w0, w0 + face, w0 + W - face, w0 + W] : [w0, w0 + W], strips = cuts.length - 1;
+  const heights = (i: number): number[] => {
+    const y = height(i);
+    if (!cored) return [y];
+    const [a, b, c, d] = cell(i), k = hash2(Math.round((a + b) * 3.1), Math.round((c + d) * 3.1), I.lay?.seed ?? 7), floor = y0 + 0.05;
+    const ya = k < 0.3 ? y - 0.22 : y, yb = k > 0.72 ? y - 0.22 : y;
+    return [Math.max(floor, ya), Math.max(floor, Math.min(ya, yb) - (k * 7 % 1 < 0.45 ? 0.44 : 0.22)), Math.max(floor, yb)];
+  };
+  // a point on the plan from its place along the wall and across it
+  const at = (u: number, v: number): V2 => (alongX ? [u, v] : [v, u]);
+  const rubble = cored ? B.of(tint(I.color, -0.05)) : undefined;
+  // `at` mirrors the plan for a wall that runs along z, so its faces are wound the other way
+  const side = (p0: V2, p1: V2, a: number, b: number) => (alongX ? up(p0, p1, a, b) : up(p1, p0, a, b));
+  let before: number[] | undefined;
   for (let i = 0; i < n; i++) {
-    const [a, b, c, d] = cell(i), y = height(i);
-    if (alongX || i === n - 1) if (!hidden('+z')) up([a, d], [b, d], y0, y);
-    if (alongX || i === 0) if (!hidden('-z')) up([b, c], [a, c], y0, y);
-    if (!alongX || i === n - 1) if (!hidden('+x')) up([b, d], [b, c], y0, y);
-    if (!alongX || i === 0) if (!hidden('-x')) up([a, c], [a, d], y0, y);
-    const T = B.of(tint(y > from ? I.brick!.color : I.color, 0.015));
-    T.quad([a, y, d], [b, y, d], [b, y, c], [a, y, c]);
-    if (i) {
-      const y2 = height(i - 1), lo = Math.min(y, y2), hi = Math.max(y, y2);
-      if (alongX) up([a, d], [a, c], lo, hi);
-      else up([a, c], [b, c], lo, hi);
+    const [a, b, c, d] = cell(i), H = heights(i), u0 = alongX ? a : c, u1 = alongX ? b : d;
+    // the two long faces
+    const lo = alongX ? '-z' : '-x', hi = alongX ? '+z' : '+x', first = alongX ? '-x' : '-z', last = alongX ? '+x' : '+z';
+    if (!hidden(hi)) side(at(u0, cuts[strips]), at(u1, cuts[strips]), y0, H[strips - 1]);
+    if (!hidden(lo)) side(at(u1, cuts[0]), at(u0, cuts[0]), y0, H[0]);
+    for (let k = 0; k < strips; k++) {
+      const y = H[k], T = cored && k === 1 ? rubble! : B.of(tint(y > from ? I.brick!.color : I.color, 0.015));
+      const p0 = at(u0, cuts[k + 1]), p1 = at(u1, cuts[k + 1]), p2 = at(u1, cuts[k]), p3 = at(u0, cuts[k]);
+      if (alongX) T.quad([p0[0], y, p0[1]], [p1[0], y, p1[1]], [p2[0], y, p2[1]], [p3[0], y, p3[1]]);
+      else T.quad([p3[0], y, p3[1]], [p2[0], y, p2[1]], [p1[0], y, p1[1]], [p0[0], y, p0[1]]);
+      // the two ends of the wall
+      if (i === n - 1 && !hidden(last)) side(at(u1, cuts[k + 1]), at(u1, cuts[k]), y0, y);
+      if (i === 0 && !hidden(first)) side(at(u0, cuts[k]), at(u0, cuts[k + 1]), y0, y);
+      // the step down to the strip beside it, and to the cell before
+      if (k) side(at(u0, cuts[k]), at(u1, cuts[k]), Math.min(y, H[k - 1]), Math.max(y, H[k - 1]));
+      if (before) side(at(u0, cuts[k + 1]), at(u0, cuts[k]), Math.min(y, before[k]), Math.max(y, before[k]));
     }
+    before = H;
   }
   if (!I.lay) return;
-  const hi = Math.min(I.h, from);
+  const top = Math.min(I.h, from);
   for (const s of I.dress ?? SIDES) {
     if (hidden(s)) continue;
     const i = SIDES.indexOf(s), a = (i * Math.PI) / 2, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, dist = (i % 2 ? x1 - x0 : z1 - z0) / 2, hw = (i % 2 ? z1 - z0 : x1 - x0) / 2;
     const p = frame([cx + Math.sin(a) * dist, 0, cz + Math.cos(a) * dist], a);
     const topAt = I.broken ? (u: number) => {
-      const v = p(u, 0, 0), t = alongX ? v[0] - x0 : v[2] - z0;
-      return height(Math.max(0, Math.min(n - 1, Math.floor((t / L) * n))));
+      const v = p(u, 0, 0), t = alongX ? v[0] - x0 : v[2] - z0, across = (alongX ? v[2] : v[0]) - w0;
+      const H = heights(Math.max(0, Math.min(n - 1, Math.floor((t / L) * n))));
+      return cored ? H[across < face ? 0 : across > W - face ? 2 : 1] : H[0];
     } : undefined;
-    lay(B, p, -hw, hw, y0, hi, I.lay, [], topAt);
+    lay(B, p, -hw, hw, y0, top, I.lay, [], topAt);
   }
 }
 
@@ -2202,15 +2027,6 @@ function ladderT(T: Tris, f: Frame, w: number, y0: number, y1: number, z = 0) {
   for (const s of [1, -1]) tbox(T, f, (s * w) / 2 - 0.025, (s * w) / 2 + 0.025, y0, y1, z, z + 0.05, true, false);
   for (let y = y0 + 0.35; y < y1 - 0.1; y += 0.42) T.quad(f(-w / 2, y, z + 0.03), f(w / 2, y, z + 0.03), f(w / 2, y + 0.05, z + 0.03), f(-w / 2, y + 0.05, z + 0.03));
 }
-/** A strut from p to q, square in section. */
-function strut(T: Tris, p: V, q: V, w: number) {
-  const a = new THREE.Vector3(...q).sub(new THREE.Vector3(...p)).normalize(), u = new THREE.Vector3(0, 1, 0).cross(a);
-  if (u.lengthSq() < 1e-6) u.set(1, 0, 0);
-  u.normalize().multiplyScalar(w / 2);
-  const v = a.clone().cross(u).normalize().multiplyScalar(w / 2), c = (o: V, s: number, t: number): V => [o[0] + u.x * s + v.x * t, o[1] + u.y * s + v.y * t, o[2] + u.z * s + v.z * t], k: V2[] = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
-  for (let i = 0; i < 4; i++) { const m = k[i], n = k[(i + 1) % 4]; T.quad(c(p, ...m), c(p, ...n), c(q, ...n), c(q, ...m)); }
-}
-
 function waterTower(this: Builder, h: number, color: number, o: WaterTowerOpts = {}): Builder {
   const form = o.form ?? 'legs', B = new Bags(), T = B.of(color), D = B.of(tint(color, -0.08)), I = B.of(P.iron), trim = o.trim ?? tint(color, 0.05);
   let dark: Tris | undefined;

@@ -79,15 +79,17 @@ export const farmstead: BuildingDef = {
 
     // the threshing floor: post, straw, two oxen going round, the winnowed heap
     b.cyl(0.1, 1.5, P.oakDark, { at: m.p(10.9, 0.05, 6.2), segs: 5, ...Q });
-    b.lathe([[2.7, 0], [2.3, 0.22], [1.0, 0.2], [0.7, 0]], tint(P.wheatRipe, 0.05), { at: m.p(10.9, 0.07, 6.2), segs: 12, ...Q });
+    b.loose(() => b.lathe([[2.7, 0], [2.3, 0.22], [1.0, 0.2], [0.7, 0]], tint(P.wheatRipe, 0.05), { at: m.p(10.9, 0.07, 6.2), segs: 12, ...Q }));
     const a = hero ? 1.9 : trait(b, 'turn') * 6;
     b.group({ at: m.p(10.9, 0.22, 6.2), rotY: m.r(a) }, () => {
       cow(b, [1.35, 0, 0], 0, { color: 0xddd6c8 });
       cow(b, [2.2, 0, 0.05], 0, { color: 0xb48a66 });
-      b.beam([0, 0.95, 0], [2.3, 1.38, 0.72], 0.06, 0.06, 0x9a865c, Q);
+      b.loose(() => b.beam([0, 0.95, 0], [2.3, 1.38, 0.72], 0.06, 0.06, 0x9a865c, Q));
     });
-    b.cone(0.9, 0.7, P.wheatRipe, { at: m.p(14.6, 0, 9.4), segs: 7, ...Q });
-    b.cone(0.62, 0.5, 0xe2c987, { at: m.p(13.4, 0, 10.2), segs: 7, ...Q });
+    b.loose(() => {
+      b.cone(0.9, 0.7, P.wheatRipe, { at: m.p(14.6, 0, 9.4), segs: 7, ...Q });
+      b.cone(0.62, 0.5, 0xe2c987, { at: m.p(13.4, 0, 10.2), segs: 7, ...Q });
+    });
     if (hero || trait(b, 'stack') < 0.7) stack(b, m.p(14.4, 0, 2.6), 1.3, 2.9, P.thatch);
     if (hero || trait(b, 'cart') < 0.55) cart(b, m.p(-1.1, 0, 12.9), m.r(3.3), true, trait(b, 'load') < 0.4 ? P.thatch : undefined);
     else neem(b, 6.5, m.p(-1, 0, 11.8), { seed: b.seed });

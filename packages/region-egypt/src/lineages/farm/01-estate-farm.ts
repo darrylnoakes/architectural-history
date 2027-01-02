@@ -42,7 +42,7 @@ export const estateFarm: BuildingDef = {
       m.box(x0, x1, 0, 0.75, -13.4, -9.4, tint(wall, 0.02));
       m.box(x0, x1 + 1.0, 0, 3.1, -14.7, -13.35, tint(wall, -0.015));
       b.group({ at: m.p(x1 + 4.5, 0, -14.02), rotY: m.r(Math.PI / 2) }, () => flight(b, 1.3, 3.1, 3.5, 9, tint(wall, 0.02), [0, 0, 0]));
-      m.flat([[x0 + 0.2, x1 - 0.2, -10.0, -9.5]], 0.76, P.wheatStubble);
+      b.loose(() => m.flat([[x0 + 0.2, x1 - 0.2, -10.0, -9.5]], 0.76, P.wheatStubble));
       for (let i = 0; i < n; i++) {
         const cx = x0 + 0.27 + (i + 0.5) * (r * 2 + 0.25), h = 3.75 + trait(b, `h${i}`) * 0.3;
         b.group({ at: m.p(cx, 0.75, -11.6) }, () => {
@@ -68,8 +68,8 @@ export const estateFarm: BuildingDef = {
         b.cyl(0.11, 1.85, P.reliefRed, { at: m.p(x, 0.35, -8.7), segs: 6, ...Q });
         b.cyl(0.13, 0.27, P.papyrusGreen, { at: m.p(x, 2.18, -8.7), segs: 6, rTop: 0.24, ...Q });
       }
-      m.flat([[2.5, 4.3, -10.6, -9.2]], 0.37, P.reedMat);
-      m.box(2.6, 3.1, 0.35, 0.65, -10.4, -10.1, P.palmLog);
+      b.loose(() => m.flat([[2.5, 4.3, -10.6, -9.2]], 0.37, P.reedMat));
+      b.loose(() => m.box(2.6, 3.1, 0.35, 0.65, -10.4, -10.1, P.palmLog));
       m.solid(1.7, 5.2, -11.2, -8.4);
 
       // ---- the bailiff's room and store
@@ -88,7 +88,7 @@ export const estateFarm: BuildingDef = {
       shedRoof(b, m, -14.8, -11.4, cz0, cz1, 2.35, [[-11.6, cz0 + 0.3], [-11.6, -1.7], [-11.6, cz1 - 0.3]], tint(wall, 0.02), '+x');
       m.box(-14.8, -11.4, 0, 2.35, cz0 - 0.1, cz0 + 0.2, wall);
       m.box(-14.6, -13.9, 0, 0.6, cz0 + 0.5, cz1 - 0.5, tint(mud, 0.03));
-      m.flat([[-14.5, -14.0, cz0 + 0.6, cz1 - 0.6]], 0.61, P.berseemGreen);
+      b.loose(() => m.flat([[-14.5, -14.0, cz0 + 0.6, cz1 - 0.6]], 0.61, P.berseemGreen));
       const hides = [0xb48a66, 0xd9d2c4, 0x6e4a36];
       const herd = b.variant === 0 ? 2 : 1 + Math.floor(trait(b, 'herd') * 1.99);
       for (let i = 0; i < herd; i++) cow(b, m.p(-12.2, 0, cz0 + 2.3 + i * 2.9), m.r(-Math.PI / 2 + trait(b, `c${i}`) * 0.3), { color: hides[(i + Math.floor(trait(b, 'hide') * 3)) % 3], lying: i === 1 && trait(b, 'lie') < 0.5 });
@@ -133,10 +133,10 @@ export const estateFarm: BuildingDef = {
       S.add(b, P.palmLog);
       const [a, c] = m.lim(12.2, 16.3);
       for (let i = 0; i < 5; i++) { const z = -16.2 + i * 1.24; L.box(a, c, 2.12 + (i % 2) * 0.05, 2.36 + (i % 2) * 0.12, z, z + 1.16); }
-      L.add(b, P.leaf);
+      b.lasting(() => L.add(b, P.leaf));
       const V = new Soup();
       for (let i = 0; i < 8; i++) { const [x, z] = [m.s * (12.9 + (i % 4) * 0.95), -15.6 + Math.floor(i / 4) * 2.5 + (i % 4) * 0.62]; V.tri([x - 0.12, 2.1, z], [x + 0.12, 2.1, z], [x, 1.7, z]).tri([x, 2.1, z - 0.12], [x, 2.1, z + 0.12], [x, 1.7, z]); }
-      V.add(b, 0x5b3a5c);
+      b.lasting(() => V.add(b, 0x5b3a5c));
     }
   },
 };

@@ -138,11 +138,13 @@ export const lakeHotel: BuildingDef = {
     b.box(30, 0.55, 2.8, P.granite, { at: [6.0, 0, -11.0] });
     b.box(29.6, 0.04, 2.5, P.paving, { at: [6.0, 0.55, -11.0], ...Q });
     b.deck(30, 2.8, 0.58, { at: [6, 0, -11] });
-    for (const x of [-7.4, 0.2, 5.0, 9.8, 14.6, 19.4]) {
-      b.cyl(0.04, 2.1, P.white, { at: [x, 0.58, -11.2], segs: 5 });
-      b.cone(1.15, 0.45, x % 2 > 1 ? P.doorRed : P.cream, { at: [x, 2.45, -11.2], segs: 8 });
-      b.cyl(0.5, 0.05, P.white, { at: [x, 1.25, -11.2], segs: 8 });
-    }
+    b.loose(() => {
+      for (const x of [-7.4, 0.2, 5.0, 9.8, 14.6, 19.4]) {
+        b.cyl(0.04, 2.1, P.white, { at: [x, 0.58, -11.2], segs: 5 });
+        b.cone(1.15, 0.45, x % 2 > 1 ? P.doorRed : P.cream, { at: [x, 2.45, -11.2], segs: 8 });
+        b.cyl(0.5, 0.05, P.white, { at: [x, 1.25, -11.2], segs: 8 });
+      }
+    });
     b.box(6.0, 0.3, 0.6, P.granite, { at: [6, 0, -12.6] });
 
     // ---- boathouse and jetty
@@ -174,9 +176,11 @@ export const lakeHotel: BuildingDef = {
     if (b.since(2002)) {
       b.box(4.4, 0.08, 20, P.paving, { at: [30.4, 0, 0], ...Q });
       const beds = [P.cladRed, P.shuNuri, P.white, P.glazeYellow, P.wukangStone, P.cladRed];
-      beds.forEach((c, i) => {
-        b.box(1.5, 0.35, 2.6, P.hedge, { at: [29.4 + (i % 2) * 2.1, 0, -8.4 + i * 3.3], ...Q });
-        b.box(1.2, 0.18, 2.3, c, { at: [29.4 + (i % 2) * 2.1, 0.33, -8.4 + i * 3.3], ...Q });
+      b.lasting(() => {
+        beds.forEach((c, i) => {
+          b.box(1.5, 0.35, 2.6, P.hedge, { at: [29.4 + (i % 2) * 2.1, 0, -8.4 + i * 3.3], ...Q });
+          b.box(1.2, 0.18, 2.3, c, { at: [29.4 + (i % 2) * 2.1, 0.33, -8.4 + i * 3.3], ...Q });
+        });
       });
       for (const z of [-3.5, 0, 3.5]) {
         b.sym((s) => b.box(0.1, 2.4, 0.1, P.white, { at: [30.4 + s * 1.9, 0, z + 1.2], ...Q }));

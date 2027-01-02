@@ -55,7 +55,7 @@ export const lakeStation: BuildingDef = {
     // ---- the lake: a stone quay under the track's edge, and the water beyond it
     b.dig([[-X, -10], [X, -10], [X, FACE + 1.9], [-X, FACE + 1.9]], -BED, { color: P.mud, open: [0, 1, 3] });
     b.box(X * 2, 0.04, 10 + FACE, P.water, { at: [0, WATER - 0.04, (-10 + FACE) / 2], mat: 'glass', jitter: false });
-    b.stoneBase(X * 2, 1.8, -BED, P.ishigaki, { at: [0, BED, FACE + 0.9], only: ['-z'], batter: 0.2, stone: 1.5, style: 'kirikomi', moss: P.ishigakiMoss, top: mix(P.gravel, P.earth, 0.3) });
+    b.solid(() => { b.stoneBase(X * 2, 1.8, -BED, P.ishigaki, { at: [0, BED, FACE + 0.9], only: ['-z'], batter: 0.2, stone: 1.5, style: 'kirikomi', moss: P.ishigakiMoss, top: mix(P.gravel, P.earth, 0.3) }); });
     b.box(X * 2, 0.14, 0.5, granite, { at: [0, 0, FACE + 0.3], jitter: false });
     const piles: Bx[] = [];
     for (let i = 0; i < 6; i++) for (const z of [-7.75, -9.7]) piles.push([-2.6 + i * 3.1, BED, z, 0.24, -BED + (z < -9 ? 1.0 : 0.05), 0.24]);

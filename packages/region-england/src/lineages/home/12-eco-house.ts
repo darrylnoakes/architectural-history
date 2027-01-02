@@ -138,7 +138,7 @@ export const ecoHouse: BuildingDef = {
       b.panel(0.62, 0.62, tint(P.cladGrey, -0.05), { at: [0, 0.22, 0], facing: '+x', shape: 'circle', rotY: 0 });
     });
     b.panel(0.62, 0.62, P.castIron, { at: [W / 2 + 0.66, 0.26, zc + 0.9], facing: '+x', shape: 'circle' });
-    b.cyl(0.35, 1.0, P.cladGreen, { at: [-W / 2 - 0.45, 0, zb + 0.8], segs: 10 });
+    b.loose(() => b.cyl(0.35, 1.0, P.cladGreen, { at: [-W / 2 - 0.45, 0, zb + 0.8], segs: 10 }));
     b.box(0.08, Hw, 0.08, P.zinc, { at: [-W / 2 - 0.08, 0.95, zb + 0.4] }); // downpipe
     b.group({ at: [-5.0, 0, 6.4] }, () => {
       b.box(2.4, 1.6, 1.2, larch);
@@ -147,7 +147,7 @@ export const ecoHouse: BuildingDef = {
     });
     // garden: permeable gravel drive, native hedge, raised beds behind
     b.box(3.2, 0.03, 8.9 - zf, P.gravel, { at: [3.4, 0, (8.9 + zf) / 2], jitter: false });
-    b.box(4.2, 0.8, 0.7, P.hedge, { at: [-1.2, 0, 8.4] });
+    b.lasting(() => b.box(4.2, 0.8, 0.7, P.hedge, { at: [-1.2, 0, 8.4] }));
     for (const x of [-4.4, -2.2, 0]) {
       b.box(1.6, 0.4, 3.0, P.larch, { at: [x, 0, -7.0] });
       b.box(1.5, 0.05, 2.9, P.soil, { at: [x, 0.38, -7.0] });

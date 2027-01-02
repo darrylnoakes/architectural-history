@@ -130,8 +130,10 @@ export const museum: BuildingDef = {
       b.sym((s) => b.box(0.1, 1.2, 0.1, P.bark, { at: [-9.6 + s * 1.0, 0, 9.4 - s * 0.2], ...Q }));
       flats(b, [[0, 1.65, 1.7, 0.09], [-0.2, 1.42, 1.3, 0.07], [0.1, 1.22, 1.8, 0.07]], P.white, [-9.59, 0, 9.44], 0.2, 0.03);
       for (const x of [-6, 6]) {
-        b.box(1.5, 0.76, 0.7, P.bark, { at: [x, PL, ZW + 1.4], ...Q });
-        b.box(1.6, 0.44, 0.35, P.oak, { at: [x, PL, ZW + 2.3], ...Q });
+        b.loose(() => {
+          b.box(1.5, 0.76, 0.7, P.bark, { at: [x, PL, ZW + 1.4], ...Q });
+          b.box(1.6, 0.44, 0.35, P.oak, { at: [x, PL, ZW + 2.3], ...Q });
+        });
       }
       bicycles(b, 3, [9.9, 0.03, 10.6], 0);
       for (const x of [-6, 0, 6]) {

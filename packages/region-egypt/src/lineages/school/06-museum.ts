@@ -152,13 +152,15 @@ function garden(b: Builder, buff: number, conc: number, lit: boolean) {
   colossus(b, 3, [-2.6, 0.65, 13], 0, { pose: 'standing', color: P.greyGranite });
   sphinx(b, 2.6, [-19.6, 0.05, 14.4], 0, { color: s });
   // column drums and a block of relief as flat panels
-  for (const [x, z, h] of [[1.2, 14.6, 1.7], [2.8, 14.9, 0.9], [2.1, 12.2, 0.6]]) b.cyl(0.52, h, s, { at: [x, 0.05, z], segs: 10, ...Q });
-  b.box(2, 1.7, 0.45, P.thebanLimestone, { at: [11.4, 0.05, 11.6], rotY: 0.15, ...Q });
+  b.lasting(() => {
+    for (const [x, z, h] of [[1.2, 14.6, 1.7], [2.8, 14.9, 0.9], [2.1, 12.2, 0.6]]) b.cyl(0.52, h, s, { at: [x, 0.05, z], segs: 10, ...Q });
+  });
+  b.lasting(() => b.box(2, 1.7, 0.45, P.thebanLimestone, { at: [11.4, 0.05, 11.6], rotY: 0.15, ...Q }));
   // the coffin, its lid leaning on the lawn beside it
-  b.box(2.7, 0.3, 1.5, conc, { at: [6.4, 0.05, 12.4], ...Q });
-  bx(b, 5.2, 7.6, 0.35, 1.45, 11.85, 12.95, P.greyGranite, Q);
-  floors(b, [[5.4, 7.4, 12.02, 12.78]], 1.46, P.black);
-  b.beam([5.2, 0.12, 14.2], [7.6, 0.12, 14.4], 1.1, 0.3, P.greyGranite, Q);
+  b.lasting(() => b.box(2.7, 0.3, 1.5, conc, { at: [6.4, 0.05, 12.4], ...Q }));
+  b.lasting(() => bx(b, 5.2, 7.6, 0.35, 1.45, 11.85, 12.95, P.greyGranite, Q));
+  b.lasting(() => floors(b, [[5.4, 7.4, 12.02, 12.78]], 1.46, P.black));
+  b.lasting(() => b.beam([5.2, 0.12, 14.2], [7.6, 0.12, 14.4], 1.1, 0.3, P.greyGranite, Q));
   solid(b, 5, 7.8, 11.6, 13.2);
   // the ticket pavilion: a slab on four posts and a glazed box
   bx(b, 16, 21.4, 2.7, 2.95, 11.4, 15.6, P.concreteWhite, Q);

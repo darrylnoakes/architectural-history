@@ -12,14 +12,16 @@ const Z0 = Z1 - PITCH * 7, H = 3.7;
 /** A motor coach 11.5 m long, its nose towards local +z. */
 function coach(b: Builder, x: number, z: number, rotY: number, body: number, line: number): void {
   b.collider(2.5, 11.4, { at: [x, 0, z], rotY });
-  b.group({ at: [x, 0, z], rotY }, () => {
-    boxes(b, [[-1.25, 1.25, 0.45, 1.75, -5.7, 5.7], [-1.22, 1.22, 2.75, 3.2, -5.6, 5.45], [-0.9, 0.9, 3.2, 3.42, -3.6, 1.0]], body);
-    boxes(b, [[-1.2, 1.2, 1.75, 2.75, -5.6, 5.55]], P.glassDark);
-    boxes(b, [-1, 1].map((s): Box6 => [s * 1.25 - 0.02, s * 1.25 + 0.02, 0.95, 1.35, -5.6, 5.6]), line);
-    boxes(b, [-1, 1].flatMap((s): Box6[] => [-3.7, -1.8, 0.1, 2.0, 3.9].map((k): Box6 => [s * 1.21 - 0.03, s * 1.21 + 0.03, 1.75, 2.75, k - 0.05, k + 0.05])), body);
-    for (const s of [-1, 1]) for (const k of [-3.4, 3.5]) b.cyl(0.48, 0.3, 0x1d1d1f, { at: [s * 1.12 + 0.15, 0.48, k], rot: [0, 0, Math.PI / 2], segs: 7, ...Q });
-    flats(b, [[-0.85, 0.7, 0.35, 0.22], [0.85, 0.7, 0.35, 0.22]], P.white, [0, 0, 5.7], '+z', 0.02);
-    flats(b, [[0, 1.85, 2.2, 0.85]], P.glass, [0, 0, 5.55], '+z', 0.02);
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      boxes(b, [[-1.25, 1.25, 0.45, 1.75, -5.7, 5.7], [-1.22, 1.22, 2.75, 3.2, -5.6, 5.45], [-0.9, 0.9, 3.2, 3.42, -3.6, 1.0]], body);
+      boxes(b, [[-1.2, 1.2, 1.75, 2.75, -5.6, 5.55]], P.glassDark);
+      boxes(b, [-1, 1].map((s): Box6 => [s * 1.25 - 0.02, s * 1.25 + 0.02, 0.95, 1.35, -5.6, 5.6]), line);
+      boxes(b, [-1, 1].flatMap((s): Box6[] => [-3.7, -1.8, 0.1, 2.0, 3.9].map((k): Box6 => [s * 1.21 - 0.03, s * 1.21 + 0.03, 1.75, 2.75, k - 0.05, k + 0.05])), body);
+      for (const s of [-1, 1]) for (const k of [-3.4, 3.5]) b.cyl(0.48, 0.3, 0x1d1d1f, { at: [s * 1.12 + 0.15, 0.48, k], rot: [0, 0, Math.PI / 2], segs: 7, ...Q });
+      flats(b, [[-0.85, 0.7, 0.35, 0.22], [0.85, 0.7, 0.35, 0.22]], P.white, [0, 0, 5.7], '+z', 0.02);
+      flats(b, [[0, 1.85, 2.2, 0.85]], P.glass, [0, 0, 5.55], '+z', 0.02);
+    });
   });
 }
 
@@ -45,32 +47,34 @@ function booth(b: Builder, i: number, s: 1 | -1, cloth: boolean): void {
   // a counter or cabinet before the front, from x0 to x1 and `out` metres into the aisle, placed in the building's frame
   const solid = (x0: number, x1: number, out: number) => b.collider(out, x1 - x0, { at: [s * (A - out / 2), 0, BZ[i] + (s * (x0 + x1)) / 2] });
   const table = (z = 0.55) => { boxes(b, [[-1.05, 1.05, 0.05, 0.78, z - 0.35, z + 0.35]], [P.reliefRed, P.egyptianBlue, 0x7a5a3c][k % 3]); solid(-1.05, 1.05, z + 0.35); };
-  if (k === 0 || k === 5) { // scarves
-    hangings(b, -1.1, 1.1, 2.35, -0.3, k ? [P.neonBlue, P.white, 0xc75c8a, P.doorYellow, P.doorTurquoise] : [P.reliefRed, P.doorYellow, P.doorTurquoise, 0x7a4a88, P.white], 1.5, P.iron);
-    table(); boxes(b, [[-0.95, -0.35, 0.78, 0.95, 0.3, 0.8], [-0.25, 0.35, 0.78, 0.92, 0.3, 0.8], [0.4, 0.95, 0.78, 0.98, 0.3, 0.8]], k ? 0xc75c8a : P.doorTurquoise);
-  } else if (k === 1 || k === 4) { // alabaster
-    table();
-    [0xf1e6cc, 0xe2cfa4, 0xf4ecd8].forEach((c, q) => { const x = -0.7 + q * 0.7; turn(b, x, 0.55, 0.78, 0.98, 0.08, 0.17, c, 5); turn(b, x, 0.55, 0.98, 1.24, 0.17, 0.08, c, 5); });
-    shelf([0.9, 1.5, 2.1], [0xf1e6cc, 0xe2cfa4, k === 1 ? P.greyGranite : 0x6f8f6a], 0.42);
-  } else if (k === 2) { // papyrus prints on boards
-    const fr: [number, number, number, number][] = [[-0.95, 1.6, 0.6, 0.85], [0, 1.75, 0.8, 0.6], [0.95, 1.6, 0.6, 0.85], [-0.6, 0.6, 0.8, 0.6], [0.6, 0.55, 0.6, 0.85]];
-    flats(b, fr, 0xe6cf95, [0, 0, d], '+z', 0.08);
-    [P.reliefRed, P.egyptianBlue, P.reliefGreen].forEach((c, q) => flats(b, fr.map(([x, y, u, v]): [number, number, number, number] => [x + (q - 1) * u * 0.26, y + v * 0.15, u * 0.16, v * (0.45 + q * 0.1)]), c, [0, 0, d], '+z', 0.1));
-    mesh(b, [-1.0, 0.1, 0.35, 0.0, 0.1, 0.35, 0.0, 1.4, 0.05, -1.0, 0.1, 0.35, 0.0, 1.4, 0.05, -1.0, 1.4, 0.05], 0xe6cf95);
-    flats(b, [[-0.5, 0.5, 0.6, 0.6]], P.egyptianBlue, [0, 0, 0.3], '+z', 0.03);
-  } else if (k === 3) { // little statues and pyramids
-    table(); shelf([0.9, 1.5, 2.1], [P.greyGranite, P.egyptianBlue, P.khedivalOchre], 0.38, 0.13);
-    [0, 1, 2].forEach((q) => b.cone(0.17, 0.25, [P.khedivalOchre, P.greyGranite, 0xe2cfa4][q], { at: [-0.7 + q * 0.4, 0.78, 0.6], segs: 4, rotY: Math.PI / 4, ...Q }));
-    boxes(b, [[0.6, 0.72, 0.78, 1.25, 0.5, 0.62], [0.82, 0.94, 0.78, 1.15, 0.5, 0.62]], P.greyGranite);
-  } else { // drinks and hats
-    boxes(b, [[-1.35, -0.6, 0.05, 1.95, -0.1, 0.6]], P.reliefRed);
-    flats(b, [[-0.975, 0.35, 0.6, 1.2]], TUBE, [0, 0, 0.6], '+z', 0.02, { glow: true });
-    flats(b, [0.5, 0.85, 1.2].map((y): [number, number, number, number] => [-0.975, y, 0.5, 0.2]), P.reliefRed, [0, 0, 0.6], '+z', 0.035);
-    shelf([0.9, 1.5, 2.1], [P.white, P.neonBlue, P.doorYellow], 0.3);
-    boxes(b, [[-0.4, 1.05, 0.05, 0.9, 0.2, 0.6]], P.white);
-    solid(-1.35, 1.05, 0.6);
-    [0, 1].forEach((q) => b.cyl(0.2, 0.12, q % 2 ? P.linenSail : P.wheatRipe, { at: [-0.1 + q * 0.45, 0.9, 0.4], rTop: 0.1, segs: 6, ...Q }));
-  }
+  b.loose(() => {
+    if (k === 0 || k === 5) { // scarves
+      hangings(b, -1.1, 1.1, 2.35, -0.3, k ? [P.neonBlue, P.white, 0xc75c8a, P.doorYellow, P.doorTurquoise] : [P.reliefRed, P.doorYellow, P.doorTurquoise, 0x7a4a88, P.white], 1.5, P.iron);
+      table(); boxes(b, [[-0.95, -0.35, 0.78, 0.95, 0.3, 0.8], [-0.25, 0.35, 0.78, 0.92, 0.3, 0.8], [0.4, 0.95, 0.78, 0.98, 0.3, 0.8]], k ? 0xc75c8a : P.doorTurquoise);
+    } else if (k === 1 || k === 4) { // alabaster
+      table();
+      [0xf1e6cc, 0xe2cfa4, 0xf4ecd8].forEach((c, q) => { const x = -0.7 + q * 0.7; turn(b, x, 0.55, 0.78, 0.98, 0.08, 0.17, c, 5); turn(b, x, 0.55, 0.98, 1.24, 0.17, 0.08, c, 5); });
+      shelf([0.9, 1.5, 2.1], [0xf1e6cc, 0xe2cfa4, k === 1 ? P.greyGranite : 0x6f8f6a], 0.42);
+    } else if (k === 2) { // papyrus prints on boards
+      const fr: [number, number, number, number][] = [[-0.95, 1.6, 0.6, 0.85], [0, 1.75, 0.8, 0.6], [0.95, 1.6, 0.6, 0.85], [-0.6, 0.6, 0.8, 0.6], [0.6, 0.55, 0.6, 0.85]];
+      flats(b, fr, 0xe6cf95, [0, 0, d], '+z', 0.08);
+      [P.reliefRed, P.egyptianBlue, P.reliefGreen].forEach((c, q) => flats(b, fr.map(([x, y, u, v]): [number, number, number, number] => [x + (q - 1) * u * 0.26, y + v * 0.15, u * 0.16, v * (0.45 + q * 0.1)]), c, [0, 0, d], '+z', 0.1));
+      mesh(b, [-1.0, 0.1, 0.35, 0.0, 0.1, 0.35, 0.0, 1.4, 0.05, -1.0, 0.1, 0.35, 0.0, 1.4, 0.05, -1.0, 1.4, 0.05], 0xe6cf95);
+      flats(b, [[-0.5, 0.5, 0.6, 0.6]], P.egyptianBlue, [0, 0, 0.3], '+z', 0.03);
+    } else if (k === 3) { // little statues and pyramids
+      table(); shelf([0.9, 1.5, 2.1], [P.greyGranite, P.egyptianBlue, P.khedivalOchre], 0.38, 0.13);
+      [0, 1, 2].forEach((q) => b.cone(0.17, 0.25, [P.khedivalOchre, P.greyGranite, 0xe2cfa4][q], { at: [-0.7 + q * 0.4, 0.78, 0.6], segs: 4, rotY: Math.PI / 4, ...Q }));
+      boxes(b, [[0.6, 0.72, 0.78, 1.25, 0.5, 0.62], [0.82, 0.94, 0.78, 1.15, 0.5, 0.62]], P.greyGranite);
+    } else { // drinks and hats
+      boxes(b, [[-1.35, -0.6, 0.05, 1.95, -0.1, 0.6]], P.reliefRed);
+      flats(b, [[-0.975, 0.35, 0.6, 1.2]], TUBE, [0, 0, 0.6], '+z', 0.02, { glow: true });
+      flats(b, [0.5, 0.85, 1.2].map((y): [number, number, number, number] => [-0.975, y, 0.5, 0.2]), P.reliefRed, [0, 0, 0.6], '+z', 0.035);
+      shelf([0.9, 1.5, 2.1], [P.white, P.neonBlue, P.doorYellow], 0.3);
+      boxes(b, [[-0.4, 1.05, 0.05, 0.9, 0.2, 0.6]], P.white);
+      solid(-1.35, 1.05, 0.6);
+      [0, 1].forEach((q) => b.cyl(0.2, 0.12, q % 2 ? P.linenSail : P.wheatRipe, { at: [-0.1 + q * 0.45, 0.9, 0.4], rTop: 0.1, segs: 6, ...Q }));
+    }
+  });
   b.box(1.3, 0.07, 0.1, cloth ? 0xfff1d6 : TUBE, { at: [0, 2.95, -0.9], glow: true, ...Q });
   if (i % 2 === (s > 0 ? 0 : 1)) person(b, [0.95, 0.07, 1.25], [P.linenSail, 0x6f8fae, 0x9a9488][k % 3], { head: k % 2 ? P.white : 0x2b2320 });
   if (!cloth && k % 3 === 0) awning(b, -w / 2 + 0.1, w / 2 - 0.1, 0.05, 3.2, 1.5, 2.75, [P.doorBlue, P.reliefRed][k % 2], { stripe: P.white, valance: 0.15 });
@@ -153,7 +157,7 @@ export const touristBazaar: BuildingDef = {
     // the police shade
     poles(b, [[5.2, 0, -16.2, 2.4], [7.8, 0, -16.2, 2.4], [5.2, 0, -14.6 - 0.2, 2.4], [7.8, 0, -14.8, 2.4]], P.iron, 0.045);
     b.box(3.2, 0.1, 2.0, P.doorBlue, { at: [6.5, 2.4, -15.5], ...Q });
-    boxes(b, [[5.7, 7.1, 0.7, 0.78, -15.6, -15.1], [5.75, 5.85, 0, 0.7, -15.4, -15.3], [6.95, 7.05, 0, 0.7, -15.4, -15.3]], P.cedarMast);
+    b.loose(() => boxes(b, [[5.7, 7.1, 0.7, 0.78, -15.6, -15.1], [5.75, 5.85, 0, 0.7, -15.4, -15.3], [6.95, 7.05, 0, 0.7, -15.4, -15.3]], P.cedarMast));
     person(b, [6.3, 0, -16.0], P.white, { head: 0x25282e }); person(b, [4.4, 0, -15.8], P.white, { head: 0x25282e });
     person(b, [-1.5, 0.06, -15.2], P.linenSail, { head: P.white });
 
@@ -174,7 +178,9 @@ export const touristBazaar: BuildingDef = {
     ([[-1.2, 4.6, 0xb85c4a, 0xc9a45c], [-0.5, 4.2, 0x5f7f9a, 0x6b4a30], [1.4, 0.4, P.white, P.linenSail], [0.8, -5.4, 0x77856a, 0x2b2320], [-1.6, -8.4, P.linenSail, P.white], [-8.6, 10.2, P.doorYellow, 0xc9a45c], [-5.4, 9.8, 0x4d6f8f, P.white]] as const).slice(0, nu ? 5 : 7).forEach(([x, z, c, h]) => person(b, [x, 0.06, z], c, { head: h }));
     if (!nu) {
       // sunshades and postcard racks down the middle
-      for (const z of [2.2, -10.6]) { b.cyl(0.04, 2.4, P.white, { at: [0, 0.06, z], segs: 4, ...Q }); b.cone(1.3, 0.55, z > 0 ? P.reliefRed : P.doorBlue, { at: [0, 2.2, z], segs: 8, ...Q }); b.cyl(0.5, 0.06, P.white, { at: [0, 0.75, z], segs: 8, ...Q }); }
+      b.loose(() => {
+        for (const z of [2.2, -10.6]) { b.cyl(0.04, 2.4, P.white, { at: [0, 0.06, z], segs: 4, ...Q }); b.cone(1.3, 0.55, z > 0 ? P.reliefRed : P.doorBlue, { at: [0, 2.2, z], segs: 8, ...Q }); b.cyl(0.5, 0.06, P.white, { at: [0, 0.75, z], segs: 8, ...Q }); }
+      });
       basket(b, [-1.9, 0.06, -2.6], 0.4, P.wheatRipe);
     } else {
       // ---- the canopy: steel masts down both sides, cloth stretched between them
@@ -191,7 +197,9 @@ export const touristBazaar: BuildingDef = {
             return [-x + 2 * x * u, ya + (yb - ya) * v - Math.sin(u * Math.PI) * 0.25 - Math.sin(v * Math.PI) * 0.25 + 0.08, z + (z2 - z) * v];
           };
           for (let u = 0; u < n; u++) for (let v = 0; v < n; v++) p.push(...P2(u / n, v / n), ...P2((u + 1) / n, v / n), ...P2((u + 1) / n, (v + 1) / n), ...P2(u / n, v / n), ...P2((u + 1) / n, (v + 1) / n), ...P2(u / n, (v + 1) / n));
-          if (!(b.cutaway && i === 0)) mesh(b, p, i % 2 ? 0xe9dcc0 : mix(P.white, P.linenSail, 0.4));
+          b.loose(() => {
+            if (!(b.cutaway && i === 0)) mesh(b, p, i % 2 ? 0xe9dcc0 : mix(P.white, P.linenSail, 0.4));
+          });
         }
         b.box(0.3, 0.1, 0.3, TUBE, { at: [0, (hl + hr) / 2 - 0.3, z], glow: true, ...Q });
       }

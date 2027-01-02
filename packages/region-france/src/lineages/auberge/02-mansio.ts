@@ -155,8 +155,8 @@ export const mansio: BuildingDef = {
     b.box(1.0, 1.6, 1.6, stone, { at: [XEO + 0.5, 0, -0.6 - 0.9] });
     b.panel(0.6, 0.8, P.timberBlack, { at: [XEO + 1.0, 0.1, -1.5], facing: '+x', shape: 'round' });
     b.panel(0.9, 1.05, band, { at: [XEO + 1.0, 0.05, -1.5], facing: '+x', shape: 'round', depth: 0.04 });
-    b.blob(0.15, 0xf0a040, { at: [XEO + 1.02, 0.25, -1.5], detail: 0 });
-    for (let i = 0; i < 6; i++) b.log(0.1, 1.2, P.bark, { at: [XEO + 0.6 + (i % 3) * 0.2, i < 3 ? 0 : 0.2, 0.3], axis: 'z', segs: 5 });
+    b.loose(() => { b.blob(0.15, 0xf0a040, { at: [XEO + 1.02, 0.25, -1.5], detail: 0 }); });
+    b.loose(() => { for (let i = 0; i < 6; i++) b.log(0.1, 1.2, P.bark, { at: [XEO + 0.6 + (i % 3) * 0.2, i < 3 ? 0 : 0.2, 0.3], axis: 'z', segs: 5 }); });
 
     // ---------------- stables across the back, open on the court
     const bz = (ZB + ZBI) / 2;

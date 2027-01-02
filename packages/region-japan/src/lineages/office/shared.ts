@@ -113,19 +113,21 @@ export function flagpole(b: Builder, at: V3, h: number, o?: { flag?: 'hinomaru' 
   b.sphere(0.13, P.gold, { at: [at[0], at[1] + h, at[2]], segs: 6, jitter: false });
   b.box(0.8, 0.35, 0.8, P.concreteWhite, { at, jitter: false });
   if (o?.flag === 'none') return;
-  const w = 1.8, hh = 1.2, y = at[1] + h - hh - 0.25;
-  const x0 = at[0] + 0.08;
-  s.box(o?.color ?? P.white, x0, x0 + w, y, y + hh, at[2] - 0.015, at[2] + 0.015);
-  if (o?.flag !== 'plain') {
-    for (const e of [1, -1]) {
-      const c: V3 = [x0 + w / 2, y + hh / 2, at[2] + e * 0.03];
-      for (let i = 0; i < 10; i++) {
-        const p = (k: number): V3 => [c[0] + Math.cos((k / 10) * Math.PI * 2) * 0.36, c[1] + Math.sin((k / 10) * Math.PI * 2) * 0.36, c[2]];
-        s.tri(P.postRed, c, p(i), p(i + 1));
+  b.loose(() => {
+    const w = 1.8, hh = 1.2, y = at[1] + h - hh - 0.25;
+    const x0 = at[0] + 0.08;
+    s.box(o?.color ?? P.white, x0, x0 + w, y, y + hh, at[2] - 0.015, at[2] + 0.015);
+    if (o?.flag !== 'plain') {
+      for (const e of [1, -1]) {
+        const c: V3 = [x0 + w / 2, y + hh / 2, at[2] + e * 0.03];
+        for (let i = 0; i < 10; i++) {
+          const p = (k: number): V3 => [c[0] + Math.cos((k / 10) * Math.PI * 2) * 0.36, c[1] + Math.sin((k / 10) * Math.PI * 2) * 0.36, c[2]];
+          s.tri(P.postRed, c, p(i), p(i + 1));
+        }
       }
     }
-  }
-  s.flush();
+    s.flush();
+  });
 }
 
 /** The pine by the magistrate's gate, which the county office also kept. */

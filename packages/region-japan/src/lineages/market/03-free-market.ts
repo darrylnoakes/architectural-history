@@ -34,7 +34,7 @@ function shop(b: Builder, at: Vec3, rotY: number, bays: number, goods: number, o
     b.lattice(1.0, 0.6, wood, { at: [-w / 4, 1.1, -DEEP], facing: '-z', pattern: 'bars', backing: P.windowDark, cells: [5, 1] });
     boardRoof(b, w, DEEP, 1.35, { at: [0, EAVE, -DEEP / 2], overhang: 0.6, wall: o.wall, seed: o.seed, rows: 2, every: 1.5, color: o.seed % 2 ? P.kokera : tint(P.sugiBoard, 0.04) });
     // a short curtain over the way in, with the shop's mark
-    b.noren(KEN - 0.2, 0.7, o.cloth, { at: [w / 2 - KEN / 2, 1.72, 0.03], facing: '+z', crest: 'none', panels: 3 });
+    b.loose(() => b.noren(KEN - 0.2, 0.7, o.cloth, { at: [w / 2 - KEN / 2, 1.72, 0.03], facing: '+z', crest: 'none', panels: 3 }));
     shopMark(b, o.mark, 0.42, P.shikkui, { at: [w / 2 - KEN / 2, 2.02, 0.1], facing: '+z' });
     // goods
     const x0 = -KEN / 2;
@@ -42,7 +42,7 @@ function shop(b: Builder, at: Vec3, rotY: number, bays: number, goods: number, o
     if (goods === 0) {
       cloth(b, [x0 - 0.9, y, 0.35], [P.norenIndigo, P.daub, P.bengara], 5);
       cloth(b, [x0, y, 0.35], [P.cream, P.greyTileLight], 3);
-      for (const [x, c] of [[-0.9, P.norenIndigo], [0, P.bengara], [0.8, P.daub]] as const) b.box(0.6, 1.1, 0.03, c, { at: [x0 + x, 1.25, -room + 0.15] });
+      b.loose(() => { for (const [x, c] of [[-0.9, P.norenIndigo], [0, P.bengara], [0.8, P.daub]] as const) b.box(0.6, 1.1, 0.03, c, { at: [x0 + x, 1.25, -room + 0.15] }); });
     } else if (goods === 1) {
       fish(b, [x0, y, 0.34], Math.min(1.7, sw - 0.3));
       for (let i = 0; i < 3; i++) jar(b, [x0 - 0.8 + i * 0.75, 0.42, -0.9], 0.9, tint(P.tileBrown, -0.1));
@@ -100,21 +100,23 @@ export const freeMarket: BuildingDef = {
     put(1, -5.6, 3, 4);
 
     // ---- the gap in the right row: two stalls with mats, open to the lane
-    for (const [z, k] of [[2.0, 0], [-0.6, 1]] as const) {
-      b.group({ at: [LANE + 1.6, 0, z], rotY: -Math.PI / 2 }, () => {
-        for (const x of [-1, 1]) {
-          b.cyl(0.05, 2.0, P.bamboo, { at: [x, 0, 0.9], segs: 5 });
-          b.cyl(0.05, 1.6, P.bamboo, { at: [x, 0, -0.9], segs: 5 });
-        }
-        b.beam([0, 2.05, 1.2], [0, 1.55, -1.15], 2.4, 0.05, k ? P.rushMat : P.reed);
-        b.box(1.9, 0.4, 0.7, P.sugiBoard, { at: [0, 0, 0.35] });
-        if (k) {
-          basket(b, [-0.5, 0.4, 0.35], P.leaf, 0.28);
-          basket(b, [0.4, 0.4, 0.35], P.leafAutumn, 0.26);
-        } else fish(b, [0, 0.4, 0.35], 1.5);
-        person(b, [0, 0, -0.5], k ? P.daub : P.greyTileLight, { hat: !k });
-      });
-    }
+    b.loose(() => {
+      for (const [z, k] of [[2.0, 0], [-0.6, 1]] as const) {
+        b.group({ at: [LANE + 1.6, 0, z], rotY: -Math.PI / 2 }, () => {
+          for (const x of [-1, 1]) {
+            b.cyl(0.05, 2.0, P.bamboo, { at: [x, 0, 0.9], segs: 5 });
+            b.cyl(0.05, 1.6, P.bamboo, { at: [x, 0, -0.9], segs: 5 });
+          }
+          b.beam([0, 2.05, 1.2], [0, 1.55, -1.15], 2.4, 0.05, k ? P.rushMat : P.reed);
+          b.box(1.9, 0.4, 0.7, P.sugiBoard, { at: [0, 0, 0.35] });
+          if (k) {
+            basket(b, [-0.5, 0.4, 0.35], P.leaf, 0.28);
+            basket(b, [0.4, 0.4, 0.35], P.leafAutumn, 0.26);
+          } else fish(b, [0, 0.4, 0.35], 1.5);
+          person(b, [0, 0, -0.5], k ? P.daub : P.greyTileLight, { hat: !k });
+        });
+      }
+    });
 
     // ---- backs of the plots: brushwood fences, a kitchen garden, privies, firewood
     for (const s of [-1, 1]) {
@@ -122,14 +124,14 @@ export const freeMarket: BuildingDef = {
       b.box(2.2, 1.3, 0.08, P.wattle, { at: [s * 11.65, 0, 12.2] });
       b.box(2.2, 1.3, 0.08, P.wattle, { at: [s * 11.65, 0, -12.2] });
     }
-    for (let i = 0; i < 4; i++) b.box(1.3, 0.14, 0.4, i % 2 ? P.leaf : P.leafDark, { at: [11.7, 0, 5.4 + i * 0.75] });
+    b.lasting(() => { for (let i = 0; i < 4; i++) b.box(1.3, 0.14, 0.4, i % 2 ? P.leaf : P.leafDark, { at: [11.7, 0, 5.4 + i * 0.75] }); });
     b.box(3.2, 0.1, 5.0, P.soil, { at: [9.4, 0, 0.6], jitter: false });
-    for (let i = 0; i < 5; i++) b.box(2.8, 0.22, 0.3, i % 2 ? P.leaf : tint(P.leaf, -0.06), { at: [9.4, 0.08, -1.4 + i * 1.0] });
+    b.lasting(() => { for (let i = 0; i < 5; i++) b.box(2.8, 0.22, 0.3, i % 2 ? P.leaf : tint(P.leaf, -0.06), { at: [9.4, 0.08, -1.4 + i * 1.0] }); });
     for (const [x, z] of [[-11.8, 9.6], [-11.8, -1.0], [11.8, -9.4]] as const) {
       b.box(1.1, 1.7, 1.2, P.sugiBoard, { at: [x, 0, z] });
       b.beam([x, 1.95, z - 0.8], [x, 1.7, z + 0.8], 1.4, 0.07, P.kokera);
     }
-    for (const z of [3.5, -6.5]) for (let r = 0; r < 3; r++) b.box(0.5, 0.28, 1.6, tint(P.bark, r * 0.03), { at: [-12.2, r * 0.28, z] });
+    b.loose(() => { for (const z of [3.5, -6.5]) for (let r = 0; r < 3; r++) b.box(0.5, 0.28, 1.6, tint(P.bark, r * 0.03), { at: [-12.2, r * 0.28, z] }); });
     b.tree(4.6, { at: [10.6, 0, -10.6], color: P.leaf });
 
     // ---- the gate at the end of the street: two posts, a tie, a small board roof, both leaves open

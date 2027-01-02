@@ -50,9 +50,9 @@ export const sheAltar: BuildingDef = {
     b.terrace(M, M, MH * 0.55, earth, { stairs: [{ side: '+z', w: 1.6 }], top: tint(earth, 0.05) });
     b.terrace(M - 1.6, M - 1.6, MH * 0.45, tint(earth, 0.03), { at: [0, MH * 0.55, 0], stairs: [{ side: '+z', w: 1.4 }], top: tint(earth, 0.08) });
     // the earth-god stone and an offering slab before it
-    b.extrude([[-0.45, 0], [0.5, 0], [0.42, 1.2], [0.15, 1.75], [-0.25, 1.6], [-0.48, 0.9]], 0.45, P.taihuStone, { at: [0.2, MH, -0.6], rotY: 0.2 });
+    b.lasting(() => { b.extrude([[-0.45, 0], [0.5, 0], [0.42, 1.2], [0.15, 1.75], [-0.25, 1.6], [-0.48, 0.9]], 0.45, P.taihuStone, { at: [0.2, MH, -0.6], rotY: 0.2 }); });
     b.box(1.4, 0.4, 0.7, P.jinshanGranite, { at: [0.2, MH, 0.8] });
-    b.box(0.5, 0.12, 0.3, P.terracotta, { at: [-0.1, MH + 0.4, 0.8] });
+    b.loose(() => { b.box(0.5, 0.12, 0.3, P.terracotta, { at: [-0.1, MH + 0.4, 0.8] }); });
 
     b.collider(M, M);
     b.collider(2.8, 3.6, { at: [6.8, 0, -5.0] });

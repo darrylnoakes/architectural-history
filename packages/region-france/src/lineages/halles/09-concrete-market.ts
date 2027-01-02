@@ -29,17 +29,19 @@ export const concreteMarket1929: BuildingDef = {
     nave(b, false);
 
     // ---- outside: barrows of the traders who could not get a stall, a delivery van, lamps
-    for (const [x, z, r] of [[-8.4, 10.0, 0.1], [7.6, 10.2, -0.2]] as [number, number, number][]) {
-      b.group({ at: [x, 0.1, z], rotY: r }, () => {
-        b.box(1.6, 0.1, 0.9, P.pine, { at: [0, 0.7, 0] });
-        for (const sx of [-1, 1]) b.box(1.6, 0.25, 0.04, P.pine, { at: [0, 0.8, sx * 0.43] });
-        b.cyl(0.4, 0.06, P.oakDark, { at: [0.3, 0.4, 0.5], rot: [Math.PI / 2, 0, 0], segs: 10 });
-        b.cyl(0.4, 0.06, P.oakDark, { at: [0.3, 0.4, -0.44], rot: [Math.PI / 2, 0, 0], segs: 10 });
-        b.box(0.06, 0.7, 0.06, P.oak, { at: [-0.7, 0, 0.3] });
-        b.box(0.06, 0.7, 0.06, P.oak, { at: [-0.7, 0, -0.3] });
-        goods(b, 1.3, [0, 0.8, 0], 0, ['fruit', 'basket']);
-      });
-    }
+    b.loose(() => {
+      for (const [x, z, r] of [[-8.4, 10.0, 0.1], [7.6, 10.2, -0.2]] as [number, number, number][]) {
+        b.group({ at: [x, 0.1, z], rotY: r }, () => {
+          b.box(1.6, 0.1, 0.9, P.pine, { at: [0, 0.7, 0] });
+          for (const sx of [-1, 1]) b.box(1.6, 0.25, 0.04, P.pine, { at: [0, 0.8, sx * 0.43] });
+          b.cyl(0.4, 0.06, P.oakDark, { at: [0.3, 0.4, 0.5], rot: [Math.PI / 2, 0, 0], segs: 10 });
+          b.cyl(0.4, 0.06, P.oakDark, { at: [0.3, 0.4, -0.44], rot: [Math.PI / 2, 0, 0], segs: 10 });
+          b.box(0.06, 0.7, 0.06, P.oak, { at: [-0.7, 0, 0.3] });
+          b.box(0.06, 0.7, 0.06, P.oak, { at: [-0.7, 0, -0.3] });
+          goods(b, 1.3, [0, 0.8, 0], 0, ['fruit', 'basket']);
+        });
+      }
+    });
     car(b, 'thirties', P.doorGreen, [11.9, 0.1, -5.6], Math.PI);
     for (let i = 0; i < 4; i++) sack(b, [11.6 + (i % 2) * 0.5, 0.1, -2.6 + Math.floor(i / 2) * 0.5]);
     for (const [x, z] of [[-11.6, 10.2], [11.6, 10.2], [-11.6, -10.2]] as [number, number][]) lamp(b, 'gas', [x, 0.1, z], 0);

@@ -99,7 +99,7 @@ export const soapWorks: BuildingDef = {
         panes(b, [[[RX + 2.4, 0.05, 7.4], 0.8, 0.85]], '+x', DARK, STILL); panes(b, [[[RX + 2.4, 0.05, 7.4], 0.55, 0.4]], '+x', EMBER, { out: 0.09, glow: true, jitter: false }); b.light([RX + 3.4, 0.05, 7.4], 3.4, 0xff9a4a);
         heap(b, RX + 3.2, 5.6, 0.7, 0.5, 0x3f3128); bars(b, [[[RX - 0.6, 1.4, 8.2], [RX - 1.7, 3.3, 9.0], 0.08]], P.cedarBeam);
         // sacks of ash and lime
-        const S = new Bag(); for (let i = 0; i < 9; i++) S.turn(RX - 2.0 + (i % 5) * 0.72, -2.6 - Math.floor(i / 5) * 0.75, [[0.3, 0.05], [0.36, 0.4], [0.22, 0.75], [0, 0.8]], 7); S.put(b, P.goatHair);
+        const S = new Bag(); for (let i = 0; i < 9; i++) S.turn(RX - 2.0 + (i % 5) * 0.72, -2.6 - Math.floor(i / 5) * 0.75, [[0.3, 0.05], [0.36, 0.4], [0.22, 0.75], [0, 0.8]], 7); b.loose(() => { S.put(b, P.goatHair); });
         pots(b, [[RX + 1.9, 0.05, 3.1], [RX + 1.0, 0.05, 3.3], [RX + 2.3, 0.05, -3.0]], BIGJAR, P.terracotta, { n: 8 });
         // ---- the upper floor: a white sheet of soap scored for cutting, then the towers
         boxes(b, [[LX + 0.1, Y1, 8.3, 4.9, 0.1, 7.0]], soap, STILL);
@@ -143,7 +143,7 @@ export const soapWorks: BuildingDef = {
       // a workshop under corrugated tin: posts, sheets, a bench, oil drums, crates
       const T = new Bag(); for (let i = 0; i < 14; i++) { const x0 = 0.4 + (i * 13.2) / 14, x1 = x0 + 13.2 / 14, y = i % 2 ? 3.5 : 3.58; T.quad([x0, y, 9.4], [x1, i % 2 ? 3.58 : 3.5, 9.4], [x1, i % 2 ? 4.38 : 4.3, -2.9], [x0, y + 0.8, -2.9]); } T.put(b, P.tinSheet, STILL);
       T.p.length = 0; for (const x of [0.6, 5, 9.3, 13.5]) for (const z of [9.2, 3.2]) T.box(x, 0, z, 0.12, z > 5 ? 3.5 : 3.9, 0.12); T.put(b, P.iron, STILL);
-      boxes(b, [[11.8, 0.05, 6.4, 1.0, 0.9, 3.6], [3.6, 0.05, 7.4, 1.3, 1.1, 1.3], [3.4, 1.15, 7.5, 1.0, 0.8, 1.0], [4.9, 0.05, 7.0, 0.9, 0.8, 0.9]], P.oakSilver, STILL); const D = new Bag(); for (const [x, z] of [[8.2, 7.9], [8.9, 8.1], [8.5, 7.2]]) D.cyl(x, 0.05, z, 0.3, 0.88, 9); D.put(b, P.totanBlue, STILL);
+      b.loose(() => { boxes(b, [[11.8, 0.05, 6.4, 1.0, 0.9, 3.6], [3.6, 0.05, 7.4, 1.3, 1.1, 1.3], [3.4, 1.15, 7.5, 1.0, 0.8, 1.0], [4.9, 0.05, 7.0, 0.9, 0.8, 0.9]], P.oakSilver, STILL); }); const D = new Bag(); for (const [x, z] of [[8.2, 7.9], [8.9, 8.1], [8.5, 7.2]]) D.cyl(x, 0.05, z, 0.3, 0.88, 9); b.loose(() => { D.put(b, P.totanBlue, STILL); });
       b.box(0.9, 0.06, 0.12, P.windowLit, { at: [7, 3.3, 5], jitter: false }); b.light([7, 0.05, 6], 5, 0xeaf0ff);
     }
     if (clean) { ground(b, [[1.4, 11.8], [13.4, 11.8], [13.4, -2.8], [1.4, -2.8]], tint(P.stoneCladding, -0.05), 0.09); oliveTree(b, 4.6, [10.6, 0.05, 4.2], { seed: 4 }); boxes(b, [[5.6, 0.05, 4.2, 2.2, 0.45, 0.6]], stone, STILL); panes(b, [[[4.1, 1.4, YZ], 0.9, 0.6]], '+z', P.steel, STILL); }

@@ -3,13 +3,15 @@ import { CB, awning, brickPaving, castIronBlock, letters, sidewalk, streetTree }
 
 /** A café table with two chairs. */
 function cafeTable(b: Builder, at: Vec3): void {
-  b.cyl(0.35, 0.04, P.timberBlack, { at: [at[0], at[1] + 0.74, at[2]], segs: 8 });
-  b.cyl(0.04, 0.74, P.timberBlack, { at, segs: 4 });
-  for (const s of [-1, 1]) {
-    b.box(0.42, 0.05, 0.42, P.castIron, { at: [at[0] + s * 0.6, at[1] + 0.45, at[2]] });
-    b.box(0.05, 0.45, 0.42, P.castIron, { at: [at[0] + s * 0.8, at[1] + 0.45, at[2]] });
-    b.box(0.04, 0.45, 0.04, P.castIron, { at: [at[0] + s * 0.6, at[1], at[2]] });
-  }
+  return b.loose(() => {
+    b.cyl(0.35, 0.04, P.timberBlack, { at: [at[0], at[1] + 0.74, at[2]], segs: 8 });
+    b.cyl(0.04, 0.74, P.timberBlack, { at, segs: 4 });
+    for (const s of [-1, 1]) {
+      b.box(0.42, 0.05, 0.42, P.castIron, { at: [at[0] + s * 0.6, at[1] + 0.45, at[2]] });
+      b.box(0.05, 0.45, 0.42, P.castIron, { at: [at[0] + s * 0.8, at[1] + 0.45, at[2]] });
+      b.box(0.04, 0.45, 0.04, P.castIron, { at: [at[0] + s * 0.6, at[1], at[2]] });
+    }
+  });
 }
 
 export const mainStreetToday: BuildingDef = {
@@ -44,17 +46,23 @@ export const mainStreetToday: BuildingDef = {
     // ---- the coffee shop: a fixed awning with its name, a hanging sign, tables on the sidewalk
     awning(b, 9.8, [-6.0, G - 0.55, Z1], P.doorGreen, undefined, 1.4, 0.55);
     letters(b, 11, 0.18, P.cream, [-6.0, G - 1.06, Z1 + 1.43]);
-    b.box(0.06, 0.06, 1.1, P.castIron, { at: [-10.4, G + 0.6, Z1 + 0.55] });
-    b.box(0.9, 0.7, 0.06, P.cream, { at: [-10.4, G - 0.2, Z1 + 0.9], rotY: Math.PI / 2 });
-    b.box(0.92, 0.12, 0.08, P.doorGreen, { at: [-10.4, G - 0.32, Z1 + 0.9], rotY: Math.PI / 2 });
+    b.loose(() => {
+      b.box(0.06, 0.06, 1.1, P.castIron, { at: [-10.4, G + 0.6, Z1 + 0.55] });
+      b.box(0.9, 0.7, 0.06, P.cream, { at: [-10.4, G - 0.2, Z1 + 0.9], rotY: Math.PI / 2 });
+      b.box(0.92, 0.12, 0.08, P.doorGreen, { at: [-10.4, G - 0.32, Z1 + 0.9], rotY: Math.PI / 2 });
+    });
     for (const x of [-9.2, -6.0, -2.8]) cafeTable(b, [x, 0.12, Z1 + 1.15]);
-    b.extrude([[-0.3, 0], [0.3, 0], [0.1, 1.0], [-0.1, 1.0]], 0.5, P.timberBlack, { at: [-1.2, 0.12, Z1 + 1.7], rotY: Math.PI / 2 }); // A-frame board
+    b.loose(() => {
+      b.extrude([[-0.3, 0], [0.3, 0], [0.1, 1.0], [-0.1, 1.0]], 0.5, P.timberBlack, { at: [-1.2, 0.12, Z1 + 1.7], rotY: Math.PI / 2 }); // A-frame board
+    });
 
     // ---- the other shop: a bookshop under a striped awning, planters, a bicycle rack
     awning(b, 9.6, [6.0, G - 0.6, Z1], P.doorBlue, P.cream, 1.6, 0.7);
     for (const x of [1.8, 10.4]) {
       b.box(0.8, 0.6, 0.8, P.concreteDark, { at: [x, 0.12, Z1 + 0.6] });
-      b.blob(0.45, P.leafDark, { at: [x, 0.95, Z1 + 0.6], stretch: [1, 0.7, 1], detail: 0 });
+      b.lasting(() => {
+        b.blob(0.45, P.leafDark, { at: [x, 0.95, Z1 + 0.6], stretch: [1, 0.7, 1], detail: 0 });
+      });
     }
     for (let i = 0; i < 3; i++) {
       const x = 4.2 + i * 0.8;

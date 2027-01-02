@@ -11,13 +11,15 @@ const PIT = { x0: -9.4, x1: -2, z0: -1, z1: 4.8, d: 0.8 };
 
 /** A bell (dotaku): a flattened tapering body with a flat arched handle that runs down the sides as fins. */
 function dotaku(b: Builder, h: number, at: Vec3, rotY = 0): void {
-  b.group({ at, rotY, scale: h }, () => {
-    const c = NEW_BRONZE;
-    b.group({ scale: [1, 1, 0.62] }, () => b.lathe([[0.25, 0], [0.225, 0.25], [0.185, 0.6], [0.165, 0.72], [0, 0.72]], c, { segs: 12 }));
-    b.extrude([[-0.33, 0], [-0.27, 0.35], [-0.24, 0.72], [-0.2, 0.86], [-0.1, 0.97], [0, 1], [0.1, 0.97], [0.2, 0.86], [0.24, 0.72], [0.27, 0.35], [0.33, 0], [0.2, 0], [0.13, 0.7], [0.1, 0.8], [0, 0.86], [-0.1, 0.8], [-0.13, 0.7], [-0.2, 0]], 0.035, tint(c, 0.04));
-    for (const [y, r] of [[0.06, 0.247], [0.26, 0.226], [0.46, 0.204], [0.64, 0.182]] as [number, number][]) {
-      b.group({ at: [0, y, 0], scale: [1, 1, 0.64] }, () => b.cyl(r + 0.012, 0.04, tint(c, -0.12), { segs: 12 }));
-    }
+  return b.loose(() => {
+    b.group({ at, rotY, scale: h }, () => {
+      const c = NEW_BRONZE;
+      b.group({ scale: [1, 1, 0.62] }, () => b.lathe([[0.25, 0], [0.225, 0.25], [0.185, 0.6], [0.165, 0.72], [0, 0.72]], c, { segs: 12 }));
+      b.extrude([[-0.33, 0], [-0.27, 0.35], [-0.24, 0.72], [-0.2, 0.86], [-0.1, 0.97], [0, 1], [0.1, 0.97], [0.2, 0.86], [0.24, 0.72], [0.27, 0.35], [0.33, 0], [0.2, 0], [0.13, 0.7], [0.1, 0.8], [0, 0.86], [-0.1, 0.8], [-0.13, 0.7], [-0.2, 0]], 0.035, tint(c, 0.04));
+      for (const [y, r] of [[0.06, 0.247], [0.26, 0.226], [0.46, 0.204], [0.64, 0.182]] as [number, number][]) {
+        b.group({ at: [0, y, 0], scale: [1, 1, 0.64] }, () => b.cyl(r + 0.012, 0.04, tint(c, -0.12), { segs: 12 }));
+      }
+    });
   });
 }
 
@@ -51,35 +53,43 @@ export const bronzeYard: BuildingDef = {
     // ---- the casting pit
     b.dig([[PIT.x0, PIT.z0], [PIT.x1, PIT.z0], [PIT.x1, PIT.z1], [PIT.x0, PIT.z1]], PIT.d, { slope: 1.5, color: P.soil });
     const mould = (x: number, z: number, h: number): void => {
-      b.group({ at: [x, -PIT.d, z] }, () => {
-        b.cone(0.95, 0.75, P.soil, { segs: 8 });
-        b.cyl(0.48, h, P.daub, { segs: 8, rTop: 0.34 });
-        for (const k of [0.4, 0.62, 0.85]) b.cyl(0.49 - 0.13 * k, 0.07, P.oakDark, { at: [0, h * k, 0], segs: 8 });
-        b.cyl(0.13, 0.2, tint(P.brickRed, -0.05), { at: [0, h, 0], rTop: 0.22, segs: 7 });
+      return b.loose(() => {
+        b.group({ at: [x, -PIT.d, z] }, () => {
+          b.cone(0.95, 0.75, P.soil, { segs: 8 });
+          b.cyl(0.48, h, P.daub, { segs: 8, rTop: 0.34 });
+          for (const k of [0.4, 0.62, 0.85]) b.cyl(0.49 - 0.13 * k, 0.07, P.oakDark, { at: [0, h * k, 0], segs: 8 });
+          b.cyl(0.13, 0.2, tint(P.brickRed, -0.05), { at: [0, h, 0], rTop: 0.22, segs: 7 });
+        });
       });
     };
     mould(-7.0, 2.0, 1.45);
     mould(-5.4, 1.9, 1.25);
     // the pouring: a man tips a clay crucible held in withies
     worker(b, [-6.2, -0.45, 0.75], 0, P.wattle, { bow: 0.2 });
-    b.beam([-6.2, 0.75, 1.0], [-6.75, 0.95, 1.75], 0.06, 0.06, P.oakDark);
-    b.cyl(0.14, 0.2, P.brickDark, { at: [-6.75, 0.88, 1.75], rTop: 0.19, segs: 7 });
-    b.cyl(0.15, 0.02, EMBER, { at: [-6.75, 1.08, 1.75], segs: 7, glow: true, jitter: false });
+    b.loose(() => {
+      b.beam([-6.2, 0.75, 1.0], [-6.75, 0.95, 1.75], 0.06, 0.06, P.oakDark);
+      b.cyl(0.14, 0.2, P.brickDark, { at: [-6.75, 0.88, 1.75], rTop: 0.19, segs: 7 });
+      b.cyl(0.15, 0.02, EMBER, { at: [-6.75, 1.08, 1.75], segs: 7, glow: true, jitter: false });
+    });
     // an opened mould: two hollow halves and the core
-    b.group({ at: [-10.8, 0.03, 3.4], rotY: 0.4 }, () => {
-      b.box(3.0, 0.04, 1.7, P.reed, {});
-      for (const x of [-0.8, 0.25]) {
-        b.box(0.75, 0.24, 1.25, P.daub, { at: [x, 0.04, 0] });
-        b.box(0.4, 0.02, 0.95, tint(P.soil, -0.05), { at: [x, 0.28, 0.05] });
-      }
-      b.cyl(0.22, 0.95, tint(P.daub, -0.1), { at: [1.1, 0.04, 0], rTop: 0.15, segs: 8 });
+    b.loose(() => {
+      b.group({ at: [-10.8, 0.03, 3.4], rotY: 0.4 }, () => {
+        b.box(3.0, 0.04, 1.7, P.reed, {});
+        for (const x of [-0.8, 0.25]) {
+          b.box(0.75, 0.24, 1.25, P.daub, { at: [x, 0.04, 0] });
+          b.box(0.4, 0.02, 0.95, tint(P.soil, -0.05), { at: [x, 0.28, 0.05] });
+        }
+        b.cyl(0.22, 0.95, tint(P.daub, -0.1), { at: [1.1, 0.04, 0], rTop: 0.15, segs: 8 });
+      });
     });
     worker(b, [-12.6, 0, 4.6], 2.2, P.cob, { seated: true });
 
     // ---- the new bell carried off on a pole
-    b.beam([-6.5, 1.42, 6.7], [-2.7, 1.42, 6.7], 0.08, 0.08, P.bamboo);
-    dotaku(b, 1.05, [-4.6, 0.32, 6.7]);
-    b.sym((s) => b.beam([-4.6 + s * 0.12, 1.4, 6.7], [-4.6, 1.2, 6.7], 0.05, 0.05, P.reed));
+    b.loose(() => {
+      b.beam([-6.5, 1.42, 6.7], [-2.7, 1.42, 6.7], 0.08, 0.08, P.bamboo);
+      dotaku(b, 1.05, [-4.6, 0.32, 6.7]);
+      b.sym((s) => b.beam([-4.6 + s * 0.12, 1.4, 6.7], [-4.6, 1.2, 6.7], 0.05, 0.05, P.reed));
+    });
     worker(b, [-6.3, 0, 6.9], Math.PI / 2, P.daub);
     worker(b, [-2.9, 0, 6.9], Math.PI / 2, P.wattle);
     worker(b, [-4.6, 0, 5.7], 0, P.cob, { bow: 0.15 });
@@ -91,25 +101,29 @@ export const bronzeYard: BuildingDef = {
     b.thatchRoof(S.w, S.d, 2.1, P.kayaThatchOld, { at: [S.x, S.h, S.z], form: 'kirizuma', thick: 0.32, overhang: 0.6, verge: 0.6, ridge: 'boards', sag: 0 });
     const H: Vec3 = [4.3, 0, 1.9];
     b.cyl(0.75, 0.42, P.daub, { at: H, rTop: 0.58, segs: 9 });
-    b.cyl(0.46, 0.05, EMBER, { at: [H[0], 0.42, H[2]], segs: 9, glow: true, jitter: false });
-    b.cyl(0.17, 0.22, P.brickDark, { at: [H[0], 0.45, H[2]], rTop: 0.22, segs: 7 });
+    b.loose(() => { b.cyl(0.46, 0.05, EMBER, { at: [H[0], 0.42, H[2]], segs: 9, glow: true, jitter: false }); });
+    b.loose(() => { b.cyl(0.17, 0.22, P.brickDark, { at: [H[0], 0.45, H[2]], rTop: 0.22, segs: 7 }); });
     b.light([H[0], 0, H[2] + 0.4], 4, 0xff9a4a);
     b.beam([H[0] - 1.4, 0.3, H[2]], [H[0] - 0.5, 0.34, H[2]], 0.17, 0.17, P.brickOrange);
-    for (const s of [1, -1]) {
-      b.blob(0.42, P.oak, { at: [H[0] - 1.75, 0.34, H[2] + s * 0.45], stretch: [1.25, 0.75, 0.9] });
-      b.beam([H[0] - 1.4, 0.32, H[2] + s * 0.32], [H[0] - 1.1, 0.32, H[2]], 0.1, 0.1, P.oakDark);
-    }
+    b.loose(() => {
+      for (const s of [1, -1]) {
+        b.blob(0.42, P.oak, { at: [H[0] - 1.75, 0.34, H[2] + s * 0.45], stretch: [1.25, 0.75, 0.9] });
+        b.beam([H[0] - 1.4, 0.32, H[2] + s * 0.32], [H[0] - 1.1, 0.32, H[2]], 0.1, 0.1, P.oakDark);
+      }
+    });
     worker(b, [H[0] - 2.4, 0, H[2]], Math.PI / 2, P.daub, { seated: true, bow: 0.2 });
     worker(b, [H[0] + 1.3, 0, H[2] - 0.6], -Math.PI / 2, P.cob, { bow: 0.2 });
     smoke(b, [S.x + 2.3, 4.6, S.z - 0.2], 0.42, 0xc9c6bf, 4);
 
     // ---- charcoal, firewood, clay
-    b.cone(1.8, 1.25, 0x2b2928, { at: [10.4, 0, 1.2], segs: 9 });
-    for (const [x, z] of [[9.0, 2.6], [11.9, 2.4], [8.8, 0.2]] as [number, number][]) b.blob(0.22, 0x2b2928, { at: [x, 0.08, z], detail: 0 });
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r; i++) b.log(0.14, 2.2, P.bark, { at: [14, r * 0.25, 2.0 + (i + r / 2) * 0.29], segs: 5 });
-    b.cone(1.0, 0.6, P.cob, { at: [9.4, 0, 6.4], segs: 7 });
-    b.cyl(0.32, 0.5, P.brickOrange, { at: [11, 0, 6.2], rTop: 0.24, segs: 8 });
-    b.cyl(0.24, 0.36, P.brickOrange, { at: [11.7, 0, 6.7], rTop: 0.18, segs: 8 });
+    b.loose(() => {
+      b.cone(1.8, 1.25, 0x2b2928, { at: [10.4, 0, 1.2], segs: 9 });
+      for (const [x, z] of [[9.0, 2.6], [11.9, 2.4], [8.8, 0.2]] as [number, number][]) b.blob(0.22, 0x2b2928, { at: [x, 0.08, z], detail: 0 });
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r; i++) b.log(0.14, 2.2, P.bark, { at: [14, r * 0.25, 2.0 + (i + r / 2) * 0.29], segs: 5 });
+      b.cone(1.0, 0.6, P.cob, { at: [9.4, 0, 6.4], segs: 7 });
+      b.cyl(0.32, 0.5, P.brickOrange, { at: [11, 0, 6.2], rTop: 0.24, segs: 8 });
+      b.cyl(0.24, 0.36, P.brickOrange, { at: [11.7, 0, 6.7], rTop: 0.18, segs: 8 });
+    });
     worker(b, [10.6, 0, 7.4], Math.PI, P.wattle, { seated: true, bow: 0.25 });
 
     // ---- two pit houses and the raised store
