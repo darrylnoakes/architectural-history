@@ -39,7 +39,11 @@ export interface RoadStyle {
   dash: [number, number];
   /** Middle line of a single road. */
   centre?: 'broken' | 'double' | 'none';
+  /** Colour of that middle line, if not `line` (yellow in the United States since the early 1970s). */
+  middle?: number;
   edgeLines: boolean;
+  /** Painted length and gap of the outer edge lines, and within 150 m of a slip road; unbroken if not given. */
+  edgeDash?: { run: [number, number]; near: [number, number] };
   /** Joints across concrete paving. */
   joints?: boolean;
   /** Grass beside the paving before the bank falls away. */

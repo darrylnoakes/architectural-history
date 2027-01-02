@@ -98,10 +98,10 @@ export function vergeSign(L: Bags, f: Frame, w: number, h: number, look: SignLoo
 }
 
 /** A lamp column with an arm to its left and, if `double`, one to its right. */
-export function lampColumn(L: Bags, lit: Bags, b: Builder | null, f: Frame, o: { h?: number; double?: boolean; age?: 'modern' | '1960' | '1935'; reach?: number } = {}): void {
+export function lampColumn(L: Bags, lit: Bags, b: Builder | null, f: Frame, o: { h?: number; double?: boolean; age?: 'modern' | '1960' | '1935'; reach?: number; light?: number; pole?: number } = {}): void {
   const h = o.h ?? 10;
   const r = o.reach ?? 2.2;
-  const C = L.of(o.age === '1960' ? CONCRETE : o.age === '1935' ? mix(P.castIron, 0x3f5a48, 0.5) : POLE);
+  const C = L.of(o.pole ?? (o.age === '1960' ? CONCRETE : o.age === '1935' ? mix(P.castIron, 0x3f5a48, 0.5) : POLE));
   const [x0, , z0] = f(0, 0, 0);
   const y0 = f(0, 0, 0)[1];
   turn(C, [[0.13, -0.5], [0.07, h]], 5, x0, z0, y0);
@@ -110,8 +110,8 @@ export function lampColumn(L: Bags, lit: Bags, b: Builder | null, f: Frame, o: {
     // the arm rises a little to the lantern
     for (const [a, c] of [[-0.05, 0.05], [0.05, -0.05]]) C.quad(q(0, h - 0.25, a), q(r, h + 0.12, a), q(r, h + 0.22, c), q(0, h - 0.12, c));
     tbox(L.of(o.age === '1935' ? DARK : P.aluminium), (x, y, z) => f(x, y, s * z), -0.16, 0.16, h + 0.08, h + 0.24, r - 0.1, r + 0.7);
-    lit.of(0xffe9b8).quad(f(-0.12, h + 0.07, s * r), f(0.12, h + 0.07, s * r), f(0.12, h + 0.07, s * (r + 0.6)), f(-0.12, h + 0.07, s * (r + 0.6)));
-    b?.light(f(0, 0.05, s * (r + 0.3)), 11, 0xffdca0);
+    lit.of(o.light ?? 0xffe9b8).quad(f(-0.12, h + 0.07, s * r), f(0.12, h + 0.07, s * r), f(0.12, h + 0.07, s * (r + 0.6)), f(-0.12, h + 0.07, s * (r + 0.6)));
+    b?.light(f(0, 0.05, s * (r + 0.3)), 11, o.light ?? 0xffdca0);
   }
 }
 
