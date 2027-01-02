@@ -1,6 +1,7 @@
 import { P, mix, tint, utilityPole, type Builder, type SiteProp } from '@ah/kit';
 import { X, Z, ground, type P2 } from './plan';
 import { Bag, Layers, flat, frame } from './small';
+import { plant } from './taken';
 
 /*
  * The railways and the motorway, outside the plots that draw their own lengths.
@@ -320,13 +321,15 @@ const overJaffa: SiteProp = {
 
 /** Lattice pylons of the high-voltage line, south of the estates. */
 const PYLON_Z = 384;
+const PYLON_X = steps(-650, 440, 11);
+for (const x of PYLON_X) plant(x, PYLON_Z, 3, 1958, Infinity);
 const pylons: SiteProp = {
   id: 'pylons',
   since: 1958,
   build(b) {
     const T = new Bag();
     const h = 24;
-    const xs = steps(-650, 440, 11);
+    const xs = PYLON_X;
     for (const x of xs) {
       const y = ground(x, PYLON_Z) - 0.2;
       for (const s of [-1, 1]) for (const t of [-1, 1]) b.beam([x + s * 1.7, y, PYLON_Z + t * 1.7], [x + s * 0.35, y + h, PYLON_Z + t * 0.35], 0.15, 0.15, P.steel, flat);
@@ -353,23 +356,28 @@ const pylons: SiteProp = {
 };
 /** Lamps on poles along the main streets, from the years when the current came. */
 type PoleLine = [x0: number, z0: number, x1: number, z1: number, off: number];
-const poles = (id: string, since: number, lines: PoleLine[], skip: number[] = []): SiteProp => ({
-  id: `poles-${id}`,
-  since,
-  build(b) {
-    for (const [x0, z0, x1, z1, off] of lines) {
-      const D = Math.hypot(x1 - x0, z1 - z0);
-      const [ux, uz] = [(x1 - x0) / D, (z1 - z0) / D];
-      for (let t = 14; t < D - 6; t += 43) {
-        const [x, z] = [x0 + ux * t - uz * off, z0 + uz * t + ux * off];
-        // clear of the mouths of side streets
-        if (ux && [X.trunk, X.east, X.west, X.avenue, X.cardo, X.station, -143, ...skip].some((c) => Math.abs(x - c) < 7)) continue;
-        if (uz && [Z.back, Z.north, Z.church, Z.market, Z.south, Z.estate, Z.farms, Z.estate2, Z.colony, Z.jaffa].some((c) => Math.abs(z - c) < 7)) continue;
-        utilityPole(b, 'concrete', [x, ground(x, z), z], ux ? 0 : Math.PI / 2, { h: 8, wires: 0, lamp: true });
-      }
+const poles = (id: string, since: number, lines: PoleLine[], skip: number[] = []): SiteProp => {
+  const at: [number, number, number][] = [];
+  for (const [x0, z0, x1, z1, off] of lines) {
+    const D = Math.hypot(x1 - x0, z1 - z0);
+    const [ux, uz] = [(x1 - x0) / D, (z1 - z0) / D];
+    for (let t = 14; t < D - 6; t += 43) {
+      const [x, z] = [x0 + ux * t - uz * off, z0 + uz * t + ux * off];
+      // clear of the mouths of side streets, and of the corner of the colony's yards
+      if (ux && [X.trunk, X.east, X.west, X.avenue, X.cardo, X.station, -143, ...skip].some((c) => Math.abs(x - c) < 7)) continue;
+      if (uz && [Z.back, Z.north, Z.church, Z.market, Z.south, Z.estate, Z.farms, Z.estate2, Z.colony, Z.jaffa].some((c) => Math.abs(z - c) < 7.5)) continue;
+      at.push([x, z, ux ? 0 : Math.PI / 2]);
+      plant(x, z, 0.4, since, Infinity);
     }
-  },
-});
+  }
+  return {
+    id: `poles-${id}`,
+    since,
+    build(b) {
+      for (const [x, z, turn] of at) utilityPole(b, 'concrete', [x, ground(x, z), z], turn, { h: 8, wires: 0, lamp: true });
+    },
+  };
+};
 
 export const railProps: SiteProp[] = [
   line('railway-metre', 1892, 1920, [along([FAR, 420, 200, 98, 22, -61]), ...NORTH], { gauge: 1 }),

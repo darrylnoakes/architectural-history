@@ -1,5 +1,5 @@
-import { P, donkey, mix, rampartRun, tint, type BuildingDef, type Vec3 } from '@ah/kit';
-import { BRICK, HALF, NJ, WZ, jars, quad, ramp, road, soup, torch, trough } from './shared';
+import { P, donkey, mix, rampartRun, tint, type Builder, type BuildingDef, type RampartOpts, type Vec3 } from '@ah/kit';
+import { BRICK, HALF, NJ, WZ, core, jars, quad, ramp, road, soup, torch, trough } from './shared';
 
 const BANK = 5, TOP = 7, ANGLE = 35; // the bank
 const WT = 4, WH = 3.6; // the wall on it
@@ -7,6 +7,36 @@ const FL = 1, GW = 13, GD = 12, GH = 7.6, GZ = -1.5; // the gate: its floor, wid
 const GF = GZ + GD / 2; // its front, 4.5
 const SW = HALF - GW / 2, SX = GW / 2 + SW / 2;
 const TD = 12.4, TZ = -1.1, TH = 10; // the stone tower
+
+/**
+ * A length of the bank with its two cut ends. The plaster shows on a cut as a white layer a hand thick: the earth would
+ * otherwise reach right up to the edge, and show as a dark hairline where the town's own rampart goes on.
+ */
+const bank = (b: Builder, o: RampartOpts, x: number, chalk: number): void => {
+  const cut = tint(o.earth!, -0.05), X = SW / 2, run = rampartRun(BANK, o), f = o.footing!, out = run.out - 0.9, t = TOP / 2, k = 0.2;
+  const add = b.add;
+  b.add = function (g, color, ...rest) {
+    // (the kit's own end faces, which alone have this colour, are left out)
+    if (color === cut) return this;
+    return add.call(this, g, color, ...rest);
+  };
+  b.rampart(SW, BANK, { ...o, at: [x, 0, WZ] });
+  b.add = add;
+  const earth: number[] = [], white: number[] = [];
+  for (const e of [-X, X]) {
+    const p = (z: number, y: number): Vec3 => [x + e, y, WZ + z];
+    const inner = p(t - 0.4, BANK - k);
+    quad(earth, inner, p(t - 0.4, BANK), p(-t, BANK), p(-run.back, 0));
+    quad(earth, inner, p(-run.back, 0), p(out, 0), p(out, f - k));
+    quad(earth, inner, p(out, f - k), p(t - 0.1, BANK - k), inner);
+    quad(white, p(out, f - k), p(out, f), p(t, BANK), p(t - 0.1, BANK - k));
+    quad(white, p(t - 0.1, BANK - k), p(t, BANK), p(t - 0.4, BANK), inner);
+  }
+  // (the plaster is laid in fields whose corners do not meet: a sheet a centimetre below it shows white between them)
+  quad(white, [x - X, f - 0.01, WZ + out], [x + X, f - 0.01, WZ + out], [x + X, BANK - 0.01, WZ + t], [x - X, BANK - 0.01, WZ + t]);
+  soup(b, earth, cut);
+  soup(b, white, chalk);
+};
 
 export const rampartGate: BuildingDef = {
   id: 'rampart-gate',
@@ -35,10 +65,11 @@ export const rampartGate: BuildingDef = {
     // ---- the bank on both sides of the gate, and the wall that stands on it
     const bankO = { top: TOP, angle: ANGLE, footing: 1.6, plaster: chalk, earth, stone, deck: false };
     const run = rampartRun(BANK, bankO);
-    b.sym((s) => b.rampart(SW, BANK, { ...bankO, at: [s * SX, 0, WZ] }));
+    b.sym((s) => bank(b, bankO, s * SX, chalk));
     b.collider(SW, run.out + run.back, { at: [-SX, 0, WZ + (run.out - run.back) / 2] });
     b.collider(SW, run.out + run.back, { at: [SX, 0, WZ + (run.out - run.back) / 2] });
     b.casemateWall(SW + 0.2, WH, P.fieldStone, { at: [-SX + 0.1, BANK, WZ], form: 'solid', t: WT, bay: 6.8, brick: { from: 1.1, color: brick }, parapet: 'merlons', stones: 110, seed: 3 });
+    b.sym((s) => core(b, SW - 0.1, run.out + run.back - 1.6, s * SX, WZ + (run.out - run.back) / 2));
     // steps up the inner side of the bank
     b.stairs(1.5, BANK + 0.05, BANK + 0.4, 14, tint(stone, -0.03), { at: [-12, 0, WZ - TOP / 2 - BANK / 2 - 0.05], rotY: Math.PI });
 

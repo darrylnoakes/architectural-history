@@ -1,16 +1,21 @@
 import { P, bus, camel, coach, donkey, jeep, mix, oliveTree, oakTree, eucalyptus, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
+import { terraces as farmTerraces } from '../lineages/farm/01-terraced-farm';
 import { plots } from '../plots';
 import { blockProps } from './blocks';
-import { MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
+import { KEEP, MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
+import './railway'; // (first, for its poles and pylons, which the trees keep clear of)
 import { SHRINE } from './roads';
-import { Layers, awning, cart, flat, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
-import { freeIn, nearIn, reserve } from './taken';
+import { Layers, awning, cart, crown, flat, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
+import { block, meet, type Block } from './sizes';
+import { clearIn, freeIn, nearIn, plant, reserve } from './taken';
 
 /*
  * What stands about in each age: orchards and vineyards, the terraces of the hills, the open ground between the houses,
  * threshing floors, flocks and tents, graves, trees along the streets, traffic.
  *
- * Everything asks taken.ts for free ground over the whole of its years, so it moves aside for whatever is built.
+ * Everything asks taken.ts for free ground over the whole of its years, so it moves aside for whatever is built. Trees
+ * set one by one also keep clear of one another: old trees first, then those along the streets, the hedges, the groves,
+ * and last the trees in the gardens. The engine's woodland keeps clear of them all (site.ts).
  * What grows when: olives, vines, figs, almonds and oaks in every age; citrus groves from about 1700; prickly pear from
  * about 1700; eucalyptus after 1880; pines after 1920. Props draw their chances from their place in the list in
  * site.ts: add new ones at the end.
@@ -24,6 +29,109 @@ const prop = (id: string, since: number, until: number, build: SiteProp['build']
 };
 /** The stretches of years in which the country is planted afresh. */
 const AGES: P2[] = [[-3300, -2500], [-2500, -1750], [-1750, -1150], [-1150, -586], [-586, -140], [-140, -50], [-50, 135], [135, 480], [480, 720], [720, 1068], [1068, 1270], [1270, 1500], [1500, 1700], [1700, 1883], [1883, 1920], [1920, 1948], [1948, 1957], [1957, 1978], [1978, 1995], [1995, 2018], [2018, END]];
+
+/** Threshing floors on the level at the edge of the settlement, with their straw. */
+const FLOORS: P2[] = [[128, 128], [146, 134], [100, 118], [88, 134], [-206, 104], [-222, 118], [-208, 132], [28, 226], [92, 236], [-66, 226], [-338, -178], [360, 112], [374, 126], [262, 40], [240, 45]];
+const FLOOR_AGES: P2[] = [[-3300, -1750], [-1750, -586], [-586, 135], [135, 720], [720, 1270], [1270, 1700], [1700, 1883], [1883, 1948]];
+// (no tree is planted on a floor)
+for (const [a, c] of FLOOR_AGES) {
+  const open = freeIn(a, c, { hard: true });
+  for (const [x, z] of FLOORS) if (open(x, z, 7)) reserve(x + 1, z, 15, 14, 0, a, c, true);
+}
+
+// ------------------------------------------------------------------ single old trees
+
+/** A few whole trees where people come close: beside the spring, the well, the church, the shrine. */
+const LONE: [number, number, 'olive' | 'oak' | 'gum', number, number, number][] = [
+  [238, -120, 'oak', 9, -3300, END], [-138, -222, 'oak', 8.5, 1274, END], [-6, -62, 'olive', 5.5, 1290, END], [78, 30, 'olive', 5.4, 300, END], [96, 68, 'olive', 5.6, 300, END], [136, 110, 'oak', 8, -900, END],
+  [-268, -232, 'gum', 17, 1896, END], [-450, 180, 'gum', 18, 1890, END], [-448, 270, 'gum', 16, 1890, END], [-262, 176, 'gum', 17, 1890, END], [-456, -126, 'gum', 16, 1894, END], [-424, -118, 'gum', 18, 1894, END],
+];
+/** Where the masts of the telephone companies stand, and how high. */
+const MASTS = [[-216, -262, 30], [100, 330, 32], [604, 150, 28]] as const;
+for (const [x, z] of MASTS) plant(x + 1, z, 3, 1998, END);
+for (const [x, z, kind, h, from, to] of LONE) plant(x, z, h * (kind === 'gum' ? 0.3 : 0.45), from, to);
+const lone = [-3300, 300, 1274, 1896].map((a, i, l) => {
+  const c = l[i + 1] ?? END;
+  return prop(`groves-old-${a}`, a, c, (b) => {
+    const open = freeIn(a, c, { hard: true });
+    LONE.forEach(([x, z, kind, h, from, to], k) => {
+      if (from > a + 8 || to < c || !open(x, z, 2.4)) return;
+      const at: [number, number, number] = [x, ground(x, z) - 0.1, z];
+      if (kind === 'olive') oliveTree(b, h, at, { ancient: a >= 1274, seed: k + 3 });
+      else if (kind === 'oak') oakTree(b, h, at, { seed: k + 3 });
+      else eucalyptus(b, h, at, { seed: k + 3 });
+    });
+  });
+});
+
+// ------------------------------------------------------------------ trees along the streets
+
+/** Trees along the streets: [from, to, years, kind, metres apart, metres from the middle]. */
+const AVENUES: [number, number, number, number, number, LowTree, number, number][] = [
+  [X.station + 8, Z.colony, X.avenue - 8, Z.colony, 1886, 'street', 13, 7.6], [X.avenue, -140, X.avenue, 140, 1890, 'cypress', 11, 7.8], [X.station, -148, X.station, 204, 1896, 'gum', 24, 8.2],
+  [-240, Z.jaffa, -52, Z.jaffa, 1896, 'street', 17, 7.4], [X.avenue + 8, Z.estate, 86, Z.estate, 1952, 'street', 15, 7.8], [X.avenue + 8, Z.farms, -48, Z.farms, 1957, 'street', 15, 7.8], [X.avenue + 8, Z.estate2, 86, Z.estate2, 1965, 'street', 15, 7.8],
+  [X.trunk, 92, X.trunk, 340, 1952, 'street', 18, 7.8], [X.station + 8, Z.colony2, X.avenue - 8, Z.colony2, 1900, 'street', 15, 6.6], [100, Z.farms, 340, Z.farms, 1938, 'pine', 19, 6.6],
+];
+const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1952], [1952, 1957], [1957, 1965], [1965, 1978], [1978, END]] as P2[]).map(([a, c]) => {
+  const L: [LowTree, number, number, number, number][] = [];
+  const r = rng(77);
+  const [open, clear] = [freeIn(a, c, { hard: true }), clearIn(a, c)];
+  for (const [x0, z0, x1, z1, since, kind, step, off] of AVENUES) {
+    const D = Math.hypot(x1 - x0, z1 - z0);
+    const [ux, uz] = [(x1 - x0) / D, (z1 - z0) / D];
+    for (let t = step / 2; t < D; t += step)
+      for (const s of [-1, 1]) {
+        const [x, z, h, k] = [x0 + ux * t - uz * off * s, z0 + uz * t + ux * off * s, r(), r()];
+        const young = Math.min(1, 0.36 + (a - since + 6) / 45);
+        const tall = { street: 6.5, cypress: 9, gum: 15, pine: 9 }[kind as 'gum'] * (0.85 + h * 0.3) * young;
+        if (since > a + 1 || !open(x, z, kind === 'cypress' ? 0.7 : 1.7) || !clear(x, z, crown(kind, tall))) continue;
+        L.push([kind, x, z, tall, k]);
+      }
+  }
+  // (their ground is kept at the size they grow to, so that nothing beside them comes and goes)
+  for (const [kind, x, z, tall] of L) plant(x, z, Math.max(crown(kind, tall), kind === 'cypress' ? 1 : 3), a, c);
+  return prop(`trees-street-${a}`, a, c, (b) => {
+    const T = new Layers();
+    for (const [kind, x, z, tall, k] of L) lowTree(T, kind, x, ground(x, z), z, tall, k);
+    T.add(b);
+  });
+});
+/** The avenues' lines, for the woodland to keep off. */
+export const AVENUE_LINES = AVENUES.map(([x0, z0, x1, z1]) => [x0, z0, x1, z1] as const);
+
+// ------------------------------------------------------------------ hedges
+
+/** Hedges of prickly pear and rows of cypresses round the groves. */
+export const HEDGES: [number, number, number, number, number, number, 'pear' | 'cypress'][] = [
+  [-254, -290, -254, -212, 1720, 1960, 'pear'], [-196, -288, -196, -240, 1720, 1960, 'pear'], [-108, -288, -108, -222, 1720, 1960, 'pear'], [-52, -286, -52, -224, 1720, 1960, 'pear'],
+  [-196, 96, -60, 96, 1710, 1951, 'pear'], [-232, 124, -232, 222, 1710, 1951, 'pear'], [-34, 112, 50, 112, 1710, 1951, 'pear'], [54, 118, 54, 216, 1710, 1951, 'pear'], [4, 192, 4, 226, 1710, 1951, 'pear'], [64, 192, 64, 226, 1710, 1951, 'pear'], [-326, -188, -326, -166, 1710, 1938, 'pear'],
+  [-438, -108, -276, -108, 1895, 1955, 'cypress'], [-438, -16, -276, -16, 1895, 1955, 'cypress'], [-500, -126, -640, -126, 1898, 1985, 'cypress'], [-502, 26, -640, 26, 1898, 1985, 'cypress'], [-502, 86, -640, 86, 1925, 1990, 'cypress'], [-254, -404, -66, -404, 1895, 1972, 'cypress'], [-476, -434, -286, -434, 1902, 1990, 'cypress'],
+  [166, -236, 372, -236, 1928, 1990, 'cypress'],
+];
+const hedgeAges = [[1710, 1885], [1885, 1951], [1951, 1990]] as P2[];
+const hedges = hedgeAges.map(([a, c]) => {
+  const H: ['pear' | 'cypress', number, number, number][] = [];
+  const r = rng(900);
+  const [open, clear] = [freeIn(a, c, { hard: true }), clearIn(a, c)];
+  for (const [x0, z0, x1, z1, from, to, kind] of HEDGES) {
+    if (Math.min(c, to) - Math.max(a, from) < (c - a) * 0.45) continue;
+    const D = Math.hypot(x1 - x0, z1 - z0);
+    const step = kind === 'pear' ? 1.9 : 3.2;
+    for (let t = 0; t < D; t += step) {
+      const [x, z, k] = [x0 + ((x1 - x0) * t) / D + (r() - 0.5) * 0.7, z0 + ((z1 - z0) * t) / D + (r() - 0.5) * 0.7, r()];
+      if (k < 0.08 || !open(x, z, 1) || !clear(x, z, 1)) continue;
+      H.push([kind, x, z, k]);
+    }
+  }
+  for (const [, x, z] of H) plant(x, z, 1.1, a, c);
+  return prop(`fields-hedges-${a}`, a, c, (b) => {
+    const L = new Layers();
+    for (const [kind, x, z, k] of H)
+      if (kind === 'pear') lowPear(L, x, ground(x, z), z, k);
+      else lowTree(L, 'cypress', x, ground(x, z), z, 7.5 + k * 3, k);
+    L.add(b);
+  });
+});
 
 // ------------------------------------------------------------------ orchards
 
@@ -58,11 +166,11 @@ export const ORCHARDS: Orchard[] = [
   orchard('citrus', 170, 296, -290, -240, 1925, 1994, 7), orchard('citrus', 306, 372, -290, -240, 1925, 1990, 7),
   // in the new century: avocado and olive
   orchard('fig', -470, -290, -430, -326, 1990, END, 9, 0.9, 4.6), orchard('olive', -640, -608, 60, 260, 1992, END, 7), orchard('olive', 170, 292, -286, -242, 1996, END, 7.5),
-  // (citrus stands about the colony's houses too)
-  orchard('almond', -440, -270, 292, 340, 1886, 1980, 8.5, 0.8),
+  // (on the ground of the winery's vines, which die about 1905; citrus stands about the colony's houses too)
+  orchard('almond', -440, -270, 292, 340, 1905, 1980, 8.5, 0.8),
 ];
 const orchards = AGES.map(([a, c], n): SiteProp => {
-  const open = freeIn(a, c);
+  const [open, clear] = [freeIn(a, c), clearIn(a, c)];
   const here = ORCHARDS.filter((o) => o.since <= a + 5 && o.until >= c - 5 || (o.since < c && o.until > a && Math.min(c, o.until) - Math.max(a, o.since) > (c - a) * 0.5));
   for (const o of here) reserve((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2, o.x1 - o.x0, o.z1 - o.z0, 0, a, c, true);
   return prop(`fields-orchard-${n + 1}`, a, c, (b) => {
@@ -72,43 +180,22 @@ const orchards = AGES.map(([a, c], n): SiteProp => {
       for (let x = o.x0; x <= o.x1; x += o.step)
         for (let z = o.z0; z <= o.z1; z += o.step) {
           const [px, pz, h, k, s] = [x + (r() - 0.5) * o.step * 0.22, z + (r() - 0.5) * o.step * 0.22, r(), r(), r()];
-          if (s > (o.share ?? 1) || !open(px, pz, o.kind === 'citrus' ? 2 : 2.6)) continue;
-          const tall = o.h ?? { olive: 4.4, citrus: 3.3, almond: 4, fig: 4.2, palm: 9, oak: 6, pine: 10, gum: 14, cypress: 9, bush: 2, street: 6 }[o.kind];
-          lowTree(L, o.kind, px, ground(px, pz), pz, tall * (0.8 + h * 0.45), k);
+          const tall = (o.h ?? { olive: 4.4, citrus: 3.3, almond: 4, fig: 4.2, palm: 9, oak: 6, pine: 10, gum: 14, cypress: 9, bush: 2, street: 6 }[o.kind]) * (0.8 + h * 0.45);
+          if (s > (o.share ?? 1) || !open(px, pz, o.kind === 'citrus' ? 2 : 2.6) || !clear(px, pz, crown(o.kind, tall))) continue;
+          lowTree(L, o.kind, px, ground(px, pz), pz, tall, k);
         }
     }
     L.add(b);
   });
 });
-/** Hedges of prickly pear and rows of cypresses round the groves. */
-const HEDGES: [number, number, number, number, number, number, 'pear' | 'cypress'][] = [
-  [-254, -290, -254, -212, 1720, 1960, 'pear'], [-196, -288, -196, -240, 1720, 1960, 'pear'], [-108, -288, -108, -222, 1720, 1960, 'pear'], [-52, -286, -52, -224, 1720, 1960, 'pear'],
-  [-196, 96, -60, 96, 1710, 1951, 'pear'], [-232, 124, -232, 222, 1710, 1951, 'pear'], [-34, 112, 50, 112, 1710, 1951, 'pear'], [54, 118, 54, 216, 1710, 1951, 'pear'], [4, 192, 4, 226, 1710, 1951, 'pear'], [64, 192, 64, 226, 1710, 1951, 'pear'], [-326, -188, -326, -166, 1710, 1938, 'pear'],
-  [-438, -108, -276, -108, 1895, 1955, 'cypress'], [-438, -16, -276, -16, 1895, 1955, 'cypress'], [-500, -126, -640, -126, 1898, 1985, 'cypress'], [-502, 26, -640, 26, 1898, 1985, 'cypress'], [-502, 86, -640, 86, 1925, 1990, 'cypress'], [-254, -404, -66, -404, 1895, 1972, 'cypress'], [-476, -434, -286, -434, 1902, 1990, 'cypress'],
-  [166, -236, 372, -236, 1928, 1990, 'cypress'],
-];
-const hedgeAges = [[1710, 1885], [1885, 1951], [1951, 1990]] as P2[];
-const hedges = hedgeAges.map(([a, c]) =>
-  prop(`fields-hedges-${a}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(900)];
-    const open = freeIn(a, c, { hard: true });
-    for (const [x0, z0, x1, z1, from, to, kind] of HEDGES) {
-      if (Math.min(c, to) - Math.max(a, from) < (c - a) * 0.45) continue;
-      const D = Math.hypot(x1 - x0, z1 - z0);
-      const step = kind === 'pear' ? 1.9 : 3.2;
-      for (let t = 0; t < D; t += step) {
-        const [x, z, k] = [x0 + ((x1 - x0) * t) / D + (r() - 0.5) * 0.7, z0 + ((z1 - z0) * t) / D + (r() - 0.5) * 0.7, r()];
-        if (k < 0.08 || !open(x, z, 1)) continue;
-        if (kind === 'pear') lowPear(L, x, ground(x, z), z, k);
-        else lowTree(L, 'cypress', x, ground(x, z), z, 7.5 + k * 3, k);
-      }
-    }
-    L.add(b);
-  }));
-
 // ------------------------------------------------------------------ vines
 
 const VINE = mix(P.leaf, P.oliveLeaf, 0.35);
+/** Whether a point lies on the riser between two terraces of the hills, where the dry stone wall stands. */
+const onRiser = (x: number, z: number): boolean => {
+  const u = x > 440 ? hillSteps(x, z) : 0;
+  return u > 0.6 && u % 1 > 0.62 && u % 1 < 0.97;
+};
 /** Vineyards: rectangles of low rows along x or z. */
 interface Vines {
   x0: number;
@@ -121,14 +208,14 @@ interface Vines {
 }
 const vines = (x0: number, x1: number, z0: number, z1: number, since: number, until: number, gap = 3): Vines => ({ x0, x1, z0, z1, since, until, gap });
 export const VINES: Vines[] = [
-  vines(150, 205, -78, 26, -40, 1960), vines(220, 300, -20, 26, -40, 1960), vines(296, 324, -56, 20, -40, 1900), vines(112, 146, -56, 14, 300, 1900),
-  vines(152, 200, 140, 200, -1000, -500), vines(130, 200, 140, 200, 300, 700), vines(200, 262, 144, 196, 300, 700),
-  vines(388, 440, -128, -40, -700, -560), vines(388, 402, -128, -40, 40, 1130), vines(340, 400, -128, -50, 40, 1130),
+  vines(150, 205, -78, 26, -40, 1960), vines(220, 294, -20, 26, -40, 1960), vines(296, 324, -56, 20, -40, 1900), vines(112, 146, -56, 14, 300, 1900),
+  vines(152, 200, 140, 200, -1000, -500), vines(176, 200, 140, 200, 300, 700), vines(200, 262, 144, 196, 300, 700),
+  vines(388, 440, -128, -40, -700, -560), vines(388, 402, -128, -40, 40, 1130), vines(340, 387, -128, -50, 40, 1130),
   vines(-430, -270, 296, 344, 1886, 1905), vines(-236, -204, 240, 330, 1886, 1957), vines(-430, -380, 80, 176, 1890, 1935), vines(-370, -270, 60, 176, 1890, 1936),
   vines(470, 560, 160, 300, -720, 1200, 4), vines(470, 560, 160, 300, 1500, END, 4),
 ];
 const vineyards = AGES.map(([a, c], n): SiteProp => {
-  const open = freeIn(a, c, { hard: true, slopes: true });
+  const open = freeIn(a, c, { slopes: true });
   const here = VINES.filter((v) => Math.min(c, v.until) - Math.max(a, v.since) > (c - a) * 0.5);
   for (const v of here) reserve((v.x0 + v.x1) / 2, (v.z0 + v.z1) / 2, v.x1 - v.x0, v.z1 - v.z0, 0, a, c, true);
   return prop(`fields-vines-${n + 1}`, a, c, (b) => {
@@ -138,7 +225,7 @@ const vineyards = AGES.map(([a, c], n): SiteProp => {
       for (let x = v.x0; x < v.x1; x += v.gap)
         for (let z = v.z0; z < v.z1; z += 4) {
           const [k, h] = [r(), 0.75 + r() * 0.4];
-          if (k < 0.06 || !open(x, z + 2, 2.4) || (v.x0 < 330 && mound(x, z) > 0 && mound(x, z + 4) < 0.985)) continue;
+          if (k < 0.06 || !open(x, z + 2, 2.4) || (v.x0 < 330 && mound(x, z) > 0 && mound(x, z + 4) < 0.985) || [0, 2, 3.7].some((e) => onRiser(x, z + e))) continue;
           const [ya, yb] = [ground(x, z), ground(x, z + 3.7)];
           if (Math.abs(ya - yb) > 1.4) continue;
           const T = L.of(k < 0.5 ? VINE : tint(VINE, 0.04));
@@ -182,25 +269,41 @@ const terraces = ([[-1050, -560, 0.94], [-560, -140, 0.7], [-140, 700, 0.97], [7
         if (Math.abs(e - STEP * n) > 0.6 || Math.abs(ground(q - 4, z + dz) - STEP * n) > 0.6) continue;
         const T = L.of(r() < 0.5 ? COL : tint(COL, 0.03));
         const top = STEP * n + 1.75;
+        // (nor on the steep bank north of the keep)
+        if (Math.abs(p - KEEP.x) < 27 && z < KEEP.z - 20 && z > KEEP.z - 50) continue;
+        // (nor where the slope is an even one and would bury the wall but for a sliver)
+        if (Math.max(ground(p - 0.6, z), ground(q - 0.6, z + dz)) > top - 0.45) continue;
         T.quad([p - 0.5, STEP * n - 0.3, z], [q - 0.5, STEP * n - 0.3, z + dz], [q - 0.2, top, z + dz], [p - 0.2, top, z]);
         T.quad([p - 0.2, top, z], [q - 0.2, top, z + dz], [q + 0.8, top - 0.1, z + dz], [p + 0.8, top - 0.1, z]);
       }
     L.add(b);
   }));
 const HILL_TREES: [number, number, number, number][] = [[-3300, -1050, 0.5, 1], [-1050, -140, 0.26, 0.3], [-140, 700, 0.3, 0.12], [700, 1500, 0.24, 0.3], [1500, 1925, 0.17, 0.25], [1925, 1948, 0.24, 0.2], [1948, END, 0.4, 0.2]];
+/** Where the trees of the hills stand in any age, and how far their crowns reach. */
+export const HILL_WOOD: [number, number, number][] = [];
 const hillTrees = HILL_TREES.map(([a, c, share, wild]) => {
   const open = freeIn(a, c);
-  return prop(`slopes-wood-${a}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(52)];
+  const wood: [LowTree, number, number, number, number][] = [];
+  {
+    const r = rng(52);
     for (let x = 470; x < 760; x += 12)
       for (let z = -260; z < 520; z += 12) {
-        const [px, pz, k, q, h] = [x + (r() - 0.5) * 9, z + (r() - 0.5) * 9, r(), r(), r()];
+        const [ax, pz, k, q, h] = [x + (r() - 0.5) * 9, z + (r() - 0.5) * 9, r(), r(), r()];
+        // (down from the riser, if it falls on one, to the level of the terrace below it)
+        let px = ax;
+        while (onRiser(px + 0.8, pz)) px -= 0.8;
         // the forest planted in the 1920s and 1950s, on the hills south of the valley's mouth and north of it
         const forest = a >= 1925 && (Math.hypot((px - 660) / 80, (pz - 20) / 90) < 1 || (a >= 1948 && Math.hypot((px - 640) / 100, (pz + 220) / 50) < 1) || (a >= 1948 && Math.hypot((px - 640) / 70, (pz - 400) / 90) < 1));
         if (k > (forest ? 0.92 : share) || !open(px, pz, 2.6)) continue;
         const kind: LowTree = forest ? (q < 0.86 ? 'pine' : 'cypress') : q < wild ? (h < 0.6 ? 'oak' : 'bush') : h < 0.2 ? 'fig' : 'olive';
-        lowTree(L, kind, px, ground(px, pz), pz, { pine: 8 + h * 5, cypress: 9 + h * 3, oak: 5.5 + h * 3, bush: 1.8 + h, fig: 4, olive: 4.2 + h * 1.4 }[kind as 'pine'] ?? 4, q);
+        const tall = { pine: 8 + h * 5, cypress: 9 + h * 3, oak: 5.5 + h * 3, bush: 1.8 + h, fig: 4, olive: 4.2 + h * 1.4 }[kind as 'pine'] ?? 4;
+        wood.push([kind, px, pz, tall, q]);
+        HILL_WOOD.push([px, pz, crown(kind, tall)]);
       }
+  }
+  return prop(`slopes-wood-${a}`, a, c, (b) => {
+    const L = new Layers();
+    for (const [kind, x, z, tall, q] of wood) lowTree(L, kind, x, ground(x, z), z, tall, q);
     L.add(b);
   });
 });
@@ -217,26 +320,47 @@ const scrub = prop('slopes-mound-scrub', -3300, END, (b) => {
   }
   L.add(b);
 });
-
-// ------------------------------------------------------------------ single old trees
-
-/** A few whole trees where people come close: beside the spring, the well, the church, the shrine. */
-const LONE: [number, number, 'olive' | 'oak' | 'gum', number, number, number][] = [
-  [238, -120, 'oak', 9, -3300, END], [-138, -222, 'oak', 8.5, 1274, END], [-6, -62, 'olive', 5.5, 1290, END], [78, 30, 'olive', 5.4, 300, END], [96, 68, 'olive', 5.6, 300, END], [136, 110, 'oak', 8, -900, END],
-  [-268, -232, 'gum', 17, 1896, END], [-450, 180, 'gum', 18, 1890, END], [-448, 270, 'gum', 16, 1890, END], [-262, 176, 'gum', 17, 1890, END], [-456, -126, 'gum', 16, 1894, END], [-424, -118, 'gum', 18, 1894, END],
-];
-const lone = [-3300, 300, 1274, 1896].map((a, i, l) => {
-  const c = l[i + 1] ?? END;
-  return prop(`groves-old-${a}`, a, c, (b) => {
-    const open = freeIn(a, c, { hard: true });
-    LONE.forEach(([x, z, kind, h, from, to], k) => {
-      if (from > a + 8 || to < c || !open(x, z, 2.4)) return;
-      const at: [number, number, number] = [x, ground(x, z) - 0.1, z];
-      if (kind === 'olive') oliveTree(b, h, at, { ancient: a >= 1274, seed: k + 3 });
-      else if (kind === 'oak') oakTree(b, h, at, { seed: k + 3 });
-      else eucalyptus(b, h, at, { seed: k + 3 });
+/**
+ * Ledges of bare limestone and scrub on the steep sides of the hill below the keep, thickest where it is steepest: nobody
+ * tills such ground, and the rock comes out on it along the lie of the hill.
+ */
+const ledges = prop('slopes-keep-ledges', -3300, END, (b) => {
+  const [L, r] = [new Layers(), rng(419)];
+  const open = freeIn(-3300, END, { hard: true });
+  const ROCK = mix(P.mizziLimestone, P.rendzinaSoil, 0.35);
+  const got: [number, number, number][] = [];
+  for (let i = 0; i < 3000 && got.length < 130; i++) {
+    const [x, z, k, h, s] = [500 + r() * 126, -134 + r() * 128, r(), r(), r()];
+    const [gx, gz] = [(ground(x + 3, z) - ground(x - 3, z)) / 6, (ground(x, z + 3) - ground(x, z - 3)) / 6];
+    const steep = Math.hypot(gx, gz);
+    if (steep < 0.22 + s * 0.24 || onRiser(x - 1.5, z) || onRiser(x + 1.5, z)) continue;
+    const rock = k < 0.4;
+    const reach = rock ? 1.6 + h * 1.5 : 0.9 + h * 0.5;
+    if (!open(x, z, reach) || got.some(([u, v, m]) => Math.hypot(u - x, v - z) < m + reach) || HILL_WOOD.some(([u, v, m]) => Math.hypot(u - x, v - z) < m * 0.6 + reach)) continue;
+    got.push([x, z, reach]);
+    if (!rock) {
+      lowTree(L, 'bush', x, ground(x, z) - 0.05, z, 0.8 + h * 0.9, s);
+      continue;
+    }
+    // along the slope (a) and down it (d): a lip of rock that stands out of the ground below it and runs into it above
+    const [ax, az, dx, dz] = [-gz / steep, gx / steep, -gx / steep, -gz / steep];
+    const T = L.of(k < 0.2 ? ROCK : tint(ROCK, -0.04));
+    const at = (u: number, v: number, y: number): [number, number, number] => {
+      const [X, Z] = [x + ax * u + dx * v, z + az * u + dz * v];
+      return [X, ground(X, Z) + y, Z];
+    };
+    const n = 3;
+    const row = Array.from({ length: n + 1 }, (_, j) => {
+      const u = -reach + (2 * reach * j) / n;
+      const [out, high] = [0.45 + r() * 0.5, j === 0 || j === n ? 0.12 : 0.35 + r() * 0.5];
+      const lip = at(u, out, 0);
+      const back = at(u, -0.9 - r() * 0.5, 0.06);
+      return [[lip[0], lip[1] - 0.5, lip[2]], [lip[0] - dx * 0.12, Math.min(back[1] + 0.1, lip[1] + high), lip[2] - dz * 0.12], back] as [number, number, number][];
     });
-  });
+    for (let j = 0; j < n; j++)
+      for (const e of [0, 1]) T.quad(row[j][e], row[j + 1][e], row[j + 1][e + 1], row[j][e + 1]);
+  }
+  L.add(b);
 });
 
 // ------------------------------------------------------------------ yards
@@ -254,10 +378,10 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
   prop(`yards-${n + 1}`, a, c, (b) => {
     const [L, r] = [new Layers(), rng(1200 + n * 17)];
     const open = freeIn(a, c, { hard: true });
-    const near = nearIn(a, c);
+    const [near, clear] = [nearIn(a, c), clearIn(a, c)];
     const got: [number, number, number][] = [];
     const place = (x: number, z: number, m: number) => {
-      if (!open(x, z, m) || got.some(([u, v, s]) => Math.hypot(u - x, v - z) < s + m)) return false;
+      if (!open(x, z, m) || !clear(x, z, m) || got.some(([u, v, s]) => Math.hypot(u - x, v - z) < s + m)) return false;
       got.push([x, z, m]);
       return true;
     };
@@ -276,12 +400,12 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
           if (!place(x, z, 3.2)) continue;
           pen(L, f, 5, 4);
           for (let i = 0; i < 3; i++) goat(L, frame(x + (r() - 0.5) * 2, y, z + (r() - 0.5) * 2, r() * 6), HIDE[Math.floor(r() * 4)]);
-        } else if (k < 0.52) place(x, z, 1.8) && awning(L, f, 3, 2.4, s < 0.6 ? P.reedMat : P.linenSail);
+        } else if (k < 0.52) place(x, z, 2.1) && awning(L, f, 3, 2.4, s < 0.6 ? P.reedMat : P.linenSail);
         else if (k < 0.58) {
           if (!place(x, z, 1.4) || beasts++ > 9) continue;
           if (a >= 400 && s < 0.3) camel(b, [x, y, z], rot, { kneeling: s < 0.15, load: s > 0.1 });
           else donkey(b, [x, y, z], rot, { panniers: s < 0.6 });
-        } else if (k < 0.72) place(x, z, 2.2) && lowTree(L, s < 0.45 ? 'fig' : s < 0.8 ? 'olive' : s < 0.9 && a > 300 ? 'palm' : 'almond', x, y, z, s >= 0.8 && s < 0.9 && a > 300 ? 8.5 : 4 + s * 1.5, s);
+        } else if (k < 0.72) place(x, z, 2.7) && lowTree(L, s < 0.45 ? 'fig' : s < 0.8 ? 'olive' : s < 0.9 && a > 300 ? 'palm' : 'almond', x, y, z, s >= 0.8 && s < 0.9 && a > 300 ? 8.5 : 4 + s * 1.5, s);
         else if (k < 0.8) place(x, z, 1.6) && stones(L, f, 0.9, P.fieldStone);
         else if (k < 0.86) {
           for (let i = 0; i < 4; i++) {
@@ -296,9 +420,7 @@ const yards = YARDS.map(([a, c, [x0, x1, z0, z1], full], n) =>
 
 // ------------------------------------------------------------------ the fields
 
-/** Threshing floors on the level at the edge of the settlement, with their straw. */
-const FLOORS: P2[] = [[128, 128], [146, 134], [100, 118], [88, 134], [-206, 104], [-222, 118], [-208, 132], [28, 226], [92, 236], [-66, 226], [-338, -178], [360, 112], [374, 126], [262, 40], [240, 45]];
-const floors = ([[-3300, -1750], [-1750, -586], [-586, 135], [135, 720], [720, 1270], [1270, 1700], [1700, 1883], [1883, 1948]] as P2[]).map(([a, c]) =>
+const floors = FLOOR_AGES.map(([a, c]) =>
   prop(`fields-threshing-${a}`, a, c, (b) => {
     const open = freeIn(a, c, { hard: true });
     const L = new Layers();
@@ -316,10 +438,10 @@ const flocks = ([[-3300, -2500], [-2500, -1750], [-1750, -586], [-586, 135], [13
   prop(`flocks-${a}`, a, c, (b) => {
     const [L, r] = [new Layers(), rng(300 + n)];
     const open = freeIn(a, c, { hard: true });
-    for (const [x0, z0] of [[80, -250], [330, -180], [410, 130], [160, 250], [-160, -262], [-300, 60], [520, 210], [-130, 330]] as P2[])
+    for (const [x0, z0] of [[80, -250], [330, -180], [410, 130], [160, 250], [-160, -262], [-300, 60], [590, 210], [-130, 330]] as P2[])
       for (let i = 0; i < (n === 1 ? 20 : 12); i++) {
         const [x, z] = [x0 + (r() + r() - 1) * 16, z0 + (r() + r() - 1) * 11];
-        if (open(x, z, 0.8)) goat(L, frame(x, ground(x, z), z, r() * 6.28), HIDE[Math.floor(r() * 4)]);
+        if (open(x, z, 0.8) && !VINES.some((v) => v.since < c && v.until > a && x > v.x0 - 1 && x < v.x1 + 1 && z > v.z0 - 1 && z < v.z1 + 1)) goat(L, frame(x, ground(x, z), z, r() * 6.28), HIDE[Math.floor(r() * 4)]);
       }
     L.add(b);
   }));
@@ -365,43 +487,28 @@ const graves = (id: string, a: number, c: number, area: [number, number, number,
 
 // ------------------------------------------------------------------ streets
 
-/** Trees along the streets: [from, to, years, kind, metres apart, metres from the middle]. */
-const AVENUES: [number, number, number, number, number, LowTree, number, number][] = [
-  [X.station + 8, Z.colony, X.avenue - 8, Z.colony, 1886, 'street', 13, 7.6], [X.avenue, -140, X.avenue, 140, 1890, 'cypress', 11, 7.8], [X.station, -148, X.station, 204, 1896, 'gum', 24, 8.2],
-  [-240, Z.jaffa, -52, Z.jaffa, 1896, 'street', 17, 7.4], [X.avenue + 8, Z.estate, 86, Z.estate, 1952, 'street', 15, 7.8], [X.avenue + 8, Z.farms, -48, Z.farms, 1957, 'street', 15, 7.8], [X.avenue + 8, Z.estate2, 86, Z.estate2, 1965, 'street', 15, 7.8],
-  [X.trunk, 92, X.trunk, 340, 1952, 'street', 18, 7.8], [X.station + 8, Z.colony2, X.avenue - 8, Z.colony2, 1900, 'street', 15, 6.6], [100, Z.farms, 340, Z.farms, 1938, 'pine', 19, 6.6],
-];
-const streetTrees = ([[1886, 1896], [1896, 1935], [1935, 1952], [1952, 1957], [1957, 1965], [1965, 1978], [1978, END]] as P2[]).map(([a, c]) =>
-  prop(`trees-street-${a}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(77)];
-    const open = freeIn(a, c, { hard: true });
-    for (const [x0, z0, x1, z1, since, kind, step, off] of AVENUES) {
-      const D = Math.hypot(x1 - x0, z1 - z0);
-      const [ux, uz] = [(x1 - x0) / D, (z1 - z0) / D];
-      for (let t = step / 2; t < D; t += step)
-        for (const s of [-1, 1]) {
-          const [x, z, h, k] = [x0 + ux * t - uz * off * s, z0 + uz * t + ux * off * s, r(), r()];
-          if (since > a + 1 || !open(x, z, 0.7)) continue;
-          const young = Math.min(1, 0.36 + (a - since + 6) / 45);
-          lowTree(L, kind, x, ground(x, z), z, { street: 6.5, cypress: 9, gum: 15, pine: 9 }[kind as 'gum'] * (0.85 + h * 0.3) * young, k);
-        }
-    }
-    L.add(b);
-  }));
 /** Gardens of the colony, the estates and the kibbutz: lawns are the ground's own; these are the trees in them. */
-const gardens = ([[1892, 1935], [1935, 1960], [1960, 1985], [1985, END]] as P2[]).map(([a, c]) =>
-  prop(`gardens-${a}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(66)];
-    const open = freeIn(a, c, { hard: true });
-    const zones: [number, number, number, number, number, number][] = [[-440, -262, 186, 340, 1892, 11], [-250, 90, 106, 350, 1960, 12], [-250, -40, -150, 90, 1960, 12], [-34, 80, -150, 100, 1960, 12], [250, 350, 160, 250, 1945, 11], [-380, -262, -10, 180, 1951, 13], [90, 160, 200, 300, 1960, 14]];
-    for (const [x0, x1, z0, z1, since, step] of zones) for (let x = x0; x < x1; x += step) for (let z = z0; z < z1; z += step) {
-      const [px, pz, k, h] = [x + (r() - 0.5) * 7, z + (r() - 0.5) * 7, r(), r()];
-      if (since > a + 15 || k > 0.7 || !open(px, pz, 1.8)) continue;
-      const kind: LowTree = k < 0.18 ? 'street' : k < 0.28 ? 'cypress' : k < 0.4 ? (a >= 1935 ? 'pine' : 'citrus') : k < 0.48 ? 'palm' : k < 0.6 ? 'citrus' : 'bush';
-      lowTree(L, kind, px, ground(px, pz), pz, { street: 6, cypress: 9, pine: 9, palm: 10, citrus: 3.4, bush: 1.6 }[kind as 'palm'] * (0.8 + h * 0.4), h);
-    }
+const gardens = ([[1892, 1935], [1935, 1960], [1960, 1985], [1985, END]] as P2[]).map(([a, c]) => {
+  const trees: [LowTree, number, number, number, number][] = [];
+  const r = rng(66);
+  // (not in the groves and the vineyards either, nor in one another's crowns)
+  const [open, groves, clear] = [freeIn(a, c, { hard: true }), freeIn(a, c, { groves: true }), clearIn(a, c)];
+  const zones: [number, number, number, number, number, number][] = [[-440, -262, 186, 340, 1892, 11], [-250, 90, 106, 350, 1960, 12], [-250, -40, -150, 90, 1960, 12], [-34, 80, -150, 100, 1960, 12], [250, 350, 160, 250, 1945, 11], [-380, -262, -10, 180, 1951, 13], [90, 160, 200, 300, 1960, 14]];
+  for (const [x0, x1, z0, z1, since, step] of zones) for (let x = x0; x < x1; x += step) for (let z = z0; z < z1; z += step) {
+    const [px, pz, k, h] = [x + (r() - 0.5) * 7, z + (r() - 0.5) * 7, r(), r()];
+    if (since > a + 15 || k > 0.7) continue;
+    const kind: LowTree = k < 0.18 ? 'street' : k < 0.28 ? 'cypress' : k < 0.4 ? (a >= 1935 ? 'pine' : 'citrus') : k < 0.48 ? 'palm' : k < 0.6 ? 'citrus' : 'bush';
+    const tall = { street: 6, cypress: 9, pine: 9, palm: 10, citrus: 3.4, bush: 1.6 }[kind as 'palm'] * (0.8 + h * 0.4);
+    if (!open(px, pz, 1.8) || !groves(px, pz, crown(kind, tall) + 2) || !clear(px, pz, crown(kind, tall)) || trees.some(([q, u, v, w]) => Math.hypot(u - px, v - pz) < crown(q, w) + crown(kind, tall))) continue;
+    trees.push([kind, px, pz, tall, h]);
+  }
+  for (const [kind, x, z, tall] of trees) plant(x, z, crown(kind, tall), a, c);
+  return prop(`gardens-${a}`, a, c, (b) => {
+    const L = new Layers();
+    for (const [kind, x, z, tall, h] of trees) lowTree(L, kind, x, ground(x, z), z, tall, h);
     L.add(b);
-  }));
+  });
+});
 
 type Lane = [ax: number, az: number, bx: number, bz: number, off: number, since: number];
 const LANES: Lane[] = [
@@ -411,39 +518,72 @@ const LANES: Lane[] = [
 ];
 type Ride = 'car' | 'bus' | 'lorry' | 'cart' | 'camel' | 'donkey' | 'coach' | 'tractor' | 'jeep';
 const PAINT = { old: [P.castIron, 0x5a2c26, 0x2f3f33, 0x6a624e], mid: [P.white, 0x9fb4bd, 0x7c8d6b, 0xc9bfa4, 0x9a3f31], now: [P.white, 0xb9bdbd, 0x4b4f54, 0x34506e, 0x8f2f2a, P.white, 0xd8d8d4] };
-const traffic = (id: string, a: number, c: number, step: number, kind: (k: number) => Ride): SiteProp =>
-  prop(`carts-${id}`, a, c, (b) => {
-    const [L, r] = [new Layers(), rng(step * 13 + Math.abs(a))];
+/** Length and breadth of what moves on the roads, a draught animal before it included. */
+const RIDE: Record<Ride, P2> = { car: [4.2, 1.8], bus: [11.5, 2.7], lorry: [8.6, 2], cart: [5.4, 1.6], camel: [3.4, 1.6], donkey: [2, 1.2], coach: [8, 2], tractor: [4, 2.2], jeep: [4, 1.8] };
+interface Moving {
+  kind: Ride;
+  x: number;
+  z: number;
+  rot: number;
+  q: number;
+  b: Block;
+}
+type Traffic = [id: string, a: number, c: number, step: number, kind: (k: number) => Ride];
+/** What is on the roads in an age: nothing stands in anything else where two roads cross. */
+const moving = ([, a, , step, kind]: Traffic): Moving[] => {
+  const r = rng(step * 13 + Math.abs(a));
+  const out: Moving[] = [];
+  for (const [ax, az, bx, bz, off, since] of LANES) {
+    if (since > a + 6) continue;
+    const D = Math.hypot(bx - ax, bz - az);
+    const [ux, uz] = [(bx - ax) / D, (bz - az) / D];
+    for (let t = 10 + r() * step; t < D - 4; t += step * (0.55 + r() * 0.9)) {
+      const s = r() < 0.5 ? 1 : -1; // they drive on the right
+      const [x, z] = [ax + ux * t - uz * off * s, az + uz * t + ux * off * s];
+      if (Math.abs(x - X.rail) < 14) continue;
+      const rot = Math.atan2(ux * s, uz * s);
+      const [k, q] = [kind(r()), r()];
+      const b = block(x, z, RIDE[k][1], RIDE[k][0], rot);
+      if (!out.some((m) => meet(m.b, b, 0.5))) out.push({ kind: k, x, z, rot, q, b });
+    }
+  }
+  return out;
+};
+const traffic = (t: Traffic): SiteProp => {
+  const [id, a, c] = t;
+  return prop(`carts-${id}`, a, c, (b) => {
+    const L = new Layers();
     const paint = a < 1950 ? PAINT.old : a < 1985 ? PAINT.mid : PAINT.now;
-    for (const [ax, az, bx, bz, off, since] of LANES) {
-      if (since > a + 6) continue;
-      const D = Math.hypot(bx - ax, bz - az);
-      const [ux, uz] = [(bx - ax) / D, (bz - az) / D];
-      for (let t = 10 + r() * step; t < D - 4; t += step * (0.55 + r() * 0.9)) {
-        const s = r() < 0.5 ? 1 : -1; // they drive on the right
-        const [x, z] = [ax + ux * t - uz * off * s, az + uz * t + ux * off * s];
-        if (Math.abs(x - X.rail) < 14) continue;
-        const rot = Math.atan2(ux * s, uz * s);
-        const y = ground(x, z) + 0.08;
-        const f = frame(x, y, z, rot);
-        const [k, q] = [kind(r()), r()];
-        const color = paint[Math.floor(q * paint.length)];
-        if (k === 'car') lowCar(L, f, color);
-        else if (k === 'bus') bus(b, [x, y, z], rot, { modern: a >= 1985 });
-        else if (k === 'lorry') lorry(L, f, color, [P.terracotta, P.concrete, mix(P.leaf, P.oliveLeaf, 0.4), P.white][Math.floor(q * 4)], a >= 1985 ? 6 : 3.6);
-        else if (k === 'camel') camel(b, [x, y, z], rot, { load: true });
-        else if (k === 'donkey') donkey(b, [x, y, z], rot, { panniers: true });
-        else if (k === 'coach') coach(b, [x, y, z], rot, { horses: true });
-        else if (k === 'tractor') tractor(b, [x, y, z], rot);
-        else if (k === 'jeep') jeep(b, [x, y, z], rot);
-        else {
-          cart(L, f, q < 0.6 ? [P.wheatRipe, P.linenSail, P.reedMat][Math.floor(q * 5)] : null);
-          donkey(b, [x + Math.sin(rot) * 2.1, y, z + Math.cos(rot) * 2.1], rot);
-        }
+    for (const { kind: k, x, z, rot, q } of moving(t)) {
+      const y = ground(x, z) + 0.08;
+      const f = frame(x, y, z, rot);
+      const color = paint[Math.floor(q * paint.length)];
+      if (k === 'car') lowCar(L, f, color);
+      else if (k === 'bus') bus(b, [x, y, z], rot, { modern: a >= 1985 });
+      else if (k === 'lorry') lorry(L, f, color, [P.terracotta, P.concrete, mix(P.leaf, P.oliveLeaf, 0.4), P.white][Math.floor(q * 4)], a >= 1985 ? 6 : 3.6);
+      else if (k === 'camel') camel(b, [x, y, z], rot, { load: true });
+      else if (k === 'donkey') donkey(b, [x, y, z], rot, { panniers: true });
+      else if (k === 'coach') coach(b, [x, y, z], rot, { horses: true });
+      else if (k === 'tractor') tractor(b, [x, y, z], rot);
+      else if (k === 'jeep') jeep(b, [x, y, z], rot);
+      else {
+        cart(L, f, q < 0.6 ? [P.wheatRipe, P.linenSail, P.reedMat][Math.floor(q * 5)] : null);
+        donkey(b, [x + Math.sin(rot) * 2.1, y, z + Math.cos(rot) * 2.1], rot);
       }
     }
     L.add(b);
   });
+};
+const TRAFFIC: Traffic[] = [
+  ['first', -3300, -1000, 150, (k) => (k < 1 ? 'donkey' : 'cart')],
+  ['iron', -1000, 400, 120, (k) => (k < 0.7 ? 'donkey' : 'cart')],
+  ['camels', 400, 1870, 95, (k) => (k < 0.55 ? 'camel' : 'donkey')],
+  ['coaches', 1870, 1920, 80, (k) => (k < 0.3 ? 'coach' : k < 0.55 ? 'camel' : k < 0.8 ? 'cart' : 'donkey')],
+  ['thirties', 1920, 1950, 62, (k) => (k < 0.4 ? 'car' : k < 0.5 ? 'bus' : k < 0.65 ? 'lorry' : k < 0.8 ? 'cart' : 'camel')],
+  ['fifties', 1950, 1965, 60, (k) => (k < 0.4 ? 'car' : k < 0.55 ? 'bus' : k < 0.75 ? 'lorry' : k < 0.85 ? 'jeep' : 'tractor')],
+  ['seventies', 1965, 1985, 44, (k) => (k < 0.7 ? 'car' : k < 0.8 ? 'bus' : k < 0.95 ? 'lorry' : 'tractor')],
+  ['today', 1985, END, 30, (k) => (k < 0.82 ? 'car' : k < 0.9 ? 'bus' : 'lorry')],
+];
 /** On the motorway, on both its carriageways. */
 const motorTraffic = (a: number, c: number, step: number): SiteProp =>
   prop(`cars-motorway-${a}`, a, c, (b) => {
@@ -454,24 +594,30 @@ const motorTraffic = (a: number, c: number, step: number): SiteProp =>
         for (let z = -640 + r() * step; z < 640; z += step * (0.4 + r() * 1.2)) {
           const f = frame(X.motorway + s * lane, y(z), z, s > 0 ? Math.PI : 0);
           const paint = a < 1985 ? PAINT.mid : PAINT.now;
+          if (Math.abs(z - Z.wadi) < 24) continue; // the bridge has traffic of its own
           if (lane > 10 && r() < 0.4) lorry(L, f, paint[Math.floor(r() * paint.length)], [P.white, 0x3d6a8a, P.terracotta][Math.floor(r() * 3)], 7);
           else lowCar(L, f, paint[Math.floor(r() * paint.length)]);
         }
     L.add(b);
   });
-/** Cars standing at the kerbs and in the yards of the estates. */
+/** Cars standing at the kerbs of the estates and the colony, but not where one drives past in the same years: the roads are too narrow for both. */
 const parked = (a: number, c: number, share: number): SiteProp =>
   prop(`cars-parked-${a}`, a, c, (b) => {
     const [L, r] = [new Layers(), rng(share * 100)];
     const paint = a < 1985 ? PAINT.mid : PAINT.now;
+    const passing = TRAFFIC.filter((t) => t[1] < c && t[2] > a).flatMap(moving);
     for (const [z, x0, x1] of [[Z.estate, -244, 84], [Z.estate2, -244, 84], [Z.farms, -244, -52], [Z.colony, -426, -266], [Z.jaffa, -238, -56]] as const)
       for (let x = x0; x < x1; x += 5.8) {
         const [k, s, q] = [r(), r() < 0.5 ? -1 : 1, r()];
         if (k > share || [X.trunk, -143, X.east, X.west].some((v) => Math.abs(v - x) < 9)) continue;
+        if (passing.some((m) => meet(m.b, block(x, z + s * 2.75, 4.2, 1.8, 0), 0.3))) continue;
         lowCar(L, frame(x, 0.06 + ground(x, z), z + s * 2.75, s > 0 ? Math.PI / 2 : -Math.PI / 2), paint[Math.floor(q * paint.length)]);
       }
     L.add(b);
   });
+/** The slope of the farm of about 700 BC, which stays when the farm is a ruin. */
+const farm = plots.find((p) => p.id === 'terraced-farm')!;
+const leftTerraces = prop('terraces-left', -586, -286, (b) => b.group({ at: [farm.x, 0, farm.z], rot: [0, farm.rotY, 0] }, () => farmTerraces(b, P.fieldStone, true)));
 /** Long low houses of plastic film over vegetables, on the plain north of the wadi. */
 const tunnels = prop('fields-tunnels', 1982, END, (b) => {
   const L = new Layers();
@@ -506,7 +652,7 @@ const park = prop('park-benches', 1972, END, (b) => {
 });
 /** Masts of the telephone companies. */
 const masts = prop('poles-mobile', 1998, END, (b) => {
-  for (const [x, z, h] of [[-216, -262, 30], [100, 330, 32], [604, 150, 28]] as const) {
+  for (const [x, z, h] of MASTS) {
     const y = ground(x, z);
     for (let i = 0; i < 3; i++) {
       const a = (i / 3) * Math.PI * 2;
@@ -537,14 +683,7 @@ export const sceneryProps: SiteProp[] = [
   graves('graves-shrine-late', 1931, END, [SHRINE.x - 34, SHRINE.x + 48, SHRINE.z - 34, SHRINE.z + 26], 130, MOSQUE, 'slab'),
   ...streetTrees,
   ...gardens,
-  traffic('first', -3300, -1000, 150, (k) => (k < 1 ? 'donkey' : 'cart')),
-  traffic('iron', -1000, 400, 120, (k) => (k < 0.7 ? 'donkey' : 'cart')),
-  traffic('camels', 400, 1870, 95, (k) => (k < 0.55 ? 'camel' : 'donkey')),
-  traffic('coaches', 1870, 1920, 80, (k) => (k < 0.3 ? 'coach' : k < 0.55 ? 'camel' : k < 0.8 ? 'cart' : 'donkey')),
-  traffic('thirties', 1920, 1950, 62, (k) => (k < 0.4 ? 'car' : k < 0.5 ? 'bus' : k < 0.65 ? 'lorry' : k < 0.8 ? 'cart' : 'camel')),
-  traffic('fifties', 1950, 1965, 60, (k) => (k < 0.4 ? 'car' : k < 0.55 ? 'bus' : k < 0.75 ? 'lorry' : k < 0.85 ? 'jeep' : 'tractor')),
-  traffic('seventies', 1965, 1985, 44, (k) => (k < 0.7 ? 'car' : k < 0.8 ? 'bus' : k < 0.95 ? 'lorry' : 'tractor')),
-  traffic('today', 1985, END, 30, (k) => (k < 0.82 ? 'car' : k < 0.9 ? 'bus' : 'lorry')),
+  ...TRAFFIC.map(traffic),
   motorTraffic(1978, 1995, 70),
   motorTraffic(1995, END, 40),
   parked(1962, 1985, 0.25),
@@ -553,4 +692,6 @@ export const sceneryProps: SiteProp[] = [
   park,
   masts,
   ...blockProps,
+  leftTerraces,
+  ledges,
 ];

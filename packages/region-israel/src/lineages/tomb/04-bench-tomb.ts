@@ -36,7 +36,7 @@ export const benchTomb: BuildingDef = {
     doorWall(T, L, -0.54, 0.54, -CT, 0.05, ZC - 0.26, 0.54, [-0.35, 0.35, -CT, -0.3], false);
     T.put(b, tint(chalk, 0.0), { jitter: false });
     L.put(b, tint(chalk, -0.1), { jitter: false });
-    apron(b, [-5.2, 5.2, ZC - 0.8, 6.0], [[[-1.8, 4.6], [1.8, 4.6], [1.8, ZC], [1.79, ZC - 0.3], [-1.79, ZC - 0.3], [-1.8, ZC]]], { seed: 24, lift: 0.1 });
+    apron(b, [-5.8, 5.8, ZC - 0.8, 8.0], [[[-1.8, 4.6], [1.8, 4.6], [1.8, ZC], [1.79, ZC - 0.3], [-1.79, ZC - 0.3], [-1.8, ZC]]], { seed: 24, lift: 0.1 });
 
     if (cut) {
       // the door slab, set aside

@@ -42,6 +42,17 @@ export function bank(b: Builder, foot: Rect, top: Rect, h: number, side: number,
   soup(b, C, over);
 }
 
+/**
+ * The earth and stones inside a solid wall, a tower or a bank. They cannot be seen while it stands; when the engine
+ * cuts the building down to its ruin the wall would otherwise be an empty box with the grass showing in it.
+ */
+export function core(b: Builder, w: number, d: number, x: number, z: number): void {
+  // (a ruin stands 0.4 m high at the least, so this sheet is always whole)
+  const T: number[] = [], y = 0.38;
+  quad(T, [x - w / 2, y, z + d / 2], [x + w / 2, y, z + d / 2], [x + w / 2, y, z - d / 2], [x - w / 2, y, z - d / 2]);
+  soup(b, T, mix(P.fieldStone, P.rendzinaSoil, 0.6));
+}
+
 /** A ramp along Z, w wide, from height y0 at z0 to y1 at z1, with a walkable surface in short lengths. */
 export function ramp(b: Builder, w: number, z0: number, y0: number, z1: number, y1: number, color: number): void {
   const X = w / 2, T: number[] = [];
@@ -212,6 +223,7 @@ export function ironGate(b: Builder, state: 'six' | 'four' | 'dug'): void {
       }
       b.panel(0.4, 0.75, DARK, { at: [s * tx, 5.2, FRONT + td], depth: 0.02 });
     }
+    if (!dug) core(b, tw - 0.1, td - 0.1, s * tx, FRONT + td / 2);
     b.collider(tw, td, { at });
   });
   if (dug) return;
@@ -285,6 +297,7 @@ export function lowerGatehouse(b: Builder): void {
   b.sym((s) => {
     const cx = x + s * (passage / 2 + w / 2);
     b.ashlar(w, h, d, stone, { at: [cx, 0, z], manner: 'rubble', stones: 44, only: ['+z', '-z', s > 0 ? '-x' : '+x', s > 0 ? '+x' : '-x'], upper: { from: 1.8, color: PLASTER }, seed: s + 8, ...NJ });
+    core(b, w - 0.1, d - 0.1, cx, z);
     b.collider(w, d, { at: [cx, 0, z] });
   });
   const W = passage + 2 * w;
