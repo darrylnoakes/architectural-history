@@ -36,6 +36,11 @@ export interface BuildingDef {
    * card from that year on.
    */
   revisions?: { year: number; note: string }[];
+  /**
+   * Leave out the triangles of the model that nobody can see: what lies inside its solid boxes (`b.box`) or flat
+   * against them, and the undersides of what stands on the ground. Nothing else changes.
+   */
+  trim?: boolean;
   build(b: Builder): void;
 }
 
@@ -49,6 +54,8 @@ export interface StageEnd {
    * renew = rebuilt at once as the next building in the lineage (no plot keeps it longer than this).
    */
   fate: 'ruin' | 'cleared' | 'renew';
+  /** For a renewal: the plots are rebuilt one by one over this many years from `year` on, not all at once. */
+  spread?: number;
   /** One or two sentences on what happened, shown on the card while the plot stands ruined or empty. */
   note?: string;
 }
@@ -268,6 +275,11 @@ export interface Plot {
    */
   lag?: number;
   /**
+   * Years after the end of a type that is renewed when its time is up (`end.fate` 'renew') at which this plot is renewed
+   * (default 0, all plots in the one year). It spreads the rebuilding of a street over a generation.
+   */
+  late?: number;
+  /**
    * Building id at which this plot stops rebuilding: the survivor that still stands in the modern town.
    * Only durable types (stages with no `end`) can be kept.
    */
@@ -283,9 +295,10 @@ export interface Plot {
    * Two things can happen to the ruin before the lineage's next stage comes, if a year is given for
    * them: the same building is put up again as it was (`rebuilt`), or the ruin is carted away and
    * the plot lies open until then (`cleared`). The earlier of the two counts; a year that is not
-   * after the disaster and before the next stage is ignored.
+   * after the disaster and before the next stage is ignored. What was `rebuilt` can be struck
+   * once more (`again`), and is then a ruin until the next stage.
    */
-  struck?: { year: number; note: string; rebuilt?: number; cleared?: number };
+  struck?: { year: number; note: string; rebuilt?: number; cleared?: number; again?: { year: number; note: string } };
   /**
    * How many years a ruin stands on this plot before it is carted away, if nothing is built there
    * sooner: for mud brick in a town that is lived in, where a ruin is dug for its earth and does
@@ -308,6 +321,13 @@ export interface Road {
    * until roads are tarred, then a narrow strip of that.
    */
   kind: 'main' | 'lane' | 'highway' | 'path';
+  /** Width of its carriageway in metres, in place of the one its kind has in each age. */
+  width?: number;
+  /**
+   * false: a street that never has a raised pavement. Where the main streets have a line down the middle it has a
+   * white line along each side instead, to keep a strip for walkers.
+   */
+  pavement?: false;
   /** Laid out in this year (omit for roads as old as the town). */
   since?: number;
   /** Built over or closed in this year. */
@@ -449,6 +469,15 @@ export interface Site {
   /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
   barren?: [number, number, number];
   roads: Road[];
+  /**
+   * How the streets are finished, where a country's differ. `dash` is the centre line of a main street at a place,
+   * the painted length and the gap after it in metres (by default 3 and 6 on each straight piece); the
+   * pattern then runs on through the bends and stops at squares and other main streets. `clip` keeps the pavements of one
+   * street out of the carriageway of the next where they meet. `surface` gives a street (by its id) or a square (`square-`
+   * and its place in the list) a surface of its own in a year, such as the paved market of a town whose lanes are still
+   * earth; nothing means the age's own.
+   */
+  streets?: { dash?: (x: number, z: number) => [number, number]; clip?: boolean; surface?: (id: string, year: number) => StreetSurface | undefined };
   /** Open paved spaces, as rectangles. */
   squares: { x0: number; x1: number; z0: number; z1: number; since?: number }[];
   /** The woodland mix, most common first. `share` values are relative. */
@@ -457,14 +486,32 @@ export interface Site {
    * The area with earthworks (town ditches and the like): the ground is meshed finely enough there
    * to be dug into shape. Without it only the middle of the town is fine.
    */
-  detail?: { x0: number; z0: number; x1: number; z1: number };
+  detail?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    /** How much wider each cell of the land is than the last, away from this area (default 1.05). More makes the far land coarser and lighter to draw. */
+    grow?: number;
+  };
   /**
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
    * `step` is the size of the patch's cells in metres (1.5 if not given): a large patch whose digs
-   * all have straight edges square to the axes can afford a coarser one.
+   * all have straight edges square to the axes can afford a coarser one. Two numbers are the sizes along x
+   * and z: a canal that runs along z needs no fine steps that way. With `weld`, level ground that
+   * nothing is dug in is drawn in blocks of 6 by 6 cells (a third of the triangles).
    */
-  detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number }[];
+  detailPatches?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    step?: number | [number, number];
+    weld?: boolean;
+    /** Keep the cells fine only where x (and z) lies in one of these ranges, and `coarse` metres wide between them (default 14): for moats and ditches square to the axes with level ground between. */
+    fine?: { x: [number, number][]; z: [number, number][]; coarse?: number };
+  }[];
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];

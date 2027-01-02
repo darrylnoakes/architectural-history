@@ -37,6 +37,11 @@ export function roadWidth(kind: 'main' | 'lane' | 'highway' | 'path', st: Street
   return kind === 'path' ? Math.min(PATH_WIDTH, st.lane) : kind === 'highway' ? highwayWidth(st) : kind === 'main' ? st.main : st.lane;
 }
 
+/** The same for one road, which may have a width of its own. */
+export const carriageway = (r: Pick<Road, 'kind' | 'width'>, st: StreetStyle): number => r.width ?? roadWidth(r.kind, st);
+/** The width of a road's pavement on each side. */
+export const pavementOf = (r: Pick<Road, 'kind' | 'pavement'>, st: StreetStyle): number => (r.kind === 'path' || r.pavement === false ? 0 : st.pavement);
+
 /** The carriageway of a highway: twice a main street and a divider. */
 export function highwayWidth(st: StreetStyle): number {
   return st.main * 2 + 0.4;
