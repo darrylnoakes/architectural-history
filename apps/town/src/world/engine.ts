@@ -6,6 +6,7 @@ import { useApp, type AppState, type Motion } from '../state';
 import { activeTimeline } from '../timeline';
 import { Land } from './land';
 import { Scenery } from './scenery';
+import { NEAR, Skyline } from './skyline';
 import { Street } from './street';
 import { Terrain } from './terrain';
 import { Pace } from './pace';
@@ -34,6 +35,7 @@ export class Engine {
   town!: Town;
   terrain!: Terrain;
   scenery!: Scenery;
+  private skyline!: Skyline;
   readonly street = new Street();
   private townWorld!: Walkable;
   private treeCount: number;
@@ -180,7 +182,11 @@ export class Engine {
     this.cutsKey = '';
     this.terrain = new Terrain(this.land);
     this.town = new Town(region, this.land.height);
-    this.scenery = new Scenery(region, this.land, { treeCount: this.treeCount });
+    const skyline = (this.skyline = new Skyline(this.land.height));
+    this.scenery = new Scenery(region, this.land, { treeCount: this.treeCount, skyline });
+    this.town.onBuilt = (p, { bounds: b }) => {
+      if (!b.isEmpty()) skyline.addRound(p.plot.x, p.plot.z, Math.hypot(Math.max(-b.min.x, b.max.x), Math.max(-b.min.z, b.max.z)), p.base + b.max.y);
+    };
     scene.add(this.terrain.group, this.town.group, this.scenery.group);
 
     const town = this.town;
@@ -645,8 +651,15 @@ export class Engine {
 
     this.nav.update(dt);
 
-    // keep the sun's shadow box centred on what the camera is looking at
+    // the further the camera is from everything, the further out its near plane, and the finer the depth it sees
     const cam = this.stage.camera;
+    const near = s.street ? NEAR : this.skyline.near(cam);
+    if (near < cam.near || near > cam.near * 1.15) {
+      cam.near = near;
+      cam.updateProjectionMatrix();
+    }
+
+    // keep the sun's shadow box centred on what the camera is looking at
     const focus = this.nav.mode === 'orbit' ? this.nav.orbit.target : cam.position;
     this.stage.setShadowCentre(Math.round(focus.x / 16) * 16, Math.round(focus.z / 16) * 16);
 

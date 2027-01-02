@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Builder, P, getMaterials, mulberry32, type Collider, type Cut, type Era, type Region, type TreeKind } from '@ah/kit';
 import type { Land } from './land';
+import type { Skyline } from './skyline';
 
 interface TreeInst {
   x: number;
@@ -54,7 +55,7 @@ export class Scenery {
   constructor(
     region: Region,
     private land: Land,
-    opts: { treeCount: number },
+    private opts: { treeCount: number; skyline: Skyline },
   ) {
     this.makeTrees(region, opts.treeCount);
     this.makeProps();
@@ -136,6 +137,7 @@ export class Scenery {
       const v = 0.82 + rng() * 0.36;
       tintC.setRGB(v * (0.94 + rng() * 0.12), v, v * (0.9 + rng() * 0.1));
       this.meshes[t.kind].setColorAt(t.slot, tintC);
+      this.opts.skyline.addRound(t.x, t.z, t.h * 0.6, t.y + t.h * 1.2);
       this.writeTree(t);
     }
     for (const m of this.meshes) {
@@ -154,6 +156,7 @@ export class Scenery {
   }
 
   private addProp(object: THREE.Object3D, since: number, until = Infinity, spin?: THREE.Object3D[], colliders: Collider[] = [], cuts: Cut[] = []) {
+    this.opts.skyline.add(object);
     object.scale.setScalar(0.0001);
     object.visible = false;
     this.group.add(object);
