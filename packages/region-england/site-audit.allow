@@ -8,17 +8,13 @@ plot/no-street | superstore | * | - | the store stands at the back of its car pa
 plot/no-street | retail-park | * | - | the terrace of shops stands at the back of its car park, which fills the ground between it and Northgate and opens on the road
 
 # ---- the trees and hedges of the country: every tree is a prop here (town/woods.ts)
-furniture/no-street | *-trees-* | | - | trees of the woods, the hedges, the gardens and the river bank, which line no street
+furniture/no-street | *-trees* | | - | trees of the woods, the hedges, the gardens and the river bank, which line no street
 scenery/scenery | hedges-* | hedges-* | 60 | hedges meet at the corners of fields
 scenery/scenery | hedges-* | *-trees-* | 20 | elms and oaks stand in the hedges
 scenery/scenery | *-trees-* | hedges-* | 20 | elms and oaks stand in the hedges
-
-scenery/scenery | gardens-garth-* | gardens-garth-* | 4 | the hedges of two gardens meet at a corner
 
 # ---- water
 scenery/water | reeds | river | 60 | reeds grow in the edge of the water
 scenery/water | oxbow-lilies | river | 20 | lilies lie on the water
 scenery/water | weir* | river | 12 | the weir crosses the river, as weirs do
 scenery/water | jetty-old | river | 16 | the jetties stand out over the water
-bridge/dry | brook-bridge | | - | it crosses the brook, which the audit does not count as the river
-street/water | west-road | river | 40 | the road goes over the brook on the brook-bridge

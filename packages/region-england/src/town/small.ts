@@ -14,6 +14,13 @@ export const frame = (x0: number, y0: number, z0: number, rotY = 0): Fr => {
 };
 export const rng = (seed: number) => mulberry32(seed);
 
+/** The lit glass of a gas lamp and of an electric one: what is painted so shines at night. */
+export const GAS = 0xf2dfa0;
+export const ELECTRIC_LIGHT = 0xfff6e2;
+
+/** The ground a hand's breadth higher where it bends, so that paving laid over it in straight pieces is not pierced by it. */
+export const crown = (lie: (x: number, z: number) => number, r = 0.9) => (x: number, z: number): number => Math.max(lie(x, z), lie(x + r, z), lie(x - r, z), lie(x, z + r), lie(x, z - r));
+
 /** Triangles put together by hand and added as one piece. */
 export class Bag {
   private p: number[] = [];
@@ -31,12 +38,13 @@ export class Bag {
     this.quad(f(x0, y0, z0), f(x0, y0, z1), f(x0, y1, z1), f(x0, y1, z0));
     if (top) this.quad(f(x0, y1, z1), f(x1, y1, z1), f(x1, y1, z0), f(x0, y1, z0));
   }
-  add(b: Builder, color: number): void {
+  /** `ground`: laid on the ground, and not to be darkened as the foot of a building is. */
+  add(b: Builder, color: number, ground = false): void {
     if (!this.p.length) return;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
     g.computeVertexNormals();
-    b.add(g, color, { jitter: false });
+    b.add(g, color, { jitter: false, ...(ground ? { shade: false } : {}), ...(color === GAS || color === ELECTRIC_LIGHT ? { glow: true } : {}) });
   }
 }
 
@@ -55,8 +63,8 @@ export class Layers {
     if (back) this.of(color).quad(f(x1, y0, z), f(x0, y0, z), f(x0, y1, z), f(x1, y1, z));
     else this.of(color).quad(f(x0, y0, z), f(x1, y0, z), f(x1, y1, z), f(x0, y1, z));
   }
-  add(b: Builder): void {
-    for (const [color, t] of this.bags) t.add(b, color);
+  add(b: Builder, ground = false): void {
+    for (const [color, t] of this.bags) t.add(b, color, ground);
   }
 }
 

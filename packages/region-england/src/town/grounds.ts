@@ -5,7 +5,7 @@ import { openSpans } from './taken';
 
 /*
  * The open grounds of the town, each with the age that made it: the churchyard; the cemetery of 1857, when churchyards in
- * towns were being closed by law; the park of the Queen's jubilee in 1887; allotments under the Act of 1892; the cricket
+ * towns were being closed by law; the park of the Queen's jubilee in 1887; allotments under the Acts of 1887 and 1890; the cricket
  * field; the playgrounds and the park and ride. And the beasts, ricks and stones of the fields.
  */
 const ring = (x: number, z: number, w: number, d: number): P2[] => [[x - w / 2, z - d / 2], [x + w / 2, z - d / 2], [x + w / 2, z + d / 2], [x - w / 2, z + d / 2], [x - w / 2, z - d / 2]];

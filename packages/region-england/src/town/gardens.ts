@@ -66,6 +66,15 @@ function screen(L: Layers, g: (x: number, z: number) => number, a: P2, c: P2, h:
   }
 }
 
+/** Does a neighbour's hedge already stand along the right side of a garth? */
+const hedged = (y: Yard): boolean => {
+  const side = (o: Yard, s: 1 | -1, z: number): P2 => { const v = frame(o.x, 0, o.z, o.rotY)((s * o.w) / 2, 0, z); return [v[0], v[2]]; };
+  return list.some((o) => o !== y && o.style === 'garth' && o.from < y.to && o.to > y.from && [0.25, 0.75].some((t) => {
+    const [[x, z], [a, b]] = [side(y, 1, y.d * t), side(o, -1, Math.min(o.d, y.d * t))];
+    return Math.hypot(x - a, z - b) < 2.6;
+  }));
+};
+
 function draw(L: Layers, g: (x: number, z: number) => number, y: Yard): void {
   const r = rng(Math.floor(y.k * 1e6));
   const pick = <T,>(l: readonly T[]): T => l[Math.floor(r() * l.length)];
@@ -75,7 +84,8 @@ function draw(L: Layers, g: (x: number, z: number) => number, y: Yard): void {
   const at = (x: number, z: number) => { const v = f(x, 0, z); return frame(v[0], g(v[0], v[2]), v[2], y.rotY); };
   if (y.style === 'garth') {
     roughHedge(L, g, [p(-a, 1), p(-a, y.d)], r, 1.2);
-    if (r() < 0.5) roughHedge(L, g, [p(-a, y.d), p(a, y.d)], r, 1.3);
+    roughHedge(L, g, [p(-a, y.d), p(a, y.d)], r, 1.3);
+    if (!hedged(y)) roughHedge(L, g, [p(a, y.d), p(a, 1)], r, 1.2);
     for (let z = 2; z < Math.min(y.d - 3, 20); z += 5.6) if (r() < 0.72) bed(L, f, g, -a + 1, a - 1.6, z, z + 4.6, pick(GREEN));
     if (y.d > 12 && r() < 0.7) {
       // a byre, or a house for the pig
@@ -89,6 +99,7 @@ function draw(L: Layers, g: (x: number, z: number) => number, y: Yard): void {
     const brick = tint(P.brickRed, -0.06);
     screen(L, g, p(-a, 0), p(-a, y.d), 1.7, brick, 0.11);
     screen(L, g, p(-a, y.d), p(a, y.d), 1.7, brick, 0.11);
+    screen(L, g, p(a, y.d), p(a, 0), 1.7, brick, 0.11);
     const h = at(a - 1.6, Math.min(y.d - 1.6, 9));
     L.box(brick, h, -1.3, 1.3, -0.5, 2.1, -1.3, 1.3);
     roof(L, h, -1.3, 1.3, 2.1, -1.3, 1.3, 0.9, P.slate, brick, { over: 0.15 });

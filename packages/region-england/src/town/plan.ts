@@ -43,7 +43,7 @@ export const RIVER: WindingRiver = {
   islands: [{ at: [285, 346], length: 46, width: 7, kind: 'eyot' }],
   streams: [
     // the brook from the hills north-west of the town, along the west side of the park
-    { path: [[-640, -330, 1], [-540, -250, 1.1], [-470, -190, 1.2], [-420, -110, 1.3], [-380, -40, 1.5], [-330, 10, 1.6], [-300, 48, 1.8]] },
+    { path: [[-640, -330, 1], [-540, -250, 1.1], [-474, -198, 1.2], [-447, -179, 1.2], [-438.6, -166, 1.2], [-450.4, -139.2, 1.2], [-443, -124, 1.3], [-420, -106, 1.3], [-380, -40, 1.5], [-330, 10, 1.6], [-300, 48, 1.8]] },
     // a bend the river left behind in the meadows
     { path: [[84, 344, 4], [98, 366, 4.8], [126, 374, 5], [150, 360, 4.8], [156, 336, 3.6]], still: true },
   ],
@@ -239,6 +239,9 @@ export function part(pts: P2[], s0: number, s1: number): P2[] {
   }
   return [...out, at(s1)];
 }
+
+/** Where the road west crosses the brook, which was led square under it. */
+export const BROOK_CROSSING: P2 = [-444.5, -152.6];
 
 /** Ground that is kept for what is no plot: [x, z, width, depth, turn, from, until]. */
 export const GROUNDS = {

@@ -253,6 +253,8 @@ function propKind(id: string): Kind {
 
 const things: Thing[] = [];
 site.props.forEach((prop, i) => {
+  // paving that a site lays itself is the surface of its streets and yards, and everything there stands on it
+  if (/^paving-/.test(prop.id)) return;
   const b = new Builder(77 + i);
   try {
     prop.build(b, () => 0);

@@ -89,7 +89,7 @@ export const interwarSemi: BuildingDef = {
       const plan = bowPlan(r, half, 6);
       const proj = r * (1 - Math.cos(half));
       prism(b, plan, 0.7, brick, [bx, 0, zf]);
-      prism(b, plan, g1 + 0.4 - 0.7, frame, [bx, 0.7, zf]);
+      prism(b, plan, g1 - 0.35 - 0.7, frame, [bx, 0.7, zf]);
       prism(b, plan, 0.55, tint(P.tileBrown, -0.05), [bx, g1 - 0.35, zf]); // tile-hung band between the floors
       prism(b, plan, H - g1 - 0.2, frame, [bx, g1 + 0.2, zf]);
       // glazing on each facet

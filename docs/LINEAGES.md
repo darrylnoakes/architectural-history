@@ -48,14 +48,22 @@ World axes: +x east, +z south.
   Street, with the castle and later the town hall on its west side. West Street, East Street and
   the lanes to the priory, the church and the mill curve away to what they lead to. Long garths lie behind the houses, and Row Lane
   (1575) runs behind those on the North Road.
-- **The fields** are open strips until the enclosure (about 1790), then hedged, with elms until the 1970s, when
+- **The middle of the town** has one set of building lines (`centre.ts`), on which the plots stand and between them, from
+  about 1120, a closed row of houses with yards behind (`burgage.ts`): low thatch and gables, then timber, brick refronting, Victorian
+  shops and banks, and later fronts. What the streets are made of goes by age: earth, gravel (1290), cobbles with a kennel (1545), setts and
+  flagged footways (1771), tarmac (1908), lane markings (1946), new paving round an island for the market (1997). `square.ts` has what stands there.
+- **The fields** are small old blocks until about 900, then open strips. The west side is enclosed by agreement in 1664, the rest by an Act in
+  1785 (`fieldChanges` in `eras.ts`), and hedged, with elms until the 1970s, when
   about a third of the hedges go too. Lower Farm (1790) stands out in the new fields.
-- **The river at work.** A weir for the mills; from 1768 a cut with a lock round it, a towpath and a brick quay. Coal comes
+- **The river at work.** A weir for the mills; from 1768 a cut with a lock round it, a towpath and a brick quay with its
+  wharf (`wharf.ts`): a wharfinger's house, warehouses with hoists, a stable, timber and coal. It is a riverside walk from 1987. Coal comes
   by water until about 1950, holiday boats after that.
 - **The turnpike** (from about 1760) leaves a toll house on the North Road, and milestones on all four roads.
 - **The railway (1848)** crosses the valley on a viaduct with the station on it, from the goods yard on the western hill
   to a bank in the east. The plot of the station lays three of its bays. Between it and the river is the railway quarter: terraces
-  along Station Road and Albert Street (1862 to 1901), a pub, a gasworks (1865 to 1962, its holder to 2016). Mill End's
+  along Station Road and Albert Street (1862 to 1901), a pub, a gasworks (1865 to 1962, its holder to 2016;
+  the first, small one stood by the wharf from 1836, with the first gas lamps). Back lanes run behind the terraces (`backs.ts`), with gardens of which
+  some became garages from 1957. Mill End's
   back-to-backs and terraces along East and West Streets are of the same years; so are the cemetery (1857), the
   cricket field, the board school (1874), the park (1887) and the allotments (1893).
 - **Between the wars.** The council's crescent of Haig Avenue (1921 to 1938), council cottages for the slums of Mill Lane,
@@ -67,7 +75,7 @@ World axes: +x east, +z south.
 - **The by-pass (1972)**, a primary route and not a motorway (`bypass.ts`, made with the kit's `roadworks`): a dual
   carriageway with one-metre hard strips and green signs. It passes under a roundabout on two bridges at the North Road, over the road
   east on a bank, under the railway where four arches gave way to steel spans on a pier in the central reserve, and over the
-  river, to a roundabout on London Road.
+  river, to a roundabout on London Road. The reserve is grass, with a steel barrier from 1988.
 - **Since then.** Kestrel, Heron and Wren Closes, units and a distribution centre on Depot Road, a superstore (1985) and a
   retail park (1995) by the junction, Foundry Close on the site of the engineering works, an estate south of the
   railway and a park and ride by the roundabout (both 2003), a cycle bridge (2009), low-energy closes (2012 on).

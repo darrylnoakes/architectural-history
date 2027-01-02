@@ -1,6 +1,6 @@
 import type { Road, Site } from '@ah/kit';
 import { LONDON_ARM, LONDON_FAR, NORTH_ARM, PARK_AND_RIDE_ARM, SOUTH_JUNCTION, VILLAGE_ARM } from './bypass';
-import { STREETS, part, streetLength, type P2 } from './plan';
+import { BROOK_CROSSING, STREETS, part, streetLength, type P2 } from './plan';
 
 /*
  * The streets and roads, with their years.
@@ -19,19 +19,28 @@ const r = (id: string, kind: Road['kind'], pts: P2[], since?: number, until?: nu
 const all = (k: keyof typeof STREETS) => STREETS[k];
 /** Half a lane at its widest: how far one runs on past another to fill the corner. */
 const CORNER = 2.5;
-const far: P2 = [70, -900];
+/** (the roads out run on past the haze) */
+const far: P2[] = [[70, -900], [84, -1600]];
+
+/** How far along West Street and the road beyond it the brook is crossed. */
+const BROOK_AT = ((w: P2[]) => {
+  const i = w.findIndex(([x]) => x < BROOK_CROSSING[0]);
+  return streetLength(w.slice(0, i)) + Math.hypot(BROOK_CROSSING[0] - w[i - 1][0], BROOK_CROSSING[1] - w[i - 1][1]);
+})(STREETS.west);
 
 const laid: Road[] = [
   // ---- the old road
   r('high-street', 'main', [[0, 65], [-2, 48], [0, 24]]),
   r('high-street-old', 'main', [[0, 24], [1, 5]], undefined, 1120),
   r('north-road', 'main', [...STREETS.north.slice(0, 5), NORTH_ARM]),
-  r('north-road-far', 'main', [NORTH_ARM, [54, -380], [63, -440], [69, -560], far], undefined, 1972),
+  r('north-road-far', 'main', [NORTH_ARM, [54, -380], [63, -440], [69, -560], ...far], undefined, 1972),
   r('london-road', 'main', [...STREETS.london.slice(0, 8), LONDON_ARM]),
   r('london-road-far', 'main', [LONDON_ARM, STREETS.london[8], SOUTH_JUNCTION, LONDON_FAR], undefined, 1972),
-  r('london-road-beyond', 'main', [LONDON_FAR, [-96, 800], [-110, 1000]]),
-  r('west-road', 'main', [...all('west'), [-900, -330]]),
-  r('east-road', 'main', [...all('east'), [900, 34]]),
+  r('london-road-beyond', 'main', [LONDON_FAR, [-96, 800], [-110, 1000], [-130, 1600]]),
+  // (the bridge over the brook carries its own roadway)
+  r('west-road', 'main', part(all('west'), 0, BROOK_AT - 11)),
+  r('west-road-hill', 'main', [...part(all('west'), BROOK_AT + 11, streetLength(all('west'))), [-900, -330], [-1550, -560]]),
+  r('east-road', 'main', [...all('east'), [900, 34], [1550, 70]]),
   // ---- the lanes of the old town
   r('church-lane', 'lane', all('church')),
   r('priory-lane', 'lane', all('priory')),
@@ -49,6 +58,8 @@ const laid: Road[] = [
   r('village-lane', 'path', [[66, -500], [140, -515], VILLAGE_ARM, [330, -620], [520, -640]], 1250, 1972),
   r('village-road', 'lane', [VILLAGE_ARM, [330, -620], [520, -640]], 1972),
   // ---- the railway age
+  // (the way from the wharf up to the bridge, which the first stretch of Station Road took over)
+  r('wharf-lane', 'lane', part(all('station'), 140, 250), 1768, 1848),
   r('station-road-east', 'lane', part(all('station'), 140, 250), 1848),
   r('station-road-end', 'lane', part(all('station'), 250, streetLength(all('station'))), 1862),
   r('station-road-town', 'lane', part(all('station'), 68, 140), 1850),
@@ -117,12 +128,12 @@ export const roads: Road[] = laid.map((road) => {
 });
 
 /**
- * The market place: a wedge, in steps because the engine's squares lie square. The ground before the castle and the
- * narrow foot of the wedge were laid out with the Norman market.
+ * The market place, as far as the engine's upright squares can fill its wedge: the paving of `centre.ts` covers them from
+ * the founding of the market on.
  */
 export const SQUARES: Site['squares'] = [
-  { x0: -23, x1: 25, z0: -38, z1: -14 },
+  { x0: -23, x1: 21.6, z0: -38, z1: -14 },
   { x0: -17, x1: 19, z0: -14, z1: 6 },
-  { x0: -27, x1: -17, z0: -14, z1: 6, since: 1120 },
-  { x0: -11, x1: 13, z0: 6, z1: 24, since: 1120 },
+  { x0: -25, x1: -17, z0: -14, z1: 6, since: 1120 },
+  { x0: -7, x1: 7, z0: 6, z1: 22, since: 1120 },
 ];

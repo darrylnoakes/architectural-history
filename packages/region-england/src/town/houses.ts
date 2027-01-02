@@ -2,6 +2,8 @@ import { P, mix, tint, type SiteProp } from '@ah/kit';
 import { STREETS, beside, part, streetLength, type P2 } from './plan';
 import { Layers, frame, hipped, rng, roof, type Fr } from './small';
 import { freeUntil, reserve } from './taken';
+// (the close-built middle takes its ground first)
+import { house as townHouse, sideWall, trades, type Kind as TownKind } from './burgage';
 
 /*
  * The houses between the plots. The plots tell the story of a building type; a town needs its plain neighbours too, so
@@ -168,6 +170,19 @@ function house(L: Layers, f: Fr, kind: Kind, w: number, d: number, k: number): v
   if (kind === 'villa') stackAt(L, f, a - 0.5, -d / 2, 5.4, d * 0.4 + 0.9, br);
 }
 
+/** The fronts of the middle of the town turn up further out too, among plainer neighbours. */
+const MORE: Partial<Record<Kind, TownKind[]>> = { cottage: ['low', 'hall', 'solar', 'stone'], frame: ['jetty', 'twin', 'plaster', 'oriel', 'tall'], brick: ['plain', 'three', 'stucco', 'bow', 'refront'], victorian: ['gothic', 'dutch'] };
+const fancy = (kind: Kind, k: number): [TownKind, number] | undefined => {
+  const l = MORE[kind];
+  const n = (k * 41) % 1;
+  if (!l || n > 0.75) return undefined;
+  const t = l[Math.floor((n / 0.75) * l.length * 0.999)];
+  // (without a shop: those stand in the middle of the town)
+  let own = k;
+  if (kind === 'brick' || kind === 'victorian') while (trades(t, own)) own = (own + 0.137) % 1;
+  return [t, own];
+};
+
 interface Spot {
   x: number;
   z: number;
@@ -237,16 +252,6 @@ export const yards: Spot[] = [];
 // ------------------------------------------------------------------ the town, age by age
 
 const dice = (p: number) => r() < p;
-/** A burgage plot in the middle of the town. */
-const core = (): Life => {
-  const life: Life = [['cottage', 1115, 1210]];
-  if (dice(0.85)) life.push(['frame', 1440, 1610]);
-  if (dice(0.72)) life.push(['brick', 1705, 1815]);
-  const end = r();
-  if (end < 0.38) life.push(['victorian', 1858, 1899]);
-  else if (end < 0.5) life.push(['flat', 1958, 1969]);
-  return life;
-};
 /** Further out: later, poorer, and some of it given up after the Black Death. */
 const edge = (): Life => {
   const life: Life = [['cottage', 1190, 1330]];
@@ -257,7 +262,6 @@ const edge = (): Life => {
 };
 const roman = (): Life => [['roman', 75, 190]];
 const STREET = STREETS;
-const high: P2[] = [[0, 65], [-2, 48], [0, 24]];
 
 // strip houses along the Roman road, gone within two lifetimes of the legions
 line(part(STREET.north, 4, 110), roman, { until: 418, gap: [0.6, 3], yard: false });
@@ -268,17 +272,10 @@ line(part(STREET.west, 20, 110), () => (dice(0.6) ? [['hut', 885, 960]] : []), {
 line(part(STREET.north, 20, 90), () => (dice(0.5) ? [['hut', 890, 970]] : []), { until: 1112, gap: [4, 12], yard: false });
 line(part(STREET.mill, 20, 90), () => (dice(0.6) ? [['hut', 890, 970]] : []), { until: 1112, gap: [4, 12], set: 4.6, yard: false });
 
-line(high, core, {});
-line(STREET.west, core, { s0: 2, s1: 72 });
 line(STREET.west, edge, { s0: 72, s1: 150, gap: [0.5, 8] });
-line(STREET.east, core, { s0: 20, s1: 100 });
 line(STREET.east, edge, { s0: 100, s1: 185, gap: [0.5, 9] });
-line(STREET.north, core, { s0: 2, s1: 66 });
 line(STREET.north, edge, { s0: 66, s1: 150, gap: [1, 10] });
-line(STREET.priory, core, { set: 4.6 });
-line(STREET.mill, core, { s0: 4, s1: 60, set: 4.6 });
 line(STREET.mill, edge, { s0: 60, set: 4.6, gap: [0.5, 9] });
-line(STREET.church, core, { set: 4.6 });
 line(STREET.row, () => (dice(0.5) ? [['brick', 1730, 1830]] : []), { set: 4.6, s0: 24, gap: [1, 9] });
 // over the bridge: a few houses in the Middle Ages, a street of them in the age of the coaches
 line(STREET.london, edge, { s0: 9, s1: 78, gap: [0.3, 4] });
@@ -322,7 +319,12 @@ export const houseProps: SiteProp[] = [...groups.values()].map((g, i) => ({
       const [sx, cx] = [Math.sin(s.rotY), Math.cos(s.rotY)];
       const at: P2 = [s.x - (sx * s.d) / 2, s.z - (cx * s.d) / 2];
       const y = ground(at[0], at[1]);
-      house(L, frame(s.x, y, s.z, s.rotY), s.kind, s.w, s.d, s.k);
+      const f = frame(s.x, y, s.z, s.rotY);
+      const town = fancy(s.kind, s.k);
+      if (town) {
+        townHouse(L, f, town[0], s.w, s.d, town[1]);
+        for (const e of [-1, 1] as const) sideWall(L, f, town[0], e, s.w, s.d, town[1]);
+      } else house(L, f, s.kind, s.w, s.d, s.k);
       b.collider(s.w, s.d, { at: [at[0], 0, at[1]], rotY: s.rotY });
     }
     L.add(b);

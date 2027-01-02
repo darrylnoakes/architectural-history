@@ -35,7 +35,7 @@ for (const r of roads)
     const a = Math.atan2(-(bz - az), bx - ax);
     list.push({ x: (ax + bx) / 2, z: (az + bz) / 2, w: Math.hypot(bx - ax, bz - az) / 2 + HALF[r.kind] * 0.7, d: HALF[r.kind], cos: Math.cos(a), sin: Math.sin(a), from: r.since ?? -Infinity, to: r.until ?? Infinity, road: true });
   }
-for (const q of SQUARES) list.push({ x: (q.x0 + q.x1) / 2, z: (q.z0 + q.z1) / 2, w: (q.x1 - q.x0) / 2 + 1, d: (q.z1 - q.z0) / 2 + 1, cos: 1, sin: 0, from: q.since ?? -Infinity, to: Infinity });
+for (const q of SQUARES) list.push({ x: (q.x0 + q.x1) / 2, z: (q.z0 + q.z1) / 2, w: (q.x1 - q.x0) / 2 + 0.2, d: (q.z1 - q.z0) / 2 + 0.2, cos: 1, sin: 0, from: q.since ?? -Infinity, to: Infinity });
 
 /** Keeps a piece of ground for a prop. */
 export const reserve = (x: number, z: number, w: number, d: number, rotY: number, from = -Infinity, to = Infinity): void => {

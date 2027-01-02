@@ -1,5 +1,6 @@
 import { P, footbridge, jetty, lilyPads, millRace, reedBed, riverBoat, riverField, tint, towpath, waterLevel, weir, type Builder, type SiteProp } from '@ah/kit';
-import { LOCK_CUT, RIVER, WEIR, type P2 } from './plan';
+import { flat } from './centre';
+import { BROOK_CROSSING, LOCK_CUT, RIVER, WEIR, type P2 } from './plan';
 import { Layers, cart, frame, horse } from './small';
 import { openSpans } from './taken';
 
@@ -87,6 +88,90 @@ function wharf(b: Builder, ground: (x: number, z: number) => number): void {
   for (const [x, z, h] of [[55, 88.6, 1.1], [56.5, 88.9, 0.7], [80, 88.7, 1]]) b.box(1.3, h, 1, P.limewash, { at: [x, y, z] });
 }
 
+/** The bridge over the brook, in a frame with z along the road: what carries the road, its sides, and the roadway itself. */
+function brookBridge(b: Builder, ground: (x: number, z: number) => number, kind: 'timber' | 'arch' | 'deck', color: number): void {
+  const [x, z] = BROOK_CROSSING;
+  const [dx, dz] = [-100 / 109.3, -44 / 109.3];
+  const L = new Layers();
+  const at = (u: number, y: number, s: number): [number, number, number] => [x + dx * s + dz * u, y, z + dz * s - dx * u];
+  const lie = (s: number, u: number) => ground(x + dx * s + dz * u, z + dz * s - dx * u);
+  const arch = kind === 'arch';
+  const [half, span, hump] = [5.3, arch ? 2.1 : 2.3, arch ? 0.62 : 0.3];
+  const ENDS = 12;
+  const [low, high] = [-ENDS, ENDS].map((s) => Math.max(...[-5, 0, 5].map((u) => lie(s, u))) + 0.12);
+  // level from side to side on the bridge, and running out into the road at both ends
+  const way = (s: number, u: number): number => {
+    const t = Math.abs(s) / ENDS;
+    const k = Math.min(1, Math.max(0, (1 - t) * 1.9));
+    const top = low + ((high - low) * (s + ENDS)) / (2 * ENDS) + hump * (0.5 + 0.5 * Math.cos(t * Math.PI));
+    return top * k + (lie(s, u) + 0.12) * (1 - k);
+  };
+  const N = 16;
+  for (let i = 0; i < N; i++) {
+    const [s0, s1] = [-ENDS + (2 * ENDS * i) / N, -ENDS + (2 * ENDS * (i + 1)) / N];
+    for (const [a, e, c] of [[-3.5, 3.5, color], [3.5, half, kind === 'timber' ? color : 0x9a968c], [-half, -3.5, kind === 'timber' ? color : 0x9a968c]] as const)
+      flat(L, c, at(e, way(s0, e), s0), at(a, way(s0, a), s0), at(a, way(s1, a), s1), at(e, way(s1, e), s1));
+    const m = at(0, 0, (s0 + s1) / 2);
+    b.deck(2 * half, (2 * ENDS) / N, way((s0 + s1) / 2, 0), { at: m, rotY: Math.atan2(dx, dz) });
+    // the banks that carry it up to the bridge
+    if (Math.min(Math.abs(s0), Math.abs(s1)) > (kind === 'timber' ? 2.9 : 5.9)) for (const e of [-half, half]) {
+      const foot = (s: number): number => e + Math.sign(e) * Math.max(0.3, (way(s, e) - lie(s, e)) * 1.6 + 0.3);
+      flat(L, 0x7f9655, at(e, way(s0, e) - 0.01, s0), at(e, way(s1, e) - 0.01, s1), at(foot(s1), lie(s1, foot(s1)) - 0.05, s1), at(foot(s0), lie(s0, foot(s0)) - 0.05, s0));
+    }
+  }
+  const stone = kind === 'deck' ? P.concrete : P.rubble;
+  const soffit = (s: number, u: number): number => (arch ? way(0, 0) - 1.75 - (u + half) * 0.04 + Math.sqrt(Math.max(0, 1 - (s / span) ** 2)) * 1.3 : way(s, 0) - 0.42);
+  const two = (c: number, p: [number, number, number][]) => { L.of(c).quad(p[0], p[1], p[2], p[3]); L.of(c).quad(p[3], p[2], p[1], p[0]); };
+  const long = kind === 'timber' ? 3.6 : 6.4;
+  const walls = Array.from({ length: 4 }, (_, i) => long + ((span - long) * i) / 4);
+  const steps: number[] = walls.map((s) => -s);
+  for (let i = 0; i <= 10; i++) steps.push(-span + (2 * span * i) / 10);
+  steps.push(...walls.reverse());
+  for (const e of [-1, 1]) {
+    const u = e * half;
+    for (let i = 0; i + 1 < steps.length; i++) {
+      const [s0, s1] = [steps[i], steps[i + 1]];
+      const open = s0 >= -span - 1e-6 && s1 <= span + 1e-6;
+      const foot = (s: number) => (open ? soffit(s, u) : lie(s, u) - 1.9);
+      two(kind === 'timber' && open ? P.oakDark : stone, [at(u, foot(s0), s0), at(u, foot(s1), s1), at(u, way(s1, u), s1), at(u, way(s0, u), s0)]);
+      // the ring of the arch stones
+      if (arch && open) two(P.limestone, [at(u + e * 0.04, foot(s0), s0), at(u + e * 0.04, foot(s1), s1), at(u + e * 0.04, foot(s1) + 0.3, s1 * 1.1), at(u + e * 0.04, foot(s0) + 0.3, s0 * 1.1)]);
+    }
+    // what keeps people from falling off
+    const rail = (s0: number, s1: number, y0: number, y1: number, w: number, c: number) => {
+      for (let i = 0; i < 6; i++) {
+        const [p, q] = [s0 + ((s1 - s0) * i) / 6, s0 + ((s1 - s0) * (i + 1)) / 6];
+        const [i0, i1] = [u - w, u + w];
+        const Y = (s: number, y: number) => way(s, u) + y;
+        two(c, [at(i0, Y(p, y0), p), at(i0, Y(q, y0), q), at(i0, Y(q, y1), q), at(i0, Y(p, y1), p)]);
+        two(c, [at(i1, Y(p, y0), p), at(i1, Y(q, y0), q), at(i1, Y(q, y1), q), at(i1, Y(p, y1), p)]);
+        flat(L, c, at(i1, Y(p, y1), p), at(i0, Y(p, y1), p), at(i0, Y(q, y1), q), at(i1, Y(q, y1), q));
+        if (!i) two(c, [at(i0, Y(p, y0), p), at(i1, Y(p, y0), p), at(i1, Y(p, y1), p), at(i0, Y(p, y1), p)]);
+        if (i === 5) two(c, [at(i0, Y(q, y0), q), at(i1, Y(q, y0), q), at(i1, Y(q, y1), q), at(i0, Y(q, y1), q)]);
+      }
+    };
+    if (arch) {
+      rail(-long, long, 0, 0.85, 0.2, P.rubble);
+      rail(-long - 0.06, long + 0.06, 0.85, 0.99, 0.28, P.limestone);
+    } else {
+      const c = kind === 'timber' ? P.oak : P.steel;
+      const posts = kind === 'timber' ? 4 : 7;
+      for (let i = 0; i <= posts; i++) {
+        const s = -long + 0.1 + ((2 * long - 0.2) * i) / posts;
+        const p = at(u, way(s, u), s);
+        L.box(c, frame(p[0], p[1], p[2], Math.atan2(dx, dz)), -0.07, 0.07, -0.1, 1.05, -0.07, 0.07);
+      }
+      for (const y of kind === 'timber' ? [0.9] : [0.35, 0.68, 1]) rail(-long, long, y, y + 0.1, 0.05, c);
+      if (kind === 'deck') rail(-long, long, -0.05, 0.16, 0.24, P.concreteWhite);
+    }
+  }
+  // the barrel, or the underside of the deck, and the footings the water runs between
+  for (let i = 4; i + 5 < steps.length; i++) two(arch ? tint(P.rubble, -0.08) : kind === 'timber' ? P.oakDark : P.concrete, [at(-half, soffit(steps[i], -half), steps[i]), at(half, soffit(steps[i], half), steps[i]), at(half, soffit(steps[i + 1], half), steps[i + 1]), at(-half, soffit(steps[i + 1], -half), steps[i + 1])]);
+  for (const s of [-long, long]) for (const e of [-1, 1]) two(stone, [at(e * half, lie(s, e * half) - 1.9, s), at(e * (half - 1.4), lie(s, e * half) - 1.9, s), at(e * (half - 1.4), way(s, e * half) - 0.02, s), at(e * half, way(s, e * half) - 0.02, s)]);
+  for (const s of [-span, span]) two(tint(stone, -0.05), [at(-half, lie(s, -half) - 1.9, s), at(half, lie(s, half) - 1.9, s), at(half, soffit(s, half), s), at(-half, soffit(s, -half), s)]);
+  L.add(b);
+}
+
 export const waterProps: SiteProp[] = [
   // a weir of piles and planks for the mill of Domesday Book, later one of stone
   { id: 'weir', since: 1060, until: 1768, build: (b) => weir(b, RIVER, WEIR, { style: 'timber' }) },
@@ -157,45 +242,11 @@ export const waterProps: SiteProp[] = [
       reedBed(b, [[120, 378], [142, 371], [155, 356]], { w: 1.4, h: 2, level: waterLevel(RIVER, 140, 366), seed: 22, density: 1.1 });
     },
   },
-  {
-    // the road west over the brook: a culvert with a parapet each side
-    id: 'brook-bridge',
-    since: 60,
-    build(b, ground) {
-      const [x, z] = [-444.5, -152.6];
-      const yaw = Math.atan2(-100, -44);
-      const y = (ground(x - 10, z - 4.4) + ground(x + 10, z + 4.4)) / 2;
-      b.group({ at: [x, y, z], rotY: yaw }, () => {
-        for (const s of [-1, 1]) {
-          b.box(0.4, 1.9, 9, P.rubble, { at: [s * 5.3, -1.1, 0] });
-          b.box(0.55, 0.14, 9.2, P.limestone, { at: [s * 5.3, 0.8, 0] });
-          b.panel(2.4, 1, P.black, { at: [s * 5.5, -1.1, 0], facing: s > 0 ? '+x' : '-x', shape: 'round', depth: 0.05 });
-        }
-      });
-    },
-  },
-  ...([['brook-bridge-gravel', 60, 1925, 0x8d887c], ['brook-bridge-tar', 1925, undefined, 0x3a3d45]] as const).map(([id, since, until, color]): SiteProp => ({
-    id,
-    since,
-    ...(until ? { until } : {}),
-    build(b, ground) {
-      // (the roadway over it, which the ground under the street cannot carry)
-      const [x, z] = [-444.5, -152.6];
-      const [dx, dz] = [-100 / 109.3, -44 / 109.3];
-      // it meets the road at its ends, and between the parapets it lies as high as the higher of them
-      const on = (s: number, u: number) => ground(x + dx * s + dz * u, z + dz * s - dx * u) + 0.12;
-      const [low, high] = [Math.max(...[-5, 0, 5].map((u) => on(-11, u))), Math.max(...[-5, 0, 5].map((u) => on(11, u)))];
-      const L = new Layers();
-      const f = frame(x, 0, z, Math.atan2(-100, -44));
-      const mid = (s: number) => low + ((high - low) * (s + 11)) / 22;
-      for (const [s0, s1, edge] of [[-11, -5, -1], [-5, 5, 0], [5, 11, 1]] as const)
-        for (const [a, e, c, drop] of [[-3.5, 3.5, color, 0], [3.5, 5.3, 0x9a968c, 0.03], [-5.3, -3.5, 0x9a968c, 0.03]] as const) {
-          const y = (s: number, u: number) => (edge && s === edge * 11 ? on(s, u) : mid(s)) - drop;
-          L.of(c).quad(f(a, y(s1, a), s1), f(e, y(s1, e), s1), f(e, y(s0, e), s0), f(a, y(s0, a), s0));
-        }
-      L.add(b);
-    },
-  })),
+  // the road west over the brook: beams on stone footings, then an arch with a hump, then a concrete deck for the motor traffic
+  { id: 'brook-bridge-timber', until: 1296, build: (b, ground) => brookBridge(b, ground, 'timber', 0x8d8268) },
+  { id: 'brook-bridge', since: 1296, until: 1925, build: (b, ground) => brookBridge(b, ground, 'arch', 0x8d887c) },
+  { id: 'brook-bridge-tarred', since: 1925, until: 1961, build: (b, ground) => brookBridge(b, ground, 'arch', 0x3a3d45) },
+  { id: 'brook-bridge-deck', since: 1961, build: (b, ground) => brookBridge(b, ground, 'deck', 0x3a3d45) },
   // over the river to the works units, for people on foot and on bicycles
   { id: 'cycle-bridge', since: 2009, build: (b, ground) => footbridge(b, ground, 'modern', [186, 194.6], [212.5, 192.5], { w: 3.2 }) },
   // the iron bridge of the park's keepers, by the weir

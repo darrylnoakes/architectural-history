@@ -1,8 +1,8 @@
-import { P, busStop, carPark, type SiteProp } from '@ah/kit';
+import { P, busStop, carPark, type Builder, type SiteProp } from '@ah/kit';
 import { bypass } from './bypass';
-import { STREETS, beside, part, streetLength, type P2 } from './plan';
+import { E, N, S, STREETS, W, beside, part, streetLength, type P2 } from './plan';
 import { onCarriageway, onPlot } from './taken';
-import { Layers, cart, frame, horse, lowCar, rng, stall } from './small';
+import { ELECTRIC_LIGHT, GAS, Layers, cart, frame, horse, lowCar, rng, stall } from './small';
 
 /*
  * What stands in the streets: lamps, carts and cars, the market's stalls, and the things the turnpike, the Post Office and two
@@ -12,13 +12,15 @@ const T = STREETS;
 type Spot = { x: number; z: number; rotY: number };
 const r = rng(55);
 
+/** The gas company's first works and its lamps came together. */
+const GASWORKS = 1836;
 /** The streets with their lamps and cars: when they were first lit, and how far along. Main roads are wider. */
 const LIT: { pts: P2[]; since: number; main?: true; s0?: number; s1?: number; busy?: number }[] = [
-  { pts: [[0, 65], [-2, 48], [0, 24]], since: 1825, main: true, busy: 0.7 },
-  { pts: T.west, since: 1825, main: true, s0: 8, s1: 90, busy: 0.7 },
-  { pts: T.north, since: 1825, main: true, s0: 8, s1: 100, busy: 0.7 },
-  { pts: T.east, since: 1825, main: true, s0: 16, s1: 110, busy: 0.7 },
-  { pts: T.london, since: 1836, main: true, s0: 8, s1: 110, busy: 0.6 },
+  { pts: [[0, 65], [-2, 48], [0, 24]], since: GASWORKS, main: true, busy: 0.7 },
+  { pts: T.west, since: GASWORKS, main: true, s0: 8, s1: 90, busy: 0.7 },
+  { pts: T.north, since: GASWORKS, main: true, s0: 8, s1: 100, busy: 0.7 },
+  { pts: T.east, since: GASWORKS, main: true, s0: 16, s1: 110, busy: 0.7 },
+  { pts: T.london, since: 1838, main: true, s0: 8, s1: 110, busy: 0.6 },
   { pts: T.mill, since: 1852, s0: 6, busy: 0.4 },
   { pts: T.millEnd, since: 1868, busy: 0.4 },
   { pts: part(T.station, 68, 250), since: 1866, busy: 0.6 },
@@ -65,11 +67,15 @@ const lampProp = (id: string, since: number, until: number | undefined, spots: S
       if (electric) {
         L.box(0x8f979b, f, -0.07, 0.07, 0, 6.4, -0.07, 0.07, false);
         L.box(0x8f979b, f, -0.05, 0.05, 6.3, 6.4, 0, 1.5);
-        L.box(P.white, f, -0.12, 0.12, 6.2, 6.34, 0.9, 1.6);
+        L.box(P.castIron, f, -0.12, 0.12, 6.3, 6.4, 0.85, 1.65);
+        L.box(ELECTRIC_LIGHT, f, -0.1, 0.1, 6.18, 6.3, 0.9, 1.6);
+        const q = f(0, 0, 1.9);
+        b.light([q[0], ground(q[0], q[2]) + 0.1, q[2]], 9.5, 0xffe0b0);
       } else {
         L.box(P.castIron, f, -0.09, 0.09, 0, 2.9, -0.09, 0.09, false);
         L.box(P.castIron, f, -0.35, 0.35, 2.55, 2.62, -0.03, 0.03);
-        L.box(0xf2dfa0, f, -0.17, 0.17, 2.9, 3.4, -0.17, 0.17, false);
+        b.light([s.x, ground(s.x, s.z) + 0.1, s.z], 5.5, 0xffb867);
+        L.box(GAS, f, -0.17, 0.17, 2.9, 3.4, -0.17, 0.17, false);
         L.box(P.castIron, f, -0.22, 0.22, 3.4, 3.5, -0.22, 0.22);
       }
     }
@@ -98,6 +104,13 @@ LIT.forEach((l) => {
     side = -side;
   }
 });
+
+// (the market place has its lamps along the kerb)
+const KERBSIDE: [number, number, number][] = [[-22.9, -22, E], [-22.9, -6, E], [-12, 6.4, N], [-5.6, 20, E], [6.2, 22, W], [17.2, 0.5, W], [20, -16, W], [22.8, -33, W], [-15, -36.3, S], [2, -36.3, S]];
+for (const [x, z, rotY] of KERBSIDE) {
+  gas.get(GASWORKS)!.push({ x, z, rotY });
+  electric.get(ELECTRIC)!.push({ x, z, rotY });
+}
 
 // ------------------------------------------------------------------ cars, parked and driving on the left
 
@@ -165,7 +178,7 @@ const cartProp = (id: string, since: number, until: number, list: number[], wago
 
 /** Where stalls stand: rows in the wedge of the market, clear of the market house and the ways through. */
 const STALLS: [number, number, number][] = [];
-for (const [z, x0, x1] of [[-7, -12, 14], [-1.5, -12, 14], [11, -7, -4], [16, -7, -4]] as const) for (let x = x0; x <= x1; x += 3.7) STALLS.push([x, z, z === -7 || z === 11 ? 0 : Math.PI]);
+for (const [z, x0, x1] of [[-7, -12, 6], [-1.5, -9.4, 6], [3.4, -4, 2]] as const) for (let x = x0; x <= x1; x += 3.7) STALLS.push([x, z, z === -7 ? 0 : Math.PI]);
 const stallProp = (id: string, since: number, until: number | undefined, cloths: number[], share: number): SiteProp => ({
   id,
   since,
@@ -185,7 +198,17 @@ const at = (pts: P2[], s: number, off: number) => beside(pts, s, off);
 const TOLL = at(T.north, 176, 7.4);
 const milestone: Spot[] = [at(T.north, 352, 5), at(T.west, 404, 5), at(T.east, 372, -5.4), at(T.london, 318, 5)];
 
+const pillarBox = (p: Builder, ground: (x: number, z: number) => number, paint: number): void => {
+  p.group({ at: [7, ground(7, 17.6) + 0.2, 17.6] }, () => {
+    p.cyl(0.25, 1.35, paint, { segs: 10 });
+    p.cyl(0.29, 0.14, paint, { at: [0, 1.35, 0], rTop: 0.12, segs: 10 });
+    p.cyl(0.27, 0.16, 0x1b1b1d, { segs: 10 });
+  });
+};
+
 export const streetProps: SiteProp[] = [
+  // before the town made its own gas the paving commissioners hung out a few oil lamps
+  lampProp('oil-lamps', 1786, GASWORKS, gas.get(GASWORKS)!.filter((_, i) => i % 2 === 0), false),
   ...[...gas].map(([y, s]) => lampProp(`gas-lamps-${y}`, y, ELECTRIC, s, false)),
   ...[...electric].map(([y, s]) => lampProp(`street-lights-${y}`, y, undefined, s, true)),
   ...carProps,
@@ -247,7 +270,8 @@ export const streetProps: SiteProp[] = [
     id: 'war-memorial',
     since: 1920,
     build(b, ground) {
-      b.group({ at: [-22, ground(-22, -1), -1] }, () => {
+      b.group({ at: [-21.4, ground(-21.4, 5) + 0.1, 5] }, () => {
+        b.cyl(3, 0.22, 0xbdb8ac, { at: [0, -0.1, 0], segs: 16 });
         b.cyl(1.9, 0.5, P.portland, { at: [0, -0.1, 0], segs: 8 });
         b.cyl(1.4, 0.3, P.portland, { at: [0, 0.4, 0], segs: 8 });
         b.box(0.9, 1.3, 0.9, P.portland, { at: [0, 0.7, 0] });
@@ -261,26 +285,27 @@ export const streetProps: SiteProp[] = [
     id: 'telephone-kiosk',
     since: 1936,
     build(k, ground) {
-      k.group({ at: [10.4, ground(10.4, 20), 20], rotY: -Math.PI / 2 }, () => {
+      k.group({ at: [6.9, ground(6.9, 20) + 0.2, 20], rotY: -Math.PI / 2 }, () => {
         k.box(0.92, 2.3, 0.92, P.postRed);
         k.dome(0.52, P.postRed, { at: [0, 2.3, 0], squash: 0.45, segs: 8 });
         for (const f of ['+z', '-z', '+x', '-x'] as const) {
           const v: [number, number, number] = f === '+z' ? [0, 0.35, 0.46] : f === '-z' ? [0, 0.35, -0.46] : f === '+x' ? [0.46, 0.35, 0] : [-0.46, 0.35, 0];
-          k.window(0.7, 1.6, { at: v, facing: f, frame: P.postRed, bars: [3, 6], border: 0.07 });
+          k.window(0.7, 1.6, { at: v, facing: f, frame: P.postRed, bars: [3, 8], border: 0.07 });
         }
       });
     },
   },
   {
-    id: 'pillar-box',
+    // green when the pattern was first made standard; red was ordered in 1874, and the repainting took about ten years
+    id: 'pillar-box-green',
     since: 1859,
-    build(p, ground) {
-      p.group({ at: [10.4, ground(10.4, 17.5), 17.5] }, () => {
-        p.cyl(0.25, 1.35, P.postRed, { segs: 10 });
-        p.cyl(0.29, 0.14, P.postRed, { at: [0, 1.35, 0], rTop: 0.12, segs: 10 });
-        p.cyl(0.27, 0.16, 0x1b1b1d, { segs: 10 });
-      });
-    },
+    until: 1878,
+    build: (p, ground) => pillarBox(p, ground, 0x2f4d36),
+  },
+  {
+    id: 'pillar-box',
+    since: 1878,
+    build: (p, ground) => pillarBox(p, ground, P.postRed),
   },
   ...([['bus-stops', 1931, 1972, 'timber'], ['bus-stops-later', 1972, 1998, 'concrete'], ['bus-stops-modern', 1998, undefined, 'glass']] as const).map(([id, since, until, style]): SiteProp => ({
     id,

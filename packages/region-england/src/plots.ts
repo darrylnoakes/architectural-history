@@ -1,5 +1,6 @@
 import { riverField, type Lineage, type Plot } from '@ah/kit';
 import { CAR_PARK_AT, E, N, RIVER, RIVER_HALF, S, STREETS, VIADUCT, W, beside } from './town/plan';
+import { FRONTS, onLine } from './town/centre';
 import home from './lineages/home';
 import cottage from './lineages/cottage';
 import merchant from './lineages/merchant';
@@ -48,6 +49,9 @@ const LATER = ['low-rise-estate', 'housing-association-homes'];
  *
  * The plain houses between the plots are props: see `town/houses.ts`.
  */
+/** A plot on a building line of the middle of the town (`town/centre.ts`): `s` metres along it, its middle `back` metres in. */
+const front = (id: string, s: number, back: number) => onLine(FRONTS.find((f) => f.id === id)!.line, s, back);
+
 export const plots: Plot[] = [
   // --- one of each civic plot
   // (the superstore and the retail park were built at the edge of town, never on the square)
@@ -69,25 +73,25 @@ export const plots: Plot[] = [
   { id: 'factory', lineage: 'factory', x: 157.5, z: 178, rotY: W, seed: 25, hero: true, keep: 'engineering-works', until: 1997 },
 
   // --- the big house, and later villas
-  { id: 'merchant-1', lineage: 'merchant', x: 37.6, z: -23, rotY: W, seed: 21, hero: true },
-  { id: 'merchant-2', lineage: 'merchant', x: 41.6, z: 23.3, rotY: N, seed: 22, since: 1150, lag: 0.35, keep: 'queen-anne-house' },
+  { id: 'merchant-1', lineage: 'merchant', ...front('market-east', 10.4, 12), seed: 21, hero: true },
+  { id: 'merchant-2', lineage: 'merchant', ...beside(STREETS.east, 23.6, -18), seed: 22, since: 1150, lag: 0.35, keep: 'queen-anne-house' },
   { id: 'merchant-3', lineage: 'merchant', x: 48, z: 117, rotY: N, seed: 23, since: 1865, lag: 0.2, keep: 'victorian-villa' },
 
   // --- the family home, repeated along the streets
   // (the hero plot keeps its interwar semi: a sound one was rarely pulled down for a newer house)
-  { id: 'home-1', lineage: 'home', x: -16, z: 25.2, rotY: E, seed: 31, hero: true, keep: 'interwar-semi' },
-  { id: 'home-2', lineage: 'home', x: -15.5, z: 51.5, rotY: E, seed: 32, lag: 0.3, keep: 'georgian-townhouse' },
-  { id: 'home-3', lineage: 'home', x: 22.1, z: 27, rotY: W, seed: 33, lag: 0.2, keep: 'victorian-terrace' },
-  { id: 'home-4', lineage: 'home', x: 14.5, z: 58, rotY: W, seed: 34, since: 80, lag: 0.45, keep: 'tudor-jettied-house' },
-  { id: 'home-5', lineage: 'home', x: 28.6, z: -5.7, rotY: W, seed: 35, lag: 0.15, keep: 'georgian-townhouse' },
-  { id: 'home-6', lineage: 'home', ...beside(STREETS.east, 49.8, 14.6), seed: 36, lag: 0.35, keep: 'wealden-hall-house' },
-  { id: 'home-7', lineage: 'home', x: -40, z: 23.1, rotY: S, seed: 37, since: 80, lag: 0.25, keep: 'victorian-terrace' },
-  { id: 'home-8', lineage: 'home', ...beside(STREETS.east, 54.5, -14.6), seed: 38, since: 1080, lag: 0.5, keep: 'interwar-semi' },
+  { id: 'home-1', lineage: 'home', x: -40, z: 23.1, rotY: S, seed: 31, hero: true, keep: 'interwar-semi' },
+  { id: 'home-2', lineage: 'home', x: -13.4, z: 51.5, rotY: E, seed: 32, lag: 0.3, keep: 'georgian-townhouse' },
+  { id: 'home-3', lineage: 'home', ...front('market-south', 19, 5.5), seed: 33, lag: 0.2, keep: 'tudor-jettied-house' },
+  { id: 'home-4', lineage: 'home', x: 10.3, z: 57.4, rotY: W, seed: 34, since: 80, lag: 0.45, keep: 'tudor-jettied-house' },
+  { id: 'home-5', lineage: 'home', ...front('market-east', 31.6, 5.5), seed: 35, lag: 0.15, keep: 'georgian-townhouse' },
+  { id: 'home-6', lineage: 'home', ...beside(STREETS.east, 49.8, 11.4), seed: 36, lag: 0.35, keep: 'wealden-hall-house' },
+  { id: 'home-7', lineage: 'home', x: -57, z: 23.1, rotY: S, seed: 37, since: 80, lag: 0.25, keep: 'victorian-terrace' },
+  { id: 'home-8', lineage: 'home', ...beside(STREETS.east, 54.5, -11.4), seed: 38, since: 1080, lag: 0.5, keep: 'georgian-townhouse' },
   // (home-9 and the Row beyond it stand side by side from the inn to the corner of Row Lane)
-  { id: 'home-9', lineage: 'home', ...beside(STREETS.north, 34, 14.6), seed: 39, since: 80, lag: 0.1, keep: 'tudor-jettied-house' },
+  { id: 'home-9', lineage: 'home', ...beside(STREETS.north, 34, 11.4), seed: 39, since: 80, lag: 0.1, keep: 'tudor-jettied-house' },
   // (home-10 stands on the north corner of Church Lane, and home-11 next to it)
-  { id: 'home-10', lineage: 'home', ...beside(STREETS.north, 27, -14.6), seed: 40, since: 1250, lag: 0.4, keep: 'georgian-townhouse' },
-  { id: 'home-11', lineage: 'home', ...beside(STREETS.north, 42, -14.6), seed: 41, since: 1560, lag: 0.2, keep: 'victorian-terrace' },
+  { id: 'home-10', lineage: 'home', ...beside(STREETS.north, 27, -11.4), seed: 40, since: 1250, lag: 0.4, keep: 'georgian-townhouse' },
+  { id: 'home-11', lineage: 'home', ...beside(STREETS.north, 42, -11.4), seed: 41, since: 1560, lag: 0.2, keep: 'georgian-townhouse' },
   // south of the river: a suburb that grows from the eighteenth century
   { id: 'home-12', lineage: 'home', ...beside(STREETS.london, 19.5, -14.6), seed: 42, since: 1720, lag: 0.3, keep: 'victorian-terrace' },
   { id: 'home-13', lineage: 'home', ...beside(STREETS.london, 19.5, 14.6), seed: 43, since: 1860, lag: 0.1, keep: 'interwar-semi' },

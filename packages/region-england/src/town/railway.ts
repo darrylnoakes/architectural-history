@@ -1,5 +1,6 @@
 import { P, mix, tint, type Builder, type SiteProp } from '@ah/kit';
 import { BRIDGE_BAYS, GOODS, RAIL_EAST, RAIL_WEST, VIADUCT, type P2 } from './plan';
+import { FIRST_GAS } from './wharfland';
 import { Layers, frame, roof, type Fr } from './small';
 
 /*
@@ -84,7 +85,7 @@ function engine(b: Builder, L: Layers, f: Fr, x: number, green: number, tall: bo
   wheels(L, f, [x + 3.2, x - 5, x - 7.6]);
   wheels(L, f, [x + 1.2, x - 1.1], 0.8);
 }
-type Train = 'first' | 'steam' | 'blue' | 'modern';
+type Train = 'first' | 'steam' | 'green' | 'blue' | 'modern';
 function train(b: Builder, kind: Train, x: number): void {
   const L = new Layers();
   const f = frame(x, RAIL, Z);
@@ -95,8 +96,8 @@ function train(b: Builder, kind: Train, x: number): void {
     engine(b, L, f, 0, 0x2f5a3c, false);
     for (let i = 0; i < 4; i++) carriage(L, f, -18.6 - i * 18, 17.2, 0x6e3a2a, i % 2 ? 0x6e3a2a : P.cream, P.slate);
   } else {
-    const [body, top, band] = kind === 'blue' ? [0x2b5f78, 0x2b5f78, P.cream] : [0x24304a, 0xe4e6e8, 0xc8442f];
-    for (let i = 0; i < 3; i++) carriage(L, f, -i * 20.6, 20, body, top, kind === 'blue' ? P.slate : 0x9aa0a6, band);
+    const [body, top, band] = kind === 'green' ? [0x2f5138, 0x2f5138, P.cream] : kind === 'blue' ? [0x2b5f78, 0x2b5f78, P.cream] : [0x24304a, 0xe4e6e8, 0xc8442f];
+    for (let i = 0; i < 3; i++) carriage(L, f, -i * 20.6, 20, body, top, kind === 'modern' ? 0x9aa0a6 : P.slate, band);
     for (const [u, s] of [[10, 1], [-51.2, -1]] as const) {
       L.box(0xe7b93a, f, u - 0.03, u + 0.03, 1.1, 2, -1.25, 1.25);
       L.box(P.windowDark, f, u - 0.04, u + 0.04 * s + 0.02, 2.1, 2.9, -1.1, 1.1);
@@ -231,7 +232,9 @@ export const railwayProps: SiteProp[] = [
   { id: 'signal-box', since: 1872, until: 1984, solid: true, build: signalBox },
   { id: 'train-1848', since: 1848, until: 1882, build: (b) => train(b, 'first', -60) },
   { id: 'train-steam', since: 1882, until: 1963, build: (b) => train(b, 'steam', -60) },
-  { id: 'train-blue', since: 1963, until: 1990, build: (b) => train(b, 'blue', -70) },
+  // the diesel units came in green with a yellow panel; Rail Blue was brought in from the middle of the 1960s
+  { id: 'train-green', since: 1963, until: 1967, build: (b) => train(b, 'green', -70) },
+  { id: 'train-blue', since: 1967, until: 1990, build: (b) => train(b, 'blue', -70) },
   { id: 'train-modern', since: 1990, build: (b) => train(b, 'modern', -70) },
   {
     // the poles of the telegraph, which went when the wires were put in the ground
@@ -249,10 +252,37 @@ export const railwayProps: SiteProp[] = [
       L.add(b);
     },
   },
+  { id: 'gasworks-first', since: 1836, until: 1867, solid: true, build: firstGas },
   { id: 'gasworks', since: 1865, until: 1962, solid: true, build: retorts },
   // the frames of the old holders came down across the country in the 2010s
   { id: 'gasholder', since: 1865, until: 2016, solid: true, build: gasholder },
 ];
+
+/** The company's first works, by the wharf where its coal was landed: one retort house and one small holder. */
+function firstGas(b: Builder, ground: (x: number, z: number) => number): void {
+  const L = new Layers();
+  const [x, z] = FIRST_GAS;
+  const f = frame(x, ground(x, z), z, Math.PI);
+  L.box(P.brickRed, f, -5.6, 1.6, -0.6, 3.8, -5, 1);
+  roof(L, f, -5.6, 1.6, 3.8, -5, 1, 1.9, P.slate, P.brickRed, { over: 0.2 });
+  L.box(P.slate, f, -3.4, -0.6, 5.5, 6.3, -2.5, -1.5);
+  for (const u of [-4.2, -2, 0.2]) L.face(P.timberBlack, f, u - 0.7, u + 0.7, 0, 2.5, 1.04);
+  L.box(P.brickRed, f, -4.9, -3.7, 0, 12.5, -6.3, -5.1);
+  L.box(P.brickBuff, f, -5, -3.6, 11.7, 12.1, -6.4, -5);
+  L.add(b);
+  const q = f(4.6, 0, -2.6);
+  b.cyl(3.1, 0.5, P.brickRed, { at: [q[0], q[1] - 0.1, q[2]], segs: 14 });
+  b.cyl(2.85, 3.2, 0x6b7378, { at: [q[0], q[1] + 0.4, q[2]], segs: 14 });
+  b.cyl(2.85, 0.5, P.iron, { at: [q[0], q[1] + 3.6, q[2]], segs: 14, rTop: 0.5 });
+  for (let i = 0; i < 4; i++) {
+    const t = i * 1.5708 + 0.5;
+    b.box(0.22, 5, 0.22, P.castIron, { at: [q[0] + Math.cos(t) * 3.2, q[1], q[2] + Math.sin(t) * 3.2] });
+  }
+  const c = f(-2, 0, -2);
+  b.collider(7.2, 6, { at: [c[0], 0, c[2]] });
+  b.collider(5.6, 5.6, { at: [q[0], 0, q[2]] });
+}
+
 
 /** One column-guided holder, its bell rising and falling inside the frame. */
 function gasholder(b: Builder, ground: (x: number, z: number) => number): void {

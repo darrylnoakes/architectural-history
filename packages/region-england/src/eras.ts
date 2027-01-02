@@ -1,5 +1,8 @@
 import { P, type Era } from '@ah/kit';
 
+/** Closes with hedges, as enclosure laid them out. */
+const CLOSES: [number, number] = [78, 62];
+
 export const eras: Era[] = [
   {
     id: 'iron-age',
@@ -44,7 +47,12 @@ export const eras: Era[] = [
     traits: ['Timber halls with steep roofs', 'Sunken-floored huts', 'Tall narrow stone churches', 'Tiny round or triangular-headed windows'],
     materials: ['Oak planks and posts', 'Thatch and shingles', 'Reused Roman stone and brick'],
     color: 0x7f6a4a,
-    env: { streets: 'mud', treeCover: 0.8, ground: P.earth, fields: P.meadow, extent: 85, fieldSize: [13, 120] },
+    env: {
+      streets: 'mud', treeCover: 0.8, ground: P.earth, fields: P.meadow, extent: 85,
+      // small old fields, many still on Roman lines; the open fields and their strips were laid out between about 850 and 1150
+      fieldSize: [34, 30],
+      fieldChanges: [{ from: 900, fieldSize: [13, 120] }],
+    },
   },
   {
     id: 'norman',
@@ -104,7 +112,12 @@ export const eras: Era[] = [
     traits: ['Strict symmetry', 'Sash windows', 'Columns, pediments and cornices', 'Terraces and squares', 'Hidden, low-pitched roofs'],
     materials: ['Red and yellow brick', 'Portland and Bath stone', 'Welsh slate', 'Stucco', 'Cast iron'],
     color: 0xc0714a,
-    env: { streets: 'cobble', treeCover: 0.32, ground: P.gravel, fields: P.meadow, extent: 140 },
+    env: {
+      streets: 'cobble', treeCover: 0.32, ground: P.gravel, fields: P.meadow, extent: 140,
+      // the strips of the open fields, until the west side was enclosed by agreement and then the rest by an Act (see `woods.ts`)
+      fieldSize: [22, 120],
+      fieldChanges: [{ from: 1664, fieldPart: { within: [-1000, -1000, -20, 1000], fieldSize: CLOSES } }, { from: 1785, fieldSize: CLOSES }],
+    },
   },
   {
     id: 'victorian',
