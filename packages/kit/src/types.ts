@@ -145,6 +145,8 @@ export interface Era {
   /** Hints for the landscape renderer. */
   env: {
     streets: StreetSurface;
+    /** Colour of the line painted down the middle of the streets, if not white. */
+    streetLine?: number;
     /** 0 = open farmland, 1 = wildwood. */
     treeCover: number;
     /** Ground colour inside the settlement. */
@@ -175,6 +177,10 @@ export interface Era {
     farmed?: number;
     /** How the fields are laid out and what parts one from the next. */
     fieldStyle?: FieldStyle;
+    /** Farmland inside a box [x0, z0, x1, z1] that is laid out otherwise than the rest: land enclosed before its neighbours. */
+    fieldPart?: { within: [number, number, number, number]; fieldSize?: [number, number]; fieldStyle?: FieldStyle };
+    /** Changes to the fields within the era, each from its own year on and in order: open fields laid out, or enclosed. */
+    fieldChanges?: ({ from: number } & Pick<Era['env'], 'fieldSize' | 'fieldTones' | 'fieldStyle' | 'fieldPart'>)[];
     /**
      * The ground between the buildings: the plots behind and beside them, trodden yards, verges and
      * the paths to the doors, painted from where the plots and the roads are. See `GroundStyle`.
@@ -434,8 +440,12 @@ export interface Site {
   /**
    * How fertile the ground is at a point, 0..1 (1 everywhere if not given). Where it is 0 nothing is
    * farmed in any era and the open ground is `barren` instead of grass: the desert beside the Nile.
+   * `year` is the middle of the era being painted (not given when a question is about all ages), for
+   * land that is taken out of the plough, such as the ground inside a motorway junction.
    */
-  fertile?(x: number, z: number): number;
+  fertile?(x: number, z: number, year?: number): number;
+  /** The floor of woods the site plants itself: its color, and how much of it shows at a point (0..1) in the middle of an era. Nothing is farmed there. */
+  woodFloor?: { color: number; at(x: number, z: number, year: number): number };
   /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
   barren?: [number, number, number];
   roads: Road[];

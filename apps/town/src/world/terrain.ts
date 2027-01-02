@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { P, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
+import { P, fieldsIn, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
 import { GroundMap } from './groundmap';
 import { groundMaterial } from './groundshader';
 import { riverCells, riverMesh, type RiverMesh } from './rivermesh';
@@ -74,8 +74,11 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   // grass, which the shader lays the fields over
   hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
   // barren ground (the desert): sand with patches of gravel, where the site says nothing grows
-  const fertile = land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z))) : 1;
+  const mid = (era.from + era.to) / 2;
+  const wood = land.site.woodFloor ? Math.min(1, Math.max(0, land.site.woodFloor.at(x, z, mid))) : 0;
+  const fertile = (land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z, mid))) : 1) * (1 - wood);
   const barren = land.site.barren;
+  if (wood > 0) c2.lerp(hex(land.site.woodFloor!.color, c4), wood * (0.7 + nz * 0.3));
   if (barren && fertile < 1) {
     hex(barren[0], c4);
     hex(barren[1], c3);
@@ -931,7 +934,8 @@ export class Terrain {
    * only the digging has changed (a building with a pond or a ditch has come or gone), only the
    * ground round it is worked again, and only the streets that pass it.
    */
-  setEra(era: Era, year: number, instant: boolean) {
+  setEra(named: Era, year: number, instant: boolean) {
+    const era = fieldsIn(named, year);
     const squares = this.land.site.squares.filter((q) => (q.since ?? -Infinity) <= year).length;
     const lanes = this.land.roadsAt(year).map((r) => r.id).join(',');
     const dug = this.land.cutsVersion !== this.cutsVersion;
@@ -1012,6 +1016,7 @@ export class Terrain {
     const st = STREET_STYLES[era.env.streets];
     this.roadMat.color.setHex(st.color, THREE.SRGBColorSpace);
     this.paveMat.color.setHex(st.pavementColor || st.color, THREE.SRGBColorSpace);
+    this.lineMat.color.setHex(era.env.streetLine ?? 0xe9e6da, THREE.SRGBColorSpace);
     const road = { pos: [] as number[], idx: [] as number[] };
     const pave = { pos: [] as number[], idx: [] as number[] };
     const lines = { pos: [] as number[], idx: [] as number[] };
