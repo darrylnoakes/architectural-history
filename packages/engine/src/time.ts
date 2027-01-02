@@ -130,7 +130,9 @@ export function plotSchedule(plot: Plot, lineage: Lineage, regionEnd: number): P
       out.push({ index: a.index, from: hit.year, to: Math.min(next, again, gone), state: 'ruin', note: hit.note });
       if (again <= gone && again < next) {
         const over = end && end.fate !== 'renew' && end.year > again && end.year < next ? end : undefined;
-        out.push({ index: a.index, from: again, to: over ? over.year : next, state: 'standing' });
+        const twice = !over && hit.again && hit.again.year > again && hit.again.year < next ? hit.again : undefined;
+        out.push({ index: a.index, from: again, to: over ? over.year : twice ? twice.year : next, state: 'standing' });
+        if (twice) out.push({ index: a.index, from: twice.year, to: next, state: 'ruin', note: twice.note });
         if (over?.fate === 'ruin') out.push({ index: a.index, from: over.year, to: next, state: 'ruin' });
       }
       return;
