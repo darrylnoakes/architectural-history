@@ -14,12 +14,13 @@ import { CASTLE, E, FOUNDED, GATE, N, S, TOMB, W, X } from './town/plan';
  *    and from 1380 a self-governing village inside a moat on the old ring's ground. The landing on
  *    the lake is north of the river mouth, the tomb of about 360 in the fields to the south-east, the
  *    shrine at the foot of the hills to the north with a hill temple beside it.
- *  - In 1603 the new lord moves the town over the river. The castle has the hill by the lake, inside
+ *  - From 1603 to about 1622 the new lord moves the town over the river. The castle has the hill by the lake, inside
  *    its own moat; the samurai quarter lies east of it inside the middle moat; the merchants and
  *    craftsmen hold a grid of streets along the highway between the middle and the outer moat, and
  *    along the harbour street south of the castle; temples stand along the north-east edge; the foot
  *    soldiers' rows are outside the outer moat, by the river. Of the old settlement the farms in the
- *    moated village stay, and houses come back along the highway in the later 17th century.
+ *    moated village stay, and houses come back along the highway in the later 17th century. What stands
+ *    between the plots of this list is in town/lots.ts.
  *
  * After 1868: schools and later the lakeside road take the samurai quarter's ground; the railway of
  * 1889 passes 180 m east of the main street, with a station quarter on the filled moat; mills go up
@@ -62,7 +63,7 @@ const lag = () => LAGS[lagNo++ % LAGS.length];
  * (l lattice front of the 17th or 18th century, t tiled house of 1760 on, T tall house of 1895 on),
  * then, if it is pulled down, the year ('t1972').
  *
- * The houses of the founding (`first`) are plank-roofed ones put up between 1603 and 1614, at the very
+ * The houses of the founding (`first`) are plank-roofed ones put up between 1606 and 1616, at the very
  * end of that type's run, so they lag by a little more than one; a plot like that would also come to
  * every later type at the end of its run. So the plot of the founding stands until its house is
  * replaced, and a second plot on the same ground carries on with a lag of its own.
@@ -79,7 +80,8 @@ function townHouse(id: string, x: number, z: number, rotY: number, code: Code, f
     // the later streets fill up between 1640 and about 1720
     return [plot('home', id, x, z, rotY, cut({ since: 1640, lag: Math.round(l * 70) / 100, keep }))];
   }
-  const early = 1.03 + Math.round(l * 13) / 100;
+  // (the lots are given out over ten years, once the castle has been begun)
+  const early = 1.07 + Math.round(l * 120) / 1000;
   // (the boarded houses of the first years are rebuilt one by one over two generations, not all at once)
   const late = Math.round(l * 58) - 5;
   if (keep === LATTICE) return [plot('home', id, x, z, rotY, cut({ since: FOUNDED, lag: early, late, keep }))];
@@ -118,8 +120,8 @@ const oldHouses: Plot[] = [
     ] as [number, number, number, number][]
   ).map(([x, z, r, since], i) => plot('home', `ring-house-${i + 1}`, x, z, r, { lag: Math.max(0, (since + 300) / 1050), ...(since > -300 ? { since } : {}), until: 250 })),
   // along the highway, until the town moves in 1603
-  ...[54, 62, 70, 78, 86, 94].map((z, i) => plot('home', `old-west-${i + 1}`, 68.5, z, E, { since: 250, lag: 0.53 + i * 0.06, until: FOUNDED, ...(i === 1 || i === 2 ? { struck: struck.wars } : {}) })),
-  ...[80, 88, 96, 104, 112].map((z, i) => plot('home', `old-east-${i + 1}`, 107.5, z, W, { since: 1180, lag: 0.05 + i * 0.09, until: FOUNDED, ...(i === 3 ? { struck: struck.wars } : {}) })),
+  ...[54, 62, 70, 78, 86, 94].map((z, i) => plot('home', `old-west-${i + 1}`, 68.5, z, E, { since: 250, lag: 0.53 + i * 0.06, until: FOUNDED + 2 + i, ...(i === 1 || i === 2 ? { struck: struck.wars } : {}) })),
+  ...[80, 88, 96, 104, 112].map((z, i) => plot('home', `old-east-${i + 1}`, 107.5, z, W, { since: 1180, lag: 0.05 + i * 0.09, until: FOUNDED + 3 + i, ...(i === 3 ? { struck: struck.wars } : {}) })),
 ];
 
 const houses: Plot[] = [
@@ -132,8 +134,9 @@ const houses: Plot[] = [
   ...row('main-w0', 'z', -163, 92.2, E, ['t'], true),
   ...row('main-w1', 'z', -216, 92.2, E, ['T', 't'], true, -8).map((p) => (p.until === undefined ? { ...p, until: 1920 } : p)),
   ...row('main-w2', 'z', -232, 92.2, E, ['l', 'T'], true, -8),
-  ...row('main-w3', 'z', -272, 92.2, E, ['t', 'l'], true, -8),
-  ...row('main-w4', 'z', -288, 92.2, E, ['t', 'T1992', 'T'], false, -8).map((p) => ({ ...p, since: 1870, lag: 0.88 })),
+  // (three houses go in 1960 for the joint concrete row of shops: FIREBREAK in town/lots.ts)
+  ...row('main-w3', 'z', -272, 92.2, E, ['t1960', 'l'], true, -8).map((p) => (p.until === undefined ? { ...p, until: 1960 } : p)),
+  ...row('main-w4', 'z', -288, 92.2, E, ['t1960', 'T1992', 'T'], false, -8).map((p) => ({ ...p, since: 1870, lag: 0.88 })),
   // the main street, east side
   ...row('main-e0', 'z', -112.5, 131.8, W, ['T', 'l', 't', 'l'], true),
   ...row('main-e1', 'z', -170, 131.8, W, ['T', 't', 'l', 't1969', 't1969', 'T'], true),
@@ -174,8 +177,8 @@ export const plots: Plot[] = [
   plot('gate', 'fire-station', 249.5, -268, E, { since: 1965, lag: 0, keep: 'fire-station' }),
   plot('gate', 'flood-gate', -217, 0, E, { since: 2004, lag: 0 }),
 
-  plot('station', 'landing', -215, -38, E, { since: 850, lag: 0, until: FOUNDED, skip: ['castle-harbour'] }),
-  plot('station', 'harbour', -215, -111, E, { since: FOUNDED, lag: 0, until: 1905, skip: ['lake-station', 'through-station'] }),
+  plot('station', 'landing', -215, -38, E, { since: 850, lag: 0, until: FOUNDED + 7, skip: ['castle-harbour'] }),
+  plot('station', 'harbour', -215, -111, E, { since: FOUNDED + 7, lag: 0, until: 1905, skip: ['lake-station', 'through-station'] }),
   plot('station', 'lake-station', -220, -360, E, { since: 1882, lag: 0, keep: 'lake-station' }),
   plot('station', 'station', 289, -184, W, { hero: true, since: 1889, lag: 0, skip: ['shinkansen'] }),
   plot('station', 'shinkansen', 533.5, -180, W, { since: 1964, lag: 0, keep: 'shinkansen' }),
@@ -221,8 +224,8 @@ export const plots: Plot[] = [
   plot('school', 'hill-museum', 464, -451, S, { since: 1997, lag: 0 }),
 
   // ------------------------------------------------ trade
-  plot('market', 'old-market', 69.5, 37, E, { since: 760, lag: 0, until: FOUNDED, struck: struck.wars }),
-  plot('market', 'market-1', 10, -92.2, N, { hero: true, since: FOUNDED, lag: 1.35, skip: ['department-store'], keep: 'arcade' }),
+  plot('market', 'old-market', 69.5, 37, E, { since: 760, lag: 0, until: FOUNDED + 4, struck: struck.wars }),
+  plot('market', 'market-1', 10, -92.2, N, { hero: true, since: FOUNDED + 4, lag: 1.35, skip: ['department-store'], keep: 'arcade' }),
   plot('market', 'market-2', -2.5, -129.8, S, { since: FOUNDED, lag: 0.02, skip: ['department-store'], keep: 'arcade' }),
   plot('market', 'market-3', 23.5, -129.8, S, { since: FOUNDED, lag: 0.3, skip: ['department-store'], keep: 'arcade' }),
   plot('market', 'market-4', -16, -92.2, N, { since: FOUNDED, lag: 0.12, skip: ['department-store'], keep: 'arcade' }),

@@ -3,7 +3,7 @@ import { DEPTH, FOUNDED, GATE, HIGHWAY, LAKE_X, MOAT, RIVER_HALF, WATER, X, Z, r
 
 /*
  * The water the site digs, and the bridges over it. The river and the lake are the engine's; the
- * three moats of 1603 are dug here:
+ * three moats are dug here between 1603 and 1610:
  *  - the inner moat, a U round the castle hill, open to the lake at both ends;
  *  - the middle moat, which carries the inner moat's south side on to the east and turns north round
  *    the samurai quarter into the outer moat;
@@ -48,24 +48,25 @@ interface Channel {
   water?: Rect;
 }
 
+// (the inner moat first, with the castle, and the outer one after it, its south side last)
 export const CHANNELS: Channel[] = [
   { id: 'inner-north', since: FOUNDED, dig: rect(OUT, iE1, iN0, iN1), open: [3] },
   { id: 'inner-east', since: FOUNDED, dig: rect(iE0, iE1, iN0, iS1), open: [], water: rect(iE0, iE1, iN1, iS0) },
-  { id: 'inner-south', since: FOUNDED, dig: rect(OUT, mE1, iS0, iS1), open: [3] },
-  { id: 'middle-east', since: FOUNDED, dig: rect(mE0, mE1, oN0, iS1), open: [0], water: rect(mE0, mE1, oN1, iS0) },
-  { id: 'outer-north-west', since: FOUNDED, dig: rect(OUT, mE1, oN0, oN1), open: [3] },
-  { id: 'outer-north-east', since: FOUNDED, until: FILLED.north, dig: rect(mE1 - 4, oE1, oN0, oN1), open: [3], water: rect(mE1, oE1, oN0, oN1) },
-  { id: 'outer-east-north', since: FOUNDED, until: FILLED.eastNorth, dig: rect(oE0, oE1, oN0, FILL_Z), open: [2], water: rect(oE0, oE1, oN1, FILL_Z) },
-  { id: 'outer-east-south', since: FOUNDED, until: FILLED.southEast, dig: rect(oE0, oE1, FILL_Z - 3, oS1), open: [], water: rect(oE0, oE1, FILL_Z, oS0) },
-  { id: 'outer-south-east', since: FOUNDED, until: FILLED.southEast, dig: rect(196, oE1, oS0, oS1), open: [3], water: rect(200, oE1, oS0, oS1) },
-  { id: 'outer-south-middle', since: FOUNDED, dig: rect(GATE_X[1], 200, oS0, oS1), open: [3] },
-  { id: 'outer-south-west', since: FOUNDED, dig: rect(OUT, GATE_X[0], oS0, oS1), open: [3, 1] },
-  // the gate's own stretch, for the five years before the gate is built
-  { id: 'outer-south-gate', since: FOUNDED, until: 1608, dig: rect(GATE_X[0], GATE_X[1], oS0, oS1), open: [1, 3] },
+  { id: 'inner-south', since: FOUNDED + 1, dig: rect(OUT, mE1, iS0, iS1), open: [3] },
+  { id: 'middle-east', since: FOUNDED + 2, dig: rect(mE0, mE1, oN0, iS1), open: [0], water: rect(mE0, mE1, oN1, iS0) },
+  { id: 'outer-north-west', since: FOUNDED + 5, dig: rect(OUT, mE1, oN0, oN1), open: [3] },
+  { id: 'outer-north-east', since: FOUNDED + 5, until: FILLED.north, dig: rect(mE1 - 4, oE1, oN0, oN1), open: [3], water: rect(mE1, oE1, oN0, oN1) },
+  { id: 'outer-east-north', since: FOUNDED + 6, until: FILLED.eastNorth, dig: rect(oE0, oE1, oN0, FILL_Z), open: [2], water: rect(oE0, oE1, oN1, FILL_Z) },
+  { id: 'outer-east-south', since: FOUNDED + 6, until: FILLED.southEast, dig: rect(oE0, oE1, FILL_Z - 3, oS1), open: [], water: rect(oE0, oE1, FILL_Z, oS0) },
+  { id: 'outer-south-east', since: FOUNDED + 7, until: FILLED.southEast, dig: rect(196, oE1, oS0, oS1), open: [3], water: rect(200, oE1, oS0, oS1) },
+  { id: 'outer-south-middle', since: FOUNDED + 7, dig: rect(GATE_X[1], 200, oS0, oS1), open: [3] },
+  { id: 'outer-south-west', since: FOUNDED + 7, dig: rect(OUT, GATE_X[0], oS0, oS1), open: [3, 1] },
 ];
 
 const BED = mix(P.mud, P.paddyWater, 0.35);
-const sheet = (b: Builder, r: Rect) => b.box(r.x1 - r.x0, 0.04, r.z1 - r.z0, P.water, { at: [(r.x0 + r.x1) / 2, WATER - 0.04, (r.z0 + r.z1) / 2], mat: 'glass', jitter: false });
+/** Still water, greener than the lake. */
+const MOAT_WATER = mix(P.water, 0x71876a, 0.5);
+const sheet = (b: Builder, r: Rect) => b.box(r.x1 - r.x0, 0.04, r.z1 - r.z0, MOAT_WATER, { at: [(r.x0 + r.x1) / 2, WATER - 0.04, (r.z0 + r.z1) / 2], mat: 'glass', jitter: false });
 
 function channel(c: Channel): SiteProp {
   const p: SiteProp = {
@@ -170,14 +171,13 @@ interface Crossing {
 }
 const mid = ([a, c]: readonly [number, number]) => (a + c) / 2;
 const CROSSINGS: Crossing[] = [
-  { id: 'castle', at: [-165, mid(MOAT.innerS)], along: 'z', half: 6, w: 6.4, since: FOUNDED },
-  { id: 'moat-lane', at: [-20, mid(MOAT.innerS)], along: 'z', half: 6, w: 5, since: FOUNDED, solid: 1925, wide: 8.4 },
-  { id: 'samurai-street', at: [mid(MOAT.middleE), Z.s2], along: 'x', half: 6, w: 5.2, since: FOUNDED, solid: 1890, wide: 8.4 },
-  { id: 'north-road', at: [mid(MOAT.middleE), Z.n], along: 'x', half: 6, w: 5, since: FOUNDED, solid: 1930, wide: 8.4 },
-  { id: 'highway-north', at: [X.main, mid(MOAT.outerN)], along: 'z', half: 6, w: 7, since: FOUNDED, until: FILLED.north, solid: 1885, wide: 10 },
+  { id: 'castle', at: [-165, mid(MOAT.innerS)], along: 'z', half: 6, w: 6.4, since: FOUNDED + 1 },
+  { id: 'moat-lane', at: [-20, mid(MOAT.innerS)], along: 'z', half: 6, w: 5, since: FOUNDED + 1, solid: 1925, wide: 8.4 },
+  { id: 'samurai-street', at: [mid(MOAT.middleE), Z.s2], along: 'x', half: 6, w: 5.2, since: FOUNDED + 2, solid: 1890, wide: 8.4 },
+  { id: 'north-road', at: [mid(MOAT.middleE), Z.n], along: 'x', half: 6, w: 5, since: FOUNDED + 2, solid: 1930, wide: 8.4 },
+  { id: 'highway-north', at: [X.main, mid(MOAT.outerN)], along: 'z', half: 6, w: 7, since: FOUNDED + 5, until: FILLED.north, solid: 1885, wide: 10 },
   { id: 'south-lane', at: [-60, mid(MOAT.outerS)], along: 'z', half: 5, w: 5, since: 1650, solid: 1900, wide: 8.4 },
   { id: 'station-street', at: [mid(MOAT.outerE), Z.s2e], along: 'x', half: 6, w: 5, since: 1700, until: FILLED.eastNorth },
-  { id: 'gate-first', at: [HIGHWAY, mid(MOAT.outerS)], along: 'z', half: 5, w: 4.4, since: FOUNDED, until: 1608 },
   { id: 'gate-bypass', at: [X.main, mid(MOAT.outerS)], along: 'z', half: 5, w: 10, since: 1885, solid: 1885, wide: 10.2 },
 ];
 

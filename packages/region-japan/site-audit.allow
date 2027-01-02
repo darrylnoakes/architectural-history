@@ -26,11 +26,6 @@ plot/street | ward-gate | main-street | 75 | the ward gate stands across the mai
 # ---- the railway
 rail/street | railway-main-line | * | 34 | a level crossing: a deck level with the rails (railway-crossing-* in town/railway.ts), with barriers from 1955
 
-# ---- the strip between the street and the houses
-plot/scenery | * | streets-front-* | 160 | trodden earth, later concrete, laid flat from the carriageway to the walls: the eaves, steps and lattices of the fronts stand over its last metre, and the ward gate and the castle town's forecourts on it
-scenery/scenery | yards-* | streets-front-* | 35 | the same strip meets the yards and gardens laid out beside the street: flat earth on flat earth
-scenery/scenery | parking-* | streets-front-* | 30 | the same strip meets the car park beside the street
-
 # ---- the national road, the expressway and the ring road
 # `roadworks` draws them as props, so the audit does not see them as frontage.
 plot/no-street | estate-68 | | - | its front is on the national road (highways prop)
@@ -49,4 +44,15 @@ scenery/water | highways-* | river | 60 | the expressway, the national road and 
 furniture/no-street | lamps-highway-* | | - | these stand along the national road, the toll road and the ring road, which the highways prop draws
 
 # ---- the woods
-scenery/scenery | woods-plain-* | woods-plain-* | 10 | one wood, kept in parts by the year in which each is cleared: the crowns of neighbours touch
+scenery/scenery | woods-plain-* | woods-plain-* | 600 | one closed wood, kept in parts by the year in which each is cleared: the crowns of neighbours run into each other
+scenery/scenery | woods-hills-*-wild | woods-plain-* | 800 | the same wood goes on up the hills
+scenery/scenery | shore-sand* | woods-plain-* | 20 | the edge of the wood hangs over the top of the beach
+scenery/street | woods-plain-* | highway-path-* | 4 | a bush at the side of a footpath through the wood
+scenery/street | woods-plain-* | grid-* | 4 | a bush at the side of a field track
+
+# ---- the woods and the shore
+scenery/scenery | pines-shore | shore-* | 20 | pines stand on the sand of the beach and the spit
+scenery/water | shore-* | river | 450 | the strand and the walls along the lake go down into its water
+
+# ---- the houses between the plots (town/fabric.ts)
+scenery/scenery | fabric-town-* | fabric-town-* | 5 | an outside stair, an awning or the roof over a parked car reaches over the next yard

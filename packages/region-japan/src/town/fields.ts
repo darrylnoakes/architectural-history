@@ -30,7 +30,7 @@ export interface Built extends Rect {
 }
 
 /** The first year a plot is built on; this follows `plotSchedule` in the engine as far as its first stage. */
-function firstBuilt(plot: Plot, lineage: Lineage, regionEnd: number): number {
+export function firstBuilt(plot: Plot, lineage: Lineage, regionEnd: number): number {
   const lag = plot.lag ?? 0;
   for (let i = 0; i < lineage.stages.length; i++) {
     const st = lineage.stages[i];
@@ -50,7 +50,7 @@ export const LARGE: Record<string, [number, number]> = {
   'shopping-centre': [120, 84], 'brick-mill': [72, 46], 'rayon-works': [92, 62], 'second-factory': [100, 62], 'clean-plant': [84, 60],
   'mill-dormitory': [44, 20], danchi: [60, 44], 'station-tower': [32, 30], 'domain-school': [56, 46], 'girls-school': [92, 50],
   'long-school': [72, 49], 'slab-school': [82, 56], 'hill-museum': [65, 54], 'culture-hall': [66, 54], 'lake-hotel': [66, 38], 'resort-tower': [62, 46],
-  pachinko: [30, 32], 'fire-station': [32, 26], 'flood-gate': [40, 26],
+  pachinko: [30, 32], 'glass-bank': [26, 26], 'fire-station': [32, 26], 'flood-gate': [40, 26],
 };
 
 export function plotRect(p: Plot, size: [number, number]): Rect {
@@ -88,8 +88,16 @@ export function builtGround(plots: Plot[], lineages: Lineage[], regionEnd: numbe
   const take = (from: number, to: number, ...r: [number, number, number, number]) => out.push({ ...rect(...r), from, to });
   take(-200, 250, -52, 68, 18, 140); // the ringed village
   take(1380, 1612, -56, 55, 23, 138); // the moated village
-  take(FOUNDED, Infinity, -260, 234, -340, -14); // the castle town
-  take(1650, Infinity, 50, 125, 14, 110); // the houses south of the bridge
+  // the castle town, whose ground is taken in the order in which it is laid out
+  take(FOUNDED, Infinity, -260, -96, -310, -76);
+  take(FOUNDED + 2, Infinity, -260, 66, -340, -156);
+  take(FOUNDED + 3, Infinity, -96, 130, -340, -76);
+  take(FOUNDED + 5, Infinity, 130, 234, -260, -76);
+  take(FOUNDED + 8, Infinity, 130, 234, -340, -256);
+  take(FOUNDED + 7, Infinity, -260, 84, -80, -14);
+  take(FOUNDED + 9, Infinity, 84, 234, -80, -14);
+  take(1650, Infinity, 50, 125, 14, 136); // the houses south of the bridge
+  take(1650, Infinity, 68, 108, 136, 160);
   take(1882, 1903, -232, -196, -760, -340); // the lake line
   take(1889, Infinity, 234, 316, -345, -14); // the station quarter
   take(1889, Infinity, 287, 304, -760, 760); // the railway

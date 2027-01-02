@@ -172,30 +172,32 @@ const oldArm: SiteProp = {
 
 // ------------------------------------------------------------------ between the street and the houses
 
-/** Streets lined with houses front to front: [axis, line, from, to, half the street, distance of the fronts, from which year]. */
+/** Streets lined with houses front to front: [axis, line, from, to, half the carriageway (0: the street has pavements), distance of the fronts, from which year]. */
 const FRONTS: ['x' | 'z', number, number, number, number, number, number][] = [
-  ['x', Z.s1, -190, 104, 5, 7.3, FOUNDED + 8],
-  ['z', X.main, -309, -96, 5, 7.3, FOUNDED + 9],
-  ['z', X.second, -247, -96, 4, 5.7, 1640],
-  ['x', Z.s2e, 120, 208, 4, 6, 1640],
-  ['x', Z.s3, 120, 206, 4, 6.5, 1650],
-  ['z', HIGHWAY, 24, 126, 5, 7, 1660],
-  ['x', Z.foot, -190, 80, 4, 5, 1614],
-  ['z', X.station, -336, -30, 5, 6.2, 1895],
-  ['x', Z.foot, 120, 198, 4, 5, 1615],
+  ['x', Z.s1, -190, 104, 3.2, 7, FOUNDED + 8],
+  ['z', X.main, -309, -96, 0, 7, FOUNDED + 9],
+  ['z', X.second, -247, -84, 2.5, 5.3, 1640],
+  ['x', Z.s2e, 120, 208, 2.5, 5.3, 1640],
+  ['x', Z.s3, 120, 206, 2.5, 5.6, 1650],
+  ['z', HIGHWAY, 24, 126, 2.75, 6.9, 1660],
+  ['x', Z.foot, -190, 80, 1.8, 3.2, 1614],
+  ['z', X.station, -336, -30, 0, 6.2, 1895],
+  ['x', Z.foot, 96, 198, 1.8, 3.2, 1615],
 ];
 /** Trodden earth up to the eaves with a stone gutter under their drip; paved with concrete when the streets are. */
 function apron(b: Builder, [axis, line, u0, u1, half, front, since]: (typeof FRONTS)[number], paved: boolean, from: number, to: number): void {
   const L = new Layers();
-  const earth = mix(P.gravel, P.earth, 0.55);
+  // (nearly the colour of the trodden way: the earth ran from wall to wall)
+  const earth = from < STONED ? mix(0x7d6a50, P.gravel, 0.07) : mix(0x6f6b64, P.gravel, 0.1);
+  const inner = half ? half - 0.1 : paved ? 5.1 : 2;
   const open2 = (u: number, s: number) => {
-    const [x, z] = axis === 'x' ? [u, line + (s * (half + front)) / 2] : [line + (s * (half + front)) / 2, u];
+    const [x, z] = axis === 'x' ? [u, line + (s * (inner + front)) / 2] : [line + (s * (inner + front)) / 2, u];
     return !roads.some((q) => !((q.since ?? -Infinity) >= to || (q.until ?? Infinity) <= from) && q.pts.some(([ax, az], k) => {
       const e = q.pts[k + 1];
       if (!e || (axis === 'x' ? Math.abs(az - line) < 0.1 && Math.abs(e[1] - line) < 0.1 : Math.abs(ax - line) < 0.1 && Math.abs(e[0] - line) < 0.1)) return false;
       const l2 = (e[0] - ax) ** 2 + (e[1] - az) ** 2;
       const t = Math.max(0, Math.min(1, ((x - ax) * (e[0] - ax) + (z - az) * (e[1] - az)) / l2));
-      return Math.hypot(x - ax - t * (e[0] - ax), z - az - t * (e[1] - az)) < (q.kind === 'main' ? 5.6 : q.kind === 'lane' ? 4.6 : 2);
+      return Math.hypot(x - ax - t * (e[0] - ax), z - az - t * (e[1] - az)) < (q.width ? q.width / 2 + 0.3 : q.kind === 'main' ? 5.4 : q.kind === 'lane' ? 2.9 : 1.4);
     }));
   };
   const at = (u: number, c: number, y: number): P3 => (axis === 'x' ? [u, y, line + c] : [line + c, y, u]);
@@ -212,10 +214,16 @@ function apron(b: Builder, [axis, line, u0, u1, half, front, since]: (typeof FRO
       if (ok && a === null) a = u;
       if (!ok && a !== null) {
         if (u - a > 4) {
-          flat(paved ? mix(P.concrete, P.tarmac, 0.12) : earth, a, u - 1.5, s * (paved ? half - 0.4 : half - 1.7), s * front, 0.045);
-          // the gutter: a dark line between two kerbs
-          flat(paved ? P.concreteWhite : P.ishigaki, a, u - 1.5, s * (front - 1.25), s * (front - 0.6), 0.075);
-          flat(mix(P.mud, P.black, 0.5), a, u - 1.5, s * (front - 1.06), s * (front - 0.8), 0.085);
+          flat(paved ? mix(P.tarmac, P.concrete, 0.72) : earth, a, u - 1.5, s * inner, s * front, 0.045);
+          // the gutter under the drip of the eaves, between two rows of stones; later under concrete lids
+          const g = front - 0.55;
+          if (paved) {
+            flat(tint(P.concrete, 0.03), a, u - 1.5, s * (g - 0.25), s * (g + 0.25), 0.075);
+            for (let k = a + 3; k < u - 2; k += 6) flat(P.steel, k, k + 0.5, s * (g - 0.2), s * (g + 0.2), 0.085);
+          } else {
+            flat(mix(P.ishigaki, earth, 0.45), a, u - 1.5, s * (g - 0.24), s * (g + 0.24), 0.07);
+            flat(mix(P.ishigaki, P.black, 0.55), a, u - 1.5, s * (g - 0.11), s * (g + 0.11), 0.08);
+          }
         }
         a = null;
       }
@@ -223,11 +231,55 @@ function apron(b: Builder, [axis, line, u0, u1, half, front, since]: (typeof FRO
   }
   L.add(b);
 }
+/** When the streets of the town get a crust of broken stone. */
+const STONED = 1868;
 const PAVED = [1956, 1955, 1961, 1958, 1963, 1959, 1964, 1957, 1966];
 const aprons: SiteProp[] = FRONTS.flatMap((f, i): SiteProp[] => [
-  { id: `streets-front-${i + 1}-earth`, since: f[6], until: PAVED[i], build: (b) => apron(b, f, false, f[6], PAVED[i]) },
-  { id: `streets-front-${i + 1}-paved`, since: PAVED[i], build: (b) => apron(b, f, true, PAVED[i], Infinity) },
+  ...(f[6] < STONED ? [{ id: `paving-front-${i + 1}-earth`, since: f[6], until: STONED, build: (b: Builder) => apron(b, f, false, f[6], STONED) }] : []),
+  { id: `paving-front-${i + 1}-gravel`, since: Math.max(f[6], STONED), until: PAVED[i], build: (b) => apron(b, f, false, Math.max(f[6], STONED), PAVED[i]) },
+  { id: `paving-front-${i + 1}-paved`, since: PAVED[i], build: (b) => apron(b, f, true, PAVED[i], Infinity) },
 ]);
+
+/** The river before it is banked: bars of gravel and sand, beds of reeds, willows leaning over the edge. */
+const wild: SiteProp = {
+  id: 'river-wild', until: 1605,
+  build(b) {
+    const L = new Layers();
+    const r = rng(1602);
+    const bar = (i: number, side: number) => Math.sin(i / 5.5 + side * 2) + 0.5 * Math.sin(i / 2.7);
+    COURSE.forEach((c, i) => {
+      const next = COURSE[i + 1];
+      if (!next || c.x < LIMIT[0] || c.x > 560 || (next.x - c.x) ** 2 + (next.z - c.z) ** 2 > 90) return;
+      for (const side of [1, -1]) {
+        const here = open(...out(c, side, 1.5), 1500);
+        if (!here) continue;
+        const k = bar(i, side);
+        if (k > 0.3 && open(...out(next, side, 1.5), 1500)) {
+          const w = (q: number) => 0.4 + 2.6 * Math.max(0, bar(q, side));
+          const p = (q: (typeof COURSE)[number], d: number, y: number): P3 => {
+            const [x, z] = out(q, side, d);
+            return [x, y, z];
+          };
+          const row: [P3, P3, P3, P3] = [p(c, 0.2, -0.95), p(c, w(i), 0.06), p(next, w(i + 1), 0.06), p(next, 0.2, -0.95)];
+          L.of(tint(0xcbbf9f, between(r, -0.02, 0.03))).quad(...((side > 0 ? row : row.reverse()) as [P3, P3, P3, P3]));
+        } else if (k < 0) for (let j = 0; j < 7; j++) {
+          const [x, z] = out(c, side, between(r, -0.6, 2.6));
+          const [u, a, h] = [between(r, -3, 3), r() * 3.14, between(r, 1.3, 2.2)];
+          const [dx, dz] = [Math.cos(a) * 0.9, Math.sin(a) * 0.9];
+          const T = L.of(mix(P.reed, P.paddyGreen, j % 2 ? 0.55 : 0.3));
+          const [px, pz] = [x - c.nz * -u, z - c.nx * u];
+          T.tri([px - dx, -0.9, pz - dz], [px + dx, -0.9, pz + dz], [px + dx * 0.6, h - 0.5, pz + dz * 0.6]);
+          T.tri([px + dx, -0.9, pz + dz], [px - dx, -0.9, pz - dz], [px - dx * 0.5, h - 0.6, pz - dz * 0.5]);
+        }
+        if (i % 5 === (side > 0 ? 1 : 3) && r() < 0.75) {
+          const [x, z] = out(c, side, between(r, 3.5, 7));
+          if (freeIn(x, z, 2, 250, 1600, false)) tree(L, r, r() < 0.7 ? 'willow' : 'bush', x, 0, z, between(r, 4, 7));
+        }
+      }
+    });
+    L.add(b);
+  },
+};
 
 export const bankProps: SiteProp[] = [
   oldArm,
@@ -239,4 +291,5 @@ export const bankProps: SiteProp[] = [
   grovesOnBank('bamboo-banks', 1640, 1966, 2),
   grovesOnBank('bamboo-banks-last', 1966, undefined, 5),
   ...aprons,
+  wild,
 ];

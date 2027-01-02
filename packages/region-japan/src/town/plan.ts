@@ -90,9 +90,25 @@ export function quay(z: number): number {
 
 /** x of the shore line at z (the ground begins to fall into the lake west of it). */
 export function shore(z: number): number {
-  const natural = -239 + 4 * Math.sin(z / 43) + 2.5 * Math.sin(z / 19 + 1) - 14 * smoothstep(330, 520, z) - 8 * smoothstep(-420, -560, z);
+  // small bays and points; no bay comes further in than the lake's own sheet of water reaches
+  const wavy = -250 + 13 * Math.sin(z / 52 + 0.6) + 7 * Math.sin(z / 23 + 2.1) + 3 * Math.sin(z / 10.5) - 14 * smoothstep(330, 520, z) - 8 * smoothstep(-420, -560, z);
+  const natural = -233 - 4 * Math.log(1 + Math.exp((-233 - wavy) / 4));
   const q = quay(z);
   return natural * (1 - q) + -226.6 * q;
+}
+/** The spit of sand that the river and the waves have built out from the south side of its mouth: [x, z, half its width]. */
+export const SPIT: [number, number, number][] = [[-232, 47, 9], [-246, 42, 7.5], [-262, 38.5, 6.5], [-277, 37, 5.5], [-291, 37.5, 4], [-299, 39, 2]];
+/** How high the spit stands at a place; far below the lake where there is none. */
+function spit(x: number, z: number): number {
+  if (x > -224 || x < -312 || z < 26 || z > 60) return -9;
+  let h = -9;
+  for (let i = 0; i + 1 < SPIT.length; i++) {
+    const [[ax, az, aw], [bx, bz, bw]] = [SPIT[i], SPIT[i + 1]];
+    const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2)));
+    const d = Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az)) / (aw + (bw - aw) * t);
+    h = Math.max(h, -0.55 - 0.75 * d * d);
+  }
+  return h;
 }
 
 const outside = (x: number, z: number, r: Rect) => Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
@@ -139,7 +155,7 @@ export function hills(x: number, z: number): number {
     const q = quay(z);
     const steep = -2.4 * smoothstep(0, 3.6, d) - 1.6 * smoothstep(8, 70, d);
     const gentle = -4 * (1 - Math.exp(-d / 26));
-    return h > 5 ? h : h + steep * q + gentle * (1 - q);
+    return h > 5 ? h : Math.max(h + steep * q + gentle * (1 - q), spit(x, z));
   }
   h += CASTLE.h * (1 - smoothstep(0, CASTLE.run, outside(x, z, CASTLE_TOP)));
   h += 1.2 * (1 - smoothstep(0, 9, outside(x, z, TOMB_TOP)));
@@ -169,6 +185,8 @@ export const RIVER: WindingRiver = {
     { at: [-118, 9], length: 26, width: 3.6, kind: 'bar' },
   ],
   weirs: [{ at: [456, 32], drop: 0.45 }],
+  // (a shallow river from the hills, low for most of the year, over a pale bed of gravel)
+  banks: { slip: 1.3, mud: 0.5, bar: 0xcbbf9f, earth: 0x9b8b62, bed: 0xa89c7c, mudTone: 0xa99a78, deep: 0x7c958c, shallow: 0xb5bb9f },
 };
 /** z of the river's middle at x, near enough to keep fields and trees off it. */
 export function riverZ(x: number): number {

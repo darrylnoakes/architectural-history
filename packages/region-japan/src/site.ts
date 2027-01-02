@@ -1,11 +1,13 @@
 import type { Site } from '@ah/kit';
 import { bankProps } from './town/banks';
+import { fabricProps } from './town/fabric';
 import { fillerProps } from './town/filler';
 import { CENTRE, DETAIL, PATCHES } from './town/ground';
 import { highwayProps, relief } from './town/highway';
 import { RADIUS, RIVER } from './town/plan';
 import { railProps } from './town/railway';
 import { roads } from './town/roads';
+import { streetProps } from './town/street';
 import { sceneryProps } from './town/scenery';
 import { paddies } from './town/taken';
 import { waterProps } from './town/water';
@@ -26,7 +28,8 @@ import { yardProps } from './town/yards';
  * The frame and the relief are in town/plan.ts, the streets in roads.ts, the moats and their bridges
  * in water.ts, the finely drawn ground in ground.ts, the paddies in fields.ts, the lines and viaducts
  * in railway.ts, the national road, the expressway and the ring road in highway.ts, the gardens, car parks and yards between the plots in yards.ts, the woods in
- * woods.ts, the small houses between the plots and the hamlets in filler.ts (their places in places.ts),
+ * woods.ts, the houses between the plots in fabric.ts (their lots and years in lots.ts, their drawing in house.ts), the
+ * hamlets in filler.ts (their places in places.ts), what stands before the shops in street.ts,
  * the river's banks and the strips before the houses in banks.ts, and the rest of each age's scenery
  * in scenery.ts. What ground is taken, and when, is in taken.ts. The plan of the plots is plots.ts.
  */
@@ -45,7 +48,8 @@ export const site: Site = {
   trees: [],
   woodFloor,
   // (each prop's random choices follow from its place in this list: add new ones at the end of their file's list)
-  props: [...waterProps, ...railProps, ...sceneryProps, ...paddies, ...yardProps, ...highwayProps, ...woodProps, ...fillerProps, ...bankProps],
-  // (the castle, the lake and the town; and in the first centuries the houses and fields south of the river)
-  view: { target: [-20, 0, -80], distance: 390, azimuth: 0.45, polar: 1.02 },
+  props: [...waterProps, ...railProps, ...sceneryProps, ...paddies, ...yardProps, ...highwayProps, ...woodProps, ...fillerProps, ...bankProps, ...fabricProps, ...streetProps],
+  // (the castle at the back, the moats and the merchants' streets in the middle, the river and the foot soldiers' rows in
+  // front; before 1603 the villages south of the river lie along the lower edge)
+  view: { target: [5, 0, -112], distance: 322, azimuth: 0.4, polar: 0.95 },
 };

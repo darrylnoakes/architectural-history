@@ -1,7 +1,8 @@
 import { P, keiTruck, lamp, mix, tint, vendingMachine, type Builder, type SiteProp } from '@ah/kit';
 import { soup } from '../lineages/farm/shared';
 import { bales, smallBoat } from '../lineages/station/shared';
-import { FOUNDED, WATER } from './plan';
+import { FOUNDED, WATER, rect, type Rect } from './plan';
+import { Layers, frame } from './small';
 
 /*
  * What stands on the open ground of the town between the plots.
@@ -146,9 +147,30 @@ function timberYard(b: Builder, r: Rect4): void {
   }
 }
 
-/** White cloth laid out on the river bank to bleach in the sun. */
-function bleaching(b: Builder, x0: number, x1: number, z: number): void {
-  for (let x = x0, i = 0; x + 12 < x1; x += 14, i++) for (const s of [0, 1]) if ((i + s) % 4) b.box(12, 0.08, 0.7, s ? P.white : P.hinoki, { at: [x + 6, 0.06, z + s * 1.3], ...flat });
+/**
+ * A bleaching ground: lengths of hemp cloth, a foot and a half wide and ten metres long, pegged out side by side on the
+ * grass and wetted from buckets until the sun has made them white. The hemp cloth of Omi was sold bleached.
+ */
+function bleaching(b: Builder, x0: number, x1: number, z0: number, z1: number): void {
+  const L = new Layers();
+  const f = frame(0, 0, 0);
+  const tones = [0xf0ead9, 0xe7dcc0, 0xf4f0e6, 0xdccba4];
+  for (let x = x0, i = 0; x + 10 < x1; x += 13.5, i++)
+    for (let z = z0, k = 0; z + 0.5 < z1; z += 0.95, k++) {
+      if ((i * 7 + k * 3) % 11 > 7) continue;
+      const a = x + ((k * 5) % 7) * 0.18;
+      const n = 5;
+      // (the cloth lies in low waves over the grass)
+      for (let j = 0; j < n; j++) {
+        const [u, v] = [a + (j * 9.6) / n, a + ((j + 1) * 9.6) / n];
+        const [y, w] = [0.1 + (j % 2) * 0.1, 0.1 + ((j + 1) % 2) * 0.1];
+        const s = Math.sin(j + k) * 0.06;
+        L.of(tint(tones[(k + i) % 4], (j % 2) * -0.02)).quad(f(u, y, z + 0.46 + s), f(v, w, z + 0.46 + s), f(v, w, z + s), f(u, y, z + s));
+      }
+      for (const e of [a, a + 9.6]) L.box(P.bamboo, f, e - 0.04, e + 0.04, 0, 0.5, z, z + 0.08, false);
+    }
+  for (let x = x0 + 11.4; x < x1; x += 13.5) for (const z of [z0 + 2, z1 - 3]) L.box(P.hinoki, f, x, x + 0.7, 0, 0.6, z, z + 0.7);
+  L.add(b);
 }
 
 /** A ladder with a bell, for the fire watch. */
@@ -248,112 +270,37 @@ const THINGS: [number, number, Draw][] = [
   }],
   [1650, 0, (b) => beds(b, [-224, -203, -32, -22], 'both')],
 
-  // ---- behind the houses on the north side of the harbour street
-  [1650, 1970, (b) => {
-    for (const x of [-133, -112, -91]) beds(b, [x, x + 17, -154, -147.5], x === -112 ? 'tree' : '');
-  }],
-  [1970, 0, (b) => {
-    beds(b, [-133, -116, -154, -147.5], 'shed');
-    beds(b, [-91, -74, -154, -147.5], 'tree');
-  }],
-  [1650, 1965, (b) => beds(b, [-12, 26, -154, -147.5], 'tree')],
-  [1965, 0, (b) => {
-    lot(b, [-12, 28, -154.5, -147], { gravel: true, full: 3, truck: true });
-    refuse(b, -66.8, -103.4);
-  }],
-
-  // ---- the west side of the main street, down to the middle moat
-  [1650, 1970, (b) => {
-    beds(b, [66.5, 75.8, -211, -193]);
-    beds(b, [66.5, 75.8, -259, -241], 'shed');
-    beds(b, [66.5, 75.8, -301, -289]);
-  }],
-  [1650, 1900, (b) => {
-    dryingYard(b, [66.5, 75.8, -235, -217]);
-    dryingYard(b, [66.5, 75.8, -283, -265]);
-  }],
-  [1900, 1970, (b) => {
-    beds(b, [66.5, 75.8, -235, -217], 'tree');
-    beds(b, [66.5, 75.8, -283, -265]);
-  }],
-  [1970, 0, (b) => {
-    beds(b, [66.5, 75.8, -211, -193], 'shed');
-    lot(b, [66.5, 75.8, -235, -217], { full: 5 });
-    beds(b, [66.5, 75.8, -259, -241], 'tree');
-    lot(b, [66.5, 75.8, -283, -265], { gravel: true, full: 4, truck: true });
-    beds(b, [66.5, 75.8, -301, -289]);
-  }],
+  [1965, 0, (b) => refuse(b, -66.8, -103.4)],
   // the filled north side of the outer moat is let as allotments
   [1937, 0, (b) => {
     for (const [x0, x1, e] of [[66, 84, ''], [87, 104, 'shed'], [121, 139, 'tree'], [142, 160, ''], [163, 181, 'shed'], [184, 202, 'tree'], [205, 222, '']] as [number, number, '' | 'shed' | 'tree'][]) beds(b, [x0, x1, -337, -326], e);
   }],
 
-  // ---- the east side, inside the outer moat, later along the street on its line
-  [1650, 1889, (b) => {
-    dryingYard(b, [184, 215, -116.7, -113.2]);
-  }],
-  [1650, 1972, (b) => {
-    beds(b, [212.4, 216.8, -245, -190]);
-    beds(b, [211.3, 216.5, -174, -151]);
-  }],
-  [1650, 1927, (b) => beds(b, [211.3, 216.5, -148, -128])],
-  [1976, 0, (b) => lot(b, [211.3, 221.5, -149, -128], { full: 5 })],
-  [1650, 1968, (b) => beds(b, [212.3, 217, -112, -84])],
-  [1972, 0, (b) => {
-    beds(b, [212.4, 218, -245, -222], 'shed');
-    lot(b, [212.4, 218, -218, -192], { gravel: true, full: 5 });
-    lot(b, [211.3, 221.5, -174, -151], { full: 6 });
-  }],
-  [1968, 0, (b) => lot(b, [212.5, 220, -112, -84], { full: 6 })],
   [1958, 0, (b) => park(b, [203, 224, -81, -65], 4)],
 
   // ---- between the outer moat and the river
-  [1700, 1880, (b) => {
-    for (const [x0, x1] of [[-184, -72], [-46, 72], [106, 224]]) bleaching(b, x0, x1, -16.6);
-  }],
   [1640, 1900, (b) => {
     timberYard(b, [101, 116, -36, -20]);
     timberYard(b, [71, 79.5, -36, -20]);
     boatsAshore(b, [[128, -13.4, 0.1], [136, -13.6, 0], [150, -13.4, 0.15]]);
   }],
-  [1660, 1900, (b) => {
-    dryingYard(b, [173, 203, -36, -21]);
-    beds(b, [199, 214, -61, -47], 'tree');
-  }],
+  [1660, 1900, (b) => dryingYard(b, [174, 190, -36.5, -21])],
   [1660, 1889, (b) => dryingYard(b, [236, 262, -33, -21])],
   [1640, 1928, (b) => {
     fireLadder(b, -67, -48);
     fireLadder(b, 71, -183);
   }],
   [1700, 0, (b) => jizo(b, 99.5, -47.5, 0)],
-  [1900, 1956, (b) => {
-    beds(b, [173, 203, -36, -21], 'both');
-    beds(b, [199, 214, -61, -47], 'tree');
-  }],
-  [1900, 1975, (b) => {
-    beds(b, [101, 116, -36, -21], 'tree');
-    beds(b, [71, 79.5, -36, -21]);
-  }],
-  [1956, 0, (b) => {
-    lot(b, [174, 205, -36, -21], { gravel: true, full: 3, truck: true });
-    beds(b, [198, 206, -61, -47], 'tree');
-  }],
   [1975, 0, (b) => {
     coinLaundry(b, 109, -28);
     lot(b, [71, 79.5, -36, -21], { full: 5 });
   }],
   [1962, 0, (b) => {
     for (const [x0, x1] of [[-188, -72], [-48, 76], [100, 256], [309, 466]]) bankPath(b, x0, x1);
-    refuse(b, -52.5, -46.8);
   }],
-  // the foot soldiers' lane, west part: what the houses of the 1920s to the 1990s leave open
-  [1978, 0, (b) => {
-    lot(b, [-155, -133, -36.5, -21], { full: 5 });
-    beds(b, [-129, -103, -34, -21], 'both');
-    park(b, [-48, -24, -36, -20], 4);
-    lot(b, [-156, -134, -60, -46], { gravel: true, full: 4, truck: true });
-  }],
-  [2010, 0, (b) => lot(b, [-184, -159, -36.5, -21], { full: 5 })],
+  [1978, 0, (b) => park(b, [-48, -24, -36, -20], 4)],
+  // ---- the meadow on the south bank
+  [1700, 1880, (b) => bleaching(b, 142, 196, 17.5, 24)],
 
   // ---- the school's courts, where the retainers' last house stood
   [1937, 0, (b) => {
@@ -363,18 +310,10 @@ const THINGS: [number, number, Draw][] = [
   }],
 
   // ---- the station quarter before it is built up: market gardens, and the goods yard
-  [1650, 1795, (b) => beds(b, [184, 209, -245, -222], 'both')],
   [1892, 1955, (b) => {
-    beds(b, [234, 262, -61, -42], 'shed');
-    beds(b, [234, 262, -38, -20], 'tree');
+    beds(b, [234, 250, -61, -42], 'shed');
+    beds(b, [234, 250, -38, -20], 'tree');
   }],
-  [1892, 1965, (b) => {
-    beds(b, [236, 261, -112, -93], 'tree');
-    beds(b, [236, 261, -89, -70], 'shed');
-    beds(b, [236, 261, -250, -224], 'both');
-    beds(b, [236, 261, -281, -256]);
-  }],
-  [1946, 1975, (b) => beds(b, [241, 261, -148, -124], 'shed')],
   [1892, 1971, (b) => timberYard(b, [275, 286, -156, -112])],
   // ---- the strip between the station road and the railway
   [1950, 0, (b) => {
@@ -440,6 +379,14 @@ const moorings: SiteProp = {
     }
   },
 };
+
+/** The ground of what is above, as far as it lies among the houses of the town (see lots.ts). */
+export const KEPT: { r: Rect; from: number; to: number }[] = [
+  [-226, -202, -152, -78, 1640, 0], [-224, -203, -32, -22, 1650, 0], [203, 224, -81, -65, 1958, 0], [101, 116, -36, -20, 1640, 1900], [71, 79.5, -36, -20, 1640, 1900],
+  [174, 190, -36.5, -21, 1660, 1900], [-68, -66, -49, -47, 1640, 1928], [70, 72, -184, -182, 1640, 1928], [98.4, 100.6, -48.6, -46.4, 1700, 0], [101, 117, -34, -23, 1975, 0], [71, 79.5, -36, -21, 1975, 0],
+  [-48, -24, -36, -20, 1978, 0], [66, 222, -338, -322, 1937, 0], [275, 286, -156, -112, 1892, 1971], [275, 286, -334, -272, 1950, 0], [275, 286, -56, -26, 1950, 0], [275, 286, -266, -214, 1972, 0], [275, 286, -92, -62, 1972, 0],
+  [-68.5, -65, -104.5, -102.5, 1965, 0], [-203, -198.6, -152, -137, 1905, 0], [207.5, 260.5, -61.5, -16, 1956, 0], [233, 250.5, -62, -19, 1892, 1955],
+].map(([x0, x1, z0, z1, from, to]) => ({ r: rect(x0, x1, z0, z1), from, to: to || Infinity }));
 
 /** One prop for each pair of years. */
 export const yardProps: SiteProp[] = [moorings];

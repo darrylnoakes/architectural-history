@@ -72,7 +72,7 @@ import japan from '@ah/japan';
 import india from '@ah/india';
 import egypt from '@ah/egypt';
 import israel from '@ah/israel';
-import { Land, STREET_STYLES, roadWidth } from '../src/world/land';
+import { Land, STREET_STYLES, carriageway, pavementOf } from '../src/world/land';
 
 const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt, israel };
 const region = regions[process.argv[2] ?? 'china'];
@@ -386,7 +386,7 @@ function toStreet(x: number, z: number, year: number): number {
       const dz = bz - az;
       if (!dx && !dz) continue;
       const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
-      best = Math.min(best, Math.hypot(x - (ax + t * dx), z - (az + t * dz)) - HALF[r.kind]);
+      best = Math.min(best, Math.hypot(x - (ax + t * dx), z - (az + t * dz)) - (r.width !== undefined ? r.width / 2 : HALF[r.kind]));
     }
   }
   for (const q of site.squares) {
@@ -598,9 +598,9 @@ for (const year of years) {
   const st = STREET_STYLES[era.env.streets];
   site.roads.forEach((r, n) => {
     if ((r.since ?? -Infinity) > year || (r.until ?? Infinity) <= year) return;
-    const w = roadWidth(r.kind, st);
+    const w = carriageway(r, st);
     // (the pavement, less the outer metre of it that fronts, steps and eaves may lap onto; a path has none)
-    if (st.pavement > 1 && r.kind !== 'path') for (const k of ribbon(n, w / 2 + st.pavement - 1)) L.pave[k] = n + 1;
+    if (pavementOf(r, st) > 1) for (const k of ribbon(n, w / 2 + st.pavement - 1)) L.pave[k] = n + 1;
     for (const k of ribbon(n, w / 2)) L.road[k] = n + 1;
     for (const k of ribbon(n, w / 2 - 0.5)) L.core[k] = n + 1;
   });

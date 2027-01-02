@@ -40,13 +40,15 @@ const patch = (x0: number, x1: number, z0: number, z1: number, step: number, fin
   x0: snap(xs, x0) + 0.06, x1: snap(xs, x1) - 0.06, z0: snap(zs, z0) + 0.06, z1: snap(zs, z1) - 0.06, step, ...(fine ? { fine } : {}),
 });
 
-const SHORE: [number, number] = [-264, -198];
+const SHORE: [number, number] = [-292, -198];
 export const PATCHES: Patch[] = [
   // the castle and its town: the three moats and the quays, the stroll garden's pond, the pit under the playhouse's stage
-  patch(-285, 250, -350, -56, 2.7, { x: [SHORE, [-134, -98], [-84, -32], [50, 66], [68, 108], [198, 233]], z: [[-337, -321], [-308, -250], [-226, -156], [-136, -86], [-79, -63]], coarse: 10 }),
-  patch(-285, -190, -410, -350, 3), // the shore at the lake station
-  patch(-285, -190, -56, -22, 2.6), // the old landing
-  patch(-285, -190, 24, 285, 2.6, { x: [SHORE], z: [], coarse: 9 }), // the shore south of the river
+  patch(-312, 250, -350, -56, 2.7, { x: [SHORE, [-134, -98], [-84, -32], [50, 66], [68, 108], [198, 233]], z: [[-337, -321], [-308, -250], [-226, -156], [-136, -86], [-79, -63]], coarse: 10 }),
+  patch(-312, -190, -410, -350, 3), // the shore at the lake station
+  patch(-312, -190, -56, -22, 2.6), // the old landing
+  patch(-312, -190, 24, 285, 2.6, { x: [SHORE], z: [], coarse: 9 }), // the shore south of the river
+  patch(-312, -190, -600, -410, 5), // and the open shore on either side of the town
+  patch(-312, -190, 285, 520, 5),
   patch(-60, 72, 20, 142, 2.2), // the ring ditches and the village moat
   patch(91, 152, 26, 92, 2.2), // the moated houses
   patch(160, 242, 188, 312, 2.6), // the keyhole tomb and its ditch

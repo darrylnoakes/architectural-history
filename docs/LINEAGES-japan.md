@@ -195,7 +195,9 @@ As built in `packages/region-japan/src/site.ts`, `plots.ts` and `town/`. World a
 plain is level at y = 0 and all water stands at y = -1.2. Coordinates are metres.
 
 **The ground.** The lake fills the west side (`Site.lake`, its sheet ending at x -230); every plot on the
-water has its back edge on that line, and between the quays the shore wanders a few metres west of it. The
+water has its back edge on that line, and between the quays the shore runs in small bays and points west of it, with
+sand, reeds, pines and a spit south of the river's mouth; stone holds it under the castle from 1607, concrete
+along the south shore from 1986. The
 river runs west along z = 0 to the lake. The highway runs north and south at x = 88 and crosses it at the
 great bridge. Through the town its line is straight because Hikone, like many castle towns, re-cut its river, the
 Seri, when it was laid out (1603); above the town it still bends, and until 1603 an old arm shows where it ran.
@@ -219,8 +221,9 @@ north-east and the east, and mountains stand across the lake.
   ground; forts and then the stone castle stand on the hill by the lake.
 - The wars of 1573 strike three houses and the market; the shrine burns in 1571 by its own history.
 
-**The refounding, 1603.** The houses, market, lord's house and landing are cleared, and the town moves over
-the river.
+**The refounding, 1603 to 1622.** The lord's house is cleared and the castle begun; the inner moat is dug by 1604,
+the middle one in 1605, the outer one side by side from 1608 to 1610. The houses, market and landing of the old
+settlement follow over the river from 1605 to 1610.
 - Three moats fed from the lake: the inner round the hill (z -300 and -164, x -108), the middle carrying its
   south side east and turning north at x 58, the outer round the town (z -329, x 225, z -70).
 - The masugata gate stands where the highway meets the outer moat, at (88, -81). Its trap turns the road east
@@ -230,8 +233,15 @@ the river.
 - The retainers' houses, the lord's garden and later the domain school lie between the inner and middle moats
   (samurai street, z -176); the temple row in the north-east corner; the foot soldiers' rows on a lane outside
   the outer moat (z -41).
-- Plank-roofed houses go up between 1603 and 1614 on the harbour and main streets; the streets behind fill
-  from 1640 to about 1720; from 1650 houses return along the highway south of the bridge.
+- Plank-roofed houses go up between 1605 and 1616 on the harbour and main streets; the streets behind fill
+  from 1626 to about 1720; from 1650 houses return along the highway south of the bridge.
+- Between the plots stand the houses of `town/lots.ts` and `fabric.ts`: fronts on every street, and behind them
+  rented rows, storehouses, sheds, workshops, wells and small beds. Each lot has its own life, down to the
+  plastered, signboard, mortar and siding fronts, car parks and small flats of our time.
+- The foot soldiers' companies fill the two blocks between the outer moat and the river from 1611 to about 1650.
+  The model is the quarter of the Zenri companies at Hikone, on the same ground between moat and Seri: lots about
+  9 m wide and 18 m deep, a small house behind a fence and a gate, watchmen's boxes at the corners. The width of
+  its lanes was not found; here the lane is 3.6 m and the alleys 1.8 m.
 
 **After 1868.** The gate goes in 1873 and its stone walls stay; a road round it follows in 1885. The first
 station (1882) stands on the shore north of the castle at (-220, -360), where trains met steamers, and its
@@ -243,7 +253,9 @@ Mulberries and tea grow where the retainers' houses stood until the girls' schoo
 school (1966) and the estates of the 1980s; the Shinkansen viaduct (1964) at x 541 and the
 expressway beyond it. The clean plant stands near the interchange. South of the river the lake hotel (1934) and the resort
 tower (1989) stand on the shore road, and the shopping centre (1996) and the second factory on the ring road of
-1979 (z 320). The arcade covers part of the harbour street from 1961; one plastered shop stays.
+1979 (z 320). The arcade covers part of the harbour street from 1961; one plastered shop stays. In the same year a joint
+concrete row of five shops, built against fire, takes the place of two houses on the main street (Hikone had such a
+row in 1961).
 
 **The great roads** (`town/highway.ts`). The new national road (Route 8) passes east of the town from 1959, two
 lanes, with its own bridge and, later, petrol stations, diners and shops along it. The expressway follows on
@@ -261,8 +273,8 @@ by piece as the land is taken, most of them before 1400.
 block by block from 1968 to 1979; plastic houses follow in 1982, and solar panels from 2012.
 
 **The open ground** (`town/yards.ts`). From about 1640 to the 1890s the gaps hold kitchen gardens (chiefly along
-the foot soldiers' lane), drying yards, dyers' racks and timber stacks by the river, cloth bleaching on the
-bank, fire ladders, and rice bales and boats at the harbour. In the 20th century the gardens are taken one by
+the foot soldiers' lane), drying yards, dyers' racks and timber stacks by the river, strips of hemp cloth bleaching on
+the meadow of the south bank, fire ladders, and rice bales and boats at the harbour. In the 20th century the gardens are taken one by
 one: a rented row (1927 to 1941), a block of stair flats (1973 to 2010) and twelve small detached houses on the
 foot soldiers' lane, two more by the Shinkansen street, and car parks let by the month, allotments, three small
 parks, tennis courts, a coin laundry and a path along the river. The old harbour is a boat yard from 1905 and a
@@ -279,6 +291,10 @@ the stroll garden, a merchant's house, the honjin and three other inns, two brew
 playhouse, the cinema, the lake station, the tower school, the town hall, the column bank, the brick mill,
 the Vories school and house, the glass bank, two thatched farmhouses and one with a gatehouse. The shrine has
 one plot and goes through all its stages.
+
+**The ways.** Footpaths and cart tracks are 1 to 2.5 m wide and bend with the land; the highway is a path until 700 and
+5 to 5.5 m after it. In our time only the main street, the station's streets and the roads at the gate have raised
+pavements; the rest are asphalt with white side lines, lidded gutters and poles at the edge.
 
 **Height.** Nothing in the old town but the keep stands above about 12 m before 1925, or above about 20 m
 after; the two tall towers belong to the station (2014) and the shore (1989).
