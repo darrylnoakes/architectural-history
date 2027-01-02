@@ -26,7 +26,6 @@ export const pillaredStorehouse: BuildingDef = {
   ],
   modelledOn: 'Generic, after the storehouses at Beersheba (excavated by Yohanan Aharoni, 1969 to 1975) and the pillared buildings of Megiddo; the size is within the range of those excavated, the setting invented',
   build(b) {
-    b.noCollide();
     const stone = P.fieldStone, mud = b.pick([P.mudPlasterLevant, tint(P.mudPlasterLevant, -0.02)]), roofC = tint(P.mudPlasterLevant, 0.03);
     const earth = tint(P.rendzinaSoil, -0.03);
     floors(b, [[-14.6, 14.6, 3, 17.6], [-5, 5, 17.6, 18.6], [-1, 1, -15, 3]], 0.03, earth);
@@ -76,6 +75,7 @@ export const pillaredStorehouse: BuildingDef = {
       const run = D - T * 2;
       b.sym((s) => {
         b.pillarRow(run, 2.75, tint(P.mizziLimestone, -0.03), { at: [cx + s * PX, 0.05, ZC], axis: 'z', n: 9, size: 0.5, between: 'troughs', gaps: [0, 3, 7], lintel: cut ? 'none' : 'timber', seed: seed + 4 + s });
+        for (let i = 0; i < 9; i++) b.collider(0.5, 0.5, { at: [cx + s * PX, 0, ZC - run / 2 + 0.25 + (i * (run - 0.5)) / 8] }); // the pillars; the troughs are low
         b.ashlar(2.75, run, 0, stone, { at: [cx + s * (PX + 1.65), 0.07, ZC + run / 2], rot: [-Math.PI / 2, 0, 0], manner: 'rubble', course: 0.6, stone: 0.6, stones: 48 });
       });
       const J = 0xb08a68;

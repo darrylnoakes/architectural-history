@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { fingerprint, getMaterials, PANES, type Built, type Part, type RuinPiece, type RuinPlan } from './builder';
+import { fingerprint, getMaterials, PANES, type Built, type Collider, type Part, type RuinPiece, type RuinPlan } from './builder';
 import { mulberry32 } from './rng';
 import { hash2, smoothstep, valueNoise } from './noise';
 
@@ -600,6 +600,8 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
     return y;
   };
   const built = (x: number, z: number, y: number) => { const k = standKey(x, z), v = stand.get(k); if (v === undefined || v < y) stand.set(k, y); };
+  /** What still stands in a walker's way: every wall and post left higher than one can step over. */
+  const solid: Collider[] = [];
   /** Where fabric fell from, for the rubble: place, the way the wall faced, how much came down, and its colour. */
   const fell: { x: number; z: number; nx: number; nz: number; v: number; c: RGB; base: number }[] = [];
 
@@ -678,6 +680,7 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
       else { snap(p, top, ax, az, c); out.end(); }
     }
     built(q.x, q.z, Math.min(top, q.y1));
+    if (Math.min(top, q.y1) - q.base > 0.7) solid.push({ x: q.x, z: q.z, w: q.r * 1.8, d: q.r * 1.8, rotY: 0 });
     const round = q.list.some((e) => e.facets > 5);
     if (top < q.y1 && round && q.r > 0.17 && h > 2.2 && rng() < [1, 0.85, 0.6, 0.35][age]) {
       const r = Math.min(q.r, 1.1), way = fallWay + range(-0.25, 0.25), len = Math.max(0.5, r * 1.9), n = Math.min(5, Math.floor((q.y1 - top) / len));
@@ -798,6 +801,16 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
         out.quad(D, C, C2, D2, green ? mix(shade(k, lit), hash2(k, 3) < 0.5 ? MOSS : GRASS[0], green) : shade(k, lit));
         if (e.a0 + e.a1 > 2 * ground(ua) + 0.1 && !(s.trim && t < 0.12)) out.quad(A, A2, B2, B, mul(stuff, 0.85));
         if (!s.trim || t > 0.3) { const [x, z] = at((ua + ub) / 2); built(x, z, Math.min(e.b0, e.b1)); if (ub - ua > 0.8) { const [x1, z1] = at(ua + 0.2), [x2, z2] = at(ub - 0.2); built(x1, z1, e.b0); built(x2, z2, e.b1); } }
+      }
+    }
+    if (outer && !s.trim) {
+      const inWay = (i: number) => { const g = ground((us[i] + us[i + 1]) / 2); return cols[i].some((e) => e.a0 - g < 1.5 && Math.max(e.b0, e.b1) - g > 0.7); };
+      for (let i = 0; i < n; i++) {
+        if (!inWay(i)) continue;
+        const ua = us[i];
+        while (i + 1 < n && inWay(i + 1)) i++;
+        const [x, z] = at((ua + us[i + 1]) / 2);
+        if (us[i + 1] - ua > 0.15) solid.push({ x, z, w: us[i + 1] - ua, d: Math.max(0.15, s.t), rotY: Math.atan2(-f.tz, f.tx) });
       }
     }
     // the upright ends: where a strip stands beside nothing, or beside something lower
@@ -1048,6 +1061,19 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
     const t = Math.min(1, Math.max(0, pos[i * 3 + 1] / 2.2)), f = 0.88 + 0.12 * t * t * (3 - 2 * t);
     col[i * 3] *= f; col[i * 3 + 1] *= f; col[i * 3 + 2] *= f;
   }
+  // trees, graves and banks stand as they did, and one can still walk up to what is on solid ground
+  const whole = plan.pieces.filter((p) => p.state === 'whole');
+  const kept = like.colliders.filter((c) => ground(c.x, c.z) > 0.9 || whole.some((p) => c.x > p.x0 && c.x < p.x1 && c.z > p.z0 && c.z < p.z1 && p.y1 > 0.7 && c.w * c.d < 2 * (p.x1 - p.x0) * (p.z1 - p.z0) + 1));
+  const decks = like.decks.filter((d) => Math.abs(ground(d.x, d.z) - (d.yEnds === undefined ? d.y : (d.y + d.yEnds) / 2)) < 0.6);
+  // (a facing or a pier inside a wall that already stops a walker adds nothing)
+  const blocks = solid.filter((c, i) => {
+    const ux = (Math.cos(c.rotY) * c.w) / 2, uz = (-Math.sin(c.rotY) * c.w) / 2;
+    return !solid.some((o, j) => {
+      if (i === j || o.w * o.d < c.w * c.d || (o.w * o.d === c.w * c.d && j > i)) return false;
+      const cos = Math.cos(o.rotY), sin = Math.sin(o.rotY), inside = (x: number, z: number) => Math.abs((x - o.x) * cos - (z - o.z) * sin) < o.w / 2 + 0.15 && Math.abs((x - o.x) * sin + (z - o.z) * cos) < o.d / 2 + 0.2;
+      return inside(c.x - ux, c.z - uz) && inside(c.x + ux, c.z + uz);
+    });
+  });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
@@ -1061,7 +1087,7 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
   mesh.receiveShadow = true;
   const object = new THREE.Group();
   object.add(mesh);
-  return { object, parts: out.parts, bounds: g.boundingBox!.clone(), colliders: like.colliders, decks: [], cuts: like.cuts, triangles: n / 3, hasCutaway: false };
+  return { object, parts: out.parts, bounds: g.boundingBox!.clone(), colliders: [...blocks, ...kept], decks, cuts: like.cuts, triangles: n / 3, hasCutaway: false };
 }
 
 /** An opening with an arched head drawn with fewer corners: one cut through a wall need not be rounder than that. */

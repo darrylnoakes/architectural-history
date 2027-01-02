@@ -47,7 +47,6 @@ export const marketHall: BuildingDef = {
     { year: 1990, note: 'By about 1990 the market has spilled out into the street under a tin canopy, with cheap clothes and housewares beside the vegetables. Weekly shopping has gone to the supermarket.' },
   ],
   build(b) {
-    b.noCollide();
     const rail = b.since(1950), tin = b.since(1990), cut = b.cutaway;
     const wall = P.whiteCityCream, green = P.doorGreenLevant, conc = tint(wall, -0.05), tile = P.tileWhite;
     // ---- ground: pavement round the hall, a yard behind
@@ -144,11 +143,15 @@ export const marketHall: BuildingDef = {
     leaves(b, 1.7, 2.3, P.whiteCityPlaster, [-6.6, 0.05, -11.9], '+z', 0.06);
     flats(b, [[-1.8, 2.5, 0.8, 0.5], [1.4, 2.5, 0.8, 0.5]], P.windowDark, [-9.5, 0, -16.5], '-z', 0.03);
     boxes(b, [[-12.6, -10.8, 0.05, 1.3, -11.8, -11.0]], P.steel);
+    b.collider(1.8, 0.8, { at: [-11.7, 0, -11.4] }); // the compressor
     b.collider(9.4, 4.6, { at: [-9.5, 0, -14.2] });
     boxes(b, [[-4.6, 8.4, 0, 1.9, -16.7, -16.4], [13.4, 19.7, 0, 1.9, -16.7, -16.4], [19.4, 19.7, 0, 1.9, -16.4, -10.6]], tint(wall, -0.04));
     b.collider(13, 0.3, { at: [1.9, 0, -16.5] }); b.collider(6.3, 0.3, { at: [16.5, 0, -16.5] });
+    b.collider(0.3, 5.8, { at: [19.55, 0, -13.5] });
     lorry(b, 4.0, -13.6, 0, 0x4f6a5c, P.stockadeTimber);
+    b.collider(5.6, 1.9, { at: [4.1, 0, -13.6] });
     // a two-wheeled cart resting on its shafts, and the beast that drew it
+    b.collider(2.4, 1.9, { at: [14.8, 0, -13.9] }); // the cart's bed and wheels; the shafts lie low
     b.loose(() => {
       boxes(b, [[13.6, 16.0, 0.75, 0.86, -14.6, -13.2], [13.6, 16.0, 0.86, 1.25, -14.6, -14.52], [13.6, 16.0, 0.86, 1.25, -13.28, -13.2]], P.stockadeTimber);
       for (const z of [-14.75, -13.05]) b.log(0.62, 0.1, P.cedarBeam, { at: [14.8, 0.02, z], axis: 'z', segs: 10, ...Q });
@@ -173,6 +176,7 @@ export const marketHall: BuildingDef = {
       boxes(b, Array.from({ length: 6 }, (_, i): Box6[] => { const x = cx0 + 0.2 + (i * (cx1 - cx0 - 0.4)) / 5; return [[x - 0.05, x + 0.05, 0.04, 3.05, 16.1, 16.2], [x - 0.05, x + 0.05, 0.04, 3.4, 11.95, 12.05]]; }).flat(), P.iron);
       for (let i = 0; i < 5; i++) {
         const x = cx0 + 2.6 + i * 5.08;
+        b.collider(2.8, 1, { at: [x, 0, 13.9] });
         b.loose(() => { boxes(b, [[x - 1.4, x + 1.4, 0.7, 0.78, 13.4, 14.4], [x - 1.35, x - 1.25, 0.04, 0.7, 13.5, 14.3], [x + 1.25, x + 1.35, 0.04, 0.7, 13.5, 14.3]], P.steel); });
         goods(b, i % 2 ? 'cotton' : 'fruit', [x, 0, 13.9], '+z', 0.78, i);
         if (i % 2 === 0) flats(b, [[0, 0, 1.4, 0.07]], P.windowLit, [x, 2.95, 14.4], '+z', 0);
