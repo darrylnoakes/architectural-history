@@ -559,6 +559,10 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
       const r = (i: number) => ((k + i + 0.5) * c < l.u0 || (k + i + 0.5) * c > l.u1 ? 0 : rawAt(l, k + i));
       const a = r(-2), b = r(-1), d = r(1), e = r(2);
       h = Math.min(h, Math.max(Math.min(a, b), Math.min(b, d), Math.min(d, e)) + 0.9);
+    } else if (l.u1 - l.u0 > 1.5 * c) {
+      // (nor do the four corners of a narrow tower stand as four posts)
+      const r = (i: number) => ((k + i + 0.5) * c < l.u0 || (k + i + 0.5) * c > l.u1 ? 0 : rawAt(l, k + i));
+      h = Math.min(h, Math.max(r(-1), r(1)) + 1.3);
     }
     l.known.set(k, h);
     return h;
@@ -606,7 +610,13 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
   const fell: { x: number; z: number; nx: number; nz: number; v: number; c: RGB; base: number }[] = [];
 
   /** Bare timber rots away, and iron is carried off. */
-  const rotten = (p: RuinPiece) => kind !== 'timber' && (wooden(p.rgb) || lum(p.rgb) < 0.022) && hash2(p.x0 * 3.1 + sx, p.z0 * 3.1 + p.y0) < [0.25, 0.6, 0.95, 1][age];
+  const rotten = (p: RuinPiece) => {
+    if (kind === 'timber') return false;
+    const dark = lum(p.rgb);
+    // (a grille, a bracket or a lamp up on a wall goes with the first winters, and no scrap of it is left)
+    const fitting = age > 0 && dark < 0.045 && p.y0 - p.base > 0.5 && Math.min(p.x1 - p.x0, p.y1 - p.y0, p.z1 - p.z0) < 0.12 && Math.max(p.x1 - p.x0, p.y1 - p.y0, p.z1 - p.z0) < 2.5;
+    return fitting || ((wooden(p.rgb) || dark < 0.022) && hash2(p.x0 * 3.1 + sx, p.z0 * 3.1 + p.y0) < [0.25, 0.6, 0.95, 1][age]);
+  };
 
   // columns and posts first: what rests on them asks whether they stand
   const posts: { x: number; z: number; y0: number; y1: number; r: number; base: number; list: { p: RuinPiece; facets: number }[] }[] = [];
@@ -695,7 +705,9 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
   for (const { p } of pillars) if (p.leans) { snap(p, p.base + 0.9, 0.05, 0.05, weather(p.rgb)); out.end(); }
 
   // the walls, from the lowest up
-  slabs.sort((a, b) => a.face.y0 - b.face.y0);
+  // (and what is stuck on them after them, for it stays only where the wall behind it does)
+  const stuck = (s: Slab) => s.trim && s.t < 0.3;
+  slabs.sort((a, b) => +stuck(a) - +stuck(b) || a.face.y0 - b.face.y0);
   const strip = (s: Slab, off: number, t: number, tops: (u: number, h: number) => number, outer: boolean, inner: boolean) => {
     const f = s.face, l = s.line, c = f.piece.rgb, dot = f.nx * l.nx + f.nz * l.nz > 0 ? 1 : -1;
     const mine = holes.filter((h) => {
@@ -756,30 +768,34 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
         }
         list = list.map((e) => ({ a0: e.a0, a1: e.a1, b0: Math.max(e.a0, Math.min(e.b0, ha - tilt)), b1: Math.max(e.a1, Math.min(e.b1, hb + tilt)) })).filter((e) => thick(e) > (s.trim ? 0.02 : 0.05));
       }
-      if (high && !carried[i]) list = list.map((e) => ({ ...e }));
+      if (stuck(s)) {
+        const [x, z] = at(um), y = standing(x, z) + 0.2;
+        list = list.filter((e) => Math.max(e.a0, e.a1) < y - 0.3).map((e) => ({ a0: e.a0, a1: e.a1, b0: Math.min(e.b0, y), b1: Math.min(e.b1, y) }));
+      }
       cols.push(list);
     }
     // nothing hangs in the air: what has no wall under it must be held at both its ends, and not span too far
     const held = (i: number, e: Span): boolean => (high ? carried[i] && e.a0 < f.y0 + 0.5 : e.a0 - ground(us[i]) < 0.75);
-    const touch = (a: Span | undefined, y0: number, y1: number) => !!a && a.b1 > y0 + 0.05 && a.a1 < y1;
-    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) for (let j = 0; j < cols[i].length; j++) {
-      const e = cols[i][j];
-      if (held(i, e)) continue;
-      // follow the run of hanging spans to the right
-      const run: [number, Span][] = [[i, e]];
-      let cur = e, r = i + 1;
-      for (; r < n; r++) {
-        const next = cols[r].find((q) => q.b0 > cur.a1 + 0.05 && q.a0 < cur.b1);
-        if (!next) break;
-        if (held(r, next)) break;
-        run.push([r, next]);
-        cur = next;
+    const touch = (a: Span, b: Span) => a.b1 > b.a0 + 0.05 && a.a1 < b.b0 - 0.05;
+    const beside = (u: number, e: Span) => { const [x, z] = at(u); return standing(x, z) > Math.min(e.b0, e.a0 + 0.6); };
+    const seen = new Set<Span>();
+    for (let i = 0; i < n; i++) for (const first of cols[i]) {
+      if (seen.has(first) || held(i, first)) continue;
+      // all that hangs together is judged together: the piers and panels over a wide shop window are one wall
+      const group: [number, Span][] = [[i, first]];
+      seen.add(first);
+      let left = false, right = false, a = i, b = i;
+      for (let g = 0; g < group.length; g++) {
+        const [k, e] = group[g];
+        if (k < a) a = k;
+        if (k > b) b = k;
+        if (k === 0) left ||= beside(us[0] - 0.35, e);
+        else for (const q of cols[k - 1]) if (touch(q, e)) { if (held(k - 1, q)) left = true; else if (!seen.has(q)) { seen.add(q); group.push([k - 1, q]); } }
+        if (k === n - 1) right ||= beside(us[n] + 0.35, e);
+        else for (const q of cols[k + 1]) if (touch(e, q)) { if (held(k + 1, q)) right = true; else if (!seen.has(q)) { seen.add(q); group.push([k + 1, q]); } }
       }
-      const right = r < n && cols[r].some((q) => q.b0 > cur.a1 + 0.05 && q.a0 < cur.b1 && held(r, q));
-      const left = i > 0 && cols[i - 1].some((q) => touch(q, e.a0, e.b0) && (held(i - 1, q) || pass > 0));
-      const w = us[run[run.length - 1][0] + 1] - us[i];
-      const ok = (left && right && w < 5.5) || ((left || right) && w < 0.55);
-      if (!ok) for (const [k, q] of run) cols[k] = cols[k].filter((m) => m !== q);
+      const w = us[b + 1] - us[a];
+      if (!((left && right && w < 5.5) || ((left || right) && w < 0.55))) for (const [k, q] of group) cols[k] = cols[k].filter((m) => m !== q);
     }
     // draw what is left
     const P = (u: number, y: number, back: boolean): number[] => {
