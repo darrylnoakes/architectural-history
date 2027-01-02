@@ -521,7 +521,12 @@ export class GroundMap {
           const room = lz < -p.hd ? Math.max(side, eb) : side;
           const d = Math.min((1 - n) * room, next[at] < 2 ? (next[at] - n) * room * 0.5 : 9);
           if (bounds > 0 && d < 1.3 && lz < p.hd + 1 && p.treat !== 'paved' && p.treat !== 'dust') to(p.treat === 'yard' ? soil : border, bounds * Math.min(1, 1.5 - d));
-          if (n > 0.93 && next[at] > 2) a *= 1 - (n - 0.93) * 6;
+          if (p.barren && next[at] > 2) {
+            // (trodden ground in the desert has no edge: it thins out into the sand, further here than there)
+            const r = Math.pow((lx / (p.hw + 4)) ** 4 + (lz / (p.hd + 4)) ** 4, 0.25);
+            const k = Math.min(1, Math.max(0, (1 - r) * 2.2 + (big - 0.5) * 0.9 + (mid - 0.5) * 0.3));
+            a *= k * k * (3 - 2 * k);
+          } else if (n > 0.93 && next[at] > 2) a *= 1 - (n - 0.93) * 6;
           if (p.state === 2) a *= 0.8;
         } else set(verge);
         if (rd < 3.4 && along > 0) {
