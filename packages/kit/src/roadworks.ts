@@ -465,9 +465,10 @@ export class Roadworks extends RoadNet {
 
   /**
    * A roundabout on the level. `arms` are roads' points, each from far away to the middle; they end at the ring, part
-   * round islands, and give way. `radius` is to the outer edge of the ring (18 to 28 m).
+   * round islands, and give way. `radius` is to the outer edge of the ring (18 to 28 m). `roads` gives single arms
+   * options of their own, by their place in the list: a style, what they pass over.
    */
-  roundabout(x: number, z: number, arms: RoadPoint[][], o: { radius?: number; lanes?: 1 | 2; style?: RoadStyleName | RoadStyle; join?: boolean; crossings?: boolean; island?: 'grass' | 'garden' | 'plain' } = {}): { ring: Way; arms: Way[] } {
+  roundabout(x: number, z: number, arms: RoadPoint[][], o: { radius?: number; lanes?: 1 | 2; style?: RoadStyleName | RoadStyle; join?: boolean; crossings?: boolean; island?: 'grass' | 'garden' | 'plain'; roads?: (RoadOpts | undefined)[] } = {}): { ring: Way; arms: Way[] } {
     const R = o.radius ?? 22;
     const style = typeof o.style === 'object' ? o.style : ROADS[o.style ?? 'street'];
     const st: RoadStyle = { ...ROADS.ring, lanes: o.lanes ?? 1, lane: o.lanes === 2 ? 4.2 : 5.4, surface: style.surface, line: style.line, shoulder: 0.5, walk: style.walk, verge: style.walk ? 0 : 1.2, lift: style.lift, rail: 'none' };
@@ -475,7 +476,7 @@ export class Roadworks extends RoadNet {
     let y = -1e9;
     for (let i = 0; i < 12; i++) y = Math.max(y, this.ground(x + Math.cos(i) * R, z + Math.sin(i) * R));
     const ring = this.addWay(new Way('ring', ringLine(x, z, mid, y + st.lift), st, 'ring'));
-    const legs = arms.map((pts, i) => this.road(pts, { id: `arm-${i}`, style, to: ring, corner: R * 0.75, join: o.join === false ? undefined : 'start', radius: 120 }));
+    const legs = arms.map((pts, i) => this.road(pts, { id: `arm-${i}`, style, to: ring, corner: R * 0.75, join: o.join === false ? undefined : 'start', radius: 120, ...o.roads?.[i] }));
     for (const leg of legs) this.mouth(leg, ring, { crossing: o.crossings ?? !!style.walk });
     this.island(ring, x, z, o.island ?? 'garden');
     return { ring, arms: legs };

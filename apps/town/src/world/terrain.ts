@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { P, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
+import { P, fieldsIn, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
 import { GroundMap } from './groundmap';
 import { groundMaterial } from './groundshader';
 import { riverCells, riverMesh, type RiverMesh } from './rivermesh';
@@ -930,7 +930,8 @@ export class Terrain {
    * only the digging has changed (a building with a pond or a ditch has come or gone), only the
    * ground round it is worked again, and only the streets that pass it.
    */
-  setEra(era: Era, year: number, instant: boolean) {
+  setEra(named: Era, year: number, instant: boolean) {
+    const era = fieldsIn(named, year);
     const squares = this.land.site.squares.filter((q) => (q.since ?? -Infinity) <= year).length;
     const lanes = this.land.roadsAt(year).map((r) => r.id).join(',');
     const dug = this.land.cutsVersion !== this.cutsVersion;

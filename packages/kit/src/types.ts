@@ -175,6 +175,10 @@ export interface Era {
     farmed?: number;
     /** How the fields are laid out and what parts one from the next. */
     fieldStyle?: FieldStyle;
+    /** Farmland inside a box [x0, z0, x1, z1] that is laid out otherwise than the rest: land enclosed before its neighbours. */
+    fieldPart?: { within: [number, number, number, number]; fieldSize?: [number, number]; fieldStyle?: FieldStyle };
+    /** Changes to the fields within the era, each from its own year on and in order: open fields laid out, or enclosed. */
+    fieldChanges?: ({ from: number } & Pick<Era['env'], 'fieldSize' | 'fieldTones' | 'fieldStyle' | 'fieldPart'>)[];
     /**
      * The ground between the buildings: the plots behind and beside them, trodden yards, verges and
      * the paths to the doors, painted from where the plots and the roads are. See `GroundStyle`.
