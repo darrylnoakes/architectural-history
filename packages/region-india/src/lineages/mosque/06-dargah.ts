@@ -156,8 +156,10 @@ const len = f === '-z' ? E * 2 : E * 2 - 0.8, us = [-4.6, -2.3, 0, 2.3, 4.6];
       flat(b, strokes(0, 4.35, 3.6, 0.42), green, { at: [0, 0, 0.8], z: 0.07 });
       // green flags on tall poles mark a shrine from far off
       b.sym((s) => {
-        b.beam([s * 3.1, 0, 0.7], [s * 3.1, 8.2, 0.7], 0.09, 0.09, P.bamboo);
-        b.extrude([[0, 0], [0, 0.95], [1.6, 0.48]], 0.04, green, { at: [s * 3.1, 7.1, 0.7], rotY: s > 0 ? -0.3 : 0.3, ...STILL });
+        b.loose(() => {
+          b.beam([s * 3.1, 0, 0.7], [s * 3.1, 8.2, 0.7], 0.09, 0.09, P.bamboo);
+          b.extrude([[0, 0], [0, 0.95], [1.6, 0.48]], 0.04, green, { at: [s * 3.1, 7.1, 0.7], rotY: s > 0 ? -0.3 : 0.3, ...STILL });
+        });
       });
     });
     b.sym((s) => b.collider(1.4, 1.6, { at: [CX + s * 1.75, 0, ZS] }));
@@ -165,10 +167,12 @@ const len = f === '-z' ? E * 2 : E * 2 - 0.8, us = [-4.6, -2.3, 0, 2.3, 4.6];
     // the fairground outside: trodden earth, two cloth booths for flowers and sweets
     b.box(32, 0.04, 6, P.dungFloor, { at: [0, 0, 15.4] });
     for (const [x, c] of [[-8.6, P.sindoor], [9.6, P.saffron]] as const) {
-      for (const dx of linspace(2, -1.2, 1.2)) for (const dz of [-0.8, 0.8]) b.box(0.08, dz < 0 ? 2.5 : 2.0, 0.08, P.bamboo, { at: [x + dx, 0, 14.4 + dz] });
-      b.box(2.9, 0.06, 2.1, c, { at: [x, 2.22, 14.4], rot: [0.3, 0, 0] });
-      b.box(2.4, 0.7, 1.0, P.tungOilWood, { at: [x, 0, 14.5] });
-      b.sym((s) => b.cyl(0.3, 0.16, P.marigold, { at: [x + s * 0.6, 0.7, 14.5], rTop: 0.36, segs: 7 }));
+      b.loose(() => {
+        for (const dx of linspace(2, -1.2, 1.2)) for (const dz of [-0.8, 0.8]) b.box(0.08, dz < 0 ? 2.5 : 2.0, 0.08, P.bamboo, { at: [x + dx, 0, 14.4 + dz] });
+        b.box(2.9, 0.06, 2.1, c, { at: [x, 2.22, 14.4], rot: [0.3, 0, 0] });
+        b.box(2.4, 0.7, 1.0, P.tungOilWood, { at: [x, 0, 14.5] });
+        b.sym((s) => b.cyl(0.3, 0.16, P.marigold, { at: [x + s * 0.6, 0.7, 14.5], rTop: 0.36, segs: 7 }));
+      });
     }
 
     // ---- 1930: an iron roof over the forecourt between the steps and the gate, and a clock on the gate

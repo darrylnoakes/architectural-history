@@ -177,10 +177,12 @@ export const casaDiRinghiera: BuildingDef = {
     b.box(0.6, 0.2, 0.6, stone, { at: [1.6, 0, 0.55] });
     washing(b, [-1.5, G + FH + 1.9, BZ1 + GD], [-1.3, G + FH + 1.6, FZ0], 4);
     washing(b, [-5.0, G + 1.9, BZ1 + GD], [-5.2, G + 1.7, FZ0], 4);
-    b.group({ at: [5.2, 0, 1.8], rotY: 0.4 }, () => {
-      b.box(1.8, 0.12, 1.0, P.oak, { at: [0, 0.6, 0] });
-      for (const s of [-1, 1]) b.cyl(0.45, 0.06, P.oakDark, { at: [0, 0.15, s * 0.55], rot: [Math.PI / 2, 0, 0], segs: 10 });
-      for (const s of [-1, 1]) b.beam([0.9, 0.66, s * 0.4], [2.0, 0.4, s * 0.4], 0.06, 0.06, P.oak);
+    b.loose(() => {
+      b.group({ at: [5.2, 0, 1.8], rotY: 0.4 }, () => {
+        b.box(1.8, 0.12, 1.0, P.oak, { at: [0, 0.6, 0] });
+        for (const s of [-1, 1]) b.cyl(0.45, 0.06, P.oakDark, { at: [0, 0.15, s * 0.55], rot: [Math.PI / 2, 0, 0], segs: 10 });
+        for (const s of [-1, 1]) b.beam([0.9, 0.66, s * 0.4], [2.0, 0.4, s * 0.4], 0.06, 0.06, P.oak);
+      });
     });
 
     b.collider(fl, fd, { at: [fx, 0, fzc] });

@@ -170,11 +170,13 @@ export const bastionGate: BuildingDef = {
     if (!b.since(FIXED)) {
       // a cannon on each bastion face, run up to the parapet
       b.sym((s) => {
-        b.group({ at: [s * 12.2, TOP, 2.6], rotY: s * -0.5 }, () => {
-          b.box(0.9, 0.55, 1.8, P.oak, { at: [0, 0.35, 0] });
-          b.sym((t) => b.log(0.42, 0.14, P.oakDark, { at: [t * 0.55, 0, 0.3], segs: 10 }));
-          b.group({ at: [0, 1.05, 0.2], rot: [-0.08, 0, 0] }, () => {
-            b.log(0.22, 2.6, P.bronze, { at: [0, -0.2, 0.6], axis: 'z', segs: 8 });
+        b.loose(() => {
+          b.group({ at: [s * 12.2, TOP, 2.6], rotY: s * -0.5 }, () => {
+            b.box(0.9, 0.55, 1.8, P.oak, { at: [0, 0.35, 0] });
+            b.sym((t) => b.log(0.42, 0.14, P.oakDark, { at: [t * 0.55, 0, 0.3], segs: 10 }));
+            b.group({ at: [0, 1.05, 0.2], rot: [-0.08, 0, 0] }, () => {
+              b.log(0.22, 2.6, P.bronze, { at: [0, -0.2, 0.6], axis: 'z', segs: 8 });
+            });
           });
         });
       });

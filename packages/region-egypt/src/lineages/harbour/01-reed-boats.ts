@@ -5,10 +5,12 @@ const silt = mix(P.nileMud, P.desertSand, 0.38);
 
 /** Fish split and hung on lines between forked sticks. */
 function fishRack(b: Builder, x: number, y: number, z: number, rotY: number): void {
-  b.group({ at: [x, y, z], rotY }, () => {
-    for (const k of [-1, 0, 1]) for (const s of [-1, 1]) b.beam([k * 1.5, 0, s * 0.45], [k * 1.5, 1.55, -s * 0.06], 0.07, 0.07, P.palmLog);
-    b.log(0.04, 3.4, P.palmLog, { at: [0, 1.38, 0], segs: 5 });
-    for (let i = 0; i < 7; i++) b.box(0.15, 0.5, 0.05, i % 2 ? 0xb9a58c : 0xa58d74, { at: [-1.35 + i * 0.45, 0.86, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at: [x, y, z], rotY }, () => {
+      for (const k of [-1, 0, 1]) for (const s of [-1, 1]) b.beam([k * 1.5, 0, s * 0.45], [k * 1.5, 1.55, -s * 0.06], 0.07, 0.07, P.palmLog);
+      b.log(0.04, 3.4, P.palmLog, { at: [0, 1.38, 0], segs: 5 });
+      for (let i = 0; i < 7; i++) b.box(0.15, 0.5, 0.05, i % 2 ? 0xb9a58c : 0xa58d74, { at: [-1.35 + i * 0.45, 0.86, 0], jitter: false });
+    });
   });
 }
 
@@ -60,11 +62,11 @@ export const reedBoats: BuildingDef = {
     skiff(b, [6.5, WATER, 8], UP + 0.15, 5.2);
     person(b, [6.9, WATER + 0.3, 8.05], UP, { bare: true, pole: 2.6 });
     person(b, [5.0, WATER + 0.35, 7.8], UP, { bare: true, sit: true });
-    b.beam([-7.1, WATER + 0.7, -47.2], [-7.6, f(-52) + 0.5, -52], 0.04, 0.04, P.reedMat);
+    b.loose(() => b.beam([-7.1, WATER + 0.7, -47.2], [-7.6, f(-52) + 0.5, -52], 0.04, 0.04, P.reedMat));
 
     // stakes, with a mallet by one of them
     for (const [x, z] of [[0.2, -53.2], [-7.6, -52.1], [5.4, -53.6]]) b.cyl(0.11, 1.0, P.palmLog, { at: [x, f(z) - 0.2, z], rTop: 0.09, segs: 6, rot: [0.12, 0, 0.05] });
-    b.beam([0.7, f(-53.4) + 0.08, -53.4], [1.4, f(-53.4) + 0.08, -53.1], 0.14, 0.14, P.palmLog);
+    b.loose(() => b.beam([0.7, f(-53.4) + 0.08, -53.4], [1.4, f(-53.4) + 0.08, -53.1], 0.14, 0.14, P.palmLog));
 
     // fish, nets, pots and the people of the beach
     fishRack(b, -9.8, 0.05, -61.5, 0.15);

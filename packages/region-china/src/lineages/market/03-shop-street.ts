@@ -89,32 +89,40 @@ export const shopStreet: BuildingDef = {
       // ---- the shop: a counter across the front, shelves of goods behind it
       const trade = b.pick(['cloth', 'pots', 'grain', 'tea'] as const);
       b.box(w - 1.6, 0.9, 0.5, tint(wood, 0.08), { at: [xc - 0.4, 0.15, ZF - 0.9] });
-      b.box(w - 0.8, 1.9, 0.4, tint(wood, -0.08), { at: [xc, 0.15, ZB + 0.45] });
-      for (let k = 0; k < 3; k++) {
-        b.box(w - 1.0, 0.16, 0.32, trade === 'cloth' ? b.pick([P.doorBlue, P.cream, P.doorRed, P.ochreWash]) : trade === 'grain' ? P.sand : tint(wood, 0.12), { at: [xc, 0.5 + k * 0.5, ZB + 0.5] });
-      }
+      b.loose(() => { b.box(w - 0.8, 1.9, 0.4, tint(wood, -0.08), { at: [xc, 0.15, ZB + 0.45] }); });
+      b.loose(() => {
+        for (let k = 0; k < 3; k++) {
+          b.box(w - 1.0, 0.16, 0.32, trade === 'cloth' ? b.pick([P.doorBlue, P.cream, P.doorRed, P.ochreWash]) : trade === 'grain' ? P.sand : tint(wood, 0.12), { at: [xc, 0.5 + k * 0.5, ZB + 0.5] });
+        }
+      });
       // ---- out in the street: an awning, a table of goods, a banner or a signboard
-      if (i === 0 || b.chance(0.7)) {
-        const ad = 2.0;
-        const mat = b.pick([P.reed, tint(P.reed, -0.06), P.bamboo]);
-        const aw = w - 1.0;
-        b.box(aw, 0.05, ad + 0.1, mat, { at: [xc, gF - 0.55 - 0.2, ZF + ad / 2], rot: [0.2, 0, 0] });
-        for (const s of [-1, 1]) b.cyl(0.04, gF - 0.95, P.bamboo, { at: [xc + (s * aw) / 2 - s * 0.1, 0, ZF + ad - 0.05], segs: 5 });
-      }
-      b.box(1.4, 0.75, 0.7, tint(wood, 0.1), { at: [xc + b.range(-0.6, 0.6), 0, ZF + 1.2] });
-      for (let k = 0; k < 3; k++) {
-        const gx = xc - 0.45 + k * 0.45;
-        if (trade === 'pots') jar(b, [gx, 0.75, ZF + 1.2], 0.4, b.pick([P.terracotta, P.cream, P.glazeGreen]));
-        else basket(b, [gx, 0.75, ZF + 1.2], trade === 'tea' ? P.leafDark : trade === 'grain' ? P.sand : P.leaf, 0.18);
-      }
+      b.loose(() => {
+        if (i === 0 || b.chance(0.7)) {
+          const ad = 2.0;
+          const mat = b.pick([P.reed, tint(P.reed, -0.06), P.bamboo]);
+          const aw = w - 1.0;
+          b.box(aw, 0.05, ad + 0.1, mat, { at: [xc, gF - 0.55 - 0.2, ZF + ad / 2], rot: [0.2, 0, 0] });
+          for (const s of [-1, 1]) b.cyl(0.04, gF - 0.95, P.bamboo, { at: [xc + (s * aw) / 2 - s * 0.1, 0, ZF + ad - 0.05], segs: 5 });
+        }
+      });
+      b.loose(() => { b.box(1.4, 0.75, 0.7, tint(wood, 0.1), { at: [xc + b.range(-0.6, 0.6), 0, ZF + 1.2] }); });
+      b.loose(() => {
+        for (let k = 0; k < 3; k++) {
+          const gx = xc - 0.45 + k * 0.45;
+          if (trade === 'pots') jar(b, [gx, 0.75, ZF + 1.2], 0.4, b.pick([P.terracotta, P.cream, P.glazeGreen]));
+          else basket(b, [gx, 0.75, ZF + 1.2], trade === 'tea' ? P.leafDark : trade === 'grain' ? P.sand : P.leaf, 0.18);
+        }
+      });
       if (i % 2 === 0) banner(b, b.pick([P.cream, P.doorBlue, tint(P.doorRed, 0.1)]), P.lacquerBlack, [x0 + 0.5, gF + 1.6, ZF], 2.0);
       else {
-        // the standing signboard on its post at the street edge
-        const sx = x1 - 0.8;
-        b.box(0.14, 1.0, 0.14, P.lacquerBlack, { at: [sx, 0, ZF + 2.4] });
-        b.box(0.7, 2.0, 0.12, P.lacquerBlack, { at: [sx, 1.0, ZF + 2.4] });
-        b.box(0.56, 1.84, 0.04, b.pick([P.cream, P.whitewash]), { at: [sx, 1.08, ZF + 2.48], jitter: false });
-        strokes(b, 0.45, 1.6, P.lacquerBlack, { at: [sx, 1.18, ZF + 2.5], n: 3, vertical: true });
+        b.loose(() => {
+          // the standing signboard on its post at the street edge
+          const sx = x1 - 0.8;
+          b.box(0.14, 1.0, 0.14, P.lacquerBlack, { at: [sx, 0, ZF + 2.4] });
+          b.box(0.7, 2.0, 0.12, P.lacquerBlack, { at: [sx, 1.0, ZF + 2.4] });
+          b.box(0.56, 1.84, 0.04, b.pick([P.cream, P.whitewash]), { at: [sx, 1.08, ZF + 2.48], jitter: false });
+          strokes(b, 0.45, 1.6, P.lacquerBlack, { at: [sx, 1.18, ZF + 2.5], n: 3, vertical: true });
+        });
       }
       if (trade === 'tea' || i === 1) for (const s of [-1, 1]) lantern(b, [xc + s * (w / 2 - 0.9), gF - 0.1, ZF + 0.25], P.windowLit, s > 0);
 

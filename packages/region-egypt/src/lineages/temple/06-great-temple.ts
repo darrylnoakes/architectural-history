@@ -57,9 +57,11 @@ export const greatTempleDef: BuildingDef = {
     // ---- a feast night
     b.sym((s) => {
       for (const z of [15, 43.2]) {
-        b.cyl(0.09, 2.1, P.palmLog, { at: [s * 2.5, 0, z], segs: 5 });
-        b.cone(0.2, 0.55, P.reliefYellow, { at: [s * 2.5, 2.05, z], segs: 5, glow: true, jitter: false });
-        b.light([s * 2.5, 0.1, z], 4.5, 0xffb066);
+        b.loose(() => {
+          b.cyl(0.09, 2.1, P.palmLog, { at: [s * 2.5, 0, z], segs: 5 });
+          b.cone(0.2, 0.55, P.reliefYellow, { at: [s * 2.5, 2.05, z], segs: 5, glow: true, jitter: false });
+          b.light([s * 2.5, 0.1, z], 4.5, 0xffb066);
+        });
       }
     });
     stoneGate(b, 'new', roman);

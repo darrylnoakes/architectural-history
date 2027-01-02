@@ -97,8 +97,12 @@ export const saxonGrubenhaus: BuildingDef = {
     b.dome(0.75, tint(P.cob, -0.08), { at: [-1.8, 0, 2.2], squash: 0.8, segs: 8 });
     b.panel(0.35, 0.35, P.timberBlack, { at: [-1.8, 0.05, 2.95], facing: '+z' });
     for (const z of spread(5, 2.0, 6.4)) b.box(3.0, 0.12, 0.45, P.soil, { at: [-4.4, 0, z] });
-    for (const z of spread(5, 2.0, 6.4)) for (const x of spread(4, -5.6, -3.2)) b.blob(0.16, P.leaf, { at: [x, 0.2, z], detail: 0 });
+    b.lasting(() => {
+      for (const z of spread(5, 2.0, 6.4)) for (const x of spread(4, -5.6, -3.2)) b.blob(0.16, P.leaf, { at: [x, 0.2, z], detail: 0 });
+    });
     beam(b, [5.6, 0, -0.8], [5.6, 1.4, -0.4], 0.08, 0.08, P.bark);
-    for (let i = 0; i < 4; i++) b.log(0.1, 1.5, tint(P.bark, 0.04 * i), { at: [5.6, i * 0.18, -1.4 + (i % 2) * 0.1], axis: 'z', segs: 6 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.1, 1.5, tint(P.bark, 0.04 * i), { at: [5.6, i * 0.18, -1.4 + (i % 2) * 0.1], axis: 'z', segs: 6 });
+    });
   },
 };

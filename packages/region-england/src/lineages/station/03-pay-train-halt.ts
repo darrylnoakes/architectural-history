@@ -21,30 +21,32 @@ import {
 
 /** A first-generation diesel railcar of about 1960 in rail blue with a yellow warning panel, facing -X. */
 function railcar(b: Builder, x: number): void {
-  const blue = mix(P.doorBlue, P.cladGrey, 0.35);
-  const L = 20;
-  b.group({ at: [x + L / 2, RAIL_TOP, TRACK] }, () => {
-    b.box(L - 1.0, 0.55, 2.3, P.black, { at: [0, 0.7, 0] }); // engines and gear slung below
-    b.box(L, 2.45, 2.8, blue, { at: [0, 1.1, 0] });
-    b.vault(2.8, L, mix(P.cladGrey, P.black, 0.45), { at: [0, 3.55, 0], axis: 'x', squash: 0.22, segs: 8 });
-    for (const e of [-1, 1]) {
-      const f = e > 0 ? '+x' : '-x';
-      b.panel(2.3, 0.95, P.doorYellow, { at: [e * (L / 2), 1.25, 0], facing: f, depth: 0.04 });
-      b.sym((s) => b.panel(0.85, 0.75, P.windowDark, { at: [e * (L / 2), 2.4, s * 0.62], facing: f, depth: 0.05, glow: false }));
-      b.box(0.5, 0.28, 0.9, P.black, { at: [e * (L / 2 - 0.25), 3.5, 0] }); // route indicator
-      b.sym((s) => b.log(0.14, 0.4, P.black, { at: [e * (L / 2 + 0.2), 0.95, s * 0.85], segs: 6 }));
-    }
-    for (const s of [-1, 1] as const) {
-      const panes: [number, number, number, number][] = [];
-      for (let i = 0; i < 10; i++) panes.push([-6.9 + i * 1.53, 2.25, 1.25, 0.85]);
-      paneRects(b, panes, P.windowDark, s * 1.41, s);
-      paneRects(b, [[-L / 2 + 1.3, 1.25, 0.75, 1.95], [L / 2 - 1.3, 1.25, 0.75, 1.95], [-L / 2 + 2.4, 1.25, 0.75, 1.95], [L / 2 - 2.4, 1.25, 0.75, 1.95]], mix(blue, P.black, 0.25), s * 1.41, s);
-      paneRects(b, [[-L / 2 + 1.3, 2.5, 0.5, 0.55], [L / 2 - 1.3, 2.5, 0.5, 0.55]], P.windowDark, s * 1.42, s);
-    }
-    for (const bx of [-L / 2 + 3.2, L / 2 - 3.2]) {
-      b.box(2.6, 0.45, 2.3, P.black, { at: [bx, 0.25, 0] });
-      for (const dx of [-0.85, 0.85]) wheels(b, bx + dx, 0.45, P.black);
-    }
+  return b.loose(() => {
+    const blue = mix(P.doorBlue, P.cladGrey, 0.35);
+    const L = 20;
+    b.group({ at: [x + L / 2, RAIL_TOP, TRACK] }, () => {
+      b.box(L - 1.0, 0.55, 2.3, P.black, { at: [0, 0.7, 0] }); // engines and gear slung below
+      b.box(L, 2.45, 2.8, blue, { at: [0, 1.1, 0] });
+      b.vault(2.8, L, mix(P.cladGrey, P.black, 0.45), { at: [0, 3.55, 0], axis: 'x', squash: 0.22, segs: 8 });
+      for (const e of [-1, 1]) {
+        const f = e > 0 ? '+x' : '-x';
+        b.panel(2.3, 0.95, P.doorYellow, { at: [e * (L / 2), 1.25, 0], facing: f, depth: 0.04 });
+        b.sym((s) => b.panel(0.85, 0.75, P.windowDark, { at: [e * (L / 2), 2.4, s * 0.62], facing: f, depth: 0.05, glow: false }));
+        b.box(0.5, 0.28, 0.9, P.black, { at: [e * (L / 2 - 0.25), 3.5, 0] }); // route indicator
+        b.sym((s) => b.log(0.14, 0.4, P.black, { at: [e * (L / 2 + 0.2), 0.95, s * 0.85], segs: 6 }));
+      }
+      for (const s of [-1, 1] as const) {
+        const panes: [number, number, number, number][] = [];
+        for (let i = 0; i < 10; i++) panes.push([-6.9 + i * 1.53, 2.25, 1.25, 0.85]);
+        paneRects(b, panes, P.windowDark, s * 1.41, s);
+        paneRects(b, [[-L / 2 + 1.3, 1.25, 0.75, 1.95], [L / 2 - 1.3, 1.25, 0.75, 1.95], [-L / 2 + 2.4, 1.25, 0.75, 1.95], [L / 2 - 2.4, 1.25, 0.75, 1.95]], mix(blue, P.black, 0.25), s * 1.41, s);
+        paneRects(b, [[-L / 2 + 1.3, 2.5, 0.5, 0.55], [L / 2 - 1.3, 2.5, 0.5, 0.55]], P.windowDark, s * 1.42, s);
+      }
+      for (const bx of [-L / 2 + 3.2, L / 2 - 3.2]) {
+        b.box(2.6, 0.45, 2.3, P.black, { at: [bx, 0.25, 0] });
+        for (const dx of [-0.85, 0.85]) wheels(b, bx + dx, 0.45, P.black);
+      }
+    });
   });
 }
 

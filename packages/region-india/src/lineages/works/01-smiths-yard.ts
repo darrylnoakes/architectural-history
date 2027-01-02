@@ -40,14 +40,14 @@ export const smithsYard: BuildingDef = {
 
     // ---- the furnace: a tapering clay shaft on a low bank, its thatch open on every side
     new Bag().turn(F[0], F[2], [[1.35, 0.05], [1.1, 0.3], [0.72, 0.32], [0.5, 1.3], [0.36, 1.3], [0.3, 1.12]], 10).put(b, tint(P.brickOrange, -0.08));
-    b.cyl(0.32, 0.06, EMBER, { at: [F[0], 1.1, F[2]], segs: 9, glow: true, jitter: false });
-    b.box(0.42, 0.34, 0.3, EMBER, { at: [F[0], 0.32, F[2] + 0.56], glow: true, jitter: false });
+    b.loose(() => b.cyl(0.32, 0.06, EMBER, { at: [F[0], 1.1, F[2]], segs: 9, glow: true, jitter: false }));
+    b.loose(() => b.box(0.42, 0.34, 0.3, EMBER, { at: [F[0], 0.32, F[2] + 0.56], glow: true, jitter: false }));
     b.light([F[0], 0, F[2] + 1.2], 4.5, 0xff8a3a);
-    for (const s of [0.42, -0.42]) {
+    b.loose(() => { for (const s of [0.42, -0.42]) {
       b.blob(0.42, tint(P.oakDark, 0.06), { at: [F[0] - 2.1, 0.4, F[2] + s], stretch: [1.45, 0.72, 0.8], detail: 1 });
       b.beam([F[0] - 1.6, 0.4, F[2] + s], [F[0] - 0.55, 0.42, F[2] + s * 0.25], 0.12, 0.12, clay);
       b.beam([F[0] - 2.6, 0.62, F[2] + s], [F[0] - 2.9, 1.0, F[2] + s], 0.05, 0.05, wood);
-    }
+    } });
     // the shelter stands behind and over it, high enough for the heat
     const pc: [number, number][] = [[F[0] - 3.2, F[2] - 2.6], [F[0] + 2.6, F[2] - 2.6], [F[0] - 3.2, F[2] + 1.9], [F[0] + 2.6, F[2] + 1.9]];
     posts(b, pc, 2.75, 0.1, wood);
@@ -71,38 +71,42 @@ export const smithsYard: BuildingDef = {
     b.gable(S.w, S.d, 1.55, P.thatchOld, { at: [S.x, S.h, S.z], overhang: 0.6, thick: 0.26, wall: mud });
     b.box(S.w + 1.2, 0.18, 0.45, P.thatch, { at: [S.x, S.h + 1.72, S.z] });
     heap(b, S.x - 1.4, S.z + 0.9, 0.6, 0.2, coal);
-    b.cyl(0.22, 0.1, EMBER, { at: [S.x - 1.4, 0.16, S.z + 0.9], segs: 7, glow: true, jitter: false });
+    b.loose(() => b.cyl(0.22, 0.1, EMBER, { at: [S.x - 1.4, 0.16, S.z + 0.9], segs: 7, glow: true, jitter: false }));
     // the anvil stone out in the light, with a bloom and tools on a mat
-    b.blob(0.5, P.granite, { at: [8.6, 0.22, -4.9], stretch: [1.2, 0.75, 0.9], detail: 1 });
-    b.blob(0.17, 0x5a4238, { at: [8.55, 0.66, -4.9], detail: 0 });
-    b.beam([9.0, 0.1, -4.3], [9.75, 0.16, -4.0], 0.05, 0.05, wood);
-    b.box(0.22, 0.16, 0.16, P.iron, { at: [9.8, 0.08, -3.98], rotY: 0.35 });
-    b.box(1.7, 0.03, 1.0, P.rushMat, { at: [12.6, 0.06, -4.2], rotY: 0.15 });
-    boxes(b, [-0.6, -0.3, 0, 0.3, 0.6].map((u, i) => [12.6 + u, 0.09, -4.2 + (i % 2) * 0.1, 0.07, 0.04, 0.5]), P.iron);
+    b.loose(() => {
+      b.blob(0.5, P.granite, { at: [8.6, 0.22, -4.9], stretch: [1.2, 0.75, 0.9], detail: 1 });
+      b.blob(0.17, 0x5a4238, { at: [8.55, 0.66, -4.9], detail: 0 });
+      b.beam([9.0, 0.1, -4.3], [9.75, 0.16, -4.0], 0.05, 0.05, wood);
+      b.box(0.22, 0.16, 0.16, P.iron, { at: [9.8, 0.08, -3.98], rotY: 0.35 });
+      b.box(1.7, 0.03, 1.0, P.rushMat, { at: [12.6, 0.06, -4.2], rotY: 0.15 });
+      boxes(b, [-0.6, -0.3, 0, 0.3, 0.6].map((u, i) => [12.6 + u, 0.09, -4.2 + (i % 2) * 0.1, 0.07, 0.04, 0.5]), P.iron);
+    });
 
     // ---- the potter's kiln: round, waist high, with a stoke hole and a loose cover
     new Bag().turn(K[0], K[2], [[1.55, 0.02], [1.4, 1.15], [1.2, 1.15], [1.15, 1.25], [0.75, 1.72], [0.3, 1.9], [0, 1.92]], 12).put(b, mix(P.kiln, P.mudWall, 0.35));
     scatter(b, K[0], K[2], 0.75, 0.75, 9, 0.16, P.terracotta, 1.66);
     b.box(1.3, 0.7, 0.9, clay, { at: [K[0], 0, K[2] + 1.7] });
-    b.panel(0.62, 0.52, EMBER, { at: [K[0], 0.05, K[2] + 2.15], facing: '+z', shape: 'round', glow: true });
+    b.loose(() => b.panel(0.62, 0.52, EMBER, { at: [K[0], 0.05, K[2] + 2.15], facing: '+z', shape: 'round', glow: true }));
     b.light([K[0], 0, K[2] + 2.8], 3.5, 0xff8a3a);
     smoke(b, [K[0], 1.9, K[2]], 0.5, 0xb4b1aa, 4);
     heap(b, K[0] + 0.9, K[2] + 3.4, 0.7, 0.22, 0x8f8a82);
     // brushwood
-    bars(b, Array.from({ length: 16 }, (_, i) => [[-15.6 + (i % 4) * 0.22, 0.15 + Math.floor(i / 4) * 0.2, -3.6 + (i % 3) * 0.15], [-14.9 + (i % 5) * 0.2, 0.2 + Math.floor(i / 4) * 0.2, -0.6 - (i % 2) * 0.3], 0.09] as [V, V, number]), P.bark);
+    b.loose(() => bars(b, Array.from({ length: 16 }, (_, i) => [[-15.6 + (i % 4) * 0.22, 0.15 + Math.floor(i / 4) * 0.2, -3.6 + (i % 3) * 0.15], [-14.9 + (i % 5) * 0.2, 0.2 + Math.floor(i / 4) * 0.2, -0.6 - (i % 2) * 0.3], 0.09] as [V, V, number]), P.bark));
 
     // ---- wheel and clay under a small thatch
     const W: V = [-12.6, 0, 3.6];
     posts(b, [[W[0] - 1.8, W[2] - 1.5], [W[0] + 1.8, W[2] - 1.5], [W[0] - 1.8, W[2] + 1.5], [W[0] + 1.8, W[2] + 1.5]], 2.2, 0.08, wood);
     b.gable(3.6, 3, 0.95, P.thatch, { at: [W[0], 2.2, W[2]], overhang: 0.45, thick: 0.2, wall: P.thatchOld });
-    b.cyl(0.55, 0.14, clay, { at: [W[0], 0.24, W[2] + 0.3], segs: 12 });
-    b.cyl(0.1, 0.24, wood, { at: [W[0], 0, W[2] + 0.3], segs: 6 });
+    b.loose(() => {
+      b.cyl(0.55, 0.14, clay, { at: [W[0], 0.24, W[2] + 0.3], segs: 12 });
+      b.cyl(0.1, 0.24, wood, { at: [W[0], 0, W[2] + 0.3], segs: 6 });
+    });
     pots(b, [[W[0], 0.38, W[2] + 0.3]], 0.2, tint(P.wattle, -0.12));
     heap(b, W[0] - 2.9, W[2] + 0.6, 0.85, 0.6, tint(P.wattle, -0.14));
     // dishes on mats: raw, grey and glossy black
     const rows: [number, number, number][] = [[-12.0, 7.0, tint(P.wattle, -0.08)], [-9.6, 7.2, 0x9a9c9e], [-7.2, 7.0, 0x9a9c9e], [-4.9, 7.5, 0x2c2b2e]];
     for (const [x, z, c] of rows) {
-      b.box(2.0, 0.04, 2.7, P.rushMat, { at: [x, 0.05, z] });
+      b.loose(() => b.box(2.0, 0.04, 2.7, P.rushMat, { at: [x, 0.05, z] }));
       pots(b, Array.from({ length: 12 }, (_, i) => [x - 0.6 + (i % 3) * 0.6, 0.09, z - 0.95 + Math.floor(i / 3) * 0.63] as V), 0.24, c, { dish: true, n: 6 });
     }
     pots(b, [[-7.2, 0.05, 2.2], [-6.6, 0.05, 2.7], [-7.4, 0.05, 2.9]], 0.36, P.terracotta);
@@ -144,11 +148,13 @@ export const smithsYard: BuildingDef = {
       posts(b, [[C[0] - 1.7, C[2] + 1.2], [C[0] + 1.7, C[2] + 1.2]], 1.9, 0.08, wood);
       b.beam([C[0], 2.55, C[2] - 1.6], [C[0], 1.95, C[2] + 1.7], 4.2, 0.18, P.thatch, { jitter: false });
       new Bag().turn(C[0] - 0.7, C[2] + 0.2, [[0.55, 0.05], [0.42, 0.6], [0.28, 0.6], [0.2, 0.45]], 9).put(b, tint(P.brickOrange, -0.05), { jitter: false });
-      b.cyl(0.26, 0.05, EMBER, { at: [C[0] - 0.7, 0.48, C[2] + 0.2], segs: 8, glow: true, jitter: false });
+      b.loose(() => b.cyl(0.26, 0.05, EMBER, { at: [C[0] - 0.7, 0.48, C[2] + 0.2], segs: 8, glow: true, jitter: false }));
       pots(b, [[C[0] + 0.3, 0.06, C[2] + 0.6], [C[0] + 0.65, 0.06, C[2] + 0.3]], 0.13, P.kiln, { n: 6 });
-      b.box(2.4, 0.04, 0.9, P.rushMat, { at: [C[0], 0.05, C[2] + 2.5], jitter: false });
-      boxes(b, Array.from({ length: 6 }, (_, i) => [C[0] - 0.95 + i * 0.38, 0.09, C[2] + 2.4, 0.26, 0.12, 0.34]), P.terracotta, { jitter: false });
-      boxes(b, [[C[0] + 0.7, 0.21, C[2] + 2.75, 0.5, 0.06, 0.12], [C[0] + 0.2, 0.09, C[2] + 2.8, 0.3, 0.1, 0.2]], 0xb8703c, { jitter: false });
+      b.loose(() => {
+        b.box(2.4, 0.04, 0.9, P.rushMat, { at: [C[0], 0.05, C[2] + 2.5], jitter: false });
+        boxes(b, Array.from({ length: 6 }, (_, i) => [C[0] - 0.95 + i * 0.38, 0.09, C[2] + 2.4, 0.26, 0.12, 0.34]), P.terracotta, { jitter: false });
+        boxes(b, [[C[0] + 0.7, 0.21, C[2] + 2.75, 0.5, 0.06, 0.12], [C[0] + 0.2, 0.09, C[2] + 2.8, 0.3, 0.1, 0.2]], 0xb8703c, { jitter: false });
+      });
     }
   },
 };

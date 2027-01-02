@@ -66,11 +66,13 @@ export const cobCottages: BuildingDef = {
       for (let i = 0; i < 5; i++) {
         const zz = -5.8 + i * 0.9;
         b.box(6.5, 0.15, 0.6, P.soil, { at: [s * 6.6, 0, zz] });
-        if (i % 2 === (s > 0 ? 0 : 1)) b.box(6.2, 0.26, 0.3, b.pick([P.leaf, P.leafDark, P.crop]), { at: [s * 6.6, 0.12, zz] });
+        b.lasting(() => {
+          if (i % 2 === (s > 0 ? 0 : 1)) b.box(6.2, 0.26, 0.3, b.pick([P.leaf, P.leafDark, P.crop]), { at: [s * 6.6, 0.12, zz] });
+        });
       }
     }
     // dung heap and a woodpile between the cottages
     b.blob(0.8, P.mud, { at: [0, 0.1, 2.8], stretch: [1.3, 0.55, 1], detail: 0 });
-    for (let i = 0; i < 3; i++) b.log(0.11, 1.4, P.bark, { at: [-0.3, i * 0.2, 0 + (i % 2) * 0.12], axis: 'z', segs: 6 });
+    b.loose(() => { for (let i = 0; i < 3; i++) b.log(0.11, 1.4, P.bark, { at: [-0.3, i * 0.2, 0 + (i % 2) * 0.12], axis: 'z', segs: 6 }); });
   },
 };

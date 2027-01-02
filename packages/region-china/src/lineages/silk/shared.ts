@@ -81,7 +81,9 @@ export function plaque(
 
 /** A person at work, seated: the kit figure scaled down, facing local +Z turned by rotY. */
 export function seated(b: Builder, at: Vec3, rotY: number, color: number = P.doorBlue): void {
-  b.group({ at, rotY, scale: 0.72 }, () => b.figure({ color }));
+  return b.loose(() => {
+    b.group({ at, rotY, scale: 0.72 }, () => b.figure({ color }));
+  });
 }
 
 /** Raw silk: the pale gold-white of reeled thread and of warps on the loom. */
@@ -93,19 +95,21 @@ export const SILK = 0xf1e8cf;
  * Local frame: the weaver sits at +Z facing -Z.
  */
 export function inclinedLoom(b: Builder, at: Vec3, rotY: number, timber: number, warp: number = SILK): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => {
-      b.box(0.08, 0.12, 1.9, timber, { at: [s * 0.38, 0, 0] });
-      b.box(0.08, 0.95, 0.08, timber, { at: [s * 0.38, 0, -0.35] });
-      b.beam([s * 0.38, 0.45, 0.62], [s * 0.38, 1.5, -0.55], 0.08, 0.08, timber);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => {
+        b.box(0.08, 0.12, 1.9, timber, { at: [s * 0.38, 0, 0] });
+        b.box(0.08, 0.95, 0.08, timber, { at: [s * 0.38, 0, -0.35] });
+        b.beam([s * 0.38, 0.45, 0.62], [s * 0.38, 1.5, -0.55], 0.08, 0.08, timber);
+      });
+      b.log(0.07, 0.9, timber, { at: [0, 1.42, -0.55], segs: 6 }); // warp beam
+      b.log(0.06, 0.9, timber, { at: [0, 0.4, 0.62], segs: 6 }); // cloth beam
+      b.beam([0, 0.53, 0.55], [0, 1.48, -0.48], 0.66, 0.02, warp); // the warp
+      b.box(0.76, 0.08, 0.1, timber, { at: [0, 0.98, 0.12] }); // the batten
+      for (const x of [-0.12, 0.12]) b.beam([x, 0.03, 0.75], [x, 0.12, -0.15], 0.08, 0.04, tint(timber, -0.06));
+      b.box(0.8, 0.42, 0.32, tint(timber, 0.05), { at: [0, 0, 1.08] }); // bench
+      seated(b, [0, 0.3, 1.05], Math.PI, P.doorBlue);
     });
-    b.log(0.07, 0.9, timber, { at: [0, 1.42, -0.55], segs: 6 }); // warp beam
-    b.log(0.06, 0.9, timber, { at: [0, 0.4, 0.62], segs: 6 }); // cloth beam
-    b.beam([0, 0.53, 0.55], [0, 1.48, -0.48], 0.66, 0.02, warp); // the warp
-    b.box(0.76, 0.08, 0.1, timber, { at: [0, 0.98, 0.12] }); // the batten
-    for (const x of [-0.12, 0.12]) b.beam([x, 0.03, 0.75], [x, 0.12, -0.15], 0.08, 0.04, tint(timber, -0.06));
-    b.box(0.8, 0.42, 0.32, tint(timber, 0.05), { at: [0, 0, 1.08] }); // bench
-    seated(b, [0, 0.3, 1.05], Math.PI, P.doorBlue);
   });
 }
 
@@ -116,69 +120,77 @@ export function inclinedLoom(b: Builder, at: Vec3, rotY: number, timber: number,
  * Local frame: the weaver sits at +Z facing -Z. About 5.8 m long and 1.3 m wide.
  */
 export function drawloom(b: Builder, at: Vec3, rotY: number, timber: number, warp: number = SILK, drawboy = true): void {
-  b.group({ at, rotY }, () => {
-    const x = 0.62;
-    const top = 3.5;
-    b.sym((s) => {
-      // the side rails on their legs
-      b.box(0.1, 0.12, 5.6, timber, { at: [s * x, 0.95, -0.1] });
-      for (const z of [-2.7, 0.9, 2.5]) b.box(0.1, 0.95, 0.1, timber, { at: [s * x, 0, z] });
-      // the posts of the tower
-      for (const z of [-1.4, -0.3]) b.box(0.11, top, 0.11, timber, { at: [s * x, 0, z] });
-      b.box(0.1, 0.1, 1.3, timber, { at: [s * x, top - 0.1, -0.85] });
-      // the frame of the batten (reed), hung from a bar over the weaver
-      b.box(0.08, 1.2, 0.08, timber, { at: [s * x, 1.07, 1.6] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const x = 0.62;
+      const top = 3.5;
+      b.sym((s) => {
+        // the side rails on their legs
+        b.box(0.1, 0.12, 5.6, timber, { at: [s * x, 0.95, -0.1] });
+        for (const z of [-2.7, 0.9, 2.5]) b.box(0.1, 0.95, 0.1, timber, { at: [s * x, 0, z] });
+        // the posts of the tower
+        for (const z of [-1.4, -0.3]) b.box(0.11, top, 0.11, timber, { at: [s * x, 0, z] });
+        b.box(0.1, 0.1, 1.3, timber, { at: [s * x, top - 0.1, -0.85] });
+        // the frame of the batten (reed), hung from a bar over the weaver
+        b.box(0.08, 1.2, 0.08, timber, { at: [s * x, 1.07, 1.6] });
+      });
+      b.box(x * 2 + 0.1, 0.1, 0.1, timber, { at: [0, 2.27, 1.6] });
+      b.box(x * 2 - 0.1, 0.5, 0.08, tint(timber, -0.08), { at: [0, 0.98, 1.5] }); // the batten
+      b.log(0.1, x * 2 + 0.2, timber, { at: [0, 0.92, -2.72], segs: 6 }); // warp beam
+      b.log(0.08, x * 2 + 0.2, timber, { at: [0, 0.82, 2.3], segs: 6 }); // cloth beam
+      b.beam([0, 1.1, -2.65], [0, 0.98, 2.2], x * 2 - 0.2, 0.02, warp); // the warp
+      // the drawboy's seat high in the tower, and the pattern harness of cords hanging from its top
+      b.box(x * 2 + 0.1, 0.08, 1.2, tint(timber, 0.04), { at: [0, 2.45, -0.85] });
+      b.box(x * 2 + 0.1, 0.1, 0.1, timber, { at: [0, top - 0.1, -1.4] });
+      b.box(x * 2 + 0.1, 0.1, 0.1, timber, { at: [0, top - 0.1, -0.3] });
+      b.box(x * 2 - 0.3, top - 1.15, 0.03, tint(warp, -0.08), { at: [0, 1.05, -0.3] }); // the harness cords
+      b.box(x * 2 - 0.3, 0.85, 0.03, tint(warp, -0.14), { at: [0, 0.12, -0.3] }); // the leashes and their weights below
+      b.box(x * 2 - 0.2, 0.08, 0.2, P.iron, { at: [0, 0.08, -0.3] });
+      // the weaver's bench and the treadles
+      b.box(0.9, 0.5, 0.4, tint(timber, 0.05), { at: [0, 0, 3.05] });
+      for (const t of [-0.15, 0.15]) b.beam([t, 0.03, 2.7], [t, 0.15, 1.4], 0.08, 0.05, tint(timber, -0.06));
+      seated(b, [0, 0.36, 2.95], Math.PI, P.doorBlue);
+      if (drawboy) seated(b, [0, 2.5, -0.95], Math.PI, tint(P.doorBlue, 0.12));
     });
-    b.box(x * 2 + 0.1, 0.1, 0.1, timber, { at: [0, 2.27, 1.6] });
-    b.box(x * 2 - 0.1, 0.5, 0.08, tint(timber, -0.08), { at: [0, 0.98, 1.5] }); // the batten
-    b.log(0.1, x * 2 + 0.2, timber, { at: [0, 0.92, -2.72], segs: 6 }); // warp beam
-    b.log(0.08, x * 2 + 0.2, timber, { at: [0, 0.82, 2.3], segs: 6 }); // cloth beam
-    b.beam([0, 1.1, -2.65], [0, 0.98, 2.2], x * 2 - 0.2, 0.02, warp); // the warp
-    // the drawboy's seat high in the tower, and the pattern harness of cords hanging from its top
-    b.box(x * 2 + 0.1, 0.08, 1.2, tint(timber, 0.04), { at: [0, 2.45, -0.85] });
-    b.box(x * 2 + 0.1, 0.1, 0.1, timber, { at: [0, top - 0.1, -1.4] });
-    b.box(x * 2 + 0.1, 0.1, 0.1, timber, { at: [0, top - 0.1, -0.3] });
-    b.box(x * 2 - 0.3, top - 1.15, 0.03, tint(warp, -0.08), { at: [0, 1.05, -0.3] }); // the harness cords
-    b.box(x * 2 - 0.3, 0.85, 0.03, tint(warp, -0.14), { at: [0, 0.12, -0.3] }); // the leashes and their weights below
-    b.box(x * 2 - 0.2, 0.08, 0.2, P.iron, { at: [0, 0.08, -0.3] });
-    // the weaver's bench and the treadles
-    b.box(0.9, 0.5, 0.4, tint(timber, 0.05), { at: [0, 0, 3.05] });
-    for (const t of [-0.15, 0.15]) b.beam([t, 0.03, 2.7], [t, 0.15, 1.4], 0.08, 0.05, tint(timber, -0.06));
-    seated(b, [0, 0.36, 2.95], Math.PI, P.doorBlue);
-    if (drawboy) seated(b, [0, 2.5, -0.95], Math.PI, tint(P.doorBlue, 0.12));
   });
 }
 
 /** A rack of round bamboo trays of silkworms on mulberry leaves: four poles and `n` trays. Local, about 1 m square. */
 export function trayRack(b: Builder, at: Vec3, rotY: number, n = 5): void {
-  b.group({ at, rotY }, () => {
-    for (const [x, z] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) b.cyl(0.035, 0.45 + n * 0.36, P.bamboo, { at: [x, 0, z], segs: 4 });
-    for (let i = 0; i < n; i++) {
-      const y = 0.35 + i * 0.36;
-      b.cyl(0.5, 0.06, tint(P.bamboo, 0.06), { at: [0, y, 0], segs: 9 });
-      b.cyl(0.42, 0.02, tint(P.mulberry, 0.12), { at: [0, y + 0.06, 0], segs: 9 });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const [x, z] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]]) b.cyl(0.035, 0.45 + n * 0.36, P.bamboo, { at: [x, 0, z], segs: 4 });
+      for (let i = 0; i < n; i++) {
+        const y = 0.35 + i * 0.36;
+        b.cyl(0.5, 0.06, tint(P.bamboo, 0.06), { at: [0, y, 0], segs: 9 });
+        b.cyl(0.42, 0.02, tint(P.mulberry, 0.12), { at: [0, y + 0.06, 0], segs: 9 });
+      }
+    });
   });
 }
 
 /** A mulberry tree pruned low for picking: a short thick trunk, knuckled heads and a round crown. */
 export function mulberryTree(b: Builder, at: Vec3, h = 2.8): void {
-  b.cyl(0.14, h * 0.36, P.bark, { at, segs: 5, rTop: 0.12 });
-  b.sphere(0.2, P.bark, { at: [at[0], at[1] + h * 0.36, at[2]], segs: 5 });
-  for (let i = 0; i < 3; i++) {
-    const a = (i / 3) * Math.PI * 2 + at[0];
-    b.blob(h * 0.2, P.mulberry, { at: [at[0] + Math.cos(a) * h * 0.14, at[1] + h * 0.6 + i * 0.12, at[2] + Math.sin(a) * h * 0.14], stretch: [1, 0.8, 1], detail: 0 });
-  }
+  return b.lasting(() => {
+    b.cyl(0.14, h * 0.36, P.bark, { at, segs: 5, rTop: 0.12 });
+    b.sphere(0.2, P.bark, { at: [at[0], at[1] + h * 0.36, at[2]], segs: 5 });
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2 + at[0];
+      b.blob(h * 0.2, P.mulberry, { at: [at[0] + Math.cos(a) * h * 0.14, at[1] + h * 0.6 + i * 0.12, at[2] + Math.sin(a) * h * 0.14], stretch: [1, 0.8, 1], detail: 0 });
+    }
+  });
 }
 
 /** A black roadster bicycle along local X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.52, 0.52]) b.log(0.33, 0.04, 0x1d1d1f, { at: [x, 0, -0.02], axis: 'z', segs: 7, jitter: false });
-    b.beam([-0.52, 0.33, 0], [-0.1, 0.84, 0], 0.04, 0.04, color);
-    b.beam([-0.1, 0.84, 0], [0.45, 0.95, 0], 0.04, 0.04, color);
-    b.beam([0.45, 0.95, 0], [0.52, 0.33, 0], 0.04, 0.04, color);
-    b.beam([-0.52, 0.33, 0], [0.45, 0.88, 0], 0.04, 0.04, color);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.52, 0.52]) b.log(0.33, 0.04, 0x1d1d1f, { at: [x, 0, -0.02], axis: 'z', segs: 7, jitter: false });
+      b.beam([-0.52, 0.33, 0], [-0.1, 0.84, 0], 0.04, 0.04, color);
+      b.beam([-0.1, 0.84, 0], [0.45, 0.95, 0], 0.04, 0.04, color);
+      b.beam([0.45, 0.95, 0], [0.52, 0.33, 0], 0.04, 0.04, color);
+      b.beam([-0.52, 0.33, 0], [0.45, 0.88, 0], 0.04, 0.04, color);
+    });
   });
 }
 
@@ -188,33 +200,35 @@ export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.bl
  * box van of the 1990s on.
  */
 export function lorry(b: Builder, style: 'bonnet' | 'cabover', color: number, at: Vec3, rotY: number, load?: number): void {
-  const tyre = 0x1d1d1f;
-  b.group({ at, rotY }, () => {
-    if (style === 'bonnet') {
-      b.box(1.9, 0.3, 6.6, 0x26282a, { at: [0, 0.55, -0.2] });
-      b.box(1.5, 0.85, 1.6, color, { at: [0, 0.85, 2.15] }); // bonnet
-      b.box(1.5, 0.18, 0.12, tint(P.steel, -0.1), { at: [0, 0.9, 2.98] }); // radiator grille
-      b.sym((s) => b.box(0.45, 0.25, 1.5, tint(color, -0.08), { at: [s * 0.98, 0.95, 2.2] })); // wings
-      b.box(2.1, 1.45, 1.55, color, { at: [0, 0.85, 0.65] }); // cab
-      b.box(2.12, 0.08, 1.6, tint(color, -0.08), { at: [0, 2.3, 0.65] });
-      b.panel(1.7, 0.6, P.windowDark, { at: [0, 1.55, 1.43], facing: '+z', glow: false });
-      b.sym((s) => b.panel(0.8, 0.55, P.windowDark, { at: [s * 1.05, 1.55, 0.75], facing: s > 0 ? '+x' : '-x', glow: false }));
-      // the bed, with drop sides of boards
-      const bed = tint(P.tungOilWood, -0.04);
-      b.box(2.3, 0.12, 3.9, bed, { at: [0, 0.85, -1.85] });
-      b.box(2.3, 0.6, 0.08, bed, { at: [0, 0.97, 0.12] });
-      b.box(2.3, 0.6, 0.08, bed, { at: [0, 0.97, -3.82] });
-      b.sym((s) => b.box(0.08, 0.6, 3.9, bed, { at: [s * 1.12, 0.97, -1.85] }));
-      if (load !== undefined) b.box(1.9, 0.8, 3.0, load, { at: [0, 0.97, -1.9] });
-      for (const z of [2.1, -1.4, -2.55]) b.sym((s) => b.log(0.48, 0.3, tyre, { at: [s * 0.9, 0, z], segs: 8 }));
-    } else {
-      b.box(2.2, 0.3, 7.4, 0x26282a, { at: [0, 0.6, -0.3] });
-      b.box(2.3, 2.1, 1.7, color, { at: [0, 0.75, 2.45] }); // cab over the engine
-      b.panel(2.0, 0.85, P.windowDark, { at: [0, 1.75, 3.3], facing: '+z', glow: false });
-      b.box(2.32, 0.2, 0.1, tint(P.steel, -0.15), { at: [0, 0.8, 3.32] });
-      b.box(2.45, 2.7, 5.6, load ?? P.cladWhite, { at: [0, 0.9, -1.3] }); // the box
-      for (const z of [2.3, -2.1, -3.2]) b.sym((s) => b.log(0.5, 0.32, tyre, { at: [s * 0.95, 0, z], segs: 8 }));
-    }
+  return b.loose(() => {
+    const tyre = 0x1d1d1f;
+    b.group({ at, rotY }, () => {
+      if (style === 'bonnet') {
+        b.box(1.9, 0.3, 6.6, 0x26282a, { at: [0, 0.55, -0.2] });
+        b.box(1.5, 0.85, 1.6, color, { at: [0, 0.85, 2.15] }); // bonnet
+        b.box(1.5, 0.18, 0.12, tint(P.steel, -0.1), { at: [0, 0.9, 2.98] }); // radiator grille
+        b.sym((s) => b.box(0.45, 0.25, 1.5, tint(color, -0.08), { at: [s * 0.98, 0.95, 2.2] })); // wings
+        b.box(2.1, 1.45, 1.55, color, { at: [0, 0.85, 0.65] }); // cab
+        b.box(2.12, 0.08, 1.6, tint(color, -0.08), { at: [0, 2.3, 0.65] });
+        b.panel(1.7, 0.6, P.windowDark, { at: [0, 1.55, 1.43], facing: '+z', glow: false });
+        b.sym((s) => b.panel(0.8, 0.55, P.windowDark, { at: [s * 1.05, 1.55, 0.75], facing: s > 0 ? '+x' : '-x', glow: false }));
+        // the bed, with drop sides of boards
+        const bed = tint(P.tungOilWood, -0.04);
+        b.box(2.3, 0.12, 3.9, bed, { at: [0, 0.85, -1.85] });
+        b.box(2.3, 0.6, 0.08, bed, { at: [0, 0.97, 0.12] });
+        b.box(2.3, 0.6, 0.08, bed, { at: [0, 0.97, -3.82] });
+        b.sym((s) => b.box(0.08, 0.6, 3.9, bed, { at: [s * 1.12, 0.97, -1.85] }));
+        if (load !== undefined) b.box(1.9, 0.8, 3.0, load, { at: [0, 0.97, -1.9] });
+        for (const z of [2.1, -1.4, -2.55]) b.sym((s) => b.log(0.48, 0.3, tyre, { at: [s * 0.9, 0, z], segs: 8 }));
+      } else {
+        b.box(2.2, 0.3, 7.4, 0x26282a, { at: [0, 0.6, -0.3] });
+        b.box(2.3, 2.1, 1.7, color, { at: [0, 0.75, 2.45] }); // cab over the engine
+        b.panel(2.0, 0.85, P.windowDark, { at: [0, 1.75, 3.3], facing: '+z', glow: false });
+        b.box(2.32, 0.2, 0.1, tint(P.steel, -0.15), { at: [0, 0.8, 3.32] });
+        b.box(2.45, 2.7, 5.6, load ?? P.cladWhite, { at: [0, 0.9, -1.3] }); // the box
+        for (const z of [2.3, -2.1, -3.2]) b.sym((s) => b.log(0.5, 0.32, tyre, { at: [s * 0.95, 0, z], segs: 8 }));
+      }
+    });
   });
 }
 
@@ -226,7 +240,7 @@ export function flagpoles(b: Builder, at: Vec3, flags: number[], h = 11): void {
     const x = at[0] + xs[i];
     const tall = i === Math.floor(flags.length / 2) ? h : h - 1.2;
     b.cyl(0.06, tall, P.stainless, { at: [x, at[1] + 0.35, at[2]], segs: 6, rTop: 0.04 });
-    b.box(1.45, 0.95, 0.03, c, { at: [x + 0.75, at[1] + tall - 0.75, at[2]], jitter: false });
+    b.loose(() => b.box(1.45, 0.95, 0.03, c, { at: [x + 0.75, at[1] + tall - 0.75, at[2]], jitter: false }));
   });
 }
 
@@ -419,11 +433,13 @@ export function stateFactory(b: Builder, reused: boolean): void {
     plaque(b, 3.0, 0.5, tint(P.cladYellow, -0.05), P.black, { at: [8.5, 3.92, S.z1 + 0.22], facing: '+z', n: 4 });
     // café tables and umbrellas in the yard
     const brolly = [P.cladWhite, P.cladGreen, P.cladWhite, P.cladRed];
-    [-12, -6, 6, 12].forEach((x, i) => {
-      b.cyl(0.4, 0.72, P.stainless, { at: [x, 0, 0.6], segs: 8, rTop: 0.45 });
-      b.cyl(0.04, 2.4, P.stainless, { at: [x, 0, 0.6], segs: 4 });
-      b.cone(1.5, 0.55, brolly[i], { at: [x, 2.2, 0.6], segs: 8 });
-      b.sym((s) => b.box(0.42, 0.45, 0.42, P.castIron, { at: [x + s * 0.8, 0, 0.6] }));
+    b.loose(() => {
+      [-12, -6, 6, 12].forEach((x, i) => {
+        b.cyl(0.4, 0.72, P.stainless, { at: [x, 0, 0.6], segs: 8, rTop: 0.45 });
+        b.cyl(0.04, 2.4, P.stainless, { at: [x, 0, 0.6], segs: 4 });
+        b.cone(1.5, 0.55, brolly[i], { at: [x, 2.2, 0.6], segs: 8 });
+        b.sym((s) => b.box(0.42, 0.45, 0.42, P.castIron, { at: [x + s * 0.8, 0, 0.6] }));
+      });
     });
     // planters along the drive, and timber decking before the sheds
     for (const x of [-20, -3.8, 3.8, 20]) {

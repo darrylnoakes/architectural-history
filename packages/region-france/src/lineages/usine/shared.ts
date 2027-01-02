@@ -25,19 +25,23 @@ export function ribs(b: Builder, w: number, h: number, step: number, color: numb
 
 /** A stack of wooden pallets, `n` high, at `at` (bottom centre). */
 export function pallets(b: Builder, at: Vec3, n: number, rotY = 0, color: number = P.pine): void {
-  b.group({ at, rotY }, () => {
-    for (let k = 0; k < n; k++) {
-      b.box(1.2, 0.1, 0.8, k % 2 ? tint(color, -0.05) : color, { at: [0, k * 0.15, 0] });
-      b.box(1.1, 0.05, 0.7, tint(color, -0.25), { at: [0, k * 0.15 + 0.1, 0], jitter: false });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (let k = 0; k < n; k++) {
+        b.box(1.2, 0.1, 0.8, k % 2 ? tint(color, -0.05) : color, { at: [0, k * 0.15, 0] });
+        b.box(1.1, 0.05, 0.7, tint(color, -0.25), { at: [0, k * 0.15 + 0.1, 0], jitter: false });
+      }
+    });
   });
 }
 
 /** A loaded pallet: a pallet carrying a shrink-wrapped block of boxes. */
 export function loadedPallet(b: Builder, at: Vec3, color: number, rotY = 0): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.2, 0.15, 0.8, P.pine, {});
-    b.box(1.14, 1.0, 0.76, color, { at: [0, 0.15, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.2, 0.15, 0.8, P.pine, {});
+      b.box(1.14, 1.0, 0.76, color, { at: [0, 0.15, 0] });
+    });
   });
 }
 
@@ -46,14 +50,16 @@ export function loadedPallet(b: Builder, at: Vec3, color: number, rotY = 0): voi
  * about 4.6 m long, nose toward local +Z.
  */
 export function van(b: Builder, color: number, at: Vec3, rotY: number): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    b.box(1.8, 1.7, 3.5, color, { at: [0, 0.35, -0.55] }); // the load body
-    b.box(1.76, 1.2, 1.1, tint(color, 0.04), { at: [0, 0.35, 1.7] }); // the cab front
-    b.panel(1.5, 0.5, P.windowDark, { at: [0, 1.1, 2.25], facing: '+z', glow: false, depth: 0.04 });
-    b.sym((s) => b.panel(0.8, 0.45, P.windowDark, { at: [s * 0.9, 1.6, 1.0], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.04 }));
-    b.box(1.84, 0.12, 0.1, P.castIron, { at: [0, 0.38, 2.26] });
-    for (const z of [-1.5, 1.5]) b.sym((s) => b.log(0.33, 0.22, tyre, { at: [s * 0.82, 0, z], segs: 8 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      b.box(1.8, 1.7, 3.5, color, { at: [0, 0.35, -0.55] }); // the load body
+      b.box(1.76, 1.2, 1.1, tint(color, 0.04), { at: [0, 0.35, 1.7] }); // the cab front
+      b.panel(1.5, 0.5, P.windowDark, { at: [0, 1.1, 2.25], facing: '+z', glow: false, depth: 0.04 });
+      b.sym((s) => b.panel(0.8, 0.45, P.windowDark, { at: [s * 0.9, 1.6, 1.0], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.04 }));
+      b.box(1.84, 0.12, 0.1, P.castIron, { at: [0, 0.38, 2.26] });
+      for (const z of [-1.5, 1.5]) b.sym((s) => b.log(0.33, 0.22, tyre, { at: [s * 0.82, 0, z], segs: 8 }));
+    });
   });
 }
 
@@ -62,24 +68,26 @@ export function van(b: Builder, color: number, at: Vec3, rotY: number): void {
  * The trailer's rear doors are at local z = 0 and the cab toward local +Z. `at` is that rear end.
  */
 export function artic(b: Builder, at: Vec3, rotY: number, trailer: number, cab: number, o?: { noCab?: boolean }): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    const L = 13.6;
-    b.box(2.5, 2.7, L, trailer, { at: [0, 1.25, L / 2] }); // the body
-    b.box(2.52, 0.12, L + 0.02, tint(trailer, -0.12), { at: [0, 3.95, L / 2], jitter: false });
-    b.box(2.4, 0.3, L - 0.4, P.castIron, { at: [0, 0.95, L / 2] });
-    for (const z of [1.3, 2.6, 3.9]) b.sym((s) => b.log(0.48, 0.5, tyre, { at: [s * 1.0, 0, z], axis: 'x', segs: 8 }));
-    b.sym((s) => b.box(0.12, 1.0, 0.12, P.castIron, { at: [s * 0.9, 0, L - 3.2] })); // landing legs
-    if (o?.noCab) return;
-    // the tractor: a cab-over unit coupled under the trailer's nose
-    const z0 = L - 1.6;
-    b.box(2.3, 0.5, 5.6, P.castIron, { at: [0, 0.7, z0 + 2.8] });
-    b.box(2.45, 2.6, 2.3, cab, { at: [0, 1.25, z0 + 4.35] });
-    b.box(2.3, 0.9, 1.7, tint(cab, -0.06), { at: [0, 3.85, z0 + 4.1] }); // the roof fairing
-    b.panel(2.1, 1.0, P.glassDark, { at: [0, 2.6, z0 + 5.5], facing: '+z', glow: false, depth: 0.04 });
-    b.sym((s) => b.panel(0.9, 0.8, P.glassDark, { at: [s * 1.225, 2.7, z0 + 4.95], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.04 }));
-    b.box(2.4, 0.35, 0.12, P.aluminium, { at: [0, 0.8, z0 + 5.52] });
-    for (const z of [z0 + 1.2, z0 + 4.4]) b.sym((s) => b.log(0.5, 0.45, tyre, { at: [s * 1.0, 0, z], axis: 'x', segs: 8 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      const L = 13.6;
+      b.box(2.5, 2.7, L, trailer, { at: [0, 1.25, L / 2] }); // the body
+      b.box(2.52, 0.12, L + 0.02, tint(trailer, -0.12), { at: [0, 3.95, L / 2], jitter: false });
+      b.box(2.4, 0.3, L - 0.4, P.castIron, { at: [0, 0.95, L / 2] });
+      for (const z of [1.3, 2.6, 3.9]) b.sym((s) => b.log(0.48, 0.5, tyre, { at: [s * 1.0, 0, z], axis: 'x', segs: 8 }));
+      b.sym((s) => b.box(0.12, 1.0, 0.12, P.castIron, { at: [s * 0.9, 0, L - 3.2] })); // landing legs
+      if (o?.noCab) return;
+      // the tractor: a cab-over unit coupled under the trailer's nose
+      const z0 = L - 1.6;
+      b.box(2.3, 0.5, 5.6, P.castIron, { at: [0, 0.7, z0 + 2.8] });
+      b.box(2.45, 2.6, 2.3, cab, { at: [0, 1.25, z0 + 4.35] });
+      b.box(2.3, 0.9, 1.7, tint(cab, -0.06), { at: [0, 3.85, z0 + 4.1] }); // the roof fairing
+      b.panel(2.1, 1.0, P.glassDark, { at: [0, 2.6, z0 + 5.5], facing: '+z', glow: false, depth: 0.04 });
+      b.sym((s) => b.panel(0.9, 0.8, P.glassDark, { at: [s * 1.225, 2.7, z0 + 4.95], facing: s > 0 ? '+x' : '-x', glow: false, depth: 0.04 }));
+      b.box(2.4, 0.35, 0.12, P.aluminium, { at: [0, 0.8, z0 + 5.52] });
+      for (const z of [z0 + 1.2, z0 + 4.4]) b.sym((s) => b.log(0.5, 0.45, tyre, { at: [s * 1.0, 0, z], axis: 'x', segs: 8 }));
+    });
   });
 }
 

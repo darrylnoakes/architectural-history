@@ -148,7 +148,7 @@ function build(b: Builder): void {
     for (const x of [0.4, 14.9]) carriage(b, x, T, 14, STANDARD, painted ? P.steelRoofBlue : mix(P.oakDark, P.doorRed, 0.3), { band: painted ? P.cream : undefined });
   }
   if (!closed) {
-    boxes(b, [[13.9, PY, -8.0, 0.9, 0.55, 0.7], [13.9, PY, -7.0, 0.8, 0.5, 0.7], [13.9, PY + 0.55, -7.8, 0.75, 0.5, 0.6]], P.pine);
+    b.loose(() => { boxes(b, [[13.9, PY, -8.0, 0.9, 0.55, 0.7], [13.9, PY, -7.0, 0.8, 0.5, 0.7], [13.9, PY + 0.55, -7.8, 0.75, 0.5, 0.6]], P.pine); });
     people(b, [[-3.4, PY, -8.2], [-2.6, PY, -8.6], [1.2, PY, -7.4], [3.4, PY, -8.8], [5.6, PY, -7.9], [-8.2, PY, -8.0], [2.6, 0.1, 8.4], [-4.4, 0.1, 9.9]], painted ? [P.khakiCanvas, P.shutterBlueLevant, P.whitewash] : [P.whitewashAged, P.norenIndigo, P.goatHair, P.frescoOchre]);
   }
   if (painted) {
@@ -161,7 +161,7 @@ function build(b: Builder): void {
   if (closed) {
     // a mesh fence keeps people off the line, and scrub has taken the forecourt
     bars(b, [...range(20, -15, 23.6).map((x): [V, V] => [[x, PY, -8.9], [x, PY + 2.1, -8.9]]), [[-15, PY + 2.1, -8.9], [23.6, PY + 2.1, -8.9]], [[-15, PY + 1.05, -8.9], [23.6, PY + 1.05, -8.9]]], 0.035, P.steel);
-    for (const [x, z, r] of [[-11, 8.2, 0.7], [-5.6, 7.2, 0.45], [5.2, 8, 0.6], [15.4, 5.6, 0.8], [-14.6, 1.6, 0.7]] as const) b.blob(r, P.bathaScrub, { at: [x, r * 0.35, z], stretch: [1.4, 0.7, 1.1], detail: 0, ...Q });
+    for (const [x, z, r] of [[-11, 8.2, 0.7], [-5.6, 7.2, 0.45], [5.2, 8, 0.6], [15.4, 5.6, 0.8], [-14.6, 1.6, 0.7]] as const) b.lasting(() => { b.blob(r, P.bathaScrub, { at: [x, r * 0.35, z], stretch: [1.4, 0.7, 1.1], detail: 0, ...Q }); });
   }
 }
 

@@ -6,11 +6,13 @@ const RO = { x0: 7.5, x1: 20.5, z0: -18, z1: 5, piloti: 4, f: 3.3, floors: 4 };
 
 /** A small low-poly car of the 1970s. */
 function car(b: Builder, x: number, z: number, rotY: number, color: number): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    b.box(1.55, 0.65, 3.6, color, { at: [0, 0.3, 0] });
-    b.box(1.4, 0.5, 1.9, tint(color, 0.05), { at: [0, 0.95, -0.15] });
-    b.box(1.42, 0.38, 1.7, P.glassDark, { at: [0, 1.0, -0.15], mat: 'glass', jitter: false });
-    for (const sx of [-1, 1]) for (const sz of [-1.1, 1.1]) b.box(0.2, 0.55, 0.55, P.black, { at: [sx * 0.72, 0.03, sz], jitter: false });
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      b.box(1.55, 0.65, 3.6, color, { at: [0, 0.3, 0] });
+      b.box(1.4, 0.5, 1.9, tint(color, 0.05), { at: [0, 0.95, -0.15] });
+      b.box(1.42, 0.38, 1.7, P.glassDark, { at: [0, 1.0, -0.15], mat: 'glass', jitter: false });
+      for (const sx of [-1, 1]) for (const sz of [-1.1, 1.1]) b.box(0.2, 0.55, 0.55, P.black, { at: [sx * 0.72, 0.03, sz], jitter: false });
+    });
   });
 }
 

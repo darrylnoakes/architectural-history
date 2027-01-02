@@ -84,7 +84,9 @@ export const gastropub: BuildingDef = {
     b.panel(1.0, 2.1, frame, { at: [-0.6, 0, BAR.z0], facing: '-z' });
     b.box(0.5, 0.5, 2.2, P.steel, { at: [-6, BAR.h - 0.6, BAR.z0 - 0.3] });
     b.box(0.5, 1.6, 0.5, P.steel, { at: [-6, BAR.h - 0.6, BAR.z0 - 1.2] });
-    for (const x of [-9, -8.1]) b.box(0.7, 1.2, 0.8, P.cladGreen, { at: [x, 0, BAR.z0 - 0.7] });
+    b.loose(() => {
+      for (const x of [-9, -8.1]) b.box(0.7, 1.2, 0.8, P.cladGreen, { at: [x, 0, BAR.z0 - 0.7] });
+    });
 
     // ---------------- glazed dining room in front of the bar
     const dz0 = BAR.z1;
@@ -99,7 +101,9 @@ export const gastropub: BuildingDef = {
     b.box(dw + 0.3, 0.3, dd + 0.3, frame, { at: [dx, dh, dz0 + dd / 2] });
     b.box(dw, 0.05, dd, P.turf, { at: [dx, dh + 0.3, dz0 + dd / 2] }); // sedum roof
     // pendant lamps and tables seen through the glass
-    for (const x of spread(4, DINE.x0 + 1.4, DINE.x1 - 1.4)) b.sphere(0.18, P.windowLit, { at: [x, dh - 0.7, dz0 + dd / 2 + 0.6], segs: 6 });
+    b.loose(() => {
+      for (const x of spread(4, DINE.x0 + 1.4, DINE.x1 - 1.4)) b.sphere(0.18, P.windowLit, { at: [x, dh - 0.7, dz0 + dd / 2 + 0.6], segs: 6 });
+    });
 
     // ---------------- the brewhouse: a glass-fronted box with fermenters on show
     const bx = (BREW.x0 + BREW.x1) / 2;
@@ -134,12 +138,16 @@ export const gastropub: BuildingDef = {
         });
       });
     const parasol = (x: number, z: number, c: number) => {
-      b.cyl(0.04, 2.4, P.white, { at: [x, 0.15, z], segs: 5 });
-      b.cone(1.4, 0.5, c, { at: [x, 2.2, z], segs: 8 });
+      return b.loose(() => {
+        b.cyl(0.04, 2.4, P.white, { at: [x, 0.15, z], segs: 5 });
+        b.cone(1.4, 0.5, c, { at: [x, 2.2, z], segs: 8 });
+      });
     };
     const pc = b.pick([P.cream, P.cladGreen, tint(P.cream, -0.08)]);
     for (const [x, z, r] of [[-8, 5.2, 0], [-4.6, 6.6, 0.1], [-1.2, 5.0, -0.05], [2.4, 6.6, 0], [5.8, 5.4, 0.08]] as const) {
-      bench(x, z, r);
+      b.loose(() => {
+        bench(x, z, r);
+      });
       parasol(x, z, pc);
     }
     // planters with grasses edging the terrace
@@ -150,20 +158,24 @@ export const gastropub: BuildingDef = {
     // festoon lights strung between poles
     const poles: [number, number][] = [[-10, 3.8], [-3.4, 8.1], [3.4, 3.8], [9.6, 8.1]];
     for (const [x, z] of poles) b.cyl(0.05, 3.0, P.timberBlack, { at: [x, 0.15, z], segs: 5 });
-    for (let i = 0; i < poles.length - 1; i++) {
-      const [ax, az] = poles[i];
-      const [cx, cz] = poles[i + 1];
-      pole(b, [ax, 3.1, az], [cx, 3.1, cz], 0.012, P.black, 3);
-      for (let k = 1; k < 7; k++) {
-        const t = k / 7;
-        const sag = Math.sin(t * Math.PI) * 0.35;
-        b.sphere(0.07, P.windowLit, { at: [ax + (cx - ax) * t, 3.0 - sag, az + (cz - az) * t], segs: 4 });
+    b.loose(() => {
+      for (let i = 0; i < poles.length - 1; i++) {
+        const [ax, az] = poles[i];
+        const [cx, cz] = poles[i + 1];
+        pole(b, [ax, 3.1, az], [cx, 3.1, cz], 0.012, P.black, 3);
+        for (let k = 1; k < 7; k++) {
+          const t = k / 7;
+          const sag = Math.sin(t * Math.PI) * 0.35;
+          b.sphere(0.07, P.windowLit, { at: [ax + (cx - ax) * t, 3.0 - sag, az + (cz - az) * t], segs: 4 });
+        }
       }
-    }
+    });
     // A-board, bike stands, a car at the kerb
-    b.group({ at: [-1.0, 0, 10.6] }, () => {
-      b.box(0.7, 1.0, 0.05, P.timberBlack, { at: [0, 0, 0.2], rot: [-0.2, 0, 0] });
-      b.box(0.7, 1.0, 0.05, P.timberBlack, { at: [0, 0, -0.2], rot: [0.2, 0, 0] });
+    b.loose(() => {
+      b.group({ at: [-1.0, 0, 10.6] }, () => {
+        b.box(0.7, 1.0, 0.05, P.timberBlack, { at: [0, 0, 0.2], rot: [-0.2, 0, 0] });
+        b.box(0.7, 1.0, 0.05, P.timberBlack, { at: [0, 0, -0.2], rot: [0.2, 0, 0] });
+      });
     });
     for (const x of [6.8, 7.6, 8.4]) {
       b.box(0.06, 0.8, 0.7, P.steel, { at: [x, 0, 9.8] });

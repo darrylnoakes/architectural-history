@@ -59,7 +59,7 @@ export const feastingHouse: BuildingDef = {
       b.gable(2.2, 2.3, 1.1, thatch, { at: [0, 2.0, pz + 1.0], ridge: 'z', overhang: 0.2, thick: 0.35, wall: daub });
       // door opening and a hide hung across it
       b.panel(1.2, 1.75, P.oakDark, { at: [0, 0, R - 0.02], facing: '+z', depth: 0.12 });
-      b.panel(0.9, 1.4, tint(P.mud, 0.05), { at: [0.1, 0.2, R + 0.06], facing: '+z', depth: 0.04 });
+      b.loose(() => b.panel(0.9, 1.4, tint(P.mud, 0.05), { at: [0.1, 0.2, R + 0.06], facing: '+z', depth: 0.04 }));
     });
 
     // ---- cooking pit with spit, cauldron tripod and log benches
@@ -74,37 +74,45 @@ export const feastingHouse: BuildingDef = {
         detail: 0,
       });
     }
-    b.cyl(0.75, 0.1, P.terracotta, { at: [cx, 0.04, cz], segs: 8 });
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2;
-      pole(b, [cx + Math.cos(a) * 0.5, 0.08, cz + Math.sin(a) * 0.5], [cx - Math.cos(a) * 0.15, 0.4, cz - Math.sin(a) * 0.15], 0.06, P.bark, 5);
-    }
+    b.loose(() => b.cyl(0.75, 0.1, P.terracotta, { at: [cx, 0.04, cz], segs: 8 }));
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        pole(b, [cx + Math.cos(a) * 0.5, 0.08, cz + Math.sin(a) * 0.5], [cx - Math.cos(a) * 0.15, 0.4, cz - Math.sin(a) * 0.15], 0.06, P.bark, 5);
+      }
+    });
     // spit on forked posts with a carcass
     b.sym((s) => {
       pole(b, [cx + s * 1.5, 0, cz - 0.15], [cx + s * 1.5, 1.15, cz], 0.06, P.oak, 5);
       pole(b, [cx + s * 1.5, 1.0, cz], [cx + s * 1.62, 1.3, cz], 0.04, P.oak, 4);
       pole(b, [cx + s * 1.5, 1.0, cz], [cx + s * 1.38, 1.3, cz], 0.04, P.oak, 4);
     });
-    b.log(0.035, 3.4, P.oakDark, { at: [cx, 1.08, cz], segs: 5 });
-    b.blob(0.32, tint(P.sandstoneRed, -0.05), { at: [cx, 1.1, cz], stretch: [2.2, 0.8, 0.9], detail: 0 });
+    b.loose(() => {
+      b.log(0.035, 3.4, P.oakDark, { at: [cx, 1.08, cz], segs: 5 });
+      b.blob(0.32, tint(P.sandstoneRed, -0.05), { at: [cx, 1.1, cz], stretch: [2.2, 0.8, 0.9], detail: 0 });
+    });
     // cauldron on a tripod beside the fire
     const tx = cx - 2.4;
     const tz = cz + 1.6;
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3) * Math.PI * 2 + 0.4;
-      pole(b, [tx + Math.cos(a) * 0.9, 0, tz + Math.sin(a) * 0.9], [tx, 2.0, tz], 0.05, P.oak, 5);
-    }
-    b.box(0.02, 0.8, 0.02, P.iron, { at: [tx, 1.2, tz] });
-    b.lathe([[0.01, 0], [0.32, 0.05], [0.42, 0.3], [0.38, 0.55], [0.4, 0.58]], P.bronze, { at: [tx, 0.6, tz], segs: 10 });
-    b.cyl(0.45, 0.08, P.terracotta, { at: [tx, 0, tz], segs: 8 });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + 0.4;
+        pole(b, [tx + Math.cos(a) * 0.9, 0, tz + Math.sin(a) * 0.9], [tx, 2.0, tz], 0.05, P.oak, 5);
+      }
+      b.box(0.02, 0.8, 0.02, P.iron, { at: [tx, 1.2, tz] });
+      b.lathe([[0.01, 0], [0.32, 0.05], [0.42, 0.3], [0.38, 0.55], [0.4, 0.58]], P.bronze, { at: [tx, 0.6, tz], segs: 10 });
+      b.cyl(0.45, 0.08, P.terracotta, { at: [tx, 0, tz], segs: 8 });
+    });
     // log benches
-    for (const [x, z, r] of [
-      [cx + 0.2, cz + 2.4, 0.15],
-      [cx + 2.7, cz + 0.4, 1.5],
-      [cx - 0.6, cz - 2.3, -0.2],
-    ] as const) {
-      b.log(0.22, 2.0, tint(P.bark, 0.05), { at: [x, 0, z], rotY: r, segs: 7 });
-    }
+    b.loose(() => {
+      for (const [x, z, r] of [
+        [cx + 0.2, cz + 2.4, 0.15],
+        [cx + 2.7, cz + 0.4, 1.5],
+        [cx - 0.6, cz - 2.3, -0.2],
+      ] as const) {
+        b.log(0.22, 2.0, tint(P.bark, 0.05), { at: [x, 0, z], rotY: r, segs: 7 });
+      }
+    });
 
     // ---- drying racks: two A-framed bays with rails, hides and strings of fish
     b.group({ at: [6.6, 0, -4.4], rotY: 0.15 }, () => {
@@ -116,14 +124,16 @@ export const feastingHouse: BuildingDef = {
       b.log(0.04, 5.0, P.oak, { at: [0, 1.4, -0.38], segs: 5 });
       b.log(0.04, 5.0, P.oak, { at: [0, 1.4, 0.38], segs: 5 });
       // hides over the ridge pole
-      b.box(1.5, 1.3, 0.04, tint(P.mud, 0.12), { at: [-1.2, 1.25, 0.1], rot: [0.25, 0, 0] });
-      b.box(1.3, 1.1, 0.04, tint(P.earth, -0.05), { at: [1.3, 1.45, -0.1], rot: [-0.25, 0, 0] });
-      // fish and meat strips hanging from the lower rails
-      for (let i = 0; i < 7; i++) {
-        const x = -2.1 + i * 0.7;
-        b.box(0.12, 0.45, 0.04, i % 2 ? P.sandstoneRed : P.steel, { at: [x, 0.97, 0.4] });
-        b.box(0.12, 0.4, 0.04, i % 2 ? P.steel : P.sandstoneRed, { at: [x + 0.35, 1.02, -0.4] });
-      }
+      b.loose(() => {
+        b.box(1.5, 1.3, 0.04, tint(P.mud, 0.12), { at: [-1.2, 1.25, 0.1], rot: [0.25, 0, 0] });
+        b.box(1.3, 1.1, 0.04, tint(P.earth, -0.05), { at: [1.3, 1.45, -0.1], rot: [-0.25, 0, 0] });
+        // fish and meat strips hanging from the lower rails
+        for (let i = 0; i < 7; i++) {
+          const x = -2.1 + i * 0.7;
+          b.box(0.12, 0.45, 0.04, i % 2 ? P.sandstoneRed : P.steel, { at: [x, 0.97, 0.4] });
+          b.box(0.12, 0.4, 0.04, i % 2 ? P.steel : P.sandstoneRed, { at: [x + 0.35, 1.02, -0.4] });
+        }
+      });
     });
 
     // ---- four-post granary on stilts, to keep grain from rats and damp
@@ -135,9 +145,11 @@ export const feastingHouse: BuildingDef = {
     });
 
     // woodpile and a quern
-    b.group({ at: [-8.4, 0, -6.5], rotY: 0.3 }, () => {
-      for (let i = 0; i < 4; i++) b.log(0.12, 1.6, P.bark, { at: [0, 0, -0.5 + i * 0.25], segs: 6 });
-      for (let i = 0; i < 3; i++) b.log(0.12, 1.6, tint(P.bark, 0.06), { at: [0, 0.2, -0.38 + i * 0.25], segs: 6 });
+    b.loose(() => {
+      b.group({ at: [-8.4, 0, -6.5], rotY: 0.3 }, () => {
+        for (let i = 0; i < 4; i++) b.log(0.12, 1.6, P.bark, { at: [0, 0, -0.5 + i * 0.25], segs: 6 });
+        for (let i = 0; i < 3; i++) b.log(0.12, 1.6, tint(P.bark, 0.06), { at: [0, 0.2, -0.38 + i * 0.25], segs: 6 });
+      });
     });
     b.cyl(0.32, 0.3, P.gritstone, { at: [1.8, 0, 6.6], segs: 8 });
     b.cyl(0.3, 0.12, tint(P.gritstone, 0.05), { at: [1.8, 0.3, 6.6], segs: 8 });

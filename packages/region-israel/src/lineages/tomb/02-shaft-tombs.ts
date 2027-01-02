@@ -71,7 +71,7 @@ export const shaftTombs: BuildingDef = {
       b.box(0.1, 0.4, 0.42, tint(chalk, -0.22), { at: [s.x - 1.06, y + 0.72, s.z - 2.0], jitter: false });
       b.box(0.2, 0.06, 0.46, tint(chalk, -0.02), { at: [s.x - 0.99, y + 0.68, s.z - 2.0], jitter: false });
       lamp(b, [s.x - 0.97, y + 0.74, s.z - 2.0], 1.2, 4);
-      b.box(0.8, 0.03, 1.3, P.reedMat, { at: [s.x + 0.1, y, s.z - 1.85], rotY: 0.12 });
+      b.loose(() => { b.box(0.8, 0.03, 1.3, P.reedMat, { at: [s.x + 0.1, y, s.z - 1.85], rotY: 0.12 }); });
       b.box(0.72, 0.85, 0.12, P.mizziLimestone, { at: [s.x + 0.42, -DEEP - 0.1, s.z + 0.05], rotY: 1.45 });
     } else {
       b.box(0.72, 0.85, 0.14, P.mizziLimestone, { at: [SHAFTS[0].x, -DEEP, SHAFTS[0].z - 0.5] });
@@ -85,9 +85,11 @@ export const shaftTombs: BuildingDef = {
     boxes(b, [[2.3, Y, -3.1, 1.3, 0.16, 1.1], [7.9, Y, -3.2, 1.2, 0.15, 1.2]], P.mizziLimestone);
     // ---- the people who come here with their flock
     tent(b, [5.2, 0, 8.4], 0.12, { w: 7, d: 3.2, h: 1.9 });
-    b.cyl(0.42, 0.08, 0x57504a, { at: [0.2, 0, 8.4], segs: 8 });
-    stones(b, [[0.2, 8.9, 0.24], [0.65, 8.5, 0.24], [0.5, 8.0, 0.24], [-0.1, 7.95, 0.24], [-0.28, 8.4, 0.24]], P.fieldStone);
-    b.cone(0.13, 0.3, P.windowLit, { at: [0.2, 0.08, 8.4], segs: 5, jitter: false });
+    b.loose(() => {
+      b.cyl(0.42, 0.08, 0x57504a, { at: [0.2, 0, 8.4], segs: 8 });
+      stones(b, [[0.2, 8.9, 0.24], [0.65, 8.5, 0.24], [0.5, 8.0, 0.24], [-0.1, 7.95, 0.24], [-0.28, 8.4, 0.24]], P.fieldStone);
+      b.cone(0.13, 0.3, P.windowLit, { at: [0.2, 0.08, 8.4], segs: 5, jitter: false });
+    });
     b.light([0.2, 0, 8.4], 4, 0xff9a48);
     goat(b, [-4.6, 0, 7.6], 1.1);
     goat(b, [-6.4, 0, 8.9], 2.6, { grazing: true });

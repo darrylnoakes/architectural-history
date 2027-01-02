@@ -115,7 +115,7 @@ export const civicFountain: BuildingDef = {
         const sx = Math.sin(a) * (apoU + 0.1);
         const sz = Math.cos(a) * (apoU + 0.1);
         b.blob(0.1, bronze, { at: [sx, U0 + HU - 0.3, sz] });
-        b.beam([sx, U0 + HU - 0.35, sz], [Math.sin(a) * (apoU + 0.9), B0 + HL - 0.12, Math.cos(a) * (apoU + 0.9)], 0.07, 0.07, spray, W);
+        b.loose(() => { b.beam([sx, U0 + HU - 0.35, sz], [Math.sin(a) * (apoU + 0.9), B0 + HL - 0.12, Math.cos(a) * (apoU + 0.9)], 0.07, 0.07, spray, W); });
       }
     }
 
@@ -135,12 +135,12 @@ export const civicFountain: BuildingDef = {
     }
     // the jar they hold up, and the jet with its falling water
     b.lathe([[0.1, 0], [0.22, 0.15], [0.18, 0.35], [0.08, 0.45]], bronze, { at: [0, T0 + 2.15, 0], segs: 6 });
-    b.cyl(0.06, 0.6, spray, { at: [0, T0 + 2.55, 0], segs: 5, ...W });
+    b.loose(() => { b.cyl(0.06, 0.6, spray, { at: [0, T0 + 2.55, 0], segs: 5, ...W }); });
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + 0.4;
       const mid: [number, number, number] = [Math.sin(a) * 0.45, T0 + 3.2, Math.cos(a) * 0.45];
-      b.beam([0, T0 + 3.1, 0], mid, 0.05, 0.05, spray, W);
-      b.beam(mid, [Math.sin(a) * 0.85, T0 + 0.95, Math.cos(a) * 0.85], 0.05, 0.05, spray, W);
+      b.loose(() => { b.beam([0, T0 + 3.1, 0], mid, 0.05, 0.05, spray, W); });
+      b.loose(() => { b.beam(mid, [Math.sin(a) * 0.85, T0 + 0.95, Math.cos(a) * 0.85], 0.05, 0.05, spray, W); });
     }
 
     // ---------------------------------------------------------------- solid

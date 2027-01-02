@@ -114,15 +114,17 @@ export const eightSquareSchool: BuildingDef = {
       b.panel(0.7, 1.8, tint(P.oakSilver, -0.15), { at: [0, 0, 0.75], facing: 0 });
       b.panel(0.25, 0.25, P.windowDark, { at: [0, 1.85, 0.75], facing: 0, shape: 'circle', depth: 0.08 });
     });
-    b.group({ at: [-6.2, 0, -4.6], rotY: 0.35 }, () => {
-      for (let r = 0; r < 3; r++) {
-        for (let i = 0; i < 5 - r; i++) {
-          b.log(0.16, 1.4, tint(P.bark, b.range(-0.04, 0.06)), { at: [0, r * 0.29, (i - (4 - r) / 2) * 0.33], segs: 6 });
+    b.loose(() => {
+      b.group({ at: [-6.2, 0, -4.6], rotY: 0.35 }, () => {
+        for (let r = 0; r < 3; r++) {
+          for (let i = 0; i < 5 - r; i++) {
+            b.log(0.16, 1.4, tint(P.bark, b.range(-0.04, 0.06)), { at: [0, r * 0.29, (i - (4 - r) / 2) * 0.33], segs: 6 });
+          }
         }
-      }
-      b.cyl(0.3, 0.5, tint(P.oak, 0.05), { at: [0.2, 0, 1.6], segs: 7 });
-      b.beam([0.2, 0.5, 1.6], [0.55, 0.95, 1.75], 0.05, 0.05, P.oak);
-      b.box(0.08, 0.2, 0.22, P.iron, { at: [0.2, 0.48, 1.6] });
+        b.cyl(0.3, 0.5, tint(P.oak, 0.05), { at: [0.2, 0, 1.6], segs: 7 });
+        b.beam([0.2, 0.5, 1.6], [0.55, 0.95, 1.75], 0.05, 0.05, P.oak);
+        b.box(0.08, 0.2, 0.22, P.iron, { at: [0.2, 0.48, 1.6] });
+      });
     });
 
     // ------------------------------------------------ shade trees

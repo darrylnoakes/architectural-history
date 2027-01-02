@@ -208,25 +208,31 @@ export function wormFence(b: Builder, x0: number, z0: number, x1: number, z1: nu
 
 /** Rows of a kitchen garden: dark soil with green rows. */
 export function garden(b: Builder, x: number, z: number, w: number, d: number, o: { rows?: number; color?: number } = {}): void {
-  b.box(w, 0.08, d, P.soil, { at: [x, 0, z], jitter: false });
-  const rows = o.rows ?? Math.max(2, Math.round(w / 0.7));
-  const col = o.color ?? P.leaf;
-  for (let i = 0; i < rows; i++) {
-    const t = -0.5 + (i + 0.5) / rows;
-    b.box(0.26, 0.24, d - 0.3, i % 2 ? tint(col, 0.06) : col, { at: [x + t * w, 0.08, z] });
-  }
+  return b.lasting(() => {
+    b.box(w, 0.08, d, P.soil, { at: [x, 0, z], jitter: false });
+    const rows = o.rows ?? Math.max(2, Math.round(w / 0.7));
+    const col = o.color ?? P.leaf;
+    for (let i = 0; i < rows; i++) {
+      const t = -0.5 + (i + 0.5) / rows;
+      b.box(0.26, 0.24, d - 0.3, i % 2 ? tint(col, 0.06) : col, { at: [x + t * w, 0.08, z] });
+    }
+  });
 }
 
 /** A young tree held up by a stake, as planted by a builder in a new lawn. */
 export function youngTree(b: Builder, at: Vec3, h = 2.6, color: number = P.leaf): void {
-  b.cyl(0.04, h * 0.6, P.bark, { at, segs: 5 });
-  b.box(0.04, h * 0.45, 0.04, P.pine, { at: [at[0] + 0.12, at[1], at[2]] });
-  b.blob(h * 0.2, color, { at: [at[0], at[1] + h * 0.72, at[2]], stretch: [1, 1.3, 1], detail: 0 });
+  return b.lasting(() => {
+    b.cyl(0.04, h * 0.6, P.bark, { at, segs: 5 });
+    b.box(0.04, h * 0.45, 0.04, P.pine, { at: [at[0] + 0.12, at[1], at[2]] });
+    b.blob(h * 0.2, color, { at: [at[0], at[1] + h * 0.72, at[2]], stretch: [1, 1.3, 1], detail: 0 });
+  });
 }
 
 /** A shrub or foundation planting. */
 export function shrub(b: Builder, at: Vec3, r = 0.45, color: number = P.hedge): void {
-  b.blob(r, color, { at: [at[0], at[1] + r * 0.75, at[2]], stretch: [1.15, 0.85, 1.15], detail: 0 });
+  return b.lasting(() => {
+    b.blob(r, color, { at: [at[0], at[1] + r * 0.75, at[2]], stretch: [1.15, 0.85, 1.15], detail: 0 });
+  });
 }
 
 /**
@@ -234,20 +240,22 @@ export function shrub(b: Builder, at: Vec3, r = 0.45, color: number = P.hedge): 
  * long, nose toward local +Z.
  */
 export function modelT(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    b.box(1.3, 0.12, 3.2, tyre, { at: [0, 0.48, 0] }); // chassis and running boards
-    b.box(1.0, 0.55, 2.0, color, { at: [0, 0.6, -0.4] }); // body
-    b.box(0.8, 0.55, 0.9, color, { at: [0, 0.6, 1.05] }); // bonnet
-    b.box(0.85, 0.08, 0.06, P.steel, { at: [0, 1.1, 0.55] });
-    b.box(0.06, 0.7, 0.06, P.black, { at: [-0.45, 1.15, 0.5] });
-    b.box(0.06, 0.7, 0.06, P.black, { at: [0.45, 1.15, 0.5] });
-    b.box(1.04, 0.06, 1.8, P.black, { at: [0, 1.85, -0.35] }); // top
-    b.box(0.06, 0.7, 0.06, P.black, { at: [-0.5, 1.15, -1.2] });
-    b.box(0.06, 0.7, 0.06, P.black, { at: [0.5, 1.15, -1.2] });
-    b.panel(0.8, 0.45, P.windowDark, { at: [0, 1.2, 0.56], facing: '+z', depth: 0.02 });
-    b.sym((s) => b.cyl(0.08, 0.1, 0xe8e2c0, { at: [s * 0.35, 1.0, 1.52], segs: 6 }));
-    for (const z of [-1.05, 1.05]) b.sym((s) => b.log(0.36, 0.1, tyre, { at: [s * 0.62, 0, z], segs: 10 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      b.box(1.3, 0.12, 3.2, tyre, { at: [0, 0.48, 0] }); // chassis and running boards
+      b.box(1.0, 0.55, 2.0, color, { at: [0, 0.6, -0.4] }); // body
+      b.box(0.8, 0.55, 0.9, color, { at: [0, 0.6, 1.05] }); // bonnet
+      b.box(0.85, 0.08, 0.06, P.steel, { at: [0, 1.1, 0.55] });
+      b.box(0.06, 0.7, 0.06, P.black, { at: [-0.45, 1.15, 0.5] });
+      b.box(0.06, 0.7, 0.06, P.black, { at: [0.45, 1.15, 0.5] });
+      b.box(1.04, 0.06, 1.8, P.black, { at: [0, 1.85, -0.35] }); // top
+      b.box(0.06, 0.7, 0.06, P.black, { at: [-0.5, 1.15, -1.2] });
+      b.box(0.06, 0.7, 0.06, P.black, { at: [0.5, 1.15, -1.2] });
+      b.panel(0.8, 0.45, P.windowDark, { at: [0, 1.2, 0.56], facing: '+z', depth: 0.02 });
+      b.sym((s) => b.cyl(0.08, 0.1, 0xe8e2c0, { at: [s * 0.35, 1.0, 1.52], segs: 6 }));
+      for (const z of [-1.05, 1.05]) b.sym((s) => b.log(0.36, 0.1, tyre, { at: [s * 0.62, 0, z], segs: 10 }));
+    });
   });
 }
 

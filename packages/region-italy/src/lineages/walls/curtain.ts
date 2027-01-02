@@ -96,8 +96,10 @@ export const RAMPART = {
 function rampartStretch(b: Builder, x0: number, x1: number, ditch: boolean): void {
   const c = WALL_COLOURS.rampart;
   const d = RAMPART.ditch;
-  prismX(b, x0, x1, RAMPART.bank, c.earth);
-  prismX(b, x0, x1, RAMPART.turf, c.grass);
+  b.solid(() => {
+    prismX(b, x0, x1, RAMPART.bank, c.earth);
+    prismX(b, x0, x1, RAMPART.turf, c.grass);
+  });
   // the ditch is dug out of the ground, its ends open to run on into the next piece
   if (ditch) b.trench(x0, x1, d.z0, d.z1, d.depth, { slope: d.slope, color: c.ditch });
   prismX(b, x0, x1, RAMPART.counter, c.grass);
@@ -120,7 +122,7 @@ function rampartCorner(b: Builder): void {
   const d = RAMPART.ditch;
   // the parts of the section outside the reference line, swept round the outer quadrant
   const sweep = (prof: XY[], color: number) => b.lathe(prof, color, { segs: 6, start: 0, sweep: Math.PI / 2, ...NJ });
-  sweep([[0.001, 1.71], [1.55, -0.5]], c.earth);
+  b.solid(() => sweep([[0.001, 1.71], [1.55, -0.5]], c.earth));
   b.dig(quarterRing(d.z0, d.z1), d.depth, { slope: d.slope, color: c.ditch, open: ringEnds() });
   sweep(RAMPART.counter.slice(0, 4), c.grass);
   // a timber lookout platform where the two palisades cross
@@ -633,10 +635,10 @@ function bastionStretch(b: Builder, x0: number, x1: number, close?: 'x0' | 'x1')
   const cs = bastionCentres(x0, x1);
   scarpRuns(b, bastionTrace(cs, x0, x1), x0, x1);
   // the terreplein: one fill behind the curtain, and one inside each bastion
-  slab(b, [[x0, -1.5], [x1, -1.5], [x1, -6.0], [x0, -6.0]], 0, top, grass);
+  b.solid(() => slab(b, [[x0, -1.5], [x1, -1.5], [x1, -6.0], [x0, -6.0]], 0, top, grass));
   for (const c of cs) {
     const poly = clipPolyX([[c - G + 1, -1.5], [c - G + 1, SH - 0.4], [c, SH + K * G - 1.9], [c + G - 1, SH - 0.4], [c + G - 1, -1.5]], x0, x1);
-    if (poly.length > 2) slab(b, poly, 0, top, grass);
+    if (poly.length > 2) b.solid(() => slab(b, poly, 0, top, grass));
     if (c - G >= x0 - 0.01 && c - G <= x1 + 0.01) {
       gunports(b, c - G, 1);
       if (c - G + 1 <= x1) sentryBox(b, c - G + 1.0, 7.0, SH + 0.4, 1);
@@ -647,7 +649,7 @@ function bastionStretch(b: Builder, x0: number, x1: number, close?: 'x0' | 'x1')
     }
   }
   // the inner slope down to the town
-  prismX(b, x0, x1, [[-6.0, top], [-8, 0], [-6.0, 0]], tint(grass, -0.04));
+  b.solid(() => prismX(b, x0, x1, [[-6.0, top], [-8, 0], [-6.0, 0]], tint(grass, -0.04)));
   // the ditch, and the counterscarp beyond it; where the stretch ends at a corner or at the river (the
   // end away from the gate plot) that piece draws the last stretch of counterscarp round its own bastion
   bastionDitch(b, cs, x0, x1, close);
@@ -660,8 +662,10 @@ function bastionStretch(b: Builder, x0: number, x1: number, close?: 'x0' | 'x1')
 /** A raised gun platform (cavalier) of earth faced in brick over the gorge of a bastion. */
 function cavalier(b: Builder, poly: XY[], h: number): void {
   const { brick, grass } = WALL_COLOURS.bastion;
-  slab(b, poly, 0, h, brick);
-  slab(b, poly, h, h + 0.08, grass);
+  b.solid(() => {
+    slab(b, poly, 0, h, brick);
+    slab(b, poly, h, h + 0.08, grass);
+  });
 }
 
 const CORNER = { G: 13, S: 9 }; // flanks 13 from the corner, the salient on the diagonal at (9, 9)
@@ -697,7 +701,7 @@ function bastionCorner(b: Builder): void {
   const trace: XY[] = [[-G, CF], [-G, SH], [S, S], [SH, -G], [CF, -G]];
   scarpRuns(b, trace, -1e9, 1e9);
   // terreplein inside the bastion, and a cavalier over the gorge where the two curtains run in
-  slab(b, [[-G + 1, -1.5], [-G + 1, SH - 0.4], [S - 2.2, S - 2.2], [SH - 0.4, -G + 1], [-1.5, -G + 1], [-1.5, -1.5]], 0, top, grass);
+  b.solid(() => slab(b, [[-G + 1, -1.5], [-G + 1, SH - 0.4], [S - 2.2, S - 2.2], [SH - 0.4, -G + 1], [-1.5, -G + 1], [-1.5, -1.5]], 0, top, grass));
   cavalier(b, [[-8.4, -5.4], [-8.4, -0.3], [2.5, 2.5], [-0.3, -8.4], [-5.4, -8.4], [-5.4, -5.4]], 8.6);
   gunports(b, -G, 1);
   // the second flank faces -Z: the same ports, reflected across the diagonal

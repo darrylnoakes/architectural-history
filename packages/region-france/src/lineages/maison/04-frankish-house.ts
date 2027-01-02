@@ -78,12 +78,14 @@ export const frankishHouse: BuildingDef = {
     b.extrude([[-0.9, 1.15], [0.9, 1.15], [0, 2.1]], 0.12, tint(P.wattle, 0.04), { at: [hx, 0.3, hz + hl / 2 + 0.03] });
     // the loom just inside: two uprights leaning back, the warp, a row of clay weights
     const lz = hz + hl / 2 - 0.35;
-    b.group({ at: [hx, 0.3, lz], rot: [-0.18, 0, 0] }, () => {
-      b.sym((s) => b.box(0.1, 1.85, 0.1, P.oak, { at: [s * 0.8, 0, 0] }));
-      b.box(1.9, 0.12, 0.12, P.oak, { at: [0, 1.65, 0] });
-      b.box(1.5, 1.2, 0.02, P.cream, { at: [0, 0.45, 0.02] });
-      b.box(1.5, 0.12, 0.05, 0xb9553a, { at: [0, 0.9, 0.04] });
-      for (let i = 0; i < 6; i++) b.cyl(0.08, 0.1, P.terracotta, { at: [-0.62 + i * 0.25, 0.3, 0.05], rot: [Math.PI / 2, 0, 0], segs: 6 });
+    b.loose(() => {
+      b.group({ at: [hx, 0.3, lz], rot: [-0.18, 0, 0] }, () => {
+        b.sym((s) => b.box(0.1, 1.85, 0.1, P.oak, { at: [s * 0.8, 0, 0] }));
+        b.box(1.9, 0.12, 0.12, P.oak, { at: [0, 1.65, 0] });
+        b.box(1.5, 1.2, 0.02, P.cream, { at: [0, 0.45, 0.02] });
+        b.box(1.5, 0.12, 0.05, 0xb9553a, { at: [0, 0.9, 0.04] });
+        for (let i = 0; i < 6; i++) b.cyl(0.08, 0.1, P.terracotta, { at: [-0.62 + i * 0.25, 0.3, 0.05], rot: [Math.PI / 2, 0, 0], segs: 6 });
+      });
     });
 
     // a fenced garden plot behind and a bread oven

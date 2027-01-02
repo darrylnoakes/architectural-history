@@ -72,22 +72,26 @@ export function strokes(b: Builder, at: Vec3, facing: Side, n: number, size: num
 
 /** A ginkgo, the temple tree: a tall straight trunk and a narrow crown. */
 export function ginkgo(b: Builder, at: Vec3, h: number, color: number = P.leaf): void {
-  b.group({ at }, () => {
-    b.cyl(h * 0.045, h * 0.62, P.bark, { segs: 6, rTop: h * 0.025 });
-    b.blob(h * 0.2, color, { at: [0, h * 0.62, 0], stretch: [1, 1.7, 1] });
-    b.blob(h * 0.14, tint(color, 0.04), { at: [h * 0.1, h * 0.42, h * 0.04], stretch: [1.1, 1.1, 1.1] });
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.cyl(h * 0.045, h * 0.62, P.bark, { segs: 6, rTop: h * 0.025 });
+      b.blob(h * 0.2, color, { at: [0, h * 0.62, 0], stretch: [1, 1.7, 1] });
+      b.blob(h * 0.14, tint(color, 0.04), { at: [h * 0.1, h * 0.42, h * 0.04], stretch: [1.1, 1.1, 1.1] });
+    });
   });
 }
 
 /** A camphor or old elm: a thick short trunk and a broad, low crown. */
 export function camphor(b: Builder, at: Vec3, h: number, color: number = P.leafDark): void {
-  b.group({ at }, () => {
-    b.cyl(h * 0.08, h * 0.42, P.bark, { segs: 7, rTop: h * 0.055 });
-    b.beam([0, h * 0.3, 0], [h * 0.22, h * 0.55, h * 0.06], h * 0.07, h * 0.07, P.bark);
-    b.beam([0, h * 0.3, 0], [-h * 0.2, h * 0.52, -h * 0.08], h * 0.07, h * 0.07, P.bark);
-    b.blob(h * 0.36, color, { at: [0, h * 0.68, 0], stretch: [1.35, 0.72, 1.25] });
-    b.blob(h * 0.24, tint(color, 0.05), { at: [h * 0.28, h * 0.6, h * 0.1], stretch: [1.1, 0.8, 1.1] });
-    b.blob(h * 0.22, tint(color, -0.03), { at: [-h * 0.28, h * 0.62, -h * 0.08], stretch: [1.1, 0.8, 1.1] });
+  return b.lasting(() => {
+    b.group({ at }, () => {
+      b.cyl(h * 0.08, h * 0.42, P.bark, { segs: 7, rTop: h * 0.055 });
+      b.beam([0, h * 0.3, 0], [h * 0.22, h * 0.55, h * 0.06], h * 0.07, h * 0.07, P.bark);
+      b.beam([0, h * 0.3, 0], [-h * 0.2, h * 0.52, -h * 0.08], h * 0.07, h * 0.07, P.bark);
+      b.blob(h * 0.36, color, { at: [0, h * 0.68, 0], stretch: [1.35, 0.72, 1.25] });
+      b.blob(h * 0.24, tint(color, 0.05), { at: [h * 0.28, h * 0.6, h * 0.1], stretch: [1.1, 0.8, 1.1] });
+      b.blob(h * 0.22, tint(color, -0.03), { at: [-h * 0.28, h * 0.62, -h * 0.08], stretch: [1.1, 0.8, 1.1] });
+    });
   });
 }
 
@@ -108,34 +112,40 @@ export function censer(b: Builder, at: Vec3, s = 1, metal: number = P.bronze): v
 
 /** A Chinese bronze bell (straight-sided, flat-mouthed), hung so that its mouth is at `at`; h tall. */
 export function bell(b: Builder, at: Vec3, h: number, metal: number = P.bronze): void {
-  const r = h * 0.36;
-  b.lathe([[r * 1.05, 0], [r, h * 0.12], [r * 0.86, h * 0.75], [r * 0.6, h * 0.9], [0.01, h * 0.92]], metal, { at, segs: 10 });
-  b.box(h * 0.18, h * 0.16, h * 0.08, metal, { at: [at[0], at[1] + h * 0.9, at[2]] });
+  return b.loose(() => {
+    const r = h * 0.36;
+    b.lathe([[r * 1.05, 0], [r, h * 0.12], [r * 0.86, h * 0.75], [r * 0.6, h * 0.9], [0.01, h * 0.92]], metal, { at, segs: 10 });
+    b.box(h * 0.18, h * 0.16, h * 0.08, metal, { at: [at[0], at[1] + h * 0.9, at[2]] });
+  });
 }
 
 /** A seated Buddha on a lotus throne on an altar platform: `s` is the scale (1 is about 3.5 m high). */
 export function buddha(b: Builder, at: Vec3, s = 1, body: number = P.gold): void {
-  b.group({ at, scale: s }, () => {
-    b.box(3.0, 0.9, 2.2, P.lacquerRed);
-    b.cyl(0.95, 0.5, body, { at: [0, 0.9, 0], rTop: 1.15, segs: 10 });
-    b.blob(0.95, body, { at: [0, 1.75, 0], stretch: [1.05, 0.55, 0.8] });
-    b.cyl(0.52, 1.1, body, { at: [0, 1.85, 0], rTop: 0.38, segs: 8 });
-    b.sphere(0.32, body, { at: [0, 3.2, 0.02], segs: 8 });
-    b.sphere(0.13, body, { at: [0, 3.5, 0], segs: 5 });
-    // halo
-    b.panel(1.7, 1.7, tint(body, -0.1), { at: [0, 2.1, -0.5], shape: 'circle', depth: 0.06 });
+  return b.loose(() => {
+    b.group({ at, scale: s }, () => {
+      b.box(3.0, 0.9, 2.2, P.lacquerRed);
+      b.cyl(0.95, 0.5, body, { at: [0, 0.9, 0], rTop: 1.15, segs: 10 });
+      b.blob(0.95, body, { at: [0, 1.75, 0], stretch: [1.05, 0.55, 0.8] });
+      b.cyl(0.52, 1.1, body, { at: [0, 1.85, 0], rTop: 0.38, segs: 8 });
+      b.sphere(0.32, body, { at: [0, 3.2, 0.02], segs: 8 });
+      b.sphere(0.13, body, { at: [0, 3.5, 0], segs: 5 });
+      // halo
+      b.panel(1.7, 1.7, tint(body, -0.1), { at: [0, 2.1, -0.5], shape: 'circle', depth: 0.06 });
+    });
   });
 }
 
 /** A standing guardian figure (a vajra guardian or a heavenly king), about 3 m high, on a plinth. */
 export function guardian(b: Builder, at: Vec3, face: number, robe: number): void {
-  b.group({ at, rotY: face }, () => {
-    b.box(1.2, 0.5, 1.0, P.lacquerRed);
-    b.cyl(0.42, 1.4, robe, { at: [0, 0.5, 0], rTop: 0.36, segs: 7 });
-    b.cyl(0.4, 0.95, tint(robe, 0.08), { at: [0, 1.9, 0], rTop: 0.5, segs: 7 });
-    b.sphere(0.26, 0xd9a27a, { at: [0, 3.05, 0], segs: 6 });
-    b.beam([0.42, 2.7, 0], [0.7, 2.2, 0.35], 0.18, 0.18, robe);
-    b.beam([-0.42, 2.7, 0], [-0.6, 3.2, 0.25], 0.18, 0.18, robe);
+  return b.loose(() => {
+    b.group({ at, rotY: face }, () => {
+      b.box(1.2, 0.5, 1.0, P.lacquerRed);
+      b.cyl(0.42, 1.4, robe, { at: [0, 0.5, 0], rTop: 0.36, segs: 7 });
+      b.cyl(0.4, 0.95, tint(robe, 0.08), { at: [0, 1.9, 0], rTop: 0.5, segs: 7 });
+      b.sphere(0.26, 0xd9a27a, { at: [0, 3.05, 0], segs: 6 });
+      b.beam([0.42, 2.7, 0], [0.7, 2.2, 0.35], 0.18, 0.18, robe);
+      b.beam([-0.42, 2.7, 0], [-0.6, 3.2, 0.25], 0.18, 0.18, robe);
+    });
   });
 }
 

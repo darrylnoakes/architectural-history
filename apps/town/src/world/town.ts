@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { construct, getRuinMaterials, placeCut, revisionYear, type Built, type Cut, type BuildingDef, type Deck, type Lineage, type Plot, type Region, type Stage } from '@ah/kit';
+import { construct, constructRuin, placeCut, RUIN_AGES, ruinAge, revisionYear, type Built, type Cut, type BuildingDef, type Deck, type Lineage, type Plot, type Region, type Stage } from '@ah/kit';
 import { plotSchedule, scheduleAt, type PlotStage, type WorldCollider } from '@ah/engine';
 import type { Motion } from '../state';
 import { Morph, diffBuilt, tickMorphs } from './morph';
@@ -180,28 +180,17 @@ export class Town {
     const key = `${i}|${open ? 1 : 0}|${rev}`;
     let b = p.cache.get(key);
     if (!b) {
-      const def = p.lineage.stages[p.schedule[i].index].def;
+      const e = p.schedule[i];
+      const def = p.lineage.stages[e.index].def;
       try {
-        b = construct(def, p.plot.seed, p.variant, open, rev);
+        b = e.state === 'ruin'
+          ? constructRuin(def, p.plot.seed, p.variant, e.from, { years: rev, dry: !!this.region.site.barren })
+          : construct(def, p.plot.seed, p.variant, open, rev);
       } catch (err) {
         console.error(`Failed to build ${def.id}`, err);
         b = { object: new THREE.Group(), parts: [], bounds: new THREE.Box3(), colliders: [], decks: [], cuts: [], triangles: 0, hasCutaway: false };
       }
-      const ruin = p.schedule[i].state === 'ruin' ? getRuinMaterials(!!this.region.site.barren) : null;
-      b.object.traverse((o) => {
-        o.userData.plotId = p.plot.id;
-        const mesh = o as THREE.Mesh;
-        if (ruin && mesh.isMesh) {
-          // (a ruin's lamps are out)
-          if (mesh.userData.kind === 'light') mesh.visible = false;
-          else {
-            mesh.material = ruin.surface;
-            mesh.customDepthMaterial = ruin.depth;
-          }
-        }
-      });
-      // nobody walks along the top of a ruin
-      if (ruin) b.decks = [];
+      b.object.traverse((o) => { o.userData.plotId = p.plot.id; });
       p.cache.set(key, b);
     }
     return b;
@@ -232,8 +221,9 @@ export class Town {
     const i = scheduleAt(p.schedule, year);
     if (i < 0) return { i, rev: -Infinity };
     const e = p.schedule[i];
-    // a ruin stays as the building was when it was wrecked
-    return { i, rev: revisionYear(p.lineage.stages[e.index].def, e.state === 'ruin' ? e.from : year) };
+    // a ruin goes on falling down: its `rev` is the age it has come to, as the years at which that began
+    if (e.state === 'ruin') return { i, rev: [0, ...RUIN_AGES][ruinAge(year - e.from)] };
+    return { i, rev: revisionYear(p.lineage.stages[e.index].def, year) };
   }
 
   /** The model for a schedule entry in the form to show: closed, or opened up if the plot is selected. */

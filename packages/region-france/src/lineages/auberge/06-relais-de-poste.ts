@@ -27,15 +27,17 @@ function quoins(b: Builder, x: number, z: number, sx: 1 | -1, sz: 1 | -1, h: num
 
 /** A coach horse-drawn carriage of the late seventeenth century, facing local +Z. */
 function coach(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.5, 1.4, 2.1, P.doorGreen, { at: [0, 1.0, 0] });
-    b.box(1.6, 0.12, 2.2, P.black, { at: [0, 2.4, 0] });
-    b.sym((s) => b.window(0.8, 0.6, { at: [s * 0.76, 1.5, 0], facing: s > 0 ? '+x' : '-x', frame: P.gold, border: 0.05 }));
-    b.box(1.2, 0.12, 0.9, P.black, { at: [0, 1.35, 1.5] });
-    b.box(0.1, 0.1, 4.4, P.oakDark, { at: [0, 0.6, 0.6] });
-    b.sym((s) => {
-      b.log(0.65, 0.08, P.oakDark, { at: [s * 0.85, 0, -0.75], segs: 10 });
-      b.log(0.45, 0.08, P.oakDark, { at: [s * 0.85, 0, 0.9], segs: 10 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.5, 1.4, 2.1, P.doorGreen, { at: [0, 1.0, 0] });
+      b.box(1.6, 0.12, 2.2, P.black, { at: [0, 2.4, 0] });
+      b.sym((s) => b.window(0.8, 0.6, { at: [s * 0.76, 1.5, 0], facing: s > 0 ? '+x' : '-x', frame: P.gold, border: 0.05 }));
+      b.box(1.2, 0.12, 0.9, P.black, { at: [0, 1.35, 1.5] });
+      b.box(0.1, 0.1, 4.4, P.oakDark, { at: [0, 0.6, 0.6] });
+      b.sym((s) => {
+        b.log(0.65, 0.08, P.oakDark, { at: [s * 0.85, 0, -0.75], segs: 10 });
+        b.log(0.45, 0.08, P.oakDark, { at: [s * 0.85, 0, 0.9], segs: 10 });
+      });
     });
   });
 }
@@ -184,7 +186,7 @@ export const relaisDePoste: BuildingDef = {
     b.panel(5.6, 0.75, P.cream, { at: [0, TOP - 1.55, ZF], facing: '+z', depth: 0.04, jitter: false });
     word(b, b.since(1873) ? 'HOTEL DE LA POSTE' : 'POSTE AUX CHEVAUX', 0.075, P.doorBlue, { at: [0, TOP - 1.42, ZF + 0.05], facing: '+z', depth: 0.03 });
     if (!b.since(1930)) {
-      b.blob(1.3, 0x6a5a3c, { at: [3.4, 0, ZBI + 1.4], stretch: [1.3, 0.45, 1.0], detail: 0, jitter: false });
+      b.loose(() => { b.blob(1.3, 0x6a5a3c, { at: [3.4, 0, ZBI + 1.4], stretch: [1.3, 0.45, 1.0], detail: 0, jitter: false }); });
       coach(b, [1.4, 0, 0.4], 0.35);
       horse(b, [-1.0, 0, 2.6], 1.6, 0x6b4a32);
       horse(b, [-3.0, 0, -1.6], -1.3, 0x3d2c22);

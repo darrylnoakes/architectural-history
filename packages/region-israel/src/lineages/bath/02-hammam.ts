@@ -192,8 +192,10 @@ function stokers(b: Builder, stone: number, plain: number, roof: number, piped: 
   rounds(b, [[0, 0, 2, 2.2]], 'arch', tint(stone, -0.12), [fx, 0, fz], '+x', 0.03);
   rounds(b, [[0, 0, 1.5, 1.85]], 'arch', P.black, [fx, 0, fz], '+x', 0.05);
   if (!store) {
-    b.cone(0.4, 0.7, 0xe58a3c, { at: [fx + 0.12, 0.05, fz], segs: 6, glow: true, ...Q });
-    b.light([fx + 1.2, 0.04, fz], 3.2, 0xff9440);
+    b.loose(() => {
+      b.cone(0.4, 0.7, 0xe58a3c, { at: [fx + 0.12, 0.05, fz], segs: 6, glow: true, ...Q });
+      b.light([fx + 1.2, 0.04, fz], 3.2, 0xff9440);
+    });
   }
   b.cyl(0.42, 4.6, tint(plain, -0.05), { at: [R - 0.4, y + 0.7, -13.4], rTop: 0.32, segs: 8, ...Q });
   b.cyl(0.42, 0.2, stone, { at: [R - 0.4, y + 5.3, -13.4], segs: 8, ...Q });

@@ -137,7 +137,9 @@ export const collectorate: BuildingDef = {
       b.hip(5.4, 8.4, 1.8, P.khaprail, { at: [-0.4, 3.15, 0], overhang: 0.4 });
       panes(b, [-2.4, 2.4].map((z) => ({ x: -1.7, y: 0.3, z, w: 1.1, h: 2.1, f: '-x' as const })), green);
       // muskets in a stand
-      for (const z of [-0.7, -0.35, 0, 0.35, 0.7]) b.beam([-3.0, 0.3, z], [-2.5, 1.7, z * 0.5], 0.05, 0.05, P.bark);
+      b.loose(() => {
+        for (const z of [-0.7, -0.35, 0, 0.35, 0.7]) b.beam([-3.0, 0.3, z], [-2.5, 1.7, z * 0.5], 0.05, 0.05, P.bark);
+      });
       b.collider(5.4, 8.6, { at: [24.6 - 0.4, 0, 6] });
     });
 

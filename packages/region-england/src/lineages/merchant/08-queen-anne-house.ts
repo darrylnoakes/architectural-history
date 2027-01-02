@@ -145,7 +145,7 @@ export const queenAnneHouse: BuildingDef = {
     for (const x of [-3.8, 3.8]) {
       for (const z of [-3.9, -8.6]) {
         b.box(5.6, 0.12, 3.4, P.grass, { at: [x, 0, z] });
-        b.cone(0.55, 2.2, P.leafDark, { at: [x, 0.1, z], segs: 8 });
+        b.lasting(() => b.cone(0.55, 2.2, P.leafDark, { at: [x, 0.1, z], segs: 8 }));
       }
     }
     gardenWalls(b); // the old stone garden walls, kept

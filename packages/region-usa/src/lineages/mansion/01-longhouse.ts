@@ -37,10 +37,12 @@ function hearth(b: Builder, x: number, z: number): void {
     const a = (i / 7) * Math.PI * 2;
     b.box(0.26, 0.16, 0.2, b.pick([P.fieldstone, P.gritstone, P.rubble]), { at: [x + Math.cos(a) * 0.6, 0.02, z + Math.sin(a) * 0.6], rotY: a });
   }
-  b.cone(0.28, 0.42, 0xe08a3a, { at: [x, 0.04, z], segs: 5 });
-  b.cone(0.16, 0.6, 0xf2c45a, { at: [x + 0.05, 0.04, z], segs: 5 });
-  // a clay pot with a pointed base, set at the edge of the fire
-  b.lathe([[0.02, 0], [0.18, 0.12], [0.24, 0.32], [0.22, 0.46], [0.24, 0.52]], 0x6e5a48, { at: [x + 0.42, 0.1, z - 0.32], segs: 8 });
+  b.loose(() => {
+    b.cone(0.28, 0.42, 0xe08a3a, { at: [x, 0.04, z], segs: 5 });
+    b.cone(0.16, 0.6, 0xf2c45a, { at: [x + 0.05, 0.04, z], segs: 5 });
+    // a clay pot with a pointed base, set at the edge of the fire
+    b.lathe([[0.02, 0], [0.18, 0.12], [0.24, 0.32], [0.22, 0.46], [0.24, 0.52]], 0x6e5a48, { at: [x + 0.42, 0.1, z - 0.32], segs: 8 });
+  });
 }
 
 export const longhouse: BuildingDef = {
@@ -142,8 +144,10 @@ export const longhouse: BuildingDef = {
       const x = side * (L + EX);
       for (const s of [-1, 1]) b.cyl(0.07, 1.95, pole, { at: [x + side * 0.02, 0, ZC + s * 0.62], segs: 5 });
       b.beam([x + side * 0.02, 1.9, ZC - 0.75], [x + side * 0.02, 1.9, ZC + 0.75], 0.1, 0.1, pole, { jitter: false });
-      b.box(0.05, 1.8, 1.1, P.rushMat, { at: [x - side * 0.03, 0.05, ZC] });
-      b.box(0.06, 0.06, 1.1, tint(P.rushMat, -0.12), { at: [x - side * 0.01, 1.0, ZC] });
+      b.loose(() => {
+        b.box(0.05, 1.8, 1.1, P.rushMat, { at: [x - side * 0.03, 0.05, ZC] });
+        b.box(0.06, 0.06, 1.1, tint(P.rushMat, -0.12), { at: [x - side * 0.01, 1.0, ZC] });
+      });
     }
 
     // ---- inside: the earth floor, benches, shelves, hearths, pits
@@ -155,22 +159,28 @@ export const longhouse: BuildingDef = {
       for (let x = -L + 0.6; x <= L - 0.5; x += 1.6) b.box(0.1, 0.42, 0.1, P.oakDark, { at: [x, 0, zb - sz * 0.5] });
       // mats and furs on the bench, one family's place to each stretch
       for (let x = -L + 1.4; x < L - 0.8; x += 2.8) {
-        b.box(2.2, 0.05, 1.05, b.pick([P.rushMat, tint(P.rushMat, -0.06), 0x7a5c44]), { at: [x, 0.52, zb] });
+        b.loose(() => {
+          b.box(2.2, 0.05, 1.05, b.pick([P.rushMat, tint(P.rushMat, -0.06), 0x7a5c44]), { at: [x, 0.52, zb] });
+        });
         // low partitions between the families' places
         b.box(0.06, 0.9, 1.1, P.barkOld, { at: [x + 1.4, 0.52, zb] });
       }
       // the storage shelf above, with baskets and bundles of corn
       b.box(2 * L - 1.2, 0.08, 0.6, P.oak, { at: [0, 1.95, ZC + sz * 2.1] });
-      for (let x = -L + 1.2; x < L - 0.8; x += 1.3) {
-        if (b.chance(0.6)) b.cyl(0.22, 0.32, P.wattle, { at: [x, 2.03, ZC + sz * 2.05], rTop: 0.25, segs: 7 });
-        else b.box(0.5, 0.18, 0.3, P.crop, { at: [x, 2.03, ZC + sz * 2.05] });
-      }
+      b.loose(() => {
+        for (let x = -L + 1.2; x < L - 0.8; x += 1.3) {
+          if (b.chance(0.6)) b.cyl(0.22, 0.32, P.wattle, { at: [x, 2.03, ZC + sz * 2.05], rTop: 0.25, segs: 7 });
+          else b.box(0.5, 0.18, 0.3, P.crop, { at: [x, 2.03, ZC + sz * 2.05] });
+        }
+      });
     }
     for (const x of hx) hearth(b, x, ZC);
     // drying corn hung from the cross poles over the aisle
     for (const x of [-2.1, 2.1]) {
       b.box(0.08, 0.08, 3.4, P.oak, { at: [x, 2.7, ZC] });
-      for (const z of [-0.9, -0.3, 0.3, 0.9]) b.box(0.18, 0.5, 0.14, P.crop, { at: [x, 2.2, ZC + z] });
+      b.loose(() => {
+        for (const z of [-0.9, -0.3, 0.3, 0.9]) b.box(0.18, 0.5, 0.14, P.crop, { at: [x, 2.2, ZC + z] });
+      });
     }
     // storage pits near the ends, one with its bark lid off
     for (const x of [-5.6, 5.6]) b.cyl(0.42, 0.02, 0x2b241e, { at: [x, 0.03, ZC - 0.6], segs: 9 });
@@ -179,43 +189,53 @@ export const longhouse: BuildingDef = {
     // ---- outside: a mortar cut from a stump, a drying rack, firewood, and the cornfield behind
     const mx = 5.2;
     const mz = ZC + RZ + 2.4;
-    b.cyl(0.32, 0.72, P.bark, { at: [mx, 0, mz], segs: 8, rTop: 0.28 });
-    b.cyl(0.18, 0.02, 0x3a2c22, { at: [mx, 0.72, mz], segs: 8 });
-    b.beam([mx + 0.05, 0.4, mz], [mx + 0.2, 1.6, mz + 0.2], 0.09, 0.09, P.oak);
+    b.loose(() => {
+      b.cyl(0.32, 0.72, P.bark, { at: [mx, 0, mz], segs: 8, rTop: 0.28 });
+      b.cyl(0.18, 0.02, 0x3a2c22, { at: [mx, 0.72, mz], segs: 8 });
+      b.beam([mx + 0.05, 0.4, mz], [mx + 0.2, 1.6, mz + 0.2], 0.09, 0.09, P.oak);
+    });
     // a rack for drying fish and hides
     const rx = -5.6;
     const rz = ZC + RZ + 2.6;
-    for (const s of [-1, 1]) b.beam([rx + s * 1.3, 0, rz], [rx + s * 1.3, 1.8, rz], 0.09, 0.09, pole);
-    b.beam([rx - 1.4, 1.75, rz], [rx + 1.4, 1.75, rz], 0.08, 0.08, pole);
-    for (let i = 0; i < 6; i++) b.box(0.12, 0.55, 0.05, 0x9a8a70, { at: [rx - 1.0 + i * 0.4, 1.15, rz] });
-    b.box(0.9, 1.1, 0.04, 0xb59a74, { at: [rx + 0.8, 0.55, rz + 0.02] });
+    b.loose(() => {
+      for (const s of [-1, 1]) b.beam([rx + s * 1.3, 0, rz], [rx + s * 1.3, 1.8, rz], 0.09, 0.09, pole);
+      b.beam([rx - 1.4, 1.75, rz], [rx + 1.4, 1.75, rz], 0.08, 0.08, pole);
+      for (let i = 0; i < 6; i++) b.box(0.12, 0.55, 0.05, 0x9a8a70, { at: [rx - 1.0 + i * 0.4, 1.15, rz] });
+      b.box(0.9, 1.1, 0.04, 0xb59a74, { at: [rx + 0.8, 0.55, rz + 0.02] });
+    });
     // firewood stacked against the end wall
-    for (let i = 0; i < 4; i++) b.log(0.11, 1.6, P.bark, { at: [-L - EX - 0.7, i * 0.2, ZC + 1.9 + (i % 2) * 0.12], axis: 'z', segs: 5 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.11, 1.6, P.bark, { at: [-L - EX - 0.7, i * 0.2, ZC + 1.9 + (i % 2) * 0.12], axis: 'z', segs: 5 });
+    });
     // an outdoor hearth for summer cooking
     hearth(b, 1.8, ZC + RZ + 3.2);
     // the field behind: corn planted in hills, with beans and squash among it
-    for (let i = 0; i < 6; i++) {
-      for (let j = 0; j < 3; j++) {
-        const x = -8 + i * 2.6 + (j % 2) * 1.3;
-        const z = -6.8 - j * 2.0;
-        b.blob(0.45, P.soil, { at: [x, 0, z], stretch: [1, 0.35, 1], detail: 0 });
-        for (let c = 0; c < 2; c++) {
-          const a = c * Math.PI + 0.6;
-          b.beam([x + Math.cos(a) * 0.12, 0.1, z + Math.sin(a) * 0.12], [x + Math.cos(a) * 0.22, 1.8, z + Math.sin(a) * 0.22], 0.06, 0.06, 0x8aa04a, { jitter: false });
-          b.box(0.7, 0.04, 0.12, P.leaf, { at: [x + Math.cos(a) * 0.17, 0.9 + c * 0.25, z + Math.sin(a) * 0.17], rotY: a, rot: [0, 0, 0.5] });
+    b.lasting(() => {
+      for (let i = 0; i < 6; i++) {
+        for (let j = 0; j < 3; j++) {
+          const x = -8 + i * 2.6 + (j % 2) * 1.3;
+          const z = -6.8 - j * 2.0;
+          b.blob(0.45, P.soil, { at: [x, 0, z], stretch: [1, 0.35, 1], detail: 0 });
+          for (let c = 0; c < 2; c++) {
+            const a = c * Math.PI + 0.6;
+            b.beam([x + Math.cos(a) * 0.12, 0.1, z + Math.sin(a) * 0.12], [x + Math.cos(a) * 0.22, 1.8, z + Math.sin(a) * 0.22], 0.06, 0.06, 0x8aa04a, { jitter: false });
+            b.box(0.7, 0.04, 0.12, P.leaf, { at: [x + Math.cos(a) * 0.17, 0.9 + c * 0.25, z + Math.sin(a) * 0.17], rotY: a, rot: [0, 0, 0.5] });
+          }
+          b.box(0.08, 0.22, 0.08, P.crop, { at: [x + 0.2, 1.75, z] });
+          b.blob(0.3, P.leafDark, { at: [x + 0.4, 0.15, z + 0.3], stretch: [1.3, 0.5, 1.3], detail: 0 });
         }
-        b.box(0.08, 0.22, 0.08, P.crop, { at: [x + 0.2, 1.75, z] });
-        b.blob(0.3, P.leafDark, { at: [x + 0.4, 0.15, z + 0.3], stretch: [1.3, 0.5, 1.3], detail: 0 });
       }
-    }
-    b.sphere(0.24, P.cladYellow, { at: [-3.6, 0.2, -9.0], segs: 6 });
-    b.sphere(0.22, P.cladYellow, { at: [1.6, 0.2, -7.2], segs: 6 });
+      b.sphere(0.24, P.cladYellow, { at: [-3.6, 0.2, -9.0], segs: 6 });
+      b.sphere(0.22, P.cladYellow, { at: [1.6, 0.2, -7.2], segs: 6 });
+    });
     // a dugout canoe drawn up beside the house, ready for the river
-    b.group({ at: [8.8, 0, ZC + 4.2], rotY: 0.3 }, () => {
-      const hull: [number, number][] = [[-2.4, 0], [-1.8, 0.34], [1.8, 0.34], [2.4, 0], [1.8, -0.34], [-1.8, -0.34]];
-      b.extrude(hull, 0.45, P.oakDark, { at: [0, 0.225, 0], rot: [-Math.PI / 2, 0, 0] });
-      const inner: [number, number][] = [[-2.0, 0], [-1.6, 0.24], [1.6, 0.24], [2.0, 0], [1.6, -0.24], [-1.6, -0.24]];
-      b.extrude(inner, 0.02, 0x2e241c, { at: [0, 0.455, 0], rot: [-Math.PI / 2, 0, 0], jitter: false });
+    b.loose(() => {
+      b.group({ at: [8.8, 0, ZC + 4.2], rotY: 0.3 }, () => {
+        const hull: [number, number][] = [[-2.4, 0], [-1.8, 0.34], [1.8, 0.34], [2.4, 0], [1.8, -0.34], [-1.8, -0.34]];
+        b.extrude(hull, 0.45, P.oakDark, { at: [0, 0.225, 0], rot: [-Math.PI / 2, 0, 0] });
+        const inner: [number, number][] = [[-2.0, 0], [-1.6, 0.24], [1.6, 0.24], [2.0, 0], [1.6, -0.24], [-1.6, -0.24]];
+        b.extrude(inner, 0.02, 0x2e241c, { at: [0, 0.455, 0], rot: [-Math.PI / 2, 0, 0], jitter: false });
+      });
     });
     b.collider(2 * (L + EX), 2 * RZ, { at: [0, 0, ZC] });
   },

@@ -58,7 +58,7 @@ function build(b: Builder) {
     [-4.6, 6.5, -0.1], [-4.8, 3, 0.05], [-16.6, -11.5, 0.3], [-16.8, -15, 0.2], [-5.6, -19.8, 1.4],
     [-9, -20.3, 1.5], [-13, -20.3, 1.6], [-5.2, -9.8, -0.2],
   ];
-  for (const [x, z, r] of sarc) sarcophagus(b, x, z, r, mix(P.craie, P.limestone, b.rand() * 0.6), b.chance(0.75));
+  b.lasting(() => { for (const [x, z, r] of sarc) sarcophagus(b, x, z, r, mix(P.craie, P.limestone, b.rand() * 0.6), b.chance(0.75)); });
 
   // ---------------------------------------------------------------- the monks' timber cells and hall
   const cells: [number, number, number][] = [[4.5, 14.2, 0], [9.5, 14.2, 0], [14.5, 14.2, 0], [15.2, 7.5, -Math.PI / 2], [15.2, 2.0, -Math.PI / 2]];

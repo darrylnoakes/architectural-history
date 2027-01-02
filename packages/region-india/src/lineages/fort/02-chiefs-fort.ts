@@ -119,12 +119,14 @@ function build(b: Builder) {
   horse(b, [-10.8, 0, 9.6], 1.9, 0x7a5240);
   horse(b, [-6.8, 0, 9.8], -1.2, 0xc4b59c);
   cowsAt(b, [[11.8, -0.4, 0.6], [13.4, 1.6, 2.4]]);
-  mound(b, 1.7, 1.5, 1.7, P.thatch, [12.8, 0, -4.4], 2);
+  b.loose(() => mound(b, 1.7, 1.5, 1.7, P.thatch, [12.8, 0, -4.4], 2));
 
   torch(b, [2.9, 0, Z + 4.6], 1.9);
   torch(b, [-3.4, 0, -0.6], 1.8, 4);
-  b.light([16.8, 0.7, 11.4], 2.4, 0xffa050);
-  b.cone(0.1, 0.2, P.windowLit, { at: [16.2, 0.7, 11.8], segs: 5 });
+  b.loose(() => {
+    b.light([16.8, 0.7, 11.4], 2.4, 0xffa050);
+    b.cone(0.1, 0.2, P.windowLit, { at: [16.2, 0.7, 11.8], segs: 5 });
+  });
 
   // ---- colliders
   b.sym((s) => {

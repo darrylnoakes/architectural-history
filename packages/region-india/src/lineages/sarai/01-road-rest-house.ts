@@ -74,29 +74,35 @@ export const roadRestHouse: BuildingDef = {
     b.log(0.24, 7.6, P.thatchOld, { at: [0, FL + WT + 2.95, HZ + VER / 2], segs: 6 }); // a roll of grass tied along the ridge
     // an earth bench along the wall, water jars, a rolled mat
     b.box(3.2, 0.42, 0.7, mud, { at: [-2.5, FL, front + 0.36] });
-    for (const x of [3.0, 3.55, 6.6]) b.sphere(0.26, P.kiln, { at: [x * 1.0, FL + 0.24, front + 0.4], segs: 7 });
+    b.loose(() => {
+      for (const x of [3.0, 3.55, 6.6]) b.sphere(0.26, P.kiln, { at: [x * 1.0, FL + 0.24, front + 0.4], segs: 7 });
+    });
 
     // ---- the cooking place at the side, under a scrap of thatch
     for (const x of [-12.8, -10.2]) for (const z of [-7.6, -4.6]) b.cyl(0.08, z < -5 ? 2.4 : 2.0, post, { at: [x, 0, z], segs: 5 });
     b.shed(3.6, 4.2, 0.55, P.thatchOld, { at: [-11.5, 2.0, -6.1] });
     hearth(b, [-11.6, 0, -6]);
     b.light([-11.5, 0, -5.8], 3.5, 0xffa050);
-    b.box(1.6, 0.5, 0.7, P.wattle, { at: [-11.6, 0, -8.6] }); // firewood
+    b.loose(() => {
+      b.box(1.6, 0.5, 0.7, P.wattle, { at: [-11.6, 0, -8.6] }); // firewood
+    });
 
     // ---- the well with its paving, and the trough
     b.cyl(2.9, 0.16, P.ghatStone, { at: [9, 0, 2.5], segs: 14 });
     well(b, [9, 0.1, 2.5], 0.95, P.buffSandstone, { kerb: 0.7, frame: P.oakDark });
     b.box(0.95, 0.55, 3.2, P.buffSandstone, { at: [12.6, 0, 2.5] });
     b.box(0.6, 0.03, 2.8, P.water, { at: [12.6, 0.55, 2.5], mat: 'glass' });
-    b.sphere(0.24, P.kiln, { at: [7.4, 0.4, 3.6], segs: 7 });
+    b.loose(() => b.sphere(0.24, P.kiln, { at: [7.4, 0.4, 3.6], segs: 7 }));
 
     // ---- the grove: one banyan already grown, the rest saplings in their rings
     banyan(b, 8, [-12, 0, 11.5], { seed: 3 });
     for (const [x, z, h, m] of [[-9.5, 4.5, 3.6, 1], [-4.5, 9.5, 3.2, 0], [-14.5, 1, 3.4, 0], [10, 10.5, 3.6, 1], [15, 8.5, 3.1, 0], [15.5, -3, 3.8, 1]] as const) guarded(b, x, z, h, m ? P.leafDark : P.leaf);
 
     // ---- the post by the road
-    b.cyl(0.55, 0.3, P.ghatStone, { at: [5, 0, 13.6], segs: 10 });
-    b.cyl(0.26, 2.7, P.buffSandstone, { at: [5, 0.3, 13.6], rTop: 0.21, segs: 14, mat: 'glass', jitter: false });
+    b.lasting(() => {
+      b.cyl(0.55, 0.3, P.ghatStone, { at: [5, 0, 13.6], segs: 10 });
+      b.cyl(0.26, 2.7, P.buffSandstone, { at: [5, 0.3, 13.6], rTop: 0.21, segs: 14, mat: 'glass', jitter: false });
+    });
 
     // a carter who has stopped for the night
     bullockCart(b, [14, 0, -9], 2.7, { team: false, load: P.jurakuWall });

@@ -6,15 +6,17 @@ const STRIPE = P.cladRed;
 
 /** A wire shopping trolley, nose toward local +Z. */
 function trolley(b: Builder, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.45, 0.8, P.aluminium, { at: [0, 0.45, 0] });
-    b.box(0.46, 0.4, 0.76, P.windowDark, { at: [0, 0.5, 0] });
-    b.box(0.52, 0.04, 0.04, P.cladRed, { at: [0, 1.0, -0.48] });
-    for (const sx of [-1, 1]) {
-      b.beam([sx * 0.24, 0.1, -0.35], [sx * 0.24, 1.0, -0.48], 0.03, 0.03, P.aluminium);
-      b.beam([sx * 0.24, 0.1, 0.35], [sx * 0.24, 0.45, 0.4], 0.03, 0.03, P.aluminium);
-      for (const z of [-0.35, 0.35]) b.cyl(0.06, 0.06, P.black, { at: [sx * 0.22, 0, z], segs: 5 });
-    }
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.45, 0.8, P.aluminium, { at: [0, 0.45, 0] });
+      b.box(0.46, 0.4, 0.76, P.windowDark, { at: [0, 0.5, 0] });
+      b.box(0.52, 0.04, 0.04, P.cladRed, { at: [0, 1.0, -0.48] });
+      for (const sx of [-1, 1]) {
+        b.beam([sx * 0.24, 0.1, -0.35], [sx * 0.24, 1.0, -0.48], 0.03, 0.03, P.aluminium);
+        b.beam([sx * 0.24, 0.1, 0.35], [sx * 0.24, 0.45, 0.4], 0.03, 0.03, P.aluminium);
+        for (const z of [-0.35, 0.35]) b.cyl(0.06, 0.06, P.black, { at: [sx * 0.22, 0, z], segs: 5 });
+      }
+    });
   });
 }
 

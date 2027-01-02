@@ -196,13 +196,15 @@ export const horrea: BuildingDef = {
     // a brick stair up to the gallery
     b.stairs(1.2, ah, 4.6, 12, brick, { at: [cx1 - gal - 1.0, pod, (cz0 + cz1) / 2 + 0.4], rotY: Math.PI / 2 });
     for (let i = 0; i < 6; i++) amphora(b, [-3 + (i % 3) * 0.6, pod + 0.05, (cz0 + cz1) / 2 - 0.4 + Math.floor(i / 3) * 0.6]);
-    for (let i = 0; i < 4; i++) b.blob(0.35, P.wattle, { at: [2.5 + (i % 2) * 0.7, pod + 0.3, (cz0 + cz1) / 2 + Math.floor(i / 2) * 0.6 - 0.3], stretch: [1, 0.9, 1.2] });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.blob(0.35, P.wattle, { at: [2.5 + (i % 2) * 0.7, pod + 0.3, (cz0 + cz1) / 2 + Math.floor(i / 2) * 0.6 - 0.3], stretch: [1, 0.9, 1.2] }); });
 
     // ---- a river barge (navis caudicaria) at the quay, loaded with amphorae
     boat(b, [-3, 0, BANK - 2.4], 9, 2.8, P.oak);
     for (let i = 0; i < 8; i++) amphora(b, [-5.5 + (i % 4) * 1.1, WATER + 0.55, BANK - 2.0 - Math.floor(i / 4) * 0.8], P.terracotta);
-    b.box(0.16, 3.6, 0.16, P.oak, { at: [0.2, WATER + 0.5, BANK - 2.4] }); // towing mast
-    b.beam([-14, -0.1, BANK - 0.5], [-7.2, WATER + 0.7, BANK - 2.4], 0.04, 0.04, P.wattle);
+    b.loose(() => {
+      b.box(0.16, 3.6, 0.16, P.oak, { at: [0.2, WATER + 0.5, BANK - 2.4] }); // towing mast
+      b.beam([-14, -0.1, BANK - 0.5], [-7.2, WATER + 0.7, BANK - 2.4], 0.04, 0.04, P.wattle);
+    });
 
     b.collider(W + 1.4, z1 - z0 + 1.4, { at: [0, 0, (z0 + z1) / 2] });
   },

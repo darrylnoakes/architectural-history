@@ -115,11 +115,15 @@ export const sultanateGate: BuildingDef = {
     b.box(0.3, 0.6, 3.2, stone, { at: [3.4, H + 0.0, -0.3], ...NJ });
 
     // spears by the guards' door, a water jar, a horse trough, a heap of spare stones, a tree
-    for (let i = 0; i < 4; i++) b.beam([-7.2 + i * 0.12, 0, -5.0], [-7.15 + i * 0.12, 2.5, -4.5], 0.045, 0.045, P.oakDark, NJ);
-    b.lathe([[0.16, 0], [0.33, 0.25], [0.3, 0.45], [0.14, 0.56], [0.2, 0.64]], P.terracotta, { at: [-6.3, 0, -4.4], segs: 8, ...NJ });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.beam([-7.2 + i * 0.12, 0, -5.0], [-7.15 + i * 0.12, 2.5, -4.5], 0.045, 0.045, P.oakDark, NJ);
+      b.lathe([[0.16, 0], [0.33, 0.25], [0.3, 0.45], [0.14, 0.56], [0.2, 0.64]], P.terracotta, { at: [-6.3, 0, -4.4], segs: 8, ...NJ });
+    });
     b.box(2.6, 0.55, 0.8, dark, { at: [9.5, 0, -6.6], ...NJ });
     b.box(2.3, 0.02, 0.5, P.water, { at: [9.5, 0.55, -6.6], mat: 'glass', ...NJ });
-    for (let i = 0; i < 7; i++) b.blob(b.range(0.22, 0.4), i % 2 ? stone : dark, { at: [12.6 + (i % 4) * 0.5, 0.15 + (i > 3 ? 0.35 : 0), 5.0 + (i % 3) * 0.4], detail: 0, ...NJ });
+    b.loose(() => {
+      for (let i = 0; i < 7; i++) b.blob(b.range(0.22, 0.4), i % 2 ? stone : dark, { at: [12.6 + (i % 4) * 0.5, 0.15 + (i > 3 ? 0.35 : 0), 5.0 + (i % 3) * 0.4], detail: 0, ...NJ });
+    });
     neem(b, 8.5, [-12.5, 0, -9.5]);
 
     torch(b, [-3.0, 2.7, 3.2], [0, 1], [-2.6, 0.05, 4.4]);

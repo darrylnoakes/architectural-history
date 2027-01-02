@@ -14,12 +14,14 @@ const COPE = 0.3; // the street gable stands this far above the roofs
 
 /** A plain weaving loom of the 1880s: a cast-iron frame, the warp beam, the cloth roll. Faces +Z. */
 function loom(b: Builder, at: [number, number, number]): void {
-  b.group({ at }, () => {
-    b.box(1.6, 1.1, 1.3, P.castIron, { at: [0, 0, 0] });
-    b.box(1.5, 0.9, 1.2, tint(P.castIron, 0.12), { at: [0, 0.1, 0], jitter: false });
-    b.log(0.16, 1.7, P.oak, { at: [-0.85, 0.75, -0.55], segs: 6 }); // the warp beam
-    b.box(1.7, 0.22, 0.22, P.craie, { at: [0, 0.85, 0.55] }); // the cloth
-    b.box(1.6, 0.12, 0.12, P.castIron, { at: [0, 1.3, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.box(1.6, 1.1, 1.3, P.castIron, { at: [0, 0, 0] });
+      b.box(1.5, 0.9, 1.2, tint(P.castIron, 0.12), { at: [0, 0.1, 0], jitter: false });
+      b.log(0.16, 1.7, P.oak, { at: [-0.85, 0.75, -0.55], segs: 6 }); // the warp beam
+      b.box(1.7, 0.22, 0.22, P.craie, { at: [0, 0.85, 0.55] }); // the cloth
+      b.box(1.6, 0.12, 0.12, P.castIron, { at: [0, 1.3, 0], jitter: false });
+    });
   });
 }
 
@@ -257,12 +259,14 @@ export const tissage: BuildingDef = {
     b.collider(0.6, 20.3, { at: [19.8, 0, 2.75] });
 
     // ---- a cart of bales in the yard
-    b.group({ at: [8.6, 0, 3.4], rotY: 0.3 }, () => {
-      b.box(1.8, 0.15, 3.2, P.oak, { at: [0, 0.8, 0] });
-      for (const s of [-1, 1]) b.log(0.7, 0.1, P.oakDark, { at: [s * 1.0, 0.0, 0], axis: 'x', segs: 10 });
-      for (const [x, z] of [[-0.45, -0.8], [0.45, -0.8], [-0.45, 0.6], [0.45, 0.6]] as [number, number][]) b.box(0.85, 0.8, 1.2, P.cream, { at: [x, 0.95, z] });
-      b.beam([-0.4, 0.85, 1.6], [-0.4, 0.5, 3.6], 0.08, 0.08, P.oak);
-      b.beam([0.4, 0.85, 1.6], [0.4, 0.5, 3.6], 0.08, 0.08, P.oak);
+    b.loose(() => {
+      b.group({ at: [8.6, 0, 3.4], rotY: 0.3 }, () => {
+        b.box(1.8, 0.15, 3.2, P.oak, { at: [0, 0.8, 0] });
+        for (const s of [-1, 1]) b.log(0.7, 0.1, P.oakDark, { at: [s * 1.0, 0.0, 0], axis: 'x', segs: 10 });
+        for (const [x, z] of [[-0.45, -0.8], [0.45, -0.8], [-0.45, 0.6], [0.45, 0.6]] as [number, number][]) b.box(0.85, 0.8, 1.2, P.cream, { at: [x, 0.95, z] });
+        b.beam([-0.4, 0.85, 1.6], [-0.4, 0.5, 3.6], 0.08, 0.08, P.oak);
+        b.beam([0.4, 0.85, 1.6], [0.4, 0.5, 3.6], 0.08, 0.08, P.oak);
+      });
     });
   },
 };

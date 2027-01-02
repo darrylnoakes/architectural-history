@@ -106,6 +106,8 @@ export const herdersHuts: BuildingDef = {
     });
     neem(b, 7.5, m.p(13, 0, -12.5), { seed: b.seed });
     if (!hero && trait(b, 'tree') < 0.7) neem(b, 6, m.p(13.6, 0, 13), { seed: b.seed + 3, color: tint(P.leafDark, 0.05) });
-    for (const [x, z, h] of [[10, -9, 1], [14.8, -7, 1.3], [-14.8, -15, 1.2]]) b.blob(h * 0.8, tint(P.olive, -0.12), { at: m.p(x, h * 0.4, z), stretch: [1.2, 0.8, 1.1], detail: 0, ...Q });
+    b.lasting(() => {
+      for (const [x, z, h] of [[10, -9, 1], [14.8, -7, 1.3], [-14.8, -15, 1.2]]) b.blob(h * 0.8, tint(P.olive, -0.12), { at: m.p(x, h * 0.4, z), stretch: [1.2, 0.8, 1.1], detail: 0, ...Q });
+    });
   },
 };

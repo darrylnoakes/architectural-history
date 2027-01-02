@@ -64,7 +64,7 @@ export const brewery: BuildingDef = {
       b.box(2.25, 0.5, 0.1, wood, { at: [h.x + x, 0.17, f + 0.05] });
     }
     b.box(2.75, 2.25, 0.06, P.black, { at: [door, 0.16, f + 0.02], jitter: false });
-    b.noren(2.6, 0.8, P.norenIndigo, { at: [door, 1.6, f + 0.16], facing: '+z', crest: 'ring' });
+    b.loose(() => b.noren(2.6, 0.8, P.norenIndigo, { at: [door, 1.6, f + 0.16], facing: '+z', crest: 'ring' }));
     b.lattice(1.9, 2.2, wood, { at: [h.x + 6.55, 0.17, f + 0.05], facing: '+z', preset: 'shoji', cells: [4, 6] });
     // the cedar ball under the eave
     b.box(0.03, 0.25, 0.03, P.oakDark, { at: [door, 2.65, f + 0.95], jitter: false });
@@ -125,7 +125,7 @@ export const brewery: BuildingDef = {
     // the press: a box of bags under a long beam hung with stones
     const px = k.x + 9.2;
     b.box(2.6, 1.1, 1.2, P.hinokiAged, { at: [px - 1, 0.1, k.z + 0.4] });
-    b.box(2.2, 0.3, 0.9, P.cream, { at: [px - 1, 1.2, k.z + 0.4] });
+    b.loose(() => { b.box(2.2, 0.3, 0.9, P.cream, { at: [px - 1, 1.2, k.z + 0.4] }); });
     b.box(1.5, 0.35, 0.5, P.oakDark, { at: [px - 1, 1.5, k.z + 0.4] });
     b.sym((s) => b.box(0.3, 2.6, 0.25, P.oakDark, { at: [px + 1.2, 0, k.z + 0.4 + s * 0.4] }));
     b.beam([px + 1.6, 2.15, k.z + 0.4], [px - 5.0, 1.72, k.z + 0.4], 0.34, 0.36, P.keyaki);
@@ -164,21 +164,27 @@ export const brewery: BuildingDef = {
 
     // ---- the yard: tubs scoured and turned up to dry, a well, casks, a pine
     const tubDown = (x: number, z: number, r: number, hh: number): void => {
-      b.cyl(r, hh, tint(P.hinokiAged, 0.06), { at: [x, 0.03, z], rTop: r * 0.9, segs: 12 });
-      for (const q of [0.15, 0.55, 0.85]) hoop(b, r * (1 - 0.1 * q) + 0.03, 0.09, [x, hh * q, z]);
+      return b.loose(() => {
+        b.cyl(r, hh, tint(P.hinokiAged, 0.06), { at: [x, 0.03, z], rTop: r * 0.9, segs: 12 });
+        for (const q of [0.15, 0.55, 0.85]) hoop(b, r * (1 - 0.1 * q) + 0.03, 0.09, [x, hh * q, z]);
+      });
     };
     tubDown(0.6, 1.5, 0.98, 1.95);
     tubDown(3.0, 1.9, 0.98, 1.95);
     tubDown(1.7, 3.8, 0.75, 1.1);
-    b.group({ at: [5.6, 1.0, 1.2], rot: [0, 0, Math.PI / 2], rotY: 0.35 }, () => {
-      b.cyl(0.9, 1.9, tint(P.hinokiAged, 0.06), { rTop: 1.0, segs: 12 });
-      for (const q of [0.2, 0.6, 0.9]) hoop(b, 0.93 + 0.1 * q, 0.09, [0, 1.9 * q, 0]);
-      b.cyl(0.9, 0.02, P.oakDark, { at: [0, 1.9, 0], segs: 12, jitter: false });
+    b.loose(() => {
+      b.group({ at: [5.6, 1.0, 1.2], rot: [0, 0, Math.PI / 2], rotY: 0.35 }, () => {
+        b.cyl(0.9, 1.9, tint(P.hinokiAged, 0.06), { rTop: 1.0, segs: 12 });
+        for (const q of [0.2, 0.6, 0.9]) hoop(b, 0.93 + 0.1 * q, 0.09, [0, 1.9 * q, 0]);
+        b.cyl(0.9, 0.02, P.oakDark, { at: [0, 1.9, 0], segs: 12, jitter: false });
+      });
     });
     worker(b, [4.0, 0, 0.6], 1.2, P.wattle, { bow: 0.3 });
     const cask = (at: Vec3): void => {
-      b.cyl(0.3, 0.55, P.reed, { at, segs: 8, rTop: 0.33 });
-      hoop(b, 0.35, 0.07, [at[0], at[1] + 0.25, at[2]], P.oakDark, 8);
+      return b.loose(() => {
+        b.cyl(0.3, 0.55, P.reed, { at, segs: 8, rTop: 0.33 });
+        hoop(b, 0.35, 0.07, [at[0], at[1] + 0.25, at[2]], P.oakDark, 8);
+      });
     };
     for (let i = 0; i < 4; i++) cask([15.4 + i * 0.7, 0.03, f - 1.3]);
     for (let i = 0; i < 3; i++) cask([15.75 + i * 0.7, 0.6, f - 1.3]);

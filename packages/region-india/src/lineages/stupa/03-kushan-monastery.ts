@@ -42,7 +42,9 @@ export const kushanMonastery: BuildingDef = {
     // paving between the gate of the monastery and the stupa
     b.box(3.4, 0.06, 4.0, P.sandstone, { at: [0, 0, -2.6] });
     // robes drying on the edge of the tank
-    b.box(1.6, 0.03, 0.9, P.saffron, { at: [TANK[0] - 5.9, 0.18, TANK[2] + 2] });
-    b.box(1.6, 0.03, 0.9, mix(P.saffron, P.kiln, 0.4), { at: [TANK[0] - 5.9, 0.18, TANK[2] + 0.4] });
+    b.loose(() => {
+      b.box(1.6, 0.03, 0.9, P.saffron, { at: [TANK[0] - 5.9, 0.18, TANK[2] + 2] });
+      b.box(1.6, 0.03, 0.9, mix(P.saffron, P.kiln, 0.4), { at: [TANK[0] - 5.9, 0.18, TANK[2] + 0.4] });
+    });
   },
 };

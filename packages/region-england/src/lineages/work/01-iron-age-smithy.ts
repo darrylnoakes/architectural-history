@@ -3,13 +3,15 @@ import { BANK, WATER, jetty } from './shared';
 
 /** An upright warp-weighted loom, about 2 m tall, facing +Z, standing on `at`. */
 function loom(b: Builder, x: number, z: number, cloth: number) {
-  b.group({ at: [x, 0, z], rot: [-0.18, 0, 0] }, () => {
-    b.sym((s) => b.box(0.12, 2.2, 0.12, P.oak, { at: [s * 0.8, 0, 0] }));
-    b.log(0.07, 1.9, P.oak, { at: [0, 1.95, 0.05] }); // cloth beam
-    b.box(1.45, 0.06, 0.02, P.oakDark, { at: [0, 0.75, 0.05] }); // shed rod
-    b.box(1.4, 1.1, 0.02, mixCloth(cloth), { at: [0, 0.85, 0.06], jitter: false }); // warp threads
-    b.box(1.4, 0.55, 0.03, cloth, { at: [0, 1.4, 0.07], jitter: false }); // woven cloth
-    for (let i = 0; i < 9; i++) b.sphere(0.07, P.earth, { at: [-0.64 + i * 0.16, 0.42, 0.06], segs: 5 }); // loom weights
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rot: [-0.18, 0, 0] }, () => {
+      b.sym((s) => b.box(0.12, 2.2, 0.12, P.oak, { at: [s * 0.8, 0, 0] }));
+      b.log(0.07, 1.9, P.oak, { at: [0, 1.95, 0.05] }); // cloth beam
+      b.box(1.45, 0.06, 0.02, P.oakDark, { at: [0, 0.75, 0.05] }); // shed rod
+      b.box(1.4, 1.1, 0.02, mixCloth(cloth), { at: [0, 0.85, 0.06], jitter: false }); // warp threads
+      b.box(1.4, 0.55, 0.03, cloth, { at: [0, 1.4, 0.07], jitter: false }); // woven cloth
+      for (let i = 0; i < 9; i++) b.sphere(0.07, P.earth, { at: [-0.64 + i * 0.16, 0.42, 0.06], segs: 5 }); // loom weights
+    });
   });
 }
 
@@ -57,8 +59,8 @@ export const ironAgeSmithy: BuildingDef = {
     const fx = sx - W / 2 - 1.8;
     b.lathe([[0.62, 0], [0.6, 0.4], [0.42, 0.9], [0.28, 1.15], [0.2, 1.15], [0.2, 1.0]], P.cob, { at: [fx, 0, sz], segs: 10 });
     b.log(0.06, 0.6, P.terracotta, { at: [fx + 0.6, 0.2, sz], segs: 6 });
-    b.blob(0.3, P.mud, { at: [fx + 1.1, 0.25, sz - 0.25], stretch: [1.3, 0.6, 0.9] });
-    b.blob(0.3, P.mud, { at: [fx + 1.1, 0.25, sz + 0.3], stretch: [1.3, 0.6, 0.9] });
+    b.loose(() => b.blob(0.3, P.mud, { at: [fx + 1.1, 0.25, sz - 0.25], stretch: [1.3, 0.6, 0.9] }));
+    b.loose(() => b.blob(0.3, P.mud, { at: [fx + 1.1, 0.25, sz + 0.3], stretch: [1.3, 0.6, 0.9] }));
     // smithing hearth, anvil stone and quench trough
     b.box(1.2, 0.5, 1.0, P.cob, { at: [sx + 0.6, 0, sz - 1.1] });
     b.box(0.7, 0.08, 0.5, P.brickDark, { at: [sx + 0.6, 0.5, sz - 1.1], jitter: false });
@@ -67,7 +69,7 @@ export const ironAgeSmithy: BuildingDef = {
     b.box(1.2, 0.35, 0.45, P.oakDark, { at: [sx + 2.2, 0, sz + 0.8] });
     // slag heap and charcoal behind
     for (let i = 0; i < 5; i++) b.blob(0.3 + b.rand() * 0.2, i % 2 ? P.iron : P.castIron, { at: [sx - 4.2 + b.rand() * 0.8, 0.1, sz - 2.2 + b.rand() * 1.2], stretch: [1, 0.5, 1] });
-    b.cone(0.9, 0.7, P.timberBlack, { at: [sx + 2.6, 0, sz - 3.3], segs: 8 });
+    b.loose(() => b.cone(0.9, 0.7, P.timberBlack, { at: [sx + 2.6, 0, sz - 3.3], segs: 8 }));
 
     // ---- the weaving hut: a roundhouse with a porch
     const hx = 9;
@@ -89,19 +91,25 @@ export const ironAgeSmithy: BuildingDef = {
     b.blob(1.5, P.turf, { at: [kx, 0.15, kz], stretch: [1, 0.55, 0.9] });
     b.blob(0.5, P.earth, { at: [kx + 0.4, 0.75, kz + 0.2], stretch: [1, 0.4, 1] });
     b.cyl(0.08, 0.3, P.timberBlack, { at: [kx, 0.85, kz], segs: 5 });
-    for (let i = 0; i < 6; i++) {
-      b.lathe([[0.01, 0], [0.16, 0.04], [0.2, 0.18], [0.14, 0.32], [0.15, 0.36]], P.mud, { at: [kx - 2.2 + (i % 3) * 0.45, 0, kz + 1.4 + Math.floor(i / 3) * 0.45], segs: 7 });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) {
+        b.lathe([[0.01, 0], [0.16, 0.04], [0.2, 0.18], [0.14, 0.32], [0.15, 0.36]], P.mud, { at: [kx - 2.2 + (i % 3) * 0.45, 0, kz + 1.4 + Math.floor(i / 3) * 0.45], segs: 7 });
+      }
+    });
     // woodpile and fence
-    for (let i = 0; i < 4; i++) b.log(0.12, 1.8, P.bark, { at: [-14, i < 3 ? 0 : 0.22, 6 + (i < 3 ? i * 0.26 : 0.13)] });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.log(0.12, 1.8, P.bark, { at: [-14, i < 3 ? 0 : 0.22, 6 + (i < 3 ? i * 0.26 : 0.13)] });
+    });
     for (let i = 0; i < 18; i++) b.cyl(0.05, 1.0, P.wattle, { at: [-16 + i * 1.8, 0, 10], segs: 4 });
     b.box(32, 0.5, 0.1, P.wattle, { at: [-0.7, 0.4, 10] });
 
     // ---- the river: a landing stage and a logboat
     jetty(b, -1, 2, 2.5, { y: 0.05 });
-    b.group({ at: [1.5, WATER - 0.15, BANK - 1.6] }, () => {
-      b.box(4.2, 0.45, 0.75, P.oakDark);
-      b.box(3.8, 0.1, 0.55, P.oak, { at: [0, 0.38, 0] });
+    b.loose(() => {
+      b.group({ at: [1.5, WATER - 0.15, BANK - 1.6] }, () => {
+        b.box(4.2, 0.45, 0.75, P.oakDark);
+        b.box(3.8, 0.1, 0.55, P.oak, { at: [0, 0.38, 0] });
+      });
     });
 
     b.collider(W, D, { at: [sx, 0, sz] });

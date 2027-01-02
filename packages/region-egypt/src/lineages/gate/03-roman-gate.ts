@@ -122,18 +122,20 @@ export const romanGate: BuildingDef = {
 
     // ---- the customs table under an awning, with a balance, and what is waiting to be weighed
     b.group({ at: [-4.6, 0, 6.2] }, () => {
-      b.box(1.9, 0.08, 0.85, wood, { at: [0, 0.8, 0], ...NJ });
-      for (const x of [-0.85, 0.85]) b.box(0.1, 0.8, 0.7, wood, { at: [x, 0, 0], ...NJ });
-      b.box(0.5, 0.05, 0.35, P.linenSail, { at: [-0.5, 0.88, 0.05], ...NJ });
-      b.box(1.4, 0.42, 0.4, tint(wood, 0.05), { at: [0, 0, -0.95], ...NJ });
-      b.box(0.06, 0.75, 0.06, P.bronze, { at: [0.55, 0.88, 0], ...NJ });
-      b.box(0.8, 0.05, 0.05, P.bronze, { at: [0.55, 1.6, 0], ...NJ });
-      b.sym((s) => {
-        b.box(0.02, 0.4, 0.02, P.bronze, { at: [0.55 + s * 0.37, 1.2, 0], ...NJ });
-        b.cyl(0.15, 0.04, P.bronze, { at: [0.55 + s * 0.37, 1.17, 0], segs: 7, ...NJ });
+      b.loose(() => {
+        b.box(1.9, 0.08, 0.85, wood, { at: [0, 0.8, 0], ...NJ });
+        for (const x of [-0.85, 0.85]) b.box(0.1, 0.8, 0.7, wood, { at: [x, 0, 0], ...NJ });
+        b.box(0.5, 0.05, 0.35, P.linenSail, { at: [-0.5, 0.88, 0.05], ...NJ });
+        b.box(1.4, 0.42, 0.4, tint(wood, 0.05), { at: [0, 0, -0.95], ...NJ });
+        b.box(0.06, 0.75, 0.06, P.bronze, { at: [0.55, 0.88, 0], ...NJ });
+        b.box(0.8, 0.05, 0.05, P.bronze, { at: [0.55, 1.6, 0], ...NJ });
+        b.sym((s) => {
+          b.box(0.02, 0.4, 0.02, P.bronze, { at: [0.55 + s * 0.37, 1.2, 0], ...NJ });
+          b.cyl(0.15, 0.04, P.bronze, { at: [0.55 + s * 0.37, 1.17, 0], segs: 7, ...NJ });
+        });
+        for (const x of [-1.5, 1.5]) for (const z of [-1.5, 1.1]) b.box(0.09, z > 0 ? 2.3 : 2.7, 0.09, wood, { at: [x, 0, z], ...NJ });
+        b.beam([0, 2.74, -1.7], [0, 2.28, 1.4], 3.3, 0.05, P.linenSail, NJ);
       });
-      for (const x of [-1.5, 1.5]) for (const z of [-1.5, 1.1]) b.box(0.09, z > 0 ? 2.3 : 2.7, 0.09, wood, { at: [x, 0, z], ...NJ });
-      b.beam([0, 2.74, -1.7], [0, 2.28, 1.4], 3.3, 0.05, P.linenSail, NJ);
     });
     sacks(b, [-7.6, 0, 5.8], 5);
     for (let i = 0; i < 3; i++) jar(b, [-2.7, 0, 5.4 + i * 0.6], 1.15, P.terracotta);

@@ -104,7 +104,9 @@ export const tudorJettiedHouse: BuildingDef = {
     b.sym((s) => beam(b, [sx + s * 1.25, 0.4, zf + 0.08], [sx + s * 1.25, 0.8, zf + 0.5], 0.06, 0.06, P.oak));
     b.group({ at: [sx, 2.18, zf + 0.06], rot: [-1.05, 0, 0] }, () => b.box(2.8, 0.06, 0.6, P.oak, { at: [0, 0, 0.3] }));
     // a few wares on the counter
-    for (const x of [-2.4, -1.8, -1.0, -0.6]) b.box(0.3, 0.2, 0.25, b.pick([P.cream, P.ochreWash, P.doorRed, P.bark]), { at: [x, 0.88, zf + 0.35] });
+    b.loose(() => {
+      for (const x of [-2.4, -1.8, -1.0, -0.6]) b.box(0.3, 0.2, 0.25, b.pick([P.cream, P.ochreWash, P.doorRed, P.bark]), { at: [x, 0.88, zf + 0.35] });
+    });
     // door, under a flattened arch
     b.panel(1.2, 2.25, oak, { at: [2.2, 0.15, zf + 0.05], facing: '+z', shape: 'segmental' });
     b.panel(1.0, 2.1, P.oak, { at: [2.2, 0.15, zf + 0.08], facing: '+z', shape: 'segmental' });

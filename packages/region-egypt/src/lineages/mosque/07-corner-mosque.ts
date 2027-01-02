@@ -82,9 +82,9 @@ export const cornerMosque: BuildingDef = {
     b.beam([-5.4, 1.0, Z1 + 0.16], [-2.5, 1.0, Z1 + 0.16], 0.05, 0.05, P.steel);
     for (const u of [-5.0, -4.0, -3.0]) { b.box(0.06, 0.12, 0.16, alu, { at: [u, 0.88, Z1 + 0.24], ...STILL }); b.box(0.34, 0.36, 0.3, P.terrazzo, { at: [u, 0.12, Z1 + 0.95] }); }
     b.box(3.2, 0.05, 1.15, green, { at: [-3.95, 2.62, Z1 + 0.62], rot: [0.14, 0, 0] });
-    b.box(0.9, 1.3, 0.32, P.oak, { at: [4.95, 0.12, Z1 + 0.3] });
-    flat(b, [0.2, 0.62, 1.04].map((y) => rect(4.95, y, 0.78, 0.28)), P.oakDark, { at: [0, 0, Z1 + 0.46] });
-    flat(b, [0.2, 0.62, 1.04].flatMap((y, i) => [4.72, 5.08].map((u) => rect(u + i * 0.05, y, 0.24, 0.1))), P.black, { at: [0, 0, Z1 + 0.46], z: 0.05 });
+    b.loose(() => b.box(0.9, 1.3, 0.32, P.oak, { at: [4.95, 0.12, Z1 + 0.3] }));
+    b.loose(() => flat(b, [0.2, 0.62, 1.04].map((y) => rect(4.95, y, 0.78, 0.28)), P.oakDark, { at: [0, 0, Z1 + 0.46] }));
+    b.loose(() => flat(b, [0.2, 0.62, 1.04].flatMap((y, i) => [4.72, 5.08].map((u) => rect(u + i * 0.05, y, 0.24, 0.1))), P.black, { at: [0, 0, Z1 + 0.46], z: 0.05 }));
     // steps down to the basement on the lane, behind a rail: only the hood shows
     b.box(0.32, 1.0, 1.7, P.cementPatch, { at: [X + 0.16, 0.12, -6.4] });
     b.box(0.34, 0.08, 1.8, green, { at: [X + 0.17, 1.12, -6.4] });
@@ -103,8 +103,8 @@ export const cornerMosque: BuildingDef = {
     satelliteDish(b, [1.2, R + 0.12, -5.2], 2.6, { r: 0.55 });
     satelliteDish(b, [3.0, R + 0.12, -4.4], 2.4, { r: 0.55 });
     satelliteDish(b, [-0.2, R + 0.12, -5.6], 2.7, { r: 0.45 });
-    b.box(1.8, 0.9, 1.1, P.palmLog, { at: [3.9, R + 0.12, -1.6] });
-    b.box(2.0, 0.08, 1.3, P.reedMat, { at: [3.9, R + 1.02, -1.6] });
+    b.loose(() => b.box(1.8, 0.9, 1.1, P.palmLog, { at: [3.9, R + 0.12, -1.6] }));
+    b.loose(() => b.box(2.0, 0.08, 1.3, P.reedMat, { at: [3.9, R + 1.02, -1.6] }));
 
     // ---- the minaret on its corner, tied to a column; green tubes, speakers
     b.minaret(0.5, 9.4, tile, { at: [MX, R + 0.12, MZ], form: 'modern', segs: 8, capColor: green, balconyColor: green, finialColor: alu, speakers: true });

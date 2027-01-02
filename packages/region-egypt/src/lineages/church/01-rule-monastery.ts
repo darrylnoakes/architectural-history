@@ -78,16 +78,20 @@ export const ruleMonastery: BuildingDef = {
       b.collider(2.2, 2.2, { at: [x, 0, -4.4] });
     }
     b.light([9.3, 0, -2.6], 3.2, 0xff9440);
-    b.blob(0.9, P.reedMat, { at: [12, 0.4, -8.2], stretch: [1.2, 0.8, 1.6], detail: 0, jitter: false });
-    b.blob(0.7, P.palmLog, { at: [12.2, 0.3, -10.4], stretch: [1.2, 0.8, 1.2], detail: 0, jitter: false });
+    b.loose(() => b.blob(0.9, P.reedMat, { at: [12, 0.4, -8.2], stretch: [1.2, 0.8, 1.6], detail: 0, jitter: false }));
+    b.loose(() => b.blob(0.7, P.palmLog, { at: [12.2, 0.3, -10.4], stretch: [1.2, 0.8, 1.2], detail: 0, jitter: false }));
     waterJars(b, [2, 0, -11.2], 0, { kind: 'zir', n: 3 });
 
     // ---- the workshop: an open shed of posts under reed, with mats, a loom frame and stacked baskets
     b.box(8.4, 2.5, 0.35, wall, { at: [-6.4, 0, -4.3], jitter: false });
     for (const x of [-10.3, -6.4, -2.5]) b.cyl(0.1, 2.5, P.palmLog, { at: [x, 0, 1], segs: 5, jitter: false });
     b.box(8.8, 0.18, 6, P.reedMat, { at: [-6.4, 2.5, -1.6], rot: [0.035, 0, 0], jitter: false });
-    for (const [x, z, c] of [[-9, 2.6, P.reedMat], [-6.6, 3, tint(P.reedMat, 0.07)], [-4, 2.5, P.rushMat]] as const) b.box(1.5, 0.05, 2.3, c, { at: [x, 0, z], rotY: hash(x, z) * 0.4 - 0.2, jitter: false });
-    for (let i = 0; i < 5; i++) b.cyl(0.3, 0.42, tint(P.reedMat, (i % 3) * 0.04 - 0.05), { at: [-9.6 + (i % 3) * 0.75, i > 2 ? 0.42 : 0, -3.2], rTop: 0.38, segs: 7, jitter: false });
+    b.loose(() => {
+      for (const [x, z, c] of [[-9, 2.6, P.reedMat], [-6.6, 3, tint(P.reedMat, 0.07)], [-4, 2.5, P.rushMat]] as const) b.box(1.5, 0.05, 2.3, c, { at: [x, 0, z], rotY: hash(x, z) * 0.4 - 0.2, jitter: false });
+    });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.cyl(0.3, 0.42, tint(P.reedMat, (i % 3) * 0.04 - 0.05), { at: [-9.6 + (i % 3) * 0.75, i > 2 ? 0.42 : 0, -3.2], rTop: 0.38, segs: 7, jitter: false });
+    });
     b.collider(8.4, 0.5, { at: [-6.4, 0, -4.3] });
 
     // ---- the vegetable garden: small beds between mud ridges, watered from the well
@@ -99,8 +103,8 @@ export const ruleMonastery: BuildingDef = {
       for (const u of [-0.42, 0.42]) B.box(x - 0.75, x + 0.75, 0.12, 0.34, z + u - 0.24, z + u + 0.24);
     }
     E.put(b, P.nileMud);
-    G.put(b, P.berseemGreen);
-    K.put(b, mix(P.leaf, P.papyrusGreen, 0.5));
+    b.lasting(() => G.put(b, P.berseemGreen));
+    b.lasting(() => K.put(b, mix(P.leaf, P.papyrusGreen, 0.5)));
     well(b, [4.4, 0, 13]);
     b.collider(2.2, 2.2, { at: [4.4, 0, 13] });
     b.box(4.2, 0.14, 0.5, tint(wall, -0.06), { at: [1.4, 0, 13], jitter: false });
@@ -119,7 +123,7 @@ export const ruleMonastery: BuildingDef = {
     datePalm(b, 7.4, [9.6, 0, 19]);
     datePalm(b, 6, [-9.6, 0, 21.6]);
     sycamoreFig(b, 5.6, [6.8, 0, 22.6]);
-    b.box(0.22, 0.22, 0.22, P.windowLit, { at: [-3, 2.7, -11.35], jitter: false });
+    b.loose(() => b.box(0.22, 0.22, 0.22, P.windowLit, { at: [-3, 2.7, -11.35], jitter: false }));
     b.light([-3.4, 0, -10.6], 2.4, 0xffa850);
   },
 };

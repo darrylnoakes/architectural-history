@@ -55,9 +55,11 @@ export const foodHall: BuildingDef = {
     // tables and stools on the deck, food counters with signs along the back
     for (const x of [-2.6, 0.2, 3.0]) {
       for (const z of [1.8, -1.0, -3.8]) {
-        b.cyl(0.42, 0.05, P.white, { at: [x, yM + 1.08, z], segs: 8 });
-        b.cyl(0.05, 0.72, P.timberBlack, { at: [x, yM + 0.36, z], segs: 4 });
-        for (const dx of [-0.7, 0.7]) b.cyl(0.18, 0.6, b.pick([P.cladYellow, P.cladRed, P.timberBlack]), { at: [x + dx, yM + 0.36, z], segs: 6 });
+        b.loose(() => {
+          b.cyl(0.42, 0.05, P.white, { at: [x, yM + 1.08, z], segs: 8 });
+          b.cyl(0.05, 0.72, P.timberBlack, { at: [x, yM + 0.36, z], segs: 4 });
+          for (const dx of [-0.7, 0.7]) b.cyl(0.18, 0.6, b.pick([P.cladYellow, P.cladRed, P.timberBlack]), { at: [x + dx, yM + 0.36, z], segs: 6 });
+        });
       }
     }
     for (const x of [-2.8, 0.2, 3.2]) {
@@ -86,10 +88,12 @@ export const foodHall: BuildingDef = {
       [11.6, 2.4],
       [11.6, -1.8],
     ] as [number, number][]) {
-      b.cyl(0.4, 0.04, P.white, { at: [x, 0.78, z], segs: 8 });
-      b.cyl(0.04, 0.7, P.timberBlack, { at: [x, 0.08, z], segs: 4 });
-      b.cyl(0.04, 2.4, P.timberBlack, { at: [x, 0.08, z], segs: 4 });
-      b.cone(1.25, 0.45, P.cream, { at: [x, 2.1, z], segs: 8 });
+      b.loose(() => {
+        b.cyl(0.4, 0.04, P.white, { at: [x, 0.78, z], segs: 8 });
+        b.cyl(0.04, 0.7, P.timberBlack, { at: [x, 0.08, z], segs: 4 });
+        b.cyl(0.04, 2.4, P.timberBlack, { at: [x, 0.08, z], segs: 4 });
+        b.cone(1.25, 0.45, P.cream, { at: [x, 2.1, z], segs: 8 });
+      });
     }
     // sheffield-type hoops of steel tube in front, two bicycles locked to them
     for (let i = 0; i < 4; i++) {
@@ -98,10 +102,12 @@ export const foodHall: BuildingDef = {
       b.beam([x, 0.85, 9.8], [x, 0.85, 10.5], 0.05, 0.05, P.steel);
       b.beam([x, 0.85, 10.5], [x, 0.08, 10.5], 0.05, 0.05, P.steel);
     }
-    for (const x of [-9.1, -7.1]) {
-      for (const dz of [-0.45, 0.45]) b.cyl(0.33, 0.04, P.timberBlack, { at: [x - 0.02, 0.41, 10.15 + dz], rot: [0, 0, Math.PI / 2], segs: 10 });
-      b.beam([x, 0.55, 9.7], [x, 0.85, 10.5], 0.04, 0.04, P.doorRed);
-    }
+    b.loose(() => {
+      for (const x of [-9.1, -7.1]) {
+        for (const dz of [-0.45, 0.45]) b.cyl(0.33, 0.04, P.timberBlack, { at: [x - 0.02, 0.41, 10.15 + dz], rot: [0, 0, Math.PI / 2], segs: 10 });
+        b.beam([x, 0.55, 9.7], [x, 0.85, 10.5], 0.04, 0.04, P.doorRed);
+      }
+    });
     for (const x of [6.2, 9.0]) {
       b.box(1.6, 0.5, 0.6, P.concreteDark, { at: [x, 0.08, 10.5] });
       b.tree(1.6, { at: [x, 0.58, 10.5], kind: 'olive' });

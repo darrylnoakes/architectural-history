@@ -162,8 +162,8 @@ export const streetDemo: BuildingDef = {
     b.box(2.45, 0.46, 0.1, wood, { at: [-2.33, 0.16, 0.05] });
     b.lattice(1.25, 2.1, wood, { at: [1.47, 0.16, 0.06], facing: '+z', preset: 'koshi' });
     b.lattice(1.4, 2.1, wood, { at: [2.85, 0.16, 0.06], facing: '+z', preset: 'shoji' });
-    b.noren(1.55, 0.75, P.norenIndigo, { at: [-0.12, 1.62, 0.1], facing: '+z' });
-    b.noren(2.2, 1.9, P.norenBrown, { at: [2.5, 0.45, 0.9], facing: '+z', out: 0.55, panels: 3, crest: 'diamond' });
+    b.loose(() => b.noren(1.55, 0.75, P.norenIndigo, { at: [-0.12, 1.62, 0.1], facing: '+z' }));
+    b.loose(() => b.noren(2.2, 1.9, P.norenBrown, { at: [2.5, 0.45, 0.9], facing: '+z', out: 0.55, panels: 3, crest: 'diamond' }));
     // the street
     b.box(16, 0.04, 6, P.tarmac, { at: [0, 0, 5] });
     utilityPole(b, 'concrete', [5.2, 0, 2.4], Math.PI / 2, { transformer: true, wires: 6, lamp: true });

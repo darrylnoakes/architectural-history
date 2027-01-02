@@ -50,7 +50,7 @@ export const rebuiltTownHall: BuildingDef = {
     for (const x of [ZC.x0 + 2, ZC.x1 - 2]) b.tree(8, { kind: 'round', at: [x, 0, 18.5] });
     for (const x of [-19, -4]) gasLamp(b, x, 9.5);
     for (const x of [4, 18]) {
-      b.box(2.0, 0.45, 0.5, P.doorGreen, { at: [x, 0, 13] });
+      b.loose(() => { b.box(2.0, 0.45, 0.5, P.doorGreen, { at: [x, 0, 13] }); });
       b.collider(2.0, 0.5, { at: [x, 0, 13] });
     }
   },

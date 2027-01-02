@@ -29,7 +29,9 @@ export function railFence(b: Builder, p: [number, number], q: [number, number], 
 
 /** A clipped hedge from p to q (x, z), square to the axes. */
 export function hedge(b: Builder, p: [number, number], q: [number, number], h = 1.1, t = 0.6, color: number = P.hedge): void {
-  b.box(Math.abs(q[0] - p[0]) + t, h, Math.abs(q[1] - p[1]) + t, tint(color, b.range(-0.02, 0.02)), { at: [(p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2] });
+  return b.lasting(() => {
+    b.box(Math.abs(q[0] - p[0]) + t, h, Math.abs(q[1] - p[1]) + t, tint(color, b.range(-0.02, 0.02)), { at: [(p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2] });
+  });
 }
 
 /** The soft pink-white of cherry blossom, and the white of plum. */
@@ -38,14 +40,16 @@ export const PLUM = mix(P.white, 0xe9c9c6, 0.35);
 
 /** A spreading tree with a dark, low-forking trunk: a cherry or a plum by its colour. */
 export function blossomTree(b: Builder, h: number, at: Vec3, color: number = BLOSSOM): void {
-  b.group({ at, rotY: b.range(0, 6.28) }, () => {
-    b.cyl(h * 0.055, h * 0.34, P.oakDark, { segs: 5, rTop: h * 0.042 });
-    for (const [a, r] of [[0.4, 0.25], [3.4, 0.27]] as const) {
-      const x = Math.sin(a) * h * r, z = Math.cos(a) * h * r;
-      b.beam([0, h * 0.3, 0], [x, h * 0.58, z], h * 0.035, h * 0.035, P.oakDark, Q);
-      b.blob(h * 0.28, tint(color, b.range(-0.02, 0.02)), { at: [x, h * 0.66, z], stretch: [1.15, 0.72, 1.15] });
-    }
-    b.blob(h * 0.27, color, { at: [h * 0.17, h * 0.8, -h * 0.06], stretch: [1.2, 0.7, 1.2] });
+  return b.lasting(() => {
+    b.group({ at, rotY: b.range(0, 6.28) }, () => {
+      b.cyl(h * 0.055, h * 0.34, P.oakDark, { segs: 5, rTop: h * 0.042 });
+      for (const [a, r] of [[0.4, 0.25], [3.4, 0.27]] as const) {
+        const x = Math.sin(a) * h * r, z = Math.cos(a) * h * r;
+        b.beam([0, h * 0.3, 0], [x, h * 0.58, z], h * 0.035, h * 0.035, P.oakDark, Q);
+        b.blob(h * 0.28, tint(color, b.range(-0.02, 0.02)), { at: [x, h * 0.66, z], stretch: [1.15, 0.72, 1.15] });
+      }
+      b.blob(h * 0.27, color, { at: [h * 0.17, h * 0.8, -h * 0.06], stretch: [1.2, 0.7, 1.2] });
+    });
   });
 }
 
@@ -55,20 +59,22 @@ export function flagpole(b: Builder, at: Vec3, h: number, color: number, o?: { f
     if (o?.base) b.box(1.0, 0.35, 1.0, o.base);
     b.cyl(0.07, h, color, { segs: 6, rTop: 0.045, ...Q });
     b.sphere(0.12, P.gold, { at: [0, h + 0.06, 0], segs: 6, ...Q });
-    if (o?.flag !== false) {
+    if (o?.flag !== false) b.loose(() => {
       const fw = 1.8, fh = 1.2;
       b.box(fw, fh, 0.03, P.white, { at: [fw / 2 + 0.08, h - fh - 0.25, 0], ...Q });
       for (const f of ['+z', '-z'] as const) b.panel(0.68, 0.68, P.vendingRed, { at: [fw / 2 + 0.08, h - fh - 0.25 + 0.26, f === '+z' ? 0.015 : -0.015], facing: f, shape: 'circle', depth: 0.012 });
-    }
+    });
   });
 }
 
 /** A child, or a teacher if `h` is 1.6 or so. */
 export function person(b: Builder, x: number, z: number, h: number, color: number, y = 0): void {
-  b.group({ at: [x, y, z], scale: h / 1.7 }, () => {
-    b.cyl(0.24, 1.32, color, { rTop: 0.17, segs: 5, ...Q });
-    b.sphere(0.17, 0xd9ae8c, { at: [0, 1.5, 0], segs: 5, ...Q });
-    b.sphere(0.175, P.black, { at: [0, 1.56, -0.03], segs: 5, ...Q });
+  return b.loose(() => {
+    b.group({ at: [x, y, z], scale: h / 1.7 }, () => {
+      b.cyl(0.24, 1.32, color, { rTop: 0.17, segs: 5, ...Q });
+      b.sphere(0.17, 0xd9ae8c, { at: [0, 1.5, 0], segs: 5, ...Q });
+      b.sphere(0.175, P.black, { at: [0, 1.56, -0.03], segs: 5, ...Q });
+    });
   });
 }
 
@@ -144,12 +150,14 @@ export function jungleGym(b: Builder, at: Vec3, colors: number[]): void {
 
 /** A bicycle, side on along local X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    b.sym((s) => b.cyl(0.32, 0.03, P.iron, { at: [s * 0.52, 0.32, -0.015], rot: [Math.PI / 2, 0, 0], segs: 8, ...Q }));
-    b.beam([-0.52, 0.32, 0], [0.1, 0.78, 0], 0.04, 0.04, color, Q);
-    b.beam([0.42, 0.8, 0], [-0.1, 0.4, 0], 0.04, 0.04, color, Q);
-    b.box(0.04, 0.04, 0.5, P.steel, { at: [0.42, 0.95, 0], ...Q });
-    b.box(0.26, 0.06, 0.16, P.black, { at: [-0.18, 0.85, 0], ...Q });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.sym((s) => b.cyl(0.32, 0.03, P.iron, { at: [s * 0.52, 0.32, -0.015], rot: [Math.PI / 2, 0, 0], segs: 8, ...Q }));
+      b.beam([-0.52, 0.32, 0], [0.1, 0.78, 0], 0.04, 0.04, color, Q);
+      b.beam([0.42, 0.8, 0], [-0.1, 0.4, 0], 0.04, 0.04, color, Q);
+      b.box(0.04, 0.04, 0.5, P.steel, { at: [0.42, 0.95, 0], ...Q });
+      b.box(0.26, 0.06, 0.16, P.black, { at: [-0.18, 0.85, 0], ...Q });
+    });
   });
 }
 

@@ -146,15 +146,15 @@ function bankBarn(b: Builder, boards: number): void {
   for (const s of [-1, 1]) {
     const x0 = s < 0 ? XB0 : XC + 2.9;
     const x1 = s < 0 ? XC - 2.9 : XB1;
-    b.extrude(
+    b.solid(() => b.extrude(
       [[-ZR, 0], [-ZR, LH - 0.35], [-(ZR - 1.2), LH - 0.75], [-(ZR - 2.4), 1.3], [-(ZR - 3.4), 0.45], [-(ZR - 4.0), 0]],
       x1 - x0,
       turf,
       { at: [(x0 + x1) / 2, 0, 0], rotY: Math.PI / 2 },
-    );
+    ));
     b.collider(x1 - x0, 3.6, { at: [(x0 + x1) / 2, 0, ZR - 1.8] });
   }
-  b.extrude([[-ZR, 0], [-ZR, LH], [-(ZR - RAMP), 0]], 5.2, tint(P.earth, 0.04), { at: [XC, 0, 0], rotY: Math.PI / 2 });
+  b.solid(() => b.extrude([[-ZR, 0], [-ZR, LH], [-(ZR - RAMP), 0]], 5.2, tint(P.earth, 0.04), { at: [XC, 0, 0], rotY: Math.PI / 2 }));
   // the wheel track up the ramp
   const k = LH / RAMP;
   const track: number[] = [];
@@ -277,17 +277,21 @@ function fourSquare(b: Builder): void {
       const bx = cx + sx * (bw / 2 + 0.4);
       const bz = cz + sz * (bd / 2 + 0.4);
       b.box(bw, 0.22, bd, tint(P.oak, -0.08), { at: [bx, 0, bz], jitter: false });
-      b.box(bw - 0.16, 0.24, bd - 0.16, P.soil, { at: [bx, 0, bz], jitter: false });
-      const rows = 5;
-      for (let r = 0; r < rows; r++) {
-        const c = greens[(g + r) % greens.length];
-        b.box(bw - 0.5, 0.22, 0.32, c, { at: [bx, 0.24, bz - bd / 2 + 0.45 + (r * (bd - 0.9)) / (rows - 1)], jitter: false });
-      }
+      b.lasting(() => {
+        b.box(bw - 0.16, 0.24, bd - 0.16, P.soil, { at: [bx, 0, bz], jitter: false });
+        const rows = 5;
+        for (let r = 0; r < rows; r++) {
+          const c = greens[(g + r) % greens.length];
+          b.box(bw - 0.5, 0.22, 0.32, c, { at: [bx, 0.24, bz - bd / 2 + 0.45 + (r * (bd - 0.9)) / (rows - 1)], jitter: false });
+        }
+      });
       g++;
     }
   }
   // a rose or herb bush at the crossing
-  b.blob(0.45, tint(P.hedge, 0.04), { at: [cx, 0.4, cz], detail: 0 });
+  b.lasting(() => {
+    b.blob(0.45, tint(P.hedge, 0.04), { at: [cx, 0.4, cz], detail: 0 });
+  });
   paling(b, [x0, z0], [x1, z0]);
   paling(b, [x1, z0], [x1, z1]);
   paling(b, [x0, z1], [x0, z0]);
@@ -353,7 +357,9 @@ export const bankBarnFarm: BuildingDef = {
     b.collider(0.6, 11.6 - ZF, { at: [1.7, 0, (ZF + 11.6) / 2] });
     b.box(2.6, 0.6, 0.7, tint(P.oak, -0.1), { at: [-5.0, 0, 9.6] });
     b.box(2.4, 0.06, 0.5, P.water, { at: [-5.0, 0.55, 9.6], jitter: false });
-    b.blob(1.4, tint(P.soil, -0.06), { at: [-1.2, 0.2, 8.4], stretch: [1.3, 0.45, 1.0] });
+    b.loose(() => {
+      b.blob(1.4, tint(P.soil, -0.06), { at: [-1.2, 0.2, 8.4], stretch: [1.3, 0.45, 1.0] });
+    });
     cow(b, [-9.6, 0, 7.6], 0.4 + b.range(-0.2, 0.2), b.pick([0x8a5a3a, 0x6a4a34]));
     cow(b, [-7.2, 0, 9.6], 2.6, 0xe0d6c4);
     horse(b, [-11.8, 0, 9.2], -0.8, 0x6a4a32);

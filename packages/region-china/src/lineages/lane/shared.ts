@@ -251,60 +251,66 @@ export function canal(
 
 /** A sampan: a small flat-bottomed boat, bow toward local +X, floating with its bottom at `at`. */
 export function sampan(b: Builder, at: Vec3, rotY: number, o: { len?: number; wood?: number; awning?: number | null } = {}): void {
-  const L = o.len ?? 5.2;
-  const wood = o.wood ?? tint(P.tungOilWood, -0.06);
-  b.group({ at, rotY }, () => {
-    // the hull: a long shallow tray, its ends raked up
-    b.extrude(
-      [
-        [-L / 2, 0.45],
-        [-L / 2 + 0.7, 0],
-        [L / 2 - 0.9, 0],
-        [L / 2, 0.5],
-        [L / 2 - 0.1, 0.62],
-        [-L / 2 + 0.05, 0.58],
-      ],
-      1.3,
-      wood,
-    );
-    b.box(L - 1.2, 0.04, 1.1, tint(wood, 0.1), { at: [-0.1, 0.42, 0] });
-    if (o.awning !== null) b.vault(1.3, 1.8, o.awning ?? tint(P.bamboo, -0.15), { at: [-0.3, 0.58, 0], axis: 'x', squash: 0.75, segs: 6 });
-    b.beam([-L / 2 + 0.2, 0.6, 0], [-L / 2 - 1.2, 1.0, 0.2], 0.06, 0.06, P.oak);
+  return b.loose(() => {
+    const L = o.len ?? 5.2;
+    const wood = o.wood ?? tint(P.tungOilWood, -0.06);
+    b.group({ at, rotY }, () => {
+      // the hull: a long shallow tray, its ends raked up
+      b.extrude(
+        [
+          [-L / 2, 0.45],
+          [-L / 2 + 0.7, 0],
+          [L / 2 - 0.9, 0],
+          [L / 2, 0.5],
+          [L / 2 - 0.1, 0.62],
+          [-L / 2 + 0.05, 0.58],
+        ],
+        1.3,
+        wood,
+      );
+      b.box(L - 1.2, 0.04, 1.1, tint(wood, 0.1), { at: [-0.1, 0.42, 0] });
+      if (o.awning !== null) b.vault(1.3, 1.8, o.awning ?? tint(P.bamboo, -0.15), { at: [-0.3, 0.58, 0], axis: 'x', squash: 0.75, segs: 6 });
+      b.beam([-L / 2 + 0.2, 0.6, 0], [-L / 2 - 1.2, 1.0, 0.2], 0.06, 0.06, P.oak);
+    });
   });
 }
 
 /** A bamboo drying pole from p0 to p1 with `n` garments and sheets hung over it. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n: number, cols?: number[]): void {
-  b.beam(p0, p1, 0.04, 0.04, P.bamboo, { jitter: false });
-  const palette = cols ?? [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.cladRed, P.cladBlue, P.leafAutumn];
-  const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
-  const out: Record<number, number[]> = {};
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2);
-    const x = p0[0] + (p1[0] - p0[0]) * t;
-    const y = p0[1] + (p1[1] - p0[1]) * t;
-    const z = p0[2] + (p1[2] - p0[2]) * t;
-    const w = b.range(0.35, 0.7);
-    const h = b.range(0.45, 0.85);
-    const c = b.pick(palette);
-    const cx = Math.cos(yaw) * (w / 2);
-    const cz = -Math.sin(yaw) * (w / 2);
-    (out[c] ??= []);
-    quad(out[c], [x - cx, y - h, z - cz], [x + cx, y - h, z + cz], [x + cx, y, z + cz], [x - cx, y, z - cz]);
-  }
-  for (const [c, pos] of Object.entries(out)) soup(b, pos, Number(c));
+  return b.loose(() => {
+    b.beam(p0, p1, 0.04, 0.04, P.bamboo, { jitter: false });
+    const palette = cols ?? [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.cladRed, P.cladBlue, P.leafAutumn];
+    const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
+    const out: Record<number, number[]> = {};
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.2);
+      const x = p0[0] + (p1[0] - p0[0]) * t;
+      const y = p0[1] + (p1[1] - p0[1]) * t;
+      const z = p0[2] + (p1[2] - p0[2]) * t;
+      const w = b.range(0.35, 0.7);
+      const h = b.range(0.45, 0.85);
+      const c = b.pick(palette);
+      const cx = Math.cos(yaw) * (w / 2);
+      const cz = -Math.sin(yaw) * (w / 2);
+      (out[c] ??= []);
+      quad(out[c], [x - cx, y - h, z - cz], [x + cx, y - h, z + cz], [x + cx, y, z + cz], [x - cx, y, z - cz]);
+    }
+    for (const [c, pos] of Object.entries(out)) soup(b, pos, Number(c));
+  });
 }
 
 /** A bicycle of the Flying Pigeon kind, about 1.8 m long, along local +X, standing on `at`. */
 export function bicycle(b: Builder, at: Vec3, rotY: number, color: number = P.black): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.cyl(0.33, 0.04, P.castIron, { at: [x, 0.33, 0], rot: [Math.PI / 2, 0, 0], segs: 8, jitter: false });
-    b.beam([-0.55, 0.36, 0], [0.05, 0.72, 0], 0.04, 0.04, color, { jitter: false });
-    b.beam([0.05, 0.72, 0], [0.5, 0.8, 0], 0.04, 0.04, color, { jitter: false });
-    b.beam([0.5, 0.95, 0], [0.55, 0.33, 0], 0.04, 0.04, color, { jitter: false });
-    b.beam([-0.55, 0.33, 0], [0.12, 0.33, 0], 0.03, 0.03, color, { jitter: false });
-    b.box(0.22, 0.05, 0.1, P.black, { at: [-0.05, 0.84, 0], jitter: false });
-    b.box(0.06, 0.04, 0.52, color, { at: [0.52, 0.98, 0], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.55, 0.55]) b.cyl(0.33, 0.04, P.castIron, { at: [x, 0.33, 0], rot: [Math.PI / 2, 0, 0], segs: 8, jitter: false });
+      b.beam([-0.55, 0.36, 0], [0.05, 0.72, 0], 0.04, 0.04, color, { jitter: false });
+      b.beam([0.05, 0.72, 0], [0.5, 0.8, 0], 0.04, 0.04, color, { jitter: false });
+      b.beam([0.5, 0.95, 0], [0.55, 0.33, 0], 0.04, 0.04, color, { jitter: false });
+      b.beam([-0.55, 0.33, 0], [0.12, 0.33, 0], 0.03, 0.03, color, { jitter: false });
+      b.box(0.22, 0.05, 0.1, P.black, { at: [-0.05, 0.84, 0], jitter: false });
+      b.box(0.06, 0.04, 0.52, color, { at: [0.52, 0.98, 0], jitter: false });
+    });
   });
 }
 

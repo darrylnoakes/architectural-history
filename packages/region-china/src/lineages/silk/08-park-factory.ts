@@ -115,8 +115,10 @@ export const parkFactory: BuildingDef = {
     // box lorries backed up to two of the bays
     lorry(b, 'cabover', P.white, [SX1 + 7.7, 0, -11.4], Math.PI / 2, P.cladWhite);
     lorry(b, 'cabover', 0x2f6b8f, [SX1 + 7.7, 0, -1.0], Math.PI / 2, tint(P.cladWhite, -0.04));
-    for (let k = 0; k < 4; k++) b.box(1.1, 0.14, 1.1, P.tungOilWood, { at: [SX1 + 1.0, 1.2 + k * 0.15, -8.6 + (k % 2) * 0.1] }); // pallets
-    b.box(1.0, 1.0, 1.0, 0xb08a5a, { at: [SX1 + 1.0, 1.8, -8.6] });
+    b.loose(() => {
+      for (let k = 0; k < 4; k++) b.box(1.1, 0.14, 1.1, P.tungOilWood, { at: [SX1 + 1.0, 1.2 + k * 0.15, -8.6 + (k % 2) * 0.1] }); // pallets
+      b.box(1.0, 1.0, 1.0, 0xb08a5a, { at: [SX1 + 1.0, 1.8, -8.6] });
+    });
 
     // ---- the office: two storeys of blue glass in a frame of white tile
     b.box(OW, 0.35, OD + 0.6, tile, { at: [OXC, 0, OZC + 0.3] });

@@ -188,12 +188,14 @@ export const slabSchool: BuildingDef = {
       b.beam([x1 - 3.8, 0.8, Z1 + 1.95], [x1 + 0.2, 1.1, Z1 + 1.95], 0.05, 0.05, P.stainless, Q);
       for (const x of [x1 - 3.8, x1 - 1.8, x1 + 0.2]) b.box(0.05, 0.95, 0.05, P.stainless, { at: [x, 0, Z1 + 1.95], ...Q });
       // a small bus with a lifting back
-      b.group({ at: [-24.4, 0.05, -14.6], rotY: Math.PI / 2 }, () => {
-        b.box(1.8, 1.7, 4.6, P.white, { at: [0, 0.4, 0], ...Q });
-        b.box(1.82, 0.3, 4.62, P.cladGreen, { at: [0, 0.6, 0], ...Q });
-        b.sym((s) => b.panel(3.6, 0.65, P.windowDark, { at: [s * 0.9, 1.25, -0.1], facing: s > 0 ? '+x' : '-x', glow: false }));
-        b.panel(1.5, 0.7, P.windowDark, { at: [0, 1.2, 2.3], facing: '+z', glow: false });
-        for (const z of [-1.4, 1.5]) b.sym((s) => b.log(0.34, 0.2, P.black, { at: [s * 0.8, -0.05, z], segs: 8, ...Q }));
+      b.loose(() => {
+        b.group({ at: [-24.4, 0.05, -14.6], rotY: Math.PI / 2 }, () => {
+          b.box(1.8, 1.7, 4.6, P.white, { at: [0, 0.4, 0], ...Q });
+          b.box(1.82, 0.3, 4.62, P.cladGreen, { at: [0, 0.6, 0], ...Q });
+          b.sym((s) => b.panel(3.6, 0.65, P.windowDark, { at: [s * 0.9, 1.25, -0.1], facing: s > 0 ? '+x' : '-x', glow: false }));
+          b.panel(1.5, 0.7, P.windowDark, { at: [0, 1.2, 2.3], facing: '+z', glow: false });
+          for (const z of [-1.4, 1.5]) b.sym((s) => b.log(0.34, 0.2, P.black, { at: [s * 0.8, -0.05, z], segs: 8, ...Q }));
+        });
       });
       // blinds down in the empty rooms of the top floor, left half
       fronts.forEach(([p, q], i) => {

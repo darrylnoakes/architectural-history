@@ -128,12 +128,13 @@ function build(b: Builder): void {
     return o;
   })(), P.reed);
   boxes(b, range(4, lz0 + 0.3, lz1 - 0.3).map((z): Bx => [lx1 - 0.35, 0, z, 0.18, 2.35, 0.18]), wood);
-  boxes(b, [[lx1 - 0.35, 2.2, (lz0 + lz1) / 2, 0.16, 0.14, lz1 - lz0 - 0.2], [X + 1.3, 0.75, -1.2, 0.8, 0.12, 2.6], [X + 1.3, 0, -2.2, 0.6, 0.75, 0.15], [X + 1.3, 0, -0.2, 0.6, 0.75, 0.15]], wood, { under: true });
+  boxes(b, [[lx1 - 0.35, 2.2, (lz0 + lz1) / 2, 0.16, 0.14, lz1 - lz0 - 0.2]], wood, { under: true });
+  b.loose(() => boxes(b, [[X + 1.3, 0.75, -1.2, 0.8, 0.12, 2.6], [X + 1.3, 0, -2.2, 0.6, 0.75, 0.15], [X + 1.3, 0, -0.2, 0.6, 0.75, 0.15]], wood, { under: true }));
   cartWheel(b, [X + 0.25, 0.62, 1.4], 0.6, P.oak);
   cartWheel(b, [X + 0.45, 0.62, 2.0], 0.6, P.oak);
   cartWheel(b, [X + 3.0, 0.62, -0.2], 0.6, P.oak);
   cartWheel(b, [X + 1.3, 0.95, -1.4], 0.55, P.oak, { lying: true });
-  boxes(b, [[X + 2.6, 0.02, -3.4, 2.6, 0.22, 0.24], [X + 2.5, 0.02, -3.8, 2.4, 0.2, 0.24], [X + 2.6, 0.22, -3.6, 2.5, 0.2, 0.24]], P.oakSilver);
+  b.loose(() => { boxes(b, [[X + 2.6, 0.02, -3.4, 2.6, 0.22, 0.24], [X + 2.5, 0.02, -3.8, 2.4, 0.2, 0.24], [X + 2.6, 0.22, -3.6, 2.5, 0.2, 0.24]], P.oakSilver); });
 
   // ---- the milestones, one for each emperor who mended the road
   milestone(b, [11.6, 0.06, 7.5], { h: 2.1, color: P.melekeLimestone, lean: 0.02 });
@@ -145,7 +146,7 @@ function build(b: Builder): void {
   donkey(b, [-9.5, 0.13, 11.8], Math.PI / 2, { panniers: true });
   people(b, [[-10.9, 0.13, 12.2], [5.4, 0.13, 10.6]], [P.goatHair, P.whitewashAged]);
   horses(b, [[6.9, 10.6, -Math.PI / 2, 0x7a5538]], 0.13);
-  b.box(0.5, 0.08, 0.6, P.frescoRed, { at: [6.9, 1.45, 10.6], ...Q });
+  b.loose(() => { b.box(0.5, 0.08, 0.6, P.frescoRed, { at: [6.9, 1.45, 10.6], ...Q }); });
 
   b.collider(X * 2, RD, { at: [0, 0, zc] });
   b.sym((s) => {

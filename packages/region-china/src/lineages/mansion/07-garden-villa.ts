@@ -124,7 +124,7 @@ export const gardenVilla: BuildingDef = {
     // ---- the lawn, paths, flower borders, the rockery and trees
     b.box(16.0, 0.03, 9.4, tint(P.grass, 0.03), { at: [-6.0, 0, 11.2] });
     b.box(1.6, 0.04, 12.4, P.gravel, { at: [0.4, 0, 11.6] });
-    b.box(16.6, 0.08, 0.9, tint(P.leafAutumn, -0.1), { at: [-9.4, 0, 16.9] });
+    b.lasting(() => { b.box(16.6, 0.08, 0.9, tint(P.leafAutumn, -0.1), { at: [-9.4, 0, 16.9] }); });
     const [rx, rz] = [-12.6, 10.4];
     for (let i = 0; i < 7; i++) {
       const a = i * 0.9;
@@ -134,7 +134,7 @@ export const gardenVilla: BuildingDef = {
     broadTree(b, -14.6, 0, -13.6, 8.0, P.leaf);
     broadTree(b, 14.0, 0, -12.8, 7.0, P.leafDark);
     broadTree(b, -15.4, 0, 2.4, 5.0, tint(P.leafDark, 0.04));
-    for (let i = 0; i < 5; i++) b.blob(0.8, P.hedge, { at: [-15.4 + i * 2.2, 0.6, -14.8 + (i % 2) * 0.3], stretch: [1.4, 0.9, 1.0], detail: 0 });
+    b.lasting(() => { for (let i = 0; i < 5; i++) b.blob(0.8, P.hedge, { at: [-15.4 + i * 2.2, 0.6, -14.8 + (i % 2) * 0.3], stretch: [1.4, 0.9, 1.0], detail: 0 }); });
     // electric lights: lamps on the gate piers and over the door
     b.sym((s) => b.box(0.3, 0.4, 0.3, P.windowLit, { at: [11.5 + s * 3.9, 2.4, H - 0.2] }));
     b.light([11.5, 2.8, H - 0.2], 6, 0xfff0d0);

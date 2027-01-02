@@ -16,12 +16,14 @@ const SAFFLOWER = 0xc2563c;
 const GARDENIA = 0xd6a536;
 
 function boat(b: Builder, at: [number, number, number], L: number, w: number, rotY: number, cargo?: number): void {
-  b.group({ at: [at[0], CANAL.water - 0.3, at[2]], rotY }, () => {
-    b.extrude([[-L / 2, 0.75], [-L / 2 + 1.0, 0], [L / 2 - 0.8, 0], [L / 2, 0.85], [L / 2 - 0.2, 0.9], [-L / 2 + 0.2, 0.82]], w, tint(P.tungOilWood, -0.1));
-    b.box(L - 2.2, 0.05, w - 0.25, P.oakDark, { at: [0, 0.5, 0] });
-    // a curved mat awning over the middle
-    b.vault(w - 0.2, 2.2, P.reed, { at: [-0.6, 0.75, 0], axis: 'x', squash: 0.75, segs: 6 });
-    if (cargo !== undefined) b.box(1.6, 0.45, w - 0.5, cargo, { at: [1.9, 0.5, 0] });
+  return b.loose(() => {
+    b.group({ at: [at[0], CANAL.water - 0.3, at[2]], rotY }, () => {
+      b.extrude([[-L / 2, 0.75], [-L / 2 + 1.0, 0], [L / 2 - 0.8, 0], [L / 2, 0.85], [L / 2 - 0.2, 0.9], [-L / 2 + 0.2, 0.82]], w, tint(P.tungOilWood, -0.1));
+      b.box(L - 2.2, 0.05, w - 0.25, P.oakDark, { at: [0, 0.5, 0] });
+      // a curved mat awning over the middle
+      b.vault(w - 0.2, 2.2, P.reed, { at: [-0.6, 0.75, 0], axis: 'x', squash: 0.75, segs: 6 });
+      if (cargo !== undefined) b.box(1.6, 0.45, w - 0.5, cargo, { at: [1.9, 0.5, 0] });
+    });
   });
 }
 
@@ -105,9 +107,11 @@ export const dyeWorks: BuildingDef = {
     b.curvedRoof(FW, FD, 2.2, tile, { at: [0, FH, fz], form: 'yingshan', sag: 0.38, overhang: 0.6, ridgeEnds: 'none', ridgeColor: P.greyTileLight, wall: plaster, segs: 3 });
     b.sym((s) => b.stepGable(FD, FH, FH + 2.2, plaster, { at: [s * (FW / 2 - 0.15), 0, fz], facing: s > 0 ? '+x' : '-x', steps: 3, sag: 0.38, extend: 0.3 }));
     // a hanging sign of dyed cloth by the gate
-    b.box(0.06, 0.06, 1.0, timber, { at: [2.0, 2.9, front + 0.5] });
-    b.box(0.03, 1.8, 0.6, INDIGO, { at: [2.0, 1.05, front + 0.75] });
-    b.group({ at: [2.03, 1.15, front + 0.75], rotY: Math.PI / 2 }, () => strokes(b, 0.4, 1.4, P.white, { at: [0, 0, 0], n: 3, vertical: true }));
+    b.loose(() => {
+      b.box(0.06, 0.06, 1.0, timber, { at: [2.0, 2.9, front + 0.5] });
+      b.box(0.03, 1.8, 0.6, INDIGO, { at: [2.0, 1.05, front + 0.75] });
+      b.group({ at: [2.03, 1.15, front + 0.75], rotY: Math.PI / 2 }, () => strokes(b, 0.4, 1.4, P.white, { at: [0, 0, 0], n: 3, vertical: true }));
+    });
 
     // ---- the dye shed: open on all sides, over vats let into its floor
     const sx = -10.2, sz = -1.0, SW = 12.4, SD = 7.6, SH = 3.6;
@@ -124,9 +128,9 @@ export const dyeWorks: BuildingDef = {
       b.cyl(0.6, 0.03, dyes[i], { at: [x, 0.36, z], segs: 10 });
     }
     // the poles laid across the vats for wringing, and a stove for the hot dyes
-    for (const x of [-15, -11.8, -8.6, -5.4]) b.box(0.06, 0.06, 4.4, P.bamboo, { at: [x, 1.1, sz] });
+    b.loose(() => { for (const x of [-15, -11.8, -8.6, -5.4]) b.box(0.06, 0.06, 4.4, P.bamboo, { at: [x, 1.1, sz] }); });
     b.box(1.6, 0.9, 1.3, P.greyBrickDark, { at: [-2.8, 0, -4.2] });
-    b.cyl(0.5, 0.2, P.castIron, { at: [-2.8, 0.9, -4.2], segs: 8, rTop: 0.6 });
+    b.loose(() => { b.cyl(0.5, 0.2, P.castIron, { at: [-2.8, 0.9, -4.2], segs: 8, rTop: 0.6 }); });
     b.box(0.4, 2.6, 0.4, P.greyBrickDark, { at: [-2.4, 0.9, -4.7] });
 
     // ---- the drying frames: tall scaffolds of bamboo, hung with lengths of cloth
@@ -140,17 +144,21 @@ export const dyeWorks: BuildingDef = {
       for (let i = 0; i < posts.length - 1; i++) b.beam([posts[i], 2.4, fz0], [posts[i + 1], top - 3.0, fz0], 0.05, 0.05, P.bamboo);
       // the cloth: narrow bolts, about forty centimetres wide, hung doubled from the top rail
       const n = colours.length;
-      colours.forEach((c, i) => {
-        const x = x0 + 0.6 + ((x1 - x0 - 1.2) * i) / (n - 1);
-        const len = top - b.range(1.4, 2.4);
-        b.box(0.45, len, 0.03, c, { at: [x, top - len, fz0 + 0.07] });
+      b.loose(() => {
+        colours.forEach((c, i) => {
+          const x = x0 + 0.6 + ((x1 - x0 - 1.2) * i) / (n - 1);
+          const len = top - b.range(1.4, 2.4);
+          b.box(0.45, len, 0.03, c, { at: [x, top - len, fz0 + 0.07] });
+        });
       });
     };
     frame(3.4, 1.4, 16.2, 10.0, [INDIGO, SKY, INDIGO, INDIGO, MADDER, SAFFLOWER, INDIGO, SKY, INDIGO, GARDENIA, INDIGO, INDIGO, SKY, INDIGO]);
     frame(-2.6, 1.4, 16.2, 8.6, [SKY, INDIGO, INDIGO, SILK, INDIGO, SKY, MADDER, INDIGO, INDIGO, SKY, INDIGO, INDIGO]);
     // a low rack of skeins, and stacks of finished bolts by the landing
-    b.box(1.8, 0.6, 0.9, INDIGO, { at: [3.0, 0, -5.4] });
-    b.box(1.4, 0.45, 0.9, SKY, { at: [3.1, 0.6, -5.4] });
+    b.loose(() => {
+      b.box(1.8, 0.6, 0.9, INDIGO, { at: [3.0, 0, -5.4] });
+      b.box(1.4, 0.45, 0.9, SKY, { at: [3.1, 0.6, -5.4] });
+    });
 
     b.collider(FW, FD, { at: [0, 0, fz] });
     b.sym((s) => b.collider(0.35, 15.6, { at: [s * 17.6, 0, 1.2] }));

@@ -54,26 +54,32 @@ export const brickShrine: BuildingDef = {
     b.sym((s) => flagMast(b, 7.4, [s * 2.1, 0.2, -1.9], { r: 0.1, color: P.palmLog, pennants: [P.reliefRed, P.linenSail], len: 1.4 }));
     b.box(1.5, 0.55, 0.9, P.thebanLimestone, { at: [0, 0.3, 1.7] });
     b.box(1.8, 0.14, 1.15, tint(P.thebanLimestone, 0.03), { at: [0, 0.85, 1.7] });
-    for (const x of [-0.5, -0.1, 0.4]) b.cyl(0.12, 0.24, P.terracotta, { at: [x, 0.99, 1.7], rTop: 0.16, segs: 6 });
+    b.loose(() => {
+      for (const x of [-0.5, -0.1, 0.4]) b.cyl(0.12, 0.24, P.terracotta, { at: [x, 0.99, 1.7], rTop: 0.16, segs: 6 });
+    });
     // ---- the priest's house against the wall, a yard with an oven, and two silos
     V.room(-9.9, 0, -10.6, 4.6, 6.4, 2.7, Math.PI / 2, mud, { win: 1 }).room(-10.2, 0, -5.2, 4, 3.8, 2.3, Math.PI / 2, mud, { win: 0 });
     V.oven(-11, 0, -1.9, Math.PI / 2, 0.65).stack(-10.8, 0, 0.2).stack(9.8, 0, 12.2, 1.4);
     V.put();
     b.silo(1.35, 3.2, mud, { at: [-10.1, 0, 4.4], rotY: 1.2 });
     b.silo(1.15, 2.7, tint(mud, -0.02), { at: [-10.3, 0, 7.6], rotY: 1.5 });
-    for (let i = 0; i < 4; i++) b.lathe([[0.12, 0], [0.3, 0.35], [0.26, 0.65], [0.16, 0.8]], P.terracotta, { at: [10.8, 0, -8 + i * 0.75], segs: 7 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) b.lathe([[0.12, 0], [0.3, 0.35], [0.26, 0.65], [0.16, 0.8]], P.terracotta, { at: [10.8, 0, -8 + i * 0.75], segs: 7 });
+    });
     sycamoreFig(b, 7.4, [8.6, 0, 6.8], { seed: 3 });
     datePalm(b, 8.5, [9.2, 0, -12.6], { seed: 5 });
     // ---- night
-    b.box(0.22, 0.2, 0.22, P.reliefYellow, { at: [0, 0.99, 1.95], glow: true, jitter: false });
+    b.loose(() => b.box(0.22, 0.2, 0.22, P.reliefYellow, { at: [0, 0.99, 1.95], glow: true, jitter: false }));
     b.light([0, 0.4, 2], 3.6, 0xffb066);
     // ---- the king's favour, about 2300 BC
     if (late) {
       const s = P.thebanLimestone;
       b.sym((k) => b.box(0.5, 3.45, 0.24, s, { at: [k * 4.0, y, zf - 0.02], jitter: false }));
       b.cavetto(W + 0.1, 0.6, s, { at: [0, y + H, zf - 0.1], jitter: false });
-      b.batterWall(1.5, 2.3, 0.4, tint(s, 0.02), { at: [5.2, 0.35, -0.9], batter: { front: 0.03 }, jitter: false });
-      for (let i = 0; i < 6; i++) b.box(1.15 - (i === 5 ? 0.4 : 0), 0.09, 0.03, tint(s, -0.2), { at: [5.2 - (i === 5 ? 0.2 : 0), 0.85 + i * 0.26, -0.66 - (0.5 + i * 0.26) * 0.03], jitter: false });
+      b.lasting(() => b.batterWall(1.5, 2.3, 0.4, tint(s, 0.02), { at: [5.2, 0.35, -0.9], batter: { front: 0.03 }, jitter: false }));
+      b.lasting(() => {
+        for (let i = 0; i < 6; i++) b.box(1.15 - (i === 5 ? 0.4 : 0), 0.09, 0.03, tint(s, -0.2), { at: [5.2 - (i === 5 ? 0.2 : 0), 0.85 + i * 0.26, -0.66 - (0.5 + i * 0.26) * 0.03], jitter: false });
+      });
     }
     // ---- walkers
     b.sym((s) => b.collider(1, Z1 - Z0, { at: [s * X, 0, (Z0 + Z1) / 2] }).collider(X - 1, 1.4, { at: [s * (X + 1) / 2, 0, Z1] }));

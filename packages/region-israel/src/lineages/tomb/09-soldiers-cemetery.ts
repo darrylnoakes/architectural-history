@@ -53,8 +53,10 @@ export const soldiersCemetery: BuildingDef = {
     const rows: [number, number][] = [[2.8, Y1], [-0.4, Y1], [-3.6, Y1], ...(late ? [[-9.6, Y2], [-13.2, Y2]] as [number, number][] : [])];
     rows.forEach(([z, y], r) => { for (const s of [1, -1]) for (let i = 0; i < 12; i++) grave(s * (3.7 + i * 1.5), y, z, i + r); });
     F.put(b, tint(st, 0.02), { jitter: false });
-    G.put(b, mixGreen(), { jitter: false });
-    S.put(b, P.melekeLimestone, { jitter: false });
+    b.lasting(() => {
+      G.put(b, mixGreen(), { jitter: false });
+      S.put(b, P.melekeLimestone, { jitter: false });
+    });
     // pebbles left on a few of them
     stones(b, [[5.2, 2.02, 0.09, Y1 + 0.48], [-6.7, -1.16, 0.09, Y1 + 0.48], [-6.55, -1.1, 0.07, Y1 + 0.46], [11.2, -4.36, 0.09, Y1 + 0.48], [-14.2, 2.05, 0.08, Y1 + 0.48]], P.fieldStone);
 
@@ -68,13 +70,13 @@ export const soldiersCemetery: BuildingDef = {
     b.collider(10.4, 0.6, { at: [12.6, 0, 7.0] });
     // a wreath or two at its foot, and a ledge
     b.box(8.4, 0.35, 0.7, tint(st, 0.05), { at: [12.6, 0.07, 7.65] });
-    for (const x of [11, 14.4]) b.add(new Bag().ring(x, 0.42, 7.72, 0.34, 0.11), P.leafDark);
+    b.loose(() => { for (const x of [11, 14.4]) b.add(new Bag().ring(x, 0.42, 7.72, 0.34, 0.11), P.leafDark); });
     // flagpole with a plain cloth
     b.cyl(0.07, 9, P.marble, { at: [5.6, 0.07, 9.6], rTop: 0.045, segs: 8 });
     b.cyl(0.3, 0.3, st, { at: [5.6, 0.07, 9.6], segs: 8 });
     const C = new Bag(), p = (k: number, y: number): V => [5.66 + k * 0.6, y - k * 0.06, 9.6 + Math.sin(k * 1.5) * 0.13];
     for (let k = 0; k < 4; k++) C.quad(p(k, 7.4), p(k + 1, 7.4), p(k + 1, 8.8), p(k, 8.8));
-    C.put(b, P.linenSail);
+    b.loose(() => { C.put(b, P.linenSail); });
     // ---- the memorial: slabs stacked and shifted
     const mem: [number, number, number, number][] = [[4.2, 1.5, 0, 0], [3.6, 1.3, 0.35, 0.1], [3.9, 1.2, -0.3, -0.12], [2.9, 1.35, 0.25, 0.16], [3.4, 1.1, -0.15, -0.08], [2.5, 1.3, 0.4, 0.2], [3.1, 1.0, -0.2, 0.02], [2.2, 1.2, 0.1, -0.2], [2.7, 0.95, 0.3, 0.12], [1.7, 1.1, -0.1, 0]];
     if (late) {

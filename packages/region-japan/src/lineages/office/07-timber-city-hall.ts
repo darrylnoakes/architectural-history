@@ -139,7 +139,9 @@ export const timberCityHall: BuildingDef = {
     for (let i = 0; i < 6; i++) g.box(tint(P.paving, -0.06), 3.5, 29, 0.05, 0.065, 4 + i * 2.8, 4.12 + i * 2.8);
     // long timber benches, market tables, planters
     for (const [x, z] of [[9, 9.4], [9, 14.4], [16, 14.4]]) { g.block(pale, 3.4, 0.1, 0.6, [x, 0.38, z], true); for (const e of [-1.3, 1.3]) g.block(P.iron, 0.12, 0.38, 0.5, [x + e, 0.05, z]); }
+    g.flush();
     for (const x of [17.5, 21, 24.5]) { g.block(P.white, 2.0, 0.08, 0.8, [x, 0.8, 8.4], true); for (const e of [-0.9, 0.9]) g.block(P.steel, 0.06, 0.75, 0.6, [x + e, 0.05, 8.4]); for (let i = 0; i < 3; i++) g.block([P.cladGreen, P.cladYellow, P.tileRed][i], 0.5, 0.18, 0.5, [x - 0.6 + i * 0.6, 0.88, 8.4]); }
+    b.loose(() => g.flush()); // market tables and what is on them
     for (let i = 0; i < 4; i++) g.block(P.windowLit, 0.12, 0.08, 9.6, [7.4 + i * 5.94, ry - 0.36, 11.8], true);
     g.flush();
     // the posts, in leaning pairs

@@ -3,30 +3,34 @@ import { END, archY, band, side, boat, canalWalls, bodyOutline, steps, soup, box
 
 /** A Jiefang lorry of the 1950s to 1980s, nose toward local +Z. */
 function lorry(b: Builder): void {
-  const green = mix(P.doorGreen, P.olive, 0.35);
-  const tyre = 0x1d1d1f;
-  b.box(2.2, 0.3, 6.4, P.iron, { at: [0, 0.55, -0.4] });
-  // the long bonnet and the cab
-  b.box(1.4, 0.75, 1.5, green, { at: [0, 0.85, 2.15] });
-  b.box(2.1, 0.12, 0.5, green, { at: [0, 0.7, 2.5] });
-  b.box(2.1, 1.35, 1.4, green, { at: [0, 0.85, 0.75] });
-  b.panel(1.7, 0.55, P.windowDark, { at: [0, 1.5, 1.46], facing: '+z', glow: false });
-  b.sym((k) => b.panel(0.7, 0.5, P.windowDark, { at: [k * 1.06, 1.5, 0.8], facing: k > 0 ? '+x' : '-x', glow: false }));
-  // the wooden dropside body
-  b.box(2.3, 0.12, 3.8, P.tungOilWood, { at: [0, 0.85, -1.85] });
-  b.sym((k) => b.box(0.08, 0.6, 3.8, mix(P.tungOilWood, green, 0.3), { at: [k * 1.13, 0.97, -1.85] }));
-  b.box(2.3, 0.6, 0.08, mix(P.tungOilWood, green, 0.3), { at: [0, 0.97, -3.72] });
-  for (const z of [2.2, -1.5, -2.7]) b.sym((k) => b.log(0.48, 0.3, tyre, { at: [k * 0.95, 0, z], segs: 8 }));
+  return b.loose(() => {
+    const green = mix(P.doorGreen, P.olive, 0.35);
+    const tyre = 0x1d1d1f;
+    b.box(2.2, 0.3, 6.4, P.iron, { at: [0, 0.55, -0.4] });
+    // the long bonnet and the cab
+    b.box(1.4, 0.75, 1.5, green, { at: [0, 0.85, 2.15] });
+    b.box(2.1, 0.12, 0.5, green, { at: [0, 0.7, 2.5] });
+    b.box(2.1, 1.35, 1.4, green, { at: [0, 0.85, 0.75] });
+    b.panel(1.7, 0.55, P.windowDark, { at: [0, 1.5, 1.46], facing: '+z', glow: false });
+    b.sym((k) => b.panel(0.7, 0.5, P.windowDark, { at: [k * 1.06, 1.5, 0.8], facing: k > 0 ? '+x' : '-x', glow: false }));
+    // the wooden dropside body
+    b.box(2.3, 0.12, 3.8, P.tungOilWood, { at: [0, 0.85, -1.85] });
+    b.sym((k) => b.box(0.08, 0.6, 3.8, mix(P.tungOilWood, green, 0.3), { at: [k * 1.13, 0.97, -1.85] }));
+    b.box(2.3, 0.6, 0.08, mix(P.tungOilWood, green, 0.3), { at: [0, 0.97, -3.72] });
+    for (const z of [2.2, -1.5, -2.7]) b.sym((k) => b.log(0.48, 0.3, tyre, { at: [k * 0.95, 0, z], segs: 8 }));
+  });
 }
 
 /** A bicycle, pointing toward local +Z. */
 function bicycle(b: Builder): void {
-  for (const z of [-0.52, 0.52]) b.cyl(0.33, 0.04, P.black, { at: [0, 0.33, z], rot: [0, 0, Math.PI / 2], segs: 10 });
-  b.beam([0, 0.38, -0.52], [0, 0.85, 0.35], 0.04, 0.04, P.black);
-  b.beam([0, 0.38, -0.52], [0, 0.95, -0.2], 0.04, 0.04, P.black);
-  b.beam([0, 0.95, -0.2], [0, 0.9, 0.42], 0.04, 0.04, P.black);
-  b.box(0.5, 0.04, 0.04, P.black, { at: [0, 1.0, 0.42] });
-  b.box(0.14, 0.05, 0.25, P.lacquerBrown, { at: [0, 0.98, -0.22] });
+  return b.loose(() => {
+    for (const z of [-0.52, 0.52]) b.cyl(0.33, 0.04, P.black, { at: [0, 0.33, z], rot: [0, 0, Math.PI / 2], segs: 10 });
+    b.beam([0, 0.38, -0.52], [0, 0.85, 0.35], 0.04, 0.04, P.black);
+    b.beam([0, 0.38, -0.52], [0, 0.95, -0.2], 0.04, 0.04, P.black);
+    b.beam([0, 0.95, -0.2], [0, 0.9, 0.42], 0.04, 0.04, P.black);
+    b.box(0.5, 0.04, 0.04, P.black, { at: [0, 1.0, 0.42] });
+    b.box(0.14, 0.05, 0.25, P.lacquerBrown, { at: [0, 0.98, -0.22] });
+  });
 }
 
 /** The road over the bridge: level-curved over the arch, straight ramps to the street at ±END. */

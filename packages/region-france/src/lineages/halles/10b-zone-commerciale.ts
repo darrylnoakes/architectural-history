@@ -143,8 +143,8 @@ export const zoneCommerciale: BuildingDef = {
     // the materials yard: a canopy on steel posts over racks of timber and pallets of sacks
     b.box(8.4, 0.25, 6.6, P.cladGrey, { at: [-26.2, 5.0, -0.6] });
     for (const x of [-30.0, -26.2, -22.4]) for (const z of [-3.6, 2.4]) b.box(0.2, 5.0, 0.2, P.steel, { at: [x, 0, z] });
-    for (const [i, x] of [-29.0, -27.6, -26.2].entries()) b.box(1.2, 0.9 + i * 0.3, 4.4, P.pine, { at: [x, 0, -1.0] });
-    for (const x of [-24.4, -23.1]) for (const z of [-2.2, 0.4]) b.box(1.1, 0.9, 1.1, b.pick([P.paving, P.cladWhite, 0xb08d5a]), { at: [x, 0, z] });
+    b.loose(() => { for (const [i, x] of [-29.0, -27.6, -26.2].entries()) b.box(1.2, 0.9 + i * 0.3, 4.4, P.pine, { at: [x, 0, -1.0] }); });
+    b.loose(() => { for (const x of [-24.4, -23.1]) for (const z of [-2.2, 0.4]) b.box(1.1, 0.9, 1.1, b.pick([P.paving, P.cladWhite, 0xb08d5a]), { at: [x, 0, z] }); });
     b.collider(8.4, 6.6, { at: [-26.2, 0, -0.6] });
 
     // ---- the furniture store: white, a red band, a red sign, flags in front
@@ -156,7 +156,7 @@ export const zoneCommerciale: BuildingDef = {
     const flags = [P.cladBlue, P.cladRed, P.cladYellow];
     for (const [i, x] of [-7.0, -5.6, -4.2].entries()) {
       b.cyl(0.07, 8.5, P.aluminium, { at: [x, 0, -3.6], segs: 6 });
-      b.box(1.6, 1.0, 0.04, flags[i], { at: [x + 0.82, 7.2, -3.6] });
+      b.loose(() => { b.box(1.6, 1.0, 0.04, flags[i], { at: [x + 0.82, 7.2, -3.6] }); });
     }
 
     // ---- the sports store: blue, a white sign
@@ -201,9 +201,11 @@ export const zoneCommerciale: BuildingDef = {
     });
     // a terrace of tables on the car-park side
     for (const z of [fz0 + 1.6, fz1 - 1.6]) {
-      b.cyl(0.4, 0.75, P.white, { at: [fx0 - 2.4, 0, z], segs: 6 });
-      b.cyl(0.03, 2.2, P.steel, { at: [fx0 - 2.4, 0.75, z], segs: 4 });
-      b.cone(1.2, 0.5, P.cladYellow, { at: [fx0 - 2.4, 2.4, z], segs: 6 });
+      b.loose(() => {
+        b.cyl(0.4, 0.75, P.white, { at: [fx0 - 2.4, 0, z], segs: 6 });
+        b.cyl(0.03, 2.2, P.steel, { at: [fx0 - 2.4, 0.75, z], segs: 4 });
+        b.cone(1.2, 0.5, P.cladYellow, { at: [fx0 - 2.4, 2.4, z], segs: 6 });
+      });
     }
     b.collider(fx1 - fx0, fz1 - fz0, { at: [fxc, 0, fzc] });
     // the restaurant's sign on a tall pole by the road, lit at night
@@ -245,6 +247,6 @@ export const zoneCommerciale: BuildingDef = {
     // a shelter for the trolleys
     b.box(4.0, 0.15, 2.0, P.cladGreen, { at: [-11.0, 2.3, -1.6] });
     for (const x of [-12.8, -9.2]) b.box(0.1, 2.3, 0.1, P.steel, { at: [x, 0, -1.6] });
-    for (let i = 0; i < 6; i++) b.box(0.5, 0.9, 0.8, P.aluminium, { at: [-12.4 + i * 0.25, 0.1, -1.6] });
+    b.loose(() => { for (let i = 0; i < 6; i++) b.box(0.5, 0.9, 0.8, P.aluminium, { at: [-12.4 + i * 0.25, 0.1, -1.6] }); });
   },
 };

@@ -62,11 +62,11 @@ export const caupona: BuildingDef = {
     b.box(3.0, 1.0, 0.6, plaster, { at: [(SX0 + SX1) / 2 - 0.3, 0, ZF - 0.9] });
     b.box(3.0, 0.45, 0.04, dado, { at: [(SX0 + SX1) / 2 - 0.3, 0.1, ZF - 0.58], jitter: false });
     b.box(3.1, 0.08, 0.7, P.travertine, { at: [(SX0 + SX1) / 2 - 0.3, 1.0, ZF - 0.9] });
-    for (const x of [-7.6, -7.0, -6.1]) b.cyl(0.07, 0.14, P.terracotta, { at: [x, 1.08, ZF - 0.85], segs: 6 });
-    b.lathe([[0, 0], [0.12, 0.02], [0.16, 0.18], [0.07, 0.34], [0.0, 0.34]], P.bronze, { at: [-5.3, 1.08, ZF - 0.9], segs: 7 });
+    b.loose(() => { for (const x of [-7.6, -7.0, -6.1]) b.cyl(0.07, 0.14, P.terracotta, { at: [x, 1.08, ZF - 0.85], segs: 6 }); });
+    b.loose(() => { b.lathe([[0, 0], [0.12, 0.02], [0.16, 0.18], [0.07, 0.34], [0.0, 0.34]], P.bronze, { at: [-5.3, 1.08, ZF - 0.9], segs: 7 }); });
     for (const x of spread(5, SX0 + 0.4, SX1 - 0.4)) amphora(b, [x, 0.08, SZ + 0.35], b.pick([P.terracotta, tint(P.terracotta, 0.06), P.brickOrange]), -0.15);
     b.box(SX1 - SX0, 0.06, 0.4, wood, { at: [(SX0 + SX1) / 2, 2.2, SZ + 0.2] });
-    for (const x of spread(6, SX0 + 0.3, SX1 - 0.3)) b.cyl(0.08, 0.2, P.terracotta, { at: [x, 2.26, SZ + 0.2], segs: 6 });
+    b.loose(() => { for (const x of spread(6, SX0 + 0.3, SX1 - 0.3)) b.cyl(0.08, 0.2, P.terracotta, { at: [x, 2.26, SZ + 0.2], segs: 6 }); });
     // a painted notice on the wall beside the shop
     letterBoard(b, 2.0, 0.8, P.limewash, dado, { at: [-2.6, 1.6, ZF], facing: '+z', letters: 6 });
 
@@ -138,9 +138,9 @@ export const caupona: BuildingDef = {
     b.sym((s) => b.box(5.6, 0.16, 0.16, wood, { at: [px, 2.6, pz + s * 2.4] }));
     for (const x of spread(7, px - 2.8, px + 2.8)) b.box(0.1, 0.1, 5.4, wood, { at: [x, 2.76, pz] });
     for (const [x, z, r] of [[-1.6, -1.4, 1.0], [0.8, 1.0, 1.2], [1.8, -1.2, 0.9], [-1.0, 1.6, 0.8], [0.0, 0.0, 0.9]] as const) {
-      b.blob(r, b.pick([P.leaf, P.leafDark]), { at: [px + x, 2.95, pz + z], stretch: [1.3, 0.35, 1.3], detail: 0 });
+      b.lasting(() => { b.blob(r, b.pick([P.leaf, P.leafDark]), { at: [px + x, 2.95, pz + z], stretch: [1.3, 0.35, 1.3], detail: 0 }); });
     }
-    b.sym((s) => b.cyl(0.08, 2.7, P.bark, { at: [px + s * 2.85, 0, pz + 2.1], segs: 5 }));
+    b.lasting(() => { b.sym((s) => b.cyl(0.08, 2.7, P.bark, { at: [px + s * 2.85, 0, pz + 2.1], segs: 5 })); });
     // triclinium: three couches in a U, open toward the house, round a low table
     const couch = tint(plaster, -0.04);
     b.box(4.2, 0.65, 1.2, couch, { at: [px, 0, pz - 1.5] });

@@ -100,13 +100,15 @@ export const sheetFarm: BuildingDef = {
     // ---- under the lean-to: the truck and the planter, never moved again
     keiTruck(b, P.white, [-11.4, 0, 4.2], Math.PI / 2, {});
     // the rice planter: an engine on a float, a slanted tray of seedlings, two iron wheels
-    b.group({ at: [-11.2, 0, 7.6], rotY: Math.PI / 2 }, () => {
-      b.box(0.5, 0.35, 0.6, P.cladBlue, { at: [0, 0.45, 0.4], jitter: false });
-      b.box(1.2, 0.1, 0.7, P.white, { at: [0, 0.2, 0], jitter: false });
-      b.box(1.1, 0.05, 0.8, P.paddyGreen, { at: [0, 0.75, -0.3], rot: [0.7, 0, 0], jitter: false });
-      b.sym((s) => {
-        b.log(0.3, 0.07, P.steel, { at: [s * 0.45, 0, 0.2], segs: 9, jitter: false });
-        b.beam([s * 0.25, 0.6, -0.2], [s * 0.3, 0.95, -1.1], 0.04, 0.04, P.steel, { jitter: false });
+    b.loose(() => {
+      b.group({ at: [-11.2, 0, 7.6], rotY: Math.PI / 2 }, () => {
+        b.box(0.5, 0.35, 0.6, P.cladBlue, { at: [0, 0.45, 0.4], jitter: false });
+        b.box(1.2, 0.1, 0.7, P.white, { at: [0, 0.2, 0], jitter: false });
+        b.box(1.1, 0.05, 0.8, P.paddyGreen, { at: [0, 0.75, -0.3], rot: [0.7, 0, 0], jitter: false });
+        b.sym((s) => {
+          b.log(0.3, 0.07, P.steel, { at: [s * 0.45, 0, 0.2], segs: 9, jitter: false });
+          b.beam([s * 0.25, 0.6, -0.2], [s * 0.3, 0.95, -1.1], 0.04, 0.04, P.steel, { jitter: false });
+        });
       });
     });
 
@@ -119,8 +121,10 @@ export const sheetFarm: BuildingDef = {
       farmer(b, [-6.2, 0, 7.4], 0.6, { color: P.white });
       // washing on a pole
       b.sym((s) => b.cyl(0.03, 1.9, P.steel, { at: [1.6 + s * 1.8, 0, 6.4], segs: 5, jitter: false }));
-      b.box(4.0, 0.04, 0.04, P.bamboo, { at: [1.6, 1.85, 6.4], jitter: false });
-      for (const [i, c] of [P.white, P.giyofuBlue, P.white, P.norenIndigo, P.cream].entries()) b.box(0.55, 0.8, 0.03, c, { at: [0.2 + i * 0.7, 1.03, 6.4], jitter: false });
+      b.loose(() => {
+        b.box(4.0, 0.04, 0.04, P.bamboo, { at: [1.6, 1.85, 6.4], jitter: false });
+        for (const [i, c] of [P.white, P.giyofuBlue, P.white, P.norenIndigo, P.cream].entries()) b.box(0.55, 0.8, 0.03, c, { at: [0.2 + i * 0.7, 1.03, 6.4], jitter: false });
+      });
     } else {
       field(0, 'green');
       // the front paddy drained and laid with solar panels, tilted south towards the road

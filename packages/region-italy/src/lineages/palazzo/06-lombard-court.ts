@@ -84,7 +84,7 @@ export const lombardCourt: BuildingDef = {
     b.dome(0.9, P.daub, { at: [6.5, 0.8, -9.6], segs: 8 });
     wellHead(b, rubble, 'wood', wood);
     b.box(6, 0.12, 4.5, P.soil, { at: [-6.5, 0, 7.8] });
-    for (let i = 0; i < 4; i++) b.box(5.6, 0.25, 0.3, P.leaf, { at: [-6.5, 0.1, 6.2 + i * 1.0] });
+    b.lasting(() => { for (let i = 0; i < 4; i++) b.box(5.6, 0.25, 0.3, P.leaf, { at: [-6.5, 0.1, 6.2 + i * 1.0] }); });
     b.box(21.8, 0.04, 23, P.earth, { at: [0, 0, -0.3] });
     // a fallen Roman column in the yard
     b.log(0.35, 2.6, P.marble, { at: [5.0, 0, 4.0], rotY: 0.4 });

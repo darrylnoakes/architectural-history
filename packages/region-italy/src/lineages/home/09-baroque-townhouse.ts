@@ -160,7 +160,9 @@ export const baroqueTownhouse: BuildingDef = {
     b.box(4.6, 0.25, 3.9, stucco, { at: [ax, ay + 2.55, az] });
     coppiRoof(b, 4.6, 3.9, 0.9, tile, { at: [ax, ay + 2.8, az], overhang: 0.35, wall: ochre, thick: 0.1, step: 0.6 });
     pot(b, [ax - 1.4, ay + 0.15, az - 1.0], 0.8);
-    b.box(0.03, 0.03, 3.0, P.white, { at: [ax + 0.5, ay + 1.9, az] }); // a washing line
+    b.loose(() => {
+      b.box(0.03, 0.03, 3.0, P.white, { at: [ax + 0.5, ay + 1.9, az] }); // a washing line
+    });
 
     // ---- back: plain windows, a door, and a little court with a wall fountain
     const back = (x: number, y: number, w: number, h: number) => {
@@ -190,10 +192,10 @@ export const baroqueTownhouse: BuildingDef = {
     // lemons in pots, a well, a small pergola
     for (const x of [-5.2, -3.6, 3.6, 5.2]) {
       pot(b, [x, 0, -7.6], 1.2, P.leafDark);
-      b.blob(0.12, P.marbleYellow, { at: [x + 0.2, 1.05, -7.4], detail: 0 });
+      b.loose(() => { b.blob(0.12, P.marbleYellow, { at: [x + 0.2, 1.05, -7.4], detail: 0 }); });
     }
     for (const [x, z] of [[2.4, -3.0], [5.8, -3.0], [2.4, -5.6], [5.8, -5.6]] as [number, number][]) b.box(0.12, 2.5, 0.12, P.oak, { at: [x, 0, z] });
-    b.box(3.8, 0.3, 3.0, P.leaf, { at: [4.1, 2.5, -4.3] });
+    b.lasting(() => { b.box(3.8, 0.3, 3.0, P.leaf, { at: [4.1, 2.5, -4.3] }); });
 
     // ---- the street windows of the ground floor, barred; in the nineteenth century, shop fronts
     const shops = b.since(1880);

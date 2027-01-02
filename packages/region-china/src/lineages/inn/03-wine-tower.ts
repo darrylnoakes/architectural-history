@@ -62,36 +62,42 @@ function huanmen(b: Builder, w: number, z0: number, z1: number, h: number, peak:
     pole([s * (w / 2), levels[2], z1], [s * (w / 2 + 0.7), levels[2] + 1.0, z1 + 0.3], 0.05);
   });
   b.cyl(0.05, 1.3, wood, { at: [0, peak, z1 + 0.25], segs: 4 });
-  b.box(0.03, 0.4, 0.7, silks[0], { at: [0, peak + 0.85, z1 + 0.62] });
+  b.loose(() => { b.box(0.03, 0.4, 0.7, silks[0], { at: [0, peak + 0.85, z1 + 0.62] }); });
   // swags of silk across the front and the sides at each level, in turn red, green, yellow and blue
   let c = 0;
-  for (const y of levels.slice(0, 3)) {
-    const sag = 0.45;
-    const m = 2;
-    for (let i = 0; i < m; i++) {
-      const xa = -w / 2 + (i * w) / m;
-      const xb = xa + w / m;
-      const col = silks[c++ % silks.length];
-      b.beam([xa, y - 0.05, z1 + 0.1], [(xa + xb) / 2, y - sag, z1 + 0.12], 0.03, 0.32, col, { jitter: false });
-      b.beam([(xa + xb) / 2, y - sag, z1 + 0.12], [xb, y - 0.05, z1 + 0.1], 0.03, 0.32, col, { jitter: false });
+  b.loose(() => {
+    for (const y of levels.slice(0, 3)) {
+      const sag = 0.45;
+      const m = 2;
+      for (let i = 0; i < m; i++) {
+        const xa = -w / 2 + (i * w) / m;
+        const xb = xa + w / m;
+        const col = silks[c++ % silks.length];
+        b.beam([xa, y - 0.05, z1 + 0.1], [(xa + xb) / 2, y - sag, z1 + 0.12], 0.03, 0.32, col, { jitter: false });
+        b.beam([(xa + xb) / 2, y - sag, z1 + 0.12], [xb, y - 0.05, z1 + 0.1], 0.03, 0.32, col, { jitter: false });
+      }
+      for (const x of xs) {
+        const col = silks[c++ % silks.length];
+        b.beam([x + 0.1 * Math.sign(x), y - 0.05, z0], [x + 0.12 * Math.sign(x), y - sag * 0.6, (z0 + z1) / 2], 0.03, 0.3, col, { jitter: false });
+        b.beam([x + 0.12 * Math.sign(x), y - sag * 0.6, (z0 + z1) / 2], [x + 0.1 * Math.sign(x), y - 0.05, z1], 0.03, 0.3, col, { jitter: false });
+      }
     }
-    for (const x of xs) {
-      const col = silks[c++ % silks.length];
-      b.beam([x + 0.1 * Math.sign(x), y - 0.05, z0], [x + 0.12 * Math.sign(x), y - sag * 0.6, (z0 + z1) / 2], 0.03, 0.3, col, { jitter: false });
-      b.beam([x + 0.12 * Math.sign(x), y - sag * 0.6, (z0 + z1) / 2], [x + 0.1 * Math.sign(x), y - 0.05, z1], 0.03, 0.3, col, { jitter: false });
-    }
-  }
+  });
   // long streamers of silk hanging down the front posts
-  b.sym((s) => {
-    b.box(0.45, h - 3.0, 0.03, silks[s > 0 ? 1 : 0], { at: [s * (w / 2 + 0.3), 3.0, z1 + 0.12] });
-    b.box(0.3, h - 3.6, 0.03, silks[s > 0 ? 2 : 3], { at: [s * (w / 2 - 0.25), 3.6, z1 + 0.14] });
+  b.loose(() => {
+    b.sym((s) => {
+      b.box(0.45, h - 3.0, 0.03, silks[s > 0 ? 1 : 0], { at: [s * (w / 2 + 0.3), 3.0, z1 + 0.12] });
+      b.box(0.3, h - 3.6, 0.03, silks[s > 0 ? 2 : 3], { at: [s * (w / 2 - 0.25), 3.6, z1 + 0.14] });
+    });
   });
   // gardenia lanterns of red gauze: a pair low by the door, a pair higher up, one under the crown
   const gard = (x: number, y: number, z: number, r: number, light: boolean) => {
-    b.box(0.02, 0.3, 0.02, P.lacquerBlack, { at: [x, y - 0.3, z] });
-    b.lathe([[0.02, 0], [r * 0.9, r * 0.35], [r, r * 1.0], [r * 0.8, r * 1.7], [0.02, r * 2.0]], gauze, { at: [x, y - 0.3 - r * 2.0, z], segs: 6, glow: true });
-    b.cyl(0.03, 0.14, P.gold, { at: [x, y - 0.3 - r * 2.0 - 0.14, z], segs: 4 });
-    if (light) b.light([x, 0, z], 2.8, 0xffa060);
+    return b.loose(() => {
+      b.box(0.02, 0.3, 0.02, P.lacquerBlack, { at: [x, y - 0.3, z] });
+      b.lathe([[0.02, 0], [r * 0.9, r * 0.35], [r, r * 1.0], [r * 0.8, r * 1.7], [0.02, r * 2.0]], gauze, { at: [x, y - 0.3 - r * 2.0, z], segs: 6, glow: true });
+      b.cyl(0.03, 0.14, P.gold, { at: [x, y - 0.3 - r * 2.0 - 0.14, z], segs: 4 });
+      if (light) b.light([x, 0, z], 2.8, 0xffa060);
+    });
   };
   b.sym((s) => gard(s * (w / 2 - 0.55), levels[0] - 0.05, z1, 0.26, true));
   b.sym((s) => gard(s * (w / 2 - 0.4), levels[1] - 0.05, z1 + 0.05, 0.2, false));
@@ -178,8 +184,8 @@ export const wineTower: BuildingDef = {
     b.box(W, G1 - 0.32, 0.22, plaster, { at: [0, BASE, ZB] });
     b.sym((s) => b.box(0.22, G1 - 0.32, D, plaster, { at: [s * xs[5], BASE, zc] }));
     // the front: the middle bay open under a curtain valance, lattice doors in the next bays, plaster and a window at the ends
-    b.box(xs[3] - xs[2] - 0.3, 0.45, 0.04, red, { at: [0, Y1 - 0.8, ZF + 0.18] });
-    b.box(xs[3] - xs[2] - 0.3, 0.12, 0.05, green, { at: [0, Y1 - 0.92, ZF + 0.2], jitter: false });
+    b.loose(() => { b.box(xs[3] - xs[2] - 0.3, 0.45, 0.04, red, { at: [0, Y1 - 0.8, ZF + 0.18] }); });
+    b.loose(() => { b.box(xs[3] - xs[2] - 0.3, 0.12, 0.05, green, { at: [0, Y1 - 0.92, ZF + 0.2], jitter: false }); });
     for (const k of [1, 3]) {
       const x0 = xs[k] + 0.18;
       const x1 = xs[k + 1] - 0.18;
@@ -241,15 +247,17 @@ export const wineTower: BuildingDef = {
     for (const x of [xs[1], xs[4]]) lantern(b, [x, Y2 - 0.05, ZF + 0.55], P.paperWindow, { r: 0.15, light: false });
 
     // ---- the festive gateway in front of the open bay, and the barriers along the street
-    b.group({ at: [0, 0, 0] }, () => huanmen(b, 3.9, ZF + 1.55, ZF + 3.2, 8.4, 10.6, mix(P.bamboo, P.tungOilWood, 0.4), silks, gauze));
-    chazi(b, -5.0, 9.9, 3.2, red, green);
-    chazi(b, 5.0, 9.9, 3.2, red, green);
+    b.loose(() => { b.group({ at: [0, 0, 0] }, () => huanmen(b, 3.9, ZF + 1.55, ZF + 3.2, 8.4, 10.6, mix(P.bamboo, P.tungOilWood, 0.4), silks, gauze)); });
+    b.loose(() => { chazi(b, -5.0, 9.9, 3.2, red, green); });
+    b.loose(() => { chazi(b, 5.0, 9.9, 3.2, red, green); });
     // the wine flag on its pole at the east corner, and a standing signboard at the west
     wineFlag(b, [10.4, 0, 10.2], 10.5, P.cream, P.doorBlue, { len: 3.8, w: 0.85, rotY: Math.PI, ink: P.doorBlue });
-    b.box(0.16, 1.0, 0.16, P.lacquerBlack, { at: [-9.6, 0, 10.0] });
-    b.box(0.8, 2.2, 0.14, P.lacquerBlack, { at: [-9.6, 1.0, 10.0] });
-    b.box(0.64, 2.0, 0.04, P.cream, { at: [-9.6, 1.1, 10.08], jitter: false });
-    strokes(b, 0.5, 1.8, P.lacquerBlack, { at: [-9.6, 1.2, 10.1], n: 4, vertical: true });
+    b.loose(() => {
+      b.box(0.16, 1.0, 0.16, P.lacquerBlack, { at: [-9.6, 0, 10.0] });
+      b.box(0.8, 2.2, 0.14, P.lacquerBlack, { at: [-9.6, 1.0, 10.0] });
+      b.box(0.64, 2.0, 0.04, P.cream, { at: [-9.6, 1.1, 10.08], jitter: false });
+      strokes(b, 0.5, 1.8, P.lacquerBlack, { at: [-9.6, 1.2, 10.1], n: 4, vertical: true });
+    });
 
     // ---- behind: a covered corridor across the court to the range of private rooms on the canal
     const cw = 2.4;

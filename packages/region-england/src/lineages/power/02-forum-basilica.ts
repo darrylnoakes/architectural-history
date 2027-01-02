@@ -135,11 +135,13 @@ export const forumBasilica: BuildingDef = {
     b.panel(3.4, 0.5, P.white, { at: [0, 6.5, PZ2 + 1.3], facing: '+z' }); // inscription panel
 
     // ---------------------------------------------------------- in the courtyard
-    b.box(1.4, 1.8, 1.4, P.marble, { at: [0, 0, 2.5] });
-    b.box(1.6, 0.2, 1.6, P.marble, { at: [0, 1.8, 2.5] });
-    b.cyl(0.32, 1.5, P.bronze, { at: [0, 2, 2.5], rTop: 0.22, segs: 7 });
-    b.sphere(0.2, P.bronze, { at: [0, 3.7, 2.5], segs: 6 });
-    b.box(1.0, 1.0, 0.7, P.marble, { at: [-6, 0, 6] }); // altar
+    b.lasting(() => {
+      b.box(1.4, 1.8, 1.4, P.marble, { at: [0, 0, 2.5] });
+      b.box(1.6, 0.2, 1.6, P.marble, { at: [0, 1.8, 2.5] });
+      b.cyl(0.32, 1.5, P.bronze, { at: [0, 2, 2.5], rTop: 0.22, segs: 7 });
+      b.sphere(0.2, P.bronze, { at: [0, 3.7, 2.5], segs: 6 });
+      b.box(1.0, 1.0, 0.7, P.marble, { at: [-6, 0, 6] }); // altar
+    });
 
     // ---------------------------------------------------------- colliders: solid ranges, open courtyard
     b.collider(L + NAVE, NAVE + AISLE * 2, { at: [0, 0, BZ] });

@@ -23,9 +23,11 @@ function palisade(b: Builder, len: number, at: Vec3, rotY: number) {
 
 /** A shield (an oval board with a boss) hanging flat against something facing `rotY`. */
 function shield(b: Builder, at: Vec3, rotY: number, color: number) {
-  b.group({ at, rotY }, () => {
-    b.cyl(0.32, 0.05, color, { rot: [Math.PI / 2, 0, 0], segs: 8, jitter: false });
-    b.box(0.12, 0.3, 0.1, IRON, { at: [0, -0.15, 0.05], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.cyl(0.32, 0.05, color, { rot: [Math.PI / 2, 0, 0], segs: 8, jitter: false });
+      b.box(0.12, 0.3, 0.1, IRON, { at: [0, -0.15, 0.05], jitter: false });
+    });
   });
 }
 
@@ -62,15 +64,17 @@ export const gaulishSanctuary: BuildingDef = {
         for (const s of [-1, 1]) b.box((w - 3.2) / 2, 0.07, d, ditch, { at: [(s * (w + 3.2)) / 4, 0, z], jitter: false });
       } else b.box(w, 0.07, d, ditch, { at: [x, 0, z], jitter: false });
     }
-    for (let i = 0; i < 26; i++) {
-      const side = i % 4;
-      const u = b.range(-E + 2, E - 2);
-      const x = side === 0 ? u : side === 1 ? u : side === 2 ? E - 1.3 + b.range(-0.4, 0.4) : -E + 1.3 + b.range(-0.4, 0.4);
-      const z = side === 0 ? ZC - E + 1.3 + b.range(-0.4, 0.4) : side === 1 ? ZC + E - 1.3 + b.range(-0.4, 0.4) : ZC + u * 0.8;
-      if (side === 1 && Math.abs(x) < 2) continue;
-      if (i % 3 === 0) b.box(0.08, 0.04, 0.7, IRON, { at: [x, 0.07, z], rotY: b.range(0, 3), jitter: false });
-      else b.box(0.12, 0.08, 0.4, BONE, { at: [x, 0.07, z], rotY: b.range(0, 3), jitter: false });
-    }
+    b.loose(() => {
+      for (let i = 0; i < 26; i++) {
+        const side = i % 4;
+        const u = b.range(-E + 2, E - 2);
+        const x = side === 0 ? u : side === 1 ? u : side === 2 ? E - 1.3 + b.range(-0.4, 0.4) : -E + 1.3 + b.range(-0.4, 0.4);
+        const z = side === 0 ? ZC - E + 1.3 + b.range(-0.4, 0.4) : side === 1 ? ZC + E - 1.3 + b.range(-0.4, 0.4) : ZC + u * 0.8;
+        if (side === 1 && Math.abs(x) < 2) continue;
+        if (i % 3 === 0) b.box(0.08, 0.04, 0.7, IRON, { at: [x, 0.07, z], rotY: b.range(0, 3), jitter: false });
+        else b.box(0.12, 0.08, 0.4, BONE, { at: [x, 0.07, z], rotY: b.range(0, 3), jitter: false });
+      }
+    });
     // the palisade, with a gap for the gate
     palisade(b, 2 * E, [0, 0, ZC - E], 0);
     palisade(b, 2 * E, [E, 0, ZC], Math.PI / 2);
@@ -81,14 +85,16 @@ export const gaulishSanctuary: BuildingDef = {
     for (const x of [-1.6, 1.6]) for (const z of [gz, gz - 2.4]) b.box(0.3, 3.8, 0.3, P.oak, { at: [x, 0, z] });
     for (const z of [gz, gz - 2.4]) b.box(3.8, 0.35, 0.35, P.oak, { at: [0, 3.8, z] });
     b.gable(3.8, 3.2, 1.8, P.thatch, { at: [0, 4.15, gz - 1.2], overhang: 0.4, thick: 0.35, wall: P.wattle });
-    for (const x of [-1.0, 0, 1.0]) {
-      b.blob(0.2, BONE, { at: [x, 3.8 - 0.1, gz + 0.3], stretch: [1, 0.8, 1.3], detail: 0 });
-      b.cone(0.05, 0.4, BONE, { at: [x - 0.16, 3.85, gz + 0.3], rot: [0, 0, 0.9], segs: 4 });
-      b.cone(0.05, 0.4, BONE, { at: [x + 0.16, 3.85, gz + 0.3], rot: [0, 0, -0.9], segs: 4 });
-    }
+    b.loose(() => {
+      for (const x of [-1.0, 0, 1.0]) {
+        b.blob(0.2, BONE, { at: [x, 3.8 - 0.1, gz + 0.3], stretch: [1, 0.8, 1.3], detail: 0 });
+        b.cone(0.05, 0.4, BONE, { at: [x - 0.16, 3.85, gz + 0.3], rot: [0, 0, 0.9], segs: 4 });
+        b.cone(0.05, 0.4, BONE, { at: [x + 0.16, 3.85, gz + 0.3], rot: [0, 0, -0.9], segs: 4 });
+      }
+    });
     for (const s of [-1, 1]) {
       shield(b, [s * 1.6, 2.4, gz + 0.2], 0, s > 0 ? tint(P.oak, 0.15) : P.wattle);
-      b.box(0.08, 1.1, 0.04, IRON, { at: [s * 1.6, 0.9, gz + 0.2], rot: [0, 0, s * 0.3], jitter: false });
+      b.loose(() => { b.box(0.08, 1.1, 0.04, IRON, { at: [s * 1.6, 0.9, gz + 0.2], rot: [0, 0, s * 0.3], jitter: false }); });
     }
     // the shrine over the pits
     const sz = ZC + 0.6;
@@ -97,7 +103,7 @@ export const gaulishSanctuary: BuildingDef = {
       const t = (k / 9) * Math.PI * 2;
       b.cyl(0.4, 0.08, ditch, { at: [2.3 * Math.cos(t), 0, sz + 0.6 + 2.0 * Math.sin(t)], segs: 6, jitter: false });
     }
-    b.blob(0.5, BONE, { at: [0.4, 0.05, sz + 0.5], stretch: [1.4, 0.4, 0.8], detail: 0 });
+    b.loose(() => { b.blob(0.5, BONE, { at: [0.4, 0.05, sz + 0.5], stretch: [1.4, 0.4, 0.8], detail: 0 }); });
     const S = 6.2;
     for (const x of [-S / 2, 0, S / 2]) for (const z of [-S / 2, 0, S / 2]) {
       if (x === 0 && z === 0) continue;
@@ -110,11 +116,13 @@ export const gaulishSanctuary: BuildingDef = {
     const tp: Vec3 = [5.0, 0, ZC + 4.5];
     b.box(0.22, 3.3, 0.22, P.oak, { at: tp });
     b.box(1.9, 0.18, 0.18, P.oak, { at: [tp[0], 2.5, tp[2]] });
-    b.dome(0.3, P.bronze, { at: [tp[0], 3.3, tp[2]], segs: 8 });
-    b.box(0.7, 0.8, 0.3, P.bronze, { at: [tp[0], 1.75, tp[2]] });
-    shield(b, [tp[0], 1.9, tp[2] + 0.3], 0, tint(P.oak, 0.2));
-    for (const s of [-1, 1]) b.box(0.06, 1.0, 0.06, IRON, { at: [tp[0] + s * 0.85, 1.6, tp[2]], jitter: false });
-    b.beam([tp[0] - 1.2, 0, tp[2] - 0.3], [tp[0] + 0.4, 3.9, tp[2] - 0.2], 0.06, 0.06, P.oak);
+    b.loose(() => {
+      b.dome(0.3, P.bronze, { at: [tp[0], 3.3, tp[2]], segs: 8 });
+      b.box(0.7, 0.8, 0.3, P.bronze, { at: [tp[0], 1.75, tp[2]] });
+      shield(b, [tp[0], 1.9, tp[2] + 0.3], 0, tint(P.oak, 0.2));
+      for (const s of [-1, 1]) b.box(0.06, 1.0, 0.06, IRON, { at: [tp[0] + s * 0.85, 1.6, tp[2]], jitter: false });
+      b.beam([tp[0] - 1.2, 0, tp[2] - 0.3], [tp[0] + 0.4, 3.9, tp[2] - 0.2], 0.06, 0.06, P.oak);
+    });
     // trees beyond the fence
     for (const [x, z, h] of [[-11, -22, 9], [10, -24, 10], [-3, -27, 8], [14.5, -18.5, 6], [-14.5, -18, 7]] as const) b.tree(h, { at: [x, 0, z], kind: 'round' });
     for (const x of lin(3, -6, 6)) b.tree(4, { at: [x, 0, -21], kind: 'bush' });

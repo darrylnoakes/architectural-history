@@ -85,7 +85,9 @@ export const medievalCottageRow: BuildingDef = {
       // garden strip behind, fenced off from the neighbours
       if (i > 0) hurdles(b, [x - UW / 2, zb - 0.3], [x - UW / 2, -6.8], { h: 1.0 });
       b.box(0.9, 0.04, zb + 6.8 - 0.1, P.gravel, { at: [x + (doorLeft ? 1 : -1) * 1.0, 0, (zb - 0.1 - 6.8) / 2] });
-      for (let k = 0; k < 3; k++) b.box(1.8, 0.2, 0.45, b.pick([P.leaf, P.leafDark, P.soil]), { at: [x + (doorLeft ? 0.8 : -0.8), 0, zb - 1.4 - k * 1.1] });
+      b.lasting(() => {
+        for (let k = 0; k < 3; k++) b.box(1.8, 0.2, 0.45, b.pick([P.leaf, P.leafDark, P.soil]), { at: [x + (doorLeft ? 0.8 : -0.8), 0, zb - 1.4 - k * 1.1] });
+      });
     }
     croftFence(b); // the crofts behind keep the fences of the cottages before
 

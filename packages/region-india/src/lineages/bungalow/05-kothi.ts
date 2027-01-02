@@ -66,17 +66,23 @@ export const kothi: BuildingDef = {
     lines(b, 5, [m * -8.4, 0, -29], k);
     const wash = new Bag();
     for (let i = 0; i < 6; i++) wash.quad([-m * (12.4 - i * 1.1), 1.0, -25.2], [-m * (11.6 - i * 1.1), 1.0, -25.2], [-m * (11.6 - i * 1.1), 1.75, -25.2], [-m * (12.4 - i * 1.1), 1.75, -25.2]);
-    wash.add(b, P.distemperBlue);
-    b.beam([-m * 13, 1.78, -25.2], [-m * 5.5, 1.78, -25.2], 0.03, 0.03, P.black, { jitter: false });
+    b.loose(() => {
+      wash.add(b, P.distemperBlue);
+      b.beam([-m * 13, 1.78, -25.2], [-m * 5.5, 1.78, -25.2], 0.03, 0.03, P.black, { jitter: false });
+    });
     b.sym((s) => b.box(0.08, 1.8, 0.08, P.bark, { at: [-m * (9.25 + s * 3.75), 0, -25.2], jitter: false }));
     charpoy(b, [-m * 15.4, 0.04, -25.6], 0.3);
     cow(b, [-m * 17, 0.04, -9], 0.6);
     // the back quarter on this side: sold, staked out, the footings in
     b.box(23.6, 0.5, 0.24, P.brickRed, { at: at((X0 + X1) / 2, 0, -17.5), jitter: false });
     b.box(0.24, 0.5, 17, P.brickRed, { at: at(X0 + 0.2, 0, -26), jitter: false });
-    b.box(3, 1.3, 1.6, P.brickOrange, { at: at(9, 0, -22), jitter: false });
-    b.cone(2.2, 1.2, P.riverSand, { at: at(15, 0, -23), segs: 9, jitter: false });
-    for (const [x, z] of [[8, -8], [14, -11], [20, -5], [24, -13]] as const) b.blob(0.8, P.olive, { at: at(x, 0.4, z), detail: 0, stretch: [1.3, 0.8, 1.2], jitter: false });
+    b.loose(() => {
+      b.box(3, 1.3, 1.6, P.brickOrange, { at: at(9, 0, -22), jitter: false });
+      b.cone(2.2, 1.2, P.riverSand, { at: at(15, 0, -23), segs: 9, jitter: false });
+    });
+    b.lasting(() => {
+      for (const [x, z] of [[8, -8], [14, -11], [20, -5], [24, -13]] as const) b.blob(0.8, P.olive, { at: at(x, 0.4, z), detail: 0, stretch: [1.3, 0.8, 1.2], jitter: false });
+    });
 
     // ---- the high wall, clad in strips of stone, and the steel gate
     const H = 2.7, gx = 11.4, gw = 4.6;
@@ -228,9 +234,13 @@ export const kothi: BuildingDef = {
     // ---- across the lane: bricks and weeds, or the builder's flats
     if (!y2014) {
       for (const [x0, x1, z0, z1] of [[-20, -7, 24, 24.3], [-20, -7, 10, 10.3], [-20, -19.7, 10, 24.3], [-7.3, -7, 10, 24.3], [-13.6, -13.3, 10, 24]] as const) box(x0, x1, 0, 0.55, z0, z1, P.brickRed);
-      b.box(3.4, 1.4, 1.5, P.brickOrange, { at: at(-9.5, 0, 28.5), jitter: false });
-      b.cone(2.4, 1.3, P.riverSand, { at: at(-15, 0, 29), segs: 9, jitter: false });
-      for (const [x, z] of [[-11, 17], [-16, 14], [-22, 18], [-5.5, 31], [-24, 8]] as const) b.blob(0.8, P.olive, { at: at(x, 0.4, z), detail: 0, stretch: [1.4, 0.8, 1.1], jitter: false });
+      b.loose(() => {
+        b.box(3.4, 1.4, 1.5, P.brickOrange, { at: at(-9.5, 0, 28.5), jitter: false });
+        b.cone(2.4, 1.3, P.riverSand, { at: at(-15, 0, 29), segs: 9, jitter: false });
+      });
+      b.lasting(() => {
+        for (const [x, z] of [[-11, 17], [-16, 14], [-22, 18], [-5.5, 31], [-24, 8]] as const) b.blob(0.8, P.olive, { at: at(x, 0.4, z), detail: 0, stretch: [1.4, 0.8, 1.1], jitter: false });
+      });
     } else {
       const fx0 = -20.4, fx1 = -5.6, fz0 = 5, fz1 = 25;
       box(fx0 - 1.4, fx1 + 1.4, 0.02, 0.05, fz0 - 2, ZF - 0.4, P.cementPatch);

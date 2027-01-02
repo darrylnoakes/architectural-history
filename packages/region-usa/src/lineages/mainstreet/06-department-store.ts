@@ -81,8 +81,10 @@ export const departmentStore: BuildingDef = {
       b.panel(3.1, 0.9, bronze, { at: [x, 3.6, zf], depth: 0.08 });
       b.panel(2.9, 0.7, mixGlass(), { at: [x, 3.7, zf], depth: 0.1, mat: 'glass' });
       // goods in the window: a figure or two and a pile of boxes
-      b.box(0.4, 1.6, 0.3, b.pick([P.doorRed, P.doorBlue, P.cream, P.timberBlack]), { at: [x - 0.7, 0.65, zf - 0.25] });
-      b.box(0.9, 0.4, 0.4, b.pick([P.white, P.ochreWash, P.cladRed]), { at: [x + 0.6, 0.65, zf - 0.25] });
+      b.loose(() => {
+        b.box(0.4, 1.6, 0.3, b.pick([P.doorRed, P.doorBlue, P.cream, P.timberBlack]), { at: [x - 0.7, 0.65, zf - 0.25] });
+        b.box(0.9, 0.4, 0.4, b.pick([P.white, P.ochreWash, P.cladRed]), { at: [x + 0.6, 0.65, zf - 0.25] });
+      });
     }
     // the marquee: a flat canopy along the whole front, hung on rods, with the store's name on its fascia
     b.box(2 * HX - 0.6, 0.35, 2.4, tint(bronze, -0.05), { at: [0, 4.55, zf + 1.2] });
@@ -91,10 +93,12 @@ export const departmentStore: BuildingDef = {
     b.beam([bx(6) + 1.4, 4.9, zf + 2.3], [bx(6) + 1.4, 7.4, zf + 0.1], 0.06, 0.06, P.castIron);
     letters(b, 14, 0.4, P.gold, [-6.0, 4.52, zf + 2.46], '+z', [5]);
     letters(b, 9, 0.4, P.gold, [7.5, 4.52, zf + 2.46], '+z');
-    // awnings over the second-floor windows
-    for (let i = 0; i < 7; i++) {
-      b.box(3.0, 0.04, 1.2, awn, { at: [bx(i), LV[1] + 2.8, zf + 0.5], rot: [0.45, 0, 0], jitter: false });
-    }
+    b.loose(() => {
+      // awnings over the second-floor windows
+      for (let i = 0; i < 7; i++) {
+        b.box(3.0, 0.04, 1.2, awn, { at: [bx(i), LV[1] + 2.8, zf + 0.5], rot: [0.45, 0, 0], jitter: false });
+      }
+    });
 
     // second and third floors: limestone with wide Chicago windows; fourth and fifth: terracotta, paired windows between
     // piers rising through both floors; sixth: an arcade of round-arched windows
@@ -133,9 +137,11 @@ export const departmentStore: BuildingDef = {
     for (const x of [-9.0, 0, 9.0]) {
       b.cyl(0.06, 6.0, P.white, { at: [x, YT + 1.5, zf - 0.1], segs: 5 });
       b.sphere(0.12, P.gold, { at: [x, YT + 7.55, zf - 0.1], segs: 5 });
-      b.group({ at: [x + 1.3, YT + 5.4, zf - 0.1] }, () => {
-        for (let k = 0; k < 5; k++) b.box(2.4, 0.3, 0.03, k % 2 ? P.white : P.cladRed, { at: [0, k * 0.3, 0], jitter: false });
-        b.box(1.0, 0.75, 0.04, P.doorBlue, { at: [-0.7, 0.75, 0], jitter: false });
+      b.loose(() => {
+        b.group({ at: [x + 1.3, YT + 5.4, zf - 0.1] }, () => {
+          for (let k = 0; k < 5; k++) b.box(2.4, 0.3, 0.03, k % 2 ? P.white : P.cladRed, { at: [0, k * 0.3, 0], jitter: false });
+          b.box(1.0, 0.75, 0.04, P.doorBlue, { at: [-0.7, 0.75, 0], jitter: false });
+        });
       });
     }
 
@@ -204,8 +210,10 @@ export const departmentStore: BuildingDef = {
     }
     b.box(2 * WX, 0.02, WZ1 - WZ0, P.marble, { at: [0, 0, (WZ0 + WZ1) / 2], jitter: false });
     for (const [x, z, r] of [[-1.8, -3.6, 0], [1.8, -3.6, 0], [-1.8, -0.4, 0], [1.8, -0.4, 0]] as [number, number, number][]) {
-      b.box(2.2, 0.9, 0.7, P.oakDark, { at: [x, 0, z], rotY: r });
-      b.box(2.2, 0.35, 0.7, P.glass, { at: [x, 0.9, z], rotY: r, mat: 'glass' });
+      b.loose(() => {
+        b.box(2.2, 0.9, 0.7, P.oakDark, { at: [x, 0, z], rotY: r });
+        b.box(2.2, 0.35, 0.7, P.glass, { at: [x, 0.9, z], rotY: r, mat: 'glass' });
+      });
     }
     b.cyl(0.5, 0.8, P.bronze, { at: [0, 0, -2.0], segs: 8 }); // the meeting place: a bronze clock on a pedestal
     b.cyl(0.08, 2.4, P.bronze, { at: [0, 0.8, -2.0], segs: 6 });

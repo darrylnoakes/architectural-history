@@ -225,7 +225,9 @@ export function roundGrave(T: Bag, [x, z]: [number, number], w: number, len: num
 
 /** An oil lamp: a saucer with a small flame, and its pool of light. */
 export function oilLamp(b: Builder, at: V, r = 2.6): void {
-  b.cyl(0.05, 0.05, P.terracotta, { at, rTop: 0.1, segs: 6, jitter: false });
-  b.sphere(0.05, P.windowLit, { at: [at[0], at[1] + 0.09, at[2]], segs: 5, jitter: false });
-  b.light(at, r, 0xffa850);
+  return b.loose(() => {
+    b.cyl(0.05, 0.05, P.terracotta, { at, rTop: 0.1, segs: 6, jitter: false });
+    b.sphere(0.05, P.windowLit, { at: [at[0], at[1] + 0.09, at[2]], segs: 5, jitter: false });
+    b.light(at, r, 0xffa850);
+  });
 }

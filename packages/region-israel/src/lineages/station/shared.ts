@@ -104,65 +104,75 @@ export function disc(b: Builder, d: number, color: number, at: Vec3, facing: Fac
 
 /** People standing about: a tapered body and a head, 26 triangles each, one mesh to a colour. */
 export function people(b: Builder, list: readonly V[], colors: readonly number[]): void {
-  const heads: number[] = [];
-  const by = new Map<number, number[]>();
-  list.forEach(([x, y, z], i) => {
-    const c = colors[i % colors.length]!, out = by.get(c) ?? [];
-    by.set(c, out);
-    const ring = (r: number, yy: number, k: number, n: number): V => [x + Math.sin((k / n) * Math.PI * 2) * r, yy, z + Math.cos((k / n) * Math.PI * 2) * r];
-    for (let k = 0; k < 5; k++) {
-      quad(out, ring(0.21, y, k, 5), ring(0.21, y, k + 1, 5), ring(0.15, y + 1.42, k + 1, 5), ring(0.15, y + 1.42, k, 5));
-      out.push(...ring(0.15, y + 1.42, k, 5), ...ring(0.15, y + 1.42, k + 1, 5), x, y + 1.46, z);
-    }
-    for (let k = 0; k < 4; k++) {
-      heads.push(...ring(0.14, y + 1.56, k, 4), ...ring(0.14, y + 1.56, k + 1, 4), x, y + 1.74, z);
-      heads.push(...ring(0.14, y + 1.56, k + 1, 4), ...ring(0.14, y + 1.56, k, 4), x, y + 1.38, z);
-    }
+  return b.loose(() => {
+    const heads: number[] = [];
+    const by = new Map<number, number[]>();
+    list.forEach(([x, y, z], i) => {
+      const c = colors[i % colors.length]!, out = by.get(c) ?? [];
+      by.set(c, out);
+      const ring = (r: number, yy: number, k: number, n: number): V => [x + Math.sin((k / n) * Math.PI * 2) * r, yy, z + Math.cos((k / n) * Math.PI * 2) * r];
+      for (let k = 0; k < 5; k++) {
+        quad(out, ring(0.21, y, k, 5), ring(0.21, y, k + 1, 5), ring(0.15, y + 1.42, k + 1, 5), ring(0.15, y + 1.42, k, 5));
+        out.push(...ring(0.15, y + 1.42, k, 5), ...ring(0.15, y + 1.42, k + 1, 5), x, y + 1.46, z);
+      }
+      for (let k = 0; k < 4; k++) {
+        heads.push(...ring(0.14, y + 1.56, k, 4), ...ring(0.14, y + 1.56, k + 1, 4), x, y + 1.74, z);
+        heads.push(...ring(0.14, y + 1.56, k + 1, 4), ...ring(0.14, y + 1.56, k, 4), x, y + 1.38, z);
+      }
+    });
+    for (const [c, out] of by) soup(b, out, c);
+    soup(b, heads, 0xc49a78);
   });
-  for (const [c, out] of by) soup(b, out, c);
-  soup(b, heads, 0xc49a78);
 }
 
 /** A bench along X: a seat on two blocks, with a back if asked for. */
 export function benches(b: Builder, places: readonly V[], color: number, w = 1.7): void {
-  boxes(b, places.flatMap(([x, y, z]): Bx[] => [[x, y + 0.4, z, w, 0.07, 0.45], [x - w * 0.35, y, z, 0.1, 0.4, 0.38], [x + w * 0.35, y, z, 0.1, 0.4, 0.38]]), color, { under: true });
+  return b.loose(() => {
+    boxes(b, places.flatMap(([x, y, z]): Bx[] => [[x, y + 0.4, z, w, 0.07, 0.45], [x - w * 0.35, y, z, 0.1, 0.4, 0.38], [x + w * 0.35, y, z, 0.1, 0.4, 0.38]]), color, { under: true });
+  });
 }
 
 // ------------------------------------------------------------------ animals and carts
 
 /** Small horses, each nose toward its own +Z: [x, z, rotY, coat]. About 60 triangles each. */
 export function horses(b: Builder, list: readonly (readonly [number, number, number, number])[], y = 0): void {
-  for (const [x, z, rotY, coat] of list) b.group({ at: [x, y, z], rotY }, () => {
-    const dark = mix(coat, P.black, 0.55);
-    boxes(b, [
-      [0, 0.8, 0, 0.42, 0.52, 1.35],
-      [0.13, 0, 0.52, 0.12, 0.82, 0.13], [-0.13, 0, 0.52, 0.12, 0.82, 0.13], [0.13, 0, -0.52, 0.12, 0.82, 0.13], [-0.13, 0, -0.52, 0.12, 0.82, 0.13],
-    ], coat, { under: true });
-    b.beam([0, 1.12, 0.52], [0, 1.68, 0.92], 0.2, 0.34, coat, Q);
-    b.beam([0, 1.7, 0.82], [0, 1.4, 1.3], 0.17, 0.21, coat, Q);
-    b.beam([0, 1.42, 0.45], [0, 1.88, 0.76], 0.07, 0.14, dark, Q);
-    b.beam([0, 1.24, -0.64], [0, 0.55, -0.84], 0.09, 0.09, dark, Q);
+  return b.loose(() => {
+    for (const [x, z, rotY, coat] of list) b.group({ at: [x, y, z], rotY }, () => {
+      const dark = mix(coat, P.black, 0.55);
+      boxes(b, [
+        [0, 0.8, 0, 0.42, 0.52, 1.35],
+        [0.13, 0, 0.52, 0.12, 0.82, 0.13], [-0.13, 0, 0.52, 0.12, 0.82, 0.13], [0.13, 0, -0.52, 0.12, 0.82, 0.13], [-0.13, 0, -0.52, 0.12, 0.82, 0.13],
+      ], coat, { under: true });
+      b.beam([0, 1.12, 0.52], [0, 1.68, 0.92], 0.2, 0.34, coat, Q);
+      b.beam([0, 1.7, 0.82], [0, 1.4, 1.3], 0.17, 0.21, coat, Q);
+      b.beam([0, 1.42, 0.45], [0, 1.88, 0.76], 0.07, 0.14, dark, Q);
+      b.beam([0, 1.24, -0.64], [0, 0.55, -0.84], 0.09, 0.09, dark, Q);
+    });
   });
 }
 
 /** A solid or spoked cart wheel with its axle along X. */
 export function cartWheel(b: Builder, at: Vec3, r: number, color: number, o?: { lying?: boolean }): void {
-  b.group({ at, rot: o?.lying ? [0, 0, 0] : [0, 0, Math.PI / 2] }, () => {
-    b.lathe([[r * 0.84, -0.04], [r, -0.04], [r, 0.04], [r * 0.84, 0.04], [r * 0.84, -0.04]], color, { segs: 12, ...Q });
-    b.cyl(0.09, 0.2, color, { at: [0, -0.1, 0], segs: 6, ...Q });
-    for (const a of [0, 1, 2]) b.box(r * 1.75, 0.05, 0.07, color, { at: [0, -0.025, 0], rotY: (a * Math.PI) / 3, ...Q });
+  return b.loose(() => {
+    b.group({ at, rot: o?.lying ? [0, 0, 0] : [0, 0, Math.PI / 2] }, () => {
+      b.lathe([[r * 0.84, -0.04], [r, -0.04], [r, 0.04], [r * 0.84, 0.04], [r * 0.84, -0.04]], color, { segs: 12, ...Q });
+      b.cyl(0.09, 0.2, color, { at: [0, -0.1, 0], segs: 6, ...Q });
+      for (const a of [0, 1, 2]) b.box(r * 1.75, 0.05, 0.07, color, { at: [0, -0.025, 0], rotY: (a * Math.PI) / 3, ...Q });
+    });
   });
 }
 
 /** A light two-wheeled cart, pole toward +Z. */
 export function cart(b: Builder, at: Vec3, rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    boxes(b, [
-      [0, 0.75, 0, 1.3, 0.1, 2.2], [0.62, 0.85, 0, 0.06, 0.5, 2.2], [-0.62, 0.85, 0, 0.06, 0.5, 2.2], [0, 0.85, -1.07, 1.24, 0.5, 0.06],
-    ], color, { under: true });
-    b.beam([0, 0.75, 1.0], [0, 0.55, 3.4], 0.09, 0.09, color, Q);
-    b.box(1.5, 0.08, 0.1, color, { at: [0, 0.55, 3.3], ...Q });
-    b.sym((s) => cartWheel(b, [s * 0.78, 0.6, 0], 0.6, tint(color, -0.06)));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      boxes(b, [
+        [0, 0.75, 0, 1.3, 0.1, 2.2], [0.62, 0.85, 0, 0.06, 0.5, 2.2], [-0.62, 0.85, 0, 0.06, 0.5, 2.2], [0, 0.85, -1.07, 1.24, 0.5, 0.06],
+      ], color, { under: true });
+      b.beam([0, 0.75, 1.0], [0, 0.55, 3.4], 0.09, 0.09, color, Q);
+      b.box(1.5, 0.08, 0.1, color, { at: [0, 0.55, 3.3], ...Q });
+      b.sym((s) => cartWheel(b, [s * 0.78, 0.6, 0], 0.6, tint(color, -0.06)));
+    });
   });
 }
 
@@ -227,79 +237,87 @@ function wheels(b: Builder, xs: readonly number[], r: number, half: number, segs
  * long at k = 1, the front at x, facing -X. `k` makes it smaller for the narrow gauge.
  */
 export function steamEngine(b: Builder, x: number, z: number, gauge: number, paint: number, k = 1): void {
-  const half = gauge / 2 / k, iron = 0x232426, brass = P.gold;
-  b.group({ at: [x, RAIL, z], scale: k }, () => {
-    boxes(b, [[4.1, 0.85, 0, 7.6, 0.3, 1.5], [0.15, 0.75, 0, 0.25, 0.5, 2.3], [10.5, 0.85, 0, 4.2, 0.3, 2.0], [4.2, 1.35, 1.0, 5.2, 0.07, 0.5], [4.2, 1.35, -1.0, 5.2, 0.07, 0.5]], iron, { under: true });
-    b.log(0.76, 1.3, iron, { at: [1.15, 1.35, 0], segs: 10, ...Q });
-    b.log(0.7, 4.4, paint, { at: [4.0, 1.41, 0], segs: 10, ...Q });
-    b.cyl(0.2, 1.15, iron, { at: [1.1, 2.75, 0], rTop: 0.3, segs: 8, ...Q });
-    b.cyl(0.32, 0.6, brass, { at: [3.3, 2.7, 0], rTop: 0.24, segs: 8, ...Q });
-    b.cyl(0.26, 0.45, paint, { at: [4.9, 2.72, 0], segs: 8, ...Q });
-    // the cab, with its window each side, and the cylinders low at the front
-    boxes(b, [[6.3, 1.15, 0, 0.1, 2.0, 2.3], [7.05, 1.15, 1.12, 1.5, 0.95, 0.07], [7.05, 1.15, -1.12, 1.5, 0.95, 0.07], [6.9, 2.1, 1.12, 0.12, 1.05, 0.07], [7.7, 1.15, 1.12, 0.12, 2.0, 0.07], [6.9, 2.1, -1.12, 0.12, 1.05, 0.07], [7.7, 1.15, -1.12, 0.12, 2.0, 0.07]], paint, { under: true });
-    b.vault(2.6, 2.0, iron, { at: [7.1, 3.15, 0], axis: 'x', squash: 0.22, segs: 6, ...Q });
-    boxes(b, [[1.3, 0.62, 1.0, 1.1, 0.6, 0.5], [1.3, 0.62, -1.0, 1.1, 0.6, 0.5]], iron, { under: true });
-    boxes(b, [[4.1, 0.66, half + 0.16, 3.7, 0.1, 0.06], [4.1, 0.66, -half - 0.16, 3.7, 0.1, 0.06]], P.steel, { under: true });
-    b.panel(0.34, 0.34, P.windowLit, { at: [0.48, 2.2, 0], facing: '-x', shape: 'circle', depth: 0.1 });
-    // the tender with its coal
-    b.box(4.0, 1.35, 2.2, paint, { at: [10.5, 1.15, 0], ...Q });
-    b.hip(2.8, 1.8, 0.5, 0x1b1b1d, { at: [10.2, 2.5, 0], ...Q });
-    wheels(b, [1.0], 0.4, half, 8, iron);
-    wheels(b, [2.7, 4.2, 5.7], 0.68, half, 9, iron);
-    discs(b, [9.2, 11.8], 0.45, half);
+  return b.loose(() => {
+    const half = gauge / 2 / k, iron = 0x232426, brass = P.gold;
+    b.group({ at: [x, RAIL, z], scale: k }, () => {
+      boxes(b, [[4.1, 0.85, 0, 7.6, 0.3, 1.5], [0.15, 0.75, 0, 0.25, 0.5, 2.3], [10.5, 0.85, 0, 4.2, 0.3, 2.0], [4.2, 1.35, 1.0, 5.2, 0.07, 0.5], [4.2, 1.35, -1.0, 5.2, 0.07, 0.5]], iron, { under: true });
+      b.log(0.76, 1.3, iron, { at: [1.15, 1.35, 0], segs: 10, ...Q });
+      b.log(0.7, 4.4, paint, { at: [4.0, 1.41, 0], segs: 10, ...Q });
+      b.cyl(0.2, 1.15, iron, { at: [1.1, 2.75, 0], rTop: 0.3, segs: 8, ...Q });
+      b.cyl(0.32, 0.6, brass, { at: [3.3, 2.7, 0], rTop: 0.24, segs: 8, ...Q });
+      b.cyl(0.26, 0.45, paint, { at: [4.9, 2.72, 0], segs: 8, ...Q });
+      // the cab, with its window each side, and the cylinders low at the front
+      boxes(b, [[6.3, 1.15, 0, 0.1, 2.0, 2.3], [7.05, 1.15, 1.12, 1.5, 0.95, 0.07], [7.05, 1.15, -1.12, 1.5, 0.95, 0.07], [6.9, 2.1, 1.12, 0.12, 1.05, 0.07], [7.7, 1.15, 1.12, 0.12, 2.0, 0.07], [6.9, 2.1, -1.12, 0.12, 1.05, 0.07], [7.7, 1.15, -1.12, 0.12, 2.0, 0.07]], paint, { under: true });
+      b.vault(2.6, 2.0, iron, { at: [7.1, 3.15, 0], axis: 'x', squash: 0.22, segs: 6, ...Q });
+      boxes(b, [[1.3, 0.62, 1.0, 1.1, 0.6, 0.5], [1.3, 0.62, -1.0, 1.1, 0.6, 0.5]], iron, { under: true });
+      boxes(b, [[4.1, 0.66, half + 0.16, 3.7, 0.1, 0.06], [4.1, 0.66, -half - 0.16, 3.7, 0.1, 0.06]], P.steel, { under: true });
+      b.panel(0.34, 0.34, P.windowLit, { at: [0.48, 2.2, 0], facing: '-x', shape: 'circle', depth: 0.1 });
+      // the tender with its coal
+      b.box(4.0, 1.35, 2.2, paint, { at: [10.5, 1.15, 0], ...Q });
+      b.hip(2.8, 1.8, 0.5, 0x1b1b1d, { at: [10.2, 2.5, 0], ...Q });
+      wheels(b, [1.0], 0.4, half, 8, iron);
+      wheels(b, [2.7, 4.2, 5.7], 0.68, half, 9, iron);
+      discs(b, [9.2, 11.8], 0.45, half);
+    });
   });
 }
 
 /** A passenger carriage L long, centred at x, with a pale curved roof. */
 export function carriage(b: Builder, x: number, z: number, L: number, gauge: number, body: number, o?: { k?: number; band?: number; roof?: number }): void {
-  const k = o?.k ?? 1, w = 2.8, h = 2.35, l = L / k;
-  b.group({ at: [x, RAIL, z], scale: k }, () => {
-    b.box(l, 0.3, 2.0, P.black, { at: [0, 0.75, 0], ...Q });
-    b.box(l - 0.5, h, w, body, { at: [0, 1.0, 0], ...Q });
-    b.vault(w + 0.2, l - 0.2, o?.roof ?? P.whitewashAged, { at: [0, 1.0 + h, 0], axis: 'x', squash: 0.26, segs: 6, ...Q });
-    const n = Math.round(l / 1.25), win: Rect[] = [];
-    for (let i = 0; i < n; i++) win.push([((i + 0.5) / n - 0.5) * (l - 0.7), 2.05, ((l - 0.7) / n) * 0.62, 0.85]);
-    for (const f of ['+z', '-z'] as const) {
-      const at: Vec3 = [0, 0, f === '+z' ? w / 2 : -w / 2];
-      wallRects(b, win, P.windowDark, at, f, 0.03);
-      wallRects(b, [[-l / 2 + 0.75, 1.1, 0.75, 2.05], [l / 2 - 0.75, 1.1, 0.75, 2.05]], tint(body, -0.08), at, f, 0.045);
-      if (o?.band !== undefined) wallRects(b, [[0, 1.75, l - 0.5, 0.16]], o.band, at, f, 0.02);
-    }
-    discs(b, l > 10.5 ? [-l / 2 + 1.5, -l / 2 + 3.2, l / 2 - 3.2, l / 2 - 1.5] : [-l * 0.3, l * 0.3], 0.45, gauge / 2 / k);
+  return b.loose(() => {
+    const k = o?.k ?? 1, w = 2.8, h = 2.35, l = L / k;
+    b.group({ at: [x, RAIL, z], scale: k }, () => {
+      b.box(l, 0.3, 2.0, P.black, { at: [0, 0.75, 0], ...Q });
+      b.box(l - 0.5, h, w, body, { at: [0, 1.0, 0], ...Q });
+      b.vault(w + 0.2, l - 0.2, o?.roof ?? P.whitewashAged, { at: [0, 1.0 + h, 0], axis: 'x', squash: 0.26, segs: 6, ...Q });
+      const n = Math.round(l / 1.25), win: Rect[] = [];
+      for (let i = 0; i < n; i++) win.push([((i + 0.5) / n - 0.5) * (l - 0.7), 2.05, ((l - 0.7) / n) * 0.62, 0.85]);
+      for (const f of ['+z', '-z'] as const) {
+        const at: Vec3 = [0, 0, f === '+z' ? w / 2 : -w / 2];
+        wallRects(b, win, P.windowDark, at, f, 0.03);
+        wallRects(b, [[-l / 2 + 0.75, 1.1, 0.75, 2.05], [l / 2 - 0.75, 1.1, 0.75, 2.05]], tint(body, -0.08), at, f, 0.045);
+        if (o?.band !== undefined) wallRects(b, [[0, 1.75, l - 0.5, 0.16]], o.band, at, f, 0.02);
+      }
+      discs(b, l > 10.5 ? [-l / 2 + 1.5, -l / 2 + 3.2, l / 2 - 3.2, l / 2 - 1.5] : [-l * 0.3, l * 0.3], 0.45, gauge / 2 / k);
+    });
   });
 }
 
 /** A covered goods wagon (or an open one with `load`), centred at x. */
 export function wagon(b: Builder, x: number, z: number, gauge: number, color: number, o?: { k?: number; load?: number }): void {
-  const k = o?.k ?? 1;
-  b.group({ at: [x, RAIL, z], scale: k }, () => {
-    b.box(6.2, 0.3, 1.9, P.black, { at: [0, 0.75, 0], ...Q });
-    b.box(5.9, o?.load === undefined ? 2.1 : 1.1, 2.5, color, { at: [0, 1.0, 0], ...Q });
-    if (o?.load === undefined) {
-      b.vault(2.7, 6.0, tint(color, 0.1), { at: [0, 3.1, 0], axis: 'x', squash: 0.24, segs: 5, ...Q });
-      for (const f of ['+z', '-z'] as const) wallRects(b, [[0, 1.1, 1.6, 1.9]], tint(color, -0.07), [0, 0, f === '+z' ? 1.25 : -1.25], f, 0.03);
-    } else b.hip(5.6, 2.3, 0.6, o.load, { at: [0, 2.1, 0], ...Q });
-    discs(b, [-1.9, 1.9], 0.45, gauge / 2 / k);
+  return b.loose(() => {
+    const k = o?.k ?? 1;
+    b.group({ at: [x, RAIL, z], scale: k }, () => {
+      b.box(6.2, 0.3, 1.9, P.black, { at: [0, 0.75, 0], ...Q });
+      b.box(5.9, o?.load === undefined ? 2.1 : 1.1, 2.5, color, { at: [0, 1.0, 0], ...Q });
+      if (o?.load === undefined) {
+        b.vault(2.7, 6.0, tint(color, 0.1), { at: [0, 3.1, 0], axis: 'x', squash: 0.24, segs: 5, ...Q });
+        for (const f of ['+z', '-z'] as const) wallRects(b, [[0, 1.1, 1.6, 1.9]], tint(color, -0.07), [0, 0, f === '+z' ? 1.25 : -1.25], f, 0.03);
+      } else b.hip(5.6, 2.3, 0.6, o.load, { at: [0, 2.1, 0], ...Q });
+      discs(b, [-1.9, 1.9], 0.45, gauge / 2 / k);
+    });
   });
 }
 
 /** A diesel engine of the 1950s: one cab toward the back and a long narrow hood, 13 m, front at x, facing -X. */
 export function dieselEngine(b: Builder, x: number, z: number, body: number, band: number): void {
-  b.group({ at: [x, RAIL, z] }, () => {
-    b.box(13, 0.4, 2.7, P.black, { at: [6.5, 0.85, 0], ...Q });
-    b.box(8.0, 1.9, 1.7, body, { at: [4.3, 1.25, 0], ...Q });
-    b.box(2.2, 2.6, 2.8, body, { at: [9.4, 1.25, 0], ...Q });
-    b.box(2.3, 1.7, 1.7, body, { at: [11.6, 1.25, 0], ...Q });
-    b.vault(3.0, 2.5, tint(body, -0.05), { at: [9.4, 3.85, 0], axis: 'x', squash: 0.18, segs: 5, ...Q });
-    boxes(b, [[4.3, 1.9, 0, 8.06, 0.35, 1.76], [9.4, 1.9, 0, 2.26, 0.35, 2.86], [11.6, 1.9, 0, 2.36, 0.35, 1.76]], band);
-    for (const f of ['+z', '-z'] as const) {
-      wallRects(b, [[0, 2.55, 1.5, 0.85]], P.windowDark, [9.4, 0, f === '+z' ? 1.4 : -1.4], f, 0.03, { glow: false });
-      wallRects(b, range(6, -3.1, 3.1).map((u): Rect => [u, 2.35, 0.8, 0.65]), tint(body, -0.1), [4.3, 0, f === '+z' ? 0.85 : -0.85], f, 0.03);
-      bars(b, [[[0.3, 2.2, f === '+z' ? 1.3 : -1.3], [8.2, 2.2, f === '+z' ? 1.3 : -1.3]], ...range(5, 0.3, 8.2).map((u): [V, V] => [[u, 1.25, f === '+z' ? 1.3 : -1.3], [u, 2.2, f === '+z' ? 1.3 : -1.3]])], 0.025, P.cream);
-    }
-    wallRects(b, [[-0.95, 3.25, 0.5, 0.45], [0.95, 3.25, 0.5, 0.45]], P.windowDark, [8.3, 0, 0], '-x', 0.03, { glow: false });
-    b.box(0.08, 0.28, 0.5, P.windowLit, { at: [0.26, 2.7, 0], ...Q });
-    discs(b, [1.6, 3.6, 9.4, 11.4], 0.52, STANDARD / 2 + 0.05);
+  return b.loose(() => {
+    b.group({ at: [x, RAIL, z] }, () => {
+      b.box(13, 0.4, 2.7, P.black, { at: [6.5, 0.85, 0], ...Q });
+      b.box(8.0, 1.9, 1.7, body, { at: [4.3, 1.25, 0], ...Q });
+      b.box(2.2, 2.6, 2.8, body, { at: [9.4, 1.25, 0], ...Q });
+      b.box(2.3, 1.7, 1.7, body, { at: [11.6, 1.25, 0], ...Q });
+      b.vault(3.0, 2.5, tint(body, -0.05), { at: [9.4, 3.85, 0], axis: 'x', squash: 0.18, segs: 5, ...Q });
+      boxes(b, [[4.3, 1.9, 0, 8.06, 0.35, 1.76], [9.4, 1.9, 0, 2.26, 0.35, 2.86], [11.6, 1.9, 0, 2.36, 0.35, 1.76]], band);
+      for (const f of ['+z', '-z'] as const) {
+        wallRects(b, [[0, 2.55, 1.5, 0.85]], P.windowDark, [9.4, 0, f === '+z' ? 1.4 : -1.4], f, 0.03, { glow: false });
+        wallRects(b, range(6, -3.1, 3.1).map((u): Rect => [u, 2.35, 0.8, 0.65]), tint(body, -0.1), [4.3, 0, f === '+z' ? 0.85 : -0.85], f, 0.03);
+        bars(b, [[[0.3, 2.2, f === '+z' ? 1.3 : -1.3], [8.2, 2.2, f === '+z' ? 1.3 : -1.3]], ...range(5, 0.3, 8.2).map((u): [V, V] => [[u, 1.25, f === '+z' ? 1.3 : -1.3], [u, 2.2, f === '+z' ? 1.3 : -1.3]])], 0.025, P.cream);
+      }
+      wallRects(b, [[-0.95, 3.25, 0.5, 0.45], [0.95, 3.25, 0.5, 0.45]], P.windowDark, [8.3, 0, 0], '-x', 0.03, { glow: false });
+      b.box(0.08, 0.28, 0.5, P.windowLit, { at: [0.26, 2.7, 0], ...Q });
+      discs(b, [1.6, 3.6, 9.4, 11.4], 0.52, STANDARD / 2 + 0.05);
+    });
   });
 }
 

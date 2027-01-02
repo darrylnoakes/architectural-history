@@ -113,9 +113,11 @@ export function ostiaBlock(b: Builder, ruin: boolean): void {
         b.box(3.2, 0.12, 0.3, trav, { at: [x, 0, 0.08], jitter: false }); // threshold
         // wares and a counter
         b.box(1.4, 0.9, 0.45, trav, { at: [x + 0.6, 0, 0.25] });
-        for (const [u, c] of [[0.2, P.terracotta], [0.6, P.cream], [1.0, P.terracotta]] as [number, number][]) {
-          b.cyl(0.14, 0.4, c, { at: [x + u, 0.9, 0.25], rTop: 0.06, segs: 7 });
-        }
+        b.loose(() => {
+          for (const [u, c] of [[0.2, P.terracotta], [0.6, P.cream], [1.0, P.terracotta]] as [number, number][]) {
+            b.cyl(0.14, 0.4, c, { at: [x + u, 0.9, 0.25], rTop: 0.06, segs: 7 });
+          }
+        });
       } else if (s < 0) {
         // walled up, with a small window
         rubbleFill(b, x, 0, 3.0, 3.0, { window: true });
@@ -169,10 +171,12 @@ export function ostiaBlock(b: Builder, ruin: boolean): void {
       for (const x of spread(28, -6.25, 6.25)) b.box(0.05, 1.0, 0.05, P.oak, { at: [x, by + 0.18, 0.88], jitter: false });
       b.sym((s) => b.box(0.08, 1.0, 0.9, P.oakDark, { at: [s * 6.26, by + 0.18, 0.45] }));
       // flowers on the balcony
-      for (const x of [-4.0, 1.3, 5.6]) {
-        b.cyl(0.18, 0.3, P.terracotta, { at: [x, by + 0.18, 0.6], segs: 7 });
-        b.blob(0.28, b.pick([P.leafDark, P.hedge]), { at: [x, by + 0.65, 0.6], detail: 0 });
-      }
+      b.loose(() => {
+        for (const x of [-4.0, 1.3, 5.6]) {
+          b.cyl(0.18, 0.3, P.terracotta, { at: [x, by + 0.18, 0.6], segs: 7 });
+          b.blob(0.28, b.pick([P.leafDark, P.hedge]), { at: [x, by + 0.65, 0.6], detail: 0 });
+        }
+      });
     }
   });
 
@@ -238,7 +242,7 @@ export function ostiaBlock(b: Builder, ruin: boolean): void {
     b.box(1.7, 0.47, 3.7, P.water, { at: [0, 0, gc - 0.2], jitter: false });
     b.cyl(0.12, 1.0, P.marble, { at: [0, 0, gc - 0.2], segs: 6 });
     b.sym((s) => {
-      b.box(3.6, 0.5, 4.6, P.hedge, { at: [s * 3.6, 0, gc - 0.2] });
+      b.lasting(() => { b.box(3.6, 0.5, 4.6, P.hedge, { at: [s * 3.6, 0, gc - 0.2] }); });
       b.box(3.2, 0.52, 4.2, P.grass, { at: [s * 3.6, 0, gc - 0.2] });
       b.tree(4.6, { at: [s * 3.6, 0, gc - 0.2], kind: 'cypress' });
     });
@@ -253,17 +257,19 @@ export function ostiaBlock(b: Builder, ruin: boolean): void {
     for (const x of [1.6, 4.0, 6.3]) b.box(0.16, 2.2, 0.16, P.oakSilver, { at: [x, 0, lz - 0.9] });
     coppiShed(b, 5.4, 2.0, 0.7, tint(P.romanTile, -0.08), { at: [3.95, 2.2, lz], high: '+z' });
     b.dome(0.7, tint(P.cob, -0.05), { at: [5.2, 0, lz + 0.2], squash: 0.9, segs: 9 });
-    for (let i = 0; i < 4; i++) b.log(0.08, 1.4, P.bark, { at: [2.6, i * 0.15, lz + 0.1 + (i % 2) * 0.08], segs: 5 });
+    b.loose(() => { for (let i = 0; i < 4; i++) b.log(0.08, 1.4, P.bark, { at: [2.6, i * 0.15, lz + 0.1 + (i % 2) * 0.08], segs: 5 }); });
     // rubble heap with a column drum and a broken marble slab
     b.blob(1.1, P.rubble, { at: [-4.6, 0, gz1 + 1.6], stretch: [1.4, 0.5, 1.0], detail: 0 });
     b.log(0.32, 0.8, P.marble, { at: [-2.4, 0, gz1 + 1.2], segs: 9, rotY: 0.4 });
     b.box(1.1, 0.12, 0.6, P.marble, { at: [-5.6, 0.4, gz1 + 1.4], rot: [0, 0.3, 0.3] });
     b.tree(b.range(3.0, 3.6), { at: [5.2, 0, gz1 + 1.1], kind: 'olive' });
     // a goat
-    b.group({ at: [1.4, 0, gz1 + 2.0], rotY: 1.0 }, () => {
-      b.box(0.35, 0.35, 0.75, P.cream, { at: [0, 0.38, 0] });
-      b.box(0.2, 0.25, 0.3, P.cream, { at: [0, 0.62, 0.45] });
-      for (const [x, z] of [[-0.12, -0.28], [0.12, -0.28], [-0.12, 0.28], [0.12, 0.28]]) b.box(0.07, 0.4, 0.07, P.oakDark, { at: [x, 0, z] });
+    b.loose(() => {
+      b.group({ at: [1.4, 0, gz1 + 2.0], rotY: 1.0 }, () => {
+        b.box(0.35, 0.35, 0.75, P.cream, { at: [0, 0.38, 0] });
+        b.box(0.2, 0.25, 0.3, P.cream, { at: [0, 0.62, 0.45] });
+        for (const [x, z] of [[-0.12, -0.28], [0.12, -0.28], [-0.12, 0.28], [0.12, 0.28]]) b.box(0.07, 0.4, 0.07, P.oakDark, { at: [x, 0, z] });
+      });
     });
     // rubble fallen in the street
     b.blob(0.9, P.rubble, { at: [3.2, 0, zf + 0.6], stretch: [1.6, 0.35, 0.7], detail: 0 });

@@ -193,7 +193,9 @@ function build(b: Builder) {
   // ---- the storehouses on one side of the headquarters, vaulted in brick
   b.brickVault(4.9, 15, 2.2, P.mudBrickPale, { at: [-21, 0, -13.4], n: 3, walls: 2.3, front: { kind: 'door', w: 1.3, h: 2.4 }, back: 'window' });
   b.collider(14.7, 15, { at: [-21, 0, -13.4] });
-  for (const [x, z] of [[-14.6, -23.4], [-13.9, -24.2]] as const) b.box(1, 0.6, 0.7, P.linenSail, { at: [x, 0, z] });
+  b.loose(() => {
+    for (const [x, z] of [[-14.6, -23.4], [-13.9, -24.2]] as const) b.box(1, 0.6, 0.7, P.linenSail, { at: [x, 0, z] });
+  });
   // ---- on the other the commander's house, round its own small court
   block(b, 14.6, 3.4, 4.4, P.limewashNile, { at: [21, 0, -8], doors: [0], windows: [[-5, 2], [-2.6, 2], [2.6, 2], [5, 2]] });
   block(b, 4.2, 6, 8, P.limewashNile, { at: [26.2, 0, -14.2], rotY: 0, windows: [[-0.9, 4.2], [0.9, 4.2]] });

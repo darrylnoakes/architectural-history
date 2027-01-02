@@ -31,12 +31,14 @@ const rect = (x0: number, x1: number, z0: number, z1: number): [number, number][
 
 /** An electric scooter, about 1.6 m long along local X. */
 function scooter(b: Builder, at: [number, number, number], rotY: number, color: number): void {
-  b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.log(0.22, 0.08, 0x1d1d1f, { at: [x, 0, 0], axis: 'z', segs: 6, jitter: false });
-    b.box(1.2, 0.35, 0.36, color, { at: [-0.05, 0.25, 0] });
-    b.box(0.5, 0.12, 0.32, P.black, { at: [-0.3, 0.6, 0] });
-    b.beam([0.5, 0.3, 0], [0.4, 1.05, 0], 0.08, 0.08, color);
-    b.box(0.08, 0.06, 0.6, P.black, { at: [0.4, 1.05, 0] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      for (const x of [-0.55, 0.55]) b.log(0.22, 0.08, 0x1d1d1f, { at: [x, 0, 0], axis: 'z', segs: 6, jitter: false });
+      b.box(1.2, 0.35, 0.36, color, { at: [-0.05, 0.25, 0] });
+      b.box(0.5, 0.12, 0.32, P.black, { at: [-0.3, 0.6, 0] });
+      b.beam([0.5, 0.3, 0], [0.4, 1.05, 0], 0.08, 0.08, color);
+      b.box(0.08, 0.06, 0.6, P.black, { at: [0.4, 1.05, 0] });
+    });
   });
 }
 

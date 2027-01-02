@@ -152,9 +152,11 @@ export const kotwali: BuildingDef = {
 
     // ---- under the tree: the bench and the letter-writer's box; the cycles; the whitewashed stones
     banyan(b, 9, [-12.4, 0, 7.6], { platform: 'round', platformColor: P.limewashOld });
-    b.box(2.4, 0.09, 0.45, P.oakDark, { at: [-10.9, 0.46, 10.6], ...NJ });
-    for (const x of [-11.9, -9.9]) b.box(0.09, 0.46, 0.4, P.oakDark, { at: [x, 0, 10.6], ...NJ });
-    b.box(0.6, 0.4, 0.4, P.oakDark, { at: [-9.2, 0, 10.4], ...NJ });
+    b.loose(() => {
+      b.box(2.4, 0.09, 0.45, P.oakDark, { at: [-10.9, 0.46, 10.6], ...NJ });
+      for (const x of [-11.9, -9.9]) b.box(0.09, 0.46, 0.4, P.oakDark, { at: [x, 0, 10.6], ...NJ });
+      b.box(0.6, 0.4, 0.4, P.oakDark, { at: [-9.2, 0, 10.4], ...NJ });
+    });
     b.shed(5.2, 1.9, 0.4, P.giSheet, { at: [13.8, 2.1, 5.4], high: '-z', ...NJ });
     for (const x of [11.4, 16.2]) for (const z of [4.6, 6.2]) b.box(0.08, z < 5 ? 2.4 : 2.12, 0.08, P.castIron, { at: [x, 0, z], ...NJ });
     for (let i = 0; i < 4; i++) bicycle(b, [12.2 + i * 1.0, 0, 5.4], 0.12, i % 2 ? P.doorBlack : P.doorGreen);
@@ -187,8 +189,10 @@ export const kotwali: BuildingDef = {
         q(D, -0.08, 0.08, 0, 1.05, 1.4);
         for (const m of [1, -1]) F.quad(f(-0.8, m > 0 ? 0 : 1.05, z * 0.9), f(-0.62, m > 0 ? 0 : 1.05, z * 0.9), f(0.8, m > 0 ? 1.05 : 0, z * 0.9), f(0.62, m > 0 ? 1.05 : 0, z * 0.9));
       }
-      F.add(b, P.white);
-      D.add(b, P.sindoor);
+      b.loose(() => {
+        F.add(b, P.white);
+        D.add(b, P.sindoor);
+      });
     }
     if (b.since(1990)) {
       const mx = -7.4, mz = -3.6, y0 = top + 0.26;
@@ -201,14 +205,16 @@ export const kotwali: BuildingDef = {
       b.box(1.1, 0.04, 0.04, P.steel, { at: [mx, y0 + 8.6, mz], ...NJ });
       b.box(0.04, 1.6, 0.04, P.steel, { at: [mx, y0 + 8.9, mz], ...NJ });
       // scooters in a row, half sunk in dust
-      for (let i = 0; i < 6; i++) b.group({ at: [-15.9 + (i % 2) * 0.2, -0.04, -9.2 + i * 1.15], rotY: Math.PI / 2 + ((i * 7) % 5) * 0.06 }, () => {
-        const c = [P.giSheetRust, P.distemperBlue, P.giSheetRust, P.pwdYellow, P.steel, P.giSheetRust][i];
-        for (const z of [-0.55, 0.6]) b.log(0.24, 0.1, P.black, { at: [0, 0, z], segs: 8, ...NJ });
-        b.box(0.42, 0.42, 0.75, c, { at: [0, 0.3, -0.45], ...NJ });
-        b.box(0.34, 0.08, 0.5, c, { at: [0, 0.26, 0.12], ...NJ });
-        b.box(0.4, 0.75, 0.08, c, { at: [0, 0.3, 0.42], rot: [0.2, 0, 0], ...NJ });
-        b.box(0.26, 0.12, 0.6, P.black, { at: [0, 0.72, -0.4], ...NJ });
-        b.box(0.6, 0.05, 0.05, P.steel, { at: [0, 1.02, 0.42], ...NJ });
+      b.loose(() => {
+        for (let i = 0; i < 6; i++) b.group({ at: [-15.9 + (i % 2) * 0.2, -0.04, -9.2 + i * 1.15], rotY: Math.PI / 2 + ((i * 7) % 5) * 0.06 }, () => {
+          const c = [P.giSheetRust, P.distemperBlue, P.giSheetRust, P.pwdYellow, P.steel, P.giSheetRust][i];
+          for (const z of [-0.55, 0.6]) b.log(0.24, 0.1, P.black, { at: [0, 0, z], segs: 8, ...NJ });
+          b.box(0.42, 0.42, 0.75, c, { at: [0, 0.3, -0.45], ...NJ });
+          b.box(0.34, 0.08, 0.5, c, { at: [0, 0.26, 0.12], ...NJ });
+          b.box(0.4, 0.75, 0.08, c, { at: [0, 0.3, 0.42], rot: [0.2, 0, 0], ...NJ });
+          b.box(0.26, 0.12, 0.6, P.black, { at: [0, 0.72, -0.4], ...NJ });
+          b.box(0.6, 0.05, 0.05, P.steel, { at: [0, 1.02, 0.42], ...NJ });
+        });
       });
     }
 

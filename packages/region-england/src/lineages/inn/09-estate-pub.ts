@@ -113,7 +113,9 @@ export const estatePub: BuildingDef = {
       b.box(1.6, 1.6, 0.34, brand, { at: [0, 4.75, 0] });
       b.cyl(0.4, 0.36, P.white, { at: [0, 5.55, 0], segs: 12, rot: [Math.PI / 2, 0, 0] });
     });
-    for (const x of [-9.2, -8.4]) b.cyl(0.35, 1.1, P.steel, { at: [x, 0, z0 - 0.6], segs: 10 });
+    b.loose(() => {
+      for (const x of [-9.2, -8.4]) b.cyl(0.35, 1.1, P.steel, { at: [x, 0, z0 - 0.6], segs: 10 });
+    });
     car(b, [-6.0, 0, 6.3], Math.PI / 2, b.pick([P.cladYellow, P.cladBlue, P.white]), 1965);
     car(b, [3.6, 0, 6.3], -Math.PI / 2, b.pick([P.cladRed, P.cladGreen, P.zinc]), 1965);
     b.box(4.0, 0.5, 1.0, P.concrete, { at: [-6.0, 0, 0.4] });

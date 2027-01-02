@@ -114,7 +114,7 @@ export const rentalRow: BuildingDef = {
     b.box(2.4, 0.08, 2.4, tint(stone, 0.05), { at: [wx, 0, wz] });
     b.cyl(0.46, 0.55, stone, { at: [wx, 0.08, wz], segs: 8 });
     b.cyl(0.3, 0.02, P.windowDark, { at: [wx, 0.63, wz], segs: 8, glow: false });
-    b.cyl(0.17, 0.3, P.oak, { at: [wx + 0.75, 0.08, wz + 0.5], rTop: 0.2, segs: 6 });
+    b.loose(() => { b.cyl(0.17, 0.3, P.oak, { at: [wx + 0.75, 0.08, wz + 0.5], rTop: 0.2, segs: 6 }); });
     b.box(1.2, 0.4, 0.5, tint(stone, -0.05), { at: [wx - 0.2, 0.08, wz - 0.85] });
     b.tree(5.2, { kind: 'round', at: [-10.9, 0, 6.6], color: P.leaf });
 
@@ -138,12 +138,12 @@ export const rentalRow: BuildingDef = {
       const z = -5.4 - i * 0.7;
       quad(rows, [xs[0] + 0.4, 0.07, z - 0.18], [xs[1] - 0.4, 0.07, z - 0.18], [xs[1] - 0.4, 0.07, z + 0.18], [xs[0] + 0.4, 0.07, z + 0.18]);
     }
-    soup(b, rows, P.leafDark);
-    b.blob(1.2, P.bamboo, { at: [-11.6, 2.6, -6.5], stretch: [0.9, 2.4, 0.9] });
-    b.blob(1.0, tint(P.bamboo, -0.05), { at: [-12.1, 2.0, -5.0], stretch: [0.9, 2.2, 0.9] });
+    b.lasting(() => { soup(b, rows, P.leafDark); });
+    b.lasting(() => { b.blob(1.2, P.bamboo, { at: [-11.6, 2.6, -6.5], stretch: [0.9, 2.4, 0.9] }); });
+    b.lasting(() => { b.blob(1.0, tint(P.bamboo, -0.05), { at: [-12.1, 2.0, -5.0], stretch: [0.9, 2.2, 0.9] }); });
 
     // washing hung on a bamboo pole between two forked props in the lane
-    for (const x of [RX - 4, RX + 1]) b.beam([x, 0, ZF + 2.4], [x, 2.1, ZF + 2.4], 0.06, 0.06, P.bamboo);
+    b.loose(() => { for (const x of [RX - 4, RX + 1]) b.beam([x, 0, ZF + 2.4], [x, 2.1, ZF + 2.4], 0.06, 0.06, P.bamboo); });
     washing(b, [RX - 4, 2.05, ZF + 2.4], [RX + 1, 2.05, ZF + 2.4], 4, [P.doorBlue, P.limewash, mix(P.doorBlue, P.white, 0.5), P.leafAutumn]);
 
     b.collider(W + 1.8, D + 1.6, { at: [RX, 0, zc] });

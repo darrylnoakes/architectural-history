@@ -7,7 +7,7 @@ function tenter(b: Builder, x: number, z: number, len: number, cloth: number) {
   for (let i = 0; i < posts; i++) b.box(0.12, 1.9, 0.12, P.oak, { at: [x - len / 2 + (len * i) / (posts - 1), 0, z] });
   b.box(len + 0.2, 0.12, 0.14, P.oak, { at: [x, 1.75, z] });
   b.box(len + 0.2, 0.1, 0.14, P.oak, { at: [x, 0.3, z] });
-  b.box(len - 0.5, 1.3, 0.03, cloth, { at: [x, 0.42, z + 0.08], jitter: false });
+  b.loose(() => b.box(len - 0.5, 1.3, 0.03, cloth, { at: [x, 0.42, z + 0.08], jitter: false }));
 }
 
 export const fullingMill: BuildingDef = {
@@ -129,7 +129,9 @@ export const fullingMill: BuildingDef = {
     tenter(b, 8.5, 7.6, 11, b.pick(cloths));
     jetty(b, 6, 3, 2.4);
     riverWall(b, -3.6, 17.6, P.oak);
-    for (let i = 0; i < 3; i++) b.box(0.8, 0.6, 0.6, P.wattle, { at: [5.4 + i * 0.5, 0.24, BANK - 0.9 - (i % 2) * 0.7] });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.box(0.8, 0.6, 0.6, P.wattle, { at: [5.4 + i * 0.5, 0.24, BANK - 0.9 - (i % 2) * 0.7] });
+    });
 
     b.collider(W + 0.4, D + 0.4, { at: [mx, 0, mz] });
     b.collider(ww + 2, wd + 1, { at: [wx + 0.5, 0, wkz + 0.3] });

@@ -37,51 +37,55 @@ function steelWin(b: Builder, w: number, h: number, at: Vec3, facing: Face, bars
 
 /** A power loom of the 1920s with its own electric motor on a bracket at the side. Faces +Z. */
 function loom(b: Builder, at: Vec3): void {
-  b.group({ at }, () => {
-    b.box(1.6, 1.1, 1.3, P.castIron);
-    b.log(0.16, 1.7, P.oak, { at: [0, 0.75, -0.55], segs: 6 }); // the warp beam
-    b.box(1.7, 0.22, 0.22, P.craie, { at: [0, 0.85, 0.55] }); // the cloth
-    b.box(0.3, 0.3, 0.4, P.castIron, { at: [0.95, 0, 0.2] }); // the motor's bracket
-    b.log(0.2, 0.45, P.doorGreen, { at: [0.95, 0.3, 0.2], axis: 'z', segs: 8 }); // the motor
-    b.box(0.05, H - 1.6, 0.05, STEEL, { at: [0.95, 0.7, 0.2], jitter: false }); // its cable down from the roof
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.box(1.6, 1.1, 1.3, P.castIron);
+      b.log(0.16, 1.7, P.oak, { at: [0, 0.75, -0.55], segs: 6 }); // the warp beam
+      b.box(1.7, 0.22, 0.22, P.craie, { at: [0, 0.85, 0.55] }); // the cloth
+      b.box(0.3, 0.3, 0.4, P.castIron, { at: [0.95, 0, 0.2] }); // the motor's bracket
+      b.log(0.2, 0.45, P.doorGreen, { at: [0.95, 0.3, 0.2], axis: 'z', segs: 8 }); // the motor
+      b.box(0.05, H - 1.6, 0.05, STEEL, { at: [0.95, 0.7, 0.2], jitter: false }); // its cable down from the roof
+    });
   });
 }
 
 /** A lorry of the 1920s: a bonnet, a cab with a roof, a platform carrying bales. Nose toward local +Z. */
 function lorry(b: Builder, at: Vec3, rotY: number, body: number): void {
-  b.group({ at, rotY }, () => {
-    const tyre = 0x1d1d1f;
-    const bale = 0xc9b48a;
-    b.box(1.0, 0.25, 6.0, P.castIron, { at: [0, 0.55, -0.2] }); // the chassis
-    b.box(1.0, 0.75, 1.3, body, { at: [0, 0.8, 2.25] }); // the bonnet
-    b.box(1.05, 0.85, 0.12, P.castIron, { at: [0, 0.72, 2.95] }); // the radiator
-    b.sym((s) => b.sphere(0.12, P.aluminium, { at: [s * 0.4, 1.35, 3.0], segs: 6, glow: false }));
-    b.sym((s) => b.box(0.4, 0.08, 1.3, P.castIron, { at: [s * 0.78, 0.98, 2.25] })); // the wings
-    // the cab: closed to the waist, open sides under a roof
-    b.box(1.8, 0.95, 1.2, body, { at: [0, 0.8, 1.0] });
-    b.box(1.8, 0.75, 0.08, body, { at: [0, 1.75, 0.44] });
-    b.sym((s) => b.box(0.08, 0.75, 0.08, body, { at: [s * 0.86, 1.75, 1.56] }));
-    b.panel(1.5, 0.6, P.windowDark, { at: [0, 1.8, 1.58], facing: '+z', glow: false, depth: 0.03 });
-    b.box(1.95, 0.08, 1.45, tint(body, -0.15), { at: [0, 2.5, 1.0] });
-    // the platform, its low sides, and bales of wool in sacking
-    b.box(2.0, 0.12, 3.7, P.oak, { at: [0, 0.8, -1.55] });
-    b.sym((s) => b.box(0.06, 0.4, 3.7, P.oakDark, { at: [s * 0.97, 0.92, -1.55] }));
-    b.box(2.0, 0.4, 0.06, P.oakDark, { at: [0, 0.92, -3.37] });
-    for (const [x, z, y] of [
-      [-0.45, -0.5, 0],
-      [0.45, -0.5, 0],
-      [-0.45, -1.6, 0],
-      [0.45, -1.6, 0],
-      [-0.45, -2.7, 0],
-      [0.45, -2.7, 0],
-      [0, -1.05, 0.78],
-      [0, -2.2, 0.78],
-    ] as const) {
-      b.box(0.85, 0.76, 1.0, tint(bale, (x + z) * 0.01), { at: [x, 0.92 + y, z] });
-    }
-    // wheels on solid rubber tyres, twinned at the back
-    b.sym((s) => b.log(0.45, 0.2, tyre, { at: [s * 0.8, 0, 2.25], segs: 10 }));
-    b.sym((s) => b.log(0.5, 0.42, tyre, { at: [s * 0.78, 0, -2.0], segs: 10 }));
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const tyre = 0x1d1d1f;
+      const bale = 0xc9b48a;
+      b.box(1.0, 0.25, 6.0, P.castIron, { at: [0, 0.55, -0.2] }); // the chassis
+      b.box(1.0, 0.75, 1.3, body, { at: [0, 0.8, 2.25] }); // the bonnet
+      b.box(1.05, 0.85, 0.12, P.castIron, { at: [0, 0.72, 2.95] }); // the radiator
+      b.sym((s) => b.sphere(0.12, P.aluminium, { at: [s * 0.4, 1.35, 3.0], segs: 6, glow: false }));
+      b.sym((s) => b.box(0.4, 0.08, 1.3, P.castIron, { at: [s * 0.78, 0.98, 2.25] })); // the wings
+      // the cab: closed to the waist, open sides under a roof
+      b.box(1.8, 0.95, 1.2, body, { at: [0, 0.8, 1.0] });
+      b.box(1.8, 0.75, 0.08, body, { at: [0, 1.75, 0.44] });
+      b.sym((s) => b.box(0.08, 0.75, 0.08, body, { at: [s * 0.86, 1.75, 1.56] }));
+      b.panel(1.5, 0.6, P.windowDark, { at: [0, 1.8, 1.58], facing: '+z', glow: false, depth: 0.03 });
+      b.box(1.95, 0.08, 1.45, tint(body, -0.15), { at: [0, 2.5, 1.0] });
+      // the platform, its low sides, and bales of wool in sacking
+      b.box(2.0, 0.12, 3.7, P.oak, { at: [0, 0.8, -1.55] });
+      b.sym((s) => b.box(0.06, 0.4, 3.7, P.oakDark, { at: [s * 0.97, 0.92, -1.55] }));
+      b.box(2.0, 0.4, 0.06, P.oakDark, { at: [0, 0.92, -3.37] });
+      for (const [x, z, y] of [
+        [-0.45, -0.5, 0],
+        [0.45, -0.5, 0],
+        [-0.45, -1.6, 0],
+        [0.45, -1.6, 0],
+        [-0.45, -2.7, 0],
+        [0.45, -2.7, 0],
+        [0, -1.05, 0.78],
+        [0, -2.2, 0.78],
+      ] as const) {
+        b.box(0.85, 0.76, 1.0, tint(bale, (x + z) * 0.01), { at: [x, 0.92 + y, z] });
+      }
+      // wheels on solid rubber tyres, twinned at the back
+      b.sym((s) => b.log(0.45, 0.2, tyre, { at: [s * 0.8, 0, 2.25], segs: 10 }));
+      b.sym((s) => b.log(0.5, 0.42, tyre, { at: [s * 0.78, 0, -2.0], segs: 10 }));
+    });
   });
 }
 
@@ -302,7 +306,7 @@ export const tissageReconstruit: BuildingDef = {
     b.collider(0.6, 20.3, { at: [19.8, 0, 2.75] });
     // a strip of lawn and clipped shrubs behind the street wall
     b.box(8.6, 0.07, 3.2, P.grass, { at: [15.1, 0, 11.0], jitter: false });
-    for (const x of [12.4, 15.2, 18.0]) b.blob(0.7, P.hedge, { at: [x, 0.5, 11.2], stretch: [1.3, 0.8, 1.0] });
+    b.lasting(() => { for (const x of [12.4, 15.2, 18.0]) b.blob(0.7, P.hedge, { at: [x, 0.5, 11.2], stretch: [1.3, 0.8, 1.0] }); });
 
     // ---- the boiler house: low, flat-roofed, a short steel stack for heating and steam
     const bx = 5.8;
@@ -389,10 +393,12 @@ export const tissageReconstruit: BuildingDef = {
 
     // ---- a lorry at the store door, bales stacked by it
     lorry(b, [13.6, 0.06, -0.9], 0, b.pick([P.doorBlue, P.doorGreen, 0x5a4636]));
-    for (const [x, z, y] of [
-      [10.8, -4.9, 0],
-      [11.8, -4.9, 0],
-      [11.3, -4.9, 0.76],
-    ] as const) b.box(0.85, 0.76, 1.0, 0xc9b48a, { at: [x, 0.06 + y, z] });
+    b.loose(() => {
+      for (const [x, z, y] of [
+        [10.8, -4.9, 0],
+        [11.8, -4.9, 0],
+        [11.3, -4.9, 0.76],
+      ] as const) b.box(0.85, 0.76, 1.0, 0xc9b48a, { at: [x, 0.06 + y, z] });
+    });
   },
 };

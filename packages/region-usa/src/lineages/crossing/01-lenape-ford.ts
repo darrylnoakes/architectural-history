@@ -3,29 +3,31 @@ import { BANK, BED, WATER, side, prism, reeds } from './shared';
 
 /** A dugout canoe burned and scraped out of one tulip-poplar trunk, lying along its local Z. */
 export function dugout(b: Builder, at: [number, number, number], rotY: number, len = 5.6): void {
-  const w = 0.36;
-  const L = len / 2;
-  const plan = (k: number): [number, number][] => [
-    [0.1 * k, -L * k],
-    [w * 0.8 * k, -L * 0.82 * k],
-    [w * k, -L * 0.45 * k],
-    [w * k, L * 0.45 * k],
-    [w * 0.8 * k, L * 0.82 * k],
-    [0.1 * k, L * k],
-    [-0.1 * k, L * k],
-    [-w * 0.8 * k, L * 0.82 * k],
-    [-w * k, L * 0.45 * k],
-    [-w * k, -L * 0.45 * k],
-    [-w * 0.8 * k, -L * 0.82 * k],
-    [-0.1 * k, -L * k],
-  ];
-  b.group({ at, rotY }, () => {
-    prism(b, plan(1), 0, 0.42, mix(P.oak, P.bark, 0.4));
-    // the charred and scraped hollow
-    prism(b, plan(0.8), 0.4, 0.03, tint(P.oakDark, -0.1));
-    // a paddle lying in it
-    b.beam([0.08, 0.46, -1.2], [-0.04, 0.48, 0.5], 0.06, 0.03, P.oak);
-    b.box(0.14, 0.03, 0.45, P.oak, { at: [0.1, 0.45, -1.4] });
+  return b.loose(() => {
+    const w = 0.36;
+    const L = len / 2;
+    const plan = (k: number): [number, number][] => [
+      [0.1 * k, -L * k],
+      [w * 0.8 * k, -L * 0.82 * k],
+      [w * k, -L * 0.45 * k],
+      [w * k, L * 0.45 * k],
+      [w * 0.8 * k, L * 0.82 * k],
+      [0.1 * k, L * k],
+      [-0.1 * k, L * k],
+      [-w * 0.8 * k, L * 0.82 * k],
+      [-w * k, L * 0.45 * k],
+      [-w * k, -L * 0.45 * k],
+      [-w * 0.8 * k, -L * 0.82 * k],
+      [-0.1 * k, -L * k],
+    ];
+    b.group({ at, rotY }, () => {
+      prism(b, plan(1), 0, 0.42, mix(P.oak, P.bark, 0.4));
+      // the charred and scraped hollow
+      prism(b, plan(0.8), 0.4, 0.03, tint(P.oakDark, -0.1));
+      // a paddle lying in it
+      b.beam([0.08, 0.46, -1.2], [-0.04, 0.48, 0.5], 0.06, 0.03, P.oak);
+      b.box(0.14, 0.03, 0.45, P.oak, { at: [0.1, 0.45, -1.4] });
+    });
   });
 }
 
@@ -96,19 +98,27 @@ export const lenapeFord: BuildingDef = {
 
     // a woman crossing on the stones with a basket, a man wading with a bundle
     b.figure({ at: [fx + 1.9, WATER + 0.22, -6.3], color: mix(P.barkSheet, P.rushMat, 0.4) });
-    b.cyl(0.22, 0.25, P.rushMat, { at: [fx + 1.9, WATER + 1.9, -6.3], rTop: 0.27, segs: 7 });
+    b.loose(() => {
+      b.cyl(0.22, 0.25, P.rushMat, { at: [fx + 1.9, WATER + 1.9, -6.3], rTop: 0.27, segs: 7 });
+    });
     b.figure({ at: [fx - 0.4, WATER - 0.4, 2.4], color: mix(P.oak, P.barkOld, 0.5) });
-    b.box(0.5, 0.35, 0.4, P.barkOld, { at: [fx - 0.4, WATER + 1.3, 2.25] });
+    b.loose(() => {
+      b.box(0.5, 0.35, 0.4, P.barkOld, { at: [fx - 0.4, WATER + 1.3, 2.25] });
+    });
 
     // dugouts drawn up on the south bank, one afloat downstream with a fisherman
     dugout(b, [4.6, 0.02, BANK + 2.0], Math.PI / 2 - 0.15);
     dugout(b, [5.4, 0.02, BANK + 3.3], Math.PI / 2 + 0.1, 5.0);
     dugout(b, [5.6, WATER - 0.22, -4.0], 0.3);
     b.figure({ at: [5.65, WATER + 0.15, -2.4], color: mix(P.barkSheet, P.oak, 0.3) });
-    b.beam([5.2, WATER + 1.0, -2.2], [6.4, WATER - 0.1, -1.4], 0.05, 0.05, P.oak);
+    b.loose(() => {
+      b.beam([5.2, WATER + 1.0, -2.2], [6.4, WATER - 0.1, -1.4], 0.05, 0.05, P.oak);
+    });
     // a fishing net drying on two poles on the north bank
-    b.sym((k) => b.cyl(0.05, 1.8, P.oakDark, { at: [-5.6 + k * 1.2, 0, -BANK - 2.6], segs: 5 }));
-    b.box(2.3, 1.1, 0.03, mix(P.rushMat, P.earth, 0.3), { at: [-5.6, 0.6, -BANK - 2.6] });
+    b.loose(() => {
+      b.sym((k) => b.cyl(0.05, 1.8, P.oakDark, { at: [-5.6 + k * 1.2, 0, -BANK - 2.6], segs: 5 }));
+      b.box(2.3, 1.1, 0.03, mix(P.rushMat, P.earth, 0.3), { at: [-5.6, 0.6, -BANK - 2.6] });
+    });
 
     // sycamores and river birches on the banks
     b.tree(7.5, { kind: 'round', at: [-5.2, 0, 16.4], color: mix(P.leaf, P.olive, 0.3) });

@@ -249,11 +249,13 @@ export const romanBaths: BuildingDef = {
     b.panel(1.3, 1.5, P.black, { at: [C.x, 0, back - 2.2], facing: '-z', shape: 'round' });
     b.panel(1.8, 1.8, P.brickDark, { at: [C.x, 0, back - 2.22], facing: '-z', shape: 'round' });
     b.cyl(0.35, 2.6, tile, { at: [C.x + 2.2, 3.2, pz], segs: 6 });
-    for (let i = 0; i < 4; i++) {
-      for (let j = 0; j < 3 - (i % 2); j++) {
-        b.log(0.15, 1.6, P.bark, { at: [C.x - 4.0 + j * 0.34 + (i % 2) * 0.17, i * 0.27, back - 1.2], axis: 'z', segs: 5 });
+    b.loose(() => {
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 3 - (i % 2); j++) {
+          b.log(0.15, 1.6, P.bark, { at: [C.x - 4.0 + j * 0.34 + (i % 2) * 0.17, i * 0.27, back - 1.2], axis: 'z', segs: 5 });
+        }
       }
-    }
+    });
 
     // ---------------------------------------------------------------- palaestra
     const Y = BATHS.yard;

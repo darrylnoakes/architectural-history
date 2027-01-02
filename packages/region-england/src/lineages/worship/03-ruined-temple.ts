@@ -59,8 +59,8 @@ export const ruinedTemple: BuildingDef = {
 
     // early graves outside the east end, aligned east-west; two marked with a stone
     graveMounds(b, [[3.2, -13.5], [5.0, -13.6], [6.8, -14.0], [3.6, -17.0], [5.6, -17.2], [7.6, -16.8]], tint(P.grass, -0.1));
-    b.box(0.5, 0.6, 0.15, stone, { at: [3.2, 0, -12.6] });
-    b.box(0.45, 0.5, 0.15, stone, { at: [5.6, 0, -16.3] });
+    b.lasting(() => b.box(0.5, 0.6, 0.15, stone, { at: [3.2, 0, -12.6] }));
+    b.lasting(() => b.box(0.45, 0.5, 0.15, stone, { at: [5.6, 0, -16.3] }));
 
     // saplings, brambles and an ash tree growing in the ruin
     b.tree(6, { at: [-5.4, 0.6, TZ + 5.6], kind: 'round' });

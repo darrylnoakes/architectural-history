@@ -129,13 +129,17 @@ export const rebuiltChurch: BuildingDef = {
       cross(b, 1.3, P.gold, [0, FL + 3.8, z]);
       altar(b, 0, ZA - 0.6, 1.6);
       // a chandelier of oil lamps, and stalls along the wall
-      b.lathe([[1.1, 0], [1.2, 0.12], [1.1, 0.24]], P.gold, { at: [0, 5, -9.9], segs: 10, ...Q });
-      b.lathe([[0.95, 0.1], [0.95, 0.3]], P.windowLit, { at: [0, 5, -9.9], segs: 8, ...Q });
-      b.box(0.04, 6.4, 0.04, P.iron, { at: [0, 5.2, -9.9], ...Q });
+      b.loose(() => {
+        b.lathe([[1.1, 0], [1.2, 0.12], [1.1, 0.24]], P.gold, { at: [0, 5, -9.9], segs: 10, ...Q });
+        b.lathe([[0.95, 0.1], [0.95, 0.3]], P.windowLit, { at: [0, 5, -9.9], segs: 8, ...Q });
+        b.box(0.04, 6.4, 0.04, P.iron, { at: [0, 5.2, -9.9], ...Q });
+      });
       lamp(b, [-2.6, 3.2, -18.4], 7);
       lamp(b, [2.6, 3.2, -18.4], 7);
-      for (const z of [-9.6, -8.3, -7]) b.box(0.6, 1.1, 1.1, P.cedarBeam, { at: [XI - 0.35, FL, z], ...Q });
-      for (const z of [-8.4, -6.8]) for (const x of [-2.4, 2.2]) b.box(3, 0.5, 0.45, P.cedarBeam, { at: [x, FL, z], ...Q });
+      b.loose(() => {
+        for (const z of [-9.6, -8.3, -7]) b.box(0.6, 1.1, 1.1, P.cedarBeam, { at: [XI - 0.35, FL, z], ...Q });
+        for (const z of [-8.4, -6.8]) for (const x of [-2.4, 2.2]) b.box(3, 0.5, 0.45, P.cedarBeam, { at: [x, FL, z], ...Q });
+      });
       b.light([0, 5, -10], 6, 0xffcf90);
     }
     // ---- the forecourt with its wall, gate and priest's rooms

@@ -23,7 +23,7 @@ function buildTaxiRank(b: Builder): void {
   roundBus(b, [6.6, 0.06, -9.4], Math.PI / 2, P.doorRed, P.cream);
   // bundles waiting on the canopy's kerb
   bales(b, [[-7, 0.24, -1.2], [-6.2, 0.24, -2], [2.4, 0.24, -1.6], [7.4, 0.24, -1.4]], P.linenSail, 0.8, 0.5, 0.6);
-  boxes(b, [[-8.0, 0.24, -1.6, 0.7, 0.45, 0.4], [3.4, 0.24, -1.5, 0.75, 0.5, 0.4]], P.doorRed);
+  b.loose(() => boxes(b, [[-8.0, 0.24, -1.6, 0.7, 0.45, 0.4], [3.4, 0.24, -1.5, 0.75, 0.5, 0.4]], P.doorRed));
 
   // ---- the tea stall under a reed roof
   b.group({ at: [17, 0, -10.6], rotY: -Math.PI / 2 }, () => {
@@ -32,7 +32,7 @@ function buildTaxiRank(b: Builder): void {
     wallRects(b, [[-0.8, 1.05, 2.6, 1.15]], P.windowDark, [0, 0.06, -0.1], '+z', 0.03);
     wallRects(b, [[1.75, 0, 0.9, 2.0]], P.hajjBlue, [0, 0.06, -0.1], '+z', 0.03);
     boxes(b, [[-0.8, 1.02, 0.12, 2.9, 0.08, 0.5]], P.oak, { under: true });
-    turned(b, [[0.16, 0], [0.18, 0.28], [0.08, 0.4], [0, 0.42]], 7, [[-1.5, 1.1, 0.12], [-1.0, 1.1, 0.12]], P.aluminium);
+    b.loose(() => turned(b, [[0.16, 0], [0.18, 0.28], [0.08, 0.4], [0, 0.42]], 7, [[-1.5, 1.1, 0.12], [-1.0, 1.1, 0.12]], P.aluminium));
   });
   shade(b, 7, 4, 2.9, P.reedMat, { at: [13.6, 0, -10.6], rotY: -Math.PI / 2, poles: 3, drop: 0.25 });
   tables(b, [[13.4, -12.6], [13.2, -10.2], [13.4, -8.0]], P.bronze);
@@ -44,7 +44,7 @@ function buildTaxiRank(b: Builder): void {
   b.box(0.8, 0.32, 0.6, P.white, { at: [14.2, 2.01, 6.4], glow: true, ...Q });
   for (const f of ['+z', '-z'] as const) wallRects(b, [[0, 1.5, 0.5, 0.36]], P.white, [14.2, 0, f === '+z' ? 6.675 : 6.125], f, 0.02);
   bars(b, [[[14.6, 1.3, 6.4], [14.85, 0.6, 6.5]], [[14.85, 0.6, 6.5], [14.65, 1.6, 6.6]]], 0.03, P.black);
-  turned(b, [[0.29, 0], [0.29, 0.85], [0, 0.85]], 8, [[16.1, 0.26, 6.1], [16.7, 0.26, 6.6]], P.steelRoofBlue);
+  b.loose(() => turned(b, [[0.29, 0], [0.29, 0.85], [0, 0.85]], 8, [[16.1, 0.26, 6.1], [16.7, 0.26, 6.6]], P.steelRoofBlue));
   b.box(2.6, 2.5, 2.6, P.stuccoIvory, { at: [19, 0.06, 6.4], ...Q });
   b.box(3.2, 0.16, 3.2, P.concrete, { at: [19, 2.56, 6.4], ...Q });
   wallRects(b, [[0, 1.05, 1.3, 1]], P.windowDark, [17.7, 0.06, 6.4], '-x', 0.03);

@@ -178,9 +178,11 @@ export const beauxArtsMansion: BuildingDef = {
     b.box(0.12, 0.4, cd, iron, { at: [ccx, ch + cw * 0.375 - 0.05, czc] });
     // palms inside
     for (const [x, z] of [[ccx - 0.8, czc - 1.6], [ccx + 0.6, czc + 1.4]]) {
-      b.cyl(0.35, 0.5, P.terracotta, { at: [x, 0.7, z], segs: 7 });
-      b.cyl(0.06, 1.6, P.bark, { at: [x, 1.2, z], segs: 5 });
-      b.blob(0.8, P.leafDark, { at: [x, 2.9, z], stretch: [1.2, 0.5, 1.2], detail: 0 });
+      b.lasting(() => {
+        b.cyl(0.35, 0.5, P.terracotta, { at: [x, 0.7, z], segs: 7 });
+        b.cyl(0.06, 1.6, P.bark, { at: [x, 1.2, z], segs: 5 });
+        b.blob(0.8, P.leafDark, { at: [x, 2.9, z], stretch: [1.2, 0.5, 1.2], detail: 0 });
+      });
     }
 
     // ---- the carriage house behind, at the end of the drive

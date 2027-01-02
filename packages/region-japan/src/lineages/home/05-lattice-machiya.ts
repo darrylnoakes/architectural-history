@@ -71,7 +71,7 @@ export const latticeMachiya: BuildingDef = {
       bench(b, rx, FRONT + 0.02, rw, P.hinokiAged);
       const dx = X(W - LW / 2);
       doorway(b, dx, FRONT, LW - 0.3, 2.0, wood, { side: s });
-      b.noren(LW - 0.32, 0.72, [P.norenIndigo, P.norenBrown, P.norenIndigo][L.style], { at: [dx, 1.28, FRONT + 0.04], facing: '+z', crest: (['bars', 'ring', 'diamond'] as const)[L.style] });
+      b.loose(() => b.noren(LW - 0.32, 0.72, [P.norenIndigo, P.norenBrown, P.norenIndigo][L.style], { at: [dx, 1.28, FRONT + 0.04], facing: '+z', crest: (['bars', 'ring', 'diamond'] as const)[L.style] }));
     }
     // ---- the roofs: boards and stones, or tiles
     const c = room - 1.2;
@@ -106,8 +106,10 @@ export const latticeMachiya: BuildingDef = {
         const xa = x0 + ((x1 - x0) * i) / n, xb = x0 + ((x1 - x0) * (i + 1)) / n;
         A[i % 2].quad([xa, 2.75, zf], [xb, 2.75, zf], [xb, 2.42, zf + 0.38], [xa, 2.42, zf + 0.38]).quad([xa, 2.42, zf + 0.38], [xb, 2.42, zf + 0.38], [xb, 2.27, zf + 0.38], [xa, 2.27, zf + 0.38]);
       }
-      A[0].put(b, [P.cladGreen, P.cladRed, P.totanBlue][L.style]);
-      A[1].put(b, P.white);
+      b.loose(() => {
+        A[0].put(b, [P.cladGreen, P.cladRed, P.totanBlue][L.style]);
+        A[1].put(b, P.white);
+      });
       // tiled foot, wide shop window, sliding aluminium doors
       plate(b, X(0.12), X(room - 0.08), 0, 0.55, FRONT + 0.02, P.tileWhite, 0.1);
       b.window(room - 0.3, 1.42, { at: [X(room / 2), 0.57, FRONT], facing: '+z', frame: P.aluminium, border: 0.05, bars: [2, 1] });
@@ -115,10 +117,12 @@ export const latticeMachiya: BuildingDef = {
       b.box(W * 0.6, 0.06, 0.1, P.windowLit, { at: [xc, 2.38, FRONT + 0.4], jitter: false });
       b.light([xc, 0, FRONT + 1.0], 3.2, 0xf4ecd8);
       // crates set out under the awning
-      for (let i = 0; i < 3; i++) {
-        b.box(0.62, 0.5, 0.42, P.hinoki, { at: [X(0.6 + i * 0.75), 0, FRONT + 0.42], jitter: false });
-        b.box(0.54, 0.07, 0.34, [P.leaf, P.brickOrange, P.cladRed][(i + L.style) % 3], { at: [X(0.6 + i * 0.75), 0.48, FRONT + 0.42], jitter: false });
-      }
+      b.loose(() => {
+        for (let i = 0; i < 3; i++) {
+          b.box(0.62, 0.5, 0.42, P.hinoki, { at: [X(0.6 + i * 0.75), 0, FRONT + 0.42], jitter: false });
+          b.box(0.54, 0.07, 0.34, [P.leaf, P.brickOrange, P.cladRed][(i + L.style) % 3], { at: [X(0.6 + i * 0.75), 0.48, FRONT + 0.42], jitter: false });
+        }
+      });
     }
 
     // ---- the slip, the yard, a storehouse or a store shed, the garden and its fence

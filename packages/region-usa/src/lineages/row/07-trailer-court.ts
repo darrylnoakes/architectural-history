@@ -55,16 +55,20 @@ function mobileHome(b: Builder, x: number, side: 1 | -1, o: { colour: number; sk
     const zb = az - aL / 2 + (aL * (k + 1)) / n;
     quad(k % 2 ? stripes : plain, [ax0, y0, za], [ax0, y0, zb], [ax1, y1, zb], [ax1, y1, za]);
   }
-  soup(b, stripes, o.awning);
-  soup(b, plain, P.white);
-  boxes(b, [[ax1, y1 - 0.18, az, 0.04, 0.18, aL]], o.awning);
-  boxes(b, [[ax1 - side * 0.05, 0, az - aL / 2 + 0.1, 0.06, y1, 0.06], [ax1 - side * 0.05, 0, az + aL / 2 - 0.1, 0.06, y1, 0.06]], P.aluminium);
+  b.loose(() => {
+    soup(b, stripes, o.awning);
+    soup(b, plain, P.white);
+    boxes(b, [[ax1, y1 - 0.18, az, 0.04, 0.18, aL]], o.awning);
+    boxes(b, [[ax1 - side * 0.05, 0, az - aL / 2 + 0.1, 0.06, y1, 0.06], [ax1 - side * 0.05, 0, az + aL / 2 - 0.1, 0.06, y1, 0.06]], P.aluminium);
+  });
   patch(b, aw, aL, P.concrete, [x + side * (TW / 2 + aw / 2), az], 0.06);
   // the hitch: an A-frame tongue on a jack, two bottles of bottled gas on it
   b.beam([x - 0.9, LIFT * 0.6, Z1], [x, LIFT * 0.6, Z1 + 1.3], 0.1, 0.12, P.iron);
   b.beam([x + 0.9, LIFT * 0.6, Z1], [x, LIFT * 0.6, Z1 + 1.3], 0.1, 0.12, P.iron);
   b.cyl(0.05, LIFT * 0.6, P.iron, { at: [x, 0, Z1 + 1.2], segs: 5 });
-  for (const s of [-1, 1]) b.cyl(0.18, 1.0, P.white, { at: [x + s * 0.3, LIFT * 0.6, Z1 + 0.45], segs: 8 });
+  b.loose(() => {
+    for (const s of [-1, 1]) b.cyl(0.18, 1.0, P.white, { at: [x + s * 0.3, LIFT * 0.6, Z1 + 0.45], segs: 8 });
+  });
   // a vent stack and, on some, a television aerial on a mast
   b.cyl(0.07, 0.5, P.aluminium, { at: [x - side * 0.6, top + 0.15, Z0 + 3.0], segs: 6 });
   if (o.antenna) {
@@ -124,13 +128,17 @@ export const trailerCourt: BuildingDef = {
     b.extrude([[-0.5, 0], [0.3, 0], [0.3, -0.2], [0.75, 0.15], [0.3, 0.5], [0.3, 0.3], [-0.5, 0.3]], 0.1, P.cladYellow, { at: [sx, 3.0, 7.2] });
     // life on the lots: a picnic table, lawn chairs, a washing line, a parked car
     const tx = four ? 0 : -4.3;
-    boxes(b, [[tx, 0.7, -4.6, 0.8, 0.06, 1.8], [tx - 0.6, 0.42, -4.6, 0.3, 0.05, 1.8], [tx + 0.6, 0.42, -4.6, 0.3, 0.05, 1.8]], P.oak);
-    boxes(b, [[tx, 0, -3.9, 1.4, 0.7, 0.08], [tx, 0, -5.3, 1.4, 0.7, 0.08]], P.oakDark);
-    for (const [cx, cz] of [[xs[2] + 2.8, -0.6], [xs[0] + 3.2, 0.4]] as const) {
-      b.box(0.55, 0.06, 0.55, P.cladGreen, { at: [cx, 0.4, cz] });
-      b.box(0.55, 0.6, 0.06, P.cladGreen, { at: [cx, 0.45, cz - 0.28] });
-      boxes(b, [[cx - 0.25, 0, cz, 0.03, 0.42, 0.5], [cx + 0.25, 0, cz, 0.03, 0.42, 0.5]], P.aluminium);
-    }
+    b.loose(() => {
+      boxes(b, [[tx, 0.7, -4.6, 0.8, 0.06, 1.8], [tx - 0.6, 0.42, -4.6, 0.3, 0.05, 1.8], [tx + 0.6, 0.42, -4.6, 0.3, 0.05, 1.8]], P.oak);
+      boxes(b, [[tx, 0, -3.9, 1.4, 0.7, 0.08], [tx, 0, -5.3, 1.4, 0.7, 0.08]], P.oakDark);
+    });
+    b.loose(() => {
+      for (const [cx, cz] of [[xs[2] + 2.8, -0.6], [xs[0] + 3.2, 0.4]] as const) {
+        b.box(0.55, 0.06, 0.55, P.cladGreen, { at: [cx, 0.4, cz] });
+        b.box(0.55, 0.6, 0.06, P.cladGreen, { at: [cx, 0.45, cz - 0.28] });
+        boxes(b, [[cx - 0.25, 0, cz, 0.03, 0.42, 0.5], [cx + 0.25, 0, cz, 0.03, 0.42, 0.5]], P.aluminium);
+      }
+    });
     clothesPost(b, xs[0] + 1.9, -6.8, P.aluminium, 1.9);
     clothesPost(b, xs[0] + 1.9, -3.4, P.aluminium, 1.9);
     washing(b, [xs[0] + 1.9, 1.85, -6.8], [xs[0] + 1.9, 1.85, -3.4], 4);

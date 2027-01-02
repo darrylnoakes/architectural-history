@@ -35,7 +35,9 @@ export const canalFarm: BuildingDef = {
     mudYard(b, m, h);
     mudHouse(b, m, h);
     byre(b, m, h, hero ? 1 : 1 + Math.floor(trait(b, 'buff') * 2));
-    m.flat([[MH.x0 + 1, MH.x0 + 3.4, 2.2, 4.2]], h.h1 + 0.21, 0xb4432f); // chillies drying
+    b.loose(() => {
+      m.flat([[MH.x0 + 1, MH.x0 + 3.4, 2.2, 4.2]], h.h1 + 0.21, 0xb4432f); // chillies drying
+    });
     hearth(b, m, -1.6, 9.3, h.mud);
     pot(b, m.p(-0.5, 0.05, 8.4), 0.28, P.terracotta);
     nicheLamp(b, m.p((MH.x0 + h.cut) / 2 - 0.2, 1.3, MH.mid - 0.05), '+z');
@@ -116,7 +118,7 @@ export const canalFarm: BuildingDef = {
       cow(b, m.p(cx + 2.0, 0.05, cz - 1.6), m.r(0.45), { color: 0xddd6c8 });
       b.lathe([[1.0, 0], [0.95, 0.4], [0.75, 0.42]], tint(h.mud, -0.08), { at: m.p(cx - 3.8, 0.05, cz + 1.2), segs: 9, ...Q });
       b.lathe([[0.85, 0.12], [0.6, 0], [0, 0]], 0x4b3222, { at: m.p(cx - 3.8, 0.38, cz + 1.2), segs: 9, ...Q });
-      b.light(m.p(cx - 3.8, 0, cz + 1.2), 2.4, 0xff8a3c);
+      b.loose(() => b.light(m.p(cx - 3.8, 0, cz + 1.2), 2.4, 0xff8a3c));
     }
   },
 };

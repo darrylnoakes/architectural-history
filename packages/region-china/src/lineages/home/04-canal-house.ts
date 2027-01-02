@@ -65,7 +65,7 @@ export const canalHouse: BuildingDef = {
           b.panel(bw, G - 0.6, 0x241d18, { at: [cx, 0.3, FZ - 0.08], facing: '+z', depth: 0.02, glow: false });
           b.box(bw - 0.6, 1.0, 0.5, wood, { at: [cx, 0.3, FZ - 0.4] });
           b.box(bw - 0.5, 0.06, 0.6, tint(wood, 0.08), { at: [cx, 1.3, FZ - 0.4], jitter: false });
-          boards(b, 0.9, G - 0.6, [x1 - 0.5, 0.3, FZ - 0.02], '+z', wood, 0.3);
+          b.loose(() => { boards(b, 0.9, G - 0.6, [x1 - 0.5, 0.3, FZ - 0.02], '+z', wood, 0.3); });
           for (let k = 0; k < 3; k++) jar(b, [cx - 1.2 + k * 0.6, 1.36, FZ - 0.45], 0.16, k % 2 ? P.terracotta : tint(P.greyBrick, -0.1));
         } else {
           boards(b, bw, G - 0.6, [cx, 0.3, FZ - 0.02], '+z', wood, 0.3);
@@ -91,14 +91,16 @@ export const canalHouse: BuildingDef = {
     // ---- the awning of bamboo matting over the shop, on two poles
     const ax = (fx[shop[0]] + fx[shop[0] + 1]) / 2;
     const aw = 4.6;
-    b.beam([ax - aw / 2, G - 0.3, FZ + 0.1], [ax - aw / 2, G - 0.9, FZ + 2.0], 0.02, 0.02, P.bamboo);
-    b.group({ at: [ax, G - 0.6, FZ + 1.05], rot: [0.32, 0, 0] }, () => b.box(aw, 0.04, 2.0, tint(P.reed, -0.1)));
-    b.sym((k) => b.cyl(0.05, G - 0.9, P.bamboo, { at: [ax + k * (aw / 2 - 0.15), 0, FZ + 1.95], segs: 5 }));
+    b.loose(() => { b.beam([ax - aw / 2, G - 0.3, FZ + 0.1], [ax - aw / 2, G - 0.9, FZ + 2.0], 0.02, 0.02, P.bamboo); });
+    b.loose(() => { b.group({ at: [ax, G - 0.6, FZ + 1.05], rot: [0.32, 0, 0] }, () => b.box(aw, 0.04, 2.0, tint(P.reed, -0.1))); });
+    b.loose(() => { b.sym((k) => b.cyl(0.05, G - 0.9, P.bamboo, { at: [ax + k * (aw / 2 - 0.15), 0, FZ + 1.95], segs: 5 })); });
     // a hanging signboard on a post by the shop: a dark board with a few gilded strokes
     const sx = ax + aw / 2 + 0.4;
-    b.box(0.1, 3.6, 0.1, dark, { at: [sx, 0, FZ + 0.6] });
-    b.box(0.5, 1.5, 0.06, P.lacquerBlack, { at: [sx, 1.6, FZ + 0.68] });
-    for (const y of [2.6, 2.2, 1.85]) b.box(0.22, 0.06, 0.02, P.gold, { at: [sx + (y === 2.2 ? 0.03 : -0.02), y, FZ + 0.72], jitter: false });
+    b.loose(() => {
+      b.box(0.1, 3.6, 0.1, dark, { at: [sx, 0, FZ + 0.6] });
+      b.box(0.5, 1.5, 0.06, P.lacquerBlack, { at: [sx, 1.6, FZ + 0.68] });
+      for (const y of [2.6, 2.2, 1.85]) b.box(0.22, 0.06, 0.02, P.gold, { at: [sx + (y === 2.2 ? 0.03 : -0.02), y, FZ + 0.72], jitter: false });
+    });
 
     // ---- the skywell, paved, with blank side walls and a covered way along the lane side
     const wz0 = HF;

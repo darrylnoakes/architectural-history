@@ -56,10 +56,10 @@ function build(b: Builder) {
   for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) K.box(f, i * 1.1 - 2.6, i * 1.1 - 1.8, 0, 0.16, j * 1.3 - 2.2, j * 1.3 - 1.1);
   K.box(f, 4.2, 6.6, 0, 1.1, -2, -0.8);
   K.box(f, 4.4, 6.2, 1.1, 1.6, -1.9, -0.9);
-  K.add(b, P.mudBrickPale);
+  b.loose(() => K.add(b, P.mudBrickPale));
   b.cyl(1.9, 0.06, tint(P.nileMud, 0.03), { at: [-20.2, 0, 4.4], segs: 10 });
-  b.cone(1.1, 0.9, P.nileMud, { at: [-17.2, 0, 3.6], segs: 7 });
-  b.cone(0.8, 0.6, P.reedMat, { at: [-15.2, 0, 4.6], segs: 7 });
+  b.loose(() => b.cone(1.1, 0.9, P.nileMud, { at: [-17.2, 0, 3.6], segs: 7 }));
+  b.loose(() => b.cone(0.8, 0.6, P.reedMat, { at: [-15.2, 0, 4.6], segs: 7 }));
   donkey(b, [-11.5, 0, 6], 2.4, { panniers: true });
   donkey(b, [GX - 4, 0, 10], 0.4, { panniers: true });
   waterJars(b, [-20.6, 0, -8], Math.PI / 2, { kind: 'ballas', n: 6 });

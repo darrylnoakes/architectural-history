@@ -59,7 +59,7 @@ export const peristyleDomus: BuildingDef = {
         b.box(3.0, 0.9, 0.5, P.travertine, { at: [s * x, 0, 12.2] });
         b.box(3.2, 0.2, 0.15, P.oak, { at: [s * x, 2.8, 12.05] });
         b.panel(0.9, 0.6, P.windowDark, { at: [s * x, 3.25, 12], facing: '+z', depth: 0.04 });
-        for (let k = 0; k < 3; k++) b.lathe([[0.01, 0], [0.18, 0.1], [0.2, 0.45], [0.08, 0.6]], P.terracotta, { at: [s * x - 0.8 + k * 0.5, 0.9, 12.2], segs: 6 });
+        b.loose(() => { for (let k = 0; k < 3; k++) b.lathe([[0.01, 0], [0.18, 0.1], [0.2, 0.45], [0.08, 0.6]], P.terracotta, { at: [s * x - 0.8 + k * 0.5, 0.9, 12.2], segs: 6 }); });
       }
       // ashlar joints on the tufa front
       for (const y of [0.9, 1.8, 3.3]) b.box(10, 0.05, 0.04, tint(tufa, -0.1), { at: [s * 6, y, 12.01] });
@@ -90,7 +90,7 @@ export const peristyleDomus: BuildingDef = {
     b.box(9.6, 0.04, za1 - za0, tint(P.paving, 0.05), { at: [0, 0, zac] });
     // the cistern head and a marble table at the edge of the pool
     b.cyl(0.35, 0.8, P.marble, { at: [1.9, 0, zac - 1.6], segs: 8 });
-    b.box(1.2, 0.8, 0.5, P.marble, { at: [0, 0, za0 + 0.6] });
+    b.loose(() => { b.box(1.2, 0.8, 0.5, P.marble, { at: [0, 0, za0 + 0.6] }); });
 
     // ---- the tablinum range: open in the middle, dining rooms either side
     const zt = 0.25;
@@ -139,7 +139,7 @@ export const peristyleDomus: BuildingDef = {
     // planting: a fountain basin, shrubs and a small tree
     b.cyl(0.6, 0.4, P.marble, { at: [0, 0, -5.2], segs: 8 });
     b.cyl(0.5, 0.42, P.water, { at: [0, 0, -5.2], segs: 8, mat: 'glass' });
-    for (const [x, z] of [[-3.8, -4.2], [3.8, -6.2], [-1.8, -6.4], [2, -4.0]]) b.blob(0.5, P.hedge, { at: [x, 0.45, z], stretch: [1, 0.8, 1] });
+    b.lasting(() => { for (const [x, z] of [[-3.8, -4.2], [3.8, -6.2], [-1.8, -6.4], [2, -4.0]]) b.blob(0.5, P.hedge, { at: [x, 0.45, z], stretch: [1, 0.8, 1] }); });
     b.tree(4.5, { kind: 'olive', at: [-4.5, 0, -6.3] });
     // small high windows on the outer walls
     b.sym((s) => {

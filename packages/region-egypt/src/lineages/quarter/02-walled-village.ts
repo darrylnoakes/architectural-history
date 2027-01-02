@@ -63,7 +63,7 @@ export const walledVillage: BuildingDef = {
         m.turn([[0.42, 0], [0.4, 0.16], [0, 0.16]], 9, 0, 0.06, -5.2, P.thebanLimestone);
         m.turn([[0.17, 0.16], [0.15, 2.75], [0, 2.75]], 7, 0, 0.06, -5.2, P.reliefRed);
         m.taper(d - 1.15, d - 0.28, 0.06, 0.45, B + 0.35, A - 0.5, 0.03, P.limewashNile); // the divan
-        m.floor(-1.8, -0.6, -6.6, -4.2, 0.09, P.reedMat);
+        m.loose(() => m.floor(-1.8, -0.6, -6.6, -4.2, 0.09, P.reedMat));
         for (const [x, z] of [[-2.1, -3.9], [-1.5, -3.95]]) pot(m, x, 0.06, z, 0.25);
         m.box(-0.3, 0.3, 0.06, 0.16, -4.1, -3.7, 0x6d6257); // a hearth
       } else {
@@ -80,7 +80,9 @@ export const walledVillage: BuildingDef = {
       const r = trait(b, `r${k}`);
       if (r < 0.6 || k === 0) shade(m, 0.3, 2.6, -11.2, -9.7, 0, 2.05, tint(P.reedMat, (r - 0.5) * 0.06));
       pot(m, 0.0, 0, -10.6, 0.27, P.mudBrickPale);
-      m.box(-0.9, -0.3, 0, 0.32, -9.7, -9.35, P.silsilaSandstone); // the quern
+      m.loose(() => {
+        m.box(-0.9, -0.3, 0, 0.32, -9.7, -9.35, P.silsilaSandstone); // the quern
+      });
       // on the roofs
       if (r < 0.4) stalks(m, 0.7, hC - 0.35, -8.1, 2.4, 3, P.wheatStubble);
       else pot(m, 1.7, hC - 0.35, -7.8, 0.25);

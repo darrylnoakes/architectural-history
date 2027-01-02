@@ -3,35 +3,39 @@ import { BANK, BED, WATER, lin } from './shared';
 
 /** A dugout canoe hollowed from one log, lying along X: a pointed hull with its dark hollow showing. */
 function dugout(b: Builder, at: Vec3, L: number, rotY: number, afloat = false) {
-  const w = 0.75;
-  const plan: [number, number][] = [];
-  for (let i = 0; i <= 10; i++) {
-    const t = -1 + (i / 10) * 2;
-    plan.push([t * (L / 2), (w / 2) * Math.pow(1 - t * t, 0.35)]);
-  }
-  for (let i = 9; i >= 1; i--) plan.push([plan[i][0], -plan[i][1]]);
-  const y = afloat ? WATER - 0.22 : at[1];
-  b.group({ at: [at[0], y, at[2]], rotY }, () => {
-    b.extrude(plan, 0.5, P.bark, { rot: [-Math.PI / 2, 0, 0], at: [0, 0.25, 0] });
-    b.extrude(
-      plan.map(([x, z]) => [x * 0.86, z * 0.72] as [number, number]),
-      0.04,
-      tint(P.oakDark, -0.05),
-      { rot: [-Math.PI / 2, 0, 0], at: [0, 0.5, 0], jitter: false },
-    );
+  return b.loose(() => {
+    const w = 0.75;
+    const plan: [number, number][] = [];
+    for (let i = 0; i <= 10; i++) {
+      const t = -1 + (i / 10) * 2;
+      plan.push([t * (L / 2), (w / 2) * Math.pow(1 - t * t, 0.35)]);
+    }
+    for (let i = 9; i >= 1; i--) plan.push([plan[i][0], -plan[i][1]]);
+    const y = afloat ? WATER - 0.22 : at[1];
+    b.group({ at: [at[0], y, at[2]], rotY }, () => {
+      b.extrude(plan, 0.5, P.bark, { rot: [-Math.PI / 2, 0, 0], at: [0, 0.25, 0] });
+      b.extrude(
+        plan.map(([x, z]) => [x * 0.86, z * 0.72] as [number, number]),
+        0.04,
+        tint(P.oakDark, -0.05),
+        { rot: [-Math.PI / 2, 0, 0], at: [0, 0.5, 0], jitter: false },
+      );
+    });
   });
 }
 
 /** A rack of poles for drying and smoking split shad: forked posts, three rails, the fish hung in rows. */
 function dryingRack(b: Builder, x: number, z: number, len: number, rotY: number, fish: number) {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    for (const px of lin(3, -len / 2, len / 2)) b.sym((s) => b.cyl(0.06, 2.1, P.oakSilver, { at: [px, 0, s * 0.35], segs: 5, jitter: false }));
-    for (const y of [1.15, 1.6, 2.05]) b.sym((s) => b.log(0.04, len + 0.3, P.oakSilver, { at: [0, y - 0.04, s * 0.35], segs: 4, jitter: false }));
-    for (const y of [1.15, 1.6, 2.05]) {
-      for (const fx of lin(Math.round(len / 0.32), -len / 2 + 0.2, len / 2 - 0.2)) {
-        b.sym((s) => b.box(0.18, 0.42, 0.03, b.pick([fish, tint(fish, -0.06), 0xb98a6a]), { at: [fx, y - 0.46, s * 0.35] }));
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      for (const px of lin(3, -len / 2, len / 2)) b.sym((s) => b.cyl(0.06, 2.1, P.oakSilver, { at: [px, 0, s * 0.35], segs: 5, jitter: false }));
+      for (const y of [1.15, 1.6, 2.05]) b.sym((s) => b.log(0.04, len + 0.3, P.oakSilver, { at: [0, y - 0.04, s * 0.35], segs: 4, jitter: false }));
+      for (const y of [1.15, 1.6, 2.05]) {
+        for (const fx of lin(Math.round(len / 0.32), -len / 2 + 0.2, len / 2 - 0.2)) {
+          b.sym((s) => b.box(0.18, 0.42, 0.03, b.pick([fish, tint(fish, -0.06), 0xb98a6a]), { at: [fx, y - 0.46, s * 0.35] }));
+        }
       }
-    }
+    });
   });
 }
 
@@ -96,9 +100,11 @@ export const fishWeir: BuildingDef = {
       b.box(0.1, 0.6, seg, P.wattle, { at: [mx, WATER - 0.1, mz], rotY: ang });
     }
     // the basket trap in the gap at the point, its mouth upstream, held by stakes
-    b.group({ at: [apex[0] - 0.2, WATER - 0.1, apex[1]], rot: [0, 0, Math.PI / 2] }, () => {
-      b.cone(0.75, 3.6, P.reed, { segs: 8 });
-      for (const y of [0.6, 1.5, 2.4]) b.cyl(0.75 * (1 - y / 3.6) + 0.03, 0.08, P.oak, { at: [0, y, 0], segs: 8, jitter: false });
+    b.loose(() => {
+      b.group({ at: [apex[0] - 0.2, WATER - 0.1, apex[1]], rot: [0, 0, Math.PI / 2] }, () => {
+        b.cone(0.75, 3.6, P.reed, { segs: 8 });
+        for (const y of [0.6, 1.5, 2.4]) b.cyl(0.75 * (1 - y / 3.6) + 0.03, 0.08, P.oak, { at: [0, y, 0], segs: 8, jitter: false });
+      });
     });
     b.sym((s) => b.cyl(0.07, 3.2, P.oakDark, { at: [apex[0] - 0.3, BED, apex[1] + s * 0.95], segs: 4 }));
     b.cyl(0.07, 3.0, P.oakDark, { at: [apex[0] - 3.5, BED, apex[1]], segs: 4 });
@@ -109,7 +115,9 @@ export const fishWeir: BuildingDef = {
     dugout(b, [9.5, 0.04, -9.2], 6.2, -0.06);
     dugout(b, [-4.0, 0, -15.2], 6.5, 0.35, true);
     // a paddle and a fish spear leaning on a canoe
-    b.box(0.12, 0.03, 1.8, P.oak, { at: [7.8, 0.55, -8.8], rot: [0, 0.4, 0.2] });
+    b.loose(() => {
+      b.box(0.12, 0.03, 1.8, P.oak, { at: [7.8, 0.55, -8.8], rot: [0, 0.4, 0.2] });
+    });
 
     // ---- drying and smoking racks, with a slow fire under one of them
     dryingRack(b, -6.0, -4.5, 4.4, 0.1, fish);
@@ -120,35 +128,39 @@ export const fishWeir: BuildingDef = {
       const a = (i / 7) * Math.PI * 2;
       b.blob(0.2, tint(stone, -0.05), { at: [fx + Math.cos(a) * 0.65, 0.1, fz + Math.sin(a) * 0.65], detail: 0 });
     }
-    b.cyl(0.5, 0.1, 0x3a2e26, { at: [fx, 0, fz], segs: 7, jitter: false });
-    b.box(0.6, 0.12, 0.6, 0xc8562c, { at: [fx, 0.08, fz], rotY: 0.4, jitter: false });
+    b.loose(() => {
+      b.cyl(0.5, 0.1, 0x3a2e26, { at: [fx, 0, fz], segs: 7, jitter: false });
+      b.box(0.6, 0.12, 0.6, 0xc8562c, { at: [fx, 0.08, fz], rotY: 0.4, jitter: false });
+    });
     // the smoking frame over it: four posts and a grid of sticks with fish laid on it
-    for (const [dx, dz] of [
-      [-0.9, -0.9],
-      [0.9, -0.9],
-      [0.9, 0.9],
-      [-0.9, 0.9],
-    ]) b.cyl(0.06, 1.3, P.oakSilver, { at: [fx + dx, 0, fz + dz], segs: 4, jitter: false });
-    for (const dz of lin(5, -0.9, 0.9)) b.log(0.035, 2.1, P.oakSilver, { at: [fx, 1.25, fz + dz], segs: 4, jitter: false });
-    for (const [dx, dz] of [
-      [-0.5, -0.45],
-      [0.1, -0.45],
-      [0.6, 0],
-      [-0.3, 0.45],
-      [0.4, 0.5],
-    ]) b.box(0.45, 0.04, 0.2, tint(fish, -0.15), { at: [fx + dx, 1.33, fz + dz], rotY: 0.1 });
+    b.loose(() => {
+      for (const [dx, dz] of [
+        [-0.9, -0.9],
+        [0.9, -0.9],
+        [0.9, 0.9],
+        [-0.9, 0.9],
+      ]) b.cyl(0.06, 1.3, P.oakSilver, { at: [fx + dx, 0, fz + dz], segs: 4, jitter: false });
+      for (const dz of lin(5, -0.9, 0.9)) b.log(0.035, 2.1, P.oakSilver, { at: [fx, 1.25, fz + dz], segs: 4, jitter: false });
+      for (const [dx, dz] of [
+        [-0.5, -0.45],
+        [0.1, -0.45],
+        [0.6, 0],
+        [-0.3, 0.45],
+        [0.4, 0.5],
+      ]) b.box(0.45, 0.04, 0.2, tint(fish, -0.15), { at: [fx + dx, 1.33, fz + dz], rotY: 0.1 });
 
-    // ---- a net hung to dry between two poles, and baskets
-    b.sym((s) => b.cyl(0.06, 2.3, P.oakSilver, { at: [11.5 + s * 2.2, 0, -4.0], segs: 4, jitter: false }));
-    b.log(0.04, 4.6, P.oakSilver, { at: [11.5, 2.2, -4.0], segs: 4, jitter: false });
-    b.box(4.2, 1.6, 0.03, tint(P.rushMat, -0.18), { at: [11.5, 0.62, -4.0], jitter: false });
-    for (const x of lin(8, 9.6, 13.4)) b.box(0.03, 1.6, 0.06, tint(P.rushMat, -0.3), { at: [x, 0.62, -4.0], jitter: false });
-    for (const y of [1.0, 1.6]) b.box(4.2, 0.03, 0.06, tint(P.rushMat, -0.3), { at: [11.5, y, -4.0], jitter: false });
-    for (const [x, z] of [
-      [-2.6, -3.2],
-      [-2.0, -2.5],
-      [12.0, -1.8],
-    ]) b.cyl(0.32, 0.5, P.reed, { at: [x, 0, z], rTop: 0.38, segs: 7 });
+      // ---- a net hung to dry between two poles, and baskets
+      b.sym((s) => b.cyl(0.06, 2.3, P.oakSilver, { at: [11.5 + s * 2.2, 0, -4.0], segs: 4, jitter: false }));
+      b.log(0.04, 4.6, P.oakSilver, { at: [11.5, 2.2, -4.0], segs: 4, jitter: false });
+      b.box(4.2, 1.6, 0.03, tint(P.rushMat, -0.18), { at: [11.5, 0.62, -4.0], jitter: false });
+      for (const x of lin(8, 9.6, 13.4)) b.box(0.03, 1.6, 0.06, tint(P.rushMat, -0.3), { at: [x, 0.62, -4.0], jitter: false });
+      for (const y of [1.0, 1.6]) b.box(4.2, 0.03, 0.06, tint(P.rushMat, -0.3), { at: [11.5, y, -4.0], jitter: false });
+      for (const [x, z] of [
+        [-2.6, -3.2],
+        [-2.0, -2.5],
+        [12.0, -1.8],
+      ]) b.cyl(0.32, 0.5, P.reed, { at: [x, 0, z], rTop: 0.38, segs: 7 });
+    });
 
     // ---- the bark shelter: bent saplings covered with overlapping sheets of bark
     const hx = -13.5;
@@ -165,7 +177,9 @@ export const fishWeir: BuildingDef = {
     b.tree(11, { at: [-16.0, 0, -9.0], kind: 'round' });
     b.tree(12, { at: [15.5, 0, -9.5], kind: 'round' });
     // firewood for the smoking fires
-    for (let i = 0; i < 6; i++) b.log(0.09, 1.8, P.bark, { at: [1.6, (i % 3) * 0.17 + (i > 2 ? 0.17 : 0), -1.4 + (i % 3) * 0.2 + (i > 2 ? 0.1 : 0)], segs: 5 });
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) b.log(0.09, 1.8, P.bark, { at: [1.6, (i % 3) * 0.17 + (i > 2 ? 0.17 : 0), -1.4 + (i % 3) * 0.2 + (i > 2 ? 0.1 : 0)], segs: 5 });
+    });
     b.tree(9, { at: [-17.5, 0, 10.0], kind: 'round', color: P.leafDark });
 
     b.collider(4.2, 3.0, { at: [hx, 0, hz] });

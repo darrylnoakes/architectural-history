@@ -145,7 +145,9 @@ export const gasStation: BuildingDef = {
       pump(b, 4.4, ISLAND, red);
       b.collider(4.8, 1.0, { at: [DX + (cx0 + cx1) / 2, 0, ISLAND] });
       // an oil rack and a water can on the island, an air post at its end
-      b.box(0.5, 0.9, 0.35, green, { at: [3.1, 0.18, ISLAND] });
+      b.loose(() => {
+        b.box(0.5, 0.9, 0.35, green, { at: [3.1, 0.18, ISLAND] });
+      });
       b.cyl(0.05, 1.1, red, { at: [5.7, 0, ISLAND], segs: 6 });
       b.sphere(0.12, red, { at: [5.7, 1.15, ISLAND], segs: 6 });
       // a car at the pump

@@ -126,7 +126,7 @@ export const imperialDomus: BuildingDef = {
     b.box(10, 0.05, 18, tint(marble, -0.05), { at: [0, 0, -2.0] });
     b.box(2.4, 0.3, 8, marble, { at: [0.5, 0, -2.5] });
     b.box(2.0, 0.32, 7.6, P.water, { at: [0.5, 0, -2.5], mat: 'glass' });
-    for (const [x, z] of [[-2.2, 3.5], [3.3, 3.5], [3.3, -7.5]]) b.blob(0.6, P.hedge, { at: [x, 0.5, z], stretch: [1, 0.8, 1] });
+    b.lasting(() => { for (const [x, z] of [[-2.2, 3.5], [3.3, 3.5], [3.3, -7.5]]) b.blob(0.6, P.hedge, { at: [x, 0.5, z], stretch: [1, 0.8, 1] }); });
     b.tree(5, { kind: 'cypress', at: [3.6, 0, 5.4] });
     // nymphaeum
     block(b, 10, 5.4, 1.2, brick, 0, -11.4);

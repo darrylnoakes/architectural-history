@@ -145,10 +145,12 @@ export const modernSynagogue: BuildingDef = {
     for (const [x, z, h] of [[-8.8, 14.5, 8.0], [9.0, 15.5, 7.5], [-8.8, -15.0, 8.5], [9.0, -15.5, 8]] as [number, number, number][]) {
       b.tree(h, { at: [x, 0, z], kind: x < 0 ? 'round' : 'conifer' });
     }
-    for (const k of [5, 1]) {
-      const [x, z] = corner(k, rad(k) + 1.4);
-      b.blob(0.9, P.hedge, { at: [x, 0.5, z], stretch: [2.2, 0.8, 1.2], rotY: (k * Math.PI) / 3 });
-    }
+    b.lasting(() => {
+      for (const k of [5, 1]) {
+        const [x, z] = corner(k, rad(k) + 1.4);
+        b.blob(0.9, P.hedge, { at: [x, 0.5, z], stretch: [2.2, 0.8, 1.2], rotY: (k * Math.PI) / 3 });
+      }
+    });
 
     b.collider(R0 * 1.75, R0 * 1.5, { at: [0, 0, 0] });
     b.collider(R0 * 1.0, R0 * 1.0, { at: [0, 0, 0], rotY: Math.PI / 4 });

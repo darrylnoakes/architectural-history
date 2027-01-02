@@ -87,7 +87,7 @@ export const puccaRow: BuildingDef = {
           }
           door(m, '+z', z1, xc - s * 0.95, rt, 0.9, Math.min(2.0, h - 0.2), done ? metal : SHADE);
           for (const x of [x0 + 0.2, x1 - 0.2]) for (const z of [ZB + 0.2, z1 - 0.2]) rebar(m, x, rt + h + 0.1, z, 0.9);
-          m.box(xc + 0.8, xc + 1.8, rt, rt + 0.6, ZF - 1.3, ZF - 0.7, BRICK);
+          m.loose(() => m.box(xc + 0.8, xc + 1.8, rt, rt + 0.6, ZF - 1.3, ZF - 0.7, BRICK));
         }
       });
     }
@@ -105,16 +105,18 @@ export const puccaRow: BuildingDef = {
       m.turn([[0.92, 0.74], [0.92, 0.86], [0, 0.88]], 10, OLD.otherWell[0], 0, OLD.otherWell[1], P.rccGrey);
       // lamps and cups set out to dry, a few pots for sale
       for (let i = 0; i < 6; i++) pot(m, 1.2 + (i % 3) * 0.5, 0, 7.4 + Math.floor(i / 3) * 0.55, 0.2, i % 2 ? P.terracotta : tint(P.mudWall, -0.04));
-      // a heap of sand and a stack of brick, for the house not finished
-      if (hero || trait(b, 'heap') < 0.6) {
-        m.turn([[1.0, 0], [0.55, 0.45], [0, 0.75]], 8, 12.2, 0, 7.6, P.riverSand);
-        m.box(9.2, 10.6, 0, 0.75, 8.2, 9.0, BRICK);
-      }
+      m.loose(() => {
+        // a heap of sand and a stack of brick, for the house not finished
+        if (hero || trait(b, 'heap') < 0.6) {
+          m.turn([[1.0, 0], [0.55, 0.45], [0, 0.75]], 8, 12.2, 0, 7.6, P.riverSand);
+          m.box(9.2, 10.6, 0, 0.75, 8.2, 9.0, BRICK);
+        }
+      });
       // the buffalo's trough and shed
       for (const x of [-12.9, -9.7]) for (const z of [3.4, 6.2]) m.box(x - 0.06, x + 0.06, 0, z < 4 ? 2.35 : 2.0, z - 0.06, z + 0.06, P.oakDark, { top: false });
       m.slope(-13.2, -9.4, 3.1, 2.4, 6.5, 2.0, P.giSheet, { t: 0.05 });
       m.box(-12.8, -11.4, 0, 0.55, 3.5, 4.0, P.cementPatch);
-      m.floor(-12.7, -11.5, 3.6, 3.9, 0.56, P.thatchOld);
+      m.loose(() => m.floor(-12.7, -11.5, 3.6, 3.9, 0.56, P.thatchOld));
       // the electric line along the path, and a street lamp of diodes
       for (const x of [-13.5, 8.2]) pole(m, x, 0.75, 7);
       for (const s of [-0.5, 0.5]) m.wire([-13.5, 6.75, 0.75 + s * 0.1], [8.2, 6.75, 0.75 + s * 0.1], 0.6);

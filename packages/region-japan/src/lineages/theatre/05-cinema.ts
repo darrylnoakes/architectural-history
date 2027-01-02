@@ -271,9 +271,11 @@ function signs(b: Builder, cream: number, trim: number): void {
   b.box(5.6, 2.6, 0.08, P.windowDark, { at: [ax, 0.3, 11.06], ...J });
   for (let i = 0; i < 6; i++) b.box(0.1, 2.7, 0.14, P.keyaki, { at: [ax - 2.8 + i * 1.12, 0.25, 11.1], ...J });
   b.box(5.7, 0.5, 0.16, P.keyaki, { at: [ax, 0, 11.1], ...J });
-  b.noren(2.2, 0.7, P.norenIndigo, { at: [ax + 1.1, 2.2, 11.25], facing: '+z', ...J });
-  for (let i = 0; i < 3; i++) b.box(0.9, 0.42, 0.5, P.terracotta, { at: [ax - 2.2 + i * 1.3, 0, 12.6], ...J });
-  for (let i = 0; i < 3; i++) b.blob(0.42, P.leaf, { at: [ax - 2.2 + i * 1.3, 0.7, 12.6], detail: 0, ...J });
+  b.loose(() => b.noren(2.2, 0.7, P.norenIndigo, { at: [ax + 1.1, 2.2, 11.25], facing: '+z', ...J }));
+  b.lasting(() => {
+    for (let i = 0; i < 3; i++) b.box(0.9, 0.42, 0.5, P.terracotta, { at: [ax - 2.2 + i * 1.3, 0, 12.6], ...J });
+    for (let i = 0; i < 3; i++) b.blob(0.42, P.leaf, { at: [ax - 2.2 + i * 1.3, 0.7, 12.6], detail: 0, ...J });
+  });
   for (let i = 0; i < 6; i++) lantern(b, [-2.2 + i * 1.7, CAN - 0.75, ZF + 1.65], 0.16, {});
   b.box(1.4, 0.12, 2.0, P.steel, { at: [3.4, 0.03, ZF + 1.6], rot: [0.09, 0, 0], ...J });
   b.box(4.2, 1.5, 0.08, P.shikkui, { at: [0.6, 4.2, ZF + 1.72], ...J });

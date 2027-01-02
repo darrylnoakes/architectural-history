@@ -116,12 +116,14 @@ function ridingSchool(b: Builder, x: number, z: number) {
 
 /** An iron water cart, drawn by a bullock or a horse. */
 function waterCart(b: Builder, x: number, z: number, rotY: number) {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    b.log(0.55, 1.7, P.iron, { at: [0, 0.72, 0], segs: 9 });
-    b.box(2, 0.14, 0.9, P.oakDark, { at: [0, 0.62, 0] });
-    b.sym((s) => {
-      b.log(0.6, 0.1, P.oakDark, { at: [0, 0, s * 0.65], axis: 'z', segs: 10 });
-      b.beam([0.9, 0.7, s * 0.4], [2.9, 0.55, s * 0.4], 0.08, 0.08, P.oakDark);
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      b.log(0.55, 1.7, P.iron, { at: [0, 0.72, 0], segs: 9 });
+      b.box(2, 0.14, 0.9, P.oakDark, { at: [0, 0.62, 0] });
+      b.sym((s) => {
+        b.log(0.6, 0.1, P.oakDark, { at: [0, 0, s * 0.65], axis: 'z', segs: 10 });
+        b.beam([0.9, 0.7, s * 0.4], [2.9, 0.55, s * 0.4], 0.08, 0.08, P.oakDark);
+      });
     });
   });
 }
@@ -138,8 +140,10 @@ function indianGate(b: Builder) {
       // the lances, with their two-coloured pennons
       b.beam([-s * 2.4, 5.3, 0.1 * s], [s * 2.2, 7.9, 0.1 * s], 0.09, 0.09, P.oak);
       b.cone(0.1, 0.5, P.iron, { at: [s * 2.25, 7.85, 0.1 * s], segs: 4 });
-      b.box(0.9, 0.24, 0.05, 0xb8402f, { at: [s * 2.55, 7.35, 0.1 * s] });
-      b.box(0.9, 0.24, 0.05, P.whitewash, { at: [s * 2.55, 7.11, 0.1 * s] });
+      b.loose(() => {
+        b.box(0.9, 0.24, 0.05, 0xb8402f, { at: [s * 2.55, 7.35, 0.1 * s] });
+        b.box(0.9, 0.24, 0.05, P.whitewash, { at: [s * 2.55, 7.11, 0.1 * s] });
+      });
     });
     b.box(7.8, 0.55, 0.8, wall, { at: [0, 4.9, 0] });
     b.box(2.2, 2.5, 2.2, wall, { at: [7.6, 0, -1.4] });
@@ -151,10 +155,12 @@ function indianGate(b: Builder) {
   });
   // the memorial: a plain tapering stone on steps at the edge of the parade ground
   b.group({ at: [6, 0, 19.5] }, () => {
-    for (const [i, w] of [5.4, 4.3, 3.2].entries()) b.box(w, 0.3, w, P.dholpurBeige, { at: [0, i * 0.3, 0] });
-    b.cyl(1.05, 4.8, P.buffSandstone, { at: [0, 0.9, 0], rTop: 0.7, segs: 4, rotY: Math.PI / 4 });
-    b.pyramid(1, 1, 0.6, P.buffSandstone, { at: [0, 5.7, 0] });
-    b.panel(0.8, 1.2, P.black, { at: [0, 1.7, 0.72], depth: 0.04 });
+    b.lasting(() => {
+      for (const [i, w] of [5.4, 4.3, 3.2].entries()) b.box(w, 0.3, w, P.dholpurBeige, { at: [0, i * 0.3, 0] });
+      b.cyl(1.05, 4.8, P.buffSandstone, { at: [0, 0.9, 0], rTop: 0.7, segs: 4, rotY: Math.PI / 4 });
+      b.pyramid(1, 1, 0.6, P.buffSandstone, { at: [0, 5.7, 0] });
+      b.panel(0.8, 1.2, P.black, { at: [0, 1.7, 0.72], depth: 0.04 });
+    });
     b.collider(3.4, 3.4, { at: [6, 0, 19.5] });
   });
 }
@@ -187,7 +193,7 @@ function tankOnPlinth(b: Builder) {
     else T.box(f, x - 0.35, x + 0.7, 0.1, 0.75, -0.9, -0.45);
     if (i % 3 === 0) T.box(f, x + 0.3, x + 0.7, 0.1, 0.75, -0.45, 0.9);
   }
-  T.add(b, P.hedge);
+  b.lasting(() => T.add(b, P.hedge));
   b.box(24, 0.12, 2.8, P.brickRed, { at: [-26, 0, 28.6], jitter: false });
 }
 

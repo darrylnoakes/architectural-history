@@ -65,7 +65,7 @@ export const faienceWorks: BuildingDef = {
     // ---- fuel along the right-hand wall, a palm in the corner, the donkey that brings the sand
     const F = new Bag();
     for (let i = 0; i < 18; i++) F.bar([14.1 + 0.3 * (i % 6), 0.1 + 0.16 * Math.floor(i / 6), 1.4 + 0.2 * Math.sin(i * 2)], [14.2 + 0.28 * (i % 6), 0.1 + 0.16 * Math.floor(i / 6), 4.6 + 0.3 * Math.sin(i)], 0.14);
-    F.put(b, P.oakSilver);
+    b.loose(() => F.put(b, P.oakSilver));
     datePalm(b, 8.4, [13.9, 0, 11.8], { seed: 5 });
     donkey(b, [-8.4, 0.04, 10.0], 2.4, { panniers: true, saddle: P.reedMat });
     pots(b, [[-15.0, 0.05, 7.6], [-15.1, 0.05, 8.5], [-14.3, 0.05, 8.1], [-14.9, 0.05, 9.4]], [[0.1, 0], [0.32, 0.4], [0.28, 0.7], [0.16, 0.8], [0.2, 0.9], [0, 0.85]], P.terracotta);
@@ -86,30 +86,38 @@ export const faienceWorks: BuildingDef = {
       smoke(b, [K1[0], 2.2, K1[1]], 0.45, 0xb7b1a6, 4, 0.2, 0.18);
       // three mats of tiles, cups and long tiles, in blue with a few pale and a few green
       const mats: Bx[] = [[-0.2, 0.05, 0.4, 5.0, 0.03, 4.4], [5.6, 0.05, 0.4, 5.0, 0.03, 4.4], [2.7, 0.05, 5.0, 4.6, 0.03, 2.8]];
-      boxes(b, mats, P.reedMat, STILL);
+      b.loose(() => boxes(b, mats, P.reedMat, STILL));
       const T: Bx[][] = [[], [], []];
       for (const [k, x0] of [-0.2, 5.6].entries()) for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) {
         const list = T[(i * 5 + j * 3 + k) % 11 === 0 ? 2 : k && j > 2 ? 1 : 0];
         list.push([x0 - 1.95 + i * 0.78, 0.08, 0.4 - 1.65 + j * 0.82, 0.6, 0.08, k ? 0.62 : 0.6]);
       }
-      boxes(b, T[0], blue, STILL); boxes(b, T[1], mix(blue, P.egyptianBlue, 0.55), STILL); boxes(b, T[2], P.gypsumWhite, STILL);
+      b.loose(() => {
+        boxes(b, T[0], blue, STILL); boxes(b, T[1], mix(blue, P.egyptianBlue, 0.55), STILL); boxes(b, T[2], P.gypsumWhite, STILL);
+      });
       pots(b, grid(0.9, 4.5, 6, 4.2, 5.8, 3, 0.08, 0.04), [[0.12, 0], [0.09, 0.1], [0.2, 0.36], [0, 0.2]], blue, { n: 7, ...STILL });
       // moulds and beads on the benches of the shed; the shed faces +x
       const MO: Bx[] = [], BD: Bx[] = [];
       for (let i = 0; i < 9; i++) { MO.push([-11.7 - 0.36 * (i % 2), 0.72, 2.6 - i * 0.6, 0.26, 0.08, 0.3]); BD.push([-11.7 - 0.36 * (i % 2), 0.8, 2.6 - i * 0.6, 0.12, 0.04, 0.14]); }
-      boxes(b, MO, P.terracotta, STILL); boxes(b, BD, blue, STILL);
+      b.loose(() => {
+        boxes(b, MO, P.terracotta, STILL); boxes(b, BD, blue, STILL);
+      });
       pots(b, [[-11.6, 0.72, -6.0], [-11.9, 0.72, -5.2], [-11.5, 0.72, -4.5]], [[0.08, 0], [0.18, 0.18], [0.1, 0.32], [0.14, 0.4], [0, 0.36]], blue, STILL);
       // a bench of ingots and of the clay cylinders they are cast in
       boxes(b, [[9.6, 0, 4.9, 3.6, 0.72, 1.1]], tint(wall, -0.03), STILL);
       const IN = new Bag();
       for (let i = 0; i < 8; i++) IN.cyl(8.2 + (i % 4) * 0.5, 0.72 + 0.0, 4.65 + Math.floor(i / 4) * 0.48, 0.2, 0.17, 8, 0.17);
-      IN.cyl(8.5, 0.89, 4.9, 0.2, 0.17, 8, 0.17); IN.cyl(9.0, 0.89, 4.85, 0.2, 0.17, 8, 0.17); IN.put(b, tint(P.egyptianBlue, -0.08), STILL);
+      b.loose(() => {
+        IN.cyl(8.5, 0.89, 4.9, 0.2, 0.17, 8, 0.17); IN.cyl(9.0, 0.89, 4.85, 0.2, 0.17, 8, 0.17); IN.put(b, tint(P.egyptianBlue, -0.08), STILL);
+      });
       pots(b, [[10.4, 0.72, 4.7], [10.9, 0.72, 5.1], [11.1, 0.72, 4.6]], [[0.17, 0], [0.18, 0.34], [0.14, 0.34], [0.13, 0.12], [0, 0.12]], P.terracotta, STILL);
       // sand and quartz, plant ash, copper scrap gone green
       heap(b, 5.4, 9.8, 1.5, 0.95, P.gypsumWhite, STILL); heap(b, 8.6, 10.2, 0.95, 0.5, ash, STILL); heap(b, 10.4, 9.3, 0.5, 0.25, P.reliefGreen, STILL); heap(b, 2.8, 11.6, 0.9, 0.45, P.desertSand, STILL);
       // the great staff in its lengths, on trestles
-      bars(b, [[[-8.4, 0.72, -5.6], [-3.2, 0.72, -5.6], 0.17]], blue, STILL); boxes(b, [-7.0, -5.3].map((x) => [x, 0.62, -5.6, 0.1, 0.22, 0.2] as Bx), mix(blue, P.egyptianBlue, 0.6), STILL);
-      boxes(b, [-8.0, -6.2, -4.6, -3.5].map((x) => [x, 0, -5.6, 0.14, 0.64, 0.6] as Bx), P.palmLog, STILL);
+      b.loose(() => {
+        bars(b, [[[-8.4, 0.72, -5.6], [-3.2, 0.72, -5.6], 0.17]], blue, STILL); boxes(b, [-7.0, -5.3].map((x) => [x, 0.62, -5.6, 0.1, 0.22, 0.2] as Bx), mix(blue, P.egyptianBlue, 0.6), STILL);
+        boxes(b, [-8.0, -6.2, -4.6, -3.5].map((x) => [x, 0, -5.6, 0.14, 0.64, 0.6] as Bx), P.palmLog, STILL);
+      });
     } else {
       // ================= the potters of Roman times
       const [x, z] = K1, kiln = mix(P.mudBrickEgypt, P.romanBrickEgypt, 0.45), jarC = 0x86603f;
@@ -126,10 +134,10 @@ export const faienceWorks: BuildingDef = {
       // wine jars drying in rows, leaning, and stacked ready to go
       const amph: P2[] = [[0.03, 0], [0.16, 0.55], [0.05, 0.9], [0.08, 1.04], [0, 1.02]];
       pots(b, grid(-1.8, 7.4, 13, -1.6, 2.6, 5, 0.03, 0.05), amph, jarC, { n: 5, ...STILL });
-      boxes(b, [-1.95, -0.9, 0.15, 1.2, 2.25].map((zz) => [2.8, 0.05, zz + 0.2, 9.8, 0.2, 0.1] as Bx), P.palmLog, STILL);
+      b.loose(() => boxes(b, [-1.95, -0.9, 0.15, 1.2, 2.25].map((zz) => [2.8, 0.05, zz + 0.2, 9.8, 0.2, 0.1] as Bx), P.palmLog, STILL));
       const lay = new Bag();
       for (let r = 0; r < 3; r++) for (let i = 0; i < 9 - r; i++) { const u = 5.4 + i * 0.36 + r * 0.18, y = 0.2 + r * 0.3; lay.bar([u, y, 10.6], [u, y, 9.75], 0.29).bar([u, y, 9.75], [u, y, 9.45], 0.12).bar([u, y, 11.0], [u, y, 10.6], 0.14); }
-      lay.put(b, tint(jarC, 0.03), STILL);
+      b.loose(() => lay.put(b, tint(jarC, 0.03), STILL));
       // wheels under the shed: a low stone turned by a helper's hand
       const WH = new Bag();
       for (const zz of [-5.2, -1.4, 2.6]) WH.cyl(-10.0, 0, zz, 0.12, 0.4, 6).cyl(-10.0, 0.4, zz, 0.42, 0.1, 10);

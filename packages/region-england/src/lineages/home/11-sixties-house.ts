@@ -113,15 +113,17 @@ export const sixtiesHouse: BuildingDef = {
     b.box(2.6, 0.04, 8.9 - (cz + cD / 2), P.concrete, { at: [cx, 0, (cz + cD / 2 + 8.9) / 2], jitter: false });
     b.box(2.6, 0.03, cD, P.concrete, { at: [cx, 0, cz], jitter: false });
     // a small saloon in the carport
-    b.group({ at: [cx, 0, cz + 0.3] }, () => {
-      const body = b.pick([0x9fb8c8, 0xd9cfa8, 0x8c3a32, 0x6e8a6a]);
-      b.box(1.55, 0.55, 3.9, body, { at: [0, 0.3, 0] });
-      b.box(1.35, 0.45, 1.9, body, { at: [0, 0.85, -0.2] });
-      b.panel(1.2, 0.35, glass, { at: [0, 0.9, 0.76], facing: '+z' });
-      b.panel(1.2, 0.35, glass, { at: [0, 0.9, -1.16], facing: '-z' });
-      b.sym((s) => {
-        b.panel(1.6, 0.35, glass, { at: [s * 0.68, 0.9, -0.2], facing: s > 0 ? '+x' : '-x' });
-        for (const z of [-1.25, 1.25]) b.log(0.3, 0.2, P.black, { at: [s * 0.72, 0, z], segs: 8 });
+    b.loose(() => {
+      b.group({ at: [cx, 0, cz + 0.3] }, () => {
+        const body = b.pick([0x9fb8c8, 0xd9cfa8, 0x8c3a32, 0x6e8a6a]);
+        b.box(1.55, 0.55, 3.9, body, { at: [0, 0.3, 0] });
+        b.box(1.35, 0.45, 1.9, body, { at: [0, 0.85, -0.2] });
+        b.panel(1.2, 0.35, glass, { at: [0, 0.9, 0.76], facing: '+z' });
+        b.panel(1.2, 0.35, glass, { at: [0, 0.9, -1.16], facing: '-z' });
+        b.sym((s) => {
+          b.panel(1.6, 0.35, glass, { at: [s * 0.68, 0.9, -0.2], facing: s > 0 ? '+x' : '-x' });
+          for (const z of [-1.25, 1.25]) b.log(0.3, 0.2, P.black, { at: [s * 0.72, 0, z], segs: 8 });
+        });
       });
     });
 

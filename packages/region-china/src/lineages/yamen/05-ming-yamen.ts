@@ -148,7 +148,7 @@ export const mingYamen: BuildingDef = {
     lion(b, [3.4, 0, 27.4]);
     drum(b, [7.3, 0, 26.0], -0.4);
     b.sym((s) => {
-      b.box(0.04, 0.5, 0.04, P.lacquerBlack, { at: [s * 3.6, 3.65, DAMEN_Z + 2.0] });
+      b.loose(() => { b.box(0.04, 0.5, 0.04, P.lacquerBlack, { at: [s * 3.6, 3.65, DAMEN_Z + 2.0] }); });
       lantern(b, [s * 3.6, 3.1, DAMEN_Z + 2.0], 0.26);
     });
 
@@ -256,15 +256,17 @@ export const mingYamen: BuildingDef = {
     // inside: the dais, the magistrate's desk, the screen behind it and the plaque over it
     const fl = T.floor;
     b.box(5.6, 0.35, 3.0, timber, { at: [0, fl, DATANG_Z - 2.6] });
-    b.box(2.6, 0.95, 1.0, P.lacquerRed, { at: [0, fl + 0.35, DATANG_Z - 2.0] });
-    b.box(5.0, 3.9, 0.2, P.lacquerBrown, { at: [0, fl + 0.35, DATANG_Z - 4.0] });
-    b.panel(4.4, 2.4, tint(P.glazeGreen, 0.1), { at: [0, fl + 0.75, DATANG_Z - 3.9], facing: '+z', depth: 0.03 });
-    b.panel(0.9, 0.9, P.sloganRed, { at: [0, fl + 2.1, DATANG_Z - 3.86], facing: '+z', shape: 'circle', depth: 0.04 });
+    b.loose(() => {
+      b.box(2.6, 0.95, 1.0, P.lacquerRed, { at: [0, fl + 0.35, DATANG_Z - 2.0] });
+      b.box(5.0, 3.9, 0.2, P.lacquerBrown, { at: [0, fl + 0.35, DATANG_Z - 4.0] });
+      b.panel(4.4, 2.4, tint(P.glazeGreen, 0.1), { at: [0, fl + 0.75, DATANG_Z - 3.9], facing: '+z', depth: 0.03 });
+      b.panel(0.9, 0.9, P.sloganRed, { at: [0, fl + 2.1, DATANG_Z - 3.86], facing: '+z', shape: 'circle', depth: 0.04 });
+    });
     plaque(b, f, [0, fl + 3.75, DATANG_Z - 3.92], '+z', 2.8, 0.6);
     // the kneeling stones in the court before it
     b.sym((s) => b.box(0.9, 0.12, 0.9, P.qingLimestone, { at: [s * 1.6, 0, 3.6] }));
     b.sym((s) => {
-      b.box(0.04, 0.5, 0.04, P.lacquerBlack, { at: [s * 4.0, fl + 3.95, DATANG_Z + T.D / 2 + 0.2] });
+      b.loose(() => { b.box(0.04, 0.5, 0.04, P.lacquerBlack, { at: [s * 4.0, fl + 3.95, DATANG_Z + T.D / 2 + 0.2] }); });
       lantern(b, [s * 4.0, fl + 3.4, DATANG_Z + T.D / 2 + 0.2], 0.24, 0);
     });
 

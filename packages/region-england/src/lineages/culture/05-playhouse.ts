@@ -125,7 +125,7 @@ export const playhouse: BuildingDef = {
     b.frame(5, 2.6, oak, { at: [cx, hutY, hutZ + 1.6], facing: '+z', studs: 2, rails: 0, beam: 0.16 });
     b.gable(5, 3.2, 1.6, thatch, { at: [cx, hutY + 2.6, hutZ], overhang: 0.25, wall: plaster, thick: 0.3 });
     b.cyl(0.07, 4.0, P.oakDark, { at: [cx, hutY + 3.6, hutZ], segs: 5 });
-    b.box(1.8, 1.1, 0.04, b.pick([P.white, P.black, P.postRed]), { at: [cx + 0.95, hutY + 6.4, hutZ] });
+    b.loose(() => b.box(1.8, 1.1, 0.04, b.pick([P.white, P.black, P.postRed]), { at: [cx + 0.95, hutY + 6.4, hutZ] }));
 
     // ---------------------------------------------------------------- the ruined priory doorway
     // the middle of the priory's west front, still standing where it stood, with stubs of the nave walls

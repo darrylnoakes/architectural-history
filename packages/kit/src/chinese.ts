@@ -1557,7 +1557,8 @@ function terrace(this: Builder, w: number, d: number, h: number, color: number, 
           tbox(R, fe, r0, r1, 0.08, railH * 0.62, -0.04, 0.04, true, true);
         }
       }
-      this.add(R.geometry(), o.balustrade, Q);
+      // a railing is a wall, though the terrace under it be solid ground
+      this.fabric(() => this.add(R.geometry(), o.balustrade!, Q));
     }
     // the top can be walked on: decks live in the building's own frame
     const m = topMatrix(this);

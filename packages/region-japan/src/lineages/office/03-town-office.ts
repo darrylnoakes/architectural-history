@@ -131,6 +131,7 @@ export const townOffice: BuildingDef = {
     b.box(3.0, 0.05, 12.0, tint(P.gravel, -0.02), { at: [-6.9, 0, 8.3], jitter: false });
     const s = new Soup(b);
     for (const x of [1.6, 3.6, 5.6]) s.block(P.thatch, 1.4, 0.04, 0.85, [x, 0.06, 6.0]);
+    b.loose(() => s.flush()); // the petitioners' mats
     // a bamboo fence between the court and the entrance path, and one to the garden
     for (let i = 0; i < 9; i++) s.block(P.bamboo, 0.07, 1.5, 0.07, [-3.2, 0, 4.6 + i * 0.75]);
     for (const y of [0.35, 0.9, 1.35]) s.block(tint(P.bamboo, -0.08), 0.05, 0.06, 6.2, [-3.2, y, 7.6], true);

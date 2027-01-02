@@ -119,7 +119,7 @@ export const concreteSynagogue: BuildingDef = {
     for (const x of [6.5, 11]) b.box(2.8, 0.42, 0.6, P.concreteWhite, { at: [x, 0.1, 11.6], ...solid });
     b.box(9, 0.45, 2, white, { at: [9.3, 0.1, 14.6], ...solid });
     b.box(8.6, 0.06, 1.6, P.soil, { at: [9.3, 0.52, 14.6], ...solid });
-    for (const x of [6, 8, 10.2, 12.4]) b.blob(0.6, P.oliveLeaf, { at: [x, 0.9, 14.6], stretch: [1.4, 0.7, 1.1], detail: 0 });
+    b.lasting(() => { for (const x of [6, 8, 10.2, 12.4]) b.blob(0.6, P.oliveLeaf, { at: [x, 0.9, 14.6], stretch: [1.4, 0.7, 1.1], detail: 0 }); });
     b.tree(5, { at: [12.6, 0.1, -13.2], kind: 'olive' });
     b.tree(4.4, { at: [-13, 0.1, -13], kind: 'olive' });
     for (let i = 0; i < 8; i++) {

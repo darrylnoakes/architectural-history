@@ -155,7 +155,7 @@ export const bigRoofBlock: BuildingDef = {
     // ---- the flagpole, trees and lamps
     b.box(1.6, 0.4, 1.6, render, { at: [0, 0, 10.0] });
     b.cyl(0.07, 11, P.steel, { at: [0, 0.4, 10.0], segs: 6 });
-    b.box(2.4, 1.6, 0.04, P.sloganRed, { at: [1.25, 9.6, 10.0], jitter: false });
+    b.loose(() => { b.box(2.4, 1.6, 0.04, P.sloganRed, { at: [1.25, 9.6, 10.0], jitter: false }); });
     for (const x of [-15, 15]) b.tree(b.range(6, 8), { at: [x, 0, 8.6] });
     b.sym((s) => {
       b.cyl(0.07, 3.2, P.castIron, { at: [s * 4.6, 0, CZ1 + 4.4], segs: 6, jitter: false });

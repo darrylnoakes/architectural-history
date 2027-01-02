@@ -94,7 +94,7 @@ export const towerHouse: BuildingDef = {
     b.shed(8.4, 4.4, 1.2, roof, { at: [6.5, 4.0, -9.0], high: '-z' });
     b.panel(2.4, 2.6, wood, { at: [6.5, 0, -7.0], facing: '+z', depth: 0.06 });
     b.box(7, 0.1, 5, P.soil, { at: [-6.5, 0, -8.0] });
-    for (let i = 0; i < 4; i++) b.box(6.6, 0.25, 0.3, P.leaf, { at: [-6.5, 0.1, -9.8 + i * 1.2] });
+    b.lasting(() => { for (let i = 0; i < 4; i++) b.box(6.6, 0.25, 0.3, P.leaf, { at: [-6.5, 0.1, -9.8 + i * 1.2] }); });
     b.tree(6, { kind: 'olive', at: [-2.0, 0, -9.5] });
   },
 };

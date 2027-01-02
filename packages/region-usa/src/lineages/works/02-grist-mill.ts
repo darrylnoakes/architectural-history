@@ -88,7 +88,9 @@ export const gristMill: BuildingDef = {
     // the carriage running the length of the shed, with a log on it
     b.box(SW - 1, 0.3, 1.0, P.oak, { at: [sx, 0.7, sz], jitter: false });
     for (const x of lin(6, sx - SW / 2 + 1, sx + SW / 2 - 1)) b.box(0.25, 0.7, 1.4, P.oakDark, { at: [x, 0, sz] });
-    b.log(0.42, 7.0, P.bark, { at: [sx - 2.0, 1.0, sz], segs: 8 });
+    b.loose(() => {
+      b.log(0.42, 7.0, P.bark, { at: [sx - 2.0, 1.0, sz], segs: 8 });
+    });
     // the sash: two guide posts, the frame and its single blade, the crank below
     b.sym((s) => b.box(0.3, SH, 0.3, P.oakDark, { at: [sx + 1.6, 0, sz + s * 0.85] }));
     b.box(0.2, 1.8, 1.4, P.oak, { at: [sx + 1.6, 1.0, sz], jitter: false });
@@ -97,22 +99,26 @@ export const gristMill: BuildingDef = {
     b.log(0.12, 3.4, P.oakDark, { at: [sx + 1.6, 0.2, sz - 1.9], axis: 'z', segs: 6 });
     waterwheel(b, { at: [sx + 1.6, WATER + 1.55, rc], r: 1.9, width: 0.9, paddles: 12, spin: b.rand(), axle: 2.2, axleDir: 1 });
     // boards sawn and stacked to season, logs waiting
-    for (let i = 0; i < 6; i++) b.box(4.2, 0.08, 1.4, tint(P.pine, -0.05 + (i % 2) * 0.04), { at: [sx - 1.0, 0.25 + i * 0.12, sz + 4.6], jitter: false });
-    for (const x of [sx - 2.6, sx + 0.6]) b.box(0.15, 0.25, 1.6, P.oakDark, { at: [x, 0, sz + 4.6] });
-    for (let i = 0; i < 5; i++) b.log(0.38, 5.5, tint(P.bark, b.range(-0.04, 0.04)), { at: [sx - 4.0 + (i % 3) * 0.1, Math.floor(i / 3) * 0.66, sz + 7.4 + (i % 3) * 0.78 - (i > 2 ? 0.4 : 0)], segs: 7 });
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) b.box(4.2, 0.08, 1.4, tint(P.pine, -0.05 + (i % 2) * 0.04), { at: [sx - 1.0, 0.25 + i * 0.12, sz + 4.6], jitter: false });
+      for (const x of [sx - 2.6, sx + 0.6]) b.box(0.15, 0.25, 1.6, P.oakDark, { at: [x, 0, sz + 4.6] });
+      for (let i = 0; i < 5; i++) b.log(0.38, 5.5, tint(P.bark, b.range(-0.04, 0.04)), { at: [sx - 4.0 + (i % 3) * 0.1, Math.floor(i / 3) * 0.66, sz + 7.4 + (i % 3) * 0.78 - (i > 2 ? 0.4 : 0)], segs: 7 });
+    });
 
     // ---- the yard: a cart with sacks of grain, a rail fence along the road
-    b.group({ at: [8.5, 0, 2.5], rotY: 0.2 }, () => {
-      b.box(1.6, 0.2, 3.2, P.oak, { at: [0, 0.75, 0] });
-      b.sym((s) => b.box(0.08, 0.5, 3.2, P.oak, { at: [s * 0.78, 0.95, 0] }));
-      b.sym((s) => b.log(0.6, 0.1, P.oakDark, { at: [s * 0.9, 0, 0.2], axis: 'x', segs: 10 }));
-      b.beam([0, 0.8, 1.6], [0, 0.6, 3.6], 0.12, 0.12, P.oak);
-      for (const [x, z] of [
-        [-0.4, -0.8],
-        [0.4, -0.6],
-        [-0.3, 0.3],
-        [0.35, 0.6],
-      ]) b.blob(0.36, P.cream, { at: [x, 1.25, z], stretch: [1, 0.8, 1.2], detail: 0 });
+    b.loose(() => {
+      b.group({ at: [8.5, 0, 2.5], rotY: 0.2 }, () => {
+        b.box(1.6, 0.2, 3.2, P.oak, { at: [0, 0.75, 0] });
+        b.sym((s) => b.box(0.08, 0.5, 3.2, P.oak, { at: [s * 0.78, 0.95, 0] }));
+        b.sym((s) => b.log(0.6, 0.1, P.oakDark, { at: [s * 0.9, 0, 0.2], axis: 'x', segs: 10 }));
+        b.beam([0, 0.8, 1.6], [0, 0.6, 3.6], 0.12, 0.12, P.oak);
+        for (const [x, z] of [
+          [-0.4, -0.8],
+          [0.4, -0.6],
+          [-0.3, 0.3],
+          [0.35, 0.6],
+        ]) b.blob(0.36, P.cream, { at: [x, 1.25, z], stretch: [1, 0.8, 1.2], detail: 0 });
+      });
     });
     railFence(b, -19.5, -4, 12.4);
     railFence(b, 2, 19.5, 12.4);

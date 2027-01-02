@@ -74,7 +74,7 @@ export const hanGate: BuildingDef = {
       for (const f of [1, -1] as const) b.lattice(1.1, 1.0, timber, { at: [ROAD_X + s * 1.6, uy + 0.9, WZ + f * (D2 / 2)], facing: f > 0 ? '+z' : '-z', pattern: 'bars', backing: P.windowDark, cells: [6, 1] });
     });
     // a drum hung in the middle of the front
-    b.cyl(0.42, 0.5, P.lacquerRed, { at: [ROAD_X, uy + 0.7, WZ + D2 / 2 + 0.55], segs: 10, rot: [Math.PI / 2, 0, 0] });
+    b.loose(() => { b.cyl(0.42, 0.5, P.lacquerRed, { at: [ROAD_X, uy + 0.7, WZ + D2 / 2 + 0.55], segs: 10, rot: [Math.PI / 2, 0, 0] }); });
     const bracket = { size: 0.3, tiers: 1, spacing: 2.0 };
     b.bracketBand(W2, D2, timber, { at: [ROAD_X, uy + h2, WZ], ...bracket });
     const ry = uy + h2 + bracketBandHeight(bracket);

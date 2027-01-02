@@ -35,11 +35,13 @@ function house(b: Builder, x: number, z: number, w: number, d: number, turn: num
 
 /** A pig of the long-legged, bristly Gaulish kind, or a sheep. */
 function beast(b: Builder, x: number, z: number, rotY: number, coat: number, pig: boolean): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    const l = pig ? 0.3 : 0.24;
-    for (const [lx, lz] of [[l, 0.12], [l, -0.12], [-l, 0.12], [-l, -0.12]] as const) b.box(0.07, 0.36, 0.07, P.timberBlack, { at: [lx, 0, lz] });
-    b.blob(0.32, coat, { at: [0, 0.56, 0], stretch: pig ? [1.6, 0.85, 0.8] : [1.4, 0.9, 0.95], detail: 0 });
-    b.box(pig ? 0.25 : 0.17, 0.2, 0.17, tint(coat, -0.25), { at: [pig ? 0.6 : 0.5, pig ? 0.45 : 0.58, 0] });
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      const l = pig ? 0.3 : 0.24;
+      for (const [lx, lz] of [[l, 0.12], [l, -0.12], [-l, 0.12], [-l, -0.12]] as const) b.box(0.07, 0.36, 0.07, P.timberBlack, { at: [lx, 0, lz] });
+      b.blob(0.32, coat, { at: [0, 0.56, 0], stretch: pig ? [1.6, 0.85, 0.8] : [1.4, 0.9, 0.95], detail: 0 });
+      b.box(pig ? 0.25 : 0.17, 0.2, 0.17, tint(coat, -0.25), { at: [pig ? 0.6 : 0.5, pig ? 0.45 : 0.58, 0] });
+    });
   });
 }
 
@@ -92,9 +94,11 @@ export const gaulishHuts: BuildingDef = {
     hurdles(b, [-12.6, 5.4], [-4.2, 5.4], { h: 0.9 });
     hurdles(b, [11.0, 5.4], [12.6, 5.4], { h: 0.9 });
     heap(b, 11.2, -1.6, 0.9, P.mud);
-    for (let i = 0; i < 6; i++) b.log(0.09, 1.8, P.oak, { at: [-3.3, i < 4 ? 0 : 0.17, -6.2 + (i % 4) * 0.2 + (i >= 4 ? 0.1 : 0)], axis: 'x', segs: 5 });
-    b.cyl(0.32, 0.18, P.granite, { at: [-6.4, 0, 3.9], segs: 8 });
-    b.cyl(0.3, 0.12, P.granite, { at: [-6.4, 0.18, 3.9], segs: 8 });
+    b.loose(() => {
+      for (let i = 0; i < 6; i++) b.log(0.09, 1.8, P.oak, { at: [-3.3, i < 4 ? 0 : 0.17, -6.2 + (i % 4) * 0.2 + (i >= 4 ? 0.1 : 0)], axis: 'x', segs: 5 });
+      b.cyl(0.32, 0.18, P.granite, { at: [-6.4, 0, 3.9], segs: 8 });
+      b.cyl(0.3, 0.12, P.granite, { at: [-6.4, 0.18, 3.9], segs: 8 });
+    });
 
     b.collider(6.8, 5.2, { at: [-8.0, 0, 1.0] });
     b.collider(5.6, 4.6, { at: [1.4, 0, -3.8] });

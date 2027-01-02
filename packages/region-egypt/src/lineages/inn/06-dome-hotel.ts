@@ -33,60 +33,62 @@ function pair(b: Builder, at: Vec3, rotY: number, c: Skin, k: number): void {
     arches(b, 5.2, 2.65, 2, c.wall, { at: [0, 0, 4.35], open: 1.95, openH: 2.25, t: 0.4 });
     b.sym((s) => b.box(0.4, 2.65, 1.5, c.wall, { at: [s * 2.4, 0, 3.4], ...q }));
     barrel(b, 1.95, 5.2, 0.62, c.dome, [0, 2.62, 3.55], Math.PI / 2);
-    b.sym((s) => b.box(0.9, 0.42, 1.5, mix(c.wood, P.reliefRed, 0.55), { at: [s * 0.55, 0.05, 3.4], ...q }));
+    b.loose(() => b.sym((s) => b.box(0.9, 0.42, 1.5, mix(c.wood, P.reliefRed, 0.55), { at: [s * 0.55, 0.05, 3.4], ...q })));
     b.box(9.3, 0.06, 2.6, P.travertine, { at: [0, 0, 4], ...q });
   });
 }
 
 /** A small cruise boat, 41 m long, its bow to -X and its keel under (0, z): a dining deck, a cabin deck and a sun deck. */
 function cruiser(b: Builder, z: number): void {
-  const q = { jitter: false }, W = 3.7, Y = -1.2, white = P.whitewash;
-  // the hull: a flat side that narrows to a blunt bow
-  const out: [number, number][] = [[20, -W], [20, W], [-14, W], [-18.6, W * 0.62], [-20.6, 0], [-18.6, -W * 0.62], [-14, -W]];
-  const hull = new Bag(), belt = new Bag(), deck = new Bag();
-  const ring = (T: Bag, y0: number, y1: number, k0: number, k1: number) => out.forEach((p, i) => {
-    const r = out[(i + 1) % out.length]!;
-    T.quad([r[0] * k0, y0, z + r[1] * k0], [p[0] * k0, y0, z + p[1] * k0], [p[0] * k1, y1, z + p[1] * k1], [r[0] * k1, y1, z + r[1] * k1]);
+  return b.loose(() => {
+    const q = { jitter: false }, W = 3.7, Y = -1.2, white = P.whitewash;
+    // the hull: a flat side that narrows to a blunt bow
+    const out: [number, number][] = [[20, -W], [20, W], [-14, W], [-18.6, W * 0.62], [-20.6, 0], [-18.6, -W * 0.62], [-14, -W]];
+    const hull = new Bag(), belt = new Bag(), deck = new Bag();
+    const ring = (T: Bag, y0: number, y1: number, k0: number, k1: number) => out.forEach((p, i) => {
+      const r = out[(i + 1) % out.length]!;
+      T.quad([r[0] * k0, y0, z + r[1] * k0], [p[0] * k0, y0, z + p[1] * k0], [p[0] * k1, y1, z + p[1] * k1], [r[0] * k1, y1, z + r[1] * k1]);
+    });
+    const lid = (T: Bag, y: number) => { for (let i = 1; i + 1 < out.length; i++) T.tri([out[0]![0], y, z + out[0]![1]], [out[i + 1]![0], y, z + out[i + 1]![1]], [out[i]![0], y, z + out[i]![1]]); };
+    ring(hull, Y - 0.6, Y + 1.5, 0.96, 1);
+    ring(belt, Y - 0.05, Y + 0.3, 1.0, 1.004);
+    lid(deck, Y + 1.5);
+    hull.add(b, white);
+    belt.add(b, P.egyptianBlue);
+    deck.add(b, P.travertine);
+    const y1 = Y + 1.5, y2 = y1 + 2.5, y3 = y2 + 2.5;
+    b.box(32, y2 - y1, W * 2 - 0.5, white, { at: [2.6, y1, z], ...q });
+    b.box(30, y3 - y2, W * 2 - 0.9, white, { at: [3.4, y2, z], ...q });
+    b.box(35, 0.14, W * 2 + 0.3, white, { at: [2.3, y2 - 0.1, z], ...q });
+    b.box(33, 0.14, W * 2 + 0.3, white, { at: [3.1, y3 - 0.1, z], ...q });
+    const glass = new Bag(), iron = new Bag(), line = new Bag();
+    for (const s of [-1, 1]) {
+      const f = fr([0, 0, z], s > 0 ? 0 : Math.PI);
+      for (const x of spread(9, -11.6, 16.8)) glass.pane(f, s * x, y1 + 0.75, 2.7, 1.3, W - 0.22);
+      for (const x of spread(10, -10, 16.8)) glass.pane(f, s * x, y2 + 0.35, 1.9, 1.75, W - 0.42);
+      line.pane(f, s * 2.3, y2 - 0.08, 35, 0.1, W + 0.165).pane(f, s * 3.1, y3 - 0.08, 33, 0.1, W + 0.165);
+      const g = fr([0, 0, z + s * (W + 0.02)], s > 0 ? 0 : Math.PI);
+      rail(iron, g, s > 0 ? -15 : -19.6, s > 0 ? 19.6 : 15, y2, 0.95, 1.6);
+      rail(iron, g, s > 0 ? -13.2 : -19.4, s > 0 ? 19.4 : 13.2, y3, 0.95, 1.6);
+    }
+    rail(iron, fr([-13.3, 0, z], -Math.PI / 2), -W, W, y3, 0.95, 1.2);
+    rail(iron, fr([-15.1, 0, z], -Math.PI / 2), -W, W, y2, 0.95, 1.2);
+    // the bridge looks out over the bow from the cabin deck
+    glass.pane(fr([-11.62, 0, z], -Math.PI / 2), 0, y2 + 0.9, 5.4, 1.2, 0.02).pane(fr([-13.42, 0, z], -Math.PI / 2), 0, y1 + 0.8, 5.6, 1.3, 0.02);
+    glass.add(b, P.windowDark);
+    iron.add(b, P.steel);
+    line.add(b, P.egyptianBlue);
+    // the sun deck: an awning, loungers, a small pool, the funnel
+    b.box(13, 0.1, W * 2 - 1.2, P.linenSail, { at: [4.5, y3 + 2.3, z], ...q });
+    const post = new Bag(), o = fr([0, 0, z]), beds = new Bag();
+    for (const x of [-1.8, 4.5, 10.8]) for (const s of [-1, 1]) post.box(o, x - 0.05, x + 0.05, y3, y3 + 2.3, s * 2.9 - 0.05, s * 2.9 + 0.05);
+    post.add(b, P.steel);
+    for (const x of spread(5, -11.4, -3.4)) for (const s of [-1, 1]) lounger(beds, x, y3, z + s * 2.2, s > 0 ? Math.PI : 0);
+    b.loose(() => beds.add(b, P.whitewash));
+    b.box(4.2, 0.5, 3.2, white, { at: [14.2, y3, z], ...q });
+    b.box(3.6, 0.04, 2.6, POOL, { at: [14.2, y3 + 0.49, z], ...q });
+    b.box(1.6, 1.9, 2.2, P.egyptianBlue, { at: [17.8, y3, z] });
   });
-  const lid = (T: Bag, y: number) => { for (let i = 1; i + 1 < out.length; i++) T.tri([out[0]![0], y, z + out[0]![1]], [out[i + 1]![0], y, z + out[i + 1]![1]], [out[i]![0], y, z + out[i]![1]]); };
-  ring(hull, Y - 0.6, Y + 1.5, 0.96, 1);
-  ring(belt, Y - 0.05, Y + 0.3, 1.0, 1.004);
-  lid(deck, Y + 1.5);
-  hull.add(b, white);
-  belt.add(b, P.egyptianBlue);
-  deck.add(b, P.travertine);
-  const y1 = Y + 1.5, y2 = y1 + 2.5, y3 = y2 + 2.5;
-  b.box(32, y2 - y1, W * 2 - 0.5, white, { at: [2.6, y1, z], ...q });
-  b.box(30, y3 - y2, W * 2 - 0.9, white, { at: [3.4, y2, z], ...q });
-  b.box(35, 0.14, W * 2 + 0.3, white, { at: [2.3, y2 - 0.1, z], ...q });
-  b.box(33, 0.14, W * 2 + 0.3, white, { at: [3.1, y3 - 0.1, z], ...q });
-  const glass = new Bag(), iron = new Bag(), line = new Bag();
-  for (const s of [-1, 1]) {
-    const f = fr([0, 0, z], s > 0 ? 0 : Math.PI);
-    for (const x of spread(9, -11.6, 16.8)) glass.pane(f, s * x, y1 + 0.75, 2.7, 1.3, W - 0.22);
-    for (const x of spread(10, -10, 16.8)) glass.pane(f, s * x, y2 + 0.35, 1.9, 1.75, W - 0.42);
-    line.pane(f, s * 2.3, y2 - 0.08, 35, 0.1, W + 0.165).pane(f, s * 3.1, y3 - 0.08, 33, 0.1, W + 0.165);
-    const g = fr([0, 0, z + s * (W + 0.02)], s > 0 ? 0 : Math.PI);
-    rail(iron, g, s > 0 ? -15 : -19.6, s > 0 ? 19.6 : 15, y2, 0.95, 1.6);
-    rail(iron, g, s > 0 ? -13.2 : -19.4, s > 0 ? 19.4 : 13.2, y3, 0.95, 1.6);
-  }
-  rail(iron, fr([-13.3, 0, z], -Math.PI / 2), -W, W, y3, 0.95, 1.2);
-  rail(iron, fr([-15.1, 0, z], -Math.PI / 2), -W, W, y2, 0.95, 1.2);
-  // the bridge looks out over the bow from the cabin deck
-  glass.pane(fr([-11.62, 0, z], -Math.PI / 2), 0, y2 + 0.9, 5.4, 1.2, 0.02).pane(fr([-13.42, 0, z], -Math.PI / 2), 0, y1 + 0.8, 5.6, 1.3, 0.02);
-  glass.add(b, P.windowDark);
-  iron.add(b, P.steel);
-  line.add(b, P.egyptianBlue);
-  // the sun deck: an awning, loungers, a small pool, the funnel
-  b.box(13, 0.1, W * 2 - 1.2, P.linenSail, { at: [4.5, y3 + 2.3, z], ...q });
-  const post = new Bag(), o = fr([0, 0, z]), beds = new Bag();
-  for (const x of [-1.8, 4.5, 10.8]) for (const s of [-1, 1]) post.box(o, x - 0.05, x + 0.05, y3, y3 + 2.3, s * 2.9 - 0.05, s * 2.9 + 0.05);
-  post.add(b, P.steel);
-  for (const x of spread(5, -11.4, -3.4)) for (const s of [-1, 1]) lounger(beds, x, y3, z + s * 2.2, s > 0 ? Math.PI : 0);
-  beds.add(b, P.whitewash);
-  b.box(4.2, 0.5, 3.2, white, { at: [14.2, y3, z], ...q });
-  b.box(3.6, 0.04, 2.6, POOL, { at: [14.2, y3 + 0.49, z], ...q });
-  b.box(1.6, 1.9, 2.2, P.egyptianBlue, { at: [17.8, y3, z] });
 }
 
 export const domeHotel: BuildingDef = {
@@ -176,7 +178,7 @@ export const domeHotel: BuildingDef = {
     b.box(7.3, 0.06, 7.5, mix(POOL, P.slateBlue, 0.55), { at: [px, 0.47, pz], ...q });
     const R = new Bag();
     for (const z of [-3.2, -1.2, 1.2, 3.2]) for (const s of [-1, 1]) lounger(R, px + s * 5.2, 0.45, pz + z, (s * Math.PI) / 2);
-    R.add(b, P.linenSail);
+    b.loose(() => R.add(b, P.linenSail));
     for (const z of [-2.2, 2.2]) for (const s of [-1, 1]) shade(b, [px + s * 5.5, 0.45, pz + z], 1.3, P.reedMat, 2.3);
 
     // ---- the terrace restaurant: a palm-rib shade on built piers
@@ -185,16 +187,18 @@ export const domeHotel: BuildingDef = {
     Q.add(b, c.wall);
     for (const z of [-1.7, 1.7]) S.box(o, sx - 3.8, sx + 3.8, 2.75, 2.92, sz + z - 0.08, sz + z + 0.08, true);
     for (const x of spread(17, sx - 3.7, sx + 3.7)) S.box(o, x - 0.09, x + 0.09, 2.94, 3.0, sz - 2.2, sz + 2.2);
-    S.add(b, P.reedMat);
+    b.loose(() => S.add(b, P.reedMat));
     for (const x of [-1.6, 1.6]) {
       b.cyl(0.7, 0.4, c.trim, { at: [sx + x, 0, sz], segs: 8, ...q });
-      b.sym((s) => b.box(0.7, 0.35, 2.4, mix(c.wood, P.reliefRed, 0.6), { at: [sx + x + s * 1.15, 0, sz], ...q }));
+      b.loose(() => b.sym((s) => b.box(0.7, 0.35, 2.4, mix(c.wood, P.reliefRed, 0.6), { at: [sx + x + s * 1.15, 0, sz], ...q })));
     }
 
     // ---- palms, bougainvillea, jars, low lamps along the paths
     for (const [x, z, h] of [[-10, -8.4, 9], [-10.6, 0.4, 10], [7.6, -7.6, 9.5], [7.4, 3.2, 8.5], [-14.4, 7.4, 8]] as const) b.tree(h + b.range(-0.4, 0.4), { kind: 'palm', at: [x, 0, z] });
     for (const [x, z, r] of [[-11.7, -12.2, 0.9], [-12.4, -2.7, 0.8], [14.6, 1.0, 0.75]] as const) bloom(b, r, [x, 0, z], BOUGAINVILLEA, [1.1, 1, 0.9]);
-    for (const [x, z] of [[-3.1, -11.2], [1.2, -11.2]] as const) b.lathe([[0.16, 0], [0.42, 0.5], [0.34, 0.95], [0.2, 1.1]], P.terracotta, { at: [x, 0, z], segs: 7 });
+    b.loose(() => {
+      for (const [x, z] of [[-3.1, -11.2], [1.2, -11.2]] as const) b.lathe([[0.16, 0], [0.42, 0.5], [0.34, 0.95], [0.2, 1.1]], P.terracotta, { at: [x, 0, z], segs: 7 });
+    });
     const L = new Bag();
     for (const [x, z] of [[-11.9, -10.2], [-3.4, -10.6], [9.2, -9.6], [-12.8, 6.4], [-4, 7.6], [8, 6.2], [16.6, 7.8]] as const) {
       L.box(fr([x, 0, z]), -0.13, 0.13, 0, 0.6, -0.13, 0.13);

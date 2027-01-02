@@ -84,8 +84,10 @@ export const benchedHall: BuildingDef = {
     } else for (const z of [-5, -2.6, 0, 2.6, 5]) b.box(COLX * 2 + 0.8, 0.2, 0.22, P.cedarBeam, { at: [CX, 3.9, CZ + z], jitter: false });
 
     // ---- a reader's stool and stand in the middle, lamps on the columns
-    b.box(0.7, 0.9, 0.5, P.cedarBeam, { at: [CX, 0.1, CZ + 0.4] });
-    b.box(0.85, 0.07, 0.6, tint(P.cedarBeam, 0.06), { at: [CX, 1, CZ + 0.4], rot: [0.25, 0, 0] });
+    b.loose(() => {
+      b.box(0.7, 0.9, 0.5, P.cedarBeam, { at: [CX, 0.1, CZ + 0.4] });
+      b.box(0.85, 0.07, 0.6, tint(P.cedarBeam, 0.06), { at: [CX, 1, CZ + 0.4], rot: [0.25, 0, 0] });
+    });
     hangingLamp(b, CX, 2.5, CZ - 2.6, 3.95, 0.16);
     hangingLamp(b, CX, 2.5, CZ + 2.6, 3.95, 0.16);
 

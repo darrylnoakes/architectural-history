@@ -296,9 +296,11 @@ export function canalWalls(b: Builder): void {
 
 /** Earth banks of the early canal: clumps of reeds along the water's edge. */
 export function reeds(b: Builder, x: number, z: number, n = 5): void {
-  for (let k = 0; k < n; k++) {
-    b.cone(0.05, b.range(0.9, 1.5), tint(P.reed, b.range(-0.08, 0.02)), { at: [x + b.range(-0.5, 0.5), 0, z + b.range(-0.3, 0.3)], segs: 3 });
-  }
+  return b.lasting(() => {
+    for (let k = 0; k < n; k++) {
+      b.cone(0.05, b.range(0.9, 1.5), tint(P.reed, b.range(-0.08, 0.02)), { at: [x + b.range(-0.5, 0.5), 0, z + b.range(-0.3, 0.3)], segs: 3 });
+    }
+  });
 }
 
 // ------------------------------------------------------------------ boats
@@ -311,49 +313,51 @@ export function reeds(b: Builder, x: number, z: number, n = 5): void {
  *  - barge: a cement-hulled boat of the 1960s and 1970s, with a low cabin at the stern.
  */
 export function boat(b: Builder, kind: 'dugout' | 'covered' | 'sampan' | 'barge', at: Vec3, flip = false): void {
-  const L = kind === 'dugout' ? 5.2 : kind === 'barge' ? 11 : kind === 'covered' ? 7.4 : 6.2;
-  const B = kind === 'dugout' ? 0.7 : kind === 'barge' ? 2.6 : kind === 'covered' ? 1.8 : 1.6;
-  const D = kind === 'dugout' ? 0.5 : kind === 'barge' ? 1.0 : 0.72;
-  const hull = kind === 'dugout' ? P.bark : kind === 'barge' ? P.concreteDark : mix(P.tungOilWood, P.oakDark, 0.35);
-  b.group({ at: [at[0], WATER - D * 0.35, at[2]], rotY: flip ? Math.PI : 0 }, () => {
-    const h = L / 2;
-    const rake = kind === 'barge' ? 1.0 : L * 0.2;
-    const sheer = kind === 'barge' ? 0.15 : D * 0.35;
-    b.extrude(
-      [
-        [-h + rake, 0],
-        [h - rake, 0],
-        [h, D + sheer],
-        [h - 0.25, D + sheer],
-        [h - rake * 0.6, D],
-        [-h + rake * 0.6, D],
-        [-h + 0.25, D + sheer],
-        [-h, D + sheer],
-      ],
-      B,
-      hull,
-    );
-    // the open inside: a darker floor just under the gunwales
-    b.box(L - rake * 1.3, 0.04, B - 0.16, tint(hull, -0.12), { at: [0, D - 0.12, 0] });
-    if (kind === 'covered') {
-      // the awning of bamboo matting, blackened with tung oil and soot
-      b.vault(B - 0.1, L * 0.38, mix(P.lacquerBlack, P.reed, 0.25), { at: [-0.3, D - 0.05, 0], axis: 'x', squash: 0.75, segs: 8 });
-      b.vault(B - 0.05, L * 0.14, mix(P.lacquerBlack, P.reed, 0.4), { at: [-0.3 + L * 0.26, D - 0.05, 0], axis: 'x', squash: 0.7, segs: 8 });
-    }
-    if (kind === 'sampan' || kind === 'covered') {
-      // the sculling oar (yuloh) over the stern
-      b.beam([-h + 0.4, D + 0.3, 0.1], [-h - 1.6, -0.1, 0.25], 0.08, 0.06, P.tungOilWood);
-    }
-    if (kind === 'barge') {
-      b.box(2.2, 1.3, B - 0.4, P.cementRender, { at: [-h + 2.1, D, 0] });
-      b.box(2.5, 0.08, B - 0.2, P.steelRoofBlue, { at: [-h + 2.1, D + 1.3, 0] });
-      b.panel(0.6, 0.5, P.windowDark, { at: [-h + 3.21, D + 0.6, 0], facing: '+x' });
-      // a cargo of sand heaped in the hold
-      b.blob(1.6, P.sand, { at: [1.2, D - 0.35, 0], stretch: [2.0, 0.42, 0.62], detail: 1 });
-    }
-    if (kind === 'dugout') {
-      b.beam([0.4, D + 0.05, 0.2], [2.4, D + 0.05, -0.15], 0.05, 0.03, P.oak);
-    }
+  return b.loose(() => {
+    const L = kind === 'dugout' ? 5.2 : kind === 'barge' ? 11 : kind === 'covered' ? 7.4 : 6.2;
+    const B = kind === 'dugout' ? 0.7 : kind === 'barge' ? 2.6 : kind === 'covered' ? 1.8 : 1.6;
+    const D = kind === 'dugout' ? 0.5 : kind === 'barge' ? 1.0 : 0.72;
+    const hull = kind === 'dugout' ? P.bark : kind === 'barge' ? P.concreteDark : mix(P.tungOilWood, P.oakDark, 0.35);
+    b.group({ at: [at[0], WATER - D * 0.35, at[2]], rotY: flip ? Math.PI : 0 }, () => {
+      const h = L / 2;
+      const rake = kind === 'barge' ? 1.0 : L * 0.2;
+      const sheer = kind === 'barge' ? 0.15 : D * 0.35;
+      b.extrude(
+        [
+          [-h + rake, 0],
+          [h - rake, 0],
+          [h, D + sheer],
+          [h - 0.25, D + sheer],
+          [h - rake * 0.6, D],
+          [-h + rake * 0.6, D],
+          [-h + 0.25, D + sheer],
+          [-h, D + sheer],
+        ],
+        B,
+        hull,
+      );
+      // the open inside: a darker floor just under the gunwales
+      b.box(L - rake * 1.3, 0.04, B - 0.16, tint(hull, -0.12), { at: [0, D - 0.12, 0] });
+      if (kind === 'covered') {
+        // the awning of bamboo matting, blackened with tung oil and soot
+        b.vault(B - 0.1, L * 0.38, mix(P.lacquerBlack, P.reed, 0.25), { at: [-0.3, D - 0.05, 0], axis: 'x', squash: 0.75, segs: 8 });
+        b.vault(B - 0.05, L * 0.14, mix(P.lacquerBlack, P.reed, 0.4), { at: [-0.3 + L * 0.26, D - 0.05, 0], axis: 'x', squash: 0.7, segs: 8 });
+      }
+      if (kind === 'sampan' || kind === 'covered') {
+        // the sculling oar (yuloh) over the stern
+        b.beam([-h + 0.4, D + 0.3, 0.1], [-h - 1.6, -0.1, 0.25], 0.08, 0.06, P.tungOilWood);
+      }
+      if (kind === 'barge') {
+        b.box(2.2, 1.3, B - 0.4, P.cementRender, { at: [-h + 2.1, D, 0] });
+        b.box(2.5, 0.08, B - 0.2, P.steelRoofBlue, { at: [-h + 2.1, D + 1.3, 0] });
+        b.panel(0.6, 0.5, P.windowDark, { at: [-h + 3.21, D + 0.6, 0], facing: '+x' });
+        // a cargo of sand heaped in the hold
+        b.blob(1.6, P.sand, { at: [1.2, D - 0.35, 0], stretch: [2.0, 0.42, 0.62], detail: 1 });
+      }
+      if (kind === 'dugout') {
+        b.beam([0.4, D + 0.05, 0.2], [2.4, D + 0.05, -0.15], 0.05, 0.03, P.oak);
+      }
+    });
   });
 }
 

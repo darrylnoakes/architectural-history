@@ -55,37 +55,43 @@ export const sacredRock: BuildingDef = {
 
     // ---- the offerings: a board on trestles with jars and dishes, more jars on the ground
     const oz = pz + 3.7;
-    b.box(2.2, 0.08, 0.7, P.hinokiAged, { at: [px, 0.5, oz] });
-    b.sym((s) => b.box(0.1, 0.5, 0.6, P.hinokiAged, { at: [px + s * 0.9, 0, oz] }));
-    const jar = (x: number, y: number, z: number, h: number, col: number) =>
-      b.lathe([[h * 0.12, 0], [h * 0.36, h * 0.4], [h * 0.3, h * 0.68], [h * 0.15, h * 0.8], [h * 0.25, h], [0.01, h * 0.9]], col, { at: [x, y, z], segs: 8 });
-    const clay = [P.haniwa, tint(P.haniwa, 0.06), tint(P.haniwa, -0.06)];
-    [-0.75, -0.2, 0.3].forEach((x, i) => jar(px + x, 0.58, oz, 0.42 + i * 0.05, clay[i]));
-    b.lathe([[0.16, 0], [0.05, 0.12], [0.05, 0.2], [0.24, 0.32], [0.01, 0.24]], clay[1], { at: [px + 0.8, 0.58, oz], segs: 8 }); // a footed dish
-    b.sphere(0.16, P.shikkui, { at: [px + 0.8, 0.86, oz], segs: 6 });
-    [[-2.2, 0.2, 0.75], [-1.75, 0.75, 0.6], [2.0, 0.1, 0.8], [2.6, 0.5, 0.55]].forEach(([x, z, h], i) => jar(px + x, 0, oz + z, h, clay[i % 3]));
+    b.loose(() => {
+      b.box(2.2, 0.08, 0.7, P.hinokiAged, { at: [px, 0.5, oz] });
+      b.sym((s) => b.box(0.1, 0.5, 0.6, P.hinokiAged, { at: [px + s * 0.9, 0, oz] }));
+      const jar = (x: number, y: number, z: number, h: number, col: number) =>
+        b.lathe([[h * 0.12, 0], [h * 0.36, h * 0.4], [h * 0.3, h * 0.68], [h * 0.15, h * 0.8], [h * 0.25, h], [0.01, h * 0.9]], col, { at: [x, y, z], segs: 8 });
+      const clay = [P.haniwa, tint(P.haniwa, 0.06), tint(P.haniwa, -0.06)];
+      [-0.75, -0.2, 0.3].forEach((x, i) => jar(px + x, 0.58, oz, 0.42 + i * 0.05, clay[i]));
+      b.lathe([[0.16, 0], [0.05, 0.12], [0.05, 0.2], [0.24, 0.32], [0.01, 0.24]], clay[1], { at: [px + 0.8, 0.58, oz], segs: 8 }); // a footed dish
+      b.sphere(0.16, P.shikkui, { at: [px + 0.8, 0.86, oz], segs: 6 });
+      [[-2.2, 0.2, 0.75], [-1.75, 0.75, 0.6], [2.0, 0.1, 0.8], [2.6, 0.5, 0.55]].forEach(([x, z, h], i) => jar(px + x, 0, oz + z, h, clay[i % 3]));
+    });
     // a small fire for the rite
-    for (let i = 0; i < 5; i++) b.beam([px + 3.6 + Math.sin(i * 1.26) * 0.5, 0.05, pz + 4.6 + Math.cos(i * 1.26) * 0.5], [px + 3.6, 0.45, pz + 4.6], 0.1, 0.1, P.oakDark);
-    b.cone(0.22, 0.55, P.windowLit, { at: [px + 3.6, 0.15, pz + 4.6], segs: 5 });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.beam([px + 3.6 + Math.sin(i * 1.26) * 0.5, 0.05, pz + 4.6 + Math.cos(i * 1.26) * 0.5], [px + 3.6, 0.45, pz + 4.6], 0.1, 0.1, P.oakDark);
+      b.cone(0.22, 0.55, P.windowLit, { at: [px + 3.6, 0.15, pz + 4.6], segs: 5 });
+    });
     b.light([px + 3.6, 0, pz + 4.6], 5, 0xff9a50);
 
     // ---- the bank with the bells: an earth slope cut open, one bell laid in it, two waiting
     const [x0, , z0] = BANK;
     const earth = P.earth, turf = mix(P.leaf, P.grass, 0.4);
-    b.blob(3.4, turf, { at: [x0 - 3.3, 0, z0 - 1.6], stretch: [1.1, 0.4, 0.95], detail: 1, rotY: 0.3 });
-    b.blob(3.6, turf, { at: [x0 + 3.5, 0, z0 - 1.8], stretch: [1.05, 0.43, 0.95], detail: 1, rotY: 1.1 });
-    b.blob(3.8, turf, { at: [x0, 0, z0 - 3.7], stretch: [1.4, 0.42, 0.75], detail: 1, rotY: 2.1 });
+    b.solid(() => { b.blob(3.4, turf, { at: [x0 - 3.3, 0, z0 - 1.6], stretch: [1.1, 0.4, 0.95], detail: 1, rotY: 0.3 }); });
+    b.solid(() => { b.blob(3.6, turf, { at: [x0 + 3.5, 0, z0 - 1.8], stretch: [1.05, 0.43, 0.95], detail: 1, rotY: 1.1 }); });
+    b.solid(() => { b.blob(3.8, turf, { at: [x0, 0, z0 - 3.7], stretch: [1.4, 0.42, 0.75], detail: 1, rotY: 2.1 }); });
     b.box(3.4, 0.35, 3.4, earth, { at: [x0, 0, z0 - 0.2] });
     b.box(2.5, 0.04, 2.0, P.soil, { at: [x0, 0.35, z0 + 0.1] });
     b.blob(1.0, P.soil, { at: [x0 + 2.4, 0, z0 + 2.4], stretch: [1.2, 0.6, 0.9], detail: 1 });
     const dotaku = (h: number) => {
-      // an oval body, wide thin fins running round it, a flat loop on top
-      const w = h * 0.3;
-      const gold = mix(P.bronze, P.gold, 0.55);
-      b.group({ scale: [1, 1, 0.68] }, () => b.lathe([[w, 0], [w * 0.9, h * 0.3], [w * 0.72, h * 0.72], [0.01, h * 0.74]], gold, { segs: 10 }));
-      const loop: [number, number][] = [[-w * 1.28, 0], [w * 1.28, 0], [w * 0.98, h * 0.72], [w * 0.72, h * 0.92], [w * 0.3, h], [-w * 0.3, h], [-w * 0.72, h * 0.92], [-w * 0.98, h * 0.72]];
-      b.extrude(loop, 0.03, tint(gold, -0.05), { holes: [[[-w * 0.3, h * 0.78], [-w * 0.2, h * 0.9], [w * 0.2, h * 0.9], [w * 0.3, h * 0.78]]] });
-      for (const y of [0.05, 0.3, 0.52]) b.group({ at: [0, h * y, 0], scale: [1, 1, 0.68] }, () => b.cyl(w * (1.03 - y * 0.4), h * 0.045, tint(gold, -0.12), { segs: 10 }));
+      return b.loose(() => {
+        // an oval body, wide thin fins running round it, a flat loop on top
+        const w = h * 0.3;
+        const gold = mix(P.bronze, P.gold, 0.55);
+        b.group({ scale: [1, 1, 0.68] }, () => b.lathe([[w, 0], [w * 0.9, h * 0.3], [w * 0.72, h * 0.72], [0.01, h * 0.74]], gold, { segs: 10 }));
+        const loop: [number, number][] = [[-w * 1.28, 0], [w * 1.28, 0], [w * 0.98, h * 0.72], [w * 0.72, h * 0.92], [w * 0.3, h], [-w * 0.3, h], [-w * 0.72, h * 0.92], [-w * 0.98, h * 0.72]];
+        b.extrude(loop, 0.03, tint(gold, -0.05), { holes: [[[-w * 0.3, h * 0.78], [-w * 0.2, h * 0.9], [w * 0.2, h * 0.9], [w * 0.3, h * 0.78]]] });
+        for (const y of [0.05, 0.3, 0.52]) b.group({ at: [0, h * y, 0], scale: [1, 1, 0.68] }, () => b.cyl(w * (1.03 - y * 0.4), h * 0.045, tint(gold, -0.12), { segs: 10 }));
+      });
     };
     // laid on its side, fins upright, mouth to the left
     // (bells of about 100 BC are small, 0.4 to 0.6 m: the metre-high ones are three centuries later)

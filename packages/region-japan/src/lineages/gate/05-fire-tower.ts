@@ -64,29 +64,33 @@ function tower(b: Builder, wartime: boolean) {
 
 /** A hand-worked pump on a cart, as used from the 1890s: a brass air vessel between two long bars. */
 function handPump(b: Builder) {
-  b.box(0.8, 0.35, 1.6, P.doorRed, { at: [0, 0.45, 0] });
-  b.lathe([[0.16, 0], [0.24, 0.15], [0.22, 0.45], [0.08, 0.62], [0, 0.66]], P.gold, { at: [0, 0.8, 0], segs: 8 });
-  b.sym((s) => {
-    b.log(0.035, 1.9, P.hinokiAged, { at: [s * 0.5, 1.25, 0], segs: 5, axis: 'z' });
-    for (const z of [-0.55, 0.55]) b.log(0.34, 0.08, P.oakDark, { at: [s * 0.48, 0, z], segs: 10 });
+  return b.loose(() => {
+    b.box(0.8, 0.35, 1.6, P.doorRed, { at: [0, 0.45, 0] });
+    b.lathe([[0.16, 0], [0.24, 0.15], [0.22, 0.45], [0.08, 0.62], [0, 0.66]], P.gold, { at: [0, 0.8, 0], segs: 8 });
+    b.sym((s) => {
+      b.log(0.035, 1.9, P.hinokiAged, { at: [s * 0.5, 1.25, 0], segs: 5, axis: 'z' });
+      for (const z of [-0.55, 0.55]) b.log(0.34, 0.08, P.oakDark, { at: [s * 0.48, 0, z], segs: 10 });
+    });
   });
 }
 
 /** A motor pump of the 1920s: open cab, bonnet, brass rail and coiled hose; nose toward local +Z. */
 function motorPump(b: Builder) {
-  const red = P.doorRed;
-  b.box(1.5, 0.16, 4.3, P.black, { at: [0, 0.5, 0] });
-  b.box(0.95, 0.72, 1.25, red, { at: [0, 0.66, 1.35] });
-  b.box(0.8, 0.6, 0.08, P.gold, { at: [0, 0.72, 2.0] });
-  b.box(1.5, 0.5, 0.8, red, { at: [0, 0.66, 0.3] });
-  b.box(1.4, 0.5, 0.14, P.black, { at: [0, 1.1, -0.05] });
-  b.box(1.5, 0.75, 1.9, red, { at: [0, 0.66, -1.15] });
-  b.log(0.33, 1.2, P.rushMat, { at: [0, 1.4, -0.7], segs: 9 });
-  b.sym((s) => {
-    b.box(0.05, 0.06, 2.3, P.gold, { at: [s * 0.78, 1.62, -1.1] });
-    b.box(0.1, 0.08, 2.9, P.hinokiAged, { at: [s * 0.68, 1.75, -0.9] });
-    b.sphere(0.14, P.cream, { at: [s * 0.42, 1.25, 1.98], segs: 6 });
-    for (const z of [-1.35, 1.35]) b.log(0.42, 0.14, 0x1d1d1f, { at: [s * 0.76, 0, z], segs: 10 });
+  return b.loose(() => {
+    const red = P.doorRed;
+    b.box(1.5, 0.16, 4.3, P.black, { at: [0, 0.5, 0] });
+    b.box(0.95, 0.72, 1.25, red, { at: [0, 0.66, 1.35] });
+    b.box(0.8, 0.6, 0.08, P.gold, { at: [0, 0.72, 2.0] });
+    b.box(1.5, 0.5, 0.8, red, { at: [0, 0.66, 0.3] });
+    b.box(1.4, 0.5, 0.14, P.black, { at: [0, 1.1, -0.05] });
+    b.box(1.5, 0.75, 1.9, red, { at: [0, 0.66, -1.15] });
+    b.log(0.33, 1.2, P.rushMat, { at: [0, 1.4, -0.7], segs: 9 });
+    b.sym((s) => {
+      b.box(0.05, 0.06, 2.3, P.gold, { at: [s * 0.78, 1.62, -1.1] });
+      b.box(0.1, 0.08, 2.9, P.hinokiAged, { at: [s * 0.68, 1.75, -0.9] });
+      b.sphere(0.14, P.cream, { at: [s * 0.42, 1.25, 1.98], segs: 6 });
+      for (const z of [-1.35, 1.35]) b.log(0.42, 0.14, 0x1d1d1f, { at: [s * 0.76, 0, z], segs: 10 });
+    });
   });
 }
 
@@ -137,7 +141,7 @@ export const fireTower: BuildingDef = {
       b.group({ at: [-3.4, 0.1, 1.2] }, () => motorPump(b));
       b.group({ at: [0.2, 0.1, 2.2] }, () => handPump(b));
       // hoses hung to dry and coats on the back wall
-      for (let i = 0; i < 6; i++) b.box(0.24, 1.3, 0.06, i % 2 ? P.norenIndigo : P.rushMat, { at: [-0.9 + i * 0.4, 1.2, -zf + 0.3] });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.box(0.24, 1.3, 0.06, i % 2 ? P.norenIndigo : P.rushMat, { at: [-0.9 + i * 0.4, 1.2, -zf + 0.3] }); });
       // the door to the hall, with a small canopy
       b.box(1.5, 0.14, 0.8, trim, { at: [3.8, 2.55, zf + 0.4] });
       b.box(1.7, 0.16, 0.6, P.concrete, { at: [3.8, 0, zf + 0.3] });
@@ -213,15 +217,17 @@ export const fireTower: BuildingDef = {
     tower(b, war);
     b.collider(4.2, 4.2, { at: [-8.6, 0, 9.2] });
     if (war) {
-      for (let i = 0; i < 6; i++) b.cyl(0.19, 0.34, i % 2 ? P.tinRoof : P.sugiBoard, { at: [-5.75, 0.04, -7.9 + i * 0.44], rTop: 0.23, segs: 8, ...NJ });
-      for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r; i++) b.blob(0.3, mix(P.sand, P.earth, 0.4), { at: [6.0, 0.17 + r * 0.27, 6.9 + (i - (4 - r) / 2) * 0.55 + 0.6], stretch: [0.75, 0.5, 1], detail: 0, ...NJ });
+      b.loose(() => { for (let i = 0; i < 6; i++) b.cyl(0.19, 0.34, i % 2 ? P.tinRoof : P.sugiBoard, { at: [-5.75, 0.04, -7.9 + i * 0.44], rTop: 0.23, segs: 8, ...NJ }); });
+      b.loose(() => { for (let r = 0; r < 3; r++) for (let i = 0; i < 5 - r; i++) b.blob(0.3, mix(P.sand, P.earth, 0.4), { at: [6.0, 0.17 + r * 0.27, 6.9 + (i - (4 - r) / 2) * 0.55 + 0.6], stretch: [0.75, 0.5, 1], detail: 0, ...NJ }); });
       b.box(1.6, 0.75, 0.9, P.concrete, { at: [-6.6, 0, 6.3], ...NJ });
       b.box(1.3, 0.03, 0.6, P.water, { at: [-6.6, 0.75, 6.3], mat: 'glass', ...NJ });
       // fire-beaters: rope mops on poles by the door
-      for (let i = 0; i < 3; i++) {
-        b.beam([-5.85, 0.05, -5.9 + i * 0.3], [-6.0, 2.0, -5.9 + i * 0.3], 0.04, 0.04, P.bamboo, NJ);
-        b.cone(0.13, 0.45, P.rushMat, { at: [-5.99, 1.75, -5.9 + i * 0.3], segs: 6, ...NJ });
-      }
+      b.loose(() => {
+        for (let i = 0; i < 3; i++) {
+          b.beam([-5.85, 0.05, -5.9 + i * 0.3], [-6.0, 2.0, -5.9 + i * 0.3], 0.04, 0.04, P.bamboo, NJ);
+          b.cone(0.13, 0.45, P.rushMat, { at: [-5.99, 1.75, -5.9 + i * 0.3], segs: 6, ...NJ });
+        }
+      });
     }
   },
 };

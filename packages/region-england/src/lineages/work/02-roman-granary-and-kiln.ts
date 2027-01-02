@@ -3,7 +3,9 @@ import { BANK, WATER, riverWall } from './shared';
 
 /** A Roman pot (jar or flagon) of height h, on `at`. */
 function pot(b: Builder, x: number, y: number, z: number, h: number, col: number) {
-  b.lathe([[0.01, 0], [h * 0.22, 0.02], [h * 0.34, h * 0.35], [h * 0.3, h * 0.7], [h * 0.14, h * 0.88], [h * 0.17, h]], col, { at: [x, y, z], segs: 8 });
+  return b.loose(() => {
+    b.lathe([[0.01, 0], [h * 0.22, 0.02], [h * 0.34, h * 0.35], [h * 0.3, h * 0.7], [h * 0.14, h * 0.88], [h * 0.17, h]], col, { at: [x, y, z], segs: 8 });
+  });
 }
 
 export const romanGranaryAndKiln: BuildingDef = {
@@ -73,7 +75,9 @@ export const romanGranaryAndKiln: BuildingDef = {
     b.panel(2.0, 2.4, P.oakDark, { at: [ex, floor + 0.12, gz], facing: '+x', shape: 'round' });
     b.stairs(1.4, floor, 1.6, 5, stone, { at: [ex + 1.6, 0, gz + 3.0] });
     // sacks on the platform
-    for (let i = 0; i < 3; i++) b.blob(0.32, P.wattle, { at: [ex + 1.7, floor + 0.4, gz - 1.4 + i * 0.6], stretch: [1, 1.3, 1] });
+    b.loose(() => {
+      for (let i = 0; i < 3; i++) b.blob(0.32, P.wattle, { at: [ex + 1.7, floor + 0.4, gz - 1.4 + i * 0.6], stretch: [1, 1.3, 1] });
+    });
 
     // ---- potter's workshop: a timber shed open to the yard
     const wx = -9;
@@ -88,7 +92,7 @@ export const romanGranaryAndKiln: BuildingDef = {
     b.gable(ww, wd, 1.2, tile, { at: [wx, 2.7, wz], overhang: 0.45, wall: P.daub });
     // potter's wheel, a bench of pots and a clay heap
     b.cyl(0.4, 0.7, P.oakDark, { at: [wx - 1.6, 0, wz + 0.5], rTop: 0.45, segs: 10 });
-    b.box(3.2, 0.8, 0.6, P.oak, { at: [wx + 1.4, 0, wz - 1.6] });
+    b.loose(() => b.box(3.2, 0.8, 0.6, P.oak, { at: [wx + 1.4, 0, wz - 1.6] }));
     for (let i = 0; i < 6; i++) pot(b, wx + 0.2 + i * 0.48, 0.8, wz - 1.6, 0.42, i % 2 ? P.concreteDark : P.terracotta);
     b.blob(0.55, P.soil, { at: [wx + 3.0, 0.2, wz + 1.3], stretch: [1, 0.6, 1] });
 
@@ -104,17 +108,21 @@ export const romanGranaryAndKiln: BuildingDef = {
     b.box(1.6, 0.25, 0.2, P.cob, { at: [kx, 0, kz + 3.85] });
     b.sym((s) => b.box(0.2, 0.25, 1.4, P.cob, { at: [kx + s * 0.85, 0, kz + 3.1] }));
     // fuel and finished pots
-    for (let i = 0; i < 5; i++) b.log(0.09, 1.3, P.bark, { at: [kx + 2.2, (i % 2) * 0.17, kz + 2.4 + i * 0.12], axis: 'z' });
+    b.loose(() => {
+      for (let i = 0; i < 5; i++) b.log(0.09, 1.3, P.bark, { at: [kx + 2.2, (i % 2) * 0.17, kz + 2.4 + i * 0.12], axis: 'z' });
+    });
     for (let i = 0; i < 8; i++) pot(b, kx - 3.2 + (i % 4) * 0.5, 0, kz - 0.2 + Math.floor(i / 4) * 0.55, 0.55, i % 3 ? P.concreteDark : P.terracotta);
 
     // ---- the quay: a timber revetment with a wharf and a moored barge
     riverWall(b, -17, 17, P.oak);
     for (let i = 0; i < 18; i++) b.box(0.22, 1.6, 0.22, P.oakDark, { at: [-16.8 + i * 1.98, WATER - 0.3, BANK - 0.3] });
     b.box(34, 0.2, 0.25, P.oakDark, { at: [0, 0.05, BANK - 0.3] });
-    b.group({ at: [-6, WATER - 0.25, BANK - 2.2] }, () => {
-      b.box(9, 0.6, 2.4, P.oakDark);
-      b.box(8.4, 0.12, 2.0, P.oak, { at: [0, 0.48, 0] });
-      for (let i = 0; i < 6; i++) b.blob(0.32, P.wattle, { at: [-2.6 + i * 1.0, 0.85, 0], stretch: [1, 1.2, 1] });
+    b.loose(() => {
+      b.group({ at: [-6, WATER - 0.25, BANK - 2.2] }, () => {
+        b.box(9, 0.6, 2.4, P.oakDark);
+        b.box(8.4, 0.12, 2.0, P.oak, { at: [0, 0.48, 0] });
+        for (let i = 0; i < 6; i++) b.blob(0.32, P.wattle, { at: [-2.6 + i * 1.0, 0.85, 0], stretch: [1, 1.2, 1] });
+      });
     });
     // bollard posts on the quay
     for (const x of [-12, -1]) b.cyl(0.15, 0.7, P.oakDark, { at: [x, 0, BANK + 0.6], segs: 6 });

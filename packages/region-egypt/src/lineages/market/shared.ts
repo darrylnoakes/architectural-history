@@ -193,20 +193,22 @@ export function battered(b: Builder, w: number, h: number, d: number, inset: num
  * second colour is given, with a short valance and, if `posts`, two poles under the low edge.
  */
 export function awning(b: Builder, x0: number, x1: number, z0: number, y0: number, z1: number, y1: number, color: number, o: { stripe?: number; posts?: number; sag?: number; valance?: number } = {}): void {
-  const main: number[] = [], alt: number[] = [];
-  const n = o.stripe === undefined ? 1 : Math.max(3, Math.round((x1 - x0) / 0.7) | 1);
-  const sag = o.sag ?? 0.12, v = o.valance ?? 0.18;
-  const row: Pt[] = [[z0, y0], [(z0 + z1) / 2, (y0 + y1) / 2 - sag], [z1, y1], [z1, y1 - v]];
-  for (let i = 0; i < n; i++) {
-    const a = x0 + ((x1 - x0) * i) / n, c = x0 + ((x1 - x0) * (i + 1)) / n, p = i % 2 ? alt : main;
-    for (let k = 0; k < 3; k++) {
-      const [za, ya] = row[k], [zc, yc] = row[k + 1];
-      p.push(a, ya, za, a, yc, zc, c, yc, zc, a, ya, za, c, yc, zc, c, ya, za);
+  return b.loose(() => {
+    const main: number[] = [], alt: number[] = [];
+    const n = o.stripe === undefined ? 1 : Math.max(3, Math.round((x1 - x0) / 0.7) | 1);
+    const sag = o.sag ?? 0.12, v = o.valance ?? 0.18;
+    const row: Pt[] = [[z0, y0], [(z0 + z1) / 2, (y0 + y1) / 2 - sag], [z1, y1], [z1, y1 - v]];
+    for (let i = 0; i < n; i++) {
+      const a = x0 + ((x1 - x0) * i) / n, c = x0 + ((x1 - x0) * (i + 1)) / n, p = i % 2 ? alt : main;
+      for (let k = 0; k < 3; k++) {
+        const [za, ya] = row[k], [zc, yc] = row[k + 1];
+        p.push(a, ya, za, a, yc, zc, c, yc, zc, a, ya, za, c, yc, zc, c, ya, za);
+      }
     }
-  }
-  mesh(b, main, color);
-  if (o.stripe !== undefined) mesh(b, alt, o.stripe);
-  if (o.posts !== undefined) for (const x of [x0 + 0.06, x1 - 0.06]) b.cyl(0.045, y1 - o.posts + 0.05, P.palmLog, { at: [x, o.posts, z1 - 0.04], segs: 4, ...Q });
+    mesh(b, main, color);
+    if (o.stripe !== undefined) mesh(b, alt, o.stripe);
+    if (o.posts !== undefined) for (const x of [x0 + 0.06, x1 - 0.06]) b.cyl(0.045, y1 - o.posts + 0.05, P.palmLog, { at: [x, o.posts, z1 - 0.04], segs: 4, ...Q });
+  });
 }
 
 /** A drum or cone without lids from y0 to y1: two triangles a side. */
@@ -223,47 +225,59 @@ export function tank(b: Builder, x: number, y: number, z: number, color: number)
 
 /** A heap of grain, salt or spice. */
 export function heap(b: Builder, at: Vec3, r: number, color: number, k = 0.6): void {
-  const p: number[] = [];
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * Math.PI * 2, c = ((i + 1) / 7) * Math.PI * 2;
-    p.push(r * Math.cos(c), 0, r * Math.sin(c), r * Math.cos(a), 0, r * Math.sin(a), 0, r * k, 0);
-  }
-  mesh(b, p, color, at);
+  return b.loose(() => {
+    const p: number[] = [];
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2, c = ((i + 1) / 7) * Math.PI * 2;
+      p.push(r * Math.cos(c), 0, r * Math.sin(c), r * Math.cos(a), 0, r * Math.sin(a), 0, r * k, 0);
+    }
+    mesh(b, p, color, at);
+  });
 }
 /** A full sack, standing or lying. */
 export function sack(b: Builder, at: Vec3, color: number, rotY = 0, lying = false): void {
-  b.blob(0.36, color, { at: [at[0], at[1] + (lying ? 0.22 : 0.4), at[2]], stretch: lying ? [1.5, 0.66, 0.85] : [0.85, 1.2, 0.75], detail: 0, rotY, ...Q });
+  return b.loose(() => {
+    b.blob(0.36, color, { at: [at[0], at[1] + (lying ? 0.22 : 0.4), at[2]], stretch: lying ? [1.5, 0.66, 0.85] : [0.85, 1.2, 0.75], detail: 0, rotY, ...Q });
+  });
 }
 /** A round basket heaped with something. */
 export function basket(b: Builder, at: Vec3, r: number, fill: number): void {
-  b.cyl(r * 0.75, r * 0.6, P.reedMat, { at, rTop: r, segs: 7, ...Q });
-  b.cone(r * 0.94, r * 0.55, fill, { at: [at[0], at[1] + r * 0.56, at[2]], segs: 7, ...Q });
+  return b.loose(() => {
+    b.cyl(r * 0.75, r * 0.6, P.reedMat, { at, rTop: r, segs: 7, ...Q });
+    b.cone(r * 0.94, r * 0.55, fill, { at: [at[0], at[1] + r * 0.56, at[2]], segs: 7, ...Q });
+  });
 }
 /** A round-bellied pot. */
 export function pot(b: Builder, at: Vec3, r: number, color: number): void {
-  b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.62, r * 1.72]], color, { at, segs: 6, ...Q });
+  return b.loose(() => {
+    b.lathe([[r * 0.5, 0], [r, r * 0.8], [r * 0.5, r * 1.5], [r * 0.62, r * 1.72]], color, { at, segs: 6, ...Q });
+  });
 }
 /** A pyramid of pots, n along the foot. */
 export function potStack(b: Builder, at: Vec3, n: number, r: number, color: number): void {
-  for (let j = 0; j < n; j++) for (let i = 0; i < n - j; i++) pot(b, [at[0] + (i - (n - 1 - j) / 2) * r * 2.05, at[1] + j * r * 1.45, at[2]], r, tint(color, ((i * 3 + j) % 3) * 0.03 - 0.03));
+  return b.loose(() => {
+    for (let j = 0; j < n; j++) for (let i = 0; i < n - j; i++) pot(b, [at[0] + (i - (n - 1 - j) / 2) * r * 2.05, at[1] + j * r * 1.45, at[2]], r, tint(color, ((i * 3 + j) % 3) * 0.03 - 0.03));
+  });
 }
 
 /** A person as a plain peg of cloth with a head. `bare`: a white kilt and a bare chest. `head` is a turban, a veil or black hair. */
 export function person(b: Builder, at: Vec3, cloth: number, o: { sit?: boolean; bare?: boolean; head?: number; lean?: number } = {}): void {
-  const skin = 0x8d5b3d;
-  const h = o.sit ? 0.62 : 1.32;
-  // drums and cones without lids, a head and a cap of hair or cloth: 30 to 40 triangles
-  const part = (y: number, r0: number, r1: number, l: number, c: number, n = 5) => b.add(new THREE.CylinderGeometry(r1, r0, l, n, 1, true), c, { at: [at[0], at[1] + y + l / 2, at[2]], ...Q });
-  if (o.bare) {
-    const k = o.sit ? 0.24 : 0.78;
-    part(0, o.sit ? 0.32 : 0.2, 0.17, k, cloth);
-    part(k, 0.13, 0.19, h - k, skin);
-  } else part(0, o.sit ? 0.32 : 0.24, 0.15, h, cloth);
-  part(h - 0.03, 0.09, 0.14, 0.24, skin);
-  part(h + 0.16, 0.155, 0.115, 0.13, o.head ?? 0x2b2320);
-  const lid = new THREE.CircleGeometry(0.115, 5, Math.PI / 10);
-  lid.rotateX(-Math.PI / 2);
-  b.add(lid, o.head ?? 0x2b2320, { at: [at[0], at[1] + h + 0.29, at[2]], ...Q });
+  return b.loose(() => {
+    const skin = 0x8d5b3d;
+    const h = o.sit ? 0.62 : 1.32;
+    // drums and cones without lids, a head and a cap of hair or cloth: 30 to 40 triangles
+    const part = (y: number, r0: number, r1: number, l: number, c: number, n = 5) => b.add(new THREE.CylinderGeometry(r1, r0, l, n, 1, true), c, { at: [at[0], at[1] + y + l / 2, at[2]], ...Q });
+    if (o.bare) {
+      const k = o.sit ? 0.24 : 0.78;
+      part(0, o.sit ? 0.32 : 0.2, 0.17, k, cloth);
+      part(k, 0.13, 0.19, h - k, skin);
+    } else part(0, o.sit ? 0.32 : 0.24, 0.15, h, cloth);
+    part(h - 0.03, 0.09, 0.14, 0.24, skin);
+    part(h + 0.16, 0.155, 0.115, 0.13, o.head ?? 0x2b2320);
+    const lid = new THREE.CircleGeometry(0.115, 5, Math.PI / 10);
+    lid.rotateX(-Math.PI / 2);
+    b.add(lid, o.head ?? 0x2b2320, { at: [at[0], at[1] + h + 0.29, at[2]], ...Q });
+  });
 }
 
 /** The two leaves of a plank door. */
@@ -274,8 +288,10 @@ export function leaves(b: Builder, w: number, h: number, color: number, at: Vec3
 
 /** An oil lamp: a flame on a dish, lighting the floor or ground at height y. */
 export function flame(b: Builder, at: Vec3, r = 2.2, y = 0): void {
-  b.box(0.11, 0.17, 0.11, P.windowLit, { at, ...Q });
-  b.light([at[0], y, at[2] + 0.3], r, 0xff9a48);
+  return b.loose(() => {
+    b.box(0.11, 0.17, 0.11, P.windowLit, { at, ...Q });
+    b.light([at[0], y, at[2] + 0.3], r, 0xff9a48);
+  });
 }
 
 /** Abstract strokes on a signboard: they stand for writing and say nothing. */
@@ -305,25 +321,33 @@ export function acUnit(b: Builder, at: Vec3, facing: Facing = '+z'): void {
 
 /** A tall jar with a pointed foot and a neck, as made here from the pharaohs to the Romans, leaning if `lean`. */
 export function amphora(b: Builder, at: Vec3, h: number, color: number, lean = 0): void {
-  b.lathe([[h * 0.05, 0], [h * 0.2, h * 0.5], [h * 0.07, h * 0.82], [h * 0.1, h]], color, { at, segs: 5, rot: [lean, 0, 0], ...Q });
+  return b.loose(() => {
+    b.lathe([[h * 0.05, 0], [h * 0.2, h * 0.5], [h * 0.07, h * 0.82], [h * 0.1, h]], color, { at, segs: 5, rot: [lean, 0, 0], ...Q });
+  });
 }
 
 /** A row of tall jars along X, standing or leaning back on a wall behind them. */
 export function jarRow(b: Builder, x0: number, x1: number, n: number, y: number, z: number, h: number, color: number): void {
-  for (let i = 0; i < n; i++) amphora(b, [x0 + ((x1 - x0) * i) / Math.max(1, n - 1), y, z], h, tint(color, ((i * 5) % 3) * 0.03 - 0.03));
+  return b.loose(() => {
+    for (let i = 0; i < n; i++) amphora(b, [x0 + ((x1 - x0) * i) / Math.max(1, n - 1), y, z], h, tint(color, ((i * 5) % 3) * 0.03 - 0.03));
+  });
 }
 
 /** Bales or chests stacked without gaps: each is [x, y, z of the foot's middle, w, h, d]. */
 export function bales(b: Builder, list: [number, number, number, number, number, number][], color: number, rope: number = P.palmLog): void {
-  boxes(b, list.map(([x, y, z, w, h, d]): Box6 => [x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]), color);
-  boxes(b, list.flatMap(([x, y, z, w, h, d]): Box6[] => [-0.25, 0.25].map((k): Box6 => [x + k * w - 0.03, x + k * w + 0.03, y, y + h + 0.015, z - d / 2 - 0.015, z + d / 2 + 0.015])), rope);
+  return b.loose(() => {
+    boxes(b, list.map(([x, y, z, w, h, d]): Box6 => [x - w / 2, x + w / 2, y, y + h, z - d / 2, z + d / 2]), color);
+    boxes(b, list.flatMap(([x, y, z, w, h, d]): Box6[] => [-0.25, 0.25].map((k): Box6 => [x + k * w - 0.03, x + k * w + 0.03, y, y + h + 0.015, z - d / 2 - 0.015, z + d / 2 + 0.015])), rope);
+  });
 }
 
 /** Lengths of cloth hanging from a rod along X at height y, each `drop` long. */
 export function hangings(b: Builder, x0: number, x1: number, y: number, z: number, cols: readonly number[], drop = 1.2, rod: number | null = P.palmLog): void {
-  const k = (x1 - x0) / cols.length;
-  cols.forEach((c, i) => boxes(b, [[x0 + i * k + k * 0.06, x0 + (i + 1) * k - k * 0.06, y - drop * (0.75 + ((i * 7) % 4) * 0.08), y, z - 0.025, z + 0.025]], c));
-  if (rod !== null) b.beam([x0 - 0.1, y, z], [x1 + 0.1, y, z], 0.06, 0.06, rod, Q);
+  return b.loose(() => {
+    const k = (x1 - x0) / cols.length;
+    cols.forEach((c, i) => boxes(b, [[x0 + i * k + k * 0.06, x0 + (i + 1) * k - k * 0.06, y - drop * (0.75 + ((i * 7) % 4) * 0.08), y, z - 0.025, z + 0.025]], c));
+    if (rod !== null) b.beam([x0 - 0.1, y, z], [x1 + 0.1, y, z], 0.06, 0.06, rod, Q);
+  });
 }
 
 /** Posts of palm or acacia, four-sided, as one piece: [x, y foot, z, height]. */
@@ -333,10 +357,12 @@ export function poles(b: Builder, list: [number, number, number, number][], colo
 
 /** A mat of palm leaf on a slope: high at z0 (y0), low at z1 (y1), its weave shown as darker strips, on four posts from height `foot`. */
 export function matRoof(b: Builder, x0: number, x1: number, z0: number, y0: number, z1: number, y1: number, color: number, foot?: number): void {
-  awning(b, x0, x1, z0, y0, z1, y1, color, { stripe: tint(color, -0.07), valance: 0.1, sag: 0.12 });
-  if (foot === undefined) return;
-  poles(b, [[x0 + 0.1, foot, z0 + 0.05, y0 - foot], [x1 - 0.1, foot, z0 + 0.05, y0 - foot], [x0 + 0.1, foot, z1 - 0.08, y1 - foot], [x1 - 0.1, foot, z1 - 0.08, y1 - foot]]);
-  for (const [z, y] of [[z0 + 0.05, y0], [z1 - 0.08, y1]]) b.beam([x0 - 0.15, y - 0.06, z], [x1 + 0.15, y - 0.06, z], 0.08, 0.08, P.palmLog, Q);
+  return b.loose(() => {
+    awning(b, x0, x1, z0, y0, z1, y1, color, { stripe: tint(color, -0.07), valance: 0.1, sag: 0.12 });
+    if (foot === undefined) return;
+    poles(b, [[x0 + 0.1, foot, z0 + 0.05, y0 - foot], [x1 - 0.1, foot, z0 + 0.05, y0 - foot], [x0 + 0.1, foot, z1 - 0.08, y1 - foot], [x1 - 0.1, foot, z1 - 0.08, y1 - foot]]);
+    for (const [z, y] of [[z0 + 0.05, y0], [z1 - 0.08, y1]]) b.beam([x0 - 0.15, y - 0.06, z], [x1 + 0.15, y - 0.06, z], 0.08, 0.08, P.palmLog, Q);
+  });
 }
 
 /** A flat mud roof inside its parapet over x0..x1, z0..z1; y is the top of the walls. */

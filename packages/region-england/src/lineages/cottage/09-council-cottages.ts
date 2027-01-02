@@ -85,13 +85,13 @@ export const councilCottages: BuildingDef = {
       b.box(0.9, 0.05, 7 - ZF - 0.3, P.paving, { at: [dx, 0, (7 + ZF + 0.3) / 2] });
       const left = x - hw / 2 + 0.15;
       const right = x + hw / 2 - 0.15;
-      if (dx - 0.6 > left) b.box(dx - 0.6 - left, 0.95, 0.55, P.hedge, { at: [(left + dx - 0.6) / 2, 0, 6.6] });
-      if (right > dx + 0.6) b.box(right - dx - 0.6, 0.95, 0.55, P.hedge, { at: [(right + dx + 0.6) / 2, 0, 6.6] });
+      if (dx - 0.6 > left) b.lasting(() => b.box(dx - 0.6 - left, 0.95, 0.55, P.hedge, { at: [(left + dx - 0.6) / 2, 0, 6.6] }));
+      if (right > dx + 0.6) b.lasting(() => b.box(right - dx - 0.6, 0.95, 0.55, P.hedge, { at: [(right + dx + 0.6) / 2, 0, 6.6] }));
       b.box(0.9, 0.9, 0.05, joinery, { at: [dx, 0, 6.6] });
-      if (i > 0) b.box(0.4, 0.75, 7 - ZF - 0.9, P.hedge, { at: [x - hw / 2, 0, (7 + ZF + 0.5) / 2] });
+      if (i > 0) b.lasting(() => b.box(0.4, 0.75, 7 - ZF - 0.9, P.hedge, { at: [x - hw / 2, 0, (7 + ZF + 0.5) / 2] }));
       // back garden: fences and a vegetable plot
       if (i > 0) hurdles(b, [x - hw / 2, ZF - D], [x - hw / 2, -6.9], { h: 1.2, color: tint(P.oakSilver, -0.08), post: P.oakSilver });
-      b.box(4.2, 0.25, 0.5, b.pick([P.leaf, P.leafDark]), { at: [x, 0, -6.35] });
+      b.lasting(() => b.box(4.2, 0.25, 0.5, b.pick([P.leaf, P.leafDark]), { at: [x, 0, -6.35] }));
     }
     hurdles(b, [-L / 2, -6.9], [L / 2, -6.9], { h: 1.2, color: tint(P.oakSilver, -0.08), post: P.oakSilver });
     b.box(L, 0.03, 7 - ZF, P.grass, { at: [0, 0, (7 + ZF) / 2] });

@@ -1410,3 +1410,77 @@ A lineage's `index.ts` lists its stages. Besides `from`, a stage can say when it
 being built (`builtUntil`) and what became of it if nothing replaced it in time (`end`: renewed,
 ruined or cleared). Ruins need no modelling: any building can be shown as its own ruin. The rules
 are set out under "Timing rules" in `docs/LINEAGES.md`.
+
+## What a ruin keeps
+
+The town shows an abandoned building as a model of its own, made from the pieces of the building that
+stood there (`packages/kit/src/ruin.ts`). Nothing needs to be drawn for it. The kit reads the model
+and does this:
+
+- **Walls become walls with a thickness.** A solid box drawn as the body of a house becomes four
+  walls round an open floor. A panel against another is its facing. The upright faces are found in
+  whatever way they were drawn (boxes, outlines, bags of triangles).
+- **Windows and doors become holes.** Glass, dark panels, shutters and door leaves on the face of a
+  wall are cut through it. Frames and sills break with the wall round them.
+- **The top breaks as the material breaks.** Stone and concrete in steps, brick course by course, mud
+  brick to a soft ridge; a timber house leaves posts, sills and its hearth. The kind comes from
+  `materials` in the building's definition, first things first, so list the walls before the roof.
+- **What lies on top goes**: roofs, upstairs floors, rafters. Columns snap, some stand, and a beam
+  stays only where two supports under it still do. Nothing is left touching nothing: whatever has no
+  way down to the ground is taken out.
+- **What fell is there**: a bank of rubble inside and along the foot of the walls, loose blocks,
+  column drums, tiles and charred timbers, coloured as the walls they came from.
+- **It ages.** A fresh wreck for 14 years, a roofless shell to 90, broken walls to 420, then low
+  stumps and mounds (`RUIN_AGES`). Grass, bushes and ivy take a wet country's ruins; sand drifts into
+  a dry one's (`barren` on the site).
+- A low broad solid on the ground (a platform, a podium, a flight of steps: at most 1.7 m high and
+  2.5 m or more both ways) is solid ground. It is not broken down, nor is the next one lying on it,
+  and what stands on it is measured from its top. Walls on a slope follow the slope.
+
+Three things the builder cannot guess, and you must say:
+
+- **What is solid ground though it is tall.** The builder cannot tell a crag from the body of a
+  house: both are big blocks. Wrap in `b.solid(() => { … })` living rock, cliffs and crags, earth
+  (banks, mounds, ramparts, embankments, ramps), filled podia, platforms and terraces taller than
+  1.7 m, quays and moles, dams, the solid base of a keep. It is never broken down, and what stands
+  on it falls into stumps on top of it. Never wrap the walls of anything with rooms in it: they
+  would stand for ever.
+  Where a wall is drawn among solid ground (the parapet on a bank, the railing round a terrace),
+  wrap the wall in `b.fabric(() => { … })` inside the `b.solid`: it breaks down as walls do and
+  stands on the solid ground beside it. Outside `b.solid` it changes nothing.
+
+- **What is carried off.** Wrap it in `b.loose(() => { … })`: every person and animal; goods and
+  movable furniture (jars, sacks, bales, barrels, trestle stalls, benches that can be lifted, tools,
+  ladders); cloth and paper (awnings, tents, washing, flags, hanging signs, lanterns); vehicles and
+  boats; smoke, steam and fire. It is gone from the ruin, whole. Without this the ruin keeps its
+  shoppers for a century, cut off at the knee.
+- **What outlasts the building.** Wrap it in `b.lasting(() => { … })`: living plants (trees, hedges,
+  vines, crops in the plot) and stone markers in the open air (gravestones, steles, obelisks, stone
+  lanterns, statues out of doors). It stands whole in the ruin and is not weathered, as long as it
+  stands on the ground or on solid ground: a tree on a roof terrace goes with the roof, and a tree on
+  a crag goes too unless the crag is marked solid.
+
+Everything else is fabric and needs no mark: walls, roofs, floors, doors, stairs, ovens, troughs,
+built counters and benches, fences, wells, paving, fixed machinery. When unsure, leave it as fabric.
+
+All three return what the function returns, so the whole body of a helper can be wrapped:
+
+```ts
+function porter(b: Builder, at: Vec3) {
+  return b.loose(() => {
+    b.cyl(0.2, 1.3, P.doorBlue, { at, rTop: 0.16, segs: 6 });
+    b.sphere(0.15, 0xe0b89a, { at: [at[0], at[1] + 1.45, at[2]], segs: 6 });
+  });
+}
+```
+
+Mark the helper that draws, not each call to it. `b.tree`, `b.figure` and the kit's own animals,
+vehicles, boats and trees are marked already. Where the two are nested, loose wins: a shrub in a tub
+on a cart goes with the cart. A helper that writes triangles into a bag makes no piece of its own;
+the mark goes round the call that empties the bag, so keep loose things in a bag of their own.
+
+See any building as its ruin with `--ruin` (`--ruin=dry` for a dry country) in `tools/shot.mjs`, and
+say how old the ruin is with `--years=N`; in the gallery, `&ruin=1&years=200`. From `apps/town`,
+`npx tsx tools/ruin-report.ts <region> [lineage] [building] [--all]` makes every ruin at four ages,
+compares its triangles with the building's, and lists lumps that hang in the air, rubble that spills
+beyond the building, and ruins that cost far more than the building did.

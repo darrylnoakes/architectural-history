@@ -3,12 +3,14 @@ import { BANK, END, FOOT, hump, band, side, boat, canalWalls, steps, soup, boxSo
 
 /** A rickshaw with its puller's shafts toward local +Z: two big wheels, a seat, a folding hood. */
 function rickshaw(b: Builder, color: number): void {
-  b.sym((k) => b.log(0.6, 0.06, P.castIron, { at: [k * 0.55, 0, 0], segs: 10 }));
-  b.box(1.0, 0.08, 0.9, color, { at: [0, 0.62, 0.05] });
-  b.box(0.95, 0.42, 0.55, color, { at: [0, 0.7, -0.15] });
-  b.box(0.95, 0.5, 0.08, color, { at: [0, 1.1, -0.38] });
-  b.vault(1.0, 0.6, P.lacquerBlack, { at: [0, 1.25, -0.2], squash: 0.9, segs: 6, axis: 'z' });
-  b.sym((k) => b.beam([k * 0.38, 0.65, 0.3], [k * 0.3, 0.75, 2.0], 0.05, 0.05, P.lacquerBrown));
+  return b.loose(() => {
+    b.sym((k) => b.log(0.6, 0.06, P.castIron, { at: [k * 0.55, 0, 0], segs: 10 }));
+    b.box(1.0, 0.08, 0.9, color, { at: [0, 0.62, 0.05] });
+    b.box(0.95, 0.42, 0.55, color, { at: [0, 0.7, -0.15] });
+    b.box(0.95, 0.5, 0.08, color, { at: [0, 1.1, -0.38] });
+    b.vault(1.0, 0.6, P.lacquerBlack, { at: [0, 1.25, -0.2], squash: 0.9, segs: 6, axis: 'z' });
+    b.sym((k) => b.beam([k * 0.38, 0.65, 0.3], [k * 0.3, 0.75, 2.0], 0.05, 0.05, P.lacquerBrown));
+  });
 }
 
 /** An electric street lamp on a concrete post: a glass globe on a short iron bracket. */

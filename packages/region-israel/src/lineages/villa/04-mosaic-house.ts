@@ -212,7 +212,7 @@ export const mosaicHouse: BuildingDef = {
       frescoes(b, '+x', H.z0, H.z1 - 1.75, H.x0, 0.08, 3.6, 6, { a: P.frescoRed, b: tint(P.frescoOchre, 0.04) });
       frescoes(b, '+z', H.x0, H.x1, H.z0, 0.08, 3.6, 4, { a: tint(P.frescoOchre, 0.04), b: P.frescoRed });
       // low couches along the walls, a table, two lamps on stands
-      for (const z of [-12.6, -3.6]) b.group({ at: [-1.75, 0.09, z], rotY: Math.PI / 2 }, () => { b.box(1.9, 0.4, 0.8, P.oakDark); b.box(1.8, 0.14, 0.72, P.frescoRed, { at: [0, 0.4, 0] }); });
+      b.loose(() => { for (const z of [-12.6, -3.6]) b.group({ at: [-1.75, 0.09, z], rotY: Math.PI / 2 }, () => { b.box(1.9, 0.4, 0.8, P.oakDark); b.box(1.8, 0.14, 0.72, P.frescoRed, { at: [0, 0.4, 0] }); }); });
       oilLamp(b, [-8.4, 1.5, -14.0], 2.6);
       oilLamp(b, [-1.6, 1.0, -8], 2.6);
       for (let i = 0; i < 3; i++) jar(b, [-11.0, 0.08, -13.6 + i * 0.6], 0.95);

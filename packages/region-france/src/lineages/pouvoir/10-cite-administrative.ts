@@ -68,11 +68,13 @@ export function citeAdministrative(b: Builder): void {
 
 /** A cheap car of about 1970 (the kit's car is finer than a car park needs), nose toward local +Z. */
 function car(b: Builder, color: number, at: [number, number, number], rotY: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(1.55, 0.6, 3.9, color, { at: [0, 0.3, 0] });
-    b.box(1.4, 0.5, 1.9, P.glassDark, { at: [0, 0.9, -0.2], jitter: false });
-    b.box(1.42, 0.08, 1.7, tint(color, 0.04), { at: [0, 1.4, -0.2], jitter: false });
-    for (const z of [-1.2, 1.25]) b.box(1.65, 0.55, 0.6, 0x1d1d1f, { at: [0, 0.02, z], jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(1.55, 0.6, 3.9, color, { at: [0, 0.3, 0] });
+      b.box(1.4, 0.5, 1.9, P.glassDark, { at: [0, 0.9, -0.2], jitter: false });
+      b.box(1.42, 0.08, 1.7, tint(color, 0.04), { at: [0, 1.4, -0.2], jitter: false });
+      for (const z of [-1.2, 1.25]) b.box(1.65, 0.55, 0.6, 0x1d1d1f, { at: [0, 0.02, z], jitter: false });
+    });
   });
 }
 

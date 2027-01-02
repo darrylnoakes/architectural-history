@@ -108,9 +108,9 @@ export const mudRampart: BuildingDef = {
     b.sym((s) => {
       const T = new Bag();
       prismX(T, s * GAP, s * X, sec);
-      T.add(b, green);
+      b.solid(() => T.add(b, green));
       // the beaten walk along the top, and streaks of bare earth washed down by the rains
-      b.box(X - GAP, 0.05, 2.6, DUST, { at: [(s * (X + GAP)) / 2, crest, -3.4], ...NJ });
+      b.solid(() => b.box(X - GAP, 0.05, 2.6, DUST, { at: [(s * (X + GAP)) / 2, crest, -3.4], ...NJ }));
     });
     const W = new Bag();
     for (const [zA, yA, zB, yB] of [[sec[0][0], 0, sec[1][0], crest], [sec[3][0], 0, sec[2][0], crest]]) {
@@ -122,7 +122,7 @@ export const mudRampart: BuildingDef = {
         W.tri([x - w, y0, z0], [x + w, y0, z0], [x + b.range(-0.3, 0.3), y1, z1]);
       }
     }
-    W.add(b, mix(green, earth, 0.45));
+    b.solid(() => W.add(b, mix(green, earth, 0.45)));
 
     // ---- the cut ends held up by walls of logs (later of brick), with posts
     const facing = late ? P.kushanBrick : pale;

@@ -84,7 +84,7 @@ export const villageFarm: BuildingDef = {
         soup(b, w, earth);
       }
       // straw banked against the foot
-      b.box(W + 0.2, 0.42, 0.35, tint(P.paddyStubble, -0.05), { at: [0, 0, -(D / 2 + 2.85)], jitter: false });
+      b.loose(() => { b.box(W + 0.2, 0.42, 0.35, tint(P.paddyStubble, -0.05), { at: [0, 0, -(D / 2 + 2.85)], jitter: false }); });
       b.light([-W / 2 + bay * 1.5, 0, D / 2 + 1], 2.2, 0xff9a48);
     });
     b.collider(W, D + 2.6, { at: [HX, 0, HZ - 1.3] });

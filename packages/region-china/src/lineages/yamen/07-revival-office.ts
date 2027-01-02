@@ -106,7 +106,7 @@ export const revivalOffice: BuildingDef = {
     b.box(30, 0.06, 15.6, P.paving, { at: [0, 0, 21.0], jitter: false });
     flagpole(b, [0, 0, 20], 13, P.sloganRed, P.jinshanGranite);
     // the flag of the Republic: red with a blue canton
-    b.box(0.9, 0.7, 0.03, P.doorBlue, { at: [0.6, 12.5, 20.14], rot: [0, 0.18, 0] });
+    b.loose(() => { b.box(0.9, 0.7, 0.03, P.doorBlue, { at: [0.6, 12.5, 20.14], rot: [0, 0.18, 0] }); });
     b.sym((s) => {
       b.box(1.0, 2.6, 1.0, render, { at: [s * 3.2, 0, 29.2] });
       b.box(1.2, 0.2, 1.2, tint(render, -0.06), { at: [s * 3.2, 2.6, 29.2] });

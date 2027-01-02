@@ -111,7 +111,9 @@ export const georgianMansion: BuildingDef = {
     for (let i = 0; i < 3; i++) {
       for (const sz of [0, 1]) {
         b.box(2.6, 0.22, 2.0, P.soil, { at: [-10.4 + i * 3.2, 0, -6.8 - sz * 3.0] });
-        for (let k = 0; k < 4; k++) b.blob(0.28, b.pick([P.leaf, P.leafDark, P.hedge]), { at: [-11.2 + i * 3.2 + k * 0.55, 0.3, -6.8 - sz * 3.0], detail: 0 });
+        b.lasting(() => {
+          for (let k = 0; k < 4; k++) b.blob(0.28, b.pick([P.leaf, P.leafDark, P.hedge]), { at: [-11.2 + i * 3.2 + k * 0.55, 0.3, -6.8 - sz * 3.0], detail: 0 });
+        });
       }
     }
     // the well, with a little roof on two posts

@@ -210,12 +210,14 @@ export const victorianStation: BuildingDef = {
     }
     if (b.since(1985)) {
       // tables on the platform under the roof, planters, a railing at the platform edge, cars in the yard
-      for (const [x, zz] of [[-17.5, -4.2], [-15.0, -4.2], [-17.5, -5.9], [-15.0, -5.9], [12.5, -4.4], [15.0, -4.4]]) {
-        b.cyl(0.45, 0.06, P.white, { at: [x, FL + 0.72, zz], segs: 8, jitter: false });
-        b.cyl(0.05, 0.72, P.black, { at: [x, FL, zz], segs: 5, jitter: false });
-        b.cyl(0.04, 2.0, P.white, { at: [x, FL + 0.78, zz], segs: 4, jitter: false });
-        b.cone(1.1, 0.5, mix(P.doorGreen, P.white, 0.2), { at: [x, FL + 2.5, zz], segs: 8, jitter: false });
-      }
+      b.loose(() => {
+        for (const [x, zz] of [[-17.5, -4.2], [-15.0, -4.2], [-17.5, -5.9], [-15.0, -5.9], [12.5, -4.4], [15.0, -4.4]]) {
+          b.cyl(0.45, 0.06, P.white, { at: [x, FL + 0.72, zz], segs: 8, jitter: false });
+          b.cyl(0.05, 0.72, P.black, { at: [x, FL, zz], segs: 5, jitter: false });
+          b.cyl(0.04, 2.0, P.white, { at: [x, FL + 0.78, zz], segs: 4, jitter: false });
+          b.cone(1.1, 0.5, mix(P.doorGreen, P.white, 0.2), { at: [x, FL + 2.5, zz], segs: 8, jitter: false });
+        }
+      });
       b.box(HX * 2 - 0.4, 0.06, 0.06, P.castIron, { at: [0, FL + 1.0, PLAT.edge + 0.5], jitter: false });
       for (let x = -HX + 0.4; x <= HX - 0.3; x += 2.0) b.box(0.06, 1.0, 0.06, P.castIron, { at: [x, FL, PLAT.edge + 0.5], jitter: false });
       for (const x of [-11.5, -3.4, 4.0]) {

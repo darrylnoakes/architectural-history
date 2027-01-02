@@ -8,16 +8,18 @@ import { STILL, T, Sheet, arched, crescent, flat, hangingLamp, rect, slab, tombC
 
 /** A festival tent of patterned cloth: a ridge on two poles, the front open. */
 function tent(b: Builder, w: number, d: number, h: number, at: Vec3, rotY: number, a: number, c: number): void {
-  b.group({ at, rotY }, () => {
-    const A = new Sheet(), C = new Sheet(), n = 6, e = h * 0.55;
-    for (let i = 0; i < n; i++) {
-      const x0 = -w / 2 + (w * i) / n, x1 = x0 + w / n, S = i % 2 ? A : C;
-      for (const s of [1, -1]) S.poly([x0, e, (s * d) / 2], [x1, e, (s * d) / 2], [x1, h, 0], [x0, h, 0]);
-      S.poly([x0, 0, -d / 2], [x1, 0, -d / 2], [x1, e, -d / 2], [x0, e, -d / 2]);
-    }
-    for (const x of [-w / 2, w / 2]) A.poly([x, 0, -d / 2], [x, 0, d / 2], [x, e, d / 2], [x, h, 0], [x, e, -d / 2]);
-    A.put(b, a); C.put(b, c);
-    for (const x of [-w / 2, 0, w / 2]) b.box(0.08, e, 0.08, P.palmLog, { at: [x, 0, d / 2] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const A = new Sheet(), C = new Sheet(), n = 6, e = h * 0.55;
+      for (let i = 0; i < n; i++) {
+        const x0 = -w / 2 + (w * i) / n, x1 = x0 + w / n, S = i % 2 ? A : C;
+        for (const s of [1, -1]) S.poly([x0, e, (s * d) / 2], [x1, e, (s * d) / 2], [x1, h, 0], [x0, h, 0]);
+        S.poly([x0, 0, -d / 2], [x1, 0, -d / 2], [x1, e, -d / 2], [x0, e, -d / 2]);
+      }
+      for (const x of [-w / 2, w / 2]) A.poly([x, 0, -d / 2], [x, 0, d / 2], [x, e, d / 2], [x, h, 0], [x, e, -d / 2]);
+      A.put(b, a); C.put(b, c);
+      for (const x of [-w / 2, 0, w / 2]) b.box(0.08, e, 0.08, P.palmLog, { at: [x, 0, d / 2] });
+    });
   });
 }
 
@@ -95,7 +97,9 @@ export const saintShrine: BuildingDef = {
     b.lathe([[2.4, 0], [2.4, 0.45], [0.4, 0.45]], mud, { at: [-13, 0, -10], segs: 10 });
     sycamoreFig(b, 9.5, [-13, 0.3, -10], { seed: 3 });
     b.collider(1.4, 1.4, { at: [-13, 0, -10] });
-    for (const [gx, gz] of [[4, -18.6], [8, -18.8], [16.5, -18.3], [-2, -18.5]]) { b.box(2.1, 0.3, 1, mud, { at: [gx, 0, gz] }); b.box(1.6, 0.35, 0.55, white, { at: [gx, 0.3, gz] }); }
+    b.lasting(() => {
+      for (const [gx, gz] of [[4, -18.6], [8, -18.8], [16.5, -18.3], [-2, -18.5]]) { b.box(2.1, 0.3, 1, mud, { at: [gx, 0, gz] }); b.box(1.6, 0.35, 0.55, white, { at: [gx, 0.3, gz] }); }
+    });
     datePalm(b, 9, [18.3, 0, -3.5]);
     datePalm(b, 7.5, [17.2, 0, -1.8]);
     waterJars(b, [10.4, 0, -4.4], 0, { kind: 'zir', n: 3, roof: true });
@@ -104,21 +108,25 @@ export const saintShrine: BuildingDef = {
     tent(b, 6.5, 4.5, 3.4, [-14.5, 0, 11], Math.PI / 2, P.reliefRed, P.linenSail);
     tent(b, 5.5, 4, 3.1, [-14.8, 0, 18], Math.PI / 2, P.egyptianBlue, P.linenSail);
     tent(b, 6, 4.2, 3.2, [15.2, 0, 13.5], -Math.PI / 2, P.islamicGreen, P.linenSail);
-    b.group({ at: [13.6, 0, 5.2], rotY: -0.25 }, () => {
-      for (const u of [-3, 0, 3]) for (const s of [-1, 1]) b.beam([u, 0, s * 1.5], [u, 4.2, 0], 0.13, 0.13, P.palmLog);
-      b.log(0.1, 6.4, P.palmLog, { at: [0, 4.15, 0], axis: 'x', segs: 5 });
-      for (const [u, sw] of [[-1.5, 0.45], [1.5, -0.3]]) {
-        const dy = 4.2 - Math.cos(sw) * 3.2, dz = Math.sin(sw) * 3.2;
-        for (const s of [-1, 1]) b.beam([u + s * 0.4, 4.2, 0], [u + s * 0.4, dy + 0.3, dz], 0.05, 0.05, P.iron);
-        b.extrude([[-0.95, 0.55], [-0.55, 0], [0.55, 0], [0.95, 0.55]], 0.9, u > 0 ? P.reliefYellow : P.reliefRed, { at: [u, dy - 0.2, dz], rotY: Math.PI / 2 });
-      }
+    b.loose(() => {
+      b.group({ at: [13.6, 0, 5.2], rotY: -0.25 }, () => {
+        for (const u of [-3, 0, 3]) for (const s of [-1, 1]) b.beam([u, 0, s * 1.5], [u, 4.2, 0], 0.13, 0.13, P.palmLog);
+        b.log(0.1, 6.4, P.palmLog, { at: [0, 4.15, 0], axis: 'x', segs: 5 });
+        for (const [u, sw] of [[-1.5, 0.45], [1.5, -0.3]]) {
+          const dy = 4.2 - Math.cos(sw) * 3.2, dz = Math.sin(sw) * 3.2;
+          for (const s of [-1, 1]) b.beam([u + s * 0.4, 4.2, 0], [u + s * 0.4, dy + 0.3, dz], 0.05, 0.05, P.iron);
+          b.extrude([[-0.95, 0.55], [-0.55, 0], [0.55, 0], [0.95, 0.55]], 0.9, u > 0 ? P.reliefYellow : P.reliefRed, { at: [u, dy - 0.2, dz], rotY: Math.PI / 2 });
+        }
+      });
     });
-    const line = (a: Vec3, c: Vec3, n: number) => {
-      b.beam(a, c, 0.03, 0.03, P.iron);
-      for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; b.box(0.16, 0.22, 0.16, P.windowLit, { at: [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t - 0.24, a[2] + (c[2] - a[2]) * t], ...STILL }); }
-    };
-    b.sym((s) => { for (const pz of [14, 5]) b.box(0.14, 4.2, 0.14, P.palmLog, { at: [s * 4, 0, pz] }); line([s * 4, 4.1, 5], [s * 4, 4.1, 14], 5); });
-    line([-4, 4.1, 14], [4, 4.1, 14], 4);
+      const line = (a: Vec3, c: Vec3, n: number) => b.loose(() => {
+        b.beam(a, c, 0.03, 0.03, P.iron);
+        for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; b.box(0.16, 0.22, 0.16, P.windowLit, { at: [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t - 0.24, a[2] + (c[2] - a[2]) * t], ...STILL }); }
+      });
+    b.loose(() => {
+      b.sym((s) => { for (const pz of [14, 5]) b.box(0.14, 4.2, 0.14, P.palmLog, { at: [s * 4, 0, pz] }); line([s * 4, 4.1, 5], [s * 4, 4.1, 14], 5); });
+    });
+    b.loose(() => line([-4, 4.1, 14], [4, 4.1, 14], 4));
     b.light([-4, 0.1, 9.5], 5.5, 0xffb066);
     b.light([4, 0.1, 9.5], 5.5, 0xffb066);
     donkey(b, [-6.5, 0, 18.5], 0.6, { panniers: true });

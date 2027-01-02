@@ -89,9 +89,11 @@ export const thatchedBungalow: BuildingDef = {
     // small vents high up, over the veranda ceiling line
     // tatties: grass screens leaning in the doorways of the hot side
     const tatty = (x: number, z: number, f: 1 | -1) => {
-      b.beam([x, F + 0.05, HZ + z + f * 0.5], [x, F + 2.35, HZ + z + f * 0.14], 1.35, 0.09, mix(P.reed, P.earth, 0.25), { jitter: false });
-      for (const y of [0.6, 1.25, 1.9]) b.box(1.4, 0.06, 0.06, P.bark, { at: [x, F + y, HZ + z + f * (0.52 - y * 0.15)], jitter: false });
-      b.cyl(0.2, 0.35, P.kiln, { at: [x + 0.95, F + 0.05, HZ + z + f * 0.6], rTop: 0.13, segs: 6, jitter: false });
+      b.loose(() => {
+        b.beam([x, F + 0.05, HZ + z + f * 0.5], [x, F + 2.35, HZ + z + f * 0.14], 1.35, 0.09, mix(P.reed, P.earth, 0.25), { jitter: false });
+        for (const y of [0.6, 1.25, 1.9]) b.box(1.4, 0.06, 0.06, P.bark, { at: [x, F + y, HZ + z + f * (0.52 - y * 0.15)], jitter: false });
+        b.cyl(0.2, 0.35, P.kiln, { at: [x + 0.95, F + 0.05, HZ + z + f * 0.6], rTop: 0.13, segs: 6, jitter: false });
+      });
     };
     tatty(-3.9, CD / 2, 1);
     tatty(3.9, CD / 2, 1);
@@ -107,12 +109,14 @@ export const thatchedBungalow: BuildingDef = {
     well(b, [-m * 13.5, 0, -17.5], P.lakhauri, P.bark);
     horse(b, [m * 14.6, 0, -14.6], 2.4 * m, 0x8b6a4a);
     // a palanquin, the way to go visiting when the roads are bad
-    b.group({ at: [-m * 8.8, 0, 12.6], rotY: Math.PI / 2 + 0.25 }, () => {
-      b.box(0.95, 1.05, 1.9, P.doorGreen, { at: [0, 0.35, 0], jitter: false });
-      b.box(1.1, 0.12, 2.05, P.oakDark, { at: [0, 1.4, 0], jitter: false });
-      b.log(0.07, 4.6, P.bark, { at: [0, 1.0, 0], axis: 'z', segs: 5, jitter: false });
-      for (const x of [-0.4, 0.4]) for (const z of [-0.85, 0.85]) b.box(0.08, 0.36, 0.08, P.oakDark, { at: [x, 0, z], jitter: false });
-      b.sym((s) => panes(b, [{ x: s * 0.475, y: 0.6, z: 0, w: 0.9, h: 0.65, f: s > 0 ? '+x' : '-x' }], 0x2f2a26, 0.02));
+    b.loose(() => {
+      b.group({ at: [-m * 8.8, 0, 12.6], rotY: Math.PI / 2 + 0.25 }, () => {
+        b.box(0.95, 1.05, 1.9, P.doorGreen, { at: [0, 0.35, 0], jitter: false });
+        b.box(1.1, 0.12, 2.05, P.oakDark, { at: [0, 1.4, 0], jitter: false });
+        b.log(0.07, 4.6, P.bark, { at: [0, 1.0, 0], axis: 'z', segs: 5, jitter: false });
+        for (const x of [-0.4, 0.4]) for (const z of [-0.85, 0.85]) b.box(0.08, 0.36, 0.08, P.oakDark, { at: [x, 0, z], jitter: false });
+        b.sym((s) => panes(b, [{ x: s * 0.475, y: 0.6, z: 0, w: 0.9, h: 0.65, f: s > 0 ? '+x' : '-x' }], 0x2f2a26, 0.02));
+      });
     });
     for (const x of [-4.8, 4.8]) {
       b.box(0.24, 0.34, 0.24, P.windowLit, { at: [x, F + 1.95, HZ + VD / 2 - 0.6], jitter: false });

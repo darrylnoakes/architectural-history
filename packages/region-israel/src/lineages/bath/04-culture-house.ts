@@ -85,7 +85,7 @@ export const cultureHouse: BuildingDef = {
     b.tree(5, { at: [-20.6, 0.4, 19.4], kind: 'pine' });
     eucalyptus(b, 9.5, [22.6, 0, -17.2], { seed: 5 });
     b.cyl(0.07, 7, P.aluminium, { at: [-1, 0, 17.6], segs: 6, ...Q });
-    b.box(1.8, 1.1, 0.03, 0xe6e8ea, { at: [-0.05, 5.7, 17.6], ...Q });
+    b.loose(() => { b.box(1.8, 1.1, 0.03, 0xe6e8ea, { at: [-0.05, 5.7, 17.6], ...Q }); });
     if (later) car(b, 'modern', 0xb8bcc0, [8, 0.05, 19], Math.PI / 2);
     else bus(b, [-10, 0.05, 19.4], Math.PI / 2);
   },

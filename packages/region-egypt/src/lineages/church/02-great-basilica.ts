@@ -83,11 +83,13 @@ export const greatBasilica: BuildingDef = {
         b.beam([CX - COLX, 9.1, z], [CX + COLX, 9.1, z], 0.26, 0.32, P.cedarMast, { jitter: false });
       }
       // oil lamps
-      for (const z of [-12, -5, 2]) {
-        b.cyl(0.35, 0.12, P.windowLit, { at: [CX, 3.4, z], segs: 8, jitter: false });
-        b.box(0.03, 5.5, 0.03, P.cedarMast, { at: [CX, 3.5, z], jitter: false });
-        b.light([CX, 0.1, z], 4, 0xffb060);
-      }
+      b.loose(() => {
+        for (const z of [-12, -5, 2]) {
+          b.cyl(0.35, 0.12, P.windowLit, { at: [CX, 3.4, z], segs: 8, jitter: false });
+          b.box(0.03, 5.5, 0.03, P.cedarMast, { at: [CX, 3.5, z], jitter: false });
+          b.light([CX, 0.1, z], 4, 0xffb060);
+        }
+      });
     }
     function cornerPosts() {
       // four columns carry a canopy over the altar

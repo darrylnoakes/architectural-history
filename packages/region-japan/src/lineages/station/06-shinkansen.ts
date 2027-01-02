@@ -227,7 +227,7 @@ export const shinkansenStation: BuildingDef = {
     car(b, 'sixties', P.cream, [1.6, 0.06, 15.8], Math.PI / 2);
     for (const x of [-24, -12, 12, 24]) lamp(b, 'modern', [x, 0.06, 14.9], Math.PI);
     b.box(12, 0.4, 1.6, con, { at: [0, 0.05, 20.2] });
-    b.box(11.6, 0.35, 1.2, P.hedge, { at: [0, 0.4, 20.2] });
+    b.lasting(() => { b.box(11.6, 0.35, 1.2, P.hedge, { at: [0, 0.4, 20.2] }); });
     people(b, [[-8.6, 0.16, 12.6], [-1.0, 0.06, 13.8], [3.0, 0.06, 13.9], [-18, PLAT, CZ + 9.2], [-21, PLAT, CZ + 9.0], [30, PLAT, CZ + 9.3], [20, PLAT, CZ - 9.3]], [P.black, P.cladGrey, P.cream, P.norenIndigo, P.cladRed, P.black, P.cladBlue]);
 
     // ---- the train of 1964 at the near platform; the train of 1992 passing on the far through track

@@ -17,10 +17,12 @@ const DZ = 1.2; // the ditch
 
 /** A spade or hoe of oak, leaning or lying; shod with iron after the fifth century. */
 function spade(b: Builder, at: Vec3, rotY: number, iron: boolean): void {
-  b.group({ at, rotY, rot: [-0.28, 0, 0] }, () => {
-    b.box(0.045, 1.0, 0.045, P.oak, { at: [0, 0.42, 0], jitter: false });
-    b.box(0.2, 0.45, 0.04, P.oak, { jitter: false });
-    if (iron) b.box(0.24, 0.16, 0.06, P.iron, { jitter: false });
+  return b.loose(() => {
+    b.group({ at, rotY, rot: [-0.28, 0, 0] }, () => {
+      b.box(0.045, 1.0, 0.045, P.oak, { at: [0, 0.42, 0], jitter: false });
+      b.box(0.2, 0.45, 0.04, P.oak, { jitter: false });
+      if (iron) b.box(0.24, 0.16, 0.06, P.iron, { jitter: false });
+    });
   });
 }
 
@@ -108,8 +110,10 @@ export const paddyFarm: BuildingDef = {
     // ---- the harvest drying, a pounding mortar, jars, the tools
     sheafRack(b, [4.9, 0, 11.6], -0.35, 4.4, { tiers: 2, color: mix(P.paddyStubble, P.crop, 0.5) });
     sheafRack(b, [6.6, 0, 6.4], 0.2, 4.4, { tiers: 2, color: mix(P.paddyStubble, P.crop, 0.4) });
-    b.cyl(0.3, 0.6, P.oak, { at: [-4.6, 0, 11.4], rTop: 0.36, segs: 8 });
-    b.beam([-4.6, 0.3, 11.4], [-4.3, 1.7, 11.5], 0.09, 0.09, P.pine);
+    b.loose(() => {
+      b.cyl(0.3, 0.6, P.oak, { at: [-4.6, 0, 11.4], rTop: 0.36, segs: 8 });
+      b.beam([-4.6, 0.3, 11.4], [-4.3, 1.7, 11.5], 0.09, 0.09, P.pine);
+    });
     farmer(b, [-3.9, 0, 11.6], -1.6, { color: tint(P.wattle, -0.04), hat: false });
     jar(b, [-6.0, 0, 5.3], 0.28, 0xb07c54);
     jar(b, [-5.4, 0, 5.6], 0.22, 0xa87450);

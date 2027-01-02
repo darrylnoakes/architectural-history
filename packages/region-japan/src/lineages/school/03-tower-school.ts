@@ -179,13 +179,15 @@ export const towerSchool: BuildingDef = {
       if (!b.since(1937)) for (let i = 0; i < 3; i++) bicycle(b, [4.4 + i * 0.7, 0.04, 4.3], Math.PI / 2 + 0.15);
     }
     if (b.since(2000)) {
-      for (const [x, z] of [[-6.2, 5.6], [-8.9, 7.4]] as const) {
-        b.cyl(0.45, 0.04, white, { at: [x, 0.72, z], segs: 8, ...Q });
-        b.cyl(0.04, 0.72, P.iron, { at: [x, 0, z], segs: 5, ...Q });
-        b.sym((s) => b.box(0.4, 0.45, 0.4, deep, { at: [x + s * 0.85, 0, z], ...Q }));
-      }
-      b.box(1.3, 1.0, 0.1, P.cladGrey, { at: [3.6, 0.6, 16.4], ...Q });
-      b.sym((s) => b.box(0.08, 1.6, 0.08, P.cladGrey, { at: [3.6 + s * 0.6, 0, 16.36], ...Q }));
+      b.loose(() => {
+        for (const [x, z] of [[-6.2, 5.6], [-8.9, 7.4]] as const) {
+          b.cyl(0.45, 0.04, white, { at: [x, 0.72, z], segs: 8, ...Q });
+          b.cyl(0.04, 0.72, P.iron, { at: [x, 0, z], segs: 5, ...Q });
+          b.sym((s) => b.box(0.4, 0.45, 0.4, deep, { at: [x + s * 0.85, 0, z], ...Q }));
+        }
+        b.box(1.3, 1.0, 0.1, P.cladGrey, { at: [3.6, 0.6, 16.4], ...Q });
+        b.sym((s) => b.box(0.08, 1.6, 0.08, P.cladGrey, { at: [3.6 + s * 0.6, 0, 16.36], ...Q }));
+      });
     }
     if (!cut) tower(b);
     if (!b.since(1937)) backWing(b);

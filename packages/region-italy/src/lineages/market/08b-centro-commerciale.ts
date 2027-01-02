@@ -14,21 +14,25 @@ const ER = 3.6; // rise of its glazed gable
 
 /** A wire shopping trolley, handle toward local -Z. */
 function trolley(b: Builder, at: [number, number, number], rotY: number, handle: number): void {
-  b.group({ at, rotY }, () => {
-    b.box(0.5, 0.42, 0.8, P.aluminium, { at: [0, 0.45, 0] });
-    b.box(0.54, 0.05, 0.05, handle, { at: [0, 1.0, -0.46] });
-    b.beam([0, 0.08, 0.3], [0, 0.45, 0.3], 0.4, 0.03, P.aluminium);
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.box(0.5, 0.42, 0.8, P.aluminium, { at: [0, 0.45, 0] });
+      b.box(0.54, 0.05, 0.05, handle, { at: [0, 1.0, -0.46] });
+      b.beam([0, 0.08, 0.3], [0, 0.45, 0.3], 0.4, 0.03, P.aluminium);
+    });
   });
 }
 
 /** A low box lorry backed up to the dock, cab toward local +X. */
 function lorry(b: Builder, at: [number, number, number], body: number): void {
-  b.group({ at }, () => {
-    b.box(8.0, 2.9, 2.5, body, { at: [-1.2, 1.0, 0] }); // the box body
-    b.box(8.1, 0.25, 2.4, P.iron, { at: [-1.2, 0.75, 0] }); // chassis
-    b.box(2.0, 2.3, 2.4, P.cladWhite, { at: [3.9, 0.75, 0] }); // cab
-    b.box(0.08, 0.9, 2.0, P.glassDark, { at: [4.92, 1.9, 0], mat: 'glass', glow: false });
-    for (const x of [-4.0, -2.8, 3.8]) for (const s of [-1, 1]) b.log(0.48, 0.35, P.black, { at: [x, 0, s * 1.05], segs: 8 });
+  return b.loose(() => {
+    b.group({ at }, () => {
+      b.box(8.0, 2.9, 2.5, body, { at: [-1.2, 1.0, 0] }); // the box body
+      b.box(8.1, 0.25, 2.4, P.iron, { at: [-1.2, 0.75, 0] }); // chassis
+      b.box(2.0, 2.3, 2.4, P.cladWhite, { at: [3.9, 0.75, 0] }); // cab
+      b.box(0.08, 0.9, 2.0, P.glassDark, { at: [4.92, 1.9, 0], mat: 'glass', glow: false });
+      for (const x of [-4.0, -2.8, 3.8]) for (const s of [-1, 1]) b.log(0.48, 0.35, P.black, { at: [x, 0, s * 1.05], segs: 8 });
+    });
   });
 }
 
@@ -212,7 +216,9 @@ export const centroCommerciale: BuildingDef = {
     lorry(b, [-12.0, 0.05, BZ0 - 3.6], b.pick([P.white, P.cladWhite, 0xd9d4c6]));
     b.collider(10.0, 2.6, { at: [-12.0, 0, BZ0 - 3.6] });
     // bins and a container for card by the dock
-    b.box(3.0, 1.6, 1.8, P.cladGreen, { at: [5.0, 0.05, BZ0 - 1.4] });
-    b.box(1.2, 1.2, 1.0, P.cladGrey, { at: [8.0, 0.05, BZ0 - 0.8] });
+    b.loose(() => {
+      b.box(3.0, 1.6, 1.8, P.cladGreen, { at: [5.0, 0.05, BZ0 - 1.4] });
+      b.box(1.2, 1.2, 1.0, P.cladGrey, { at: [8.0, 0.05, BZ0 - 0.8] });
+    });
   },
 };

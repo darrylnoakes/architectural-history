@@ -71,28 +71,36 @@ export function beamEnds(b: Builder, s: Side, from: number, to: number, face: nu
 
 /** A small clay or glass oil lamp: a point of light and its pool. */
 export function oilLamp(b: Builder, at: V3, r = 2.2) {
-  b.box(0.16, 0.08, 0.16, tint(P.mudBrickCanaan, -0.08), { at, jitter: false });
-  b.box(0.06, 0.1, 0.06, P.windowLit, { at: [at[0], at[1] + 0.08, at[2]], jitter: false });
-  b.light([at[0], 0, at[2]], r, 0xffb868);
+  return b.loose(() => {
+    b.box(0.16, 0.08, 0.16, tint(P.mudBrickCanaan, -0.08), { at, jitter: false });
+    b.box(0.06, 0.1, 0.06, P.windowLit, { at: [at[0], at[1] + 0.08, at[2]], jitter: false });
+    b.light([at[0], 0, at[2]], r, 0xffb868);
+  });
 }
 
 /** A tall storage jar. */
 export function jar(b: Builder, at: V3, h = 0.95, color: number = P.mudBrickCanaan, segs = 7) {
-  b.lathe([[h * 0.08, 0], [h * 0.27, h * 0.45], [h * 0.25, h * 0.75], [h * 0.1, h * 0.88], [h * 0.13, h]], color, { at, segs });
+  return b.loose(() => {
+    b.lathe([[h * 0.08, 0], [h * 0.27, h * 0.45], [h * 0.25, h * 0.75], [h * 0.1, h * 0.88], [h * 0.13, h]], color, { at, segs });
+  });
 }
 
 /** Crops or cloth spread to dry on a roof. */
 export function drying(b: Builder, at: V3, w: number, d: number, color: number) {
-  b.box(w, 0.06, d, tint(P.mudPlasterLevant, 0.05), { at, jitter: false });
-  b.blob(0.5, color, { at: [at[0], at[1] + 0.04, at[2]], stretch: [w * 0.8, 0.22, d * 0.8], jitter: false });
+  return b.loose(() => {
+    b.box(w, 0.06, d, tint(P.mudPlasterLevant, 0.05), { at, jitter: false });
+    b.blob(0.5, color, { at: [at[0], at[1] + 0.04, at[2]], stretch: [w * 0.8, 0.22, d * 0.8], jitter: false });
+  });
 }
 
 /** A vine on a flat frame of poles. */
 export function pergola(b: Builder, r: Rect, y: number, h: number, wood: number = P.cedarBeam) {
-  for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) b.box(0.12, h, 0.12, wood, { at: [x, y, z], jitter: false });
-  const n = Math.max(3, Math.round((r.x1 - r.x0) / 0.8));
-  for (let i = 0; i <= n; i++) b.box(0.08, 0.08, r.z1 - r.z0 + 0.5, wood, { at: [r.x0 + ((r.x1 - r.x0) * i) / n, y + h, cz(r)], jitter: false });
-  for (let i = 0; i < 7; i++) b.blob(0.6, i % 2 ? P.vineLeaf : tint(P.vineLeaf, -0.05), { at: [r.x0 + ((r.x1 - r.x0) * (i + 0.5)) / 7, y + h + 0.12, cz(r) + (i % 2 ? 0.24 : -0.2) * (r.z1 - r.z0)], stretch: [(r.x1 - r.x0) / 4.2, 0.4, (r.z1 - r.z0) * 0.5], detail: 0, jitter: false });
+  return b.lasting(() => {
+    for (const x of [r.x0, r.x1]) for (const z of [r.z0, r.z1]) b.box(0.12, h, 0.12, wood, { at: [x, y, z], jitter: false });
+    const n = Math.max(3, Math.round((r.x1 - r.x0) / 0.8));
+    for (let i = 0; i <= n; i++) b.box(0.08, 0.08, r.z1 - r.z0 + 0.5, wood, { at: [r.x0 + ((r.x1 - r.x0) * i) / n, y + h, cz(r)], jitter: false });
+    for (let i = 0; i < 7; i++) b.blob(0.6, i % 2 ? P.vineLeaf : tint(P.vineLeaf, -0.05), { at: [r.x0 + ((r.x1 - r.x0) * (i + 0.5)) / 7, y + h + 0.12, cz(r) + (i % 2 ? 0.24 : -0.2) * (r.z1 - r.z0)], stretch: [(r.x1 - r.x0) / 4.2, 0.4, (r.z1 - r.z0) * 0.5], detail: 0, jitter: false });
+  });
 }
 
 /** Paving: a slab with a few joints drawn across it. */

@@ -8,12 +8,16 @@ function build(b: Builder) {
   const hx = 15.5;
   b.panel(1.6, 2.4, P.oakDark, { at: [hx, 5.0, E.z0], facing: '-z' });
   b.box(0.3, 0.3, 1.6, P.oak, { at: [hx, 10.9, E.z0 - 0.8] });
-  b.box(0.06, 5.4, 0.06, P.timberBlack, { at: [hx, 5.5, E.z0 - 1.45] });
-  b.box(1.0, 0.8, 0.9, P.cream, { at: [hx, 4.7, E.z0 - 1.45] });
-  for (const [x, y] of [[hx - 1.2, 0], [hx, 0], [hx - 0.6, 0.9]] as const) b.box(1.1, 0.9, 1.0, P.cream, { at: [x, y, E.z0 - 1.6] });
+  b.loose(() => {
+    b.box(0.06, 5.4, 0.06, P.timberBlack, { at: [hx, 5.5, E.z0 - 1.45] });
+    b.box(1.0, 0.8, 0.9, P.cream, { at: [hx, 4.7, E.z0 - 1.45] });
+    for (const [x, y] of [[hx - 1.2, 0], [hx, 0], [hx - 0.6, 0.9]] as const) b.box(1.1, 0.9, 1.0, P.cream, { at: [x, y, E.z0 - 1.6] });
+  });
   // the west range as a barracks: a tricolour over the gate and a sentry box
-  b.box(0.12, 6, 0.12, P.timberBlack, { at: [GATE_X, 13.8, W.z1 + 0.6] });
-  for (const [dx, c] of [[0.5, P.doorBlue], [1.3, P.white], [2.1, P.postRed]] as const) b.box(0.8, 1.4, 0.04, c, { at: [GATE_X + dx, 17.9, W.z1 + 0.6], jitter: false });
+  b.loose(() => {
+    b.box(0.12, 6, 0.12, P.timberBlack, { at: [GATE_X, 13.8, W.z1 + 0.6] });
+    for (const [dx, c] of [[0.5, P.doorBlue], [1.3, P.white], [2.1, P.postRed]] as const) b.box(0.8, 1.4, 0.04, c, { at: [GATE_X + dx, 17.9, W.z1 + 0.6], jitter: false });
+  });
   b.group({ at: [GATE_X + 2.4, 0, W.z1 + 1.4] }, () => {
     b.box(1.1, 2.3, 1.1, P.voletBleu);
     b.pyramid(1.4, 1.4, 0.6, P.voletBleu, { at: [0, 2.3, 0] });

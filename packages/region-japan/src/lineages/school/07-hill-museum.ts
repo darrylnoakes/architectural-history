@@ -46,7 +46,7 @@ export const hillMuseum: BuildingDef = {
     // ---- the hollow and the bridge's far end
     b.dig([[-27, 11.5], [27, 11.5], [27, 23.5], [-27, 23.5]], 3, { slope: 3.4, color: P.leafDark });
 
-    hill(b);
+    b.solid(() => { hill(b); });
     wings(b);
     hall(b);
     court(b);

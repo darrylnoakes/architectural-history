@@ -100,8 +100,10 @@ export const domainSchool: BuildingDef = {
       for (const f of [1, -1]) barred(b, 2.4, 0.8, timber, [0, 2.5, f * (d / 2 - 0.05)], f > 0 ? '+z' : '-z', { bars: 9 });
       b.curvedRoof(w, d, 3.0, tile, { at: [0, h, 0], form: 'xieshan', ridge: 'z', overhang: 1.1, drop: 0.32, gableAt: 0.25, verge: 0.6, ridgeH: 0.36, barge: timber, gegyo: false, wall: plaster, segs: 3, ...quiet });
       // a rack of practice spears and swords by the door
-      b.box(0.08, 0.08, 1.8, timber, { at: [-w / 2 - 0.3, 1.2, 4.6], jitter: false });
-      for (let i = 0; i < 6; i++) b.beam([-w / 2 - 0.55, 0, 3.9 + i * 0.28], [-w / 2 - 0.15, i % 2 ? 2.7 : 1.5, 3.9 + i * 0.28], 0.045, 0.045, P.oak, { jitter: false });
+      b.loose(() => {
+        b.box(0.08, 0.08, 1.8, timber, { at: [-w / 2 - 0.3, 1.2, 4.6], jitter: false });
+        for (let i = 0; i < 6; i++) b.beam([-w / 2 - 0.55, 0, 3.9 + i * 0.28], [-w / 2 - 0.15, i % 2 ? 2.7 : 1.5, 3.9 + i * 0.28], 0.045, 0.045, P.oak, { jitter: false });
+      });
     });
 
     // ---- the archery range along the right-hand wall: shed, grass, targets in a sand bank under a roof
@@ -216,13 +218,15 @@ function lectureHall(b: Builder, timber: number, plaster: number): void {
     b.box(2 * KEN - 0.1, 0.03, D - 2.7, P.tatami, { at: [s0 + KEN - 0.05, fl + 0.26, -0.4], jitter: false });
     b.box(0.08, 1.9, 2.2, P.gold, { at: [s0 + 0.12, fl + 0.4, -0.4], jitter: false });
     b.box(0.1, 1.5, 0.7, P.shojiPaper, { at: [s0 + 0.14, fl + 0.7, -0.4], jitter: false, glow: false });
-    b.box(1.0, 0.1, 1.0, P.norenBrown, { at: [s0 + 1.4, fl + 0.29, -0.4], jitter: false });
-    b.box(0.45, 0.4, 1.0, P.lacquerBlack, { at: [-X + 5.0, fl + 0.04, -0.4], jitter: false });
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) {
-      if (j < 5 && !b.cutaway) continue; // only the rows near the open screens can be seen from outside
-      const x = -X + 7.1 + i * 1.75, z = -Z + 1.6 + j * 1.3;
-      b.box(0.32, 0.3, 0.5, P.cedar, { at: [x, fl + 0.04, z], jitter: false });
-    }
+    b.loose(() => {
+      b.box(1.0, 0.1, 1.0, P.norenBrown, { at: [s0 + 1.4, fl + 0.29, -0.4], jitter: false });
+      b.box(0.45, 0.4, 1.0, P.lacquerBlack, { at: [-X + 5.0, fl + 0.04, -0.4], jitter: false });
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) {
+        if (j < 5 && !b.cutaway) continue; // only the rows near the open screens can be seen from outside
+        const x = -X + 7.1 + i * 1.75, z = -Z + 1.6 + j * 1.3;
+        b.box(0.32, 0.3, 0.5, P.cedar, { at: [x, fl + 0.04, z], jitter: false });
+      }
+    });
     if (b.cutaway) {
       person(b, -X + 4.4, -0.4, 1.05, P.norenBrown, fl + 0.04);
       for (const [i, j] of [[0, 1], [0, 4], [1, 2], [1, 5], [2, 3], [3, 5], [4, 2], [5, 4]]) person(b, -X + 7.65 + i * 1.75, -Z + 1.6 + j * 1.3, 0.85, (i + j) % 2 ? P.norenIndigo : P.cladGrey, fl + 0.04);

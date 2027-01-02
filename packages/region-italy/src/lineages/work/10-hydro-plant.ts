@@ -128,14 +128,16 @@ export const hydroPlant: BuildingDef = {
     const FW = 8.0;
     const FD = 7.0;
     const fy = 7.0;
-    b.box(FW, fy, FD, stone, { at: [fx, 0, fz] });
-    for (let y = 1; y < fy; y += 1) b.box(FW + 0.06, 0.06, FD + 0.06, tint(stone, -0.1), { at: [fx, y, fz], jitter: false });
+    b.solid(() => {
+      b.box(FW, fy, FD, stone, { at: [fx, 0, fz] });
+      for (let y = 1; y < fy; y += 1) b.box(FW + 0.06, 0.06, FD + 0.06, tint(stone, -0.1), { at: [fx, y, fz], jitter: false });
+    });
     b.box(FW, 0.9, 0.4, ashlar, { at: [fx, fy, fz + FD / 2 - 0.2] });
     b.box(FW, 0.9, 0.4, ashlar, { at: [fx, fy, fz - FD / 2 + 0.2] });
     b.box(0.4, 0.9, FD, ashlar, { at: [fx + FW / 2 - 0.2, fy, fz] });
     water(b, FW - 0.4, FD - 0.8, [fx, fy + 0.6, fz]);
     // the canal arriving from upstream (-X), on its embankment
-    b.box(1.6, fy + 0.9, 4.4, stone, { at: [fx - FW / 2 - 0.8, 0, fz] });
+    b.solid(() => b.box(1.6, fy + 0.9, 4.4, stone, { at: [fx - FW / 2 - 0.8, 0, fz] }));
     water(b, 1.6, 3.6, [fx - FW / 2 - 0.8, fy + 0.6, fz]);
     // screen and sluice gates with their lifting gear over the penstock mouths
     const ex = fx + FW / 2;

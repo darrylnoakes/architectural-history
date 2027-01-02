@@ -3,16 +3,18 @@ import { barrel, beam, beast, goods, hurdle, marketPlace, trestle } from './shar
 
 /** A trestle stall under a lean-to awning of hides on two forked poles. */
 function awningStall(b: Builder, x: number, z: number, rotY: number, cover: number, kinds: ('basket' | 'sack' | 'pot' | 'cloth' | 'fruit')[]): void {
-  b.group({ at: [x, 0, z], rotY }, () => {
-    const w = 2.8;
-    trestle(b, w, 0.9, [0, 0, 0], 0, P.oak);
-    goods(b, w - 0.4, [0, 0.88, 0], 0, kinds);
-    // two tall poles at the back, two short at the front, hide cover between
-    for (const s of [-1, 1]) {
-      b.cyl(0.05, 2.3, P.bark, { at: [s * 1.45, 0, -0.75], segs: 5 });
-      b.cyl(0.05, 1.8, P.bark, { at: [s * 1.45, 0, 0.75], segs: 5 });
-    }
-    b.group({ at: [0, 2.05, 0], rot: [0.32, 0, 0] }, () => b.box(3.1, 0.04, 1.75, cover));
+  return b.loose(() => {
+    b.group({ at: [x, 0, z], rotY }, () => {
+      const w = 2.8;
+      trestle(b, w, 0.9, [0, 0, 0], 0, P.oak);
+      goods(b, w - 0.4, [0, 0.88, 0], 0, kinds);
+      // two tall poles at the back, two short at the front, hide cover between
+      for (const s of [-1, 1]) {
+        b.cyl(0.05, 2.3, P.bark, { at: [s * 1.45, 0, -0.75], segs: 5 });
+        b.cyl(0.05, 1.8, P.bark, { at: [s * 1.45, 0, 0.75], segs: 5 });
+      }
+      b.group({ at: [0, 2.05, 0], rot: [0.32, 0, 0] }, () => b.box(3.1, 0.04, 1.75, cover));
+    });
   });
 }
 
@@ -68,10 +70,12 @@ export const saxonMarket: BuildingDef = {
     // barrels and a handcart
     barrel(b, [3.6, 0, 1.8]);
     barrel(b, [4.2, 0, 2.3], 0.9);
-    b.group({ at: [-3.2, 0, 1.6], rotY: 0.5 }, () => {
-      b.box(1.2, 0.3, 0.9, P.oak, { at: [0, 0.45, 0] });
-      for (const s of [-1, 1]) b.log(0.35, 0.06, P.oakDark, { at: [0, 0.1, s * 0.5], axis: 'z', segs: 8 });
-      for (const s of [-1, 1]) beam(b, [0.6, 0.55, s * 0.35], [1.7, 0.2, s * 0.35], 0.06, P.oak);
+    b.loose(() => {
+      b.group({ at: [-3.2, 0, 1.6], rotY: 0.5 }, () => {
+        b.box(1.2, 0.3, 0.9, P.oak, { at: [0, 0.45, 0] });
+        for (const s of [-1, 1]) b.log(0.35, 0.06, P.oakDark, { at: [0, 0.1, s * 0.5], axis: 'z', segs: 8 });
+        for (const s of [-1, 1]) beam(b, [0.6, 0.55, s * 0.35], [1.7, 0.2, s * 0.35], 0.06, P.oak);
+      });
     });
 
     // pig pen of hurdles at the back right

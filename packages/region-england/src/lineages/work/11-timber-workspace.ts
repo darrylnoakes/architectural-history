@@ -100,13 +100,17 @@ export const timberWorkspace: BuildingDef = {
     // steps down to the water, running along the outside of the deck
     b.stairs(1.5, 0.35 - WATER + 0.3, 3.4, 8, P.gritstone, { at: [(gap0 + gap1) / 2 + 1.7, WATER - 0.3, BANK - 1.75], rotY: Math.PI / 2 });
     // benches and planters on the terrace
-    for (const x of [-11, -4, 10]) b.box(2.2, 0.45, 0.6, glulam, { at: [x, 0.35, BANK + 0.6] });
+    b.loose(() => {
+      for (const x of [-11, -4, 10]) b.box(2.2, 0.45, 0.6, glulam, { at: [x, 0.35, BANK + 0.6] });
+    });
     for (const x of [-14, 13]) {
       b.box(1.4, 0.6, 1.4, larch, { at: [x, 0.35, BANK + 1.4] });
       b.tree(4.5, { at: [x, 0.9, BANK + 1.4], kind: 'round', color: P.leafDark });
     }
     // front: bike stands, planting, and a sign
-    for (const x of spread(6, 6, 13)) b.box(0.06, 0.8, 0.7, P.steel, { at: [x, 0, 8.5] });
+    b.lasting(() => {
+      for (const x of spread(6, 6, 13)) b.box(0.06, 0.8, 0.7, P.steel, { at: [x, 0, 8.5] });
+    });
     b.box(9, 0.4, 1.2, larch, { at: [-9, 0, 8.6] });
     b.box(8.8, 0.3, 1.0, P.leaf, { at: [-9, 0.4, 8.6] });
     for (const x of [-15, 15.5]) b.tree(7, { at: [x, 0, 9.2] });

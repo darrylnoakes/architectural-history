@@ -17,40 +17,42 @@ const RISE = 3.4; // roof
  * inwards on the hills, painted blue on red running gear, under a white cover whose ends lean out.
  */
 export function conestoga(b: Builder, at: [number, number, number], rotY: number, team = 0): void {
-  b.group({ at, rotY }, () => {
-    const blue = 0x3f6a96;
-    const red = 0xa8402f;
-    // the body, extruded from its side profile (the profile is drawn in Z-Y and turned to lie along Z)
-    const side: [number, number][] = [
-      [-2.75, 1.45], [-2.35, 0.95], [-1.4, 0.8], [0, 0.78], [1.4, 0.8], [2.35, 0.95], [2.75, 1.45],
-      [2.0, 1.62], [0, 1.5], [-2.0, 1.62],
-    ];
-    b.extrude(side, 1.2, blue, { rotY: Math.PI / 2 });
-    b.extrude(side.map(([z, y]) => [z * 0.98, y + 0.06] as [number, number]), 1.26, tint(blue, -0.12), { rotY: Math.PI / 2, at: [0, -0.02, 0] });
-    b.box(0.9, 0.12, 4.6, red, { at: [0, 0.68, 0] });
-    // the cover: a long hoop-vault over the middle and two raised bonnets leaning out at the ends
-    b.vault(1.6, 3.2, P.porcelainEnamel, { at: [0, 1.55, 0], squash: 1.05, segs: 8 });
-    b.sym((s) => {
-      b.group({ at: [0, 1.55, s * 1.55], rot: [-s * 0.42, 0, 0] }, () => {
-        b.vault(1.62, 1.3, P.porcelainEnamel, { at: [0, 0, s * 0.6], squash: 1.05, segs: 8 });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      const blue = 0x3f6a96;
+      const red = 0xa8402f;
+      // the body, extruded from its side profile (the profile is drawn in Z-Y and turned to lie along Z)
+      const side: [number, number][] = [
+        [-2.75, 1.45], [-2.35, 0.95], [-1.4, 0.8], [0, 0.78], [1.4, 0.8], [2.35, 0.95], [2.75, 1.45],
+        [2.0, 1.62], [0, 1.5], [-2.0, 1.62],
+      ];
+      b.extrude(side, 1.2, blue, { rotY: Math.PI / 2 });
+      b.extrude(side.map(([z, y]) => [z * 0.98, y + 0.06] as [number, number]), 1.26, tint(blue, -0.12), { rotY: Math.PI / 2, at: [0, -0.02, 0] });
+      b.box(0.9, 0.12, 4.6, red, { at: [0, 0.68, 0] });
+      // the cover: a long hoop-vault over the middle and two raised bonnets leaning out at the ends
+      b.vault(1.6, 3.2, P.porcelainEnamel, { at: [0, 1.55, 0], squash: 1.05, segs: 8 });
+      b.sym((s) => {
+        b.group({ at: [0, 1.55, s * 1.55], rot: [-s * 0.42, 0, 0] }, () => {
+          b.vault(1.62, 1.3, P.porcelainEnamel, { at: [0, 0, s * 0.6], squash: 1.05, segs: 8 });
+        });
       });
+      b.box(1.1, 0.5, 0.06, P.windowDark, { at: [0, 1.75, 2.62] });
+      // running gear: big rear wheels, smaller front ones, the tongue and a feed box
+      b.sym((s) => {
+        wheel(b, [s * 0.8, 0, -1.55], 0.78, red, 8);
+        wheel(b, [s * 0.8, 0, 1.55], 0.6, red, 8);
+      });
+      b.box(1.7, 0.12, 0.14, red, { at: [0, 0.68, -1.55] });
+      b.box(1.7, 0.12, 0.14, red, { at: [0, 0.55, 1.55] });
+      b.box(0.1, 0.1, 3.2, red, { at: [0, 0.5, 3.6] });
+      b.box(0.5, 0.18, 0.08, P.iron, { at: [0.65, 1.0, -2.0] }); // the toolbox on the side
+      if (team) {
+        // unhitched for the night, horses feeding from the trough laid across the tongue
+        b.box(1.8, 0.3, 0.4, P.oak, { at: [0, 0.9, 4.4] });
+        horse(b, [-0.6, 0, 5.4], Math.PI, 0x6b4a32);
+        horse(b, [0.6, 0, 5.4], Math.PI, 0x3d2c22);
+      }
     });
-    b.box(1.1, 0.5, 0.06, P.windowDark, { at: [0, 1.75, 2.62] });
-    // running gear: big rear wheels, smaller front ones, the tongue and a feed box
-    b.sym((s) => {
-      wheel(b, [s * 0.8, 0, -1.55], 0.78, red, 8);
-      wheel(b, [s * 0.8, 0, 1.55], 0.6, red, 8);
-    });
-    b.box(1.7, 0.12, 0.14, red, { at: [0, 0.68, -1.55] });
-    b.box(1.7, 0.12, 0.14, red, { at: [0, 0.55, 1.55] });
-    b.box(0.1, 0.1, 3.2, red, { at: [0, 0.5, 3.6] });
-    b.box(0.5, 0.18, 0.08, P.iron, { at: [0.65, 1.0, -2.0] }); // the toolbox on the side
-    if (team) {
-      // unhitched for the night, horses feeding from the trough laid across the tongue
-      b.box(1.8, 0.3, 0.4, P.oak, { at: [0, 0.9, 4.4] });
-      horse(b, [-0.6, 0, 5.4], Math.PI, 0x6b4a32);
-      horse(b, [0.6, 0, 5.4], Math.PI, 0x3d2c22);
-    }
   });
 }
 
@@ -153,18 +155,20 @@ export const turnpikeInn: BuildingDef = {
     b.group({ at: [9.6, 0, 10.6] }, () => {
       b.box(0.26, 5.0, 0.26, P.oakDark);
       b.box(0.12, 0.16, 1.9, P.oakDark, { at: [0, 4.7, -0.8] });
-      b.box(0.1, 1.2, 1.5, P.doorBlue, { at: [0, 3.2, -1.0] });
-      b.box(0.14, 0.08, 1.6, P.gold, { at: [0, 4.42, -1.0] });
-      b.box(0.14, 0.08, 1.6, P.gold, { at: [0, 3.18, -1.0] });
-      // the horse in silhouette, both faces
-      for (const s of [1, -1] as const) {
-        b.group({ at: [s * 0.06, 3.5, -1.0], rotY: s * Math.PI / 2 }, () => {
-          b.panel(0.75, 0.3, P.white, { at: [0, 0.22, 0], depth: 0.02 });
-          b.panel(0.12, 0.36, P.white, { at: [0.36, 0.42, 0], rot: [0, 0, -0.5], depth: 0.02 });
-          b.panel(0.08, 0.25, P.white, { at: [-0.28, 0, 0], depth: 0.02 });
-          b.panel(0.08, 0.25, P.white, { at: [0.26, 0, 0], depth: 0.02 });
-        });
-      }
+      b.loose(() => {
+        b.box(0.1, 1.2, 1.5, P.doorBlue, { at: [0, 3.2, -1.0] });
+        b.box(0.14, 0.08, 1.6, P.gold, { at: [0, 4.42, -1.0] });
+        b.box(0.14, 0.08, 1.6, P.gold, { at: [0, 3.18, -1.0] });
+        // the horse in silhouette, both faces
+        for (const s of [1, -1] as const) {
+          b.group({ at: [s * 0.06, 3.5, -1.0], rotY: s * Math.PI / 2 }, () => {
+            b.panel(0.75, 0.3, P.white, { at: [0, 0.22, 0], depth: 0.02 });
+            b.panel(0.12, 0.36, P.white, { at: [0.36, 0.42, 0], rot: [0, 0, -0.5], depth: 0.02 });
+            b.panel(0.08, 0.25, P.white, { at: [-0.28, 0, 0], depth: 0.02 });
+            b.panel(0.08, 0.25, P.white, { at: [0.26, 0, 0], depth: 0.02 });
+          });
+        }
+      });
     });
     b.collider(0.4, 0.4, { at: [9.6, 0, 10.6] });
 

@@ -89,7 +89,7 @@ export const mulberryFarm: BuildingDef = {
       b.lattice(ww, 1.15, timber, { at: [cx, G + 0.65, fz + (i === 1 ? 0.1 : 0)], facing: '+z', pattern: i === 1 ? 'diamond' : 'grid', cells: [Math.round(ww / 0.28), 4], backing: i === 0 ? P.windowDark : P.paperWindow });
     }
     // through the open west loft window: the tiers of trays inside
-    for (let k = 0; k < 3; k++) b.box(xs[1] - xs[0] - 1.2, 0.04, 0.6, tint(P.bamboo, -0.05), { at: [X + (xs[0] + xs[1]) / 2, G + 0.85 + k * 0.32, fz - 0.35], jitter: false });
+    b.loose(() => { for (let k = 0; k < 3; k++) b.box(xs[1] - xs[0] - 1.2, 0.04, 0.6, tint(P.bamboo, -0.05), { at: [X + (xs[0] + xs[1]) / 2, G + 0.85 + k * 0.32, fz - 0.35], jitter: false }); });
     // the back: a plain door to the landing, small windows high up
     b.panel(1.1, 2.1, P.lacquerBlack, { at: [X + mid, 0.5, bz], facing: '-z', depth: 0.06 });
     b.sym((s) => {
@@ -115,7 +115,7 @@ export const mulberryFarm: BuildingDef = {
     trayRack(b, [X + 2.0, 0, fz + 6.4], -0.08, 3);
     jar(b, [X - W / 2 - 0.4, 0, fz + 0.9], 0.36);
     jar(b, [X - W / 2 - 0.4, 0, fz + 1.8], 0.3, tint(P.lacquerBrown, 0.05));
-    b.box(1.8, 0.45, 0.35, timber, { at: [X + 3.4, 0, fz + 1.4] });
+    b.loose(() => { b.box(1.8, 0.45, 0.35, timber, { at: [X + 3.4, 0, fz + 1.4] }); });
     fowl(b, [X + 0.4, 0, fz + 3.2], 0.5);
     fowl(b, [X + 1.4, 0, fz + 2.6], 2.8, 0xe6e0d2);
 

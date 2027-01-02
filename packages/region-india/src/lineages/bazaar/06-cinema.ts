@@ -83,10 +83,12 @@ export const cinema: BuildingDef = {
     // inside: benches in front, chairs behind on a raised floor, the balcony, the screen
     floors(b, [[-HX + 0.4, HX - 0.4, ZB + 0.4, 4.6]], 0.06, P.concreteDark);
     boxes(b, [[-HX + 0.4, HX - 0.4, 0, 1.0, -2.5, 4.6]], P.concrete);
-    const rows: Box6[] = [];
-    for (let i = 0; i < 7; i++) for (const s of [-1, 1]) rows.push([s > 0 ? 0.8 : -9, s > 0 ? 9 : -0.8, 0.05, 0.5, -13.5 + i * 1.5, -13.1 + i * 1.5]);
-    boxes(b, rows, P.oak);
-    boxes(b, [0, 1, 2, 3].flatMap((i) => [-1, 1].map((s): Box6 => [s > 0 ? 0.8 : -9, s > 0 ? 9 : -0.8, 1.0, 1.9, -1.8 + i * 1.5, -1.2 + i * 1.5])), P.brickRed);
+    b.loose(() => {
+      const rows: Box6[] = [];
+      for (let i = 0; i < 7; i++) for (const s of [-1, 1]) rows.push([s > 0 ? 0.8 : -9, s > 0 ? 9 : -0.8, 0.05, 0.5, -13.5 + i * 1.5, -13.1 + i * 1.5]);
+      boxes(b, rows, P.oak);
+      boxes(b, [0, 1, 2, 3].flatMap((i) => [-1, 1].map((s): Box6 => [s > 0 ? 0.8 : -9, s > 0 ? 9 : -0.8, 1.0, 1.9, -1.8 + i * 1.5, -1.2 + i * 1.5])), P.brickRed);
+    });
     boxes(b, [[-HX + 0.4, HX - 0.4, 0, 1.1, ZB + 0.4, ZB + 2.6]], P.oakDark);
     const sw = mid ? 8.2 : 5;
     boxes(b, [[-sw - 0.4, sw + 0.4, 1.7, 7.1, ZB + 0.6, ZB + 0.8]], P.black);
@@ -166,12 +168,14 @@ export const cinema: BuildingDef = {
       flats(b, [[0, 3.1, 2.1, 0.36]], [P.hoardingRed, P.tarpBlue, P.islamicGreen, P.hoardingRed][i], [x, 0, ZW], '+z', 0.05);
       strokes(b, 2.0, 0.34, P.white, [x, 3.11, ZW], '+z', 'cs' + i, { off: 0.07 });
       if (shut && i !== 2) return;
-      boxes(b, [[x - 0.95, x + 0.95, 0.03, 0.8, ZW + 0.05, ZW + 0.75]], P.oak);
+      b.loose(() => boxes(b, [[x - 0.95, x + 0.95, 0.03, 0.8, ZW + 0.05, ZW + 0.75]], P.oak));
       for (const k of [-0.6, 0, 0.6]) heap(b, [x + k, 0.8, ZW + 0.4], 0.24, goods[(i + Math.round(k * 2 + 2)) % 4], 0.8);
-      flats(b, [[0, 1.7, 1.7, 0.3], [0, 2.3, 1.7, 0.3]], goods[i], [x, 0, ZW], '+z', 0.05);
+      b.loose(() => flats(b, [[0, 1.7, 1.7, 0.3], [0, 2.3, 1.7, 0.3]], goods[i], [x, 0, ZW], '+z', 0.05));
       if (mid) { boxes(b, [[x - 0.6, x + 0.6, 2.98, 3.04, ZW + 0.1, ZW + 0.18]], TUBE, { glow: true }); b.light([x, 0, ZW + 1.4], 2.6, 0xdcecff); } else {
-        b.box(0.12, 0.16, 0.12, P.windowLit, { at: [x, 2.7, ZW + 0.3], ...Q });
-        b.light([x, 0, ZW + 1.3], 2.4, 0xffc878);
+        b.loose(() => {
+          b.box(0.12, 0.16, 0.12, P.windowLit, { at: [x, 2.7, ZW + 0.3], ...Q });
+          b.light([x, 0, ZW + 1.3], 2.4, 0xffc878);
+        });
       }
     });
     if (!shut) {
@@ -183,14 +187,14 @@ export const cinema: BuildingDef = {
       for (let i = 0; i < 4; i++) person(b, [6.5 + (i % 2) * 0.15, 0.05, 13.2 + i * 0.9], P.white, { head: [P.oakDark, P.white, P.oakDark, P.saffron][i], top: [P.white, P.distemperBlue, P.cream, P.white][i] });
       person(b, [-2.2, 0.05, 14.4], P.white, { head: P.oakDark, top: P.cream });
       // a snack seller
-      boxes(b, [[-5.6, -4.3, 0.6, 0.72, 17.4, 18.2], [-5.4, -5.3, 0, 0.6, 17.5, 17.6], [-4.6, -4.5, 0, 0.6, 18, 18.1]], P.oak);
+      b.loose(() => boxes(b, [[-5.6, -4.3, 0.6, 0.72, 17.4, 18.2], [-5.4, -5.3, 0, 0.6, 17.5, 17.6], [-4.6, -4.5, 0, 0.6, 18, 18.1]], P.oak));
       heap(b, [-5.2, 0.72, 17.8], 0.25, P.marigold); heap(b, [-4.7, 0.72, 17.8], 0.22, P.cream);
       person(b, [-3.8, 0, 17.8], P.cream, { head: P.white });
       if (mid) car(b, 'sixties', P.cream, [11.5, 0.03, 16.6], -Math.PI / 2);
       else { tonga(b, [-10.4, 0, 17.6], Math.PI / 2); car(b, 'thirties', P.black, [11.4, 0.03, 16.8], -Math.PI / 2); }
     } else {
       boxes(b, [[-14.6, -6.6, 0, 1.2, 19.4, 19.6], [6.6, 14.6, 0, 1.2, 19.4, 19.6]], P.cementPatch);
-      b.blob(0.9, P.leafDark, { at: [-9, 0.5, 16.6], detail: 0, stretch: [1.4, 0.7, 1], ...Q });
+      b.lasting(() => b.blob(0.9, P.leafDark, { at: [-9, 0.5, 16.6], detail: 0, stretch: [1.4, 0.7, 1], ...Q }));
       b.light([7.6, 0, 13.6], 3, 0xdcecff);
       person(b, [7.2, 0, 13.6], P.distemperBlue, { sit: true, head: P.oakDark });
       // the phone mast on the wing

@@ -111,7 +111,7 @@ export const longSchool: BuildingDef = {
       for (let i = 0; i < 6; i++) {
         const x = -27 + i * 5;
         b.box(3.8, 0.2, 5.4, P.soil, { at: [x, 0, -17.6], ...Q });
-        for (const dz of [-1.7, 0, 1.7]) b.box(3.4, 0.35, 0.5, i % 2 ? P.leaf : P.paddyGreen, { at: [x, 0.15, -17.6 + dz], ...Q });
+        b.lasting(() => { for (const dz of [-1.7, 0, 1.7]) b.box(3.4, 0.35, 0.5, i % 2 ? P.leaf : P.paddyGreen, { at: [x, 0.15, -17.6 + dz], ...Q }); });
       }
       for (const x of spread(6, 6, 32)) b.box(0.1, 2.2, 0.1, P.steel, { at: [x, 0, -20.6], ...Q });
       b.box(26.4, 0.08, 2.6, P.totanRust, { at: [19, 2.2, -20.2], rot: [0.12, 0, 0], ...Q });
@@ -178,11 +178,13 @@ function portraitShrine(b: Builder, x: number, z: number): void {
 
 /** Ninomiya Sontoku as a boy, in stone: walking, reading, a bundle of firewood on his back. */
 function readingBoy(b: Builder, x: number, z: number): void {
-  const st = P.ishigaki;
-  b.box(1.2, 0.35, 1.2, st, { at: [x, 0, z], ...Q });
-  b.box(0.85, 1.0, 0.85, P.jinshanGranite, { at: [x, 0.35, z], ...Q });
-  b.cyl(0.26, 0.85, st, { at: [x, 1.35, z], rTop: 0.18, segs: 6, ...Q });
-  b.sphere(0.15, st, { at: [x, 2.33, z + 0.03], segs: 6, ...Q });
-  b.box(0.3, 0.05, 0.22, st, { at: [x, 1.95, z + 0.3], rot: [0.5, 0, 0], ...Q });
-  b.box(0.6, 0.62, 0.3, tint(st, -0.1), { at: [x, 1.65, z - 0.3], ...Q });
+  return b.lasting(() => {
+    const st = P.ishigaki;
+    b.box(1.2, 0.35, 1.2, st, { at: [x, 0, z], ...Q });
+    b.box(0.85, 1.0, 0.85, P.jinshanGranite, { at: [x, 0.35, z], ...Q });
+    b.cyl(0.26, 0.85, st, { at: [x, 1.35, z], rTop: 0.18, segs: 6, ...Q });
+    b.sphere(0.15, st, { at: [x, 2.33, z + 0.03], segs: 6, ...Q });
+    b.box(0.3, 0.05, 0.22, st, { at: [x, 1.95, z + 0.3], rot: [0.5, 0, 0], ...Q });
+    b.box(0.6, 0.62, 0.3, tint(st, -0.1), { at: [x, 1.65, z - 0.3], ...Q });
+  });
 }

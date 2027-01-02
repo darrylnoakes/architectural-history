@@ -22,11 +22,13 @@ function ribs(b: Builder, w: number, h: number, step: number, color: number, at:
 
 /** A skip: a steel box with sloping ends, painted yellow, with rubbish in it. */
 function skip(b: Builder, at: [number, number, number], rotY: number) {
-  b.group({ at, rotY }, () => {
-    b.extrude([[-1.4, 0], [1.4, 0], [1.9, 1.2], [-1.9, 1.2]], 1.7, P.cladYellow);
-    b.box(3.4, 0.2, 1.5, P.oak, { at: [0, 1.1, 0], rotY: 0.08 });
-    b.blob(0.6, P.cladGrey, { at: [0.8, 1.2, 0.1], stretch: [1.2, 0.5, 0.9], detail: 0 });
-    b.box(0.08, 0.6, 0.08, P.oakDark, { at: [-0.6, 1.1, -0.3], rot: [0.3, 0, 0.4] });
+  return b.loose(() => {
+    b.group({ at, rotY }, () => {
+      b.extrude([[-1.4, 0], [1.4, 0], [1.9, 1.2], [-1.9, 1.2]], 1.7, P.cladYellow);
+      b.box(3.4, 0.2, 1.5, P.oak, { at: [0, 1.1, 0], rotY: 0.08 });
+      b.blob(0.6, P.cladGrey, { at: [0.8, 1.2, 0.1], stretch: [1.2, 0.5, 0.9], detail: 0 });
+      b.box(0.08, 0.6, 0.08, P.oakDark, { at: [-0.6, 1.1, -0.3], rot: [0.3, 0, 0.4] });
+    });
   });
 }
 
@@ -85,11 +87,13 @@ export const industrialUnits: BuildingDef = {
       b.box(0.25, 0.45, T.d - 0.6, P.cladGrey, { at: [x, T.h - 0.65, T.z] });
     }
     b.beam([ox - half + 0.4, T.h - 0.4, FRONT - 1.0], [ox + half - 0.4, T.h - 0.4, FRONT - 1.0], 0.2, 0.35, P.cladGrey);
-    b.box(2.6, 0.9, 0.8, P.oak, { at: [ox - 1.4, 0, BACK + 1.0] });
-    b.box(0.6, 2.4, 3.0, P.cladBlue, { at: [ox + 2.4, 0, T.z - 1.0] });
-    for (const y of [0.8, 1.6]) b.box(0.6, 0.4, 2.6, P.pine, { at: [ox + 2.4, y, T.z - 1.0] });
-    b.box(1.2, 0.15, 1.0, P.pine, { at: [ox - 1.6, 0, T.z + 2.5] });
-    b.box(1.0, 0.8, 0.9, mix(P.pine, P.sand, 0.5), { at: [ox - 1.6, 0.15, T.z + 2.5] });
+    b.loose(() => {
+      b.box(2.6, 0.9, 0.8, P.oak, { at: [ox - 1.4, 0, BACK + 1.0] });
+      b.box(0.6, 2.4, 3.0, P.cladBlue, { at: [ox + 2.4, 0, T.z - 1.0] });
+      for (const y of [0.8, 1.6]) b.box(0.6, 0.4, 2.6, P.pine, { at: [ox + 2.4, y, T.z - 1.0] });
+      b.box(1.2, 0.15, 1.0, P.pine, { at: [ox - 1.6, 0, T.z + 2.5] });
+      b.box(1.0, 0.8, 0.9, mix(P.pine, P.sand, 0.5), { at: [ox - 1.6, 0.15, T.z + 2.5] });
+    });
     // the roller shutter rolled up in its box over the opening
     b.box(3.4, 0.45, 0.45, P.steel, { at: [ox - 1.0, 4.0, FRONT + 0.2] });
 
@@ -172,6 +176,8 @@ export const industrialUnits: BuildingDef = {
     car(b, 'modern', b.pick(cars), [9.25, 0, 10.6], 0);
     car(b, 'sixties', b.pick(cars), [14.5, 0, 10.6], Math.PI);
     skip(b, [W / 2 + 1.0, 0, T.z + 3.5], Math.PI / 2);
-    for (let k = 0; k < 4; k++) b.box(1.2, 0.14, 1.0, P.pine, { at: [ux(2) + 2.4, k * 0.15, FRONT + 1.4], rotY: k * 0.05 });
+    b.loose(() => {
+      for (let k = 0; k < 4; k++) b.box(1.2, 0.14, 1.0, P.pine, { at: [ux(2) + 2.4, k * 0.15, FRONT + 1.4], rotY: k * 0.05 });
+    });
   },
 };

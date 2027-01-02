@@ -137,7 +137,7 @@ export const edgeFarm: BuildingDef = {
     C.box(-0.05, 0.75, 0.75, 1.0, -0.14, 0.14);
     for (const z of [-0.2, 0.2]) C.box(0.05, 0.13, 0, 0.8, z - 0.04, z + 0.04, false);
     C.add(b, P.doorGreen, m.p(-5.2, 0.05, 7.2), m.s > 0 ? 0 : Math.PI);
-    b.cyl(0.2, 0.5, P.stainless, { at: m.p(-3.6, 0.05, 6.4), segs: 7, rTop: 0.13, ...Q });
+    b.loose(() => b.cyl(0.2, 0.5, P.stainless, { at: m.p(-3.6, 0.05, 6.4), segs: 7, rTop: 0.13, ...Q }));
     if (hero || trait(b, 'bit') < 0.5) bitaura(b, m, 1, 8.2, 2.4);
     if (trait(b, 'stack') < 0.6) stack(b, m.p(-14.2, 0, 2.6), 1.2, 2.5, P.thatch);
     else neem(b, 6.5, m.p(-10.6, 0, 2.6), { seed: b.seed });
@@ -168,8 +168,10 @@ export const edgeFarm: BuildingDef = {
     const wz0 = pz0 + step * Math.floor(sold / 2) + 0.15;
     const wz1 = wz0 + step - 0.3;
     for (const [i, j, k, l] of [[wx0, wx1, wz0, wz0 + 0.24], [wx0, wx1, wz1 - 0.24, wz1], [wx0, wx0 + 0.24, wz0, wz1], [wx1 - 0.24, wx1, wz0, wz1]]) m.box(i, j, 0, 1.15, k, l, tint(P.brickOrange, -0.02));
-    m.box(wx0 + 1.2, wx0 + 2.6, 0, 0.6, wz0 + 1.6, wz0 + 2.5, P.brickOrange);
-    b.cone(1.0, 0.55, P.riverSand, { at: m.p(wx1 - 1.3, 0, wz1 - 1.4), segs: 7, ...Q });
+    b.loose(() => {
+      m.box(wx0 + 1.2, wx0 + 2.6, 0, 0.6, wz0 + 1.6, wz0 + 2.5, P.brickOrange);
+      b.cone(1.0, 0.55, P.riverSand, { at: m.p(wx1 - 1.3, 0, wz1 - 1.4), segs: 7, ...Q });
+    });
 
     // the fields behind: wheat to the wall, and in a corner of some the mast, or by the lane a hoarding
     edge(b, m, -5.8, -1.6);

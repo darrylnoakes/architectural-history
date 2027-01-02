@@ -1,5 +1,5 @@
 import { P, bullockCart, datePalm, mix, tint, type BuildingDef } from '@ah/kit';
-import { WATER, band, boat, boxSoup, camel, decks, embank, person, reeds, ripple, soup, through, type ZY } from './shared';
+import { WATER, band, boat, hull, boxSoup, camel, decks, embank, person, reeds, ripple, soup, through, type ZY } from './shared';
 
 /** The fourteen boats: seven each side of the opening bay in the middle. */
 const GAP = 4.0;
@@ -122,19 +122,23 @@ export const bridgeOfBoats: BuildingDef = {
     b.box(0.6, 0.3, 1.4, P.sikriRed, { at: [3.4, 0, -26.8] });
     b.chhatri(2.5, 3.9, P.sikriRed, { at: [6.0, 0.65, -26.8], domeColor: P.chunam, detailed: false });
     person(b, [6.0, 0.95, -26.8], -Math.PI / 2, { sit: true, cloth: P.limewash, top: P.limewash, head: P.saffron });
-    b.box(0.7, 0.3, 0.5, P.oakDark, { at: [5.2, 0.65, -27.3] });
+    b.loose(() => b.box(0.7, 0.3, 0.5, P.oakDark, { at: [5.2, 0.65, -27.3] }));
     b.cyl(0.1, 1.2, wood, { at: [2.6, 0, -28.0], segs: 6 });
     b.cyl(0.1, 1.2, wood, { at: [-2.6, 0, -28.0], segs: 6 });
     b.beam([2.9, 1.0, -28.0], [-1.0, 3.6, -28.0], 0.11, 0.11, P.sindoor);
     b.box(0.35, 0.35, 0.35, P.rubble, { at: [3.0, 0.75, -28.0] });
-    b.cone(0.12, 0.24, P.windowLit, { at: [4.4, 0.75, -25.0], segs: 5, jitter: false });
-    b.light([3.6, 0.05, -25.2], 4, 0xff9a44);
+    b.loose(() => {
+      b.cone(0.12, 0.24, P.windowLit, { at: [4.4, 0.75, -25.0], segs: 5, jitter: false });
+      b.light([3.6, 0.05, -25.2], 4, 0xff9a44);
+    });
     // spare anchors, rope and beams for the next season
-    for (const x of [-6.6, -5.9, -6.25]) b.log(0.13, 4.6, wood, { at: [x, x === -6.25 ? 0.24 : 0, -26.6], axis: 'z', segs: 6 });
-    for (const [x, z] of [[-4.4, -25.4], [-4.5, -26.4]]) {
-      b.cyl(0.42, 0.55, P.rushMat, { at: [x, 0, z], segs: 8, rTop: 0.48 });
-      b.blob(0.38, P.rubble, { at: [x, 0.55, z], stretch: [1, 0.5, 1], detail: 0 });
-    }
+    b.loose(() => {
+      for (const x of [-6.6, -5.9, -6.25]) b.log(0.13, 4.6, wood, { at: [x, x === -6.25 ? 0.24 : 0, -26.6], axis: 'z', segs: 6 });
+      for (const [x, z] of [[-4.4, -25.4], [-4.5, -26.4]]) {
+        b.cyl(0.42, 0.55, P.rushMat, { at: [x, 0, z], segs: 8, rTop: 0.48 });
+        b.blob(0.38, P.rubble, { at: [x, 0.55, z], stretch: [1, 0.5, 1], detail: 0 });
+      }
+    });
 
     // traffic, keeping its distance
     bullockCart(b, [0.3, profile(7) - 0.0, 7.2], Math.PI, { load: P.limewashOld });
@@ -147,9 +151,11 @@ export const bridgeOfBoats: BuildingDef = {
     // a cargo boat waiting downstream for the bay to open
     boat(b, [7.2, WATER, 5.5], Math.PI, { L: 9, W: 2.4, D: 0.85, draft: 0.3, color: tint(wood, -0.03), bow: 0.9, stern: 0.7, blunt: 0.45, thwarts: 1 });
     b.group({ at: [7.2, WATER, 5.5], rotY: Math.PI }, () => {
-      b.cyl(0.09, 5.2, P.hinokiAged, { at: [0, 0.1, 0.8], segs: 6, rTop: 0.05 });
-      b.log(0.16, 3.0, P.limewash, { at: [0, 3.6, 0.95], axis: 'x', segs: 6 });
-      for (const z of [-2.2, -1.4, -0.6]) b.box(1.5, 0.55, 0.7, P.limewashOld, { at: [0, 0.08, z] });
+      b.loose(() => {
+        b.cyl(0.09, 5.2, P.hinokiAged, { at: [0, 0.1, 0.8], segs: 6, rTop: 0.05 });
+        b.log(0.16, 3.0, P.limewash, { at: [0, 3.6, 0.95], axis: 'x', segs: 6 });
+        for (const z of [-2.2, -1.4, -0.6]) b.box(1.5, 0.55, 0.7, P.limewashOld, { at: [0, 0.08, z] });
+      });
       person(b, [0, 0.35, -3.6], 0);
     });
     for (let i = 0; i < 6; i++) ripple(b, b.range(5.2, 8.2), -18 + i * 3.1, b.range(0.8, 1.5), 0.1);
@@ -164,7 +170,8 @@ export const bridgeOfBoats: BuildingDef = {
         b.extrude([[-4.0, 0.55], [-3.3, -0.4], [3.3, -0.4], [4.0, 0.55]], 1.5, P.cladGrey, { at: [0, WATER, z], jitter: false });
         for (const x of [-2.9, 2.9]) b.box(0.12, 0.08, 1.56, P.iron, { at: [x, WATER + 0.54, z], jitter: false });
       } else {
-        boat(b, [0, WATER, z], -Math.PI / 2, { L: 9, W: 1.75, D: 0.85, draft: 0.27, color: tint(wood, ((Math.round(z * 7) % 3) - 1) * 0.025), bow: 0.8, stern: 0.55, blunt: 0.3, n: 6, thwarts: 0 });
+        // these hulls carry the road: they are the bridge, not traffic
+        hull(b, [0, WATER, z], -Math.PI / 2, { L: 9, W: 1.75, D: 0.85, draft: 0.27, color: tint(wood, ((Math.round(z * 7) % 3) - 1) * 0.025), bow: 0.8, stern: 0.55, blunt: 0.3, n: 6, thwarts: 0 });
       }
       b.box(4.4, 0.1, 0.5, tint(wood, -0.05), { at: [0, ON - 0.39, z], jitter: false });
     }

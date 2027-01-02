@@ -287,7 +287,9 @@ export const victorianPub: BuildingDef = {
     b.panel(0.9, 2.0, P.doorGreen, { at: [X0 + 2.4, 0, -7.8], facing: '+z' });
     // beer barrels waiting by the cellar flap
     b.box(1.6, 0.15, 1.0, P.castIron, { at: [-4.0, 0, ZR - 0.8] });
-    for (const x of [-1.0, -0.3]) b.log(0.32, 0.8, P.oak, { at: [x, 0, ZR - 1.4], axis: 'z', segs: 8 });
+    b.loose(() => {
+      for (const x of [-1.0, -0.3]) b.log(0.32, 0.8, P.oak, { at: [x, 0, ZR - 1.4], axis: 'z', segs: 8 });
+    });
 
     // ---------------- colliders
     b.collider(X1 - X0, dep, { at: [0, 0, zm] });

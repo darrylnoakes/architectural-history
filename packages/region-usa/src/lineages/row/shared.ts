@@ -220,18 +220,20 @@ export function privy(b: Builder, x: number, z: number, rotY: number, wall: numb
 
 /** A washing line from p0 to p1 with `n` garments pegged on it. */
 export function washing(b: Builder, p0: Vec3, p1: Vec3, n: number): void {
-  b.beam(p0, p1, 0.02, 0.02, P.oakSilver, { jitter: false });
-  const cols = [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.cladRed, P.white, P.cladBlue];
-  const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.6) / (n + 0.2);
-    const x = p0[0] + (p1[0] - p0[0]) * t;
-    const y = p0[1] + (p1[1] - p0[1]) * t;
-    const z = p0[2] + (p1[2] - p0[2]) * t;
-    const w = b.range(0.4, 0.75);
-    const h = b.range(0.45, 0.8);
-    b.box(w, h, 0.03, b.pick(cols), { at: [x, y - h, z], rotY: yaw });
-  }
+  return b.loose(() => {
+    b.beam(p0, p1, 0.02, 0.02, P.oakSilver, { jitter: false });
+    const cols = [P.white, P.cream, P.doorBlue, P.pinkWash, P.limewash, P.cladRed, P.white, P.cladBlue];
+    const yaw = Math.atan2(-(p1[2] - p0[2]), p1[0] - p0[0]);
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.6) / (n + 0.2);
+      const x = p0[0] + (p1[0] - p0[0]) * t;
+      const y = p0[1] + (p1[1] - p0[1]) * t;
+      const z = p0[2] + (p1[2] - p0[2]) * t;
+      const w = b.range(0.4, 0.75);
+      const h = b.range(0.45, 0.8);
+      b.box(w, h, 0.03, b.pick(cols), { at: [x, y - h, z], rotY: yaw });
+    }
+  });
 }
 
 /** A clothes post with a T top, for drying yards. */

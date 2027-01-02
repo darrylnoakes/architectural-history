@@ -47,53 +47,55 @@ const CY = 19.8; // the foot of its glass ridges
 
 /** A tank engine of the 1880s (an 0-4-4T: four coupled wheels and a trailing bogie) and two six-wheeled coaches, facing -X. */
 function tankTrain(b: Builder, x: number): void {
-  const green = mix(P.doorGreen, P.black, 0.2);
-  const lining = P.gold;
-  b.group({ at: [x, RAIL_TOP, TRACK] }, () => {
-    b.group({ at: [4.8, 0, 0] }, () => {
-      b.box(9.2, 0.35, 2.3, P.black, { at: [0, 0.9, 0] });
-      b.box(0.3, 0.55, 2.7, P.doorRed, { at: [-4.7, 0.8, 0] });
-      b.sym((s) => b.log(0.13, 0.35, P.black, { at: [-5.0, 0.93, s * 0.85], segs: 6 }));
-      b.log(0.66, 4.4, green, { at: [-1.6, 1.25, 0], segs: 12 });
-      b.box(0.9, 1.6, 1.6, P.black, { at: [-3.9, 1.2, 0] });
-      b.cyl(0.22, 1.0, P.black, { at: [-3.9, 2.8, 0], segs: 8 });
-      b.cyl(0.32, 0.14, P.black, { at: [-3.9, 3.8, 0], segs: 8 });
-      b.cyl(0.3, 0.4, lining, { at: [-1.4, 2.5, 0], segs: 8 });
-      b.dome(0.3, lining, { at: [-1.4, 2.9, 0], segs: 8 });
-      b.sym((s) => b.box(3.6, 1.35, 0.55, green, { at: [-1.4, 1.25, s * 0.95] })); // side tanks
-      b.sym((s) => b.box(3.6, 0.06, 0.02, lining, { at: [-1.4, 2.35, s * 1.23] }));
-      b.box(2.0, 2.45, 2.4, green, { at: [1.5, 1.25, 0] }); // cab
-      b.box(2.4, 0.1, 2.55, P.black, { at: [1.6, 3.7, 0] });
-      b.sym((s) => b.panel(0.55, 0.9, P.black, { at: [1.6, 1.9, s * 1.2], facing: s > 0 ? '+z' : '-z', depth: 0.03 }));
-      b.sym((s) => b.panel(0.32, 0.32, P.windowDark, { at: [0.49, 3.0, s * 0.55], facing: '-x', shape: 'circle', glow: false }));
-      b.box(1.6, 1.6, 2.3, green, { at: [3.4, 1.25, 0] }); // coal bunker
-      b.box(1.4, 0.25, 2.0, P.black, { at: [3.35, 2.85, 0] });
-      for (const wx of [-2.6, -0.4]) wheels(b, wx, 0.85, green);
-      for (const wx of [2.9, 4.0]) wheels(b, wx, 0.45, P.black);
-      b.sym((s) => b.box(2.4, 0.1, 0.07, P.steel, { at: [-1.5, 0.82, s * 0.88] }));
-    });
-    const teak = mix(P.oak, P.cedar, 0.55);
-    for (const cx of [14.4, 24.0]) {
-      b.group({ at: [cx, 0, 0] }, () => {
-        const L = 9.2;
-        b.box(L + 0.3, 0.3, 2.3, P.black, { at: [0, 0.85, 0] });
-        b.box(L, 2.05, 2.6, teak, { at: [0, 1.1, 0] });
-        b.vault(2.7, L + 0.1, mix(P.black, P.lead, 0.5), { at: [0, 3.15, 0], axis: 'x', squash: 0.25, segs: 8 });
-        for (const s of [-1, 1] as const) {
-          const doors: [number, number, number, number][] = [];
-          const panes: [number, number, number, number][] = [];
-          for (let i = 0; i < 5; i++) {
-            const dx = -L / 2 + (i + 0.5) * (L / 5);
-            doors.push([dx, 1.25, 0.72, 1.75]);
-            panes.push([dx, 2.15, 0.44, 0.6], [dx - 0.62, 2.2, 0.38, 0.5], [dx + 0.62, 2.2, 0.38, 0.5]);
-          }
-          paneRects(b, doors, tint(teak, -0.1), s * 1.31, s);
-          paneRects(b, panes, P.windowDark, s * 1.32, s);
-        }
-        for (const wx of [-3.4, 0, 3.4]) wheels(b, wx, 0.5, P.black);
-        for (const lx of [-3.0, 0, 3.0]) b.cyl(0.11, 0.25, P.black, { at: [lx, 3.75, 0], segs: 4 }); // lamp tops
+  return b.loose(() => {
+    const green = mix(P.doorGreen, P.black, 0.2);
+    const lining = P.gold;
+    b.group({ at: [x, RAIL_TOP, TRACK] }, () => {
+      b.group({ at: [4.8, 0, 0] }, () => {
+        b.box(9.2, 0.35, 2.3, P.black, { at: [0, 0.9, 0] });
+        b.box(0.3, 0.55, 2.7, P.doorRed, { at: [-4.7, 0.8, 0] });
+        b.sym((s) => b.log(0.13, 0.35, P.black, { at: [-5.0, 0.93, s * 0.85], segs: 6 }));
+        b.log(0.66, 4.4, green, { at: [-1.6, 1.25, 0], segs: 12 });
+        b.box(0.9, 1.6, 1.6, P.black, { at: [-3.9, 1.2, 0] });
+        b.cyl(0.22, 1.0, P.black, { at: [-3.9, 2.8, 0], segs: 8 });
+        b.cyl(0.32, 0.14, P.black, { at: [-3.9, 3.8, 0], segs: 8 });
+        b.cyl(0.3, 0.4, lining, { at: [-1.4, 2.5, 0], segs: 8 });
+        b.dome(0.3, lining, { at: [-1.4, 2.9, 0], segs: 8 });
+        b.sym((s) => b.box(3.6, 1.35, 0.55, green, { at: [-1.4, 1.25, s * 0.95] })); // side tanks
+        b.sym((s) => b.box(3.6, 0.06, 0.02, lining, { at: [-1.4, 2.35, s * 1.23] }));
+        b.box(2.0, 2.45, 2.4, green, { at: [1.5, 1.25, 0] }); // cab
+        b.box(2.4, 0.1, 2.55, P.black, { at: [1.6, 3.7, 0] });
+        b.sym((s) => b.panel(0.55, 0.9, P.black, { at: [1.6, 1.9, s * 1.2], facing: s > 0 ? '+z' : '-z', depth: 0.03 }));
+        b.sym((s) => b.panel(0.32, 0.32, P.windowDark, { at: [0.49, 3.0, s * 0.55], facing: '-x', shape: 'circle', glow: false }));
+        b.box(1.6, 1.6, 2.3, green, { at: [3.4, 1.25, 0] }); // coal bunker
+        b.box(1.4, 0.25, 2.0, P.black, { at: [3.35, 2.85, 0] });
+        for (const wx of [-2.6, -0.4]) wheels(b, wx, 0.85, green);
+        for (const wx of [2.9, 4.0]) wheels(b, wx, 0.45, P.black);
+        b.sym((s) => b.box(2.4, 0.1, 0.07, P.steel, { at: [-1.5, 0.82, s * 0.88] }));
       });
-    }
+      const teak = mix(P.oak, P.cedar, 0.55);
+      for (const cx of [14.4, 24.0]) {
+        b.group({ at: [cx, 0, 0] }, () => {
+          const L = 9.2;
+          b.box(L + 0.3, 0.3, 2.3, P.black, { at: [0, 0.85, 0] });
+          b.box(L, 2.05, 2.6, teak, { at: [0, 1.1, 0] });
+          b.vault(2.7, L + 0.1, mix(P.black, P.lead, 0.5), { at: [0, 3.15, 0], axis: 'x', squash: 0.25, segs: 8 });
+          for (const s of [-1, 1] as const) {
+            const doors: [number, number, number, number][] = [];
+            const panes: [number, number, number, number][] = [];
+            for (let i = 0; i < 5; i++) {
+              const dx = -L / 2 + (i + 0.5) * (L / 5);
+              doors.push([dx, 1.25, 0.72, 1.75]);
+              panes.push([dx, 2.15, 0.44, 0.6], [dx - 0.62, 2.2, 0.38, 0.5], [dx + 0.62, 2.2, 0.38, 0.5]);
+            }
+            paneRects(b, doors, tint(teak, -0.1), s * 1.31, s);
+            paneRects(b, panes, P.windowDark, s * 1.32, s);
+          }
+          for (const wx of [-3.4, 0, 3.4]) wheels(b, wx, 0.5, P.black);
+          for (const lx of [-3.0, 0, 3.0]) b.cyl(0.11, 0.25, P.black, { at: [lx, 3.75, 0], segs: 4 }); // lamp tops
+        });
+      }
+    });
   });
 }
 
@@ -232,7 +234,9 @@ export const victorianStation: BuildingDef = {
     valance(b, CX0, CX1, CY + 0.05, CZ0 - 0.02, timber);
     valance(b, CX0, CX1, CY + 0.05, CZ1 + 0.02, timber);
     for (const x of [-12.5, 7.5]) b.group({ at: [x, PLAT_Y, -2.35], scale: 0.85 }, () => lamp(b, 'gas', [0, 0, 0], 0));
-    for (const x of [-5.5, 2.5, 12.5]) b.box(2.0, 0.45, 0.5, timber, { at: [x, PLAT_Y, -2.3] });
+    b.loose(() => {
+      for (const x of [-5.5, 2.5, 12.5]) b.box(2.0, 0.45, 0.5, timber, { at: [x, PLAT_Y, -2.3] });
+    });
     // the running-in board with the station's name
     b.group({ at: [-10, PLAT_Y, -2.3] }, () => {
       b.sym((s) => b.box(0.12, 2.3, 0.12, iron, { at: [s * 1.9, 0, 0] }));

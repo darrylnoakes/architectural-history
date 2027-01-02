@@ -12,13 +12,15 @@ const RX = SX[1], R1 = 17.4, DEEP = 2.2; // the ramp: its middle, its top, depth
 
 /** Casks lying on their sides, rounded: x, y, z of the middle, along x or z. */
 function casks(b: import('@ah/kit').Builder, list: readonly V[], r: number, len: number, axis: 'x' | 'z', color: number): void {
-  const A = new Bag(), I = new Bag(), n = 8;
-  const p = (c: V, i: number, s: number, q: number): V => { const a = (i / n) * Math.PI * 2, u = Math.sin(a) * q, v = Math.cos(a) * q; return axis === 'x' ? [c[0] + s, c[1] + v, c[2] + u] : [c[0] + u, c[1] + v, c[2] + s]; };
-  for (const c of list) for (let i = 0; i < n; i++) {
-    for (const [s0, q0, s1, q1] of [[-len / 2, r * 0.8, 0, r], [0, r, len / 2, r * 0.8]]) A.p.push(...(axis === 'z' ? [p(c, i, s0, q0), p(c, i, s1, q1), p(c, i + 1, s1, q1), p(c, i, s0, q0), p(c, i + 1, s1, q1), p(c, i + 1, s0, q0)] : [p(c, i, s0, q0), p(c, i + 1, s1, q1), p(c, i, s1, q1), p(c, i, s0, q0), p(c, i + 1, s0, q0), p(c, i + 1, s1, q1)]).flat());
-    for (const s of [-1, 1]) { const m: V = axis === 'x' ? [c[0] + s * len * 0.47, c[1], c[2]] : [c[0], c[1], c[2] + s * len * 0.47], e = p(c, i, (s * len) / 2, r * 0.8), f = p(c, i + 1, (s * len) / 2, r * 0.8); if ((axis === 'z') === (s > 0)) I.tri(m, e, f); else I.tri(m, f, e); }
-  }
-  A.put(b, color, STILL); I.put(b, tint(color, -0.08), STILL);
+  return b.loose(() => {
+    const A = new Bag(), I = new Bag(), n = 8;
+    const p = (c: V, i: number, s: number, q: number): V => { const a = (i / n) * Math.PI * 2, u = Math.sin(a) * q, v = Math.cos(a) * q; return axis === 'x' ? [c[0] + s, c[1] + v, c[2] + u] : [c[0] + u, c[1] + v, c[2] + s]; };
+    for (const c of list) for (let i = 0; i < n; i++) {
+      for (const [s0, q0, s1, q1] of [[-len / 2, r * 0.8, 0, r], [0, r, len / 2, r * 0.8]]) A.p.push(...(axis === 'z' ? [p(c, i, s0, q0), p(c, i, s1, q1), p(c, i + 1, s1, q1), p(c, i, s0, q0), p(c, i + 1, s1, q1), p(c, i + 1, s0, q0)] : [p(c, i, s0, q0), p(c, i + 1, s1, q1), p(c, i, s1, q1), p(c, i, s0, q0), p(c, i + 1, s0, q0), p(c, i + 1, s1, q1)]).flat());
+      for (const s of [-1, 1]) { const m: V = axis === 'x' ? [c[0] + s * len * 0.47, c[1], c[2]] : [c[0], c[1], c[2] + s * len * 0.47], e = p(c, i, (s * len) / 2, r * 0.8), f = p(c, i + 1, (s * len) / 2, r * 0.8); if ((axis === 'z') === (s > 0)) I.tri(m, e, f); else I.tri(m, f, e); }
+    }
+    A.put(b, color, STILL); I.put(b, tint(color, -0.08), STILL);
+  });
 }
 
 /** The outline of a block with rounded front corners. */
@@ -128,16 +130,16 @@ export const colonyWinery: BuildingDef = {
       // the cooperage: a tiled roof on posts, staves, casks, a fire
       const kx = 17, kz = -1.6, K = new Bag(); K.quad([kx - 6.4, 3.3, kz + 4.2], [kx + 6.4, 3.3, kz + 4.2], [kx + 6.4, 4.6, kz - 3.6], [kx - 6.4, 4.6, kz - 3.6]); K.quad([kx - 6.4, 4.45, kz - 3.6], [kx + 6.4, 4.45, kz - 3.6], [kx + 6.4, 3.15, kz + 4.2], [kx - 6.4, 3.15, kz + 4.2]); K.quad([kx - 6.4, 3.15, kz + 4.2], [kx + 6.4, 3.15, kz + 4.2], [kx + 6.4, 3.3, kz + 4.2], [kx - 6.4, 3.3, kz + 4.2]); K.put(b, tile, STILL);
       boxes(b, [[kx, 0, kz - 3.3, 12.2, 4.4, 0.4]], stone, STILL); boxes(b, [-6, -2, 2, 6].map((u) => [kx + u, 0, kz + 3.8, 0.24, 3.2, 0.24] as Bx), P.cedarBeam, STILL);
-      const S: Bx[] = []; for (let i = 0; i < 5; i++) S.push([kx + 4.2, 0.05 + i * 0.34, kz + 0.2, i % 2 ? 1.6 : 0.5, 0.3, i % 2 ? 0.5 : 1.6], [kx + 4.2, 0.05 + i * 0.34, kz + (i % 2 ? 1.1 : 0.2), i % 2 ? 1.6 : 0.5, 0.3, i % 2 ? 0.5 : 1.6]); boxes(b, S, P.oakSilver, STILL);
-      const U = new Bag(); for (const [x, z] of [[kx - 4.6, kz + 1.8], [kx - 3.3, kz + 2.4], [kx - 4.2, kz + 0.2]]) U.turn(x, z, [[0.42, 0.05], [0.52, 0.55], [0.42, 1.05], [0.38, 0.95], [0, 0.95]], 9); U.put(b, wood, STILL);
-      boxes(b, [[kx + 0.4, 0.05, kz + 1.4, 0.7, 0.35, 0.7]], DARK, STILL); b.box(0.45, 0.14, 0.45, 0xe8762c, { at: [kx + 0.4, 0.38, kz + 1.4], glow: true, jitter: false }); b.light([kx + 0.4, 0.05, kz + 1.6], 3.4, 0xff9a4a);
+      const S: Bx[] = []; for (let i = 0; i < 5; i++) S.push([kx + 4.2, 0.05 + i * 0.34, kz + 0.2, i % 2 ? 1.6 : 0.5, 0.3, i % 2 ? 0.5 : 1.6], [kx + 4.2, 0.05 + i * 0.34, kz + (i % 2 ? 1.1 : 0.2), i % 2 ? 1.6 : 0.5, 0.3, i % 2 ? 0.5 : 1.6]); b.loose(() => { boxes(b, S, P.oakSilver, STILL); });
+      const U = new Bag(); for (const [x, z] of [[kx - 4.6, kz + 1.8], [kx - 3.3, kz + 2.4], [kx - 4.2, kz + 0.2]]) U.turn(x, z, [[0.42, 0.05], [0.52, 0.55], [0.42, 1.05], [0.38, 0.95], [0, 0.95]], 9); b.loose(() => { U.put(b, wood, STILL); });
+      b.loose(() => { boxes(b, [[kx + 0.4, 0.05, kz + 1.4, 0.7, 0.35, 0.7]], DARK, STILL); b.box(0.45, 0.14, 0.45, 0xe8762c, { at: [kx + 0.4, 0.38, kz + 1.4], glow: true, jitter: false }); b.light([kx + 0.4, 0.05, kz + 1.6], 3.4, 0xff9a4a); });
       // casks in the yard, two on the ramp
       casks(b, [[7.6, 0.55, 5.4], [8.75, 0.55, 5.4], [9.9, 0.55, 5.4], [8.15, 1.5, 5.4], [9.3, 1.5, 5.4], [RX - 0.9, -1.35, 12.8], [RX + 0.6, -0.62, 15.0]], 0.52, 1.35, 'z', wood);
       // grapes coming in
       const grape = 0x5a2a4a;
       bullockCart(b, [-20, 0.05, 14.4], Math.PI, { load: grape });
       donkey(b, [3.4, 0.05, 13.4], 2.4, { panniers: grape });
-      { const B = new Bag(); for (const [x, z] of [[-17.2, 10.4], [-16.4, 10.9], [-17, 11.4], [2.9, 10.3], [3.7, 10.6]]) B.turn(x, z, [[0.3, 0.05], [0.4, 0.5], [0.3, 0.62], [0, 0.7]], 7); B.put(b, tint(grape, 0.05), STILL); }
+      { const B = new Bag(); for (const [x, z] of [[-17.2, 10.4], [-16.4, 10.9], [-17, 11.4], [2.9, 10.3], [3.7, 10.6]]) B.turn(x, z, [[0.3, 0.05], [0.4, 0.5], [0.3, 0.62], [0, 0.7]], 7); b.loose(() => { B.put(b, tint(grape, 0.05), STILL); }); }
     }
     if (!office) for (const z of [10, 13, 16]) vineRow(b, 13, [19.6, 0.05, z], 0, { trellis: true, spacing: 1.9 });
     else {
