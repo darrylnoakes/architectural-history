@@ -29,6 +29,10 @@ export interface RoadStyle {
   /** Width of the median between the two paved edges. */
   median: number;
   medianKind: MedianKind;
+  /** Metres between the shrubs of a planted median. Default 9. */
+  planting?: number;
+  /** Metres between the posts of a steel or timber guard rail. Default 6. */
+  posts?: number;
   surface: number;
   /** Colour of the hard shoulder, if not that of the lanes. */
   hard?: number;

@@ -347,6 +347,26 @@ function traceOpening(
 }
 
 /**
+ * Whether a piece has something facing upward over a point: if so, a face turned down there is an underside. If not it
+ * is a sheet that was laid face down (a pond, a stretch of road), which is drawn from both sides and does show.
+ */
+function roofed(p: ArrayLike<number>): (x: number, y: number, z: number) => boolean {
+  let tops: number[] | null = null; // [x0, x1, z0, z1, highest] of every face turned up
+  return (x, y, z) => {
+    if (!tops) {
+      tops = [];
+      for (let i = 0; i + 8 < p.length; i += 9) {
+        const [ax, az, bx, bz] = [p[i + 3] - p[i], p[i + 5] - p[i + 2], p[i + 6] - p[i], p[i + 8] - p[i + 2]];
+        if (az * bx - ax * bz < 1e-7) continue;
+        tops.push(Math.min(p[i], p[i + 3], p[i + 6]), Math.max(p[i], p[i + 3], p[i + 6]), Math.min(p[i + 2], p[i + 5], p[i + 8]), Math.max(p[i + 2], p[i + 5], p[i + 8]), Math.max(p[i + 1], p[i + 4], p[i + 7]));
+      }
+    }
+    for (let i = 0; i < tops.length; i += 5) if (x >= tops[i] - 1e-4 && x <= tops[i + 1] + 1e-4 && z >= tops[i + 2] - 1e-4 && z <= tops[i + 3] + 1e-4 && tops[i + 4] > y + 0.002) return true;
+    return false;
+  };
+}
+
+/**
  * Procedural building builder.
  *
  * Conventions (all generators rely on these):
@@ -368,6 +388,13 @@ export class Builder {
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
+  /** Build every face, seen or not: for a ruin, which is broken open, and for a building that opens itself up. Set it before building. */
+  whole = false;
+  /** Whether anything has been left out for being hidden. */
+  get thinned(): boolean {
+    return this.trim || this._culled;
+  }
+  private _culled = false;
   /** Leave out what can never be seen (see `BuildingDef.trim`). Set it before building. */
   trim = false;
   private _solids: [number, number, number, number, number, number][] = [];
@@ -398,6 +425,15 @@ export class Builder {
    */
   since(year: number): boolean {
     return this._revision >= year;
+  }
+
+  /**
+   * Leave out what can never be seen, as `BuildingDef.trim` does, for a model that is not a building (a row of lamps)
+   * or for a whole region at once. Call it before building.
+   */
+  skipHidden(): this {
+    if (!this.whole) this.trim = true;
+    return this;
   }
 
   private _askedCutaway = false;
@@ -558,13 +594,13 @@ export class Builder {
     g.computeBoundingBox();
     const { min, max } = g.boundingBox!;
     const near = this._solids.filter((s) => s[0] - E < max.x && s[1] + E > min.x && s[2] - E < max.y && s[3] + E > min.y && s[4] - E < max.z && s[5] + E > min.z);
+    const over = roofed(p);
     const keep: number[] = [];
     const tris = p.length / 9;
     for (let t = 0; t < tris; t++) {
       const i = t * 9;
-      // (a sheet with nothing over it may be a ground laid face down: both sides are drawn)
       const y = Math.max(p[i + 1], p[i + 4], p[i + 7]);
-      if (n[i + 1] < -0.99 && y < 0.6 && max.y > y + 0.015) continue;
+      if (n[i + 1] < -0.99 && y < 0.6 && max.y > y + 0.015 && over((p[i] + p[i + 3] + p[i + 6]) / 3, y, (p[i + 2] + p[i + 5] + p[i + 8]) / 3)) continue;
       let hidden = false;
       for (const s of near) {
         let inside = true;
@@ -1271,13 +1307,14 @@ export class Builder {
 
   /** The pools of light the model's lamps throw on the ground: one mesh, drawn only at night. */
   private pools(): THREE.Mesh {
-    const SEGS = 16;
     // brightest under the lamp, fading fast and then slowly out to nothing at the edge
     const RINGS: [number, number][] = [[0, 1], [0.28, 0.55], [0.6, 0.16], [1, 0]];
     const pos: number[] = [];
     const col: number[] = [];
     const c = new THREE.Color();
     for (const l of this._lights) {
+      // (small pools need fewer sides; only models that save triangles elsewhere, see `skipHidden`)
+      const SEGS = this.trim ? (l.r < 8 ? 8 : 10) : 16;
       c.setHex(l.color, THREE.SRGBColorSpace).multiplyScalar(0.34);
       const y = l.y + 0.16;
       const at = (ring: number, i: number) => {
@@ -1317,6 +1354,8 @@ export class Builder {
    * times over; nothing that shows is changed.
    */
   cullHidden(): this {
+    if (this.whole) return this;
+    this._culled = true;
     // the matte boxes: a point inside one is closer to its middle than half its size along all three axes
     const boxes: { c: THREE.Vector3; ax: THREE.Vector3[]; h: number[]; r: number }[] = [];
     const v = new THREE.Vector3();
@@ -1340,6 +1379,7 @@ export class Builder {
         const pos = g.attributes.position;
         const part = this._parts[kind][gi];
         const near = boxes.filter((q) => q.c.y + q.r > part.y0 && q.c.y - q.r < part.y1);
+        const over = roofed(pos.array);
         const keep: number[] = [];
         for (let i = 0; i < pos.count; i += 3) {
           for (let k = 0; k < 3; k++) A[k].fromBufferAttribute(pos, i + k);
@@ -1347,8 +1387,9 @@ export class Builder {
           const area = n.length();
           if (area < 1e-9) continue;
           n.multiplyScalar(1 / area);
-          if (n.y < -0.98 && Math.max(A[0].y, A[1].y, A[2].y) < 0.06) continue;
           mid.copy(A[0]).add(A[1]).add(A[2]).multiplyScalar(1 / 3);
+          const top = Math.max(A[0].y, A[1].y, A[2].y);
+          if (n.y < -0.98 && top < 0.06 && over(mid.x, top, mid.z)) continue;
           // a hair in front of the face, and a hair in from its edges, so that a face laid against a box counts as inside it
           for (const p of A) p.lerp(mid, 0.01).addScaledVector(n, 0.006);
           const hidden = near.some((q) => mid.distanceToSquared(q.c) < q.r * q.r && A.every((p) => q.ax.every((a, k) => Math.abs(v.subVectors(p, q.c).dot(a)) < q.h[k])));

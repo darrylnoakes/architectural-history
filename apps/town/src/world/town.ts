@@ -181,13 +181,14 @@ export class Town {
     let b = p.cache.get(key);
     if (!b) {
       const def = p.lineage.stages[p.schedule[i].index].def;
+      const fallen = p.schedule[i].state === 'ruin';
       try {
-        b = construct(def, p.plot.seed, p.variant, open, rev);
+        b = construct(def, p.plot.seed, p.variant, open, rev, fallen);
       } catch (err) {
         console.error(`Failed to build ${def.id}`, err);
         b = { object: new THREE.Group(), parts: [], bounds: new THREE.Box3(), colliders: [], decks: [], cuts: [], triangles: 0, hasCutaway: false };
       }
-      const ruin = p.schedule[i].state === 'ruin' ? getRuinMaterials(!!this.region.site.barren) : null;
+      const ruin = fallen ? getRuinMaterials(!!this.region.site.barren) : null;
       b.object.traverse((o) => {
         o.userData.plotId = p.plot.id;
         const mesh = o as THREE.Mesh;
