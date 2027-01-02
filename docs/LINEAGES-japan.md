@@ -18,9 +18,9 @@ abolished in **1871**, the castle disposed of from **1873**, the railway from **
 mills, pseudo-Western schools; an interwar town of banks, a department store and an American
 missionary architect; the war (factories bombed, bells collected, houses pulled down for firebreaks in
 **July 1945**, but the towns of Omi not burnt out, as more than sixty other Japanese cities were); land
-reform and high growth (danchi, fireproof shopping streets, the expressway of **1963**, the Shinkansen
+reform and high growth (danchi, fireproof shopping streets, the expressway and the Shinkansen
 of **1964**); the bubble; and the ageing town of today, with many of its arcade's shutters down, a mall on the
-bypass, a saved black-walled bank and machiya turned into cafes.
+ring road, a saved black-walled bank and machiya turned into cafes.
 
 What every lineage should show, and what makes Japan different from the other regions:
 
@@ -195,10 +195,13 @@ As built in `packages/region-japan/src/site.ts`, `plots.ts` and `town/`. World a
 plain is level at y = 0 and all water stands at y = -1.2. Coordinates are metres.
 
 **The ground.** The lake fills the west side (`Site.lake`, its sheet ending at x -230); every plot on the
-water has its back edge on that line, and between the quays the shore wanders a few metres west of it. The
+water has its back edge on that line, and between the quays the shore runs in small bays and points west of it, with
+sand, reeds, pines and a spit south of the river's mouth; stone holds it under the castle from 1607, concrete
+along the south shore from 1986. The
 river runs west along z = 0 to the lake. The highway runs north and south at x = 88 and crosses it at the
-great bridge. Its line is straight because many castle towns re-cut their river into a straight channel when
-they were laid out; Hikone did so with the Seri river. The castle's hill stands by the lake at (-170, -232): a level top of 84 x 96 m, 4 m high, with
+great bridge. Through the town its line is straight because Hikone, like many castle towns, re-cut its river, the
+Seri, when it was laid out (1603); above the town it still bends, and until 1603 an old arm shows where it ran.
+It has earth banks from 1605, higher ones from 1634, and concrete facings from the 1960s. The castle's hill stands by the lake at (-170, -232): a level top of 84 x 96 m, 4 m high, with
 slopes 14 m wide; the castle models bring their own terraces and stone walls. Wooded hills rise to the
 north-east and the east, and mountains stand across the lake.
 
@@ -209,15 +212,18 @@ north-east and the east, and mountains stand across the lake.
   tomb of 360 lies at (200, 250) with two round mounds beside it, and stays for good.
 - From 675 the tiled temple at (172, 100), from 710 the district office at (116, 102), the post station and
   the market on the highway, and the land grid: country lanes on lines 109 m apart, square paddies between
-  them, kept until 1974.
+  them (ten fields to a square), kept until the consolidation of 1968 to 1979.
+- Two hamlets in the fields to the east, at (776, -112) from 1240 and (786, 142) from 1420. They stay, and
+  their thatch goes under sheet metal or gives way to tiles in the 20th century.
 - In the middle ages the temple is refounded on the hill road at (355, -440), east of the shrine at
   (230, -440); the shinden house, the warrior's and the shoin house follow each other at (120, 52); boats
   land at (-215, -38); a village of four farms closes itself in with a moat (1380 to 1612) on the old ring's
   ground; forts and then the stone castle stand on the hill by the lake.
 - The wars of 1573 strike three houses and the market; the shrine burns in 1571 by its own history.
 
-**The refounding, 1603.** The houses, market, lord's house and landing are cleared, and the town moves over
-the river.
+**The refounding, 1603 to 1622.** The lord's house is cleared and the castle begun; the inner moat is dug by 1604,
+the middle one in 1605, the outer one side by side from 1608 to 1610. The houses, market and landing of the old
+settlement follow over the river from 1605 to 1610.
 - Three moats fed from the lake: the inner round the hill (z -300 and -164, x -108), the middle carrying its
   south side east and turning north at x 58, the outer round the town (z -329, x 225, z -70).
 - The masugata gate stands where the highway meets the outer moat, at (88, -81). Its trap turns the road east
@@ -227,8 +233,15 @@ the river.
 - The retainers' houses, the lord's garden and later the domain school lie between the inner and middle moats
   (samurai street, z -176); the temple row in the north-east corner; the foot soldiers' rows on a lane outside
   the outer moat (z -41).
-- Plank-roofed houses go up between 1603 and 1614 on the harbour and main streets; the streets behind fill
-  from 1640 to about 1720; from 1650 houses return along the highway south of the bridge.
+- Plank-roofed houses go up between 1605 and 1616 on the harbour and main streets; the streets behind fill
+  from 1626 to about 1720; from 1650 houses return along the highway south of the bridge.
+- Between the plots stand the houses of `town/lots.ts` and `fabric.ts`: fronts on every street, and behind them
+  rented rows, storehouses, sheds, workshops, wells and small beds. Each lot has its own life, down to the
+  plastered, signboard, mortar and siding fronts, car parks and small flats of our time.
+- The foot soldiers' companies fill the two blocks between the outer moat and the river from 1611 to about 1650.
+  The model is the quarter of the Zenri companies at Hikone, on the same ground between moat and Seri: lots about
+  9 m wide and 18 m deep, a small house behind a fence and a gate, watchmen's boxes at the corners. The width of
+  its lanes was not found; here the lane is 3.6 m and the alleys 1.8 m.
 
 **After 1868.** The gate goes in 1873 and its stone walls stay; a road round it follows in 1885. The first
 station (1882) stands on the shore north of the castle at (-220, -360), where trains met steamers, and its
@@ -237,17 +250,31 @@ its own street over the filled north part of the outer moat's east side. The res
 1935 and the south-east corner in 1955; the inner and middle moats and the stretches by the gate remain.
 Mulberries and tea grow where the retainers' houses stood until the girls' school of 1937. The brick mill
 (1896) and the rayon works (1927) lie east of the line, then the long school, the danchi (1958), the slab
-school (1966) and the estates of the 1980s; the Shinkansen viaduct (1964) at x 541 and the expressway (1963)
-at x 648, with the clean plant beside its interchange. South of the river the lake hotel (1934) and the resort
-tower (1989) stand on the shore road, and the shopping centre (1996) and the second factory on the bypass of
-1975 (z 320). The arcade covers part of the harbour street from 1961; one plastered shop stays.
+school (1966) and the estates of the 1980s; the Shinkansen viaduct (1964) at x 541 and the
+expressway beyond it. The clean plant stands near the interchange. South of the river the lake hotel (1934) and the resort
+tower (1989) stand on the shore road, and the shopping centre (1996) and the second factory on the ring road of
+1979 (z 320). The arcade covers part of the harbour street from 1961; one plastered shop stays. In the same year a joint
+concrete row of five shops, built against fire, takes the place of two houses on the main street (Hikone had such a
+row in 1961).
 
-**The land.** The jori paddies are closed by whatever is built on them and are joined into large fields in
-1974; plastic houses follow, and solar panels from 2012.
+**The great roads** (`town/highway.ts`). The new national road (Route 8) passes east of the town from 1959, two
+lanes, with its own bridge and, later, petrol stations, diners and shops along it. The expressway follows on
+12 April 1964, two lanes each way on a bank, with a trumpet interchange: one bridge over the expressway, one
+loop, and a toll gate; its access road passes under the Shinkansen, which opened in October of that year, as at
+Hikone. (The length of 1963 began at Ritto, further south.) The ring road south of the town (1979) is lifted
+over the railway. The gate has electronic lanes from 2004. The Shinkansen station at the town's edge is borrowed
+from Maibara, 6 km north of Hikone: Hikone itself has none.
+
+**The woods** (`town/woods.ts`). The hills are wild wood, then coppice cut for fuel, then cedar planted from
+the late 1950s, then closed and untended; each part changes in its own year. The woods of the plain go piece
+by piece as the land is taken, most of them before 1400.
+
+**The land.** The jori paddies are closed by whatever is built on them and are joined into large fields
+block by block from 1968 to 1979; plastic houses follow in 1982, and solar panels from 2012.
 
 **The open ground** (`town/yards.ts`). From about 1640 to the 1890s the gaps hold kitchen gardens (chiefly along
-the foot soldiers' lane), drying yards, dyers' racks and timber stacks by the river, cloth bleaching on the
-bank, fire ladders, and rice bales and boats at the harbour. In the 20th century the gardens are taken one by
+the foot soldiers' lane), drying yards, dyers' racks and timber stacks by the river, strips of hemp cloth bleaching on
+the meadow of the south bank, fire ladders, and rice bales and boats at the harbour. In the 20th century the gardens are taken one by
 one: a rented row (1927 to 1941), a block of stair flats (1973 to 2010) and twelve small detached houses on the
 foot soldiers' lane, two more by the Shinkansen street, and car parks let by the month, allotments, three small
 parks, tennis courts, a coin laundry and a path along the river. The old harbour is a boat yard from 1905 and a
@@ -264,6 +291,10 @@ the stroll garden, a merchant's house, the honjin and three other inns, two brew
 playhouse, the cinema, the lake station, the tower school, the town hall, the column bank, the brick mill,
 the Vories school and house, the glass bank, two thatched farmhouses and one with a gatehouse. The shrine has
 one plot and goes through all its stages.
+
+**The ways.** Footpaths and cart tracks are 1 to 2.5 m wide and bend with the land; the highway is a path until 700 and
+5 to 5.5 m after it. In our time only the main street, the station's streets and the roads at the gate have raised
+pavements; the rest are asphalt with white side lines, lidded gutters and poles at the edge.
 
 **Height.** Nothing in the old town but the keep stands above about 12 m before 1925, or above about 20 m
 after; the two tall towers belong to the station (2014) and the shore (1989).
@@ -409,7 +440,7 @@ city hall (1967) and its successor are on new ground towards the station.
 `plotSize: [26, 26]`, kind `market`. The plot is a street corner: shops along the front (+Z), and from 1961 the
 roofed street itself in front of them. The first three stages are at the old crossing (free market below the
 castle hill); the rest in the merchants' street; `department-store` and `shopping-centre` stand alone, the last on
-the bypass. A plot keeps `plastered-shop` for good, by the planner's choice.
+the ring road. A plot keeps `plastered-shop` for good, by the planner's choice.
 
 | from | id | building |
 |---|---|---|
@@ -420,7 +451,7 @@ the bypass. A plot keeps `plastered-shop` for good, by the planner's choice.
 | 1760 | `plastered-shop` | The well-to-do merchant's shop-house: tiled, two storeys (the upper one low), thick lime-plastered walls and window hoods against fire on the upper floor and eaves, a parapet end (udatsu) between it and its neighbour, fine lattice, a display bench and noren, two white kura behind. Not the black Kanto kura-zukuri: white or cream, low, and still a lattice front. Cameos: the shopping streets of Omihachiman and Hino, generic. Revisions: 1892 (a glass show-case, an oil lamp), 1926 (electric light, a street-lamp pole, enamel signs), 1999 (the street widened and faced again in the Edo manner, as Hikone's Yumekyobashi Castle Road, begun 1985). Durable |
 | 1933 | `department-store` | **(stands alone, 22 x 26)** The provincial department store: four storeys of concrete with a rounded corner, ribbon and porthole windows, a vertical sign, a lift, a canteen and a roof garden with a small Inari shrine. Cameo: the Marubishi store, Hikone (opened October 1933, three storeys, reckoned the first in the prefecture, set up by local shopkeepers). Revisions: 1942 (lift stopped, metal railings gone), 1955 (reopened as a co-operative). `end: { year: 1990, fate: 'cleared' }` for the generic one; a plot may keep it |
 | 1961 | `arcade` | The shopping street (shotengai) rebuilt in fireproof concrete: a row of joined three-storey blocks, with shops below and families above, each front its own colour and sign, and over the pavement a steel and corrugated-plastic roof with fluorescent lamps, plastic flowers and speakers. Cameo: Hikone Ginza, rebuilt as fire-resistant blocks between 1961 and 1973. Revisions: 1998 (a new arcade roof, shutters painted), 2012 (two of five shutters down, a daily-needs shop and drinks machines on the corner, a bicycle repairer, a volunteers' cafe). Durable |
-| 1996 | `shopping-centre` | **(stands alone, 120 x 84)** The shopping centre on the bypass, by a supermarket chain that began locally in 1957: two storeys of windowless box in cream and coral panels, a glass entrance with a clock, a multi-storey car park behind and a sea of parking in front, bus stop, tall sign on a pole, a cinema and a food court. Cameo: Viva City Hikone (April 1996, Heiwado, 100 shops), generic. Keep the car park cheap: ramps and slabs. Revision (2023): refitted, solar roof. Durable |
+| 1996 | `shopping-centre` | **(stands alone, 120 x 84)** The shopping centre on the ring road, by a supermarket chain that began locally in 1957: two storeys of windowless box in cream and coral panels, a glass entrance with a clock, a multi-storey car park behind and a sea of parking in front, bus stop, tall sign on a pole, a cinema and a food court. Cameo: Viva City Hikone (April 1996, Heiwado, 100 shops), generic. Keep the car park cheap: ramps and slabs. Revision (2023): refitted, solar roof. Durable |
 
 ## works: "Workshop and Mill"
 
@@ -436,7 +467,7 @@ stand alone east of the railway. `brick-mill` is kept for good. The brewery goes
 | 1740 | `brewery` | A sake brewery: a house on the street with a ball of cedar sprigs (sugidama) at the door, and behind it a long, high, thick-plastered storehouse with boarded foot, tall tubs, a pressing beam with stones, a well, a steaming kettle under a louvre; winter work by men from the snow country. Use `b.cutaway` for the vats and the press. Revision (1900): a brick chimney. Weaving silk crepe (hama-chirimen, begun at Nagahama in the 1750s) was the other trade: mention it. Durable |
 | 1896 | `brick-mill` | **(stands alone, 72 x 46)** A steam cotton spinning mill: long single-storey sheds under a saw-tooth roof with glass to the north, red brick walls with buttresses and round-headed windows, an engine house, a boiler house and a chimney 25 m high, ring frames in rows (part shown with `b.cutaway`), a siding, the dormitory next door. The first modern filature in Shiga opened in Hikone in 1878, after Tomioka; Omihachiman later burnt its own brick: this mill is a type, not one building. Revision (1958): electric motors, the chimney cold. Revision (2014): kept as a craft hall and shops. Durable |
 | 1927 | `rayon-works` | **(stands alone, 92 x 62)** A chemical-fibre works: concrete-framed spinning halls of four storeys with steel windows, tanks and pipes on racks, acid towers, two tall chimneys, a pond, a gatehouse and canteen, playing field, the smell of sulphur (say it: carbon disulphide poisoned workers). Cameo: Toyo Rayon's Shiga plant at Otsu (company founded January 1926), bombed 24 July 1945. Revision (1963): nylon, the acid towers gone. `end: { year: 1995, fate: 'cleared' }` for a plot not kept |
-| 1962 | `paddy-factory` | **(stands alone, 92 x 62)** A factory in the rice fields beside the new expressway, making refrigerators: a long low steel-framed hall with folded sheet roof and ventilators, a two-storey office with a glass stair, lawn, flagpoles, bicycle and motorcycle sheds, rows of buses from the villages, a safety slogan as coloured bars. Farmers' sons work here and grow rice on Sundays. The Ritto to Amagasaki section of the Meishin Expressway opened 16 July 1963. Revision (1980): bus stands turned to car parking. Durable |
+| 1962 | `paddy-factory` | **(stands alone, 92 x 62)** A factory in the rice fields close to the line of the coming expressway, making refrigerators: a long low steel-framed hall with folded sheet roof and ventilators, a two-storey office with a glass stair, lawn, flagpoles, bicycle and motorcycle sheds, rows of buses from the villages, a safety slogan as coloured bars. Farmers' sons work here and grow rice on Sundays. The Ritto to Amagasaki section of the Meishin Expressway opened 16 July 1963. Revision (1980): bus stands turned to car parking. Durable |
 | 1991 | `clean-plant` | **(stands alone, 84 x 60)** A high-technology plant in an industrial park: windowless white metal box, clean rooms with fan units and pipe bridges on the roof, a glazed lobby, a guardhouse, an artificial stream, wide car parks. Planned in the bubble and opened as it burst; later many hands came through agencies. Revision (2016): rows of solar panels and a logistics bay. Durable |
 
 ## bridge: "River Bridge"
@@ -488,7 +519,7 @@ at the shrine, and the Noh stage takes its place there (one plot, which keeps `n
 | 1770 | `float-store` | The festival float (hikiyama) and its tall narrow store: a lacquered four-wheeled car 7 m high with a stage at the front where boys of five to twelve play kabuki, a tiered pavilion on top, carving and tapestry; and its fireproof plastered store with doors as tall as the car. Cameo: Nagahama, where the custom is traced to the 1570s by tradition and the boys' plays to texts of 1742 (thirteen floats, twelve with stages). Show the float half drawn out. Revision (1920): electric lamps on the float. Durable |
 | 1835 | `playhouse` | A kabuki playhouse: a two-storey timber front with a drum tower over the narrow door, painted boards and paper lanterns; inside, a square pit divided by boards into boxes, two galleries, the flower path (hanamichi) running to the back, a revolving stage worked by men below. Cameo: Kanamaru-za, Kotohira, Shikoku (1835), the oldest left. Interior by `b.cutaway`: this is the card. Revisions: 1912 (a screen: moving pictures with a narrator, benshi), 1970 (shut, propped), 1998 (restored by volunteers, one season a year). Durable |
 | 1936 | `cinema` | A cinema in streamlined modern dress: concrete front with a rounded corner, a vertical fin with a neon sign, cream tile and a canopy, a poster board, a timber auditorium behind for 500. Cinema-going peaked in Japan in 1958, with over eleven hundred million tickets. Revisions: 1958 (a second screen and a bright new sign), 1984 (one screen left), 2010 (closed and reopened by a volunteer group). `end` none; the planner may clear it |
-| 1979 | `pachinko` | **(stands alone, 30 x 32)** A pachinko parlour on the bypass: a big windowless box of ceramic tile with a two-storey glass front, rows of machines, chrome, a tower of neon and a sign on a pole, a prize-exchange hatch round the corner, a car park. Bowling had boomed and collapsed here first (3,697 centres in 1972). Lights at night (`b.light`). `end: { year: 2019, fate: 'cleared' }` |
+| 1979 | `pachinko` | **(stands alone, 30 x 32)** A pachinko parlour on the ring road: a big windowless box of ceramic tile with a two-storey glass front, rows of machines, chrome, a tower of neon and a sign on a pole, a prize-exchange hatch round the corner, a car park. Bowling had boomed and collapsed here first (3,697 centres in 1972). Lights at night (`b.light`). `end: { year: 2019, fate: 'cleared' }` |
 | 1988 | `culture-hall` | **(stands alone, 66 x 54)** A culture hall (bunka kaikan) of the bubble: a 1,200-seat auditorium with a tall fly tower in pink granite and bush-hammered concrete, a foyer of mirror glass and marble, a sculpture, a wide paved square with a fountain that is often dry. Paid for by the city when land money ran free; the running costs came later. Revision (2015): the fountain stopped, a wheelchair lift added, half the bookings lost. Durable |
 
 ## inn: "Inn, Tea-house and Hotel"

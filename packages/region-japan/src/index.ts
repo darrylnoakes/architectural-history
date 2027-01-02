@@ -3,23 +3,7 @@ import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
 import { site } from './site';
-import home from './lineages/home';
-import nagaya from './lineages/nagaya';
-import residence from './lineages/residence';
-import shrine from './lineages/shrine';
-import temple from './lineages/temple';
-import castle from './lineages/castle';
-import office from './lineages/office';
-import market from './lineages/market';
-import works from './lineages/works';
-import bridge from './lineages/bridge';
-import school from './lineages/school';
-import theatre from './lineages/theatre';
-import inn from './lineages/inn';
-import station from './lineages/station';
-import farm from './lineages/farm';
-import gate from './lineages/gate';
-import bank from './lineages/bank';
+import { lineages } from './lineages';
 
 export { eras, influences, plots };
 
@@ -39,7 +23,7 @@ export const japan: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, nagaya, residence, shrine, temple, castle, office, market, works, bridge, school, theatre, inn, station, farm, gate, bank],
+  lineages,
   plots,
   site,
 };

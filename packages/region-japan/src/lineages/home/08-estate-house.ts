@@ -1,5 +1,5 @@
-import { P, car, mulberry32, pine, tint, type BuildingDef } from '@ah/kit';
-import { Geo, acUnit, aerial, shrub, tileRoof, vegBed, type Shell } from './shared';
+import { P, mulberry32, pine, tint, type BuildingDef } from '@ah/kit';
+import { Geo, acUnit, aerial, familyCar, shrub, tileRoof, vegBed, type Shell } from './shared';
 
 /*
  * Stands alone on a plot 13 × 15 (x ±6.5, z ±7.5), front to a new estate road. The house is 8 × 7
@@ -37,11 +37,14 @@ export const estateHouse: BuildingDef = {
   ],
   build(b) {
     const siding = b.since(1995);
-    const solar = b.since(2013);
+    // (on every third roof or so)
+    const solar = b.since(2013) && (b.variant === 0 || b.seed % 5 < 2);
     // one of twenty the same: only the colours, the tree and the car differ
     const st = b.variant === 0 ? 0 : b.seed % 3;
     const tile = [P.kawaraBlue, P.kawaraBrown, P.kawaraBlue][st];
     const wall = [P.danchiCream, P.mortarGrey, P.sidingBeige][st];
+    // (one of seventy in the town: only the first is drawn to the last joint)
+    const lean = b.variant !== 0;
     const al = P.aluminium;
     const X = (x: number) => HX + x;
     // ---- the garden ground, drive and footings
@@ -53,7 +56,7 @@ export const estateHouse: BuildingDef = {
     const o: Shell = { zf: UF, zb: ZB, eave: EAVE, h: 1.55, ovF: 0.6, ovB: 0.6, thick: 0.14 };
     const zc = (UF + ZB) / 2;
     for (const e of [-1, 1]) new Geo().prismX([[ZB, EAVE], [UF, EAVE], [zc, EAVE + 1.55]], X(e * (W / 2 - 0.05)) - 0.05, X(e * (W / 2 - 0.05)) + 0.05).put(b, wall);
-    tileRoof(b, o, X(-W / 2 - 0.45), X(W / 2 + 0.45), { color: tile, ridge: tint(tile, -0.06), roll: 0.42, n: 1, ridgeH: 0.16 });
+    tileRoof(b, o, X(-W / 2 - 0.45), X(W / 2 + 0.45), { color: tile, ridge: tint(tile, -0.06), roll: 0.5, n: 1, ridgeH: 0.16 });
     const V = new Geo();
     for (const z of [UF + 0.6, ZB - 0.6]) V.box(X(-W / 2 - 0.45), X(W / 2 + 0.45), 5.0, 5.12, z - 0.02, z + 0.1);
     for (const x of [-W / 2 - 0.02, W / 2 - 0.05]) V.box(X(x), X(x + 0.08), 0.2, 5.0, UF + 0.02, UF + 0.1);
@@ -67,7 +70,7 @@ export const estateHouse: BuildingDef = {
     R.put(b, al);
     // futons over the rail
     const futons = [P.cladYellow, P.brickOrange, P.white];
-    for (let i = 0; i < 3; i++) if (i < 2 || st !== 1) {
+    for (let i = 0; i < 3; i++) if (b.variant === 0 || (b.seed + i) % 3 === 0) {
       const x = bx0 + 0.9 + i * 1.35;
       new Geo().box(x - 0.5, x + 0.5, H1 + 0.32, H1 + 1.07, ZF + 0.1, ZF + 0.18, true).box(x - 0.5, x + 0.5, H1 + 1.01, H1 + 1.08, ZF - 0.02, ZF + 0.18, true).put(b, tint(futons[(i + st) % 3], 0.08));
     }
@@ -76,7 +79,7 @@ export const estateHouse: BuildingDef = {
     new Geo().prismX([[UF, H1 + 0.62], [ZF + 0.95, H1 - 0.18], [ZF + 0.95, H1 - 0.05], [UF, H1 + 0.76]], lr0, lr1).put(b, tile);
     new Geo().prismX([[UF, H1 - 0.05], [ZF, H1 - 0.05], [ZF, H1 + 0.18], [UF, H1 + 0.62]], X(W / 2) - 0.1, X(W / 2)).put(b, wall);
     const G = new Geo();
-    for (let i = 0; i <= 7; i++) {
+    for (let i = 0; i <= 7; i += lean ? 2 : 1) {
       const x = lr0 + 0.05 + ((lr1 - lr0 - 0.1) * i) / 7;
       G.quad([x - 0.05, H1 + 0.76, UF], [x, H1 + 0.82, UF], [x, H1 + 0.01, ZF + 0.95], [x - 0.05, H1 - 0.05, ZF + 0.95]).quad([x, H1 + 0.82, UF], [x + 0.05, H1 + 0.76, UF], [x + 0.05, H1 - 0.05, ZF + 0.95], [x, H1 + 0.01, ZF + 0.95]);
     }
@@ -98,18 +101,19 @@ export const estateHouse: BuildingDef = {
     b.window(1.7, 2.2, { at: [dx, 0.2, ZF + off], facing: '+z', frame: [P.bronze, al, P.bronze][st], border: 0.07, bars: [4, 1] });
     b.box(0.16, 0.24, 0.12, P.windowLit, { at: [dx + 1.1, 1.75, ZF + 0.1], jitter: false });
     b.light([dx, 0, ZF + 1.2], 2.6, 0xfff0d0);
+    const plain: [number, number] = lean ? [1, 1] : [2, 1];
     // sides and back: small windows, a kitchen door
-    win(X(W / 2) + off, 1.35, -0.6, 1.2, 0.9, '+x');
-    win(X(W / 2) + off, H1 + 1.0, -2.2, 1.2, 1.0, '+x');
-    win(X(-W / 2) - off, 1.2, -1.5, 1.4, 1.1, '-x');
-    win(X(-W / 2) - off, H1 + 1.0, -3.0, 1.2, 1.0, '-x');
-    win(X(2.4), 1.35, ZB - off, 1.5, 0.8, '-z');
+    win(X(W / 2) + off, 1.35, -0.6, 1.2, 0.9, '+x', plain);
+    win(X(W / 2) + off, H1 + 1.0, -2.2, 1.2, 1.0, '+x', plain);
+    win(X(-W / 2) - off, 1.2, -1.5, 1.4, 1.1, '-x', plain);
+    win(X(-W / 2) - off, H1 + 1.0, -3.0, 1.2, 1.0, '-x', plain);
+    win(X(2.4), 1.35, ZB - off, 1.5, 0.8, '-z', plain);
     b.panel(0.8, 1.9, al, { at: [X(0.7), 0.3, ZB - off], facing: '-z', depth: 0.05 });
-    win(X(-2.0), 1.3, ZB - off, 1.5, 1.0, '-z');
-    win(X(-2.2), H1 + 1.0, ZB - off, 1.5, 1.0, '-z');
-    win(X(1.6), H1 + 1.2, ZB - off, 0.9, 0.7, '-z');
+    win(X(-2.0), 1.3, ZB - off, 1.5, 1.0, '-z', plain);
+    win(X(-2.2), H1 + 1.0, ZB - off, 1.5, 1.0, '-z', plain);
+    win(X(1.6), H1 + 1.2, ZB - off, 0.9, 0.7, '-z', plain);
     // gas bottles, and an air conditioner
-    for (const e of [0, 1]) b.cyl(0.18, 1.15, P.cladGrey, { at: [X(1.6 + e * 0.42), 0, ZB - 0.35], segs: 7, jitter: false });
+    for (const e of [0, 1]) b.cyl(0.18, 1.15, P.cladGrey, { at: [X(1.6 + e * 0.42), 0, ZB - 0.35], segs: 5, jitter: false });
     acUnit(b, [X(-3.3), 0, ZB - 0.35], '-z');
 
     // ---- the carport and the car
@@ -118,9 +122,11 @@ export const estateHouse: BuildingDef = {
     cp.put(b, al);
     new Geo().prismX([[0.4, 2.42], [6.6, 2.42], [6.6, 2.46], [0.4, 2.46]], 3.0, 6.25).put(b, tint(P.glassGreen, 0.1));
     const rib = new Geo();
-    for (let i = 0; i <= 10; i++) rib.box(3.0, 6.25, 2.46, 2.5, 0.42 + i * 0.615, 0.47 + i * 0.615);
+    for (let i = 0; i <= 10; i += lean ? 2 : 1) rib.quad([3.0, 2.48, 0.5 + i * 0.6], [6.25, 2.48, 0.5 + i * 0.6], [6.25, 2.48, 0.44 + i * 0.6], [3.0, 2.48, 0.44 + i * 0.6]);
     rib.put(b, P.cladWhite);
-    car(b, solar ? 'modern' : 'sixties', solar ? P.aluminium : [P.white, P.cladYellow, P.totanRed][st], [4.55, 0.04, 3.7], 0);
+    const late = b.since(1995);
+    if (late) familyCar(b, [4.55, 0.04, 3.6], b.seed % 2 ? 0 : Math.PI, [P.white, P.steel, P.black, P.aluminium, P.cladBlue][b.seed % 5], b.seed % 3 ? 'kei' : 'hatch');
+    else familyCar(b, [4.55, 0.04, 3.7], 0, [P.white, P.cladYellow, P.totanRed, P.cream][b.seed % 4], 'saloon');
 
     // ---- the block wall, open at the drive, a gate, post box and nameplate
     const wl = P.concrete;
@@ -129,18 +135,21 @@ export const estateHouse: BuildingDef = {
     Bk.put(b, wl);
     const J = new Geo();
     for (let i = 1; i < 6; i++) J.quad([-6.4, i * 0.2, 7.225], [0.55, i * 0.2, 7.225], [0.55, i * 0.2 + 0.02, 7.225], [-6.4, i * 0.2 + 0.02, 7.225]).quad([1.65, i * 0.2, 7.225], [2.6, i * 0.2, 7.225], [2.6, i * 0.2 + 0.02, 7.225], [1.65, i * 0.2 + 0.02, 7.225]);
-    for (let i = 0; i < 17; i++) J.quad([-6.2 + i * 0.4, 0, 7.225], [-6.18 + i * 0.4, 0, 7.225], [-6.18 + i * 0.4, 1.2, 7.225], [-6.2 + i * 0.4, 1.2, 7.225]);
+    if (!lean) for (let i = 0; i < 17; i++) J.quad([-6.2 + i * 0.4, 0, 7.225], [-6.18 + i * 0.4, 0, 7.225], [-6.18 + i * 0.4, 1.2, 7.225], [-6.2 + i * 0.4, 1.2, 7.225]);
     J.put(b, P.concreteDark);
     for (const x of [-4.6, -2.8, -1.0]) b.panel(0.38, 0.38, P.concreteDark, { at: [x, 0.62, 7.22], depth: 0.012 });
     const gt = new Geo();
-    for (let i = 0; i <= 6; i++) gt.box(0.6 + i * 0.165, 0.63 + i * 0.165, 0.1, 1.05, 7.14, 7.17);
+    for (let i = 0; i <= 6; i++) gt.quad([0.6 + i * 0.165, 0.1, 7.16], [0.63 + i * 0.165, 0.1, 7.16], [0.63 + i * 0.165, 1.05, 7.16], [0.6 + i * 0.165, 1.05, 7.16]);
     gt.box(0.58, 1.62, 0.95, 1.0, 7.13, 7.18, true).box(0.58, 1.62, 0.12, 0.17, 7.13, 7.18, true).put(b, al);
     b.box(0.34, 0.24, 0.12, P.postRed, { at: [2.1, 0.85, 7.27], jitter: false });
     b.box(1.0, 0.04, 4.0, P.paving, { at: [1.1, 0, 5.0], jitter: false });
     // ---- the garden
-    if (st !== 1) pine(b, 2.9, [-4.9, 0, 5.0], { seed: b.seed, pads: 4 });
+    if (st === 0) pine(b, 2.9, [-4.9, 0, 5.0], { seed: b.seed, pads: b.variant === 0 ? 4 : 3 });
+    else if (st === 2) shrub(b, [-4.9, 0, 5.2], 2.9, P.leafDark);
     else shrub(b, [-4.9, 0, 5.2], 2.6, P.leafAutumn);
-    for (const x of [-3.2, -2.1, -1.0]) b.blob(0.42, P.leafDark, { at: [x, 0.35, 6.3], detail: 0, stretch: [1.2, 0.9, 1] });
+    const Q = new Geo();
+    for (const x of [-3.2, -2.1, -1.0]) Q.lump(x, 0.1, 6.3, 0.55, 0.75, x);
+    Q.put(b, P.leafDark);
     const D = new Geo();
     for (const e of [-1, 1]) D.box(-2.9 + e * 1.3, -2.84 + e * 1.3, 0, 1.75, 3.7, 3.76);
     D.box(-4.4, -1.4, 1.62, 1.66, 3.71, 3.75, true).put(b, al);
@@ -148,8 +157,8 @@ export const estateHouse: BuildingDef = {
     b.box(1.8, 1.9, 0.9, tint(P.cladGreen, 0.12), { at: [4.6, 0, -6.4], jitter: false });
     b.box(1.95, 0.07, 1.05, P.cladWhite, { at: [4.6, 1.9, -6.4], jitter: false });
     b.panel(0.85, 1.7, P.cladWhite, { at: [4.2, 0.08, -5.95], depth: 0.03 });
-    vegBed(b, 2.2, 2.6, [4.6, 0, -3.6], mulberry32(b.seed + 3));
-    aerial(b, [X(2.6), EAVE + 1.65, zc]);
+    if (b.variant === 0 || b.seed % 2) vegBed(b, 2.2, 2.6, [4.6, 0, -3.6], mulberry32(b.seed + 3));
+    if (!siding || b.seed % 2) aerial(b, [X(2.6), EAVE + 1.65, zc]);
 
     // ---- siding, and the dish
     if (siding) {
@@ -160,14 +169,14 @@ export const estateHouse: BuildingDef = {
       new Geo().box(X(-W / 2) - t, X(W / 2) + t, H1 + 0.12, EAVE - 0.02, ZB - t, UF + t, true).put(b, c1);
       const L = new Geo();
       const xo = X(W / 2) + t + 0.004, xi = X(-W / 2) - t - 0.004;
-      for (let i = 1; i < 12; i++) {
-        const y = 0.38 + i * 0.44;
+      for (let i = 1; i < 8; i += lean ? 3 : 1) {
+        const y = 0.38 + i * 0.64;
         const zf = y < H1 ? ZF : UF;
         L.quad([xo, y, ZB], [xo, y, zf], [xo, y + 0.03, zf], [xo, y + 0.03, ZB]).quad([xi, y, ZB], [xi, y, zf], [xi, y + 0.03, zf], [xi, y + 0.03, ZB]);
         L.quad([xi, y, ZB - t - 0.004], [xo, y, ZB - t - 0.004], [xo, y + 0.03, ZB - t - 0.004], [xi, y + 0.03, ZB - t - 0.004]);
       }
       L.put(b, tint(c2, -0.1));
-      b.cyl(0.24, 0.06, P.cladWhite, { at: [bx1 - 0.4, H1 + 1.25, ZF + 0.1], rot: [1.1, 0.4, 0], rTop: 0.27, segs: 9, jitter: false });
+      b.cyl(0.24, 0.06, P.cladWhite, { at: [bx1 - 0.4, H1 + 1.25, ZF + 0.1], rot: [1.1, 0.4, 0], rTop: 0.27, segs: 6, jitter: false });
       b.box(0.04, 0.3, 0.04, P.steel, { at: [bx1 - 0.4, H1 + 1.0, ZF + 0.05], jitter: false });
     }
     // ---- solar panels on the front slope

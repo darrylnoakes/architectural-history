@@ -2,7 +2,7 @@ import { P, car, keiTruck, tint, utilityPole, vendingMachine, type BuildingDef }
 import { nobori, stander } from './shared';
 
 /*
- * A pachinko parlour on the bypass: a blind tiled box whose whole effort goes into the front, which is
+ * A pachinko parlour on the ring road: a blind tiled box whose whole effort goes into the front, which is
  * open to view two storeys high, with the rows of machines inside under strip lights. All its colour is
  * light: neon tubes, sign boxes and a pole sign for the traffic. No writing anywhere.
  */
@@ -20,7 +20,7 @@ export const pachinko: BuildingDef = {
   style: 'Roadside commercial, late Showa',
   date: '1979',
   summary:
-    'Pachinko is a game of steel balls dropped through a board of pins, part pinball and part slot machine, and in the 1980s Japan spent more on it than on almost any other pastime. The building follows the car out to the bypass: a cheap steel box without windows, a wall of glass in front to show the machines, and as much light as the site will carry. ' +
+    'Pachinko is a game of steel balls dropped through a board of pins, part pinball and part slot machine, and in the 1980s Japan spent more on it than on almost any other pastime. The building follows the car out to the ring road: a cheap steel box without windows, a wall of glass in front to show the machines, and as much light as the site will carry. ' +
     'Ten-pin bowling came here first and collapsed: Japan had 3,697 bowling centres in 1972, and closed most of them within a few years. ' +
     'Gambling for money is illegal, so winners take a token prize, and sell it at a hatch round the corner that is in law a separate business.',
   materials: ['steel frame', 'ceramic tile cladding', 'plate glass and chrome', 'neon tube and acrylic light boxes', 'asphalt'],

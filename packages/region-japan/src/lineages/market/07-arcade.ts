@@ -116,7 +116,7 @@ export const arcade: BuildingDef = {
   materials: ['reinforced concrete', 'mosaic tile', 'aluminium and steel windows', 'steel posts', 'corrugated plastic', 'roller shutters'],
   modelledOn: 'The Ginza street of Hikone, widened and rebuilt from 1961 to 1973 as a district of fire-resistant blocks. The row, its fronts and the arcade roof are generic, taken from many such streets.',
   revisions: [
-    { year: 1998, note: 'The roof over the pavement was renewed with curved clear panels on white steel and the pavement relaid. Two years earlier a shopping centre had opened on the bypass; the first shutters stayed down, and schoolchildren painted one.' },
+    { year: 1998, note: 'The roof over the pavement was renewed with curved clear panels on white steel and the pavement relaid. Two years earlier a shopping centre had opened on the ring road; the first shutters stayed down, and schoolchildren painted one.' },
     { year: 2012, note: 'Two of the five shutters in this row no longer go up, and the rooms above them are empty. New uses fill some gaps: drinks machines and a shop for daily needs on the corner, a bicycle repairer, a cafe run by volunteers.' },
   ],
   lookFor: [

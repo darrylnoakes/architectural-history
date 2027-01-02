@@ -1,5 +1,24 @@
 import { P, type Era } from '@ah/kit';
 
+/*
+ * Where the ground is built on and how bare it is: [x, z, radius, how much is trodden]. Without these circles the lots of
+ * the town would be meadow. The old settlement by the highway; the castle town; what the railway and the motor roads add.
+ */
+type Built = NonNullable<Era['env']['built']>;
+const VILLAGE: Built = [[8, 80, 62, 0.35]];
+const OLD_TOWN: Built = [[8, 80, 60, 0.4], [88, 82, 48, 0.55]];
+const WARDS: [number, number, number][] = [
+  ...[-196, -150, -104, -58, -12, 34, 80].map((x): [number, number, number] => [x, -112, 40]),
+  ...[-190, -144, -98, -52, -6, 40, 86, 132, 178].map((x): [number, number, number] => [x, -45, 28]),
+  ...[-150, -196, -242, -288].flatMap((z): [number, number, number][] => [[88, z, 32], [138, z, 34], [184, z, 36]]), [140, -104, 36], [184, -104, 36],
+];
+const CASTLE_TOWN = (wear: number): Built => [...WARDS.map(([x, z, r]): Built[number] => [x, z, r, wear]), ...[-70, -25, 24].map((x): Built[number] => [x, -205, 40, wear * 0.5]), [88, 60, 30, wear * 0.8], [88, 102, 30, wear * 0.8], [8, 80, 50, 0.3]];
+const STATION: Built = [-300, -250, -200, -150, -100, -50].map((z) => [262, z, 36, 0.8]);
+const SUBURBS: Built = [[345, -60, 60, 0.45], [430, -80, 60, 0.4], [350, -230, 60, 0.45], [430, -250, 60, 0.45], [350, -310, 50, 0.45], [430, -310, 50, 0.45], [190, 54, 50, 0.5], [88, 140, 40, 0.5], [505, -180, 60, 0.6]];
+/** Lots of beaten earth, with a few beds behind the houses; few footpaths show in a town where every house is on a street. */
+const LOTS: NonNullable<Era['env']['groundStyle']> = { plots: ['yard', 'yard', 'yard', 'kitchen'], reach: 5, verge: 0.3, paths: 0.5, bounds: 0.35, wear: 0.9 };
+const PAVED: NonNullable<Era['env']['groundStyle']> = { plots: ['paved', 'yard', 'paved', 'lawn'], reach: 5, verge: 0.15, paths: 0.6, bounds: 0.5, wear: 1 };
+
 /**
  * The eras of a castle town of Omi (Shiga), on the east shore of Lake Biwa. The boundaries are the
  * usual ones of the Kinai and its neighbours, where dates of the early periods are still argued over:
@@ -21,7 +40,7 @@ export const eras: Era[] = [
     traits: ['Pit houses with thatch almost to the ground', 'Raised granaries with rat guards', 'Villages ringed with ditches', 'Small banked paddies', 'Bronze bells (dotaku)'],
     materials: ['Round timber posts set in the ground', 'Reed and miscanthus thatch', 'Earth', 'Split boards'],
     color: 0x8a9a55,
-    env: { streets: 'track', treeCover: 0.72, ground: P.earth, fields: P.paddyGreen, extent: 90, fieldSize: [10, 14], farmed: 0.35 },
+    env: { streets: 'track', treeCover: 0.72, ground: P.earth, fields: P.paddyGreen, extent: 90, built: VILLAGE, groundStyle: { verge: 0.15, paths: 0.5 }, fieldSize: [10, 14], farmed: 0.35 },
   },
   {
     id: 'kofun',
@@ -36,7 +55,7 @@ export const eras: Era[] = [
     traits: ['Keyhole-shaped burial mounds', 'Haniwa in rows', 'Moated residences of chiefs', 'Clay stoves against the house wall', 'Grey stoneware (Sue ware)'],
     materials: ['Earth and river stones', 'Haniwa clay', 'Timber posts set in the ground', 'Thatch'],
     color: 0xb0744c,
-    env: { streets: 'track', treeCover: 0.6, ground: P.earth, fields: P.paddyGreen, extent: 100, fieldSize: [12, 16], farmed: 0.5 },
+    env: { streets: 'track', treeCover: 0.6, ground: P.earth, fields: P.paddyGreen, extent: 100, built: VILLAGE, groundStyle: { verge: 0.15, paths: 0.5 }, fieldSize: [12, 16], farmed: 0.5 },
   },
   {
     id: 'asuka-nara',
@@ -51,7 +70,7 @@ export const eras: Era[] = [
     traits: ['Pagoda and golden hall inside a cloister', 'Vermilion posts, white walls, green window bars', 'Offices round a court on an axis', 'Straight state roads and bridges', 'A square grid of fields'],
     materials: ['Fired grey roof tile', 'Cypress', 'Vermilion paint and white plaster', 'Rammed earth and stone bases', 'Thatch and board for most people'],
     color: 0xc7512f,
-    env: { streets: 'mud', treeCover: 0.48, ground: P.earth, fields: P.paddyGreen, extent: 130, fieldSize: [20, 22] },
+    env: { streets: 'mud', treeCover: 0.48, ground: P.earth, fields: P.paddyGreen, extent: 130, built: OLD_TOWN, groundStyle: { verge: 0.12 }, fieldSize: [20, 22] },
   },
   {
     id: 'heian',
@@ -66,7 +85,7 @@ export const eras: Era[] = [
     traits: ['Cypress-bark roofs', 'Raised floors and verandas', 'Shinden mansions round a pond', 'Temples in the hills', 'Shrine halls with a long front slope'],
     materials: ['Unpainted cypress', 'Cypress bark', 'White plaster', 'Boards and thatch for houses'],
     color: 0x7f6aa0,
-    env: { streets: 'mud', treeCover: 0.46, ground: P.earth, fields: P.paddyGreen, extent: 120, fieldSize: [20, 22] },
+    env: { streets: 'mud', treeCover: 0.46, ground: P.earth, fields: P.paddyGreen, extent: 120, built: OLD_TOWN, groundStyle: { verge: 0.12 }, fieldSize: [20, 22] },
   },
   {
     id: 'kamakura',
@@ -81,7 +100,7 @@ export const eras: Era[] = [
     traits: ['Temple main halls in the Japanese manner (wayo)', 'Three-storey pagodas', 'Warriors’ houses with gate and ditch', 'Markets on fixed days', 'Shrines and temples in one precinct'],
     materials: ['Cypress and zelkova', 'Cypress bark', 'Thatch', 'Boards weighted with stones'],
     color: 0x5b7fa0,
-    env: { streets: 'mud', treeCover: 0.42, ground: P.earth, fields: P.paddyGreen, extent: 135, fieldSize: [20, 22] },
+    env: { streets: 'mud', treeCover: 0.42, ground: P.earth, fields: P.paddyGreen, extent: 135, built: OLD_TOWN, groundStyle: { verge: 0.12 }, fieldSize: [20, 22] },
   },
   {
     id: 'muromachi',
@@ -96,7 +115,7 @@ export const eras: Era[] = [
     traits: ['Shoin rooms with tatami, alcove and shelves', 'Dry gardens of raked gravel and rock', 'Village moats and gates', 'Mountain castles', 'Town houses with board roofs and stones'],
     materials: ['Planed timber and paper', 'Tatami', 'Earth plaster', 'Boards, stones and thatch', 'Earthworks and rough stone'],
     color: 0x6f8a6a,
-    env: { streets: 'mud', treeCover: 0.4, ground: P.earth, fields: P.paddyGreen, extent: 150, fieldSize: [18, 22] },
+    env: { streets: 'mud', treeCover: 0.4, ground: P.earth, fields: P.paddyGreen, extent: 150, built: OLD_TOWN, groundStyle: { verge: 0.12 }, fieldSize: [18, 22] },
   },
   {
     id: 'momoyama',
@@ -111,7 +130,7 @@ export const eras: Era[] = [
     traits: ['Tall stone walls laid without mortar', 'Keeps with tiled gables', 'Undulating karahafu gables and carving', 'Matchlock guns', 'New castle towns with free markets'],
     materials: ['Unhewn stone', 'Grey tile, some gilded', 'White plaster and black boards', 'Lacquer and gold leaf'],
     color: 0xc79a34,
-    env: { streets: 'mud', treeCover: 0.34, ground: P.earth, fields: P.paddyGreen, extent: 160, fieldSize: [18, 22] },
+    env: { streets: 'mud', treeCover: 0.34, ground: P.earth, fields: P.paddyGreen, extent: 160, built: OLD_TOWN, groundStyle: { verge: 0.12 }, fieldSize: [18, 22] },
   },
   {
     id: 'early-edo',
@@ -126,7 +145,7 @@ export const eras: Era[] = [
     traits: ['A keep, stone walls and moats', 'A town divided by rank', 'Staggered streets and guarded gates', 'Low machiya with lattice fronts', 'Post-town inns and stroll gardens'],
     materials: ['Fitted stone', 'White plaster', 'Grey tile for castle, temples and rich houses', 'Boards and thatch in the streets', 'Lattice of dark timber'],
     color: 0x3f5f86,
-    env: { streets: 'mud', treeCover: 0.28, ground: P.gravel, fields: P.paddyGreen, extent: 210, fieldSize: [20, 24] },
+    env: { streets: 'mud', treeCover: 0.28, ground: P.gravel, fields: P.paddyGreen, extent: 210, built: CASTLE_TOWN(0.9), groundStyle: LOTS, fieldSize: [20, 24] },
   },
   {
     id: 'late-edo',
@@ -141,7 +160,7 @@ export const eras: Era[] = [
     traits: ['Light pantiles (sangawara) on town houses', 'Plastered storehouses', 'Low upper storeys with slotted windows', 'Festival floats and playhouses', 'Schools for samurai and commoners'],
     materials: ['Grey pantiles', 'White and black lime plaster', 'Red-brown stained lattice', 'Reed thatch on farmhouses'],
     color: 0x4a5a6e,
-    env: { streets: 'mud', treeCover: 0.26, ground: P.gravel, fields: P.paddyGreen, extent: 225, fieldSize: [20, 24] },
+    env: { streets: 'mud', treeCover: 0.26, ground: P.gravel, fields: P.paddyGreen, extent: 225, built: CASTLE_TOWN(0.95), groundStyle: LOTS, fieldSize: [20, 24] },
   },
   {
     id: 'meiji',
@@ -156,7 +175,7 @@ export const eras: Era[] = [
     traits: ['Pseudo-Western carpentry', 'Railway stations and steamers', 'Red brick mills', 'Window glass', 'Town houses with a full upper storey', 'Buddhist buildings cleared from shrines'],
     materials: ['Timber', 'Painted boards and plaster', 'Red brick', 'Window glass', 'Grey tile'],
     color: 0xa24a3c,
-    env: { streets: 'macadam', treeCover: 0.25, ground: P.gravel, fields: P.paddyGreen, extent: 250, fieldSize: [20, 24] },
+    env: { streets: 'macadam', treeCover: 0.25, ground: P.gravel, fields: P.paddyGreen, extent: 250, built: [...CASTLE_TOWN(0.95), ...STATION], groundStyle: LOTS, fieldSize: [20, 24] },
   },
   {
     id: 'taisho-showa',
@@ -171,7 +190,7 @@ export const eras: Era[] = [
     traits: ['Reinforced-concrete banks and halls', 'Mills with dormitories', 'Cinemas and department stores', 'Houses and schools by Vories', 'Firebreaks and metal collection in the war'],
     materials: ['Reinforced concrete', 'Scratched brown tile', 'Stucco', 'Steel windows', 'Timber and grey tile'],
     color: 0x3e7f86,
-    env: { streets: 'macadam', treeCover: 0.23, ground: P.paving, fields: P.paddyGreen, extent: 285, fieldSize: [20, 24] },
+    env: { streets: 'macadam', treeCover: 0.23, ground: P.paving, fields: P.paddyGreen, extent: 285, built: [...CASTLE_TOWN(0.95), ...STATION], groundStyle: LOTS, fieldSize: [20, 24] },
   },
   {
     id: 'postwar',
@@ -181,12 +200,12 @@ export const eras: Era[] = [
     tagline: 'Danchi, arcades and the Shinkansen',
     summary:
       'Land reform lets most tenants buy the fields they work. The Building Standards Act of 1950 sets rules for structure and fire, and from the late 1950s much is built anew: concrete flats with a dining-kitchen, fireproof shopping streets, schools of one standard plan. ' +
-      'In 1963 the first length of the country’s first expressway opens from Ritto in Shiga, and in 1964 the Shinkansen crosses the plain. Factories stand in the rice fields. ' +
+      'In 1963 the first length of the country’s first expressway opens from Ritto in Shiga; in 1964 it is carried on past this town, and the Shinkansen crosses the plain. Factories stand in the rice fields. ' +
       'Old houses hide their fronts behind mortar and sheet metal; many are simply replaced.',
     traits: ['Danchi: concrete flats in rows', 'Covered shopping arcades', 'Standard concrete schools', 'Factories among the paddies', 'Sheet metal over thatch', 'The Shinkansen viaduct'],
     materials: ['Reinforced concrete', 'Cement mortar on timber', 'Corrugated and folded sheet metal', 'Aluminium windows', 'Steel frame'],
     color: 0xc45a3a,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.paddyGreen, extent: 380, fieldSize: [22, 28] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.paddyGreen, extent: 380, built: [...CASTLE_TOWN(1), ...STATION], groundStyle: PAVED, fieldSize: [22, 28] },
   },
   {
     id: 'bubble',
@@ -201,7 +220,7 @@ export const eras: Era[] = [
     traits: ['Prefabricated and mortar-faced houses', 'Consolidated fields', 'Culture halls and pachinko parlours', 'Resort hotels', 'The first restorations of old streets'],
     materials: ['Glazed blue and brown roof tiles', 'Mortar and factory-made siding', 'Ceramic wall tile', 'Exposed concrete', 'Mirror glass'],
     color: 0xb06aa8,
-    env: { streets: 'tarmac', treeCover: 0.21, ground: P.paving, fields: P.paddyGreen, extent: 450, fieldSize: [30, 60] },
+    env: { streets: 'tarmac', treeCover: 0.21, ground: P.paving, fields: P.paddyGreen, extent: 450, built: [...CASTLE_TOWN(1), ...STATION, ...SUBURBS], groundStyle: PAVED, fieldSize: [30, 60] },
   },
   {
     id: 'heisei',
@@ -210,12 +229,12 @@ export const eras: Era[] = [
     to: 2025,
     tagline: 'Malls, shutters and saved streets',
     summary:
-      'Land prices fall from 1991 and the population of Japan begins to fall about 2008, though a few towns of southern Shiga, within reach of Kyoto and Osaka by train, go on growing. Trade moves to malls on the bypass; many shutters in the arcade stay down, and some schools and farmhouses fall empty. ' +
+      'Land prices fall from 1991 and the population of Japan begins to fall about 2008, though a few towns of southern Shiga, within reach of Kyoto and Osaka by train, go on growing. Trade moves to malls on the ring road; many shutters in the arcade stay down, and some schools and farmhouses fall empty. ' +
       'What is left of the old town is put to new use: machiya become cafés and guesthouses, a street is rebuilt in the Edo manner, and new public buildings show timber again. ' +
       'After the Kobe earthquake of 1995 and that of 2011 much money goes into making buildings safe.',
     traits: ['Shopping centres and car parks', 'Shuttered arcades', 'Machiya as cafés and guesthouses', 'Seismic bracing', 'Timber screens on public buildings', 'Solar panels on former paddies'],
     materials: ['Steel frame and glass', 'Fibre-cement siding', 'Engineered timber', 'Restored plaster and lattice', 'Solar panels'],
     color: 0x4f98a8,
-    env: { streets: 'tarmac', treeCover: 0.25, ground: P.paving, fields: P.paddyGreen, extent: 500, fieldSize: [30, 60] },
+    env: { streets: 'tarmac', treeCover: 0.25, ground: P.paving, fields: P.paddyGreen, extent: 500, built: [...CASTLE_TOWN(1), ...STATION, ...SUBURBS], groundStyle: PAVED, fieldSize: [30, 60] },
   },
 ];

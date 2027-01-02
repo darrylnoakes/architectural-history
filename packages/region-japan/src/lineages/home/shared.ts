@@ -68,6 +68,12 @@ export class Geo {
     for (let i = 0; i < 4; i++) this.tri(ring[i], ring[(i + 1) % 4], top).tri(ring[(i + 1) % 4], ring[i], low);
     return this;
   }
+  /** The upper half of a lump, for what grows out of the ground: 4 triangles. */
+  tuft(x: number, y: number, z: number, r: number, h: number, turn = 0): this {
+    const ring = [0, 1, 2, 3].map((i): V3 => [x + Math.cos(turn + (i * Math.PI) / 2) * r * 1.15, y - 0.06, z + Math.sin(turn + (i * Math.PI) / 2) * r]);
+    for (let i = 0; i < 4; i++) this.tri(ring[(i + 1) % 4], ring[i], [x, y + h, z]);
+    return this;
+  }
   get empty(): boolean {
     return this.p.length === 0;
   }
@@ -189,7 +195,7 @@ export function boardRoof(b: Builder, o: Shell, x0: number, x1: number, seed: nu
       const n = Math.max(1, Math.round((x1 - x0) / (o2.stones ?? 1.05)));
       for (let k = 0; k < n; k++) {
         const x = x0 + ((k + 0.5 + (rnd() - 0.5) * 0.5) * (x1 - x0)) / n;
-        rock[rnd() < 0.6 ? 0 : 1].lump(x, yy + 0.04, z, 0.15 + rnd() * 0.07, 0.15 + rnd() * 0.05, rnd() * 3);
+        rock[rnd() < 0.6 ? 0 : 1].tuft(x, yy + 0.06, z, 0.15 + rnd() * 0.07, 0.15 + rnd() * 0.05, rnd() * 3);
       }
     }
   }
@@ -224,6 +230,11 @@ export function tileRoof(b: Builder, o: Shell, x0: number, x1: number, o2: { col
     for (const x of at) {
       for (let i = 0; i < n; i++) {
         const [za, zb] = [zs[i], zs[i + 1]];
+        if (!front) {
+          // (at the back a flat line does)
+          G.quad([x - 0.06, y(za) + 0.03, za], [x + 0.06, y(za) + 0.03, za], [x + 0.06, y(zb) + 0.03, zb], [x - 0.06, y(zb) + 0.03, zb]);
+          continue;
+        }
         G.quad([x - 0.05, y(za), za], [x, y(za) + 0.055, za], [x, y(zb) + 0.055, zb], [x - 0.05, y(zb), zb]);
         G.quad([x, y(za) + 0.055, za], [x + 0.05, y(za), za], [x + 0.05, y(zb), zb], [x, y(zb) + 0.055, zb]);
       }
@@ -439,8 +450,8 @@ export function vegBed(b: Builder, w: number, d: number, at: Vec3, rnd: () => nu
       const x = -w / 2 + ((i + 0.5) * w) / rows;
       E.quad([x - 0.26, 0.05, -d / 2 + 0.1], [x - 0.26, 0.05, d / 2 - 0.1], [x, 0.17, d / 2 - 0.1], [x, 0.17, -d / 2 + 0.1]);
       E.quad([x, 0.17, -d / 2 + 0.1], [x, 0.17, d / 2 - 0.1], [x + 0.26, 0.05, d / 2 - 0.1], [x + 0.26, 0.05, -d / 2 + 0.1]);
-      const n = Math.round(d / 0.62);
-      for (let k = 0; k < n; k++) L[i % 2].lump(x, 0.16, -d / 2 + ((k + 0.5) * d) / n, 0.17 + rnd() * 0.06, 0.2 + rnd() * 0.12, rnd() * 3);
+      const n = Math.round(d / 0.7);
+      for (let k = 0; k < n; k++) L[i % 2].tuft(x, 0.16, -d / 2 + ((k + 0.5) * d) / n, 0.17 + rnd() * 0.06, 0.2 + rnd() * 0.12, rnd() * 3);
     }
     E.put(b, tint(P.soil, 0.05));
     L[0].put(b, P.leaf);
@@ -460,20 +471,19 @@ export function fence(b: Builder, p0: [number, number], p1: [number, number], h:
       const n = Math.max(1, Math.round(len / 1.9));
       for (let i = 0; i <= n; i++) {
         const [xa, xb] = [-len / 2 + (len * i) / n - 0.05, -len / 2 + (len * i) / n + 0.05];
-        // four sides only: the cap covers the top
-        G.quad([xa, 0, 0.06], [xb, 0, 0.06], [xb, h, 0.06], [xa, h, 0.06]).quad([xb, 0, -0.06], [xa, 0, -0.06], [xa, h, -0.06], [xb, h, -0.06]);
-        G.quad([xb, 0, 0.06], [xb, 0, -0.06], [xb, h, -0.06], [xb, h, 0.06]).quad([xa, 0, -0.06], [xa, 0, 0.06], [xa, h, 0.06], [xa, h, -0.06]);
+        // (a flat strip on each face: the cap covers the top)
+        G.quad([xa, 0, 0.05], [xb, 0, 0.05], [xb, h, 0.05], [xa, h, 0.05]).quad([xb, 0, -0.05], [xa, 0, -0.05], [xa, h, -0.05], [xb, h, -0.05]);
       }
       G.put(b, tint(P.sugiBoard, -0.08));
       return;
     }
-    const step = kind === 'bamboo' ? 0.27 : 0.2;
+    const step = kind === 'bamboo' ? 0.36 : 0.24;
     const n = Math.round(len / step);
     const A = [new Geo(), new Geo()];
     for (let i = 0; i < n; i++) {
       const x = -len / 2 + (i + 0.5) * (len / n);
       const top = h * (kind === 'bamboo' ? 0.95 + rnd() * 0.08 : 0.82 + rnd() * 0.3);
-      const w = kind === 'bamboo' ? 0.08 : 0.1;
+      const w = kind === 'bamboo' ? 0.13 : 0.13;
       const lean = kind === 'bamboo' ? 0 : (rnd() - 0.5) * 0.12;
       const z = i % 2 ? 0.02 : -0.02;
       A[i % 2].quad([x - w, 0, z], [x + w, 0, z], [x + w + lean, top, z], [x - w + lean, top, z]);
@@ -699,4 +709,46 @@ export function acUnit(b: Builder, at: Vec3, facing: Facing = '+z'): void {
     b.box(0.8, 0.6, 0.3, P.cladWhite, { jitter: false });
     b.panel(0.44, 0.44, P.cladGrey, { at: [-0.1, 0.08, 0.15], shape: 'circle', depth: 0.02 });
   });
+}
+
+/**
+ * The family car beside a house, standing along z with its nose to +z (or turned by `rotY`): a body, a cabin with
+ * sloping glass and four wheels, about 70 triangles.
+ */
+export function familyCar(b: Builder, at: Vec3, rotY: number, color: number, kind: 'saloon' | 'hatch' | 'kei'): void {
+  const [L, W, H] = { saloon: [4.1, 1.55, 1.32], hatch: [4.2, 1.72, 1.48], kei: [3.35, 1.46, 1.72] }[kind];
+  // the cabin: where the glass starts and ends at the waist and at the roof, from the tail
+  const [a0, a1, r0, r1] = { saloon: [0.16, 0.72, 0.28, 0.58], hatch: [0.02, 0.76, 0.1, 0.52], kei: [0.01, 0.84, 0.03, 0.68] }[kind];
+  const z = (k: number) => -L / 2 + L * k;
+  const w = W / 2;
+  const r = w - 0.13;
+  const belt = kind === 'kei' ? 0.95 : 0.84;
+  const body = new Geo().box(-w, w, 0.24, belt, z(0), z(1));
+  const roof = new Geo().quad([-r, H, z(r1)], [r, H, z(r1)], [r, H, z(r0)], [-r, H, z(r0)]);
+  const glass = new Geo();
+  glass.quad([-w + 0.05, belt, z(a1)], [w - 0.05, belt, z(a1)], [r, H, z(r1)], [-r, H, z(r1)]);
+  glass.quad([w - 0.05, belt, z(a0)], [-w + 0.05, belt, z(a0)], [-r, H, z(r0)], [r, H, z(r0)]);
+  glass.quad([w - 0.05, belt, z(a1)], [w - 0.05, belt, z(a0)], [r, H, z(r0)], [r, H, z(r1)]);
+  glass.quad([-w + 0.05, belt, z(a0)], [-w + 0.05, belt, z(a1)], [-r, H, z(r1)], [-r, H, z(r0)]);
+  // the door post
+  for (const s of [-1, 1] as const) {
+    const m = (a0 + a1) / 2;
+    const q: V3[] = [[s * (w - 0.03), belt, z(m + 0.012)], [s * (w - 0.03), belt, z(m - 0.012)], [s * (r + 0.02), H, z(m - 0.012)], [s * (r + 0.02), H, z(m + 0.012)]];
+    if (s > 0) body.quad(q[0], q[1], q[2], q[3]);
+    else body.quad(q[1], q[0], q[3], q[2]);
+  }
+  const dark = new Geo();
+  for (const k of [0.2, 0.8])
+    for (const s of [-1, 1]) {
+      const ring = Array.from({ length: 6 }, (_, i): V3 => [s * (w + 0.02), 0.31 + Math.sin(i * 1.047) * 0.31, z(k) + Math.cos(i * 1.047) * 0.31]);
+      for (let i = 1; i < 5; i++) if (s > 0) dark.tri(ring[0], ring[i + 1], ring[i]);
+      else dark.tri(ring[0], ring[i], ring[i + 1]);
+    }
+  const o = { at, rotY };
+  const edge = new Geo().quad([-w * 0.85, 0.62, z(1) + 0.01], [w * 0.85, 0.62, z(1) + 0.01], [w * 0.85, 0.76, z(1) + 0.01], [-w * 0.85, 0.76, z(1) + 0.01]);
+  body.put(b, color, o);
+  roof.put(b, tint(color, 0.03), o);
+  glass.put(b, P.glassDark, { ...o, glow: false });
+  dark.put(b, P.black, o);
+  edge.put(b, P.aluminium, o);
 }
