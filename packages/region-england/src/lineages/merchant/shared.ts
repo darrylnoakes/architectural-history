@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type Facing, type Vec3 } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 /** A square-section timber or bar running straight from p0 to p1. */
 export function beam(b: Builder, p0: Vec3, p1: Vec3, t: number, color: number, tz = t): void {
@@ -101,7 +102,7 @@ export function sash(
   h: number,
   o: { bars?: [number, number]; frame?: number; sill?: number; shape?: 'rect' | 'segmental' | 'round' } = {},
 ): void {
-  b.window(w, h, { at, facing, frame: o.frame ?? P.white, bars: o.bars ?? [3, 4], shape: o.shape ?? 'rect', border: 0.08 });
+  flatWindow(b, w, h, { at, facing, frame: o.frame ?? P.white, bars: o.bars ?? [3, 4], shape: o.shape ?? 'rect', border: 0.08 });
   if (o.sill !== undefined) b.panel(w + 0.16, 0.1, o.sill, { at: [at[0], at[1] - 0.1, at[2]], facing, depth: 0.12 });
 }
 

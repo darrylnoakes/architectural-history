@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { archOutline, bargeboard, beam, flatOnFront, gardenWalls, well } from './shared';
 import { HALL, openHall } from './05-merchants-hall';
 
@@ -78,10 +79,10 @@ export const tudorMerchantsHouse: BuildingDef = {
         beam(b, [x + s * 0.9, eav + 0.9, zg], [x, eav + 1.6, zg], 0.12, oak);
         beam(b, [x + s * 0.9, eav + 0.9, zg], [x + s * 1.7, eav + 0.2, zg], 0.12, oak);
       }
-      b.window(0.7, 0.6, { at: [x, eav + 2.15, zg], facing: '+z', frame: oak, bars: [2, 1] });
+      flatWindow(b, 0.7, 0.6, { at: [x, eav + 2.15, zg], facing: '+z', frame: oak, bars: [2, 1] });
       bargeboard(b, 2.5, rh, 0.3, x, eav, zfs[2] + 0.3, oak);
       // back gables plain, with a small window
-      b.window(0.8, 0.7, { at: [x, eav + 1.0, zb], facing: '-z', frame: oak, bars: [2, 1] });
+      flatWindow(b, 0.8, 0.7, { at: [x, eav + 1.0, zb], facing: '-z', frame: oak, bars: [2, 1] });
     }
 
     // ---- ground floor: doorway with a four-centred head, shop window, hall window
@@ -95,7 +96,7 @@ export const tudorMerchantsHouse: BuildingDef = {
     b.box(3.0, 0.08, 0.6, oak, { at: [-5, 0.95, z0 + 0.3] });
     b.panel(3.3, 0.16, oak, { at: [-5, 2.4, z0], facing: '+z', depth: 0.1 });
     // hall window (right bay): mullion-and-transom with leaded lights
-    b.window(3.2, 1.7, { at: [5, 0.9, z0], facing: '+z', frame: oak, bars: [6, 2], border: 0.1 });
+    flatWindow(b, 3.2, 1.7, { at: [5, 0.9, z0], facing: '+z', frame: oak, bars: [6, 2], border: 0.1 });
 
     // ---- first floor: three oriels on brackets, tucked under the second jetty
     for (const x of [-5, 0, 5]) {
@@ -105,19 +106,19 @@ export const tudorMerchantsHouse: BuildingDef = {
       const od = 0.9;
       b.box(2.6, 0.18, od, oak, { at: [x, oy - 0.18, zf + od / 2] });
       b.box(2.6, oh, od, oak, { at: [x, oy, zf + od / 2] });
-      b.window(2.4, oh - 0.16, { at: [x, oy + 0.08, zf + od], facing: '+z', frame: oak, bars: [6, 2], border: 0.06 });
-      b.sym((s) => b.window(0.7, oh - 0.16, { at: [x + s * 1.3, oy + 0.08, zf + od / 2], facing: s > 0 ? '+x' : '-x', frame: oak, bars: [1, 2], border: 0.05 }));
+      flatWindow(b, 2.4, oh - 0.16, { at: [x, oy + 0.08, zf + od], facing: '+z', frame: oak, bars: [6, 2], border: 0.06 });
+      b.sym((s) => flatWindow(b, 0.7, oh - 0.16, { at: [x + s * 1.3, oy + 0.08, zf + od / 2], facing: s > 0 ? '+x' : '-x', frame: oak, bars: [1, 2], border: 0.05 }));
       b.sym((s) => beam(b, [x + s * 1.1, oy - 0.85, zf + 0.02], [x + s * 1.1, oy - 0.18, zf + od - 0.1], 0.14, oak));
       b.shed(2.8, od - jet + 0.15, 0.35, tile, { at: [x, oy + oh, zf + jet + (od - jet) / 2 + 0.05], high: '-z' });
     }
     // ---- second floor: long bands of leaded lights
-    for (const x of [-5, 0, 5]) b.window(3.4, 1.1, { at: [x, ys[2] + 0.7, zfs[2]], facing: '+z', frame: oak, bars: [8, 1], border: 0.08 });
+    for (const x of [-5, 0, 5]) flatWindow(b, 3.4, 1.1, { at: [x, ys[2] + 0.7, zfs[2]], facing: '+z', frame: oak, bars: [8, 1], border: 0.08 });
 
     // ---- back and side windows
     // (the old hall abuts the back of the left and middle bays, so only the top storey of the left bay has a window there)
-    b.window(1.8, 1.1, { at: [-5, ys[2] + 0.9, zb], facing: '-z', frame: oak, bars: [4, 1] });
-    for (const i of [1, 2]) b.window(1.8, 1.1, { at: [5, ys[i] + 0.9, zb], facing: '-z', frame: oak, bars: [4, 1] });
-    b.window(1.6, 1.1, { at: [W / 2, ys[1] + 0.9, 8.6], facing: '+x', frame: oak, bars: [4, 1] });
+    flatWindow(b, 1.8, 1.1, { at: [-5, ys[2] + 0.9, zb], facing: '-z', frame: oak, bars: [4, 1] });
+    for (const i of [1, 2]) flatWindow(b, 1.8, 1.1, { at: [5, ys[i] + 0.9, zb], facing: '-z', frame: oak, bars: [4, 1] });
+    flatWindow(b, 1.6, 1.1, { at: [W / 2, ys[1] + 0.9, 8.6], facing: '+x', frame: oak, bars: [4, 1] });
 
     // ---- brick chimney stack on the side wall, with clustered shafts
     const cz = 7.7;
@@ -136,10 +137,10 @@ export const tudorMerchantsHouse: BuildingDef = {
     openHall(b, hallStone, tint(hallStone, 0.07), hallInfill, hallOak, hallTile);
     const { hx, hw, hH, hrh } = HALL;
     for (const z of [-0.5, -4.0]) {
-      b.window(1.8, 1.0, { at: [hx + hw / 2, 1.0, z], facing: '+x', frame: hallOak, bars: [4, 1], border: 0.08 });
-      b.window(1.8, 1.0, { at: [hx + hw / 2, 2.9, z], facing: '+x', frame: hallOak, bars: [4, 1], border: 0.08 });
+      flatWindow(b, 1.8, 1.0, { at: [hx + hw / 2, 1.0, z], facing: '+x', frame: hallOak, bars: [4, 1], border: 0.08 });
+      flatWindow(b, 1.8, 1.0, { at: [hx + hw / 2, 2.9, z], facing: '+x', frame: hallOak, bars: [4, 1], border: 0.08 });
     }
-    b.window(1.4, 1.0, { at: [hx - hw / 2, 2.9, -2.2], facing: '-x', frame: hallOak, bars: [3, 1], border: 0.08 });
+    flatWindow(b, 1.4, 1.0, { at: [hx - hw / 2, 2.9, -2.2], facing: '-x', frame: hallOak, bars: [3, 1], border: 0.08 });
     // the inserted stack rises through the ridge where the louvre was
     const lz = -1.5;
     b.box(1.3, 2.6, 1.0, brick, { at: [hx, hH + hrh - 1.2, lz] });

@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BANK, WATER, riverWall } from './shared';
 
 export const timberWorkspace: BuildingDef = {
@@ -55,9 +56,9 @@ export const timberWorkspace: BuildingDef = {
       b.box(0.05, u - 0.2, 0.04, tint(larch, -0.08), { at: [x, g + 0.5, back - 0.02], jitter: false });
     }
     // studio windows: tall and narrow to the lane, wide toward the river with timber fins
-    for (const x of spread(8, -W / 2, W / 2)) b.window(1.2, 2.4, { at: [x, g + 0.9, front], facing: '+z', frame: P.cladGrey, glass: P.glassDark, border: 0.08 });
+    for (const x of spread(8, -W / 2, W / 2)) flatWindow(b, 1.2, 2.4, { at: [x, g + 0.9, front], facing: '+z', frame: P.cladGrey, glass: P.glassDark, border: 0.08 });
     for (const x of spread(5, -W / 2, W / 2)) {
-      b.window(4.4, 2.6, { at: [x, g + 0.8, back], facing: '-z', frame: P.cladGrey, glass: P.glassDark, border: 0.08, mat: 'glass' });
+      flatWindow(b, 4.4, 2.6, { at: [x, g + 0.8, back], facing: '-z', frame: P.cladGrey, glass: P.glassDark, border: 0.08, mat: 'glass' });
       for (const dx of [-1.5, -0.5, 0.5, 1.5]) b.box(0.08, 2.8, 0.5, glulam, { at: [x + dx, g + 0.7, back - 0.25] });
     }
     // ---- saw-tooth roof: four teeth, glazing to the north (+Z), solar panels on the south slopes

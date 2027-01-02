@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BANK, WATER } from './shared';
 import { MILL, spinningMill } from './07-arkwright-mill';
 
@@ -54,10 +55,10 @@ export const victorianMill: BuildingDef = {
     b.box(ew + 0.14, 0.6, ed + 0.14, dress, { at: [ex, 0, ez] });
     b.gable(ew, ed, 2.0, P.slate, { at: [ex, eh, ez], ridge: 'z', overhang: 0.3, wall: brick });
     b.extrude([[-ew / 2 - 0.3, 0], [0, 2.3], [ew / 2 + 0.3, 0], [ew / 2, 0], [0, 2.0], [-ew / 2, 0]], 0.3, dress, { at: [ex, eh, ez + ed / 2] });
-    b.window(1.8, 7.2, { at: [ex, 2.6, ez + ed / 2], facing: '+z', shape: 'round', frame: dress, glass, bars: [3, 4] });
-    b.window(1.0, 1.0, { at: [ex, eh + 0.4, ez + ed / 2], facing: '+z', shape: 'circle', frame: dress, glass });
-    for (const z of [-2.8, 0, 2.8]) b.window(1.4, 6.0, { at: [ex + ew / 2, 3.2, ez + z], facing: '+x', shape: 'round', frame: dress, glass, bars: [2, 3] });
-    b.window(1.8, 6.0, { at: [ex, 3.2, ez - ed / 2], facing: '-z', shape: 'round', frame: dress, glass, bars: [3, 3] });
+    flatWindow(b, 1.8, 7.2, { at: [ex, 2.6, ez + ed / 2], facing: '+z', shape: 'round', frame: dress, glass, bars: [3, 4] });
+    flatWindow(b, 1.0, 1.0, { at: [ex, eh + 0.4, ez + ed / 2], facing: '+z', shape: 'circle', frame: dress, glass });
+    for (const z of [-2.8, 0, 2.8]) flatWindow(b, 1.4, 6.0, { at: [ex + ew / 2, 3.2, ez + z], facing: '+x', shape: 'round', frame: dress, glass, bars: [2, 3] });
+    flatWindow(b, 1.8, 6.0, { at: [ex, 3.2, ez - ed / 2], facing: '-z', shape: 'round', frame: dress, glass, bars: [3, 3] });
     // the old tail race, now just an outfall for the engine's condenser water
     b.panel(3.0, 1.0, P.timberBlack, { at: [ex - 0.1, WATER - 0.1, BANK - 0.2], facing: '-z', shape: 'segmental' });
 
@@ -101,7 +102,7 @@ export const victorianMill: BuildingDef = {
         b.extrude([[0, 0], [p - 0.15, 2.4], [p, 2.4], [p, 0]], 0.3, brick, { at: [sx + s * (sw / 2 - 0.15), sh, sz - sd / 2 + i * p], rotY: -Math.PI / 2 });
       }
     });
-    for (const x of spread(5, -sw / 2 + 1, sw / 2 - 1)) b.window(1.3, 2.2, { at: [sx + x, 1.0, sz + sd / 2], facing: '+z', shape: 'segmental', frame: P.white, glass });
+    for (const x of spread(5, -sw / 2 + 1, sw / 2 - 1)) flatWindow(b, 1.3, 2.2, { at: [sx + x, 1.0, sz + sd / 2], facing: '+z', shape: 'segmental', frame: P.white, glass });
     b.panel(2.8, 3.2, P.doorGreen, { at: [sx + sw / 2, 0, sz], facing: '+x', shape: 'segmental' });
 
     // ---- the wharf: iron crane, a coal barge and a coal heap

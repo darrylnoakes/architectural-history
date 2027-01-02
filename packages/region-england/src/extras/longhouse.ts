@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../detail';
 import { cow, hipGablet, hurdle } from '../lineages/home/shared';
 
 export const longhouse: BuildingDef = {
@@ -62,8 +63,8 @@ export const longhouse: BuildingDef = {
       b.panel(1.0, 1.6, P.oakDark, { at: [xp, 0.05, z0 + s * D / 2], facing: s > 0 ? '+z' : '-z' });
     }
     // small shuttered openings to the living end
-    for (const x of [-4.0, -2.2]) b.window(0.5, 0.45, { at: [x, 1.0, zf], facing: '+z', frame: P.oak, bars: [2, 1] });
-    b.window(0.5, 0.45, { at: [-3.2, 1.0, zb], facing: '-z', frame: P.oak, bars: [2, 1] });
+    for (const x of [-4.0, -2.2]) flatWindow(b, 0.5, 0.45, { at: [x, 1.0, zf], facing: '+z', frame: P.oak, bars: [2, 1] });
+    flatWindow(b, 0.5, 0.45, { at: [-3.2, 1.0, zb], facing: '-z', frame: P.oak, bars: [2, 1] });
 
     // byre end: a drain outlet and the muck heap
     b.panel(0.35, 0.25, P.timberBlack, { at: [L / 2, 0.02, z0], facing: '+x' });

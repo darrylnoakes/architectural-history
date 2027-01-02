@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BAILEY_RIGHT, MOTTE, arch, curtainPieces, lineColliders, motte, motteY, quad, soup, wallBody } from './shared';
 import { CURTAIN_1130 } from './05-stone-keep';
 import { FLANK, RUIN_CORNER, TOWER_STUMP, flankAt, roundTowerStump } from './06-edwardian-castle';
@@ -93,7 +94,7 @@ export const elizabethanManor: BuildingDef = {
     const diaper = P.brickBlue;
     const roof = P.tileBrown;
     const win = (w: number, h: number, at: [number, number, number], facing: '+z' | '-z' | '+x' | '-x', cols: number, rows: number) =>
-      b.window(w, h, { at, facing, frame: stone, bars: [cols, rows], border: 0.14, glass: mix(P.windowDark, P.glass, 0.15) });
+      flatWindow(b, w, h, { at, facing, frame: stone, bars: [cols, rows], border: 0.14, glass: mix(P.windowDark, P.glass, 0.15) });
 
     // ------------------------------------------------------- garden mount (the old motte) and the ruin
     motte(b, { color: tint(P.grass, 0.02) });
@@ -187,7 +188,7 @@ export const elizabethanManor: BuildingDef = {
           b.group({ at: [wx, 0, fz - 0.6] }, () => {
             for (const a of [1, -1]) {
               const ang = a * Math.PI / 3;
-              b.window(1.0, 2.8, { at: [Math.sin(ang) * 1.74, y + 0.4, Math.cos(ang) * 1.74], facing: ang, frame: stone, bars: [1, 2], border: 0.12 });
+              flatWindow(b, 1.0, 2.8, { at: [Math.sin(ang) * 1.74, y + 0.4, Math.cos(ang) * 1.74], facing: ang, frame: stone, bars: [1, 2], border: 0.12 });
             }
           });
         }

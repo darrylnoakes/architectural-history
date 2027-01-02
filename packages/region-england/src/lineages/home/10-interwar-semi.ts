@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { beam, paling, gardenWalls } from './shared';
 import { prism } from './shared-prism';
 
@@ -73,8 +74,8 @@ export const interwarSemi: BuildingDef = {
     b.box(pw, H - g1, D, dash, { at: [px, g1, zc] });
     b.box(pw + 0.06, 0.12, D + 0.06, tint(brick, -0.05), { at: [px, g1 - 0.06, zc] });
     b.hip(pw, D, 3.4, tile, { at: [px, H, zc], overhang: 0.35 });
-    b.chimney(0.9, 2.2, 0.7, brick, { at: [px, H + 1.6, zc - 0.4], pots: 2 });
-    b.sym((s) => b.chimney(0.6, 2.4, 0.5, brick, { at: [px + s * 3.0, H + 0.8, zb + 0.3], pots: 1 }));
+    stack(b, 0.9, 2.2, 0.7, brick, { at: [px, H + 1.6, zc - 0.4], pots: 2 });
+    b.sym((s) => stack(b, 0.6, 2.4, 0.5, brick, { at: [px + s * 3.0, H + 0.8, zb + 0.3], pots: 1 }));
 
     for (const side of [-1, 1] as const) {
       const cx = px + side * (hw / 2);
@@ -88,7 +89,7 @@ export const interwarSemi: BuildingDef = {
       const plan = bowPlan(r, half, 6);
       const proj = r * (1 - Math.cos(half));
       prism(b, plan, 0.7, brick, [bx, 0, zf]);
-      prism(b, plan, g1 + 0.4 - 0.7, frame, [bx, 0.7, zf]);
+      prism(b, plan, g1 - 0.35 - 0.7, frame, [bx, 0.7, zf]);
       prism(b, plan, 0.55, tint(P.tileBrown, -0.05), [bx, g1 - 0.35, zf]); // tile-hung band between the floors
       prism(b, plan, H - g1 - 0.2, frame, [bx, g1 + 0.2, zf]);
       // glazing on each facet
@@ -96,8 +97,8 @@ export const interwarSemi: BuildingDef = {
         const a = -half + (2 * half * (i + 0.5)) / 6;
         const x = bx + Math.sin(a) * r * Math.cos(half / 6);
         const z = zf + Math.cos(a) * r * Math.cos(half / 6) - r * Math.cos(half) + 0.005;
-        b.window(0.5, 1.45, { at: [x, 0.85, z], facing: a, frame, glass: P.glassDark, bars: [1, 3], border: 0.05 });
-        b.window(0.5, 1.4, { at: [x, g1 + 0.45, z], facing: a, frame, glass: P.glassDark, bars: [1, 3], border: 0.05 });
+        flatWindow(b, 0.5, 1.45, { at: [x, 0.85, z], facing: a, frame, glass: P.glassDark, bars: [1, 3], border: 0.05 });
+        flatWindow(b, 0.5, 1.4, { at: [x, g1 + 0.45, z], facing: a, frame, glass: P.glassDark, bars: [1, 3], border: 0.05 });
       }
       b.box(2 * r * Math.sin(half) + 0.1, 0.12, proj + 0.12, frame, { at: [bx, H - 0.1, zf + proj / 2] });
 
@@ -121,10 +122,10 @@ export const interwarSemi: BuildingDef = {
       b.panel(1.65, 2.75, tint(brick, 0.06), { at: [dx, 0, zf - 0.03], facing: '+z', shape: 'round', depth: 0.03 });
       const door = isOurs ? ours : b.pick([P.doorGreen, P.cream, P.doorBlack]);
       b.panel(0.85, 2.0, door, { at: [dx, 0.05, zf + 0.04], facing: '+z' });
-      b.window(0.5, 0.4, { at: [dx, 1.4, zf + 0.06], facing: '+z', frame: P.white, glass: P.doorYellow, shape: 'round' });
+      flatWindow(b, 0.5, 0.4, { at: [dx, 1.4, zf + 0.06], facing: '+z', frame: P.white, glass: P.doorYellow, shape: 'round' });
       b.stairs(1.3, 0.15, 0.4, 1, P.concrete, { at: [dx, 0, zf + 0.2] });
       // small landing window over the porch
-      b.window(0.6, 0.9, { at: [dx, g1 + 0.6, zf + 0.01], facing: '+z', frame, bars: [1, 2], glass: P.glassDark });
+      flatWindow(b, 0.6, 0.9, { at: [dx, g1 + 0.6, zf + 0.01], facing: '+z', frame, bars: [1, 2], glass: P.glassDark });
 
       // front garden: low wall, path, hedge, a sunrise gate
       const gzf = 8.6;
@@ -138,8 +139,8 @@ export const interwarSemi: BuildingDef = {
       }
       // back: casements, back door
       for (const x of [cx - side * 0.6, cx + side * 1.5]) {
-        b.window(1.4, 1.2, { at: [x, 0.9, zb], facing: '-z', frame, glass: P.glassDark, bars: [3, 2] });
-        b.window(1.2, 1.1, { at: [x, g1 + 0.6, zb], facing: '-z', frame, glass: P.glassDark, bars: [3, 2] });
+        flatWindow(b, 1.4, 1.2, { at: [x, 0.9, zb], facing: '-z', frame, glass: P.glassDark, bars: [3, 2] });
+        flatWindow(b, 1.2, 1.1, { at: [x, g1 + 0.6, zb], facing: '-z', frame, glass: P.glassDark, bars: [3, 2] });
       }
       b.panel(0.85, 2.0, P.doorGreen, { at: [px + side * 0.6, 0, zb], facing: '-z' });
       // garden fence between the two halves
@@ -160,7 +161,7 @@ export const interwarSemi: BuildingDef = {
     b.box(2.9, 0.2, gD + 0.2, P.concreteWhite, { at: [gx, 2.5, gzz] });
     b.panel(2.3, 2.1, P.cream, { at: [gx, 0, gzz + gD / 2], facing: '+z' });
     b.panel(0.04, 2.1, P.doorGreen, { at: [gx, 0, gzz + gD / 2 + 0.04], facing: '+z' });
-    b.sym((s) => b.window(0.9, 0.45, { at: [gx + s * 0.57, 1.45, gzz + gD / 2 + 0.03], facing: '+z', frame: P.doorGreen, glass: P.glassDark, bars: [3, 1] }));
+    b.sym((s) => flatWindow(b, 0.9, 0.45, { at: [gx + s * 0.57, 1.45, gzz + gD / 2 + 0.03], facing: '+z', frame: P.doorGreen, glass: P.glassDark, bars: [3, 1] }));
     b.box(2.6, 0.04, 8.8 - (gzz + gD / 2), P.concrete, { at: [gx, 0, (8.8 + gzz + gD / 2) / 2], jitter: false });
   },
 };

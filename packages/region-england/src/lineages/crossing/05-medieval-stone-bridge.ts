@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BANK, BED, END, hump, band, bar, elevation, archCurve, archRing, cutwaterPier, type Opening } from './shared';
 
 export const medievalStoneBridge: BuildingDef = {
@@ -98,11 +99,11 @@ export const medievalStoneBridge: BuildingDef = {
     b.sym((t) => {
       b.box(0.4, wallH * 0.75, 0.35, ashlar, { at: [x0 + L - 0.2, floor, cz + t * (cw / 2 + 0.17)] });
       b.box(0.4, wallH * 0.75, 0.35, ashlar, { at: [x0 + 1.9, floor, cz + t * (cw / 2 + 0.17)] });
-      b.window(0.7, 1.9, { at: [x0 + 1.0, floor + 1.0, cz + t * (cw / 2)], facing: t > 0 ? '+z' : '-z', shape: 'pointed', frame: ashlar });
-      b.window(0.7, 1.9, { at: [x0 + 3.2, floor + 1.0, cz + t * (cw / 2)], facing: t > 0 ? '+z' : '-z', shape: 'pointed', frame: ashlar });
+      flatWindow(b, 0.7, 1.9, { at: [x0 + 1.0, floor + 1.0, cz + t * (cw / 2)], facing: t > 0 ? '+z' : '-z', shape: 'pointed', frame: ashlar });
+      flatWindow(b, 0.7, 1.9, { at: [x0 + 3.2, floor + 1.0, cz + t * (cw / 2)], facing: t > 0 ? '+z' : '-z', shape: 'pointed', frame: ashlar });
     });
     // east window with Y-tracery, and a gable cross
-    b.window(1.3, 2.5, { at: [x0 + L, floor + 0.9, cz], facing: '+x', shape: 'pointed', frame: ashlar, bars: [2, 1] });
+    flatWindow(b, 1.3, 2.5, { at: [x0 + L, floor + 0.9, cz], facing: '+x', shape: 'pointed', frame: ashlar, bars: [2, 1] });
     b.box(0.12, 0.6, 0.12, ashlar, { at: [x0 + L, floor + wallH + 1.85, cz] });
     b.box(0.12, 0.12, 0.45, ashlar, { at: [x0 + L, floor + wallH + 2.2, cz] });
     // west front on the roadway: pointed doorway and a bellcote

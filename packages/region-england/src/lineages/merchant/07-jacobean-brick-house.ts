@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { dutchGable, gardenWalls } from './shared';
 
 /** A shaped gable wall facing +Z (or -Z with flip) with a stone coping rim and a ball finial. */
@@ -77,7 +78,7 @@ export const jacobeanBrickHouse: BuildingDef = {
     // ---- windows: stone mullion-and-transom crosses with leaded lights
     const mt = (x: number, y: number, z: number, w: number, h: number, facing: '+z' | '-z' | '+x' | '-x') => {
       const cols = Math.max(2, Math.round(w / 0.6));
-      b.window(w, h, { at: [x, y, z], facing, frame: stone, glass, bars: [cols, 2], border: 0.12 });
+      flatWindow(b, w, h, { at: [x, y, z], facing, frame: stone, glass, bars: [cols, 2], border: 0.12 });
       b.panel(w + 0.3, 0.16, stone, { at: [x, y + h, z], facing, depth: 0.12 }); // hood mould
     };
     b.sym((s) => {

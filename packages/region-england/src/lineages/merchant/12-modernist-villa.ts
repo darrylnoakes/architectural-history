@@ -1,4 +1,5 @@
 import { P, linspace, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 /** Tubular steel railing along a straight run at height y: posts and three thin rails. */
 function railing(b: Builder, x0: number, z0: number, x1: number, z1: number, y: number, color: number) {
@@ -53,7 +54,7 @@ export const modernistVilla: BuildingDef = {
 
     // ribbon windows: first floor runs to the left corner and wraps round it
     const ribbon = (x: number, y: number, z: number, w: number, h: number, facing: '+z' | '-z' | '+x' | '-x') =>
-      b.window(w, h, { at: [x, y, z], facing, frame, bars: [Math.round(w / 0.9), 2], border: 0.06 });
+      flatWindow(b, w, h, { at: [x, y, z], facing, frame, bars: [Math.round(w / 0.9), 2], border: 0.06 });
     ribbon(-1.8, g + 0.85, zf, 12.4, 1.35, '+z'); // reaches the corner, where the side band meets it
     ribbon(x0, g + 0.85, zf - 1.6, 3.2, 1.35, '-x');
     ribbon(1.6, 0.8, zf, 6.0, 1.5, '+z');
@@ -69,7 +70,7 @@ export const modernistVilla: BuildingDef = {
     b.cyl(sr, H + 2.8, white, { at: [sx, 0, sz], segs: 20 });
     b.cyl(sr + 0.06, 0.12, tint(white, -0.08), { at: [sx, H + 2.8, sz], segs: 20 });
     for (const a of linspace(7, -1.15, 1.15)) {
-      b.window(0.62, H + 0.4, { at: [sx + Math.sin(a) * sr, 0.6, sz + Math.cos(a) * sr], facing: a, frame, bars: [1, 9], border: 0.04 });
+      flatWindow(b, 0.62, H + 0.4, { at: [sx + Math.sin(a) * sr, 0.6, sz + Math.cos(a) * sr], facing: a, frame, bars: [1, 9], border: 0.04 });
     }
     // the stair tower opens on to the roof
     b.panel(0.9, 2.0, frame, { at: [sx + 1.85, H + 0.45, sz - 0.4], facing: 1.78 });
@@ -99,11 +100,11 @@ export const modernistVilla: BuildingDef = {
     ribbon((wx0 + wx1) / 2, 0.9, wz1, 3.4, 1.3, '+z');
     ribbon(wx1, 0.9, (wz0 + wz1) / 2, 4.6, 1.3, '+x');
     // glazed door from the bedroom on to the deck
-    b.window(1.0, 2.2, { at: [x1, g + 0.4, 6.8], facing: '+x', frame, bars: [1, 3], border: 0.05 });
+    flatWindow(b, 1.0, 2.2, { at: [x1, g + 0.4, 6.8], facing: '+x', frame, bars: [1, 3], border: 0.05 });
     // cantilevered balcony off the back bedroom
     b.box(3.6, 0.16, 1.4, white, { at: [-5.2, g + 0.2, zb - 0.7] });
     railing(b, -7.0, zb - 1.35, -3.4, zb - 1.35, g + 0.36, rail);
-    b.window(1.0, 2.2, { at: [-5.2, g + 0.4, zb], facing: '-z', frame, bars: [1, 3], border: 0.05 });
+    flatWindow(b, 1.0, 2.2, { at: [-5.2, g + 0.4, zb], facing: '-z', frame, bars: [1, 3], border: 0.05 });
 
     // ---- garden: lawn, paved terrace and a swimming pool
     b.box(18, 0.04, 11, P.grass, { at: [0, 0, -5.5] });

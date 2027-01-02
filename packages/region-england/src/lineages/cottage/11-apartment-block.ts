@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 const W = 24;
 const D = 11.2;
@@ -43,13 +44,13 @@ export const apartmentBlock: BuildingDef = {
 
     // ground floor: dark frame, shopfront, flats entrance
     b.box(W, GF, D, P.cladGrey, { at: [0, 0, zc] });
-    b.window(bw * 3.6, 3.1, { at: [-bw * 1.1, 0.2, ZF], facing: '+z', frame, glass: P.glass, mat: 'glass', bars: [5, 1], border: 0.1 });
+    flatWindow(b, bw * 3.6, 3.1, { at: [-bw * 1.1, 0.2, ZF], facing: '+z', frame, glass: P.glass, mat: 'glass', bars: [5, 1], border: 0.1 });
     b.box(bw * 3.6, 0.6, 0.15, tint(metal, -0.1), { at: [-bw * 1.1, 3.4, ZF + 0.05] });
     b.panel(bw * 1.6, 0.3, P.cladWhite, { at: [-bw * 1.1, 3.55, ZF + 0.12], facing: '+z' });
-    b.window(1.6, 2.8, { at: [bw * 1.8, 0.1, ZF], facing: '+z', frame, glass: P.glassDark, mat: 'glass', border: 0.08 });
+    flatWindow(b, 1.6, 2.8, { at: [bw * 1.8, 0.1, ZF], facing: '+z', frame, glass: P.glassDark, mat: 'glass', border: 0.08 });
     b.box(2.4, 0.2, 0.9, frame, { at: [bw * 1.8, 3.0, ZF + 0.45] });
     b.panel(bw * 1.3, 2.6, P.cladGrey, { at: [bw * 2.65, 0.1, ZF], facing: '+z' });
-    for (let k = 0; k < 4; k++) b.window(1.6, 2.4, { at: [-9 + k * 6, 0.6, zb], facing: '-z', frame, glass: P.glassDark, border: 0.08 });
+    for (let k = 0; k < 4; k++) flatWindow(b, 1.6, 2.4, { at: [-9 + k * 6, 0.6, zb], facing: '-z', frame, glass: P.glassDark, border: 0.08 });
 
     // brick floors: a body set back by the balcony depth, then the front plane built bay by bay
     b.box(W, FH * UP, D - INSET, brick, { at: [0, GF, zc - INSET / 2] });
@@ -62,16 +63,16 @@ export const apartmentBlock: BuildingDef = {
           b.box(bw - 0.4, 0.12, INSET, P.concreteWhite, { at: [x, y, ZF - INSET / 2] });
           b.box(bw - 0.4, 1.05, 0.04, P.glass, { at: [x, y + 0.12, ZF - 0.12], mat: 'glass' });
           b.box(bw - 0.4, 0.06, 0.08, frame, { at: [x, y + 1.15, ZF - 0.12] });
-          b.window(1.0, 2.3, { at: [x - 0.75, y + 0.12, ZF - INSET], facing: '+z', frame, glass: P.glassDark, mat: 'glass', border: 0.06 });
-          b.window(1.2, 2.3, { at: [x + 0.6, y + 0.12, ZF - INSET], facing: '+z', frame, glass: P.glassDark, mat: 'glass', border: 0.06 });
+          flatWindow(b, 1.0, 2.3, { at: [x - 0.75, y + 0.12, ZF - INSET], facing: '+z', frame, glass: P.glassDark, mat: 'glass', border: 0.06 });
+          flatWindow(b, 1.2, 2.3, { at: [x + 0.6, y + 0.12, ZF - INSET], facing: '+z', frame, glass: P.glassDark, mat: 'glass', border: 0.06 });
           b.box(bw - 0.4, 0.04, INSET, P.concreteWhite, { at: [x, y + FH - 0.04, ZF - INSET / 2] });
         } else {
           b.box(bw - 0.4, FH, INSET, brick, { at: [x, y, ZF - INSET / 2] });
-          b.window(1.3, 2.15, { at: [x, y + 0.5, ZF], facing: '+z', frame, glass: P.glassDark, mat: 'glass', bars: [1, 2], border: 0.07 });
+          flatWindow(b, 1.3, 2.15, { at: [x, y + 0.5, ZF], facing: '+z', frame, glass: P.glassDark, mat: 'glass', bars: [1, 2], border: 0.07 });
           b.box(1.5, 0.08, 0.12, P.concreteWhite, { at: [x, y + 0.42, ZF + 0.02] });
         }
         // back: plain windows, projecting steel balconies on alternate bays
-        b.window(1.3, 2.15, { at: [x - 0.6, y + 0.5, zb], facing: '-z', frame, glass: P.glassDark, mat: 'glass', border: 0.07 });
+        flatWindow(b, 1.3, 2.15, { at: [x - 0.6, y + 0.5, zb], facing: '-z', frame, glass: P.glassDark, mat: 'glass', border: 0.07 });
         if ((k + f) % 2 === 0) {
           b.box(bw - 0.9, 0.14, 1.3, P.steel, { at: [x + 0.4, y, zb - 0.65] });
           b.box(bw - 0.9, 1.05, 0.05, P.steel, { at: [x + 0.4, y + 0.14, zb - 1.28] });
@@ -87,7 +88,7 @@ export const apartmentBlock: BuildingDef = {
     }
     // side windows
     for (const s of [-1, 1]) {
-      for (let f = 0; f < UP; f++) b.window(1.2, 2.1, { at: [(s * W) / 2, GF + f * FH + 0.5, zc - 1.5], facing: s > 0 ? '+x' : '-x', frame, glass: P.glassDark, mat: 'glass', border: 0.07 });
+      for (let f = 0; f < UP; f++) flatWindow(b, 1.2, 2.1, { at: [(s * W) / 2, GF + f * FH + 0.5, zc - 1.5], facing: s > 0 ? '+x' : '-x', frame, glass: P.glassDark, mat: 'glass', border: 0.07 });
     }
     // parapet coping
     b.box(W + 0.1, 0.25, D + 0.1, P.concreteWhite, { at: [0, top, zc] });
@@ -98,7 +99,7 @@ export const apartmentBlock: BuildingDef = {
     const tz = zb + 0.25 + td / 2;
     b.box(tw, FH, td, metal, { at: [0, top + 0.25, tz] });
     for (let x = -tw / 2 + 0.4; x < tw / 2; x += 0.6) b.box(0.05, FH, 0.05, tint(metal, 0.06), { at: [x, top + 0.25, tz + td / 2 + 0.02] });
-    for (let k = 0; k < 4; k++) b.window(3.2, 2.4, { at: [-8.5 + k * 5.7, top + 0.35, tz + td / 2 + 0.03], facing: '+z', frame, glass: P.glass, mat: 'glass', bars: [3, 1], border: 0.06 });
+    for (let k = 0; k < 4; k++) flatWindow(b, 3.2, 2.4, { at: [-8.5 + k * 5.7, top + 0.35, tz + td / 2 + 0.03], facing: '+z', frame, glass: P.glass, mat: 'glass', bars: [3, 1], border: 0.06 });
     b.box(tw + 0.6, 0.25, td + 0.6, tint(metal, -0.06), { at: [0, top + 0.25 + FH, tz] });
     // terrace: decking, glass balustrade, planters with shrubs
     b.box(W - 0.4, 0.08, SETBACK + 0.2, P.larch, { at: [0, top + 0.25, ZF - SETBACK / 2 - 0.1] });

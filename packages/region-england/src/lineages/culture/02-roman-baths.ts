@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef, type Vec3 } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { facet, thermalWindow, type Pt } from './shared';
 
 /** Plan of the bath house, shared with the ruin that follows it. */
@@ -125,12 +126,12 @@ export function bathFabric(b: Builder, stone: number, ruined: boolean) {
 
   // windows, where the wall round them still stands
   const fits = (standing: number, y: number, h: number) => standing + B >= y + h - 0.01;
-  if (fits(fFront, 2.6, 1.6)) b.sym((s) => b.window(0.9, 1.6, { at: [fx + s * 2.9, 2.6, front], facing: '+z', shape: 'round', frame: stone }));
-  if (fits(fBack, 2.6, 1.6)) b.window(0.9, 1.6, { at: [fx, 2.6, back], facing: '-z', shape: 'round', frame: stone });
+  if (fits(fFront, 2.6, 1.6)) b.sym((s) => flatWindow(b, 0.9, 1.6, { at: [fx + s * 2.9, 2.6, front], facing: '+z', shape: 'round', frame: stone }));
+  if (fits(fBack, 2.6, 1.6)) flatWindow(b, 0.9, 1.6, { at: [fx, 2.6, back], facing: '-z', shape: 'round', frame: stone });
   for (const [x, w, fr, bk] of [[tx, t1 - t0, tFront, tBack], [cx, c1 - c0, cFront, cBack]]) {
     for (const wx of spread(2, x - w / 2, x + w / 2)) {
-      if (fits(fr, 3.4, 1.5)) b.window(0.9, 1.5, { at: [wx, 3.4, front], facing: '+z', shape: 'round', frame: stone });
-      if (fits(bk, 3.4, 1.5)) b.window(0.9, 1.5, { at: [wx, 3.4, back], facing: '-z', shape: 'round', frame: stone });
+      if (fits(fr, 3.4, 1.5)) flatWindow(b, 0.9, 1.5, { at: [wx, 3.4, front], facing: '+z', shape: 'round', frame: stone });
+      if (fits(bk, 3.4, 1.5)) flatWindow(b, 0.9, 1.5, { at: [wx, 3.4, back], facing: '-z', shape: 'round', frame: stone });
     }
   }
   // flue vents along the hot-room eaves, on the back wall
@@ -153,7 +154,7 @@ export function bathFabric(b: Builder, stone: number, ruined: boolean) {
     b.group({ at: [c1 + ax, 0, zc + az], rotY: aa }, () => lacedBox(b, 1.45, 5.4, 0.7, stone, [0, 0, 0], cut, ruined));
     if (i >= 2 && i <= 4 && (!ruined || cut >= 4.2)) {
       const [wx, wz, wa] = facet(i, 14, BATHS.apseR + 0.36);
-      b.window(0.8, 1.6, { at: [c1 + wx, 2.6, zc + wz], facing: wa, shape: 'round', frame: stone });
+      flatWindow(b, 0.8, 1.6, { at: [c1 + wx, 2.6, zc + wz], facing: wa, shape: 'round', frame: stone });
     }
   });
 
@@ -214,7 +215,7 @@ export const romanBaths: BuildingDef = {
 
     // frigidarium: timber roof, tiled, gable to the yard
     b.gable(F.w + 0.1, D, 3.2, tile, { at: [F.x, F.h + 0.4, zc], ridge: 'z', overhang: 0.35, wall: plaster });
-    b.window(1.6, 0.9, { at: [F.x, F.h + 1.0, front + 0.02], facing: '+z', shape: 'round', frame: stone, bars: [2, 1] });
+    flatWindow(b, 1.6, 0.9, { at: [F.x, F.h + 1.0, front + 0.02], facing: '+z', shape: 'round', frame: stone, bars: [2, 1] });
     // cold plunge pool projecting from the end wall
     lacedBox(b, 1.8, 3.6, 4.5, stone, [BATHS.F[0] - 0.9, 0, zc]);
     b.shed(1.8, 4.5, 0.8, tile, { at: [BATHS.F[0] - 0.9, 3.6, zc], high: '+x' });

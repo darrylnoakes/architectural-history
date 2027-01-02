@@ -1,4 +1,5 @@
 import { P, mix, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { goods, marketPlace, oct, stocks, trestle } from './shared';
 
 const K = Math.PI / 4;
@@ -110,7 +111,7 @@ export const gothicButtercross: BuildingDef = {
     for (let k = 0; k < 8; k++) {
       const th = k * K;
       const ap = 1.05 * Math.cos(Math.PI / 8);
-      b.window(0.38, 1.0, { at: [Math.sin(th) * ap, yL + 0.5, Math.cos(th) * ap], facing: th, shape: 'pointed', frame: dark, glass: P.windowDark });
+      flatWindow(b, 0.38, 1.0, { at: [Math.sin(th) * ap, yL + 0.5, Math.cos(th) * ap], facing: th, shape: 'pointed', frame: dark, glass: P.windowDark });
     }
     oct(b, 1.15, 0.12, dark, [0, yL + 2.0, 0]);
     for (let k = 0; k < 8; k++) {

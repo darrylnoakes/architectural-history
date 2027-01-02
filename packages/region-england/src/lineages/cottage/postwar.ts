@@ -1,4 +1,5 @@
 import { P, tint, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 /** Concrete or timber posts with two or three strands of wire between them, from p0 to p1 on the ground. */
 export function postWire(
@@ -74,7 +75,7 @@ export function gardenShed(
     b.box(w, 1.9, d, wall);
     b.shed(w + 0.2, d + 0.2, 0.3, o.roof ?? P.asphalt, { at: [0, 1.9, 0], high: '+z' });
     b.panel(0.7, 1.7, o.door ?? tint(wall, -0.1), { at: [w * 0.22, 0, d / 2], facing: '+z' });
-    b.window(0.5, 0.4, { at: [-w * 0.25, 1.2, d / 2], facing: '+z', frame: tint(wall, 0.08), border: 0.05 });
+    flatWindow(b, 0.5, 0.4, { at: [-w * 0.25, 1.2, d / 2], facing: '+z', frame: tint(wall, 0.08), border: 0.05 });
   });
 }
 

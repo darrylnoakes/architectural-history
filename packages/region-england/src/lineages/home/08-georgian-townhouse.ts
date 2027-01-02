@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { paling, sash, gardenWalls } from './shared';
 
 export const georgianTownhouse: BuildingDef = {
@@ -77,13 +78,13 @@ export const georgianTownhouse: BuildingDef = {
     // dormers on the front slope
     for (const x of [-2.0, 2.0]) {
       b.box(1.0, 1.0, 0.9, P.white, { at: [x, top + 0.6, zf - 1.1] });
-      b.window(0.7, 0.75, { at: [x, top + 0.7, zf - 0.65], facing: '+z', bars: [2, 2] });
+      flatWindow(b, 0.7, 0.75, { at: [x, top + 0.7, zf - 0.65], facing: '+z', bars: [2, 2] });
       b.gable(1.1, 1.2, 0.45, tile, { at: [x, top + 1.6, zf - 1.15], ridge: 'z', overhang: 0.05 });
     }
     // end stacks
     b.sym((s) => {
       for (const z of [zc + 1.8, zc - 1.8]) {
-        b.chimney(0.9, 2.4, 0.6, brick, { at: [s * (W / 2 - 0.4), top + 0.3, z], pots: b.chance(0.5) ? 2 : 0 });
+        stack(b, 0.9, 2.4, 0.6, brick, { at: [s * (W / 2 - 0.4), top + 0.3, z], pots: b.chance(0.5) ? 2 : 0 });
       }
     });
 
@@ -102,7 +103,7 @@ export const georgianTownhouse: BuildingDef = {
       }
     }
     // basement lights in the plinth
-    for (const x of [-2.8, 2.8]) b.window(0.9, 0.4, { at: [x, 0.1, zf + 0.04], facing: '+z', bars: [3, 1] });
+    for (const x of [-2.8, 2.8]) flatWindow(b, 0.9, 0.4, { at: [x, 0.1, zf + 0.04], facing: '+z', bars: [3, 1] });
 
     // doorcase: pilasters, entablature and pediment, fanlight over a six-panel door
     const dz = zf;
@@ -111,7 +112,7 @@ export const georgianTownhouse: BuildingDef = {
     for (const y of [0.25, 1.0, 1.65]) {
       b.sym((s) => b.panel(0.36, y === 1.65 ? 0.45 : 0.6, tint(door, 0.06), { at: [s * 0.24, plinth + y, dz + 0.06], facing: '+z', depth: 0.02 }));
     }
-    b.window(1.05, 0.55, { at: [0, plinth + 2.32, dz - 0.02], facing: '+z', shape: 'circle', bars: [4, 1] });
+    flatWindow(b, 1.05, 0.55, { at: [0, plinth + 2.32, dz - 0.02], facing: '+z', shape: 'circle', bars: [4, 1] });
     b.panel(1.05, 0.55, brick, { at: [0, plinth + 2.32, dz - 0.03], facing: '+z', depth: 0.01 });
     b.sym((s) => {
       b.box(0.24, 2.95, 0.16, P.white, { at: [s * 0.78, plinth, dz + 0.08] });

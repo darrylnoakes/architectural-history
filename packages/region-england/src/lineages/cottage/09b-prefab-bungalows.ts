@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { gardenShed, postWire, washingLine } from './postwar';
 
 const W = 9.4; // bungalow width (X)
@@ -52,7 +53,7 @@ function arcon(b: Builder, sheet: number, roof: number, steel: number, door: num
   b.box(W, WH, D, sheet, { at: [0, SL, 0] });
   arconRoof(b, roof);
   const win = (w: number, h: number, at: [number, number, number], facing: '+z' | '-z' | '+x' | '-x', bars: [number, number]) =>
-    b.window(w, h, { at, facing, frame: steel, bars, border: 0.06 });
+    flatWindow(b, w, h, { at, facing, frame: steel, bars, border: 0.06 });
 
   // front: the door in the middle under a little flat hood, windows wrapping both corners
   const fw = 1.6;
@@ -65,7 +66,7 @@ function arcon(b: Builder, sheet: number, roof: number, steel: number, door: num
   });
   b.panel(1.1, 2.15, steel, { at: [0, SL, D / 2], facing: '+z', depth: 0.04 });
   b.panel(0.85, 2.0, door, { at: [0, SL, D / 2], facing: '+z', depth: 0.08 });
-  b.window(0.4, 0.5, { at: [0, SL + 1.2, D / 2 + 0.09], facing: '+z', frame: door, border: 0.05 });
+  flatWindow(b, 0.4, 0.5, { at: [0, SL + 1.2, D / 2 + 0.09], facing: '+z', frame: door, border: 0.05 });
   b.box(1.5, 0.08, 0.6, P.concreteWhite, { at: [0, SL + 2.25, D / 2 + 0.3] });
   b.box(1.3, 0.15, 0.5, P.concrete, { at: [0, 0, D / 2 + 0.45] });
   ribs(b, '+z', W, [[-W / 2, -W / 2 + fw + 0.1], [-0.6, 0.6], [W / 2 - fw - 0.1, W / 2]], rib);

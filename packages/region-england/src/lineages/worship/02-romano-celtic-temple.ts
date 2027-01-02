@@ -1,4 +1,5 @@
 import { P, mix, tint, linspace, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 /** Temple plan: square cella inside a square ambulatory, centred at z = TZ, door to the east (-Z). */
 export const TZ = 2;
@@ -167,7 +168,7 @@ export const romanoCelticTemple: BuildingDef = {
     for (const [f, x, z] of [['+z', 0, CELLA / 2], ['-z', 0, -CELLA / 2], ['+x', CELLA / 2, 0], ['-x', -CELLA / 2, 0]] as const) {
       for (const o of [-1.5, 1.5]) {
         const at: [number, number, number] = f === '+z' || f === '-z' ? [o, 8.4, TZ + z] : [x, 8.4, TZ + o];
-        b.window(0.8, 1.2, { at, facing: f, shape: 'round', frame: stone });
+        flatWindow(b, 0.8, 1.2, { at, facing: f, shape: 'round', frame: stone });
       }
     }
     // the great door faces east

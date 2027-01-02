@@ -1,4 +1,5 @@
 import { P, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { riverWall } from './shared';
 
 export const artDecoFactory: BuildingDef = {
@@ -62,8 +63,8 @@ export const artDecoFactory: BuildingDef = {
       for (let i = 0; i < piers.length - 1; i++) {
         const cx = (s * (piers[i] + piers[i + 1])) / 2;
         const w = piers[i + 1] - piers[i] - 0.65;
-        b.window(w, 2.6, { at: [cx, 1.2, front], facing: '+z', frame: win, glass, bars: [4, 3], border: 0.08 });
-        b.window(w, 2.6, { at: [cx, 4.7, front], facing: '+z', frame: win, glass, bars: [4, 3], border: 0.08 });
+        flatWindow(b, w, 2.6, { at: [cx, 1.2, front], facing: '+z', frame: win, glass, bars: [4, 3], border: 0.08 });
+        flatWindow(b, w, 2.6, { at: [cx, 4.7, front], facing: '+z', frame: win, glass, bars: [4, 3], border: 0.08 });
         b.panel(w, 0.6, green, { at: [cx, 3.95, front], facing: '+z', depth: 0.03 });
       }
       // end stair towers with glazing wrapped round the corner
@@ -77,8 +78,8 @@ export const artDecoFactory: BuildingDef = {
       for (let k = 0; k < 6; k++) b.cyl(0.66, 0.08, win, { at: [tx + s * 0.75, 1.4 + k * 1.3, front - 0.35], segs: 10 });
       // side windows
       for (const z of [-1.4, 1.4]) {
-        b.window(1.6, 2.4, { at: [s * 15.5 + s * 1.2, 1.2, fz + z], facing: s > 0 ? '+x' : '-x', frame: win, glass, bars: [2, 3] });
-        b.window(1.6, 2.4, { at: [s * 15.5 + s * 1.2, 4.7, fz + z], facing: s > 0 ? '+x' : '-x', frame: win, glass, bars: [2, 3] });
+        flatWindow(b, 1.6, 2.4, { at: [s * 15.5 + s * 1.2, 1.2, fz + z], facing: s > 0 ? '+x' : '-x', frame: win, glass, bars: [2, 3] });
+        flatWindow(b, 1.6, 2.4, { at: [s * 15.5 + s * 1.2, 4.7, fz + z], facing: s > 0 ? '+x' : '-x', frame: win, glass, bars: [2, 3] });
       }
     });
 
@@ -107,7 +108,7 @@ export const artDecoFactory: BuildingDef = {
       const a = -1.25 + (k * 2.5) / 8;
       b.group({ at: [0, 3.6, cf + 0.1], rot: [0, 0, a] }, () => b.box(0.08, 1.15, 0.04, red, { jitter: false }));
     }
-    b.window(3.6, 4.4, { at: [0, 5.7, cf], facing: '+z', frame: win, glass, bars: [5, 6] });
+    flatWindow(b, 3.6, 4.4, { at: [0, 5.7, cf], facing: '+z', frame: win, glass, bars: [5, 6] });
     b.stairs(8.6, 0.5, 1.5, 3, P.concreteWhite, { at: [0, 0, cf + 0.75] });
     b.box(4.2, 0.6, 0.2, P.cladBlue, { at: [0, 10.15, cf + 0.06], jitter: false });
 

@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BAR, FLAT, estateShell, fasciaBand } from './09-estate-pub';
 import { car, ground, pole } from './shared';
 
@@ -72,9 +73,9 @@ export const gastropub: BuildingDef = {
     for (const z of spread(18, f.z0, f.z1)) b.box(0.04, f.h - 3.6, 0.05, tint(larch, -0.12), { at: [f.x1 + 0.1, 3.6, z], jitter: false });
     for (const x of spread(12, f.x0, f.x1)) b.box(0.05, f.h - 3.6, 0.04, tint(larch, -0.12), { at: [x, 3.6, f.z1 + 0.1], jitter: false });
     fasciaBand(b, FLAT, f.h, 0.3, 0.1, zinc);
-    b.window(1.4, 1.6, { at: [fx, 4.1, f.z1 + 0.08], facing: '+z', frame, border: 0.06 });
-    b.window(1.4, 1.6, { at: [f.x1 + 0.08, 4.1, -6.4], facing: '+x', frame, border: 0.06 });
-    b.window(2.0, 1.0, { at: [fx, 4.3, f.z0 - 0.08], facing: '-z', frame, border: 0.06 });
+    flatWindow(b, 1.4, 1.6, { at: [fx, 4.1, f.z1 + 0.08], facing: '+z', frame, border: 0.06 });
+    flatWindow(b, 1.4, 1.6, { at: [f.x1 + 0.08, 4.1, -6.4], facing: '+x', frame, border: 0.06 });
+    flatWindow(b, 2.0, 1.0, { at: [fx, 4.3, f.z0 - 0.08], facing: '-z', frame, border: 0.06 });
     // solar panels on the flat roof
     for (const x of [-7.5, -4.5, -1.5]) {
       b.box(2.6, 0.06, 1.6, P.solar, { at: [x, BAR.h + 0.5, -6.0], rot: [-0.3, 0, 0], mat: 'glass' });

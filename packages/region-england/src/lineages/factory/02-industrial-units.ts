@@ -1,4 +1,5 @@
 import { P, car, lamp, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { bays, lettering, van } from './shared';
 
 /** The terrace: six units of one bay each, under one shallow roof. */
@@ -128,7 +129,7 @@ export const industrialUnits: BuildingDef = {
         b.box(3.4, 0.45, 0.45, P.steel, { at: [x - 1.0, 4.0, FRONT + 0.2] });
       }
       b.panel(1.0, 2.1, b.pick([P.doorBlue, P.doorRed, P.doorBlack, P.cladGrey]), { at: [x + 1.3, 0, FRONT], facing: '+z', depth: 0.08 });
-      b.window(0.9, 1.2, { at: [x + 2.35, 1.1, FRONT], facing: '+z', frame: P.cladGrey, glass: P.windowDark });
+      flatWindow(b, 0.9, 1.2, { at: [x + 2.35, 1.1, FRONT], facing: '+z', frame: P.cladGrey, glass: P.windowDark });
       // the unit number on a board over the door
       b.panel(0.7, 0.5, P.white, { at: [x + 1.3, 2.55, FRONT], facing: '+z', depth: 0.06 });
       b.panel(0.1, 0.32, P.black, { at: [x + 1.3, 2.64, FRONT], facing: '+z', depth: 0.08 });
@@ -147,7 +148,7 @@ export const industrialUnits: BuildingDef = {
     // back: a fire door and a small high window to each unit
     for (let i = 0; i < T.n; i++) {
       b.panel(0.9, 2.0, P.cladGrey, { at: [ux(i) + 1.6, 0, BACK], facing: '-z', depth: 0.08 });
-      b.window(1.2, 0.6, { at: [ux(i) - 1.0, 3.0, BACK], facing: '-z', frame: P.cladGrey, glass: P.windowDark });
+      flatWindow(b, 1.2, 0.6, { at: [ux(i) - 1.0, 3.0, BACK], facing: '-z', frame: P.cladGrey, glass: P.windowDark });
     }
 
     // ---- the forecourt: tarmac, an apron in front of the shutters, parking along the road

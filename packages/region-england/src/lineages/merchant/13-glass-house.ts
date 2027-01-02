@@ -1,4 +1,5 @@
 import { P, linspace, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 /** Vertical board cladding on a box face: alternate boards a shade darker. */
 function boards(b: Builder, w: number, h: number, x: number, y: number, z: number, facing: '+z' | '-z' | '+x' | '-x', color: number) {
@@ -114,9 +115,9 @@ export const glassHouse: BuildingDef = {
     b.box(ux1 - ux0 + 0.1, 0.12, uz1 - uz0 + 0.1, P.aluminium, { at: [uxc, uy - 0.1, uzc] });
     sedumRoof(b, ux1 - ux0 + 0.4, uz1 - uz0 + 0.4, uxc, uy + uH, uzc);
     // one big picture window to the street and a long one to the courtyard, in thin aluminium frames
-    b.window(4.2, 1.9, { at: [uxc - 1.4, uy + 0.55, uz1], facing: '+z', frame: P.aluminium, glass: P.glassDark, border: 0.06, mat: 'glass' });
-    b.window(6.0, 1.4, { at: [uxc, uy + 0.8, uz0], facing: '-z', frame: P.aluminium, glass: P.glassDark, border: 0.06, mat: 'glass' });
-    b.window(1.8, 1.4, { at: [ux0, uy + 0.8, uzc], facing: '-x', frame: P.aluminium, glass: P.glassDark, border: 0.06, mat: 'glass' });
+    flatWindow(b, 4.2, 1.9, { at: [uxc - 1.4, uy + 0.55, uz1], facing: '+z', frame: P.aluminium, glass: P.glassDark, border: 0.06, mat: 'glass' });
+    flatWindow(b, 6.0, 1.4, { at: [uxc, uy + 0.8, uz0], facing: '-z', frame: P.aluminium, glass: P.glassDark, border: 0.06, mat: 'glass' });
+    flatWindow(b, 1.8, 1.4, { at: [ux0, uy + 0.8, uzc], facing: '-x', frame: P.aluminium, glass: P.glassDark, border: 0.06, mat: 'glass' });
     // a slim steel stair rising beside the service wing
     b.box(0.08, uy, 0.08, P.steel, { at: [ux1 - 0.2, 0, uz1 - 0.2] });
 

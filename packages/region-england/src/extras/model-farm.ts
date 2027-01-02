@@ -1,4 +1,5 @@
 import { P, tint, mix, spread, type BuildingDef, type Builder, type Facing } from '@ah/kit';
+import { flatWindow } from '../detail';
 import { cow } from '../lineages/home/shared';
 import { BARN, HOUSE, TRACK, ROAD_Z, barn, barnDoors, cart, farmhouse, fieldGate, pond, quickset, roadHedge, roundRick } from './farm-shared';
 
@@ -16,7 +17,7 @@ function roundHead(w: number, h: number, n = 8): [number, number][] {
 
 /** A window with a flat gauged arch of contrasting brick over it. */
 function win(b: Builder, w: number, h: number, at: [number, number, number], facing: Facing, dress: number, panes: [number, number] = [2, 2]) {
-  b.window(w, h, { at, facing, frame: P.white, bars: panes, border: 0.08 });
+  flatWindow(b, w, h, { at, facing, frame: P.white, bars: panes, border: 0.08 });
   b.panel(w + 0.3, 0.26, dress, { at: [at[0], at[1] + h, at[2]], facing, depth: 0.03 });
 }
 
@@ -141,7 +142,7 @@ export const modelFarm: BuildingDef = {
     }
     for (const z of [-5, 0, 5]) win(b, 0.9, 1.1, [wrx + wrw / 2, 1.2, wrz + z], '+x', dress, [2, 2]);
     for (const z of [-6, 0, 6]) win(b, 0.9, 0.8, [wrx - wrw / 2, 1.8, wrz + z], '-x', dress, [2, 1]);
-    b.window(0.8, 0.8, { at: [wrx, wrh + 0.3, wrz + wrl / 2], facing: '+z', shape: 'circle', frame: dress, bars: [2, 2] });
+    flatWindow(b, 0.8, 0.8, { at: [wrx, wrh + 0.3, wrz + wrl / 2], facing: '+z', shape: 'circle', frame: dress, bars: [2, 2] });
     b.panel(1.2, 2.2, P.doorGreen, { at: [wrx, 0, wrz + wrl / 2], facing: '+z' });
     for (const s of [-1, 1]) b.box(0.3, wrh, 0.08, dress, { at: [wrx + s * (wrw / 2 - 0.15), 0, wrz + wrl / 2 + 0.03] });
 
@@ -207,7 +208,7 @@ export const modelFarm: BuildingDef = {
       b.panel(1.5, 0.26, dress, { at: [erx + erw / 2, 2.2, z], facing: '+x', depth: 0.03 });
     }
     for (const z of [-8, -3, 3]) win(b, 0.9, 1.0, [erx + erw / 2, 1.3, z], '+x', dress, [2, 2]);
-    b.window(0.8, 0.8, { at: [erx, erh + 0.25, 6], facing: '+z', shape: 'circle', frame: dress, bars: [2, 2] });
+    flatWindow(b, 0.8, 0.8, { at: [erx, erh + 0.25, 6], facing: '+z', shape: 'circle', frame: dress, bars: [2, 2] });
     b.panel(1.2, 2.2, P.doorGreen, { at: [erx, 0, 6], facing: '+z' });
     for (const s of [-1, 1]) b.box(0.3, erh, 0.08, dress, { at: [erx + s * (erw / 2 - 0.15), 0, 6.03] });
     for (const z of [-7.5, -4.5, -1.5]) b.panel(0.9, 0.6, P.timberBlack, { at: [cx1, 1.0, z], facing: '-x' });
@@ -223,11 +224,11 @@ export const modelFarm: BuildingDef = {
     b.gable(gx1 - gx0, gd, 1.9, slate, { at: [gxc, gh, gz], overhang: 0.3, wall: brick });
     b.box(gx1 - gx0 + 0.06, 0.16, gd + 0.06, dress, { at: [gxc, 3.1, gz] });
     for (const x of [-1.0, 1.0]) {
-      b.window(0.9, 2.4, { at: [gxc + x, 1.1, gz + gd / 2], facing: '+z', shape: 'round', bars: [2, 4], frame: P.white });
+      flatWindow(b, 0.9, 2.4, { at: [gxc + x, 1.1, gz + gd / 2], facing: '+z', shape: 'round', bars: [2, 4], frame: P.white });
       b.panel(1.2, 0.6, dress, { at: [gxc + x, 2.95, gz + gd / 2], facing: '+z', shape: 'round', depth: 0.02 });
     }
     b.panel(1.2, 2.3, P.oakDark, { at: [gx1, 0, gz - 1.0], facing: '+x' });
-    b.window(0.9, 1.6, { at: [gx1, 2.4, gz + 1.4], facing: '+x', shape: 'round', bars: [2, 3] });
+    flatWindow(b, 0.9, 1.6, { at: [gx1, 2.4, gz + 1.4], facing: '+x', shape: 'round', bars: [2, 3] });
     const chx = 15.2;
     const chz = -15.5;
     b.box(1.4, 1.2, 0.9, brick, { at: [(gx1 + chx) / 2, 0, chz] });

@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { ground } from './shared';
 
 // plan: ranges 5 m deep round a courtyard; front faces the road (+Z)
@@ -131,7 +132,7 @@ export const romanMansio: BuildingDef = {
 
     // ---- small high windows on the outer walls
     const win = (x: number, y: number, z: number, f: '+z' | '-z' | '+x' | '-x') =>
-      b.window(0.7, 0.8, { at: [x, y, z], facing: f, frame: stone, bars: [2, 2], border: 0.08 });
+      flatWindow(b, 0.7, 0.8, { at: [x, y, z], facing: f, frame: stone, bars: [2, 2], border: 0.08 });
     for (const x of [-7.6, -4.6, 4.6, 7.6]) win(x, 1.9, ZF, '+z');
     for (const x of [-7.5, -4.5, -1.5, 1.5, 4.5]) win(x, 1.8, ZB, '-z');
     for (const z of spread(3, zBr + 1, zFr - 1)) win(X0, 2.0, z, '-x');
@@ -154,7 +155,7 @@ export const romanMansio: BuildingDef = {
       b.cyl(1.4, 3.0, render, { segs: 12 });
       b.cyl(1.42, 0.5, dado, { at: [0, 0.35, 0], segs: 12 });
       b.dome(1.45, tile, { at: [0, 3.0, 0], squash: 0.45, segs: 12 });
-      b.window(0.5, 0.6, { at: [1.38, 2.0, 0], facing: '+x', frame: stone, border: 0.06 });
+      flatWindow(b, 0.5, 0.6, { at: [1.38, 2.0, 0], facing: '+x', frame: stone, border: 0.06 });
     });
     b.box(0.6, 0.9, 0.6, P.brickRed, { at: [X1 - 1.4, H + rf - 0.3, -4.2] });
 

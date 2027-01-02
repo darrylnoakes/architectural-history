@@ -1,4 +1,5 @@
 import { P, car, lamp, mix, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { closeBoard, wheelieBin } from './postwar';
 
 const HW = 4.9; // house width
@@ -96,18 +97,18 @@ export const housingAssociationHomes: BuildingDef = {
       b.sym((k) => b.beam([dx + k * 0.52, PL + 1.75, ZF], [dx + k * 0.52, PL + 2.33, ZF + 0.7], 0.09, 0.09, P.pine));
       b.box(0.42, 0.55, 0.15, upvc, { at: [dx + ds * 0.85, 0.5, ZF + 0.08] }); // meter box
       // windows: a wide casement below, two above, all white plastic
-      b.window(1.8, 1.25, { at: [wx, PL + 0.85, zw], facing: '+z', frame: upvc, bars: [3, 1], border: 0.08 });
+      flatWindow(b, 1.8, 1.25, { at: [wx, PL + 0.85, zw], facing: '+z', frame: upvc, bars: [3, 1], border: 0.08 });
       b.box(1.9, 0.08, 0.12, band, { at: [wx, PL + 0.8, zw + 0.05] });
-      b.window(1.5, 1.1, { at: [wx, PL + G + 0.7, zw], facing: '+z', frame: upvc, bars: [2, 1], border: 0.08 });
-      b.window(0.6, 0.95, { at: [dx, PL + G + 0.85, ZF], facing: '+z', frame: upvc, bars: [1, 1], border: 0.07 });
+      flatWindow(b, 1.5, 1.1, { at: [wx, PL + G + 0.7, zw], facing: '+z', frame: upvc, bars: [2, 1], border: 0.08 });
+      flatWindow(b, 0.6, 0.95, { at: [dx, PL + G + 0.85, ZF], facing: '+z', frame: upvc, bars: [1, 1], border: 0.07 });
       // the path to the door, and a wheelie bin beside it
       b.box(1.1, 0.05, 0.9, P.paving, { at: [dx, 0, ZF + 0.45] });
       wheelieBin(b, [dx + ds * 1.5, 0, ZF + 0.7], b.chance(0.5) ? 0 : 0.3, b.pick([P.doorGreen, P.black, P.doorGreen]));
       // back: patio door and kitchen window below, two bedroom windows above, a boiler flue
-      b.window(1.6, 2.05, { at: [x - ds * 0.9, PL, ZB], facing: '-z', frame: upvc, bars: [2, 1], border: 0.08 });
-      b.window(1.0, 1.0, { at: [x + ds * 1.2, PL + 1.0, ZB], facing: '-z', frame: upvc, bars: [2, 1], border: 0.07 });
-      b.window(1.3, 1.05, { at: [x - ds * 0.9, PL + G + 0.75, ZB], facing: '-z', frame: upvc, bars: [2, 1], border: 0.07 });
-      b.window(0.6, 0.8, { at: [x + ds * 1.3, PL + G + 1.0, ZB], facing: '-z', frame: upvc, border: 0.06 });
+      flatWindow(b, 1.6, 2.05, { at: [x - ds * 0.9, PL, ZB], facing: '-z', frame: upvc, bars: [2, 1], border: 0.08 });
+      flatWindow(b, 1.0, 1.0, { at: [x + ds * 1.2, PL + 1.0, ZB], facing: '-z', frame: upvc, bars: [2, 1], border: 0.07 });
+      flatWindow(b, 1.3, 1.05, { at: [x - ds * 0.9, PL + G + 0.75, ZB], facing: '-z', frame: upvc, bars: [2, 1], border: 0.07 });
+      flatWindow(b, 0.6, 0.8, { at: [x + ds * 1.3, PL + G + 1.0, ZB], facing: '-z', frame: upvc, border: 0.06 });
       b.box(0.18, 0.18, 0.22, P.aluminium, { at: [x + ds * 0.3, PL + G - 0.5, ZB - 0.11] });
       // back garden: a patio of slabs, a rotary dryer, a lawn
       b.box(HW - 0.2, 0.05, 1.0, P.paving, { at: [x, 0, ZB - 0.5] });

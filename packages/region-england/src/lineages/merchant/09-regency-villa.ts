@@ -1,4 +1,5 @@
 import { P, linspace, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam, sash } from './shared';
 
 /** A curved cast-iron balcony railing round a bow: posts on an arc and a top rail. */
@@ -105,7 +106,7 @@ export const regencyVilla: BuildingDef = {
       b.box(0.05, 0.05, 1.9, iron, { at: [s * 1.6, base + 4.55, zf + 1.1] });
     });
     // door with a semicircular fanlight; French window above onto the porch roof
-    b.window(1.4, 3.15, { at: [0, base, zf], facing: '+z', shape: 'round', frame: P.white, bars: [1, 1], border: 0.08 });
+    flatWindow(b, 1.4, 3.15, { at: [0, base, zf], facing: '+z', shape: 'round', frame: P.white, bars: [1, 1], border: 0.08 });
     b.panel(1.24, 2.4, door, { at: [0, base + 0.02, zf], facing: '+z', depth: 0.1 });
     b.stairs(2.4, base, 0.6, 2, tint(stucco, -0.06), { at: [0, 0, zf + 2.4] });
     sash(b, [0, base + g + 0.25, zf], '+z', 1.15, 2.6, { bars: [2, 5] });

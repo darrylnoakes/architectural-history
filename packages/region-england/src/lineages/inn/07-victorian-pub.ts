@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type Builder, type BuildingDef, type Facing } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { ground, prism } from './shared';
 
 const X0 = -10;
@@ -127,7 +128,7 @@ export const victorianPub: BuildingDef = {
     const bigWin = (x: number, z: number, w: number, f: Facing) => {
       const fz = f === '+z';
       const at = (y: number): [number, number, number] => (fz ? [x, y, z] : [z, y, x]);
-      b.window(w, 2.6, { at: at(0.5), facing: f, frame: tileLight, glass: P.windowDark, border: 0.1, bars: [2, 1] });
+      flatWindow(b, w, 2.6, { at: at(0.5), facing: f, frame: tileLight, glass: P.windowDark, border: 0.1, bars: [2, 1] });
       b.panel(w - 0.3, 1.25, etched, { at: at(0.6), facing: f, depth: 0.1 });
       for (const p of spread(3, -w / 2 + 0.45, w / 2 - 0.45)) {
         b.panel(0.36, 0.36, P.white, { at: fz ? [x + p, 1.05, z] : [z, 1.05, x + p], facing: f, depth: 0.12 });
@@ -165,11 +166,11 @@ export const victorianPub: BuildingDef = {
     b.box(0.3, 0.4, dep + 0.3, stone, { at: [X1, TOP - 0.35, zm] });
     const sash = (x: number, y: number, z: number, h: number, f: Facing, ped: boolean, plain = false) => {
       if (plain) {
-        b.window(1.1, h, { at: [x, y, z], facing: f, frame: P.white, bars: [1, 2], border: 0.09 });
+        flatWindow(b, 1.1, h, { at: [x, y, z], facing: f, frame: P.white, bars: [1, 2], border: 0.09 });
         b.panel(1.35, 0.22, stone, { at: [x, y + h, z], facing: f, depth: 0.06 });
         return;
       }
-      b.window(1.15, h, { at: [x, y, z], facing: f, frame: P.white, bars: [1, 2], border: 0.09, shape: 'segmental' });
+      flatWindow(b, 1.15, h, { at: [x, y, z], facing: f, frame: P.white, bars: [1, 2], border: 0.09, shape: 'segmental' });
       b.panel(1.45, 0.12, stone, { at: [x, y - 0.12, z], facing: f, depth: 0.1 });
       if (ped) {
         b.panel(1.5, 0.15, stone, { at: [x, y + h + 0.05, z], facing: f, depth: 0.12 });
@@ -190,8 +191,8 @@ export const victorianPub: BuildingDef = {
     b.group({ at: [-2.1, G, ZF] }, () => {
       prism(b, [[-1.6, 0], [1.6, 0], [1.1, 0.7], [-1.1, 0.7]], F1 + F2 - 0.4, stone);
       for (const y of [0.6, F1 + 0.5]) {
-        b.window(1.5, 1.9, { at: [0, y, 0.7], facing: '+z', frame: P.white, bars: [2, 2], border: 0.09 });
-        b.sym((s) => b.window(0.6, 1.9, { at: [s * 1.36, y, 0.36], facing: s * 0.95, frame: P.white, border: 0.06 }));
+        flatWindow(b, 1.5, 1.9, { at: [0, y, 0.7], facing: '+z', frame: P.white, bars: [2, 2], border: 0.09 });
+        b.sym((s) => flatWindow(b, 0.6, 1.9, { at: [s * 1.36, y, 0.36], facing: s * 0.95, frame: P.white, border: 0.06 }));
       }
       b.lathe([[1.7, 0], [0.2, -0.6]], stone, { at: [0, 0, 0.1], segs: 6 });
     });
@@ -204,10 +205,10 @@ export const victorianPub: BuildingDef = {
     const gw = 5.4;
     b.gable(gw, dep / 2, rise + 0.3, slate, { at: [-2.1, TOP, ZF - 0.2 - dep / 4], ridge: 'z', overhang: 0.1, wall: brick });
     gableFront(b, [-2.1, TOP, ZF + 0.12], '+z', gw + 0.6, rise + 1.9, brick, stone);
-    b.window(1.4, 1.6, { at: [-2.1, TOP + 0.5, ZF + 0.32], facing: '+z', frame: P.white, shape: 'round', bars: [2, 3] });
+    flatWindow(b, 1.4, 1.6, { at: [-2.1, TOP + 0.5, ZF + 0.32], facing: '+z', frame: P.white, shape: 'round', bars: [2, 3] });
     // side street gable over the end wall
     gableFront(b, [X1 + 0.3, TOP, zm - 0.4], '+x', dep - 1.6, rise + 2.0, brick, stone);
-    b.window(1.2, 1.4, { at: [X1 + 0.5, TOP + 0.6, zm - 0.4], facing: '+x', frame: P.white, shape: 'round', bars: [2, 3] });
+    flatWindow(b, 1.2, 1.4, { at: [X1 + 0.5, TOP + 0.6, zm - 0.4], facing: '+x', frame: P.white, shape: 'round', bars: [2, 3] });
     // party-wall gable and chimneys
     b.chimney(1.6, rise + 2.2, 0.9, brick, { at: [X0 + 0.8, TOP, zm], pots: 4 });
     b.chimney(1.4, 2.6, 0.8, brick, { at: [4.2, TOP + rise - 1.4, zm], pots: 3 });
@@ -223,7 +224,7 @@ export const victorianPub: BuildingDef = {
       for (let i = 0; i < 3; i++) {
         const a = Math.PI / 4 + (i - 1) * (Math.PI / 4);
         for (const y of [0.7, F1 + 0.6]) {
-          b.window(0.75, 1.9, { at: [Math.sin(a) * 1.5, y, Math.cos(a) * 1.5], facing: a, frame: P.white, border: 0.07, bars: [1, 2] });
+          flatWindow(b, 0.75, 1.9, { at: [Math.sin(a) * 1.5, y, Math.cos(a) * 1.5], facing: a, frame: P.white, border: 0.07, bars: [1, 2] });
         }
       }
       b.lathe(
@@ -266,7 +267,7 @@ export const victorianPub: BuildingDef = {
     pubDoor(X1 + 0.05, -1.1, '+x'); // the jug-and-bottle door for off-sales
     for (const z of [-8, -4.5]) sash(WX0, G + 0.6, z, 1.9, '-x', false, true);
     b.panel(1.1, 2.3, P.doorGreen, { at: [WX0, 0, -2.4], facing: '-x' });
-    b.window(1.2, 1.4, { at: [(X1 + WX0) / 2, wH + 0.4, WZ0], facing: '-z', frame: P.white, bars: [2, 2] });
+    flatWindow(b, 1.2, 1.4, { at: [(X1 + WX0) / 2, wH + 0.4, WZ0], facing: '-z', frame: P.white, bars: [2, 2] });
 
     // back of the main block
     for (const x of [-8.4, -5.4, -2.4, 0.6]) {

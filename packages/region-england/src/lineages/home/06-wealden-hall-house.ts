@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { curvedTimber, hipGablet, streetPaling, tenementBack } from './shared';
 
 export const wealdenHallHouse: BuildingDef = {
@@ -83,12 +84,12 @@ export const wealdenHallHouse: BuildingDef = {
       }
       b.box(bw, 0.18, 0.2, tint(oak, -0.05), { at: [x, g1 + fl - 0.06, zf + jet - 0.1] });
       // upper windows, small and shuttered
-      b.window(1.1, 0.8, { at: [x, g1 + fl + 0.8, zf + jet + 0.04], facing: '+z', frame: oak, glass: floored ? leaded : P.timberBlack, bars: [4, 1] });
+      flatWindow(b, 1.1, 0.8, { at: [x, g1 + fl + 0.8, zf + jet + 0.04], facing: '+z', frame: oak, glass: floored ? leaded : P.timberBlack, bars: [4, 1] });
       // end walls
       const fx = s > 0 ? '+x' : '-x';
       b.frame(D, g1 - 0.25, oak, { at: [s * (L / 2), 0.25, 0], facing: fx, studs: 5, rails: 1, brace: 'corner' });
       b.frame(D + jet, H - g1 - fl, oak, { at: [s * (L / 2), g1 + fl, jet / 2], facing: fx, studs: 6, rails: 1, brace: 'corner' });
-      b.window(0.9, 0.7, { at: [s * (L / 2 + 0.04), 1.0, -1.2], facing: fx, frame: oak, glass: floored ? leaded : P.timberBlack, bars: [3, 1] });
+      flatWindow(b, 0.9, 0.7, { at: [s * (L / 2 + 0.04), 1.0, -1.2], facing: fx, frame: oak, glass: floored ? leaded : P.timberBlack, bars: [3, 1] });
       // the inner corner posts of the jettied bays
       b.box(0.22, H - g1 - fl, 0.22, oak, { at: [s * (hw / 2 + 0.11), g1 + fl, zf + jet - 0.11] });
     });
@@ -101,7 +102,7 @@ export const wealdenHallHouse: BuildingDef = {
     }
 
     // hall window: tall, diamond mullions, unglazed; and the arched door to the cross passage
-    if (!floored) b.window(2.0, 2.4, { at: [-1.0, 1.7, zf + 0.04], facing: '+z', frame: oak, glass: P.timberBlack, bars: [7, 2] });
+    if (!floored) flatWindow(b, 2.0, 2.4, { at: [-1.0, 1.7, zf + 0.04], facing: '+z', frame: oak, glass: P.timberBlack, bars: [7, 2] });
     b.panel(1.2, 2.25, oak, { at: [hw / 2 - 0.9, 0.2, zf + 0.04], facing: '+z', shape: 'pointed' });
     b.panel(1.0, 2.05, P.oakDark, { at: [hw / 2 - 0.9, 0.2, zf + 0.06], facing: '+z', shape: 'pointed' });
     // back door opposite
@@ -113,7 +114,7 @@ export const wealdenHallHouse: BuildingDef = {
       b.frame(bw, g1 - 0.25, oak, { at: [x, 0.25, -zf], facing: '-z', studs: 3, rails: 1, brace: 'corner' });
       b.frame(bw, H - g1 - 0.25, oak, { at: [x, g1 + 0.25, -zf], facing: '-z', studs: 3, rails: 1, brace: 'corner' });
     });
-    if (!floored) b.window(1.8, 1.6, { at: [-0.8, 2.2, -zf - 0.04], facing: '-z', frame: oak, glass: P.timberBlack, bars: [6, 2] });
+    if (!floored) flatWindow(b, 1.8, 1.6, { at: [-0.8, 2.2, -zf - 0.04], facing: '-z', frame: oak, glass: P.timberBlack, bars: [6, 2] });
 
     // one hipped roof over everything, with smoke gablets
     hipGablet(b, L, D + jet, 4.1, tile, { at: [0, H, jet / 2], overhang: 0.4, g: 0.7 });
@@ -132,8 +133,8 @@ export const wealdenHallHouse: BuildingDef = {
       // the inserted floor shows as a beam across the hall front and back, with glazed windows below and above it
       for (const [z, f] of [[zf + 0.06, '+z'], [-zf - 0.06, '-z']] as const) {
         b.box(hw, 0.22, 0.14, tint(oak, -0.05), { at: [0, g1, z], ...nj });
-        b.window(2.0, 1.2, { at: [-1.0, 1.0, z], facing: f, frame: oak, glass: leaded, bars: [5, 2] });
-        b.window(1.8, 1.0, { at: [-1.0, g1 + 0.6, z], facing: f, frame: oak, glass: leaded, bars: [5, 2] });
+        flatWindow(b, 2.0, 1.2, { at: [-1.0, 1.0, z], facing: f, frame: oak, glass: leaded, bars: [5, 2] });
+        flatWindow(b, 1.8, 1.0, { at: [-1.0, g1 + 0.6, z], facing: f, frame: oak, glass: leaded, bars: [5, 2] });
       }
       // brick stack rising through the ridge, backing on to the cross passage, with two diagonal shafts
       const brick = P.brickRed;

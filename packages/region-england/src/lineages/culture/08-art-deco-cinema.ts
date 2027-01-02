@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { blockLetters, type Pt } from './shared';
 
 /** Plan outline (x, z) of a rectangle with its front-right (+x, +z) corner rounded, grown by `off`. */
@@ -87,7 +88,7 @@ export const artDecoCinema: BuildingDef = {
     blockLetters(b, 'ODEON', 2.2, P.postRed, { at: [sx, fh + 0.6, fz1 + 0.05], depth: 0.25, gap: 0.9 });
     // tall windows of the first-floor café, between faience piers
     for (const x of spread(5, sx - 6, sx + 6)) {
-      b.window(1.3, 4.2, { at: [x, 4.9, fz1], facing: '+z', frame: black, glass: P.glassDark, bars: [1, 4] });
+      flatWindow(b, 1.3, 4.2, { at: [x, 4.9, fz1], facing: '+z', frame: black, glass: P.glassDark, bars: [1, 4] });
     }
 
     // the fin tower with its neon strips

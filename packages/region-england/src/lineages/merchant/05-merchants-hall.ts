@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam, gardenWalls, well } from './shared';
 
 export const merchantsHall: BuildingDef = {
@@ -54,10 +55,10 @@ export const merchantsHall: BuildingDef = {
     b.box(W + 0.6, 0.14, 0.24, tint(tile, -0.08), { at: [0, gH + uH + rh + 0.08, uz] });
     // chamber windows: unglazed, mullioned, with shutters
     for (const x of [-3.6, 3.6]) {
-      b.window(1.6, 1.0, { at: [x, gH + 1.0, zf + jet], facing: '+z', frame: oak, bars: [4, 1] });
+      flatWindow(b, 1.6, 1.0, { at: [x, gH + 1.0, zf + jet], facing: '+z', frame: oak, bars: [4, 1] });
       b.panel(0.8, 1.0, tint(oak, -0.05), { at: [x - 1.25, gH + 1.0, zf + jet], facing: '+z', depth: 0.05 });
     }
-    b.window(1.4, 0.9, { at: [3, gH + 1.0, zb], facing: '-z', frame: oak, bars: [3, 1] });
+    flatWindow(b, 1.4, 0.9, { at: [3, gH + 1.0, zb], facing: '-z', frame: oak, bars: [3, 1] });
 
     // street front of the stone storey
     // undercroft door: low pointed arch, its threshold below the street, with steps down in a walled well
@@ -87,9 +88,9 @@ export const merchantsHall: BuildingDef = {
     b.pyramid(1.3, 1.3, 0.7, tile, { at: [hx, hH + hrh + 0.45, lz] });
     // tall hall windows on the yard side, a smaller one opposite
     for (const z of [-0.5, -4.0]) {
-      b.window(1.3, 2.4, { at: [hx + hw / 2, 1.5, z], facing: '+x', frame: oak, bars: [2, 2], shape: 'pointed' });
+      flatWindow(b, 1.3, 2.4, { at: [hx + hw / 2, 1.5, z], facing: '+x', frame: oak, bars: [2, 2], shape: 'pointed' });
     }
-    b.window(1.1, 1.9, { at: [hx - hw / 2, 1.7, -2.2], facing: '-x', frame: oak, bars: [2, 2], shape: 'pointed' });
+    flatWindow(b, 1.1, 1.9, { at: [hx - hw / 2, 1.7, -2.2], facing: '-x', frame: oak, bars: [2, 2], shape: 'pointed' });
 
     // ---------------- yard: gateway from the street, boundary walls, a well
     b.box(0.45, 2.6, 0.5, stone, { at: [9.6, 0, zf] });
@@ -123,7 +124,7 @@ export function openHall(b: Builder, stone: number, dressed: number, infill: num
   b.box(0.24, 0.14, hd + 0.4, tint(tile, -0.08), { at: [hx, hH + hrh + 0.08, hzc] });
   beam(b, [hx, hH, hz0 - 0.04], [hx, hH + hrh - 0.1, hz0 - 0.04], 0.2, oak);
   // a window in the back gable
-  b.window(1.0, 1.4, { at: [hx, hH + 0.4, hz0], facing: '-z', frame: oak, bars: [2, 1] });
+  flatWindow(b, 1.0, 1.4, { at: [hx, hH + 0.4, hz0], facing: '-z', frame: oak, bars: [2, 1] });
   // cross-passage door into the hall from the yard, with a little pentice over it
   b.panel(1.2, 2.2, P.oakDark, { at: [hx + hw / 2, 0.6, 3.2], facing: '+x', shape: 'pointed' });
   b.stairs(1.4, 0.6, 0.7, 2, dressed, { at: [hx + hw / 2 + 0.35, 0, 3.2], rotY: Math.PI / 2 });

@@ -34,82 +34,58 @@ Three things in the data make that so (the logic is `plotSchedule` in `packages/
 
 ## The town plan
 
-`packages/region-england/src/site.ts` is the ground and `plots.ts` says which lineage stands where:
-about 250 plots by 2025. World axes: +x east, +z south. The market square is at the origin; the
-High Street runs north and south from it (becoming the North Road beyond the church, and London
-Road over the bridge), Cross Street east and west, and the river west to east along z = 78. The
-castle and then the town hall stand north-west of the square, the church north-east, the works on
-the bank below Mill Lane. A knoll with a stone circle rises to the north-west, wind turbines stand
-on the hills to the north-east from 2001, and from 1848 a railway viaduct crosses the valley south
-of the town, with the station on it. The first 36 plots are the old town and the plots that stand
-alone (one of each civic lineage, the station and the engineering works). The old town's lanes have
-dates of their own: Church Lane is as old as the shrine it led to; Mill Lane stopped at the works'
-yard until Mill End was laid out beyond it in 1850; a cart track ran from Cross Street to the
-longhouse while it stood (1150 to 1400); and Row Lane was laid in 1575 along the outside of the
-castle moat, filled in that year, past the north end of the Row, which faces the High Street.
-Everything after the first 36 plots is new ground, each plot appearing in the year its first
-building went up:
+`packages/region-england/src/plots.ts` says which lineage stands where: about 250 plots by 2025, and some hundreds of
+plain houses between them that are props. Everything else about the plan is in `src/town/`, a file to a subject
+(`plan.ts` has the river, the land and the lines of the streets; `taken.ts` knows what ground is free in which years).
+World axes: +x east, +z south.
 
-- **Before the railway.** Lower Farm (1790), an enclosure farm out in the fields on the south
-  bank east of the town, on Farm Lane. The track to it leaves London Road at the foot of the bridge:
-  its first stretch became Station Road, which was carried west of London Road for the
-  back-to-backs of 1852 and on to West Street in the 1860s.
-  It goes on to a model farm and a modern farm, and is still farmed in 2025. (The `farm`
-  hero plot is the medieval longhouse west of the square, given up in 1400.)
-- **The railway age (1850 to 1914).** Mill End, east of the works: back-to-backs along Mill Lane
-  facing the mill, terraces along Cross Street East, and a steam mill on the bank (1870). The
-  railway quarter on the south bank between Station Road and the viaduct: terraces along Station
-  Road, Albert Street and London Road, in a block closed by East and West Streets, a
-  corner pub (1890) and a gasworks by the line (a site prop, 1865 to 2016, with its own lane from
-  the corner of West Street and Albert Street). The station (1848)
-  stands at the foot of the viaduct just east of London Road, in place of three of its bays, at
-  the head of Station Approach, a short street down from Albert Street; it is rebuilt in
-  1885, cut to a halt in 1971 and rebuilt again in 2012. The engineering works (1878) stands by the
-  viaduct at the end of East Street, which is carried on south to it; it is pulled down in 1997,
-  and East Street has stopped at the corner of Foundry Close since. Victorian
-  villas and then Arts and Crafts houses along the North Road, the better road out. Terraces along
-  Cross Street West.
-- **Between the wars.** Haig Avenue, the council's cottages off the North Road (1921 to 1938);
-  four of the six Mill Lane back-to-back blocks rebuilt as council cottages in the slum clearances;
-  semis in ribbons along every main road out (Cross Street West, the North Road, London Road beyond
-  the viaduct, Cross Street East); a roadhouse pub on the road east (1934); the Art Deco factory on
-  the river (1933); a white Modernist villa on the hill road north (1936).
-- **After the war.** Prefabs on Victory Road, south of the river at the west end of the town
-  (1946 to 1948), replaced by a low-rise council estate in 1975; council houses on Ashfield Road
-  beside it (1949 to 1960); private bungalows on Coronation Avenue, Row Lane carried on
-  west behind the town hall (1955 to 1961); the private estates of Beech Drive, Larch Close and
-  Rowan Way (1962 to 1973); the council's estate road with a tower block, a parade of shops (the
-  precinct stage) and an estate pub; a second tower where the worst of Mill End stood (1967), and another block of Mill
-  End cleared in 1964 for a car park; the riverside industrial estate of 1960s sheds downstream;
-  and in 1972 the by-pass, a four-lane `highway` round the north of the town from Cross Street West
-  to Cross Street East, passing well clear of the knoll and meeting the road east beside the
-  roadhouse. Then the estate houses of Kestrel Close, Heron Close and Wren Close off Cross Street
-  West (1979 to 1993); four industrial units on Northfield Road, inside the by-pass to the north
-  (1982 to 1990); and outside it, on Northgate, the road that leaves the North Road just beyond the
-  by-pass junction, a superstore (1985) and a retail park (1995).
-- **Since 1990.** Housing association homes along the rest of Victory Road (1991 to 2003);
-  the town houses of Foundry Close on the site of the engineering works (1999 to 2006); a
-  distribution centre on Depot Road, off Cross Street East just inside the by-pass (2005);
-  low-energy houses in Orchard Close, Willow Close and Meadow Way and on gap sites; flats on the old coal yard (2016), on
-  the Mill End car park (2018) and where the estate's second tower came down (2020); one of the
-  1960s sheds rebuilt as a maker space (2017); an architect's glass house on the hill road north,
-  beyond the Modernist villa and across the road from the back of the superstore (2004).
+- **The land.** A lowland river comes in from the west in loops, runs straight under the town for 150 m at z = 78, turns
+  south past the end of it and goes off east through water meadows, with an eyot and an old bend cut off as an oxbow. The
+  old town climbs the north side; the market place is dug level in the slope, the church stands on a
+  rise behind it, and a knoll with a stone circle lies to the north-west. South of the river are meadows, then a long rise.
+- **The old road** is the Roman line over the bridge: London Road, High Street, North Road. The High Street bends
+  off it where people walked round the fallen houses. The market (Norman) is a wedge that opens north from the High
+  Street, with the castle and later the town hall on its west side. West Street, East Street and
+  the lanes to the priory, the church and the mill curve away to what they lead to. Long garths lie behind the houses, and Row Lane
+  (1575) runs behind those on the North Road.
+- **The middle of the town** has one set of building lines (`centre.ts`), on which the plots stand and between them, from
+  about 1120, a closed row of houses with yards behind (`burgage.ts`): low thatch and gables, then timber, brick refronting, Victorian
+  shops and banks, and later fronts. What the streets are made of goes by age: earth, gravel (1290), cobbles with a kennel (1545), setts and
+  flagged footways (1771), tarmac (1908), lane markings (1946), new paving round an island for the market (1997). `square.ts` has what stands there.
+- **The fields** are small old blocks until about 900, then open strips. The west side is enclosed by agreement in 1664, the rest by an Act in
+  1785 (`fieldChanges` in `eras.ts`), and hedged, with elms until the 1970s, when
+  about a third of the hedges go too. Lower Farm (1790) stands out in the new fields.
+- **The river at work.** A weir for the mills; from 1768 a cut with a lock round it, a towpath and a brick quay with its
+  wharf (`wharf.ts`): a wharfinger's house, warehouses with hoists, a stable, timber and coal. It is a riverside walk from 1987. Coal comes
+  by water until about 1950, holiday boats after that.
+- **The turnpike** (from about 1760) leaves a toll house on the North Road, and milestones on all four roads.
+- **The railway (1848)** crosses the valley on a viaduct with the station on it, from the goods yard on the western hill
+  to a bank in the east. The plot of the station lays three of its bays. Between it and the river is the railway quarter: terraces
+  along Station Road and Albert Street (1862 to 1901), a pub, a gasworks (1865 to 1962, its holder to 2016;
+  the first, small one stood by the wharf from 1836, with the first gas lamps). Back lanes run behind the terraces (`backs.ts`), with gardens of which
+  some became garages from 1957. Mill End's
+  back-to-backs and terraces along East and West Streets are of the same years; so are the cemetery (1857), the
+  cricket field, the board school (1874), the park (1887) and the allotments (1893).
+- **Between the wars.** The council's crescent of Haig Avenue (1921 to 1938), council cottages for the slums of Mill Lane,
+  Kingsway, an arterial road of 1934 with semis along it, more semis along every road out, a roadhouse, an Art Deco
+  factory on the river and a white villa on Hill Road.
+- **After the war.** Prefabs (1946) and a low-rise estate in their place (1975), council houses, bungalows, the private closes of
+  Beech Drive and Rowan Way, the council's estate road with a tower, a second tower in Mill End, an industrial
+  estate down the river. The goods yard shuts in 1965.
+- **The by-pass (1972)**, a primary route and not a motorway (`bypass.ts`, made with the kit's `roadworks`): a dual
+  carriageway with one-metre hard strips and green signs. It passes under a roundabout on two bridges at the North Road, over the road
+  east on a bank, under the railway where four arches gave way to steel spans on a pier in the central reserve, and over the
+  river, to a roundabout on London Road. The reserve is grass, with a steel barrier from 1988.
+- **Since then.** Kestrel, Heron and Wren Closes, units and a distribution centre on Depot Road, a superstore (1985) and a
+  retail park (1995) by the junction, Foundry Close on the site of the engineering works, an estate south of the
+  railway and a park and ride by the roundabout (both 2003), a cycle bridge (2009), low-energy closes (2012 on).
 
 Most new plots keep the building they were built as: a terrace of 1870 is still a terrace of 1870.
 The prefabs do not (built to last ten years, they stand for nearly thirty, as many did), nor does the engineering works.
-The hills begin 215 m from the centre only to the south, where the viaduct runs from hillside to
-hillside, and 140 m further out everywhere else, which leaves the town level ground to grow on;
-the ground has been levelled where the engineering works and Foundry Close, and the superstore and
-retail park, reach the foot of the hills. The viaduct is a site prop in two lengths, which stop at
-the station plot's ends: the plot lays the three bays between them. The two piers where they meet
-are stouter than the rest, with a pilaster up each face and a capped pier in each parapet, so that
-the joins between the prop and the plot lie inside them.
+The viaduct is a prop that stops at the station plot's ends. The piers where they meet are stouter than the rest, so that the
+joins lie inside them.
 
-The site also says where no woodland grows beyond what the engine clears for itself (`clearings`:
-the knoll, the line of the viaduct and its embankments, the gasholder, and the superstore, the
-retail park and the distribution centre, which are far bigger than their lineages' plots), and where
-the ground outside the middle of the town is meshed finely (`detailPatches`: Lower Farm's pond, and
-the North Road where it climbs out of the hollow beside the levelled ground). What the site audit
+The engine plants no woodland here: every tree is in `town/woods.ts` and has its own years. What the site audit
 (`apps/town/tools/site-audit.ts`) finds here that is meant is listed, with the reason, in
 `packages/region-england/site-audit.allow`.
 

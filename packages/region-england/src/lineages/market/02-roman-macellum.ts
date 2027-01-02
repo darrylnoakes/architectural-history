@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { amphora, goods } from './shared';
 
 /** Rows of imbrices (the half-round cover tiles) running down a roof slope. */
@@ -138,8 +139,8 @@ export const romanMacellum: BuildingDef = {
       const xf = s * (BW / 2);
       const facing = s > 0 ? '+x' : '-x';
       b.panel(1.4, 2.5, P.oakDark, { at: [xf, 0.35, 0], facing, shape: 'round' });
-      b.window(0.7, 0.7, { at: [xf, 3.4, -1.8], facing, frame: stone, bars: [2, 2] });
-      b.window(0.7, 0.7, { at: [xf, 3.4, 1.8], facing, frame: stone, bars: [2, 2] });
+      flatWindow(b, 0.7, 0.7, { at: [xf, 3.4, -1.8], facing, frame: stone, bars: [2, 2] });
+      flatWindow(b, 0.7, 0.7, { at: [xf, 3.4, 1.8], facing, frame: stone, bars: [2, 2] });
       b.panel(1.8, 0.6, P.cream, { at: [xf, 3.6, 0], facing });
     }
   },

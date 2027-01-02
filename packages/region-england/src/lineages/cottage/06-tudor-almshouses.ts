@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { bar } from './shared';
 
 const WALL = 3.1;
@@ -24,7 +25,7 @@ function stack(b: Builder, x: number, z: number, y0: number, h: number, shafts: 
 /** Two- or three-light stone mullioned window with a hood mould over it. */
 function mullioned(b: Builder, x: number, y: number, z: number, lights: number, facing: '+z' | '-z', stone: number): void {
   const w = lights * 0.5 + 0.2;
-  b.window(w, 1.05, { at: [x, y, z], facing, frame: stone, glass: P.windowDark, bars: [lights, 2], border: 0.1 });
+  flatWindow(b, w, 1.05, { at: [x, y, z], facing, frame: stone, glass: P.windowDark, bars: [lights, 2], border: 0.1 });
   const s = facing === '+z' ? 1 : -1;
   b.box(w + 0.3, 0.1, 0.16, stone, { at: [x, y + 1.08, z + s * 0.06] });
   b.sym((k) => b.box(0.1, 0.25, 0.16, stone, { at: [x + k * (w / 2 + 0.1), y + 0.88, z + s * 0.06] }));

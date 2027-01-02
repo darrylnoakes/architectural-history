@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { hurdles, thickHip } from './shared';
 
 const L = 23.2;
@@ -52,7 +53,7 @@ export const councilCottages: BuildingDef = {
       b.gable(gw, 4.4, 2.3, tile, { at: [gx, H, ZF - 1.4], ridge: 'z', overhang: 0.3, thick: 0.16, wall });
     });
     // stacks: on the ridge at the party walls, each serving two houses
-    for (const x of [-hw, 0, hw]) b.chimney(1.3, rh + 0.8, 0.8, brick, { at: [x, H + 0.5, zc], pots: 4 });
+    for (const x of [-hw, 0, hw]) stack(b, 1.3, rh + 0.8, 0.8, brick, { at: [x, H + 0.5, zc], pots: 4 });
 
     for (let i = 0; i < 4; i++) {
       const x = -L / 2 + hw * (i + 0.5);
@@ -67,19 +68,19 @@ export const councilCottages: BuildingDef = {
       b.box(1.2, 0.15, 0.5, P.concrete, { at: [dx, 0, (end ? ZF : ZF) + 0.25] });
       // ground-floor three-light casement, upstairs two casements under the eaves
       const wx = end ? x + s * 0.2 : x - s * 0.6;
-      b.window(1.9, 1.35, { at: [wx, PL + 0.85, zf], facing: '+z', frame: joinery, bars: [3, 3], border: 0.08 });
+      flatWindow(b, 1.9, 1.35, { at: [wx, PL + 0.85, zf], facing: '+z', frame: joinery, bars: [3, 3], border: 0.08 });
       b.box(2.1, 0.08, 0.14, P.tileRed, { at: [wx, PL + 0.78, zf + 0.06] });
-      b.window(1.45, 1.15, { at: [wx, PL + G + 0.45, zf], facing: '+z', frame: joinery, bars: [2, 3], border: 0.08 });
-      if (!end) b.window(0.7, 0.85, { at: [dx, PL + G + 0.6, ZF], facing: '+z', frame: joinery, bars: [1, 2], border: 0.07 });
+      flatWindow(b, 1.45, 1.15, { at: [wx, PL + G + 0.45, zf], facing: '+z', frame: joinery, bars: [2, 3], border: 0.08 });
+      if (!end) flatWindow(b, 0.7, 0.85, { at: [dx, PL + G + 0.6, ZF], facing: '+z', frame: joinery, bars: [1, 2], border: 0.07 });
       // back: scullery outshot under a lean-to, windows and back door
       const bx = x - s * 0.9;
       b.box(2.6, 2.6, 1.3, wall, { at: [bx, 0, ZF - D - 0.65] });
       b.shed(2.8, 1.45, 0.5, tile, { at: [bx, 2.6, ZF - D - 0.72], high: '+z' });
       b.panel(0.85, 2.0, b.pick(doors), { at: [bx + 0.5, PL, ZF - D - 1.3], facing: '-z' });
-      b.window(0.8, 0.8, { at: [bx - 0.65, 1.3, ZF - D - 1.3], facing: '-z', frame: joinery, bars: [2, 2] });
-      b.window(1.5, 1.25, { at: [x + s * 1.4, PL + 0.85, ZF - D], facing: '-z', frame: joinery, bars: [3, 3], border: 0.08 });
-      b.window(1.3, 1.1, { at: [x + s * 1.4, PL + G + 0.45, ZF - D], facing: '-z', frame: joinery, bars: [2, 3], border: 0.08 });
-      b.window(0.7, 0.85, { at: [bx, PL + G + 0.55, ZF - D], facing: '-z', frame: joinery, bars: [1, 2], border: 0.07 });
+      flatWindow(b, 0.8, 0.8, { at: [bx - 0.65, 1.3, ZF - D - 1.3], facing: '-z', frame: joinery, bars: [2, 2] });
+      flatWindow(b, 1.5, 1.25, { at: [x + s * 1.4, PL + 0.85, ZF - D], facing: '-z', frame: joinery, bars: [3, 3], border: 0.08 });
+      flatWindow(b, 1.3, 1.1, { at: [x + s * 1.4, PL + G + 0.45, ZF - D], facing: '-z', frame: joinery, bars: [2, 3], border: 0.08 });
+      flatWindow(b, 0.7, 0.85, { at: [bx, PL + G + 0.55, ZF - D], facing: '-z', frame: joinery, bars: [1, 2], border: 0.07 });
 
       // front garden: lawn, path to the door, hedge with a gate gap
       b.box(0.9, 0.05, 7 - ZF - 0.3, P.paving, { at: [dx, 0, (7 + ZF + 0.3) / 2] });

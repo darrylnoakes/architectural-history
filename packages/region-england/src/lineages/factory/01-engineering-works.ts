@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { archWindow, sawtooth, sawtoothEnds } from './shared';
 import { lettering as sign } from '../market/retail';
 
@@ -79,7 +80,7 @@ export const engineeringWorks: BuildingDef = {
     // side and back windows
     archWindow(b, 1.2, 2.2, { at: [O.x - O.w / 2, 1.0, O.z], facing: '-x', head: 'round', frame, glass });
     archWindow(b, 1.4, 2.4, { at: [O.x - O.w / 2, 4.4, O.z], facing: '-x', head: 'round', frame, glass });
-    for (const x of [6.5, 9.5]) b.window(1.2, 2.0, { at: [O.x + x, 1.0, O.z - O.d / 2], facing: '-z', frame, glass });
+    for (const x of [6.5, 9.5]) flatWindow(b, 1.2, 2.0, { at: [O.x + x, 1.0, O.z - O.d / 2], facing: '-z', frame, glass });
 
     // ---- the gateway, with the works clock over it, and the yard wall
     const gx = 6.2;
@@ -132,8 +133,8 @@ export const engineeringWorks: BuildingDef = {
       archWindow(b, 2.0, 3.0, { at: [E.x + E.w / 2, M.h + 2.9, z], facing: '+x', head: 'round', frame: stone, glass });
     }
     // the front gable over the office roof, and the big doors in the back gable for the finished engines
-    b.window(2.4, 0, { at: [E.x, E.h + 0.6, ef + 0.2], facing: '+z', shape: 'circle', frame: stone, glass });
-    b.window(2.4, 0, { at: [E.x, E.h + 0.6, eb - 0.2], facing: '-z', shape: 'circle', frame: stone, glass });
+    flatWindow(b, 2.4, 0, { at: [E.x, E.h + 0.6, ef + 0.2], facing: '+z', shape: 'circle', frame: stone, glass });
+    flatWindow(b, 2.4, 0, { at: [E.x, E.h + 0.6, eb - 0.2], facing: '-z', shape: 'circle', frame: stone, glass });
     b.panel(6.2, 7.6, stone, { at: [E.x, 0, eb], facing: '-z', shape: 'round', depth: 0.05 });
     b.panel(5.4, 7.2, P.oakDark, { at: [E.x, 0, eb], facing: '-z', shape: 'round', depth: 0.1 });
     b.panel(0.1, 5.4, P.timberBlack, { at: [E.x, 0, eb], facing: '-z', depth: 0.14 });

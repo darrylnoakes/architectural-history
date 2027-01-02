@@ -1,4 +1,5 @@
 import { P, linspace, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam } from './shared';
 
 /** A ring of alternating-colour voussoirs round a semicircular arch in a wall facing +Z (local frame). */
@@ -58,7 +59,7 @@ export const victorianMarketHall: BuildingDef = {
       const zs = spread(5, -D / 2 + 0.6, D / 2 - 0.6);
       for (const z of zs) {
         b.panel(1.9, 3.6, yellow, { at: [xf, 2.1, z], facing, shape: 'round', depth: 0.05 });
-        b.window(1.5, 3.3, { at: [xf, 2.2, z], facing, shape: 'round', frame: iron, bars: [2, 3], border: 0.06 });
+        flatWindow(b, 1.5, 3.3, { at: [xf, 2.2, z], facing, shape: 'round', frame: iron, bars: [2, 3], border: 0.06 });
       }
       for (const z of linspace(6, -D / 2 + 0.6, D / 2 - 0.6)) b.panel(0.5, EH - 0.85, red, { at: [xf, 0.5, z], facing, depth: 0.18 });
     }
@@ -144,7 +145,7 @@ export const victorianMarketHall: BuildingDef = {
         for (const sx of [-1, 1]) {
           for (const x of main ? [5.0, 7.6] : [5.6]) {
             b.panel(1.8, 3.9, yellow, { at: [sx * x, 1.6, zf], shape: 'round', depth: 0.05 });
-            b.window(1.4, 3.6, { at: [sx * x, 1.7, zf], shape: 'round', frame: iron, bars: [2, 3], border: 0.06 });
+            flatWindow(b, 1.4, 3.6, { at: [sx * x, 1.7, zf], shape: 'round', frame: iron, bars: [2, 3], border: 0.06 });
           }
         }
         if (main) {
@@ -155,7 +156,7 @@ export const victorianMarketHall: BuildingDef = {
           b.panel(5.6, 0.7, stone, { at: [0, springY + archR + 0.75, zf], depth: 0.08 }); // name panel
           b.panel(4.8, 0.3, tint(stone, -0.25), { at: [0, springY + archR + 0.95, zf], depth: 0.1 });
         } else {
-          b.window(1.8, 1.8, { at: [0, EH + 1.1, zf], shape: 'circle', frame: stone, bars: [2, 2] });
+          flatWindow(b, 1.8, 1.8, { at: [0, EH + 1.1, zf], shape: 'circle', frame: stone, bars: [2, 2] });
         }
       });
     }
