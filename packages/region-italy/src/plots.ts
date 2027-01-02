@@ -433,6 +433,10 @@ plots.push(
     [310.5, 254.5, E, 'capannone', 1977],
     [310.5, 296, E, 'capannone', 1983],
     [351, 234, W, 'capannone', 1988],
+    // the estate east of the car factory, on the street laid out for it
+    [498, 20, S, 'capannone', 1969],
+    [541, 20.5, S, 'capannone', 1973],
+    [552, 77, N, 'capannone', 1979],
   ]),
   // (its lorry gate at the south end of its front, nearest the ring road)
   ...lots('logistica', 'officina', [[362, 290, W, 'logistics-hub', 2008]]),

@@ -94,22 +94,26 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   if (barren && fertile < 1) c3.lerp(c4, 1 - fertile);
   let core = 0;
   let inTown = 0;
+  let bare = 0;
   if (env.built) {
-    for (const [bx, bz, e] of env.built) {
+    for (const [bx, bz, e, worn] of env.built) {
       const rb = Math.hypot(x - bx, z - bz);
       const t = 1 - smoothstep(e * 0.72, e * 1.08, rb + (nz - 0.5) * 34);
       if (t <= 0) continue;
       // (at its rim a patch is as faint as any patch gets, so the strongest of them changes smoothly)
       inTown = Math.max(inTown, t);
       core = Math.max(core, 0.3 + 0.45 * (1 - smoothstep(25, e, rb)));
+      if (worn) bare = Math.max(bare, worn * t);
     }
   } else {
     core = 0.3 + 0.45 * (1 - smoothstep(25, env.extent, r));
     inTown = 1 - smoothstep(env.extent * 0.72, env.extent * 1.08, r + (nz - 0.5) * 34);
   }
-  c3.lerp(c1, core);
+  c3.lerp(c1, Math.max(core, bare));
   over(out, c3, inTown);
-  out.open = inTown;
+  // (the shader's patches of grass, and the yards it paints round the plots, keep off ground that is worn bare)
+  out.open = inTown * (1 - bare);
+  out.plots = 1 - bare;
 
   // high ground is rougher and darker (in the desert it is bare rock)
   hex(0x7f9858, c1);
@@ -153,10 +157,10 @@ function riverBanks(land: Land, x: number, z: number, out: Paint) {
     const t = q.e / run;
     const inside = Math.max(0, q.inner);
     // (at the crest the turf begins at once; a slip-off slope grasses over little by little)
-    const bare = inside > 0.12 ? 1 - smoothstep(0.55, 1, t + (valueNoise(x * 0.21, z * 0.21) - 0.5) * 0.5) : 1 - smoothstep(0.8, 1, t);
+    const bare = inside > 0.12 ? 1 - smoothstep(0.55, 1, t + (valueNoise(x * 0.08, z * 0.08) - 0.5) * 0.45) : 1 - smoothstep(0.8, 1, t);
     hex(tone.earth, c1).lerp(hex(tone.bar, c3), smoothstep(0.1, 0.45, inside));
     if (mud > 0) c1.lerp(hex(tone.mudTone, c3), 1 - smoothstep(mud * 0.7, mud + 1, q.e));
-    c1.multiplyScalar(0.94 + 0.1 * valueNoise(x * 0.4, z * 0.4));
+    c1.multiplyScalar(0.95 + 0.08 * valueNoise(x * 0.12, z * 0.12));
     over(out, c1, bare * (q.course > 0 && q.half < 3 ? 0.75 : 1));
     out.plots = Math.min(out.plots, 1 - bare);
     return;

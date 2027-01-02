@@ -71,6 +71,18 @@ export class Roadworks extends RoadNet {
     super(ground, o.grass ?? P.grass, o.side === 'left' ? -1 : 1);
   }
 
+  /** Direction signs drawn by themselves (`signsProp`), for a country that changed their colour while the road stayed. */
+  private apart: ((L: Bags, color?: number) => void)[] = [];
+  drawSigns(b: Builder, color: number): void {
+    this.settle();
+    const L = new Bags();
+    for (const f of this.apart) f(L, color);
+    L.flush(b, { jitter: false, shade: false });
+  }
+  private hang(f: (L: Bags, color?: number) => void, apart?: boolean): void {
+    if (apart) this.apart.push(f);
+    else this.later.push((L) => f(L));
+  }
   private get sign(): number {
     return this.o.signs ?? (this.o.american ? SIGNS.green : SIGNS.blue);
   }
@@ -875,11 +887,10 @@ export class Roadworks extends RoadNet {
     });
   }
   /** A gantry with direction signs over one side of a road, for traffic in direction `dir` along its line. */
-  gantry(w: Way, where: number | [number, number], dir: 1 | -1 = 1, o: { exit?: boolean; style?: 'lattice' | 'beam'; arm?: boolean; color?: number } = {}): this {
+  gantry(w: Way, where: number | [number, number], dir: 1 | -1 = 1, o: { exit?: boolean; style?: 'lattice' | 'beam'; arm?: boolean; color?: number; apart?: boolean } = {}): this {
     const s = typeof where === 'number' ? where : w.line.beside(...where).s;
     const side = (dir * this.drive) as 1 | -1;
-    const color = o.color ?? this.sign;
-    this.later.push((L) => {
+    this.hang((L, color = o.color ?? this.sign) => {
       const t = w.style;
       const outer = w.outer(side, s) + 1.3;
       // (z runs to the right of the traffic: where it keeps left, the verge is at negative z)
@@ -904,22 +915,22 @@ export class Roadworks extends RoadNet {
       const ends: [number, number] = m > 0 ? [inner, outer] : [-outer, -inner];
       const feet: [number, number] = m > 0 ? [foot(inner), foot(outer)] : [foot(outer), foot(inner)];
       gantry(L, F, ends[0], ends[1], boards, { style: o.style ?? (this.o.american ? 'lattice' : 'beam'), arm: o.arm && !wide ? (m > 0 ? 'z1' : 'z0') : undefined, foot: feet });
-    });
+    }, o.apart);
     return this;
   }
 
   /** A direction sign on posts on the verge for traffic in direction `dir`. */
-  verge(w: Way, where: number | [number, number], dir: 1 | -1 = 1, o: { w?: number; h?: number; look?: Partial<SignLook>; off?: number } = {}): this {
+  verge(w: Way, where: number | [number, number], dir: 1 | -1 = 1, o: { w?: number; h?: number; look?: Partial<SignLook>; off?: number; apart?: boolean } = {}): this {
     const s = typeof where === 'number' ? where : w.line.beside(...where).s;
     const side = (dir * this.drive) as 1 | -1;
-    this.later.push((L) => {
+    this.hang((L, color = this.sign) => {
       const width = o.w ?? 3.6;
       const off = side * (w.outer(side, s) + (o.off ?? 0.9) + width / 2);
       const F = w.frame(s, off, dir);
       const p = F(0, 0, 0);
-      vergeSign(L, (x, y, z) => F(x, y - 0.35, z), width, o.h ?? 2.4, { color: this.sign, lines: 3, arrow: 'none', ...o.look });
+      vergeSign(L, (x, y, z) => F(x, y - 0.35, z), width, o.h ?? 2.4, { color, lines: 3, arrow: 'none', ...o.look });
       void p;
-    });
+    }, o.apart);
     return this;
   }
 
@@ -1218,6 +1229,8 @@ export interface RoadPlan {
   traffic(b: Builder, ground: Ground, o?: TrafficOpts): void;
   /** The roads as a site prop. */
   prop(id: string, since?: number, until?: number): SiteProp;
+  /** The gantries and signs laid with `apart`, in a colour of their own years. */
+  signsProp(id: string, color: number, since?: number, until?: number): SiteProp;
   /** Their traffic as another, so that the cars can change with the age while the road stays. */
   trafficProp(id: string, since?: number, until?: number, o?: TrafficOpts): SiteProp;
   /** Circles for `site.clearings`. */
@@ -1249,6 +1262,7 @@ export function roadworks(o: RoadworksOpts, plan: (w: Roadworks) => void): RoadP
     build: (b, ground) => on(ground).draw(b),
     traffic: (b, ground, t) => on(ground).traffic(b, t),
     prop: (id, since, until) => ({ id, ...span(since, until), build: (b, ground) => on(ground).draw(b) }),
+    signsProp: (id, color, since, until) => ({ id, ...span(since, until), build: (b, ground) => on(ground).drawSigns(b, color) }),
     trafficProp: (id, since, until, t) => ({ id, ...span(since, until), build: (b, ground) => on(ground).traffic(b, t) }),
     clearings: (ground = flat, margin) => on(ground).clearings(margin),
     patches({ step = 3, margin = 12, within } = {}) {

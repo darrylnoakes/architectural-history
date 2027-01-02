@@ -1,6 +1,7 @@
 import { plots } from '../plots';
 import { WALL } from '../town-walls';
 import { CONVENT, DUOMO_SQUARE, MARKET_SQUARE, PIAZZA, PORTAL, ROCCA, SPUR, STATION_SQUARE, field, south, type P2 } from './plan';
+import { goodsGround } from './goods';
 import { RAIL, railUp } from './railway';
 import { VICOLI, roads } from './roads';
 import { block, meet, sizeOf, stays, strips, type Block } from './sizes';
@@ -78,10 +79,14 @@ wall(15, WALL.north, WALL.east, WALL.north, [0, -1], false);
 wall(WALL.east, WALL.north, WALL.east, -15, [1, 0], false);
 wall(WALL.east, 15, WALL.east, WALL.river, [1, 0], false);
 
+// (and the points of the two northern bastions)
+for (const x of [-163, 163]) put({ ...block(x, -142, 34, 34, 0), from: BAST, to: Infinity, kind: 'wall' });
+
 for (const b of strips(RAIL.filter(([x]) => Math.abs(x) < 900), 5)) put({ ...b, d: b.d + railUp(b.x) * 1.6, from: 1864, to: Infinity, kind: 'rail' });
 for (const [plan, from] of [[autostrada, MOTORWAY_YEAR], [tangenziale, RING_YEAR], [roundabouts, ROUND]] as const)
   for (const c of plan.clearings(ground, 1.5)) put({ ...block(c.x, c.z, c.r * 2.1, c.r * 2.1, 0), from, to: Infinity, kind: 'fast' });
 
+for (const g of goodsGround) put(g);
 /** The landmarks of `landmarks.ts`. */
 const LANDMARKS: [x: number, z: number, w: number, d: number, from: number, to: number][] = [
   [163, 203.5, 20, 15, 1864, Infinity], [158, 235, 15, 14, 1960, Infinity], [ROCCA.x, ROCCA.z, 32, 32, 1080, Infinity], [CONVENT.x, CONVENT.z, 38, 34, 1238, Infinity], [SPUR.x + 1, SPUR.z + 3, 52, 48, 1565, Infinity],

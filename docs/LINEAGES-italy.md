@@ -50,7 +50,8 @@ and the England `index.ts` files for examples):
 `packages/region-italy/src/plots.ts` says which lineage stands where, and `src/town/` is everything round
 the plots: `plan.ts` the land and the river, `roads.ts` the streets, `works.ts` the fast roads, `railway.ts`
 the line, `fabric.ts` the ordinary houses that fill the old town, `fill.ts` the gardens and yards on what is
-left, `scenery.ts` the country, `water.ts`, `furniture.ts`, `landmarks.ts`. `taken.ts` is the one
+left, `ends.ts` the side windows of corner houses, `goods.ts` the yards behind the station, `scenery.ts` the
+country near the town and `country.ts` the plain beyond it, `water.ts`, `furniture.ts`, `landmarks.ts`. `taken.ts` is the one
 list of ground that is spoken for, and when: whatever places something asks it first. Because the city keeps
 what it builds, most plots in the old centre carry `keep` and stop at a medieval, Renaissance or Baroque
 building, and the later stages of each lineage stand on plots that appear later (`since`). Every stage of
@@ -60,35 +61,42 @@ every lineage stands somewhere.
 plain, passes the town in one long bend with the walls on its left bank, and leaves to the south-east. A
 slanting weir (pescaia) sends water to the mills: rubble at first, stone from 1150. Hills close in on the
 north (the lord's keep, a friars' convent from 1238, a villa on a spur from 1565); the plain is on the south.
+The town's banks are shingle and turf with reeds, then stakes and boards from 1210, and walls from 1888.
 
 **The town by age.**
 
 - **750 to 190 BC.** Huts above the ford, then an Etruscan-influenced town inside an earth rampart. Woods, small
   fields, a tomb on the road north.
 - **190 BC to AD 560, the colony.** A square net of streets inside the wall, rows of houses along it, tombs along
-  the consular road, an aqueduct (AD 40 to 537), and centuriated fields with vines trained on trees.
+  the consular road, an aqueduct (AD 40; cut in the Gothic War, here in 550), and centuriated fields with vines trained on trees.
 - **560 to 1000.** The net goes out of use. Huts, gardens and ruins lie about inside a wall far too big for them,
   and the woods come back.
 - **1020 to 1500, the commune.** Lanes bend between and across the old lines (`LANES`), houses share side walls,
   and about twenty family towers stand over them. The houses built into the amphitheatre keep its oval. Market
   gardens stay just inside the walls. A suburb grows across the bridge (borgo San Jacopo, from 1210).
 - **1500 to 1860.** The same streets with plastered fronts, a bastioned wall, terraces with olives on the hills,
-  cypress avenues, and farmhouses (case coloniche) on every holding.
+  cypress avenues, and farmhouses (case coloniche) on every holding. Mulberries for the silkworms from about 1550,
+  a little maize from about 1750.
 - **1864 to 1914, united Italy.** The railway and a station outside the walls with its avenue; a second bridge; the
   east wall comes down for a boulevard (1880), the lower west wall for a walk under plane trees (1884); stone
   embankments (lungofiume, 1888 and 1892). By the tracks an Umbertine quarter of apartment houses, gallery
-  tenements and a silk mill; villas (villini) under the hills from 1905; an engineering works from 1906.
+  tenements and a silk mill; villas (villini) under the hills from 1905; an engineering works from 1906. Behind the
+  station a goods yard (1868), coal and timber yards, the state tobacco works (1887) and market gardens, then
+  building plots pegged out before the streets fill.
 - **1926 to 1949.** Public housing and the car factory. In 1944 the houses by the old bridge are blown up, as at
   Florence, and lie in rubble until they are rebuilt in the 1950s.
 - **1954 to 1980, the boom.** Two INA-Casa neighbourhoods, then palazzine street after street beyond the railway;
   the motorway (1962), the ring road with its own river bridge (1972), a megastructure (1978), an artisans' zone.
 - **1985 to today.** Terraced villette, cooperative flats on PEEP land, a shopping centre (1993), a logistics hub
-  (2008), low-energy flats. The centre is closed to cars from 1992, and a footbridge crosses in 2008.
+  (2008), low-energy flats. The centre is closed to cars from 1992, when its streets are
+  laid with sandstone slabs, and a footbridge crosses in 2008.
 
 **The fast roads** are laid by the kit's `roadworks`, so nothing crosses them on the level.
 
 - The **autostrada** (1962; the Autostrada del Sole was built from 1956 to 1964) leaves a tunnel in the hills, crosses
-  the river plain on a viaduct, and has one trumpet junction, so that everybody passes one toll plaza. Green signs.
+  the river plain on a viaduct, and has one trumpet junction, so that everybody passes one toll plaza. The
+  signs on it are blue until 1971 and green after: green came with the ministry's circular of 20 December 1969. The
+  approach road has green ones from the start.
 - The **tangenziale** (1972) has two carriageways but is not a motorway, so its signs are blue. It bridges the river
   and the railway, and a diamond joins it to the road south. Its two ends are ordinary crossroads until 1998, then
   roundabouts: Italian towns take to them in the 1990s.

@@ -9,7 +9,9 @@ import { RAIL } from './railway';
  * The autostrada (its two carriageways open with its toll station in 1962: the Autostrada del Sole, Milan to Naples, was
  * built from 1956 to 1964) comes out of a tunnel in the northern hills, crosses the river plain on a long viaduct and
  * goes on south. Its one junction is a trumpet, as at nearly every Italian toll station: everybody passes the one plaza.
- * Its signs are green.
+ * The signs on it are blue at first, like those of any main road, and green after the ministry's circular of 20 December
+ * 1969 (here from 1971, when the boards have been changed); on the approach road and the toll station they are green from
+ * the start.
  *
  * The tangenziale of 1972 is a main road with two carriageways, not a motorway, so its signs are blue. It leaves the
  * motorway's approach road at the west end of Viale Europa, goes round the south of the town, over the river and the
@@ -51,8 +53,9 @@ export const autostrada: RoadPlan = roadworks({ side: 'right', age: '1970s', sig
   if (s) {
     w.tollPlaza(s, [-385.5, 412], { booths: 3 });
   }
-  w.gantry(m, [-606, 120], 1, { exit: true });
-  w.verge(m, [-650, 690], -1);
+  w.gantry(m, [-606, 120], 1, { exit: true, apart: true });
+  w.verge(m, [-650, 690], -1, { apart: true });
+  w.verge(s ?? m, [-383, 340], 1);
 });
 
 /** The road round the south of the town, from Viale Europa to the eastern road. */
@@ -89,6 +92,8 @@ export const roadProblems = (): string[] => plans.flatMap(([p]) => p.problems(gr
 
 export const roadProps = [
   autostrada.prop('road-autostrada', MOTORWAY_YEAR),
+  autostrada.signsProp('road-autostrada-signs-blue', SIGNS.blue, MOTORWAY_YEAR, 1971),
+  autostrada.signsProp('road-autostrada-signs-green', SIGNS.green, 1971),
   tangenziale.prop('road-tangenziale', RING_YEAR),
   roundabouts.prop('road-roundabouts', ROUND),
   // the traffic of each age (the motor years begin with the Seicento of 1955 and the Cinquecento of 1957)

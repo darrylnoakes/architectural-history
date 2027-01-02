@@ -133,6 +133,8 @@ export const roads: Road[] = [
   // ---- the factories' street, on the far bank beside the railway
   r('via-dell-industria', 'main', [[430, -25], [446, 2], [462, 52], [474, 112], [480, 160]], 1926),
   n2('via-dell-industria-2', [[462, 52], [520, 46], [580, 52]], 1956),
+  // (carried round to the east road when the sheds come)
+  n2('via-dell-industria-3', [[580, 52], [589, 45], [591, 32], [584, -12]], 1968),
   r('via-del-ponte-nuovo', 'main', [PONTE3.ends[0], [428, 124], [450, 114], [474, 112]], 1972),
   // ---- the villas at the foot of the hills, and the lane from them down to the western road
   n2('viale-dei-villini', [[3.6, -205], [-235, -205]], 1905),

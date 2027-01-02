@@ -42,16 +42,16 @@ export const landmarks: SiteProp[] = [
     // the aqueduct strides in from the hills on arches to a distribution tank outside the north gate
     id: 'aqueduct',
     since: 40,
-    until: 537,
+    until: 550,
     build(b, ground) {
       arcade(b, ground, AQ_FROM, AQ_TO, AQ_TOP);
       b.box(7, 8, 7, tint(P.travertine, -0.06), { at: [AQ_TO[0] - 3, 0, AQ_TO[1] + 3], rotY: 0.72 });
     },
   },
   {
-    // cut in the siege of 537 and never mended: the arches stand on in broken lengths
+    // cut in the Gothic War (535 to 554), like the bridge, and never mended: the arches stand on in broken lengths
     id: 'aqueduct-broken',
-    since: 537,
+    since: 550,
     build(b, ground) {
       for (const [t0, t1] of [[0, 0.24], [0.31, 0.52], [0.6, 0.66], [0.78, 0.93]] as [number, number][]) arcade(b, ground, aqAt(t0), aqAt(t1), AQ_TOP);
     },

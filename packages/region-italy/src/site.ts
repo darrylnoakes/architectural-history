@@ -4,7 +4,10 @@ import { fabricProps } from './town/fabric';
 import { fillProps } from './town/fill';
 import { landmarks, levelCrossings } from './town/landmarks';
 import { CENTRE, DUOMO_SQUARE, MARKET_SQUARE, PIAZZA, RADIUS, STATION_SQUARE, river } from './town/plan';
+import { countryProps } from './town/country';
+import { endProps } from './town/ends';
 import { furnitureProps } from './town/furniture';
+import { goodsProps } from './town/goods';
 import { railProps } from './town/railway';
 import { roads } from './town/roads';
 import { sceneryProps } from './town/scenery';
@@ -29,7 +32,7 @@ export const site: Site = {
   trees: [],
   clearings: [...wallClearings, ...roadClearings],
   // (new scenery goes at the end: a prop's place in the list seeds its colours)
-  props: [...wallProps, ...landmarks, ...railProps, ...levelCrossings, ...roadProps, ...wallEndProps, ...fabricProps, ...fillProps, ...sceneryProps, ...waterProps, ...furnitureProps],
+  props: [...wallProps, ...landmarks, ...railProps, ...goodsProps, ...levelCrossings, ...roadProps, ...wallEndProps, ...fabricProps, ...endProps, ...fillProps, ...sceneryProps, ...countryProps, ...waterProps, ...furnitureProps],
   detail: DETAIL,
   detailPatches: PATCHES,
   view: { target: [0, 4, 10], distance: 262, azimuth: 0.55, polar: 0.98 },

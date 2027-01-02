@@ -215,7 +215,8 @@ export function ostiaBlock(b: Builder, ruin: boolean): void {
       b.blob(r, c, { at: [x, g1 + 0.05, z], stretch: [1.3, 0.4, 1.0], detail: 0 });
     }
     // weeds and a fig on the wall tops
-    for (const [x, y, z] of [[-6.2, 13.9, 7.4], [-3.2, 11.0, 7.4], [6.6, 5.6, -1.2], [-6.2, 11.8, 1.6]] as Vec3[]) {
+    const wallTop = (s: 1 | -1, z: number) => topAt([...(s < 0 ? sideL : sideR)].reverse(), D, z - zc);
+    for (const [x, y, z] of [[-3.2, topAt(fTops, W, -3.2), zf - wallT / 2], [-X + wallT / 2, wallTop(-1, 4.6), 4.6], [X - wallT / 2, wallTop(1, -1.2), -1.2], [-X + wallT / 2, wallTop(-1, 1.2), 1.2]] as Vec3[]) {
       b.blob(0.5, P.leafDark, { at: [x, y, z], stretch: [1.2, 0.7, 1.0], detail: 0 });
     }
     // a little shelter of reused tiles over the stair head

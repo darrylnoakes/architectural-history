@@ -175,17 +175,24 @@ export function lorry(L: Layers, f: Fr, cab: number, load: number, long = 3.4): 
   L.box(load, f, -0.95, 0.95, 0.8, long > 5 ? 3.1 : 1.9, -long / 2 - 0.4, long / 2 - 0.1);
   for (const x of [-0.8, 0.8]) for (const z of [-long / 2 + 0.3, long / 2 + 0.7]) L.box(P.black, f, x - 0.15, x + 0.15, 0, 0.8, z - 0.4, z + 0.4);
 }
+/** One face of a wheel, looking to +x or -x. */
+function wheel(L: Layers, color: number, f: Fr, x: number, y: number, z: number, r: number, s: number, n = 7): void {
+  const T = L.of(color);
+  const p = (i: number): Vec3 => f(x, y + Math.cos((i / n) * Math.PI * 2) * r, z + Math.sin((i / n) * Math.PI * 2) * r * s);
+  for (let i = 1; i + 1 < n; i++) T.tri(p(0), p(i + 1), p(i));
+}
 /** A car of some forty triangles for the roads, nose toward local +Z. */
 export function lowCar(L: Layers, f: Fr, color: number): void {
   L.box(color, f, -0.85, 0.85, 0.3, 0.85, -2.05, 2.05);
   L.box(P.windowDark, f, -0.74, 0.74, 0.85, 1.32, -1.6, 0.85);
   L.box(color, f, -0.7, 0.7, 1.32, 1.42, -1.35, 0.5);
-  for (const z of [-1.3, 1.3]) L.box(P.black, f, -0.88, 0.88, 0, 0.55, z - 0.3, z + 0.3);
+  for (const z of [-1.3, 1.3]) for (const s of [1, -1]) wheel(L, P.black, f, s * 0.87, 0.31, z, 0.31, s);
 }
 /** A flat cart on two wheels, its shafts forward (+z). */
 export function cart(L: Layers, f: Fr, load: number | null): void {
   L.box(WOOD, f, -0.65, 0.65, 0.65, 0.78, -1.2, 1.1);
-  for (const x of [-0.75, 0.75]) L.box(tint(WOOD, -0.08), f, x - 0.05, x + 0.05, 0.05, 1.15, -0.6, 0.5);
+  for (const s of [1, -1]) for (const t of [1, -1]) wheel(L, tint(WOOD, -0.08), f, s * 0.75, 0.6, -0.05, 0.58, t, 9);
+  L.box(tint(WOOD, -0.12), f, -0.82, 0.82, 0.52, 0.66, -0.12, 0.02);
   for (const x of [-0.45, 0.45]) L.box(WOOD, f, x - 0.04, x + 0.04, 0.68, 0.76, 1.1, 2.6);
   if (load !== null) L.box(load, f, -0.6, 0.6, 0.78, 1.45, -1.1, 0.8);
 }

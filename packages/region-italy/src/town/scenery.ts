@@ -2,7 +2,7 @@ import { P, mix, tint, valueNoise, type Builder, type SiteProp, type Vec3 } from
 import { CONVENT, PORTAL, ROCCA, SPUR, field, type P2 } from './plan';
 import { roads } from './roads';
 import { block } from './sizes';
-import { Layers, cart, frame, goat, lowTree, rng, straw, wood, type Fr, type LowTree } from './small';
+import { Bag, Layers, cart, frame, goat, lowTree, rng, straw, wood, type Fr, type LowTree } from './small';
 import { beside, free, post, reserve, spans, type Kind } from './taken';
 import { ground } from './works';
 
@@ -11,8 +11,8 @@ import { ground } from './works';
  *
  * The plain is first cleared in patches among oak woods. The Romans rule it into squares for their colonists
  * (centuriation) and train vines up rows of field trees, the arbustum. Much of it goes back to wood and pasture after
- * the sixth century. From the twelfth the vines on living trees (vite maritata, here on field maple and elm, from the
- * 1500s on mulberry too, whose leaves feed the silkworms) line the strips of corn again, and on the hills the olives
+ * the sixth century. From the twelfth the vines on living trees (vite maritata, here on field maple and elm, from
+ * about 1550 on mulberry too, whose leaves feed the silkworms; before that there are few) line the strips of corn again, and on the hills the olives
  * stand on terraces with dry walls. From the fifteenth the land is let in farms of one family each, and a farmhouse
  * (casa colonica) stands on each. All that lasts until the 1950s, when the families leave for the factories within ten
  * years. Since then there are wide bare fields, close rows of vines on wires, and blocks of poplars by the river.
@@ -208,17 +208,20 @@ interface Country {
   wood: number;
   reach: number;
 }
-const COUNTRY: Country[] = [
+export const COUNTRY: Country[] = [
   { from: -760, to: -190, size: [44, 40], crops: [['wood', 4], ['corn', 2], ['pasture', 2.5], ['olives', 0.3]], wood: 0.62, reach: 560 },
   { from: -190, to: 260, size: [56, 56], crops: [['vite', 3.4], ['corn', 2], ['olives', 1], ['orchard', 0.7], ['stooks', 1.2], ['hedge', 1]], wood: 0.42, reach: 620 },
   { from: 260, to: 580, size: [56, 56], crops: [['vite', 2.2], ['corn', 2], ['pasture', 2], ['olives', 0.8], ['wood', 0.8], ['hedge', 1]], wood: 0.46, reach: 600 },
   { from: 580, to: 1040, size: [48, 46], crops: [['wood', 3.2], ['pasture', 3.4], ['corn', 1.4], ['vite', 0.5], ['olives', 0.3]], wood: 0.6, reach: 560 },
   { from: 1040, to: 1290, size: [40, 52], crops: [['vite', 2], ['corn', 2], ['pasture', 1.6], ['stooks', 1], ['olives', 0.6], ['wood', 0.9], ['hedge', 1.2]], wood: 0.48, reach: 600 },
   { from: 1290, to: 1470, size: [40, 52], crops: [['vite', 3], ['corn', 1.6], ['pasture', 1.3], ['stooks', 1], ['olives', 0.9], ['orchard', 0.4], ['hedge', 1]], wood: 0.42, reach: 620 },
-  { from: 1470, to: 1680, size: [42, 56], crops: [['vite', 4.4], ['stooks', 1.1], ['corn', 1], ['olives', 1], ['orchard', 0.6], ['hedge', 0.5]], wood: 0.38, reach: 640 },
-  { from: 1680, to: 1872, size: [42, 56], crops: [['vite', 4.6], ['stooks', 1], ['corn', 0.9], ['olives', 1], ['orchard', 0.7], ['hedge', 0.5]], wood: 0.36, reach: 640 },
-  { from: 1872, to: 1932, size: [44, 58], crops: [['vite', 4.4], ['stooks', 1.1], ['corn', 1], ['olives', 0.9], ['orchard', 0.8], ['hedge', 0.4]], wood: 0.36, reach: 640 },
-  { from: 1932, to: 1959, size: [44, 58], crops: [['vite', 4], ['stooks', 1.1], ['corn', 1.3], ['olives', 0.9], ['orchard', 0.9], ['poplars', 0.5]], wood: 0.38, reach: 640 },
+  { from: 1470, to: 1550, size: [42, 56], crops: [['vite', 4.4], ['stooks', 1.1], ['corn', 1], ['olives', 1], ['orchard', 0.6], ['hedge', 0.5]], wood: 0.38, reach: 640 },
+  { from: 1550, to: 1680, size: [42, 56], crops: [['vite', 4.4], ['stooks', 1.1], ['corn', 1], ['olives', 1], ['orchard', 0.6], ['hedge', 0.5]], wood: 0.38, reach: 640 },
+  { from: 1680, to: 1750, size: [42, 56], crops: [['vite', 4.6], ['stooks', 1], ['corn', 0.9], ['olives', 1], ['orchard', 0.7], ['hedge', 0.5]], wood: 0.36, reach: 640 },
+  // (maize, known since the 1500s, takes a small share of the corn land in the eighteenth century: polenta)
+  { from: 1750, to: 1872, size: [42, 56], crops: [['vite', 4.6], ['stooks', 1], ['corn', 0.5], ['maize', 0.4], ['olives', 1], ['orchard', 0.7], ['hedge', 0.5]], wood: 0.36, reach: 640 },
+  { from: 1872, to: 1932, size: [44, 58], crops: [['vite', 4.4], ['stooks', 1.1], ['corn', 0.5], ['maize', 0.5], ['olives', 0.9], ['orchard', 0.8], ['hedge', 0.4]], wood: 0.36, reach: 640 },
+  { from: 1932, to: 1959, size: [44, 58], crops: [['vite', 4], ['stooks', 1.1], ['corn', 0.7], ['maize', 0.6], ['olives', 0.9], ['orchard', 0.9], ['poplars', 0.5]], wood: 0.38, reach: 640 },
   { from: 1959, to: 1978, size: [62, 70], crops: [['vite', 1.3], ['corn', 2], ['maize', 1.4], ['vines', 1], ['olives', 0.7], ['orchard', 0.9], ['poplars', 1]], wood: 0.42, reach: 615 },
   { from: 1978, to: 1999, size: [66, 74], crops: [['corn', 2], ['maize', 1.6], ['sunflowers', 0.9], ['vines', 1.5], ['olives', 0.8], ['orchard', 0.8], ['poplars', 1.1], ['glass', 0.4]], wood: 0.47, reach: 615 },
   { from: 1999, to: END, size: [66, 74], crops: [['corn', 1.8], ['maize', 1.2], ['sunflowers', 1], ['vines', 1.8], ['olives', 1], ['orchard', 0.7], ['poplars', 0.9], ['glass', 0.5], ['hedge', 0.4]], wood: 0.5, reach: 615 },
@@ -306,8 +309,8 @@ function countryside(L: Layers, c: Country, quarter: number): void {
     };
     switch (crop) {
       case 'vite': {
-        const silk = from >= 1470;
-        const kind = (k: number): LowTree => (silk && k > 0.62 ? 'mulberry' : k > 0.3 ? 'elm' : 'fruit');
+        const silk = from >= 1550 ? 0.62 : from >= 1470 ? 0.95 : 1;
+        const kind = (k: number): LowTree => (k > silk ? 'mulberry' : k > 0.3 ? 'elm' : 'fruit');
         for (const v of [-0.5, -0.17, 0.17]) row(z + v * D + 1, 7.2, kind, (k) => 3.6 + k * 1.4, true);
         break;
       }
@@ -403,11 +406,24 @@ function countryside(L: Layers, c: Country, quarter: number): void {
 
 // ------------------------------------------------------------------ the woods on the hills
 
-/** A wood seen from the valley: crowns only, each a lump of some twenty triangles, thinner with distance. */
+/** One crown of a wood: a skirt in shade and a lighter cap, both pulled out of round so that no two are alike. */
+function crown(under: Bag, cap: Bag, x: number, y: number, z: number, r: number, h: number, n: number, k: number): void {
+  const p = (i: number, s: number, up: number): Vec3 => {
+    const a = ((i % n) / n + k) * Math.PI * 2;
+    const q = r * s * (0.8 + 0.4 * ((k * 91 + (i % n) * 0.618) % 1));
+    return [x + Math.cos(a) * q, y + up * h * (0.88 + 0.24 * ((k * 57 + (i % n) * 0.382) % 1)), z - Math.sin(a) * q];
+  };
+  const top: Vec3 = [x + r * 0.3 * Math.cos(k * 40), y + h, z + r * 0.3 * Math.sin(k * 40)];
+  for (let i = 0; i < n; i++) {
+    under.quad(p(i, 0.75, 0), p(i + 1, 0.75, 0), p(i + 1, 1, 0.6), p(i, 1, 0.6));
+    cap.tri(p(i, 1, 0.6), p(i + 1, 1, 0.6), top);
+  }
+}
+/** A wood seen from the valley: crowns only, of some fifteen triangles each, in looser clumps with distance. */
 function woods(L: Layers, share: number, half: 0 | 1): void {
   const [dark, mid, light] = [mix(P.leafDark, P.olive, 0.25), mix(P.leafDark, P.leaf, 0.35), mix(P.leaf, P.olive, 0.4)];
   for (let ring = 0; ring < 3; ring++) {
-    const [r0, r1, step] = [[0, 520, 11], [520, 900, 18], [900, 1350, 36]][ring];
+    const [r0, r1, step] = [[0, 520, 11.5], [520, 900, 21], [900, 1350, 40]][ring];
     for (let x = -r1; x < r1; x += step) for (let z = -r1; z < r1; z += step) {
       const k = hash(x, z, 31);
       const [X, Z] = [x + k * step, z + ((k * 17) % 1) * step];
@@ -420,12 +436,17 @@ function woods(L: Layers, share: number, half: 0 | 1): void {
       const near = [ROCCA, CONVENT, SPUR].some((q) => Math.hypot(X - q.x, Z - q.z) < q.r * 0.98);
       if (near || n > share + Math.min(0.28, (h - 9) / 110)) continue;
       if (!free(block(X, Z, 3, 3, 0), -700, END, 2)) continue;
-      const s = (ring === 0 ? 1.2 : ring === 1 ? 2.1 : 4) * (0.8 + k * 0.5);
       if (ring === 0 && k > 0.9) {
         put(L, k > 0.95 ? 'cypress' : 'umbrella', X, Z, 11 + k * 3, k);
         continue;
       }
-      L.heap(k < 0.4 ? dark : k < 0.8 ? mid : light, frame(X, h - 0.6, Z, k * 6), 0, 0, [[2.5 * s, 0], [3.7 * s, 4 * Math.min(s, 1.9)], [0, 7.2 * Math.min(s, 1.9)]], ring ? 5 : 6, 0.92);
+      for (let i = 0; i < [1, k > 0.5 ? 2 : 1, 2][ring]; i++) {
+        const q = (k * 37 + i * 0.618) % 1;
+        const [u, v] = [X + (i ? Math.cos(i * 2.2 + k * 6) * step * 0.42 : 0), Z + (i ? Math.sin(i * 2.2 + k * 6) * step * 0.42 : 0)];
+        const r = (ring === 0 ? 4.7 : ring === 1 ? 7.4 : 12) * (0.72 + q * 0.5) * (i ? 0.85 : 1);
+        const tone = q < 0.35 ? dark : q < 0.75 ? mid : light;
+        crown(L.of(tint(tone, -0.035)), L.of(tint(tone, 0.02)), u, ground(u, v) - 0.7, v, r, r * (1.25 + q * 0.5) * (ring === 2 ? 0.7 : 1), ring === 2 ? 4 : 5, q);
+      }
     }
   }
 }

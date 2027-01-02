@@ -188,7 +188,9 @@ export const furnitureProps: SiteProp[] = [
     for (let i = 0; i < 3; i++) cart(L, frame(STATION_SQUARE.x1 - 6 - i * 5, 0.05, STATION_SQUARE.z0 + 6, 1.57), 0x2a2420);
   }),
   one('station-bus-1', 1928, 1975, (L) => lorry(L, frame(STATION_SQUARE.x1 - 9, 0.05, STATION_SQUARE.z0 + 6, 1.57), 0x3f6b52, 0x3f6b52, 6)),
-  one('station-bus-2', 1975, undefined, (L) => lorry(L, frame(STATION_SQUARE.x1 - 9, 0.05, STATION_SQUARE.z0 + 6, 1.57), 0xd8782f, mix(0xd8782f, P.white, 0.15), 7)),
+  // orange from the 1970s, white after the decree of June 2001 let towns choose again, as the old buses wore out
+  one('station-bus-2', 1975, 2008, (L) => lorry(L, frame(STATION_SQUARE.x1 - 9, 0.05, STATION_SQUARE.z0 + 6, 1.57), 0xd8782f, mix(0xd8782f, P.white, 0.15), 7)),
+  one('station-bus-3', 2008, undefined, (L) => lorry(L, frame(STATION_SQUARE.x1 - 9, 0.05, STATION_SQUARE.z0 + 6, 1.57), 0xf0f0ea, mix(0xf0f0ea, 0x2f6f8e, 0.12), 7)),
   { id: 'train-steam', since: 1864, until: 1935, build: (b) => train(b, 'steam') },
   { id: 'train-electric', since: 1935, until: 1994, build: (b) => train(b, 'brown') },
   { id: 'train-modern', since: 1994, build: (b) => train(b, 'modern') },

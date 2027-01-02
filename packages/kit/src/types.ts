@@ -156,9 +156,11 @@ export interface Era {
     /**
      * Where the built-up ground lies, for a town that is not one round patch about the site's centre:
      * each entry is [x, z, radius] in world metres, and the ground is the settlement's inside any of
-     * them. `extent` still says how far out the farmland reaches.
+     * them. `extent` still says how far out the farmland reaches. A fourth number, 0..1, says how much
+     * of that ground is trodden or paved rather than grass, for the close-built middle of an old town
+     * (without it the grass shows through more and more towards the rim).
      */
-    built?: [number, number, number][];
+    built?: [number, number, number, number?][];
     /** Size of one field in the farmland, [width, length] in metres. Long thin cells read as strips. */
     fieldSize?: [number, number];
     /**

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { facingAngle, type Builder, type BuildingDef, type Lineage } from '@ah/kit';
+import { inaCasa, palazzina, umbertine } from './lite';
 
 /*
  * The modern town repeats a few buildings many times over: seventy palazzine, fifty blocks of public housing. A copy
@@ -13,6 +14,8 @@ const MASS = new Set([
   'cooperative-flats', 'social-housing-today', 'capannone', 'liberty-villa', 'bar-and-pensione', 'baroque-townhouse', 'renaissance-house', 'casa-a-schiera',
 ]);
 const FULL = 3;
+/** The commonest three are drawn again for their copies. */
+const LITE: Record<string, (b: Builder) => void> = { palazzina, 'ina-casa': inaCasa, 'umbertine-apartments': umbertine };
 
 /** Panels (windows, shutters, doors, plaques) as single sheets: their edges, a few centimetres deep, and their hidden backs are left out. */
 function sheets(b: Builder): void {
@@ -100,6 +103,7 @@ export function lean(l: Lineage): Lineage {
         def: {
           ...def,
           build(b: Builder) {
+            if (b.variant > FULL && LITE[def.id]) return LITE[def.id](b);
             if (b.variant > 0) sheets(b);
             if (b.variant > FULL && MASS.has(def.id)) plain(b);
             def.build(b);

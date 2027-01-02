@@ -1,6 +1,7 @@
 import { P, mix, tint, type SiteProp } from '@ah/kit';
 import { field, type P2 } from './plan';
 import { Layers, awning, cart, frame, goat, hedge, jars, lowCar, lowTree, pen, rng, straw, wood, type Fr, type LowTree } from './small';
+import { PAVED } from './fabric';
 import { during, nearest } from './taken';
 import { ground } from './works';
 
@@ -83,7 +84,7 @@ function fill(n: number): Filled {
       }
   };
   for (const t of during(from, to > 1860 ? to : to + 9)) {
-    lay(hit, t, 0.9);
+    lay(hit, t, t.kind === 'road' && PAVED.has(t.id!) ? 3 : 0.9);
     if (t.kind === 'house' || (t.kind === 'plot' && t.w < 40)) lay(lived, t, reach + 3);
   }
   // (nothing within five metres of the water; asked of a coarse grid first)
@@ -191,7 +192,7 @@ function draw(L: Layers, s: Spot, year: number): void {
   };
   const fruit = (): [LowTree, number] => {
     const k = r();
-    return k < 0.55 ? ['fruit', 3.6 + r()] : k < 0.72 ? ['olive', 4] : k < 0.88 || year < 1000 ? ['fruit', 4.6] : year > 1480 ? ['mulberry', 4.8] : ['elm', 5];
+    return k < 0.55 ? ['fruit', 3.6 + r()] : k < 0.72 ? ['olive', 4] : k < 0.88 || year < 1000 ? ['fruit', 4.6] : year >= 1550 ? ['mulberry', 4.8] : ['elm', 5];
   };
   const walled = year < 1864 && w * d > 70;
   const stone = mix(P.rubble, P.pietraForte, 0.5);
