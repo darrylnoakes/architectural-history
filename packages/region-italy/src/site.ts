@@ -1,6 +1,6 @@
 import type { Site } from '@ah/kit';
 import { wallClearings, wallEndProps, wallProps } from './town-walls';
-import { fabricProps } from './town/fabric';
+import { fabricProps, surface } from './town/fabric';
 import { fillProps } from './town/fill';
 import { landmarks, levelCrossings } from './town/landmarks';
 import { CENTRE, DUOMO_SQUARE, MARKET_SQUARE, PIAZZA, RADIUS, STATION_SQUARE, river } from './town/plan';
@@ -27,6 +27,7 @@ export const site: Site = {
   river,
   relief: ground,
   roads,
+  streets: { surface },
   squares: [PIAZZA, DUOMO_SQUARE, MARKET_SQUARE, STATION_SQUARE],
   // (the woods, the olives and the cypresses are planted by the region: scenery.ts)
   trees: [],

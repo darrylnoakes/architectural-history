@@ -222,6 +222,15 @@ const OLD_STREETS: [string, number][] = [
 ];
 /** The streets of the old town, whose paving runs to the walls: no garden comes nearer than that. */
 export const PAVED = new Set([...OLD_STREETS.map(([id]) => id), ...Object.keys(LANES)]);
+const STONE = new Set([...PAVED].filter((id) => id !== 'via-roma' && !VICOLI[id]));
+/** What the streets closed to cars are laid with. (A second sheet of stone over the asphalt would show through it from afar.) */
+export const surface = (id: string, year: number): 'setts' | undefined => (year >= FOOT && STONE.has(id) ? 'setts' : undefined);
+/** How far from its middle a street's pavement reaches, in the ages that have pavements (`STREET_STYLES` of the engine). */
+function kerbed(id: string, main: boolean, year: number): number {
+  if (year < 1750) return 0;
+  const [m, l] = year < 1900 || surface(id, year) ? [4.8, 3.7] : year < 1945 ? [5, 3.9] : [5.2, 4.2];
+  return main ? m : l;
+}
 function alleys(b: Builder, ground: (x: number, z: number) => number, year: number, to: number): void {
   const L = new Layers();
   const ribbon = (color: number, l: P2[], half: number, up: number, off = 0) => {
@@ -236,9 +245,13 @@ function alleys(b: Builder, ground: (x: number, z: number) => number, year: numb
     });
     for (let i = 0; i + 1 < edge.length; i++) T.quad(edge[i][0], edge[i + 1][0], edge[i + 1][1], edge[i][1]);
   };
-  /** Slabs of grey sandstone over the carriageway, with a gutter down the middle and, in the main streets, two lines of paler stone. */
-  const slabs = (l: P2[], half: number) => {
-    ribbon(mix(P.pietraSerena, 0xa9a08e, 0.55), l, half, 0.1);
+  /** From house wall to house wall, or from the pavement to the walls where there is one. */
+  const paving = (l: P2[], half: number, kerb: number) => {
+    if (!kerb) ribbon(flags, l, half, 0.045);
+    else if (half > kerb) for (const s of [1, -1]) ribbon(flags, l, (half - kerb) / 2 + 0.02, 0.045, (s * (half + kerb)) / 2);
+  };
+  /** In the streets of stone, a gutter down the middle and, in the main ones, two lines of paler stone. */
+  const gutters = (l: P2[], half: number) => {
     if (half > 3) for (const o of [half - 0.5, 0.5 - half]) ribbon(mix(P.travertine, P.pietraSerena, 0.3), l, 0.14, 0.112, o);
     ribbon(mix(P.pietraSerena, 0x5c5a55, 0.35), l, 0.12, 0.112);
   };
@@ -267,16 +280,16 @@ function alleys(b: Builder, ground: (x: number, z: number) => number, year: numb
       ribbon(flags, l.pts, 1.6, 0.085);
       aprons(l.pts, 1.6, 3.4);
     } else {
-      ribbon(flags, l.pts, 4.25, 0.045);
+      paving(l.pts, 4.25, kerbed(id, false, year));
       aprons(l.pts, 4.25, 6.4);
-      if (year >= FOOT) slabs(l.pts, 2.5);
+      if (surface(id, year)) gutters(l.pts, 2.1);
     }
   }
   for (const [id, half] of OLD_STREETS) {
     const q = roads.find((v) => v.id === id)!;
     if ((id !== 'via-roma' || year >= 1180) && (q.since ?? -900) <= year && (q.until ?? END) > year) {
-      if (year >= FOOT && id !== 'via-roma') slabs(q.pts as P2[], 3.5);
-      ribbon(flags, q.pts as P2[], half, 0.045);
+      if (surface(id, year)) gutters(q.pts as P2[], half > 5 ? 3.2 : 2.1);
+      paving(q.pts as P2[], half, kerbed(id, half > 5, year));
       aprons(q.pts as P2[], half, half + 2.2);
     }
   }
@@ -306,7 +319,7 @@ function beside(h: Lot, from: number, to: number): Beside {
 }
 
 export const fabricProps: SiteProp[] = [
-  ...[-190, 560, 1020, 1090, 1180, 1300, 1750, 1885, 1925, FOOT].map((since, i, all): SiteProp => ({ id: `paving-${since}`, since, until: all[i + 1], build: (b, g) => alleys(b, g, since, all[i + 1] ?? END) })),
+  ...[-190, 560, 1020, 1090, 1180, 1300, 1750, 1885, 1900, 1925, 1945, FOOT].map((since, i, all): SiteProp => ({ id: `paving-${since}`, since, until: all[i + 1], build: (b, g) => alleys(b, g, since, all[i + 1] ?? END) })),
   ...[...groups.entries()].sort((a, b) => a[1].from - b[1].from).map(([id, g]): SiteProp => ({
     id: `houses-${id.replace(/:/g, '-')}`,
     since: g.from,
