@@ -272,7 +272,7 @@ class Carriageway {
   readonly main: boolean;
   private readonly box: [number, number, number, number];
   constructor(readonly road: Road, st: StreetStyle) {
-    this.half = roadWidth(road.kind, st) / 2;
+    this.half = carriageway(road, st) / 2;
     this.main = road.kind === 'main' || road.kind === 'highway';
     const [xs, zs] = [road.pts.map((p) => p[0]), road.pts.map((p) => p[1])];
     this.box = [Math.min(...xs) - 12, Math.min(...zs) - 12, Math.max(...xs) + 12, Math.max(...zs) + 12];
