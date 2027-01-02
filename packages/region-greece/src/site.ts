@@ -57,6 +57,7 @@ export const site: Site = {
   clearings,
   // props draw their chances from their place in this list: add new ones at the end of their own list, not in between
   props: [...waterProps, ...wallProps, ...railProps, ...dugProps, ...sceneryProps],
-  // (from the east over the first hamlet: the terrace behind it, the rock on the left, the sea on the right)
-  view: { target: [160, 4, 85], distance: 310, azimuth: 1.22, polar: 1.15 },
+  // (from the north-east, over the first village: the terrace and the forum behind it, and the whole rock at the back, which
+  // is what there is to see in the years when the town has shrunk to it. The sea and the new town lie behind the camera.)
+  view: { target: [105, 8, 165], distance: 405, azimuth: 2.2, polar: 1.15 },
 };

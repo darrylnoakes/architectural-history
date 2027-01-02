@@ -50,6 +50,7 @@ plot/no-street | village-14 | | - | a house of the first village, whose houses s
 plot/no-street | village-16 | | - | a house of the first village, whose houses stand as they please about a few trodden paths
 plot/no-street | e5n-3-o | | - | no house stands here from 1370 to 1701: its lane was given up in 1475 and a new one comes in 1680
 plot/no-street | e5n-4-o | | - | no house stands here from 1358 to 1699: its lane was given up in 1475 and a new one comes in 1680
+plot/no-street | ww-3-a | | - | no house stands here from 74 BC to AD 20: the city is empty, and the street runs only as far as the next lane
 plot/no-street | berbati-kiln | | - | a potter's yard outside the houses, a few steps from the country road
 plot/no-street | terrace-house | | - | the mansion's yard and gate look south over its garden; the village road passes at its side
 plot/no-street | rock-citadel | | - | from 1700 the road comes in along the front edge from the corner, as the bridge before the gate asks
@@ -82,6 +83,6 @@ street/water | harbour-road | harbour-gate | 42 | the timber bridge of the land 
 # ---- the railway and the motorway
 rail/street | railway-metre* | harbour-road* | 22 | a level crossing with its gates and the keeper's hut
 rail/street | railway-metre* | new-station-road | 16 | a level crossing
-scenery/scenery | motorway-carriageways | motorway-south | 1600 | the road to the south leaves the older motorway here: the new lanes run on beside and over its edge
+scenery/scenery | motorway-carriageways | motorway-south | 200 | the lanes of the junction open from the motorway's edge and close into it, and its pillar stands in the middle
 scenery/scenery | paving-square | square-1890 | 5 | the kiosk and lamps of 1890 stand on the paving of the square
 scenery/water | quay-plain | river | 5 | the caiques lie on the water of the gulf beside the plain quay

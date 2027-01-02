@@ -35,6 +35,8 @@ reserve(0, Z.suburban, 240, 34, 0, 2005, Infinity);
 reserve(0, Z.motorway, 1500, 33, 0, 1969, Infinity);
 reserve(0, Z.motorway, 330, 46, 0, 1969, Infinity);
 reserve(-385, -160, 100, 100, 0, 2008, Infinity);
+reserve(-262, -234, 262, 17, 0, 2008, Infinity);
+reserve(-285, -192, 110, 8, 0, 2008, Infinity);
 reserve(X.viaduct, 210, 56, 740, 0, 2008, Infinity);
 // the main square, and the ground before the great spring
 reserve(147.5, -370.5, 47, 36, 0, 1858, Infinity);

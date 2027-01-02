@@ -255,8 +255,8 @@ into it: a card may say so. The plan is in `packages/region-greece/src`: `town/p
   lip at (50, 8). The temple hill is a rise of 3 m at (-72, 96), the theatre a hollow at (-200, 32) with the odeion behind it at
   (-200, 110). The harbour road and the south road go up and down it by ramps. Its south side comes down to the torrent in a bank
   from z 256 to 284, held in steps by walls of field stone with olives and figs between them, and two paths go down it to the water.
-- **Opening view.** From the east at (160, 85): the first hamlet in front, the terrace town in the middle, the rock on the
-  left and the sea on the right.
+- **Opening view.** From the north-east at (105, 165): the first village in front, the terrace town and the forum in the middle, the
+  whole rock behind them, so that there is something to see in the thin years too. The sea and the new town of 1858 lie behind the camera.
 - **Forum.** Open ground x -76 to 70, z 142 to 190: the council hall and later the temple on its podium at the west, the long stoa at the
   south (-5, 205), the basilica at the east (92, 160), the arch on the harbour road at the north (0, 122). The Frankish and Byzantine
   church (-34, 160) stands in it.
@@ -294,7 +294,9 @@ into it: a card may say so. The plan is in `packages/region-greece/src`: `town/p
   1926 to 1933 are on its west side.
 - **Railways and motorway.** The metre-gauge line is z -300 (1885, out of use from 2011) with its station at (177, -310); the
   suburban line z -248 with its station at (354, -254) from 2005; the motorway z -210 from 1969, and its branch to the south on x -430 from 2008, on a
-  bank, the viaduct and into a tunnel at z 508.
+  bank, the viaduct and into a tunnel at z 508. The branch leaves by a junction on two levels at x -400: the way out climbs on the north
+  side and turns left over the motorway on a bridge 7.2 m up, with one pillar in the middle and one at the verge; the way in joins from
+  the south side. Traffic turns only between the east and the south.
 - **Outside the town.** Cemetery roads by the harbour gate; the games' ground with stadium (232, 432), wrestling school (286, 345) and
   guest house (284, 394); the shore basilica (-228, -437) and the friars' house (-352, -418); the monastery (176, 500); farms at the edges of the
   plain; the hotel of 1961 on a low bluff (-505, -437), and rooms to let along the beach.

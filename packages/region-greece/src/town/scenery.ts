@@ -1,7 +1,7 @@
 import { P, bus, coach, currantFloor, donkey, lamp, mix, oliveTree, tent, threshingFloor, tint, tractor, type SiteProp } from '@ah/kit';
 import { plots } from '../plots';
 import { AVENUES, BLUFF, ROCK, X, Z, ground, inland, knoll, relief, rock, terrace, type P2 } from './plan';
-import { SOUTH_LINE, TUNNEL_Z, motorwayY } from './railway';
+import { JOIN_Z, SLIPS, TUNNEL_Z, motorwayY, southY } from './railway';
 import { E1, E2, E3 } from './roads';
 import { Layers, awning, cart, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
 import { freeIn, nearIn, reserve } from './taken';
@@ -561,31 +561,41 @@ const traffic = (id: string, a: number, c: number, step: number, kind: (k: numbe
     }
     L.add(b);
   });
+/** Sets down a car, or on the slow lane now and then a lorry. */
+const vehicle = (L: Layers, r: () => number, paint: number[]) => (x: number, y: number, z: number, rot: number, slow: boolean): void => {
+  const f = frame(x, y + 0.06, z, rot);
+  if (slow && r() < 0.4) lorry(L, f, paint[Math.floor(r() * paint.length)], [P.white, 0x3d6a8a, P.terracotta][Math.floor(r() * 3)], 7);
+  else lowCar(L, f, paint[Math.floor(r() * paint.length)]);
+};
 /** On the motorway, on both its carriageways, and on the road to the south. */
 const motorTraffic = (a: number, c: number, step: number): SiteProp =>
   prop(`cars-motorway-${a}`, a, c, (b) => {
     const [L, r] = [new Layers(), rng(step)];
-    const paint = a < 1985 ? PAINT.mid : PAINT.now;
-    const put = (x: number, y: number, z: number, rot: number, lane: number) => {
-      const f = frame(x, y + 0.06, z, rot);
-      if (lane > 10 && r() < 0.4) lorry(L, f, paint[Math.floor(r() * paint.length)], [P.white, 0x3d6a8a, P.terracotta][Math.floor(r() * 3)], 7);
-      else lowCar(L, f, paint[Math.floor(r() * paint.length)]);
-    };
+    const put = vehicle(L, r, a < 1985 ? PAINT.mid : PAINT.now);
     for (const s of [-1, 1])
       for (const lane of [3.8, 7.2, 10.7]) {
-        for (let x = -640 + r() * step; x < 640; x += step * (0.4 + r() * 1.2)) if (a < 2008 || s < 0 || x < -424 || x > -318) put(x, Math.abs(x) < 170 ? motorwayY(x) : ground(x, Z.motorway) + 0.1, Z.motorway + s * lane, s > 0 ? Math.PI / 2 : -Math.PI / 2, lane);
+        for (let x = -640 + r() * step; x < 640; x += step * (0.4 + r() * 1.2)) put(x, Math.abs(x) < 170 ? motorwayY(x) : ground(x, Z.motorway) + 0.1, Z.motorway + s * lane, s > 0 ? Math.PI / 2 : -Math.PI / 2, lane > 10);
         if (a < 2008) continue;
-        for (let z = 116 + r() * step; z < TUNNEL_Z - 6; z += step * (0.4 + r() * 1.2)) if (Math.abs(z - Z.torrent) > 34) put(X.viaduct + s * lane, 8.2, z, s > 0 ? Math.PI : 0, lane);
-        for (let i = 4; i + 1 < SOUTH_LINE.length; i++) {
-          const [p, q] = [SOUTH_LINE[i], SOUTH_LINE[i + 1]];
-          if (r() > 0.6) continue;
-          const d = Math.hypot(q.x - p.x, q.z - p.z);
-          const [ux, uz] = [(q.x - p.x) / d, (q.z - p.z) / d];
-          put((p.x + q.x) / 2 - uz * s * lane, (p.y + q.y) / 2 + 0.06, (p.z + q.z) / 2 + ux * s * lane, s > 0 ? Math.atan2(ux, uz) : Math.atan2(-ux, -uz), lane);
-        }
+        for (let z = JOIN_Z + 6 + r() * step; z < TUNNEL_Z - 6; z += step * (0.4 + r() * 1.2)) if (Math.abs(z - Z.torrent) > 34) put(X.viaduct + s * lane, southY(z), z, s > 0 ? Math.PI : 0, lane > 10);
       }
     L.add(b);
   });
+/** On the two ways of the junction, each of two lanes; lorries keep to the right. */
+const junctionTraffic = prop('cars-junction', 2008, END, (b) => {
+  const [L, r] = [new Layers(), rng(47)];
+  const [put, step] = [vehicle(L, r, PAINT.now), 46];
+  for (const pts of SLIPS) for (const lane of [2.4, 6.1]) {
+    let next = r() * step;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [p, q] = [pts[i], pts[i + 1]];
+      const d = Math.hypot(q.x - p.x, q.z - p.z);
+      const [ux, uz] = [(q.x - p.x) / d, (q.z - p.z) / d];
+      for (; next < d; next += Math.max(13, step * (0.4 + r() * 1.2))) put(p.x + ux * next - uz * lane, p.y + ((q.y - p.y) * next) / d, p.z + uz * next + ux * lane, Math.atan2(ux, uz), lane > 5);
+      next -= d;
+    }
+  }
+  L.add(b);
+});
 /** Cars standing at the kerbs of the new town. */
 /** The lamp poles of the streets by the sea stand every 43 m from x 14 (railway.ts). */
 const atPole = (x: number) => Math.abs(((((x - 14) % 43) + 64.5) % 43) - 21.5) < 3.6;
@@ -664,4 +674,5 @@ export const sceneryProps: SiteProp[] = [
   folds('folds-thin', 660, 1050, [[190, 176], [148, 66], [-210, 180], [60, 220], [-90, 214]], [[[126, 150], [214, 150]], [[142, 206], [142, 236]], [[126, 104], [166, 104]], [[-240, 180], [-160, 180]], [[20, 226], [100, 226]]], [[-52, -166], [-60, 108]]),
   folds('folds-late', 1400, 1680, [[196, 104], [148, 216], [-206, 180], [40, 160], [258, 150]], [[[126, 104], [160, 104]], [[182, 62], [218, 62]], [[-240, 182], [-160, 182]], [[128, 180], [160, 180]], [[60, 200], [60, 236]]]),
   camp('knoll', -1050, -950, [[296, 128], [306, 118], [240, 100]], 'goat-hair'),
+  junctionTraffic,
 ];
