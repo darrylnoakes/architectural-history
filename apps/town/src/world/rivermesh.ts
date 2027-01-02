@@ -131,7 +131,8 @@ export function riverMesh(land: Land, field: RiverField, g: Gridded, cells: Uint
       put(bx, bz, 1);
     }
     const len = Math.hypot(bx - ax, bz - az);
-    const n = Math.max(1, Math.round(len / gap((ax + bx) / 2, (az + bz) / 2)));
+    // (in short pieces, or their circles take the top of a bank that runs close by)
+    const n = Math.max(1, Math.round(len / Math.min(6, gap((ax + bx) / 2, (az + bz) / 2))));
     for (let k = 1; k < n; k++) put(ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n, 1);
     for (let k = 0; k < n; k++) {
       const [mx, mz] = [ax + ((bx - ax) * (k + 0.5)) / n, az + ((bz - az) * (k + 0.5)) / n];
@@ -153,7 +154,18 @@ export function riverMesh(land: Land, field: RiverField, g: Gridded, cells: Uint
   // ---- lines along the water
   const line = (x: number, z: number, e: number, room: number) => {
     if (!cellAt(x, z)) return;
-    if (Math.abs(field.at(x, z).e - e) > 0.35) return;
+    const off = field.at(x, z).e - e;
+    if (Math.abs(off) > 0.35) return;
+    if (Math.abs(off) > 0.02) {
+      // drawn onto the very line: a hand's breadth to this side of it is turf and to that side mud, and the bank would be streaked
+      const gx = field.at(x + 0.1, z).e - field.at(x - 0.1, z).e;
+      const gz = field.at(x, z + 0.1).e - field.at(x, z - 0.1).e;
+      const g = (gx * gx + gz * gz) * 5;
+      if (g > 0.05) {
+        x -= (off * gx) / g;
+        z -= (off * gz) / g;
+      }
+    }
     add(x, z, room);
   };
   const lake = site.lake;
@@ -203,19 +215,20 @@ export function riverMesh(land: Land, field: RiverField, g: Gridded, cells: Uint
         const step = Math.hypot(p.x - cx, p.z - cz) < site.radius * 1.05 ? Math.min(h, Math.max(1.3, run * 1.8)) : h;
         next = Math.min(next, step);
         if (!mine) continue;
-        line(p.x, p.z, 0, step * 0.5);
+        line(p.x, p.z, 0.03, step * 0.5);
         const m = Math.max(1, Math.floor(run / (step * 0.62)));
         for (let k = 1; k <= m; k++) {
           const e = (run * k) / m;
           const w = field.beside(s, sd, e, ci);
-          line(w.x, w.z, e, step * 0.45);
+          // (where the steps are long the rows still stand as close as the bank is steep, or its top comes and goes)
+          line(w.x, w.z, e, Math.min(step * 0.45, (run * 0.8) / m));
         }
         const o = field.beside(s, sd, run + step, ci);
         line(o.x, o.z, run + step, step * 0.5);
         const shelf = field.shelfRun(q.half, quay);
         if (shelf < q.half * 0.9) {
           const i = field.beside(s, sd, -shelf, ci);
-          line(i.x, i.z, -shelf, step * 0.45);
+          line(i.x, i.z, -shelf, Math.min(step * 0.45, shelf * 0.8));
         }
       }
       // (a brook's middle needs its own line, or it is bridged from bank to bank)
