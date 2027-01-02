@@ -1747,7 +1747,16 @@ export class Builder {
         if (t > c) c = t;
       }
       // its foot is under less than half of its length, and all at one end
-      return c - a < 0.5 * len && (c < 0.55 * len || a > 0.45 * len);
+      if (!(c - a < 0.5 * len && (c < 0.55 * len || a > 0.45 * len))) return false;
+      // and its other end is off the ground by a good part of its height: a facing of separate stones
+      // whose lowest happens to lie at one end does not lean
+      const low = c < 0.55 * len;
+      let far = Infinity;
+      for (let i = 0; i < pos.length; i += 3) {
+        const t = pos[i + along] - lo;
+        if ((low ? t > 0.7 * len : t < 0.3 * len) && pos[i + 1] < far) far = pos[i + 1];
+      }
+      return far - bb.min.y >= 0.4 * (bb.max.y - bb.min.y);
     };
 
     for (const p of pieces) {
