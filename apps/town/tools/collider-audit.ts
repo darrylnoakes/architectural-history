@@ -29,8 +29,8 @@ for (const name of ['collider', 'deck']) {
     const m: THREE.Matrix4 = this.stack[this.stack.length - 1];
     const e = m.elements;
     const id = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
-    // the kit's own helpers (deckHere in indian.ts) already convert to the building's frame
-    const fromKit = name === 'deck' && /deckHere/.test(new Error().stack ?? '');
+    // the kit's own helpers (deckHere in indian.ts, terrace in chinese.ts) already convert to the building's frame
+    const fromKit = name === 'deck' && /deckHere|\bterrace\b/.test(new Error().stack ?? '');
     if (!fromKit && e.some((v: number, i: number) => Math.abs(v - id[i]) > 1e-6)) {
       const o = name === 'collider' ? a[2] : a[3];
       const x = o?.at?.[0] ?? 0, z = o?.at?.[2] ?? 0, r = o?.rotY ?? 0;
