@@ -1411,40 +1411,29 @@ are set out under "Timing rules" in `docs/LINEAGES.md`.
 
 ## What a ruin keeps
 
-The town shows an abandoned building as the same model, cut off at a ragged height and weathered.
-Most of it is left as stumps of wall, knee to shoulder high, broken in steps as masonry breaks; here
-and there a stretch still stands tall. How tall depends on the building: the builder takes the
-height that four fifths of its standing walls stay under, and against a house of two storeys (6.5 m)
-the stretches that still stand are as much taller, and a little broader. A cathedral leaves walls
-twenty metres high; a hut leaves footings. `ruin-report` prints the figure (`stood ×1.8`). The
-builder works the rest out from the pieces themselves:
+The town shows an abandoned building as a model of its own, made from the pieces of the building that
+stood there (`packages/kit/src/ruin.ts`). Nothing needs to be drawn for it. The kit reads the model
+and does this:
 
-- Upstairs floors, flat roofs and roof coverings go (a piece upstairs that is nearly all slope is
-  taken for a covering), and so do rafters, purlins and other long timbers that do not stand upright.
-  A level timber that lies on standing fabric along its length (a log on the log under it, a plate on
-  its wall) is part of the wall and stays with it. The glass is out of the frames. No lid is left on
-  a shell.
-- Whatever else is upstairs stays only if something that still stands carries it: a wall under it, or
-  a wall beside it as a wall carries a window. A chimney in the middle of a roof, a dormer, a finial, a
-  bench on an upper floor go with what they stood on. Nothing is left hanging in the air.
-- A small piece (under 4 m in plan) goes whole where the wall under it has broken down below its
-  foot, so a window frame is never left cut in half.
-- A low broad solid on the ground (a platform, a podium, a terrace, a flight of steps: at most 1.7 m
-  high and 2.5 m or more both ways) is solid ground. It is not cut, and nor is the next low broad
-  solid lying on it (the second step, a floor laid on the platform). Only walls break down.
-- Whatever stands on solid ground is measured from its top. A column on a stylobate is a stump on
-  the stylobate, a shrine on its platform a ring of low walls on the platform; neither is cut off at
-  stump height above the *ground*, which would be below its own foot.
-- Solid ground must be *under* a piece to hold it: under three quarters of a floor, under half the
-  length of a wall. A deck that rests on a bank at each end spans the gap and falls; a barn that
-  touches a bank at two corners is carried by its own walls, not by the bank.
-- A wall that runs down a slope, or stands across a step, has ground of more than one height under
-  it. Each of its corners is measured from the ground under itself, so the cut follows the ground
-  along the wall: a tower on the side of a mound is a ring of stumps stepping up the mound, not a
-  wall cut level with its downhill foot and buried at the other end.
-- A piece that leans (a flight of stairs on its strings, a raking shore, a flying buttress) touches
-  down at one end only. It is kept no higher than the stumps are, so its high end is never left in
-  the air where a stretch of wall beside it still stands tall.
+- **Walls become walls with a thickness.** A solid box drawn as the body of a house becomes four
+  walls round an open floor. A panel against another is its facing. The upright faces are found in
+  whatever way they were drawn (boxes, outlines, bags of triangles).
+- **Windows and doors become holes.** Glass, dark panels, shutters and door leaves on the face of a
+  wall are cut through it. Frames and sills break with the wall round them.
+- **The top breaks as the material breaks.** Stone and concrete in steps, brick course by course, mud
+  brick to a soft ridge; a timber house leaves posts, sills and its hearth. The kind comes from
+  `materials` in the building's definition, first things first, so list the walls before the roof.
+- **What lies on top goes**: roofs, upstairs floors, rafters. Columns snap, some stand, and a beam
+  stays only where two supports under it still do. Nothing is left touching nothing: whatever has no
+  way down to the ground is taken out.
+- **What fell is there**: a bank of rubble inside and along the foot of the walls, loose blocks,
+  column drums, tiles and charred timbers, coloured as the walls they came from.
+- **It ages.** A fresh wreck for 14 years, a roofless shell to 90, broken walls to 420, then low
+  stumps and mounds (`RUIN_AGES`). Grass, bushes and ivy take a wet country's ruins; sand drifts into
+  a dry one's (`barren` on the site).
+- A low broad solid on the ground (a platform, a podium, a flight of steps: at most 1.7 m high and
+  2.5 m or more both ways) is solid ground. It is not broken down, nor is the next one lying on it,
+  and what stands on it is measured from its top. Walls on a slope follow the slope.
 
 Three things the builder cannot guess, and you must say:
 
@@ -1457,8 +1446,6 @@ Three things the builder cannot guess, and you must say:
   Where a wall is drawn among solid ground (the parapet on a bank, the railing round a terrace),
   wrap the wall in `b.fabric(() => { … })` inside the `b.solid`: it breaks down as walls do and
   stands on the solid ground beside it. Outside `b.solid` it changes nothing.
-  `npx tsx tools/ruin-report.ts <region> --tall` lists pieces that have the build of solid ground
-  and are not marked (most of them are house bodies, and want nothing).
 
 - **What is carried off.** Wrap it in `b.loose(() => { … })`: every person and animal; goods and
   movable furniture (jars, sacks, bales, barrels, trestle stalls, benches that can be lifted, tools,
@@ -1490,9 +1477,8 @@ vehicles, boats and trees are marked already. Where the two are nested, loose wi
 on a cart goes with the cart. A helper that writes triangles into a bag makes no piece of its own;
 the mark goes round the call that empties the bag, so keep loose things in a bag of their own.
 
-See any building as its ruin with `--ruin` (`--ruin=dry` for a dry country) in `tools/shot.mjs`, or
-`&ruin=1` in the gallery. `npx tsx tools/ruin-report.ts <region> [lineage] [building]` (from
-`apps/town`) lists what becomes of every piece, and prints for each building a triangle count and a
-sum over all its corners and colours: marking something loose, lasting or solid must leave both
-unchanged. In the list of one building's pieces, `on 3.20` after a piece means it is measured from
-solid ground 3.2 m up.
+See any building as its ruin with `--ruin` (`--ruin=dry` for a dry country) in `tools/shot.mjs`, and
+say how old the ruin is with `--years=N`; in the gallery, `&ruin=1&years=200`. From `apps/town`,
+`npx tsx tools/ruin-report.ts <region> [lineage] [building] [--all]` makes every ruin at four ages,
+compares its triangles with the building's, and lists lumps that hang in the air, rubble that spills
+beyond the building, and ruins that cost far more than the building did.

@@ -579,8 +579,8 @@ export function ladder(b: Builder, p0: Vec3, p1: Vec3, w = 0.5, rungs = 5): void
 
 /** Four thin posts (48 triangles) and the sheet they carry: a mat or cloth that sags a little, or a vine whose leaves lie uneven. */
 export function shelter(b: Builder, xa: number, xb: number, z0: number, z1: number, y: number, h: number, color: number = P.reedMat, leafy = false): void {
-  // a vine outlives the house; a mat or a cloth does not
-  const fate = <T>(fn: () => T): T => (leafy ? b.lasting(fn) : b.loose(fn));
+  // (a vine lives no longer than the posts that hold it up)
+  const fate = <T>(fn: () => T): T => b.loose(fn);
   fate(() => {
     const x0 = Math.min(xa, xb), x1 = Math.max(xa, xb);
     for (const x of [x0 + 0.12, x1 - 0.12]) for (const z of [z0 + 0.12, z1 - 0.12]) bx(b, x - 0.05, x + 0.05, y, y + h, z - 0.05, z + 0.05, P.cedarBeam);
