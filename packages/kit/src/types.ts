@@ -293,9 +293,10 @@ export interface Plot {
    * Two things can happen to the ruin before the lineage's next stage comes, if a year is given for
    * them: the same building is put up again as it was (`rebuilt`), or the ruin is carted away and
    * the plot lies open until then (`cleared`). The earlier of the two counts; a year that is not
-   * after the disaster and before the next stage is ignored.
+   * after the disaster and before the next stage is ignored. What was `rebuilt` can be struck
+   * once more (`again`), and is then a ruin until the next stage.
    */
-  struck?: { year: number; note: string; rebuilt?: number; cleared?: number };
+  struck?: { year: number; note: string; rebuilt?: number; cleared?: number; again?: { year: number; note: string } };
   /**
    * How many years a ruin stands on this plot before it is carted away, if nothing is built there
    * sooner: for mud brick in a town that is lived in, where a ruin is dug for its earth and does
@@ -459,6 +460,15 @@ export interface Site {
   /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
   barren?: [number, number, number];
   roads: Road[];
+  /**
+   * How the streets are finished, where a country's differ. `dash` is the centre line of a main street at a place,
+   * the painted length and the gap after it in metres (by default 3 and 6 on each straight piece); the
+   * pattern then runs on through the bends and stops at squares and other main streets. `clip` keeps the pavements of one
+   * street out of the carriageway of the next where they meet. `surface` gives a street (by its id) or a square (`square-`
+   * and its place in the list) a surface of its own in a year, such as the paved market of a town whose lanes are still
+   * earth; nothing means the age's own.
+   */
+  streets?: { dash?: (x: number, z: number) => [number, number]; clip?: boolean; surface?: (id: string, year: number) => StreetSurface | undefined };
   /** Open paved spaces, as rectangles. */
   squares: { x0: number; x1: number; z0: number; z1: number; since?: number }[];
   /** The woodland mix, most common first. `share` values are relative. */
