@@ -40,13 +40,14 @@ export function revisionYear(def: BuildingDef, year: number): number {
  * out of a building that opens itself up.
  */
 export function construct(def: BuildingDef, seed = 1, variant = 0, cutaway = true, year = -Infinity, ruin = false): Built {
-  const make = (trim: boolean): Built => {
+  const make = (whole: boolean) => {
     const b = new Builder(seed, variant, cutaway, revisionYear(def, year));
-    b.trim = trim;
+    b.whole = whole;
+    b.trim = !!def.trim && !whole;
     def.build(b);
-    return b.finish();
+    const built = b.finish();
+    return { built, thinned: b.thinned };
   };
-  const trim = !!def.trim && !ruin;
-  const built = make(trim);
-  return trim && cutaway && built.hasCutaway ? make(false) : built;
+  const { built, thinned } = make(ruin);
+  return thinned && cutaway && built.hasCutaway ? make(true).built : built;
 }
