@@ -106,7 +106,7 @@ export function plotSchedule(plot: Plot, lineage: Lineage, regionEnd: number): P
       // a type that is renewed when its time is up pulls its successor forward
       const end = stages[prev.index].end;
       // (but never to before the successor itself existed: until then the old type is simply kept up)
-      if (end?.fate === 'renew') from = Math.max(st.from, Math.min(from, end.year + (plot.late ?? 0)));
+      if (end?.fate === 'renew') from = Math.max(st.from, Math.min(from, end.year + (plot.late ?? 0) + Math.round((end.spread ?? 0) * ((plot.seed * 0.618034) % 1))));
       if (from <= prev.from) continue;
     }
     // too late: this type had already had its day before the plot would have adopted it
@@ -130,7 +130,9 @@ export function plotSchedule(plot: Plot, lineage: Lineage, regionEnd: number): P
       out.push({ index: a.index, from: hit.year, to: Math.min(next, again, gone), state: 'ruin', note: hit.note });
       if (again <= gone && again < next) {
         const over = end && end.fate !== 'renew' && end.year > again && end.year < next ? end : undefined;
-        out.push({ index: a.index, from: again, to: over ? over.year : next, state: 'standing' });
+        const twice = !over && hit.again && hit.again.year > again && hit.again.year < next ? hit.again : undefined;
+        out.push({ index: a.index, from: again, to: over ? over.year : twice ? twice.year : next, state: 'standing' });
+        if (twice) out.push({ index: a.index, from: twice.year, to: next, state: 'ruin', note: twice.note });
         if (over?.fate === 'ruin') out.push({ index: a.index, from: over.year, to: next, state: 'ruin' });
       }
       return;
