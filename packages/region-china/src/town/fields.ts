@@ -2,6 +2,7 @@ import type { Builder, Lineage, Plot, SiteProp } from '@ah/kit';
 import { buffalo, paddies, type FieldState } from '../lineages/farm/shared';
 import { vegetables } from '../lineages/home/shared';
 import { BLOCK, CANAL, STREET } from './plan';
+import { Layers, between, rng, tree } from './small';
 import { plotRect, type Rect } from './water';
 
 /*
@@ -31,7 +32,7 @@ export interface Built extends Rect {
  * The year a plot is first built on: the first stage of its lineage that it takes up. This follows
  * `plotSchedule` in the engine (a region's data cannot import the engine), as far as the first stage.
  */
-function firstBuilt(plot: Plot, lineage: Lineage, regionEnd: number): number {
+export function firstBuilt(plot: Plot, lineage: Lineage, regionEnd: number): number {
   const lag = plot.lag ?? 0;
   for (let i = 0; i < lineage.stages.length; i++) {
     const st = lineage.stages[i];
@@ -87,7 +88,8 @@ const EDGE = 2; // fields stop this far short of the street and canal lines
 const NEAR = 1.5; // a plot this near a field takes it
 const SHORT = 30; // years: a gap between buildings shorter than this is not farmed
 
-const TANG = 700;
+/** The paddies inside the walls become kitchen gardens in Tang times, one part of the town after another. */
+const tang = (f: Rect) => 604 + 19 * Math.floor((f.x0 + 180) / 72);
 const DEMOLISHED = 1958;
 
 interface Field extends Rect {
@@ -161,19 +163,12 @@ function garden(b: Builder, f: Field): void {
   if (f.n % 3 === 0) b.tree(b.range(4, 6), { kind: 'round', at: [f.x0 + 0.5, 0, f.z0 + 0.5] });
 }
 
-function grove(b: Builder, f: Field): void {
+function grove(L: Layers, f: Field): void {
+  const r = rng(f.n);
   const cx = (f.x0 + f.x1) / 2;
   const cz = (f.z0 + f.z1) / 2;
-  b.tree(b.range(6, 9), { kind: 'round', at: [cx + b.range(-2, 2), 0, cz + b.range(-2, 2)] });
-  if (f.n % 2) b.tree(b.range(4, 6), { kind: 'bush', at: [cx + b.range(3, 5), 0, cz - b.range(3, 5)] });
-}
-
-/**
- * Keep the woods out of the fields: the engine scatters its trees clear of streets and plots but
- * knows nothing of props, and a wild tree does not grow in a paddy. One circle over each field.
- */
-export function fieldClearings(): { x: number; z: number; r: number }[] {
-  return fields().map((f) => ({ x: (f.x0 + f.x1) / 2, z: (f.z0 + f.z1) / 2, r: Math.hypot(f.x1 - f.x0, f.z1 - f.z0) / 2 + 1.5 }));
+  tree(L, r, f.n % 3 ? 'round' : 'camphor', cx + between(r, -2, 2), 0, cz + between(r, -2, 2), between(r, 6, 9));
+  if (f.n % 2) tree(L, r, 'plum', cx + between(r, 3, 5), 0, cz - between(r, 3, 5), between(r, 3.5, 5));
 }
 
 /**
@@ -191,9 +186,13 @@ export function fieldProps(built: Built[]): SiteProp[] {
   };
   for (const f of fields()) {
     for (const [a, z] of openYears(f, built, f.since)) {
-      add('paddies', a, Math.min(z, TANG), (b) => paddy(b, f));
-      add('gardens', Math.max(a, TANG), Math.min(z, DEMOLISHED), (b) => garden(b, f));
-      if (z === Infinity) add('groves', Math.max(a, DEMOLISHED), Infinity, (b) => grove(b, f));
+      add('paddies', a, Math.min(z, tang(f)), (b) => paddy(b, f));
+      add('gardens', Math.max(a, tang(f)), Math.min(z, DEMOLISHED), (b) => garden(b, f));
+      if (z === Infinity) add('groves', Math.max(a, DEMOLISHED), Infinity, (b) => {
+        const L = new Layers();
+        grove(L, f);
+        L.add(b);
+      });
     }
   }
   return [...groups.values()].map((g) => {

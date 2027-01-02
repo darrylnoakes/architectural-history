@@ -4,7 +4,7 @@ import { RAIL, boxes, clock, railPlatform, rickshaw, strokes, tankEngine, teakCo
 /*
  * The station of the Shanghai to Nanjing railway, 1906. It stands alone on a plot of 46 × 26 (x ±23,
  * z ±13) north of the moat. The street and the forecourt are at the front (+Z); behind the building
- * a low platform runs along X and two tracks lie beyond it, centred at z = -9.0 and z = -11.25,
+ * a low platform runs along X and two tracks (the line's one track, and the loop where trains pass) lie beyond it, centred at z = -9.0 and z = -11.25,
  * running out of both ends of the plot (rail tops at y = 0.43).
  */
 
@@ -43,7 +43,8 @@ export const railwayStation: BuildingDef = {
     'The Shanghai to Nanjing railway was built with British loans and under British engineers; trains ran from Shanghai to Suzhou in July 1906 and over the whole line to Nanjing in 1908. ' +
     'The station stood outside the walls, on open ground north of the moat, and a new suburb of hotels, warehouses and rickshaw stands grew up on the road from it to the city gate. ' +
     'It is a long single-storey building of red brick with round-arched windows and a taller middle pavilion with the clock, a veranda on iron columns along a low platform, and the station name on a board in Chinese and English. ' +
-    'Suzhou station was badly damaged in the Japanese bombing of 1937.',
+    'Suzhou station was badly damaged in the Japanese bombing of 1937 and rebuilt in 1940 and 1941. '+
+    'The line had one track at first; the second was laid in 1959 toward Nanjing and in 1976 toward Shanghai.',
   materials: ['red brick', 'white render dressings', 'grey clay tiles', 'cast iron', 'timber', 'window glass'],
   modelledOn:
     'The first stations of the Shanghai to Nanjing railway (1906 to 1908), Suzhou among them, in general terms; the building and the tank engine are generic',

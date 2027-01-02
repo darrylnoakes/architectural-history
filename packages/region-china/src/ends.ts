@@ -7,8 +7,8 @@ import type { StageEnd } from '@ah/kit';
  * for a plot's `struck` ({ year: taipingWar.year, note: taipingWar.note! }).
  */
 
-/** A type that was simply rebuilt in the newer manner once it had had its day. */
-export const renewedBy = (year: number): StageEnd => ({ year, fate: 'renew' });
+/** A type that was simply rebuilt in the newer manner once it had had its day, house by house over `spread` years. */
+export const renewedBy = (year: number, spread?: number): StageEnd => ({ year, fate: 'renew', ...(spread ? { spread } : {}) });
 
 /** The Huichang suppression of Buddhism (842 to 846; the great closure of monasteries was in 845). */
 export const huichang: StageEnd = {

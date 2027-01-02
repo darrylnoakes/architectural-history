@@ -142,7 +142,7 @@ export function hebu(b: Builder, x: number, zEdge: number, o: { boat?: boolean; 
 
 /** A round clay pot or jar standing on `at`. */
 export function jar(b: Builder, at: Vec3, r = 0.3, color: number = P.terracotta): void {
-  b.lathe([[r * 0.6, 0], [r, r * 0.6], [r * 0.95, r * 1.3], [r * 0.55, r * 1.6], [r * 0.6, r * 1.75], [0, r * 1.75]], color, { at, segs: 7 });
+  b.lathe([[r * 0.6, 0], [r, r * 0.6], [r * 0.95, r * 1.3], [r * 0.55, r * 1.6], [r * 0.6, r * 1.75], [0, r * 1.75]], color, { at, segs: b.lean ? 5 : 7 });
 }
 
 /** A black pig, nose toward local +X. */

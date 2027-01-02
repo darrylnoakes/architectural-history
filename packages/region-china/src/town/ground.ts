@@ -1,63 +1,59 @@
+import type { Site } from '@ah/kit';
+import { DETAIL, lines, snapper } from './grid';
+
 /*
- * Where the ground is drawn fine (1.5 m) so that the canals, the moat and the ponds dug on plots keep
- * their edges, and where it may stay coarse.
+ * Where the ground is drawn fine, so that the canals, the moat and the ponds dug on plots keep their edges.
  *
- * The engine draws one sheet over the whole land, fine inside `detail` and coarser and coarser away
- * from it, and lets in a fine sheet of its own for each detail patch. The main sheet's fine part runs
- * the whole width and depth of the land (its fine columns cross every row out to the horizon), which
- * made it the heaviest thing in the town, so here it is kept to the band of the main canal (long and
- * straight, it needs fine rows only) and everything dug is covered by patches.
- *
- * Two rules shape the patches:
- *  - A patch is widened to the main sheet's grid lines round it, and patches must not overlap, so
- *    every edge below sits on one of those lines. The lines follow from the site's `centre` [60, -60]
- *    and the detail band x -1..1, z -12..12: change either and the edges must be worked out again.
- *  - The rim of a patch keeps the natural height of the land round it and is never dug, so a patch
- *    edge that crosses dug water leaves a low bank across it. The moat, the ring canals, the canals of
- *    the city and the Grand Canal are one body of water, so they lie in ONE patch (the city, the west
- *    suburb and the Grand Canal beside them), and the Grand Canal leaves it in only two places, each
- *    under a stone sluice that hides the bank (SLUICES, built in bridges.ts).
+ * The engine draws one sheet over the whole land, coarser and coarser away from its middle, and lets in a finer sheet
+ * of its own for each patch (the river and the city canal outside the patches have a mesh of their own). Two rules
+ * shape the patches:
+ *  - A patch is widened to the main sheet's grid lines round it, and patches must not overlap, so every edge is put on
+ *    one of those lines (`grid.ts` works them out as the engine does).
+ *  - The rim of a patch keeps the natural height of the land round it and is never dug, so a patch edge that crosses
+ *    dug water leaves a low bank across it. The moat, the ring canals, the canals of the city and the Grand Canal are
+ *    one body of water, so they lie in ONE patch, and the Grand Canal leaves it in only three places, each under a
+ *    sluice that hides the bank (SLUICES, built in bridges.ts and works.ts).
  */
+export { DETAIL };
 
-export const DETAIL = { x0: -1, z0: -12, x1: 1, z1: 12 };
+type Patch = NonNullable<Site['detailPatches']>[number];
+const snapX = snapper(lines(0));
+const snapZ = snapper(lines(1));
+// (pulled in a hair, so that an edge snaps to its own line and not to the next)
+const patch = (x0: number, z0: number, x1: number, z1: number, step: Patch['step'], weld = false): Patch => ({ x0: snapX(x0) + 0.05, z0: snapZ(z0) + 0.05, x1: snapX(x1) - 0.05, z1: snapZ(z1) - 0.05, step, weld });
 
-type Rect = { x0: number; z0: number; x1: number; z1: number; step?: number };
-// each edge is given to a tenth of a metre and pulled 5 cm inwards, so that it snaps to its own line
-const rect = (x0: number, z0: number, x1: number, z1: number): Rect => ({ x0: x0 + 0.05, z0: z0 + 0.05, x1: x1 - 0.05, z1: z1 - 0.05 });
-
-// grid lines of the main sheet round the city
-const WEST = -330.7; // outside the Grand Canal (x -328)
-const EAST = 252.5; // outside the east moat (x 244)
-const NORTH = -308.1; // north of the moat (z -287.5) and the straw huts of the 1930s
-const SOUTH = 277.7; // south of the Grand Canal (z 267.5)
+// round the city: outside the Grand Canal (x -328), the east moat (x 244), the north moat (z -287.5) and the Grand Canal in the south (z 267.5)
+const WEST = snapX(-335);
+const EAST = snapX(252);
+const NORTH = snapZ(-312);
+const SOUTH = snapZ(280);
 
 /** Where the Grand Canal crosses a patch edge: the line, and which way the water runs across it. */
 export const SLUICES = {
   north: { z: NORTH }, // the Grand Canal coming down from the north, x -328..-298
   east: { x: EAST }, // the Grand Canal going east, z 237.5..267.5
+  south: { z: SOUTH }, // the new channel of 1986 to the river, x -328..-298
 };
 
-// The city patch is 583 m square: at the usual 1.5 m it alone was 300,000 triangles. Its water all has
-// straight edges square to the axes and stone quays along them, so cells of 2.5 m draw it as well.
-const CITY_STEP = 2.5;
+/** The ends of the Grand Canal's two arms, far out in the haze. */
+export const GRAND_END = { north: snapZ(-1400), east: snapX(1400) };
 
-export const PATCHES: Rect[] = [
-  // the city inside its moat, the west suburb, the Grand Canal along the west and south
-  { ...rect(WEST, NORTH, EAST, SOUTH), step: CITY_STEP },
-  // the Grand Canal coming down from the north
-  rect(WEST, -769.0, -297.1, NORTH),
-  // the Grand Canal going east
-  rect(EAST, 225.0, 720.5, SOUTH),
+export const PATCHES: Patch[] = [
+  // the city inside its moat, the west suburb, the Grand Canal along the west and south. Its water all has straight edges
+  // square to the axes and stone quays along them, so cells of 2.5 m draw it well enough
+  patch(WEST, NORTH, EAST, SOUTH, 2.5, true),
+  // the Grand Canal coming down from the north, and going east: fine across the water only
+  patch(WEST, -1420, -290, NORTH, [1.5, 14]),
+  patch(EAST, 224, 1420, SOUTH, [14, 1.5]),
+  // the new channel of 1986, as far as the middle of the river (whose bed is no dug water: this edge needs no gate)
+  patch(WEST, SOUTH, -290, 394, 2),
   // the lake of the new district
-  rect(453.6, 77.3, 650.6, 191.7),
+  patch(455, 74, 640, 196, 2.5, true),
   // the farms beyond the Grand Canal, and those east of the moat (their ponds)
-  rect(-266.7, SOUTH, 297.1, 341.7),
-  rect(EAST, -191.7, 297.1, -146.0),
-  rect(EAST, -146.0, 297.1, -104.0),
-  rect(EAST, 31.8, 297.1, 68.3),
-  rect(EAST, 98.1, 297.1, 138.1),
-  rect(EAST, 138.1, 297.1, 181.6),
-  rect(281.5, -52.7, 387.7, -18.8),
+  patch(-268, SOUTH, 300, 343, 2, true),
+  patch(EAST, -192, 297, -104, 2, true),
+  patch(EAST, 30, 297, 182, 2, true),
+  patch(280, -54, 388, -18, 2, true),
   // the mall's sunken forecourt
-  rect(330.7, -138.1, 430.5, -77.3),
+  patch(328, -140, 432, -76, 2.5, true),
 ];

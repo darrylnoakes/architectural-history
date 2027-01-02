@@ -50,16 +50,16 @@ function bus(b: Builder, x: number, z: number): void {
 export const rebuiltStation: BuildingDef = {
   id: 'rebuilt-station',
   name: 'Rebuilt railway station',
-  style: 'Mao era',
-  date: '1976',
+  style: 'Late Mao era design',
+  date: '1982',
   summary:
     'Under the People’s Republic the old stations were too small for the crowds that the railway now carried, and many were rebuilt between the 1960s and the early 1980s to standard designs. ' +
-    'This one is a symmetrical block of rendered brick, two storeys high, with a clock tower in the middle crowned by a red star and a slogan on boards along the roof; there is no Chinese roof, which had been condemned as waste in 1955. ' +
+    'This one, begun in 1976 and opened in 1982, is a symmetrical block of rendered brick, two storeys high, with a clock tower in the middle crowned by a red star and a slogan on boards along the roof; there is no Chinese roof, which had been condemned as waste in 1955. ' +
     'A wide forecourt takes the bicycles and the buses, and behind the hall a long concrete canopy shelters the platform, where a diesel engine has replaced steam on the expresses. ' +
     'Nothing is left of the station of 1906.',
   materials: ['brick, cement-rendered', 'reinforced concrete', 'steel windows', 'terrazzo', 'asphalt'],
   modelledOn:
-    'Generic: the rebuilt stations of the main lines of the 1960s and 1970s. Suzhou’s own station was rebuilt from 1976 and opened in 1982',
+    'Generic: the rebuilt stations of the main lines of the 1960s and 1970s. Suzhou’s own new station was begun in 1976 and opened on 1 June 1982',
   influences: ['soviet-model'],
   lookFor: [
     { label: 'Clock tower', note: 'The tower in the middle of a strictly symmetrical front, with a clock on each face and a red star on top.', at: [0, TH - 2.6, BZ1 + 0.9] },

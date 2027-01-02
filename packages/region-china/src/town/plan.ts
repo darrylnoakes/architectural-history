@@ -101,7 +101,7 @@ export const BLOCK = {
 export const OUT = {
   suburbX: -270, // the street of the west suburb, between the moat and the Grand Canal
   stationRoad: -334, // north of the north moat, from 1906
-  railZ: [-359.5, -361.75] as const, // the two tracks of 1906
+  railZ: [-359.5, -361.75] as const, // the first track of 1906, the second of 1959 and 1976
   northRoad: 0, // north from the station road (1953)
   eastRoad: 255, // east of the east moat
   farmRoad: 300, // south of the Grand Canal

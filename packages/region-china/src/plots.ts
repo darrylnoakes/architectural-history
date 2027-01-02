@@ -340,7 +340,7 @@ const stationPlots: Plot[] = [
   // the wharf on the Grand Canal outside the west gate, a launch wharf from 1896
   plot('station', 'station-wharf', -286, -60, E, { hero: true, skip: ['customs-barrier'], keep: 'launch-wharf' }),
   plot('station', 'station-customs', -286, -165, E, { since: 1429, keep: 'customs-barrier' }),
-  // the railway station of 1906, bombed in 1937 and rebuilt in 1976
+  // the railway station of 1906, bombed in 1937, patched up, and replaced in 1982
   plot('station', 'station-railway', -55, -350.5, S, { since: 1906, keep: 'rebuilt-station' }),
   plot('station', 'station-coach', 300, -218.1, N, { since: 1994, keep: 'coach-station' }),
   plot('station', 'station-high-speed', 0, -590, S, { since: 2011 }),

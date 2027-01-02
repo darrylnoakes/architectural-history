@@ -49,6 +49,8 @@ export interface StageEnd {
    * renew = rebuilt at once as the next building in the lineage (no plot keeps it longer than this).
    */
   fate: 'ruin' | 'cleared' | 'renew';
+  /** For a renewal: the plots are rebuilt one by one over this many years from `year` on, not all at once. */
+  spread?: number;
   /** One or two sentences on what happened, shown on the card while the plot stands ruined or empty. */
   note?: string;
 }
@@ -437,7 +439,7 @@ export interface Site {
    * How fertile the ground is at a point, 0..1 (1 everywhere if not given). Where it is 0 nothing is
    * farmed in any era and the open ground is `barren` instead of grass: the desert beside the Nile.
    */
-  fertile?(x: number, z: number): number;
+  fertile?(x: number, z: number, year?: number): number;
   /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
   barren?: [number, number, number];
   roads: Road[];
@@ -454,9 +456,11 @@ export interface Site {
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
    * `step` is the size of the patch's cells in metres (1.5 if not given): a large patch whose digs
-   * all have straight edges square to the axes can afford a coarser one.
+   * all have straight edges square to the axes can afford a coarser one. Two numbers are the sizes along x
+   * and z: a canal that runs along z needs no fine steps that way. With `weld`, level ground that
+   * nothing is dug in is drawn in blocks of 6 by 6 cells (a third of the triangles).
    */
-  detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number }[];
+  detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number | [number, number]; weld?: boolean }[];
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];

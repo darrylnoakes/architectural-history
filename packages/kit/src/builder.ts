@@ -369,6 +369,13 @@ export class Builder {
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
 
+  /**
+   * Set at the start of a build for a house that stands in a town many times over: Chinese roofs take
+   * fewer rows and columns, and lattices are drawn as flat strips, without the edges of their bars.
+   * With `cullHidden` at the end it takes off about half the triangles; from the street it looks the same.
+   */
+  lean = false;
+
   constructor(
     public readonly seed = 1,
     /** 0 for the hero plot; other plots get 1, 2, 3… Use it (or rand()) to vary repeated buildings. */
@@ -471,6 +478,7 @@ export class Builder {
   /** Add any THREE geometry directly (advanced). It is transformed by the current frame and `o`. */
   add(geom: THREE.BufferGeometry, color: number, o?: Opts, extraRotY = 0): this {
     let g = geom.index ? geom.toNonIndexed() : geom;
+    g.userData.box = geom.userData.box;
     g.applyMatrix4(this.localMatrix(o, extraRotY));
     const c = new THREE.Color().setHex(color, THREE.SRGBColorSpace);
     if (o?.jitter !== false) c.offsetHSL(0, 0, (this.rng() - 0.5) * 0.035);
@@ -510,6 +518,7 @@ export class Builder {
   box(w: number, h: number, d: number, color: number, o?: Opts): this {
     const g = new THREE.BoxGeometry(w, h, d);
     g.translate(0, h / 2, 0);
+    g.userData.box = true; // (see `cullHidden`)
     return this.add(g, color, o);
   }
 
@@ -1079,7 +1088,7 @@ export class Builder {
       }
       this.cyl(h * 0.045, h * 0.45, P.bark, { segs: 5, rTop: h * 0.03 });
       this.blob(h * 0.3, col, { at: [0, h * 0.66, 0], stretch: [1.15, 0.95, 1.15] });
-      this.blob(h * 0.2, col, { at: [h * 0.16, h * 0.56, h * 0.06] });
+      this.blob(h * 0.2, col, { at: [h * 0.16, h * 0.56, h * 0.06], detail: this.lean ? 0 : 1 });
     });
     return this;
   }
@@ -1210,6 +1219,69 @@ export class Builder {
   }
 
   // ---------------------------------------------------------------- output
+
+  /**
+   * Throw away the triangles nobody can see: those lying wholly inside one of the model's own boxes
+   * (the backs of panels against a wall, the ends of beams, the top of a wall under its coping) and
+   * those facing down onto the ground. Call it last. Worth it for a model that stands in a town many
+   * times over; nothing that shows is changed.
+   */
+  cullHidden(): this {
+    // the matte boxes: a point inside one is closer to its middle than half its size along all three axes
+    const boxes: { c: THREE.Vector3; ax: THREE.Vector3[]; h: number[]; r: number }[] = [];
+    const v = new THREE.Vector3();
+    for (const g of this.buckets.matte) {
+      if (!g.userData.box) continue;
+      const pos = g.attributes.position;
+      const nor = g.attributes.normal;
+      const c = new THREE.Vector3();
+      for (let i = 0; i < 36; i++) c.add(v.fromBufferAttribute(pos, i));
+      c.multiplyScalar(1 / 36);
+      const ax = [0, 12, 24].map((i) => new THREE.Vector3().fromBufferAttribute(nor, i).normalize());
+      const h = ax.map((a, k) => Math.abs(v.fromBufferAttribute(pos, k * 12).sub(c).dot(a)));
+      // (a thin sheet hides nothing)
+      if (Math.min(...h) > 0.03) boxes.push({ c, ax, h, r: Math.hypot(...h) });
+    }
+    const A = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    const n = new THREE.Vector3();
+    const mid = new THREE.Vector3();
+    for (const kind of ['matte', 'glass'] as MatKind[]) {
+      this.buckets[kind].forEach((g, gi) => {
+        const pos = g.attributes.position;
+        const part = this._parts[kind][gi];
+        const near = boxes.filter((q) => q.c.y + q.r > part.y0 && q.c.y - q.r < part.y1);
+        const keep: number[] = [];
+        for (let i = 0; i < pos.count; i += 3) {
+          for (let k = 0; k < 3; k++) A[k].fromBufferAttribute(pos, i + k);
+          n.subVectors(A[1], A[0]).cross(v.subVectors(A[2], A[0]));
+          const area = n.length();
+          if (area < 1e-9) continue;
+          n.multiplyScalar(1 / area);
+          if (n.y < -0.98 && Math.max(A[0].y, A[1].y, A[2].y) < 0.06) continue;
+          mid.copy(A[0]).add(A[1]).add(A[2]).multiplyScalar(1 / 3);
+          // a hair in front of the face, and a hair in from its edges, so that a face laid against a box counts as inside it
+          for (const p of A) p.lerp(mid, 0.01).addScaledVector(n, 0.006);
+          const hidden = near.some((q) => mid.distanceToSquared(q.c) < q.r * q.r && A.every((p) => q.ax.every((a, k) => Math.abs(v.subVectors(p, q.c).dot(a)) < q.h[k])));
+          if (!hidden) keep.push(i);
+        }
+        if (keep.length * 3 === pos.count) return;
+        for (const name of Object.keys(g.attributes)) {
+          const old = g.attributes[name] as THREE.BufferAttribute;
+          const size = old.itemSize;
+          const arr = new Float32Array(keep.length * 3 * size);
+          keep.forEach((i, k) => arr.set((old.array as Float32Array).subarray(i * size, (i + 3) * size), k * 3 * size));
+          g.setAttribute(name, new THREE.BufferAttribute(arr, size));
+        }
+        part.count = keep.length * 3;
+        part.key += `:${part.count}`;
+      });
+      // (an empty piece has nothing to draw)
+      const full = this.buckets[kind].map((g) => g.attributes.position.count > 0);
+      this.buckets[kind] = this.buckets[kind].filter((_, i) => full[i]);
+      this._parts[kind] = this._parts[kind].filter((_, i) => full[i]);
+    }
+    return this;
+  }
 
   finish(): Built {
     const mats = getMaterials();

@@ -18,7 +18,7 @@ const lineage: Lineage = {
   stages: [
     { from: 50, builtUntil: 220, end: renewedBy(600), def: hanMarket },
     { from: 700, builtUntil: 850, end: jinSack, def: wardMarket },
-    { from: 1135, builtUntil: 1270, end: renewedBy(1500), def: shopStreet },
+    { from: 1135, builtUntil: 1270, end: renewedBy(1500, 60), def: shopStreet },
     { from: 1520, def: canalArcade },
     { from: 1760, builtUntil: 1910, def: pawnshop },
     { from: 1925, builtUntil: 1937, def: republicanBlock },

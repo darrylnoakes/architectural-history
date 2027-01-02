@@ -74,7 +74,8 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   // grass, which the shader lays the fields over
   hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
   // barren ground (the desert): sand with patches of gravel, where the site says nothing grows
-  const fertile = land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z))) : 1;
+  const mid = (era.from + era.to) / 2;
+  const fertile = land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z, mid))) : 1;
   const barren = land.site.barren;
   if (barren && fertile < 1) {
     hex(barren[0], c4);
@@ -237,11 +238,25 @@ function ribbon(
       out.pos.push(px, yl + (yr - yl) * t + bulge + lift, pz);
     }
   }
+  const gap = (i: number) => !land.cuts.empty && land.cuts.depth((samples[i][0] + samples[i + 1][0]) / 2, (samples[i][1] + samples[i + 1][1]) / 2) > 0.05;
+  // whether the road runs on from one sample to the next in the same plane: such steps are drawn as one
+  const V = (i: number, k: number) => out.pos[(base + i * 2) * 3 + k];
+  const plain = (i: number, j: number) => {
+    const [ax, az] = [samples[i + 1][0] - samples[i][0], samples[i + 1][1] - samples[i][1]];
+    const [bx, bz] = [samples[j + 1][0] - samples[j][0], samples[j + 1][1] - samples[j][1]];
+    if (Math.abs(ax * bz - az * bx) > 1e-4) return false;
+    for (const k of [1, 4]) if (Math.abs(V(j + 1, k) - V(i, k)) > 1e-4 || Math.abs(V(j, k) - V(i, k)) > 1e-4) return false;
+    return true;
+  };
   for (let i = 0; i < samples.length - 1; i++) {
     // where the ground has been dug away the road stops: a gate's own bridge carries it over
-    if (!land.cuts.empty && land.cuts.depth((samples[i][0] + samples[i + 1][0]) / 2, (samples[i][1] + samples[i + 1][1]) / 2) > 0.05) continue;
+    if (gap(i)) continue;
+    let j = i;
+    while (j + 2 < samples.length && j - i < 40 && !gap(j + 1) && plain(i, j + 1)) j++;
     const a = base + i * 2;
-    out.idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    const c = base + (j + 1) * 2;
+    out.idx.push(a, a + 1, c, a + 1, c + 1, c);
+    i = j;
   }
 }
 
@@ -450,6 +465,7 @@ class Sheet extends Ground {
     material: THREE.Material,
     /** For a let-in sheet: the height of the land round it along its rim. */
     rimY?: (x: number, z: number) => number,
+    private weld = false,
   ) {
     const NX = xs.length;
     const NZ = zs.length;
@@ -611,6 +627,42 @@ class Sheet extends Ground {
   }
 
   /**
+   * Draw each block of 6 by 6 cells that is dead level, before and after the change under way, as one fan. Every
+   * vertex of its outline stays, so nothing opens between it and its neighbours. Marks the cells it has drawn and
+   * returns how much of the index it has used.
+   */
+  private joinLevel(idx: Uint32Array, joined: Uint8Array): number {
+    const M = 6;
+    const NX = this.nx;
+    const ring: number[] = [];
+    let k = 0;
+    for (let j = 0; j + M < this.nz; j += M)
+      next: for (let i = 0; i + M < NX; i += M) {
+        const at = j * NX + i;
+        const h = this.yTo[at];
+        for (let v = 0; v <= M; v++)
+          for (let u = 0; u <= M; u++) {
+            const q = at + v * NX + u;
+            if (this.yTo[q] !== h || this.yFrom[q] !== h) continue next;
+            if (u < M && v < M && this.gone[(j + v) * (NX - 1) + i + u]) continue next;
+          }
+        ring.length = 0;
+        for (let v = 0; v < M; v++) ring.push(at + v * NX);
+        for (let u = 0; u < M; u++) ring.push(at + M * NX + u);
+        for (let v = M; v > 0; v--) ring.push(at + v * NX + M);
+        for (let u = M; u > 0; u--) ring.push(at + u);
+        const mid = at + (M / 2) * NX + M / 2;
+        for (let q = 0; q < ring.length; q++) {
+          idx[k++] = mid;
+          idx[k++] = ring[q];
+          idx[k++] = ring[(q + 1) % ring.length];
+        }
+        for (let v = 0; v < M; v++) joined.fill(1, (j + v) * (NX - 1) + i, (j + v) * (NX - 1) + i + M);
+      }
+    return k;
+  }
+
+  /**
    * Split each cell along whichever diagonal is the more level in the ground as it is going to be, so
    * the lip of a ditch running across the grid comes out as a clean crease and not a row of steps.
    */
@@ -619,6 +671,7 @@ class Sheet extends Ground {
     const idx = index.array as Uint32Array;
     const y = this.yTo;
     const NX = this.nx;
+    if (this.weld) only = undefined;
     const write = (i: number, j: number, k: number) => {
       const a = j * NX + i;
       const b = a + 1;
@@ -661,11 +714,13 @@ class Sheet extends Ground {
       return;
     }
     let k = 0;
+    const joined = this.weld ? new Uint8Array((NX - 1) * (this.nz - 1)) : null;
+    if (joined) k = this.joinLevel(idx, joined);
     for (let j = 0; j < this.nz - 1; j++) {
       for (let i = 0; i < NX - 1; i++) {
         const hole = this.gone[j * (NX - 1) + i] === 1;
         this.slot[j * (NX - 1) + i] = hole ? -1 : k;
-        if (hole) continue;
+        if (hole || joined?.[j * (NX - 1) + i]) continue;
         write(i, j, k);
         k += 6;
       }
@@ -856,8 +911,8 @@ export class Terrain {
     // earthworks beyond the fine part of the land get a fine sheet of their own, let into it
     for (const want of land.site.detailPatches ?? []) {
       const r = main.open(want);
-      const step = want.step ?? 1.5;
-      this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, step), evenLines(r.z0, r.z1, step), this.groundMat, (x, z) => main.edgeHeight(x, z)));
+      const [sx, sz] = typeof want.step === 'object' ? want.step : [want.step ?? 1.5, want.step ?? 1.5];
+      this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, sx), evenLines(r.z0, r.z1, sz), this.groundMat, (x, z) => main.edgeHeight(x, z), want.weld));
     }
     // the ground and the water along a river that winds are made of triangles of their own
     let river: RiverMesh | null = null;

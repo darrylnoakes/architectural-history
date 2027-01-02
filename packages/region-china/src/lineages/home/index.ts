@@ -18,9 +18,9 @@ const lineage: Lineage = {
   plotSize: [14, 32],
   stages: [
     { from: -600, end: renewedBy(-100), def: ganlanHouse },
-    { from: -150, end: renewedBy(650), def: hanHouse },
-    { from: 700, end: renewedBy(1100), def: wardHouse },
-    { from: 1135, builtUntil: 1270, end: renewedBy(1480), def: canalHouse },
+    { from: -150, end: renewedBy(650, 110), def: hanHouse },
+    { from: 700, end: renewedBy(1100, 130), def: wardHouse },
+    { from: 1135, builtUntil: 1270, end: renewedBy(1480, 70), def: canalHouse },
     { from: 1450, def: skywellHouse },
     { from: 1742, def: courtyardHouse },
     { from: 1870, builtUntil: 1895, def: rebuiltHouse },

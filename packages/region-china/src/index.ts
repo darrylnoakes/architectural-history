@@ -2,6 +2,7 @@ import type { Region } from '@ah/kit';
 import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
+import { lean } from './lean';
 import { site } from './site';
 import home from './lineages/home';
 import lane from './lineages/lane';
@@ -37,7 +38,7 @@ export const china: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, lane, mansion, temple, pagoda, yamen, market, silk, bridge, school, inn, stage, wall, station, farm],
+  lineages: [home, lane, mansion, temple, pagoda, yamen, market, silk, bridge, school, inn, stage, wall, station, farm].map(lean),
   plots,
   site,
 };
