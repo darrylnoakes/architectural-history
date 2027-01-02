@@ -198,7 +198,7 @@ function offsetLine(pts: [number, number][], d: number): [number, number][] {
 
 function ribbon(
   /** The ground the ribbon is laid on, and what has been dug out of it. */
-  land: Pick<Land, 'natural' | 'cuts'>,
+  land: Pick<Land, 'natural' | 'cuts'> & { roadStep?: number },
   pts: [number, number][],
   width: number,
   lift: number,
@@ -213,6 +213,19 @@ function ribbon(
     const [ax, az] = pts[i];
     const [bx, bz] = pts[i + 1];
     const len = Math.hypot(bx - ax, bz - az);
+    if (land.roadStep) {
+      // long steps on level ground, each cut up only where the ground under it is dug or bends
+      const n = Math.max(1, Math.ceil(len / land.roadStep));
+      for (let k = 0; k < n; k++) {
+        const at = (t: number): [number, number] => [ax + ((bx - ax) * (k + t)) / n, az + ((bz - az) * (k + t)) / n];
+        const fine = Math.ceil(len / n / 0.8);
+        let m = 1;
+        if (!land.cuts.empty && Array.from({ length: fine + 1 }, (_, i) => land.cuts.depth(...at(i / fine))).some((d) => d > 0)) m = fine;
+        else if ([0.25, 0.5, 0.75].some((t) => Math.abs(land.natural(...at(t)) - land.natural(...at(0)) * (1 - t) - land.natural(...at(1)) * t) > 0.02)) m = Math.ceil(len / n / 3);
+        for (let i = 0; i < m; i++) samples.push(at(i / m));
+      }
+      continue;
+    }
     // in short steps near anything dug, so the road stops close to the lip
     const cb = land.cuts.bounds;
     const near = cb && Math.max(ax, bx) > cb[0] - 4 && Math.min(ax, bx) < cb[2] + 4 && Math.max(az, bz) > cb[1] - 4 && Math.min(az, bz) < cb[3] + 4;
@@ -1207,7 +1220,7 @@ export class Terrain {
     this.pathMat.color.setHex(pathColor(era.env.streets), THREE.SRGBColorSpace);
     // A street lies on the ground as it is drawn: where the coarse mesh far from the town bridges a
     // hollow, on the mesh, so that it does not sink out of sight under it.
-    const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)) };
+    const land = { cuts: this.land.cuts, natural: (x: number, z: number) => Math.max(this.land.natural(x, z), this.surface(x, z)), roadStep: this.land.site.roadStep };
     const standing = new Set<string>();
     let crossing: Carriageway[] | undefined;
     for (const r of this.land.roadsAt(year)) {
@@ -1257,7 +1270,7 @@ export class Terrain {
   }
 
   /** One street laid on the ground as it is now: its carriageway, pavements, painted lines, or the path it is. */
-  private layRoad(land: Pick<Land, 'natural' | 'cuts'>, r: Road, st: StreetStyle, others: Carriageway[]): Laid {
+  private layRoad(land: Pick<Land, 'natural' | 'cuts'> & { roadStep?: number }, r: Road, st: StreetStyle, others: Carriageway[]): Laid {
     const road = { pos: [] as number[], idx: [] as number[] };
     const pave = { pos: [] as number[], idx: [] as number[] };
     const lines = { pos: [] as number[], idx: [] as number[] };

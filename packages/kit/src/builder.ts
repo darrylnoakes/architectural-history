@@ -368,6 +368,13 @@ export class Builder {
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
+  /** Build every face, seen or not: for a ruin, which is broken open, and for a building that opens itself up. Set it before building. */
+  whole = false;
+  /** Whether anything has been left out for being hidden. */
+  get thinned(): boolean {
+    return this.trim || this._culled;
+  }
+  private _culled = false;
   /** Leave out what can never be seen (see `BuildingDef.trim`). Set it before building. */
   trim = false;
   private _solids: [number, number, number, number, number, number][] = [];
@@ -398,6 +405,15 @@ export class Builder {
    */
   since(year: number): boolean {
     return this._revision >= year;
+  }
+
+  /**
+   * Leave out what can never be seen, as `BuildingDef.trim` does, for a model that is not a building (a row of lamps)
+   * or for a whole region at once. Call it before building.
+   */
+  skipHidden(): this {
+    if (!this.whole) this.trim = true;
+    return this;
   }
 
   private _askedCutaway = false;
@@ -1271,13 +1287,14 @@ export class Builder {
 
   /** The pools of light the model's lamps throw on the ground: one mesh, drawn only at night. */
   private pools(): THREE.Mesh {
-    const SEGS = 16;
     // brightest under the lamp, fading fast and then slowly out to nothing at the edge
     const RINGS: [number, number][] = [[0, 1], [0.28, 0.55], [0.6, 0.16], [1, 0]];
     const pos: number[] = [];
     const col: number[] = [];
     const c = new THREE.Color();
     for (const l of this._lights) {
+      // (small pools need fewer sides; only models that save triangles elsewhere, see `skipHidden`)
+      const SEGS = this.trim ? (l.r < 8 ? 8 : 10) : 16;
       c.setHex(l.color, THREE.SRGBColorSpace).multiplyScalar(0.34);
       const y = l.y + 0.16;
       const at = (ring: number, i: number) => {
@@ -1317,6 +1334,8 @@ export class Builder {
    * times over; nothing that shows is changed.
    */
   cullHidden(): this {
+    if (this.whole) return this;
+    this._culled = true;
     // the matte boxes: a point inside one is closer to its middle than half its size along all three axes
     const boxes: { c: THREE.Vector3; ax: THREE.Vector3[]; h: number[]; r: number }[] = [];
     const v = new THREE.Vector3();
