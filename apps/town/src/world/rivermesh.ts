@@ -270,7 +270,9 @@ export function riverMesh(land: Land, field: RiverField, g: Gridded, cells: Uint
         for (let a = 0; a < nx; a++) {
           const x = g.xs[i] + ((a + 0.25 + rand() * 0.5) * w) / nx;
           const z = g.zs[j] + ((b + 0.25 + rand() * 0.5) * d) / nz;
-          add(x, z, h * 0.8);
+          // (out on a broad river nothing has an edge: the points draw apart there)
+          const out = field.spec.broad ? -field.at(x, z).e - 9 : 0;
+          add(x, z, out > 0 ? Math.min(18, h * 0.8 + out * 0.4) : h * 0.8);
         }
     }
 
