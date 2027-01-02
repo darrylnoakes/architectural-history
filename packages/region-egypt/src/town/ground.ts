@@ -13,9 +13,11 @@ import { CLIFF_STEP } from './plan';
  *    works out those lines (as gridLines in apps/town/src/world/terrain.ts does) and takes the nearest;
  *  - the rim of a patch is never dug, so nothing dug may cross a patch's edge: the canal is in no patch.
  */
-export const CENTRE: [number, number] = [40, -50];
-export const RADIUS = 660;
-export const DETAIL = { x0: -99, z0: -300, x1: -41, z1: -117 };
+export const CENTRE: [number, number] = [90, -60];
+export const RADIUS = 780;
+export const DETAIL = { x0: -99, z0: -197, x1: -41, z1: -119 };
+/** Each row of vertices lies this much farther from the last one, away from `DETAIL`. */
+export const GROW = 1.09;
 
 function lines(centre: number, a: number, b: number): number[] {
   const out: number[] = [];
@@ -25,7 +27,7 @@ function lines(centre: number, a: number, b: number): number[] {
     let x = dir < 0 ? a : b;
     let step = 1.5;
     while (Math.abs(x - centre) < 1700) {
-      step = Math.min(80, step * 1.05);
+      step = Math.min(80, step * GROW);
       x += dir * step;
       out.push(x);
     }
@@ -38,15 +40,14 @@ const near = (l: number[], v: number) => l.reduce((a, c) => (Math.abs(c - v) < M
 /** (pulled 6 cm inwards, so that each edge is widened to its own line and not to the next) */
 const patch = (x0: number, x1: number, z0: number, z1: number, step: number): NonNullable<Site['detailPatches']>[number] => ({ x0: near(xs, x0) + 0.06, x1: near(xs, x1) - 0.06, z0: near(zs, z0) + 0.06, z1: near(zs, z1) - 0.06, step });
 
-export const PATCHES = [
-  patch(-206, 218, -117, 112, 2.6), // the mound, with the temple's lake
-  patch(-30, 212, -172, -117, 2.6), // its northern spur
-  patch(-560, 660, 135, 178, 3), // the edge of the desert
-  patch(-400, 5, 178, 236, 1.7), // the cemeteries
+export const PATCHES: NonNullable<Site['detailPatches']> = [
+  { ...patch(-206, 218, -117, 112, 2.6), weld: true }, // the mound, with the temple's lake
+  { ...patch(-30, 212, -172, -117, 2.6), weld: true }, // its northern spur
+  { ...patch(-560, 660, 135, 178, 3), weld: true }, // the edge of the desert
+  { ...patch(-400, 5, 178, 236, 1.7), weld: true }, // the cemeteries
   patch(-540, 760, 290, 425, CLIFF_STEP), // the cliff, in one piece: a seam on a steep face shows as a crack
-  patch(-700, 700, -590, -512, 4.5), // the far bank's desert edge
-  patch(-194, -158, -208, -185, 1.5), // the wells of the two field plots by the canal
-  patch(-540, -500, -208, -185, 1.5),
-  patch(-154, -126, -288, -268, 1.5), // the nilometer's stair
-  patch(-18, 18, -291, -270, 1.8), // the filter beds of the waterworks
+  patch(-620, 900, -690, -520, 7), // the far bank's desert edge
+  // the branch canal with the wells of the two field plots on it
+  { ...patch(-676, -230, -166, -84, 1.5), weld: true, fine: { x: [[-540, -500], [-465, -445], [-320, -280], [-250, -236]], z: [[-129, -93]], coarse: 11 } },
+  patch(512, 536, -286, -198, 2), // the head of the trunk canal
 ];

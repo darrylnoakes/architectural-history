@@ -608,6 +608,45 @@ export class Roadworks extends RoadNet {
     return { ring, arms: legs, slips };
   }
 
+  /**
+   * Four slip roads between a main road and two roundabouts on the level, one on each side of it, which the lesser road
+   * joins under it (a "dumb-bell"): a diamond without signals. `length` is how far along the main road each one runs.
+   */
+  dumbbell(main: Way, rings: [Way, Way], o: RampOpts & { length?: number } = {}): Way[] {
+    const st = this.slipStyle(o, main);
+    const off = this.beside(main, st);
+    const out: Way[] = [];
+    for (const ring of rings) {
+      const n = 12;
+      const [cx, cz] = [0, 1].map((k) => Array.from({ length: n }, (_, i) => this.xz(ring.line, (ring.length * i) / n)[k]).reduce((a, b) => a + b, 0) / n);
+      const at = main.line.beside(cx, cz);
+      const side = (at.off > 0 ? 1 : -1) as 1 | -1;
+      const O = main.line.at(at.s);
+      for (const go of [1, -1] as const) {
+        const dir = (side * go) as 1 | -1;
+        const [ax, az] = [O.tx * dir, O.tz * dir];
+        const [rx, rz] = [-O.tz * side, O.tx * side];
+        // it leaves the ring on the side away from the main road's middle line, and turns along that road
+        const a = rad(68);
+        const [ux, uz] = [ax * Math.sin(a) + rx * Math.cos(a), az * Math.sin(a) + rz * Math.cos(a)];
+        const r0 = Math.hypot(ring.line.at(0).x - cx, ring.line.at(0).z - cz) + ring.outer(1, 0) - 1;
+        const angle = clamp(deg(Math.atan2(Math.abs(at.off) - off, (o.length ?? 190) - 60)), 5, 30);
+        const r = this.reach(cx + ux * r0, cz + uz * r0, Math.atan2(uz, ux), main, dir, go > 0 ? off : -off, { merge: angle, r0: 70, r1: 260, lead: 14 });
+        const joins = go > 0;
+        const arrives = joins !== this.drive > 0;
+        const tee: LinkEnd = { way: ring, kind: 'tee', corner: 14, ...(arrives ? { flare: 3 } : {}) };
+        const merge: LinkEnd = { way: main, kind: 'merge', ...this.lanesFor(main, !joins, o.run) };
+        const w = this.link(lineOf(joins ? r.pts : reversed(r.pts)), st, joins ? tee : merge, joins ? merge : tee, { id: `${main.id}-slip-${out.length}` });
+        out.push(w);
+        if (!arrives) continue;
+        const end = joins ? 1.4 : w.length - 1.4;
+        w.noTraffic.push(joins ? [0, 3] : [w.length - 3, w.length]);
+        this.later.push((L) => this.dashes2(L, w, end));
+      }
+    }
+    return out;
+  }
+
   /** A broken line across a way. */
   private dashes2(L: Bags, w: Way, s: number): void {
     const [a, b] = [-w.edge(-1, s), w.edge(1, s)];

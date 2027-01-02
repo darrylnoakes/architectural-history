@@ -1,5 +1,7 @@
+import './fill';
+import './places';
 import { P, mix, tint, type SiteProp } from '@ah/kit';
-import { ground, fertile, riverZ, RIVER_HALF } from './plan';
+import { ISLAND, ground, fertile, wet } from './plan';
 import { freeIn, near, rng } from './taken';
 import { Layers, frame } from './small';
 
@@ -40,9 +42,12 @@ const AGES: Age[] = [
   { since: 900, until: 1500, w: 21, d: 16, share: 0.78, reach: 220, kinds: [clover, wheat, beans, mud, cane2] },
   { since: 1500, until: 1826, w: 20, d: 16, share: 0.78, reach: 220, kinds: [clover, wheat, beans, mud] },
   { since: 1826, until: 1896, w: 22, d: 11, share: 0.78, reach: 220, kinds: [clover, wheat, cane2, beans, maize] },
-  { since: 1896, until: 1964, w: 34, d: 9, share: 0.78, reach: 280, kinds: [cane, cane2, clover, cut, cane, wheat] },
+  // (the steam pumps of 1869 and after water cane by the river and the sugar works; the rest is still a winter crop on flooded ground)
+  { since: 1896, until: 1930, w: 24, d: 10, share: 0.78, reach: 250, kinds: [clover, wheat, beans, clover, wheat, maize, cane2] },
+  { since: 1930, until: 1964, w: 34, d: 9, share: 0.78, reach: 280, kinds: [cane, cane2, clover, cut, cane, wheat] },
   { since: 1964, until: 1990, w: 36, d: 8.5, share: 0.78, reach: 300, kinds: [cane, cane2, clover, cut, cane, maize] },
-  { since: 1990, until: 2026, w: 36, d: 8.5, share: 0.78, reach: 300, kinds: [cane, cane2, clover, cut, cane, maize] },
+  { since: 1990, until: 2021, w: 36, d: 8.5, share: 0.78, reach: 300, kinds: [cane, cane2, clover, cut, cane, maize] },
+  { since: 2021, until: 2026, w: 36, d: 8.5, share: 0.78, reach: 300, kinds: [cane, cane2, clover, cut, cane, maize] },
 ];
 
 const crops = (a: Age, n: number): SiteProp => {
@@ -56,12 +61,12 @@ const crops = (a: Age, n: number): SiteProp => {
       const lay = (z0: number, z1: number) => {
         // (in blocks of a few plots side by side, as the holdings lie)
         for (let z = z0; z + a.d * 2 < z1; z += a.d * 2 + 1.4)
-          for (let x = -560 + r() * 20; x < 620; x += a.w + 1.2) {
+          for (let x = -660 + r() * 20; x < 660; x += a.w + 1.2) {
             if (r() > a.share) continue;
             for (let k = 0; k < 2; k++) {
               const [x0, x1, za, zc] = [x, x + a.w, z + k * a.d, z + (k + 1) * a.d - 0.9];
               const pts: [number, number][] = [[x0, za], [x1, za], [x0, zc], [x1, zc], [(x0 + x1) / 2, (za + zc) / 2]];
-              if (pts.some(([u, v]) => fertile(u, v) < 0.93 || Math.abs(ground(u, v)) > 0.08 || Math.abs(v - riverZ(u)) < RIVER_HALF + 9)) continue;
+              if (pts.some(([u, v]) => fertile(u, v) < 0.93 || Math.abs(ground(u, v)) > 0.08 || wet(u, v) < 9)) continue;
               const m = a.d / 2;
               let ok = true;
               for (let u = x0 + m; u <= x1 - m + 0.01 && ok; u += Math.max(1, (x1 - x0 - 2 * m) / 4)) ok = open(u, (za + zc) / 2, m + 0.8);
@@ -71,9 +76,17 @@ const crops = (a: Age, n: number): SiteProp => {
             }
           }
       };
-      lay(-288, -196);
+      lay(-340, -196);
       lay(-172, 140);
-      lay(-535, -412);
+      lay(-640, -412);
+      // the island: short strips from bank to bank, sown as the water falls
+      for (let x = ISLAND.x - ISLAND.l / 2; x < ISLAND.x + ISLAND.l / 2; x += 9.4) for (const [za, zc] of [[-7.5, 7.5], [9, 17], [-17, -9]]) {
+        const [u, v, w, h2] = [x + 4, ISLAND.z + (za + zc) / 2, 4, (zc - za) / 2];
+        if (r() > 0.85 || [[-w, -h2], [w, -h2], [-w, h2], [w, h2]].some(([p, q]) => wet(u + p, v + q) < 4) || !open(u, v, Math.min(w, h2))) continue;
+        const [c, h] = a.kinds[Math.floor(r() * a.kinds.length)];
+        const y = Math.max(...[[-w, -h2], [w, -h2], [-w, h2], [w, h2]].map(([p, q]) => ground(u + p, v + q)));
+        L.box(c, f, u - w, u + w, y - 0.5, y + Math.min(h, 0.7), v - h2, v + h2);
+      }
       L.add(b);
     },
   };

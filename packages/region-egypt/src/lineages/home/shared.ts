@@ -120,6 +120,8 @@ export interface BlockOpts {
   dip?: number;
   /** Thickness of the wall at the top (default 0.3). */
   t?: number;
+  /** Draw the walls only: a foot with something standing on it. */
+  walls?: boolean;
   /** A name, so that two blocks of one house have different tops. */
   key?: string;
 }
@@ -136,7 +138,7 @@ export function mudBlock(b: Builder, x0: number, x1: number, z0: number, z1: num
   // the outline: at each point its place, which walls it belongs to, and the height of the top there
   const line: { x: number; z: number; sx: number; sz: number; top: number }[] = [];
   const run = (xa: number, za: number, xb: number, zb: number, sx: number, sz: number, ex: number, ez: number) => {
-    const len = Math.hypot(xb - xa, zb - za), n = Math.max(1, Math.round(len / 2.3));
+    const len = Math.hypot(xb - xa, zb - za), n = Math.max(1, Math.round(len / (b.variant ? 3.1 : 2.3)));
     for (let i = 0; i <= n; i++) {
       const s = i / n, end = i === 0 || i === n;
       const wob = end ? 0.5 : i % 2 ? -0.3 : 0.3;
@@ -164,6 +166,7 @@ export function mudBlock(b: Builder, x0: number, x1: number, z0: number, z1: num
     const e = 0.14;
     W.quad(p(i, 0, 0), p(j, 0, 0), p(j, d - e, lean * (d - e)), p(i, a - e, lean * (a - e)));
     U.quad(p(i, a - e, lean * (a - e)), p(j, d - e, lean * (d - e)), p(j, d, lean * d + 0.08), p(i, a, lean * a + 0.08));
+    if (o.walls) continue;
     if (!open) {
       F.tri(p(i, a, lean * a + 0.08), p(j, d, lean * d + 0.08), mid);
       continue;
@@ -193,7 +196,7 @@ export function onFace(b: Builder, k: Block, side: Side, fn: (u: (w: number) => 
 /** A free-standing wall of mud brick from (xa, za) to (xb, zb), thicker at the foot, with a rounded and uneven top. */
 export function mudWall(b: Builder, xa: number, za: number, xb: number, zb: number, h: number, color: number, t = 0.34, key = ''): void {
   const rnd = mulberry32(Math.floor(trait(b, `wall ${key}${xa}${za}`) * 1e6) + 5);
-  const len = Math.hypot(xb - xa, zb - za), n = Math.max(1, Math.round(len / 1.9));
+  const len = Math.hypot(xb - xa, zb - za), n = Math.max(1, Math.round(len / (b.variant ? 2.8 : 1.9)));
   const nx = (zb - za) / len, nz = -(xb - xa) / len;
   const W = new Mesh(), U = new Mesh();
   const ring = (i: number): Vec3[] => {
@@ -304,11 +307,12 @@ export function bench(b: Builder, x0: number, x1: number, z0: number, z1: number
 
 // ---------------------------------------------------------------- things about the yard, the door and the roof
 
-/** A round pot with a dark mouth, standing on `at`: 42 triangles. */
+/** A round pot with a dark mouth, standing on `at`: about 40 triangles. */
 export function jar(b: Builder, at: Vec3, r: number, color: number = P.terracotta, tall = 1): void {
   const h = r * 2.3 * tall;
-  b.lathe([[r * 0.45, 0], [r, h * 0.5], [r * 0.9, h * 0.74], [r * 0.5, h * 0.93]], color, { at, segs: 7, ...Q });
-  b.cyl(r * 0.6, h * 0.08, tint(color, -0.2), { at: [at[0], at[1] + h * 0.92, at[2]], segs: 4, ...Q });
+  b.lathe([[r * 0.45, 0], [r, h * 0.5], [r * 0.9, h * 0.74], [r * 0.5, h * 0.93]], color, { at, segs: b.variant ? 6 : 7, ...Q });
+  const k = r * 0.34;
+  floors(b, [[at[0] - k, at[0] + k, at[2] - k, at[2] + k]], at[1] + h * 0.935, tint(color, -0.2));
 }
 
 /** A domed bread oven of clay with its mouth toward local +Z, lit inside if `fire`: about 45 triangles. */
@@ -448,4 +452,51 @@ export function quern(b: Builder, at: Vec3, rotary = false, color: number = tint
   }
   b.box(0.36, 0.2, 0.7, color, { at, rot: [0.12, 0, 0], ...Q });
   b.log(0.07, 0.4, tint(color, 0.07), { at: [at[0], at[1] + 0.22, at[2]], segs: 5, ...Q });
+}
+
+/**
+ * A box of turned wood on a wall, for a house that stands in the town many times over: the lattice is flat strips on
+ * a dark ground. `at` is the middle of its back at the foot. About 130 triangles, a third of `b.mashrabiya`.
+ */
+export function oriel(b: Builder, w: number, h: number, d: number, wood: number, at: Vec3, cell = 0.34): void {
+  b.group({ at }, () => {
+    bx(b, -w / 2, w / 2, 0, h, 0, d, tint(wood, -0.17));
+    for (const [y, t, o] of [[-0.1, 0.14, 0.06], [h * 0.34, 0.1, 0.035], [h - 0.04, 0.16, 0.1]]) bx(b, -w / 2 - o, w / 2 + o, y, y + t, 0, d + o, wood);
+    for (const s of [-1, 1]) b.beam([s * (w / 2 - 0.12), -0.62, 0.04], [s * (w / 2 - 0.12), -0.08, d - 0.15], 0.1, 0.1, wood, Q);
+    const net = (W: number): void => {
+      const m = new Mesh(), e = 0.03, y1 = h - 0.04, y0 = h * 0.34 + 0.1, H = y1 - y0;
+      for (let u = -W / 2 - H + cell / 2; u < W / 2; u += cell)
+        for (const g of [1, -1]) {
+          // a strip climbing at 45 degrees, cut off at the sides of the panel
+          const t0 = Math.max(0, -W / 2 - u), t1 = Math.min(H, W / 2 - u);
+          if (t1 - t0 < 0.06) continue;
+          const p = (t: number, k: number): Vec3 => [g * (u + t) , y0 + t + k * e, 0.012];
+          if (g > 0) m.quad(p(t0, -1), p(t1, -1), p(t1, 1), p(t0, 1));
+          else m.quad(p(t1, -1), p(t0, -1), p(t0, 1), p(t1, 1));
+        }
+      m.add(b, tint(wood, 0.07));
+      flats(b, [-1, 1].map((k): Rect => [k * (W / 2 - 0.05), 0, 0.1, h]), wood, 0.02);
+      flats(b, [[0, 0.1, W - 0.36, h * 0.34 - 0.2]], tint(wood, 0.05), 0.02);
+    };
+    b.group({ at: [0, 0, d] }, () => net(w));
+    for (const s of [-1, 1]) b.group({ at: [(s * w) / 2, 0, d / 2], rotY: (s * Math.PI) / 2 }, () => net(d));
+  });
+}
+
+/** A satellite dish on a stub of pipe, for roofs that carry several: 20 triangles. */
+export function dish(b: Builder, at: Vec3, rotY: number, r = 0.5, h = 1): void {
+  b.group({ at, rotY }, () => {
+    const D = new Mesh(), S = new Mesh(), tilt = 0.75, n = 8;
+    const f = (x: number, y: number, z: number): Vec3 => [x, h + Math.cos(tilt) * y + Math.sin(tilt) * z, 0.08 - Math.sin(tilt) * y + Math.cos(tilt) * z];
+    const c = (i: number): Vec3 => f(Math.sin((i / n) * Math.PI * 2) * r, Math.cos((i / n) * Math.PI * 2) * r, r * 0.3);
+    for (let i = 0; i < n; i++) D.tri(f(0, 0, 0), c(i + 1), c(i));
+    const limb = (a: Vec3, e: Vec3, t: number) => {
+      const q = (v: Vec3, i: number): Vec3 => [v[0] + Math.sin(i * 2.1) * t, v[1], v[2] + Math.cos(i * 2.1) * t];
+      for (let i = 0; i < 3; i++) S.quad(q(a, i), q(a, i + 1), q(e, i + 1), q(e, i));
+    };
+    limb([0, 0, 0], [0, h, 0], 0.035);
+    limb(f(0, -r, r * 0.3), f(0, 0, r * 1.05), 0.022);
+    D.add(b, P.concreteRaw);
+    S.add(b, P.steel);
+  });
 }

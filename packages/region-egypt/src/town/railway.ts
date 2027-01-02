@@ -1,6 +1,6 @@
 import { P, mix, tipTruck, utilityPole, type Builder, type SiteProp } from '@ah/kit';
 import { Bag } from '../lineages/gate/shared';
-import { FAR, X, Z, ground } from './plan';
+import { X, Z, bend, cornicheZ, ground } from './plan';
 
 /*
  * The railway of 1897: a single line of standard gauge from the east along z 126.7, on the level between
@@ -32,16 +32,13 @@ const arc = (cx: number, cz: number, r: number, a0: number, a1: number, n: numbe
 const level = (l: P2[], y: (x: number, z: number) => number): Pt[] => l.map(([x, z]) => ({ x, z, y: y(x, z) }));
 const up = (z: number) => 4.33 * Math.min(1, Math.max(0, (-38 - z) / 215));
 const Y0 = 0.02;
-const EASTERN: Pt[] = level([[FAR, Z.rail], [STATION.x + 27, Z.rail]], () => Y0);
+const EASTERN: Pt[] = level(bend([[1400, 112], [1150, 134], [900, 141], [700, 136], [600, 128.5], [540, Z.rail], [500, Z.rail]], 26).concat([[STATION.x + 27, Z.rail]]), (x, z) => ground(x, z) + Y0);
 const CURVE: P2[] = arc(-305, Z.rail - 150, 150, Math.PI / 2, Math.PI, 14);
 const WESTERN: Pt[] = level([[STATION.x - 27, Z.rail], ...CURVE], () => Y0);
 const CLIMB: Pt[] = level([[X.bridge, Z.rail - 150], ...[-38, -60, -90, -120, -150, -174].map((z): P2 => [X.bridge, z])], (_x, z) => Y0 + up(z));
 const TO_BRIDGE: Pt[] = level([-186, -215, -253, -275].map((z): P2 => [X.bridge, z]), (_x, z) => Y0 + up(z));
-const BEYOND: Pt[] = [
-  ...level([-425, -455, -500].map((z): P2 => [X.bridge, z]), (_x, z) => 4.33 - ((-425 - z) / 75) * 0.5),
-  ...arc(X.bridge - 110, -500, 110, 0, -Math.PI / 2, 9).slice(1).map(([x, z], i) => ({ x, z, y: Math.max(ground(x, z) + 0.05, 3.83 - (i + 1) * 0.14) })),
-  ...[-640, -720, -810, -900].map((x) => ({ x, z: -610, y: ground(x, -610) + 0.05 })),
-];
+// (beyond the bridge it bends north with the inside of the river's next curve)
+const BEYOND: Pt[] = bend([[X.bridge, -425], [X.bridge, -470], [-462, -520], [-500, -610], [-570, -730], [-690, -900], [-820, -1080]], 22).map(([x, z]) => ({ x, z, y: Math.max(ground(x, z) + 0.05, 4.33 - ((-425 - z) / 75) * 0.5) }));
 
 /** A line of track through its points: ballast, sleepers in twos, rails, and the embankment under it where it is raised. */
 function track(b: Builder, pts: Pt[], gauge: number, o?: { ballast?: boolean; foot?: number }): void {
@@ -140,6 +137,9 @@ const westRoadCrossing: SiteProp = {
 };
 
 const LINE: Pt[][] = [EASTERN, WESTERN, CLIMB, TO_BRIDGE, BEYOND];
+/** The line from east to west as points, and the height of its rails at the bank west of the town. */
+export const railLine: P2[] = LINE.flat().map((p): P2 => [p.x, p.z]);
+export const railTop = (z: number): number => Y0 + up(z) + RAIL;
 const telegraph: SiteProp = {
   id: 'telegraph-poles',
   since: 1897,
@@ -156,8 +156,10 @@ const telegraph: SiteProp = {
 };
 
 const NG = 0.6;
-const CANE: P2[] = [[-377, -262.4], [-398, -262], ...arc(-398, -242, 20, -Math.PI / 2, -Math.PI, 5), [-418, -186.5]];
-const CANE2: P2[] = [[-418, -173.5], [-418, -44]];
+/** (it crosses the canal road where that road, since 1945, has not yet begun to climb the railway's bank) */
+const CX = -400;
+const CANE: P2[] = [[-377, -251.4], [-380, -251], ...arc(-380, -231, 20, -Math.PI / 2, -Math.PI, 5), [CX, -189.5]];
+const CANE2: P2[] = [[CX, -170.5], [CX, -106], [CX, -94], [CX, -44]];
 const cane: SiteProp = {
   id: 'railway-cane',
   since: 1896,
@@ -165,12 +167,13 @@ const cane: SiteProp = {
     flatTrack(b, CANE, NG, false);
     flatTrack(b, CANE2, NG, false);
     // its bridge over the canal, and planks where it crosses the roads
-    b.box(1.9, 0.3, 13.6, P.castIron, { at: [-418, -0.26, Z.canal], ...flat });
-    for (const s of [-1, 1]) b.box(0.07, 0.25, 13.4, P.steel, { at: [-418 + s * NG / 2, 0.06, Z.canal], ...flat });
-    for (const [z, h] of [[-228, 5.4], [Z.canalRoad, 4]]) b.box(2.4, 0.2, h * 2, PLANK, { at: [-418, 0, z], ...flat });
-    flatTrack(b, [[-293, -259.6], [-270, -259.6]], NG, false);
+    b.box(1.9, 0.3, 19, P.castIron, { at: [CX, -0.26, Z.canal], ...flat });
+    b.box(1.9, 0.3, 8, P.castIron, { at: [CX, -0.29, -100], ...flat });
+    for (const s of [-1, 1]) b.box(0.07, 0.25, 19, P.steel, { at: [CX + s * NG / 2, 0.06, Z.canal], ...flat });
+    for (const [z, h] of [[-217, 5.4], [Z.canalRoad, 4]]) b.box(2.4, 0.2, h * 2, PLANK, { at: [CX, 0, z], ...flat });
+    flatTrack(b, [[-293, -248.6], [-284, -248.6]], NG, false);
     // wagons of cane by the fields: the truck's load is painted green
-    for (const z of [-60, -112]) tipTruck(b, [-418, 0.05, z], 0, { n: 3, track: 1, load: P.caneGreen });
+    for (const z of [-60, -112]) tipTruck(b, [CX, 0.05, z], 0, { n: 3, track: 1, load: P.caneGreen });
   },
 };
 
@@ -215,9 +218,10 @@ const streetPoles: SiteProp = {
   id: 'poles-electric',
   since: 1935,
   build(b) {
-    for (const [x0, x1, z, side] of [[-150, 460, Z.railStreet, 6.2], [-250, 460, Z.corniche, -6.3], [216, 460, Z.new, 5.2]] as const)
+    for (const [x0, x1, line, side] of [[-150, 460, () => Z.railStreet, 6.2], [-250, 460, cornicheZ, -6.3], [216, 460, () => Z.new, 5.2]] as const)
       for (let x = x0; x < x1; x += 57) {
-        if ([X.main, X.avenue, X.second, X.west, X.foot, X.barrage].some((c) => Math.abs(x - c) < 8) || (z === Z.corniche && Math.abs(x + 110) < 8)) continue;
+        if ([X.main, X.avenue, X.second, X.west, X.foot, X.barrage].some((c) => Math.abs(x - c) < 8) || (line === cornicheZ && Math.abs(x + 110) < 8)) continue;
+        const z = line(x);
         utilityPole(b, 'concrete', [x, ground(x, z + side), z + side], Math.PI / 2, { h: 8.5, wires: 0, lamp: true });
       }
   },

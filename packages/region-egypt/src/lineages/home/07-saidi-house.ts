@@ -1,5 +1,5 @@
-import { P, donkey, mix, satelliteDish, tint, type BuildingDef } from '@ah/kit';
-import { Mesh, Q, SHADE, STRAW, bench, bx, doorSide, drying, flats, floors, goat, heap, jar, lampNiche, logEnds, maybe, mudBlock, mudWall, oneOf, onFace, oven, patches, pigeonPots, shelter, slits, stalks, trait, washing, type Rect } from './shared';
+import { P, donkey, mix, tint, type BuildingDef } from '@ah/kit';
+import { Mesh, Q, SHADE, STRAW, bench, bx, dish, doorSide, drying, flats, floors, goat, heap, jar, lampNiche, logEnds, maybe, mudBlock, mudWall, oneOf, onFace, oriel, oven, patches, pigeonPots, shelter, slits, stalks, trait, washing, type Rect } from './shared';
 
 /** c. 1700: two storeys on the lane, with a bench, a carved lintel and a box of turned wood. */
 export const saidiHouse: BuildingDef = {
@@ -36,18 +36,19 @@ export const saidiHouse: BuildingDef = {
     const pots = maybe(b, 'pots', 0.6), box = maybe(b, 'box', 0.5);
 
     // ---- the house on its fired-brick foot
-    const foot = mudBlock(b, -4.5, 4.5, zb - 0.03, zf + 0.05, 0.9, red, { lean: 0.01, parapet: 0, dip: 0, uneven: 0.03, key: 'foot' });
+    const foot = mudBlock(b, -4.5, 4.5, zb - 0.03, zf + 0.05, 0.9, red, { lean: 0.01, parapet: 0, dip: 0, uneven: 0.03, walls: true, key: 'foot' });
     const k = mudBlock(b, -4.47, 4.47, zb, zf, h, mud, { lean: 0.012, key: 'house' });
     const wash = tint(oneOf(b, 'wash', [P.limewashNile, mix(P.limewashNile, P.hajjBlue, 0.5), P.limewashNile, mix(P.limewashNile, P.khedivalOchre, 0.4)]), 0);
     for (const f of ['+z', '-z', '+x', '-x'] as const) {
-      onFace(b, foot, f, (u) => {
+      // (a neighbour stands against each side: there only the timbers near the top show)
+      if (b.variant === 0 || f === '+z' || f === '-z') onFace(b, foot, f, (u) => {
         const wide = f === '+z' || f === '-z';
         flats(b, [0.22, 0.44, 0.66].map((y): Rect => [wide ? 0 : u((zf + zb) / 2), y, wide ? 8.7 : zf - zb - 0.3, 0.03]), tint(red, -0.07), 0.012);
       });
       onFace(b, k, f, (u) => {
         const wide = f === '+z' || f === '-z', m = wide ? 0 : u((zf + zb) / 2), w = wide ? 8.55 : zf - zb - 0.4;
-        flats(b, [1.95, f1 - 0.1, 4.25, 5.85].map((y): Rect => [m, y, w, 0.09]), P.palmLog, 0.022);
-        if (f !== '+z') patches(b, [[m - 1.5, 1.05, 2.3, 0.8], [m + 1.4, 3.5, 1.9, 0.6], [m - 0.7, 4.5, 2.2, 1.1]], f === '-z' ? P.mudBrickEgypt : tint(mud, -0.05), 0.012);
+        flats(b, (wide || !b.variant ? [1.95, f1 - 0.1, 4.25, 5.85] : [4.25, 5.85]).map((y): Rect => [m, y, w, 0.09]), P.palmLog, 0.022);
+        if (f === '-z' || (f !== '+z' && !b.variant)) patches(b, [[m - 1.5, 1.05, 2.3, 0.8], [m + 1.4, 3.5, 1.9, 0.6], [m - 0.7, 4.5, 2.2, 1.1]], f === '-z' ? P.mudBrickEgypt : tint(mud, -0.05), 0.012);
       });
     }
 
@@ -61,7 +62,7 @@ export const saidiHouse: BuildingDef = {
       flats(b, K, tint(P.basaltBlack, 0.08), 0.085);
       flats(b, [[dx, 0.0, 1.28, 2.2]], tint(wood, 0.05), 0.09);
       const N: Rect[] = [];
-      for (let j = 0; j < 5; j++) for (let i = 0; i < 6; i++) N.push([dx - 0.5 + i * 0.2, 0.2 + j * 0.43, 0.06, 0.06]);
+      for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) N.push([dx - 0.48 + i * 0.32, 0.2 + j * 0.43, 0.07, 0.07]);
       flats(b, N, tint(P.iron, 0.12), 0.105);
       flats(b, [[dx, 0, 0.035, 2.2]], tint(wood, -0.08), 0.1);
       bx(b, dx - 0.85, dx + 0.85, 2.2, 2.58, -0.1, 0.17, wood);
@@ -70,9 +71,10 @@ export const saidiHouse: BuildingDef = {
       C.add(b, tint(wood, 0.16));
       lampNiche(b, dx - s * 1.35, 1.5);
       slits(b, [[-s * 3.7, 2.2, 0.55, 0.62]], 3, wood);
-      logEnds(b, -4, 4, h - 0.75, 1.0, 0.18);
+      logEnds(b, -4, 4, h - 0.75, b.variant ? 1.3 : 1.0, 0.18);
     });
-    if (box) b.mashrabiya(1.75, 2.0, 0.75, wood, { at: [mx, f1 + 0.35, zf - 0.03], pattern: 'diagonal', cell: 0.34, ...Q });
+    if (box && b.variant) oriel(b, 1.75, 2.0, 0.75, wood, [mx, f1 + 0.35, zf - 0.03]);
+    else if (box) b.mashrabiya(1.75, 2.0, 0.75, wood, { at: [mx, f1 + 0.35, zf - 0.03], pattern: 'diagonal', cell: 0.34, ...Q });
     else onFace(b, k, '+z', () => {
       slits(b, [[mx, f1 + 1.15, 0.95, 1.25]], 4, wood, P.windowDark);
       flats(b, [[mx, f1 + 1.5, 0.95, 0.05], [mx, f1 + 1.95, 0.95, 0.05]], wood, 0.055);
@@ -127,7 +129,7 @@ export const saidiHouse: BuildingDef = {
     onFace(b, k, '-z', (u) => {
       flats(b, [[u(s * 1.8), 0, 0.95, 1.95]], P.palmLog, 0.06);
       slits(b, [[u(s * 1.8), 4.5, 0.7, 0.9], [u(-s * 0.6), 4.5, 0.7, 0.9]], 3, wood, P.windowDark);
-      logEnds(b, -4, 4, h - 0.75, 1.3, 0.16);
+      logEnds(b, -4, 4, h - 0.75, b.variant ? 2 : 1.3, 0.16);
     });
     const wing = mudBlock(b, ...span(-s * 4.5, -s * 0.9), -5.4, zb + 0.02, 3.3 + (b.variant ? trait(b, 'wing') * 0.4 : 0), mix(mud, P.mudBrickEgypt, 0.4), { key: 'wing' });
     onFace(b, wing, s > 0 ? '+x' : '-x', (u) => {
@@ -147,7 +149,7 @@ export const saidiHouse: BuildingDef = {
     for (const i of [0, 1]) jar(b, [s * 3.8, 0.3, -0.3 - i * 0.65], 0.28, P.mudBrickPale, 1.25);
     bx(b, ...span(s * 3.5, s * 4.1), 0, 0.3, -1.3, 0.05, tint(P.palmLog, 0.05));
     oven(b, [s * 3.5, 0, -3.6], 0.58, -s * 1.4, tint(P.mudBrickEgypt, -0.03), true);
-    const beast = oneOf(b, 'beast', ['donkey', 'goats', 'none', 'donkey']);
+    const beast = oneOf(b, 'beast', ['donkey', 'goats', 'none', 'none', 'donkey', 'none']);
     if (beast === 'donkey') donkey(b, [s * 0.6, 0, -6.4], s * 1.2, { panniers: maybe(b, 'load', 0.4) });
     if (beast === 'goats') for (const i of [0, 1]) goat(b, [s * (0.4 + i * 1.0), 0, -5.6 - i * 0.6], 1 + i * 1.7, i ? 0x3a3029 : 0xb79f80);
     heap(b, [-s * 3.0, 0, -6.8], 0.7, 0.5, STRAW);
@@ -165,8 +167,8 @@ export const saidiHouse: BuildingDef = {
     if (maybe(b, 'wash', 0.55)) washing(b, [-s * 4.0, r + 1.65, 5.6], [s * 0.6, r + 1.65, 5.9], [P.white, P.egyptianBlue, P.reliefRed, P.linenSail], 'cloth', 1.65);
     drying(b, -s * 2.7, -2.6, wing.roof, 2.2, 3, oneOf(b, 'crop2', [0x7a3f28, P.wheatStubble, P.reliefYellow]));
     if (b.since(1995)) {
-      satelliteDish(b, [s * 1.0, r, 4.6], 0.8, { r: 0.6, h: 0.9 });
-      if (maybe(b, 'dish2', 0.3, false)) satelliteDish(b, [-s * 3.5, r, 4.9], 0.8, { r: 0.5, h: 0.9 });
+      dish(b, [s * 1.0, r, 4.6], 0.8, 0.6, 0.9);
+      if (maybe(b, 'dish2', 0.3, false)) dish(b, [-s * 3.5, r, 4.9], 0.8, 0.5, 0.9);
     }
 
     b.collider(9, zf - zb + 0.1, { at: [0, 0, (zf + zb) / 2] });

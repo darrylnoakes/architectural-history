@@ -369,6 +369,8 @@ export interface WindingRiver {
   path: [number, number, number][];
   /** Depth of the bed below the banks (default 2.4; the water stands 1.2 below them). */
   depth?: number;
+  /** A river so wide (100 m and more) that its middle need not be drawn as finely as its edges: a third of the triangles. */
+  broad?: boolean;
   /** Brooks, side channels and cut-off bends. */
   streams?: RiverStream[];
   /** Islands and bars. Widen the river at them, or its arms will be too narrow. */
