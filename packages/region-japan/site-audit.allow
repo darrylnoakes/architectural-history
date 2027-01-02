@@ -8,12 +8,12 @@ plot/slope | harbour | | - | the harbour basin is at the back of the plot, under
 plot/slope | lake-station | | - | the station's pier end stands in the lake at the back of the plot
 plot/slope | tea-house | | - | the tea-house looks out over the lake: the last metres of its plot are the water under its veranda
 plot/slope | flood-gate | | - | the gate stands across the river's mouth: its plot is half channel, half lake bed
-plot/water | flood-gate | river | 42 | a flood gate stands in the river it closes: its piers and lifting gate are in the channel, which its own sheet of water covers
+plot/water | flood-gate | river | 150 | a flood gate stands in the river it closes: its piers and lifting gate are in the channel, which its own sheet of water covers
 
 # ---- plots whose building stands back behind its own ground
 plot/no-street | tomb | | - | the keyhole tomb lies in the fields inside its ditch; the path to it ends at the water, and nobody crosses to the mound
-plot/no-street | shopping-centre | | - | the doors open on the car park, which lies between the building and the bypass
-plot/no-street | second-factory | | - | the factory's yard and gate lie between its front wall and the bypass
+plot/no-street | shopping-centre | | - | the doors open on the car park, which lies between the building and the ring road
+plot/no-street | second-factory | | - | the factory's yard and gate lie between its front wall and the ring road
 plot/no-street | rayon-works | | - | the works stands behind its forecourt and gatehouse, which reach the road
 plot/no-street | clean-plant | | - | the plant stands behind its car park and rain garden, which reach the road
 plot/no-street | danchi | | - | the first block stands behind the strip of lawn that every block of a danchi has on its south side
@@ -25,3 +25,28 @@ plot/street | ward-gate | main-street | 75 | the ward gate stands across the mai
 
 # ---- the railway
 rail/street | railway-main-line | * | 34 | a level crossing: a deck level with the rails (railway-crossing-* in town/railway.ts), with barriers from 1955
+
+# ---- the strip between the street and the houses
+plot/scenery | * | streets-front-* | 160 | trodden earth, later concrete, laid flat from the carriageway to the walls: the eaves, steps and lattices of the fronts stand over its last metre, and the ward gate and the castle town's forecourts on it
+scenery/scenery | yards-* | streets-front-* | 35 | the same strip meets the yards and gardens laid out beside the street: flat earth on flat earth
+scenery/scenery | parking-* | streets-front-* | 30 | the same strip meets the car park beside the street
+
+# ---- the national road, the expressway and the ring road
+# `roadworks` draws them as props, so the audit does not see them as frontage.
+plot/no-street | estate-68 | | - | its front is on the national road (highways prop)
+plot/no-street | estate-69 | | - | its front is on the national road (highways prop)
+plot/no-street | pachinko | | - | its front is on the ring road (highways prop)
+plot/scenery | rayon-works | highways-* | 110 | the works stood there first: its wall is on the edge of the national road's verge, and on the pavement of the east road
+plot/scenery | culture-hall | highways-* | 30 | its forecourt meets the pavement of the east road
+plot/scenery | slab-school | highways-* | 10 | its yard meets the verge of the national road
+plot/scenery | shinkansen | highways-* | 10 | the viaduct of the line goes on from the viaduct the station stands on
+scenery/scenery | highways-* | highway-cars-* | 150 | the traffic stands on its road
+scenery/scenery | highways-* | highways-mouth-* | 30 | the mouth of a field lane is asphalt laid over the grass verge, up to the edge of the highway
+scenery/scenery | highways-* | fabric-roadside-* | 30 | the ways in to the businesses are asphalt laid over the verge of the national road
+scenery/street | highways-* | highway-south | 600 | the crossing of the ring road and the old highway is drawn by the highways prop over the old street
+scenery/street | highways-* | * | 50 | a street that ends on the national road or the ring road, or goes on beyond a crossing with it: the junction's asphalt is laid over its end
+scenery/water | highways-* | river | 60 | the expressway, the national road and the fast railway cross the river on bridges of their own; what counts is their piers and abutments
+furniture/no-street | lamps-highway-* | | - | these stand along the national road, the toll road and the ring road, which the highways prop draws
+
+# ---- the woods
+scenery/scenery | woods-plain-* | woods-plain-* | 10 | one wood, kept in parts by the year in which each is cleared: the crowns of neighbours touch

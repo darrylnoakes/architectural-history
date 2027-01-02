@@ -2,6 +2,7 @@ import { P, tint, type BuildingDef } from '@ah/kit';
 import {
   FRONT, Geo, acUnit, backFence, doorway, kura, look, machiyaInside, pent, plate, posts, privy, shrub, sideWall, sign, slipGate, slopeY, tileRoof, vegBed, well, wings,
   type Shell,
+  doorRow,
 } from './shared';
 
 const UP = FRONT - 0.45; // the upper front stands only a little back
@@ -107,7 +108,7 @@ export const tallMachiya: BuildingDef = {
     b.cyl(0.13, 2.2, P.brickRed, { at: [X(W - 2.6), 2.4, (ZB + RB) / 2], segs: 4, rotY: 0.785, jitter: false });
     // the garden side of the back room: glass doors and a veranda
     const gw = W - 3.3;
-    for (let i = 0; i < 3; i++) b.lattice(gw / 3 - 0.02, 1.9, wood, { at: [X(0.15 + (gw * (i + 0.5)) / 3), 0.45, ZB - (i % 2) * 0.045], facing: '-z', pattern: 'grid', cells: [2, 3], bar: 0.03, lower: 0.25, backing: P.windowDark });
+    doorRow(b, X(0.15 + gw / 2), ZB, '-z', gw, 1.9, 3, wood, [2, 3], P.windowDark);
     b.box(gw, 0.09, 0.85, P.hinokiAged, { at: [X(0.15 + gw / 2), 0.36, ZB - 0.45], jitter: false });
     pent(b, ...mm(-0.05, W - 3.1), ZB, 2.95, ZB - 1.15, 2.5, 'tile', P.ibushiTileOld, { roll: 0.6 });
 

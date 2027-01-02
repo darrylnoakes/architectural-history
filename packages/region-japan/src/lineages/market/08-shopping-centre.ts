@@ -3,7 +3,7 @@ import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
 import { simpleCar, strokes } from './shared';
 
 /*
- * The shopping centre on the bypass (stands alone, 120 x 84). The bypass runs along the front (+Z); the
+ * The shopping centre on the ring road (stands alone, 120 x 84). The ring road runs along the front (+Z); the
  * shop building stands back behind its parking, with a car park of decks behind it. The 2023 refit (the
  * colours of the panels, the signs, the solar roof) is built last, without jitter.
  */
@@ -30,11 +30,11 @@ function bus(b: Builder, x: number, z: number, rotY: number): void {
 
 export const shoppingCentre: BuildingDef = {
   id: 'shopping-centre',
-  name: 'Shopping centre on the bypass',
+  name: 'Shopping centre on the ring road',
   style: 'Heisei roadside',
   date: '1996',
   summary:
-    'A windowless box in cream and coral panels beside the bypass, with a supermarket and about a hundred shops round an indoor street, a food court, a cinema and room for a couple of thousand cars. ' +
+    'A windowless box in cream and coral panels beside the ring road, with a supermarket and about a hundred shops round an indoor street, a food court, a cinema and room for a couple of thousand cars. ' +
     'It was built by a supermarket chain that had begun in 1957 as a shoe and bag shop in the old shopping street, and it took much of that street’s trade. ' +
     'The large-store law that had let small shopkeepers hold up such plans was eased in the 1990s and replaced in 2000. By now Japan had on average one car to a household, and everything here is arranged for it.',
   materials: ['steel frame', 'precast and metal panels', 'precast concrete decks', 'glass', 'asphalt'],

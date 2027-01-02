@@ -151,7 +151,9 @@ export function reeds(b: Builder, x: number, z: number, n = 6): void {
 export function giboshi(b: Builder, at: Vec3, r: number, color: number, plain = false, segs = 8): void {
   const p: [number, number][] = plain
     ? [[1.05, 0], [0.8, 0.5], [1.25, 1.6], [1.15, 2.4], [0.4, 3.3], [0, 3.8]]
-    : [[1.12, 0], [1.12, 1.7], [0.74, 1.78], [0.74, 2.05], [1.2, 2.55], [1.3, 3.15], [1.0, 3.8], [0.35, 4.35], [0, 4.95]];
+    : segs <= 6
+      ? [[1.12, 0], [1.12, 1.7], [0.74, 1.85], [1.3, 2.95], [1.0, 3.8], [0, 4.95]]
+      : [[1.12, 0], [1.12, 1.7], [0.74, 1.78], [0.74, 2.05], [1.2, 2.55], [1.3, 3.15], [1.0, 3.8], [0.35, 4.35], [0, 4.95]];
   b.lathe(p.map(([x, y]) => [x * r, y * r] as [number, number]), color, { at, segs, jitter: false });
 }
 

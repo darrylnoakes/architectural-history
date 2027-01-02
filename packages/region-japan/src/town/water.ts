@@ -13,7 +13,8 @@ import { DEPTH, FOUNDED, GATE, HIGHWAY, LAKE_X, MOAT, RIVER_HALF, WATER, X, Z, r
  * lake's sheet (x -230) and cut so that no two sheets overlap. The banks are stone, earth beyond.
  *
  * Later: the north half of the outer moat's east side is filled in 1889 for the road to the railway
- * station, the north side east of the middle moat in 1935, the south-east corner in 1955. What is
+ * station, the north side east of the middle moat in 1935, the south-east corner about 1950 (the
+ * year is a guess: old moats were filled against malaria in the years after the war). What is
  * left (the inner and middle moats, the west half of the north side and the south side by the gate)
  * is what the town still has.
  *
@@ -30,7 +31,7 @@ const [iN0, iN1] = MOAT.innerN;
 const [iE0, iE1] = MOAT.innerE;
 const [mE0, mE1] = MOAT.middleE;
 
-export const FILLED = { eastNorth: 1889, north: 1935, southEast: 1955 };
+export const FILLED = { eastNorth: 1889, north: 1935, southEast: 1950 };
 /** Where the filled half of the east side ends. */
 const FILL_Z = -119;
 /** The west and east ends of the stretch the gate digs. */
@@ -240,8 +241,8 @@ const shoreBridge: SiteProp = {
   id: 'bridge-shore-road',
   since: 1934,
   build(b) {
-    const c: Crossing = { id: '', at: [-195, 0], along: 'z', half: RIVER_HALF + 2.4, w: 8, since: 1934, wide: 8.4 };
-    b.group({ at: [-195, 0, 0] }, () => solidBridge(b, c));
+    const c: Crossing = { id: '', at: [-195, 1.5], along: 'z', half: RIVER_HALF + 4.4, w: 8, since: 1934, wide: 8.4 };
+    b.group({ at: [-195, 0, 1.5] }, () => solidBridge(b, c));
   },
 };
 

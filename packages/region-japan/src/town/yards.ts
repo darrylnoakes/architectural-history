@@ -343,7 +343,7 @@ const THINGS: [number, number, Draw][] = [
     lot(b, [71, 79.5, -36, -21], { full: 5 });
   }],
   [1962, 0, (b) => {
-    for (const [x0, x1] of [[-188, -72], [-48, 76], [100, 256], [309, 468]]) bankPath(b, x0, x1);
+    for (const [x0, x1] of [[-188, -72], [-48, 76], [100, 256], [309, 466]]) bankPath(b, x0, x1);
     refuse(b, -52.5, -46.8);
   }],
   // the foot soldiers' lane, west part: what the houses of the 1920s to the 1990s leave open
@@ -393,7 +393,7 @@ const THINGS: [number, number, Draw][] = [
   // ---- the mills, the schools and the ground beyond them
   [1920, 1986, (b) => {
     // the long school's sports ground, by the river
-    slab(b, [392, 470, -42, -20], EARTH);
+    slab(b, [392, 466, -42, -20], EARTH);
     b.box(36, 0.03, 0.2, P.white, { at: [431, T, -39], ...flat }).box(36, 0.03, 0.2, P.white, { at: [431, T, -23], ...flat });
     for (const s of [-1, 1]) b.box(0.12, 2.4, 0.12, P.white, { at: [431 + s * 30, T, -33], ...flat }).box(0.12, 2.4, 0.12, P.white, { at: [431 + s * 30, T, -28], ...flat }).box(0.12, 0.12, 5.1, P.white, { at: [431 + s * 30, 2.4, -30.5], ...flat });
   }],
@@ -403,22 +403,22 @@ const THINGS: [number, number, Draw][] = [
   }],
   [1988, 0, (b) => {
     lot(b, [368, 388, -91, -52], { full: 6 });
-    slab(b, [368, 470, -38, -19], LAWN);
-    slab(b, [368, 470, -30, -28], P.concreteWhite, 0.14);
-    for (let x = 376; x < 468; x += 15) tree(b, x, x % 2 ? -34.5 : -23.5, b.range(5, 7));
-    slab(b, [460, 470, -92, -42], LAWN);
-    for (const z of [-84, -68, -52]) tree(b, 465, z, 6);
+    slab(b, [368, 466, -38, -19], LAWN);
+    slab(b, [368, 466, -30, -28], P.concreteWhite, 0.14);
+    for (let x = 376; x < 464; x += 15) tree(b, x, x % 2 ? -34.5 : -23.5, b.range(5, 7));
+    slab(b, [458.5, 466, -92, -42], LAWN);
+    for (const z of [-84, -68, -52]) tree(b, 462, z, 6);
   }],
   [1979, 0, (b) => {
     // east of the east street: commuters' cars, gardens, and the green belt round the factory
-    lot(b, [502, 530, -93, -52], { full: 6 });
-    beds(b, [484, 505, -44, -21], 'shed');
+    lot(b, [508, 530, -93, -52], { full: 6 });
+    beds(b, [486, 505, -44, -21], 'shed');
     beds(b, [509, 530, -44, -21], 'tree');
-    lot(b, [483, 499, -152, -110], { full: 6 });
-    beds(b, [483, 499, -182, -157], 'both');
-    lot(b, [483, 499, -212, -187], { gravel: true, full: 5, truck: true });
-    beds(b, [483, 499, -243, -217], 'tree');
-    slab(b, [381, 469, -184, -170], LAWN);
+    lot(b, [485, 499, -152, -110], { full: 6 });
+    beds(b, [485, 499, -182, -157], 'both');
+    lot(b, [485, 499, -212, -187], { gravel: true, full: 5, truck: true });
+    beds(b, [485, 499, -243, -217], 'tree');
+    slab(b, [381, 466, -184, -170], LAWN);
     for (let x = 388; x < 466; x += 19) tree(b, x, -177, b.range(5, 6.5));
     lot(b, [319, 335, -184, -151], { full: 6 });
   }],

@@ -33,6 +33,7 @@ function houses(b: Builder): void {
 
   const doors: Rect[] = [], upper: Rect[] = [], back: Rect[] = [], kitchens: Rect[] = [];
   const posts: BoxSpec[] = [], rails: BoxSpec[] = [], planters: BoxSpec[] = [], green: BoxSpec[] = [];
+  const bars: Rect[] = [];
   for (let i = 0; i <= N; i++) {
     const x = X0 + i * UW;
     posts.push([Math.min(X1 - 0.07, Math.max(X0 + 0.07, x)), 0, ZF, 0.14, EAVE, 0.14]);
@@ -46,7 +47,7 @@ function houses(b: Builder): void {
     posts.push([x - m * 0.62, 0.05, ZF + 0.03, 1.3, 0.64, 0.1]);
     upper.push([x, 3.5, 2.1, 1.35]);
     rails.push([x, 3.42, ZF + 0.32, 2.3, 0.06, 0.06], [x, 3.98, ZF + 0.32, 2.3, 0.06, 0.06]);
-    for (let k = 0; k <= 7; k++) rails.push([x - 1.1 + k * (2.2 / 7), 3.44, ZF + 0.32, 0.035, 0.55, 0.035]);
+    for (let k = 0; k <= 7; k++) bars.push([x - 1.1 + k * (2.2 / 7), 3.44, 0.04, 0.55]);
     for (const s of [-1, 1]) rails.push([x + s * 1.12, 3.4, ZF + 0.18, 0.06, 0.64, 0.32]);
     back.push([-x, 3.6, 1.7, 1.2]);
     kitchens.push([-(x - m * 0.5), 1.35, 1.2, 0.8]);
@@ -57,6 +58,7 @@ function houses(b: Builder): void {
   windows(b, [0, 0, ZF], '+z', doors, { frame: wood, bars: [2, 4], push: 0.06 });
   windows(b, [0, 0, ZF], '+z', upper, { frame: wood, bars: [4, 2] });
   boxes(b, rails, wood);
+  wallRects(b, bars, wood, [0, 0, ZF], '+z', 0.33);
   windows(b, [0, 0, ZB], '-z', back, { frame: wood, bars: [2, 2] });
   windows(b, [0, 0, ZB], '-z', kitchens, { frame: wood, bars: [3, 1], push: 0.07 });
   boxes(b, planters, P.ishigaki);
@@ -101,7 +103,7 @@ function bath(b: Builder): void {
   b.box(BW + 0.06, 1.1, d + 0.06, P.yakisugi, { at: [BX, 0, cz - 0.02] });
   b.box(BW + 0.1, 1.1, 0.12, P.tileMosaic, { at: [BX, 0, zf] });
   const roof = { sag: 0.12, verge: 0.55, overhang: 0.6, drop: 0.24 };
-  b.curvedRoof(BW, d, 2.5, P.ibushiTile, { at: [BX, h, cz], form: 'xieshan', ridge: 'z', gableAt: 0.18, ...roof, upturn: 0.05, sweep: 1, ridgeEnds: 'oni', ridgeH: 0.34, ridgeColor: P.ibushiTileOld, wall: P.shikkui, barge: wood, bargeH: 0.25, gableGrid: wood });
+  b.curvedRoof(BW, d, 2.5, P.ibushiTile, { at: [BX, h, cz], form: 'xieshan', ridge: 'z', gableAt: 0.18, ...roof, segs: 2, ridgeEnds: 'oni', ridgeH: 0.34, ridgeColor: P.ibushiTileOld, wall: P.shikkui, barge: wood, bargeH: 0.25, gableGrid: wood });
   // the porch: a second gable over two doors, one for women and one for men, with the shoe lockers between
   b.box(4.6, 2.75, 1.5, wall, { at: [BX, 0, zf + 0.7] });
   b.box(4.4, 2.3, 0.05, P.black, { at: [BX, 0.1, zf + 1.45], jitter: false });

@@ -91,9 +91,9 @@ export const tileFarm: BuildingDef = {
     channel(b, -17.8, 17.8, -9.4, -8.7);
     channel(b, 13.4, 14.0, -8.7, 15.8);
     bank(b, [[-17.7, -9.9], [17.7, -9.9]], { w: 0.7, h: 0.3 });
-    paddy(b, [[-17.9, -15.9], [17.9, -15.9], [17.9, -10.1], [-17.9, -10.1]], 'green', { inset: 0.15, cell: 2 });
+    paddy(b, [[-17.9, -15.9], [17.9, -15.9], [17.9, -10.1], [-17.9, -10.1]], 'green', { inset: 0.15, cell: 3.5 });
     bank(b, [[14.5, -8.3], [14.5, 15.6]], { w: 0.7, h: 0.3 });
-    paddy(b, [[14.7, -8.4], [17.9, -8.4], [17.9, 15.8], [14.7, 15.8]], 'green', { inset: 0.15, cell: 2 });
+    paddy(b, [[14.7, -8.4], [17.9, -8.4], [17.9, 15.8], [14.7, 15.8]], 'green', { inset: 0.15, cell: 3.5 });
     // the pump and its valve in a block box, and taps on the bank
     b.group({ at: [12.4, 0, -9.0] }, () => {
       b.box(1.3, 1.15, 1.1, block, { jitter: false });
@@ -144,10 +144,11 @@ export const tileFarm: BuildingDef = {
     car(b, 'sixties', P.sidingGrey, [-10.8, 0, 6.2], Math.PI);
 
     // ---- the garden: a trained pine, a lantern, clipped shrubs, a pair of gate pillars and a block wall
-    pine(b, 4.4, [9.6, 0, 11.6], { seed: 7, rotY: 2.4 });
-    pine(b, 3.0, [1.2, 0, 13.0], { seed: 3, rotY: 0.4 });
+    pine(b, 4.4, [9.6, 0, 11.6], { seed: 7, rotY: 2.4, pads: b.variant === 0 ? undefined : 3 });
+    if (b.variant === 0) pine(b, 3.0, [1.2, 0, 13.0], { seed: 3, rotY: 0.4 });
+    else b.tree(3.4, { kind: 'bush', at: [1.2, 0, 13.0] });
     stoneLantern(b, 'yukimi', [6.2, 0, 9.8], { lit: true });
-    for (const [x, z, r] of [[7.4, 12.2, 0.8], [3.6, 12.6, 0.65], [11.6, 9.4, 0.75], [4.6, 10.4, 0.45], [11.4, 13.4, 0.6]] as const) b.blob(r, tint(P.leafDark, 0.03), { at: [x, r * 0.5, z], stretch: [1.2, 0.8, 1.2] });
+    for (const [x, z, r] of [[7.4, 12.2, 0.8], [3.6, 12.6, 0.65], [11.6, 9.4, 0.75], [4.6, 10.4, 0.45], [11.4, 13.4, 0.6]] as const) b.blob(r, tint(P.leafDark, 0.03), { at: [x, r * 0.5, z], stretch: [1.2, 0.8, 1.2], detail: 0 });
     for (const [x, z, r] of [[8.4, 10.4, 0.55], [5.4, 12.0, 0.45], [2.4, 11.4, 0.5]] as const) b.blob(r, P.ishigaki, { at: [x, r * 0.35, z], stretch: [1.2, 0.8, 1], detail: 0 });
     for (const [x, z] of [[-0.6, 8.6], [0.6, 9.2], [1.9, 9.0], [3.2, 8.4]]) b.cyl(0.33, 0.09, P.granite, { at: [x, 0, z], segs: 6 });
     b.box(13.0, 1.05, 0.16, block, { at: [6.4, 0, 15.6], jitter: false });
@@ -155,7 +156,7 @@ export const tileFarm: BuildingDef = {
     for (const x of [-0.7, -7.2]) {
       b.box(0.75, 1.75, 0.75, tint(P.granite, -0.05), { at: [x, 0, 15.5], jitter: false });
       b.box(0.9, 0.12, 0.9, tint(P.granite, 0.06), { at: [x, 1.75, 15.5], jitter: false });
-      b.sphere(0.15, P.windowLit, { at: [x, 2.0, 15.5], segs: 6, jitter: false });
+      b.box(0.24, 0.3, 0.24, P.windowLit, { at: [x, 1.87, 15.5], jitter: false });
       b.light([x, 0, 15.2], 2.6, 0xffe0b0);
     }
     hedge(b, [12.8, 8.0], [12.8, 15.2], 1.1, 0.5);
@@ -176,7 +177,7 @@ function houseBody(b: Builder, roof: number, ridge: number, wall: number, alu: n
     b.box(W + 0.12, 0.45, D + 0.12, P.concrete, { jitter: false });
     b.box(W, H1 - 0.45, D, wall, { at: [0, 0.45, 0] });
     // the lower roof, whose top the upper floor hides
-    const tiles = { sag: 0.12, drop: 0.32, segs: 3, thick: 0.14, soffit: P.sugiBoard, ridgeColor: ridge, ridgeEnds: 'oni' as const, upturn: 0 };
+    const tiles = { sag: 0.12, drop: 0.32, segs: 2, thick: 0.14, soffit: P.sugiBoard, ridgeColor: ridge, ridgeEnds: 'oni' as const, upturn: 0 };
     b.curvedRoof(W, D, 2.0, roof, { at: [0, H1, 0], form: 'hip', overhang: 0.95, ridgeH: 0.24, ...tiles });
     // the upper floor and the great roof
     const y1 = H1 + 0.2;
@@ -184,7 +185,7 @@ function houseBody(b: Builder, roof: number, ridge: number, wall: number, alu: n
     b.box(UW, top - y1, UD, wall, { at: [UX, y1, 0] });
     for (const x of [UX - UW / 2, UX - 1.6, UX + 1.6, UX + UW / 2]) for (const s of [1, -1]) b.box(0.16, top - y1, 0.12, brown, { at: [x, y1, s * (UD / 2)], jitter: false });
     b.box(UW + 0.1, 0.16, UD + 0.1, brown, { at: [UX, top - 0.3, 0], jitter: false });
-    b.curvedRoof(UW, UD, 2.5, roof, { at: [UX, top, 0], form: 'xieshan', overhang: 1.05, gableAt: 0.24, verge: 0.6, ridgeForm: 'noshi', ridgeH: 0.38, barge: brown, gableGrid: brown, wall: P.shikkui, ribs: 1.1, ribColor: tint(roof, 0.04), ...tiles });
+    b.curvedRoof(UW, UD, 2.5, roof, { at: [UX, top, 0], form: 'xieshan', overhang: 1.05, gableAt: 0.24, verge: 0.6, ridgeForm: 'noshi', ridgeH: 0.38, barge: brown, gableGrid: brown, wall: P.shikkui, ribs: 1.5, ribColor: tint(roof, 0.04), ...tiles });
     // upper windows with their rails
     for (const x of [-3.2, 0, 3.2]) {
       glazed(2.0, 1.15, [UX + x, y1 + 1.05, UD / 2 + 0.01], '+z');

@@ -181,7 +181,7 @@ export const eras: Era[] = [
     tagline: 'Danchi, arcades and the Shinkansen',
     summary:
       'Land reform lets most tenants buy the fields they work. The Building Standards Act of 1950 sets rules for structure and fire, and from the late 1950s much is built anew: concrete flats with a dining-kitchen, fireproof shopping streets, schools of one standard plan. ' +
-      'In 1963 the first length of the country’s first expressway opens from Ritto in Shiga, and in 1964 the Shinkansen crosses the plain. Factories stand in the rice fields. ' +
+      'In 1963 the first length of the country’s first expressway opens from Ritto in Shiga; in 1964 it is carried on past this town, and the Shinkansen crosses the plain. Factories stand in the rice fields. ' +
       'Old houses hide their fronts behind mortar and sheet metal; many are simply replaced.',
     traits: ['Danchi: concrete flats in rows', 'Covered shopping arcades', 'Standard concrete schools', 'Factories among the paddies', 'Sheet metal over thatch', 'The Shinkansen viaduct'],
     materials: ['Reinforced concrete', 'Cement mortar on timber', 'Corrugated and folded sheet metal', 'Aluminium windows', 'Steel frame'],
@@ -210,7 +210,7 @@ export const eras: Era[] = [
     to: 2025,
     tagline: 'Malls, shutters and saved streets',
     summary:
-      'Land prices fall from 1991 and the population of Japan begins to fall about 2008, though a few towns of southern Shiga, within reach of Kyoto and Osaka by train, go on growing. Trade moves to malls on the bypass; many shutters in the arcade stay down, and some schools and farmhouses fall empty. ' +
+      'Land prices fall from 1991 and the population of Japan begins to fall about 2008, though a few towns of southern Shiga, within reach of Kyoto and Osaka by train, go on growing. Trade moves to malls on the ring road; many shutters in the arcade stay down, and some schools and farmhouses fall empty. ' +
       'What is left of the old town is put to new use: machiya become cafés and guesthouses, a street is rebuilt in the Edo manner, and new public buildings show timber again. ' +
       'After the Kobe earthquake of 1995 and that of 2011 much money goes into making buildings safe.',
     traits: ['Shopping centres and car parks', 'Shuttered arcades', 'Machiya as cafés and guesthouses', 'Seismic bracing', 'Timber screens on public buildings', 'Solar panels on former paddies'],

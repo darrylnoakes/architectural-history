@@ -2,6 +2,7 @@ import { P, tint, type BuildingDef } from '@ah/kit';
 import {
   FRONT, Geo, backFence, bench, boardRoof, doorway, firewood, jar, kura, look, machiyaInside, pent, plate, posts, privy, shrub, sideWall, sign, slipGate, tileRoof, vegBed, well,
   type Shell,
+  doorRow,
 } from './shared';
 
 const DEPTH = 14;
@@ -50,7 +51,7 @@ export const latticeMachiya: BuildingDef = {
     b.box(LW - 0.2, 1.95, 0.04, P.black, { at: [X(W - LW / 2), 0, ZB + 0.15], jitter: false });
     posts(b, [X(0.08), X(room / 2), X(room), X(W - 0.08)], 0, o.eave, ZB, wood, 0.14, 0.06);
     // the back room opens on the yard with paper screens and a step of boards
-    for (const e of [0, 1]) b.lattice(1.05, 1.7, wood, { at: [X(room / 2 + 0.65 + e * 1.02), 0.45, ZB - e * 0.04], facing: '-z', preset: 'shoji', lower: 0.2, cells: [3, 5] });
+    doorRow(b, X(room / 2 + 1.16), ZB, '-z', 2.1, 1.7, 2, wood, [3, 5], P.shojiPaper);
     b.box(room - 0.2, 0.08, 0.8, P.hinokiAged, { at: [X(room / 2), 0.36, ZB - 0.42], jitter: false });
     // darkness behind the shop front, so that the street is not seen through its joints
     if (!cut) new Geo().quad([xc - W / 2 + 0.1, 0, FRONT - 0.3], [xc + W / 2 - 0.1, 0, FRONT - 0.3], [xc + W / 2 - 0.1, 2.3, FRONT - 0.3], [xc - W / 2 + 0.1, 2.3, FRONT - 0.3]).put(b, P.black);

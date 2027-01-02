@@ -1,14 +1,17 @@
-import { P, car, keiTruck, lamp, mix, pine, stoneLantern, tint, utilityPole, vendingMachine, type Builder, type SiteProp } from '@ah/kit';
+import { P, car, keiTruck, mix, pine, stoneLantern, tint, utilityPole, vendingMachine, type Builder, type SiteProp } from '@ah/kit';
 import { bamboo, soup } from '../lineages/farm/shared';
 import { bicycles, marukoBune, smallBoat } from '../lineages/station/shared';
 import { roads } from './roads';
-import { CASTLE, FOUNDED, HIGHWAY, LAKE_X, MOAT, PYLONS, TOMB, WATER, X, Z, quay, relief, shore } from './plan';
+import { highways, relief } from './highway';
+import { dryLand } from './taken';
+import { CASTLE, FOUNDED, HIGHWAY, PYLONS, WATER, X, Z, highwayX, quay, shore } from './plan';
 import { CHANNELS, FILLED, RING } from './water';
+import { Layers, frame, type Fr } from './small';
 import { parked } from './yards';
 
 /*
  * The things in the landscape that are not plots, water, rails or fields, by age: boats and fish traps
- * on the lake, the woods of the first centuries, the shrine's grove and its road, the pines of the
+ * on the lake, the shrine's grove and its road, the pines of the
  * highway and the castle hill, the cherry trees of the park, wells and lanterns, then telegraph poles,
  * lamps, wires, bicycles, cars, vending machines and signs.
  *
@@ -41,14 +44,17 @@ function toRoad(x: number, z: number, margin = 0): boolean {
   }
   return false;
 }
-const wet = (x: number, z: number, m = 1.5) => Math.abs(z) < 21 || CHANNELS.some((c) => x > c.dig.x0 - m && x < c.dig.x1 + m && z > c.dig.z0 - m && z < c.dig.z1 + m);
-const free = (x: number, z: number, m = 0) => !toRoad(x, z, m) && !wet(x, z) && !(x > 286 && x < 305);
+/** The land of the national road, the toll road, the expressway and the ring road. */
+const bought = highways.get(2004)!.clearings(relief, -2);
+const onHighway = (x: number, z: number) => bought.some((c) => Math.hypot(c.x - x, c.z - z) < c.r);
+const wet = (x: number, z: number, m = 1.5) => (x < 330 && Math.abs(z) < 21) || !dryLand(x, z, 6) || CHANNELS.some((c) => x > c.dig.x0 - m && x < c.dig.x1 + m && z > c.dig.z0 - m && z < c.dig.z1 + m);
+const free = (x: number, z: number, m = 0) => !toRoad(x, z, m) && !wet(x, z) && !(x > 286 && x < 305) && !onHighway(x, z);
 
 /** Points along a street: `axis` is the way it runs, `line` its middle, `side` the offset. */
 function along(axis: 'x' | 'z', line: number, u0: number, u1: number, step: number, side: number, skip: P2[] = []): P2[] {
   const out: P2[] = [];
   for (let u = u0; u <= u1; u += step) {
-    const p: P2 = axis === 'x' ? [u, line + side] : [line + side, u];
+    const p: P2 = axis === 'x' ? [u, line + side] : [(line === HIGHWAY && u > 350 ? highwayX(u) : line) + side, u];
     if (free(...p) && !skip.some(([a, c]) => u > a && u < c)) out.push(p);
   }
   return out;
@@ -157,17 +163,6 @@ function yacht(b: Builder, x: number, z: number, r: number): void {
 
 // ------------------------------------------------------------------ the first settlement
 
-const wildWoods = prop('woods-wild', undefined, 710, (b) => {
-  for (let i = 0; i < 460; i++) {
-    const x = b.range(-190, 620);
-    const z = b.range(-480, 420);
-    // (not on the village, the fields round it, or the ground of the tomb)
-    if (!(x > 215 || z < -95 || z > 205 || x < -156) || (Math.abs(x - TOMB.x) < 60 && Math.abs(z - TOMB.z) < 75) || toRoad(x, z, 4) || Math.abs(z) < 22 || relief(x, z) < -0.2) continue;
-    if ((x > 180 && x < 385 && z < -400) || (x > 405 && x < 455 && z < -395) || Math.hypot(x - CASTLE.x, z - CASTLE.z) < 80) continue;
-    b.tree(b.range(7, 13), { kind: (['round', 'conifer', 'round', 'pine'] as const)[i % 4], at: [x, relief(x, z), z] });
-  }
-});
-
 /** The castle hill before there is a castle: a wooded rise by the water. */
 const oldHill = prop('woods-hill', undefined, 1340, (b) => {
   for (let i = 0; i < 54; i++) {
@@ -275,9 +270,9 @@ const farmyard = (z: number) => z < -408 && z > -492;
 const pines: SiteProp[] = [
   highwayPines('trees-highway', 1612, 1935, [
     ...along('z', HIGHWAY, 128, 560, 13, 7.2, [[160, 172]]), ...along('z', HIGHWAY, 134, 560, 13, -7.2, [[160, 172], [268, 282]]),
-    ...along('z', HIGHWAY, -600, -388, 13, 7.2), ...along('z', HIGHWAY, -606, -388, 13, -7.2).filter(([, z]) => !farmyard(z)),
+    ...along('z', HIGHWAY, -560, -388, 13, 7.2), ...along('z', HIGHWAY, -560, -388, 13, -7.2).filter(([, z]) => !farmyard(z)),
   ]),
-  highwayPines('trees-highway-last', 1935, undefined, [...along('z', HIGHWAY, 128, 262, 26, 7.6, [[160, 172]]), ...along('z', HIGHWAY, -600, -420, 26, 7.6)]),
+  highwayPines('trees-highway-last', 1935, undefined, [...along('z', HIGHWAY, 128, 262, 26, 7.6, [[160, 172]]), ...along('z', HIGHWAY, -560, -420, 26, 7.6)]),
   // the pines of the beach south of the river (a white shore and green pines, as the poems have it)
   prop('pines-shore', 1000, undefined, (b) => {
     for (let z = 40; z < 540; z += 7) {
@@ -320,7 +315,7 @@ const townTrees: SiteProp[] = [
   }),
   // the ground between the foot soldiers' lane and the lake is kitchen gardens, built over bit by bit from the 1920s
   ...GARDENS.map(([until, x0, x1, z0, z1], i) =>
-    prop(`gardens-foot-lane-${i + 1}`, FOUNDED, until, (b) => {
+    prop(`gardens-foot-lane-${i + 1}`, FOUNDED + 2 + i, until, (b) => {
       for (let x = x0; x + 9 < x1; x += 10) {
         b.box(8.6, 0.1, z1 - z0, tint(P.soil, 0.05), { at: [x + 4.5, 0, (z0 + z1) / 2], jitter: false });
         for (let k = 0; k < 4; k++) if ((x + k * 3) % 5) b.box(1.2, 0.35, z1 - z0 - 1, [P.leaf, P.paddyGreen, tint(P.leafDark, 0.05)][(k + Math.abs(x)) % 3], { at: [x + 1.5 + k * 2.1, 0.09, (z0 + z1) / 2], jitter: false });
@@ -402,8 +397,8 @@ const STREETS: ['x' | 'z', number, number, number, number, number][] = [
   ['x', Z.foot, -190, 200, 3.95, 1930],
 ];
 const LATER: typeof STREETS = [
-  ['x', Z.east, 316, 632, 4.95, 1966],
-  ['z', X.east, -380, -110, 4.95, 1966],
+  ['x', Z.east, 316, 636, 4.95, 1966],
+  ['z', X.east, -320, -110, 9.6, 1966],
   ['x', -285, 316, 470, 3.95, 1980],
   ['x', -325, 316, 470, 3.95, 1984],
   ['x', 100, 126, 188, 3.95, 1980],
@@ -446,23 +441,65 @@ const poles: SiteProp[] = [
   }),
 ];
 
-const lampsAt = (b: Builder, style: 'gas' | 'modern', axis: 'x' | 'z', line: number, u0: number, u1: number, step: number, side: number, skip: P2[] = []) => {
-  for (const [x, z] of along(axis, line, u0, u1, step, side, skip)) lamp(b, style, [x, 0, z], facing(axis, side));
+/**
+ * The lamps of the streets. There was never any gas here: oil burned in lanterns at the crossings until about 1910,
+ * then came bare bulbs on posts, clusters of glass bells in the shopping streets (taken for their iron in the war and
+ * put up again after it), and from 1965 tall posts with mercury, sodium and, since about 2012, white diode light.
+ */
+type Line = ['x' | 'z', number, number, number, number, number, P2[]?];
+const lampSpots = (list: Line[]) => list.flatMap(([axis, line, u0, u1, step, side, skip]) => along(axis, line, u0, u1, step, side, skip).map(([x, z]) => ({ x, z, r: facing(axis, side) })));
+const lampRow = (id: string, since: number, until: number | undefined, list: Line[], draw: (L: Layers, lit: Layers, f: Fr) => void, light: [number, number, number]) =>
+  prop(id, since, until, (b) => {
+    const [L, lit] = [new Layers(), new Layers()];
+    for (const { x, z, r } of lampSpots(list)) {
+      const f = frame(x, 0, z, r);
+      draw(L, lit, f);
+      b.light(f(0, 0, light[0]), light[1], light[2]);
+    }
+    L.add(b);
+    lit.add(b, { glow: true });
+  });
+const CROSSINGS: Line[] = [['z', X.main, -334, -90, 74, -5.2], ['x', Z.s1, -180, 100, 70, 5.2], ['x', Z.s2e, 124, 210, 60, -4.4]];
+const SHOPS: Line[] = [['x', Z.s1, -150, 100, 25, 5.1, [[-32, 26]]], ['x', Z.s1, -138, 100, 25, -5.1, [[-32, 26]]], ['z', X.main, -262, -90, 27, -5.1]];
+const BULBS: Line[] = [['z', X.main, -336, -270, 36, -5.1], ['x', Z.s2e, 124, 258, 32, -4.2], ['z', X.second, -240, -90, 36, 4.1], ['x', Z.foot, -180, 196, 46, -3.5], ['z', X.station, -336, -30, 42, 5.1, [[-206, -162]]], ['z', HIGHWAY, 26, 122, 38, -5.1]];
+const TALL: Line[] = [['z', X.station, -380, -30, 36, 4.9, [[-206, -162]]], ['x', Z.east, 324, 636, 40, -4.95], ['z', X.main, -334, -90, 40, -4.95], ['x', Z.s1, -180, 100, 40, 5.1, [[-32, 26]]]];
+const bell = (L: Layers, lit: Layers, f: Fr): void => {
+  L.stem(P.castIron, f(0, 0, 0), f(0, 4.3, 0), 0.1, 0.06, 4);
+  for (let k = 0; k < 3; k++) {
+    const a = k * 2.094;
+    const [x, z] = [Math.sin(a) * 0.62, Math.cos(a) * 0.62];
+    L.wire(P.castIron, f(0, 3.9, 0), f(x, 4.3, z), 0.03);
+    lit.stem(P.windowLit, f(x, 3.85, z), f(x, 4.22, z), 0.2, 0.09, 5);
+  }
+};
+const bulb = (L: Layers, lit: Layers, f: Fr): void => {
+  L.stem(P.oakDark, f(0, 0, 0), f(0, 4.8, 0), 0.1, 0.08, 4);
+  L.wire(P.castIron, f(0, 4.5, 0), f(0, 4.6, 0.9), 0.03);
+  L.stem(P.mortarGrey, f(0, 4.42, 0.9), f(0, 4.62, 0.9), 0.26, 0.05, 5);
+  lit.stem(P.windowLit, f(0, 4.28, 0.9), f(0, 4.43, 0.9), 0.06, 0.09, 4);
+};
+const mast = (pole: number, arm: number): ((L: Layers, lit: Layers, f: Fr) => void) => (L, lit, f) => {
+  L.stem(pole, f(0, 0, 0), f(0, 7.6, 0), 0.1, 0.06, 5);
+  L.wire(pole, f(0, 7.5, 0), f(0, 7.8, arm), 0.05);
+  L.box(pole, f, -0.14, 0.14, 7.74, 7.88, arm - 0.1, arm + 0.6);
+  lit.flat(P.windowLit, (x, y, z) => f(-x, y, z), -0.11, 0.11, arm, arm + 0.55, 7.73);
 };
 const lamps: SiteProp[] = [
-  prop('lamps-town', 1895, 1965, (b) => {
-    lampsAt(b, 'gas', 'z', X.main, -334, -90, 38, -4.95);
-    lampsAt(b, 'gas', 'x', Z.s1, -180, 100, 38, 4.9, [[-32, 26]]);
-    lampsAt(b, 'gas', 'x', Z.s2e, 124, 258, 32, -3.95);
-  }),
-  prop('lamps-modern', 1965, undefined, (b) => {
-    lampsAt(b, 'modern', 'z', X.station, -380, -30, 36, 4.9, [[-206, -162]]);
-    lampsAt(b, 'modern', 'x', Z.east, 324, 628, 40, -4.95);
-    lampsAt(b, 'modern', 'z', X.east, -376, -30, 40, -4.95);
-    lampsAt(b, 'modern', 'z', X.main, -334, -90, 40, -4.95);
-  }),
-  prop('lamps-bypass', 1975, undefined, (b) => lampsAt(b, 'modern', 'x', Z.bypass, -160, 630, 44, 4.95)),
-  prop('lamps-shore', 1988, undefined, (b) => lampsAt(b, 'modern', 'z', -178, 196, 312, 38, 4.95)),
+  lampRow('lamps-oil', 1760, 1911, CROSSINGS, (L, lit, f) => {
+    L.stem(P.oakDark, f(0, 0, 0), f(0, 1.9, 0), 0.08, 0.07, 4);
+    L.box(P.oakDark, f, -0.24, 0.24, 1.85, 1.92, -0.24, 0.24);
+    lit.box(P.shojiPaper, f, -0.19, 0.19, 1.92, 2.42, -0.19, 0.19, false);
+    L.gable(P.sugiBoard, P.oakDark, f, -0.26, 0.26, -0.24, 0.24, 2.44, 0.2, { over: 0.12, side: 0.08 });
+  }, [0, 4, 0xffb060]),
+  lampRow('lamps-bulbs', 1911, 1962, BULBS, bulb, [0.9, 5, 0xffc880]),
+  lampRow('lamps-bulbs-shops', 1911, 1926, SHOPS.slice(0, 1), bulb, [0.9, 5, 0xffc880]),
+  lampRow('lamps-bells', 1926, 1943, SHOPS, bell, [0, 6, 0xffd9a0]),
+  lampRow('lamps-bells-again', 1951, 1966, SHOPS, bell, [0, 6, 0xffe2b0]),
+  lampRow('lamps-mercury', 1965, 1980, TALL, mast(P.aluminium, 1.2), [1.3, 9, 0xcfe6ea]),
+  lampRow('lamps-sodium', 1980, 2013, TALL, mast(P.steel, 1.2), [1.3, 9, 0xffa845]),
+  lampRow('lamps-led', 2013, undefined, TALL, mast(P.steel, 1.2), [1.3, 9, 0xf3f6ff]),
+  lampRow('lamps-shore-sodium', 1988, 2014, [['z', -178, 196, 312, 38, 4.95]], mast(P.steel, 1.2), [1.3, 9, 0xffa845]),
+  lampRow('lamps-shore-led', 2014, undefined, [['z', -178, 196, 312, 38, 4.95]], mast(P.steel, 1.2), [1.3, 9, 0xf3f6ff]),
 ];
 
 // ------------------------------------------------------------------ wheels and machines
@@ -474,8 +511,7 @@ const RIDES: Ride[] = [
   ['z', X.station, -230, 1], ['z', X.station, -128, -1], ['x', Z.east, 360, 1], ['x', Z.east, 440, -1], ['z', X.station, -340, -1], ['z', HIGHWAY, -440, 1],
 ];
 const LATE_RIDES: Ride[] = [
-  ['x', Z.bypass, -120, 1], ['x', Z.bypass, 30, -1], ['x', Z.bypass, 150, 1], ['x', Z.bypass, 240, -1], ['x', Z.bypass, 420, 1], ['x', Z.bypass, 560, -1],
-  ['z', X.east, -260, 1], ['z', X.east, -140, -1], ['x', Z.east, 590, 1], ['z', -186, 120, 1], ['z', X.station, 230, -1],
+  ['z', HIGHWAY, 232, 1], ['x', Z.east, 590, 1], ['z', -186, 120, 1], ['z', X.station, 230, -1],
 ];
 const PAINT = [P.white, P.concreteWhite, P.steel, P.black, P.totanBlue, P.vendingRed, P.cream];
 /** Nose along +z when rotY is 0; keep left. */
@@ -486,20 +522,6 @@ function ride(b: Builder, style: 'thirties' | 'sixties' | 'modern', [axis, line,
   if (style === 'modern' && i % 4 === 2) keiTruck(b, P.white, at, rotY - Math.PI / 2);
   else car(b, style, PAINT[(i * 3) % PAINT.length], at, rotY);
 }
-/** On the expressway: the deck is at 7.5 m. */
-function onTheExpressway(b: Builder, style: 'sixties' | 'modern', n: number): void {
-  for (let i = 0; i < n; i++) {
-    const s = i % 2 ? 1 : -1;
-    const z = -480 + (i * 960) / n;
-    const x = 648 + s * (i % 3 ? 4 : 7.6);
-    if (i % 3 === 0) {
-      b.box(2.4, 2.8, 8.5, PAINT[i % PAINT.length], { at: [x, 8.2, z], jitter: false });
-      b.box(2.3, 2.2, 2.0, tint(PAINT[(i + 2) % PAINT.length], -0.05), { at: [x, 8.0, z + s * 5.4], jitter: false });
-      b.box(2.0, 0.6, 10, P.black, { at: [x, 7.6, z + s * 0.6], jitter: false });
-    } else car(b, style, PAINT[(i * 5) % PAINT.length], [x, 7.58, z], s > 0 ? 0 : Math.PI);
-  }
-}
-
 /** The car parks where houses and yards stood: the middle, the size along x and z, and the years. */
 const LOTS: { x: number; z: number; w: number; d: number; since: number; until?: number }[] = [
   { x: 248.8, z: -310, w: 26, d: 15, since: 1991 },
@@ -509,7 +531,7 @@ const LOTS: { x: number; z: number; w: number; d: number; since: number; until?:
   { x: 280, z: -134, w: 11, d: 48, since: 1972 },
   { x: 247.5, z: -137, w: 26, d: 27, since: 1976, until: 2013 },
   { x: 247.5, z: -167, w: 26, d: 21, since: 1997 },
-  { x: 347.7, z: -128, w: 52, d: 34, since: 1977, until: 2022 },
+  { x: 347.7, z: -128, w: 52, d: 34, since: 1980, until: 2022 },
 ];
 function parking(b: Builder, l: (typeof LOTS)[number]): void {
   b.box(l.w, 0.1, l.d, P.tarmac, { at: [l.x, 0, l.z], jitter: false });
@@ -532,29 +554,30 @@ const wheels: SiteProp[] = [
   }),
   prop('cars-first', 1926, 1955, (b) => RIDES.filter((_, i) => i % 3 === 0).forEach((r, i) => ride(b, 'thirties', r, i))),
   prop('cars-sixties', 1955, 1982, (b) => RIDES.forEach((r, i) => ride(b, 'sixties', r, i))),
-  prop('cars-sixties-expressway', 1963, 1982, (b) => onTheExpressway(b, 'sixties', 12)),
   prop('cars-modern', 1982, undefined, (b) => [...RIDES, ...LATE_RIDES].forEach((r, i) => ride(b, 'modern', r, i))),
-  prop('cars-modern-expressway', 1982, undefined, (b) => onTheExpressway(b, 'modern', 22)),
   ...LOTS.map((l, i) => prop(`parking-${i + 1}`, l.since, l.until, (b) => parking(b, l))),
 ];
 
 const machines: SiteProp[] = [
   prop('signs-vending', 1972, undefined, (b) => {
     const at: [number, number, number, number][] = [
-      [106.0, -183.6, Math.PI / 2, 0], [118.2, -246.6, -Math.PI / 2, 1], [262.2, -190.6, Math.PI / 2, 2], [-49.6, -105.0, Math.PI, 0], [82.0, 82, Math.PI / 2, 1], [317.6, -106.0, 0, 2], [471.0, -300, Math.PI / 2, 0],
+      [106.0, -183.6, Math.PI / 2, 0], [118.2, -246.6, -Math.PI / 2, 1], [262.2, -190.6, Math.PI / 2, 2], [-49.6, -105.0, Math.PI, 0], [82.0, 82, Math.PI / 2, 1], [317.6, -106.0, 0, 2], [463, -279.5, Math.PI, 0],
     ];
     for (const [x, z, r, c] of at) for (const k of [0, 1]) vendingMachine(b, [P.vendingRed, P.totanBlue, P.white][(c + k) % 3], [x + (Math.abs(Math.sin(r)) > 0.5 ? 0 : k * 1.1), 0, z + (Math.abs(Math.sin(r)) > 0.5 ? k * 1.1 : 0)], r);
   }),
-  prop('billboards-bypass', 1978, undefined, (b) => {
-    // boards on posts along the bypass: colour only, no words
-    [[-110, 311.5], [82, 330], [208, 330], [396, 311.5], [500, 330]].forEach(([x, z], i) => {
-      for (const s of [-1, 1]) b.box(0.25, 6, 0.25, P.steel, { at: [x + s * 2.4, 0, z], jitter: false });
-      const c = [P.vendingRed, P.totanBlue, P.doorYellow, P.cladGreen, P.shuNuri][i];
-      b.box(7, 3.4, 0.3, c, { at: [x, 5.2, z], jitter: false });
-      b.box(6.2, 0.8, 0.36, P.white, { at: [x, 7.2, z], jitter: false });
-      b.box(4.2, 0.5, 0.36, P.white, { at: [x - 0.6, 6.0, z], jitter: false });
-    });
-  }),
+  // boards on posts along the national road and, later, the ring road: colour only, no words
+  ...([['billboards-national', 1963, [[459, -152], [459, 62], [461, 342]]], ['billboards-ring', 1981, [[-110, 307], [60, 334], [196, 309]]]] as [string, number, P2[]][]).map(([id, since, at]) =>
+    prop(id, since, undefined, (b) =>
+      at.forEach(([x, z], i) =>
+        b.group({ at: [x, 0, z], rotY: since < 1970 ? 0.5 : 0 }, () => {
+          for (const s of [-1, 1]) b.box(0.25, 6, 0.25, P.steel, { at: [s * 2.4, 0, 0], jitter: false });
+          b.box(7, 3.4, 0.3, [P.vendingRed, P.totanBlue, P.doorYellow][i], { at: [0, 5.2, 0], jitter: false });
+          b.box(6.2, 0.8, 0.36, P.white, { at: [0, 7.2, 0], jitter: false });
+          b.box(4.2, 0.5, 0.36, P.white, { at: [-0.6, 6.0, 0], jitter: false });
+        }),
+      ),
+    ),
+  ),
   prop('trees-subdivision-school', 1984, undefined, (b) => {
     for (const z of [-245, -228, -205]) b.tree(b.range(5, 7), { kind: 'round', at: [386, 0, z] });
   }),
@@ -578,19 +601,4 @@ const machines: SiteProp[] = [
   }),
 ];
 
-export const sceneryProps: SiteProp[] = [...lake, wildWoods, oldHill, ringVillage, mounds, grove, ...shrineRoad, ...castleTrees, ...pines, ...townTrees, ...streetThings, ...poles, ...lamps, ...wheels, ...machines];
-
-/** Keep the engine's own woods off the castle hill, the grove and the edge of the lake. */
-export const sceneryClearings: { x: number; z: number; r: number }[] = [
-  { x: CASTLE.x, z: CASTLE.z, r: 82 },
-  { x: LAKE_X + 6, z: mid(MOAT.innerN), r: 30 },
-  { x: TOMB.x, z: TOMB.z, r: 66 },
-  { x: 500, z: -451, r: 46 },
-  { x: -243, z: -165, r: 14 },
-  { x: 230, z: -440, r: 44 },
-  { x: 355, z: -440, r: 46 },
-];
-for (let x = 175; x < 390; x += 16) sceneryClearings.push({ x, z: -490, r: 15 });
-function mid([a, c]: readonly [number, number]): number {
-  return (a + c) / 2;
-}
+export const sceneryProps: SiteProp[] = [...lake, oldHill, ringVillage, mounds, grove, ...shrineRoad, ...castleTrees, ...pines, ...townTrees, ...streetThings, ...poles, ...lamps, ...wheels, ...machines];

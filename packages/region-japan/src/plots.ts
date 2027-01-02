@@ -25,7 +25,7 @@ import { CASTLE, E, FOUNDED, GATE, N, S, TOMB, W, X } from './town/plan';
  * 1889 passes 180 m east of the main street, with a station quarter on the filled moat; mills go up
  * beyond the tracks (1896, 1927), then the danchi, the schools of the 1960s and the estates; the
  * Shinkansen (1964) and the expressway run further east still; hotels stand on the shore south of the
- * river; the shopping centre and the second factory stand by the bypass of 1975. Small houses take the
+ * river; the shopping centre and the second factory stand by the ring road of 1979. Small houses take the
  * gardens along the foot soldiers' lane from 1979 (the last plots in the list).
  *
  * Time: the wars of 1573 strike three houses and the market of the old settlement; the Anegawa
@@ -80,10 +80,12 @@ function townHouse(id: string, x: number, z: number, rotY: number, code: Code, f
     return [plot('home', id, x, z, rotY, cut({ since: 1640, lag: Math.round(l * 70) / 100, keep }))];
   }
   const early = 1.03 + Math.round(l * 13) / 100;
-  if (keep === LATTICE) return [plot('home', id, x, z, rotY, cut({ since: FOUNDED, lag: early, keep }))];
+  // (the boarded houses of the first years are rebuilt one by one over two generations, not all at once)
+  const late = Math.round(l * 58) - 5;
+  if (keep === LATTICE) return [plot('home', id, x, z, rotY, cut({ since: FOUNDED, lag: early, late, keep }))];
   const next = keep === TILED || l > 0.4 ? Math.round(1760 + l * 135) : Math.round(1895 + l * 45);
   return [
-    plot('home', `${id}-1603`, x, z, rotY, { since: FOUNDED, lag: early, until: next, keep: LATTICE }),
+    plot('home', `${id}-1603`, x, z, rotY, { since: FOUNDED, lag: early, late, until: next, keep: LATTICE }),
     plot('home', id, x, z, rotY, cut({ since: next, lag: l, keep })),
   ];
 }
@@ -216,7 +218,7 @@ export const plots: Plot[] = [
   plot('school', 'girls-school', -47, -206.5, S, { since: 1937, lag: 0, keep: 'vories-school' }),
   plot('school', 'long-school', 425, -70.2, N, { since: 1908, lag: 0, until: 1985, skip: ['vories-school', 'slab-school'] }),
   plot('school', 'slab-school', 428.5, -224, S, { since: 1966, lag: 0, keep: 'slab-school' }),
-  plot('school', 'hill-museum', 500, -451, S, { since: 1997, lag: 0 }),
+  plot('school', 'hill-museum', 464, -451, S, { since: 1997, lag: 0 }),
 
   // ------------------------------------------------ trade
   plot('market', 'old-market', 69.5, 37, E, { since: 760, lag: 0, until: FOUNDED, struck: struck.wars }),
@@ -292,5 +294,5 @@ export const plots: Plot[] = [
   // (at the end, so that the plots above keep their seeds)
   plot('nagaya', 'lane-row', -171, -54, S, { since: 1927, lag: 0.15, keep: 'rented-row' }),
   plot('nagaya', 'lane-flats', -171, -29, N, { since: 1973, lag: 0.1, skip: ['station-tower'] }),
-  ...estate([[-123, -52.6, S], [-110, -52.6, S], [-97, -52.6, S], [-84, -52.6, S], [-40, -52.6, S], [-27, -52.6, S], [-93, -29.4, N], [-80, -29.4, N], [-14, -29.4, N], [-1, -29.4, N], [177, -52.6, S], [125, -29.4, N], [488.8, -83, W], [488.8, -70, W]], 1979).map((p, i) => ({ ...p, lag: [0.04, 0.16, 0.08, 0.3, 0.12, 0.05, 0.22, 0.1, 0.06, 0.4, 0.05, 0.18, 0.09, 0.26][i] })),
+  ...estate([[-123, -52.6, S], [-110, -52.6, S], [-97, -52.6, S], [-84, -52.6, S], [-40, -52.6, S], [-27, -52.6, S], [-93, -29.4, N], [-80, -29.4, N], [-14, -29.4, N], [-1, -29.4, N], [177, -52.6, S], [125, -29.4, N], [497.5, -83, W], [497.5, -70, W]], 1979).map((p, i) => ({ ...p, lag: [0.04, 0.16, 0.08, 0.3, 0.12, 0.05, 0.22, 0.1, 0.06, 0.4, 0.05, 0.18, 0.09, 0.26][i] })),
 ];

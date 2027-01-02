@@ -36,6 +36,11 @@ export interface BuildingDef {
    * card from that year on.
    */
   revisions?: { year: number; note: string }[];
+  /**
+   * Leave out the triangles of the model that nobody can see: what lies inside its solid boxes (`b.box`) or flat
+   * against them, and the undersides of what stands on the ground. Nothing else changes.
+   */
+  trim?: boolean;
   build(b: Builder): void;
 }
 
@@ -266,6 +271,11 @@ export interface Plot {
    */
   lag?: number;
   /**
+   * Years after the end of a type that is renewed when its time is up (`end.fate` 'renew') at which this plot is renewed
+   * (default 0, all plots in the one year). It spreads the rebuilding of a street over a generation.
+   */
+  late?: number;
+  /**
    * Building id at which this plot stops rebuilding: the survivor that still stands in the modern town.
    * Only durable types (stages with no `end`) can be kept.
    */
@@ -455,14 +465,29 @@ export interface Site {
    * The area with earthworks (town ditches and the like): the ground is meshed finely enough there
    * to be dug into shape. Without it only the middle of the town is fine.
    */
-  detail?: { x0: number; z0: number; x1: number; z1: number };
+  detail?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    /** How much wider each cell of the land is than the last, away from this area (default 1.05). More makes the far land coarser and lighter to draw. */
+    grow?: number;
+  };
   /**
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
    * `step` is the size of the patch's cells in metres (1.5 if not given): a large patch whose digs
    * all have straight edges square to the axes can afford a coarser one.
    */
-  detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number }[];
+  detailPatches?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    step?: number;
+    /** Keep the cells fine only where x (and z) lies in one of these ranges, and `coarse` metres wide between them (default 14): for moats and ditches square to the axes with level ground between. */
+    fine?: { x: [number, number][]; z: [number, number][]; coarse?: number };
+  }[];
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];

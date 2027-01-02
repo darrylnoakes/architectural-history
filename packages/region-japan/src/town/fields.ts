@@ -1,7 +1,9 @@
-import { P, mix, tint, type Builder, type Lineage, type Plot, type Road, type SiteProp } from '@ah/kit';
+import { P, mix, riverField, tint, type Builder, type Lineage, type Plot, type Road, type SiteProp } from '@ah/kit';
 import { soup } from '../lineages/farm/shared';
 import { CHANNELS } from './water';
-import { EXPRESSWAY, FOUNDED, LAKE_X, PYLONS, SHINKANSEN, rect, relief, riverZ, shore, type Rect } from './plan';
+import { highways, relief } from './highway';
+import { GROUND } from './places';
+import { FOUNDED, LAKE_X, PYLONS, RIVER, TERRACES, rect, shore, type Rect } from './plan';
 
 /*
  * The paddies of the plain, and what closes them.
@@ -10,9 +12,10 @@ import { EXPRESSWAY, FOUNDED, LAKE_X, PYLONS, SHINKANSEN, rect, relief, riverZ, 
  *  - from the beginning to the land grid of 710, small uneven paddies on the wet ground near the
  *    village and the river mouth;
  *  - from 710, the grid (jori): squares of 109 m on lines that the country lanes and the highway keep
- *    to, each cut here into twenty strips. The grid lasts until the consolidation of 1974, and is what
+ *    to, each of ten equal fields: long strips, or two rows of five. The grid lasts until the consolidation, and is what
  *    the castle town of 1603 is laid over;
- *  - from 1974, large rectangles for machines.
+ *  - from the consolidation, large rectangles for machines, about 35 by 106 m. In Shiga the works go on from 1965; here
+ *    they are spread over six years from 1968 to 1979.
  * A cell is farmed until the first plot, road, moat or railway takes it, and again if all of them go;
  * a cell that is only partly taken is cut into quarters, down to about 10 m.
  * The years are rounded to a short list, so that the fields come and go in a few dozen groups, each
@@ -69,7 +72,7 @@ export function builtGround(plots: Plot[], lineages: Lineage[], regionEnd: numbe
   }
   const half = { main: 5.6, lane: 4.4, path: 1.6, highway: 8 };
   for (const r of roads) {
-    const h = half[r.kind];
+    const h = r.id.endsWith('-track') ? half.lane : half[r.kind];
     for (let i = 0; i + 1 < r.pts.length; i++) {
       const [ax, az] = r.pts[i];
       const [bx, bz] = r.pts[i + 1];
@@ -93,17 +96,20 @@ export function builtGround(plots: Plot[], lineages: Lineage[], regionEnd: numbe
   take(1660, Infinity, 234, 266, -38, -14); // the dyers' ground by the river
   take(1915, Infinity, 366, 474, -50, -14); // the school's sports ground
   take(1895, Infinity, 316, 380, -128, -14); // the first mill
-  take(1962, Infinity, SHINKANSEN - 9, SHINKANSEN + 9, -760, 760);
-  take(1962, Infinity, EXPRESSWAY - 15, EXPRESSWAY + 15, -760, 760);
-  take(1978, Infinity, 316, 480, -345, -14); // the estates
-  take(1978, Infinity, 478, 534, -250, -14); // the ground by the Shinkansen station
-  take(1978, Infinity, 125, 200, 75, 125);
+  // (the ground of a highway is bought two years before it opens)
+  for (const [age, from] of [[1959, 1957], [1964, 1962], [1979, 1977]] as const) for (const c of highways.get(age)!.clearings(relief, 1)) take(from, Infinity, c.x - c.r, c.x + c.r, c.z - c.r, c.z + c.r);
+  take(1962, Infinity, 690, 880, 225, 540); // between the ramps of the interchange
+  take(1962, Infinity, 482, 546, 100, 418); // and beside the toll road
+  take(1979, Infinity, 316, 480, -345, -14); // the estates
+  take(1979, Infinity, 478, 534, -250, -14); // the ground by the Shinkansen station
+  take(1979, Infinity, 125, 200, 75, 125);
   take(1988, Infinity, -260, -170, 14, 325); // the shore of the hotels
   take(-Infinity, Infinity, 162, 402, -512, -404); // the shrine's grove
   for (const [x, z] of PYLONS) take(1927, Infinity, x - 5, x + 5, z - 5, z + 5);
   take(400, Infinity, 136, 162, 224, 298); // the mounds beside the tomb
   take(1600, Infinity, 73, 103, 209, 219); // the milestone
   take(1996, Infinity, 100, 160, 326, 365);
+  for (const g of GROUND) out.push({ ...g.r, from: g.from, to: g.to });
   return out;
 }
 
@@ -119,12 +125,24 @@ interface Cell extends Rect {
 
 const START = -300;
 const GRID = 710;
-const CONSOLIDATED = 1974;
-const LINES_X = [-239, -130, -21, 88, 197, 306, 415, 524, 633, 742];
+const CONSOLIDATED = [1968, 1970, 1972, 1974, 1977, 1979];
+/** The grid was surveyed at one time but the land in it was cleared over centuries, outward from the villages. */
+const VILLAGES: [number, number][] = [[20, 70], [415, 100], [70, -440]];
+const cleared = (x: number, z: number): number => {
+  const d = Math.min(...VILLAGES.map(([a, c]) => Math.hypot(x - a, z - c)));
+  return d < 170 ? GRID : d < 250 ? 760 : d < 330 ? 900 : d < 420 ? 1100 : 1250;
+};
+const LINES_X = [-239, -130, -21, 88, 197, 306, 415, 524, 633, 742, 851, 960, 1069];
 const LINES_Z = [-488, -379, -270, -161, -52, 57, 166, 275, 384, 493, 602, 711];
 
 const level = (r: Rect) => [r.x0, r.x1].every((x) => [r.z0, r.z1].every((z) => Math.abs(relief(x, z)) < 0.12));
-const dry = (r: Rect) => r.x0 > shore((r.z0 + r.z1) / 2) + 16 && [r.x0, r.x1].every((x) => riverZ(x) - 15 > r.z1 || riverZ(x) + 15 < r.z0);
+const river = riverField(RIVER);
+/** Clear of the water and the bank beside it. */
+const clearOfRiver = (r: Rect): boolean => {
+  for (let x = r.x0; x < r.x1 + 6; x += 6) for (let z = r.z0; z < r.z1 + 6; z += 6) if (river.at(Math.min(x, r.x1), Math.min(z, r.z1)).e < 9) return false;
+  return true;
+};
+const dry = (r: Rect) => r.x0 > shore((r.z0 + r.z1) / 2) + 16 && clearOfRiver(r);
 
 function cells(): Cell[] {
   const out: Cell[] = [];
@@ -159,10 +177,16 @@ function cells(): Cell[] {
       const cut = (nx: number, nz: number, since: number, until: number) => {
         for (let a = 0; a < nx; a++) for (let c = 0; c < nz; c++) add(rect(x0 + ((x1 - x0) * a) / nx, x0 + ((x1 - x0) * (a + 1)) / nx, z0 + ((z1 - z0) * c) / nz, z0 + ((z1 - z0) * (c + 1)) / nz), since, until);
       };
-      // long strips one way or the other, square by square
-      if ((i * 3 + j * 5) % 4) cut(5, 4, GRID, CONSOLIDATED);
-      else cut(4, 5, GRID, CONSOLIDATED);
-      cut(3, 2, CONSOLIDATED, Infinity);
+      // ten fields to a square: long strips one way or the other, or two rows of five
+      const year = CONSOLIDATED[(i + j * 2) % 6];
+      const from = cleared((x0 + x1) / 2, (z0 + z1) / 2);
+      const way = (i * 3 + j * 5) % 4;
+      if (way === 0) cut(10, 1, from, year);
+      else if (way === 1) cut(1, 10, from, year);
+      else if (way === 2) cut(5, 2, from, year);
+      else cut(2, 5, from, year);
+      if ((i + j) % 2) cut(3, 1, year, Infinity);
+      else cut(1, 3, year, Infinity);
     }
   }
   return out;
@@ -170,7 +194,7 @@ function cells(): Cell[] {
 const CELLS = cells();
 
 /** The years the fields may change: a field closes in the last of these before it is taken and comes back in the first after. */
-const YEARS = [START, -200, 40, 100, 250, 260, 360, 450, 675, GRID, 760, 900, 1100, 1250, 1350, 1380, 1500, 1600, 1603, 1650, 1680, 1882, 1889, 1895, 1903, 1927, 1934, 1957, 1962, CONSOLIDATED, 1978, 1988, 1996, 2012];
+const YEARS = [START, -200, 40, 100, 250, 260, 360, 450, 675, GRID, 760, 900, 1100, 1250, 1350, 1380, 1500, 1420, 1600, 1603, 1650, 1690, 1882, 1889, 1895, 1903, 1927, 1934, 1957, 1962, 1966, 1968, 1970, 1972, 1974, 1977, 1979, 1982, 1986, 1988, 1996, 2012];
 const before = (y: number) => [...YEARS].reverse().find((v) => v <= y) ?? START;
 const after = (y: number) => YEARS.find((v) => v >= y) ?? Infinity;
 
@@ -213,7 +237,7 @@ const MIX: string[][] = [
   ['green2', 'green', 'green', 'green'],
 ];
 
-function drawCells(b: Builder, list: Cell[]): void {
+function drawCells(b: Builder, list: (Cell & { y?: number })[]): void {
   const soups = new Map<string, number[]>();
   const push = (key: string, ...v: number[]) => {
     const s = soups.get(key) ?? [];
@@ -232,11 +256,15 @@ function drawCells(b: Builder, list: Cell[]): void {
     const m = MIX[(c.block * 5) % MIX.length];
     const key = m[(c.n * 7 + ((c.n >> 2) & 3)) % m.length];
     const crop = CROPS[key];
-    // the cell stands on a low table of earth whose rim is its bank
-    slab('bund', c.x0 + 0.1, c.x1 - 0.1, c.z0 + 0.1, c.z1 - 0.1, -0.02, 0.14);
-    const i = 0.75;
-    if (crop.h > 0) slab(key, c.x0 + i, c.x1 - i, c.z0 + i, c.z1 - i, 0.13, 0.14 + crop.h);
-    else quad(key, [c.x0 + i, 0.34, c.z1 - i], [c.x1 - i, 0.34, c.z1 - i], [c.x1 - i, 0.34, c.z0 + i], [c.x0 + i, 0.34, c.z0 + i]);
+    // a sheet of earth shows as the bank between one cell and the next
+    const g = c.y ?? 0;
+    const at = g + 0.09;
+    const e = 0.34; // (so that neighbours do not touch)
+    quad('bund', [c.x0 + e, at, c.z1 - e], [c.x1 - e, at, c.z1 - e], [c.x1 - e, at, c.z0 + e], [c.x0 + e, at, c.z0 + e]);
+    const i = 0.8;
+    const wet = g + 0.16;
+    if (crop.h > 0) slab(key, c.x0 + i, c.x1 - i, c.z0 + i, c.z1 - i, g + 0.07, g + 0.1 + crop.h);
+    else quad(key, [c.x0 + i, wet, c.z1 - i], [c.x1 - i, wet, c.z1 - i], [c.x1 - i, wet, c.z0 + i], [c.x0 + i, wet, c.z0 + i]);
   }
   for (const [key, pos] of soups) {
     const crop = CROPS[key];
@@ -259,11 +287,15 @@ function solarField(b: Builder, c: Cell): void {
   }
 }
 
+/** Where the fields lie, and when; filled by `fieldProps`. */
+export const laid: Built[] = [];
+
 export function fieldProps(built: Built[]): SiteProp[] {
   const groups = new Map<string, { since: number; until: number; list: Cell[] }>();
   const solar: Cell[] = [];
   const houses: Cell[] = [];
   const add = (since: number, until: number, c: Cell) => {
+    laid.push({ x0: c.x0, x1: c.x1, z0: c.z0, z1: c.z1, from: since, to: until });
     const key = `${since}/${until}`;
     const g = groups.get(key) ?? { since, until, list: [] };
     g.list.push(c);
@@ -283,8 +315,10 @@ export function fieldProps(built: Built[]): SiteProp[] {
     }
     for (const [a, z] of open) {
       if (z - a < 15 || Math.min(w, d) < 5) continue;
-      if (whole && a === CONSOLIDATED && c.n % 23 === 5) houses.push(c);
-      else if (whole && a === CONSOLIDATED && c.n % 19 === 7) {
+      if (whole && a >= 1968 && c.n % 23 === 5) {
+        add(a, 1982, c);
+        houses.push(c);
+      } else if (whole && a >= 1968 && solar.length < 3 && c.x0 > 540 && c.n % 7 === 3) {
         add(a, 2012, c);
         solar.push(c);
       } else add(a, z, c);
@@ -296,11 +330,24 @@ export function fieldProps(built: Built[]): SiteProp[] {
     if (g.until !== Infinity) p.until = g.until;
     return p;
   });
-  out.push({ id: 'greenhouses', since: CONSOLIDATED, build: (b) => houses.forEach((c) => growingHouses(b, c)) });
+  for (const c of houses) laid.push({ ...c, from: 1982, to: Infinity });
+  out.push({ id: 'greenhouses', since: 1982, build: (b) => houses.forEach((c) => growingHouses(b, c)) });
+  // the steps cut into the foot of the eastern hills, each with a paddy wherever it is level and wide enough
+  TERRACES.forEach(([x0, x1, z0, z1], i) =>
+    out.push({
+      id: `paddies-terraces-${i + 1}`, since: 1250 + i * 130,
+      build: (b) => {
+        const list: (Cell & { y: number })[] = [];
+        for (let x = x0; x + 9 < x1; x += 9.4)
+          for (let z = z0; z + 9 < z1; z += 9.4) {
+            const hs = [[0, 0], [9, 0], [0, 9], [9, 9], [4.5, 4.5]].map(([a, c]) => relief(x + a, z + c));
+            const [lo, hi] = [Math.min(...hs), Math.max(...hs)];
+            if (lo > 0.15 && hi - lo < 0.32) list.push({ ...rect(x, x + 9, z, z + 9), y: hi, n: Math.round(hi / 1.3) + i, block: i, since: 0, until: 0 });
+          }
+        drawCells(b, list);
+      },
+    }),
+  );
   out.push({ id: 'solar-fields', since: 2012, build: (b) => solar.forEach((c) => solarField(b, c)) });
   return out;
 }
-
-/** Keep the woods off the plain, which is farmed or built on from end to end. */
-export const fieldClearings: { x: number; z: number; r: number }[] = [];
-for (let x = LAKE_X + 10; x < 740; x += 46) for (let z = -600; z < 700; z += 46) if (relief(x, z) > -0.6 && relief(x, z) < 0.6) fieldClearings.push({ x, z, r: 33 });
