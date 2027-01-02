@@ -124,19 +124,21 @@ export function mound(b: Builder, o: MoundOpts, cut: boolean): V2[] {
   const m = o.must ?? [-1, 1], fr = [-hw, (-hw * 2 + m[0]) / 3, (-hw + m[0] * 2) / 3, m[0], m[1], (m[1] * 2 + hw) / 3, (m[1] + hw * 2) / 3, hw];
   const flat = (x: number) => x >= m[0] - 0.01 && x <= m[1] + 0.01;
   const back = 11, D = zf - zb, cz = zf - D * 0.45;
+  // (a narrow ledge has a straighter front, so that front and back never cross)
+  const q = Math.min(1, D / 8);
   const P0: V2[] = [], P1: V2[] = [], P2: V2[] = [], P3: V2[] = [], h2: number[] = [], h3: number[] = [];
   const add = (x: number, z: number, front: boolean, i: number) => {
     const f = front && flat(x), n = hash(i, sd);
     const pull = (k: number, kz: number): V2 => [x * (1 - k), z + (cz - z) * kz];
-    P0.push([x, z + (front && !f ? n * 0.5 : 0)]);
+    P0.push([x, z + (front && !f ? n * 0.5 * q : 0)]);
     const s = (yc + 0.12) / (H + 0.12);
-    P1.push(front ? [x * (1 - 0.04 * s), z - (f ? 0 : n * 0.25)] : pull(0.2 * s, 0.22 * s));
-    P2.push(front ? [x * 0.95, z - 0.12 - n * 0.35] : pull(0.24 + 0.05 * n, 0.27));
+    P1.push(front ? [x * (1 - 0.04 * s), z - (f ? 0 : n * 0.25 * q)] : pull(0.2 * s, 0.22 * s));
+    P2.push(front ? [x * 0.95, z - (0.12 + n * 0.35) * q] : pull(0.24 + 0.05 * n, 0.27));
     P3.push(pull(0.42, 0.5));
     h2.push((H - yc) * (front ? 0.74 + 0.2 * n : 0.62 + 0.2 * n) + yc);
     h3.push(H * (0.95 + 0.12 * hash(i, sd + 3)));
   };
-  fr.forEach((x, i) => { const k = Math.max(0, (Math.abs(x) - Math.max(m[1], -m[0])) / (hw - Math.max(m[1], -m[0]))); add(x, zf - 1.5 * k * k, true, i); });
+  fr.forEach((x, i) => { const k = Math.max(0, (Math.abs(x) - Math.max(m[1], -m[0])) / (hw - Math.max(m[1], -m[0]))); add(x, zf - 1.5 * q * k * k, true, i); });
   for (let i = 1; i < back; i++) {
     const a = (i / back) * Math.PI, e = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 0.62), k = 0.95 + 0.07 * hash(i, sd + 9);
     add(hw * e(Math.cos(a)) * k, zf - D * e(Math.sin(a)) * k, false, i + 20);

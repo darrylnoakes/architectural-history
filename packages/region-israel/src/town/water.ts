@@ -33,8 +33,8 @@ function bed(b: Builder, x0: number, x1: number, step: number): void {
   G.add(b, GRAVEL);
   D.add(b, DAMP);
 }
-/** Half the length of bed that each bridge's plot lays. */
-const GAP = { trunk: 9, rail: 7.4, motorway: 17, fast: 8 };
+/** Half the length of bed that each bridge's plot lays, less the last metre and a half, which sinks under this one. */
+const GAP = { trunk: 7.3, rail: 5.3, motorway: 15.3, fast: 6.3 };
 const FAR = 1500;
 const gap = (id: string, x: number, half: number, until: number): SiteProp => ({ id: `water-bed-${id}`, until, build: (b) => bed(b, x - half, x + half, 4) });
 

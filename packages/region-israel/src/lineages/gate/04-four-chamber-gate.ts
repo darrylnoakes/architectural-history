@@ -1,5 +1,5 @@
 import { P, donkey, goat, sheep, tabun, tint, type BuildingDef } from '@ah/kit';
-import { BEND, EARTH, HALF, LOWER, NJ, drainSlabs, ironGate, jars, lowerGatehouse, road, roomZ, stall, torch, trough } from './shared';
+import { core, BEND, EARTH, HALF, LOWER, NJ, drainSlabs, ironGate, jars, lowerGatehouse, road, roomZ, stall, torch, trough } from './shared';
 
 const OT = 2.6, OH = 3.6; // the outer wall
 
@@ -37,6 +37,8 @@ export const fourChamberGate: BuildingDef = {
     const outer = { form: 'offset' as const, t: OT, step: 0.45, bay: 3.8, brick: { from: 1.7, color: P.mudPlasterLevant }, parapet: 'plain' as const, stones: 24, course: 0.5, stone: 0.85, collide: true };
     b.casemateWall(xl + HALF, OH, P.fieldStone, { ...outer, at: [(xl - HALF) / 2, 0, LOWER.z], seed: 3 });
     b.casemateWall(HALF - xr, OH, P.fieldStone, { ...outer, at: [(xr + HALF) / 2, 0, LOWER.z], seed: 5 });
+    core(b, xl + HALF - 0.1, OT - 0.6, (xl - HALF) / 2, LOWER.z);
+    core(b, HALF - xr - 0.1, OT - 0.6, (xr + HALF) / 2, LOWER.z);
     b.sym((s) => torch(b, [LOWER.x + s * 1.8, 2.6, LOWER.z + 1.82], [LOWER.x, 0.1, LOWER.z + 2.4], 4));
     // the market in the space between the walls
     b.box(39.6, 0.03, 8, tint(EARTH, -0.02), { at: [0, 0, 5.6], ...NJ });

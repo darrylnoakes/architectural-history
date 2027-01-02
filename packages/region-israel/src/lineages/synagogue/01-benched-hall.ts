@@ -90,7 +90,7 @@ export const benchedHall: BuildingDef = {
     hangingLamp(b, CX, 2.5, CZ + 2.6, 3.95, 0.16);
 
     // ---- the bath: covered with a low vault in the town, open to look into here
-    b.mikveh(2, 4.2, 2, { at: [BX, 0, BZ], divider: true, cover: cut ? 'none' : 'vault', paving: mix(P.nariChalk, stone, 0.5), margin: 1.8 });
+    b.mikveh(2, 4.2, 2, { at: [BX, 0, BZ], divider: true, cover: cut ? 'none' : 'vault', paving: mix(P.nariChalk, stone, 0.5), margin: 2.5 });
 
     // ---- the yard: a low wall, its gate to the street
     const yw = { manner: 'rubble' as const, stones: 60 };

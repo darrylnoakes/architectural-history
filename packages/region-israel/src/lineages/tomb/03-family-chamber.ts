@@ -37,7 +37,7 @@ export const familyChamber: BuildingDef = {
     doorWall(T, L, -1.3, 1.3, -PIT, 0, ZC, 0.7, [-0.4, 0.4, -PIT, -0.8], false);
     T.put(b, tint(chalk, -0.04), { jitter: false });
     L.put(b, tint(chalk, -0.12), { jitter: false });
-    apron(b, [-6.4, 6.4, ZC - 0.7, 6.4], [[[-1.3, 4.9], [1.3, 4.9], [1.3, ZC], [1.29, ZC - 0.1], [-1.29, ZC - 0.1], [-1.3, ZC]]], { seed: 14, lift: 0.1 });
+    apron(b, [-7.7, 7.7, ZC - 0.7, 8.1], [[[-1.3, 4.9], [1.3, 4.9], [1.3, ZC], [1.29, ZC - 0.1], [-1.29, ZC - 0.1], [-1.3, ZC]]], { seed: 14, lift: 0.1 });
     if (cut) {
       stones(b, [[0.85, 1.6, 0.5, -PIT], [1.0, 2.05, 0.42, -PIT], [0.8, 1.75, 0.36, -PIT + 0.3], [-0.95, 1.55, 0.45, -PIT]], P.fieldStone);
       const S = new Bag(), W = new Bag(), F = new Bag(), B = new Bag();

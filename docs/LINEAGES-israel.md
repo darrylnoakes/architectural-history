@@ -271,11 +271,14 @@ in the code; there are no drawn maps to keep in step.
 - **The wadi** (`river`) runs along z -300 and flows west: 12 m wide, a gravel bed with a thread of water. It is
   straight where a bridge crosses it.
 - **The roads.** The trunk road from Egypt to Damascus is x -40, the road from Jaffa to Jerusalem z -160; the crossroads is
-  where they meet, and neither ever moves. The Jerusalem road climbs a valley into the hills from x 446.
+  where they meet, and neither ever moves. The Jerusalem road climbs a valley into the hills from x 446. Where two streets meet
+  at a corner each runs on past the other by half its breadth, and `corners` in `roads.ts` closes the pavement round the outside.
+  A street is never bent square in one piece: the engine would draw it too narrow at the bend.
 - **The mound** is a long oval about (215, -20): a level top about 258 by 146 m, 16 m up, with sides of 30 to 35 degrees. The
   gate is on the south side at (215, 43), reached by a ramp across the slope; the ruler's house, the temple, the storehouse,
   the tunnel and the wall houses keep their places inside. The spring is at the north foot (215, -137). The wall stands
-  2900 to 2500, 1650 to 1550, 960 to 733 and 145 to 50 BC, and lies broken between.
+  2900 to 2500, 1650 to 1550, 960 to 733 and 145 to 50 BC, and lies broken between. From 2240 to 1750 BC nothing stands on the
+  mound but the broken wall, and no path goes up: only the cut of the old ramp shows in the slope.
 - **South of the mound**, on the path z 101.5: the rock winepress and the five rock tombs. The oil works and the press under the house are on
   z 84, the fort of 680 BC on the trunk road, the terraced farm at the foot of the hills (482, 45).
 - **140 BC to 715** at the crossroads, x -34 to 66: the colonnaded street x 22, the temple, basilica, baths and fountain about
@@ -284,7 +287,7 @@ in the code; there are no drawn maps to keep in step.
   (-75, -72) with the governor's palace behind its prayer wall, the market (-63, -134), the reservoir (-211, -84).
 - **1099 to 1880** the town shrinks to vaulted houses about the same streets, with the bath, the khan, the soap works,
   the friars, the mosque at the crossroads (8, -16), and the peasants' yards along z 104. The shrine and its cemetery are
-  at (-160, -232), the Crusader keep on its spur (588, -62), the road fort at (-6, -249).
+  at (-160, -232), the Crusader keep on its spur (588, -62), whose sides are rounded in `plan.ts`, the road fort at (-6, -249).
 - **The colony** (from 1883) is a street z 215 on a rise of red sand 3.5 m high in the south-west, x -434 to -258, with
   the winery on z 262. The avenue x -255 and the station street x -438 join it to the Jaffa road.
 - **The railway** (1892) is x -480: the station at z -86, the junction of 1920 at z 60, the girder bridge over the wadi,

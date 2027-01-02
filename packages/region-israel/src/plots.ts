@@ -72,7 +72,7 @@ const pieces: Plot[] = [
   only('works', 'oil-works', 56, Z.south + 2 + 17, N, ['oil-works'], { since: -680, ruinFor: 200 }),
   only('fort', 'casemate-fort', X.trunk - MAIN - 22, -60, E, ['casemate-fort'], { ruinFor: 250 }),
   only('works', 'house-press', 17, Z.south + STREET + 17, N, ['underground-press'], { since: -200, ruinFor: 120 }),
-  only('farm', 'tower-farm', 442.3, -20, E, ['tower-farm'], { since: 40, ruinFor: 250 }),
+  only('farm', 'tower-farm', 437.2, -20, E, ['tower-farm'], { since: 40, ruinFor: 250 }),
   // ---- the Roman town at the crossroads
   only('synagogue', 'old-synagogue', 52, 45, SYNAGOGUE, ['benched-hall', 'mosaic-synagogue'], { hero: true, ruinFor: 90 }),
   only('villa', 'painted-mansion', -16.4, -88.3, N, ['painted-mansion'], { since: 20, ruinFor: 70 }),
@@ -121,7 +121,9 @@ const pieces: Plot[] = [
   only('villa', 'grove-mansion', -300, Z.jaffa + MAIN + 20.8, N, ['grove-mansion'], { since: 1890, keep: 'grove-mansion' }),
   only('water', 'grove-well', -347, Z.jaffa + MAIN + 17.4, N, ['grove-well'], { since: 1882, keep: 'grove-well' }),
   // ---- the colony
-  ...[-412, -368, -324, -280].map((x, i) => only('quarter', `colony-street-${i + 1}`, x, Z.colony - 13.6, S, ['colony-street'], { since: 1883, lag: [0, 0.16, 0.45, 0.8][i], keep: 'colony-street' })),
+  // (their trees stand behind the pavement; the four yards just fill the ground between the avenue and the station
+  // street, 43.48 m apart, so that the fence between two of them is one fence and not two)
+  ...[-411.72, -368.24, -324.76, -281.28].map((x, i) => only('quarter', `colony-street-${i + 1}`, x, Z.colony - 17, S, ['colony-street'], { since: 1883, lag: [0, 0.16, 0.45, 0.8][i], keep: 'colony-street' })),
   only('synagogue', 'colony-synagogue', -410, 240, SYNAGOGUE, ['colony-synagogue'], { since: 1889, keep: 'colony-synagogue' }),
   only('school', 'colony-school', -366, Z.colony + MAIN + 15.2, N, ['colony-school'], { since: 1889, keep: 'colony-school' }),
   only('works', 'colony-winery', -399, Z.colony2 + STREET + 22, N, ['colony-winery'], { since: 1890, keep: 'colony-winery' }),
@@ -291,7 +293,7 @@ const greek = (site: string): Want[] => {
 /** The thin town of the Hasmoneans on the mound: a third of the ground, left for the crossroads within three generations. */
 const hasmonean = (id: string): Want[] => (roll(id, 'third') < 0.36 ? [{ stages: ['ritual-bath-house'], build: [-139, -112], until: between(id, 'left', -92, -52) }] : []);
 /** Ground at the rim that the earth rampart of 1650 BC covers: no house of that town stands here. */
-const RAMPART_FOOT = ['ring-w-7'];
+const RAMPART_FOOT = ['ring-w-7', 'upper-ne-5'];
 const moundRow = (id: string, xs: number[], line: number, rotY: number) =>
   row(id, xs.filter((x) => inside(x, line, 7.8)), line, rotY, (pid) => [...(roll(pid, 'late') < 0.12 || RAMPART_FOOT.includes(pid) ? [] : [canaan]), ...(roll(pid, 'iron') < 0.1 ? [] : [israel(pid)]), ...greek(pid), ...hasmonean(pid)]);
 const WESTERN = seq(203, -12.05, 9);

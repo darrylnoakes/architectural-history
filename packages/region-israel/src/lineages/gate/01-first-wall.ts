@@ -1,5 +1,5 @@
 import { P, donkey, goat, mix, tabun, tint, type BuildingDef } from '@ah/kit';
-import { BRICK, EARTH, HALF, NJ, WZ, hut, jars, road, roundTower, torch } from './shared';
+import { core, BRICK, EARTH, HALF, NJ, WZ, hut, jars, road, roundTower, torch } from './shared';
 
 const H = 5, T = 4, GAP = 1, STONE = 2.6; // half the passage; stone up to here
 const FACE = WZ + T / 2, BACK = WZ - T / 2;
@@ -33,6 +33,7 @@ export const firstWall: BuildingDef = {
     b.sym((s) => {
       b.casemateWall(len, H, stone, { at: [s * (GAP + len / 2), 0, WZ], form: 'solid', t: T, bay: 6.4, brick, parapet: 'plain', stones: 150, stone: 0.7, course: 0.46, seed: s + 3, collide: true });
       roundTower(b, { x: s * TX, z: FACE - 0.02, r: R, h: H + 0.6, color: stone, brick: { from: STONE + 0.3, color: mud }, stones: 18, course: 0.48, stone: 0.7, parapet: 0.9 });
+      core(b, len - 0.1, T - 0.1, s * (GAP + len / 2), WZ);
       b.collider(R * 2 - 0.3, R - 0.2, { at: [s * TX, 0, FACE + R / 2 - 0.1] });
       torch(b, [s * 1.2, 2.3, FACE + 1.05], [0, 0.1, FACE + 2.6], 4);
       // the jambs of the gate: larger stones on end

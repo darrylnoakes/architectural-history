@@ -2,7 +2,7 @@ import { P, donkey, mix, tint, vineRow, type BuildingDef } from '@ah/kit';
 import { SHADE, batch, door, lantern, pot, segHead, tree, type Batch } from './shared';
 
 /*
- * Stands alone, 44 x 34. The street runs along x at the front; three equal strips of 14.6 m run
+ * Stands alone, 43.6 x 34, so that a row of them shares its fences. The street runs along x at the front; three equal strips of 14.6 m run
  * back from it. Each house is drawn in a frame of its own: the middle of its front at (0, 0).
  */
 const XS = [-14.6, 0, 14.6], ZF = 4.6; // front faces
@@ -94,15 +94,15 @@ export const colonyStreet: BuildingDef = {
     };
 
     batch(b, (m) => {
-      m.floor(-22, 22, 10.2, 17, 0.05, tint(P.kurkarSandstone, -0.02));
-      for (const z of [12.6, 14.6]) m.floor(-22, 22, z - 0.18, z + 0.18, 0.065, tint(P.kurkarSandstone, -0.07));
+      m.floor(-21.8, 21.8, 10.2, 17, 0.05, tint(P.kurkarSandstone, -0.02));
+      for (const z of [12.6, 14.6]) m.floor(-21.8, 21.8, z - 0.18, z + 0.18, 0.065, tint(P.kurkarSandstone, -0.07));
       // the front wall with a gate to each house, and fences between the strips
       for (const x of XS) {
         for (const s of [-1, 1]) m.box(x + Math.min(s * 0.9, s * 7.1), x + Math.max(s * 0.9, s * 7.1), 0, 0.8, 9.6, 10.0, trim);
         for (const s of [-1, 1]) m.box(x + s * 0.95 - 0.22, x + s * 0.95 + 0.22, 0, 1.35, 9.55, 10.05, trim);
         m.floor(x - 0.7, x + 0.7, 5.6, 9.6, 0.055, P.wadiGravel);
       }
-      for (const x of [-21.8, -7.3, 7.3, 21.8]) {
+      for (const x of [-21.74, -7.3, 7.3, 21.74]) {
         for (let z = -16.6; z < 9.6; z += 2.62) m.box(x - 0.05, x + 0.05, 0, 1.15, z - 0.05, z + 0.05, 0x8a6b4c);
         for (const y of [0.45, 0.95]) m.box(x - 0.03, x + 0.03, y, y + 0.09, -16.6, 9.6, 0x9a7b58);
       }
@@ -157,6 +157,6 @@ export const colonyStreet: BuildingDef = {
       b.collider(1.2, 1.2, { at: [x - s * 6.0, 0, ZF - 20.3] });
       for (const k of [-1, 1]) b.collider(6.2, 0.4, { at: [x + k * 4, 0, 9.8] });
     }
-    for (const x of [-21.8, -7.3, 7.3, 21.8]) b.collider(0.15, 26.2, { at: [x, 0, -3.5] });
+    for (const x of [-21.74, -7.3, 7.3, 21.74]) b.collider(0.15, 26.2, { at: [x, 0, -3.5] });
   },
 };

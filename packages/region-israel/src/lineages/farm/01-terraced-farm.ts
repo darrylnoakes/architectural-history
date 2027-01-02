@@ -1,4 +1,4 @@
-import { P, cisternHead, donkey, goat, mix, oliveTree, roofRoller, sheep, tabun, tint, vineRow, waterJars, type BuildingDef } from '@ah/kit';
+import { P, cisternHead, donkey, goat, mix, oliveTree, roofRoller, sheep, tabun, tint, vineRow, waterJars, type Builder, type BuildingDef } from '@ah/kit';
 import { Mass, SHADE, dryWall, roundWall, type V } from './shared';
 
 /** The three terraces: the line of each front wall and the height of its top. */
@@ -6,6 +6,31 @@ const STEPS = [{ z: 8, y: 1.2 }, { z: -3.4, y: 2.3 }, { z: -9.4, y: 3.4 }] as co
 const BACK = -14.2; // where the topmost terrace runs out into the slope
 /** Half the width of the hill at height y. */
 const half = (y: number) => 17.8 - y * 0.9;
+
+/** The stepped slope the farm stands on. Once the farm is left (`left`) its walls have slumped and grass covers the beds. */
+export function terraces(b: Builder, stone: number, left = false): void {
+  const earth = left ? P.summerGrass : tint(P.rendzinaSoil, -0.03), field = left ? P.summerGrass : mix(P.terraRossa, P.rendzinaSoil, 0.45), bank = P.bathaScrub;
+  const T3 = STEPS[2];
+
+  // ---- the hill: three level beds, each behind its wall, its ends running out in a scrubby slope
+  const H = new Mass();
+  H.floor(-17.8, 5.6, 8, 17.8, 0.03, P.summerGrass);
+  H.floor(13.2, 17.8, 8, 17.8, 0.03, P.summerGrass);
+  H.floor(5.6, 13.2, 16.6, 17.8, 0.03, P.summerGrass);
+  STEPS.forEach((s, i) => {
+    const z1 = s.z, z0 = STEPS[i + 1]?.z ?? BACK, X = half(s.y);
+    H.floor(-X, X, z0, z1, s.y, i === 0 ? earth : field);
+    H.face([[-17.8, 0, z1], [17.8, 0, z1], [X, s.y, z1], [-X, s.y, z1]], tint(stone, -0.14));
+    for (const k of [-1, 1]) H.face([[k * X, s.y, z1], [k * 17.8, 0, z1], [k * 17.8, 0, z0], [k * X, s.y, z0]], bank);
+  });
+  const X3 = half(T3.y);
+  H.face([[-X3, T3.y, BACK], [X3, T3.y, BACK], [17.8, 0, -17.8], [-17.8, 0, -17.8]], bank);
+  for (const k of [-1, 1]) H.tri([k * X3, T3.y, BACK], [k * 17.8, 0, BACK], [k * 17.8, 0, -17.8], bank);
+  H.put(b);
+
+  // scrub on the slope behind
+  for (const [x, k, r] of [[-13, 0.3, 0.8], [-8.5, 0.6, 0.6], [-2.5, 0.35, 0.9], [4, 0.65, 0.7], [8.2, 0.3, 0.6], [13.5, 0.55, 0.9]] as const) b.blob(r, tint(P.bathaScrub, -0.05), { at: [x, T3.y * (1 - k), BACK - 3.6 * k], stretch: [1.3, 0.6, 1.1], detail: 0 });
+}
 
 /** About 720 to 586 BC: a pillared house and its yard on a stepped slope of olives and vines. */
 export const terracedFarm: BuildingDef = {
@@ -27,35 +52,21 @@ export const terracedFarm: BuildingDef = {
     { label: 'Cistern and oven', note: 'Rain from the yard and roof ran into a plastered hollow in the rock. The clay oven stands in the open, out of the way of the straw.', at: [0.4, 1.9, 1.4] },
   ],
   modelledOn: 'Generic, after farms excavated and surveyed round Jerusalem and in the foothills east of Lod. None is known beneath this invented town.',
+  revisions: [{ year: -586, note: 'The farm has been left. The roofs have fallen in, the vines and olives are gone, and grass grows over the beds; the terrace walls still hold most of the earth.' }],
   build(b) {
     const stone = b.pick([P.fieldStone, tint(P.fieldStone, 0.03), P.mizziLimestone]);
     const mud = b.pick([P.mudPlasterLevant, tint(P.mudPlasterLevant, -0.025), tint(P.mudPlasterLevant, 0.02)]);
-    const earth = tint(P.rendzinaSoil, -0.03), bank = P.bathaScrub, field = mix(P.terraRossa, P.rendzinaSoil, 0.45);
+    const earth = tint(P.rendzinaSoil, -0.03);
     const [T1, T2, T3] = STEPS;
+    // (a ruin is cut off at a ragged height: it would take the terraces too, so scenery.ts draws those under it)
+    const left = b.since(-586);
 
-    // ---- the hill: three level beds, each behind its wall, its ends running out in a scrubby slope
-    const H = new Mass();
-    H.floor(-17.8, 5.6, 8, 17.8, 0.03, P.summerGrass);
-    H.floor(13.2, 17.8, 8, 17.8, 0.03, P.summerGrass);
-    H.floor(5.6, 13.2, 16.6, 17.8, 0.03, P.summerGrass);
-    STEPS.forEach((s, i) => {
-      const z1 = s.z, z0 = STEPS[i + 1]?.z ?? BACK, X = half(s.y);
-      H.floor(-X, X, z0, z1, s.y, i === 0 ? earth : field);
-      H.face([[-17.8, 0, z1], [17.8, 0, z1], [X, s.y, z1], [-X, s.y, z1]], tint(stone, -0.14));
-      for (const k of [-1, 1]) H.face([[k * X, s.y, z1], [k * 17.8, 0, z1], [k * 17.8, 0, z0], [k * X, s.y, z0]], bank);
-    });
-    const X3 = half(T3.y);
-    H.face([[-X3, T3.y, BACK], [X3, T3.y, BACK], [17.8, 0, -17.8], [-17.8, 0, -17.8]], bank);
-    for (const k of [-1, 1]) H.tri([k * X3, T3.y, BACK], [k * 17.8, 0, BACK], [k * 17.8, 0, -17.8], bank);
-    H.put(b);
+    if (!left) terraces(b, stone);
     STEPS.forEach((s, i) => {
       const low = STEPS[i - 1]?.y ?? 0, X = half(s.y), z0 = STEPS[i + 1]?.z ?? BACK;
-      b.ashlar(X * 2, s.y - low + 0.12, 0.4, stone, { at: [0, low, s.z - 0.1], manner: 'rubble', only: ['+z'], stones: 62, course: 0.4, stone: 0.6, seed: i + 2, top: tint(stone, -0.03), jitter: false });
+      if (!left) b.ashlar(X * 2, s.y - low + 0.12, 0.4, stone, { at: [0, low, s.z - 0.1], manner: 'rubble', only: ['+z'], stones: 62, course: 0.4, stone: 0.6, seed: i + 2, top: tint(stone, -0.03), jitter: false });
       b.deck(X * 2, s.z - z0, s.y, { at: [0, 0, (s.z + z0) / 2] });
     });
-
-    // scrub on the slope behind
-    for (const [x, k, r] of [[-13, 0.3, 0.8], [-8.5, 0.6, 0.6], [-2.5, 0.35, 0.9], [4, 0.65, 0.7], [8.2, 0.3, 0.6], [13.5, 0.55, 0.9]] as const) b.blob(r, tint(P.bathaScrub, -0.05), { at: [x, T3.y * (1 - k), BACK - 3.6 * k], stretch: [1.3, 0.6, 1.1], detail: 0 });
 
     // ---- the ways up
     const steps = (x: number, z: number, y0: number, h: number) => {
@@ -117,13 +128,14 @@ export const terracedFarm: BuildingDef = {
     b.collider(6.7, 0.5, { at: [2.85, 0, 7.5] });
     b.collider(0.5, 10.6, { at: [6.2, 0, 2.2] });
     cisternHead(b, [0.4, y, 1.6], 0.2, { r: 0.42, h: 0.45, color: tint(stone, 0.05) });
-    tabun(b, [-3.3, y, 3.4], 0.5, { r: 0.6, color: tint(mud, -0.06), lit: true });
-    b.light([-3.3, y, 4.2], 2.6, 0xff9a50);
-    waterJars(b, [-5, y, 1.2], Math.PI / 2, { kind: 'zir', n: 3 });
-    for (const [x, z, r] of [[3.2, -0.2, 0.6], [4.8, 0.4, 2.7]] as const) goat(b, [x, y, z], r);
-    donkey(b, [3.8, y, 5], -1.1);
+    if (!left) tabun(b, [-3.3, y, 3.4], 0.5, { r: 0.6, color: tint(mud, -0.06), lit: true });
+    if (!left) b.light([-3.3, y, 4.2], 2.6, 0xff9a50);
+    if (!left) waterJars(b, [-5, y, 1.2], Math.PI / 2, { kind: 'zir', n: 3 });
+    if (!left) for (const [x, z, r] of [[3.2, -0.2, 0.6], [4.8, 0.4, 2.7]] as const) goat(b, [x, y, z], r);
+    if (!left) donkey(b, [3.8, y, 5], -1.1);
 
     // ---- vines and olives on the beds
+    if (!left) {
     const seedOf = (i: number) => b.seed * 7 + i;
     for (const [i, z] of [-5.2, -7.6].entries()) vineRow(b, 13, [-7.4, T2.y, z], 0, { spacing: 1.9, seed: seedOf(i) });
     oliveTree(b, 4, [10.4, T1.y, 3.9], { seed: seedOf(2) });
@@ -131,6 +143,7 @@ export const terracedFarm: BuildingDef = {
     oliveTree(b, 3.7, [1.8, T2.y, -6.8], { seed: seedOf(4) });
     vineRow(b, 12, [-5.6, T3.y, -11.6], 0, { spacing: 1.9, seed: seedOf(5) });
     oliveTree(b, 3.6, [3.2, T3.y, -12], { seed: seedOf(6) });
+    }
 
     // ---- the watch hut
     const W = new Mass(), wx = 11.6, wz = -11.6;
@@ -143,9 +156,9 @@ export const terracedFarm: BuildingDef = {
     // ---- below the terraces: the press in the bare rock, barley, and sheep on the stubble
     b.winePress(3.2, 4.2, { at: [9.4, 0, 12.8], form: 'rock' });
     const F = new Mass();
-    F.floor(-16.6, -3.4, 10.4, 17, 0.045, P.barleyField);
-    for (let i = 0; i < 9; i++) F.box(-16.4, -3.6, 0.04, 0.42, 10.7 + i * 0.7, 11.1 + i * 0.7, i % 2 ? P.barleyField : tint(P.barleyField, 0.03));
-    F.put(b);
-    for (const [x, z, r] of [[1.4, 14.6, 1.2], [3, 16, 2.2]] as const) sheep(b, [x, 0.03, z], r, { grazing: true });
+    if (!left) F.floor(-16.6, -3.4, 10.4, 17, 0.045, P.barleyField);
+    if (!left) for (let i = 0; i < 9; i++) F.box(-16.4, -3.6, 0.04, 0.42, 10.7 + i * 0.7, 11.1 + i * 0.7, i % 2 ? P.barleyField : tint(P.barleyField, 0.03));
+    if (!left) F.put(b);
+    if (!left) for (const [x, z, r] of [[1.4, 14.6, 1.2], [3, 16, 2.2]] as const) sheep(b, [x, 0.03, z], r, { grazing: true });
   },
 };

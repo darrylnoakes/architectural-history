@@ -1,5 +1,5 @@
 import { P, donkey, mix, tint, type BuildingDef } from '@ah/kit';
-import { DARK, EARTH, HALF, NJ, WZ, jars, road, roundTower, torch, type XY } from './shared';
+import { core, DARK, EARTH, HALF, NJ, WZ, jars, road, roundTower, torch, type XY } from './shared';
 
 const T = 5, FACE = WZ + T / 2, BACK = WZ - T / 2; // the old wall, 1.5 and -3.5
 const OLD = 2.2, UP = 5.4, UT = 3.2; // height of the old stump, of the new wall on it, its thickness
@@ -39,6 +39,7 @@ export const hasmoneanGate: BuildingDef = {
     b.sym((s) => {
       b.casemateWall(len, OLD, old, { at: [s * cx, 0, WZ], form: 'solid', t: T, bay: 6, parapet: 'none', stones: 90, course: 0.5, stone: 0.9, seed: s + 6, collide: true });
       b.ashlar(len, UP - OLD, UT, tint(stone, -0.01), { at: [s * cx, OLD, WZ + 0.5], manner: 'rubble', course: 0.4, stone: 0.8, stones: 100, only: ['+z', '-z'], seed: s + 2, ...NJ });
+      core(b, len - 0.1, T - 0.1, s * cx, WZ);
       b.box(len, 0.85, 0.5, stone, { at: [s * cx, UP, WZ + 0.5 + UT / 2 - 0.25], ...NJ });
       for (const [x, r, h] of [[7.4, 2.8, 6.1], [15.6, 2.5, 5.8]]) {
         roundTower(b, { x: s * x, z: FACE - 0.03, r, h, color: tint(stone, 0.02), ...boss, segs: 6, stones: 9, brick: { from: 3.7, color: stone }, parapet: 0.85 });
@@ -49,6 +50,7 @@ export const hasmoneanGate: BuildingDef = {
     // ---- the gate: two piers of blocks from the old gate, rougher work above, one door
     const pw = GX - DOOR;
     b.sym((s) => {
+      core(b, pw - 0.1, T + 0.3, s * (DOOR + pw / 2), WZ);
       const x = s * (DOOR + pw / 2), sides = ['+z', '-z', s > 0 ? '-x' : '+x'] as ('+z' | '-z' | '+x' | '-x')[];
       b.ashlar(pw, 1.8, T + 0.4, P.melekeLimestone, { at: [x, 0, WZ], manner: 'header-stretcher', course: 0.45, stone: 0.9, stones: 60, only: sides, seed: s + 5, ...NJ });
       b.ashlar(pw, GH - 1.8, T + 0.4, stone, { at: [x, 1.8, WZ], ...boss, stones: 16, only: ['+z'], ...NJ });
