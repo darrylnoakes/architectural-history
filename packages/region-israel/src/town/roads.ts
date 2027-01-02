@@ -20,6 +20,23 @@ const r = (id: string, kind: Road['kind'], pts: P2[], since?: number, until?: nu
 const UP: P2[] = [[214.75, 58.1], ...RAMP.slice(1).map(([x, z]): P2 => [x, z])];
 const flat = (l: [number, number, number][]): P2[] => l.map(([x, z]) => [x, z]);
 const FAR = 660;
+/** When the streets are tarred (eras.ts). */
+const TARRED = 1948;
+/** The foot and the brow of the rise behind the colony: without a point on each the ground shows through the pavement there. */
+const RISE = [177.9, 181.1];
+/**
+ * A way over uneven ground, in steps of a metre and a half: the engine lays a way on the ground at each of its points and
+ * only every four metres between them, and a fold of the ground that lies between two such places would stand up through it.
+ */
+const close = (road: Road): Road => ({
+  ...road,
+  pts: road.pts.flatMap(([x, z], i, l): P2[] => {
+    if (!i) return [[x, z]];
+    const [ax, az] = l[i - 1];
+    const n = Math.max(1, Math.ceil(Math.hypot(x - ax, z - az) / 1.5));
+    return Array.from({ length: n }, (_, k) => [ax + ((x - ax) * (k + 1)) / n, az + ((z - az) * (k + 1)) / n]);
+  }),
+});
 
 /** A path as feet make it: the places it goes by, with a sway put in between them. */
 const trodden = (id: string, pts: P2[], sway: number, since?: number, until?: number): Road => {
@@ -53,7 +70,8 @@ const MALL: P2 = [300.5, -238];
  * street square ends, and draws a bend in one street narrower than the street. `corners` puts the last piece of the pavement
  * round the outside.
  */
-export const roads: Road[] = [
+/** The ways by the points they turn at: what scenery keeps clear of. */
+export const ways: Road[] = [
   // ---- the two old roads
   r('trunk-road', 'main', [[X.trunk, FAR], [X.trunk, -FAR]]),
   r('jaffa-road', 'main', [[-FAR, Z.jaffa], [446, Z.jaffa]]),
@@ -103,7 +121,9 @@ export const roads: Road[] = [
   r('south-lane', 'lane', [[X.trunk, Z.south], [X.west - 1.2, Z.south]], 715),
   r('east-street', 'lane', [[X.east, Z.jaffa], [X.east, Z.south]], 715),
   r('west-street', 'lane', [[X.west, Z.jaffa], [X.west, Z.south + 1.2]], 715),
-  r('west-corner', 'lane', [[X.west, Z.south], [X.west, Z.south + 2.5]], 1856), // (the streets are wider from then on)
+  // (the streets are wider from 1856 on, and a hand's breadth wider again once they are tarred)
+  r('west-corner', 'lane', [[X.west, Z.south], [X.west, Z.south + 2.3]], 1856, TARRED),
+  r('west-corner-tarred', 'lane', [[X.west, Z.south], [X.west, Z.south + 2.5]], TARRED),
   r('blind-alley', 'path', [[X.east, -20], [-181, -20]], 715),
   r('palace-alley', 'path', [[X.east, -12], [-52, -12]], 1270),
   // ---- the country round it
@@ -119,11 +139,13 @@ export const roads: Road[] = [
   trodden('saint-path', [[-139.5, Z.jaffa], [-139.5, -206], [-141, -247], [gate[0] + 4, gate[1] - 3], gate], 0.3, 1274),
   // ---- the colony and the railway
   r('avenue-path', 'path', [[X.avenue, Z.jaffa], [X.avenue, 130]], 1300, 1883),
-  r('avenue', 'main', [[X.avenue, Z.jaffa], [X.avenue, Z.colony2 + 2.4]], 1883),
+  r('avenue', 'main', [[X.avenue, Z.jaffa], ...RISE.map((z): P2 => [X.avenue, z]), [X.avenue, Z.colony2 + 2.3]], 1883),
+  r('avenue-corner', 'main', [[X.avenue, Z.colony2], [X.avenue, Z.colony2 + 2.5]], TARRED, 1957),
   r('avenue-south', 'main', [[X.avenue, Z.colony2], [X.avenue, Z.estate2 + 3.5]], 1957),
   r('colony-street', 'main', [[X.station, Z.colony], [X.avenue, Z.colony]], 1883),
   r('colony-back', 'lane', [[X.station - 3.4, Z.colony2], [X.avenue + 3.4, Z.colony2]], 1888),
-  r('station-street', 'main', [[X.station, Z.jaffa], [X.station, Z.colony2 + 2.4]], 1891),
+  r('station-street', 'main', [[X.station, Z.jaffa], ...RISE.map((z): P2 => [X.station, z]), [X.station, Z.colony2 + 2.3]], 1891),
+  r('station-corner', 'main', [[X.station, Z.colony2], [X.station, Z.colony2 + 2.5]], TARRED),
   r('works-street', 'lane', [[X.station, Z.jaffa], [X.station, Z.works]], 1955),
   r('works-street-east', 'lane', [[X.station, Z.works], [-366, Z.works]], 1955),
   r('works-street-west', 'lane', [[X.station, Z.works], [-560, Z.works]], 1955),
@@ -146,18 +168,27 @@ export const roads: Road[] = [
   r('mall-lane-east', 'lane', [[MALL[0] - 2.5, MALL[1]], [392, MALL[1]]], 1995),
 ];
 
+/** The same as the engine lays them. */
+const UNEVEN = new Set(['spring-way', 'hill-lane', 'keep-way', 'fields-road-link']);
+export const roads: Road[] = ways.map((w) => (UNEVEN.has(w.id) ? close(w) : w));
+
 /** The outer corner of the pavement where two streets meet: the corner, the way outward, and the reach of the two pavements (4.2 m from the middle of a lane, 5.2 of a main street). */
-const corner = ([x, z]: P2, sx: number, sz: number, since: number, w = 4.2, d = 4.2): Site['squares'][number] => {
-  const [a, c] = [x + sx * w, z + sz * d];
-  // (the engine flags a square a metre past its edges)
-  return { x0: Math.min(x, a) + 1, x1: Math.max(x, a) - 1, z0: Math.min(z, c) + 1, z1: Math.max(z, c) - 1, since };
+const corner = ([x, z]: P2, sx: number, sz: number, since: number, w = 4.2, d = 4.2): Site['squares'] => {
+  const square = (from: number, tarred: boolean): Site['squares'][number] => {
+    // (before the tar a lane reaches 0.3 m less far, a main street 0.2)
+    const reach = (r: number) => (tarred ? r : r - (r < 5 ? 0.3 : 0.2));
+    const [a, c] = [x + sx * reach(w), z + sz * reach(d)];
+    // (the engine flags a square a metre past its edges)
+    return { x0: Math.min(x, a) + 1, x1: Math.max(x, a) - 1, z0: Math.min(z, c) + 1, z1: Math.max(z, c) - 1, since: from };
+  };
+  return since < TARRED ? [square(since, false), square(TARRED, true)] : [square(since, true)];
 };
 export const corners: Site['squares'] = [
-  corner([X.west, Z.south], -1, 1, 1856),
-  corner([X.avenue, Z.colony2], 1, 1, 1888, 5.2),
-  corner([X.station, Z.colony2], -1, 1, 1891, 5.2),
-  corner([X.avenue, Z.estate2], -1, 1, 1962, 5.2, 5.2),
-  corner([92, Z.estate2], 1, 1, 1962, 4.2, 5.2),
-  corner(PUMP, -1, -1, 1964),
-  corner(MALL, -1, -1, 1995),
+  ...corner([X.west, Z.south], -1, 1, 1856),
+  ...corner([X.avenue, Z.colony2], 1, 1, 1888, 5.2),
+  ...corner([X.station, Z.colony2], -1, 1, 1891, 5.2),
+  ...corner([X.avenue, Z.estate2], -1, 1, 1962, 5.2, 5.2),
+  ...corner([92, Z.estate2], 1, 1, 1962, 4.2, 5.2),
+  ...corner(PUMP, -1, -1, 1964),
+  ...corner(MALL, -1, -1, 1995),
 ];

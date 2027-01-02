@@ -2,7 +2,7 @@ import { P, bus, camel, coach, donkey, jeep, mix, oliveTree, oakTree, eucalyptus
 import { terraces as farmTerraces } from '../lineages/farm/01-terraced-farm';
 import { plots } from '../plots';
 import { blockProps } from './blocks';
-import { MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
+import { KEEP, MOSQUE, MOUND, STEP, X, Z, ground, hillSteps, mound, rim, type P2 } from './plan';
 import './railway'; // (first, for its poles and pylons, which the trees keep clear of)
 import { SHRINE } from './roads';
 import { Layers, awning, cart, crown, flat, frame, goat, jars, lorry, lowCar, lowPear, lowTree, oven, pen, rng, rubble, stones, straw, wood, type LowTree } from './small';
@@ -269,6 +269,10 @@ const terraces = ([[-1050, -560, 0.94], [-560, -140, 0.7], [-140, 700, 0.97], [7
         if (Math.abs(e - STEP * n) > 0.6 || Math.abs(ground(q - 4, z + dz) - STEP * n) > 0.6) continue;
         const T = L.of(r() < 0.5 ? COL : tint(COL, 0.03));
         const top = STEP * n + 1.75;
+        // (nor on the steep bank north of the keep)
+        if (Math.abs(p - KEEP.x) < 27 && z < KEEP.z - 20 && z > KEEP.z - 50) continue;
+        // (nor where the slope is an even one and would bury the wall but for a sliver)
+        if (Math.max(ground(p - 0.6, z), ground(q - 0.6, z + dz)) > top - 0.45) continue;
         T.quad([p - 0.5, STEP * n - 0.3, z], [q - 0.5, STEP * n - 0.3, z + dz], [q - 0.2, top, z + dz], [p - 0.2, top, z]);
         T.quad([p - 0.2, top, z], [q - 0.2, top, z + dz], [q + 0.8, top - 0.1, z + dz], [p + 0.8, top - 0.1, z]);
       }
@@ -313,6 +317,48 @@ const scrub = prop('slopes-mound-scrub', -3300, END, (b) => {
     if (d < 1 || d > w + 3 || !open(x, z, 1.4)) continue;
     if (k < 0.7) lowTree(L, 'bush', x, ground(x, z), z, 0.7 + h * 0.9, h);
     else stones(L, frame(x, ground(x, z), z, k * 9), 0.9, P.mizziLimestone);
+  }
+  L.add(b);
+});
+/**
+ * Ledges of bare limestone and scrub on the steep sides of the hill below the keep, thickest where it is steepest: nobody
+ * tills such ground, and the rock comes out on it along the lie of the hill.
+ */
+const ledges = prop('slopes-keep-ledges', -3300, END, (b) => {
+  const [L, r] = [new Layers(), rng(419)];
+  const open = freeIn(-3300, END, { hard: true });
+  const ROCK = mix(P.mizziLimestone, P.rendzinaSoil, 0.35);
+  const got: [number, number, number][] = [];
+  for (let i = 0; i < 3000 && got.length < 130; i++) {
+    const [x, z, k, h, s] = [500 + r() * 126, -134 + r() * 128, r(), r(), r()];
+    const [gx, gz] = [(ground(x + 3, z) - ground(x - 3, z)) / 6, (ground(x, z + 3) - ground(x, z - 3)) / 6];
+    const steep = Math.hypot(gx, gz);
+    if (steep < 0.22 + s * 0.24 || onRiser(x - 1.5, z) || onRiser(x + 1.5, z)) continue;
+    const rock = k < 0.4;
+    const reach = rock ? 1.6 + h * 1.5 : 0.9 + h * 0.5;
+    if (!open(x, z, reach) || got.some(([u, v, m]) => Math.hypot(u - x, v - z) < m + reach) || HILL_WOOD.some(([u, v, m]) => Math.hypot(u - x, v - z) < m * 0.6 + reach)) continue;
+    got.push([x, z, reach]);
+    if (!rock) {
+      lowTree(L, 'bush', x, ground(x, z) - 0.05, z, 0.8 + h * 0.9, s);
+      continue;
+    }
+    // along the slope (a) and down it (d): a lip of rock that stands out of the ground below it and runs into it above
+    const [ax, az, dx, dz] = [-gz / steep, gx / steep, -gx / steep, -gz / steep];
+    const T = L.of(k < 0.2 ? ROCK : tint(ROCK, -0.04));
+    const at = (u: number, v: number, y: number): [number, number, number] => {
+      const [X, Z] = [x + ax * u + dx * v, z + az * u + dz * v];
+      return [X, ground(X, Z) + y, Z];
+    };
+    const n = 3;
+    const row = Array.from({ length: n + 1 }, (_, j) => {
+      const u = -reach + (2 * reach * j) / n;
+      const [out, high] = [0.45 + r() * 0.5, j === 0 || j === n ? 0.12 : 0.35 + r() * 0.5];
+      const lip = at(u, out, 0);
+      const back = at(u, -0.9 - r() * 0.5, 0.06);
+      return [[lip[0], lip[1] - 0.5, lip[2]], [lip[0] - dx * 0.12, Math.min(back[1] + 0.1, lip[1] + high), lip[2] - dz * 0.12], back] as [number, number, number][];
+    });
+    for (let j = 0; j < n; j++)
+      for (const e of [0, 1]) T.quad(row[j][e], row[j + 1][e], row[j + 1][e + 1], row[j][e + 1]);
   }
   L.add(b);
 });
@@ -647,4 +693,5 @@ export const sceneryProps: SiteProp[] = [
   masts,
   ...blockProps,
   leftTerraces,
+  ledges,
 ];

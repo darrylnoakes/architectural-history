@@ -167,15 +167,26 @@ export const RAMP: [number, number, number][] = [[215, 57, 16], [213, 66, 15.6],
 /** The Jerusalem road up its valley. */
 export const CLIMB: [number, number, number][] = [[446, -160, 0], [456, -160, 0], [500, -163, 2.2], [545, -149, 6.4], [590, -129, 11], [640, -119, 16.5], [700, -122, 23], [800, -126, 31], [1000, -130, 42]];
 /** The hill lane, and its climb to the villa. */
-export const HILL_LANE: [number, number, number][] = [[484, -161, 1.4], [470, -120, 0.6], [462, -40, 0], [462, 60, 0], [474, 106, 1], [505, 122, 4.6], [556, 122, 11.6], [584, 110, 15.2], [591, 92, 15.6], [591, 60, 15.6]];
+export const HILL_LANE: [number, number, number][] = [[484, -161, 1.4], [470, -120, 0.6], [462, -40, 0], [462, 60, 0], [474, 106, 1], [505, 122, 4.6], [556, 122, 11.6], [584, 110, 15.6], [591, 92, 15.6], [591, 60, 15.6]];
 /** The track from the Jerusalem road up to the keep on its spur. */
-export const KEEP_WAY: [number, number, number][] = [[590, -129, 11], [562, -118, 15.2], [540, -98, 18], [538, -76, 21], [548, -62, 23], [566, -62, 23]];
+export const KEEP_WAY: [number, number, number][] = [[590, -129, 11], [587.5, -121, 11.1], [583, -117, 11.4], [562, -116, 13.7], [540, -98, 18], [538, -76, 21], [548, -62, 23], [566, -62, 23]];
+/*
+ * The level ground of a way reaches a whole cell of the ground's grid (4 m on the hills) beyond the pavement or the path: where
+ * it is narrower, a triangle of the bank runs in over the edge of the way and shows as a wedge of grass.
+ */
 const WAYS: Way[] = [
   { pts: RAMP, half: 3.6, k: 0.6, round: 4 },
-  { pts: HILL_LANE, half: 3.6, k: 0.8 },
+  // (narrower along the plain, where the farm with a tower lies beside it)
+  { pts: HILL_LANE.slice(0, 5), half: 3.6, k: 0.8 },
+  { pts: HILL_LANE.slice(4), half: 5.2, k: 0.8 },
+  // (no way, but the shoulder of the spur between the two arms of the keep's track: without it a pit is left there)
+  { pts: [[550, -73, 21.8], [549, -84, 20], [550, -98, 17.4]], half: 3, k: 0.4, round: 3 },
   { pts: KEEP_WAY, half: 5, k: 0.72, round: 5 },
+  { pts: KEEP_WAY.slice(0, 4), half: 6.6, k: 0.72, round: 5 },
   // (last, so that the level ends of the two ways above do not stand up through the road)
-  { pts: CLIMB, half: 8, k: 0.5 },
+  // (beyond the finely drawn ground its lines are ten and forty metres apart, so the valley floor is wide there)
+  { pts: CLIMB.slice(6), half: 24, k: 0.35 },
+  { pts: CLIMB, half: 10.2, k: 0.5 },
 ];
 /** Level shelves on the slopes: middle, half sizes, height, and the slope beside them. */
 export const KEEP = { x: 588, z: -62, h: 23 };
@@ -201,7 +212,9 @@ export function hillSteps(x: number, z: number): number {
 function hills(x: number, z: number): number {
   const u = hillSteps(x, z);
   const n = Math.floor(u);
-  return STEP * (n + smoothstep(0.66, 1, u - n));
+  // (north of the finely drawn ground the slope is an even one: between its wide lines steps would be lost, and the track there hang in the air)
+  const even = 1 - smoothstep(-292, -264, z);
+  return STEP * (n + smoothstep(0.66, 1, u - n) * (1 - even) + (u - n) * even);
 }
 
 /** The colony's rise: 1 on its level top. */
@@ -240,6 +253,9 @@ export function relief(x: number, z: number): number {
     if (w.round) h = eased(h, y, lim, w.round);
     else h = Math.min(Math.max(h, y - lim), y + lim);
   }
+  // (the lane passes close by the villa: its level ground stops at the shelf)
+  const v = Math.hypot(Math.max(0, Math.abs(x - VILLA.x) - 23), Math.max(0, Math.abs(z - VILLA.z) - 25)) * 0.6;
+  h = Math.min(Math.max(h, VILLA.h - v), VILLA.h + v);
   // (the bank of the road runs out before the court of the soldiers' cemetery)
   h = Math.min(h, Math.hypot(Math.max(0, Math.abs(x - CEMETERY.x) - 24.6), Math.max(0, Math.abs(z - CEMETERY.z) - 20.2)) * 0.6);
   return h;

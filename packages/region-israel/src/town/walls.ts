@@ -1,5 +1,6 @@
-import { P, mix, tint, type Builder, type SiteProp } from '@ah/kit';
-import { BRICK } from '../lineages/gate/shared';
+import * as THREE from 'three';
+import { P, mix, rampartRun, tint, type Builder, type SiteProp, type Vec3 } from '@ah/kit';
+import { BRICK, quad, soup } from '../lineages/gate/shared';
 import { MOUND, WALL_LINE, type P2 } from './plan';
 import { OUTER } from './wallground';
 
@@ -18,6 +19,8 @@ interface Length {
   i: number;
   /** How far its ends are drawn out for each metre from its middle line outward (at local +x, and at -x), so that two lengths meet in one edge at a bend. */
   ends: [number, number];
+  /** Whether the gate's own length of wall comes next to it (at local +x, and at -x). */
+  gate: [boolean, boolean];
 }
 /** The turn from one line to the next. */
 const bend = (p: { a: P2; c: P2 }, q: { a: P2; c: P2 }): number => {
@@ -30,27 +33,53 @@ const share = (own: boolean, other: boolean, turn: number): number => (own === o
 const ringOf = (built: boolean): Length[] => WALL_LINE.flatMap(({ a, c, gate, houses }, i): Length[] => {
   if (gate) return [];
   const [dx, dz] = [c[0] - a[0], c[1] - a[1]];
-  const l: Length = { x: (a[0] + c[0]) / 2, z: (a[1] + c[1]) / 2, len: Math.hypot(dx, dz), rotY: Math.atan2(dz, -dx), i, ends: [0, 0] };
+  const l: Length = { x: (a[0] + c[0]) / 2, z: (a[1] + c[1]) / 2, len: Math.hypot(dx, dz), rotY: Math.atan2(dz, -dx), i, ends: [0, 0], gate: [false, false] };
   const [last, next] = [WALL_LINE[(i + WALL_LINE.length - 1) % WALL_LINE.length], WALL_LINE[(i + 1) % WALL_LINE.length]];
   const square = (w: (typeof WALL_LINE)[number]) => w.gate === true || (built && w.houses !== undefined);
   const me = { a, c };
   l.ends = [share(square(WALL_LINE[i]), square(last), bend(last, me)), share(square(WALL_LINE[i]), square(next), bend(me, next))];
+  l.gate = [last.gate === true, next.gate === true];
   if (houses !== undefined) l.houses = houses;
   return [l];
 });
 const RING = ringOf(false);
 const CASEMATES = ringOf(true);
 const y = MOUND.h;
-/** Builds a length in its own frame (the outside of the town to +z) and draws its last metres out to the edges of its bends. */
-const lay = (b: Builder, l: Pick<Length, 'x' | 'z' | 'len' | 'rotY' | 'ends'>, y0: number, build: () => void, z0 = 0): void => {
+/** How far each length of the rampart runs on into the next: two edges that only touch let single dark pixels through. */
+const LAP = 0.006;
+/** Over the gate's length, which keeps the face at its end, it lies this much above it: more would show as a grey line. */
+const OVER = 0.003;
+/** Takes the upright faces (and the stones on them) at the two ends off a part of a length whose middle is at 0, `X` metres from end to middle: nothing is seen of them, unless through the joint. */
+const openEnds = (g: THREE.BufferGeometry, X: number, top: number): THREE.BufferGeometry => {
+  const from = g.index ? g.toNonIndexed() : g;
+  const p = from.getAttribute('position');
+  const keep: number[] = [];
+  for (let i = 0; i + 2 < p.count; i += 3) {
+    const t = [i, i + 1, i + 2];
+    const end = [-1, 1].some((e) => t.every((k) => p.getX(k) * e > X - 1e-3)) && t.every((k) => p.getY(k) < top);
+    if (!end) for (const k of t) keep.push(p.getX(k), p.getY(k), p.getZ(k));
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(keep, 3));
+  return out;
+};
+/** Builds a length in its own frame (the outside of the town to +z) and draws its last metres out to the edges of its bends. With `lap` (the height of its top) it is joined to its neighbours without a seam. */
+const lay = (b: Builder, l: Pick<Length, 'x' | 'z' | 'len' | 'rotY' | 'ends'> & Partial<Pick<Length, 'gate'>>, y0: number, build: () => void, z0 = 0, lap?: number): void => {
   const add = b.add;
-  b.add = function (g, ...rest) {
-    const p = g.getAttribute('position');
+  b.add = function (part, ...rest) {
     const X = l.len / 2;
+    const g = lap === undefined ? part : openEnds(part, X, lap + 0.03);
+    const p = g.getAttribute('position');
     for (let i = 0; i < p.count; i++) {
       const [x, z] = [p.getX(i), p.getZ(i) + z0];
       const k = Math.min(1, Math.max(0, (Math.abs(x) - X + 5) / 5));
-      if (k > 0) p.setX(i, x + Math.sign(x) * k * z * l.ends[x > 0 ? 0 : 1]);
+      const e = x > 0 ? 0 : 1;
+      const end = lap !== undefined && k > 0.999;
+      if (k > 0) p.setX(i, x + Math.sign(x) * (k * z * l.ends[e] + (end ? LAP : 0)));
+      if (end && l.gate?.[e]) {
+        if (p.getY(i) > 0.5) p.setY(i, p.getY(i) + OVER);
+        if (z > 0) p.setZ(i, p.getZ(i) + OVER);
+      }
     }
     return add.call(this, g, ...rest);
   };
@@ -63,10 +92,44 @@ const WHITE = tint(P.limePlasterLevant, 0.03);
 const first = (b: Builder) => {
   for (const l of RING) lay(b, l, y, () => b.casemateWall(l.len, 5, P.fieldStone, { form: 'solid', t: 4, bay: 7.5, brick: { from: 2.6, color: BRICK }, parapet: 'plain', stones: 90, stone: 0.9, course: 0.5, seed: l.i + 1, collide: true }));
 };
+/**
+ * A narrow tongue along the two ends of a length, which dips from its faces into the next length. Without it one could
+ * look under the edge that lies over the neighbour, and see the grass behind. `line` is the section, from the foot
+ * outside over the top: each face from one point (z, y) to the next, in its colour.
+ */
+const tongues = (b: Builder, len: number, line: [z: number, y: number][], colors: number[]): void => {
+  // (a hair short of the end, so that they are not taken for an end face)
+  const X = len / 2 - 0.002, on = 0.06, dip = 0.03;
+  colors.forEach((color, i) => {
+    const [[z0, y0], [z1, y1]] = [line[i], line[i + 1]];
+    const d = Math.hypot(z1 - z0, y1 - y0);
+    const [nz, ny] = [(-(y1 - y0) / d) * dip, ((z1 - z0) / d) * dip];
+    const t: number[] = [];
+    for (const e of [1, -1]) {
+      const [a, c, g, h]: Vec3[] = [[e * X, y0, z0], [e * (X + on), y0 + ny, z0 + nz], [e * (X + on), y1 + ny, z1 + nz], [e * X, y1, z1]];
+      if (e > 0) quad(t, a, c, g, h);
+      else quad(t, c, a, h, g);
+    }
+    soup(b, t, color);
+  });
+};
 const rampart = (b: Builder) => {
+  const o = { top: 7, angle: 35, inner: 80, footing: 1.6, footingT: 0.9 }, run = rampartRun(5, o), earth = P.rendzinaSoil, stone = P.mizziLimestone;
+  const bank: [number, number][] = [[run.out, 0], [run.out, 1.6], [run.out - 0.9, 1.6], [3.5, 5.02], [3.1, 5.02], [-3.5, 5], [-run.back, 0]];
+  const wall: [number, number][] = [[2, 0], [2, 1.1], [2, 3.6], [-2, 3.6], [-2, 1.1], [-2, 0]];
   for (const l of RING) {
-    lay(b, l, y, () => b.rampart(l.len, 5, { top: 7, angle: 35, inner: 80, footing: 1.6, footingT: 0.9, masonry: 'plain', plaster: WHITE, earth: P.rendzinaSoil, stone: P.mizziLimestone, deck: false }));
-    lay(b, l, y + 5, () => b.casemateWall(l.len, 3.6, P.fieldStone, { form: 'solid', t: 4, bay: 8, brick: { from: 1.1, color: BRICK }, parapet: 'merlons', stones: 50, seed: l.i + 2, collide: true }));
+    lay(b, l, y, () => {
+      b.rampart(l.len, 5, { ...o, masonry: 'plain', plaster: WHITE, earth, stone, strata: false, deck: false });
+      // (the plaster is laid in fields whose corners do not meet: a sheet a centimetre below it shows white between them, not grass)
+      const X = l.len / 2 - 0.002, under: number[] = [];
+      quad(under, [-X, 1.59, run.out - 0.9], [X, 1.59, run.out - 0.9], [X, 4.99, 3.5], [-X, 4.99, 3.5]);
+      soup(b, under, WHITE);
+      tongues(b, l.len, bank, [stone, tint(stone, 0.03), WHITE, WHITE, tint(earth, 0.02), earth]);
+    }, 0, 5);
+    lay(b, l, y + 5, () => {
+      b.casemateWall(l.len, 3.6, P.fieldStone, { form: 'solid', t: 4, bay: l.len, brick: { from: 1.1, color: BRICK }, parapet: 'merlons', stones: 50, seed: l.i + 2, collide: true });
+      tongues(b, l.len, wall, [P.fieldStone, BRICK, BRICK, BRICK, P.fieldStone]);
+    }, 0, 4.2);
   }
 };
 const casemate = (lengths: Length[]) => (b: Builder) => {
