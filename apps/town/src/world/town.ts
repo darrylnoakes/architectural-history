@@ -101,6 +101,8 @@ export class Town {
   busy = false;
   /** Milliseconds `setYear` spent on changes in this frame. */
   private spent = 0;
+  /** Called with each building the first time it is made. */
+  onBuilt?: (p: PlotState, b: Built) => void;
   /** Goes up whenever a plot's building changes, so the ground can be dug again to suit. */
   cutsVersion = 0;
   /** Fired when the building on a plot changes (after the swap). */
@@ -203,6 +205,7 @@ export class Town {
       // nobody walks along the top of a ruin
       if (ruin) b.decks = [];
       p.cache.set(key, b);
+      this.onBuilt?.(p, b);
     }
     return b;
   }
