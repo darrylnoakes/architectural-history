@@ -1,4 +1,5 @@
 import { P, car, lamp, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { cart, letters, stalls } from './shared';
 
 // The site is 60 × 50 m: the mall in the middle, parking in front (+Z) and down both sides, a service road behind.
@@ -140,7 +141,7 @@ export const shoppingMall: BuildingDef = {
     for (const x of [-7.2, 7.2]) {
       b.box(2.4, 0.6, 1.6, brick, { at: [x, 0.06, kzc] });
       b.box(2.2, 0.06, 1.4, P.soil, { at: [x, 0.66, kzc] });
-      b.tree(4.0, { at: [x, 0.66, kzc], kind: 'round' });
+      shadeTree(b, 4.0, { at: [x, 0.66, kzc], kind: 'round' });
       b.collider(2.4, 1.6, { at: [x, 0, kzc] });
       for (const dz of [-1.6, 1.6]) {
         b.box(1.8, 0.08, 0.5, P.oak, { at: [x + (x > 0 ? -3.2 : 3.2), 0.5, kzc + dz] });

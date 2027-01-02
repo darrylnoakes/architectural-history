@@ -1,4 +1,5 @@
 import { P, car, mix, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { courses, pave, pitched, sash, shrub, xFace } from './shared';
 
 export const splitLevel: BuildingDef = {
@@ -109,7 +110,7 @@ export const splitLevel: BuildingDef = {
     b.box(0.3, 0.4, 0.3, P.windowLit, { at: [m * 0.2 - m * 0.9, 1.8, 8.4] });
     b.pyramid(0.4, 0.4, 0.2, P.castIron, { at: [m * 0.2 - m * 0.9, 2.2, 8.4] });
     for (const x of [-2.4, -1.6, -5.4, -6.2]) shrub(b, [x * m, 0, zf + 0.7], 0.42, b.chance(0.5) ? P.hedge : P.leafDark);
-    b.tree(b.range(6.6, 7.0), { at: [-m * 4.8, 0, 7.2], kind: 'round', color: P.leaf });
-    b.tree(b.range(5.4, 6.0), { at: [m * 5.4, 0, -8.2], kind: 'conifer' });
+    shadeTree(b, b.range(6.6, 7.0), { at: [-m * 4.8, 0, 7.2], kind: 'round', color: P.leaf });
+    shadeTree(b, b.range(5.4, 6.0), { at: [m * 5.4, 0, -8.2], kind: 'conifer' });
   },
 };

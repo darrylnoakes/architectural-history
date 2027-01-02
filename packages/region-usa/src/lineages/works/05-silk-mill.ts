@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { lin, railFence, rise, track } from './shared';
 
 type Face = '+z' | '-z' | '+x' | '-x';
@@ -146,7 +147,7 @@ export const silkMill: BuildingDef = {
       for (const x of [-4.0, 4.0]) b.sym((s) => b.log(0.42, 0.15, P.timberBlack, { at: [x, -0.3, s * 0.75], axis: 'x', segs: 8 }));
     });
     railFence(b, -19.5, 19.5, -12.6, P.castIron);
-    b.tree(8, { at: [-17.5, 0, -9.0], kind: 'round' });
+    shadeTree(b, 8, { at: [-17.5, 0, -9.0], kind: 'round' });
 
     b.collider(W, D, { at: [mx, 0, mz] });
     b.collider(tw, tw, { at: [tx, 0, tz] });

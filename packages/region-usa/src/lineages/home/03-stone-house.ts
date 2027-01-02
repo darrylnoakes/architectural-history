@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { garden, pave, picket, pitched, sash } from './shared';
 
 export const stoneHouse: BuildingDef = {
@@ -134,7 +135,7 @@ export const stoneHouse: BuildingDef = {
     picket(b, gx + 2.4, gz - 2.0, gx + 2.4, gz + 2.0, 1.1, P.oakSilver, 0.34);
     picket(b, -7.4, 9.4, -0.8, 9.4, 1.1, trim, 0.28);
     picket(b, 0.8, 9.4, 7.4, 9.4, 1.1, trim, 0.28);
-    b.tree(b.range(7.5, 8.5), { at: [5.2, 0, -6.4], kind: 'round' });
-    b.tree(b.range(1.4, 1.8), { at: [-3.6, 0, 3.0], kind: 'bush', color: P.hedge });
+    shadeTree(b, b.range(7.5, 8.5), { at: [5.2, 0, -6.4], kind: 'round' });
+    shadeTree(b, b.range(1.4, 1.8), { at: [-3.6, 0, 3.0], kind: 'bush', color: P.hedge });
   },
 };

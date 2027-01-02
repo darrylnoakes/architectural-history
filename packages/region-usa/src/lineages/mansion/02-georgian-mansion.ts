@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { fence, georgianHouse, onFace, patches, sash } from './shared';
 
 export const georgianMansion: BuildingDef = {
@@ -105,8 +106,8 @@ export const georgianMansion: BuildingDef = {
     fence(b, xc + 1.0, fz, 12.5, fz, { h: 1.1, color: trim });
     for (const s of [-1, 1]) b.box(0.3, 1.5, 0.3, trim, { at: [xc + s * 1.1, 0, fz] });
     b.box(1.6, 0.04, fz - 6.0 - 1.7, P.gravel, { at: [xc, 0, (fz + 6.0 + 1.7) / 2] });
-    b.tree(10, { at: [-8.6, 0, 8.4], kind: 'round', color: P.leafDark });
-    b.tree(9, { at: [10.2, 0, -3.5], kind: 'round' });
+    shadeTree(b, 10, { at: [-8.6, 0, 8.4], kind: 'round', color: P.leafDark });
+    shadeTree(b, 9, { at: [10.2, 0, -3.5], kind: 'round' });
     // kitchen garden behind the wing: raised beds and a gravel walk
     for (let i = 0; i < 3; i++) {
       for (const sz of [0, 1]) {
@@ -120,7 +121,7 @@ export const georgianMansion: BuildingDef = {
     for (const s of [-1, 1]) b.box(0.14, 2.2, 0.14, P.oak, { at: [6.5 + s * 0.8, 0, -8.0] });
     b.gable(2.0, 1.4, 0.6, roof, { at: [6.5, 2.2, -8.0], ridge: 'x', overhang: 0.1 });
     b.log(0.1, 1.6, P.oak, { at: [6.5, 1.7, -8.0] });
-    b.tree(7, { at: [-1.5, 0, -11.0], kind: 'round', color: P.leaf });
+    shadeTree(b, 7, { at: [-1.5, 0, -11.0], kind: 'round', color: P.leaf });
     b.collider(15.2, 10.2, { at: [xc, 0, zc] });
     b.collider(kw, kd, { at: [kxc, 0, kzc] });
   },

@@ -1,4 +1,5 @@
 import { P, tint, mix, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { END, FOOT, hump, side, band, steps, bar, cutwaterPier, soup, boxSoup, type ZY } from './shared';
 
 /** A small toll house of white boards, door toward -X (the road), with its board of tolls. */
@@ -186,7 +187,7 @@ export const coveredBridge: BuildingDef = {
 
     // -------------------------------------------------------- toll house and the bank
     b.group({ at: [6.0, 0, 16.3] }, () => tollHouse(b));
-    b.tree(6.5, { kind: 'round', at: [-5.6, 0, -16.6], color: mix(P.leaf, P.olive, 0.3) });
-    b.tree(5.0, { kind: 'round', at: [-6.0, 0, 16.8] });
+    shadeTree(b, 6.5, { kind: 'round', at: [-5.6, 0, -16.6], color: mix(P.leaf, P.olive, 0.3) });
+    shadeTree(b, 5.0, { kind: 'round', at: [-6.0, 0, 16.8] });
   },
 };

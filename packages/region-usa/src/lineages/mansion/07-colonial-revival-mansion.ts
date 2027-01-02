@@ -1,4 +1,5 @@
 import { P, linspace, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { balustrade, dormer, georgianHouse, onFace, quads, sash } from './shared';
 
 /** An open touring car of the 1910s, about 3.9 m long, nose toward local +Z. */
@@ -171,8 +172,8 @@ export const colonialRevivalMansion: BuildingDef = {
       b.cyl(0.05, 1.3, P.castIron, { at: [x, 1.2, 13.0], segs: 6 });
       b.sphere(0.22, P.windowLit, { at: [x, 2.65, 13.0], segs: 8 });
     }
-    b.tree(9, { at: [-9.5, 0, -7.5], kind: 'round', color: P.leafDark });
-    b.tree(6, { at: [-10.5, 0, 10.0], kind: 'conifer' });
-    b.tree(5, { at: [1.5, 0, -11.0], kind: 'round' });
+    shadeTree(b, 9, { at: [-9.5, 0, -7.5], kind: 'round', color: P.leafDark });
+    shadeTree(b, 6, { at: [-10.5, 0, 10.0], kind: 'conifer' });
+    shadeTree(b, 5, { at: [1.5, 0, -11.0], kind: 'round' });
   },
 };

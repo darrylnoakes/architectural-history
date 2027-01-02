@@ -1,10 +1,11 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree, sticks } from '../../thin';
 import { cantedBay, courses, pave, sash, xFace } from './shared';
 
 /** A scrolled eaves bracket under an overhang, its back on a wall facing `rotY`. */
 function bracket(b: Builder, x: number, y: number, z: number, rotY: number, color: number, s = 1): void {
   b.extrude(
-    [[0, 0], [0, 0.62 * s], [0.62 * s, 0.62 * s], [0.62 * s, 0.5 * s], [0.18 * s, 0.22 * s], [0.12 * s, 0]],
+    [[0, 0], [0, 0.62 * s], [0.62 * s, 0.62 * s], [0.2 * s, 0.22 * s]],
     0.14,
     color,
     { at: [x, y, z], rotY: rotY - Math.PI / 2 },
@@ -121,7 +122,7 @@ export const italianateHouse: BuildingDef = {
       if (dx > Math.min(x0, x1) && dx < Math.max(x0, x1)) continue;
       b.box(Math.abs(x1 - x0) - 0.2, 0.08, 0.1, wood, { at: [(x0 + x1) / 2, fl + 0.85, zf + pd - 0.2] });
       b.box(Math.abs(x1 - x0) - 0.2, 0.06, 0.1, wood, { at: [(x0 + x1) / 2, fl + 0.15, zf + pd - 0.2] });
-      for (let k = 1; k < 9; k++) b.box(0.05, 0.7, 0.05, wood, { at: [x0 + ((x1 - x0) * k) / 9, fl + 0.15, zf + pd - 0.2], jitter: false });
+      sticks(b, Array.from({ length: 8 }, (_, k): [number, number, number, number] => [x0 + ((x1 - x0) * (k + 1)) / 9, fl + 0.15, zf + pd - 0.2, 0.7]), 0.06, wood);
     }
 
     // the bay window on the far side from the door
@@ -150,12 +151,12 @@ export const italianateHouse: BuildingDef = {
     for (const [x0, x1] of [[-7.6, dx - 0.9], [dx + 0.9, 7.6]] as [number, number][]) {
       b.box(x1 - x0, 0.3, 0.25, P.brownstone, { at: [(x0 + x1) / 2, 0, 9.5] });
       b.box(x1 - x0, 0.05, 0.05, P.castIron, { at: [(x0 + x1) / 2, 1.1, 9.5] });
-      const k = Math.round((x1 - x0) / 0.25);
-      for (let i = 0; i <= k; i++) b.box(0.03, 0.8, 0.03, P.castIron, { at: [x0 + ((x1 - x0) * i) / k, 0.3, 9.5], jitter: false });
+      const k = Math.round((x1 - x0) / 0.34);
+      sticks(b, Array.from({ length: k + 1 }, (_, i): [number, number, number, number] => [x0 + ((x1 - x0) * i) / k, 0.3, 9.5, 0.8]), 0.04, P.castIron);
     }
     b.box(3.0, 2.3, 2.2, tint(P.oakSilver, -0.08), { at: [-m * 5.6, 0, -8.6] });
     b.shed(3.2, 2.4, 0.4, roof, { at: [-m * 5.6, 2.3, -8.6], high: '-z' });
     b.panel(1.0, 1.9, tint(P.oakSilver, -0.2), { at: [-m * 5.6, 0, -7.5], facing: '+z' });
-    b.tree(b.range(6.6, 7.0), { at: [m * 5.4, 0, -7.2], kind: 'round', color: P.leafDark });
+    shadeTree(b, b.range(6.6, 7.0), { at: [m * 5.4, 0, -7.2], kind: 'round', color: P.leafDark });
   },
 };

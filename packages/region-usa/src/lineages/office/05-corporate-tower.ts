@@ -1,4 +1,5 @@
 import { P, car, mix, spread, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { Soup, Face, bays, flagpole, patch, rects, ribs } from './shared';
 
 // the site: 40 × 40 m of lawn and parking at the edge of town; the tower stands back from the road (+Z)
@@ -91,7 +92,7 @@ export const corporateTower: BuildingDef = {
     for (const dx of [-2, 0, 2]) flagpole(b, [TX + 6 + dx, 0, TZ + A + 6.2], 10);
     // trees on the lawn
     for (const [x, z] of [[-9.5, 17], [9.6, 17.6], [-10.8, -17.2], [10.6, -17.0], [-10.2, 11.0]] as [number, number][]) {
-      b.tree(b.range(6, 8.5), { kind: 'round', at: [x, 0, z] });
+      shadeTree(b, b.range(6, 8.5), { kind: 'round', at: [x, 0, z] });
     }
 
     // ---- the tower: the lobby set back, the cross of offices over it

@@ -1,4 +1,5 @@
 import { P, mix, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { flatOpening, letters } from './shared';
 
 // Plan (front at +Z): a central entrance pavilion with a portico, a reading room in each wing,
@@ -175,9 +176,9 @@ export const publicLibrary: BuildingDef = {
     b.box(8.4, 0.06, 2.6, tint(P.paving, 0.02), { at: [0, 0, COL_Z + stepD + 2.2], jitter: false });
     b.box(3.6, 0.06, 15 - (COL_Z + stepD + 3.5), tint(P.paving, 0.02), { at: [0, 0, (15 + COL_Z + stepD + 3.5) / 2], jitter: false });
     b.sym((s) => {
-      b.tree(1.3, { at: [s * 7.0, 0, ZF + 1.0], kind: 'bush', color: P.hedge });
-      b.tree(1.3, { at: [s * 11.0, 0, ZF + 1.0], kind: 'bush', color: P.hedge });
-      b.tree(10, { at: [s * 15.5, 0, 12.5] });
+      shadeTree(b, 1.3, { at: [s * 7.0, 0, ZF + 1.0], kind: 'bush', color: P.hedge });
+      shadeTree(b, 1.3, { at: [s * 11.0, 0, ZF + 1.0], kind: 'bush', color: P.hedge });
+      shadeTree(b, 10, { at: [s * 15.5, 0, 12.5] });
     });
 
     // ------------------------------------------------ walk collisions: the block, the pavilion and stack; the steps and portico are walkable

@@ -1,4 +1,5 @@
 import { P, tint, mix, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { addTris, prism, quad } from './shared';
 
 // A hexagon in plan with a corner pointing to the front (+Z); the three steel beams of the tripod
@@ -143,7 +144,7 @@ export const modernSynagogue: BuildingDef = {
 
     // ---------------- grounds: lawn, low planting, a lamp at two corners of the base
     for (const [x, z, h] of [[-8.8, 14.5, 8.0], [9.0, 15.5, 7.5], [-8.8, -15.0, 8.5], [9.0, -15.5, 8]] as [number, number, number][]) {
-      b.tree(h, { at: [x, 0, z], kind: x < 0 ? 'round' : 'conifer' });
+      shadeTree(b, h, { at: [x, 0, z], kind: x < 0 ? 'round' : 'conifer' });
     }
     for (const k of [5, 1]) {
       const [x, z] = corner(k, rad(k) + 1.4);

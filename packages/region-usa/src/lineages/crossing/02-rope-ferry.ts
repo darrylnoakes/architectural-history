@@ -1,4 +1,5 @@
 import { P, tint, mix, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { BANK, BED, WATER, END, side, steps, tube, soup, boxSoup, reeds } from './shared';
 
 /** A farm wagon with a box bed and a horse, pointing along local -Z (horse in front). */
@@ -178,8 +179,8 @@ export const ropeFerry: BuildingDef = {
     });
 
     // trees on the banks
-    b.tree(7.5, { kind: 'round', at: [-5.2, 0, 15.6], color: mix(P.leaf, P.olive, 0.3) });
-    b.tree(6.5, { kind: 'round', at: [5.2, 0, -16.8], color: mix(P.leaf, P.olive, 0.4) });
-    b.tree(4.5, { kind: 'poplar', at: [-6.4, 0, -17.6] });
+    shadeTree(b, 7.5, { kind: 'round', at: [-5.2, 0, 15.6], color: mix(P.leaf, P.olive, 0.3) });
+    shadeTree(b, 6.5, { kind: 'round', at: [5.2, 0, -16.8], color: mix(P.leaf, P.olive, 0.4) });
+    shadeTree(b, 4.5, { kind: 'poplar', at: [-6.4, 0, -17.6] });
   },
 };

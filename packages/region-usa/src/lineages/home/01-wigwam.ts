@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { garden } from './shared';
 
 /** Centre of the house on the plot, and its half-width (x) and half-length (z). */
@@ -143,9 +144,9 @@ export const wigwam: BuildingDef = {
     b.sphere(0.2, P.cladYellow, { at: [-1.0, 0.18, -5.6], segs: 6 });
 
     // the forest edge
-    b.tree(b.range(5.6, 6.4), { at: [-5.2, 0, 7.0], kind: 'round', color: P.leafDark });
-    b.tree(b.range(5.4, 6.2), { at: [5.2, 0, -7.6], kind: 'round' });
-    b.tree(b.range(5, 6), { at: [-6.4, 0, -2.6], kind: 'conifer' });
+    shadeTree(b, b.range(5.6, 6.4), { at: [-5.2, 0, 7.0], kind: 'round', color: P.leafDark });
+    shadeTree(b, b.range(5.4, 6.2), { at: [5.2, 0, -7.6], kind: 'round' });
+    shadeTree(b, b.range(5, 6), { at: [-6.4, 0, -2.6], kind: 'conifer' });
 
     // traded goods at the door, from 1660 (built last, so nothing else moves)
     if (b.since(1660)) {

@@ -1,4 +1,5 @@
 import { P, tint, mix, spread, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { headstone, stoneWall } from './shared';
 
 const W = 20.4; // six bays across (X)
@@ -93,7 +94,7 @@ export const meetingHouse: BuildingDef = {
     // paths to the doors and a stone mounting block by the lane
     for (const x of DOOR_X) b.box(1.5, 0.03, 20 - FZ - 1, P.gravel, { at: [x, 0, (FZ + 1 + 20) / 2], jitter: false });
     b.stairs(1.2, 0.75, 1.2, 3, P.fieldstone, { at: [10.8, 0, 17.6], rotY: -Math.PI / 2 });
-    b.tree(8, { at: [-10.0, 0, 17.0], kind: 'round' });
+    shadeTree(b, 8, { at: [-10.0, 0, 17.0], kind: 'round' });
 
     // the burial ground behind, walled, with low uniform stones in straight rows
     const gz0 = -3.6;

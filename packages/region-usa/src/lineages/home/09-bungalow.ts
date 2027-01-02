@@ -1,4 +1,5 @@
 import { P, mix, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { alleyGarage, courses, garageSide, modelT, pave, pitched, sash, shrub, xFace } from './shared';
 
 export const bungalow: BuildingDef = {
@@ -129,7 +130,7 @@ export const bungalow: BuildingDef = {
 
     // planting, the garage kept from before, and the car
     for (const x of [-4.2, -3.0, -1.8, 4.2]) shrub(b, [x * m, 0, zf + pd + 0.5], 0.4);
-    b.tree(b.range(6.4, 7.0), { at: [-gs * 5.4, 0, -6.6], kind: 'round' });
+    shadeTree(b, b.range(6.4, 7.0), { at: [-gs * 5.4, 0, -6.6], kind: 'round' });
     alleyGarage(b, tint(wall, -0.04), roof, tint(trim, -0.05));
     modelT(b, [gs * 1.9, 0, -7.6], Math.PI);
     pave(b, 2.0, 4.4, P.gravel, [gs * 1.9, 0, -7.6]);

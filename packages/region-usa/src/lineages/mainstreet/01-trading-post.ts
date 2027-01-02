@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { barrel, hitchingPost, horse } from './shared';
 
 const HIDE = 0xc9a274;
@@ -164,7 +165,7 @@ export const tradingPost: BuildingDef = {
     // ---- stumps of the cleared trees, the woods behind
     for (const [x, z] of [[-9.6, 5.8], [6.5, 3.6], [-1.0, 7.4], [10.2, -6.0]] as [number, number][]) b.cyl(0.28, 0.4, P.bark, { at: [x, 0, z], segs: 6, rTop: 0.24 });
     for (const [x, z, h] of [[-11.4, -8.6, 7.5], [11.6, -8.8, 7], [-11.8, 3.6, 6]] as [number, number, number][]) {
-      b.tree(h, { at: [x, 0, z], kind: 'round', color: b.pick([P.leaf, P.leafDark]) });
+      shadeTree(b, h, { at: [x, 0, z], kind: 'round', color: b.pick([P.leaf, P.leafDark]) });
     }
   },
 };

@@ -1,4 +1,5 @@
 import { P, linspace, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { balustrade, onFace, plate, archPts, quads, sash, type Face } from './shared';
 
 /** Paired scroll brackets under deep eaves along one side, in the local face frame (wall at z = 0). */
@@ -202,9 +203,9 @@ export const italianateVilla: BuildingDef = {
     b.box(24.5, 0.7, 0.5, P.fieldstone, { at: [0, 0, 12.6] });
     b.box(24.7, 0.1, 0.6, tint(P.fieldstone, 0.06), { at: [0, 0.7, 12.6] });
     b.box(2.0, 0.04, 12.6 - (zf + 4.1), P.gravel, { at: [0, 0, (12.6 + zf + 4.1) / 2] });
-    b.tree(9, { at: [-9.5, 0, 8.6], kind: 'round', color: P.leafDark });
-    b.tree(6.5, { at: [9.6, 0, 9.0], kind: 'conifer' });
-    b.tree(8, { at: [7.5, 0, -10.0], kind: 'round' });
-    b.tree(7, { at: [-8.0, 0, -10.5], kind: 'conifer' });
+    shadeTree(b, 9, { at: [-9.5, 0, 8.6], kind: 'round', color: P.leafDark });
+    shadeTree(b, 6.5, { at: [9.6, 0, 9.0], kind: 'conifer' });
+    shadeTree(b, 8, { at: [7.5, 0, -10.0], kind: 'round' });
+    shadeTree(b, 7, { at: [-8.0, 0, -10.5], kind: 'conifer' });
   },
 };

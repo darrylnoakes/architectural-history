@@ -15,8 +15,16 @@ const PORCH = 1.85;
 const ELL_W = 2.7;
 const ELL_D = 3.0;
 
+/** The end of a run of houses whose porches have one color. */
+function same(i: number, n: number, roofs: number[], woods: number[]): number {
+  let k = i + 1;
+  while (k < n && roofs[k] === roofs[i] && woods[k] === woods[i]) k++;
+  return k;
+}
+
 /** Turned porch posts, railings and the shared porch roof along the row of houses. */
-function porches(b: Builder, n: number, roof: number, wood: number, floor: number, doorXs: number[]): void {
+function porches(b: Builder, n: number, roofs: number[], woods: number[], floor: number, doorXs: number[], gabled: boolean): void {
+  const wood = woods[0];
   const L = n * HW;
   const x0 = X0;
   const z1 = ZF + PORCH;
@@ -35,8 +43,15 @@ function porches(b: Builder, n: number, roof: number, wood: number, floor: numbe
   boxes(b, posts, wood);
   boxes(b, feet, wood);
   // the roof: a shallow tin shed, a plain fascia, and a frieze of spindles under it
-  b.shed(L + 0.1, PORCH + 0.25, 0.35, roof, { at: [x0 + L / 2, roofY, ZF + (PORCH + 0.25) / 2], high: '-z' });
-  boxes(b, [[x0 + L / 2, roofY - 0.25, z1 - 0.1, L, 0.25, 0.08]], wood);
+  // (each owner roofs and paints his own length of it, so that after some years no two are the same color)
+  for (let i = 0; i < n; i = same(i, n, roofs, woods)) {
+    const k = same(i, n, roofs, woods);
+    const w = (k - i) * HW;
+    b.shed(w + (i === 0 ? 0.05 : 0) + (k === n ? 0.05 : 0), PORCH + 0.25, 0.35, roofs[i], { at: [x0 + i * HW + w / 2, roofY, ZF + (PORCH + 0.25) / 2], high: '-z' });
+    boxes(b, [[x0 + i * HW + w / 2, roofY - 0.25, z1 - 0.1, w, 0.25, 0.08]], woods[i]);
+  }
+  // some builders gave every pair of doors a little gable over the steps
+  if (gabled) for (let i = 0; i + 1 < n; i += 2) b.gable(2.6, 0.5, 0.75, roofs[i], { at: [x0 + (i + 1) * HW, roofY + 0.12, z1 - 0.1], wall: woods[i], ridge: 'z', overhang: 0.1, thick: 0.08 });
   const spind: number[] = [];
   const rail: number[] = [];
   for (let i = 0; i < n; i++) {
@@ -67,11 +82,11 @@ function porches(b: Builder, n: number, roof: number, wood: number, floor: numbe
 }
 
 /** The corner store: a block with its corner cut off on the diagonal for the door. */
-function store(b: Builder, brick: number, trim: number, cornice: number, shopfront: number): void {
+function store(b: Builder, brick: number, trim: number, cornice: number, shopfront: number, H: number): void {
+  const EAVE = H;
   const x0 = X0 + 5 * HW;
   const x1 = x0 + SW;
   const cut = 1.3;
-  const H = EAVE;
   // footprint (x, -z), extruded upward
   const pts: [number, number][] = [
     [x0, -ZB],
@@ -127,6 +142,7 @@ export const rowHouses: BuildingDef = {
     'Every house in the block came from the same drawings: a wooden front porch where the street life went on, two-over-two sash windows, and a pressed-metal cornice ordered from a catalogue to give the plain front a little dignity. ' +
     'At the corner a store sold groceries on credit, with its door on the diagonal to catch both streets. Behind, each house has a narrow back building, a yard with a privy, and a gate to the alley.',
   materials: ['machine-made red brick', 'pressed sheet-metal cornices', 'painted wooden porches', 'tin roofs'],
+  revisions: [{ year: 1948, note: 'The houses are sold to the families who rent them, and each now paints, roofs and refaces its own few metres of the row.' }],
   modelledOn: 'The workers’ rows of South Bethlehem, below the Bethlehem Iron Company’s works, in general terms',
   lookFor: [
     { label: 'Pressed-metal cornice', note: 'A cornice stamped from sheet metal and bought from a catalogue, with brackets and panels like carved stone at a fraction of the cost.', at: [-6.0, EAVE + 0.3, ZF + 0.45] },
@@ -136,7 +152,7 @@ export const rowHouses: BuildingDef = {
     { label: 'Back buildings and alley', note: 'Narrow two-storey kitchens run back from each house; the yards behind open on to an alley for coal deliveries and ashes.', at: [-8.8, EAVE - 0.6, ZB - ELL_D] },
   ],
   build(b) {
-    const brick = b.pick([P.brickRed, tint(P.brickRed, -0.05), P.brickOrange, mix(P.brickRed, P.brickDark, 0.35)]);
+    const brick = b.pick([P.brickRed, mix(P.brickRed, 0xc9a070, 0.45), P.brickOrange, mix(P.brickRed, P.brickDark, 0.35)]);
     const trim = b.pick([P.brownstone, P.limestone, tint(P.limestone, -0.08)]);
     const cornice = b.pick([P.cream, mix(P.zinc, P.cream, 0.3), tint(P.doorGreen, 0.12), P.brownstone]);
     const wood = b.pick([P.white, P.cream, mix(P.cream, P.ochreWash, 0.3)]);
@@ -145,6 +161,21 @@ export const rowHouses: BuildingDef = {
     const doorSet = [P.oak, P.oakDark, P.doorGreen, P.doorRed, P.doorBlack, P.doorBlue];
     const n = 5;
     const L = n * HW;
+    // (the first row is the one the card describes; the others differ from it and from each other in height, porches and brick)
+    const other = b.variant !== 0;
+    const tall = other && b.chance(0.3);
+    const EAVE = PL + G1 + G2 + (tall ? 2.75 : 0);
+    const gabled = other && b.chance(0.4);
+    const owned = b.since(1948);
+    const ROOFS = [P.tinRoof, P.tinRoofRed, 0x4f6b58, 0x6a6862, 0x8a5a44];
+    const WOODS = [P.white, P.cream, 0x51695a, 0x7a3f34, 0x4a5f74, 0xc2a566];
+    const roofs: number[] = [];
+    const woods: number[] = [];
+    for (let i = 0; i < n; i++) {
+      // the landlord paints the row in one or two colors; once the houses belong to those who live in them, each has its own
+      roofs.push(owned || (other && i === 3) ? b.pick(ROOFS) : porchRoof);
+      woods.push(owned || (other && i === 1) ? b.pick(WOODS) : wood);
+    }
 
     // the sidewalk and the alley paving
     patch(b, 25.8, 8 - ZF - PORCH + 0.05, P.paving, [0, (ZF + PORCH + 8) / 2], 0.08);
@@ -170,7 +201,16 @@ export const rowHouses: BuildingDef = {
       doorXs.push(dx);
       b.panel(0.95, 2.35, b.pick(doorSet), { at: [dx, PL, ZF], facing: '+z', depth: 0.06 });
       front.push([x - ds * 0.7, PL + 0.35, 1.0, 2.05]);
-      frontUp.push([x - ds * 0.85, PL + G1 + 0.4, 0.88, 1.7], [x + ds * 0.85, PL + G1 + 0.4, 0.88, 1.7]);
+      for (const up of tall ? [0, 2.75] : [0]) frontUp.push([x - ds * 0.85, PL + G1 + 0.4 + up, 0.88, 1.7], [x + ds * 0.85, PL + G1 + 0.4 + up, 0.88, 1.7]);
+      if (owned && b.chance(0.5)) {
+        // painted brick, or a skin of imitation stone sold from door to door
+        wallRects(b, [[x, PL, HW - 0.02, EAVE - PL - 0.05]], b.pick([0xd9cfb8, 0xb7bdb9, 0xb5a78e, 0xcdb9a0, 0x9d9a90, 0xc98f7a]), [0, 0, ZF], '+z', 0.014);
+      }
+      if (owned && b.chance(0.4)) {
+        // an aluminum awning over the windows upstairs
+        const c = b.pick([0xe7e5dd, 0x4f6f58, 0x8f3f36, 0x3f5670]);
+        b.shed(2.9, 0.8, 0.4, c, { at: [x, PL + G1 + 1.85, ZF + 0.42], high: '-z' });
+      }
       // the back building on the side away from the door, so each pair of them shares a wall
       const es = -ds;
       const ex = x + es * (HW / 2 - ELL_W / 2);
@@ -202,8 +242,8 @@ export const rowHouses: BuildingDef = {
     // the blank party wall at the left end, where the next row of the block abuts
     wallRects(b, [[0, EAVE - 0.4, DEPTH, 0.12]], tint(brick, -0.08), [X0, 0, ZF - DEPTH / 2], '-x', 0.01);
 
-    porches(b, n, porchRoof, wood, mix(P.oakSilver, P.oak, 0.4), doorXs);
-    store(b, tint(brick, 0.02), trim, cornice, shopfront);
+    porches(b, n, roofs, woods, mix(P.oakSilver, P.oak, 0.4), doorXs, gabled);
+    store(b, tint(brick, 0.02), trim, cornice, shopfront, EAVE);
 
     // the yards: board fences, a privy at the end of each, the alley gate; washing on one line
     const zy = ZB - 0.0;

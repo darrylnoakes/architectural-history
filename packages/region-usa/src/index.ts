@@ -3,19 +3,7 @@ import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
 import { site } from './site';
-import home from './lineages/home';
-import row from './lineages/row';
-import mansion from './lineages/mansion';
-import church from './lineages/church';
-import courthouse from './lineages/courthouse';
-import mainstreet from './lineages/mainstreet';
-import office from './lineages/office';
-import works from './lineages/works';
-import crossing from './lineages/crossing';
-import culture from './lineages/culture';
-import tavern from './lineages/tavern';
-import depot from './lineages/depot';
-import farm from './lineages/farm';
+import { lineages } from './lineages';
 
 export { eras, influences, plots };
 
@@ -34,7 +22,7 @@ export const usa: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, row, mansion, church, courthouse, mainstreet, office, works, crossing, culture, tavern, depot, farm],
+  lineages,
   plots,
   site,
 };

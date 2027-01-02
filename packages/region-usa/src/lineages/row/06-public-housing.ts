@@ -1,4 +1,5 @@
 import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { boxes, clothesPost, patch, quad, soup, wallRects, washing, windows, type Rect } from './shared';
 
 const FH = 2.8; // floor to floor
@@ -174,7 +175,7 @@ export const publicHousing: BuildingDef = {
     for (const pz of [2.4, 5.8]) washing(b, [-1.6 + 0.4, 2.0, pz], [1.8 - 0.4, 2.0, pz], 4);
     patch(b, 4.2, 4.2, mix(P.grass, P.grassDry, 0.5), [0.1, 4.1], 0.04);
     // young trees planted along the walk
-    b.tree(4.5, { kind: 'round', at: [-11.6, 0, 2.2], color: P.leaf });
-    b.tree(4.0, { kind: 'round', at: [4.6, 0, 6.4], color: tint(P.leaf, 0.04) });
+    shadeTree(b, 4.5, { kind: 'round', at: [-11.6, 0, 2.2], color: P.leaf });
+    shadeTree(b, 4.0, { kind: 'round', at: [4.6, 0, 6.4], color: tint(P.leaf, 0.04) });
   },
 };

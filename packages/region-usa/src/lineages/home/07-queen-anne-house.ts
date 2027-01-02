@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree, sticks } from '../../thin';
 import { courses, pave, pitched, sash, xFace } from './shared';
 
 /** Body, upper shingles, trim and sash: the three or four colours of a painted lady. */
@@ -13,7 +14,7 @@ const PAINTS = [
 /** A turned porch post: a square foot, a bulbous turned shaft and a square head. */
 function turnedPost(b: Builder, x: number, y: number, z: number, h: number, color: number): void {
   b.box(0.2, 0.5, 0.2, color, { at: [x, y, z] });
-  b.lathe([[0.06, 0], [0.11, 0.25], [0.06, 0.55], [0.06, h - 1.5], [0.1, h - 1.2], [0.06, h - 0.9]], color, { at: [x, y + 0.5, z], segs: 6 });
+  b.lathe([[0.06, 0], [0.11, 0.3], [0.06, 0.7], [0.07, h - 0.9]], color, { at: [x, y + 0.5, z], segs: 4 });
   b.box(0.2, 0.4, 0.2, color, { at: [x, y + h - 0.4, z] });
 }
 
@@ -156,8 +157,10 @@ export const queenAnneHouse: BuildingDef = {
     // beams, spindle friezes and the porch roofs
     b.box(fw, 0.24, 0.2, trim, { at: [fcx, roofY - 0.24, zf + pd - 0.15] });
     b.box(0.2, 0.24, sz0 - sz1 + pd, trim, { at: [fx0 + m * 0.15, roofY - 0.24, (sz0 + sz1 + pd) / 2] });
-    for (let i = 0; i < Math.floor(fw / 0.24); i++) b.box(0.04, 0.32, 0.04, trim, { at: [fx0 + m * (0.3 + i * 0.24), roofY - 0.62, zf + pd - 0.15], jitter: false });
-    for (let i = 0; i < Math.floor((sz0 - sz1) / 0.24); i++) b.box(0.04, 0.32, 0.04, trim, { at: [fx0 + m * 0.15, roofY - 0.62, zf + pd - 0.4 - i * 0.24], jitter: false });
+    const spindles: [number, number, number, number][] = [];
+    for (let i = 0; i < Math.floor(fw / 0.33); i++) spindles.push([fx0 + m * (0.3 + i * 0.33), roofY - 0.62, zf + pd - 0.15, 0.32]);
+    for (let i = 0; i < Math.floor((sz0 - sz1) / 0.33); i++) spindles.push([fx0 + m * 0.15, roofY - 0.62, zf + pd - 0.4 - i * 0.33, 0.32]);
+    sticks(b, spindles, 0.05, trim);
     b.box(fw, 0.05, 0.08, trim, { at: [fcx, roofY - 0.66, zf + pd - 0.15] });
     b.box(0.08, 0.05, sz0 - sz1 + pd, trim, { at: [fx0 + m * 0.15, roofY - 0.66, (sz0 + sz1 + pd) / 2] });
     b.shed(fw + 0.3, pd + 0.4, 0.55, slate, { at: [fcx, roofY, zf + pd / 2 + 0.1], high: '-z' });
@@ -168,8 +171,8 @@ export const queenAnneHouse: BuildingDef = {
       b.group({ at: [(x0 + x1) / 2, fl, (z0 + z1) / 2], rotY: Math.atan2(x1 - x0, z1 - z0) }, () => {
         b.box(0.1, 0.08, len, trim, { at: [0, 0.85, 0] });
         b.box(0.08, 0.06, len, trim, { at: [0, 0.12, 0] });
-        const k = Math.floor(len / 0.3);
-        for (let i = 1; i < k; i++) b.box(0.05, 0.72, 0.05, trim, { at: [0, 0.14, -len / 2 + (i * len) / k], jitter: false });
+        const k = Math.floor(len / 0.4);
+        sticks(b, Array.from({ length: k - 1 }, (_, i): [number, number, number, number] => [0, 0.14, -len / 2 + ((i + 1) * len) / k, 0.72]), 0.06, trim);
       });
     };
     rail(fposts[0], zf + pd - 0.15, fposts[1], zf + pd - 0.15);
@@ -230,8 +233,8 @@ export const queenAnneHouse: BuildingDef = {
 
     // the lot: a low iron fence, a tree, a carriage step
     b.box(15.4, 0.25, 0.2, P.brownstone, { at: [0, 0, 9.6] });
-    b.tree(b.range(6.4, 7.0), { at: [m * 5.6, 0, -7.6], kind: 'round' });
-    b.tree(b.range(1.2, 1.6), { at: [m * 6.2, 0, 7.4], kind: 'bush', color: P.hedge });
-    b.tree(b.range(1.0, 1.4), { at: [m * 4.0, 0, 7.6], kind: 'bush', color: tint(P.hedge, 0.05) });
+    shadeTree(b, b.range(6.4, 7.0), { at: [m * 5.6, 0, -7.6], kind: 'round' });
+    shadeTree(b, b.range(1.2, 1.6), { at: [m * 6.2, 0, 7.4], kind: 'bush', color: P.hedge });
+    shadeTree(b, b.range(1.0, 1.4), { at: [m * 4.0, 0, 7.6], kind: 'bush', color: tint(P.hedge, 0.05) });
   },
 };

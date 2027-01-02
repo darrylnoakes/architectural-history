@@ -1,4 +1,5 @@
 import { P, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { HX, PLAT, TRACKS, americanLoco, baggageCart, lowPlatform, tracks, wallRects, woodCoach } from './shared';
 
 const X0 = -11; // the depot runs from here...
@@ -140,7 +141,7 @@ export const railroadDepot: BuildingDef = {
     for (const x of [X0 + 1.6, X0 + 4.4]) b.box(0.12, 1.05, 0.12, P.oakDark, { at: [x, 0, 6.6] });
     b.box(2.0, 0.45, 0.5, P.oak, { at: [X0 + 1.5, FL, ZB - 0.6] });
     baggageCart(b, [X0 + 8.0, FL, -5.4], 0.15);
-    for (const x of [-15.5, 16.5]) b.tree(6.5, { kind: 'round', at: [x, 0, 8.5], color: mix(P.leaf, P.leafDark, 0.3) });
+    for (const x of [-15.5, 16.5]) shadeTree(b, 6.5, { kind: 'round', at: [x, 0, 8.5], color: mix(P.leaf, P.leafDark, 0.3) });
 
     // ------------------------------------------------ the train at the platform: a 4-4-0, a coach and a baggage car
     const back = americanLoco(b, [-18.4, 0, TRACKS[0]]);

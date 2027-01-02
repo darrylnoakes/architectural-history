@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { P, tint, facingAngle, type Builder, type Facing, type Vec3 } from '@ah/kit';
+import { faces, sticks } from '../../thin';
 
 /*
  * Helpers for the family home. The plot is 16 × 20 (x from -8 to 8, z from -10 to 10), front (+Z) on
@@ -58,25 +59,27 @@ export function sash(b: Builder, w: number, h: number, at: Vec3, facing: Facing,
   const border = o.border ?? 0.09;
   const [up, lo] = panes.split('/').map((s) => parseInt(s, 10));
   onWall(b, at, facing, () => {
-    b.panel(w, h, frame, { depth: 0.05 });
+    faces(b, [[0, 0, w, h]], 0.035, frame);
     const iw = w - border * 2;
     const ih = h - border * 2;
-    b.panel(iw, ih, o.glass ?? P.windowDark, { at: [0, border, 0], depth: 0.07, mat: o.mat });
+    faces(b, [[0, border, iw, ih]], 0.055, o.glass ?? P.windowDark, o.mat);
     const half = ih / 2;
     const t = Math.min(0.045, iw * 0.06);
-    // meeting rail
-    b.panel(iw, 0.06, frame, { at: [0, border + half - 0.03, 0], depth: 0.09 });
+    // the meeting rail and the glazing bars
+    const wood: [number, number, number, number][] = [[0, border + half - 0.03, iw, 0.06]];
     const bars = (n: number, y0: number) => {
       const [c, r] = grid(n);
-      for (let i = 1; i < c; i++) b.panel(t, half, frame, { at: [-iw / 2 + (iw * i) / c, y0, 0], depth: 0.09 });
-      for (let j = 1; j < r; j++) b.panel(iw, t, frame, { at: [0, y0 + (half * j) / r - t / 2, 0], depth: 0.09 });
+      for (let i = 1; i < c; i++) wood.push([-iw / 2 + (iw * i) / c, y0, t, half]);
+      for (let j = 1; j < r; j++) wood.push([0, y0 + (half * j) / r - t / 2, iw, t]);
     };
     bars(up, border + half);
     bars(lo, border);
+    faces(b, wood, 0.075, frame);
     if (o.sill !== undefined) b.box(w + 0.16, 0.08, 0.16, o.sill, { at: [0, -0.07, 0.06], jitter: false });
     if (o.lintel !== undefined) b.panel(w + 0.24, 0.26, o.lintel, { at: [0, h, 0], depth: 0.07 });
     if (o.hood !== undefined) {
-      b.panel(w + 0.3, 0.3, o.hood, { at: [0, h + 0.02, 0], depth: 0.16, shape: 'segmental' });
+      const k = w / 2 + 0.15;
+      b.extrude([[-k, 0], [k, 0], [k * 0.72, 0.2], [0, 0.3], [-k * 0.72, 0.2]], 0.16, o.hood, { at: [0, h + 0.02, 0.08] });
       b.box(w + 0.36, 0.06, 0.2, o.hood, { at: [0, h + 0.02, 0.1], jitter: false });
     }
     if (o.shutters) {
@@ -86,12 +89,8 @@ export function sash(b: Builder, w: number, h: number, at: Vec3, facing: Facing,
       for (const s of [-1, 1]) {
         const cx = s * (w / 2 + lw / 2 + 0.04);
         b.panel(lw, h, sc, { at: [cx, 0, 0.01], depth: 0.05 });
-        if (o.shutters === 'louvre') {
-          for (const f of [0.25, 0.5, 0.75]) b.panel(lw - 0.08, 0.04, line, { at: [cx, h * f, 0.01], depth: 0.075 });
-        } else {
-          b.panel(lw - 0.14, h * 0.4, line, { at: [cx, h * 0.07, 0.01], depth: 0.065 });
-          b.panel(lw - 0.14, h * 0.4, line, { at: [cx, h * 0.53, 0.01], depth: 0.065 });
-        }
+        const marks: [number, number, number, number][] = o.shutters === 'louvre' ? [0.25, 0.5, 0.75].map((f) => [cx, h * f, lw - 0.08, 0.04]) : [0.07, 0.53].map((f) => [cx, h * f, lw - 0.14, h * 0.4]);
+        faces(b, marks, 0.085, line);
       }
     }
   });
@@ -154,7 +153,7 @@ export function pitched(
 export function courses(b: Builder, w: number, h: number, at: Vec3, facing: Facing, color: number, spacing = 0.32, thick = 0.035): void {
   const n = Math.floor(h / spacing);
   onWall(b, at, facing, () => {
-    for (let i = 1; i <= n; i++) b.panel(w, thick, color, { at: [0, i * spacing - thick, 0], depth: 0.03 });
+    faces(b, Array.from({ length: Math.max(0, n) }, (_, i): [number, number, number, number] => [0, (i + 1) * spacing - thick, w, thick]), 0.03, color);
   });
 }
 
@@ -162,7 +161,7 @@ export function courses(b: Builder, w: number, h: number, at: Vec3, facing: Faci
 export function battens(b: Builder, w: number, h: number, at: Vec3, facing: Facing, color: number, spacing = 0.45): void {
   const n = Math.max(1, Math.floor(w / spacing));
   onWall(b, at, facing, () => {
-    for (let i = 1; i < n; i++) b.panel(0.05, h, color, { at: [-w / 2 + (w * i) / n, 0, 0], depth: 0.04 });
+    faces(b, Array.from({ length: n - 1 }, (_, i): [number, number, number, number] => [-w / 2 + (w * (i + 1)) / n, 0, 0.05, h]), 0.04, color);
   });
 }
 
@@ -176,7 +175,7 @@ export function picket(b: Builder, x0: number, z0: number, x1: number, z1: numbe
   const len = Math.hypot(x1 - x0, z1 - z0);
   const n = Math.max(2, Math.round(len / gap));
   b.group({ at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], rotY: Math.atan2(x1 - x0, z1 - z0) }, () => {
-    for (let i = 0; i <= n; i++) b.box(0.06, h, 0.07, color, { at: [0, 0, -len / 2 + (i * len) / n], jitter: false });
+    sticks(b, Array.from({ length: n + 1 }, (_, i): [number, number, number, number] => [0, 0, -len / 2 + (i * len) / n, h]), 0.07, color);
     b.box(0.05, 0.07, len, color, { at: [0.05, h * 0.3, 0], jitter: false });
     b.box(0.05, 0.07, len, color, { at: [0.05, h * 0.72, 0], jitter: false });
   });

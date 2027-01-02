@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { Flat, flagpole, pave, rectCollider, steps, type V3 } from './helpers';
 
 /** The plaza: a paved deck a little above the street, over the whole plot. */
@@ -149,7 +150,7 @@ export const civicCenter: BuildingDef = {
       [19, 16.5],
     ] as [number, number][]) {
       b.box(2.4, 0.7, 2.4, concD, { at: [x, PLAZA, z] });
-      b.tree(5.5, { kind: 'round', at: [x, PLAZA + 0.7, z] });
+      shadeTree(b, 5.5, { kind: 'round', at: [x, PLAZA + 0.7, z] });
       b.collider(2.4, 2.4, { at: [x, 0, z] });
     }
     // benches

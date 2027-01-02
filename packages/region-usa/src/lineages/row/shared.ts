@@ -58,7 +58,7 @@ export function wallRects(b: Builder, rects: Rect[], color: number, at: Vec3, fa
 /** [u, y, w, h, out]: a block on a wall (sill, lintel, bracket, cornice), `out` deep. */
 export type WallBox = [number, number, number, number, number];
 
-/** Small blocks on a wall, one mesh, five faces each (none against the wall). */
+/** Small blocks on a wall, one mesh, at most five faces each: thin ones go without the faces nobody can tell are missing. */
 export function wallBoxes(b: Builder, list: WallBox[], color: number, at: Vec3, facing: Facing): void {
   const F = wallFrame(at, facing);
   const out: number[] = [];
@@ -68,7 +68,8 @@ export function wallBoxes(b: Builder, list: WallBox[], color: number, at: Vec3, 
     const y1 = y + h;
     quad(out, F(u0, y, n), F(u1, y, n), F(u1, y1, n), F(u0, y1, n)); // face
     quad(out, F(u0, y1, 0), F(u0, y1, n), F(u1, y1, n), F(u1, y1, 0)); // top
-    quad(out, F(u0, y, 0), F(u1, y, 0), F(u1, y, n), F(u0, y, n)); // underside
+    if (n > 0.13) quad(out, F(u0, y, 0), F(u1, y, 0), F(u1, y, n), F(u0, y, n)); // underside
+    if (n < 0.07) continue;
     quad(out, F(u0, y, 0), F(u0, y, n), F(u0, y1, n), F(u0, y1, 0)); // left end
     quad(out, F(u1, y, 0), F(u1, y1, 0), F(u1, y1, n), F(u1, y, n)); // right end
   }

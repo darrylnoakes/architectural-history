@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { WATER, germanRoof, lin, millRace, railFence, rise, waterwheel } from './shared';
 
 /** A wall of hewn logs with pale chinking between them, w long and h high, centred on `at`, along X or Z. */
@@ -116,8 +117,8 @@ export const gristMill: BuildingDef = {
     });
     railFence(b, -19.5, -4, 12.4);
     railFence(b, 2, 19.5, 12.4);
-    b.tree(10, { at: [16.5, 0, -6.0], kind: 'round' });
-    b.tree(8, { at: [-17.0, 0, 6.0], kind: 'round' });
+    shadeTree(b, 10, { at: [16.5, 0, -6.0], kind: 'round' });
+    shadeTree(b, 8, { at: [-17.0, 0, 6.0], kind: 'round' });
 
     b.collider(W, D, { at: [mx, 0, mz] });
     b.collider(SW, SD, { at: [sx, 0, sz] });

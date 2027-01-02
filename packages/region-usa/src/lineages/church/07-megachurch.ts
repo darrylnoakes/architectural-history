@@ -1,4 +1,5 @@
 import { P, tint, mix, car, lamp, type BuildingDef, type Builder } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { latinCross, prism } from './shared';
 
 // The auditorium is a fan opening toward the lobby (+Z) from a stage at the back (-Z).
@@ -153,8 +154,8 @@ export const megachurch: BuildingDef = {
       stripes(b, s > 0 ? 4.6 : -21.6, s > 0 ? 21.6 : -4.6, IZ + 2.95, 4.9, 2.7);
       b.box(17.4, 0.18, 1.0, P.concrete, { at: [s * 13.1, 0, IZ], jitter: false });
       b.box(17.0, 0.22, 0.7, P.grass, { at: [s * 13.1, 0, IZ], jitter: false });
-      b.tree(6.5, { at: [s * 5.6, 0.2, IZ], kind: 'round' });
-      b.tree(5.5, { at: [s * 19.8, 0.2, IZ], kind: 'round' });
+      shadeTree(b, 6.5, { at: [s * 5.6, 0.2, IZ], kind: 'round' });
+      shadeTree(b, 5.5, { at: [s * 19.8, 0.2, IZ], kind: 'round' });
       lamp(b, 'modern', [s * 13.1, 0.2, IZ], s > 0 ? Math.PI / 2 : -Math.PI / 2);
     }
     // a stop line and arrows on the drive

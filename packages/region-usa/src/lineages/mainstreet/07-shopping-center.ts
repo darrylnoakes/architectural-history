@@ -1,4 +1,5 @@
 import { P, car, lamp, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { cart, finCar, letters, stalls } from './shared';
 
 // The site is 46 × 36 m: the building along the back, its parking lot in front (+Z) toward the highway.
@@ -38,7 +39,7 @@ export const shoppingCenter: BuildingDef = {
     stalls(b, 15, 2.7, 5.2, [-1.5, 0.06, 12.4]);
     b.box(46, 0.2, 1.4, P.grass, { at: [0, 0, 17.3], jitter: false });
     b.box(46, 0.24, 0.15, P.concrete, { at: [0, 0, 16.55], jitter: false });
-    for (const x of [-21, -16, -10, 4, 10, 15]) b.tree(1.0, { at: [x, 0.2, 17.1], kind: 'bush' });
+    for (const x of [-21, -16, -10, 4, 10, 15]) shadeTree(b, 1.0, { at: [x, 0.2, 17.1], kind: 'bush' });
 
     // ---- the supermarket: a brick box, a glass front, a fascia tilted forward with the name
     const SW = XS - X0;

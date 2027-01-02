@@ -1,4 +1,5 @@
 import { P, car, mix, tint, type Builder, type BuildingDef, type Facing } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { wallRects } from './shared';
 
 const BX0 = 1; // the building runs from here...
@@ -74,8 +75,8 @@ export const gasStation: BuildingDef = {
     b.box(30, 0.06, 21, P.concrete, { at: [3, 0, 1.5], jitter: false });
     for (const x of [-6, 4, 13]) b.box(0.06, 0.005, 21, tint(P.concrete, -0.08), { at: [x, 0.06, 1.5], jitter: false });
     b.box(30, 0.12, 0.3, P.concreteWhite, { at: [3, 0, 11.75], jitter: false }); // the kerb, with gaps for the drives
-    b.tree(6.5, { kind: 'round', at: [-17, 0, -9] });
-    b.tree(5.0, { kind: 'round', at: [17.5, 0, -10.5] });
+    shadeTree(b, 6.5, { kind: 'round', at: [-17, 0, -9] });
+    shadeTree(b, 5.0, { kind: 'round', at: [17.5, 0, -10.5] });
 
     b.group({ at: [DX, 0, 0] }, () => {
       // ------------------------------------------------ the white box

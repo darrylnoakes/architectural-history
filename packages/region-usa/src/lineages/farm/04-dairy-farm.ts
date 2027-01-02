@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { battens, cow, gambrel, milkCan, patch, pitched, quad, soup, wallRects } from './shared';
 
 /*
@@ -288,7 +289,7 @@ export const dairyFarm: BuildingDef = {
     b.collider(2.1, 1.4, { at: [sx, 0, sz] });
 
     // a shade tree in the corner by the lane
-    b.tree(8, { at: [-14.4, 0, 12.0], kind: 'round' });
+    shadeTree(b, 8, { at: [-14.4, 0, 12.0], kind: 'round' });
     b.collider(0.8, 0.8, { at: [-14.4, 0, 12.0] });
   },
 };

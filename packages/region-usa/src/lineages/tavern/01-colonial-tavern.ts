@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { fence, gambrel, ground, horse, sash, wheel } from './shared';
 
 const XO = 10; // half the length of the inn (66 ft is about 20 m)
@@ -188,7 +189,7 @@ export const colonialTavern: BuildingDef = {
     fence(b, [4.8, -11.6], [11.6, -11.6], 1.3, P.oak, 2);
     fence(b, [11.6, -11.6], [11.6, -5.0], 1.3, P.oak, 2);
     fence(b, [-11.6, -6.0], [-11.6, ZB], 1.3, P.oak, 2);
-    b.tree(7.5, { at: [9.4, 0, -9.4], kind: 'round' });
+    shadeTree(b, 7.5, { at: [9.4, 0, -9.4], kind: 'round' });
 
     // ---------------- colliders: the inn, the stable; the yard stays open
     b.collider(2 * XO + 0.4, fd + 0.4, { at: [0, 0, fz] });

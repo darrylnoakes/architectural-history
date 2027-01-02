@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { P, car, mix, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { arrow, ground, neon, pillow, prism, roundedRect, star } from './shared';
 
 const L = 15.0; // the diner car, long side to the road
@@ -163,7 +164,7 @@ export const diner: BuildingDef = {
     });
 
     // ---------------- behind: rough grass, a board fence and a couple of trees
-    for (const x of [-9.0, -5.8, 8.8]) b.tree(b.range(5.5, 7), { at: [x, 0, b.range(-9.4, -8.8)], kind: 'round' });
+    for (const x of [-9.0, -5.8, 8.8]) shadeTree(b, b.range(5.5, 7), { at: [x, 0, b.range(-9.4, -8.8)], kind: 'round' });
     for (const x of spread(16, -11.8, 11.8)) b.box(1.45, 1.6, 0.06, tint(P.oak, b.range(-0.05, 0.03)), { at: [x, 0, -11.8] });
 
     // ---------------- three cars of the day pulled up nose-in

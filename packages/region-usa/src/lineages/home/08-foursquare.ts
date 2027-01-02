@@ -1,4 +1,5 @@
 import { P, mix, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { alleyGarage, courses, garageSide, modelT, pave, sash, shrub, xFace } from './shared';
 
 export const foursquare: BuildingDef = {
@@ -122,7 +123,7 @@ export const foursquare: BuildingDef = {
 
     // planting, the garage on the alley, and the car
     for (const x of [-3.6, -2.6, 3.4]) shrub(b, [x * m, 0, zf + pd + 0.6], 0.45);
-    b.tree(b.range(6.4, 7.0), { at: [-gs * 5.4, 0, -6.6], kind: 'round' });
+    shadeTree(b, b.range(6.4, 7.0), { at: [-gs * 5.4, 0, -6.6], kind: 'round' });
     pave(b, 1.0, 1.8, P.concrete, [gs * 4.9, 0, -4.1]);
     alleyGarage(b, tint(wall, -0.04), roof, tint(trim, -0.05));
     modelT(b, [gs * 1.9, 0, -7.6], Math.PI);

@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { pave, pitched, sash } from './shared';
 
 export const federalRowHouse: BuildingDef = {
@@ -121,7 +122,7 @@ export const federalRowHouse: BuildingDef = {
       b.box(1.1, 2.1, 1.1, tint(P.oakSilver, -0.05), { at: [cx - 1.6, 0, -9.0] });
       b.shed(1.3, 1.3, 0.3, shingle, { at: [cx - 1.6, 2.1, -9.0], high: '-z' });
       b.panel(0.6, 1.8, tint(P.oakSilver, -0.18), { at: [cx - 1.6, 0, -8.45], facing: '+z' });
-      b.tree(b.range(1.0, 1.5), { at: [cx - 0.4, 0, -7.4], kind: 'bush', color: P.hedge });
+      shadeTree(b, b.range(1.0, 1.5), { at: [cx - 0.4, 0, -7.4], kind: 'bush', color: P.hedge });
     }
     // the back fence along the alley
     b.box(W, 1.8, 0.08, tint(P.oakSilver, -0.1), { at: [0, 0, -9.65] });

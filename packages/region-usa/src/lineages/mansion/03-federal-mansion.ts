@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { shadeTree } from '../../thin';
 import { balustrade, cornice, doorcase, fence, onFace, sash, type Face } from './shared';
 
 export const federalMansion: BuildingDef = {
@@ -148,8 +149,8 @@ export const federalMansion: BuildingDef = {
     b.cyl(1.9, 0.08, P.grass, { at: [0, 0, zb - R - 4.6], segs: 12 });
     b.cyl(0.8, 0.5, P.marble, { at: [0, 0, zb - R - 4.6], segs: 10 });
     b.cyl(0.65, 0.02, P.water, { at: [0, 0.5, zb - R - 4.6], segs: 10, mat: 'glass' });
-    b.tree(9, { at: [-8.5, 0, -6.5], kind: 'round', color: P.leafDark });
-    b.tree(8, { at: [8.6, 0, -8.5], kind: 'round' });
-    b.tree(6, { at: [-9.2, 0, 8.4], kind: 'round', color: P.leaf });
+    shadeTree(b, 9, { at: [-8.5, 0, -6.5], kind: 'round', color: P.leafDark });
+    shadeTree(b, 8, { at: [8.6, 0, -8.5], kind: 'round' });
+    shadeTree(b, 6, { at: [-9.2, 0, 8.4], kind: 'round', color: P.leaf });
   },
 };
