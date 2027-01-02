@@ -1,5 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { dormer, mansard, onWall, yardBounds } from './shared';
+import { bars, dormer, mansard, onWall, yardBounds } from './shared';
 
 /** A wrought or cast iron railing along X: rails and bars, `at` the bottom centre. */
 function railing(b: Builder, len: number, h: number, at: [number, number, number], step: number, col: number): void {
@@ -7,7 +7,7 @@ function railing(b: Builder, len: number, h: number, at: [number, number, number
   b.box(len, 0.06, 0.06, col, { at: [x, y + h - 0.06, z], jitter: false });
   b.box(len, 0.05, 0.05, col, { at: [x, y + 0.08, z], jitter: false });
   const n = Math.max(2, Math.round(len / step));
-  for (let i = 0; i <= n; i++) b.box(0.025, h - 0.1, 0.025, col, { at: [x - len / 2 + (i * len) / n, y + 0.05, z], jitter: false });
+  bars(b, Array.from({ length: n + 1 }, (_, i) => x - len / 2 + (i * len) / n), 0.028, y + 0.05, y + h - 0.05, z, col);
 }
 
 export const immeubleBourgeois: BuildingDef = {

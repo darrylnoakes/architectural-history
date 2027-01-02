@@ -3,6 +3,7 @@ import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
 import { site } from './site';
+import { leanLineage } from './lineages/lean';
 import maison from './lineages/maison';
 import faubourg from './lineages/faubourg';
 import hotel from './lineages/hotel';
@@ -36,7 +37,7 @@ export const france: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [maison, faubourg, hotel, cathedrale, abbaye, pouvoir, chateau, halles, atelier, usine, pont, spectacles, auberge, remparts, gare],
+  lineages: [maison, faubourg, hotel, cathedrale, abbaye, pouvoir, chateau, halles, atelier, usine, pont, spectacles, auberge, remparts, gare].map(leanLineage),
   plots,
   site,
 };

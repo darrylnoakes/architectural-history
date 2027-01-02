@@ -87,30 +87,55 @@ south-west; the abbey is outside the east gate, the castle on its hill beyond th
 château at the end of an avenue to the north, and the faubourg, the station and the quarters of the
 last two centuries across the river. Every stage of every lineage stands somewhere.
 
-Nothing stands without a way to it. Before the Roman streets the forge on the river bank and the
-sanctuary each have a track off the Grande Rue (the sanctuary's becomes the cathedral's parvis). A
-close runs along the north flank of the cathedral from the corner of the parvis; the bishop's palace
-of 1180 has its gate on it, and from 1760 the rue Royale, which leaves the road to Reims between
-the last house and the foot of the rampart and passes the intendance and the prefecture, comes out
-at its east end. The lane to the market place keeps to the foot of the late Roman wall, clear of its
-towers, until that wall comes down in 1200, and is then straightened onto its line. Through each of
-the three outer gates the road is the full width of the country road while the gate is the Gaulish
-one or the Roman arch; from the wall of 1200 on it narrows a few paces short of the gate to a lane
-as wide as the gate's passage and the bridge over its ditch. In the same way, while the late Roman
-wall stands (290 to 1200), the Grande Rue at its north and south gates, the road to Reims at its
-east gate and the rue de l'Ouest at its west gate each narrow to a lane through the one arch, 3.8 m
-wide, and widen again beyond the gate's towers; before that wall and after it the three streets are
-whole. The library of 1927 stands back from
-the boulevard behind a paved forecourt.
+The plan itself is in `packages/region-france/src/town/`: `ground.ts` and `plan.ts` (the land, the
+river, the island of the mill, the brook), `roads.ts` (every street with its years), `circuit.ts`
+(the town walls), `railway.ts`, `canal.ts`, `motorways.ts`, `fabric.ts` and `houses.ts` (the common
+houses between the plots, generation after generation, and the yard walls that close the gaps),
+`places.ts`, `commons.ts`, `green.ts`, `meadows.ts` and `country.ts` (gardens, working ground, hay
+meadows, trees), `life.ts` (traffic, people, markets, mills and boats) and `furniture.ts` (paving,
+lamps, stones, letter boxes). Everything asks `taken.ts` for room, so a
+street can be moved and what stands along it follows; a plot that finds none is listed in `homeless`.
 
-The railway of 1849 runs east and west along the valley, south of the river and never across it:
-below the zone industrielle the river swings south towards the line and then runs on east beside
-it. Three roads cross the line on the level (`CROSSINGS` in `site.ts`): the road to Paris, the rue
-du Faubourg, and a field lane east of the mills, the chemin des Prés, which the avenue of the ZUP
-follows from 1962. Each has a floor between the rails, and gates and a keeper's cabin until the
-1960s, then automatic half barriers and lights; the trains that stop at the TGV station of 2007 run
-on this old line at its speed, so the crossings stay. The grain silo's siding leaves the line by a
-turnout.
+The river comes in from the north-west in two bends, splits round an island below the castle hill
+(weir, mill and tanners' drying lofts; the corn mill of 1096 to 1866, then the iron-framed
+mill of 1872) and runs on south-east past the wharves and an islet below the town. A brook crosses
+the road from the west under a small stone bridge.
+
+Nothing stands without a way to it. Before the Roman streets the forge on the river bank and the
+sanctuary each have a track off the Grande Rue (the sanctuary's becomes the cathedral's parvis). The
+Gallo-Roman town has seven side streets, a loose grid, lost when it shrinks into its wall about 280.
+While the late Roman wall stands (290 to 1200) the four streets narrow to a lane through its gates.
+The quarters between that wall and the one of 1200 grow round curving lanes, one of them on the line
+of the old wall; the rue Royale of 1760 passes the intendance and the prefecture. At the outer gates
+the road narrows to a lane as wide as the passage.
+
+Streets are earth until they are paved: the crossing, the Grand'Place and the market from 1200, the
+four main streets out to the gates from 1262, the other streets of the town from 1444. The royal roads
+get their causeway of setts, and a row of elms on each side, between 1746 and 1769, and lose the trees to the motor car
+between 1966 and 1978; the road to Paris of 1849 is planted with planes. The main roads are tarred
+from 1930, the lanes after 1945. The Grande Rue by the Grand'Place and the lane to the market are
+closed to cars from 1976. A length of the late Roman wall with one tower stays standing behind the
+houses north-west of the cathedral after 1200.
+
+The working ground (`commons.ts`): tenter frames and bleaching greens on the left bank and the
+island until machines and chlorine end them (1796 to 1860), tan-pits by the arm until 1888, a timber
+landing and later a timber yard, market gardens, a coal wharf, and the gasworks of 1840 beyond the
+mills, which feeds the gas lamps from 1845. The lamps are oil lanterns on ropes from 1780, gas from 1845,
+electric in the rebuilt centre from 1925 and everywhere by 1958. The port below the old bridge has a stone
+quay from 1764, longer from 1845; outside the town the banks are turf and reeds.
+
+The land by the river and the brook is meadow in every age, never plough: hay in cocks until 1958, in round
+bales from 1976, ditches with pollard willows. The castle hill is pasture, with single trees from 1640 and
+a wood on its far slopes from 1812. The war cemetery of 1920 has dark wooden crosses until 1932 and
+white ones after. In June 1940 the bridges and the houses by them are wrecked, and in 1944 the houses
+by the station; they are built up again in the 1950s. The estate of 1962 has its parking courts, plane trees,
+playground, a small centre commercial and paths worn across the grass.
+
+The canal beside the river is of 1841. Its lock is of the Becquey gauge, for boats of 30.4 by 5.2 m,
+until about 1890, when it is lengthened for the péniche of 38.5 m under the law of 1879
+(Freycinet); boats are towed by horses until about 1930. The railway of 1849 comes along the valley
+south of the river, crosses three streets on the level (gates and a keeper's cabin until the 1960s,
+then half barriers and lights) and leaves over the river on a viaduct of five arches.
 
 After 1840 the town grows out of its walls to about 200 plots, on new ground in the order such
 towns did (each plot has its `since`):
@@ -140,8 +165,10 @@ towns did (each plot has its `since`):
   abbey (late 1950s); the ZUP beyond the tracks, slabs and towers along two allées (1962 to 1974);
   courées cleared for blocks of flats or a car park; the lotissements of pavillons north of the
   town and out past the castle hill; a lorry drivers' stop on the road to Flanders; and in 1978 the
-  rocade, a four-lane by-pass in an arc round the north between the road from the west and the
-  road to Reims, so that it crosses neither the river nor the railway. The textile trade declines
+  rocade, a four-lane by-pass (a choice: towns of this size have one where the autoroute itself passes some kilometres off), in an arc from the road to Paris round the west and the north to the
+  road to Reims. It goes over the railway, the canal, the river and the road from the west, and over
+  the road to Flanders at a diamond junction; its two ends are crossings with lights, and from 1986
+  roundabouts. Its signs turn from blue to green in 1983. The textile trade declines
   from the 1950s: the weaving mill at the end of the rue des Tisserands closes but stands to this
   day; the one on the road to Paris stands empty.
 - **The last fifty years.** A zone d'activités beyond the faubourg (1976 to 1988): the rue des
@@ -161,9 +188,9 @@ towns did (each plot has its `since`):
   hall, the works, the covered market, the station and a third of the houses. The weaving mill on
   the rue des Filatures is struck too and comes back as the rebuilt mill, the only plot that takes
   that stage; it is cleared (`until`) for the ZUP. The bridges are
-  `struck` in 1940.
-- The wall is drawn by the site between the three gate plots (`town-walls.ts`), from the pieces in
-  `lineages/remparts/curtain.ts`. There is none before about 120 BC or between about 20 BC and 290. The late Roman wall of 290 to 1200 is not on this line: it is a much smaller circuit round the forum and the cathedral (`castrumProps` in `town-walls.ts`), with four plain gates, the west one on a plot of its own (`porte-du-castrum`); the triumphal arches stand on the outer gate plots, outside it, and fall into ruin. The count's hall and the first cathedrals draw the stretches of it they stand against.
+  `struck` in 1940, and the old one also in 1914, with a timber deck over the gap until it is built up again in 1920.
+- The wall is drawn by the site between the three gate plots (`town/circuit.ts`), from the pieces in
+  `lineages/remparts/curtain.ts`. There is none before about 120 BC or between about 20 BC and 290. The late Roman wall of 290 to 1200 is not on this line: it is a much smaller circuit round the forum and the cathedral (`castrumProps` in `town/circuit.ts`), with four plain gates, the west one on a plot of its own (`porte-du-castrum`); the triumphal arches stand on the outer gate plots, outside it, and fall into ruin. The count's hall and the first cathedrals draw the stretches of it they stand against.
   After 1885 the west and north-west sides go for boulevards; the stretch behind the cathedral stays.
 - Stages marked **(stands alone)** stand on plots of their own.
 
