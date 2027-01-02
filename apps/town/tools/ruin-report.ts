@@ -3,7 +3,8 @@
 //     one line per building: its triangles, how many are carried off (loose), how many go as floors and
 //     flat roofs (slab), how many stand whole (lasting), and a sum over every corner and colour that does
 //     not depend on the order the pieces were made in. Marking a helper loose or lasting must leave the
-//     triangle count and the sum of every building as they were: compare two runs with diff.
+//     triangle count and the sum of every building as they were: compare two runs with diff. The last
+//     figure is how tall the ruin takes the building to have stood, against a house of two storeys.
 //   cd apps/town && npx tsx tools/ruin-report.ts <region> <lineage> <building>
 //     the pieces of one building, largest first, with the fate of each
 //   cd apps/town && npx tsx tools/ruin-report.ts <region> [lineage] --tall
@@ -81,9 +82,13 @@ function pieces(b: Built) {
       const box = new THREE.Box3();
       const v = new THREE.Vector3();
       for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
-      const z = ruin[p.start * 4 + 2], base = ruin[p.start * 4 + 3];
+      // the fourth number holds the ground under the corner (2 cm steps from 30 m down) above three bits of the building's height
+      const z = ruin[p.start * 4 + 2];
+      let base = Infinity, baseTop = -Infinity;
+      for (let i = p.start; i < p.start + p.count; i++) { const g = (Math.floor((ruin[i * 4 + 3] + 32768) / 8) - 1500) * 2; if (g < base) base = g; if (g > baseTop) baseTop = g; }
       const fate = z === GONE ? 'gone' : z === SLAB ? 'slab, gone' : z === WHOLE ? 'whole' : z === MASS ? 'mass, not cut' : z > 0 ? `small, foot ${(z / 100).toFixed(2)}` : `fabric, foot ${(Math.max(0, -z - 1) / 100).toFixed(2)}`;
-      const on = base ? `, on ${(base / 100).toFixed(2)}` : '';
+      const cut = z !== GONE && z !== SLAB && z !== WHOLE && z !== MASS;
+      const on = (base || baseTop ? `, on ${(base / 100).toFixed(2)}${baseTop > base ? `..${(baseTop / 100).toFixed(2)}` : ''}` : '') + (cut && (ruin[p.start * 4 + 3] + 32768) % 8 === 0 ? ', leans' : '');
       const s = box.getSize(new THREE.Vector3());
       const col = m.geometry.attributes.color.array as Float32Array;
       const hex = [0, 1, 2].map((k) => Math.round(Math.min(1, Math.sqrt(col[p.start * 3 + k])) * 255).toString(16).padStart(2, '0')).join('');
@@ -134,8 +139,11 @@ for (const lineage of region.lineages) {
         continue;
       }
       const t = tally(built);
+      // how tall the ruin takes the building to have stood, against a house of two storeys
+      let level = 0;
+      for (const m of meshes(built)) { const r = m.geometry.attributes.ruin.array as Int16Array; for (let i = 3; i < r.length; i += 4) level = Math.max(level, (r[i] + 32768) % 8); }
       console.log(
-        `${lineage.id}/${def.id} v${variant}  ${t.tris} tris  loose ${t.loose}  slab ${t.slab}  lasting ${t.lasting}  mass ${t.mass}  small ${t.small}  sum ${t.sum.toString(16).padStart(8, '0')}`,
+        `${lineage.id}/${def.id} v${variant}  ${t.tris} tris  loose ${t.loose}  slab ${t.slab}  lasting ${t.lasting}  mass ${t.mass}  small ${t.small}  sum ${t.sum.toString(16).padStart(8, '0')}  stood ×${[0, 0.6, 0.8, 1, 1.4, 1.8, 2.4, 3][level]}`,
       );
     }
   }

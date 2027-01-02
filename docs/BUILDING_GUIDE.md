@@ -1641,7 +1641,11 @@ are set out under "Timing rules" in `docs/LINEAGES.md`.
 
 The town shows an abandoned building as the same model, cut off at a ragged height and weathered.
 Most of it is left as stumps of wall, knee to shoulder high, broken in steps as masonry breaks; here
-and there a stretch still stands tall. The builder works the rest out from the pieces themselves:
+and there a stretch still stands tall. How tall depends on the building: the builder takes the
+height that four fifths of its standing walls stay under, and against a house of two storeys (6.5 m)
+the stretches that still stand are as much taller, and a little broader. A cathedral leaves walls
+twenty metres high; a hut leaves footings. `ruin-report` prints the figure (`stood ×1.8`). The
+builder works the rest out from the pieces themselves:
 
 - Upstairs floors, flat roofs and roof coverings go (a piece upstairs that is nearly all slope is
   taken for a covering), and so do rafters, purlins and other long timbers that do not stand upright.
@@ -1662,6 +1666,13 @@ and there a stretch still stands tall. The builder works the rest out from the p
 - Solid ground must be *under* a piece to hold it: under three quarters of a floor, under half the
   length of a wall. A deck that rests on a bank at each end spans the gap and falls; a barn that
   touches a bank at two corners is carried by its own walls, not by the bank.
+- A wall that runs down a slope, or stands across a step, has ground of more than one height under
+  it. Each of its corners is measured from the ground under itself, so the cut follows the ground
+  along the wall: a tower on the side of a mound is a ring of stumps stepping up the mound, not a
+  wall cut level with its downhill foot and buried at the other end.
+- A piece that leans (a flight of stairs on its strings, a raking shore, a flying buttress) touches
+  down at one end only. It is kept no higher than the stumps are, so its high end is never left in
+  the air where a stretch of wall beside it still stands tall.
 
 Three things the builder cannot guess, and you must say:
 
@@ -1671,6 +1682,9 @@ Three things the builder cannot guess, and you must say:
   1.7 m, quays and moles, dams, the solid base of a keep. It is never broken down, and what stands
   on it falls into stumps on top of it. Never wrap the walls of anything with rooms in it: they
   would stand for ever.
+  Where a wall is drawn among solid ground (the parapet on a bank, the railing round a terrace),
+  wrap the wall in `b.fabric(() => { … })` inside the `b.solid`: it breaks down as walls do and
+  stands on the solid ground beside it. Outside `b.solid` it changes nothing.
   `npx tsx tools/ruin-report.ts <region> --tall` lists pieces that have the build of solid ground
   and are not marked (most of them are house bodies, and want nothing).
 
