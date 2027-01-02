@@ -60,7 +60,7 @@ export function riverMesh(land: Land, field: RiverField, g: Gridded, cells: Uint
   const site = land.site;
   const [cx, cz] = site.centre;
   /** How far apart points lie here: close in the town, wider towards the horizon. */
-  const gap = (x: number, z: number) => Math.min(16, 2.1 + Math.max(0, Math.hypot(x - cx, z - cz) - site.radius * 0.6) * 0.019);
+  const gap = (x: number, z: number) => Math.min(16, (2.1 + Math.max(0, Math.hypot(x - cx, z - cz) - site.radius * 0.6) * 0.019) * (field.spec.grain ?? 1));
 
   const X: number[] = [];
   const Z: number[] = [];
