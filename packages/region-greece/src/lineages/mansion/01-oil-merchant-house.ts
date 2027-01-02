@@ -69,15 +69,15 @@ export const oilMerchantHouse: BuildingDef = {
     const upFloor = (r: Rect) => { slab(b, r, F - 0.3, 0.3, tint(mud, -0.04)); };
     const laced = (r: Rect, h: number, face: Side[], ops = [] as ReturnType<typeof op>[]) => {
       wall(b, r, F, h, brick, { ops, upper: { from: 0.5, color: mud }, only: face, manner: 'plain' });
-      // beams along the wall and posts, flush in the plaster
+      // beams along the wall and posts, flush in the plaster: timber, which a ruin does not keep
       const alongX = r.x1 - r.x0 > r.z1 - r.z0;
-      for (const s of face) {
+      b.loose(() => { for (const s of face) {
         const out = s === '+z' ? r.z1 : s === '-z' ? r.z0 : s === '+x' ? r.x1 : r.x0, sg = s[0] === '+' ? 1 : -1, a = alongX ? r.x0 : r.z0, c = alongX ? r.x1 : r.z1, L = c - a;
         const put = (p: number, y: number, w: number, hh: number) => { if (s.endsWith('z')) b.box(w, hh, 0.08, wood, { at: [p, y, out + sg * 0.01], jitter: false }); else b.box(0.08, hh, w, wood, { at: [out + sg * 0.01, y, p], jitter: false }); };
         for (const y of [0.5, 1.95]) if (h > y + 0.2) { let from = a; for (const q of ops.filter((q) => q.s === s && (q.sill ?? 0) < y + 0.16 && (q.sill ?? 0) + q.h > y).sort((u, v) => u.p - v.p)) { put((from + q.p - q.w / 2) / 2, F + y, q.p - q.w / 2 - from, 0.16); from = q.p + q.w / 2; } put((from + c) / 2, F + y, c - from, 0.16); }
         const k = Math.max(2, Math.round(L / 2.4));
         for (let i = 0; i <= k; i++) { const p = a + 0.1 + ((L - 0.2) * i) / k; if (!ops.some((q) => q.s === s && Math.abs(q.p - p) < q.w / 2 + 0.1)) put(p, F + 0.5, 0.18, h - 0.5); }
-      }
+      } });
     };
     const win = (s: Side, p: number) => op(s, p, 0.7, 0.65, 1.2, { color: SHADE, reveal: 0.25 });
     const T = 0.55, xs = split - 0.36; // wall of the upper rooms along the cut
