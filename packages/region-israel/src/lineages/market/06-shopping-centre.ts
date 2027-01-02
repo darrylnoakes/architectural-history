@@ -33,7 +33,6 @@ export const shoppingCentre: BuildingDef = {
     { year: 2015, note: 'About 2015 the town repaves the square and puts a playground under a shade sail. The flower bed and the telephone booth go; the canopy stays.' },
   ],
   build(b) {
-    b.noCollide();
     const shut = b.since(1985), sail = b.since(2015);
     const wall = P.shikunPlaster, conc = P.concrete, slab = tint(P.concreteWhite, -0.03);
     const paint = [0x5f8a9c, 0xb9704a, 0x7d9a6a, 0xc9a24a, 0x8a6a7a];
@@ -63,6 +62,7 @@ export const shoppingCentre: BuildingDef = {
     flats(b, [[-1.6, H + 1.0, 1.1, 1.2], [2.0, H + 1.0, 1.1, 1.2]], P.windowDark, [x1, 0, (zb + BZ) / 2], '+x', 0.03);
     // the stair to the gallery behind, and washing on the lines
     b.stairs(1.2, H + 0.1, 5.8, 13, conc, { at: [x1 + 0.6, 0, zb + 3.6] });
+    b.collider(1.2, 5.8, { at: [x1 + 0.6, 0, zb + 3.6] });
     boxes(b, [[x1, x1 + 1.2, H - 0.1, H + 0.1, zb - 0.0, zb + 0.75], [x1 + 1.15, x1 + 1.2, H + 0.1, H + 1.0, zb, zb + 0.75]], conc);
     flats(b, [[-(zb + 0.45), H + 0.1, 0.8, 2.0]], P.doorGreenLevant, [x1, 0, 0], '+x', 0.04);
     b.beam([4, H + 1.25, zb - 0.55], [9, H + 1.25, zb - 0.55], 0.03, 0.03, P.steel, Q);
@@ -136,6 +136,7 @@ export const shoppingCentre: BuildingDef = {
     // ---- the square: a tap, a pine, benches of concrete, people
     boxes(b, [[6.3, 6.9, 0.05, 1.0, 7.1, 7.7], [5.9, 7.3, 0.05, 0.2, 7.5, 8.5]], tint(P.terrazzo, -0.04));
     b.beam([6.6, 1.0, 7.4], [6.6, 1.15, 7.6], 0.05, 0.05, P.steel, Q);
+    b.collider(0.6, 0.6, { at: [6.6, 0, 7.4] }); // the tap's pillar
     b.tree(9, { at: [15.6, 0, 11.2], kind: 'pine' });
     boxes(b, [[12.6, 14.4, 0.42, 0.52, 8.2, 8.65], [12.8, 13.0, 0.05, 0.42, 8.25, 8.6], [14.0, 14.2, 0.05, 0.42, 8.25, 8.6], [16.9, 18.7, 0.42, 0.52, 14.4, 14.85], [17.1, 17.3, 0.05, 0.42, 14.45, 14.8], [18.3, 18.5, 0.05, 0.42, 14.45, 14.8]], conc);
     ([[2.0, 0.2, 0xd9d4c4], [2.7, 0.8, 0x9b5a4a], [-5.6, 9.2, 0x5b6f86], [8.2, 5.2, 0x6d7a55], [13.4, 8.0, 0x3c5a80], [-7.0, -3.6, 0xd9d4c4]] as const).forEach(([x, z, c], i) => person(b, [x, 0.05, z], c, { sit: i === 4, head: [0x3b2c22, 0xc9b98a, 0x3b2c22][i % 3] }));
@@ -151,11 +152,13 @@ export const shoppingCentre: BuildingDef = {
       boxes(b, [[10.2, 11.2, 2.15, 2.35, 13.6, 14.6], [10.2, 11.2, 0.05, 0.15, 13.6, 14.6], ...[[10.2, 13.6], [11.12, 13.6], [10.2, 14.52], [11.12, 14.52]].map(([x, z]): Box6 => [x, x + 0.08, 0.15, 2.15, z, z + 0.08])], 0xc9a24a);
       for (const [f, x, z] of [['-z', 10.7, 13.62], ['+x', 11.18, 14.1], ['-x', 10.22, 14.1]] as const) b.panel(0.8, 1.9, P.glass, { at: [x, 0.2, z], facing: f, depth: 0.02, mat: 'glass', glow: false });
       boxes(b, [[10.5, 10.9, 1.1, 1.7, 13.7, 13.85]], P.concreteDark);
+      b.collider(1, 1, { at: [10.7, 0, 14.1] }); // the telephone booth
     }
     if (shut) {
       // the kiosk with its chairs
       const kx = -3.6, kz = 14.6;
       boxes(b, [[kx - 1.5, kx + 1.5, 0.05, 1.05, kz - 1.2, kz + 1.2], [kx - 1.5, kx + 1.5, 1.05, 2.5, kz - 1.2, kz - 1.05]], 0x3c6f96);
+      b.collider(3, 2.4, { at: [kx, 0, kz] });
       boxes(b, [[kx - 1.35, kx + 1.35, 1.05, 2.45, kz - 1.05, kz + 0.9]], SHADE);
       boxes(b, [[kx - 2.0, kx + 2.0, 2.5, 2.68, kz - 1.5, kz + 2.1]], P.white);
       goods(b, 'fruit', [kx, 0, kz + 1.0], '+z', 1.06, 1);
@@ -177,6 +180,7 @@ export const shoppingCentre: BuildingDef = {
       for (const [p, q, c] of [[A, B, 0xe0b04a], [B, C, 0xd98a4a], [C, D, 0xe0b04a], [D, A, 0xd98a4a]] as const) mesh(b, [...p, ...m, ...q, ...p, ...q, ...m], c);
       boxes(b, [[0.2, 1.6, 1.25, 1.33, 7.8, 9.2], ...[[0.2, 7.8], [1.5, 7.8], [0.2, 9.1], [1.5, 9.1]].map(([x, z]): Box6 => [x, x + 0.1, 0.09, 2.3, z, z + 0.1])], 0x9b2f2b);
       b.beam([1.6, 1.3, 8.5], [4.1, 0.15, 8.5], 0.7, 0.07, 0x3f8f6a, Q); b.beam([0.2, 0.1, 8.5], [0.2, 1.3, 8.5], 0.5, 0.05, P.steel, Q);
+      b.collider(2, 1.4, { at: [1.2, 0, 8.5] }); // the climbing frame and the high end of its slide
       person(b, [3.6, 0.09, 6.0], 0xc9a24a, { sit: true, head: 0x3b2c22 }); person(b, [-1.4, 0.09, 5.4], 0x9b2f2b, { head: 0x3b2c22 });
     }
   },

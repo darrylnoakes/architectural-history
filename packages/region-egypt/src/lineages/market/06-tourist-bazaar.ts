@@ -11,6 +11,7 @@ const Z0 = Z1 - PITCH * 7, H = 3.7;
 
 /** A motor coach 11.5 m long, its nose towards local +z. */
 function coach(b: Builder, x: number, z: number, rotY: number, body: number, line: number): void {
+  b.collider(2.5, 11.4, { at: [x, 0, z], rotY });
   b.group({ at: [x, 0, z], rotY }, () => {
     boxes(b, [[-1.25, 1.25, 0.45, 1.75, -5.7, 5.7], [-1.22, 1.22, 2.75, 3.2, -5.6, 5.45], [-0.9, 0.9, 3.2, 3.42, -3.6, 1.0]], body);
     boxes(b, [[-1.2, 1.2, 1.75, 2.75, -5.6, 5.55]], P.glassDark);
@@ -41,7 +42,9 @@ function booth(b: Builder, i: number, s: 1 | -1, cloth: boolean): void {
   mesh(b, p, tint(SHADE, 0.14));
   floors(b, [[-a, a, d, 0]], 0.07, 0xb9a98c);
   const shelf = (ys: number[], cols: number[], hh: number, ww = 0.2) => { flats(b, ys.map((y): [number, number, number, number] => [0, y - 0.05, 2.7, 0.05]), P.cedarMast, [0, 0, d], '+z', 0.1); cols.forEach((c, q) => flats(b, ys.flatMap((y, j) => [0, 1, 2].map((m): [number, number, number, number] => [-1.15 + ((m * cols.length + q + j) % (cols.length * 3)) * (2.3 / (cols.length * 3 - 1)), y, ww, hh * (0.75 + ((q + j) % 3) * 0.13)])), c, [0, 0, d], '+z', 0.12)); };
-  const table = (z = 0.55) => boxes(b, [[-1.05, 1.05, 0.05, 0.78, z - 0.35, z + 0.35]], [P.reliefRed, P.egyptianBlue, 0x7a5a3c][k % 3]);
+  // a counter or cabinet before the front, from x0 to x1 and `out` metres into the aisle, placed in the building's frame
+  const solid = (x0: number, x1: number, out: number) => b.collider(out, x1 - x0, { at: [s * (A - out / 2), 0, BZ[i] + (s * (x0 + x1)) / 2] });
+  const table = (z = 0.55) => { boxes(b, [[-1.05, 1.05, 0.05, 0.78, z - 0.35, z + 0.35]], [P.reliefRed, P.egyptianBlue, 0x7a5a3c][k % 3]); solid(-1.05, 1.05, z + 0.35); };
   if (k === 0 || k === 5) { // scarves
     hangings(b, -1.1, 1.1, 2.35, -0.3, k ? [P.neonBlue, P.white, 0xc75c8a, P.doorYellow, P.doorTurquoise] : [P.reliefRed, P.doorYellow, P.doorTurquoise, 0x7a4a88, P.white], 1.5, P.iron);
     table(); boxes(b, [[-0.95, -0.35, 0.78, 0.95, 0.3, 0.8], [-0.25, 0.35, 0.78, 0.92, 0.3, 0.8], [0.4, 0.95, 0.78, 0.98, 0.3, 0.8]], k ? 0xc75c8a : P.doorTurquoise);
@@ -65,6 +68,7 @@ function booth(b: Builder, i: number, s: 1 | -1, cloth: boolean): void {
     flats(b, [0.5, 0.85, 1.2].map((y): [number, number, number, number] => [-0.975, y, 0.5, 0.2]), P.reliefRed, [0, 0, 0.6], '+z', 0.035);
     shelf([0.9, 1.5, 2.1], [P.white, P.neonBlue, P.doorYellow], 0.3);
     boxes(b, [[-0.4, 1.05, 0.05, 0.9, 0.2, 0.6]], P.white);
+    solid(-1.35, 1.05, 0.6);
     [0, 1].forEach((q) => b.cyl(0.2, 0.12, q % 2 ? P.linenSail : P.wheatRipe, { at: [-0.1 + q * 0.45, 0.9, 0.4], rTop: 0.1, segs: 6, ...Q }));
   }
   b.box(1.3, 0.07, 0.1, cloth ? 0xfff1d6 : TUBE, { at: [0, 2.95, -0.9], glow: true, ...Q });
@@ -94,7 +98,6 @@ export const touristBazaar: BuildingDef = {
     { year: 2018, note: 'By 2018 a wide canopy of steel and cloth shades the aisle, paid for as part of a new visitor entrance. Several booths are shut for want of trade.' },
   ],
   build(b) {
-    b.noCollide();
     const nu = b.since(2018);
     const block = 0xcdb48c, con = P.concrete;
     // ---- ground: asphalt for the coaches, paving in the aisle
@@ -135,13 +138,16 @@ export const touristBazaar: BuildingDef = {
 
     // ---- the ticket gate at the temple end
     boxes(b, [[-9.6, -3.2, 0, 1.1, -17.0, -16.75], [3.4, 9.6, 0, 1.1, -17.0, -16.75]], block);
+    b.collider(6.4, 0.25, { at: [-6.4, 0, -16.875] }); b.collider(6.2, 0.25, { at: [6.5, 0, -16.875] });
     b.box(2.4, 2.7, 2.2, 0xe3cda6, { at: [-4.6, 0, -16.2] });
+    b.collider(2.4, 2.2, { at: [-4.6, 0, -16.2] });
     b.box(3.0, 0.2, 2.8, con, { at: [-4.6, 2.7, -16.2], ...Q });
     flats(b, [[0, 1.05, 1.5, 1.0]], P.windowLit, [-3.4, 0, -16.2], '+x', 0.03); flats(b, [[0, 1.05, 0.05, 1.0], [0, 0.95, 1.8, 0.1]], P.concreteWhite, [-3.4, 0, -16.2], '+x', 0.05);
     flats(b, [[0, 1.2, 1.4, 0.8]], P.doorBlue, [-4.6, 0, -15.1], '+z', 0.03); strokes(b, 1.1, 0.55, P.white, [-4.6, 1.32, -15.1], '+z', 'price', { off: 0.05 });
-    // turnstiles, and an arm across the way for carts
-    for (const x of [-2.2, -0.9]) { b.box(0.3, 1.0, 1.0, P.tinRoof, { at: [x, 0.06, -16.4], ...Q }); b.beam([x + 0.15, 0.85, -16.4], [x + 0.85, 0.85, -16.4], 0.06, 0.06, P.iron, Q); }
+    // turnstiles (their colliders a little slim, so that one can walk between them), and an arm across the way for carts
+    for (const x of [-2.2, -0.9]) { b.box(0.3, 1.0, 1.0, P.tinRoof, { at: [x, 0.06, -16.4], ...Q }); b.collider(0.2, 1.0, { at: [x, 0, -16.4] }); b.beam([x + 0.15, 0.85, -16.4], [x + 0.85, 0.85, -16.4], 0.06, 0.06, P.iron, Q); }
     b.box(0.35, 1.05, 0.35, P.reliefRed, { at: [0.6, 0.06, -16.4], ...Q });
+    b.collider(2.98, 0.35, { at: [1.91, 0, -16.4] }); // the post, and the arm, which is down
     boxes(b, Array.from({ length: 7 }, (_, i): Box6 => [0.6 + i * 0.4, 1.0 + i * 0.4, 0.95, 1.07, -16.46, -16.34]).filter((_, i) => i % 2 === 0), P.reliefRed);
     boxes(b, Array.from({ length: 7 }, (_, i): Box6 => [0.6 + i * 0.4, 1.0 + i * 0.4, 0.95, 1.07, -16.46, -16.34]).filter((_, i) => i % 2 === 1), P.white);
     // the police shade
@@ -160,7 +166,7 @@ export const touristBazaar: BuildingDef = {
     b.box(3.4, 1.5, 0.1, nu ? P.doorTurquoise : P.egyptianBlue, { at: [4.66, 2.4, 10.06], ...Q });
     strokes(b, 2.8, 1.0, P.white, [4.66, 2.65, 10.11], '+z', 'board');
     if (nu) { for (const x of [-18.6, 15.8]) { lamp(b, 'modern', [x, 0, 9.4], 0); b.light([x, 0, 11], 4.5, 0xfff4e0); } }
-    else { lamp(b, 'modern', [-18.6, 0, 8.6], 0); utilityPole(b, 'concrete', [11.6, 0, 9.2], 0, { h: 8, lamp: true }); for (const x of [-18, 11.6]) b.light([x, 0, 10.4], 4.5, 0xffd8a0); }
+    else { lamp(b, 'modern', [-18.6, 0, 8.6], 0); utilityPole(b, 'concrete', [11.6, 0, 9.2], 0, { h: 8, lamp: true }); b.collider(0.35, 0.35, { at: [11.6, 0, 9.2] }); for (const x of [-18, 11.6]) b.light([x, 0, 10.4], 4.5, 0xffd8a0); }
     for (const z of [5, -1.4, -7.8, -13]) b.light([0, 0.06, z], 4.2, nu ? 0xffecd0 : 0xeef4ff);
     b.light([-2.6, 0.06, -15.6], 3.4, 0xffe6b8);
 
