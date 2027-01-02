@@ -321,6 +321,13 @@ export interface Road {
    * until roads are tarred, then a narrow strip of that.
    */
   kind: 'main' | 'lane' | 'highway' | 'path';
+  /** Width of its carriageway in metres, in place of the one its kind has in each age. */
+  width?: number;
+  /**
+   * false: a street that never has a raised pavement. Where the main streets have a line down the middle it has a
+   * white line along each side instead, to keep a strip for walkers.
+   */
+  pavement?: false;
   /** Laid out in this year (omit for roads as old as the town). */
   since?: number;
   /** Built over or closed in this year. */
@@ -373,6 +380,8 @@ export interface WindingRiver {
   broad?: boolean;
   /** Brooks, side channels and cut-off bends. */
   streams?: RiverStream[];
+  /** How coarsely the ground and the water along it are cut into triangles: 1 (the default) puts points about 2 m apart in the town. */
+  grain?: number;
   /** Islands and bars. Widen the river at them, or its arms will be too narrow. */
   islands?: RiverIsland[];
   /** Places where the water drops: everything upstream stands higher by `drop` (default 0.5 m; the banks are at 0). `weir` in the kit builds one. */
@@ -486,7 +495,7 @@ export interface Site {
     z0: number;
     x1: number;
     z1: number;
-    /** How much wider each cell of the land is than the last, away from this area (default 1.05). More makes the far land coarser and lighter to draw. */
+    /** How much wider each cell of the land is than the last, away from this area (default 1.05). More makes the far land coarser and lighter to draw: level country can take 1.09. */
     grow?: number;
   };
   /**
@@ -507,6 +516,11 @@ export interface Site {
     /** Keep the cells fine only where x (and z) lies in one of these ranges, and `coarse` metres wide between them (default 14): for moats and ditches square to the axes with level ground between. */
     fine?: { x: [number, number][]; z: [number, number][]; coarse?: number };
   }[];
+  /**
+   * Length in metres of the pieces a road is laid in where the ground is level (12 suits a plain). Without it every road
+   * is laid in short pieces wherever anything in the town is dug.
+   */
+  roadStep?: number;
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];
