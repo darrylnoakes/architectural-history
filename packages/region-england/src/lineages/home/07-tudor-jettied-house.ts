@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam, paling } from './shared';
 
 export const tudorJettiedHouse: BuildingDef = {
@@ -82,7 +83,7 @@ export const tudorJettiedHouse: BuildingDef = {
       if (h > 0.2) b.box(0.13, h, 0.07, oak, { at: [x, H + 0.15, zg] });
     }
     b.box(W * 0.55, 0.16, 0.08, oak, { at: [0, H + rise * 0.45, zg + 0.02] });
-    b.window(1.3, 0.9, { at: [0, H + 0.55, zg + 0.06], facing: '+z', frame: oak, glass: leaded, bars: [3, 3] });
+    flatWindow(b, 1.3, 0.9, { at: [0, H + 0.55, zg + 0.06], facing: '+z', frame: oak, glass: leaded, bars: [3, 3] });
     b.sym((s) => beam(b, [s * (W / 2 + 0.3), H - 0.15, zg + 0.32], [0, H + rise + 0.12, zg + 0.32], 0.12, 0.3, oak));
     b.cone(0.1, 0.9, oak, { at: [0, H + rise - 0.2, zg + 0.34], segs: 5 }); // finial
     b.box(0.12, 0.6, 0.12, oak, { at: [0, H - 0.6, zg + 0.34] }); // pendant
@@ -90,12 +91,12 @@ export const tudorJettiedHouse: BuildingDef = {
     // oriel window on the first floor
     b.group({ at: [0.9, g1 + fl + 0.45, zf + j1] }, () => {
       b.box(2.4, 1.5, 0.5, oak, { at: [0, 0, 0.25] });
-      b.window(2.2, 1.3, { at: [0, 0.1, 0.5], facing: '+z', frame: oak, glass: leaded, bars: [4, 4] });
-      b.sym((s) => b.window(0.38, 1.3, { at: [s * 1.2, 0.1, 0.25], facing: s > 0 ? '+x' : '-x', frame: oak, glass: leaded, bars: [1, 4] }));
+      flatWindow(b, 2.2, 1.3, { at: [0, 0.1, 0.5], facing: '+z', frame: oak, glass: leaded, bars: [4, 4] });
+      b.sym((s) => flatWindow(b, 0.38, 1.3, { at: [s * 1.2, 0.1, 0.25], facing: s > 0 ? '+x' : '-x', frame: oak, glass: leaded, bars: [1, 4] }));
       b.box(2.6, 0.2, 0.62, oak, { at: [0, -0.2, 0.28] });
       b.shed(2.6, 0.62, 0.3, tile, { at: [0, 1.5, 0.28], high: '-z' });
     });
-    b.window(1.4, 1.2, { at: [-2.4, g1 + fl + 0.7, zf + j1 + 0.04], facing: '+z', frame: oak, glass: leaded, bars: [3, 4] });
+    flatWindow(b, 1.4, 1.2, { at: [-2.4, g1 + fl + 0.7, zf + j1 + 0.04], facing: '+z', frame: oak, glass: leaded, bars: [3, 4] });
 
     // shop front: opening with a counter shutter let down and a canopy shutter lifted
     const sx = -1.4;
@@ -118,10 +119,10 @@ export const tudorJettiedHouse: BuildingDef = {
     });
     b.frame(W, g2, oak, { at: [0, g1 + fl, zb], facing: '-z', studs: 5, rails: 1, brace: 'corner' });
     b.frame(W, g1 - 0.25, oak, { at: [0, 0.25, zb], facing: '-z', studs: 4, rails: 1 });
-    b.window(1.2, 1.0, { at: [1.6, g1 + fl + 0.8, zb - 0.04], facing: '-z', frame: oak, glass: leaded, bars: [3, 3] });
-    b.window(1.0, 0.9, { at: [-1.5, 1.0, zb - 0.04], facing: '-z', frame: oak, glass: leaded, bars: [3, 3] });
+    flatWindow(b, 1.2, 1.0, { at: [1.6, g1 + fl + 0.8, zb - 0.04], facing: '-z', frame: oak, glass: leaded, bars: [3, 3] });
+    flatWindow(b, 1.0, 0.9, { at: [-1.5, 1.0, zb - 0.04], facing: '-z', frame: oak, glass: leaded, bars: [3, 3] });
     b.panel(0.95, 2.0, P.oak, { at: [1.6, 0.2, zb - 0.04], facing: '-z' });
-    b.window(1.2, 1.0, { at: [W / 2 + 0.04, g1 + fl + 0.8, 1.3], facing: '+x', frame: oak, glass: leaded, bars: [3, 3] });
+    flatWindow(b, 1.2, 1.0, { at: [W / 2 + 0.04, g1 + fl + 0.8, 1.3], facing: '+x', frame: oak, glass: leaded, bars: [3, 3] });
     // rear: back gable
     for (const x of spread(5, -W / 2 + 0.8, W / 2 - 0.8)) {
       const h = rise * (1 - Math.abs(x) / (W / 2)) - 0.12;

@@ -1,4 +1,5 @@
 import { P, lamp, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import {
   EDGE,
   FACE,
@@ -44,7 +45,7 @@ function tudorArch(w: number, h: number): XY[] {
 
 /** A stone-mullioned window with a hood mould over it, on the wall facing +Z of a group. */
 function mullioned(b: Builder, x: number, y: number, z: number, w: number, h: number, stone: number, lights: number): void {
-  b.window(w, h, { at: [x, y, z], facing: '+z', frame: stone, bars: [lights, 2], border: 0.12 });
+  flatWindow(b, w, h, { at: [x, y, z], facing: '+z', frame: stone, bars: [lights, 2], border: 0.12 });
   b.box(w + 0.36, 0.14, 0.16, stone, { at: [x, y + h + 0.12, z + 0.06] });
   b.sym((s) => b.box(0.14, 0.34, 0.16, stone, { at: [x + s * (w / 2 + 0.11), y + h - 0.2, z + 0.06] }));
 }

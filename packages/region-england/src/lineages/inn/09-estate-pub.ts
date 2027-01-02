@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { bayLines, car, ground } from './shared';
 
 // the 1968 shell, reused by the 2012 rebuild
@@ -18,14 +19,14 @@ export function estateShell(b: Builder, brick: number, roofFelt: number, frame: 
   b.box(f.x1 - f.x0, f.h, f.z1 - f.z0, brick, { at: [(f.x0 + f.x1) / 2, 0, (f.z0 + f.z1) / 2] });
   b.box(f.x1 - f.x0, 0.06, f.z1 - f.z0, roofFelt, { at: [(f.x0 + f.x1) / 2, f.h, (f.z0 + f.z1) / 2] });
   // back and side of the bar: high windows to the toilets, a door, a cellar flap, one picture window
-  for (const x of [-8, -5, -2, 1]) b.window(1.8, 0.6, { at: [x, 2.2, z0], facing: '-z', frame, border: 0.05 });
+  for (const x of [-8, -5, -2, 1]) flatWindow(b, 1.8, 0.6, { at: [x, 2.2, z0], facing: '-z', frame, border: 0.05 });
   b.panel(1.0, 2.1, P.doorBlue, { at: [3.6, 0, z0], facing: '-z' });
   b.box(1.6, 0.12, 1.0, P.steel, { at: [-3, 0, z0 - 0.5] });
-  b.window(2.6, 1.9, { at: [x0, 0.9, -5.2], facing: '-x', frame, border: 0.06, bars: [2, 1] });
+  flatWindow(b, 2.6, 1.9, { at: [x0, 0.9, -5.2], facing: '-x', frame, border: 0.06, bars: [2, 1] });
   // the flat's ground floor: a window to the front, one to the side, its own door
   const fx = (f.x0 + f.x1) / 2;
-  b.window(3.2, 1.3, { at: [fx, 1.0, f.z1], facing: '+z', frame, border: 0.05, bars: [3, 1] });
-  b.window(2.4, 1.2, { at: [f.x1, 1.0, -6.4], facing: '+x', frame, border: 0.05, bars: [2, 1] });
+  flatWindow(b, 3.2, 1.3, { at: [fx, 1.0, f.z1], facing: '+z', frame, border: 0.05, bars: [3, 1] });
+  flatWindow(b, 2.4, 1.2, { at: [f.x1, 1.0, -6.4], facing: '+x', frame, border: 0.05, bars: [2, 1] });
   b.panel(0.95, 2.1, P.doorYellow, { at: [f.x1, 0, -9.0], facing: '+x' });
   b.chimney(0.6, 1.2, 0.6, brick, { at: [f.x0 + 0.8, f.h, f.z0 + 1.0] });
 }
@@ -88,7 +89,7 @@ export const estatePub: BuildingDef = {
 
     // ---------------- picture windows along the front, brick piers between
     for (const x of [-8.1, -4.6, 2.4]) {
-      b.window(3.0, 1.9, { at: [x, 0.9, z1], facing: '+z', frame: alu, border: 0.06, bars: [2, 1] });
+      flatWindow(b, 3.0, 1.9, { at: [x, 0.9, z1], facing: '+z', frame: alu, border: 0.06, bars: [2, 1] });
       b.box(3.2, 0.06, 0.25, P.concrete, { at: [x, 0.84, z1 + 0.1] });
     }
     // recessed entrance with a flat concrete canopy on thin steel posts
@@ -102,9 +103,9 @@ export const estatePub: BuildingDef = {
     const f = FLAT;
     const fx = (f.x0 + f.x1) / 2;
     b.panel(f.x1 - f.x0, 1.2, P.tileBrown, { at: [fx, 4.0, f.z1], facing: '+z', depth: 0.04 });
-    b.window(3.2, 1.0, { at: [fx, 4.1, f.z1], facing: '+z', frame: alu, border: 0.05, bars: [3, 1] });
-    b.window(2.4, 1.0, { at: [f.x1, 4.1, -6.4], facing: '+x', frame: alu, border: 0.05, bars: [2, 1] });
-    b.window(2.4, 1.0, { at: [fx, 4.1, f.z0], facing: '-z', frame: alu, border: 0.05, bars: [2, 1] });
+    flatWindow(b, 3.2, 1.0, { at: [fx, 4.1, f.z1], facing: '+z', frame: alu, border: 0.05, bars: [3, 1] });
+    flatWindow(b, 2.4, 1.0, { at: [f.x1, 4.1, -6.4], facing: '+x', frame: alu, border: 0.05, bars: [2, 1] });
+    flatWindow(b, 2.4, 1.0, { at: [fx, 4.1, f.z0], facing: '-z', frame: alu, border: 0.05, bars: [2, 1] });
 
     // ---------------- pole sign, bins, cars, a scrap of planting
     b.group({ at: [8.8, 0, 9.4] }, () => {

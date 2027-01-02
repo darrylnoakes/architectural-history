@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type Vec3 } from '@ah/kit';
+import { flatWindow } from '../detail';
 import { sash } from '../lineages/home/shared';
 
 /*
@@ -70,7 +71,7 @@ export function farmhouse(b: Builder): void {
   for (const y of [0.25, 1.05]) {
     for (const s of [-1, 1]) b.panel(0.34, 0.65, tint(door, 0.06), { at: [hx + s * 0.22, plinth + y, zf + 0.06], facing: '+z', depth: 0.02 });
   }
-  b.window(1.0, 0.42, { at: [hx, plinth + 2.24, zf], facing: '+z', bars: [3, 1] });
+  flatWindow(b, 1.0, 0.42, { at: [hx, plinth + 2.24, zf], facing: '+z', bars: [3, 1] });
   for (const s of [-1, 1]) b.box(0.2, 2.75, 0.12, P.white, { at: [hx + s * 0.7, plinth, zf + 0.06], ...J });
   b.box(1.7, 0.2, 0.28, P.white, { at: [hx, plinth + 2.75, zf + 0.12], ...J });
   b.extrude([[-0.85, 0], [0.85, 0], [0, 0.4]], 0.28, P.white, { at: [hx, plinth + 2.95, zf + 0.12], ...J });
@@ -169,8 +170,8 @@ export function barnDoors(b: Builder, converted: boolean): void {
     for (const y of [0.5, 2.6]) b.panel(3.2, 0.16, tint(P.oakDark, -0.05), { at: [bx, y, zb], facing: '-z', depth: 0.12 });
     return;
   }
-  b.window(4.2, 4.6, { at: [bx, 0.05, zs], facing: '+z', frame: P.timberBlack, bars: [3, 2], border: 0.12 });
-  b.window(3.4, 3.6, { at: [bx, 0.05, zb], facing: '-z', frame: P.timberBlack, bars: [3, 2], border: 0.12 });
+  flatWindow(b, 4.2, 4.6, { at: [bx, 0.05, zs], facing: '+z', frame: P.timberBlack, bars: [3, 2], border: 0.12 });
+  flatWindow(b, 3.4, 3.6, { at: [bx, 0.05, zb], facing: '-z', frame: P.timberBlack, bars: [3, 2], border: 0.12 });
   // conservation rooflights, two to each slope, set flush in the tiles
   const pitch = Math.atan2(rise, D / 2);
   const t = (0.18 * Math.hypot(D / 2, rise)) / (D / 2);
@@ -182,8 +183,8 @@ export function barnDoors(b: Builder, converted: boolean): void {
     }
   }
   // a window in the east gable and a steel flue for the stove
-  b.window(1.2, 1.6, { at: [bx + L / 2, 1.0, bz - 1.6], facing: '+x', frame: P.timberBlack, bars: [2, 1] });
-  b.window(1.2, 1.6, { at: [bx + L / 2, 1.0, bz + 1.6], facing: '+x', frame: P.timberBlack, bars: [2, 1] });
+  flatWindow(b, 1.2, 1.6, { at: [bx + L / 2, 1.0, bz - 1.6], facing: '+x', frame: P.timberBlack, bars: [2, 1] });
+  flatWindow(b, 1.2, 1.6, { at: [bx + L / 2, 1.0, bz + 1.6], facing: '+x', frame: P.timberBlack, bars: [2, 1] });
   b.cyl(0.13, 1.6, P.steel, { at: [bx - 7.0, H + rise * 0.5, bz - 2.0], segs: 8, ...J });
   b.cyl(0.2, 0.12, P.steel, { at: [bx - 7.0, H + rise * 0.5 + 1.6, bz - 2.0], segs: 8, ...J });
 }

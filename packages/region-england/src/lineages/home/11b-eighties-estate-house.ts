@@ -1,4 +1,5 @@
 import { P, car, mix, spread, tint, type BuildingDef, type Facing } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 export const eightiesEstateHouse: BuildingDef = {
   id: 'eighties-estate-house',
@@ -65,7 +66,7 @@ export const eightiesEstateHouse: BuildingDef = {
 
     /** A small-paned window with a soldier course of brick over it. */
     const win = (x: number, y: number, w: number, h: number, z: number, facing: Facing, bars: [number, number], head = true) => {
-      b.window(w, h, { at: [x, y, z], facing, frame, glass, bars, border: 0.07 });
+      flatWindow(b, w, h, { at: [x, y, z], facing, frame, glass, bars, border: 0.07 });
       if (head) b.panel(w + 0.2, 0.22, lintel, { at: [x, y + h, z], facing, depth: 0.03 });
     };
 
@@ -119,7 +120,7 @@ export const eightiesEstateHouse: BuildingDef = {
     // the front door under its porch on posts
     const dx = 0.1;
     b.panel(0.9, 2.05, doorCol, { at: [dx, 0.1, zf], facing: '+z' });
-    b.window(0.42, 0.5, { at: [dx, 1.35, zf + 0.06], facing: '+z', frame: doorCol, glass: tint(P.glass, -0.1), shape: 'round', border: 0.04 });
+    flatWindow(b, 0.42, 0.5, { at: [dx, 1.35, zf + 0.06], facing: '+z', frame: doorCol, glass: tint(P.glass, -0.1), shape: 'round', border: 0.04 });
     b.box(1.5, 0.1, 1.2, P.concrete, { at: [dx, 0, zf + 0.6] });
     b.gable(1.7, 1.25, 0.6, tile, { at: [dx, 2.5, zf + 0.62], ridge: 'z', overhang: 0.1, thick: 0.1, wall: P.white });
     b.sym((s) => b.box(0.12, 2.5, 0.12, P.oakDark, { at: [dx + s * 0.75, 0, zf + 1.15] }));

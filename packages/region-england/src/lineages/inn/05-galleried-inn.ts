@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { barrel, ground, hangingSign } from './shared';
 
 // storey heights shared by every range so the galleries line up
@@ -62,8 +63,8 @@ export function yardRanges(b: Builder, oak: number, fill: number, tile: number):
     b.frame(sLen, TOP - 0.3, oak, { at: [s * XO, 0.3, sZ], facing: out, studs: 7, rails: 2, brace: 'corner', beam: 0.17 });
     b.frame(sLen, TOP - 0.3, oak, { at: [s * XI, 0.3, sZ], facing: inn, studs: 5, rails: 2, beam: 0.15 });
     for (const z of [-3, 0.4, 3]) {
-      b.window(1.4, 1.0, { at: [s * XO, G + 0.9, z], facing: out, frame: oak, bars: [3, 2] });
-      b.window(1.2, 0.9, { at: [s * XO, G + F1 + 0.85, z], facing: out, frame: oak, bars: [3, 2] });
+      flatWindow(b, 1.4, 1.0, { at: [s * XO, G + 0.9, z], facing: out, frame: oak, bars: [3, 2] });
+      flatWindow(b, 1.2, 0.9, { at: [s * XO, G + F1 + 0.85, z], facing: out, frame: oak, bars: [3, 2] });
     }
     // galleries on the yard face
     b.group({ at: [s * XI, 0, sZ], rotY: s > 0 ? -Math.PI / 2 : Math.PI / 2 }, () => {
@@ -74,7 +75,7 @@ export function yardRanges(b: Builder, oak: number, fill: number, tile: number):
       b.panel(0.9, 2.0, P.oakDark, { at: [s * XI, G, z], facing: inn });
       b.panel(0.9, 1.95, P.oakDark, { at: [s * XI, G + F1, z], facing: inn });
       b.panel(1.0, 2.1, P.oakDark, { at: [s * XI, 0.3, z + 0.9], facing: inn });
-      b.window(1.2, 1.0, { at: [s * XI, 1.2, z - 0.7], facing: inn, frame: oak, bars: [3, 1] });
+      flatWindow(b, 1.2, 1.0, { at: [s * XI, 1.2, z - 0.7], facing: inn, frame: oak, bars: [3, 1] });
     }
     // roof over range and gallery, running into the street-range roof
     const span = XO - yardX;
@@ -85,7 +86,7 @@ export function yardRanges(b: Builder, oak: number, fill: number, tile: number):
     b.gable(span, len, rise, tile, { at: [s * (XO + yardX) / 2, TOP, ZBI + len / 2], ridge: 'z', overhang: 0.3, wall: fill });
     // the gable end that shows above the stable roof
     b.frame(span - 0.4, TOP - BH, oak, { at: [s * (XO + yardX) / 2, BH, ZBI - 0.02], facing: '-z', studs: 6, rails: 2, brace: 'corner' });
-    for (const x of [-1.5, 1.5]) b.window(1.1, 0.9, { at: [s * (XO + yardX) / 2 + x, G + F1 + 0.8, ZBI - 0.02], facing: '-z', frame: oak, bars: [3, 2] });
+    for (const x of [-1.5, 1.5]) flatWindow(b, 1.1, 0.9, { at: [s * (XO + yardX) / 2 + x, G + F1 + 0.8, ZBI - 0.02], facing: '-z', frame: oak, bars: [3, 2] });
     b.chimney(0.9, 2.6, 1.0, P.rubble, { at: [s * (XO - 1.4), TOP + rise * 0.4, -1.0] });
   });
 
@@ -154,7 +155,7 @@ export const galleriedInn: BuildingDef = {
       b.box(fw + 0.06, 0.3, ZF - ZFI + 0.06, P.rubble, { at: [xc, 0, (ZF + ZFI) / 2] });
       b.frame(fw, G - 0.3, oak, { at: [xc, 0.3, ZF], facing: '+z', studs: Math.round(fw / 0.75), rails: 1, beam: 0.16 });
       // ground floor: a mullioned window and a door in each half
-      b.window(2.4, 1.2, { at: [s * 6.6, 1.2, ZF + 0.07], facing: '+z', frame: oak, bars: [5, 1], border: 0.1 });
+      flatWindow(b, 2.4, 1.2, { at: [s * 6.6, 1.2, ZF + 0.07], facing: '+z', frame: oak, bars: [5, 1], border: 0.1 });
       b.panel(1.0, 2.1, P.oakDark, { at: [s * 3.0, 0.3, ZF + 0.07], facing: '+z', shape: 'pointed', depth: 0.06 });
     });
     // arch: a timber gate frame with a four-centred head
@@ -177,8 +178,8 @@ export const galleriedInn: BuildingDef = {
     b.frame(2 * XO, F1 - 0.24, oak, { at: [0, G + 0.2, z1], facing: '+z', studs: 26, rails: 1, beam: 0.15 });
     b.frame(2 * XO, F2 - 0.24, oak, { at: [0, G + F1 + 0.2, z2], facing: '+z', studs: 26, rails: 1, beam: 0.15 });
     for (const x of [-7.5, -3.8, 0, 3.8, 7.5]) {
-      b.window(2.2, 1.1, { at: [x, G + 0.95, z1 + 0.07], facing: '+z', frame: oak, bars: [5, 2], border: 0.1 });
-      b.window(1.8, 0.95, { at: [x, G + F1 + 0.9, z2 + 0.07], facing: '+z', frame: oak, bars: [4, 2], border: 0.1 });
+      flatWindow(b, 2.2, 1.1, { at: [x, G + 0.95, z1 + 0.07], facing: '+z', frame: oak, bars: [5, 2], border: 0.1 });
+      flatWindow(b, 1.8, 0.95, { at: [x, G + F1 + 0.9, z2 + 0.07], facing: '+z', frame: oak, bars: [4, 2], border: 0.1 });
     }
     // end walls of the street range
     b.sym((s) => {
@@ -213,7 +214,7 @@ export const galleriedInn: BuildingDef = {
       gallery(b, 2 * XI, G, F1, oak);
       gallery(b, 2 * XI, G + F1, F2, oak);
     });
-    b.window(1.0, 1.0, { at: [-2.4, G + 1.0, ZFI - 0.01], facing: '-z', frame: oak, bars: [2, 2] });
+    flatWindow(b, 1.0, 1.0, { at: [-2.4, G + 1.0, ZFI - 0.01], facing: '-z', frame: oak, bars: [2, 2] });
     for (const x of [-3.8, 0.6, 3.8]) {
       b.panel(0.9, 2.0, P.oakDark, { at: [x, G, ZFI], facing: '-z' });
       b.panel(0.9, 1.95, P.oakDark, { at: [x, G + F1, ZFI], facing: '-z' });

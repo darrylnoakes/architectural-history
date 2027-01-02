@@ -1,4 +1,5 @@
 import { P, car, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 const PL = 0.15;
 const ST = 2.6; // storey height
@@ -66,7 +67,7 @@ export const lowRiseEstate: BuildingDef = {
     const doors = [stain, P.doorYellow, P.cladRed, mix(P.doorYellow, P.cladRed, 0.5), P.doorGreen];
     const yard = tint(brick, 0.03);
     const win = (w: number, h: number, at: [number, number, number], facing: Side, bars: [number, number] = [2, 1]) =>
-      b.window(w, h, { at, facing, frame: stain, bars, border: 0.07 });
+      flatWindow(b, w, h, { at, facing, frame: stain, bars, border: 0.07 });
 
     // ---- the ground: court paved in concrete slabs, a parking court of tarmac at the east edge
     b.box(26, 0.03, 14, P.paving, { at: [0, 0, 0], jitter: false });
@@ -115,7 +116,7 @@ export const lowRiseEstate: BuildingDef = {
     }
     for (const x of [-5.9, -2.6, 0.7]) {
       b.panel(0.9, 2.05, b.pick(doors), { at: [x - 1.0, PL + ST * 2, ZFC], facing: '+z', depth: 0.07 });
-      b.window(1.6, 2.05, { at: [x + 0.4, PL + ST * 2, ZFC], facing: '+z', frame: stain, bars: [2, 1], border: 0.07 });
+      flatWindow(b, 1.6, 2.05, { at: [x + 0.4, PL + ST * 2, ZFC], facing: '+z', frame: stain, bars: [2, 1], border: 0.07 });
     }
     // the balcony along the top floor: concrete deck on the floor band, stained timber rail, and a stair up from the court
     const BY = PL + ST * 2;

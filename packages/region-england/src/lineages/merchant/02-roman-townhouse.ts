@@ -1,4 +1,5 @@
 import { P, linspace, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam } from './shared';
 
 /** Cover-tile (imbrex) ribs running down one slope of a hipped roof that faces +Z. */
@@ -65,20 +66,20 @@ export const romanTownhouse: BuildingDef = {
       b.panel(3.2, 2.6, 0x3a3029, { at: [s * 5.5, 0.5, zf], facing: '+z' });
       b.box(3.2, 0.95, 0.5, stone, { at: [s * 5.5, 0, zf + 0.25] });
       b.panel(0.25, 2.6, P.oak, { at: [s * 5.5 + 1.75, 0.5, zf], facing: '+z', depth: 0.12 });
-      b.window(0.7, 0.8, { at: [s * 2.4, 2.3, zf], facing: '+z', frame: plaster, glass: P.glassDark, bars: [2, 2] });
-      b.window(0.7, 0.8, { at: [s * 8.4, 2.3, zf], facing: '+z', frame: plaster, glass: P.glassDark, bars: [2, 2] });
+      flatWindow(b, 0.7, 0.8, { at: [s * 2.4, 2.3, zf], facing: '+z', frame: plaster, glass: P.glassDark, bars: [2, 2] });
+      flatWindow(b, 0.7, 0.8, { at: [s * 8.4, 2.3, zf], facing: '+z', frame: plaster, glass: P.glassDark, bars: [2, 2] });
     });
 
     // ---- outer walls: small high windows
     b.sym((s) => {
       for (const z of [-3.2, 0.25, 3.7]) {
-        b.window(0.7, 0.8, { at: [s * 9.5, 2.0, z], facing: s > 0 ? '+x' : '-x', frame: plaster, glass: P.glassDark, bars: [2, 2] });
+        flatWindow(b, 0.7, 0.8, { at: [s * 9.5, 2.0, z], facing: s > 0 ? '+x' : '-x', frame: plaster, glass: P.glassDark, bars: [2, 2] });
       }
-      b.window(0.7, 0.8, { at: [s * 9.5, 2.3, 8.75], facing: s > 0 ? '+x' : '-x', frame: plaster, glass: P.glassDark, bars: [2, 2] });
+      flatWindow(b, 0.7, 0.8, { at: [s * 9.5, 2.3, 8.75], facing: s > 0 ? '+x' : '-x', frame: plaster, glass: P.glassDark, bars: [2, 2] });
     });
-    for (const x of [-7.5, -3.5, 0.5]) b.window(0.7, 0.8, { at: [x, 2.3, -11], facing: '-z', frame: plaster, glass: P.glassDark, bars: [2, 2] });
+    for (const x of [-7.5, -3.5, 0.5]) flatWindow(b, 0.7, 0.8, { at: [x, 2.3, -11], facing: '-z', frame: plaster, glass: P.glassDark, bars: [2, 2] });
     b.panel(1.2, 2.3, P.oakDark, { at: [-9.5, 0.5, -8.5], facing: '-x' });
-    b.window(0.9, 0.9, { at: [9.5, 2.6, -8.5], facing: '+x', frame: plaster, glass: P.glassDark, bars: [2, 2] });
+    flatWindow(b, 0.9, 0.9, { at: [9.5, 2.6, -8.5], facing: '+x', frame: plaster, glass: P.glassDark, bars: [2, 2] });
 
     // ---- hypocaust furnace: stoke-hole under a lean-to at the back of the heated room (the hot gases
     // left through box-tiles in the walls, venting at the eaves, so there is no chimney stack)

@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { gardenWalls } from './shared';
 
 export const ecoHouse: BuildingDef = {
@@ -112,7 +113,7 @@ export const ecoHouse: BuildingDef = {
     // deep-set triple-glazed windows: tall and narrow, with grey frames and a deep reveal
     const win = (x: number, y: number, w: number, h: number, z: number, f: '+z' | '-z' | '+x' | '-x') => {
       b.panel(w + 0.24, h + 0.24, tint(P.cladGrey, -0.1), { at: [x, y - 0.12, z], facing: f, depth: 0.03 });
-      b.window(w, h, { at: [x, y, z], facing: f, frame, glass, mat: 'glass', border: 0.06 });
+      flatWindow(b, w, h, { at: [x, y, z], facing: f, frame, glass, mat: 'glass', border: 0.06 });
     };
     // front: a full-height glazed slot to the stair in the render block, tall windows in the larch
     win(-W / 2 + 1.6, 0.4, 1.2, 4.7, zf + 0.03, '+z');

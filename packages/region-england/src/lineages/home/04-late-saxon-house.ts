@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { tenementSides, tenementBack } from './shared';
 
 export const lateSaxonHouse: BuildingDef = {
@@ -77,10 +78,10 @@ export const lateSaxonHouse: BuildingDef = {
     // street door in the gable, a side door to the yard, and small shuttered openings
     b.panel(1.05, 1.75, P.oakDark, { at: [cx - 0.6, 0.2, zf], facing: '+z' });
     b.box(1.5, 0.12, 0.5, P.oakDark, { at: [cx - 0.6, 0, zf + 0.25] });
-    b.window(0.5, 0.45, { at: [cx + 1.3, 1.1, zf], facing: '+z', frame: P.oakDark, bars: [1, 1] });
+    flatWindow(b, 0.5, 0.45, { at: [cx + 1.3, 1.1, zf], facing: '+z', frame: P.oakDark, bars: [1, 1] });
     b.panel(0.95, 1.7, P.oakDark, { at: [cx + W / 2, 0.2, zc - 2.2], facing: '+x' });
-    b.window(0.5, 0.4, { at: [cx + W / 2, 1.15, zc + 1.6], facing: '+x', frame: P.oakDark, bars: [1, 1] });
-    b.window(0.5, 0.4, { at: [cx - W / 2, 1.15, zc + 0.4], facing: '-x', frame: P.oakDark, bars: [1, 1] });
+    flatWindow(b, 0.5, 0.4, { at: [cx + W / 2, 1.15, zc + 1.6], facing: '+x', frame: P.oakDark, bars: [1, 1] });
+    flatWindow(b, 0.5, 0.4, { at: [cx - W / 2, 1.15, zc + 0.4], facing: '-x', frame: P.oakDark, bars: [1, 1] });
 
     // the yard: trodden earth, a wattle workshop with a lean-to thatch, a barrel-lined well and a rubbish pit
     b.box(6.2, 0.03, 9.5, tint(P.earth, 0.05), { at: [2.4, 0, -3.6], jitter: false });

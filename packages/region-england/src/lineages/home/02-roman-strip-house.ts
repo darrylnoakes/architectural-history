@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam, hurdle } from './shared';
 
 export const romanStripHouse: BuildingDef = {
@@ -88,7 +89,7 @@ export const romanStripHouse: BuildingDef = {
       }
       // small high windows, shuttered
       for (const z of spread(2, zb + 1.4, zf - shopD - 1.4)) {
-        b.window(0.6, 0.6, { at: [(s * W) / 2, 1.9, z], facing: s > 0 ? '+x' : '-x', frame: P.oak, bars: [2, 1] });
+        flatWindow(b, 0.6, 0.6, { at: [(s * W) / 2, 1.9, z], facing: s > 0 ? '+x' : '-x', frame: P.oak, bars: [2, 1] });
       }
     });
 

@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { bar } from './shared';
 
 const UW = 5.3;
@@ -14,7 +15,7 @@ function mullioned(b: Builder, x: number, y: number, z: number, lights: number, 
   const lw = 0.52;
   const m = 0.13;
   const w = lights * lw + (lights + 1) * m;
-  b.window(w, h, { at: [x, y, z], facing, frame: dress, glass: P.windowDark, bars: [lights, 1], border: m });
+  flatWindow(b, w, h, { at: [x, y, z], facing, frame: dress, glass: P.windowDark, bars: [lights, 1], border: m });
   // small leaded panes suggested by a transom of thin glazing bars in each light
   const s = facing === '+z' ? 1 : facing === '-z' ? -1 : 0;
   if (s) {

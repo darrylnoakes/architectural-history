@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 export const sixtiesHouse: BuildingDef = {
   id: 'sixties-house',
@@ -83,7 +84,7 @@ export const sixtiesHouse: BuildingDef = {
     // front: ground floor picture window + cedar panel + door; upper floor tile-hung band with a ribbon window
     const fz = zf;
     const inner = W - 0.6;
-    b.window(3.6, 2.35, { at: [x0 - 1.4, 0.15, fz], facing: '+z', frame: P.white, glass, bars: [2, 1], mat: 'glass', border: 0.07 });
+    flatWindow(b, 3.6, 2.35, { at: [x0 - 1.4, 0.15, fz], facing: '+z', frame: P.white, glass, bars: [2, 1], mat: 'glass', border: 0.07 });
     b.panel(1.6, 2.4, cedar, { at: [x0 + 1.4, 0.1, fz], facing: '+z' });
     for (const x of spread(7, x0 + 0.7, x0 + 2.1)) b.panel(0.03, 2.4, tint(cedar, -0.12), { at: [x, 0.1, fz + 0.03], facing: '+z' });
     b.panel(0.95, 2.1, accent, { at: [x0 + 2.85, 0.1, fz], facing: '+z' });
@@ -92,16 +93,16 @@ export const sixtiesHouse: BuildingDef = {
     // tile-hung upper storey
     b.panel(inner, Hf - g1 - 0.1, hang, { at: [x0, g1, fz], facing: '+z', depth: 0.08 });
     for (let y = g1 + 0.15; y < Hf - 0.2; y += 0.16) b.panel(inner, 0.025, tint(hang, -0.12), { at: [x0, y, fz + 0.08], facing: '+z', depth: 0.02 });
-    b.window(5.6, 1.15, { at: [x0 - 0.2, g1 + 0.95, fz + 0.06], facing: '+z', frame: P.white, glass, bars: [4, 1], mat: 'glass', border: 0.07 });
+    flatWindow(b, 5.6, 1.15, { at: [x0 - 0.2, g1 + 0.95, fz + 0.06], facing: '+z', frame: P.white, glass, bars: [4, 1], mat: 'glass', border: 0.07 });
     b.box(inner, 0.08, 0.35, P.white, { at: [x0, g1 - 0.08, fz + 0.15] });
 
     // back: full-height glazed living room opening to the garden, more tile-hanging
-    b.window(4.8, 2.4, { at: [x0 - 0.8, 0.1, zb + 0.1], facing: '-z', frame: P.white, glass, bars: [3, 1], mat: 'glass', border: 0.07 });
+    flatWindow(b, 4.8, 2.4, { at: [x0 - 0.8, 0.1, zb + 0.1], facing: '-z', frame: P.white, glass, bars: [3, 1], mat: 'glass', border: 0.07 });
     b.panel(inner, Hb - g1 - 0.1, hang, { at: [x0, g1, zb + 0.1], facing: '-z', depth: 0.08 });
-    b.window(3.0, 1.1, { at: [x0 + 1.2, g1 + 0.8, zb + 0.02], facing: '-z', frame: P.white, glass, bars: [2, 1], border: 0.07 });
+    flatWindow(b, 3.0, 1.1, { at: [x0 + 1.2, g1 + 0.8, zb + 0.02], facing: '-z', frame: P.white, glass, bars: [2, 1], border: 0.07 });
     b.box(W + 0.6, 0.12, 2.4, P.paving, { at: [x0, 0, zb - 1.3] }); // patio
     // side windows are few: the cross walls are blank by design
-    b.window(0.6, 1.0, { at: [x0 + W / 2 + 0.01, 3.4, zc + 1.0], facing: '+x', frame: P.white, glass });
+    flatWindow(b, 0.6, 1.0, { at: [x0 + W / 2 + 0.01, 3.4, zc + 1.0], facing: '+x', frame: P.white, glass });
 
     // carport on the right
     const cx = x0 + W / 2 + 1.65;

@@ -1,10 +1,11 @@
 import { P, linspace, tint, type Builder, type BuildingDef, type Facing } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { bargeboard, cantedBay } from './shared';
 
 /** A Gothic window: pointed head, plate glass, a polychrome arch of contrasting brick above. */
 function gothicWin(b: Builder, x: number, y: number, z: number, facing: Facing, w: number, h: number, arch: number, stone: number) {
   b.panel(w + 0.36, h + 0.2, arch, { at: [x, y, z], facing, shape: 'pointed', depth: 0.04 });
-  b.window(w, h, { at: [x, y, z], facing, shape: 'pointed', frame: P.white, bars: [2, 1], border: 0.07 });
+  flatWindow(b, w, h, { at: [x, y, z], facing, shape: 'pointed', frame: P.white, bars: [2, 1], border: 0.07 });
   b.panel(w + 0.3, 0.14, stone, { at: [x, y - 0.12, z], facing, depth: 0.12 });
 }
 
@@ -52,7 +53,7 @@ export const victorianVilla: BuildingDef = {
     b.box(10, 0.3, 0.06, P.castIron, { at: [0.6, H + 4.55, 5.5] });
     for (const x of linspace(14, -4.4, 5.6)) b.cone(0.08, 0.35, P.castIron, { at: [x, H + 4.85, 5.5], segs: 4 });
     // tall chimneys on the gable ends
-    b.sym((s) => b.chimney(1.0, 3.2, 0.8, brick, { at: [-0.5 + s * 5.0, H + 2.6, 5.5], pots: 3 }));
+    b.sym((s) => stack(b, 1.0, 3.2, 0.8, brick, { at: [-0.5 + s * 5.0, H + 2.6, 5.5], pots: 3 }));
 
     // ---- gabled cross-wing on the left with a two-storey canted bay
     const wx = -3.75;
@@ -67,7 +68,7 @@ export const victorianVilla: BuildingDef = {
     for (const fc of faces) {
       const ww = Math.min(1.05, fc.w - 0.3);
       for (const y of [base + 0.5, base + g + 0.5]) {
-        b.window(ww, 2.2, { at: [fc.at[0], y, fc.at[1]], facing: fc.facing, frame: stone, bars: [1, 2], border: 0.1 });
+        flatWindow(b, ww, 2.2, { at: [fc.at[0], y, fc.at[1]], facing: fc.facing, frame: stone, bars: [1, 2], border: 0.1 });
       }
     }
 
@@ -114,7 +115,7 @@ export const victorianVilla: BuildingDef = {
     bands(4.4, 4.6, 2.2, -1.3, 5.6);
     b.gable(4.4, 4.6, 2.6, slate, { at: [2.2, 5.6, -1.3], ridge: 'z', overhang: 0.3, wall: brick });
     gothicWin(b, 2.2, base + 0.6, -3.6, '-z', 1.0, 2.0, band, stone);
-    b.chimney(0.8, 2.6, 0.8, brick, { at: [3.4, 6.4, -1.3], pots: 2 });
+    stack(b, 0.8, 2.6, 0.8, brick, { at: [3.4, 6.4, -1.3], pots: 2 });
 
     // ---- cast-iron and glass conservatory on the right side
     const cx = 7.1;

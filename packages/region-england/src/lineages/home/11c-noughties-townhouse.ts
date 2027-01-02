@@ -1,4 +1,5 @@
 import { P, car, mix, spread, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 type Clad = 'render' | 'board' | 'brick';
 
@@ -118,32 +119,32 @@ export const noughtiesTownhouse: BuildingDef = {
         b.panel(2.4, 2.15, P.white, { at: [lx, 0, zf], facing: '+z' });
         for (const y of [0.53, 1.06, 1.6]) b.panel(2.3, 0.03, tint(P.white, -0.12), { at: [lx, y, zf + 0.06], facing: '+z', depth: 0.02 });
       } else {
-        b.window(1.7, 1.2, { at: [lx, 0.95, zf], facing: '+z', frame, glass, bars: [2, 1], border: 0.07 });
+        flatWindow(b, 1.7, 1.2, { at: [lx, 0.95, zf], facing: '+z', frame, glass, bars: [2, 1], border: 0.07 });
       }
       // front door with a little canopy on brackets
       const door = isOurs ? ours : b.pick([P.doorBlack, P.cladGrey, P.doorGreen, P.white]);
       b.panel(0.95, 2.1, door, { at: [rx, 0.1, zf], facing: '+z' });
-      b.window(0.25, 1.4, { at: [rx, 0.45, zf + 0.06], facing: '+z', frame: door, glass, border: 0.03 });
+      flatWindow(b, 0.25, 1.4, { at: [rx, 0.45, zf + 0.06], facing: '+z', frame: door, glass, border: 0.03 });
       b.gable(1.4, 0.75, 0.3, roof, { at: [rx, 2.45, zf + 0.37], ridge: 'x', thick: 0.06, wall: P.white });
       b.sym((s) => b.beam([rx + s * 0.6, 2.0, zf + 0.02], [rx + s * 0.6, 2.45, zf + 0.65], 0.06, 0.06, P.white));
       b.box(1.3, 0.12, 0.6, P.concrete, { at: [rx, 0, zf + 0.3] });
 
       // first floor: French doors and Juliet balcony to the living room, a stair window
-      b.window(1.5, 2.25, { at: [lx, f + 0.12, cz], facing: '+z', frame, glass, bars: [2, 1], border: 0.07 });
+      flatWindow(b, 1.5, 2.25, { at: [lx, f + 0.12, cz], facing: '+z', frame, glass, bars: [2, 1], border: 0.07 });
       b.box(1.7, 0.05, 0.05, P.castIron, { at: [lx, f + 1.12, zf + 0.2] });
       b.box(1.7, 0.04, 0.04, P.castIron, { at: [lx, f + 0.22, zf + 0.2] });
       for (const x of spread(11, -0.83, 0.83)) b.box(0.025, 0.9, 0.025, P.castIron, { at: [lx + x, f + 0.22, zf + 0.2] });
       b.sym((s) => b.box(0.05, 0.05, 0.2, P.castIron, { at: [lx + s * 0.83, f + 1.12, zf + 0.1] }));
-      b.window(0.8, 1.4, { at: [rx, f + 0.6, zf], facing: '+z', frame, glass, border: 0.07 });
+      flatWindow(b, 0.8, 1.4, { at: [rx, f + 0.6, zf], facing: '+z', frame, glass, border: 0.07 });
       // second floor: bedrooms
-      b.window(1.3, 1.3, { at: [lx, 2 * f + 0.75, cz], facing: '+z', frame, glass, bars: [2, 1], border: 0.07 });
-      b.window(0.8, 1.3, { at: [rx, 2 * f + 0.75, zf], facing: '+z', frame, glass, border: 0.07 });
+      flatWindow(b, 1.3, 1.3, { at: [lx, 2 * f + 0.75, cz], facing: '+z', frame, glass, bars: [2, 1], border: 0.07 });
+      flatWindow(b, 0.8, 1.3, { at: [rx, 2 * f + 0.75, zf], facing: '+z', frame, glass, border: 0.07 });
 
       // back: kitchen-diner doors to the garden, windows above
-      b.window(1.8, 2.1, { at: [cx - 0.6, 0.1, zb], facing: '-z', frame, glass, bars: [2, 1], border: 0.07 });
-      b.window(0.8, 1.0, { at: [cx + 1.4, 1.0, zb], facing: '-z', frame, glass, border: 0.07 });
-      b.window(1.6, 1.4, { at: [cx - 0.6, f + 0.6, zb], facing: '-z', frame, glass, bars: [2, 1], border: 0.07 });
-      for (const x of [cx - 1.1, cx + 1.2]) b.window(1.0, 1.2, { at: [x, 2 * f + 0.8, zb], facing: '-z', frame, glass, border: 0.07 });
+      flatWindow(b, 1.8, 2.1, { at: [cx - 0.6, 0.1, zb], facing: '-z', frame, glass, bars: [2, 1], border: 0.07 });
+      flatWindow(b, 0.8, 1.0, { at: [cx + 1.4, 1.0, zb], facing: '-z', frame, glass, border: 0.07 });
+      flatWindow(b, 1.6, 1.4, { at: [cx - 0.6, f + 0.6, zb], facing: '-z', frame, glass, bars: [2, 1], border: 0.07 });
+      for (const x of [cx - 1.1, cx + 1.2]) flatWindow(b, 1.0, 1.2, { at: [x, 2 * f + 0.8, zb], facing: '-z', frame, glass, border: 0.07 });
       b.box(hw - 0.3, 0.08, 2.0, P.paving, { at: [cx, 0, zb - 1.0], jitter: false });
 
       // forecourt: a bin and cycle store by the pavement
@@ -154,7 +155,7 @@ export const noughtiesTownhouse: BuildingDef = {
       });
     }
     // end windows on the gable walls
-    b.sym((s) => b.window(0.7, 1.2, { at: [s * (W / 2), f + 0.7, zc + 1.2], facing: s > 0 ? '+x' : '-x', frame, glass, border: 0.07 }));
+    b.sym((s) => flatWindow(b, 0.7, 1.2, { at: [s * (W / 2), f + 0.7, zc + 1.2], facing: s > 0 ? '+x' : '-x', frame, glass, border: 0.07 }));
     // a satellite dish on the back wall of one house
     const dishX = b.pick([-4.5, 0, 4.5]) + 1.9;
     b.box(0.05, 0.05, 0.3, P.steel, { at: [dishX, 2 * f + 2.1, zb - 0.15] });

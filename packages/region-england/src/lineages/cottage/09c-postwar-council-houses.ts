@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { gardenShed, postWire, washingLine } from './postwar';
 
 const HW = 5.6; // house width
@@ -54,7 +55,7 @@ export const postwarCouncilHouses: BuildingDef = {
     b.box(L + 0.04, 0.12, D + 0.04, tint(brick, -0.05), { at: [0, PL + G - 0.06, ZC] }); // floor band
     b.gable(L, D, RISE, tile, { at: [0, H, ZC], overhang: 0.3, thick: 0.13, wall: brick });
     // stacks on the ridge at the party walls, each serving two houses
-    for (const x of [-L / 2 + HW, L / 2 - HW]) b.chimney(0.9, RISE + 0.75, 0.7, brick, { at: [x, H + 0.4, ZC], pots: 2 });
+    for (const x of [-L / 2 + HW, L / 2 - HW]) stack(b, 0.9, RISE + 0.75, 0.7, brick, { at: [x, H + 0.4, ZC], pots: 2 });
 
     for (let i = 0; i < 4; i++) {
       const x = hx(i);
@@ -66,20 +67,20 @@ export const postwarCouncilHouses: BuildingDef = {
       b.panel(1.0, 2.1, door, { at: [dx, PL, ZF], facing: '+z', depth: 0.06 });
       // a narrow hall window beside the door, towards the middle of the house
       const side = -ds;
-      b.window(0.5, 0.9, { at: [dx + side * 0.78, PL + 1.0, ZF], facing: '+z', frame: steel, border: 0.05 });
+      flatWindow(b, 0.5, 0.9, { at: [dx + side * 0.78, PL + 1.0, ZF], facing: '+z', frame: steel, border: 0.05 });
       b.box(1.9, 0.1, 1.0, P.concreteWhite, { at: [dx + side * 0.25, PL + 2.25, ZF + 0.5] });
       b.box(1.2, PL, 0.5, P.concrete, { at: [dx, 0, ZF + 0.25] });
       // wide living-room window below, two bedroom windows above
-      b.window(2.5, 1.35, { at: [wx, PL + 0.85, ZF], facing: '+z', frame: steel, bars: [4, 2], border: 0.06 });
+      flatWindow(b, 2.5, 1.35, { at: [wx, PL + 0.85, ZF], facing: '+z', frame: steel, bars: [4, 2], border: 0.06 });
       b.box(2.6, 0.08, 0.16, P.concrete, { at: [wx, PL + 0.8, ZF + 0.06] });
-      b.window(1.9, 1.15, { at: [wx, PL + G + 0.75, ZF], facing: '+z', frame: steel, bars: [3, 2], border: 0.06 });
-      b.window(0.9, 1.05, { at: [dx, PL + G + 0.85, ZF], facing: '+z', frame: steel, bars: [1, 2], border: 0.06 });
+      flatWindow(b, 1.9, 1.15, { at: [wx, PL + G + 0.75, ZF], facing: '+z', frame: steel, bars: [3, 2], border: 0.06 });
+      flatWindow(b, 0.9, 1.05, { at: [dx, PL + G + 0.85, ZF], facing: '+z', frame: steel, bars: [1, 2], border: 0.06 });
       // back: kitchen window and back door, bathroom and bedroom above
       b.panel(0.85, 2.0, door, { at: [dx, PL, ZB], facing: '-z', depth: 0.06 });
       b.box(1.0, PL, 0.5, P.concrete, { at: [dx, 0, ZB - 0.25] });
-      b.window(1.5, 1.1, { at: [wx + ds * 0.3, PL + 1.0, ZB], facing: '-z', frame: steel, bars: [3, 1], border: 0.06 });
-      b.window(1.8, 1.15, { at: [wx, PL + G + 0.75, ZB], facing: '-z', frame: steel, bars: [3, 2], border: 0.06 });
-      b.window(0.7, 0.8, { at: [dx, PL + G + 1.05, ZB], facing: '-z', frame: steel, bars: [1, 1], border: 0.05 });
+      flatWindow(b, 1.5, 1.1, { at: [wx + ds * 0.3, PL + 1.0, ZB], facing: '-z', frame: steel, bars: [3, 1], border: 0.06 });
+      flatWindow(b, 1.8, 1.15, { at: [wx, PL + G + 0.75, ZB], facing: '-z', frame: steel, bars: [3, 2], border: 0.06 });
+      flatWindow(b, 0.7, 0.8, { at: [dx, PL + G + 1.05, ZB], facing: '-z', frame: steel, bars: [1, 1], border: 0.05 });
 
       // front garden: lawn, a path, a dwarf wall with concrete coping
       const g0 = x - HW / 2;

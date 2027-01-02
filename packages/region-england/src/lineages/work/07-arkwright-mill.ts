@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BANK, WATER, riverWall, waterwheel, water } from './shared';
 
 /** The spinning mill's fixed plan: the long block on the bank. */
@@ -23,10 +24,10 @@ export function spinningMill(b: Builder, brick: number, stone: number, frame: nu
   b.box(4.6, 0.2, 0.7, stone, { at: [mx, H - 0.3, fz + 0.25] });
   for (let f = 1; f < N - 1; f++) {
     const y = 0.5 + f * S + 0.5;
-    b.window(1.1, 1.9, { at: [mx, y, fz + 0.5], facing: '+z', shape: 'round', frame, bars: [2, 3] });
-    b.sym((s) => b.window(0.6, 1.5, { at: [mx + s * 0.95, y, fz + 0.5], facing: '+z', frame, bars: [1, 3] }));
+    flatWindow(b, 1.1, 1.9, { at: [mx, y, fz + 0.5], facing: '+z', shape: 'round', frame, bars: [2, 3] });
+    b.sym((s) => flatWindow(b, 0.6, 1.5, { at: [mx + s * 0.95, y, fz + 0.5], facing: '+z', frame, bars: [1, 3] }));
   }
-  b.window(2.0, 1.0, { at: [mx, 0.5 + (N - 1) * S + 0.6, fz + 0.5], facing: '+z', shape: 'segmental', frame, bars: [3, 1] });
+  flatWindow(b, 2.0, 1.0, { at: [mx, 0.5 + (N - 1) * S + 0.6, fz + 0.5], facing: '+z', shape: 'segmental', frame, bars: [3, 1] });
   b.panel(1.5, 2.4, P.doorGreen, { at: [mx, 0.5, fz + 0.5], facing: '+z', shape: 'round' });
   b.panel(1.9, 2.7, stone, { at: [mx, 0.5, fz + 0.48], facing: '+z', shape: 'round', depth: 0.04 });
   // bell cupola on the ridge above the stair bay
@@ -42,7 +43,7 @@ export function spinningMill(b: Builder, brick: number, stone: number, frame: nu
   for (let f = 0; f < N; f++) {
     const y = 0.5 + f * S + 0.75;
     for (const x of bays) {
-      b.window(1.0, 1.45, { at: [mx + x, y, fz], facing: '+z', frame, border: 0.08 });
+      flatWindow(b, 1.0, 1.45, { at: [mx + x, y, fz], facing: '+z', frame, border: 0.08 });
       b.panel(0.9, 1.4, P.windowDark, { at: [mx + x, y, mz - D / 2], facing: '-z' });
     }
     b.sym((s) => {
@@ -67,10 +68,10 @@ export function spinningMill(b: Builder, brick: number, stone: number, frame: nu
   b.panel(1.0, 2.2, P.doorBlack, { at: [cx, 0.2, cz + 2.3], facing: '+z' });
   b.panel(1.6, 0.6, frame, { at: [cx, 2.4, cz + 2.3], facing: '+z', shape: 'segmental' });
   b.sym((s) => {
-    b.window(1.0, 1.6, { at: [cx + s * 2.0, 0.9, cz + 2.3], facing: '+z', frame, bars: [2, 3] });
-    b.window(1.0, 1.6, { at: [cx + s * 2.0, 3.6, cz + 2.3], facing: '+z', frame, bars: [2, 3] });
+    flatWindow(b, 1.0, 1.6, { at: [cx + s * 2.0, 0.9, cz + 2.3], facing: '+z', frame, bars: [2, 3] });
+    flatWindow(b, 1.0, 1.6, { at: [cx + s * 2.0, 3.6, cz + 2.3], facing: '+z', frame, bars: [2, 3] });
   });
-  b.window(1.0, 1.6, { at: [cx, 3.6, cz + 2.3], facing: '+z', frame, bars: [2, 3] });
+  flatWindow(b, 1.0, 1.6, { at: [cx, 3.6, cz + 2.3], facing: '+z', frame, bars: [2, 3] });
   b.chimney(0.7, 1.4, 0.7, brick, { at: [cx - 2.6, 6.6, cz], pots: 2 });
   b.box(19.6, 1.8, 0.4, brick, { at: [-0.85, 0, 10.2] });
   b.box(3.2, 1.8, 0.4, brick, { at: [-16.0, 0, 10.2] });

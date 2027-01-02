@@ -1,4 +1,5 @@
 import { P, tint, mix, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../detail';
 import { cow } from '../lineages/home/shared';
 import { BARN, HOUSE, TRACK, ROAD_Z, barn, barnDoors, cart, farmhouse, fieldGate, pond, quickset, roadHedge, roundRick } from './farm-shared';
 
@@ -90,8 +91,8 @@ export const enclosureFarm: BuildingDef = {
       b.panel(1.2, 0.07, P.timberBlack, { at: [sx + sw / 2, 1.1, sz + z], facing: '+x', depth: 0.09 });
       b.panel(1.5, 0.25, tint(brick, 0.06), { at: [sx + sw / 2, 2.17, sz + z], facing: '+x', depth: 0.03 });
     }
-    for (const z of [-6.2, -0.7, 4.8]) b.window(0.8, 0.7, { at: [sx + sw / 2, 1.5, sz + z], facing: '+x', frame: P.oak, bars: [3, 1] });
-    for (const z of [-5, 3]) b.window(0.7, 0.6, { at: [sx - sw / 2, 1.8, sz + z], facing: '-x', frame: P.oak, bars: [2, 1] });
+    for (const z of [-6.2, -0.7, 4.8]) flatWindow(b, 0.8, 0.7, { at: [sx + sw / 2, 1.5, sz + z], facing: '+x', frame: P.oak, bars: [3, 1] });
+    for (const z of [-5, 3]) flatWindow(b, 0.7, 0.6, { at: [sx - sw / 2, 1.8, sz + z], facing: '-x', frame: P.oak, bars: [2, 1] });
     // pitching door to the hayloft in the gable facing the house
     b.panel(1.0, 1.1, P.oakDark, { at: [sx, sh + 0.2, sz + sl / 2], facing: '+z' });
     b.panel(1.0, 2.0, P.oakDark, { at: [sx, 0.02, sz + sl / 2], facing: '+z' });

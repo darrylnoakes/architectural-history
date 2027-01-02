@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { arcade, arch, archWindow, columns } from './shared';
 
 type F = '+z' | '-z' | '+x' | '-x';
@@ -10,7 +11,7 @@ function venetian(b: Builder, at: [number, number, number], facing: F, stone: nu
     b.panel(4.4, 0.25, stone, { at: [0, -0.25, 0], depth: 0.15 }); // sill
     archWindow(b, 1.5, 3.6, { shape: 'round', frame: P.white, mullion: true, border: 0.1 });
     b.sym((s) => {
-      b.window(0.9, 2.5, { at: [s * 1.55, 0, 0], frame: P.white, bars: [2, 3], border: 0.08 });
+      flatWindow(b, 0.9, 2.5, { at: [s * 1.55, 0, 0], frame: P.white, bars: [2, 3], border: 0.08 });
       b.panel(0.22, 2.5, stone, { at: [s * 0.95, 0, 0], depth: 0.12 }); // pilasters
       b.panel(0.22, 2.5, stone, { at: [s * 2.1, 0, 0], depth: 0.12 });
       b.panel(1.4, 0.22, stone, { at: [s * 1.55, 2.5, 0], depth: 0.14 }); // entablature over side lights
@@ -24,7 +25,7 @@ function pedWindow(b: Builder, at: [number, number, number], facing: F, stone: n
   const ang = { '+z': 0, '-z': Math.PI, '+x': Math.PI / 2, '-x': -Math.PI / 2 }[facing];
   b.group({ at, rotY: ang }, () => {
     b.panel(1.6, 3.0, stone, { at: [0, -0.1, 0], depth: 0.06 });
-    b.window(1.3, 2.8, { frame: P.white, bars: [3, 4], border: 0.08 });
+    flatWindow(b, 1.3, 2.8, { frame: P.white, bars: [3, 4], border: 0.08 });
     b.panel(1.9, 0.18, stone, { at: [0, 3.0, 0], depth: 0.2 });
     if (seg) b.panel(1.9, 0.5, stone, { at: [0, 3.15, 0], shape: 'segmental', depth: 0.18 });
     else b.extrude([[-0.95, 0], [0.95, 0], [0, 0.55]], 0.25, stone, { at: [0, 3.17, 0.12] });
@@ -111,7 +112,7 @@ export const palladianHall: BuildingDef = {
         const fx = s * (x - (i ? 0 : 0.8));
         archWindow(b, 1.2, 2.4, { at: [fx, 1.1, FZ], facing: '+z', shape: 'round', frame: P.white, mullion: true });
         pedWindow(b, [fx, G + 1.1, FZ - 0.1], '+z', stone, i === 1);
-        b.window(1.2, 1.4, { at: [fx, 10.6, FZ - 0.1], facing: '+z', frame: P.white, bars: [3, 2] });
+        flatWindow(b, 1.2, 1.4, { at: [fx, 10.6, FZ - 0.1], facing: '+z', frame: P.white, bars: [3, 2] });
       }
     }
     // the ends: a Venetian window to the courtroom, sashes either side
@@ -122,16 +123,16 @@ export const palladianHall: BuildingDef = {
       for (const z of [ZC - 5, ZC + 5]) {
         archWindow(b, 1.2, 2.4, { at: [s * W / 2, 1.1, z], facing: f, shape: 'round', frame: P.white, mullion: true });
         pedWindow(b, [ex, G + 1.1, z], f, stone, false);
-        b.window(1.2, 1.4, { at: [ex, 10.6, z], facing: f, frame: P.white, bars: [3, 2] });
+        flatWindow(b, 1.2, 1.4, { at: [ex, 10.6, z], facing: f, frame: P.white, bars: [3, 2] });
       }
-      b.window(1.2, 1.4, { at: [ex, 10.6, ZC], facing: f, frame: P.white, bars: [3, 2] });
+      flatWindow(b, 1.2, 1.4, { at: [ex, 10.6, ZC], facing: f, frame: P.white, bars: [3, 2] });
     });
     // the back: plainer, seven bays
     for (const x of spread(7, -W / 2 + 1.5, W / 2 - 1.5)) {
       const bz = ZC - D / 2;
       archWindow(b, 1.2, 2.4, { at: [x, 1.1, bz], facing: '-z', shape: 'round', frame: P.white, mullion: true });
-      b.window(1.3, 2.8, { at: [x, G + 1.1, bz + 0.1], facing: '-z', frame: P.white, bars: [3, 4] });
-      b.window(1.2, 1.4, { at: [x, 10.6, bz + 0.1], facing: '-z', frame: P.white, bars: [3, 2] });
+      flatWindow(b, 1.3, 2.8, { at: [x, G + 1.1, bz + 0.1], facing: '-z', frame: P.white, bars: [3, 4] });
+      flatWindow(b, 1.2, 1.4, { at: [x, 10.6, bz + 0.1], facing: '-z', frame: P.white, bars: [3, 2] });
     }
     venetian(b, [0, G + 1.2, ZC - D / 2 + 0.1], '-z', stone);
     arch(b, 1.6, 2.8, P.doorGreen, { at: [0, 0, ZC - D / 2], facing: '-z', shape: 'round' });
@@ -144,9 +145,9 @@ export const palladianHall: BuildingDef = {
       b.box(6.4, 0.5, 9.4, stone, { at: [px, 7.0, ZC + 1] });
       b.hip(6, 9, 2.4, P.slate, { at: [px, 7.5, ZC + 1] });
       archWindow(b, 1.2, 2.2, { at: [px, 0.9, ZC + 5.5], facing: '+z', shape: 'round', frame: P.white, mullion: true });
-      b.window(1.2, 2.2, { at: [px, 4.2, ZC + 5.5], facing: '+z', frame: P.white, bars: [2, 3] });
-      b.window(1.2, 2.2, { at: [px, 4.2, ZC - 3.5], facing: '-z', frame: P.white, bars: [2, 3] });
-      b.window(1.2, 2.2, { at: [px + s * 3, 4.2, ZC + 1], facing: s > 0 ? '+x' : '-x', frame: P.white, bars: [2, 3] });
+      flatWindow(b, 1.2, 2.2, { at: [px, 4.2, ZC + 5.5], facing: '+z', frame: P.white, bars: [2, 3] });
+      flatWindow(b, 1.2, 2.2, { at: [px, 4.2, ZC - 3.5], facing: '-z', frame: P.white, bars: [2, 3] });
+      flatWindow(b, 1.2, 2.2, { at: [px + s * 3, 4.2, ZC + 1], facing: s > 0 ? '+x' : '-x', frame: P.white, bars: [2, 3] });
       // screen wall with a niche, linking pavilion to main block
       b.box(2.4, 4.6, 0.8, stone, { at: [s * 14.2, 0, ZC + 4] });
       b.box(2.6, 0.3, 1, stone, { at: [s * 14.2, 4.6, ZC + 4] });

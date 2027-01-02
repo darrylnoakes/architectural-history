@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { arcLathe, arcade, arch, archWindow, columns } from './shared';
 
 /** Red tile bonding courses wrapped round a block: the stripes that mark Roman masonry in Britain. */
@@ -94,7 +95,7 @@ export const forumBasilica: BuildingDef = {
       // shop doors to the colonnade, small windows to the outside street
       for (const z of spread(5, WZ0 + 1, 12)) {
         b.panel(1.6, 2.6, P.oak, { at: [s * 15.5, 0, z], facing: s > 0 ? '-x' : '+x' });
-        b.window(0.7, 0.9, { at: [s * 20.5, 3, z], facing: s > 0 ? '+x' : '-x', frame: plaster });
+        flatWindow(b, 0.7, 0.9, { at: [s * 20.5, 3, z], facing: s > 0 ? '+x' : '-x', frame: plaster });
       }
       // colonnade along the courtyard side
       columns(b, 6, 3, 0.26, 4.2, col, { at: [s * 13.4, 0, 2], axis: 'z', order: 'tuscan' });
@@ -113,7 +114,7 @@ export const forumBasilica: BuildingDef = {
       b.gable(11.5, FD, 1.5, tile, { at: [cx, FH, FZ], overhang: 0.35 });
       for (const x of spread(3, 4.6, 13.4)) {
         b.panel(1.6, 2.6, P.oak, { at: [s * x, 0, FZ + FD / 2], facing: '+z' });
-        b.window(0.7, 0.9, { at: [s * x, 3.2, FZ + FD / 2], facing: '+z', frame: plaster });
+        flatWindow(b, 0.7, 0.9, { at: [s * x, 3.2, FZ + FD / 2], facing: '+z', frame: plaster });
       }
     });
     // inner colonnade of the front range

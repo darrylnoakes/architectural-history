@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { yardRanges } from './05-galleried-inn';
 import { ground, hangingSign } from './shared';
 
@@ -19,7 +20,7 @@ function coach(b: Builder, body: number) {
   b.box(2.5, 0.4, 1.55, P.black, { at: [0, 2.0, 0] });
   b.box(2.2, 0.1, 1.4, P.black, { at: [0, 2.6, 0] });
   b.box(1.4, 0.5, 1.2, tint(P.mud, -0.1), { at: [-0.1, 2.5, 0] });
-  b.sym((s) => b.window(0.7, 0.55, { at: [0.0, 1.55, s * 0.76], facing: s > 0 ? '+z' : '-z', frame: P.black, border: 0.06 }));
+  b.sym((s) => flatWindow(b, 0.7, 0.55, { at: [0.0, 1.55, s * 0.76], facing: s > 0 ? '+z' : '-z', frame: P.black, border: 0.06 }));
   b.box(0.7, 0.6, 1.4, P.black, { at: [1.55, 1.3, 0] }); // driver's box
   b.box(0.5, 0.1, 1.4, P.black, { at: [1.6, 1.9, 0] });
   b.box(1.2, 0.08, 0.08, P.oakDark, { at: [2.4, 0.6, 0] }); // pole
@@ -104,7 +105,7 @@ export const georgianCoachingInn: BuildingDef = {
 
     // front windows: tall 6-over-6 sashes, keystones over the ground and first floors
     const sashWin = (x: number, y: number, h: number, rows: number, key: boolean) => {
-      b.window(1.25, h, { at: [x, y, ZF], facing: '+z', frame: sash, bars: [3, rows], border: 0.09 });
+      flatWindow(b, 1.25, h, { at: [x, y, ZF], facing: '+z', frame: sash, bars: [3, rows], border: 0.09 });
       b.box(1.45, 0.08, 0.16, stone, { at: [x, y - 0.08, ZF + 0.05] });
       if (key) {
         b.panel(1.45, 0.28, brick === P.brickOrange ? P.brickRed : tint(brick, 0.08), { at: [x, y + h, ZF], facing: '+z', depth: 0.04 });
@@ -118,8 +119,8 @@ export const georgianCoachingInn: BuildingDef = {
       sashWin(x, G + F1 + 0.6, 1.55, 3, false);
     }
     // Venetian window over the arch
-    b.window(1.3, 2.0, { at: [0, G + 1.4, ZF], facing: '+z', frame: sash, shape: 'round', bars: [3, 4], border: 0.09 });
-    b.sym((s) => b.window(0.7, 1.45, { at: [s * 1.12, G + 1.4, ZF], facing: '+z', frame: sash, bars: [2, 3], border: 0.08 }));
+    flatWindow(b, 1.3, 2.0, { at: [0, G + 1.4, ZF], facing: '+z', frame: sash, shape: 'round', bars: [3, 4], border: 0.09 });
+    b.sym((s) => flatWindow(b, 0.7, 1.45, { at: [s * 1.12, G + 1.4, ZF], facing: '+z', frame: sash, bars: [2, 3], border: 0.08 }));
     b.sym((s) => b.panel(0.12, 1.45, stone, { at: [s * 0.78, G + 1.4, ZF], facing: '+z', depth: 0.09 }));
     b.box(2.9, 0.12, 0.18, stone, { at: [0, G + 1.3, ZF + 0.06] });
     sashWin(0, G + F1 + 0.6, 1.55, 3, false);
@@ -141,13 +142,13 @@ export const georgianCoachingInn: BuildingDef = {
 
     // back of the street range: plainer sashes and a stair window
     // (the old side ranges butt against it beyond x = ±5.5, so only the middle shows to the yard)
-    b.window(1.2, 1.5, { at: [0, G + F1 + 0.6, ZFB], facing: '-z', frame: sash, bars: [3, 3] });
-    b.window(1.3, 2.8, { at: [-3.3, 4.6, ZFB], facing: '-z', frame: sash, shape: 'round', bars: [3, 5] });
+    flatWindow(b, 1.2, 1.5, { at: [0, G + F1 + 0.6, ZFB], facing: '-z', frame: sash, bars: [3, 3] });
+    flatWindow(b, 1.3, 2.8, { at: [-3.3, 4.6, ZFB], facing: '-z', frame: sash, shape: 'round', bars: [3, 5] });
     b.panel(1.1, 2.3, door, { at: [3.3, 0.5, ZFB], facing: '-z' });
     // ends of the street range
     b.sym((s) => {
       for (const z of [ZFB + 2, ZF - 2]) {
-        b.window(1.2, 2.2, { at: [s * XO, G + 0.7, z], facing: s > 0 ? '+x' : '-x', frame: sash, bars: [3, 4] });
+        flatWindow(b, 1.2, 2.2, { at: [s * XO, G + 0.7, z], facing: s > 0 ? '+x' : '-x', frame: sash, bars: [3, 4] });
       }
     });
 

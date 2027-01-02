@@ -1,4 +1,5 @@
 import { P, linspace, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { beam } from './shared';
 
 type Side = '+z' | '-z' | '+x' | '-x';
@@ -76,9 +77,9 @@ export const artsAndCraftsHouse: BuildingDef = {
     b.gable(gw, gz1 - gz0 + 0.4, 3.0, slate, { at: [gx, H, (gz0 + gz1) / 2 + 0.2], ridge: 'z', overhang: 0.45, wall: render, thick: 0.18 });
     b.box(gw - 0.2, 0.12, 0.08, tint(render, -0.1), { at: [gx, H - 0.06, gz1 + 0.02] });
     // a wide window of the hall in the gable front, small one in the apex
-    b.window(3.6, 1.6, { at: [gx, 1.1, gz1], facing: '+z', frame: stone, bars: [6, 2], border: 0.12 });
-    b.window(2.6, 1.0, { at: [gx, 3.5, gz1], facing: '+z', frame: stone, bars: [4, 2], border: 0.12 });
-    b.window(0.8, 0.7, { at: [gx, H + 0.9, gz1 + 0.2], facing: '+z', frame: stone, bars: [2, 1] });
+    flatWindow(b, 3.6, 1.6, { at: [gx, 1.1, gz1], facing: '+z', frame: stone, bars: [6, 2], border: 0.12 });
+    flatWindow(b, 2.6, 1.0, { at: [gx, 3.5, gz1], facing: '+z', frame: stone, bars: [4, 2], border: 0.12 });
+    flatWindow(b, 0.8, 0.7, { at: [gx, H + 0.9, gz1 + 0.2], facing: '+z', frame: stone, bars: [2, 1] });
 
     // ---- battered buttresses at the corners and along the front
     for (const sx of [-1, 1]) {
@@ -94,7 +95,7 @@ export const artsAndCraftsHouse: BuildingDef = {
     // ---- long bands of leaded casements in stone mullions
     const band = (x: number, y: number, z: number, w: number, h: number, facing: Side) => {
       const lights = Math.max(2, Math.round(w / 0.55));
-      b.window(w, h, { at: [x, y, z], facing, frame: stone, bars: [lights, 2], border: 0.1 });
+      flatWindow(b, w, h, { at: [x, y, z], facing, frame: stone, bars: [lights, 2], border: 0.1 });
     };
     band(-5.4, 3.3, zf, 5.4, 1.15, '+z');
     band(-5.4, 0.9, zf, 3.8, 1.4, '+z');

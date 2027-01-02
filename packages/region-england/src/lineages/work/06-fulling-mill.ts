@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { BANK, WATER, jetty, riverWall, waterwheel } from './shared';
 
 /** A tenter frame running along X, `len` long, with a length of cloth stretched on it. */
@@ -74,10 +75,10 @@ export const fullingMill: BuildingDef = {
       });
     }
     b.box(2.2, 0.6, 0.8, P.oakDark, { at: [mx - 1.5, plinth, fz - 0.8] });
-    b.sym((s) => b.window(1.4, 1.0, { at: [mx + 2.0 + s * 1.6, plinth + 1.2, fz], facing: '+z', frame: oak, bars: [3, 1] }));
-    b.window(1.6, 1.0, { at: [mx, plinth + H1 + 0.7, fz], facing: '+z', frame: oak, bars: [4, 1] });
-    b.window(1.6, 1.0, { at: [mx + 3.5, plinth + H1 + 0.7, mz - D / 2], facing: '-z', frame: oak, bars: [4, 1] });
-    b.window(1.6, 1.0, { at: [mx - 3.5, plinth + H1 + 0.7, mz - D / 2], facing: '-z', frame: oak, bars: [4, 1] });
+    b.sym((s) => flatWindow(b, 1.4, 1.0, { at: [mx + 2.0 + s * 1.6, plinth + 1.2, fz], facing: '+z', frame: oak, bars: [3, 1] }));
+    flatWindow(b, 1.6, 1.0, { at: [mx, plinth + H1 + 0.7, fz], facing: '+z', frame: oak, bars: [4, 1] });
+    flatWindow(b, 1.6, 1.0, { at: [mx + 3.5, plinth + H1 + 0.7, mz - D / 2], facing: '-z', frame: oak, bars: [4, 1] });
+    flatWindow(b, 1.6, 1.0, { at: [mx - 3.5, plinth + H1 + 0.7, mz - D / 2], facing: '-z', frame: oak, bars: [4, 1] });
     // the wheel on the river side
     const wz = BANK - 0.95;
     const wr = 2.5;
@@ -110,10 +111,10 @@ export const fullingMill: BuildingDef = {
     b.gable(ww, wd + jet, 3.5, tile, { at: [wx, wtop, wkz + jet / 2], overhang: 0.3, wall: plaster });
     // ground floor: door and windows; upper floor: a long band of mullioned windows for the looms
     b.panel(1.0, 2.1, P.doorRed, { at: [wx - 4.5, 0.4, wfz], facing: '+z', shape: 'segmental' });
-    b.window(1.8, 1.1, { at: [wx - 1.5, 1.4, wfz], facing: '+z', frame: oak, bars: [3, 1] });
-    b.window(1.8, 1.1, { at: [wx + 2.5, 1.4, wfz], facing: '+z', frame: oak, bars: [3, 1] });
-    b.window(8.4, 1.05, { at: [wx + 1.4, 0.4 + g1 + 0.8, wfz + jet], facing: '+z', frame: oak, bars: [12, 1] });
-    b.window(3.0, 1.0, { at: [wx, 0.4 + g1 + 0.8, wkz - wd / 2], facing: '-z', frame: oak, bars: [5, 1] });
+    flatWindow(b, 1.8, 1.1, { at: [wx - 1.5, 1.4, wfz], facing: '+z', frame: oak, bars: [3, 1] });
+    flatWindow(b, 1.8, 1.1, { at: [wx + 2.5, 1.4, wfz], facing: '+z', frame: oak, bars: [3, 1] });
+    flatWindow(b, 8.4, 1.05, { at: [wx + 1.4, 0.4 + g1 + 0.8, wfz + jet], facing: '+z', frame: oak, bars: [12, 1] });
+    flatWindow(b, 3.0, 1.0, { at: [wx, 0.4 + g1 + 0.8, wkz - wd / 2], facing: '-z', frame: oak, bars: [5, 1] });
     // brick chimney stack on the +X gable, with clustered shafts
     const cx = wx + ww / 2 + 0.5;
     b.box(1.6, wtop + 2.6, 1.4, brick, { at: [cx, 0, wkz] });

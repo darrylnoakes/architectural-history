@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type Facing, type Vec3 } from '@ah/kit';
+import { flatWindow, pales } from '../../detail';
 
 /** A squared timber (or any bar) running from p0 to p1 in 3D, w wide and h deep. */
 export function beam(b: Builder, p0: Vec3, p1: Vec3, w: number, h: number, color: number): void {
@@ -65,11 +66,7 @@ export function hurdle(b: Builder, x0: number, z0: number, x1: number, z1: numbe
 /** A simple post-and-rail or picket fence along X or Z. */
 export function paling(b: Builder, x0: number, z0: number, x1: number, z1: number, h: number, color: number, gap = 0.18): void {
   const len = Math.hypot(x1 - x0, z1 - z0);
-  const n = Math.max(2, Math.round(len / gap));
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    b.box(0.07, h, 0.07, color, { at: [x0 + (x1 - x0) * t, 0, z0 + (z1 - z0) * t], jitter: false });
-  }
+  pales(b, x0, z0, x1, z1, h, color, gap);
   b.group({ at: [(x0 + x1) / 2, 0, (z0 + z1) / 2], rotY: Math.atan2(x1 - x0, z1 - z0) }, () => {
     b.box(0.04, 0.07, len, color, { at: [0, h * 0.25, 0] });
     b.box(0.04, 0.07, len, color, { at: [0, h * 0.75, 0] });
@@ -97,7 +94,7 @@ export function sash(
   panes: [number, number],
   o: { frame?: number; shape?: 'rect' | 'segmental' | 'round' } = {},
 ): void {
-  b.window(w, h, { at, facing, frame: o.frame ?? P.white, bars: panes, border: 0.08, shape: o.shape ?? 'rect' });
+  flatWindow(b, w, h, { at, facing, frame: o.frame ?? P.white, bars: panes, border: 0.08, shape: o.shape ?? 'rect' });
 }
 
 /** A ground-level path or yard surface, a thin slab just above the grass. */

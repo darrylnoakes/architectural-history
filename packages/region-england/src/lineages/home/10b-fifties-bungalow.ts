@@ -1,4 +1,5 @@
 import { P, car, mix, spread, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { paling } from './shared';
 
 export const fiftiesBungalow: BuildingDef = {
@@ -72,7 +73,7 @@ export const fiftiesBungalow: BuildingDef = {
     // one chimney for the sitting-room fire, with the television aerial strapped to it
     const chx = x0 - 1.2;
     const chz = zc - 0.6;
-    b.chimney(0.62, 1.95, 0.5, brick, { at: [chx, H + 1.3, chz], pots: 1 });
+    stack(b, 0.62, 1.95, 0.5, brick, { at: [chx, H + 1.3, chz], pots: 1 });
     const top = H + 3.25;
     b.box(0.04, 1.5, 0.04, P.aluminium, { at: [chx + 0.36, top - 0.6, chz] });
     b.box(0.04, 0.04, 1.1, P.aluminium, { at: [chx + 0.36, top + 0.8, chz] });
@@ -87,29 +88,29 @@ export const fiftiesBungalow: BuildingDef = {
     b.box(bw, Hb - sill, bd, rough, { at: [bx, sill, zf + bd / 2] });
     b.box(bw + 0.05, 0.07, bd + 0.03, tint(brick, -0.08), { at: [bx, sill - 0.04, zf + bd / 2] });
     b.hip(bw + 0.2, bd * 2, H - Hb, tile, { at: [bx, Hb, zf], overhang: 0.15 });
-    b.window(bw - 0.2, 1.25, { at: [bx, sill + 0.05, zf + bd], facing: '+z', frame, glass, bars: [3, 3], border: 0.06 });
-    b.sym((s) => b.window(0.6, 1.25, { at: [bx + s * (bw / 2), sill + 0.05, zf + bd / 2], facing: s > 0 ? '+x' : '-x', frame, glass, bars: [1, 3], border: 0.06 }));
+    flatWindow(b, bw - 0.2, 1.25, { at: [bx, sill + 0.05, zf + bd], facing: '+z', frame, glass, bars: [3, 3], border: 0.06 });
+    b.sym((s) => flatWindow(b, 0.6, 1.25, { at: [bx + s * (bw / 2), sill + 0.05, zf + bd / 2], facing: s > 0 ? '+x' : '-x', frame, glass, bars: [1, 3], border: 0.06 }));
 
     // front door with a flat concrete canopy and a step
     const dx = x0 + 1.4;
     b.panel(0.85, 2.0, door, { at: [dx, 0.15, zf], facing: '+z' });
-    b.window(0.45, 0.9, { at: [dx, 0.95, zf + 0.06], facing: '+z', frame: door, glass, bars: [1, 3], border: 0.05 });
-    b.window(0.3, 1.7, { at: [dx + 0.65, 0.3, zf], facing: '+z', frame, glass, bars: [1, 4], border: 0.05 }); // side light
+    flatWindow(b, 0.45, 0.9, { at: [dx, 0.95, zf + 0.06], facing: '+z', frame: door, glass, bars: [1, 3], border: 0.05 });
+    flatWindow(b, 0.3, 1.7, { at: [dx + 0.65, 0.3, zf], facing: '+z', frame, glass, bars: [1, 4], border: 0.05 }); // side light
     b.box(1.7, 0.1, 0.95, P.concreteWhite, { at: [dx + 0.1, 2.25, zf + 0.47] });
     b.box(1.3, 0.15, 0.55, P.concrete, { at: [dx, 0, zf + 0.27] });
     // window to the front bedroom
-    b.window(1.8, 1.25, { at: [x0 + 3.3, sill + 0.05, zf], facing: '+z', frame, glass, bars: [3, 3], border: 0.06 });
+    flatWindow(b, 1.8, 1.25, { at: [x0 + 3.3, sill + 0.05, zf], facing: '+z', frame, glass, bars: [3, 3], border: 0.06 });
 
     // back: kitchen and bedroom windows, back door under a small canopy
-    b.window(1.2, 0.95, { at: [x0 + 1.4, 1.15, zb], facing: '-z', frame, glass, bars: [2, 3], border: 0.06 });
+    flatWindow(b, 1.2, 0.95, { at: [x0 + 1.4, 1.15, zb], facing: '-z', frame, glass, bars: [2, 3], border: 0.06 });
     b.panel(0.8, 2.0, P.cream, { at: [x0 + 2.75, 0.1, zb], facing: '-z' });
-    b.window(0.4, 0.8, { at: [x0 + 2.75, 1.05, zb - 0.06], facing: '-z', frame: P.cream, glass, border: 0.04 });
+    flatWindow(b, 0.4, 0.8, { at: [x0 + 2.75, 1.05, zb - 0.06], facing: '-z', frame: P.cream, glass, border: 0.04 });
     b.box(1.2, 0.08, 0.7, P.concreteWhite, { at: [x0 + 2.75, 2.2, zb - 0.35] });
-    for (const x of [x0 - 2.6, x0 - 0.3]) b.window(1.6, 1.25, { at: [x, sill + 0.05, zb], facing: '-z', frame, glass, bars: [2, 3], border: 0.06 });
+    for (const x of [x0 - 2.6, x0 - 0.3]) flatWindow(b, 1.6, 1.25, { at: [x, sill + 0.05, zb], facing: '-z', frame, glass, bars: [2, 3], border: 0.06 });
     // sides: a bedroom window on the left, bathroom and larder on the right
-    b.window(1.4, 1.25, { at: [x0 - W / 2, sill + 0.05, zc - 1.0], facing: '-x', frame, glass, bars: [2, 3], border: 0.06 });
-    b.window(0.6, 0.8, { at: [x0 + W / 2, 1.3, zc - 1.6], facing: '+x', frame, glass: tint(P.glass, 0.1), bars: [1, 2], border: 0.05 });
-    b.window(0.6, 0.6, { at: [x0 + W / 2, 1.4, zc + 0.8], facing: '+x', frame, glass, border: 0.05 });
+    flatWindow(b, 1.4, 1.25, { at: [x0 - W / 2, sill + 0.05, zc - 1.0], facing: '-x', frame, glass, bars: [2, 3], border: 0.06 });
+    flatWindow(b, 0.6, 0.8, { at: [x0 + W / 2, 1.3, zc - 1.6], facing: '+x', frame, glass: tint(P.glass, 0.1), bars: [1, 2], border: 0.05 });
+    flatWindow(b, 0.6, 0.6, { at: [x0 + W / 2, 1.4, zc + 0.8], facing: '+x', frame, glass, border: 0.05 });
 
     // the prefabricated concrete garage, set back beside the house
     const gw = 2.7;
@@ -135,7 +136,7 @@ export const fiftiesBungalow: BuildingDef = {
     // a pair of side-hung timber doors
     b.panel(gw - 0.3, 2.0, door, { at: [gx, 0.1, gzf], facing: '+z' });
     b.panel(0.04, 2.0, tint(door, -0.15), { at: [gx, 0.1, gzf + 0.05], facing: '+z' });
-    b.window(1.0, 0.6, { at: [gx + gw / 2, 1.1, gzc - 0.8], facing: '+x', frame: P.white, glass, bars: [2, 1], border: 0.05, glow: false });
+    flatWindow(b, 1.0, 0.6, { at: [gx + gw / 2, 1.1, gzc - 0.8], facing: '+x', frame: P.white, glass, bars: [2, 1], border: 0.05, glow: false });
 
     // drive of two concrete strips, then the front garden: path, lawn, rose bed, low wall and privet
     const fz = 8.7;

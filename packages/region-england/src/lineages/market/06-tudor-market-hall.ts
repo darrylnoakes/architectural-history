@@ -1,4 +1,5 @@
 import { P, mix, linspace, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { barrel, beam, goods, marketPlace, stocks, trestle } from './shared';
 
 export const tudorMarketHall: BuildingDef = {
@@ -78,7 +79,7 @@ export const tudorMarketHall: BuildingDef = {
         if (i % 2 === 1) {
           // a mullioned and transomed window with leaded lights
           b.frame(bw, UH - 1.0, oak, { at: [x, y1 + 1.0, zf], facing, studs: 0, rails: 0, beam: 0.15 });
-          b.window(1.5, 1.2, { at: [x, y1 + 1.2, zf], facing, frame: oak, glass: P.glassDark, bars: [4, 2], border: 0.08 });
+          flatWindow(b, 1.5, 1.2, { at: [x, y1 + 1.2, zf], facing, frame: oak, glass: P.glassDark, bars: [4, 2], border: 0.08 });
         } else {
           b.frame(bw, UH - 1.0, oak, { at: [x, y1 + 1.0, zf], facing, studs: 3, rails: 1, brace: 'herringbone', beam: 0.13 });
         }
@@ -91,7 +92,7 @@ export const tudorMarketHall: BuildingDef = {
       for (const z of [-UW / 3, UW / 3]) b.frame(UW / 3, UH, oak, { at: [xf, y1, z], facing, studs: 2, rails: 1, brace: 'herringbone', beam: 0.13 });
       b.frame(UW / 3, 1.0, oak, { at: [xf, y1, 0], facing, studs: 3, rails: 0, beam: 0.15 });
       b.frame(UW / 3, UH - 1.0, oak, { at: [xf, y1 + 1.0, 0], facing, studs: 0, rails: 0, beam: 0.15 });
-      b.window(1.4, 1.2, { at: [xf, y1 + 1.2, 0], facing, frame: oak, glass: P.glassDark, bars: [3, 2], border: 0.08 });
+      flatWindow(b, 1.4, 1.2, { at: [xf, y1 + 1.2, 0], facing, frame: oak, glass: P.glassDark, bars: [3, 2], border: 0.08 });
     }
     // roof: steep clay-tiled gable with the ridge along the hall
     const yR = y1 + UH;
@@ -108,7 +109,7 @@ export const tudorMarketHall: BuildingDef = {
         b.box(0.1, h, 0.15, oak, { at: [xf, yR, z] });
       }
       b.box(0.1, 0.18, UW * 0.55, oak, { at: [xf, yR + rH * 0.45, 0] });
-      b.window(0.6, 0.6, { at: [xf + s * 0.02, yR + rH * 0.55, 0], facing: s > 0 ? '+x' : '-x', frame: oak, glass: P.glassDark, bars: [2, 2] });
+      flatWindow(b, 0.6, 0.6, { at: [xf + s * 0.02, yR + rH * 0.55, 0], facing: s > 0 ? '+x' : '-x', frame: oak, glass: P.glassDark, bars: [2, 2] });
       for (const t of [-1, 1]) {
         beam(b, [xf + s * 0.35, yR - 0.3, t * (UW / 2 + 0.35)], [xf + s * 0.35, yR + rH + 0.05, 0], 0.08, oak, 0.3);
       }

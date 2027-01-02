@@ -1,4 +1,5 @@
 import { P, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow, stack } from '../../detail';
 import { bar } from './shared';
 
 const ZF = 6.3; // street front
@@ -19,12 +20,12 @@ function houseFront(b: Builder, x: number, w: number, zw: number, facing: '+z' |
   // door with a small overlight under a brick arch, a stone step
   b.panel(1.15, 2.6, arch, { at: [dx, PL, zw], facing, shape: 'segmental', depth: 0.03 });
   b.panel(0.9, 1.95, door, { at: [dx, PL, zw], facing, depth: 0.07 });
-  b.window(0.9, 0.4, { at: [dx, PL + 2.0, zw], facing, frame: P.white, border: 0.05 });
+  flatWindow(b, 0.9, 0.4, { at: [dx, PL + 2.0, zw], facing, frame: P.white, border: 0.05 });
   b.box(1.1, PL, 0.35, sill, { at: [dx, 0, zw + s * 0.17] });
   // ground-floor sash under a segmental brick arch, stone sill
   const sash = (sx: number, y: number, ww: number, hh: number) => {
     b.panel(ww + 0.25, hh + 0.2, arch, { at: [sx, y, zw], facing, shape: 'segmental', depth: 0.03 });
-    b.window(ww, hh, { at: [sx, y, zw], facing, frame: P.white, bars: [2, 2], border: 0.08 });
+    flatWindow(b, ww, hh, { at: [sx, y, zw], facing, frame: P.white, bars: [2, 2], border: 0.08 });
     b.box(ww + 0.2, 0.1, 0.16, sill, { at: [sx, y - 0.1, zw + s * 0.06] });
   };
   sash(wx, PL + 0.85, 1.05, 1.45);
@@ -97,20 +98,20 @@ export const backToBacks: BuildingDef = {
         const sf = P.doorGreen;
         b.box(bay.w - 0.2, 3.0, 0.2, sf, { at: [x, 0, ZF + 0.08] });
         b.box(bay.w - 0.6, 0.6, 0.12, tint(sf, -0.06), { at: [x - 0.45, 0.05, ZF + 0.22] });
-        b.window(bay.w - 1.9, 1.75, { at: [x - 0.45, 0.68, ZF + 0.18], facing: '+z', frame: sf, bars: [3, 2], mat: 'glass', glass: P.glassDark, border: 0.08 });
+        flatWindow(b, bay.w - 1.9, 1.75, { at: [x - 0.45, 0.68, ZF + 0.18], facing: '+z', frame: sf, bars: [3, 2], mat: 'glass', glass: P.glassDark, border: 0.08 });
         b.panel(0.9, 2.15, P.timberBlack, { at: [x + bay.w / 2 - 0.85, 0.05, ZF + 0.18], facing: '+z' });
         b.box(bay.w, 0.6, 0.32, tint(sf, -0.1), { at: [x, 2.45, ZF + 0.12] });
         b.panel(bay.w - 1.2, 0.26, P.cream, { at: [x, 2.62, ZF + 0.28], facing: '+z' });
         b.sym((k) => b.box(0.24, 3.05, 0.34, tint(sf, -0.08), { at: [x + k * (bay.w / 2 - 0.12), 0, ZF + 0.12] }));
         // upstairs of the shop and its back house
-        b.window(1.05, 1.35, { at: [x - 0.9, PL + G + 0.5, ZF], facing: '+z', frame: P.white, bars: [2, 2] });
-        b.window(1.05, 1.35, { at: [x + 0.9, PL + G + 0.5, ZF], facing: '+z', frame: P.white, bars: [2, 2] });
+        flatWindow(b, 1.05, 1.35, { at: [x - 0.9, PL + G + 0.5, ZF], facing: '+z', frame: P.white, bars: [2, 2] });
+        flatWindow(b, 1.05, 1.35, { at: [x + 0.9, PL + G + 0.5, ZF], facing: '+z', frame: P.white, bars: [2, 2] });
         houseFront(b, x, bay.w, ZB, '-z', 1, brick, b.pick(doors), false);
         // shop window round the corner and an enamel advertising sign
-        b.window(1.6, 1.6, { at: [L / 2, 0.75, ZF - 1.4], facing: '+x', frame: sf, bars: [2, 2], mat: 'glass', glass: P.glassDark });
+        flatWindow(b, 1.6, 1.6, { at: [L / 2, 0.75, ZF - 1.4], facing: '+x', frame: sf, bars: [2, 2], mat: 'glass', glass: P.glassDark });
         b.panel(1.1, 0.75, P.cladBlue, { at: [L / 2, 2.0, ZF - 3.2], facing: '+x', depth: 0.04 });
         b.panel(0.9, 0.22, P.cream, { at: [L / 2, 2.3, ZF - 3.2], facing: '+x', depth: 0.06 });
-        b.window(1.05, 1.35, { at: [L / 2, PL + G + 0.5, ZF - 2.2], facing: '+x', frame: P.white, bars: [2, 2] });
+        flatWindow(b, 1.05, 1.35, { at: [L / 2, PL + G + 0.5, ZF - 2.2], facing: '+x', frame: P.white, bars: [2, 2] });
       } else {
         const side: 1 | -1 = houseNo % 2 === 0 ? -1 : 1;
         houseFront(b, x, bay.w, ZF, '+z', side, brick, b.pick(doors), true);
@@ -123,7 +124,7 @@ export const backToBacks: BuildingDef = {
     // spine-wall stacks: every other party wall, each with four pots
     const used = stackXs.filter((_, i) => i % 2 === 0);
     used.push(L / 2 - 0.35);
-    for (const sx of used) b.chimney(0.75, rh + 1.25, 1.4, brick, { at: [sx, H, zc], pots: 4 });
+    for (const sx of used) stack(b, 0.75, rh + 1.25, 1.4, brick, { at: [sx, H, zc], pots: 4 });
 
     // the court: setts, privy block, wash-house with copper chimney, pump, washing line
     b.box(L, 0.04, ZB + 7, P.cobble, { at: [0, 0, (ZB - 7) / 2], jitter: false });
@@ -137,8 +138,8 @@ export const backToBacks: BuildingDef = {
     b.box(3.4, 2.4, 1.6, brick, { at: [3.6, 0, pz + 0.1] });
     b.shed(3.6, 1.8, 0.5, slate, { at: [3.6, 2.4, pz + 0.1], high: '-z' });
     b.panel(0.9, 1.9, P.oakSilver, { at: [3.0, 0.05, pz + 0.9], facing: '+z' });
-    b.window(0.8, 0.7, { at: [4.4, 1.2, pz + 0.9], facing: '+z', frame: P.white, bars: [2, 2] });
-    b.chimney(0.5, 1.6, 0.5, brick, { at: [4.9, 2.6, pz - 0.2], pots: 1 });
+    flatWindow(b, 0.8, 0.7, { at: [4.4, 1.2, pz + 0.9], facing: '+z', frame: P.white, bars: [2, 2] });
+    stack(b, 0.5, 1.6, 0.5, brick, { at: [4.9, 2.6, pz - 0.2], pots: 1 });
     // pump
     b.cyl(0.16, 1.3, P.castIron, { at: [-0.8, 0, -3.6], segs: 8 });
     b.sphere(0.18, P.castIron, { at: [-0.8, 1.35, -3.6], segs: 6 });

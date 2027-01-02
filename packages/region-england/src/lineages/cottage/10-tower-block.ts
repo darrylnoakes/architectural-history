@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 
 const POD = 3.4; // podium height
 const FH = 2.65; // floor-to-floor height
@@ -43,7 +44,7 @@ export const towerBlock: BuildingDef = {
     const shopW = 3.6;
     for (let i = 0; i < 6; i++) {
       const x = -10.5 + i * (shopW + 0.6);
-      b.window(shopW, 2.4, { at: [x, 0.1, 6.7], facing: '+z', frame: P.aluminium, glass: P.glassDark, mat: 'glass', bars: [2, 1], border: 0.08 });
+      flatWindow(b, shopW, 2.4, { at: [x, 0.1, 6.7], facing: '+z', frame: P.aluminium, glass: P.glassDark, mat: 'glass', bars: [2, 1], border: 0.08 });
       b.panel(shopW, 0.4, b.pick([P.cladRed, P.cladBlue, P.cladYellow, P.cladWhite, P.cladGreen]), { at: [x, 2.55, 6.7], facing: '+z' });
     }
     for (let i = 0; i < 6; i++) b.panel(2.6, 2.2, P.cladGrey, { at: [-9.5 + i * 3.4, 0, -6.7], facing: '-z' });
@@ -61,7 +62,7 @@ export const towerBlock: BuildingDef = {
       const y = POD + f * FH;
       // front: floor-edge band, window strip, then balconies on alternate bays
       b.box(SW + 0.1, 0.32, 0.25, tint(conc, 0.04), { at: [SX, y, zf + 0.12] });
-      b.window(SW - 0.4, 1.6, { at: [SX, y + 0.75, zf], facing: '+z', frame: tint(conc, 0.02), glass: P.windowDark, bars: [bays, 1], border: 0.06 });
+      flatWindow(b, SW - 0.4, 1.6, { at: [SX, y + 0.75, zf], facing: '+z', frame: tint(conc, 0.02), glass: P.windowDark, bars: [bays, 1], border: 0.06 });
       for (let k = 0; k < bays; k++) {
         if ((k + f) % 2 === 1 && (k === 0 || k === bays - 1 || f % 3 !== 2)) continue;
         const x = SX - SW / 2 + bw * (k + 0.5);
@@ -71,11 +72,11 @@ export const towerBlock: BuildingDef = {
       // back: every third floor is an access-corridor floor with a long ribbon window; others have smaller windows
       if (f % 3 === 1) {
         b.box(SW + 0.1, 0.3, 0.2, tint(conc, 0.04), { at: [SX, y, zb - 0.1] });
-        b.window(SW - 0.5, 1.2, { at: [SX, y + 0.9, zb], facing: '-z', frame: dark, glass: P.windowDark, border: 0.05 });
+        flatWindow(b, SW - 0.5, 1.2, { at: [SX, y + 0.9, zb], facing: '-z', frame: dark, glass: P.windowDark, border: 0.05 });
       } else {
         for (let k = 0; k < bays; k++) {
           const x = SX - SW / 2 + bw * (k + 0.5);
-          b.window(1.6, 1.25, { at: [x, y + 0.9, zb], facing: '-z', frame: dark, glass: P.windowDark, bars: [2, 1], border: 0.07 });
+          flatWindow(b, 1.6, 1.25, { at: [x, y + 0.9, zb], facing: '-z', frame: dark, glass: P.windowDark, bars: [2, 1], border: 0.07 });
         }
       }
     }
@@ -88,8 +89,8 @@ export const towerBlock: BuildingDef = {
     const tTop = top + 1.2;
     b.box(TW, tTop - POD, TW, conc, { at: [TX, POD, TZ] });
     for (let f = 0; f < floors; f += 1) {
-      b.window(0.35, 2.0, { at: [TX, POD + f * FH + 0.4, TZ + TW / 2], facing: '+z', frame: conc, glass: P.windowDark, border: 0.04 });
-      b.window(0.35, 2.0, { at: [TX + TW / 2, POD + f * FH + 0.4, TZ], facing: '+x', frame: conc, glass: P.windowDark, border: 0.04 });
+      flatWindow(b, 0.35, 2.0, { at: [TX, POD + f * FH + 0.4, TZ + TW / 2], facing: '+z', frame: conc, glass: P.windowDark, border: 0.04 });
+      flatWindow(b, 0.35, 2.0, { at: [TX + TW / 2, POD + f * FH + 0.4, TZ], facing: '+x', frame: conc, glass: P.windowDark, border: 0.04 });
     }
     b.box(6.4, 2.8, TW + 0.6, conc, { at: [TX - 1.0, tTop, TZ] });
     for (let k = 0; k < 5; k++) b.box(0.22, 2.2, 0.2, dark, { at: [TX - 3.6 + k * 1.2, tTop + 0.4, TZ + TW / 2 + 0.32] });
@@ -100,8 +101,8 @@ export const towerBlock: BuildingDef = {
       const x0 = SX + SW / 2;
       const x1 = TX - TW / 2;
       b.box(x1 - x0 + 0.1, 2.75, 2.0, conc, { at: [(x0 + x1) / 2, y - 0.1, TZ] });
-      b.window(x1 - x0 - 0.3, 1.0, { at: [(x0 + x1) / 2, y + 0.9, TZ + 1.0], facing: '+z', frame: conc, glass: P.windowDark, border: 0.04 });
-      b.window(x1 - x0 - 0.3, 1.0, { at: [(x0 + x1) / 2, y + 0.9, TZ - 1.0], facing: '-z', frame: conc, glass: P.windowDark, border: 0.04 });
+      flatWindow(b, x1 - x0 - 0.3, 1.0, { at: [(x0 + x1) / 2, y + 0.9, TZ + 1.0], facing: '+z', frame: conc, glass: P.windowDark, border: 0.04 });
+      flatWindow(b, x1 - x0 - 0.3, 1.0, { at: [(x0 + x1) / 2, y + 0.9, TZ - 1.0], facing: '-z', frame: conc, glass: P.windowDark, border: 0.04 });
     }
     // entrance canopy at the foot of the tower
     b.box(4.0, 0.3, 3.0, conc, { at: [TX, 2.6, TZ + TW / 2 + 1.3] });

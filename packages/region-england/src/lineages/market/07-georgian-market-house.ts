@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef, type Builder } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { goods, marketPlace, oct, trestle } from './shared';
 
 /** Collider blocks for the piers of a walk-through arcade face. */
@@ -104,7 +105,7 @@ export const georgianMarketHouse: BuildingDef = {
       const facing = s > 0 ? '+z' : '-z';
       fx.forEach((x, i) => {
         const z = Math.abs(x) < bfW / 2 ? zf + s * 0.25 : zf;
-        b.window(1.2, 2.6, { at: [x, y2 + 0.7, z], facing, frame: P.white, bars: [3, 4] });
+        flatWindow(b, 1.2, 2.6, { at: [x, y2 + 0.7, z], facing, frame: P.white, bars: [3, 4] });
         b.panel(1.5, 0.12, dress, { at: [x, y2 + 0.58, z], facing, depth: 0.1 }); // sill
         b.panel(1.5, 0.35, dress, { at: [x, y2 + 3.35, z], facing, depth: 0.08 }); // flat hood
         void i;
@@ -116,7 +117,7 @@ export const georgianMarketHouse: BuildingDef = {
       const xf = s * (W / 2);
       const facing = s > 0 ? '+x' : '-x';
       for (const z of ez) {
-        b.window(1.2, 2.6, { at: [xf, y2 + 0.7, z], facing, frame: P.white, bars: [3, 4] });
+        flatWindow(b, 1.2, 2.6, { at: [xf, y2 + 0.7, z], facing, frame: P.white, bars: [3, 4] });
         b.panel(1.5, 0.12, dress, { at: [xf, y2 + 0.58, z], facing, depth: 0.1 });
         b.panel(1.5, 0.35, dress, { at: [xf, y2 + 3.35, z], facing, depth: 0.08 });
       }

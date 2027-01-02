@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { bayLines, car, ground } from './shared';
 
 const G = 3.2;
@@ -68,11 +69,11 @@ export const roadhousePub: BuildingDef = {
     b.sym((s) => {
       b.group({ at: [s * 3.4, 0, MZ1] }, () => {
         b.box(3.0, 0.8, 0.7, brick, { at: [0, 0, 0.35] });
-        b.window(2.8, 1.6, { at: [0, 0.8, 0.7], facing: '+z', frame: glaze, bars: [6, 3], border: 0.1 });
+        flatWindow(b, 2.8, 1.6, { at: [0, 0.8, 0.7], facing: '+z', frame: glaze, bars: [6, 3], border: 0.1 });
         b.box(3.1, 0.15, 0.85, tint(brick, -0.1), { at: [0, 2.4, 0.42] });
         b.shed(3.1, 0.85, 0.35, tile, { at: [0, 2.55, 0.42], high: '-z' });
       });
-      b.window(1.5, 1.2, { at: [s * 3.4, G + 0.8, MZ1], facing: '+z', frame: glaze, bars: [4, 3] });
+      flatWindow(b, 1.5, 1.2, { at: [s * 3.4, G + 0.8, MZ1], facing: '+z', frame: glaze, bars: [4, 3] });
     });
     // porch: a little gabled brick porch with a Tudor arch and studded door
     b.group({ at: [0, 0, MZ1] }, () => {
@@ -114,20 +115,20 @@ export const roadhousePub: BuildingDef = {
         b.box(0.32, bl, 0.08, timber, { at: [xc + t * (WX / 2 + 0.4), EAVE - 0.3, WZ1 + 0.7], rot: [0, 0, t * ba] });
       }
       // windows: big ground-floor mullioned window, oriel above
-      b.window(3.0, 1.6, { at: [xc, 0.9, WZ1], facing: '+z', frame: glaze, bars: [6, 3], border: 0.1 });
+      flatWindow(b, 3.0, 1.6, { at: [xc, 0.9, WZ1], facing: '+z', frame: glaze, bars: [6, 3], border: 0.1 });
       b.box(3.4, 0.15, 0.2, P.stucco, { at: [xc, 2.6, WZ1 + 0.1] });
-      b.window(2.4, 1.3, { at: [xc, G + 0.7, zf + 0.07], facing: '+z', frame: glaze, bars: [5, 3], border: 0.1 });
+      flatWindow(b, 2.4, 1.3, { at: [xc, G + 0.7, zf + 0.07], facing: '+z', frame: glaze, bars: [5, 3], border: 0.1 });
       for (const z of [-8.5, -5.5, -2.8]) {
-        b.window(1.6, 1.4, { at: [s * (MX + WX), 0.9, z], facing: s > 0 ? '+x' : '-x', frame: glaze, bars: [4, 3] });
+        flatWindow(b, 1.6, 1.4, { at: [s * (MX + WX), 0.9, z], facing: s > 0 ? '+x' : '-x', frame: glaze, bars: [4, 3] });
       }
-      b.window(1.4, 1.2, { at: [s * (MX + WX), G + 0.8, -6.0], facing: s > 0 ? '+x' : '-x', frame: glaze, bars: [3, 3] });
-      b.window(2.0, 1.4, { at: [xc, 0.9, WZ0], facing: '-z', frame: glaze, bars: [4, 3] });
-      b.window(1.6, 1.2, { at: [xc, G + 0.8, WZ0], facing: '-z', frame: glaze, bars: [4, 3] });
+      flatWindow(b, 1.4, 1.2, { at: [s * (MX + WX), G + 0.8, -6.0], facing: s > 0 ? '+x' : '-x', frame: glaze, bars: [3, 3] });
+      flatWindow(b, 2.0, 1.4, { at: [xc, 0.9, WZ0], facing: '-z', frame: glaze, bars: [4, 3] });
+      flatWindow(b, 1.6, 1.2, { at: [xc, G + 0.8, WZ0], facing: '-z', frame: glaze, bars: [4, 3] });
     });
 
     // back of the main range: service door and windows
-    for (const x of [-3.5, 0, 3.5]) b.window(1.4, 1.3, { at: [x, 1.0, MZ0], facing: '-z', frame: glaze, bars: [4, 3] });
-    for (const x of [-3, 3]) b.window(1.4, 1.2, { at: [x, G + 0.8, MZ0], facing: '-z', frame: glaze, bars: [4, 3] });
+    for (const x of [-3.5, 0, 3.5]) flatWindow(b, 1.4, 1.3, { at: [x, 1.0, MZ0], facing: '-z', frame: glaze, bars: [4, 3] });
+    for (const x of [-3, 3]) flatWindow(b, 1.4, 1.2, { at: [x, G + 0.8, MZ0], facing: '-z', frame: glaze, bars: [4, 3] });
 
     // chimneys: clustered stacks on the main ridge and on the wing
     tudorStack(b, [-2.2, EAVE + RISE - 0.6, mz], 3, 2.6, brick);

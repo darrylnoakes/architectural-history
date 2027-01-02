@@ -1,4 +1,5 @@
 import { P, mix, spread, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { TOWER, clockTower } from './shared';
 
 export const civicHub: BuildingDef = {
@@ -68,7 +69,7 @@ export const civicHub: BuildingDef = {
     // back and the west: larch rainscreen with punched windows
     b.box(W - 0.2, FL * 3, 0.2, larch, { at: [XC, G + 0.3, Z0 - 0.05] });
     for (const x of spread(8, X0 + 1.5, X1 - 1.5))
-      for (let f = 0; f < 3; f++) b.window(1.6, 2.2, { at: [x, G + 0.9 + f * FL, Z0 - 0.15], facing: '-z', frame: frame, glass: P.glassDark });
+      for (let f = 0; f < 3; f++) flatWindow(b, 1.6, 2.2, { at: [x, G + 0.9 + f * FL, Z0 - 0.15], facing: '-z', frame: frame, glass: P.glassDark });
     b.box(W - 0.2, G, 0.2, larch, { at: [XC, 0, Z0 - 0.05] });
     // green roof with rooflights, a bank of solar panels and a plant enclosure
     b.box(W - 0.4, 0.3, D - 0.4, sedum, { at: [XC, TOP + 0.05, ZC] });

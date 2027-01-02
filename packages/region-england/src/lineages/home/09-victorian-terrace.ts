@@ -1,4 +1,5 @@
 import { P, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow, voussoirs, stack } from '../../detail';
 import { paling, sash, gardenWalls } from './shared';
 import { cantedPlan, prism } from './shared-prism';
 
@@ -72,22 +73,12 @@ export const victorianTerrace: BuildingDef = {
     // party-wall and end stacks with pots
     for (const x of [-W / 2, -hw / 2, hw / 2, W / 2]) {
       const end = Math.abs(x) > W / 2 - 0.1;
-      b.chimney(end ? 0.6 : 0.8, 2.1, 1.2, brick, { at: [x - Math.sign(x) * (end ? 0.3 : 0), H + 1.6, zc], pots: end ? 2 : 4 });
+      stack(b, end ? 0.6 : 0.8, 2.1, 1.2, brick, { at: [x - Math.sign(x) * (end ? 0.3 : 0), H + 1.6, zc], pots: end ? 2 : 4 });
       b.box(end ? 0.64 : 0.84, 0.14, 1.24, red, { at: [x - Math.sign(x) * (end ? 0.3 : 0), H + 3.2, zc] });
     }
 
     // arch of alternating voussoirs over an opening
-    const polyArch = (x: number, y: number, w: number, z: number) => {
-      const k = 7;
-      for (let i = 0; i < k; i++) {
-        const a = Math.PI * (1 - (i + 0.5) / k);
-        const r = w / 2 + 0.12;
-        b.box(0.22, 0.2, 0.06, i % 2 ? red : brick, {
-          at: [x + Math.cos(a) * r, y + Math.sin(a) * r * 0.45 - 0.1, z + 0.02],
-          rot: [0, 0, a - Math.PI / 2],
-        });
-      }
-    };
+    const polyArch = (x: number, y: number, w: number, z: number) => voussoirs(b, x, y, z, w, [brick, red]);
 
     for (let i = 0; i < n; i++) {
       const cx = (i - (n - 1) / 2) * hw;
@@ -113,7 +104,7 @@ export const victorianTerrace: BuildingDef = {
       const door = isOurs ? ours : b.pick([P.doorBlack, P.doorGreen, tint(P.doorBlue, -0.1), P.doorRed]);
       b.panel(1.15, 2.85, tint(brick, -0.25), { at: [dx, 0.45, zf], facing: '+z', shape: 'round', depth: 0.02 });
       b.panel(0.95, 2.1, door, { at: [dx, 0.45, zf + 0.02], facing: '+z' });
-      b.window(0.95, 0.5, { at: [dx, 2.57, zf + 0.0], facing: '+z', shape: 'round', bars: [2, 1], frame: P.white });
+      flatWindow(b, 0.95, 0.5, { at: [dx, 2.57, zf + 0.0], facing: '+z', shape: 'round', bars: [2, 1], frame: P.white });
       polyArch(dx, 2.75, 1.15, zf);
       b.stairs(1.2, 0.45, 0.5, 2, stone, { at: [dx, 0, zf + 0.25] });
       if (isOurs) b.box(0.08, 0.08, 0.03, P.gold, { at: [dx + 0.3, 1.45, zf + 0.06] });
@@ -141,7 +132,7 @@ export const victorianTerrace: BuildingDef = {
       b.box(ow, H - 0.6, od, brick, { at: [ox, 0, oz] });
       b.box(ow + 0.04, 0.45, od + 0.04, blue, { at: [ox, 0, oz] });
       b.shed(ow, od, 1.1, slate, { at: [ox, H - 0.6, oz], high: mirror > 0 ? '+x' : '-x' });
-      b.chimney(0.5, 1.4, 0.7, brick, { at: [ox + mirror * (ow / 2 - 0.3), H + 0.3, oz - od / 2 + 0.6], pots: 1 });
+      stack(b, 0.5, 1.4, 0.7, brick, { at: [ox + mirror * (ow / 2 - 0.3), H + 0.3, oz - od / 2 + 0.6], pots: 1 });
       const fx = mirror > 0 ? '-x' : '+x';
       const wx = ox - mirror * (ow / 2);
       sash(b, 0.8, 1.4, [wx - mirror * 0.0, 0.9, oz - 0.8], fx, [2, 2]);

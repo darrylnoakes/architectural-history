@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { flatWindow } from '../../detail';
 import { P, car, lamp, mix, tint, type BuildingDef, type Builder, type Vec3 } from '@ah/kit';
 import { bays, lettering, lorry, trolleys } from './retail';
 
@@ -146,7 +147,7 @@ export const superstore: BuildingDef = {
     bay(wx, 7, zEnd, 4.0);
     bay(ex, 7, zEnd, 4.0);
     for (const x of [wx, ex]) {
-      for (const dx of [-1.4, 1.4]) b.window(1.5, 2.4, { at: [x + dx, 0.9, zEnd], facing: '+z', shape: 'round', bars: [2, 3] });
+      for (const dx of [-1.4, 1.4]) flatWindow(b, 1.5, 2.4, { at: [x + dx, 0.9, zEnd], facing: '+z', shape: 'round', bars: [2, 3] });
       b.panel(1.2, 1.2, P.windowDark, { at: [x, E + 1.1, zEnd], facing: '+z', shape: 'circle', depth: 0.08 });
       b.panel(1.4, 1.4, P.white, { at: [x, E + 1.0, zEnd], facing: '+z', shape: 'circle', depth: 0.04 });
     }

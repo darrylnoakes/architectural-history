@@ -1,4 +1,5 @@
 import { P, tint, spread, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { curvedTimber, hurdle, tenementSides, tenementBack, streetPaling } from './shared';
 
 export const cruckHouse: BuildingDef = {
@@ -77,14 +78,14 @@ export const cruckHouse: BuildingDef = {
     cruck(zf - L - 0.08);
 
     // front gable: a small shuttered window, unglazed
-    b.window(0.8, 0.7, { at: [-1.3, 0.95, zf + 0.1], facing: '+z', frame: oak, glass: P.timberBlack, bars: [3, 1] });
+    flatWindow(b, 0.8, 0.7, { at: [-1.3, 0.95, zf + 0.1], facing: '+z', frame: oak, glass: P.timberBlack, bars: [3, 1] });
     b.panel(0.5, 0.7, oak, { at: [-1.97, 0.95, zf + 0.12], facing: '+z' });
     // doors on the long sides, opposite each other
     b.sym((s) => {
       b.panel(1.0, 1.85, P.oakDark, { at: [(s * W) / 2 + s * 0.06, 0.3, zf - bay * 1.12], facing: s > 0 ? '+x' : '-x' });
     });
     b.box(1.2, 0.3, 0.6, P.rubble, { at: [W / 2 + 0.3, 0, zf - bay * 1.12], rotY: Math.PI / 2 });
-    b.window(0.8, 0.6, { at: [W / 2 + 0.05, 1.0, zf - bay * 2.3], facing: '+x', frame: oak, glass: P.timberBlack, bars: [3, 1] });
+    flatWindow(b, 0.8, 0.6, { at: [W / 2 + 0.05, 1.0, zf - bay * 2.3], facing: '+x', frame: oak, glass: P.timberBlack, bars: [3, 1] });
 
     // louvre over the hearth
     const lz = zf - bay * 1.6;

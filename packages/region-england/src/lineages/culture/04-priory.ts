@@ -1,4 +1,5 @@
 import { P, spread, tint, type Builder, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../../detail';
 import { facet } from './shared';
 
 /** Plan of the priory church, shared with the playhouse that reuses its ruined west door. */
@@ -80,7 +81,7 @@ export const priory: BuildingDef = {
     }
     // west front: recessed doorway, blind arcading, windows, corner turrets
     westDoorway(b, stone, false);
-    b.window(0.9, 0.9, { at: [N.x0, 8.9, nz], facing: '-x', shape: 'circle', frame: dark });
+    flatWindow(b, 0.9, 0.9, { at: [N.x0, 8.9, nz], facing: '-x', shape: 'circle', frame: dark });
     b.sym((s) => {
       b.box(1.1, N.h + 1.6, 1.1, stone, { at: [N.x0 + 0.3, 0, nz + s * (nw / 2 - 0.1)] });
       b.pyramid(1.2, 1.2, 1.4, roof, { at: [N.x0 + 0.3, N.h + 1.6, nz + s * (nw / 2 - 0.1)] });
@@ -96,7 +97,7 @@ export const priory: BuildingDef = {
     b.pyramid(ts + 0.4, ts + 0.4, 2.4, roof, { at: [tx, tH, nz] });
     for (const [f, dx, dz] of [['+z', 0, 1], ['-z', 0, -1], ['+x', 1, 0], ['-x', -1, 0]] as const) {
       for (const o of [-0.65, 0.65]) {
-        b.window(0.95, 2.2, {
+        flatWindow(b, 0.95, 2.2, {
           at: [tx + dx * (ts / 2) + (dz !== 0 ? o : 0), 11.8, nz + dz * (ts / 2) + (dx !== 0 ? o : 0)],
           facing: f,
           shape: 'round',

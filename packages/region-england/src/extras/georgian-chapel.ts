@@ -1,4 +1,5 @@
 import { P, spread, tint, type BuildingDef } from '@ah/kit';
+import { flatWindow } from '../detail';
 
 /**
  * EXEMPLAR. Read this file before writing a building: it shows the conventions every
@@ -37,7 +38,7 @@ export const georgianChapel: BuildingDef = {
     const roofH = 2.6;
     // (`wall` paints the gable-end triangles brick, so the front reads as a brick pediment)
     b.gable(W, D, roofH, P.slate, { at: [0, H, 0], ridge: 'z', overhang: 0.3, wall: brick });
-    b.window(1.1, 1.1, { at: [0, H + 0.45, D / 2], facing: '+z', shape: 'circle', frame: stone });
+    flatWindow(b, 1.1, 1.1, { at: [0, H + 0.45, D / 2], facing: '+z', shape: 'circle', frame: stone });
 
     // front: central doorcase flanked by two tall windows, with a date stone over the door
     const front = D / 2;
@@ -48,13 +49,13 @@ export const georgianChapel: BuildingDef = {
     b.extrude([[-1.3, 0], [1.3, 0], [0, 0.55]], 0.5, stone, { at: [0, 3.4, front + 0.2] });
     b.panel(1.3, 0.7, stone, { at: [0, 4.5, front], facing: '+z' });
     b.sym((s) =>
-      b.window(1.25, 3.6, { at: [s * 3.1, 1.9, front], facing: '+z', shape: 'round', frame: P.white, bars: [3, 5] }),
+      flatWindow(b, 1.25, 3.6, { at: [s * 3.1, 1.9, front], facing: '+z', shape: 'round', frame: P.white, bars: [3, 5] }),
     );
 
     // sides: four tall round-headed windows each
     b.sym((s) => {
       for (const z of spread(4, -D / 2, D / 2)) {
-        b.window(1.25, 3.9, { at: [(s * W) / 2, 1.9, z], facing: s > 0 ? '+x' : '-x', shape: 'round', bars: [3, 5] });
+        flatWindow(b, 1.25, 3.9, { at: [(s * W) / 2, 1.9, z], facing: s > 0 ? '+x' : '-x', shape: 'round', bars: [3, 5] });
       }
     });
 
