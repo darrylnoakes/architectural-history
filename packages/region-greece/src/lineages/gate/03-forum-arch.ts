@@ -66,7 +66,7 @@ export const forumArch: BuildingDef = {
         const M = new Mesh(), w = W / 2, y = Y + 0.02;
         if (z1 > z0) M.quad([-w, 0.03, z1], [w, 0.03, z1], [w, y, z0], [-w, y, z0]); else M.quad([w, 0.03, z1], [-w, 0.03, z1], [-w, y, z0], [w, y, z0]);
         for (const s of [-1, 1]) { const p = [s * w, 0, z1] as [number, number, number], q = [s * w, y, z0] as [number, number, number], r = [s * w, 0, z0] as [number, number, number]; M.tri(p, q, r).tri(p, r, q); }
-        M.add(b, P.cobble);
+        b.solid(() => M.add(b, P.cobble));
         for (let i = 0; i < 6; i++) b.deck(W, Math.abs(z1 - z0) / 6 + 0.04, (y * (6 - i - 0.5)) / 6, { at: [0, 0, z0 + ((i + 0.5) * (z1 - z0)) / 6] });
       }
       bx(b, -W / 2, W / 2, Y, Y + 0.02, -2.65, 2.85, P.cobble);

@@ -76,7 +76,7 @@ export const summerCinema: BuildingDef = {
       b.sym((k) => b.box(1.9, 2.5, 0.07, P.shutterGreen, { at: [XM + k * gw, 0.05, zg - 0.9], rotY: Math.PI / 2, ...Q }));
       flat(b, XM + 3.6, 1.1, ZF, 1, 1.1, '+z', P.windowLit, 0.05);
       flat(b, XM + 3.6, 1, ZF, 1.3, 0.1, '+z', P.marble, 0.3);
-      [[-6, 0xb8653f], [-3.9, 0x5f8a80], [-1.8, 0xd2b25e]].forEach(([x, k]) => { flat(b, x, 1.15, ZF, 1.5, 2.2, '+z', P.iron, 0.07); flat(b, x, 1.25, ZF, 1.3, 2, '+z', k, 0.09); flat(b, x + 0.1, 1.5, ZF, 0.7, 0.8, '+z', tint(k, -0.15), 0.1); });
+      b.loose(() => { [[-6, 0xb8653f], [-3.9, 0x5f8a80], [-1.8, 0xd2b25e]].forEach(([x, k]) => { flat(b, x, 1.15, ZF, 1.5, 2.2, '+z', P.iron, 0.07); flat(b, x, 1.25, ZF, 1.3, 2, '+z', k, 0.09); flat(b, x + 0.1, 1.5, ZF, 0.7, 0.8, '+z', tint(k, -0.15), 0.1); }); });
     } else {
       flat(b, XM + 3.6, 1.1, ZF, 1, 1.1, '+z', P.oakSilver, 0.05);
       flat(b, -4, 1.6, ZF, 3, 1.4, '+z', P.awningCanvas, 0.06);

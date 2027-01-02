@@ -146,7 +146,7 @@ export const romanHarbour: BuildingDef = {
     for (const dx of [-6.6, 6.4]) rope(b, [ship[0] + dx * 0.9, 0.9, 10.2], [ship[0] + dx, Y + 0.45, 7.3], 0.12);
     for (const x of [-15.6, -10.4, -2.2, 3.4, 8.6]) b.cyl(0.24, 0.62, tint(stone, 0.1), { at: [x, Y, 7.35], rTop: 0.3, segs: 7, ...Q });
     // a hoist on two legs, turned by a drum
-    b.group({ at: [2.6, Y, 4.9] }, () => {
+    b.loose(() => { b.group({ at: [2.6, Y, 4.9] }, () => {
       const w = P.oak, tip: Vec3 = [-2.4, 7.2, 4.3];
       for (const s of [-1, 1]) b.beam([s * 1.1, 0, -s * 0.5], tip, 0.22, 0.22, w, Q);
       b.beam([1.9, 0, -2.4], tip, 0.06, 0.06, P.linenSail, Q);
@@ -154,7 +154,7 @@ export const romanHarbour: BuildingDef = {
       b.group({ at: [1.25, 1.1, -0.65], rotY: -0.4 }, () => b.lathe([[0.86, -0.06], [1, -0.06], [1, 0.06], [0.86, 0.06], [0.86, -0.06]], w, { rot: [0, 0, Math.PI / 2], segs: 12, ...Q }));
       b.beam(tip, [tip[0], 2.6, tip[2]], 0.05, 0.05, P.linenSail, Q);
       amphorae(b, [[tip[0] - 0.15, 1.7, tip[2]], [tip[0] + 0.15, 1.7, tip[2]]], P.terracotta);
-    });
+    }); });
     b.loose(() => { boxes(b, [[-3.4, Y, 2.2, 1.2, 0.8, 0.8], [-4.9, Y, 2.5, 0.9, 0.7, 0.8], [-3.3, Y + 0.8, 2.2, 0.8, 0.5, 0.6]], tint(P.pine, -0.02)); });
     boxes(b, [[8.6, Y, -9.4, 1.9, 0.85, 1.1], [10.8, Y, -9.7, 1.6, 0.8, 1.1], [9.4, Y + 0.85, -9.5, 1.7, 0.8, 1.05], [14.6, Y, -10.2, 0.95, 0.9, 5]], tint(P.marble, -0.03));
     people(b, [[-6.4, Y, 5.6, P.linenSail], [-5.2, Y, 4.4, 0xb98d5e], [1.2, Y, 5.6, 0x9c5a44], [4.4, Y, 4.2, 0xb98d5e], [-12.6, Y, -1.6, P.linenSail], [-14, Y, -1.2, 0x7d6a92], [12.4, Y, 2.4, 0x8a7a5c]]);
