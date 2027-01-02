@@ -169,13 +169,15 @@ const levelCrossing = prop('level-crossing-north-road', 1953, 1997, (b) => {
 });
 levelCrossing.solid = true;
 
+/** Where the stairs of the footbridge come down (their z). */
+export const FOOTBRIDGE_STAIRS = [NORTH - 7.5, SOUTH + 7.5];
 /** The footbridge that took its place: a concrete deck over the line with a stair down along the road at each end. */
 const footbridge = prop('footway-over-railway', 1997, undefined, (b) => {
   const L = new Layers();
   const x = OUT.northRoad;
   const f = frame(x, 0, 0);
   const c = 0xc9c8c0;
-  const [a, e] = [NORTH - 7.5, SOUTH + 7.5];
+  const [a, e] = FOOTBRIDGE_STAIRS;
   const top = 8.2;
   L.box(c, f, -1.6, 1.6, top - 0.5, top, a - 1.6, e + 1.6);
   for (const s of [-1, 1]) L.box(0x6f8f9f, f, s * 1.55 - 0.05, s * 1.55 + 0.05, top, top + 1.15, a - 1.6, e + 1.6);

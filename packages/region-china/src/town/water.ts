@@ -1,5 +1,6 @@
 import { P, mix, tint, type Builder, type Plot, type SiteProp } from '@ah/kit';
 import { GRAND_END } from './ground';
+import { flights } from './shore';
 import { Layers } from './small';
 import { BLOCK, CANAL, DEPTH, GRAND, MOAT, RING, RIVER_HALF, WATER } from './plan';
 
@@ -101,7 +102,7 @@ function sheets(c: Channel): Rect[] {
 // ------------------------------------------------------------------ banks
 
 /** A straight run of bank: the edge line, which side the water is on, and the span along it. */
-interface Bank {
+export interface Bank {
   axis: 'x' | 'z'; // the edge is a line of constant x or of constant z
   at: number;
   water: 1 | -1; // the water lies toward +axis (1) or -axis (-1) of the line
@@ -134,7 +135,7 @@ export function plotRect(p: Plot, size: [number, number]): Rect {
  * The stone faced banks of the given channels: every edge of every dig, less what runs along another
  * channel or the river, and less the back edges of plots that dig their own canal strip there.
  */
-function banks(channels: Channel[], strips: Rect[]): Bank[] {
+export function banks(channels: Channel[], strips: Rect[]): Bank[] {
   const out: Bank[] = [];
   const all = CHANNELS.map((c) => c.dig);
   const river = R(-5000, 5000, -RIVER_HALF - 2.5, RIVER_HALF + 2.5);
@@ -168,7 +169,7 @@ function banks(channels: Channel[], strips: Rect[]): Bank[] {
  * vertical face, so the face covers the foot of the dug slope), and a paved coping covers the strip
  * of slope behind it.
  */
-function drawBank(b: Builder, k: Bank, stone: number): void {
+export function drawBank(b: Builder, k: Bank, stone: number): void {
   const L = k.b - k.a;
   const mid = (k.a + k.b) / 2;
   const face = k.at + k.water * 0.3;
@@ -273,6 +274,8 @@ export function waterProps(plots: Plot[], sizes: Record<string, [number, number]
         for (const k of runs) drawBank(b, k, stone);
       },
     });
+    // the moat is a defence and has no landings
+    if (year < 1300) props.push(...flights(`water-steps-${year}`, year, runs));
   }
   return props;
 }

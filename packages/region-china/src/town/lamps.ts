@@ -10,7 +10,7 @@ import { Layers, type Fr } from './small';
  *   sodium    a steel mast with a curved arm and an orange light, from 1985
  *   led       a slim mast with a flat white head, from about 2012
  *
- * (When the kit's `lampColumn` takes a lamp colour and a pole colour, as in other towns, these can become calls to it.)
+ * The highways' lamps are the kit's (see highway.ts); these are lower and cheaper, and there are more of them.
  */
 export type LampAge = 'bulb' | 'concrete' | 'sodium' | 'led';
 const KIND: Record<LampAge, { pole: number; h: number; arm: number; r: number; head: number; light: number; reach: number }> = {

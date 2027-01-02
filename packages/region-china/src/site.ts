@@ -21,10 +21,11 @@ import { DETAIL, PATCHES } from './town/ground';
 import { CANAL, GRAND, MOAT, RING, STREET, WATER, WALL } from './town/plan';
 import { CENTRE } from './town/grid';
 import { river } from './town/river';
-import { streetFlags } from './town/paving';
+import { streetFlags, streetSlabs } from './town/paving';
 import { roads } from './town/roads';
+import { shoreProps } from './town/shore';
 import { highwayProps, relief } from './town/highway';
-import { countryProps, fertile } from './town/country';
+import { countryProps, fertile, woodFloor } from './town/country';
 import { takePlots } from './town/taken';
 import { sceneryProps } from './town/scenery';
 import { wardProps } from './town/wards';
@@ -101,6 +102,8 @@ export const site: Site = {
   river,
   relief,
   fertile,
+  // leaf mould and moss under the copses
+  woodFloor: { color: 0x788150, at: woodFloor },
   roads,
   squares: [
     { x0: 430, x1: 510, z0: -71, z1: -25, since: 2008 }, // the civic square
@@ -114,6 +117,7 @@ export const site: Site = {
     ...waterProps(plots, sizes, STRIPS),
     riverQuays(quaySpans(RING.west[1], RING.east[0]), 1050, 'quays-city'),
     riverQuays(quaySpans(MOAT.west[0] - 54 + 0.5, MOAT.west[0]), 1429, 'quays-suburb'),
+    riverQuays(quaySpans(MOAT.east[1], 640), 2007, 'quays-district'),
     lake,
     ...wallProps,
     ...bridgeProps,
@@ -124,6 +128,8 @@ export const site: Site = {
     // (last, so that the props above keep their places in the list, and with them their seeds)
     ...wardProps,
     streetFlags,
+    streetSlabs,
+    ...shoreProps,
   ],
   view: { target: [-60, 0, 40], distance: 620, azimuth: -0.5, polar: 0.95 },
 };

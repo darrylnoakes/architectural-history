@@ -1422,7 +1422,7 @@ function stepGable(this: Builder, d: number, eaveH: number, ridgeH: number, colo
       const rise = o?.rise ?? 1.1;
       const yLow = eaveH + 0.35;
       const yTop = ridgeH + rise;
-      const N = this.lean ? 10 : 18;
+      const N = this.lean ? 8 : 18;
       const top: V2[] = [];
       for (let i = 0; i <= N; i++) {
         const x = hd - (i / N) * d;
@@ -1452,11 +1452,12 @@ function stepGable(this: Builder, d: number, eaveH: number, ridgeH: number, colo
         const A = pts[i], Bp = pts[i + 1];
         caps.quad(A.l, Bp.l, Bp.e, A.e);
         caps.quad(A.e, Bp.e, Bp.r, A.r);
+        if (this.lean) continue; // (the coping's thin edges)
         caps.quad(A.lo, Bp.lo, Bp.l, A.l);
         caps.quad(A.r, Bp.r, Bp.ro, A.ro);
       }
       for (const side of [1, -1]) {
-        tprism(caps, (u, v, ww) => [side * (hd - 0.1 + u * 0.7), yLow - 0.05 + v * 0.7, ww], TILE_END, -0.1, 0.1);
+        tprism(caps, (u, v, ww) => [side * (hd - 0.1 + u * 0.7), yLow - 0.05 + v * 0.7, ww], tip, -0.1, 0.1);
       }
     } else {
       const m = Math.max(1, Math.round(((o?.steps ?? 3) - 1) / 2));
@@ -1476,7 +1477,7 @@ function stepGable(this: Builder, d: number, eaveH: number, ridgeH: number, colo
         tprism(caps, (u, v, ww) => [ww, y + v, u], section, x0, x1);
         for (const side of heads) {
           const xe = side > 0 ? x1 : x0;
-          tbox(caps, IDENT, xe - 0.16 * side - 0.12, xe - 0.16 * side + 0.12, y - 0.28, y, -t / 2 - 0.04, t / 2 + 0.04, true, true);
+          if (!this.lean) tbox(caps, IDENT, xe - 0.16 * side - 0.12, xe - 0.16 * side + 0.12, y - 0.28, y, -t / 2 - 0.04, t / 2 + 0.04, true, true);
           tprism(caps, (u, v, ww) => [xe + side * (u - 0.1) * 0.85, y + 0.04 + v * 0.85, ww], tip, -W2, W2);
         }
       };

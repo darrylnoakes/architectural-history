@@ -79,7 +79,8 @@ export function flatLattice(
   wood: number,
   o: { cells?: [number, number]; lower?: number; backing?: number } = {},
 ): void {
-  const [cx, cy] = o.cells ?? [2, 5];
+  // (a lean house keeps the pattern but in larger panes)
+  const [cx, cy] = (o.cells ?? [2, 5]).map((n, i) => (b.lean && n > 2 ? Math.ceil(n * (i ? 0.55 : 0.7)) : n));
   const lower = o.lower ?? 0;
   const fr = 0.06;
   const bar = 0.03;

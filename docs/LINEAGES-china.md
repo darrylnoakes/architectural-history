@@ -196,8 +196,11 @@ stands where, and `town-walls.ts` draws the wall circuit. Shared numbers live in
 have their own files beside it (`water.ts`, `roads.ts`, `bridges.ts`, `fields.ts`, `scenery.ts`,
 `ground.ts`). Outside the walls: `river.ts`, `works.ts` (sluices, the channel of 1986), `highway.ts`
 (the roads of the motor age), `railway.ts`, `country.ts` (suburbs, villages, ponds, woods, rows of
-trees) with its cheap models in `small.ts`, `lamps.ts`, and `taken.ts`, which knows what ground is
-taken in which years. `paving.ts` lays the flags between street and house walls from 1050. World axes:
+trees, yards) with its cheap models in `small.ts` and its houses in `houses.ts` (five fronts of each
+kind, with backs and sides), `villages.ts` (where the villages are and their trodden ground),
+`shore.ts` (steps, landings, reeds and earth banks), `lamps.ts`, and `taken.ts`, which knows what
+ground is taken in which years. `paving.ts` lays the flags between street and house walls from 1050,
+and until 1912 a middle course of slabs in the chief streets. World axes:
 +x east, +z south. The ground is flat at y = 0 and all water stands at y = -1.2 (`WATER_Y` in
 `apps/town/src/world/land.ts`, which the buildings' own canals use too); every channel is dug
 2.4 m.
@@ -316,6 +319,17 @@ elevated ring, six lanes, with a diamond at the avenue; 2006 the expressway made
 line follows the Shanghai to Nanjing expressway (1996, widened 2006). The years of the ring (Suzhou's
 own is of 2014), of the avenue and of the motor road of 1935 are a typical choice without a source.
 
+Lamps of the highways have years of their own (`lamps-highway-*`: sodium, LED from 2018) and stand on
+the ring, the avenue, the ramps, the toll plaza and the junction, not on the open expressway. Edge
+lines are solid, as on Chinese roads. Noise walls stand where the expressway passes the two villages
+and where the ring passes the workers' flats: typical for the date, no source for this very road.
+
+**Yards and edges.** `yards()` in `country.ts` fills what lies between the houses with what the age had
+there: vegetable beds, pens, ricks, nets, cloth on lines, then bicycle sheds, garages, courts with
+parking, hoardings. Each place has its list of ages; a yard takes only ground that is still free. Canals
+are walled with steps and boats inside the town and have earth banks with reeds and willows outside
+it; the canal of the new district has stone quays from 2007.
+
 **Railways (`railway.ts`).** One track in 1906 with a passing loop at the station; the second in 1959
 to the west and in 1976 to the east; overhead wires from 1 July 2006. The high-speed line (2011) is on
 a viaduct: 4.6 m up at the station (the station's model), climbing 2 in 100 to 11 m to clear the
@@ -327,7 +341,7 @@ the moat has only tour boats.
 
 **Woods and street furniture.** The engine plants no trees here (`trees: []`): every tree is a cheap
 model of the site's own, placed by `country.ts` and `scenery.ts` on ground that `taken.ts` says is
-free in all its years. Buildings that overrun their plots are in its `OVERSIZE` table: add a line for
+free in all its years. The ground is darker only under trees that stand in that age (`woodFloor`). Buildings that overrun their plots are in its `OVERSIZE` table: add a line for
 any new one. Street lamps are electric from the start (`lamps.ts`): bulbs on timber poles from 1912,
 mercury on concrete poles from about 1958, sodium on steel masts from about 1985, LED from about 2012.
 Lamps, poles, parked cars, bicycles and boards (`scenery.ts`) follow three rules the audit cannot

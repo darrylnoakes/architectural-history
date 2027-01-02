@@ -183,5 +183,7 @@ export const roads: Road[] = [
   r('road-south', 'main', [[x3, GRAND.south[1]], [x3, 372]], WALLED),
   // (over the river by the bridge of 700; before that there is a ferry)
   r('road-south-country', 'main', [[x3, 372], [x3, 480], [70, 640], [40, 1000], [60, 1400]], 700),
+  // (beyond the bridge over the channel of 1986 it goes on as a track to the fields by the river)
+  r('farm-road-fields', 'path', [[-345, OUT.farmRoad], [-392, OUT.farmRoad + 2], [-440, OUT.farmRoad + 22], [-470, OUT.farmRoad + 52]], WALLED),
   r('farm-road', 'lane', [[-345, OUT.farmRoad], [660, OUT.farmRoad], [1000, 320], [1400, 318]], WALLED),
 ];

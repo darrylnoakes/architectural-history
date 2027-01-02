@@ -19,7 +19,7 @@ const lineage: Lineage = {
   stages: [
     { from: -600, end: renewedBy(-100), def: ganlanHouse },
     { from: -150, end: renewedBy(650, 110), def: hanHouse },
-    { from: 700, end: renewedBy(1100, 130), def: wardHouse },
+    { from: 700, end: renewedBy(1135, 60), def: wardHouse },
     { from: 1135, builtUntil: 1270, end: renewedBy(1480, 70), def: canalHouse },
     { from: 1450, def: skywellHouse },
     { from: 1742, def: courtyardHouse },

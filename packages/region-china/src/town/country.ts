@@ -1,7 +1,10 @@
 import { P, mix, smoothstep, type Builder, type SiteProp, type Vec3 } from '@ah/kit';
 import { GRAND, MOAT, OUT, STREET } from './plan';
 import { hills, river, toWater } from './river';
-import { LOT, Layers, between, canopy, frame, house, rng, tree, type HouseSort, type TreeSort } from './small';
+import { LOT, house, type HouseSort } from './houses';
+import { Layers, between, canopy, frame, pick, reeds, rng, tree, type TreeSort } from './small';
+import { FOOTBRIDGE_STAIRS } from './railway';
+import { VILLAGES } from './villages';
 import { freeIn, lotUntil, onHighway, take } from './taken';
 
 /*
@@ -65,8 +68,55 @@ function settle(id: string, spots: Spot[], phases: Phase[], parts = 3, gone = EN
       if (until - from < 9) return;
       take(s.x, s.z, w, d, s.rot, from, until >= END ? Infinity : until);
       const seed = Math.round(luck[i] * 1e5) + k;
-      put(id, from, until, (L, lie) => house(L, frame(s.x, lie(s.x, s.z), s.z, s.rot), sort, rng(seed)));
+      put(id, from, until, (L, lie) => house(L, frame(s.x, lie(s.x, s.z), s.z, s.rot), sort, rng(seed), from));
     });
+  });
+}
+
+/** Where trees of the site stand, and when: the small things between the houses keep off them. */
+const planted: [number, number, number, number][] = [];
+
+interface Age {
+  from: number;
+  /** Until the next age if not given. */
+  to?: number;
+  /** What is set down, the commoner ones named more than once. */
+  sorts: HouseSort[];
+  /** How many of them, at most. */
+  n: number;
+  spread?: number;
+}
+/** Yards, pens, sheds and plots set down at random, a little askew, wherever the ground of some rectangles [x0, x1, z0, z1] is free. */
+function scatter(id: string, zones: [number, number, number, number][], ages: Age[], parts = 3): void {
+  const r = rng(id.split('').reduce((t, c) => t * 33 + c.charCodeAt(0), 11) % 100000);
+  const area = zones.map(([x0, x1, z0, z1]) => (x1 - x0) * (z1 - z0));
+  const all = area.reduce((a, c) => a + c, 0);
+  const trees = planted.filter(([x, z]) => zones.some(([x0, x1, z0, z1]) => x > x0 - 15 && x < x1 + 15 && z > z0 - 15 && z < z1 + 15));
+  ages.forEach((age, k) => {
+    let set = 0;
+    for (let t = 0; t < age.n * 22 && set < age.n; t++) {
+      let q = r() * all;
+      const i = Math.max(0, area.findIndex((a) => (q -= a) < 0));
+      const [x0, x1, z0, z1] = zones[i];
+      const [x, z, turn, askew] = [between(r, x0, x1), between(r, z0, z1), Math.floor(r() * 4), between(r, -0.12, 0.12)];
+      const sort = pick(r, age.sorts);
+      const seed = Math.floor(r() * 1e6);
+      const rot = (turn * Math.PI) / 2 + askew;
+      const part = set % parts;
+      const from = age.from + part * (age.spread ?? 7);
+      const next = age.to ?? ages[k + 1]?.from ?? END;
+      const to = next >= END ? END : next + part * (age.to ? 2 : (ages[k + 1]?.spread ?? 7));
+      const [w, d] = LOT[sort];
+      const free = lotUntil(x, z, w, d, rot, from, 3);
+      if (free === null || hills(x, z) > 0.3) continue;
+      const until = Math.min(free, to);
+      if (until - from < 9) continue;
+      const [c, n] = [Math.cos(rot), Math.sin(rot)];
+      if (trees.some(([tx, tz, a, e]) => Math.abs(tx - x) < 15 && Math.abs(tz - z) < 15 && a < until && e > from && Math.abs((tx - x) * c - (tz - z) * n) < w / 2 + 0.4 && Math.abs((tx - x) * n + (tz - z) * c) < d / 2 + 0.4)) continue;
+      take(x, z, w, d, rot, from, until >= END ? Infinity : until);
+      put(id, from, until, (L, lie) => house(L, frame(x, lie(x, z), z, rot), sort, rng(seed), from));
+      set++;
+    }
   });
 }
 const line = (x0: number, z0: number, x1: number, z1: number, step: number, rot: number): Spot[] => {
@@ -87,12 +137,17 @@ function suburbs(): void {
   const west = [-281.9, -258.1] as const;
   for (const [id, z0, z1] of [['suburb-north', -236, -20], ['suburb-south', 20, 232]] as const) {
     const both = (step: number) => [...line(west[0], z0, west[0], z1, step, E), ...line(west[1], z0, west[1], z1, step, W)];
-    settle(`${id}-huts`, both(13), [{ from: 640, to: 1010, sort: 'hut', fill: 0.75, spread: 12 }], 3);
+    // (no lots were measured out yet: huts at all distances from the path, some with their gable to it)
+    const r = rng(z0 + 700);
+    const huts: Spot[] = [];
+    for (const s of [-1, 1]) for (const deep of [0, 1]) for (let z = z0 + r() * 9; z < z1; z += between(r, 10, deep ? 30 : 17))
+      huts.push({ x: -270 + s * (deep ? between(r, 19, 21) : between(r, 8, 13)), z, rot: (s > 0 ? W : E) + between(r, -0.3, 0.3) + (r() < 0.25 ? Math.PI / 2 : 0) });
+    settle(`${id}-huts`, huts, [{ from: 640, to: 1010, sort: 'hut', fill: 0.92, spread: 12 }], 3);
     settle(`${id}-shops`, both(5.04), [{ from: 1030, to: 1860, ends: 0, sort: 'shop', fill: 0.94, spread: 14 }], 5);
     // (the burning is one event, the rebuilding goes house by house)
     settle(`${id}-rows`, both(5.04), [{ from: 1867, to: id === 'suburb-north' ? undefined : 1988, ends: 3, sort: 'shop', fill: id === 'suburb-north' ? 0.96 : 0.9, spread: 4 }], id === 'suburb-north' ? 5 : 4);
   }
-  settle('suburb-flats', [...line(-285, 46, -285, 210, 42, E), ...line(-254.9, 46, -254.9, 210, 42, W)], [{ from: 1989, sort: 'slab', spread: 3 }], 4);
+  settle('suburb-flats', [...line(-285.6, 46, -285.6, 210, 42, E), ...line(-254.9, 46, -254.9, 210, 42, W)], [{ from: 1989, sort: 'slab', spread: 3 }], 4);
 
   // ---- along the station road from 1906: shop rows on its south side, sheds and yards behind the moat's bank
   settle('station-shops', line(-246, -322.2, 246, -322.2, 5.04, N), [{ from: 1909, to: 1987, ends: 1, sort: 'shop', fill: 0.9, spread: 4 }], 6);
@@ -122,24 +177,6 @@ function suburbs(): void {
 
 // ------------------------------------------------------------------ the villages
 
-/** [name, x, z, how many houses in a row, rows, the year it is first lived in, the year it is cleared for the town]. Houses look south. */
-const VILLAGES: [string, number, number, number, number, number, number?][] = [
-  ['canal', -460, -46, 7, 2, -380],
-  ['south-west', -150, 466, 9, 2, -120],
-  ['south', 190, 462, 8, 2, 180],
-  ['foot', -640, 470, 7, 2, -420],
-  ['east', 560, 332, 8, 2, 60],
-  ['north-west', -470, -480, 8, 2, 330, 2003],
-  ['north-east', 470, -470, 8, 2, 40, 2001],
-  ['north', -90, -560, 8, 2, -200, 1999],
-  ['paddies', 470, -20, 7, 2, 240, 2002],
-  ['far-east', 640, -170, 7, 2, 420, 1995],
-  ['bend', -640, 110, 6, 2, 640],
-  ['far-south', -330, 590, 8, 2, 700],
-  ['far-south-east', 380, 590, 8, 2, 960],
-  ['far-north', 250, -760, 8, 2, 1010],
-  ['far-west', -720, -420, 7, 2, 1080],
-];
 function villages(): void {
   VILLAGES.forEach(([name, x, z, n, rows, since, gone], v) => {
     const r = rng(1229 + v * 17);
@@ -159,7 +196,9 @@ function villages(): void {
     const ok = freeIn(since, gone ?? 2026);
     const plant = (sort: TreeSort, dx: number, dz: number, h: number, gap: number) => {
       const [px, pz] = [x + dx, z + dz];
-      if (ok(px, pz, gap)) put(`village-green-${name}`, since, gone ?? END, (L, lie) => tree(L, rng(Math.round(px * 9 + pz)), sort, px, lie(px, pz), pz, h));
+      if (!ok(px, pz, gap)) return;
+      planted.push([px, pz, since, gone ?? END]);
+      put(`village-green-${name}`, since, gone ?? END, (L, lie) => tree(L, rng(Math.round(px * 9 + pz)), sort, px, lie(px, pz), pz, h));
     };
     const half = (n * 15.2) / 2;
     plant('camphor', -half - 6, 4, 13, 3);
@@ -240,6 +279,16 @@ export const wooded = (x: number, z: number, year: number): number => {
   return most;
 };
 
+/** The trees of the copses that are really there (a road, a village or a plot may have taken the rest), by cells of 12 m: [x, z, until]. */
+const trunks = new Map<number, [number, number, number][]>();
+const cell = (x: number, z: number): number => Math.floor(x / 12) * 4096 + Math.floor(z / 12);
+/** How much the ground at a point is the floor of a wood in a year. */
+export const woodFloor = (x: number, z: number, year: number): number => {
+  let near = 0;
+  for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const [tx, tz, until] of trunks.get(cell(x + i * 12, z + j * 12)) ?? []) if (year < until) near += Math.max(0, 1 - Math.hypot(tx - x, tz - z) / 11);
+  return smoothstep(0.35, 1.5, near);
+};
+
 /** The marsh: clumps of reeds and alders on the undrained land between the copses, gone as the polders are laid out. */
 function marsh(): void {
   const q = rng(610);
@@ -253,17 +302,10 @@ function marsh(): void {
     const n = city ? 0 : Math.hypot(x, z) < 330 ? 1 : k < 0.5 ? 2 : 3;
     if (!ok[n](x, z, 1.2)) continue;
     const big = between(q, 1.3, 2.6);
-    const turn = q() * 3;
     put('marsh', -600, phases[n], (L, lie) => {
       const y = lie(x, z) - 0.1;
       if (k > 0.93) return tree(L, rng(i), 'willow', x, y, z, 5 + big);
-      const T = L.of(k < 0.4 ? 0x8f9a55 : k < 0.7 ? 0x7c8f4c : 0xa59a62);
-      for (let m = 0; m < 3; m++) {
-        const a = turn + m * 1.05;
-        const [u, v] = [Math.cos(a) * big, Math.sin(a) * big];
-        T.tri([x - u, y, z - v], [x + u, y, z + v], [x + u * 0.4, y + big, z + v * 0.5]);
-        T.tri([x + u, y, z + v], [x - u, y, z - v], [x - u * 0.5, y + big * 0.85, z - v * 0.4]);
-      }
+      reeds(L, rng(i), x, y, z, big * 1.15, 8);
     });
   }
 }
@@ -279,6 +321,8 @@ function woods(): void {
       const [x, z] = [cx + Math.cos(a) * m, cz + Math.sin(a) * m];
       const s = q();
       if (!ok(x, z, 2.5) || (Math.abs(x) < 185 && Math.abs(z) < 95)) continue;
+      const at = cell(x, z);
+      trunks.set(at, [...(trunks.get(at) ?? []), [x, z, until]]);
       put(id, -600, until === Infinity ? END : until, (L, lie) => tree(L, rng(i * 100 + k), s < 0.2 ? 'willow' : s < 0.45 ? 'camphor' : 'round', x, lie(x, z), z, 8 + s * 6));
     }
   });
@@ -341,16 +385,9 @@ function banks(): void {
       while (m < h + 9 && toWater(...at(m)) < -0.4) m += 0.7;
       const [x, z] = at(m);
       if (Math.abs(toWater(x, z)) > 2 || onHighway(x, z, 2) || (Math.abs(x - 45) < 8 && z > 360) || (Math.abs(x + 313) < 18 && z > 350 && z < 396) || (Math.abs(z + 100) < 9 && x < -760)) continue;
-      const [tone, turn, big] = [q(), q() * 3, between(q, 1.5, 2.6)];
+      const [tone, , big] = [q(), q(), between(q, 1.5, 2.6)];
       put('reeds', -600, END, (L) => {
-        const T = L.of(tone < 0.5 ? 0x8f9a55 : tone < 0.8 ? 0x7f9350 : 0xa89a62);
-        for (let k = 0; k < 2; k++) {
-          const a = turn + k * 1.5;
-          const [u, v] = [Math.cos(a) * big * 0.7, Math.sin(a) * big * 0.7];
-          const y = -1.35;
-          T.tri([x - u, y, z - v], [x + u, y, z + v], [x + u * 0.5, y + big, z + v * 0.6]);
-          T.tri([x + u, y, z + v], [x - u, y, z - v], [x - u * 0.4, y + big * 0.9, z - v * 0.5]);
-        }
+        reeds(L, rng(Math.round(tone * 1e5)), x, -1.35, z, big, 3);
       });
       const [wx, wz] = at(m + 7);
       if (q() < 0.13 && ok(wx, wz, 1.5) && dry(wx, wz, 2)) put('trees-river', 700, END, (L, lie) => tree(L, rng(Math.round(wx)), 'willow', wx, lie(wx, wz), wz, between(rng(Math.round(wz)), 6, 9)));
@@ -366,6 +403,7 @@ function rows(): void {
     for (let s = 0; s <= len; s += step) {
       const [x, z] = [a[0] + ((b[0] - a[0]) * s) / len, a[1] + ((b[1] - a[1]) * s) / len];
       if (!ok(x, z, 0.6)) continue;
+      planted.push([x, z, from, to >= 2026 ? END : to]);
       put(id, from, to >= 2026 ? END : to, (L, lie) => tree(L, rng(Math.round(x * 3 + z)), sort, x, lie(x, z), z, h * between(rng(Math.round(x + z * 5)), 0.85, 1.12)));
     }
   };
@@ -390,6 +428,7 @@ function rows(): void {
   // the banks of the city canal west of the town, and of the moat on the land side
   for (const s of [-1, 1]) plant('trees-city-canal', 900, 2026, 'willow', 7.5, [-340, s * 13.5], [-730, s * 13.5], 19);
   plant('trees-moat', 1080, 2026, 'willow', 7, [MOAT.west[0] + 10, MOAT.north[0] - 4.5], [MOAT.east[1], MOAT.north[0] - 4.5], 21);
+  plant('trees-grand-bank', 1080, 2026, 'willow', 7.5, [GRAND.west[0] - 4.5, -286], [GRAND.west[0] - 4.5, 262], 17);
   plant('trees-south-bank', 1080, 2026, 'willow', 7, [-320, GRAND.south[1] + 4], [660, GRAND.south[1] + 4], 23);
   plant('trees-station-road', 1932, 2026, 'camphor', 8.5, [-292, OUT.stationRoad + 6.4], [250, OUT.stationRoad + 6.4], 14);
   // parks of the new century: the strip between the moat and the station road, round the lake, between the blocks of the district
@@ -398,7 +437,9 @@ function rows(): void {
     const ok = freeIn(from, 2026);
     for (let k = 0; k < n; k++) {
       const [x, z, s] = [between(r, x0, x1), between(r, z0, z1), r()];
-      if (ok(x, z, 2.2)) put(id, from, END, (L, lie) => tree(L, rng(k + seed), s < 0.4 ? 'round' : s < 0.6 ? 'plum' : s < 0.8 ? 'camphor' : 'redwood', x, lie(x, z), z, 5 + s * 4));
+      if (!ok(x, z, 2.2)) continue;
+      planted.push([x, z, from, END]);
+      put(id, from, END, (L, lie) => tree(L, rng(k + seed), s < 0.4 ? 'round' : s < 0.6 ? 'plum' : s < 0.8 ? 'camphor' : 'redwood', x, lie(x, z), z, 5 + s * 4));
     }
   };
   park('park-moat', 2002, -290, 250, -316, -291, 90, 21);
@@ -411,16 +452,74 @@ function rows(): void {
   park('yards-north', 1960, -250, 250, -520, -372, 60, 26);
 }
 
+/** What lies about between the houses in each age: pens, vegetable plots, ricks and sheds, later courts, bicycle sheds and places for cars. */
+function yards(): void {
+  const OLD: HouseSort[] = ['patch', 'patch', 'patch', 'pen', 'pen', 'yard', 'yard', 'rick', 'lean'];
+  const TRADE: HouseSort[] = ['yard', 'yard', 'lean', 'lean', 'patch', 'patch', 'nets', 'cloth', 'hull', 'pen'];
+  const MAO: HouseSort[] = ['patch', 'patch', 'lean', 'lean', 'yard', 'court', 'bikes', 'bikes', 'heap'];
+  const NOW: HouseSort[] = ['court', 'bays', 'bays', 'bikes', 'garages', 'patch', 'lean', 'yard'];
+  // the west suburb: behind the houses, down to the Grand Canal on one side and the moat on the other
+  const [a, c] = [GRAND.west[1] + 2, MOAT.west[0] - 2];
+  scatter('yards-west', [[a, c, -285, -18], [a, c, 18, 235]], [
+    { from: 652, to: 1030, sorts: [...OLD, 'nets', 'hull'], n: 70, spread: 11 },
+    { from: 1046, to: 1860, sorts: TRADE, n: 75, spread: 14 },
+    { from: 1871, sorts: TRADE, n: 75, spread: 3 },
+    { from: 1958, sorts: MAO, n: 60, spread: 4 },
+    { from: 1994, sorts: NOW, n: 50, spread: 3 },
+  ]);
+  // outside the north gate, and when the railway comes the whole strip between it and the moat
+  scatter('yards-north-gate', [[-112, -18, -326, MOAT.north[0] - 2]], [{ from: 1120, to: 1904, sorts: ['patch', 'patch', 'yard', 'lean', 'cloth', 'rick'], n: 14, spread: 19 }]);
+  scatter('yards-moat', [[-292, 252, -330, MOAT.north[0] - 2]], [
+    { from: 1907, sorts: ['heap', 'lean', 'yard', 'patch', 'patch'], n: 46, spread: 3 },
+    { from: 1959, to: 2001, sorts: MAO, n: 46, spread: 3 },
+  ]);
+  // outside the east gate, by the road of the ferry
+  scatter('yards-east', [[MOAT.east[1] + 2, 285, -285, -16], [MOAT.east[1] + 2, 285, 16, 234]], [
+    { from: 1180, sorts: OLD, n: 34, spread: 17 },
+    { from: 1874, sorts: OLD, n: 34, spread: 5 },
+    { from: 1961, to: 1992, sorts: MAO, n: 34, spread: 3 },
+    { from: 2009, sorts: NOW, n: 30, spread: 2 },
+  ]);
+  // (the stairs of the footbridge over the railway stand here from 1997)
+  for (const z of FOOTBRIDGE_STAIRS) take(OUT.northRoad + 9.5, z, 17, 3, 0, 1997, Infinity);
+  // between the blocks of the factories and their families
+  scatter('yards-workers', [[-260, 262, -528, -372]], [
+    { from: 1960, sorts: MAO, n: 80, spread: 3 },
+    { from: 1994, sorts: NOW, n: 90, spread: 2 },
+  ], 4);
+  // under and beside the flyover of 1997, and along the station road
+  scatter('yards-flyover', [[262, 380, -525, -246], [284, 360, -690, -540], [-292, 262, -345, -300]], [{ from: 1999, sorts: ['hoarding', 'bays', 'bays', 'garages', 'lean', 'yard', 'heap', 'bikes'], n: 70, spread: 2 }]);
+  // the blocks of the new district
+  scatter('yards-blocks', [[264, 700, -245, 236], [380, 700, -480, -382]], [
+    { from: 2003, sorts: ['court', 'bays', 'bikes', 'garages', 'heap'], n: 45, spread: 2 },
+    { from: 2012, sorts: ['court', 'court', 'bays', 'bays', 'bikes'], n: 60, spread: 1 },
+  ]);
+  // round the houses of every village
+  VILLAGES.forEach(([name, x, z, n, rows, since, gone], i) => {
+    // (each village in years of its own, so that they do not all change at once)
+    const [u, v] = [n * 7.6 + 8, rows * 10.5 + 11];
+    const old: Age = { from: since + 9, sorts: OLD, n: 15, spread: 24 };
+    scatter(`village-yards-${name}`, [[x - u, x + u, z - v, z + v]], [
+      ...(since < 400 ? [old] : []),
+      { ...old, from: Math.max(since + 20, 762 + i * 5) },
+      { ...old, from: 1362 + i * 4, to: 1860 },
+      { ...old, from: 1868 + (i % 8), spread: 9 },
+      { from: 1979 + (i % 8), to: gone, sorts: ['patch', 'patch', 'lean', 'yard', 'yard', 'garages', 'rick', 'pen'], n: 15, spread: 3 },
+      ...(gone ? [] : [{ from: 2003 + (i % 7), sorts: ['patch', 'patch', 'yard', 'bays', 'lean', 'garages'] as HouseSort[], n: 15, spread: 3 }]),
+    ], 2);
+  });
+  scatter('yards-farm-road', [[-335, 262, 336, 372]], [{ from: 1987, sorts: ['patch', 'patch', 'yard', 'lean', 'rick', 'garages'], n: 30, spread: 4 }, { from: 2008, sorts: ['patch', 'patch', 'yard', 'lean', 'bays', 'garages'], n: 32, spread: 3 }]);
+}
+
 /** How much of the land is farmed: no crops in the suburb, by the station, in the district, in woods or between the ramps. */
 export const fertile = (x: number, z: number, year = 1000): number => {
-  let k = 1 - wooded(x, z, year);
+  let k = 1 - woodFloor(x, z, year);
   const inside = (x0: number, x1: number, z0: number, z1: number) => {
     const d = Math.min(x - x0, x1 - x, z - z0, z1 - z);
     if (d > -6) k = Math.min(k, 1 - smoothstep(-6, 4, d));
   };
   k = Math.min(k, 1 - smoothstep(1.5, 5, hills(x, z)));
   if (year > 600) inside(GRAND.west[1], MOAT.west[0], -290, 240);
-  if (year > 900) inside(MOAT.west[0], 250, OUT.stationRoad, MOAT.north[0]);
   if (year > 1900) inside(-300, 260, -378, MOAT.north[0]);
   if (year > 1950) inside(-262, 262, -525, -370);
   if (year > 1985) {
@@ -446,6 +545,7 @@ export function countryProps(): SiteProp[] {
   marsh();
   banks();
   rows();
+  yards();
   return props.map((g): SiteProp => ({
     id: g.id,
     since: g.since,

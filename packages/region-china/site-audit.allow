@@ -33,7 +33,6 @@ plot/scenery | yamen-centre | cars-early | 10 | the People's Committee's officia
 rail/street | railway | north-road | 32 | the level crossing of 1953: a deck level with the rails, booms and the keeper's hut (level-crossing-north-road in town/scenery.ts)
 
 # ---- trees
-furniture/no-street | trees-canals | | 20 | willows and camphors on the banks of the canals stand where the water is, with or without a street beside it
 
 # ---- the Tang wards
 street/wall | * | ward-walls-* | 28 | a ward's gate stands across its lane where the lane meets the street outside: the gatehouse's roof and threshold cover the lane, and the way through is open (the gates shut at the evening drum)
@@ -44,6 +43,7 @@ scenery/water | highways-* | river | 300 | the expressway and the lake road pass
 scenery/scenery | highways-* | highway-cars-* | 140 | the traffic stands on its road
 scenery/street | highways-* | park-road | 100 | the avenue leaves the park road, and the park road ends on the highway: the junction's asphalt is laid over the end of the street
 scenery/street | highways-* | east-road-north | 22 | the highway begins at the corner of the station road and the east road: its asphalt is laid over the corner
+furniture/no-street | lamps-highway-* | | 1 | a lamp of a ramp stands on the verge beside its guard rail; the ramps are a prop's and not in the site's list of streets
 scenery/street | highways-1997 | village-road | 26 | the link from the avenue meets the villages' road end to end
 scenery/street | highways-* | village-road-north | 26 | the link from the avenue meets the villages' road end to end
 

@@ -2,9 +2,9 @@ import * as THREE from 'three';
 import { P, mulberry32, tint, type Builder, type Vec3 } from '@ah/kit';
 
 /*
- * Small cheap models for everything that fills the land between the plots of the history: cottages, shop rows, flats,
- * sheds, cars and trees. Whatever has one colour in a prop is gathered into one piece (`Layers`). A house is 30 to 200
- * triangles, a parked car 42, a tree 16 to 46.
+ * Small cheap models for the land between the plots of the history: trees and parked cars, and the tools the houses of
+ * houses.ts are drawn with. Whatever has one colour in a prop is gathered into one piece (`Layers`). A parked car is 42
+ * triangles, a tree 16 to 46.
  */
 
 /** A local frame: x to the right, z to the front, turned about the vertical. */
@@ -226,218 +226,18 @@ function ball4(T: Bag, r: Rng, x: number, y: number, z: number, rx: number, ry: 
   }
 }
 
-// ------------------------------------------------------------------ houses, each facing +z of its frame
-
-const GLASS = P.windowDark;
-// (the kit lights its dark panes at night, here and there)
-const TILE = [0x4b5054, 0x555a5d, 0x444a4f];
-const WHITE = [0xeeede6, 0xe3e0d5, 0xd5d2c6, 0xe9e6dc];
-const WOOD = [0x6b4c38, 0x5d4333, 0x7a5840];
-
-export type HouseSort = 'hut' | 'cottage' | 'shop' | 'box' | 'villa' | 'brickrow' | 'slab' | 'tower' | 'office' | 'shed' | 'greenhouse' | 'square' | 'carpark' | 'beds';
-/** The ground each takes, width and depth. */
-export const LOT: Record<HouseSort, [number, number]> = {
-  hut: [10, 9], cottage: [12, 9], shop: [5, 11], box: [12, 11], villa: [14, 13], brickrow: [34, 8], slab: [40, 18], tower: [30, 24], office: [34, 24], shed: [28, 18], greenhouse: [7, 32], square: [24, 18], carpark: [26, 17], beds: [20, 14],
-};
-
-/** A roof of grey tile between two gable walls that end flush with it, with a dark ridge. */
-function tiled(L: Layers, f: Fr, x0: number, x1: number, z0: number, z1: number, y: number, rise: number, wall: number, tile: number): void {
-  L.gable(tile, wall, f, x0, x1, z0, z1, y, rise, false, 0.4);
-  const m = (z0 + z1) / 2;
-  L.box(tint(tile, -0.05), f, x0 - 0.2, x1 + 0.2, y + rise - 0.06, y + rise + 0.18, m - 0.14, m + 0.14);
-}
-
-/** Paving laid in front of a building, with a low hedge at its outer edge. */
-function paved(L: Layers, f: Fr, x0: number, x1: number, z0: number, z1: number): void {
-  L.of(0xb3b0a6).quad(f(x0, 0.05, z1), f(x1, 0.05, z1), f(x1, 0.05, z0), f(x0, 0.05, z0));
-  for (const [a, b] of [[x0, -3], [3, x1]]) L.box(0x58803f, f, a, b, 0, 0.8, z1 - 0.9, z1);
-}
-
-/** Draw a house; `y` is its storeys' doing. Returns how high it is. */
-export function house(L: Layers, f: Fr, sort: HouseSort, r: Rng): void {
-  const win = (side: number, at: number, u: number, y: number, w = 0.9, h = 1.1) => L.face(GLASS, f, side, at + 0.03, u - w / 2, u + w / 2, y, y + h);
-  switch (sort) {
-    case 'hut': {
-      const wall = pick(r, [0x9a7d5c, 0xa58a66, 0x8d7352]);
-      L.box(wall, f, -4, 4, -0.2, 2.2, -2.6, 2.4, false);
-      L.gable(pick(r, [P.thatch, P.thatchOld, 0xb09858]), wall, f, -4, 4, -2.6, 2.4, 2.1, 2.3, false, 0.7);
-      L.face(0x463629, f, 0, 2.44, -0.6, 0.5, 0, 1.9);
-      win(0, 2.4, -2.4, 0.9, 0.8, 0.7);
-      return;
-    }
-    case 'cottage': {
-      const wall = pick(r, WHITE);
-      const tall = r() < 0.35;
-      const h = tall ? 5.2 : 3;
-      const w = tall ? 4.4 : 5.2;
-      L.box(0x8a8d8c, f, -w - 0.05, w + 0.05, -0.2, 0.45, -3.1, 3.05, false);
-      L.box(wall, f, -w, w, 0.4, h, -3, 3, false);
-      tiled(L, f, -w, w, -3, 3, h, 1.9, wall, pick(r, TILE));
-      L.face(0x4a382c, f, 0, 3.04, -0.75, 0.75, 0, 2.2);
-      for (const u of [-w * 0.6, w * 0.6]) win(0, 3, u, 1, 1.2, 1.1);
-      if (tall) for (const u of [-w * 0.6, 0, w * 0.6]) win(0, 3, u, 3.5, 1.1, 1);
-      win(2, 3, r() * 3 - 1.5, 1.3, 0.8, 0.7);
-      return;
-    }
-    case 'shop': {
-      // a shop house four metres wide: open boards below, a lattice above, its neighbour's wall on each side
-      const wall = pick(r, WHITE);
-      const wood = pick(r, WOOD);
-      const h = r() < 0.75 ? 5.6 : 3.4;
-      // (the stone flags before the shop, under the edge of the street's pavement)
-      L.of(pick(r, [0xa8a498, 0xa19d92])).quad(f(-2.52, 0.025, 8.1), f(2.52, 0.025, 8.1), f(2.52, 0.025, 4.5), f(-2.52, 0.025, 4.5));
-      L.box(wall, f, -2.5, 2.5, -0.2, h, -5.2, 4.6, false);
-      L.face(wood, f, 0, 4.64, -2.4, 2.4, 0.1, h - 0.1);
-      L.face(0x2b241f, f, 0, 4.68, -1.9, 1.9, 0.3, 2.3);
-      const T = pick(r, TILE);
-      if (h > 4) {
-        L.of(T).quad(f(-2.5, 2.55, 5.6), f(2.5, 2.55, 5.6), f(2.5, 3.1, 4.6), f(-2.5, 3.1, 4.6));
-        for (const u of [-1.2, 1.2]) L.face(P.paperWindow, f, 0, 4.68, u - 0.95, u + 0.95, 3.6, 4.9);
-      }
-      tiled(L, f, -2.5, 2.5, -5.2, 4.6, h, 2.3, wall, T);
-      win(2, 5.2, 0, 1.4);
-      return;
-    }
-    case 'box': {
-      // the farmer's house of the 1980s: two storeys of plain brick, rendered or tiled in front, with a balcony
-      const wall = pick(r, [0xd9d4c8, 0xe7e4dc, 0xc9c4b6, 0xcfd6d3]);
-      L.box(wall, f, -5, 5, -0.2, 6.2, -4, 4, false);
-      L.face(0xbfc0b8, f, 0, 4.03, -5, 5, 2.9, 3.2);
-      L.box(0xdcdad2, f, -4.9, 1.8, 2.95, 3.9, 4, 5, true);
-      for (const y of [0.9, 4]) for (const u of [-3.4, -0.4, 3.2]) win(0, 4, u, y, 1.5, 1.4);
-      L.face(0x6a4a3a, f, 0, 4.05, 1.2, 2.3, 0, 2.2);
-      for (const y of [1, 4]) win(2, 4, 0, y, 1.3, 1.2);
-      if (r() < 0.6) tiled(L, f, -5, 5, -4, 4, 6.2, 1.9, wall, pick(r, [...TILE, 0x8a4a3a]));
-      else L.of(0x9a9a92).quad(f(-5, 6, 4), f(5, 6, 4), f(5, 6, -4), f(-5, 6, -4));
-      return;
-    }
-    case 'villa': {
-      const wall = pick(r, [0xe9e4d6, 0xdccdb0, 0xe7d9c4, 0xf0eee8]);
-      const roof = pick(r, [0x9a4a36, 0x46607c, 0x7f3a30, 0x51565c]);
-      L.box(wall, f, -5.4, 5.4, -0.2, 9.2, -4.6, 4.2, false);
-      L.hip(roof, f, -5.4, 5.4, -4.6, 4.2, 9.2, 2.3, 0.6);
-      L.box(wall, f, -5.4, -1.2, -0.2, 6.2, 4.2, 5.8, false);
-      L.hip(roof, f, -5.4, -1.2, 4.2, 5.8, 6.2, 0.9, 0.3);
-      for (const y of [0.9, 4, 7]) for (const u of [0.6, 3.6]) win(0, 4.2, u, y, 1.7, 1.5);
-      for (const y of [0.9, 4]) win(0, 5.8, -3.3, y, 2.2, 1.6);
-      for (const s of [1, 3]) for (const y of [0.9, 4, 7]) win(s, 5.4, 0, y, 1.5, 1.4);
-      return;
-    }
-    case 'brickrow': {
-      const wall = pick(r, [0x9c6a58, 0x8f8f8a, 0xa67462]);
-      L.box(wall, f, -16, 16, -0.2, 3, -3, 3, false);
-      tiled(L, f, -16, 16, -3, 3, 3, 1.7, wall, pick(r, [0x8a4b3b, 0x5a5e60]));
-      for (let i = 0; i < 8; i++) {
-        const u = -14 + i * 4;
-        L.face(pick(r, [0x4d6a5c, 0x6a4a3a, 0x44596c]), f, 0, 3.03, u - 0.45, u + 0.45, 0, 2.1);
-        win(0, 3, u + 1.5, 1, 1, 1.1);
-      }
-      return;
-    }
-    case 'slab': {
-      // a block of flats: six floors, two staircases, balconies glazed in by the people who live there
-      const n = 6;
-      const h = n * 2.9 + 0.6;
-      const wall = pick(r, [0xd8d3c5, 0xcfc4b2, 0xe2d8c6, 0xc9cdc9]);
-      L.box(wall, f, -18, 18, -0.2, h, -5.4, 5, false);
-      for (const u of [-9, 9]) L.box(pick(r, [0xb7bdb9, 0xc8b49a]), f, u - 1.5, u + 1.5, 0, h + 1.8, -6, -5.4, true);
-      for (const u of [-14.6, -4.4, 4.4, 14.6]) {
-        L.box(tint(wall, -0.06), f, u - 2.6, u + 2.6, 0, h - 0.4, 5, 6.2, true);
-        for (let i = 0; i < n; i++) L.face(P.glassDark, f, 0, 6.24, u - 2.4, u + 2.4, 1.1 + i * 2.9, 2.6 + i * 2.9);
-      }
-      for (let i = 0; i < n; i++) for (const u of [-14, -5, 5, 14]) L.face(GLASS, f, 2, 5.44, u - 1.5, u + 1.5, 1 + i * 2.9, 2.3 + i * 2.9);
-      L.of(0xa3a39c).quad(f(-18, h - 0.1, 5), f(18, h - 0.1, 5), f(18, h - 0.1, -5.4), f(-18, h - 0.1, -5.4));
-      for (const u of [-16, 3]) L.box(0xcfd3d6, f, u, u + 1.6, h, h + 1.2, -2, 0);
-      paved(L, f, -18, 18, 5, 8.8);
-      return;
-    }
-    case 'tower': {
-      const n = 22 + Math.floor(r() * 9);
-      const h = n * 3;
-      const wall = pick(r, [0xd9d2c4, 0xcbb9a2, 0xe2ded4, 0xb9a48c]);
-      L.box(wall, f, -12, 12, -0.2, h, -6.5, 6.5, true);
-      L.box(tint(wall, 0.05), f, -4, 4, 0, h + 4, -8, 8, true);
-      paved(L, f, -14, 14, 8, 11.8);
-      // bays of windows from top to bottom, cut by the bands of the floors
-      for (const s of [0, 2]) for (const u of [-9.6, -6.2, 6.2, 9.6]) for (let i = 0; i < n; i += 2) L.face(P.glassDark, f, s, 6.54, u - 1.2, u + 1.2, 1 + i * 3, 5.4 + i * 3);
-      for (const s of [0, 2]) for (let i = 0; i < n; i += 2) L.face(P.glassDark, f, s, 8.04, -2.6, 2.6, 1 + i * 3, 5.4 + i * 3);
-      return;
-    }
-    case 'office': {
-      // offices of the new century: bands of glass and stone on a taller ground floor
-      const n = 5 + Math.floor(r() * 8);
-      const stone = pick(r, [0xd4d6d4, 0xb9b2a6, 0xe6e6e2, 0x9ea6aa]);
-      const h = 5 + n * 3.8;
-      const w = 13;
-      L.box(stone, f, -w, w, -0.2, h, -8, 6, true);
-      for (let i = 0; i < n; i++) for (const s of [0, 1, 2, 3]) {
-        const at = s === 0 ? 6 : s === 2 ? 8 : w;
-        L.face(pick(r, [P.glassDark, P.glassBlue]), f, s, at + 0.05, s % 2 ? (s === 1 ? -5.6 : -7.6) : -w + 0.5, s % 2 ? (s === 1 ? 7.6 : 5.6) : w - 0.5, 5.6 + i * 3.8, 8.2 + i * 3.8);
-      }
-      L.face(P.glassDark, f, 0, 6.05, -w + 1, w - 1, 0.3, 4.4);
-      L.box(0xe9e9e6, f, -5, 5, 4.2, 4.6, 6, 9.4);
-      L.box(0x8f9597, f, -6, 4, h, h + 2.6, -5, 1);
-      paved(L, f, -16, 16, 6, 11.6);
-      return;
-    }
-    case 'shed': {
-      const wall = pick(r, [0xd6d3c8, 0xb9bdbb, 0xa67462, 0xc7ccd0]);
-      L.box(wall, f, -13, 13, -0.2, 6, -8, 8, false);
-      for (const z of [-8, 0]) tiled(L, f, -13, 13, z, z + 8, 6, 1.7, wall, pick(r, [0x5f7f9a, 0x8a8f92, 0x8a4b3b]));
-      for (let u = -11; u < 11; u += 4.4) L.face(GLASS, f, 0, 8.03, u, u + 2.8, 2.6, 4.4);
-      L.face(0x5b6a70, f, 0, 8.06, -2, 2, 0, 4);
-      return;
-    }
-    case 'square': {
-      // a little public garden between the blocks: paths, clipped hedges, a round bed, a few trees
-      const path = 0xbdb9ac;
-      const T = L.of(path);
-      const flat = (x0: number, x1: number, z0: number, z1: number) => T.quad(f(x0, 0.05, z1), f(x1, 0.05, z1), f(x1, 0.05, z0), f(x0, 0.05, z0));
-      flat(-11.5, 11.5, -1.1, 1.1);
-      flat(-1.1, 1.1, 1.1, 8.5);
-      flat(-1.1, 1.1, -8.5, -1.1);
-      for (const u of [-1, 1]) for (const v of [-1, 1]) {
-        const [a, b] = u < 0 ? [-11, -2] : [2, 11];
-        L.box(0x58803f, f, a, b, 0, 0.7, v * 2.1 - 0.35, v * 2.1 + 0.35);
-        const s = r();
-        const at = f(u * (5 + r() * 4), 0, v * (5 + r() * 2.4));
-        tree(L, r, s < 0.35 ? 'round' : s < 0.6 ? 'plum' : s < 0.8 ? 'camphor' : 'redwood', at[0], at[1], at[2], s < 0.6 && s > 0.35 ? 4.2 : 6 + r() * 3);
-      }
-      return;
-    }
-    case 'carpark': {
-      L.of(0x4b4f54).quad(f(-12.5, 0.05, 8), f(12.5, 0.05, 8), f(12.5, 0.05, -8), f(-12.5, 0.05, -8));
-      for (const v of [-1, 1]) for (let i = 0; i <= 8; i++) L.of(0xdcdcd6).quad(f(-11.5 + i * 2.8, 0.075, v > 0 ? 7.6 : -2.9), f(-11.4 + i * 2.8, 0.075, v > 0 ? 7.6 : -2.9), f(-11.4 + i * 2.8, 0.075, v > 0 ? 2.9 : -7.6), f(-11.5 + i * 2.8, 0.075, v > 0 ? 2.9 : -7.6));
-      for (const v of [-1, 1]) for (let i = 0; i < 8; i++) if (r() < 0.42) {
-        const o = f(-10.1 + i * 2.8, 0, v * 5.2);
-        const e = f(-10.1 + i * 2.8, 0, v * 5.2 + 1);
-        parked(L, frame(o[0], o[1] + 0.05, o[2], Math.atan2(e[0] - o[0], e[2] - o[2]) + (r() < 0.5 ? Math.PI : 0)), 'modern', r);
-      }
-      for (const u of [-1, 1]) L.box(0x58803f, f, u * 12.6 - 0.3, u * 12.6 + 0.3, 0, 0.8, -8, 8);
-      return;
-    }
-    case 'beds': {
-      // vegetable beds of the factory families, with a tool hut and a water jar
-      for (let i = 0; i < 6; i++) {
-        const z = -5.6 + i * 2.2;
-        L.box(0x77684c, f, -9, 6, 0, 0.16, z - 0.75, z + 0.75);
-        const c = pick(r, [0x5f8f45, 0x7aa552, 0x86a04a, 0x4f7d3f]);
-        for (const q of [-0.4, 0.4]) L.box(c, f, -8.7, 5.7, 0.16, 0.45 + r() * 0.35, z + q - 0.17, z + q + 0.17);
-      }
-      L.box(0x8d7a5e, f, 7.2, 9.4, 0, 2, -5.6, -3.4, false);
-      L.of(0x6a6e70).quad(f(7, 2.2, -3.1), f(9.6, 2.2, -3.1), f(9.6, 1.9, -5.9), f(7, 1.9, -5.9));
-      return;
-    }
-    case 'greenhouse': {
-      const T = L.of(0xdfe7e6);
-      const arc: [number, number][] = [[-3, 0], [-2.5, 1.5], [0, 2.5], [2.5, 1.5], [3, 0]];
-      for (let i = 0; i < 4; i++) T.quad(f(arc[i][0], arc[i][1], -15), f(arc[i][0], arc[i][1], 15), f(arc[i + 1][0], arc[i + 1][1], 15), f(arc[i + 1][0], arc[i + 1][1], -15));
-      for (const s of [-1, 1]) for (let i = 1; i < 4; i++) {
-        const [a, b] = s > 0 ? [arc[i + 1] ?? arc[i], arc[i]] : [arc[i], arc[i + 1]];
-        T.tri(f(0, 0, 15 * s), f(a[0], a[1], 15 * s), f(b[0], b[1], 15 * s));
-      }
-      return;
-    }
+/** A clump of reeds: `n` narrow blades leaning apart, 2 triangles each. */
+export function reeds(L: Layers, r: Rng, x: number, y: number, z: number, h: number, n: number): void {
+  const T = L.of(pick(r, [0x8f9a55, 0x7f9350, 0xa89a62]));
+  const turn = r() * 6.28;
+  for (let k = 0; k < n; k++) {
+    const a = turn + (k / n) * 6.28 + r() * 0.8;
+    const [u, v, far, q] = [Math.cos(a), Math.sin(a), h * (0.1 + r() * 0.34), h * (0.7 + r() * 0.4)];
+    const [cx, cz] = [x + u * far, z + v * far];
+    const w = h * 0.11;
+    const [p, e, t]: Vec3[] = [[cx - v * w, y, cz + u * w], [cx + v * w, y, cz - u * w], [cx + u * h * 0.16, y + q, cz + v * h * 0.16]];
+    T.tri(p, e, t);
+    T.tri(e, p, t);
   }
 }
 

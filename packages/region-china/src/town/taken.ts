@@ -42,8 +42,8 @@ export const place = (x: number, z: number, w: number, d: number, rot: number, f
 
 /** Buildings larger than their lineage's plot: half the width and half the depth, by the start of the plot's id. */
 const OVERSIZE: [string, number, number][] = [
-  ['home-tower', 15, 15], ['station-coach', 23, 15], ['station-high-speed', 45, 26], ['market-mall', 35, 30], ['temple-new', 30, 40.5], ['stage-arts', 28, 25.5], ['yamen-civic', 40, 30],
-  ['silk-filature', 25, 18.6], ['silk-state', 25, 20.3], ['silk-park', 30.3, 20.5], ['lane-unit', 22, 7], ['lane-estate', 22, 15], ['lane-village', 22.1, 12.2], ['farm-commune', 22, 18], ['inn-tower', 18, 18],
+  ['home-tower', 15, 15], ['home-walkup', 16.6, 10.4], ['station-coach', 23, 15], ['station-high-speed', 45, 26], ['market-mall', 35, 30], ['temple-new', 30, 40.5], ['stage-arts', 28, 25.5], ['yamen-civic', 40, 30],
+  ['silk-filature', 25, 18.6], ['silk-state', 25, 20.3], ['silk-park', 30.3, 20.5], ['lane-unit', 22, 7], ['lane-estate', 22, 15], ['lane-village', 24, 18.4], ['farm-commune', 22, 18], ['inn-tower', 18, 18],
   ['school-mission', 24, 24], ['school-big-roof', 26, 20], ['stage-club', 22, 20], ['station-railway', 24, 14], ['silk-township', 24, 20], ['mansion-villa', 15, 16], ['mansion-lake', 16, 18],
 ];
 /** Called once by the site with its plots (taken from there, so that this file does not import the plots and they it). */
@@ -112,7 +112,10 @@ export function lotUntil(x: number, z: number, w: number, d: number, rot: number
   const me: Taken = { x, z, w: w / 2, d: d / 2, cos: Math.cos(rot), sin: Math.sin(rot), from, to: Infinity };
   let end = Infinity;
   for (const t of list) {
-    if (t.soft || t.to <= from || t.from >= end || !meet(me, t, -0.2)) continue;
+    if (t.soft || t.to <= from || t.from >= end) continue;
+    // (most are far off)
+    const far = t.w + t.d + me.w + me.d;
+    if (Math.abs(t.x - x) > far || Math.abs(t.z - z) > far || !meet(me, t, -0.2)) continue;
     if (t.from <= from) return null;
     end = t.from;
   }
