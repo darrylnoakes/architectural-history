@@ -875,6 +875,9 @@ export function makeRuin(plan: RuinPlan, like: Built, o: RuinOpts = {}): Built {
   };
   for (const s of slabs) {
     if (dropped.has(s.face) || (s.t < 0.3 && rotten(s.face.piece))) continue;
+    // (a screen of thin bars or fins across a front does not outlive what it was fixed to, nor do the bare edges of its floors)
+    const g = s.face, wide = g.u1 - g.u0, tall = g.y1 - g.y0;
+    if (age > 0 && wide > 3 && tall > 1 && g.y1 - g.piece.base > 2.5 && g.area < (s.t < 0.45 ? 0.4 : 0.05) * wide * tall) continue;
     if (s.layers === 1) strip(s, 0, s.t, (_u, h) => h, true, true);
     else {
       // a thick wall is two skins and a core of rubble, and they do not break level with one another
