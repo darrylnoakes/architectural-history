@@ -214,8 +214,8 @@ export const boardFlats: BuildingDef = {
       m.wire([7.2, 7.1, 2.6], [-25.4, 7.1, 2.4], 0.8);
     });
     for (const p of [[6.5, 0, 2.6], [6.5, 0, 18.2], [-26.1, 0, 2.4]] as const) b.light([p[0], p[1], p[2]], 4.5, 0xe8f2ff);
-    neem(b, 6.2, [10, 0, 10.4], { seed: b.seed });
-    neem(b, 5.2, [16.6, 0, 0.8], { seed: b.seed + 3 });
+    neem(b, 6.2, [10, 0, 10.4], { detail: 0, seed: b.seed });
+    neem(b, 5.2, [16.6, 0, 0.8], { detail: 0, seed: b.seed + 3 });
     scooter(b, [MX + STAIRS[0] + 2.2, 0, 15.6], 2.8, oneOf(b, 'sc', [P.distemperBlue, P.cream, P.doorGreen]));
     if (trait(b, 'by') < 0.7) bicycle(b, [MX + STAIRS[1] - 2, 0, 15.8], 0.6);
     if (trait(b, 'bd') < 0.5) charpoy(b, [18, 0, -5.6], 0.2);

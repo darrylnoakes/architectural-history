@@ -140,7 +140,7 @@ export const ganj: BuildingDef = {
     person(b, [6.4, 0.84, -4.9], P.cream, { sit: true, head: P.white });
     b.box(0.6, 0.25, 0.4, P.oak, { at: [6.0, 0.84, -4.4], ...Q });
 
-    neem(b, 8, [8.2, 0, -1.6], { seed: 4 });
+    neem(b, 8, [8.2, 0, -1.6], { detail: 0, seed: 4 });
 
     // ---- outside on the road: a cook, a sweetmeat tray, a man asleep on his sacks, a loaded beast going in
     awning(b, -13.6, -10.2, ZF + 0.62, 2.6, 13.8, 2.1, P.jurakuWall, { stripe: P.sindoor, posts: 0, valance: 0.15 });

@@ -136,9 +136,9 @@ export const dakBungalow: BuildingDef = {
     }
 
     // ---- trees, and who has just arrived
-    neem(b, 9.5, [-13.5, 0, 9], { seed: 1 });
-    neem(b, 8.5, [13.8, 0, 11.5], { seed: 6 });
-    neem(b, 8, [15.5, 0, -2], { seed: 9 });
+    neem(b, 9.5, [-13.5, 0, 9], { detail: 0, seed: 1 });
+    neem(b, 8.5, [13.8, 0, 11.5], { detail: 0, seed: 6 });
+    neem(b, 8, [15.5, 0, -2], { detail: 0, seed: 9 });
     if (!y1960) {
       tonga(b, [4.8, 0, 7.4], Math.PI / 2);
       b.sphere(0.13, P.windowLit, { at: [0, PL + 2.4, HZ + CD / 2 + 0.6], segs: 6 }); // a kerosene lamp by the door

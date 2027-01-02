@@ -156,8 +156,8 @@ export const limeAndStoneYard: BuildingDef = {
     b.log(0.24, 2.6, P.buffSandstone, { at: [8.4, 0.05, 4.4], segs: 8 });
     scatter(b, 6.6, 6.6, 1.6, 1.8, 20, 0.1, P.buffSandstone);
     bullockCart(b, [10.2, 0.05, 12.6], Math.PI / 2, { load: P.whitewash });
-    neem(b, 11, [-2.6, 0, -13.2], { seed: 5 });
-    neem(b, 8.5, [16.4, 0, 1.0], { seed: 11 });
+    neem(b, 11, [-2.6, 0, -13.2], { detail: 0, seed: 5 });
+    neem(b, 8.5, [16.4, 0, 1.0], { detail: 0, seed: 11 });
 
     b.collider(6.4, 6.4, { at: K }); b.collider(8.4, 2, { at: [K[0] + 6.6, 0, K[2] - 0.6] }); b.collider(S.w, S.d, { at: [S.x, 0, S.z] });
     b.collider(4.4, 9.4, { at: B }); b.collider(5.8, 5.8, { at: M }); b.collider(3.6, 0.8, { at: A }); b.collider(5, 3.4, { at: [15.2, 0, 7.3] });

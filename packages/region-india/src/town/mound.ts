@@ -368,7 +368,7 @@ const monument: SiteProp[] = [
     for (const x of [-364, -354]) L.box(P.concrete, frame(x, Y, -121.6), -0.9, 0.9, 0, 0.45, -0.22, 0.22);
     for (let i = 0; i < 7; i++) L.box(mix(P.leafDark, P.leaf, 0.4), frame(-367 + i * 3.6, Y, -127), -0.6, 0.6, 0, 0.75, -0.5, 0.5);
     L.add(b);
-    for (const [x, z, k] of [[-412, -98, 1], [-350, -96, 2], [-411, -145, 3]]) neem(b, 7 + k * 0.4, [x, Y, z], { seed: k });
+    for (const [x, z, k] of [[-412, -98, 1], [-350, -96, 2], [-411, -145, 3]]) neem(b, 7 + k * 0.4, [x, Y, z], { detail: 0, seed: k });
     person(b, [-347, Y, -128.6], 1.4, { cloth: P.steel, top: P.cream });
     person(b, [-366, Y, -119], -2.4, { cloth: P.distemperBlue, top: P.white });
   }),
@@ -411,5 +411,5 @@ export const moundProps: SiteProp[] = [
   play,
   grazing('late', 1873, NOW, [[-410, -57]], 2),
   bigTrees('west', 1640, NOW, (b) => banyan(b, 11, [-322, ground(-322, -52), -52], { seed: 17 })),
-  bigTrees('east', 1726, NOW, (b) => neem(b, 9, [-236, ground(-236, -52), -52], { seed: 6 })),
+  bigTrees('east', 1726, NOW, (b) => neem(b, 9, [-236, ground(-236, -52), -52], { detail: 0, seed: 6 })),
 ];

@@ -293,11 +293,11 @@ export function grounds(b: Builder, L: Layout, o: { lawn: number; drive: number;
   ribbon(b, [[L.m * 6, 12.2], [L.m * 13, 10.5], [L.m * 17.2, 4], [L.m * 17.6, -8], [L.m * 17.2, -20]], 2.7, y - 0.02, o.drive, 3);
 }
 
-/** A mango: a short trunk under a dense, dark, round crown. About 170 triangles. */
+/** A mango: a short trunk under a dense, dark, round crown. About 90 triangles. */
 export function mangoTree(b: Builder, h: number, at: Vec3, seed: number) {
   b.group({ at, rotY: seed }, () => {
     b.cyl(h * 0.045, h * 0.4, P.bark, { segs: 5, rTop: h * 0.035, ...Q });
-    b.blob(h * 0.34, P.leafDark, { at: [0, h * 0.62, 0], stretch: [1.2, 0.95, 1.2], ...Q });
+    b.blob(h * 0.34, P.leafDark, { at: [0, h * 0.62, 0], stretch: [1.2, 0.95, 1.2], detail: 0, rotY: 0.6, ...Q });
     b.blob(h * 0.24, tint(P.leafDark, 0.03), { at: [h * 0.24, h * 0.5, h * 0.1], detail: 0, ...Q });
     b.blob(h * 0.24, tint(P.leafDark, -0.02), { at: [-h * 0.2, h * 0.48, -h * 0.16], detail: 0, ...Q });
   });
@@ -312,7 +312,7 @@ export function trees(b: Builder, L: Layout, young = false, keep: number[] = [0,
     if (!keep.includes(i)) return;
     const k = young ? h * 0.72 : h;
     if (L.mango[i]) mangoTree(b, k * 0.92, [x, 0, z], i + 1);
-    else neem(b, k, [x, 0, z], { seed: i + 2 });
+    else neem(b, k, [x, 0, z], { detail: 0, seed: i + 2 });
     b.collider(0.8, 0.8, { at: [x, 0, z] });
   });
 }

@@ -346,9 +346,9 @@ export function stationGround(b: Builder) {
   b.cyl(0.12, 11, P.whitewash, { at: [fx, 0.7, fz], rTop: 0.06, segs: 6 });
   gun(b, [fx + 4, 0.05, fz], 0);
   // the neems along the road, the parade ground and the church
-  for (const [x, h, i] of [[-43, 10, 1], [-31, 11, 2], [-3, 10.5, 4], [9, 9.5, 5]] as const) neem(b, h, [x, 0, 32.9], { seed: i });
-  neem(b, 11, [44.2, 0, 4], { seed: 6 });
-  neem(b, 10, [19.8, 0, 8.6], { seed: 7 });
+  for (const [x, h, i] of [[-43, 10, 1], [-31, 11, 2], [-3, 10.5, 4], [9, 9.5, 5]] as const) neem(b, h, [x, 0, 32.9], { detail: 0, seed: i });
+  neem(b, 11, [44.2, 0, 4], { detail: 0, seed: 6 });
+  neem(b, 10, [19.8, 0, 8.6], { detail: 0, seed: 7 });
 }
 
 /** The garrison church of 1856: plastered brick, round-headed windows, an Italian bell-tower and its graves. */

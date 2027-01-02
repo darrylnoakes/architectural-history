@@ -123,7 +123,7 @@ export const millLines: BuildingDef = {
       }
       for (const x of [-8.4, -5.4]) m.box(x - 0.25, x + 0.25, 0, 1.9, 11.37, 11.87, lime);
     });
-    neem(b, 7.5, [-11.4, 0, 9.0], { seed: b.seed });
+    neem(b, 7.5, [-11.4, 0, 9.0], { detail: 0, seed: b.seed });
     // beds are carried out of doors for the night
     const beds = 1 + Math.floor(trait(b, 'beds') * 3);
     for (let i = 0; i < beds; i++) charpoy(b, [-3.5 + i * 2.4, 0, 9.2 + (i % 2) * 0.7], 0.2 * (i - 1));

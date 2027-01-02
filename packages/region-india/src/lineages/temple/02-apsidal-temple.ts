@@ -116,7 +116,7 @@ export const apsidalTemple: BuildingDef = {
     b.box(1.7, 0.12, 1.7, tint(red, 0.03), { at: [5.6, 0.7, 0.4] });
 
     neem(b, 9.5, [-11.5, 0, -14]);
-    neem(b, 7.5, [12.2, 0, 2], { seed: 4 });
+    neem(b, 7.5, [12.2, 0, 2], { detail: 0, seed: 4 });
 
     // ---- lamps at the door, the steps and the altar
     b.sym((s) => {

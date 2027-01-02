@@ -139,7 +139,7 @@ export const brickLanding: BuildingDef = {
     person(b, [-2.4, f(-21.2), -21.2], Math.PI, { cloth: P.sindoor, top: P.sindoor, head: P.sindoor, load: P.terracotta });
     person(b, [5.6, T, -19.4], Math.PI, { head: P.marigold });
     postRail(b, { x: 2.35, f: () => T, zs: [-29.6, -28.2, -26.8], h: 0.9, post: 0.12, rails: [[0.7, 0.08, 0.07], [0.35, 0.08, 0.07]], color: wood });
-    neem(b, 8, [6.0, T - 0.05, -28.0], { seed: 5 });
+    neem(b, 8, [6.0, T - 0.05, -28.0], { detail: 0, seed: 5 });
     for (const [x, z] of [[-8, -23.2], [-6, -23.4], [-7.6, 23.2], [7.2, 23.3], [5.6, 23.2]]) reeds(b, x, z);
     b.tree(1.8, { kind: 'bush', at: [6.6, 0, 27.6], color: mix(P.leaf, P.olive, 0.5) });
   },

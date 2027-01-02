@@ -106,7 +106,7 @@ export const madrasa: BuildingDef = {
       b.box(2.5, 0.16, 0.16, P.oak, { at: [0, 2.2, 0] });
     });
     b.collider(2.4, 2.4, { at: [12.2, 0, 17.4] });
-    neem(b, 8.5, [-11.5, 0, 17.4], { seed: 3 });
+    neem(b, 8.5, [-11.5, 0, 17.4], { detail: 0, seed: 3 });
   },
 };
 

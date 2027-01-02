@@ -114,7 +114,7 @@ export const riverGhat: BuildingDef = {
     }
     boxes(b, wood, P.oakSilver);
     boxes(b, legs, P.oakDark);
-    neem(b, 9.5, [-23.6, 0, -4.4], { seed: 6 });
+    neem(b, 9.5, [-23.6, 0, -4.4], { detail: 0, seed: 6 });
     b.cyl(1.9, 0.6, red, { at: [-23.6, 0, -4.4], segs: 8 });
 
     // ---- boats at the foot of the steps, and turtles

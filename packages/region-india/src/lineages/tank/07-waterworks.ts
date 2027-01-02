@@ -150,7 +150,7 @@ export const waterworks: BuildingDef = {
     b.dome(0.18, P.castIron, { at: [4.4, 1.2, 14.1], segs: 8 });
     b.box(0.1, 0.1, 0.35, P.bronze, { at: [4.4, 0.85, 14.32] });
     for (let i = 0; i < 6; i++) pot(b, 0.2 + (i % 3) * 0.03, [i ? 5.3 + i * 0.55 : 4.4, i ? 0 : 0.16, 14.4 + (i % 2) * 0.12], i % 3 === 1 ? P.bronze : P.terracotta, 6);
-    neem(b, 8.5, [-13.2, 0, 12.2], { seed: 3 });
+    neem(b, 8.5, [-13.2, 0, 12.2], { detail: 0, seed: 3 });
     lamp(b, 'gas', [-1.4, 0, 12.0], 0);
     b.box(0.18, 0.18, 0.1, P.windowLit, { at: [7.4, 3.5, -2.86], jitter: false });
     b.light([7.4, 0, -2], 4, 0xffc070);

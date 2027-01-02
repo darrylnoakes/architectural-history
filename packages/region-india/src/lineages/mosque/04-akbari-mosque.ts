@@ -139,7 +139,7 @@ export const akbariMosque: BuildingDef = {
 
     // ---- the pool in the court, a neem for shade beside it
     pool(b, 5.4, 5.4, [0, BASE, 2.2], light);
-    neem(b, 7, [10.4, BASE, 6.4], { seed: 4 });
+    neem(b, 7, [10.4, BASE, 6.4], { detail: 0, seed: 4 });
     b.box(2.2, 0.35, 2.2, buff, { at: [10.4, BASE, 6.4] });
     // a well outside
     b.cyl(1.0, 0.75, P.lakhauri, { at: [-12.2, 0, 18.4], segs: 10 });

@@ -129,6 +129,66 @@ function fingerprint(g: THREE.BufferGeometry, kind: MatKind): Part {
   return { kind, key: `${kind[0]}${n}:${h1}:${h2}`, start: 0, count: n, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, y0, y1 };
 }
 
+/** The box round a placed piece: [x0, y0, z0, x1, y1, z1]. */
+function extentOf(g: THREE.BufferGeometry): number[] {
+  const a = g.attributes.position.array as ArrayLike<number>;
+  const e = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < a.length; i++) {
+    const k = i % 3;
+    if (a[i] < e[k]) e[k] = a[i];
+    if (a[i] > e[k + 3]) e[k + 3] = a[i];
+  }
+  return e;
+}
+
+/** A piece without the triangles that the solids hide (see `Builder.skipHidden`); the same piece if none are. */
+function withoutHidden(g: THREE.BufferGeometry, solids: number[][]): THREE.BufferGeometry {
+  const a = g.attributes.position.array as ArrayLike<number>;
+  const ext = extentOf(g);
+  const E = 0.004;
+  const near = solids.filter((s) => [0, 1, 2].every((k) => s[k] <= ext[k + 3] + E && s[k + 3] >= ext[k] - E));
+  const keep: number[] = [];
+  const lo = [0, 0, 0];
+  const hi = [0, 0, 0];
+  const tris = a.length / 9;
+  for (let t = 0; t < tris; t++) {
+    const i = t * 9;
+    for (let k = 0; k < 3; k++) {
+      lo[k] = Math.min(a[i + k], a[i + 3 + k], a[i + 6 + k]);
+      hi[k] = Math.max(a[i + k], a[i + 3 + k], a[i + 6 + k]);
+    }
+    // the way it faces, if it lies square to one of the axes
+    const flat = hi[0] - lo[0] < 1e-4 ? 0 : hi[1] - lo[1] < 1e-4 ? 1 : hi[2] - lo[2] < 1e-4 ? 2 : -1;
+    let way = 0;
+    if (flat >= 0) {
+      const u = (flat + 1) % 3;
+      const v = (flat + 2) % 3;
+      way = Math.sign((a[i + 3 + u] - a[i + u]) * (a[i + 6 + v] - a[i + v]) - (a[i + 3 + v] - a[i + v]) * (a[i + 6 + u] - a[i + u]));
+    }
+    let hidden = flat === 1 && way < 0 && hi[1] < 0.02;
+    for (let n = 0; n < near.length && !hidden; n++) {
+      const s = near[n];
+      if (lo[0] < s[0] - E || lo[1] < s[1] - E || lo[2] < s[2] - E || hi[0] > s[3] + E || hi[1] > s[4] + E || hi[2] > s[5] + E) continue;
+      // on a face of the solid it is hidden only if it looks inwards
+      if (flat >= 0 && lo[flat] < s[flat] + E) hidden = way > 0;
+      else if (flat >= 0 && hi[flat] > s[flat + 3] - E) hidden = way < 0;
+      else hidden = true;
+    }
+    if (!hidden) keep.push(t);
+  }
+  if (keep.length === tris) return g;
+  const out = new THREE.BufferGeometry();
+  for (const [name, attr] of Object.entries(g.attributes)) {
+    const w = attr.itemSize * 3;
+    const from = attr.array as Float32Array;
+    const to = new Float32Array(keep.length * w);
+    keep.forEach((t, n) => to.set(from.subarray(t * w, t * w + w), n * w));
+    out.setAttribute(name, new THREE.BufferAttribute(to, attr.itemSize));
+  }
+  g.dispose();
+  return out;
+}
+
 const FACING: Record<string, number> = {
   '+z': 0,
   '+x': Math.PI / 2,
@@ -368,6 +428,8 @@ export class Builder {
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
+  /** Upright boxes, each a place where nothing can be seen: [x0, y0, z0, x1, y1, z1]. Null unless asked for. */
+  private _solids: number[][] | null = null;
 
   constructor(
     public readonly seed = 1,
@@ -388,6 +450,17 @@ export class Builder {
    */
   since(year: number): boolean {
     return this._revision >= year;
+  }
+
+  /**
+   * Leave out every triangle that can never be seen: one inside an upright box, one that lies flat
+   * against a box and faces into it, and undersides on the ground. The model looks the same and is a
+   * good deal lighter. Call it first thing in `build`. Boxes only count as solid if they are matte
+   * and stand square to the plot.
+   */
+  skipHidden(): this {
+    this._solids ??= [];
+    return this;
   }
 
   private _askedCutaway = false;
@@ -510,7 +583,14 @@ export class Builder {
   box(w: number, h: number, d: number, color: number, o?: Opts): this {
     const g = new THREE.BoxGeometry(w, h, d);
     g.translate(0, h / 2, 0);
-    return this.add(g, color, o);
+    this.add(g, color, o);
+    if (this._solids && (o?.mat ?? 'matte') === 'matte') {
+      const e = this.localMatrix(o).elements;
+      const square = [0, 1, 2].every((c) => [0, 1, 2].filter((r) => Math.abs(e[c * 4 + r]) > 1e-5).length === 1);
+      const list = this.buckets.matte;
+      if (square) this._solids.push(extentOf(list[list.length - 1]));
+    }
+    return this;
   }
 
   /** Vertical cylinder of radius r, sitting on `at`. Give `rTop` for a taper, `segs` for facet count. */
@@ -1172,13 +1252,14 @@ export class Builder {
 
   /** The pools of light the model's lamps throw on the ground: one mesh, drawn only at night. */
   private pools(): THREE.Mesh {
-    const SEGS = 16;
     // brightest under the lamp, fading fast and then slowly out to nothing at the edge
     const RINGS: [number, number][] = [[0, 1], [0.28, 0.55], [0.6, 0.16], [1, 0]];
     const pos: number[] = [];
     const col: number[] = [];
     const c = new THREE.Color();
     for (const l of this._lights) {
+      // (small pools need fewer sides; only models that save triangles elsewhere, see `skipHidden`)
+      const SEGS = this._solids ? (l.r < 8 ? 8 : 10) : 16;
       c.setHex(l.color, THREE.SRGBColorSpace).multiplyScalar(0.34);
       const y = l.y + 0.16;
       const at = (ring: number, i: number) => {
@@ -1218,6 +1299,19 @@ export class Builder {
     let triangles = 0;
     for (const kind of ['matte', 'glass'] as MatKind[]) {
       const list = this.buckets[kind];
+      if (this._solids) {
+        const pieces = this._parts[kind];
+        for (let i = list.length - 1; i >= 0; i--) {
+          list[i] = withoutHidden(list[i], this._solids);
+          const n = list[i].attributes.position.count;
+          if (n === pieces[i].count) continue;
+          pieces[i].count = n;
+          pieces[i].key += `-${n}`;
+          if (n) continue;
+          list.splice(i, 1);
+          pieces.splice(i, 1);
+        }
+      }
       if (!list.length) continue;
       const merged = mergeGeometries(list, false);
       for (const g of list) g.dispose();

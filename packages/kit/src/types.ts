@@ -358,6 +358,8 @@ export interface WindingRiver {
   depth?: number;
   /** Brooks, side channels and cut-off bends. */
   streams?: RiverStream[];
+  /** How coarsely the ground and the water along it are cut into triangles: 1 (the default) puts points about 2 m apart in the town. */
+  grain?: number;
   /** Islands and bars. Widen the river at them, or its arms will be too narrow. */
   islands?: RiverIsland[];
   /** Places where the water drops: everything upstream stands higher by `drop` (default 0.5 m; the banks are at 0). `weir` in the kit builds one. */
@@ -457,7 +459,14 @@ export interface Site {
    * The area with earthworks (town ditches and the like): the ground is meshed finely enough there
    * to be dug into shape. Without it only the middle of the town is fine.
    */
-  detail?: { x0: number; z0: number; x1: number; z1: number };
+  detail?: {
+    x0: number;
+    z0: number;
+    x1: number;
+    z1: number;
+    /** How much wider each row of the sheet is than the last, going away from it: 1.05 if not given. Level country can take 1.09. */
+    grow?: number;
+  };
   /**
    * Smaller areas with earthworks that lie outside `detail` (a castle on its hill, a moated house in
    * the plain): each gets a fine patch of ground of its own, let into the coarser land round it.
@@ -465,6 +474,11 @@ export interface Site {
    * all have straight edges square to the axes can afford a coarser one.
    */
   detailPatches?: { x0: number; z0: number; x1: number; z1: number; step?: number }[];
+  /**
+   * Length in metres of the pieces a road is laid in where the ground is level (12 suits a plain). Without it every road
+   * is laid in short pieces wherever anything in the town is dug.
+   */
+  roadStep?: number;
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];

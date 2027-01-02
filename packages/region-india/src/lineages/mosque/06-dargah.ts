@@ -133,7 +133,7 @@ const len = f === '-z' ? E * 2 : E * 2 - 0.8, us = [-4.6, -2.3, 0, 2.3, 4.6];
     // ---- the banyan and the graves in its shade
     banyan(b, 9, [-11.1, 0, -0.4], { seed: 6, platform: 'round', platformW: 3.4, platformH: 0.5, platformColor: P.lakhauri });
     for (const [x, z, s, c] of [[-10.0, -3.4, 0.95, old], [-8.4, -3.6, 0.8, white], [-9.0, 2.6, 0.9, old], [-7.6, 2.4, 0.7, old], [-13.2, -4.6, 0.85, white]] as const) grave(b, [x, 0, z], { s, color: c, cloth: s > 0.94 ? green : undefined });
-    neem(b, 7.5, [13.6, 0, -13.6], { seed: 9 });
+    neem(b, 7.5, [13.6, 0, -13.6], { detail: 0, seed: 9 });
     for (const [x, z] of [[-4.4, -16.4], [-2.6, -16.4], [11.4, -9.4], [13.0, -9.6]] as const) grave(b, [x, 0, z], { s: 0.8 });
 
     // ---- the enclosure: a plastered wall, and the gate towards the fairground

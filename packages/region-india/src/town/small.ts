@@ -29,11 +29,14 @@ const BED: Record<Bed, [number, number]> = {
   greens: [mix(P.leaf, P.wheatGreen, 0.5), 0.22], aubergine: [mix(P.leafDark, P.leaf, 0.35), 0.5], cane: [mix(P.leaf, P.grassDry, 0.45), 1.9],
 };
 const BUND = mix(P.earth, P.grassDry, 0.45);
-/** A bed or a small field: the crop on its low bank of earth, twenty triangles. */
+/** A bed or a small field: the crop on its low bank of earth, twenty triangles or a little more. */
 export function bed(L: Layers, f: Fr, x0: number, x1: number, z0: number, z1: number, kind: Bed): void {
   const [color, h] = BED[kind];
   L.box(BUND, f, x0, x1, -0.03, 0.12, z0, z1);
-  L.box(color, f, x0 + 0.4, x1 - 0.4, 0.1, 0.12 + h, z0 + 0.4, z1 - 0.4);
+  if (h < 0.7) return L.box(color, f, x0 + 0.4, x1 - 0.4, 0.1, 0.12 + h, z0 + 0.4, z1 - 0.4);
+  // (a tall crop stands in rows)
+  const n = Math.max(2, Math.round((z1 - z0) / 3.2));
+  for (let i = 0; i < n; i++) L.box(color, f, x0 + 0.4, x1 - 0.4, 0.1, 0.12 + h * (1 - (i % 2) * 0.1), z0 + 0.4 + ((z1 - z0 - 0.8) * i) / n, z0 + 0.4 + ((z1 - z0 - 0.8) * (i + 0.72)) / n);
 }
 const THORN = mix(P.bark, P.grassDry, 0.5);
 /** A hedge of cut thorn round a rectangle, with a gap in the front (+z). */

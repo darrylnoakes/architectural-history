@@ -128,7 +128,7 @@ export const fordAndFerry: BuildingDef = {
     person(b, [3.6, 0.05, 25.8], Math.PI, { cloth: P.limewashOld, load: P.thatch });
     person(b, [5.0, 0.05, 26.4], Math.PI, { cloth: P.marigold, top: P.marigold, head: P.marigold });
     for (const [x, z] of [[-8.2, -23.6], [-1.2, -23.4], [0.6, -23.8], [8.2, -23.4], [-8.4, 23.2], [8.4, 23.4]]) reeds(b, x, z);
-    neem(b, 7.5, [-6.2, 0, -26.8], { seed: 3 });
+    neem(b, 7.5, [-6.2, 0, -26.8], { detail: 0, seed: 3 });
     for (const [x, z] of [[-7.6, 28.2], [7.6, 28.3]]) b.tree(1.7, { kind: 'bush', at: [x, 0, z], color: mix(P.leaf, P.olive, 0.5) });
   },
 };

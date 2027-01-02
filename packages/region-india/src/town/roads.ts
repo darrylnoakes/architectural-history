@@ -1,5 +1,5 @@
 import type { Road } from '@ah/kit';
-import { BENDS, FAR, LANES, X, Z } from './plan';
+import { BENDS, LANES, X, Z } from './plan';
 
 /*
  * The streets and roads, with their years.
@@ -7,8 +7,9 @@ import { BENDS, FAR, LANES, X, Z } from './plan';
  * The oldest is the northern road along z -330, with the street from its gate to the landing (x -305).
  * The second town has the bazaar street (x 22) from the bridge of boats to the gate, and lanes that
  * bend (the first stretch of each is trodden out in the sultanate); footpaths cut between them. The civil lines have wide straight roads from 1803. Every road
- * ends at a bridge plot's edge (z 30 either side of the river) or on another road. The highway is
- * widened in 1999, so everything along it stands 8 m back from the first.
+ * ends at a bridge plot's edge (z 30 either side of the river), on another road or past the haze. The old road is
+ * widened in 1988, so everything along it stands 8 m back from the first. The by-pass, the bridge over
+ * the railway and the expressway are in highway.ts.
  */
 const r = (id: string, kind: Road['kind'], pts: [number, number][], since?: number, until?: number): Road => {
   const road: Road = { id, kind, pts };
@@ -17,6 +18,8 @@ const r = (id: string, kind: Road['kind'], pts: [number, number][], since?: numb
   return road;
 };
 const END = 30;
+/** Where the roads that leave the map end: past the haze. */
+const LONG = 1040;
 const bend = (z: number, x0: number, x1: number): [number, number][] => {
   const at = (x: number) => {
     for (let i = 0; i + 1 < BENDS.length; i++) {
@@ -29,11 +32,13 @@ const bend = (z: number, x0: number, x1: number): [number, number][] => {
   return [x0, ...BENDS.map((k) => k[0]).filter((x) => x > x0 && x < x1), x1].map((x) => [x, z + at(x)]);
 };
 const NEW = 1560;
+/** The old road: straight past everything built on it, and winding a little before and after. */
+const ROAD: [number, number][] = [[-LONG, -296], [-800, -306], [-690, -320], [-590, Z.highway], [660, Z.highway], [760, -337], [880, -352], [LONG, -360]];
 
 export const roads: Road[] = [
   // ---- the northern road, the emperors' road, the national highway
-  r('imperial-road', 'main', [[-FAR, Z.highway], [FAR, Z.highway]], undefined, 1999),
-  r('national-highway', 'highway', [[-FAR, Z.highway], [FAR, Z.highway]], 1999),
+  r('imperial-road', 'main', ROAD, undefined, 1988),
+  r('national-highway', 'highway', ROAD, 1988),
   // ---- the first town
   r('old-street', 'lane', [[X.landing, -END], [X.landing, Z.highway]], undefined, 700),
   r('old-street-late', 'path', [[X.landing, -END], [X.landing, Z.highway]], 700, 1610),
@@ -71,16 +76,19 @@ export const roads: Road[] = [
   r('cut-1', 'path', [[116, -70], [116, -258]], 1600),
   r('cut-2', 'path', [[116, Z.river], [116, -70]], 1600),
   r('bank-road', 'main', [[X.bank, Z.highway], [X.bank, -66], [X.rail, -46], [X.rail, -END]], 1700),
-  r('bank-road-south', 'main', [[X.rail, END], [X.rail, 46], [X.bank, 66], [X.bank, FAR]], 1884),
+  r('bank-road-south', 'main', [[X.rail, END], [X.rail, 46], [X.bank, 66], [X.bank, 420], [190, 640], [150, LONG]], 1884),
   r('south-lane', 'path', [[-460, Z.south], [540, Z.south]], -580, 2008),
-  r('south-lane-west', 'path', [[-460, Z.south], [X.bank, Z.south]], 2008),
+  r('south-lane-west', 'path', [[-418, Z.south], [X.bank, Z.south]], 2008),
   r('south-lane-east', 'path', [[X.bridge, Z.south], [540, Z.south]], 2008),
-  r('crossing-far', 'path', [[X.bazaar, Z.south], [X.bazaar, FAR]], 1570),
+  r('crossing-far', 'path', [[X.bazaar, Z.south], [X.bazaar, 400], [4, 520], [20, 700], [-10, LONG]], 1570),
   r('west-lane', 'path', [[-520, Z.highway], [-520, -80]], 90, 1760),
   r('west-lane-late', 'path', [[-480, Z.highway], [-480, -250], [-520, -222], [-520, -80]], 1760),
-  r('sarai-lane', 'lane', [[X.sarai, Z.highway], [X.sarai, Z.canalLane]], 1330),
+  r('sarai-lane', 'lane', [[X.sarai, Z.highway], [X.sarai, Z.canalLane]], 1330, 2016),
+  // (the six lanes cut it in two: what comes up it turns left along the service road)
+  r('sarai-lane-south', 'lane', [[X.sarai, Z.highway], [X.sarai, -582.6]], 2016),
+  r('sarai-lane-north', 'lane', [[X.sarai, -627.4], [X.sarai, Z.canalLane]], 2016),
   r('tank-lane', 'lane', [[X.tankLane, Z.highway], [X.tankLane, Z.canalLane]], 1760),
-  r('north-lane', 'path', [[-560, Z.canalLane], [360, Z.canalLane]], 100),
+  r('north-lane', 'path', [[-LONG, -690], [-700, -716], [-560, Z.canalLane], [360, Z.canalLane], [X.bridge, Z.canalLane], [470, -742], [620, -790], [LONG, -860]], 100),
   r('north-track', 'path', [[-120, Z.highway], [-120, Z.canalLane]], 100, 1500),
   // ---- the civil station
   r('mall', 'main', [[X.bank, Z.mall], [640, Z.mall]], 1803),
@@ -89,18 +97,25 @@ export const roads: Road[] = [
   r('bridge-road-old', 'main', [[X.bridge, Z.highway], [X.bridge, Z.civil]], 1806),
   r('cantonment-road', 'main', [[X.canton, Z.highway], [X.canton, -60]], 1806),
   // ---- the railway age
-  r('station-road', 'main', [[X.sarai, Z.station], [198, Z.station]], 1871),
+  r('station-road', 'main', [[X.sarai, Z.station], [198, Z.station]], 1871, 2000),
+  r('station-road-late', 'main', [[X.sarai, Z.station], [170, Z.station]], 2000),
   r('mill-road', 'lane', [[X.sarai, Z.mill], [X.colony, Z.mill]], 1885),
   // ---- after 1947
   r('colony-road', 'lane', [[X.colony, Z.mill], [X.tankLane, Z.mill]], 1949),
   r('colony-lane', 'lane', [[X.colony, Z.highway], [X.colony, Z.mill]], 1949),
   r('bridge-road', 'main', [[X.bridge, Z.civil], [X.bridge, -END]], 1962),
-  r('bridge-road-south', 'main', [[X.bridge, END], [X.bridge, Z.express]], 1962),
-  r('estate-road', 'main', [[X.bridge, Z.highway], [X.bridge, Z.canalLane], [360, Z.canalLane]], 1967),
+  r('bridge-road-south', 'main', [[X.bridge, END], [X.bridge, 420], [410, 600], [400, 800], [430, LONG]], 1962),
+  r('estate-road', 'main', [[X.bridge, Z.highway], [X.bridge, Z.canalLane]], 1967, 2000),
+  // (the gates on the line are shut for good when the bridge over it opens)
+  r('estate-road-south', 'main', [[X.bridge, Z.highway], [X.bridge, -458]], 2000),
+  r('estate-road-mid', 'main', [[X.bridge, -494], [X.bridge, -574]], 2000, 2016),
+  r('estate-road-north', 'main', [[X.bridge, -646], [X.bridge, Z.canalLane]], 2000, 2016),
+  r('estate-road-late', 'main', [[X.bridge, -494], [X.bridge, Z.canalLane]], 2016),
   r('estate-lane', 'main', [[X.bridge, Z.estate], [660, Z.estate]], 1967),
+  r('rail-colony-lane', 'lane', [[X.bridge, -412], [244, -412]], 1985),
   // ---- after 1991
+  r('north-colony-lane', 'lane', [[X.tankLane, -539.8], [-216, -539.8]], 1997),
+  r('east-colony-lane', 'lane', [[X.sarai, -532], [262, -532]], 2003),
+  r('east-rail-lane', 'lane', [[X.bridge, -436], [652, -436]], 1994),
   r('new-colony-lane', 'lane', [[X.sarai, -540], [-112, -540]], 1994),
-  r('expressway-west', 'highway', [[-FAR, Z.express], [113.2, Z.express]], 2012),
-  r('expressway-east', 'highway', [[156.8, Z.express], [530, Z.express], [585, 316], [628, 282], [652, 232], [X.express, 176], [X.express, END]], 2012),
-  r('expressway-north', 'highway', [[X.express, -END], [X.express, -90], [672, -146], [706, -196], [FAR, -232]], 2012),
 ];

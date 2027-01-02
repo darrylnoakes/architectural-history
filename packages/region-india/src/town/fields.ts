@@ -1,6 +1,7 @@
 import { P, mix, tint, type Builder, type SiteProp } from '@ah/kit';
 import { soup } from '../lineages/bridge/shared';
-import { FAR, Z, ground } from './plan';
+import { FAR, ground, sandy } from './plan';
+import './outskirts';
 import { openYears, near, rng } from './taken';
 
 /*
@@ -27,7 +28,7 @@ const after = (y: number) => (y === Infinity ? Infinity : (YEARS.find((v) => v >
 const CROPS: Record<string, { color: number; h: number }> = {
   wheat: { color: P.wheatGreen, h: 0.3 },
   wheat2: { color: tint(P.wheatGreen, 0.05), h: 0.26 },
-  mustard: { color: P.mustardField, h: 0.95 },
+  mustard: { color: mix(P.mustardField, P.wheatGreen, 0.28), h: 0.95 },
   cane: { color: mix(P.leaf, P.grassDry, 0.45), h: 2.3 },
   stubble: { color: mix(P.wheatRipe, P.earth, 0.45), h: 0.06 },
   plough: { color: mix(P.soil, P.earth, 0.55), h: 0.06 },
@@ -39,7 +40,7 @@ const LATER = ['wheat', 'mustard', 'wheat2', 'plough', 'wheat', 'cane', 'mustard
 /** Ground that belongs to the town from a year on, whether or not it is built on. */
 const TOWN: [number, number, number, number, number][] = [
   [-440, -205, -240, -26, -300], [-300, -180, -322, -250, -150], [-112, 66, -326, -26, 1210], [-112, 118, -326, -26, 1320], [-112, 216, -326, -26, 1640], [-190, 206, -326, -26, 1946], [218, 600, -326, -26, 1806],
-  [-160, 58, -420, -336, 1806], [-160, 214, -462, -336, 1885], [-360, -160, -466, -336, 1949], [225, 384, -410, -336, 1964], [384, 662, -628, -484, 1967], [-118, 64, -582, -486, 1994], [386, 612, -400, -336, 2014], [262, 416, 104, 275, 2012], [105, 165, 290, 370, 2012],
+  [-160, 58, -420, -336, 1806], [-160, 214, -462, -336, 1885], [-360, -160, -466, -336, 1949], [225, 384, -410, -336, 1964], [384, 662, -628, -484, 1967], [-118, 64, -582, -486, 1994], [386, 612, -400, -336, 2014], [262, 416, 104, 275, 2012], [-230, -150, 285, 375, 2012],
 ];
 const cells: Cell[] = [];
 {
@@ -56,9 +57,9 @@ const cells: Cell[] = [];
       z += d;
     }
   };
-  lay(-650, 700, -612, -30); // the town's bank
+  lay(-650, 700, -640, -30); // the town's bank
   lay(-650, 740, 104, 440); // the far bank, beyond the sand
-  lay(-600, 640, -690, -642); // beyond the canal
+  lay(-640, 660, -800, -662); // beyond the canal
 }
 
 /** When a cell is first ploughed. */
@@ -87,7 +88,27 @@ function draw(b: Builder, list: Cell[], late: boolean): void {
   for (const c of list) {
     const key = kinds[(c.n * 7 + ((c.n >> 3) & 3)) % kinds.length];
     slab('bund', c.x0 + 0.2, c.x1 - 0.2, c.z0 + 0.2, c.z1 - 0.2, -0.02, 0.13, ground);
-    slab(key, c.x0 + 0.9, c.x1 - 0.9, c.z0 + 0.9, c.z1 - 0.9, 0.1, 0.13 + CROPS[key].h, ground);
+    const [x0, x1, z0, z1, h] = [c.x0 + 0.9, c.x1 - 0.9, c.z0 + 0.9, c.z1 - 0.9, CROPS[key].h];
+    if (h < 0.9) {
+      slab(key, x0, x1, z0, z1, 0.1, 0.13 + h, ground);
+      continue;
+    }
+    // what stands high stands in rows, and no two rows quite alike
+    const n = Math.max(3, Math.round((z1 - z0) / 2.6));
+    for (let i = 0; i < n; i++) {
+      const [a, e] = [z0 + ((z1 - z0) * i) / n, z0 + ((z1 - z0) * (i + 1)) / n];
+      const top = h * (0.84 + ((c.n * 5 + i * 7) % 9) * 0.02);
+      const s = soups.get(key) ?? [];
+      soups.set(key, s);
+      const v = (x: number, z: number, y: number) => [x, ground(x, z) + y, z];
+      const q = (...p: number[][]) => s.push(...p[0], ...p[1], ...p[2], ...p[0], ...p[2], ...p[3]);
+      const [k, t] = h < 1.5 ? [(e - a) * 0.16, 0.05] : [(e - a) * 0.3, (e - a) * 0.08];
+      q(v(x0, e - t, 0.05), v(x1, e - t, 0.05), v(x1 - 0.3, e - k, top), v(x0 + 0.3, e - k, top));
+      q(v(x1, a + t, 0.05), v(x0, a + t, 0.05), v(x0 + 0.3, a + k, top), v(x1 - 0.3, a + k, top));
+      q(v(x0 + 0.3, e - k, top), v(x1 - 0.3, e - k, top), v(x1 - 0.3, a + k, top), v(x0 + 0.3, a + k, top));
+      q(v(x1, e - t, 0.05), v(x1, a + t, 0.05), v(x1 - 0.3, a + k, top), v(x1 - 0.3, e - k, top));
+      q(v(x0, a + t, 0.05), v(x0, e - t, 0.05), v(x0 + 0.3, e - k, top), v(x0 + 0.3, a + k, top));
+    }
   }
   for (const [key, pos] of soups) soup(b, pos, key === 'bund' ? mix(P.earth, P.grassDry, 0.6) : CROPS[key].color);
 }
@@ -107,6 +128,7 @@ export function fieldProps(): SiteProp[] {
       for (const k of [0, 1]) lay(long ? { ...c, x0: c.x0 + (w * k) / 2, x1: c.x0 + (w * (k + 1)) / 2 } : { ...c, z0: c.z0 + (d * k) / 2, z1: c.z0 + (d * (k + 1)) / 2 }, since, cut - 1);
       return;
     }
+    if (sandy(mx, c.z0) > 0.05 || sandy(c.x0, c.z0) > 0.05 || sandy(c.x1, c.z0) > 0.05) return; // (nor on the river's bed)
     if (Math.abs(ground(c.x0, c.z0)) > 1 || Math.abs(ground(c.x1, c.z1)) > 1) return; // (not on the first town's mound)
     for (const [a, z] of spans) {
       const s = after(a);
@@ -121,7 +143,8 @@ export function fieldProps(): SiteProp[] {
       }
     }
   };
-  for (const c of cells) lay(c, ploughed(c), 2);
+  // (the ground is painted with fields all over; only some, here and there, are drawn with the crop standing on them)
+  for (const c of cells) if ((c.n * 31) % 20 < 9) lay(c, ploughed(c), 1);
   return [...groups.values()].map((g): SiteProp => {
     const p: SiteProp = { id: `fields-${g.since}${g.until === Infinity ? '' : `-${g.until}`}`, since: g.since, build: (b) => draw(b, g.list, g.since >= 1210) };
     if (g.until !== Infinity) p.until = g.until;
@@ -131,4 +154,4 @@ export function fieldProps(): SiteProp[] {
 
 /** The engine's own woods are kept off the whole plain: the trees here are planted in scenery.ts, each with its years. */
 export const clearings: { x: number; z: number; r: number }[] = [];
-for (let x = -FAR; x < FAR; x += 46) for (let z = Z.canal - 230; z < 560; z += 46) clearings.push({ x, z, r: 33 });
+for (let x = -FAR; x < FAR; x += 46) for (let z = -860; z < 560; z += 46) clearings.push({ x, z, r: 33 });

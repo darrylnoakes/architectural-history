@@ -387,8 +387,22 @@ export function strokes(b: Builder, w: number, h: number, color: number, at: Vec
 /** An overhead wire sagging between two points. */
 export function wire(b: Builder, p0: Vec3, p1: Vec3, sag = 0.4, t = 0.035): void {
   const m: Vec3 = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - sag, (p0[2] + p1[2]) / 2];
-  b.beam(p0, m, t, t, P.black, Q);
-  b.beam(m, p1, t, t, P.black, Q);
+  // three sides and no ends: nobody sees more of a wire
+  const pos: number[] = [];
+  for (const [p, q] of [[p0, m], [m, p1]]) {
+    const l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1;
+    const [nx, nz] = [(-(q[2] - p[2]) / l) * t * 0.6, ((q[0] - p[0]) / l) * t * 0.6];
+    const ring = (v: Vec3): Vec3[] => [[v[0] + nx, v[1] - t * 0.4, v[2] + nz], [v[0] - nx, v[1] - t * 0.4, v[2] - nz], [v[0], v[1] + t * 0.6, v[2]]];
+    const [a, c] = [ring(p), ring(q)];
+    for (let i = 0; i < 3; i++) {
+      const j = (i + 1) % 3;
+      pos.push(...a[i], ...a[j], ...c[j], ...a[i], ...c[j], ...c[i]);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  b.add(g, P.black, Q);
 }
 
 /** A bicycle in about 45 triangles, nose toward local +X. */

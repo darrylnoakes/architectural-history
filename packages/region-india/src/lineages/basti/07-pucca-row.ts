@@ -98,7 +98,7 @@ export const puccaRow: BuildingDef = {
       kiln(b, m, OLD.kiln[0], OLD.kiln[1], 1.75);
     });
     batch(b, (m) => well(m, OLD.otherWell[0], OLD.otherWell[1], 0.65, tint(P.mudWall, 0.02), tint(P.mudWall, -0.06), false));
-    neem(b, 7.4, [OLD.neem[0], 0, OLD.neem[1]], { seed: b.seed });
+    neem(b, 7.4, [OLD.neem[0], 0, OLD.neem[1]], { detail: 0, seed: b.seed });
     b.light([5.7, 0, 10.6], 2.6, 0xff7a30);
     batch(b, (m) => {
       m.turn([[1.12, 0.74], [1.12, 0.86], [0, 0.88]], 10, OLD.well[0], 0, OLD.well[1], P.rccGrey);

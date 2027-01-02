@@ -217,8 +217,8 @@ function build(b: Builder) {
   b.collider(9.4, 7.4, { at: [27, 0, 0.4], rotY: -Math.PI / 2 });
   well(b, 1.4, [22.6, 0, -9.4], P.lakhauri);
   // young trees in straight lines along the roads and between the ranges
-  for (const [i, x] of [-38, -18, 2].entries()) neem(b, 7.5 + (i % 2) * 0.6, [x, 0, 5.2], { seed: 30 + i });
-  for (const [i, z] of [-26, -13].entries()) neem(b, 8, [13.2, 0, z], { seed: 40 + i });
+  for (const [i, x] of [-38, -18, 2].entries()) neem(b, 7.5 + (i % 2) * 0.6, [x, 0, 5.2], { detail: 0, seed: 30 + i });
+  for (const [i, z] of [-26, -13].entries()) neem(b, 8, [13.2, 0, z], { detail: 0, seed: 40 + i });
   if (!indian) {
     waterCart(b, 12.4, 1.8, 1.4);
     waterCart(b, 14.2, -5.5, -1.6);

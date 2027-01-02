@@ -72,7 +72,7 @@ function build(b: Builder) {
   }
   b.box(59, 0.04, 20, mix(P.earth, P.dungFloor, 0.35), { at: [-16.5, 0, -28.4], jitter: false });
   for (const x of [-39, -23, -7, 8.5]) bellOfArms(b, x, -15.6);
-  for (const [i, x] of [-29.7, -10.2].entries()) neem(b, 8.5, [x, 0, -28.6], { seed: 20 + i });
+  for (const [i, x] of [-29.7, -10.2].entries()) neem(b, 8.5, [x, 0, -28.6], { detail: 0, seed: 20 + i });
   charpoy(b, [-20, 0, -25], 0.3);
   charpoy(b, [-37.4, 0, -25.2], 1.8);
   well(b, 1.3, [13.2, 0, -21.5], P.lakhauri);

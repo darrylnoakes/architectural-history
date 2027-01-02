@@ -204,7 +204,7 @@ export const widowsAshram: BuildingDef = {
     yard.box(X1, 16.6, 0, 2.1, Z0, Z0 + 0.35);
     yard.put(b, P.limewashOld);
     b.box(1.2, 1.95, 0.06, door, { at: [9.4, 0, Z1 - 0.02] });
-    neem(b, 8.5, [12.6, 0, 11.6], { seed: 4 });
+    neem(b, 8.5, [12.6, 0, 11.6], { detail: 0, seed: 4 });
     b.group({ at: [12.6, 0, -15.2] }, () => {
       b.box(6.2, 2.8, 5.4, wash);
       b.gable(6.2, 5.4, 1.4, P.khaprail, { at: [0, 2.8, 0], overhang: 0.35, wall: wash });

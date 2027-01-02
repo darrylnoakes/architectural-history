@@ -155,7 +155,7 @@ export const pillaredMosque: BuildingDef = {
     b.cyl(1.0, 0.7, P.rubble, { at: [6.2, BASE, 6.6], segs: 10 });
     b.cyl(0.72, 0.04, P.water, { at: [6.2, BASE + 0.67, 6.6], segs: 10, ...STILL });
     for (const [x, z] of [[7.6, 6.1], [7.8, 6.8]]) b.cyl(0.24, 0.5, P.terracotta, { at: [x, BASE, z], rTop: 0.15, segs: 7 });
-    neem(b, 8, [-17.6, 0, 17.2], { seed: 3 });
+    neem(b, 8, [-17.6, 0, 17.2], { detail: 0, seed: 3 });
 
     flat(b, [archOutline(0, 0, 0.5, 0.7)], tint(red, -0.25), { at: [-1.95, BASE + 1.9, ZF + 1.9] });
     oilLamp(b, [-1.95, BASE + 1.95, ZF + 1.97], 3.5, 0);

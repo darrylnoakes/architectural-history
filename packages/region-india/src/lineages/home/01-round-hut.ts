@@ -112,7 +112,7 @@ export const roundHut: BuildingDef = {
     b.beam([px - 0.95, 0.7, pz + 2.35], [px + 1.0, 0.75, pz + 2.35], 0.07, 0.07, P.oak, Q);
     cow(b, [px - 0.5, 0, pz - 0.2], trait(b, 'cow') * 6, { lying: trait(b, 'lie') < 0.5, color: oneOf(b, 'hide', [0xd9d2c4, 0xc8b8a0, 0xb48a66]) });
     if (trait(b, 'herd') < 0.4) cow(b, [px + 0.9, 0, pz + 0.3], trait(b, 'cow2') * 6, { lying: true, color: 0xb48a66 });
-    else neem(b, 4.6, [-s * 2.8, 0, -6.6], { seed: b.seed });
+    else neem(b, 4.6, [-s * 2.8, 0, -6.6], { detail: 0, seed: b.seed });
 
     b.collider(r * 2, r * 2, { at: [hx, 0, 2.4] });
     b.collider(2.6, 2.6, { at: [kx, 0, -2.6] });

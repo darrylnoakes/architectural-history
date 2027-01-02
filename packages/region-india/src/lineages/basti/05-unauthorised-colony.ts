@@ -191,7 +191,7 @@ export const unauthorisedColony: BuildingDef = {
       m.quad([0.5, 3.8, 0.5], [0.5, 3.95, 1.3], [0.5, 4.15, 1.3], [0.5, 4.2, 0.5], P.sindoor);
       m.quad([0.5, 4.2, 0.5], [0.5, 4.15, 1.3], [0.5, 3.95, 1.3], [0.5, 3.8, 0.5], P.sindoor);
     }));
-    neem(b, 7.5, [LX + LW + 5.2, 0, zOf(3)], { seed: b.seed, color: P.leaf });
+    neem(b, 7.5, [LX + LW + 5.2, 0, zOf(3)], { detail: 0, seed: b.seed, color: P.leaf });
     b.light([LX + 1.2, 0, zOf(3)], 1.6, 0xff9a48);
 
     // ---- the pole and its tangle

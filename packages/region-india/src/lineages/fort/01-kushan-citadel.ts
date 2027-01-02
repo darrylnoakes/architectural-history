@@ -114,7 +114,7 @@ function build(b: Builder) {
   for (const [x, c] of [[-12.4, 0x8a5a3c], [-10.2, 0xb9a68a], [-7.4, 0x5d4334]] as const) horse(b, [x, 0, 12.8], 0, c);
   hut(b, 4, 3.4, [17.5, 0, 11.8], Math.PI, { wall: P.gobarPlaster });
   well(b, 1.0, [5.4, 0, 6.8], brick);
-  neem(b, 8.5, [-5.2, 0, 5], { seed: 3 });
+  neem(b, 8.5, [-5.2, 0, 5], { detail: 0, seed: 3 });
   torch(b, [2.9, 0, Z + 6.3], 1.9);
   torch(b, [6.2, 0, 4], 1.7, 3);
 

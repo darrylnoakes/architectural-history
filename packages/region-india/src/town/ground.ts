@@ -1,31 +1,51 @@
+import type { Site } from '@ah/kit';
+
 /*
- * Where the ground is drawn fine, so that the ditches, tanks, stepwell and canal dug into it keep
- * their edges.
+ * Where the ground is drawn fine, so that the ditches, tanks, ravines and dunes keep their edges.
  *
- * The engine draws one sheet over the whole land, fine inside `detail`, coarser away from it, and lets
- * in a fine sheet for each patch. `detail` is a sliver across the river (the two banks are long and
- * straight and need fine rows only); every hollow away from the river has a patch. Two rules:
- *  - a patch is widened to the main sheet's grid lines round it, and patches must not overlap, so every
- *    edge below is one of those lines. They follow from `CENTRE` and `DETAIL`: change either and the
- *    edges must be worked out again (gridLines in apps/town/src/world/terrain.ts);
+ * The engine draws one sheet over the whole land, fine inside `DETAIL`, coarser away from it, and lets in a fine sheet
+ * for each patch. The river makes its own triangles and the plain is level, so `DETAIL` is only a sliver in the first
+ * town and the rows widen quickly from there. Two rules:
+ *  - a patch is widened to the main sheet's grid lines round it, and patches must not overlap: `patch` works out those
+ *    lines as gridLines in apps/town/src/world/terrain.ts does;
  *  - the rim of a patch is never dug, so nothing dug may cross a patch's edge.
  */
 export const CENTRE: [number, number] = [-150, -185];
-export const DETAIL = { x0: 59, z0: -29, x1: 61, z1: 29 };
+export const DETAIL = { x0: -344, z0: -236, x1: -342, z1: -234, grow: 1.09 };
 
-type Patch = { x0: number; z0: number; x1: number; z1: number; step?: number };
-// (pulled 5 cm inwards, so that each edge snaps to its own line)
-const patch = (x0: number, x1: number, z0: number, z1: number, step: number): Patch => ({ x0: x0 + 0.08, z0: z0 + 0.08, x1: x1 - 0.08, z1: z1 - 0.08, step });
+function lines(centre: number, a: number, b: number): number[] {
+  const out: number[] = [];
+  const n = Math.max(1, Math.round((b - a) / 2));
+  for (let i = 0; i <= n; i++) out.push(a + ((b - a) * i) / n);
+  for (const dir of [-1, 1]) {
+    let x = dir < 0 ? a : b;
+    let step = 1.5;
+    while (Math.abs(x - centre) < 1700) {
+      step = Math.min(80, step * DETAIL.grow);
+      x += dir * step;
+      out.push(x);
+    }
+  }
+  return out.sort((p, q) => p - q);
+}
+const xs = lines(CENTRE[0], DETAIL.x0, DETAIL.x1);
+const zs = lines(CENTRE[1], DETAIL.z0, DETAIL.z1);
+const below = (l: number[], v: number) => [...l].reverse().find((q) => q <= v)!;
+const above = (l: number[], v: number) => l.find((q) => q >= v)!;
+/** (each edge is pulled 8 cm in from its line, so that the engine finds that one and not the next) */
+const patch = (x0: number, x1: number, z0: number, z1: number, step: number): NonNullable<Site['detailPatches']>[number] => ({ x0: below(xs, x0) + 0.08, x1: above(xs, x1) - 0.08, z0: below(zs, z0) + 0.08, z1: above(zs, z1) - 0.08, step });
 
-export const PATCHES: Patch[] = [
-  patch(-469.9, -166.2, -325.1, -34.0, 2.2), // the first town: mound, rampart ditch, citadel, tanks, the monastery's and the temple's
-  patch(-590.6, -469.9, -325.1, -254.2, 2), // the mud fort's wet ditch
-  patch(-443.2, -348.6, -436.6, -358.7, 2), // the cenotaph tank
-  patch(-75.0, -45.6, -395.7, -325.1, 1.5), // the stepwell
-  patch(-91.9, -59.6, -280.5, -242.0, 1.6), // the tank in the madrasa's court
-  patch(-142.3, -101.1, -208.7, -189.1, 1.6), // the pool before the temple of 1946
-  patch(179.6, 203.3, -69.7, -46.4, 1.5), // the settling tank of the waterworks
-  patch(274.0, 312.5, -415.7, -376.8, 1.8), // the indigo vats
-  patch(-822.3, 857.4, -646.2, -615.3, 2.2), // the canal
-  patch(-154.0, -101.1, 198.6, 242.0, 2), // a village pond
+export const PATCHES = [
+  patch(-466, -168, -256, -36, 3.5), // the first town: mound, rampart ditch, citadel, tanks
+  patch(-276, -190, -322, -258, 2), // the temple quarter's tank outside the rampart
+  patch(-380, -330, -322, -262, 2), // the monastery beside the stupa
+  patch(-586, -474, -325, -256, 2), // the mud fort's wet ditch
+  patch(-443, -392, -436, -358, 2), // the cenotaph tank
+  patch(-74, -47, -394, -327, 1.5), // the stepwell
+  patch(-90, -61, -279, -244, 1.6), // the tank in the madrasa's court
+  patch(-141, -103, -207, -190, 1.6), // the pool before the temple of 1946
+  patch(181, 202, -68, -48, 1.5), // the settling tank of the waterworks
+  patch(276, 311, -414, -378, 1.8), // the indigo vats
+  patch(-153, -103, 200, 240, 2), // a village pond
+  patch(-800, -560, -232, -40, 5), // the high bank in the west and its ravines
 ];

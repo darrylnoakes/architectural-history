@@ -70,9 +70,9 @@ export const college: BuildingDef = {
     b.sym((s) => wall(b, s * 36.7, -21.6, s * 36.7, 21.1, 1.4, 0.3, brick));
     wall(b, -36.6, -21.7, 36.6, -21.7, 1.4, 0.3, brick);
 
-    neem(b, 9.5, [-33.8, 0, 16.5], { seed: 2 });
-    neem(b, 9, [-23.5, 0, 17.8], { seed: 5 });
-    neem(b, 10, [33.2, 0, 16.6], { seed: 7 });
+    neem(b, 9.5, [-33.8, 0, 16.5], { detail: 0, seed: 2 });
+    neem(b, 9, [-23.5, 0, 17.8], { detail: 0, seed: 5 });
+    neem(b, 10, [33.2, 0, 16.6], { detail: 0, seed: 7 });
 
     // ---- lamps: two at the portal, one at the gate, one at the hostel
     b.sym((s) => {

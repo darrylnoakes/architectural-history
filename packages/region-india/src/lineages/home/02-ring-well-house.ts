@@ -107,7 +107,7 @@ export const ringWellHouse: BuildingDef = {
       if (plan === 2) range(-s * 2.75, -4.3, 6.4, 2.4, (s * Math.PI) / 2, 0.7, [-1.6, 1.6]);
       else {
         range(s * 2.0, -6.5, 4.2, 2.2, 0, 0, [0.9]);
-        neem(b, 5.2, [-s * 2.4, h0, -5.9], { seed: b.seed });
+        neem(b, 5.2, [-s * 2.4, h0, -5.9], { detail: 0, seed: b.seed });
       }
     }
     // the yard walls: one on each side and one behind

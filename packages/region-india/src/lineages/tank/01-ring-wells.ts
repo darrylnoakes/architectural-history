@@ -120,7 +120,7 @@ export const ringWells: BuildingDef = {
     boxes(b, F, P.mudWall);
     boxes(b, [[0, 0.75, -12, 26, 0.65, 0.07], [-13, 0.75, 0, 0.07, 0.65, 24], [13, 0.75, -1, 0.07, 0.65, 22]], P.reed);
     boxes(b, R, P.bamboo);
-    neem(b, 8.5, [10.6, 0, -9.2], { seed: 3 });
+    neem(b, 8.5, [10.6, 0, -9.2], { detail: 0, seed: 3 });
     cow(b, [5.4, -0.5, 9.3], Math.PI, { color: 0xc8b8a0 });
     cow(b, [7.2, 0, 14.0], Math.PI + 0.3, { color: 0xe6e1d6 });
 

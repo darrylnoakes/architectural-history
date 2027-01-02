@@ -16,7 +16,7 @@ const both = (f: (facing: '+z' | '-z', z: number) => void, z0: number, z1: numbe
 
 function build(b: Builder): void {
   const brick = P.rajBrick, trim = P.dholpurBeige, green = P.doorGreen, iron = mix(P.iron, P.doorRed, 0.35);
-  const wired = b.since(1988), faced = b.since(2015);
+  const wired = b.since(1985), faced = b.since(2015);
   b.box(79, 0.05, 7.8, mix(P.gravel, P.earth, 0.4), { at: [0, 0, 15.9] });
   platform(b, -34, 34, E1, Z0 + 0.1, PY, '-z', brick, P.kotaStone);
   platform(b, -34, 34, -19.4, E2, PY, '+z', brick, P.kotaStone);
@@ -132,8 +132,8 @@ function build(b: Builder): void {
   });
   b.collider(4.8, 4.8, { at: [-36, 0, 12] });
 
-  neem(b, 9, [-24, 0, 17.4], { seed: 3 });
-  neem(b, 8.5, [23, 0, 17.6], { seed: 6 });
+  neem(b, 9, [-24, 0, 17.4], { detail: 0, seed: 3 });
+  neem(b, 8.5, [23, 0, 17.6], { detail: 0, seed: 6 });
   b.collider(HW * 2, D + 0.8, { at: [0, 0, zc] });
   b.sym((s) => b.collider(1, 5.5, { at: [s * 4.85, 0, Z1 + 3.4] }));
 
@@ -235,7 +235,7 @@ export const junctionStation: BuildingDef = {
   influences: ['railway'],
   revisions: [
     { year: 1948, note: 'After independence the separate signs for refreshments and water were taken down, here in 1948. The practice did not end everywhere at once: a member was still asking about separate stalls in parliament in December 1952. The clock is now lit by electricity.' },
-    { year: 1988, note: 'The main line was electrified between 1982 and 1985, so masts and wires stand over the tracks, and the coal stage has gone. A concrete hall for computer-age reservations and a rank of autorickshaws have been added.' },
+    { year: 1985, note: 'The main line was electrified between 1982 and 1985, so masts and wires stand over the tracks, and the coal stage has gone. A concrete hall for computer-age reservations and a rank of autorickshaws have been added.' },
     { year: 2015, note: 'Slabs of red stone and small white domes have been fixed to the front, in the manner of many stations at places of pilgrimage, and an escalator climbs to the footbridge. The brick arcades are still there on either side.' },
   ],
   lookFor: [

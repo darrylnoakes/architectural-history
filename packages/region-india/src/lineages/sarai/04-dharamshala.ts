@@ -98,7 +98,7 @@ export const dharamshala: BuildingDef = {
           if (y1930) {
             for (const h of [0.6, 0.98]) b.box(len, 0.05, 0.05, P.castIron, { at: [at[0], at[1] + h, at[2]], rotY, jitter: false });
             b.group({ at: [at[0], at[1] + 0.4, at[2]], rotY }, () => {
-              for (const x of spread(Math.round(len / 0.95), -len / 2, len / 2)) b.box(0.035, 0.6, 0.035, P.castIron, { at: [x, 0, 0], jitter: false });
+              for (const x of spread(Math.round(len / 1.9), -len / 2, len / 2)) b.cyl(0.03, 0.6, P.castIron, { at: [x, 0, 0], segs: 3, jitter: false });
             });
           }
         };
@@ -125,7 +125,7 @@ export const dharamshala: BuildingDef = {
     voids(b, dark, [[0, 0, 0.95, 1.95]], { at: [-7.3, TOP, -8.6], rotY: Math.PI / 2, square: true });
 
     b.sym((s) => kiosk(b, 1.9, 2.9, stone, light, [s * (X - 1.4), TOP, ZF - 1.6]));
-    for (const [x, z, r] of [[-3, 9.4, 0.1], [-0.6, 9.8, -0.1], [2.2, 9.2, 0.2], [9, -2, 1.5], [9, 1.2, 1.6]] as const) charpoy(b, [x, TOP, z], r);
+    for (const [x, z, r] of [[-3, 9.4, 0.1], [-0.6, 9.8, -0.1], [9, 1.2, 1.6]] as const) charpoy(b, [x, TOP, z], r);
 
     // ---- the carved front
     b.sym((s) => b.box(X - 3.2, 0.35, 0.3, red, { at: [s * (X + 3.2) / 2, PL, ZF + 0.1] }));
@@ -153,7 +153,7 @@ export const dharamshala: BuildingDef = {
     b.box(6.6, 0.24, 0.55, light, { at: [0, PL + 2 * ST - 0.05, ZF + 0.08] });
     b.chhajja(X * 2, 0.95, light, { at: [0, TOP - 0.1, ZF + 0.1], facing: '+z', spacing: 1.55, bracketH: 0.55 });
     b.box(X * 2, 0.7, 0.32, stone, { at: [0, TOP, ZF - 0.06] });
-    merlons(b, X * 2, light, { at: [0, TOP + 0.7, ZF - 0.06], w: 0.62, h: 0.6, t: 0.2, spacing: 0.74 });
+    merlons(b, X * 2, light, { at: [0, TOP + 0.7, ZF - 0.06], w: 0.84, h: 0.62, t: 0.2, spacing: 1.02 });
     // the giver's inscription: strokes on a marble tablet
     b.box(1.9, 0.75, 0.1, P.makranaAged, { at: [0, 6.45, ZF + 0.2], jitter: false });
     for (const y of [6.6, 6.78, 6.96]) b.box(1.5, 0.06, 0.03, P.sikriRedDark, { at: [0, y, ZF + 0.26], jitter: false });

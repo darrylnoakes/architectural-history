@@ -128,7 +128,7 @@ export const chiefsHouse: BuildingDef = {
     // ---- the neem on its platform, and the well
     b.cyl(1.9, 0.75, mud, { at: [-5.6, 0, 9.4], rTop: 1.7, segs: 10 });
     b.cyl(1.74, 0.06, P.dungFloor, { at: [-5.6, 0.75, 9.4], segs: 10 });
-    neem(b, 8.4, [-5.6, 0.6, 9.4], { seed: 3 });
+    neem(b, 8.4, [-5.6, 0.6, 9.4], { detail: 0, seed: 3 });
     b.collider(3.4, 3.4, { at: [-5.6, 0, 9.4] });
     well(b, [4.6, 0, 8.2], 0.85, stone);
   },

@@ -116,7 +116,7 @@ export const pottersLane: BuildingDef = {
       kiln(b, m, OLD.kiln[0], OLD.kiln[1], 1.75);
     });
     b.light([5.7, 0, 10.6], 2.6, 0xff7a30);
-    neem(b, 7.4, [OLD.neem[0], 0, OLD.neem[1]], { seed: b.seed });
+    neem(b, 7.4, [OLD.neem[0], 0, OLD.neem[1]], { detail: 0, seed: b.seed });
     batch(b, (m) => {
       // a stack of dung cakes under a skin of mud and straw, as tall as a man
       m.turn([[0.85, 0], [0.95, 0.7], [0.75, 1.3], [0, 2.0]], 8, 7.0, 0, 5.0, 0x7a6a4c);

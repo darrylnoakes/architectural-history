@@ -232,9 +232,9 @@ export const imperialSarai: BuildingDef = {
       b.box(0.9, 0.6, 3.4, rough, { at: [3.2, 0, 0.6] });
       b.box(0.55, 0.04, 3.0, P.water, { at: [3.2, 0.6, 0.6], mat: 'glass' });
     });
-    neem(b, 9, [22, 0, -20], { seed: 2 });
-    neem(b, 8, [-17, 0, -24], { seed: 4 });
-    neem(b, 8.5, [24, 0, 24], { seed: 7 });
+    neem(b, 9, [22, 0, -20], { detail: 0, seed: 2 });
+    neem(b, 8, [-17, 0, -24], { detail: 0, seed: 4 });
+    neem(b, 8.5, [24, 0, 24], { detail: 0, seed: 7 });
 
     // ---- who is staying: until the road moved out and the village moved in
     if (!y1876) {

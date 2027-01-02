@@ -87,7 +87,7 @@ export const nationalSchool: BuildingDef = {
     b.cyl(2.5, 0.55, brick, { at: [14.6, 0, 11.5], segs: 12 });
     b.cyl(2.65, 0.12, stone, { at: [14.6, 0.55, 11.5], segs: 12 });
     b.collider(4.4, 4.4, { at: [14.6, 0, 11.5] });
-    neem(b, 11, [14.6, 0.5, 11.5], { seed: 6 });
+    neem(b, 11, [14.6, 0.5, 11.5], { detail: 0, seed: 6 });
     floors(b, [[4.6, 11.4, 7.6, 15.6]], 0.05, tint(P.lakhauri, 0.12));
 
     // a well in the side yard, and wash-stones

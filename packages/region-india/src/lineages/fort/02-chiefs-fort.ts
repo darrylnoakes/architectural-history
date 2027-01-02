@@ -115,7 +115,7 @@ function build(b: Builder) {
   hut(b, 5, 3.6, [19.2, 0, -3.4], -Math.PI / 2, { wall: P.gobarPlaster });
   hut(b, 5, 3.6, [18.4, 0, -12.4], -Math.PI / 2, { wall: P.gobarPlaster });
   well(b, 1.1, [7.6, 0, 5.4], stone);
-  neem(b, 9, [-8.6, 0, 6.6], { seed: 5 });
+  neem(b, 9, [-8.6, 0, 6.6], { detail: 0, seed: 5 });
   horse(b, [-10.8, 0, 9.6], 1.9, 0x7a5240);
   horse(b, [-6.8, 0, 9.8], -1.2, 0xc4b59c);
   cowsAt(b, [[11.8, -0.4, 0.6], [13.4, 1.6, 2.4]]);

@@ -72,6 +72,10 @@ river: {
   The field levels about 28 m of ground beside the water by itself.
 - Roads and buildings are not moved out of its way: give each crossing a bridge, and run `tools/site-audit.ts`.
 
+- **A big town on a plain** can spend fewer triangles on its ground: `grain` in the river (1.35 puts the points of the banks
+  a third further apart), `site.detail.grow` (1.09 widens the rows of the land's sheet faster) and `site.roadStep` (12 lays
+  level roads in long pieces). Look at the banks near afterwards.
+
 The ground and the water are one mesh along the banks, so the water has no gaps or overlaps on any bend. With two brooks, an
 oxbow and 1.7 km of river it adds about 0.4 s when the region opens; a region with the old form pays nothing.
 

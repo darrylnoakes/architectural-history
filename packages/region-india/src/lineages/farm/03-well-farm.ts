@@ -49,7 +49,7 @@ export const wellFarm: BuildingDef = {
     bitaura(b, m, 3.4, 8.4, 2.8);
     if (hero || trait(b, 'bit') < 0.4) bitaura(b, m, 3.5, 12.2, 2.2);
     if (hero || trait(b, 'stack') < 0.7) stack(b, m.p(-7.6, 0, 12.2), 1.15, 2.7, oneOf(b, 'straw', [P.thatch, P.reed, P.thatchOld]));
-    if (trait(b, 'tree') < 0.6) neem(b, 7, m.p(4.1, 0, 3.8), { seed: b.seed });
+    if (trait(b, 'tree') < 0.6) neem(b, 7, m.p(4.1, 0, 3.8), { detail: 0, seed: b.seed });
 
     // the well, its team at the foot of the ramp
     bullockWell(b, m, true);

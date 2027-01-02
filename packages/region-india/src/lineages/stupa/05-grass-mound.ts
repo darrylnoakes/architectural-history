@@ -135,8 +135,8 @@ export const grassMound: BuildingDef = {
       b.beam([0, 0, 0], [0.5, 2.6, 0.2], 0.22, 0.22, P.bark);
       b.blob(1.9, mix(P.olive, P.leafDark, 0.6), { at: [0.8, 3.4, 0.3], detail: 0, stretch: [1.4, 0.55, 1.3] });
     });
-    neem(b, 9.5, [24.6, 0, 26], { seed: 5 });
-    neem(b, 8, [-24.5, 0, -28], { seed: 9 });
+    neem(b, 9.5, [24.6, 0, 26], { detail: 0, seed: 5 });
+    neem(b, 8, [-24.5, 0, -28], { detail: 0, seed: 9 });
 
     // ---- the village shrine: reused stones on a mud platform under the neem
     b.group({ at: [22.4, 0, 27.4], rotY: -0.5 }, () => {

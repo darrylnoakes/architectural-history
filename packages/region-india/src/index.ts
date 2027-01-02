@@ -1,4 +1,4 @@
-import type { Region } from '@ah/kit';
+import type { Lineage, Region } from '@ah/kit';
 import { eras } from './eras';
 import { influences } from './influences';
 import { plots } from './plots';
@@ -24,6 +24,12 @@ import farm from './lineages/farm';
 
 export { eras, influences, plots };
 
+/** Every building without the faces nobody can see: a third of them in rooms and courts built of boxes. */
+const light = (l: Lineage): Lineage => ({
+  ...l,
+  stages: l.stages.map((s) => ({ ...s, def: { ...s.def, build: (b) => s.def.build(b.skipHidden()) } })),
+});
+
 export const india: Region = {
   id: 'india',
   name: 'India',
@@ -40,7 +46,7 @@ export const india: Region = {
   end: 2025,
   eras,
   influences,
-  lineages: [home, basti, haveli, bungalow, temple, stupa, mosque, fort, gate, court, bazaar, works, bridge, tank, school, sarai, station, farm],
+  lineages: [home, basti, haveli, bungalow, temple, stupa, mosque, fort, gate, court, bazaar, works, bridge, tank, school, sarai, station, farm].map(light),
   plots,
   site,
 };

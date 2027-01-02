@@ -129,7 +129,7 @@ export const tubeWellFarm: BuildingDef = {
     if (trait(b, 'b2') < 0.5) buffalo(b, m.p(-5, 0.05, 7.2), m.r(1.9), true);
     if (hero || trait(b, 'bit') < 0.6) bitaura(b, m, -0.9, 8.8, 2.4);
     if (trait(b, 'stack') < 0.6) stack(b, m.p(-1.4, 0, 12), 1.2, 2.6, P.thatch);
-    else neem(b, 7.5, m.p(-0.8, 0, 3.4), { seed: b.seed });
+    else neem(b, 7.5, m.p(-0.8, 0, 3.4), { detail: 0, seed: b.seed });
     charpoy(b, m.p(-4.8, 0.05, 10.6), m.r(0.4));
     cakes(b, m, 1.24, 4.2, '+x', 7, 3);
 

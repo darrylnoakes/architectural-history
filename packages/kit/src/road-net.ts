@@ -206,7 +206,7 @@ interface Toe {
   /** It was stopped short: others carry it on. */
   open?: boolean;
 }
-type BankStyle = Pick<RoadStyle, 'verge' | 'slope' | 'sides' | 'walk' | 'rail' | 'lift'> & {
+type BankStyle = Pick<RoadStyle, 'posts' | 'verge' | 'slope' | 'sides' | 'walk' | 'rail' | 'posts' | 'lift'> & {
   /** The bank goes no further out than this: inside a curved corner those of the two roads take over at its middle. */
   most?: number;
   /** Width of the footway at each point, where it changes. */
@@ -1003,7 +1003,7 @@ export class RoadNet {
       }
       let j = i;
       while (j + 1 < pts.length && high(j + 1)) j++;
-      if (j > i) guard(L, pts.slice(i, j + 1).map((p): EdgePoint => ({ ...p, x: p.x + p.nx * 0.5, z: p.z + p.nz * 0.5, y: p.y - 0.03 })), t.rail);
+      if (j > i) guard(L, pts.slice(i, j + 1).map((p): EdgePoint => ({ ...p, x: p.x + p.nx * 0.5, z: p.z + p.nz * 0.5, y: p.y - 0.03 })), t.rail, t.posts);
       i = j + 1;
     }
   }
@@ -1198,7 +1198,7 @@ export class RoadNet {
           const o = w.medianAt(c.s)[k] + (k ? -0.5 : 0.5);
           const m = k ? -1 : 1;
           return { x: c.x - c.tz * o, y: c.y + c.roll * o, z: c.z + c.tx * o, nx: -c.tz * m, nz: c.tx * m };
-        }), 'steel');
+        }), 'steel', t.posts);
       }
       for (const g of minus(r, w.noBarrier)) {
         const mid = (s: number) => (w.medianAt(s)[0] + w.medianAt(s)[1]) / 2;
@@ -1226,7 +1226,7 @@ export class RoadNet {
       }
       if (t.medianKind === 'planted') {
         let n = 0;
-        for (const g of minus(r, [...onBridge, ...w.noBarrier])) for (let s = g[0] + 5; s < g[1] - 4; s += 9) {
+        for (const g of minus(r, [...onBridge, ...w.noBarrier])) for (let s = g[0] + 5; s < g[1] - 4; s += t.planting ?? 9) {
           n++;
           const h = hash(s * 1.7 + n);
           const [x, y, z] = w.pt(s + h * 3, (h - 0.5) * (t.median - 2.4) * 0.6);
@@ -1625,7 +1625,7 @@ export const upTri = (T: Tris, a: V, b: V, c: V) => {
 };
 
 /** A guard rail through points that know the way out from the road. */
-export function guard(L: Bags, pts: { x: number; y: number; z: number; nx: number; nz: number }[], kind: RoadStyle['rail']): void {
+export function guard(L: Bags, pts: { x: number; y: number; z: number; nx: number; nz: number }[], kind: RoadStyle['rail'], posts = 6): void {
   const T = L.of(kind === 'timber' ? P.oak : kind === 'concrete' ? CONCRETE : P.steel);
   const [y0, y1, t] = kind === 'concrete' ? [-0.1, 0.8, 0.14] : kind === 'timber' ? [0.45, 0.72, 0.09] : [0.45, 0.76, 0.05];
   let run = 0;
@@ -1640,7 +1640,7 @@ export function guard(L: Bags, pts: { x: number; y: number; z: number; nx: numbe
     q(at(a, t, y1), at(b, t, y1), at(b, -t, y1), at(a, -t, y1));
     if (kind === 'concrete') continue;
     const l = Math.hypot(b.x - a.x, b.z - a.z);
-    for (; run < l; run += 6) {
+    for (; run < l; run += posts) {
       const k = run / l;
       const p = { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), z: lerp(a.z, b.z, k), nx: a.nx, nz: a.nz };
       const [ux, uz] = [(b.x - a.x) / l, (b.z - a.z) / l];

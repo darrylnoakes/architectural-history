@@ -1,48 +1,69 @@
 import { P, mix, tint, type Builder, type SiteProp } from '@ah/kit';
 import { Bag } from '../lineages/gate/shared';
 import { kiosk, umbrella } from '../lineages/tank/shared';
-import { FAR, WATER, X, Z, ground, relief } from './plan';
-import { free, rng } from './taken';
+import { CANAL, WATER, X, abreast, field, ground, relief } from './plan';
+import { rng } from './taken';
 
 /*
- * Water and what lies beside it: the Agra Canal of 1874, dug along the north of the plain, with a
- * raised minor that carries its water to the fields; a village pond on the south bank; the sand of
- * the flood bank and the bars in the river; the stone steps along the town's bank between the plots
- * that bring their own; and the river as it is since the 1990s, low, dark and foaming.
+ * Water and what lies beside it: the Agra Canal of 1874 on its banks along the north of the plain, with
+ * a raised minor that carries its water to the fields; a village pond on the south bank; the stone steps
+ * along the town's bank between the plots that bring their own; and the river as it is since the 1990s,
+ * low, dark and foaming. The river itself, its bars and its bed of sand are the engine's: see plan.ts.
  */
 const flat = { jitter: false } as const;
 const sheet = (b: Builder, x0: number, x1: number, z0: number, z1: number, y: number, color: number = P.water) => b.box(x1 - x0, 0.04, z1 - z0, color, { at: [(x0 + x1) / 2, y - 0.04, (z0 + z1) / 2], mat: 'glass', ...flat });
 
+/**
+ * The canal runs a little above the plain between two banks of spoil, so that it can water the fields
+ * on both sides; the inspection road is on the town's bank.
+ */
 const canal: SiteProp = {
   id: 'canal',
   since: 1874,
   build(b) {
-    const z = Z.canal;
-    b.trench(-FAR, FAR, z - 5, z + 5, 2.4, { slope: 2.6, color: P.mud });
-    sheet(b, -FAR, FAR, z - 4, z + 4, WATER, mix(P.water, P.mud, 0.25));
-    // the bank of spoil, with the inspection road on it
     const T = new Bag();
-    for (const [a, c, h] of [[-14.5, -6.2, 1.1]] as [number, number, number][]) {
-      T.quad([-FAR, h, z + c - 1.6], [FAR, h, z + c - 1.6], [FAR, h, z + a + 1.6], [-FAR, h, z + a + 1.6]);
-      T.quad([-FAR, 0, z + c], [FAR, 0, z + c], [FAR, h, z + c - 1.6], [-FAR, h, z + c - 1.6]);
-      T.quad([FAR, 0, z + a], [-FAR, 0, z + a], [-FAR, h, z + a + 1.6], [FAR, h, z + a + 1.6]);
-    }
-    T.add(b, mix(P.earth, P.grassDry, 0.5));
+    const W = new Bag();
+    const turf = new Bag();
+    // across the line, from the town's side to the fields': [metres out, height]
+    const cut: [number, number, Bag][] = [[14.5, 0, turf], [11, 1.5, T], [6, 1.5, turf], [4, 0.75, W], [-4, 0.75, turf], [-6, 1.4, T], [-8, 1.4, turf], [-11, 0, turf]];
+    const at = (i: number, [o, y]: [number, number, Bag]): [number, number, number] => {
+      const [p, q] = [CANAL[Math.max(0, i - 1)], CANAL[Math.min(CANAL.length - 1, i + 1)]];
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      return [CANAL[i][0] - ((q[1] - p[1]) / l) * o, y, CANAL[i][1] + ((q[0] - p[0]) / l) * o];
+    };
+    for (let i = 0; i + 1 < CANAL.length; i++) for (let k = 0; k + 1 < cut.length; k++) cut[k][2].quad(at(i, cut[k]), at(i + 1, cut[k]), at(i + 1, cut[k + 1]), at(i, cut[k + 1]));
+    T.add(b, mix(P.earth, P.grassDry, 0.25));
+    turf.add(b, mix(P.earth, P.grassDry, 0.65));
+    W.add(b, mix(P.water, P.mud, 0.25));
   },
 };
-/** A minor: a channel between low banks, a little above the fields it waters. */
-const minor: SiteProp = {
-  id: 'canal-minor',
-  since: 1876,
+/** Brick bridges that carry the lanes over the canal: short, steep and narrow. */
+const canalBridge = (id: string, x: number, since: number, half: number): SiteProp => ({
+  id: `canal-bridge-${id}`,
+  since,
   build(b) {
-    const [z0, z1] = [Z.canal + 5.5, -487];
-    const lane = Z.canalLane;
-    for (const [a, c] of [[z0, lane - 1.6], [lane + 1.6, z1]]) {
-      for (const s of [-1, 1]) b.box(0.7, 0.75, c - a, mix(P.earth, P.grassDry, 0.4), { at: [-209 + s * 0.95, 0, (a + c) / 2], ...flat });
-      b.box(1.2, 0.5, c - a, mix(P.water, P.mud, 0.25), { at: [-209, 0, (a + c) / 2], mat: 'glass', ...flat });
-    }
-    b.box(3.4, 0.9, 0.8, P.lakhauri, { at: [-209, 0, z0 - 0.2], ...flat });
+    const z = abreast(CANAL, x);
+    const top = mix(P.earth, P.gravel, 0.5);
+    b.extrude([[-19, 0], [-9, 1.75], [9, 1.75], [19, 0]], half * 2, top, { at: [x, 0.02, z], rotY: -Math.PI / 2, ...flat });
+    for (const s of [-1, 1]) b.box(0.4, 1.1, 14, P.lakhauri, { at: [x + s * (half + 0.2), 1.45, z], ...flat });
+    for (const s of [-1, 1]) for (const e of [-1, 1]) b.box(0.42, 1.9, 8, mix(P.lakhauri, P.earth, 0.2), { at: [x + s * (half + 0.2), 0, z + e * 8.2], ...flat });
   },
+});
+/** A minor: a channel between low banks, a little above the fields it waters. It goes under the by-pass in a pipe. */
+const minor = (id: string, since: number, until: number | undefined, runs: [number, number][]): SiteProp => {
+  const p: SiteProp = {
+    id,
+    since,
+    build(b) {
+      for (const [a, c] of runs) {
+        for (const s of [-1, 1]) b.box(0.7, 0.75, c - a, mix(P.earth, P.grassDry, 0.4), { at: [-209 + s * 0.95, 0, (a + c) / 2], ...flat });
+        b.box(1.2, 0.5, c - a, mix(P.water, P.mud, 0.25), { at: [-209, 0, (a + c) / 2], mat: 'glass', ...flat });
+        for (const z of [a, c]) b.box(3.4, 0.95, 0.6, P.lakhauri, { at: [-209, 0, z], ...flat });
+      }
+    },
+  };
+  if (until !== undefined) p.until = until;
+  return p;
 };
 const pond: SiteProp = {
   id: 'pond-south',
@@ -82,45 +103,6 @@ export function cover(b: Builder, r: { x0: number; x1: number; z0: number; z1: n
   T.add(b, color);
 }
 
-const wave = (x: number) => 8 * Math.sin(x / 61) + 5 * Math.sin(x / 23 + 1) + 2 * Math.sin(x / 7);
-/** The sand of the flood bank, from the water to a wavering edge. `a` to `c` are the years in which its ground must be free. */
-const sand = (a: number, c: number): SiteProp => {
-  const p: SiteProp = {
-    id: `sand-bank-${a}`,
-    build(b) {
-      const T = new Bag();
-      const rows = [28.2, 33, 38, 43, 48, 53, 58, 66, 75];
-      const y = (x: number, z: number) => ground(x, z) + 0.15;
-      for (let x = -FAR - 60; x < FAR + 60; x += 5) {
-        const e = [84 + wave(x), 84 + wave(x + 5)];
-        for (let i = 0; i < rows.length; i++) {
-          const z0 = rows[i];
-          const [za, zb] = i + 1 < rows.length ? [Math.min(rows[i + 1], e[0]), Math.min(rows[i + 1], e[1])] : e;
-          if (za <= z0 || zb <= z0 || !free(x + 2.5, (z0 + za) / 2, 2, a, c)) continue;
-          T.quad([x, y(x, za), za], [x + 5, y(x, zb), zb], [x + 5, y(x, z0), z0], [x, y(x, z0), z0]);
-        }
-      }
-      T.add(b, P.riverSand);
-    },
-  };
-  if (a > -600) p.since = a;
-  if (c < 2026) p.until = c;
-  return p;
-};
-/** Bars of sand in the river, each a low lens. */
-const bars = (id: string, since: number | undefined, until: number | undefined, listed: [number, number, number, number][], color: number): SiteProp => {
-  const p: SiteProp = {
-    id,
-    build(b) {
-      for (const [x, z, l, w] of listed) b.blob(1, color, { at: [x, WATER - 0.1, z], stretch: [l, 0.42, w], ...flat });
-    },
-  };
-  if (since !== undefined) p.since = since;
-  if (until !== undefined) p.until = until;
-  return p;
-};
-const BARS: [number, number, number, number][] = [[-420, 12, 34, 5], [-210, 15, 26, 4.5], [-380, 17, 18, 3], [120, 14, 30, 5], [160, 16, 16, 3], [300, 13, 28, 4.5], [500, 15, 34, 4.5], [-600, 14, 40, 6], [590, 16, 20, 3.5]];
-
 const ghats = (id: string, since: number, x0: number, x1: number, kiosks: number[]): SiteProp => ({
   id,
   since,
@@ -138,29 +120,46 @@ const ghats = (id: string, since: number, x0: number, x1: number, kiosks: number
   },
 });
 
+/** The river since the 1990s: little water of its own in the dry months, dark, and white with foam. */
 const foul: SiteProp = {
   id: 'river-low-water',
   since: 1993,
   build(b) {
-    for (let x = -1500; x < 1500; x += 100) sheet(b, x, x + 100, -24.2, 27.4, WATER + 0.2, 0x9fb89c);
-    const r = rng(9);
     const T = new Bag();
-    for (let i = 0; i < 130; i++) {
-      const x = -640 + r() * 1300;
-      const z = -20 + r() * 38;
-      const [l, w, y] = [0.5 + r() * 2.6, 0.2 + r() * 0.7, WATER + 0.27];
-      T.quad([x - l, y, z], [x, y, z + w], [x + l, y, z + r()], [x + l * 0.2, y, z - w]);
+    const c = field.courses[0];
+    const y = WATER + 0.1;
+    for (let i = 0; i + 6 < c.n; i += 6) {
+      const e = (k: number, s: number): [number, number, number] => [c.x[k] - c.dz[k] * s * (c.half[k] + 0.3), y, c.z[k] + c.dx[k] * s * (c.half[k] + 0.3)];
+      T.quad(e(i, 1), e(i + 6, 1), e(i + 6, -1), e(i, -1));
     }
-    T.add(b, 0xc3c6bc);
+    // (and on as far as anybody can see)
+    for (const [k, s] of [[0, -1], [c.n - 1, 1]] as const) {
+      const e = (t: number, side: number): [number, number, number] => [c.x[k] + c.dx[k] * s * t - c.dz[k] * side * c.half[k], y, c.z[k] + c.dz[k] * s * t + c.dx[k] * side * c.half[k]];
+      if (s > 0) T.quad(e(0, 1), e(900, 1), e(900, -1), e(0, -1));
+      else T.quad(e(900, 1), e(0, 1), e(0, -1), e(900, -1));
+    }
+    T.add(b, 0x7f9a86);
+    const r = rng(9);
+    const F = new Bag();
+    for (let i = 0; i < 130; i++) {
+      const k = Math.floor(c.n * (0.34 + r() * 0.32));
+      const s = (r() * 1.7 - 0.85) * c.half[k];
+      const [x, z] = [c.x[k] - c.dz[k] * s, c.z[k] + c.dx[k] * s];
+      if (Math.abs(x) > 760 || field.at(x, z).island < 1) continue;
+      const [l, w] = [0.5 + r() * 2.6, 0.2 + r() * 0.7];
+      F.quad([x - l, y + 0.05, z], [x, y + 0.05, z + w], [x + l, y + 0.05, z + r()], [x + l * 0.2, y + 0.05, z - w]);
+    }
+    F.add(b, 0xc3c6bc);
   },
 };
 export const waterProps: SiteProp[] = [
   canal,
-  minor,
+  canalBridge('sarai', X.sarai, 1874, 3.2),
+  canalBridge('tank', X.tankLane, 1874, 3.2),
+  canalBridge('estate', X.bridge, 1967, 4.2),
+  minor('canal-minor', 1876, 1958, [[-636, -487]]),
+  minor('canal-minor-late', 1958, undefined, [[-638, -634], [-570, -487]]),
   pond,
-  ...[-600, 1000, 1570, 1600, 1884, 1900, 1962, 2012].map((y, i, l) => sand(y, l[i + 1] ?? 2026)),
-  bars('bars', undefined, 1993, BARS, P.riverSand),
-  bars('bars-low', 1993, undefined, [...BARS.map(([x, z, l, w]): [number, number, number, number] => [x, z - 2, l * 1.35, w * 1.6]), [-90, 14, 30, 5], [60, 17, 22, 4], [420, 15, 24, 5]], mix(P.riverSand, P.mud, 0.45)),
   ghats('quays-old', 1640, -90, -52, [-76]),
   ghats('quays-bazaar', 1700, 34, 74, [46, 66]),
   ghats('quays-east', 1790, 76, 122, [98]),

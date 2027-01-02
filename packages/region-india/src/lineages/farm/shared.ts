@@ -126,9 +126,10 @@ const SOIL = 0xa98f6b;
 /** Crop rows running along Z: each a low prism, broken into `n` lengths of uneven height. */
 function rows(b: Builder, [x0, x1, z0, z1]: Rect, y0: number, h: number, step: number, wide: number, color: number, o: { n?: number; rough?: number; seed?: number; flat?: number } = {}): void {
   const S = new Soup();
-  const n = o.n ?? 1;
+  const n = Math.ceil((o.n ?? 1) * 0.6);
   const rnd = mulberry32(o.seed ?? 5);
-  const count = Math.max(1, Math.floor((x1 - x0) / step));
+  // (the rows stand wider apart than the crop's own, or a farm of them costs as much as a street)
+  const count = Math.max(1, Math.floor((x1 - x0) / (step * 1.35)));
   const pitch = (x1 - x0) / count;
   const w = (pitch * wide) / 2;
   const t = w * (o.flat ?? 0);
@@ -183,7 +184,7 @@ export function crop(b: Builder, m: Mirror, rect: Rect, kind: Crop, seed: number
       rows(b, q, 0.5, 0.45, 1.15, 0.85, tint(P.mustardField, tone), { flat: 0.3, n: 4, rough: 0.4, seed });
     } else if (kind === 'cotton') {
       rows(b, q, 0.03, 0.72, 1.35, 0.62, tint(mix(P.leafDark, P.bark, 0.18), tone), { flat: 0.35, n: 3, rough: 0.35, seed });
-      flecks(b, q, Math.round(area * 0.75), 0.5, 0.17, P.white, seed);
+      flecks(b, q, Math.round(area * 0.5), 0.5, 0.2, P.white, seed);
     } else if (kind === 'cane') {
       rows(b, q, 0.03, 1.5, 1.25, 0.72, tint(0xa3a45e, tone), { flat: 0.75 });
       rows(b, q, 1.2, 1.35, 1.25, 1.0, tint(0x86a452, tone), { flat: 0.25, n: 6, rough: 0.45, seed });

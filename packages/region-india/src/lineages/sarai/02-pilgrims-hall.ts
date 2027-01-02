@@ -108,7 +108,7 @@ export const pilgrimsHall: BuildingDef = {
       b.box(3.0, 0.03, 1.3, P.water, { at: [0, 0.34, 0], mat: 'glass' });
       b.sym((s) => b.box(0.6, 0.16, 1.9, P.ghatStone, { at: [s * 2.2, 0, 0] }));
     });
-    neem(b, 6.5, [-3.2, PL, -1.6], { seed: 5 });
+    neem(b, 6.5, [-3.2, PL, -1.6], { detail: 0, seed: 5 });
 
     // ---- outside: the well, and a lamp in a niche by the gate
     well(b, [-10.5, 0, 17.3], 0.85, P.ghatStone, { kerb: 0.7, frame: P.oakDark });

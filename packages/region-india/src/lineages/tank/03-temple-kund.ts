@@ -99,8 +99,8 @@ export const templeKund: BuildingDef = {
     b.box(W - 2.8, 0.26, 2.6, base, { at: [0, 4.18, pz] });
     b.box(W - 0.6, 0.62, 0.22, base, { at: [0, 0.75, pz - 2.1] }); // the seat back along the rear
 
-    neem(b, 10, [-15.6, 0, -16.4], { seed: 4 });
-    neem(b, 8.5, [16.2, 0, -15.8], { seed: 9 });
+    neem(b, 10, [-15.6, 0, -16.4], { detail: 0, seed: 4 });
+    neem(b, 8.5, [16.2, 0, -15.8], { detail: 0, seed: 9 });
 
     // ---- a few oil lamps
     b.sym((s) => b.sphere(0.07, P.windowLit, { at: [s * 7.2, 0.66, -11.2], segs: 5, jitter: false }));

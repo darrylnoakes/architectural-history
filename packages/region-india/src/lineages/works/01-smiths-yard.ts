@@ -130,7 +130,7 @@ export const smithsYard: BuildingDef = {
     }
     FB.put(b, tint(P.wattle, -0.12));
     posts(b, FP, 1.3, 0.06, wood, { n: 4 });
-    neem(b, 9.5, [3.4, 0, -13], { seed: 4 });
+    neem(b, 9.5, [3.4, 0, -13], { detail: 0, seed: 4 });
     cow(b, [2.6, 0, 9.4], -0.9, { lying: true });
     b.tree(1.5, { at: [-16.4, 0, -11.6], kind: 'bush' });
 

@@ -291,7 +291,7 @@ export function door(m: Batch, f: Side, p: number, u: number, y: number, w: numb
 export function brickwork(m: Batch, f: Side, p: number, u0: number, u1: number, y0: number, y1: number, c: number, step = 0.5, key = 1): void {
   for (let y = y0 + step; y < y1 - 0.06; y += step) m.pane(f, p, u0, u1, y, y + 0.03, tint(c, -0.07), 0.012);
   const rnd = mulberry32(key * 977 + 3);
-  const n = Math.floor(((u1 - u0) * (y1 - y0)) / 3);
+  const n = Math.floor(((u1 - u0) * (y1 - y0)) / 5);
   for (let i = 0; i < n; i++) {
     const u = u0 + 0.2 + rnd() * (u1 - u0 - 0.6), y = y0 + 0.06 + rnd() * (y1 - y0 - 0.25);
     m.pane(f, p, u, u + 0.26, y, y + 0.1, tint(c, rnd() < 0.5 ? 0.05 : -0.05), 0.02);
@@ -323,13 +323,13 @@ export function washing(m: Batch, p: V, q: V, n: number, key: number): void {
 /** The black plastic water tank. */
 export function tank(m: Batch, x: number, y: number, z: number, r = 0.5, stand = 0.4, c: number = P.sintexBlack): void {
   if (stand > 0) m.box(x - r * 0.9, x + r * 0.9, y, y + stand, z - r * 0.9, z + r * 0.9, P.cementPatch);
-  m.turn([[r, 0], [r, r * 1.5], [r * 0.45, r * 1.95], [0, r * 2.05]], 8, x, y + stand, z, c);
+  m.turn([[r, 0], [r, r * 1.6], [0, r * 2.05]], 7, x, y + stand, z, c);
 }
 
 /** Reinforcing rods left standing out of a column for a floor not yet built. */
 export function rebar(m: Batch, x: number, y: number, z: number, h = 0.9): void {
   m.box(x - 0.12, x + 0.12, y, y + 0.14, z - 0.12, z + 0.12, P.rccGrey);
-  for (const [i, k] of [[-0.08, -0.08], [0.08, -0.06], [0, 0.09]]) m.rod([x + i, y, z + k], [x + i * 1.8, y + h * (1 - Math.abs(i)), z + k * 1.8], 0.035, P.giSheetRust);
+  for (const [i, k] of [[-0.08, -0.06], [0.08, 0.06]]) m.rod([x + i, y, z + k], [x + i * 1.8, y + h * (1 - Math.abs(i)), z + k * 1.8], 0.035, P.giSheetRust);
 }
 
 /** A dish aerial on a stub of pipe, tilted to the sky. */
@@ -337,10 +337,10 @@ export function dish(m: Batch, x: number, y: number, z: number): void {
   m.rod([x, y, z], [x, y + 0.6, z], 0.05, P.steel);
   const c: V = [x, y + 0.75, z + 0.02];
   const rim = (i: number): V => {
-    const a = (i / 7) * Math.PI * 2;
+    const a = (i / 6) * Math.PI * 2;
     return [x + Math.cos(a) * 0.36, y + 0.78 + Math.sin(a) * 0.28, z + 0.12 - Math.sin(a) * 0.2];
   };
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 6; i++) {
     m.tri(c, rim(i), rim(i + 1), P.cladGrey);
     m.tri(c, rim(i + 1), rim(i), P.cladGrey);
   }
