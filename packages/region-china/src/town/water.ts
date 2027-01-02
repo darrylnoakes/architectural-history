@@ -1,4 +1,7 @@
 import { P, mix, tint, type Builder, type Plot, type SiteProp } from '@ah/kit';
+import { GRAND_END } from './ground';
+import { flights } from './shore';
+import { Layers } from './small';
 import { BLOCK, CANAL, DEPTH, GRAND, MOAT, RING, RIVER_HALF, WATER } from './plan';
 
 /*
@@ -56,8 +59,8 @@ const [me0, me1] = MOAT.east;
 const [mn0, mn1] = MOAT.north;
 const [gw0, gw1] = GRAND.west;
 const [gs0, gs1] = GRAND.south;
-const FAR_NORTH = -760;
-const FAR_EAST = 700;
+const FAR_NORTH = GRAND_END.north - 30;
+const FAR_EAST = GRAND_END.east + 30;
 
 export const CHANNELS: Channel[] = [
   // ---- the moat, dug with the first wall in 514 BC; its south side is the Grand Canal from 610
@@ -70,6 +73,9 @@ export const CHANNELS: Channel[] = [
   { id: 'grand-canal-link', since: 610, dig: R(gw1, mw0, mn0, mn1) },
   { id: 'grand-canal-south-west', since: 610, dig: R(gw1, mw0, gs0, gs1) },
   { id: 'grand-canal-south-east', since: 610, dig: R(me1, FAR_EAST, gs0, gs1) },
+  // ---- the new channel that takes the barges south of the town (works.ts has its gate)
+  // (the rest of its water, along the slanting edge of the river's own, is drawn in works.ts)
+  { id: 'grand-canal-1986', since: 1986, dig: R(gw0, gw1, gs1, 387), water: [R(gw0, gw1, gs1, 366)] },
   // ---- just inside the wall, east and west, from the river's banks to the canals along N and S
   { id: 'canal-ring-west', since: -514, stone: 1050, dig: R(RING.west[0], RING.west[1], RING.z0, RING.z1), water: lessRiver(R(RING.west[0], RING.west[1], CANAL.N5[1], CANAL.S5[0])) },
   { id: 'canal-ring-east', since: -514, stone: 1050, dig: R(RING.east[0], RING.east[1], RING.z0, RING.z1), water: lessRiver(R(RING.east[0], RING.east[1], CANAL.N5[1], CANAL.S5[0])) },
@@ -96,7 +102,7 @@ function sheets(c: Channel): Rect[] {
 // ------------------------------------------------------------------ banks
 
 /** A straight run of bank: the edge line, which side the water is on, and the span along it. */
-interface Bank {
+export interface Bank {
   axis: 'x' | 'z'; // the edge is a line of constant x or of constant z
   at: number;
   water: 1 | -1; // the water lies toward +axis (1) or -axis (-1) of the line
@@ -129,7 +135,7 @@ export function plotRect(p: Plot, size: [number, number]): Rect {
  * The stone faced banks of the given channels: every edge of every dig, less what runs along another
  * channel or the river, and less the back edges of plots that dig their own canal strip there.
  */
-function banks(channels: Channel[], strips: Rect[]): Bank[] {
+export function banks(channels: Channel[], strips: Rect[]): Bank[] {
   const out: Bank[] = [];
   const all = CHANNELS.map((c) => c.dig);
   const river = R(-5000, 5000, -RIVER_HALF - 2.5, RIVER_HALF + 2.5);
@@ -163,7 +169,7 @@ function banks(channels: Channel[], strips: Rect[]): Bank[] {
  * vertical face, so the face covers the foot of the dug slope), and a paved coping covers the strip
  * of slope behind it.
  */
-function drawBank(b: Builder, k: Bank, stone: number): void {
+export function drawBank(b: Builder, k: Bank, stone: number): void {
   const L = k.b - k.a;
   const mid = (k.a + k.b) / 2;
   const face = k.at + k.water * 0.3;
@@ -247,9 +253,10 @@ export function waterProps(plots: Plot[], sizes: Record<string, [number, number]
         // edges run north, east, south, west; a branch's head is a closed end, sloped like a bank
         const closed = c.head === 'east' ? 1 : c.head === 'west' ? 3 : -1;
         b.dig([[d.x0, d.z0], [d.x1, d.z0], [d.x1, d.z1], [d.x0, d.z1]], DEPTH, { color: BED, open: [0, 1, 2, 3].filter((e) => e !== closed) });
-        for (const w of sheets(c)) {
-          b.box(w.x1 - w.x0, 0.04, w.z1 - w.z0, P.water, { at: [(w.x0 + w.x1) / 2, WATER - 0.04, (w.z0 + w.z1) / 2], mat: 'glass', jitter: false });
-        }
+        // (one face each: a thin box throws its own shadow on itself when seen from far off)
+        const L = new Layers();
+        for (const w of sheets(c)) L.of(P.water).quad([w.x0, WATER, w.z1], [w.x1, WATER, w.z1], [w.x1, WATER, w.z0], [w.x0, WATER, w.z0]);
+        L.add(b, { mat: 'glass' });
       },
     });
     if (c.head) props.push(...landings(c));
@@ -267,6 +274,8 @@ export function waterProps(plots: Plot[], sizes: Record<string, [number, number]
         for (const k of runs) drawBank(b, k, stone);
       },
     });
+    // the moat is a defence and has no landings
+    if (year < 1300) props.push(...flights(`water-steps-${year}`, year, runs));
   }
   return props;
 }

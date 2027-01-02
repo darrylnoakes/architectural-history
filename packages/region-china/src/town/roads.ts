@@ -1,4 +1,5 @@
 import type { Road } from '@ah/kit';
+import { LAKE_ROAD } from './highway';
 import { CANAL, GATE, GRAND, MOAT, OUT, RING, STREET, WALL } from './plan';
 
 /*
@@ -49,6 +50,12 @@ const EAST_BRIDGE_ROAD = 1966;
 /** The lake and the new district, which take the country east of the moat. */
 const DISTRICT = 2007;
 const DEMOLISHED = 1958;
+/** From these years the roads outside are laid by highway.ts: the national highway, and the lake road with the expressway. */
+const NATIONAL = 1986;
+const EXPRESSWAY = 1996;
+/** The level crossing is closed; the avenue takes the traffic over the railway. */
+const FLYOVER = 1997;
+const RING_ROAD = 2004;
 
 export const roads: Road[] = [
   // ---------------------------------------------------------------- inside the walls
@@ -114,8 +121,8 @@ export const roads: Road[] = [
   // the west gate's road ran on into the country until the Grand Canal was dug across it; from then
   // it stops at the wharves on the canal's bank, until the bridge of 1100 and the road to the lake
   r('gate-road-west', 'main', [[MOAT.west[0], STREET.N2], [GRAND.west[1], STREET.N2]], WALLED),
-  r('gate-road-west-country', 'main', [[GRAND.west[1], STREET.N2], [-640, STREET.N2]], WALLED, WARDS),
-  r('road-lake', 'main', [[GRAND.west[0], STREET.N2], [-640, STREET.N2]], 1100),
+  r('gate-road-west-country', 'main', [[GRAND.west[1], STREET.N2], [-766, -99.4]], WALLED, WARDS),
+  r('road-lake', 'main', [[GRAND.west[0], STREET.N2], ...LAKE_ROAD.slice(1)], 1100, EXPRESSWAY),
   // (the suburb's street stops short of the main canal's bank until its bridge is built)
   r('suburb-north', 'main', [[OUT.suburbX, -30], [OUT.suburbX, MOAT.north[1]]], 610),
   r('suburb-north-bridgehead', 'main', [[OUT.suburbX, -BRIDGE_END], [OUT.suburbX, -30]], SUBURB_BRIDGE),
@@ -127,18 +134,26 @@ export const roads: Road[] = [
   r('road-north-old', 'main', [[x2, OUT.stationRoad], [x2, -660]], WALLED, 1906),
   r('cut-gate-road', 'main', [[x3, MOAT.north[0]], [x3, OUT.stationRoad]], 1931),
   r('station-road', 'main', [[GRAND.west[1], OUT.stationRoad], [OUT.eastRoad, OUT.stationRoad]], RAILWAY_WORKS),
-  r('north-road', 'main', [[OUT.northRoad, OUT.stationRoad], [OUT.northRoad, -470]], 1953),
+  // the motor road of 1935, west over the Grand Canal and east, until it is made the national highway
+  r('motor-road-west', 'main', [[GRAND.west[0], OUT.stationRoad], [-430, OUT.stationRoad], [-600, -330], [-900, -345], [-1400, -339]], 1935, NATIONAL),
+  r('motor-road-east', 'main', [[OUT.eastRoad, OUT.stationRoad], [420, -334], [700, -330], [1400, -323]], 1935, NATIONAL),
+  r('north-road', 'main', [[OUT.northRoad, OUT.stationRoad], [OUT.northRoad, -470]], 1953, FLYOVER),
+  // (north of the line it goes on as the street of the workers' villages)
+  r('north-road-villages', 'main', [[OUT.northRoad, -377], [OUT.northRoad, -470]], FLYOVER),
+  r('village-road', 'main', [[200, -470], [200, -640]], FLYOVER, RING_ROAD),
+  // (the ramps of the ring road cut it in two; the villages keep the north road)
+  r('village-road-north', 'main', [[200, -580], [200, -640]], RING_ROAD),
   // (to the edge of the high-speed station's apron, which reaches 25.6 m south of the plot's centre)
   r('north-road-hsr', 'main', [[OUT.northRoad, -470], [OUT.northRoad, -564.4]], 2011),
   r('lane-l1', 'lane', [[-250, -400], [250, -400]], 1953),
   r('lane-l2', 'lane', [[-250, -470], [250, -470]], 1953),
   r('hsr-west', 'main', [[-45, -570], [-200, -570], [-200, -470]], 2011),
-  r('hsr-east', 'main', [[45, -570], [200, -570], [200, -470]], 2011),
+  r('hsr-east', 'main', [[45, -570], [150, -570], [200, -580]], 2011),
 
   // ---------------------------------------------------------------- east of the moat
   // the east gate's road ran on into the country until the lake was dug across it
   r('gate-road-east', 'main', [[MOAT.east[1], STREET.S2], [460, STREET.S2]], WALLED),
-  r('gate-road-east-country', 'main', [[460, STREET.S2], [660, STREET.S2]], WALLED, DISTRICT),
+  r('gate-road-east-country', 'main', [[460, STREET.S2], [1300, STREET.S2 + 20]], WALLED, DISTRICT),
   r('rebuilt-gate-road', 'main', [[MOAT.east[1], STREET.N2], [OUT.eastRoad, STREET.N2]], 2012),
   // the farms east of the moat face a path along its bank. At first it runs from the east gate's
   // road south past the one farm there. With the Han farms it runs north to the main canal, where a
@@ -153,8 +168,8 @@ export const roads: Road[] = [
   r('east-road-south', 'main', [[OUT.eastRoad, BRIDGE_END], [OUT.eastRoad, GRAND.south[0]]], EAST_BRIDGE_ROAD),
   r('east-road-farms', 'main', [[OUT.eastRoad, GRAND.south[1]], [OUT.eastRoad, OUT.farmRoad]], EAST_BRIDGE_ROAD),
   r('mission-lane', 'lane', [[OUT.eastRoad, -75], [335, -75]], 1903),
-  r('civic-avenue', 'main', [[335, -75], [640, -75]], 2008),
-  r('park-road', 'main', [[OUT.eastRoad, -245], [660, -245]], 1994),
+  r('civic-avenue', 'main', [[335, -75], [690, -75], [690, -245]], 2008),
+  r('park-road', 'main', [[OUT.eastRoad, -245], [690, -245], [690, -327]], 1994),
   r('coach-lane', 'lane', [[OUT.eastRoad, -211], [272, -211]], 1994),
   r('service-lane', 'lane', [[OUT.eastRoad, -150], [520, -150]], 2008),
   r('civic-east', 'main', [[520, -75], [520, -245]], 2008),
@@ -165,6 +180,10 @@ export const roads: Road[] = [
 
   // ---------------------------------------------------------------- south of the Grand Canal
   // (the south gate stands on the bank of the Grand Canal: its bridge begins at the gate's own front)
-  r('road-south', 'main', [[x3, GRAND.south[1]], [x3, 480]], WALLED),
-  r('farm-road', 'lane', [[-340, OUT.farmRoad], [660, OUT.farmRoad]], WALLED),
+  r('road-south', 'main', [[x3, GRAND.south[1]], [x3, 372]], WALLED),
+  // (over the river by the bridge of 700; before that there is a ferry)
+  r('road-south-country', 'main', [[x3, 372], [x3, 480], [70, 640], [40, 1000], [60, 1400]], 700),
+  // (beyond the bridge over the channel of 1986 it goes on as a track to the fields by the river)
+  r('farm-road-fields', 'path', [[-345, OUT.farmRoad], [-392, OUT.farmRoad + 2], [-440, OUT.farmRoad + 22], [-470, OUT.farmRoad + 52]], WALLED),
+  r('farm-road', 'lane', [[-345, OUT.farmRoad], [660, OUT.farmRoad], [1000, 320], [1400, 318]], WALLED),
 ];

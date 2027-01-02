@@ -79,7 +79,8 @@ export function flatLattice(
   wood: number,
   o: { cells?: [number, number]; lower?: number; backing?: number } = {},
 ): void {
-  const [cx, cy] = o.cells ?? [2, 5];
+  // (a lean house keeps the pattern but in larger panes)
+  const [cx, cy] = (o.cells ?? [2, 5]).map((n, i) => (b.lean && n > 2 ? Math.ceil(n * (i ? 0.55 : 0.7)) : n));
   const lower = o.lower ?? 0;
   const fr = 0.06;
   const bar = 0.03;
@@ -142,7 +143,7 @@ export function hebu(b: Builder, x: number, zEdge: number, o: { boat?: boolean; 
 
 /** A round clay pot or jar standing on `at`. */
 export function jar(b: Builder, at: Vec3, r = 0.3, color: number = P.terracotta): void {
-  b.lathe([[r * 0.6, 0], [r, r * 0.6], [r * 0.95, r * 1.3], [r * 0.55, r * 1.6], [r * 0.6, r * 1.75], [0, r * 1.75]], color, { at, segs: 7 });
+  b.lathe([[r * 0.6, 0], [r, r * 0.6], [r * 0.95, r * 1.3], [r * 0.55, r * 1.6], [r * 0.6, r * 1.75], [0, r * 1.75]], color, { at, segs: b.lean ? 5 : 7 });
 }
 
 /** A black pig, nose toward local +X. */

@@ -29,7 +29,7 @@ export const CANAL = {
   water: -1.2,
 };
 
-/** The railway behind the stand-alone stations of 1906 and 1976 (plot 46 × 26, z ±13). */
+/** The railway behind the stand-alone stations of 1906 and 1982 (plot 46 × 26, z ±13). */
 export const RAIL = {
   hx: 23,
   tracks: [-9.0, -11.25],

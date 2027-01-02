@@ -16,9 +16,9 @@ const lineage: Lineage = {
   role: 'The paddy fields and mulberry dykes that fed and clothed the town: a farm on piles, a Han farmstead, a polder with a chain pump, a silkworm farm, resettlement after the war, the commune, the farmer’s new house and his villa.',
   plotSize: [34, 30],
   stages: [
-    { from: -600, end: renewedBy(-100), def: pileFarm },
-    { from: 100, end: renewedBy(850), def: hanFarmstead },
-    { from: 880, end: renewedBy(1550), def: polderFarm },
+    { from: -600, end: renewedBy(-100, 90), def: pileFarm },
+    { from: 100, end: renewedBy(850, 80), def: hanFarmstead },
+    { from: 880, end: renewedBy(1550, 50), def: polderFarm },
     { from: 1550, end: taipingWar, def: mulberryFarm },
     { from: 1866, def: resettledFarm },
     { from: 1958, def: commune },

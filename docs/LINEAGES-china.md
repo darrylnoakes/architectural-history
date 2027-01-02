@@ -169,7 +169,8 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 - `builtUntil`: the last year the type was still being newly built, if well before the next stage.
 - `end`: what became of the type if it did not simply last until replaced. Use `renewedBy(year)` from
   `packages/region-china/src/ends.ts` for flimsy or timber types that were always rebuilt in the newer
-  manner (houses on piles, Han and Tang timber buildings, straw huts), the named ends where the brief
+  manner (houses on piles, Han and Tang timber buildings, straw huts), `renewedBy(year, years)` where many
+  plots share the type, so that they are rebuilt one after another over those years, the named ends where the brief
   gives them, or a custom `{ year, fate: 'ruin' | 'cleared', note }` for a datable event of your own.
   Durable types that could still stand today get no `end`.
 - The named ends in `ends.ts`: `huichang` (845, ruin: the suppression of Buddhism), `jinSack` (1130,
@@ -193,7 +194,13 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 stands where, and `town-walls.ts` draws the wall circuit. Shared numbers live in
 `src/town/plan.ts`; the water, the streets, the bridges, the fields, the scenery and the fine ground
 have their own files beside it (`water.ts`, `roads.ts`, `bridges.ts`, `fields.ts`, `scenery.ts`,
-`ground.ts`). World axes:
+`ground.ts`). Outside the walls: `river.ts`, `works.ts` (sluices, the channel of 1986), `highway.ts`
+(the roads of the motor age), `railway.ts`, `country.ts` (suburbs, villages, ponds, woods, rows of
+trees, yards) with its cheap models in `small.ts` and its houses in `houses.ts` (five fronts of each
+kind, with backs and sides), `villages.ts` (where the villages are and their trodden ground),
+`shore.ts` (steps, landings, reeds and earth banks), `lamps.ts`, and `taken.ts`, which knows what
+ground is taken in which years. `paving.ts` lays the flags between street and house walls from 1050,
+and until 1912 a middle course of slabs in the chief streets. World axes:
 +x east, +z south. The ground is flat at y = 0 and all water stands at y = -1.2 (`WATER_Y` in
 `apps/town/src/world/land.ts`, which the buildings' own canals use too); every channel is dug
 2.4 m.
@@ -207,7 +214,7 @@ outside the wall. Along the south the moat is the Grand Canal, which comes down 
 to 267.5). Inside, a ring canal (9 m) runs inside each side wall and inside the north and south
 walls (the one inside the south wall is 8 m, z 201.5 to 209.5, so that the back of the south gate
 stands on its bank, as the north gate's does on its canal, and not in the water). The main canal
-runs east to west at z 0 and is the site's `river` (half-width 8, stone
+runs west to east at z 0 and is the first `stream` of the site's river (half-width 8, stone
 quays from 1050); the six bridge plots stand on it at the street crossings and outside the walls.
 Lesser canals run behind the rows of houses. Three run the whole width of the town: the two inside
 the north and south walls (z -225 and 205.5) and the one behind the market (z 55). The others are
@@ -251,10 +258,10 @@ against the old garden's back wall, as the Suzhou Museum lies beside the Humble 
 Garden; the weaving bureau and the dye works north-east (64.5 and 157, -127.5). Outside the
 west gate the suburb street (x -270) and the wharves and the customs house on the Grand Canal
 (x -286). North of the moat: the station road (z -334, laid in 1904 for the railway works and the
-first filature), the railway (z -360, 1906), the
+first filature), the railway (z -360; one track in 1906), the
 station (-55, -350.5), the filatures and the straw huts (z about -300). Further north from the
 1950s: the north road (x 0, 1953, over the tracks by a level crossing with its booms and keeper's
-hut), the state silk factory, the workers' villages and their club along lanes at z -400 and
+hut, closed in 1997: then a footbridge, and the flyover of the avenue at x 320 for the traffic), the state silk factory, the workers' villages and their club along lanes at z -400 and
 -470; the high-speed station (0, -590) on its viaduct from 2011, the north road carried on to its
 front. East of the moat: farms along a path on the moat's bank (x 255). In the first city it runs
 from the east gate's road south past the one farm there; from AD 100, with the Han farms, north to
@@ -288,13 +295,55 @@ after 1958 on the little never built on. A field goes in the year the first plot
 built: the file works that out from `plots.ts` and the lineages, so a new or moved plot clears its
 own ground. Fields stop 2 m short of every street and canal line.
 
-**Woods and street furniture.** The engine scatters wild trees over the open ground, clear of
-streets, squares, the river and a circle round each plot, and of the `clearings` in `site.ts`. It
-knows nothing of props or of a building larger than its lineage's plot, so `site.ts` clears the
-dug water and the wall (as before) and also every field (`fieldClearings`), the railway and the
-viaduct, the mulberry rows, and the true ground of the buildings that overrun their plots (the
-`OVERSIZE` table: towers, factories, the stations, the mall, the new temple and so on; add a line
-for any new one). Any new clearing shifts every later tree, so run the audit after adding one.
+**The country.** The river comes from the lake side in the west, round the south of the town (z about
+400) and away to the east, with almost no fall: mud and reeds, no gravel. The city canal is taken off
+it at a sluice at x -714 (timber from 1100, concrete from 1965) and comes back to it in the east. Until
+the polders are laid out (to about 600) the plain is marsh and copses; then large diked fields (Tang),
+small paddies with narrow balks (Song to 1949), strips squared up by the communes. Colours are those
+of summer rice, with flooded and ripe fields between them; nothing is farmed in the suburb, between
+the ramps, in the district or in a wood (`fertile`). From about 1560 fish ponds lie west of the Grand
+Canal between raised dykes planted with mulberry, which go in the 1950s and 1960s; some ponds stay.
+Fifteen villages look south in two rows, with a camphor at each end and bamboo behind: thatch, then
+white walls and tile, plain two-storey boxes from the 1980s, villas from about 2003. The suburb strip
+between moat and Grand Canal has huts from 640, shop rows from 1030, is burnt in 1860 and rebuilt
+from 1867 (kept north of the canal, flats south of it from 1989). Tea grows on the hills in the
+south-west from the Tang; rows of slim redwoods (*Metasequoia*) line canals and country roads from
+about 1970. Every lot is asked for from `taken.ts` and given for as long as nothing else takes its
+ground, and groups of houses are rebuilt in parts some years apart, so no year changes much at once.
+
+**Roads of the motor age (`highway.ts`).** Traffic keeps right, one plan for each age. 1935 the motor
+road on the line of the station road; 1986 the numbered national highway on the same line, its yellow
+middle line; 1996 the expressway west of the town, four lanes, its one junction a trumpet so that one
+toll plaza takes everyone; 1997 the avenue at x 320 with a flyover over highway and railway; 2004 the
+elevated ring, six lanes, with a diamond at the avenue; 2006 the expressway made eight lanes wide. The
+line follows the Shanghai to Nanjing expressway (1996, widened 2006). The years of the ring (Suzhou's
+own is of 2014), of the avenue and of the motor road of 1935 are a typical choice without a source.
+
+Lamps of the highways have years of their own (`lamps-highway-*`: sodium, LED from 2018) and stand on
+the ring, the avenue, the ramps, the toll plaza and the junction, not on the open expressway. Edge
+lines are solid, as on Chinese roads. Noise walls stand where the expressway passes the two villages
+and where the ring passes the workers' flats: typical for the date, no source for this very road.
+
+**Yards and edges.** `yards()` in `country.ts` fills what lies between the houses with what the age had
+there: vegetable beds, pens, ricks, nets, cloth on lines, then bicycle sheds, garages, courts with
+parking, hoardings. Each place has its list of ages; a yard takes only ground that is still free. Canals
+are walled with steps and boats inside the town and have earth banks with reeds and willows outside
+it; the canal of the new district has stone quays from 2007.
+
+**Railways (`railway.ts`).** One track in 1906 with a passing loop at the station; the second in 1959
+to the west and in 1976 to the east; overhead wires from 1 July 2006. The high-speed line (2011) is on
+a viaduct: 4.6 m up at the station (the station's model), climbing 2 in 100 to 11 m to clear the
+expressway and the avenue.
+
+**The Grand Canal** passed through the south moat until 1986, when a new channel took the barges south
+of the town: here a cut from the south-west corner to the river, with a gate at its head. From then
+the moat has only tour boats.
+
+**Woods and street furniture.** The engine plants no trees here (`trees: []`): every tree is a cheap
+model of the site's own, placed by `country.ts` and `scenery.ts` on ground that `taken.ts` says is
+free in all its years. The ground is darker only under trees that stand in that age (`woodFloor`). Buildings that overrun their plots are in its `OVERSIZE` table: add a line for
+any new one. Street lamps are electric from the start (`lamps.ts`): bulbs on timber poles from 1912,
+mercury on concrete poles from about 1958, sodium on steel masts from about 1985, LED from about 2012.
 Lamps, poles, parked cars, bicycles and boards (`scenery.ts`) follow three rules the audit cannot
 check, because it does not see a thin post and expects furniture on streets: nothing stands along
 a street before that street is laid or after it has gone (so each street's lamps and trees are a
@@ -338,19 +387,19 @@ the canal passes between the bridge plots), with corner towers and end towers. E
 own phase: earth (-514), Han (-200), brick (922), none 1276 to 1351, Yuan and Ming (1351), Qing
 (1662), Qing with the 1931 gap, the stretch kept from 1958, the stretch rebuilt in 2012.
 
-**Water and ground, for whoever edits it.** There is exactly one `river` (the main canal). All
-other water is dug by props (`water.ts`): each channel is a rectangle 2.4 m deep, open at every edge
+**Water and ground, for whoever edits it.** The river, the main canal, a brook and a cut-off bend are
+the site's `river` (`river.ts`). All other water is dug by props (`water.ts`): each channel is a rectangle 2.4 m deep, open at every edge
 where it meets other water and closed at the head of a dead-end branch, with a
 water sheet at y -1.2 (kept clear of the river's own ribbon, which spans z -11.5 to 11.5) and, from
 its stone year, a bank wall and coping along every edge that is not a plot's own canal side. The
-ground is fine only where it has to be (`ground.ts`). The main sheet's fine band covers the main
-canal; everything dug is in detail patches, and a patch's rim is never dug. So the moat, the ring
+ground is fine only where it has to be (`ground.ts`). Everything dug is in detail patches, and a patch's rim is never dug. So the moat, the ring
 canals, the city's canals and the Grand Canal beside the city, being one body of water, lie in a
 single patch (x -330.7 to 252.5, z -308.1 to 277.7), which is drawn in cells of 2.5 m where other
 patches use 1.5 (its water is all square to the axes and edged with quays, and at 1.5 m it alone
 was 300,000 triangles). The Grand Canal leaves that patch in two
-places, and a stone sluice stands over each seam, 610 onwards. Patch edges sit on the main sheet's
-grid lines: if you move the site's `centre` or `detail`, work the edges out again.
+places, and a stone sluice stands over each seam, 610 onwards; the channel of 1986 in a third, under
+its gate. Patch edges must sit on the main sheet's grid lines: `grid.ts` works them out. The city's
+patch is drawn with `weld`, which draws undug blocks of it as single level pieces.
 
 ---
 
@@ -633,7 +682,7 @@ station far to the north).
 | 1429 | `customs-barrier` | A Ming customs station on the canal (chaoguan), where every boat stopped to pay toll: an office hall on the bank, a gate tower, a chain or boom across the water, a tollkeepers' boat. Cameo: Hushu Pass, north-west of Suzhou (established 1429 *(verify)*). Durable |
 | 1896 | `launch-wharf` | The treaty-port wharf (Suzhou was opened to foreign trade under the Treaty of Shimonoseki, 1895, and its customs began work in 1896): a customs house of grey brick with Western windows and a flagpole, a timber pontoon for the steam launches that towed strings of passenger boats to Shanghai, a godown. Durable |
 | 1906 | `railway-station` | **(stands alone, 46 × 26)** The station of the Shanghai to Nanjing railway (Shanghai to Suzhou opened in 1906, the whole line in 1908; built with British loans): a long single-storey building of brick with a veranda along the platform, arched windows, a clock, the bilingual name-board, low platforms and a British-built tank locomotive. A plot may be struck in 1937 (`bombing1937`) |
-| 1976 | `rebuilt-station` | **(stands alone, 46 × 26)** The station rebuilt in the Mao years: a symmetrical two-storey block of rendered brick with a central clock tower, a large slogan in red along the roof, a red star, a wide forecourt with bicycles and a bus. Generic *(verify a plausible local date)* |
+| 1982 | `rebuilt-station` | **(stands alone, 46 × 26)** The station begun in 1976 and opened on 1 June 1982 (as Suzhou's was): a symmetrical two-storey block of rendered brick with a central clock tower, a large slogan in red along the roof, a red star, a wide forecourt with bicycles and a bus. Generic |
 | 1994 | `coach-station` | **(stands alone, 46 × 30)** A long-distance coach station: white tile and blue glass, a canopy over the bays, coaches, a ticket hall, a clock and a neon sign |
 | 2011 | `high-speed-station` | **(stands alone, 90 × 50)** A high-speed station far from the old town: a vast hall under one long-span roof on tree-like steel columns, glass walls, the elevated platforms behind, a white train, a plaza and a ramp for taxis. Cameo: Suzhou North, on the Beijing to Shanghai line (2011), reduced; the Shanghai to Nanjing intercity line opened in 2010. Keep it cheap: big simple surfaces |
 

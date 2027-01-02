@@ -1,5 +1,4 @@
 import { P, mix, tint, type Builder, type SiteProp } from '@ah/kit';
-import { track } from '../lineages/station/shared';
 import { SLUICES } from './ground';
 import { CANAL, DEPTH, GRAND, MOAT, OUT, RING, STREET } from './plan';
 
@@ -117,6 +116,14 @@ const crossings: Crossing[] = [
   // outside
   { id: 'suburb-north', along: 'z', at: OUT.suburbX, a: MOAT.north[0], b: MOAT.north[1], width: W_MAIN, ages: [{ since: 1906, style: 'concrete' }] },
   { id: 'grand-canal-west', along: 'x', at: STREET.N2, a: GRAND.west[0], b: GRAND.west[1], width: W_LANE + 1, ages: MOTOR(1100) },
+  { id: 'grand-canal-station', along: 'x', at: OUT.stationRoad, a: GRAND.west[0], b: GRAND.west[1], width: 11, ages: [{ since: 1935, style: 'concrete' }] },
+  { id: 'cut-farm-road', along: 'x', at: OUT.farmRoad, a: GRAND.west[0], b: GRAND.west[1], width: 7, ages: [{ since: 1986, style: 'concrete' }] },
+  // the city canal far east, on its way back to the river
+  { id: 'canal-farm-road', along: 'x', at: 314.2, a: 888, b: 916, width: W_LANE + 3, ages: [{ since: -514, style: 'timber' }, { since: 1180, style: 'stone' }, { since: 1966, style: 'concrete' }] },
+  { id: 'canal-east-road', along: 'x', at: 96.2, a: 788, b: 824, width: W_MAIN + 1, ages: [{ since: -514, style: 'timber' }, { since: 1180, style: 'stone' }, { since: 1966, style: 'concrete' }], until: 2007 },
+  // the river, on the road south and on the road to the lake (which highway.ts builds from 1996)
+  { id: 'river-south', along: 'z', at: x3, a: 387, b: 418, width: W_MAIN, ages: [{ since: 700, style: 'timber' }, { since: 1180, style: 'stone' }, { since: 1966, style: 'concrete' }] },
+  { id: 'river-lake-road', along: 'x', at: -97, a: -812, b: -770, width: W_MAIN + 1.5, ages: [{ since: 1100, style: 'timber' }, { since: 1550, style: 'stone' }, { since: 1935, style: 'concrete' }], until: 1996 },
 ];
 
 /*
@@ -163,20 +170,4 @@ const sluices: SiteProp[] = [
   },
 ];
 
-/** The railway's bridge over the Grand Canal: steel girders on stone piers, 1906. */
-const railBridge: SiteProp = {
-  id: 'rail-bridge-grand-canal',
-  since: 1906,
-  build(b) {
-    const [x0, x1r] = GRAND.west;
-    const zc = (OUT.railZ[0] + OUT.railZ[1]) / 2;
-    const L = x1r - x0 + 4;
-    const xc = (x0 + x1r) / 2;
-    for (const x of [x0 + 10, x1r - 10]) b.box(2.0, DEPTH + 0.3, 8, tint(GRANITE, -0.1), { at: [x, -DEPTH, zc], jitter: false });
-    b.box(L, 0.3, 7.5, P.iron, { at: [xc, -0.15, zc], jitter: false });
-    for (const s of [-1, 1]) b.box(L, 1.6, 0.3, P.iron, { at: [xc, 0.3, zc + s * 3.6], jitter: false });
-    for (const z of OUT.railZ) track(b, z, x0 - 2, x1r + 2);
-  },
-};
-
-export const bridgeProps: SiteProp[] = [...crossings.flatMap(crossingProps), ...sluices, railBridge];
+export const bridgeProps: SiteProp[] = [...crossings.flatMap(crossingProps), ...sluices];

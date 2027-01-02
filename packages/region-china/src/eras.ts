@@ -1,4 +1,10 @@
 import { P, type Era } from '@ah/kit';
+import { trodden } from './town/villages';
+
+/** How much of the ground between the houses of the walled city is trodden or paved, not grass. */
+const WORN = 0.72;
+/** The west suburb, a long street between two waters. */
+const SUBURB: [number, number, number, number][] = [[-270, -210, 62, 0.55], [-270, -110, 72, 0.6], [-270, 90, 72, 0.6], [-270, 195, 62, 0.55]];
 
 /**
  * The eras of a Jiangnan town. The boundaries are those of the lower Yangtze, not of the capital:
@@ -19,7 +25,7 @@ export const eras: Era[] = [
     traits: ['Houses raised on piles (ganlan)', 'Rammed-earth walls and platforms', 'Gates by land and by water', 'Rice paddies and boats', 'Thatch and timber'],
     materials: ['Timber posts and piles', 'Rammed earth', 'Thatch and reed', 'Bamboo'],
     color: 0x7a8f5c,
-    env: { streets: 'track', treeCover: 0.7, ground: P.earth, fields: P.meadow, extent: 90, fieldSize: [14, 20], farmed: 0.5 },
+    env: { streets: 'track', treeCover: 0.7, ground: P.earth, fields: P.meadow, extent: 130, fieldSize: [16, 24], farmed: 0.75, fieldStyle: { wander: 1, edge: 'ditch', edgeWidth: 1.4, furrows: 0.15, headland: 0 }, fieldTones: [0x86a552, 0x8ea49a, 0x7c9d4b, 0x93976a] },
   },
   {
     id: 'qin-han',
@@ -34,7 +40,7 @@ export const eras: Era[] = [
     traits: ['Straight tiled roofs with round end-tiles', 'Timber frames on earth platforms', 'Storeyed watchtowers', 'Walled markets with a drum tower', 'Tomb models of houses and farms'],
     materials: ['Rammed earth and mud plaster', 'Grey fired roof tile', 'Timber', 'Thatch for the poor'],
     color: 0x8f7a55,
-    env: { streets: 'mud', treeCover: 0.55, ground: P.earth, fields: P.crop, extent: 120, fieldSize: [16, 22] },
+    env: { streets: 'mud', treeCover: 0.55, ground: P.earth, fields: P.crop, extent: 330, built: [[-100, -130, 160, 0.5], [100, -130, 160, 0.5], [-100, 110, 160, 0.5], [100, 110, 160, 0.5], ...trodden(-221, 220)], fieldSize: [18, 28], farmed: 0.85, fieldStyle: { wander: 0.9, edge: 'ditch', edgeWidth: 1.3, furrows: 0.2, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x8ea49a, 0x90ae5c, 0xa39b66] },
   },
   {
     id: 'six-dynasties',
@@ -49,7 +55,7 @@ export const eras: Era[] = [
     traits: ['Houses given to the Buddha as temples', 'Square timber pagodas', 'The first gardens of scholars and aristocrats', 'Roof lines beginning to curve', 'Drainage of the lake plain'],
     materials: ['Timber frames', 'Grey tile', 'Earth and plaster', 'Lacquer and pigment for temples'],
     color: 0x9c6e4f,
-    env: { streets: 'mud', treeCover: 0.5, ground: P.earth, fields: P.crop, extent: 130, fieldSize: [16, 22] },
+    env: { streets: 'mud', treeCover: 0.5, ground: P.earth, fields: P.crop, extent: 450, built: [[-100, -130, 165, 0.55], [100, -130, 165, 0.55], [-100, 110, 165, 0.55], [100, 110, 165, 0.55], ...trodden(220, 589)], fieldSize: [18, 30], fieldStyle: { wander: 0.8, edge: 'ditch', edgeWidth: 1.5, furrows: 0.2, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a] },
   },
   {
     id: 'sui-tang',
@@ -64,7 +70,7 @@ export const eras: Era[] = [
     traits: ['The Grand Canal', 'Walled wards and official markets', 'Large simple brackets and deep eaves', 'Low roof pitch', 'Square brick pagodas', 'Timber bridges with red railings'],
     materials: ['Timber painted red-brown', 'White plaster walls', 'Grey tile', 'Brick for pagodas'],
     color: 0xb0543c,
-    env: { streets: 'mud', treeCover: 0.4, ground: P.gravel, fields: P.crop, extent: 160, fieldSize: [18, 24] },
+    env: { streets: 'mud', treeCover: 0.4, ground: P.gravel, fields: P.crop, extent: 620, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, ...trodden(589, 907)], fieldSize: [26, 44], fieldStyle: { wander: 0.5, edge: 'ditch', edgeWidth: 2, furrows: 0.2, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a] },
   },
   {
     id: 'song',
@@ -79,7 +85,7 @@ export const eras: Era[] = [
     traits: ['Streets of open shops instead of walled wards', 'Canals beside streets in a double grid', 'Upswept roof corners and slender brackets', 'Lattice doors and windows', 'Stone beam and arch bridges', 'Octagonal pagodas of brick with timber eaves'],
     materials: ['Timber', 'Grey brick and tile', 'Purplish Wukang stone', 'Lime plaster'],
     color: 0x5f8a7a,
-    env: { streets: 'paved', treeCover: 0.3, ground: P.cobble, fields: P.crop, extent: 190, fieldSize: [18, 26] },
+    env: { streets: 'paved', treeCover: 0.3, ground: P.cobble, fields: P.crop, extent: 900, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, ...trodden(907, 1276)], fieldSize: [16, 34], fieldStyle: { wander: 0.45, edge: 'balk', edgeWidth: 0.9, furrows: 0.25, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a, 0xb3a763] },
   },
   {
     id: 'yuan',
@@ -93,7 +99,7 @@ export const eras: Era[] = [
     traits: ['Town walls slighted, then rebuilt', 'Temple stages for drama', 'Painters and scholars withdraw into gardens', 'Trade by canal and sea'],
     materials: ['Timber', 'Brick', 'Grey tile', 'Wukang stone'],
     color: 0x6b6f8f,
-    env: { streets: 'paved', treeCover: 0.3, ground: P.cobble, fields: P.crop, extent: 180, fieldSize: [18, 26] },
+    env: { streets: 'paved', treeCover: 0.3, ground: P.cobble, fields: P.crop, extent: 900, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, ...trodden(1276, 1368)], fieldSize: [16, 34], fieldStyle: { wander: 0.5, edge: 'balk', edgeWidth: 0.9, furrows: 0.25, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a, 0x9a9566] },
   },
   {
     id: 'ming',
@@ -108,7 +114,7 @@ export const eras: Era[] = [
     traits: ['Whitewashed brick walls and dark grey tiles', 'Gable walls rising above the roof', 'Houses round small skywells', 'Scholars’ gardens', 'Sumptuary limits on bays, roofs and colour', 'Brackets reduced to a decorative band'],
     materials: ['Grey brick, lime-washed', 'Small dark grey tiles', 'Timber, oiled or lacquered dark', 'Lake Tai rock', 'Grey limestone'],
     color: 0x3f4a5c,
-    env: { streets: 'paved', treeCover: 0.25, ground: P.cobble, fields: P.crop, extent: 200, fieldSize: [18, 26] },
+    env: { streets: 'paved', treeCover: 0.25, ground: P.cobble, fields: P.crop, extent: 900, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, ...trodden(1368, 1645)], fieldSize: [14, 32], fieldStyle: { wander: 0.45, edge: 'balk', edgeWidth: 0.8, furrows: 0.25, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a, 0x9db067] },
   },
   {
     id: 'qing',
@@ -123,7 +129,7 @@ export const eras: Era[] = [
     traits: ['Carved brick gate-towers inside the courts', 'Guild halls with stages', 'Pawnshops like keeps', 'High granite arch bridges', 'Teahouses and storytelling'],
     materials: ['Grey brick and whitewash', 'Granite from the hills west of the city', 'Dark timber', 'Grey tile', 'Ochre wash for temples'],
     color: 0x7a5c8f,
-    env: { streets: 'paved', treeCover: 0.22, ground: P.cobble, fields: P.crop, extent: 210, fieldSize: [18, 26] },
+    env: { streets: 'paved', treeCover: 0.22, ground: P.cobble, fields: P.crop, extent: 900, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, ...trodden(1645, 1850)], fieldSize: [13, 30], fieldStyle: { wander: 0.45, edge: 'balk', edgeWidth: 0.8, furrows: 0.25, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a, 0xa8ad62] },
   },
   {
     id: 'late-qing',
@@ -138,7 +144,7 @@ export const eras: Era[] = [
     traits: ['Ruins and rebuilding after 1863', 'Plainer houses and temples', 'Western brick and glass appear', 'Steam launches and customs houses', 'Mission schools', 'The railway'],
     materials: ['Grey brick and whitewash', 'Red brick from Shanghai', 'Window glass', 'Corrugated iron', 'Timber'],
     color: 0x8f4a3c,
-    env: { streets: 'paved', treeCover: 0.28, ground: P.cobble, fields: P.crop, extent: 190, fieldSize: [18, 26] },
+    env: { streets: 'paved', treeCover: 0.28, ground: P.cobble, fields: P.crop, extent: 900, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, [-60, -330, 90], ...trodden(1850, 1912)], fieldSize: [13, 30], fieldStyle: { wander: 0.5, edge: 'balk', edgeWidth: 0.9, furrows: 0.25, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x93976a, 0x8ea49a] },
   },
   {
     id: 'republic',
@@ -152,7 +158,7 @@ export const eras: Era[] = [
     traits: ['Shikumen lane houses', 'Concrete under a Chinese roof', 'Art Deco cinemas and shopfronts', 'Steam filatures and mills by the railway', 'Straw shanties of migrant workers'],
     materials: ['Red and grey brick', 'Reinforced concrete', 'Cement render', 'Steel windows', 'Glass'],
     color: 0x4a6f8f,
-    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.crop, extent: 240, fieldSize: [18, 26] },
+    env: { streets: 'macadam', treeCover: 0.22, ground: P.paving, fields: P.crop, extent: 900, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, [-160, -330, 110], [60, -330, 120], ...trodden(1912, 1949)], fieldSize: [14, 30], fieldStyle: { wander: 0.45, edge: 'balk', edgeWidth: 0.8, furrows: 0.25, headland: 0 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a, 0xb3a763] },
   },
   {
     id: 'mao',
@@ -167,7 +173,7 @@ export const eras: Era[] = [
     traits: ['Workers’ new villages of three-storey blocks', 'Factories with north-light sheds', 'Brick blocks with gallery access', 'Slogans on walls', 'Courtyard houses divided among families', 'The town wall demolished'],
     materials: ['Grey and red brick', 'Precast concrete', 'Cement render', 'Steel windows', 'Asbestos-cement sheet'],
     color: 0xa63a32,
-    env: { streets: 'macadam', treeCover: 0.18, ground: P.paving, fields: P.crop, extent: 310, fieldSize: [30, 40] },
+    env: { streets: 'macadam', treeCover: 0.18, ground: P.paving, fields: P.crop, extent: 950, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, [-170, -380, 150, 0.5], [0, -400, 150, 0.5], [170, -390, 150, 0.5], ...trodden(1949, 1978)], fieldSize: [20, 90], fieldStyle: { wander: 0.06, edge: 'ditch', edgeWidth: 1.1, furrows: 0.35, headland: 2 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x8ea49a] },
   },
   {
     id: 'reform',
@@ -181,7 +187,7 @@ export const eras: Era[] = [
     traits: ['White tile and blue glass', 'Township and village factories', 'Farmers’ new houses', 'Gardens and temples reopened', 'An industrial park on the paddies'],
     materials: ['White ceramic tile', 'Blue reflective glass', 'Concrete frame', 'Aluminium windows', 'Steel roof sheet'],
     color: 0x3c8fa6,
-    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 400, fieldSize: [40, 60] },
+    env: { streets: 'tarmac', treeCover: 0.2, ground: P.paving, fields: P.crop, extent: 950, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, [-170, -400, 180, 0.5], [0, -430, 180, 0.5], [170, -400, 180, 0.5], [330, -200, 130], [500, -270, 120], ...trodden(1978, 2000)], fieldSize: [18, 80], fieldStyle: { wander: 0.1, edge: 'ditch', edgeWidth: 1, furrows: 0.3, headland: 2 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0xb3a763, 0x8ea49a] },
   },
   {
     id: 'contemporary',
@@ -196,6 +202,6 @@ export const eras: Era[] = [
     traits: ['Residential towers in gated compounds', 'Malls and LED screens', 'A high-speed railway station', '“New Chinese style” white walls and grey lines', 'Restored historic streets'],
     materials: ['Reinforced concrete', 'Glass curtain walls', 'Grey stone cladding', 'Aluminium', 'Steel'],
     color: 0x4f9bb0,
-    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.crop, extent: 480, fieldSize: [50, 70] },
+    env: { streets: 'tarmac', treeCover: 0.26, ground: P.paving, fields: P.crop, extent: 950, built: [[-100, -130, 170, WORN], [100, -130, 170, WORN], [-100, 110, 170, WORN], [100, 110, 170, WORN], ...SUBURB, [-170, -420, 190, 0.5], [0, -470, 200, 0.5], [170, -430, 200, 0.5], [340, -200, 170, 0.35], [500, -250, 210, 0.35], [620, -180, 180, 0.35], [350, 90, 160, 0.35], [540, 110, 190, 0.35], ...trodden(2000, 2025)], fieldSize: [26, 96], fieldStyle: { wander: 0.05, edge: 'ditch', edgeWidth: 1.2, furrows: 0.35, headland: 3 }, fieldTones: [0x86a552, 0x7c9d4b, 0x90ae5c, 0x759648, 0x9db067, 0xb3a763] },
   },
 ];

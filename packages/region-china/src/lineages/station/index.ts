@@ -21,7 +21,7 @@ const lineage: Lineage = {
     // stands alone, 46 x 26, north of the moat (tracks along the back, see 04-railway-station.ts)
     { from: 1906, builtUntil: 1912, def: railwayStation },
     // stands alone on the same ground as the station of 1906
-    { from: 1976, builtUntil: 1985, def: rebuiltStation },
+    { from: 1982, builtUntil: 1985, def: rebuiltStation },
     // stands alone, 46 x 30, on the ring road
     { from: 1994, def: coachStation },
     // stands alone, 90 x 50, on new ground at the edge of town (viaduct along the back, ramps at both ends of the front)

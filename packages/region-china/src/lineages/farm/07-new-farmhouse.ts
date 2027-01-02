@@ -125,13 +125,14 @@ export const newFarmhouse: BuildingDef = {
     });
     // cast concrete balusters, vase-shaped: a belly and a neck each, as flat pieces
     const bal: [number, number, number, number][] = [];
-    const nb = Math.round(W / 0.26);
+    const nb = Math.round(W / (b.lean ? 0.4 : 0.26));
     for (let i = 0; i < nb; i++) {
       const x = -W / 2 + 0.2 + ((W - 0.4) * i) / (nb - 1);
-      bal.push([x, 0.12, 0.08, 0.15], [x, 0.27, 0.15, 0.35], [x, 0.62, 0.07, 0.12], [x, 0.74, 0.12, 0.21]);
+      if (b.lean) bal.push([x, 0.12, 0.13, 0.83]);
+      else bal.push([x, 0.12, 0.08, 0.15], [x, 0.27, 0.15, 0.35], [x, 0.62, 0.07, 0.12], [x, 0.74, 0.12, 0.21]);
     }
     flats(b, bal, rail, [X, F1, FZ + BAL - 0.1], '+z', 0.06);
-    flats(b, bal, rail, [X, F1, FZ + BAL - 0.06], '-z', 0.06);
+    if (!b.lean) flats(b, bal, rail, [X, F1, FZ + BAL - 0.06], '-z', 0.06);
     // the balcony's own little ceiling-and-drip moulding seen from the yard
     b.box(W + 0.24, 0.08, 0.1, rail, { at: [X, F1 - 0.26, FZ + BAL + 0.02] });
 
