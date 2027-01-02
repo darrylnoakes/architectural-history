@@ -156,7 +156,7 @@ export const ginMill: BuildingDef = {
     boxes(b, gate.map((x) => [x, 0, 24.5, 0.9, 3.0, 0.9]), brick); boxes(b, gate.map((x) => [x, 3.0, 24.5, 1.1, 0.25, 1.1]), trim);
     b.sym((s) => b.box(2.2, 2.1, 0.08, P.iron, { at: [4 + s * 2.6, 0.1, 23.3], rotY: s * 1.4 }));
     boxes(b, [[1.4, 3.25, 24.5, 0.3, 0.42, 0.3]], P.windowLit, { jitter: false }); b.light([2, 0, 24], 4.5, 0xffc070);
-    neem(b, 11, [27.8, 0, 5.4], { seed: 3 }); neem(b, 9.5, [15.2, 0, 22.2], { seed: 8 }); neem(b, 10, [-27.6, 0, 19.6], { seed: 12 });
+    neem(b, 11, [27.8, 0, 5.4], { detail: 0, seed: 3 }); neem(b, 9.5, [15.2, 0, 22.2], { detail: 0, seed: 8 }); neem(b, 10, [-27.6, 0, 19.6], { detail: 0, seed: 12 });
 
     b.collider(G.w, G.d, { at: [G.x, 0, G.z] }); b.collider(E.w, E.d, { at: [E.x, 0, E.z] }); b.collider(3.4, 3.4, { at: C }); b.collider(R.w, R.d, { at: [R.x, 0, R.z] });
     b.collider(18, 5.4, { at: [20.5, 0, -16.7] }); b.collider(M.w, M.d, { at: [M.x, 0, M.z] }); b.collider(2.6, 3, { at: [12.9, 0, 17.2] });

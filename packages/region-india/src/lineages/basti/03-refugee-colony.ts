@@ -192,7 +192,7 @@ export const refugeeColony: BuildingDef = {
 
     // ---- the lane's life
     handPump(b, [3.4, 0, 11.2], 0.5);
-    neem(b, 7.5, [8.4, 0, 12.6], { seed: b.seed });
+    neem(b, 7.5, [8.4, 0, 12.6], { detail: 0, seed: b.seed });
     if (!y98) charpoy(b, [11.4, 0, 12.6], 0.3);
     batch(b, (m) => {
       const k = Math.floor(trait(b, 'wash') * 8);

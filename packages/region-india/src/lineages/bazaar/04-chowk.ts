@@ -183,7 +183,7 @@ export const chowk: BuildingDef = {
     b.box(2.7, 0.2, 0.26, red, { at: [wx, 2.69, wz], ...Q });
     b.log(0.16, 0.3, P.oak, { at: [wx, 2.3, wz], axis: 'z', segs: 8, ...Q });
     b.beam([wx, 2.35, wz], [wx, 1.2, wz], 0.03, 0.03, P.wattle, Q);
-    if (hero || trait(b, 'tree') < 0.6) neem(b, 8.5, [s * -7.6, 0, 5.4], { seed: 5 });
+    if (hero || trait(b, 'tree') < 0.6) neem(b, 8.5, [s * -7.6, 0, 5.4], { detail: 0, seed: 5 });
     else cow(b, [s * -6.6, 0.04, 5.2], 0.5, { lying: true });
 
     // people and beasts by the street

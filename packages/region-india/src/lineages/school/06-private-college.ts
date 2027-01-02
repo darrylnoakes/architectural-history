@@ -242,6 +242,6 @@ function grounds(b: Builder, cream: number, band: number) {
   }
   datePalm(b, 7, [-7, 0, 13], { seed: 2 });
   datePalm(b, 7.4, [5, 0, 13], { seed: 5 });
-  neem(b, 6, [-36, 0, 20.5], { seed: 4 });
-  neem(b, 6.5, [12.6, 0, 17.6], { seed: 8 });
+  neem(b, 6, [-36, 0, 20.5], { detail: 0, seed: 4 });
+  neem(b, 6.5, [12.6, 0, 17.6], { detail: 0, seed: 8 });
 }

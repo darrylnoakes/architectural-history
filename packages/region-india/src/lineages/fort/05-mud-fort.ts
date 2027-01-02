@@ -135,7 +135,7 @@ function build(b: Builder) {
   mound(b, 1.7, 1.7, 2.3, P.thatch, [1.4, 0, -10], 3);
   mound(b, 1.4, 1.4, 1.9, P.thatch, [-14, 0, 1.4], 4);
   well(b, 1.2, [5.4, 0, -1.4], brick);
-  neem(b, 9.5, [-6.4, 0, 8], { seed: 12 });
+  neem(b, 9.5, [-6.4, 0, 8], { detail: 0, seed: 12 });
   torch(b, [gx - 4.6, 0, Z + 6], 1.9);
   torch(b, [0.6, 0, 2.2], 1.8, 4);
   b.sym((s) => b.cone(0.1, 0.24, P.windowLit, { at: [-6.4 + s * 1.67, 0.6, -2.9], segs: 5 }));

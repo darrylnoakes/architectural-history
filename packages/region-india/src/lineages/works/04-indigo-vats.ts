@@ -133,7 +133,7 @@ export const indigoVats: BuildingDef = {
     const crop = new Bag();
     for (const z of [8.6, 9.7, 10.8, 11.9]) for (let x = -15.9; x < -8.6; x += 1.05) crop.turn(x, z + 0.1 * Math.sin(x * 3), [[0.32, 0.05], [0.46, 0.45], [0, 0.95]], 5);
     crop.put(b, plant);
-    neem(b, 10, [-9.6, 0, -12.8], { seed: 9 });
+    neem(b, 10, [-9.6, 0, -12.8], { detail: 0, seed: 9 });
     b.tree(1.7, { at: [15.4, 0, 11.6], kind: 'bush' });
 
     b.collider(bx1 - bx0, d + 2 * t, { at: [mid, 0, SQ] }); b.collider(S.w, S.d, { at: [S.x, 0, S.z] }); b.collider(4.4, 4.4, { at: W });

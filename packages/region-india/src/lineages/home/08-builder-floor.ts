@@ -1,5 +1,5 @@
-import { P, car, mix, tint, type BuildingDef } from '@ah/kit';
-import { Q, SHADE, acUnit, bx, dish, doorSide, flats, floors, leaves, oneOf, scooter, tank, trait, washing, wire } from './shared';
+import { P, mix, tint, type BuildingDef } from '@ah/kit';
+import { Q, SHADE, acUnit, bx, dish, doorSide, flats, floors, leaves, parkedCar, oneOf, scooter, tank, trait, washing, wire } from './shared';
 
 /** 2010: a contractor's stack of flats on one house's plot. */
 export const builderFloor: BuildingDef = {
@@ -36,7 +36,7 @@ export const builderFloor: BuildingDef = {
     // ---- the ground: tiled parking, the drain along the lane, the ramp over it, the front wall
     floors(b, [[-4.5, 4.5, -9, 7.9]], 0.05, P.cementPatch);
     floors(b, [[-4.5, 4.5, 8.35, 8.75]], 0.03, 0x2f332c);
-    for (const z of [8.27, 8.8]) bx(b, -4.5, 4.5, 0, 0.12, z - 0.05, z + 0.05, P.rccGrey, Q);
+    floors(b, [[-4.5, 4.5, 8.22, 8.32], [-4.5, 4.5, 8.75, 8.85]], 0.12, P.rccGrey);
     const rx = -s * 1.0;
     b.extrude([[7.9, 0], [7.9, 0.26], [8.2, 0.26], [9, 0.02], [9, 0]], 5.2, P.concrete, { at: [rx, 0, 0], rotY: -Math.PI / 2, ...Q });
     bx(b, s > 0 ? 1.75 : -4.5, s > 0 ? 4.5 : -1.75, 0, 1.35, 7.75, 7.95, clad);
@@ -49,7 +49,7 @@ export const builderFloor: BuildingDef = {
     bx(b, -4.5, 4.5, 0, 1.8, -9, -8.85, brick, Q);
 
     // ---- the stilts: columns, a tiled lobby with the lift, tube lights
-    for (const x of [-4.2, 0, 4.2]) for (const z of [zf - 0.3, 1.2, -3, zb + 0.3]) if (!(x * s > 1 && z < 0)) b.box(0.35, G - 0.02, 0.6, P.rccGrey, { at: [x, 0.04, z], ...Q });
+    for (const x of [-4.2, 0, 4.2]) for (const z of b.variant ? [zf - 0.3, 0, zb + 0.3] : [zf - 0.3, 1.2, -3, zb + 0.3]) if (!(x * s > 1 && z < 1) && !(z === -3 && !x) && !(b.variant && !x && z < 1)) b.box(0.35, G - 0.02, 0.6, P.rccGrey, { at: [x, 0.04, z], ...Q });
     const l0 = s > 0 ? 0.9 : -4.45, l1 = s > 0 ? 4.45 : -0.9;
     bx(b, l0, l1, 0, G, zb + 0.05, -0.2, tint(wall, -0.03));
     leaves(b, 0.95, 2.1, P.steel, [s * 1.9, 0.05, -0.2], '+z');
@@ -58,10 +58,11 @@ export const builderFloor: BuildingDef = {
     b.box(1.2, 0.05, 0.07, P.windowLit, { at: [s * 2.4, G - 0.07, 3.2], ...Q });
     b.light([-s * 1.9, 0.05, 2.2], 3.8, 0xe8f2ff);
     b.light([s * 2.4, 0.05, 3.2], 3.4, 0xe8f2ff);
-    car(b, 'modern', oneOf(b, 'car', [P.cladWhite, P.steel, P.cladRed, 0x3a3f45]), [-s * 2.2, 0.05, 2.3], trait(b, 'nose') < 0.5 ? 0 : Math.PI);
+    const parked = b.variant === 0 || trait(b, 'parked') < 0.4;
+    if (parked) parkedCar(b, [-s * 2.2, 0.05, 2.3], trait(b, 'nose') < 0.5 ? 0 : Math.PI, oneOf(b, 'car', [P.cladWhite, P.steel, P.cladRed, 0x3a3f45]));
     const cols = [P.black, P.cladRed, P.doorBlue, P.steel];
     const k0 = Math.floor(trait(b, 'bikes') * 4);
-    const bikes = 1 + Math.floor(trait(b, 'nbikes') * 3);
+    const bikes = parked ? 0 : 1 + Math.floor(trait(b, 'nbikes') * 1.25);
     for (let i = 0; i < bikes; i++) scooter(b, [s * (1.0 + i * 0.95), 0.05, 1.6 + (i % 2) * 0.25], Math.PI + 0.15, cols[(k0 + i) % 4]);
 
     // ---- the flats: one block, bare brick at the sides with the frame showing
@@ -85,7 +86,7 @@ export const builderFloor: BuildingDef = {
     const pt = top + 1.5;
     bx(b, px - pw / 2, px + pw / 2, G - 0.1, pt, zf, zf + 0.5, clad);
     const joints: [number, number, number, number][] = [];
-    for (let y = 0.6; y < pt - G; y += 0.6) joints.push([0, y, pw, 0.025]);
+    for (let y = 0.9; y < pt - G; y += b.variant ? 1.5 : 0.9) joints.push([0, y, pw, 0.025]);
     joints.push([-pw / 6, 0, 0.025, pt - G + 0.1], [pw / 6, 0, 0.025, pt - G + 0.1]);
     flats(b, joints, tint(clad, 0.1), [px, G - 0.1, zf + 0.5], '+z', 0.012);
     const slot: [number, number, number, number][] = [];
@@ -103,8 +104,8 @@ export const builderFloor: BuildingDef = {
       const bx0 = half ? (left ? xa : wm - 0.5) : lay === 2 ? (s > 0 ? wm - 0.6 : xa) : xa;
       const bx1 = half ? (left ? wm + 0.5 : xb) : lay === 2 ? (s > 0 ? xb : wm + 0.6) : xb;
       const zd = zf + (half ? 1.7 : 1.5);
-      bx(b, xa, xb, y - 0.16, y + 0.04, zf, zf + 0.75, slabC, Q);
-      bx(b, bx0, bx1, y - 0.16, y + 0.04, zf + 0.75, zd, slabC, Q);
+      if (lay) bx(b, xa, xb, y - 0.16, y + 0.04, zf, zf + 0.75, slabC, Q);
+      bx(b, bx0, bx1, y - 0.16, y + 0.04, lay ? zf + 0.75 : zf, zd, slabC, Q);
       // sliding doors and a window behind
       flats(b, [[-W / 4, 0.04, W * 0.36, 2.2], [W / 4, 0.7, W * 0.3, 1.5]], P.aluminium, [wm, y, zf], '+z', 0.035);
       flats(b, [[-W / 4 - W * 0.088, 0.1, W * 0.16, 2.05], [-W / 4 + W * 0.088, 0.1, W * 0.16, 2.05], [W / 4, 0.76, W * 0.27, 1.38]], P.windowDark, [wm, y, zf], '+z', 0.05);
@@ -117,11 +118,11 @@ export const builderFloor: BuildingDef = {
       } else {
         if (rail === 2) bx(b, bx0, bx1, y + 0.04, y + 0.5, zd - 0.14, zd, i % 2 ? clad : wall, Q);
         const r: [number, number, number, number][] = [];
-        for (const h of rail === 2 ? [0.68, 0.88] : [0.25, 0.42, 0.59, 0.76, 0.95]) r.push([0, h, bw, 0.05]);
+        for (const h of rail === 2 ? [0.68, 0.88] : b.variant ? [0.3, 0.52, 0.74, 0.95] : [0.25, 0.42, 0.59, 0.76, 0.95]) r.push([0, h, bw, 0.05]);
         const m = Math.max(2, Math.round(bw / 1.1));
         for (let j = 0; j <= m; j++) r.push([-bw / 2 + 0.03 + ((bw - 0.06) * j) / m, 0.04, 0.06, 0.94]);
         flats(b, r, P.stainless, [bm, y, zd - 0.05], '+z', 0);
-        const e: [number, number, number, number][] = [[0, 0.95, zd - zf, 0.05], [0, 0.6, zd - zf, 0.05], [0, 0.25, zd - zf, 0.05]];
+        const e: [number, number, number, number][] = [[0, 0.95, zd - zf, 0.05], [0, 0.52, zd - zf, 0.05]];
         flats(b, e, P.stainless, [bx0 + 0.03, y, (zd + zf) / 2], '-x', 0);
         flats(b, e, P.stainless, [bx1 - 0.03, y, (zd + zf) / 2], '+x', 0);
       }
@@ -129,9 +130,10 @@ export const builderFloor: BuildingDef = {
       if (trait(b, `cl${i}`) < 0.45) washing(b, [bx0 + 0.3, y + 2.35, zd - 0.35], [bx1 - 0.3, y + 2.35, zd - 0.35], `cloth${i}`, 2);
       // the back: a kitchen window, a bathroom vent, waste pipes, an air-conditioner
       flats(b, [[-2.4, 1.0, 1.1, 1.2], [0.2, 1.0, 1.1, 1.2], [2.6, 1.7, 0.5, 0.5]], P.windowDark, [0, y, zb], '-z', 0.04);
-      if (i % 2) acUnit(b, [1.1, y + 0.3, zb], '-z');
+      if (i === 1) acUnit(b, [1.1, y + 0.3, zb], '-z');
     }
-    for (const x of [1.2, 1.45, 3.4]) bx(b, -x - 0.05, -x + 0.05, 0.3, top, zb - 0.14, zb - 0.04, x > 3 ? P.terracotta : P.concreteWhite, Q);
+    flats(b, [[-1.2, 0.3, 0.1, top - 0.3], [-1.45, 0.3, 0.1, top - 0.3]], P.concreteWhite, [0, 0, zb], '-z', 0.1);
+    flats(b, [[-3.4, 0.3, 0.1, top - 0.3]], P.terracotta, [0, 0, zb], '-z', 0.1);
 
     // ---- the roof: slab edge, parapet, stair and lift tower, tanks, a solar heater
     bx(b, xa, xb, top - 0.16, top + 0.04, zf, zf + 1.5, slabC, Q);
@@ -147,17 +149,17 @@ export const builderFloor: BuildingDef = {
     flats(b, [[0, 0.4, 1.0, 0.6]], SHADE, [tx, top + 2.62, -3.2], '+z', 0.03);
     // three tanks on a frame of brick piers
     const tn = -s * 1.7;
-    for (const i of [-1, 0, 1]) tank(b, [tn + i * 1.35, top + 0.03, -5.7 + (trait(b, 'tanks') < 0.5 ? 0 : Math.abs(i) * 0.5)], 0.55 + 0.04 * i, 0.75);
+    for (const i of b.variant === 0 ? [-1, 0, 1] : [-0.5, 0.5]) tank(b, [tn + i * 1.35, top + 0.03, -5.7 + (trait(b, 'tanks') < 0.5 ? 0 : Math.abs(i) * 0.5)], 0.55 + 0.04 * i, 0.75);
     // the heater: a tilted panel and its drum
     b.box(1.9, 0.08, 1.3, P.solar, { at: [tn, top + 0.55, -2.1], rot: [0.5, 0, 0], mat: 'glass', glow: false, ...Q });
-    b.log(0.24, 1.7, P.steel, { at: [tn, top + 0.95, -2.85], segs: 8, ...Q });
-    for (const x of [-0.8, 0.8]) b.box(0.06, 0.95, 0.06, P.steel, { at: [tn + x, top, -2.8], ...Q });
-    dish(b, [-s * 3.9, top + 1.0, zf - 0.6], 0.3);
-    dish(b, [-s * 3.0, top + 1.0, zf - 0.08], 0.3);
+    b.log(0.24, 1.7, P.steel, { at: [tn, top + 0.95, -2.85], segs: 6, ...Q });
+    if (!b.variant) for (const x of [-0.8, 0.8]) b.box(0.06, 0.95, 0.06, P.steel, { at: [tn + x, top, -2.8], ...Q });
+    if (b.variant === 0 || trait(b, 'dish1') < 0.6) dish(b, [-s * 3.9, top + 1.0, zf - 0.6], 0.3);
+    if (b.variant === 0 || trait(b, 'dishes') < 0.2) dish(b, [-s * 3.0, top + 1.0, zf - 0.08], 0.3);
     if (trait(b, 'wash') < 0.6) washing(b, [-s * 4.0, top + 2.0, 0.6], [-s * 0.4, top + 2.0, 1.4], 'cloth', 4);
 
     // ---- the lane's cables, and the bundle that feeds the meters
-    for (let i = 0; i < 4; i++) wire(b, [-4.5, 5.0 + i * 0.16, 8.2], [4.5, 5.15 + i * 0.12, 8.2], 0.2 + 0.15 * i, 0.035);
+    for (let i = 0; i < 4; i += b.variant === 0 ? 1 : 2) wire(b, [-4.5, 5.0 + i * 0.16, 8.2], [4.5, 5.15 + i * 0.12, 8.2], 0.2 + 0.15 * i, 0.035);
     wire(b, [s * 1.4, 4.85, 8.2], [s * 1.9, 3.0, zf + 0.5], 0.2, 0.06);
     b.box(1.1, 0.7, 0.15, P.concreteDark, { at: [s * 2.9, 1.2, -0.12], ...Q });
 

@@ -90,7 +90,7 @@ export const farmstead: BuildingDef = {
     b.cone(0.62, 0.5, 0xe2c987, { at: m.p(13.4, 0, 10.2), segs: 7, ...Q });
     if (hero || trait(b, 'stack') < 0.7) stack(b, m.p(14.4, 0, 2.6), 1.3, 2.9, P.thatch);
     if (hero || trait(b, 'cart') < 0.55) cart(b, m.p(-1.1, 0, 12.9), m.r(3.3), true, trait(b, 'load') < 0.4 ? P.thatch : undefined);
-    else neem(b, 6.5, m.p(-1, 0, 11.8), { seed: b.seed });
+    else neem(b, 6.5, m.p(-1, 0, 11.8), { detail: 0, seed: b.seed });
 
     // the fields behind, and a watered garden plot by the well
     edge(b, m, -5.6, -2.8);

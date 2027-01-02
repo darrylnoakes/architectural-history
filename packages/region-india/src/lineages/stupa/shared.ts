@@ -539,5 +539,5 @@ export function precinctWall(b: Builder, color: number): void {
 /** Old trees of the grove: they stay from stage to stage. */
 export function grove(b: Builder, which: number[]): void {
   const at: [number, number, number][] = [[-25, -31, 9], [25.4, -6, 8.5], [-25.5, 17, 9.5], [25.8, 15, 9]];
-  for (const i of which) neem(b, at[i][2], [at[i][0], 0, at[i][1]], { seed: 3 + i, color: mix(P.leafDark, P.leaf, 0.3 + 0.15 * i) });
+  for (const i of which) neem(b, at[i][2], [at[i][0], 0, at[i][1]], { detail: 0, seed: 3 + i, color: mix(P.leafDark, P.leaf, 0.3 + 0.15 * i) });
 }

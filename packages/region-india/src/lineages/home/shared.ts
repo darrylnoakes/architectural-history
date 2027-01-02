@@ -84,7 +84,7 @@ export function floors(b: Builder, rects: Rect[], y: number, color: number): voi
   mesh(b, pos, color, [0, 0, 0], '+z');
 }
 
-export type Head = 'flat' | 'four' | 'cusped' | 'round';
+export type Head = 'flat' | 'four' | 'low' | 'cusped' | 'round';
 
 /** The outline of an opening w × h from the left foot over the head to the right foot, x about the middle. */
 export function outline(w: number, h: number, head: Head): Pt[] {
@@ -93,16 +93,19 @@ export function outline(w: number, h: number, head: Head): Pt[] {
   const rise = Math.min(h * 0.5, w * (head === 'four' ? 0.42 : head === 'round' ? 0.5 : 0.56));
   const hs = h - rise;
   const half: Pt[] = [];
-  if (head === 'four') half.push([-a, hs], [-a * 0.86, hs + rise * 0.45], [-a * 0.52, hs + rise * 0.76]);
+  if (head === 'low') half.push([-a, hs - rise * 0.1], [-a * 0.66, hs + rise * 0.64]); // for the many arches of a court
+  else if (head === 'four') half.push([-a, hs], [-a * 0.86, hs + rise * 0.45], [-a * 0.52, hs + rise * 0.76]);
   else if (head === 'round') for (let i = 0; i < 4; i++) half.push([-a * Math.cos((i / 4) * Math.PI * 0.5), hs + rise * Math.sin((i / 4) * Math.PI * 0.5)]);
   else {
-    // three foils a side: each springs from a point of the arch and swells outward between them
+    // three foils a side, two in a small arch: each springs from a point of the arch and swells outward between them
+    const foils = w < 0.8 ? 2 : 3;
+    const per = foils - 0.4;
     const c = (t: number): Pt => [-a * 0.9 * Math.cos(t * Math.PI * 0.5), hs + rise * 0.86 * Math.sin(t * Math.PI * 0.5)];
     half.push([-a, hs]);
-    for (let i = 0; i < 3; i++) {
-      const p = c(i / 2.6);
-      const q = c((i + 1) / 2.6);
-      if (i === 2) {
+    for (let i = 0; i < foils; i++) {
+      const p = c(i / per);
+      const q = c((i + 1) / per);
+      if (i === foils - 1) {
         half.push([p[0] * 0.98, p[1]]);
         half.push([-a * 0.16, hs + rise * 0.93]);
         break;
@@ -124,6 +127,14 @@ export function opening(b: Builder, w: number, h: number, head: Head, color: num
   b.add(g, color, { at, jitter: false, ...o }, facingAngle(facing));
 }
 
+/** A flat disc on a wall or standing upright: a wheel, a fan. */
+export function disc(b: Builder, r: number, color: number, at: Vec3, facing: Facing, off = 0.02, n = 8): void {
+  const pos: number[] = [];
+  const p = (i: number): number[] => [Math.cos((i / n) * Math.PI * 2) * r, Math.sin((i / n) * Math.PI * 2) * r, off];
+  for (let i = 1; i + 1 < n; i++) pos.push(...p(0), ...p(i), ...p(i + 1));
+  mesh(b, pos, color, at, facing);
+}
+
 /** A flat band t wide following the head and jambs of an opening. */
 export function band(b: Builder, w: number, h: number, head: Head, t: number, color: number, at: Vec3, facing: Facing, off = 0.05): void {
   const i = outline(w, h, head);
@@ -134,6 +145,12 @@ export function band(b: Builder, w: number, h: number, head: Head, t: number, co
     pos.push(a[0], a[1], off, c[0], c[1], off, d[0], d[1], off, a[0], a[1], off, d[0], d[1], off, e[0], e[1], off);
   }
   mesh(b, pos, color, at, facing);
+}
+
+/** An opening with a flat border t wide round its head and jambs: the border is a larger opening behind, half the cost of a `band`. */
+export function framed(b: Builder, w: number, h: number, head: Head, t: number, rim: number, fill: number, at: Vec3, facing: Facing, off = 0.035): void {
+  opening(b, w + t * 2, h + t, head, rim, at, facing, off - 0.015);
+  opening(b, w, h, head, fill, at, facing, off);
 }
 
 /** A slab w × h × t standing against a wall with an opening cut through it, so the door behind sits in real shadow. */
@@ -252,30 +269,65 @@ export function washing(b: Builder, p0: Vec3, p1: Vec3, key: string, n = 3): voi
   for (let i = 0; i < n; i++) {
     const t = (i + 0.7) / (n + 0.4);
     const h = 0.75 + ((i + k) % 3) * 0.3;
-    b.box(0.03, h, i % 2 ? 0.95 : 0.6, cols[(k + i * 2) % 7], { at: [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t - h, p0[2] + (p1[2] - p0[2]) * t], rotY: yaw, ...Q });
+    const c = i % 2 ? 0.475 : 0.3;
+    const [x, y, z] = [0, 1, 2].map((j) => p0[j] + (p1[j] - p0[j]) * t);
+    const [ux, uz] = [Math.sin(yaw) * c, Math.cos(yaw) * c];
+    const q = [x - ux, y - h, z - uz, x + ux, y - h, z + uz, x + ux, y, z + uz, x - ux, y - h, z - uz, x + ux, y, z + uz, x - ux, y, z - uz];
+    const back = [0, 2, 1, 3, 5, 4].flatMap((n) => [q[n * 3] - Math.cos(yaw) * 0.02, q[n * 3 + 1], q[n * 3 + 2] + Math.sin(yaw) * 0.02]);
+    mesh(b, [...q, ...back], cols[(k + i * 2) % 7], [0, 0, 0], '+z');
   }
 }
 
 /** The black plastic roof tank at a third of the cost of the kit's (`roofTank`), for houses repeated by the dozen. */
 export function tank(b: Builder, at: Vec3, r = 0.55, stand = 0.5, color: number = P.sintexBlack): void {
   if (stand > 0) b.box(r * 1.9, stand, r * 1.9, P.rajBrick, { at, ...Q });
-  b.lathe([[r, 0], [r, r * 1.5], [r * 0.45, r * 1.95], [r * 0.4, r * 2.1], [0, r * 2.1]], color, { at: [at[0], at[1] + stand, at[2]], segs: 9, ...Q });
+  b.lathe(b.variant ? [[r, 0], [r, r * 1.6], [0.01, r * 2.05]] : [[r, 0], [r, r * 1.5], [r * 0.42, r * 2.05], [0, r * 2.05]], color, { at: [at[0], at[1] + stand, at[2]], segs: b.variant ? 6 : 8, ...Q });
 }
 
 /** An overhead wire that sags between two points. */
 export function wire(b: Builder, p0: Vec3, p1: Vec3, sag = 0.4, t = 0.03): void {
   const m: Vec3 = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - sag, (p0[2] + p1[2]) / 2];
-  b.beam(p0, m, t, t, P.black, Q);
-  b.beam(m, p1, t, t, P.black, Q);
+  // three sides and no ends: nobody sees more of a wire
+  const pos: number[] = [];
+  for (const [p, q] of [[p0, m], [m, p1]]) {
+    const l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1;
+    const [nx, nz] = [(-(q[2] - p[2]) / l) * t * 0.6, ((q[0] - p[0]) / l) * t * 0.6];
+    const ring = (v: Vec3): Vec3[] => [[v[0] + nx, v[1] - t * 0.4, v[2] + nz], [v[0] - nx, v[1] - t * 0.4, v[2] - nz], [v[0], v[1] + t * 0.6, v[2]]];
+    const [a, c] = [ring(p), ring(q)];
+    for (let i = 0; i < 3; i++) {
+      const j = (i + 1) % 3;
+      pos.push(...a[i], ...a[j], ...c[j], ...a[i], ...c[j], ...c[i]);
+    }
+  }
+  mesh(b, pos, P.black, [0, 0, 0], '+z');
+}
+
+/** A small car parked by a house, nose toward local +Z: a third of the cost of the kit's, for rows of houses. */
+export function parkedCar(b: Builder, at: Vec3, rotY: number, color: number): void {
+  b.group({ at, rotY }, () => {
+    b.box(1.5, 0.52, 3.6, color, { at: [0, 0.26, 0], ...Q });
+    b.box(1.44, 0.12, 3.3, tint(color, -0.02), { at: [0, 0.78, 0], ...Q });
+    // the glasshouse narrows to the roof and slopes more in front than behind
+    const ring = (w: number, y: number, z0: number, z1: number): Vec3[] => [[-w, y, z1], [w, y, z1], [w, y, z0], [-w, y, z0]];
+    const wall = (lo: Vec3[], hi: Vec3[]): number[] => lo.flatMap((p, i) => {
+      const j = (i + 1) % 4;
+      return [...p, ...lo[j], ...hi[j], ...p, ...hi[j], ...hi[i]];
+    });
+    mesh(b, wall(ring(0.7, 0.88, -1.55, 0.95), ring(0.58, 1.38, -1.25, 0.2)), P.windowDark, [0, 0, 0], '+z');
+    const roof = ring(0.6, 1.4, -1.3, 0.25);
+    mesh(b, [...wall(ring(0.6, 1.35, -1.3, 0.25), roof), ...roof[0], ...roof[1], ...roof[2], ...roof[0], ...roof[2], ...roof[3]], color, [0, 0, 0], '+z');
+    for (const s of ['+x', '-x'] as const) for (const z of [-1.15, 1.15]) disc(b, 0.31, 0x1d1d1f, [s === '+x' ? 0.75 : -0.75, 0.31, z], s, 0.02);
+    flats(b, [[-0.55, 0, 0.3, 0.14], [0.55, 0, 0.3, 0.14]], P.cladWhite, [0, 0.56, 1.8], '+z', 0.01);
+    flats(b, [[-0.6, 0, 0.2, 0.14], [0.6, 0, 0.2, 0.14]], P.cladRed, [0, 0.6, -1.8], '-z', 0.01);
+  });
 }
 
 /** A scooter (or motor cycle), 1.7 m long, nose toward local +Z. */
 export function scooter(b: Builder, at: Vec3, rotY: number, color: number): void {
   b.group({ at, rotY }, () => {
-    for (const z of [-0.55, 0.6]) b.log(0.24, 0.1, 0x1d1d1f, { at: [0, 0, z], segs: 7, ...Q });
+    for (const z of [-0.55, 0.6]) for (const f of ['+x', '-x'] as const) disc(b, 0.24, 0x1d1d1f, [f === '+x' ? 0.04 : -0.04, 0.24, z], f, 0, 6);
     b.box(0.34, 0.42, 0.75, color, { at: [0, 0.35, -0.42], ...Q });
     b.box(0.26, 0.12, 0.8, P.black, { at: [0, 0.77, -0.38], ...Q });
-    b.box(0.3, 0.08, 0.5, color, { at: [0, 0.27, 0.18], ...Q });
     b.box(0.36, 0.7, 0.1, color, { at: [0, 0.3, 0.48], ...Q });
     b.box(0.62, 0.05, 0.05, P.black, { at: [0, 1.02, 0.42], ...Q });
   });
@@ -284,7 +336,7 @@ export function scooter(b: Builder, at: Vec3, rotY: number, color: number): void
 /** An upright bicycle, nose toward local +X. */
 export function bicycle(b: Builder, at: Vec3, rotY: number): void {
   b.group({ at, rotY }, () => {
-    for (const x of [-0.55, 0.55]) b.log(0.33, 0.04, 0x2a2a2a, { at: [x, 0, 0], axis: 'z', segs: 8, ...Q });
+    for (const x of [-0.55, 0.55]) for (const f of ['+z', '-z'] as const) disc(b, 0.33, 0x2a2a2a, [x, 0.33, 0], f, 0.02, 9);
     b.beam([-0.55, 0.33, 0], [0.1, 0.85, 0], 0.04, 0.04, P.black, Q);
     b.beam([-0.15, 0.85, 0], [0.55, 0.33, 0], 0.04, 0.04, P.black, Q);
     b.beam([0.55, 0.33, 0], [0.42, 1.0, 0], 0.04, 0.04, P.black, Q);
@@ -297,7 +349,8 @@ export function bicycle(b: Builder, at: Vec3, rotY: number): void {
 export function tulsi(b: Builder, at: Vec3): void {
   b.box(0.6, 0.75, 0.6, P.limewash, { at, ...Q });
   b.box(0.74, 0.1, 0.74, P.sindoor, { at: [at[0], at[1] + 0.75, at[2]], ...Q });
-  b.blob(0.3, P.leafDark, { at: [at[0], at[1] + 1.1, at[2]], detail: 0, ...Q });
+  if (b.variant) b.cone(0.3, 0.55, P.leafDark, { at: [at[0], at[1] + 0.85, at[2]], segs: 4, ...Q });
+  else b.blob(0.3, P.leafDark, { at: [at[0], at[1] + 1.1, at[2]], detail: 0, ...Q });
 }
 
 /** An oil lamp burning in a wall niche. */
@@ -397,7 +450,7 @@ export function shell(b: Builder, m: Shell): void {
   bx(b, hx - 0.08, hx + 0.08, H2, H2 + 0.4, C, A, inner, jb);
 
   // the stair from the low terrace to the front roof, and the stair house on the front roof
-  flight(b, 0.85, H2 - H1, 2.9, 11, tint(P.lakhauri, 0.05), [low > 0 ? lc - 0.72 : la + 0.72, H1, C + 0.3], Math.PI);
+  flight(b, 0.85, H2 - H1, 2.9, b.variant ? 5 : 7, tint(P.lakhauri, 0.05), [low > 0 ? lc - 0.72 : la + 0.72, H1, C + 0.3], Math.PI);
   const sx = m.s > 0 ? x0 + 1.05 : x1 - 1.05;
   bx(b, sx - 0.95, sx + 0.95, H2, H2 + 2.1, A + 0.2, A + 2.3, tint(wall, -0.02), jb);
   bx(b, sx - 1.05, sx + 1.05, H2 + 2.1, H2 + 2.22, A + 0.1, A + 2.4, tint(wall, 0.03), jb);
@@ -408,17 +461,18 @@ export function shell(b: Builder, m: Shell): void {
   const stone = mix(wall, P.buffSandstone, 0.5);
   for (const [z, f] of [[A, '-z'], [C, '+z']] as const) {
     for (const i of [-1, 0, 1]) {
-      opening(b, 0.8, 2.3, 'four', SHADE, [cx + i * 0.96, 0.1, z], f, 0.02);
-      band(b, 0.8, 2.3, 'four', 0.08, stone, [cx + i * 0.96, 0.1, z], f, 0.05);
-      if (f === '-z' || backTwo) opening(b, 0.6, 1.5, 'four', i ? P.oak : P.windowDark, [cx + i * 0.96, H1 + 0.45, z], f, 0.03);
+      // (only the house that people walk into has its arches framed)
+      if (b.variant) opening(b, 0.8, 2.3, 'low', SHADE, [cx + i * 0.96, 0.1, z], f, 0.02);
+      else framed(b, 0.8, 2.3, 'low', 0.08, stone, SHADE, [cx + i * 0.96, 0.1, z], f);
+      if (f === '-z' || backTwo) opening(b, 0.6, 1.5, 'low', i ? P.oak : P.windowDark, [cx + i * 0.96, H1 + 0.45, z], f, 0.03);
     }
     if (f === '-z' || backTwo) bx(b, c0, c1, H1 - 0.05, H1 + 0.08, z - (f === '-z' ? 0.45 : 0), z + (f === '-z' ? 0 : 0.45), stone, jb);
   }
   for (const s of [1, -1] as const) {
     const f = s > 0 ? '-x' : '+x';
     const x = s > 0 ? c1 : c0;
-    for (const z of [-0.8, 0.8]) opening(b, 1.05, 2.3, 'four', SHADE, [x, 0.1, (A + C) / 2 + z], f, 0.02);
-    if (s !== low) for (const z of [-0.8, 0.8]) opening(b, 0.6, 1.4, 'four', P.oak, [x, H1 + 0.5, (A + C) / 2 + z], f, 0.03);
+    for (const z of [-0.8, 0.8]) opening(b, 1.05, 2.3, 'low', SHADE, [x, 0.1, (A + C) / 2 + z], f, 0.02);
+    if (s !== low) for (const z of [-0.8, 0.8]) opening(b, 0.6, 1.4, 'low', P.oak, [x, H1 + 0.5, (A + C) / 2 + z], f, 0.03);
   }
   if (trait(b, 'court') < 0.6) tulsi(b, [cx, 0.05, (A + C) / 2]);
   else {
@@ -453,10 +507,10 @@ export function shell(b: Builder, m: Shell): void {
   opening(b, 0.9, 1.9, 'four', P.oakDark, [cx, 0, B], '-z');
   opening(b, 0.9, 1.7, 'flat', P.oakDark, [-ys * 2.4, 0, -8.9], '-z');
   for (const x of [-1.9, 1.9]) flats(b, [[0, 0, 0.45, 0.6]], P.windowDark, [cx + x, 1.9, B], '-z');
-  if (backTwo) for (const x of [-1.6, 1.6]) opening(b, 0.6, 1.3, 'four', P.oak, [cx + x, H1 + 0.7, B], '-z');
+  if (backTwo) for (const x of [-1.6, 1.6]) opening(b, 0.6, 1.3, 'low', P.oak, [cx + x, H1 + 0.7, B], '-z');
   patches(b, [[-2.2, 0.8], [1.4, 0.5], [0.4, 2.3]], P.lakhauri, [cx, 0, B], '-z', 0.8);
   // the blank party walls, seen only where the neighbour is lower
-  for (const [x, f] of [[x0, '-x'], [x1, '+x']] as const) patches(b, [[-2.6, 0.7], [0.5, 2.9], [3.0, 1.1]], P.lakhauri, [x, 0, 1], f, 0.9);
+  for (const [x, f] of [[x0, '-x'], [x1, '+x']] as const) patches(b, [[0.5, 2.9]], P.lakhauri, [x, 0, 1], f, 0.9);
 
   // a gate through the wall is no use to a walker: only the masses block
   b.collider(m.w, F - A, { at: [cx, 0, (F + A) / 2] });
@@ -468,8 +522,15 @@ export function shell(b: Builder, m: Shell): void {
 
 /** Corbels under a balcony: a curved block for each x, `d` deep and `h` high, its top at `y`, standing out from the wall at z. */
 export function corbels(b: Builder, xs: number[], y: number, z: number, d: number, h: number, color: number, w = 0.16): void {
-  for (const x of xs)
-    b.extrude([[0, 0], [0, -h], [d * 0.35, -h * 0.72], [d * 0.45, -h * 0.4], [d * 0.9, -h * 0.28], [d, 0]], w, color, { at: [x, y, z], rotY: -Math.PI / 2, ...Q });
+  // the two cheeks and the curve beneath; the back is in the wall and the top under the floor
+  const pos: number[] = [];
+  const side: Pt[] = [[0, 0], [0, -h], [d * 0.4, -h * 0.5], [d, -h * 0.26], [d, 0]];
+  for (const x of xs) {
+    const at = (i: number, s: number): Vec3 => [x + (s * w) / 2, y + side[i][1], z + side[i][0]];
+    for (const [i, j, k] of [[0, 1, 2], [0, 2, 3], [0, 3, 4]]) pos.push(...at(i, -1), ...at(j, -1), ...at(k, -1), ...at(i, 1), ...at(k, 1), ...at(j, 1));
+    for (const i of [1, 2, 3]) pos.push(...at(i, -1), ...at(i, 1), ...at(i + 1, 1), ...at(i, -1), ...at(i + 1, 1), ...at(i + 1, -1));
+  }
+  mesh(b, pos, color, [0, 0, 0], '+z');
 }
 
 /** A sloping stone eave along a wall facing +Z, from x0 to x1: a slab, and brackets under it. */
@@ -516,7 +577,7 @@ export function arc(cx: number, cz: number, r: number, a0: number, a1: number, n
 export function acUnit(b: Builder, at: Vec3, facing: Facing): void {
   b.group({ at, rotY: facingAngle(facing) }, () => {
     b.box(0.85, 0.6, 0.32, P.cladWhite, { at: [0, 0, 0.2], ...Q });
-    b.cyl(0.23, 0.03, P.concreteDark, { at: [-0.12, 0.3, 0.36], rot: [Math.PI / 2, 0, 0], segs: 8, ...Q });
+    disc(b, 0.23, P.concreteDark, [-0.12, 0.3, 0.36], '+z', 0.01);
   });
 }
 

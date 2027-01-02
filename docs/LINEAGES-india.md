@@ -211,18 +211,24 @@ In `index.ts` each stage carries, where they apply (see "Timing rules" in `docs/
 
 ## The town plan
 
-Fixed in `site.ts`, `plots.ts` and the files under `town/`: `plan.ts` holds the frame and the lie of the land,
-`roads.ts` the streets, `ground.ts` the finely drawn ground, `water.ts`, `rampart.ts` and `railway.ts` what their
-names say, `taken.ts` works out what ground is free and when, and `fields.ts` and `scenery.ts` fill it; `qasba.ts` has
-the gardens, pens and yards of the second town before 1640, `mound.ts` what becomes of the first town's mound after
-1500, and `small.ts` the small things those two share. World axes: +x east, +z south. The plain is level at y = 0 and
-water stands at y = -1.2.
+Fixed in `site.ts`, `plots.ts` and the files under `town/`: `plan.ts` holds the river, its side channels and the lie of
+the land, `roads.ts` the streets, `highway.ts` the by-pass, the bridge over the railway and the expressway, `ground.ts`
+the finely drawn ground, `water.ts`, `rampart.ts` and `railway.ts` what their names say, `taken.ts` works out what
+ground is free and when. `fill.ts` sets closed rows of plain houses along every street and `house.ts` draws them (six
+ages, six or seven fronts in each); `outskirts.ts` has the mango groves, brick kilns and walled empty plots, `sands.ts`
+what goes on in the river's bed, `lamps.ts` the lamps by period, `traffic.ts` and `roadside.ts` what moves and stands
+on the roads, and `fields.ts` and `scenery.ts` the rest; `qasba.ts` has the gardens, pens and yards of the second town
+before 1640, `mound.ts` what becomes of the first town's mound after 1500, and `small.ts` the small things they
+share. World axes: +x east, +z south. The plain is level at y = 0 and water stands at y = -1.2.
 
-**The ground.** The river runs west to east along z = 0 and is 48 m wide. The town is all on the north bank
-(z below -27); the south bank is half a metre lower, sand and melon beds as far as z 85 and fields beyond.
+**The ground.** The river winds from west to east and passes the landings of the middle town at z = 0, 48 m wide. The
+town is all on the north bank (z below -27). South of the water lies the dry bed: pale sand half a metre lower, with
+side channels, pools and bars, as far as a low bank at z 90 to 140, and fields beyond. On it are melon beds with their
+thatch tents, boats drawn up, washing on lines, wheel tracks, and camels and carts on the way to the crossings.
 (The real Yamuna runs south past Mathura with the town on its west bank; the map is turned a quarter.) The
-first town stands on a broad mound 2.4 m high in the west, x -440 to -210. The imperial road, the national
-highway since 1999, runs east to west at z -330. The three towns stand side by side along the bank.
+first town stands on a broad mound 2.4 m high in the west, x -440 to -210. The imperial road, widened in 1988 as
+the national highway, runs east to west at z -330. The three towns stand side by side along the bank and never merge:
+closed lanes in the middle, compounds under trees in the east, grass and a few houses on the mound.
 
 **The first town, to about 1200.** Huts by the river landing at x -305, on both sides of the old street (600 BC).
 The rampart is a crescent open to the river, from x -455 to -195 and north to z -235, with its `gate` at
@@ -274,6 +280,12 @@ west of the gin mill, a dozen or so old houses give way to wider ones of concret
 the refinery stand north of the railway at x 420 and x 592. The road bridge is at x 382. **After 1991** come the
 unplanned colony at (-15, -540), the mall, the private college and the towers along the highway, builder floors in
 the old lanes, and over the river the expressway (z 330) with its toll plaza, a new temple and a pilgrims' hotel.
+
+**The fast roads** are in `town/highway.ts`. The by-pass runs north of the railway, z -566 to -752: one lane with earth
+shoulders from 1958, two lanes from 1972, four with a planted median from 2000, six with service roads, carried over the
+estate road and the tank lane, from 2016 (that last year is a guess; the contract is of 2012). The estate road crosses
+the railway on a bridge at 1 in 20 from 2000. The expressway of 2012 is concrete, three lanes each way, with one trumpet
+junction and no crossing on the level.
 
 **The villages** are on the canal lane (z -589), on the west lane, on the south lane (z 170) and at its two ends;
 their farmsteads are renewed in place from 580 BC to the present.

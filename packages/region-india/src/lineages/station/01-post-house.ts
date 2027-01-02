@@ -114,8 +114,8 @@ function build(b: Builder): void {
 
   charpoy(b, [-10.4, 0.05, -5.4], Math.PI / 2);
   charpoy(b, [-10.4, 0.05, -1.8], Math.PI / 2);
-  neem(b, 9.5, [-14.4, 0, 10.6], { seed: 2 });
-  neem(b, 9, [16, 0, -9.2], { seed: 5 });
+  neem(b, 9.5, [-14.4, 0, 10.6], { detail: 0, seed: 2 });
+  neem(b, 9, [16, 0, -9.2], { detail: 0, seed: 5 });
   b.collider(0.8, 0.8, { at: [-14.4, 0, 10.6] });
   b.collider(0.8, 0.8, { at: [16, 0, -9.2] });
   people(b, [[0.2, 0.05, 2.9], [-4.6, 0.05, 4.2], [-9.2, 0.05, -4.0]]);

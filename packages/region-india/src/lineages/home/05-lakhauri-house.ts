@@ -1,5 +1,5 @@
 import { P, charpoy, cow, mix, tint, type Builder, type BuildingDef } from '@ah/kit';
-import { A, F, H1, H2, Q, SHADE, band, bx, casement, corbels, courses, doorcase, eave, flats, floors, leaves, nicheLamp, oneOf, opening, patches, shell, shellOf, trait, washing, wire, type Shell } from './shared';
+import { A, F, H1, H2, Q, SHADE, band, framed, bx, casement, corbels, courses, doorcase, eave, flats, floors, leaves, nicheLamp, oneOf, opening, patches, shell, shellOf, trait, washing, wire, type Shell } from './shared';
 
 /** A small covered balcony on brackets, `w` wide, its floor at y: the everyday relation of a palace jharokha. */
 function smallJharokha(b: Builder, m: Shell, x: number, y: number, w: number, stone: number, curved: boolean): void {
@@ -74,8 +74,7 @@ export const lakhauriHouse: BuildingDef = {
     const shop = trait(b, 'shop') < 0.4;
     if (shop) {
       // an open shop: the platform is its floor, boards let down over it at night
-      opening(b, 2.0, 1.95, 'four', SHADE, [rx, ph, F], '+z', 0.03);
-      band(b, 2.0, 1.95, 'four', 0.1, stone, [rx, ph, F], '+z', 0.05);
+      framed(b, 2.0, 1.95, 'four', 0.1, stone, SHADE, [rx, ph, F], '+z', 0.04);
       for (const k of [-0.6, 0, 0.6]) b.box(0.42, 0.24, 0.42, [P.ochreWash, P.terracotta, P.leafDark][Math.round(k * 1.6) + 1], { at: [rx + k, ph, F + 0.45], ...Q });
       b.box(2.5, 0.05, 1.1, oneOf(b, 'awning', [P.reed, P.saffron, P.sindoor, P.cream]), { at: [rx, ph + 2.05, F + 0.5], rot: [0.28, 0, 0], ...Q });
     } else {
@@ -92,9 +91,10 @@ export const lakhauriHouse: BuildingDef = {
     const slots: number[] = [];
     for (let x = x0 + 0.85; x < x1 - 0.5; x += 1.25) if (Math.abs(x - jx) > jw / 2 + 0.6) slots.push(x);
     for (const x of slots) {
-      opening(b, 0.72, 1.45, 'four', wood, [x, H1 + 0.7, F], '+z', 0.03);
-      band(b, 0.72, 1.45, 'four', 0.08, tint(wall, 0.04), [x, H1 + 0.7, F], '+z', 0.05);
-      if (!b.since(1938)) flats(b, [[0, 0.75, 0.42, 0.4]], P.windowDark, [x, H1 + 0.7, F], '+z', 0.045);
+      // (the plaster of 1760 gives the window a wider border, cut in cusps)
+      if (b.since(1760)) opening(b, 1.08, 1.68, 'cusped', mix(wall, P.chunam, 0.6), [x, H1 + 0.68, F], '+z', 0.02);
+      framed(b, 0.72, 1.45, 'four', 0.08, tint(wall, 0.04), wood, [x, H1 + 0.7, F], '+z', 0.04);
+      if (!b.since(1938)) flats(b, [[0, 0.75, 0.42, 0.4]], P.windowDark, [x, H1 + 0.7, F], '+z', 0.055);
     }
     // the cornice and front parapet
     eave(b, x0, x1, H2 - 0.02, F, 0.55, stone, { brackets: Math.round(w / 1.3) });
@@ -107,7 +107,7 @@ export const lakhauriHouse: BuildingDef = {
     if (trait(b, 'bare') < 0.25) courses(b, w, H1 - 0.05, 0.16, P.lakhauri, [px, 0, F], '+z', 'front', 10, [0.18, 0.05]);
 
     // ---- on the roofs and in the lane
-    if (trait(b, 'sleep') < 0.65) charpoy(b, [px + s * 1.4, H2 + 0.02, 6.3], 0.2);
+    if (trait(b, 'sleep') < 0.35) charpoy(b, [px + s * 1.4, H2 + 0.02, 6.3], 0.2);
     if (trait(b, 'wash') < 0.55) washing(b, [px - 1.3, H2 + 1.7, 6.9], [px + 1.4, H2 + 1.7, 6.7], 'cloth');
     if (trait(b, 'lane') < 0.35) cow(b, [rx, 0, F + 1.4], Math.PI / 2, { lying: true });
     const heads = trait(b, 'merlon') < 0.35;
@@ -125,17 +125,14 @@ export const lakhauriHouse: BuildingDef = {
       const n = Math.round(w / 1.05);
       for (let i = 0; i < n; i++) {
         const x = x0 + ((i + 0.5) * w) / n;
-        opening(b, 0.62, 0.62, 'cusped', sunk, [x, H2 + 0.14, F], '+z', 0.02);
-        band(b, 0.62, 0.62, 'cusped', 0.07, fresh, [x, H2 + 0.14, F], '+z', 0.035);
+        framed(b, 0.62, 0.62, 'cusped', 0.07, fresh, sunk, [x, H2 + 0.14, F], '+z');
         if (Math.abs(x - dx) > 1.25 && !(shop && Math.abs(x - rx) < 1.5)) {
           const lit = !shop && Math.abs(Math.abs(x - rx) - 0.75) < 0.6;
           if (!lit) {
-            opening(b, 0.72, 1.9, 'cusped', sunk, [x, 0.85, F], '+z', 0.025);
-            band(b, 0.72, 1.9, 'cusped', 0.08, fresh, [x, 0.85, F], '+z', 0.04);
+            framed(b, 0.72, 1.9, 'cusped', 0.08, fresh, sunk, [x, 0.85, F], '+z');
           }
         }
       }
-      for (const x of slots) band(b, 0.76, 1.5, 'cusped', 0.16, fresh, [x, H1 + 0.68, F], '+z', 0.06);
       opening(b, 0.5, 0.42, 'cusped', sunk, [dx, 2.62, F + 0.2], '+z', 0.02);
       bx(b, x0, x1, H1 + 0.12, H1 + 0.42, F, F + 0.05, sunk, Q);
     }

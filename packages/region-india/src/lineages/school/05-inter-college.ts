@@ -57,7 +57,7 @@ export const interCollege: BuildingDef = {
     flag(b, [6.5, 0.6, -0.6], 9.4, [P.saffron, P.white, P.leafDark], { w: 2.1 });
     b.cyl(2.5, 0.55, brick, { at: [-12.5, 0, 5.4], segs: 12 });
     b.cyl(2.62, 0.12, P.cementPatch, { at: [-12.5, 0.55, 5.4], segs: 12 });
-    neem(b, 12.5, [-12.5, 0.5, 5.4], { seed: 11, color: mix(P.leaf, P.leafDark, 0.15) });
+    neem(b, 12.5, [-12.5, 0.5, 5.4], { detail: 0, seed: 11, color: mix(P.leaf, P.leafDark, 0.15) });
     b.collider(4.6, 4.6, { at: [-12.5, 0, 5.4] });
 
     // ---- the field: goalposts and a volleyball net
@@ -84,7 +84,7 @@ export const interCollege: BuildingDef = {
     solid(b, gx + 4.0, gx + 6.2, 0, 2.5, 20.2, 22.3, y1);
     b.box(2.8, 0.12, 2.8, P.concrete, { at: [gx + 5.1, 2.5, 21.2] });
     flats(b, [[0, 0.05, 0.9, 2.0]], P.doorGreen, [gx + 4.0, 0, 21.2], '-x', 0.03);
-    neem(b, 9, [28.6, 0, 18.8], { seed: 3 });
+    neem(b, 9, [28.6, 0, 18.8], { detail: 0, seed: 3 });
 
     tubeLight(b, [gx + 3, 3.2, 23.2], true, 4.5);
     tubeLight(b, [-21.6, 3.3, -9.5], true, 4.5);

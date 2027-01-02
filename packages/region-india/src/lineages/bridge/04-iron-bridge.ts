@@ -74,7 +74,7 @@ export const ironBridge: BuildingDef = {
   modelledOn: 'The Yamuna railway bridge at Mathura, opened 15 December 1884: seven spans of 150 feet, 1,146 feet (349 m) over all, sunk 71 feet below low water, Rs 849,000 (district gazetteer, 1911). The form of the girders, piers, gates and toll houses is generic',
   lookFor: [
     { label: 'Lattice girder', note: 'Many thin flat bars, crossed and riveted, do the work of a solid wall of iron for a fraction of its weight.', at: [3.2, 3.4, 5.0] },
-    { label: 'Rails in the road', note: 'Two rails a metre apart lie level with the planks, so that carts and trains can use the same floor by turns.', at: [0.5, 1.1, 0.5] },
+    { label: 'Rails in the road', note: 'Two rails, at first a metre apart, lie level with the planks, so that carts and trains can use the same floor by turns.', at: [0.5, 1.1, 0.5] },
     { label: 'Twin round piers', note: 'Each pier is a pair of wells: hollow cylinders that sank under their own weight as men dug out the sand inside. The part above water is faced in stone.', at: [4.5, -0.4, ZP] },
     { label: 'Portal', note: 'Cross-frames over the road tie the tops of the two girders together so that they cannot lean or buckle.', at: [0, 6.0, ZP] },
     { label: 'Gates and toll house', note: 'Carts pay at the gate and wait for trains. The right to collect the tolls was let each year for a large sum.', at: [5.6, 2.6, -25.0] },
@@ -83,10 +83,12 @@ export const ironBridge: BuildingDef = {
   influences: ['railway'],
   revisions: [
     { year: 1963, note: 'The model has the girders strengthened and painted grey about this time; no record of such work at Mathura has been found. From 1962 the new concrete bridge took much of the road traffic.' },
+    { year: 2009, note: 'The branch is relaid to the broad gauge of 1.676 m and opened again after two years. The model widens the track on the old floor; what was done to the bridge itself for the heavier trains has not been looked up.' },
   ],
   build(b) {
     b.noCollide();
     const later = b.since(1963);
+    const rail = b.since(2009) ? 0.84 : 0.5;
     const brick = P.rajBrick;
     decks(b, 5, f, -END, END, 30);
 
@@ -107,8 +109,8 @@ export const ironBridge: BuildingDef = {
     // floor: planks on cross girders, two rails, and the timbers that guard them
     band(b, 0, 5.3, -24.6, 24.6, (z) => f(z) - 0.16, (z) => f(z) - 0.02, mix(P.sugiBoard, P.earth, 0.3), 12);
     b.sym((k) => {
-      band(b, k * 0.5, 0.08, -29.9, 29.9, (z) => f(z) - 0.1, (z) => f(z) + 0.035, P.iron, 14, false);
-      band(b, k * 0.72, 0.16, -24.5, 24.5, (z) => f(z) - 0.05, (z) => f(z) + 0.02, P.hinokiAged, 8, false);
+      band(b, k * rail, 0.08, -29.9, 29.9, (z) => f(z) - 0.1, (z) => f(z) + 0.035, P.iron, 14, false);
+      band(b, k * (rail + 0.22), 0.16, -24.5, 24.5, (z) => f(z) - 0.05, (z) => f(z) + 0.02, P.hinokiAged, 8, false);
     });
     const gaps: number[] = [];
     for (let z = -24.2; z < 24.3; z += 1.1) quad(gaps, [-2.65, f(z) - 0.008, z - 0.03], [-2.65, f(z) - 0.008, z + 0.03], [2.65, f(z) - 0.008, z + 0.03], [2.65, f(z) - 0.008, z - 0.03]);

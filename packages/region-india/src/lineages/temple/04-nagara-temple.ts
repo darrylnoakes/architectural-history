@@ -95,7 +95,7 @@ export const nagaraTemple: BuildingDef = {
     b.box(1.3, 0.5, 1.3, stone, { at: [3.4, 0, 7.4] });
     b.box(1.0, 0.4, 1.0, light, { at: [3.4, 0.5, 7.4] });
     well(b, [9.4, 0, 8.2], stone);
-    neem(b, 9.5, [-8.8, 0, 12.8], { seed: 2 });
+    neem(b, 9.5, [-8.8, 0, 12.8], { detail: 0, seed: 2 });
     cow(b, [5.6, 0, 13], -0.7, { lying: true });
     templeFlag(b, 3, [0.42, BASE + WALL + SPIRE - 2.2, CZ]);
 

@@ -1,5 +1,5 @@
-import { P, car, charpoy, handPump, mix, neem, tint, type BuildingDef, type Facing, type Vec3 } from '@ah/kit';
-import { Q, SHADE, acUnit, arc, bicycle, bx, dish, doorSide, flats, floors, leaves, oneOf, plate, ribbon, scooter, tank, trait, washing, wire } from './shared';
+import { P, charpoy, handPump, mix, neem, tint, type BuildingDef, type Facing, type Vec3 } from '@ah/kit';
+import { Q, SHADE, acUnit, arc, bicycle, bx, dish, doorSide, flats, floors, leaves, parkedCar, oneOf, plate, ribbon, scooter, tank, trait, washing, wire } from './shared';
 
 /** 1962: a clerk's or trader's house in a colony laid out since Independence. */
 export const terrazzoHouse: BuildingDef = {
@@ -63,7 +63,7 @@ export const terrazzoHouse: BuildingDef = {
     b.box(1.15, 0.012, 1.15, P.claddingRed, { at: [X((rw + w) / 2), fl + 0.03, 4.9], rotY: Math.PI / 4, ...Q });
     b.box(0.6, 0.02, 0.6, P.pwdYellow, { at: [X((rw + w) / 2), fl + 0.03, 4.9], rotY: Math.PI / 4, ...Q });
     const post = arc(cx, cz, r - 0.3, (g * Math.PI) / 4, (g * Math.PI) / 4, 1)[0];
-    b.cyl(0.15, R - fl, trim, { at: [post[0], fl, post[1]], segs: 10, ...Q });
+    b.cyl(0.15, R - fl, trim, { at: [post[0], fl, post[1]], segs: 8, ...Q });
     b.stairs(1.5, fl, 0.9, 3, P.terrazzo, { at: [X(rw + 0.95), 0, zf + 0.45] });
 
     // the roof slab, one thin sheet over everything with a projecting edge
@@ -77,7 +77,7 @@ export const terrazzoHouse: BuildingDef = {
       flats(b, [[0, 0, ww, h]], P.windowDark, at, f, 0.045);
       // a grille of flat bars: uprights, two rails and a middle square
       const q: [number, number, number, number][] = [[0, h * 0.3, ww, 0.03], [0, h * 0.68, ww, 0.03]];
-      const n = Math.max(3, Math.round(ww / 0.28));
+      const n = Math.max(3, Math.round(ww / (b.variant ? 0.42 : 0.28)));
       for (let i = 1; i < n; i++) q.push([-ww / 2 + (ww * i) / n, 0, 0.025, h]);
       flats(b, q, paint, at, f, 0.08);
       const a = f === '+z' ? [0, 1] : f === '-z' ? [0, -1] : f === '+x' ? [1, 0] : [-1, 0];
@@ -105,7 +105,7 @@ export const terrazzoHouse: BuildingDef = {
       b.box(0.36, 1.75, 0.36, wallC, { at: [x, 0, 9.76], ...Q });
       b.box(0.48, 0.1, 0.48, trim, { at: [x, 1.75, 9.76], ...Q });
     }
-    b.sphere(0.13, P.windowLit, { at: [gx0, 1.98, 9.76], segs: 6, ...Q });
+    b.box(0.2, 0.22, 0.2, P.windowLit, { at: [gx0, 1.86, 9.76], ...Q });
     b.light([gx0, 0, 9.9], 2.6, 0xffe6b8);
     const gm = (gx0 + g * 5.75) / 2, gW = Math.abs(g * 5.75 - gx0) - 0.4;
     b.box(gW, 1.35, 0.05, paint, { at: [gm, 0.12, 9.76], ...Q });
@@ -119,12 +119,12 @@ export const terrazzoHouse: BuildingDef = {
     washing(b, [X(3.4), 1.95, -8.6], [X(8.6), 1.95, -8.2], 'cloth', 3);
 
     // ---- garden and drive
-    if (b.variant !== 0 && trait(b, 'tree') < 0.4) neem(b, 5.6, [X(1.9), 0, 8.3], { seed: b.seed });
+    if (b.variant !== 0 && trait(b, 'tree') < 0.4) neem(b, 5.6, [X(1.9), 0, 8.3], { detail: 0, seed: b.seed });
     else {
-      neem(b, 6.4, [X(9.7), 0, -7.6], { seed: b.seed });
-      for (const [u, r] of [[0.9, 0.5], [1.9, 0.38], [2.8, 0.45]]) b.blob(r, oneOf(b, `bed${u}`, [P.leafDark, P.leaf]), { at: [X(u), r * 0.9, 9.0] });
+      if (b.variant === 0 || trait(b, 'tree') < 0.6) neem(b, 6.4, [X(9.7), 0, -7.6], { detail: 0, seed: b.seed });
+      for (const [u, r] of [[0.9, 0.5], [1.9, 0.38], [2.8, 0.45]]) b.blob(r, oneOf(b, `bed${u}`, [P.leafDark, P.leaf]), { at: [X(u), r * 0.9, 9.0], detail: 0 });
     }
-    handPump(b, [X(w - 1.4), 0, 8.5], g > 0 ? 0.6 : -0.6, { color: P.castIron, apron: false });
+    if (b.variant === 0 || trait(b, 'pump') < 0.3) handPump(b, [X(w - 1.4), 0, 8.5], g > 0 ? 0.6 : -0.6, { color: P.castIron, apron: false });
     if (!b.since(2004)) {
       if (!two) bicycle(b, [X(w + 0.75), 0, 4.6], Math.PI / 2);
       else scooter(b, [X(w + 1.2), 0, 5.6], 0, oneOf(b, 'scooter', [P.distemperBlue, P.cream, P.hoardingYellow, P.doorGreen]));
@@ -154,7 +154,7 @@ export const terrazzoHouse: BuildingDef = {
       // tubes, like a ship's rail
       ribbon(b, par, H, style === 1 ? 0.3 : 0.12, wash);
       for (const y of style === 1 ? [0.55, 0.8] : [0.35, 0.6, 0.85]) ribbon(b, par, H + y, 0.05, paint);
-      for (let i = 0; i < par.length; i += 2) b.box(0.05, 0.85, 0.05, paint, { at: [par[i][0], H, par[i][1]], ...Q });
+      for (let i = 0; i < par.length; i += b.variant ? 3 : 2) b.box(0.05, 0.85, 0.05, paint, { at: [par[i][0], H, par[i][1]], ...Q });
     }
     const ph = 0.8;
     const pc = two ? tint(wash, 0.03) : wash;
@@ -185,7 +185,7 @@ export const terrazzoHouse: BuildingDef = {
       win([X(3.0), Rt + 0.85, -1.6], '+z', 0.9, 1.1);
       leaves(b, 0.8, 1.95, paint, [X(1.4), Rt, -1.6], '+z');
     }
-    if (trait(b, 'sleep') < 0.7) charpoy(b, [X(rw / 2 + 0.4), Rt, 2.4], 0.2);
+    if (trait(b, 'sleep') < 0.4) charpoy(b, [X(rw / 2 + 0.4), Rt, 2.4], 0.2);
     // a wire from the road
     b.box(0.05, 1.1, 0.05, P.iron, { at: [X(rw - 0.4), Rt + ph - 0.1, zr - 0.05], ...Q });
     wire(b, [X(rw - 0.4), Rt + ph + 0.95, zr - 0.05], [X(rw + 0.6), Rt + ph + 0.4, 9.9], 0.25);
@@ -195,19 +195,19 @@ export const terrazzoHouse: BuildingDef = {
       const ax = X(tu + 1.2), ay = Rt + 2.57;
       b.box(0.05, 3.2, 0.05, P.steel, { at: [ax, ay, -4], ...Q });
       b.box(0.04, 0.04, 1.7, P.aluminium, { at: [ax, ay + 3.0, -4], ...Q });
-      for (let i = 0; i < 6; i++) b.box(1.3 - i * 0.12, 0.03, 0.03, P.aluminium, { at: [ax, ay + 3.02, -4.75 + i * 0.3], ...Q });
+      for (let i = 0; i < 6; i += b.variant ? 2 : 1) b.box(1.3 - i * 0.12, 0.03, 0.03, P.aluminium, { at: [ax, ay + 3.02, -4.75 + i * 0.3], ...Q });
     }
     // ---- 2004: tiles, air-conditioner, tank, dish, car
     if (b.since(2004)) {
       const tc = oneOf(b, 'tiles', [P.claddingRed, 0x8d6b50, P.dholpurBeige, P.tileMosaic]);
       flats(b, [[-(rw + 1.9) / 4 + 0, fl, rw / 2 - 0.95, R - fl], [(rw + 1.9) / 4, fl, rw / 2 - 0.95, R - fl], [0, fl, 1.9, 0.78], [0, fl + 2.45, 1.9, R - fl - 2.45]], tc, [X(rw / 2), 0, zr], '+z', 0.02);
       const j: [number, number, number, number][] = [];
-      for (let y = 0.4; y < R - fl; y += 0.4) j.push([-(rw + 1.9) / 4, fl + y, rw / 2 - 0.95, 0.02], [(rw + 1.9) / 4, fl + y, rw / 2 - 0.95, 0.02]);
+      for (let y = 0.6; y < R - fl; y += 0.6) j.push([-(rw + 1.9) / 4, fl + y, rw / 2 - 0.95, 0.02], [(rw + 1.9) / 4, fl + y, rw / 2 - 0.95, 0.02]);
       flats(b, j, tint(tc, 0.12), [X(rw / 2), 0, zr], '+z', 0.028);
       acUnit(b, [X(w), H + 2.0, 2.4], out);
       tank(b, [X(tu + 1.3), Rt + 2.57, -4.9], 0.5, 0.0);
       dish(b, [X(1.0), Rt + 0.0, zr - 0.6], g * 0.5);
-      car(b, 'modern', oneOf(b, 'car', [P.cladWhite, P.steel, P.cladRed, P.white, P.doorBlue]), [(d0 + d1) / 2, 0, 6.6], 0);
+      parkedCar(b, [(d0 + d1) / 2, 0, 6.6], 0, oneOf(b, 'car', [P.cladWhite, P.steel, P.cladRed, P.white, P.doorBlue]));
     }
 
     b.collider(w, zv - zb, { at: [X(w / 2), 0, (zv + zb) / 2] });

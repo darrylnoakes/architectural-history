@@ -18,7 +18,8 @@ import tank from '../lineages/tank';
 import temple from '../lineages/temple';
 import works from '../lineages/works';
 import { plots } from '../plots';
-import { FAR, STATION, X, Z, type Rect } from './plan';
+import { CANAL, FAR, STATION, X, field, type Rect } from './plan';
+import { BYPASS, EXPRESS_EAST, EXPRESS_NORTH, EXPRESS_WEST, JUNCTION, OVER } from './highway';
 import { roads } from './roads';
 
 /*
@@ -53,6 +54,8 @@ export interface Taken {
   wall?: boolean;
   /** Ground kept for a prop (`reserve`), not for a plot. */
   yard?: boolean;
+  /** The river at low water, with its edge. */
+  water?: boolean;
 }
 
 /** The first year a plot is built on; this follows `plotSchedule` in the engine as far as its first stage. */
@@ -100,14 +103,35 @@ const lineages: Lineage[] = [bazaar, basti, bridge, bungalow, court, farm, fort,
     }
   }
   // the river, and what the props take
-  box({ x0: -FAR * 2, x1: FAR * 2, z0: -29, z1: 27.5 });
-  box({ x0: -FAR, x1: FAR, z0: Z.canal - 9, z1: Z.canal + 6 }, 1874);
+  {
+    const c = field.courses[0];
+    const along = (a: [number, number], b: [number, number], half: number, from?: number) => list.push({ x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, w: Math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + 2, d: half, cos: Math.cos(Math.atan2(a[1] - b[1], b[0] - a[0])), sin: Math.sin(Math.atan2(a[1] - b[1], b[0] - a[0])), from: from ?? -Infinity, to: Infinity, water: true });
+    for (let i = 0; i + 10 < c.n; i += 10) if (Math.abs(c.x[i]) < FAR * 1.4) along([c.x[i], c.z[i]], [c.x[i + 10], c.z[i + 10]], c.half[i] + 4.5);
+    for (const q of field.courses.slice(1)) for (let i = 0; i + 1 < q.n; i += 6) along([q.x[i], q.z[i]], [q.x[Math.min(q.n - 1, i + 6)], q.z[Math.min(q.n - 1, i + 6)]], q.half[i] + 3);
+    for (let i = 0; i + 1 < CANAL.length; i++) along(CANAL[i], CANAL[i + 1], 15, 1874);
+  }
+  // the fast roads, as wide as they become
+  {
+    const along = (pts: readonly (readonly [number, number])[], half: number, from: number, to = Infinity) => {
+      for (let i = 0; i + 1 < pts.length; i++) {
+        const [[ax, az], [bx, bz]] = [pts[i], pts[i + 1]];
+        const a = Math.atan2(az - bz, bx - ax);
+        list.push({ x: (ax + bx) / 2, z: (az + bz) / 2, w: Math.hypot(bx - ax, bz - az) / 2 + half * 0.5, d: half, cos: Math.cos(a), sin: Math.sin(a), from, to, road: true });
+      }
+    };
+    along(BYPASS, 8, 1958, 2000);
+    along(BYPASS, 25, 1992);
+    along(OVER, 7.5, 1996);
+    for (const p of [EXPRESS_WEST, EXPRESS_EAST, EXPRESS_NORTH]) along(p, 27, 2009);
+    along(JUNCTION, 15, 2009);
+    list.push({ x: -606, z: 378, w: 163, d: 125, cos: 1, sin: 0, from: 2009, to: Infinity, road: true });
+  }
   box({ x0: -FAR, x1: FAR, z0: STATION.z - 14.5, z1: STATION.z - 2.5 }, 1875);
   box({ x0: X.rail - 3.4, x1: X.rail + 3.4, z0: -470, z1: -28 }, 1884);
   box({ x0: 150, x1: X.rail + 3, z0: -482, z1: -440 }, 1884);
-  box({ x0: X.rail - 3.4, x1: X.rail + 3.4, z0: 28, z1: FAR }, 1884, 2005);
+  box({ x0: X.rail - 3.4, x1: X.rail + 3.4, z0: 28, z1: FAR }, 1884);
   box({ x0: -150, x1: -106, z0: 203, z1: 238 }, 700); // the village pond
-  box({ x0: -211, x1: -207, z0: Z.canal, z1: -486 }, 1876); // the minor canal
+  box({ x0: -211, x1: -207, z0: -646, z1: -486 }, 1876); // the minor canal
   // the great banyans and the mile towers
   for (const [x, z, r, from, to] of [[-90, -350, 4.5, -200, 1995], [232, -262, 3, 1830, Infinity], [-245, 152, 4, 900, Infinity], [-86.5, -39, 4, 1640, Infinity], [-318, -64, 3, -450, 1100], [-640, -342, 3, 1575, Infinity], [226, -342.5, 3, 1575, Infinity]]) box({ x0: x - r, x1: x + r, z0: z - r, z1: z + r }, from, to);
   // the rampart
@@ -117,6 +141,11 @@ const lineages: Lineage[] = [bazaar, basti, bridge, bungalow, court, farm, fort,
 /** Keeps a piece of ground for a prop, so that fields, trees, bare earth and strewn things stay off it. */
 export const reserve = (x: number, z: number, w: number, d: number, rotY: number, from: number, to: number): void => {
   list.push({ x, z, w: w / 2, d: d / 2, cos: Math.cos(rotY), sin: Math.sin(rotY), from, to, yard: true });
+};
+
+/** Takes a piece of ground for a house that has no plot of its own (fill.ts). */
+export const build = (x: number, z: number, w: number, d: number, rotY: number, from: number, to: number): void => {
+  list.push({ x, z, w: w / 2, d: d / 2, cos: Math.cos(rotY), sin: Math.sin(rotY), from, to: to > 2025 ? Infinity : to });
 };
 
 const hit = (t: Taken, x: number, z: number, m: number, trim = 0): boolean => {
@@ -140,6 +169,8 @@ export function openYears(x: number, z: number, m: number, from: number, to: num
 }
 /** Is the ground free all through these years? `trim` narrows the streets, for the centuries before they had pavements. */
 export const free = (x: number, z: number, m: number, from: number, to: number, trim = 0): boolean => !list.some((t) => t.from < to && t.to > from && hit(t, x, z, m, trim));
+/** Free for what belongs to the river bed, which comes to the water's edge. */
+export const freeOnSand = (x: number, z: number, m: number, from: number, to: number): boolean => !list.some((t) => !t.water && t.from < to && t.to > from && hit(t, x, z, m));
 /** Free of plots, roads, water and walls, whatever a prop has reserved. */
 export const freeOfBuilt = (x: number, z: number, m: number, from: number, to: number): boolean => !list.some((t) => !t.yard && t.from < to && t.to > from && hit(t, x, z, m));
 /** The same for many points in one place and one span of years, `c` its middle and `r` its reach: it looks only at what is near. */

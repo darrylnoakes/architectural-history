@@ -283,7 +283,7 @@ function palace(b: Builder) {
   A.add(b, P.limewashOld);
   b.box(5.4, 0.25, 22.3, P.limewashOld, { at: [-26.2, COURT + 3.6, -2.2] });
   flatBlock(b, 9, 3.2, 4.4, P.limewashOld, { at: [-12, COURT, -11], doors: [-2.4, 2.4] });
-  neem(b, 8, [-13.6, COURT, 0.6], { seed: 4 });
+  neem(b, 8, [-13.6, COURT, 0.6], { detail: 0, seed: 4 });
   torch(b, [3.6, 0, ZB - 5.4], 1.9);
   torch(b, [-3.6, 0, ZB - 5.4], 1.9);
   for (const x of [-3.75, 3.75]) b.cone(0.12, 0.3, P.windowLit, { at: [x, TERR + 0.62, 23.9], segs: 5 });
@@ -358,7 +358,7 @@ function ruin(b: Builder) {
     [16, -4, 7, 6, 1.3, COURT, 4], [-23.4, -4, 4, 8.4, 1.8, COURT, 5], [-11, -10, 5, 3.2, 1.1, COURT, 6],
   ] as const) mound(b, rx, rz, h, i % 2 ? grass : brick, [x, y, z], i);
   for (const [x, z, y] of [[8.6, 6.4, COURT], [-9.4, 5.2, COURT], [12.2, 24.4, TERR], [-9.6, 17.2, TERR]] as const) b.tree(1.7, { at: [x, y, z], kind: 'bush', color: P.leafDark });
-  neem(b, 8, [-13.6, COURT, 0.6], { seed: 4 });
+  neem(b, 8, [-13.6, COURT, 0.6], { detail: 0, seed: 4 });
 }
 
 /** The town moves in: houses, a wrestling ground, a tea stall, a pole with its wires. */

@@ -1,6 +1,6 @@
 import type { Plot } from '@ah/kit';
 import { durrani1757, rising1857 } from './ends';
-import { BENDS, E, LANES, N, S, STATION, W, X, Z } from './town/plan';
+import { BENDS, E, LANES, N, S, STATION, TOLL, W, X, Z } from './town/plan';
 
 const HASH = (s: string) => {
   let h = 2166136261;
@@ -70,7 +70,7 @@ const pieces: Plot[] = [
   only('temple', 'temple-old', -267, -303, E, ['tree-shrine', 'apsidal-temple', 'cell-temple', 'nagara-temple', 'rajput-temple'], { until: 1720 }),
   only('temple', 'temple-second', -267, -271.5, E, ['cell-temple', 'nagara-temple'], { since: 450, lag: 0.2, until: 1290 }),
   only('tank', 'kund', -212, -287, W, ['temple-kund'], { keep: 'temple-kund' }),
-  only('court', 'dynastic-shrine', -400, 120, E, ['dynastic-shrine'], { until: 1000 }),
+  only('court', 'dynastic-shrine', -400, 148, E, ['dynastic-shrine'], { until: 1000 }),
   // ---- the garrison town
   only('mosque', 'pillared-mosque', -76, -192, E, ['pillared-mosque'], { keep: 'pillared-mosque' }),
   only('fort', 'river-fort', -130, -55.5, S, ['qila', 'river-fort'], { since: 1240, keep: 'river-fort', hero: true }),
@@ -147,9 +147,9 @@ const pieces: Plot[] = [
   only('basti', 'towers-2', 576, -365, S, ['gated-towers'], { since: 2014, lag: 0.4 }),
   only('bazaar', 'mall', 339, -368, S, ['mall'], { since: 2015 }),
   only('school', 'private-college', 430, -367, S, ['private-college'], { since: 2008 }),
-  only('temple', 'marble-temple', 321, 215, E, ['marble-temple'], { since: 2012 }),
+  only('temple', 'marble-temple', 317, 203, E, ['marble-temple'], { since: 2012 }),
   only('sarai', 'pilgrims-hotel', 403.5, 130, W, ['pilgrims-hotel'], { since: 2014 }),
-  only('station', 'toll-plaza', 135, Z.express, E, ['toll-plaza'], { since: 2012 }),
+  only('station', 'toll-plaza', TOLL, Z.express, E, ['toll-plaza'], { since: 2012 }),
 ];
 
 // ================================================================== the civil lines
@@ -320,7 +320,8 @@ secondTown.push(
   ...row('bazaar-4-ground', [22, -109], [22, -82], -1, { set: MAIN }, second(1400, { until: 1812 })),
 );
 const colony: Plot[] = [
-  ...row('tank-lane-e', [X.tankLane, -582], [X.tankLane, -492], -1, { w: 12.3, d: 20 }, modern(1968)),
+  // (between the third and the fourth a lane goes in to the colony behind)
+  ...row('tank-lane-e', [X.tankLane, -582], [X.tankLane, -492], -1, { w: 12.3, d: 20 }, (id, x, z, a, i) => modern(1968)(id, x, z + (i < 3 ? -1.5 : 8.5), a, i)),
   ...row('tank-lane-w', [X.tankLane, -582], [X.tankLane, -540], 1, { w: 12.3, d: 20 }, modern(1979)),
 ];
 

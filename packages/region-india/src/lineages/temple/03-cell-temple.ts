@@ -131,7 +131,7 @@ export const cellTemple: BuildingDef = {
       b.gable(4.6, 3.6, 1.5, P.thatch, { at: [0, 2.35, 0], overhang: 0.5, thick: 0.3, wall: P.mudWall });
       b.collider(4.8, 3.4, { at: [9.6, 0, 11.4], rotY: -Math.PI / 2 });
     });
-    neem(b, 10, [-9.6, 0, 17], { seed: 3 });
+    neem(b, 10, [-9.6, 0, 17], { detail: 0, seed: 3 });
     templeFlag(b, 2.6, [1.7, y0 + H + 0.6, CZ - 1.7]);
 
     oilLamp(b, [0.95, y0 + 0.14, FRONT + 0.55], 1.8, y0);

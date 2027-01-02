@@ -99,7 +99,7 @@ export const canalFarm: BuildingDef = {
 
     if (hero || trait(b, 'cart') < 0.6) cart(b, m.p(4.2, 0, 13.2), m.r(hero ? 2.9 : 0.2 + trait(b, 'ct')), false, trait(b, 'load') < 0.35 ? P.white : undefined);
     const tree = trait(b, 'tree') < 0.6;
-    if (tree) neem(b, 7, m.p(4.1, 0, 3.8), { seed: b.seed });
+    if (tree) neem(b, 7, m.p(4.1, 0, 3.8), { detail: 0, seed: b.seed });
     if (!hero && trait(b, 'bed') < 0.5) charpoy(b, m.p(-6.2, 0.05, 9.6), m.r(0.3));
     if (!tree) stack(b, m.p(3.6, 0, 4.6), 1.2, 2.7, P.reed);
 

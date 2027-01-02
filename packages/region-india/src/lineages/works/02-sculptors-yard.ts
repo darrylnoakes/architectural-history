@@ -171,7 +171,7 @@ export const sculptorsYard: BuildingDef = {
     pots(b, [[-13.2, 0.05, -2.6], [-13.3, 0.05, -3.5], [-9.9, 0.05, 1.2]], 0.28, P.terracotta);
     b.box(1.8, 0.04, 1.1, P.rushMat, { at: [-7.8, 0.06, 1.9], rotY: 0.2 });
     boxes(b, [-0.5, -0.25, 0, 0.25, 0.5].map((u) => [-7.8 + u, 0.1, 1.9, 0.05, 0.05, 0.4 - Math.abs(u) * 0.3]), P.iron);
-    neem(b, 10.5, [15.6, 0, -1.0], { seed: 7 });
+    neem(b, 10.5, [15.6, 0, -1.0], { detail: 0, seed: 7 });
 
     b.collider(S.w, 0.4, { at: [S.x, 0, S.z - S.d / 2] }); b.collider(O.w, O.d, { at: [O.x, 0, O.z] });
     b.collider(3, 3, { at: U }); b.collider(5, 3, { at: [13, 0, 5] }); b.collider(5, 0.5, { at: [-3.2, 0, 9.2] }); b.collider(4.5, 0.8, { at: T });

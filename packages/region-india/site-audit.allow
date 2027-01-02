@@ -27,7 +27,7 @@ plot/slope | river-ghat | | - | the steps of the ghat go down the bank
 
 # ---- the river
 plot/water | river-ghat | river | 95 | the steps of the ghat and its kiosks go down into the river
-plot/water | river-fort | river | 8 | the feet of the fort's river towers stand in the water
+plot/water | river-fort | river | 14 | the feet of the fort's river towers stand in the water
 
 # ---- gates on their streets
 plot/street | rampart-gate | old-street* | 80 | the gate stands across the old street, which runs through it; later the street climbs through the gap
@@ -48,18 +48,37 @@ rail/street | railway-main | * | 43 | a level crossing of the main line, with a 
 rail/street | railway-branch* | * | 72 | the branch to the river bridge crosses the roads on the level, on decks (railway-crossing-*)
 
 # ---- the ground, and what stands on it
-scenery/scenery | earth-* | yard-* | 330 | trodden earth between the houses, and the beasts, carts and lumber that stand on it
-scenery/scenery | woods-* | earth-* | 18 | trees standing in the trodden earth of the town
-scenery/scenery | sand-bank-* | burning-ground | 70 | the burning ground is on the sand of the far bank
-scenery/scenery | sand-bank-* | washing-stones | 10 | the washermen dry their cloth on the sand
-scenery/scenery | sand-bank-* | buffalo-river | 8 | the buffaloes come out of the river on the sand
 scenery/scenery | fields-* | woods-* | 52 | trees of the plain standing on the field bunds
 scenery/scenery | fields-* | yard-* | 50 | carts, stacks and beasts at the edges of the fields by the houses
+scenery/scenery | well-bullock-* | yard-villages-* | 4 | carts and stacks beside the well of the village
 scenery/scenery | fields-* | well-bullock-* | 68 | a well with its ramp stands at the corner of the fields it waters
-scenery/scenery | fields-* | earth-* | 60 | the ragged edge of the town's bare ground against the fields
 
 # ---- the first town's mound after 1500 (town/mound.ts)
+scenery/scenery | yard-shrunk-* | mound-turf-* | 9 | scrub and brickbats lying on the grass of the mound
 scenery/scenery | yard-mound-* | mound-turf-* | 14 | scrub and brickbats lying on the grass of the mound
 scenery/wall | mound-turf-* | rampart-* | 250 | the grass runs up to the inner foot of the old rampart, which is grown over itself
 plot/scenery | rampart-gate | mound-turf-* | 700 | grass has grown over the ground of the ruined gate
 scenery/water | mound-excavation | site:mound-excavation | 570 | the walls, finds and diggers in the dry trenches of 1873, which are dug by the same prop
+
+# ---- the sand of the river bed (town/sands.ts)
+scenery/scenery | sands-tone | * | 130 | the marks of the flood and the wind in the sand, a few centimetres thick, under what lies on it
+scenery/scenery | burning-ground | sands-tone | 6 | the same
+scenery/scenery | sands-ruts-* | sands-caravan-* | 12 | camels and carts on their own tracks
+scenery/scenery | burning-ground | sands-ruts-* | 6 | the track passes the edge of the burning ground
+scenery/scenery | sands-grass | melon-beds | 6 | tufts of grass at the ends of the beds
+scenery/scenery | sands-grass | sands-ruts-* | 4 | tufts of grass beside the track
+scenery/street | sands-ruts-* | landing-south | 20 | the track over the sand turns off the road from the landing
+scenery/street | sands-ruts-* | crossing-south | 28 | the track over the sand turns off the road from the bridge of boats
+bridge/dry | canal-bridge-* | | - | the canal runs between banks above the plain, so its water is no hole in the ground
+
+# ---- the fast roads (town/highway.ts)
+bridge/dry | *-overbridge* | | - | the bridge over the railway, with its lamps and its traffic
+plot/no-street | expressway-bridge | | - | the expressway that crosses it is built by town/highway.ts
+plot/no-street | toll-plaza | | - | the expressway that runs through it is built by town/highway.ts
+plot/scenery | toll-plaza | highway-expressway | 6 | the carriageways meet those of the plaza
+scenery/scenery | highway-expressway | highway-infield | 27000 | the grass between the ramps of the junction lies under them all
+scenery/street | highway-bypass-* | tank-lane | 140 | the lane crosses the by-pass on the level until 2016, and goes under it from then on
+scenery/street | highway-bypass-* | sarai-lane* | 140 | the lane crosses the by-pass on the level until 2016, and then ends at the service roads
+scenery/street | highway-bypass-* | estate-road* | 120 | the estate road crosses the by-pass, and goes under it from 2016 on
+scenery/street | highway-expressway | bank-road-south | 60 | the link from the junction ends on the bank road
+scenery/street | highway-expressway | crossing-far | 34 | the farm track crosses the link from the junction

@@ -132,7 +132,7 @@ export const mudHouse: BuildingDef = {
     if (at === 'cow') cow(b, [-s * 1.6, 0, F + 2.1], s * (Math.PI / 2), { lying: trait(b, 'lie') < 0.6 });
     if (at === 'fuel') firewood(b, [-s * (X - 1.4), 0.5, F + 0.5], 0.05);
     if (at === 'bed') charpoy(b, [-s * 1.9, 0, F + 1.9], 0.1);
-    if (plan === 2) neem(b, 5.6, [-s * (X - 1.9), 0, -0.4], { seed: b.seed });
+    if (plan === 2) neem(b, 5.6, [-s * (X - 1.9), 0, -0.4], { detail: 0, seed: b.seed });
     else dungCakes(b, 7, 3, [s * X, 0.75, 4.2], s > 0 ? '+x' : '-x');
 
     // ---- 1400: lime on the front, and an arched niche for a lamp

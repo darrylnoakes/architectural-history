@@ -10,7 +10,7 @@ function mast(b: Builder, at: Vec3, h: number): void {
     if (Math.abs(p[1] - q[1]) < 0.1) S.quad([p[0], p[1] - t, p[2]], [p[0], p[1] + t, p[2]], [q[0], q[1] + t, q[2]], [q[0], q[1] - t, q[2]]);
     else S.quad([p[0], p[1], p[2] - t], [p[0], p[1], p[2] + t], [q[0], q[1], q[2] + t], [q[0], q[1], q[2] - t]);
   };
-  const n = 6;
+  const n = 5;
   const pt = (k: number, i: number): Vec3 => {
     const a = (i / 3) * Math.PI * 2;
     const r = 1.35 - (0.95 * k) / n;
@@ -129,24 +129,24 @@ export const edgeFarm: BuildingDef = {
     for (const x of [sx0 + 0.2, (sx0 + sx1) / 2, sx1 - 0.2]) m.box(x - 0.17, x + 0.17, 0, 2.38, 4.7, 5.0, wall);
     m.box(sx0, sx1, 0, 2.8, 0.66, 0.86, wall);
     m.box(sx0 + 0.3, sx1 - 0.3, 0, 0.65, 0.9, 1.6, P.cementPatch);
-    const nb = hero ? 3 : 1 + Math.floor(trait(b, 'nb') * 3);
+    const nb = hero ? 3 : 1 + Math.floor(trait(b, 'nb') * 2);
     for (let i = 0; i < nb; i++) buffalo(b, m.p(-4.5 + i * 2.2, 0.05, 3.1), m.r(Math.PI + (trait(b, `t${i}`) - 0.5) * 0.5), i === 1);
     m.solid(sx0, sx1, 0.6, 1.6);
     const C = new Soup();
-    C.spoked(0, 1.0, 0, 0.62, 10, 5);
+    C.spoked(0, 1.0, 0, 0.62, hero ? 10 : 7, hero ? 5 : 4);
     C.box(-0.05, 0.75, 0.75, 1.0, -0.14, 0.14);
     for (const z of [-0.2, 0.2]) C.box(0.05, 0.13, 0, 0.8, z - 0.04, z + 0.04, false);
     C.add(b, P.doorGreen, m.p(-5.2, 0.05, 7.2), m.s > 0 ? 0 : Math.PI);
     b.cyl(0.2, 0.5, P.stainless, { at: m.p(-3.6, 0.05, 6.4), segs: 7, rTop: 0.13, ...Q });
     if (hero || trait(b, 'bit') < 0.5) bitaura(b, m, 1, 8.2, 2.4);
-    if (trait(b, 'stack') < 0.6) stack(b, m.p(-14.2, 0, 2.6), 1.2, 2.5, P.thatch);
-    else neem(b, 6.5, m.p(-10.6, 0, 2.6), { seed: b.seed });
+    if (trait(b, 'stack') < 0.75) stack(b, m.p(-14.2, 0, 2.6), 1.2, 2.5, P.thatch);
+    else neem(b, 6.5, m.p(-10.6, 0, 2.6), { detail: 0, seed: b.seed });
 
     // tractor, trolley, motorcycle
     const drive = hero ? 0 : trait(b, 'park');
-    if (drive < 0.7) tractor(b, m.p(-2.4, 0.07, 12), m.r(hero ? 0.12 : 0), oneOf(b, 'tractor', [P.hoardingRed, P.cladBlue, P.marigold]));
-    if (drive > 0.4) trolley(b, m.p(0.9, 0.05, 11.6), 0, tint(P.doorBlue, 0.08), trait(b, 'load') < 0.4 ? P.rajBrick : undefined);
-    scooter(b, m.p(-6.1, 0.07, 14.3), m.r(1.2), oneOf(b, 'bike', [P.black, P.hoardingRed, P.steel]));
+    if (drive < 0.45) tractor(b, m.p(-2.4, 0.07, 12), m.r(hero ? 0.12 : 0), oneOf(b, 'tractor', [P.hoardingRed, P.cladBlue, P.marigold]));
+    if (drive > 0.35 && drive < 0.8) trolley(b, m.p(0.9, 0.05, 11.6), 0, tint(P.doorBlue, 0.08), trait(b, 'load') < 0.4 ? P.rajBrick : undefined);
+    if (hero || drive > 0.6) scooter(b, m.p(-6.1, 0.07, 14.3), m.r(1.2), oneOf(b, 'bike', [P.black, P.hoardingRed, P.steel]));
 
     // the strip for sale: stones on a grid, a scraped lane, one plot walled with bricks beside it
     const [px0, px1, pz0, pz1] = [4.2, 15.8, 0.6, 15.6];
@@ -154,7 +154,7 @@ export const edgeFarm: BuildingDef = {
     m.flat([[9.0, 11.0, pz0, HALF]], 0.045, tint(P.dungFloor, 0.07));
     const N = new Soup();
     const R = new Soup();
-    for (const x of [px0, 8.8, 11.2, px1]) for (let i = 0; i < 4; i++) {
+    for (const x of [8.8, 11.2]) for (let i = 0; i < 4; i += hero ? 1 : 3) {
       const z = pz0 + ((pz1 - pz0) * i) / 3;
       const [q] = m.p(x, 0, z);
       N.box(q - 0.1, q + 0.1, 0, 0.6, z - 0.1, z + 0.1, false);

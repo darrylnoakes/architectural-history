@@ -1,5 +1,5 @@
 import { P, cow, mix, tint, type BuildingDef } from '@ah/kit';
-import { A, F, H1, H2, Q, SHADE, band, bicycle, bx, corbels, diamonds, doorcase, eave, flats, floors, leaves, nicheLamp, oneOf, opening, parapet, patches, shell, shellOf, tank, trait, washing, wire } from './shared';
+import { A, F, H1, H2, Q, SHADE, band, framed, bicycle, bx, corbels, diamonds, doorcase, eave, flats, floors, leaves, nicheLamp, oneOf, opening, parapet, patches, shell, shellOf, tank, trait, washing, wire } from './shared';
 
 /** c. 1820: the same brick house given a front of carved stone, or a new one built the same way. */
 export const carvedHouse: BuildingDef = {
@@ -69,16 +69,15 @@ export const carvedHouse: BuildingDef = {
     const open = trait(b, 'shop') < 0.5;
     const ow = Math.min(1.7, bw - 0.55);
     bays.forEach((x) => {
-      opening(b, ow, 2.05, 'cusped', open ? SHADE : wood, [x, ph, z], '+z', 0.02);
-      band(b, ow, 2.05, 'cusped', 0.12, lite, [x, ph, z], '+z', 0.05);
-      if (!open) flats(b, [[0, 0.05, 0.05, 1.5], [0, 0.8, ow * 0.9, 0.05]], tint(wood, -0.08), [x, ph, z], '+z', 0.035);
+      framed(b, ow, 2.05, 'cusped', 0.12, lite, open ? SHADE : wood, [x, ph, z], '+z', 0.03);
+      if (!open) flats(b, [[0, 0.05, 0.05, 1.5], [0, 0.8, ow * 0.9, 0.05]], tint(wood, -0.08), [x, ph, z], '+z', 0.042);
     });
     for (const x of [e0 - 0.08, e1 + 0.08, ...(n > 1 ? [e0 + bw] : [])]) bx(b, x - 0.1, x + 0.1, 0.3, H1 - 0.35, z, z + 0.09, lite, Q);
     nicheLamp(b, [dx + s * 1.3 > x1 - 0.2 || dx + s * 1.3 < x0 + 0.2 ? dx - s * 1.03 : dx + s * 1.3, 1.5, z + 0.1], '+z');
 
     // ---- the balcony: corbels, floor, panels of pierced stone between posts
     const y1 = H1 + 0.15, bd = 0.95;
-    const cn = Math.round(w / 1.15);
+    const cn = Math.round(w / (b.variant ? 1.5 : 1.15));
     const xs: number[] = [];
     for (let i = 0; i <= cn; i++) xs.push(x0 + 0.12 + ((w - 0.24) * i) / cn);
     corbels(b, xs, y1 - 0.12, z, bd * 0.92, 0.68, lite, 0.18);
@@ -95,16 +94,16 @@ export const carvedHouse: BuildingDef = {
       const x = x0 + 0.1 + i * pw;
       bx(b, x - 0.08, x + 0.08, y1, eY - 0.42, z + bd - 0.17, z + bd - 0.01, lite, Q);
       if (i === pn) break;
-      const cols = star ? 5 : 4, rows = star ? 3 : 2;
+      const cols = star && !b.variant ? 5 : 4, rows = star && !b.variant ? 3 : 2;
       for (let u = 0; u < cols; u++) for (let v = 0; v < rows; v++) holes.push([x - px + pw / 2 + (u - (cols - 1) / 2) * ((pw - 0.3) / cols), 0.14 + ((v + 0.5) * 0.52) / rows, ((pw - 0.3) / cols) * 0.72, (0.52 / rows) * 0.82]);
       // behind it the arches of the upper room, some filled with screens
       const c = x + pw / 2, aw = Math.min(1.15, pw - 0.45);
       const scr = (i + (star ? 0 : 1)) % 2 === 0;
-      opening(b, aw, 1.95, 'cusped', scr ? lite : wood, [c, y1 + 0.02, z], '+z', 0.02);
-      band(b, aw, 1.95, 'cusped', 0.1, lite, [c, y1 + 0.02, z], '+z', 0.05);
+      if (scr) opening(b, aw + 0.16, 2.03, 'cusped', lite, [c, y1 + 0.02, z], '+z', 0.03);
+      else framed(b, aw, 1.95, 'cusped', 0.1, lite, wood, [c, y1 + 0.02, z], '+z', 0.03);
       if (scr) {
         const d: [number, number, number, number][] = [];
-        for (let u = 0; u < 3; u++) for (let v = 0; v < 4; v++) d.push([(u - 1) * aw * 0.29, 0.75 + v * 0.27, aw * 0.22, 0.2]);
+        for (let u = 0; u < 3; u++) for (let v = 0; v < (b.variant ? 3 : 4); v++) d.push([(u - 1) * aw * 0.29, 0.75 + v * (b.variant ? 0.36 : 0.27), aw * 0.22, b.variant ? 0.27 : 0.2]);
         diamonds(b, d, P.windowDark, [c, y1 + 0.02, z], '+z', 0.035);
       }
     }
@@ -163,14 +162,14 @@ export const carvedHouse: BuildingDef = {
       const i0 = x0 + 0.35, i1 = x1 - 0.35, iz = z + 0.98;
       bx(b, i0, i1, iy, iy + 0.08, z, iz, tint(ic, 0.05), Q);
       const bars: [number, number, number, number][] = [[0, 0.86, i1 - i0, 0.05], [0, 0.1, i1 - i0, 0.05], [0, 0.66, i1 - i0, 0.03]];
-      const k = Math.round((i1 - i0) / 0.24);
+      const k = Math.round((i1 - i0) / (b.variant ? 0.5 : 0.3));
       for (let i = 0; i <= k; i++) bars.push([-(i1 - i0) / 2 + ((i1 - i0) * i) / k, 0.1, 0.035, 0.78]);
       flats(b, bars, ic, [px, iy, iz], '+z', 0);
       const ends: [number, number, number, number][] = [[0, 0.86, 0.95, 0.05], [0, 0.1, 0.95, 0.05]];
-      for (let i = 0; i < 5; i++) ends.push([-0.45 + i * 0.225, 0.1, 0.035, 0.78]);
+      for (let i = 0; i < 5; i += b.variant ? 2 : 1) ends.push([-0.45 + i * 0.225, 0.1, 0.035, 0.78]);
       flats(b, ends, ic, [i0, iy, z + 0.48], '-x', 0);
       flats(b, ends, ic, [i1, iy, z + 0.48], '+x', 0);
-      for (const x of [i0 + 0.04, px, i1 - 0.04]) b.cyl(0.04, 2.25, ic, { at: [x, iy, iz - 0.03], segs: 5, ...Q });
+      for (const x of [i0 + 0.04, px, i1 - 0.04]) b.box(0.07, 2.25, 0.07, ic, { at: [x, iy, iz - 0.03], ...Q });
       b.box(i1 - i0 + 0.3, 0.05, 1.15, P.giSheet, { at: [px, iy + 2.25, z + 0.55], rot: [0.12, 0, 0], ...Q });
       const g: [number, number, number, number][] = [[-0.3, 0, 0.24, 0.3], [0, 0, 0.26, 0.38], [0.3, 0, 0.24, 0.3]];
       [P.glazeTileGreen, P.sindoor, P.glazeTileYellow].forEach((c, i) => flats(b, [g[i]], c, [dx, 2.18, z], '+z', 0.05, { glow: i === 2 }));
@@ -188,7 +187,7 @@ export const carvedHouse: BuildingDef = {
       patches(b, [[-w * 0.36, 2.4], [w * 0.2, 0.75], [w * 0.38, 2.5]], P.cementPatch, [px, 0, z], '+z', 0.55, 0.06);
       b.box(0.9, 0.05, 0.05, P.windowLit, { at: [sx, ph + 2.55, z + 0.2], ...Q });
       b.light([sx, 0, z + 1.0], 3.4, 0xe8f2ff);
-      if (lane >= 0.3 && lane < 0.75) bicycle(b, [dx - s * 1.7, 0, F + 1.42], 0.05);
+      if (lane >= 0.3 && lane < 0.45) bicycle(b, [dx - s * 1.7, 0, F + 1.42], 0.05);
     }
 
     // ---- 2005: another floor on the roof, a tank, the cables
@@ -197,8 +196,8 @@ export const carvedHouse: BuildingDef = {
       const a = m.s > 0 ? (three ? x0 + 0.3 : x0 + 2.2) : x0 + 0.3, c = m.s > 0 ? x1 - 0.3 : three ? x1 - 0.3 : x1 - 2.2;
       const mid = (a + c) / 2;
       bx(b, a, c, y, y + 2.6, zb, F - 0.9, P.rajBrick, Q);
-      for (const x of [a, mid, c]) for (const f of [F - 0.9, zb]) {
-        b.box(0.26, 2.6, 0.26, P.rccGrey, { at: [x, y, f], ...Q });
+      for (const [f, k] of [['+z', F - 0.9], ['-z', zb]] as const) flats(b, [a + 0.11, mid, c - 0.11].map((x): [number, number, number, number] => [(f === '+z' ? 1 : -1) * (x - mid), 0, 0.26, 2.6]), P.rccGrey, [mid, y, k], f, 0.03);
+      for (const x of b.variant ? [a, c] : [a, mid, c]) for (const f of [F - 0.9, zb]) {
         b.box(0.05, 0.55, 0.05, P.rust, { at: [x, y + 2.75, f], ...Q });
       }
       bx(b, a - 0.35, c + 0.35, y + 2.6, y + 2.75, zb - 0.3, F - 0.3, P.rccGrey, Q);
@@ -207,7 +206,7 @@ export const carvedHouse: BuildingDef = {
         flats(b, [[-0.24, 0, 0.03, 1.1], [0, 0, 0.03, 1.1], [0.24, 0, 0.03, 1.1], [0, 0.5, 0.95, 0.03]], P.doorBlue, [x, y + 1.0, F - 0.9], '+z', 0.06);
       }
       tank(b, [mid + (m.s > 0 ? 0.8 : -0.8), y + 2.75, (zb + F - 0.9) / 2], 0.55, 0.45);
-      for (let i = 0; i < 4; i++) wire(b, [-4.5, 5.15 - i * 0.13, z + bd + 0.35], [4.5, 5.25 - i * 0.16, z + bd + 0.3], 0.22 + i * 0.12, 0.035);
+      for (let i = 0; i < 4; i += b.variant === 0 ? 1 : 2) wire(b, [-4.5, 5.15 - i * 0.13, z + bd + 0.35], [4.5, 5.25 - i * 0.16, z + bd + 0.3], 0.22 + i * 0.12, 0.035);
       b.box(0.5, 0.7, 0.2, P.concreteDark, { at: [dx - s * 1.05, 1.7, z + 0.2], ...Q });
       wire(b, [dx - s * 1.05, 2.4, z + 0.3], [dx - s * 0.6, 5.0, z + bd + 0.3], 0, 0.05);
     }

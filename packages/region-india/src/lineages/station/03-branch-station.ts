@@ -118,8 +118,8 @@ function build(b: Builder): void {
   boxes(b, fence, trim);
   ekka(b, [-1, 0.05, 9.4], -Math.PI / 2, { cloth: P.distemperPink });
   bullockCart(b, [15.6, 0.05, 2.6], -Math.PI / 2, { load: P.white });
-  neem(b, 9.5, [-17.6, 0, 7.6], { seed: 4 });
-  neem(b, 8.5, [18.6, 0, 8.4], { seed: 7 });
+  neem(b, 9.5, [-17.6, 0, 7.6], { detail: 0, seed: 4 });
+  neem(b, 8.5, [18.6, 0, 8.4], { detail: 0, seed: 7 });
   b.collider(0.7, 0.7, { at: [-17.6, 0, 7.6] });
   b.collider(0.7, 0.7, { at: [18.6, 0, 8.4] });
   people(b, [[-13.6, 0.05, 6.8], [-12.4, 0.05, 7.6], [-14.2, 0.05, 8.4], [5.4, 0.05, 7.4], [-6.4, PY, -5.6], [-10.5, PY, -6.6]]);

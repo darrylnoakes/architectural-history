@@ -129,7 +129,7 @@ function build(b: Builder): void {
   });
   b.collider(3.4, 2, { at: [8.6, 0, 14.2] });
 
-  neem(b, 9.5, [14.6, 0, 14.8], { seed: 8 });
+  neem(b, 9.5, [14.6, 0, 14.8], { detail: 0, seed: 8 });
   cycleRickshaw(b, [0.4, 0.06, 16.4], Math.PI / 2);
   cycleRickshaw(b, [3.6, 0.06, 17.2], Math.PI / 2, { color: P.doorGreen });
   people(b, [[-7.6, 0.06, 9.0], [-9.2, 0.06, 9.3], [2.4, 0.3, 0.2], [9.8, 0.06, 16.9], [-14, 0.3, -1], [11.6, 0.3, -3]]);

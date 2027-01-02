@@ -53,8 +53,8 @@ export const birlaTemple: BuildingDef = {
     }
     J.put(b, white);
     for (const z of [14.6, 17.5, 20.4]) b.cone(0.16, 1.5, tint(P.water, 0.22), { at: [0, 0.35, z], segs: 5 });
-    neem(b, 9, [16.6, 0, 22.6], { seed: 5 });
-    neem(b, 8, [-15.8, 0, 21.4], { seed: 9 });
+    neem(b, 9, [16.6, 0, 22.6], { detail: 0, seed: 5 });
+    neem(b, 8, [-15.8, 0, 21.4], { detail: 0, seed: 9 });
     b.tree(6, { at: [-9.5, 0, 25.4], kind: 'cypress' }).tree(6, { at: [9.5, 0, 25.4], kind: 'cypress' });
 
     // ---- the terrace and steps

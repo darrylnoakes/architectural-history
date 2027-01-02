@@ -113,7 +113,7 @@ export const carvedBazaar: BuildingDef = {
       flats(b, [[0, 0.88, HW, 0.1], [0, 3.02, HW, 0.12]], lite, [h.mid, H1 + 0.02, BZ], '+z', 0.04);
       // the pierced panels: three patterns, one to a plot
       const cells: [number, number, number, number][] = [];
-      const cols = jali === 2 ? 5 : 4, rows = jali === 1 ? 2 : 3;
+      const cols = jali === 2 ? 5 : b.variant ? 3 : 4, rows = jali === 1 || b.variant ? 2 : 3;
       for (let i = 0; i < n; i++) for (let u = 0; u < cols; u++) for (let v = 0; v < rows; v++) {
         const cw = (w - 0.4) / cols, ch = 0.66 / rows, odd = jali === 2 && v % 2 ? 0.5 : 0;
         if (odd && u === cols - 1) continue;
@@ -132,7 +132,7 @@ export const carvedBazaar: BuildingDef = {
       for (const u of scr) {
         opening(b, w - 0.36, 1.95, 'cusped', lite, [u, H1 + 0.97, BZ - 0.12], '+z', 0);
         const d: [number, number, number, number][] = [];
-        for (let p = 0; p < 4; p++) for (let q = 0; q < 4; q++) d.push([(p - 1.5) * (w - 0.36) * 0.21, 0.23 + q * 0.33, (w - 0.36) * 0.17, 0.26]);
+        for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) d.push([(p - 1) * (w - 0.36) * 0.28, 0.27 + q * 0.43, (w - 0.36) * 0.23, 0.35]);
         diamonds(b, d, hole, [u, H1 + 0.97, BZ - 0.12], '+z', 0.012);
       }
     });
@@ -237,7 +237,8 @@ export const carvedBazaar: BuildingDef = {
     flats(b, [-12, -6, 6, 12].map((u): [number, number, number, number] => [u, 2.6, 0.7, 0.5]), P.windowDark, [0, 0, -14], '-z', 0.03);
     for (const u of [-9, 0, 9]) leaves(b, 1.1, 2.0, wood, [u, 0.05, -14], '-z', 0.03);
     if (back) flats(b, [-11, -5.5, 0, 5.5, 11].map((u): [number, number, number, number] => [u, 5.0, 0.8, 1.2]), P.windowDark, [0, 0, -14], '-z', 0.03);
-    b.tree(4.2, { at: [3.6, 0, -2.4], color: P.leafDark });
+    b.cyl(0.16, 1.9, P.bark, { at: [3.6, 0, -2.4], segs: 5 });
+    b.blob(1.5, P.leafDark, { at: [3.6, 2.9, -2.4], detail: 1, stretch: [1, 0.85, 1] });
     boxes(b, [[-7.6, -6.4, 0.04, 0.9, -3.4, -2.2], [-6.3, -5.4, 0.04, 0.7, -3.3, -2.5]], P.jurakuWall);
 
     // ---- the shops: one shut with boards, the others open to the street
@@ -363,7 +364,7 @@ function modern(b: Builder, shops: { x: number; w: number; bw: number }[], steel
     strokes(b, w * 0.5, H * 0.24, P.black, [h.mid + w * 0.16, y + H * 0.14, z + 0.08], '+z', 'i' + i, { off: 0.012 });
   });
   // cables looped in bundles from house to house
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < (b.variant ? 3 : 6); k++) {
     let u = -16;
     for (let q = 0; u < 15.9; q++) {
       const v = Math.min(16, u + 4 + ((k * 3 + q * 5) % 4) * 1.6);

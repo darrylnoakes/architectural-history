@@ -111,8 +111,8 @@ export const museum: BuildingDef = {
       b.beam([s * 3.4, 0.5, 13.2], [s * 11, 0.5, 13.2], 0.06, 0.08, P.castIron);
       b.collider(7.8, 0.3, { at: [s * 7.2, 0, 13.2] });
     });
-    neem(b, 9, [-12.6, 0, -9.2], { seed: 4 });
-    neem(b, 7.5, [-13, 0, 10.4], { seed: 9 });
+    neem(b, 9, [-12.6, 0, -9.2], { detail: 0, seed: 4 });
+    neem(b, 7.5, [-13, 0, 10.4], { detail: 0, seed: 9 });
 
     // ---- the collection, or what came after it
     if (!b.since(1930)) {

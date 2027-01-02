@@ -151,7 +151,7 @@ export const industrialEstate: BuildingDef = {
       bars(b, [[[x, 0, z], [x, 6.4, z], 0.16], [[x, 6.3, z], [x * 0.68, 6.6, z], 0.08]], P.concreteDark);
       b.box(1.0, 0.1, 0.24, P.windowLit, { at: [x * 0.62, 6.5, z], jitter: false }); b.light([x * 0.6, 0, z], 7, 0xdfeaff);
     }
-    neem(b, 7.5, [-16.6, 0, 20.4], { seed: 6 });
+    neem(b, 7.5, [-16.6, 0, 20.4], { detail: 0, seed: 6 });
     for (const [x, , z, w, , d] of W) b.collider(w, d, { at: [x, 0, z] });
     b.collider(4.2, 2.6, { at: T }); b.collider(6.8, 3.6, { at: [-25.6, 0, 20.4] });
 

@@ -137,7 +137,7 @@ export const tughluqMosque: BuildingDef = {
     b.sym((s) => b.extrude([[z1 - 0.2, 0], [z1 + 4.2, 0], [z1 + 4.2, 0.3], [z1 - 0.2, BASE + 0.3]], 0.4, white, { at: [s * 1.8, 0, 0], rotY: -Math.PI / 2 }));
 
     // ---- a neem outside, lamps in the gate and the niche
-    neem(b, 7.5, [-13.2, 0, 19.2], { seed: 5 });
+    neem(b, 7.5, [-13.2, 0, 19.2], { detail: 0, seed: 5 });
     flat(b, [rectOutline(0, 0, 0.4, 0.5)], shade, { at: [1.95, BASE + 1.6, z1 + 0.78] });
     oilLamp(b, [1.95, BASE + 1.65, z1 + 0.85], 3.5, 0);
     oilLamp(b, [1.1, BASE + 1.7, zq + 0.42], 3.5, BASE);
