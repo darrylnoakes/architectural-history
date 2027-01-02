@@ -37,6 +37,22 @@ export function fieldLayout(size: [number, number] | undefined, style: FieldStyl
   return { block, across: Math.max(1, Math.round(block / w)), along: Math.max(1, Math.round(block / l)), wander: style?.wander ?? 0.5 };
 }
 
+const changed = new Map<Era, Map<number, Era>>();
+/** An era with its fields as they are in one of its years (see `Era.env.fieldChanges`): the era itself if nothing has changed yet. */
+export function fieldsIn(era: Era, year: number): Era {
+  const past = era.env.fieldChanges?.filter((c) => c.from <= year);
+  if (!past?.length) return era;
+  let of = changed.get(era);
+  if (!of) changed.set(era, (of = new Map()));
+  let now = of.get(past.length);
+  if (!now) {
+    const env = { ...era.env };
+    for (const { from: _, ...fields } of past) Object.assign(env, fields);
+    of.set(past.length, (now = { ...era, id: `${era.id}@${past[past.length - 1].from}`, env }));
+  }
+  return now;
+}
+
 export interface FieldAt {
   /** Which field: a number 0..1 that is its own. */
   id: number;

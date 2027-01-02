@@ -253,6 +253,8 @@ function propKind(id: string): Kind {
 
 const things: Thing[] = [];
 site.props.forEach((prop, i) => {
+  // paving that a site lays itself is the surface of its streets and yards, and everything there stands on it
+  if (/^paving-/.test(prop.id)) return;
   const b = new Builder(77 + i);
   try {
     prop.build(b, () => 0);
@@ -396,7 +398,8 @@ function toStreet(x: number, z: number, year: number): number {
 
 /** The engine's woodland, as apps/town/src/world/scenery.ts scatters it (at its fullest count). */
 const trees: { k: number; score: number }[] = [];
-if (!process.env.NO_TREES) {
+// (a region that plants every tree itself, as a prop, lists no kinds)
+if (!process.env.NO_TREES && site.trees.length) {
   const rng = mulberry32(4242);
   const radii = region.plots.map((p) => {
     const lin = region.lineages.find((l) => l.id === p.lineage);
