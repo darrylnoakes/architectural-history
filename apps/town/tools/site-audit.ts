@@ -414,7 +414,8 @@ if (!process.env.NO_TREES && site.trees.length) {
     for (let i = 0; i < region.plots.length; i++) if (radii[i] && Math.hypot(x - region.plots[i].x, z - region.plots[i].z) < radii[i]) return true;
     return false;
   };
-  const COUNT = 2200;
+  // (a site that plants its own woods gives the engine no mix, and it draws none)
+  const COUNT = site.trees.length ? 2200 : 0;
   let guard = 0;
   while (trees.length < COUNT && guard++ < COUNT * 30) {
     const r = 30 + 620 * Math.pow(rng(), 0.72);
@@ -591,6 +592,8 @@ for (const year of years) {
       for (const k of t.stuff) layer[k] = id;
     }
   });
+  // (by each bridge's own cells: a deck laid on an older bridge hides it from the map of decks)
+  for (const t of things) if (wet.get(t.id) === false && t.from <= year && t.to > year && t.stuff.some((k) => L.dugSite[k] || L.dugPlot[k] || river[k])) wet.set(t.id, true);
   const era = eraAt(year);
   const st = STREET_STYLES[era.env.streets];
   site.roads.forEach((r, n) => {
@@ -626,7 +629,6 @@ for (const year of years) {
       const ds = L.dugSite[k];
       const dp = L.dugPlot[k];
       const water = ds ? 'site:' + name(ds) : dp ? name(dp) : river[k] ? 'river' : '';
-      if (d && water && wet.has(name(d))) wet.set(name(d), true);
       if (p) {
         const P = things[p - 1];
         if (L.plot2[k]) note('plot/plot', P.id, name(L.plot2[k]), k, year);

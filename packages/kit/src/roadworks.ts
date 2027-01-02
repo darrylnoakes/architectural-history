@@ -50,6 +50,10 @@ export interface RoadworksOpts {
 export interface RampOpts {
   /** Lanes of each slip road. */
   lanes?: 1 | 2;
+  /** Length of the extra lanes where slip roads leave and join, as a share of today's (default 1). Junctions of the 1950s made do with half. */
+  run?: number;
+  /** Solid lines along the edges of the slip roads. If not given they have them where the main road has, and on a city avenue. */
+  edgeLines?: boolean;
 }
 export type Control = 'signals' | 'stop' | 'none';
 
@@ -77,7 +81,7 @@ export class Roadworks extends RoadNet {
   private slipStyle(o: RampOpts, main: Way): RoadStyle {
     // (a slip road is paved as the road it leaves, so that they share one surface where they meet)
     const s = o.lanes === 2 ? ROADS.slip2 : ROADS.slip;
-    return { ...s, surface: main.style.surface, line: main.style.line, hard: main.style.hard, girder: main.style.girder, parapet: main.style.parapet, rail: main.style.rail, slope: main.style.slope };
+    return { ...s, edgeLines: o.edgeLines ?? (s.edgeLines && (main.style.edgeLines || main.style.medianKind === 'kerb')), inner: main.style.inner, surface: main.style.surface, line: main.style.line, hard: main.style.hard, girder: main.style.girder, parapet: main.style.parapet, rail: main.style.rail, slope: main.style.slope };
   }
   /** Offset to the right of the way traffic runs (`dir`) of the middle of an extra lane beside the lanes. */
   private beside(w: Way, slip: RoadStyle): number {
@@ -182,9 +186,9 @@ export class Roadworks extends RoadNet {
   }
 
   /** Lengths of the extra lanes: a lane to slow down in is shorter than one to gather speed in. */
-  private lanesFor(main: Way, leaves: boolean): { lane: number; taper: number } {
+  private lanesFor(main: Way, leaves: boolean, share = 1): { lane: number; taper: number } {
     const old = main.style.surface !== TAR && !this.o.american;
-    const k = old ? 0.5 : main.style.lane < 3.5 ? 0.65 : 1;
+    const k = share * (old ? 0.5 : main.style.lane < 3.5 ? 0.65 : 1);
     const out = leaves === this.drive > 0;
     return out ? { lane: 120 * k, taper: 65 * k } : { lane: 190 * k, taper: 75 * k };
   }
@@ -234,7 +238,7 @@ export class Roadworks extends RoadNet {
         const joins = go > 0;
         const arrives = joins !== this.drive > 0;
         const tee: LinkEnd = { way: minor, kind: 'tee', corner: 13, ...(arrives ? { flare: 3.4 } : {}) };
-        const merge: LinkEnd = { way: main, kind: 'merge', ...this.lanesFor(main, !joins) };
+        const merge: LinkEnd = { way: main, kind: 'merge', ...this.lanesFor(main, !joins, o.run) };
         const w = this.link(lineOf(pts), st, joins ? tee : merge, joins ? merge : tee, { id: `${main.id}-slip-${side > 0 ? 'a' : 'b'}${joins ? 2 : 1}` });
         out.push(w);
         if (arrives) ends.push({ way: w, stop: joins ? -1 : 1 });
@@ -334,7 +338,7 @@ export class Roadworks extends RoadNet {
         outer = this.sweep(q, dq, sq - dq * (R * 2 + run), this.beside(q, st), p, dp, sp + dp * (R * 2 + run), this.beside(p, st), (t) => [{ turn: t / 2, r: 90, ease: 40 }, { run }, { turn: t / 2, r: 90, ease: 40 }]);
         if (Math.min(...outer.map(([x, z]) => Math.hypot(x - mx, z - mz))) > clear && this.gentle(outer, q, p)) break;
       }
-      out.push(this.link(lineOf(outer), st, { way: q, kind: 'merge', ...this.lanesFor(q, true) }, { way: p, kind: 'merge', ...this.lanesFor(p, false) }, { id: `outer-${out.length}` }));
+      out.push(this.link(lineOf(outer), st, { way: q, kind: 'merge', ...this.lanesFor(q, true, o.run) }, { way: p, kind: 'merge', ...this.lanesFor(p, false, o.run) }, { id: `outer-${out.length}` }));
     }
     for (const [k, e] of ends) if (e.join !== undefined && e.leave !== undefined) this.weave(k[0] === 'a' ? a : b, (k.endsWith('-1') ? -1 : 1) as 1 | -1, e.join, e.leave, st.lanes * st.lane);
     return out;
@@ -378,7 +382,7 @@ export class Roadworks extends RoadNet {
       const [lx, lz] = pts[pts.length - 1];
       const sLoop = minor.line.beside(lx, lz).s;
       const exits = this.drive > 0;
-      const loop = this.link(lineOf(pts), st, { way: main, kind: 'merge', ...this.lanesFor(main, true) }, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? { flare: 3.4 } : {}) }, { id: `loop-${dir}` });
+      const loop = this.link(lineOf(pts), st, { way: main, kind: 'merge', ...this.lanesFor(main, true, o.run) }, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? { flare: 3.4 } : {}) }, { id: `loop-${dir}` });
       // beside it the other slip road, round the outside of the loop
       // (far enough from it for the small corners between the two)
       const sep = st.lanes * st.lane + 2 * st.strip + 3.4 + 9.5;
@@ -392,7 +396,7 @@ export class Roadworks extends RoadNet {
         r = this.reach(x, z, h, main, dir, off, { merge: 38, r0: 75, r1: 180, lead });
         if (Math.min(...r.pts.filter(([u, v]) => Math.hypot(u - x, v - z) > lead * 0.7).map(([u, v]) => Math.hypot(u - mx, v - mz))) > clear) break;
       }
-      const outer = this.link(lineOf(r.pts), st, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? {} : { flare: 3.4 }) }, { way: main, kind: 'merge', ...this.lanesFor(main, false) }, { id: `outer-${dir}` });
+      const outer = this.link(lineOf(r.pts), st, { way: minor, kind: 'tee', corner: [12, 4], ...(exits ? {} : { flare: 3.4 }) }, { way: main, kind: 'merge', ...this.lanesFor(main, false, o.run) }, { id: `outer-${dir}` });
       this.terminal(minor, (sLoop + sOut) / 2, [exits ? { way: loop, stop: 1 } : { way: outer, stop: -1 }], o.control ?? 'stop');
       out.push(loop, outer);
     }
@@ -876,7 +880,7 @@ export class Roadworks extends RoadNet {
     });
   }
   /** A gantry with direction signs over one side of a road, for traffic in direction `dir` along its line. */
-  gantry(w: Way, where: number | [number, number], dir: 1 | -1 = 1, o: { exit?: boolean; style?: 'lattice' | 'beam'; arm?: boolean; color?: number } = {}): this {
+  gantry(w: Way, where: number | [number, number], dir: 1 | -1 = 1, o: { exit?: boolean; style?: 'lattice' | 'beam'; arm?: boolean; color?: number; tab?: boolean } = {}): this {
     const s = typeof where === 'number' ? where : w.line.beside(...where).s;
     const side = (dir * this.drive) as 1 | -1;
     const color = o.color ?? this.sign;
@@ -892,7 +896,7 @@ export class Roadworks extends RoadNet {
       const over = (a: number, b: number, h: number, look: SignLook) => boards.push({ z0: m > 0 ? a : -b, z1: m > 0 ? b : -a, h, look });
       if (o.exit) {
         over(mid + 0.5, lane(t.lanes) - 0.9, 2.7, { color, arrow: 'down', lines: 2, shield: this.o.american ? 0x24528f : undefined });
-        over(lane(t.lanes) - 0.4, Math.min(outer - 0.4, lane(t.lanes) + 4.4), 2.9, { color, arrow: m > 0 ? 'right' : 'left', lines: 3, tab: this.o.american });
+        over(lane(t.lanes) - 0.4, Math.min(outer - 0.4, lane(t.lanes) + 4.4), 2.9, { color, arrow: m > 0 ? 'right' : 'left', lines: 3, tab: o.tab ?? this.o.american });
       } else for (let i = 0; i < t.lanes; i++) over(lane(i) + 0.35, lane(i + 1) - 0.35, 2.2, { color, arrow: 'down', lines: 2 });
       const foot = (off: number) => {
         const p = F(0, 0, off * m);
@@ -926,9 +930,10 @@ export class Roadworks extends RoadNet {
 
   /**
    * Lamp columns along a road: in the median with an arm each way, or along the edges. `from`, `to` are distances; by
-   * default the whole road.
+   * default the whole road. `light` is the colour of the lamps: bluish white for mercury vapour, orange for sodium,
+   * cold white for LEDs; `pole` that of the columns.
    */
-  lamps(w: Way, o: { every?: number; where?: 'median' | 'right' | 'left' | 'both'; h?: number; from?: number; to?: number; age?: 'modern' | '1960' | '1935'; reach?: number } = {}): this {
+  lamps(w: Way, o: { every?: number; where?: 'median' | 'right' | 'left' | 'both'; h?: number; from?: number; to?: number; age?: 'modern' | '1960' | '1935'; reach?: number; light?: number; pole?: number } = {}): this {
     const every = o.every ?? 38;
     const age = o.age ?? (this.o.age === '1930s' ? '1935' : this.o.age === '1950s' || this.o.age === '1970s' ? '1960' : 'modern');
     this.later.push((L, b) => {
@@ -944,14 +949,14 @@ export class Roadworks extends RoadNet {
             return r.past === 0 && r.s > q.s0 - 2 && r.s < q.s1 + 2 && Math.abs(r.off) < v.outer(1, r.s) + 3 && v.line.at(r.s).y > w.line.at(s).y + 3;
           }))) continue;
           const F = w.frame(s, 0);
-          lampColumn(L, this.lit, b, F, { h: o.h ?? 11, double: true, age, reach: o.reach ?? 2.4 });
+          lampColumn(L, this.lit, b, F, { h: o.h ?? 11, double: true, age, reach: o.reach ?? 2.4, light: o.light, pole: o.pole });
           continue;
         }
         for (const k of where === 'both' ? ([1, -1] as const) : where === 'right' ? ([1] as const) : ([-1] as const)) {
           if (where === 'both' && n % 2 === (k > 0 ? 0 : 1)) continue;
           if (w.mouths[k > 0 ? '1' : '-1'].some(([a, c]) => s > a - 1 && s < c + 1)) continue;
           const F = w.frame(s, k * (w.outer(k, s) + (w.onSpan(s) ? 0.2 : w.style.walk ? 0.5 : 0.8)), k);
-          lampColumn(L, this.lit, b, F, { h: o.h ?? 9, age, reach: o.reach ?? 2 });
+          lampColumn(L, this.lit, b, F, { h: o.h ?? 9, age, reach: o.reach ?? 2, light: o.light, pole: o.pole });
         }
       }
     });
@@ -1221,6 +1226,8 @@ export interface RoadPlan {
   prop(id: string, since?: number, until?: number): SiteProp;
   /** Their traffic as another, so that the cars can change with the age while the road stays. */
   trafficProp(id: string, since?: number, until?: number, o?: TrafficOpts): SiteProp;
+  /** Things put up along the finished roads, in years of their own: lamps that are changed while the road stays. */
+  extraProp(id: string, since: number | undefined, until: number | undefined, add: (w: Roadworks) => void): SiteProp;
   /** Circles for `site.clearings`. */
   clearings(ground?: Ground, margin?: number): { x: number; z: number; r: number }[];
   /** Rectangles for `site.detailPatches`, so that the land is meshed finely enough beside the banks. */
@@ -1251,6 +1258,7 @@ export function roadworks(o: RoadworksOpts, plan: (w: Roadworks) => void): RoadP
     traffic: (b, ground, t) => on(ground).traffic(b, t),
     prop: (id, since, until) => ({ id, ...span(since, until), build: (b, ground) => on(ground).draw(b) }),
     trafficProp: (id, since, until, t) => ({ id, ...span(since, until), build: (b, ground) => on(ground).traffic(b, t) }),
+    extraProp: (id, since, until, add) => ({ id, ...span(since, until), build: (b, ground) => on(ground).drawExtra(b, () => add(on(ground))) }),
     clearings: (ground = flat, margin) => on(ground).clearings(margin),
     patches({ step = 3, margin = 12, within } = {}) {
       const w = on(flat);

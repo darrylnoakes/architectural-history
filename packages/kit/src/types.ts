@@ -145,6 +145,8 @@ export interface Era {
   /** Hints for the landscape renderer. */
   env: {
     streets: StreetSurface;
+    /** Colour of the line painted down the middle of the streets, if not white. */
+    streetLine?: number;
     /** 0 = open farmland, 1 = wildwood. */
     treeCover: number;
     /** Ground colour inside the settlement. */
@@ -436,8 +438,12 @@ export interface Site {
   /**
    * How fertile the ground is at a point, 0..1 (1 everywhere if not given). Where it is 0 nothing is
    * farmed in any era and the open ground is `barren` instead of grass: the desert beside the Nile.
+   * `year` is the middle of the era being painted (not given when a question is about all ages), for
+   * land that is taken out of the plough, such as the ground inside a motorway junction.
    */
-  fertile?(x: number, z: number): number;
+  fertile?(x: number, z: number, year?: number): number;
+  /** The floor of woods the site plants itself: its color, and how much of it shows at a point (0..1) in the middle of an era. Nothing is farmed there. */
+  woodFloor?: { color: number; at(x: number, z: number, year: number): number };
   /** The colours of barren ground: sand, the gravel that lies on it in patches, and the rock of high ground. */
   barren?: [number, number, number];
   roads: Road[];

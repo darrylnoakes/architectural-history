@@ -39,6 +39,8 @@ export interface RoadStyle {
   dash: [number, number];
   /** Middle line of a single road. */
   centre?: 'broken' | 'double' | 'none';
+  /** Colour of that middle line, if not `line` (yellow in the United States since the early 1970s). */
+  middle?: number;
   edgeLines: boolean;
   /** Joints across concrete paving. */
   joints?: boolean;
