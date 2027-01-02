@@ -58,9 +58,6 @@ plot/no-street | centro-1 | | - | the shopping centre stands at the back of its 
 # ---- the old streets paved from wall to wall, and the alleys
 # Before the pavements of the eighteenth century the engine draws only the middle of a street. The region lays paving
 # under it from house front to house front, and paves the alleys, which are only three metres wide.
-scenery/street | paving-* | * | - | the paving of the street itself, laid under the carriageway and out to the houses
-scenery/scenery | paving-* | houses-* | 15 | the houses stand with their feet on the paving of their street
-plot/scenery | * | paving-* | 27 | the front of the building stands on the paving of its street
 
 # ---- the fast roads, which are drawn by props
 scenery/scenery | road-* | traffic-* | - | the traffic on the road
@@ -76,6 +73,5 @@ plot/street | footbridge | lungofiume | 7 | the steps of the footbridge come dow
 plot/pavement | footbridge | lungofiume | 4 | the steps of the footbridge come down on the walk along the river wall
 scenery/scenery | country-* | country-* | 6 | the fields are drawn in four quarters: the hedge on the line between two of them belongs to both
 scenery/scenery | country-* | country-last-fields | 180 | rows of trees and vines standing in those fields: the one prop draws the trees, the other the sown ground under them
-scenery/scenery | paving-* | lanterns-* | 5 | the street lamps of the old town stand on its paving
 scenery/scenery | crane-* | building-plot-* | 5 | the crane stands on the plot where it is building
 scenery/scenery | yards-* | country-* | 21 | a few vines and trees of the old fields, far apart, still stand in the new gardens for the three to fourteen years until the country is laid out again
