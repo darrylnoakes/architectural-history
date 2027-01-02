@@ -60,7 +60,6 @@ export const vaultedSuq: BuildingDef = {
     { year: 1958, note: 'In July 1948 Israeli forces took the town, and on the army’s order most of its Arab inhabitants, the shopkeepers among them, were expelled eastwards. The model supposes that immigrants, many of whom came to the town from Bulgaria and North Africa, and some of the Arab families who had stayed kept shop here afterwards. In the 1950s the authorities declared much of the old town unsafe and pulled it down, and the three bays at the back went with it (the year stands for the decade). Stalls under tin awnings fill the space.' },
   ],
   build(b) {
-    b.noCollide();
     const iron = b.since(1880), quake = b.since(1927), cleared = b.since(1958), cut = b.cutaway;
     const stone = P.mizziLimestone, plaster = P.vaultPlaster;
     const ground = mix(P.hamraSoil, P.wadiGravel, 0.8);
@@ -100,6 +99,7 @@ export const vaultedSuq: BuildingDef = {
       boxes(b, [[CX + s * 2.75 - 0.65, CX + s * 2.75 + 0.65, 0, 0.6, gz, gz + 0.55]], stone);
       b.collider((W - GW) / 2, 1, { at: [CX + s * (W + GW) / 4, 0, gz - 0.5] });
       b.box(0.1, 3.2, 1.45, P.cedarBeam, { at: [CX + s * 1.5, 0.06, gz - 1.75], ...Q });
+      b.collider(0.1, 1.45, { at: [CX + s * 1.5, 0, gz - 1.75] }); // the gate leaf, folded back
     });
     const bz = zb(bays);
     if (!cleared) {
@@ -124,6 +124,7 @@ export const vaultedSuq: BuildingDef = {
     opening(b, 0.8, 1.2, 'pointed', P.windowDark, [(rx0 + rx1) / 2, HR + 1.2, rz1], '+z', 0.04);
     b.stairs(1.1, HR, 7.4, 19, stone, { at: [CX - X - 0.55, 0, zb(3.1)], jitter: false });
     b.collider(1.1, 5, { at: [CX - X - 0.55, 0, zb(3.4)] });
+    b.collider(1.1, 1.5, { at: [CX - X - 0.55, 0, zb(3.4) + 3.25] }); // its lower steps, down to about 1 m
     boxes(b, [[-13.4 + 0.0, -12.9, 0.02, 0.5, 13.4, 14.4]], stone);
 
     // ---- what the shops sell, and their shutters
@@ -171,16 +172,22 @@ export const vaultedSuq: BuildingDef = {
       const fold: [number, number, number, number] = [4.6, 12.0, -7.6, -1.4];
       boxes(b, [0.45, 0.95].flatMap((y): Box6[] => [[fold[0], fold[1], y, y + 0.08, fold[2] - 0.03, fold[2] + 0.03], [fold[0], fold[1] - 1.6, y, y + 0.08, fold[3] - 0.03, fold[3] + 0.03], [fold[0] - 0.03, fold[0] + 0.03, y, y + 0.08, fold[2], fold[3]], [fold[1] - 0.03, fold[1] + 0.03, y, y + 0.08, fold[2], fold[3]]]), P.stockadeTimber);
       boxes(b, [0, 1, 2, 3].flatMap((i): Box6[] => { const x = fold[0] + (i * (fold[1] - fold[0])) / 3; return [[x - 0.06, x + 0.06, 0, 1.15, fold[2] - 0.06, fold[2] + 0.06], [x - 0.06, x + 0.06, 0, 1.15, fold[3] - 0.06, fold[3] + 0.06]]; }), P.cedarBeam);
+      // the hurdles, with the gap left at the front corner
+      b.collider(fold[1] - fold[0], 0.12, { at: [(fold[0] + fold[1]) / 2, 0, fold[2]] }); b.collider(fold[1] - fold[0] - 1.6, 0.12, { at: [(fold[0] + fold[1] - 1.6) / 2, 0, fold[3]] });
+      for (const x of [fold[0], fold[1]]) b.collider(0.12, fold[3] - fold[2], { at: [x, 0, (fold[2] + fold[3]) / 2] });
       [[5.6, -6.4, 0.4], [6.7, -5.2, 1.9], [5.8, -3.6, 3.0], [7.9, -6.5, 5.1], [8.4, -4.2, 0.9], [9.8, -5.6, 2.4], [10.9, -3.4, 4.0]].forEach(([x, z, r], i) => (i % 3 === 1 ? goat(b, [x, 0.02, z], r) : sheep(b, [x, 0.02, z], r, { grazing: i % 2 === 0 })));
       goat(b, [13.4, 0.02, 0.6], 2.0); goat(b, [14.3, 0.02, 1.4], 2.6, { grazing: true });
       donkey(b, [2.2, 0.02, 1.2], 1.2, { panniers: true });
       tent(b, [6.6, 0.02, -13.6], 0, { w: 7.5, d: 3.4 });
+      // its back and ends; the front is open
+      b.collider(7.5, 0.2, { at: [6.6, 0, -15.25] }); for (const s of [-1, 1]) b.collider(0.2, 1.9, { at: [6.6 + s * 3.7, 0, -14.4] });
       heap(b, [10.8, 0.02, 1.6], 0.95, P.barleyField, 0.7); sack(b, [9.4, 0.02, 2.2], tint(P.linenSail, -0.1)); sack(b, [9.9, 0.02, 2.9], tint(P.linenSail, -0.06), 1);
       [[4.9, 5.6, P.linenSail], [7.5, 6.9, 0x8a5a42], [10.2, 6.4, 0x5e7382], [3.4, -3.4, P.linenSail], [11.2, -0.4, 0x3a3430], [12.6, 1.8, 0x8a5a42], [5.2, -11.2, P.linenSail]].forEach(([x, z, c], i) => person(b, [x, 0.02, z], c, { head: [P.white, 0xb23b32, P.white][i % 3] }));
       return;
     }
     // after about 1927: stalls on trestles, first under cloth and then under tin
     const stall = (x: number, z: number, i: number, tin: boolean) => {
+      b.collider(2.8, 1.1, { at: [x, 0, z] });
       b.loose(() => {
         boxes(b, [[x - 1.4, x + 1.4, 0.72, 0.8, z - 0.55, z + 0.55]], P.stockadeTimber);
         boxes(b, [-1, 1].flatMap((e): Box6[] => [[x + e * 1.25 - 0.05, x + e * 1.25 + 0.05, 0, 0.72, z - 0.45, z + 0.45]]), P.cedarBeam);
@@ -199,6 +206,7 @@ export const vaultedSuq: BuildingDef = {
     // ---- after 1958: the cut end patched in concrete block, tin stalls on the ground of the lost bays
     const cz = zb(4);
     pierced(b, -X, X, HR + 0.45, 0.35, P.concreteRaw, [{ x: 0, w: A * 2 - 0.1, h: 3.4, head: 'flat' }], [CX, 0, cz - 0.35], '-z', {});
+    b.sym((s) => b.collider(X - A + 0.05, 0.35, { at: [CX + s * (X + A - 0.05) / 2, 0, cz - 0.175] }));
     for (let i = 0; i < 4; i++) stall(CX - 2.7 + (i % 2) * 5.4, zb(5) - 0.6 - Math.floor(i / 2) * 4.6, i + 3, true);
     floors(b, [[CX - X, CX + X, zb(7) - 0.8, cz - 0.35]], 0.045, P.cementPatch);
     bales(b, [[CX - 4.4, 0.05, cz - 1.4, 1.1, 0.9, 0.8]], P.barleyField);

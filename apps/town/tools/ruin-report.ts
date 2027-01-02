@@ -1,150 +1,73 @@
-// What becomes of each building when it stands as a ruin, and a fingerprint of its shape.
-//   cd apps/town && npx tsx tools/ruin-report.ts <region> [lineage]
-//     one line per building: its triangles, how many are carried off (loose), how many go as floors and
-//     flat roofs (slab), how many stand whole (lasting), and a sum over every corner and colour that does
-//     not depend on the order the pieces were made in. Marking a helper loose or lasting must leave the
-//     triangle count and the sum of every building as they were: compare two runs with diff. The last
-//     figure is how tall the ruin takes the building to have stood, against a house of two storeys.
-//   cd apps/town && npx tsx tools/ruin-report.ts <region> <lineage> <building>
-//     the pieces of one building, largest first, with the fate of each
-//   cd apps/town && npx tsx tools/ruin-report.ts <region> [lineage] --tall
-//     pieces that may be solid ground and are not marked so: broad, squat, taller than a man, standing on
-//     the ground, and cut down like a wall in the ruin. Rock, a bank, a mound or a filled podium among
-//     them wants `b.solid(...)`; the body of a house does not.
-import * as THREE from 'three';
-import { construct, type Built, type Region } from '@ah/kit';
-import england from '@ah/england';
-import italy from '@ah/italy';
-import france from '@ah/france';
-import usa from '@ah/usa';
-import china from '@ah/china';
-import japan from '@ah/japan';
-import india from '@ah/india';
-import egypt from '@ah/egypt';
-import israel from '@ah/israel';
-import greece from '@ah/greece';
+// What is left of every building at each age of its ruin, and whether it can stand.
+//   cd apps/town && npx tsx tools/ruin-report.ts <region> [lineage] [building] [--all]
+// For a fresh wreck, a shell, broken walls and old stumps (5, 60, 200 and 900 years) it gives the
+// triangles against those of the whole building, and lists what is wrong:
+//   HANGS    a lump of fabric that touches nothing that reaches the ground: how big, and where
+//   SPILLS   rubble more than a metre and a half beyond the building
+//   COSTS    more than twice the triangles of the building, and more than 6,000
+//   NUMBERS  a position or colour that is not a number
+// `--all` prints a line for every building, not only those with something to say. Exit code 1 for NUMBERS.
+import { construct, constructRuin, type Region } from '@ah/kit';
 
-const regions: Record<string, Region> = { england, italy, france, usa, china, japan, india, egypt, israel, greece };
-const tall = process.argv.includes('--tall');
-const [regionId, onlyLineage, onlyStage] = process.argv.slice(2).filter((x) => !x.startsWith('--'));
-const region = regions[regionId];
-if (!region) {
-  console.error(`usage: ruin-report <${Object.keys(regions).join('|')}> [lineage] [building]`);
-  process.exit(1);
-}
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--')), all = process.argv.includes('--all');
+const [id, onlyLineage, onlyBuilding] = args;
+if (!id) { console.error('usage: npx tsx tools/ruin-report.ts <region> [lineage] [building] [--all]'); process.exit(2); }
+const region = (await import(`@ah/${id}`)).default as Region;
+const AGES = [5, 60, 200, 900], CELL = 0.3;
 
-const GONE = -32768;
-const SLAB = -32767;
-const WHOLE = 32767;
-const MASS = 32766;
-
-function meshes(b: Built): THREE.Mesh[] {
-  const out: THREE.Mesh[] = [];
-  b.object.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (m.isMesh && m.geometry.attributes.ruin) out.push(m);
-  });
+/** Lumps of a model that touch nothing reaching the ground: how many cells they fill, and where they are. */
+function hanging(pos: Float32Array): { n: number; x: number; y: number; z: number }[] {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < pos.length; i++) { const a = i % 3; if (pos[i] < lo[a]) lo[a] = pos[i]; if (pos[i] > hi[a]) hi[a] = pos[i]; }
+  const nx = Math.ceil((hi[0] - lo[0]) / CELL) + 3, ny = Math.ceil((hi[1] - lo[1]) / CELL) + 3, nz = Math.ceil((hi[2] - lo[2]) / CELL) + 3, room = new Uint8Array(nx * ny * nz);
+  for (let t = 0; t + 8 < pos.length; t += 9) {
+    const ax = pos[t + 3] - pos[t], ay = pos[t + 4] - pos[t + 1], az = pos[t + 5] - pos[t + 2], bx = pos[t + 6] - pos[t], by = pos[t + 7] - pos[t + 1], bz = pos[t + 8] - pos[t + 2];
+    const n = Math.max(1, Math.ceil(Math.sqrt(Math.max(ax * ax + ay * ay + az * az, bx * bx + by * by + bz * bz, (ax - bx) ** 2 + (ay - by) ** 2 + (az - bz) ** 2)) / (CELL * 0.9)));
+    for (let i = 0; i <= n; i++) for (let j = 0; i + j <= n; j++) {
+      const u = i / n, v = j / n;
+      room[(Math.floor((pos[t + 1] + ay * u + by * v - lo[1]) / CELL + 1) * nz + Math.floor((pos[t + 2] + az * u + bz * v - lo[2]) / CELL + 1)) * nx + Math.floor((pos[t] + ax * u + bx * v - lo[0]) / CELL + 1)] = 1;
+    }
+  }
+  const out: { n: number; x: number; y: number; z: number }[] = [], ground = Math.floor((0.35 - lo[1]) / CELL + 1), todo: number[] = [];
+  for (let start = 0; start < room.length; start++) {
+    if (room[start] !== 1) continue;
+    room[start] = 2; todo.push(start);
+    let n = 0, sx = 0, sy = 0, sz = 0, grounded = false;
+    while (todo.length) {
+      const c = todo.pop()!, i = c % nx, k = Math.floor(c / nx) % nz, j = Math.floor(c / (nx * nz));
+      n++; sx += i; sy += j; sz += k;
+      if (j <= ground) grounded = true;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let d = -1; d <= 1; d++) { const q = c + (a * nz + b) * nx + d; if (room[q] === 1) { room[q] = 2; todo.push(q); } }
+    }
+    if (!grounded && n > 3) out.push({ n, x: lo[0] + (sx / n - 0.5) * CELL, y: lo[1] + (sy / n - 0.5) * CELL, z: lo[2] + (sz / n - 0.5) * CELL });
+  }
   return out;
 }
 
-/** Triangles by fate, and the order-free sum. */
-function tally(b: Built) {
-  let tris = 0, loose = 0, slab = 0, lasting = 0, mass = 0, small = 0, sum = 0;
-  for (const m of meshes(b)) {
-    const pos = m.geometry.attributes.position.array as Float32Array;
-    const col = m.geometry.attributes.color.array as Float32Array;
-    const ruin = m.geometry.attributes.ruin.array as Int16Array;
-    const n = pos.length / 3;
-    tris += n / 3;
-    for (let i = 0; i < n; i++) {
-      const z = ruin[i * 4 + 2];
-      if (z === GONE) loose += 1 / 3;
-      else if (z === SLAB) slab += 1 / 3;
-      else if (z === WHOLE) lasting += 1 / 3;
-      else if (z === MASS) mass += 1 / 3;
-      else if (z > 0) small += 1 / 3;
-      // one number per corner from its place (to the millimetre) and colour, summed
-      let h = 2166136261;
-      for (const v of [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]) h = Math.imul(h ^ Math.round(v * 1000), 16777619);
-      for (const v of [col[i * 3], col[i * 3 + 1], col[i * 3 + 2]]) h = Math.imul(h ^ Math.round(v * 4096), 16777619);
-      sum = (sum + (h >>> 0)) % 4294967296;
-    }
-  }
-  return { tris: Math.round(tris), loose: Math.round(loose), slab: Math.round(slab), lasting: Math.round(lasting), mass: Math.round(mass), small: Math.round(small), sum };
-}
-
-function pieces(b: Built) {
-  const rows: string[] = [];
-  for (const m of meshes(b)) {
-    const pos = m.geometry.attributes.position.array as Float32Array;
-    const ruin = m.geometry.attributes.ruin.array as Int16Array;
-    for (const p of b.parts.filter((q) => q.kind === m.userData.kind)) {
-      const box = new THREE.Box3();
-      const v = new THREE.Vector3();
-      for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
-      // the fourth number holds the ground under the corner (2 cm steps from 30 m down) above three bits of the building's height
-      const z = ruin[p.start * 4 + 2];
-      let base = Infinity, baseTop = -Infinity;
-      for (let i = p.start; i < p.start + p.count; i++) { const g = (Math.floor((ruin[i * 4 + 3] + 32768) / 8) - 1500) * 2; if (g < base) base = g; if (g > baseTop) baseTop = g; }
-      const fate = z === GONE ? 'gone' : z === SLAB ? 'slab, gone' : z === WHOLE ? 'whole' : z === MASS ? 'mass, not cut' : z > 0 ? `small, foot ${(z / 100).toFixed(2)}` : `fabric, foot ${(Math.max(0, -z - 1) / 100).toFixed(2)}`;
-      const cut = z !== GONE && z !== SLAB && z !== WHOLE && z !== MASS;
-      const on = (base || baseTop ? `, on ${(base / 100).toFixed(2)}${baseTop > base ? `..${(baseTop / 100).toFixed(2)}` : ''}` : '') + (cut && (ruin[p.start * 4 + 3] + 32768) % 8 === 0 ? ', leans' : '');
-      const s = box.getSize(new THREE.Vector3());
-      const col = m.geometry.attributes.color.array as Float32Array;
-      const hex = [0, 1, 2].map((k) => Math.round(Math.min(1, Math.sqrt(col[p.start * 3 + k])) * 255).toString(16).padStart(2, '0')).join('');
-      rows.push(
-        `${String(p.count / 3).padStart(5)} tris  ${s.x.toFixed(1).padStart(5)} × ${s.y.toFixed(1).padStart(5)} × ${s.z.toFixed(1).padStart(5)}  y ${box.min.y.toFixed(2).padStart(6)}..${box.max.y.toFixed(2).padStart(6)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  ${m.userData.kind} #${hex}  ${fate}${on}`,
-      );
-    }
-  }
-  rows.sort((a, c) => parseInt(c) - parseInt(a));
-  return rows;
-}
-
-/** Pieces that are cut like walls but have the build of solid ground. */
-function tallOnes(b: Built): string[] {
-  const rows: string[] = [];
-  for (const m of meshes(b)) {
-    const pos = m.geometry.attributes.position.array as Float32Array;
-    const ruin = m.geometry.attributes.ruin.array as Int16Array;
-    const col = m.geometry.attributes.color.array as Float32Array;
-    for (const p of b.parts.filter((q) => q.kind === m.userData.kind)) {
-      const z = ruin[p.start * 4 + 2];
-      if (z === GONE || z === SLAB || z === WHOLE || z === MASS) continue;
-      const box = new THREE.Box3(), v = new THREE.Vector3();
-      for (let i = p.start; i < p.start + p.count; i++) box.expandByPoint(v.fromArray(pos, i * 3));
-      const s = box.getSize(new THREE.Vector3()), least = Math.min(s.x, s.z);
-      if (box.min.y > 0.5 || s.y <= 1.7 || least < 3 || s.y > 0.9 * least) continue;
-      const hex = [0, 1, 2].map((k) => Math.round(Math.min(1, Math.sqrt(col[p.start * 3 + k])) * 255).toString(16).padStart(2, '0')).join('');
-      rows.push(`    ${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)}  y ${box.min.y.toFixed(2)}..${box.max.y.toFixed(2)}  at ${((box.min.x + box.max.x) / 2).toFixed(1)}, ${((box.min.z + box.max.z) / 2).toFixed(1)}  #${hex}  ${p.count / 3} tris`);
-    }
-  }
-  return rows;
-}
-
-for (const lineage of region.lineages) {
-  if (onlyLineage && lineage.id !== onlyLineage) continue;
-  for (const stage of lineage.stages) {
-    const def = stage.def;
-    if (onlyStage && def.id !== onlyStage) continue;
-    if (tall) {
-      const rows = tallOnes(construct(def, 1, 0, false));
-      if (rows.length) console.log(`${lineage.id}/${def.id}\n${rows.join('\n')}`);
-      continue;
-    }
-    for (const variant of onlyStage ? [0] : [0, 1]) {
-      const built = construct(def, 1, variant, false);
-      if (onlyStage) {
-        console.log(pieces(built).join('\n'));
-        continue;
+let bad = 0, hangs = 0, seen = 0, was = 0;
+const now = [0, 0, 0, 0];
+for (const l of region.lineages) {
+  if (onlyLineage && l.id !== onlyLineage) continue;
+  for (const { def } of l.stages) {
+    if (onlyBuilding && def.id !== onlyBuilding) continue;
+    const whole = construct(def, 3, 0, false), wrong: string[] = [], tris: number[] = [];
+    seen++; was += whole.triangles;
+    AGES.forEach((years, i) => {
+      const r = constructRuin(def, 3, 0, -Infinity, { years, dry: !!region.site.barren });
+      tris.push(r.triangles); now[i] += r.triangles;
+      for (const o of r.object.children) {
+        const g = (o as unknown as { geometry: { attributes: Record<string, { array: Float32Array }> } }).geometry.attributes;
+        for (const name of ['position', 'color']) if (g[name].array.some((v) => !Number.isFinite(v))) { wrong.push(`NUMBERS ${years} y: ${name}`); bad++; }
+        const lumps = hanging(g.position.array);
+        hangs += lumps.length;
+        if (lumps.length) wrong.push(`HANGS ${years} y: ${lumps.sort((a, b) => b.n - a.n).slice(0, 4).map((h) => `${h.n} at ${h.x.toFixed(1)}, ${h.y.toFixed(1)}, ${h.z.toFixed(1)}`).join('; ')}${lumps.length > 4 ? `; and ${lumps.length - 4} more` : ''}`);
       }
-      const t = tally(built);
-      // how tall the ruin takes the building to have stood, against a house of two storeys
-      let level = 0;
-      for (const m of meshes(built)) { const r = m.geometry.attributes.ruin.array as Int16Array; for (let i = 3; i < r.length; i += 4) level = Math.max(level, (r[i] + 32768) % 8); }
-      console.log(
-        `${lineage.id}/${def.id} v${variant}  ${t.tris} tris  loose ${t.loose}  slab ${t.slab}  lasting ${t.lasting}  mass ${t.mass}  small ${t.small}  sum ${t.sum.toString(16).padStart(8, '0')}  stood ×${[0, 0.6, 0.8, 1, 1.4, 1.8, 2.4, 3][level]}`,
-      );
-    }
+      const over = Math.max(whole.bounds.min.x - r.bounds.min.x, r.bounds.max.x - whole.bounds.max.x, whole.bounds.min.z - r.bounds.min.z, r.bounds.max.z - whole.bounds.max.z);
+      if (over > 1.5) wrong.push(`SPILLS ${years} y: ${over.toFixed(1)} m`);
+      if (r.triangles > 2 * whole.triangles && r.triangles > 6000) wrong.push(`COSTS ${years} y: ${r.triangles} against ${whole.triangles}`);
+    });
+    if (all || wrong.length) console.log(`${l.id}/${def.id}  ${whole.triangles} -> ${tris.join(', ')}${wrong.map((w) => `\n    ${w}`).join('')}`);
   }
 }
+console.log(`${id}: ${seen} buildings, ${was} triangles whole, ${now.join(', ')} as ruins of ${AGES.join(', ')} years; ${hangs} hanging lumps`);
+process.exit(bad ? 1 : 0);

@@ -106,8 +106,8 @@ function movingDepth(src: THREE.Material | undefined): THREE.Material {
   return m;
 }
 
-/** What every vertex of a model carries: where it is, which way it faces, its colour, what it does at night, and what becomes of it in a ruin. */
-const SHARED = ['position', 'normal', 'color', 'glow', 'ruin'];
+/** What every vertex of a model carries: where it is, which way it faces, its colour, and what it does at night. */
+const SHARED = ['position', 'normal', 'color', 'glow'];
 
 function meshOf(b: Built, kind: MatKind): THREE.Mesh | undefined {
   return b.object.children.find((c) => c.userData.kind === kind) as THREE.Mesh | undefined;

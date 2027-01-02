@@ -32,7 +32,6 @@ export const columnStreet: BuildingDef = {
     { year: 550, note: 'By about 550 shopkeepers have walled up the spaces between half the columns and moved their counters out to the roadway. The same thing happened in many cities of the East under Byzantine rule, and imperial laws to limit it are known. The street is on its way to becoming a lane.' },
   ],
   build(b) {
-    b.noCollide();
     const late = b.since(550), cut = b.cutaway;
     const stone = P.melekeLimestone, wall = b.pick([P.limePlasterLevant, tint(P.limePlasterLevant, -0.02)]), tile = P.romanTile, slab = tint(P.mizziLimestone, -0.04);
 
@@ -120,6 +119,7 @@ export const columnStreet: BuildingDef = {
       goods(b, (['bread', 'jars', 'grain', 'copper', 'fruit', 'figs', 'jars'] as Trade[])[n], [s * (R - 0.65), 0.85, z - 0.35], face, 0, n);
       b.group({ at: [s * (C - 0.25), 0, z], rotY: (-s * Math.PI) / 2 }, () => awning(b, -1.9, 1.9, 0, 3.1, 1.7, 2.45, [P.linenSail, 0xa86a4a, P.linenSail, 0x8a9a72][n % 4], { posts: 0.06 }));
       b.collider(0.6, 4.3, { at: [s * C, 0, z] });
+      b.collider(0.9, 2.5, { at: [s * (R - 0.65), 0, z - 0.35] }); // the counter
     });
     jarRow(b, -5, -4.2, 3, 0.29, 16.4, 0.9, 0xb8835c);
     basket(b, [2.2, 0.06, -15.5], 0.3, 0x6b4a3a);
