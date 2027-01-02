@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { P, hash2, mix, type Era, type GroundStyle, type Region, type StreetSurface } from '@ah/kit';
 import { plotSchedule, scheduleAt, type PlotStage } from '@ah/engine';
-import { STREET_STYLES, roadWidth, type Land } from './land';
+import { STREET_STYLES, carriageway, pavementOf, type Land } from './land';
 
 /*
  * The ground between the buildings, painted from above: each plot has its own piece of land behind
@@ -86,6 +86,8 @@ interface Strip {
   id: string;
   pts: [number, number][];
   kind: 'main' | 'lane' | 'highway' | 'path';
+  width?: number;
+  pavement?: false;
   since: number;
   until: number;
   on: boolean;
@@ -159,7 +161,7 @@ export class GroundMap {
         box: [0, 0, 0, 0],
       });
     }
-    for (const r of site.roads) this.strips.push({ id: r.id, pts: r.pts, kind: r.kind, since: r.since ?? -Infinity, until: r.until ?? Infinity, on: false });
+    for (const r of site.roads) this.strips.push({ id: r.id, pts: r.pts, kind: r.kind, width: r.width, pavement: r.pavement, since: r.since ?? -Infinity, until: r.until ?? Infinity, on: false });
     this.road.fill(99);
   }
 
@@ -182,7 +184,7 @@ export class GroundMap {
       const on = s.since <= year && s.until > year;
       if (on === s.on) continue;
       s.on = on;
-      const w = roadWidth(s.kind, st) / 2 + st.pavement + 30;
+      const w = carriageway(s, st) / 2 + pavementOf(s, st) + 30;
       const xs = s.pts.map((p) => p[0]);
       const zs = s.pts.map((p) => p[1]);
       boxes.push([Math.min(...xs) - w, Math.min(...zs) - w, Math.max(...xs) + w, Math.max(...zs) + w]);
@@ -306,7 +308,7 @@ export class GroundMap {
     // ---- how far each dot is from the edge of the nearest street
     for (const s of this.strips) {
       if (!s.on) continue;
-      const w = roadWidth(s.kind, st) / 2 + (s.kind === 'path' ? 0 : st.pavement);
+      const w = carriageway(s, st) / 2 + pavementOf(s, st);
       const r = w + 5;
       for (let k = 0; k < s.pts.length - 1; k++) {
         const [ax, az] = s.pts[k];

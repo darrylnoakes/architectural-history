@@ -21,6 +21,14 @@ export class Tris {
     this.tri(a, b, c);
     this.tri(a, c, d);
   }
+  /** Keep only the triangles that face +z. */
+  frontOnly(): void {
+    const old = this.p.splice(0);
+    for (let i = 0; i < old.length; i += 9) {
+      const ax = old[i + 3] - old[i], ay = old[i + 4] - old[i + 1], bx = old[i + 6] - old[i], by = old[i + 7] - old[i + 1];
+      if (ax * by - ay * bx > 1e-9) for (let k = 0; k < 9; k++) this.p.push(old[i + k]);
+    }
+  }
   get empty(): boolean {
     return this.p.length === 0;
   }

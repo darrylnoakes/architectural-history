@@ -129,66 +129,6 @@ function fingerprint(g: THREE.BufferGeometry, kind: MatKind): Part {
   return { kind, key: `${kind[0]}${n}:${h1}:${h2}`, start: 0, count: n, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, y0, y1 };
 }
 
-/** The box round a placed piece: [x0, y0, z0, x1, y1, z1]. */
-function extentOf(g: THREE.BufferGeometry): number[] {
-  const a = g.attributes.position.array as ArrayLike<number>;
-  const e = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < a.length; i++) {
-    const k = i % 3;
-    if (a[i] < e[k]) e[k] = a[i];
-    if (a[i] > e[k + 3]) e[k + 3] = a[i];
-  }
-  return e;
-}
-
-/** A piece without the triangles that the solids hide (see `Builder.skipHidden`); the same piece if none are. */
-function withoutHidden(g: THREE.BufferGeometry, solids: number[][]): THREE.BufferGeometry {
-  const a = g.attributes.position.array as ArrayLike<number>;
-  const ext = extentOf(g);
-  const E = 0.004;
-  const near = solids.filter((s) => [0, 1, 2].every((k) => s[k] <= ext[k + 3] + E && s[k + 3] >= ext[k] - E));
-  const keep: number[] = [];
-  const lo = [0, 0, 0];
-  const hi = [0, 0, 0];
-  const tris = a.length / 9;
-  for (let t = 0; t < tris; t++) {
-    const i = t * 9;
-    for (let k = 0; k < 3; k++) {
-      lo[k] = Math.min(a[i + k], a[i + 3 + k], a[i + 6 + k]);
-      hi[k] = Math.max(a[i + k], a[i + 3 + k], a[i + 6 + k]);
-    }
-    // the way it faces, if it lies square to one of the axes
-    const flat = hi[0] - lo[0] < 1e-4 ? 0 : hi[1] - lo[1] < 1e-4 ? 1 : hi[2] - lo[2] < 1e-4 ? 2 : -1;
-    let way = 0;
-    if (flat >= 0) {
-      const u = (flat + 1) % 3;
-      const v = (flat + 2) % 3;
-      way = Math.sign((a[i + 3 + u] - a[i + u]) * (a[i + 6 + v] - a[i + v]) - (a[i + 3 + v] - a[i + v]) * (a[i + 6 + u] - a[i + u]));
-    }
-    let hidden = flat === 1 && way < 0 && hi[1] < 0.02;
-    for (let n = 0; n < near.length && !hidden; n++) {
-      const s = near[n];
-      if (lo[0] < s[0] - E || lo[1] < s[1] - E || lo[2] < s[2] - E || hi[0] > s[3] + E || hi[1] > s[4] + E || hi[2] > s[5] + E) continue;
-      // on a face of the solid it is hidden only if it looks inwards
-      if (flat >= 0 && lo[flat] < s[flat] + E) hidden = way > 0;
-      else if (flat >= 0 && hi[flat] > s[flat + 3] - E) hidden = way < 0;
-      else hidden = true;
-    }
-    if (!hidden) keep.push(t);
-  }
-  if (keep.length === tris) return g;
-  const out = new THREE.BufferGeometry();
-  for (const [name, attr] of Object.entries(g.attributes)) {
-    const w = attr.itemSize * 3;
-    const from = attr.array as Float32Array;
-    const to = new Float32Array(keep.length * w);
-    keep.forEach((t, n) => to.set(from.subarray(t * w, t * w + w), n * w));
-    out.setAttribute(name, new THREE.BufferAttribute(to, attr.itemSize));
-  }
-  g.dispose();
-  return out;
-}
-
 const FACING: Record<string, number> = {
   '+z': 0,
   '+x': Math.PI / 2,
@@ -428,8 +368,23 @@ export class Builder {
   private _parts: Record<MatKind, Part[]> = { matte: [], glass: [] };
   private _lights: { x: number; y: number; z: number; r: number; color: number }[] = [];
   private _noCollide = false;
-  /** Upright boxes, each a place where nothing can be seen: [x0, y0, z0, x1, y1, z1]. Null unless asked for. */
-  private _solids: number[][] | null = null;
+  /** Build every face, seen or not: for a ruin, which is broken open, and for a building that opens itself up. Set it before building. */
+  whole = false;
+  /** Whether anything has been left out for being hidden. */
+  get thinned(): boolean {
+    return this.trim || this._culled;
+  }
+  private _culled = false;
+  /** Leave out what can never be seen (see `BuildingDef.trim`). Set it before building. */
+  trim = false;
+  private _solids: [number, number, number, number, number, number][] = [];
+
+  /**
+   * Set at the start of a build for a house that stands in a town many times over: Chinese roofs take
+   * fewer rows and columns, and lattices are drawn as flat strips, without the edges of their bars.
+   * With `cullHidden` at the end it takes off about half the triangles; from the street it looks the same.
+   */
+  lean = false;
 
   constructor(
     public readonly seed = 1,
@@ -453,13 +408,11 @@ export class Builder {
   }
 
   /**
-   * Leave out every triangle that can never be seen: one inside an upright box, one that lies flat
-   * against a box and faces into it, and undersides on the ground. The model looks the same and is a
-   * good deal lighter. Call it first thing in `build`. Boxes only count as solid if they are matte
-   * and stand square to the plot.
+   * Leave out what can never be seen, as `BuildingDef.trim` does, for a model that is not a building (a row of lamps)
+   * or for a whole region at once. Call it before building.
    */
   skipHidden(): this {
-    this._solids ??= [];
+    if (!this.whole) this.trim = true;
     return this;
   }
 
@@ -544,6 +497,7 @@ export class Builder {
   /** Add any THREE geometry directly (advanced). It is transformed by the current frame and `o`. */
   add(geom: THREE.BufferGeometry, color: number, o?: Opts, extraRotY = 0): this {
     let g = geom.index ? geom.toNonIndexed() : geom;
+    g.userData.box = geom.userData.box;
     g.applyMatrix4(this.localMatrix(o, extraRotY));
     const c = new THREE.Color().setHex(color, THREE.SRGBColorSpace);
     if (o?.jitter !== false) c.offsetHSL(0, 0, (this.rng() - 0.5) * 0.035);
@@ -581,16 +535,83 @@ export class Builder {
 
   /** Box w (X) × h (Y) × d (Z), sitting on `at`. */
   box(w: number, h: number, d: number, color: number, o?: Opts): this {
-    const g = new THREE.BoxGeometry(w, h, d);
+    const g = this.slab(w, h, d);
     g.translate(0, h / 2, 0);
-    this.add(g, color, o);
-    if (this._solids && (o?.mat ?? 'matte') === 'matte') {
+    g.userData.box = !this.trim; // (see `cullHidden`; a trimmed box may have lost its thin edges)
+    if (this.trim && o?.mat !== 'glass') {
+      // a box square to the axes hides whatever lies inside it
       const e = this.localMatrix(o).elements;
-      const square = [0, 1, 2].every((c) => [0, 1, 2].filter((r) => Math.abs(e[c * 4 + r]) > 1e-5).length === 1);
-      const list = this.buckets.matte;
-      if (square) this._solids.push(extentOf(list[list.length - 1]));
+      const square = [0, 1, 2].every((i) => [0, 1, 2].filter((j) => Math.abs(e[i * 4 + j]) > 1e-4).length === 1);
+      if (square) {
+        const c = new THREE.Box3(new THREE.Vector3(-w / 2, 0, -d / 2), new THREE.Vector3(w / 2, h, d / 2)).applyMatrix4(this.localMatrix(o));
+        this._solids.push([c.min.x, c.max.x, c.min.y, c.max.y, c.min.z, c.max.z]);
+      }
     }
-    return this;
+    return this.add(g, color, o);
+  }
+
+  /** A box; when trimming, a board thinner than 3.5 cm is its two faces only, for its edges do not show. */
+  private slab(w: number, h: number, d: number): THREE.BoxGeometry {
+    const g = new THREE.BoxGeometry(w, h, d);
+    const size = [w, h, d];
+    const thin = size.indexOf(Math.min(...size));
+    // (a slender bar keeps all its sides)
+    if (this.trim && size[thin] <= 0.035 && size.filter((v) => v <= 0.06).length === 1) {
+      const i = g.index!.array as Uint16Array;
+      g.setIndex([...i.slice(thin * 12, thin * 12 + 12)]);
+    }
+    return g;
+  }
+
+  /**
+   * Take out the triangles nobody can see: those that lie inside one of the model's solid boxes or flat against it
+   * (the back of a panel on a wall), and the undersides of what stands on the ground.
+   */
+  private trimmed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+    const E = 0.002;
+    const p = g.attributes.position.array as Float32Array;
+    const n = g.attributes.normal.array as Float32Array;
+    g.computeBoundingBox();
+    const { min, max } = g.boundingBox!;
+    const near = this._solids.filter((s) => s[0] - E < max.x && s[1] + E > min.x && s[2] - E < max.y && s[3] + E > min.y && s[4] - E < max.z && s[5] + E > min.z);
+    const keep: number[] = [];
+    const tris = p.length / 9;
+    for (let t = 0; t < tris; t++) {
+      const i = t * 9;
+      // (a sheet with nothing over it may be a ground laid face down: both sides are drawn)
+      const y = Math.max(p[i + 1], p[i + 4], p[i + 7]);
+      if (n[i + 1] < -0.99 && y < 0.6 && max.y > y + 0.015) continue;
+      let hidden = false;
+      for (const s of near) {
+        let inside = true;
+        for (let k = 0; k < 9 && inside; k++) {
+          const a = k % 3;
+          inside = p[i + k] > s[a * 2] - E && p[i + k] < s[a * 2 + 1] + E;
+        }
+        if (!inside) continue;
+        // (a face on the surface of the box and turned outward is the box's own)
+        let own = false;
+        for (let f = 0; f < 6 && !own; f++) {
+          const a = f >> 1;
+          own = n[i + a] * (f & 1 ? 1 : -1) > 0.5 && [0, 3, 6].every((k) => Math.abs(p[i + k + a] - s[f]) < E * 2);
+        }
+        if (!own) {
+          hidden = true;
+          break;
+        }
+      }
+      if (!hidden) keep.push(t);
+    }
+    if (keep.length === tris) return g;
+    const out = new THREE.BufferGeometry();
+    for (const [name, a] of Object.entries(g.attributes) as [string, THREE.BufferAttribute][]) {
+      const size = a.itemSize * 3;
+      const to = new Float32Array(keep.length * size);
+      keep.forEach((t, k) => to.set((a.array as Float32Array).subarray(t * size, (t + 1) * size), k * size));
+      out.setAttribute(name, new THREE.BufferAttribute(to, a.itemSize));
+    }
+    g.dispose();
+    return out;
   }
 
   /** Vertical cylinder of radius r, sitting on `at`. Give `rTop` for a taper, `segs` for facet count. */
@@ -791,8 +812,7 @@ export class Builder {
     const pitch = Math.atan2(dy, Math.hypot(dx, dz));
     const mid: Vec3 = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2];
     this.group({ at: mid, rotY: yaw, rot: [-pitch, 0, 0] }, () => {
-      const g = new THREE.BoxGeometry(w, h, len);
-      this.add(g, color, o);
+      this.add(this.slab(w, h, len), color, o);
     });
     return this;
   }
@@ -812,6 +832,11 @@ export class Builder {
     o?: Opts & { facing?: Facing; shape?: ArchShape; depth?: number },
   ): this {
     const depth = o?.depth ?? 0.06;
+    if (this.trim && depth <= 0.05 && w > 0 && (o?.shape ?? 'rect') === 'rect') {
+      const g = new THREE.PlaneGeometry(w, h);
+      g.translate(0, h / 2, depth);
+      return this.add(g, color, { jitter: false, ...o }, facingAngle(o?.facing));
+    }
     const s = new THREE.Shape();
     traceOpening(s, 0, 0, w, h, o?.shape ?? 'rect', true);
     s.closePath();
@@ -846,19 +871,29 @@ export class Builder {
       this.panel(w, h, frame, { shape, depth: 0.05 });
       const iw = w - border * 2;
       const ih = shape === 'circle' ? iw : h - border * 2;
-      this.panel(iw, ih, glass, { at: [0, border, 0], shape, depth: 0.075, mat: o?.mat });
+      // (a pane and its bars stand a centimetre or two proud: without their edges they look the same)
+      const flat = this.trim && shape === 'rect' && o?.mat !== 'glass';
+      const face = (pw: number, ph: number, color: number, x: number, y: number, z: number) => {
+        const g = new THREE.PlaneGeometry(pw, ph);
+        g.translate(x, y + ph / 2, z);
+        this.add(g, color, { jitter: false });
+      };
+      if (flat) face(iw, ih, glass, 0, border, 0.075);
+      else this.panel(iw, ih, glass, { at: [0, border, 0], shape, depth: 0.075, mat: o?.mat });
       const bars = o?.bars;
       if (bars) {
         const [cols, rows] = bars;
         const t = Math.min(0.05, iw * 0.06);
         for (let i = 1; i < cols; i++) {
-          this.panel(t, ih, frame, { at: [-iw / 2 + (iw * i) / cols, border, 0], depth: 0.09 });
+          if (flat) face(t, ih, frame, -iw / 2 + (iw * i) / cols, border, 0.09);
+          else this.panel(t, ih, frame, { at: [-iw / 2 + (iw * i) / cols, border, 0], depth: 0.09 });
         }
         const straight = shape === 'rect' ? ih : ih - (shape === 'round' ? iw / 2 : iw * 0.5);
         for (let j = 1; j < rows; j++) {
           const y = border + (ih * j) / rows;
           if (shape !== 'rect' && y - border > straight) continue;
-          this.panel(iw, t, frame, { at: [0, y, 0], depth: 0.09 });
+          if (flat) face(iw, t, frame, 0, y, 0.09);
+          else this.panel(iw, t, frame, { at: [0, y, 0], depth: 0.09 });
         }
       }
     });
@@ -1159,7 +1194,7 @@ export class Builder {
       }
       this.cyl(h * 0.045, h * 0.45, P.bark, { segs: 5, rTop: h * 0.03 });
       this.blob(h * 0.3, col, { at: [0, h * 0.66, 0], stretch: [1.15, 0.95, 1.15] });
-      this.blob(h * 0.2, col, { at: [h * 0.16, h * 0.56, h * 0.06] });
+      this.blob(h * 0.2, col, { at: [h * 0.16, h * 0.56, h * 0.06], detail: this.lean ? 0 : 1 });
     });
     return this;
   }
@@ -1259,7 +1294,7 @@ export class Builder {
     const c = new THREE.Color();
     for (const l of this._lights) {
       // (small pools need fewer sides; only models that save triangles elsewhere, see `skipHidden`)
-      const SEGS = this._solids ? (l.r < 8 ? 8 : 10) : 16;
+      const SEGS = this.trim ? (l.r < 8 ? 8 : 10) : 16;
       c.setHex(l.color, THREE.SRGBColorSpace).multiplyScalar(0.34);
       const y = l.y + 0.16;
       const at = (ring: number, i: number) => {
@@ -1292,27 +1327,86 @@ export class Builder {
 
   // ---------------------------------------------------------------- output
 
+  /**
+   * Throw away the triangles nobody can see: those lying wholly inside one of the model's own boxes
+   * (the backs of panels against a wall, the ends of beams, the top of a wall under its coping) and
+   * those facing down onto the ground. Call it last. Worth it for a model that stands in a town many
+   * times over; nothing that shows is changed.
+   */
+  cullHidden(): this {
+    if (this.whole) return this;
+    this._culled = true;
+    // the matte boxes: a point inside one is closer to its middle than half its size along all three axes
+    const boxes: { c: THREE.Vector3; ax: THREE.Vector3[]; h: number[]; r: number }[] = [];
+    const v = new THREE.Vector3();
+    for (const g of this.buckets.matte) {
+      if (!g.userData.box) continue;
+      const pos = g.attributes.position;
+      const nor = g.attributes.normal;
+      const c = new THREE.Vector3();
+      for (let i = 0; i < 36; i++) c.add(v.fromBufferAttribute(pos, i));
+      c.multiplyScalar(1 / 36);
+      const ax = [0, 12, 24].map((i) => new THREE.Vector3().fromBufferAttribute(nor, i).normalize());
+      const h = ax.map((a, k) => Math.abs(v.fromBufferAttribute(pos, k * 12).sub(c).dot(a)));
+      // (a thin sheet hides nothing)
+      if (Math.min(...h) > 0.03) boxes.push({ c, ax, h, r: Math.hypot(...h) });
+    }
+    const A = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    const n = new THREE.Vector3();
+    const mid = new THREE.Vector3();
+    for (const kind of ['matte', 'glass'] as MatKind[]) {
+      this.buckets[kind].forEach((g, gi) => {
+        const pos = g.attributes.position;
+        const part = this._parts[kind][gi];
+        const near = boxes.filter((q) => q.c.y + q.r > part.y0 && q.c.y - q.r < part.y1);
+        const keep: number[] = [];
+        for (let i = 0; i < pos.count; i += 3) {
+          for (let k = 0; k < 3; k++) A[k].fromBufferAttribute(pos, i + k);
+          n.subVectors(A[1], A[0]).cross(v.subVectors(A[2], A[0]));
+          const area = n.length();
+          if (area < 1e-9) continue;
+          n.multiplyScalar(1 / area);
+          if (n.y < -0.98 && Math.max(A[0].y, A[1].y, A[2].y) < 0.06) continue;
+          mid.copy(A[0]).add(A[1]).add(A[2]).multiplyScalar(1 / 3);
+          // a hair in front of the face, and a hair in from its edges, so that a face laid against a box counts as inside it
+          for (const p of A) p.lerp(mid, 0.01).addScaledVector(n, 0.006);
+          const hidden = near.some((q) => mid.distanceToSquared(q.c) < q.r * q.r && A.every((p) => q.ax.every((a, k) => Math.abs(v.subVectors(p, q.c).dot(a)) < q.h[k])));
+          if (!hidden) keep.push(i);
+        }
+        if (keep.length * 3 === pos.count) return;
+        for (const name of Object.keys(g.attributes)) {
+          const old = g.attributes[name] as THREE.BufferAttribute;
+          const size = old.itemSize;
+          const arr = new Float32Array(keep.length * 3 * size);
+          keep.forEach((i, k) => arr.set((old.array as Float32Array).subarray(i * size, (i + 3) * size), k * 3 * size));
+          g.setAttribute(name, new THREE.BufferAttribute(arr, size));
+        }
+        part.count = keep.length * 3;
+        part.key += `:${part.count}`;
+      });
+      // (an empty piece has nothing to draw)
+      const full = this.buckets[kind].map((g) => g.attributes.position.count > 0);
+      this.buckets[kind] = this.buckets[kind].filter((_, i) => full[i]);
+      this._parts[kind] = this._parts[kind].filter((_, i) => full[i]);
+    }
+    return this;
+  }
+
   finish(): Built {
     const mats = getMaterials();
     const object = new THREE.Group();
     const bounds = new THREE.Box3();
     let triangles = 0;
     for (const kind of ['matte', 'glass'] as MatKind[]) {
-      const list = this.buckets[kind];
-      if (this._solids) {
-        const pieces = this._parts[kind];
-        for (let i = list.length - 1; i >= 0; i--) {
-          list[i] = withoutHidden(list[i], this._solids);
-          const n = list[i].attributes.position.count;
-          if (n === pieces[i].count) continue;
-          pieces[i].count = n;
-          pieces[i].key += `-${n}`;
-          if (n) continue;
-          list.splice(i, 1);
-          pieces.splice(i, 1);
-        }
-      }
+      let list = this.buckets[kind];
       if (!list.length) continue;
+      if (this.trim) {
+        list = list.map((g, i) => {
+          const t = this.trimmed(g);
+          this._parts[kind][i].count = t.attributes.position.count;
+          return t;
+        });
+      }
       const merged = mergeGeometries(list, false);
       for (const g of list) g.dispose();
       this.buckets[kind] = [];
