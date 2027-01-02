@@ -3,7 +3,7 @@ import { P, fieldsIn, riverColours, smoothstep, valueNoise, type CutSample, type
 import { GroundMap } from './groundmap';
 import { groundMaterial } from './groundshader';
 import { riverCells, riverMesh, type RiverMesh } from './rivermesh';
-import { STREET_STYLES, WATER_Y, pathColor, roadWidth, type Land, type Rect, type StreetStyle } from './land';
+import { STREET_STYLES, WATER_Y, carriageway, pathColor, pavementOf, type Land, type Rect, type StreetStyle } from './land';
 
 // Heights of the street layers above the ground. They must stack in this order: the depth offsets on
 // their materials only settle ties at a distance and cannot be relied on to reorder them close up.
@@ -1263,7 +1263,9 @@ export class Terrain {
     const lines = { pos: [] as number[], idx: [] as number[] };
     const paths = { pos: [] as number[], idx: [] as number[] };
     // (the ground a street lies on, with room to spare: anything dug inside this box may break it)
-    const reach = roadWidth(r.kind, st) / 2 + st.pavement + 6;
+    const w = carriageway(r, st);
+    const walk = pavementOf(r, st);
+    const reach = w / 2 + walk + 6;
     const box = { x0: Infinity, z0: Infinity, x1: -Infinity, z1: -Infinity };
     for (const [x, z] of r.pts) {
       box.x0 = Math.min(box.x0, x - reach);
@@ -1272,21 +1274,20 @@ export class Terrain {
       box.z1 = Math.max(box.z1, z + reach);
     }
     const part: Laid = { box, road, pave, lines, paths };
-    const w = roadWidth(r.kind, st);
     if (r.kind === 'path') {
       // a path has no kerbs; it lies just under the streets it meets
       ribbon(land, r.pts, w, SQUARE_Y, paths);
       return part;
     }
     // the carriageway lies above the pavement strip it runs along, so near or far it is what you see
-    if (st.pavement) {
-      if (this.land.site.streets?.clip) footways(land, r.pts, w, st.pavement, others, pave);
-      else ribbon(land, r.pts, w + st.pavement * 2, PAVE_Y, pave);
+    if (walk) {
+      if (this.land.site.streets?.clip) footways(land, r.pts, w, walk, others, pave);
+      else ribbon(land, r.pts, w + walk * 2, PAVE_Y, pave);
     }
-    ribbon(land, r.pts, w, ROAD_Y, road, 0, w + st.pavement * 2);
+    ribbon(land, r.pts, w, ROAD_Y, road, 0, w + walk * 2);
     if (r.kind === 'highway') {
       // four lanes: a solid divider down the middle and a dashed line between the two lanes each way
-      const span = w + st.pavement * 2;
+      const span = w + walk * 2;
       ribbon(land, r.pts, 0.5, LINE_Y, lines, 0, span);
       for (const side of [-1, 1]) {
         const off = offsetLine(r.pts, (side * w) / 4);
@@ -1304,9 +1305,12 @@ export class Terrain {
       }
       return part;
     }
-    if (st.lines && r.kind === 'main') {
+    if (st.lines && r.pavement === false) {
+      // a white line along each side: between it and the edge people walk
+      for (const side of [-1, 1]) ribbon(land, offsetLine(r.pts, side * (w / 2 - 0.55)), 0.13, LINE_Y, lines, 0, w);
+    } else if (st.lines && r.kind === 'main') {
       // dashed centre line
-      const span = w + st.pavement * 2;
+      const span = w + walk * 2;
       const dash = this.land.site.streets?.dash;
       if (dash) {
         // in a pattern that runs on from end to end, and stops where another main street or a square is crossed

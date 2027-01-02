@@ -321,6 +321,13 @@ export interface Road {
    * until roads are tarred, then a narrow strip of that.
    */
   kind: 'main' | 'lane' | 'highway' | 'path';
+  /** Width of its carriageway in metres, in place of the one its kind has in each age. */
+  width?: number;
+  /**
+   * false: a street that never has a raised pavement. Where the main streets have a line down the middle it has a
+   * white line along each side instead, to keep a strip for walkers.
+   */
+  pavement?: false;
   /** Laid out in this year (omit for roads as old as the town). */
   since?: number;
   /** Built over or closed in this year. */
