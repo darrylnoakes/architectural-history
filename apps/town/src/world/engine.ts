@@ -178,7 +178,7 @@ export class Engine {
     this.worldYear = NaN;
     this.lastT = NaN;
     this.cutsKey = '';
-    this.terrain = new Terrain(this.land);
+    this.terrain = new Terrain(this.land, region);
     this.town = new Town(region, this.land.height);
     this.scenery = new Scenery(region, this.land, { treeCount: this.treeCount });
     scene.add(this.terrain.group, this.town.group, this.scenery.group);

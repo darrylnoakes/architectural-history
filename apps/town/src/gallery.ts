@@ -4,6 +4,7 @@
  *   /gallery.html?lineage=home&id=roundhouse&view=iso        (add &region=italy for another region)
  *   /gallery.html?lineage=home            (every stage side by side)
  *   /gallery.html?extra=georgian-chapel
+ *   /gallery.html?roadworks=clover        (a junction of the road kit; see roadworks-demo.ts)
  *
  * view = iso | front | back | side | top | eye     seed = any integer     night = 1 for after dark
  */
@@ -11,6 +12,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Builder, P, construct, lampLevel, type BuildingDef, type Lineage, cutGround, getMaterials, placeCut, type Cut } from '@ah/kit';
 import { createStage } from '@ah/engine';
+import { showRoadworks } from './roadworks-demo';
 
 const lineageModules = import.meta.glob<{ default: Lineage }>('../../../packages/region-*/src/lineages/*/index.ts');
 const extraModules = import.meta.glob<Record<string, BuildingDef>>('../../../packages/region-*/src/extras/*.ts');
@@ -32,6 +34,9 @@ async function main() {
   const stage = createStage({ canvas, shadowExtent: 70, shadowMapSize: 2048, maxPixelRatio: 1 });
   const { scene, camera, renderer } = stage;
   scene.fog = null;
+
+  const works = q.get('roadworks');
+  if (works) return showRoadworks(works, stage, canvas, q, info);
 
   const regionId = q.get('region') ?? 'england';
   const lineageId = q.get('lineage');

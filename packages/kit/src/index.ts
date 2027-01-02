@@ -15,7 +15,12 @@ export * from './egyptian-props';
 export * from './levantine-props';
 export * from './circuit';
 export * from './cut';
+export * from './river';
+export * from './fields';
+export * from './landscape';
+export * from './waterside';
 export * from './night';
+export * from './roadworks';
 
 import { Builder, type Built } from './builder';
 import type { BuildingDef } from './types';

@@ -171,7 +171,57 @@ export interface Era {
      * people who garden in clearings and do not plough: the land then stays grass and woodland.
      */
     farmed?: number;
+    /** How the fields are laid out and what parts one from the next. */
+    fieldStyle?: FieldStyle;
+    /**
+     * The ground between the buildings: the plots behind and beside them, trodden yards, verges and
+     * the paths to the doors, painted from where the plots and the roads are. See `GroundStyle`.
+     */
+    groundStyle?: GroundStyle;
   };
+}
+
+/** The fields of an era. Their sizes and colours are `fieldSize` and `fieldTones`. */
+export interface FieldStyle {
+  /** 0 = ruled straight (surveyed land), 1 = the uneven sizes and bowed edges of old land (default 0.5). */
+  wander?: number;
+  /**
+   * What lies on the line between two fields, painted on the ground: a balk of rough grass (the
+   * default), a dark hedge bank, a wet ditch, a pale stone wall, or nothing.
+   */
+  edge?: 'balk' | 'hedge' | 'ditch' | 'wall' | 'none';
+  /** Width of that line in metres (default 1.1 for a balk, 2.2 for a hedge, 1.6 for a ditch, 1 for a wall). */
+  edgeWidth?: number;
+  /** How plainly the lines of the plough or the drill show, 0..1 (default 0.5). */
+  furrows?: number;
+  /** Width of the headland at the ends of each field, where the plough turns (default 4 m; 0 for none). */
+  headland?: number;
+}
+
+/** The ground of the settlement in an era. All strengths are 0..1. */
+export interface GroundStyle {
+  /** How strongly the whole of it shows: 0 leaves the ground its one flat colour (default 1). */
+  strength?: number;
+  /**
+   * What lies behind and beside the houses: trodden earth and scrub, kitchen gardens in beds, lawns
+   * with borders, paving, or bare sand and dust. Several are mixed, one to each plot. Chosen from
+   * the era's streets if not given.
+   */
+  plots?: ('yard' | 'kitchen' | 'lawn' | 'rough' | 'paved' | 'dust')[];
+  /** How far each plot's ground reaches beyond its building, in metres (default 13). */
+  reach?: number;
+  /** Trodden earth round the buildings, from the feet of people and animals. */
+  wear?: number;
+  /** A strip along each road: grass where the street is paved, trampled mud where it is not. */
+  verge?: number;
+  /** Paths from the front of each building to the nearest road. */
+  paths?: number;
+  /** How plainly the line between one plot and the next shows (a fence, a hedge, a ditch). */
+  bounds?: number;
+  /** Colours to use in place of the usual ones. */
+  earth?: number;
+  lawn?: number;
+  path?: number;
 }
 
 export interface Influence {
@@ -274,6 +324,94 @@ export interface SiteProp {
   build(b: Builder, ground: (x: number, z: number) => number): void;
 }
 
+/** A river of one width whose centre line is a function of x: it can swing, but never turn back. */
+export interface StraightRiver {
+  /** z of the centre line at a given x. */
+  z(x: number): number;
+  /** Half the width of the channel. */
+  half: number;
+  path?: undefined;
+}
+
+/**
+ * A river that really winds: its centre line is a path that may double back on itself, with its own
+ * width at every point. Brooks run down into it, islands part it, and its banks are low and gravelly
+ * inside a bend and steep outside. `riverField(river)` answers questions about it (how far is the
+ * water, where is a place beside it); `riverPath` makes points from a function of x.
+ */
+export interface WindingRiver {
+  /**
+   * The centre line, in the direction the water flows: [x, z, half the width of the water]. It is
+   * smoothed through the points and runs on straight beyond both ends. Points about half a bend
+   * apart are enough; make them closer where the line must be exact (at a bridge).
+   */
+  path: [number, number, number][];
+  /** Depth of the bed below the banks (default 2.4; the water stands 1.2 below them). */
+  depth?: number;
+  /** Brooks, side channels and cut-off bends. */
+  streams?: RiverStream[];
+  /** Islands and bars. Widen the river at them, or its arms will be too narrow. */
+  islands?: RiverIsland[];
+  /** Places where the water drops: everything upstream stands higher by `drop` (default 0.5 m; the banks are at 0). `weir` in the kit builds one. */
+  weirs?: { at: [number, number]; drop?: number }[];
+  /** Stretches with a straight built edge. The bank is steep there in every year; the wall itself stands from `since`. */
+  quays?: RiverQuay[];
+  banks?: {
+    /** How far the low bank inside a bend spreads, 0..2 (default 1; 0 for the even banks of a canal). */
+    slip?: number;
+    /** Metres of bare mud between the water and the grass: an estuary, or a river low in the dry season. */
+    mud?: number;
+    /** Colours: the bars inside bends, the cut earth outside them, the bed, mud, and deep and shallow water. */
+    bar?: number;
+    earth?: number;
+    bed?: number;
+    mudTone?: number;
+    deep?: number;
+    shallow?: number;
+  };
+}
+
+export interface RiverStream {
+  /**
+   * The centre line from where it rises to where it joins: [x, z, half width]. An end that lies in
+   * the river (or an earlier stream) takes its level from it, so a side channel has both ends there.
+   * In the hills a brook runs down a small valley of its own.
+   */
+  path: [number, number, number][];
+  /** Depth of its bed below its banks (default 1.1). */
+  depth?: number;
+  /** How far its water stands below its banks (default 0.4 to 1.2, by width). */
+  fall?: number;
+  /** Standing water, all at one level: an oxbow cut off from the river, a fish pond. */
+  still?: boolean;
+}
+
+export interface RiverIsland {
+  at: [number, number];
+  length: number;
+  width: number;
+  /** An eyot is an island of earth as high as the banks nearly; a bar is gravel or sand just above the water (default eyot). */
+  kind?: 'eyot' | 'bar';
+  /** Angle of its length from +x towards +z; along the stream if not given. */
+  turn?: number;
+}
+
+export interface RiverQuay {
+  /** Its two ends: the nearest points of the bank are taken. */
+  from: [number, number];
+  to: [number, number];
+  /** Which bank, looking downstream. */
+  side: 'left' | 'right';
+  since?: number;
+  until?: number;
+  /** stone = squared masonry with a coping, rubble = rough stone, timber = piles and planks, concrete, brick. */
+  style?: 'stone' | 'rubble' | 'timber' | 'concrete' | 'brick';
+  /** Width of the paved strip behind the edge (default 3). */
+  width?: number;
+  /** The stream it stands on, by its place in `streams` (the river itself if not given). */
+  stream?: number;
+}
+
 /**
  * The ground the town stands on. World axes: +x east, +z south, y up; the main square is near the
  * origin and the river, if there is one, flows roughly along x.
@@ -282,12 +420,7 @@ export interface Site {
   /** Middle of the area the camera may roam, and its radius in metres. */
   centre: [number, number];
   radius: number;
-  river?: {
-    /** z of the centre line at a given x. */
-    z(x: number): number;
-    /** Half the width of the channel. */
-    half: number;
-  };
+  river?: StraightRiver | WindingRiver;
   /**
    * Open water beyond the river: a lake or the sea. A sheet of water at river level (-1.2 m) is
    * laid over this rectangle, and it shows wherever the relief falls below that level inside it:
@@ -323,6 +456,9 @@ export interface Site {
   /** Places trees never grow (beyond roads, plots, squares and the river, which are kept clear anyway). */
   clearings?: { x: number; z: number; r: number }[];
   props: SiteProp[];
+  /** Ground and fields for every era that does not say itself (`Era.env.groundStyle`, `Era.env.fieldStyle`). */
+  groundStyle?: GroundStyle;
+  fieldStyle?: FieldStyle;
   /** Wind turbines: each [x, z]. They are the one thing in the landscape that moves. */
   turbines?: { since: number; at: [number, number][] };
   /** Where the camera starts: the point it looks at, its distance, and its angles. */

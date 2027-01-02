@@ -1,5 +1,8 @@
 import * as THREE from 'three';
-import { P, hash2, smoothstep, valueNoise, type CutSample, type Era, type Road } from '@ah/kit';
+import { P, riverColours, smoothstep, valueNoise, type CutSample, type Era, type Region, type Road } from '@ah/kit';
+import { GroundMap } from './groundmap';
+import { groundMaterial } from './groundshader';
+import { riverCells, riverMesh, type RiverMesh } from './rivermesh';
 import { STREET_STYLES, WATER_Y, pathColor, roadWidth, type Land, type Rect, type StreetStyle } from './land';
 
 // Heights of the street layers above the ground. They must stack in this order: the depth offsets on
@@ -43,25 +46,32 @@ const hex = (h: number, into: THREE.Color) => {
   return into.copy(c);
 };
 
-function groundColour(land: Land, x: number, z: number, h: number, era: Era, out: THREE.Color) {
-  const d = land.riverDist(x, z);
+/**
+ * How a point of the land is painted: a colour, and how much of each thing that the shader draws shows
+ * there (see groundshader.ts): the patchwork of fields, the plots of the town, and its open ground.
+ */
+interface Paint {
+  c: THREE.Color;
+  fields: number;
+  plots: number;
+  open: number;
+}
+
+/** Lay a colour over what is there. */
+function over(p: Paint, c: THREE.Color, k: number) {
+  p.c.lerp(c, k);
+  p.fields *= 1 - k;
+  p.open *= 1 - k;
+}
+
+function groundColour(land: Land, x: number, z: number, h: number, era: Era, out: Paint) {
   const r = Math.hypot(x - land.site.centre[0], z - land.site.centre[1]);
   const env = era.env;
   const nz = valueNoise(x * 0.02, z * 0.02);
+  out.plots = 1;
+  out.open = 0;
 
-  // farmland
-  const a = 0.35;
-  const u = x * Math.cos(a) + z * Math.sin(a);
-  const v = -x * Math.sin(a) + z * Math.cos(a);
-  const [cw, cl] = env.fieldSize ?? [78, 62];
-  // alternate the strip direction block by block so the open fields look like furlongs
-  const block = hash2(Math.floor(u / 130) + 7, Math.floor(v / 130) - 3) > 0.5;
-  const fu = Math.floor((block ? u : v) / cw);
-  const fv = Math.floor((block ? v : u) / cl);
-  const pick = hash2(fu * 1.31 + 3.1, fv * 2.17 - 1.7);
-  const fieldTones = env.fieldTones ?? [env.fields, P.meadow, P.grassDry, P.crop, 0x93885f, P.grass, env.fields, P.meadow];
-  const tone = fieldTones[Math.floor(pick * pick * fieldTones.length) % fieldTones.length];
-  hex(tone, c1);
+  // grass, which the shader lays the fields over
   hex(P.grass, c2).offsetHSL(0, -0.05, -0.05 + nz * 0.05);
   // barren ground (the desert): sand with patches of gravel, where the site says nothing grows
   const fertile = land.site.fertile ? Math.min(1, Math.max(0, land.site.fertile(x, z))) : 1;
@@ -75,7 +85,8 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
   }
   const farmR = env.extent + 60 + 330 * (1 - env.treeCover * 0.85);
   const farmed = fertile * (env.farmed ?? 1) * (1 - smoothstep(farmR * 0.8, farmR * 1.15, r + nz * 60));
-  c2.lerp(c1, farmed * 0.85);
+  out.fields = farmed * 0.85;
+  out.c.copy(c2).multiplyScalar(1 - out.fields);
 
   // the built-up area: one round patch about the site's centre, or the patches the era lists
   hex(env.ground, c1);
@@ -97,31 +108,75 @@ function groundColour(land: Land, x: number, z: number, h: number, era: Era, out
     inTown = 1 - smoothstep(env.extent * 0.72, env.extent * 1.08, r + (nz - 0.5) * 34);
   }
   c3.lerp(c1, core);
-  c2.lerp(c3, inTown);
+  over(out, c3, inTown);
+  out.open = inTown;
 
   // high ground is rougher and darker (in the desert it is bare rock)
   hex(0x7f9858, c1);
   if (barren && fertile < 1) c1.lerp(hex(barren[2], c3), 1 - fertile);
-  c2.lerp(c1, smoothstep(5, 34, h) * 0.6);
+  over(out, c1, smoothstep(5, 34, h) * 0.6);
 
   // river bed and banks
-  const half = land.riverHalf;
-  if (d < half + 3) {
-    hex(0x7a7458, c1);
-    c2.lerp(c1, 1 - smoothstep(half - 1.5, half + 3, d));
+  if (land.water) riverBanks(land, x, z, out);
+  else {
+    const d = land.riverDist(x, z);
+    const half = land.riverHalf;
+    if (d < half + 3) {
+      const k = 1 - smoothstep(half - 1.5, half + 3, d);
+      over(out, hex(0x7a7458, c1), k);
+      out.plots = 1 - k;
+    }
   }
   // lake bed, and a strand of sand and mud along the shore
   const k = land.site.lake;
   if (k && x > k.x0 && x < k.x1 && z > k.z0 && z < k.z1) {
     const g = land.site.relief(x, z);
     if (g < 0.6) {
-      hex(0x8b8466, c1);
-      c2.lerp(c1, 1 - smoothstep(WATER_Y, 0.6, g));
-      hex(0x5d6a5c, c1);
-      c2.lerp(c1, 1 - smoothstep(WATER_Y - 2.5, WATER_Y, g));
+      const s = 1 - smoothstep(WATER_Y, 0.6, g);
+      over(out, hex(0x8b8466, c1), s);
+      over(out, hex(0x5d6a5c, c1), 1 - smoothstep(WATER_Y - 2.5, WATER_Y, g));
+      out.plots = Math.min(out.plots, 1 - s);
     }
   }
-  out.copy(c2);
+}
+
+/** The bed and the banks of a river that winds: gravel and sand inside a bend, bare earth under the turf outside it. */
+function riverBanks(land: Land, x: number, z: number, out: Paint) {
+  const w = land.water!;
+  const q = w.at(x, z);
+  if (q.e > 16) return;
+  const tone = riverColours(w.spec);
+  const mud = w.mud;
+  if (q.e >= 0) {
+    const run = w.bankRun(q.inner, q.half, q.quay);
+    if (q.e >= run + 0.05) return;
+    const t = q.e / run;
+    const inside = Math.max(0, q.inner);
+    // (at the crest the turf begins at once; a slip-off slope grasses over little by little)
+    const bare = inside > 0.12 ? 1 - smoothstep(0.55, 1, t + (valueNoise(x * 0.21, z * 0.21) - 0.5) * 0.5) : 1 - smoothstep(0.8, 1, t);
+    hex(tone.earth, c1).lerp(hex(tone.bar, c3), smoothstep(0.1, 0.45, inside));
+    if (mud > 0) c1.lerp(hex(tone.mudTone, c3), 1 - smoothstep(mud * 0.7, mud + 1, q.e));
+    c1.multiplyScalar(0.94 + 0.1 * valueNoise(x * 0.4, z * 0.4));
+    over(out, c1, bare * (q.course > 0 && q.half < 3 ? 0.75 : 1));
+    out.plots = Math.min(out.plots, 1 - bare);
+    return;
+  }
+  out.plots = 0;
+  if (q.island < 1.2) {
+    // an island: turf on an eyot, gravel on a bar
+    const isl = w.islands.reduce((a, b) => (Math.hypot(a.at[0] - x, a.at[1] - z) < Math.hypot(b.at[0] - x, b.at[1] - z) ? a : b));
+    hex(tone.bar, c1).multiplyScalar(0.96 + 0.1 * valueNoise(x * 0.3, z * 0.3));
+    if (isl.kind !== 'bar') c1.lerp(hex(P.meadow, c3), smoothstep(1, 2, -q.island));
+    else c1.lerp(hex(0x93a063, c3), 0.5 * smoothstep(isl.width * 0.28, isl.width * 0.45, -q.island));
+    over(out, c1, 1 - smoothstep(0, 1.2, q.island));
+    if (q.island <= 0) return;
+  }
+  const deep = smoothstep(0, Math.min(5, q.half * 0.6), -q.e);
+  hex(tone.bar, c1).lerp(hex(tone.bed, c3), 0.35 + 0.65 * deep);
+  const inside = q.inner > 0 ? q.inner * (1 - smoothstep(q.half * 0.3, q.half, -q.e)) : 0;
+  c1.lerp(hex(tone.bar, c3), inside * 0.6);
+  if (mud > 0) c1.lerp(hex(tone.mudTone, c3), 0.5);
+  over(out, c1, q.island < 1.2 ? smoothstep(0, 1.2, q.island) : 1);
 }
 
 /** A polyline moved sideways by `d` metres (to its left for positive d), segment by segment. */
@@ -227,68 +282,204 @@ function meshFrom(data: { pos: number[]; idx: number[] }, mat: THREE.Material): 
   return m;
 }
 
+/** Colours and the shader's three measures of each vertex. */
+const NV = 3;
+
 /**
- * One gridded sheet of ground: its vertices, the colours it is fading between and, where the ground
- * is being dug or filled, the heights it is moving between. The land is one big sheet, with small
- * finer ones let into it wherever earthworks lie outside its own fine part.
+ * A piece of ground: its vertices, the colours it is fading between and, where the ground is being
+ * dug or filled, the heights it is moving between.
  */
-class Sheet {
+abstract class Ground {
   readonly mesh: THREE.Mesh;
-  private natY: Float32Array;
-  private yFrom: Float32Array;
-  private yTo: Float32Array;
+  protected natY: Float32Array;
+  protected yFrom: Float32Array;
+  protected yTo: Float32Array;
   private colFrom: Float32Array;
   private colTo: Float32Array;
-  private moving = false;
+  private landFrom: Float32Array;
+  private landTo: Float32Array;
+  protected moving = false;
   /**
    * The vertices (first and last, in the order they are stored) that are part-way through a change
    * of colour or height, or null when the sheet is at rest. A pond dug in one yard touches a few
    * rows of one sheet: only those are worked each frame and sent to the graphics card.
    */
-  private span: [number, number] | null = null;
+  protected span: [number, number] | null = null;
+  /** True for a vertex on the rim of a let-in sheet: it must stay on the edge of the land round it. */
+  protected rim: Uint8Array;
+  protected paint: Paint = { c: new THREE.Color(), fields: 0, plots: 1, open: 0 };
+  private cutTone = new THREE.Color();
+  private cutAt: CutSample = { depth: 0, color: undefined, weight: 0 };
+
+  constructor(
+    protected land: Land,
+    pos: Float32Array,
+    rim: Uint8Array,
+    index: Uint32Array,
+    material: THREE.Material,
+  ) {
+    const n = pos.length / 3;
+    this.rim = rim;
+    this.natY = new Float32Array(n);
+    for (let i = 0; i < n; i++) this.natY[i] = pos[i * 3 + 1];
+    this.yFrom = Float32Array.from(this.natY);
+    this.yTo = Float32Array.from(this.natY);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(index, 1));
+    this.colFrom = new Float32Array(pos.length);
+    this.colTo = new Float32Array(pos.length);
+    this.landFrom = new Float32Array(n * NV);
+    this.landTo = new Float32Array(n * NV);
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.length), 3));
+    g.setAttribute('land', new THREE.BufferAttribute(new Float32Array(n * NV), NV));
+    this.mesh = new THREE.Mesh(g, material);
+    this.mesh.receiveShadow = true;
+  }
+
+  /** Whether (x, z) lies on this sheet. */
+  abstract covers(x: number, z: number): boolean;
+  /** Height of this sheet's own surface at (x, z) before anything is dug: its triangles, not the land they approximate. */
+  abstract surface(x: number, z: number): number;
+  /** Take the digging inside `rects` into account; see `Terrain.setEra`. */
+  abstract dig(era: Era, rects: readonly Rect[]): boolean;
+  /** Join the vertices up again after their heights have changed. */
+  protected relink() {}
+
+  /** Work out what one vertex is fading to, and how high it is going to be. */
+  protected work(i: number, x: number, z: number, era: Era) {
+    const p = this.paint;
+    const cuts = this.land.cuts;
+    const s = this.cutAt;
+    groundColour(this.land, x, z, this.natY[i], era, p);
+    if (!cuts.empty && !this.rim[i] && cuts.sample(x, z, s).depth > 0) {
+      // the bottom of a ditch takes its own colour, or lies in shade
+      if (s.color !== undefined) over(p, hex(s.color, this.cutTone), s.weight);
+      else {
+        p.c.multiplyScalar(1 - 0.22 * s.weight);
+        p.fields *= 1 - 0.22 * s.weight;
+      }
+      p.plots *= 1 - Math.min(1, s.weight * 2);
+      this.yTo[i] = this.natY[i] - s.depth;
+    }
+    const k = i * 3;
+    this.colTo[k] = p.c.r;
+    this.colTo[k + 1] = p.c.g;
+    this.colTo[k + 2] = p.c.b;
+    this.landTo[k] = p.fields;
+    this.landTo[k + 1] = p.plots;
+    this.landTo[k + 2] = p.open;
+  }
+
+  /** Start the change from whatever is on screen now. */
+  protected hold(heights: boolean) {
+    const g = this.mesh.geometry.attributes;
+    this.colFrom.set(g.color.array as Float32Array);
+    this.landFrom.set(g.land.array as Float32Array);
+    if (heights) {
+      const arr = g.position.array as Float32Array;
+      for (let i = 0; i < this.yFrom.length; i++) this.yFrom[i] = arr[i * 3 + 1];
+    }
+  }
+
+  /** Work out the colours for an era and, if the ground has been dug or filled, its new heights. */
+  repaint(era: Era, dug: boolean) {
+    const arr = this.mesh.geometry.attributes.position.array as Float32Array;
+    // (ground still on its way to a new height carries on from where it has got to)
+    this.hold(dug || this.moving);
+    if (dug) this.yTo.set(this.natY);
+    const n = this.natY.length;
+    for (let i = 0; i < n; i++) this.work(i, arr[i * 3], arr[i * 3 + 2], era);
+    this.span = [0, n - 1];
+    if (dug) {
+      this.moving = true;
+      this.relink();
+    }
+  }
+
+  /** Put the colours, and the heights if the ground is being dug or filled, where they are going. */
+  settle() {
+    this.blend(1);
+    this.moving = false;
+    this.span = null;
+  }
+
+  /** Part-way (k from 0 to 1) between the old colours and heights and the new. */
+  blend(k: number) {
+    if (!this.span) return;
+    const [lo, hi] = this.span;
+    const n = hi - lo + 1;
+    const g = this.mesh.geometry.attributes;
+    for (const [attr, from, to] of [[g.color, this.colFrom, this.colTo], [g.land, this.landFrom, this.landTo]] as const) {
+      const arr = attr.array as Float32Array;
+      if (k >= 1) arr.set(to.subarray(lo * 3, (hi + 1) * 3), lo * 3);
+      else for (let i = lo * 3; i < (hi + 1) * 3; i++) arr[i] = from[i] + (to[i] - from[i]) * k;
+      (attr as THREE.BufferAttribute).addUpdateRange(lo * 3, n * 3);
+      attr.needsUpdate = true;
+    }
+    if (this.moving) {
+      const pos = g.position as THREE.BufferAttribute;
+      const p = pos.array as Float32Array;
+      for (let i = lo; i <= hi; i++) p[i * 3 + 1] = k >= 1 ? this.yTo[i] : this.yFrom[i] + (this.yTo[i] - this.yFrom[i]) * k;
+      pos.addUpdateRange(lo * 3, n * 3);
+      pos.needsUpdate = true;
+    }
+  }
+
+  get isMoving(): boolean {
+    return this.moving;
+  }
+}
+
+/**
+ * One gridded sheet of ground. The land is one big sheet, with small finer ones let into it wherever
+ * earthworks lie outside its own fine part.
+ */
+class Sheet extends Ground {
   /** Where each cell's two triangles are in the index, or -1 for a cell left out. */
   private slot: Int32Array;
   private nx: number;
   private nz: number;
-  /** Cells left out of this sheet (as index ranges), where a finer sheet is let in. */
-  private holes: [number, number, number, number][] = [];
-  /** True for a vertex on the rim of a let-in sheet: it must stay on the edge of the land round it. */
-  private rim: Uint8Array;
+  /** 1 for a cell left out of this sheet, where a finer sheet is let in. */
+  readonly gone: Uint8Array;
 
   constructor(
-    private land: Land,
+    land: Land,
     readonly xs: Float32Array,
     readonly zs: Float32Array,
     material: THREE.Material,
     /** For a let-in sheet: the height of the land round it along its rim. */
     rimY?: (x: number, z: number) => number,
   ) {
-    const NX = (this.nx = xs.length);
-    const NZ = (this.nz = zs.length);
+    const NX = xs.length;
+    const NZ = zs.length;
     const pos = new Float32Array(NX * NZ * 3);
-    this.natY = new Float32Array(NX * NZ);
-    this.rim = new Uint8Array(NX * NZ);
+    const rim = new Uint8Array(NX * NZ);
     for (let j = 0; j < NZ; j++) {
       for (let i = 0; i < NX; i++) {
         const k = j * NX + i;
         const edge = !!rimY && (i === 0 || j === 0 || i === NX - 1 || j === NZ - 1);
-        this.rim[k] = edge ? 1 : 0;
+        rim[k] = edge ? 1 : 0;
         pos[k * 3] = xs[i];
-        pos[k * 3 + 1] = this.natY[k] = edge ? rimY!(xs[i], zs[j]) : land.natural(xs[i], zs[j]);
+        pos[k * 3 + 1] = edge ? rimY!(xs[i], zs[j]) : land.natural(xs[i], zs[j]);
         pos[k * 3 + 2] = zs[j];
       }
     }
-    this.yFrom = Float32Array.from(this.natY);
-    this.yTo = Float32Array.from(this.natY);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(new Uint32Array((NX - 1) * (NZ - 1) * 6), 1));
-    this.colFrom = new Float32Array(pos.length);
-    this.colTo = new Float32Array(pos.length);
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.length), 3));
-    this.mesh = new THREE.Mesh(g, material);
-    this.mesh.receiveShadow = true;
+    super(land, pos, rim, new Uint32Array((NX - 1) * (NZ - 1) * 6), material);
+    this.nx = NX;
+    this.nz = NZ;
     this.slot = new Int32Array((NX - 1) * (NZ - 1));
+    this.gone = new Uint8Array((NX - 1) * (NZ - 1));
+    this.triangulate();
+  }
+
+  protected relink() {
+    this.triangulate();
+  }
+
+  /** Leave out the cells marked 1 in `cells` from now on. */
+  openCells(cells: Uint8Array) {
+    for (let k = 0; k < cells.length; k++) if (cells[k] === 1) this.gone[k] = 1;
     this.triangulate();
   }
 
@@ -308,7 +499,7 @@ class Sheet {
     const i1 = hi(this.xs, r.x1);
     const j0 = lo(this.zs, r.z0);
     const j1 = hi(this.zs, r.z1);
-    this.holes.push([i0, i1, j0, j1]);
+    for (let j = j0; j < j1; j++) this.gone.fill(1, j * (this.nx - 1) + i0, j * (this.nx - 1) + i1);
     this.triangulate();
     return { x0: this.xs[i0], x1: this.xs[i1], z0: this.zs[j0], z1: this.zs[j1] };
   }
@@ -327,6 +518,22 @@ class Sheet {
     const y = (ii: number, jj: number) => this.natY[jj * this.nx + ii];
     // on a grid line one of u, v is 0 or 1, so this is the straight edge between two vertices
     return (y(i, j) * (1 - u) + y(i + 1, j) * u) * (1 - v) + (y(i, j + 1) * (1 - u) + y(i + 1, j + 1) * u) * v;
+  }
+
+  /** What `cells` says of the cell that (x, z) lies in (0 off the sheet). */
+  cell(x: number, z: number, cells: Uint8Array): number {
+    if (!this.covers(x, z)) return 0;
+    const at = (a: Float32Array, v: number) => {
+      let lo = 0;
+      let hi = a.length - 2;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (a[mid] <= v) lo = mid;
+        else hi = mid - 1;
+      }
+      return lo;
+    };
+    return cells[at(this.zs, z) * (this.nx - 1) + at(this.xs, x)];
   }
 
   /** Whether (x, z) lies on this sheet. */
@@ -359,41 +566,6 @@ class Sheet {
     return u + v < 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
   }
 
-  /** Work out the colours for an era and, if the ground has been dug or filled, its new heights. */
-  repaint(era: Era, dug: boolean) {
-    const pos = this.mesh.geometry.attributes.position as THREE.BufferAttribute;
-    const col = this.mesh.geometry.attributes.color as THREE.BufferAttribute;
-    const arr = pos.array as Float32Array;
-    // start the change from whatever is on screen now
-    this.colFrom.set(col.array as Float32Array);
-    const c = new THREE.Color();
-    const cc = new THREE.Color();
-    const cuts = this.land.cuts;
-    const s: CutSample = { depth: 0, color: undefined, weight: 0 };
-    for (let i = 0; i < pos.count; i++) {
-      const x = arr[i * 3];
-      const z = arr[i * 3 + 2];
-      groundColour(this.land, x, z, this.natY[i], era, c);
-      // (ground still on its way to a new height carries on from where it has got to)
-      if (dug || this.moving) this.yFrom[i] = arr[i * 3 + 1];
-      if (dug) this.yTo[i] = this.natY[i];
-      if (!cuts.empty && !this.rim[i] && cuts.sample(x, z, s).depth > 0) {
-        // the bottom of a ditch takes its own colour, or lies in shade
-        if (s.color !== undefined) c.lerp(cc.setHex(s.color, THREE.SRGBColorSpace), s.weight);
-        else c.multiplyScalar(1 - 0.22 * s.weight);
-        this.yTo[i] = this.natY[i] - s.depth;
-      }
-      this.colTo[i * 3] = c.r;
-      this.colTo[i * 3 + 1] = c.g;
-      this.colTo[i * 3 + 2] = c.b;
-    }
-    this.span = [0, pos.count - 1];
-    if (dug) {
-      this.moving = true;
-      this.triangulate();
-    }
-  }
-
   /**
    * The ground has been dug or filled inside `rects` and nowhere else: work out the heights and
    * colours of the vertices there, and leave the rest of the sheet as it is. False if none of it is
@@ -418,34 +590,15 @@ class Sheet {
       if (ri && rj) spans.push([ri[0], ri[1], rj[0], rj[1]]);
     }
     if (!spans.length) return false;
-    const pos = this.mesh.geometry.attributes.position as THREE.BufferAttribute;
-    const col = this.mesh.geometry.attributes.color as THREE.BufferAttribute;
-    const arr = pos.array as Float32Array;
-    // start the change from whatever is on screen now
-    this.colFrom.set(col.array as Float32Array);
-    for (let i = 0; i < pos.count; i++) this.yFrom[i] = arr[i * 3 + 1];
-    const c = new THREE.Color();
-    const cc = new THREE.Color();
-    const cuts = this.land.cuts;
-    const s: CutSample = { depth: 0, color: undefined, weight: 0 };
+    this.hold(true);
     let lo = this.span ? this.span[0] : Infinity;
     let hi = this.span ? this.span[1] : -Infinity;
     for (const [i0, i1, j0, j1] of spans) {
       for (let j = j0; j <= j1; j++) {
         for (let i = i0; i <= i1; i++) {
           const k = j * NX + i;
-          const x = this.xs[i];
-          const z = this.zs[j];
-          groundColour(this.land, x, z, this.natY[k], era, c);
           this.yTo[k] = this.natY[k];
-          if (!cuts.empty && !this.rim[k] && cuts.sample(x, z, s).depth > 0) {
-            if (s.color !== undefined) c.lerp(cc.setHex(s.color, THREE.SRGBColorSpace), s.weight);
-            else c.multiplyScalar(1 - 0.22 * s.weight);
-            this.yTo[k] = this.natY[k] - s.depth;
-          }
-          this.colTo[k * 3] = c.r;
-          this.colTo[k * 3 + 1] = c.g;
-          this.colTo[k * 3 + 2] = c.b;
+          this.work(k, this.xs[i], this.zs[j], era);
         }
       }
       lo = Math.min(lo, j0 * NX + i0);
@@ -510,7 +663,7 @@ class Sheet {
     let k = 0;
     for (let j = 0; j < this.nz - 1; j++) {
       for (let i = 0; i < NX - 1; i++) {
-        const hole = this.holes.some(([i0, i1, j0, j1]) => i >= i0 && i < i1 && j >= j0 && j < j1);
+        const hole = this.gone[j * (NX - 1) + i] === 1;
         this.slot[j * (NX - 1) + i] = hole ? -1 : k;
         if (hole) continue;
         write(i, j, k);
@@ -521,37 +674,137 @@ class Sheet {
     index.clearUpdateRanges();
     index.needsUpdate = true;
   }
+}
 
-  /** Put the colours, and the heights if the ground is being dug or filled, where they are going. */
-  settle() {
-    this.blend(1);
-    this.moving = false;
-    this.span = null;
+/** The ground along a river that winds: triangles whose corners lie along the water (see rivermesh.ts). */
+class Bank extends Ground {
+  private tris: Uint32Array;
+  /** The triangles that reach each square of a coarse grid. */
+  private near = new Map<number, number[]>();
+
+  constructor(land: Land, m: RiverMesh, private inside: (x: number, z: number) => boolean, material: THREE.Material) {
+    // (only the corners that the ground uses: some of the mesh is water over a finer sheet)
+    const at = new Int32Array(m.x.length).fill(-1);
+    const keep: number[] = [];
+    const index = new Uint32Array(m.ground.length);
+    m.ground.forEach((v, i) => {
+      if (at[v] < 0) at[v] = keep.push(v) - 1;
+      index[i] = at[v];
+    });
+    const pos = new Float32Array(keep.length * 3);
+    const rim = new Uint8Array(keep.length);
+    keep.forEach((v, i) => {
+      pos[i * 3] = m.x[v];
+      pos[i * 3 + 1] = m.y[v];
+      pos[i * 3 + 2] = m.z[v];
+      rim[i] = m.rim[v];
+    });
+    super(land, pos, rim, index, material);
+    this.tris = index;
   }
 
-  /** Part-way (k from 0 to 1) between the old colours and heights and the new. */
-  blend(k: number) {
-    if (!this.span) return;
-    const [lo, hi] = this.span;
-    const n = hi - lo + 1;
-    const col = this.mesh.geometry.attributes.color as THREE.BufferAttribute;
-    const arr = col.array as Float32Array;
-    if (k >= 1) arr.set(this.colTo.subarray(lo * 3, (hi + 1) * 3), lo * 3);
-    else for (let i = lo * 3; i < (hi + 1) * 3; i++) arr[i] = this.colFrom[i] + (this.colTo[i] - this.colFrom[i]) * k;
-    col.addUpdateRange(lo * 3, n * 3);
-    col.needsUpdate = true;
-    if (this.moving) {
-      const pos = this.mesh.geometry.attributes.position as THREE.BufferAttribute;
-      const p = pos.array as Float32Array;
-      for (let i = lo; i <= hi; i++) p[i * 3 + 1] = k >= 1 ? this.yTo[i] : this.yFrom[i] + (this.yTo[i] - this.yFrom[i]) * k;
-      pos.addUpdateRange(lo * 3, n * 3);
-      pos.needsUpdate = true;
+  covers(x: number, z: number): boolean {
+    return this.inside(x, z);
+  }
+
+  private static key(x: number, z: number) {
+    return (Math.floor(x / 16) + 4096) * 8192 + Math.floor(z / 16) + 4096;
+  }
+
+  surface(x: number, z: number): number {
+    const p = this.mesh.geometry.attributes.position.array as Float32Array;
+    const T = this.tris;
+    if (!this.near.size)
+      for (let t = 0; t < T.length; t += 3) {
+        const [a, b, c] = [T[t] * 3, T[t + 1] * 3, T[t + 2] * 3];
+        const [x0, x1] = [Math.min(p[a], p[b], p[c]), Math.max(p[a], p[b], p[c])];
+        const [z0, z1] = [Math.min(p[a + 2], p[b + 2], p[c + 2]), Math.max(p[a + 2], p[b + 2], p[c + 2])];
+        for (let i = Math.floor(x0 / 16); i <= Math.floor(x1 / 16); i++)
+          for (let j = Math.floor(z0 / 16); j <= Math.floor(z1 / 16); j++) {
+            const k = Bank.key(i * 16, j * 16);
+            const l = this.near.get(k);
+            if (l) l.push(t);
+            else this.near.set(k, [t]);
+          }
+      }
+    for (const t of this.near.get(Bank.key(x, z)) ?? []) {
+      const [a, b, c] = [T[t], T[t + 1], T[t + 2]];
+      const [ax, az, bx, bz, cx, cz] = [p[a * 3], p[a * 3 + 2], p[b * 3], p[b * 3 + 2], p[c * 3], p[c * 3 + 2]];
+      const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+      if (Math.abs(d) < 1e-9) continue;
+      const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d;
+      const v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d;
+      if (u < -1e-4 || v < -1e-4 || u + v > 1.0001) continue;
+      return this.natY[a] * u + this.natY[b] * v + this.natY[c] * (1 - u - v);
     }
+    return this.land.natural(x, z);
   }
 
-  get isMoving(): boolean {
-    return this.moving;
+  dig(era: Era, rects: readonly Rect[]): boolean {
+    const p = this.mesh.geometry.attributes.position.array as Float32Array;
+    let lo = this.span ? this.span[0] : Infinity;
+    let hi = this.span ? this.span[1] : -Infinity;
+    let any = false;
+    for (let i = 0; i < this.natY.length; i++) {
+      const [x, z] = [p[i * 3], p[i * 3 + 2]];
+      if (!rects.some((r) => x > r.x0 - 3 && x < r.x1 + 3 && z > r.z0 - 3 && z < r.z1 + 3)) continue;
+      if (!any) this.hold(true);
+      any = true;
+      this.yTo[i] = this.natY[i];
+      this.work(i, x, z, era);
+      if (i < lo) lo = i;
+      if (i > hi) hi = i;
+    }
+    if (!any) return false;
+    this.span = [lo, hi];
+    this.moving = true;
+    return true;
   }
+}
+
+/** The surface of a river that winds: pale and clear over the shallows, darker where it is deep, white below a weir. */
+function riverSurface(land: Land, m: RiverMesh): THREE.Mesh {
+  const w = land.water!;
+  const tone = riverColours(w.spec);
+  const at = new Int32Array(m.x.length).fill(-1);
+  const keep: number[] = [];
+  const index = new Uint32Array(m.water.length);
+  m.water.forEach((v, i) => {
+    if (at[v] < 0) at[v] = keep.push(v) - 1;
+    index[i] = at[v];
+  });
+  const pos = new Float32Array(keep.length * 3);
+  const col = new Float32Array(keep.length * 4);
+  const weirs = (w.spec.weirs ?? []).map((q) => w.along(q.at[0], q.at[1]));
+  const c = new THREE.Color();
+  keep.forEach((v, i) => {
+    const [x, z] = [m.x[v], m.z[v]];
+    pos.set([x, m.level[v], z], i * 3);
+    const d = m.depth[v];
+    hex(tone.shallow, c).lerp(hex(tone.deep, c1), smoothstep(0.1, 1.5, d + (valueNoise(x * 0.06, z * 0.06) - 0.5) * 0.35));
+    let alpha = 0.55 + 0.38 * smoothstep(0, 0.9, d);
+    if (weirs.length) {
+      const q = w.at(x, z);
+      if (q.course === 0)
+        for (const s of weirs) {
+          const below = q.s - s;
+          const foam = below < -1 ? 0 : (1 - smoothstep(0.5, 15, below)) * (0.35 + 0.65 * valueNoise(x * 0.9, z * 0.9));
+          if (foam > 0) {
+            c.lerp(hex(tone.foam, c1), foam * 0.85);
+            alpha = Math.max(alpha, 0.9 * foam);
+          }
+        }
+    }
+    col.set([c.r, c.g, c.b, alpha], i * 4);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.18, metalness: 0.2, transparent: true }));
+  mesh.receiveShadow = true;
+  return mesh;
 }
 
 /** Evenly spaced lines from a to b, about `step` apart. */
@@ -564,8 +817,18 @@ function evenLines(a: number, b: number, step: number): Float32Array {
 export class Terrain {
   readonly group = new THREE.Group();
   /** The ground: the land as a whole, and any finer sheets let into it. */
-  private sheets: Sheet[] = [];
-  private groundMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, flatShading: true });
+  private sheets: Ground[] = [];
+  private skin = groundMaterial();
+  private groundMat = this.skin.material;
+  /** The plots of the town as they lie on the ground, if the terrain was told of them. */
+  private map: GroundMap | null = null;
+  /** Seconds until the picture of the plots may be painted again: at speed the years bring a new house every frame. */
+  private mapRest = 0;
+  private opening = true;
+  private mapDue: [Era, number] | null = null;
+  private mapYear = NaN;
+  /** How far the fields and plots of one era have faded into the next (the shader does it, apart from the colours and heights above). */
+  private fade = 1;
   private cutsVersion = 0;
   private blend = 1;
   private roadGroup = new THREE.Group();
@@ -579,7 +842,10 @@ export class Terrain {
   /** Each street as it was last laid, by id, so that a pond dug in a yard relays only the streets beside it. */
   private laid = new Map<string, Laid>();
 
-  constructor(private land: Land) {
+  constructor(
+    private land: Land,
+    region?: Region,
+  ) {
     const [cx, cz] = land.site.centre;
     // fine enough to shape a ditch where the site says there are earthworks, coarser elsewhere
     const d = land.site.detail;
@@ -593,12 +859,22 @@ export class Terrain {
       const step = want.step ?? 1.5;
       this.sheets.push(new Sheet(land, evenLines(r.x0, r.x1, step), evenLines(r.z0, r.z1, step), this.groundMat, (x, z) => main.edgeHeight(x, z)));
     }
+    // the ground and the water along a river that winds are made of triangles of their own
+    let river: RiverMesh | null = null;
+    if (land.water) {
+      const cells = riverCells(land.water, main);
+      river = riverMesh(land, land.water, main, cells);
+      main.openCells(cells);
+      this.sheets.push(new Bank(land, river, (x, z) => main.cell(x, z, cells) === 1, this.groundMat));
+      this.group.add(riverSurface(land, river));
+    }
     for (const sh of this.sheets) this.group.add(sh.mesh);
+    if (region) this.map = new GroundMap(land, region);
 
     // river surface: a ribbon a little wider than the channel
     const w = { pos: [] as number[], idx: [] as number[] };
     const lake = land.site.lake;
-    if (land.site.river) {
+    if (land.site.river && !land.water) {
       const pts: [number, number][] = [];
       const xs: number[] = [];
       for (let x = -1500; x <= 1500; x += 20) xs.push(x);
@@ -632,7 +908,7 @@ export class Terrain {
         opacity: 0.9,
       }),
     );
-    this.group.add(this.water);
+    if (w.idx.length) this.group.add(this.water);
     this.group.add(this.roadGroup);
   }
 
@@ -666,21 +942,58 @@ export class Terrain {
     } else if (dug) this.buildRoads(era, year, where);
     if (era.id !== this.eraId) {
       this.eraId = era.id;
+      this.skin.setEra(era, this.land.site);
+      this.fade = 0;
+      this.skin.blend(0);
+      this.paintPlots(era, year);
       for (const sh of this.sheets) sh.repaint(era, dug);
     } else if (dug) {
+      this.mapDue = [era, year];
       let any = false;
       for (const sh of this.sheets) any = sh.dig(era, where) || any;
       if (!any) return;
     } else {
+      this.mapDue = [era, year];
       // nothing new: but a change still under way is finished at once if asked
-      if (instant && this.blend < 1) {
-        this.blend = 1;
-        for (const sh of this.sheets) sh.settle();
+      if (instant) {
+        if (this.blend < 1) for (const sh of this.sheets) sh.settle();
+        this.blend = this.fade = 1;
+        this.skin.blend(1);
+        this.mapRest = 0;
+        this.paintDue();
       }
       return;
     }
     this.blend = instant ? 1 : 0;
-    if (instant) for (const sh of this.sheets) sh.settle();
+    if (instant) {
+      for (const sh of this.sheets) sh.settle();
+      this.fade = 1;
+      this.skin.blend(1);
+    }
+  }
+
+  /** Bring the picture of the plots up to a year. */
+  private paintPlots(era: Era, year: number) {
+    this.mapDue = null;
+    this.mapYear = year;
+    if (!this.map) return;
+    // (the first picture is painted over the first few frames, so that the town opens no later for it)
+    const first = this.opening;
+    this.opening = false;
+    if (this.map.setYear(era, year, first) && !first) {
+      this.skin.setMap(this.map);
+      this.mapRest = 0.35;
+    }
+  }
+
+  private paintDue() {
+    if (this.map?.unfinished) {
+      this.map.step();
+      if (this.map.unfinished) return;
+      this.skin.setMap(this.map);
+      this.mapRest = 0;
+    }
+    if (this.mapDue && this.mapDue[1] !== this.mapYear && this.mapRest <= 0 && this.fade >= 1) this.paintPlots(...this.mapDue);
   }
 
   /**
@@ -813,11 +1126,18 @@ export class Terrain {
   }
 
   dispose() {
+    this.map?.dispose();
     this.group.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
     for (const m of [this.roadMat, this.paveMat, this.lineMat, this.pathMat, this.groundMat, this.water.material]) (m as THREE.Material).dispose();
   }
 
   update(dt: number) {
+    this.mapRest -= dt;
+    this.paintDue();
+    if (this.fade < 1) {
+      this.fade = Math.min(1, this.fade + dt / 1.1);
+      this.skin.blend(this.fade * this.fade * (3 - 2 * this.fade));
+    }
     if (this.blend >= 1) return;
     this.blend = Math.min(1, this.blend + dt / (this.sheets.some((sh) => sh.isMoving) ? 0.7 : 1.1));
     if (this.blend >= 1) {

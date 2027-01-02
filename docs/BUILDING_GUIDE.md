@@ -1336,6 +1336,158 @@ Stone: `mizziLimestone` (the everyday hard limestone), `melekeLimestone` (finer 
 - **Mosaics.** Do not lay a floor and a mosaic at the same height. The panel is already 0.05 m thick: set it on the floor, not in it.
 - **Merlons and arches on early walls** are guesses. Nothing of the tops of these walls survives here; say so on the card.
 
+## Roads, junctions and bridges
+
+`packages/kit/src/roadworks.ts` turns centre lines into engineered roads: curves, a vertical profile,
+lanes and markings, banks and cuttings, bridges with piers and abutments, whole junctions, signs,
+lamps, railways and traffic. Use it for anything bigger than a street of the site (`site.roads`): main
+roads out of town, by-passes, motorways, flyovers, railways. Everything is in world metres, +x east
+and +z south.
+
+A plan is written once, outside the site, and used for the model, the land under it and the trees:
+
+```ts
+import { roadworks, ROADS, SIGNS } from '@ah/kit';
+
+const roads = roadworks({ side: 'right', age: '1950s', american: true, seed: 7 }, (w) => {
+  const main = w.road([[-560, 30], [0, 0], [560, 20]], { style: 'expressway', radius: 1500 });
+  const cross = w.road([[40, -520], [0, 0], [-30, 520]], { style: 'expressway', over: [main], radius: 1500 });
+  w.clover(main, cross);
+});
+
+// in the site
+relief: roads.level((x, z) => hills(x, z)),              // takes the bumps out of the land under the roads
+clearings: [...roads.clearings(), ...others],            // no trees or fields on them
+detailPatches: [...roads.patches({ within: [0, 0, 400] })], // a finer land mesh, needed beside cuttings
+props: [roads.prop('interchange', 1955), roads.trafficProp('cars-1955', 1955, 1975)],
+```
+
+Keep the traffic in a prop of its own: the road can then stay while the cars change with the age
+(`roads.trafficProp(id, since, until, { age: 'modern', gap: 70 })`). Inside another prop call
+`roads.build(b, ground)` and `roads.traffic(b, ground)`. Print `roads.problems(relief)` while you
+write a plan. It names slips that are too steep, roads that do not meet, and bridges without clearance
+or room for a pier. It should be empty.
+
+`side` is `'left'` for England, India and Japan. Lay every junction out in the same way for both; slip
+lanes, stop lines, signs and cars are turned round for you.
+
+### Roads
+
+`w.road(points, options)` returns a `Way`. The points are corners, rounded to `radius` (default 300 m;
+one number or one for each corner). `style` is a name from `ROADS` or a copy with changes
+(`{ ...ROADS.avenue, lanes: 3 }`):
+
+| Use | Styles |
+| --- | --- |
+| 1930s | `dual1935` (planted median), `parkway` (United States), `countryOld` |
+| 1950s-60s | `expressway` (pale slabs, grass median), `autostrada` |
+| Modern | `motorway`, `motorwayUK` (3 lanes), `interstate`, `freeway`, `expresswayJP`, `highwayIN` |
+| In town | `elevated`, `flyover`, `avenue`, `street4`, `street` |
+| Other | `country`, `slip`, `slip2`, `ring` |
+
+Options:
+
+- `over: [way]` climbs over and bridges it; `under: [way]` goes below and digs the land away;
+  `level: [way]` crosses on the level. Lay the lower road first, whichever it is.
+- `from` / `to`: begin or end at another way, with rounded corners. `join: 'start' | 'end' | 'both'`:
+  come down to the height and width of a street of the site at that end. Give the street's own point.
+- `hold: [[x, z, y]]` fixes heights, `grade` the steepest climb, `clear` the headroom (default 5.3 m).
+- `viaduct: 4` stands on piers wherever it is more than 4 m up; `viaduct: [[x, z], [x, z]]` between two places.
+- `sides: 'wall'` in the style gives upright walls in place of banks, above the land or below it.
+
+**Rivers, streets and railways that are already there** are marked with `w.keep(points, halfWidth, { y, clear })`.
+Put the keep in `over`: the bridge clears it and no pier stands in it.
+
+```ts
+const river = w.keep([[-60, -300], [-40, 0], [-80, 300]], 16, { y: -0.5, clear: 7 });
+const e = w.road([[-460, 90], [60, -60], [460, -30]], { style: 'elevated', radius: 260, over: [river], viaduct: 4 });
+w.soundWall(e, 1, 420, 640);     // right side, from 420 m to 640 m along it
+```
+
+### Junctions
+
+Bridge the two roads first (`over`), then call the junction. Distances along a way are in metres from its start.
+
+```ts
+// Diamond: the minor road over (or under) the main one, signals or stop lines at the ends of the slips
+const minor = w.road([[-30, -330], [30, 330]], { style: 'street4', over: [main] });
+w.diamond(main, minor, { control: 'signals' });
+
+// Full cloverleaf: four loops and four outer ramps. Needs about 400 m each way. Loops are 45 to 75 m in radius
+w.clover(main, cross, { radius: 55 });
+
+// Partial cloverleaf: two loops, two straight slips
+w.parclo(main, minor, { radius: 50 });
+
+// Trumpet: a road that ends at the motorway, usually with a toll plaza. The line runs from far off to just past the motorway
+const toll = w.trumpet(main, [[30, 560], [10, 200], [0, -140]]);
+if (toll) w.tollPlaza(toll, [20, 380], { booths: 4 });
+
+// Roundabout over a motorway (Britain): two bridges and four slips. Each arm ends at the middle
+w.ringOver(main, [[[-40, -330], [0, 0]], [[60, 330], [0, 0]]]);
+
+// Roundabout on the level (France, Britain)
+w.roundabout(0, 0, [[[-170, 10], [0, 0]], [[20, -170], [0, 0]], [[170, -30], [0, 0]]], { radius: 20, island: 'garden' });
+
+// Crossroads on the level: corners, turning lanes, crossings with refuges, stop lines, signals
+const a = w.road([[-230, 0], [230, 10]], { style: 'avenue', join: 'both' });
+const b = w.road([[-10, -200], [10, 200]], { style: 'street4', level: [a], join: 'both' });
+w.crossroads(a, b, { corner: 10, control: 'signals' });
+// a side street that ends there
+w.crossroads(a, w.road([[130, 5], [140, 190]], { style: 'street', from: a }), { control: 'stop' });
+
+// Flyover along the middle of a street, over the crossings in the list (India, Egypt). Call it after the crossroads.
+// The street needs 4 lanes each way: two go up
+const s = w.road([[-380, 0], [380, 0]], { style: { ...ROADS.avenue, lanes: 4, median: 1.6 } });
+const t = w.road([[-10, -200], [10, 200]], { style: 'street4', level: [s] });
+w.crossroads(s, t);
+w.flyover(s, [t]);
+```
+
+### Railways
+
+```ts
+const rail = w.track([[-420, 30], [0, 0], [420, 50]], { tracks: 2, wires: true });
+w.road([[-150, -220], [-130, 220]], { style: 'country', over: [rail] });
+w.levelCrossing(rail, w.road([[120, -200], [150, 220]], { style: 'country', level: [rail] }));
+```
+
+### Signs, lamps and the rest
+
+Places are a distance along the way or a point `[x, z]` beside it; `dir` is 1 for traffic that runs the
+way the points do, -1 for the other carriageway.
+
+- `w.gantry(way, where, dir, { exit: true })`: signs over the lanes. `w.verge(way, where, dir, { w, h })`:
+  a sign on posts; `look: { color: SIGNS.brown }` for sights and services. Panels have bars for text, no words.
+- `w.lamps(way, { every: 40, where: 'median', age: '1960' })`, `w.markers(way, { every: 50, phones: 400 })`,
+  `w.soundWall(way, side, from, to, { h: 3 })`.
+- The colour of direction signs is `signs` in the options: `SIGNS.blue` (default) or `SIGNS.green`
+  (United States, Italy, Switzerland, Japan, Greece).
+
+### Triangle costs
+
+Measured in the demos, whole, with furniture. Traffic is extra, 90 to 150 for each vehicle.
+
+| Assembly | Triangles | Assembly | Triangles |
+| --- | --- | --- | --- |
+| Cloverleaf, 1.1 km each way | 22,900 | Crossroads and a side street | 5,000 |
+| Trumpet with toll plaza | 17,100 | Roundabout, four arms | 4,600 |
+| Roundabout over a motorway | 16,200 | Flyover, 760 m of street | 8,500 |
+| Parclo | 13,300 | Elevated road, 950 m | 9,800 |
+| Diamond | 11,200 | Motorway in a cutting, one bridge | 4,700 |
+
+### Pitfalls
+
+- **Without `level(relief)`** each bump in the land becomes a little cutting or bank. Pass the levelled relief on as `site.relief`, so that the model and the land agree.
+- **Cuttings need a fine mesh.** The land is dug away for them; at a coarse step its edge is ragged. Use `patches`.
+- **Short minor roads are steep.** To climb 7 m at 5 % and round off both ends takes about 200 m on each side of the bridge.
+- **Two roads at less than about 60 degrees** make long bridges and tight junctions. Turn one of them with an extra point before the crossing.
+- **Do not build a cloverleaf or a motorway before its time.** The first cloverleaf is of 1929 (New Jersey), the first autostrada of 1924, the first British motorway of 1958.
+
+See them all at `gallery.html?roadworks=<name>`: `motorway`, `diamond`, `clover`, `parclo`, `trumpet`,
+`ring`, `roundabout`, `signals`, `flyover`, `elevated`, `cutting`, `underpass`, `railway`, `parkway`
+(`&traffic=0` leaves out the cars). The plans are in `apps/town/src/roadworks-demo.ts`.
+
 ## Accuracy
 
 This is a learning tool. Dates, terms and claims on the card must be right for **the region**:

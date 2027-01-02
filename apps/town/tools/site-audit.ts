@@ -515,7 +515,7 @@ const L = {
   red: new Uint8Array(N),
 };
 const river = new Uint8Array(N);
-if (site.river) for (let k = 0; k < N; k++) if (Math.abs(cellZ(k) - site.river.z(cellX(k))) < site.river.half) river[k] = 1;
+if (site.river) for (let k = 0; k < N; k++) if (land.riverDist(cellX(k), cellZ(k)) < land.riverHalf) river[k] = 1;
 // a lake is the same water as the river: whatever stands in it is in the river
 if (site.lake) for (let k = 0; k < N; k++) if (land.inLake(cellX(k), cellZ(k))) river[k] = 1;
 

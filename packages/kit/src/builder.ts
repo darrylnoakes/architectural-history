@@ -28,7 +28,19 @@ export interface Opts {
    * of any other colour shine as a light, or false to keep one dark (the windows of a parked car).
    */
   glow?: boolean;
+  /**
+   * Give false to keep a piece out of the soft shading that darkens the lowest two metres of a model: for
+   * anything laid on the ground in world metres that must be the colour it says (a road that runs on into one
+   * the engine draws, or climbs from the plain to a bridge).
+   */
+  shade?: boolean;
 }
+
+/** How much of its colour a point keeps at a height: the lowest two metres are darkened so that a model sits in the ground. */
+const contactShade = (y: number): number => {
+  const t = Math.min(1, Math.max(0, y / 2.2));
+  return 0.84 + 0.16 * t * t * (3 - 2 * t);
+};
 
 export interface Collider {
   x: number;
@@ -465,9 +477,11 @@ export class Builder {
     const n = g.attributes.position.count;
     const arr = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      arr[i * 3] = c.r;
-      arr[i * 3 + 1] = c.g;
-      arr[i * 3 + 2] = c.b;
+      // (a piece kept out of the shading is made brighter here by as much as `finish` darkens it)
+      const k = o?.shade === false ? 1 / contactShade(g.attributes.position.getY(i)) : 1;
+      arr[i * 3] = c.r * k;
+      arr[i * 3 + 1] = c.g * k;
+      arr[i * 3 + 2] = c.b * k;
     }
     g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
     if (g.attributes.uv) g.deleteAttribute('uv');
@@ -1211,9 +1225,7 @@ export class Builder {
         const pos = merged.attributes.position;
         const col = merged.attributes.color;
         for (let i = 0; i < pos.count; i++) {
-          const y = pos.getY(i);
-          const t = Math.min(1, Math.max(0, y / 2.2));
-          const f = 0.84 + 0.16 * t * t * (3 - 2 * t);
+          const f = contactShade(pos.getY(i));
           col.setXYZ(i, col.getX(i) * f, col.getY(i) * f, col.getZ(i) * f);
         }
       }

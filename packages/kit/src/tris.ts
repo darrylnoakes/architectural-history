@@ -176,7 +176,7 @@ export function topMatrix(b: Builder): THREE.Matrix4 {
 }
 
 /** The options every piece passes on to `Builder.add`. */
-export const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow });
+export const q = (o?: Opts) => ({ mat: o?.mat, jitter: o?.jitter, glow: o?.glow, shade: o?.shade });
 
 // ------------------------------------------------------------------ placing pieces (shared by the Indian and Egyptian parts of the kit)
 
@@ -270,8 +270,9 @@ export class Bags {
   take(o: Bags) {
     for (const [c, T] of o.m) for (const v of T.p) this.of(c).p.push(v);
   }
-  flush(b: Builder, o?: Opts) {
-    for (const [c, T] of this.m) put(b, T, c, o);
+  /** Put every colour's triangles into the model; the options can depend on the colour. */
+  flush(b: Builder, o?: Opts | ((color: number) => Opts)) {
+    for (const [c, T] of this.m) put(b, T, c, typeof o === 'function' ? o(c) : o);
   }
 }
 
